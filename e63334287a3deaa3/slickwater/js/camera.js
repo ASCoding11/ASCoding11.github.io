@@ -358,7 +358,7 @@
     if (C.fp || C.scoped) {
       // first person / scope: at the eyes
       var eye = p.actor.head(new T.Vector3()); eye.y += 0.08; eye.addScaledVector(new T.Vector3(Math.sin(C.yaw), 0, Math.cos(C.yaw)), 0.14);
-      cam.position.copy(eye);
+      cam.position.copy(eye); RP.Through.off();
       cam.fov = C.scoped ? 14 : 72;
       p.actor.root.visible = C.scoped ? false : true;
       // no head of your own in view (the run leans it past the eye): the head bone shrinks to nothing, taking the face,
@@ -409,7 +409,7 @@
       // with the camera almost on top of him (backed against a wall), the player's own head would fill the view
       var hd = want.distanceTo(cur);
       C.tooClose = !p.vehicle && p.state !== 'dead' && p.state !== 'ragdoll' && hd < (C.tooClose ? 0.8 : 0.62);
-      p.actor.root.visible = !C.tooClose;
+      p.actor.root.visible = !C.tooClose; RP.Through.view(p.vehicle ? null : cur);
       var gy = W.terrainH(want.x, want.z) + 0.25; if (want.y < gy) want.y = gy;
       // over water the view stays above the surface (looking up while swimming used to dip it under, where there is no
       // water to see, only the dry sea bed)

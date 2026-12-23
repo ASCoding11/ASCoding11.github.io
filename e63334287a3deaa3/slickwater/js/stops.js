@@ -41,8 +41,9 @@
     P.near(o.x, o.z, 14, function (m) { if (m.keep || m.lead || m.mate || m.call || m.state !== 'act') return; var dx = m.pos.x - c.x, dz = m.pos.z - c.z, side = dz * c.fx - dx * c.fz + c.lat - o.lat - c.hw, f = dx * c.fx + dz * c.fz; if (f < 0 || side < 0.1 || side > 1.1) return; var b = 1.4 - side; P.go(m, m.pos.x - c.fz * b, m.pos.z + c.fx * b, 0.9, function () { P.act(m, 'idle', 6, c.v.pos); }); });
   }
   // how close to the kerb it can come: traffic keeps up to 2.2 m between the middle of a car and a person (a square round each, whichever way they face)
+  // (somebody off the kerb, in the strip beside its lane, too: it stops further out, in its lane. It used to come up to them and stand there for good)
   function fit(o) {
-    var c = o.c, E = RP.G.ents, end = o.task.s - c.s, i; for (i = 0; i < E.length; i++) { var e = E[i]; if (!e.pos || e.vehicle || e.inCar || e.alive === false || e.speed > 0.4) continue; var dx = e.pos.x - c.x, dz = e.pos.z - c.z, f = dx * c.fx + dz * c.fz; if (f < 0 || f > end + 8 || f > 34) continue; var side = dz * c.fx - dx * c.fz + c.lat; if (side < o.room + c.hw || side > o.room + c.hw + 1.8) continue; o.lat = Math.max(0, Math.min(o.lat, side - 2.27)); }
+    var c = o.c, E = RP.G.ents, end = o.task.s - c.s, i; for (i = 0; i < E.length; i++) { var e = E[i]; if (!e.pos || e.vehicle || e.inCar || e.alive === false || e.speed > 0.4) continue; var dx = e.pos.x - c.x, dz = e.pos.z - c.z, f = dx * c.fx + dz * c.fz; if (f < 0 || f > end + 8 || f > 34) continue; var side = dz * c.fx - dx * c.fz + c.lat; if (side < 1.95 || side > o.room + c.hw + 1.8) continue; o.lat = Math.max(0, Math.min(o.lat, side - 2.27)); }
   }
   function people(o, dt) {
     var P = RP.Peds, v = o.v; if (!P || !P.add || o.open < 0.9) return; o.let -= dt; if (o.let > 0) return; o.let = 0.9 + Math.random() * 0.7;

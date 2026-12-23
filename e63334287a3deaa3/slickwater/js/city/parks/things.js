@@ -74,6 +74,19 @@
     var n = [14, 8, 5][l] || 5, c = [0.05, 0.055, 0.045], i; S.lathe(g, 0, 0, [[0.26, 0], [0.26, 0.14], [0.13, 0.24], [0.09, 0.9], [0.06, 2.4], [0.1, 2.5], [0.05, 2.62]], n, c, 'paint'); for (i = 0; i < 4; i++) { var a = i * TAU / 4, s = Math.sin(a), k = Math.cos(a); if (l < 2) tube(g, [[0, 2.35, 0], [s * 0.3, 2.3, k * 0.3], [s * 0.42, 2.5, k * 0.42]], 0.02, l ? 3 : 5, c); S.ball(g, s * 0.42, 2.63, k * 0.42, 0.13, n, l ? 4 : 7, [1, 0.88, 0.68], 'lamp'); } S.ball(g, 0, 2.8, 0, 0.17, n, l ? 4 : 7, [1, 0.88, 0.68], 'lamp'); }
   function bucket(g, l) { var c = [0.42, 0.3, 0.14]; S.lathe(g, 0, 0, [[0.3, 0], [0.42, 0.5], [0.44, 0.55], [0.38, 0.55], [0.36, 0.48], [0.0001, 0.48]], [14, 8, 6][l], [0.3, 0.29, 0.27], 'stone', P.SCAN + RP.Scans.id.concrete, 0.8); void c; }
 
+  // painted on a bicycle path, seen by who rides towards +z: an arrow, somebody on skates, somebody on a bicycle. Our own drawing; r: to the right, f: ahead
+  K.sign = function () {   // (outlines, each a ring of [r, f]; parks.js lays them on the ground's own mesh)
+    var O = []; function poly(q) { O.push(q); }
+    function line(p, w) { for (var i = 0; i + 1 < p.length; i++) { var a = p[i], b = p[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], m = Math.hypot(dx, dz), u = -dz / m * w / 2, v = dx / m * w / 2, ex = dx / m * w * 0.25, ez = dz / m * w * 0.25; poly([[a[0] + u - ex, a[1] + v - ez], [b[0] + u + ex, b[1] + v + ez], [b[0] - u + ex, b[1] - v + ez], [a[0] - u - ex, a[1] - v - ez]]); } }
+    function disc(r, f, R) { var q = [], n = 9; for (var i = 0; i < n; i++) q.push([r + Math.sin(i / n * TAU) * R, f + Math.cos(i / n * TAU) * R]); poly(q); }
+    function ring(r, f, R, w) { var q = [], n = 14; for (var i = 0; i <= n; i++) q.push([r + Math.sin(i / n * TAU) * R, f + Math.cos(i / n * TAU) * R]); line(q, w); }
+    poly([[-0.09, 2.25], [0.09, 2.25], [0.09, 2.85], [-0.09, 2.85]]); poly([[-0.27, 2.82], [0.27, 2.82], [0, 3.35]]);
+    disc(0.2, 1.78, 0.12); poly([[0.12, 1.66], [-0.16, 1.32], [0.04, 1.2], [0.27, 1.55]]); line([[0.2, 1.56], [0.36, 1.34], [0.52, 1.42]], 0.08); line([[0.1, 1.58], [-0.22, 1.6], [-0.42, 1.46]], 0.08); line([[-0.06, 1.26], [0.22, 1.08], [0.12, 0.8], [0.3, 0.8]], 0.1); line([[-0.1, 1.24], [-0.32, 1.0], [-0.6, 0.92], [-0.62, 1.06]], 0.1); [[0.1, 0.7], [0.3, 0.7], [-0.7, 0.86], [-0.72, 1.04]].forEach(function (q) { disc(q[0], q[1], 0.05); });
+    [-0.46, 0.46].forEach(function (r) { ring(r, -0.7, 0.27, 0.07); }); line([[-0.46, -0.7], [-0.14, -0.3], [0.3, -0.3], [0.46, -0.7]], 0.06); line([[-0.14, -0.3], [0, -0.72], [0.3, -0.3]], 0.06); line([[0.3, -0.3], [0.3, -0.14], [0.42, -0.14]], 0.06);
+    disc(0.26, 0.42, 0.12); poly([[-0.2, -0.16], [-0.02, -0.18], [0.24, 0.2], [0.08, 0.3]]); line([[0.14, 0.2], [0.24, 0], [0.4, -0.08]], 0.08); line([[-0.1, -0.16], [0.14, -0.32], [0.04, -0.66]], 0.1);
+    return O;
+  };
+
   // ---- plants for the beds
   var G = { lo: [0.42, 0.46, 0.42], hi: [1.3, 1.28, 1.1] };
   function fan(seed, o, a, b) { return [a, b].map(function (n) { var g = new Geo(); F.fan(g, M.rng(seed), Object.assign({}, o, { n: n })); return [[P.leaf, g]]; }); }

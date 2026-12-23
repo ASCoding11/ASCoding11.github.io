@@ -463,7 +463,7 @@
       for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || room(out(o.rows[i])) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
       o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
-    L.list = L.list.filter(function (o) { return !o.rows || o.rows.length; });
+    L.list = L.list.filter(function (o) { if (o.outline && room(o.outline)) { L.spared.push(o.id); return false; } return !o.rows || o.rows.length; });   // (o.outline: of a house that isn't in a list, [x, z, ...], so that it can be left out for a room)
     // a group is as far off as its middle, not as its first house: else the last ones of a long row never got their close work (never into another tile: what is local goes with its own)
     L.list.forEach(function (o) { if (!o.rows) return; var X = o.cut.map(function (c) { return c[0]; }), Z = o.cut.map(function (c) { return c[1]; }), x = (Math.min.apply(0, X) + Math.max.apply(0, X)) / 2, z = (Math.min.apply(0, Z) + Math.max.apply(0, Z)) / 2; if (Math.floor(x / 256) === Math.floor(o.x / 256) && Math.floor(z / 256) === Math.floor(o.z / 256)) { o.x = x; o.z = z; } });
   }
@@ -485,6 +485,7 @@
   };
   // the local ones of a square: state 0 not here, 1 wanted, 2 there
   var job = null, now = 0, at = { x: 1e9, z: 1e9 };
+  function close(o) { return R.qname === 'low' ? o.near * 0.6 : o.near; }   // metres from which its close work is there (on Low nearer: fewer to build and to draw)
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
     q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.cityRoofs = null; });
@@ -492,7 +493,7 @@
   }
   // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them
   L.busy = function (x, z, d, all) {
-    if (all && (job || L.list.some(function (o) { return o.on && o.detail && !o.mesh && Math.hypot(o.x - x, o.z - z, Math.max(0, (RP.G.focus && RP.G.focus.y || 0) - (o.high || 60))) < Math.min(o.near, all); }))) return true;
+    if (all && (job || L.list.some(function (o) { return o.on && o.detail && !o.mesh && Math.hypot(o.x - x, o.z - z, Math.max(0, (RP.G.focus && RP.G.focus.y || 0) - (o.high || 60))) < Math.min(close(o), all); }))) return true;
     for (var k in L.squares) { var q = L.squares[k]; if (q.state === 1 && Math.hypot(q.x - x, q.z - z) < (d || 300)) return true; } return false; };
   function work() {   // one step of the job in hand
     var o = job.o, k = job.k, q = job.q;
@@ -512,12 +513,12 @@
   };
   var turn = 0, hot = [], seen = -1;
   L.frame = function () {
-    var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9;
+    var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9; var twice = L.twice = R.qname === 'low' ? 90 : 230;   // (metres within which a landmark is drawn twice, light.js: on Low the few pixels it saves farther off don't pay for its triangles)
     function look(o) {
       var d = o.d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))), e, lv, cl;
-      if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < STEP.length && e * dot > STEP[lv]) lv++; while (lv && e * dot < STEP[lv - 1] * 0.8) lv--; cl = e < (o.close ? 280 : 230); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
-      if (d > o.near + 70 && o.mesh) { away(o); near(o.i, false); }
-      if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
+      if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < STEP.length && e * dot > STEP[lv]) lv++; while (lv && e * dot < STEP[lv - 1] * 0.8) lv--; cl = e < (o.close ? twice + 50 : twice); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
+      e = close(o); if (o.mesh && d > e + 70) { away(o); near(o.i, false); }
+      if (d < e && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
     for (i = 0; i < L.shells.length; i++) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
     // solid things: in within 170 m, out beyond 260
