@@ -104,7 +104,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'No last one standing this time. Sprint up the tower, and the first bean to grab the crown as it dips wins the show.': 'Esta vez no gana el último en pie. Sube corriendo la torre: el primer frijolito que agarre la corona cuando baja gana el show.',
   // Closet (closet.js)
   'Closet': 'Ropero', 'Captains only': 'Solo capitanes', 'Done': 'Listo', 'Take it all off': 'Sacarse todo', 'None': 'Nada',
-  'Drag the bean to turn it. Everything here is free for captains; it changes looks only.': 'Arrastra el frijolito para girarlo. Todo es gratis para los capitanes; solo cambia el aspecto.',
+  'Drag the bean to turn it.': 'Arrastra el frijolito para girarlo.',
+  'Everything here is free for captains; it changes looks only.': 'Todo es gratis para los capitanes; solo cambia el aspecto.',
   'Hats, costumes, dances and more. Captains only for now.': 'Sombreros, disfraces, bailes y más. Por ahora solo para capitanes.',
   'Colours': 'Colores', 'Premium': 'Premium', 'Patterns': 'Diseños', 'Undies': 'Calzones', 'Hats': 'Sombreros', 'Faces': 'Caras', 'Costumes': 'Disfraces', 'Dances': 'Bailes', 'Screams': 'Gritos', 'Splashes': 'Salpicones',
   'Body colours. A premium colour or a costume goes over these.': 'Colores del cuerpo. Un color premium o un disfraz va encima.',

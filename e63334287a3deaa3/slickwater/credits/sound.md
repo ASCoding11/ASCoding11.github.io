@@ -63,6 +63,7 @@ The **University of Southern California** optical sound-effects libraries (SSE L
 - IMPACT BLLTImpt Shooting gallery hitting metal targets CS USC (hits)
 - RICOCHET BLLTRico Rifle ricochets CS USC (hits)
 - G13.2-10-Sports Car Idle (cars)
+- G31-10-Light to Medium Weight Wooden Door (hits)
 - G31-42-Metal Door with Slam (foley)
 - BODYFALL FGHTBf Fight and body falls on stone CS USC (hits)
 - BODYFALL FGHTBf Two body falls on wood CS USC (hits)
@@ -83,6 +84,7 @@ The **University of Southern California** optical sound-effects libraries (SSE L
 - SUPPRESSED GUNSupr Pistol shots with silencer CS USC (guns)
 - R11-03-Walking on Gravel (foley)
 - R11-07-Walking at a Medium Pace (foley)
+- R11-11-Running on Dirt (hits)
 - R11-13-Walking Quickly on Sidewalk (foley)
 - R11-35-High Heels on Two Surfaces (foley)
 - R11-41-Walking Up Metal Stairs (foley)
@@ -98,6 +100,7 @@ The **University of Southern California** optical sound-effects libraries (SSE L
 By **Nicholas Judy**, CC0 1.0, [Internet Archive](https://archive.org/details/designers-choice-complete).
 
 - DESTRUCTION CRASH DEBRIS DESTRCrsh-CU Car Crash Metal Glass Explosion Falling Debris (hits)
+- DESTRUCTION CRASH DEBRIS DESTRCrsh-CU Piano Crash Fall Downstairs (hits)
 - DESTRUCTION CRASH DEBRIS DESTRCrsh Car Crash Tires Screeching Metal and Glass Explosion Crash Shatter Tinkle (hits)
 - DOORS WOOD DOORWood-Samsung Galaxy Smartphone CU Close Reverberant (foley)
 - DOORS WOOD DOORWood-Samsung Galaxy Smartphone CU Shop Open Close Bells Jingle (foley)
@@ -107,6 +110,7 @@ By **Nicholas Judy**, CC0 1.0, [Internet Archive](https://archive.org/details/de
 - FIGHT IMPACT FGHTImpt-Samsung Galaxy Smartphone CU Boxing Glove Hits (hits)
 - FOOTSTEPS HUMAN FEETHmn-Samsung Galaxy Smartphone CU Cold Puddle Splashes (foley)
 - FOOTSTEPS HUMAN FEETHmn-Samsung Galaxy Smartphone CU Footsteps Leaves (foley)
+- FOOTSTEPS HUMAN FEETHmn-Samsung Galaxy Smartphone MCU Running Rocky Road (hits)
 - GLASS BREAK GLASBrk-CU Shotglass Break (hits)
 - GLASS BREAK GLASBrk Coca Cola Bottle Smash (hits)
 - MACHINES ELEVATOR MACHElev-Samsung Galaxy Smartphone CU Elevator Doors Closing Operating Opening (foley)
@@ -137,7 +141,7 @@ All the music was written for this game, note by note, in `tools/sound/songs.py`
 - **[University of Iowa Electronic Music Studios](https://theremin.music.uiowa.edu/MIS.html)**: piano, guitar, double bass, vibraphone, trumpet, trombone, saxophone, violin, cello, cymbals and hand percussion. "May be downloaded and used for any projects, without restrictions."
 - **Drums by Patrick Callan** ([one](https://archive.org/details/public_domain_drum_samples_pack_for_upcoming_2026_album), [two](https://archive.org/details/HeatDish)), Public Domain Mark. He asks to be named.
 
-The hosts, the adverts and the news were written for this game in `tools/sound/words.py`. **Nobody is speaking: the voices are made by a computer**, [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), and are not meant to sound like any real person. The stations, their frequencies, artists and shops are invented.
+The hosts, the adverts, the news and what people shout in the street were written for this game in `tools/sound/words.py` and `street.py`. **Nobody is speaking: the voices are made by a computer**, [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0), and are not meant to sound like any real person. The stations, their frequencies, artists and shops are invented.
 
 ## Looked at and left out
 

@@ -1,0 +1,14 @@
+# Midtown East: notes and credits
+
+Fifth Avenue's east side to the river, 34th to 60th Street: `js/city/landmarks/mideast.js` (Park Avenue), `mideast-42.js`, `mideast-5th.js` (and Madison), `mideast-lex.js` (Lexington, Third, the tramway), `mideast-data.js` (outlines).
+
+- **Shapes and heights** come from the City's own 3D building model and footprints (NYC Open Data, see `city.md`), cleaned by `tools/landmarks/tiers.py`. Where that model is older than the building (270 Park, 425 Park, 432 Park, One Vanderbilt), it is built from published heights and by eye, so its proportions are close, not measured.
+- **Colours, fronts, crowns and doors** are drawn from general knowledge of these buildings. No photograph, map picture or model of anyone else is used or was traced, and nothing from Google.
+- **Names on signs are ours**: Ansel & Vane, Halloway, Holliday's, O'Dowd's, Dunn & Kessler. The saw-toothed tower carries no name. The sign in the glass cube is our own pear.
+- **Art**: the clock-bearer (1853), the French Building's tiles (1927) and the Daily News front (1930) are old enough to show in our own simple version. Newer sculptures on the plazas are left out.
+
+## Not true to life
+
+- The glass cube shows its far panes as pale glass and leaves out the near ones; you cannot see the street through it, or go in.
+- The tram's cabins hang still.
+- Interiors are not built, apart from what can be seen through a window or a court.

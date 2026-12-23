@@ -40,7 +40,8 @@
     sticky:   { name: 'Door Charge', cat: 'throw', throw: 'sticky', dmg: 160, radius: 5, fuse: 0, mag: 1, reserve: 3, weight: 1 },
     smoke:    { name: 'Smoke Canister', cat: 'throw', throw: 'smoke', dmg: 0, radius: 7, fuse: 1.2, mag: 1, reserve: 3, weight: 1 },
     flash:    { name: 'Flash Can', cat: 'throw', throw: 'flash', dmg: 0, radius: 11, fuse: 1.5, mag: 1, reserve: 3, weight: 1 },
-    brick:    { name: 'Brick', cat: 'throw', throw: 'brick', dmg: 38, radius: 0, fuse: 0, mag: 1, reserve: 3, weight: 1 }
+    brick:    { name: 'Brick', cat: 'throw', throw: 'brick', dmg: 38, radius: 0, fuse: 0, mag: 1, reserve: 3, weight: 1 },
+    coin:     { name: 'Coin', cat: 'throw', throw: 'coin', dmg: 0, radius: 0, fuse: 0, mag: 1, reserve: 6, weight: 1 }
   };
   Object.keys(W.DEFS).forEach(function (k) { W.DEFS[k].id = k; });
   // where each round of a burst goes sideways (times recoil[1]): straight up, then a way you can learn; the round after the last goes on from half way

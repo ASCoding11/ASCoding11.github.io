@@ -1,18 +1,35 @@
 /*
  * Checks the Streets part: models, what stands where, solids, names, and what happens when things are hit. About 40 s.
- * Needs a web server on the repo's root:  python3 -m http.server 8971     then:  node tests/streets-check.js [low|medium|high]
+ * Needs a web server on the repo's root:  python3 -m http.server 8971     then:  node tests/streets-check.js [low|medium|high] [park|plaza]     (ALONE=1 before it: as in a browser where the worker fails)
  */
 const { chromium } = require('playwright'), q = process.argv[2] || 'low';
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 320, height: 180 } }), errs = [];
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 600)); }); p.on('pageerror', e => errs.push('PAGE ' + String(e.stack || e).slice(0, 600)));
-  await p.goto('http://127.0.0.1:' + (process.env.PORT || 8971) + '/e63334287a3deaa3/slickwater/tests/fly.html?q=' + q + '&reach=200&x=1400&y=1.7&z=3314&yaw=90&pitch=0'); await p.waitForFunction(() => window.__ready, null, { timeout: 80000, polling: 200 });
+  if (process.env.ALONE) await p.addInitScript(() => { const t = setInterval(() => { if (window.RP && RP.Pool) { RP.Pool.noWorker = true; clearInterval(t); } }, 0); });
+  await p.goto('http://127.0.0.1:' + (process.env.PORT || 8971) + '/e63334287a3deaa3/slickwater/tests/fly.html?q=' + q + '&reach=200&pitch=0&y=1.7' + (process.argv[3] === 'park' ? '&x=128&z=-2570&yaw=20' : process.argv[3] === 'plaza' ? '&x=240&z=850&yaw=0' : '&x=1400&z=3314&yaw=90') + (process.env.ALONE ? '&alone=1' : '')); await p.waitForFunction(() => window.__ready, null, { timeout: 80000, polling: 200 });
   const L = await p.evaluate(async () => {
     const P = RP.Pool, B = RP.Props, W = RP.W, C = RP.City, N = P.N, out = [], ok = (n, v, d) => out.push([!!v, n, d === undefined ? '' : String(d)]), wait = ms => new Promise(r => setTimeout(r, ms));
     const all = () => { const l = []; for (const k in P.sets) { const s = P.sets[k]; for (let i = 0; i < s.n; i++) l.push([P.models[s.a[i * N + 7]].name, s, i]); } return l; }, near = n => { const e = P.eyeU.value; return all().filter(t => t[0] === n && t[1].a[t[2] * N + 4] > 0).sort((a, b) => { const d = t => Math.hypot(t[1].a[t[2] * N] - e.x, t[1].a[t[2] * N + 2] - e.z); return d(a) - d(b); })[0]; };
+    const alone = /alone=1/.test(location.search); ok(alone ? 'without a worker the page grows the trees itself' : 'the worker grew the trees', !!P.helped !== alone); ok('far trees have their pictures', P.farRows === RP.Flora.treeNames.length && P.farU.tFC.value && P.farMesh && P.models[P.id.plane].far === 0, P.farRows + ' kinds');
     ok('every model has something in every level', P.models.every(m => m.lv.every((l, i) => l.length && (l.reduce((a, e) => a + e.tris, 0) > 0 || i === 3 || i === 0))), P.models.length + ' models');
     const A = all(); let bad = 0; A.forEach(t => { for (let k = 0; k < N; k++) if (!isFinite(t[1].a[t[2] * N + k])) bad++; }); ok('no broken numbers in what stands around', !bad && A.length > 200, A.length + ' things');
     const inRoad = A.filter(t => /^(hydrant|lamp|crook|sigpost|basket|mailbox|cart|stop)/.test(t[0]) && C.kind(t[1].a[t[2] * N], t[1].a[t[2] * N + 2]) === 0); ok('posts and boxes stand on the sidewalk, not in the road', inRoad.length <= A.length * 0.004, inRoad.length + ' in the road: ' + inRoad.slice(0, 4).map(t => t[0]).join(' '));
+    { const E = all().filter(t => RP.Subway.named.test(t[0])), at = t => { const a = t[1].a, o = t[2] * N; return [a[o], a[o + 2], a[o + 3]]; }, side = (t, d) => { const [x, z, y] = at(t); return C.height(x + Math.sin(y) * d, z + Math.cos(y) * d); }, G = all().filter(t => /^(grate|hatch)/.test(t[0]));
+      if (!/z=-2570/.test(location.search)) ok('subway entrances and grates came from the records', RP.Subway.data && E.length > 3 && G.length > 20, E.length + ' entrances, ' + G.length + ' grates'); const bad = E.filter(t => t[0] === 'subdoor' ? !(side(t, -0.7) > 2 && side(t, 0.7) === 0) : side(t, 0) > 0 || C.kind(at(t)[0], at(t)[1]) === 0); ok('stairs and lifts on the sidewalk, doors on their walls', !bad.length, bad.slice(0, 4).map(t => t[0] + ' ' + at(t).map(v => v.toFixed(1))).join(' | '));
+      ok('no grate under a building', G.every(t => side(t, 0) === 0)); }
+    if (/z=850/.test(location.search)) {
+      const T = all().filter(t => /^bistro/.test(t[0])).map(t => [t[1].a[t[2] * N], t[1].a[t[2] * N + 2]]), G = all().filter(t => t[0] === 'granite'), D = all().filter(t => t[0] === 'dock'); ok('tables on the plaza, blocks at its edge', T.length > 40 && G.length > 40, T.length + ' tables, ' + G.length + ' blocks, ' + D.length + ' docks');
+      ok('every table on the paving, none in another', T.every((a, i) => C.kind(a[0], a[1]) === 6 && T.every((b, j) => j >= i || Math.hypot(a[0] - b[0], a[1] - b[1]) > 1.9))); ok('no block or dock in the road', G.concat(D).every(t => { const k = C.kind(t[1].a[t[2] * N], t[1].a[t[2] * N + 2]); return k === 1 || k === 6 || k === 2; }));
+      const t = near('bistro0') || near('bistro1'), o = t[2] * N, r = B.hit(t[1].a[o] - 0.6, t[1].a[o + 2], 0.9, 10, 1, 0); ok('a table flies off at 10 m/s', r && t[1].a[o + 4] === 0); for (let i = 0; i < 700; i++) B.step(1 / 60); ok('and comes to rest', B.moving() === 0); return out;
+    }
+    if (/z=-2570/.test(location.search)) {
+      const K = RP.Park, G = {}, bad = [], fp = []; let nP = 0; for (let i = 0; i < 600 && K.busy(); i++) K.work(50); ok('the parks of every tile are done', !K.busy());
+      for (const k in P.sets) { if (!/^(park|tree) /.test(k)) continue; const s = P.sets[k]; for (let i = 0; i < s.n; i++) { const o = i * N, m = P.models[s.a[o + 7]].name; if (k[0] === 't' && !/w$/.test(m)) continue; nP++; G[m] = (G[m] || 0) + 1; const v = C.kind(s.a[o], s.a[o + 2]); if (v !== 4) bad.push(m + ' on ' + v); } }
+      ok('everything in the park stands on grass', nP > 5000 && !bad.length, nP + ' things' + (bad.length ? ', not: ' + [...new Set(bad)].join(', ') : '')); ok('trees, bushes, ferns, rocks, lamps and benches are there', ['oakw', 'elmw', 'bush', 'fern', 'litter', 'rock0', 'parklamp', 'parkbench'].every(m => G[m]), JSON.stringify(G));
+      const T0 = Object.values(C.tiles).filter(t => t.pkLamp && t.pkLamp.length), set = t => { const s = P.set(); K.trees(t, s); return s.n; }; ok('a tile grows the same trees again', T0.length && T0.every(t => set(t) === set(t))); { const t = T0[0], n = set(t); K.OFF.push([t.x0, t.z0, t.x0 + 256, t.z0 + 256]); const m = set(t); K.OFF.pop(); ok('a place marked OFF gets no trees', n > 0 && m === 0 && set(t) === n, n + ' trees, then ' + m); } ok('its lamps and benches are solid', T0.some(t => t.pkBoxes && t.pkBoxes.length > 5));
+      ok('nothing stands on the open lawns', all().filter(t => { const a = t[1].a, o = t[2] * N; return /w$/.test(t[0]) && Math.hypot((a[o] - 130) / 95, (a[o + 2] + 3078) / 125) < 0.9; }).length === 0); return out;
+    }
     ok('signals, names and one way signs came from the street network', near('sighead') && near('blade') && near('pedhead'));
     B.frame(0.6, 0.6); await wait(300); const bl = near('blade'), w = bl[2] * N; ok('the nearest street name is written', bl[1].a[w + 8] > 0);
     for (let i = 0; i < 100 && !Object.keys(C.tiles).some(k => C.tiles[k].stBoxes && C.tiles[k].stBoxes.length); i++) await wait(100); ok('solid things are in the world', W.boxes.length > 100, W.boxes.length + ' boxes');

@@ -240,12 +240,19 @@
     const x = IW.clamp(Wd / 2 - (tall ? (wi + gap + ww) / 2 : wi + gap / 2), L, Math.max(L, R - wi - gap - ww));
     return { xi: x, wi, xw: x + wi + gap, ww, y: band ? band[2] : Ht - h - 10 * k };
   }
+  /* on a ship the speed is told over the deck: she does some 40 km/h herself, and that on the dial of an aircraft standing still
+     looks like a fault. In the two seconds after the launch it goes over to the speed through the air. */
+  let lead = 0, leadT = 0;
+  function dial(P) {
+    if (!P.grounded && P.state !== 'rearm') return P.speed - lead * IW.clamp(1 - (IW.time - leadT) / 2, 0, 1);
+    const v = P.deck ? P.vel.distanceTo(P.deck.vel) : P.speed; lead = Math.max(0, P.speed - v); leadT = IW.time; return v;
+  }
   function instruments(P) {
     const touch = IW.touch, D = touch && dash(), w = touch ? D.wi : 190 * k, h = 112 * k, tight = w < 189 * k;
     const x = touch ? D.xi : 22 * k, y = touch ? D.y : Ht - h - 22 * k, x2 = x + w * 100 / 190;
     panel(x, y, w, h);
-    const sp = Math.round(P.speed * 3.6), alt = Math.max(0, Math.round(P.pos.y - Math.max(0, W().landAt(P.pos.x, P.pos.z)))), vs = P.vel.y;
-    txt(T('SPD'), x + 10 * k, y + 18 * k, 12, COL.dim); txt(sp + '', x + 10 * k, y + 48 * k, 30, P.speed < 45 ? COL.warn : COL.ink, 'left', true); txt('km/h', x + 10 * k, y + 62 * k, 11, COL.dim);
+    const sp = Math.round(dial(P) * 3.6), alt = Math.max(0, Math.round(P.pos.y - Math.max(0, W().landAt(P.pos.x, P.pos.z)))), vs = P.vel.y;
+    txt(T('SPD'), x + 10 * k, y + 18 * k, 12, COL.dim); txt(sp + '', x + 10 * k, y + 48 * k, 30, P.speed < 45 && !P.grounded ? COL.warn : COL.ink, 'left', true); txt('km/h', x + 10 * k, y + 62 * k, 11, COL.dim);
     txt(T('ALT'), x2, y + 18 * k, 12, COL.dim); txt(alt + '', x2, y + 48 * k, 30, alt < 100 && vs < -10 ? COL.warn : COL.ink, 'left', true); txt('m  ' + (vs >= 0 ? '+' : '') + vs.toFixed(0), x2, y + 62 * k, 11, COL.dim);
     // throttle bar
     const by = y + 74 * k, bw = w - 20 * k; g.fillStyle = 'rgba(228,224,210,.15)'; g.fillRect(x + 10 * k, by, bw, 6 * k); g.fillStyle = COL.brass; g.fillRect(x + 10 * k, by, bw * P.throttle, 6 * k);
@@ -366,6 +373,13 @@
     if (d && d !== 'enemy' && !P.launched && P.ammo <= 0 && !P.bombs && P.gearWant < 0.5 && !home) return prompt(touch ? '' : 'L', touch ? 'Out of rounds: hold Land to land and rearm' : 'Out of rounds: hold to land and rearm');
     if (d && d !== 'enemy' && (P.gear > 0.5 && !P.launched || home)) return prompt(touch ? '' : 'L', T(touch ? 'Hold Land to auto-land on {deck}' : 'Hold to auto-land on {deck}', { deck: T(d.name || 'the deck') }));
     if (!P.grounded && P.gear > 0.9 && P.pos.y > 150 && !home) return raise();
+    if (rocketTime(P)) return prompt(touch ? '' : 'R', touch ? 'Rockets: tap Rkt when the two small arrows turn gold' : 'Rockets: fire when the two small arrows turn gold');
     prompt(null);
+  }
+  // rockets are taught where they first matter: in Dawn Strike (def.teach), until it has been won once, with an enemy ship close in
+  // front of you, until you fire one
+  function rocketTime(P) {
+    const M = IW.mission; if (!M.def || M.def.teach !== 'rockets' || !P.rockets || M.stats.rockets || (IW.save.missions[M.def.id] || {}).done) return false;
+    const f = P.fwd(); return IW.units.ships.some(s => { if (!s.alive || s.team === 'blue') return false; const d = s.pos.distanceTo(P.pos); return d > 250 && d < 1500 && s.pos.clone().sub(P.pos).dot(f) > d * 0.9; });
   }
 })();

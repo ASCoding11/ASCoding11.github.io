@@ -1,0 +1,12 @@
+// The end of a job: on foot and at the wheel, with its medals; and a card that comes after it has none.   OUT=/tmp/d_ node tests/play.js tests/screens/done.js
+const wait = ms => p.waitForTimeout(ms), is = (n, ok, x) => log((ok ? 'ok   ' : 'BAD  ') + n + (x == null ? '' : '  ' + JSON.stringify(x)));
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1010, 1700, 3.1); __RP__.sim(10); });
+for (const car of [false, true]) {
+  await ev(car => { if (car) { const P = RP.G.player; RP.Vehicles.enter(P, RP.Vehicles.spawn('saloon', P.pos.x, P.pos.z, 1.57)); } RP.Run.start('lunch-rush', 0); RP.HUD.cardT = 0.01; __RP__.sim(4); const mm = RP.Run.cur; mm.tips = 3; mm.spotted = true; mm.step = mm.def.steps.length - 1; window._c = mm.def.steps[mm.step].check; }, car);
+  // the last step's own check says yes, as when it is played
+  await ev(() => { const mm = RP.Run.cur, s = mm.def.steps[mm.step], c = s.check, e = s.enter, t = s.done; s.check = () => true; try { for (let i = 0; i < 30 && RP.Run.cur; i++) __RP__.step(1); } finally { s.check = c; } }); await ev(() => __RP__.sim(4)); await wait(1300); await shot(car ? 'car' : 'foot');
+  is('job done, with three medals' + (car ? ', at the wheel' : ''), await ev(() => { const c = document.getElementById('card'), r = c.getBoundingClientRect(); return !RP.Run.cur && c.querySelectorAll('.medal').length === 3 && +getComputedStyle(c).opacity > 0.9 && r.right <= innerWidth && r.bottom < innerHeight; }), await ev(() => document.getElementById('card').innerText));
+  if (car) is('clear of the speed and the radio', await ev(() => { const c = document.getElementById('card'), sp = document.getElementById('speed').getBoundingClientRect(), t = document.getElementById('radioTag'); return [...c.children].every(k => { const r = k.getBoundingClientRect(); return !(r.width && sp.left < r.left + 60 && sp.right > r.left && sp.top < r.bottom && sp.bottom > r.top); }) && (!t || +getComputedStyle(t).opacity < 0.1); }));
+  is('it covers no button', await ev(() => { const r = document.getElementById('cardMedals').getBoundingClientRect(); return ![...document.querySelectorAll('#touch button')].some(o => { const q = o.getBoundingClientRect(); return o.offsetParent && q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }); }));
+}
+await ev(() => RP.HUD.card('Knocked out', 'They patched you up', '', 2)); is('the next card has none', await ev(() => !document.querySelector('#card .medal')));

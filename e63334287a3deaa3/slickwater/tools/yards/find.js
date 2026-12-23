@@ -48,4 +48,6 @@ for (const cls of Object.keys(WANT).map(Number)) {
   }
   console.log(cls, 'patches', stat[cls][0], 'rectangles', stat[cls][1], 'on a street', stat[cls][2], 'estate', stat[cls][3], process.uptime().toFixed(0) + 's');
 }
+// places a mission, a room or the map names: nothing solid of ours within 5 m of them (run this again when the story moves)
+{ const G = path.join(__dirname, '../../js'), keep = [], files = ['places.js', 'stand.js', 'missions.js', ...['story', 'rooms'].flatMap(d => fs.readdirSync(G + '/' + d).filter(f => /\.js$/.test(f)).map(f => d + '/' + f))]; for (const f of files) { if (!fs.existsSync(G + '/' + f)) continue; const s = fs.readFileSync(G + '/' + f, 'utf8'); for (const m of s.matchAll(/x: *(-?[\d.]+), *z: *(-?[\d.]+)/g)) if (Math.abs(m[1]) + Math.abs(m[2]) > 60) keep.push(+m[1], +m[2]); for (const m of s.matchAll(/door: *\[(-?[\d.]+), *(-?[\d.]+)/g)) keep.push(+m[1], +m[2]); } out.keep = keep; console.log('places kept free', keep.length / 2); }
 fs.mkdirSync(path.join(__dirname, '../../assets/yards'), { recursive: true }); fs.writeFileSync(path.join(__dirname, '../../assets/yards/lots.json'), JSON.stringify(out));

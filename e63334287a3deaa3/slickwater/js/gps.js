@@ -37,8 +37,8 @@
 
   // ------------------------------------------------------------------ the route
   function flip(w) { var P = [], i; for (i = w.P.length - 2; i >= 0; i -= 2) P.push(w.P[i], w.P[i + 1]); return { P: P, L: w.L, E: w.E.slice().reverse().map(function (q) { return [q[0], -q[1]]; }) }; }
-  S.find = function (x0, z0, x1, z1, foot) {
-    var a = RP.Roads.route(x0, z0, x1, z1), b, i; if (foot) { b = RP.Roads.route(x1, z1, x0, z0); if (b && (!a || b.L < a.L - 5)) a = flip(b); } if (!a || a.P.length < 4) return null;
+  S.find = function (x0, z0, x1, z1, foot, y0, y1) {
+    var a = RP.Roads.route(x0, z0, x1, z1, y0, y1), b, i; if (foot) { b = RP.Roads.route(x1, z1, x0, z0, y1, y0); if (b && (!a || b.L < a.L - 5)) a = flip(b); } if (!a || a.P.length < 4) return null;
     var P = a.P, s = [0]; for (i = 2; i < P.length; i += 2) s.push(s[s.length - 1] + Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1])); return { P: P, S: s, L: s[s.length - 1], turns: turns(a, P, s), to: { x: x1, z: z1 }, foot: !!foot };
   };
   function yawAt(q, end) { var e = q[0], d = q[1], l = Math.min(9, e.L / 2), s = end === (d > 0) ? e.L - l : l, a = RP.Roads.at(e, s, 0, _a); return d > 0 ? a.yaw : a.yaw + Math.PI; }
@@ -48,7 +48,7 @@
     for (i = 1; i < E.length; i++) {
       var w = M.wrap(yawAt(E[i], false) - yawAt(E[i - 1], true)), n = RP.Roads.N[E[i - 1][1] > 0 ? E[i - 1][0].b : E[i - 1][0].a], b = 1e9, at = from; if (Math.abs(w) < 0.62) continue;
       for (j = from; j < Sm.length; j++) { var d = Math.hypot(P[j * 2] - n.x, P[j * 2 + 1] - n.z); if (d < b) { b = d; at = j; } else if (d > b + 200) break; } from = at;
-      var nm = '', k; for (k = i; k < Math.min(i + 3, E.length) && !nm; k++) nm = clean(E[k][0].name); var last = out[out.length - 1], dir = w > 0 ? 'left' : 'right';
+      var nm = '', k; for (k = i; k < Math.min(i + 3, E.length) && !nm; k++) nm = S.nice(clean(E[k][0].name)); var last = out[out.length - 1], dir = w > 0 ? 'left' : 'right';
       if (last && Sm[at] - last.s < 22 && last.dir === dir) { last.dir = 'uturn'; last.name = nm; continue; }                       // (two lefts across a median are a turn back)
       out.push({ s: Sm[at], dir: Math.abs(w) > 2.6 ? 'uturn' : dir, name: nm, x: n.x, z: n.z });
     }
@@ -56,6 +56,10 @@
   }
   function clean(n) { return !n || n === 'Alley' || n === 'Unnamed St' || n === 'Connector' || /Entrance|Exit| Rp | Ramp/.test(n) ? '' : n; }
   S.clean = clean;
+  // 'W 45 St' is how the signs in the street have it; on the screen it reads 'W 45th St', '6th Ave'
+  var said = {}; function th(n) { var a = n % 100, b = n % 10; return n + (a > 10 && a < 14 ? 'th' : b === 1 ? 'st' : b === 2 ? 'nd' : b === 3 ? 'rd' : 'th'); }
+  S.nice = function (n) { return said[n] || (said[n] = !n ? '' : /^Ed Koch|^Queensboro/.test(n) ? 'Queensboro Bridge' : n.replace(/\b(\d+)(?= (St|Av|Pl|Dr)\b)/, function (a) { return th(+a); }).replace(/\bAv\b/, 'Ave').replace('Mac Dougal', 'MacDougal')); };
+  S.corner = function (x, z) { return (RP.Roads.corner(x, z) || '').split(' & ').map(S.nice).join(' & '); };
 
   var askT = 0, offT = 0, idx = 0, drawn = -1, forId = null, wasCar = false;
   // where you are on the line: only a little way on from where you were, so that a loop doesn't jump
@@ -77,10 +81,10 @@
     if (!g) { if (S.way) drop(); S.left = 0; forId = null; return; }
     var far = Math.hypot(g.x - at.x, g.z - at.z), id = g.mark ? g.mark.id : 'obj', w = S.way;
     if (forId !== id) { forId = id; askT = 0; drop(); w = null; }
-    if (far < (car ? 24 : 34)) { drop(); S.left = far; return; }
+    if (far < (car ? 24 : 34) || car && p.vehicle.ty.water) { drop(); S.left = far; return; }
     var off = w ? follow(w, at.x, at.z) : 0; offT = w && off > (car ? 26 : 45) ? offT + dt : 0;
     var moved = w && Math.hypot(w.to.x - g.x, w.to.z - g.z) > 14;
-    if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car); if (w) follow(w, at.x, at.z); }
+    if (askT <= 0 && (!w || moved || offT > 0.5 || (car !== wasCar && w.foot === car))) { askT = moved ? 1.6 : 2.2; offT = 0; idx = 0; drawn = -1; S.way = w = S.find(at.x, at.z, g.x, g.z, !car, at.y, g.y); if (w) follow(w, at.x, at.z); }
     wasCar = car; if (!w) { S.left = far; S.next = null; return; }
     S.left = Math.max(far * 0.98, w.L - S.at + Math.hypot(w.P[w.P.length - 2] - g.x, w.P[w.P.length - 1] - g.z)); S.next = null;
     for (var i = 0; i < w.turns.length; i++) if (w.turns[i].s > S.at - 7) { S.next = w.turns[i]; S.next.d = Math.max(0, S.next.s - S.at); break; }
@@ -126,7 +130,7 @@
   // ------------------------------------------------------------------ where you are
   var hereT = 0;
   function where(dt) {
-    if ((hereT -= dt) > 0) return; hereT = 0.4; var p = G.player.pos, a = clean(RP.Roads.name(p.x, p.z)), b = S.zone(p.x, p.z), wet = RP.City.kind(p.x, p.z) === 255; if (wet && !RP.Roads.deck(p.x, p.z, p.y + 1)) a = '';
+    if ((hereT -= dt) > 0) return; hereT = 0.4; var p = G.player.pos, a = S.nice(clean(RP.Roads.name(p.x, p.z))), b = S.zone(p.x, p.z), wet = RP.City.kind(p.x, p.z) === 255; if (wet && !RP.Roads.deck(p.x, p.z, p.y + 1)) a = '';
     if (a !== S.street) { S.street = a; RP.emit('street', a); } if (b !== S.district) { S.district = b; RP.emit('district', b); }
   }
   RP.sys.add('gps', { order: 89, init: build, start: function () { drop(); forId = null; hereT = askT = 0; }, clear: function () { drop(); S.goal = null; S.street = S.district = ''; if (chev) chev.visible = spot.visible = false; },

@@ -1,0 +1,137 @@
+/*
+ * The houses of the Villages and the Lower East Side (on top of villagekit.js): brick and brownstone rows with stoops, tenements with fire
+ * stairs, shop fronts. V.house(k, o, near) draws the front of one, from its shell (near false) and from its detail (near true):
+ *
+ *   o.a, o.b     its left and right end as you stand before it · o.H to the top of the cornice · o.n windows across · o.st floors over the street or the stoop
+ *   o.c          the wall (V.WALLS): red deep orange buff tan brown grey white cream pink dark lime
+ *   o.t          'fed' Federal (about 1800 to 1835: low, dormers, flat stone lintels, a fan light) · 'greek' (to 1850: columns or pilasters at the door,
+ *                a dentil cornice) · 'ital' (to 1870: a hood on brackets over the door, caps over the windows, a cornice on brackets) · 'neo' (to 1885: the same, all
+ *                corners) · 'queen' (1880s: arches, bands, a stepped top) · 'ren' (from 1890: tenements in light brick, keystones, a heavy cornice) · 'ten' a plain tenement
+ *   o.bh         the stoop's height (0: the door is on the street) · o.door which window the door stands under · o.tr paint of the cornice (V.TRIMS)
+ *   o.shop       { c: paint (V.PAINTS), name, ink, aw: awning, blade: words on a hanging sign, two: a second one beside it } a shop front instead of the ground floor
+ *   o.dorm       how many dormers · o.esc fire stairs · o.shut shutters · o.six panes six over six · o.port columns at the door · o.vine ivy
+ *
+ * Its solid stoop and columns: V.houseSolid(k, o), once, in the shell.
+ */
+(function () {
+  'use strict';
+  var L = RP.Landmarks, S = L.style, V = RP.Villages, P0 = { plain: true };
+  V.LOOK = {}; function look(n, o, from) { S(n, o, from); V.LOOK[n] = Object.assign({}, V.LOOK[from] || { bay: 2.4, fh: 3.3 }, o); return n; }
+  V.look = look;
+  V.WALLS = { red: ['brick', '#7b594f'], deep: ['brick', '#634a43'], orange: ['brick', '#8e6c5d'], buff: ['brickbuff', '#a09280'], tan: ['brickbuff', '#877868'], brown: ['stone', '#665248'], grey: ['stucco', '#8c8e8d'], white: ['stucco', '#c9c6bd'], cream: ['stucco', '#bcb094'], pink: ['stucco', '#b08a7e'], dark: ['stucco', '#404243'], lime: ['stone', '#b5aa94'] };
+  V.wallset = function (c, tex, wall, mu, more) {
+    var n = 'h' + c; mu = mu || '#d5d2c8'; look(n + 'W', Object.assign({ kind: 1, bay: 2.4, fh: 3.3, w: 1.04, h: 1.95, sill: 0.7, dep: 0.17, px: 1, py: 2, fr: 0.07, tex: tex, wall: wall, mu: mu, bl: 0.5, lit: 0.9, e: 0.25, rough: 0.9 }, more));
+    look(n + 'G', { px: 3, py: 4, fr: 0.045 }, n + 'W'); look(n + 'A', { kind: 5 }, n + 'W'); look(n + 'L', { fh: 3.8, h: 2.6, sill: 0.42 }, n + 'W'); look(n + 'M', { fh: 3.8, h: 2.6, sill: 0.42, px: 3, py: 6, fr: 0.045 }, n + 'W'); S(n + 'P', { kind: 0 }, n + 'W'); return n;
+  };
+  Object.keys(V.WALLS).forEach(function (c) { V.wallset(c, V.WALLS[c][0], V.WALLS[c][1], /white|cream|lime|buff/.test(c) ? '#3c3a36' : null); });
+  V.TRIMS = { black: '#232526', brown: '#46332a', green: '#30463b', cream: '#b7ab91', white: '#cfccc2', grey: '#7f8482', red: '#5c2b24', rust: '#6b4a3c' };
+  Object.keys(V.TRIMS).forEach(function (c) { S('t' + c, { kind: 0, tex: 'stucco', wall: V.TRIMS[c], rough: 0.6, grit: 0.6 }); }); S('tstone', { kind: 0, tex: 'stone', wall: '#a79c87', rough: 0.85 });
+  // shop paints: G the glass of the front, P its wood
+  V.PAINTS = { black: '#1f2122', green: '#26443a', red: '#7c241d', blue: '#2b4660', navy: '#1f2a3c', white: '#cbc8be', wood: '#6a4a32', cream: '#bfb293', yellow: '#c0922f', teal: '#3c6a69', pink: '#b9707a', grey: '#6f7473' };
+  Object.keys(V.PAINTS).forEach(function (c) { S('s' + c + 'G', { kind: 1, bay: 1.7, fh: 3.6, w: 1.56, h: 2.1, sill: 0.62, dep: 0.12, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: V.PAINTS[c], mu: V.PAINTS[c], bl: 0, lit: 3, rough: 0.5, grit: 0.4, e: 0.1 }); S('s' + c + 'P', { kind: 0 }, 's' + c + 'G'); });
+  ['Red #a3281f', 'Green #24513c', 'Navy #22304a', 'White #d6d2c6', 'Black #202122', 'Yellow #d0a437', 'Orange #c4602c', 'Teal #2f7470', 'Wine #5d1f2a'].forEach(function (c) { c = c.split(' '); S('aw' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.95, grit: 0.35 }); });
+  S('awStripe', { kind: 2, bay: 0.5, fh: 50, h: 0, w: 0, mw: 0.25, wall: '#d9d4c6', sp: '#d9d4c6', mu: '#a3281f', tex: 'stucco', grit: 0.3, e: 0 }); S('vIvy', { kind: 0, tex: 'stucco', wall: '#3c4634', rough: 1, grit: 1 }); S('vShut', { kind: 2, bay: 0, fh: 0.09, h: 0.03, mw: 0, wall: '#1f2b26', sp: '#121a17', tex: 'stucco', grit: 0.3, e: 0 });
+
+  // where everything on a front sits
+  function lay(o) {
+    if (o._l) return o._l; var len = Math.hypot(o.b[0] - o.a[0], o.b[1] - o.a[1]), n = o.n, e = Math.min(0.32, len * 0.05), t = o.t || 'ital', c = 'h' + (o.c || 'red'), hc = o.hc || { fed: 0.4, greek: 0.75, ital: 1.0, neo: 1.0, queen: 1.1, ren: 1.35, ten: 1.1 }[t], bh = o.bh || 0, g = o.shop ? o.g || 3.7 : bh, top = o.H - hc, st = o.st, i, y = g, F = [], six = o.six == null ? t === 'fed' || t === 'greek' : o.six;
+    if (!o.shop && bh) F.push([0, bh, six ? 'G' : 'W', 'base']); var w = []; for (i = 0; i < st - (o.shop ? 1 : 0); i++) w.push(o.shop || !bh ? 1 : i === 0 ? 1.2 : i === st - 1 ? 0.88 : 1); if (!w.length) w = [1]; var s = w.reduce(function (a, b) { return a + b; }, 0);
+    w.forEach(function (v, i) { var h = (top - g) * v / s, arch = o.arch && (o.arch === true || o.arch.indexOf(i) >= 0); F.push([y, y + h, arch ? 'A' : v > 1.1 ? (six ? 'M' : 'L') : six ? 'G' : 'W', i === 0 && !o.shop ? 'door' : 'up']); y += h; });
+    if (o.side) { F.forEach(function (f) { f[3] = 'up'; if (f[2] === 'L') f[2] = 'W'; if (f[2] === 'M') f[2] = 'G'; }); if (o.shop) F.unshift([0, g, six ? 'G' : 'W', 'up']); }
+    return (o._l = { len: len, n: n, e: e, bw: (len - 2 * e) / n, t: t, c: c, hc: hc, g: g, top: top, F: F, di: o.side ? -1 : o.door == null ? 0 : o.door, tr: 't' + (o.tr || { fed: 'white', greek: 'white', ital: 'brown', neo: 'black', queen: 'red', ren: 'cream', ten: 'green' }[t]), st: o.stone || (t === 'fed' || t === 'greek' ? 'tstone' : /red|deep|orange/.test(o.c || 'red') ? 'vBrown' : c + 'P') });
+  }
+  V.lay = lay;
+  function each(l, f, F) { var k = V.LOOK[l.c + f[2]], q = (f[1] - f[0]) / k.fh, y0 = f[0] + k.sill * q, y1 = y0 + k.h * q, w = k.w * l.bw / k.bay, i; for (i = 0; i < l.n; i++) if (f[3] !== 'door' && f[3] !== 'base' || i !== l.di) F(l.e + (i + 0.5) * l.bw, w, y0, y1, i, f[2] === 'A'); }
+
+  V.shop = function (k, x0, x1, g, o, near) {
+    var c = 's' + (o.c || 'black'), len = x1 - x0, n = Math.max(2, Math.round(len / 1.75)), bw = (len - 0.2) / n, d = o.d == null ? (n / 2 | 0) : o.d, i, x;
+    if (!near) { k.wall(x1, 0, x0, 0, 0, g, c + 'G', { n: n, fl: 1 }); if (o.aw && !o.flat) V.awning(k, x0 + 0.15, x1 - 0.15, g - 0.95, 1.15, 'aw' + o.aw, { h: 0.62 }); return; }
+    V.slab(k, x0, x1, g - 0.9, g - 0.22, 0.16, c + 'P', { under: true }); V.run(k, x0, x1, g - 0.24, [[0.16, 0], [0.3, 0.1], [0.3, 0.2], [0, 0.24]], c + 'P'); [x0 + 0.1, x1 - 0.1].forEach(function (x) { V.slab(k, x - 0.1, x + 0.1, 0, g - 0.9, 0.14, c + 'P'); }); V.slab(k, x0, x1, 0, 0.5, 0.1, c + 'P');
+    for (i = 1; i < n; i++) V.slab(k, x0 + 0.1 + i * bw - 0.05, x0 + 0.1 + i * bw + 0.05, 0.5, g - 0.9, 0.07, c + 'P', { top: false }); x = x0 + 0.1 + (d + 0.5) * bw; V.slab(k, x - 0.75, x + 0.75, 0, 0.16, 0.5, 'tstone'); k.quad([x - 0.5, 0.16, 0.11], [x + 0.5, 0.16, 0.11], [x + 0.5, 2.5, 0.11], [x - 0.5, 2.5, 0.11], 'vDoor');
+    if (o.name) { var h = Math.min(0.36, 0.86 * len / V.width(o.name, 1)); if (o.neon) V.text(k, o.name, (x0 + x1) / 2, g - 0.56 - h / 2, h, 0.24, o.neon, { neon: 0.022 }); else V.text(k, o.name, (x0 + x1) / 2, g - 0.56 - h / 2, h, 0.175, o.ink || (/white|cream|yellow|pink/.test(o.c || '') ? 'vBlack' : 'vCream'), { w: 0.95 }); }
+    if (o.blade) { x = o.bx == null ? x1 - 0.25 : o.bx; var q = o.blade.length * 0.26 + 0.25; [-1, 1].forEach(function (s) { V.blade(k, x, g + 0.2, 0.35, o.blade, 0.2, s, o.bs || 'vBlack', o.bi || 'vCream', q); }); k.tube([[x, g + 0.35 + q, 0], [x, g + 0.35 + q, 1.0]], 0.025, 4, 'vIron'); }
+    if (o.warm) for (i = 0; i < n; i++) V.lantern(k, x0 + 0.1 + (i + 0.5) * bw, g - 0.16, 0.42, 0.3, 'vIron');
+  };
+  // an upright sign standing out from the wall at x, its two faces seen along the street; words one letter under the other
+  V.blade = function (k, x, y, z, words, h, side, s, ink, H, o) {
+    o = o || {}; var w = o.w || h * 1.7, H2 = H || words.length * h * 1.28 + 0.2, X = x + side * 0.06, n = [side, 0, 0]; k.quad(side > 0 ? [X, y, z + w] : [X, y, z], side > 0 ? [X, y, z] : [X, y, z + w], side > 0 ? [X, y + H2, z] : [X, y + H2, z + w], side > 0 ? [X, y + H2, z + w] : [X, y + H2, z], s, P0);
+    if (side > 0) { k.quad([X - 0.12, y, z + w], [X, y, z + w], [X, y + H2, z + w], [X - 0.12, y + H2, z + w], s, P0); } var u = h / 6, C = z + w / 2; words.split('').forEach(function (c, i) { var Y = y + H2 - (i + 1) * (H2 - 0.1) / words.length + h * 0.14; (V.glyphs[c] || []).forEach(function (l) { l = l.map(function (p) { return [X + side * (o.neon ? 0.05 : 0.015), Y + p[1] * u, C - side * (p[0] - 2) * u]; }); if (o.neon) k.tube(l, o.neon, 4, ink); else for (var j = 0; j + 1 < l.length; j++) { var a = l[j], b = l[j + 1], dy = b[1] - a[1], dz = b[2] - a[2], q = Math.hypot(dy, dz) || 1, f = u * 0.55, py = dz / q * f, pz = -dy / q * f; k.poly([[a[0], a[1] + py, a[2] + pz], [a[0], a[1] - py, a[2] - pz], [b[0], b[1] - py, b[2] - pz], [b[0], b[1] + py, b[2] + pz]], ink, { n: n }); } }); }); return k;
+  };
+
+  V.house = function (k, o, near) {
+    var l = lay(o), len = V.front(k, o.a, o.b), c = l.c, x = l.e + (l.di + 0.5) * l.bw, i, j, H = o.H, hc = l.hc, t = l.t, P = c + 'P', bh = o.bh || 0, dw = Math.min(1.15, l.bw * 0.62), D = o.depth || 11;
+    if (!near) {
+      l.F.forEach(function (f, i) { var s = c + f[2]; if (f[3] === 'up') { k.wall(len, 0, 0, 0, f[0], f[1], s, { n: l.n, e: l.e, fl: 1 }); return; } var x0 = l.e + l.di * l.bw, x1 = x0 + l.bw, w = f[3] === 'base' && t !== 'fed' ? (o.c === 'brown' ? c + f[2] : 'hbrown' + f[2]) : s;
+        if (l.di) k.wall(x0, 0, l.e, 0, f[0], f[1], w, { n: l.di, e: 0, fl: 1 }); if (l.di < l.n - 1) k.wall(len - l.e, 0, x1, 0, f[0], f[1], w, { n: l.n - 1 - l.di, e: 0, fl: 1 }); w = w.slice(0, -1) + 'P'; k.wall(l.e, 0, 0, 0, f[0], f[1], w); k.wall(len, 0, len - l.e, 0, f[0], f[1], w); k.wall(x1, 0, x0, 0, f[0], f[1], w);
+        if (f[3] === 'door') k.quad([x - dw / 2, bh + 0.1, 0.02], [x + dw / 2, bh + 0.1, 0.02], [x + dw / 2, bh + 2.7, 0.02], [x - dw / 2, bh + 2.7, 0.02], 'vDoor'); });
+      if (o.shop && !o.side) { var hw = o.shop.half ? len * o.shop.half : len; V.shop(k, 0, hw, l.g, o.shop, false); if (hw < len) { if (o.shop.two) V.shop(k, hw, len, l.g, o.shop.two, false); else { k.wall(len, 0, hw, 0, 0, l.g, P); k.quad([(hw + len) / 2 - 0.55, 0.15, 0.03], [(hw + len) / 2 + 0.55, 0.15, 0.03], [(hw + len) / 2 + 0.55, 2.7, 0.03], [(hw + len) / 2 - 0.55, 2.7, 0.03], 'vDoor'); } } }
+      k.wall(len, 0, 0, 0, l.top, H, t === 'queen' ? P : l.tr); if (t === 'queen') { V.run(k, 0, len, l.top, [[0, 0], [0.1, 0.12], [0.1, 0.4], [0.24, 0.5], [0.24, hc - 0.1], [0.32, hc], [0, hc]], P); } else V.run(k, 0, len, l.top, V.crown(hc, { fed: 0.35, greek: 0.45, ital: 0.75, neo: 0.7, ren: 0.95, ten: 0.75 }[t]), l.tr);
+      if (o.dorm) { var y1 = H + Math.min(2.7, D * 0.24), m = -D / 2; k.quad([0, H - 0.05, 0.2], [len, H - 0.05, 0.2], [len, y1, m], [0, y1, m], 'vSlate', P0); k.quad([len, H, -D], [0, H, -D], [0, y1, m], [len, y1, m], 'vSlate', P0); k.poly([[len, H, 0], [len, H, -D], [len, y1, m]], P); k.poly([[0, H, -D], [0, H, 0], [0, y1, m]], P); for (i = 0; i < o.dorm; i++) V.dormer(k, len * (i + 0.5) / o.dorm, H + 0.15, 1.35, 1.35, -0.45, l.tr, { d: 2.2, ped: 0.45 }); [0.4, len - 0.4].forEach(function (x, i) { if (i === (o.seed || 0) % 2) k.box(x, m, 0.7, 1.4, y1 - 0.8, y1 + 1.3, P, P0); }); }
+      if (o.mans) { var h2 = o.mans; k.quad([0, H, 0.05], [len, H, 0.05], [len, H + h2, -0.9], [0, H + h2, -0.9], 'vSlate', P0); [0, len].forEach(function (x, j) { k.poly([[x, H, 0.05], [x, H + h2, -0.9], [x, H + h2, -5], [x, H, -5]], P, { n: [j ? 1 : -1, 0, 0] }); }); k.quad([0, H + h2, -0.9], [len, H + h2, -0.9], [len, H + h2, -D], [0, H + h2, -D], 'vTar', P0); k.quad([len, H, -D], [0, H, -D], [0, H + h2, -D], [len, H + h2, -D], P, P0); for (i = 0; i < l.n; i++) V.dormer(k, l.e + (i + 0.5) * l.bw, H + 0.25, 1.25, h2 - 0.8, 0.02, l.tr, { d: 0.9, ped: 0.3 }); V.run(k, 0, len, H + h2 - 0.2, [[-0.9, 0], [-0.7, 0.12], [-0.7, 0.28], [-1.1, 0.28]], l.tr); }
+      return len;
+    }
+    // ---- windows' stones, sills, shutters
+    var s = l.st; l.F.forEach(function (f) { each(l, f, function (x, w, y0, y1, i, arch) {
+      V.slab(k, x - w / 2 - 0.1, x + w / 2 + 0.1, y0 - 0.13, y0, t === 'fed' ? 0.07 : 0.12, s, { under: true }); if (f[3] === 'base') { for (j = 0; j < 4; j++) V.stroke(k, x - w / 2 + (j + 0.5) * w / 4, y0, x - w / 2 + (j + 0.5) * w / 4, y1, 0.025, 0.04, 'vIron'); return; }
+      if (arch) { V.ring(k, x, y1 - w / 2, w, 0.17, 0.08, s, { n: 6, inner: false, key: t !== 'queen' }); }
+      else if (t === 'fed') V.slab(k, x - w / 2 - 0.13, x + w / 2 + 0.13, y1, y1 + 0.24, 0.045, s, { under: true });
+      else if (t === 'greek') { V.slab(k, x - w / 2 - 0.13, x + w / 2 + 0.13, y1, y1 + 0.2, 0.05, s, { under: true, top: false }); V.slab(k, x - w / 2 - 0.17, x + w / 2 + 0.17, y1 + 0.2, y1 + 0.28, 0.11, s, { under: true }); }
+      else if (t === 'ital') { V.slab(k, x - w / 2 - 0.12, x + w / 2 + 0.12, y1, y1 + 0.24, 0.07, s, { under: true, top: false }); V.slab(k, x - w / 2 - 0.22, x + w / 2 + 0.22, y1 + 0.24, y1 + 0.36, 0.21, s, { under: true }); if (f[3] === 'door' || o.rich) [-1, 1].forEach(function (q) { V.slab(k, x + q * (w / 2 + 0.05) - 0.06, x + q * (w / 2 + 0.05) + 0.06, y1 - 0.1, y1 + 0.24, 0.15, s, { under: true, top: false }); V.slab(k, x + q * (w / 2 + 0.07) - 0.06, x + q * (w / 2 + 0.07) + 0.06, y0, y1 - 0.1, 0.06, s, { top: false }); }); }
+      else if (t === 'neo') { V.slab(k, x - w / 2 - 0.2, x + w / 2 + 0.2, y1, y1 + 0.3, 0.1, s, { under: true }); [-1, 1].forEach(function (q) { V.slab(k, x + q * (w / 2 + 0.11) - 0.09, x + q * (w / 2 + 0.11) + 0.09, y1 - 0.3, y1, 0.1, s, { under: true, top: false }); }); k.poly([[x - w / 2, y1 + 0.3, 0.06], [x + w / 2, y1 + 0.3, 0.06], [x, y1 + 0.46, 0.06]], s); }
+      else { V.slab(k, x - w / 2 - 0.12, x + w / 2 + 0.12, y1, y1 + 0.27, 0.06, s, { under: true }); if (t === 'ren') V.slab(k, x - 0.11, x + 0.11, y1 - 0.04, y1 + 0.42, 0.13, s, { under: true }); }
+      if (o.shut) [-1, 1].forEach(function (q) { var X = x + q * (w * 0.78 + 0.02); V.slab(k, X - w * 0.25, X + w * 0.25, y0, y1, 0.06, 'vShut', { top: false, win: true }); });
+    }); if ((t === 'queen' || t === 'ren') && f[0] > l.g - 0.1) V.slab(k, 0, len, f[0] - 0.02, f[0] + 0.16, 0.09, s, { under: true }); });
+    if (bh && !o.shop && !o.side) V.slab(k, 0, len, bh - 0.12, bh + 0.08, 0.07, t === 'fed' ? s : 'vBrown', { under: true });
+    // ---- the cornice's brackets, teeth
+    var d = { fed: 0.35, greek: 0.45, ital: 0.75, neo: 0.7, ren: 0.95, ten: 0.75, queen: 0.2 }[t], N; if (t === 'fed' || t === 'greek') { N = Math.round(len / 0.3); for (i = 0; i < N; i++) V.slab(k, (i + 0.22) * len / N, (i + 0.7) * len / N, l.top + hc * 0.44, l.top + hc * 0.64, d * 0.55, l.tr, { top: false, under: true }); }
+    else if (t === 'queen') { N = Math.round(len / 0.5); for (i = 0; i < N; i++) V.slab(k, (i + 0.2) * len / N, (i + 0.75) * len / N, l.top + 0.12, l.top + 0.5, 0.22, P, { top: false, under: true }); }
+    else { N = l.n * (t === 'ital' ? 1 : 2); for (i = 0; i <= N; i++) (t === 'ital' && i && i < N ? [-0.13, 0.13] : [0]).forEach(function (q) { x = Math.max(0.12, Math.min(len - 0.12, len * i / N)) + q; var z = d * 0.76, m = i % l.n === 0 ? 0.09 : 0.07; k.poly([[x + m, l.top + hc * 0.66, 0], [x + m, l.top + hc * 0.66, z], [x + m, l.top + hc * 0.4, z * 0.72], [x + m, l.top - 0.02, 0.1], [x + m, l.top - 0.02, 0]].reverse(), l.tr, { n: [1, 0, 0] }); k.poly([[x - m, l.top + hc * 0.66, 0], [x - m, l.top + hc * 0.66, z], [x - m, l.top + hc * 0.4, z * 0.72], [x - m, l.top - 0.02, 0.1], [x - m, l.top - 0.02, 0]], l.tr, { n: [-1, 0, 0] }); k.quad([x - m, l.top + hc * 0.4, z * 0.72], [x + m, l.top + hc * 0.4, z * 0.72], [x + m, l.top + hc * 0.66, z], [x - m, l.top + hc * 0.66, z], l.tr, P0); k.quad([x - m, l.top - 0.02, 0.1], [x + m, l.top - 0.02, 0.1], [x + m, l.top + hc * 0.4, z * 0.72], [x - m, l.top + hc * 0.4, z * 0.72], l.tr, P0); }); }
+    if (o.ped) { k.pediment(len / 2, H - 0.05, d * 0.8, Math.min(3.4, len * 0.45), 0.9, 0.12, l.tr); if (o.year) V.text(k, String(o.year), len / 2, H + 0.08, 0.32, d * 0.8 + 0.06, 'tcream', { w: 1 }); }
+    // ---- the door
+    x = l.e + (l.di + 0.5) * l.bw; if (o.side) x = 0; else if (!o.shop) {
+      var y = bh || 0.12, dh = 2.55, w = dw; k.quad([x - w / 2, y, 0.05], [x + w / 2, y, 0.05], [x + w / 2, y + 2.1, 0.05], [x - w / 2, y + 2.1, 0.05], o.dc || 'vDoor'); k.quad([x - w / 2, y + 2.16, 0.05], [x + w / 2, y + 2.16, 0.05], [x + w / 2, y + dh, 0.05], [x - w / 2, y + dh, 0.05], 'vPane', { u: 0 });
+      if (o.port) { [-1, 1].forEach(function (q) { k.column(x + q * (w / 2 + 0.24), 0.75, 0.16, y - 0.02, y + dh + 0.05, o.ps || 'vWhite', { order: o.port, n: 10 }); V.slab(k, x + q * (w / 2 + 0.24) - 0.16, x + q * (w / 2 + 0.24) + 0.16, y, y + dh + 0.05, 0.08, o.ps || 'vWhite'); }); V.slab(k, x - w / 2 - 0.48, x + w / 2 + 0.48, y + dh + 0.05, y + dh + 0.6, 0.95, o.ps || 'vWhite', { under: true }); V.run(k, x - w / 2 - 0.48, x + w / 2 + 0.48, y + dh + 0.55, [[0.95, 0], [1.1, 0.12], [1.1, 0.24], [0, 0.24]], o.ps || 'vWhite'); }
+      else if (t === 'fed') { [-1, 1].forEach(function (q) { V.slab(k, x + q * (w / 2 + 0.12) - 0.09, x + q * (w / 2 + 0.12) + 0.09, y, y + 2.12, 0.12, 'vWhite'); }); V.slab(k, x - w / 2 - 0.22, x + w / 2 + 0.22, y + 2.1, y + 2.2, 0.14, 'vWhite', { under: true }); V.ring(k, x, y + 2.2, w, 0.16, 0.1, s, { n: 8, rise: w * 0.42, key: true }); }
+      else if (t === 'greek') { [-1, 1].forEach(function (q) { V.slab(k, x + q * (w / 2 + 0.17) - 0.15, x + q * (w / 2 + 0.17) + 0.15, y, y + dh, 0.17, s); }); V.slab(k, x - w / 2 - 0.36, x + w / 2 + 0.36, y + dh, y + dh + 0.4, 0.2, s, { under: true }); V.slab(k, x - w / 2 - 0.44, x + w / 2 + 0.44, y + dh + 0.4, y + dh + 0.52, 0.34, s, { under: true }); }
+      else if (t === 'ital') { [-1, 1].forEach(function (q) { var X = x + q * (w / 2 + 0.19); V.slab(k, X - 0.15, X + 0.15, y, y + dh, 0.14, s); V.slab(k, X - 0.12, X + 0.12, y + dh - 0.45, y + dh + 0.05, 0.42, s, { under: true, top: false }); }); V.slab(k, x - w / 2 - 0.4, x + w / 2 + 0.4, y + dh + 0.05, y + dh + 0.3, 0.52, s, { under: true }); V.run(k, x - w / 2 - 0.4, x + w / 2 + 0.4, y + dh + 0.28, [[0.52, 0], [0.64, 0.1], [0.64, 0.2], [0, 0.34]], s); }
+      else if (t === 'neo') { [-1, 1].forEach(function (q) { var X = x + q * (w / 2 + 0.2); V.slab(k, X - 0.17, X + 0.17, y, y + dh, 0.2, s); V.slab(k, X - 0.19, X + 0.19, y + dh - 0.4, y + dh + 0.02, 0.34, s, { under: true }); }); V.slab(k, x - w / 2 - 0.42, x + w / 2 + 0.42, y + dh, y + dh + 0.36, 0.4, s, { under: true }); k.pediment(x, y + dh + 0.36, 0.36, w + 0.7, 0.42, 0.1, s); }
+      else { [-1, 1].forEach(function (q) { V.half(k, x + q * (w / 2 + 0.22), 0.14, y, y + dh, s, { cor: true, z: 0.1, n: 5 }); }); V.slab(k, x - w / 2 - 0.45, x + w / 2 + 0.45, y + dh, y + dh + 0.45, 0.4, s, { under: true }); V.run(k, x - w / 2 - 0.45, x + w / 2 + 0.45, y + dh + 0.42, [[0.4, 0], [0.55, 0.1], [0.55, 0.2], [0, 0.2]], s); }
+      if (bh) { V.stoop(k, x, 1.75, bh, { s: o.stoop || (t === 'fed' ? 'tstone' : 'vBrown'), run: 0.27, land: 0.55 }); var f0 = x - 0.95, f1 = x + 0.95, zf = Math.min(1.7, 0.55 + bh * 0.9); if (f0 > 1) V.fence(k, 0.05, zf, f0, zf, 0.15, 0.95, { gap: 0.26 }); if (len - f1 > 1) V.fence(k, f1, zf, len - 0.05, zf, 0.15, 0.95, { gap: 0.26 }); }
+      else V.slab(k, x - 0.8, x + 0.8, 0, 0.14, 0.45, 'tstone');
+    } else { var hw = o.shop.half ? len * o.shop.half : len; V.shop(k, 0, hw, l.g, o.shop, true); if (hw < len) { if (o.shop.two) V.shop(k, hw, len, l.g, o.shop.two, true); else { x = (hw + len) / 2; [-1, 1].forEach(function (q) { V.slab(k, x + q * 0.72 - 0.12, x + q * 0.72 + 0.12, 0, 2.8, 0.18, s); }); V.slab(k, x - 0.95, x + 0.95, 2.8, 3.15, 0.3, s, { under: true }); } } V.run(k, 0, len, l.g - 0.05, [[0, 0], [0.18, 0.06], [0.18, 0.18], [0, 0.22]], s); }
+    if (o.esc) V.escape(k, len / 2 + (o.escx || 0), Math.min(o.escw || 3.4, len * 0.62), l.F.filter(function (f) { return f[0] > 2; }).map(function (f) { return f[0] + 0.45; }), { s: o.es || 'vIron', bars: 0.45, d: 0.95 });
+    if (o.vine) V.ivy(k, o.vine[0] * len, o.vine[1] * len, o.vine[2] || 0, o.vine[3] * H, o.seed || 1);
+    if (o.flag) V.flag(k, len * 0.5, l.g + 0.5, 0.1, 1.4, 0.9, o.flag);
+    return len;
+  };
+  // ivy: leaning scraps of leaf, thinner toward its edges
+  V.ivy = function (k, x0, x1, y0, y1, seed) { var r = function (i) { var q = Math.sin(i * 91.7 + seed * 13.1) * 43758.5; return q - Math.floor(q); }, n = Math.round((x1 - x0) * (y1 - y0) * 9), i; for (i = 0; i < n; i++) { var a = r(i), b = r(i + 500), q = 0.12 + r(i + 900) * 0.16, x = x0 + (x1 - x0) * (0.5 + (a - 0.5) * (1.1 - b * 0.5)), y = y0 + (y1 - y0) * b * (0.75 + 0.25 * r(i + 70)), t = r(i + 300) * 0.16; k.poly([[x - q, y, 0.07 + t], [x, y - q * 0.7, 0.16], [x + q, y, 0.07 + t], [x + q * 0.3, y + q * 0.8, 0.05]], 'vIvy', { n: L.norm([a - 0.5, 0.35, 1]) }); } };
+  V.houseSolid = function (k, o) { var l = lay(o); V.front(k, o.a, o.b); var x = l.e + (l.di + 0.5) * l.bw; if (o.bh && !o.shop && !o.side) V.stoopSolid(k, x, 1.95, o.bh, { run: 0.27, land: 0.55 }); };
+  // whole buildings: an outline and one house front or several
+  V.houses = function (id, P, H, fronts, o) {
+    o = o || {}; fronts = [].concat(fronts); var c = [0, 0], W = L.wound(P), i; for (i = 0; i < W.length; i += 2) { c[0] += W[i] * 2 / W.length; c[1] += W[i + 1] * 2 / W.length; } fronts.forEach(function (f, i) { f.H = f.H || H; f.seed = f.seed == null ? i : f.seed; });
+    var skip = fronts.map(function (f) { var m = [(f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2], b = -1, n = W.length / 2; for (var i = 0; i < n; i++) { var j = (i + 1) % n, dx = W[j * 2] - W[i * 2], dz = W[j * 2 + 1] - W[i * 2 + 1], q = Math.hypot(dx, dz), t = ((m[0] - W[i * 2]) * dx + (m[1] - W[i * 2 + 1]) * dz) / q / q; if (t > 0 && t < 1 && Math.abs((m[0] - W[i * 2]) * dz - (m[1] - W[i * 2 + 1]) * dx) / q < 0.6) b = i; } return b; });
+    L.add(id, { local: true, x: o.x || c[0], z: o.z || c[1], near: o.near || 90, cut: o.cut, shell: function (k) { V.body(k, P, o.bodyH || H, { fronts: skip, par: fronts[0].dorm ? 0 : 0.35, s: o.s || 'vParty', top: o.top, rear: o.rear }); fronts.forEach(function (f) { V.house(k, f, false); V.houseSolid(k, f); }); if (o.shell) { k.at(); o.shell(k); } }, detail: fronts.map(function (f) { return function (k) { V.house(k, f, true); }; }).concat(o.detail || []) });
+  };
+
+  // ------------------------------------------------------------------ the rows of the historic districts (villagerows.js), house by house
+  // shops with a look of their own, by address; the others get one by chance
+  V.NAMED = {};
+  V.NAMES = ['BOOKS', 'RECORDS', 'TAROT', 'BAGELS', 'THE BLUE KETTLE', 'SLICE & SONS', 'VINTAGE', 'RAMEN', 'POETS CAFE', 'TATTOO', 'CHEESE', 'HARDWARE', 'FALAFEL', 'THE OLD TAP', 'FLOWERS', 'LAUNDRY', 'CHESS SHOP', 'TRATTORIA NINA', 'ESPRESSO', 'DUMPLINGS', 'BARBER', 'CANDLES', 'SHOE REPAIR', 'THE LITTLE OVEN', 'GUITARS', 'CURIOS', 'WINE & SPIRITS', 'PASTICCERIA', 'THE PURPLE DOOR', 'PICKLES', 'NOODLE BAR', 'CUPCAKES', 'JAZZ TONIGHT', 'COMICS', 'TEA ROOM', 'THE LAST WALTZ'];
+  var PC = ['black', 'green', 'red', 'navy', 'white', 'wood', 'cream', 'teal', 'blue', 'green', 'black', 'grey', 'wood'], AW = ['Red', 'Green', 'Black', 'Stripe', 'Navy', 'White', 'Wine', 'Yellow', 'Teal'], TR = { fed: ['white', 'cream', 'green'], greek: ['white', 'cream', 'brown', 'white'], ital: ['brown', 'black', 'green', 'cream', 'rust', 'brown'], neo: ['black', 'brown', 'red', 'green', 'rust'], queen: ['red'], ren: ['cream', 'green', 'grey', 'brown'], ten: ['green', 'brown', 'black', 'red', 'cream', 'grey'] };
+  V.rowFront = function (r) {   // one line of the list as fronts for V.house
+    var h = 0, i, s = r[0], f = r[11], F = [], e = V.side(r[3], r[12][0]); for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; var pick = function (a, q) { return a[(h / (q || 1) | 0) % a.length]; };
+    var o = { a: e[0], b: e[1], H: r[4] - (f & 32 ? 2.9 : 0), c: r[5], t: r[6], n: r[7], st: r[8], bh: r[9], door: r[10], seed: h, dorm: f & 2 ? 2 : 0, esc: !!(f & 4), shut: !!(f & 16), mans: f & 32 ? 2.9 : 0, tr: pick(TR[r[6]], 3), vine: f & 8 ? [h % 2 ? 0 : 0.35, h % 2 ? 0.65 : 1, 0.2, 0.85] : null, ped: /ten|ren|neo/.test(r[6]) && f & 4 && h % 3 === 0, six: /fed|greek/.test(r[6]) || h % 7 === 0 };
+    if (r[5] === 'red' || r[5] === 'deep' || r[5] === 'orange') o.stone = pick(['vBrown', 'tstone', 'vBrown', 'tcream'], 7); o.depth = Math.min(12, Math.sqrt(Math.abs(L.area(r[3]))) * 1.1);
+    if (f & 1) { var l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); o.shop = V.NAMED[s] || { c: pick(PC, 5), name: pick(V.NAMES, 11), aw: h % 5 < 3 ? pick(AW, 13) : null, half: l > 6.6 ? 0.72 : 0, blade: h % 6 === 0 ? pick(['BAR', 'BOOKS', 'CAFE', 'PIZZA', 'TATTOO', 'TEA'], 17) : null, neon: h % 9 === 0 ? pick(['neonRed', 'neonPink', 'neonBlue', 'neonWarm'], 19) : null, warm: h % 7 === 0 }; }
+    F.push(o); for (i = 1; i < r[12].length; i += 2) { e = V.side(r[3], r[12][i]); F.push(Object.assign({}, o, { a: e[0], b: e[1], n: r[12][i + 1], side: true, shop: o.shop, esc: false, vine: null, dorm: 0, ped: false, mans: 0, _l: null })); } return F;
+  };
+  V.rows = function () {
+    V.ROWS.forEach(function (G, gi) {
+      var c = G[0], all = null, fronts = function () { return all || (all = G.map(V.rowFront)); };
+      L.add('rows' + gi, { local: true, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
+        shell: function (k) { G.forEach(function (r, i) { k.at(); var F = fronts()[i], sides = r[12].filter(function (v, j) { return j === 0 || j % 2; }); V.body(k, r[3], F[0].H, { fronts: sides, par: F[0].dorm || F[0].mans ? 0 : 0.35, s: r[5] === 'brown' || i % 3 ? 'vParty' : 'h' + r[5] + 'P' }); F.forEach(function (f) { V.house(k, f, false); V.houseSolid(k, f); }); if (!F[0].dorm && !F[0].mans && i % 2) { k.at(); k.box((F[0].a[0] + F[0].b[0]) / 2 * 0.4 + r[1] * 0.6, (F[0].a[1] + F[0].b[1]) / 2 * 0.4 + r[2] * 0.6, 0.6, 1.2, F[0].H, F[0].H + 1.4, 'vParty', P0); } }); },
+        detail: G.map(function (r, i) { return function (k) { fronts()[i].forEach(function (f) { V.house(k, f, true); }); }; }) });
+    });
+  };
+})();

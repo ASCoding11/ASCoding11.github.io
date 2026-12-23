@@ -32,7 +32,7 @@
 
   // ------------------------------------------------------------------ City Hall (1812)
   S('chall', { kind: 5, bay: 3.9, fh: 7.6, w: 1.9, h: 4.9, sill: 1.1, n: 1, dep: 0.35, px: 2, py: 4, tex: 'stucco', wall: '#c9c2b2', mu: '#d8d4c8', jw: 1.5, jh: 0.6, bl: 0.3, e: 0.9, rough: 0.65 }); S('challP', { kind: 0, jw: 0, jh: 0 }, 'chall');
-  L.add('cityHall', {
+  L.add('cityHall', { local: true,
     x: 922, z: 5224, near: 200, cut: [[922.5, 5224.5, 3]],
     shell: function (k) {
       k.at(921.6, 5238, -0.081); k.flood = ['#ffefd0', 0.5, 0.7, 0, 38]; var B = [-31, -32, 31, -32, 31, 3, 20.5, 3, 20.5, -4, -20.5, -4, -20.5, 3, -31, 3], i; k.prism(B, 1.4, 16.8, 'chall', { fl: 2 }); k.prism(L.grow(B, 0.15), 0, 1.4, 'granite'); k.cap(B, 16.8, 'gravel');
@@ -45,7 +45,7 @@
   });
 
   // ------------------------------------------------------------------ the Stock Exchange (1903), its front on Broad Street
-  L.add('stockExchange', {
+  L.add('stockExchange', { local: true,
     x: 846, z: 6003, near: 200, cut: [[838.1, 6001.7, 3]],
     shell: function (k) {
       k.flood = ['#fff0d6', 0.7, 0.45, 4, 40]; k.prism([823.4, 5984.3, 867.3, 5983.1, 869.3, 6024.5, 848.1, 6024, 847.9, 6019.2, 824.8, 6020.8], 0, 43, 'exch', { t: 3, b: 7, e: 2.4, each: function (i, x0, z0, x1) { return x0 > 866 && x1 > 866 ? { s: 'marbleP', plain: true } : null; } }); k.cap([823.4, 5984.3, 867.3, 5983.1, 869.3, 6024.5, 848.1, 6024, 847.9, 6019.2, 824.8, 6020.8], 43, 'gravel');
@@ -62,7 +62,7 @@
   S('exch', { kind: 1, bay: 4.4, fh: 5, w: 2.0, h: 3.2, sill: 0.9, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stucco', wall: '#c2bdb0', mu: '#3a3a36', jw: 1.8, jh: 0.75, rough: 0.6 });
 
   // ------------------------------------------------------------------ Federal Hall (1842): a Greek temple on Wall Street, and the figure on its steps
-  L.add('federalHall', {
+  L.add('federalHall', { local: true,
     x: 899, z: 5923, near: 200, cut: [[899.8, 5922.6, 3]],
     shell: function (k) {
       k.at(896.3, 5949.6, -0.1304); k.flood = ['#fff0d6', 0.7, 0.4, 0, 20]; k.prism([-13.6, -54, 13.6, -54, 13.6, -6, -13.6, -6], 0, 14.6, 'fedSide', { sides: [1, 2, 3], fl: 1, b: 3, e: 1.2 }); k.box(0, -27.5, 29, 56, 0, 3.2, 'marble', { plain: true });
@@ -91,7 +91,7 @@
 
   // ------------------------------------------------------------------ the Oculus (2016): white ribs like a bird let go
   S('ocu', { kind: 0, tex: 'stucco', wall: '#d9dbda', rough: 0.45, grit: 0.35 }); S('ocuGlass', { kind: 1, bay: 1.9, fh: 3, w: 1.8, h: 2.9, sill: 0.05, n: 1, dep: 0.04, px: 1, py: 1, fr: 0.03, wall: '#c8cccb', mu: '#c8cccb', tex: 'stucco', bl: 0, lit: 4, e: 0, gl: '#e6f0f0', grit: 0.2 });
-  L.add('oculus', {
+  L.add('oculus', { local: true,
     x: 587, z: 5563, near: 170, cut: [[583.6, 5562.1, 3]],
     shell: function (k) {
       k.at(586.6, 5562.8, -0.164); k.flood = ['#eef4ff', 0.8, 0.5, 0, 48]; var N = 34, q, i, H = 53, w = function (t) { return 17.6 * Math.pow(Math.max(0, 1 - t * t), 0.55) + 0.6; }, spine = function (t) { return 22 + 8 * (1 - t * t); };

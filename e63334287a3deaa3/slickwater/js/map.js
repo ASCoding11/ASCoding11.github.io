@@ -9,8 +9,9 @@
  *
  * RP.Map is the full map: M, a tap on the small map, or Map in the pause menu; the game waits. North is up. Drag, the wheel or two fingers;
  * W A S D or the arrow keys; + and -; on a pad the left stick moves it and the triggers zoom. A click on an empty place puts your own mark there
- * and the way to it is shown (RP.Marks 'pin'); a click on a mark picks it. It is drawn when something changed, not every frame.
- *   RP.Map.open(id)   id: a mark to begin at · RP.Map.pin(x, z) or pin(null)
+ * and the way to it is shown (RP.Marks 'pin'); a click on a mark, a sign, a stop or a name shows its card, with "Take me there". The box at the top
+ * finds streets, crossings, places and stops. What there is to see and find: js/atlas.js. It is drawn when something changed, not every frame.
+ *   RP.Map.open(id)   id: a mark to begin at · RP.Map.pin(x, z, name, key) or pin(null)
  * RP.Map.watch(dt), from the old map, remembers which guards you have laid eyes on (g.known).
  */
 (function () {
@@ -72,24 +73,8 @@
     var w = RP.Gps.path; if (!w) return; c.lineCap = c.lineJoin = 'round'; c.lineWidth = (wide || 6) * 1.7 / s; c.strokeStyle = 'rgba(12,16,20,.75)'; c.stroke(w); c.lineWidth = (wide || 6) / s; c.strokeStyle = '#ff9a3c'; c.stroke(w);
   };
 
-  // ------------------------------------------------------------------ names of streets: straight runs of one name, longest first
-  var runs = null;
-  function names() {
-    runs = []; var used = new Set(), R = RP.Roads, a = { x: 0, y: 0, z: 0, yaw: 0 };
-    R.E.forEach(function (e) {
-      if (used.has(e.i) || !RP.Gps.clean(e.name) || e.kind === 'ramp') return; used.add(e.i); var ends = [], yaw = Math.atan2(e.P[e.P.length - 2] - e.P[0], e.P[e.P.length - 1] - e.P[1]);
-      [1, -1].forEach(function (dir) {
-        var n = dir > 0 ? e.b : e.a, go = true, x = R.N[n].x, z = R.N[n].z, guard = 0;
-        while (go && guard++ < 8) { go = false; var L = R.N[n].e; for (var i = 0; i < L.length; i++) { var o = R.E[L[i]]; if (used.has(o.i) || o.name !== e.name || o.kind === 'ramp') continue; var m = o.a === n ? o.b : o.a, w = Math.atan2(R.N[m].x - x, R.N[m].z - z) + (dir < 0 ? Math.PI : 0); if (Math.abs(M.wrap(w - yaw)) > 0.12) continue; used.add(o.i); n = m; x = R.N[m].x; z = R.N[m].z; go = true; break; } }
-        ends.push(x, z);
-      });
-      var L = Math.hypot(ends[0] - ends[2], ends[1] - ends[3]); if (L > 24) runs.push({ name: e.name, x: (ends[0] + ends[2]) / 2, z: (ends[1] + ends[3]) / 2, L: L, a: Math.atan2(ends[1] - ends[3], ends[0] - ends[2]), w: e.w });
-    });
-    runs.forEach(function (r) { while (r.a > Math.PI / 2 + 0.01) r.a -= Math.PI; while (r.a <= -Math.PI / 2 + 0.01) r.a += Math.PI; }); runs.sort(function (a, b) { return b.w - a.w || b.L - a.L; });
-  }
-
   // ------------------------------------------------------------------ which guards have you seen? In front of the camera, near enough, nothing in between. Five times a second
-  var Mp = RP.Map = { labels: [], guards: 0 }, view = { x: 0, z: 0, s: 1 }, cv = null, c = null, w = 0, h = 0, seenT = 0, moved = false, dirty = false, pick = null, sight = 90;
+  var Mp = RP.Map = { labels: [], guards: 0 }, view = { x: 0, z: 0, s: 1 }, cv = null, c = null, w = 0, h = 0, seenT = 0, dirty = false, pick = null, sight = 90, At = RP.Atlas, found = [], sel = -1;
   Mp.watch = function (dt) {
     if ((seenT -= dt) > 0) return; seenT = 0.2; if (!G.guards.length) return;
     var cam = RP.R.camera, m = cam.matrixWorld.elements, p = cam.position, fx = -m[8], fy = -m[9], fz = -m[10], ty = Math.tan(cam.fov * Math.PI / 360), lim = Math.cos(Math.atan(ty * Math.hypot(1, cam.aspect)) * 0.92);
@@ -103,33 +88,34 @@
   // colours of the marks, by what they are for
   var LOOK = Mp.LOOK = { goal: ['#ff9a3c', '#1a1006'], pin: ['#ff9a3c', '#1a1006'], heist: ['#ffcf8f', '#1a1006'], job: ['#ffcf8f', '#1a1006'], side: ['#eef0ec', '#10151b'], crew: ['#8bd3c7', '#0e1a18'], police: ['#6fb6ff', '#0b1622'] };
   Mp.look = function (o) { var q = LOOK[o.icon] || ['#c9d0cf', '#10151b']; return { back: o.color || q[0], ink: q[1] }; };
-  Mp.pin = function (x, z) {
-    if (x == null) { K.del('pin'); if (K.route === 'pin') K.goal(null); } else { K.add({ id: 'pin', x: x, z: z, icon: 'pin', name: 'Your mark', keep: true, edge: true, r: 9 }); if (!RP.Run || !RP.Run.cur || K.route !== 'goal') K.goal('pin'); }
+  // your mark; when it stands for a place (its name and key) it is where you'd get out, at its door or the curb
+  Mp.pin = function (x, z, name, key) {
+    if (x == null) { K.del('pin'); if (K.route === 'pin') K.goal(null); } else { K.del('pin'); K.add({ id: 'pin', x: x, z: z, icon: 'pin', name: name || 'Your mark', of: key || null, keep: true, edge: true, r: 9 }); if (key || !RP.Run || !RP.Run.cur || K.route !== 'goal') K.goal('pin'); }
     RP.Gps.again(); RP.emit('pin', x != null);
   };
   function around(id) { if (!K.all[id]) return; K.goal(id); RP.Gps.again(); }
   function ui() { return w > 1000 && h > 620 && RP.uiScale || 1; }
   function limits() {
-    view.s = M.clamp(view.s, Math.max(0.05, h / (P.Z1 - P.Z0) * 0.9), 5); var a = w / 2 / view.s * 0.6, b = h / 2 / view.s * 0.6; view.x = M.clamp(view.x, Math.min(P.X0 + a, 0), Math.max(P.X1 - a, 0)); view.z = M.clamp(view.z, Math.min(P.Z0 + b, 0), Math.max(P.Z1 - b, 0));
+    view.s = M.clamp(view.s, Math.max(0.05, Math.min(h / (P.Z1 - P.Z0) * 0.9, w / 4200)), 9); var a = w / 2 / view.s * 0.6, b = h / 2 / view.s * 0.6; view.x = M.clamp(view.x, Math.min(P.X0 + a, 0), Math.max(P.X1 - a, 0)); view.z = M.clamp(view.z, Math.min(P.Z0 + b, 0), Math.max(P.Z1 - b, 0));
   }
   function you() { var p = G.player; return p ? p.vehicle ? p.vehicle.pos : p.pos : G.focus; }
   // you, and the goal too when it isn't far
   Mp.centre = function () {
-    moved = false; var p = you(), o = RP.Gps.goal, side = w > 760 ? 330 * ui() : 0, fw = w - side - 120, fh = h - 170; view.s = w < 760 ? 0.9 : 1.15;
+    var p = you(), o = RP.Gps.goal, side = w > 760 ? 330 * ui() : 0, fw = w - side - 120, fh = h - 170; view.s = w < 760 ? 0.9 : 1.15;
     if (o) { var k = Math.min(fw / Math.max(1, Math.abs(p.x - o.x)), fh / Math.max(1, Math.abs(p.z - o.z))) * 0.86; if (k > 0.13) { view.s = Math.min(view.s, k); view.x = (p.x + o.x) / 2; view.z = (p.z + o.z) / 2; } else { view.x = p.x; view.z = p.z; view.s = 0.5; } } else { view.x = p.x; view.z = p.z; }
     view.x -= side / 2 / view.s; limits(); ask();
   };
   function zoom(f, x, y) { if (x == null) { x = w / 2; y = h / 2; } var X = view.x + (x - w / 2) / view.s, Z = view.z + (y - h / 2) / view.s; view.s *= f; limits(); view.x = X - (x - w / 2) / view.s; view.z = Z - (y - h / 2) / view.s; limits(); ask(); }
-  Mp.zoom = zoom; Mp.view = view;
-  Mp.go = function (x, z, s) { moved = true; view.x = x - (w > 760 ? 165 * ui() : 0) / (s || view.s); view.z = z; if (s) view.s = s; limits(); ask(); };
+  Mp.zoom = zoom; Mp.view = view; Mp.picked = function () { return pick; };
+  Mp.go = function (x, z, s) { view.x = x - (w > 760 ? 165 * ui() : 0) / (s || view.s); view.z = z; if (s) view.s = s; limits(); ask(); };
   Mp.open = function (id) {
-    cv = $('mapView'); c = cv.getContext('2d'); if (!runs) names(); size(); pick = null; Mp.centre(); list(); say(); $('map').style.setProperty('--top', $('mapTop').offsetHeight + 'px'); if (id && K.all[id]) choose(K.all[id], true);
+    cv = $('mapView'); c = cv.getContext('2d'); size(); pick = null; clearFind(); At.load().then(function () { ask(); say(); }, function () {}); Mp.centre(); list(); say(); $('map').style.setProperty('--top', $('mapTop').offsetHeight + 'px'); if (document.activeElement === $('mapFind')) $('mapBack').focus({ focusVisible: false }); if (id && K.all[id]) choose(K.all[id], true);
     if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 13px "Hanken Grotesk"'), document.fonts.load('600 20px Jost')]).then(ask, function () {});
   };
   function size() { var k = Math.min(2, window.devicePixelRatio || 1); w = window.innerWidth; h = window.innerHeight; cv.width = Math.round(w * k); cv.height = Math.round(h * k); cv.k = k; }
   function shown() { return !!cv && !$('map').hidden; } Mp.shown = shown;
   function ask() { if (dirty) return; dirty = true; requestAnimationFrame(function () { if (dirty && shown()) draw(); dirty = false; }); }
-  Mp.redraw = ask;
+  Mp.redraw = ask; Mp.drawNow = function () { draw(); };
 
   // ---- what is on it: jobs first, then your mark, then places, nearest first
   var RANK = { goal: 0, heist: 1, job: 1, side: 3, pin: 2, crew: 2 };
@@ -138,52 +124,57 @@
   function list() {
     var L = marks().sort(function (a, b) { return (RANK[a.icon] == null ? 4 : RANK[a.icon]) - (RANK[b.icon] == null ? 4 : RANK[b.icon]) || away(a) - away(b); }), box = $('mapList'), had = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-id'); box.textContent = '';
     L.forEach(function (o) {
-      var b = document.createElement('button'), q = Mp.look(o); b.className = 'pl'; b.setAttribute('data-id', o.id); b.innerHTML = '<i style="background:' + q.back + ';color:' + q.ink + '">' + RP.Icons.svg(o.icon) + '</i><b></b><span></span>'; b.children[1].textContent = RP.again(o.name || ''); b.children[2].textContent = RP.HUD.dist(away(o)); b.setAttribute('aria-pressed', !!pick && pick.id === o.id); b.onclick = function () { choose(o, true); }; box.appendChild(b); if (had === o.id) b.focus();
+      var b = document.createElement('button'), q = Mp.look(o); b.className = 'pl'; b.setAttribute('data-id', o.id); b.innerHTML = '<i style="background:' + q.back + ';color:' + q.ink + '">' + RP.Icons.svg(o.icon) + '</i><b></b><span></span>'; b.children[1].textContent = RP.again(o.name || ''); b.children[2].textContent = RP.HUD.dist(away(o)); b.setAttribute('aria-pressed', !!pick && pick.key === 'm' + o.id); b.onclick = function () { choose(o, true); }; box.appendChild(b); if (had === o.id) b.focus();
     });
     box.hidden = !L.length;
   }
   function say() {
-    var p = you(), g = RP.HUD.obj && RP.HUD.obj.text; $('mapGoal').textContent = g ? RP.again(g) : [RP.Roads.corner(p.x, p.z), RP.Gps.district && t(RP.Gps.district)].filter(Boolean).join(', ');
-    var b = $('mapPick'); b.hidden = !pick; if (!pick) return; var a = K.where(pick) || pick, on = K.route === pick.id; b.children[0].textContent = RP.again(pick.name || ''); b.children[1].textContent = [RP.Roads.corner(a.x, a.z), RP.HUD.dist(Math.hypot(a.x - p.x, a.z - p.z))].filter(Boolean).join(' · ');
-    var go = $('mapWay'); go.textContent = t(pick.id === 'pin' ? 'Take it off' : on ? 'On the way there' : 'Show the way'); go.disabled = on && pick.id !== 'pin'; go.onclick = function () { if (pick.id === 'pin') { Mp.pin(null); pick = null; } else around(pick.id); RP.Audio.ui('tick'); list(); say(); ask(); };
+    var p = you(), g = RP.HUD.obj && RP.HUD.obj.text, b = $('mapPick'); $('mapGoal').textContent = g ? RP.again(g) : [RP.Gps.corner(p.x, p.z), RP.Gps.district && t(RP.Gps.district)].filter(Boolean).join(', ');
+    b.hidden = !pick; if (!pick) return; var o = pick, mk = o.mark, a = mk ? K.where(o.mark) || o.mark : o, words = mk ? [RP.again(o.mark.name || ''), ''] : At.words(o), pin = K.all.pin, far = RP.HUD.dist(Math.hypot(a.x - p.x, a.z - p.z)), cor = o.sort === 'b' || o.sort === 'a' ? '' : RP.Gps.corner(a.x, a.z), off = !At.island(a.x, a.z);
+    var what = mk ? '' : At.what(o), zone = o.sort === 'n' ? '' : RP.Gps.zone(a.x, a.z); $('mpName').textContent = words[0]; $('mpMeta').textContent = [what, cor || (zone && t(zone)), far].filter(Boolean).join(' · ');
+    var line = $('mpLine'); line.textContent = words[1] || ''; line.hidden = !words[1]; var bl = $('mpStops'); bl.textContent = ''; bl.hidden = !o.lines; (o.lines || '').split('').forEach(function (l) { var i = document.createElement('i'), q = At.lineColor(l); i.textContent = l; i.style.background = q[0]; i.style.color = q[1]; bl.appendChild(i); });
+    var mine = mk && mk.id === 'pin' || !mk && pin && pin.of === o.key, on = mk && K.route === mk.id, go = $('mapWay'); go.hidden = o.sort === 'y' || o.key === 'memorial' || !mk && off; go.textContent = t(mine ? 'Take it off' : on ? 'On the way there' : 'Take me there'); go.disabled = !!on && !mine; go.className = 'btn' + (mine ? '' : ' primary');
+    go.onclick = function () { if (mine) { Mp.pin(null); if (mk) pick = null; } else if (mk) around(mk.id); else { var f = At.foot(o); Mp.pin(f[0], f[1], o.en ? o.en[0] : o.name, o.key); } RP.Audio.ui('tick'); list(); say(); ask(); };
+    if (off && !mk && !words[1]) { line.hidden = false; line.textContent = t('Across the water. The bridges are shut tonight.'); }
   }
-  function choose(o, go) { pick = o; if (go) { var a = K.where(o); Mp.go(a.x, a.z, Math.max(view.s, 0.8)); } RP.Audio.ui('tick'); list(); say(); ask(); }
+  function choose(o, go, s) { if (!o.key && o.id) o = { mark: o, key: 'm' + o.id }; pick = o; if (go) { var a = o.mark ? K.where(o.mark) : o; Mp.go(a.x, a.z, s || Math.max(view.s, 0.8)); } RP.Audio.ui('tick'); list(); say(); ask(); }
+  Mp.choose = choose;
   function hit(x, y) {
-    var b = null, bd = 24, k; marks().forEach(function (o) { var a = K.where(o), d = Math.hypot(w / 2 + (a.x - view.x) * view.s - x, h / 2 + (a.z - view.z) * view.s - y); if (d < bd) { bd = d; b = o; } });
-    if (b) return choose(b); var X = view.x + (x - w / 2) / view.s, Z = view.z + (y - h / 2) / view.s; if (X < P.X0 || X > P.X1 || Z < P.Z0 || Z > P.Z1) return; Mp.pin(X, Z); choose(K.all.pin);
+    var b = null, bd = 24, X = view.x + (x - w / 2) / view.s, Z = view.z + (y - h / 2) / view.s; marks().forEach(function (o) { var a = K.where(o), d = Math.hypot(w / 2 + (a.x - view.x) * view.s - x, h / 2 + (a.z - view.z) * view.s - y); if (d < bd) { bd = d; b = o; } });
+    if (b) return choose(b); bd = 1e9; At.signs.forEach(function (q) { var d = Math.hypot(q.x - x, q.y - y); if (d < (q.r || 20) && d < bd) { bd = d; b = q.o; } }); if (b) return choose(b);
+    if (X < P.X0 || X > P.X1 || Z < P.Z0 || Z > P.Z1) return; if (!At.island(X, Z)) { pick = null; list(); say(); ask(); return; } Mp.pin(X, Z); choose(K.all.pin);
   }
+
+  // ---- looking something up
+  function clearFind() { var f = $('mapFind'); f.value = ''; found = []; sel = -1; $('mapFound').textContent = ''; $('map').classList.remove('finding'); }
+  function look() {
+    var f = $('mapFind'), box = $('mapFound'), p = you(), txt = f.value; found = txt.trim() ? At.find(txt, p.x, p.z) : []; sel = found.length ? 0 : -1; box.textContent = ''; $('map').classList.toggle('finding', !!txt.trim());
+    found.forEach(function (o, i) {
+      var b = document.createElement('button'), a = At.words(o), z = o.sort === 'n' ? '' : t(RP.Gps.zone(o.x, o.z)); b.className = 'pl'; b.innerHTML = '<i>' + RP.Icons.svg(At.icon(o)) + '</i><b></b><span></span><em></em>'; b.children[1].textContent = a[0]; b.children[2].textContent = RP.HUD.dist(Math.hypot(o.x - p.x, o.z - p.z)); b.children[3].textContent = [At.what(o), z].filter(Boolean).join(' · '); b.onclick = function () { take(i); }; box.appendChild(b);
+    });
+    if (!found.length && txt.trim()) { var e = document.createElement('p'); e.textContent = t(At.ready ? 'Nothing by that name on the island.' : 'One moment…'); box.appendChild(e); if (!At.ready) At.load().then(function () { if (f.value === txt) look(); }, function () {}); } light();
+  }
+  function light() { Array.prototype.forEach.call($('mapFound').querySelectorAll('.pl'), function (b, i) { b.classList.toggle('on', i === sel); if (i === sel) b.scrollIntoView({ block: 'nearest' }); }); }
+  function take(i) { var o = found[i]; if (!o) return; clearFind(); $('mapFind').blur(); choose(o, true, o.sort === 'n' ? 0.55 : o.sort === 'a' ? Math.max(view.s, 0.7) : 1.7); }
   Mp.press = function () { hit(w / 2 + (w > 760 ? 165 * ui() : 0), h / 2); };
 
   function draw() {
     var k = cv.k, s = view.s, p = G.player, at = you(), A = RP.Alert, taken = [], i, wide = w > 760, U = ui();
     var X = function (x) { return w / 2 + (x - view.x) * s; }, Y = function (z) { return h / 2 + (z - view.z) * s; };
-    c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = INK[0]; c.fillRect(0, 0, w, h); c.setTransform(k * s, 0, 0, k * s, k * X(0), k * Y(0));
-    var x0 = view.x - w / 2 / s, x1 = view.x + w / 2 / s, z0 = view.z - h / 2 / s, z1 = view.z + h / 2 / s; P.draw(c, x0, z0, x1, z1, s * k); P.way(c, s, (s > 0.4 ? 5 : 3.5) * U); c.setTransform(k, 0, 0, k, 0, 0);
+    c.setTransform(k, 0, 0, k, 0, 0); c.fillStyle = At.CLAY.water; c.fillRect(0, 0, w, h); c.setTransform(k * s, 0, 0, k * s, k * X(0), k * Y(0));
+    var x0 = view.x - w / 2 / s, x1 = view.x + w / 2 / s, z0 = view.z - h / 2 / s, z1 = view.z + h / 2 / s, V = { c: c, X: X, Y: Y, x0: x0, z0: z0, x1: x1, z1: z1, s: s, w: w, h: h, U: U, on: pick }; if (s > 0.4) At.near();
+    if (At.ready) At.draw(V); else P.draw(c, x0, z0, x1, z1, s * k); P.way(c, s, (s > 0.4 ? 5 : 3.5) * U); c.setTransform(k, 0, 0, k, 0, 0);
     var area = RP.HUD.search && RP.HUD.search(); if (area) { c.beginPath(); c.arc(X(area.x), Y(area.z), area.r * s, 0, 6.2832); c.fillStyle = 'rgba(111,182,255,.16)'; c.fill(); c.strokeStyle = 'rgba(111,182,255,.8)'; c.lineWidth = 1.5; c.stroke(); }
-    ['mapTop', 'mapZoom', 'mapPick', wide ? 'mapSide' : 'mapKeys'].forEach(function (id) { var e = $(id), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.width) taken.push([r.left, r.top, r.right, r.bottom]); });
+    ['mapTop', 'mapZoom', 'mapPick', 'mapBack', 'mapSide'].forEach(function (id) { var e = $(id), r = e && !e.hidden && e.getBoundingClientRect(); if (r && r.width) taken.push([r.left, r.top, r.right, r.bottom]); });
     if (wide) taken.push([w - 190, h - 56, w, h]);
     var L = marks(), px = X(at.x), py = Y(at.z); taken.push([px - 13, py - 13, px + 13, py + 13]); L.forEach(function (o) { var a = K.where(o), x = X(a.x), y = Y(a.z); taken.push([x - 13, y - 13, x + 13, y + 13]); });
-    function free(r) { if (r[2] < 0 || r[0] > w || r[3] < 0 || r[1] > h) return false; for (var j = 0; j < taken.length; j++) { var q = taken[j]; if (q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1]) return false; } taken.push(r); return true; }
-    c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; Mp.labels = [];
-    // districts: far out, big and quiet
-    if (s < 0.75) { c.font = '600 ' + (s < 0.16 ? 13 : 16) * U + 'px Jost, sans-serif'; RP.Gps.zones.forEach(function (q) { var n = t(q[0]), x = X((Math.max(q[1], P.X0) + Math.min(q[2], P.X1)) / 2), y = Y((q[3] + q[4]) / 2), m = c.measureText(n).width; if (m > (q[2] - q[1]) * s * 1.5 || !free([x - m / 2 - 3, y - 10 * U, x + m / 2 + 3, y + 10 * U])) return; c.lineWidth = 4; c.strokeStyle = 'rgba(13,20,27,.7)'; c.strokeText(n, x, y); c.fillStyle = 'rgba(238,240,236,.86)'; c.fillText(n, x, y); Mp.labels.push(n); }); }
-    // places by name
-    if (s > 0.5) { c.font = '600 ' + 13 * U + 'px "Hanken Grotesk", sans-serif'; for (var id in RP.PLACES) { var o = RP.PLACES[id], x = X(o.x), y = Y(o.z); if (x < 0 || y < 0 || x > w || y > h) continue; var n2 = t(o.name), m2 = c.measureText(n2).width; if (!free([x - m2 / 2 - 4, y - 9 * U, x + m2 / 2 + 4, y + 9 * U])) continue; c.lineWidth = 4; c.strokeStyle = 'rgba(13,20,27,.85)'; c.strokeText(n2, x, y); c.fillStyle = '#ffd9ae'; c.fillText(n2, x, y); Mp.labels.push(n2); } }
-    // streets, along themselves
-    if (s > 0.28 && runs) {
-      var last = {}, count = 0; c.font = '500 ' + (s > 1 ? 13 : 12) * U + 'px "Hanken Grotesk", sans-serif';
-      for (i = 0; i < runs.length && count < 170; i++) {
-        var r = runs[i]; if (r.L * s < 44 || r.w < 7 && s < 0.6) continue; var rx = X(r.x), ry = Y(r.z), half = r.L * s / 2, ca = Math.cos(r.a), sa = Math.sin(r.a);
-        if (rx < -half || ry < -half || rx > w + half || ry > h + half) continue; var tw = c.measureText(r.name).width; if (tw + 14 > half * 2) continue;
-        var spots = half * 2 > 900 ? [0, -0.6, 0.6] : [0]; for (var u = 0; u < spots.length; u++) {
-          var lx = rx + ca * half * spots[u], ly = ry + sa * half * spots[u], ex = Math.abs(ca) * tw / 2 + Math.abs(sa) * 7, ey = Math.abs(sa) * tw / 2 + Math.abs(ca) * 7, was = last[r.name]; if (was && was.some(function (q) { return Math.hypot(q[0] - lx, q[1] - ly) < 260; })) continue;
-          if (!free([lx - ex - 2, ly - ey - 1, lx + ex + 2, ly + ey + 1])) continue; (last[r.name] = was || []).push([lx, ly]); c.save(); c.translate(lx, ly); c.rotate(r.a); c.lineWidth = 3.5; c.strokeStyle = 'rgba(20,27,34,.9)'; c.strokeText(r.name, 0, 0.5); c.fillStyle = r.w > 15 ? '#eef0ec' : 'rgba(238,240,236,.8)'; c.fillText(r.name, 0, 0.5); c.restore(); Mp.labels.push(r.name); count++;
-        }
-      }
-    }
+    // is there room? One box, or several that belong together (all: some of it may hang over the edge of the screen)
+    function clash(r) { for (var j = 0; j < taken.length; j++) { var q = taken[j]; if (q[0] < r[2] && q[2] > r[0] && q[1] < r[3] && q[3] > r[1]) return true; } return false; }
+    function free(r, all) { if (!all) { if (r[2] < 0 || r[0] > w || r[3] < 0 || r[1] > h || clash(r)) return false; taken.push(r); return true; } for (var j = 0; j < r.length; j++) if (clash(r[j])) return false; for (j = 0; j < r.length; j++) taken.push(r[j]); return true; }
+    if (At.ready) At.names(V, free, pick); Mp.labels = At.labels; c.textAlign = 'center'; c.textBaseline = 'middle';
     var seen = G.guards.filter(function (g) { return g.alive && !g.ghost && g.known; }); Mp.guards = seen.length;
     seen.forEach(function (g) { var now = G.time - g.known.t < 0.5, x = X(g.known.x), y = Y(g.known.z); c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x + 6, y); c.lineTo(x, y + 6); c.lineTo(x - 6, y); c.closePath(); c.lineWidth = 3; c.strokeStyle = 'rgba(12,16,20,.85)'; c.stroke(); c.fillStyle = now ? '#ff5a50' : '#7d4540'; c.fill(); });
-    L.sort(function (a, b) { return (a === pick ? 1 : 0) - (b === pick ? 1 : 0); }).forEach(function (o) { var a = K.where(o), x = X(a.x), y = Y(a.z), big = o === pick; if (big) { c.beginPath(); c.arc(x, y, 19 * U, 0, 6.2832); c.lineWidth = 2; c.strokeStyle = '#eef0ec'; c.stroke(); } RP.Icons.mark(c, o.icon, x, y, (big ? 14 : 11.5) * U, Mp.look(o)); });
+    var pm = pick && pick.mark; L.sort(function (a, b) { return (a === pm ? 1 : 0) - (b === pm ? 1 : 0); }).forEach(function (o) { var a = K.where(o), x = X(a.x), y = Y(a.z), big = o === pm; if (big) { c.beginPath(); c.arc(x, y, 19 * U, 0, 6.2832); c.lineWidth = 2; c.strokeStyle = '#eef0ec'; c.stroke(); } RP.Icons.mark(c, o.icon, x, y, (big ? 14 : 11.5) * U, Mp.look(o)); });
     if (p) { c.save(); c.translate(px, py); c.rotate(Math.PI - (p.vehicle ? p.vehicle.yaw : p.yaw)); c.scale(U, U); c.beginPath(); c.moveTo(0, -13); c.lineTo(9.5, 11); c.lineTo(0, 5.5); c.lineTo(-9.5, 11); c.closePath(); c.lineWidth = 3.5; c.strokeStyle = 'rgba(12,16,20,.9)'; c.stroke(); c.fillStyle = '#fff'; c.fill(); c.restore(); }
     if (Mp.aim) { var mx = w / 2 + (wide ? 165 * ui() : 0), my = h / 2; c.lineWidth = 2; c.strokeStyle = '#eef0ec'; c.beginPath(); c.arc(mx, my, 11, 0, 6.2832); c.moveTo(mx - 20, my); c.lineTo(mx - 6, my); c.moveTo(mx + 6, my); c.lineTo(mx + 20, my); c.moveTo(mx, my - 20); c.lineTo(mx, my - 6); c.moveTo(mx, my + 6); c.lineTo(mx, my + 20); c.stroke(); }
     // how long is that? a bar of a round length
@@ -195,12 +186,12 @@
   // ---- moving it about
   var fingers = {}, far = 0, held = {}, hs = {};
   function init() {
-    var v = $('mapView'); $('mapIn').onclick = function () { zoom(1.6); }; $('mapLess').onclick = function () { zoom(1 / 1.6); }; $('mapYou').onclick = Mp.centre;
+    var v = $('mapView'); $('mapFind').placeholder = t('Street, corner or place'); $('mapIn').onclick = function () { zoom(1.6); }; $('mapLess').onclick = function () { zoom(1 / 1.6); }; $('mapYou').onclick = Mp.centre;
     v.addEventListener('pointerdown', function (e) { if (e.button) return; if (!Object.keys(fingers).length) far = 0; else far = 99; fingers[e.pointerId] = [e.clientX, e.clientY]; Mp.aim = false; try { v.setPointerCapture(e.pointerId); } catch (x) {} });
     v.addEventListener('pointermove', function (e) {
       var f = fingers[e.pointerId], ids = Object.keys(fingers), o, d0, d1; if (!f) return; far += Math.abs(e.clientX - f[0]) + Math.abs(e.clientY - f[1]);
       if (ids.length > 1) { o = fingers[ids[0] == e.pointerId ? ids[1] : ids[0]]; d0 = Math.hypot(f[0] - o[0], f[1] - o[1]); d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (d0 > 10 && d1 > 10) zoom(d1 / d0, o[0], o[1]); }
-      else if (far > 7) { moved = true; view.x -= (e.clientX - f[0]) / view.s; view.z -= (e.clientY - f[1]) / view.s; limits(); ask(); }
+      else if (far > 7) { view.x -= (e.clientX - f[0]) / view.s; view.z -= (e.clientY - f[1]) / view.s; limits(); ask(); }
       f[0] = e.clientX; f[1] = e.clientY;
     });
     v.addEventListener('pointerup', function (e) { if (fingers[e.pointerId] && Object.keys(fingers).length === 1 && far <= 7) hit(e.clientX, e.clientY); delete fingers[e.pointerId]; });
@@ -209,18 +200,23 @@
     // (loaded before the menus' own listener, which would move between the buttons)
     var DIR = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] };
     window.addEventListener('keydown', function (e) {
-      if (!shown()) return; if (DIR[e.code]) { held[e.code] = DIR[e.code]; e.preventDefault(); } else if (e.key === '+' || e.key === '=') zoom(1.5); else if (e.key === '-') zoom(1 / 1.5); else if (e.code === 'KeyX') { Mp.pin(null); pick = null; list(); say(); ask(); }
+      if (!shown() || e.target === $('mapFind')) return; if (e.key === '/') { e.preventDefault(); $('mapFind').focus(); } else if (DIR[e.code]) { held[e.code] = DIR[e.code]; e.preventDefault(); } else if (e.key === '+' || e.key === '=') zoom(1.5); else if (e.key === '-') zoom(1 / 1.5); else if (e.code === 'KeyX') { Mp.pin(null); pick = null; list(); say(); ask(); }
     });
+    var f = $('mapFind'); f.addEventListener('input', look);
+    f.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (found.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % found.length; light(); } e.preventDefault(); } else if (e.key === 'Enter') { take(Math.max(0, sel)); e.preventDefault(); } else if (e.key === 'Escape') { if (f.value) clearFind(); f.blur(); e.preventDefault(); }
+      e.stopPropagation();
+    }); f.addEventListener('keyup', function (e) { e.stopPropagation(); });
     window.addEventListener('keyup', function (e) { delete held[e.code]; }); window.addEventListener('blur', function () { held = {}; });
-    window.addEventListener('resize', function () { fingers = {}; if (shown()) { size(); Mp.centre(); } });
-    document.addEventListener('backroom:lang', function () { if (shown()) { list(); say(); ask(); } });
+    window.addEventListener('resize', function () { fingers = {}; if (!shown()) return; if (document.activeElement === $('mapFind')) { size(); ask(); } else { size(); Mp.centre(); } });
+    document.addEventListener('backroom:lang', function () { $('mapFind').placeholder = t('Street, corner or place'); if (shown()) { list(); say(); ask(); } });
   }
   // keys and the stick, held: called once a picture by the 'map' system, also while the game waits
   Mp.move = function (dt) {
     if (!shown()) { held = {}; return; } var x = 0, y = 0, k; for (k in held) { x += held[k][0]; y += held[k][1]; }
     var L = navigator.getGamepads ? navigator.getGamepads() : [], g = null, i; for (i = 0; i < L.length; i++) if (L[i] && L[i].connected) { g = L[i]; break; }
     if (g) { var gx = g.axes[0] || 0, gy = g.axes[1] || 0; if (Math.hypot(gx, gy) > 0.18) { x += gx; y += gy; Mp.aim = true; } var z = (g.buttons[7] ? g.buttons[7].value : 0) - (g.buttons[6] ? g.buttons[6].value : 0); if (Math.abs(z) > 0.1) zoom(Math.exp(z * 1.6 * dt)); }
-    if (x || y) { moved = true; var v = 760 * dt / view.s; view.x += x * v; view.z += y * v; limits(); ask(); }
+    if (x || y) { var v = 760 * dt / view.s; view.x += x * v; view.z += y * v; limits(); ask(); }
   };
   RP.sys.add('map', { order: 90, load: P.load, init: function () { P.init(); init(); }, frame: function (dt, sdt, on) { P.step(); if (on && sdt) Mp.watch(sdt); Mp.move(dt); } });
 })();

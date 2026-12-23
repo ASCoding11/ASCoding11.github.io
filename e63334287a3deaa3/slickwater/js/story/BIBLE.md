@@ -73,7 +73,7 @@ The whole game is judged here, so it's timed.
 | 0:35 | First corner. One Bastion truck behind. "This is a verbal warning," it says, by loudspeaker |
 | 1:10 | The truck clips a market stall and is out. A siren. City Patrol: this is real now |
 | 1:30 | "Somebody has reported a stolen car," says the scanner, and describes it: the colour, the shape. The player learns that police look for *what they were told* |
-| 2:00 | The player is in a chase, over water, on the Manhattan Bridge |
+| 2:00 | The player is in a chase through the Lower East Side, in a hearse, and late |
 
 No menu, no name typing, no tutorial box over the road. Hints appear one at a time, each only if the player hasn't already done the thing.
 
@@ -95,20 +95,20 @@ A joke may return at most once a mission, and never in the same words.
 
 | # | id | Title | You are | The verb | Teaches | Pays | Where |
 |---|---|---|---|---|---|---|---|
-| 1 | `borrowed-time` | Borrowed Time | Jonah | getaway | driving, clues, the garage | $400 | Pier 36, Manhattan Bridge, Dumbo |
+| 1 | `borrowed-time` | Borrowed Time | Jonah | getaway | driving, clues, the garage | $400 | Pier 36, City Hall, Trinity Church, South Street, the garage |
 | 2 | `lunch-rush` | Lunch Rush | Mara | get in as nobody | on foot, disguise, locks, climbing | $600 | Lower East Side, Chinatown, City Hall |
 | 3 | `wedding-cake` | Wedding Cake | both | carry, then talk | switching, loot, choices | $900 | Diner to Washington Square |
 | 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, first guns, cover | $1,200 | Chinatown, Pier 36 |
 | 5 | `golden-gull` | The Golden Gull | both | **heist 1** | planning, loud/clever/quiet | $9,000 | York Avenue |
-| 6 | `shopping-list` | Shopping List | either | steal three odd things, any order | taking cars, the boot, the fence | $2,500 | Navy Yard, SoHo, Lower East Side |
+| 6 | `shopping-list` | Shopping List | either | steal three odd things, any order | taking cars, the boot, the fence | $2,500 | East 14th Street, SoHo, Lower East Side |
 | 7 | `keep-it-running` | Keep It Running | Jonah | drive for somebody | breaking a chase, changing cars and clothes | $3,000 | Stock Exchange, Seaport |
 | 8 | `evidence` | Evidence | both | get arrested on purpose | City Patrol from inside, takedowns | $4,000 | 35th Street |
 | 9 | `forty-seven` | Forty-Seven | both | **heist 2** | grab or go, crew choice | up to $60,000 | 47th Street |
 | 10 | `dust-to-dust` | Dust to Dust | both | jump on a moving truck | leaping between vehicles | nothing. (It's Walter) | Diner to Gansevoort |
 | 11 | `last-stop` | Last Stop | both | work the lights for each other | the partner, dark rooms | $6,000 | the closed station under City Hall |
-| 12 | `safe-deposit` | Safe Deposit | both | **heist 3** | everything goes wrong | up to $80,000 | Wall Street, Brooklyn Bridge |
+| 12 | `safe-deposit` | Safe Deposit | both | **heist 3** | everything goes wrong | up to $80,000 | Wall Street, the raised road along the East River |
 | 13 | `three-stories` | Three Stories | Mara | set a trap with a lie | cameras, patience, listening | $5,000 | wherever you said |
-| 14 | `closing-time` | Closing Time | both | hold a place | defending, everything as a weapon | $0, and you lose the garage | Dumbo |
+| 14 | `closing-time` | Closing Time | both | hold a place | defending, everything as a weapon | $0, and you lose the garage | the garage, Two Bridges |
 | 15 | `the-viewing` | The Viewing | Mara | act rich | scouting, choosing the last plan | the plan | 57th Street |
 | 16 | `the-quiet-room` | The Quiet Room | both | **heist 4** | all of it | up to $400,000, and the deeds | the tower |
 
@@ -124,12 +124,12 @@ A joke may return at most once a mission, and never in the same words.
 
 *The day of Walter's funeral. He left instructions: one last ride, in his own car.*
 
-**Places:** the tow pound at `pier36`; Manhattan Bridge; `garage`. **People:** Odell (phone, then there), a Bastion guard called Pete, Mara (last minute). **Car:** the Duchess, Walter's 1960s-shaped coupe, dark green, cream roof.
+**Places:** the tow pound at `pier36`; City Hall, Trinity Church, South Street; `garage`. **People:** Odell (phone, then there), a Bastion guard called Pete, Mara (last minute). **Car:** the Duchess, Walter's 1960s-shaped coupe, dark green, cream roof.
 
 1. **Out of the pound.** As in part 4. You start in the driving seat. *Checkpoint: outside the gate.*
 2. **Lose Bastion's truck.** It is slow and it announces everything it's about to do. Any hard corner beats it. It's here so the first crash of the game is somebody else's.
 3. **Get away from City Patrol.** One car, on its easiest settings. The Duchess has stood in the pound for a month under so much dust that the report says "grey coupe". Three ways out: outrun it, get out of sight and stay there, or go through the car wash on Allen Street and come out dark green, which nobody's looking for. *Checkpoint: clean.*
-4. **Over the bridge.** The breather, and the view. Odell explains why the car was taken: the debt. Jonah asks whether Mara is coming. A long pause. "She's here."
+4. **Walter's way.** The garage is five minutes off, and that isn't the way they go: Walter wrote down the road for his own last ride. Past City Hall, where you hoot (he always did; hoot yourself, or Jonah does it for you). Down Broadway to Trinity. Round by the old fish market on South Street, and home along the river under the shut bridges. About 4 km, and Odell reads it out over the phone, one stop at a time. It's the breather, the first look at the city, and where Odell says why the car was taken: the debt. Jonah asks whether Mara is coming. A long pause. "She's here."
 5. **The garage.** Eleven people, folding chairs, sandwiches. Mara in the doorway. She looks at the car, not at him.
 
    > **Mara:** You're late.
@@ -139,7 +139,7 @@ A joke may return at most once a mission, and never in the same words.
    She puts the coffee tin on the back seat, and does up the belt. End.
 
 **Goes wrong:** nothing you can't fix; it's the first mission. If the Duchess is wrecked, that's the one way to fail ("You wrecked your father's hearse").
-**Medals:** *Presentable* (the Duchess hardly dented) · *Late, not that late* (under 5:30) · *Scenic route* (never touched by a Patrol car).
+**Medals:** *Presentable* (the Duchess hardly dented) · *Late, not that late* (under 9:00) · *Scenic route* (never touched by a Patrol car).
 **Changes:** the garage is yours. The Duchess stands in it. Car orders open.
 
 #### 2. Lunch Rush · Mara · about 9 minutes
@@ -184,7 +184,7 @@ In the case: the loan book, forty buildings, Hale's name, and an auction catalog
 
 *Bastion would like to know where the loan book went. They've put their best man on following you. He's following you at nine miles an hour.*
 
-**Places:** `diner`, `chinatown` and the streets round it, `pier36`. (Not from the garage: that's 4 km of being followed over a bridge.) **People:** Fenn, for the first time; Pete from the tow pound, promoted; Stroud (radio). **Vehicle:** a grey Bastion van; anything you like.
+**Places:** `diner`, `chinatown` and the streets round it, `pier36`. **People:** Fenn, for the first time; Pete from the tow pound, promoted; Stroud (radio). **Vehicle:** a grey Bastion van; anything you like.
 
 1. **Notice.** Jonah gets in, the van behind starts. It indicates when you do. Odell: "Don't lose him. I know a kid who'd like to meet his radio."
 2. **Take him for a drive.** Fenn needs 60 seconds in all with the van within 30 m of a certain rooftop, a certain phone box and a certain noodle shop (you see the three marks; any order). Don't lose Pete. Pete is *terrible*. He stalls. He gets caught at lights. He stops to let a duck cross. You may have to go back for him. This is a comedy of patience for the player who has spent four games following people.
@@ -232,9 +232,9 @@ Odell unscrews the base. A small flat key. Number 219. No name on it. Everyone l
 
 *Walter kept a list for the job he never did. It's in his handwriting. "Taxi. Something armoured. Rubbish truck. Milk."*
 
-**Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armoured van: a Bastion yard at `navyYard`. The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
+**Places:** in this order, the last with a cut to it, or it's twelve kilometres of driving. The taxi: outside Nell's. The armoured van: a Bastion yard on East 14th Street, by the power station (`bastionYard`). The rubbish truck: working its round a few streets from Nell's (which is why the tin ends up in it in mission 10). **People:** Gus, a fare who won't get out.
 
-- **The taxi** has a passenger, Gus, who's late for the airport and has views. Drop him, drive with him, or ask his opinion: he's a retired bridge inspector, and what he says about Brooklyn Bridge is true in mission 12.
+- **The taxi** has a passenger, Gus, who's late for the airport and has views. Drop him, drive with him, or ask his opinion: he's a retired bridge inspector, and what he says about the raised road by the river is true in mission 12.
 - **The armoured van** is behind a fence with six guards. Drive in and out, sneak and hot-wire it, or phone Bastion as Bastion and have it delivered (Fenn; only if you own the big radio from 4).
 - **The rubbish truck** is moving, slowly, with a crew who'll swap it for lunch from Nell's. You can also simply take it, and then they're cross, and the crew comes back in 10.
 - **The milk** is milk. Any shop. If you forget it, Odell notices, and there's no medal.
@@ -364,7 +364,7 @@ She doesn't answer. She reaches over and winds the clock, which does nothing. No
 
 *Key 219 opens a box in First Harbor Savings, on Wall Street. Walter's own key to the Quiet Room is in it.*
 
-**Places:** `federalHall`, the bank (hall, offices, vault below), the narrow streets behind, `brooklynBridge`. **People:** Dov, who used to work there; Hale; Marlow; everyone.
+**Places:** `federalHall`, the bank (hall, offices, vault below), the narrow streets behind, the raised road along the East River. **People:** Dov, who used to work there; Hale; Marlow; everyone.
 
 **Scout** (Mara and Dov, 3 min). He's supposed to be in another country. He has a moustache.
 
@@ -376,9 +376,9 @@ She doesn't answer. She reaches over and winds the clock, which does nothing. No
 
 1. **Out by the front, the back or the vault's coal hatch.** A running fight through streets nine metres wide. The two of you, then the smoke, then one of you.
 2. **Mara's cut off** at the top of the subway stairs with the key. She throws it. Jonah has it, and a car, and a clear road. On the radio, Mara: "You've got it. Go. *Go*, Jonah. That's—" and it cuts out.
-3. **The bridge.** You are Jonah. The mark on the map says *Get away*, over the Brooklyn Bridge. Everything clears in front of you. The chase falls back. The music resolves. It is very easy.
+3. **The river road.** You are Jonah. The mark on the map says *Get away*, up the raised road along the East River: 2.4 km, no turnings, the water on one side. Everything clears in front of you. The chase falls back. The music resolves. It is very easy.
 
-   **Nobody tells you that you can turn round.** You can. If you do, anywhere on the way: *Go back for her* replaces the goal, and you do it into oncoming traffic with everything after you. If you get as far as the second tower without turning, Jonah brakes by himself.
+   **Nobody tells you that you can turn round.** You can. If you do, anywhere on the way: *Go back for her* replaces the goal, and you do it into oncoming traffic with everything after you. If you get about 1,150 m along it without turning, Jonah brakes by himself.
 
    > **Jonah:** No. ... No, not twice.
 
@@ -388,7 +388,7 @@ She doesn't answer. She reaches over and winds the clock, which does nothing. No
    > **Mara:** I told you to go.
    > **Jonah:** I know. I heard.
 
-5. **Off the bridge the other way.** What Gus the bridge inspector said in 6 is true: the walkway takes one car, if you don't stop.
+5. **Up the river again, together.** The same road, and this time it's full of people who want a word. What Gus the bridge inspector said in 6 is true: it takes you all the way, if you don't stop.
 
 **Medals:** *Not twice* (turned round by yourself) · *Loose change* (over $50,000 as well as the key) · *The Gus route*.
 **Changes:** everything. In the car: "He was waiting for us. *Who knew?*"
@@ -423,7 +423,7 @@ She doesn't answer. She reaches over and winds the clock, which does nothing. No
 1. **Get ready.** Four minutes, the whole garage, and everyone asks what to do. Park cars across the doors. Oil on the ramp. The bear in the window. Who stands where. *What you do here is what happens.*
 2. **Three ways in, three waves**, with a breath between: the big doors, the roof, the river side. Nell throws soup. Dov does the lights, badly, then well. Every car you've put in the garage can be used, and will be damaged.
 3. **The Duchess is outside**, and they're putting her on a truck. Odell goes out alone to stop them. He's sixty-one. *Go and get him.* That's the peak.
-4. **You can't hold it.** You were never going to. Everyone out by the old rail tunnel to the water, in the box truck, while the sign comes down behind.
+4. **You can't hold it.** You were never going to. Everyone out by the back way, in the box truck, to Nell's, while the sign comes down behind.
 
 At the diner, two in the morning, nine people and one working light. Hale telephones. He'd like them to know there's no hard feeling. He's having people to see the tower on Sunday, buyers only, and what a pity they can't afford it.
 
@@ -432,7 +432,7 @@ At the diner, two in the morning, nine people and one working light. Hale teleph
 > **Mara:** The top one.
 
 **Medals:** *Full garage* (four of your cars out safely) · *Soup* · *Page four* (still holding when Stroud finishes).
-**Changes:** the garage is Bastion's until 16; the hideout is the back of the diner, on camp beds. Your cars are in the boat yard under the bridge. (The player loses nothing they paid for.)
+**Changes:** the garage is Bastion's until 16; the hideout is the back of the diner, on camp beds. Your cars are kept for you. (The player loses nothing they paid for.)
 
 #### 15. The Viewing · Mara · about 11 minutes
 
@@ -475,7 +475,7 @@ Then the diner, the notebook, salt cellars for guards, and **the board**.
 7. **Down**, by what you chose, with the sun starting.
 8. **The street.** One detective, one car, two sets of tail lights: the Quills, going south, and Corwin Hale, going to an airport. A grey box on her bonnet with the first forty deeds in it, and a note: *Yours, I think. M.Q.* Marlow looks one way. She looks the other. She sighs. She goes after Hale.
 
-**After.** Dawn on the bridge, the Duchess, the clock. It's ticking. Odell shut the door too hard.
+**After.** Dawn on the raised road, going down the river, the Duchess, the clock. It's ticking. Odell shut the door too hard.
 
 > **Jonah:** Where to?
 > **Mara:** ... Go round again.
@@ -485,6 +485,8 @@ Then the diner, the notebook, salt cellars for guards, and **the board**.
 **Epilogue, next day:** Marlow comes to the diner, puts a dented coffee tin on the counter, and orders something to eat. "This isn't evidence," she says. "It's coffee."
 
 **Medals:** *It took two* (neither of you let go) · *Every box* · *With a view* (went down by the cradle).
+
+**As built (12 to 16):** 13's three addresses are Tompkins Square, the Seaport and Little Italy. 14 is two minutes of getting ready, three waves, and Odell. 15's lobby is the street in front of the tower until there is a room for it; its terrace is the real walkway round the crown. In 16 the drive starts at the Flatiron (from the diner it is 9 km), the white room, the vault, the lift and the cradle are built by `js/story/tower.js` at their real height, and each of the seven things found in 15 does something: `lift` `cradle` `power` `desk` open choices, `guards` takes a guard away, `next` starts you half way across, `stairs` gives 20 s more inside.
 
 ## 7. Side work
 
@@ -500,16 +502,20 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 | **Races** | 4 | The river or the avenues? | Six courses, open traffic, no invisible walls; the rivals crash |
 | **Bounties** (Nell) | 6 | Fists, talk or a car door? | People who owe the block. You bring them in *alive and embarrassed* |
 | **Marlow's favours** | 8 | How much do you tell her? | She can't ask you, so she doesn't. She leaves a file on a bench |
-| **Walter's boxes** (12 to find) | 1 | Can you open it? | He hid a small safe in twelve famous places, each a different lock with a line of his voice. Eight are enough for the reward |
-| **Views** (24) | 1 | How do you get up there? | A roof, ledge or bridge tower each. They're also the best places to look at the city from |
+| **Walter's boxes** (12 to find) | 1 | Can you open it? | *Built* (`js/story/boxes.js`): a small safe in a grey street cabinet marked OUT OF ORDER in twelve famous places, each a different lock with a line of his voice. Eight are enough for the reward |
+| **Views** (24) | 1 | How do you get up there? | A roof, ledge or water tower each. They're also the best places to look at the city from |
 
 **Small things in the street,** one in ten minutes at most, all skippable: a purse snatched, a van's back door open, a tourist with a map the wrong way up, a man who wants his own car stolen (insurance), a proposal that needs a distraction, Pete from Bastion on his day off.
 
 **Money.** Early missions pay hundreds, the first heist $9,000, the last up to $400,000. Side work should always be worth about $400 to $800 a minute's attention late on and $100 early. Nothing in the story ever *needs* money: it buys nicer ways to do things. (The $58,000 in mission 9 comes from the mission.)
 
+*Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, and Walter's boxes. Not yet: car orders, shops, burglaries, races, bounties, Marlow's favours, views, the small things in the street.
+
 ## 8. The city answers
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
+
+*Built* (`js/story/after.js`, `lines/calls.js`): the call, the paper, which knows how a heist was done, and the bill. Not yet: what people in the street say.
 
 Messages arrive when quiet. Nobody rings twice about the same thing. Nobody ever rings to ask you to go bowling.
 
@@ -544,9 +550,13 @@ If something here can't be built, the mission has to change, not wait: say so ea
 1. **Sixteen missions with these rooms is a great deal of building.** If rooms run short: 13 needs almost nothing new; 11 can lose the train; 15 can happen on two floors. 3, 8, 10, 12 and 16 mustn't be thinned: they are the reason to play.
 2. **Mission 2 is three small rooms in a row.** The rooms must ask for different things, or it's an errand. If it drags in play, drop the middle one.
 3. **The best man's speech** is either the funniest thing here or painful. It depends on timing and on lines that sound like Jonah. Test it on somebody.
-4. **The turn on the bridge (12)** only works if turning round is really possible and nobody hints. Playtesters may never find it; that's all right, because Jonah does it.
+4. **The turn on the river road (12)** only works if turning round is really possible and nobody hints. Playtesters may never find it; that's all right, because Jonah does it.
 5. **Marlow in 8 and Hale in 15** are long talks. Four minutes is the limit, and the player must have chosen something every 20 seconds.
 6. The jokes lean on Jonah. Give Mara and Nell more of them as the dialogue's written.
+
+## Why the bridges are shut
+
+Everything playable is on Manhattan, so the story has a reason, and it's Hale's. Every bridge has been shut "since Monday, for inspection". There is one inspector, Gus, and he was retired on the Friday before. A street beside a shut bridge costs half as much, and Hale is shopping. Gus says it in 6, Odell in 1 (on the way home, under one of them), Hale more or less admits it on his terrace in 15. After the end Gus gets his job back, and will open them as soon as he has looked at every rivet, so they stay shut.
 
 ## 11. Real distances
 
@@ -554,13 +564,11 @@ Measured along the City's own streets with `RP.Roads.route`, at 14 m/s (what a h
 
 | Way | Metres | Minutes |
 |---|---|---|
-| Pier 36 to the garage | 5,200 | 6.2 (mission 1 cuts it in two at the car wash) |
+| Pier 36 to the garage by Walter's way | about 5,700, chase included | 7 to 9 (mission 1) |
 | Diner to Chinatown · Chinatown to City Hall | 1,200 each | 1.5 each |
 | Diner to Washington Square | 2,800 | 3.3 |
-| Garage to Chinatown | 4,050 | 4.8 |
 | Chinatown to Pier 36 | 1,800 | 2.1 |
-| Garage to Navy Yard | 2,100 | 2.5 |
-| Garage to SoHo | 5,200 | 6.2 |
+| The raised road, foot to top | 2,400 | 2.0 at 20 m/s (missions 12 and 16) |
 | Diner to the Stock Exchange · on to the Seaport | 2,600 · 860 | 3.1 · 1.0 |
 | Diner to Gansevoort · on to the Chelsea pier | 4,700 · 1,900 | 5.6 · 2.2 (mission 10 is a chase that cuts across; 12 m/s of truck) |
 | Auction house to East River Park | 6,400 | 7.7 (too far: mission 5 ends when you're clean, wherever that is) |

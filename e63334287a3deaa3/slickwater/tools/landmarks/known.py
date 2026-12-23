@@ -5,7 +5,8 @@
    'check' after the place: found by a neighbouring house number, so look at tile.py's list before you cut anything out."""
 import json, os, re, sys, glob
 H = os.path.dirname(os.path.abspath(__file__)); K = json.load(open(H + '/known.json')); J = H + '/../../js/city/'
-made = set(re.findall(r"L\.add\('([a-zA-Z0-9_]+)'", '\n'.join(open(f).read() for f in glob.glob(J + 'landmarks/*.js') + glob.glob(J + '*.js'))))
+src = '\n'.join(open(f).read() for f in glob.glob(J + 'landmarks/*.js') + glob.glob(J + '*.js'))
+made = set(re.findall(r"L\.add\('([a-zA-Z0-9_]+)'", src)) | set(' '.join(re.findall(r"// made: ([a-zA-Z0-9_ ]+)", src)).split())   # (// made: a b  for those a loop adds)
 a = sys.argv[1:]
 if not a:
     for area in dict.fromkeys(k['area'] for k in K):

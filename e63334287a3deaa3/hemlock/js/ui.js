@@ -157,7 +157,7 @@
       }
     } else if (p === 1) {
       const row = (icon, name, line) => '<div class="row">' + UI.icon(icon) + '<div><b>' + L(name) + '</b>' + L(line) + '</div></div>';
-      h = '<h3>' + L('Always safe') + '</h3>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
+      h = '<h3>' + L('Always safe') + '</h3><p class="new">' + L('Safe wild food mends you a little. So does sleep, unless your stomach is empty.') + '</p>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
         '<h3 style="margin-top:10px">' + L('If you eat the wrong thing') + '</h3>' + row('cure', 'Charcoal root', 'cures poison. Deadly food kills in about a quarter of a minute without it.') + row('bandage', 'Bandage', 'mends wounds, not poison.');
     } else if (p === 2) {
       h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
@@ -285,7 +285,6 @@
     for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
     if (name !== 'menu' && UI.lookOpen) $('lookBox').open = false;
     if (name === 'menu' || name === 'pause') $(name === 'menu' ? 'setMenu' : 'setPause').appendChild($('setBox'));      // (one set of settings, on whichever of the two is up)
-    $('loading').hidden = name !== 'loading';
     $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
     $('touch').hidden = !HK.isTouch || !!name;
     if (name) { if (UI.packOpen) { UI.packOpen = false; $('pack').hidden = true; } UI.toggleLog(false); UI.toggleMap(false); }
@@ -293,10 +292,11 @@
     fitTouch();
     if (name && document.pointerLockElement) document.exitPointerLock();
   };
+  const tag = t => (t ? ' <small class="ttl">' + esc(t) + '</small>' : '');      // (someone's title, beside their name)
   UI.lobby = function (players, isHost, code, note) {
     UI.lobbyArgs = [players, isHost, code, note];
     $('code').textContent = code;
-    $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.you ? L('{name} (you)', { name: p.name }) : p.name) + (p.host ? '<em>' + L('host') + '</em>' : '') + '</li>').join('');
+    $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.you ? L('{name} (you)', { name: p.name }) : p.name) + tag(HK.Goals.titleOf(p.title)) + (p.host ? '<em>' + L('host') + '</em>' : '') + '</li>').join('');
     $('btnStart').hidden = !isHost; $('sBots').disabled = $('sDiff2').disabled = !isHost;
     $('lobbyNote').textContent = L(note || (isHost ? 'Share the code. Up to 12 can play. You start the match.' : 'Waiting for the host to start the match.'));
   };
@@ -321,7 +321,7 @@
     let h = '<div class="me">' + cell(mmss(t), 'Time') + cell(me.kills, 'Felled') + cell(s.hits, 'Hits') + cell(s.blocks, 'Blocks') + cell(s.parries, 'Parries') + cell(dist, 'Distance') + cell(s.ate, 'Meals') + '</div>';
     for (const id of HK.Goals.fresh) { const g = HK.Goals.LIST.find(q => q.id === id); h += '<p class="rec goal"><b>' + esc(L('Goal reached: {goal}', { goal: L(g.say) })) + '</b><br>' + esc(L('Your new title: {title}', { title: L(g.title) })) + '</p>'; }
     if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + recHtml(me.name) + '</p>';
-    const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
+    const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + tag(c.isLocal ? HK.Goals.title() : HK.Goals.titleOf(c.title)) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
     const rows = [], w = over && M.winner ? M.byId(M.winner) : null;
     if (w) rows.push(row(1, w, L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
     if (!over) for (const c of standing(M)) rows.push(row('–', c, L('{name} is still standing', { name: c.name }), '', c === me ? 'you' : ''));

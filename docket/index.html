@@ -61,28 +61,41 @@ button.btn.primary{color:var(--accent-ink)}
 .mono{font-family:var(--mono)}
 .hide{display:none!important}
 
+/* once there's a plan on the page, the heading shrinks so the plan is what you see first */
+body.in-use .topbar + header{padding:22px 0 18px}
+body.in-use h1{font-size:clamp(34px,4.2vw,46px)}
+body.in-use header .intro,body.in-use header .kicker{display:none}
 #app{display:flex;flex-direction:column}
+#app.has-data #secPlan{padding-top:26px}
 #app.has-data #secPlan{order:-1}
 #app.has-data .dk-sec>h2 .n{display:none}
 #heroActs{margin-top:20px}
 .dk-sec{padding-top:40px}
 .dk-sec>h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .dk-sec>h2 .n{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.dk-sec>h2 .end{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.dk-sec>h2 .btn{font-family:var(--body);font-size:14px;letter-spacing:0}
 .dk-sec>h2 .sub{font-family:var(--body);font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-2)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
 .card h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
 .card p{margin:0 0 12px;color:var(--ink-2)}
 .card p:last-child{margin-bottom:0}
 
-.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:-6px 0 18px}
-.tab{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 12px;color:var(--ink-2);cursor:pointer;min-height:44px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:-6px 0 18px}
+.tab{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;color:var(--ink-2);cursor:pointer;min-height:44px;white-space:nowrap;flex:0 0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab:focus-visible{outline-offset:-3px}
+@media (max-width:520px){.tab{font-size:12px;letter-spacing:.02em;padding:10px 9px}}
 .tab:hover{color:var(--ink)}
 .tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
 .pane{display:none}
 .pane.on{display:block}
 
-label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
-input[type=text],input[type=url],input[type=date],input[type=time],input[type=number],select,textarea{font:inherit;font-size:15px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);min-height:40px;min-width:0;width:100%}
+label.f,div.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
+input[type=text],input[type=url],input[type=date],input[type=time],input[type=datetime-local],input[type=number],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);min-height:40px;min-width:0;width:100%}
+input[type=checkbox]{accent-color:var(--accent)}
+/* 16px on touch screens: anything smaller and an iPhone zooms the page in when a box is tapped */
+@media (pointer:coarse){input[type=text],input[type=url],input[type=date],input[type=time],input[type=datetime-local],input[type=number],select,textarea{font-size:16px}}
 textarea{min-height:150px;resize:vertical;font-size:14px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
@@ -95,10 +108,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .bm:active{cursor:grabbing}
 .steps{margin:14px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
 .steps b{color:var(--ink)}
-details.more{margin-top:14px;font-size:14px;color:var(--ink-2)}
-details.more summary{cursor:pointer;font-weight:600;color:var(--ink)}
-details.more[open] summary{margin-bottom:8px}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--ink-2);background:var(--panel-2)}
+details.fold{margin-top:14px;font-size:14px;color:var(--ink-2)}
+details.fold summary{cursor:pointer;font-weight:600;color:var(--ink);width:fit-content}
+details.fold[open] summary{margin-bottom:8px}
+.drop{display:block;position:relative;cursor:pointer;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--ink-2);background:var(--panel-2)}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}   /* hidden to the eye, still reachable with the Tab key */
 .drop.over{border-color:var(--accent);color:var(--accent)}
 .msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line)}
 .msg.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--ink)}
@@ -125,7 +140,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .hours input[type=time]{min-width:0;padding:6px}
 .hours input[type=number]{width:70px}
 .hours tr.off td:not(:first-child):not(:nth-child(2)){opacity:.35}
-@media (max-width:520px){.hours input[type=time]{font-size:13px;padding:4px}.hours td{padding:4px 3px}.hours input[type=number]{width:54px}}
+@media (max-width:520px){.hours input[type=time],.hours input[type=number]{padding:4px}.hours td{padding:4px 3px}.hours th{padding:0 3px 6px;font-size:11px;letter-spacing:0}.hours input[type=number]{width:46px;-moz-appearance:textfield;appearance:textfield}.hours input[type=time]{width:84px;text-align:center}.hours input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 
 /* plan */
 .banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:15px}
@@ -133,7 +148,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 @media (max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
 .stat .k{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.stat .v{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.03em}
+.stat .v{font-family:var(--display);font-weight:700;font-size:clamp(27px,3vw,34px);line-height:1.05;letter-spacing:-.03em}
 .stat .s{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stat.bad .v{color:var(--down)}
 
@@ -145,11 +160,15 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .sess .grow{flex:1;min-width:0}
 .sess .grow b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
 .sess .grow small{color:var(--ink-2);font-size:13px}
-.sess li.done{opacity:.55}
+.sess li.now{box-shadow:inset 0 0 0 1px var(--c)}
+.sess .nowtag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.sess li.done{opacity:.6}
 .sess li.done b{text-decoration:line-through}
 .risk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .risk li{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn)}
 .risk li b{display:block}
+.risk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.risk .btn{background:transparent;border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
 
 .wkbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .wkbar h3{margin:0}
@@ -171,7 +190,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .wk-times span{position:absolute;right:6px;font-family:var(--mono);font-size:11px;color:var(--ink-2);transform:translateY(-50%)}
 .wk-col{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% var(--hh);min-width:0}
 .wk-col .win{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--accent) 5%,transparent)}
-.blk{position:absolute;border-radius:6px;padding:3px 5px;font-size:12px;line-height:1.25;overflow:hidden;min-width:0;border:0;text-align:left;cursor:pointer}
+.blk{position:absolute;border-radius:6px;padding:2px 5px;font-size:12px;line-height:1.25;overflow:hidden;min-width:0;border:0;text-align:left;cursor:pointer}
 .blk.study{background:color-mix(in srgb,var(--c) 16%,var(--panel));border-left:3px solid var(--c);color:var(--ink)}
 .blk.study:hover{background:color-mix(in srgb,var(--c) 26%,var(--panel))}
 .blk.busy{background:repeating-linear-gradient(135deg,var(--busy) 0 6px,var(--panel-2) 6px 12px);color:var(--ink-2);border:1px solid var(--line);cursor:default}
@@ -182,11 +201,18 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .nowline::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--down)}
 .agenda{display:none}
 @media (max-width:720px){.wk{display:none}.agenda{display:flex}.legend{display:none}}
-.agenda{flex-direction:column;gap:14px}
-.agenda .day h4{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.015em;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
-.agenda .day h4 small{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
+.agenda{flex-direction:column;gap:0}
+.agenda .day{border-top:1px solid var(--line)}
+.agenda .day:last-child{border-bottom:1px solid var(--line)}
+.agenda .day summary{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.015em;padding:12px 0;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+.agenda .day summary::-webkit-details-marker{display:none}
+.agenda .day summary small{margin-left:auto}
+.agenda .day summary svg{flex:0 0 auto;color:var(--ink-2);transition:transform .16s}
+.agenda .day[open] summary svg{transform:rotate(180deg)}
+.agenda .day .rows{display:flex;flex-direction:column;gap:6px;padding-bottom:14px}
+.agenda .day summary small{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink-2);text-transform:none;letter-spacing:0}
 .agenda .busyrow{display:flex;gap:12px;padding:6px 12px;font-size:13px;color:var(--ink-2);border-radius:8px;background:var(--panel-2)}
-.agenda .busyrow .t{min-width:68px;font-family:var(--mono)}
+.agenda .busyrow .t{min-width:58px;font-family:var(--mono)}
 
 .pop{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 12px 32px rgba(0,0,0,.18);width:min(320px,calc(100vw - 32px));font-size:14px}
 .pop h4{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;line-height:1.15}
@@ -198,8 +224,19 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .task{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;margin-bottom:8px;min-width:0}
 .task.overdue{border-color:var(--down);border-left-color:var(--c)}
 .tmain{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:14px;align-items:center;padding:10px 12px}
-@media (max-width:720px){.tmain{grid-template-columns:auto minmax(0,1fr) auto;row-gap:8px}.tmain .tdiff{grid-column:2}.tmain .ttime{grid-column:2/4;justify-self:start}}
-.ck{width:24px;height:24px;border-radius:6px;border:2px solid var(--ink-2);background:none;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+@media (max-width:720px){
+  .tmain{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px 12px;align-items:start}
+  .tmain .ttl{grid-column:2/4;overflow-wrap:anywhere}
+  .tmain .ck{margin-top:1px}
+  .tmain .exp{grid-column:4;grid-row:1;margin:-5px -4px 0 0}
+  .tmain .tdiff{grid-column:2;grid-row:2;align-self:center}
+  .tmain .ttime{grid-column:3/5;grid-row:2;justify-self:end}
+  .tmain .ttl b,.tmain .ttl small{white-space:normal}
+  .sess li{gap:10px;padding:10px}
+  .sess .t{min-width:52px;font-size:12px}
+}
+.ck{position:relative;width:24px;height:24px;border-radius:6px;border:2px solid var(--ink-2);background:none;cursor:pointer;display:grid;place-items:center;flex:0 0 auto}
+.ck::after{content:"";position:absolute;inset:-10px}
 .ck:hover{border-color:var(--accent)}
 .ck.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .ttl{min-width:0}
@@ -207,7 +244,9 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .ttl small{display:block;font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ttl small .warn{color:var(--down);font-weight:600}
 .dots{display:flex;gap:3px}
-.dots button{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink-2);background:none;padding:0;cursor:pointer}
+.dots button{position:relative;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink-2);background:none;padding:0;cursor:pointer}
+.dots button::after{content:"";position:absolute;inset:-9px -2px}   /* easier to hit */
+@media (pointer:coarse){.dots{gap:9px}.dots button{width:16px;height:16px}.dots button::after{inset:-12px -5px}}
 .dots button.on{background:var(--ink);border-color:var(--ink)}
 .tdiff{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .tdiff span,.ttime .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
@@ -220,16 +259,16 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .exp:hover{border-color:var(--line)}
 .exp[aria-expanded="true"] svg{transform:rotate(180deg)}
 .tmore{border-top:1px solid var(--line);padding:12px 12px 14px 50px;display:flex;flex-direction:column;gap:12px;font-size:14px}
-@media (max-width:720px){.tmore{padding-left:12px}}
+@media (max-width:720px){.tmain .ttl{padding-top:1px}.tmore{padding-left:12px}}
 .why{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cal{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line)}
+.cal{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line)}
 .done-list .task{opacity:.6}
 .done-list .ttl b{text-decoration:line-through}
 
 .empty-plan{text-align:left}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));width:fit-content;margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:560px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast button{background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap}
-.privacy{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin-top:14px}
+.card .privacy{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .c0{--c:var(--c0)}.c1{--c:var(--c1)}.c2{--c:var(--c2)}.c3{--c:var(--c3)}.c4{--c:var(--c4)}.c5{--c:var(--c5)}.c6{--c:var(--c6)}.c7{--c:var(--c7)}
 .swatch{width:14px;height:14px;border-radius:4px;background:var(--c);flex:0 0 auto}
 .lvl{display:flex;gap:4px}
@@ -279,7 +318,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
                 <li><b>Open Canvas</b> and log in, on any page.</li>
                 <li><b>Click the bookmark.</b> Docket opens in a new tab with the next six weeks of work. Click it again any time to refresh.</li>
               </ol>
-              <details class="more">
+              <details class="fold">
                 <summary>Can't drag it? (iPad, phone)</summary>
                 <p>Bookmark any page, then edit that bookmark and replace its address with this code:</p>
                 <div class="row"><button class="btn sm" id="copyBm" type="button">Copy bookmark code</button></div>
@@ -306,7 +345,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
               <p>Docket blocks off everything already on your calendar (classes, games, appointments) and only plans study time in the gaps.</p>
               <label class="drop" id="drop" for="icsFile">
                 <b>Drop .ics or .zip calendar files here</b><br><span>or tap to choose files</span>
-                <input type="file" id="icsFile" accept=".ics,.zip,text/calendar" multiple class="hide">
+                <input type="file" id="icsFile" accept=".ics,.zip,text/calendar" multiple>
               </label>
               <div class="msg" id="icsMsg" role="status"></div>
             </div>
@@ -371,7 +410,8 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
             <label class="f" style="flex-basis:150px">Or just once on<input type="date" id="actDate"></label>
             <label class="f" style="flex-basis:110px">From<input type="time" id="actStart" required value="16:00"></label>
             <label class="f" style="flex-basis:110px">To<input type="time" id="actEnd" required value="17:30"></label>
-            <button class="btn primary" type="submit">Add</button>
+            <button class="btn primary" type="submit" id="actGo">Add</button>
+            <button class="btn hide" type="button" id="actCancel">Cancel</button>
           </form>
           <ul class="list" id="actList"></ul>
         </div>
@@ -385,7 +425,10 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
             <label class="f">Finish early<select id="setBuffer"><option value="smart">Big or hard work a day early</option><option value="none">Right up to the deadline</option><option value="day">Everything a day early</option></select></label>
             <label class="f">Plan ahead<select id="setHorizon"><option value="14">2 weeks</option><option value="21">3 weeks</option><option value="28">4 weeks</option></select></label>
           </div>
-          <p style="margin-top:18px;font-size:14px" class="muted">Everything Docket knows is saved in this browser only. <button class="btn sm ghost" type="button" data-act="resetAll" style="color:var(--down)">Delete all my Docket data</button></p>
+          <h3 style="margin-top:26px">Your data</h3>
+          <p>Everything Docket knows is saved in this browser only. Download a backup to move it to another computer.</p>
+          <div class="actions" style="margin:0"><button class="btn sm" type="button" data-act="backup">Download backup</button><button class="btn sm" type="button" data-act="restore">Restore from backup</button><button class="btn sm ghost" type="button" data-act="resetAll" style="color:var(--down)">Delete all my Docket data</button></div>
+          <input type="file" id="restoreFile" accept=".json,application/json" class="hide">
         </div>
 
         <div class="pane" data-pane="classes">
@@ -398,7 +441,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 
     <!-- ============ 3. PLAN ============ -->
     <section class="dk-sec" id="secPlan" aria-labelledby="hPlan">
-      <h2 id="hPlan"><span class="n">03</span>Your plan</h2>
+      <h2 id="hPlan"><span class="n">03</span>Your plan<span class="end hide" id="planActs"><button class="btn sm" type="button" data-act="quickAdd">Add a task</button><button class="btn sm" type="button" data-act="quickImport">Import work</button></span></h2>
       <div id="planWrap"></div>
     </section>
   </div>
@@ -414,7 +457,7 @@ button.chip:hover{border-color:var(--ink-2);color:var(--ink)}
 var O='__ORIGIN__';
 if(!window.ENV||!ENV.current_user_id){alert('Docket: open Canvas and log in first, then click this bookmark on any Canvas page.');return;}
 var w=window.open('','docket');
-try{w.document.write('<title>Docket</title><body style="font:16px system-ui;padding:32px;background:#EEF1EC;color:#16201B"><b>Docket</b><p>Reading your Canvas assignments…</p></body>');}catch(e){}
+try{w.document.write('<title>Docket</title><body style="font:16px system-ui;padding:32px;background:#1B1D21;color:#F1F2F4"><b>Docket</b><p>Reading your Canvas assignments…</p></body>');}catch(e){}
 function J(t){return JSON.parse(t.replace(/^while\(1\);/,''));}
 async function all(u){var out=[];var n=0;while(u&&n<20){n++;var r=await fetch(u,{credentials:'same-origin',headers:{Accept:'application/json'}});if(!r.ok)throw new Error('Canvas said '+r.status);out=out.concat(J(await r.text()));var m=/<([^>]+)>;\s*rel="next"/.exec(r.headers.get('Link')||'');u=m?m[1]:null;}return out;}
 function T(h){try{return(new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim();}catch(e){return '';}}
@@ -480,8 +523,23 @@ function defaults(){
 }
 let S = load();
 function load(){
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) { const d = defaults(); return Object.assign(d, s, {settings:Object.assign(d.settings, s.settings || {})}); } } catch (e) {}
+  try { const s = tidy(JSON.parse(localStorage.getItem(KEY))); if (s) return s; } catch (e) {}
   return defaults();
+}
+/* a saved plan or a backup, with anything missing filled in; null if it isn't one */
+function tidy(s){
+  if (!s || s.v !== 1) return null;
+  const d = defaults(), out = Object.assign(d, s, {settings:Object.assign(d.settings, s.settings || {})});
+  for (const k of ['tasks', 'events', 'calendars', 'activities']) if (!Array.isArray(out[k])) out[k] = [];
+  for (const k of ['courses', 'calib']) if (!out[k] || typeof out[k] !== 'object') out[k] = {};
+  if (!Array.isArray(out.settings.days) || out.settings.days.length !== 7) out.settings.days = defaults().settings.days;
+  const day = d.settings.days.map((x, i) => Object.assign(defaults().settings.days[i], x || {})); out.settings.days = day;
+  out.tasks = out.tasks.filter(t => t && t.id && t.title && t.due && isFinite(t.due));
+  out.tasks.forEach(t => { t.id = String(t.id); t.title = String(t.title); t.course = String(t.course || ''); if (!Array.isArray(t.types)) t.types = []; if (t.url && !/^https?:/i.test(t.url)) t.url = ''; });
+  out.activities = out.activities.filter(a => a && a.id && a.name && a.start && a.end && (a.date || Array.isArray(a.days)));
+  out.events = out.events.filter(e => e && e.id && isFinite(e.s) && isFinite(e.e));
+  out.calendars = out.calendars.filter(c => c && c.id && c.name);
+  return out;
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Your browser blocked saving, so this plan will reset when you close the tab.'); } }
 
@@ -516,16 +574,19 @@ const TYPES = {
   other:       {label:'Assignment',       base:45,  diff:2, spread:1}
 };
 const RULES = [
-  ['worksheet', /\b(test|exam|quiz) ?corrections?\b/],
-  ['exam', /\b(final exam|finals?|midterm|exam|unit test|chapter test|test|assessment|mock|practice exam|summative)\b/],
+  ['worksheet', /\b(test|exam|quiz) ?corrections?\b|\b(self|peer)[- ]?(assessment|evaluation|review)\b/],
+  ['exam', /\b(finals|midterms?|exams?|tests?|mocks? (ap|sat|act|ib)|summative)\b/],
   ['quiz', /\b(quiz(zes)?|check ?point|vocab quiz)\b/],
   ['research', /\b(research (paper|essay|project)|extended essay|internal assessment|\bIA\b|thesis|capstone)\b/i],
+  ['lab', /\blab (report|write-?up)\b/],
   ['essay', /\b(essay|paper|dbq|leq|op-?ed|argument(ative)?|rhetorical|literary analysis|compare.{0,10}contrast|personal statement|narrative|short story|poem|draft|revision|outline)\b/],
   ['presentation', /\b(presentation|slides?|slideshow|speech|pitch|seminar)\b/],
   ['lab', /\b(lab|labs|lab report|experiment)\b/],
-  ['project', /\b(project|portfolio|poster|model|video|website|prototype)\b/],
+  ['project', /\b(project|portfolio|poster|model(?! un)|video|website|prototype)\b/],
+  // a plain "Final" or "Unit 4 Assessment" is a test; "Final draft" and "Final project" were caught above
+  ['exam', /\b(final|assessment)\b(?! (copy|version|submission|reflection))/],
   ['pset', /\b(problem set|p-?set|problems?|exercises|homework|hw|frq|mcq|textbook|practice problems|section \d|§)\b/],
-  ['reading', /\b(read|reading|chapters?|ch\.|pages|pp\.|annotat\w*|novel|act [ivx\d]+)\b/],
+  ['reading', /\b(read|reading|chapters?|pages|annotat\w*|novel|act [ivx\d]+)\b|\b(ch|pp?)\. ?\d/],
   ['discussion', /\b(discussion|forum|post|reply|respond to|comment on)\b/],
   ['worksheet', /\b(worksheet|practice|review|study guide|notes|vocab(ulary)?|flash ?cards|guided|packet|journal|reflection|log)\b/],
   ['short', /\b(sign|signature|form|survey|upload|attendance|check-?in|permission|syllabus)\b/]
@@ -551,7 +612,8 @@ function hints(text){
   if ((m = /chapters?\s*(\d{1,2})\s*(?:-|–|to|and|&)\s*(\d{1,2})/.exec(s))) h.chapters = Math.max(1, num(m[2]) - num(m[1]) + 1);
   else if (/\bchapter\s*\d/.test(s)) h.chapters = 1;
   if ((m = /(?:problems?|questions?|exercises?|#)\s*(\d{1,3})\s*(?:-|–|to)\s*(\d{1,3})(\s*(?:odds?|evens?))?/.exec(s)) && num(m[2]) > num(m[1])) h.problems = Math.round((num(m[2]) - num(m[1]) + 1) / (m[3] ? 2 : 1));
-  else if ((m = /(\d{1,3})\s*(?:practice\s*)?(?:problems|exercises|questions)/.exec(s))) h.problems = num(m[1]);
+  // "Chapter 3 questions" is one chapter's questions, not three of them
+  else if ((m = /(\d{1,3})\s*(?:practice\s*)?(?:problems|exercises|questions)/.exec(s.replace(/\b(chapters?|ch\.?|sections?|sec\.?|units?|lessons?|modules?|weeks?|part|set|act|day)\s*\d+(?:[.\-–]\d+)?/g, ' ')))) h.problems = num(m[1]);
   if ((m = /(\d{1,2})\s*(?:-|–|to)?\s*(\d{1,2})?\s*slides/.exec(s))) h.slides = num(m[2] || m[1]);
   if ((m = /(\d{1,2})\s*(?:-|–|to)?\s*(\d{1,2})?\s*[- ]?min(?:ute)?s?\s*(?:presentation|speech|video|talk)/.exec(s))) h.talk = num(m[2] || m[1]);
   return h;
@@ -656,7 +718,8 @@ function parseICS(text, fileName){
   return out;
 }
 function finishEvent(e, out){
-  if ((e.STATUS || '').toUpperCase() === 'CANCELLED') return;
+  const off = (e.STATUS || '').toUpperCase() === 'CANCELLED';
+  if (off && !e['RECURRENCE-ID']) return;   // one cancelled date of a repeating event is kept, as free time (below)
   const st = icsDate(e.DTSTART, e.params.DTSTART); if (!st) return;
   let en = e.DTEND ? icsDate(e.DTEND, e.params.DTEND) : null;
   let end = en ? en.t : (e.DURATION ? st.t + icsDuration(e.DURATION) : st.t + (st.allDay ? DAY : 0));
@@ -668,15 +731,17 @@ function finishEvent(e, out){
     let course = '', t = title;
     const m = /^(.*)\s\[([^\]]+)\]\s*$/.exec(title); if (m) { t = m[1]; course = m[2]; }
     const due = st.allDay ? st.t + DAY - MIN : st.t;
+    const link = /^https?:/i.test(url) ? url : '';
     const desc = icsUnescape(e.DESCRIPTION || '').replace(/\s+/g, ' ').trim();
-    out.tasks.push({ext:'ics-' + uidv, title:t, course, due, desc:desc.slice(0, 2500), words:desc ? desc.split(' ').length : 0, url});
+    out.tasks.push({ext:'ics-' + uidv, title:t, course, due, desc:desc.slice(0, 2500), words:desc ? desc.split(' ').length : 0, url:link});
     return;
   }
   const ev = {id:'e' + hash(uidv + (e['RECURRENCE-ID'] || '')), uid:uidv, title, s:st.t, e:Math.max(end, st.t), allDay:st.allDay,
-    free:(e.TRANSP || '').toUpperCase() === 'TRANSPARENT'};
+    free:off || (e.TRANSP || '').toUpperCase() === 'TRANSPARENT'};
   if (e.RRULE) {
     const r = {}; e.RRULE.split(';').forEach(p => { const [k, v] = p.split('='); r[k.toUpperCase()] = v; });
-    ev.rr = {freq:(r.FREQ || '').toUpperCase(), interval:+r.INTERVAL || 1, count:+r.COUNT || 0, until:r.UNTIL ? (icsDate(r.UNTIL) || {}).t : 0, byday:r.BYDAY ? r.BYDAY.split(',') : null, bymd:r.BYMONTHDAY ? +r.BYMONTHDAY : 0};
+    const until = r.UNTIL ? icsDate(r.UNTIL) : null;   // a date without a time means that whole day still counts
+    ev.rr = {freq:(r.FREQ || '').toUpperCase(), interval:+r.INTERVAL || 1, count:+r.COUNT || 0, until:until ? (until.allDay ? addDays(until.t, 1) - 1 : until.t) : 0, byday:r.BYDAY ? r.BYDAY.split(',') : null, bymd:r.BYMONTHDAY ? +r.BYMONTHDAY : 0};
     if (e.EXDATE) ev.ex = e.EXDATE;
   }
   if (e['RECURRENCE-ID']) { const ri = icsDate(e['RECURRENCE-ID'], e.params['RECURRENCE-ID']); if (ri) ev.recurOf = {uid:uidv, t:ri.t}; }
@@ -743,28 +808,44 @@ async function unzip(buf){
 function addCalendar(parsed, src){
   let cal = S.calendars.find(c => c.name === parsed.name);
   if (!cal) { cal = {id:'cal' + uid(), name:parsed.name, on:true}; S.calendars.push(cal); }
-  cal.src = src; cal.at = Date.now(); cal.count = parsed.events.length;
-  S.events = S.events.filter(e => e.cal !== cal.id).concat(parsed.events.map(e => Object.assign(e, {cal:cal.id})));
-  let added = 0, updated = 0;
-  parsed.tasks.forEach(x => { const r = upsertTask(Object.assign({src:'ics'}, x)); r === 'new' ? added++ : r === 'upd' && updated++; });
-  return {cal, added, updated};
+  // years of past events would only fill up the browser's storage
+  const cut = Date.now() - 30 * DAY, evs = parsed.events.filter(e => e.rr ? !(e.rr.until && e.rr.until < cut) : e.recurOf || e.e > cut);
+  cal.src = src; cal.at = Date.now(); cal.count = evs.length;
+  S.events = S.events.filter(e => e.cal !== cal.id).concat(evs.map(e => Object.assign(e, {cal:cal.id})));
+  // A calendar feed lists old assignments too and can't say which were turned in, so ones already past due are left out.
+  let added = 0, updated = 0, past = 0;
+  parsed.tasks.forEach(x => {
+    if (x.due < Date.now() && !findSame(Object.assign({src:'ics'}, x))) { past++; return; }
+    const r = upsertTask(Object.assign({src:'ics'}, x)); r === 'new' ? added++ : r === 'upd' && updated++;
+  });
+  return {cal, added, updated, past};
 }
 
 /* ---------------------------------------------------------------- tasks: merge */
+/* the task an imported one already is here: by its id, else the same title and due time from another kind of import */
+function findSame(x){
+  const due = typeof x.due === 'number' ? x.due : Date.parse(x.due);
+  return S.tasks.find(k => k.id === x.ext) ||
+    S.tasks.find(k => !k.manual && !k.id.startsWith('canvas-') && k.title === x.title && Math.abs((k.srcDue || k.due) - due) < 2 * MIN) ||
+    (x.src !== 'canvas' ? S.tasks.find(k => !k.manual && k.title === x.title && Math.abs((k.srcDue || k.due) - due) < 2 * MIN) : undefined);
+}
 function upsertTask(x){
   const id = x.ext;
   const due = typeof x.due === 'number' ? x.due : Date.parse(x.due);
   if (!due || isNaN(due)) return 'skip';
   ensureCourse(x.course);
-  let t = S.tasks.find(k => k.id === id);
-  if (!t && x.src !== 'canvas') t = S.tasks.find(k => k.title === x.title && Math.abs(k.due - due) < 2 * MIN && !k.manual);
+  const t = findSame(x);
   if (t) {
+    if (x.src === 'canvas' && t.id !== id) { if (openTask === t.id) openTask = id; t.id = id; t.src = 'canvas'; }   // the bookmark knows more than a feed: it takes over
     if (x.done && !t.complete) { t.complete = true; t.doneAt = Date.now(); }
-    Object.assign(t, {title:x.title, due, course:x.course || t.course, pts:x.pts != null ? x.pts : t.pts, desc:x.desc != null ? x.desc : t.desc, words:x.words != null ? x.words : t.words, types:x.types || t.types, url:x.url || t.url, quiz:x.quiz || t.quiz});
+    // a due date or class you changed here stays, unless the teacher has moved the date since
+    const keepDue = t.dueEdited && (t.srcDue || 0) === due;
+    if (!keepDue) t.dueEdited = false;
+    Object.assign(t, {title:x.title, srcDue:due, due:keepDue ? t.due : due, course:(!t.courseEdited && x.course) || t.course, pts:x.pts != null ? x.pts : t.pts, desc:x.desc != null ? x.desc : t.desc, words:x.words != null ? x.words : t.words, types:x.types || t.types, url:x.url || t.url, quiz:x.quiz || t.quiz});
     return 'upd';
   }
   if (x.done) return 'skip';
-  S.tasks.push({id, src:x.src, title:x.title, course:x.course || '', due, pts:x.pts || 0, desc:x.desc || '', words:x.words || 0, types:x.types || [], url:x.url || '', quiz:!!x.quiz, doneMin:0, complete:false, added:Date.now()});
+  S.tasks.push({id, src:x.src, title:x.title, course:x.course || '', due, srcDue:due, pts:x.pts || 0, desc:x.desc || '', words:x.words || 0, types:x.types || [], url:x.url || '', quiz:!!x.quiz, doneMin:0, complete:false, added:Date.now()});
   return 'new';
 }
 async function decodeCanvas(h){
@@ -857,12 +938,12 @@ function busyBetween(from, to){
       out.push({kind:'busy', title:ev.title, s, e, allDay:ev.allDay});
     });
   });
-  for (let d = sod(from); d < to; d = addDays(d, 1)) {
+  for (let d = addDays(sod(from), -1); d < to; d = addDays(d, 1)) {   // from the day before: a late shift can run past midnight
     const dow = new Date(d).getDay(), ds = isoDate(d);
     S.activities.forEach(a => {
       if (a.date ? a.date !== ds : !a.days.includes(dow)) return;
-      let s = atTime(d, a.start), e = atTime(d, a.end); if (e <= s) e += DAY;
-      out.push({kind:'act', title:a.name, s, e});
+      let s = atTime(d, a.start), e = atTime(d, a.end); if (e <= s) e = addDays(e, 1);
+      if (e > from) out.push({kind:'act', title:a.name, s, e});
     });
   }
   return out;
@@ -879,15 +960,18 @@ function buildPlan(now){
   const days = [];
   for (let i = 0; i < H; i++) {
     const d = addDays(day0, i), w = st.days[new Date(d).getDay()];
-    let slots = [];
+    let slots = [], win = null;
     if (w.on) {
-      const ws = atTime(d, w.start); let we = atTime(d, w.end); if (we <= ws) we += DAY;
+      const ws = atTime(d, w.start); let we = atTime(d, w.end); if (we <= ws) we = addDays(we, 1);
+      win = [ws, we];
       let segs = [[Math.max(ws, start), we]];
       hard.forEach(b => { segs = segs.flatMap(([a, z]) => (b.e <= a || b.s >= z) ? [[a, z]] : [[a, b.s], [b.e, z]]); });
       slots = segs.filter(([a, z]) => z - a >= 15 * MIN).map(([a, z]) => ({s:a, e:z}));
     }
-    days.push({d, i, slots, cap:w.on ? +w.max * 60 : 0, used:0, chunks:[], win:w.on ? [atTime(d, w.start), atTime(d, w.end)] : null});
+    days.push({d, i, slots, cap:w.on ? +w.max * 60 : 0, used:0, chunks:[], win});
   }
+  // Work due after the last planned day still has the days in between: count a usual day's study time for each.
+  const usual = st.days.reduce((a, w) => { if (!w.on) return a; let m = (hm(w.end) - hm(w.start)) / MIN; if (m <= 0) m += 1440; return a + Math.min(m, +w.max * 60); }, 0) / 7 * 0.7;
   const tasks = [];
   S.tasks.forEach(t => {
     if (t.complete) return;
@@ -908,6 +992,7 @@ function buildPlan(now){
       for (const sl of dd.slots) { const s = Math.max(sl.s, a), e = Math.min(sl.e, b); if (e > s) f += (e - s) / MIN; }
       tot += Math.min(f, dd.cap - dd.used);
     }
+    if (b > end) tot += (b - Math.max(a, end)) / DAY * usual;
     return tot;
   };
   const sessionLen = tk => {
@@ -916,10 +1001,18 @@ function buildPlan(now){
     return tk.rem <= max * 1.3 ? tk.rem : max;
   };
   const brk = (+st.brk || 0) * MIN;
+  // The session you're in the middle of stays where it is, instead of sliding later every time the page redraws.
+  const L = S.live, liveT = L && L.s <= now && L.e > now && tasks.find(tk => tk.t.id === L.id);
+  let last = 0;   // when the previous session (and its break) ends
+  if (liveT && !hard.some(b => b.s < L.e && b.e > L.s)) {
+    const min = Math.min(Math.round((L.e - L.s) / MIN), liveT.rem), ch = {task:liveT, s:L.s, e:L.s + min * MIN, min, now:true, late:L.e > liveT.target};
+    if (ch.e > now) { days[0].chunks.push(ch); liveT.chunks.push(ch); liveT.rem -= min; days[0].used += min; last = ch.e + brk; }
+  }
   for (const dd of days) {
     const per = {};
     tasks.forEach(tk => tk.dayStart = tk.rem);
     for (const sl of dd.slots) {
+      sl.s = Math.max(sl.s, last);
       let t = sl.s;
       for (let guard = 0; guard < 40; guard++) {
         const room = Math.min((sl.e - t) / MIN, dd.cap - dd.used);
@@ -947,23 +1040,43 @@ function buildPlan(now){
         const ch = {task:best, s:t, e:t + len * MIN, min:len, late:t + len * MIN > best.target};
         dd.chunks.push(ch); best.chunks.push(ch);
         best.rem -= len; dd.used += len; per[best.t.id] = (per[best.t.id] || 0) + len;
-        t = ch.e + brk;
+        t = last = ch.e + brk;
       }
     }
   }
-  const atRisk = tasks.filter(tk => tk.rem > 0 || tk.overdue);
-  return {days, tasks, busy, atRisk, start, day0};
+  // due after the last planned day: what's left gets planned once those days are in range, so it isn't a problem yet
+  tasks.forEach(tk => { tk.later = tk.rem > 0 && tk.due > end; });
+  const atRisk = tasks.filter(tk => (tk.rem > 0 && !tk.later) || tk.overdue);
+  return {days, tasks, busy, atRisk, start, day0, end};
 }
 
 /* ---------------------------------------------------------------- rendering */
 let P = null, weekOff = 0, openTask = null, calibAsk = null;
+const openDays = {}, folds = {};      // which days (phone view) and boxes are open, kept across redraws
+/* the control a keyboard user is on, so a redraw can put them back on it */
+function focusKey(){
+  const a = document.activeElement; if (!a || !a.dataset || !a.dataset.act) return null;
+  return Object.entries(a.dataset).filter(([, v]) => v.length < 200).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(v)}"]`).join('');
+}
+let redrawT = null;
 function render(){
-  const now = Date.now();
+  clearTimeout(redrawT); redrawT = null;
+  const now = Date.now(), key = focusKey(), has = S.tasks.length > 0;
   P = buildPlan(now);
-  $('#app').classList.toggle('has-data', S.tasks.length > 0);
-  $('#heroActs').classList.toggle('hide', S.tasks.length > 0);
+  keepLive(now);
+  document.body.classList.toggle('in-use', has);
+  $('#app').classList.toggle('has-data', has);
+  $('#heroActs').classList.toggle('hide', has);
+  $('#planActs').classList.toggle('hide', !has);
   renderPlan(now);
   renderLists();
+  if (key && document.activeElement === document.body) { const el = $(key); if (el) el.focus({preventScroll:true}); }
+}
+/* Remember the next session, so once it starts it holds still (see buildPlan). */
+function keepLive(now){
+  const c = P.days[0].chunks.find(x => x.e > now);
+  const v = c ? {id:c.task.t.id, s:c.s, e:c.e} : null, old = S.live || null;
+  if (JSON.stringify(v) !== JSON.stringify(old)) { S.live = v; save(); }
 }
 function renderPlan(now){
   const W = $('#planWrap');
@@ -975,19 +1088,20 @@ function renderPlan(now){
       <div class="actions"><button class="btn primary" type="button" data-act="sample">Try it with sample data</button><a class="btn" href="#secAdd">Import from Canvas</a></div></div>`;
     return;
   }
-  const open = P.tasks, todayDay = P.days[0];
+  const open = S.tasks.filter(t => !t.complete), todayDay = P.days[0];
   const weekDays = P.days.slice(0, 7);
   const weekMin = weekDays.reduce((a, d) => a + d.used, 0);
   const heavy = weekDays.reduce((a, d) => d.used > a.used ? d : a, weekDays[0]);
   const riskN = P.atRisk.filter(tk => tk.rem > 0).length;
-  const totalOpen = open.reduce((a, tk) => a + tk.est.min - (tk.t.doneMin || 0), 0);
-  const nextDue = open.slice().sort((a, b) => a.t.due - b.t.due)[0];
+  const totalOpen = P.tasks.reduce((a, tk) => a + tk.est.min - (tk.t.doneMin || 0), 0);
+  const nextDue = open.filter(t => t.due >= now).sort((a, b) => a.due - b.due)[0];
+  const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
   let h = '';
   if (S.sample) h += `<div class="banner"><span>You're looking at <b>sample data</b>. Play with it, then clear it and bring in your own.</span><button class="btn sm" type="button" data-act="clearSample">Clear sample data</button></div>`;
   h += `<div class="stats">
     <div class="stat"><div class="k">Open tasks</div><div class="v">${open.length}</div><div class="s">${fmtDur(totalOpen)} of work in total</div></div>
     <div class="stat"><div class="k">Next 7 days</div><div class="v">${fmtDur(weekMin)}</div><div class="s">${heavy && heavy.used ? 'Busiest: ' + DOW[new Date(heavy.d).getDay()] + ', ' + fmtDur(heavy.used) : 'Light week'}</div></div>
-    <div class="stat"><div class="k">Next due</div><div class="v">${nextDue ? esc(relDay(nextDue.t.due, now)) : '—'}</div><div class="s">${nextDue ? esc(nextDue.t.title) : ''}</div></div>
+    <div class="stat"><div class="k">Next due</div><div class="v">${nextDue ? esc(cap1(relDay(nextDue.due, now))) : '—'}</div><div class="s">${nextDue ? esc(nextDue.title) : 'Nothing coming up'}</div></div>
     <div class="stat ${riskN ? 'bad' : ''}"><div class="k">Won't fit</div><div class="v">${riskN}</div><div class="s">${riskN ? 'See "Needs attention"' : 'Everything fits'}</div></div>
   </div>`;
   // today + attention
@@ -1003,14 +1117,16 @@ function renderPlan(now){
   let rl = '';
   P.atRisk.forEach(tk => {
     const t = tk.t;
-    if (tk.rem > 0) rl += `<li><b>${esc(t.title)}</b>${fmtDur(tk.rem)} won't fit before it's due ${esc(relDay(t.due, now))}${tk.overdue ? ' (it\'s already past due)' : ''}. Free up time in Study hours, shorten the estimate, or ask for an extension.</li>`;
-    else if (tk.overdue) rl += `<li><b>${esc(t.title)}</b>Was due ${esc(relDay(t.due, now))}. It's planned in the next two days; check it off if you already turned it in.</li>`;
+    const acts = `<div class="acts"><button class="btn sm" type="button" data-act="complete" data-id="${esc(t.id)}" data-from="risk">${tk.overdue ? 'Already turned in' : 'It\'s done'}</button><button class="btn sm" type="button" data-act="goTask" data-id="${esc(t.id)}">Change it</button></div>`;
+    if (tk.overdue && tk.rem > 0) rl += `<li><b>${esc(t.title)}</b>Was due ${esc(relDay(t.due, now))}, and ${fmtDur(tk.rem)} of it doesn't fit in the next two days.${acts}</li>`;
+    else if (tk.rem > 0) rl += `<li><b>${esc(t.title)}</b>${fmtDur(tk.rem)} won't fit before it's due (${esc(relDay(t.due, now))}). Free up time in Study hours, shorten the estimate, or ask for an extension.${acts}</li>`;
+    else rl += `<li><b>${esc(t.title)}</b>Was due ${esc(relDay(t.due, now))}. It's planned in the next two days.${acts}</li>`;
   });
   const tight = P.tasks.filter(tk => tk.rem <= 0 && !tk.overdue && tk.chunks.some(c => c.late) && tk.target !== tk.due);
-  const tightTxt = tight.length ? `<p style="margin-top:12px;font-size:14px"><b style="color:var(--ink)">Cutting it close:</b> ${tight.map(tk => esc(tk.t.title)).join(', ')} ${tight.length === 1 ? 'fits' : 'fit'}, but won't be done a day early like I'd like.</p>` : '';
+  const tightTxt = tight.length ? `<p style="margin-top:12px;font-size:14px"><b style="color:var(--ink)">Cutting it close:</b> ${tight.map(tk => esc(tk.t.title)).join(', ')} ${tight.length === 1 ? 'fits' : 'fit'}, but only on the last day.</p>` : '';
   h += `<div class="today">
     <div class="card"><h3>Today · ${esc(fmtDay(now))}</h3><ul class="sess">${tl}</ul></div>
-    <div class="card"><h3>Needs attention</h3>${rl ? `<ul class="risk">${rl}</ul>` : '<p>Nothing urgent. Every task has enough time planned before its due date.</p>'}${tightTxt}</div>
+    <div class="card"><h3>Needs attention</h3>${rl ? `<ul class="risk">${rl}</ul>` : '<p>Nothing urgent. Everything fits before its due date.</p>'}${tightTxt}</div>
   </div>`;
   // week
   const maxW = Math.floor(((+S.settings.horizon || 21) - 1) / 7);
@@ -1034,7 +1150,7 @@ function renderPlan(now){
 }
 function sessRow(c){
   const t = c.task.t;
-  return `<li class="${cCls(t.course)}"><span class="t">${fmtTime(c.s)}</span><div class="grow"><b>${esc(t.title)}</b><small>${esc(cName(t.course))} · ${fmtDur(c.min)}${c.task.chunks.length > 1 ? ' · part ' + (c.task.chunks.indexOf(c) + 1) + ' of ' + c.task.chunks.length : ''}</small></div><button class="btn sm" type="button" data-act="sessDone" data-id="${esc(t.id)}" data-min="${c.min}" data-s="${c.s}">Done</button></li>`;
+  return `<li class="${cCls(t.course)} ${c.now ? 'now' : ''}"><span class="t">${fmtTime(c.s)}</span><div class="grow">${c.now ? `<span class="nowtag">Now, until ${fmtTime(c.e)}</span>` : ''}<b>${esc(t.title)}</b><small>${esc(cName(t.course))} · ${fmtDur(c.min)}${c.task.chunks.length > 1 ? ' · part ' + (c.task.chunks.indexOf(c) + 1) + ' of ' + c.task.chunks.length : ''}</small></div><button class="btn sm" type="button" data-act="sessDone" data-id="${esc(t.id)}" data-min="${c.min}" data-s="${c.s}">Done</button></li>`;
 }
 function lanes(items){
   items.sort((a, b) => a.s - b.s || b.e - a.e);
@@ -1044,10 +1160,11 @@ function lanes(items){
 }
 function weekGrid(wd, now){
   let lo = 24, hi = 0;
+  const all = P.days.flatMap(d => d.chunks);
   const per = wd.map(dd => {
-    const d0 = dd.d, d1 = addDays(d0, 1);
-    const items = P.busy.filter(b => !b.allDay && b.e > d0 && b.s < d1).map(b => ({...b, s:Math.max(b.s, d0), e:Math.min(b.e, d1)}))
-      .concat(dd.chunks.map(c => ({kind:'study', c, s:c.s, e:c.e})));
+    const d0 = dd.d, d1 = addDays(d0, 1), clip = o => Object.assign(o, {s0:o.s, e0:o.e, s:Math.max(o.s, d0), e:Math.min(o.e, d1)});
+    const items = P.busy.filter(b => !b.allDay && b.e > d0 && b.s < d1).map(b => clip({...b}))
+      .concat(all.filter(c => c.e > d0 && c.s < d1).map(c => clip({kind:'study', c, s:c.s, e:c.e})));
     items.forEach(it => { lo = Math.min(lo, (it.s - d0) / HOUR); hi = Math.max(hi, (it.e - d0) / HOUR); });
     if (dd.win) { lo = Math.min(lo, (dd.win[0] - d0) / HOUR); hi = Math.max(hi, (dd.win[1] - d0) / HOUR); }
     const allDay = P.busy.filter(b => b.allDay && b.e > d0 && b.s < d1);
@@ -1055,7 +1172,7 @@ function weekGrid(wd, now){
   });
   lo = clamp(Math.floor(lo), 0, 20); hi = clamp(Math.ceil(hi), lo + 4, 24);
   if (hi <= lo) { lo = 8; hi = 22; }
-  const HH = 44, height = (hi - lo) * HH;
+  const HH = 48, height = (hi - lo) * HH;
   let head = '<div></div>', cols = '';
   per.forEach(({dd, items, allDay}) => {
     const d = new Date(dd.d), isT = sod(now) === dd.d, pct = dd.cap ? clamp(dd.used / dd.cap * 100, 0, 100) : 0;
@@ -1069,9 +1186,9 @@ function weekGrid(wd, now){
       const pos = `top:${top}px;height:${hgt}px;left:calc(${left}% + 2px);width:calc(${w}% - 4px)`;
       if (it.kind === 'study') {
         const t = it.c.task.t;
-        inner += `<button type="button" class="blk study ${cCls(t.course)}" style="${pos}" data-act="chunk" data-id="${esc(t.id)}" data-s="${it.s}" title="${esc(t.title)} · ${fmtTime(it.s)}–${fmtTime(it.e)}"><b>${esc(t.title)}</b>${hgt > 30 ? `<small>${fmtTime(it.s)} · ${fmtDur(it.c.min)}</small>` : ''}</button>`;
+        inner += `<button type="button" class="blk study ${cCls(t.course)}" style="${pos}" data-act="chunk" data-id="${esc(t.id)}" data-s="${it.c.s}" title="${esc(t.title)} · ${fmtTime(it.s0)}–${fmtTime(it.e0)}"><b>${esc(t.title)}</b>${hgt >= 36 ? `<small>${fmtTime(it.s0)} · ${fmtDur(it.c.min)}</small>` : ''}</button>`;
       } else {
-        inner += `<div class="blk ${it.kind === 'act' ? 'act' : 'busy'}" style="${pos}" title="${esc(it.title)} · ${fmtTime(it.s)}–${fmtTime(it.e)}"><b>${esc(it.title)}</b>${hgt > 30 ? `<small>${fmtTime(it.s)}–${fmtTime(it.e)}</small>` : ''}</div>`;
+        inner += `<div class="blk ${it.kind === 'act' ? 'act' : 'busy'}" style="${pos}" title="${esc(it.title)} · ${fmtTime(it.s0)}–${fmtTime(it.e0)}"><b>${esc(it.title)}</b>${hgt >= 36 ? `<small>${it.lanes > 1 ? fmtTime(it.s0) : fmtTime(it.s0) + '–' + fmtTime(it.e0)}</small>` : ''}</div>`;
       }
     });
     if (sod(now) === dd.d) { const y = ((now - dd.d) / HOUR - lo) * HH; if (y > 0 && y < height) inner += `<div class="nowline" style="top:${y}px"></div>`; }
@@ -1083,29 +1200,31 @@ function weekGrid(wd, now){
 }
 function agenda(wd, now){
   let h = '<div class="agenda">';
-  wd.forEach(dd => {
+  wd.forEach((dd, n) => {
     const d0 = dd.d, d1 = addDays(d0, 1);
     const busy = P.busy.filter(b => b.e > d0 && b.s < d1);
     const rows = busy.map(b => ({s:b.s, html:`<div class="busyrow"><span class="t">${b.allDay ? 'All day' : fmtTime(b.s)}</span><span>${esc(b.title)}</span></div>`}))
       .concat(dd.chunks.map(c => ({s:c.s, html:`<ul class="sess" style="margin:0">${sessRow(c)}</ul>`}))).sort((a, b) => a.s - b.s);
-    h += `<div class="day"><h4>${sod(now) === d0 ? 'Today' : esc(fmtDay(d0))}<small>${dd.used ? fmtDur(dd.used) + ' planned' : (dd.cap ? 'Nothing planned' : 'Day off')}</small></h4><div style="display:flex;flex-direction:column;gap:6px">${rows.map(r => r.html).join('') || '<span class="muted" style="font-size:14px">Free</span>'}</div></div>`;
+    const isOpen = d0 in openDays ? openDays[d0] : n < 2;   // today and tomorrow start open; tap a day to open it
+    h += `<details class="day" data-day="${d0}" ${isOpen ? 'open' : ''}><summary>${sod(now) === d0 ? 'Today' : esc(fmtDay(d0))}<small>${dd.used ? fmtDur(dd.used) + ' planned' : (dd.cap ? 'Nothing planned' : 'Day off')}</small>${chev}</summary><div class="rows">${rows.map(r => r.html).join('') || '<span class="muted" style="font-size:14px">Free</span>'}</div></details>`;
   });
   return h + '</div>';
 }
 const chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 function taskList(now){
-  const open = S.tasks.filter(t => !t.complete).sort((a, b) => a.due - b.due);
+  const ct = calibAsk && findT(calibAsk), asked = ct && ct.complete ? ct : null;   // just finished: its row becomes the "how long did it take?" question
+  const open = S.tasks.filter(t => !t.complete || t === asked).sort((a, b) => a.due - b.due);
   const done = S.tasks.filter(t => t.complete && !t.removed).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
   const groups = {};
   open.forEach(t => { const k = t.due < P.start ? 'Past due' : (sod(t.due) === sod(now) ? 'Due today' : sod(t.due) === addDays(sod(now), 1) ? 'Due tomorrow' : sod(t.due) < addDays(sod(now), 7) ? 'Due this week' : 'Due later'); (groups[k] = groups[k] || []).push(t); });
-  let h = '<div class="tlist">';
-  const ct = calibAsk && findT(calibAsk);
-  if (ct && ct.complete) {
+  let h = '<div class="tlist">', askH = '';
+  if (asked) {
     const e = estimate(ct), id = esc(ct.id), btn = (r, l) => `<button class="chip" type="button" data-act="calib" data-id="${id}" data-r="${r}">${l}</button>`;
-    h += `<div class="cal ${cCls(ct.course)}" style="border-left:4px solid var(--c)"><b style="margin-right:6px">Nice, "${esc(ct.title)}" is done. How long did it actually take?</b>${btn(0.6, 'Much less')}${btn(0.8, 'A bit less')}${btn(1, 'About ' + fmtDur(e.min))}${btn(1.3, 'A bit more')}${btn(1.7, 'Much more')}${btn(0, 'Skip')}</div>`;
+    askH = `<div class="cal ${cCls(ct.course)}" style="border-left:4px solid var(--c)"><b style="margin-right:6px">Nice, "${esc(ct.title)}" is done. How long did it actually take?</b>${btn(0.6, 'Much less')}${btn(0.8, 'A bit less')}${btn(1, 'About ' + fmtDur(e.min))}${btn(1.3, 'A bit more')}${btn(1.7, 'Much more')}${btn(0, 'Skip')}</div>`;
   }
-  ['Past due', 'Due today', 'Due tomorrow', 'Due this week', 'Due later'].forEach(k => { if (groups[k]) h += `<div class="tgroup"><h4>${k} · ${groups[k].length}</h4>${groups[k].map(t => taskRow(t, now)).join('')}</div>`; });
-  if (done.length) h += `<details class="tgroup done-list"><summary class="mono" style="cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px">Done · ${done.length}</summary>${done.slice(0, 40).map(t => taskRow(t, now)).join('')}${done.length > 0 ? '<button class="btn sm ghost" type="button" data-act="clearDone">Clear finished tasks</button>' : ''}</details>`;
+  ['Past due', 'Due today', 'Due tomorrow', 'Due this week', 'Due later'].forEach(k => { if (groups[k]) { const n = groups[k].filter(t => t !== asked).length; h += `<div class="tgroup"><h4>${k}${n ? ' · ' + n : ''}</h4>${groups[k].map(t => t === asked ? askH : taskRow(t, now)).join('')}</div>`; } });
+  if (!open.length) h += `<p class="muted" style="margin:0">All caught up. Nothing left to do.</p>`;
+  if (done.length) h += `<details class="tgroup done-list" data-fold="done" ${folds.done ? 'open' : ''}><summary class="mono" style="cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px">Done · ${done.length}</summary>${done.slice(0, 40).map(t => taskRow(t, now)).join('')}<button class="btn sm ghost" type="button" data-act="clearDone">Clear finished tasks</button></details>`;
   return h + '</div>';
 }
 function taskRow(t, now){
@@ -1113,8 +1232,9 @@ function taskRow(t, now){
   const left = Math.max(0, e.min - (t.doneMin || 0));
   let planTxt = '';
   if (!t.complete && tk) {
-    if (tk.rem > 0) planTxt = `<span class="warn">${fmtDur(tk.rem)} won't fit</span>`;
-    else if (tk.chunks.length) { const ds = [...new Set(tk.chunks.map(c => DOW[new Date(c.s).getDay()]))]; planTxt = (tk.chunks.length > 1 ? tk.chunks.length + ' sessions: ' : 'Planned ') + ds.join(', '); }
+    if (tk.rem > 0 && !tk.later) planTxt = `<span class="warn">${fmtDur(tk.rem)} won't fit</span>`;
+    else if (tk.later && !tk.chunks.length) planTxt = 'Planned closer to the date';
+    else if (tk.chunks.length) { const ds = [...new Set(tk.chunks.map(c => DOW[new Date(c.s).getDay()]))]; planTxt = (tk.chunks.length > 1 ? tk.chunks.length + ' sessions: ' : 'Planned ') + ds.join(', ') + (tk.later ? ', rest later' : ''); }
   }
   const due = `${t.due < now && !t.complete ? '<span class="warn">Was due</span>' : 'Due'} ${esc(fmtDay(t.due))} ${esc(fmtTime(t.due))}`;
   const dots = [1, 2, 3, 4, 5].map(n => `<button type="button" class="${n <= e.diff ? 'on' : ''}" data-act="diff" data-id="${esc(t.id)}" data-n="${n}" aria-label="Difficulty ${n} of 5"></button>`).join('');
@@ -1128,7 +1248,7 @@ function taskRow(t, now){
       <label class="f">Due<input type="datetime-local" data-act="due" data-id="${esc(t.id)}" value="${isoDate(t.due)}T${new Date(t.due).toTimeString().slice(0, 5)}"></label>
       <label class="f">Class<input type="text" list="courseList" data-act="course" data-id="${esc(t.id)}" value="${esc(t.course)}"></label>
     </div>
-    ${t.desc ? `<details class="more" style="margin:0"><summary>Instructions from Canvas</summary><p style="white-space:pre-wrap;max-height:220px;overflow:auto">${esc(t.desc.slice(0, 2500))}</p></details>` : ''}
+    ${t.desc ? `<details class="fold" style="margin:0" data-fold="desc-${esc(t.id)}" ${folds['desc-' + t.id] ? 'open' : ''}><summary>${t.src === 'canvas' || t.src === 'ics' ? 'Instructions from Canvas' : 'Instructions'}</summary><p style="white-space:pre-wrap;max-height:220px;overflow:auto">${esc(t.desc.slice(0, 2500))}</p></details>` : ''}
     <div class="actions" style="margin:0">
       ${t.url ? `<a class="btn sm" href="${esc(t.url)}" target="_blank" rel="noopener">Open in Canvas ↗</a>` : ''}
       ${t.estOverride || t.diffOverride || t.typeOverride ? `<button class="btn sm" type="button" data-act="resetEst" data-id="${esc(t.id)}">Use Docket's estimate</button>` : ''}
@@ -1146,6 +1266,10 @@ function taskRow(t, now){
     ${more ? `<div class="tmore">${more}</div>` : ''}
   </div>`;
 }
+function dayList(days){
+  const k = days.slice().sort().join('');
+  return k === '0123456' ? 'Every day' : k === '12345' ? 'Weekdays' : k === '06' ? 'Weekends' : [1, 2, 3, 4, 5, 6, 0].filter(d => days.includes(d)).map(d => DOW[d]).join(', ');
+}
 function renderLists(){
   // course datalist + classes
   const names = Object.keys(S.courses).sort();
@@ -1158,12 +1282,12 @@ function renderLists(){
   const cal = Object.entries(S.calib).filter(([, v]) => Math.abs(v - 1) > 0.08);
   $('#calibBox').innerHTML = cal.length ? `<p style="margin-top:14px"><b>What Docket has learned from you:</b> ${cal.map(([k, v]) => `${TYPES[k].label.toLowerCase()} take you ${v > 1 ? Math.round((v - 1) * 100) + '% longer' : Math.round((1 - v) * 100) + '% less time'} than a typical guess`).join('; ')}. <button class="btn sm ghost" type="button" data-act="resetCalib">Reset</button></p>` : '<p class="muted" style="margin-top:14px;font-size:14px">When you check off a task, Docket asks how long it really took and adjusts future estimates for that kind of work.</p>';
   // activities
-  $('#actList').innerHTML = S.activities.length ? S.activities.map(a => `<li><div class="grow">${esc(a.name)}<small>${a.date ? esc(fmtDay(new Date(a.date + 'T12:00').getTime())) : a.days.map(d => DOW[d]).join(', ')} · ${esc(fmtTime(atTime(Date.now(), a.start)))}–${esc(fmtTime(atTime(Date.now(), a.end)))}</small></div><button class="x" type="button" data-act="delAct" data-id="${a.id}" aria-label="Remove ${esc(a.name)}">×</button></li>`).join('') : '';
+  $('#actList').innerHTML = S.activities.length ? S.activities.map(a => `<li><div class="grow">${esc(a.name)}<small>${a.date ? esc(fmtDay(new Date(a.date + 'T12:00').getTime())) : dayList(a.days)} · ${esc(fmtTime(atTime(Date.now(), a.start)))}–${esc(fmtTime(atTime(Date.now(), a.end)))}${a.end <= a.start ? ' the next day' : ''}</small></div><button class="btn sm ghost" type="button" data-act="editAct" data-id="${a.id}" aria-label="Edit ${esc(a.name)}">Edit</button><button class="x" type="button" data-act="delAct" data-id="${a.id}" aria-label="Remove ${esc(a.name)}">×</button></li>`).join('') : '';
   // calendars
-  $('#calList').innerHTML = S.calendars.map(c => `<li><input type="checkbox" ${c.on ? 'checked' : ''} data-act="calOn" data-id="${c.id}" aria-label="Use ${esc(c.name)}" style="width:20px;height:20px"><div class="grow">${esc(c.name)}<small>${c.count} events · added ${esc(fmtDay(c.at))}</small></div><button class="x" type="button" data-act="delCal" data-id="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></li>`).join('');
+  $('#calList').innerHTML = S.calendars.map(c => `<li><input type="checkbox" ${c.on ? 'checked' : ''} data-act="calOn" data-id="${c.id}" aria-label="Use ${esc(c.name)}" style="width:20px;height:20px"><div class="grow">${esc(c.name)}<small>${c.count} event${c.count === 1 ? '' : 's'} · added ${esc(fmtDay(c.at))}</small></div><button class="x" type="button" data-act="delCal" data-id="${c.id}" aria-label="Remove ${esc(c.name)}">×</button></li>`).join('');
   // hours
   const st = S.settings;
-  $('#hoursTbl').innerHTML = `<tr><th>Day</th><th>Study?</th><th>From</th><th>Until</th><th>Max hrs</th></tr>` + [1, 2, 3, 4, 5, 6, 0].map(i => {
+  $('#hoursTbl').innerHTML = `<tr><th>Day</th><th>On</th><th>From</th><th>Until</th><th>Max h</th></tr>` + [1, 2, 3, 4, 5, 6, 0].map(i => {
     const d = st.days[i];
     return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${d.start}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${d.end}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end"></td><td><input type="number" min="0.5" max="12" step="0.5" value="${d.max}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
   }).join('');
@@ -1180,12 +1304,13 @@ function toast(msg, actLabel, fn){
   document.body.appendChild(d);
   clearTimeout(toastT); toastT = setTimeout(() => d.remove(), actLabel ? 8000 : 4500);
 }
-function closePop(){ $$('.pop').forEach(p => p.remove()); }
+let popFrom = null, popY = 0;
+function closePop(back){ const had = $$('.pop'); had.forEach(p => p.remove()); if (back === true && had.length && popFrom && popFrom.isConnected) popFrom.focus({preventScroll:true}); }
 function showPop(btn, t, s){
   closePop();
   const tk = P.tasks.find(x => x.t === t), c = tk && tk.chunks.find(x => x.s === s);
   if (!c) return;
-  const e = tk.est, p = document.createElement('div'); p.className = 'pop'; p.setAttribute('role', 'dialog');
+  const e = tk.est, p = document.createElement('div'); p.className = 'pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', t.title); popFrom = btn;
   p.innerHTML = `<h4>${esc(t.title)}</h4><p>${esc(cName(t.course))} · due ${esc(fmtDay(t.due))} ${esc(fmtTime(t.due))}</p>
     <p><b style="color:var(--ink)">${fmtTime(c.s)}–${fmtTime(c.e)}</b> · ${fmtDur(c.min)} of ${fmtDur(e.min)}${tk.chunks.length > 1 ? ' · part ' + (tk.chunks.indexOf(c) + 1) + ' of ' + tk.chunks.length : ''}</p>
     <div class="actions" style="margin:0"><button class="btn sm primary" type="button" data-act="sessDone" data-id="${esc(t.id)}" data-min="${c.min}" data-s="${c.s}">Did this session</button><button class="btn sm" type="button" data-act="goTask" data-id="${esc(t.id)}">Details</button>${t.url ? `<a class="btn sm" href="${esc(t.url)}" target="_blank" rel="noopener">Canvas ↗</a>` : ''}</div>`;
@@ -1196,12 +1321,18 @@ function showPop(btn, t, s){
   if (x < 16) x = clamp(r.left, 16, innerWidth - pw - 16);
   y = clamp(y, 16, innerHeight - ph - 16);
   p.style.left = x + 'px'; p.style.top = y + 'px';
+  const go = $('button', p); if (go) go.focus({preventScroll:true});
+  popY = scrollY;
 }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(true); });
+addEventListener('scroll', () => { if (Math.abs(scrollY - popY) > 24) closePop(); }, {passive:true});
 
 /* ---------------------------------------------------------------- actions */
 const findT = id => S.tasks.find(t => t.id === id);
 function commit(){ save(); render(); }
 function completeTask(t, on){
+  // unchecked after all its time was logged: it needs some time again, or it would never be planned
+  if (!on) { const e = estimate(t); if ((t.doneMin || 0) >= e.min) t.estOverride = t.doneMin + 30; }
   t.complete = on; t.doneAt = on ? Date.now() : 0;
   if (on) { calibAsk = t.id; }
   else if (calibAsk === t.id) calibAsk = null;
@@ -1214,7 +1345,11 @@ document.addEventListener('click', ev => {
   const a = b.dataset.act, t = b.dataset.id ? findT(b.dataset.id) : null;
   switch (a) {
     case 'sample': loadSample(); break;
-    case 'clearSample': clearSample(); render(); toast('Sample data cleared. Bring in your own work above.'); location.hash = '#secAdd'; break;
+    case 'clearSample': clearSample(); render(); toast('Sample data cleared. Now bring in your own work.'); $('#secAdd').scrollIntoView({behavior:'smooth'}); break;
+    case 'quickAdd': showTab('manual'); $('#secAdd').scrollIntoView({behavior:'smooth'}); $('#manTitle').focus({preventScroll:true}); break;
+    case 'quickImport': showTab('canvas'); $('#secAdd').scrollIntoView({behavior:'smooth'}); break;
+    case 'backup': download('docket-backup-' + isoDate(Date.now()) + '.json', JSON.stringify(S), 'application/json'); toast('Backup downloaded. On another computer, open Docket and choose Restore from backup.'); break;
+    case 'restore': $('#restoreFile').click(); break;
     case 'wk1': weekOff++; render(); break;
     case 'wk-1': weekOff--; render(); break;
     case 'export': exportPlan(); break;
@@ -1226,11 +1361,12 @@ document.addEventListener('click', ev => {
       t.doneMin = (t.doneMin || 0) + min;
       S.doneLog = (S.doneLog || []).filter(x => x.at > Date.now() - 2 * DAY);
       S.doneLog.push({at:Date.now(), s:Math.min(+b.dataset.s, Date.now()), min, title:t.title, course:t.course});
+      if (S.live && S.live.id === t.id) S.live = null;
       if (t.doneMin >= e.min) { t.complete = true; t.doneAt = Date.now(); commit(); toast(`"${t.title}" is done.`, 'Not finished? +30m', () => { t.complete = false; t.estOverride = e.min + 30; commit(); }); }
       else { commit(); toast(`Logged ${fmtDur(min)}. ${fmtDur(e.min - t.doneMin)} left on "${t.title}".`, 'Undo', () => { t.doneMin -= min; S.doneLog.pop(); commit(); }); }
       break;
     }
-    case 'complete': if (t) completeTask(t, !t.complete); break;
+    case 'complete': if (t) { const on = !t.complete; completeTask(t, on); if (on && b.dataset.from) { calibAsk = null; render(); toast(`"${t.title}" is done.`, 'Undo', () => completeTask(t, false)); } } break;
     case 'calib': {
       const r = +b.dataset.r; calibAsk = null;
       if (r && t) { const e = estimate(t), k = e.type, old = S.calib[k] || 1; S.calib[k] = clamp(old * (1 + 0.35 * (r - 1)), 0.4, 2.5); toast(r === 1 ? 'Good to know. Estimates for this kind of work stay as they are.' : `Got it. Future ${TYPES[k].label.toLowerCase()} estimates will run ${r > 1 ? 'longer' : 'shorter'}.`); }
@@ -1240,12 +1376,17 @@ document.addEventListener('click', ev => {
     case 'est': if (t) { const e = estimate(t); const v = Math.max(10, e.min + (+b.dataset.d)); t.estOverride = v === e.auto ? 0 : v; commit(); } break;
     case 'open': openTask = openTask === b.dataset.id ? null : b.dataset.id; render(); break;
     case 'resetEst': if (t) { t.estOverride = 0; t.diffOverride = 0; t.typeOverride = ''; commit(); } break;
-    case 'del': if (t) { const i = S.tasks.indexOf(t); const keep = t.src === 'canvas' || t.src === 'ics'; if (keep) { t.complete = true; t.removed = true; t.doneAt = 0; } else S.tasks.splice(i, 1); commit(); toast(`Removed "${t.title}".`, 'Undo', () => { if (keep) { t.complete = false; t.removed = false; } else S.tasks.splice(i, 0, t); commit(); }); } break;
-    case 'clearDone': { S.tasks = S.tasks.filter(x => !x.complete || x.src === 'canvas' || x.src === 'ics'); S.tasks.forEach(x => { if (x.complete) x.removed = true; }); commit(); toast('Cleared finished tasks.'); break; }
+    case 'del': if (t) { const i = S.tasks.indexOf(t), was = t.complete, wasAt = t.doneAt; const keep = t.src === 'canvas' || t.src === 'ics'; if (keep) { t.complete = true; t.removed = true; t.doneAt = 0; } else S.tasks.splice(i, 1); commit(); toast(`Removed "${t.title}".`, 'Undo', () => { if (keep) { t.complete = was; t.doneAt = wasAt; t.removed = false; } else S.tasks.splice(i, 0, t); commit(); }); } break;
+    case 'clearDone': {
+      const before = S.tasks, hid = [];
+      S.tasks = S.tasks.filter(x => !x.complete || x.src === 'canvas' || x.src === 'ics'); S.tasks.forEach(x => { if (x.complete && !x.removed) { x.removed = true; hid.push(x); } });
+      commit(); toast('Cleared finished tasks.', 'Undo', () => { S.tasks = before; hid.forEach(x => { x.removed = false; }); commit(); }); break;
+    }
     case 'level': S.courses[b.dataset.c].level = +b.dataset.n; commit(); break;
     case 'resetAll': if (confirm('Delete all your assignments, calendars, activities and settings from Docket? This can\'t be undone.')) { S = defaults(); save(); weekOff = 0; render(); toast('All Docket data deleted.'); } break;
     case 'resetCalib': S.calib = {}; commit(); break;
-    case 'delAct': S.activities = S.activities.filter(x => x.id !== b.dataset.id); commit(); break;
+    case 'delAct': { const i = S.activities.findIndex(x => x.id === b.dataset.id), a = S.activities[i]; if (!a) break; S.activities.splice(i, 1); if (editAct === a.id) actReset(); commit(); toast(`Removed ${a.name}.`, 'Undo', () => { S.activities.splice(i, 0, a); commit(); }); break; }
+    case 'editAct': { const a = S.activities.find(x => x.id === b.dataset.id); if (a) actEdit(a); break; }
     case 'delCal': { const c = S.calendars.find(x => x.id === b.dataset.id); S.calendars = S.calendars.filter(x => x !== c); S.events = S.events.filter(e => e.cal !== b.dataset.id); commit(); break; }
     case 'preset': $('#actName').value = b.dataset.name; $('#actName').focus(); break;
     case 'pasteAdd': {
@@ -1254,23 +1395,43 @@ document.addEventListener('click', ev => {
       if (S.sample) clearSample();
       let n = 0; items.forEach(x => { if (upsertTask({ext:'paste-' + hash(x.title + '|' + x.due), src:'paste', title:x.title, course:x.course || course, due:x.due, pts:x.pts}) === 'new') n++; });
       $('#pastePreview').innerHTML = ''; $('#pasteBox').value = ''; window.__paste = null;
-      commit(); toast(`Added ${n} assignment${n === 1 ? '' : 's'} to your plan.`); break;
+      commit(); toast(n ? `Added ${n} assignment${n === 1 ? '' : 's'} to your plan.` : 'Those were already in your plan.'); if (n) $('#secPlan').scrollIntoView({behavior:'smooth'}); break;
     }
   }
 });
+// Date, time and number boxes fire "change" on every key, so redrawing right away would pull the box out from under
+// whoever is typing in it. Their value is saved at once; the redraw waits until they leave the box (and a moment
+// longer, so a click on a button isn't lost to it).
+let typing = null;
+function soon(){ clearTimeout(redrawT); redrawT = setTimeout(render, 250); }
+document.addEventListener('focusout', ev => { if (typing && ev.target === typing) { typing = null; soon(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && typing && ev.target === typing) typing.blur(); });
+function commitFrom(el){
+  save();
+  setTimeout(() => {   // while the cursor hops from hours to minutes nothing has focus for a moment, so look once it has settled
+    if (el !== document.activeElement) { soon(); return; }
+    typing = el;
+    if (!el.closest('#planWrap')) { P = buildPlan(Date.now()); renderPlan(Date.now()); }   // the box isn't in the plan: that part can follow along
+  }, 0);
+}
+document.addEventListener('toggle', ev => {
+  const d = ev.target.dataset || {};
+  if (d.day) openDays[d.day] = ev.target.open; else if (d.fold) folds[d.fold] = ev.target.open;
+}, true);
+$('#pastePreview').addEventListener('change', pasteCount);
 document.addEventListener('change', ev => {
   const b = ev.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, t = b.dataset.id ? findT(b.dataset.id) : null, st = S.settings, i = +b.dataset.i;
   switch (a) {
     case 'type': if (t) { t.typeOverride = b.value; t.estOverride = 0; commit(); } break;
-    case 'due': if (t && b.value) { t.due = new Date(b.value).getTime(); commit(); } break;
-    case 'course': if (t) { t.course = b.value.trim(); ensureCourse(t.course); commit(); } break;
+    case 'due': { const v = b.value ? new Date(b.value) : null; if (t && v && v.getFullYear() >= 2000) { t.due = v.getTime(); t.dueEdited = true; commitFrom(b); } break; }
+    case 'course': if (t) { t.course = b.value.trim(); t.courseEdited = true; ensureCourse(t.course); commit(); } break;
     case 'alias': S.courses[b.dataset.c].alias = b.value.trim(); commit(); break;
     case 'calOn': { const c = S.calendars.find(x => x.id === b.dataset.id); if (c) { c.on = b.checked; commit(); } break; }
     case 'dayOn': st.days[i].on = b.checked; commit(); break;
-    case 'dayStart': if (b.value) { st.days[i].start = b.value; commit(); } break;
-    case 'dayEnd': if (b.value) { st.days[i].end = b.value; commit(); } break;
-    case 'dayMax': st.days[i].max = clamp(+b.value || 1, 0.5, 12); commit(); break;
+    case 'dayStart': if (b.value) { st.days[i].start = b.value; commitFrom(b); } break;
+    case 'dayEnd': if (b.value) { st.days[i].end = b.value; commitFrom(b); } break;
+    case 'dayMax': st.days[i].max = clamp(+b.value || 1, 0.5, 12); commitFrom(b); break;
   }
 });
 ['setSession', 'setBreak', 'setBuffer', 'setHorizon'].forEach(id => $('#' + id).addEventListener('change', e => {
@@ -1280,17 +1441,32 @@ document.addEventListener('change', ev => {
 
 // tabs
 $$('[data-tabs]').forEach(group => {
-  const card = group.parentElement;
-  group.addEventListener('click', e => {
-    const b = e.target.closest('.tab'); if (!b) return;
-    $$('.tab', group).forEach(x => x.setAttribute('aria-selected', x === b));
+  const card = group.parentElement, tabs = $$('.tab', group);
+  tabs.forEach(t => { const p = $(`:scope > .pane[data-pane="${t.dataset.tab}"]`, card); t.id = 'tab-' + t.dataset.tab; p.id = 'pane-' + t.dataset.tab; t.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id); });
+  const pick = b => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; });
     $$(':scope > .pane', card).forEach(p => p.classList.toggle('on', p.dataset.pane === b.dataset.tab));
+    if (group.scrollWidth > group.clientWidth) group.scrollLeft = b.offsetLeft - group.offsetLeft - 40;
+  };
+  pick(tabs[0]);
+  group.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) pick(b); });
+  group.addEventListener('keydown', e => {
+    const i = tabs.indexOf(document.activeElement), n = {ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:tabs.length - 1}[e.key];
+    if (i < 0 || n == null) return;
+    e.preventDefault(); const b = tabs[(n + tabs.length) % tabs.length]; pick(b); b.focus();
   });
 });
 function showTab(name){ const b = $(`.tab[data-tab="${name}"]`); if (b) b.click(); }
 
 // activity form
-let actDays = [1, 2, 3, 4, 5];
+let actDays = [1, 2, 3, 4, 5], editAct = null;
+function actReset(){ editAct = null; $('#actName').value = ''; $('#actGo').textContent = 'Add'; $('#actCancel').classList.add('hide'); }
+function actEdit(a){
+  editAct = a.id; $('#actName').value = a.name; $('#actDate').value = a.date || ''; $('#actStart').value = a.start; $('#actEnd').value = a.end;
+  actDays = a.date ? [] : a.days.slice(); drawDays();
+  $('#actGo').textContent = 'Save'; $('#actCancel').classList.remove('hide'); $('#actName').focus();
+}
+$('#actCancel').addEventListener('click', () => { actReset(); actDays = [1, 2, 3, 4, 5]; $('#actDate').value = ''; drawDays(); });
 function drawDays(){ $('#actDays').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" aria-pressed="${actDays.includes(d)}" data-d="${d}" aria-label="${DOW[d]}">${DOW1[d]}</button>`).join(''); }
 drawDays();
 $('#actDays').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.d; actDays = actDays.includes(d) ? actDays.filter(x => x !== d) : actDays.concat(d); $('#actDate').value = ''; drawDays(); });
@@ -1301,8 +1477,9 @@ $('#actForm').addEventListener('submit', e => {
   const name = $('#actName').value.trim(), date = $('#actDate').value, s = $('#actStart').value, en = $('#actEnd').value;
   if (!name || !s || !en) return;
   if (!date && !actDays.length) { toast('Pick the days it repeats, or a single date.'); return; }
-  S.activities.push({id:'a' + uid(), name, days:date ? [] : actDays.slice().sort(), date:date || '', start:s, end:en});
-  $('#actName').value = ''; commit(); toast(`Added ${name}. Docket won't plan study time over it.`);
+  const v = {name, days:date ? [] : actDays.slice().sort(), date:date || '', start:s, end:en}, old = editAct && S.activities.find(x => x.id === editAct);
+  if (old) Object.assign(old, v); else S.activities.push(Object.assign({id:'a' + uid()}, v));
+  actReset(); commit(); toast(old ? `Saved ${name}.` : `Added ${name}. Docket won't plan study time over it.`);
 });
 
 // manual task
@@ -1316,7 +1493,9 @@ $('#manForm').addEventListener('submit', e => {
   const course = $('#manCourse').value.trim(); ensureCourse(course);
   S.tasks.push({id:'m-' + uid(), src:'manual', manual:true, title, course, due, pts:0, desc:'', words:0, types:[], url:'', doneMin:0, complete:false, typeOverride:$('#manType').value, estOverride:+$('#manEst').value || 0, added:Date.now()});
   $('#manTitle').value = '';
-  commit(); toast(`Added "${title}".`);
+  commit();
+  const tk = P.tasks.find(x => x.t.title === title && x.chunks.length);
+  toast(`Added "${title}".` + (tk ? ` First session: ${fmtDay(tk.chunks[0].s)} at ${fmtTime(tk.chunks[0].s)}.` : ''));
 });
 
 // paste
@@ -1327,9 +1506,12 @@ $('#pasteGo').addEventListener('click', () => {
   const P2 = $('#pastePreview');
   if (!txt.trim()) { P2.innerHTML = '<div class="msg warn">Paste something first.</div>'; return; }
   if (!items.length) { P2.innerHTML = '<div class="msg warn">I couldn\'t find any due dates in that text. Make sure it includes lines like "Due Oct 8 at 11:59pm", or add the work in the Add a task tab.</div>'; return; }
-  P2.innerHTML = `<ul class="list">${items.map((x, i) => `<li><input type="checkbox" id="pp${i}" checked style="width:20px;height:20px"><label class="grow" for="pp${i}">${esc(x.title)}<small>${x.course ? esc(x.course) + ' · ' : ''}Due ${esc(fmtDay(x.due))} ${esc(fmtTime(x.due))}${x.pts ? ' · ' + x.pts + ' pts' : ''}</small></label></li>`).join('')}</ul>
-    <div class="actions" style="margin-top:12px"><button class="btn primary" type="button" data-act="pasteAdd">Add ${items.length} to my plan</button></div>`;
+  const nowT = Date.now(), old = items.filter(x => x.due < nowT).length;   // already due: listed, but left unticked
+  P2.innerHTML = `${old ? `<div class="msg">${old === items.length ? 'These are all' : old + (old === 1 ? ' is' : ' are')} already past due, so ${old === 1 ? 'it starts' : 'they start'} unticked. Tick any you still need to do.</div>` : ''}<ul class="list">${items.map((x, i) => `<li><input type="checkbox" id="pp${i}" ${x.due < nowT ? '' : 'checked'} style="width:20px;height:20px;flex:0 0 auto"><label class="grow" for="pp${i}">${esc(x.title)}<small>${x.course ? esc(x.course) + ' · ' : ''}Due ${esc(fmtDay(x.due))} ${esc(fmtTime(x.due))}${x.pts ? ' · ' + x.pts + ' pts' : ''}</small></label></li>`).join('')}</ul>
+    <div class="actions" style="margin-top:12px"><button class="btn primary" type="button" data-act="pasteAdd" id="pasteAdd">Add to my plan</button></div>`;
+  pasteCount();
 });
+function pasteCount(){ const b = $('#pasteAdd'); if (!b) return; const n = $$('#pastePreview input:checked').length; b.textContent = n ? `Add ${n} to my plan` : 'Add to my plan'; b.disabled = !n; }
 
 // calendar files
 async function handleFiles(files){
@@ -1342,7 +1524,7 @@ async function handleFiles(files){
     }
     if (!out.length) throw new Error('No calendar (.ics) files found in that.');
     if (S.sample) clearSample();
-    const lines = out.map(x => { const p = parseICS(x.text, x.name); const r = addCalendar(p, 'file'); return `${r.cal.name}: ${p.events.length} events${p.tasks.length ? ', ' + p.tasks.length + ' assignments' : ''}`; });
+    const lines = out.map(x => { const p = parseICS(x.text, x.name); const r = addCalendar(p, 'file'); return `${r.cal.name}: ${r.cal.count} event${r.cal.count === 1 ? '' : 's'}${p.tasks.length ? `, ${r.added} new assignment${r.added === 1 ? '' : 's'}${r.updated ? ' and ' + r.updated + ' updated' : ''}${r.past ? ` (${r.past} already past due left out)` : ''}` : ''}`; });
     commit();
     msg.textContent = 'Added ' + lines.join(' · ') + '.';
   } catch (e) { msg.className = 'msg warn'; msg.textContent = e.message || 'Could not read that file.'; }
@@ -1352,6 +1534,16 @@ $('#icsFile').addEventListener('change', e => { if (e.target.files.length) handl
 ['dragenter', 'dragover'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', e => { if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
+
+// restore a backup
+$('#restoreFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  let d = null;
+  try { d = tidy(JSON.parse(await f.text())); } catch (_) {}
+  if (!d) { toast('That file isn\'t a Docket backup.'); return; }
+  if (S.tasks.length && !S.sample && !confirm(`Replace what's here with the backup (${d.tasks.length} tasks, ${d.activities.length} activities)?`)) return;
+  S = d; weekOff = 0; openTask = null; commit(); toast('Backup restored.'); $('#secPlan').scrollIntoView({behavior:'smooth'});
+});
 
 // feed URL
 $('#feedGo').addEventListener('click', async () => {
@@ -1365,7 +1557,7 @@ $('#feedGo').addEventListener('click', async () => {
     if (S.sample) clearSample();
     const p = parseICS(text, 'Canvas'); if (!p.name || /^calendar$/i.test(p.name)) p.name = 'Canvas';
     const res = addCalendar(p, 'url'); commit();
-    msg.textContent = `Imported ${res.added} new assignments${res.updated ? ' and updated ' + res.updated : ''} from ${p.name}.`;
+    msg.textContent = `Imported ${res.added} new assignment${res.added === 1 ? '' : 's'}${res.updated ? ' and updated ' + res.updated : ''} from ${p.name}.${res.past ? ` ${res.past} already past due left out.` : ''}`;
   } catch (e) {
     msg.className = 'msg warn';
     msg.innerHTML = `Your school doesn't let other sites read that link directly. <a href="${esc(url)}" target="_blank" rel="noopener">Open it in a new tab</a> to download the .ics file, then drop it in the Calendar tab.`;
@@ -1392,8 +1584,10 @@ function exportPlan(){
       'DESCRIPTION:' + ('Due ' + fmtDay(t.due) + ' ' + fmtTime(t.due) + '. Planned by Docket.' + (t.url ? ' ' + t.url : '')).replace(/[,;\\]/g, m => '\\' + m), 'END:VEVENT');
   }));
   L.push('END:VCALENDAR');
+  // calendar files want lines of at most 75 bytes: longer ones go on the next line after a space
+  const fold = l => { const out = []; let cur = '', n = 0; for (const c of l) { const k = new TextEncoder().encode(c).length; if (n + k > 73) { out.push(cur); cur = ' '; n = 1; } cur += c; n += k; } out.push(cur); return out.join('\r\n'); };
   if (!n) { toast('Nothing planned yet to export.'); return; }
-  download('docket-study-plan.ics', L.join('\r\n'), 'text/calendar');
+  download('docket-study-plan.ics', L.map(fold).join('\r\n') + '\r\n', 'text/calendar');
   toast(`Downloaded ${n} study sessions. Open the file to add them to your calendar app.`);
 }
 
@@ -1444,12 +1638,20 @@ function loadSample(){
 }
 
 /* ---------------------------------------------------------------- boot */
+async function takeCanvas(h){
+  const m = $('#canvasMsg');
+  try { importCanvas(await decodeCanvas(h)); m.className = 'msg'; m.textContent = ''; }
+  catch (e) { m.className = 'msg warn'; m.textContent = 'That Canvas import didn\'t come through. Try clicking the bookmark again.'; }
+}
+function lastImport(){ const m = $('#canvasMsg'); if (S.lastCanvas && !m.textContent) m.textContent = `Last Canvas import: ${fmtDay(S.lastCanvas.at)} at ${fmtTime(S.lastCanvas.at)} from ${S.lastCanvas.host}. Click the bookmark on Canvas again to refresh.`; }
 async function boot(){
-  if (window.__dkIn) {
-    try { const p = await decodeCanvas(window.__dkIn); importCanvas(p); }
-    catch (e) { const m = $('#canvasMsg'); m.className = 'msg warn'; m.textContent = 'That Canvas import didn\'t come through. Try clicking the bookmark again.'; }
-    window.__dkIn = null;
-  }
+  if (window.__dkIn) { const h = window.__dkIn; window.__dkIn = null; await takeCanvas(h); }
+  // The bookmark reuses the Docket tab it opened last time. If that tab is still on Docket only the # changes, so the page doesn't reload.
+  addEventListener('hashchange', async () => {
+    if (!/^#canvas=/.test(location.hash)) return;
+    const h = location.hash.slice(8); history.replaceState(null, '', location.pathname + location.search);
+    await takeCanvas(h); lastImport(); render(); $('#secPlan').scrollIntoView({behavior:'smooth'});
+  });
   // keep stored data tidy: drop events that ended long ago and old removed tasks
   const cut = Date.now() - 30 * DAY;
   S.events = S.events.filter(e => e.rr || e.e > cut);
@@ -1460,9 +1662,13 @@ async function boot(){
     history.replaceState(null, '', location.pathname + location.search);
     if (S.sample || !(S.tasks.length || S.events.length || S.calendars.length || S.activities.length)) loadSample();
   }
-  if (S.lastCanvas) { const m = $('#canvasMsg'); if (!m.textContent) m.textContent = `Last Canvas import: ${fmtDay(S.lastCanvas.at)} at ${fmtTime(S.lastCanvas.at)} from ${S.lastCanvas.host}. Click the bookmark on Canvas again to refresh.`; }
-  setInterval(() => { if (!document.hidden && !$('.pop') && !document.activeElement.matches('input,select,textarea')) render(); }, 5 * MIN);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+  lastImport();
+  const busyTyping = () => $('.pop') || document.activeElement.matches('input,select,textarea');
+  setInterval(() => { if (!document.hidden && !busyTyping()) render(); }, 5 * MIN);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !busyTyping()) render(); });
+  // Docket open in two tabs (the bookmark opens its own): each follows what the other saves, so neither overwrites it.
+  addEventListener('storage', e => { if (e.key !== KEY && e.key !== null) return; S = load(); if (!busyTyping()) render(); else soonIdle(); });
+  function soonIdle(){ document.activeElement.addEventListener('blur', soon, {once:true}); }
 }
 window.__docket = {parsePaste, parseICS, expand, estimate, buildPlan, decodeCanvas, importCanvas, get state(){ return S; }};
 boot();
