@@ -31,3 +31,5 @@ The beds under planes along the sides of Sara Roosevelt Park, its halls, the san
 The ferry terminal on Pier 11 is our own steel and glass shed on the place of the real one.
 
 No picture, map or 3D data of Google was used.
+
+Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.
