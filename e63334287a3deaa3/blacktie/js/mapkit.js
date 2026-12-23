@@ -297,6 +297,7 @@
     if (opts.cap) B.box('stone', cx, yb + h, cz, L + 0.1, 0.1, (t || 0.4) + 0.14, yaw, { col: C('#e4dccb'), ao: 0, cls: 'shell', uvs: 1.5 });
     return b;
   };
+  // (bullets go through balustrades and railings by their `kind`: RP.Combat.through)
   // classical balustrade (terraces): rail, plinth and turned balusters. opts: h, col, noCover, noCol (no collision), noEnds
   K.balustrade = function (x0, z0, x1, z1, y, opts) {
     opts = opts || {};

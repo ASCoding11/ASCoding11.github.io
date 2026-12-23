@@ -57,7 +57,7 @@
   // the first thing the crosshair ray meets (world or a person), skipping the player and points behind the shoulder
   C.aimPoint = function (ray, maxT) {
     var p = RP.G.player, d = ray.dir, o = C.aimStart(ray, new T.Vector3());
-    var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT);
+    var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, { skip: RP.Combat.yours.skip });
     var e = RP.Combat.hitEnts(o, d, h ? h.t : maxT, p);
     if (e) return e.point;
     if (h) return new T.Vector3(h.x, h.y, h.z);
