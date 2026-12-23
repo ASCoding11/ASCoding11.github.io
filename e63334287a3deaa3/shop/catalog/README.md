@@ -5,7 +5,7 @@ later, already named and priced, but **not on sale yet**. Nobody can buy, gift, 
 them.
 
 - **No game or shop page loads these files**, except the games that already draw theirs (Agent 00X with `../lockerkit.js`,
-  Sloped, Geometry Run, Putt Putt, Halfsky, Glidepuck, Scribble Live, Leaf Sweep and Tank Duel the same way through `gameshop.js`'s `data-looks`,
+  Sloped, Geometry Run, Putt Putt, Halfsky, Glidepuck, Scribble Live, Leaf Sweep, Tank Duel and Sumo Duel the same way through `gameshop.js`'s `data-looks`,
   Wet Paint with its own `js/locker.js`, WWII: Frontline and Ironwing with their own `js/locker.js`, Warzone with Frontline's, the three tycoon games
   with `tycoon-looks.js`), where only the captains see them. `shop/tools/server-data.js` reads them (in name order, after
   `cosmetics.js` and `wallet.js`), and writes every item into `functions/_catalog.js` with its price and a 1 at the end

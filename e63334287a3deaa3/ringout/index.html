@@ -407,7 +407,7 @@ html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
   --kb-backdrop:rgba(10,8,20,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="ringout" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="ringout" data-name="Sumo Duel" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="ringout" data-name="Sumo Duel" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
@@ -1694,19 +1694,28 @@ function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Ma
 function ell(b, x, y, rx, ry) { b.beginPath(); b.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, 6.2832); }
 function circ(b, x, y, r) { b.beginPath(); b.arc(x, y, Math.max(0.1, r), 0, 6.2832); b.fill(); }
 
+// What locker.js (the looks to win) fills in, for someone who has the Locker; empty for everyone else, and never read by the
+// rules. wrestler(c, p, seat, sx, sy, scale, anim, opts) and belt(c, seat, place, colour, opts): drawWrestler's own arguments,
+// and true when they have drawn it. ring(b, r, s, cx, cy, R, which): paints the still picture (true when it has), ringKey():
+// which picture that is, ringLine(which): its colours in place of LOOK's. floor(c, dt): each frame, under the wrestlers.
+// put(c, seat, x, y, alpha): draws a wrestler itself when a bout is over (true when it has). point(e): a bout is over.
+// over(c, dt): each frame, on top. wire(): what the other player is sent.
+var LOOKS = { wrestler: null, belt: null, ring: null, ringKey: null, ringLine: null, floor: null, put: null, point: null, over: null, wire: null };
+
 // ---- painting the still parts of a ring into one picture (redone on resize or a new ring)
 var LOOK = [
   { bg: '#e7c79a', edge: '#fff7ea', line: 'rgba(255,248,236,.95)', close: 'rgba(120,40,20,.38)' },
   { bg: '#0e3550', edge: '#ff5a4a', line: 'rgba(255,90,74,.95)', close: 'rgba(10,40,70,.5)' },
-  { bg: '#121225', edge: '#5ef2ff', line: 'rgba(94,242,255,.95)', close: 'rgba(60,0,40,.45)' }
+  { bg: '#121225', edge: '#5ef2ff', line: 'rgba(94,242,255,.95)', close: 'rgba(60,0,40,.45)', glow: 1 }
 ];
 function buildBg() {
-  var ri = G.cfg ? G.cfg.ring : save.ring, rg = RINGS[ri], key = ri + ':' + V.W + 'x' + V.H + ':' + V.dpr + ':' + V.s.toFixed(2);
+  var ri = G.cfg ? G.cfg.ring : save.ring, rg = RINGS[ri], key = ri + ':' + V.W + 'x' + V.H + ':' + V.dpr + ':' + V.s.toFixed(2) + (LOOKS.ringKey ? ':' + LOOKS.ringKey() : '');
   if (BG.key === key) return;
   BG.key = key; BG.ring = ri;
   var c = mkCanvas(V.W * V.dpr, V.H * V.dpr), b = c.getContext('2d'); b.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
   var r = rng(77 + ri * 13), s = V.s, cx = V.cx, cy = V.cy, Rr = rg.R;
-  if (ri === 0) paintYard(b, r, s, cx, cy, Rr);
+  if (LOOKS.ring && LOOKS.ring(b, r, s, cx, cy, Rr, ri)) { /* painted */ }
+  else if (ri === 0) paintYard(b, r, s, cx, cy, Rr);
   else if (ri === 1) paintIce(b, r, s, cx, cy, Rr);
   else paintRoof(b, r, s, cx, cy, Rr);
   // vignette
@@ -1866,6 +1875,7 @@ function paintRoof(b, r, s, cx, cy, Rr) {
 // ---------------------------------------------------------------- the wrestlers
 // Each one is drawn from above and a little in front: a shadow, two feet, a round body with its belly toward where
 // it faces, a belt in its seat's colour, two hands that show what it is doing, and a head with its animal's features.
+// (LOOKS, further up, may draw someone else's body and belt in the same places.)
 function mkAnim() { return { hl: [0, 0], hr: [0, 0], lean: [0, 0], sq: 1, low: 0, ph: 0, blink: 2, bl: 0, wob: 0, init: false }; }
 var POSE = {
   //        hand angle (deg from facing), reach (× body radius), lean forward (× r), squash
@@ -1917,6 +1927,7 @@ function animUpdate(dt) {
 }
 function drawWrestler(c, p, i, sx, sy, sc, an, opts) {
   opts = opts || {};
+  if (LOOKS.wrestler && LOOKS.wrestler(c, p, i, sx, sy, sc, an, opts)) return;
   var ch = p.ch, r = p.r * sc, fa = p.a, fx_ = Math.cos(fa), fy = Math.sin(fa);
   var lean = an ? an.lean : [0, 0], sq = an ? an.sq : 1, hl = an ? an.hl : [Math.cos(fa - 0.96), Math.sin(fa - 0.96)], hr = an ? an.hr : [Math.cos(fa + 0.96), Math.sin(fa + 0.96)];
   var lx = lean[0] * p.r * sc, ly = lean[1] * p.r * sc * TILT;
@@ -1965,12 +1976,14 @@ function drawWrestler(c, p, i, sx, sy, sc, an, opts) {
     ell(c, bx + fx_ * brx * 0.34, by + fy * bry * 0.3 + r * 0.12, brx * (0.55 - 0.15 * Math.abs(fx_)), bry * 0.5 * (0.5 + 0.5 * Math.max(0, fy))); c.fill();
   }
   // the belt in the seat's colour
-  c.strokeStyle = belt; c.lineWidth = Math.max(2, r * 0.2);
-  c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
-  c.strokeStyle = sh(belt, 0.6); c.lineWidth = Math.max(1, r * 0.06);
-  c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
-  // a knot on the belt at the back when facing away, or a buckle at the front
-  c.fillStyle = sh(belt, 1.2); circ(c, bx + fx_ * brx * 0.5, by + bry * 0.4 + Math.max(0, fy) * bry * 0.38, r * 0.12);
+  if (!LOOKS.belt || !LOOKS.belt(c, i, { x: bx, y: by, rx: brx, ry: bry, r: r, fx: fx_, fy: fy, a: fa }, belt, opts)) {
+    c.strokeStyle = belt; c.lineWidth = Math.max(2, r * 0.2);
+    c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
+    c.strokeStyle = sh(belt, 0.6); c.lineWidth = Math.max(1, r * 0.06);
+    c.beginPath(); c.ellipse(bx, by + bry * 0.4, brx * 0.93, bry * 0.42, 0, 0.08, Math.PI - 0.08); c.stroke();
+    // a knot on the belt at the back when facing away, or a buckle at the front
+    c.fillStyle = sh(belt, 1.2); circ(c, bx + fx_ * brx * 0.5, by + bry * 0.4 + Math.max(0, fy) * bry * 0.38, r * 0.12);
+  }
   // brace: planted ring on the floor
   if (p.st === 'brace') { c.strokeStyle = rgba('#9fd4ff', 0.75); c.lineWidth = Math.max(1.5, r * 0.08); ell(c, sx, sy, r * 1.35, r * 1.35 * TILT); c.stroke(); }
   if (fy >= 0) head(c, ch, hx, hy, headR, fx_, fy, an);
@@ -2098,7 +2111,7 @@ function render(dt) {
   V.shake = Math.max(0, V.shake - dt * 1.8);
   var q = V.shake * V.shake * 12; V.ox = (Math.random() - 0.5) * q; V.oy = (Math.random() - 0.5) * q;
   buildBg();
-  var ri = BG.ring, look = LOOK[ri], rg = RINGS[ri];
+  var ri = BG.ring, look = (LOOKS.ringLine && LOOKS.ringLine(ri)) || LOOK[ri], rg = RINGS[ri];
   g.fillStyle = look.bg; g.fillRect(0, 0, V.W, V.H);
   g.drawImage(BG.c, V.ox, V.oy, V.W, V.H);
   if (!S) return;
@@ -2110,7 +2123,7 @@ function render(dt) {
   var pulse = S.live > R.SHRINK_AT && S.phase === 'live' ? 0.5 + 0.5 * Math.sin(G.T * 8) : 0;
   g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = Math.max(3, 0.13 * s); ell(g, X(0), Y(0) + 2, Rn * s, Rn * s * TILT); g.stroke();
   g.strokeStyle = look.line; g.lineWidth = Math.max(2.5, 0.1 * s);
-  if (ri === 2) { g.shadowColor = look.edge; g.shadowBlur = 12 + pulse * 10; }
+  if (look.glow) { g.shadowColor = look.edge; g.shadowBlur = 12 + pulse * 10; }
   ell(g, X(0), Y(0), Rn * s, Rn * s * TILT); g.stroke(); g.shadowBlur = 0;
   if (pulse) { g.strokeStyle = 'rgba(255,90,60,' + (0.35 + 0.4 * pulse).toFixed(3) + ')'; g.lineWidth = 2; ell(g, X(0), Y(0), (Rn - 0.12) * s, (Rn - 0.12) * s * TILT); g.stroke(); }
   // teeter band: a soft warning just inside the edge, brighter while someone is teetering
@@ -2119,7 +2132,7 @@ function render(dt) {
   ell(g, X(0), Y(0), (Rn - R.BAND * 0.5) * s, (Rn - R.BAND * 0.5) * s * TILT); g.stroke();
   if (S.rules > 1) {
     // the two start lines, and the ring that closes on the start
-    g.strokeStyle = ri === 2 ? 'rgba(200,250,255,.5)' : 'rgba(255,255,255,.62)'; g.lineWidth = Math.max(3, 0.13 * s); g.lineCap = 'butt';
+    g.strokeStyle = look.glow ? 'rgba(200,250,255,.5)' : 'rgba(255,255,255,.62)'; g.lineWidth = Math.max(3, 0.13 * s); g.lineCap = 'butt';
     for (var sl = -1; sl <= 1; sl += 2) { g.beginPath(); g.moveTo(X(sl * 0.42), Y(-0.55)); g.lineTo(X(sl * 0.42), Y(0.55)); g.stroke(); }
     if (S.phase === 'ready' && S.chg && !G.demo && S.pt > S.hold) {
       var left = Math.max(0, S.readyT - S.pt), cu = Math.min(1, left / 1.3), cr = (0.5 + 2.1 * cu) * s;
@@ -2128,6 +2141,7 @@ function render(dt) {
       g.strokeStyle = 'rgba(110,240,160,.8)'; g.lineWidth = Math.max(2, 0.06 * s); ell(g, X(0), Y(0), 0.5 * s, 0.5 * s * TILT); g.stroke();
     }
   }
+  if (LOOKS.floor) LOOKS.floor(g, dt);
   // shove tells: a wedge on the floor in front of anyone winding up
   for (var i = 0; i < 2; i++) {
     var p = S.P[i];
@@ -2149,6 +2163,7 @@ function render(dt) {
   for (var k = 0; k < 2; k++) {
     var j = ord[k], pj = S.P[j], sxp = X(pj.x), syp = Y(pj.y), alpha = 1;
     if (ri === 1 && pj.out) { var dd = Math.hypot(pj.x, pj.y) - (rg.R + 0.75); if (dd > 0) { alpha = Math.max(0.15, 1 - dd * 1.6); syp += Math.min(0.8, dd) * s * 0.6; } }
+    if (LOOKS.put && LOOKS.put(g, j, sxp, syp, alpha)) continue;
     if (pj.st === 'down') {                         // on the floor: the same drawing, tipped over onto its side
       var ku = Math.min(1, pj.t / 0.24), side = Math.abs(pj.vx) > 0.05 ? (pj.vx > 0 ? 1 : -1) : (AN[j].side || (pj.x > 0 ? 1 : -1)); if (pj.t < 0.1) AN[j].side = side; else side = AN[j].side || side;
       g.fillStyle = 'rgba(0,0,0,.28)'; ell(g, sxp + side * pj.r * s * 0.7 * ku, syp, pj.r * s * (1.05 + 0.35 * ku), pj.r * s * 0.66); g.fill();
@@ -2161,6 +2176,7 @@ function render(dt) {
     if ((pj.st === 'stag' || pj.st === 'whiff') && pj.t < 0.05 && !G.frozen) fx('star', pj.x, pj.y, 1, { h: pj.r * 2.5 });
   }
   drawFX();
+  if (LOOKS.over) LOOKS.over(g, dt);
   // markers over heads and the balance meter of anyone teetering
   for (var m = 0; m < 2; m++) {
     var P2 = S.P[m]; if (P2.out) continue;
@@ -2377,7 +2393,7 @@ function onPoint(e) {
   if (e.how === 'down') { /* on the floor, inside the ring: its own dust and thud */ }
   else if (ri === 1) { sfx('splash'); fx('splash', L.x + L.vx * 0.3, L.y + L.vy * 0.3, 18); }
   else { fx('dust', L.x, L.y, 14); fx('puff', L.x, L.y, 8); }
-  shake(0.6);
+  shake(0.6); if (LOOKS.point) LOOKS.point(e);
   if (G.demo) return;
   sfx('cheer', true); flash(e.w);
   var big = S.score[e.w] >= S.first, T = TECH[e.tech], fresh = false;
@@ -2787,7 +2803,7 @@ function portrait(c, ch, w, h, belt) {
   c.fillStyle = gr; c.fillRect(0, 0, w, h);
   var sc = w * 0.62, fp = { ch: ch, r: 0.56 + 0.05 * ch.st.wgt, a: Math.PI / 2 - 0.35, st: 'idle', t: 0, x: 0, y: 0, vx: 0, vy: 0 };
   var sy = h * 0.88 - (0.6 - fp.r) * sc * 0.3;
-  drawWrestler(c, fp, 0, w / 2, sy, sc * 0.95, null, { belt: belt || ch.sash });
+  drawWrestler(c, fp, 0, w / 2, sy, sc * 0.95, null, { belt: belt || ch.sash, plain: true });   // (plain: you pick a wrestler by what it is)
 }
 function portraits() {
   cards.forEach(function (cd, i) {
@@ -2915,6 +2931,7 @@ var NET = {
   // what this browser writes: the six fields the rules ask for, then this game's own
   node: function () {
     var o = { n: myName, c: SEAT[this.amHost ? 0 : 1], x: 0, z: 0, h: 0, ts: Math.round(this.now()), j: this.j, ch: save.c1, rd: this.rd, mid: this.mid, rv: RV };
+    var lk = LOOKS.wire && LOOKS.wire(); if (lk) o.lk = lk;   // the looks worn (locker.js), left out when that's none
     var S = G.S, live = S && G.cfg && G.cfg.mode === 'online' && !G.demo;
     if (this.amHost) {
       if (this.hs) o.hs = this.hs;
@@ -2971,7 +2988,7 @@ function onNode(uid, v) {
   var ts = +v.ts || 0, o = NET.opp && NET.opp.uid === uid ? NET.opp : { uid: uid, lag: NetSmooth.lag() };
   if (NET.opp && NET.opp.uid !== uid && NET.now() - NET.opp.ts < FRESH) return;   // a third browser: not part of this match
   o.n = cleanName(v.n) || 'Guest'; o.ch = clamp(v.ch | 0, 0, CH.length - 1); o.j = +v.j || ts; o.ts = ts; o.rd = v.rd ? 1 : 0; o.mid = +v.mid || 0; o.rv = v.rv === 2 ? 2 : 1;
-  o.hs = v.hs && typeof v.hs === 'object' ? v.hs : null;
+  o.hs = v.hs && typeof v.hs === 'object' ? v.hs : null; o.lk = typeof v.lk === 'string' ? v.lk.slice(0, 24) : '';
   NET.opp = o;
   if (NET.amHost && Array.isArray(v.in)) {                  // the guest's stick and buttons
     var a = v.in;
@@ -3204,7 +3221,8 @@ addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestA
 
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__ro = { NET: NET, G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
-  ev: function (evs) { onEvents(evs); }, car: car, CO: CO, tour: openTour, tourFight: tourFight, newTour: newTour, showTour: showTour, techs: openTechs, LASTIN: LASTIN, PADS: PADS, snapOf: snapOf, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; }, portrait: portrait };
+  ev: function (evs) { onEvents(evs); }, car: car, CO: CO, tour: openTour, tourFight: tourFight, newTour: newTour, showTour: showTour, techs: openTechs, LASTIN: LASTIN, PADS: PADS, snapOf: snapOf, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; }, portrait: portrait, draw: render };
+window.SumoLooks = { LOOK: LOOKS, G: G, V: V, save: save, NET: NET, R: R, CH: CH, RINGS: RINGS, SEAT: SEAT, TILT: TILT, OL: OL, POSE: POSE, FX: FX, BG: BG, ell: ell, circ: circ, sh: sh, seatCol: seatCol, mkAnim: mkAnim, anim: function () { return AN; }, drawWrestler: drawWrestler };   // for locker.js
 
 layout();
 buildGrid();
