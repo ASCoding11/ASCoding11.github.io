@@ -148,6 +148,7 @@
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
+      city/landmarks/timessquare-avenues
       city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond

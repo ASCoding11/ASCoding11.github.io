@@ -52,3 +52,12 @@ No picture generator was used. Every brand, film and show is invented; theatres 
 | crowd | https://stocksnap.io/photo/concert-stage_F01WSFHEJY |
 | gold | https://stocksnap.io/photo/teatrocolon-buenosaires_B1234F8746 |
 | clouds | https://stocksnap.io/photo/sky-clouds_MH6QL5VQHI |
+
+## Seventh Avenue and Broadway, 48th Street to the park (`js/city/landmarks/timessquare-avenues.js`)
+
+- Outlines, heights and setbacks: the City's building footprints and height model, as everywhere (tools/landmarks/plans.py).
+- Address, year, floors and use of every house: PLUTO, the City's lot records (NYC Department of City Planning, open data).
+- What a front is made of was read, as facts, in public descriptions for: 810 Seventh (glass, grey aluminium, brick to the south), 870 Seventh, 761 Seventh (a hotel of 1926 with a new granite foot), 180 Central Park South, 1745 Broadway (grey granite and dark glass), 1740 Broadway (cast aluminium, a weather star on a mast), 1775 Broadway (brick wrapped in mirror glass), 1710 Broadway (pale green glass).
+- Our own judgement, without a source and maybe wrong: the materials, colours, window sizes and cornices of all the others, above all 910, 888, 856, 854, 848, 828, 841, 729, 727, 725 and 721 Seventh, 171 and 162 West 57th, 162 West 54th, 1767, 1755, 1717, 1701, 1697, 1691, 1651, 1724, 1672 and 1628 Broadway. No photograph of these was at hand.
+- 1710 Broadway was still being built in December 2026; here it is finished.
+- Which shops stand where is the game's own list; at 856 Seventh, 1691 and 1701 Broadway, for which it has none, a row from another house is used. All names are invented.
