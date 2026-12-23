@@ -76,7 +76,7 @@
   function setFloods(on) { const L = MO.level; for (const q of L.floods) q.off = !on; L.floodGlow.visible = on; L.relight(); }
 
   MO.missions.register({
-    id: 'railyard', num: 3, seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
+    id: 'railyard', num: 3, light: 'fire', seed: 7212, title: 'Rail Yard', place: 'Normandy, 7 June 1944', stamp: 'Normandy, France. 7 June 1944, 01:20',
     line: 'A fuel train with steam up, bound for their tanks. Three charges on one fuse: the first one you set starts it burning. Then get to the truck.',
     views: [[-21, 1.7, -4.6, 40, 2.6, -6.8], [61, 1.9, 2.5, 47, 3.0, -8], [-27, 1.75, -35.5, -52, 2.2, -41]],
     paint: paint, flow: [0, 0], exitLabel: 'Truck', exitTitle: 'Get to the truck behind the engine shed', exitHold: true, par: [420, 600],

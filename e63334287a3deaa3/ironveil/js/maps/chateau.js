@@ -260,7 +260,7 @@
   MO.missions.register({
     id: 'chateau', num: 7, seed: 8123, title: 'The Château', place: 'Normandy, 13 June 1944', stamp: 'Château de Mérival, Normandy. 13 June 1944, 01:50',
     line: 'Raid their corps headquarters in a château behind the line: blow the general\'s safe, take the plans, silence their radio and get out.',
-    mood: 'clear', edge: 74, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
+    mood: 'moon', edge: 74, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)
     views: [[9, 1.9, 8, -1, 4.2, -14], [-28, 1.8, -52, -6, 3.5, -30], [30.5, 1.8, -15.5, 44, 2.6, -27]],
     paint: paint, par: [600, 900],
     exitLabel: 'Car', exitTitle: 'Get to Marcel\'s car at the back gate', exitHold: true,
