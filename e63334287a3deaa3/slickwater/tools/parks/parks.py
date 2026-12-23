@@ -116,4 +116,6 @@ PARKS = {
   'westthames': dict(of=[400782872], base='conc', pave='conc', trees=[['locust', 11]], edge=('kerb', 0.15), lamps=15, benches=0.3),
   'titanic': dict(of=[109441961], base='conc', pave='conc', trees=[['locust', 11]], edge=('kerb', 0.15), lamps=15, benches=0.3),
   'imagination': dict(of=[1127851294], base='conc', pave='conc', trees=[['locust', 11]], edge=('kerb', 0.15), lamps=15, benches=0.3),
+  'circle': dict(poly=[ARC(-277.5, -1138.5, 33.4, 0, 352, 44)], base='pale', pave='pale', trees=[['locust', 11]], bed='flower', houses=False,
+    terraces=[[-277.5, -1138.5, 33, 30.6, 0.42], [-277.5, -1138.5, 30.6, 28.6, 0.9], [-277.5, -1138.5, 28.6, 26.5, 1.4], [-277.5, -1138.5, 26.5, 20, 1.85]], lamps=0, benches=0, plant=0),
 }

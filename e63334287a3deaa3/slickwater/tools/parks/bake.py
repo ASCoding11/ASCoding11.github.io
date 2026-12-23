@@ -114,6 +114,9 @@ def main():
         SU = so.unary_union(sp) if sp else None; H = []
         for m, p in G:
             if SU is not None: p = p.difference(SU)
+            if m == 'bed':                     # beds in terraces round a middle: [x, z, outer radius, inner radius, height]
+                for bx, bz, r1, r0, y in c.get('terraces', []):
+                    g = sg.Point(bx, bz).buffer(r1, 40).difference(sg.Point(bx, bz).buffer(r0, 40)); k = p.intersection(g); p = p.difference(g); H += [(m, y, q) for q in polys(k) if q.area > 0.1]
             for g, y in reversed(lv):
                 k = p.intersection(g); p = p.difference(g)
                 H += [(m, y, q) for q in polys(k) if q.area > 0.1]
