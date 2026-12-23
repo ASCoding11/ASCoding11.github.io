@@ -10,8 +10,10 @@
   // a wall that is a curve in section: [[how far out, y]...] along the line from (x0, z) to (x1, z); dir 1 faces +z, -1 faces -z
   function swoop(k, x0, x1, z, dir, prof, s) { for (var i = 0, v = 0; i + 1 < prof.length; i++) { var a = prof[i], b = prof[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), p = dir > 0 ? x0 : x1, q = dir > 0 ? x1 : x0; k.quad([p, a[1], z + dir * a[0]], [q, a[1], z + dir * a[0]], [q, b[1], z + dir * b[0]], [p, b[1], z + dir * b[0]], s, { v: v }); v += l; } }
   // letters out of straight strokes, on a grid 4 wide and 6 high
-  var ABC = { S: [4, 6, 0, 6, 0, 6, 0, 3, 0, 3, 4, 3, 4, 3, 4, 0, 4, 0, 0, 0], U: [0, 6, 0, 0, 0, 0, 4, 0, 4, 0, 4, 6], T: [0, 6, 4, 6, 2, 6, 2, 0], E: [0, 0, 0, 6, 0, 6, 4, 6, 0, 3, 3, 3, 0, 0, 4, 0], R: [0, 0, 0, 6, 0, 6, 4, 6, 4, 6, 4, 3, 4, 3, 0, 3, 1.6, 3, 4, 0], H: [0, 0, 0, 6, 4, 0, 4, 6, 0, 3, 4, 3], O: [0, 0, 0, 6, 0, 6, 4, 6, 4, 6, 4, 0, 4, 0, 0, 0], 9: [4, 0, 4, 6, 4, 6, 0, 6, 0, 6, 0, 3, 0, 3, 4, 3] };
+  var ABC = { S: [4, 6, 0, 6, 0, 6, 0, 3, 0, 3, 4, 3, 4, 3, 4, 0, 4, 0, 0, 0], U: [0, 6, 0, 0, 0, 0, 4, 0, 4, 0, 4, 6], T: [0, 6, 4, 6, 2, 6, 2, 0], E: [0, 0, 0, 6, 0, 6, 4, 6, 0, 3, 3, 3, 0, 0, 4, 0], R: [0, 0, 0, 6, 0, 6, 4, 6, 4, 6, 4, 3, 4, 3, 0, 3, 1.6, 3, 4, 0], H: [0, 0, 0, 6, 4, 0, 4, 6, 0, 3, 4, 3], O: [0, 0, 0, 6, 0, 6, 4, 6, 4, 6, 4, 0, 4, 0, 0, 0], M: [0, 0, 0, 6, 0, 6, 2, 3, 2, 3, 4, 6, 4, 6, 4, 0], N: [0, 0, 0, 6, 0, 6, 4, 0, 4, 0, 4, 6], A: [0, 0, 0, 6, 0, 6, 4, 6, 4, 6, 4, 0, 0, 3, 4, 3], D: [0, 0, 0, 6, 0, 6, 3, 6, 3, 6, 4, 5, 4, 5, 4, 1, 4, 1, 3, 0, 3, 0, 0, 0], I: [2, 0, 2, 6], C: [4, 6, 0, 6, 0, 6, 0, 0, 0, 0, 4, 0], L: [0, 6, 0, 0, 0, 0, 4, 0], G: [4, 6, 0, 6, 0, 6, 0, 0, 0, 0, 4, 0, 4, 0, 4, 3, 4, 3, 2, 3], W: [0, 6, 0.8, 0, 0.8, 0, 2, 3, 2, 3, 3.2, 0, 3.2, 0, 4, 6], Y: [0, 6, 2, 3, 4, 6, 2, 3, 2, 3, 2, 0], 9: [4, 0, 4, 6, 4, 6, 0, 6, 0, 6, 0, 3, 0, 3, 4, 3] };
   function letters(k, text, y, h, s, w) { var u = h / 6, x = -(text.length * 5.6 - 1.6) / 2 * u; text.split('').forEach(function (c) { var A = ABC[c] || [], i; for (i = 0; i < A.length; i += 4) bar(k, [x + A[i] * u, y + A[i + 1] * u, 0], [x + A[i + 2] * u, y + A[i + 3] * u, 0], [0, 0, 1], (w || 0.9) * u, s, 0.15); x += 5.6 * u; }); }
+
+  Object.assign(M, { stack: stack, swoop: swoop, letters: letters, stripes: function () { return stripes.apply(null, arguments); } });
 
   // ------------------------------------------------------------------ Grace Building, 42nd to 43rd (1974): white travertine and black glass, sweeping out to the pavement
   S('grace', { bay: 8.9, fh: 3.75, w: 7.2, h: 2.5, sill: 0.7, n: 4, mw: 0.1, dep: 0.45, px: 1, py: 1, fr: 0.04, span: 1, tex: 'stone', wall: '#e6e0d2', sp: '#25282b', mu: '#1f2224', gl: '#8f9da8', f0: 0.2, bl: 0.2, e: 0, grit: 0.35 }); S('graceP', { kind: 0, jw: 3, jh: 1.25 }, 'grace');
@@ -29,7 +31,7 @@
     detail: function (k) { entry(k, 386, 220, 0, 8, 5, 'graceP'); entry(k, 386, 167, PI, 8, 5, 'graceP'); }
   });
   // ------------------------------------------------------------------ 9 West 57th (1974): the ski slope, dark glass between white edges, and a red 9 on the pavement
-  S('slope', { bay: 1.62, fh: 3.9, w: 1.56, h: 3.1, sill: 0.5, wall: '#33393d', sp: '#262b2f', mu: '#3c4347', gl: '#93a5b2', f0: 0.3, lit: 0.8 }, 'mwGlass'); S('red', { kind: 0, tex: 'stucco', wall: '#c3201c', rough: 0.35, grit: 0.25 });
+  S('slope', { bay: 1.62, fh: 3.9, w: 1.56, h: 3.1, sill: 0.5, wall: '#33393d', sp: '#262b2f', mu: '#3c4347', gl: '#93a5b2', f0: 0.3, lit: 0.8 }, 'mwGlass'); S('mwRed', { kind: 0, tex: 'stucco', wall: '#c3201c', rough: 0.35, grit: 0.25 });
   L.add('west57_9', {
     x: 465, z: -1012, near: 200, high: 60, cut: [[463.7, -1011.4, 3]],
     shell: function (k) {
@@ -39,7 +41,7 @@
       k.prism(rect(440, -1022, 490, -1010), 205, 210, 'mwLouvre', { top: 'gravel' }); ground(k, [428, -1034, 502.5, -997.5], 60);
     },
     detail: function (k) { // the number is ours: nine square bars, bright red
-      k.at(478, -988.6, 0); var h = 0.5; [[0, 0.5], [0, 2.9], [0, 1.7]].forEach(function (p, i) { k.box(0, 0, 2, h * 1.5, p[1] - 0.25, p[1] + 0.25, 'red', { plain: true, under: true }); }); k.box(0.75, 0, h, h * 1.5, 0.15, 3.15, 'red', { plain: true }); k.box(-0.75, 0, h, h * 1.5, 1.5, 3.15, 'red', { plain: true }); k.solid(478, -988.6, 1.1, 0.5, 0, 3); entry(k, 465, -997.5, 0, 10, 5, 'mwDark');
+      k.at(478, -988.6, 0); var h = 0.5; [[0, 0.5], [0, 2.9], [0, 1.7]].forEach(function (p, i) { k.box(0, 0, 2, h * 1.5, p[1] - 0.25, p[1] + 0.25, 'mwRed', { plain: true, under: true }); }); k.box(0.75, 0, h, h * 1.5, 0.15, 3.15, 'mwRed', { plain: true }); k.box(-0.75, 0, h, h * 1.5, 1.5, 3.15, 'mwRed', { plain: true }); k.solid(478, -988.6, 1.1, 0.5, 0, 3); entry(k, 465, -997.5, 0, 10, 5, 'mwDark');
     }
   });
 
@@ -73,6 +75,7 @@
   });
 
   // ------------------------------------------------------------------ Sixth Avenue's four slabs, all across from Radio City: stone stripes from the ground to the sky
+  // made: americas1271 americas1251 americas1221 americas1211
   function stripes(name, wall, sp, o) { S(name, Object.assign({ bay: 1.83, fh: 3.8, w: 1.05, h: 2.35, sill: 0.8, n: 1, dep: 0.5, px: 1, py: 1, fr: 0.04, span: 1, tex: 'stone', wall: wall, sp: sp, mu: '#34373a', gl: '#a9b6bf', f0: 0.18, bl: 0.3, e: 0.7, grit: 0.45 }, o)); S(name + 'P', { kind: 0 }, name); }
   stripes('six71', '#d3cab6', '#8f9494', { bay: 5.85, w: 5.0, n: 3, mw: 0.12, dep: 0.35 }); stripes('six51', '#d2c7b0', '#33373a'); stripes('six21', '#8d6250', '#3a2e2a'); stripes('six11', '#d8cfbd', '#3c4043');
   [['americas1271', 188, -444, [186.9, -451.2], [132, -474, 255.2, -474, 255.2, -460.3, 235.6, -460.3, 235.6, -422.3, 141.8, -422.4, 141.8, -413.2, 132, -413.2], 29.2, rect(141.8, -454, 235.6, -422.3), 186, 'six71'],
@@ -90,23 +93,23 @@
       detail: function (k) {
         var x = T[2], zm = (T[1] + T[5]) / 2, i; entry(k, x, zm, PI / 2, 10, 5.6, s + 'P'); k.at();
         if (id === 'americas1271') for (i = 0; i < 22; i++) { var pts = [], j; for (j = 0; j <= 10; j++) pts.push([x + 1.6 + i * 0.95 + Math.sin(j * 1.25 + i * 0.0) * 0.9, -454 + j * 3.15]); for (j = 0; j < 10; j++) k.quad([pts[j + 1][0] - 0.24, 0.165, pts[j + 1][1]], [pts[j + 1][0] + 0.24, 0.165, pts[j + 1][1]], [pts[j][0] + 0.24, 0.165, pts[j][1]], [pts[j][0] - 0.24, 0.165, pts[j][1]], i & 1 ? 'graceP' : 'slate', { n: [0, 1, 0], plain: true }); }   // the pavement in waves
-        if (id === 'americas1251') { k.box(x + 14, zm, 9, 22, 0.1, 0.75, 'granite', { plain: true }); k.quad([x + 10, 0.8, zm + 10.5], [x + 18, 0.8, zm + 10.5], [x + 18, 0.8, zm - 10.5], [x + 10, 0.8, zm - 10.5], 'pool', { n: [0, 1, 0], plain: true }); for (i = 0; i < 9; i++) k.lathe(x + 14, zm - 9 + i * 2.25, [[0.05, 0.8], [0.12, 2.2], [0.3, 2.7], [0.02, 2.75]], 6, 'spray'); k.solid(x + 14, zm, 4.5, 11, 0, 0.8); }
-        if (id === 'americas1221') { [[-8, 0], [8, 0]].forEach(function (d) { k.box(x + 15, zm + d[0], 16, 0.4, 0.1, 1.1, 'six21P', { plain: true }); k.solid(x + 15, zm + d[0], 8, 0.2, 0, 1.1); }); k.box(x + 23, zm, 0.4, 16, 0.1, 1.1, 'six21P', { plain: true }); k.quad([x + 7, 0.18, zm + 7.8], [x + 22.8, 0.18, zm + 7.8], [x + 22.8, 0.18, zm - 7.8], [x + 7, 0.18, zm - 7.8], 'slate', { n: [0, 1, 0], plain: true }); M.tri = [[0, 0]]; k.tube([[x + 11, 0.2, zm - 5], [x + 19, 0.2, zm - 5], [x + 11, 11, zm - 1], [x + 11, 0.2, zm - 5]], 0.35, 4, 'mwSteel'); }
+        if (id === 'americas1251') { k.box(x + 14, zm, 9, 22, 0.1, 0.75, 'granite', { plain: true }); k.quad([x + 10, 0.8, zm + 10.5], [x + 18, 0.8, zm + 10.5], [x + 18, 0.8, zm - 10.5], [x + 10, 0.8, zm - 10.5], 'mwPool', { n: [0, 1, 0], plain: true }); for (i = 0; i < 9; i++) k.lathe(x + 14, zm - 9 + i * 2.25, [[0.05, 0.8], [0.12, 2.2], [0.3, 2.7], [0.02, 2.75]], 6, 'spray'); k.solid(x + 14, zm, 4.5, 11, 0, 0.8); }
+        if (id === 'americas1221') { [[-8, 0], [8, 0]].forEach(function (d) { k.box(x + 15, zm + d[0], 16, 0.4, 0.1, 1.1, 'six21P', { plain: true }); k.solid(x + 15, zm + d[0], 8, 0.2, 0, 1.1); }); k.box(x + 23, zm, 0.4, 16, 0.1, 1.1, 'six21P', { plain: true }); k.quad([x + 7, 0.18, zm + 7.8], [x + 22.8, 0.18, zm + 7.8], [x + 22.8, 0.18, zm - 7.8], [x + 7, 0.18, zm - 7.8], 'slate', { n: [0, 1, 0], plain: true }); k.tube([[x + 11, 0.2, zm - 5], [x + 19, 0.2, zm - 5], [x + 11, 11, zm - 1], [x + 11, 0.2, zm - 5]], 0.35, 4, 'mwSteel'); }
         if (id === 'americas1211') { k.at(x + 0.7, zm, PI / 2); k.box(0, 0, 38, 0.5, 6.4, 7.6, 'mwDark', { under: true }); for (i = 0; i < 19; i++) k.quad([-18.6 + i * 1.98, 6.65, 0.3], [-18.6 + i * 1.98 + (i % 5 === 3 ? 0.6 : 1.7), 6.65, 0.3], [-18.6 + i * 1.98 + (i % 5 === 3 ? 0.6 : 1.7), 7.35, 0.3], [-18.6 + i * 1.98, 7.35, 0.3], 'amber'); k.at(); }
       }
     });
   });
-  S('pool', { kind: 0, tex: 'stucco', wall: '#3f6672', rough: 0.06, grit: 0.1 }); S('spray', { kind: 0, tex: 'stucco', wall: '#eef5f7', rough: 0.2, grit: 0 }); S('amber', { kind: 4, tex: 'stucco', wall: '#ffb347', sp: '#7a4a1a', glow: 1.6, grit: 0 });
+  S('mwPool', { kind: 0, tex: 'stucco', wall: '#3f6672', rough: 0.06, grit: 0.1 }); S('spray', { kind: 0, tex: 'stucco', wall: '#eef5f7', rough: 0.2, grit: 0 }); S('amber', { kind: 4, tex: 'stucco', wall: '#ffb347', sp: '#7a4a1a', glow: 1.6, grit: 0 });
 
   // ------------------------------------------------------------------ Black Rock, 52nd and Sixth (1965): dark granite piers, three-cornered, from the pavement to the top without a break
-  S('rock', { kind: 0, tex: 'stone', wall: '#3d3f42', rough: 0.62, grit: 0.6 }); S('rockW', { bay: 1.55, fh: 3.75, w: 1.5, h: 2.5, sill: 0.65, dep: 0.05, wall: '#1f2224', sp: '#1b1e20', mu: '#2a2d30', gl: '#8d9aa4', f0: 0.22, bl: 0.35, e: 0 }, 'mwGlass');
+  S('blkr', { kind: 0, tex: 'stone', wall: '#3d3f42', rough: 0.62, grit: 0.6 }); S('blkrW', { bay: 1.55, fh: 3.75, w: 1.5, h: 2.5, sill: 0.65, dep: 0.05, wall: '#1f2224', sp: '#1b1e20', mu: '#2a2d30', gl: '#8d9aa4', f0: 0.22, bl: 0.35, e: 0 }, 'mwGlass');
   L.add('blackRock', {
     x: 320, z: -603, near: 170, high: 60, cut: [[320.2, -602.9, 3]],
     shell: function (k) {
       var P = L.wound([295.4, -584.6, 343.1, -582.8, 345, -621.2, 297.3, -623]), Q = [], F = [], i; for (i = 0; i < 4; i++) { var a = [P[i * 2], P[i * 2 + 1]], b = [P[(i * 2 + 2) % 8], P[(i * 2 + 3) % 8]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = Math.round(l / 3.05), u = l / n, o = [d[1], -d[0]]; for (var j = 0; j < n; j++) { var t = j * u, p = function (v, q) { Q.push(a[0] + d[0] * v + o[0] * q, a[1] + d[1] * v + o[1] * q); }; p(t, 0); F.push(1); p(t + u * 0.5, 0); F.push(0); p(t + u * 0.75, 0.75); F.push(0); } }
-      k.prism(Q, 0, 150.7, 'rock', { each: function (i) { return F[i] ? { s: 'rockW', e: 0, t: 1.2, b: 0.1 } : { plain: true }; } }); k.cap(P, 149.4, 'gravel'); ground(k, P, 60);
+      k.prism(Q, 0, 150.7, 'blkr', { each: function (i) { return F[i] ? { s: 'blkrW', e: 0, t: 1.2, b: 0.1 } : { plain: true }; } }); k.cap(P, 149.4, 'gravel'); ground(k, P, 60);
     },
-    detail: function (k) { entry(k, 344.4, -602, PI / 2 + 0.047, 6, 4.6, 'rock'); }
+    detail: function (k) { entry(k, 344.4, -602, PI / 2 + 0.047, 6, 4.6, 'blkr'); }
   });
 
   // ------------------------------------------------------------------ Carnegie Hall, Seventh and 57th (1891): narrow brown brick and terracotta, five arches

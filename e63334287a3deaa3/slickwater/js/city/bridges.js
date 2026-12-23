@@ -20,6 +20,7 @@
   // ------------------------------------------------------------------ along a deck
   function Way(d) { this.d = d; this.e = RP.Roads.E[d.e]; this.len = this.e.L; this.hw = d.hw; }
   Way.prototype.at = function (s) { var p = RP.Roads.at(this.e, Math.max(0, Math.min(this.len, s)), 0, {}); return { s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, tx: Math.sin(p.yaw), tz: Math.cos(p.yaw) }; };
+  Way.prototype.points = function () { for (var A = [], s = 0; s <= this.len; s += 2) A.push(this.at(s)); return A; };   // one every 2 m; joined() asks for them hundreds of times
   // smooth headings at a list of stations, so strips have no kinks
   Way.prototype.run = function (s0, s1, step) {
     var n = Math.max(1, Math.ceil((s1 - s0) / step)), A = [], i; for (i = 0; i <= n; i++) A.push(this.at(s0 + (s1 - s0) * i / n));
@@ -45,7 +46,7 @@
 
   // the road itself: surface, edges, fascia and underside (always there); paint and lamps when you are near
   // is this point of a deck's edge inside another deck at the same height? (the ramps round Grand Central part and meet)
-  function joined(W, q, off) { var p = W.p(q, off); return q.y > 1 && B.list.some(function (V) { if (V === W || V.d.style !== W.d.style) return false; for (var a = 0; a <= V.len; a += 2) { var b = V.at(a); if (Math.abs(b.y - q.y) < 0.8 && Math.abs((p[0] - b.x) * b.tz - (p[2] - b.z) * b.tx) < V.hw - 0.2 && Math.abs((p[0] - b.x) * b.tx + (p[2] - b.z) * b.tz) < 1.6) return true; } return false; }); }
+  function joined(W, q, off) { var p = W.p(q, off); return q.y > 1 && B.list.some(function (V) { if (V === W || V.d.style !== W.d.style) return false; var S = V.each || (V.each = V.points()); for (var a = 0; a < S.length; a++) { var b = S[a]; if (Math.abs(b.y - q.y) < 0.8 && Math.abs((p[0] - b.x) * b.tz - (p[2] - b.z) * b.tx) < V.hw - 0.2 && Math.abs((p[0] - b.x) * b.tx + (p[2] - b.z) * b.tz) < 1.6) return true; } return false; }); }
   function road(k, W, o) {
     var h = W.hw, A = W.run(0, W.len, 9), w = o.wall || 0.85; k.sweep(A, [[-h, 0], [h, 0]], 'road'); k.sweep(A, [[h, 0], [h, -o.deep], [-h, -o.deep], [-h, 0]], o.edge); if (o.under) k.sweep(A, [[h - 1.2, -o.deep - 0.02], [-h + 1.2, -o.deep - 0.02]], o.under);
     // the parapets, left open where another deck joins
