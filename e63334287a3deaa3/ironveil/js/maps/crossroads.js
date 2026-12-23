@@ -282,7 +282,8 @@
       if (ph === 1 && st.t > 20 && beaten(st)) { st.phase = 'w2'; st.t = 0; st.sent = 0; M.checkpoint(CP.bar); M.objective();
         M.say(WHO, 'That is the first lot. Ammunition is by the wall behind the barricade. They won\'t come the same way twice.', 5); }
       if (ph === 2) {
-        if (!st.sent && st.t > 8) { st.sent = 1; EN.wave(5, 3, [G_E, G_NE, G_SE]); MO.hud.wave(MO.T('Mortars!')); mortT = 1.5;
+        if (!st.sent && st.t > 8) { st.sent = 1; EN.wave(4, 3, [G_E, G_NE, G_SE]);      // (five riflemen until December 2026, when some of them got stuck on the way and now none does)
+          MO.hud.wave(MO.T('Mortars!')); mortT = 1.5;
           M.say(WHO, 'Mortars! And they are coming round by the east road this time. Don\'t let them into the square behind you.', 5); }
         if (st.sent && st.t > 30 && beaten(st)) tankOne(M, st); }
       // --- the fall-back: in through any of the farm's gates
