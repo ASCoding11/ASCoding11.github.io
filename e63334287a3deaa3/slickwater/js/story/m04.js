@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk;
-  var SPOTS = [{ x: 1640, z: 4300, n: 'Noodle shop' }, { x: 1217, z: 4239, n: 'Phone box' }, { x: 1351, z: 4633, n: 'Rooftop' }], ROOF = { x: 1244, z: 4640 }, YARD = 'pier36', VAN = { x: 2690, z: 4640, yaw: Math.PI };
+  var SPOTS = [{ x: 1640, z: 4300, n: 'Noodle shop' }, { x: 1217, z: 4239, n: 'Phone box' }, { x: 1351, z: 4633, n: 'Rooftop' }], ROOF = { x: 1244, z: 4640 }, YARD = 'pier36', VAN = { x: 2712.2, z: 4620.7, yaw: -0.94 };
   var EAR = 34, NEED = 12, LOST = 130;                                         // m from a place Fenn can hear him; s of it; m from you that he's lost you
   function pete(mm) { var v = K.car(mm, 'tail', 'bastionVan', mm.petePos || K.curb({ x: 1985, z: 4440 }), '#8d9094'); K.person(mm, 'pete', { x: v.pos.x, z: v.pos.z }, 'guard'); mm.men.pete.car = v; return v; }
   function follow(mm) { return K.drive(mm, mm.cars.tail, mm.tail = { to: function () { return K.car0() || RP.G.player; }, near: 13, speed: 9.5, wild: 0.2, trail: true }); }
@@ -56,7 +56,7 @@
       { id: 'yard', text: "Take Bastion's big radio van", sub: 'Pier 36. Ram the gate, climb it, or call them up and be Pete.', at: function () { var y = K.at(YARD); return { x: y.x, z: y.z, r: 60 }; }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) K.sit(K.car(mm, 'mine', 'hatch', K.curb(ROOF), '#3d6b8f')); else if (!K.car0()) K.car(mm, 'mine', 'hatch', K.curb(ROOF), '#3d6b8f');
-          K.gone(mm, 'fenn'); K.gone(mm, 'pete'); mm.there = false; K.car(mm, 'big', 'bastionVan', VAN, '#e4e6e8'); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, { x: VAN.x - 10 + i * 4, z: VAN.z + (i % 2 ? 8 : -8) }, { calm: true });
+          K.gone(mm, 'fenn'); K.gone(mm, 'pete'); mm.there = false; RP.emit('door', 'yard', false); K.car(mm, 'big', 'bastionVan', VAN, '#e4e6e8'); for (var i = 0; i < 6; i++) K.guard(mm, 'yard' + i, RP.Sets && RP.Sets.spot('pound', 'yard' + i) || VAN, { calm: true });
         },
         check: function (mm, dt) {
           if (!mm.there && K.speed() > 3) K.fill(mm, dt, 14, mm.said.drive ? 'drive2' : 'drive');
@@ -71,7 +71,7 @@
       { id: 'away', text: 'Get the van away from there', at: null, checkpoint: true,
         enter: function (mm) {
           var b = K.car(mm, 'big', 'bastionVan', mm.retry ? K.curb(YARD) : VAN, '#e4e6e8'); if (mm.retry) K.sit(b); T.hush(); K.say(mm, 'away'); mm.awayT = 0;
-          if (!mm.trick) [0, 1].forEach(function (i) { K.drive(mm, K.car(mm, 'chase' + i, 'bastionTruck', K.curb({ x: 2640, z: 4700 + i * 30 }), '#8d9094'), { to: function () { return RP.G.player; }, near: 5, speed: 15 + i, wild: 0.5 }); });
+          if (!mm.trick) [0, 1].forEach(function (i) { K.drive(mm, K.car(mm, 'chase' + i, 'bastionTruck', K.curb({ x: 2657 + i * 12, z: 4555 - i * 11 }), '#8d9094'), { to: function () { return RP.G.player; }, near: 5, speed: 15 + i, wild: 0.5 }); });
         },
         check: function (mm, dt) { var near = Math.min(K.to(YARD) / 2, mm.cars.chase0 && !mm.cars.chase0.dead ? K.off(mm.cars.chase0) : 999, mm.cars.chase1 && !mm.cars.chase1.dead ? K.off(mm.cars.chase1) : 999); mm.awayT = near > 110 ? mm.awayT + dt : 0; return K.in(mm.cars.big) && mm.awayT > 2.5; },
         fail: function (mm) { return mm.cars.big.dead ? 'That was the radio' : null; } },
