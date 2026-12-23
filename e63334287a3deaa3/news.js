@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.156.1', title: 'Marketplace: nothing explicit', kind: 'fix',
+     items: [
+      'Explicit listings and offer notes are now refused on the Marketplace, and any that were already up are taken down.']},
     {date: '2026-12-22', version: '2.156', title: 'Curb Club: skate for two minutes, link everything', kind: 'game',
      games: ['Curb Club:skate'], img: 'm/thumbs/skate.jpg', tags: ['Curb Club'], items: [
       'Skateboarding with flips, grabs, grinds and lip tricks, linked into one long combo.',
