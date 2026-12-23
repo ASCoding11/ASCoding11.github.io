@@ -28,6 +28,7 @@
     skin(0, 1, 0, c, 'gloss'); var t = R(1, 0.06); S.panel(g, t[1], t[0], t[3], t[2], sc(c, 1.02), 'paint'); if (g1) { skin(g0, g1, 0.015, GL, 'gloss', true); if (lit) skin(g0 + (g1 - g0) * 0.3, g0 + (g1 - g0) * 0.62, 0.022, sc(mk.LAMP, 0.3), 'glow', true); }
   }
   function rail(g, A, z0, z1, h, n, m, end) { var i, s, P; for (s = -1; s < 2; s += 2) { P = []; for (i = 0; i <= n; i++) { var z = z0 + (z1 - z0) * i / n, a = A.at(z); P.push([s * (a[0] - 0.08), a[1] + h, z]); if (m > 3) bar(g, [s * (a[0] - 0.08), a[1] - 0.03, z], [s * (a[0] - 0.08), a[1] + h, z], 0.014, 4, ALU, 'steel'); } S.tube(g, P, 0.016, m, ALU, 'steel'); if (m > 3) S.tube(g, P.map(function (p) { return [p[0], p[1] - h / 2, p[2]]; }), 0.008, 3, ALU, 'steel'); if (end) end(P[P.length - 1]); } }
+  RP.Boatyard = { hull: hull, house: house, rail: rail };   // (landings.js builds its ferry with them)
   function sloop(c, cover) {
     return [0, 1, 2].map(function (d) { return function (g) {
       var A = hull(g, 13.4, 4.1, 1.05, 1.35, 0.7, d ? d > 1 ? 7 : 11 : 20, c), n = d ? d > 1 ? 3 : 5 : 9, top = 18.4, f = A.at(6.4)[1];
