@@ -3,6 +3,7 @@
  *   trains   commuters who come out of Penn Station and Grand Central in the morning and go back in after work
  *   river    runners and bicycles on the path along the Hudson, beside West Street and the Henry Hudson
  *   ice      the ice-cream truck at a park's corner on warm hours, with its line (the line itself is one of js/spots.js's)
+ *   carts    a line at the food carts (js/city/props.js puts them), longest at noon where the offices are, and somebody behind the open ones
  * All of them count as part of the crowd (js/peds.js): one more here is one less where nobody looks. Frightened or hit, they are
  * passers-by like any other.
  *
@@ -112,13 +113,34 @@
     });
   }
 
+  // ------------------------------------------------------------------ lunch: a line at each of the nearest food carts. The counter is on its -z side
+  X.CARTS = [];
+  X.hungry = function (h, r, k) { var office = k === 'midtown' || k === 'finance'; if (wet()) return hump(h, 11.5, 14) ? 2 : 0; return r || !office ? hump(h, 11, 21) ? 2 : 0 : h >= 11.8 && h < 14 ? 8 : h >= 11 && h < 15 ? 4 : hump(h, 7.5, 20) ? 2 : 0; };
+  function cart(n) {
+    var t = { a: null }, key = 'cart' + n; X.CARTS.push(t);
+    function at(x, z) { var a = t.a, s = Math.sin(a.yaw), c = Math.cos(a.yaw); return { x: a.x + x * c + z * s, z: a.z - x * s + z * c }; }
+    function fits(p) { return RP.City.kind(p.x, p.z) !== 0 && !W.blocked(p.x, W.ground(p.x, p.z, 2).y + 0.35, p.z, 0.25, 1.1); }
+    t.line = { id: key, m: [], x: 0, z: 1e6, line: true, slow: true, n: function (h, r) { return t.a ? X.hungry(h, r, RP.Traffic.district(t.a.x, t.a.z)) : 0; }, at: function (i) {   // one at the counter, the rest along the sidewalk, on the side with room
+      if (!t.a || i > 9) return null; var f = t.a.deep + 0.45; if (t.side == null) { var u, a = 0, b = 0; for (u = 1; u < 7; u++) { if (fits(at(u * 1.05, -f - 0.35))) a++; if (fits(at(-u * 1.05, -f - 0.35))) b++; } t.side = a >= b ? 1 : -1; }
+      var p = i < 1 ? at(0, -f) : at(t.side * i * 1.05, -f - 0.35 - 0.1 * Math.sin(i * 2.1)); if (!fits(p)) return null; p.yaw = i < 1 ? t.a.yaw : t.a.yaw - t.side * PI / 2; p.pose = i < 1 ? 'talk' : ['idle', 'text', 'idle', 'text', 'phone'][i % 5]; return p; } };
+    t.man = { id: key + ' man', one: true, m: [], x: 0, z: 1e6, n: function (h) { return t.a && t.a.open && !wet() && hump(h, 7.5, 21) ? 1 : 0; }, at: function (i) { if (!t.a || i) return null; var p = at(0, t.a.deep + 0.35); if (!fits(p)) return null; p.yaw = t.a.yaw + PI; p.pose = 'idle'; p.body = ['nym20', 'nym21', 'nym22', 'nym24', 'nyf17'][n % 5]; return p; } };
+    RP.Spots.LIST.push(t.line, t.man);
+  }
+  for (var ci = 0; ci < 3; ci++) cart(ci);
+  function carts() {
+    if (!RP.Pool || !RP.Pool.near) return; var L = [], N = RP.Pool.N; RP.Pool.near(G.focus.x, G.focus.z, 85, function (s, i) { var a = s.a, j = i * N, nm = RP.Pool.models[a[j + 7]].name; if (!/^cart[01]$/.test(nm) || !(a[j + 4] > 0)) return; L.push({ x: a[j], z: a[j + 2], yaw: a[j + 3], open: nm === 'cart0', deep: nm === 'cart0' ? 0.43 : 1.05, d: far(a[j], a[j + 2]) }); });
+    L.sort(function (a, b) { return a.d - b.d; }); X.CARTS.forEach(function (t) { if (t.a && !L.some(function (q) { return q.x === t.a.x && q.z === t.a.z; })) set(t, null); });
+    X.CARTS.forEach(function (t) { if (t.a || t.line.m.length || t.man.m.length) return; for (var i = 0; i < L.length; i++) { var q = L[i]; if (!X.CARTS.some(function (o) { return o.a && o.a.x === q.x && o.a.z === q.z; })) { set(t, q); break; } } });
+  }
+  function set(t, a) { t.a = a; t.side = null; t.line.x = t.man.x = a ? a.x : 0; t.line.z = t.man.z = a ? a.z : 1e6; if (!a) t.line.m.concat(t.man.m).forEach(function (m) { m.spot.left = 0; }); }
+
   var lx = 1e9, lz = 1e9, came = 0;
   RP.sys.add('outings', { order: 44,
     start: function () { lx = 1e9; X.off = false; if (!edge) roads(); },
-    clear: function () { X.DOORS.forEach(function (s) { s.ways = null; }); while (men.length) free(0, true); bikes.splice(0).forEach(function (b) { RP.Vehicles.remove(b.v); }); X.TRUCKS.forEach(function (t) { if (t.v && !t.v.driver) RP.Vehicles.remove(t.v); t.v = null; t.gone = 0; }); X.off = false; X.byRiver = null; },
+    clear: function () { X.DOORS.forEach(function (s) { s.ways = null; }); while (men.length) free(0, true); bikes.splice(0).forEach(function (b) { RP.Vehicles.remove(b.v); }); X.TRUCKS.forEach(function (t) { if (t.v && !t.v.driver) RP.Vehicles.remove(t.v); t.v = null; t.gone = 0; }); X.CARTS.forEach(function (t) { set(t, null); }); X.off = false; X.byRiver = null; },
     step: function (dt) {
       if (!RP.Peds || !RP.Peds.list || !edge) return; var F = G.focus; if (Math.hypot(F.x - lx, F.z - lz) > 60) came = G.time; lx = F.x; lz = F.z; if (bikes.length) ride(dt);
       for (var i = men.length - 1; i >= 0; i--) { var m = men[i], o = m.outing; if (m.gone) { free(i); continue; } if (!o.run && (o.t = (o.t || 0) + dt) < 75 && m.t > 5 && m.speed > 0.3) m.t = 5; if (m.state !== 'to' && m.state !== 'act') { free(i); continue; } if (far(m.pos.x, m.pos.z) > 125) { free(i, true); continue; } if (o.run && (m.state === 'act' || (o.slow = m.speed < 0.8 ? (o.slow || 0) + dt : 0) > 4)) { o.slow = 0; if (m.state === 'to') o.d = -o.d; again(m); continue; } if (o.run && m.state === 'to' && Math.hypot(m.gx - m.pos.x, m.gz - m.pos.z) < 3.2 && !next(m)) { if (m.seen && m.near < 80) { o.d = -o.d; if (!next(m)) free(i); } else free(i, true); } }
-      if ((T += dt) < 0.25) return; var q = T; T = 0; busy = (busy + 1) % 4; if (!X.off) trains(q); if (busy === 1) river(G.time - came < 1.5); if (busy === 3) trucks();
+      if ((T += dt) < 0.25) return; var q = T; T = 0; busy = (busy + 1) % 4; if (!X.off) trains(q); if (busy === 1) river(G.time - came < 1.5); if (busy === 3) trucks(); if (busy === 2 && !X.off) carts();
     } });
 })();

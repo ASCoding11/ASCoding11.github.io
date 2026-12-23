@@ -31,8 +31,8 @@
   var WALK = [0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], sides = new Map(), rings = new Map(), _p = { x: 0, y: 0, z: 0, yaw: 0 }, _o = { x: 0, y: 0, z: 0, yaw: 0 };
   function side(e, sd) { var k = e.i * 2 + (sd > 0 ? 1 : 0), w = sides.get(k); if (!w) sides.set(k, w = { e: e, sd: sd, r: [], half: sd > 0 ? e.wr : e.wl, okT: -1e9, ok: false }); return w; }
   // from how far to how far beyond the curb one can walk at s (metres), measured from the city's own ground, every five metres
-  function fronts(w, i, r) {   // shop fronts, stoops and what stands along them come further out than the lots do: known once their walls are there
-    R().at(w.e, M.clamp(i * 5, 0, w.e.L), w.sd * (w.half + r[1]), _o); if (!RP.Collide || !RP.Collide.ready(_o.x, _o.z) || Math.hypot(_o.x - G.focus.x, _o.z - G.focus.z) > 90) return; r[3] = 1; if (r[2] < 1) return; var lo = r[0], hi = r[1], j, d, k = 9;
+  var few = 0; function fronts(w, i, r) { if (few <= 0) return;   // shop fronts, stoops and what stands along them come further out than the lots do: known once their walls are there
+    R().at(w.e, M.clamp(i * 5, 0, w.e.L), w.sd * (w.half + r[1]), _o); if (!RP.Collide || !RP.Collide.ready(_o.x, _o.z) || Math.hypot(_o.x - G.focus.x, _o.z - G.focus.z) > 90) return; r[3] = 1; few--; if (r[2] < 1) return; var lo = r[0], hi = r[1], j, d, k = 9;
     for (j = -1; j < 2; j++) { var open = false; for (d = lo; d < hi + 0.15; d += 0.2) { R().at(w.e, M.clamp(i * 5 + j * 2.2, 0, w.e.L), w.sd * (w.half + d), _o); var y = floor(_o.x, _o.z); if (!RP.W.blocked(_o.x, (y == null ? 0.15 : y) + 0.25, _o.z, 0.3, 1.3)) open = true; else if (open && d > lo + (hi - lo) * 0.45) { k = Math.min(k, d - 0.2); break; } } }   // (from the curb outward: the walls are thin, and behind them it is free again)
     if (k < hi) { r[1] = Math.max(k, lo); if (r[0] > r[1]) r[0] = r[1]; }
   }
@@ -364,7 +364,7 @@
     again = 0; seenParks = n; sides.forEach(function (w) { w.r = []; }); }
   function lost() { for (var i = L.length - 1; i >= 0; i--) if (L[i].lost > 1 && !L[i].keep && (!L[i].seen && L[i].near > 12 || L[i].near > 50)) drop(i); }   // caught behind a fence, and nobody is looking
   X.step = function (dt) { remeasure(dt);
-    tick++; jumped(dt); var i; X.shops = hour() > 9 && hour() < 21 ? 1 : 0.25; if (tick % 4 === 0) crowd(); cars(dt); X.road.length = 0;
+    tick++; few = 3; jumped(dt); var i; X.shops = hour() > 9 && hour() < 21 ? 1 : 0.25; if (tick % 4 === 0) crowd(); cars(dt); X.road.length = 0;
     for (i = L.length - 1; i >= 0; i--) { var m = L[i]; if (!m) continue; if (m.warn && G.time - m.warnT > 0.5) m.warn = 0; if (m.px == null) { m.px = 0; m.pz = 0; } var half = m.near > 50 && !m.actor && (m.state === 'go' || m.state === 'mate' || m.state === 'act' || m.state === 'curb' || m.state === 'cross'); if (!half) stepOne(m, dt); else if ((m.id + tick) & 1) stepOne(m, dt * 2); if (m.waits) cabs(m, dt);   // (half as often from 50 m on: two centimetres at a time)
       if (!m.gone && (m.state === 'cross' || m.y < 0.08) && m.state !== 'act') X.road.push(m); }
     for (i = 0; i < 3 && L.length; i++) { goI = (goI + 1) % L.length; if (going(L[goI])) drop(goI); else { m = L[goI]; if (m.h && !m.actor && !m.seen && m.near > 25 && m.hn < 30 && !m.keep && RP.Crowd.ready() > m.hn + 2) { RP.Crowd.remove(m.h); m.h = null; look(m); } } }

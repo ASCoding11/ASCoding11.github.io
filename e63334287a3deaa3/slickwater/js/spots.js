@@ -125,7 +125,7 @@
   function up(o) { var a = null, i; for (i = 0; i < o.m.length; i++) if (o.m[i].spot.i === 0) a = o.m[i]; if (a) leave(a); for (i = 0; i < o.m.length; i++) { var m = o.m[i], p = o.at(m.spot.i - 1); if (!p || m.state !== 'act') continue; m.spot.i--; m.spot.p = p; walkTo(m, p); } }
 
   // on Low and on a phone there are fewer people altogether, so fewer here too
-  X.want = function (o, h, r) { return Math.round(o.n(h == null ? hour() : h, r == null ? rest() : r) * (RP.touch ? 0.22 : RP.R && RP.R.qname === 'low' ? 0.45 : 1)); };
+  X.want = function (o, h, r) { if (o.one) return o.n(h == null ? hour() : h, r == null ? rest() : r); return Math.round(o.n(h == null ? hour() : h, r == null ? rest() : r) * (RP.touch ? 0.22 : RP.R && RP.R.qname === 'low' ? 0.45 : 1)); };
 
   function here(o) { return o.many || Math.hypot(o.x - G.focus.x, o.z - G.focus.z) <= IN; }
   RP.sys.add('spots', { order: 43,
