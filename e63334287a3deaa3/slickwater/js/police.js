@@ -8,22 +8,21 @@
  *
  *   Police.level 0 to 5, .seen an officer sees you and knows who you are, .where {x, z, t, r} the place they search, .hid seconds out of sight, .need
  *   Police.report({ level, x, z, car: { kind, color }, clothes, face, weapon, easy })    a mission tells them (easy: fewer of them, over sooner)
- *   Police.forget('car' | 'clothes' | 'face' | 'weapon' | 'all') · .clear() gone and forgotten · .clues() what still holds: [{ k, on, hex, name }]
+ *   Police.forget('car' | 'clothes' | 'face' | 'weapon' | 'all') · .clear() gone and forgotten
  *   Police.off = true          a mission without them
  *   Events: heat (level, was) · busted · clue (which, true known or false dead) · called (person) when somebody starts to call it in
  *
- * Officers are knocked out and get up again long after; none is ever killed. js/hud.js shows level and search through RP.Alert, which this lends
- * its numbers while no guards are about. Five levels: 1 one car, nobody draws a gun; 2 two, they box you in; 3 they shoot if you're armed or won't
+ * Officers are knocked out and get up again long after; none is ever killed. js/hud.js draws .level, .seen, .clues
+ * [{ kind, color, sure }] and .area. Five levels: 1 one car, nobody draws a gun; 2 two, they box you in; 3 they shoot if you're armed or won't
  * stop, and block a corner ahead; 4 spike strips; 5 a helicopter's light. There is always a gap to get out by.
  */
 (function () {
   'use strict';
   var T = THREE, G = RP.G, M = RP.M, W = RP.W, PI = Math.PI;
-  var X = RP.Police = { level: 0, seen: false, where: null, hid: 0, need: 0, off: false, units: [], cops: [], panel: true };
+  var X = RP.Police = { level: 0, seen: false, where: null, hid: 0, need: 0, off: false, units: [], cops: [], area: null };
   var A = X.A = { need: [0, 26, 34, 45, 58, 78], ring: [0, 80, 120, 165, 215, 270], units: { low: [0, 1, 2, 2, 3, 3], medium: [0, 1, 2, 3, 4, 5], high: [0, 1, 2, 4, 5, 6] }, first: [6, 9], next: [4, 7], call: 8.5, sight: 46, carSight: 62, run: 5.7, arrest: 1.35, steps: [0, 1, 3, 6, 10, 15] };
   // what each thing weighs, and how long before the same thing counts again
   var WEIGHT = { shot: [2, 4], brandish: [0.5, 8], assault: [1, 2], robbery: [3, 5], burglary: [2, 5], carjack: [1.5, 2], theft: [1, 3], hitrun: [1.5, 2], crash: [0.4, 6], damage: [0.4, 5], trespass: [0.6, 12], speeding: [0.4, 14] }, QUIET = { crash: 1, damage: 1, speeding: 1, nearmiss: 1, trespass: 1 };   // (quiet: only if an officer sees it)
-  var UNIFORM = { top: '#1c2c52', bot: '#141a2c' };
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function P() { return G.player; }
   function qn() { return RP.R && RP.R.qname || 'medium'; }
@@ -42,14 +41,15 @@
     var p = P(), v = p.vehicle, armed = !v && p.aiming; if (v) { if (sameCar(v)) return K.car.plate || d < 30 ? 1 : 0.7; return (K.face && K.who === who() && d < 9 || X.level > 0 && G.time - X.wild < 3 && d < 30) ? 0.8 : 0; }
     var f = 0; if (K.clothes && K.who === who() && K.clothes === wears()) f = 1; else if (K.face && K.who === who()) f = d < 6 ? 1 : d < 14 ? 0.4 : 0; if (armed && X.level > 0) f = Math.max(f, K.weapon ? 0.9 : 0.6); return f;
   }
-  function clue(k, on) { RP.emit('clue', k, on); chips(); }
+  function clue(k, on) { RP.emit('clue', k, on); list(); }
   // somebody saw you from d metres away. sure: an officer
   function learn(d, sure, o) {
     o = o || {}; var p = P(), v = o.v || p.vehicle; if (K.who !== who()) { if (K.who && !sure && (K.clothes || K.face)) return; K.who = who(); K.face = 0; K.clothes = null; }
     if (v) { if (d < 45 && (!K.car || K.car.v !== v || !sameCar(v))) { K.car = { v: v, kind: v.type, color: v.hex, plate: d < 14 || sure }; clue('car', true); } else if (K.car && sameCar(v) && (d < 14 || sure)) K.car.plate = true; if (d < 7 && !K.face) { K.face = 1; clue('face', true); } }
     else { if (d < 32 && K.clothes !== wears()) { K.clothes = wears(); clue('clothes', true); } if (d < 9 && !K.face && !p.mask) { K.face = 1; clue('face', true); } if ((p.aiming || o.gun) && d < 40 && !K.weapon) { K.weapon = 1; clue('weapon', true); } }
   }
-  X.clues = function () { var c = K.car; return [{ k: 'face', on: !!K.face }, { k: 'clothes', on: !!K.clothes }, { k: 'car', on: !!c, hex: c && c.color, name: c && c.kind }, { k: 'weapon', on: !!K.weapon }]; };
+  X.clues = [];
+  function list() { var c = K.car, o = []; if (K.face) o.push({ kind: 'face', sure: true }); if (K.clothes) o.push({ kind: 'clothes', sure: true }); if (c) { o.push({ kind: 'car', color: c.color ? '#' + new T.Color(c.color).getHexString() : null, sure: true }); if (c.plate) o.push({ kind: 'plate', sure: true }); } if (K.weapon) o.push({ kind: 'gun', sure: true }); X.clues = o; X.area = X.level > 0 && X.where ? X.where : null; }
   X.forget = function (what) {
     if (what === 'all') { X.clear(); return; } if (what === 'car') { if (!K.car) return; K.car = null; } else if (what === 'clothes') { if (!K.clothes) return; K.clothes = null; var p = P(); if (p && !p.outfit) p.clothes = 'c' + Math.round(G.time * 10); } else if (what === 'face') { if (!K.face) return; K.face = 0; } else if (what === 'weapon') K.weapon = 0; clue(what, false);
     if (X.level && !K.car && !K.clothes && !K.face) { blind = 5; say('We have nothing left to go on out here.'); }
@@ -62,11 +62,11 @@
   function levelOf(n) { for (var l = 5; l > 0; l--) if (n >= A.steps[l]) return l; return 0; }
   function raise(l) {
     l = M.clamp(l, 0, 5); var was = X.level; if (l <= was) return; X.level = l; X.need = A.need[l] * (easy ? 0.7 : 1); X.hid = 0; if (!was) { sendT = rnd(A.first[0], A.first[1]); blockT = 18; } else sendT = Math.min(sendT, 2.5); RP.emit('heat', l, was); if (RP.Audio.ui) RP.Audio.ui('alert');
-    var c = K.car, pl = place(X.where), t = l > 2 ? 'All cars to {p}. They’re dangerous.' : c ? 'Looking for a {c} near {p}.' : 'Disturbance at {p}. Sending a car.'; say(t, { p: pl, c: c ? RP.t((RP.Vehicles.type(c.kind) || { name: 'car' }).name) : '' }); chips();
+    var c = K.car, pl = place(X.where), t = l > 2 ? 'All cars to {p}. They’re dangerous.' : c ? 'Looking for a {c} near {p}.' : 'Disturbance at {p}. Sending a car.'; say(t, { p: pl, c: c ? RP.t((RP.Vehicles.type(c.kind) || { name: 'car' }).name) : '' }); list();
   }
   function place(o) { return R().corner ? R().corner(o.x, o.z) : ''; }
   // it's over: they lost you
-  function over(quiet) { var was = X.level; X.level = 0; pts = 0; easy = false; X.seen = false; X.where = null; X.hid = 0; K.who = null; K.face = 0; K.clothes = null; K.car = null; K.weapon = 0; blind = 0; calls.slice().forEach(function (c) { stopCall(c); }); if (was) { RP.emit('heat', 0, was); if (!quiet) say('No sign of them. Back to your beats.'); } X.units.forEach(function (u) { u.role = 'leave'; if (u.v) u.v.siren = 0; }); if (heli) heli.out = true; lend(); chips(); }
+  function over(quiet) { var was = X.level; X.level = 0; pts = 0; easy = false; X.seen = false; X.where = null; X.hid = 0; K.who = null; K.face = 0; K.clothes = null; K.car = null; K.weapon = 0; blind = 0; calls.slice().forEach(function (c) { stopCall(c); }); if (was) { RP.emit('heat', 0, was); if (!quiet) say('No sign of them. Back to your beats.'); } X.units.forEach(function (u) { u.role = 'leave'; if (u.v) u.v.siren = 0; }); if (heli) heli.out = true; list(); }
   X.clear = function () { over(true); };
 
   // ------------------------------------------------------------------ crimes, and who tells
@@ -109,7 +109,7 @@
   // ------------------------------------------------------------------ officers on foot
   var uid = 0;
   function officer(x, z, yaw, u) {
-    var a = RP.Chars.spawn('sentry', { body: 'sentry' }); RP.R.scene.add(a.root); if (RP.Crowd && RP.Crowd.dress) RP.Crowd.dress(a, UNIFORM.top, UNIFORM.bot); var y = W.ground(x, z, (u && u.v ? u.v.pos.y : 0) + 1.2).y;
+    var a = RP.Chars.spawn('patrol'); RP.R.scene.add(a.root); var y = W.ground(x, z, (u && u.v ? u.v.pos.y : 0) + 1.2).y;
     var c = { id: ++uid, cop: true, actor: a, team: 'police', alive: true, radius: 0.32, pos: new T.Vector3(x, y, z), yaw: yaw || 0, my: yaw || 0, speed: 0, hp: 100, state: 'chase', u: u || null, t: 0, think: Math.random() * 0.2, sees: false, seeT: -99, spot: 0, path: null, pi: 0, pt: 0, cd: rnd(0.8, 1.6), mag: 12, hold: 0, px: 0, pz: 0, ppos: null, goal: { x: x, z: z }, stuck: 0, gun: false, shoveT: 0 };
     c.def = RP.Weapons.DEFS.corsa; c.takeDamage = function (n, i) { hurt(c, n, i || {}); }; c.knock = function (vx, vz) { fall(c, vx, vz, 3); }; c.scare = function () {}; a.root.position.copy(c.pos); a.root.rotation.y = c.yaw; X.cops.push(c); G.ents.push(c); return c;
   }
@@ -233,7 +233,7 @@
     for (i = 0; i < L.length; i++) { o = L[i]; if (o === v || o === pv && X.level > 1) continue; dx = o.pos.x - x; dz = o.pos.z - z; f = dx * fx + dz * fz; if (f < 1 || f > reach + 3) continue; s = dx * fz - dz * fx; var wd = (o.ty.wid + v.ty.wid) / 2 + 0.35; if (Math.abs(s) > wd) continue; dodge = (s > 0 ? -1 : 1) * (1 - f / (reach + 4)); if (f < 7 + sp * 0.35) want = Math.min(want, Math.max(2.5, Math.abs(o.v || 0) + (f - 5.5) * 0.7)); }
     var men = RP.Peds && RP.Peds.road; if (men) for (i = 0; i < men.length; i++) { dx = men[i].pos.x - x; dz = men[i].pos.z - z; f = dx * fx + dz * fz; if (f > 0 && f < 5 + sp && Math.abs(dx * fz - dz * fx) < 1.6) want = Math.min(want, f < 6 ? 0 : 6); }
     if (u.ax == null || Math.hypot(x - u.ax, z - u.az) > 2.5) { u.ax = x; u.az = z; u.stuck = 0; } else if (want > 2) u.stuck += dt;
-    if (u.stuck > 1.1 && u.P && !direct && hop(u)) return;
+    if ((u.stuck > 1.1 || u.t > 18 && !P().vehicle && !u.crew.length && dist(v.pos, P().pos) > 75) && u.P && !direct && hop(u)) return;   // (held up, or late to somebody on foot)
     if (u.stuck > (bend > 1.1 ? 0.8 : 1.9)) { u.back = 1.3; u.stuck = 0; u.pass = -(u.pass || 1); u.passT = 3; u.tries = (u.tries || 0) + 1; u.rt = 0; u.gx = 1e9; if (u.tries > 3 && !sees(v.pos)) { dropUnit(u); sendT = Math.min(sendT, 1); return; } }
     if (u.back > 0) { u.back -= dt; c.throttle = -0.8; c.brake = 0; c.steer = -Math.sign(w || 1); return; }
     if (direct && bend > 1.5 && sp > 5 && u.v.v > 0) { c.steer = Math.sign(w); c.hand = 1; c.throttle = 0.3; c.brake = 0; return; }   // (you went past: round on the handbrake)
@@ -250,6 +250,9 @@
   }
   X.hops = 0;
   var routeN = 0;
+  // for somebody else's chase (js/events.js): a record for a car, and its driving. false: the car is gone
+  X.pilot = function (v) { return { v: v, crew: [], i: 2, back: 0, stuck: 0, P: null }; };
+  X.steer = function (u, tx, tz, want, direct, dt) { if (!u.v) return false; if (!u.v.ctl) u.v.ctl = {}; u.v.ctl.hand = 0; steer(u, tx, tz, want, direct, dt, Math.hypot(u.v.vx, u.v.vz)); return !!u.v; };
 
   // ------------------------------------------------------------------ a corner blocked ahead; spikes; and always a gap
   var strips = [], SPIKE = null;
@@ -290,7 +293,7 @@
   var seenT = 0, toldT = -99;
 
   // ------------------------------------------------------------------ arrested
-  var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [700, 2900], [1150, 4700], [900, 5700], [2900, 5650], [400, -4200]], hold = 0;
+  var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [700, 2900], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
   function arrest(dt) {
     var p = P(), v = p.vehicle, close = false; if (!X.level || !p.alive || G.over || busy) { hold = 0; return; } var still = v ? Math.abs(v.v) < 1.2 : (p.speed || 0) < 1.6 || p.state === 'ragdoll' || p.state === 'getup'; for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp > 0 && c.state === 'chase' && !c.hold && c.sees && !c.aim && dist(c.pos, p.pos) < (v ? v.ty.wid / 2 + 1.7 : 1.75) && Math.abs(c.pos.y - p.pos.y) < 1.4) close = true; }
     if (close && still && !(p.melee && !p.melee.done) && !p.locked) { if (hold === 0) RP.emit('callout', RP.t(v ? 'Drive, or they’ve got you!' : 'Move, or they’ve got you!')); hold += dt; if (hold > A.arrest) bust(); } else hold = Math.max(0, hold - dt * 1.5);
@@ -306,19 +309,6 @@
     });
   }
 
-  // ------------------------------------------------------------------ on the screen: the level and the search through the HUD's own row; the clues below it
-  var lent = false;
-  function lend() {
-    var L = RP.Alert; if (!L) return; var guards = G.guards && G.guards.some(function (g) { return g.alive && P() && dist(g.pos, P().pos) < 90; }); if (X.level > 0 && !guards && (lent || L.level === 0)) { lent = true; L.enabled = false; L.level = X.level; L.searchCentre = X.where ? _c.set(X.where.x, 0, X.where.z) : null; L.searchR = X.where ? X.where.r : 0; L.coolT = X.seen ? 0 : Math.max(0, X.hid / Math.max(1, X.need)) * (RP.TUNING.alertCool[X.level] || 20); }
-    else if (lent) { lent = false; L.enabled = true; L.level = 0; L.searchCentre = null; L.coolT = 0; }
-  }
-  var _c = new T.Vector3(), el = null, ICON = { face: 'M12 3a6 6 0 0 1 6 6v2a6 6 0 0 1-12 0V9a6 6 0 0 1 6-6ZM4 21c1-4 4-5.5 8-5.5s7 1.5 8 5.5Z', clothes: 'M8 3 2.500 6.500 4.500 11 7 10v11h10V10l2.500 1 2-4.500L16 3a4 4 0 0 1-8 0Z', car: 'M3 17v-4.500L5.500 11 7.500 6.500h9L18.500 11l2.500 1.500V17h-2a2.200 2.200 0 0 1-4.400 0H9.400A2.200 2.200 0 0 1 5 17Zm5.700-8.500L7.600 11h8.800l-1.100-2.500Z', weapon: 'M3 7h17v4h-7l-1 3H9l-1.500 6H3.500L5 13H3Z' }, NAME = { face: 'face', clothes: 'clothes', car: 'car', weapon: 'armed' }, shown = {};
-  function chips() {
-    if (!X.panel || typeof document === 'undefined') return; if (!el) { var hud = document.getElementById('hud'); if (!hud) return; el = document.createElement('div'); el.id = 'clues'; el.style.cssText = 'position:absolute;right:var(--r,24px);top:calc(var(--t,20px) + 30px);display:flex;gap:7px;justify-content:flex-end;pointer-events:none;transition:opacity .4s;opacity:0'; hud.appendChild(el); }
-    var html = ''; X.clues().forEach(function (c) { var was = shown[c.k]; if (!c.on && was && !was.dead) was.dead = G.time; if (c.on) shown[c.k] = { hex: c.hex }; else if (!was || G.time - was.dead > 3 || !X.level) { delete shown[c.k]; return; } var hex = c.on ? c.hex : shown[c.k].hex; html += '<span title="' + RP.t(NAME[c.k]) + '" style="display:grid;place-items:center;width:27px;height:27px;border-radius:7px;background:rgba(8,12,22,.62);border:1.5px solid ' + (c.on ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.2)') + ';opacity:' + (c.on ? 1 : 0.45) + ';position:relative"><svg viewBox="0 0 24 24" width="19" height="19" style="paint-order:stroke;stroke:#fff;stroke-width:' + (hex ? 1.2 : 0) + '" fill="' + (hex || '#fff') + '"><path d="' + ICON[c.k] + '"/></svg>' + (c.on ? '' : '<i style="position:absolute;left:1px;right:1px;top:12px;height:2.500px;background:#7fe0a0;transform:rotate(-38deg)"></i>') + '</span>'; });
-    if (html !== el._h) { el._h = html; el.innerHTML = html; } el.style.opacity = X.level && html ? 1 : 0;
-  }
-
   // ------------------------------------------------------------------ every step
   var chipT = 0;
   // they know the car, and you race it past people: one of them says where it went. Go gently, and nobody looks twice
@@ -328,7 +318,7 @@
     tipT = rnd(7, 10); var h = X.hid; at(v.pos.x, v.pos.z); X.hid = Math.min(h, X.need * 0.3); X.tipped = (X.tipped || 0) + 1; say('Caller says it went past {p}, going fast.', { p: place(v.pos) });
   }
   function run(dt) {
-    var p = P(); if (!p) return; pathN = 0; routeN = 0; if (X.off) { if (X.level) over(true); return; } if (calls.length) stepCalls(dt); if (strips.length) stepStrips(dt); if (!X.level && !X.cops.length && !X.units.length && !heli) { if (lent) lend(); return; }
+    var p = P(); if (!p) return; pathN = 0; routeN = 0; if (X.off) { if (X.level) over(true); return; } if (calls.length) stepCalls(dt); if (strips.length) stepStrips(dt); if (!X.level && !X.cops.length && !X.units.length && !heli) { return; }
     if (X.level) {
       watch(dt); var w = X.where; if (!X.seen) { X.hid += dt * (dist(p.pos, w) > w.r ? 1.35 : 0.8); } else X.hid = 0; w.r = Math.min(A.ring[X.level] * (easy ? 0.75 : 1), 34 + (G.time - w.t) * 5.5); if (blind > 0 && !K.car && !K.clothes && !K.face && !X.seen) { blind -= dt; if (blind <= 0) X.hid = 1e9; } if (X.hid > X.need && !busy) { over(); }
       if (X.level && p.alive) { var n = A.units[RP.touch ? 'low' : qn()] || A.units.medium, most = Math.max(1, n[X.level] - (easy ? 1 : 0)), have = 0; for (var i = 0; i < X.units.length; i++) if (X.units[i].role !== 'block') have++; if ((sendT -= dt) < 0) { sendT = have < most ? (send() ? rnd(A.next[0], A.next[1]) : 0.7) : 2; } if (X.level >= 3 && !easy && X.seen && (blockT -= dt) < 0) blockT = block() ? rnd(26, 40) : 3; }
@@ -336,7 +326,7 @@
       arrest(dt); if (p.vehicle && X.seen && Math.abs(p.vehicle.v) > 12) X.wild = G.time;
     }
     for (i = X.cops.length - 1; i >= 0; i--) { var c = X.cops[i]; if (c.back && X.level && (p.vehicle || !X.seen) && c.u && c.u.v && c.state === 'chase') { var v = c.u.v, s = c.side || 1; walk(c, v.pos.x + Math.cos(v.yaw) * (v.ty.wid / 2 + 0.5) * s, v.pos.z - Math.sin(v.yaw) * (v.ty.wid / 2 + 0.5) * s, A.run, dt); c.aim = false; if (p.vehicle ? dist(v.pos, p.pos) < 18 : X.seen) c.back = false; else if (dist(c.pos, v.pos) < v.ty.wid / 2 + 0.9) gone(c); } else { c.back = false; stepCop(c, dt); if (!c.gone && !c.u && c.state === 'chase' && X.level && dist(c.pos, p.pos) > 150 && !sees(c.pos)) gone(c); } }
-    for (i = X.units.length - 1; i >= 0; i--) if (X.units[i]) stepUnit(X.units[i], dt); if (heli || X.level > 4) fly(dt); lend(); if ((chipT -= dt) < 0) { chipT = 0.5; chips(); }
+    for (i = X.units.length - 1; i >= 0; i--) if (X.units[i]) stepUnit(X.units[i], dt); if (heli || X.level > 4) fly(dt); if ((chipT -= dt) < 0) { chipT = 0.5; list(); }
   }
   function frame(dt, on) {
     for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i], a = c.actor; if (RP.Rag.atRest(a)) continue; if (!a.rag) { a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw; } if (c.state === 'down' || c.state === 'up') { a.update(dt); continue; } a.setUpper(c.gun ? c.aim ? 'aimPistol' : 'holdPistol' : null, 0.2); a.setIdle(null); a.drive({ speed: c.speed, dir: M.wrap(c.my - c.yaw), strafe: c.aim ? 1 : 0, ready: c.aim ? 1 : 0, stealth: 0, sprint: c.speed > 4.4 && !c.aim ? 1 : 0, turnRate: 0 }); if (c.aim && P()) { var e = a.chest(_z), t = P().pos, py = Math.atan2(t.y + 1.2 - e.y, Math.hypot(t.x - e.x, t.z - e.z)); a.setAim(py, 0); a.weaponAim = 1; a.weaponPitch = py; } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; } a.update(dt); }

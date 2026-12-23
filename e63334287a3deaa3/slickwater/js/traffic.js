@@ -386,10 +386,21 @@
   // how full the streets are through the day: 3 in the morning a fifth
   var DAY = [0.42, 0.3, 0.22, 0.18, 0.22, 0.4, 0.66, 0.92, 1.12, 1.05, 0.95, 0.95, 1, 1, 1, 1.05, 1.12, 1.2, 1.2, 1.08, 0.95, 0.82, 0.7, 0.55], AREA = { midtown: 1.1, uptown: 0.85, village: 0.8, finance: 0.8, china: 0.9, brooklyn: 0.65, fast: 1 };
   function hour() { return RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13; }
-  X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); return Math.round(n * d * AREA[X.district(f.x, f.z)] * X.density / 1.1); };
+  // the day of the week: 0 a working day, 1 Saturday, 2 Sunday
+  X.rest = function () { var d = RP.Clock ? RP.Clock.day % 7 : 1; return d === 6 ? 1 : d === 0 ? 2 : 0; };
+  // what an hour does to one kind of vehicle in one district: the garbage trucks before the city is up, deliveries in the morning, black cars
+  // waiting for the bankers, cabs when the theaters let out, food on motorbikes at dinner; on Sunday hardly a truck
+  function moment(k, d, h, r) {
+    if (k === 'cab' || k === 'cabSuv') return (h > 22 || h < 5 ? 1.7 : 1) * (d === 'midtown' && h > 21.5 && h < 24 ? 1.4 : 1);
+    if (k === 'truck' || k === 'van') return (h > 20 || h < 5 ? 0.4 : h > 5 && h < 11 ? 1.6 : 1) * (r === 2 ? 0.25 : r ? 0.6 : 1);
+    if (k === 'black') return d === 'finance' ? (r ? 0.35 : h > 17 && h < 22 || h > 6.5 && h < 9 ? 1.8 : 1) : d === 'uptown' && h > 7 && h < 9.5 && !r ? 1.5 : 1;
+    if (k === 'moto') return h > 17.5 && h < 22 && d !== 'finance' ? 3 : 1; if (k === 'sport' || k === 'muscle') return h > 20 || h < 3 ? 2.2 : 1; if (k === 'bus') return h < 5.5 ? 0.3 : r === 2 ? 0.6 : 1;
+    return 1;
+  }
+  X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); var a = X.district(f.x, f.z), r = X.rest(); if (r) d *= h > 5 && h < 10 ? 0.6 : r === 2 ? 0.85 : 0.95; if (r && a === 'finance') d *= 0.55; return Math.round(n * d * AREA[a] * X.density / 1.1); };
   function choose(p) {
-    var m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : X.district(p.X[0], p.Z[0])], t = 0, k, h = hour(); var w = {};
-    for (k in m) if (kind(k)) { w[k] = m[k]; if (k === 'bus' && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; if ((k === 'truck' || k === 'van') && (h > 20 || h < 6)) w[k] *= 0.4; if ((k === 'cab' || k === 'cabSuv') && (h > 22 || h < 5)) w[k] *= 1.7; if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
+    var a = X.district(p.X[0], p.Z[0]), m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : a], t = 0, k, h = hour(), r = X.rest(); var w = {};
+    for (k in m) if (kind(k)) { w[k] = m[k]; if (k === 'bus' && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
   }
   // is the spot on the screen? 0 not, 1 it is. Buildings hide what is behind them
   var cam = { x: 0, y: 1.7, z: 0, fx: 0, fz: -1, tan: 1.2, flat: false };
