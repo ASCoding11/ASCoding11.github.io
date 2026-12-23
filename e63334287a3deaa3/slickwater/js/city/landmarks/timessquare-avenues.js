@@ -76,14 +76,14 @@
         for (u = 0.4; u < l - 0.8; u += 0.42) [5.4, 8.9, 12.4].forEach(function (y, f) { var top = y + 0.1 + r() * r() * 1.3, w = 0.35 + r() * 0.35, o = 0.1 + r() * 0.4, x = x0 + ux * (u + w / 2) + nx * o / 2, z = z0 + uz * (u + w / 2) + nz * o / 2; k.box(x, z, Math.abs(ux) > 0.7 ? w : o, Math.abs(ux) > 0.7 ? o : w, y - 0.2 - r() * r() * (f ? 1.5 : 0.7), top, ['avIvy', 'avIvyD', 'avIvyL'][r() * 3 | 0], { plain: true, under: true }); }); } } },
     ax1285: { z: [[999, 'av1285']], b: [6.5, 'avGran'], lip: 'avAlu' },
     ax1290: { z: [[999, 'av1290']], b: [8, 'avStone'], lip: 'avStone' },
-    ax1330: { z: [[999, 'av1330']], b: [6, 'avBlk'], lip: 'avBlk' },
+    ax1330: { z: [[47.9, 'av1330'], [999, 'av1330T']], b: [6, 'avPale'], lip: 'avPale', ft: 'avFootG', more: egg54 },
     ax1350: { z: [[999, 'av1350']], b: [8.3, 'avStone'], lip: 'avStone' },
     ax1100: { z: [[999, 'av1100']], b: [8.4, 'avGran'], lip: 'avAlu' }
   };
 
 
   // Sixth Avenue
-  W('av1285', { bay: 1.55, fh: 3.9, w: 1.25, h: 2.3, sill: 0.9, span: 1, dep: 0.18, px: 1, py: 1, tex: 'stucco', wall: '#aeb1b0', sp: '#5a6064', mu: '#b9bcbb', gl: '#9fb0b8', f0: 0.26, bl: 0.2, e: 0, rough: 0.4, metal: 0.45, grit: 0.25 }); W('av1290', { bay: 1.6, fh: 3.85, w: 1.05, h: 2.4, sill: 0.8, span: 1, dep: 0.3, px: 1, py: 1, tex: 'stone', wall: '#c2bcae', jw: 0, jh: 0, sp: '#4c4b48', mu: '#5b5a56', gl: '#a7a69f', f0: 0.22, bl: 0.22, e: 0 }); W('av1330', { sp: '#23272b', wall: '#4a4e52', mu: '#5d6266', gl: '#8b9aa3' }, 'av1285'); W('av1350', { sp: '#33322f', wall: '#b7b3a8', mu: '#6a6965', gl: '#97998f' }, 'av1290'); W('av1370', { bay: 2.9, fh: 3.7, w: 2.4, h: 1.95, sill: 0.95, n: 2, dep: 0.16, px: 1, py: 1, tex: 'stucco', wall: '#6b625a', sp: '#6b625a', mu: '#37332f', gl: '#b09d86', f0: 0.26, bl: 0.2, e: 0.2, rough: 0.4 });
+  W('av1285', { bay: 1.55, fh: 3.9, w: 1.25, h: 2.3, sill: 0.9, span: 1, dep: 0.18, px: 1, py: 1, tex: 'stucco', wall: '#aeb1b0', sp: '#5a6064', mu: '#b9bcbb', gl: '#9fb0b8', f0: 0.26, bl: 0.2, e: 0, rough: 0.4, metal: 0.45, grit: 0.25 }); W('av1290', { bay: 1.6, fh: 3.85, w: 1.05, h: 2.4, sill: 0.8, span: 1, dep: 0.3, px: 1, py: 1, tex: 'stone', wall: '#c2bcae', jw: 0, jh: 0, sp: '#4c4b48', mu: '#5b5a56', gl: '#a7a69f', f0: 0.22, bl: 0.22, e: 0 }); W('av1330', { bay: 1.5, fh: 3.75, w: 1.36, h: 2.5, sill: 0.65, span: 0, dep: 0.2, wall: '#b3afa3', mu: '#c2c0b6', gl: '#a58a68', f0: 0.14, bl: 0.5, metal: 0.05, rough: 0.6 }, 'av1285'); W('av1330T', { bay: 1.5, w: 1.3, h: 2.4, sill: 0.7, dep: 0.35, wall: '#cfd0cb', sp: '#5b5f60', mu: '#c9cac6', gl: '#83857f', metal: 0.25 }, 'av1285'); W('avFootG', { wall: '#aaa598', mu: '#6e6a60', gl: '#9fb5ae', w: 3.1, h: 3.1, sill: 0.25 }, 'avFoot'); P0('avPale', '#b9b4a6', { rough: 0.5, jw: 1.5, jh: 0.9 }); P0('avSteel', '#b9bec1', { tex: 'stucco', jw: 0, jh: 0, metal: 0.75, rough: 0.3, grit: 0.1 }); P0('avMulch', '#3b2f25', { tex: 'dirt', jw: 0, jh: 0 }); W('av1350', { sp: '#33322f', wall: '#b7b3a8', mu: '#6a6965', gl: '#97998f' }, 'av1290'); W('av1370', { bay: 2.9, fh: 3.7, w: 2.4, h: 1.95, sill: 0.95, n: 2, dep: 0.16, px: 1, py: 1, tex: 'stucco', wall: '#6b625a', sp: '#6b625a', mu: '#37332f', gl: '#b09d86', f0: 0.26, bl: 0.2, e: 0.2, rough: 0.4 });
   W('av1100', { sp: '#30424e', wall: '#6f7f89', mu: '#8896a0', gl: '#a9c0ce', h: 2.8, sill: 0.6, dep: 0.05 }, 'av1285'); W('av1180', { bay: 3.1, fh: 3.75, w: 3, h: 1.7, sill: 0.95, n: 2, span: 0, dep: 0.1, wall: '#c0c2bf', mu: '#74797b' }, 'av1285'); W('avGold', { kind: 1, bay: 1.4, fh: 2.6, w: 1.2, h: 2.2, sill: 0.2, dep: 0.06, px: 1, py: 1, tex: 'stucco', wall: '#a88a45', sp: '#a88a45', mu: '#8e7436', gl: '#d9bf7a', f0: 0.4, bl: 0, e: 0, rough: 0.3, metal: 0.8, grit: 0.2, lit: 3 }); P0('avIvy', '#3f5a2c', { tex: 'stucco', jw: 0, jh: 0, rough: 1 }); P0('avIvyL', '#5a6e35', { tex: 'stucco', jw: 0, jh: 0, rough: 1 }); P0('avIvyD', '#33491f', { tex: 'stucco', jw: 0, jh: 0, rough: 1 });
 
 
@@ -95,6 +95,16 @@
     if (any) o.f = F; return F;
   }
   if (V && V.realShops) { var was = V.realShops, done = null; V.realShops = function () { var l = was(); if (!l.length || done === l) return l; done = l; Object.keys(AVE).forEach(function (id) { var F = fronts(id), i; for (i in F) l.push(F[i]); }); return l; }; }
+
+  // on the corner of 54th: a bed edged with black granite, three black steps up to the door, and an egg of steel straps 3 m high (our own pattern: two sets of spirals and knots where they meet)
+  function egg54(k) {
+    var x = 288.9, z = -709.9, A = [285.8, -711.9, 296.2, -711.9, 296.2, -707.9, 285.8, -707.9], M = RP.M.rng(54), i, j; k.prism(A, 0, 0.75, 'avBlk', { plain: true }); k.flat(A, 0.75, 'avMulch'); k.cornice(A, 0.7, [[0, 0], [0.05, 0], [0.05, 0.1], [-0.3, 0.1], [-0.3, 0]], 'avBlk'); k.solid(291, -709.9, 5.2, 2, 0, 0.8);
+    for (i = 0; i < 70; i++) { var px = 286.3 + M() * 9.4, pz = -711.4 + M() * 3; if (Math.hypot(px - x, pz - z) > 0.6) k.lathe(px, pz, [[0.05, 0.75], [0.2 + M() * 0.08, 0.95 + M() * 0.06], [0.07, 0.9]], 6, i % 3 ? 'avIvy' : 'avIvyL', { flat: true, turn: M() }); }
+    var R = function (t) { return 1.08 * Math.pow(Math.sin(Math.PI * t), 0.62) * (1.06 - 0.22 * t); }, at = function (a, t) { return [x + Math.sin(a) * R(t), 0.85 + 3.05 * t, z + Math.cos(a) * R(t)]; };
+    k.lathe(x, z, [[0.4, 0.75], [0.3, 1]], 10, 'avBlk'); for (var d = -1; d < 2; d += 2) for (i = 0; i < 11; i++) { var P = []; for (j = 0; j <= 11; j++) P.push(at(i / 11 * Math.PI * 2 + d * j / 11 * 1.71, 0.03 + 0.94 * j / 11)); k.tube(P, 0.052, 4, 'avSteel'); }
+    [0.05, 0.95].forEach(function (t) { var P = []; for (i = 0; i <= 12; i++) P.push(at(i / 12 * Math.PI * 2, t)); k.tube(P, 0.07, 4, 'avSteel'); }); k.solid(x, z, 1, 1, 0, 3.9);
+    [0, 1, 2].forEach(function (s) { k.box(292.3 + s * 0.25, -701 + s * 0.25, 8.6 - s * 0.5, 11 - s * 0.5, s * 0.17, 0.17 + s * 0.17, 'avBlk', { plain: true }); }); k.box(292.7, -700.2, 7.9, 10.4, 4.4, 5, 'avPale', { plain: true, under: true });
+  }
 
   function house(id) {
     var o = AVE[id], d = D[id], top = 0; if (!d) return; d.l.forEach(function (l) { top = Math.max(top, l[1]); });
