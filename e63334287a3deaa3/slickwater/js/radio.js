@@ -78,9 +78,10 @@
   // ------------------------------------------------------------------ every frame
   R.step = function (dt, car, pos) {                     // car: the one you sit in, or null; pos: where you are
     T += dt; if (box && shown && T > shown) { shown = 0; box.classList.remove('on'); } if (!A.ok || !A.ready) return;
-    if (car) { if (mineCar !== car) { mineCar = car; if (!keep) { keep = RP.part ? RP.part('radio', { station: 'night' }) : { station: 'night' }; R.station = S[keep.station] ? keep.station : keep.station === 'off' ? 'off' : 'night'; } if (R.station !== 'off') { fetchTalk(R.station); fetchTalk(S[R.station].ads); label(); show(4); } } }
-    if (R.btn) R.btn.classList.toggle('on', !!car); var near = 0, d; if (!car && mineCar && pos && !mineCar.dead) { d = Math.hypot(mineCar.pos.x - pos.x, mineCar.pos.z - pos.z); near = d < 16 ? Math.pow(1 - d / 16, 1.6) * 0.5 : 0; if (d > 60) mineCar = null; }
-    var water = car && car.ty && car.ty.water, want = R.station === 'off' || !A.index() || (car && car.dead) || water ? 0 : car ? 1 : near; level = want; RP.Music.radio = car && want ? 1 : 0;
+    if (car) { if (mineCar !== car) { mineCar = car; if (!keep) { keep = RP.part ? RP.part('radio', { station: 'night' }) : { station: 'night' }; R.station = S[keep.station] ? keep.station : keep.station === 'off' ? 'off' : 'night'; } if (R.station !== 'off' && !(car.ty && (car.ty.water || car.ty.two))) { fetchTalk(R.station); fetchTalk(S[R.station].ads); label(); show(4); } } }
+    var water = car && car.ty && (car.ty.water || car.ty.two || car.ty.engine === 'bike');      // (a boat or a bike has no radio)
+    if (R.btn) R.btn.classList.toggle('on', !!car && !water); var near = 0, d; if (!car && mineCar && pos && !mineCar.dead) { d = Math.hypot(mineCar.pos.x - pos.x, mineCar.pos.z - pos.z); near = d < 16 ? Math.pow(1 - d / 16, 1.6) * 0.5 : 0; if (d > 60) mineCar = null; }
+    var  want = R.station === 'off' || !A.index() || (car && car.dead) || water ? 0 : car ? 1 : near; level = want; RP.Music.radio = car && want ? 1 : 0;
     if (!want) { if (cur) { gain.gain.setTargetAtTime(0, A.ctx.currentTime, 0.1); hush(); } return; }
     wire(); var t = A.ctx.currentTime, v = RP.Music.vol(); gain.gain.setTargetAtTime(want * v * 1.7, t, 0.12); lp.frequency.setTargetAtTime(car ? (car.ty && car.ty.open ? 13000 : 16000) : 700, t, 0.15); if (!v) { hush(); return; } sound(catchUp(R.station));
   };

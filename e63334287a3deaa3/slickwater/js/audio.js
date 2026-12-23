@@ -245,12 +245,22 @@
   };
   // js/ai.js asks for a voice and puts the words up a moment later in the same step: when those words are among the recorded ones, they are heard; if not, a murmur
   function later(kind, pos, urgent) { voices(); if (waiting) murmur(); waiting = { kind: kind, pos: pos, urgent: urgent }; setTimeout(function () { if (waiting) murmur(); }, 0); }
-  function murmur() { var w = waiting; waiting = null; if (w.kind === 'radio') SYN.radio(); else SYN.bark(w.pos, w.urgent); }
+  function murmur() { var w = waiting; waiting = null; if (w.kind === 'radio') return SYN.radio();
+    var L = RP.Vehicles && RP.Vehicles.list, i; if (L) for (i = 0; i < L.length; i++) if (L[i].pos === w.pos) { if (!A.say('driver.horn', { pos: w.pos, who: L[i] })) SYN.bark(w.pos, w.urgent); return; }      // (js/traffic.js: a driver leaning out)
+    SYN.bark(w.pos, w.urgent);
+  }
   A.radio = function () { if (A.ok) later('radio'); };
   A.bark = function (pos, urgent) { if (A.ok && pos) later('guard', pos, urgent); };
   if (RP.on) RP.on('sub', function (text) {
     if (!waiting || typeof text !== 'string' || !voices()) return; var k, i = text.indexOf(': '), w = waiting, said; if (i < 0) return; said = text.slice(i + 2);
     if (!words) words = Object.keys(index.voices.said); for (k = 0; k < words.length; k++) if (words[k].indexOf(w.kind + '.') === 0 && (index.voices.said[words[k]] === said || RP.t(index.voices.said[words[k]]) === said)) { waiting = null; speak(words[k], { pos: w.pos, who: w.pos }); return; }
+  });
+  // what the player does to people is answered: by the one it happens to, or by somebody across the street if there are people about
+  var CRY = { carjack: 'driver.taken', robbery: 'crowd.rob', theft: 'crowd.rob', assault: 'crowd.gun', brandish: 'crowd.gun', shot: 'crowd.fright', hitrun: 'crowd.car', crash: 'driver.hit' }, cried = -9;
+  A.cries = true; if (RP.on) RP.on('crime', function (e) {
+    var k = e && CRY[e.kind], v = e && e.victim, at = v && v.alive !== false && v.pos, S = RP.CitySound && RP.CitySound.last, a; if (!A.ok || !A.cries || !k || talking || ctx.currentTime - cried < 5) return; if (e.kind === 'theft' && !at) return;
+    if (!at) { if (!e.pos || !S || S.room || S.people < 0.2) return; a = Math.random() * 6.3; at = { x: e.pos.x + Math.cos(a) * 14, y: (e.pos.y || 0) + 1.6, z: e.pos.z + Math.sin(a) * 14 }; if (e.kind !== 'shot') k = e.kind === 'hitrun' ? 'crowd.fright' : k; }
+    cried = ctx.currentTime; setTimeout(function () { A.say(k, { pos: at, who: v || null }); }, 350);
   });
   // the patrol's radio follows how badly they want you. RP.Audio.dispatch = false if another part does this itself.
   A.dispatch = true; var hot = 0;

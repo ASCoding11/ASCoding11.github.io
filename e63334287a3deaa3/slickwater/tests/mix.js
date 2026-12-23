@@ -10,12 +10,12 @@ const scene = (name, sec, f) => ev(async ([name, sec, src]) => {
   A.end.disconnect(a); A.end.disconnect(raw); const loud = L.filter(v => v > 1e-7), m = loud.reduce((x, y) => x + y, 0) / loud.length, g = loud.filter(v => v > m / 10); return [name, +(-0.691 + 10 * Math.log10(g.reduce((x, y) => x + y, 0) / g.length)).toFixed(1), +(20 * Math.log10(pk + 1e-9)).toFixed(1)];
 }, [name, sec, String(f)]);
 const R = {}, S = async (n, s, f) => { const r = await scene(n, s, f); R[n] = r[1]; log(r[0].padEnd(34) + ' ' + r[1] + ' LUFS, peak ' + r[2]); ok(n + ' stays under full scale', r[2] < -0.2); };
-await S('standing in the street', 7, () => { RP.Music.force = 0; });
+await S('standing in the street', 7, () => { RP.Music.start(); RP.Music.force = 0; });      // (without music)
 await S('a job on foot', 6, () => { RP.emit('mission', 'x', 'start'); RP.Music.force = 0; });
 await S('somebody speaks 4 m away', 5, () => { const q = RP.G.player.pos; let n = 0; return t => { if (t > n * 1.6) { n++; RP.Audio.say(['police.stop', 'crowd.bump', 'police.hands'][n % 3], { who: n, pos: { x: q.x + 4, y: q.y + 1.6, z: q.z } }); } }; });
 await S('hunted on foot', 6, () => { RP.Music.force = 1; });
 await S('a gunfight with the chase music', 7, () => { RP.Music.force = 2; const q = RP.G.player.pos; let i = 0; return t => { i++; if (i % 6 < 4) { RP.Audio.shot('pistol', null, { own: true }); RP.Audio.impact('stone', { x: q.x + 12, y: 1, z: q.z }); } else RP.Audio.shot('smg', { x: q.x + 18, y: 1.4, z: q.z + 5 }); }; });
-await ev(() => { RP.Music.force = 0; RP.emit('mission', 'x', 'quit'); const P = RP.G.player, v = RP.Vehicles.spawn('spider', P.pos.x + 2, P.pos.z, P.yaw); RP.Vehicles.enter(P, v); RP.Radio.tune('off'); }); await p.waitForTimeout(1500);
+await ev(() => { RP.Music.force = 0; RP.emit('mission', 'x', 'quit'); const P = RP.G.player, v = RP.Vehicles.spawn('sports', P.pos.x + 2, P.pos.z, P.yaw); RP.Vehicles.enter(P, v); RP.Radio.tune('off'); }); await p.waitForTimeout(1500);
 await S('sitting in a car, radio off', 5, () => {});
 await S('sitting in a car, radio on', 9, () => { RP.Radio.tune('base'); });
 await S('the news in a car', 6, () => { RP.Radio.tune('desk'); });
