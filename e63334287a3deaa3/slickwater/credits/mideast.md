@@ -149,3 +149,9 @@ Tenth round, after the City's rebuilt houses had been put half a metre further e
 - Tried and left out: 1, 2, 45, 50 and 60 Sutton Place South. The ordinary houses there, with their canopies and rooms behind the windows, look better than what this list can draw.
 - About two fifths of the fronts on the side streets between 42nd and 59th are still ordinary houses: the City's bodies, with colour from the photographs where they show it, and typical windows for their age.
 - The hotel on Park between 49th and 50th now has the low gaps between its wings (19 to 23 m, not 31), and the tower over Park Avenue at 46th the open light court in each side wing (`js/city/bridges.js`), both from the scan.
+
+## Eleventh round: the hotel beside Grand Central
+
+- The hotel at 42nd and Lexington: body, light courts and the glass restaurant over the sidewalk (47 m long, 4.6 m out, roof from 11 to 9 m) from the City's model and the laser scan of 2017; colour (dark blue-grey mirror glass) by eye from public aerial photographs. That the restaurant hangs over the sidewalk is also in [Wikipedia's article](https://en.wikipedia.org/wiki/Hyatt_Grand_Central_New_York). Doors, pane sizes and the street floor are my own guess.
+- New from the same sources: 52 Vanderbilt Avenue, 5 East 42nd, 485 Park. No photograph shows 5 East 42nd's street front well: its look is a guess from its year (1968).
+- About 115 towers have new outlines from the City's repaired model (roofs with a hole had lost a piece), each taken only where the laser scan agrees better with it than with the old one.
