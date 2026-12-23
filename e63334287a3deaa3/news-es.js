@@ -7,6 +7,21 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "New intro film on the home page": "Nueva película de introducción en la página de inicio",
+    "Home page": "Página de inicio",
+    "The home page now opens with a half-minute film of two campuses, Chicago's Hyde Park and Princeton, drawn live in your browser.": "La página de inicio ahora abre con una película de medio minuto de dos campus, Hyde Park en Chicago y Princeton, dibujada en directo en tu navegador.",
+    "It plays once. Skip it any time with the button or Esc, and watch it again from the link at the bottom of the home page.": "Se reproduce una sola vez. Sáltala cuando quieras con el botón o con Esc, y vuelve a verla desde el enlace al final de la página de inicio.",
+    "On Chromebooks and older computers the home page opens straight away instead.": "En Chromebooks y computadoras más antiguas, la página de inicio se abre directamente.",
+    "Watch the intro": "Ver la introducción",
+    "Home page: five more sites to open": "Página de inicio: cinco sitios más para abrir",
+    "Home page": "Página de inicio",
+    "The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.": "La pestaña Experiments ahora abre Movi, GeoHistory, Where Have You Been?, The Pantry y Avenue & Me.",
+    "Avenue & Me is for students who were emailed a code.": "Avenue & Me es para estudiantes que recibieron un código por correo.",
+    "Pitchside is lighter to draw": "Pitchside es más ligero de dibujar",
+    "Pitchside": "Pitchside",
+    "The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.": "El partido dibuja más o menos la mitad de formas en ordenadores y un tercio menos en móviles, lo que ayuda a los portátiles lentos.",
+    "Players far from the camera and shadows use simpler shapes, and stands you can't see are skipped.": "Los jugadores lejos de la cámara y las sombras usan formas más sencillas, y las gradas que no se ven no se dibujan.",
+    "The rules, the difficulty and the players up close are the same as before.": "Las reglas, la dificultad y los jugadores vistos de cerca son los mismos de antes.",
     "A new picture when you share ASCoding": "Una imagen nueva al compartir ASCoding",
     "Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.": "Envía el enlace a un amigo y la vista previa ahora muestra partidas reales, el planificador de estudio Docket y el logo de ASCoding.",
     "Blitzline: quicker games with less waiting": "Blitzline: partidos más rápidos y con menos esperas",
