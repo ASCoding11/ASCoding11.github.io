@@ -1,11 +1,11 @@
-/* Leaf Sweep: hands. Leather garden gloves (each one smooth surface: soft shapes melted together, then skinned over),
+/* Leaf Sweep: hands. Padded cloth garden gloves (each one smooth surface: soft shapes melted together, then skinned over),
    knitted cuffs and the sleeves behind them, in two poses: open, and closed round a handle. Also here: the housing the
    blower and the vacuum share. models.js builds what you hold from these, and a story's own tool gets them as
    WR.vmKit (its `model(kit, vm, scene)` in the plan). */
 (function () {
   'use strict';
   var WR = window.WR, Builder = WR.Builder, lin = WR.lin, S = WR.surf, LAY = WR.kit.LAY, tone = WR.kit.tone, PI = Math.PI;
-  var TAN = '#bd8a4a', TAN2 = '#a06f35', CUFF = '#96391f', SLEEVE = '#6a6b46', SEAM = '#7a5227';
+  var GLOVE = '#ece0c4', DIP = '#3f7549', CUFF = '#b8452a', TRIM = '#d9702b', SLEEVE = '#6a6b46';
   // two materials of their own: in front of the camera, and out in the garden (a story may light the garden's its own way)
   var HM = S.skin({ hand: 1 }), GM = S.skin({ hand: 1 });
   function VB() { var b = new Builder(), mesh = b.mesh; b.mesh = function (mat, two) { return mesh.call(this, mat || HM, two); }; return b; }
@@ -37,49 +37,56 @@
       var o = 1; [0.004, 0.010, 0.020].forEach(function (e) { o -= Math.max(0, e - dist(N, x + gx * e, y + gy * e, z + gz * e)) / e * 0.34; });   // darker in the creases
       var L = look(x, y, z, gx, gy, gz), sh = 0.42 + 0.58 * Math.max(0, o); id[q] = V.length; V.push([x, y, z, gx, gy, gz, L[0].r * sh, L[0].g * sh, L[0].b * sh, L[1]]);
     }
-    function tri(a, b, c) { var A = V[a], us = A[9] === LAY.cloth ? 5 : 4, nx2 = Math.abs(A[3]), ny2 = Math.abs(A[4]), nz2 = Math.abs(A[5]); [A, V[b], V[c]].forEach(function (v) { out.p.push(v[0], v[1], v[2]); out.n.push(v[3], v[4], v[5]); out.c.push(v[6], v[7], v[8]); out.l.push(A[9]); if (ny2 >= nx2 && ny2 >= nz2) out.u.push(v[0] * us, v[2] * us); else if (nx2 >= nz2) out.u.push(v[2] * us, v[1] * us); else out.u.push(v[0] * us, v[1] * us); }); }
+    function tri(a, b, c) { var A = V[a], us = A[9] === LAY.cloth ? 9 : 4, nx2 = Math.abs(A[3]), ny2 = Math.abs(A[4]), nz2 = Math.abs(A[5]); [A, V[b], V[c]].forEach(function (v) { out.p.push(v[0], v[1], v[2]); out.n.push(v[3], v[4], v[5]); out.c.push(v[6], v[7], v[8]); out.l.push(A[9]); if (ny2 >= nx2 && ny2 >= nz2) out.u.push(v[0] * us, v[2] * us); else if (nx2 >= nz2) out.u.push(v[2] * us, v[1] * us); else out.u.push(v[0] * us, v[1] * us); }); }
     function face(a, b, c, d, flip) { a = id[a]; b = id[b]; c = id[c]; d = id[d]; if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) { tri(a, c, b); tri(a, d, c); } else { tri(a, b, c); tri(a, c, d); } }
     for (k = 1; k < nz - 1; k++) for (j = 1; j < ny - 1; j++) for (i = 1; i < nx - 1; i++) { q = i + nx * (j + ny * k); if (id[q] < 0) continue; s = F[q] < 0; if (s !== F[q + 1] < 0) face(q, q - sy, q - sy - sz, q - sz, !s); if (s !== F[q + sy] < 0) face(q, q - sz, q - 1 - sz, q - 1, !s); if (s !== F[q + sz] < 0) face(q, q - 1, q - 1 - sy, q - sy, !s); }
     return out;
   }
 
   /* ---------- the two poses, as a right hand in its own space ----------
-     The back of the hand is up (+y), the wrist is towards +z and the thumb is on the -x side. */
-  var CT = lin(TAN), CP = lin(TAN2), CC = lin(CUFF), CS = lin(SEAM), CK = tone(CC, 0.55);
-  // tan on the back, darker on the palm (p from 0 to 1), with stitched seams (s from 0 to 1), the edges of both soft
+     The back of the hand is up (+y), the wrist is towards +z and the thumb is on the -x side. They are meant to read as
+     padded cloth gloves at a glance, never as bare hands: a colour no skin has, plump fingers with no knuckles or
+     tendons, fingertips and a palm in darker cloth, and a leaf sewn on the back. */
+  var CT = lin(GLOVE), CP = lin(DIP), CC = lin(CUFF), CK = tone(CC, 0.72), CR = lin(TRIM), CV = tone(CR, 0.62), LC = new THREE.Color();
   function step(a, b, v) { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }
-  function line(d) { return step(0.0034, 0.0008, Math.abs(d)); }
-  var LC = new THREE.Color(); function leather(p, s) { return LC.copy(CT).lerp(CP, p).lerp(CS, s * 0.85); }
-  function cuffed(z, y, x) { var a = Math.atan2(y - 0.01, x); return [Math.cos(a * 22) > -0.1 ? CC : CK, LAY.cloth]; }   // the knitted wrist
+  function dipped(v) { return [LC.copy(CT).lerp(CP, v), LAY.cloth]; }
+  // the leaf on the back of the hand, laid on the skin of shapes P: from its stem at (x, z), pointing at the fingers
+  function badge(P, x, z, o) {
+    var n = 9, k, a = [], b = [], m = [];
+    function on(px, pz, up) { var y = 0.08, i, d; for (i = 0; i < 60 && (d = dist(P, px, y, pz)) > 1e-4; i++) y -= d * 0.8; return [px, y + up, pz]; }
+    for (k = 0; k <= n; k++) { var t = k / n, w = 0.0125 * Math.pow(Math.sin(PI * Math.pow(t, 0.75)), 0.85), cz = z - t * 0.034; m.push(on(x, cz, 0.0016)); a.push(on(x - w, cz + w * 0.3, 0.0012)); b.push(on(x + w, cz + w * 0.3, 0.0012)); }
+    function tri(p, q, r, c) { [p, q, r].forEach(function (v) { o.p.push(v[0], v[1], v[2]); o.n.push(0, 0.98, 0.2); o.c.push(c.r, c.g, c.b); o.u.push(v[0] * 9, v[2] * 9); o.l.push(LAY.cloth); }); }
+    function quad(p, q, r, s, c) { tri(p, q, r, c); tri(p, r, s, c); }
+    for (k = 0; k < n; k++) { quad(m[k], m[k + 1], a[k + 1], a[k], CR); quad(b[k], b[k + 1], m[k + 1], m[k], CR); }
+    function rib(p, q, w) { var dx = q[0] - p[0], dz = q[2] - p[2], l = Math.sqrt(dx * dx + dz * dz), ux = -dz / l * w, uz = dx / l * w, e = 0.0006; quad([p[0] - ux, p[1] + e, p[2] - uz], [p[0] + ux, p[1] + e, p[2] + uz], [q[0] + ux, q[1] + e, q[2] + uz], [q[0] - ux, q[1] + e, q[2] - uz], CV); }
+    var s0 = on(x + 0.001, z + 0.009, 0.0014); rib(s0, m[0], 0.0011); for (k = 0; k < n - 1; k++) rib(m[k], m[k + 1], 0.0008); if (WR.fine) [2, 4, 6].forEach(function (i) { rib(m[i], a[i + 1], 0.0006); rib(m[i], b[i + 1], 0.0006); }); return o;
+  }
   // closed round a handle about 3.5 cm thick that runs along x through the middle: fingers over the top, down the front and under
   function gripGeo(u) {
-    var P = [], k; P.push(lump([0, 0.026, 0.044], [0.045, 0.0165, 0.044], 0.01, [0.12, 0, 0]), lump([0.004, 0.009, 0.058], [0.040, 0.017, 0.034], 0.012), limb([0, 0.013, 0.078], [0, 0.010, 0.120], 0.030, 0.033, 0.014), lump([-0.030, 0.012, 0.054], [0.018, 0.017, 0.032], 0.012, [0, 0.35, 0]));
+    var P = [], k; P.push(lump([0, 0.024, 0.046], [0.048, 0.0215, 0.046], 0.012, [0.10, 0, 0]), lump([0.002, 0.010, 0.058], [0.043, 0.020, 0.036], 0.014), limb([0, 0.013, 0.076], [0, 0.010, 0.106], 0.034, 0.033, 0.018), lump([-0.030, 0.014, 0.052], [0.020, 0.019, 0.032], 0.014, [0, 0.35, 0]));
     for (k = 0; k < 4; k++) {
-      var x = -0.0345 + k * 0.0232, l = k === 0 ? 0.95 : k === 3 ? 0.84 : 1, r = k === 3 ? 0.0106 : 0.0118, s = (k - 1.5) * 0.0016, a = [x, 0.0335, 0.006], b = [x + s * 0.6, 0.0165 * l + 0.003, -0.0325 * l], c = [x + s, -0.0195 * l, -0.0315 * l], d = [x + s, -0.0305, -0.006];
-      P.push(limb([x * 0.9, 0.030, 0.034], a, r * 0.95, r * 1.12, 0.010), limb(a, b, r * 1.10, r * 1.02, 0.0035), limb(b, c, r * 1.03, r * 0.98, 0.003), limb(c, d, r * 0.98, r * 0.92, 0.003));
+      var x = -0.0350 + k * 0.0236, l = k === 3 ? 0.93 : 1, r = k === 3 ? 0.0128 : 0.0136, s = (k - 1.5) * 0.0010, a = [x, 0.0335, 0.006], b = [x + s * 0.6, 0.0165 * l + 0.003, -0.0325 * l], c = [x + s, -0.0175 * l, -0.0320 * l], d = [x + s, -0.0285, -0.008];
+      P.push(limb([x * 0.9, 0.028, 0.034], a, r, r, 0.014), limb(a, b, r, r, 0.006), limb(b, c, r, r, 0.006), limb(c, d, r, r * 0.97, 0.006));
     }
-    P.push(limb([-0.036, 0.014, 0.050], [-0.0535, 0.0245, 0.020], 0.0155, 0.0138, 0.010), limb([-0.0535, 0.0245, 0.020], [-0.0515, 0.0275, -0.012], 0.0134, 0.0126, 0.003), limb([-0.0515, 0.0275, -0.012], [-0.0450, 0.0175, -0.033], 0.0126, 0.0108, 0.003));
-    return skin(P, u, function (x, y, z, nx, ny, nz) {
-      if (z > 0.093) return cuffed(z, y, x); var thumb = x < -0.0465 && z < 0.03, f = Math.abs(((x + 0.0345) / 0.0232 + 0.5) % 1 - 0.5) * 0.0232;
-      return [leather(Math.max(step(0.05, -0.30, ny), step(0.004, -0.012, z) * step(-0.006, -0.018, y)), z > 0.088 ? 1 : !WR.fine ? 0 : Math.max(thumb || z > 0.008 ? 0 : line(0.0116 - f) * step(-0.1, 0.2, ny), step(0.4, 0.6, ny) * step(0.012, 0.018, z) * step(0.076, 0.070, z) * Math.max(line(x - 0.0125), line(x + 0.0125)))), LAY.render]; });
+    P.push(limb([-0.036, 0.016, 0.050], [-0.0555, 0.0250, 0.018], 0.0170, 0.0155, 0.014), limb([-0.0555, 0.0250, 0.018], [-0.0520, 0.0245, -0.018], 0.0155, 0.0146, 0.008));
+    return badge(P, 0.002, 0.066, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.086 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.041 && z < 0.026 ? step(0.004, -0.004, z) : step(-0.006, -0.014, z), step(-0.10, -0.45, ny))); }));
   }
   // open and a little cupped, palm down, ready to gather
   function openGeo(u) {
-    var P = [], k; P.push(lump([0, 0.004, 0.004], [0.044, 0.0165, 0.050], 0.01, [0.08, 0, 0]), lump([0.004, -0.004, 0.026], [0.037, 0.0155, 0.032], 0.012), limb([0, 0.002, 0.048], [0, 0, 0.092], 0.029, 0.033, 0.014), lump([-0.029, -0.004, 0.018], [0.0175, 0.016, 0.032], 0.012, [0, 0.4, 0]));
+    var P = [], k; P.push(lump([0, 0.003, 0.004], [0.047, 0.0215, 0.050], 0.012, [0.06, 0, 0]), lump([0.002, -0.002, 0.026], [0.041, 0.0195, 0.034], 0.014), limb([0, 0.001, 0.046], [0, 0, 0.078], 0.033, 0.033, 0.018), lump([-0.029, -0.002, 0.018], [0.0195, 0.018, 0.032], 0.014, [0, 0.4, 0]));
     for (k = 0; k < 4; k++) {
-      var x = -0.0335 + k * 0.0222, sp = (k - 1.4) * 0.0058, l = [0.93, 1.05, 0.99, 0.80][k], r = k === 3 ? 0.0104 : 0.0116, a = [x, 0.006, -0.040], b = [x + sp * 0.5, 0.0075, -0.040 - 0.032 * l], c = [x + sp, 0.0005, -0.040 - 0.057 * l], d = [x + sp * 1.3, -0.0115, -0.040 - 0.074 * l];
-      P.push(limb([x * 0.8, 0.005, -0.012], a, r, r * 1.1, 0.010), limb(a, b, r * 1.08, r * 1.02, 0.0035), limb(b, c, r * 1.02, r * 0.97, 0.003), limb(c, d, r * 0.97, r * 0.86, 0.003));
+      var x = -0.0345 + k * 0.0230, sp = (k - 1.4) * 0.0050, l = [0.94, 1.02, 0.98, 0.86][k], r = k === 3 ? 0.0126 : 0.0136, a = [x, 0.005, -0.036], b = [x + sp * 0.6, 0.0060, -0.036 - 0.033 * l], c = [x + sp * 1.1, -0.0030, -0.036 - 0.064 * l];
+      P.push(limb([x * 0.85, 0.004, -0.010], a, r, r * 1.02, 0.014), limb(a, b, r * 1.02, r, 0.008), limb(b, c, r, r * 0.97, 0.008));
     }
-    P.push(limb([-0.034, -0.002, 0.018], [-0.0565, -0.003, -0.010], 0.0155, 0.0136, 0.010), limb([-0.0565, -0.003, -0.010], [-0.0660, -0.006, -0.036], 0.0132, 0.0124, 0.003), limb([-0.0660, -0.006, -0.036], [-0.0650, -0.012, -0.057], 0.0122, 0.0104, 0.003));
-    return skin(P, u, function (x, y, z, nx, ny, nz) {
-      if (z > 0.066) return cuffed(z, y + 0.01, x); var f = Math.abs(((x + 0.0335) / 0.0222 + 0.5) % 1 - 0.5) * 0.0222;
-      return [leather(step(0.0, -0.3, ny), z > 0.061 ? 1 : !WR.fine ? 0 : Math.max(step(0.45, 0.65, ny) * step(-0.028, -0.022, z) * step(0.040, 0.034, z) * Math.max(line(x - 0.0115), line(x + 0.0115)), x > -0.045 ? 0.7 * step(-0.030, -0.036, z) * step(0.35, 0.15, Math.abs(ny)) * line(0.0111 - f) : 0)), LAY.render]; });
+    P.push(limb([-0.034, 0, 0.018], [-0.0585, -0.002, -0.012], 0.0170, 0.0155, 0.014), limb([-0.0585, -0.002, -0.012], [-0.0680, -0.007, -0.038], 0.0155, 0.0145, 0.008));
+    return badge(P, 0.002, 0.026, skin(P, u, function (x, y, z, nx, ny, nz) { return z > 0.060 ? [CC, LAY.cloth] : dipped(Math.max(x < -0.050 ? step(-0.026, -0.034, z) : step(-0.070, -0.078, z), step(-0.10, -0.45, ny))); }));
   }
   var MADE = {}, SKIN = {};
   function hand(pose, side, mat) {
     var g = MADE[pose + side], k, t; if (!g) {
-      var o = SKIN[pose] || (SKIN[pose] = (pose === 'grip' ? gripGeo : openGeo)(WR.fine ? 0.0042 : 0.0072)), b = new Builder(), w = pose === 'grip' ? [0.100, 0.0115] : [0.072, 0]; b.raw(o.p, o.n, o.c, o.u, o.l);
-      b.as('cloth'); for (k = 0; k < (WR.fine ? 26 : 10); k++) { var a = k / (WR.fine ? 26 : 10) * 6.2832; b.rod(Math.cos(a) * 0.0285, w[1] + Math.sin(a) * 0.028, w[0], Math.cos(a) * 0.0335, w[1] + Math.sin(a) * 0.033, w[0] + 0.036, 0.0052, 0.0056, k % 2 ? CC : CK, 5); } b.as();   // the ribs of the cuff
+      var o = SKIN[pose] || (SKIN[pose] = (pose === 'grip' ? gripGeo : openGeo)(WR.fine ? 0.0042 : 0.0072)), b = new Builder(), w = pose === 'grip' ? [0.086, 0.0112] : [0.060, 0.0004]; b.raw(o.p, o.n, o.c, o.u, o.l);
+      b.as('cloth'); for (var RN = WR.fine ? 26 : 14, RB = WR.fine ? 0.0056 : 0.0078, k = 0; k < RN; k++) { var a = k / RN * 6.2832; b.rod(Math.cos(a) * 0.0355, w[1] + Math.sin(a) * 0.0345, w[0], Math.cos(a) * 0.0345, w[1] + Math.sin(a) * 0.0335, w[0] + 0.046, RB, RB, k % 2 ? CC : CK, 5); }   // the ribs of the cuff, and the rolled edge it starts with
+      for (var ring = [], n = WR.fine ? 28 : 12, k = 0; k <= n; k++) { a = k / n * 6.2832; ring.push([Math.cos(a) * 0.0362, w[1] + Math.sin(a) * 0.0352, w[0]]); } b.pipe(ring, 0.0066, CC, WR.fine ? 8 : 5).as();
       if (side < 0) for (k = 0; k < b.p.length; k += 9) { [b.p, b.n].forEach(function (a) { a[k] = -a[k]; a[k + 3] = -a[k + 3]; a[k + 6] = -a[k + 6]; for (var i = 3; i < 6; i++) { t = a[k + i]; a[k + i] = a[k + i + 3]; a[k + i + 3] = t; } }); for (var i = 3; i < 6; i++) { t = b.c[k + i]; b.c[k + i] = b.c[k + i + 3]; b.c[k + i + 3] = t; } var q = k / 9 * 6; for (i = 2; i < 4; i++) { t = b.u[q + i]; b.u[q + i] = b.u[q + i + 2]; b.u[q + i + 2] = t; } }
       g = MADE[pose + side] = b.geometry();
     }
@@ -132,5 +139,5 @@
   /* what a story's own tool can be built from: gloves, sleeves, tubes and a Builder whose meshes are lit like the hands.
      Things in vm.scene are drawn on top of the garden like the hands; things in `scene` are out in the garden like the
      rake, and take `out` as their material. */
-  WR.vmKit = { Builder: VB, lin: lin, tube: tube, openGlove: function (side, mat) { return hand('open', side, mat); }, fist: function (side, mat) { return hand('grip', side, mat); }, arm: arm, sleeve: sleeve, shell: shell, smooth: smooth, hold: hold, motor: motor, mat: HM, out: GM, TAN: TAN, TAN2: TAN2, CUFF: CUFF, SLEEVE: SLEEVE };
+  WR.vmKit = { Builder: VB, lin: lin, tube: tube, openGlove: function (side, mat) { return hand('open', side, mat); }, fist: function (side, mat) { return hand('grip', side, mat); }, arm: arm, sleeve: sleeve, shell: shell, smooth: smooth, hold: hold, motor: motor, mat: HM, out: GM, GLOVE: GLOVE, DIP: DIP, CUFF: CUFF, SLEEVE: SLEEVE };
 })();
