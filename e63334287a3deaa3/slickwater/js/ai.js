@@ -638,8 +638,8 @@
           // away from the danger if the streets go that way, else as near that way as they allow (a way straight off
           // the terrace's edge or into a house is no way: they ran on the spot against it); cornered, they cower
           var away = c.pos.clone().sub(c.from), a0 = Math.atan2(away.z, away.x), L = 25 + Math.random() * 15;
-          for (var k = 0; k < 7 && !c.path; k++) {
-            var fa = a0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.55, fx = c.pos.x + Math.cos(fa) * L, fz = c.pos.z + Math.sin(fa) * L;
+          for (var k = 0; k < 12 && !c.path; k++) {      // (from the eighth try on a short way: round the next corner is better than nothing)
+            var k7 = k % 7, l = k < 7 ? L : 9, fa = a0 + (k7 % 2 ? 1 : -1) * Math.ceil(k7 / 2) * 0.55, fx = c.pos.x + Math.cos(fa) * l, fz = c.pos.z + Math.sin(fa) * l;
             if (W.navOk(fx, fz)) c.path = W.path(c.pos.x, c.pos.z, fx, fz, 4000, c.pos.y);
           }
           if (!c.path) { c.state = 'cower'; c.cowerT = 6 + Math.random() * 4; c.speed = 0; return; }

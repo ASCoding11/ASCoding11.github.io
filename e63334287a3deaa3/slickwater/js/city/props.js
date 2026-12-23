@@ -32,7 +32,7 @@
       ['shelter', 'shelter', 0, [16, 50, 230], 2.8, 1.3, 1], ['shelterBare', 'shelter', 1, [16, 50, 230], 2.8, 1.3, 1], ['newsstand', 'newsstand', 0, [16, 50, 230], 2.9, 1.3, 1], ].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return ['subway' + i, 'subway', i, [16, 48, 190], 3.4, 1.2, 1]; }), [['lift', 'lift', 0, [16, 50, 220], 2.2, 1.6, 1], ['subdoor', 'subdoor', 0, [16, 60, 220], 2.2, 1.6, -1], ['kiosk', 'kiosk', 0, [22, 70, 320], 5.2, 2, 1], ['vault', 'vault', 0, [20, 60, 260], 4.8, 1.6, 1], ['grate1', 'grate', 1, [55], 1, 0, -1], ['grate4', 'grate', 4, [55], 3.1, 0, -1], ['hatch', 'hatch', 0, [60], 1.4, 0, -1],
       ['sigpost0', 'sigpost', 0, [22, 70, 300], 6.5, 3.5, 1], ['sigpost1', 'sigpost', 1, [22, 70, 300], 5.4, 3.5, 1], ['shortpost', 'shortpost', 0, [18, 110], 1.8, 1.6, 1], ['sighead', 'sighead', 0, [18, 60, 330], 0.8, 0, 1], ['pedhead', 'pedhead', 0, [16, 110], 0.4, 0.2, -1], ['blade', 'blade', 0, [30, 130], 1.1, 0.1, -1], ['oneway0', 'oneway', 0, [30, 110], 0.6, 0.2, -1], ['oneway1', 'oneway', 1, [30, 110], 0.6, 0.2, -1],
       ['bistro0', 'bistro', 0, [9, 26, 90], 1, 0.4, 1], ['bistro1', 'bistro', 1, [9, 26, 90], 1, 0.4, 1], ['bistro2', 'bistro', 2, [11, 34, 140], 1.5, 1.2, 1], ['bistro3', 'bistro', 3, [11, 34, 140], 1.5, 1.2, 1], ['granite', 'granite', 0, [14, 110], 0.7, 0.25, 1], ['dock', 'dock', 0, [12, 80], 0.6, 0.4, 1], ['dockpost', 'dockpost', 0, [16, 130], 1.2, 1, 1],
-      ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1],
+      ['cart0', 'cart', 0, [14, 45, 170], 1.8, 1.2, 1], ['cart1', 'cart', 1, [14, 45, 200], 2.2, 1.3, 1], ['steamstack', 'steamstack', 0, [14, 45, 260], 1.7, 1.4, 1], ['cone', 'cone', 0, [12, 70], 0.4, 0.35, 1], ['shed', 'shed', 0, [22, 70, 280], 2.9, 2, 1], ['shedend0', 'shedend', 0, [22, 70, 280], 2.4, 2, 1], ['shedend1', 'shedend', 1, [22, 70, 280], 2.4, 2, 1],
       ['tank', 'tank', 0, [45, 120, 700], 4.2, 3.7, 1], ['cool', 'cool', 0, [30, 90, 420], 0.95, 0.5, 1], ['vent', 'vent', 0, [35, 200], 0.6, 0.5, -1], ['pipe', 'pipe', 0, [35, 160], 0.7, 0.6, -1], ['stack', 'stack', 0, [45, 320], 1.3, 1.1, 1], ['dish', 'dish', 0, [30, 170], 0.8, 0.8, -1], ['hvac', 'hvac', 0, [35, 320], 1.4, 0.7, 1]]));
     return [F.prints].concat(L.map(function (d) { return function () { P.model(d[0], { levels: J[d[1]](d[2]), lines: d[3].map(function (v) { return v * k; }), rad: d[4], cy: d[5], cast: q === 'low' ? -1 : d[6] }); }; }), function () { fxMake(); });
   };
@@ -126,7 +126,7 @@
         else left = left >= 0 ? left : right;
         if (left >= 0) (J.more = J.more || []).push([left, face, slot]);
       });
-      (J.more || []).forEach(function (q) { var c = K[q[0]]; if (!c.post) post(q[0], true, Math.atan2(-c.dx, -c.dz), true); if (c.post.big) add('sighead', c.x + Math.sin(q[1]) * 0.3, y + 3.5, c.z + Math.cos(q[1]) * 0.3, q[1], 0.92, 0.92, null, q[2]); }); J.more = null;
+      (J.more || []).forEach(function (q) { var c = K[q[0]]; if (!c.post) post(q[0], true, Math.atan2(-c.dx, -c.dz), true); if (c.post.big) c.post.head = true; if (c.post.big) add('sighead', c.x + Math.sin(q[1]) * 0.3, y + 3.5, c.z + Math.cos(q[1]) * 0.3, q[1], 0.92, 0.92, null, q[2]); }); J.more = null;
       // for people on foot: one faces each crossing from its far side
       K.forEach(function (c, i) { [[c.i, 1], [c.j, -1]].forEach(function (q, h) { var a = q[0], fx = a.uz * q[1], fz = -a.ux * q[1]; if (a.c !== 1 && a.c !== 2) return; post(i, false); add('pedhead', c.x + fx * 0.2, y + 2.35 + (h ? 0.02 : 0), c.z + fz * 0.2, Math.atan2(fx, fz), 1, 1, null, a.c * 100 + J.off % 90); }); });
     }
@@ -136,9 +136,11 @@
     var done = 0; K.forEach(function (c, i) {
       if (done > 1 || K.length > 2 && i % 2 !== (K[0].post && K[0].post.big ? 0 : K[1].post && K[1].post.big ? 1 : 0)) return; if (!named(c.i.e) && !named(c.j.e) || c.i.e.name === c.j.e.name) return; done++; var p = post(i, false), h = p.big ? 3.05 : 2.88;
       [c.i, c.j].forEach(function (a, k) { if (!named(a.e)) return; var old = B.old(c.x, c.z); add('blade', c.x, y + h + k * 0.26, c.z, Math.atan2(-a.uz, a.ux), 1, 1, null, 0, word((old ? '~' : '') + a.e.name)); });
-      // one way: along the front of a street that goes one way only
-      [c.i, c.j].forEach(function (a, k) { var e = a.e; if (e.f.length && e.r.length || !e.f.length && !e.r.length || e.kind === 'park') return; var d = a.from ? 1 : -1, ax = a.ux * d, az = a.uz * d, s = k ? 1 : -1, fx = -a.uz * -s, fz = a.ux * -s; if (fx * c.dx + fz * c.dz > 0) { fx = -fx; fz = -fz; } var rx = fz, rz = -fx; add(rx * ax + rz * az > 0 ? 'oneway0' : 'oneway1', c.x + fx * 0.12, y + 2.62 - 0.34 * k - (J.sig ? 0.75 : 0.15), c.z + fz * 0.12, Math.atan2(fx, fz)); });
+      if (!J.sig) oneway(c, 2.47, -0.34);
     });
+    // one way: along the front of a street that goes one way only; at a signal high on its posts, over the names (or over the light that hangs there)
+    function oneway(c, h, step) { [c.i, c.j].forEach(function (a, k) { var e = a.e; if (e.f.length && e.r.length || !e.f.length && !e.r.length || e.kind === 'park') return; var d = a.from ? 1 : -1, ax = a.ux * d, az = a.uz * d, s = k ? 1 : -1, fx = -a.uz * -s, fz = a.ux * -s; if (fx * c.dx + fz * c.dz > 0) { fx = -fx; fz = -fz; } var rx = fz, rz = -fx; add(rx * ax + rz * az > 0 ? 'oneway0' : 'oneway1', c.x + fx * 0.12, y + h + step * k, c.z + fz * 0.12, Math.atan2(fx, fz)); }); }
+    if (J.sig) { done = 0; K.forEach(function (c) { if (done < 2 && c.post && c.post.big) { done++; oneway(c, c.post.head ? 4.62 : 3.6, 0.37); } }); }
     return posts;
   }
   // food carts at busy corners, steam stacks over the avenues' steam pipes (below 96th Street in Manhattan)
