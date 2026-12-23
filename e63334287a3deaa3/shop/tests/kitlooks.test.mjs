@@ -24,7 +24,9 @@ const HOOK = {
   sketchy: { ready: () => !!window.__sk, title: () => {},   // the same strokes, fill and undo: what would be sent, and the picture it makes
     same: () => { const { Pen, Paint } = __sk; Paint.reset(); Pen.resetFor(); for (let k = 0; k < 6; k++) { Pen.col = 2 + k * 3; Pen.size = k % 5; Pen.tool = 'brush'; Pen.begin(80 + k * 90, 120); for (let i = 1; i < 40; i++) Pen.move(80 + k * 90 + Math.round(60 * Math.sin(i * 0.3 + k)), 120 + i * 9); Pen.end(); } Pen.tool = 'fill'; Pen.col = 7; Pen.begin(5, 5); Pen.undo(); Pen.begin(790, 590); const d = document.getElementById('cv').getContext('2d').getImageData(0, 0, 800, 600).data; let h = 7; for (let i = 0; i < d.length; i++) h = Math.imul(h ^ d[i], 16777619) >>> 0; return Pen.D() + ' ' + h; } },
   rollaway: { ready: () => !!window.__ra, title: () => { save.how = true; __ra.freeze(false); G.paused = false; showOverlay('menu'); renderMenu(); },
-    same: () => { __ra.freeze(false); __ra.startRun(false, 77); __ra.bot(true); G.snapAt = 900; G.snap = null; __ra.run(9, 30, false); return G.snap + ' ' + P.R; } }
+    same: () => { __ra.freeze(false); __ra.startRun(false, 77); __ra.bot(true); G.snapAt = 900; G.snap = null; __ra.run(9, 30, false); return G.snap + ' ' + P.R; } },
+  windrow: { ready: () => !!(window.WR && WR.test), title: () => {}, fresh: true,   // the first garden with all three tools: where every leaf ends up. A garden can't be put back, so each go is a new page
+    same: () => { const t = WR.test; t.mul(3); t.start(); const s = t.state(), was = WR.ctx.leaves.px.slice(); s.up.nozzle = 2; s.up.rake = 2; s.up.blower = 2; for (const k of [2, 1, 0]) { t.tool(k); t.hold(true); for (let i = 0; i < 4; i++) { t.p.yaw += 0.35; t.step(45); } t.hold(false); t.step(20); } let h = 7, moved = 0; const a = WR.ctx.leaves; for (let i = 0; i < a.N; i++) { if (a.px[i] !== was[i]) moved++; h = (h * 31 + Math.round(a.px[i] * 1e3) * 7 + Math.round(a.pz[i] * 1e3) * 3 + a.st[i]) | 0; } if (moved < 20) throw new Error('only ' + moved + ' leaves moved'); return [a.N, moved, h, s.acorns].join(' '); } }
 };
 let bad = 0, good = 0; const ok = (c, what, extra) => { if (c) good++; else { bad++; console.log('not ok   ' + what + (extra === undefined ? '' : ' ' + JSON.stringify(extra).slice(0, 400))); } };
 function lib(url) { const f = path.join(os.tmpdir(), 'gameshop-test-' + url.replace(/\W+/g, '_')); if (!fs.existsSync(f)) execFileSync('curl', ['-sSf', '-o', f, url]); return { path: f, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*' } }; }
@@ -45,9 +47,11 @@ const PART = {
     const H = HOOK[game], p = await visit(b, game, { query: '?locker=1', locale: 'es-MX' }); await p.waitForFunction(g => window.__lockers && __lockers[g], game, { timeout: 20000 }); await p.evaluate(H.title);
     const words = await p.evaluate(g => { const K = __lockers[g], no = [], es = K.cfg.es || {}, say = t => { if (!t || !es[t]) no.push(t); }; K.cfg.slots.forEach(s => { [s.label, s.plain, s.plainDesc].forEach(say); K.items[s.id].forEach(i => { if (!i.rarity) no.push(i.name + ' has no rarity'); say(i.name); say(i.desc); }); if (!K.items[s.id].length) no.push(s.id + ' is empty'); }); return no; }, game);
     ok(!words.length, game + ': every look has its words, in Spanish too', words);
+    // (a game with `fresh` starts again as a new visitor each time)
+    const again = async () => { if (!H.fresh) return; const at = p.url(); await p.goto(BASE + '/README.md'); await p.evaluate(() => localStorage.clear()); await p.goto(at); await p.waitForFunction(g => window.__lockers && __lockers[g], game, { timeout: 40000 }); await p.evaluate(H.title); };
     const plain = await p.evaluate(H.same), n = await p.evaluate(g => { const K = __lockers[g], a = {}; K.cfg.slots.forEach(s => { a[s.id] = K.items[s.id].map(i => i.no); }); return a; }, game), most = Math.max(...Object.values(n).map(a => a.length));
-    for (const i of [0, Math.floor(most / 2), most - 1]) { await p.evaluate(([g, n, i]) => { for (const s in n) __lockers[g].wear(s, n[s][Math.min(i, n[s].length - 1)]); }, [game, n, i]); const now = await p.evaluate(H.same); ok(now === plain, game + ': looks change nothing the game plays by', [plain, now]); }
-    await p.evaluate(([g, n]) => { for (const s in n) __lockers[g].wear(s, 0); }, [game, n]); await p.evaluate(H.title);
+    for (const i of [0, Math.floor(most / 2), most - 1]) { await again(); await p.evaluate(([g, n, i]) => { for (const s in n) __lockers[g].wear(s, n[s][Math.min(i, n[s].length - 1)]); }, [game, n, i]); const now = await p.evaluate(H.same); ok(now === plain, game + ': looks change nothing the game plays by', [plain, now]); }
+    await again(); await p.evaluate(([g, n]) => { for (const s in n) __lockers[g].wear(s, 0); }, [game, n]); await p.evaluate(H.title);
     // its thumbnails, as the Locker itself draws them
     await p.evaluate(g => __lockers[g].open(), game); const sheet = [];
     for (const s of Object.keys(n)) {
