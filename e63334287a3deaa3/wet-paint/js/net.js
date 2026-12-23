@@ -28,7 +28,7 @@
   var CONFIG = { apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM', authDomain: 'rumblekarts.firebaseapp.com', databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com', projectId: 'rumblekarts',
     storageBucket: 'rumblekarts.firebasestorage.app', messagingSenderId: '910009166464', appId: '1:910009166464:web:cb0f8872c8f06749fc9465' };      // the site's shared project, as every online game here uses it
   var BLOCKED = 'Could not reach the game server. A school or work network may be blocking it.', nothing = function () {};
-  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null;
+  var db = null, uid = null, off = 0, refs = null, others = {}, mine = {}, sent = 0, beat = 0, up = true, wait = null, info = null, late = 0, tab = null, shut = false;
   var N = WP.net = { PIECE: 1500, MAX: 8, room: null, round: null, uid: null, up: true, on: {} };
 
   function limit(p, ms, why) { var t; return Promise.race([p, new Promise(function (_, no) { t = setTimeout(function () { no(new Error(why || BLOCKED)); }, ms); })]).then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; }); }
@@ -57,7 +57,7 @@
     var room = path(code); return limit(room.child('players').once('value'), 10000).then(function (s) {
       var n = 0, own = null; s.forEach(function (c) { var v = c.val(); if (c.key === uid) own = v; else if (fresh(v)) n++; });
       if (n >= N.MAX) throw new Error('That room is full. Try another code.');
-      if (own && own.tb !== tab && N.now() - (+own.ts || 0) < 5000) throw new Error('You are already in this room in another tab.');
+      if (own && own.tb && own.tb !== tab && N.now() - (+own.ts || 0) < 5000) throw new Error('You are already in this room in another tab.');
       others = {}; N.room = code; N.round = null; mine = { n: me.n, sd: me.sd, wr: me.wr || null, nw: me.nw || null, j: own && own.tb === tab && +own.j ? +own.j : Math.round(N.now()), tb: tab }; refs = { room: room, players: room.child('players'), me: room.child('players/' + uid), round: room.child('round'), log: null };
       return limit(whole(), 10000);
     }).then(function () {
@@ -70,7 +70,7 @@
   };
   // your whole entry, at the start and whenever the room has lost it, and its removal should your line drop
   function whole() { var o = {}, k; for (k in mine) if (mine[k] !== null && mine[k] !== undefined) o[k] = mine[k]; o.ts = Math.round(N.now()); sent = performance.now(); var p = refs.me.set(o); refs.me.onDisconnect().remove(); return p; }
-  N.set = function (o) { if (!refs) return; for (var k in o) mine[k] = o[k]; o.ts = Math.round(N.now()); sent = performance.now(); refs.me.update(o).catch(nothing); };
+  N.set = function (o) { if (!refs || shut) return; for (var k in o) mine[k] = o[k]; o.ts = Math.round(N.now()); sent = performance.now(); refs.me.update(o).catch(nothing); };
   // the server's clock, once the page has stopped loading: written and read back, the quickest of four
   function clock() {
     var best = null; if (!refs) return; var r = refs.me.child('t'); each([1, 2, 3, 4], function () { var a = Date.now(); return r.set({ '.sv': 'timestamp' }).then(function () { var b = Date.now(); return r.once('value').then(function (s) { var v = s.val(); if (typeof v === 'number' && (!best || b - a < best[0])) best = [b - a, v - (a + b) / 2]; }); }); }).then(function () { if (best && best[0] < 800) { off = Math.round(best[1]); late = 1; } if (refs) r.remove().catch(nothing); }, nothing);
@@ -94,6 +94,7 @@
     if (refs) { var r = refs; refs = null; try { r.players.off(); r.round.off(); if (r.log) r.log.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} } N.room = null; N.round = null; others = {}; mine = {};
   };
   document.addEventListener('visibilitychange', function () { if (refs) N.set({ aw: document.hidden ? 1 : null }); });
-  window.addEventListener('pagehide', function () { if (refs) try { refs.me.remove(); } catch (e) {} });
-  window.addEventListener('pageshow', function (e) { if (e.persisted && refs) whole(); });
+  // (a closing page is told it is hidden after this: writing that would leave half an entry behind, and a reload would take it for another tab)
+  window.addEventListener('pagehide', function () { shut = true; if (refs) try { refs.me.remove(); } catch (e) {} });
+  window.addEventListener('pageshow', function (e) { shut = false; if (e.persisted && refs) whole(); });
 })();

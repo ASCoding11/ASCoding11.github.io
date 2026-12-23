@@ -1053,12 +1053,20 @@ test('helpers find their way round the buildings and never stand inside one', ()
   // the player builds with their own hands until `n` pieces stand; gives back the seconds it took
   const build = (c, n, only) => { let t = 0; while (c.house.built() < n && t < 1500) { c.step(0.1, houseHands(c, only)); c.ev.length = 0; t += 0.1; } assert.strictEqual(c.house.built(), n, 'stuck at ' + JSON.stringify(c.S.th)); return t; };
 
-  test('treehouse: it begins with the Autumn Hills, one piece that day and three more every day, and what you leave waits for you', () => {
+  test('treehouse: it begins with the Autumn Hills, one piece that day and a few more every day, and what you leave waits for you', () => {
     const a = fresh(); a.S.stats.sold = 1; day(a, 0); open(a, ['trees1', 'jack1', 'carry', 'forest', 'workshop']); day(a, 0); run(a, 3); assert.ok(!a.S.th && !a.house.now() && a.house.mult() === 1, 'nothing before the hills');
     const c = hills(); assert.strictEqual(c.house.left(), 1); assert.strictEqual(c.house.now().id, 'floor'); assert.strictEqual(hills(H4, 2).house.left(), 3, 'someone who knows the camp gets three at once');
     day(c, 1); run(c, 2); assert.strictEqual(c.house.left(), 4); day(c, 4); run(c, 2); assert.strictEqual(c.house.left(), 13, 'three days away are nine pieces, not none');
     day(c, 0); run(c, 2); day(c, 4); run(c, 2); assert.strictEqual(c.house.left(), 13, 'a clock turned back and forth gives nothing'); day(c, 90); run(c, 2); assert.strictEqual(c.house.left(), HO.parts.length);
     assert.strictEqual(c.house.built(), 0); assert.strictEqual(new Set(HO.parts.map(p => p[0])).size, HO.parts.length);
+  });
+  test('treehouse: three new pieces a day at first, then two, then one, however the days are split up, and a save with more waiting keeps them', () => {
+    const c = hills(), n = [c.house.left()]; for (let d = 1; d <= 12; d++) { day(c, d); run(c, 2); n.push(c.house.left()); }
+    assert.deepStrictEqual(n, [1, 4, 7, 10, 13, 15, 17, 19, 20, 21, 22, 22, 22]);
+    n.forEach((x, d) => { if (!d) return; const k = hills(); day(k, d); run(k, 2); assert.strictEqual(k.house.left(), x, d + ' days away'); });
+    // the faster days of before: 19 pieces by day 6, two of them built; they all stay, and the next days bring one each
+    const o = c.save(); o.th.d -= 6; o.th.o = 19; o.th.n = 2; o.th.w = ['pine', 'oak']; const k = fresh(); k.load(JSON.parse(JSON.stringify(o))); day(k, 6); run(k, 2);
+    assert.strictEqual(k.house.built(), 2); assert.strictEqual(k.house.left(), 17); day(k, 7); run(k, 2); assert.strictEqual(k.house.left(), 18); day(k, 12); run(k, 2); assert.strictEqual(k.house.left(), 20);
   });
   test('treehouse: a piece is about two minutes of your own work at every stage, in the wood you bring, and pays +1% on every sale for good', () => {
     const far = {}; D.PADS.forEach(p => { far[p.id] = Math.min(p.max || 1, 10); });

@@ -122,14 +122,16 @@
     if (mods.grip) { d.recoil = [base.recoil[0] * 0.72, base.recoil[1] * 0.8]; d.spread = [(d.spread || base.spread)[0] * 0.85, (d.spread || base.spread)[1]]; d.aimTime = (d.aimTime || base.aimTime) * 1.05; }
     return (_eff[key] = d);
   };
-  // put the mods on a model
+  // put the mods on a model (their shapes made once and shared, like the guns')
+  var modGeo = {};
+  function modShape(k, make) { return modGeo[k] || (modGeo[k] = make()); }
   W.dress = function (g, mods) {
     if (!g || !mods) return g;
     var mat = new T.MeshStandardMaterial({ color: RP.col('#18191b'), roughness: 0.5, metalness: 0.6 }), mz = g.userData.muzzle;
     function add(geo, x, y, z) { var m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m; }
-    if (mods.suppressor && mz) { var c = new T.CylinderGeometry(0.017, 0.017, 0.16, 12); c.rotateX(Math.PI / 2); add(c, mz.position.x, mz.position.y, mz.position.z + 0.075); mz.position.z += 0.16; }
-    if (mods.scope) { var s = new T.CylinderGeometry(0.016, 0.019, 0.2, 12); s.rotateX(Math.PI / 2); add(s, 0, 0.115, 0.03); add(new T.BoxGeometry(0.016, 0.03, 0.05), 0, 0.085, 0.03); }
-    if (mods.grip && g.userData.gripL) { var gp = g.userData.gripL.position; add(new T.BoxGeometry(0.024, 0.085, 0.026), gp.x, gp.y - 0.055, gp.z); gp.y -= 0.06; }
+    if (mods.suppressor && mz) { var c = modShape('suppressor', function () { return new T.CylinderGeometry(0.017, 0.017, 0.16, 12).rotateX(Math.PI / 2); }); add(c, mz.position.x, mz.position.y, mz.position.z + 0.075); mz.position.z += 0.16; }
+    if (mods.scope) { var s = modShape('scope', function () { return new T.CylinderGeometry(0.016, 0.019, 0.2, 12).rotateX(Math.PI / 2); }); add(s, 0, 0.115, 0.03); add(modShape('mount', function () { return new T.BoxGeometry(0.016, 0.03, 0.05); }), 0, 0.085, 0.03); }
+    if (mods.grip && g.userData.gripL) { var gp = g.userData.gripL.position; add(modShape('grip', function () { return new T.BoxGeometry(0.024, 0.085, 0.026); }), gp.x, gp.y - 0.055, gp.z); gp.y -= 0.06; }
     if (mods.extmag && g.userData.mag) { g.userData.mag.scale.y = 1.32; }
     return g;
   };

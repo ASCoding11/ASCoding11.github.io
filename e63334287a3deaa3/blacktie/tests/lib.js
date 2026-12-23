@@ -8,7 +8,7 @@ async function page(b, o = {}) {
   const c = await b.newContext({ viewport: { width: o.w || 480, height: o.h || 300 }, hasTouch: !!o.touch, isMobile: !!o.touch }), p = await c.newPage();
   p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, 'console error', m.text().slice(0, 400)); });
   await p.route(u => !u.href.startsWith(base), r => r.abort()); if (o.init) await c.addInitScript(o.init, o.arg);
-  await p.goto(base + G + '?test&q=low' + (o.query || '')); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); return p;
+  await p.goto(base + G + '?test&q=' + (o.q || 'low') + (o.query || '')); await p.waitForFunction('window.__ready', null, { timeout: 90000 }); return p;
 }
 // run(parts): every part at the same time, each in its own browser (or only the one named on the command line)
 async function run(PARTS) {

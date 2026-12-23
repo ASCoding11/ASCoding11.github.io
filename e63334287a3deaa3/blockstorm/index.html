@@ -1434,7 +1434,7 @@ async function netInit() {
   const m = $('#netMsg'), m0 = m ? m.textContent : '';
   const slow = setTimeout(() => { if (m && m.textContent && !m.classList.contains('bad')) setNetMsg('Still signing in…'); }, 8000);
   try { await withTimeout((a => new Promise(r => { const s = a.onAuthStateChanged(() => { s(); r(); }); }).then(() => a.currentUser || a.signInAnonymously()))(firebase.auth()), 25000, 'Signing in to the game server timed out. Check your connection, or play Solo vs bots.'); }
-  catch (err) { const c = err && err.code || ''; if (/timed out/.test(err && err.message || '')) throw err; throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c) ? 'Anonymous sign-in is off for the game server.' : 'Sign-in failed: ' + (err.message || c)); }
+  catch (err) { const c = err && err.code || ''; if (/timed out/.test(err && err.message || '')) throw err; throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c) ? 'Anonymous sign-in is off for the game server.' : /network-request-failed/.test(c) ? 'Signing in to the game server timed out. Check your connection, or play Solo vs bots.' : 'Sign-in failed: ' + (err.message || c)); }
   finally { clearTimeout(slow); if (m && m.textContent === 'Still signing in…') setNetMsg(m0); }
   NET.uid = firebase.auth().currentUser.uid; NET.db = (window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
   await new Promise(res => { setTimeout(res, 3000); NET.db.ref('.info/serverTimeOffset').once('value', s => { NET.offset = s.val() || 0; res(); }); });

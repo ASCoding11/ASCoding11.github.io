@@ -212,8 +212,9 @@
     'Get into the house by the kitchen door on the north side': 'Entra en la casa por la puerta de la cocina, en el lado norte', 'Find the general\'s study at the east end and blow the safe': 'Encuentra el despacho del general, en el extremo este, y vuela la caja fuerte',
     'Take the plans from the safe': 'Saca los planes de la caja fuerte', 'Blow up the radio in the stable yard': 'Vuela la radio del patio de las cuadras', 'Get to Marcel\'s car at the back gate': 'Llega al coche de Marcel en la puerta trasera',
     'The corps that sent those tanks at the crossroads is run from this house. The plans for their next attack are in a safe in the general\'s study, at the east end.': 'El cuerpo que mandó esos tanques contra el cruce se dirige desde esta casa. Los planes de su próximo ataque están en una caja fuerte, en el despacho del general, en el extremo este.',
-    'Through the breach, across the lawn, and in by the kitchen door on the north side. Quietly, for as long as we can.': 'Por la brecha, a través del césped, y dentro por la puerta de la cocina, en el lado norte. En silencio, mientras podamos.',
+    'Through the breach, then left. The old hedge walk runs all the way to the kitchen door. Keep low in it, and take the man at the end from behind.': 'Por la brecha y a la izquierda. El viejo paseo de setos llega hasta la puerta de la cocina. Avanza agachado y sorprende por la espalda al hombre del final.',
     'They have seen us! Never mind quiet now: into the house, fast.': '¡Nos han visto! Olvídate del silencio: a la casa, rápido.',
+    'In, and not one of them knows it. The corridor runs along the back of the house to the study at the far end.': 'Dentro, y ninguno de ellos lo sabe. El pasillo recorre la parte trasera de la casa hasta el estudio del fondo.',
     'We are in. The corridor runs along the back of the house, all the way to the study at the far end.': 'Estamos dentro. El pasillo recorre la parte de atrás de la casa hasta el despacho, al fondo.',
     'The hall. Their operations room is next, then the study.': 'El vestíbulo. Luego viene su sala de operaciones, y después el despacho.',
     'There is the safe. A charge on its door, then out of the room before it goes.': 'Ahí está la caja fuerte. Una carga en la puerta, y fuera de la habitación antes de que estalle.',
@@ -226,7 +227,7 @@
     'You go back in from your last checkpoint.': 'Vuelves a entrar desde tu último punto de control.', 'You go back in through the breach in the park wall.': 'Vuelves a entrar por la brecha del muro del parque.',
     'By noon the plans were across the Channel. When their counter-attack came two days later, our guns were waiting for it.': 'A mediodía los planes ya habían cruzado el Canal. Cuando llegó su contraataque, dos días después, nuestros cañones lo estaban esperando.',
     // ---- the title menu's lines and the loading screen's tips (js/title.js, December 2026)
-    'Pick any mission you have opened. The ones you have finished show your best grade.': 'Elige cualquier misión que tengas abierta. Las que ya terminaste muestran tu mejor nota.',
+    'Pick any mission you have opened, and see your record and today\'s challenges.': 'Elige cualquier misión que tengas abierta y mira tu historial y los retos de hoy.',
     'Graphics, difficulty, look speed, sound, blood and the hints.': 'Gráficos, dificultad, velocidad de la vista, sonido, sangre y las pistas.',
     'Every key, and how to play on a phone or tablet.': 'Todas las teclas, y cómo jugar en un teléfono o una tableta.',
     'Leave for the Back Room.': 'Volver a The Back Room.',
@@ -416,6 +417,12 @@
     'Challenge done: {c}': 'Reto cumplido: {c}', '{n} points to {r}': '{n} puntos para {r}', 'The highest rank': 'El rango más alto', 'Completed': 'Cumplido', "Today's challenges": 'Retos de hoy',
     'Matches: {m}. Won: {w}. Most brought down in one life: {r}.': 'Partidas: {m}. Ganadas: {w}. Más derribados en una vida: {r}.',
     'Finish a match to start your record.': 'Termina una partida para empezar tu historial.', '+{n} points': '+{n} puntos', 'Promoted to {r}.': 'Asciendes a {r}.',
+    // ---- the campaign's service record (js/service.js)
+    'New Arrival': 'Recién llegado', 'Steady Hand': 'Pulso firme', 'Night Walker': 'Caminante nocturno', 'Pathfinder': 'Explorador', 'Wire Cutter': 'Cortaalambradas', 'Bridge Holder': 'Guardián del puente', 'Gun Breaker': 'Rompecañones', 'Old Hand': 'Veterano de la sección', 'One of the Twelve': 'Uno de los doce',
+    'Finish a mission': 'Termina una misión', 'Finish a mission without a retry': 'Termina una misión sin reintentos', 'Finish 2 missions': 'Termina 2 misiones', 'Finish a mission with the grade Clean or better': 'Termina una misión con nota Limpio o mejor',
+    'Finish a mission without firing the Thompson': 'Termina una misión sin disparar la Thompson', 'Bring down 5 with a shot to the head': 'Derriba a 5 con un tiro en la cabeza', 'Take 2 soldiers silently': 'Elimina a 2 soldados en silencio',
+    'Finish a mission without throwing a grenade': 'Termina una misión sin lanzar granadas', 'Finish a mission with 40% accuracy or better': 'Termina una misión con un 40 % de puntería o más',
+    'The highest there is': 'Lo más alto que hay', 'Now known as {r}.': 'Ahora te llaman {r}.', 'Missions finished: {m}. Without a retry: {w}. Taken silently: {q}.': 'Misiones terminadas: {m}. Sin reintentos: {w}. En silencio: {q}.', 'Finish a mission to start your record.': 'Termina una misión para empezar tu historial.',
     // ---- the Locker (js/looks.js, js/locker.js)
     'Locker': 'Taquilla', 'Camos': 'Camuflajes', 'Charms': 'Colgantes', 'Sleeves': 'Mangas', 'Tracers': 'Trazadoras',
     'Common': 'Común', 'Uncommon': 'Poco común', 'Rare': 'Raro', 'Epic': 'Épico', 'Legendary': 'Legendario', 'Earned by playing': 'Se gana jugando',

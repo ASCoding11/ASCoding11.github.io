@@ -1540,7 +1540,9 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); };
+  // out of the world for good. The shapes, the pictures and the guns are shared and stay; each skinned mesh's bone
+  // texture is this person's alone, and stays on the graphics card for ever unless it is let go here
+  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); this.meshes.forEach(function (o) { if (o.isSkinnedMesh) o.skeleton.dispose(); }); };
 
   // ------------------------------------------------------------------ sunglasses
   // two curved lenses, a bridge and the arms back to the ears, set on the body's own eyes (tools/chars measures them)
