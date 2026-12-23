@@ -45,7 +45,7 @@
     R.farU = { value: 0 }; R.rainU = { value: 0 }; R.foeU = { value: new T.Vector4(0, 0, 0, 0) };   // people far off at night, paler than what is behind them (ATMOS men), and whoever is under the crosshair (see js/chars.js)
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
     patchFog(); if (R.q.shadow) patchShadowEdge();
-    R.noise = noiseTex(R.q.small ? 256 : 512); buildVolume(); buildSky();
+    R.noise = noiseTex(R.q.small ? 256 : 512); clouds(1, new Uint8Array([90, 90, 90, 90]), new Uint8Array([90, 128])); buildVolume(); buildSky();
     // three.js filters what shiny things mirror at 256 pixels a side or more. 128 are plenty for worn metal, and a quarter of the work when the weather turns
     R.pmrem = new T.PMREMGenerator(r); R.pmrem._setSize = function () { this._cubeSize = 128; };
     if (R.q.post) buildPost(); else lowToneMapping();
@@ -61,6 +61,19 @@
 
   // ------------------------------------------------------------------ one tiling noise picture used by clouds, sea, smoke and rock
   // R: soft billows (low octaves) · G: fine billows · B: cells (cracks, foam) · A: ridges
+  // storm cloud: grown as a real one and lit from six sides beforehand (tools/fx/cloud.py makes assets/fx/cloud.webp), so that light can fall on it from
+  // anywhere. tCl1: lit from the right, the left, above, below. tCl2: from behind; how much of it hangs in front of the rest (for rags). It tiles
+  R.clU = { tCl1: { value: null }, tCl2: { value: null } };
+  function clouds(n, a, b) {
+    [a, b].forEach(function (d, i) { var o = R.clU[i ? 'tCl2' : 'tCl1'], t = new T.DataTexture(d, n, n, i ? T.RGFormat : T.RGBAFormat); if (o.value) o.value.dispose(); t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = n > 1 ? T.LinearMipmapLinearFilter : T.LinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = n > 1; t.anisotropy = R.aniso; t.unpackAlignment = 1; t.needsUpdate = true; o.value = t; });
+  }
+  R.cloudPic = function (im) {
+    var n = R.q.small ? 256 : 512, S = im.width / 3, cv = document.createElement('canvas'), a = new Uint8Array(n * n * 4), b = new Uint8Array(n * n * 2); cv.width = cv.height = n; var cx = cv.getContext('2d', { willReadFrequently: true });
+    for (var k = 0; k < 6; k++) { cx.drawImage(im, k % 3 * S, (k / 3 | 0) * S, S, S, 0, 0, n, n); var d = cx.getImageData(0, 0, n, n).data, o = k < 4 ? a : b, st = k < 4 ? 4 : 2, c = k < 4 ? k : k - 4; for (var y = 0; y < n; y++) for (var x = 0, i = (n - 1 - y) * n * 4 + 1, j = y * n * st + c; x < n; x++, i += 4, j += st) o[j] = d[i]; }
+    clouds(n, a, b);
+  };
+  // clLit: how bright it is with the light toward l (one long): x along the picture, y up it, z out of it toward the eye
+  R.CLOUD_LIT = 'uniform sampler2D tCl1; uniform sampler2D tCl2;\nfloat clLit(vec4 s, vec2 b, vec3 l){ vec3 q = l * l; return (l.x > 0.0 ? s.r : s.g) * q.x + (l.y > 0.0 ? s.b : s.a) * q.y + (l.z > 0.0 ? dot(s, vec4(0.30)) : b.x) * q.z; }';
   function noiseTex(N) {
     var d = new Uint8Array(N * N * 4), rr = M.rng(9001), P = 64, tab = [], i;
     for (i = 0; i < 4; i++) { var t = new Float32Array(P * P); for (var j = 0; j < t.length; j++) t[j] = rr(); tab.push(t); }
@@ -171,21 +184,22 @@
     'vec3 skyDisc(vec3 d){ return uSunCol * smoothstep(0.9993, 0.99965, max(dot(d, uSunDir), 0.0)) * 14.0; }',
     'vec3 skyCol(vec3 d){ return mix(skyBase(d) + skyDisc(d), uGround, smoothstep(-0.02, -0.3, d.y)); }'].join('\n');
   // the ceiling hangs at a real height (uCeil.x), so it slides past overhead when you fly under it, and swirls round the Eye
-  var CLOUD_GLSL = ['uniform sampler2D tNoise; uniform float uCloudT; uniform vec4 uCloud; uniform vec3 uCloudLit; uniform vec3 uCloudDark; uniform float uDisc; uniform vec4 uCeil; uniform vec4 uEye;',
-    'vec4 skyClouds(vec3 d){', '  if (d.y <= 0.004 || uCloud.w <= 0.0) return vec4(0.0);', '  float up = max(uCeil.x - cameraPosition.y, 60.0); vec2 p = cameraPosition.xz + d.xz * (up / (d.y + 0.045));',
-    '  vec2 e = p - uEye.xy; float er = length(e), hole = 1.0;', '  if (uEye.w > 0.0) { float a = uEye.w * 900.0 / (er + 260.0) + uCloudT * 0.02 * uEye.w; float cs = cos(a), sn = sin(a); p = uEye.xy + mat2(cs, -sn, sn, cs) * e; hole = smoothstep(uEye.z * 0.55, uEye.z * 1.15, er); }',
-    '  vec2 uv = p * uCloud.z * 0.00055, w = vec2(uCloudT * 0.0011, uCloudT * 0.0004);',
-    '  vec4 n1 = texture2D(tNoise, uv * 0.5 + w); vec4 n2 = texture2D(tNoise, uv * 1.7 - w * 1.6 + n1.r * 0.13); vec4 n3 = texture2D(tNoise, uv * 5.3 + w * 3.0);',
-    '  float base = n1.r * 0.62 + n2.r * 0.30 + n3.g * 0.13; float m = smoothstep(uCloud.x, uCloud.x + uCloud.y, base) * hole; if (m <= 0.001) return vec4(0.0);',
-    '  vec2 sdir = normalize(uSunDir.xz + vec2(1e-4)); float s1 = texture2D(tNoise, uv * 0.5 + w + sdir * 0.035).r * 0.62 + texture2D(tNoise, uv * 1.7 - w * 1.6 + n1.r * 0.13 + sdir * 0.06).r * 0.30;',
-    '  float shade = clamp((n1.r * 0.62 + n2.r * 0.30 - s1) * 3.6 + 0.42 + (n3.g - 0.5) * 0.24, 0.0, 1.0); float sd = max(dot(d, uSunDir), 0.0), thick = smoothstep(0.2, 0.95, base);',
-    '  vec3 cc = mix(uCloudDark, uCloudLit, shade * (0.35 + 0.65 * (1.0 - thick * 0.7))); cc += uSunCol * pow(sd, 10.0) * 0.8 * (1.0 - thick * 0.7);',
+  var CLOUD_GLSL = [R.CLOUD_LIT, 'uniform sampler2D tNoise; uniform float uCloudT; uniform vec4 uCloud; uniform vec3 uCloudLit; uniform vec3 uCloudDark; uniform float uDisc; uniform vec4 uCeil; uniform vec4 uEye;',
+    'vec4 skyClouds(vec3 d){', '  if (d.y <= 0.004 || uCloud.w <= 0.0) return vec4(0.0);', '  float up = max(uCeil.x - cameraPosition.y, 60.0); vec2 p = cameraPosition.xz + d.xz * (up / (d.y + 0.045)), sl = uSunDir.xz;',
+    '  vec2 e = p - uEye.xy; float er = length(e), hole = 1.0;', '  if (uEye.w > 0.0) { float a = uEye.w * 900.0 / (er + 260.0) + uCloudT * 0.02 * uEye.w; float cs = cos(a), sn = sin(a); mat2 tn = mat2(cs, -sn, sn, cs); p = uEye.xy + tn * e; sl = tn * sl; hole = smoothstep(uEye.z * 0.55, uEye.z * 1.15, er); }',
+    '  vec2 uv = p * uCloud.z * 0.00055, w = vec2(uCloudT * 0.0011, uCloudT * 0.0004), q1 = uv * 0.71 + w * 1.4, q2 = vec2(uv.x * 0.83 - uv.y * 0.56, uv.x * 0.56 + uv.y * 0.83) * 2.7 + w * 3.6;',
+    // where there is any (n1: slowly, from one part of the sky to the next), the heaps, and smaller ones on them
+    '  vec4 n1 = texture2D(tNoise, uv * 0.5 + w), c1 = texture2D(tCl1, q1), c2 = texture2D(tCl1, q2); vec2 b1 = texture2D(tCl2, q1).rg; float fine = dot(c2, vec4(0.25));',
+    '  float base = n1.r * 0.52 + b1.y * 0.34 + fine * 0.36; float m = smoothstep(uCloud.x, uCloud.x + uCloud.y, base) * hole; if (m <= 0.001) return vec4(0.0);',
+    // seen from below: the light comes from behind them, and from the side when it stands low
+    '  c1 = c1 * (0.62 + 1.05 * c2) + 0.10 * c2; float sd = max(dot(d, uSunDir), 0.0), thick = smoothstep(0.35, 1.05, base), lit = clLit(c1, vec2(b1.x * (0.7 + 0.8 * fine), 0.0), normalize(vec3(sl, -uSunDir.y - 0.12)));',
+    '  vec3 cc = mix(uCloudDark, uCloudLit, clamp(lit * (1.75 - 0.7 * thick), 0.0, 1.15)); cc += uSunCol * pow(sd, 10.0) * (0.22 + 1.1 * b1.x) * (1.0 - thick * 0.7);',
     // lightning lights the cloud from inside: brightest near the strike, showing the folds
-    '  float lb = pow(max(dot(d, uBolt.xyz), 0.0), 14.0); cc += vec3(0.62, 0.72, 1.0) * uBolt.w * (0.10 + 1.7 * lb) * (0.35 + 1.3 * n2.r * n1.r);',
+    '  float lb = pow(max(dot(d, uBolt.xyz), 0.0), 14.0); cc += vec3(0.50, 0.66, 1.0) * uBolt.w * (0.10 + 1.7 * lb) * (0.15 + 1.2 * b1.x * (0.6 + fine));',
     '  float hz = pow(1.0 - clamp(d.y, 0.0, 1.0), 9.0); return vec4(cc, m * uCloud.w * (1.0 - hz * uCeil.y)); }'].join('\n');
   function buildSky() {
     R.skyU = { uSunDir: { value: R.sunDir.clone() }, uZenith: { value: new T.Color() }, uHorizon: { value: new T.Color() }, uSunCol: { value: new T.Color() }, uGround: { value: new T.Color() }, uHaze: { value: 1 }, uBolt: { value: new T.Vector4(0, 1, 0, 0) } };
-    R.cloudU = { tNoise: { value: R.noise }, uCloudT: { value: 0 }, uCloud: { value: new T.Vector4(0.5, 0.3, 1, 1) }, uCloudLit: { value: new T.Color() }, uCloudDark: { value: new T.Color() }, uDisc: { value: 1 }, uCeil: { value: new T.Vector4(560, 0.9, 0, 0) }, uEye: { value: new T.Vector4(0, 0, 500, 0) } };
+    R.cloudU = { tNoise: { value: R.noise }, tCl1: R.clU.tCl1, tCl2: R.clU.tCl2, uCloudT: { value: 0 }, uCloud: { value: new T.Vector4(0.5, 0.3, 1, 1) }, uCloudLit: { value: new T.Color() }, uCloudDark: { value: new T.Color() }, uDisc: { value: 1 }, uCeil: { value: new T.Vector4(560, 0.9, 0, 0) }, uEye: { value: new T.Vector4(0, 0, 500, 0) } };
     var mat = new T.ShaderMaterial({
       uniforms: Object.assign({}, R.skyU, R.cloudU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
       vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w*0.99999; }',
@@ -195,21 +209,21 @@
   }
 
   // ------------------------------------------------------------------ the looks (sRGB colours)
-  // sun: toward it · sunI, hemiI · fogD haze per metre at sea level, fogH the height it thins over · cloud: cov (lower: more), soft, scale, k,
+  // sun: toward it · sunLit: its light on things, where that is to be less coloured than it is itself · sunI, hemiI · fogD haze per metre at sea level, fogH the height it thins over · cloud: cov (lower: more), soft, scale, k,
   // lit, dark (HDR) · ceil: height of the cloud, how much the horizon breaks through · rain 0..1 · wet 0..1 · sea: swell (m), deep, shallow, foam ·
   // look: exp exposure, lift, sat, cool (shadows), warm (highlights), con, vig, bloom, glow (how bright a thing must be to bloom)
   R.ATMOS = {
     // the evening Kit comes home: the sun low under the edge of the cloud, everything gold on one side and slate on the other
     home: { disc: 1, beams: .15, sun: [-0.66, 0.2, 0.5], sunCol: '#ffc07e', sunI: 3.3, zenith: '#3b5f8f', horizon: '#f2c795', ground: '#37424c', hemiSky: '#9db4d2', hemiGround: '#6d6a5a', hemiI: 0.95, fog: '#d8bfa4', fogD: 0.00034, fogH: 260, haze: 1.7,
-      cloud: { cov: 0.5, soft: 0.22, scale: 1, k: 0.95, lit: [1.7, 1.16, 0.72], dark: [0.26, 0.27, 0.36] }, ceil: [620, 0.95], rain: 0, wet: 0.25, sea: { swell: 0.75, deep: '#0d3040', shallow: '#2f7f7c', foam: 0.8 }, env: 1,
+      cloud: { cov: 0.36, soft: 0.5, scale: 0.8, k: 1, lit: [1.2, 0.84, 0.56], dark: [0.16, 0.17, 0.26] }, ceil: [620, 0.95], rain: 0, wet: 0.25, sea: { swell: 0.75, deep: '#0d3040', shallow: '#2f7f7c', foam: 0.8 }, env: 1,
       look: { exp: 1.02, lift: 1.3, sat: 1.1, cool: [-0.016, 0.003, 0.028], warm: [1.07, 1.0, 0.9], con: 1.08, vig: 0.3, bloom: 0.12, glow: 1.1 } },
     // the raid: storm at dusk. Slate blue, a sulphur break low in the west, every lamp a warm hole in it
-    storm: { disc: 0, men: 1, beams: .6, sun: [-0.66, 0.24, 0.42], sunCol: '#c99c5c', sunI: 1.05, zenith: '#0e1622', horizon: '#74613a', ground: '#0a0f14', hemiSky: '#6a84aa', hemiGround: '#262e38', hemiI: 1.0, fog: '#26313b', fogD: 0.0008, fogH: 220, haze: 0.34,
+    storm: { disc: 0, men: 1, beams: .6, sun: [-0.66, 0.24, 0.42], sunCol: '#c99c5c', sunLit: '#c8ab8a', sunI: 1.05, zenith: '#0e1622', horizon: '#74613a', ground: '#0a0f14', hemiSky: '#6a84aa', hemiGround: '#262e38', hemiI: 1.0, fog: '#26313b', fogD: 0.0008, fogH: 220, haze: 0.34,
       cloud: { cov: 0.09, soft: 0.45, scale: 1.25, k: 1, lit: [0.125, 0.14, 0.17], dark: [0.013, 0.019, 0.031] }, ceil: [430, 0.8], rain: 0.85, wet: 1, sea: { swell: 1.9, deep: '#0a1d26', shallow: '#2a4f50', foam: 1.3 }, env: 0.9,
       look: { exp: 1.32, lift: 1.12, sat: 1.08, cool: [-0.018, 0.004, 0.036], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.16, glow: 0.9 } },
     // inside the storm: walls of cloud all round and one tall well of pale light down the middle
     eye: { disc: 0, men: .5, beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
-      cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.02, wet: 0.9, sea: { swell: 1.25, deep: '#08191f', shallow: '#2c5352', foam: 0.75 }, env: 0.95,
+      cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.02, wet: 0.9, sea: { swell: 1.25, deep: '#08191f', shallow: '#294d55', foam: 0.75 }, env: 0.95,
       look: { exp: 1.3, lift: 1.3, sat: 1.04, cool: [-0.016, 0.008, 0.03], warm: [1.05, 1.01, 0.9], con: 1.1, vig: 0.34, bloom: 0.16, glow: 0.95 } },
     // in the wall of it: nothing to see but the next thing coming at you
     wall: { disc: 0, beams: 1, sun: [-0.3, 0.8, 0.3], sunCol: '#a9bccb', sunI: 1.15, zenith: '#35424c', horizon: '#4b5b66', ground: '#1d252c', hemiSky: '#93a7ba', hemiGround: '#3c4852', hemiI: 1.1, fog: '#42515b', fogD: 0.0068, fogH: 4000, haze: 0,
@@ -217,7 +231,7 @@
       look: { exp: 1.12, lift: 1.15, sat: 1.05, cool: [-0.014, 0.004, 0.03], warm: [1.07, 1.0, 0.9], con: 1.12, vig: 0.4, bloom: 0.17, glow: 0.9 } },
     // the morning after
     dawn: { disc: 1, beams: .15, sun: [0.72, 0.17, 0.5], sunCol: '#ffd3a6', sunI: 3.1, zenith: '#5a86b8', horizon: '#f7d9c0', ground: '#4b5660', hemiSky: '#b7c9de', hemiGround: '#8a8272', hemiI: 1.0, fog: '#ecd6c6', fogD: 0.0003, fogH: 260, haze: 1.6,
-      cloud: { cov: 0.62, soft: 0.2, scale: 0.8, k: 0.8, lit: [1.7, 1.3, 1.08], dark: [0.5, 0.46, 0.56] }, ceil: [900, 0.95], rain: 0, wet: 0.35, sea: { swell: 0.5, deep: '#0f3b4e', shallow: '#3d9a93', foam: 0.7 }, env: 1,
+      cloud: { cov: 0.42, soft: 0.5, scale: 0.8, k: 1, lit: [1.3, 1.0, 0.86], dark: [0.34, 0.33, 0.45] }, ceil: [900, 0.95], rain: 0, wet: 0.35, sea: { swell: 0.5, deep: '#0f3b4e', shallow: '#3d9a93', foam: 0.7 }, env: 1,
       look: { exp: 0.98, lift: 1.25, sat: 1.1, cool: [-0.012, 0.003, 0.022], warm: [1.05, 1.0, 0.94], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.2 } },
     // under the sea bed: no sky at all. The lamps are in the light volume; this is only what leaks
     mine: { disc: 0, beams: 1, flashK: .3, fireK: .26, sun: [0.2, 0.9, 0.3], sunCol: '#8fb0c8', sunI: 0, zenith: '#04070a', horizon: '#0a1114', ground: '#020304', hemiSky: '#3c5560', hemiGround: '#1c1712', hemiI: 0.16, fog: '#0b1316', fogD: 0.011, fogH: 60, haze: 0, inside: true,
@@ -233,7 +247,7 @@
     R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
     var u = R.skyU; u.uSunDir.value.copy(R.sunDir); u.uZenith.value.copy(SR.col(a.zenith)); u.uHorizon.value.copy(SR.col(a.horizon)); u.uSunCol.value.copy(SR.col(a.sunCol)); if (a.inside) u.uSunCol.value.setScalar(0); u.uGround.value.copy(SR.col(a.ground)); u.uHaze.value = a.haze;
     var cu = R.cloudU, cl = a.cloud; cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark); cu.uCeil.value.set(a.ceil[0], a.ceil[1], 0, 0); cu.uDisc.value = a.disc;
-    R.sun.color.copy(SR.col(a.sunCol)); R.sun.intensity = R.sunI = a.sunI; R.sun.visible = a.sunI > 0; R.hemi.color.copy(SR.col(a.hemiSky)); R.hemi.groundColor.copy(SR.col(a.hemiGround)); R.hemi.intensity = R.hemiI = a.hemiI;
+    R.sun.color.copy(SR.col(a.sunLit || a.sunCol)); R.sun.intensity = R.sunI = a.sunI; R.sun.visible = a.sunI > 0; R.hemi.color.copy(SR.col(a.hemiSky)); R.hemi.groundColor.copy(SR.col(a.hemiGround)); R.hemi.intensity = R.hemiI = a.hemiI;
     R.fog.color.copy(SR.col(a.fog)); R.fog.density = a.fogD; R.rimU.value.copy(R.hemi.color).multiplyScalar(a.hemiI * 0.34); R.farU.value = a.men || 0; R.wet.value = a.wet; R.rainU.value = a.rain;
     var f = R.fogU.value, z = u.uZenith.value, hz = u.uHorizon.value, sc = u.uSunCol.value;
     f[0] = z.r; f[1] = z.g; f[2] = z.b; f[3] = hz.r; f[4] = hz.g; f[5] = hz.b; f[6] = sc.r * a.haze; f[7] = sc.g * a.haze; f[8] = sc.b * a.haze; f[9] = R.sunDir.x; f[10] = R.sunDir.y; f[11] = R.sunDir.z; f[12] = 0; f[13] = 1 / a.fogH; f[14] = 0;
@@ -327,7 +341,7 @@
       'void main(){', '  vec2 d = vUv - 0.5; float r2 = dot(d, d);', '  vec3 c = scene(vUv);',
       // (a flash overexposes the picture: what is bright burns out, what is dark stays dark. Added on top it would only be fog)
       // speed: the picture is pulled outward from where you are going, only at its edges, and the colours part a little
-      '  float sk = uSpeed.z * smoothstep(0.03, 0.42, r2 * 1.5);', '  if (sk > 0.004) { vec2 sv = (vUv - uSpeed.xy) * sk; vec3 acc = c; for (int i = 1; i < 6; i++) { vec2 q = vUv - sv * (float(i) + hash(vUv + uTime) - 0.5) * 0.02; acc += vec3(texture2D(tA, q - sv * 0.012).r, texture2D(tA, q).g, texture2D(tA, q + sv * 0.012).b); } c = acc / 6.0; }',
+      '  float sk = uSpeed.z * smoothstep(0.09, 0.60, r2 * 1.5);', '  if (sk > 0.004) { vec2 sv = (vUv - uSpeed.xy) * sk * 0.115; float ji = hash(vUv + uTime); vec3 acc = c, sw = vec3(1.0); for (int i = 0; i < 7; i++) { float st = (float(i) + ji) / 7.0; vec3 w = vec3(0.6 + 0.8 * st, 1.0, 1.4 - 0.8 * st); acc += min(texture2D(tA, vUv - sv * st).rgb, vec3(2.5)) * w; sw += w; } c = acc / sw; }',
       '  else { vec3 bl = (texture2D(tA, vUv + vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv - vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv + vec2(0.0, uPx.y)).rgb + texture2D(tA, vUv - vec2(0.0, uPx.y)).rgb) * 0.25; vec3 dd = c - bl; c = max(c + dd * uSharp * (1.0 - smoothstep(0.05, 0.3, length(dd))), 0.0); }',
       '  c += texture2D(tB, vUv).rgb * uBloom * (1.0 + uCharge * 0.7); c = c * (1.0 + uFlash * 2.0) + uFlash * 0.15;', '  c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, luma(c)));', '  c = mix(vec3(luma(c)), c, uSat);', '  vec3 t = aces(c); float tl = luma(t);', '  t = mix(vec3(tl), t, 1.0 - 0.22 * smoothstep(0.6, 1.0, tl));',
       '  t += uCool * (1.0 - smoothstep(0.0, 0.35, tl));', '  t *= mix(vec3(1.0), uWarm, smoothstep(0.45, 1.0, tl));', '  t = mix(t, vec3(luma(t)) * vec3(1.0, 0.95, 0.92), uLow * 0.5);', '  t *= 1.0 - uHurt * 0.4 * smoothstep(0.2, 0.6, r2 * 1.6);', '  t = mix(t, t * vec3(1.0, 0.36, 0.22) + vec3(0.05, 0.008, 0.0) * uHurt, max(uHurt, uLow * 0.55) * 0.75 * smoothstep(0.15, 0.55, r2 * 1.6));',

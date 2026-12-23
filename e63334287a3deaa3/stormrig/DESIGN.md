@@ -133,8 +133,19 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Foam is a picture of foam** (`assets/fx/foam.webp`, made by `tools/fx/foam.py`: two and a half million flecks carried about by welling water, which pile up into
   streaks, nets and torn patches). The sea lays it over itself in three sizes and takes the strongest, each stronger in its own places, never the average: averaged, any
   picture turns into the same even net. Close up the fine one tears holes into the others. No milky film over clean water, or it reads as plastic.
+* **A wave the giant sends out is the sea itself**: `SR.Water.rings([{x, z, r, h}])`, once a drawn frame, draws up to three rings with the sea's own surface, lace and light,
+  standing up out of it. What it hits is decided elsewhere (breakwater.js); never lay a flat band over the water for a wave.
+* **Every cloud is one picture** (`assets/fx/cloud.webp`, made by `tools/fx/cloud.py`): a square of cloud grown in three dimensions and lit from the right, the left, above, below
+  and behind, one picture for each. `clLit` (`R.CLOUD_LIT` in render.js) mixes the five by where the light is, so the same picture is a fair-weather sky at home, the ceiling
+  of the storm, the storm wall, the way through it and the eye, and lightning inside it shows its folds. The sky's own (`skyClouds`), the wall (`K.wall`, coast.js) and the
+  tunnel (`Tunnel`, eye.js) each lay it over itself in two or three sizes. A change to `skyClouds` belongs into `skyIn` in water.js as well (a cheap copy, for what the sea mirrors).
+  `cloud` in `R.ATMOS`: `cov` less is more cloud, `soft` how torn the edges are, `lit` and `dark` its two colours. `sunLit` is the sun's light on things where that must be paler than the sun.
+* **The storm wall stands on the sea**: `SR.Water.foot` is where, and there the sea goes white and its spray is drawn round with the wall. Seen from outside, the wall is drawn only above the water.
 * **Splashes are thrown water**, not puffs: `F.splash` (a person is about .3, a boat 2) and `F.surge` (the giant's) are a crown, a jet that hangs and falls, drops, mist and a patch of foam
   that stays. Their picture stands up the way it flies.
+* **Thin things are clamped.** On Medium and High the edge of a triangle is looked at in places just outside it, so what runs from -1 to 1 across a raindrop or a ribbon is far more than
+  that at its rim: `1 - x * x` was hugely negative there, and the rain was full of black dashes. Always `max(0.0, ...)`.
+* **Speed pulls only the rim of the picture** (the last pass in render.js), and no single bright spot more than a little, so the hero and what is ahead stay sharp.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands.
 * **Lamps in the mine throw shadows** on Medium and High (`R.lampShadow`), one lamp at a time, because each means drawing the rock in its beam once more. In
   chapter 2 it is the Kettle's own. In chapter 1 it is the lamp of whichever guard is nearest (`SR.Guard.lamp`), so when he looks at Kit, Kit is lit and
