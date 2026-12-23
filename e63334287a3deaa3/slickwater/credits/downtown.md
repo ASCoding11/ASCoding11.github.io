@@ -5,6 +5,7 @@ The buildings from the Battery to Canal Street (`js/city/landmarks/fidi.js`, `ci
 | What | From | Licence |
 |---|---|---|
 | Outlines and heights | New York City's 3D building model and building footprints (NYC Open Data), printed by `tools/landmarks/plans.py` | public, see `city.md` |
+| Heights of the storeys of 100 Church Street, 101 Barclay Street, 75 Park Place, 32 and 42 Broadway, 1 York Street, the house at Church and Vesey Street and the loft at White Street | measured in the laser scan of 2017 (NOAA, `tools/photos/scan.py`) | public domain, see `city.md` |
 | Streets, sidewalks and squares they stand on | NYC Open Data, through the game's own city tiles (`tools/landmarks/ground.py`) | public, see `city.md` |
 | How these fronts look: 25 and 26 Broadway, 48 and 14 Wall Street, the Custom House, the Potter Building, Delmonico's, 70 Pine Street | read and looked at in the Landmarks Preservation Commission's designation reports LP-1928, 1930, 2025, 1949, 0020, 1948, 1944, 2441 | reference only: nothing is copied from them |
 | Some 590 stores, lofts, warehouses and counting houses of Tribeca, the Seaport, Stone Street and the Fraunces Tavern block: address, date, style, material | NYC Landmarks Preservation Commission, Individual Landmark and Historic District Building Database (NYC Open Data, gpmc-yuvp) | public data; joined to our outlines by `tools/landmarks/downtown/rows.py` |

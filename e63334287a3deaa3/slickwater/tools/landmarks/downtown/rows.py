@@ -105,6 +105,13 @@ for g in G.values():
         if cur and (w + o['w'] > 170 or len(cur) == 6): Q.append(cur); cur, w = [], 0
         cur.append(o); w += o['w']
     Q.append(cur)
+# colours the aerial photos of 2019 to 2025 show in the sun, where the record's word (or our guess from it) was another; and 116 Hudson Street, which the join leaves out
+SEEN = {'94-100 Lafayette': 'buff', '1-19 Peck Slip': 'ash', '170-176 John': 'lime', '454-456 Greenwich': 'red', '111-113 Hudson': 'buff', '381-383 Broadway': 'sand', '19 Hudson': 'red'}
+for o in out:
+    if SEEN.get(o['r'][0]) == 'ash': o['r'][5:7] = ['b', 'loft']   # (the houses' kit has no ash brick)
+    o['r'][7] = SEEN.get(o['r'][0], o['r'][7])
+for g in Q:
+    if any(o['r'][0] == '118 Hudson' for o in g) and not any(o['r'][0] == '116 Hudson' for o in out): g.append(dict(r=['116 Hudson', 375.4, 4647.3, [364.0, 4645.1, 385.5, 4636.6, 390.4, 4648.8, 368.9, 4657.3], 19.6, 'b', 'loft', 'red', 5, 0, [3, 4], [[373.9, 4648.2, 11.0, 14.0, 6.5, 0.376]]]))
 f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/downtown/rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, kind (h house, i iron, b brick, s stone), look, colour, storeys, flags (1 pitched roof, 2 round arches, 4 granite shop, 8 fire stairs), [side, bays ...], what stands on the roof, SoHo: [side with a painted advertisement, from what height]]\n  RP.Villages.LOFTS = " + ('RP.Villages.LOFTS.concat(' if SOHO else '') + "[\n")
 f.write(',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ]' + (')' if SOHO else '') + ';\n})();\n'); f.close()
 if len(sys.argv) > 3: print([(o['r'][0], o['r'][4:10]) for o in out if o['r'][4] >= 48])
