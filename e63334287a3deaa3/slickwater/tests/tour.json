@@ -381,5 +381,6 @@
 {"area": "midtown east", "name": "560 Lexington at 50th", "at": [1056, 1.8, -395, 315, 14]},
 {"area": "midtown east", "name": "750 Lexington at 59th", "at": [1040, 1.8, -1135, 340, 10]},
 {"area": "midtown east", "name": "Lexington's round tower from the south", "at": [1052, 45, -1040, 340, 18]},
+{"area": "midtown east", "name": "979 Third, the decorators' building", "at": [1192, 1.8, -1040, 60, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

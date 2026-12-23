@@ -69,3 +69,5 @@ Outlines and heights: the City's 3D model; years and floors: PLUTO. Looks, from 
 - **560 Lexington:** 22 floors of red brick (1981), the foot in limestone and white granite since 2015 ([SOM](https://www.som.com/projects/560-lexington-avenue-public-spaces-renovation/)). The curved glass over the subway stairs is missing.
 - **750 Lexington:** granite base with blue-green glass and metal, bowed shop windows two floors high on the avenue ([Newyorkitecture](https://www.newyorkitecture.com/international-plaza/)); the round tower is the City's outline. The top's details are ours.
 - **541 Lexington:** only outline, year and floors are known; brick over stone is a guess from its neighbours of the same years.
+- **979 Third:** white brick, L-shaped, stepping back, 17 floors, 1966 ([Newyorkitecture](https://www.newyorkitecture.com/tag/979-third-avenue/)); the windows' width is ours.
+- Looked up and left as they are, because nothing free says how their fronts look: 600 and 641 Lexington; 685, 711, 733, 757, 845 and 850 Third.
