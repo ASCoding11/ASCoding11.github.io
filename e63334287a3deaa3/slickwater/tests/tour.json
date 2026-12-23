@@ -552,5 +552,7 @@
 {"area": "lower east side", "name": "Rutgers Street, St Teresa", "at": [2078, 26, 4478, -128, -4]},
 {"area": "lower east side", "name": "Stanton Street synagogue", "at": [2156, 1.7, 3613, -5, 14]},
 {"area": "lower east side", "name": "Hester and Elizabeth, the Italian School", "at": [1386, 1.7, 4350, 215, 28]},
+{"area": "lower east side", "name": "The old police headquarters from above", "at": [1165, 45, 4255, -40, -18]},
+{"area": "lower east side", "name": "Eldridge Street, up from Grand", "at": [1685, 1.7, 4249, -10, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
