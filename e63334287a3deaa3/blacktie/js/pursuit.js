@@ -112,7 +112,7 @@
     D.guns = g; D.rest -= dt || 0; if (D.turn && (!D.turn.crew || D.turn.dead || D.turn.ai.role === 'tail' || D.turn.ai.role === 'halt')) endTurn();
     D.rank = PU.cars().sort(function (a, b) { return Math.abs(PL.s - a._rs) - Math.abs(PL.s - b._rs); });
   }
-  PU.you = function () { survey(0); return PL; };   // (where you are along the road: s, n, h, v, dir, off)
+  PU.you = function () { if (road()) survey(0); return PL; };   // (where you are along the road: s, n, h, v, dir, off)
   function endTurn() { D.turn = null; D.rest = rng(TN.rest[level()]) * (RP.G.time - D.t0 < 3 ? 0.35 : 1); }
   // the cars that are after you, with somebody in them
   PU.cars = function () { return V.list.filter(function (v) { return v.crew && !v.dead; }); };

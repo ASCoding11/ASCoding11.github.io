@@ -399,7 +399,7 @@
     // the Spiders placed for the agent; traffic is started after this and keeps its own colours
     // kept with a checkpoint (main.js): false only for a run that has been on Hard from the start
     eased: function () { watch(); return easy; },
-    cars: function () { var no = KIT.worn().car; if (no) RP.Vehicles.list.forEach(function (v) { if (v.type === 'spider' && !v.traffic) dressCar(v.g, no); }); },
+    cars: function () { var no = KIT.worn().car; if (no) RP.Vehicles.list.forEach(function (v) { if (v.type === 'spider' && !v.traffic && !v.burnt) dressCar(v.g, no); }); },
     start: function () { var S = RP.Run.cpS; easy = !!(RP.G.mission.from && (!S || S.eased !== false)); watch(); this.cars(); },
     finished: function (won, d, mm, fromStart, host) {
       watch(); if (!won) return KIT.lost();

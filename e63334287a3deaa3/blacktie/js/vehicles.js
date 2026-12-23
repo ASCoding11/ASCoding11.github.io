@@ -73,7 +73,7 @@
     v.box._cells = cellsOf(v.box); v.box.veh = v;
     // bullets on the bodywork: sparks, damage; a finished car smokes and its engine dies
     v.box.onHit = function (hit, dir, def, who, k) {
-      if (v.dead) return; var dm = (def && def.dmg || 10) * (k || 1); harm(v, dm * (v.ai && !v.driver ? 0.42 : v.driver ? 0.11 : 0.22), who || (v.driver ? null : RP.G.player));
+      if (v.dead) return; var dm = (def && def.dmg || 10) * (k || 1); harm(v, dm * (v.ai && !v.driver ? 0.42 : v.driver ? 0.09 : 0.22), who || (v.driver ? null : RP.G.player));
       if (v.traffic && RP.Traffic) RP.Traffic.hit(v, v.pos.clone().addScaledVector(dir || _a.set(0, 0, 1), -10));
       // through the glass (or over the side of an open car or the launch): the driver is hit too
       if (v.driver && v.driver.alive && hit && hit.y > v.pos.y + V.belt(v) && v.driver.takeDamage) {
@@ -87,7 +87,7 @@
   // ------------------------------------------------------------------ damage, and how a car ends
   // by: whose doing it was (the player, or null); how: 'blast' for an explosion
   function harm(v, amt, by, how) {
-    if (v.dead || !(amt > 0)) return; v.hp -= amt; if (by) v.by = by;
+    if (v.dead || !(amt > 0)) return; if (v.driver && v.driver === RP.G.player) amt *= RP.diff().dmgTaken; v.hp -= amt; if (by) v.by = by;
     if (v.hp <= 0) kill(v, how);
   }
   function kill(v, how) {
@@ -184,7 +184,7 @@
     if (mine) mine.hit = Math.max(mine.hit || 0, rel); else if (rel > 3) RP.Audio.crash(v.pos, rel * 0.11);
     if (rel > 3) RP.FX.crash(x, y, z, (Math.sin(hv) * v.v + Math.sin(ho) * o.v) * 0.6, (Math.cos(hv) * v.v + Math.cos(ho) * o.v) * 0.6, rel);
     if (mine && rel > 9) RP.G.hitstop = 0.05;
-    [v, o].forEach(function (q) { harm(q, Math.max(0, rel - 3) * (q === mine ? 0.4 : q.ai && mine ? 2.2 : 0.7), mine && q !== mine ? pl : null); });
+    [v, o].forEach(function (q) { harm(q, Math.max(0, rel - 3) * (q === mine ? 0.34 : q.ai && mine ? 2.2 : 0.7), mine && q !== mine ? pl : null); });
     if (mine && foe.crew) RP.Pursuit.rammed(foe, mine, rel, nx, nz);
     if (o.traffic && RP.Traffic) RP.Traffic.hit(o, v.pos.clone(), true); if (v.traffic && RP.Traffic && rel > 6) RP.Traffic.hit(v, o.pos.clone(), true);
     return rel;

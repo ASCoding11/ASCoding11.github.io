@@ -464,22 +464,23 @@
     if (v.gone || (v.fly && v.fly.wet)) return;
     var P = v.pos, now = RP.G.time, D = P.distanceTo(R.camera.position), q = Math.min(1, R.q.particles * 1.25) * (D > 140 ? 0.4 : D > 70 ? 0.7 : 1), c = Math.cos(v.yaw), s = Math.sin(v.yaw), L = v.ty.len, h = v.ty.h;
     var ash = v.ash || 0, fire = v.burnt ? M.clamp((ash - 6) / 14, 0, 1) : v.dead || v.hp < v.full * 0.2 ? 1 : 0, bad = M.smooth(M.clamp((0.45 - v.hp / v.full) / 0.3, 0, 1)), sp = Math.abs(v.v), vx = Math.sin(v.yaw) * v.v, vz = Math.cos(v.yaw) * v.v;
+    var B = v.big || 1, B2 = Math.sqrt(B);   // (big: something larger than a car: thicker smoke that hangs longer, and more fire)
     if (v.fly) { vx = v.fly.x; vz = v.fly.z; } if (v.ash) v.ash = Math.max(0, ash - dt); if (v.burnt && !ash) return;
     if (!(v._sunT > now && v._sunT < now + 1)) { v._sunT = now + 0.5; v._sun = sunny(P.x, P.y + h + 0.6, P.z); }
     function puff(lx, ly, lz, o) { o.x = P.x + lx * c + lz * s; o.y = P.y + ly; o.z = P.z - lx * s + lz * c; o.tile = 2; o.lit = v._sun; emit(F.alpha, o); }
     // the smoke
-    v._smk = (v._smk || 0) + dt * q * (v.burnt ? 8.5 : 9 + sp * 0.5 + bad * 5);
+    v._smk = (v._smk || 0) + dt * q * B * (v.burnt ? 8.5 : 9 + sp * 0.5 + bad * 5);
     while (v._smk >= 1) {
       v._smk--; var k = v.burnt ? M.clamp(ash / 12, 0.35, 1) : 0.35 + 0.65 * bad, g = v.burnt ? 0.075 : M.lerp(0.5, 0.1, bad), carry = 0.3;
-      puff(rnd(-0.35, 0.35), h * (v.burnt ? 0.85 : 0.62), v.burnt ? rnd(-L * 0.25, L * 0.25) : L * rnd(0.24, 0.36), { vx: vx * carry + WIND.x + rnd(-0.3, 0.3), vy: rnd(1.1, 2) * (0.7 + 0.5 * k), vz: vz * carry + WIND.z + rnd(-0.3, 0.3), max: (v.burnt ? rnd(2.8, 4.6) : rnd(1.1, 1.9)) * (0.6 + 0.4 * k), size0: v.burnt ? 0.8 : 0.3 + 0.25 * bad, size1: (v.burnt ? rnd(3, 4.4) : rnd(1.5, 2.6)) * (0.55 + 0.45 * k),
+      puff(rnd(-0.35, 0.35), h * (v.burnt ? 0.85 : 0.62), v.burnt ? rnd(-L * 0.25, L * 0.25) : L * rnd(0.24, 0.36), { vx: vx * carry + WIND.x + rnd(-0.3, 0.3), vy: rnd(1.1, 2) * (0.7 + 0.5 * k), vz: vz * carry + WIND.z + rnd(-0.3, 0.3), max: (v.burnt ? rnd(2.8, 4.6) : rnd(1.1, 1.9) * B) * (0.6 + 0.4 * k), size0: (v.burnt ? 0.8 : 0.3 + 0.25 * bad) * B2, size1: (v.burnt ? rnd(3, 4.4) : rnd(1.5, 2.6)) * (0.55 + 0.45 * k) * B2,
         r: g * 1.04, g: g, b: g * 0.97, a0: 0.3 + 0.45 * k, hold: 0.25, drag: 0.7, grav: -0.35, fadeIn: 0.12, spin: rnd(-0.6, 0.6) });
     }
     if (!fire) return;
     // the flames, over the engine first, all over it once it has gone up, streaming back when it moves; a glow at their feet, and sparks off them
-    v._flm = (v._flm || 0) + dt * q * (v.burnt ? 16 + 26 * fire : 30);
+    v._flm = (v._flm || 0) + dt * q * B * (v.burnt ? 16 + 26 * fire : 30);
     while (v._flm >= 1) {
       v._flm--; var on = v.burnt, w = on ? 0.55 + 0.6 * fire : 0.85, ux = WIND.x + rnd(-0.3, 0.3) - vx * 0.34, uy = rnd(1.5, 2.9), uz = WIND.z + rnd(-0.3, 0.3) - vz * 0.34, big = Math.random(), fl = big < 0.2 ? null : 1;
-      var fall = v.fly ? v.fly.y * 0.72 : 0, o = { vx: vx + ux, vy: uy + fall, vz: vz + uz, max: rnd(0.34, 0.66), tile: fl ? (big < 0.6 ? 4 : 5) : 0, stretch: fl ? rnd(1.25, 1.75) : 1, rot: tip(ux, uy - fall * 0.4, uz) + rnd(-0.22, 0.22), spin: rnd(-0.6, 0.6), drag: 0.5, grav: -1.4, size0: 0.42 * w, size1: rnd(0.95, 1.6) * w * (fl ? 1 : 1.3), grow: 0.16, r: fl ? 4.2 : 1.5, g: fl ? 1.62 : 0.5, b: fl ? 0.36 : 0.1, a0: fl ? 0.95 : 0.4, a1: 0, hold: 0.35 };
+      var fall = v.fly ? v.fly.y * 0.72 : 0, o = { vx: vx + ux, vy: uy + fall, vz: vz + uz, max: rnd(0.34, 0.66), tile: fl ? (big < 0.6 ? 4 : 5) : 0, stretch: fl ? rnd(1.25, 1.75) : 1, rot: tip(ux, uy - fall * 0.4, uz) + rnd(-0.22, 0.22), spin: rnd(-0.6, 0.6), drag: 0.5, grav: -1.4, size0: 0.42 * w * B2, size1: rnd(0.95, 1.6) * w * (fl ? 1 : 1.3) * B2, grow: 0.16, r: fl ? 4.2 : 1.5, g: fl ? 1.62 : 0.5, b: fl ? 0.36 : 0.1, a0: fl ? 0.95 : 0.4, a1: 0, hold: 0.35 };
       var lx = rnd(-0.6, 0.6), lz = on ? rnd(-L * 0.4, L * 0.4) : L * rnd(0.18, 0.42); o.x = P.x + lx * c + lz * s; o.y = P.y + h * (on ? rnd(0.45, 0.95) : rnd(0.58, 0.72)) + 0.12; o.z = P.z - lx * s + lz * c; emit(F.add, o);
       if (Math.random() < 0.16) emit(F.add, { x: P.x + rnd(-0.6, 0.6), y: P.y + h * 0.8, z: P.z + rnd(-0.6, 0.6), vx: vx * 0.6 + rnd(-1, 1), vy: rnd(1.5, 4), vz: vz * 0.6 + rnd(-1, 1), max: rnd(0.6, 1.5), size0: 0.045, size1: 0.015, r: 6, g: 2.4, b: 0.5, a0: 1, a1: 0, grav: -0.4, drag: 0.7 });
     }
@@ -488,7 +489,7 @@
   };
   // a fire on the ground, burning down over so many seconds
   F.fires = [];
-  F.burnAt = function (x, y, z, sec) { F.fires.push({ pos: new T.Vector3(x, y, z), yaw: Math.random() * 6.28, v: 0, ty: { len: 1.7, h: 0.25 }, hp: 0, full: 1, dead: true, burnt: true, ash: 6 + sec }); };
+  F.burnAt = function (x, y, z, sec, big) { F.fires.push({ pos: new T.Vector3(x, y, z), yaw: Math.random() * 6.28, v: 0, big: big, ty: { len: 1.7 * (big || 1), h: 0.25 }, hp: 0, full: 1, dead: true, burnt: true, ash: 6 + sec }); };
   // gas on fire, straight up out of a hole, for this step
   F.jet = function (x, y, z) {
     for (var i = 0; i < 2; i++) emit(F.add, { x: x + rnd(-0.03, 0.03), y: y, z: z + rnd(-0.03, 0.03), vx: rnd(-0.7, 0.7), vy: rnd(7, 13), vz: rnd(-0.7, 0.7), max: rnd(0.1, 0.2), size0: 0.09, size1: rnd(0.3, 0.55), r: 3.4, g: 1.7, b: 0.55, a0: 0.9, a1: 0, stretch: 2.2, align: true, tile: 4 });

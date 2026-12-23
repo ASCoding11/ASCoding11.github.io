@@ -256,6 +256,7 @@
     var g = W.ground(h.pos.x, h.pos.z, h.pos.y + 2).y, y = Math.max(g, W.water);
     if (h.pos.y - 1.4 > y && h.t < 12) return;
     var at = h.pos.clone().setY(y + 0.6); if (g < W.water - 0.5) { RP.FX.splash(at.x, W.water, at.z, 7); RP.Audio.splash(at, 2); }
+    RP.FX.burnAt(at.x, y + 0.1, at.z, 16, 2.2);   // (what is left of it, or its fuel on the water)
     RP.Combat.explode(at, 9, 160, null); RP.Cam.shake(0.8); H.clear(false); H.wait = -TN.again;   // the next one takes a while
   }
 
@@ -283,7 +284,7 @@
   H.blend = function (a) { var h = H.h; if (h) { h.g.position.lerpVectors(h.ppos, h.pos, a); h.g.quaternion.copy(h.pq).slerp(h.q, a); } };
   // a man sitting at (x, y, z) in the machine, turned that far to the left
   function sit(h, a, x, y, z, yaw) { a.root.position.set(x, y - 0.655 * (a.height / 1.8), z).applyQuaternion(h.g.quaternion).add(h.g.position); a.root.quaternion.copy(h.g.quaternion).multiply(_q1.setFromAxisAngle(UP, yaw)); a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); a.airborne = true; a.reloadU = -1; }
-  var burn = { ty: { len: 2.2, h: 0.7 }, pos: new T.Vector3(), fly: { x: 0, y: 0, z: 0 } };
+  var burn = { ty: { len: 2.2, h: 0.7 }, big: 2.4, pos: new T.Vector3(), fly: { x: 0, y: 0, z: 0 } };
   H.frame = function (dt) {
     fallen = fallen.filter(function (f) {
       var a = f.a; f.t += dt; a.update(dt); a.pelvis(_a); if (!f.wet && _a.y < W.water + 0.2 && W.ground(_a.x, _a.z, 1).y < W.water - 0.4) { f.wet = f.t; RP.FX.splash(_a.x, W.water, _a.z, 2.2); RP.Audio.splash(_a, 0.9); }
