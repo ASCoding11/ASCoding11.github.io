@@ -972,7 +972,7 @@
   function buyBtn(label, act, id, cls, cost) { var short = S.cash < cost; return btn(label, act, id, null, (cls || '') + (short ? ' dim' : ''), short && !shopOn); }
   function quickBtn(kind, id) { if (!qFocusIs(kind, id)) return ''; var o = offerFor(kind, id); return o ? btn(tr('Buy now') + ' ' + o.price, 'qbuy', kind, id, 'buynow') : ''; }
   function nextCrew() { return ['crew1', 'crew2', 'crew3'].filter(function (k) { return !core.perks[k]; })[0] || null; }
-  function crewBtn() { var k = shopOn && nextCrew(); return k && window.TycoonShop ? btn(tr('+1 free') + ' ' + TycoonShop.price(k), 'crew', k, null, 'crew') : ''; }
+  function crewBtn() { var k = shopOn && nextCrew(); return k && window.TycoonShop ? btn(tr('+1 more') + ' ' + TycoonShop.price(k), 'crew', k, null, 'crew') : ''; }
   function quickBuy(kind, id, done) {
     var q = quoteOf(kind, id); if (!q || S.cash >= q.cost) { done(); return; }
     try { if (!TycoonShop.quickBuy(q.cost - S.cash, q.label, done)) openShop('cash'); } catch (e) { openShop('cash'); }
@@ -981,9 +981,9 @@
     var hs = core.helpers(), sl = core.slackers();
     var h = '<div class="sec"><h3>' + tr('Your crew') + ' <small>' + tr('{n} at work', { n: hs.length - sl.length }) + (sl.length ? ' · <b class="red">' + tr('{n} slacking', { n: sl.length }) + '</b>' : '') + '</small></h3>';
     h += '<p class="note">' + tr(touchUI() ? 'Someone slacking? Tap them or walk up to them.' : 'Someone slacking? Click them or walk up to them.') + '</p>';
-    // one offer for more people, once any role is at its max: Extra Hands puts one more in every role, free
+    // one offer for more people, once any role is at its max: Extra Hands puts one more in every role
     var anyFull = D.STAFF.some(function (st) { var cp = core.staffCap(st.id); return cp > 0 && (S.staff[st.id] || 0) >= cp; });
-    if (anyFull && crewBtn()) h += '<div class="row staff extra"><div class="ic">👥</div><div class="grow"><div class="nm">' + tr('Need more people?') + '</div><div class="ds">' + tr('Extra Hands: a free extra helper of every kind you have unlocked, at once.') + (core.crewExtra() ? ' ' + tr('You have +{n}.', { n: core.crewExtra() }) : '') + '</div></div><div class="acts col">' + crewBtn() + '</div></div>';
+    if (anyFull && crewBtn()) h += '<div class="row staff extra"><div class="ic">👥</div><div class="grow"><div class="nm">' + tr('Need more people?') + '</div><div class="ds">' + tr('Extra Hands: one more helper of every kind you have unlocked, right away.') + (core.crewExtra() ? ' ' + tr('You have +{n}.', { n: core.crewExtra() }) : '') + '</div></div><div class="acts col">' + crewBtn() + '</div></div>';
     D.STAFF.forEach(function (st) {
       var id = st.id, cap = core.staffCap(id), n = S.staff[id] || 0, fr = core.freeHands(id), all = n + fr, pad = PAD[ROLE_PAD[id]];
       if (!cap && !n) {
@@ -993,7 +993,7 @@
       var cost = core.hireCost(id), full = n >= cap, L0 = core.trainLevel(id), tc = core.trainCost(id), maxed = L0 >= D.TRAIN.max;
       var doing = all ? roleDoing(id) : '';
       if (id === 'mechanic' && core.mechAssist() > 1) doing += ' · ' + tr('assistants +{p}%', { p: Math.round((core.mechAssist() - 1) * 100) });
-      h += '<div class="row staff' + (qFocusIs('hire', id) || qFocusIs('train', id) ? ' focus' : '') + '"><div class="ic">' + ROLE_ICON[id] + '</div><div class="grow"><div class="nm">' + tr(st.name) + ' <span class="cnt">' + n + '/' + cap + '</span>' + (fr ? ' <span class="cnt free">' + tr('+{n} free', { n: fr }) + '</span>' : '') + (L0 ? ' <span class="lv">' + tr('Lv {n}', { n: L0 }) + '</span>' : '') + '</div>' +
+      h += '<div class="row staff' + (qFocusIs('hire', id) || qFocusIs('train', id) ? ' focus' : '') + '"><div class="ic">' + ROLE_ICON[id] + '</div><div class="grow"><div class="nm">' + tr(st.name) + ' <span class="cnt">' + n + '/' + cap + '</span>' + (fr ? ' <span class="cnt free">' + tr('+{n} extra', { n: fr }) + '</span>' : '') + (L0 ? ' <span class="lv">' + tr('Lv {n}', { n: L0 }) + '</span>' : '') + '</div>' +
         '<div class="ds">' + tr(ROLE_DESC[id]) + '</div>' + (doing ? '<div class="ds doing">' + doing + '</div>' : '') +
         (all && !maxed ? '<div class="ds">' + tr('Training: level {n} makes them {p}% faster', { n: L0 + 1, p: core.trainAdds(id) }) + '</div>' : '') + '</div><div class="acts col">';
       if (!full) h += buyBtn(tr('Hire') + ' ' + money(cost), 'hire', id, 'green', cost);

@@ -10,7 +10,7 @@
  * emeralds (`em`, from $0.99 up) or whole mangos (`mg`, below), at 7 emeralds (119 mangos) for $0.99, the smallest emerald
  * pack (wallet.js EMERALD_PACKS). Bigger cash products are better value on purpose. See shop/PRICING.md.
  * Every game also sells the same four SHARED passes: Extra Hands I, II and III (crew1-3: each adds one more helper of every
- * kind the player already has, at once and free, TycoonShop.crew(perks) of them) and Mega Profits (mega: another 2x on
+ * kind the player already has, right away, TycoonShop.crew(perks) of them) and Mega Profits (mega: another 2x on
  * every sale, 4x with 2x Profits). WHAT A PASS SAYS IS WHAT IT DOES: each was measured in each game at every stage of a
  * playthrough (shop/PRICING.md, "What the tycoon passes are worth"); measure again before changing a text or a number.
  * LOOKS (clothes, pets, paint) are a part of the panel too, in tycoon-looks.js, fetched only for a player who may see them.
@@ -102,11 +102,11 @@
     { id: 'mega', name: 'Mega Profits', rbx: 799, ico: 'x2', desc: 'Another 2x on every sale. With 2x Profits, that is 4x.' }
   ];
   var crewDesc = {
-    heartwood: 'A free extra lumberjack in every area, carrier, forklift driver and foreman, as soon as you have your first. Everything sells for 20% more too.',
-    motherlode: 'A free extra miner in every shaft you have and every one you open, +25% output each. Every sale pays 15% more too.',
-    gearhead: 'A free extra helper of every kind you have unlocked, at once. Every job, sale and building pays 35% more too.'
+    heartwood: 'One more lumberjack in every area, and one more carrier, forklift driver and foreman, as soon as you have your first. Everything sells for 20% more too.',
+    motherlode: 'One more miner in every shaft you have and every one you open, +25% output each. Every sale pays 15% more too.',
+    gearhead: 'One more helper of every kind you have unlocked, right away. Every job, sale and building pays 35% more too.'
   };
-  var crewHead = { heartwood: 'More helpers, right away', motherlode: 'More miners, free and at once', gearhead: 'More helpers, free and at once' };
+  var crewHead = { heartwood: 'More helpers, right away', motherlode: 'More miners, right away', gearhead: 'More helpers, right away' };
   // Each game gets its own copy of the shared passes, so a live price change for one game's pass (reprice, below) stays in
   // that game.
   Object.keys(PASSES).forEach(function (g) { PASSES[g] = PASSES[g].concat(SHARED.map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; if (!c.desc) c.desc = crewDesc[g]; return c; })); });
@@ -731,12 +731,12 @@
     'Away earnings at the full 100%, for up to {h} hours.': 'Ganancias mientras no estás al 100% completo, hasta {h} horas.',
     'Shop': 'Tienda', '{n} mango': '{n} mango', '{n} mangos': '{n} mangos',
     'Prices are in emeralds (7 for $0.99) and mangos (17 make an emerald). Tap a price, then tap again to confirm.': 'Los precios están en esmeraldas (7 por US$0,99) y mangos (17 hacen una esmeralda). Toca un precio y vuelve a tocarlo para confirmar.',
-    'More miners, free and at once': 'Más mineros, gratis y al instante', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
+    'More miners, right away': 'Más mineros, al instante', 'Extra Hands I': 'Manos extra I', 'Extra Hands II': 'Manos extra II', 'Extra Hands III': 'Manos extra III',
     'Mega Profits': 'Megaganancias',
-    'A free extra lumberjack in every area, carrier, forklift driver and foreman, as soon as you have your first. Everything sells for 20% more too.': 'Un leñador más en cada zona, un cargador, un montacarguista y un capataz más, gratis en cuanto tengas el primero. Todo se vende además un 20% más caro.',
-    'More helpers, free and at once': 'Más ayudantes, gratis y al instante', 'More helpers, right away': 'Más ayudantes, al instante', 'Passes': 'Pases', 'Looks': 'Estilos', 'Cash': 'Dinero', 'Boosts': 'Potenciadores',
-    'A free extra miner in every shaft you have and every one you open, +25% output each. Every sale pays 15% more too.': 'Un minero más, gratis, en cada pozo que tengas y en cada uno que abras, +25% de producción cada uno. Además, cada venta paga un 15% más.',
-    'A free extra helper of every kind you have unlocked, at once. Every job, sale and building pays 35% more too.': 'Un ayudante extra gratis de cada tipo que tengas desbloqueado, al instante. Además, cada trabajo, venta y edificio paga un 35% más.',
+    'One more lumberjack in every area, and one more carrier, forklift driver and foreman, as soon as you have your first. Everything sells for 20% more too.': 'Un leñador más en cada zona, y un cargador, un montacarguista y un capataz más en cuanto tengas el primero. Todo se vende además un 20% más caro.',
+    'More helpers, right away': 'Más ayudantes, al instante', 'Passes': 'Pases', 'Looks': 'Estilos', 'Cash': 'Dinero', 'Boosts': 'Potenciadores',
+    'One more miner in every shaft you have and every one you open, +25% output each. Every sale pays 15% more too.': 'Un minero más en cada pozo que tengas y en cada uno que abras, +25% de producción cada uno. Además, cada venta paga un 15% más.',
+    'One more helper of every kind you have unlocked, right away. Every job, sale and building pays 35% more too.': 'Un ayudante más de cada tipo que tengas desbloqueado, al instante. Además, cada trabajo, venta y edificio paga un 35% más.',
     'It keeps counting down while you are away.': 'Sigue corriendo mientras no estás.', 'A price just changed. Check it before you tap.': 'Un precio acaba de cambiar. Míralo antes de tocar.', 'Your cash changed. Check the pack before you tap.': 'Tu dinero cambió. Mira el paquete antes de tocar.',
     'Another 2x on every sale. With 2x Profits, that is 4x.': 'Otro x2 en cada venta. Con Ganancias x2, es x4.',
     'Cash Bag': 'Bolsa de dinero', '5 minutes of your income, now.': '5 minutos de tus ingresos, ya.',
