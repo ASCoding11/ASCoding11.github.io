@@ -8,7 +8,7 @@ from shapely import prepared,STRtree
 from skimage.draw import polygon as skpoly
 from common import *
 pl=sys.argv[1]
-WORLD={'pr':(-640,840,-1130,330),'ch':(-560,800,-540,740),'ma':(-860,940,-1120,470)}[pl]   # x0,x1,y0,y1 (y north)
+WORLD={'pr':(-640,840,-1130,330),'ch':(-560,800,-540,740),'ma':(-860,940,-1120,470),'li':(-396,396,-396,396)}[pl]   # x0,x1,y0,y1 (y north)
 r=np.load(f'{pl}_ras.npz'); bx0,bx1,by0,by1,cs=r['b']; dem=r['dem']; dsm=r['dsm']; mult=r['mult']; H,W=dsm.shape
 def rc(x,y): return (by1-np.asarray(y))/cs,(np.asarray(x)-bx0)/cs
 def ground(x,y):

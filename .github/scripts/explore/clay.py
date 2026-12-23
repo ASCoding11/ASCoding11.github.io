@@ -90,11 +90,11 @@ def place(m,pos=(0,0,0),rot=None,scale=1.0):
     v,n,f=m; R=rotm(rot)
     if R is not None: v=v@R.T; n=n@R.T
     return v*np.array(scale)+np.array(pos),n,f
-def save(path,items):   # [(name, mesh, 1 for a plain copy)]: the file parts.js reads (EX.readMeshes)
+def save(path,items):   # [(name, mesh, 1 for a plain copy)]: the file parts.js reads (EX.readMeshes). A mesh can carry a fourth column: how light each corner is, 0 to 1
     L=[];body=[];
     def pad(b,k): return b+b'\0'*(-len(b)%k)
-    for name,(v,n,f),lo in items:
-        s=float(np.abs(v).max()/32700); q=np.round(v/s).astype('<i2'); m=np.c_[np.clip(np.round(n*127),-127,127),np.zeros(len(n))].astype('i1'); big=len(v)>65535
+    for name,(v,n,f,*sh),lo in items:
+        s=float(np.abs(v).max()/32700); q=np.round(v/s).astype('<i2'); m=np.c_[np.clip(np.round(n*127),-127,127),np.clip(np.round(sh[0]*127),1,127) if sh else np.zeros(len(n))].astype('i1'); big=len(v)>65535
         L.append(dict(n=name,v=len(v),t=len(f),s=round(s,9),**({'lo':1} if lo else {}))); body.append(pad(pad(q.tobytes(),4)+m.tobytes()+np.asarray(f).astype('<u4' if big else '<u2').tobytes(),8))
     j=json.dumps(L,separators=(',',':')).encode(); d=pad(np.array([len(j)],'<u4').tobytes()+j,8)+b''.join(body); open(path,'wb').write(gzip.compress(d,9)); print(path,len(d)//1024,'KB, packed',len(gzip.compress(d,9))//1024,[(l['n'],l['t'],l.get('lo',0)) for l in L])
 def look(mesh,out,yaw=0,pitch=0,size=700,zoom=None,cen=None,light=(-0.5,0.7,0.6)):   # a quick picture of a mesh, for checking

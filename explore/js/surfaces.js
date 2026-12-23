@@ -56,7 +56,7 @@
 
   // metres covered by one repeat of each surface
   S.SIZES = { leaves: 3.1, glass: 0.9, pane: 1.2, lime: 2.4, trim: 1.6, sand: 2.5, schist: 2.2, slate: 2.4, tile: 2.4, lead: 1.5, wood: 1.2, paint: 1.0, iron: 1.0, bronze: 1.0, gold: 1.0, lawn: 5.0, pathC: 3.0, pathB: 2.6, bark: 1.5, brick: 1.6, brown: 2.4, concrete: 3.6, marble: 2.4, stucco: 2.6, clap: 1.6, shingle: 2.4, gravel: 2.0, granite: 3.0, panel: 3.0, asphalt: 4.0, mulch: 2.4, turf: 4.0, pave: 1.8,
-    yule: 6.4, smooth: 3.2, black: 1.6, names: 1.016, lattice: 3.0, rubble: 3.0, pale: 3.0, steel: 1.2 };
+    yule: 6.4, smooth: 3.2, black: 1.6, names: 1.016, lattice: 3.0, rubble: 3.0, pale: 3.0, steel: 1.2, patina: 8.0, ashlar: 4.8 };
 
   // one entry per surface
   const SURF = {
@@ -250,6 +250,16 @@
       'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec3 b = blocks(uv, 4.0, 2.0, 0.0, 0.0, ed, sz); float jd = min(ed.x, ed.y) * SIZE, m = smoothstep(0.002, 0.006, jd), sp = fbm3(uv * 150.0, vec2(150.0)), sp2 = fbm3(uv * 110.0 + 9.0, vec2(110.0)), n = fbm(uv * 4.0 + b.z * 5.0, vec2(4.0)), st = fbm(uv * vec2(9.0, 7.0) + 3.0, vec2(9.0, 7.0));',
       '  s.h = m * 0.0035 + sp * 0.0004; vec3 c = lin(vec3(0.735, 0.695, 0.665)); c = mix(c, lin(vec3(0.84, 0.81, 0.79)), smoothstep(0.5, 0.8, sp) * 0.6); c = mix(c, lin(vec3(0.42, 0.39, 0.385)), smoothstep(0.62, 0.8, sp2) * 0.42); c *= 0.74 * (0.84 + 0.26 * n) * (0.88 + 0.22 * b.z) * mix(0.42, 1.0, m); c *= 1.0 - smoothstep(0.50, 0.82, st) * 0.18;',
       '  s.col = c; s.rough = 0.80 + 0.12 * sp; s.metal = 0.0; s.ao = mix(0.65, 1.0, m); return s; }'
+    ],
+    patina: [   // sheet copper, green from the weather: darker where the rain runs, with the seams between the sheets just showing
+      'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec3 b = blocks(uv, 6.0, 4.0, 0.55, 0.4, ed, sz); float jd = min(ed.x, ed.y) * SIZE, seam = 1.0 - smoothstep(0.004, 0.022, jd), n = fbm(uv * 5.0, vec2(5.0)), fine = fbm(uv * 90.0, vec2(90.0)), run = fbm(uv * vec2(30.0, 3.0), vec2(30.0, 3.0)), run2 = fbm(uv * vec2(90.0, 6.0) + 4.0, vec2(90.0, 6.0));',
+      '  s.h = n * 0.02 + fine * 0.0016 - seam * 0.004 + (b.z - 0.5) * 0.003; vec3 c = mix(lin(vec3(0.44, 0.605, 0.535)), lin(vec3(0.60, 0.745, 0.665)), clamp(n * 0.8 + run * 0.5 - 0.15, 0.0, 1.0)); c = mix(c, lin(vec3(0.28, 0.32, 0.265)), smoothstep(0.54, 0.76, run) * 0.5); c = mix(c, lin(vec3(0.72, 0.83, 0.765)), smoothstep(0.55, 0.8, run2) * 0.4);',
+      '  s.col = c * (0.93 + 0.14 * b.z) * (0.9 + 0.2 * fine) * (1.0 - seam * 0.3); s.rough = 0.74 + 0.12 * fine; s.metal = 0.0; s.ao = 1.0 - seam * 0.25; return s; }'
+    ],
+    ashlar: [   // big granite blocks left rough on the face, a hundred and more winters old
+      'Surf surf(vec2 uv){ Surf s; vec2 ed, sz; vec3 b = blocks(uv, 8.0, 3.0, 0.6, 0.0, ed, sz); float jd = min(ed.x, ed.y) * SIZE + (fbm3(uv * 48.0, vec2(48.0)) - 0.5) * 0.014, m = smoothstep(0.004, 0.016, jd), face = fbm(uv * 22.0 + b.z * 31.0, vec2(22.0)), chip = ridge(uv * vec2(26.0, 20.0) + b.z * 7.0, vec2(26.0, 20.0)), gr = vn(uv * 520.0, vec2(520.0)), k = h21(vec2(b.z * 67.0, 4.0));',
+      '  s.h = m * (0.014 + face * 0.034 + chip * 0.012 + (b.z - 0.5) * 0.01) + gr * 0.0008; vec3 c = mix(lin(vec3(0.505, 0.49, 0.46)), lin(vec3(0.66, 0.635, 0.59)), b.z); c = mix(c, lin(vec3(0.60, 0.515, 0.455)), step(0.72, k) * 0.7); c = mix(c, lin(vec3(0.42, 0.42, 0.405)), step(k, 0.2) * 0.8);',
+      '  float run = fbm(uv * vec2(24.0, 2.0) + 5.0, vec2(24.0, 2.0)); c *= (0.80 + 0.36 * face) * (0.88 + 0.2 * gr) * (0.9 + 0.16 * chip) * (1.0 - 0.3 * smoothstep(0.52, 0.8, run)); s.col = mix(lin(vec3(0.60, 0.58, 0.54)) * (0.75 + 0.3 * gr), c, m); s.rough = 0.92; s.metal = 0.0; s.ao = mix(0.5, 1.0, smoothstep(0.0, 0.03, jd)) * (0.8 + 0.2 * face); return s; }'
     ],
     steel: [   // cast steel, left out in the weather
       'Surf surf(vec2 uv){ Surf s; float n = fbm(uv * 5.0, vec2(5.0)), gr = fbm(uv * 60.0, vec2(60.0)), st = fbm(uv * vec2(16.0, 2.0) + 3.0, vec2(16.0, 2.0)); s.h = gr * 0.0012 + n * 0.0006; s.col = vec3(0.50, 0.51, 0.52) * (0.78 + 0.34 * n) * (0.9 + 0.2 * gr) * (1.0 - 0.3 * smoothstep(0.5, 0.85, st)); s.rough = 0.46 + 0.2 * gr; s.metal = 0.72; s.ao = 0.8 + 0.2 * gr; return s; }'
@@ -675,7 +685,7 @@
   };
   // the ground: grass, with walks, roads and beds laid over it from the pictures of the map (uMapA, uMapB)
   const F_GROUND = [
-    'uniform sampler2D uMapA; uniform sampler2D uMapB; uniform sampler2D uMapL; uniform float uSize[NL]; uniform float uGL[8]; uniform vec3 uGrassT; uniform float uLeafy; uniform float uLeafL;\n#ifdef FARLAND\nuniform sampler2D uFarMap; uniform vec4 uFarBox;\n#endif',
+    'uniform sampler2D uMapA; uniform sampler2D uMapB; uniform sampler2D uMapL; uniform float uSize[NL]; uniform float uGL[8]; uniform vec3 uGrassT; uniform vec3 uPaveT; uniform float uLeafy; uniform float uLeafL;\n#ifdef FARLAND\nuniform sampler2D uFarMap; uniform vec4 uFarBox;\n#endif',
     'float cov(float v){ return smoothstep(0.42, 0.58, v); }',
     'void gl2(int i, float k, vec2 dx, vec2 dy){ if (k <= 0.004) return; float L = uGL[i], z = uSize[int(L + 0.5)]; lay(L, vWPos.xz / z, dx / z, dy / z, k); }',
     'void ground(){ vec2 dx = dFdx(vWPos.xz), dy = dFdy(vWPos.xz); float dist = distance(vWPos, cameraPosition); vec2 q = (vWPos.xz - uWorld.xy) * uWorld.zw; vec4 a = vec4(0.0), b = vec4(0.0); if (q.x > 0.0 && q.y > 0.0 && q.x < 1.0 && q.y < 1.0) { a = texture2D(uMapA, q); b = texture2D(uMapB, q); b.a = texture2D(uMapL, q).r; }',
@@ -690,7 +700,7 @@
     '  gl2(5, turfK, dx, dy); if (bed > 0.0) { gl2(4, bed, dx, dy); gCol *= mix(1.0, 0.9 + 0.2 * mac2, bed); }',
     // the worn, darker edge where grass meets a walk
     '  float edge = max(max(a.r, a.g), max(a.b, b.b)); float worn = smoothstep(0.16, 0.42, edge) * (1.0 - cov(edge)); gCol = mix(gCol, gCol * vec3(0.62, 0.54, 0.44), worn * 0.8); gAO *= 1.0 - worn * 0.25;',
-    '  gl2(6, pave, dx, dy); gl2(2, conc, dx, dy); gl2(1, blue, dx, dy); if (asp > 0.0) { float kerb = asp * (1.0 - smoothstep(0.66, 0.74, a.b)); gl2(3, asp, dx, dy); gl2(2, kerb, dx, dy); gAO *= 1.0 - 0.45 * asp * smoothstep(0.66, 0.74, a.b) * (1.0 - smoothstep(0.74, 0.95, a.b)); }',
+    '  gl2(6, pave, dx, dy); gCol *= mix(vec3(1.0), uPaveT, pave); gl2(2, conc, dx, dy); gl2(1, blue, dx, dy); if (asp > 0.0) { float kerb = asp * (1.0 - smoothstep(0.66, 0.74, a.b)); gl2(3, asp, dx, dy); gl2(2, kerb, dx, dy); gAO *= 1.0 - 0.45 * asp * smoothstep(0.66, 0.74, a.b) * (1.0 - smoothstep(0.74, 0.95, a.b)); }',
     '  float hard = max(max(pave, asp), max(conc, blue)); gCol *= mix(1.0, mix(0.84, 1.1, mac) * mix(0.93, 1.06, mac3), hard); if (hard > 0.0 && lf > 0.02) { float lz = uSize[int(uLeafL + 0.5)]; vec2 luv = vWPos.zx / lz * 1.07; vec4 l1 = textureGrad(uCol, vec3(luv, uLeafL), dx.yx / lz, dy.yx / lz); float th = 1.0 - lf * 0.36 * mac3, m = smoothstep(th, th + 0.02, l1.a) * hard * (1.0 - smoothstep(12.0, 40.0, dist) * 0.7); gCol = mix(gCol, l1.rgb * l1.rgb, m); }',
     '}'
   ].join('\n');
@@ -778,6 +788,22 @@
         (o.wet ? ' { vec3 rr = reflect(normalize(vWPos - cameraPosition), inverseTransformDirection(normal, viewMatrix)); float op = smoothstep(0.45, 0.85, gSky), ln = (0.02 + 0.62 * texture2D(uNoise, normalize(rr.xz + 1e-4) * 0.27 + 0.5).x) * mix(1.0, 0.3, op); reflectedLight.indirectSpecular *= mix(mix(vec3(0.045, 0.05, 0.036), vec3(0.2, 0.21, 0.2), op), vec3(0.72), smoothstep(ln - 0.05, ln + 0.07, rr.y)); }' : '') +
         (ROOMS.length ? ' asRoom(vWPos, gWN); reflectedLight.indirectDiffuse = reflectedLight.indirectDiffuse * gRoom + diffuseColor.rgb * gLamp * gAO * (1.0 + 1.4 * metalnessFactor); reflectedLight.indirectSpecular *= gRoom;' : ''));
       let trans = 'totalEmissiveRadiance += 0.0;';
+      if (o.sea) {   // a harbor: short waves from the wind and longer ones under them. Close by each one is drawn; further off they melt into a slope that varies more and more, which stretches what is mirrored and breaks the sun up into a path of glitter
+        if (o.mirror) Object.assign(sh.uniforms, o.mirror); sh.uniforms.uWake = S.uWake; f = rep(f, 'void main() {', ['uniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn; uniform vec4 uMirP; vec2 gSl; float gVar, gFoam = 0.0; uniform vec4 uWake[2];',
+          'vec2 wv(vec2 p, vec2 d, float l, float s, float t){ vec2 q = vec2(dot(p, d), dot(p, vec2(-d.y, d.x)) * 0.45) / l - vec2(t * sqrt(1.56 / l), 0.0); float k = 0.18; vec2 e = vec2(0.03, 0.0); float a = texture2D(uNoise, q * k).r, b = texture2D(uNoise, q * k + e.xy).r, c = texture2D(uNoise, q * k + e.yx).r; vec2 g = vec2(b - a, (c - a) * 0.45) * 9.0 * s; return (d * g.x + vec2(-d.y, d.x) * g.y); }', 'void main() {'].join('\n'));
+        f = rep(f, '#include <normal_fragment_maps>', ['#include <normal_fragment_maps>', '{ vec3 vd = cameraPosition - vWPos; float ds = length(vd); vd /= ds; vec2 wp = vWPos.xz; float px = ds * uMirP.z / max(vd.y, 0.02), gust = mix(0.62, 1.25, smoothstep(0.3, 0.7, texture2D(uNoise, wp * 0.0021 + uTime * 0.0008).r));',
+          ' float k0 = 1.0 - smoothstep(9.0, 60.0, px), k1 = 1.0 - smoothstep(3.0, 22.0, px), k2 = 1.0 - smoothstep(1.0, 7.0, px), k3 = 1.0 - smoothstep(0.25, 1.8, px); gSl = (wv(wp, vec2(0.864, -0.503), 26.0, 0.075, uTime) * k0 + wv(wp, vec2(0.622, -0.783), 9.0, 0.10, uTime) * k1 + wv(wp, vec2(0.979, -0.202), 3.3, 0.10, uTime) * k2 + wv(wp, vec2(0.352, -0.936), 1.15, 0.085, uTime) * k3 + wv(wp, vec2(0.906, 0.423), 0.42, 0.06, uTime) * k3) * gust;',
+          ' for (int i = 0; i < 2; i++) { vec4 bk = uWake[i]; vec2 dq = wp - bk.xy; float al = -dot(dq, bk.zw) / max(dot(bk.zw, bk.zw), 1e-4) * length(bk.zw), sp = length(bk.zw); if (sp < 0.1 || al < -24.0) continue; vec2 bd = bk.zw / sp; float la = dot(dq, vec2(-bd.y, bd.x)), ab = abs(la), fr = clamp(sp / 5.0, 0.0, 1.0), tn = texture2D(uNoise, wp * 0.045 + uTime * 0.01).r * 0.6 + texture2D(uNoise, wp * 0.21).g * 0.6;',
+          '  float wd = 3.4 + max(al, 0.0) * 0.045, st = smoothstep(17.0, 21.0, al) * exp(-max(al - 20.0, 0.0) / 70.0) * exp(-la * la / (wd * wd)), arm = 0.34 * (al + 19.0), ar = exp(-pow((ab - arm - 1.2) / (0.7 + 0.03 * max(al + 19.0, 0.0)), 2.0)) * smoothstep(-19.0, -15.0, al) * exp(-max(al + 19.0, 0.0) / 60.0); gFoam += fr * (st * smoothstep(0.30, 0.75, tn + 0.25 * st) + ar * smoothstep(0.35, 0.8, tn + 0.2)); gSl += fr * bd.yx * vec2(-1.0, 1.0) * sign(la) * ar * 0.16; }',
+          ' gVar = (0.0012 + 0.0022 * (1.0 - k0) + 0.0042 * (1.0 - k1) + 0.0046 * (1.0 - k2) + 0.0048 * (1.0 - k3)) * gust * gust; normal = normalize((viewMatrix * vec4(-gSl.x, 1.0, -gSl.y, 0.0)).xyz); }'].join('\n'));
+        trans = ['{ vec3 vd = normalize(cameraPosition - vWPos), wn = normalize(vec3(-gSl.x, 1.0, -gSl.y)), rc = reflectedLight.indirectSpecular; float nf = max(vd.y, 0.004), sg = sqrt(gVar); vec2 aw = normalize(vd.xz + 1e-5);',
+          // how much is mirrored, averaged over the slopes too small to draw: a rough sea is never a perfect mirror, even at the horizon
+          ' float fr = 0.02 + 0.98 * pow(1.0 - clamp(max(dot(wn, vd), 0.0) + sg * 0.55, 0.0, 1.0), 5.0) / (1.0 + 11.0 * sg); vec3 sky = uSunCol * max(uSunDir.y, 0.0) * gShade * 0.30 + rc * 0.5;',
+          ' if (uMirOn > 0.5) { vec4 mp = uMirM * vec4(vWPos, 1.0); vec2 mu = mp.xy / mp.w, of = vec2(dot(gSl, vec2(-aw.y, aw.x)) * nf, dot(gSl, aw) + 0.5 * sg) * 2.0 * uMirP.xy; float jt = ign(gl_FragCoord.xy) - 0.5, ws = 0.0; rc = vec3(0.0); for (int i = 0; i < 11; i++) { float g = (float(i) - 5.0 + jt) * 0.36, w = exp(-g * g * 0.5); rc += w * texture2D(uMir, clamp(mu + of + vec2(g * sg * nf, g * sg) * 2.0 * uMirP.xy, 0.002, 0.998)).rgb; ws += w; } rc /= ws; }',
+          ' vec3 deep = vec3(0.026, 0.044, 0.040) * sky * (1.0 + 2.2 * clamp(dot(gSl, -aw) + 0.02, 0.0, 0.3)), hv = normalize(vd + uSunDir); vec2 hs = -hv.xz / max(hv.y, 0.05) - gSl;',
+          ' float v2 = gVar + 0.0009, gp = exp(-dot(hs, hs) / (2.0 * v2)) / (6.2832 * v2), hf = 0.02 + 0.98 * pow(1.0 - max(dot(hv, vd), 0.0), 5.0); vec3 glit = uSunCol * gShade * hf * gp / (4.0 * max(nf, 0.06) * pow(max(hv.y, 0.2), 4.0)) * 0.32;',
+          ' outgoingLight = mix(deep * (1.0 - fr) + rc * fr + min(glit, vec3(26.0)), (sky * 0.75 + uSunCol * gShade * max(uSunDir.y, 0.0) * 0.22) * 0.9, clamp(gFoam, 0.0, 0.9)) + totalEmissiveRadiance; }'].join('\n');
+      } else
       if (o.mirror) {   // look the reflection up in the picture drawn from under the water (vista.js); each ripple tilts it, and beyond the ripples you can make out it is drawn out downwards
         Object.assign(sh.uniforms, o.mirror); f = rep(f, '#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\nuniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn; uniform vec4 uMirP; varying float vCalm;'); v = v.replace('#include <common>', '#include <common>\nattribute float aCalm; varying float vCalm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCalm = aCalm;');
         trans = ['if (uMirOn > 0.5 && vCalm > 0.01) { vec3 vd = cameraPosition - vWPos; float ds = length(vd); vd /= ds; float am = mix(0.052, 0.013, smoothstep(0.4, 1.0, vCalm)), nv = max(vd.y, 0.004); vec2 aw = normalize(vd.xz + 1e-5);',
@@ -794,10 +820,10 @@
       if (miss.length) console.warn('explore: material patch missed', miss);
       sh.vertexShader = v; sh.fragmentShader = f;
     };
-    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.wet, o.mirror ? 1 : 0, o.petal ? 1 : 0, o.worldN, o.vert ? o.vert[1].length : 0]);
+    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.wet, o.sea ? 1 : 0, o.mirror ? 1 : 0, o.petal ? 1 : 0, o.worldN, o.vert ? o.vert[1].length : 0]);
     return mat;
   }
-  S.patch = patch;
+  S.patch = patch; S.uWake = { value: null };   // boats under way: where each is, and how fast it goes which way (x and z in the world, metres and metres a second)
 
   /* ---------- the materials ---------- */
   const mats = {}, sheets = {};
@@ -809,6 +835,7 @@
     else if (key === 'solid') m = patch(std({ roughness: 1, metalness: 1, vertexColors: true, side: THREE.DoubleSide }), { mode: 'solid' });
     else if (key === 'ground') m = patch(std({ roughness: 1, metalness: 0 }), { mode: 'ground', spec: 0.35 });
     else if (key === 'ivy') { m = patch(std({ map: sheets.ivy || (sheets.ivy = ivySheet()), roughness: 0.55, metalness: 0, vertexColors: true, side: THREE.DoubleSide, alphaTest: 0.4, alphaToCoverage: true }), { ivy: 1, cut: 256, crown: 0.35 }); m.envMapIntensity = 0.8; }
+    else if (key === 'clear') m = patch(std({ color: 0x223029, roughness: 0.05, metalness: 0, transparent: true, depthWrite: false, side: THREE.DoubleSide }), { key: 'clear', frag: ['', ' { float fz = pow(1.0 - abs(dot(normalize(cameraPosition - vWPos), gWN)), 3.0); diffuseColor.a = mix(0.14, 0.8, fz); }'] });   // sheet glass you see through: T.clear() in build.js
     mats[key] = m; m.name = key; return m;
   };
   S.crown = (kind, far) => { const id = 'c' + kind + (far && kind !== 4 ? 'f' : ''); return sheets[id] || (sheets[id] = crownSheet(kind, far)); };
@@ -817,7 +844,7 @@
   // names: the surfaces this place wears. ground: which of them lie on the ground, in the order lawn, bluestone, concrete, asphalt, mulch, turf, brick
   S.init = (three, renderer, quality, names) => {
     THREE = three; R = renderer; Q = quality; window.ASKit = window.ASKit || EX.kit;
-    U.uNoise.value = nz = noiseTex();
+    U.uNoise.value = nz = noiseTex(); S.uWake.value = [new THREE.Vector4(0, 0, 0, 0), new THREE.Vector4(0, 0, 0, 0)];
     U.uSunDir.value = new THREE.Vector3(0.4, 0.4, 0.6).normalize(); U.uSunCol.value = new THREE.Color(1, 0.9, 0.8);
     U.uFog.value = new THREE.Vector4(0.0006, 0.02, 0, 1); U.uFogCol.value = new THREE.Color(0.6, 0.7, 0.8); U.uFogSun.value = new THREE.Color(1, 0.8, 0.6);
     U.uLit.value = new THREE.Vector3(0.3, 1, 1); U.uShNM.value = new THREE.Matrix4(); U.uShFM.value = new THREE.Matrix4(); U.uShP.value = new THREE.Vector4(0.0007, 0.0007, 0.03, 0.3);
@@ -839,6 +866,6 @@
       uTab: { value: tt },
       uWCol: { value: w[0].texture }, uWNrm: { value: w[1].texture }, uTrimL: { value: S.layer.trim }
     };
-    S.gu = { uMapA: { value: null }, uMapB: { value: null }, uMapL: { value: null }, uGL: { value: ['lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'gravel'].map(n => S.layer[n] || 0) }, uGrassT: { value: new V3(1, 1, 1) }, uLeafy: { value: 1 }, uLeafL: { value: S.layer.leaves || 0 } }; Object.assign(S.gu, S.farland);
+    S.gu = { uMapA: { value: null }, uMapB: { value: null }, uMapL: { value: null }, uGL: { value: ['lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'gravel'].map(n => S.layer[n] || 0) }, uGrassT: { value: new V3(1, 1, 1) }, uPaveT: { value: new THREE.Vector3(1, 1, 1) }, uLeafy: { value: 1 }, uLeafL: { value: S.layer.leaves || 0 } }; Object.assign(S.gu, S.farland);
   };
 })(typeof self !== 'undefined' ? self : this);

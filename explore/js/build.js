@@ -55,6 +55,10 @@
       const id = Math.floor((x - W[0]) / CELL) + '_' + Math.floor((y - W[2]) / CELL);
       return T.cells[id] || (T.cells[id] = { w: new Walls(), b: new K.Builder(detail), far: x < W[0] || x > W[1] || y < W[2] || y > W[3] });
     };
+    // a boat, say: something modelled round its own middle that place.js moves about (live)
+    T.mover = id => (T.cells['move:' + id] = T.cells['move:' + id] || { w: new Walls(), b: new K.Builder(detail) });
+    // sheets of glass you can see through, all in one
+    T.clear = () => (T.cells.clear = T.cells.clear || { w: new Walls(), b: new K.Builder(detail), far: 1 }).b;
   };
   const TP = EX.Town.prototype;
 
@@ -404,8 +408,14 @@
   // the buildings of the city past the survey (far.json), as plain blocks: [foot, height, style, outline as steps], in half metres
   TP.beyond = function (list, bridges) {
     const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete'], C2 = 700, cells = {};
+    if (T.detail < 1 && list.length > 4500) list = list.slice(0, 4500);   // the ones that matter most come first
     list.forEach((q, no) => {
       const base = q[0] / 2, h = q[1] / 2, ring = []; let x = 0, y = 0; for (let i = 3; i < q.length; i += 2) { x += q[i] / 2; y += q[i + 1] / 2; ring.push([x, y]); } const r = ringArea(ring) < 0 ? ring.reverse() : ring;
+      if (q[2] >= 10) {   // the spire (10 + 1) or dome (10 + 2) on a tower: its outline, drawn in to a point
+        const c = cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] || (cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] = T.cells['far' + Math.floor(x / C2) + '_' + Math.floor(y / C2)] = { w: new Walls(), b: new K.Builder(0), far: true }), b = c.b, m = q[2] === 12 ? 5 : 1; let cx = 0, cy = 0; r.forEach(p => { cx += p[0] / r.length; cy += p[1] / r.length; }); b.set(q[2] === 12 ? 'lead' : no % 3 ? 'slate' : 'patina'); b.tint(q[2] === 12 ? 1 : 0.9);
+        for (let k = 0; k < m; k++) { const f = t => m > 1 ? Math.cos(t / m * Math.PI / 2) : 1 - t, z = t => base + h * (m > 1 ? Math.sin(t / m * Math.PI / 2) : t), a = f(k), e = f(k + 1), ya = z(k), ye = z(k + 1), P = (p, s, y) => [cx + (p[0] - cx) * s, y, -(cy + (p[1] - cy) * s)]; r.forEach((p, i) => { const s = r[(i + 1) % r.length]; if (e < 0.02) b.tri(...P(p, a, ya), ...P(s, a, ya), cx, ye, -cy); else b.quad(...P(p, a, ya), ...P(s, a, ya), ...P(s, e, ye), ...P(p, e, ye)); }); }
+        return;
+      }
       const id = 'far' + Math.floor(x / C2) + '_' + Math.floor(y / C2), c = cells[id] || (cells[id] = T.cells[id] = { w: new Walls(), b: new K.Builder(0), far: true }), R = K.RNG(no * 7919 + 5), st = ST[q[2]], sid = S.styleId(st), A = S.FA[st], v = R.range(0.58, 0.92), tint = A.wall === 'brick' ? R.pick(BRICKS).map(k => k * v * 1.15) : [v, v * R.range(0.95, 1), v * R.range(0.86, 0.98)], seed = R();
       r.forEach((p, i) => { const e = r[(i + 1) % r.length], L = Math.hypot(e[0] - p[0], e[1] - p[1]); if (L < 0.4) return; const LL = L < 3 ? 0 : L; c.w.poly([[p[0], base - 3, -p[1]], [e[0], base - 3, -e[1]], [e[0], base + h, -e[1]], [p[0], base + h, -p[1]]], [(e[1] - p[1]) / L, 0, (e[0] - p[0]) / L], [[0, -3, LL, h], [L, -3, LL, h], [L, h, LL, h], [0, h, LL, h]], sid, seed, tint); });
       c.b.set(A.roof); c.b.tint(0.85 + 0.25 * seed); T.lid(c.b, [r], base + h - 0.4);
@@ -435,7 +445,9 @@
       const c = T.cells[id], w = c.w.i.length ? c.w.done() : null, s = EX.joinSolid(c.b); cells.push({ id, far: c.far, walls: w, solid: s });
       [w, s].forEach(o => { if (o) for (const k in o) transfer.push(o[k].buffer); });
     });
-    const solid = new Float32Array(T.solidWalls.length * 4); T.solidWalls.forEach((e, i) => solid.set(e, i * 4)); transfer.push(solid.buffer);
-    return { cells, solid, passages: T.passages, doors: T.doors, lamps: T.lamps || [], decks: T.decks || [], labels: T.labels || [], flags: T.flags || [], jets: T.jets || [], transfer };
+    const solid = new Float32Array(T.solidWalls.length * 4); T.solidWalls.forEach((e, i) => solid.set(e.slice(0, 4), i * 4)); transfer.push(solid.buffer);
+    // a wall may say from what height to what height it stands ([x0, y0, x1, y1, low, high]): then you can pass under it, or over
+    const some = T.solidWalls.some(e => e.length > 4), solidH = some ? new Float32Array(T.solidWalls.length * 2) : null; if (some) T.solidWalls.forEach((e, i) => { solidH[i * 2] = e.length > 4 ? e[4] : -1e5; solidH[i * 2 + 1] = e.length > 5 ? e[5] : 1e5; });
+    return { cells, solid, solidH, passages: T.passages, doors: T.doors, lamps: T.lamps || [], decks: T.decks || [], labels: T.labels || [], flags: T.flags || [], jets: T.jets || [], transfer };
   };
 })(typeof self !== 'undefined' ? self : this);
