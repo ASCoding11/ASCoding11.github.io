@@ -391,3 +391,11 @@ body:has(#count.on) #radioTag{opacity:0!important}
 @media (orientation:landscape){ body.touch.phone #subs{position:fixed;left:calc(12px + env(safe-area-inset-left));bottom:14px;width:calc(100vw - min(400px,48vw) - 42px - env(safe-area-inset-left) - env(safe-area-inset-right))} body.touch.phone #callout{opacity:0} }
 @media (orientation:portrait){ body.touch.phone #subs{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));width:auto} body.touch.phone:has(#subs div) :is(#tl,#tr,#minimap,#objective,#here,#way,#touch){opacity:0} }
 body.touch.phone #radioTag,body:has(#choice.on) #radioTag{opacity:0!important}
+body.phone #radioTag{opacity:0!important}
+/* a low window on a computer (a laptop's browser is some 620 px high inside): the phone and the title fit in it */
+body:not(.touch) #tel{height:min(606px,calc(100vh/var(--ui,1) - 40px));bottom:min(26px,2.6vh)}
+@media (max-height:600px){ body:not(.touch) #tel .big{font-size:50px;margin-top:0} body:not(.touch) #tel h3{margin-top:2px} }
+@media (min-width:761px) and (min-height:481px) and (max-height:700px){ .title{gap:clamp(14px,3vh,24px)!important} .title .wm{width:min(300px,42vh)} .title .menu .btn,.title .menu a.btn{min-height:min(44px,6.6vh);padding-top:4px;padding-bottom:4px} }
+@media (min-width:761px) and (min-height:481px) and (max-height:600px){ .title p{display:none} }
+@media (max-height:640px){ body:not(.touch):has(#card.on) :is(#here,#place){opacity:0!important} }
+@media (min-width:761px) and (min-height:481px) and (max-height:700px){ #mapPick:has(#mpTurns:not(:empty):not([hidden])) #mpPic{display:none} body:not(.touch) #card{top:calc(var(--t) + min(212px,34vh))} }
