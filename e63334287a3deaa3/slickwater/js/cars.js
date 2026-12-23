@@ -245,14 +245,16 @@
     if (S) { if (l < 2 && h.s < 0 && freeS.length) { h.s = freeS.pop(); S.setGeometryIdAt(h.s, D.s); S.setVisibleAt(h.s, true); } else if (l >= 2 && h.s >= 0) { S.setVisibleAt(h.s, false); freeS.push(h.s); h.s = -1; } }
     if (h.who >= 0) seatOf(h, l); if (on) place(h);
   };
-  var _m = new T.Matrix4(), _m2 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(SC, SC, SC), ONE = new T.Vector3(1, 1, 1);
+  var _m = new T.Matrix4(), _m2 = new T.Matrix4(), _q = new T.Quaternion(), _e = new T.Euler(), _p = new T.Vector3(), _s = new T.Vector3(SC, SC, SC), ONE = new T.Vector3(1, 1, 1), _r3 = new T.Vector3();
   function place(h) {   // (h.m: without the scale of the stored numbers)
     _m.copy(h.m).scale(_s); O.setMatrixAt(h.i, _m); G.setMatrixAt(h.i, _m); if (h.s >= 0) { S.setMatrixAt(h.s, _m); S._matricesTexture.needsUpdate = true; }
     O._matricesTexture.needsUpdate = G._matricesTexture.needsUpdate = true; if (h.w) rims(h);
     if (h.p >= 0) { var se = h.K.seat, R2 = RIDERS[h.kind]; _m2.makeTranslation(R2 ? 0 : se[0], R2 ? R2.hip : se[1], se[2]); _m.multiplyMatrices(h.m, _m2).scale(_s); O.setMatrixAt(h.p, _m); }
   }
+  // a helicopter's two rotors are one shape that turns round x: lying flat on the mast, and small and faster on the tail
+  function rotors(h, W) { for (var k = 0; k < h.w.length; k++) { var a = W[k], s = SC * a[3]; if (a[4]) { _e.set(h.turn % 6.2832, 0, Math.PI / 2, 'ZYX'); } else _e.set((h.turn * 5.3) % 6.2832, 0, 0, 'YXZ'); _m2.compose(_p.set(a[0], a[1], a[2]), _q.setFromEuler(_e), _r3.set(s, s, s)); _m.multiplyMatrices(h.m, _m2); O.setMatrixAt(h.w[k], _m); } }
   function rims(h) {
-    var W = h.K.wheelAt; for (var k = 0; k < h.w.length; k++) { var a = W[k], r = a[0] < 0; _e.set(r ? -h.turn : h.turn, (a[2] > 0.3 ? h.steer * (a[3] == null ? 1 : a[3]) : 0) + (r ? Math.PI : 0), 0, 'YXZ'); _m2.compose(_p.set(a[0], a[1] + h.lift[k], a[2]), _q.setFromEuler(_e), _s); _m.multiplyMatrices(h.m, _m2); O.setMatrixAt(h.w[k], _m); }
+    var W = h.K.wheelAt; if (h.K.air) return rotors(h, W); for (var k = 0; k < h.w.length; k++) { var a = W[k], r = a[0] < 0; _e.set(r ? -h.turn : h.turn, (a[2] > 0.3 ? h.steer * (a[3] == null ? 1 : a[3]) : 0) + (r ? Math.PI : 0), 0, 'YXZ'); _m2.compose(_p.set(a[0], a[1] + h.lift[k], a[2]), _q.setFromEuler(_e), _s); _m.multiplyMatrices(h.m, _m2); O.setMatrixAt(h.w[k], _m); }
   }
   C.put = function (h, x, y, z, yaw, pitch, roll) { h.m.compose(_p.set(x, y, z), _q.setFromEuler(_e.set(pitch || 0, yaw, roll || 0, 'YXZ')), ONE); if (h.lvl < 4) place(h); };
   C.wheels = function (h, steer, turn, lift) { h.steer = steer; h.turn = turn; if (lift) for (var i = 0; i < lift.length; i++) h.lift[i] = lift[i]; };   // (before put)

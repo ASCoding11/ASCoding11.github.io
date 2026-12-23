@@ -47,10 +47,10 @@
   };
   var STAND = { duchess: 'muscle', armoured: 'van' };   // (until that one is in assets/cars)
   // which recorded engine it has (js/motor.js)
-  var ENGINE = { patrol: 'v8', patrolsuv: 'v8', sports: 'sport', muscle: 'v8', duchess: 'v8', pickup: 'v8', van: 'diesel', ambulance: 'diesel', foodtruck: 'diesel', boxtruck: 'diesel', armoured: 'diesel', bus: 'diesel', garbage: 'diesel', fire: 'diesel', motorbike: 'bike', ebike: 'bike' };
+  var ENGINE = { speedboat: 'boat', patrol: 'v8', patrolsuv: 'v8', sports: 'sport', muscle: 'v8', duchess: 'v8', pickup: 'v8', van: 'diesel', ambulance: 'diesel', foodtruck: 'diesel', boxtruck: 'diesel', armoured: 'diesel', bus: 'diesel', garbage: 'diesel', fire: 'diesel', motorbike: 'bike', ebike: 'bike' };
   V.type = function (kind) {
     var t = V.TYPES[kind], K = C.kinds[kind], k; if (t) return t; if (!K) { var al = V.ALIAS[kind], bk = al ? (C.kinds[al.kind] ? al.kind : STAND[al.kind]) : STAND[kind], bt = bk && V.type(bk); if (!bt) return null; t = V.TYPES[kind] = {}; for (k in bt) t[k] = bt[k]; if (al) for (k in al) if (k !== 'kind') t[k] = al[k]; t.as = kind; return t; } t = V.TYPES[kind] = {}; for (k in H0) t[k] = H0[k]; var li = V.ALIAS[kind], o = V.HANDLING[kind] || li && V.HANDLING[li.kind] || {}; for (k in o) t[k] = o[k]; if (li) for (k in li) if (k !== 'kind' && k !== 'hex') t[k] = li[k];   // (the story's own cars drive like the kind they're made from)
-    t.kind = kind; t.engine = ENGINE[kind] || V.ALIAS[kind] && ENGINE[V.ALIAS[kind].kind] || 'four'; t.name = K.name; t.len = K.L; t.wid = K.W; t.h = K.water ? 0.95 : K.H; t.water = K.water; t.wheelR = K.R; t.wb = K.wb; t.track = K.track; t.oz = K.oz || 0; t.seat = K.seat || [0.37, 0.5, -0.12]; t.doorZ = t.seat[2] + 0.28; t.hp = 100; t.P = t.kw * 850 / t.kg;
+    t.kind = kind; t.engine = ENGINE[kind] || V.ALIAS[kind] && ENGINE[V.ALIAS[kind].kind] || 'four'; t.name = K.name; t.len = K.L; t.wid = K.W; t.h = K.water ? 0.95 : K.H; t.water = K.water; t.air = K.air; t.wheelR = K.R; t.wb = K.wb; t.track = K.track; t.oz = K.oz || 0; t.seat = K.seat || [0.37, 0.5, -0.12]; t.doorZ = t.seat[2] + 0.28; t.hp = 100; t.P = t.kw * 850 / t.kg;
     t.cd = Math.max(0.0002, (t.P / t.top - 0.14) / (t.top * t.top)); t.kz2 = Math.pow(t.len * 0.285, 2); t.kx2 = Math.pow(t.wid * 0.36, 2); t.ky2 = Math.pow(t.len * 0.27, 2); t.k = Math.pow(2 * PI * t.hz, 2); t.d = 2 * t.damp * 2 * PI * t.hz;
     // circles that stand for the body when it bumps into things: four at the corners, two big ones at the ends, the sides between
     var r = Math.min(0.34, t.wid * 0.3), x = t.wid / 2 - r, z = t.len / 2 - r, R = t.wid / 2 - 0.02, B = t.ball = []; [z, -z].forEach(function (q) { B.push([x, q + t.oz, r], [-x, q + t.oz, r]); B.push([0, (Math.abs(q) + r - R) * (q > 0 ? 1 : -1) + t.oz, R]); });
@@ -206,6 +206,7 @@
   // ------------------------------------------------------------------ the simulation
   function one(v, dt) {
     if (v.hp < 34 || v.burning) ail(v, dt); if (v.rail) return; if (v.ty.water) { RP.Boats.sail(v, dt); bump(v, dt); RP.Boats.shore(v); sync(v); if (v.hit && !(v.driver && v.driver === RP.G.player)) v.hit = 0; return; }
+    if (v.ty.air) { RP.Helis.fly(v, dt); bump(v, dt); RP.Helis.walls(v); if (!v.air) people(v); sync(v); if (v.hit && !(v.driver && v.driver === RP.G.player)) v.hit = 0; return; }
     var idle = !v.driver && (!v.ctl || v.dead); if (v.asleep) { if (idle) return; v.asleep = false; }
     var sp = Math.hypot(v.vx, v.vz), n = sp * dt > 0.32 ? 2 : 1, h = dt / n; heights(v); for (var i = 0; i < n; i++) { drive(v, h); v.pos.x += v.vx * h; v.pos.z += v.vz * h; bump(v, h); } springs(v, dt); v.turn += (v.ctl && v.ctl.hand && sp > 1 ? 0 : v.v) * dt / v.ty.wheelR;
     v.softT = (v.softT || 0) - 1; if (v.softT < 0) { v.softT = 8; var m = sp > 2 && !v.air ? W.ground(v.pos.x, v.pos.z, v.pos.y + 0.5, 0.35).mat : 'stone'; v.soft = m === 'dirt' ? 0.74 : m === 'water' ? 0.6 : 1; }
@@ -237,7 +238,7 @@
   V.beams = function (x, z, r, out) { var n = 0, L = V.list; for (var i = 0; i < L.length && (n + 1) * 5 <= out.length; i++) { var v = L[i]; if (!v.h || !(v.h.l[0] > 0) || (v.bits & 96) === 96) continue; var P = v.rpos || v.pos, a = v.ryaw == null ? v.yaw : v.ryaw, f = v.ty.len / 2 + v.ty.oz, bx = P.x + Math.sin(a) * f, bz = P.z + Math.cos(a) * f; if (Math.abs(bx - x) > r || Math.abs(bz - z) > r) continue; out[n * 5] = bx; out[n * 5 + 1] = P.y + v.ty.h * 0.45; out[n * 5 + 2] = bz; out[n * 5 + 3] = a; out[n * 5 + 4] = v.ty.wid / 2; n++; } return n; };
   // what its lamps do to the street (night.js paints it): two pools of light in one beam, the glow of each lens, and the bar on a roof
   function shine(v, P, d) {
-    var N = RP.Night, l = v.h.l; if (!N || !N.glow || v.ty.water) return; var bar = l[8] > 0 || l[9] > 0, night = RP.night > 0.2; if (!bar && (!night || !(l[0] > 0 || l[1] > 0.1))) return;
+    var N = RP.Night, l = v.h.l; if (!N || !N.glow || v.ty.water) return; if (v.ty.air) return RP.Helis.shine(v, P); var bar = l[8] > 0 || l[9] > 0, night = RP.night > 0.2; if (!bar && (!night || !(l[0] > 0 || l[1] > 0.1))) return;
     var t = v.ty, a = v.ryaw == null ? v.yaw : v.ryaw, s = Math.sin(a), c = Math.cos(a), f = t.len / 2 + t.oz, k = t.len / 2 - t.oz, K = v.h.K, w = t.two ? 0 : K.head ? K.head[0] : t.wid * 0.37, y = P.y + (K.head ? K.head[1] : 0.8), w2 = t.two ? 0 : K.tail ? K.tail[0] : w, y2 = P.y + (K.tail ? K.tail[1] : 0.85), b = v.bits, i, m, n = t.two ? 1 : 2;
     if (night) {
       if (l[0] > 0 && (b & 96) !== 96 && d < 70) N.beam(P.x + s * f, y, P.z + c * f, s, c, 32, 0.34, 3.0, 2.8, 2.45);
@@ -273,8 +274,8 @@
     if (p.actor) p.actor.playFull('sitIdle', { fade: 0.2, loop: true, hold: true }); if (RP.Audio) RP.Audio.mech('close', p.pos); RP.emit('toast', v.ty.name); RP.emit('enter', v); return true;
   };
   V.exit = function (p, bail) {
-    var v = p.vehicle; if (!v) return; var c = Math.cos(v.yaw), s = Math.sin(v.yaw), ok = false, t = v.ty, L = [[1, t.doorZ], [-1, t.doorZ], [0, -t.len / 2 - 0.7 + t.oz], [0, t.len / 2 + 0.7 + t.oz]];
-    for (var i = 0; i < 4 && !ok && !t.water; i++) { var lx = L[i][0] * (t.wid / 2 + 0.5), lz = L[i][1], x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, v.pos.y + 1.2).y; if (Math.abs(g - v.pos.y) > 1.3) continue; v.box.off = true; var free = !W.blocked || !W.blocked(x, z, 0.33, g); v.box.off = false; if (free) { p.pos.set(x, g, z); ok = true; } }
+    var v = p.vehicle; if (!v) return; if (v.ty.air && v.air && !v.dead && p.alive !== false) { RP.emit('callout', RP.t('Land first')); return; } var c = Math.cos(v.yaw), s = Math.sin(v.yaw), ok = false, t = v.ty, L = [[1, t.doorZ], [-1, t.doorZ], [0, -t.len / 2 - 0.7 + t.oz], [0, t.len / 2 + 0.7 + t.oz]];
+    for (var i = 0; i < 4 && !ok && !t.water; i++) { var lx = L[i][0] * (t.wid / 2 + 0.5), lz = L[i][1], x = v.pos.x + lx * c + lz * s, z = v.pos.z - lx * s + lz * c, g = W.ground(x, z, v.pos.y + 1.2).y; if (Math.abs(g - v.pos.y) > 1.3) continue; v.box.off = true; var free = !W.blocked(x, g + 0.05, z, 0.33, 1.7); v.box.off = false; if (free) { p.pos.set(x, g, z); ok = true; } }
     if (t.water && !(ok = RP.Boats.land(v, p.pos))) { p.pos.set(v.pos.x + (t.wid / 2 + 0.5) * c + t.seat[2] * s, W.water - 0.4, v.pos.z - (t.wid / 2 + 0.5) * s + t.seat[2] * c); ok = true; }   // (ashore if there is a quay beside it, else over the side)
     if (!ok) p.pos.set(v.pos.x, v.pos.y + t.h, v.pos.z);   // shut in on every side: out through the roof
     if (p.actor) p.actor.root.rotation.set(0, v.yaw, 0);
@@ -283,7 +284,7 @@
   V.interact = function (p) { if (p.vehicle) return false; var v = V._near || V.near(p); if (!v && RP.Parked) v = RP.Parked.smash(p); return v ? V.enter(p, v) : false; };
   // the player at the wheel, each step (called by the player's own states)
   V.stepDriver = function (p, dt) {
-    var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}); q.throttle = I.move.y; q.steer = -I.move.x; q.brake = 0; q.hand = I.down('jump') ? 1 : 0; one(v, dt); v.stepped = true;
+    var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}); q.throttle = I.move.y; q.steer = -I.move.x; q.brake = 0; q.hand = I.down('jump') ? 1 : 0; if (v.ty.air) { q.lift = q.hand - (I.down('stealth') ? 1 : 0); q.hand = 0; } one(v, dt); v.stepped = true;
     if (v.hit > 1.6) { if (RP.Cam && RP.Cam.shake) RP.Cam.shake(Math.min(0.9, v.hit * 0.06)); if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, Math.min(2, v.hit * 0.18)); if (v.hit > 13) p.takeDamage((v.hit - 11) * 3, {}); } v.hit = 0; if (p.vehicle !== v) return;
     V.seat(v, 0, p.pos); p.pos.y -= 0.63 * ((p.actor && p.actor.height || 1.8) / 1.8) * 1.04; p.yaw = v.yaw; p.speed = 0; p.vel.set(v.vx, 0, v.vz); p.onGround = true; p.noise = Math.abs(v.v) > 2 ? 22 : 8;   // (the sitting clip's hips are 0.63 m above its root)
     if (I.pressed('enter') || I.pressed('interact') && !(RP.Use && RP.Use.best)) V.exit(p, true);
@@ -305,10 +306,12 @@
   }
   // the driver's hands on the wheel, feet to the pedals (after the actor's pose is made)
   V.pose = function (p) {
-    var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
+    var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); var lean = v.ty.air || v.ty.water;
+    if (lean) { v.g.updateMatrixWorld(true); a.root.quaternion.copy(v.g.quaternion); a.root.position.set(v.ty.seat[0], v.ty.seat[1] - 0.655 * ((a.height || 1.8) / 1.8), v.ty.seat[2]).applyMatrix4(v.g.matrixWorld); a.root.updateMatrixWorld(true); }   // (these heel over far enough to leave a level driver behind)
+    w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
     var vp = v.rpos || v.pos, vy = v.ryaw != null ? v.ryaw : v.yaw, c = Math.cos(vy), s = Math.sin(vy), se = v.ty.seat, fy = vp.y + se[1] - 0.26;
-    for (var i = 0; i < 2; i++) { var sd = i ? 'r' : 'l', lx = se[0] + (i ? -0.11 : 0.13), lz = se[2] + 0.76; _hl.set(vp.x + lx * c + lz * s, fy, vp.z - lx * s + lz * c); b['thigh_' + sd].getWorldPosition(_pl).add(_a.set(0, 1, 0.6).applyQuaternion(rq)); RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1); }
+    for (var i = 0; i < 2; i++) { var sd = i ? 'r' : 'l', lx = se[0] + (i ? -0.11 : 0.13), lz = se[2] + 0.76; if (lean) _hl.set(lx, se[1] - 0.26, lz).applyMatrix4(v.g.matrixWorld); else _hl.set(vp.x + lx * c + lz * s, fy, vp.z - lx * s + lz * c); b['thigh_' + sd].getWorldPosition(_pl).add(_a.set(0, 1, 0.6).applyQuaternion(rq)); RP.Chars.ikPole(b['thigh_' + sd], b['calf_' + sd], b['foot_' + sd], _hl, _pl, 1); }
     if (!p.aiming && !(p.hipT > 0)) { b.upperarm_r.getWorldPosition(_pl).add(_a.set(-0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_r, b.lowerarm_r, b.hand_r, _hr, _pl, 1); }
   };
 
