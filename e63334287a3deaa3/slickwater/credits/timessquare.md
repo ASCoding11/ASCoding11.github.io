@@ -4,6 +4,7 @@
 |---|---|---|
 | Outlines and heights of the buildings | [NYC Open Data](https://opendata.cityofnewyork.us/): 3D Building Model (2014), Building Footprints | free to use |
 | Checking where plazas, kerbs and roofs lie (nothing of it is in the game) | [New York State Orthoimagery](https://gis.ny.gov/orthoimagery) | public |
+| Comparing materials and street furniture around Eighth Avenue and 40th to 41st Street (looked at only; no picture of it is in the game) | [Panoramax](https://panoramax.xyz/) street photos | CC BY-SA 4.0 |
 | The photographs in some adverts (below) | StockSnap | CC0 |
 | Lettering on the screens | Google Fonts: Anton, Oswald, Bebas Neue, Pacifico, Lobster, Playfair Display, Abril Fatface, Montserrat, Righteous, Permanent Marker (Apache 2.0), Alfa Slab One, Archivo Black, Yellowtail (Apache 2.0), Cinzel, Josefin Sans, Bungee, Limelight, UnifrakturCook, Inter | SIL Open Font Licence unless noted; only pictures of the words are in the game |
 | The buildings, every other picture, every company, show and slogan | made for this game | ours |

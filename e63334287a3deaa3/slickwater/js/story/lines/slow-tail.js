@@ -31,9 +31,9 @@ fenn radio: It's Fenn.
 [wait 0.6]
 fenn radio: That was a test. We both failed.
   > Era una prueba. Reprobamos los dos.
-fenn radio: I've got ears in three places. Bring him past each one and keep him there a bit.
+fenn radio: I've got ears in three places. Bring him past each one and keep him there a while.
   > Tengo oídos en tres lugares. Pásalo por cada uno y mantenlo ahí un ratito.
-jonah: How long's a bit?
+jonah: How long's a while?
   > ¿Cuánto es un ratito?
 fenn radio: Till I say. He talks to himself. It helps.
   > Hasta que yo diga. Habla solo. Eso ayuda.
@@ -137,10 +137,16 @@ odell phone: You don't have to use it. Your father never did. He had better hand
 [do gun]
 
 == stairs chat
-fenn radio: Four of them on the stairs. The fuse box is by the trash cans. So's the fire escape.
-  > Son cuatro en la escalera. La caja de fusibles está junto a la basura. La escalera de incendios también.
+fenn radio: Two of them on the stairs. Two more further up, having noodles. Fuse box is by the trash cans.
+  > Dos en la escalera. Otros dos más arriba, comiendo fideos. La caja de fusibles está junto a la basura.
+fenn radio: So's the fire escape.
+  > Y la escalera de incendios.
 fenn radio: Or the front door. If you're the front door type.
   > O la puerta principal. Si eres de los de la puerta principal.
+
+== more bark
+guard: What's going on down there? I'd just got the chopsticks working!
+  > ¿Qué pasa allá abajo? ¡Ya les había agarrado el modo a los palillos!
 
 == dark bark once
 bastion radio: Lights are out. Is that form six? Has anyone got a form six?

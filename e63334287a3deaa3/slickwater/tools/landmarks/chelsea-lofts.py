@@ -50,5 +50,5 @@ G = collections.defaultdict(list)
 for o in out: G[(o['k'], int(o['c'][0] // 64), int(o['c'][1] // 64))].append(o)
 Q = [g[i:i + 4] for g in G.values() for i in range(0, len(g), 4)]
 with open(OUT, 'w') as f:
-    f.write("/* Made by tools/landmarks/chelsea-lofts.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind of front, storeys, sides on a street, what stands higher: [height, outline]]\n  RP.Villages.LOFTS = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n')
+    f.write("/* Made by tools/landmarks/chelsea-lofts.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind of front, storeys, sides on a street, what stands higher: [height, outline]]\n  RP.Villages.CHLOFTS = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n')
 print(len(D), 'in the data,', len(out), 'built in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter(o['r'][6] for o in out), collections.Counter(o['r'][5] for o in out))

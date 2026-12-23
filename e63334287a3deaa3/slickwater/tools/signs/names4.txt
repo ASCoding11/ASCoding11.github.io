@@ -1,11 +1,11 @@
 # ---- to wear
-clothes|*|Uni-Clothes|EVERYDAY WEAR|c|c|red/white/white
-clothes|*|Uni-Clothes|EVERYDAY WEAR|c|c|white/red/red
-clothes|*|Aitch & Emily|FASHION|l|c|white/red/red
-clothes|*|Zarafina|WOMAN · MAN · KIDS|z|c|white/black/black
-clothes|*|Forever 29|AGAIN THIS YEAR|m|c|yellow/black/black
-clothes|*|The Mind Gap|JEANS|z|c|navy/white/white
-clothes|*|Old Gravy|FAMILY FASHION|b|c|navy/white/white
+clothes|*|Tuesday Trousers|EVERYDAY WEAR|c|c|navy/white/white
+clothes|*|Tuesday Trousers|EVERYDAY WEAR|c|c|white/navy/navy
+clothes|*|Threadbare Minimum|FASHION|l|c|white/teal/teal
+clothes|*|Two Left Sleeves|WOMAN · MAN · KIDS|z|c|white/black/black
+clothes|*|Birthday Outfit|WEAR IT ANYWAY|m|c|pink/white/white
+clothes|*|Loose Thread|JEANS|z|c|navy/white/white
+clothes|*|Hand Me Ups|FAMILY FASHION|b|c|navy/white/white
 clothes|*|Rainbow Connection Fashions|$9.99 & UP|p|c|white/magenta/purple
 clothes|*|SALE SALE SALE|LAST DAYS (SINCE 1994)|a|p|yellow/red/red
 clothes|can les|Jean Machine Denim|JEANS · JACKETS|a|b|navy/yellow/white
@@ -32,7 +32,7 @@ boutique|fifth mad|Celestine Roy|PARIS|i|h|orange/brown/brown
 boutique|meat|Hook & Hide|APPAREL|b|h|black/white/white
 boutique|meat chelsea|Raw Denim Dept.|SELVEDGE|o|h|navy/white/white
 menswear|*|Murray's Better Menswear|SUITS $199|z|p|cream/brown/brown
-menswear|*|Brooks Cousins|SHIRTS · TIES · ADVICE|q|g|navy/gold/gold
+menswear|*|Stiff Collar & Co.|SHIRTS · TIES · ADVICE|q|g|navy/gold/gold
 menswear|*|Tux Deluxe|TUXEDO RENTAL|y|n|black/white/red
 menswear|les garment|Orchard Suit Exchange|WE MAKE A DEAL|a|p|yellow/navy/red
 vintage|*|Dead People's Clothes|VINTAGE|k|p|black/yellow/red
@@ -41,7 +41,7 @@ vintage|eastv les stm|Mothball Alley|USED CLOTHING|k|p|maroon/cream/cream
 vintage|*|Previously On Broadway|THRIFT|b|b|blue/white/yellow
 shoes|*|Heel The World|SHOES|t|c|white/black/black
 shoes|*|If The Shoe Fits|SHOES · BOOTS|b|c|red/white/white
-shoes|*|Foot Hocker|SNEAKERS|c|c|white/red/black
+shoes|*|Lace Invaders|SNEAKERS|c|c|black/yellow/white
 shoes|*|Sneaker Pimpernel|KICKS|c|c|black/lime/white
 shoes|*|Quickstep Shoe Co.|MEN · WOMEN|z|c|black/white/white
 shoes|vil les|Boot Camp Leather|BOOTS · BELTS|b|p|brown/yellow/yellow
@@ -53,7 +53,7 @@ leather|les|Ludlow Hide & Seek|LEATHER GOODS|k|p|brown/cream/cream
 leather|*|Bag Lady|HANDBAGS|t|c|white/black/black
 luggage|*|Discount Baggage Claim|LUGGAGE · BAGS · SCARVES|a|b|orange/white/yellow
 luggage|*|Emotional Baggage|LUGGAGE|c|c|red/white/white
-underwear|*|Victoria's Other Secret|LINGERIE|i|c|pink/white/white
+underwear|*|Unmentionables|LINGERIE|i|c|pink/white/white
 underwear|les|Orchard Corset Closet|FITTINGS|l|p|pink/maroon/maroon
 hats|*|Mad As A Hatter|HATS · CAPS|y|p|black/gold/gold
 hats|garment|Millinery Row Supply|FELTS · FEATHERS · FORMS|f|p|cream/maroon/maroon
@@ -81,7 +81,7 @@ wholesale|*|Kwik Import Export|SCARVES · HATS · UMBRELLAS|a|b|blue/yellow/whit
 costume|garment vil tsq|Halloween All Year Costumes|MASKS · WIGS|k|p|black/orange/purple
 uniform|garment les bow|Gotham Uniform Co.|CHEFS · NURSES · DOORMEN|o|p|navy/white/white
 wigs|*|House Of Wigs & Wonders|HUMAN HAIR|f|b|purple/pink/white
-cosmetics|*|Sephorable|MAKEUP|i|c|black/white/white
+cosmetics|*|Smudge Proof|MAKEUP|i|c|purple/white/white
 cosmetics|*|Lather Rinse Repeat|SOAP · CREAM|j|p|white/black/black
 cosmetics|soho vil nolita|Apothecarium|SINCE LAST YEAR|y|g|black/gold/gold
 cosmetics|*|Beauty & The Bleach|BEAUTY SUPPLY|a|b|magenta/white/yellow

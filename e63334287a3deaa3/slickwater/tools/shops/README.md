@@ -17,5 +17,17 @@
 Needs numpy and pyproj. If the tiles are made again, fronts are matched by where they stand, so most shops stay; a front that moved more than a metre and a half shows
 a street floor without shops until steps 2 and 4 are run again.
 
+Buildings made by hand (landmarks) are left out of the tiles, so a front there has no wall to show its shops on. SoHo's iron fronts (`V.IRON`, `V.GRAND`) are the exception:
+`js/city/shopfront.js` gives them back their shops and `js/city/shops.js` draws the glass between the columns. The rows of houses in the Villages don't have that yet.
+
 What the data can't tell: the register's column for the kind of business is scrambled (its "educational services" are shops), so it is only used for how many shops a lot has and
 which are empty; the kind comes from the restaurant list and Overture. Where nothing is known, a front that has a shop gets what is usual there.
+
+## The goods in the windows
+
+`windows.py` models 44 shop displays in code (no outside models, pictures or brands), renders them with Blender's Cycles and packs them:
+
+    python -I tools/shops/windows.py <work>/win [numbers ...]      # needs bpy, numpy, pillow; about 12 s a picture, DRY=1 only builds them
+    python -I tools/shops/windows.py <work>/win pack assets/tex    # windows.webp, windows.low.webp
+
+A picture is 3 m by 1.5; its number is the `display` of KINDS in `js/city/shopfront.js`, whose `S.WINDOW` puts it behind the glass. Check the lot with `node tests/shops-check.js`.

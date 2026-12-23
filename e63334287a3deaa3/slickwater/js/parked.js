@@ -15,17 +15,21 @@
   'use strict';
   var M = RP.M, W = RP.W, C = RP.Cars, V = RP.Vehicles, P = RP.Parked = { n: 0, shown: 0 };
   // how often each is seen at a kerb. Richer streets have more of the last ones
-  var MIX = { saloon: 20, crossover: 21, suv: 13, hatch: 12, minivan: 6, pickup: 5, van: 5, blackcar: 4, cab: 2, cabsuv: 3, muscle: 1.6, sports: 1.2 };
-  var ROOM = V.ROOM = { saloon: 6, cab: 6, patrol: 6, suv: 10, cabsuv: 8, patrolsuv: 8, hatch: 4, crossover: 7, blackcar: 6, pickup: 14, minivan: 12, sports: 2, muscle: 4, van: 30, ambulance: 10, foodtruck: 12, boxtruck: 60, bus: 20, garbage: 40, fire: 10, motorbike: 0, ebike: 0 };
+  var MIX = { saloon: 20, crossover: 21, suv: 13, hatch: 12, minivan: 6, pickup: 5, van: 5, blackcar: 4, cab: 2, cabsuv: 3, muscle: 1.6, sports: 1.2, scooter: 1.4 };
+  var ROOM = V.ROOM = { saloon: 6, cab: 6, patrol: 6, suv: 10, cabsuv: 8, patrolsuv: 8, hatch: 4, crossover: 7, blackcar: 6, pickup: 14, minivan: 12, sports: 2, muscle: 4, van: 30, ambulance: 10, foodtruck: 12, boxtruck: 60, bus: 20, garbage: 40, fire: 10, motorbike: 0, ebike: 0, scooter: 0, icecream: 12, tagtruck: 60, schoolbus: 20, topdeck: 20 };
   var kinds = [], sum = 0, tiles = [], all = {}, taken = {}, holes = [], boxes = [], SOLID = 60;
 
   function hash(x, z) { var n = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return n - Math.floor(n); }
   function choose(r) { r *= sum; for (var i = 0; i < kinds.length; i++) { r -= MIX[kinds[i]]; if (r < 0) return kinds[i]; } return kinds[0]; }
   function tileIn(t) {
     var A = t.props && t.props[3]; if (!A || !kinds.length || all[t.k]) return; var n = A.length / 6, L = [];
-    for (var i = 0; i < n; i++) { var x = A[i * 6], z = A[i * 6 + 2], id = Math.round(x * 4) + '_' + Math.round(z * 4); if (taken[id]) continue; var r = hash(x, z), q = hash(z, x), k = choose(r), yaw = A[i * 6 + 3] + (q - 0.5) * 0.045; L.push({ x: x + (q - 0.5) * 0.16, y: A[i * 6 + 1], z: z + (r - 0.5) * 0.16, yaw: yaw, k: k, r: r, q: q, id: id, h: null, box: null, t: t.k, gone: false }); }
+    for (var i = 0; i < n; i++) { var x = A[i * 6], z = A[i * 6 + 2], id = Math.round(x * 4) + '_' + Math.round(z * 4); if (taken[id]) continue; var r = hash(x, z), q = hash(z, x), k = choose(r), yaw = A[i * 6 + 3] + (q - 0.5) * 0.045 + (k === 'scooter' ? 0.95 : 0);   // (a scooter stands at a slant to the kerb)
+      L.push({ x: x + (q - 0.5) * 0.16, y: A[i * 6 + 1], z: z + (r - 0.5) * 0.16, yaw: yaw, k: k, r: r, q: q, id: id, h: null, box: null, t: t.k, gone: false }); }
+    L.forEach(function (c) { if (!C.has(c.k)) { c.want = c.k; c.lean = c.k === 'scooter' ? 0.95 : 0; c.k = first(c.q); c.yaw -= c.lean; } });
     all[t.k] = { t: t, L: L, at: 0 }; tiles.push(all[t.k]); P.n += L.length;
   }
+  // (until its own shapes are through, another car that is there stands in its place, and stays as long as you see it)
+  function first(r) { var L = kinds.filter(C.has); return L[Math.floor(r * 7919) % L.length] || 'saloon'; }
   function tileOut(t) { var o = all[t.k]; if (!o) return; o.L.forEach(hide); tiles.splice(tiles.indexOf(o), 1); P.n -= o.L.length; delete all[t.k]; }
   function hide(c) { if (c.h) { C.free(c.h); c.h = null; P.shown--; } soft(c); }
   function soft(c) { if (c.box) { W.drop(c.box); if (boxes.length < 200) boxes.push(c.box); c.box = null; } }
@@ -36,7 +40,8 @@
 
   // ------------------------------------------------------------------ each frame a part of them is looked at
   function look(c, cam) {
-    if (c.gone) return; var dx = c.x - cam.x, dz = c.z - cam.z, d = Math.sqrt(dx * dx + dz * dz + (c.y - cam.y) * (c.y - cam.y)), l = C.lodAt(d, c.h ? c.h.lvl : 4);
+    if (c.gone) return; if (c.want && !c.h && C.has(c.want)) { soft(c); c.k = c.want; c.want = null; c.yaw += c.lean; }
+    var dx = c.x - cam.x, dz = c.z - cam.z, d = Math.sqrt(dx * dx + dz * dz + (c.y - cam.y) * (c.y - cam.y)), l = C.lodAt(d, c.h ? c.h.lvl : 4);
     if (l > 3.5) { if (c.h) { C.free(c.h); c.h = null; P.shown--; } }
     else { if (!c.h) { c.h = C.add(c.k, C.colour(c.k, c.q), c.q * 65535 | 0); if (!c.h) return; P.shown++; C.dirt(c.h, 0.1 + c.r * c.r * 0.75); C.wheels(c.h, (c.q - 0.5) * 0.5 * (c.r > 0.6 ? 1 : 0.15), c.q * 6); C.put(c.h, c.x, c.y, c.z, c.yaw, 0, 0); } if (c.h.lvl !== l) C.lod(c.h, l); }
     var f = RP.G.focus || cam, e = Math.hypot(c.x - f.x, c.z - f.z); if (e < SOLID) { if (!c.box) solid(c); } else if (c.box && e > SOLID + 12) soft(c);

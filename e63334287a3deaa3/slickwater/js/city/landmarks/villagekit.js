@@ -20,7 +20,7 @@
   var L = RP.Landmarks, S = L.style, PI = Math.PI, V = RP.Villages = {};
 
   // ------------------------------------------------------------------ materials they share
-  S('vBrick', { kind: 0, tex: 'brick', wall: '#7d584d', rough: 0.9 }); S('vBrickD', { wall: '#634842' }, 'vBrick'); S('vBrickT', { tex: 'brickbuff', wall: '#a98f6c' }, 'vBrick'); S('vParty', { tex: 'brickold', wall: '#7d5a48' }, 'vBrick');
+  S('vBrick', { kind: 0, tex: 'brick', wall: '#7d584d', rough: 0.9 }); S('vBrickD', { wall: '#634842' }, 'vBrick'); S('vBrickT', { tex: 'brickbuff', wall: '#a98f6c' }, 'vBrick'); S('vParty', { tex: 'brickold', wall: '#6d5247' }, 'vBrick'); S('vWash', { tex: 'brickold', wall: '#9c9180' }, 'vBrick'); S('vWashInk', { tex: 'brickold', wall: '#3c4550' }, 'vBrick');
   S('vRear', { kind: 1, bay: 3, fh: 3.8, w: 1.2, h: 2.1, sill: 0.8, py: 2, dep: 0.15, tex: 'brickold', wall: '#7d5a48', mu: '#5b5a55', bl: 0.5 });
   S('vBrown', { kind: 0, tex: 'stone', wall: '#6d564c', rough: 0.85 }); S('vLime', { kind: 0, tex: 'stone', wall: '#c4b9a3', rough: 0.8 }); S('vWhite', { kind: 0, tex: 'stucco', wall: '#d9d6cd', rough: 0.6, grit: 0.4 }); S('vCream', { wall: '#d3c8b0' }, 'vWhite');
   S('vBlack', { kind: 0, tex: 'stucco', wall: '#1d1f20', rough: 0.45, grit: 0.3, metal: 0.1 }); S('vIron', { wall: '#2a2c2c' }, 'vBlack'); S('vGreen', { wall: '#22402f' }, 'vBlack'); S('vRed', { wall: '#8f2018', rough: 0.7 }, 'vBlack'); S('vSteel', { wall: '#9aa0a2', metal: 0.7, rough: 0.35 }, 'vBlack');
@@ -150,10 +150,19 @@
    * o.e: width of the piers at the ends · o.k: every how many bays a heavier pier (0: none) · o.ped: a pediment over the cornice, metres wide · o.h: height of the cornice
    */
   V.SHOPS = ['MERCER & SONS', 'NORTH LIGHT', 'OBJECTS', 'SALT', 'PLAIN GOODS', 'STUDIO NINE', 'VERY SMALL BAG', 'LINEN', 'FORM', 'WHITE ROOM', 'THE GOOD CHAIR', 'HALF PRICE NOTHING'];
+  // the openings of an iron front's street floor, for whoever fills them with shops (metres above the pavement; x, z the middle of the opening on the wall's plane,
+  // yaw as in k.at: the opening's own +z looks at the street; lx its middle along the front). step: there is an iron step 0.32 high here, so a door belongs here
+  V.ironBays = function (o) {
+    var dx = o.b[0] - o.a[0], dz = o.b[1] - o.a[1], len = Math.hypot(dx, dz), n = o.n, e = o.e || 0.42, g = o.g || 5, bw = (len - 2 * e) / n, R = [], i, half = function (i) { return i === 0 || i === n ? 0.02 : (o.heavy ? o.heavy.indexOf(i) >= 0 : o.k && i % o.k === 0) ? e * 0.5 : 0.17; };
+    for (i = 0; i < n; i++) { var a = e + i * bw + half(i), b = e + (i + 1) * bw - half(i + 1), m = (a + b) / 2; R.push({ x: o.a[0] + dx * m / len, z: o.a[1] + dz * m / len, y: 0.05, yaw: Math.atan2(-dz, dx), w: b - a, h: g - 0.8, lx: m, bay: i, step: (i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1 }); }
+    return R;
+  };
+  // o.open: the openings are left open, without glass, doors, names or awnings of ours (see V.ironBays)
   V.iron = function (k, o, near) {
     var len = V.front(k, o.a, o.b), n = o.n, t = o.t || 'c', c = 'i' + (o.c || 'cream'), P = c + 'P', e = o.e || 0.42, hc = o.h || 1.25, g = o.g || 5, bw = (len - 2 * e) / n, top = o.H - hc, f = (top - g) / (o.st - 1), i, j, y, x, W = c + (t === 'v' ? 'A' : t === 's' ? 'S' : t === 'w' ? 'T' : 'W'), nb = t === 'w' ? Math.max(1, Math.round(n / 3)) : n;
     if (!near) {
-      k.wall(len, 0, 0, 0, 0, g, c + 'G', { n: n, e: e, fl: 1, t: 0.7 });
+      if (o.open) { var u = 0; V.ironBays(o).forEach(function (q) { k.wall(q.lx - q.w / 2, 0, u, 0, 0, g, P); k.wall(q.lx + q.w / 2, 0, q.lx - q.w / 2, 0, 0, q.y, P); k.wall(q.lx + q.w / 2, 0, q.lx - q.w / 2, 0, q.y + q.h, g, P); u = q.lx + q.w / 2; }); k.wall(len, 0, u, 0, 0, g, P); }
+      else k.wall(len, 0, 0, 0, 0, g, c + 'G', { n: n, e: e, fl: 1, t: 0.7 });
       if (t === 's') { for (i = 1; i < o.st; i += 2) { var up = Math.min(2, o.st - i); k.wall(len, 0, 0, 0, g + (i - 1) * f, g + (i - 1 + up) * f, W, { n: n, e: e, fl: up }); } } else k.wall(len, 0, 0, 0, g, top, W, { n: nb, e: e, fl: o.st - 1 });
       k.wall(len, 0, 0, 0, top, o.H, P); V.run(k, 0, len, o.H - hc, V.crown(hc, 0.95), P); for (i = 1; i < o.st; i++) if (t !== 's' || i % 2) V.run(k, 0, len, g + (i - 1) * f - 0.3, V.belt(0.42, i === 1 ? 0.5 : 0.3), P);
       if (o.ped) { x = o.pedx || len / 2; k.poly([[x - o.ped / 2, o.H, 0.7], [x + o.ped / 2, o.H, 0.7], [x, o.H + o.ped * 0.2, 0.7]], P); k.poly([[x + o.ped / 2, o.H, 0.3], [x - o.ped / 2, o.H, 0.3], [x, o.H + o.ped * 0.2, 0.3]], P); k.quad([x - o.ped / 2 - 0.2, o.H, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.85], [x, o.H + o.ped * 0.2 + 0.1, 0.2], [x - o.ped / 2 - 0.2, o.H, 0.2], P, { plain: true }); k.quad([x, o.H + o.ped * 0.2 + 0.1, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.85], [x + o.ped / 2 + 0.2, o.H, 0.2], [x, o.H + o.ped * 0.2 + 0.1, 0.2], P, { plain: true }); }
@@ -162,8 +171,8 @@
     var heavy = function (i) { return o.heavy ? o.heavy.indexOf(i) >= 0 : o.k && i % o.k === 0; }, pier = function (x, w, y0, y1, d) { V.slab(k, x - w / 2, x + w / 2, y0, y1, d, P, { top: false }); }, X = function (i) { return e + i * bw; };
     // the street floor: columns, a moulding, bulkheads and doors, the iron step
     for (i = 0; i <= n; i++) { x = i === 0 ? e / 2 : i === n ? len - e / 2 : X(i); if (i === 0 || i === n || heavy(i)) { pier(x, e * 0.94, 0, g - 0.7, 0.22); V.slab(k, x - e * 0.6, x + e * 0.6, 0, 0.6, 0.3, P); V.slab(k, x - e * 0.6, x + e * 0.6, g - 1.1, g - 0.7, 0.32, P, { under: true }); } else V.half(k, x, 0.17, 0.15, g - 0.7, P, { cor: t !== 'p' && t !== 'w', cap: 0.5, foot: 0.4 }); }
-    for (i = 0; i < n; i++) { x = X(i + 0.5); if ((i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1) { k.quad([x - 0.62, 0.32, 0.06], [x + 0.62, 0.32, 0.06], [x + 0.62, 2.9, 0.06], [x - 0.62, 2.9, 0.06], 'vDoor'); V.slab(k, x - 0.95, x + 0.95, 0.1, 0.32, 0.75, 'vIron'); } }
-    if (o.shop) { var sh = o.shop; if (sh % 3 === 0 && n > 2) { V.text(k, sh === 0 ? 'ATELIER' : V.SHOPS[sh % V.SHOPS.length], len / 2, g - 0.56, 0.3, 0.1, /dark|black|olive|red/.test(c) ? 'vWhite' : 'vIron', { sp: 2.6, w: 0.8 }); } else if (sh % 3 === 1) { x = X(1) + 0.02; k.box(x, 0.62, 0.06, 0.95, g - 1.75, g - 1.0, sh % 2 ? 'vBlack' : 'vWhite', { plain: true, under: true }); k.tube([[x, g - 0.92, 0], [x, g - 0.92, 1.15]], 0.02, 3, 'vIron'); } else V.awning(k, X(0) + 0.2, X(Math.min(n, 3)) - 0.2, g - 0.9, 1.3, sh % 4 ? 'vBlack' : 'vCream', { h: 0.75, fall: 0.2 }); }
+    for (i = 0; i < n; i++) { x = X(i + 0.5); if ((i + (o.d || 0)) % 3 === 1 || n < 3 && i === n - 1) { if (!o.open) k.quad([x - 0.62, 0.32, 0.06], [x + 0.62, 0.32, 0.06], [x + 0.62, 2.9, 0.06], [x - 0.62, 2.9, 0.06], 'vDoor'); V.slab(k, x - 0.95, x + 0.95, 0.1, 0.32, 0.75, 'vIron'); } }
+    if (o.shop && !o.open) { var sh = o.shop; if (sh % 3 === 0 && n > 2) { V.text(k, sh === 0 ? 'ATELIER' : V.SHOPS[sh % V.SHOPS.length], len / 2, g - 0.56, 0.3, 0.1, /dark|black|olive|red/.test(c) ? 'vWhite' : 'vIron', { sp: 2.6, w: 0.8 }); } else if (sh % 3 === 1) { x = X(1) + 0.02; k.box(x, 0.62, 0.06, 0.95, g - 1.75, g - 1.0, sh % 2 ? 'vBlack' : 'vWhite', { plain: true, under: true }); k.tube([[x, g - 0.92, 0], [x, g - 0.92, 1.15]], 0.02, 3, 'vIron'); } else V.awning(k, X(0) + 0.2, X(Math.min(n, 3)) - 0.2, g - 0.9, 1.3, sh % 4 ? 'vBlack' : 'vCream', { h: 0.75, fall: 0.2 }); }
     // fire stairs, as many have them
     if (o.esc) V.escape(k, X(Math.floor(n / 2) + (n % 2 ? 0.5 : 0)), Math.min(3.4, len * 0.45), Array.apply(null, Array(o.st - 1)).map(function (v, i) { return g + i * f + 0.32; }), { s: P, bars: 0.4 });
     // the floors above

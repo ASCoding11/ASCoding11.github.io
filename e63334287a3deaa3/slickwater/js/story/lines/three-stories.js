@@ -192,7 +192,7 @@ fenn radio: Gray van. Four men, all in black. They've got... a cello.
   > No son ellos
 == wrong2
 [do wrong]
-fenn radio: They've started playing. It's quite good.
+fenn radio: They've started playing. It's pretty good.
   > Empezaron a tocar. No lo hacen mal.
 == next2
 fenn radio: It could be a big gun in a cello case. No. It's a cello.
@@ -226,7 +226,7 @@ fenn radio: Yes. That's them.
   > Sí. Son ellos.
 == slow4
 [do wrong]
-fenn radio: Mara. He's measuring the kerb.
+fenn radio: Mara. He's measuring the curb.
   > Mara. Está midiendo la banqueta.
 == known story
 [wait 1.4]
@@ -358,7 +358,7 @@ mara: Fridays. Nine o'clock. It goes back four months.
 mara: It's the garage, Jonah.
   > Es el garaje, Jonah.
 [wait 1.2]
-jonah phone: Loads of people use that phone.
+jonah phone: Lots of people use that phone.
   > Mucha gente usa ese teléfono.
 mara: Jonah.
   > Jonah.
@@ -424,7 +424,7 @@ mara: He's never heard you say that. Neither have I.
 odell: Jonah?
   > ¿Jonah?
 [wait 4]
-mara: Friday, nine o'clock, you ring them. Same as always. You tell them what I tell you.
+mara: Friday, nine o'clock, you call them. Same as always. You tell them what I tell you.
   > El viernes a las nueve los llamas. Igual que siempre. Les cuentas lo que yo te diga.
 [wait 1.6]
 odell: Right.

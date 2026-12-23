@@ -4,43 +4,299 @@
  *   <script src="js/list.js" data-with="base light city streets"></script>        data-with="all": the whole game
  *   <script> SCRIPTS.then(function () { ... everything is here ... }); </script>
  *
- * One line for each part (DESIGN.md, 7): add your files to your own line, in the order they need. A file may use, while it loads,
- * only what stands above it; anything else it looks up later (in init, step, frame).
+ * One list for each part (DESIGN.md, 7), one file a line: add yours to your own list, in the order they need. A file may use, while it loads,
+ * only what stands above it; anything else it looks up later (in init, step, frame). (.gitattributes joins this file by itself when two chats
+ * have added lines: take a look afterwards, `node tests/list-check.js`.)
  */
 (function () {
   var LIST = {
-    base: 'core sys places',
+    base: `
+      core
+      sys
+      places`,
 
-    light: 'render city/light sky scans weather clock city/shopfront city/walls city/facade city/ground city/grass night',
+    light: `
+      render
+      city/light
+      sky
+      scans
+      weather
+      clock
+      city/shopfront
+      city/walls
+      city/facade
+      city/ground
+      city/grass
+      night`,
 
-    city: 'world city/city city/roads city/collide city/water city/far',
+    city: `
+      world
+      city/city
+      city/roads
+      city/collide
+      city/water
+      city/far`,
 
-    streets: 'city/pool city/shapes city/trees city/furniture city/subway city/paint city/props city/fronts city/park city/streets city/shops city/parks city/parks/things city/parks/bronze city/parks/play city/parks/bryant city/parks/union city/parks/madison city/parks/washington city/parks/corners city/parks/downtown city/parks/village city/parks/pocket city/parks/little city/parks/highline city/parks/central city/parks/memorial city/parks/through',
+    streets: `
+      city/pool
+      city/shapes
+      city/trees
+      city/notrees
+      city/furniture
+      city/subway
+      city/paint
+      city/props
+      city/fronts
+      city/park
+      city/medians
+      city/streets
+      city/shops
+      city/parks
+      city/parks/things
+      city/parks/bronze
+      city/parks/play
+      city/parks/bryant
+      city/parks/union
+      city/parks/madison
+      city/parks/washington
+      city/parks/corners
+      city/parks/downtown
+      city/parks/village
+      city/parks/pocket
+      city/parks/little
+      city/parks/highline
+      city/parks/central
+      city/parks/memorial
+      city/parks/through
+      city/parks/piers`,
 
-    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/midwest2 city/landmarks/midwest3 city/landmarks/midwest4 city/screens-map city/landmarks/timessquare city/screens city/landmarks/mideast-data es/timessquare city/landmarks/mideast city/landmarks/mideast-42 city/landmarks/mideast-5th city/landmarks/mideast-lex city/landmarks/chelsea city/landmarks/chelsea-union city/landmarks/chelsea-herald city/landmarks/chelsea-mile city/landmarks/chelsea-west city/landmarks/chelsea-east city/landmarks/chelsea-more city/landmarks/villagekit city/landmarks/villagehouse city/landmarks/villageparts city/landmarks/villagedata city/landmarks/villagerows city/landmarks/mideast-rows city/landmarks/villages city/landmarks/villageswest city/landmarks/villageseast city/landmarks/chelsearows city/landmarks/chelsea-houses city/landmarks/chelsealofts city/landmarks/chelsea-lofts city/landmarks/villagesmore city/landmarks/fidi city/landmarks/civic city/landmarks/downtownrows city/landmarks/downtownlofts city/beyond es/landmarks city/landmarks/mideast-quiet city/landmarks/walls',
+    landmarks: `
+      city/landmarks
+      city/landmarks/parts
+      city/landmarks/towers
+      city/landmarks/midtown
+      city/landmarks/downtown
+      city/landmarks/uptown
+      city/bridges
+      city/landmarks/midwest
+      city/landmarks/midwest2
+      city/landmarks/midwest3
+      city/landmarks/midwest4
+      city/landmarks/midwest5
+      city/screens-map
+      city/landmarks/timessquare
+      city/screens
+      city/landmarks/mideast-data
+      es/timessquare
+      city/landmarks/mideast
+      city/landmarks/mideast-42
+      city/landmarks/mideast-5th
+      city/landmarks/mideast-lex
+      city/landmarks/chelsea
+      city/landmarks/chelsea-union
+      city/landmarks/chelsea-herald
+      city/landmarks/chelsea-mile
+      city/landmarks/chelsea-west
+      city/landmarks/chelsea-east
+      city/landmarks/chelsea-more
+      city/landmarks/villagekit
+      city/landmarks/villagehouse
+      city/landmarks/villageparts
+      city/landmarks/villagedata
+      city/landmarks/villagerows
+      city/landmarks/mideast-rows
+      city/landmarks/villages
+      city/landmarks/villageswest
+      city/landmarks/villageseast
+      city/landmarks/chelsearows
+      city/landmarks/chelsea-houses
+      city/landmarks/chelsealofts
+      city/landmarks/chelsea-lofts
+      city/landmarks/chelsea-street
+      city/landmarks/chelsea-corners
+      city/landmarks/villagesmore
+      city/landmarks/fidi
+      city/landmarks/civic
+      city/landmarks/downtownrows
+      city/landmarks/downtownlofts
+      city/landmarks/downtownmarks
+      city/landmarks/bridgefoot
+      city/beyond
+      es/landmarks
+      city/landmarks/mideast-quiet
+      city/landmarks/mideast-towersdata
+      city/landmarks/mideast-towers
+      city/landmarks/mideast-small
+      city/landmarks/walls`,
 
-    sound: 'audio citysound placesound passers motor music radio es/sound',
+    sound: `
+      audio
+      citysound
+      placesound
+       passers
+      motor
+      music
+      radio
+      es/sound`,
 
-    people: 'anim chars faces ragdoll wear motion crowd',
+    people: `
+      anim
+      chars
+      faces
+      ragdoll
+      wear
+      motion
+      crowd
+      idlers
+      dogs`,
 
-    cars: 'cars vehicles parked boats helis tops garage es/cars',
+    cars: `
+      cars
+      vehicles
+      parked
+      boats
+      helis
+      tops
+      garage
+      cans
+      transit
+      es/cars`,
 
-    action: 'gunmodels weapons items fx scars combat shore inside player camera ai switch es/action',
+    action: `
+      gunmodels
+      weapons
+      items
+      fx
+      scars
+      combat
+      shore
+      inside
+      player
+      camera
+      ai
+      switch
+      es/action`,
 
-    life: 'traffic peds police events es/life',
+    life: `
+      traffic
+      peds
+      spots
+      police
+      events
+      es/life`,
 
-    rooms: 'rooms rooms/rob rooms/garage rooms/diner rooms/deli rooms/jewel es/rooms',
+    rooms: `
+      rooms
+      rooms/rob
+      rooms/garage
+      rooms/diner
+      rooms/deli
+      rooms/jewel
+      es/rooms`,
 
-    yards: 'sets/kit sets/models sets/outdoor sets/plaza sets sets/pound sets/carwash sets/bastion sets/auction sets/roofs sets/bridges sets/tunnels sets/wedding city/yards city/edges city/play es/yards',
+    yards: `
+      sets/kit
+      sets/models
+      sets/outdoor
+      sets/plaza
+      sets
+      sets/pound
+      sets/carwash
+      sets/bastion
+      sets/auction
+      sets/roofs
+      sets/bridges
+      sets/tunnels
+      sets/ships
+      sets/marina
+      sets/landings
+      sets/under
+      sets/wedding
+      city/yards
+      city/edges
+      city/play
+      es/yards`,
 
-    story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/lines/last-stop story/lines/safe-deposit story/lines/three-stories story/lines/closing-time story/lines/the-viewing story/lines/the-quiet-room story/lines/calls story/lines/boxes story/lines/errands story/lines/orders story/lines/races story/kit story/tower story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10 story/m11 story/m12 story/m13 story/m14 story/m15 story/m16 story/after story/boxes story/errands story/orders story/races es/story',
+    story: `
+      talk
+      story/lines/any
+      story/lines/borrowed-time
+      story/lines/lunch-rush
+      story/lines/wedding-cake
+      story/lines/slow-tail
+      story/lines/golden-gull
+      story/lines/shopping-list
+      story/lines/keep-it-running
+      story/lines/evidence
+      story/lines/forty-seven
+      story/lines/dust-to-dust
+      story/lines/last-stop
+      story/lines/safe-deposit
+      story/lines/three-stories
+      story/lines/closing-time
+      story/lines/the-viewing
+      story/lines/the-quiet-room
+      story/lines/calls
+      story/lines/boxes
+      story/lines/errands
+      story/lines/orders
+      story/lines/races
+      story/lines/sights
+      story/lines/bounties
+      story/lines/favours
+      story/kit
+      story/tower
+      story/m01
+      story/m02
+      story/m03
+      story/m04
+      story/m05
+      story/m06
+      story/m07
+      story/m08
+      story/m09
+      story/m10
+      story/m11
+      story/m12
+      story/m13
+      story/m14
+      story/m15
+      story/m16
+      story/after
+      story/boxes
+      story/errands
+      story/orders
+      story/races
+      story/sights
+      story/bounties
+      story/favours
+      es/story`,
 
-    screens: 'prefs icons input gps atlas map hud phone menu locker here hints es/screens',
+    screens: `
+      prefs
+      icons
+      input
+      gps
+      atlas
+      map
+      hud
+      phone
+      menu
+      locker
+      mycars
+      credits
+      here
+      hints
+      es/screens`,
 
-    main: 'tex stand missions main'
+    main: `
+      tex
+      stand
+      missions
+      main`
   };
   var me = document.currentScript, want = (me && me.getAttribute('data-with') || 'all').split(' '), base = me ? me.src.replace(/[^\/]*$/, '') : 'js/', files = [];
-  for (var k in LIST) if ((want[0] === 'all' || want.indexOf(k) >= 0) && LIST[k]) files = files.concat(LIST[k].split(' '));
+  for (var k in LIST) if ((want[0] === 'all' || want.indexOf(k) >= 0) && LIST[k]) files = files.concat(LIST[k].trim().split(/\s+/));
   window.SCRIPTS = new Promise(function (ok, no) {
     if (!files.length) ok();
     files.forEach(function (f, i) {

@@ -19,7 +19,7 @@
     setup: function (mm) { K.be('jonah'); mm.wrong = 0; mm.hurt = false; },
     steps: [
       { id: 'chase', text: 'Cut off the garbage truck', sub: 'It has a route to do. You do not.', at: function () { var t = K.now.cars.truck; return t ? { x: t.pos.x, z: t.pos.z, r: 10 } : null; },
-        enter: function (mm) { K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2, 4.5)); K.person(mm, 'mara', K.spot('diner.booth', 'diner', 0, 5)); duchess(mm); truck(mm); K.say(mm, 'open', { do: { go: function () { mm.go = true; roll(mm, mm.cars.truck); } } }); },
+        enter: function (mm) { K.face(K.person(mm, 'nell', K.spot('street', 'diner', 2, 4.5))); K.face(K.person(mm, 'mara', K.spot('street2', 'diner', 3.4, 5))); duchess(mm); truck(mm); K.say(mm, 'open', { do: { go: function () { mm.go = true; roll(mm, mm.cars.truck); } } }); },
         check: function (mm, dt) {
           if (!mm.go) return false; var v = K.car0(), t = mm.cars.truck; if (v && !mm.off) { mm.off = true; K.gone(mm, 'mara'); T.as.mara = v; v.car = v; K.say(mm, 'drive'); }
           if (mm.said.drive) K.fill(mm, dt, 20, mm.said.way1 ? 'way2' : 'way1'); return !!v && K.off(t) < 16;
@@ -54,7 +54,7 @@
         fail: function (mm) { return mm.cars.duchess && mm.cars.duchess.dead ? "Walter's car. With Walter in it" : null; } },
 
       // no goal but this, no meter, no police: the road, and him
-      { id: 'tape', text: 'Listen', at: null, checkpoint: true,
+      { id: 'tape', sights: false, text: 'Listen', at: null, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.put(duchess(mm), K.curb(START)); K.be('jonah'); K.sit(mm.cars.duchess); } var v = K.car0(); T.as.mara = v; if (v) v.car = v; ['truck', 'b0', 'b1'].forEach(function (k) { var c = mm.cars[k]; if (c && K.off(c) > 60) { K.halt(c); RP.Vehicles.remove(c); delete mm.cars[k]; } });
           K.wantedOff(); RP.emit('tape', true); mm.drove = 0; mm.long = 0;

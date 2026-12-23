@@ -1,5 +1,5 @@
 # kind | English | Spanish (empty: the same) | latitude | longitude | from how far out it shows (1: the whole island, 2: a few quarters, 3: a few blocks)
-# kinds: q quarter, s square, w water, i island, b across the water, x a tunnel that is shut
+# kinds: k pier (its shape's middle, in the game's metres: @x|@z; only where shape and street agree), q quarter, s square, w water, i island, b across the water, x a tunnel that is shut
 q|Lower Manhattan|Bajo Manhattan|40.7085|-74.0095|1
 q|Midtown||40.7565|-73.9790|1
 q|Upper West Side||40.7850|-73.9755|1
@@ -95,3 +95,13 @@ x|Holland Tunnel||40.7256|-74.0070|2
 x|Lincoln Tunnel||40.7595|-74.0005|2
 x|Midtown Tunnel|Túnel de Midtown|40.7463|-73.9728|2
 x|Battery Tunnel|Túnel de Battery|40.7063|-74.0155|2
+k|Pier 94|Muelle 94|@-1604|@-692|3
+k|Pier 92|Muelle 92|@-1486|@-562|3
+k|Pier 90|Muelle 90|@-1604|@-404|3
+k|Pier 88|Muelle 88|@-1536|@-246|3
+k|Pier 83|Muelle 83|@-1553|@181|3
+k|Pier 81|Muelle 81|@-1542|@320|3
+k|Pier 76|Muelle 76|@-1582|@703|3
+k|Pier 66|Muelle 66|@-1472|@1520|3
+k|Pier 64|Muelle 64|@-1420|@1688|3
+k|Pier 40|Muelle 40|@-532|@3771|3

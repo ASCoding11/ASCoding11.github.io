@@ -41,16 +41,18 @@
         enter: function (mm) { K.meter(null); T.hush(); K.halt(mm.cars.tail); K.say(mm, 'guns', { do: { gun: function () { mm.gun = true; if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } } }); },
         check: function (mm) { return K.near(ROOF, 18) && (mm.gun || mm.said.guns); } },
 
-      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Four guards on the stairs. The fuse box is by the trash cans, and so is the fire escape.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
+      { id: 'roof', text: 'Get Fenn off the roof', sub: 'Two guards on the stairs, two further up. The fuse box is by the trash cans.', at: function () { return K.spot('noodle.roof', ROOF, 12, 6); }, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.be('jonah', K.spot('noodle.door', ROOF, -14, 4)); if (RP.Player && RP.Player.give) RP.Player.give(RP.G.player, 'corsa', 30); } mm.shots = mm.shots || 0; mm.fenn = false; K.say(mm, 'stairs');
-          for (var i = 0; i < 4; i++) K.guard(mm, 'stair' + i, K.spot('noodle.stair' + i, ROOF, 2 + i * 3, 4.5 + (i % 2) * 1.6));
+          mm.more = false; for (var i = 0; i < 2; i++) stair(mm, i);
           K.person(mm, 'fenn', K.spot('noodle.roof', ROOF, 13, 6));
           K.use(mm, 'fuse', K.spot('noodle.fuse', ROOF, -9, 5.5), 'Pull the fuses', 1, function () { mm.dark = true; K.once(mm, 'dark'); RP.emit('lights', 'noodle', false); for (var k in mm.men) if (/^stair/.test(k)) mm.men[k].blind = 12; });
           K.use(mm, 'fenn', K.spot('noodle.roof', ROOF, 12, 5.5), 'Knock', 0, function () { K.face(mm.men.fenn); K.say(mm, 'roof', { then: function () { mm.fenn = true; } }); }, function () { return K.up(mm, 'stair') === 0 || !fighting(mm); });
         },
         check: function (mm, dt) {
-          for (var k in mm.men) { var g = mm.men[k]; if (/^stair/.test(k) && !g.alive && !g.said) { g.said = true; K.bark('hurt'); } if (g.blind > 0) g.blind -= dt; } return mm.fenn;
+          for (var k in mm.men) { var g = mm.men[k]; if (/^stair/.test(k) && !g.alive && !g.said) { g.said = true; K.bark('hurt'); } if (g.blind > 0) g.blind -= dt; }
+          if (!mm.more && !mm.fenn && K.up(mm, 'stair') === 0) { mm.more = true; T.hush(); K.bark('more'); [2, 3].forEach(function (i) { var g = stair(mm, i); if (g && RP.AI.alertGuard) RP.AI.alertGuard(g, RP.G.player.pos, false); }); }   // (two at a time: the others were eating)
+          return mm.fenn;
         } },
 
       { id: 'yard', text: "Take Bastion's big radio van", sub: 'Pier 36. Ram the gate, climb it, or call them up and be Pete.', at: function () { var y = K.at(YARD); return { x: y.x, z: y.z, r: 60 }; }, checkpoint: true,
@@ -89,6 +91,7 @@
       { id: 'number', text: 'Wrong number: got the van by radio', test: function (mm) { return !!mm.trick; } }
     ]
   });
+  function stair(mm, i) { return K.guard(mm, 'stair' + i, K.spot('noodle.stair' + i, ROOF, 2 + i * 3, 4.5 + (i % 2) * 1.6)); }
   function fighting(mm) { for (var k in mm.men) if (/^stair/.test(k) && mm.men[k].alive && mm.men[k].state === 'combat') return true; return false; }
   RP.on('shot', function (by) { var mm = K.now, p = RP.G.player; if (mm && mm.id === 'slow-tail' && p && (!by || by === p || by.who === p.who && by.team === 'player')) mm.shots = (mm.shots || 0) + 1; });
 })();

@@ -32,7 +32,7 @@
     if (el.tagName === 'SELECT') { var n = M.clamp(el.selectedIndex + d, 0, el.options.length - 1); if (n !== el.selectedIndex) { el.selectedIndex = n; el.dispatchEvent(new Event('change', { bubbles: true })); } return true; }
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; } return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#wearDone, #carDone, #missionsBack, #credBack, #setBack, #ctlBack, #mapBack, #pResume, #noteOk'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false, x: false, y: false };
   function menuPad(dt) {
     if (window.GameShop && window.GameShop.isOpen()) { var sp = RP.In.firstPad(); if (sp && sp.buttons[1] && sp.buttons[1].pressed) { mp.b = true; window.GameShop.close(); } return; }   // (the shop lies over everything: B closes it)
@@ -52,7 +52,7 @@
   // the full map: the game waits behind it, and Close goes back to where it was opened from
   var mapFrom = null;
   function openMap(from) { if (!G.running || G.over || G.loading) return; mapFrom = from; G.paused = true; Game().sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); showScreen('map'); Game().unlock(); RP.Map.open(); }
-  function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Gps.corner(G.focus.x, G.focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pClothes').hidden = !(RP.Locker && RP.Locker.may()); $('pShop').hidden = !(RP.Locker && RP.Locker.shop()); $('pRestart').hidden = $('pLeave').hidden = !m; }
+  function pauseText() { var o = RP.HUD.obj || {}, m = RP.Run.cur; $('pObj').textContent = o.text ? RP.again(o.text) : RP.Gps.corner(G.focus.x, G.focus.z); $('pHint').textContent = RP.again(o.sub || ''); $('pClothes').hidden = !(RP.Locker && RP.Locker.may()); $('pCars').hidden = !(RP.MyCars && RP.MyCars.may()); $('pShop').hidden = !(RP.Locker && RP.Locker.shop()); $('pRestart').hidden = $('pLeave').hidden = !m; }
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
   document.addEventListener('backroom:lang', function () { offer(); listJobs(); if (G.running) pauseText(); });
   function offer() { var on = Game().saved(); $('btnGoOn').hidden = !on; $('btnPlay').classList.toggle('primary', !on); $('btnPlay').textContent = RP.t('New game'); sure = false; var w = $('goOnWhere'); $('btnGoOn').after(w); $('btnPlay').classList.remove('sure'); w.textContent = on ? where() : ''; w.hidden = !on; }
@@ -87,7 +87,7 @@
   }
   function playJob() {
     var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
-    showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, then: function () { Game().sound(); RP.Run.start(id, 0); } });
+    showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, wait: RP.Run.cast(id), then: function () { Game().sound(); RP.Run.start(id, 0); } });
   }
   // the title's dial turns until the number of the line you are on stands under the mark
   var turned = 0;
@@ -105,6 +105,7 @@
     $('pQuit').onclick = function () { Game().keep(); Game().title(); };
     $('noteOk').onclick = function () { try { localStorage.setItem('slickwater:note', '2'); } catch (e) {} showScreen('title'); };
     if (RP.touch) { $('tPause').addEventListener('click', function () { Game().pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
+    $('btnCredits').onclick = function () { RP.Credits.draw(); showScreen('credits'); $('credBody').scrollTop = 0; }; $('credBack').onclick = function () { showScreen('settings'); $('btnCredits').focus(); };
     $('setBack').onclick = function () { RP.saveSettings(); if (qWant && qWant !== RP.R.qname) { if (G.running) Game().keep(); RP.R.setQuality(qWant); return; } showScreen(setFrom); };
   }
   // the controls of the device in hand first, the others a tab away
@@ -126,7 +127,7 @@
   Mn.open = curScreen; Mn.back = goBack; Mn.pad = menuPad; Mn.map = openMap; Mn.pauseText = pauseText; Mn.offer = offer; Mn.build = buildMenus;
   // a list that goes on below its edge says so (the class fades it out there)
   function goesOn(el) { el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 6); }
-  function edges() { document.querySelectorAll('.sheet.tall>.body, #wearRows').forEach(function (el) { var f = function () { goesOn(el); }; el.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(el); new MutationObserver(f).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }); }
+  function edges() { document.querySelectorAll('.sheet.tall>.body, .wrows').forEach(function (el) { var f = function () { goesOn(el); }; el.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(el); new MutationObserver(f).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }); }
   // a finished job's medals, for the card in the street: what each is called, and whether you have it
   Mn.medals = function (id) { return ((RP.missions.list[id] || {}).medals || []).map(function (m) { return '<span' + (wonOf(id, m) ? ' class="on"' : '') + '>' + medal(wonOf(id, m)) + esc(RP.t(m.text).split(': ')[0]) + '</span>'; }).join(''); };
 

@@ -29,7 +29,7 @@ gus: My flight's at four. My daughter's getting an award. For accounting. Don't 
   > Mi vuelo es a las cuatro. A mi hija le dan un premio. De contabilidad. No te rías.
 jonah: I'm not laughing.
   > No me río.
-gus: You can laugh a bit.
+gus: You can laugh a little.
   > Puedes reírte un poquito.
 
 == gus2 story
@@ -214,6 +214,55 @@ odell phone: What's it got in the back?
   > ¿Qué trae atrás?
 mara: Forms.
   > Formularios.
+
+# --- the bank that takes her for its pickup: Fenn hears it, he waves, you stop or you don't
+== bank1 chat
+fenn phone: Mara? There's a bank on the scanner. Their pickup's late.
+  > ¿Mara? Hay un banco en la radio. Su camioneta de valores no llega.
+mara: Why are you telling me?
+  > ¿Y por qué me lo cuentas?
+fenn phone: What are you driving?
+  > ¿Qué vas manejando?
+mara: ... Oh, no.
+  > ... Ay, no.
+fenn phone: He's on the sidewalk, just ahead. He's got four bags. He's waving.
+  > Está en la acera, más adelante. Trae cuatro bolsas. Te está haciendo señas.
+== bank2 story
+clerk: FINALLY! Four bags. Sign here, here, and here.
+  > ¡POR FIN! Cuatro bolsas. Firme aquí, aquí y aquí.
+? 9
+- Sign -> banksign
+  > Firmar
+* We're full -> bankno
+  > Vamos llenos
+== banksign
+mara: There.
+  > Listo.
+clerk: This just says "Walter".
+  > Aquí nada más dice «Walter».
+mara: That's what they call me.
+  > Así me dicen.
+[do signed]
+clerk: Well, have a good day, Walter!
+  > ¡Pues que tenga buen día, Walter!
+== bankno
+mara: Not today. We're full.
+  > Hoy no. Vamos llenos.
+clerk: But it's MONEY!
+  > ¡Pero es DINERO!
+mara: Everybody says that.
+  > Todos dicen eso.
+== bankpast chat
+fenn phone: He's running after you. With the bags. He's actually really fast.
+  > Va corriendo detrás de ti. Con las bolsas. Es bastante rápido.
+== bankafter chat
+fenn phone: Bastion's counting its vans. They've counted twice.
+  > Bastion está contando sus camionetas. Ya las contaron dos veces.
+mara: And?
+  > ¿Y?
+fenn phone: They're one short, both times.
+  > Les falta una, las dos veces.
+[do counted]
 
 == home1 chat
 jonah phone: You got the radio on?
