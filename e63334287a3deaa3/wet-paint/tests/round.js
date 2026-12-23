@@ -42,7 +42,7 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
         J.clues.slice().forEach(q => {
           if (q.__seen) return; q.__seen = true; const t = J.rogues().list.find(t => !t.caught && t.p.id === q.id && Math.hypot(t.p.x - q.p.x, t.p.z - q.p.z) < 9.6 && (WP.MAP.at(t.p.x, t.p.z) || {}).id === q.at);
           out.seen.push(q.what + ' ' + q.id + ' ' + q.at); if (!t) out.bad.push(q.what + ' ' + q.id + ' ' + q.at);
-          M.put(q.p.x, q.p.z); M.step(1 / 20); if (J.heard === q && J.known.indexOf(q.id) >= 0) out.told++; M.put(22.5, 34);
+          M.put(q.p.x, q.p.z); M.step(1 / 20); if (q.heard && J.heard && J.known.indexOf(q.id) >= 0) out.told++; M.put(22.5, 34);
         });
       }
     }
@@ -54,6 +54,25 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
     const M = WP.museum, J = M.job, out = []; J.list(); document.getElementById('sideThief').click(); J.start(); M.put(22.5, 33, Math.PI);
     [[0, 0, 0], [1, 0, 0], [1, 1, 1], [2, 0, 0], [2, 1, 1], [2, 2, 1], [2, 2, 2], [3, 0, 0], [3, 2, 2], [3, 1, 1], [4, 0, 0], [4, 1, 0], [4, 2, 0], [3, 3, 3], [4, 4, 3]].forEach(s => { J.wanted.forEach((w, i) => { w.step = s[i]; }); J.hud(); M.frame(0.001); out.push(s.join('') + (document.querySelector('.goal').textContent.match(/Step (\d) of 4/) || [])[1]); }); J.list(); return out; });
   ok(goal.join(' ') === '0001 1001 1112 2003 2112 2212 2223 3004 3223 3114 4001 4101 4203 3334 4434', 'the card says what to do next, also for somebody who does them one by one', goal);
+  // the guard's screen: who it is you are about to arrest, old news leaves the card, and a stolen picture is crossed out, not ticked
+  const mind = await p.evaluate(() => {
+    const M = WP.museum, J = M.job, out = {}, goal = () => { J.hud(); M.frame(0.001); return document.querySelector('.goal').textContent; }; J.list(); document.getElementById('sideGuard').click(); J.start();
+    const v = M.crowd.people.find(q => !q.guard && !q.gone && !(q.sit > 0) && !J.rogues().of(q) && !M.crowd.people.some(o => o !== q && !o.gone && Math.hypot(o.x - q.x, o.z - q.z) < 1.6) && !WP.MAP.blocked(q.x, q.z + 0.9) && J.line(q.x, q.z + 0.9, q.x, q.z)); M.put(v.x, v.z + 0.9, Math.PI); J.step(0.02); M.frame(0.001);
+    out.who = document.getElementById('do').textContent; out.look = J.LOOKS[v.id]; out.mark = !!document.querySelector('.badge.grab.on'); M.put(22.5, 34, 0); M.crowd.people.forEach(q => { if (!q.guard && Math.hypot(q.x - 22.5, q.z - 34) < 3) q.x -= 40; }); J.step(0.02); M.frame(0.001); out.off = !document.querySelector('.badge.grab.on');
+    const w = J.wanted[0]; J.time = 100; w.told = true; w.toldAt = 95; out.now = goal(); J.time = 130; out.later = goal(); J.known = ['milo']; J.heard = { id: 'milo', room: 'The Landscape Room', heard: 125 }; out.room = goal(); J.time = 200; out.old = goal();
+    w.step = 4; J.hud(); const c = document.querySelectorAll('.chips3 .chip')[0]; out.gone = c.className; J.list(); document.getElementById('sideThief').click(); return out; });
+  ok(mind.who.includes(mind.look) && mind.mark && mind.off, 'a guard sees whom they are about to arrest', mind); ok(/stealing this/.test(mind.now) && !/stealing this/.test(mind.later), 'a call about a theft leaves the card after a while', mind);
+  ok(/Landscape/.test(mind.room) && !/Landscape/.test(mind.old) && /Blue tee/.test(mind.old), 'so does the room a witness named, but not the clothes', mind); ok(/lost/.test(mind.gone) && !/got/.test(mind.gone), 'a stolen picture is crossed out for the guard', mind.gone);
+  // the guard's first level puts a ! over a thief who is seen at it, and says what gave them away: never over a visitor, whatever the twist, never behind your back, and not on the other levels
+  const eyes = await p.evaluate(() => {
+    const M = WP.museum, J = M.job, out = { marks: 0, wrong: [], blind: 0, whys: {} }, was = localStorage.getItem('wetpaint:levels'), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), P = M.crowd.floor.places.filter(q => !q.shut); let n = 0;
+    const go = l => { J.list(); document.getElementById('sideGuard').click(); const b = document.querySelectorAll('#levels button')[l]; b.disabled = false; b.click(); J.start(); };
+    const tour = secs => { for (let t = 0; t < secs && J.state === 'on'; t += 0.1) { if (n++ % 8 === 0) { const q = P[n * 7 % P.length]; M.put(q.x, q.z, n * 1.3); } M.step(0.1); J.spots.forEach(q => { out.marks++; out.whys[q.why] = 1; if (!J.rogues().of(q.p)) out.wrong.push(WP.twist.only + ' ' + q.p.id + ' ' + q.why); }); } };
+    ['none'].concat(['party', 'closed', 'dark', 'varnish', 'dog', 'free']).forEach(id => { WP.twist.only = id; go(0); tour(150); }); WP.twist.only = 'none';
+    go(0); const v = M.crowd.people.find(q => !q.guard && !q.gone && !(q.sit > 0)); M.crowd.people.forEach(q => { if (q !== v) q.x -= 60; }); v.x = 22.5; v.z = 31; v.pad = true; M.put(22.5, 34, 0); J.step(0.02); out.behind = J.spots.length; M.put(22.5, 34, Math.PI); J.step(0.02); J.hud(); M.frame(0.001); out.front = J.spots.length; out.card = document.querySelector('.goal').textContent; out.bang = !!document.querySelector('#badges .badge.hot.on');
+    v.pad = false; J.step(0.02); out.stays = J.spots.length; for (let i = 0; i < 40; i++) J.step(0.1); out.fades = J.spots.length; go(1); const w = M.crowd.people.find(q => !q.guard && !q.gone && !(q.sit > 0)); w.x = 22.5; w.z = 31; w.pad = true; M.put(22.5, 34, Math.PI); J.step(0.02); out.second = J.spots.length; w.pad = false;
+    J.list(); document.querySelectorAll('#levels button')[0].click(); document.getElementById('sideThief').click(); if (was) localStorage.setItem('wetpaint:levels', was); else localStorage.removeItem('wetpaint:levels'); return out; });
+  ok(eyes.marks > 50 && !eyes.wrong.length, 'on the guard\'s first level a ! marks thieves seen at it, and never a visitor', eyes); ok(!eyes.behind && eyes.front === 1 && eyes.bang && /drawing/.test(eyes.card) && eyes.stays === 1 && !eyes.fades, 'only when you look, with what gave them away, and not for long', eyes); ok(!eyes.second, 'and not on the second', eyes);
   // the thief's levels: more guards on duty each time, and fakes that run sooner; neither on the other side
   const ramp = await p.evaluate(() => {
     const M = WP.museum, J = M.job, was = localStorage.getItem('wetpaint:levels'), out = [], go = (s, n) => { J.list(); document.getElementById(s).click(); const b = document.querySelectorAll('#levels button')[n]; b.disabled = false; b.click(); J.start(); out.push(J.guards.filter(g => !g.p.gone).length + '/' + Math.round(J.lasting(100))); };
