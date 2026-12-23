@@ -1949,6 +1949,50 @@
 ]
 },
 {
+"area": "chelsea",
+"name": "The savings bank, 14th Street and Eighth",
+"at": [
+-268,
+1.7,
+2463,
+300,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "Guardian Angel, Tenth Avenue",
+"at": [
+-818,
+1.7,
+1925,
+315,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The Players and the arts club",
+"at": [
+1012,
+1.7,
+1989,
+190,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "The meeting house, Gramercy Park South",
+"at": [
+1118,
+1.7,
+1995,
+140,
+14
+]
+},
+{
 "area": "villages",
 "name": "Washington Square North and the arch",
 "at": [
