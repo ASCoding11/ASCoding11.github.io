@@ -425,5 +425,12 @@
 {"area": "midtown east", "name": "Madison and 45th, the tower going up", "at": [738, 1.8, -15, 140, 22]},
 {"area": "midtown east", "name": "Second and 57th, the white brick giant", "at": [1412, 1.8, -975, 40, 22]},
 {"area": "midtown east", "name": "First Avenue and 55th", "at": [1650, 1.8, -800, 310, 18]},
+{"area": "chelsea", "name": "34 Gramercy Park East, the turret", "at": [1112, 1.7, 2004, 50, 28]},
+{"area": "chelsea", "name": "The park's hotel, end of Lexington", "at": [1053, 1.7, 1925, 320, 30]},
+{"area": "chelsea", "name": "The first corner of Lexington", "at": [1050, 1.7, 1922, 40, 30]},
+{"area": "chelsea", "name": "The girls' high school on Irving Place", "at": [1058, 1.7, 2300, 310, 24]},
+{"area": "chelsea", "name": "Park Avenue South at 18th", "at": [885, 1.7, 2150, 60, 36]},
+{"area": "chelsea", "name": "The college hotels, Lexington and 23rd", "at": [1050, 1.7, 1760, 25, 28]},
+{"area": "chelsea", "name": "Gramercy Park from the air", "at": [1062, 70, 2060, 0, -20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
