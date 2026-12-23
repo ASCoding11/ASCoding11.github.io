@@ -60,7 +60,7 @@
           var over = K.near(sp('far', 56, -9), 4); if (!over && mm.train > 0) return false; mm.across = over; K.meter(null); RP.emit('train', sp('far', 56, -5)); return true;
         } },
 
-      { id: 'away', text: 'Follow the tunnel up to the street', at: function () { return K.curb(NEXT); }, checkpoint: true,
+      { id: 'away', text: 'Follow the tunnel up to the street', at: function () { var r = RP.Rooms && RP.Rooms.all.station, p = RP.G.player.pos; return r && r.has && r.has(p.x, p.z, p.y) ? sp('way', 60, -9) : K.curb(NEXT); }, checkpoint: true,   // (first the mouth of the tunnel, then the street it comes up in)
         enter: function (mm) {
           K.gone(mm, 'stroud'); if (mm.retry) { K.be('mara', sp('far', 56, -9)); mm.across = true; } fenn(mm, sp('far', 54, -9)); K.dark(0); K.say(mm, mm.across ? 'across' : 'late');
           for (var k in mm.men) if (k[0] === 'p') { K.gone(mm, k); } if (!mm.across) [0, 1, 2].forEach(function (i) { var g = K.guard(mm, 'late' + i, sp('late' + i, 40 - i * 2, 4 + i)); if (g && RP.AI.alertGuard && RP.G.player.pos.clone) RP.AI.alertGuard(g, RP.G.player.pos, false); });
