@@ -3,13 +3,15 @@
  * with the opening they really have: two towers with bulging windows on both sides at 18th Street, the brick bakery between 15th and 16th, the
  * meat house on 14th with a glass slab on top, and the hotel on 13th, a bent slab on concrete legs that stands right over the walk.
  * They are landmarks (seen from afar too), added when everything is loaded. C.cuts names the city's own ones: tile and number.
+ * (The last five are the viaduct itself, which the survey counts as houses 4 to 9 m tall between 26th and 29th: they stuck through the walk.)
  */
 (function () {
   'use strict';
   var K = RP.Parks, U = 7.1, V = 14.2;   // underside of the deck, ceiling over the walk
+  K.roofs = [[-931, 2073, -841, 2131], [-810, 2299, -742, 2361], [-787, 2472, -755, 2504], [-785, 2562, -709, 2617]];   // no roof things of the old ones
   K.marks = function () {
     var L = RP.Landmarks, C = RP.City; if (!L || !L.add || !C.cuts) return; var S = L.style;
-    [['-4_8', 7], ['-3_9', 0], ['-4_9', 4], ['-3_10', 8]].forEach(function (c, i) { C.cuts['pk-through' + i] = { k: c[0], b: c[1] }; });
+    [['-4_8', 7], ['-3_9', 0], ['-4_9', 4], ['-3_10', 8], ['-4_6', 6], ['-4_6', 44], ['-4_6', 29], ['-4_6', 14], ['-4_5', 20]].forEach(function (c, i) { C.cuts['pk-through' + i] = { k: c[0], b: c[1] }; });
     S('pkBake', { bay: 3.5, fh: 3.95, w: 2.4, h: 2.55, sill: 0.75, n: 3, mw: 0.08, py: 4, dep: 0.28, tex: 'brick', wall: '#66483d', mu: '#2f3a35', rough: 0.9, bl: 0.25, f0: 0.07 });
     S('pkMeat', { bay: 4.2, fh: 3.9, w: 2.7, h: 2.3, sill: 0.8, n: 3, mw: 0.08, py: 3, dep: 0.25, tex: 'brick', wall: '#8b7a66', mu: '#33383a', rough: 0.9, bl: 0.3 });
     S('pkSlabG', { bay: 1.6, fh: 3.9, w: 1.55, h: 3.3, sill: 0.35, n: 1, mw: 0.04, dep: 0.03, tex: 'stucco', wall: '#7f8c92', sp: '#55636a', span: 1, mu: '#8fa0a8', f0: 0.3, rough: 0.25, metal: 0.6, bl: 0.2, e: 0 });
