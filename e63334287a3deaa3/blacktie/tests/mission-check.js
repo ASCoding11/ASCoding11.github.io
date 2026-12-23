@@ -94,7 +94,7 @@ run({
       const t = window.__RP__, go = (sneak, i, front) => {
         if (!i) { t.start('piazza'); } RP.G.guards.forEach(g => { g.alive = false; g.ghost = true; g.actor.root.visible = false; }); t.step(130); const P = RP.G.player, a = i * 0.785;
         const g = RP.AI.spawnGuard('sentry', { x: -8, z: 18, yaw: a }); g.yaw = a; const f = front ? -1 : 1; P.pos.set(-8 - Math.sin(a) * 4 * f, 2.6, 18 - Math.cos(a) * 4 * f); P.yaw = a; P.stealth = sneak; RP.Cam.reset(P); RP.Cam.yaw = a; let seen = 0, td = false;
-        for (let n = 0, ready = -1; n < 420 && !td; n++) { RP.Cam.yaw = P.yaw = Math.atan2(g.pos.x - P.pos.x, g.pos.z - P.pos.z); g.yaw = a; t.move(0, g.pos.distanceTo(P.pos) > 1.25 ? 1 : 0); t.step(1); if (RP.Player.takedownTarget(P)) { if (ready < 0) ready = n; } if (ready >= 0 && n - ready >= 15) t.press('fire', true); if (P.state === 'takedown') td = true; if (g.aware > 0.7) { seen = 1; if (!sneak) break; } }
+        for (let n = 0, ready = -1; n < 420 && !td; n++) { P.hp = 100; RP.Cam.yaw = P.yaw = Math.atan2(g.pos.x - P.pos.x, g.pos.z - P.pos.z); g.yaw = a; t.move(0, g.pos.distanceTo(P.pos) > 1.25 ? 1 : 0); t.step(1); if (RP.Player.takedownTarget(P)) { if (ready < 0) ready = n; } if (ready >= 0 && n - ready >= 15) t.press('fire', true); if (P.state === 'takedown') td = true; if (g.aware > 0.7) { seen = 1; if (!sneak) break; } }
         t.press('fire', false); t.move(0, 0); return [td, seen, +g.pos.distanceTo(P.pos).toFixed(2)]; };
       const o = { sneak: [], walk: [], front: [] }; RP._noDraw = true; for (let i = 0; i < 8; i++) o.sneak.push(go(true, i)); for (let i = 0; i < 4; i++) o.walk.push(go(false, i)); for (let i = 0; i < 4; i++) o.front.push(go(true, i, true)); return o;
     });
