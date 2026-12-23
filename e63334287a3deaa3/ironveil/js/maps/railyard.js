@@ -228,8 +228,11 @@
       if (st.failT > 0) { st.failT -= dt; if (st.failT <= 0) M.fail('The fuse burned down before all three charges were set.'); }
       // --- the truck: once all three are set, reach it and it goes; the train goes up behind you
       if (M.exitOpen() && P.alive && !st.go && Math.hypot(L.exit.x - P.pos.x, L.exit.z - P.pos.z) < 2.8) {
-        st.go = st.blown ? 1.5 : 6.0; if (!P.god) { P.god = true; godByMe = true; } MO.hud.clock(''); M.say(DRV, 'In! Get in, go!', 2.5);
-        if (!st.blown) st.clock = Math.min(st.clock, 1.3); }
+        st.go = st.blown ? 1.5 : 7.4; st.shot = !st.blown; if (!P.god) { P.god = true; godByMe = true; } MO.hud.clock(''); M.say(DRV, 'In! Get in, go!', 2.5);
+        if (!st.blown) st.clock = 2.6; }
+      /* the way out (December 2026): the shed hides the train from the truck, so the last thing you see is the yard from above its north side, drawing away */
+      if (st.shot && (st.go > 0 || st.cut)) { const u = 7.4 - Math.max(0, st.go), f = document.getElementById('fade'), k = MO.sat((u - 1.7) / 5.7), c = MO.R.camera; f.classList.toggle('on', u > 0.9 && u < 1.8);
+        if (u > 1.7) { if (!st.cut) { st.cut = true; MO.hud.show(false); MO.hud.quiet(); M.say('Pvt. Hale', 'There she goes!', 4); } MO.R.hideWeapon = true; c.position.set(-10 - 8 * k, 7.5 + 4.5 * k, -33 - 13 * k); c.lookAt(13, 4 + k, FT); if (c.fov !== 56) { c.fov = 56; c.updateProjectionMatrix(); } if (MO.fx.shake > 0.25) MO.fx.shake = 0.25; } }
       if (st.go > 0) { st.go -= dt; if (st.go <= 0) { if (godByMe) { P.god = false; godByMe = false; } M.complete(); } }
       // --- the blast's bombs, one after another along the train
       for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt; if (q.t > 0) continue; shells.splice(i, 1);
