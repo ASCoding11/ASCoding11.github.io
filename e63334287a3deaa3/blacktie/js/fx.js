@@ -320,10 +320,10 @@
       max: rnd(0.6, 1.4), size0: size * 0.5, size1: size * rnd(1.6, 2.8), r: c.r, g: c.g, b: c.b, a0: 0.6, a1: 0, drag: 3, grav: -0.15, tile: 2, spin: rnd(-0.8, 0.8) });
   };
   F.sparks = function (x, y, z, nx, ny, nz, n) {
-    n = Math.round((n || 10) * R.q.particles);
+    n = Math.ceil((n || 10) * 0.6 * R.q.particles);
     for (var i = 0; i < n; i++) {
       var sp = rnd(3, 9);
-      emit(F.add, { x: x, y: y, z: z, vx: nx * sp + rnd(-3, 3), vy: ny * sp + rnd(-1, 4), vz: nz * sp + rnd(-3, 3), max: rnd(0.12, 0.35), size0: 0.014, size1: 0.005, r: 8, g: 4.6, b: 1.5, a0: 1, a1: 0.3, grav: 9.8, drag: 1, stretch: rnd(6, 12), align: true });
+      emit(F.add, { x: x, y: y, z: z, vx: nx * sp + rnd(-3, 3), vy: ny * sp + rnd(-1, 4), vz: nz * sp + rnd(-3, 3), max: rnd(0.08, 0.28), size0: 0.013, size1: 0.004, r: 10, g: 6, b: 2.3, a0: rnd(0.45, 1), a1: 0.1, grav: 9.8, drag: 1, stretch: sp * rnd(0.6, 1.5), align: true });
     }
   };
   // a heavy round striking the road: a jet of dust as tall as a man, a ring along the ground, a few sparks
@@ -479,6 +479,14 @@
     // and their light on whatever is round it (the nearest fire only: there are two such lights for everything)
     if (R.qname !== 'low' && D < 42 && !(now < _fireT && _fireT < now + 1)) { _fireT = now + 0.07; F.light(_bp.set(P.x, P.y + h + 0.3, P.z), rnd(2.4, 4.8) * (0.4 + 0.6 * fire), 0.075, '#ffa04c'); }
   };
+  // a fire on the ground, burning down over so many seconds
+  F.fires = [];
+  F.burnAt = function (x, y, z, sec) { F.fires.push({ pos: new T.Vector3(x, y, z), yaw: Math.random() * 6.28, v: 0, ty: { len: 1.7, h: 0.25 }, hp: 0, full: 1, dead: true, burnt: true, ash: 6 + sec }); };
+  // gas on fire, straight up out of a hole, for this step
+  F.jet = function (x, y, z) {
+    for (var i = 0; i < 2; i++) emit(F.add, { x: x + rnd(-0.03, 0.03), y: y, z: z + rnd(-0.03, 0.03), vx: rnd(-0.7, 0.7), vy: rnd(7, 13), vz: rnd(-0.7, 0.7), max: rnd(0.1, 0.2), size0: 0.09, size1: rnd(0.3, 0.55), r: 3.4, g: 1.7, b: 0.55, a0: 0.9, a1: 0, stretch: 2.2, align: true, tile: 4 });
+    if (Math.random() < 0.3) emit(F.alpha, { x: x, y: y + 0.3, z: z, vx: rnd(-0.6, 0.6), vy: rnd(2, 4), vz: rnd(-0.6, 0.6), max: rnd(0.4, 0.8), size0: 0.2, size1: 0.9, r: 0.8, g: 0.8, b: 0.8, a0: 0.35, a1: 0, drag: 1.5, tile: 2 });
+  };
   F.smokeCloud = function (pos, radius, dur) {
     var s = { p: pos.clone(), r: radius, t: 0, dur: dur || 18, acc: 0 }; F.smokes.push(s); return s;
   };
@@ -490,6 +498,7 @@
   F.update = function (dt) {
     relight(); stepPool(F.add, dt); stepPool(F.alpha, dt);
     stepTracers(dt); stepLob(dt);
+    F.fires = F.fires.filter(function (q) { F.burn(q, dt); return q.ash > 0; });
     for (var i = 0; i < F.flashLights.length; i++) { var f = F.flashLights[i]; if (f.t < f.max) { f.t += dt; f.l.intensity = f.i0 * Math.max(0, 1 - f.t / f.max); } else f.l.intensity = 0; }
     // shells
     var n = 0;

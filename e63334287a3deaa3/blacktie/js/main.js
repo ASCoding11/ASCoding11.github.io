@@ -30,9 +30,9 @@
     if (G.mission && G.mission.def.clear) G.mission.def.clear();
     $('clock').hidden = true;
     G.ents = []; G.guards = []; G.civilians = []; G.player = null;
-    Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
+    Run.interact = null; R.hurt = R.low = 0; RP.Items.clear(); RP.RoadBlock.clear(); RP.Traffic.clear(); RP.Vehicles.clear(); RP.Heli.clear();
     RP.Combat.projs.forEach(function (p) { R.scene.remove(p.m); }); RP.Combat.projs = []; RP.Combat.noises = [];
-    RP.Rag.list = []; RP.FX.smokes = []; RP.AI.forget();
+    RP.Rag.list = []; RP.FX.smokes = []; RP.FX.fires = []; RP.AI.forget();
   }
   // back: free roam's spot to get up at, with the run as it was (see again below)
   Run.start = function (id, fromStep, back) {
@@ -63,6 +63,7 @@
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
     if (RP.Locker) RP.Locker.start();
     if (m.traffic) RP.Vehicles.prewarm();
+    RP.RoadBlock.start(m.blocks);
     RP.Traffic.start(m);   // bystanders' cars on the coast road (missions with traffic: true)
     // skip to a checkpoint: run the earlier steps' enter() so the world matches, put the player where they were
     if (fromStep) {
@@ -143,6 +144,7 @@
     if (Run.interact && p.alive && p.pos.distanceTo(Run.interact.p) < Run.interact.r) RP.HUD.interact = RP.t(Run.interact.label);
     RP.Items.update(dt);
     RP.W.navWarm(1.5);
+    RP.RoadBlock.update(dt);
     RP.Traffic.update(dt);
     RP.Vehicles.update(dt);
     RP.Heli.update(dt);

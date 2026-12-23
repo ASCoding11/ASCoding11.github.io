@@ -249,7 +249,7 @@
       if (g < 1) { n = PL.n + (PL.n > 0 ? -1 : 1) * 2.5; want = vP - (Math.abs(v._rn - PL.n) > 1.9 ? 6 : 1); if (g < -4.6 && vP < 6) want = 4; }   // past you, or level: out of your way first, then lets you by
       go(v, q, dt, n, Math.max(want, 3), opt(g > 25 ? 4.5 : 2.6, 0, g > 40 ? 1.12 : 1));
       // his go
-      if (!D.turn && D.rest <= 0 && PL.rode > TN.start && k < 2 && g < (k ? 40 : 30) && g > 1 && vP > 8 && v.hp > v.full * 0.12) attack(v, q);
+      if (!D.turn && D.rest <= 0 && RP.RoadBlock.ahead() > 120 && PL.rode > TN.start && k < 2 && g < (k ? 40 : 30) && g > 1 && vP > 8 && v.hp > v.full * 0.12) attack(v, q);
     },
     // level with you, then into you
     side: function (v, q, p, dt) {

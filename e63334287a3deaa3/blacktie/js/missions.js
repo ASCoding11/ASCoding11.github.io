@@ -165,11 +165,19 @@
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
     tips: ['Tip: ease off before the bends. A scrape along the wall costs less than a crash.', 'Tip: you can shoot from the car. Aim for the driver.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
-    atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true,
+    atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true, quiet: 90,
+    // Halcyon's two road blocks (js/roadblock.js): one past the belvedere, one at the top of the long climb
+    blocks: [
+      { s: 587, from: 306, cars: [[0, -1.95, 62], [14, -3.15, 176]], bar: [0.6, 2.0, 3.1], gas: [-2.5, -2.9], over: 0, men: [['enforcer', 1.9, -2.7], ['sentry', 2.6, -0.8], ['sentry', 16.8, -2.6]],
+        say: [[215, 'Radio: Road block in place at the lemon terraces. They will not get past it.', 4], [118, 'Radio: Road block ahead! Go through the barrier on the sea side, or put a round in those gas bottles.', 5]] },
+      { s: 1380, from: 1160, cars: [[0, -2.35, 38], [0, 1.62, -38]], gas: [-3.4, 2.7], over: 1, men: [['elite', 2.9, -2.6], ['enforcer', 3, 1.9], ['shotgunner', 4.4, -0.2]],
+        say: [[190, 'Radio: Second road block, top of the climb. Stop them there!', 3.5], [105, 'Radio: Two cars nose to nose. Ram them where they meet, or blow the bottles.', 4.5]] }
+    ],
     loadout: { corsa: 90, vespa: 192, frag: 2, _start: 'corsa' },
     setup: function (m) {
       pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1456, -58, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);
-      for (var i = 0; i < 5; i++) RP.AI.spawnCiv({ x: 4 + i * 3, z: 24 + (i % 2) * 2 }, { wander: 6 });
+      // people on the waterfront, clear of the road you drive off along
+      [[-6.2, 11.4, 1.2, 1], [-5.1, 11.9, -2.0, 1], [2.4, 20.6, 0.6, 1], [3.5, 21.2, -2.5, 1], [-20, 14, 0, 0]].forEach(function (q) { RP.AI.spawnCiv({ x: q[0], z: q[1], yaw: q[2] }, { wander: q[3] ? 0 : 5, talk: !!q[3] }); });
     },
     steps: [
       { text: 'Take the Brezza Spider', sub: { keys: 'Any car will do. E by the door. W and S drive, A and D steer, Space is the handbrake.', pad: 'Any car will do. Y by the door. The left stick drives and steers, A is the handbrake.', touch: 'Any car will do. Tap Drive by the door. The left thumb steers; Go and Brake are on the right.' }, at: V(30, 17.5, 2.9),

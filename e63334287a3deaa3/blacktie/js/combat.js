@@ -70,7 +70,7 @@
   // Bullets go through balustrades and railings, as you can see through them, both ways; only the one the player has taken cover
   // behind still keeps other people's out. (Feet, thrown and launched things and the camera meet them as before.) For W.ray's skip
   C.through = function (b, shooter) {
-    if (b.veh && shooter && shooter.seat && shooter.seat.v === b.veh) return true;   // (a man leaning out of a car doesn't hit the car he sits in)
+    if (b.veh && shooter && (shooter.seat && shooter.seat.v === b.veh || shooter.cover && shooter.cover.box === b)) return true;   // (a man leaning out of a car doesn't hit the car he sits in, nor one shooting over a bonnet that car)
     var p = RP.G.player; return (b.kind === 'balustrade' || b.kind === 'railing') && !(p && p.cover && p.cover.box === b && shooter !== p);
   };
   C.theirs = { noWater: true, skip: function (b) { return C.through(b, null); } }; C.yours = { noWater: true, skip: function (b) { return C.through(b, RP.G.player); } };
@@ -183,7 +183,7 @@
       if (e.team !== 'civ') e.takeDamage(dmg * hurt + 5, { from: owner, dir: dir, point: c, region: 'torso', explosion: true, force: e.vehicle ? 4 : 6 + 10 * k });
       else if (e.scare) e.scare(pos, 3);
     });
-    RP.Vehicles.blast(pos, radius, dmg, owner, but);
+    RP.Vehicles.blast(pos, radius, dmg, owner, but); RP.RoadBlock.blast(pos, radius, owner);
     if (RP.Cam) RP.Cam.shake(Math.max(0, 1 - pos.distanceTo(RP.R.camera.position) / (radius * 6)) * 1.4);
   };
 

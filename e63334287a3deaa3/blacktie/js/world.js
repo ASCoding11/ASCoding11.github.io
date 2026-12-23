@@ -488,10 +488,18 @@
   // ------------------------------------------------------------------ cover points for the AI
   // Along every side of each cover box, every ~1.3 m: a point just outside the face, the direction it protects from
   // (into the box), its height class (low: crouch behind, high: stand) and whether it is at an edge (can peek round).
-  W.buildCover = function () {
-    W.coverPts = []; W.coverGrid = {};
-    W.boxes.forEach(function (b) {
-      if (!b.cover) return;
+  W.buildCover = function () { W.coverPts = []; W.coverGrid = {}; W.boxes.forEach(function (b) { if (b.cover) coverFor(b); }); };
+  // the places round one box (W.coverFor: for one that came later, a car parked across the road; W.coverDrop: it is gone, or moved)
+  W.coverFor = coverFor;
+  W.coverDrop = function (b) {
+    W.coverPts = W.coverPts.filter(function (p) { if (p.box !== b) return true; var k = Math.floor(p.x / 16) + ',' + Math.floor(p.z / 16), l = W.coverGrid[k], i = l ? l.indexOf(p) : -1; if (i >= 0) l.splice(i, 1); p.bad = 1e9; return false; });
+  };
+  // take one box out of the world
+  W.dropBox = function (b) {
+    b.off = true; for (var gx = Math.floor((b.x - b.r) / CELL); gx <= Math.floor((b.x + b.r) / CELL); gx++) for (var gz = Math.floor((b.z - b.r) / CELL); gz <= Math.floor((b.z + b.r) / CELL); gz++) { var l = W.grid[gx + ',' + gz], i = l ? l.indexOf(b) : -1; if (i >= 0) l.splice(i, 1); }
+    var n = W.boxes.indexOf(b); if (n >= 0) W.boxes.splice(n, 1);
+  };
+  function coverFor(b) {
       var faces = [[1, 0, b.hz], [-1, 0, b.hz], [0, 1, b.hx], [0, -1, b.hx]];
       faces.forEach(function (f) {
         var half = f[2], n = Math.max(1, Math.floor(half * 2 / 1.3)), off = (f[0] ? b.hx : b.hz) + 0.45;
@@ -509,8 +517,7 @@
           var k = Math.floor(x / 16) + ',' + Math.floor(z / 16); (W.coverGrid[k] = W.coverGrid[k] || []).push(p);
         }
       });
-    });
-  };
+  }
   W.coverNear = function (x, z, r, out) {
     out = out || []; out.length = 0;
     var g0 = Math.floor((x - r) / 16), g1 = Math.floor((x + r) / 16), h0 = Math.floor((z - r) / 16), h1 = Math.floor((z + r) / 16);

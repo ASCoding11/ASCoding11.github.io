@@ -37,7 +37,7 @@
     fire: {
       tokens: { easy: 2, normal: 3, hard: 3 }, close: 8, hold: 3.5, rest: [0.8, 1.5], dmg: 0.5,
       heat: 0.38, miss: 0.3, from: 0.5,   // how fast their aim settles on you once they fire (a second), below which every round goes past, and what part of his best a man starts from
-      still: 1.3, walk: 0.9, jog: 0.62, sprint: 0.4, roll: 0.25, down: 0.3, cover: 0.25, peek: 0.6, near: 4, pace: { easy: 1.25, normal: 1, hard: 0.85 }
+      body: 0.62, still: 1.3, walk: 0.9, jog: 0.62, sprint: 0.4, roll: 0.25, down: 0.3, cover: 0.25, peek: 0.6, near: 4, pace: { easy: 1.25, normal: 1, hard: 0.85 }
     },
     // what each gun is good for: the distance he wants (from, best, to), rounds in a burst, the pause after one (dmg: its own share of the gun's damage, in place of fire.dmg)
     guns: {
@@ -110,7 +110,7 @@
     g.seesHead = g.seesChest = false;
     if (!p.alive) return 0;
     var S = TN.see, dx = p.pos.x - g.pos.x, dz = p.pos.z - g.pos.z, d = Math.hypot(dx, dz, p.pos.y - g.pos.y), hot = g.state === 'combat' || g.state === 'search';
-    var range = g.ty.sight * (RP.G.night ? S.night : 1) * (hot ? S.hotRange : 1);
+    var range = g.ty.sight * (g.eyes || 1) * (RP.G.night ? S.night : 1) * (hot ? S.hotRange : 1);   // (eyes: on the lookout at a road block)
     if (d > range) return 0;
     var ang = Math.abs(M.wrap(Math.atan2(dx, dz) - g.yaw - (g.gaze || 0))) / D2R;
     if (ang > g.ty.fov * (hot ? S.hotFov : 1) / 2 && d > (p.stealth ? S.feelSneak : S.feel)) return 0;   // (close behind, only somebody sneaking goes unnoticed)
@@ -504,15 +504,15 @@
     g.mag--; SQ.shotT = RP.G.time;
     if (at) _to.set(at.x + rnd(-0.4, 0.4), at.y + rnd(-0.25, 0.35), at.z + rnd(-0.4, 0.4));
     else {
-      parts(p); _to.copy(g.seesChest || !g.seesHead ? _ch : _hd);
+      parts(p); _to.copy(g.seesChest || !g.seesHead ? _ch : _hd); var car = p.vehicle, pace = car ? Math.abs(car.v) * 0.8 : p.speed;
       var h = SQ.heat * HEAT[g.type] * (0.7 + 0.3 * g.settle);
-      if (h >= F.miss) pk = g.ty.acc * df.acc * M.lerp(F.from, 1, M.clamp((h - F.miss) / (1 - F.miss), 0, 1)) * atRange(gun, dP) * (p.speed > 5 ? F.sprint : p.speed > 2.5 ? F.jog : p.speed > 0.6 ? F.walk : F.still)
+      if (h >= F.miss) pk = g.ty.acc * df.acc * M.lerp(F.from, 1, M.clamp((h - F.miss) / (1 - F.miss), 0, 1)) * atRange(gun, dP) * (pace > 5 ? F.sprint : pace > 2.5 ? F.jog : pace > 0.6 ? F.walk : F.still)
         * (p.state === 'roll' || p.state === 'dodge' ? F.roll : p.state === 'ragdoll' || p.state === 'getup' ? F.down : 1) * behind(p) * (g.act === 'push' ? 0.7 : 1) * (g.supp > TN.supp.duck ? 0.5 : 1);
       if (dP < F.near) pk = Math.max(pk, 0.5);
       if (Math.random() >= pk) {   // past him: beside, or over the head; never so far off that it doesn't count as a warning
         var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, off = rnd(0.5, 1.1) * (Math.random() < 0.5 ? 1 : -1);
         _to.x += sx / sl * off; _to.z += sz / sl * off; _to.y += rnd(-0.25, 0.55);
-      }
+      } else if (car && Math.random() < F.body) { var ba = rnd(-0.4, 0.4) * car.ty.len; _to.set(car.pos.x + Math.sin(car.yaw) * ba, car.pos.y + rnd(0.35, 0.7), car.pos.z + Math.cos(car.yaw) * ba); }   // (most of them go into the car)
     }
     var eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize();
     RP.Combat.fire(g, eye, dir, d, { spread: gun.spread || 0.3, dmgMul: gun.dmg || F.dmg, muzzle: mz });

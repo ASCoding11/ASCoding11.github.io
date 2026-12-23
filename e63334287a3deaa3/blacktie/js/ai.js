@@ -228,10 +228,28 @@
   AI.goTo = goTo; AI.moveBody = moveBody;
 
   // ------------------------------------------------------------------ civilians
+  // a car coming straight at them, fast, a second away: they jump aside
+  function hop(c) {
+    var L = RP.Vehicles.list, i, v, sp, fx, fz, dx, dz, t, off;
+    for (i = 0; i < L.length; i++) {
+      v = L[i]; sp = Math.abs(v.v); if (sp < 5 || v.traffic || v.ty.water || v.fly) continue;
+      fx = Math.sin(v.yaw) * Math.sign(v.v); fz = Math.cos(v.yaw) * Math.sign(v.v); dx = c.pos.x - v.pos.x; dz = c.pos.z - v.pos.z; t = dx * fx + dz * fz; off = dx * fz - dz * fx;
+      if (t < 1 || t > sp * 0.75 + 3 || Math.abs(off) > v.ty.wid / 2 + 0.55 || Math.abs(c.pos.y - v.pos.y) > 2.5) continue;
+      var sd = off >= 0 ? 1 : -1; if (!W.navOk(c.pos.x + fz * sd * 2.4, c.pos.z - fx * sd * 2.4) && W.navOk(c.pos.x - fz * sd * 2.4, c.pos.z + fx * sd * 2.4)) sd = -sd;
+      if (c.talk) { c.actor.stopFull(0.1); c.talk = false; }
+      c.hopT = 0.42; c.hopX = fz * sd * 5.6; c.hopZ = -fx * sd * 5.6; c.speed = 0; c.fear = 0; c.scare(v.pos, 4);
+      c.actor.st.dir = M.wrap(Math.atan2(c.hopX, c.hopZ) - c.yaw); c.actor.move('dodge'); return true;   // (the clip for that side)
+    }
+    return false;
+  }
   AI.stepCivs = function (dt) {
     var p = RP.G.player;
     RP.G.civilians.forEach(function (c) {
       c.think -= dt;
+      if (c.hopT > 0) {   // (jumping out of a car's way)
+        c.hopT -= dt; W.move(c.pos, c.hopX * dt, c.hopZ * dt, c.radius, 1.7); c.pos.y = M.damp(c.pos.y, W.ground(c.pos.x, c.pos.z, c.pos.y + 0.5, 0.5).y, 18, dt); return;
+      }
+      if ((c.eyeT = (c.eyeT || 0) - dt) <= 0) { c.eyeT = 0.09; if (hop(c)) return; }
       if (c.think <= 0) {
         c.think = 0.3;
         // a gun pointed at them, or shots / explosions close by

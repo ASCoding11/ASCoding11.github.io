@@ -188,7 +188,7 @@
   }
   // is there open road enough ahead of you for a gun run: no tunnel, no hairpins, not the end of it?
   function clearRoad(u) {
-    var R = RP.Pursuit.road(), h0 = null; if (Math.abs(u.v) < 9) return false;
+    var R = RP.Pursuit.road(), h0 = null; if (Math.abs(u.v) < 9 || RP.RoadBlock.ahead() < 230) return false;
     for (var d = 0; d <= 200; d += 20) { var s = u.s + u.dir * d; if (s < R.s0 + 10 || s > Math.min(R.s1, 1440) || under(s)) return false; R.at(s, 0, _o); if (h0 == null) h0 = _o.h; else if (Math.abs(M.wrap(_o.h - h0)) > 1.25) return false; }
     return true;
   }
@@ -201,7 +201,7 @@
     }
     // ahead of you and round to face you, then in over the road while its fire comes down it
     var far = r.ph ? Math.max(12, 62 - r.t * 13) : 70, n = r.ph ? 5 : 14, up = r.ph ? 11.5 : 13; R.at(M.clamp(u.s + u.dir * far, R.s0 + 5, R.s1 - 5), n, _o); _to.set(_o.x, _o.y + up, _o.z); _tv.set(Math.sin(_o.h) * u.v, 0, Math.cos(_o.h) * u.v); fly(h, dt, r.ph ? 1 : 0.85, 11, 9); turn(h, toYou(h, p), dt);
-    if (!r.ph) { var ahead = u.dir * (RP.Pursuit.road().where(h.pos, null, _w).s - u.s); if (ahead > 50 && Math.abs(M.wrap(toYou(h, p) - h.yaw)) < 0.5) { r.ph = 1; r.t = 0; r.n = u.n; r.d = Q.from; } else if (r.t > 7) { r.ph = 2; r.t = 0; } return; }
+    if (!r.ph) { var ahead = u.dir * (RP.Pursuit.road().where(h.pos, null, _w).s - u.s); var gain = u.dir * (h.vel.x * Math.sin(u.h) + h.vel.z * Math.cos(u.h) - u.v); if (ahead > 48 && gain < 7 && Math.abs(M.wrap(toYou(h, p) - h.yaw)) < 0.5) { r.ph = 1; r.t = 0; r.n = u.n; r.d = Q.from; } else if (r.t > 7) { r.ph = 2; r.t = 0; } return; }
     r.d -= (r.d > 11 ? Q.fast : Q.slow) * dt; if (r.d > 2) r.n = M.approach(r.n, u.n, Q.follow, dt); if (r.d < -5) { r.ph = 2; r.t = 0; return; }
     r.shot -= dt; while (r.shot <= 0) {
       r.shot += Q.gap; R.at(u.s + u.dir * (r.d + rnd(-1.2, 1.2)), r.n + rnd(-0.45, 0.45), _o); _mz.set(-0.66, -0.92, 2.05).applyQuaternion(h.q).add(h.pos); _d.set(_o.x, _o.y + 0.05, _o.z).sub(_mz).normalize();
