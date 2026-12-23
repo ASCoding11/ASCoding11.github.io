@@ -15,8 +15,8 @@
   'use strict';
   var M = RP.M, W = RP.W, C = RP.Cars, V = RP.Vehicles, P = RP.Parked = { n: 0, shown: 0 };
   // how often each is seen at a kerb. Richer streets have more of the last ones
-  var MIX = { saloon: 20, crossover: 21, suv: 13, hatch: 12, minivan: 6, pickup: 5, van: 5, blackcar: 4, cab: 2, cabsuv: 3, muscle: 1.6, sports: 1.2 };
-  var ROOM = V.ROOM = { saloon: 6, cab: 6, patrol: 6, suv: 10, cabsuv: 8, patrolsuv: 8, hatch: 4, crossover: 7, blackcar: 6, pickup: 14, minivan: 12, sports: 2, muscle: 4, van: 30, ambulance: 10, foodtruck: 12, boxtruck: 60, bus: 20, garbage: 40, fire: 10, motorbike: 0, ebike: 0 };
+  var MIX = { saloon: 20, crossover: 21, suv: 13, hatch: 12, minivan: 6, pickup: 5, van: 5, blackcar: 4, cab: 2, cabsuv: 3, muscle: 1.6, sports: 1.2, scooter: 1.4 };
+  var ROOM = V.ROOM = { saloon: 6, cab: 6, patrol: 6, suv: 10, cabsuv: 8, patrolsuv: 8, hatch: 4, crossover: 7, blackcar: 6, pickup: 14, minivan: 12, sports: 2, muscle: 4, van: 30, ambulance: 10, foodtruck: 12, boxtruck: 60, bus: 20, garbage: 40, fire: 10, motorbike: 0, ebike: 0, scooter: 0, icecream: 12, tagtruck: 60, schoolbus: 20, topdeck: 20 };
   var kinds = [], sum = 0, tiles = [], all = {}, taken = {}, holes = [], boxes = [], SOLID = 60;
 
   function hash(x, z) { var n = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return n - Math.floor(n); }

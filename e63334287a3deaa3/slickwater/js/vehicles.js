@@ -38,7 +38,10 @@
     van: { kg: 2500, kw: 140, a0: 3.7, top: 44, mu: 0.88, cg: 0.85, hz: 1.2, damp: 0.24, bias: 0.95, drive: 'r', gears: 5 }, ambulance: { kg: 4300, kw: 260, a0: 4.0, top: 46, mu: 0.88, cg: 1.0, hz: 1.2, damp: 0.28, bias: 0.95, drive: 'r', gears: 5 }, foodtruck: { kg: 4800, kw: 130, a0: 2.6, top: 33, mu: 0.80, cg: 1.15, hz: 1.05, damp: 0.24, bias: 0.93, drive: 'r', gears: 5 },
     boxtruck: { kg: 5600, kw: 160, a0: 2.7, top: 31, mu: 0.80, cg: 1.2, hz: 1.1, damp: 0.26, bias: 0.93, drive: 'r', gears: 5, brake: 8 }, bus: { kg: 13500, kw: 210, a0: 1.7, top: 27, mu: 0.78, cg: 1.15, hz: 0.95, damp: 0.3, bias: 0.93, drive: 'r', gears: 4, brake: 7.4, lock: 0.78 }, garbage: { kg: 17000, kw: 240, a0: 1.7, top: 27, mu: 0.76, cg: 1.3, hz: 1.1, damp: 0.3, bias: 0.93, drive: 'r', gears: 5, brake: 7, lock: 0.72 }, fire: { kg: 18000, kw: 370, a0: 2.3, top: 34, mu: 0.80, cg: 1.3, hz: 1.1, damp: 0.3, bias: 0.94, drive: 'r', gears: 5, brake: 7.6, lock: 0.74 },
     duchess: { kg: 1750, kw: 215, a0: 6.2, top: 55, mu: 0.96, drive: 'r', cg: 0.55, hz: 1.12, damp: 0.24, bias: 0.97, gears: 4, aid: 0.7 }, armoured: { kg: 6500, kw: 200, a0: 3.0, top: 34, mu: 0.80, cg: 1.1, hz: 1.15, damp: 0.26, bias: 0.94, drive: 'r', gears: 5, brake: 8 },
-    motorbike: { kg: 270, kw: 78, a0: 8.6, top: 60, mu: 1.12, drive: 'r', cg: 0.55, hz: 2.0, turn: 1.1, two: true, lock: 0.5 }, ebike: { kg: 120, kw: 2.2, a0: 2.4, top: 12, mu: 0.80, drive: 'r', cg: 0.8, hz: 2.2, two: true, brake: 7.6, lock: 0.6, gears: 1 }
+    motorbike: { kg: 270, kw: 78, a0: 8.6, top: 60, mu: 1.12, drive: 'r', cg: 0.55, hz: 2.0, turn: 1.1, two: true, lock: 0.5 }, ebike: { kg: 120, kw: 2.2, a0: 2.4, top: 12, mu: 0.80, drive: 'r', cg: 0.8, hz: 2.2, two: true, brake: 7.6, lock: 0.6, gears: 1 },
+    icecream: { kg: 4400, kw: 130, a0: 2.6, top: 30, mu: 0.80, cg: 1.15, hz: 1.1, damp: 0.24, bias: 0.93, drive: 'r', gears: 5, brake: 8 }, tagtruck: { kg: 5600, kw: 150, a0: 2.6, top: 30, mu: 0.80, cg: 1.2, hz: 1.05, damp: 0.24, bias: 0.93, drive: 'r', gears: 5, brake: 8 },
+    schoolbus: { kg: 4900, kw: 190, a0: 3.0, top: 34, mu: 0.84, cg: 1.05, hz: 1.1, damp: 0.24, bias: 0.94, drive: 'r', gears: 5, brake: 8 }, topdeck: { kg: 14500, kw: 210, a0: 1.6, top: 24, mu: 0.74, cg: 1.35, hz: 0.95, damp: 0.3, bias: 0.93, drive: 'r', gears: 5, brake: 7.2 },
+    scooter: { kg: 200, kw: 9, a0: 3.4, top: 26, mu: 0.98, drive: 'r', cg: 0.55, hz: 2.0, turn: 1.15, two: true, brake: 9.4, lock: 0.6, gears: 1 }
   };
   // other names for a kind: the missions' own cars, each with its colour (js/story)
   V.ALIAS = {
@@ -47,7 +50,7 @@
   };
   var STAND = { duchess: 'muscle', armoured: 'van' };   // (until that one is in assets/cars)
   // which recorded engine it has (js/motor.js)
-  var ENGINE = { speedboat: 'boat', patrol: 'v8', patrolsuv: 'v8', sports: 'sport', muscle: 'v8', duchess: 'v8', pickup: 'v8', van: 'diesel', ambulance: 'diesel', foodtruck: 'diesel', boxtruck: 'diesel', armoured: 'diesel', bus: 'diesel', garbage: 'diesel', fire: 'diesel', motorbike: 'bike', ebike: 'bike' };
+  var ENGINE = { speedboat: 'boat', patrol: 'v8', patrolsuv: 'v8', sports: 'sport', muscle: 'v8', duchess: 'v8', pickup: 'v8', van: 'diesel', ambulance: 'diesel', foodtruck: 'diesel', boxtruck: 'diesel', armoured: 'diesel', bus: 'diesel', garbage: 'diesel', fire: 'diesel', motorbike: 'bike', ebike: 'bike', scooter: 'bike', icecream: 'diesel', tagtruck: 'diesel', schoolbus: 'diesel', topdeck: 'diesel' };
   V.type = function (kind) {
     var t = V.TYPES[kind], K = C.kinds[kind], k; if (t) return t; if (!K) { var al = V.ALIAS[kind], bk = al ? (C.kinds[al.kind] ? al.kind : STAND[al.kind]) : STAND[kind], bt = bk && V.type(bk); if (!bt) return null; t = V.TYPES[kind] = {}; for (k in bt) t[k] = bt[k]; if (al) for (k in al) if (k !== 'kind') t[k] = al[k]; t.as = kind; return t; } t = V.TYPES[kind] = {}; for (k in H0) t[k] = H0[k]; var li = V.ALIAS[kind], o = V.HANDLING[kind] || li && V.HANDLING[li.kind] || {}; for (k in o) t[k] = o[k]; if (li) for (k in li) if (k !== 'kind' && k !== 'hex') t[k] = li[k];   // (the story's own cars drive like the kind they're made from)
     t.kind = kind; t.engine = ENGINE[kind] || V.ALIAS[kind] && ENGINE[V.ALIAS[kind].kind] || 'four'; t.name = K.name; t.len = K.L; t.wid = K.W; t.h = K.water ? 0.95 : K.H; t.water = K.water; t.air = K.air; t.wheelR = K.R; t.wb = K.wb; t.track = K.track; t.oz = K.oz || 0; t.seat = K.seat || [0.37, 0.5, -0.12]; t.doorZ = t.seat[2] + 0.28; t.hp = 100; t.P = t.kw * 850 / t.kg;
@@ -291,7 +294,7 @@
   };
   // on two wheels: leaning with the machine, bent to the bars, a foot down when it stands. Where the wrists and ankles go (x is
   // mirrored), how far the back bends, how high the hips sit
-  var RIDE = { motorbike: { hand: [0.32, 1.085, 0.295], foot: [0.175, 0.40, -0.20], bend: 0.36, hip: 0.93 }, ebike: { hand: [0.275, 1.135, 0.175], foot: [0.13, 0.385, -0.10], bend: 0.20, hip: 1.01, pedal: 0.12 } }, _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _x = new T.Vector3();
+  var RIDE = { motorbike: { hand: [0.32, 1.085, 0.295], foot: [0.175, 0.40, -0.20], bend: 0.36, hip: 0.93 }, ebike: { hand: [0.275, 1.135, 0.175], foot: [0.13, 0.385, -0.10], bend: 0.20, hip: 1.01, pedal: 0.12 }, scooter: { hand: [0.29, 1.055, 0.135], foot: [0.12, 0.40, 0.14], bend: 0.12, hip: 0.87 } }, _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _x = new T.Vector3();
   function bend(b, k) { b.parent.getWorldQuaternion(_q1); _q2.setFromAxisAngle(_x, k); b.quaternion.premultiply(_q1).premultiply(_q2).premultiply(_q1.invert()); b.updateMatrixWorld(true); }
   function ride(p, v, k) {
     var a = p.actor, b = a.bones, g = v.g, sc = (a.height || 1.8) / 1.8, i, sw = M.clamp(v.steer, -0.5, 0.5); g.updateMatrixWorld(true);
