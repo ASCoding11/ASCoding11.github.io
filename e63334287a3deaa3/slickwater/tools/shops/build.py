@@ -178,6 +178,9 @@ def lay(f, i):
         got.append(q)
     room = f.L - (1.55 if f.L < 11 and f.nf > 2 and f.L > 5.5 else 0)
     if not nr and not f.flag and not always(f, ar, LAT[i]) and not [q for q in got if q[0] > 1.05]: return None
+    if f.L > 25 and not nr and not got and not up and 'tsq' not in ar:   # a long front where no list knows a single shop is a school, an office or a housing block: its doors and plain wall
+        nc = max(2, round(f.L / CELL)); d = min(nc - 1, 3 if f.L < 45 else 4); l = (nc - d) // 2; stat['long fronts without shops'] += 1
+        return [q for q in (('none', l, None), ('lobby', d, None), ('none', nc - d - l, None)) if q[1]], [], seed
     most = max(1, int(room / 3.0)); n = nr if nr else min(len(got), max(1, round(f.L / 6.5))) or 1
     if nr and len(got) > n: n = min(len(got), n + 1 if f.L / (n + 1) > 4.5 else n)   # (the register misses some)
     while n < len(got) and (got[n][4] == 'r' and f.L / (n + 1) > 4.4 or got[n][0] > 1.2 and f.L / (n + 1) > 5.4): n += 1   # (nor does it stop a place that is known for certain, where the house is wide enough: an avenue's shops are 4 to 6 m wide)
