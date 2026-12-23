@@ -234,6 +234,7 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 
 .chip.hung .dry{display:block}.chip.got .step{display:none}
 .chip.got canvas{opacity:.42}
 .chip.got .pic::after{content:'';position:absolute;left:50%;top:44%;width:12px;height:22px;border:solid #2f7a54;border-width:0 6px 6px 0;transform:translate(-50%,-50%) rotate(42deg)}
+.chip.lost canvas{opacity:.42}.chip.lost .pic{border-color:var(--ox)}.chip.lost .pic::before,.chip.lost .pic::after{content:'';position:absolute;z-index:1;left:50%;top:50%;width:6px;height:34px;border-radius:3px;background:var(--ox);transform:translate(-50%,-50%) rotate(45deg)}.chip.lost .pic::after{transform:translate(-50%,-50%) rotate(-45deg)}      /* the guard's: gone */
 .chip.runs .pic,.chip.bad .pic{border-color:var(--ox)}
 /* over the thing itself: what to do there and how far it is */
 #pin{position:fixed;z-index:1;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;will-change:transform}#pin.on{opacity:1}
@@ -253,7 +254,7 @@ body.carded #pin,body.easel #pin{visibility:hidden}
 @keyframes hot{50%{transform:translate(-50%,3px)}}
 #badges{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .badge{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:3px solid var(--ink);background:var(--brass);color:var(--paper);font:700 28px/1 var(--f-title);opacity:0;transition:opacity .12s;will-change:transform}
-.badge.on{opacity:1}.badge.hot{background:var(--ox)}.badge.off{border-radius:12px}.badge.ask{background:var(--paper);color:var(--ink);line-height:.5}.badge.ask.same{visibility:hidden}
+.badge.on{opacity:1}.badge.grab{background:var(--sun)}.badge.grab svg{width:26px;height:26px;fill:var(--ink)}.badge.hot{background:var(--ox)}.badge.off{border-radius:12px}.badge.ask{background:var(--paper);color:var(--ink);line-height:.5}.badge.ask.same{visibility:hidden}
 #toast{position:fixed;left:50%;top:calc(92px + env(safe-area-inset-top,0px));transform:translate(-50%,-8px);opacity:0;transition:opacity .2s,transform .2s ease-out;pointer-events:none;width:max-content;max-width:calc(100% - 32px);text-align:center;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:18px;font-weight:700}
 @media (min-width:761px){#toast{max-width:calc(100% - 712px);border-radius:22px}}@media (min-width:761px) and (max-width:900px){#toast{max-width:calc(100% - 32px);top:calc(var(--hud,180px) + 16px)}}@media (min-width:901px) and (max-width:1100px){#toast{left:calc(50% + 84px);max-width:calc(100% - 540px)}}          /* clear of the card on the left and the map on the right */
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--ox)}
