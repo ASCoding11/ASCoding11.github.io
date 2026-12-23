@@ -68,7 +68,11 @@
       float y = d.y, s = max(dot(d, uSun), 0.0), up = max(y, 0.0);
       vec3 c = mix(uZen, uHor, exp(-up * 6.6) * 0.92 + 0.03);
       float n = exp(-abs(y - uSun.y * 0.4) * 3.4);
+      #ifdef LOW
+      float s2 = s * s, s4 = s2 * s2, s8 = s4 * s4; c += uGlow * (s4 * s * 0.34 * n + s8 * s8 * s8 * 0.32); // Low graphics: the same light, without the costly sums
+      #else
       c += uGlow * (pow(s, 5.0) * 0.34 * n + pow(s, 26.0) * 0.30 + pow(s, 220.0) * 0.55);
+      #endif
       return mix(c, mix(uSea, c, 0.25), smoothstep(0.02, -0.16, y));
     }
     vec3 haze(vec3 col, vec3 wp, float extra) {
@@ -76,16 +80,22 @@
       float f = 1.0 - exp(-l * uFog - pow(l / uFar, 5.0) * 2.6); f = clamp(max(f, extra), 0.0, 1.0);
       return mix(col, skyCol(d), f);
     }
-    vec3 finish(vec3 c) { c *= uEx * 0.82; c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)); }
+    vec3 finish(vec3 c) { c *= uEx * 0.82; c = (c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14); c = clamp(c, 0.0, 1.0);
+      #ifdef LOW
+      return sqrt(c) * (0.94 + 0.06 * c); // near enough to the curve below
+      #else
+      return pow(c, vec3(1.0 / 2.2));
+      #endif
+    }
   `;
   const std = () => { const o = {}; for (const k of ['uSun', 'uSunC', 'uZen', 'uHor', 'uGlow', 'uShade', 'uSea', 'uSeaD', 'uFog', 'uEx', 'uFar', 'uCave', 'uLamp', 'uT', 'uAur']) o[k] = U[k]; return o; };
-  PF.std = std;
+  PF.std = std; PF.low = false; const low = (d) => { if (PF.low) d.LOW = 1; return d; };
 
   // ---------- the snow ----------
   PF.snowMat = function (q, built) {
     const u = std(); u.uNoise = U.uNoise; u.uSnowN = U.uSnowN; u.uSkT = U.uSkT; u.uSkM = U.uSkM; u.uSkOn = U.uSkOn; u.tShade = { value: null }; u.uOrg = { value: new T.Vector3() }; // x: chunk's middle, y: 1/width, z: start
     return new T.ShaderMaterial({
-      uniforms: u, defines: { HI: q > 1 ? 1 : 0, MED: q > 0 ? 1 : 0, BUILT: built ? 1 : 0 }, side: T.DoubleSide,
+      uniforms: u, defines: low({ HI: q > 1 ? 1 : 0, MED: q > 0 ? 1 : 0, BUILT: built ? 1 : 0 }), side: T.DoubleSide,
       vertexShader: `attribute vec4 aux; varying vec3 vW, vN; varying vec4 vA; varying vec2 vS; uniform vec3 uOrg;
         void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vN = normal; vA = aux; vS = vec2((w.x - uOrg.x) * uOrg.y + 0.5, (-w.z - uOrg.z) / 48.0); gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: COMMON + `
@@ -157,7 +167,7 @@
   PF.propMat = function (o) {
     o = o || {}; const u = std(); u.uCap = f1(o.cap || 0); u.uNoise = U.uNoise; u.uRim = f1(o.rim == null ? 0.5 : o.rim); u.uAlpha = f1(1);
     return new T.ShaderMaterial({
-      uniforms: u, side: o.side || T.FrontSide, defines: { ICE: o.ice ? 1 : 0, HERO: o.hero ? 1 : 0 },
+      uniforms: u, side: o.side || T.FrontSide, defines: low({ ICE: o.ice ? 1 : 0, HERO: o.hero ? 1 : 0 }),
       vertexShader: `attribute vec3 color, surf; varying vec3 vW, vN, vC, vF; varying float vTint;
         #include <skinning_pars_vertex>
         #ifdef USE_INSTANCING
@@ -212,11 +222,17 @@
   PF.sky = function (q) {
     const u = std(); u.uNoise = U.uNoise; u.uCloud = U.uCloud; u.uStar = U.uStar; u.uAur = U.uAur; u.uDrift = f1(0); PF.skyU = u;
     const m = new T.Mesh(new T.SphereGeometry(4000, 40, 24), new T.ShaderMaterial({
-      uniforms: u, side: T.BackSide, depthWrite: false, defines: { MED: q > 0 ? 1 : 0 },
+      uniforms: u, side: T.BackSide, depthWrite: false, defines: low({ MED: q > 0 ? 1 : 0 }),
       vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = (projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.0)).xyww; }',
       fragmentShader: COMMON + `
         uniform sampler2D uNoise; uniform float uCloud, uStar, uDrift; varying vec3 vD;
-        float cl(vec2 p) { return texture2D(uNoise, p).r * 0.62 + texture2D(uNoise, p * 2.7 + 0.31).g * 0.38; }
+        float cl(vec2 p) {
+          #ifdef LOW
+          return texture2D(uNoise, p * 1.3).r;
+          #else
+          return texture2D(uNoise, p).r * 0.62 + texture2D(uNoise, p * 2.7 + 0.31).g * 0.38;
+          #endif
+        }
         void main() {
           vec3 d = normalize(vD); vec3 c = skyCol(d); float s = max(dot(d, uSun), 0.0), day = 1.0 - uStar;
           if (d.y > 0.0) {
@@ -260,7 +276,7 @@
       for (let i = 0; i <= na; i++) for (let j = 0; j <= nr; j++) { const a = lerp(a0, a1, i / na), t = j / nr, rr = l.r + (t - 0.5) * l.w, x = Math.sin(a) * rr, z = -Math.cos(a) * rr; P.push(x, l.b + hf(x, z), z); if (i < na && j < nr) { const k = i * (nr + 1) + j; I.push(k, k + 1, k + nr + 1, k + 1, k + nr + 2, k + nr + 1); } }
       const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(P, 3)); geo.setIndex(I); geo.computeVertexNormals();
       const u = std(); u.uNoise = U.uNoise; u.uHaze = f1(l.z); u.uLift = f1(0); const m = new T.Mesh(geo, new T.ShaderMaterial({
-        uniforms: u, side: T.DoubleSide,
+        uniforms: u, side: T.DoubleSide, defines: low({}),
         vertexShader: 'varying vec3 vN, vP; uniform float uLift; void main() { vN = normal; vP = position; vP.y += uLift; vec4 w = modelMatrix * vec4(vP, 1.0); gl_Position = projectionMatrix * viewMatrix * w; }',
         fragmentShader: COMMON + `uniform sampler2D uNoise; uniform float uHaze; varying vec3 vN, vP;
           void main() { vec3 N = normalize(vN); if (N.y < 0.0) N = -N; vec4 n = texture2D(uNoise, vP.xz * 0.0021 + vP.y * 0.0013), m = texture2D(uNoise, vec2(vP.x + vP.z, vP.y * 1.6) * 0.006); N = normalize(N + vec3(n.r - 0.5, 0.0, m.g - 0.5) * 0.7);
