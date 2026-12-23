@@ -22,6 +22,8 @@
   }
   var DO = { up: function (v) { mem().up = v; }, why: function (v) { mem().why = v; }, down: function (v) { mem().down = v; }, noise: function (n) { K.now.slips = (K.now.slips || 0) + +n; } };
   function street(f, r) { return K.spot('tower.x', H, f, r); }
+  function lift() { return K.spot('tower.lift', H, 8, 9); }                                                                             // (the real one, at the back of the lobby)
+  function lobby(mm, id, n, f, r) { K.guard(mm, id, K.spot('tower.' + n, H, f, r)); }                                                    // one who waits inside
   // a delivery van left across the sidewalk between you and them, and a health box behind it
   function shelter(mm, f, r) { var at = Object.assign(street(f, r), { yaw: K.curb(H).yaw + Math.PI / 2 }), v = K.car(mm, 'shelter', 'van', at, '#c9c4b6'); if (v) { v.tough = 1; K.put(v, at); K.halt(v); } K.heal(mm, 'box' + f, street(f - 4, r + 2)); }
   function squad(mm, pre, n, f0, calm) { n = Math.max(3, n - K.tries()); for (var i = 0; i < n; i++) { var g = K.guard(mm, pre + i, street(f0 + (i % 4) * 2.6, 5 + (i >> 2) * 2 + i % 2), { type: i % 3 === 2 ? 'enforcer' : 'sentry' }); if (!calm) K.rouse(g); } }
@@ -74,8 +76,8 @@
           mm.h += Math.sign(mm.goalH - mm.h) * Math.min(Math.abs(mm.goalH - mm.h), dt * 3); A.ride(mm.h); A.tilt(mm.gust ? Math.sin(mm.wind * 5) * 0.5 : 0); K.meter(mm.gust ? 'Wind' : 'Still', mm.gust ? 1 : 1 - mm.wind / 6.5, mm.gust);
           if (mm.turns < 8 || mm.goalH - mm.h > 0.1 || !mm.said.out1) return false; K.meter(null); return true;
         } },
-      { id: 'upfront', plan: 'upfront', text: 'Get to the elevator', at: function () { return street(8, 9); }, checkpoint: true,
-        enter: function (mm) { out(mm); K.lock(false); K.be('jonah', street(-14, 6)); K.person(mm, 'mara', street(-15, 7)); shelter(mm, -10.5, 6.5); squad(mm, 'g', 7 - (mm.m.why === 'block' ? 2 : 1) - (mm.m.kit.kitup ? 2 : 0), 3); K.both(mm, true); K.say(mm, 'front1'); K.use(mm, 'lift', street(8, 9), 'Call the elevator', 1.2, function () { mm.called = true; K.say(mm, 'front2'); }, function () { return K.up(mm, 'g') === 0; }); },
+      { id: 'upfront', plan: 'upfront', text: 'Get to the elevator', at: function () { return lift(); }, checkpoint: true,
+        enter: function (mm) { out(mm); K.lock(false); K.be('jonah', street(-14, 6)); K.person(mm, 'mara', street(-15, 7)); shelter(mm, -10.5, 6.5); squad(mm, 'g', 5 - (mm.m.why === 'block' ? 2 : 1) - (mm.m.kit.kitup ? 1 : 0), 3); lobby(mm, 'g8', 'row8', 6, 8); lobby(mm, 'g9', 'row1', 10, 8); K.both(mm, true); K.say(mm, 'front1'); K.use(mm, 'lift', lift(), 'Call the elevator', 1.2, function () { mm.called = true; K.say(mm, 'front2'); }, function () { return K.up(mm, 'g') === 0; }); },
         check: function (mm, dt) { K.along(mm, K.who() === 'jonah' ? 'mara' : 'jonah', dt, 3); if (!mm.said.front2) return false; K.both(mm, false); return true; } },
 
       // ---------------------------------------------------------------- the top
@@ -140,7 +142,7 @@
           if (!mm.in || !mm.said.shaft1) return false; mm.fall += dt / (mm.m.kit.kitdown ? 7 : 5); if (mm.fall >= 1) { mm.jolt++; mm.fall = 0.1; K.bark('brakelate'); RP.emit('rumble', true); } mm.h -= dt * (0.6 + mm.fall * 5.5); K.meter(RP.t('Floor {n}', { n: Math.max(1, Math.floor(mm.h)) }), mm.fall, mm.fall > 0.62); if (mm.h < 32) K.once(mm, 'shaft2'); if (mm.h > 1) return false; K.meter(null); return true;
         } },
       { id: 'dnfront', plan: 'dnfront', text: 'Out through the lobby', at: function () { return K.curb(H); }, checkpoint: true,
-        enter: function (mm) { out(mm); mm.in = false; K.fade(function () { A.show('white', false); RP.emit('music', 'chase'); K.be('jonah', street(-22, 9)); K.person(mm, 'mara', street(-23, 8)); K.both(mm, true); shelter(mm, -18, 8.5); squad(mm, 'g', 4, -12); squad(mm, 'h', mm.m.kit.kitdown ? 3 : 5, 22, true); mm.wave = 0; K.say(mm, 'lobby1'); mm.in = true; mm.inT = mm.t; }); },
+        enter: function (mm) { out(mm); mm.in = false; K.fade(function () { A.show('white', false); RP.emit('music', 'chase'); K.be('jonah', K.spot('tower.lift', H, -22, 9)); K.person(mm, 'mara', K.spot('tower.lifts', H, -23, 8)); K.heal(mm, 'desk', K.spot('tower.desk', H, -24, 9)); K.both(mm, true); shelter(mm, -18, 8.5); squad(mm, 'g', 4, -12); squad(mm, 'h', mm.m.kit.kitdown ? 3 : 5, 22, true); mm.wave = 0; K.say(mm, 'lobby1'); mm.in = true; mm.inT = mm.t; }); },
         check: function (mm, dt) { if (!mm.in) return false; K.along(mm, K.who() === 'jonah' ? 'mara' : 'jonah', dt, 3); if (!mm.wave && (K.up(mm, 'g') < 2 || mm.t > mm.inT + 25)) { mm.wave = 1; for (var i = 0; i < 5; i++) if (mm.men['h' + i]) K.rouse(mm.men['h' + i]); }   // (four at the door; the others stand at the far corner until it goes wrong)
           if (!mm.said.lobby1 || !mm.wave || K.up(mm, 'g') + K.up(mm, 'h') > 1 || !K.near(K.curb(H), 14)) return false; K.both(mm, false); return true; } },
 
