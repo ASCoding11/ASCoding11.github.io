@@ -112,7 +112,7 @@
     'Get what you need': 'Consigue lo que necesitas',
     'Drive in by the loading bay': 'Entra con la camioneta por el andén de carga',
     'The shutter is thin. Do not brake.': 'La cortina es delgada. No frenes.',
-    'Get the gull from the third floor': 'Saca la gaviota del tercer piso',
+    'Get the gull from the second floor': 'Saca la gaviota del segundo piso',
     'Ninety seconds before City Patrol.': 'Noventa segundos antes de la Patrulla.',
     'Get the elevator moving': 'Haz andar el elevador',
     'Win the gull. Do not pay for it': 'Gana la gaviota. No la pagues',

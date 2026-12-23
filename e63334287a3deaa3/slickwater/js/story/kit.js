@@ -207,8 +207,13 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     } return best;
   }
   // ------------------------------------------------------------------ people
+  // who has which body (js/chars.js; tools/people/who.py lists them): the cast have their own; everybody else with a name keeps the same New Yorker's all through the game
+  var BODY = K.BODY = { stroud: 'nym15', pete: 'nym22', cole: 'nym14', philippa: 'nyf07', bestman: 'nym18', clerk: 'nyf16', teller: 'nyf13', desk: 'nyf14', gus: 'nym07', pike: 'nym19', auctioneer: 'nym17', seller: 'nym10', someone: 'nym20',
+    finch: 'nym23', cyril: 'nym16', buyer: 'nyf06' };
+  var KIND = { officer: 'patrol', boyle: 'patrolf', bastion: 'sentry', guard: 'sentry', captain: 'enforcer', crew: 'nym21' };
+  function face(id, look) { var n = String(id).replace(/\d+$/, ''); if (BODY[n]) return { kind: 'guest', body: BODY[n] }; n = KIND[n] || KIND[look] || look || n; return /^(ny|patrolf)/.test(n) ? { kind: n === 'patrolf' ? 'patrol' : 'guest', body: n } : { kind: n }; }
   K.person = function (mm, id, at, look, o) {
-    var e = mm.men[id]; if (e && e.alive !== false) return e; at = K.at(at); o = Object.assign({ kind: look || id, wander: 0 }, o || {});
+    var e = mm.men[id]; if (e && e.alive !== false) return e; at = K.at(at); o = Object.assign({ wander: 0 }, face(id, look), o || {});
     e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (at.room) e.inAt = at; if (T.NAMES[id]) T.as[id] = e; return e;
   };
   K.guard = function (mm, id, at, o) {
