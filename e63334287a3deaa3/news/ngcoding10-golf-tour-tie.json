@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Golf Tour: a tied online match is a tie",
+  "tags": [
+    "Golf Tour"
+  ],
+  "items": [
+    "Finish level at the top of an online match and it now says you tied for first, not that everybody won.",
+    "Players tied for first split the win bonus, and the standings show shared places as T1."
+  ],
+  "es": {
+    "Golf Tour: a tied online match is a tie": "Golf Tour: un empate en línea es un empate",
+    "Golf Tour": "Golf Tour",
+    "Finish level at the top of an online match and it now says you tied for first, not that everybody won.": "Si terminas igualado en cabeza en una partida en línea, ahora dice que empataste en el primer puesto, no que ganaron todos.",
+    "Players tied for first split the win bonus, and the standings show shared places as T1.": "Quienes empatan en el primer puesto se reparten el bono de victoria, y la clasificación muestra los puestos compartidos como T1."
+  }
+}
