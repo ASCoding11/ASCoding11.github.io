@@ -7,15 +7,12 @@
  *   k.on(P, dx, dz)      sets the frame to the middle of an outline, its front (+z) the side that faces most toward (dx, dz) → { w, d }
  *   k.side(P, dx, dz)    sets the frame to the middle of the longest wall that faces (dx, dz), standing on its foot → its length
  *   k.hull(P, y0, y1, pass)   something solid of any outline; pass: { x, z, yaw, hw, h } leaves a way through
- * What makes each building itself (crowns, doors, clocks) is by hand, below. Styles are shared as far as they go: the table has 256 rows for the whole city.
+ * What makes each building itself (crowns, doors, clocks) is by hand, below.
  */
 (function () {
   'use strict';
   var L = RP.Landmarks, K = L.Kit.prototype, PI = Math.PI, D = L.D = {};
-  // The style table holds 256 rows for the whole city and is full. While L.STYLES (its size) is not larger, these make do with a close relation, so that nothing takes a wrong row; the real ones are all still defined below
-  var KIN = { dBrownP: 'dBrownA', dBrownS: 'dDelmA', dCourtA: 'dFortA', dCustR: 'dCustP', dHudC: 'dDelm', dMorgU: 'dCust', dOrange: 'dRed', roseB: 'rose', gehryP: 'dSilver', linesV: 'linesVx', dFed: 'dPale', dPool: 'dPit', dPotterP: 'dBrownA', dRowB: 'dTavY', wfcTop: 'verdi', dCream: 'dSnow', dLimP2: 'dGreyP', dRowP: 'dRedP', dPaintC: 'gold', dMuniG: 'dCust', dHudA: 'dPotter', dStain: 'crownwin', dFortL: 'dFortA', dSwitch: 'dLimV', steeple: 'dBrownA', dOldR: 'dOld' };
-  var S = L.kin = function (name, o, from) { if (KIN[name] && !(L.STYLES > 256)) { L.kins.push(name); return name; } return L.style(name, o, from); }; L.kins = [];
-  (L.before = L.before || []).push(function () { L.kins.forEach(function (n) { L.S[n] = L.S[KIN[n]]; }); });
+  var S = L.kin = L.style;
 
   L.plans = function (o) {
     for (var id in o) { var c = o[id].c; D[id] = { c: c, l: o[id].l.map(function (l) { return [l[0], l[1]].concat(l.slice(2).map(function (P) { return P.map(function (v, i) { return c[i & 1] + v / 10; }); })); }) }; }
