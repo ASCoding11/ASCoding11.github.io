@@ -84,6 +84,23 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   keys, tips). A chapter that is in memory already starts from black, and that screen only comes if it takes long.
 * Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there
   (`OUT` in fx.js), so a new effect has to be looked at on Low too.
+* **The ferry has rooms behind her windows.** `SR.Rooms` (rooms.js) takes the lit panes out of the *Marigold* and hangs one mesh in their place that
+  draws a saloon behind the glass: a painted wall, ceiling lamps, people at two depths, breath and salt on the pane. `SR.Rooms.k` is how bright
+  her lamps are: in chapter 4 they stutter when she runs on to the rocks and go out if she is lost.
+* **A flash overexposes, it does not fog.** `R.flash` multiplies the picture (last pass in render.js) and adds only a trace, so dark things stay dark and the
+  suit can be seen in the middle of its own lightning. A light in a tunnel is held back to what that tunnel can take (`roomFor` in fx.js), or rock a
+  few metres away burns white. The Kettle's lamp does the same with whatever is right in front of it.
+* **Beams and smoke know how deep the picture is.** The first see-through thing to be drawn (`first` in render.js) copies the depth of everything solid,
+  and `solid()` in fx.js reads it (`R.see`): a lamp's beam ends at whoever stands in it, and smoke fades into a wall instead of being cut off by it. On Low
+  there is no picture in between to copy from, and `solid()` answers "far away".
+* **Lamps in the mine throw shadows** on Medium and High (`R.lampShadow`), one lamp at a time, because each means drawing the rock in its beam once more. In
+  chapter 2 it is the Kettle's own. In chapter 1 it is the lamp of whichever guard is nearest (`SR.Guard.lamp`), so when he looks at Kit, Kit is lit and
+  the shadow behind shows it; it goes out on one man before it comes on on the next. On Low a guard's lamp is only its beam. The
+  Kettle does not throw a shadow in its own lamp, and on Medium the lift tower (55,000 triangles in one piece) throws none.
+* **Shadows are cast by simpler bodies.** While a light draws its shadows, people are swapped for their farthest model (`R.plainShadow`; under a thousand
+  triangles against seven or eight thousand) and suits for their far one (rig.js). Close up the two cannot be told apart.
+* **The mine's rock has grain close up**: within about six metres the stone's own texture is laid over it once more, much finer (`gk` in mat.js), or the
+  wall beside the camera is a blur.
 * Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
 
 ## Rules the game plays by
@@ -105,6 +122,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
+* **The Big Light stops in what it hits** if that is as big as the Breakwater (`stops`); men and machines it goes straight through.
 * **The Breakwater has a blind side.** It turns nearly as fast as anybody can fly round it, so whoever gets past its shoulder it loses for about
   five seconds (its masts are on its back); then it groans and swings round hard (`aimYaw`, `lost` and `swing` in breakwater.js).
 * **People are knocked out, never killed**: they slump, and the ones thrown into a wall slam into it, take more and slide down it

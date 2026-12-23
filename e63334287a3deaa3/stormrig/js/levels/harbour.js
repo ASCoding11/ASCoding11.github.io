@@ -224,7 +224,7 @@
       yield* scene(function* () { P.push = null; P.vel.set(0, 6, 0); shot(function () { return P0.copy(ferry.p).addScaledVector(LF, 34).addScaledVector(FW, 26).setY(4.5).clone(); }, function () { return P1.copy(ferry.p).setY(6).clone(); }, 50); snd('ferryHorn'); ferry.ahead = 4.5; yield 1.0; if (SR.talking) yield function () { return !SR.talking; }; yield 1.2; });
       music('fight', 2); heat(0); all(true); P.push = null; P.stormT = 0; P.god = false; SR.Menu.checkpoint(4);
     }
-    function lost() { SR.Hud.extra = null; SR.stopScripts('story'); snd('ferryGroan', { rate: .6 }); snd('boomL'); Cam.shake(.8); P.frozen = true; SR.Menu.fail('The Marigold is on the Teeth', 1.8); }
+    function lost() { SR.Hud.extra = null; SR.stopScripts('story'); lights(.02); snd('ferryGroan', { rate: .6 }); snd('boomL'); Cam.shake(.8); P.frozen = true; SR.Menu.fail('The Marigold is on the Teeth', 1.8); }
     // where Kit is on her side, and where the hands go
     function grip() { var h = hold, u = h.u; ferry.at(5.78 - .10 * h.k, 1.42, u, P.push.p); ferry.at(4.9, 1.86, u + .30, P.push.hl); ferry.at(4.9, 1.86, u - .30, P.push.hr); }
     function holdStep(dt) {
@@ -243,7 +243,9 @@
     }
     // the bolt goes through Kit and into four hundred tonnes of ferry
     function arcOver() { var z = M.rnd(-20, 18); ferry.at(4.7, M.rnd(1, 2.6), z, P0); ferry.at(M.rnd(-2.6, 3.6), M.rnd(5, 9), z + M.rnd(-6, 6), P1); F.bolt(P0, P1, { w: .10, life: .13, k: 1.1, fork: 1 }); }
-    function bolted() { SR.slow(.35, .7); for (var i = 0; i < 12; i++) arcOver(); ferry.lit.forEach(function (h) { h.k = 1.1; }); P0.copy(ferry.p).addScaledVector(LF, 9).setY(5); F.light(P0, 24, .35, [.65, .8, 1], 46); snd('lightningBig'); snd('ferryHorn', { rate: 1.05 }); snd('jetKick'); }
+    // her cabin lights: they stutter, and come back, or do not
+    function lights(end) { SR.run(function* () { var k = SR.Rooms.k, calm = SR.settings.flashes === false; for (var i = 0; i < 12; i++) { k.value = calm ? M.lerp(1, end, i / 11) : Math.random() < .4 ? .12 : M.rnd(.5, 1.5) * (end || 1 - i / 12); yield .045 + Math.random() * .05; } k.value = end; }, 'lights'); }
+    function bolted() { lights(1); SR.slow(.35, .7); for (var i = 0; i < 12; i++) arcOver(); ferry.lit.forEach(function (h) { h.k = 1.1; }); P0.copy(ferry.p).addScaledVector(LF, 9).setY(5); F.light(P0, 24, .35, [.65, .8, 1], 46); snd('lightningBig'); snd('ferryHorn', { rate: 1.05 }); snd('jetKick'); }
     function gauge(g, w, h, U) {
       var q = hold; if (!q || !ferry.hold) return; var n = Math.max(0, q.g), c = q.v > .2 ? '#ffc65c' : n < 11 ? '#ff5a3c' : '#f6eddc', x = w / 2, y = Math.max(92 * U, 84); g.globalAlpha = .62; g.fillStyle = '#0a0f16'; g.beginPath(); g.moveTo(x - 92 * U, y - 42 * U); g.lineTo(x + 92 * U, y - 42 * U); g.lineTo(x + 78 * U, y + 38 * U); g.lineTo(x - 78 * U, y + 38 * U); g.closePath(); g.fill(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 8; g.globalAlpha = .92; g.fillStyle = '#a9dcec'; g.font = '600 ' + (16 * U) + 'px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(SR.T('TO THE TEETH'), x, y - 26 * U); g.fillStyle = c; g.font = '800 ' + ((n < 11 && q.v < 0 ? 50 + 3 * Math.sin(q.t * 12) : 48) * U) + 'px "Barlow Condensed","Arial Narrow",sans-serif'; g.fillText(n.toFixed(n < 10 ? 1 : 0) + ' m', x, y + 8 * U); g.shadowBlur = 0;
       // the mark on her side: be there

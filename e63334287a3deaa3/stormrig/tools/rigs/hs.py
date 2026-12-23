@@ -438,7 +438,7 @@ def ao(M, extra=None, rays=72, reach=.28, lift=.0012, floor=None):
 def save(out, name, lods, extra=None, body=None, reach=.28, floor=None, rays=72, uvk=1.):
     """Write raw arrays for rigpack.mjs. lods: list of Rig built at DETAIL 0, 1."""
     import os
-    os.makedirs(out, exist_ok=True); man = {'name': name, 'lods': [], 'plates': None, 'extra': extra or {}}; blob = b''
+    os.makedirs(out, exist_ok=True); man = {'name': name, 'uvk': uvk, 'lods': [], 'plates': None, 'extra': extra or {}}; blob = b''
     for r in lods:
         M, ids, info = r.arrays(); A = ao(M, body, rays, reach, lift=.0012 * max(1, reach / .28), floor=floor)
         if man['plates'] is None: man['plates'] = info

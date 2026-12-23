@@ -94,7 +94,8 @@
       yield function () { var a = alive(), d = 1e9; a.forEach(function (x) { d = Math.min(d, Math.hypot(x.pos.x - q.z[0], x.pos.z - q.z[1])); }); if (a.length) lamp.k = lamp.k > 0 ? M.sat((d - 45) / (len - 45)) : 0; if (a.length !== left) { left = a.length; SR.Hud.goal('Sink the gunboats', { n: n - left, of: n }); } K.marks(a.concat(list), 420); return !left; };
       SR.Hud.unmark('home'); if (lamp.k > 0) say('x_p17', { soft: 1 }); yield 1.6; yield* sweep(8);
     }
-    function lanterns(n, x, y, z, r) { for (var i = 0; i < n; i++) { var a = i / n * 6.283 + M.rnd(-.3, .3); list.push(SR.Foes.wisp(x + Math.cos(a) * r, Math.max(16, y + M.rnd(-6, 8)), z + Math.sin(a) * r, {})); } }
+    // storm lanterns, down out of the cloud
+    function lanterns(n, x, y, z, r) { for (var i = 0; i < n; i++) { var a = i / n * 6.283 + M.rnd(-.3, .3); list.push(SR.Foes.wisp(x + Math.cos(a) * r * 1.5, Math.max(16, y) + M.rnd(70, 96), z + Math.sin(a) * r * 1.5, {})); } }
     // whatever is still about when a call is over: a little while to finish them, then they lose interest
     function* sweep(sec) { var t = 0; yield function (dt) { t += dt; return K.marks(list) <= 0 || t > sec; }; list.forEach(function (x) { if (x.alive && x.o) { x.o.home = vec(P.pos.x + 700, 90, P.pos.z - 500); x.o.hush = true; SR.after(9, function () { if (x.alive) { x.alive = false; if (x.dispose) x.dispose(); x.gone = true; } }); } }); K.unmark(); }
 

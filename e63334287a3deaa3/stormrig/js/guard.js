@@ -43,5 +43,15 @@
     if (!Gd.on || Gd.calm || !by || by.kind !== 'foot') return; G.foes.forEach(function (m) { if (!m.alive || m.o.brain !== Gd.brain || m.gm === 'chase' || m.rag) return; var d = Math.hypot(at.x - m.pos.x, at.z - m.pos.z); if (d > r) return; if (!W.los(m.pos.x, m.pos.y + 1.5, m.pos.z, at.x, at.y + .5, at.z)) d *= 1.7; if (d > r) return; var bolt = at !== by.pos;
       if (!bolt && m.gm === 'hm' && m.gt < 1.5) return; m.sx = at.x; m.sz = at.z; m.there = 0; if (!bolt) m.see = Math.max(m.see, .34); var was = m.gm; set(m, 'hm'); m.gt = bolt ? 0 : .2; m.stop(); if (was === 'round') SR.emit('hm', m); });
   });
+  // The lamp on the head of the man nearest to you, as a real light with real shadows: it slides over the rock ahead of him, and when it finds Kit, so does
+  // the shadow on the wall behind. One at a time; it goes out on one man before it comes on on the next. Call what this returns once a frame
+  Gd.lamp = function (L) {
+    if (SR.R.q.small) return function () {}; var T = THREE, l = SR.R.lampShadow(new T.SpotLight(SR.col(0xffdcaa), 0, 17, .36, .75, 1)), who = null, k = 0; L.root.add(l, l.target); l.shadow.needsUpdate = true; SR.FX.spot = l;
+    return function (dt) {
+      var P = G.player, best = null, bd = 24, i; if (P) for (i = 0; i < G.foes.length; i++) { var f = G.foes[i], c = f.cone, d = c && f.alive && c.k > .05 ? c.pos.distanceTo(P.cpos) - (f === who ? 2.5 : 0) : 99; if (d < bd) { bd = d; best = f; } }
+      if (best === who && who) k = Math.min(1, k + dt * 5); else { k = who && who.cone ? Math.max(0, k - dt * 7) : 0; if (k <= 0) who = best; }
+      c = who && who.cone; l.intensity = c ? 5.6 * k * c.k : 0; l.shadow.autoUpdate = l.intensity > 0; if (c) { l.position.copy(c.pos); l.target.position.copy(c.pos).addScaledVector(c.dir, 5); l.target.updateMatrixWorld(); }
+    };
+  };
   Gd.reset = function (m) { m.gm = 'round'; m.see = 0; m.there = 0; m.lookT = 0; m.stop(); };
 })();

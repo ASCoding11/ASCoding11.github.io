@@ -22,7 +22,7 @@
     high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 4600, lod: [15, 42], fx: 1,    small: false, rain: 3200, lights: 4, aniso: 12, coat: true, detail: 2 }
   };
   var R = SR.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, time: 0, stats: { calls: 0, tris: 0 },
-    flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, speedK: 1, charge: 0, wet: { value: 0 }, bolts: [], lodSwap: [] };
+    see: { tDep: { value: null }, uDep: { value: new T.Vector4(0, 0, 1, 1) } }, flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, speedK: 1, charge: 0, wet: { value: 0 }, bolts: [] };
 
   R.pick = function () {
     var qm = /[?&]q=(low|medium|high)/.exec(location.search), name = qm ? qm[1] : SR.settings.quality;
@@ -34,10 +34,10 @@
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping;
-    r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false;
+    r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFShadowMap; r.info.autoReset = false;
     R.scene = new T.Scene(); R.camera = new T.PerspectiveCamera(SR.TUNING.camFov, 1, 0.12, R.q.far); R.scene.add(R.camera);
     var sun = R.sun = new T.DirectionalLight(0xffffff, 2.4); sun.castShadow = R.q.shadow > 0;
-    if (sun.castShadow) { sun.shadow.mapSize.set(R.q.shadow, R.q.shadow); R.shadowSpan(26); sun.shadow.camera.near = 1; sun.shadow.camera.far = 420; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; }
+    if (sun.castShadow) { sun.shadow.mapSize.set(R.q.shadow, R.q.shadow); R.shadowSpan(26); sun.shadow.camera.near = 1; sun.shadow.camera.far = 420; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; R.plainShadow(sun); }
     R.scene.add(sun); R.scene.add(sun.target);
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55); R.scene.add(R.hemi);
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };
@@ -246,6 +246,15 @@
     R.boltK = w;
   }
 
+  // People near by cast the shadow of their simpler body (a suit does the same by itself, in rig.js). By the time a light looks round for its shadows the
+  // picture's own list is made, so who is visible can change for that, and change back when the picture is done
+  var swapped = [];
+  R.plainShadow = function (l) { var s = l.shadow, was = s.updateMatrices; s.updateMatrices = function () { if (!swapped.length) SR.Chars.live.forEach(function (a) { if (a.lodLevel === 2 || !a.root.visible || !a.root.parent || !a.meshes.some(function (m) { return m.visible && m.castShadow; })) return; a.meshes.forEach(function (m) { if (m.castShadow && m.visible !== !!m.userData.lods[2]) { m.visible = !m.visible; swapped.push(m); } }); }); return was.apply(this, arguments); }; return l; };
+  function swapBack() { for (var i = 0; i < swapped.length; i++) swapped[i].visible = !swapped[i].visible; swapped.length = 0; }
+  R.casts = function (root, on) { root.traverse(function (o) { if (o.isMesh) o.castShadow = !!on; }); };
+  // A lamp that throws shadows: for the mine, where there is no sun to do it. On Low it throws none
+  R.lampShadow = function (l) { var s = l.shadow; if (!R.q.shadow) return l; l.castShadow = true; s.mapSize.set(R.q.shadow / 2, R.q.shadow / 2); s.camera.near = .25; s.bias = -.0006; s.normalBias = .03; s.radius = 3.5; return R.plainShadow(l); };
+
   // ------------------------------------------------------------------ the sun's shadow: a square that follows, snapped to its own texels
   var _ax = new T.Vector3(), _ay = new T.Vector3(), span = 26;
   R.shadowSpan = function (s) { if (!R.sun.castShadow || (R.sun.shadow.camera.right === s)) return; span = s; var c = R.sun.shadow.camera; c.left = c.bottom = -s; c.right = c.top = s; c.updateProjectionMatrix(); R.sun.shadow.normalBias = 0.02 + s * 0.0006; };
@@ -262,7 +271,17 @@
     var P = R.post = {}, tri = new T.BufferGeometry(), i;
     tri.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); tri.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2));
     P.cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); P.quad = new T.Mesh(tri); P.quad.frustumCulled = false; P.scene = new T.Scene(); P.scene.add(P.quad);
-    P.hdr = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: true, samples: R.q.msaa }); P.bl = []; for (i = 0; i < LEVELS; i++) P.bl.push(new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }));
+    P.hdr = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: true, samples: R.q.msaa });
+    // How far away everything solid is, copied off just before the see-through things are drawn (the first of those does it): so that a beam ends in what it
+    // hits, nobody standing in front of one is lit through, and smoke does not end in a hard line at a wall. SEE in fx.js reads it; uDep.y = 0: there is none
+    P.dep = new T.WebGLRenderTarget(4, 4, { format: T.RedFormat, minFilter: T.NearestFilter, magFilter: T.NearestFilter, depthTexture: new T.DepthTexture(4, 4, T.UnsignedIntType) }); R.see.tDep.value = P.dep.depthTexture;
+    var first = new T.Mesh(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([0, 0, 0], 3)), new T.MeshBasicMaterial({ transparent: true, colorWrite: false, depthWrite: false, depthTest: false })), tried = 0; first.geometry.setDrawRange(0, 0); first.frustumCulled = false; first.renderOrder = -1e6; R.scene.add(first);
+    first.onBeforeRender = function (r, s, cam) {
+      var u = R.see.uDep.value; u.y = 0; if (tried < 0 || cam !== R.camera || r.getRenderTarget() !== P.hdr) return; var gl = r.getContext(), a = r.properties.get(P.hdr), from = a.__webglMultisampledFramebuffer || a.__webglFramebuffer, to = r.properties.get(P.dep).__webglFramebuffer; if (!from || !to) return;
+      if (!tried) while (gl.getError()); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, from); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to); gl.blitFramebuffer(0, 0, P.w, P.h, 0, 0, P.w, P.h, gl.DEPTH_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, from);
+      if (!tried) { tried = gl.getError() ? -1 : 1; if (tried < 0) return; } u.set(cam.near, cam.far, 1 / P.w, 1 / P.h);   // (a machine that will not do it goes without)
+    };
+    P.bl = []; for (i = 0; i < LEVELS; i++) P.bl.push(new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false }));
     P.pre = pass(['uniform sampler2D tA; uniform vec2 uPx; uniform float uGlow;', 'vec3 s(vec2 o){ return min(max(vec3(0.0), texture2D(tA, vUv + o * uPx).rgb), vec3(60.0)); }', 'float kw(vec3 c){ return 1.0 / (1.0 + max(c.r, max(c.g, c.b))); }',
       'void main(){ vec3 a = s(vec2(-1.0, -1.0)), b = s(vec2(1.0, -1.0)), c = s(vec2(-1.0, 1.0)), d = s(vec2(1.0, 1.0));', '  float wa = kw(a), wb = kw(b), wc = kw(c), wd = kw(d); vec3 col = (a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd);',
       '  float l = max(col.r, max(col.g, col.b)); gl_FragColor = vec4(col * smoothstep(uGlow * 0.55, uGlow * 1.6, l), 1.0); }'].join('\n'), { tA: { value: null }, uPx: { value: new T.Vector2() }, uGlow: { value: 1.5 } });
@@ -279,10 +298,11 @@
       '  vec2 dir = vec2(-((lNW + lNE) - (lSW + lSE)), (lNW + lSW) - (lNE + lSE));', '  dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + max((lNW + lNE + lSW + lSE) * 0.03125, 0.0078)), -8.0, 8.0) * uPx;',
       '  vec3 a = 0.5 * (aaT(texture2D(tA, uv - dir / 6.0).rgb) + aaT(texture2D(tA, uv + dir / 6.0).rgb));', '  vec3 b = a * 0.5 + 0.25 * (aaT(texture2D(tA, uv - dir * 0.5).rgb) + aaT(texture2D(tA, uv + dir * 0.5).rgb));', '  float lB = luma(b); return aaI((lB < lMin || lB > lMax) ? a : b);', '}',
       'void main(){', '  vec2 d = vUv - 0.5; float r2 = dot(d, d);', '  vec3 c = scene(vUv);',
+      // (a flash overexposes the picture: what is bright burns out, what is dark stays dark. Added on top it would only be fog)
       // speed: the picture is pulled outward from where you are going, only at its edges, and the colours part a little
       '  float sk = uSpeed.z * smoothstep(0.03, 0.42, r2 * 1.5);', '  if (sk > 0.004) { vec2 sv = (vUv - uSpeed.xy) * sk; vec3 acc = c; for (int i = 1; i < 6; i++) { vec2 q = vUv - sv * (float(i) + hash(vUv + uTime) - 0.5) * 0.02; acc += vec3(texture2D(tA, q - sv * 0.012).r, texture2D(tA, q).g, texture2D(tA, q + sv * 0.012).b); } c = acc / 6.0; }',
       '  else { vec3 bl = (texture2D(tA, vUv + vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv - vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv + vec2(0.0, uPx.y)).rgb + texture2D(tA, vUv - vec2(0.0, uPx.y)).rgb) * 0.25; vec3 dd = c - bl; c = max(c + dd * uSharp * (1.0 - smoothstep(0.05, 0.3, length(dd))), 0.0); }',
-      '  c += texture2D(tB, vUv).rgb * uBloom * (1.0 + uCharge * 0.7) + uFlash;', '  c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, luma(c)));', '  c = mix(vec3(luma(c)), c, uSat);', '  vec3 t = aces(c); float tl = luma(t);', '  t = mix(vec3(tl), t, 1.0 - 0.22 * smoothstep(0.6, 1.0, tl));',
+      '  c += texture2D(tB, vUv).rgb * uBloom * (1.0 + uCharge * 0.7); c = c * (1.0 + uFlash * 2.0) + uFlash * 0.15;', '  c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, luma(c)));', '  c = mix(vec3(luma(c)), c, uSat);', '  vec3 t = aces(c); float tl = luma(t);', '  t = mix(vec3(tl), t, 1.0 - 0.22 * smoothstep(0.6, 1.0, tl));',
       '  t += uCool * (1.0 - smoothstep(0.0, 0.35, tl));', '  t *= mix(vec3(1.0), uWarm, smoothstep(0.45, 1.0, tl));', '  t = mix(t, vec3(luma(t)) * vec3(1.0, 0.95, 0.92), uLow * 0.5);', '  t *= 1.0 - uHurt * 0.4 * smoothstep(0.2, 0.6, r2 * 1.6);', '  t = mix(t, t * vec3(1.0, 0.36, 0.22) + vec3(0.05, 0.008, 0.0) * uHurt, max(uHurt, uLow * 0.55) * 0.75 * smoothstep(0.15, 0.55, r2 * 1.6));',
       '  t = mix(t, t * vec3(0.78, 0.95, 1.16) + vec3(0.01, 0.03, 0.06), uCharge * smoothstep(0.12, 0.6, r2 * 1.6));',
       '  t = pow(max(t, 0.0), vec3(1.0 / 2.2));', '  t = clamp((t - 0.5) * uCon + 0.5, 0.0, 1.0); t = mix(t, t * t * (3.0 - 2.0 * t), 0.15);', '  t *= mix(1.0 - uVig, 1.0, smoothstep(0.95, 0.25, sqrt(r2) * 1.2));',
@@ -291,7 +311,7 @@
       uFlash: { value: R.flash }, uHurt: { value: 0 }, uLow: { value: 0 }, uTime: { value: 0 }, uSpeed: { value: new T.Vector3(0.5, 0.5, 0) }, uFade: { value: 0 }, uCharge: { value: 0 } });
     P.look = function (L) { var u = P.fin.uniforms; u.uExp.value = L.exp; u.uLift.value = L.lift; u.uSat.value = L.sat; u.uCool.value.fromArray(L.cool); u.uWarm.value.fromArray(L.warm); u.uCon.value = L.con; u.uVig.value = L.vig; u.uBloom.value = L.bloom; P.pre.uniforms.uGlow.value = 3.2 * L.glow / L.exp; };
     P.size = function (w, h) {
-      P.hdr.setSize(w, h); var bw = w, bh = h; for (var i = 0; i < LEVELS; i++) { bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); P.bl[i].setSize(bw, bh); } P.w = w; P.h = h; P.fin.uniforms.uPx.value.set(1 / w, 1 / h);
+      P.hdr.setSize(w, h); P.dep.setSize(w, h); var bw = w, bh = h; for (var i = 0; i < LEVELS; i++) { bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); P.bl[i].setSize(bw, bh); } P.w = w; P.h = h; P.fin.uniforms.uPx.value.set(1 / w, 1 / h);
       var css = (R.renderer.domElement.clientWidth || w) * (window.devicePixelRatio || 1); P.fin.uniforms.uSharp.value = 0.25 + (1 - Math.min(1, w / Math.max(1, css))) * 0.6;
     };
     P.blit = function (mat, target) { P.quad.material = mat; R.renderer.setRenderTarget(target); R.renderer.render(P.scene, P.cam); };
@@ -299,17 +319,16 @@
   var _bs = new T.Vector2();
   R.draw = function (dt) {
     var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt);
-    // far rigs and people cast the shadow of their simpler model: R.lodSwap holds functions(before) that swap and swap back
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0); if (w !== P.w || h !== P.h) P.size(w, h);
-      r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera);
+      if (!r.properties.get(P.dep).__webglFramebuffer) r.initRenderTarget(P.dep); r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera);
       P.pre.uniforms.tA.value = P.hdr.texture; P.pre.uniforms.uPx.value.set(1 / w, 1 / h); P.blit(P.pre, P.bl[0]);
       for (i = 1; i < LEVELS; i++) { P.down.uniforms.tA.value = P.bl[i - 1].texture; P.down.uniforms.uPx.value.set(1 / P.bl[i - 1].width, 1 / P.bl[i - 1].height); P.blit(P.down, P.bl[i]); }
       r.autoClear = false; for (i = LEVELS - 1; i > 0; i--) { P.up.uniforms.tA.value = P.bl[i].texture; P.up.uniforms.uPx.value.set(1 / P.bl[i].width, 1 / P.bl[i].height); P.blit(P.up, P.bl[i - 1]); } r.autoClear = true;
       var u = P.fin.uniforms; u.tA.value = P.hdr.texture; u.tB.value = P.bl[0].texture; u.uTime.value = (R.frame % 97) / 97; u.uHurt.value = R.hurt; u.uLow.value = R.low; u.uSpeed.value.z = R.speed * R.speedK * (SR.settings.shake ? 1 : 0.3); u.uCharge.value = R.charge; P.blit(P.fin, null);
     }
-    R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
+    swapBack(); R.stats.calls = r.info.render.calls; R.stats.tris = r.info.render.triangles;
   };
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
   R.warm = function () {

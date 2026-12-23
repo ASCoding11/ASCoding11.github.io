@@ -31,7 +31,9 @@
   var OUT = ['', '#if defined( TONE_MAPPING )', '{ float qa = 1.0 - gl_FragColor.a; vec3 q0 = linearToOutputTexel( vec4( toneMapping( vec3( uBg ) ), 1.0 ) ).rgb, q1 = linearToOutputTexel( vec4( toneMapping( vec3( uBg * qa ) + gl_FragColor.rgb ), 1.0 ) ).rgb; vec3 qd = q1 - q0 * qa; qa *= 1.0 - 0.8 * clamp( max( qd.r, max( qd.g, qd.b ) ), 0.0, 1.0 ); gl_FragColor = vec4( max( vec3( 0.0 ), q1 - q0 * qa ), 1.0 - qa ); }',
     '#else', '#include <colorspace_fragment>', '#endif', ''].join('\n'), BG = { value: .05 };
   SR.on('atmos', function () { var c = R.fog.color; BG.value = M.clamp((c.r * .3 + c.g * .59 + c.b * .11) * .8, .008, .25); });
-  function uni(o) { return Object.assign({ uSkyFog: R.fogU, uFogD: F.fogD, tNoise: { value: R.noise } }, o); }
+  function uni(o) { return Object.assign({ uSkyFog: R.fogU, uFogD: F.fogD, tNoise: { value: R.noise } }, R.see, o); }
+  // solid(): how far off, straight ahead, the nearest solid thing is behind this very pixel (far off on Low, which does not know). R.see in render.js
+  var SEE = 'uniform highp sampler2D tDep; uniform vec4 uDep; float solid(){ return uDep.y < 0.5 ? 1e5 : uDep.x * uDep.y / (uDep.y - texture2D(tDep, gl_FragCoord.xy * uDep.zw).r * (uDep.y - uDep.x)); }';
   function blend(m) { m.fragmentShader = 'uniform float uBg;\n' + m.fragmentShader; m.uniforms.uBg = BG; m.transparent = true; m.depthWrite = false; m.blending = T.CustomBlending; m.blendSrc = T.OneFactor; m.blendDst = T.OneMinusSrcAlphaFactor; m.blendEquation = T.AddEquation; m.blendSrcAlpha = T.ZeroFactor; m.blendDstAlpha = T.OneFactor; m.premultipliedAlpha = true; return m; }
 
   // smoke, steam and dust stand in the same light as the rock: the room's baked lamps, the four strongest moving lights, the headlamp
@@ -65,9 +67,9 @@
         ' else if (mode < 2.5) { vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + vec3(r.x, 0.0, r.y) * s, 1.0); }',
         ' else { vec3 n = normalize(a1.xyz), b = normalize(cross(abs(n.y) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); vec2 r = vec2(c * q.x - sn * q.y, sn * q.x + c * q.y); mv = viewMatrix * vec4(p + (b * r.x + w * r.y) * s, 1.0); }',
         ' vUv = (vec2(mod(tile, 4.0), 3.0 - floor(tile / 4.0)) + q * 0.97 + 0.5) * 0.25; vR = vec2(c, sn); vD = (vec4(mv.xyz, 0.0) * viewMatrix).xyz; float nearK = smoothstep(0.25, 0.8 + s * 0.45, -mv.z);',
-        ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * pow(1.0 - u, look > 0.5 ? 1.15 : 1.5); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, a5.w, 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL;', HAZE,
-        'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; float d = tx.r * vC.a; if (d < 0.004) discard; float f = hazeF(vD); vec3 rgb; float a;',
+        ' float al = a2.w * min(1.0, a5.x > 0.0 ? t / a5.x : 1.0) * pow(1.0 - u, look > 0.5 ? 1.15 : 1.5); vC = vec4(a2.rgb, al * (look > 0.5 || s > 1.2 ? nearK : 1.0)); vK = vec4(look, u, a5.w, mode < 0.5 && (look > 0.5 || s > 0.6) ? min(1.2, s * 0.35) : 0.0); gl_Position = projectionMatrix * mv; }'].join('\n'),
+      fragmentShader: ['uniform sampler2D tMap; uniform float uFire; uniform vec3 uSun; uniform vec3 uAmb; uniform vec3 uSunV; varying vec2 vUv; varying vec4 vC; varying vec4 vK; varying vec3 vD; varying vec2 vR; varying vec3 vL;', HAZE, SEE,
+        'void main(){ vec3 tx = texture2D(tMap, vUv).rgb; float d = tx.r * vC.a; if (d < 0.004) discard; if (vK.w > 0.0) d *= clamp((solid() - 1.0 / gl_FragCoord.w) / vK.w, 0.0, 1.0); float f = hazeF(vD); vec3 rgb; float a;',
         ' if (vK.x < 0.5) { rgb = vC.rgb * d * (1.0 - f); a = 0.0; }',
         ' else { vec2 n2 = tx.gb * 2.0 - 1.0; n2 = vec2(vR.x * n2.x - vR.y * n2.y, vR.y * n2.x + vR.x * n2.y); float nz = sqrt(max(0.0, 1.0 - dot(n2, n2))); float li = clamp(dot(vec3(n2, nz), uSunV) * 0.6 + 0.4, 0.0, 1.0); vec3 lit = uAmb + uSun * li + vL * (0.5 + 0.5 * nz);',
         '  if (vK.x < 1.5) { rgb = vC.rgb * lit; a = d; }',
@@ -169,18 +171,18 @@
     var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: uni({ uT: F.time }),
       vertexShader: ['attribute vec4 c0; attribute vec4 c1; attribute vec4 c2; varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS;', 'void main(){ vec3 n = normalize(c1.xyz), b = normalize(cross(abs(n.y) > 0.95 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 1.0, 0.0), n)), w = cross(n, b); float r = c1.w * (position.z + 0.004) * 1.004; vec3 o = (b * position.x + w * position.y); vec3 q = n * position.z + o * r; vec3 p = c0.xyz + q * c0.w;',
         ' vN = o - n * c1.w; vP = p - cameraPosition; vO = q; vA = n; vS = vec2(c1.w, c0.w); vC = c2.rgb; vW = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); }'].join('\n'),
-      fragmentShader: ['varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT;', HAZE,
+      fragmentShader: ['varying vec3 vP; varying vec3 vN; varying vec3 vO; varying vec3 vC; varying vec3 vW; varying vec3 vA; varying vec2 vS; uniform sampler2D tNoise; uniform float uT;', HAZE, SEE,
         'void main(){ vec3 d = normalize(vP), n = normalize(vA); if (dot(d, vN) > 0.0) discard; float K = 1.0 + vS.x * vS.x, dn = dot(d, n), on = dot(vO, n), A = 1.0 - K * dn * dn, B = dot(vO, d) - K * on * dn;',   // everything in lengths of the beam
-        ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
+        ' float s = A > 1e-4 ? max(0.0, -2.0 * B / A) : 9.0; if (dn > 1e-3) s = min(s, (1.0 - on) / dn); s = min(s, 2.0); s = min(s, max(0.0, solid() / max(-(viewMatrix * vec4(d, 0.0)).z, 0.05) - length(vP)) / vS.y); float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5), sum = 0.0;',
         ' for (int i = 0; i < 8; i++) { vec3 q = vO + d * s * (float(i) + 0.15 + 0.7 * j) / 8.0; float a = clamp(dot(q, n), 0.001, 1.0), r2 = max(0.0, dot(q, q) - a * a) / (vS.x * vS.x * a * a); float e = max(0.0, 1.0 - r2); sum += e * sqrt(e) * (1.0 - a) * (1.0 - a) / (a * a + 0.05 * a + 0.004); }',
-        ' float k = sum / 8.0 * s / vS.x * 0.17; k = k / (1.0 + k * 0.95); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; gl_FragColor = vec4(vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5), 0.0);', OUT, '}'].join('\n') }));
+        ' float wd = smoothstep(0.10, 0.24, vS.x), k = sum / 8.0 * s / vS.x * 0.17 * (1.0 - (dn > 0.0 ? mix(0.93, 0.80, wd) * smoothstep(0.60, 0.98, dn) : 0.60 * (1.0 - wd) * smoothstep(0.70, 0.99, -dn))); k = k / (1.0 + k * 0.95); float w = texture2D(tNoise, vW.xz * 0.021 + vec2(uT * 0.013, vW.y * 0.03)).r; gl_FragColor = vec4(vC * k * (0.55 + 0.9 * w) * (1.0 - hazeF(vP) * 0.5), 0.0);', OUT, '}'].join('\n') }));
     CMX = new T.Mesh(g, m); CMX.frustumCulled = false; CMX.renderOrder = 19; R.scene.add(CMX);
   }
   // c = F.cone({ pos, dir (Vector3s, kept by reference), len, spread (radius per metre), col [r,g,b], k }); c.k = 0 hides it; F.drop(c)
   F.coneK = 1; SR.on('atmos', function (a) { F.coneK = a.beams == null ? 1 : a.beams; F.lightK = a.flashK || 1; }); F.lightK = 1;   // how much a beam shows in this air
   F.cone = function (o) { o.k = o.k == null ? 1 : o.k; cones.push(o); return o; };
   F.drop = function (c) { var i = cones.indexOf(c); if (i >= 0) cones.splice(i, 1); i = halos.indexOf(c); if (i >= 0) halos.splice(i, 1); i = holds.indexOf(c); if (i >= 0) holds.splice(i, 1); };
-  function drawCones() { var n = 0, cam_ = R.camera.position; for (var i = 0; i < cones.length && n < CN; i++) { var c = cones[i]; if (c.k < 0.004) continue; var o = n * 12, ex = cam_.x - c.pos.x, ey = cam_.y - c.pos.y, ez = cam_.z - c.pos.z, ea = ex * c.dir.x + ey * c.dir.y + ez * c.dir.z, er = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - ea * ea)), out = ea > c.len ? 9 : ea < 0 ? Math.sqrt(er * er + ea * ea) : er - ea * c.spread, near = M.smooth((out - .05) / Math.min(1.7, c.len * .1)); if (near < .01) continue; // from inside it, or right beside it, a beam has no shape
+  function drawCones() { var n = 0, cam_ = R.camera.position; for (var i = 0; i < cones.length && n < CN; i++) { var c = cones[i]; if (c.k < 0.004) continue; var o = n * 12, ex = cam_.x - c.pos.x, ey = cam_.y - c.pos.y, ez = cam_.z - c.pos.z, ea = ex * c.dir.x + ey * c.dir.y + ez * c.dir.z, er = Math.sqrt(Math.max(0, ex * ex + ey * ey + ez * ez - ea * ea)), out = ea > c.len ? 9 : ea < 0 ? Math.sqrt(er * er + ea * ea) : er - ea * c.spread, near = M.smooth((out - .05) / (c.len > 40 ? 2.5 + 1.8 * Math.max(0, ea) * c.spread : Math.min(1.7, c.len * .1))); if (near < .01) continue; // from inside it, or right beside it, a beam has no shape: a searchlight that comes your way is a glare, not a shaft
       CP[o] = c.pos.x; CP[o + 1] = c.pos.y; CP[o + 2] = c.pos.z; CP[o + 3] = c.len; CP[o + 4] = c.dir.x; CP[o + 5] = c.dir.y; CP[o + 6] = c.dir.z; CP[o + 7] = c.spread; var ck = c.k * F.coneK * near * (SR.G.cine ? .55 : 1); CP[o + 8] = c.col[0] * ck; CP[o + 9] = c.col[1] * ck; CP[o + 10] = c.col[2] * ck; n++; } CG.instanceCount = n; CMX.visible = n > 0; CG.buf.needsUpdate = true; }
 
   var HN = 360, HG, HP, HM, halos = [];
@@ -219,7 +221,10 @@
   // ================================================================== moving lights: a few, shared
   var lamps = [], flashes = [], holds = [];
   function buildLights() { for (var i = 0; i < R.q.lights; i++) { var l = new T.PointLight(0xffffff, 0, 20, 2); l.position.set(0, -500, 0); R.scene.add(l); lamps.push(l); } }
-  F.light = function (pos, k, dur, col, range) { flashes.push({ pos: pos.clone(), k: k * F.lightK, t: 0, dur: dur, col: col || [1, 0.7, 0.4], r: range || 22 }); if (flashes.length > 14) flashes.shift(); };
+  // Underground everything is close: a flash that is right over open water burns a tunnel out to white. So it looks about it, six ways, and goes by the room there is
+  var SIX = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]];
+  function roomFor(p, k) { var W = SR.W, d = 0, h; if (!W || !W.cave || k <= 6) return k; for (var j = 0; j < 6; j++) { h = W.ray(p.x, p.y, p.z, SIX[j][0], SIX[j][1], SIX[j][2], 12); d += h ? h.t : 12; } d /= 6; return Math.min(k, Math.max(6, .55 * d * d)); }
+  F.light = function (pos, k, dur, col, range) { k = roomFor(pos, k); flashes.push({ pos: pos.clone(), k: k * F.lightK, t: 0, dur: dur, col: col || [1, 0.7, 0.4], r: range || 22 }); if (flashes.length > 14) flashes.shift(); };
   // a light that stays: { pos (by reference), k, col, r }. It gets a real lamp when it matters more than the others
   F.hold = function (o) { holds.push(o); return o; };
   var _lc = [];

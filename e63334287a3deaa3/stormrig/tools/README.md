@@ -24,6 +24,10 @@ Lessons worth keeping:
 * three.js r187 with the site's r128 layer: `TextureLoader` callbacks are `undefined`, never `null`; the meshopt decoder must
   be ready before the first GLB; `Material.clone()` drops `onBeforeCompile` and `customProgramCacheKey`.
 * Meshes with `KHR_mesh_quantization` and meshopt compression are a fifth of the size of plain ones and load faster.
+* Wear and rust are drawn to one scale in metres, so the texture positions of a machine have to be honest ones. `rigpack.mjs`
+  lays out again every flat piece (over 4 cm, and open enough to be seen) whose texture was stretched or ran round a disc, and
+  moves each connected piece into the 0..16 range whole. Wrapped point by point, half the Hermit looked like polished wood.
+  `reorderMesh` renumbers the index list it is given, in place: read the old numbers before calling it.
 * The game steps at a fixed 60 Hz and draws in between. Tests step it by hand (`../tests/`).
 * Look at everything from the camera the player has, in the light it will be seen in, before calling it done. Most of what
   was wrong here was only wrong from there: a suit that read as a slim man with a barrel, a headlamp that burned out every
