@@ -400,5 +400,6 @@
 {"area": "chelsea", "name": "High Line: the old rails over 30th Street", "at": [-1080, 10.9, 1178, -80, -4]},
 {"area": "central park", "name": "The sea lions at the zoo", "at": [478, 2.6, -1514, 20, -4]},
 {"area": "central park", "name": "The zoo's colonnade", "at": [470, 1.8, -1575.4, 90, 3]},
+{"area": "midtown east", "name": "979 Third, the decorators' building", "at": [1192, 1.8, -1040, 60, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
