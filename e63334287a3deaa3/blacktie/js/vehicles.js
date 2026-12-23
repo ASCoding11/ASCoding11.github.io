@@ -182,7 +182,8 @@
     shove(v, nx * j / ma, nz * j / ma, at); shove(o, -nx * j / mb, -nz * j / mb, M.clamp(f / (o.ty.wb || 2.5) * 2, -1, 1));
     if (rel < 1.5) return rel;
     if (mine) mine.hit = Math.max(mine.hit || 0, rel); else if (rel > 3) RP.Audio.crash(v.pos, rel * 0.11);
-    if (rel > 3) RP.FX.sparks(x, y, z, 0, 0.6, 0, Math.min(18, 4 + rel));
+    if (rel > 3) RP.FX.crash(x, y, z, (Math.sin(hv) * v.v + Math.sin(ho) * o.v) * 0.6, (Math.cos(hv) * v.v + Math.cos(ho) * o.v) * 0.6, rel);
+    if (mine && rel > 9) RP.G.hitstop = 0.05;
     [v, o].forEach(function (q) { harm(q, Math.max(0, rel - 3) * (q === mine ? 0.4 : q.ai && mine ? 2.2 : 0.7), mine && q !== mine ? pl : null); });
     if (mine && foe.crew) RP.Pursuit.rammed(foe, mine, rel, nx, nz);
     if (o.traffic && RP.Traffic) RP.Traffic.hit(o, v.pos.clone(), true); if (v.traffic && RP.Traffic && rel > 6) RP.Traffic.hit(v, o.pos.clone(), true);
@@ -355,6 +356,7 @@
         if (hitK > 0.35 && mv * hitK > 3) {
           // the player's car is tougher than the rest (it has to last a chase)
           v.hit = Math.max(v.hit || 0, mv * hitK); harm(v, (mv * hitK - 3) * (v.driver === RP.G.player ? 0.4 : 0.8), v.by);
+          if (!ty.water) { var hw = _w.x || _w.z ? 1 : -1; RP.FX.crash(v.pos.x - _w.x * ty.wid * 0.5 + (hw < 0 ? dx / dt * 0.06 : 0), v.pos.y + 0.45, v.pos.z - _w.z * ty.wid * 0.5 + (hw < 0 ? dz / dt * 0.06 : 0), dx / dt * 0.5, dz / dt * 0.5, mv * hitK); }
         }
         v.v *= 1 - 0.7 * hitK * hitK; if (v.wall || _w.x || _w.z) { var kn = v.kx * _w.x + v.kz * _w.z; if (kn < 0) { v.kx -= 1.2 * kn * _w.x; v.kz -= 1.2 * kn * _w.z; } }   // (squarely: stopped in a few frames; at a slant: a scrape, and the wall turns you along it)
       }

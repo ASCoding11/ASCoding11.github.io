@@ -107,9 +107,10 @@
   function boom(b) {
     var s = b.gas, G = TN.gas, me = RP.G.player, v = b.cars[b.def.over || 0], q = b.def, at = s.at.clone(), h = s.g.rotation.y, i; b.gas = null; RP.R.scene.remove(s.g); W.dropBox(s.box); at.y += 0.5;
     var ox = -Math.cos(h), oz = Math.sin(h);   // (towards the sea)
+    var gone = v && !v.gone && !v.fly && v !== me.vehicle && Math.hypot(v.pos.x - at.x, v.pos.z - at.z) < G.r; if (gone) v.box.off = true;   // (the car goes with it: it shelters nobody)
     RP.Combat.explode(at, G.r, G.dmg, s.by, v); RP.FX.burnAt(at.x, at.y - 0.5, at.z, 9);
     for (i = 0; i < 3; i++) { var m = new T.Mesh(KIT.one, KIT.tin); m.castShadow = true; m.position.copy(at); m.rotation.set(rnd(0, 3), rnd(0, 3), 0); RP.Items.debris(m, new T.Vector3(ox * rnd(-3, 6) + rnd(-3, 3), rnd(5, 10), oz * rnd(-3, 6) + rnd(-3, 3))); }
-    if (v && !v.gone && !v.fly && v !== me.vehicle && Math.hypot(v.pos.x - at.x, v.pos.z - at.z) < G.r) { drop(v); v.by = s.by; V.fling(v, ox * G.out + Math.sin(h) * 2.4, G.up, oz * G.out + Math.cos(h) * 2.4); }
+    if (gone) { drop(v); v.by = s.by; V.fling(v, ox * G.out + Math.sin(h) * 2.4, G.up, oz * G.out + Math.cos(h) * 2.4); }
     if (b.bar && Math.hypot(b.bar.position.x - at.x, b.bar.position.z - at.z) < G.r) smash(b, ox * 7 + Math.sin(h) * 3, oz * 7 + Math.cos(h) * 3);
   }
   // another blast near the bottles sets them off (C.explode)

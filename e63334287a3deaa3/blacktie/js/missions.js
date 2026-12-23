@@ -178,6 +178,11 @@
       pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1456, -58, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);
       // people on the waterfront, clear of the road you drive off along
       [[-6.2, 11.4, 1.2, 1], [-5.1, 11.9, -2.0, 1], [2.4, 20.6, 0.6, 1], [3.5, 21.2, -2.5, 1], [-20, 14, 0, 0]].forEach(function (q) { RP.AI.spawnCiv({ x: q[0], z: q[1], yaw: q[2] }, { wander: q[3] ? 0 : 5, talk: !!q[3] }); });
+      // Halcyon's men in the far town, between the street's end and the launch: the walk past the church, its square, the promenade, the pier
+      guard('sentry', 1408, -19, Math.PI / 2, { patrol: [V(1422, -19), V(1402, -19.5), V(1397, -31), V(1402, -19.5)] });
+      guard('enforcer', 1391, -28.5, Math.PI / 2); guard('sentry', 1385.5, -23, Math.PI / 2);
+      guard('enforcer', 1395, -4, Math.PI, { holds: true });
+      guard('sentry', 1366, 18.4, Math.PI, { y: 1.7, holds: true }); guard('elite', 1366.4, 31.2, Math.PI, { y: 1.7, holds: true });
     },
     steps: [
       { text: 'Take the Brezza Spider', sub: { keys: 'Any car will do. E by the door. W and S drive, A and D steer, Space is the handbrake.', pad: 'Any car will do. Y by the door. The left stick drives and steers, A is the handbrake.', touch: 'Any car will do. Tap Drive by the door. The left thumb steers; Go and Brake are on the right.' }, at: V(30, 17.5, 2.9),
@@ -190,9 +195,9 @@
         check: function (m, dt) { pursuit(m, dt, 2, 4); return RP.G.player.pos.x > 870; } },
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
         enter: function (m) { ensureCar(); },
-        check: function (m, dt) { pursuit(m, dt, 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },
+        check: function (m, dt) { pursuit(m, dt, RP.Pursuit.you().s > 1500 ? 1 : 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },   // (one car comes down into the town after you)
       { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true, boat: true,
-        enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); },
+        enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); RP.emit('sub', 'Radio: On foot from here. They have men by the church, and two more on the pier.', 4.5); },
         check: function (m) { var p = RP.G.player; return !!(p.vehicle && p.vehicle.ty.water); } },
       { text: 'Head out to sea', sub: 'South, away from the coast', at: V(1360, 210, 0),
         check: function (m) { return RP.G.player.pos.z > 190; } }

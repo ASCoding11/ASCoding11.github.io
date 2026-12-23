@@ -338,6 +338,13 @@
     for (var i = 0; i < n; i++) emit(F.alpha, { x: x, y: y, z: z, vx: nx * rnd(1, 4) + rnd(-1.5, 1.5), vy: ny * rnd(1, 3) + rnd(0.5, 3), vz: nz * rnd(1, 4) + rnd(-1.5, 1.5),
       max: rnd(0.5, 1), size0: rnd(0.035, 0.075), size1: 0.03, r: c.r, g: c.g, b: c.b, a0: 1, a1: 1, grav: 9.8, drag: 0.5, spin: rnd(-10, 10), floor: RP.W.terrainH(x, z), tile: 3 });
   };
+  // bodywork meeting something hard at k metres a second: sparks, glass, lamps and paint thrown on the way it was going (vx, vz), a puff of dust
+  F.crash = function (x, y, z, vx, vz, k) {
+    var q = R.q.particles, n = Math.ceil(M.clamp(4 + k * 1.7, 6, 30) * q), i, c, g = RP.W.terrainH(x, z), col = ['#c9ced2', '#16181b', '#9fb0b5', '#b9371f'].map(RP.col);
+    for (i = 0; i < n; i++) { c = rnd(0.35, 1.1); emit(F.add, { x: x + rnd(-0.3, 0.3), y: y + rnd(-0.2, 0.2), z: z + rnd(-0.3, 0.3), vx: vx * c + rnd(-4, 4), vy: rnd(0, 4.5), vz: vz * c + rnd(-4, 4), max: rnd(0.12, 0.45), size0: 0.015, size1: 0.004, r: 10, g: 5.6, b: 2, a0: rnd(0.5, 1), a1: 0.1, grav: 9.8, drag: 0.7, stretch: rnd(4, 9), align: true }); }
+    for (i = 0; i < n * 0.9; i++) { c = rnd(0.3, 1); var h = col[i % 4], s = rnd(0.03, 0.08); emit(F.alpha, { x: x + rnd(-0.4, 0.4), y: y + rnd(-0.1, 0.4), z: z + rnd(-0.4, 0.4), vx: vx * c + rnd(-2.6, 2.6), vy: rnd(0.8, 4.6), vz: vz * c + rnd(-2.6, 2.6), max: rnd(0.7, 1.3), size0: s, size1: s * 0.8, r: h.r, g: h.g, b: h.b, a0: 1, a1: 0.8, grav: 9.8, drag: 0.4, spin: rnd(-14, 14), floor: g, tile: 3 }); }
+    if (k > 6) F.dust(x, y - 0.2, z, 0, 0.8, 0, '#a89e8d', 4, 0.5, 1.6);
+  };
   // the drops a boat's bow throws out to both sides (its wake is part of the water: sea.js)
   F.spray = function (v, k) {
     var s = Math.sin(v.yaw), c = Math.cos(v.yaw), hl = v.ty.len / 2, y = v.g.position.y + 0.12;

@@ -255,6 +255,8 @@
     }, 0.37);
     K.settle(LAND);   // (every building stands, so each house knows which of its walls show)
     K.holdSteps(); K.clearRoads();
+    // (the head of the stair lane down to the church, where the chase goes on on foot: as wide as the gap in the square's wall)
+    K.keepDraws(0, function () { K.landing(1452.4, -49.8, 20.06, Math.atan2(7.4, -7.8), 5.2, 2.7); K.landings(); }, 0.41);
 
     // terrain meshes and textures (after everything has marked the ground it stands on), then the merged scenery
     RP.Far.plan({ bounds: BOUNDS, base: baseH, coast: coastZ });   // (the coast past either end and the mountains behind: far.js)
@@ -997,6 +999,12 @@
     // 1.4 m further out: you could only get in from one spot pressed against the rail)
     K.railing(1363.4, py0 + 4, 1.7, 1363.4, 37.2, 1.7); K.railing(1363.4, 42.4, 1.7, 1363.4, py1, 1.7);
     K.bollard(1363.75, 36.8, 1.7, 'iron'); K.bollard(1363.75, 42.8, 1.7, 'iron'); K.lamp(1366, 54, 1.7); K.nets(1366.4, 48, 1.7); K.crate(1364.6, 24, 0.2, 0.9, null, 1.7);
+    // what the last of Halcyon's men stand behind in the chase, and you too: stone troughs on the church square, freight on the pier
+    K.keepDraws(0, function () {
+      [[1394.6, -35.6, 0.22, 2.6], [1396.2, -25.2, 1.36, 2.4], [1384.6, -21.4, -0.12, 2.6]].forEach(function (t) { K.flowerBox(t[0], t[1], yS, t[2], t[3], ['gerRed', 'gerPink', 'potIvy', 'gerPink', 'gerRed']); });
+      [[1366.9, 16.4, 0.08, 1.05, null], [1365.75, 16.7, -0.12, 0.95, '#8f7253'], [1367.4, 29.6, 0.14, 1.05, '#8f7253'], [1366.2, 29.4, -0.05, 1.0, null], [1364.5, 34.4, 0.3, 1.05, null]].forEach(function (q) { K.crate(q[0], q[1], q[2], q[3], q[4], 1.7); });
+      K.box(1366.9, 16.4, 2.75, 0.3, '#6f9aa8', 1); K.box(1366.25, 29.4, 2.7, 0.1, '#6f9aa8', 2); K.box(1365.6, 23.6, 1.7, 0.7, '#6f9aa8', 3); K.nets(1367.3, 23.2, 1.7, '#4f7d6a');
+    }, 0.57);
     for (i = 0; i < 6; i++) K.boat(1374 + (i % 3) * 5, 30 + Math.floor(i / 3) * 12 + (i % 2) * 2, 0.2 * (i % 3) - 0.2, ['#f2efe8', '#2f6fa8', '#e9e2d0'][i % 3], 5 + (i % 2));
     for (i = 0; i < 5; i++) K.boat(1440 + i * 9, 44 + (i % 2) * 9, 1.2 + i * 0.3, ['#f2efe8', '#c9473b', '#e9e2d0', '#f2efe8', '#3a8b6f'][i], 6);
     // a watchtower on the rocks west of the beach

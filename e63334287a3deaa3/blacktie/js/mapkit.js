@@ -243,6 +243,26 @@
       if (gap > 0.24) W.addBox({ x: f.x + f.s * f.L / 2, z: f.z + f.c * f.L / 2, y0: low - 0.3, y1: Math.max(f.y, f.y + f.rise), hx: f.hw, hz: f.L / 2, yaw: yaw, mat: 'stone', ramp: [f.y, f.y + f.rise], kind: 'stairs', deck: true });
     });
   };
+  // The land's points are 2 m apart, and those round a stair were lowered with it (K.sinkLand): behind its top step the ground
+  // lies in a dip, too deep to step out of again. A landing bridges it: a slab level with the top step, on a rubble footing.
+  // yaw: the way on from the step
+  K.landing = function (x, z, y, yaw, w, len) {
+    var s = Math.sin(yaw), c = Math.cos(yaw), mx = x + s * len / 2, mz = z + c * len / 2, lo = y;
+    for (var k = 0; k <= 4; k++) for (var q = -1; q < 2; q++) lo = Math.min(lo, W.terrainH(x + s * len * k / 4 + c * q * w / 2, z + c * len * k / 4 - s * q * w / 2));
+    B.box('stone', mx, y - 0.14, mz, w, 0.14, len, yaw, { col: C('#cfc6b6'), uvs: 1.2, cls: 'shell', collide: 'stone', kind: 'floor', deck: true });
+    if (y - lo > 0.12) B.box('rubble', mx, lo - 0.4, mz, w - 0.08, y - 0.14 - lo + 0.4, len - 0.04, yaw, { col: C('#bdb3a2'), uvs: 2, cls: 'shell', collide: 'stone', kind: 'floor' });
+  };
+  // wherever a stair's top needs one. Once everything stands
+  K.landings = function () {
+    W.boxes.filter(function (b) { return b.kind === 'stairs' && b.ramp && !b.off; }).forEach(function (b) {
+      var up = b.ramp[1] > b.ramp[0] ? 1 : -1, top = Math.max(b.ramp[0], b.ramp[1]), yaw = b.yaw + (up > 0 ? 0 : Math.PI), s = Math.sin(yaw), c = Math.cos(yaw), x = b.x + s * b.hz, z = b.z + c * b.hz, len = 0, dip = 0, d, q, g, lo, hi;
+      for (d = 0.2; d <= 3.01; d += 0.2) {
+        lo = 1e9; hi = -1e9; for (q = -1; q < 2; q++) { g = W.ground(x + s * d + c * q * b.hx * 0.7, z + c * d - s * q * b.hx * 0.7, top + 0.35, 0.1).y; lo = Math.min(lo, g); hi = Math.max(hi, g); }
+        if (d < 1) dip = Math.max(dip, top - lo); if (lo > top - 0.2 || W.blocked(x + s * d, top + 0.3, z + c * d, 0.3, 1.4)) break; len = d;
+      }
+      if (dip > 0.3 && len > 0.3 && len < 2.9) K.landing(x, z, top, yaw, b.hx * 2, len + 0.15);
+    });
+  };
   // Where a pot stands: in the middle of the tread it is over when there are steps there, else on the ground (at y still, when
   // whatever it stands on has no collision yet). Doors on stair lanes are level with their house, not with the steps outside
   K.footing = function (x, y, z, door) {
