@@ -38,7 +38,7 @@
   'use strict';
   var T = RP.Talk = { S: {}, as: {}, run: null, wait: [], heard: {}, last: {}, flags: {}, now: null, hold: 0, t: 0, errors: [], choice: null, voices: {}, bufs: {} };
   T.NAMES = { buyer: 'Customer', mara: 'Mara', jonah: 'Jonah', odell: 'Odell', nell: 'Nell', dov: 'Dov', fenn: 'Fenn', hale: 'Hale', marlow: 'Marlow', stroud: 'Stroud', walter: 'Walter', pete: 'Pete', cole: 'Cole', philippa: 'Philippa', bestman: 'Best man', guard: 'Guard', clerk: 'Clerk', desk: 'Receptionist', guest: 'Guest', scanner: 'Patrol radio', bastion: 'Bastion radio', officer: 'Officer', gus: 'Gus', boyle: 'Boyle', pike: 'Pike', crew: 'Crew', news: 'News', host: 'Host', fare: 'Passenger', auctioneer: 'Auctioneer', seller: 'Seller', captain: 'Captain', someone: 'Someone', leonard: 'Leonard', skip: 'Skip', ray: 'Ray', enzo: 'Enzo', finch: 'Finch', cyril: 'Cyril', bernard: 'Bernard', milton: 'Milton', alma: 'Alma', lou: 'Lou', stan: 'Stan', theo: 'Theo', ruth: 'Ruth', ida: 'Ida' };
-  var PRIO = { bark: 0, chat: 1, story: 2 }, VIA = { phone: 1, radio: 1, loud: 1, tape: 1 };
+  var PRIO = { bark: 0, chat: 1, story: 2 }, VIA = { phone: 1, radio: 1, loud: 1, tape: 1, wall: 1 };   // (wall: whispered to the tiles of the arch under Grand Central, and heard in the corner across)
   var FAR = 20;                       // m: further than this a person can't be heard; the scene waits for you
   var READ = 15.5, LEAST = 1.15;      // letters a second to read by, and the shortest line, s
 
@@ -66,7 +66,7 @@
       if ((s[0] === '-' || s[0] === '*') && ask) {
         m = /^[-*]\s*(.*?)(?:\s*->\s*(\S+))?$/.exec(s); prev = { en: m[1], to: m[2] ? (m[2].indexOf('/') < 0 ? mission + '/' : '') + m[2] : null, def: s[0] === '*', when: c[1], at: at }; ask.ask.push(prev); return;
       }
-      m = /^(\w+)(?: (phone|radio|loud|tape))?(?: \(([^)]*)\))?: (.+)$/.exec(s); if (!m) return bad(at, "can't read: " + s);
+      m = /^(\w+)(?: (phone|radio|loud|tape|wall))?(?: \(([^)]*)\))?: (.+)$/.exec(s); if (!m) return bad(at, "can't read: " + s);
       if (!T.NAMES[m[1]]) bad(at, 'who is ' + m[1] + '?');
       ask = null; prev = { who: m[1], via: m[2] || null, mood: m[3] || null, en: m[4], when: c[1], at: at }; sc.L.push(prev);
     });
@@ -148,7 +148,7 @@
     var text = RP.t(l.en), v = voice(r.sc.of, l), q = r.heard ? rest(text, r.heard) : [0, text]; r.heard = 0; text = q[1]; if (v && q[0]) { v.from += v.dur * q[0]; v.dur *= 1 - q[0]; } var dur = v ? v.dur : Math.max(LEAST, text.length / READ + 0.55), tail = /—$/.test(l.en) ? -0.12 : 0.28;
     var n = T.now = { of: r, l: l, i: r.i - 1, t: 0, skip: q[0], dur: dur, len: dur + tail, src: v ? sound(v, l) : null }, a = T.as[l.who];
     if (a) { var ac = a.actor || a; if (ac.say) try { ac.say(dur, l.mood); } catch (e) { console.error(e); } }
-    var o = { who: l.who, name: RP.t(T.NAMES[l.who] || l.who), text: text, via: l.via || (rings(l) ? 'phone' : l.via), mood: l.mood, dur: dur }; RP.emit('line', o); RP.emit('speech', true);
+    var o = { who: l.who, name: RP.t(T.NAMES[l.who] || l.who), text: text, via: l.via === 'wall' ? 'tape' : l.via || (rings(l) ? 'phone' : l.via), mood: l.mood, dur: dur }; RP.emit('line', o); RP.emit('speech', true);
     if (!(RP.HUD && RP.HUD.line)) { unsub(); T.shown = o.name + ': ' + text; RP.emit('sub', T.shown, dur + 0.3); } T.said = (T.said || 0) + 1; return n;
   }
   function act(r, l) {
@@ -220,7 +220,7 @@
     var A = RP.Audio, c = A && A.ctx; if (!c || !A.master) return null;
     var s = c.createBufferSource(), g = c.createGain(), end = s, f, off = false, a = Math.max(0, Math.floor(v.from / FT) - 2); g.gain.value = l.via ? 0.9 : 1;
     function filter(type, hz, q) { f = c.createBiquadFilter(); f.type = type; f.frequency.value = hz; f.Q.value = q || 0.7; end.connect(f); end = f; }
-    if (l.via === 'phone') { filter('highpass', 380); filter('lowpass', 3300); } else if (l.via === 'radio') { filter('highpass', 520); filter('lowpass', 2700, 1.2); } else if (l.via === 'loud') { filter('bandpass', 1300, 0.9); } else if (l.via === 'tape') { filter('highpass', 160); filter('lowpass', 3000); }
+    if (l.via === 'phone') { filter('highpass', 380); filter('lowpass', 3300); } else if (l.via === 'radio') { filter('highpass', 520); filter('lowpass', 2700, 1.2); } else if (l.via === 'loud') { filter('bandpass', 1300, 0.9); } else if (l.via === 'tape') { filter('highpass', 160); filter('lowpass', 3000); } else if (l.via === 'wall') { filter('highpass', 240); filter('lowpass', 4200); }
     end.connect(g); var w = l.via ? null : where(l.who), p = RP.G.player;
     if (w && p && p.who !== l.who && !(p.car && T.as[l.who].car === p.car)) { var n = c.createPanner(); n.panningModel = 'equalpower'; n.refDistance = 5; n.rolloffFactor = 0.7; n.positionX.value = w.x; n.positionY.value = (w.y || 0) + 1.6; n.positionZ.value = w.z; g.connect(n); n.connect(A.master); } else g.connect(A.master);
     c.decodeAudioData(v.b.slice(a * FB, Math.ceil((v.from + v.dur + LATE) / FT + 2) * FB)).then(function (b) { if (off) return; s.buffer = b; s.start(0, v.from - a * FT + LATE, v.dur + 0.03); }).catch(function (e) { console.warn('[talk] ' + e); });

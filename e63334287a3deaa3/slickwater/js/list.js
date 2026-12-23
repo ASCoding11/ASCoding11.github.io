@@ -290,6 +290,7 @@
       rooms/bodyshop
       rooms/hardware
       rooms/station
+      rooms/arch
       rooms/tower
       rooms/quiet
       rooms/home
@@ -365,6 +366,7 @@
       story/points
       story/tower
       story/tram
+      story/tank
       story/cards
       story/cctv
       story/m01
