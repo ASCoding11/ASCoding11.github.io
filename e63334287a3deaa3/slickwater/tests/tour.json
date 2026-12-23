@@ -761,6 +761,83 @@
 ]
 },
 {
+"area": "midtown east",
+"name": "Lexington's hotels from 48th",
+"at": [
+1046,
+1.7,
+-206,
+60,
+20
+]
+},
+{
+"area": "midtown east",
+"name": "Park Avenue's glass, from 46th",
+"at": [
+900,
+1.7,
+-100,
+0,
+10
+]
+},
+{
+"area": "midtown east",
+"name": "Third Avenue, uptown from 44th",
+"at": [
+1205,
+1.7,
+100,
+0,
+10
+]
+},
+{
+"area": "midtown east",
+"name": "The copper pyramid on 40th",
+"at": [
+600,
+210,
+380,
+130,
+-8
+]
+},
+{
+"area": "midtown east",
+"name": "The mansion on Madison at 37th",
+"at": [
+745,
+1.7,
+652,
+38,
+22
+]
+},
+{
+"area": "midtown east",
+"name": "The public baths on 54th",
+"at": [
+1590,
+1.7,
+-728,
+200,
+14
+]
+},
+{
+"area": "midtown east",
+"name": "The Dutch-gabled stable on 38th",
+"at": [
+1143,
+1.7,
+562,
+355,
+10
+]
+},
+{
 "area": "flatiron, gramercy, chelsea",
 "name": "Flatiron",
 "at": [
@@ -2309,50 +2386,6 @@
 5445,
 283,
 4
-]
-},
-{
-"area": "mideast",
-"name": "Lexington's hotels from 48th",
-"at": [
-1046,
-1.7,
--206,
-60,
-20
-]
-},
-{
-"area": "mideast",
-"name": "Park Avenue's glass, from 46th",
-"at": [
-900,
-1.7,
--100,
-0,
-10
-]
-},
-{
-"area": "mideast",
-"name": "Third Avenue, uptown from 44th",
-"at": [
-1205,
-1.7,
-100,
-0,
-10
-]
-},
-{
-"area": "mideast",
-"name": "The copper pyramid on 40th",
-"at": [
-600,
-210,
-380,
-130,
--8
 ]
 }
 ]
