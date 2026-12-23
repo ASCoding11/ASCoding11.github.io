@@ -160,6 +160,8 @@
       city/landmarks/mideast-tudor
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
+      city/landmarks/lowereastdata
+      city/landmarks/lowereast
       city/landmarks/walls`,
 
     sound: `
