@@ -19,6 +19,6 @@ const M = {
   // these are drawn as clear glass (in the second pass): colour, roughness, how much of what is behind it hides, tint group
   glass: ['#0d1312', 0.02, 0, 0.42, 20], privacy: ['#060807', 0.02, 0, 0.86, 20], lens: ['#dfe6ea', 0.03, 0, 0.1, 21], lensred: ['#8a0a0d', 0.06, 0, 0.72, 22], shade: ['#000000', 1, 0, 1, 23],
   // new ones at the end only: the baked files know these by their number
-  satinwhite: ['#f3f1ec', 0.45, 0, 0.2, 0]
+  satinwhite: ['#f3f1ec', 0.45, 0, 0.2, 0], gel: ['#e9e7e0', 0.28, 0, 0.8, 0], teak: ['#86602f', 0.62, 0, 0.1, 0], cushion: ['#dcd7ca', 0.62, 0, 0.12, 0], navyvinyl: ['#1c2b3d', 0.55, 0, 0.12, 0], navred: ['#c01018', 0.2, 0, 0.6, 0], navgreen: ['#0f8a4a', 0.2, 0, 0.6, 0]
 };
 export const NAMES = Object.keys(M), TABLE = NAMES.map(n => [n, ...M[n]]), ID = Object.fromEntries(NAMES.map((n, i) => [n, i])), CLEAR = new Set(['glass', 'privacy', 'lens', 'lensred', 'shade']);

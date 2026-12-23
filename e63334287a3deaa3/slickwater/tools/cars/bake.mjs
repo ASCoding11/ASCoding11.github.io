@@ -58,9 +58,9 @@ for (const kind of want.length ? want : Object.keys(KINDS)) {
   const FLAT = new Set(['decal', 'decalw', 'navy', 'ink', 'band', 'cream'].map(m => ID[m])), solidM = n => { const M = L[n][0], i = []; for (let k = 0; k < M.i.length; k += 3) if (!FLAT.has(M.v[M.i[k]].m)) i.push(M.i[k], M.i[k + 1], M.i[k + 2]); return compact({ v: M.v, i }); };   // (writing shades nothing)
   L.forEach((l, i) => { if (l[0].v.length) occlude(l[0], solidM(i), { rays: fast ? 12 : i ? 40 : 56, far: 1.3 }); if (l[1].v.length) l[1].v.forEach(v => { v.ao = 1; }); });
   const PN = new Set([ID.plateno, ID.platetaxi, ID.platecity]); for (const l of L) for (const e of [-1, 1]) { const Q = l[0].v.filter(v => PN.has(v.m) && v.p[2] * e > 0), y = Q.map(v => v.p[1]), lo = Math.min(...y), hi = Math.max(...y); Q.forEach(v => { v.ao = v.p[1] > (lo + hi) / 2 ? 1 : 0; }); }
-  L.forEach((l, i) => { l[1] = under(l[1], sp, i); });
+  if (!sp.water) L.forEach((l, i) => { l[1] = under(l[1], sp, i); });
   const geos = [].concat(...L, [W, W2]), r = write(kind, geos);
-  save(kind, { name: sp.name, color: sp.color, W: sp.W, H: sp.H, L: +(sp.wb + sp.nose + sp.tail).toFixed(3), oz: +((sp.nose - sp.tail) / 2).toFixed(3), wb: sp.wb, axles: sp.axles, R: sp.R, wide: sp.wide, track: sp.track, seat: sp.seat, wheelAt: sp.wheelAt || axles(sp), twin: sp.twin, any: sp.any, geo: r.meta, kb: r.kb, exhaust: sp.exhaustAt, box: sp.box });
+  save(kind, { name: sp.name, color: sp.color, W: sp.W, H: sp.H, L: +(sp.wb + sp.nose + sp.tail).toFixed(3), oz: +((sp.nose - sp.tail) / 2).toFixed(3), wb: sp.wb, axles: sp.axles, R: sp.R, wide: sp.wide, track: sp.track, seat: sp.seat, wheelAt: sp.wheelAt || axles(sp), twin: sp.twin, any: sp.any, water: sp.water, geo: r.meta, kb: r.kb, exhaust: sp.exhaustAt, box: sp.box });
   console.log(kind, 'carve', t1 - t0, 'simplify', t2 - t1, 'shade', Date.now() - t2, 'ms;', r.kb + ' KB; triangles', geos.map(g => g.i.length / 3).join(' '));
 }
 // a soft dark shape on the road under the car, part of the clear pass
