@@ -14,7 +14,7 @@ S=pickle.load(open(f'{pl}_b.pkl','rb')); B=S['B']; X0,X1,Y0,Y1=S['world']; Wb=bo
 r=np.load(f'{pl}_ras.npz'); bx0,bx1,by0,by1,cs=r['b']; dem=r['dem']; dsm=r['dsm']; mult=r['mult']; H,W=dsm.shape
 idx=nd.distance_transform_edt(np.isnan(dsm),return_distances=False,return_indices=True); D=dsm[tuple(idx)]
 def ground(x,y): return nd.map_coordinates(dem,[(by1-np.asarray(y))-0.5,(np.asarray(x)-bx0)-0.5],order=1,mode='nearest')
-Z0=float(ground([0.0],[0.0])[0]); print('origin ground',Z0)
+Z0=getattr(T,'ZERO',None); Z0=float(ground([0.0],[0.0])[0]) if Z0 is None else float(Z0); print('origin ground',Z0)
 def rc(x,y): return (by1-np.asarray(y))/cs,(np.asarray(x)-bx0)/cs
 def rast(g,i0,j0,sh):
     m=np.zeros(sh,bool)
@@ -181,6 +181,7 @@ for s in load(pl,'segment'):
         mat=T.walk(s,g)
         if 'gravel' in surf or 'unpaved' in surf: mat=getattr(T,'GRAVEL',3)
     gg=g.intersection(Wb)
+    if hasattr(T,'CLEAR'): g=gg=gg.difference(T.CLEAR)      # ground laid out by hand, walks and all
     for q in getattr(gg,'geoms',[gg]):
         if q.geom_type!='LineString' or q.length<0.6: continue
         a=[[R1(x),R1(y)] for x,y in q.simplify(0.15).coords]

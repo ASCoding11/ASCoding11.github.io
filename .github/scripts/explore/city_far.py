@@ -33,7 +33,7 @@ for x in load(FP,'building'):
         if a<45 or not Fb.contains(c) or Wb.intersects(c): continue
         d=math.hypot(c.x,c.y)
         if d>5500 and a<110 and hi(x)<12: continue
-        if any(math.hypot(c.x-e[0],c.y-e[1])<e[2] for e in F['skip']): continue
+        if any(e.contains(c) if hasattr(e,'contains') else math.hypot(c.x-e[0],c.y-e[1])<e[2] for e in F['skip']): continue
         G.append(p.buffer(0)); HH.append(hi(x)); X_.append(x)
 C=np.array([g.centroid.coords[0] for g in G]); D=np.hypot(C[:,0],C[:,1]); A=np.array([g.area for g in G]); HH=np.array(HH); ci=((FY1-C[:,1])/cs).astype(int).clip(0,H-1); cj=((C[:,0]-FX0)/cs).astype(int).clip(0,W-1)
 # the ones the map gives no height: the middle of those round about, or what the height model sees
