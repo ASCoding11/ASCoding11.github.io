@@ -32,6 +32,34 @@ mara: I'm in traffic.
 nell phone: You sound just like him.
   > Suenas igualita a él.
 
+== mid1 chat
+nell phone: He kept your room, by the way.
+  > Te guardó tu cuarto, por cierto.
+mara: I didn't ask.
+  > No pregunté.
+nell phone: He kept it full of tyres. But he kept it.
+  > Lo tenía lleno de llantas. Pero te lo guardó.
+[wait 1.2]
+mara: Winter tyres?
+  > ¿Llantas de invierno?
+nell phone: All kinds, love.
+  > De todo tipo, mi vida.
+
+== mid2 chat
+nell phone: What have you been doing for money, all this time?
+  > ¿Y de qué has vivido todo este tiempo?
+mara: People lose their keys at two in the morning. I let them back in.
+  > La gente pierde las llaves a las dos de la mañana. Yo les abro.
+nell phone: Legally?
+  > ¿Legalmente?
+mara: It's their house, Nell.
+  > Es su casa, Nell.
+[wait 1.2]
+nell phone: Your dad would've liked that.
+  > A tu papá le habría gustado eso.
+mara: He'd have said I was charging too little.
+  > Habría dicho que cobro muy poco.
+
 == soup bark any cool=20
 nell phone: Was that the soup? That was the soup.
   > ¿Esa fue la sopa? Esa fue la sopa.
@@ -73,6 +101,31 @@ mara: Haskins. Diner and three floors over.
 [wait 1.2]
 nell phone: Well. Next one's getting cold.
   > Bueno. La siguiente se enfría.
+
+== ride2 story
+nell phone: You went quiet.
+  > Te quedaste callada.
+mara: You didn't tell me they'd bought yours.
+  > No me dijiste que también compraron la tuya.
+nell phone: I was going to. I was going to bake something first.
+  > Te lo iba a decir. Primero iba a hornear algo.
+mara: How long have you got?
+  > ¿Cuánto tiempo tienes?
+nell phone: Same as Odell. End of the month. They're very tidy.
+  > Lo mismo que Odell. Fin de mes. Son muy ordenados.
+[wait 1.4]
+nell phone: Your father used to say every lock's a question.
+  > Tu padre decía que toda cerradura es una pregunta.
+mara: He said every lock's a door that's been hurt.
+  > Decía que toda cerradura es una puerta a la que lastimaron.
+nell phone: That was after the wine.
+  > Eso era después del vino.
+[wait 1.8]
+nell phone: He kept your chair, you know. At the counter. Six years I've been telling people it's broken.
+  > Te guardó la silla, ¿sabes? En la barra. Seis años llevo diciéndole a la gente que está rota.
+[wait 1.6]
+mara: I'm at City Hall.
+  > Ya llegué a City Hall.
 
 # --- two: the records office
 == records story

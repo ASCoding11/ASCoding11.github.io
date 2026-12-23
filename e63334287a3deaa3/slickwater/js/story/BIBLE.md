@@ -4,7 +4,7 @@ This is the whole story, in our own words: who, why, sixteen missions beat by be
 
 ## 1. The short version
 
-Walter Quill, the best safecracker in New York, has died and left his two children a garage, a debt and a car whose clock has never worked. **Mara**, who picks locks, went to prison for fourteen months on a job where **Jonah**, who drives, left without her. They haven't spoken for six years.
+Walter Quill, the best safecracker in New York, has died and left his two children a garage, a debt and a car whose clock has never worked. **Mara**, who picks locks, went to prison for fourteen months on a job where **Jonah**, who drives, left without her. They haven't spoken for six years. (Since she came out Mara has been a locksmith for people locked out at night; nothing crooked. Jonah stayed in New York and drove whatever paid. Fenn answers Odell's phone, and has since Odell fixed their mum's car for nothing four years ago.)
 
 The debt belongs to **Corwin Hale**, who buys up the loans on old buildings, "finds" a page the owner never signed, and takes the building. He has the garage. By the end of the month he'll have the diner and the block round it. The true deeds, with the true signatures, are in the Quiet Room: a vault on the 94th floor of his new tower. Walter built its door, under another name, and died before he could go back and open it.
 
@@ -96,9 +96,9 @@ A joke may return at most once a mission, and never in the same words.
 | # | id | Title | You are | The verb | Teaches | Pays | Where |
 |---|---|---|---|---|---|---|---|
 | 1 | `borrowed-time` | Borrowed Time | Jonah | getaway | driving, clues, the garage | $400 | Pier 36, Manhattan Bridge, Dumbo |
-| 2 | `lunch-rush` | Lunch Rush | Mara | get in as nobody | on foot, disguise, locks, climbing | $600 | Lower East Side, Chinatown, City Hall, Wall Street |
+| 2 | `lunch-rush` | Lunch Rush | Mara | get in as nobody | on foot, disguise, locks, climbing | $600 | Lower East Side, Chinatown, City Hall |
 | 3 | `wedding-cake` | Wedding Cake | both | carry, then talk | switching, loot, choices | $900 | Diner to Washington Square |
-| 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, first guns, cover | $1,200 | Dumbo, Chinatown, Pier 36 |
+| 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, first guns, cover | $1,200 | Chinatown, Pier 36 |
 | 5 | `golden-gull` | The Golden Gull | both | **heist 1** | planning, loud/clever/quiet | $9,000 | York Avenue |
 | 6 | `shopping-list` | Shopping List | either | steal three odd things, any order | taking cars, the boot, the fence | $2,500 | Navy Yard, SoHo, Lower East Side |
 | 7 | `keep-it-running` | Keep It Running | Jonah | drive for somebody | breaking a chase, changing cars and clothes | $3,000 | Stock Exchange, Seaport |
@@ -146,7 +146,7 @@ A joke may return at most once a mission, and never in the same words.
 
 *Nell's diner does office lunches. Nobody has ever looked twice at a person holding soup.*
 
-**Places:** `diner`; three drops: a loan office above a shop in `chinatown`, the records office by `cityHall`, a law firm near `federalHall`. **People:** Nell; clerks; Prentiss Cole (Hale's lawyer, seen across a room). **Vehicle:** Nell's delivery e-bike.
+**Places:** `diner`; three drops: a loan office above a shop in `chinatown`, the records office by `cityHall`, a law firm two streets further on. **People:** Nell; clerks; Prentiss Cole (Hale's lawyer, seen across a room). **Vehicle:** Nell's delivery e-bike.
 
 1. **Out of the back door.** The lunch bags are hot and the clock is real, but it only sets the tip. Mara wants to know who owns their father's debt. Nell knows how to ask: with lunch.
 2. **Drop one: the loan office.** The door's locked, they're "at a meeting". *New: pick a lock, in a corridor with nobody in it.* On the desk: the loan was sold in March. To whom? "Assigned to M.H."
@@ -184,7 +184,7 @@ In the case: the loan book, forty buildings, Hale's name, and an auction catalog
 
 *Bastion would like to know where the loan book went. They've put their best man on following you. He's following you at nine miles an hour.*
 
-**Places:** `garage`, Manhattan Bridge, `chinatown`, `pier36`. **People:** Fenn, for the first time; Pete from the tow pound, promoted; Stroud (radio). **Vehicle:** a grey Bastion van; anything you like.
+**Places:** `diner`, `chinatown` and the streets round it, `pier36`. (Not from the garage: that's 4 km of being followed over a bridge.) **People:** Fenn, for the first time; Pete from the tow pound, promoted; Stroud (radio). **Vehicle:** a grey Bastion van; anything you like.
 
 1. **Notice.** Jonah gets in, the van behind starts. It indicates when you do. Odell: "Don't lose him. I know a kid who'd like to meet his radio."
 2. **Take him for a drive.** Fenn needs 60 seconds in all with the van within 30 m of a certain rooftop, a certain phone box and a certain noodle shop (you see the three marks; any order). Don't lose Pete. Pete is *terrible*. He stalls. He gets caught at lights. He stops to let a duck cross. You may have to go back for him. This is a comedy of patience for the player who has spent four games following people.
@@ -547,3 +547,21 @@ If something here can't be built, the mission has to change, not wait: say so ea
 4. **The turn on the bridge (12)** only works if turning round is really possible and nobody hints. Playtesters may never find it; that's all right, because Jonah does it.
 5. **Marlow in 8 and Hale in 15** are long talks. Four minutes is the limit, and the player must have chosen something every 20 seconds.
 6. The jokes lean on Jonah. Give Mara and Nell more of them as the dialogue's written.
+
+## 11. Real distances
+
+Measured along the City's own streets with `RP.Roads.route`, at 14 m/s (what a hurried, fairly careful player averages). Check here before giving a mission a drive.
+
+| Way | Metres | Minutes |
+|---|---|---|
+| Pier 36 to the garage | 5,200 | 6.2 (mission 1 cuts it in two at the car wash) |
+| Diner to Chinatown · Chinatown to City Hall | 1,200 each | 1.5 each |
+| Diner to Washington Square | 2,800 | 3.3 |
+| Garage to Chinatown | 4,050 | 4.8 |
+| Chinatown to Pier 36 | 1,800 | 2.1 |
+| Garage to Navy Yard | 2,100 | 2.5 |
+| Garage to SoHo | 5,200 | 6.2 |
+| Diner to the Stock Exchange · on to the Seaport | 2,600 · 860 | 3.1 · 1.0 |
+| Diner to Gansevoort · on to the Chelsea pier | 4,700 · 1,900 | 5.6 · 2.2 (mission 10 is a chase that cuts across; 12 m/s of truck) |
+| Auction house to East River Park | 6,400 | 7.7 (too far: mission 5 ends when you're clean, wherever that is) |
+| Garden to the precinct | 600 | 0.7 |

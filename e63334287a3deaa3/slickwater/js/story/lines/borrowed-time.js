@@ -122,6 +122,16 @@ scanner radio: We've lost the coupe. It'll turn up. They always do.
 jonah: Odell? I'm through. I'm coming over the bridge.
   > ¿Odell? Ya pasé. Voy por el puente.
 
+== streets story
+jonah: Who's there already?
+  > ¿Quiénes llegaron ya?
+odell phone: Everybody he owed money. It's a good turnout.
+  > Todos a los que les debía dinero. Vino mucha gente.
+jonah: Is there food?
+  > ¿Hay comida?
+odell phone: Nell's done sandwiches. She's cut the crusts off. She only does that when she's upset.
+  > Nell hizo sándwiches. Les quitó los bordes. Solo lo hace cuando está triste.
+
 # --- the bridge: the drive that has to be worth driving
 == bridge story
 odell phone: How does she sound?
@@ -160,6 +170,16 @@ odell phone: No.
 [wait 0.8]
 odell phone: Drive nicely, son. People are looking at the road.
   > Maneja con cuidado, hijo. La gente está mirando la calle.
+
+== dumbo story
+jonah: What do I say to her?
+  > ¿Qué le digo?
+odell phone: Say you're sorry you're late.
+  > Dile que perdón por la demora.
+jonah: That's it?
+  > ¿Nada más?
+odell phone: Start with today. The rest's a longer list.
+  > Empieza por hoy. Lo demás es una lista más larga.
 
 == wreck story
 odell phone: Tell me that noise wasn't her.

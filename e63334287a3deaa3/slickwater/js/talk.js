@@ -100,7 +100,9 @@
   function choose(key) {
     var V = versions(key); if (!V.length) { console.error('[talk] no scene ' + key); return null; } var n = T.heard[key] || 0, a = V[0];
     if (a.once && n >= V.length) return null; if (a.cool && T.last[key] != null && T.t - T.last[key] < a.cool) return null;
-    var i = Math.min(n, V.length - 1); if (a.any && V.length > 1) { do i = Math.floor(Math.random() * V.length); while (i === T.last[key + '#']); T.last[key + '#'] = i; }
+    var i = Math.min(n, V.length - 1); if (a.any && V.length > 1) {                                                // every one once before any comes back, and never the same twice running
+      var b = T.last[key + '#']; if (!b || !b.length) { b = V.map(function (x, j) { return j; }).filter(function (j) { return j !== T.last[key + '=']; }); T.last[key + '#'] = b; } i = b.splice(Math.floor(Math.random() * b.length), 1)[0]; T.last[key + '='] = i;
+    }
     T.heard[key] = n + 1; T.last[key] = T.t; return V[i];
   }
   T.play = function (key, o) {

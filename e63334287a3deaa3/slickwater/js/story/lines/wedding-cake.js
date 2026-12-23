@@ -168,8 +168,6 @@ jonah: Because it looked at me like I'd done something.
 [set fish]
 
 == say2 story
-mara radio: First pin. Keep going.
-  > Primer perno. Sigue.
 jonah: Now, marriage. What is marriage?
   > Ahora bien, el matrimonio. ¿Qué es el matrimonio?
 ? 9
@@ -183,8 +181,8 @@ jonah: Now, marriage. What is marriage?
 jonah: It's turning up. That's all. You can be late. But you turn up.
   > Es llegar. Nada más. Puedes llegar tarde. Pero llegas.
 [wait 0.9]
-mara radio: ... Second pin.
-  > ... Segundo perno.
+mara radio: ... Keep talking.
+  > ... Sigue hablando.
 [do room 18]
 [set turnup]
 == r2
@@ -270,8 +268,8 @@ jonah: A friend. Everyone here's a friend. Turn to the person next to you. Not y
 [do room 10]
 
 == say5 story
-mara radio: Last pin. It's stiff. Thirty seconds.
-  > Último perno. Está duro. Treinta segundos.
+mara radio: It's stiff, this lock. Give me thirty seconds.
+  > Está dura, esta cerradura. Dame treinta segundos.
 jonah: Thirty seconds! That's how long I've got left. Of... feelings.
   > ¡Treinta segundos! Es lo que me queda. De... sentimientos.
 ? 8
@@ -291,8 +289,8 @@ guest: Laaa?
 jonah: So raise a glass. To people who are stuck with each other.
   > Así que alcen la copa. Por la gente que no tiene más remedio que aguantarse.
 [wait 0.8]
-mara radio: ... Got it. It's open.
-  > ... Listo. Abierto.
+mara radio: ... Very funny.
+  > ... Muy gracioso.
 [do room 22]
 == stand
 [wait 1.6]
@@ -300,7 +298,49 @@ guest: Is he all right?
   > ¿Está bien?
 [do room -10]
 
-== drift bark any cool=9
+== more any
+jonah: And another thing! Cake. We've all seen it. Isn't it... still there?
+  > ¡Y otra cosa! El pastel. Todos lo vimos. ¿No está... ahí todavía?
+[do room 12]
+== more~2
+jonah: Let's hear it for the chairs! Who did the chairs?
+  > ¡Un aplauso para las sillas! ¿Quién puso las sillas?
+guest: My cousin!
+  > ¡Mi primo!
+jonah: Stand up, chair cousin!
+  > ¡De pie, primo de las sillas!
+[do room 16]
+== more~3
+jonah: I'd like to read a poem. I haven't got one. Imagine it.
+  > Quisiera leer un poema. No traigo. Imagínenlo.
+[do room 14]
+
+== more~4
+jonah: Somebody here has the same tie as me. You. Sir. We should talk after.
+  > Alguien aquí trae la misma corbata que yo. Usted. Señor. Hablamos al rato.
+guest: You're not wearing a tie.
+  > No traes corbata.
+[do room 18]
+== more~5
+jonah: Prentiss, what's your favourite thing about Philippa? Quick!
+  > Prentiss, ¿qué es lo que más te gusta de Philippa? ¡Rápido!
+cole: Her... organisation.
+  > Su... organización.
+philippa: Prentiss.
+  > Prentiss.
+[do room 26]
+
+== pin1 bark once
+mara radio: One.
+  > Uno.
+== pin2 bark once
+mara radio: Two. This is good steel.
+  > Dos. Es buen acero.
+== pin3 story once
+mara radio: Three. It's open. I've got the book.
+  > Tres. Abierto. Tengo el libro.
+
+== drift bark any cool=16
 mara radio: Heads are turning. Say something. Anything.
   > Están volteando. Di algo. Lo que sea.
 == drift~2
@@ -309,6 +349,13 @@ mara radio: A waiter's looking at my feet, Jonah.
 == drift~3
 mara radio: You're losing them. Do the fish.
   > Los estás perdiendo. El pez, cuenta lo del pez.
+
+== drift~4
+mara radio: Your audience is looking at the pigeons.
+  > Tu público está mirando a las palomas.
+== drift~5
+mara radio: Jonah. Louder.
+  > Jonah. Más fuerte.
 
 == caught story
 cole: Excuse me! That woman has her arm in my briefcase!

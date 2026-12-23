@@ -1,23 +1,23 @@
 /* 4. Slow Tail. The worst tail in New York follows Jonah about, and Fenn listens. How to write: the top of js/talk.js. */
 RP.Talk.write('slow-tail', `
 == open story
-odell: Don't look round. Grey van, across the street. He's been there since breakfast.
+odell phone: Don't look round. Grey van, across the street. He's been there since breakfast.
   > No voltees. Camioneta gris, enfrente. Está ahí desde el desayuno.
 jonah: I'm not looking.
   > No estoy mirando.
 [wait 0.5]
 jonah: He waved.
   > Me saludó.
-odell: That's Bastion. They want to know where that loan book went.
+odell phone: That's Bastion. They want to know where that loan book went.
   > Es de Bastion. Quieren saber adónde fue a parar ese libro de préstamos.
 jonah: I can lose him in two streets.
   > Lo pierdo en dos cuadras.
-odell: You could. Don't. I know a kid who'd like to meet his radio.
+odell phone: You could. Don't. I know a kid who'd like to meet his radio.
   > Podrías. No lo hagas. Conozco a alguien muy joven que quiere conocer su radio.
 [do go]
 
 == open~2 story
-odell: Van's still there. Slowly, this time.
+odell phone: Van's still there. Slowly, this time.
   > La camioneta sigue ahí. Despacio, esta vez.
 [do go]
 
@@ -35,8 +35,8 @@ fenn radio: I've got ears in three places. Bring him past each one and keep him 
   > Tengo oídos en tres lugares. Pásalo por cada uno y mantenlo ahí un ratito.
 jonah: How long's a bit?
   > ¿Cuánto es un ratito?
-fenn radio: Twenty seconds. He talks to himself. It helps.
-  > Veinte segundos. Habla solo. Eso ayuda.
+fenn radio: Till I say. He talks to himself. It helps.
+  > Hasta que yo diga. Habla solo. Eso ayuda.
 
 == pete chat any cool=22
 pete radio: Subject is turning left. I'm turning left. This is going great.
@@ -53,6 +53,21 @@ stroud radio: Unit nine, stop narrating.
 pete radio: Unit nine is stopping narrating.
   > La unidad nueve está dejando de narrar.
 
+== pete~5
+pete radio: If I solve this I'm getting my own chair.
+  > Si resuelvo esto me van a dar mi propia silla.
+== pete~6
+pete radio: He's looking at a building. I'm looking at the building. It's a good building.
+  > Está mirando un edificio. Yo miro el edificio. Es un buen edificio.
+== pete~7
+pete radio: Does anyone know if I left my lunch at base? It's got my name on it. It's a wrap.
+  > ¿Alguien sabe si dejé mi almuerzo en la base? Tiene mi nombre. Es un burrito.
+stroud radio: Unit nine.
+  > Unidad nueve.
+== pete~8
+pete radio: We've been past this shop before. He must be lost. Poor man.
+  > Ya pasamos por esta tienda. Debe de estar perdido. Pobre hombre.
+
 == stall chat any cool=10
 pete radio: I've stalled. No, no, no. Please don't go.
   > Se me apagó. No, no, no. Por favor no se vaya.
@@ -65,7 +80,7 @@ pete radio: There's a duck. There's a duck in the road. Subject is getting away 
 pete radio: Which one was he? They're all driving.
   > ¿Cuál era? Todos van manejando.
 
-== losing bark any cool=12
+== losing bark any cool=26
 fenn radio: You're losing him. I know. I know. Slow down.
   > Lo estás perdiendo. Ya sé. Ya sé. Más despacio.
 == losing~2
@@ -158,6 +173,36 @@ jonah: Do you want to hear them breathe?
   > ¿Quieres oírlos respirar?
 fenn: Professionally.
   > Profesionalmente.
+
+== drive chat
+fenn radio: Are you the brother or the sister?
+  > ¿Eres el hermano o la hermana?
+jonah: You've seen me. We talked. On a roof.
+  > Ya me viste. Hablamos. En una azotea.
+fenn radio: I was looking at the radio.
+  > Yo estaba mirando la radio.
+[wait 1.2]
+jonah: How do you know Odell?
+  > ¿De dónde conoces a Odell?
+fenn radio: He fixed my mum's car and she couldn't pay. So he said I could answer his phone for a day.
+  > Le arregló el carro a mi mamá y ella no podía pagar. Me dijo que contestara su teléfono un día.
+jonah: When was that?
+  > ¿Cuándo fue eso?
+fenn radio: Four years ago. Nobody's told me to stop.
+  > Hace cuatro años. Nadie me ha dicho que pare.
+
+== drive2 chat
+jonah: What's it like? Listening to everybody?
+  > ¿Cómo es eso de escuchar a todo el mundo?
+fenn radio: Mostly people asking where they parked.
+  > Casi todos preguntan dónde se estacionaron.
+[wait 1]
+fenn radio: Your dad used to call the taxi channel at night. He'd say "Quill, nothing to report."
+  > Tu papá llamaba de noche al canal de los taxis. Decía: «Quill, sin novedad».
+jonah: Who was he reporting to?
+  > ¿A quién le reportaba?
+fenn radio: I think he just liked it when somebody said goodnight.
+  > Creo que le gustaba que alguien le dijera buenas noches.
 
 == yard story
 jonah: Big gate. Six of them. Van's at the back.
