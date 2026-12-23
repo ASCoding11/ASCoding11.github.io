@@ -25,6 +25,10 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 
 ## 3. Known faults
 
+- `js/stops.js` (buses at their stops): about two shelters in three can be served (45 of 68 measured in four places); the others stand on one-lane streets, right
+  behind a corner or right before one. A bus goes back to the lane by the kerb only if `js/traffic.js` lends its `shift` (`X.shift = shift`); without it, many drive past
+  their stop in the wrong lane. Every bus reads "23 CROSSTOWN", whatever street it is on.
+- A test's own camera must be set at order 3 as well as after the cars: set at 28 or later only, the shelters, trees and lamps are missing from the picture.
 - `js/transit.js`: the subway hangs under the road on both bridges. In life it runs beside the Manhattan Bridge's middle lanes and between the
   Williamsburg Bridge's roads, but all lanes are on one level here and fill the deck. From the deck itself you hear a train and don't see it.
 - The Manhattan Bridge's trains come out of its anchorage (the approach is solid stone arches), not out of a ramp at Canal Street.
@@ -48,5 +52,5 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 
 `node tests/cars-check.js <kind>` (handling), and with `node tests/play.js`: `tests/smoke.js`, `tests/cars-take.js`, `tests/boats.js`,
 `tests/helis.js` (5 minutes), `tests/helis-phone.js` (needs `TOUCH=1`), `tests/edge.js`, `tests/roofs.js` (10 minutes), `tests/garage.js`,
-`tests/cans.js`, `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
+`tests/cans.js`, `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.
