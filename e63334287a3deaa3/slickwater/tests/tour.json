@@ -374,5 +374,9 @@
 {"area": "downtown", "name": "90 West Street", "at": [395, 2, 5850, 65, 26]},
 {"area": "downtown", "name": "The green roof of 90 West Street", "at": [370, 75, 5880, 55, 2]},
 {"area": "tribeca", "name": "32 Sixth Avenue", "at": [585, 2, 4478, 55, 18]},
+{"area": "downtown", "name": "The fountain in City Hall Park", "at": [862, 1.7, 5337.5, 27, 4]},
+{"area": "downtown", "name": "The school square on West Street", "at": [128, 1.7, 5055, 338, -2]},
+{"area": "downtown", "name": "Painted sheds at the Trade Center", "at": [500, 1.7, 5530, 70, 6]},
+{"area": "downtown", "name": "The painted wall on Chambers Street", "at": [250, 1.7, 5068, 290, 2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
