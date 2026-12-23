@@ -1,6 +1,6 @@
 /*
  * 6. Shopping List: a taxi with a man in it, a rubbish truck with a crew, an armoured van with a fence, and milk. How to write: the top of js/talk.js.
- * Saved for later: gusbridge (he told you about the walkway; mission 12), crewfed / crewrobbed (mission 10).
+ * Saved for later: gusbridge (he told you about the raised road; mission 12), crewfed / crewrobbed (mission 10).
  */
 RP.Talk.write('shopping-list', `
 == open story
@@ -44,14 +44,16 @@ gus: You brake late. I like that. Shows you trust the thing.
   > Seguir manejando
 
 == gusjob
-gus: Forty years I inspected bridges. Know what's wrong with most of them? People.
-  > Cuarenta años inspeccioné puentes. ¿Sabes qué tienen de malo? La gente.
-gus: Brooklyn Bridge, now. That walkway up the middle? Everyone says it won't take a car.
-  > Mira el puente de Brooklyn. ¿El paso de peatones de en medio? Todos dicen que no aguanta un carro.
-jonah: Will it?
-  > ¿Lo aguanta?
-gus: One. If you don't stop. I wrote it down in 1988 and nobody's ever read it.
-  > Uno. Si no te paras. Lo escribí en 1988 y nadie lo ha leído nunca.
+gus: I inspect the bridges. All of them. Forty years. On Friday they retired me.
+  > Yo inspecciono los puentes. Todos. Cuarenta años. El viernes me jubilaron.
+gus: On Monday they shut every one. For inspection. So who's inspecting them?
+  > El lunes los cerraron todos. Por inspección. ¿Y quién los inspecciona?
+jonah: What's wrong with them?
+  > ¿Qué tienen?
+gus: Nothing! I know every rivet! It's that raised road by the river I'd worry about.
+  > ¡Nada! ¡Conozco cada remache! La que me preocupa es la autopista elevada del río.
+gus: It'll hold anything, if you don't stop. I wrote that down in 1988. Nobody's ever read it.
+  > Aguanta lo que sea, si no te paras. Lo escribí en 1988. Nadie lo ha leído nunca.
 [save gusbridge]
 
 == gusout
@@ -68,8 +70,10 @@ gus: I inspected things for forty years. That's not how we said it.
 == gusend story
 gus: This isn't the airport.
   > Esto no es el aeropuerto.
-jonah: No. But there's a bus from right there, and it's faster. Honestly.
-  > No. Pero de ahí mismo sale un autobús y es más rápido. De verdad.
+jonah: No. But there's a boat from right there. The bridges are shut.
+  > No. Pero de ahí mismo sale un barco. Los puentes están cerrados.
+gus: Don't you talk to me about the bridges.
+  > A mí no me hables de los puentes.
 gus: What do I owe you?
   > ¿Cuánto te debo?
 jonah: Tell her congratulations.

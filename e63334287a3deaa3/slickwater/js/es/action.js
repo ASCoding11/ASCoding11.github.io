@@ -130,6 +130,7 @@
     'this street': 'esta calle',
     'Coin': 'Moneda', 'Tie them up': 'Átalo', 'Take the gun': 'Quítale el arma', 'Throw them down': 'Derríbalo', 'Too strong': 'Es demasiado fuerte',
     'Hands up. Slowly.': 'Manos arriba. Despacio.', 'Drop it. Hands where I can see them.': 'Suéltala. Las manos donde pueda verlas.', 'Don\'t. Just don\'t.': 'No. Ni se te ocurra.', 'You': 'Tú',
+    'The current is pulling you back': 'La corriente te devuelve a la orilla', 'A harbor launch fished you out': 'Una lancha del puerto te ha sacado del agua',
     'Not right now': 'Ahora no', 'They need a moment': 'Necesita un momento', 'Not while they are after you': 'No mientras te persiguen', 'Come along': 'Ven conmigo', 'Wait here': 'Espera aquí', 'Focus': 'Reflejos',
     'Down! Give me a second!': '¡Me dieron! ¡Dame un segundo!', 'I\'m fine. Mostly.': 'Estoy bien. Más o menos.', 'Right behind you.': 'Voy detrás de ti.', 'I\'ll wait here.': 'Espero aquí.',
     'Radio': 'Radio',

@@ -295,6 +295,34 @@ stroud loud: Please be advised that you are going the wrong way.
 jonah: First time you've been wrong all day!
   > ¡Es lo primero que dices mal hoy!
 
+== ret1 chat
+jonah: Mara. If you can hear this, I'm coming back.
+  > Mara. Si me oyes, voy de regreso.
+[wait 1]
+jonah: If you can't hear this, I'm still coming back.
+  > Si no me oyes, voy de regreso igual.
+== ret2 chat
+odell phone: You're on the scanner. It says you're going the wrong way.
+  > Estás en el escáner. Dice que vas en sentido contrario.
+jonah: I was. I turned round.
+  > Iba. Ya di la vuelta.
+[wait 0.8]
+odell phone: ... Good boy.
+  > ... Bien hecho, muchacho.
+== ret3 chat
+guard radio: She's on the steps. She's got a fire extinguisher.
+  > Está en la escalinata. Tiene un extintor.
+stroud radio: How many of you are there?
+  > ¿Cuántos son ustedes?
+guard radio: Five. Two of us can see.
+  > Cinco. Dos todavía vemos.
+== ret4 chat
+jonah: Six years ago I kept driving.
+  > Hace seis años seguí manejando.
+[wait 1.2]
+jonah: Nice straight road, that was, too.
+  > Esa también era una linda recta.
+
 == told story
 mara: Nobody come any closer! It's loaded!
   > ¡Que nadie se acerque! ¡Está cargado!
@@ -312,12 +340,12 @@ jonah: Get in.
   > Súbete.
 
 == off1 chat
-{?gusbridge} jonah: Gus says the bridge takes anything, if you don't stop.
-  > Gus dice que el puente aguanta lo que sea, si no te paras.
+{?gusbridge} jonah: Gus says this road holds anything, if you don't stop.
+  > Gus dice que esta autopista aguanta lo que sea, si no te paras.
 {?gusbridge} mara: Who's Gus?
   > ¿Quién es Gus?
-{?gusbridge} jonah: He's married to the bridge.
-  > Está casado con el puente.
+{?gusbridge} jonah: He's married to a bridge.
+  > Está casado con un puente.
 {?!gusbridge} jonah: Don't look back. I'm going to not stop.
   > No mires atrás. No voy a frenar.
 {?!gusbridge} mara: At all?
@@ -329,12 +357,29 @@ jonah: Did you put the pin back in that thing?
   > ¿Le volviste a poner el seguro a esa cosa?
 mara: ... There was a pin?
   > ... ¿Tenía seguro?
+== off3 chat
+jonah: How long would you have waited?
+  > ¿Cuánto ibas a esperar?
+mara: For what?
+  > ¿Qué cosa?
+jonah: Me.
+  > A mí.
+[wait 1.2]
+mara: I had a fire extinguisher, Jonah. I was busy.
+  > Tenía un extintor, Jonah. Estaba ocupada.
+== off4 chat
+mara: Eleven minutes.
+  > Once minutos.
+jonah: What?
+  > ¿Qué?
+mara: That's how long I'd have waited. I'd decided on eleven.
+  > Eso iba a esperar. Había decidido que once.
 
 == end story
-mara: You had the key and an empty bridge.
-  > Tenías la llave y un puente vacío.
-jonah: It was a really good bridge.
-  > Era un puente buenísimo.
+mara: You had the key and an empty road.
+  > Tenías la llave y una autopista vacía.
+jonah: It was a really good road.
+  > Era una autopista buenísima.
 [wait 1.6]
 mara: They were parked before we went in, Jonah.
   > Ya estaban estacionados cuando entramos, Jonah.

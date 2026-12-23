@@ -144,6 +144,7 @@ def main():
                 k = float(t.get('width', '0').split(' ')[0].replace("'", '') or 0) if t.get('width', '0').replace('.', '').isdigit() else 0
                 L.append((8, 0, SURF.get(t.get('surface', ''), None) if t.get('surface') not in (None, 'paving_stones') else c.get('pave', 'hexa'), w.buffer((k or c['paths']) / 2).intersection(O)))
         L = [(a, b, c.get('mats', {}).get(m, m) or c.get('pave', 'hexa'), shapely.simplify(q, 0.05)) for a, b, m, q in L]; L.sort(key=lambda e: (e[0], e[1]))
+        if c.get('over'): L = []              # (what the city has there stays; only rocks, walls and fences come on top)
         if c.get('base'): L.insert(0, (-1, 0, c['base'], O))
         # a strip of sidewalk round it (the city's own lawns reach a little further), kept off the roads and off other parks
         rd = [sg.LineString(W[i][0]).buffer({'motorway': 10, 'trunk': 10, 'primary': 9, 'secondary': 9, 'tertiary': 7}.get(W[i][1]['highway'], 5.5)) for i in near if len(W[i][0]) > 1 and W[i][1].get('highway') in ('motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street')]
@@ -235,7 +236,8 @@ def main():
         for i in sel:
             x, z, t, k = P[i]; pt = sg.Point(x, z)
             if k in c.get('drop', []) or not OB.contains(pt) or t.get('layer', '0').startswith('-') or t.get('level', '0').startswith('-'): continue
-            if t.get('natural') == 'tree': tree(x, z)
+            if c.get('over'): pass               # (the city's own trees, lamps and benches stand there)
+            elif t.get('natural') == 'tree': tree(x, z)
             elif t.get('amenity') == 'bench': bench(x, z, facing(x, z, t))
             elif t.get('highway') == 'street_lamp': LP.append((x, z)); thing('lamp', x, z)
             elif t.get('amenity') == 'waste_basket': thing('bin', x, z)
@@ -247,7 +249,7 @@ def main():
             if t.get('historic') or t.get('tourism') == 'artwork' or t.get('amenity') == 'fountain': J['n'].append([t.get('name', '?'), t.get('artwork_type') or t.get('memorial') or t.get('historic') or 'fountain', round(x, 1), round(z, 1)])
         for i in near:
             w, t, k = W[i]
-            if t.get('amenity') == 'bench' and k not in c.get('drop', []):
+            if t.get('amenity') == 'bench' and k not in c.get('drop', []) and not c.get('over'):
                 q = sg.LineString(w)
                 if len(w) > 3 and np.allclose(w[0], w[-1]):   # an outline: along its middle
                     r = np.array(poly(w).minimum_rotated_rectangle.exterior.coords)
@@ -303,7 +305,7 @@ def main():
                 except ValueError: hh = 3.6
                 if hh > 9: continue
                 J['h'].append([n(mx - x0), n(mz - z0), n(hl), n(hw), int(round(yaw)) % 360, int(max(3, min(hh, 5)) * 10), int(t.get('amenity') == 'toilets' or t.get('building') == 'toilets')]); cuts.append([round(mx, 1), round(mz, 1), 4])
-        J['off'] = c.get('off') or ([[x0, z0, x1, z1]] if O.area / ((x1 - x0) * (z1 - z0)) > 0.72 else boxes(O, x0, z0, x1, z1))
+        J['off'] = [] if c.get('over') else c.get('off') or ([[x0, z0, x1, z1]] if O.area / ((x1 - x0) * (z1 - z0)) > 0.72 else boxes(O, x0, z0, x1, z1))
         for k in ('species', 'bed', 'lampAs'):
             if c.get(k): J[k] = c[k]
         cuts = cuts if J['h'] or c.get('cut') else []
