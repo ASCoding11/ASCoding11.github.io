@@ -105,7 +105,7 @@
           p.ctl.anim = 'admire'; if (w.by === t) clue(t, 'back'); seen = eyed(t, EYES) || badge(t); if (t.wait > 1.2 && !k.watched(w, p) && (!seen || (t.dare > 40 && away(p) > 5))) { if (!w.fake) k.hang(w); roll(w, 0.001); t.seen = 0; } else if (t.wait > 12) { t.dare += 12; t.roams = 1; plan(t); } return;
         }
         p.ctl.anim = 'reach'; if (q) k.face(t, Math.atan2(-w.p.nx, -w.p.nz), dt); roll(w, w.prog + dt / SWAP / quick / k.slow);
-        if (eyed(t, EYES)) { t.seen += dt; if (t.seen > 0.7) { flee(t); return; } } else if (badge(t)) { t.seen += dt; if (t.seen > 0.9) { k.radio(w); flee(t); return; } } else t.seen = Math.max(0, t.seen - dt);
+        if (eyed(t, EYES)) { t.seen += dt; if (t.seen > 0.7) { flee(t); return; } } else if (badge(t)) { t.seen += dt; if (t.seen > 0.9) { k.radio(w, p.id); flee(t); return; } } else t.seen = Math.max(0, t.seen - dt);
         if (w.prog >= 1) { w.step = 3; w.fake.done = true; w.fake.roll.visible = false; t.carry = w; p.tube = true; t.dare = 0; t.roams = Math.random() < 0.5 ? 1 : 0; if (t.roams) { t.roams = 0; roam(t); } else plan(t); }
       }
     }
