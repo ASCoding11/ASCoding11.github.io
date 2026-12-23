@@ -60,6 +60,16 @@
       case 'lucky': [1046, 1318, 1568, 2093, 1568, 2093, 2637].forEach(function (f, i) { tone(f, 'triangle', t + i * 0.06, 0.004, 0.18, 0.25); }); break;
       case 'tick': tone(1318, 'triangle', t, 0.003, 0.2, 0.1); tone(1976, 'triangle', t + 0.08, 0.003, 0.22, 0.3); break;
       case 'whoosh': noise(t, 0.4, 0.2, 900, 0.6, null, 'bandpass'); break;
+      // the old barn: a wire brush, a polishing pad, a mallet on a dent (x: how many in time, or less than 0), a part clicking home, a starter cord (x: which pull), a ratchet
+      // that climbs as it tightens (x 0..1), a needle through leather (x 0..1 along the seam), and a hen that wants to be left alone
+      case 'scrape': noise(t, 0.13, 0.10 + 0.12 * (x || 0), 2600 + Math.random() * 1400, 1.6); noise(t, 0.09, 0.05, 5200, 3); break;
+      case 'buff': noise(t, 0.16, 0.09, 1100 + Math.random() * 300, 1.2); tone(1760 + (x || 0) * 500, 'sine', t, 0.02, 0.025, 0.12); break;
+      case 'bong': var bf = 196 * Math.pow(2, (x || 0) * 2 / 12); tone(bf, 'triangle', t, 0.002, 0.34, 0.32); tone(bf * 2.76, 'sine', t, 0.002, 0.12, 0.2); noise(t, 0.04, 0.3, 700, 1); break;
+      case 'pull': noise(t, 0.22, 0.25, 1400, 1.4); [0, 0.09, 0.2].slice(0, x || 1).forEach(function (d) { tone(70 + Math.random() * 20, 'sawtooth', t + 0.1 + d, 0.01, 0.3, 0.12, null, 45); }); break;
+      case 'clunk': tone(150, 'square', t, 0.002, 0.16, 0.07, null, 90); noise(t, 0.05, 0.4, 1500, 2); tone(620, 'triangle', t + 0.03, 0.002, 0.14, 0.1); break;
+      case 'ratchet': noise(t, 0.025, 0.3, 3200, 5); tone(420 + (x || 0) * 520, 'square', t, 0.001, 0.06, 0.03); break;
+      case 'stitch': tone(740 + (x || 0) * 500, 'triangle', t, 0.002, 0.12, 0.05); noise(t, 0.03, 0.09, 4200, 3); break;
+      case 'hen': [0, 0.1, 0.19, 0.34].forEach(function (d, i) { tone(i === 3 ? 620 : 480, 'sawtooth', t + d, 0.008, 0.09, i === 3 ? 0.2 : 0.06, null, i === 3 ? 900 : 380); }); break;
     }
   };
   // the engine: two detuned saws through a low-pass, pitch and brightness follow the revs
