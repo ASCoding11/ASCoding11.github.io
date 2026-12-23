@@ -295,17 +295,29 @@
   // def.landmark: the room is the ground floor of a famous building (js/city/landmarks/), whose front there is one flat piece from side to side: its triangles are folded
   // away while the room is in, and what is solid there, which the kit makes in one block, steps aside (the room's own solids stand in for the rest of the building)
   function fold(r, on) {
-    var o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2; if (!o) { r.found = r.fronts.length; return; }
+    var o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2, hl = r.def.hall; if (!o) { r.found = r.fronts.length; return; }
     function one(key, g, X, a, b, done) {
       if (!g || F.some(function (f) { return f.key === key; })) return; if (!X || !g.attributes.position.array) { console.warn('the front of ' + r.def.landmark + ' stays shut'); return; } var P = g.attributes.position.array, L = [], i, k, q, lo, ok;
-      for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < 0.16 && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + 0.7; lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && lo < 0.6) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
+      for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < (hl ? 0.8 : 0.16) && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + (hl ? 0.12 : 0.7); lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && (hl || lo < 0.6)) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
       F.push({ key: key, X: X, L: L, done: done }); if (L.length) done();
     }
     if (on) {
       if (o.home && o.many) one(o.home, o.home.m.geometry, o.home.all, o.x0, o.x0 + o.many[0], function () { o.home.dirty = true; });
       if (o.mesh) { var g = o.mesh.geometry; one(o.mesh, g, g.index.array, 0, g.index.count, function () { g.index.needsUpdate = true; }); }
-      var c = r.at(0, 0, r.bbox.max.z / 2); r.solid = r.solid || []; RP.W.near(c.x, c.z, 2, []).slice(0, RP.W.nearN).forEach(function (b) { if (!b.room && !b.off && !b.live && b.hx > 6 && b.hz > 6 && b.y0 < r.fl + 1) { b.off = true; r.solid.push(b); if (b.y1 > h.h + 1) r.boxes.push(RP.W.addBox({ x: b.x, z: b.z, y0: h.h, y1: b.y1, hx: b.hx, hz: b.hz, yaw: b.yaw, mat: b.mat, kind: b.kind, room: r.id })); if (RP.W.nav) RP.W.navStale = true; } }); r.found = r.fronts.length;
+      var c = r.at(0, 0, r.bbox.max.z / 2); r.solid = r.solid || []; RP.W.near(c.x, c.z, 2, []).slice(0, RP.W.nearN).forEach(function (b) { if (!b.room && !b.off && !b.live && b.hx > 6 && b.hz > 6 && b.y0 < r.fl + 1) { b.off = true; r.solid.push(b); if (b.y1 > h.h + 1) r.boxes.push(RP.W.addBox({ x: b.x, z: b.z, y0: h.h, y1: b.y1, hx: b.hx, hz: b.hz, yaw: b.yaw, mat: b.mat, kind: b.kind, room: r.id })); if (RP.W.nav) RP.W.navStale = true; } }); if (r.def.hall) hollow(r); r.found = r.fronts.length;
     } else { F.forEach(function (f) { f.L.forEach(function (t) { f.X[t[0] + 1] = t[1]; f.X[t[0] + 2] = t[2]; }); if (f.L.length) f.done(); }); r.folds = null; (r.solid || []).forEach(function (b) { b.off = false; }); r.solid = null; }
+  }
+  // def.hall [x0, x1, z1]: the building is a row of solid blocks and the hall runs through several of them: each is put aside and what is left of it round the hall stands in for it
+  function hollow(r) {
+    var q = r.def.hall, W = RP.W, m = r.at((q[0] + q[1]) / 2, 0, q[2] / 2), C = [[q[0], -0.6], [q[1], -0.6], [q[1], q[2]], [q[0], q[2]]].map(function (c) { return r.at(c[0], 0, c[1]); }), top = r.bbox.max.y + 0.05;
+    W.near(m.x, m.z, 34, []).slice(0, W.nearN).forEach(function (b) {
+      if (b.room || b.off || b.live || Math.max(b.hx, b.hz) < 6 || b.y0 > r.fl + 1 || b.y1 < r.fl + 4) return; var u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+      C.forEach(function (c) { var dx = c.x - b.x, dz = c.z - b.z, u = dx * b.c - dz * b.s, v = dx * b.s + dz * b.c; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); });
+      if (u0 > b.hx || u1 < -b.hx || v0 > b.hz || v1 < -b.hz) return; b.off = true; r.solid.push(b); u0 = Math.max(u0, -b.hx); u1 = Math.min(u1, b.hx); v0 = Math.max(v0, -b.hz); v1 = Math.min(v1, b.hz);
+      [[-b.hx, u0, -b.hz, b.hz, b.y0], [u1, b.hx, -b.hz, b.hz, b.y0], [u0, u1, -b.hz, v0, b.y0], [u0, u1, v1, b.hz, b.y0], [u0, u1, v0, v1, top]].forEach(function (p) {
+        if (p[1] - p[0] < 0.05 || p[3] - p[2] < 0.05 || b.y1 - p[4] < 0.1) return; var u = (p[0] + p[1]) / 2, v = (p[2] + p[3]) / 2; r.boxes.push(W.addBox({ x: b.x + b.c * u + b.s * v, z: b.z - b.s * u + b.c * v, hx: (p[1] - p[0]) / 2, hz: (p[3] - p[2]) / 2, y0: p[4], y1: b.y1, yaw: b.yaw, mat: b.mat, kind: b.kind, room: r.id }));
+      }); if (W.nav) W.navStale = true;
+    });
   }
   function openWall(r) {
     if (r.def.landmark) return fold(r, true); if (r.noWall || r.found === r.fronts.length) return; var n = r.walls.length;
