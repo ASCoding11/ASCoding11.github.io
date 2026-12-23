@@ -17,7 +17,7 @@
 
     streets: 'city/pool city/shapes city/trees city/furniture city/props city/fronts city/streets city/shops city/parks',
 
-    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/timessquare city/screens city/landmarks/mideast city/landmarks/chelsea city/landmarks/chelsea-union city/landmarks/villages city/landmarks/fidi city/landmarks/civic',
+    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/timessquare city/screens city/landmarks/mideast city/landmarks/chelsea city/landmarks/chelsea-union city/landmarks/chelsea-herald city/landmarks/villages city/landmarks/fidi city/landmarks/civic',
 
     sound: 'audio citysound motor music radio es/sound',
 
