@@ -45,14 +45,15 @@
   // bn bh: a band every bn floors · e: blank at corners · wall, sp, mu, gl: colours of wall, panel, mullions and frames, glass
   var D = { bay: 3, fh: 3.6, w: 1.4, h: 1.8, sill: 0.8, n: 1, mw: 0.12, dep: 0.2, px: 1, py: 2, fr: 0.06, kind: 1, span: 0, tex: 'stone', rough: 0.8, metal: 0, jw: 0, jh: 0, bl: 0.4, f0: 0.08, lit: 0.8, bn: 0, bh: 0.3, e: 0.8, grit: 0.85,
     wall: '#c4baa7', sp: '#6d6c69', mu: '#8b8c8c', gl: '#ffffff', glow: 1, tiny: 0 };
+  // top: 1 = a plain roof covering: a flat roof in it (k.cap) shows what the photographs from the air show there instead, cover and colour (kind 7; topAt below)
   // A style belongs to the file it stands in: a name that another file uses already is kept beside it, seen by this file's landmarks (and by those of the
   // files that share its first word: chelsea, chelsea-mile). So nobody repaints anybody else's buildings; the same name twice in one file is a mistake (made from itself, S('a', { ... }, 'a'), it is a change)
-  var rows = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.same = [];
+  var rows = L.looks = [], KIN = {}, OWN = {}; L.STYLES = 65536; L.same = [];
   function here() { var c = document.currentScript; return c ? c.src.replace(/[?#].*$/, '').replace(/^.*\//, '').replace(/\.js$/, '') : ''; }
   function kin(f) { return f.replace(/-.*$/, '').replace(/(kit|data|s|\d)+$/, ''); }
   function scope(f) { if (!f) return L.S; var m = kin(f); return OWN[f] || (OWN[f] = Object.create(KIN[m] || (KIN[m] = Object.create(L.S)))); }
   L.style = function (name, o, from) {
-    var f = here(), W = scope(f), was = W[name], s = { file: f }, b = from ? W[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k];
+    var f = here(), W = scope(f), was = W[name], s = { file: f }, b = from ? W[from] : D, k; for (k in D) s[k] = o[k] == null ? b[k] : o[k]; s.top = o.top ? 1 : 0;
     if (was && (!f || was.file === f)) { if (from !== name) { L.same.push(name); console.warn('landmarks: ' + (f || 'one file') + ' has two styles called ' + name); } s.i = was.i; rows[s.i] = s; } else { s.i = rows.length; rows.push(s); }
     if (!f || !L.S[name] || L.S[name].file === f) L.S[name] = s; else { W[name] = s; if (kin(L.S[name].file) !== kin(f) && !Object.prototype.hasOwnProperty.call(KIN[kin(f)], name)) KIN[kin(f)][name] = s; }
     return name;
@@ -69,6 +70,7 @@
     var t = tS.value = new T.DataTexture(A, W, H, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
   }
   L.table = table;
+  L.style('cityRoof', { kind: 7, tex: 'tar', wall: '#6b6964' });
 
   // ------------------------------------------------------------------ the kit
   function Kit(lm, index) {
@@ -81,7 +83,7 @@
   K.v = function (x, y, z, nx, ny, nz, u, v, s, flag) {
     var m = this.m; if (m) { var a = x * m[2] + z * m[3], b = -x * m[3] + z * m[2]; x = m[0] + a; z = m[1] + b; y += m[4]; a = nx * m[2] + nz * m[3]; nz = -nx * m[3] + nz * m[2]; nx = a; }
     this.P.push(x, y, z); this.N.push(nx * 127, ny * 127, nz * 127, 0); this.U.push(u, v); this.Q.push(this.own[s].i, this.seed & 255, this.i, flag | this.isFar);
-    var f = this.flood; if (f) { var c = f.c || (f.c = RP.col(f[0])), t = Math.max(0, Math.min(1, (y - f[3]) / (f[4] - f[3]))), k = (f[1] + (f[2] - f[1]) * Math.pow(t, f[5] || 0.6)) * 0.25; this.F.push(c.r * 255, c.g * 255, c.b * 255, Math.min(255, k * 255)); } else this.F.push(0, 0, 0, 0);
+    var f = this.flood; if (this.top) this.F.push(this.top[0], this.top[1], this.top[2], this.top[3]); else if (f) { var c = f.c || (f.c = RP.col(f[0])), t = Math.max(0, Math.min(1, (y - f[3]) / (f[4] - f[3]))), k = (f[1] + (f[2] - f[1]) * Math.pow(t, f[5] || 0.6)) * 0.25; this.F.push(c.r * 255, c.g * 255, c.b * 255, Math.min(255, k * 255)); } else this.F.push(0, 0, 0, 0);
     return this.n++;
   };
   K.t = function (a, b, c) { this.X.push(a, b, c); };
@@ -131,7 +133,22 @@
     var c = [], h = [], i; for (i = 0; i < P.length; i += 2) c.push(new T.Vector2(P[i], P[i + 1])); (holes || []).forEach(function (q) { var a = []; for (var j = 0; j < q.length; j += 2) a.push(new T.Vector2(q[j], q[j + 1])); h.push(a); });
     return T.ShapeUtils.triangulateShape(c, h);
   }
+  // the City's roof that a flat roof of ours stands on: the nearest one at about its height, among those of the buildings left out for us (worker.js, tops; for what stands
+  // for good assets/city/seen.bin, which tools/city/seenbin.py writes): colour and cover, or null
+  var BIG = null;
+  function topAt(o, x, z, y) {
+    var T = o.local ? o.cityRoofs : BIG, best = null, cost = 14, c = RP.City, i, j, k, d;
+    if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) if ((o.cut || []).some(function (q) { return Math.hypot(q[0] - k.tops[d], q[1] - k.tops[d + 1]) < 70; })) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); o.cityRoofs = T; }
+    if (!T) { var b = c.seen && c.seen['127_127'] || new Uint8Array(0), V = new DataView(b.buffer, b.byteOffset, b.byteLength); T = BIG = []; for (i = 0; i + 11 < b.length; i += 12) T.push(V.getInt16(i, true) / 4, V.getInt16(i + 2, true) / 4, V.getUint16(i + 4, true) / 16, V.getUint16(i + 6, true), b[i + 8], b[i + 9], b[i + 10], b[i + 11]); }
+    for (i = 0; i < T.length; i += 8) { d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
+    return best == null ? null : [T[best + 5], T[best + 6], T[best + 7], T[best + 4]];
+  }
   K.cap = function (P, y, s, o) {
+    var w = null, m = this.m, t, x = 0, z = 0, j; if (this.lm && this.style(s).top && !(o && o.down)) {
+      for (j = 0; j < P.length; j += 2) { x += P[j] / P.length * 2; z += P[j + 1] / P.length * 2; } if (m) { t = m[0] + x * m[2] + z * m[3]; z = m[1] - x * m[3] + z * m[2]; x = t; } if (w = topAt(this.lm, x, z, y + (m ? m[4] : 0))) s = 'cityRoof'; }
+    this.top = w; this.flat(P, y, s, o); this.top = null; return this;
+  };
+  K.flat = function (P, y, s, o) {
     o = o || {}; var A = P.slice(), i, self = this, ny = o.down ? -1 : 1, b = this.n, F = tri2(P, o.holes); (o.holes || []).forEach(function (h) { A = A.concat(h); });
     for (i = 0; i < A.length; i += 2) this.v(A[i], y, A[i + 1], 0, ny, 0, A[i], A[i + 1], s, 1);
     F.forEach(function (f) { var q = (A[f[1] * 2] - A[f[0] * 2]) * (A[f[2] * 2 + 1] - A[f[0] * 2 + 1]) - (A[f[1] * 2 + 1] - A[f[0] * 2 + 1]) * (A[f[2] * 2] - A[f[0] * 2]); if ((q > 0) === (ny > 0)) self.t(b + f[0], b + f[2], b + f[1]); else self.t(b + f[0], b + f[1], b + f[2]); });
@@ -232,6 +249,23 @@
   // thinner than THICK[n - 1] metres is gone. A piece is what one call of the kit makes. What stands up against the sky (a mast, a finial) and all of
   // a bridge counts three times, a tall narrow piece (the fins that give a tower its stripes) nearly as much. Strips that go on from one another (a round tower made of narrow ones) are one piece, however narrow each is
   var THICK = [0.2, 0.35, 0.6, 1, 1.6, 2.5, 4, 6.5], NOT = { v: 1, t: 1, tn: 1, at: 1, far: 1, style: 1, rect: 1, arch: 1, solid: 1, geometry: 1, on: 1, side: 1, mass: 1, row: 1, steps: 1, fence: 1, graves: 1, letters: 1, balustrade: 1, hull: 1 }, FLAT = { quad: 4, wall: 1, poly: 2, face: 1, leaf: 2 };
+  // Past the last of those (two miles off on a small screen, three on a large one) the corners that are left are drawn together, all of one cell of a
+  // grid to one of them, and what has no breadth then goes: a round tower of two hundred strips is one of twenty (o.low: its triangles)
+  var STEP = THICK.concat(7.4), GRID = [1, 2, 3.5, 5.5];
+  function coarse(k, o, l, all) {
+    var P = k.P, N = k.N, Q = k.Q, M = GRID.map(function () { return new Map(); }), low = []; o.low = null;
+    l.forEach(function (q) {
+      var g = 1, w = q.w || 4, m, R = [0, 0, 0], c, h; while (g < GRID.length && GRID[g] <= w / 2) g++; m = M[--g]; g = GRID[g];
+      for (h = q[0]; h < q[1]; h += 3) {
+        for (c = 0; c < 3; c++) {
+          var v = k.X[h + c], nx = N[v * 4], ny = N[v * 4 + 1], a = ny > 90 ? 8 : ny < -90 ? 9 : Math.round(Math.atan2(nx, N[v * 4 + 2]) / 0.7854 + 8) & 7,
+            key = (((Math.floor((P[v * 3] - o.x) / g) + 2048) * 4096 + Math.floor((P[v * 3 + 2] - o.z) / g) + 2048) * 1024 + Math.floor(P[v * 3 + 1] / g + 16)) * 65536 + Q[v * 4] * 16 + a, r = m.get(key); if (r === undefined) m.set(key, r = v); R[c] = r;
+        }
+        if (R[0] !== R[1] && R[1] !== R[2] && R[2] !== R[0]) low.push(R[0], R[1], R[2]);
+      }
+    });
+    if (low.length < all * 0.7) o.low = new Uint32Array(low);
+  }
   function wide(p) { var a = 1e9, b = -1e9, c = 1e9, d = -1e9; p.forEach(function (q) { a = Math.min(a, q[0]); b = Math.max(b, q[0]); c = Math.min(c, q[1]); d = Math.max(d, q[1]); }); return Math.max(b - a, d - c); }   // (of a profile swept along a road)
   function pieces() {   // the outermost call counts
     Object.keys(K).forEach(function (n) {
@@ -257,7 +291,13 @@
     var cls = [], at = x0; for (i = 0; i <= n; i++) cls.push([]); parts.push([k.X.length, 0]);
     for (i = 0; i < parts.length; i++) { q = parts[i]; if (q[0] > at) cls[n].push([at, q[0]]); if (!q[1]) break; w = q.w * (span || q.y > roof + 1.5 ? 3 : q.b && q.b[3] - q.b[2] > 12 ? 2.5 : 1); for (j = n; j > 0 && w < THICK[j - 1]; j--); cls[j].push(q); at = q[1]; }
     var X = [], many = []; for (i = n; i >= 0; i--) { cls[i].forEach(function (q) { for (var h = q[0]; h < q[1]; h++) X.push(k.X[h]); }); many[i] = X.length; }
-    for (i = 0; i < X.length; i++) k.X[x0 + i] = X[i]; o.x0 = x0; o.many = many; o.lv = 0; o.close = true; o.rad = B[0] > 1e8 ? 0 : Math.max(Math.hypot(Math.max(o.x - B[0], B[1] - o.x), Math.max(o.z - B[2], B[3] - o.z)), 0);
+    if (!o.local && many[n] > 900) coarse(k, o, cls[n], many[n]); many[n + 1] = o.low ? o.low.length : many[n];
+    for (i = 0; i < X.length; i++) k.X[x0 + i] = X[i]; o.x0 = x0; ball(o, P, X); o.many = many; o.lv = 0; o.close = true; o.rad = B[0] > 1e8 ? 0 : Math.max(Math.hypot(Math.max(o.x - B[0], B[1] - o.x), Math.max(o.z - B[2], B[3] - o.z)), 0);
+  }
+  // the ball round everything it draws (o.x is where it says it is, which for some is a corner), and how high it goes
+  function ball(o, P, X) {
+    var a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9], i, j, v; for (i = 0; i < X.length; i++) for (j = 0; j < 3; j++) { v = P[X[i] * 3 + j]; if (v < a[j]) a[j] = v; if (v > b[j]) b[j] = v; }
+    o.ball = X.length ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 2 + 1, b[1], Math.hypot(b[0] - a[0], b[2] - a[2]) / 2 + 0.5] : null; o.out = false;
   }
   // narrow strips that share an edge and nearly face the same way
   function join(k, S) {
@@ -276,13 +316,30 @@
   var thins = [];
   function thin(m, list) {
     var g = m.geometry, X = g.index.array, n = new T.BufferGeometry(), h = m.userData.thin = { m: m, all: X.slice(), X: X, list: list, near: n, dirty: true }, k; for (k in g.attributes) n.setAttribute(k, g.attributes[k]); n.setIndex(g.index); n.boundingBox = g.boundingBox; n.boundingSphere = g.boundingSphere; n.setDrawRange(0, 0);
-    g.index.setUsage(T.DynamicDrawUsage); list.forEach(function (o) { o.home = h; }); thins.push(h);
+    g.index.setUsage(T.DynamicDrawUsage); list.forEach(function (o) { o.home = h; }); thins.push(h); L.seen++;
   }
   function compose(h) {
     var n = 0, p, i, o, c, l = h.list, near = 0; h.dirty = false;
-    for (p = 0; p < 2; p++) { for (i = 0; i < l.length; i++) { o = l[i]; if (!o.many || !!o.close !== !p) continue; c = L.whole ? o.many[0] : o.many[o.lv]; h.X.set(h.all.subarray(o.x0, o.x0 + c), n); n += c; } if (!p) near = n; }
+    for (p = 0; p < 2; p++) { for (i = 0; i < l.length; i++) { o = l[i]; if (!o.many || o.out || !!o.close !== !p) continue; c = L.whole ? o.many[0] : o.many[o.lv]; h.X.set(o.low && o.lv === STEP.length && !L.whole ? o.low : h.all.subarray(o.x0, o.x0 + c), n); n += c; } if (!p) near = n; }
     var g = h.m.geometry; g.index.clearUpdateRanges(); g.index.addUpdateRange(0, n); g.index.needsUpdate = true; g.setDrawRange(0, n); h.near.setDrawRange(0, near); h.n = n;
   }
+
+  // Those out of the picture, or wholly behind the houses near you (hidden.js), are left out of the list. Looked at when the camera has turned by TURN or moved by 12 m since the last time, with
+  // MARGIN to spare on every side, so what comes into the picture is there before you see it. facade.js calls it just before each picture is
+  // drawn, so a cut to another camera is right from its first picture.
+  var TURN = 0.18, MARGIN = 0.32, was = { x: 1e9, y: 0, z: 0, dx: 0, dy: 0, dz: 0, w: 0 };
+  L.cull = true;   // (tests/walls-facing.js turns it off to compare)
+  L.view = function (cam) {
+    var e = cam.matrixWorld.elements, x = e[12], y = e[13], z = e[14], fx = -e[8], fy = -e[9], fz = -e[10], V = Math.atan(1 / cam.projectionMatrix.elements[5]), H = Math.atan(1 / cam.projectionMatrix.elements[0]), i, o, d, on = L.cull && !L.whole;
+    var g = RP.Hidden ? RP.Hidden.gen : 0; if (on === was.on && was.g === g && was.n === L.seen && H <= was.w + 0.05 && fx * was.dx + fy * was.dy + fz * was.dz > Math.cos(TURN) && Math.hypot(x - was.x, y - was.y, z - was.z) < 12) return;
+    was.on = on; was.g = g; was.n = L.seen; was.w = H; was.x = x; was.y = y; was.z = z; was.dx = fx; was.dy = fy; was.dz = fz; H += MARGIN; V += MARGIN; var ch = Math.cos(H), sh = Math.sin(H), cv = Math.cos(V), sv = Math.sin(V);
+    for (i = 0; i < L.list.length; i++) {
+      o = L.list[i]; if (!o.on || !o.home || !o.ball) continue; var b = o.ball, X = b[0] - x, Y = b[1] - y, Z = b[2] - z, r = b[3] + 12, f = X * fx + Y * fy + Z * fz; d = X * X + Y * Y + Z * Z;
+      var out = on && d > r * r && (Math.abs(X * e[0] + Y * e[1] + Z * e[2]) * ch - f * sh > r || Math.abs(X * e[4] + Y * e[5] + Z * e[6]) * cv - f * sv > r || g && RP.Hidden.behind(b[0], b[2], b[5], b[4])); if (out !== o.out) { o.out = out; o.home.turn = true; }
+    }
+    for (i = 0; i < thins.length; i++) if (thins[i].turn) { thins[i].turn = false; compose(thins[i]); }
+  };
+  L.seen = 0;   // (goes up when another square's landmarks have come)
 
   // ------------------------------------------------------------------ the material
   // for a vertex shader that has aS (light.js too): L.NEARS declares, L.HIDE takes a shell's far-only part away while its detail stands there
@@ -298,6 +355,7 @@
     'float h11(float n){ return fract(sin(n * 127.1) * 43758.5453); }',
     'float h21(vec2 p){ p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }',
+    'float vn(vec2 p){ vec2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + 1.0), f.x), f.y); }',
     'float grid(float x, float p, float t, float w){ float d = abs(fract(x / p + 0.5) - 0.5) * p; return mix(cov(d, -t * 0.5, t * 0.5, w), t / p, smoothstep(p * 0.4, p, w)); }',
     'vec3 scan(vec2 uv, float layer, vec3 inv){ vec3 c = texture(uSA, vec3(uv, layer)).rgb * inv; return mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 0.45); }'].join('\n');
   var FM = [
@@ -347,8 +405,9 @@
     '      fSun = mix(1.0, mix(0.4, sl, inP), op); fOcc = mix(1.0, mix(0.66, 0.88, inP), op * (1.0 - far)); vec3 rn = strip || abs(ox) > ow * 0.5 ? (q.x < x ? Tn : -Tn) : vec3(0.0, oy < y0 ? 1.0 : -1.0, 0.0); fN = normalize(mix(N, mix(rn, N, inP), op * (1.0 - far)));',
     '    }',
     '  }',
+    '  if (kind == 7.0) { float hg; wall = roofTop(floor(vL.rgb * 255.0 + 0.5) / 255.0, int(vL.a * 63.75 + 0.5), P.xz, true, fRough, hg); wall *= mix(1.0, 0.68, uWet); fRough = mix(fRough, 0.30, uWet * 0.6); nt = vec2(0.0); }',   // (a flat roof, like the City's: ground.js)
     '  fN = normalize(fN + (Tn * nt.x + Bn * nt.y)); fCol = wall * (1.0 - wGlass);',
-    '  fEmi += fCol * vL.rgb * vL.a * uNight * 0.5;',
+    '  if (kind != 7.0) fEmi += fCol * vL.rgb * vL.a * uNight * 0.5;',
     '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = A4.x + (1.0 - A4.x) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gT, 0.5); vec3 m = cityMirror(P, reflect(-V, nG), 0.0); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5)); }',
     '  diffuseColor.rgb = fCol;',
     '}'].join('\n');
@@ -359,7 +418,7 @@
     m.onBeforeCompile = function (s) {
       Object.assign(s.uniforms, RP.Facade.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB, tSt: tS, uNear: uNear, uFarP: uFar });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + VH).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + VP).replace('#include <project_vertex>', '#include <project_vertex>\n' + L.SQUEEZE);
-      s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\n' + FH + '\n' + RP.Facade.ROOM)
+      s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\n' + FH + '\n' + RP.Ground.ROOF + '\n' + RP.Facade.ROOM)
         .replace('#include <map_fragment>', FM).replace('#include <roughnessmap_fragment>', 'float roughnessFactor = fRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = fMetal;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = gl_FrontFacing ? 1.0 : -1.0; vec3 normal = normalize((viewMatrix * vec4(fN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += fEmi;').replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= fOcc; reflectedLight.indirectSpecular *= fOcc;');
@@ -420,7 +479,7 @@
   var job = null, now = 0, at = { x: 1e9, z: 1e9 };
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
-    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = null; });
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.cityRoofs = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
   // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them
@@ -436,19 +495,31 @@
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
     if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; job = null;
   }
+  // the landmarks whose own middle lies within r of a place (for whoever asks often: there are thousands)
+  var grid = null, nGrid = -1;
+  L.housesBy = function (x, z, r) {
+    var A = [], i, j, k, q; if (nGrid !== L.list.length) { nGrid = L.list.length; grid = {}; L.list.forEach(function (o) { k = Math.floor(o.x / 128) + '_' + Math.floor(o.z / 128); (grid[k] = grid[k] || []).push(o); }); }
+    for (i = Math.floor((x - r) / 128); i <= Math.floor((x + r) / 128); i++) for (j = Math.floor((z - r) / 128); j <= Math.floor((z + r) / 128); j++) if (q = grid[i + '_' + j]) for (k = 0; k < q.length; k++) if (Math.hypot(q[k].x - x, q[k].z - z) < r) A.push(q[k]);
+    return A;
+  };
+  var turn = 0, hot = [], seen = -1;
   L.frame = function () {
     var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9;
+    function look(o) {
+      var d = o.d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))), e, lv, cl;
+      if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < STEP.length && e * dot > STEP[lv]) lv++; while (lv && e * dot < STEP[lv - 1] * 0.8) lv--; cl = e < (o.close ? 280 : 230); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
+      if (d > o.near + 70 && o.mesh) { away(o); near(o.i, false); }
+      if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
+    }
     for (i = 0; i < L.shells.length; i++) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
     // solid things: in within 170 m, out beyond 260
     if (RP.W && RP.W.boxes) for (i = 0; i < L.cells.length; i++) { o = L.cells[i]; d = Math.hypot(Math.max(0, Math.abs(o.x - f.x) - 64), Math.max(0, Math.abs(o.z - f.z) - 64)); if (d < 170 && !o.in) o.in = o.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (d > 260 && o.in) { RP.W.drop(o.in); o.in = null; } }
     for (i in L.squares) { o = L.squares[i]; if (o.state === 1) { d = Math.hypot(o.x - f.x, o.z - f.z); if (d < sd) { sd = d; sq = o; } } }
-    var c = R.camera, dot = 1.3 * 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(300, R.renderer.domElement.height), lv, e, far = Math.hypot(f.x - at.x, f.z - at.z) > 60; at.x = f.x; at.z = f.z;   // (dot: how big a piece must be at one metre to be more than a dot of the screen)
-    for (i = 0; i < L.list.length; i++) {
-      o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
-      if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < THICK.length && e * dot > THICK[lv]) lv++; while (lv && e * dot < THICK[lv - 1] * 0.8) lv--; var cl = e < (o.close ? 280 : 230); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
-      if (d > o.near + 70 && o.mesh) { away(o); near(o.i, false); }
-      if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
-    }
+    var c = R.camera, dot = 1.3 * 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(300, R.renderer.domElement.height), e, far = Math.hypot(f.x - at.x, f.z - at.z) > 60; at.x = f.x; at.z = f.z;   // (dot: how big a piece must be at one metre to be more than a dot of the screen)
+    // thousands of houses: those near enough to matter are looked at every frame, all the others one frame in sixteen (all at once after a jump)
+    turn = turn + 1 & 15; var all = far || L.now || L.list.length !== seen; if (all) { hot = []; seen = L.list.length; for (i = 0; i < seen; i++) L.list[i].hot = false; }
+    for (i = all ? 0 : turn; i < seen; i += all ? 1 : 16) { o = L.list[i]; if (!o.on) continue; if (!o.hot) look(o); if (o.hot !== (e = o.d < Math.max(560, o.near + 170))) { o.hot = e; if (e) hot.push(o); else hot.splice(hot.indexOf(o), 1); } }
+    if (!all) for (i = 0; i < hot.length; i++) if (hot[i].on) look(hot[i]);
     for (i = 0, e = far || L.now ? 99 : 2; i < thins.length && e; i++) if (thins[i].dirty) { compose(thins[i]); e--; }
     if (!job && sq && (!best || sd < 400)) job = { q: sq, k: new Kit(null, 0), n: 0 };   // (what you stand before comes before whole squares far away)
     if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; }

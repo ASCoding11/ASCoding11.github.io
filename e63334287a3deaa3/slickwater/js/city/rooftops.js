@@ -4,8 +4,9 @@
  *
  * Nothing is baked: when a tile is in, its height picture (t.h, 1/64 m a step, a metre a cell) and whose roof each cell is (t.own) are read, a few
  * buildings a frame, nearest tile first. Of every flat roof the largest rectangle along its street is taken and furnished by its size, its height
- * and a number of its own, round the things that stand there already. Hand-made houses (Landmarks) have no height in that picture, so theirs
- * are left alone, and so are the roofs a mission uses.
+ * and a number of its own, round the things that stand there already. The roofs a mission uses are left alone.
+ * Hand-made houses (Landmarks) have no height in that picture. The ordinary ones among them, those made from a list (o.rows: 5,800 of them), are read as they are
+ * drawn: of each group's shell the flat pieces and what stands above them are kept until the tile's turn comes; then every outline gets the same treatment.
  *   RP.Rooftops.tiles[k]   { n: roofs furnished, ms: what it cost, list: [[x, z, y, kind]] }
  */
 (function () {
@@ -37,6 +38,14 @@
     box(g, 0, 1.7, 0, 7, 3.4, 4.4, sc(GR, 0.62), 'galv'); box(g, 0, 3.42, 0, 7.15, 0.1, 4.55, DK, 'dull'); if (d) return; for (var i = 0; i < 11; i++) { [-1, 1].forEach(function (s) { box(g, 0, 0.35 + i * 0.28, s * 2.22, 6.7, 0.05, 0.07, sc(GR, 0.95), 'galv'); box(g, s * 3.52, 0.35 + i * 0.28, 0, 0.07, 0.05, 4.1, sc(GR, 0.95), 'galv'); }); }
   }, [70, 520], { rad: 4.4, cy: 1.7, cast: 0 }, { hx: 3.5, hz: 2.2, h: 3.4, cover: true });
 
+  def('rfcond', function (g, d) {   // two condensers on sleepers
+    [-0.62, 0.62].forEach(function (x) { box(g, x, 0.6, 0, 0.92, 0.86, 0.92, sc(GR, 1.1), 'galv'); if (d) return; box(g, x, 0.09, 0, 1.0, 0.18, 0.7, [0.2, 0.15, 0.1], 'wood'); S.lathe(g, x, 0, [[0.38, 1.03], [0.38, 1.08], [0.32, 1.08], [0.32, 1.035], [0, 1.035]], 10, DK, 'dull'); for (var i = 0; i < 5; i++) [-1, 1].forEach(function (s) { box(g, x, 0.3 + i * 0.14, s * 0.47, 0.8, 0.04, 0.03, sc(GR, 0.6), 'galv'); }); }); if (!d) bar(g, [0.1, 0.25, 0.5], [0.1, 0.12, 1.4], 0.03, 4, DK, 'dull');
+  }, [35, 260], { rad: 1.4, cy: 0.6, cast: 0 }, { hx: 1.1, hz: 0.48, h: 1.03, cover: true });
+  def('rfhatch', function (g, d) { box(g, 0, 0.25, 0, 0.95, 0.5, 1.15, sc(GR, 0.7), 'galv'); box(g, 0, 0.54, 0, 1.05, 0.08, 1.25, sc(GR, 0.95), 'galv'); if (!d) box(g, 0, 0.6, 0.45, 0.24, 0.05, 0.06, DK, 'dull'); }, [30, 190], { rad: 0.9, cy: 0.3, cast: 0 }, { hx: 0.5, hz: 0.6, h: 0.58, cover: true });
+  def('rfvent', function (g, d) {   // the pipes of the kitchens and baths, a round cowl on one
+    var n = d ? 4 : 8; bar(g, [0, 0, 0], [0, 0.95, 0], 0.13, n, sc(GR, 0.9), 'galv'); S.lathe(g, 0, 0, [[0.26, 0.9], [0.28, 1.02], [0.16, 1.2], [0, 1.24]], n, sc(GR, 0.9), 'galv'); if (d) return; bar(g, [0.75, 0, 0.2], [0.75, 0.7, 0.2], 0.055, 6, DK, 'dull'); bar(g, [0.95, 0, -0.35], [0.95, 0.5, -0.35], 0.055, 6, DK, 'dull'); S.lathe(g, 0, 0, [[0.24, 0], [0.15, 0.12]], n, TAR, 'dull');
+  }, [28, 170], { rad: 0.8, cy: 0.6, cast: 0 }, { hx: 0.14, hz: 0.14, h: 1.2 });
+
   // ------------------------------------------------------------------ one roof
   function Roof(t, x, z, y, yaw, w, d, h, area) { this.t = t; this.x = x; this.z = z; this.y = y; this.yaw = yaw; this.w = w; this.d = d; this.h = h; this.area = area; this.c = Math.cos(yaw); this.s = Math.sin(yaw); this.n = 0; this.K = []; this.O = []; this.H = y * 64; }
   var Q = Roof.prototype;
@@ -56,32 +65,39 @@
     if (this.rnd() < 0.6) K.push(['add', 'picnic', x - a * 0.3, z, HP, null]); else { K.push(['add', 'roofsofa', x - a * 0.4, z - b + 0.7, 0, null]); K.push(['add', 'chair', x + a * 0.1, z + 0.2, 2.6, null]); } if (this.rnd() < 0.5) K.push(['add', 'grill', x + a - 0.7, z - b + 0.7, 0.4, null]); if (this.rnd() < 0.35 && a > 3) K.push(['add', 'rooftarp', x - a * 0.2, z, 0, null]);
     for (i = 0; i < 3; i++) { s = x + a - 0.6; K.push(['add', self.pick(['bush', 'box', 'bush']), s, z + b - 0.7 - i * 0.9, i, { s: 0.55 + self.rnd() * 0.3 }]); } return true;
   };
+  var STAIR = ['#a06a57', '#8d8a84', '#a39a8c', '#75706a', '#8f5f4e'].map(function (c) { return { tint: c }; });
   Q.fill = function (has) {   // has: the building has a room on its roof already
     var i, j, r = this.rnd(), w = this.w, d = this.d, A = w * d, n, k; this.kind = 'small';
     if (this.h > 55) { this.kind = 'tower'; if (A > 160) this.put('rfscreen', (this.rnd() - 0.5) * (w - 8), (this.rnd() - 0.5) * (d - 6), 0, 3.6, 2.3); n = Math.min(5, A / 90); for (i = 0; i < n; i++) this.any('rfunit', 2.1, 1.3); if (A > 90) this.any('rfduct', 3.2, 0.7); return; }
     if (A > 420) {   // a shop, a warehouse, a school: machines in rows, or the sun
-      this.kind = 'big'; if (!has) this.any('rfstairs', 1.4, 2.8); var sun = r < 0.24, gl = r > 0.62;
+      this.kind = 'big'; if (!has) this.any('rfstairs', 1.4, 2.8, this.pick(STAIR)); var sun = r < 0.24, gl = r > 0.62;
       if (sun) { this.kind = 'solar'; n = 0; for (j = -d / 2 + 3; j < d / 2 - 2; j += 2.9) for (i = -w / 2 + 4.6; i < w / 2 - 3.6; i += 6.5) if (n < 26 && this.put('rfsolar', i, j, Math.cos(this.yaw) > 0 ? 0 : 2, 3.15, 1.1)) n++; }
       var row = (this.rnd() < 0.5 ? -1 : 1) * d * 0.2, st = 9 + this.rnd() * 5, m = Math.max(1, Math.min(4, Math.round(d / 17))); n = 0;
       for (j = 0; j < m; j++) { var v = m === 1 ? row : (j + 0.5) / m * d - d / 2 + this.rnd() * 3 - 1.5, u0 = this.rnd() * 6; for (i = -w / 2 + 4 + u0; i < w / 2 - 3; i += st) if (n < 14 && this.rnd() < (m === 1 ? 0.85 : 0.6)) { if (this.put('rfunit', i, v, this.rnd() < 0.8 ? 0 : 2, 2.1, 1.3)) { n++; if (this.rnd() < 0.6) this.put('rfduct', i + 5.2, v, 0, 3.05, 0.55); } } }
       if (gl) for (i = -w / 2 + 5; i < w / 2 - 4; i += 7) this.put('rflight', i, -row, 0, 1.7, 1.1); return;
     }
-    if (!has && this.h > 7 && r < 0.75) { k = (this.rnd() < 0.5 ? -1 : 1); if (!this.put('rfstairs', k * (w / 2 - 1.6), (this.rnd() - 0.5) * Math.max(0, d - 6), 0, 1.4, 2.8)) this.any('rfstairs', 1.4, 2.8); }
+    if (!has && this.h > 7 && r < 0.75) { k = (this.rnd() < 0.5 ? -1 : 1); if (!this.put('rfstairs', k * (w / 2 - 1.6), (this.rnd() - 0.5) * Math.max(0, d - 6), 0, 1.4, 2.8, this.pick(STAIR))) this.any('rfstairs', 1.4, 2.8, this.pick(STAIR)); } else if (!has) this.any('rfhatch', 0.7, 0.8);
     if (this.h > 19 && !this.tank && Math.min(w, d) > 6.5 && this.rnd() < 0.7) { for (i = 0; i < 6; i++) if (this.put('tank', (this.rnd() - 0.5) * (w - 5), (this.rnd() - 0.5) * (d - 5), 0, 2.4, 2.4, { s: 0.85 + this.rnd() * 0.15 })) break; }
     if (A > 60 && this.h < 40 && this.rnd() < 0.3) { if (this.deck()) this.kind = 'deck'; } else if (this.h < 24 && this.rnd() < 0.10) this.any('pigeonloft', 1.6, 1.1); else if (this.h < 24 && this.rnd() < 0.12) this.any('washing', 3.2, 0.8);
     if (this.rnd() < 0.5) this.any('rflight', 1.7, 1.1); if (A > 90) for (i = 0; i < Math.min(3, A / 90); i++) if (this.rnd() < 0.6) this.any('rfunit', 2.1, 1.3); if (A > 130 && this.rnd() < 0.4) this.any('rfduct', 3.1, 0.6);
+    if (this.rnd() < 0.45) this.any('rfcond', 1.2, 0.9); for (i = 0; i < 1 + A / 70 && i < 4; i++) this.any('rfvent', 1.0, 0.5);
   };
 
   // ------------------------------------------------------------------ finding them
-  // the largest rectangle of cells that are this building's and this high, in a frame turned by yaw round the building's middle
+  // the largest rectangle of cells, rw by rh of them, that are full(i, j): its middle (u, v) from the middle, its size w by d; each side more than min
   var up = new Int16Array(400), SK = new Int32Array(1600);
-  function largest(t, id, y, x0, z0, x1, z1, yaw) {
-    var c = Math.cos(yaw), s = Math.sin(yaw), mx = (x0 + x1 + 1) / 2, mz = (z0 + z1 + 1) / 2, wx = x1 - x0 + 1, wz = z1 - z0 + 1, rw = Math.min(390, Math.ceil(Math.abs(c) * wx + Math.abs(s) * wz)), rh = Math.min(390, Math.ceil(Math.abs(s) * wx + Math.abs(c) * wz)), best = 0, R = null, i, j, k, n, q, a, own = t.own, H = t.h;
-    for (i = 0; i < rw; i++) up[i] = 0;
+  function biggest(rw, rh, full, min) {
+    var best = 0, R = null, i, j, n, q, a; for (i = 0; i < rw; i++) up[i] = 0;
     for (j = 0; j < rh; j++) {
-      for (i = 0; i < rw; i++) { var u = i - rw / 2 + 0.5, v = j - rh / 2 + 0.5, X = Math.floor(mx + u * c + v * s), Z = Math.floor(mz + v * c - u * s); k = Z * 256 + X; up[i] = X >= 0 && Z >= 0 && X < 256 && Z < 256 && own[k] === id && Math.abs(H[k] - y) < 13 ? up[i] + 1 : 0; }
-      n = 0; for (i = 0; i <= rw; i++) { q = i < rw ? up[i] : 0; a = i; while (n && SK[n - 1] >= q) { var h = SK[n - 1], o = SK[n - 2]; n -= 2; if (h * (i - o) > best && h > 5 && i - o > 5) { best = h * (i - o); R = R || {}; R.u = (o + i) / 2 - rw / 2; R.v = j + 1 - h / 2 - rh / 2; R.w = i - o; R.d = h; } a = o; } if (q) { SK[n++] = a; SK[n++] = q; } }
+      for (i = 0; i < rw; i++) up[i] = full(i, j) ? up[i] + 1 : 0;
+      n = 0; for (i = 0; i <= rw; i++) { q = i < rw ? up[i] : 0; a = i; while (n && SK[n - 1] >= q) { var h = SK[n - 1], o = SK[n - 2]; n -= 2; if (h * (i - o) > best && h > min && i - o > min) { best = h * (i - o); R = R || {}; R.u = (o + i) / 2 - rw / 2; R.v = j + 1 - h / 2 - rh / 2; R.w = i - o; R.d = h; } a = o; } if (q) { SK[n++] = a; SK[n++] = q; } }
     }
+    return R;
+  }
+  // ... of cells that are this building's and this high, in a frame turned by yaw round the building's middle
+  function largest(t, id, y, x0, z0, x1, z1, yaw) {
+    var c = Math.cos(yaw), s = Math.sin(yaw), mx = (x0 + x1 + 1) / 2, mz = (z0 + z1 + 1) / 2, wx = x1 - x0 + 1, wz = z1 - z0 + 1, rw = Math.min(390, Math.ceil(Math.abs(c) * wx + Math.abs(s) * wz)), rh = Math.min(390, Math.ceil(Math.abs(s) * wx + Math.abs(c) * wz)), own = t.own, H = t.h;
+    var R = biggest(rw, rh, function (i, j) { var u = i - rw / 2 + 0.5, v = j - rh / 2 + 0.5, X = Math.floor(mx + u * c + v * s), Z = Math.floor(mz + v * c - u * s), k = Z * 256 + X; return X >= 0 && Z >= 0 && X < 256 && Z < 256 && own[k] === id && Math.abs(H[k] - y) < 13; }, 5);
     if (!R) return null; R.x = t.x0 + mx + R.u * c + R.v * s; R.z = t.z0 + mz + R.v * c - R.u * s; return R;
   }
   function scan(o) {   // every building's box, its commonest height (a neighbor's that reaches over: its share in this tile, as a roof of its own)
@@ -100,14 +116,48 @@
     for (i = 0; i < o.P.length; i += 4) { var dx = o.P[i] - R.x, dz = o.P[i + 1] - R.z; if (Math.abs(dx) > r || Math.abs(dz) > r) continue; if (o.P[i + 3] === 17) f.tank = true; f.O.push(dx * f.c - dz * f.s, dx * f.s + dz * f.c, o.P[i + 2], o.P[i + 2]); }
     if (RP.Boards) RP.Boards.roof(o, f); f.fill(b.top > y + 100); if (!f.K.length) return; o.n++; o.list.push([R.x, R.z, hy, f.kind]); var L = o.L; L.frame(f.x, f.z, f.yaw); L.y = hy; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
   }
+
+  // ------------------------------------------------------------------ the hand-made houses
+  // while a group's shell is made: its flat roofs, and every piece that reaches higher than the lowest of them (nine numbers a triangle)
+  function keep(o, k, t0) {
+    var X = k.X, P = k.P, N = k.N, F = [], A = [], low = 1e9, t, a, b, c, i;
+    for (t = t0; t < X.length; t += 3) { a = X[t]; if (P[a * 3 + 1] < 4.3 || N[a * 4 + 1] < 124) continue; b = X[t + 1]; c = X[t + 2]; if (Math.abs(P[a * 3 + 1] - P[b * 3 + 1]) + Math.abs(P[a * 3 + 1] - P[c * 3 + 1]) > 0.02) continue; if (Math.abs((P[b * 3] - P[a * 3]) * (P[c * 3 + 2] - P[a * 3 + 2]) - (P[c * 3] - P[a * 3]) * (P[b * 3 + 2] - P[a * 3 + 2])) < 6) continue; F.push(a, b, c); low = Math.min(low, P[a * 3 + 1]); }
+    if (!F.length) return null; for (t = t0; t < X.length; t += 3) { a = X[t] * 3 + 1; b = X[t + 1] * 3 + 1; c = X[t + 2] * 3 + 1; if (P[a] < low + 0.5 && P[b] < low + 0.5 && P[c] < low + 0.5) continue; A.push(X[t], X[t + 1], X[t + 2]); }
+    function pack(l) { var q = new Float32Array(l.length * 3); for (i = 0; i < l.length; i++) { q[i * 3] = P[l[i] * 3]; q[i * 3 + 1] = P[l[i] * 3 + 1]; q[i * 3 + 2] = P[l[i] * 3 + 2]; } return q; }
+    return { flat: pack(F), over: pack(A) };
+  }
+  if (RP.Landmarks) (RP.Landmarks.before = RP.Landmarks.before || []).push(function () { RP.Landmarks.list.forEach(function (o) { if (!o.rows || !o.local) return; var f = o.shell; o.shell = function (k) { var t = k.X.length; f.call(o, k); try { o.tops = keep(o, k, t); } catch (e) { console.error('rooftops, ' + o.id, e); } }; }); });
+  function inside(P, x, z) { var o = false, n = P.length, i, j; for (i = 0, j = n - 2; i < n; j = i, i += 2) if (P[i + 1] > z !== P[j + 1] > z && x < (P[j] - P[i]) * (z - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) o = !o; return o; }
+  function house(o, T, P) {   // o: the tile's record, T: what keep() kept, P: the outline
+    var i, j, x, z, y = 0, A = {}, m = 0, F = T.flat, V = T.over, l = 0, yaw = 0, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, n = P.length;
+    for (i = 0; i < F.length; i += 9) { x = (F[i] + F[i + 3] + F[i + 6]) / 3; z = (F[i + 2] + F[i + 5] + F[i + 8]) / 3; if (!inside(P, x, z)) continue; j = Math.round(F[i + 1] * 20); A[j] = (A[j] || 0) + Math.abs((F[i + 3] - F[i]) * (F[i + 8] - F[i + 2]) - (F[i + 6] - F[i]) * (F[i + 5] - F[i + 2])) / 2; if (A[j] > m) { m = A[j]; y = F[i + 1]; } }
+    if (m < 45) return;
+    for (i = 0; i < n; i += 2) { var dx = P[(i + 2) % n] - P[i], dz = P[(i + 3) % n] - P[i + 1], e = Math.hypot(dx, dz); if (e > l) { l = e; yaw = Math.atan2(-dz, dx); } x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); z0 = Math.min(z0, P[i + 1]); z1 = Math.max(z1, P[i + 1]); }
+    var cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; if (kept(cx, cz)) return; var c = Math.cos(yaw), s = Math.sin(yaw), hw = 0, hd = 0; for (i = 0; i < n; i += 2) { dx = P[i] - cx; dz = P[i + 1] - cz; hw = Math.max(hw, Math.abs(dx * c - dz * s)); hd = Math.max(hd, Math.abs(dx * s + dz * c)); }
+    var g = Math.max(hw, hd) > 16 ? 1 : 0.5, rw = Math.min(390, Math.floor(hw * 2 / g)), rh = Math.min(390, Math.floor(hd * 2 / g)), R = biggest(rw, rh, function (i, j) { var u = (i - rw / 2 + 0.5) * g, v = (j - rh / 2 + 0.5) * g; return inside(P, cx + u * c + v * s, cz + v * c - u * s); }, 4.4 / g); if (!R) return;
+    R.u *= g; R.v *= g; R.w *= g; R.d *= g; if (R.w * R.d < 45) return; x = cx + R.u * c + R.v * s; z = cz + R.v * c - R.u * s; if (R.d > R.w) { yaw += HP; j = R.w; R.w = R.d; R.d = j; }
+    var f = new Roof(o.t, x, z, y, yaw, R.w - 1.5, R.d - 1.5, y - C.floor(x, z), m), top = 0, a = f.w / 2 - 0.1, b = f.d / 2 - 0.1;
+    for (i = 0; i < V.length; i += 9) {   // what stands there already
+      var h = Math.max(V[i + 1], V[i + 4], V[i + 7]); if (h < y + 0.6 || Math.min(V[i + 1], V[i + 4], V[i + 7]) > y + 7) continue; var u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; for (j = 0; j < 9; j += 3) { dx = V[i + j] - x; dz = V[i + j + 2] - z; var u = dx * f.c - dz * f.s, v = dx * f.s + dz * f.c; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+      if (u0 > a || u1 < -a || v0 > b || v1 < -b) continue; f.O.push((u0 + u1) / 2, (v0 + v1) / 2, (u1 - u0) / 2 + 0.25, (v1 - v0) / 2 + 0.25); top = Math.max(top, h - y);
+    }
+    f.tank = top > 4; if (RP.Boards) RP.Boards.roof(o, f); f.fill(top > 1.9); if (!f.K.length) return; o.hn++; o.list.push([x, z, y, f.kind, 1]); var L = o.M = o.M || Y.lot('house roofs ' + o.t.k, { x: 0, z: 0, y: 0, passing: true }); L.frame(x, z, yaw); L.y = y; f.K.forEach(function (c) { L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); });
+  }
+  // the houses of a tile, once its square stands; true when there is nothing left to do
+  function hand(o, end) {
+    var L = RP.Landmarks, q = L && L.squares && L.squares[o.t.k], g, r; if (!q) return true; if (q.state !== 2) return false; if (!o.G) { o.G = q.list.filter(function (l) { return l.rows && l.tops; }); o.gi = o.ri = 0; }
+    while (o.gi < o.G.length) { g = o.G[o.gi]; r = g.rows[o.ri++]; if (!r || !g.tops) { g.tops = null; o.gi++; o.ri = 0; continue; } if (r[3] && r[3].length > 5) try { house(o, g.tops, r[3]); } catch (e) { console.error('rooftops, ' + r[0], e); } if (performance.now() > end) return false; }
+    o.G = null; if (o.M) { o.M.done(); if (o.t.near) o.M.near(true); } return true;
+  }
   // a roof a mission walks over
   function kept(x, z) { var l = RP.Sets && RP.Sets.list || [], i; for (i = 0; i < l.length; i++) if (Math.hypot(l[i].x - x, l[i].z - z) < (/roof|noodle|auction/.test(l[i].name) ? 75 : 25)) return true; var K = RP.Yards && RP.Yards.keep || []; for (i = 0; i < K.length; i += 2) if (Math.abs(K[i] - x) < 14 && Math.abs(K[i + 1] - z) < 14) return true; return false; }
   function frame() {
-    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0, end = t0 + (RP.Yards.fast ? 60 : 0.4); for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return; o = best;
+    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0, end = t0 + (RP.Yards.fast ? 60 : 0.4); for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return hands(f, end, t0); o = best;
     if (!o.Q) scan(o); else { while (o.i < o.Q.length && performance.now() < end) { try { one(o, o.Q[o.i++]); } catch (e) { console.error('rooftops', e); } } if (o.i >= o.Q.length) { if (RP.Boards) RP.Boards.walls(o.t); o.done = true; o.Q = o.P = null; if (o.n) { o.L.done(); if (o.t.near) o.L.near(true); } } } o.ms += performance.now() - t0; o.worst = Math.max(o.worst, performance.now() - t0);
   }
-  C.on('tile', function (t) { if (!t.own || U.tiles[t.k]) return; U.tiles[t.k] = { t: t, L: Y.lot('roofs ' + t.k, { x: 0, z: 0, y: 0, passing: true }), n: 0, ms: 0, worst: 0, list: [], done: false, Q: null }; });
-  C.on('drop', function (t) { var o = U.tiles[t.k]; if (!o) return; if (o.done && o.n) o.L.drop(); delete U.tiles[t.k]; });
-  C.on('near', function (t) { var o = U.tiles[t.k]; if (o && o.done && o.n) o.L.near(true); }); C.on('far', function (t) { var o = U.tiles[t.k]; if (o && o.done && o.n) o.L.near(false); });
+  function hands(f, end, t0) { var k, o, d, best = null, bd = 1e9; for (k in U.tiles) { o = U.tiles[k]; if (o.hand) continue; var q = RP.Landmarks && RP.Landmarks.squares && RP.Landmarks.squares[k]; if (q && q.state !== 2) { U.busy++; continue; } d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (d < bd) { bd = d; best = o; } } if (!best) return; U.busy++; best.hand = hand(best, end); best.hms += performance.now() - t0; best.worst = Math.max(best.worst, performance.now() - t0); }
+  C.on('tile', function (t) { if (!t.own || U.tiles[t.k]) return; U.tiles[t.k] = { t: t, L: Y.lot('roofs ' + t.k, { x: 0, z: 0, y: 0, passing: true }), n: 0, ms: 0, worst: 0, list: [], done: false, Q: null, M: null, hn: 0, hms: 0, hand: false }; });
+  C.on('drop', function (t) { var o = U.tiles[t.k]; if (!o) return; if (o.done && o.n) o.L.drop(); if (o.M && o.hand) o.M.drop(); delete U.tiles[t.k]; });
+  C.on('near', function (t) { var o = U.tiles[t.k]; if (o && o.done && o.n) o.L.near(true); if (o && o.hand && o.M) o.M.near(true); }); C.on('far', function (t) { var o = U.tiles[t.k]; if (o && o.done && o.n) o.L.near(false); if (o && o.hand && o.M) o.M.near(false); });
   RP.sys.add('rooftops', { order: 42, frame: frame });
 })();

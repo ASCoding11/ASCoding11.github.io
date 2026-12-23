@@ -432,28 +432,34 @@
   // draws), both in the list's order; the list itself (wallBuf, which shops, rooms and collisions count on) stays as it is. A wall counts as
   // facing you from SLACK metres behind its plane already, so a tile is gone through again only when you have moved about that far. A wall with
   // a parapet is drawn from above its top as well: there you see the parapet's back. The copy takes the list's place while the picture is drawn.
-  var WALLS = [], SLACK = 8;
+  var WALLS = [], SLACK = 8, SEEN = new Uint8Array(8000), seenT = 0;
   F.facing = true;   // (tests/walls-facing.js turns it off to compare)
   function all() { var v = this.geometry; if (v.wAll) v.instanceCount = v.wAll; }
   function some(r, s, c, g) { if (g.wAll) g.instanceCount = g.wSome; }
   function gone(m) { var i = WALLS.indexOf(m); if (i >= 0) WALLS.splice(i, 1); scrap(m); }
   function scrap(m) { var c = m.runs; m.runs = null; if (c && c.v) { c.v.index = null; c.v.deleteAttribute('position'); c.v.dispose(); } }
-  function runs(g) {
+  // the far skyline, in squares of CELL m: which of them are wholly behind the houses near you (hidden.js)
+  var CELL = 125;
+  function cells(c, ox, oz) {
+    var Q = c.cells, i, ch = false; for (i = 0; i < Q.length; i++) { var q = Q[i]; if (!q) continue; var b = RP.Hidden.behind(ox + (q[0] + q[1]) / 2, oz + (q[2] + q[3]) / 2, Math.hypot(q[1] - q[0], q[3] - q[2]) / 2, q[4]) ? 1 : 0; if (b !== c.off[i]) { c.off[i] = b; ch = true; } } return ch;
+  }
+  function runs(g, far) {
     var A = g.attributes, i16 = A.aSeg.data.array, u16 = A.aY.data.array, u8 = A.aS.data.array, n = g.instanceCount, i, t = 0, P = new Float32Array(n * 4), src = new Uint32Array(n);
     for (i = 0; i < n; i++) {
       var o = i * 16, q = i * 32, f = u8[q + 29] > 3.5 ? 1 / 32 : 1 / 64, x = i16[o] * f, z = i16[o + 1] * f, dx = i16[o + 2] * f - x, dz = i16[o + 3] * f - z, l = Math.hypot(dx, dz); if (l < 1e-4) continue;   // (an empty place)
       P[t * 4] = dz / l; P[t * 4 + 1] = -dx / l; P[t * 4 + 2] = (dz * x - dx * z) / l - SLACK; P[t * 4 + 3] = u8[q + 28] ? u16[o + 5] / 64 - SLACK : 1e9; src[t++] = i;   // the way it looks, its plane, and the height from where its back can be seen
     }
     var c = { shop: A.aShop, ver: A.aSeg.data.version, n: t, P: P, src: src, i16: i16, u16: u16, u8: u8, sh: A.aShop ? A.aShop.array : null, v: null, x: 1e9, y: 0, z: 0, ord: new Uint32Array(t).fill(4294967295), nxt: new Uint32Array(t) }; if (!t) return c;
+    if (far) { c.cells = []; c.of = new Uint8Array(t); c.off = new Uint8Array(100); for (i = 0; i < t; i++) { o = src[i] * 16; f = u8[src[i] * 32 + 29] > 3.5 ? 1 / 32 : 1 / 64; x = i16[o] * f; z = i16[o + 1] * f; dx = i16[o + 2] * f; dz = i16[o + 3] * f; var k = Math.max(0, Math.min(9, Math.floor(x / CELL + 5))) * 10 + Math.max(0, Math.min(9, Math.floor(z / CELL + 5))), Q = c.cells[k] = c.cells[k] || [1e9, -1e9, 1e9, -1e9, 0]; Q[0] = Math.min(Q[0], x, dx); Q[1] = Math.max(Q[1], x, dx); Q[2] = Math.min(Q[2], z, dz); Q[3] = Math.max(Q[3], z, dz); Q[4] = Math.max(Q[4], u16[o + 5] / 64 + u8[src[i] * 32 + 28] * 0.1); c.of[i] = k; } }
     c.S = new T.InstancedInterleavedBuffer(new Int16Array(t * 4), 4); c.Y = new T.InstancedInterleavedBuffer(new Uint16Array(t * 6), 6); c.B = new T.InstancedInterleavedBuffer(new Uint8Array(t * 12), 12); c.H = c.sh && new T.InstancedInterleavedBuffer(new Float32Array(t * 2), 2);
     var v = c.v = new T.InstancedBufferGeometry(), at = function (n, d, k, e) { v.setAttribute(n, new T.InterleavedBufferAttribute(d, k, e)); }; v.index = F.quad.index; v.setAttribute('position', F.quad.attributes.position);
     at('aSeg', c.S, 4, 0); at('aY', c.Y, 4, 0); at('aU', c.Y, 2, 4); at('aS', c.B, 4, 0); at('aF', c.B, 4, 4); at('aE', c.B, 4, 8); if (c.H) at('aShop', c.H, 2, 0); v.boundingBox = g.boundingBox; v.boundingSphere = g.boundingSphere; v.wAll = t; return c;
   }
   // the camera is at x y z, in the tile's own metres
   function turn(c, x, y, z) {
-    var P = c.P, n = c.n, N = c.nxt, O = c.ord, i, k = 0, lo, hi, b = 0; c.x = x; c.y = y; c.z = z;
-    for (i = 0; i < n; i++) if (P[i * 4] * x + P[i * 4 + 1] * z > P[i * 4 + 2] || y > P[i * 4 + 3]) N[k++] = i; c.v.wSome = b = k;
-    for (i = 0; i < n; i++) if (!(P[i * 4] * x + P[i * 4 + 1] * z > P[i * 4 + 2] || y > P[i * 4 + 3])) N[k++] = i;
+    var P = c.P, n = c.n, N = c.nxt, O = c.ord, i, k = 0, lo, hi, V = SEEN.length < n ? SEEN = new Uint8Array(n + 2000) : SEEN, F2 = c.of, D = c.off; c.x = x; c.y = y; c.z = z;
+    for (i = 0; i < n; i++) if (V[i] = (P[i * 4] * x + P[i * 4 + 1] * z > P[i * 4 + 2] || y > P[i * 4 + 3]) && !(F2 && D[F2[i]]) ? 1 : 0) N[k++] = i; c.v.wSome = k;
+    for (i = 0; i < n; i++) if (!V[i]) N[k++] = i;
     for (lo = 0; lo < n && N[lo] === O[lo]; lo++); if (lo === n) return; for (hi = n; N[hi - 1] === O[hi - 1]; hi--);
     var S = c.S.array, Y = c.Y.array, B = c.B.array, H = c.H && c.H.array;
     for (k = lo; k < hi; k++) {
@@ -465,10 +471,12 @@
     [c.S, c.Y, c.B, c.H].forEach(function (d) { if (d) { d.addUpdateRange(lo * d.stride, (hi - lo) * d.stride); d.needsUpdate = true; } }); c.nxt = O; c.ord = N;
   }
   function before(r, s, cam) {
-    if (!F.facing) return; var p = cam.matrixWorld.elements, i, m, g, c, A, ahead = 4;
+    var hid = cam === R.camera && RP.Hidden; if (hid) { var me = cam.matrixWorld.elements, now = performance.now(); hid.frame(me[12], me[13], me[14], Math.max(0.004, Math.min(0.2, (now - seenT) / 1000))); seenT = now; }
+    if (cam === R.camera && RP.Landmarks && RP.Landmarks.view) RP.Landmarks.view(cam);
+    if (!F.facing) return; var p = cam.matrixWorld.elements, i, m, g, c, A, ahead = 4, look = hid && (!hid.valid || RP.CityLight.now) ? 999 : 10;
     for (i = 0; i < WALLS.length; i++) {
-      m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g); } if (!c.n) continue;
-      var e = m.matrixWorld.elements, x = p[12] - e[12], y = p[13] - e[13], z = p[14] - e[14], d = Math.hypot(x - c.x, y - c.y, z - c.z); if (d > SLACK - 0.1 || d > SLACK * 0.4 && ahead-- > 0) turn(c, x, y, z);   // (a few a frame before they have to be, so that they don't all come at once)
+      m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g, !m.first); } if (!c.n) continue;
+      var e = m.matrixWorld.elements, x = p[12] - e[12], y = p[13] - e[13], z = p[14] - e[14], d = Math.hypot(x - c.x, y - c.y, z - c.z); if (hid && c.cells && c.gen !== hid.gen && look-- > 0) { c.gen = hid.gen; if (cells(c, e[12], e[14])) d = 1e9; } if (d > SLACK - 0.1 || d > SLACK * 0.4 && ahead-- > 0) turn(c, x, y, z);   // (a few a frame before they have to be, so that they don't all come at once)
       c.v.instanceCount = c.v.wSome; m.list = g; m.geometry = c.v; if (m.first) m.first.geometry = c.v;
     }
   }

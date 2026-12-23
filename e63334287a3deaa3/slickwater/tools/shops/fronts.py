@@ -4,7 +4,7 @@
   python3 -B tools/shops/fronts.py <work folder>
 
 A front is a run of walls in one line (js/city/worker.js, walls(), joins them the same way; js/city/shopfront.js, runs(), finds
-them again when a tile comes in). u is measured from the front's left end as you stand before it, in metres.
+them again when a tile comes in). u is measured from x0, z0, the front's right end as you stand before it, in metres.
 """
 import sys, os, json, math, glob
 import numpy as np

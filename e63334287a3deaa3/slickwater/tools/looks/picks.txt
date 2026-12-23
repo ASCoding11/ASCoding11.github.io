@@ -5,7 +5,7 @@
 1269947 newloft greybrick # 21 West End Av
 1097597 condo tan # 10 West End Av
 1107689 slabs paleglass # 555 W 59, the Element
-21960 postwar brown # 515 W 59
+21960 postwar buff # 515 W 59
 625001 condo pinkbeige # 2 Amsterdam, the Concerto
 137485 bays pinkbeige # 124 W 60, South Park Tower
 122299 glass greenglass keep # 650 Madison
@@ -129,7 +129,7 @@
 268980 bays salmon # 250 E 54, the Mondrian
 295296 postwar tan bal # 300 E 54
 710022 postwar brown # 400 E 54
-360927 bays brown # 420 E 54, River Tower
+360927 bays limegrey # 420 E 54, River Tower
 1272521 newloft greybrick # 525 W 52
 461109 slabs aluminium # 242 W 53, ARO
 131268,123288 bands graniteblack # 1675 Broadway
@@ -150,11 +150,11 @@
 193735 panels greenglass # 599 Lexington
 358035 stripe granitelight # 866 3 Av
 396953 glass greyglass # 875 3 Av
-1106105 condo orangered # 250 E 53
+1106105 condo cream # 250 E 53
 996728 slabs paleglass # 310 E 53
 95893 postwar brown # 422 E 53
 996687 slabs blueglass # 310 W 52, the Link
-298499 bays tan # 260 W 52, the Ellington
+298499 bays red # 260 W 52, the Ellington
 433744 hotel tan # 226 W 52
 256806 slabs clearglass # 135 W 52
 590676 panels aluminium # 1285 6 Av
@@ -202,7 +202,7 @@
 826265 glass blackglass # 750 7 Av
 949979 limestone limegrey # 609 5 Av
 487449 decobrick lightbrown # 525 Lexington, the Shelton
-758940 grand greybrick # 557 Lexington, the Benjamin
+758940 grand brownred # 557 Lexington, the Benjamin
 # ---- 48th to 39th Street
 12739,94416,417840,850791 deco limestone # Rockefeller Center
 624605 glass blueglass keep # 12 E 49, Tower 49
@@ -216,7 +216,7 @@
 72041 ribbon greyglazed # 1212 6 Av
 349279 garment terracream # 400 Madison
 580559 panels aluminium # 277 Park
-793068 decobrick buff # 511 Lexington, Hotel Lexington
+793068 decobrick brownred # 511 Lexington, Hotel Lexington
 152739 bands brownred # 767 3 Av
 534013 intl blackmetal # 885 2 Av
 592308 bays orangered bal # 100 United Nations Plaza
@@ -230,7 +230,7 @@
 361498 garment buff # 580 5 Av
 591075 bands granitepink # 575 5 Av
 441043 glass clearglass keep # 390 Madison
-481534 limestone limestone # 250 Park
+481534 limestone tan # 250 Park
 740003 intl bronze # 245 Park
 412388 grand red # 501 Lexington
 556866 panels greyglass # 485 Lexington
@@ -359,16 +359,17 @@
 1294316 newloft greybrick # 311 11 Av
 937549 condo lightbrown # 10 E 29
 1294946 stripe bronze # 30 E 29, Rose Hill
-996664 condo salmon # 800 6 Av
+996664 condo pinkbeige # 800 6 Av
 978442 condo orangered # 777 6 Av
 996659 condo tan # 776 6 Av
 1296932 glass paleglass # 25 W 28
 1263467 glass blueglass # 400 Park Av S
 205531,494851,643362,15759 postwar brownred # Waterside Plaza
-530524,223789,148432,1117429,564362,39805,545807,411427,378086,66233,196102,604446,35609 postwar red bal # Penn South
+530524,223789,148432,1117429,564362,39805,378086,66233,196102,604446,35609 postwar red bal # Penn South
+545807,411427 postwar tan bal # Penn South
 662367 intl blackglass # 41 Madison
 1108006 slabs blueglass # 101 W 24
-691168 bays brown # 45 E 25
+691168 bays cream # 45 E 25
 1104532 slabs zinc # 200 11 Av
 142104,584798,502195,703999,385602,738756,4241,732511,782422,794944 prewar brownred # London Terrace
 1284682 glass paleglass # 45 E 22
@@ -394,12 +395,13 @@
 1113891 glass greyglass # 27 Grand
 616411,314818,679652,359804 postwar red # Seward Park
 433752,523496,326261,819833 postwar orangered bal # East River Houses
-491626,368359,549713 postwar red # Village View
+491626 postwar pinkbeige # Village View
+368359,549713 postwar pinkbeige # Village View
 # ---- south of Canal Street
 720493,737286 glass paleglass # 388 Greenwich
 136897 ribbon limegrey # 111 Centre
 559479 deco limestone # 100 Centre
-154438 bays lightbrown # 105 Duane, Tribeca Tower
+154438 bays limegrey # 105 Duane, Tribeca Tower
 77318,788987 concrete concretelight # Chatham Towers
 644681 postwar orangered # Chatham Green
 584424,399808,620145,425025 postwar red bal # Gouverneur Gardens
@@ -420,7 +422,8 @@
 1106473 slabs clearglass # 2 River Terrace
 1288530,1288531 newloft limestone # 25 Park Row
 627314 concrete concretelight # One Pace Plaza
-1298813,593867,488229,1288033,366263,517287 postwar brown # Southbridge Towers
+593867,488229,366263 postwar buff # Southbridge Towers
+1298813,1288033,517287 postwar buff # Southbridge Towers
 1105835 condo precast # 10 Barclay
 770512 decobrick tan # 225 Broadway
 1000469 glass blackglass keep # 55 Church
@@ -434,7 +437,7 @@
 361912 stripe granitelight # 59 Maiden Lane
 368472 punched limedark # 100 William
 778618 panels greyglass # 200 Water
-421121,651856,850068 postwar tan # Gateway Plaza
+421121,651856,850068 postwar cream # Gateway Plaza
 99304 grand terrawhite # Liberty Tower
 987831 condo tan # 2 Gold
 110009 ribbon limegrey # 160 Water
@@ -457,7 +460,7 @@
 145131 ribbon whitemetal # 88 Pine
 514330 glass greenglass # 180 Maiden Lane
 1264527 hotel greybrick # 99 Washington
-247052 decobrick orangered # 88 Greenwich
+247052 decobrick buff # 88 Greenwich
 479677 threepart limegrey # 101 Greenwich
 570486,184418 limestone limestone # 11 Wall, 15 Broad
 117108,271533 grand limestone # 37 Wall
@@ -465,10 +468,10 @@
 718439,119028 limestone limestone # 63 and 67 Wall
 567916 panels greyglass # 100 Wall
 463752 ribbon whitebrick # 110 Wall
-50756 postwar tan # 90 Washington
+50756 postwar whitebrick # 90 Washington
 1280017 glass paleglass # 50 West
 1290830 glass clearglass # 77 Greenwich
-174297,436086 bands brownred # 55 and 45 Broadway
+174297,436086 bands pinkbeige # 55 and 45 Broadway
 165701 threepart limegrey # 61 Broadway
 527010 bands precast # 52 Broadway
 416984 ribbon limestone # 20 Broad
@@ -498,7 +501,7 @@
 913150 condo brownred # 2 West
 676805 panels aluminium # 1 Whitehall
 384935 glass blueglass # 33 Whitehall
-103784 industrial brownred # 102 Broad
+103784 industrial limestone # 102 Broad
 655190 punched orangered # 4 New York Plaza
 131404 stripe granitelight # 125 Broad
 230134 intl blackmetal # One State Street Plaza

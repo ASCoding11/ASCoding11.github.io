@@ -12,7 +12,7 @@
   function mem() { return RP.part('story', { flags: {} }).gull || (RP.part('story', { flags: {} }).gull = { plan: null, pics: {} }); }
   function sp(n, f, r) { return K.spot('auction.' + n, A, f, r); }
   // who has come to bid: [row from the front, chair from the left, who]. The chairs are the room's own (tools/rooms/rooms/auction.py)
-  var BIDS = [[2, 2, 'nym15'], [0, 6, 'nyf17'], [1, 3, 'nyf07'], [0, 1, 'nym14'], [1, 7, 'nym19'], [2, 7, 'nyf10'], [0, 3, 'nyf13'], [1, 0, 'nym20'], [3, 1, 'nym10']], ROOMY = { low: 5, medium: 7, high: 9 };
+  var BIDS = [[2, 2, 'nym18'], [0, 6, 'nyf15'], [1, 3, 'nyf07'], [0, 1, 'nym14'], [1, 7, 'nym16'], [2, 7, 'nyf14'], [0, 3, 'nyf13'], [1, 0, 'nym20'], [3, 1, 'nym10']], ROOMY = { low: 5, medium: 7, high: 9 };
   BIDS.forEach(function (b, i) { (K.more.auction || (K.more.auction = {}))['bid' + i] = [-5.7 + b[1] * 0.62, 0, 11.55 + b[0] * 1.25, Math.PI]; });
   function park() { return K.curb({ x: K.at(A).x - 70, z: K.at(A).z + 30 }); }
   function bay() { return K.curb({ x: K.at(A).x + 20, z: K.at(A).z + 45 }); }
@@ -27,7 +27,7 @@
 
   K.mission({
     id: 'golden-gull', num: 5, title: 'The Golden Gull', kind: 'heist', who: 'mara', giver: 'odell', at: A, needs: ['slow-tail'], pay: 9000,
-    people: ['hale', 'marlow', 'nell', 'nyf07', 'nyf10', 'nyf13', 'nyf17', 'nym10', 'nym14', 'nym15', 'nym17', 'nym19', 'nym20', 'odell', 'sentry'],
+    people: ['hale', 'marlow', 'nell', 'nyf07', 'nyf13', 'nyf14', 'nyf15', 'nym10', 'nym14', 'nym16', 'nym17', 'nym18', 'nym20', 'odell', 'sentry'],
     blurb: 'Lot 47: a brass seagull Odell lost at cards in 1998. Walter hid something in it first. Hale is selling it to himself.',
     setup: function (mm) { var m = mem(); mm.plan = m.plan; mm.price = 0; mm.nerve = 5; mm.eyes = 0; mm.creaks = 0; mm.clock = CLOCK; mm.pics = {}; K.be('mara'); },
     steps: [
