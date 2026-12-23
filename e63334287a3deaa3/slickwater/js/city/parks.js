@@ -178,7 +178,7 @@
       var H = a[3] / 10, y = p.y(x, z); F.addTree(S, a[0], x, y - 0.02, z, h(x, z, 8) * TAU, H, 1, J.t.length > 90 ? 'w' : ''); K.solid(p, { x: x, z: z, hx: 0.013 * H, hz: 0.013 * H, y0: y - 0.5, y1: y + 3.2, yaw: 0.4, mat: 'wood', cover: true });
     });
     J.e.forEach(function (a) { var x = X(a[0]), z = Z(a[1]), y = p.y(x, z), w = a[2] / 57.2958; S.add(own.bench || 'parkbench', x, y, z, w, 0.9); p.seats.push([x, y, z, w]); K.solid(p, { x: x, z: z, hx: 1.02, hz: 0.27, y0: y, y1: y + 0.6, yaw: w, mat: 'wood' }); });
-    J.l.forEach(function (l) {
+    J.l.forEach(function (l) { if (own.noLine && own.noLine(l, X, Z)) return;   // (something else stands there: js/sets/terminal.js)
       var q = l[4], hh = l[1] / 100, y = 0.15 + l[2] / 100, i, j; if (l[0] === 'wall' || l[0] === 'kerb') { p.walls.push(l); return; }
       if (l[0] === 'hedge') { for (i = 0; i + 3 < q.length; i += 2) { var dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1], L = Math.hypot(dx, dz) / 100, n = Math.max(1, Math.round(L / 0.62)); for (j = 0; j < n; j++) { var x = X(q[i] + dx * (j + 0.5) / n), z = Z(q[i + 1] + dz * (j + 0.5) / n); S.add('box', x, y, z, j * 2.1, 0.95, hh / 0.86); } K.solid(p, { x: X(q[i] + dx / 2), z: Z(q[i + 1] + dz / 2), hx: L / 2, hz: 0.3, y0: y, y1: y + hh, yaw: Math.atan2(-dz, dx), mat: 'dirt' }); } return; }
       for (i = 0; i + 3 < q.length; i += 2) K.run(p, S, l[0] === 'fence' && hh > 1.7 ? 'iron' : l[0], X(q[i]), Z(q[i + 1]), X(q[i + 2]), Z(q[i + 3]), y, hh);
