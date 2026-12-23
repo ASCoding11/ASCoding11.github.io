@@ -4,7 +4,7 @@ Fifth Avenue's east side to the river, 34th to 60th Street: `js/city/landmarks/m
 
 - **Shapes and heights** come from the City's own 3D building model and footprints (NYC Open Data, see `city.md`), cleaned by `tools/landmarks/tiers.py`. Where that model is older than the building (270 Park, 425 Park, 432 Park, One Vanderbilt), it is built from published heights and by eye, so its proportions are close, not measured.
 - **Colours, fronts, crowns and doors** are drawn from general knowledge of these buildings. No photograph, map picture or model of anyone else is used or was traced, and nothing from Google.
-- **Names on signs are ours**: Ansel & Vane, Halloway, Holliday's, O'Dowd's, Dunn & Kessler. The saw-toothed tower carries no name. The sign in the glass cube is our own pear.
+- **Names on signs are ours**: Ansel & Vane, Halloway, Holliday's, O'Dowd's, Dunn & Kessler. The saw-toothed tower carries no name. The sign in the glass cube is our own sun.
 - **Art**: the clock-bearer (1853), the French Building's tiles (1927) and the Daily News front (1930) are old enough to show in our own simple version. Newer sculptures on the plazas are left out.
 
 Town houses (`js/city/landmarks/mideast-rows.js`, `mideast-quiet.js`): addresses, dates, styles, materials and floors from NYC Open Data: the Landmarks Preservation Commission's building records (gpmc-yuvp) and the tax lots of the Department of City Planning (PLUTO, 64uk-42ks). Free to use.
@@ -21,3 +21,23 @@ Fronts checked against the designation reports of the New York City Landmarks Pr
 The other towers (`js/city/landmarks/mideast-towers.js`): outlines from the City's 3D Building Model, dates and floors from PLUTO; the hotels on Lexington, the club on Vanderbilt Avenue, 125 Park, 400 Madison, 500 Park, 465 Park and 18 East 41st also from their designation reports.
 
 The small landmarks (`js/city/landmarks/mideast-small.js`): drawn after the designation reports for 233 Madison, 23 and 57 Park, 18 East 50th, 11 East 51st, 19 East 54th, 344 East 54th, 116 East 55th, Amster Yard (211-215 East 49th: the report does not say where in the front the arch stands, how the court is planted or what its windows measure; those are ours), 149 East 38th, 148 East 40th, 243 East 34th, 211 East 48th, 242 East 52nd, 246 East 58th and 333 East 47th.
+
+The Armenian cathedral on Second Avenue (`mideast-small.js`): outline and heights from the City's model; its slots, door, gables and golden cone from general knowledge, not from a photograph or drawing.
+
+## Still generic
+
+From a walk up and down the seven avenues, 34th to 59th, one picture every two blocks each way (Low), asking whether you would know the place without the street sign:
+
+- **You would know it**: Fifth almost everywhere; Park; 42nd Street; Madison at 42nd to 51st; Lexington from the station to the synagogue; First from 40th to 48th and at the bridge; Second at 34th and by the tram.
+- **Often not**: Third Avenue from 39th to 52nd and at 56th to 58th (one office block of glass or stone bands after another; only the red oval tower at 53rd and the slant-roofed one behind it say where you are); Second from 38th to 57th; First from 50th to 57th; Madison and Lexington below 40th.
+- Many of the ground floors under the office towers are the same tall panes in bronze frames.
+- Some tall flats show a whole blank side where another house does not stand against it (Second at 53rd, First at 53rd).
+- Ordinary houses have the right outline, height, age and use; their colour, windows and shops are chance.
+
+## The protected buildings of December's second round
+
+Outlines and heights from the City's building footprints; what the fronts look like from the text of the Landmarks Preservation Commission's designation reports (public record, New York City), drawn again in our own shapes. No drawing or photograph was traced. Buildings: 2 Park Avenue, the Beaux-Arts Apartments and Institute (310 and 304 East 44th), B. Altman's Madison Avenue side, the Martha Washington, the Emmet Building, the Hotel Seville, the Allerton at 145 East 39th, the Aeolian Building, 3 East 57th, the Colony Club at 120 Madison, 2 East 35th's Church of the Incarnation and its rectory, the School of Applied Design, the Cardinal's house and rectory, the Collectors' Club, the Grolier Club, and small houses at 647 Fifth, 4 East 54th, 57 East 55th, 36 East 38th, 124 East 55th, 23 Beekman Place, 219 East 49th, 311 and 313 East 58th, 312 and 314 East 53rd, 152 East 38th.
+
+What is ours, not the report's: the pattern of every coloured tile at 2 Park and the three little cities over the school's door; which ground floors are shops today; the number of windows across where the text does not give it. St Stephen's on 28th Street, the St. Louis Hotel, the savings bank's east wing and the tower behind the store by the cathedral were drawn mostly from their outlines and general descriptions: right in size and kind, not in every opening.
+
+Tudor City (Prospect Tower, Woodstock Tower, The Manor, Essex House, The Hermitage, Haddon Hall, Hardwicke Hall, Hatfield House, 333 and 337 East 41st, 336 to 340 East 43rd, the Church of the Covenant, the hotel at 304 East 42nd) and Murray Hill's last four (the Town House, 103 East 38th, 120 East 36th, the Church of the New Jerusalem) likewise, from reports LP-1579, LP-2102 and LP-2140. The shields and beasts are our own; the report names many more kinds than we draw. The names of the three houses on 41st Street's south side go by height and house number (the 15-floor one is the westernmost), which is the other way round from the City's list of points.

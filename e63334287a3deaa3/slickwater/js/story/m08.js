@@ -13,6 +13,7 @@
 
   K.mission({
     id: 'evidence', num: 8, title: 'Evidence', kind: 'story', who: 'jonah', giver: 'fenn', at: 'garden', needs: ['keep-it-running'], pay: 1500,
+    people: ['marlow', 'patrol', 'patrolf', 'sentry'],
     blurb: "Walter's notebook is in a City Patrol evidence cage. The way in is easy. You just have to be arrested.",
     setup: function (mm) { K.be('jonah'); mm.trues = mm.lies = 0; mm.rough = false; mm.hat = false; },
     steps: [

@@ -116,14 +116,16 @@ def room(kind):
 # ------------------------------------------------------------------ joining clips into one file
 class Pack:
     """clips after one another in one MP3 with silence between; the page finds the click at 0.05 s and corrects for the codec's delay"""
-    def __init__(s, name, ch=1, rate='128k', gap=.06): s.name, s.ch, s.rate, s.gap, s.buf, s.i, s.t = name, ch, rate, gap, [], {}, 0; m = np.zeros((int(.2 * SR), ch)); m[int(.05 * SR):int(.05 * SR) + 22] = .9; s._add(m)
+    def __init__(s, name, ch=1, rate='128k', gap=.06, hz=SR):      # hz: what the file holds (32000 for what js/audio.js decodes at 32 kHz anyway: more bits for what is left)
+        s.name, s.ch, s.rate, s.gap, s.buf, s.i, s.t, s.hz = name, ch, rate, gap, [], {}, 0, hz
+        m = np.zeros((int(.2 * SR), ch)); m[int(.05 * SR):int(.05 * SR) + 22] = .9; s._add(m)
     def _add(s, y): s.buf.append(y); s.t += len(y)
     def add(s, name, y, loop=0):
         if y.shape[1] != s.ch: y = y.mean(1, keepdims=True) if s.ch == 1 else np.repeat(y, 2, 1)
         e = [round(s.t / SR, 4), round(len(y) / SR, 4)] + ([round(loop, 5)] if loop else []); s.i.setdefault(name, []).append(e); s._add(y); s._add(np.zeros((int(s.gap * SR), s.ch)))
     def write(s, d):
         x = np.concatenate(s.buf); p = '%s/%s.mp3' % (d, s.name)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', str(s.ch), '-i', '-', '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', s.rate, '-write_xing', '0', p], input=x.astype(np.float32).tobytes(), check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', str(s.ch), '-i', '-', '-ar', str(s.hz), '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', s.rate, '-write_xing', '0', p], input=x.astype(np.float32).tobytes(), check=True)
         return {'len': round(len(x) / SR, 2), 'clips': s.i}
 def loop(x, t, dur, cross=1.5, pad=.12):
     """a piece that goes round without a seam: the end is faded into what came before the start (equal power), and a little of each end is repeated outside the loop so the codec has something to chew on"""

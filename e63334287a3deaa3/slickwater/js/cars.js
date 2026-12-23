@@ -27,17 +27,29 @@
   var USUAL = '#e4e5e4 #e4e5e4 #dcdcd8 #e4e5e4 #0e0f11 #0e0f11 #15171a #0e0f11 #55595d #6b6f72 #3e4246 #7c8084 #9fa3a6 #b3b6b8 #8d9194 #1d2f4d #27405f #3a5a78 #6b1417 #8d1b1c #2c3a32 #6d6353 #46525a #3b2a24'.split(' ');
   C.colour = function (kind, r) { var K = C.kinds[kind]; if (K.color && !K.any) return K.color; return USUAL[Math.floor(r * USUAL.length) % USUAL.length]; };
   // how far each level of detail is used, in metres (0, 1, 2, 3)
-  var REACH = C.REACH = { low: [3.5, 14, 50, 180], medium: [4.2, 19, 72, 300], high: [8, 36, 120, 420] };
-  var FAR = { low: 85, medium: 120, high: 210 };   // from here to the end of level 3 a car is its shell: about a hundred triangles
+  var REACH = C.REACH = { low: [3.2, 11, 30, 180], medium: [4.2, 17, 55, 300], high: [8, 36, 120, 420] };
+  var FAR = { low: 48, medium: 90, high: 210 };   // from here to the end of level 3 a car is its shell: about a hundred triangles
   var N, O, G, S, car, tCar, tMat, GEO = {}, free = [], used = [];
 
   // ------------------------------------------------------------------ files
-  C.load = function () {
+  // Before the title only what fills the first street; the rest one after the other (RP.sys.later 'car:<kind>'), what is seen most first,
+  // and five of them before the long jobs (the shop signs take a slow computer a minute and more, and the jobs wait for each other). A car whose
+  // shapes are not there yet is shown as the kind most like it (LIKE), never as a box or a hole: h.want says what it should be, C.due(h) when it can be.
+  // C.has(kind): it can be shown as itself.
+  C.FIRST = ['cab', 'saloon', 'crossover', 'duchess'];
+  var NEXT = ['van', 'blackcar', 'patrol', 'bus', 'boxtruck', 'suv', 'motorbike', 'hatch', 'cabsuv', 'pickup', 'minivan', 'patrolsuv', 'muscle', 'sports', 'scooter', 'garbage', 'ebike', 'ambulance', 'fire', 'foodtruck'];
+  var LIKE = { patrol: 'saloon', hatch: 'saloon', muscle: 'saloon', sports: 'saloon', blackcar: 'saloon', weddingCar: 'saloon', suv: 'crossover', patrolsuv: 'crossover', cabsuv: 'cab', minivan: 'crossover', pickup: 'crossover', motorbike: '', scooter: '', ebike: '', speedboat: '', heli: '' };
+  C.has = function (k) { return !!GEO[k]; };
+  C.due = function (h) { return !!(h && h.want && GEO[h.want]); };
+  C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
+  C.load = function (all) {
     var v = 'v=' + (C.version || 1);
     return fetch(DIR + 'fleet.json?' + v).then(function (r) { return r.json(); }).then(function (F) {
-      C.kinds = F.kinds; C.mats = F.mats; return Promise.all(Object.keys(F.kinds).map(function (k) {
-        return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; });
-      }));
+      C.kinds = F.kinds; C.mats = F.mats;
+      function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }
+      return Promise.all(Object.keys(F.kinds).filter(function (k) {
+        if (all === true || C.FIRST.indexOf(k) >= 0) return true; var n = NEXT.indexOf(k); RP.sys.later('car:' + k, function () { return get(k).then(function () { if (C.ready) build(k); }); }, n < 0 ? 60 : n < 5 ? 0.5 + n / 10 : 3 + n); return false;
+      }).map(get));
     });
   };
   function shapes(k) {   // cuts a file into its shapes: ten of them, 0..7 opaque and clear for each level, 8 and 9 the wheel
@@ -111,6 +123,7 @@
   var RIDERS = { motorbike: { full: true, hip: 0.93, lean: 0.34, hand: [0.32, 0.135, 0.56], foot: [0.175, -0.50, 0.08] }, ebike: { hip: 1.01, lean: 0.20, hand: [0.275, 0.11, 0.38], foot: [0.13, -0.62, 0.10] }, scooter: { full: true, hip: 0.87, lean: 0.10, hand: [0.29, 0.185, 0.435], foot: [0.12, -0.50, 0.44] } }, WHO = {};
   // somebody at the wheel of h (n: which of the six), or nobody (-1)
   C.person = function (h, n) { if (h.who === n) return; h.who = n; seatOf(h, h.lvl); };
+  var SUNK = C.SUNK = { sports: 0.1, muscle: 0.03, duchess: 0.075 };   // m a tall driver sits down into the cushion, so that no hair comes through a low roof
   function seatOf(h, l) {
     var ride = RIDERS[h.kind], on = h.who >= 0 && l < (ride ? 3.4 : 1.5); if (!on) { if (h.p != null && h.p >= 0) { O.setVisibleAt(h.p, false); free.push(h.p); h.p = -1; } return; }
     if (h.p == null || h.p < 0) { if (free.length < 6) return; h.p = free.pop(); for (var k = 0; k < ROW; k++) row(h.p, k, 0, 0, 0, 0); O.setVisibleAt(h.p, true); } O.setGeometryIdAt(h.p, WHO[ride ? h.kind : 'car'][h.who % SIX]); place(h);
@@ -242,23 +255,33 @@
     var mt = new Float32Array(C.mats.length * 8); C.mats.forEach(function (m, j) { var c = RP.col(m[1]); mt.set([c.r, c.g, c.b, m[2], m[3] ? 1 : 0, m[4], m[5], 0], j * 8); if (m[5] >= 20) mt[j * 8 + 4] = m[4]; }); tMat = new T.DataTexture(mt, 2, C.mats.length, T.RGBAFormat, T.FloatType); tMat.needsUpdate = true;
     O = new T.BatchedMesh(N, no, io, material(false)); G = new T.BatchedMesh(N, nc, ic, material(true)); [O, G].forEach(function (b) { b.sortObjects = false; b.frustumCulled = false; b.receiveShadow = true; }); O.name = 'cars'; G.name = 'cars glass'; G.renderOrder = 2; G.receiveShadow = true;
     if (RP.R.q.shadow) { S = new T.BatchedMesh(160, ns, is, new T.MeshBasicMaterial()); S.sortObjects = false; S.frustumCulled = false; S.castShadow = true; S.layers.set(2); S.name = 'cars shade'; }
-    for (k in C.kinds) { var L = shapes(k), D = GEO[k] = { o: [], c: [], w: [], s: 0 }; for (i = 0; i < 4; i++) { D.o.push(O.addGeometry(L[i * 2])); D.c.push(G.addGeometry(L[i * 2 + 1])); } for (i = 8; i < 10; i++) D.w.push(O.addGeometry(L[i])); D.far = C.kinds[k].wheelAt.length < 4 ? D.o[3] : O.addGeometry(shell(C.kinds[k], L[4], L[5])); if (S) { L[4].deleteAttribute('aux'); D.s = S.addGeometry(L[4]); } L.forEach(function (g) { g.dispose(); }); }
+    for (k in C.kinds) if (C.kinds[k].raw) build(k);
     for (k in men) WHO[k] = men[k].map(function (g) { return O.addGeometry(g); });
     RP.R.scene.add(O); RP.R.scene.add(G); if (S) RP.R.scene.add(S); C.ready = true; C.O = O; C.G = G;
     // opaque and clear instances are taken in step, so one row of tCar serves both
     for (i = N - 1; i >= 0; i--) free.push(i); var g0 = GEO[Object.keys(GEO)[0]]; for (i = 0; i < N; i++) { O.addInstance(g0.o[3]); G.addInstance(g0.c[3]); O.setVisibleAt(i, false); G.setVisibleAt(i, false); }
     if (S) for (i = 0; i < 160; i++) { S.addInstance(0); S.setVisibleAt(i, false); freeS.push(i); }
   };
+  function build(k) {
+    var L = shapes(k), D = { o: [], c: [], w: [], s: 0 }, i; for (i = 0; i < 4; i++) { D.o.push(O.addGeometry(L[i * 2])); D.c.push(G.addGeometry(L[i * 2 + 1])); } for (i = 8; i < 10; i++) D.w.push(O.addGeometry(L[i]));
+    D.far = C.kinds[k].wheelAt.length < 4 ? D.o[3] : O.addGeometry(shell(C.kinds[k], L[4], L[5])); if (S) { L[4].deleteAttribute('aux'); D.s = S.addGeometry(L[4]); } L.forEach(function (g) { g.dispose(); }); GEO[k] = D;
+  }
   var freeS = [];
   function row(i, k, a, b, c, d) { var o = (i * ROW + k) * 4; car[o] = a; car[o + 1] = b; car[o + 2] = c; car[o + 3] = d; tCar.needsUpdate = true; }
   C.add = function (kind, hex, num) {
-    if (!GEO[kind] || free.length < 6) return null; var h = { kind: kind, K: C.kinds[kind], hex: hex, num: num == null ? Math.random() * 65535 | 0 : num, i: free.pop(), w: null, s: -1, lvl: 4, who: -1, p: -1, m: new T.Matrix4(), dents: 0, bits: 0, dirty: 0.25, steer: 0, turn: 0, lift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], l: new Float32Array(10) };
+    var want = null; if (!GEO[kind]) { if (!C.kinds[kind]) return null; RP.sys.need('car:' + kind); want = kind; kind = C.stand(kind); } if (!kind || free.length < 6) return null; var h = { want: want, kind: kind, K: C.kinds[kind], hex: hex, num: num == null ? Math.random() * 65535 | 0 : num, i: free.pop(), w: null, s: -1, lvl: 4, who: -1, p: -1, m: new T.Matrix4(), dents: 0, bits: 0, dirty: 0.25, steer: 0, turn: 0, lift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], l: new Float32Array(10) };
     C.count++; for (var k = 0; k < ROW; k++) row(h.i, k, 0, 0, 0, 0); paint(h); return h;
   };
   function paint(h) { var c = RP.col(h.hex || '#888888'), a = h.num + M.clamp(h.dirty, 0, 0.98); c.r *= 0.72; c.g *= 0.72; c.b *= 0.72; /* half of what lacquered paint gives back is the sky's */ row(h.i, 0, c.r, c.g, c.b, a); if (h.w) h.w.forEach(function (i) { row(i, 0, c.r, c.g, c.b, a); }); }
   C.color = function (h, hex) { h.hex = hex; paint(h); }; C.dirt = function (h, d) { h.dirty = d; paint(h); };
+  C.left = function () { return free.length; };   // places left. Parked cars leave the last KEPT to what drives: a car without a place is not drawn
+  C.KEPT = 160;
   C.free = function (h) { if (!h || h.i < 0) return; C.lod(h, 4); free.push(h.i); h.i = -1; C.count--; };
-  C.lodAt = function (d, was) { var i = 0; for (; i < 4; i++) if (d < REACH[i] * (was <= i ? 1.08 : 1)) return i < 3 || d < FAR[RP.R.qname] * (was <= 3 ? 1.06 : 1) ? i : 3.5; return 4; };
+  // through a scope a car a hundred metres off fills the picture like one at twenty: it is as near as it looks, but no nearer than level 2 (no wheels
+  // or shade of its own, which are few), and none is drawn that wouldn't be without it: the places in the pool are counted)
+  C.view = function () { var c = RP.R.camera; return M.clamp(Math.tan(c.fov * Math.PI / 360) / 0.6, 0.15, 1); };
+  C.lodAt = function (d, was) { var l = level(d, was), z = l > 2 && l < 4 ? C.view() : 1; return z < 0.85 ? Math.max(2, level(d * z, was)) : l; };
+  function level(d, was) { var i = 0; for (; i < 4; i++) if (d < REACH[i] * (was <= i ? 1.08 : 1)) return i < 3 || d < FAR[RP.R.qname] * (was <= 3 ? 1.06 : 1) ? i : 3.5; return 4; }
   C.lod = function (h, l) {
     if (h.lvl === l) return; h.lvl = l; var D = GEO[h.kind], on = l < 4, k; if (on) { O.setGeometryIdAt(h.i, l === 3.5 ? D.far : D.o[l]); if (l < 3.5) G.setGeometryIdAt(h.i, D.c[l]); } O.setVisibleAt(h.i, on); G.setVisibleAt(h.i, l < 3.5);
     if (l < 2) {   // wheels of its own, near enough to see them turn
@@ -272,7 +295,7 @@
   function place(h) {   // (h.m: without the scale of the stored numbers)
     _m.copy(h.m).scale(_s); O.setMatrixAt(h.i, _m); G.setMatrixAt(h.i, _m); if (h.s >= 0) { S.setMatrixAt(h.s, _m); S._matricesTexture.needsUpdate = true; }
     O._matricesTexture.needsUpdate = G._matricesTexture.needsUpdate = true; if (h.w) rims(h);
-    if (h.p >= 0) { var se = h.K.seat, R2 = RIDERS[h.kind]; _m2.makeTranslation(R2 ? 0 : se[0], R2 ? R2.hip : se[1], se[2]); _m.multiplyMatrices(h.m, _m2).scale(_s); O.setMatrixAt(h.p, _m); }
+    if (h.p >= 0) { var se = h.K.seat, R2 = RIDERS[h.kind]; _m2.makeTranslation(R2 ? 0 : se[0], R2 ? R2.hip : se[1] - (SUNK[h.kind] || 0), se[2]); _m.multiplyMatrices(h.m, _m2).scale(_s); O.setMatrixAt(h.p, _m); }
   }
   // a helicopter's two rotors are one shape that turns round x: lying flat on the mast, and small and faster on the tail
   function rotors(h, W) { for (var k = 0; k < h.w.length; k++) { var a = W[k], s = SC * a[3]; if (a[4]) { _e.set(h.turn % 6.2832, 0, Math.PI / 2, 'ZYX'); } else _e.set((h.turn * 5.3) % 6.2832, 0, 0, 'YXZ'); _m2.compose(_p.set(a[0], a[1], a[2]), _q.setFromEuler(_e), _r3.set(s, s, s)); _m.multiplyMatrices(h.m, _m2); O.setMatrixAt(h.w[k], _m); } }

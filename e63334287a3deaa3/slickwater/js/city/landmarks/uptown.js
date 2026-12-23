@@ -104,16 +104,33 @@
 
   // ------------------------------------------------------------------ the lantern at Hudson Yards: ours, a twist of bronze bars with a stair round its heart
   S('bronzeL', { kind: 0, tex: 'stucco', wall: '#9a6a43', metal: 0.7, rough: 0.35, grit: 0.4 });
+  // A honeycomb of stairs, open to the sky: every landing sends a flight up to either side, and the next ring takes them half a step on. Copper outside and
+  // underneath, pale stone underfoot, wider at the top than at the foot. Our own plan (six sides, fourteen rings), not the real one's
+  S('hiveC', { kind: 0, tex: 'stucco', wall: '#a87350', rough: 0.3, metal: 0.85, grit: 0.25 }); S('hiveI', { kind: 0, tex: 'stucco', wall: '#8d8a85', rough: 0.5, metal: 0.2, grit: 0.3 });
   L.add('hudsonLantern', {
     x: -1005, z: 1077, near: 200, high: 50, cut: [[-1007.3, 1079.3, 3], [-993.4, 1097.1, 1]],
     shell: function (k) {
-      k.at(-1005, 1077.5, 0); k.flood = ['#ffc98a', 0.35, 1.0, 0, 46]; var i, j, q, R = function (y) { return 13.5 + 9 * Math.pow((y - 17) / 29, 2) * (y > 17 ? 1 : 1.3); };
-      for (q = -1; q < 2; q += 2) for (i = 0; i < 26; i++) { var P = [], a0 = i / 26 * PI * 2; for (j = 0; j <= 7; j++) { var y = j * 46 / 7, a = a0 + q * (j / 7) * 1.35; P.push([Math.sin(a) * R(y), y, Math.cos(a) * R(y)]); } k.tube(P, 0.2, 4, 'bronzeL', { turn: PI / 4 }); }
-      [0.4, 11.5, 23, 34.5, 45.6].forEach(function (y) { var r = R(y); k.lathe(0, 0, [[r - 0.3, y - 0.35], [r + 0.35, y - 0.35], [r + 0.35, y + 0.35], [r - 0.3, y + 0.35]], 40, 'bronzeL'); });
-      var A = [], B = []; for (i = 0; i <= 90; i++) { a = i / 90 * PI * 2 * 4.5; y = 0.3 + i / 90 * 38; A.push([[Math.sin(a) * 5, y, Math.cos(a) * 5], [Math.sin(a) * 9, y, Math.cos(a) * 9], [Math.sin(a) * 9, y + 1.15, Math.cos(a) * 9]]); B.push([[Math.sin(a) * 5, y - 0.4, Math.cos(a) * 5], [Math.sin(a) * 9, y - 0.4, Math.cos(a) * 9], [Math.sin(a) * 9.04, y + 1.15, Math.cos(a) * 9.04]]); } k.loft(A, 'granite'); k.loft(B, 'bronzeL', { flip: true });
-      k.lathe(0, 0, [[4.4, 0], [4.4, 39]], 16, 'haleLobby', { win: 27 }); k.lathe(0, 0, [[4.4, 39], [9.4, 39], [9.4, 40.2], [9.2, 40.2], [9.2, 39.2], [0, 39.3]], 24, 'bronzeL'); k.flood = null; k.solid(-1005, 1077.5, 4.2, 4.2, 0, 39);
+      var N = 6, M = 14, H = 3.1, W = 2.5, cx = -1005, cz = 1077.5, l, i, q, R = function (y) { return 9.4 + 12.2 * Math.pow(y / (M * H), 1.35); };
+      // a point on the ring at height y: a round the middle, d metres in from its outer edge
+      function at(a, y, d) { var r = R(y) - d; return [cx + Math.sin(a) * r, y, cz + Math.cos(a) * r]; }
+      function up(p, h) { return [p[0], p[1] + h, p[2]]; }
+      // a length of walk from angle a to b, climbing from y to z: its underside, both cheeks inside and out, the floor
+      function piece(a, b, y, z) {
+        var o0 = at(a, y, 0), o1 = at(b, z, 0), i0 = at(a, y, W), i1 = at(b, z, W), t = 0.32, h = 1.3, m = (a + b) / 2, n = [Math.sin(m), -0.25, Math.cos(m)], v = [-n[0], 0.25, -n[2]], f = [-(z - y) * Math.cos(m), Math.hypot(o1[0] - o0[0], o1[2] - o0[2]), (z - y) * Math.sin(m)]; if (b < a) f = [-f[0], f[1], -f[2]];
+        F(k, [o0, o1, i1, i0], 'hiveC', [-f[0], -f[1], -f[2]]); F(k, [up(o0, t), up(o1, t), up(i1, t), up(i0, t)], 'granite', f);
+        F(k, [o0, o1, up(o1, h), up(o0, h)], 'hiveC', n); F(k, [up(o0, t), up(o1, t), up(o1, h), up(o0, h)], 'hiveI', v); F(k, [i0, i1, up(i1, h), up(i0, h)], 'hiveC', v); F(k, [up(i0, t), up(i1, t), up(i1, h), up(i0, h)], 'hiveI', n);
+      }
+      k.flood = ['#ffc98a', 0.3, 0.8, 0, M * H];
+      for (l = 0; l <= M; l++) for (i = 0; i < N; i++) {
+        var y = l * H, r = R(y) - W / 2, a = (i + (l % 2) / 2) * PI * 2 / N, half = PI / N, land = Math.max(0.75, (half * r - 5.4) / 2) / r; if (l) piece(a - land, a + land, y, y); if (l === M) continue;
+        var r1 = R(y + H) - W / 2, land1 = Math.max(0.75, (half * r1 - 5.4) / 2) / r1; for (q = -1; q < 2; q += 2) { piece(a + q * land, a + q * (half - land1), y, y + H); if (!l) { var c = at(a + q * (land + half - land1) / 2, 0, W / 2); k.solid(c[0], c[2], 1.6, 1.3, 0, 3.4, a + q * half / 2); } }
+        if (l > 1) { c = at(a, y, W / 2); k.solid(c[0], c[2], Math.max(1.5, land * r), 1.3, y, y + 1.3, a); }
+      }
+      // the lift: a glass stalk that leans out with the wall
+      k.tube([at(0.26, 0, 3.6), at(0.26, M * H * 0.5, 3.6), at(0.26, M * H + 1.5, 3.6)], 1.0, 8, 'haleLobby', { win: true }); k.flood = null;
     }
   });
+  function F(k, P, s, n) { var u = [P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]], v = [P[3][0] - P[0][0], P[3][1] - P[0][1], P[3][2] - P[0][2]], d = (u[1] * v[2] - u[2] * v[1]) * n[0] + (u[2] * v[0] - u[0] * v[2]) * n[1] + (u[0] * v[1] - u[1] * v[0]) * n[2]; if (d < 0) P = [P[1], P[0], P[3], P[2]]; k.quad(P[0], P[1], P[2], P[3], s, { plain: true }); }
 
   // ------------------------------------------------------------------ the carrier at its pier: ours, a grey ship from the nineteen-forties
   S('navy', { kind: 0, tex: 'stucco', wall: '#6f7a82', rough: 0.6, jw: 7, jh: 2.6 }); S('navyP', { jw: 0, jh: 0 }, 'navy'); S('navyD', { kind: 0, tex: 'tar', wall: '#5a5f62', rough: 0.85 }); S('navyW', { kind: 0, tex: 'stucco', wall: '#d2d4d2', rough: 0.8 }); S('navyG', { kind: 1, bay: 1.6, fh: 2.8, w: 0.9, h: 0.8, sill: 1.2, n: 1, dep: 0.1, px: 1, py: 1, bl: 0, e: 0.4, lit: 1.5 }, 'navyP');

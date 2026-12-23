@@ -78,7 +78,7 @@
   V.place = function (v, x, y, z, yaw, speed) {
     var d = yaw - v.yaw; v.w = M.wrap(d) * 60; v.pos.set(x, y, z); v.yaw = yaw; v.v = speed; v.vx = Math.sin(yaw) * speed; v.vz = Math.cos(yaw) * speed; v.steer = M.clamp(speed > 0.5 ? Math.atan(v.w * v.ty.wb / speed) : v.steer, -0.6, 0.6); v.turn += speed / 60 / v.ty.wheelR; v.slip = 0; v.asleep = false; sync(v);
   };
-  V.seat = function (v, i, out) { var se = v.ty.seat, x = i & 1 ? -se[0] : se[0], z = i > 1 ? (C.kinds[v.type].bench || se[2] - 0.85) : se[2], c = Math.cos(v.yaw), s = Math.sin(v.yaw); return out.set(v.pos.x + x * c + z * s, v.pos.y + se[1], v.pos.z - x * s + z * c); };
+  V.seat = function (v, i, out) { var se = v.ty.seat, x = i & 1 ? -se[0] : se[0], z = i > 1 ? (C.kinds[v.type].bench || se[2] - 0.85) : se[2], c = Math.cos(v.yaw), s = Math.sin(v.yaw); return out.set(v.pos.x + x * c + z * s, v.pos.y + se[1] - (C.SUNK[v.type] || 0), v.pos.z - x * s + z * c); };
 
   // ------------------------------------------------------------------ driving
   var PEAK = 0.384;   // 22 degrees
@@ -250,10 +250,14 @@
     }
     if (bar && d < 110) { var h = P.y + t.h; if (l[8] > 0) { N.spot(P.x + c * 0.4, h, P.z - s * 0.4, 15, 1.3, 0.05, 0.04); N.glow(P.x + c * 0.4, h, P.z - s * 0.4, 0.7, 1, 0.05, 0.05); } if (l[9] > 0) { N.spot(P.x - c * 0.4, h, P.z + s * 0.4, 15, 0.06, 0.16, 1.5); N.glow(P.x - c * 0.4, h, P.z + s * 0.4, 0.7, 0.08, 0.2, 1); } }
   }
+  var _look = new T.Vector3();
   V.frame = function (dt, sdt) {
-    var cam = RP.R.camera.position, p = RP.G.player; clock += sdt == null ? dt : sdt; if (!RP.blend) V.blend(RP.G.alpha == null ? 1 : RP.G.alpha);
+    var cam = RP.R.camera.position, p = RP.G.player; RP.R.camera.getWorldDirection(_look); clock += sdt == null ? dt : sdt; if (!RP.blend) V.blend(RP.G.alpha == null ? 1 : RP.G.alpha);
     for (var i = 0; i < V.list.length; i++) {
-      var v = V.list[i], P = v.rpos || v.pos, d = Math.hypot(P.x - cam.x, P.y - cam.y, P.z - cam.z); if (!v.h) { v.h = C.add(v.type, v.hex, v.num); if (!v.h) continue; C.dirt(v.h, v.dirt); C.broken(v.h, v.bits); }
+      var v = V.list[i], P = v.rpos || v.pos, d = Math.hypot(P.x - cam.x, P.y - cam.y, P.z - cam.z);
+      // (its own shape has come: changed when you aren't looking, or soon anyway if it matters which car it is)
+      if (v.h && v.h.want && C.due(v.h) && (d > 90 || (P.x - cam.x) * _look.x + (P.z - cam.z) * _look.z < -4 || (v.keep || v.mission || v.driver === p || v.siren) && (v.dueT = (v.dueT || 0) + dt) > 0.5)) { C.free(v.h); v.h = null; v.drawn = -1; }
+      if (!v.h) { v.h = C.add(v.type, v.hex, v.num); if (!v.h) continue; C.dirt(v.h, v.dirt); C.broken(v.h, v.bits); }
       var l = v.driver && v.driver === p ? 0 : C.lodAt(d - Math.max(0, v.ty.len / 2 - 2.6), v.h.lvl);   // (a bus is as near as its nearest end)
       if (l > 3.5 && v.h.lvl > 3.5) continue; C.lod(v.h, l); if (l > 3.5) continue;
       if (l < 2) C.wheels(v.h, v.steer, v.turn, v.lift); if (!v.asleep || v.drawn !== l) { C.put(v.h, P.x, P.y, P.z, v.ryaw == null ? v.yaw : v.ryaw, v.rpitch || 0, v.rroll || 0); v.drawn = v.asleep ? l : -1; } lamps(v); C.person(v.h, !v.driver && !v.dead && !v.empty && (v.ctl || v.rail) ? v.uid % 6 : -1); if (d < 160) shine(v, P, d);
@@ -313,7 +317,7 @@
   // the driver's hands on the wheel, feet to the pedals (after the actor's pose is made)
   V.pose = function (p) {
     var v = p.vehicle, a = p.actor, b = a.bones, w = v.g.userData.wheel; if (!w || !RP.Chars.ikPole) return; if (RIDE[v.type]) return ride(p, v, RIDE[v.type]); var lean = v.ty.air || v.ty.water;
-    if (lean) { v.g.updateMatrixWorld(true); a.root.quaternion.copy(v.g.quaternion); a.root.position.set(v.ty.seat[0], v.ty.seat[1] - 0.655 * ((a.height || 1.8) / 1.8), v.ty.seat[2]).applyMatrix4(v.g.matrixWorld); a.root.updateMatrixWorld(true); }   // (these heel over far enough to leave a level driver behind)
+    if (lean) { v.g.updateMatrixWorld(true); a.root.quaternion.copy(v.g.quaternion); a.root.position.set(v.ty.seat[0], v.ty.seat[1] - (C.SUNK[v.type] || 0) - 0.655 * ((a.height || 1.8) / 1.8), v.ty.seat[2]).applyMatrix4(v.g.matrixWorld); a.root.updateMatrixWorld(true); }   // (these heel over far enough to leave a level driver behind)
     w.updateMatrixWorld(true); _hl.set(0.16, 0.02, 0).applyMatrix4(w.matrixWorld); _hr.set(-0.16, 0.02, 0).applyMatrix4(w.matrixWorld); var rq = a.root.quaternion;
     b.upperarm_l.getWorldPosition(_pl).add(_a.set(0.4, -1, 0).applyQuaternion(rq)); RP.Chars.ikPole(b.upperarm_l, b.lowerarm_l, b.hand_l, _hl, _pl, 1);
     var vp = v.rpos || v.pos, vy = v.ryaw != null ? v.ryaw : v.yaw, c = Math.cos(vy), s = Math.sin(vy), se = v.ty.seat, fy = vp.y + se[1] - 0.26;

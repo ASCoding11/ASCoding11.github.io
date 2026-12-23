@@ -4,8 +4,8 @@
  */
 RP.Talk.write('golden-gull', `
 == open story
-odell phone: Third floor. Brass seagull, ugly as sin. I lost it at cards in ninety-eight.
-  > Tercer piso. Una gaviota de latón, fea como ella sola. La perdí a las cartas en el noventa y ocho.
+odell phone: Second floor. Brass seagull, ugly as sin. I lost it at cards in ninety-eight.
+  > Segundo piso. Una gaviota de latón, fea como ella sola. La perdí a las cartas en el noventa y ocho.
 mara: And we want it back because you miss it.
   > Y la queremos de vuelta porque la extrañas.
 odell phone: Because your father asked to borrow it the week before. He never borrowed anything ugly.
@@ -15,8 +15,8 @@ odell phone: Look around. Take pictures. We can only use what you bring back.
   > Mira bien. Toma fotos. Solo podemos usar lo que traigas.
 
 == piclift chat
-mara: Service elevator. Goes from the loading bay to the third floor. Slowly.
-  > Montacargas. Va del andén de carga al tercer piso. Despacio.
+mara: Service elevator. Goes from the loading bay to the second floor. Slowly.
+  > Montacargas. Va del andén de carga al segundo piso. Despacio.
 odell phone: Big enough for a gull?
   > ¿Cabe una gaviota?
 mara: Big enough for a car.
@@ -199,8 +199,8 @@ guard: You can't park there!
   > ¡No se puede estacionar ahí!
 jonah: Two minutes!
   > ¡Dos minutitos!
-mara radio: Ninety seconds. Then it's Patrol. Elevator, third floor, go.
-  > Noventa segundos. Luego llega la Patrulla. Montacargas, tercer piso, corre.
+mara radio: Ninety seconds. Then it's Patrol. Elevator, second floor, go.
+  > Noventa segundos. Luego llega la Patrulla. Montacargas, segundo piso, corre.
 
 == gotloud story
 jonah: Oh, she's heavy. Oh, she's horrible.

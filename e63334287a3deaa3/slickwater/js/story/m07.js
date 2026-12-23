@@ -11,6 +11,7 @@
 
   K.mission({
     id: 'keep-it-running', num: 7, title: 'Keep It Running', kind: 'story', who: 'jonah', giver: 'nell', at: B, needs: ['golden-gull'], pay: 1800,
+    people: ['dov', 'patrol'],
     blurb: "Nell's cousin Dov is an accountant at Hale's bank. He is giving notice at noon. He has asked for a car with the engine on.",
     setup: function (mm) { K.be('jonah'); mm.hp = 100; mm.ran = false; },
     steps: [

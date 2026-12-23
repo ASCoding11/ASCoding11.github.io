@@ -29,8 +29,8 @@
           },
           check: function (mm, dt) {
             var v = K.car0(), g = goal(), n = r.them.length, i, q, c;
-            if (!mm.off) { var w = Math.ceil(mm.count); mm.count -= dt; if (Math.ceil(mm.count) !== w && mm.count > 0) RP.emit('callout', String(Math.ceil(mm.count))); if (mm.count > 0) return false;
-              mm.off = true; K.lock(false); if (v) v.ctl = null; RP.emit('callout', 'Go!'); K.say(mm, 'go'); r.them.forEach(function (q) { var c = mm.cars[q[0]]; mm.d[q[0]] = K.drive(mm, c, { to: goal, speed: q[3], wild: q[4] == null ? 0.8 : q[4] }).o; }); return false; }
+            if (!mm.off) { var w = Math.ceil(mm.count); mm.count -= dt; if (Math.ceil(mm.count) !== w && mm.count > 0) RP.HUD.count(Math.ceil(mm.count)); if (mm.count > 0) return false;
+              mm.off = true; K.lock(false); if (v) v.ctl = null; RP.HUD.count(0); K.say(mm, 'go'); r.them.forEach(function (q) { var c = mm.cars[q[0]]; mm.d[q[0]] = K.drive(mm, c, { to: goal, speed: q[3], wild: q[4] == null ? 0.8 : q[4] }).o; }); return false; }
             // how far everybody still has, one of them at a time; whoever is far ahead takes it easy, whoever is far behind doesn't
             if ((mm.tick = (mm.tick || 0) - dt) <= 0) {
               mm.tick = 0.5; i = mm.ask++ % (n + 1); if (i === n) mm.me = left(RP.G.player.pos, g); else { q = r.them[i]; c = mm.cars[q[0]]; mm[q[0] + 'L'] = c && !c.dead ? left(c.pos, g) : 1e6; if (mm.me != null) mm.d[q[0]].speed = q[3] + Math.max(-9, Math.min(4, (mm[q[0] + 'L'] - mm.me) / 60)); }

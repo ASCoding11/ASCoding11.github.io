@@ -107,8 +107,8 @@ boyle: Quill. Like the feather. There's a note by that. "Tell Marlow, whatever t
 
 # --- Mara
 == inside story
-mara: I'm in. There's a man asleep on a bench and a man asleep at a desk.
-  > Ya entré. Hay un hombre dormido en una banca y otro dormido en un escritorio.
+mara: Roof door's open. There's a man asleep on a bench and a man asleep at a desk.
+  > La puerta de la azotea está abierta. Hay un hombre dormido en una banca y otro dormido en un escritorio.
 fenn radio: Which one's under arrest?
   > ¿Cuál está arrestado?
 mara: Hard to say.

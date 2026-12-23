@@ -24,7 +24,7 @@
   var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 224, near: 0, drawn: 0 }, W = 256, NB = 67;
   // (js/peds.js has actors of its own for those on their way: these are for the others, js/idlers.js)
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
-  var Q = { low: [2, 11, 13, 90], medium: [6, 20, 20, 150], high: [10, 28, 42, 200] };
+  var Q = { low: [2, 11, 13, 90], medium: [6, 18, 15, 150], high: [10, 28, 42, 200] };
   var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
   var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0;
 
@@ -121,6 +121,7 @@
     cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
     var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 2600, nb * 11500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
     brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
+    var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false); }
   }
   // one more body: its shapes, its small picture; the first of each sex also gives the poses
@@ -143,9 +144,11 @@
     // the body used least, and least near here: nobody meets their own double
     L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * 2; C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
   }
+  // who has what in their hands: a coffee, shopping, a case with a suit
+  function load(n) { var r = Math.random(); return r < 0.12 ? 'coffee' : r < 0.3 ? 'bag' : r < 0.35 ? (/suit|office/.test(RP.Motion.styleOf(n) || '') ? 'case' : 'duffel') : null; }
   C.add = function (o) {
     if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null; count[n] = (count[n] || 0) + 1;
-    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? (Math.random() < 0.13 ? 'coffee' : Math.random() < 0.17 ? 'bag' : null) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
     h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h);
     // somebody who sat here a moment ago (js/idlers.js): the same clothes, whatever anybody picks for them
     var g = C.again; if (g) { C.again = null; h.size = g.size; Object.defineProperty(h, 'tint', { get: function () { return g.tint; }, set: function () {} }); }
@@ -160,7 +163,11 @@
   }
   // what they have in the hand: an umbrella when it rains, if they have one
   function wet(h) { return h.brolly && RP.Weather && RP.Weather.rain > 0.08 && h.act !== 'sit'; }
-  function hold(h, a) { var w = wet(h) ? 'umbrella' : h.carry || null; if ((a._holds || null) !== w) a.carry(w, w === 'umbrella' ? HUES[h.hue] : null); if ((a._style || 'own') !== h.style) a.gait(h.style); }
+  // (js/peds.js has actors of its own for those near you: they get what they carry from here too. No coffee while on the phone or in fear)
+  var BUSY = { text: 1, phone: 1, film: 1, cower: 1, run: 1 };
+  function holds(h) { var w = h.carry === 'stroller' ? 'stroller' : wet(h) ? 'umbrella' : h.carry || null; return w === 'coffee' && (BUSY[h.act] || h.speed > 2.8) ? null : w; }
+  function hue(h, w) { var L = w === 'umbrella' ? HUES : RP.Motion.HOLD[w].colors; return L[h.hue % L.length]; }
+  function hold(h, a) { var w = a.rag || a.dead ? null : holds(h); if ((a._holds || null) !== w) a.carry(w, w ? hue(h, w) : null); if ((a._style || 'own') !== h.style) a.gait(h.style); }
   var HUES = ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'], brollies = null, _c = new T.Color();
   function pose(h, dt) {
     var a = h.actor, go = h.act === 'walk' ? h.speed : 0; a.root.position.copy(h.pos); a.root.rotation.y = h.yaw;
@@ -168,8 +175,14 @@
     a.drive({ speed: go, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: go > 4 ? 1 : 0, turnRate: 0 }); a.update(dt); h.phase = a.phase;
   }
   var _m = new T.Matrix4(), _q = new T.Quaternion(), _s = new T.Vector3(), _t = new T.Vector3(), UP = new T.Vector3(0, 1, 0), wait = 0;
+  // where a far person's hand is, in their own frame: from the same table of poses their shape is drawn with
+  var things = null, prams = null, HB = {};
+  function hand(sex, s, f, out) {
+    var R = REF[sex], k = sex + s, i, e, D = bones.image.data, r = Math.floor(f), o; if (!HB[k]) { i = R.names.indexOf('middle_01_' + s); if (i < 0) return false; HB[k] = { i: i, p: new T.Vector3().setFromMatrixPosition(R.inv[i].clone().invert()) }; } e = HB[k]; o = (r * NB * 3 + e.i * 3) * 4;
+    out.set(D[o] * e.p.x + D[o + 1] * e.p.y + D[o + 2] * e.p.z + D[o + 3], D[o + 4] * e.p.x + D[o + 5] * e.p.y + D[o + 6] * e.p.z + D[o + 7], D[o + 8] * e.p.x + D[o + 9] * e.p.y + D[o + 10] * e.p.z + D[o + 11]); return true;
+  }
   C.update = function (dt) {
-    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0;
+    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0;
     // one new body at a time: it takes a few milliseconds
     if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
     for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
@@ -177,7 +190,7 @@
     for (i = 0; i < C.list.length; i++) {
       h = C.list[i]; var S = SHAPE[h.body], full = h.own || !h.far && h.d < q[1] * (h.actor ? 1.15 : 1) && n < q[0] + (h.actor ? 2 : 0);
       if (full && !h.actor && fresh >= (h.d < 8 ? 3 : 1)) full = false; if (full) { n++; if (!h.actor) { fresh++; fetchActor(h); } } else if (h.actor) store(h);
-      if (h.actor && !h.own) pose(h, dt);
+      if (h.actor && !h.own) pose(h, dt); else if (h.actor && h.own && h.actor.root.visible) hold(h, h.actor);
       var see = !full && h.d < q[3]; if (see !== h.seen) { h.seen = see; mesh.setVisibleAt(h.id, see); } if (!see) continue; drawn++;
       // which rows of the table: where in the step, or in the long clip, they are; a change of what they do is blended over a third of a second
       var act = h.act === 'walk' ? h.speed > 2.8 ? 'run' : h.speed > 0.15 ? 'walk' : 'stand' : h.act, N = ACTS[act] || ACTS.stand, r = 0; if (!ACTS[act] || !REF[S.sex].done[act]) act = 'stand'; r = ROW[S.sex + act]; N = ACTS[act];
@@ -186,9 +199,13 @@
       var o = h.id * 4; D[o] = f; D[o + 1] = h.f1; D[o + 2] = S.layer; D[o + 3] = h.w; D[C.MAX * 4 + o] = h.tint;
       var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
       _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
-      if (h.d < 110 && wet(h)) { _s.set(0.17, 1.13, 0.2).applyQuaternion(_q).multiplyScalar(S.h * h.size).add(h.pos); _m.compose(_s, _q, _t.setScalar(1)); brollies.setMatrixAt(nb, _m); brollies.setColorAt(nb++, _c.copy(RP.col(HUES[h.hue]))); }
+      var w = h.d < 110 ? holds(h) : null, F = w && h.d < (w === 'coffee' ? 40 : 75) && RP.Motion.FAR[w];
+      if (w === 'stroller' && np < 24) { _s.set(0, 0, 0.4 * S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); prams.setMatrixAt(np, _m); prams.setColorAt(np++, _c.copy(RP.col(hue(h, w)))); }
+      else if (F && hand(S.sex, w === 'coffee' ? 'r' : 'l', f, _s)) { if (w === 'coffee') _s.y += F[3]; _s.multiplyScalar(S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.set(F[0], F[1], F[2])); things.setMatrixAt(nt, _m); things.setColorAt(nt++, _c.copy(RP.col(hue(h, w)))); }
+      if (w === 'umbrella') { _s.set(0.17, 1.13, 0.2).applyQuaternion(_q).multiplyScalar(S.h * h.size).add(h.pos); _m.compose(_s, _q, _t.setScalar(1)); brollies.setMatrixAt(nb, _m); brollies.setColorAt(nb++, _c.copy(RP.col(HUES[h.hue]))); }
     }
     brollies.count = nb; brollies.visible = nb > 0; if (nb) { brollies.instanceMatrix.needsUpdate = true; brollies.instanceColor.needsUpdate = true; }
+    things.count = nt; things.visible = nt > 0; prams.count = np; prams.visible = np > 0; [[things, nt], [prams, np]].forEach(function (p) { if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
     info.needsUpdate = true; C.near = n; C.drawn = drawn;
   };
   C.Q = Q;
