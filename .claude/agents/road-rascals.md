@@ -37,7 +37,7 @@ The README entry has 6 more detailed sub-points under it; read them before touch
 - Keep the keyboard-and-mouse version unchanged on computers, and keep the touch controls working: shown only on touch screens, nothing overlapping in portrait or with the phone sideways.
 - Other players must be stamped with `ts` and drawn from a short history of updates (`../netsmooth.js` or the game's own equivalent), not snapped to the newest one.
 - **Preview, admin page only**: keep `noindex,nofollow,noarchive`, no card, phone row, typed address, sitemap entry, list entry or What's new until an owner says to open it. Then follow `e63334287a3deaa3/roadhop-launch.md`.
-- `core.js` decides everything the same way in every browser: no clock, no `Math.random`, no `sin` or `pow`. After changing it, run `node e63334287a3deaa3/roadhop/tests/core.test.mjs`; no course may be unsolved.
+- `core.js` decides everything the same way in every browser: no clock, no `Math.random`, no `sin` or `pow`. After changing it, run `node e63334287a3deaa3/roadhop/tests/core.test.mjs`; no course may be unsolved. Its difficulty numbers come in sets (`RULES`): add a set rather than editing one, so cached copies in online rooms and saved daily runs still agree.
 - Coins are only earned by playing: nothing for real money and no random draws. Keep it an original game: no names, characters, art or sounds from other crossing games.
 - Write all game text, questions and prompts in your own words; no copyrighted text. No new outside scripts, trackers or ads.
 

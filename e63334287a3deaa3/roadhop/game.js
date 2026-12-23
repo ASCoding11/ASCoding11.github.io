@@ -54,6 +54,7 @@
   var V = new window.RHView($('cv')), G = { mode: 'menu', Rn: null, me: null, acts: [], bots: [], ghost: null, paused: false, over: 0, acc: 0, menu: 1, day: 0, duo: null, res: false, lvl: 1, spec: null };
   V.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; V.setQuality(!!sv.set.gfx);
   S.set(!!sv.set.fx, !!sv.set.mu); if (!sv.set.fx && !sv.set.mu) document.body.classList.add('muted');
+  if (N.rules) N.v = R.RULES || 1;         // which rules this copy can play, told to the room; each file may be cached at a different age
   function chIdx() { return CAST.idx(sv.ch); }
   function clearActs() { V.actors.slice().forEach(function (a) { a.kill(); }); G.acts = []; }
   function actFor(p, ch, o) { var a = V.actor(ch, o); a.p = p; G.acts.push(a); return a; }
@@ -65,7 +66,7 @@
 
   // ---------------- Starting things ----------------
   function fresh(o) {       // a new run of any kind: course, players, bodies
-    clearActs(); G.Rn = R.newRun(o); G.me = null; G.bots = []; G.ghost = null; G.acc = 0; G.over = 0; G.res = false; G.spec = null; G.world = -1; G.paused = false; G.warned = 0; G.best0 = sv.best;
+    clearActs(); if (!o.rules) o.rules = R.RULES; G.Rn = R.newRun(o); G.me = null; G.bots = []; G.ghost = null; G.acc = 0; G.over = 0; G.res = false; G.spec = null; G.world = -1; G.paused = false; G.warned = 0; G.best0 = sv.best;
     show('res', false); $('order').hidden = true; $('msg').innerHTML = ''; $('hint').hidden = true;
     var fx = CAST.by(sv.ch).fx || ''; V.setCourse(G.Rn.C, fx); V.setMarkers([]);
   }
@@ -79,7 +80,7 @@
     if (sv.runs < 3 && (G.mode === 'endless' || G.mode === 'daily')) hint(TOUCH ? T('Tap to hop. Swipe to go another way.') : T('Hop with the arrow keys or WASD'));
   }
   function startEndless() { if (G.mode === 'menu' && G.Rn && !G.over && G.me.hops === 0) { G.mode = 'endless'; G.me.dir = 0; } else { fresh({ seed: (Math.random() * 4294967296) >>> 0, world: home() }); G.mode = 'endless'; G.me = G.Rn.ps[0]; mine(G.me); markBest(); G.snap = 1; G.menu = 0; } play(); }
-  function dayOpts(d) { var n = Math.floor(Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100) / 864e5); return { seed: R.hash('road-rascals-' + d), world: n % 5 }; }
+  function dayOpts(d) { var n = Math.floor(Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100) / 864e5); return { seed: R.hash('road-rascals-' + d), world: n % 5, rules: d < 20261224 ? 1 : 2 }; }      // the harder rules start with a new day, so runs already on the ranking still check out
   // The ranking is read again when it is over half a minute old, so the next go chases today's best as it is now.
   function startDaily() {
     if (!G.rank || Date.now() - (G.rank.at || 0) > 30000) loadRank();
@@ -353,10 +354,10 @@
   }
   function hostStart() {
     var h = N.humans().slice(0, N.MAX), seed = (Math.random() * 4294967296) >>> 0, el = h.map(function (e) { return [e.uid, e.me ? myName() : e.n, e.me ? chIdx() : e.ch]; }), n = O.bots ? Math.max(0, (el.length > 3 ? 6 : 5) - el.length) : 0;
-    N.hs = { ph: 'run', id: seed.toString(36) + (N.now() % 1e6).toString(36), mode: O.mode, seed: seed, w: seed % 5, t0: Math.round(N.now() + 1200), bots: O.bots, el: el, bl: n ? botList(n, seed, '') : [], rk: [], nx: 0 }; N.send(true); netTick();
+    N.hs = { ph: 'run', id: seed.toString(36) + (N.now() % 1e6).toString(36), mode: O.mode, seed: seed, w: seed % 5, v: N.rules ? N.rules() : 1, t0: Math.round(N.now() + 1200), bots: O.bots, el: el, bl: n ? botList(n, seed, '') : [], rk: [], nx: 0 }; N.send(true); netTick();
   }
   function startNet(hs) {
-    var inIt = false, all = hs.el.concat(hs.bl), X = [0, 2, -2, 4, -4, 6, -6, 1]; closeNet(); fresh({ seed: hs.seed, world: hs.w, mode: hs.mode, n: 0, finish: hs.mode === 'race' ? 60 : 0, one: hs.mode === 'race', shoves: hs.mode === 'stand' });
+    var inIt = false, all = hs.el.concat(hs.bl), X = [0, 2, -2, 4, -4, 6, -6, 1]; closeNet(); fresh({ seed: hs.seed, world: hs.w, mode: hs.mode, n: 0, finish: hs.mode === 'race' ? 60 : 0, one: hs.mode === 'race', rules: hs.v || 1, shoves: hs.mode === 'stand' });
     G.Rn.ps = []; G.mode = 'online'; G.rid = hs.id; G.t0 = hs.t0; O.rem = {}; O.log = new N.Log(); O.sv = []; O.blog = {}; O.seenS = {};
     all.forEach(function (e, i) {
       var p, bot = i >= hs.el.length; if (e[0] === N.uid) { p = R.newP({ id: i, x: X[i] }); G.me = p; inIt = true; mine(p); } else if (bot && N.amHost) { p = R.newP({ id: i, x: X[i] }); p.ev = []; O.blog[e[0]] = new N.Log(); var b = R.newBot(hs.seed + i, 0.35 + (i % 4) * 0.13); b.next = 3.1; G.bots.push([p, b]); actFor(p, e[2]); }
