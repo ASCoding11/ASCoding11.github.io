@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.161', title: 'Fastbreak: five on five, with real rules', kind: 'feature',
+     cover: 'Five on five is here', tags: ['Fastbreak'], items: [
+      'Play five on five with a point guard, wings and big men, or keep it loose in three on three.',
+      'Every team has eight players with their own strengths, and the bench comes in when legs get tired.',
+      'Tip-offs, fouls, free throws, the bonus, timeouts and pro-size lines. Rather just play? Turn fouls off.',
+      'A new shot meter: let go in the green and it drops unless it gets blocked. Guarded, far out or tired, the green gets smaller.',
+      'Crossovers, spins, step-backs, euro steps, floaters, post-ups and alley-oops, all from one move button and one lob button.',
+      'Call a teammate over for a screen, tap a teammate to pass to him, and switch your defense to a zone or a full-court press.',
+      'A full box score at the end, and controllers work.']},
     {date: '2026-12-22', version: '2.160', title: 'Sandspike: play doubles with a partner', kind: 'feature',
      cover: '2v2 doubles added!', tags: ['Sandspike'], items: [
       'Doubles: you and a computer partner against two bots. They set for you, call the ball and cover the job you leave.',
