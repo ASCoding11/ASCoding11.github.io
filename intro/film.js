@@ -71,29 +71,32 @@
       tallWatch: [[0.2, 0], [1.2, 0.5], [5.8, 0.5]],
       lines: [{ at: 0.3, text: 'It climbs past the chapel tower, trailing fire.' }] },
     { id: 'nassau', set: 'princeton', dur: 6.8, look: 'gold',
-      cam: { pos: [[-3.2, 1.1, 122], [-2.4, 1.3, 108], [-1.2, 1.6, 93], [-0.4, 1.9, 80]], at: [[0.5, 10, 0], [0.3, 11.5, 0], [0, 13, 0], [0, 14.5, -4]], fov: [33, 30.5] },
-      tall: { pos: [[-2.4, 1.1, 112], [-1.8, 1.3, 102], [-0.9, 1.6, 92], [-0.3, 1.9, 84]], at: [[0.4, 13, 0], [0.2, 14.5, 0], [0, 16, 0], [0, 17, 0]], fov: [50, 46] },
-      focus: [80, 85], shadow: { c: [0, 0, 55], size: 230 }, cap: ['Princeton, New Jersey', 'Nassau Hall'],
-      // out from under the elms on the right, across the walk a few strides in front of the camera, and away to the left;
-      // follow: how far the camera turns from the building to keep the tiger company ([seconds, 0 not at all .. 1 all the way])
-      run: { path: [[38, 70], [26, 76], [14, 81], [4, 84.5], [-6, 85.5], [-16, 83], [-26, 77], [-36, 69]], pace: [[0.35, 0], [7.45, 1]] },
-      follow: [[0, 0], [1.2, 0], [3.0, 0.55], [4.2, 0.6], [5.4, 0.25], [6.4, 0]],
+      cam: { pos: [[31, 1.3, 72.2], [16.3, 1.25, 87.1], [1.5, 1.2, 102.1], [-13.2, 1.25, 117]], at: [[0, 9, 0], [0, 9, 0], [0, 9, 0], [0, 9, 0]], fov: [34, 34], pace: [[0, 0], [6.8, 1]] },
+      tall: { pos: [[34.2, 1.3, 73.9], [19.4, 1.25, 89], [4.5, 1.2, 104.1], [-10.3, 1.25, 119.2]], at: [[0, 14, 0], [0, 14, 0], [0, 14, 0], [0, 14, 0]], fov: [58, 58], pace: [[0, 0], [6.8, 1]] },   // further off to the side: an upright screen is too narrow for a tiger this close
+      focus: [80, 118], shadow: { c: [0, 0, 55], size: 230 }, cap: ['Princeton, New Jersey', 'Nassau Hall'],
+      // The tiger comes slantwise down the lawn and across the walk, and the camera backs away in step with it, a few
+      // strides off its near shoulder and below its eye, so it fills the picture the whole way with the hall behind it.
+      // The camera lets it draw level as it goes: the tiger looks its best from the side, and worst from straight ahead.
+      // size: how many times life size. follow: how far the camera turns from the building to keep the tiger company
+      // ([seconds, 0 not at all .. 1 all the way])
+      run: { path: [[34, 60], [22, 72], [10, 84], [-2, 96], [-14, 108], [-24, 118]], pace: [[-0.59, 0], [7.98, 1]], size: 1.5 },
+      follow: [[0, 0.7], [6.8, 0.75]], tallFollow: [[0, 0.86], [6.8, 0.9]],
       lines: [{ at: 0.5, text: 'In Princeton, autumn has turned the old elms to gold, and a tiger is running.' }] },
     { id: 'blair', set: 'princeton', dur: 6.4, look: 'sunset', ease: 'in',
       cam: { pos: [[1.5, 1.5, 84], [1.2, 2.0, 62], [0.6, 3.6, 36], [0.1, 7.0, 14], [0, 8.2, -3]], at: [[0, 17, 0], [0, 15, 0], [0, 12, -4], [0, 10, -20], [0, 9, -50]], fov: [36, 40], local: 'blair' },
-      tall: { pos: [[1.5, 1.5, 96], [1.2, 2.2, 72], [0.6, 4.6, 42], [0.1, 7.4, 16], [0, 8.4, -3]], at: [[0, 20, 0], [0, 18, 0], [0, 14, -4], [0, 10, -20], [0, 9, -50]], fov: [58, 56], local: 'blair' },
+      tall: { pos: [[1.5, 1.5, 84], [1.2, 2.2, 62], [0.6, 4.6, 36], [0.1, 7.4, 14], [0, 8.4, -3]], at: [[0, 20, 0], [0, 18, 0], [0, 14, -4], [0, 10, -20], [0, 9, -50]], fov: [58, 56], local: 'blair' },
       focus: [80, 30], shadow: { c: [0, 0, 30], size: 180, local: 'blair' }, cap: ['Princeton, New Jersey', 'Blair Arch'], out: 'white', rayFade: [0.55, 0.8],
       // it comes past the camera's shoulder and leads the way, never far ahead: up the flights, under the arch, into the sun
-      run: { path: [[3.2, 90], [3.0, 76], [2.4, 64], [1.4, 50], [0.5, 34], [0, 16], [0, -2], [0, -24]], pace: [[0, 0], [0.8, 0.0965], [1.6, 0.2044], [2.4, 0.3114], [3.2, 0.4158], [4.0, 0.5474], [4.8, 0.6842], [5.6, 0.8298], [6.4, 0.9693]], local: 'blair' }, follow: [[0, 0], [0.9, 0], [1.9, 0.6], [4.6, 0.7], [5.6, 0.45], [6.3, 0.3]],
+      run: { path: [[3.2, 90], [3.0, 76], [2.4, 64], [1.4, 50], [0.5, 34], [0, 16], [0, -2], [0, -24]], pace: [[0, 0], [0.8, 0.0947], [1.6, 0.1921], [2.4, 0.279], [3.2, 0.3809], [4.0, 0.5126], [4.8, 0.6476], [5.6, 0.7852], [6.4, 0.9167]], size: 1.5, local: 'blair' }, follow: [[0, 0], [0.6, 0], [1.4, 0.6], [4.2, 0.72], [5.0, 0.8], [5.6, 0.55], [6.3, 0.35]],
       lines: [{ at: 0.3, text: 'Up the steps, through the arch, and into the light.' }] },
     // The closing shot. The camera follows the tiger in from the left, the phoenix drops in from the right, and
     // each lights its own half of the logo as it reaches it (hit: when; gone: over how long it turns to sparks).
-    // watch: like follow, but for the phoenix (tallWatch: the same, for upright screens only).
+    // watch: like follow, but for the phoenix (tallWatch and tallFollow: the same two, for upright screens only).
     { id: 'mark', set: 'mark', dur: 10.6, look: 'mark',
       cam: { pos: [[-8.6, -0.78, 10.2], [-4.4, -0.55, 11.6], [0.1, -0.3, 11.9], [0.7, -0.3, 11.0]], at: [[0, -0.9, 0], [0, -0.95, 0], [0, -0.98, 0], [0, -0.98, 0]], fov: [30, 30], pace: [[0, 0], [1.6, 0.3], [3.3, 0.66], [10.6, 1]] },
       tall: { pos: [[-6.6, -0.8, 15.0], [-3.2, -0.6, 16.0], [0, -0.5, 15.8], [0.4, -0.5, 14.6]], at: [[0, -0.7, 0], [0, -0.75, 0], [0, -0.75, 0], [0, -0.75, 0]], fov: [40, 40], pace: [[0, 0], [1.6, 0.3], [3.3, 0.66], [10.6, 1]] },
-      focus: [12.0, 11.0], shadow: { c: [0, 0, 0], size: 13 }, in: 'white', follow: [[0, 1], [1.7, 1], [2.9, 0]], watch: [[2.8, 0], [3.3, 0.85], [4.0, 0.8], [4.6, 0]], title: 7.1,
-      run: { path: [[-21, 6.6], [-14, 5.3], [-8, 3.7], [-3.6, 1.95], [-0.95, 0.42]], pace: [[0.3, 0], [2.78, 1]], size: 0.8, leap: [2.4, 2.74, 0.95], gone: [2.66, 2.9], hit: 2.74 },
+      focus: [12.0, 11.0], shadow: { c: [0, 0, 0], size: 13 }, in: 'white', follow: [[0, 1], [1.7, 1], [2.9, 0]], tallFollow: [[0, 1], [2.35, 1], [3.05, 0]], watch: [[2.8, 0], [3.3, 0.85], [4.0, 0.8], [4.6, 0]], title: 7.1,
+      run: { path: [[-21, 6.6], [-14, 5.3], [-8, 3.7], [-3.6, 1.95], [-0.95, 0.42]], pace: [[0.3, 0], [2.78, 1]], size: 1.2, leap: [2.4, 2.74, 0.95], gone: [2.66, 2.9], hit: 2.74 },
       fly: { path: [[15, 7.5, 6], [10, 5, 4.6], [6, 2.9, 3.2], [3.2, 1.3, 1.8], [1.05, 0.2, 0.42]], pace: [[2.6, 0], [4.57, 1]], size: 0.7, rate: 2.4, glide: [[3.5, 4.57]], gone: [4.44, 4.7], hit: 4.55 },
       lines: [{ at: 0.4, text: 'The tiger and the phoenix, racing for the same place.', until: 4.3 }, { at: 5.2, text: 'Together, they make one mark.', until: 6.9 }, { at: 7.3, say: 'This is A S Coding.' }] }
   ];
@@ -752,6 +755,7 @@
         if (shot.follow) a.follow = C.pace(shot.follow);
         if (shot.watch) a.watch = C.pace(shot.watch);
         if (shot.tallWatch) a.tallWatch = C.pace(shot.tallWatch);   // on an upright screen, which sees less to each side
+        if (shot.tallFollow) a.tallFollow = C.pace(shot.tallFollow);
         if (f) a.fly = { o: f, tr: C.track(f.path.map(function (p) { return place(p, f.local); })), at: C.pace(f.pace), t0: f.pace[0][0], t1: f.pace[f.pace.length - 1][0] };
         if (r) {
           var tr = C.track(r.path.map(function (p) { return place([p[0], 0, p[1]], r.local); })), at = C.pace(r.pace), t0 = r.pace[0][0], t1 = r.pace[r.pace.length - 1][0];
@@ -852,7 +856,7 @@
           var ce = curve.pace ? clamp(curve.pace(lt), 0, 1) : e;
           curve.getPoint(ce, vPos); curveAt.getPoint(ce, vAt);
           // the camera turns part of the way from what it was looking at to the tiger, while there is one to look at
-          [[act.follow, tigerAt], [tall && act.tallWatch || act.watch, birdAt]].forEach(function (it) {
+          [[tall && act.tallFollow || act.follow, tigerAt], [tall && act.tallWatch || act.watch, birdAt]].forEach(function (it) {
             if (!it[0] || !it[1]) return;
             var fw = clamp(it[0](lt), 0, 1), dl = vPos.distanceTo(vAt);
             if (fw > 0) { vTmp.copy(it[1]).sub(vPos).normalize(); vAt.sub(vPos).normalize().lerp(vTmp, fw).normalize().multiplyScalar(dl).add(vPos); }
