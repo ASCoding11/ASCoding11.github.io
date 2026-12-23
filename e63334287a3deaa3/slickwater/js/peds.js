@@ -127,7 +127,7 @@
     if (d > 0.05) turn(m, Math.atan2(dx / d + m.px, dz / d + m.pz), dt, m.speed > 3 ? 9 : 6);
     var s = m.speed * dt, x = p.x + Math.sin(m.yaw) * s, z = p.z + Math.cos(m.yaw) * s; x += m.px * dt * 0.7; z += m.pz * dt * 0.7;
     if (m.actor && wall(x, z, m.y)) {
-      if (!wall(p.x, p.z, m.y)) { m.stuck += dt; var c = Math.cos(m.yaw), sn = Math.sin(m.yaw), g = m.go || (m.go = Math.random() < 0.5 ? 1 : -1), nx = p.x + c * g * s, nz = p.z - sn * g * s; if (!wall(nx, nz, m.y)) { x = nx; z = nz; } else { x = p.x; z = p.z; m.go = -g; } if (m.stuck > 1.5) { m.f = Math.random(); if (m.stuck > 4) { m.stuck = 0; m.dir = -m.dir; if (m.w && !m.q.length) aim(m); } } }
+      if (!wall(p.x, p.z, m.y)) { m.stuck += dt; var c = Math.cos(m.yaw), sn = Math.sin(m.yaw), g = m.go || (m.go = Math.random() < 0.5 ? 1 : -1), nx = p.x + c * g * s, nz = p.z - sn * g * s; if (!wall(nx, nz, m.y)) { x = nx; z = nz; } else { x = p.x; z = p.z; m.go = -g; } if (m.stuck > 1.5) { m.f = Math.random(); if (m.stuck > 4) { m.lost = (m.lost || 0) + 1; m.stuck = 0; m.dir = -m.dir; if (m.w && !m.q.length) aim(m); } } }
     } else if (m.stuck > 0) m.stuck = Math.max(0, m.stuck - dt * 0.7);
     m.moved += Math.hypot(x - p.x, z - p.z); p.x = x; p.z = z; settle(m, dt);
   }
@@ -306,7 +306,9 @@
   X.clear = function () { while (L.length) drop(L.length - 1); pool.forEach(function (a) { a.dispose(); }); pool.length = 0; lent = 0; X.road.length = 0; X.density = 1; walks = []; todo = null; wx = lx = 1e9; fresh = 0; sides.clear(); fast.length = 0; };
   // a park writes its beds and paths into the ground when it comes (js/city/parks.js): measure the sidewalks again then, and now and then
   var again = 0, seenParks = -1;
-  function remeasure(dt) { if ((again += dt) < 1) return; var n = 0, i = 1, B = RP.Parks && RP.Parks.by, k; for (k in B) { if (B[k].state >= 2) n += i; i++; } if (n === seenParks && again < 30) return; again = 0; seenParks = n; sides.forEach(function (w) { w.r = []; }); }
+  function remeasure(dt) { if ((again += dt) < 1) return; lost(); var n = 0, i = 1, B = RP.Parks && RP.Parks.by, k; for (k in B) { if (B[k].state >= 2) n += i; i++; } if (n === seenParks && again < 30) return; if (n !== seenParks) for (i = L.length - 1; i >= 0; i--) if (!L[i].keep && L[i].state !== 'down' && kindAt(L[i].pos.x, L[i].pos.z) === 11) drop(i);   // (its beds and fences came up round them)
+    again = 0; seenParks = n; sides.forEach(function (w) { w.r = []; }); }
+  function lost() { for (var i = L.length - 1; i >= 0; i--) if (L[i].lost > 1 && !L[i].keep && (!L[i].seen && L[i].near > 12 || L[i].near > 50)) drop(i); }   // caught behind a fence, and nobody is looking
   X.step = function (dt) { remeasure(dt);
     tick++; jumped(dt); var i; X.shops = hour() > 9 && hour() < 21 ? 1 : 0.25; if (tick % 4 === 0) crowd(); cars(dt); X.road.length = 0;
     for (i = L.length - 1; i >= 0; i--) { var m = L[i]; if (!m) continue; if (m.warn && G.time - m.warnT > 0.5) m.warn = 0; if (m.px == null) { m.px = 0; m.pz = 0; } stepOne(m, dt); if (m.waits) cabs(m, dt); if (!m.gone && (m.state === 'cross' || m.y < 0.08) && m.state !== 'act') X.road.push(m); }
