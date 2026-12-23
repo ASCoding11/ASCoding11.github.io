@@ -272,6 +272,8 @@
       story/sights
       story/bounties
       story/favours
+      story/street
+      story/recap
       es/story`,
 
     screens: `
