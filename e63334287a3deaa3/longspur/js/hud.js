@@ -14,7 +14,7 @@
 (function () {
 'use strict';
 const LS = window.LS, { clamp, lerp, smooth, wrap, land, gfx } = LS, TU = LS.TUNING, PI = Math.PI, t = LS.t, I = LS.input, pl = LS.player;
-const hud = LS.hud = { open: null, way: null }, S = () => LS.save, story = () => LS.story || {};
+const hud = LS.hud = { parts, open: null, way: null }, S = () => LS.save, story = () => LS.story || {};
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const svg = (d, vb) => '<svg viewBox="0 0 ' + (vb || '24 24') + '" aria-hidden="true">' + d + '</svg>';
@@ -50,8 +50,8 @@ function build() {
     '<div class="vit" id="hVit">' + ['hp', 'stam', 'steady'].map((k) => '<div class="bar ' + k + '">' + IC[k] + '<u><i></i></u></div>').join('') + '</div>' +
     '<div class="gun" id="hGun"><div class="pips"></div><div class="gl"><b></b><span></span></div><u><i></i></u></div>' +
     '<div class="xh" id="hX"><i></i><i></i><i></i><i></i><u></u><s></s></div>' +
-    '<div class="prompt" id="hUse"><kbd></kbd><span></span></div>' +
     '<div class="talk" id="hTalk"><b></b><span></span></div>' +
+    '<div class="prompt" id="hUse"><kbd></kbd><span></span></div>' +
     '<div class="toasts" id="hToast"></div><div class="card" id="hCard"></div>';
   for (const k of ['Job', 'Rib', 'Cash', 'Clock', 'Vit', 'Gun', 'X', 'Use', 'Talk', 'Toast', 'Card']) H[k] = document.getElementById('h' + k);
   H.jobB = H.Job.children[0]; H.jobS = H.Job.children[1]; H.jobI = H.Job.children[2]; H.bars = {}; for (const k of ['hp', 'stam', 'steady']) { const b = H.Vit.querySelector('.' + k); H.bars[k] = { box: b, fill: b.querySelector('i'), ic: b.querySelector('svg') }; }
@@ -115,6 +115,13 @@ function toast(text, key) {
   if (!text) return; const now = LS.time.real; if (key) { if (ONCE[key]) { if (S().told[key]) return; S().told[key] = 1; } else if (seen[key] && now - seen[key] < 9) return; seen[key] = now; }
   while (toasts.length > 1) { const o = toasts.shift(); o.e.remove(); }
   const e = el('div', 'toast'); e.textContent = text; H.Toast.appendChild(e); toasts.push({ e, t: clamp(2.6 + text.length * 0.05, 3.5, 8) }); requestAnimationFrame(() => e.classList.add('on'));
+}
+// A long line is said in parts, split where a sentence ends (or at a comma if one sentence runs on), so the box never grows past three lines on a phone.
+function parts(line) {
+  line = String(line == null ? '' : line); if (line.length <= 92) return [line]; const out = []; let cur = '';
+  const push = (x) => { x = x.trim(); if (!x) return; if (cur && (cur + ' ' + x).length > 92) { out.push(cur); cur = x; } else cur = cur ? cur + ' ' + x : x; };
+  for (const sen of line.split(/(?<=[.!?:;…])\s+/)) { if (sen.length <= 92) { push(sen); continue; } let run = ''; for (const bit of sen.split(/(?<=,)\s+/)) { if (run && (run + ' ' + bit).length > 92) { push(run); run = bit; } else run = run ? run + ' ' + bit : bit; } push(run); }
+  if (cur) out.push(cur); return out;
 }
 function talk(dt) {
   if (talkT > 0) { talkT -= dt; if (talkT <= 0) { H.Talk.classList.remove('on'); talkT = talkQ.length ? -0.001 : 0; } return; }
@@ -250,7 +257,7 @@ addEventListener('keydown', (e) => {
 LS.system({ name: 'hud', order: 60, always: true,
   init() {
     build(); ribW = H.Rib.clientWidth || 360;
-    LS.on('toast', toast); LS.on('talk', (who, line) => { talkQ.push([who, line]); }); LS.on('resize', () => { ribW = H.Rib.clientWidth || ribW; H.Rib.style.setProperty('--tick', (ribW / 2.5 * PI / 12) + 'px'); last = {}; });
+    LS.on('toast', toast); LS.on('talk', (who, line) => { for (const part of parts(line)) talkQ.push([who, part]); }); LS.on('resize', () => { ribW = H.Rib.clientWidth || ribW; H.Rib.style.setProperty('--tick', (ribW / 2.5 * PI / 12) + 'px'); last = {}; });
     LS.on('jobStart', (name) => card('start', name)); LS.on('jobDone', (name, reward, after) => { card('done', name, reward ? t('Paid {m}', { m: LS.money(reward) }) : '', after); LS.emit('sfx', 'done'); }); LS.on('jobFail', (name, why) => card('fail', name, '', why));
     LS.on('goal', () => { H.Job.classList.remove('new'); void H.Job.offsetWidth; H.Job.classList.add('new'); slowT = 0; });
     LS.on('cash', (n) => { if (!n) return; const e = el('i', 'gain', (n > 0 ? '+' : '') + LS.money(n)); H.Cash.parentNode.appendChild(e); setTimeout(() => e.remove(), 1600); });

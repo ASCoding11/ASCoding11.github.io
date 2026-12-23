@@ -51,7 +51,10 @@ let coachMesh = null;
 function coachShape() {
   if (coachMesh) return coachMesh; const L = [], p = (g, c, r) => L.push(MK.paint(g, c, { r: r == null ? 0.7 : r }));
   p(MK.at(MK.box(1.5, 1.15, 2.5, 0.12), 0, 1.45, -0.2), (x, y) => (y > 1.75 ? '#2a1c14' : Math.abs(y - 1.3) < 0.05 ? '#c99a3a' : '#5b1f1a')); p(MK.at(MK.box(1.62, 0.1, 2.7, 0.04), 0, 2.08, -0.2), '#2a1c14'); p(MK.at(MK.box(1.3, 0.12, 0.6, 0.04), 0, 1.75, 1.3), '#3a2618'); p(MK.at(MK.box(1.4, 0.5, 0.5, 0.05), 0, 1.1, 1.3), '#2a1c14'); p(MK.at(MK.box(0.08, 0.08, 3.2, 0.02), 0, 0.85, 2.9), '#3a2618');
-  for (const [x, z, r] of [[-0.86, -1.1, 0.66], [0.86, -1.1, 0.66], [-0.86, 1.05, 0.5], [0.86, 1.05, 0.5]]) { p(MK.at(MK.drum(r, 0.09, 14, 0.02), x, r, z, 0, 0, PI / 2), (px, py, pz) => (Math.hypot(py - r, pz - z) > r * 0.86 ? '#2b2420' : Math.hypot(py - r, pz - z) < r * 0.2 ? '#2b2420' : Math.abs(Math.sin(Math.atan2(py - r, pz - z) * 6)) < 0.3 ? '#a8792e' : '#8a6a30'), 0.8); }
+  for (const [x, z, r] of [[-0.86, -1.1, 0.66], [0.86, -1.1, 0.66], [-0.86, 1.05, 0.5], [0.86, 1.05, 0.5]]) { const W = [], ring = []; for (let i = 0; i <= 18; i++) { const a = i / 18 * PI * 2; ring.push([0, Math.cos(a) * (r - 0.035), Math.sin(a) * (r - 0.035)]); }
+    W.push(MK.paint(MK.tube(ring, 0.04, 6, { straight: true }), '#2b2420', { r: 0.85 })); W.push(MK.paint(MK.at(MK.drum(0.085, 0.17, 10, 0.02), 0, 0, 0, 0, 0, PI / 2), '#2b2420', { r: 0.7 }));
+    for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2; W.push(MK.paint(MK.at(MK.box(0.034, r - 0.07, 0.05, 0.008), 0, Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5, a, 0, 0), '#9a7434', { r: 0.8 })); }
+    L.push(MK.at(MK.join(W), x, r, z)); }
   coachMesh = new T.Mesh(MK.join(L), MK.mat({})); coachMesh.castShadow = true; coachMesh.receiveShadow = true; return coachMesh;
 }
 function makeCoach() {
@@ -59,7 +62,7 @@ function makeCoach() {
   const m = coachShape(); gfx.scene.add(m); const h1 = new folk.Mount('bay', path[0].x, path[0].z, 0, false), h2 = new folk.Mount('black', path[0].x, path[0].z, 0, false); h1.mode = h2.mode = 'pull'; h1.owner = h2.owner = 'town';
   const drv = new folk.Actor({ seed: 41, team: 'town', hat: '#3a2c20' }, path[0].x, path[0].z, 0); drv.safe = true; drv.ride(h1);
   const len = []; let s = 0; for (let i = 0; i < path.length; i++) { if (i) s += Math.hypot(path[i].x - path[i - 1].x, path[i].z - path[i - 1].z); len.push(s); }
-  story.coach = { m, h1, h2, drv, path, len, total: s, u: 6, v: 0, hp: 300, a: 0, x: path[0].x, z: path[0].z }; placeCoach(0);
+  story.coach = { m, h1, h2, drv, path, len, total: s, u: 34, v: 0, hp: 300, a: 0, x: path[0].x, z: path[0].z }; placeCoach(0);
 }
 function at(c, u, o) { const L = c.len; u = clamp(u, 0, c.total); let i = 1; while (i < L.length - 1 && L[i] < u) i++; const k = (u - L[i - 1]) / Math.max(1e-4, L[i] - L[i - 1]), a = c.path[i - 1], b = c.path[i]; o.x = lerp(a.x, b.x, k); o.z = lerp(a.z, b.z, k); o.a = Math.atan2(b.x - a.x, b.z - a.z); return o; }
 const CP = { x: 0, z: 0, a: 0 };
@@ -91,7 +94,7 @@ const JOBS = [
     stages: [
       { goal: 'Meet the pay coach at Longspur depot, east along the tracks', on: () => { if (!story.coach) makeCoach(); const c = story.coach; mark(c.x, c.z); use(c.x, c.z, () => t('Tell the driver you are ready'), () => { say('Driver', 'Six weeks of wages for two hundred miners in that box. Kell knows the day. Stay close and keep your eyes on the rocks.'); next(); }, 6); } },
       { goal: 'Ride guard on the coach to Pewter Mine', on: () => { st.wave = 0; st.g = []; life.TOKENS = 2; }, step: (dt) => { const c = story.coach, d = dist(pl.a, c.x, c.z), alive = life.left(st.g), frac = c.u / c.total; mark(c.x, c.z);
-          let threat = 0; for (const a of st.g) if (!a.dead && dist(a, c.x, c.z) < 34) threat++; if (threat) { c.hp -= threat * 2.2 * dt; if (Math.floor(c.hp / 60) !== Math.floor((c.hp + threat * 2.2 * dt) / 60)) toast(t('The coach is taking fire!'), 'coach'); }
+          let threat = 0; for (const a of st.g) if (!a.dead && dist(a, c.x, c.z) < 30) threat++; if (threat) { c.hp -= threat * 1.0 * dt; if (Math.floor(c.hp / 60) !== Math.floor((c.hp + threat * 1.0 * dt) / 60)) toast(t('The coach is taking fire!'), 'coach'); }
           const goV = d < 60 && alive === 0 ? 6.8 : 0; c.v += clamp(goV - c.v, -6 * dt, 2.5 * dt); c.u += c.v * dt; placeCoach(dt); story.job.n = Math.max(0, Math.round(c.hp / 3)); story.job.of = 100;
           if (d > 60 && alive === 0 && c.v < 0.5) toast(t('The coach waits for you. Stay close.'), 'coachwait');
           if (st.wave < 3 && frac > [0.22, 0.5, 0.76][st.wave] && alive === 0) { st.g = ambush(c, 3 + st.wave, st.wave); st.wave++; say('Driver', ['Riders in the rocks ahead!', 'More of them! Behind us too!', 'There, on the ridge! Kell wants this box badly.'][st.wave - 1]); }
@@ -154,12 +157,15 @@ story.saveNow = function () { const s = S(), a = pl.a; if (!a || a.dead) return;
 story.begin = function (fresh) {
   if (fresh) { const set = S().set; LS.save = LS.fresh(); LS.save.set = set; }
   const s = S(); cur = null; stage = -1; story.job = null; clearUses(); life.clearGang(); if (story.coach) dropCoach(); setBottles(false); LS.resetAll(); LS.time.scale = 1;
-  const q = s.at || spot('start'); pl.spawn(q.x, q.z, s.at ? q.a : PI / 2); if (s.horse) { const hx = s.horse.x == null ? q.x + 3 : s.horse.x, hz = s.horse.z == null ? q.z + 3 : s.horse.z; pl.giveHorse(s.horse.coat, hx, hz, 0); } else if (pl.horse && !pl.horse.gone) { pl.horse.remove(); pl.horse = null; }
+  const q = s.at || spot('start'); pl.spawn(q.x, q.z, s.at ? q.a : PI / 2); if (s.horse) { let hx = s.horse.x, hz = s.horse.z; if (hx == null) { hx = q.x + 3; hz = q.z + 3; let bd = 150; for (const h of LS.town.spots.hitch || []) { const d = Math.hypot(h.x - q.x, h.z - q.z); if (d < bd) { bd = d; hx = h.x + 1.6; hz = h.z + 2.2; } } } pl.giveHorse(s.horse.coat, hx, hz, 0); } else if (pl.horse && !pl.horse.gone) { pl.horse.remove(); pl.horse = null; }
   life.named('sheriff', { seed: 21, woman: 1, star: 1, hat: '#3a2c20', shirt: '#5d6a7d', name: 'Sheriff Brandt' }, spot('sheriff')); life.named('rancher', { seed: 31, hat: '#b9a888', stout: 1 }, spot('rancher')); life.named('foreman', { seed: 51, hat: 0, vest: '#3a2e23' }, spot('pay')); life.named('agent', { seed: 61, hat: '#1f1b18' }, spot('agent'));
   refresh(); LS.state = 'play'; LS.emit('began', fresh);
   if (s.story === 0) { start(JOBS[0]); if (fresh) { say('You', 'Longspur. End of the line, and the Sheriff\'s wire said to come armed.'); } }
 };
-LS.on('playerDown', () => { const lost = Math.min(S().cash, Math.max(0, Math.round(S().cash * 0.1))); LS.emit('down', lost, () => { S().cash -= lost; if (cur) fail('You were carried back to town. The job can be taken up again.'); const d = LS.town.shops.find((x) => x.id === 'doctor'), a = pl.a; life.clearGang(); a.dead = false; a.fall = 0; a.hp = a.hpMax * 0.7; a.g.rotation.set(0, 0, 0); a.place(d.x, d.z + 3.5, 0); pl.downT = 0; pl.pv.set(a.x, a.y, a.z); if (LS.sky) LS.sky.set(LS.sky.hour + 3); story.saveNow(); refresh(); }); });
+LS.on('playerDown', () => { const lost = Math.min(S().cash, Math.max(0, Math.round(S().cash * 0.1))); LS.emit('down', lost, () => { S().cash -= lost; if (cur) fail('You were carried back to town. The job can be taken up again.'); const d = LS.town.shops.find((x) => x.id === 'doctor'), a = pl.a; life.clearGang(); a.dead = false; a.fall = 0; a.hp = a.hpMax * 0.7; a.g.rotation.set(0, 0, 0); a.place(d.x, d.z + 3.5, 0); pl.downT = 0; pl.pv.set(a.x, a.y, a.z); if (LS.sky) LS.sky.set(LS.sky.hour + 3); story.saveNow(); refresh(); if (S().story === 0) start(JOBS[0]); }); });
+// closing the tab or switching away keeps your place too (not at the title, where there may be nothing to keep yet)
+const keep = () => { if (LS.state === 'play' || LS.state === 'pause') story.saveNow(); };
+addEventListener('pagehide', keep); document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); });
 LS.system({ name: 'story', order: 50,
   init() { makeRange(); },
   step(dt) {

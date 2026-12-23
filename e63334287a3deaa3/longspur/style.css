@@ -183,32 +183,36 @@ body{font-family:var(--body);font-size:16px;-webkit-font-smoothing:antialiased;u
 .tb.crouch{--s:50px;right:calc(var(--R) + 148px);bottom:calc(var(--B) + 68px)}
 .tb.use{--s:60px;right:calc(var(--R) + 70px);bottom:calc(var(--B) + 150px);opacity:0;pointer-events:none}
 .tb.use.on{opacity:1;pointer-events:auto}
-.tb.whistle{--s:48px;right:calc(var(--R) + 4px);bottom:calc(var(--B) + 164px)}
+.tb.whistle{--s:48px;right:calc(var(--R) + 214px);bottom:calc(var(--B) + 62px)}
 .tb.tonic{--s:48px;right:calc(var(--R) + 140px);bottom:calc(var(--B) + 132px)}
 .tb.map{--s:44px;right:var(--R);top:var(--T)}
 .tb.pause{--s:44px;right:calc(var(--R) + 52px);top:var(--T)}
-.touch .prompt kbd{display:none} .touch .prompt{padding-left:15px}
+.touch .prompt kbd{display:none} .touch .prompt{padding-left:15px;left:auto;right:calc(var(--R) + 274px);bottom:calc(var(--B) + 108px);transform:translateY(6px)} .touch .prompt.on{transform:none}
 .touch .purse{right:calc(var(--R) + 106px);top:calc(14px + var(--st));padding:4px 11px 5px}
 .touch .purse b{font-size:18px} .touch .purse span{font-size:13px}
-.touch .gun{bottom:auto;top:calc(var(--T) + 52px);pointer-events:auto;min-width:132px;padding:7px 11px 6px}
-.touch .job{max-width:min(280px,30vw);padding:6px 11px 7px} .touch .job span{font-size:15px}
+.touch .gun{bottom:auto;top:calc(var(--T) + 52px);pointer-events:auto;min-width:0;padding:6px 10px;display:flex;align-items:center;gap:10px}
+.touch .gun .pips{margin:0} .touch .gun > u{position:absolute;left:0;right:0;bottom:0;margin:0} .touch .gl b{font-size:13px} .touch .gl span{font-size:17px;margin-left:6px}
+.touch .job{max-width:min(260px,27vw);padding:6px 11px 7px} .touch .job span{font-size:15px}
 .touch .rib{width:min(380px,28vw);margin-left:calc(min(380px,28vw) / -2)}
-.touch .vit{left:50%;transform:translateX(-50%);display:flex;gap:12px;padding:7px 11px}
-.touch .bar u{width:64px}
-.touch .talk{left:var(--L);transform:translateY(8px);width:min(560px,calc(100vw - 262px - var(--L)))} .touch .talk.on{transform:none}
+.touch .vit{left:50%;bottom:auto;top:calc(var(--T) + 50px);transform:translateX(-50%);display:flex;gap:11px;padding:6px 10px}
+.touch .bar{gap:5px} .touch .bar u{width:46px}
+.touch .talk{left:auto;right:calc(var(--R) + 274px);bottom:var(--B);transform:translateY(8px);width:min(440px,calc(100vw - 274px - var(--L) - var(--R)));padding:7px 13px 9px} .touch .talk.on{transform:none}
+.touch .talk span{font-size:15px;line-height:1.32}
 .touch .toasts{top:calc(var(--T) + 100px);width:min(520px,calc(100vw - 340px))}
-.touch .card{top:calc(var(--T) + 148px);padding:10px 22px 12px} .touch .card b{font-size:24px}
+.touch .card{top:calc(var(--T) + 88px);padding:9px 22px 11px} .touch .card b{font-size:22px}
 @media (orientation:portrait){
   .touch .rib{left:var(--L);margin-left:0;width:calc(100vw - var(--L) - var(--R) - 112px)}
-  .touch .job{top:calc(var(--T) + 54px);max-width:calc(100vw - 200px)}
+  .touch .job{top:calc(var(--T) + 54px)}
   .touch .purse{right:var(--R);top:calc(var(--T) + 54px)}
-  .touch .gun{top:calc(var(--T) + 114px)}
-  .touch .vit{left:auto;right:var(--R);transform:none;bottom:auto;top:calc(var(--T) + 186px);display:grid;gap:6px}
-  .touch .bar u{width:96px}
+  .touch .gun{top:calc(var(--T) + 108px);flex-direction:column;align-items:flex-end;gap:4px}
+  .touch .vit{left:auto;right:var(--R);transform:none;bottom:auto;top:calc(var(--T) + 172px);display:grid;gap:6px;padding:7px 10px}
+  .touch .bar{gap:9px} .touch .bar u{width:96px}
   .touch .toasts{top:calc(var(--T) + 290px);width:min(560px,88vw)}
   .touch .card{top:38%}
-  .touch .prompt{bottom:calc(var(--B) + 244px)}
-  .touch .talk{left:50%;width:min(640px,86vw);transform:translate(-50%,8px);bottom:calc(var(--B) + 296px)} .touch .talk.on{transform:translate(-50%,0)}
+  .touch .prompt{left:50%;right:auto;bottom:calc(var(--B) + 244px);transform:translate(-50%,6px)} .touch .prompt.on{transform:translate(-50%,0)}
+  .touch .talk{left:50%;right:auto;width:min(640px,86vw);transform:translate(-50%,8px);bottom:calc(var(--B) + 296px);padding:10px 18px 12px} .touch .talk.on{transform:translate(-50%,0)}
+  .touch .talk span{font-size:17px;line-height:1.36}
+  .touch .job{max-width:calc(100vw - 200px)}
   .scr.title{background:linear-gradient(0deg,rgba(16,12,9,.86),rgba(16,12,9,.5) 55%,rgba(16,12,9,.1));align-items:flex-end}
   .title .plate{margin-left:0}
 }

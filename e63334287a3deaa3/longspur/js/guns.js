@@ -35,14 +35,16 @@ function trace(ox, oy, oz, dx, dy, dz, max, self, magnet) {
 guns.trace = trace;
 // o: see the top of the file. Sends 'gunshot' (by, x, y, z) for anyone listening and 'sfx' for the sound.
 guns.fire = function (o) {
-  const g = G[o.gun], by = o.by, first = { kind: null, obj: null, part: null, t: 0, x: 0, y: 0, z: 0, dead: false }; let got = false;
+  const g = G[o.gun], by = o.by, first = { kind: null, obj: null, part: null, t: 0, x: 0, y: 0, z: 0, dead: false }; let got = false, took = 0;
   V1.set(o.dx, o.dy, o.dz); V2.set(-o.dz, 0, o.dx); if (V2.lengthSq() < 1e-6) V2.set(1, 0, 0); V2.normalize(); V3.crossVectors(V1, V2);
   if (by && by.muzzle) by.muzzle(M0); else M0.set(o.x, o.y, o.z);
   for (let p = 0; p < g.pellets; p++) {
     const a = rnd() * PI * 2, rr = Math.sqrt(rnd()) * (o.spread == null ? g.spread : g.pellets > 1 ? Math.max(o.spread, g.spread) : o.spread); let dx = o.dx + (V2.x * Math.cos(a) + V3.x * Math.sin(a)) * rr, dy = o.dy + (V2.y * Math.cos(a) + V3.y * Math.sin(a)) * rr, dz = o.dz + (V2.z * Math.cos(a) + V3.z * Math.sin(a)) * rr; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
     const h = trace(o.x, o.y, o.z, dx, dy, dz, g.range * 1.5, by, o.magnet), ex = h.x, ey = h.y, ez = h.z;
     if (p < 3) fx.tracer(M0.x, M0.y, M0.z, ex, ey, ez);
-    if (h.kind === 'obj') { const t = h.obj, dist = h.t; let d = g.dmg * (1 - 0.55 * smooth(g.range * 0.4, g.range, dist)) * (h.part === 'head' ? g.head : h.part === 'leg' ? 0.75 : 1); if (by && by.team !== 'player') d *= t === (LS.player && LS.player.a) ? (g.pellets > 1 ? 0.26 : 0.4) : 0.8;
+    if (h.kind === 'obj') { const t = h.obj, dist = h.t; let d = g.dmg * (1 - 0.55 * smooth(g.range * 0.4, g.range, dist)) * (h.part === 'head' ? g.head : h.part === 'leg' ? 0.75 : 1);
+      // shots at you are softer than yours, never count as head shots, and one pull of a trigger can take a third of your health at most: it always takes three hits
+      if (by && by.team !== 'player') { if (t === (LS.player && LS.player.a)) { if (h.part === 'head') d /= g.head; d = Math.min(d * (g.pellets > 1 ? 0.26 : 0.4), 34 - took); took += d; if (d <= 0) continue; } else d *= 0.8; }
       const part = h.part, was = t.dead; t.hurt(d, by, part); fx.chips(ex, ey, ez, 5, t.puff || [0.62, 0.55, 0.45]); if (!got) { got = true; first.kind = 'obj'; first.obj = t; first.part = part; first.dead = !was && !!t.dead; first.t = dist; first.x = ex; first.y = ey; first.z = ez; } }
     else if (h.kind) { if (h.kind === 'water') fx.splash(ex, ey, ez, 1); else if (h.kind === 'land') fx.dust(ex, ey + 0.05, ez, 1.2); else fx.chips(ex, ey, ez, 6, h.mat === 'rock' ? [0.5, 0.47, 0.44] : [0.56, 0.46, 0.35]); if (!got && p === 0) { first.kind = h.kind; first.t = h.t; first.x = ex; first.y = ey; first.z = ez; } if (p === 0) LS.emit('sfx', 'ricochet', h.kind, ex, ey, ez); }
   }

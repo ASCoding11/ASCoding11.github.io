@@ -71,7 +71,7 @@ function gangStep(a, dt) {
   if (!inReach) { b.aimT = Math.max(b.aimT, 0.35); if (b.tok) { b.tok = false; firing--; } return; }
   if (!b.tok) { if (firing >= life.TOKENS + (b.boss ? 1 : 0)) return; b.tok = true; firing++; b.aimT = Math.max(b.aimT, 0.3 + rnd() * 0.4); }
   b.aimT -= dt; if (b.aimT > 0) return;
-  const pv = p.mount ? p.mount.v : p.sp, miss = (0.52 + d * 0.032 + pv * 0.12 + (p.crouch > 0.5 ? 0.35 : 0) + (m ? 0.7 : 0)) / (b.skill || 1) * (b.boss ? 0.7 : 1) * (LS.player.steadyOn ? 1.6 : 1) * (LS.time.t - b.first < 1.2 ? 1.8 : 1);
+  const pv = p.mount ? p.mount.v : p.sp, miss = (0.52 + d * 0.032 + pv * 0.12 + (p.crouch > 0.5 ? 0.35 : 0) + (m ? 0.7 : 0)) / (b.skill || 1) * (b.boss ? 0.7 : 1) * (LS.player.steadyOn ? 1.6 : 1) * (LS.time.t - b.first < 1.2 ? 1.8 : 1) * (p.hp < p.hpMax * 0.4 ? 1.5 : 1);   // and they shoot wider when you are nearly down, so the last of your health lasts
   if (!b.first) b.first = LS.time.t; LS.guns.npcFire(a, p, miss); b.shots = (b.shots || 0) + 1; const P = PACE[a.gun] || PACE.revolver; b.aimT = lerp(P[0], P[1], rnd()) * (b.boss ? 0.8 : 1);
   if (b.shots >= LS.guns.G[a.gun || 'revolver'].mag) { b.shots = 0; b.load = 2.4 + rnd(); } if (rnd() < 0.45) { b.tok = false; firing--; }
 }
