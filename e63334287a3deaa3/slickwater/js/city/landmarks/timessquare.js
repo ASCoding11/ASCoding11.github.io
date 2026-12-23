@@ -792,7 +792,7 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
   // ------------------------------------------------------------------ Broadway above 48th Street
   S('brW', { kind: 1, bay: 2.6, fh: 3.7, w: 1.6, h: 2.1, sill: 0.8, n: 1, dep: 0.2, px: 1, py: 2, fr: 0.05, tex: 'brickbuff', wall: '#d6cfbf', mu: '#3f4243', bl: 0.45, e: 0.8 }); S('crG', { kind: 1, bay: 1.7, fh: 3, w: 1.4, h: 1.7, sill: 0.7, n: 1, dep: 0.06, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#8d6a66', mu: '#a98682', gl: '#c7a7a8', f0: 0.3, bl: 0.4, e: 0.6, rough: 0.3 });
   // (black glass in a fine net of pale lines; its steps wind round it, four metres up at each corner, to a pin at the top: every level as in the City's model)
-  S('up750', { kind: 1, bay: 1.52, fh: 3.95, w: 1.42, h: 2.35, sill: 0.95, n: 1, dep: 0.05, px: 1, py: 1, fr: 0.03, span: 1, tex: 'stucco', wall: '#5d656c', sp: '#22282e', mu: '#7a848c', gl: '#8fa3b4', f0: 0.4, bl: 0.12, e: 0, rough: 0.25, metal: 0.5, grit: 0.2, lit: 1.2 });
+  S('up750', { kind: 1, bay: 1.52, fh: 3.95, w: 1.42, h: 2.35, sill: 0.95, n: 1, dep: 0.05, px: 1, py: 1, fr: 0.03, span: 1, tex: 'stucco', wall: '#6a6c6b', sp: '#3a3b39', mu: '#85888a', gl: '#8c8a84', f0: 0.24, bl: 0.12, e: 0, rough: 0.25, metal: 0.5, grit: 0.2, lit: 1.2 });
   L.add('uppershow', { x: -75, z: -320, near: 300, high: 150, cut: [[-104, -286, 4], [-113, -355, 4], [-38.8, -358.5, 4], [-35.8, -273.7, 4]],
     shell: function (k) {
       // the hotel at 48th: rose glass, a round arch of light five floors high over its door
