@@ -46,6 +46,7 @@
       city/notrees
       city/furniture
       city/subway
+      city/records
       city/paint
       city/props
       city/dining
@@ -77,6 +78,7 @@
       city/parks/through
       city/parks/piers
       city/parks/eastriver
+      city/parks/eastwalk
       city/parks/hills
       city/parks/upper`,
 

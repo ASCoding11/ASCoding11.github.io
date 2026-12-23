@@ -105,7 +105,7 @@ def main():
             if c.get('bike'):                  # the bicycle path beside it, with its dashes
                 rd = so.unary_union([sg.LineString(w).buffer({'motorway': 9, 'trunk': 9, 'primary': 8, 'secondary': 8}.get(t['highway'], 5)) for w, t, n in W if len(w) > 1 and t.get('highway') in ('motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential') and abs(w[:, 1].mean() - (c['clip'][1] + c['clip'][3]) / 2) < 700 and w[0, 0] < 400])
                 bk = [sg.LineString(w).intersection(sg.box(*c['clip'])) for w, t, n in W if len(w) > 1 and t.get('highway') == 'cycleway' and not t.get('tunnel')]; bk = [q for q in bk if not q.is_empty and q.distance(O) < 26 and q.length > 25]
-                BIKE = so.unary_union([q.buffer(2.0, cap_style='flat') for q in bk] or [sg.Polygon()]).difference(rd.buffer(-2)); O = so.unary_union([O, BIKE]); DASH = [ln for q in bk for ln in lines(q)]
+                BIKE = so.unary_union([q.buffer(2.4, cap_style='flat') for q in bk] or [sg.Polygon()]).difference(rd.buffer(-2)); O = so.unary_union([O, BIKE]); DASH = [ln for q in bk for ln in lines(q)]
             else: BIKE = None
             SHORE = SHORE if SHORE is not None else LAND.buffer(0.05).simplify(0.9).buffer(-0.95, join_style='mitre')      # (where the railing goes: the map's shore is ragged, a railing isn't)
             O = so.unary_union(polys(O.intersection(LAND.buffer(-0.35, join_style='mitre'))))
@@ -140,12 +140,21 @@ def main():
             q = q.difference(h).intersection(O)
             if q.area > 0.5 and not (m == 'water' and c.get('river') and h.area + q.area > 3000): L.append((tier, -q.area, m, q))
         if c.get('long'): long(c, O, L, LAND)
+        SYM = []
         if BIKE is not None and not BIKE.is_empty:
-            L.append((12, 0, 'asph', BIKE.intersection(O)))
+            L.append((12, 0, 'bike', BIKE.intersection(O)))
             for ln in DASH:
                 for a in np.arange(2, ln.length - 3, 8.5):
                     q = so.substring(ln, a, a + 2.8).buffer(0.09, cap_style='flat')
                     if BIKE.buffer(-0.5).contains(q): L.append((13, 0, 'yline', q))
+                away = so.unary_union([k.buffer(2.3) for k in DASH if k is not ln] or [sg.Polygon()])      # white lines along both edges, and signs on both lanes
+                for d in (-2.1, 2.1): L.append((13, 0, 'wline', ln.offset_curve(d).buffer(0.065, cap_style='flat').intersection(BIKE.buffer(-0.12)).difference(away)))
+                for a in np.arange(26, ln.length - 12, 84):
+                    p, q = ln.interpolate(a), ln.interpolate(a + 1); u, v = q.x - p.x, q.y - p.y
+                    for e in (1, -1):
+                        g = sg.Point(p.x - v * 1.08 * e, p.y + u * 1.08 * e)
+                        if BIKE.buffer(-0.9).contains(g.buffer(0.1)) and not away.contains(g): SYM.append((g.x, g.y, math.degrees(math.atan2(u * e, v * e))))
+            for gz in c.get('gran', []): L.append((12, 1, 'setts', shapely.affinity.translate(BIKE, -1.0, 0).difference(BIKE).intersection(sg.box(-1e4, gz[0], 1e4, gz[1])).intersection(O)))      # a strip of granite blocks beside it
         for m, g in c.get('add', []): L.append((9, 0, m, (sg.box(*g) if len(g) == 4 else sg.Point(g[0], g[1]).buffer(g[2], 24) if len(g) == 3 else poly(np.array(g, float).reshape(-1, 2))).intersection(O)))
         if c.get('paths'):       # paths we only know the middle of
             for w, t in walks:
@@ -236,7 +245,9 @@ def main():
         sel = np.nonzero((Px > x0) & (Px < x1) & (Pz > z0) & (Pz < z1))[0]; OB = O.buffer(c.get('reach', 0.5)); rng = np.random.default_rng(7); T = []; tk = c.get('trees', [['plane', 15]]); B = []; Q = J['p']; LP = []
         def tree(x, z, big=1.0):
             k = tk[int(rng.integers(len(tk)))]; T.append((x, z)); J['t'].append([k[0], n(x - x0), n(z - z0), int(k[1] * 10 * (0.82 + 0.36 * rng.random()) * big)])
-        def bench(x, z, yaw): B.append((x, z)); J['e'].append([n(x - x0), n(z - z0), int(round(yaw)) % 360])
+        def bench(x, z, yaw):
+            if BIKE is not None and BIKE.distance(sg.Point(x, z)) < 0.9: return
+            B.append((x, z)); J['e'].append([n(x - x0), n(z - z0), int(round(yaw)) % 360])
         gb = green.boundary if not green.is_empty else None
         def facing(x, z, t={}):
             d = t.get('direction')
@@ -261,6 +272,7 @@ def main():
             elif t.get('barrier') in ('bollard', 'block'): thing(t['barrier'], x, z)
             elif t.get('amenity') == 'bicycle_parking': pass
             if t.get('historic') or t.get('tourism') == 'artwork' or t.get('amenity') == 'fountain': J['n'].append([t.get('name', '?'), t.get('artwork_type') or t.get('memorial') or t.get('historic') or 'fountain', round(x, 1), round(z, 1)])
+        for x, z, r in SYM: thing('sign', x, z, r)
         for i in near:
             w, t, k = W[i]
             if t.get('amenity') == 'bench' and k not in c.get('drop', []) and not c.get('over'):
