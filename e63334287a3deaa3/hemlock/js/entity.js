@@ -314,7 +314,7 @@
 
   // ------------------------------------------------------------------ sleep, food, and the slow needs
   P.sleep = function () {
-    if (this.rest > 92) { if (this.isLocal) HK.emit('msg', HK.t('You are not tired enough to sleep.')); return; }
+    if (this.rest > 92 && this.hp >= T.HP) { if (this.isLocal) HK.emit('msg', HK.t('You are not tired enough to sleep.')); return; }
     this.sleeping = true; this.crouch = false;
     HK.Combat.setAct(this, 'sleep', {});
     if (this.isLocal) HK.emit('sleep', true);
@@ -364,7 +364,7 @@
       const tox = d.forage ? (HK.Match.toxic[s.type] || 0) : 0;
       if (this.isLocal) HK.emit('ate', a.what, tox, !!d.forage);
       this.hunger = Math.min(100, this.hunger + d.hunger);
-      if (d.heal) this.hp = Math.min(T.HP, this.hp + d.heal);
+      const mend = d.heal || (d.forage && !tox ? T.WILD_HEAL : 0); if (mend) this.hp = Math.min(T.HP, this.hp + mend);
       if (tox === 2) { this.poison = { t: T.POISON_DEADLY_TIME, dps: T.POISON_DEADLY_DPS, by: d.name }; if (this.isLocal) HK.emit('msg', HK.t('{food} — that was poisonous. Find charcoal root, fast.', { food: HK.t(d.name) }), 'bad'); }
       else if (tox === 1) { this.sickT = T.POISON_SICK_TIME; this.hunger = Math.max(0, this.hunger - d.hunger - 18); if (this.isLocal) HK.emit('msg', HK.t('{food} has made you sick.', { food: HK.t(d.name) }), 'bad'); }
       else if (this.isLocal) HK.emit('msg', HK.t('Ate {food}.', { food: HK.t(d.name).toLowerCase() }));
@@ -386,10 +386,11 @@
     if (this.riposteT > 0) this.riposteT -= dt;
     if (this.frozen || HK.Match.phase !== 'play') return;
     this.hunger = Math.max(0, this.hunger - 100 / T.HUNGER_TIME * dt * (this.sprinting ? 1.4 : 1) * (this.isBot ? 0.7 : 1));
-    if (this.hunger <= 0) this.hurt(T.STARVE_DPS * dt, { kind: 'hunger', w: 'hunger' }, true);
+    if (this.hunger <= 0 && this.hp > T.STARVE_FLOOR) this.hurt(T.STARVE_DPS * dt, { kind: 'hunger', w: 'hunger' }, true);
     if (this.sleeping) {
       const k = HK.Sky.night > 0.5 ? T.REST_SLEEP_NIGHT : T.REST_SLEEP_DAY;
       this.rest = Math.min(100, this.rest + k * dt);
+      if (this.hunger > 0) this.hp = Math.min(T.HP, this.hp + T.SLEEP_HEAL * dt);
       if (this.rest >= 100 && this.isBot) this.wake();
       if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', HK.t(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.'), 'good'); }
     } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); this.fullMsg = false; }

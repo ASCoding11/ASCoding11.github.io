@@ -34,7 +34,7 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/layout.js?v=20261223a" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261223b" defer></script>
 <script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed (for gamesearch.js) -->
 <script src="/e63334287a3deaa3/gamesearch.js?v=20261223b" defer></script>
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- which games go in the New tab, from What's new (newest.js) -->
@@ -123,7 +123,7 @@ h2{font:700 26px/1.05 var(--head);letter-spacing:-.03em;margin:22px 0 10px}
 .tile .fv:active{transform:scale(.88)}
 .tile:has(.fv) .hot-badge{right:42px}
 @media (min-width:561px){.gnav:has(.gs-favs){grid-template-columns:repeat(var(--gs-n,9),auto);justify-content:space-between}.gnav:has(.gs-favs) .gs-nb small{display:none}.gnav:has(.gs-favs) .gs-nb{padding:0 8px;gap:6px;font-size:15px}}   /* every tab (--gs-n, set by the script): each as wide as its name; the bar scrolls sideways when they don't fit */
-@media (min-width:561px) and (max-width:960px){.gnav:has(.gs-favs) .gs-nb{padding:0 4px;gap:6px}}   /* a phone turned sideways: a little less room around each name, so more of them fit */
+@media (min-width:561px) and (max-width:960px){.gnav:has(.gs-favs) .gs-nb{padding:0 5px;font-size:14px}.gnav:has(.gs-favs) .gs-nb svg{display:none}}   /* a phone turned sideways: the names without their icons, so more of them fit */
 .fav-empty{margin:14px 0 0;padding:20px 16px;border:1px dashed var(--ink-3);border-radius:16px;color:var(--ink-2);font-size:14.5px;line-height:1.45;text-align:center}
 .fav-empty[hidden],.grid[hidden]{display:none!important}
 .wrap:has(.gsearch input:not(:placeholder-shown)) :is([data-mode="favs"],[data-mode="new"]){display:none!important}   /* the search looks through the game types, not these copies */

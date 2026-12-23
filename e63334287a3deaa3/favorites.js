@@ -89,6 +89,9 @@
     '@media (min-width:561px){.br-games .gs-nav:has(.gs-favs){grid-template-columns:repeat(var(--gs-n,7),auto);justify-content:space-between}' +
       '.br-games .gs-nav:has(.gs-favs) .gs-nb small{display:none}' +
       '.br-games .gs-nav:has(.gs-favs) .gs-nb{padding:0 8px;gap:6px;font-size:15px}}' +
+    // a smaller window: the names without their icons, so every tab still shows
+    '@media (min-width:561px) and (max-width:1240px){.br-games .gs-nav:has(.gs-favs) .gs-nb svg{display:none}}' +
+    '@media (min-width:561px) and (max-width:860px){.br-games .gs-nav:has(.gs-favs) .gs-nb{padding:0 4px;font-size:14px}}' +
     // a wide card has its picture on the left: the star sits by the "i", at the picture's top right (like games.css)
     '@media (min-width:960px), (min-width:561px) and (max-width:879px){.br-games .gc-grid:not([data-ev]) > .gc.wide .gc-fav{right:auto;left:calc(56% - 78px)}}' +
     '@media (min-width:561px){.br-games .gc-grid[data-ev] > .gc[data-ev-w] .gc-fav{right:auto;left:calc(56% - 78px)}}' +
