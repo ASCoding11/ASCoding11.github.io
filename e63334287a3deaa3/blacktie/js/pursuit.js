@@ -405,7 +405,7 @@
     var s = g.seat, v = s.v, p = RP.G.player; info = info || {};
     if (s.lean > 0.35 && !v.fly) {
       var c = Math.cos(v.yaw), sn = Math.sin(v.yaw), a = g.actor; unseat(g); a.airborne = false; a._vel = new T.Vector3(v._vx || 0, 0.4, v._vz || 0);
-      RP.Rag.start(a, new T.Vector3(-c * 2.1, 0.9, sn * 2.1), info.point || null, { dead: true }); RP.AI.kill(g, info);
+      RP.Rag.start(a, new T.Vector3(-c * 2.1, 0.9, sn * 2.1), info.point || null, { dead: true, from: v.box }); RP.AI.kill(g, info);
     } else {
       RP.AI.release(g); g.hp = 0; g.alive = false; g.state = 'dead'; g.found = true; g.downAt = RP.G.time; s.lean = 0; s.burst = 0; if (g.model) g.model.visible = false; if (v.crew) v.crew = v.crew.filter(function (o) { return o !== g; });
       RP.emit('guardDown', g, info); if (info.from && info.from === p) { p.kills++; RP.Alert.event('kill', g); }

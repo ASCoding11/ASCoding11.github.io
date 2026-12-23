@@ -1039,7 +1039,9 @@
       a.setUpper(shooting && p.model ? 'aimPistol' : null, 0.15);
       a.weaponAim = shooting ? 1 : 0; a.weaponPitch = RP.Cam.pitch; a.reloadU = -1; a.airborne = true; a.setBack(null);
       a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
-      a.setAim(shooting ? RP.Cam.pitch : 0, shooting ? M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1.5, 1.5) : M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.4);
+      // (shooting behind the car: over the door as far as the arm goes across, otherwise the other way round, over the seat beside)
+      var ay = M.wrap(RP.Cam.yaw - p.yaw); p.overR = shooting && (ay < 0 || ay > (p.overR ? 2.6 : 2.85)); if (shooting && ay > 0 && p.overR) ay -= Math.PI * 2;
+      a.setAim(shooting ? RP.Cam.pitch : 0, shooting ? M.clamp(ay, -2.85, 2.25) : M.clamp(ay, -1, 1) * 0.4);
       a.update(dt); RP.Vehicles.pose(p);
       return;
     }

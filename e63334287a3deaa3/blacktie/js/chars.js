@@ -1060,8 +1060,9 @@
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
-      for (i = 0; i < AY.length; i++) { bb = b[AY[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(UP, this.aimY * AY[i][1] * aw)); }
-      _wv.copy(AXL).applyAxisAngle(UP, this.aimY * 0.7 * aw);
+      var sy = M.clamp(this.aimY, -1.6, 1.6);   // (as far round as a back goes; at the wheel the arm points further: player.js)
+      for (i = 0; i < AY.length; i++) { bb = b[AY[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(UP, sy * AY[i][1] * aw)); }
+      _wv.copy(AXL).applyAxisAngle(UP, sy * 0.7 * aw);
       for (i = 0; i < APW.length; i++) { bb = b[APW[i][0]]; if (bb) rotWorld(bb, _q.setFromAxisAngle(_wv, -this.aimP * APW[i][1] * aw)); }
     }
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
@@ -1070,7 +1071,7 @@
     var hw = free * Math.max(aimNow, gd, we.blind) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) { rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.36 * we.shoulder)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXF, 0.18 * we.shoulder)); }
-      var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
+      var ya = this.root.rotation.y + M.clamp(this.aimY, -2.05, 2.05), wp = this.aimP - 0.04;   // (further round than that a neck doesn't go)
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _wv.set(Math.sin(ya) * Math.cos(wp), Math.sin(wp), Math.cos(ya) * Math.cos(wp));
       _q.setFromUnitVectors(_hv, _wv); var ang = 2 * Math.acos(M.clamp(Math.abs(_q.w), 0, 1)), lk = hw * (ang > 1.1 ? 1.1 / ang : 1);
       _rq.identity().slerp(_q, lk * 0.35); rotWorld(b.neck_01, _rq);
