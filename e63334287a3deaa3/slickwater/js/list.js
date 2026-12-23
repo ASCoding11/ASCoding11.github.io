@@ -237,6 +237,7 @@
       rooms/tailor
       rooms/bodyshop
       rooms/hardware
+      rooms/station
       es/rooms`,
 
     yards: `
