@@ -191,7 +191,9 @@
     else if (!b.held && held_) { var k = t - held_; held_ = 0; if (b.out) A.play('breath.gasp', o); else if (k > 0.6) A.play('breath.out', o); if (k > 0.6) lungT = t; }
   }
   function reasons() {
-    var t = ctx.currentTime, G = RP.G, p = G && G.player; if (!A.ready || !p) return; if (begun == null) begun = t; if (!(asked & 1) && (p.cur && p.cur !== 'fists' || G.guards && G.guards.length || RP.Alert && RP.Alert.level > 0 || RP.Police && RP.Police.level > 0)) { asked |= 1; voices(); dispatch(); A.load(['guns', 'hits', 'tails'], G.guards && G.guards.length || p.aiming ? 1 : 3); }
+    var t = ctx.currentTime, G = RP.G, p = G && G.player; if (!A.ready || !p) return; if (begun == null) begun = t; var pol = RP.Police && RP.Police.level > 0, near = pol || p.aiming || G.guards && G.guards.length || RP.Alert && RP.Alert.level > 0;
+    if (!(asked & 8) && p.cur && p.cur !== 'fists') { asked |= 8; A.load(['guns'], 3); }      // (a pistol in the hand is no fight yet: the story starts with one)
+    if (!(asked & 1) && near) { asked |= 1; voices(); A.load(['guns', 'hits', 'tails'], 1); } if (!(asked & 16) && pol) { asked |= 16; dispatch(); }
     if (!(asked & 2) && p.vehicle) { asked |= 2; A.load(['hits'], 3); } if (!(asked & 4) && t - begun > REST_AT) { asked |= 4; A.load(REST, 8); }
   }
   // listener follows the camera

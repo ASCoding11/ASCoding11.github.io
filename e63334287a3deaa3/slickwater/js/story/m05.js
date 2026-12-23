@@ -11,6 +11,9 @@
   var DAY = { loud: 13, clever: 15, quiet: 1 };
   function mem() { return RP.part('story', { flags: {} }).gull || (RP.part('story', { flags: {} }).gull = { plan: null, pics: {} }); }
   function sp(n, f, r) { return K.spot('auction.' + n, A, f, r); }
+  // who has come to bid: [row from the front, chair from the left, who]. The chairs are the room's own (tools/rooms/rooms/auction.py)
+  var BIDS = [[2, 2, 'nym15'], [0, 6, 'nyf17'], [1, 3, 'nyf07'], [0, 1, 'nym14'], [1, 7, 'nym19'], [2, 7, 'nyf10'], [0, 3, 'nyf13'], [1, 0, 'nym20'], [3, 1, 'nym10']], ROOMY = { low: 5, medium: 7, high: 9 };
+  BIDS.forEach(function (b, i) { (K.more.auction || (K.more.auction = {}))['bid' + i] = [-5.7 + b[1] * 0.62, 0, 11.55 + b[0] * 1.25, Math.PI]; });
   function park() { return K.curb({ x: K.at(A).x - 70, z: K.at(A).z + 30 }); }
   function bay() { return K.curb({ x: K.at(A).x + 20, z: K.at(A).z + 45 }); }
   function van(mm, at) { var v = K.car(mm, 'van', 'bastionVan', at || park(), VAN); return v; }
@@ -24,7 +27,7 @@
 
   K.mission({
     id: 'golden-gull', num: 5, title: 'The Golden Gull', kind: 'heist', who: 'mara', giver: 'odell', at: A, needs: ['slow-tail'], pay: 9000,
-    people: ['hale', 'marlow', 'nell', 'nym10', 'nym17', 'nym20', 'odell', 'sentry'],
+    people: ['hale', 'marlow', 'nell', 'nyf07', 'nyf10', 'nyf13', 'nyf17', 'nym10', 'nym14', 'nym15', 'nym17', 'nym19', 'nym20', 'odell', 'sentry'],
     blurb: 'Lot 47: a brass seagull Odell lost at cards in 1998. Walter hid something in it first. Hale is selling it to himself.',
     setup: function (mm) { var m = mem(); mm.plan = m.plan; mm.price = 0; mm.nerve = 5; mm.eyes = 0; mm.creaks = 0; mm.clock = CLOCK; mm.pics = {}; K.be('mara'); },
     steps: [
@@ -73,7 +76,7 @@
       // ---------------------------------------------------------------- clever
       { id: 'bid', plan: 'clever', text: 'Win the gull. Do not pay for it', sub: 'Hale wants it, and does not want to be seen wanting it.', at: null, checkpoint: true,
         enter: function (mm) {
-          drop(mm); mm.price = 0; mm.nerve = 5; mm.eyes = 0; mm.bear = false; T.set('bear', false); K.be('jonah', sp('seat', 6, 6)); K.lock(true); if (RP.Clock) RP.Clock.set(DAY.clever); K.person(mm, 'hale', sp('hale', 9, 7), 'hale'); K.person(mm, 'auctioneer', sp('stage', 12, 6)); K.person(mm, 'guest', sp('row', 5, 7), 'guest');
+          drop(mm); mm.price = 0; mm.nerve = 5; mm.eyes = 0; mm.bear = false; T.set('bear', false); K.be('jonah', sp('seat', 6, 6)); K.lock(true); if (RP.Clock) RP.Clock.set(DAY.clever); K.person(mm, 'hale', sp('hale', 9, 7), 'hale'); K.person(mm, 'auctioneer', sp('stage', 12, 6)); BIDS.slice(0, ROOMY[RP.settings.quality] || 7).forEach(function (b, i) { K.sitting(mm, 'bid' + i, sp('bid' + i, 5 + b[0] * 1.2, 6 + b[1] * 0.6), b[2]); }); var me = RP.G.player.actor; if (me && me.act) me.act('sit', { fade: 0 });
           var L = ['sale', 'bid1', 'bid2', 'nose', 'bid3'], i = 0; (function next() { if (K.now !== mm) return; var n = L[i++]; if (n === 'nose' && !mm.bear) n = L[i++]; if (n) return K.say(mm, n, { do: DO, then: next }); mm.win = mm.nerve <= 5 - NERVE && mm.eyes < 3; K.say(mm, mm.win ? 'won' : 'rumbled', { then: function () { mm.sold = true; } }); })();
         },
         check: function (mm) { K.meter(mm.sold ? null : "Hale's patience", mm.nerve / 5, mm.eyes > 1); if (!mm.sold) return false; K.lock(false); return true; } },

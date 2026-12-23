@@ -17,6 +17,8 @@ const WAYS = {
   window10: [-815.6, 2236.8, Math.PI, 260, r => r.d > 8 && r.d < 14 && r.end > 6.5 && r.end < 7.4, 9],
   // the zoo: along under the vines; from the court up the steps to the sea lions' pool, which stops you
   zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
+  // the Reservoir's railing stops you before the water
+  reservoir: [225, -3388.5, Math.PI, 300, r => r.d > 1 && r.d < 6 && r.end > 0],
   // Pier 11: in at one end of the ferry hall and out at the other, on to the head of the pier
   ferry: [1398.7, 6147.7, 1.219, 1500, r => r.max < 0.4 && r.d > 60],
   // up to the garden on the roof; out of a skate bowl; from the shore onto the barge; over the rocks' deck
