@@ -1,6 +1,6 @@
 /*
  * Wet Paint: six spare visitors (WP.CAST, added to cast.js's list). They are not in the game: with the museum full of exact
- * doubles, four looks are enough, and four are easier to learn and to hide among. These are kept, whole and
+ * doubles, three looks are enough, and three are easier to learn and to hide among. These are kept, whole and
  * working, on museummodels.html with the rest of the spares. Load after cast.js; never on index.html or cast.html, where
  * every visitor in the list walks the museum.
  */

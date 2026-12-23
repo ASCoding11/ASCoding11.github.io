@@ -91,7 +91,9 @@
     hamlet: { base: 'nightdrop', name: 'The hamlet, night', mood: 'nightmp', mid: [18, -9.5], zone: [[-46, 46, 52, 72], [-46, 46, -72, -52], [-30, 46, 22, 36], [-30, 46, -56, -42]] },
     crossroads: { base: 'crossroads', name: 'The crossroads, day', mood: 'day', mid: [0, 0], zone: [[-46, 46, 52, 72], [-46, 46, -72, -56], [-44, 44, 28, 46], [-44, 44, -50, -30]] }
   };
-  const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'hamlet', other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
+  /* The day map comes first (22 December 2026: easier to see on for a first match); until then an address without ?map= meant the hamlet, and so did
+     a room whose host says no map (Net.join, onNode), which it still does. So links and reopened pages always name their map now. */
+  const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'crossroads', other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
   /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
      under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them,
      and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one). */
@@ -175,14 +177,14 @@
       if (best && best[0] < 600) this.offset = Math.round(best[1]); if (this.refs) this.refs.me.child('t').remove().catch(() => {}); },
     async join(code, pub, res) {
       const room = PREFIX + '-' + code, ref = this.db.ref('rooms/' + room);
-      const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0], hj = Infinity, hs = 0, hm = '';
+      const snap = await timeout(ref.child('players').once('value'), 10000, BLOCKED); let n = 0, tm = [0, 0], hj = Infinity, hs = 0, hm = '', beside = -1;
       const own = snap.val() && snap.val()[this.uid]; if (own && !res && own.j && this.now() - (+own.ts || 0) < 6000) throw new Error('This browser is already in a room. Use that tab, or close it and try again in a few seconds.');      // (one sign-in for all its tabs: they would share one soldier)
-      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; hm = v.mp === undefined ? 'hamlet' : mapOf(v.mp) || '?'; } } });
+      snap.forEach((c) => { const v = c.val(); if (c.key !== this.uid && v && v.j && this.now() - (+v.ts || 0) < TV.here) { n++; if (v.tm === 0 || v.tm === 1) tm[v.tm]++; if ((+v.j || 0) < hj) { hj = +v.j || 0; hs = v.sz | 0; beside = v.bt && (v.tm === 0 || v.tm === 1) ? v.tm : -1; hm = v.mp === undefined ? 'hamlet' : mapOf(v.mp) || '?'; } } });
       if (n) size = clamp(hs || TV.perTeam, 1, TV.perTeam); if (pub) size = TV.perTeam;      // (an empty room: yours, at the size you last chose)
       if (n && !res && !pub && hm === '?') throw new Error('This match needs the newest version. Reload the page.');
       if (n && !res && !pub && hm !== MAP) { reopen(hm, { c: code }); return false; }      // (his room is on the other map: this page opens again on it, and comes straight in)
       if (n >= size * 2) throw new Error(T('That room is full. Try another code.'));
-      this.alone = !n; this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : tm[1] < tm[0] ? 1 : 0;
+      this.alone = !n; this.room = room; this.code = code; this.pub = !!pub; this.gone = false; this.looseT = performance.now() + 10000; round = null; this.others.clear(); this.j = res && res.j ? res.j : Math.round(this.now()); me.tm = res && res.j ? (res.tm ? 1 : 0) : !pub && beside >= 0 && tm[beside] < size ? beside : tm[1] < tm[0] ? 1 : 0;      // (against bots a friend starts beside the host, if there is room; without them the sides are evened. Either can switch)
       this.refs = { room: ref, players: ref.child('players'), me: ref.child('players/' + this.uid), round: MAP === 'hamlet' ? ref.child('round') : ref.child('round').child(MAP) };      // (a match on another map stands one step further in: a page opened before there were two maps sees no match there, and waits in the room instead of walking the wrong map)
       await timeout(this.put(), 10000, BLOCKED);
       // (your own entry without its time of joining: the relay has opened the room again, empty, and there is only what you have sent since. Nobody
@@ -352,7 +354,7 @@
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
     if (!by || by === v || teamOf(by) === teamOf(v)) by = '';      // his own grenade, or nobody's doing: no score
-    if (by) { const t = teamOf(by); if (t === 0 || t === 1) sc[t]++; if (by === Net.uid) { me.k++; if (isBot(v)) me.bk++; else if (how === 'head') me.hk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
+    if (by) { const t = teamOf(by); if (t === 0 || t === 1) sc[t]++; if (by === Net.uid) { me.k++; MP.record.down(how); if (isBot(v)) me.bk++; else if (how === 'head') me.hk++; MO.emit('hit', how === 'head', true); MO.hud.msg(T('You got {n}', { n: nameOf(v) })); } }
     feed.push({ a: by, b: v, how: how, t: MO.time + 6 }); if (feed.length > 4) feed.shift(); hudKey = '';
     if (isBot(by) && round && round.bt) MP.bots.scored(by);
     const o = who(v); if (o && o.pup && o.pup.alive) fall(o, by, how, w);
@@ -360,7 +362,7 @@
   }
   MO.on('dead', () => {
     if (MP.state !== 'match') return; const by = lastBy && MO.time - lastBy.t < 6 ? lastBy : null, P = MO.player;
-    if (!prac.on) falls.push(fellHow(by)); me.d++; respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
+    if (!prac.on) falls.push(fellHow(by)); me.d++; if (!prac.on) MP.record.fell(); respawnT = TV.respawn; MO.R.hideWeapon = true; deadBy = by && by.uid !== Net.uid ? nameOf(by.uid) : ''; deadUid = deadBy ? by.uid : '';
     if (prac.on) { me.d--; send(true); } else { const ev = { k: 'k', r: round.id, l: me.life, by: by ? by.uid : '', how: by ? by.how : '' }; Net.ev(ev); killed(Net.uid, ev.by, ev.how, ev); }
     MO.audio.play('mission_fail', { vol: 0.5 }); lastBy = null; void P;
   });
@@ -438,7 +440,7 @@
     if (MP.state === 'match' || !round) return; note(''); actT = performance.now(); doneAt = 0; if (MO.locker && MO.screen === 'locker') MO.locker.close(); const M = MO.mission, A = MO.audio; MP.state = 'match'; MP.menu = false; endSent = false;
     A.init(); A.setVolume(MO.settings.vol); A.play('ui_click'); $('fade').classList.add('on');
     setTimeout(() => { if (MP.state !== 'match') { $('fade').classList.remove('on'); return; }
-      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = me.bk = 0; falls = []; thrown = 0; feed.length = 0; hudKey = boardKey = '';
+      UI.show(''); clearPups(); MO.enemies.clear(); MO.squad.clear(); MO.actions.reset(); me.k = me.d = me.hk = me.bk = 0; MP.record.start(); falls = []; thrown = 0; feed.length = 0; hudKey = boardKey = '';
       comeIn(); M.state = 'play'; M.time = 0; MO.R.warm();
       MO.hud.show(true); MO.hud.setMarks([]); MO.hud.objective('', T('Team Deathmatch'), 0, 0, ''); MO.hud.escort(''); MO.input.active = true; MO.input.lock();
       A.pause(false); A.setRain(1); A.setMusic(true); A.setIntensity(0.45); A.play('mission_start', { vol: 0.8 });
@@ -479,10 +481,11 @@
     const up = (k, n) => { t[k] = Math.min(1e6, Math.max(0, t[k] | 0) + n); }, won = sc[me.tm] > sc[1 - me.tm]; up('m', 1); up('k', me.k - me.bk); up('h', me.hk | 0); if (won) { up('w', 1); up(me.tm ? 'b' : 'a', 1); }
     try { localStorage.setItem('ironveil:mptally', JSON.stringify(t)); } catch (e) {} }
   function over() {
-    if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); tally(); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
+    if (MP.state !== 'match') return; if (MP.bots) MP.bots.clear(); const lone = prac.on; stopPrac(); tally(); MP.record.finish({ k: me.k, d: me.d, won: sc[me.tm] > sc[1 - me.tm], map: MAP, real: !lone }); send(true); MP.state = 'over'; overAt = performance.now(); MP.menu = false; const M = MO.mission; M.state = 'done'; MO.hud.show(false); MO.input.active = false; MO.input.unlock(); $('intro').classList.remove('on');
     const mine = sc[me.tm], theirs = sc[1 - me.tm]; $('mp-oh').textContent = T(lone && !mine && !theirs ? 'Practice over' : mine > theirs ? 'Victory' : mine < theirs ? 'Defeat' : 'Draw');
     const table = () => { $('mp-ol').textContent = T('{a} {x}, {b} {y}', { a: T(TEAMS[0]), x: sc[0], b: T(TEAMS[1]), y: sc[1] }); board($('mp-ob'), true); }; table(); setTimeout(() => { if (MP.state === 'over') table(); }, 300);      // (again in a moment: the last kill's row is still on its way)
     lopsided(); const tp = mine < theirs ? tip() : ''; $('mp-tip').textContent = tp; $('mp-tip').hidden = !tp;
+    MP.record.results($('mp-rc2'));
     if (MO.locker) MO.locker.line($('mp-over').querySelector('.card'), () => UI.toTitle());
     MO.audio.play(mine >= theirs ? 'mission_done' : 'mission_fail', { vol: 0.9 }); MO.audio.setIntensity(0); UI.show(''); show('mp-over');
   }
@@ -569,9 +572,9 @@
   let came = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
   MP.ui = (u) => { UI = u; build(); findSpawns(); };
-  const link = () => location.origin + PATH + (MAP === 'hamlet' ? '' : '?map=' + MAP) + '#' + Net.room;
+  const link = () => location.origin + PATH + '?map=' + MAP + '#' + Net.room;
   function lobby() {
-    MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) return;
+    MP.drawn = performance.now(); const inRoom = MP.state === 'lobby' && !!Net.refs; $('mp-join').hidden = inRoom; $('mp-room').hidden = !inRoom; if (!inRoom) { MP.record.draw($('mp-rc')); return; }
     const host = Net.hostId(), list = [{ uid: Net.uid, n: me.name, tm: me.tm, j: Net.j, me: true }]; for (const [uid, o] of others) if (Net.here(o)) list.push({ uid: uid, n: o.n, tm: o.tm, j: o.j, in: inMatch(o) && round && round.st === 'play' });
     const isHost = host === Net.uid, ho = others.get(host), on0 = MP.leaving;
     if (!isHost && ho && !Net.pub && ho.mp !== '?' && !ho.old && ho.mp !== MAP && !on0 && performance.now() > backT) { reopen(ho.mp, { c: Net.code, j: Net.j, tm: me.tm }); return; }
@@ -601,7 +604,7 @@
      same room and side, with its old time of joining, so the host is still the host. `ironveil:mpback` (this tab only) carries that over, for three minutes. */
   let backT = 0;
   function reopen(map, o) { if (MP.leaving) return; MP.leaving = true; err(T('Loading the map...')); note('Loading the map...'); try { sessionStorage.setItem('ironveil:mpback', JSON.stringify(Object.assign({ t: Date.now() }, o))); } catch (e) {}
-    const u = new URL(location.href); if (map === 'hamlet') u.searchParams.delete('map'); else u.searchParams.set('map', map); u.hash = 'mo-' + o.c; location.replace(u.toString()); }
+    const u = new URL(location.href); u.searchParams.set('map', map); u.hash = 'mo-' + o.c; location.replace(u.toString()); }
   function changeMap() { if (!Net.host() || going() || Net.pub || MP.leaving) return; Net.upd({ mp: other }); note('Loading the map...'); setTimeout(() => { if (Net.refs) reopen(other, { c: Net.code, j: Net.j, tm: me.tm }); }, 1000); }      // (a second, so the others have read it before his entry goes)
   function comeBack() { let r = null; try { r = JSON.parse(sessionStorage.getItem('ironveil:mpback')); sessionStorage.removeItem('ironveil:mpback'); } catch (e) {} if (!r || Date.now() - r.t > 180000 || !/^[a-z0-9]{1,8}$/.test(r.c)) return; $('mp-code').value = r.c; backT = performance.now() + 12000;
     ['pointerdown', 'keydown'].forEach((k) => addEventListener(k, () => MO.audio.init(), { once: true, capture: true })); join(false, r); }      // (nobody has clicked on this page yet, so the browser holds the sound back until they do)
@@ -661,6 +664,8 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touch.mp .h-clock{top:calc(var(--gt) + 66px)}body.touch #mp-feed{right:calc(var(--gr) + 104px);top:var(--gt)}body.touch #mp-feed div{font-size:13px}
 #mp-prac{position:absolute;left:50%;top:calc(var(--gt) + 84px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-hot);white-space:nowrap;display:none}#mp-prac.on{display:block}
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
+.rc{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-family:var(--f-text);font-size:15px;color:var(--dim)}.rc-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.rc-r{font-family:var(--f-ui);font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-hot)}.rc-n{font-variant-numeric:tabular-nums;text-align:right}#mp-rc2 .rc-n{white-space:nowrap}
+.rc-bar{height:4px;background:var(--line);margin:6px 0 8px}.rc-bar div{height:100%;background:var(--brass)}.rc-s.up{color:var(--ink)}.rc-k{font-family:var(--f-ui);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 4px}.rc-t{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink)}.rc-c{font-variant-numeric:tabular-nums;color:var(--dim);white-space:nowrap}.rc-t.on{color:var(--dim)}.rc-t.on .rc-c{color:var(--brass-hot)}
 #mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
 body.touch:has(#mp-board.on) #touch{opacity:.15}
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}
@@ -679,6 +684,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
         <label class="row"><span>Room code</span><input class="mp-in" id="mp-code" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Blank for a new room"></label>
         <p id="mp-err" aria-live="polite" data-noi18n></p>
         <div class="t-btns"><button class="btn go" id="mp-go">Enter the room</button><button class="btn" id="mp-set1">Settings</button><button class="btn" id="mp-ctl1">Controls</button><a class="btn" href="/e63334287a3deaa3/">Back</a></div>
+        <div id="mp-rc" class="rc" data-noi18n></div>
       </div>
       <div id="mp-room" hidden>
         <p id="mp-note" aria-live="polite" data-noi18n hidden></p>
@@ -690,7 +696,7 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
         <div class="t-btns"><button class="btn go" id="mp-start" data-noi18n>Start the match</button><button class="btn go" id="mp-fight" hidden>Join the fight</button><button class="btn" id="mp-even" aria-pressed="false" hidden>Even the sides</button><button class="btn" id="mp-swap">Switch sides</button><button class="btn" id="mp-set2">Settings</button><button class="btn" id="mp-ctl2">Controls</button><button class="btn" id="mp-leave">Leave</button></div>
       </div></div></div>`), $('boot'));
     app.insertBefore(h(`<div class="screen card-wrap" id="mp-over"><div class="card">
-      <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div><p id="mp-tip" data-noi18n hidden></p>
+      <h2 id="mp-oh" data-noi18n></h2><p id="mp-ol" data-noi18n></p><div class="mp-teams" id="mp-ob" data-noi18n></div><div id="mp-rc2" class="rc" data-noi18n hidden></div><p id="mp-tip" data-noi18n hidden></p>
       <div class="t-btns"><button class="btn go" id="mp-back">Back to the room</button></div></div></div>`), $('boot'));
     const hud = $('hud'); ['<div id="mp-score" data-no-ad-refresh></div>', '<div id="mp-prac"></div>', '<div id="mp-feed" aria-live="polite"></div>', '<div id="mp-dead"><b id="mp-dk"></b><span id="mp-dt"></span></div>', '<div id="mp-safe"></div>', '<div id="mp-board"><div class="mp-teams" id="mp-bb"></div></div>'].forEach((x) => { const e = h(x); e.setAttribute('data-noi18n', ''); hud.appendChild(e); });
     const nt = el('div', '', T('Connection lost. Reconnecting...')); nt.id = 'mp-net'; nt.setAttribute('data-noi18n', ''); nt.setAttribute('role', 'status'); app.appendChild(nt); addEventListener('pointerdown', (e) => { if (!MO.touch || MP.state !== 'match' || MP.menu) return; const r = $('mp-score').getBoundingClientRect(), p = 10; if (e.clientX < r.left - p || e.clientX > r.right + p || e.clientY < r.top - p || e.clientY > r.bottom + p) return; e.stopPropagation(); tapT = performance.now() < tapT ? 0 : performance.now() + 4000; }, true);      // (the touch layer lies over the score, so the tap is caught before it; a second tap puts the table away)

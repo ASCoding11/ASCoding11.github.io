@@ -219,7 +219,19 @@
   };
 
   // ------------------------------------------------------------------ driving
-  var _g = {}, _f = new T.Vector3(), _r = new T.Vector3();
+  var _w = { x: 0, z: 0 }, _g = {}, _f = new T.Vector3(), _r = new T.Vector3();
+  // Ground rising steeper than about 35 degrees is a wall to a car, and like any wall it is slid along: `at` (an axle that
+  // was at x0, z0) keeps only the part of its step that runs across the slope. Returns how squarely it was met, 0 to 1.
+  function hillside(at, x0, z0, y0, yRef) {
+    var mx = at.x - x0, mz = at.z - z0, run = Math.hypot(mx, mz); if (run < 1e-4) return 0;
+    if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run <= 0.7) return 0;
+    var e = 0.7, gx = W.terrainH(at.x + e, at.z) - W.terrainH(at.x - e, at.z), gz = W.terrainH(at.x, at.z + e) - W.terrainH(at.x, at.z - e), gl = Math.hypot(gx, gz);
+    if (gl < 0.1) { at.x = x0; at.z = z0; return 1; }
+    gx /= gl; gz /= gl; _w.x = -gx; _w.z = -gz; var into = mx * gx + mz * gz; if (into <= 0) return 0;
+    at.x -= gx * into * 1.15; at.z -= gz * into * 1.15;
+    if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run > 0.9) { at.x -= gx * 0.12; at.z -= gz * 0.12; if ((W.ground(at.x, at.z, yRef, 0.5).y - y0) / run > 0.9) { at.x = x0 - gx * 0.02; at.z = z0 - gz * 0.02; } }
+    return into / run;
+  }
   function drive(v, dt, thr, st, hb) {
     var ty = v.ty, top = ty.top;
     if (v.dead) { thr = 0; hb = true; }
@@ -245,28 +257,30 @@
     var head = v.yaw - v.slip, dx = Math.sin(head) * v.v * dt, dz = Math.cos(head) * v.v * dt, half = (ty.wb || ty.len * 0.6) / 2, rad = ty.wid / 2 + 0.05;
     _f.set(v.pos.x + Math.sin(v.yaw) * half, v.pos.y, v.pos.z + Math.cos(v.yaw) * half); _r.set(v.pos.x - Math.sin(v.yaw) * half, v.pos.y, v.pos.z - Math.cos(v.yaw) * half);
     var fx = _f.x + dx, fz = _f.z + dz, rx = _r.x + dx, rz = _r.z + dz;
-    v.box.off = true;
+    v.box.off = true; _w.x = _w.z = 0;
     if (ty.water) {
-      // open water only: quays, piers and other boats turn the hull aside, shallows and rocks stop it
-      _f.y = _r.y = W.water; W.move(_f, dx, dz, rad, 1, 0.1); W.move(_r, dx, dz, rad, 1, 0.1);
-      var short = (Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz)) / 2, hk = short > 0.002 ? M.clamp(short / Math.max(1e-3, sp * dt), 0, 1) : 0;
+      // open water only: piers, breakwaters, rocks and other boats turn the hull along themselves; the shore and shallows stop it
+      _f.y = _r.y = W.water - 0.5; var bump = null;
+      W.move(_f, dx, dz, rad, 1.3, 0.05); if (W.lastHit.box) { bump = 1; _w.x = W.lastHit.nx; _w.z = W.lastHit.nz; } W.move(_r, dx, dz, rad, 1.3, 0.05); if (W.lastHit.box) bump = 1;
       var gf = W.ground(_f.x, _f.z, W.water + 0.3).y, gr = W.ground(_r.x, _r.z, W.water + 0.3).y;
-      if (gf > W.water - 0.45 || gr > W.water - 0.45) { _f.set(fx - dx, 0, fz - dz); _r.set(rx - dx, 0, rz - dz); v.v *= -0.25; v.hit = Math.abs(v.v); }
-      else if (hk > 0.5) { v.hit = sp * hk; v.v *= -0.2; } else if (hk) v.v *= 1 - hk * 0.25;
+      if (gf > W.water - 0.45 || gr > W.water - 0.45) { _f.set(fx - dx, 0, fz - dz); _r.set(rx - dx, 0, rz - dz); _w.x = _w.z = 0; v.v *= -0.25; v.hit = Math.abs(v.v); }
+      else if (bump) { var bk = M.clamp((Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz)) / Math.max(1e-3, sp * dt), 0, 1); if (bk > 0.35 && sp * bk > 3) v.hit = sp * bk * 0.7; v.v *= 1 - 0.6 * bk * bk; }
+      // foam from the bow and a wake behind
+      v.wakeT = (v.wakeT || 0) - dt; if (sp > 3 && v.wakeT <= 0 && RP.G.player && RP.G.player.pos.distanceTo(v.pos) < 60) { v.wakeT = 0.035; var ws = Math.sin(v.yaw), wc = Math.cos(v.yaw), hl2 = ty.len / 2, wk = M.clamp(sp / 14, 0.3, 1);
+        [-1, 1].forEach(function (sd) {
+          RP.FX.foam(v.pos.x + ws * hl2 * 0.5 + wc * sd * ty.wid * 0.45, W.water + 0.3, v.pos.z + wc * hl2 * 0.5 - ws * sd * ty.wid * 0.45, wc * sd * 2.2 * wk, -ws * sd * 2.2 * wk, 0.8 * wk, 0.8);
+          RP.FX.foam(v.pos.x - ws * hl2 + wc * sd * ty.wid * 0.3, W.water + 0.3, v.pos.z - wc * hl2 - ws * sd * ty.wid * 0.3, wc * sd * 0.8, -ws * sd * 0.8, 1.7 * wk, 2.2);
+        }); }
     } else {
       var fy0 = W.ground(_f.x, _f.z, v.pos.y + 0.7, 0.5).y, ry0 = W.ground(_r.x, _r.z, v.pos.y + 0.7, 0.5).y;
       var ox0 = _f.x, oz0 = _f.z, ox1 = _r.x, oz1 = _r.z;
       _f.y = fy0; _r.y = ry0;   // each axle from its own ground: on a steep road the middle's height put the front one inside the hill
-      W.move(_f, dx, dz, rad, 1.2, 0.32); var hitBox = W.lastHit.box; W.move(_r, dx, dz, rad, 1.2, 0.32); hitBox = hitBox || W.lastHit.box;
-      // no driving up hillsides and cliffs: ground ahead rising steeper than about 35 degrees stops the car like a wall
+      if (W.move(_f, dx, dz, rad, 1.2, 0.32)) { _w.x = W.lastHit.nx; _w.z = W.lastHit.nz; } var hitBox = W.lastHit.box; W.move(_r, dx, dz, rad, 1.2, 0.32); hitBox = hitBox || W.lastHit.box;
+      // no driving up hillsides and cliffs (see hillside above)
       // (stairs and kerbs are boxes and are handled by the step height above; this is the terrain itself)
       if (!v.air) {
-        var lead = v.v >= 0 ? _f : _r, lx0 = v.v >= 0 ? ox0 : ox1, lz0 = v.v >= 0 ? oz0 : oz1, ly0 = v.v >= 0 ? fy0 : ry0;
-        var run = Math.hypot(lead.x - lx0, lead.z - lz0);
-        if (run > 1e-4) {
-          var ly1 = W.ground(lead.x, lead.z, v.pos.y + 0.7, 0.5).y;
-          if ((ly1 - ly0) / run > 0.7) { _f.x = ox0; _f.z = oz0; _r.x = ox1; _r.z = oz1; if (sp > 3) v.hit = sp * 0.6; v.v *= 0.4; }
-        }
+        var sq = Math.max(hillside(_f, ox0, oz0, fy0, v.pos.y + 0.7), hillside(_r, ox1, oz1, ry0, v.pos.y + 0.7));
+        if (sq > 0) { if (sq > 0.5 && sp > 3) v.hit = sp * sq * 0.6; v.v *= 1 - 0.6 * sq * sq; }
       }
       var lost = Math.hypot(_f.x - fx, _f.z - fz) + Math.hypot(_r.x - rx, _r.z - rz);
       if (lost > 0.02 * Math.max(1, sp * dt * 20)) {
@@ -279,15 +293,21 @@
           var ov = hitBox && hitBox.veh;
           if (ov && ov !== v && !ov.ty.water) {
             ov.hit = Math.max(ov.hit || 0, sp * hitK); ov.hp -= (sp * hitK - 3) * 0.6; if (ov.hp <= 0 && !ov.dead) kill(ov);
-            ov.v += Math.cos(ov.yaw - v.yaw) * sp * hitK * 0.35;   // shunted along its own heading
+            ov.v = M.clamp(ov.v + Math.cos(ov.yaw - v.yaw) * sp * hitK * 0.35, -6, Math.max(ov.v, 14));   // shunted along its own heading (not flung backwards down the road)
+            if (Math.abs(ov.v) < 7) { ov.box.off = true; W.move(ov.pos, dx * 0.5, dz * 0.5, ov.ty.wid / 2, 1.2, 0.32); ov.box.off = false; }   // and out of the way a little
             if (ov.traffic && RP.Traffic) RP.Traffic.hit(ov, v.pos.clone());
           }
         }
-        v.v *= 1 - hitK * (hitK > 0.35 ? 0.8 : 0.3);
+        v.v *= 1 - (hitBox && hitBox.veh ? 0.5 : 0.7) * hitK * hitK;   // (squarely: stopped in a few frames; at a slant: a scrape, and the wall turns you along it)
       }
     }
     v.pos.x = (_f.x + _r.x) / 2; v.pos.z = (_f.z + _r.z) / 2;   // (its own box stays out of the ground queries below: a low car would climb onto itself)
     var ny = Math.atan2(_f.x - _r.x, _f.z - _r.z); v.yaw += M.wrap(ny - v.yaw);
+    // met at a slant, a wall or a bank turns the car along itself (nose first, going forward)
+    if ((_w.x || _w.z) && v.v > 0.5) {
+      var hx = Math.sin(v.yaw), hz = Math.cos(v.yaw), dn = hx * _w.x + hz * _w.z;
+      if (dn < -0.03 && dn > -0.85) v.yaw += M.clamp(M.wrap(Math.atan2(hx - _w.x * dn, hz - _w.z * dn) - v.yaw), -2.4 * dt, 2.4 * dt);
+    }
     // the ground under the wheels: height, pitch, roll; falling
     if (ty.water) {
       float(v, dt, sp, v.steer * sp * 0.035);
@@ -296,12 +316,15 @@
       var c = Math.cos(v.yaw), s = Math.sin(v.yaw), tw = ty.track / 2;
       var hl = W.ground(v.pos.x + c * tw, v.pos.z - s * tw, v.pos.y + 0.7, 0.5, _g).y, hrr = W.ground(v.pos.x - c * tw, v.pos.z + s * tw, v.pos.y + 0.7, 0.5, _g).y;
       var gy = (hf + hr) / 2;
+      // a wheel hangs only so far: past that the car rests on the others (one over an edge or up a bank had laid it on its side, sunk in the road)
+      if (Math.abs(hf - hr) > ty.wb * 0.9) { gy = Math.max(hf, hr) - ty.wb * 0.45; if (hf > hr) hr = hf - ty.wb * 0.9; else hf = hr - ty.wb * 0.9; }
+      hl = M.clamp(hl, gy - 0.22, gy + 0.22); hrr = M.clamp(hrr, gy - 0.22, gy + 0.22);
       if (v.pos.y > gy + 0.25) { v.air = true; v.vy -= 9.8 * 1.6 * dt; v.pos.y += v.vy * dt; if (v.pos.y <= gy) { v.pos.y = gy; if (v.vy < -6) { v.hit = -v.vy; v.hp -= -v.vy * 2; } v.vy = 0; v.air = false; } }
       else { v.air = false; v.vy = 0; v.pos.y = M.damp(v.pos.y, gy, 22, dt); }
       var pt = Math.atan2(hr - hf, ty.wb), rl = Math.atan2(hl - hrr, ty.track);
       v.lie = v.lie || [0, 0]; v.lie[0] = pt; v.lie[1] = rl;   // how the road lies under it (fx.js: the dark beneath the car)
       v.pitch = M.damp(v.pitch, v.air ? v.pitch : pt - M.clamp((v.v - (v._lv || 0)) / Math.max(dt, 1e-3), -20, 20) * 0.004, 10, dt);
-      v.roll = M.damp(v.roll, v.air ? v.roll : rl - v.v * yawRate * 0.012, 10, dt);
+      v.roll = M.damp(v.roll, v.air ? v.roll : rl - M.clamp(v.v * yawRate * 0.012, -0.12, 0.12), 10, dt);
       if (hf < W.water - 0.35 && hr < W.water - 0.35) { v.dead = true; v.v = 0; if (v.driver) { RP.emit('callout', 'Flooded'); V.exit(v.driver); } }
     }
     v._lv = v.v;

@@ -68,7 +68,7 @@
   B.reset = function () {
     B.lite = RP.R.qname === 'low';   // the makers of small things give Low plainer shapes: the same places, fewer triangles
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
+    B.crowns = {}; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
@@ -271,6 +271,22 @@
     return R;
   };
 
+  // ------------------------------------------------------------------ crowns, for the guards' eyes
+  // How many metres of leaves lie on the line between two points (guards who have not noticed you yet can't see through
+  // them, just as you can't: see AI's canSee). Crowns are ellipsoids (B.crowns, written by flora.js): near enough for this.
+  B.leavesBetween = function (x0, y0, z0, x1, y1, z1) {
+    var dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, L = Math.sqrt(dx * dx + dy * dy + dz * dz), n = Math.ceil(L / 4), seen = [], sum = 0, last = '';
+    for (var i = 0; i <= n; i++) {
+      var k = Math.floor((x0 + dx * i / n) / 8) + '|' + Math.floor((z0 + dz * i / n) / 8), l = k !== last && B.crowns[k]; last = k; if (!l) continue;
+      for (var j = 0; j < l.length; j++) {
+        var e = l[j]; if (seen.indexOf(e) >= 0) continue; seen.push(e);
+        var ox = (x0 - e[0]) / e[3], oy = (y0 - e[1]) / e[4], oz = (z0 - e[2]) / e[5], ux = dx / e[3], uy = dy / e[4], uz = dz / e[5];
+        var a = ux * ux + uy * uy + uz * uz, b = ox * ux + oy * uy + oz * uz, c = ox * ox + oy * oy + oz * oz - 1, q = b * b - a * c; if (q <= 0) continue;
+        q = Math.sqrt(q); sum += Math.max(0, Math.min(1, (-b + q) / a) - Math.max(0, (-b - q) / a)) * L;
+      }
+    }
+    return sum;
+  };
   // ------------------------------------------------------------------ ground shade (one InstancedMesh per chunk)
   // A soft dark patch on the ground under a tree, a parasol, a table, a parked car: what makes things stand on the
   // ground where the sun's shadow map does not reach (everywhere on Low, beyond about 34 m on the other presets).

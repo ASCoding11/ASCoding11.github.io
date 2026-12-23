@@ -132,7 +132,7 @@
         var lv = Math.min((p.max || 1) + (EXTRA_KIND[p.kind] ? D.EXTRA : 0), Math.floor(num(v[0], 0))), paid = num(v[1], 0);
         if (lv > 0 || paid > 0) f.pads[p.id] = { lv: lv, paid: Math.min(paid, padCostAt(p, lv)) };
       });
-      S = f; core.S = S;
+      S = f; core.S = S; revBuckets.length = 0; revAcc = 0;
       if (!(o.bal >= 2)) oldPrices();
       // Bigger Yards may not be on yet when a save loads (signed out, a new browser): keep what its double piles held
       var full = 2 / storeMult();
@@ -354,14 +354,14 @@
     // where helpers stand to hand things over, so they line up next to a spot instead of piling onto it:
     // an arc round a machine's drop or pick-up spot (side: the angle of its middle), and a row beside the market shelf
     function arcSpot(pt, k, n, side, fork) {
-      var a = fork ? side - (0.75 + 0.75 * k) : side + ((k % n) - (n - 1) / 2) * (2.4 / n), r = fork ? 2.3 : 1.3 + 0.55 * (Math.floor(k / n) % 2);
+      var a = fork ? side - (0.75 + 0.75 * k) : side + ((k % n) - (n - 1) / 2) * (2.4 / n), r = fork ? 2.3 : 1.3 + 0.55 * (Math.floor(k / n) % 3);   // (three rows: a full valley has 18 lumberjacks)
       return [pt[0] + Math.cos(a) * r, pt[1] + Math.sin(a) * r];
     }
     function shelfSpot(h) {
       if (h.role === 'fork') return [5.3 - 1.5 * Math.floor(h.n / 2), 5.9 + 1.7 * (h.n % 2)];
       return [7.3 - 0.62 * (h.n % 5), 4.75 + 0.6 * (Math.floor(h.n / 5) % 2)];
     }
-    core.shelfSpot = shelfSpot;
+    core.shelfSpot = shelfSpot; core.arcSpot = arcSpot;
 
     // ------------------------------------------------------------------ helpers (hired on pads)
     function spawnAt(w) {
@@ -1012,7 +1012,13 @@
       return out;
     };
     core.woodsOn = woodsOn;
-    core.income = function () { if (!revBuckets.length) return 0; var s = 0; for (var i = 0; i < revBuckets.length; i++) s += revBuckets[i]; return s / revBuckets.length; };
+    // the last minute's sales, a second. Just after a save loads that minute isn't there yet, so the saved average (S.inc)
+    // stands in for the seconds that are missing: a camp that was earning doesn't come back at $0/s
+    core.income = function () {
+      var n = revBuckets.length, s = 0; for (var i = 0; i < n; i++) s += revBuckets[i];
+      if (n < 60 && S.incT > n) return (s + S.inc * (60 - n)) / 60;
+      return n ? s / n : 0;
+    };
 
     // ------------------------------------------------------------------ where to go next (the arrow on the ground, and the test bot)
     function deliverDest(stack) {
@@ -1067,6 +1073,9 @@
       var sl = core.slackers(), sb = null, sd = 1e9;
       sl.forEach(function (i) { var h = H[i], on = false; H.forEach(function (o) { if (o.role === 'boss' && o.tgt === i) on = true; }); if (on) return; var d = dist(P.x, P.z, h.x, h.z); if (d < sd) { sd = d; sb = { kind: 'wake', h: i, x: h.x, z: h.z }; } });
       if (sb) return sb;
+      // the first trip goes one step at a time, in the order the goal pill says it: wait for the planks, then sell them
+      if (S.tut === 2 && free > 0 && S.sts.saw.out.length + S.sts.saw.inq.length > 0) return { kind: 'out', st: 'saw', x: D.STATIONS.saw.out[0], z: D.STATIONS.saw.out[1] };
+      if (S.tut === 3 && topIndex(P.stack, D.MARKET.take) >= 0) return { kind: 'sell', x: D.MARKET.sell[0], z: D.MARKET.sell[1] };
       // a pad you can finish now (the cheapest)
       // (builds, helpers and new areas first; an upgrade only while it is cheap next to the next of those)
       var best = core.nextPad(true);
@@ -1107,7 +1116,7 @@
     }
     core.goal = function () {
       var g = plan();
-      if (held && !g.here && !FIRST[g.kind] && !sameGoal(g, held) && dist(S.p.x, S.p.z, held.x, held.z) > 1.2 && stillGood(held)) return held;
+      if (held && !g.here && !FIRST[g.kind] && S.tut !== 2 && S.tut !== 3 && !sameGoal(g, held) && dist(S.p.x, S.p.z, held.x, held.z) > 1.2 && stillGood(held)) return held;
       if (g.here || g.kind === 'wait') held = null; else if (!held || !sameGoal(g, held)) { held = g; heldT = S.playTime; }
       return g;
     };
@@ -1117,8 +1126,11 @@
     function isKey(p) { return !p.max || p.max === 1 || p.kind === 'lodge' || HIRE[p.kind] && padLv(p.id) === 0; }
     core.HIRE = HIRE;
     core.isKey = isKey;
-    // the pad to point at: with afford, one you can pay off now (else null); without, the next key pad to save for
-    core.nextPad = function (afford) {
+    // THE NEXT PAD, one answer for the goal pill and for the arrow, so the words and the arrow never name two different
+    // things: a build, helper or area you can pay for now; else an upgrade that is cheap next to the next of those, or
+    // that is all there is within a few minutes' saving (once a new camp would double your sales that is the better thing
+    // to do, and dear upgrades only put the next big one off); else the next build, helper or area to save for.
+    function cheapest() {
       var key = null, up = null;
       D.PADS.forEach(function (p) {
         if (!padVisible(p)) return;
@@ -1126,13 +1138,52 @@
         if (isKey(p)) { if (!key || left < key.left) key = { p: p, left: left }; }
         else if (!up || left < up.left) up = { p: p, left: left };
       });
-      if (!afford) return key ? key.p : up ? up.p : null;
+      return { key: key, up: up };
+    }
+    // more than about four minutes' income away
+    core.farOff = function (left) { return left - S.cash > Math.max(80, core.income() * 240); };
+    core.aim = function () {
+      var c = cheapest(), key = c.key, up = c.up;
       if (key && key.left <= S.cash) return key.p;
-      if (up && up.left <= S.cash && (!key || up.left <= key.left * 0.3)) return up.p;
-      return null;
+      if (up && (!key || up.left <= key.left * 0.3 || up.left < key.left && core.farOff(key.left) && core.legacyBoost() < 1)) return up.p;
+      return key ? key.p : null;
+    };
+    // with afford: the next pad if you can pay it off now, else null (what the arrow leads to); without: the next build,
+    // helper or area to save for, whatever upgrades come before it
+    core.nextPad = function (afford) {
+      if (afford) { var a = core.aim(); return a && core.padLeft(a.id) <= S.cash ? a : null; }
+      var c = cheapest(); return c.key ? c.key.p : c.up ? c.up.p : null;
     };
 
-    // the visible pad with the least left to pay (the goal pill falls back to it when the next big thing is far off)
+    // WHAT THE NEXT LEVEL OF A PAD ADDS, worked out from the real numbers (the same rule before and after the level), for
+    // the words by the pad and in the Crew panel (game.js padDesc): n in percent, or in pieces for the loads
+    core.adds = function (id) {
+      var p = PAD[id], lv = padLv(id), was = S.pads[id];
+      function more(f) { var a = f(); S.pads[id] = { lv: lv + 1, paid: 0 }; var b = f(); if (was) S.pads[id] = was; else delete S.pads[id]; return [a, b]; }
+      function pc(f) { var r = more(f); return Math.round((r[1] / r[0] - 1) * 100); }
+      function plus(f) { var r = more(f); return r[1] - r[0]; }
+      function rate(f) { return pc(function () { return 1 / f(); }); }
+      switch (p.kind) {
+        case 'pack': return { n: plus(stackCap) };
+        case 'axe': return { n: pc(dmg) };
+        case 'boots': return { n: pc(moveSpeed) };
+        case 'spd': return { n: pc(function () { return stRate(p.st); }) };
+        case 'till': return { n: rate(function () { return serveTime(-1); }) };
+        case 'sign': case 'ads': return { n: rate(arriveEvery) };
+        case 'price': case 'kiln': case 'lodge': return { n: pc(priceMult) };
+        case 'carve': return { n: pc(function () { return saleValue(['furn', 1]); }) };
+        case 'nursery': return { n: rate(function () { return regrow(D.SPECIES.pine); }) };
+        case 'crew': return { n: pc(crewMult), m: plus(helperCap) };
+        case 'bags': return { n: plus(helperCap) };
+        case 'trees': return { n: D.TREES.filter(function (t) { return t.req === id; }).length };
+        case 'op': return { n: Math.round((D.OP.speed - 1) * 100), m: Math.round((D.OP.value - 1) * 100) };
+        case 'fork': return { n: D.HELPER.forkCap };
+        case 'build': return { n: D.KINDS.furn.mult / D.KINDS.plank.mult };
+      }
+      return {};
+    };
+
+    // the visible pad with the least left to pay
     core.cheapPad = function () { var best = null, bl = Infinity; D.PADS.forEach(function (p) { if (!padVisible(p)) return; var l = core.padLeft(p.id); if (l < bl) { bl = l; best = p; } }); return best; };
 
     // ------------------------------------------------------------------ Legacy (prestige)

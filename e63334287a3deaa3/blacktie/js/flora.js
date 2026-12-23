@@ -553,9 +553,16 @@
   function list(kind) { return Q[kind] || (Q[kind] = { r: [], c: [], m: /patch|face|stone/.test(KIND[kind][0]) ? [] : null, k: [] }); }
   // tint: [r, g, b] times the plant's own colours
   F.plant = function (kind, x, y, z, yaw, s, sy, tint) {
-    var l = list(kind); s = s || 1; l.r.push(x, y, z, Math.cos(yaw) * s, Math.sin(yaw) * s, s * (sy || 1)); l.k.push(s);
+    var l = list(kind), h; s = s || 1; h = s * (sy || 1); l.r.push(x, y, z, Math.cos(yaw) * s, Math.sin(yaw) * s, h); l.k.push(s);
     if (tint) l.c.push(tint[0], tint[1], tint[2]); else l.c.push(1, 1, 1);
+    var c = CROWN[kind]; if (c && c[1] * s > 0.7 && c[2] * h > 0.45) crown([x, y + c[0] * h, z, c[1] * s, c[2] * h, c[1] * s]);
   };
+  // the leaves nobody sees through (build.js, B.leavesBetween), as measured on the plants above: how high their middle is,
+  // how far they reach across and up; kept by 8 m squares
+  var CROWN = { pine: [10.6, 3.9, 1.2], cypress: [5, 1, 4.9], lemon: [2.15, 1.3, 1.1], olive: [2.85, 1.8, 1.05], lentisk: [0.5, 1.05, 0.62], arbutus: [0.75, 1.08, 0.8], oleander: [1, 1.05, 0.95] };
+  function crown(e) {
+    var C = RP.B.crowns, i, j, k; for (i = Math.floor((e[0] - e[3]) / 8); i <= Math.floor((e[0] + e[3]) / 8); i++) for (j = Math.floor((e[2] - e[5]) / 8); j <= Math.floor((e[2] + e[5]) / 8); j++) { k = i + '|' + j; (C[k] = C[k] || []).push(e); }
+  }
   // a patch: middle (x, y, z), facing (nx, ny, nz), w by h metres, d how far it stands out
   F.patch = function (kind, x, y, z, nx, ny, nz, w, h, d, tint) {
     var l = list(kind), ln = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1, ax, az, r; nx /= ln; ny /= ln; nz /= ln;

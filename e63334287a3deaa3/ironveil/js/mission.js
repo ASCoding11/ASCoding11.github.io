@@ -64,7 +64,7 @@
     if (def.intro) def.intro(M); };
 
   /* a checkpoint: what is done so far, where to come back in, and the mission's own state */
-  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; keep(); };      // (a moment later the HUD says so)
+  M.checkpoint = (pos) => { cp = { ids: MO.level.targets.filter((q) => q.planted && q.destroyed).map((q) => q.id), pos: pos, st: Object.assign({}, st) }; cpT = 1.8; if (!MO.mp) MO.player.mend(); keep(); };      // (a moment later the HUD says so)
   /* the last checkpoint is also kept in the save (`cp`), so a reload, a closed lid or Quit does not lose the mission: the
      title then offers Continue. One is kept, whichever mission it is from; the next one made replaces it, and finishing
      that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():

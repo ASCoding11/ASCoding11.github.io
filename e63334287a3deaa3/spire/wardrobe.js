@@ -50,7 +50,7 @@ function dress(av, kit, color) {
     av.__wrWrapped = true;
     const sc = av.setColor, sh = av.setHat;
     av.setColor = function (c) { sc.call(av, c); if (av.__wr && av.__wr.o) BF.dress(av, av.__wr.o, c); };
-    av.setHat = function (id, f) { sh.call(av, id, f); if (av.__wr && av.__wr.o) BF.dress(av, av.__wr.o, av.color, { layer: av.layer }); hatVis(av); };
+    av.setHat = function (id, f) { sh.call(av, id, f); hatVis(av); };
   }
   BF.dress(av, o, color || av.color, { layer: av.layer });
   hatVis(av);

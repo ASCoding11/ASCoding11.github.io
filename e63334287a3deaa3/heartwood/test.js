@@ -669,9 +669,11 @@ test('hooks: addBoost, cashFor, grant, skipTime, redeem', () => {
   near(c.paidMult(), 2); near(c.saleValue(['plank', 1]), 3 * 2);
   run(c, 121); assert.ok(!c.S.boosts.b, 'ran out');
   near(c.cashFor(60), 60 * 0.5, 1e-9, 'a fresh camp still gets something');
-  // a cash pack's worth: this camp's average over five minutes of play, so the figure barely moves while it is read
-  const q = fresh(); q.setPerks({}); bot(q, 900); const a0 = q.cashFor(1800); let lo = a0, hi = a0; for (let i = 0; i < 30; i++) { bot(q, 1); const v = q.cashFor(1800); lo = Math.min(lo, v); hi = Math.max(hi, v); }
-  assert.ok(lo > a0 * 0.9 && hi < a0 * 1.15, 'within 30 s: ' + (lo / a0).toFixed(2) + ' to ' + (hi / a0).toFixed(2));
+  // a cash pack's worth: this camp's average over five minutes of play, so the figure usually barely moves while it is
+  // read (a new wood or machine does move it: so look at 30 half minutes, not at one that may or may not have such a jump)
+  const q = fresh(), moves = []; q.setPerks({}); bot(q, 600);
+  for (let w = 0; w < 30; w++) { const a0 = q.cashFor(1800); let lo = a0, hi = a0; for (let i = 0; i < 30; i++) { bot(q, 1); const v = q.cashFor(1800); lo = Math.min(lo, v); hi = Math.max(hi, v); } moves.push(Math.max(hi / a0, a0 / lo)); }
+  moves.sort((x, y) => x - y); assert.ok(moves[15] < 1.15 && moves[29] < 1.5, 'within 30 s: usually x' + moves[15].toFixed(2) + ', at most x' + moves[29].toFixed(2));
   q.S.run = 1e8; q.doLegacy(); near(q.cashFor(60), 30, 1e-9, 'a new camp starts from nothing, whatever the last one earned');
   assert.ok(!fresh().settled()); assert.ok(q.settled(), 'no offers in the first minutes of a first camp');
   const run0 = c.S.run; near(c.grant(500, 'cash15'), 500); near(c.S.cash, 500); assert.strictEqual(c.S.run, run0, 'grants never count toward Legacy');
@@ -823,6 +825,97 @@ test('what is selling: the newest wood takes most of the sales soon after it ope
   assert.ok(sh[0].share > 0.6, 'oak share five minutes after the forest opens: ' + sh[0].share.toFixed(2));
   near(sh.reduce((a, x) => a + x.share, 0), 1, 0.01);
   const p = c.cheapPad(); assert.ok(p && c.padVisible(p)); c.visiblePads().forEach(q => assert.ok(c.padLeft(q.id) >= c.padLeft(p.id)));
+});
+
+test('the goal pill and the arrow say the same: following the arrow, money only ever goes to the pad the pill names', () => {
+  // the pill (game.js updateGoal) must use the very pad the arrow leads to
+  const src = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), pill = src.slice(src.indexOf('function updateGoal()'), src.indexOf('// labels over the pads'));
+  const named = c => /core\.aim\(\)/.test(pill) ? c.aim() : c.nextPad(false);
+  const c = fresh(); let paid = 0, other = [], flips = 0, last = null, bought = true;
+  for (let i = 0; i < 18000; i++) {
+    const p = named(c), cash = c.S.cash; if (p && last && p.id !== last && !bought) flips++; if (!p || p.id !== last) bought = false; last = p && p.id;
+    let banked = false; bot(c, 0.1, e => { if (e.e === 'unlock') bought = true; if (e.e === 'bank') banked = true; });
+    if (c.S.cash < cash - 1e-9 && !banked) { paid++; const at = c.padAt(); if (p && at && at.id !== p.id) other.push((i / 600).toFixed(1) + ' min: pill ' + p.id + ', paid ' + at.id); }
+  }
+  assert.ok(paid > 100, 'paid ' + paid); assert.ok(other.length < paid * 0.02, other.length + ' of ' + paid + ' payments went elsewhere: ' + other.slice(0, 4).join('; '));
+  assert.ok(/Start a new camp'\); sub = t\('Purple button under your cash/.test(pill), 'and a new camp says where to start it');
+  assert.ok(flips <= 12, 'the pill changed its mind ' + flips + ' times in 30 minutes with nothing bought');
+});
+
+test('the first trip: the arrow and the words go one step at a time', () => {
+  const c = fresh(), WANT = { 0: ['tree'], 1: ['tree', 'in'], 2: ['out', 'in'], 3: ['sell', 'out'], 4: ['cash', 'sell'] }, off = {}; let t = 0;
+  while (c.S.tut < 5 && t < 120) { const g = c.goal(), k = c.S.tut; if (!WANT[k].includes(g.kind)) off[k + ' ' + g.kind] = (off[k + ' ' + g.kind] || 0) + 0.1; bot(c, 0.1); t += 0.1; }
+  assert.ok(c.S.tut >= 5, 'the first trip is done in ' + t.toFixed(0) + ' s'); assert.deepStrictEqual(off, {}, 'seconds the arrow led somewhere the words did not say');
+  // and while the arrow still leads to trees the pill does not say "bring the logs"; with too little cash it does not say "stand on a pad"
+  const src = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'); assert.ok(/s\.tut === 1 && W\.goal && W\.goal\.kind === 'tree'/.test(src)); assert.ok(/s\.tut === 5\)[\s\S]{0,260}s\.cash >= nl/.test(src));
+});
+
+test('you are never lost behind something tall: every building and tree is drawn before your outline, and you always have one', () => {
+  const src = require('fs').readFileSync(__dirname + '/js/world.js', 'utf8').replace(/\/\/.*$/gm, '');
+  // made with tall(...) (or added to the scene with it), wherever they are made, looks included
+  ['M.market(', 'M.counter(', 'M.tree(', 'M.lodge('].forEach(k => src.split(k).slice(0, -1).forEach((b, i) => assert.ok(/tall\($/.test(b), k + ' number ' + (i + 1) + ' is not marked tall')));
+  assert.ok(/function stationG[^\n]*scene\.add\(tall\(g\)\)/.test(src), 'the sawmill and the workshop'); assert.ok(/M\.greenhouse[\s\S]{0,300}scene\.add\(tall\(g\)\)/.test(src), 'the small buildings');
+  const you = src.match(/player = [^;]*M\.person\([^;]*;/g); assert.ok(you.length >= 2); you.forEach(l => assert.ok(/player = ghost\(M\.person/.test(l), l));
+  assert.ok(/depthFunc: THREE\.GreaterDepth/.test(src));
+});
+
+test('the bouncing arrow never covers words: over Collect! and over a pad it is part of the label', () => {
+  const src = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), at = src.slice(src.indexOf("label('z-cash'"), src.indexOf("label('z-cash'") + 160), free = src.slice(src.lastIndexOf('if (', src.indexOf("label('beacon'")), src.indexOf("label('beacon'"));
+  assert.ok(/class="beacon"/.test(at), 'Collect! carries the arrow itself'); assert.ok(/gl\.kind !== 'pad'/.test(free) && /gl\.kind === 'cash'/.test(free), 'and the loose arrow stays away');
+});
+
+test('every pad says what it does, with the real numbers, in English and Spanish', () => {
+  const src = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), es = require('fs').readFileSync(__dirname + '/es.js', 'utf8');
+  const DOES = eval('(' + src.slice(src.indexOf('var DOES = ') + 11, src.indexOf('};', src.indexOf('var DOES = ')) + 1) + ')'), c = fresh();
+  D.PADS.forEach(p => {
+    if (p.kind === 'area' || p.kind === 'wood') return;   // these name the wood they bring (woodLine)
+    const line = DOES[p.kind] || DOES[p.kind + ' ' + p.st]; assert.ok(line, p.id + ' has no line'); assert.ok(es.includes("'" + line + "'"), 'no Spanish for: ' + line);
+    const a = c.adds(p.id); (line.match(/\{\w\}/g) || []).forEach(k => assert.ok(a[k[1]] > 0, p.id + ' ' + k + ': ' + a[k[1]]));
+  });
+  assert.ok((src.match(/padDesc\(p\)/g) || []).length >= 3, 'by the pad and in the Crew panel');
+  assert.ok(/under = told && !low && s\.p\.z < p\.z \+ 1\.3/.test(src) && /\.plab\.under\{transform:translate\(-50%,0\)\}/.test(require('fs').readFileSync(__dirname + '/index.html', 'utf8')), 'the words go under the pad you stand on, not over you');
+  // the numbers are what buying the level really does, and asking changes nothing
+  open(c, ['jack1', 'carry']); c.S.pads.price = { lv: 9, paid: 3 }; c.S.pads.saw = { lv: 4, paid: 0 }; c.S.pads.pack = { lv: 2, paid: 0 };
+  const was = JSON.stringify(c.S.pads), check = (id, f) => { const n = c.adds(id).n, a = f(), q = c.S.pads[id]; assert.strictEqual(JSON.stringify(c.S.pads), was); c.S.pads[id] = { lv: (q ? q.lv : 0) + 1, paid: 0 }; const b = f(); if (q) c.S.pads[id] = q; else delete c.S.pads[id]; return [n, a, b]; };
+  let [n, a, b] = check('price', () => c.saleValue(['plank', 1])); near(n, (b / a - 1) * 100, 0.5); [n, a, b] = check('saw', () => c.stRate('saw')); near(n, (b / a - 1) * 100, 0.5);
+  [n, a, b] = check('pack', () => c.stackCap()); near(n, b - a); [n, a, b] = check('boots', () => c.moveSpeed()); near(n, (b / a - 1) * 100, 0.5); [n, a, b] = check('till', () => 1 / c.serveTime(-1)); near(n, (b / a - 1) * 100, 0.5);
+  assert.strictEqual(JSON.stringify(c.S.pads), was);
+});
+
+test('pads and spots can be told apart from across the camp: a picture on every pad, and Serve and Cash have different signs', () => {
+  const src = require('fs').readFileSync(__dirname + '/js/world.js', 'utf8'), at = src.indexOf('var PICT = '); assert.ok(at > 0, 'the pads have pictures');
+  const PICT = eval('(' + src.slice(at + 11, src.indexOf('};', at) + 1) + ')'); D.PADS.forEach(p => assert.ok(PICT[p.kind + ' ' + p.st] || PICT[p.kind] || PICT[p.area || p.id], p.id + ' has no picture'));
+  const sign = v => src.match(new RegExp('var ' + v + " = M\\.zone\\('([^']+)'"))[1]; assert.notStrictEqual(sign('zSell'), sign('zCash'));
+});
+
+test('Spanish: the crew has one name everywhere (the word on the ground, the panel, the upgrades), and nothing is left in English', () => {
+  const es = require('fs').readFileSync(__dirname + '/es.js', 'utf8'), src = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8');
+  assert.ok(/'CREW': 'EQUIPO'/.test(es) && !/cuadrilla/i.test(es)); const miss = [];
+  for (const m of src.matchAll(/\bt\((?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) { const s = m[1] || m[2]; if (!es.includes("'" + s + "':") && !es.includes('"' + s + '":')) miss.push(s); }
+  D.PADS.concat(D.AREAS, D.LUP).forEach(p => [p.name, p.desc].forEach(s => { if (s && !es.includes("'" + s + "'")) miss.push(s); }));
+  assert.deepStrictEqual(miss, []);
+});
+
+test('a full crew does not stand inside itself: every lumberjack has a spot of their own at the sawmill', () => {
+  const c = fresh(), n = D.PADS.filter(p => p.kind === 'jack').reduce((a, p) => a + p.max, 0), at = []; assert.strictEqual(n, 18);
+  assert.ok(/arcSpot\(to, ji, 6, Math\.PI\)/.test(require('fs').readFileSync(__dirname + '/js/core.js', 'utf8')));
+  for (let i = 0; i < n; i++) at.push(c.arcSpot(D.STATIONS.saw.in, i, 6, Math.PI));
+  at.forEach((a, i) => at.slice(0, i).forEach((b, j) => assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.45, 'numbers ' + j + ' and ' + i + ' share a spot')));
+});
+
+test('once a new camp would double your sales the arrow stops buying dear upgrades that only put the next big thing off', () => {
+  const c = fresh(); open(c, ['trees1', 'jack1', 'carry', 'forest', 'workshop', 'cashier', 'sawyer', 'crafter', 'foreman', 'hills', 'fork', 'nursery', 'coffee']); c.S.stats.sold = 1;
+  D.PADS.forEach(p => { if ((p.max || 1) > 1 && c.padVisible(p)) c.S.pads[p.id] = { lv: p.max, paid: 0 }; }); c.S.pads.saw = { lv: 20, paid: 0 };   // left: saw speed ($2.4M) and the cherry trees ($4M)
+  const up = c.padLeft('saw'), key = c.nextPad(false); assert.strictEqual(key.id, 'cherry'); assert.ok(up < c.padLeft('cherry') && up > c.padLeft('cherry') * 0.3); c.S.cash = 0;
+  c.S.run = 0; assert.ok(c.legacyBoost() < 1); assert.strictEqual(c.aim().id, 'saw', 'something near to aim for'); c.S.run = 1e9; assert.ok(c.legacyBoost() >= 1); assert.strictEqual(c.aim().id, 'cherry');
+});
+
+test('income after a load: a camp that was earning comes back with its income, not $0/s; a new one starts at 0', () => {
+  const a = fresh(); a.setPerks({}); bot(a, 700); const was = a.income(), avg = a.S.inc; assert.ok(was > 5 && avg > 5);
+  const b = make(); assert.ok(b.load(JSON.parse(JSON.stringify(a.save()))));
+  near(b.income(), avg, 1e-6, 'the saved average stands in until there is a minute of sales'); bot(b, 5); assert.ok(b.income() > avg * 0.5, 'five seconds in: ' + b.income().toFixed(1) + ' of ' + avg.toFixed(1));
+  bot(b, 70); assert.ok(b.income() > 0); const c = fresh(); near(c.income(), 0); assert.ok(b.load(JSON.parse(JSON.stringify(c.save())))); near(b.income(), 0, 1e-9, 'loading a new camp over an old one leaves nothing of the old');
+  a.S.run = 1e8; a.doLegacy(); near(a.income(), 0, 1e-9, 'a new camp starts from nothing');
 });
 
 test('big orders: one is always finished within a visit, however far off the next pad is; it pays a bonus, and is saved', () => {

@@ -81,7 +81,7 @@
     RP.Vehicles.spawn('spider', r.x, r.z, r.yaw, '#1c2a3f', r.y); var p = RP.G.player, X = r.x + Math.cos(r.yaw) * 2.2 - Math.sin(r.yaw) * 0.6, Z = r.z - Math.sin(r.yaw) * 2.2 - Math.cos(r.yaw) * 0.6;
     p.pos.set(X, W.ground(X, Z, r.y + 1).y, Z); p.yaw = r.yaw; RP.Cam.reset(p);
   }
-  var DRIVE = { keys: 'F by the door. W and S drive, A and D steer, Space is the handbrake. The clock starts when you get in.', pad: 'Y by the door. The left stick drives and steers, A is the handbrake. The clock starts when you get in.', touch: 'Tap Drive by the door. The left thumb steers; Go and Brake are on the right. The clock starts when you get in.' };
+  var DRIVE = { keys: 'E by the door. W and S drive, A and D steer, Space is the handbrake. The clock starts when you get in.', pad: 'Y by the door. The left stick drives and steers, A is the handbrake. The clock starts when you get in.', touch: 'Tap Drive by the door. The left thumb steers; Go and Brake are on the right. The clock starts when you get in.' };
 
   job({
     id: 'job-sprint', kind: 'Road run', title: 'Harbour Sprint', where: 'Amalfi to the viaduct', atmos: 'afternoon',
@@ -113,15 +113,15 @@
 
   job({
     id: 'job-launch', kind: 'Boat run', title: 'Launch Circuit', where: 'Amalfi harbour and bay', atmos: 'afternoon', water: true,
-    blurb: 'Take the launch from the pier, out round the buoys in the bay and back to the harbour mouth. The hull slides: turn early.',
-    start: { x: 34, z: 46, y: 2.2, yaw: -0.5 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [67, 78, 105],
+    blurb: 'Take the launch from the pier, out round the buoys in the bay and back past the harbour mouth. The hull slides: turn early.',
+    start: { x: 33.2, z: 43, y: 2.2, yaw: 0 }, alert: false, loadout: { corsa: 30, _start: 'corsa' }, medals: [60, 70, 95],
     setup: function (m) {
-      m.gates = [[4, 60], [-26, 96], [0, 138], [70, 128], [130, 120], [180, 170], [120, 215], [40, 185], [-40, 205], [-90, 150], [-30, 100]].map(function (g, i, A) {
+      m.gates = /* round the end of the breakwater and back to it (the first course led through its stones) */ [[-24, 110], [12, 138], [112, 132], [156, 158], [118, 204], [40, 180], [-36, 194], [-80, 148], [-30, 104]].map(function (g, i, A) {
         var a = A[i - 1] || [30, 60], b = A[i + 1] || g, yaw = Math.atan2(b[0] - a[0], b[1] - a[1]); return { x: g[0], z: g[1], y: W.water, r: 9, o: gate(g[0], g[1], W.water, yaw, 8, true) }; });
       m.gi = 0; light(m);
     },
     steps: [
-      { text: 'Take the launch at the pier', sub: { keys: 'F beside it. The clock starts when you are aboard.', pad: 'Y beside it. The clock starts when you are aboard.', touch: 'Tap Drive beside it. The clock starts when you are aboard.' }, at: V(30, 52, 1.5), check: function () { var v = RP.G.player.vehicle; return !!(v && v.ty.water); } },
+      { text: 'Take the launch at the pier', sub: { keys: 'E beside it. The clock starts when you are aboard.', pad: 'Y beside it. The clock starts when you are aboard.', touch: 'Tap Drive beside it. The clock starts when you are aboard.' }, at: V(30.6, 52, 1.5), check: function () { var v = RP.G.player.vehicle; return !!(v && v.ty.water); } },
       { text: 'Steer between the buoys', sub: 'The gold pair is next', enter: begin, check: function (m, dt) { return gates(m, dt, '{n} of {m} pairs'); } }
     ]
   });
@@ -175,7 +175,7 @@
         var p = RP.G.player, best = null, bd = 1e9; tick(m);
         m.cases.forEach(function (c) { if (c.got) return; var d = Math.hypot(c.x - p.pos.x, c.z - p.pos.z); if (d < 1.7 && Math.abs(c.y - p.pos.y) < 2 && p.alive && !p.vehicle) { c.got = true; c.o.visible = false; m.got++; RP.Audio.ui('ok'); RP.HUD.objective('Find the three cases', RP.t('{n} of 3', { n: m.got })); return; } if (d < bd) { bd = d; best = c; } });
         RP.G.objPos = best ? (RP.G.objPos || new T.Vector3()).set(best.x, best.y + 1, best.z) : null; return m.got === 3; } },
-      { text: 'Leave on the launch', sub: 'It is at the pier', at: V(30, 52, 1.5), check: function (m) { tick(m); var v = RP.G.player.vehicle; return !!(v && v.ty.water); } }
+      { text: 'Leave on the launch', sub: 'It is at the pier', at: V(30.6, 52, 1.5), check: function (m) { tick(m); var v = RP.G.player.vehicle; return !!(v && v.ty.water); } }
     ]
   });
 })();
