@@ -5,5 +5,5 @@ for (const n of (env.PLACES || 'times,village,ues').split(',')) {
   await ev(async ([x, z, side]) => {
     const e = RP.Roads.near(x, z, 90).map(o => o.e).filter(e => e.kind === 'street' && e.ok && e.L > 60)[0], a = RP.Roads.at(e, 16, side ? -(e.wl + 1.6) : e.wr + 1.6); await __RP__.go(a.x, a.z, a.yaw); }, [...ALL[n], +(env.SIDE || 0)]);
   for (let i = 0; i < SEC; i++) await ev(() => __RP__.sim(60)); await ev(() => { const h = document.getElementById('hud'); if (h) h.style.opacity = 0; });
-  const s = await ev(() => { const s = __RP__.state(); return `${RP.Roads.corner(s.pos[0], s.pos[2])}: ${s.calls} calls, ${Math.round(s.tris / 1000)}k tris, ${RP.Traffic.cars.length} cars, parked ${RP.Parked ? RP.Parked.n() : ''}, people ${RP.Peds ? RP.Peds.n() : RP.G.civilians.length}`; }); log(n, s); await shot(n);
+  const s = await ev(() => { const s = __RP__.state(); return `${RP.Roads.corner(s.pos[0], s.pos[2])}: ${s.calls} calls, ${Math.round(s.tris / 1000)}k tris, ${RP.Traffic.cars.length} cars, parked ${RP.Parked ? RP.Parked.shown : ''}, people ${RP.Peds ? RP.Peds.n() : RP.G.civilians.length}`; }); log(n, s); await shot(n);
 }
