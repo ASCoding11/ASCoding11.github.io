@@ -232,9 +232,15 @@
   }
   function sills(k, o, s) { o.forEach(function (q) { var r = q[2] / 2; if (q[4]) return; V.slab(k, q[0] - r - 0.12, q[0] + r + 0.12, q[1] - 0.15, q[1], 0.12, s, { under: true }); V.slab(k, q[0] - r - 0.12, q[0] + r + 0.12, q[1] + q[3], q[1] + q[3] + 0.26, 0.08, s, { under: true }); }); }
   var ayUp = [5.1, 8.2, 11.3].reduce(function (l, y) { return l.concat(row([1.25, 3.68, 6.1], y, 1.05, 1.85)); }, []), ayBay = row([1.13], 4.6, 1.15, 2.1).concat(row([1.13], 7.8, 1.15, 1.8));
+  // the back house, once the carpenter's shop of 1870, now two floors and low wings; and the low house along the west side of the court
+  var YB = [[1275.1, -363.5], [1297.7, -363.5]], ybO = [[2, 0.9, 1.7, 1.9], [5.2, 0, 1.2, 2.4, 'd'], [7.6, 0.8, 1.5, 2.1], [9.9, 0.8, 1.5, 2.1], [12.2, 0, 1.2, 2.4, 'd'], [15.4, 0.8, 1.9, 2.1], [19.9, 0.8, 1.8, 2.1]].concat(row([5.6, 8.2, 10.8, 13.4, 16], 5, 1.1, 1.7));
+  var YW = [[1271.05, -349.2], [1271.05, -360.6]], ywO = [[1.8, 0.8, 1.1, 1.7], [5, 0, 1.1, 2.3, 'd'], [8.2, 0.8, 1.6, 1.7]];
   L.add('amsterYard', {
-    x: 1273.5, z: -342, near: 110, local: true, cut: [[1274.5, -341.4, 1.5]],
+    x: 1273.5, z: -342, near: 110, local: true, cut: [[1274.5, -341.4, 1.5], [1286.2, -367.4, 1.5]],
     shell: function (k) {
+      k.prism(L.wound([1275.1, -363.9, 1297.7, -363.9, 1297.7, -367.4, 1275.1, -371]), 0, 4.5, 'smCourt', { top: 'gravel' }); k.prism(L.wound([1279.1, -363.9, 1292.6, -363.9, 1293.3, -368.1, 1279.1, -370.4]), 4.5, 8.1, 'smCourt', { top: 'gravel' });
+      var bl = V.front(k, YB[0], YB[1]), up = ybO.filter(function (q) { return q[1] > 4; }).map(function (q) { return [q[0] - 4].concat(q.slice(1)); }); yard(k, YB[0], YB[1], 0, 4.5, 'smCourt', ybO.filter(function (q) { return q[1] < 4; })); yard(k, [1279.1, -363.5], [1292.6, -363.5], 4.5, 8.1, 'smCourt', up); yard(k, YW[0], YW[1], 0, 3.85, 'smCourt', ywO);
+      k.at(); k.box(1270.85, -354.9, 0.5, 11.4, 3.7, 3.95, 'limeP', { plain: true, under: true, top: 'limeP' }); k.box(1289.4, -353.75, 16.4, 0.3, 0, 3, 'smCourt', { plain: true, top: 'limeP' }); k.box(1297.55, -358.6, 0.3, 9.8, 0, 3, 'smCourt', { plain: true, top: 'limeP' }); k.solid(1286.4, -367.2, 11.3, 3.6, 0, 4.5); k.solid(1289.4, -353.75, 8.2, 0.15, 0, 3); k.solid(1297.55, -358.6, 0.15, 4.9, 0, 3); k.solid(1270.85, -354.9, 0.25, 5.7, 0, 3.85);
       var px = AY.px, r = AY.pw, u = px - AY.w[0][0];
       yard(k, AY.w[0], AY.w[1], 0, 3.9, 'limeP', [[1.1, 0.15, 1, 2.6, 'd'], [2.9, 1, 1.15, 1.9], [u, 0, r * 2, AY.ph, 'oa']]); yard(k, AY.w[0], AY.w[1], 3.9, 14.3, 'smRed', ayUp);
       AY.bay.forEach(function (f, j) { yard(k, f[0], f[1], 0, 3.7, 'limeP', [[1.1, 0.5, 1.6, 2.6, 's']]); yard(k, f[0], f[1], 3.7, 10.6, 'smRed', ayBay); });
@@ -255,9 +261,13 @@
       [-1, 1].forEach(function (s) { V.fence(k, u + s * 1, -0.35, u + s * 1, -1.35, 0, 2.3, { gap: 0.16 }); });
       AY.bay.forEach(function (f) { var w = V.front(k, f[0], f[1]); V.slab(k, 0, w, 3.5, 3.85, 0.18, 'limeP', { under: true }); V.slab(k, 0, w, 10.2, 10.65, 0.25, 'limeP', { under: true }); sills(k, ayBay, 'limeP'); });
       V.front(k, AY.n[0], AY.n[1]); V.ivy(k, 5.6, 6.7, 0, 8, 3); V.ivy(k, 10, 13.5, 0, 6, 5); [6.4, 9.2].forEach(function (x, i) { V.lantern(k, x, 2.4, 0.3, 0.55, 'vIron'); });
-      // the court: slate walks round a bed of shrubs, two benches
-      k.at(1276.4, -355.5, 0); k.box(0, 0, 7, 12, 0, 0.05, 'slate', { plain: true, top: 'slate' }); k.box(0, -1, 3, 6, 0.05, 0.4, 'smCourt', { plain: true, top: 'hedge' }); [[-0.8, -3, 0.62, 1.3], [0.5, -2.1, 0.5, 1], [-0.4, -0.7, 0.7, 1.5], [0.8, 0.2, 0.55, 1.1], [-0.7, 1.2, 0.5, 1]].forEach(function (q, i) { k.lathe(q[0], q[1], [[q[2] * 0.6, 0.35], [q[2], 0.4 + q[3] * 0.45], [q[2] * 0.7, 0.4 + q[3] * 0.85], [0, 0.4 + q[3]]], 9, i % 2 ? 'smLeafB' : 'smLeafA'); });
-      [-1, 1].forEach(function (s) { k.box(s * 2.7, 1, 0.5, 1.6, 0.05, 0.48, 'vIron', { plain: true, top: 'vIron' }); k.solid(1276.4 + s * 2.7, -354.5, 0.25, 0.8, 0, 0.48); }); k.solid(1276.4, -356.5, 1.5, 3, 0, 0.9);
+      // the court: slate walks round a bed, two benches, ivy, a garden wall toward the neighbours' yards (the plants: YG, below)
+      k.at(); k.box(1284.3, -358.6, 26.6, 9.6, 0, 0.05, 'slate', { plain: true, top: 'slate' }); k.box(1276, -351.5, 9.6, 4.6, 0, 0.05, 'slate', { plain: true, top: 'slate' });
+      [[1276.4, -355.3, 3, 6], [1287.3, -356.6, 8.5, 2.4]].forEach(function (b) { k.box(b[0], b[1], b[2], b[3], 0.05, 0.3, 'smCourt', { plain: true, top: 'soil' }); k.solid(b[0], b[1], b[2] / 2, b[3] / 2, 0, 0.35); });
+      [[1273.4, -354.5], [1279.4, -354.5]].forEach(function (b) { k.box(b[0], b[1], 0.5, 1.6, 0.4, 0.48, 'vIron', { plain: true, under: true, top: 'vIron' }); [-0.65, 0.65].forEach(function (d) { k.box(b[0], b[1] + d, 0.4, 0.08, 0.05, 0.4, 'vIron', P0); }); k.solid(b[0], b[1], 0.25, 0.8, 0, 0.48); });
+      l = V.front(k, YB[0], YB[1]); sills(k, ybO, 'limeP'); V.slab(k, 4, 17.5, 7.75, 8.25, 0.25, 'limeP', { under: true }); V.ivy(k, 3.2, 4.8, 0, 7, 11); V.ivy(k, 12.6, 14.4, 0, 5.5, 12); [6.2, 11.2].forEach(function (x) { V.lantern(k, x, 2.4, 0.3, 0.55, 'vIron'); });
+      l = V.front(k, YW[0], YW[1]); sills(k, ywO, 'limeP'); V.ivy(k, 0.3, 3, 0, 3.6, 14); V.lantern(k, 6.2, 2.3, 0.3, 0.5, 'vIron');
+      V.front(k, [1281.3, -353.9], [1297.6, -353.9]); k.at(1289.4, -353.9, PI); V.ivy(k, -8, -3, 0, 2.9, 15); V.ivy(k, 1, 7.5, 0, 2.7, 16);
     }
   });
 
@@ -288,6 +298,54 @@
     detail: function (k) {
       var x = VC[0], z = VC[1], i; for (i = 0; i < 16; i++) { var a = (i + 0.5) * PI / 8; k.at(x + Math.sin(a) * 7.0, z + Math.cos(a) * 7.0, a); if (i % 2) { V.slab(k, -0.32, 0.32, 21.4, 26.4, 0.07, 'smBlack'); V.ring(k, 0, 26.4, 0.64, 0.2, 0.18, 'smVar', { n: 7 }); } [-1.25, 1.25].forEach(function (d) { V.slab(k, d - 0.12, d + 0.12, 19, 28.4, 0.12, 'smVar'); }); }
       E.front(k, 'w', 1437.2, 814.5); V.ring(k, 0, 8.5, 3, 0.35, 0.6, 'smVar', { n: 11, inner: false }); V.ring(k, 0, 8.5, 4.4, 0.3, 0.5, 'smVar', { n: 11, inner: false }); k.box(0, 1.6, 9, 3.2, 0, 0.18, 'granite', { plain: true, top: 'granite' }); k.box(0, 0.9, 7, 1.8, 0.18, 0.36, 'granite', { plain: true, top: 'granite' }); V.slab(k, -1.45, 1.45, 0.36, 3.6, 0.2, 'bronze', { z0: -0.1 }); V.slab(k, -0.03, 0.03, 0.4, 3.6, 0.22, 'smBlack', { z0: -0.1 });
+    }
+  });
+
+  // the plants of the yard: [plant, x, z, size, height of the ground, a tree]
+  var YG = [['cherry', 1276.4, -356.2, 6, 0.3, 1], ['cherry', 1289.5, -356.5, 5.2, 0.3, 1], ['bush', 1275.5, -353.4, 0.75, 0.3], ['box', 1277.2, -353.2, 0.7, 0.3], ['ivybed', 1276.2, -354.6, 1, 0.3], ['fern', 1277.3, -355.2, 0.9, 0.3], ['bedWhite', 1275.6, -357.4, 0.9, 0.3], ['bush', 1277.3, -357.6, 0.65, 0.3], ['fern', 1284, -356.6, 0.9, 0.3], ['bush', 1285.4, -356.9, 0.75, 0.3], ['bedWhite', 1286.8, -356.2, 0.9, 0.3], ['ivybed', 1288.2, -356.9, 1, 0.3], ['box', 1290.8, -356.4, 0.7, 0.3], ['box', 1271.7, -350.2, 0.6, 0.05], ['box', 1278.9, -362.9, 0.6, 0.05], ['box', 1288.9, -362.9, 0.6, 0.05]];
+  (L.before = L.before || []).push(function () {
+    function mine(t) { return t.tx === 5 && t.tz === -2 || t.tx === 4 && t.tz === -2; } function of(g, t) { return Math.floor(g[1] / 256) === t.tx && Math.floor(g[2] / 256) === t.tz; }
+    RP.City.on('tile', function (t) { if (!mine(t) || !RP.Pool || !RP.Flora || !RP.Flora.addTree) return; var M = YG.filter(function (g) { return of(g, t); }), A; if (!M.length) return; A = RP.Pool.set(); M.forEach(function (g) { var yaw = g[1] * 7.3 % 6.28; if (g[5]) RP.Flora.addTree(A, g[0], g[1], g[4], g[2], yaw, g[3]); else A.add(g[0], g[1], g[4], g[2], yaw, g[3], g[3]); }); RP.Pool.put('amster yard ' + t.k, A); });
+    RP.City.on('drop', function (t) { if (mine(t) && RP.Pool && RP.Pool.drop && YG.some(function (g) { return of(g, t); })) RP.Pool.drop('amster yard ' + t.k); });
+  });
+
+  // ------------------------------------------------------------------ 125 East 38th Street, on the corner of Lexington (1864, made over 1926-27 by Herbert Lucas; LP-2102 and its photograph of 2001):
+  // smooth pale stucco, a door under a broken pediment, tall arched windows either side, ovals above, and a low wing with a copper roof and one great bowed dormer
+  S('smPale', { wall: '#b5ae9f' }, 'smStucco');
+  var LU = [-4.7, 0.3, 4.9], lu = [
+    { f: ['s', 1030.6, 548.4], w: 15.2, h: { y: 12.6, s: 'smPale' }, o: [[LU[0], 1.5, 1.35, 2.9, 'a'], [LU[2], 1.5, 1.35, 2.9, 'a'], [LU[1], 0.3, 1.25, 2.9, 'd']].concat(row(LU, 6.5, 1.15, 2.1), row(LU, 10, 1.15, 1.6)) },
+    { f: ['e', 1038.2, 545], w: 6.8, h: { y: 12.6, s: 'smPale' }, o: [[-1.7, 1.5, 1.35, 2.9, 'a'], [1.7, 1.7, 1.2, 2.4]].concat(row([-1.7, 1.7], 6.5, 1.15, 2.1), row([-1.7, 1.7], 10, 1.15, 1.6)) },
+    { f: ['s', 1019.6, 548.4], w: 6.8, h: { y: 7.4, s: 'smPale' }, o: [[0, 1.4, 3, 2.5]] }];
+  function keyed(k, q) { V.slab(k, q[0] - q[2] / 2 - 0.2, q[0] + q[2] / 2 + 0.2, q[1] + q[3], q[1] + q[3] + 0.3, 0.08, 'smPale', { under: true }); V.slab(k, q[0] - 0.16, q[0] + 0.16, q[1] + q[3] - 0.02, q[1] + q[3] + 0.42, 0.15, 'smPale', { under: true }); V.slab(k, q[0] - q[2] / 2 - 0.14, q[0] + q[2] / 2 + 0.14, q[1] - 0.14, q[1], 0.14, 'smPale', { under: true }); }
+  L.add('e38_125', {
+    x: 1027, z: 545, near: 110, local: true, cut: [[1029.8, 546.7, 1.5]],
+    shell: function (k) {
+      var A = [1023, 541.6, 1038.2, 541.6, 1038.2, 548.4, 1023, 548.4], B = [1016.2, 541.6, 1023, 541.6, 1023, 548.4, 1016.2, 548.4], C = [1023, 541.6, 1038.2, 541.6, 1038.2, 546.6, 1033.2, 546.6, 1033.2, 547.6, 1027.8, 547.6, 1027.8, 546.7, 1023, 546.7];
+      k.prism(L.wound(A), 0, 12.6, 'smPale', { each: function (i, x0, z0, x1, z1) { return !(Math.abs(z0 - 548.4) + Math.abs(z1 - 548.4) < 0.1 || Math.abs(x0 - 1038.2) + Math.abs(x1 - 1038.2) < 0.1); } }); k.prism(L.wound(B), 0, 7.4, 'smPale', { each: function (i, x0, z0, x1, z1) { return Math.abs(z0 - 548.4) + Math.abs(z1 - 548.4) > 0.1; } });
+      lu.forEach(function (g) { wall(k, g.h, g); }); k.at(); k.cap(L.wound(A), 12.6, 'gravel'); k.prism(L.wound(C), 12.6, 16.4, 'smPale', { top: 'gravel' }); k.parapet(L.wound(A), 12.6, 1.1, 'smPale', 0.3); k.cornice(L.wound(A), 12.35, [[0, 0], [0.18, 0.1], [0.32, 0.4], [0, 0.5]], 'smPale');
+      mans(k, [1016.2, 541.6, 1023, 548.4], 7.4, 10.2, 0.9, 'copper'); k.box(1025, 543, 1, 1.6, 16.4, 18.6, 'smPale', { plain: true }); k.box(1036.6, 543, 1.1, 2, 16.4, 19.4, 'smPale', { plain: true });
+      // the bowed dormer
+      E.front(k, 's', 1019.6, 548.4); k.box(0, -0.5, 3.6, 1.1, 6.2, 8.3, 'smPale', { plain: true }); k.face(-1.8, 0, 1.8, 0, 8.3, k.arch(1.8, 0, 3.6, 0, 10, 0.75), null, 'copper', { off: 0.06, noFoot: true });
+      k.at(); k.solid(1030.6, 545, 7.55, 3.35, 0, 12.6); k.solid(1019.6, 545, 3.4, 3.35, 0, 9.5);
+    },
+    detail: function (k) {
+      lu.forEach(function (g, n) {
+        E.front(k, g.f[0], g.f[1], g.f[2]); var w = g.w / 2, i; (n ? [[-w, w]] : [[-w, LU[1] - 1.2], [LU[1] + 1.2, w]]).forEach(function (a) { V.slab(k, a[0], a[1], 0, 1, 0.1, 'smPale'); V.slab(k, a[0], a[1], 1, 1.15, 0.16, 'smPale', { under: true }); }); V.slab(k, -w, w, 6, 6.3, 0.16, 'smPale', { under: true });
+        g.o.forEach(function (q) { if (q[4] === 'a') { V.ring(k, q[0], q[1] + q[3], q[2], 0.22, 0.1, 'smPale', { n: 9, inner: false, key: true }); [-1, 1].forEach(function (d) { V.slab(k, q[0] + d * 0.79 - 0.11, q[0] + d * 0.79 + 0.11, q[1], q[1] + q[3], 0.1, 'smPale'); }); V.fence(k, q[0] - 0.75, 0.12, q[0] + 0.75, 0.12, q[1] - 0.05, 0.8, { gap: 0.16 }); V.slab(k, q[0] - 0.9, q[0] + 0.9, q[1] - 0.16, q[1], 0.2, 'smPale', { under: true }); } else if (!q[4]) keyed(k, q); });
+        if (!n) {
+          for (i = -1; i < 2; i += 2) { V.disc(k, LU[1] + i * 2.45, 7.55, 0.42, 0.03, 'smPale'); var P = [], T = [], j; for (j = 0; j < 16; j++) { P.push([LU[1] + i * 2.45 + Math.cos(j * PI / 8) * 0.36, 7.55 + Math.sin(j * PI / 8) * 0.62, 0.1]); T.push([LU[1] + i * 2.45 + Math.cos(j * PI / 8) * 0.48, 7.55 + Math.sin(j * PI / 8) * 0.76, 0.07]); } k.poly(T, 'smPale', { n: [0, 0, 1] }); k.poly(P, 'winBig', { n: [0, 0, 1] }); }
+          // the door: flat pilasters, a broken pediment, a shield in the gap; a step; two lanterns
+          var d = LU[1]; [-0.95, 0.95].forEach(function (x) { V.slab(k, d + x - 0.24, d + x + 0.24, 0, 3.5, 0.24, 'smPale'); V.slab(k, d + x - 0.3, d + x + 0.3, 3.2, 3.5, 0.32, 'smPale', { under: true }); }); V.slab(k, d - 1.3, d + 1.3, 3.5, 4, 0.3, 'smPale', { under: true }); V.slab(k, d - 1.5, d + 1.5, 4, 4.15, 0.5, 'smPale', { under: true }); [-1, 1].forEach(function (q) { k.tube([[d + q * 1.5, 4.2, 0.3], [d + q * 1.05, 4.62, 0.3], [d + q * 0.5, 4.85, 0.3]], 0.13, 6, 'smPale'); V.lantern(k, d + q * 1.9, 3.1, 0.35, 0.7, 'vIron'); }); k.lathe(d, 0.24, [[0, 4.15], [0.3, 4.5], [0.36, 4.95], [0.16, 5.35], [0, 5.5]], 8, 'smPale'); k.box(d, 0.5, 2.4, 1, 0, 0.16, 'granite', { plain: true, top: 'granite' }); k.box(d, 0.3, 2, 0.6, 0.16, 0.32, 'granite', { plain: true, top: 'granite' });
+          // balusters in the parapet over the outer bays, the window of the set-back floor
+          [LU[0], LU[2]].forEach(function (x) { V.slab(k, x - 0.8, x + 0.8, 12.95, 13.55, 0.02, 'smBlack'); for (i = 0; i < 6; i++) V.slab(k, x - 0.7 + i * 0.28 - 0.07, x - 0.7 + i * 0.28 + 0.07, 12.95, 13.55, 0.07, 'smPale'); }); k.quad([-0.3, 14, -0.77], [0.7, 14, -0.77], [0.7, 15.3, -0.77], [-0.3, 15.3, -0.77], 'smSash', { u: 1, v: 2 }); V.slab(k, -0.5, 0.9, 15.3, 15.55, -0.68, 'smPale', { z0: -0.8, under: true }); V.fence(k, -7.5, -2, -3, -2, 16.4, 0.9, { gap: 0.4 });
+        } else if (n === 1) { k.pediment(1.7, 4.15, 0, 1.8, 0.5, 0.35, 'smPale'); [1.0, 2.4].forEach(function (x) { V.slab(k, x - 0.09, x + 0.09, 3.85, 4.15, 0.25, 'smPale', { under: true }); }); }
+        else {
+          // the wing: the wide window's bars, the dormer's glass in five lights, two bull's eyes in the copper
+          [-0.75, 0, 0.75].forEach(function (x) { V.slab(k, x - 0.05, x + 0.05, 1.4, 3.9, -0.1, 'smPale', { z0: -0.26 }); }); V.fence(k, -1.7, 0.15, 1.7, 0.15, 1.3, 0.6, { gap: 0.16 }); V.slab(k, -3.4, 3.4, 7.25, 7.45, 0.14, 'smPale', { under: true });
+          var W = [[-1.6, 6.5, 0.1], [1.6, 6.5, 0.1], [1.6, 8.3, 0.1]]; for (i = 1; i < 10; i++) W.push([1.6 - i * 0.32, 8.3 + Math.sin(i * PI / 10) * 0.58, 0.1]); W.push([-1.6, 8.3, 0.1]); k.poly(W, 'winBig', { n: [0, 0, 1] }); [-1.1, 0, 1.1].forEach(function (x) { V.slab(k, x - 0.06, x + 0.06, 6.5, 8.75, 0.16, 'smPale'); }); for (i = 0; i < 8; i++) V.slab(k, -1.6 + i * 0.457 - 0.02, -1.6 + i * 0.457 + 0.02, 6.5, 8.6, 0.13, 'smPale'); [7.1, 7.7, 8.3].forEach(function (y) { V.slab(k, -1.6, 1.6, y - 0.02, y + 0.02, 0.13, 'smPale'); });
+          [-2.65, 2.65].forEach(function (x) { k.box(x, -0.42, 0.9, 0.6, 7.9, 8.8, 'copper', { plain: true, top: 'copper' }); V.disc(k, x, 8.35, 0.4, -0.1, 'smPale', 14); V.disc(k, x, 8.35, 0.28, -0.07, 'winBig', 14); });
+        }
+      }); k.at();
     }
   });
 })();

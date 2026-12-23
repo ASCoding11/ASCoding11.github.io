@@ -93,16 +93,7 @@
     if (!b) return null; var s = Math.sin(b[3]), c = Math.cos(b[3]); return { x: b[0] + s * 0.42, y: b[1], z: b[2] + c * 0.42, sx: b[0], sz: b[2], yaw: b[3], pose: 'seat' };
   }
 
-  // Who waits at a bus stop is js/idlers.js's.
-  // a bus stands at the stop (js/traffic.js): one to three get out in the middle, those who wait get in at the front, one after the other
-  function door(v, f) { var s = Math.sin(v.yaw), c = Math.cos(v.yaw), o = v.ty.wid / 2 + 0.45; return { x: v.pos.x + s * f - c * o, z: v.pos.z + c * f + s * o }; }
-  X.on = X.offs = 0;
-  X.bus = function (v) {
-    var a = v.atStop, n = 0, h = hour(), out = X.off || RP.touch ? 0 : 1 + Math.floor(Math.random() * (mid(h, 7, 10) || mid(h, 16, 19.5) ? 3 : 2)); if (!a || Math.hypot(v.pos.x - G.focus.x, v.pos.z - G.focus.z) > 100) return;
-    if (RP.Idlers) RP.Idlers.list.slice().forEach(function (w) { if (w.kind !== 'bus' || Math.hypot(w.x - a.x, w.z - a.z) > 4.5) return; a.on++; RP.after(1.2 + n++ * 1.1, function () {
-      var m = v.atStop === a && RP.Idlers.list.indexOf(w) >= 0 ? RP.Idlers.rouse(w, null, 0) : null; if (!m) { a.on--; return; } var d = door(v, v.ty.len / 2 - 1.5); m.keep = m.wild = true; RP.Peds.go(m, d.x, d.z, 1.3, function (k, there) { a.on--; k.keep = false; if (there && v.atStop === a) { X.on++; RP.Peds.remove(k); } else RP.Peds.release(k); }); }); });
-    for (var i = 0; i < out; i++) RP.after(1 + i * 1.3, function () { if (v.atStop !== a || !RP.Peds.list) return; var d = door(v, -0.6), m = RP.Peds.list.length < 222 && RP.Peds.add({ x: d.x, z: d.z, yaw: v.yaw - PI / 2 }, { mood: 'walk' }); if (m) X.offs++; });
-  };
+  // Who waits at a bus stop is js/idlers.js's; who gets in and out of the bus, js/stops.js's.
 
   // ------------------------------------------------------------------ filling them
   function settle(m, p) { if (p.at) { m.yaw = p.yaw; m.state = 'act'; m.until = 1e9; stroll(m); return; } m.state = 'act'; m.until = 1e9; m.t = 0; m.speed = 0; m.face = null; m.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw)); m.pose = p.pose; if (p.y != null) { m.fy = m.y = m.pos.y = p.y; m.pos.x = p.x; m.pos.z = p.z; } }
