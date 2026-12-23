@@ -91,7 +91,7 @@
     each(15, function (x, y, z, yaw) { add('link', x, y, z, yaw, 1, 1, null, Math.floor(hh(x, z, 1) * 8)); });
     each(16, function (x, y, z, yaw, v) { add('signpole' + v % 3, x, y, z, yaw); });
     each(17, function (x, y, z, yaw, v) { add('tank', x, y, z, yaw, 0.88 + v / 255 * 0.3, null, P.tint(0.8 + hh(x, z, 1) * 0.5, 0.8 + hh(x, z, 1) * 0.42, 0.8 + hh(x, z, 1) * 0.36)); });
-    each(18, function (x, y, z, yaw, v1, v2) { var w = Math.max(v1, v2, 8) / 10; if (w > 1.4 && hh(x, z, 1) < 0.35) add('hvac', x, y, z, yaw, Math.min(1.6, w / 2)); else add('cool', x, y, z, yaw, w, Math.min(w, 2.6)); });
+    each(18, function (x, y, z, yaw, v1, v2) { var w = Math.max(v1, v2, 8) / 10; if (w > 1.4 && hh(x, z, 1) < 0.35 && roofed(x, y, z, 2.6)) add('hvac', x, y, z, yaw, Math.min(1.3, w / 2)); else add('cool', x, y, z, yaw, w, Math.min(w, 2.6)); });
     each(19, function (x, y, z, yaw) { add(hh(x, z, 1) < 0.5 ? 'vent' : 'pipe', x, y, z, yaw, 0.8 + hh(x, z, 2) * 0.6); });
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
@@ -143,6 +143,8 @@
       if (manh && big.length && hh(J.x, J.z, 13) < 0.09) { a = big[0]; var s = a.s + 14, off = (a.r - a.l) / 2 + (hh(J.x, J.z, 14) - 0.5) * 2; if (a.e.L < s + 20) return; x = J.x + a.ux * s - a.uz * off; z = J.z + a.uz * s + a.ux * off; if (RP.City.kind(x, z) !== 0) return; add('steamstack', x, 0, z, 0); [[1.1, 0.4], [-1.1, 0.3], [0.2, 1.3], [-0.1, -1.4]].forEach(function (e, i) { add('cone', x + e[0], 0, z + e[1], i); }); (t.stSteam = t.stSteam || []).push(x, 2.9, z); }
     });
   }
+  // roof all round, r metres out (nothing big hangs over an edge)
+  function roofed(x, y, z, r) { for (var a = 0; a < 8; a++) if (Math.abs(RP.City.height(x + Math.sin(a * 0.785) * r, z + Math.cos(a * 0.785) * r) - y) > 1.2) return false; return true; }
   function free(t, x, z, r) { var ok = true; [1, 4, 5, 6, 7, 8, 9, 10, 15, 2, 0].forEach(function (k) { var A = t.props[k]; if (A && ok) for (var i = 0; i < A.length; i += 6) if (Math.hypot(A[i] - x, A[i + 2] - z) < (k === 7 || k === 6 || k === 5 ? r + 1.6 : k ? r : 1.6)) { ok = false; break; } }); return ok; }
 
   // ------------------------------------------------------------------ walls to bump into

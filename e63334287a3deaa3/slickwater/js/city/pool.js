@@ -22,7 +22,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 1;
+  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 2;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   // ------------------------------------------------------------------ pictures: one array, a layer each
@@ -32,7 +32,7 @@
   var NL = 30, SURF = 7;
   P.SCAN = 40;   // layer 40 + n: surface n of RP.Scans (concrete, setts, dirt ...); hard pool only
   P.MEAN = [];   // the average colour of each surface, by which it is divided
-  [[0.42, 0.4, 0.276], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
+  [[0.42, 0.3976, 0.2983], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
   P.uA = { value: null }; P.uB = { value: null };
   function make(N, fmt, srgb) {
     var t = new T.DataArrayTexture(null, N, N, NL); t.format = fmt; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
