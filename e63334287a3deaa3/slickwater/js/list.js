@@ -295,7 +295,13 @@
       rooms/quiet
       rooms/home
       rooms/high
+      rooms/corners
+      rooms/corner
       rooms/gallery
+      rooms/seaport
+      rooms/office
+      rooms/penthouse
+      rooms/pier
       rooms/nine
       rooms/stacks
       es/rooms`,
