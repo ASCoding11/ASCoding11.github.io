@@ -130,7 +130,7 @@
   RP.DIFF = {
     easy:   { react: 1.5, acc: 0.6, aggr: 0.7, hp: 0.8, aware: 0.75, dmgTaken: 0.6 },
     normal: { react: 1.0, acc: 1.0, aggr: 1.0, hp: 1.0, aware: 1.0, dmgTaken: 1.0 },
-    hard:   { react: 0.7, acc: 1.3, aggr: 1.3, hp: 1.2, aware: 1.25, dmgTaken: 1.35 }
+    hard:   { react: 0.75, acc: 1.2, aggr: 1.3, hp: 1, aware: 1.25, dmgTaken: 1.2 }
   };
   RP.diff = function () { return RP.DIFF[RP.settings.difficulty] || RP.DIFF.normal; };
 
