@@ -303,6 +303,7 @@ body.calling #touch{display:none!important}
       <tr><td>Dive for yards (a quarterback slides)</td><td><kbd>C</kbd></td><td>X</td></tr>
       <tr><td>Switch defender</td><td><kbd>Q</kbd></td><td>A</td></tr>
       <tr><td>Change the play before the snap</td><td><kbd>Q</kbd></td><td>X</td></tr>
+      <tr><td>Skip ahead between plays</td><td><kbd>Space</kbd></td><td>A</td></tr>
       <tr><td>Timeout, pause</td><td><kbd>T</kbd>, <kbd>Esc</kbd></td><td>Back, Start</td></tr>
     </table>
     <ul class="fort">
@@ -311,6 +312,7 @@ body.calling #touch{display:none!important}
       <li>Running: hold SPRINT, and tap JUKE, SPIN, STIFF ARM or TRUCK as a tackler arrives. DIVE goes for the last yard; a quarterback slides.</li>
       <li>Defense: SWITCH takes the best man for the moment, DIVE is a longer tackle.</li>
       <li>PLAYS changes the play before the snap. The timeout button is on the play screen.</li>
+      <li>Between plays, tap the field to skip ahead.</li>
     </ul>
     <h4>With the ball</h4>
     <ul>
@@ -401,7 +403,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('blitzline:' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const SAVE = Object.assign({ v: 1, mine: 0, opp: 1, diff: 'pro', len: 4, pen: true, rec: { rookie: [0, 0], pro: [0, 0], allstar: [0, 0] }, mute: false }, store.get('save', {}));
-if (!SAVE.qlen) SAVE.qlen = { 3: 3, 4: 4, 6: 6 }[SAVE.len] || 4; // minutes a quarter; games used to be 3, 4 or 6 drives a side, about as many plays as these
+if (!SAVE.qlen) SAVE.qlen = { 3: 3, 4: 4, 6: 6 }[SAVE.len] || 4; // 3 Quick, 4 Standard, 6 Long: once the drives a side, then the minutes a quarter, now what QMIN says
 function persist() { store.set('save', SAVE); }
 
 // ---------- teams (all made up) ----------
@@ -1077,8 +1079,9 @@ function ordinal(n) { return ['1ST', '2ND', '3RD', '4TH'][n - 1] || n + 'TH'; }
 const qName = () => G.q <= 4 ? ordinal(G.q) : G.q === 5 ? 'OT' : 'OT ' + (G.q - 4);
 const clkText = (s) => { const c = Math.ceil(s - 1e-6); return Math.floor(c / 60) + ':' + String(c % 60).padStart(2, '0'); };
 const lateHalf = () => (G.q === 2 || G.q >= 4);
-// the last two minutes of a half with nothing to protect: nobody lets the clock run down
-const hurry = (team) => lateHalf() && G.clk <= 120 && !(G.q >= 4 && lead(team) > 0);
+// the end of a half with nothing to protect: nobody lets the clock run down. Two minutes at most, less in a short quarter
+// (its last sixth, or its last third for a side that is level or behind at the end), or half the game would be a two-minute drill
+const hurry = (team) => lateHalf() && G.clk <= Math.min(120, G.qlen / (G.q >= 4 && lead(team) <= 0 ? 3 : 6)) && !(G.q >= 4 && lead(team) > 0);
 
 // ---------- players for a play ----------
 const NUMS = { QB: '7', RB: '24', FB: '44', WR1: '11', SL: '83', WR2: '18', TE: '87', C: '55', LG: '66', RG: '71', LT: '74', RT: '78', LE: '92', DT1: '97', DT2: '90', RE: '94', WLB: '53', MLB: '52', SLB: '58', CB1: '21', NB: '31', CB2: '26', FS: '38', SS: '33', K: '3' };
@@ -1189,8 +1192,9 @@ function assignBlocks() {
   for (const r of ['WR1', 'WR2', 'SL']) { const b = byRole(o, r); if (run && b && b.job === 'block') { const t = G.pl.find((q) => q.team !== o && q.cover === b.i) ; if (t && !taken.has(t.i)) { b.blk = t.i; taken.add(t.i); } } }
 }
 // ---------- match flow ----------
+const QMIN = { 3: 2, 4: 2.5, 6: 6 }; // the length picked in setup (SAVE.qlen) to minutes a quarter
 function startGame() {
-  G.teams = [SAVE.mine, SAVE.opp]; G.diff = SAVE.diff; G.qlen = (SAVE.qlen || 4) * 60;
+  G.teams = [SAVE.mine, SAVE.opp]; G.diff = SAVE.diff; G.qlen = (QMIN[SAVE.qlen] || SAVE.qlen) * 60;
   G.score = [0, 0]; G.st = [freshStats(), freshStats()]; G.q = 1; G.clk = G.qlen; G.clkOn = G.clkReady = false; G.to = [3, 3]; G.warned = false; G.ot = null; G.after = null; G.ev = []; G.over = false; G.tryFor = false; G.untimed = false;
   G.poss = 0; G.los = 35; G.bx = 0; G.down = 1; G.fd = 45; G.play = PLAYS[0]; G.dplay = DPLAYS[0]; G.plays = 0; G.lastCall = [];
   newMatchScene();
@@ -1203,7 +1207,7 @@ function coinToss() {
   const flip = (call) => {
     const won = Math.random() < 0.5, face = won ? call : call === 'Heads' ? 'Tails' : 'Heads'; SFX.coin();
     choose('Coin toss', 'In the air…', [], 'coin');
-    later(1.1, () => {
+    later(0.8, () => {
       if (won) choose(face + '! You won the toss', 'Whoever kicks off now gets the ball after halftime.', [{ t: 'Receive', s: 'Start with the ball', go: () => start(0) }, { t: 'Kick', s: 'Get it after halftime', go: () => start(1) }]);
       else { choose(face + '. ' + TM(1).ab + ' won the toss', 'They want the ball after halftime, so you get it first.', [{ t: 'OK', s: 'You receive', go: () => start(0) }]); }
     });
@@ -1238,12 +1242,12 @@ function endQuarter() {
   if (G.q >= 4) { // overtime: a new toss, and each side gets the ball once before the next score wins
     const first = G.q === 4;
     G.q++; G.clk = Math.min(G.qlen, 600); G.warned = false;
-    if (first) { G.to = [2, 2]; G.ot = { had: [false, false] }; const r = Math.random() < 0.5 ? 0 : 1; banner('OVERTIME', TM(r).n + ' won the toss and get the ball', ''); updateHUD(); later(2.4, () => kickoff(1 - r)); }
-    else { banner('OVERTIME GOES ON', '', ''); updateHUD(); later(1.8, go); }
+    if (first) { G.to = [2, 2]; G.ot = { had: [false, false] }; const r = Math.random() < 0.5 ? 0 : 1; banner('OVERTIME', TM(r).n + ' won the toss and get the ball', ''); updateHUD(); later(1.5, () => kickoff(1 - r)); }
+    else { banner('OVERTIME GOES ON', '', ''); updateHUD(); later(1, go); }
     return;
   }
   banner('END OF THE ' + ordinal(G.q) + ' QUARTER', TM(0).ab + ' ' + G.score[0] + ' – ' + G.score[1] + ' ' + TM(1).ab, ''); SFX.whistle();
-  G.q++; G.clk = G.qlen; updateHUD(); later(G.auto ? 0 : 1.9, go);
+  G.q++; G.clk = G.qlen; updateHUD(); later(G.auto ? 0 : 1, go);
 }
 // the two clocks. The game clock runs through live play, and between plays if the last one ended in bounds.
 function clockTick(dt) {
@@ -1260,13 +1264,13 @@ function clockTick(dt) {
 }
 function runClock(s) {
   const was = G.clk; G.clk = Math.max(0, G.clk - s);
-  if (G.mode !== 'live' && lateHalf() && !G.warned && G.qlen > 120 && was > 120 && G.clk <= 120) { G.clk = 120; twoMinute(); return true; }
+  if (G.mode !== 'live' && lateHalf() && !G.warned && G.qlen > 180 && was > 120 && G.clk <= 120) { G.clk = 120; twoMinute(); return true; }
   return false;
 }
 function twoMinute() { G.warned = true; G.clkOn = G.clkReady = false; if (G.mode !== 'live') { banner('TWO-MINUTE WARNING', 'The clock stops', ''); SFX.whistle(); } }
 // the accelerated clock: once a play is called the huddle is skipped, and both clocks jump to where it would have broken
 function skipHuddle() {
-  const to = hurry(G.poss) ? 27 : G.poss === 0 && !G.auto ? 14 : 7, d = G.pc - to; if (d <= 0) return;
+  const to = hurry(G.poss) ? 22 : G.poss === 0 && !G.auto ? 10 : 7, d = G.pc - to; if (d <= 0) return;
   G.pc = to;
   if (G.clkOn) { G.st[G.poss].top += Math.min(d, G.clk); runClock(d); }
 }
@@ -1278,8 +1282,8 @@ function callTimeout(team) {
 function cpuTimeout(team) {
   if (!G.clkOn || !lateHalf() || G.to[team] < 1) return;
   const L = lead(team), h2 = G.q >= 4;
-  if (team === G.poss) { if ((!h2 || L <= 0) && G.clk < 75 && G.clk > 3 && Math.random() < 0.8) callTimeout(team); }
-  else if (h2 ? L < 0 && L >= -16 && G.clk < 150 : G.clk < 60 && G.clk > 20 && toGoal(team, G.los) < 55 && G.down === 3) callTimeout(team);
+  if (team === G.poss) { if ((!h2 || L <= 0) && G.clk < Math.min(75, G.qlen / 4) && G.clk > 3 && Math.random() < 0.8) callTimeout(team); }
+  else if (h2 ? L < 0 && L >= -16 && G.clk < Math.min(150, G.qlen / 2) : G.clk < 60 && G.clk > 20 && toGoal(team, G.los) < 55 && G.down === 3) callTimeout(team);
 }
 // ---------- calling plays ----------
 function openCaller() {
@@ -1287,7 +1291,7 @@ function openCaller() {
   G.mode = 'call'; G.kick = null; G.phase = 'pre'; G.audible = false;
   if (G.clkReady) { G.clkOn = true; G.clkReady = false; }
   ring.visible = false; mark.visible = false; icons.forEach((s) => s.visible = false);
-  if (lateHalf() && !G.warned && G.clk <= 120 && G.clk > 0 && G.qlen > 120) twoMinute();
+  if (lateHalf() && !G.warned && G.clk <= 120 && G.clk > 0 && G.qlen > 180) twoMinute();
   cpuTimeout(1); if (G.auto) cpuTimeout(0);
   const cpuOff = G.poss === 1 || G.auto;
   if (cpuOff && !G.tryFor) { const k = fourthDown(G.poss); if (k) { G.play = PLAYS[0]; G.dplay = DPLAYS[0]; skipHuddle(); if (G.mode !== 'call') return; return startKick(k); } }
@@ -1301,7 +1305,7 @@ function choosePlay(p) { G.play = p; G.dplay = cpuDefense(); G.coach = null; lin
 function chooseD(p) { G.dplay = p; G.coach = null; lineUp(); }
 function lineUp() { hideCaller(); mark.visible = false; G.coach = null; skipHuddle(); if (G.mode !== 'call') return; setupPlay(); toPresnap(); }
 function toPresnap() {
-  G.mode = 'presnap'; G.preT = 0; G.snapAt = rnd(1.0, 1.9);
+  G.mode = 'presnap'; G.preT = 0; G.snapAt = rnd(0.6, 1);
   // someone may move early
   G.early = null;
   if (SAVE.pen && !G.play.t.match(/kneel|spike/)) {
@@ -1362,7 +1366,7 @@ function fourthDown(team) {
   if (lateHalf() && fd <= 56 && G.clk <= (G.clkOn && !G.to[team] ? 14 : 7) && (h2 ? L <= 0 && L >= -3 : true)) return 'fg';
   if (G.down !== 4) return null;
   if (h2 && L < 0) {
-    if (G.clk < 150) return L >= -3 && fd <= 56 ? 'fg' : null;
+    if (G.clk < Math.min(150, G.qlen * 0.6)) return L >= -3 && fd <= 56 ? 'fg' : null;
     if (G.clk < 420 && L < -8 && yds < 60) return togo > 12 && fd <= 50 ? 'fg' : null;
   }
   if (togo <= 1.2 && yds < 62 && Math.random() < 0.6) return null;
@@ -1868,8 +1872,9 @@ function lunge(u) { // a dive for the last couple of yards: he is down where he 
 function userAction() {
   // Space, the big button: snap, kick, juke, dive or wave for a fair catch, whichever fits the moment
   if (G.mode === 'presnap' && G.poss === 0) return snap();
-  if (G.mode === 'kick') return kickPress();
-  if (G.mode === 'dead' && G.deadT > 0.7 && !(G.res && G.res.kind === 'td' && G.deadT < 1.6)) { G.deadFor = 0; return; } // seen enough: on with it
+  if (G.mode === 'kick') { if (G.kick && G.kick.phase === 'fly') { if (G.t > 0.5) G.ball.tt = G.ball.T; } else kickPress(); return; } // (their kick goes at once, and one on its way to the posts can be cut short)
+  if (G.mode === 'dead' && G.deadT > 0.45 && !(G.res && G.res.kind === 'td' && G.deadT < 1)) { G.deadFor = 0; return; } // seen enough: on with it
+  if (G.mode === 'break') { for (const e of G.ev) e.t = 0; return; }
   if (G.mode !== 'live' || G.auto) return;
   const u = G.pl[G.user]; if (!u) return;
   const c = carrier();
@@ -2097,12 +2102,12 @@ function kickoff(team) {
   // the side that gives the ball away, from its own 35 (its own 20 after a safety)
   G.poss = team; G.tryFor = false; G.bx = 0; G.down = 1; G.clkOn = G.clkReady = false; G.los = team === 0 ? (G.free ? 20 : 35) : (G.free ? 80 : 65); G.fd = G.los;
   const free = G.free; G.free = false;
-  const L = lead(team), late = G.q === 4 && L < 0 && L >= -16 && G.clk < (L < -8 ? 300 : 130) && !free;
+  const L = lead(team), late = G.q === 4 && L < 0 && L >= -16 && G.clk < (L < -8 ? 300 : Math.min(130, G.qlen * 0.55)) && !free;
   if (team === 0 && !G.auto && late) {
     setupKick('kickoff'); G.mode = 'choice';
     return choose('Kick off', 'You are behind and time is short.', [{ t: 'Kick deep', s: 'Give them a long field', go: () => startKick('kickoff') }, { t: 'Onside kick', s: 'A long shot at getting it back', go: () => startKick('onside') }]);
   }
-  startKick((team === 1 || G.auto) && late && G.clk < 110 ? 'onside' : 'kickoff');
+  startKick((team === 1 || G.auto) && late && G.clk < Math.min(110, G.qlen * 0.45) ? 'onside' : 'kickoff');
 }
 function startKick(kind) {
   const o = G.poss; hideCaller();
@@ -2113,7 +2118,7 @@ function startKick(kind) {
   if (kind === 'fg') G.st[o].fga++;
   const fgk = kind === 'fg' || kind === 'xp';
   K.win = fgk ? clamp(0.62 - (K.dist - 20) * 0.0125, 0.1, 0.62) * D().fgWin : (kind === 'punt' ? 0.42 : 0.46) * D().fgWin;
-  K.wait = G.auto ? 0.2 : o === 1 ? 1.5 : 9; // nobody presses: it goes anyway
+  K.wait = G.auto ? 0.2 : o === 1 ? 0.6 : 9; // nobody presses: it goes anyway
   if (!K.auto) { kickBar(K); setHint('kick'); setButtons('kick'); }
   else { setHint(o === 1 ? (fgk ? 'fgdef' : 'recv') : ''); setButtons('none'); }
 }
@@ -2145,7 +2150,7 @@ function stepKick(dt) {
   for (const p of G.pl) { if (p.role === 'K' || p.role === 'QB') { p.vx *= 0.93; p.vz *= 0.93; p.x += p.vx * dt; p.z += p.vz * dt; continue; } if (p.eng < 0) { p.vz = lerp(p.vz, (p.team === o ? 0.2 : -1.8) * dir, dt * 4); p.vx *= 0.95; } p.x += p.vx * dt; p.z += p.vz * dt; }
   separate();
   if (b.tt >= b.T) {
-    const good = K.good; K.phase = 'done'; G.mode = 'dead'; G.deadT = 0; G.deadFor = 1.9; G.clkOn = G.clkReady = false; SFX.whistle();
+    const good = K.good; K.phase = 'done'; G.mode = 'dead'; G.deadT = 0; G.deadFor = 1; G.clkOn = G.clkReady = false; SFX.whistle();
     if (good) { const n = K.kind === 'xp' ? 1 : 3; G.score[o] += n; if (n === 3) G.st[o].fg++; banner(K.kind === 'xp' ? 'EXTRA POINT IS GOOD' : "IT'S GOOD", TM(o).n + ' +' + n, tone01(o)); roar(0.4, 1.6); if (o === 0) SFX.good(); }
     else { banner(K.short ? 'SHORT' : 'NO GOOD', K.short ? 'Not enough leg' : 'Wide of the posts', tone01(1 - o)); if (o === 0) SFX.bad(); }
     G.res = { kind: 'kicked', good }; updateHUD();
@@ -2236,7 +2241,7 @@ const FOUL = {
 };
 function throwFlag(k, team, z) { G.flag = { k, team, z }; SFX.flag(); updateHUD(); }
 // a foul before the snap: the play never happens
-function deadFoul(k, team) { G.flag = { k, team, z: G.los }; SFX.whistle(); G.mode = 'dead'; G.deadT = 0; G.deadFor = 1.7; G.res = { kind: 'foul' }; setButtons('none'); setHint(''); showIcons(false); acceptFoul(true); }
+function deadFoul(k, team) { G.flag = { k, team, z: G.los }; SFX.whistle(); G.mode = 'dead'; G.deadT = 0; G.deadFor = 1.2; G.res = { kind: 'foul' }; setButtons('none'); setHint(''); showIcons(false); acceptFoul(true); }
 // is the side that was fouled better off taking the penalty than the play?
 function wantFoul(r) {
   const F = FOUL[G.flag.k], dir = dirOf(G.poss), gain = r.z != null && r.team === G.poss ? (r.z - G.los) * dir : 0, first = r.z != null && r.team === G.poss && r.kind !== 'inc' && (r.z - G.fd) * dir >= -0.01;
@@ -2256,14 +2261,14 @@ function acceptFoul(pre) {
   if (!pre && !F.off && G.clk <= 0) G.untimed = true; // a half can't end on a foul by the defense
   if (f.k !== 'start' && f.k !== 'delay' && f.k !== 'offside') G.clkOn = false; else G.clkReady = G.clkReady || G.clkOn, G.clkOn = false;
   G.pc = 25;
-  banner(F.n, TM(f.team).n + ' · ' + yds + (yds === 1 ? ' yard' : ' yards') + (G.tryFor ? '' : first ? ' · first down' : ' · ' + (pre ? 'still ' : 'repeat ') + ordinal(G.down).toLowerCase() + ' down'), 'flag'); G.deadFor = Math.max(G.deadFor, 2.4);
+  banner(F.n, TM(f.team).n + ' · ' + yds + (yds === 1 ? ' yard' : ' yards') + (G.tryFor ? '' : first ? ' · first down' : ' · ' + (pre ? 'still ' : 'repeat ') + ordinal(G.down).toLowerCase() + ' down'), 'flag'); G.deadFor = Math.max(G.deadFor, 1.8);
 }
 
 // ---------- end of a play ----------
 function deadBall(kind, c, txt) {
   if (G.mode !== 'live') return;
   const o = G.poss, dir = dirOf(o), scrim = G.kind === 'scrim', s = G.st[o];
-  G.mode = 'dead'; G.deadT = 0; G.deadFor = kind === 'inc' ? 1.5 : 1.7; mark.visible = false; G.kneelT = null; input.hold = -1;
+  G.mode = 'dead'; G.deadT = 0; G.deadFor = 0.9; mark.visible = false; G.kneelT = null; input.hold = -1;
   SFX.whistle();
   const res = { kind, txt }; G.res = res;
   if (kind === 'inc') { res.z = G.los; res.x = G.bx; } else { res.z = c.z; res.x = c.x; res.team = c.team; if (kind === 'oob') res.x = Math.sign(c.x) * FW; }
@@ -2318,13 +2323,13 @@ function countPlay(kind, y, first) {
 }
 function touchdown(c) {
   const team = c.team, o = G.poss, dir = dirOf(o); if (G.mode !== 'live') return;
-  G.mode = 'dead'; G.deadT = 0; G.deadFor = 3.2; mark.visible = false; input.hold = -1; G.kneelT = null;
+  G.mode = 'dead'; G.deadT = 0; G.deadFor = 2.2; mark.visible = false; input.hold = -1; G.kneelT = null;
   G.res = { kind: 'td', team, z: c.z, x: c.x, who: c.i, first: team === o };
   if (G.kind === 'scrim' && !G.tryFor) G.undo = countPlay('td', team === o ? (goalOf(o) - G.los) * dir : 0, team === o);
   G.clkOn = G.clkReady = false; SFX.whistle(); setButtons('none'); setHint('');
   const off = G.flag && (FOUL[G.flag.k].off ? G.flag.team === team : false);
   c.vx *= 0.3; c.vz *= 0.3;
-  if (off) { banner('FLAG ON THE PLAY', '', 'flag'); G.deadFor = 1.6; G.res.who = null; return; } // a foul by the scoring side brings it back
+  if (off) { banner('FLAG ON THE PLAY', '', 'flag'); G.deadFor = 1.2; G.res.who = null; return; } // a foul by the scoring side brings it back
   const n = G.tryFor ? 2 : 6; G.score[team] += n; flashRate = 160;
   if (!G.tryFor) { G.st[team].td++; if (team === 0 && !G.auto && !TEST && window.BackRoomStats) try { BackRoomStats.add('tds', 1); } catch (e) {} }
   banner(G.tryFor ? 'TWO POINTS' : 'TOUCHDOWN', TM(team).n + ' +' + n, tone01(team));
@@ -2341,9 +2346,9 @@ function afterPlay() {
   if (G.flag) { // sort out a flag thrown during the play
     if (wantFoul(r)) {
       if (r.kind !== 'td' || r.who == null) { if (G.undo) G.undo(); } else { G.score[r.team] -= G.tryFor ? 2 : 6; if (!G.tryFor) G.st[r.team].td--; if (G.undo) G.undo(); }
-      G.undo = null; G.deadT = 0; G.deadFor = 2.4; acceptFoul(false); G.res = { kind: 'foul' }; updateHUD(); return;
+      G.undo = null; G.deadT = 0; G.deadFor = 1.8; acceptFoul(false); G.res = { kind: 'foul' }; updateHUD(); return;
     }
-    G.flag = null; G.deadT = 0; G.deadFor = 1.3; banner('PENALTY DECLINED', '', 'flag'); updateHUD(); return;
+    G.flag = null; G.deadT = 0; G.deadFor = 1; banner('PENALTY DECLINED', '', 'flag'); updateHUD(); return;
   }
   G.undo = null;
   if (r.kind === 'td') {
@@ -2685,7 +2690,7 @@ $('toB').onclick = () => { $('toB').blur(); userTimeout(); };
 canvas.addEventListener('pointerdown', (e) => {
   setDevice(e.pointerType === 'touch' ? 'touch' : 'kb');
   audio();
-  if (G.mode === 'dead') return userAction(); // a tap moves on once the play is over
+  if (G.mode === 'dead' || G.mode === 'break' || (G.mode === 'kick' && G.kick && (G.kick.auto || G.kick.phase === 'fly'))) return userAction(); // a tap moves on once the play is over
   if (G.mode !== 'live' || G.poss !== 0 || G.thrown) return;
   const v = new THREE.Vector3(); let best = -1, bd = 60;
   icons.forEach((s, i) => { if (!s.visible) return; v.copy(s.position).project(camera); const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight; const d = Math.hypot(x - e.clientX, y - e.clientY); if (d < bd) { bd = d; best = i; } });
@@ -2710,7 +2715,7 @@ function pollPad() {
   if (hit(8)) userTimeout();
   if (G.mode === 'call' || !$('ask').hidden) { if (mx || my) menuMove(mx, my); if (hit(4)) menuTab(-1); if (hit(5)) menuTab(1); if (hit(0)) menuPick(); return; }
   if (G.mode === 'presnap' && G.poss === 0) { if (hit(0)) snap(); else if (hit(2)) audible(); return; }
-  if (G.mode === 'kick' || G.mode === 'dead') { if (hit(0)) userAction(); return; }
+  if (G.mode === 'kick' || G.mode === 'dead' || G.mode === 'break') { if (hit(0)) userAction(); return; }
   const mine = G.mode === 'live' && carrier() === G.pl[G.user];
   [0, 1, 2, 3, 5].forEach((b, i) => { if (rel(b)) passUp(i); });
   if (canThrow()) { [0, 1, 2, 3, 5].forEach((b, i) => { if (hit(b)) passDown(i); }); if (hit(4) || hit(11)) throwAway(); return; }
@@ -2788,7 +2793,7 @@ function buildSetup() {
   mk($('tOpp'), () => SAVE.opp, (i) => { if (i !== SAVE.mine) SAVE.opp = i; });
   const seg = (box, list, cur, fn) => { box.textContent = ''; list.forEach(([v, n, s]) => { const b = document.createElement('button'); b.setAttribute('aria-pressed', String(v === cur)); b.innerHTML = n + '<small>' + s + '</small>'; b.addEventListener('click', () => { fn(v); buildSetup(); }); box.appendChild(b); }); };
   seg($('sDiff'), [['rookie', 'Rookie', 'Learning the ropes'], ['pro', 'Pro', 'A real test'], ['allstar', 'All-Star', 'Blanket coverage, sure tackles']], SAVE.diff, (v) => SAVE.diff = v);
-  seg($('sLen'), [[3, 'Quick', '3 minutes each'], [4, 'Standard', '4 minutes each'], [6, 'Long', '6 minutes each']], SAVE.qlen, (v) => SAVE.qlen = v);
+  seg($('sLen'), [[3, 'Quick', '2:00 each'], [4, 'Standard', '2:30 each'], [6, 'Long', '6:00 each']], SAVE.qlen, (v) => SAVE.qlen = v);
   $('sPen').setAttribute('aria-pressed', String(SAVE.pen));
   persist();
 }
