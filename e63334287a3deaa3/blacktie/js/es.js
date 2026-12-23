@@ -8,7 +8,7 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // ---------------- title, loading, first note ----------------
-    'Loading': 'Cargando', 'Loading people and animation': 'Llamando a los actores', 'Building the coast': 'Construyendo la costa',
+    'Loading': 'Cargando', 'Loading people and places': 'Cargando personajes y lugares', 'Building the coast': 'Construyendo la costa',
     'This device could not start 3D graphics (WebGL).': 'Este dispositivo no pudo iniciar los gráficos 3D (WebGL).',
     'Something failed to load: {e}. Try reloading the page.': 'Algo no se pudo cargar: {e}. Prueba a recargar la página.',
     'Not available yet.': 'Todavía no está disponible.', 'Back to the site': 'Volver al sitio',
