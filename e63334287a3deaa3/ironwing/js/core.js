@@ -63,13 +63,14 @@
     flak: { speed: 650, r: 32, dmg: 34, cool: 2.4, range: 4200 },     // heavy AA: m/s shell, m burst radius, s between rounds
     light: { speed: 800, rate: 7, dmg: 1.6, range: 1700, spread: 0.012 },   // light AA cannon
     ai: {
-      fighterSpeed: 135, bomberSpeed: 105, torpSpeed: 95,   // m/s cruise
+      fighterSpeed: 135, bomberSpeed: 105, torpSpeed: 95, raidSpeed: 84,   // m/s cruise; raidSpeed: any bomber of a raid (units.js, U.newRaid), slow enough that a Kestrel which missed can come round and catch it again
       fighterG: 6.5, bomberG: 2.4,                          // max g in a turn
       chase: 145,                                           // m/s, a fighter flat out (the Kestrel: 148); jets half as fast again
       lift: 5.1e-4, bleed: 1320, push: 3.5,                 // g per (m/s)^2 the wing can give; speed lost in a turn (m/s^2 x (m/s)^2 per g^2); m/s^2 of engine to win it back
       fighterHp: 55, bomberHp: 170, torpHp: 80, diveHp: 85,
       fireRange: 650, fireCone: 4,                          // m, degrees
       lame: 0.3, lameFor: 45, queue: 2, cover: 3000,                  // the finish is yours (Recruit, Regular): the share of its health an enemy aircraft has left when your side has done with it; s before it goes in by itself; how many wait for you at once; m from you that your wingmen fight in
+      raidGun: [0.35, 0.35, 0.6], raidCost: 0.21, turn: 0.5,                             // a round from a raid's gunners, by difficulty (1.4 from anybody else's: four bombers in a row shot down whoever sat behind them in 25 s); the share of the field or the ship that a raid you went up for costs if every bomber drops; the share of its health at which a bomber you hit turns back
       shot: 1800,                                           // m: firing this near to one of theirs counts as fighting (units.js, U.newRaid)
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
@@ -147,7 +148,8 @@
   // ---------------------------------------------------------------- save
   // localStorage 'ironwing:save' = { v: 2, diff, missions: { id: { done, medal, best, diff, score: { 0: n, 1: n, 2: n } } }, settings: {...},
   //   (score: the best at each difficulty, none in a save from before there were scores; missions.scramble has only { score, wave: { 0: n, 1: n, 2: n } })
-  //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started) }
+  //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started),
+  //   daily: { days: { 'yyyy-mm-dd': { won, medal, score: { 0: n, 1: n, 2: n } } } } (missions/daily.js; not there until a daily sortie has been flown, and optional for ever) }
   const KEY = 'ironwing:save';
   const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, music: 0.5, motion: false, mute: false };
   // a setting of the wrong type or out of its range (a save edited by hand, or half written) goes back to where it starts:
@@ -177,9 +179,9 @@
   if (IW.params.has('q')) IW.S.quality = IW.clamp(+IW.params.get('q') | 0, 0, 2);
 
   // ---------------------------------------------------------------- missions registry
-  // list: the missions of the story, in order. An `endless` one (Scramble) is not among them: only in byId, open when its own `open()` says so
+  // list: the missions of the story, in order. An `endless` one (Scramble) and the `daily` one are not among them: only in byId, open when their own `open()` says so
   IW.missions = { list: [], byId: {} };
-  IW.missions.register = function (def) { if (def.endless) { IW.missions.byId[def.id] = def; return; } IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
+  IW.missions.register = function (def) { if (def.endless || def.daily) { IW.missions.byId[def.id] = def; return; } IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
   // as in WWII: Frontline: a mission opens when the one before it is done. Flight School and the first mission are open
   // from the start, a mission you have finished stays open, and ?unlock opens everything (for testing).
   IW.unlocked = function (id) {
@@ -205,7 +207,7 @@
     const next = L[far + 1];
     return (next && IW.unlocked(next.id) ? next : null) || L.find(d => IW.unlocked(d.id) && !done(d)) || L[L.length - 1];
   };
-  // "Reset the story": progress, films and the checkpoint go; settings and difficulty stay
+  // "Reset the story": progress, films and the checkpoint go; settings, difficulty and the daily sorties stay
   IW.resetStory = function () { IW.save.missions = {}; IW.save.seen = {}; IW.save.cp = null; IW.save.last = null; IW.persist(); };
 
   // ---------------------------------------------------------------- the Locker (js/locker.js): paint, nose art, wing badges, wingtip trails

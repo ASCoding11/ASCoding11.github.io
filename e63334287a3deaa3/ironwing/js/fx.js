@@ -483,6 +483,11 @@
   };
   F.smokePuff = function (p, v, size, dark, life) { const c = smokeCol(dark ? 0.1 : 0.6); smoke.spawn({ x: p.x, y: p.y, z: p.z, vx: v ? v.x * 0.2 + R() : R(), vy: v ? v.y * 0.2 + 1 : 1, vz: v ? v.z * 0.2 + R() : R(), life: life || 3, s0: size, s1: size * 3.5, c, a: dark ? 0.8 : 0.5, drag: 0.6, tile: dark ? 5 : 0, rv: R() * 0.4, wind: 0.5 }); };
   F.firePuff = function (p, v, size) { fire.spawn({ x: p.x, y: p.y, z: p.z, vx: v ? v.x * 0.3 : 0, vy: v ? v.y * 0.3 + 2 : 2, vz: v ? v.z * 0.3 : 0, life: 0.4 + Math.random() * 0.25, s0: size, s1: size * 0.45, c: [2.6, 1.25, 0.36], c1: [1.5, 0.42, 0.06], tile: 1, rv: R() * 2 }); };
+  // one puff of the standing column over a building that burns (k: 0.15 smoking .. 1 gone), with a lick of flame at its foot
+  F.plume = function (p, k) {
+    smoke.spawn({ x: p.x + R() * 2, y: p.y + 1, z: p.z + R() * 2, vx: R() * 0.8, vy: 9 + 13 * k, vz: R() * 0.8, life: (lowQ ? 12 : 14) + 14 * k, s0: 6 + 8 * k, s1: 30 + 50 * k, c: smokeCol(0.26 - 0.2 * k), a: 0.5 + 0.38 * k, drag: 0.05, tile: 0, rv: R() * 0.2, wind: 1, fade: 0.08, hold: 1.4 });
+    if (k > 0.4) fire.spawn({ x: p.x + R() * 3, y: p.y, z: p.z + R() * 3, vy: 3, life: 0.9, s0: 3 * k, s1: 1, c: [2.4, 1.0, 0.3], c1: [1.3, 0.35, 0.05], tile: 1, rv: R() * 2 });
+  };
   F.contrail = function (p) { smoke.spawn({ x: p.x, y: p.y, z: p.z, life: 1.6, s0: 0.5, s1: 2.2, c: smokeCol(0.95), a: 0.28, tile: 0 }); };
   F.rocketTrail = function (p) { smoke.spawn({ x: p.x, y: p.y, z: p.z, vx: R(), vy: R(), vz: R(), life: 2.4, s0: 0.8, s1: 4.2, c: smokeCol(0.82), a: 0.5, tile: 0, drag: 1, glow: 0.5 }); fire.spawn({ x: p.x, y: p.y, z: p.z, life: 0.07, s0: 1.5, s1: 0.7, c: [3, 1.7, 0.6], tile: 2 }); };
   // wind for drifting smoke, m/s (flak bursts, blasts, the base surge of a splash drift with it)
