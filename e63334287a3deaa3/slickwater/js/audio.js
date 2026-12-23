@@ -175,9 +175,11 @@
     s.out.gain.setTargetAtTime(SPACE[k][4], t, 0.12); space = s; if (hitSend) { hitSend.disconnect(); hitSend.connect(s.inp); }
   }
   A.roomIs = function (k) { roomKind = k || null; }; A.SPACE = SPACE;
+  // streets that go through under a building [x from, x to, z from, z to, how high]: West 41st under the bus terminal
+  var UNDER = [[-397, -293, 314, 332, 6.6]]; A.under = function (x, y, z) { for (var i = 0; i < UNDER.length; i++) { var u = UNDER[i]; if (x > u[0] && x < u[1] && z > u[2] && z < u[3] && y < u[4] && y > -3) return u; } return null; };
   // from the ground you stand on and the roofs round you: eight looks, at a pavement's, a street's and an avenue's width
   A.look = function (x, y, z) {
-    var p = RP.G && RP.G.player; if (A.indoor) return roomKind || 'room'; if (y < -4) return 'tunnel'; if (!RP.City || !RP.City.height) return A.place === 'room' || A.place === 'hall' ? 'street' : A.place;
+    var p = RP.G && RP.G.player; if (A.indoor) return roomKind || 'room'; if (y < -4) return 'tunnel'; if (A.under(x, y, z)) return 'garage'; if (!RP.City || !RP.City.height) return A.place === 'room' || A.place === 'hall' ? 'street' : A.place;
     var n = 0; for (var i = 0; i < 8; i++) { var a = i * 0.7854, c = Math.cos(a), s = Math.sin(a); if (RP.City.height(x + c * 13, z + s * 13) > y + 7 || RP.City.height(x + c * 24, z + s * 24) > y + 9 || RP.City.height(x + c * 38, z + s * 38) > y + 18) n++; } A.walls = n; return n >= 3 ? 'street' : 'open';
   };
   // guns, ricochets and echoes are fetched when somebody could shoot; a car needs the sounds of a crash; the rest when a minute has gone by
@@ -264,10 +266,20 @@
   A.punch = function (pos, k) { if (!A.ok) return; if (!A.play('punch', { pos: pos, gain: 0.8 * (k || 1), rev: 0.15, prio: 7, vary: 0.06, ref: 5 })) return SYN.punch(pos, k); if ((k || 1) >= 1) A.play('slap', { pos: pos, gain: 0.25, prio: 3, ref: 5 }); };
   A.thud = function (pos, k) { if (!A.ok) return; var g = RP.G && RP.G.player && RP.G.player.gmat; if (!A.play(g === 'wood' ? 'body.wood' : g === 'grass' || g === 'dirt' ? 'body.grass' : 'body.stone', { pos: pos, gain: 0.32 * (k || 1), rev: 0.2, prio: 6, ref: 5 })) SYN.thud(pos, k); };
   var STEP = { stone: 'stone', plaster: 'stone', glass: 'stone', wood: 'wood', metal: 'metal', car: 'metal', dirt: 'dirt', sand: 'dirt', gravel: 'gravel', grass: 'grass', water: 'water', cloth: 'cloth', carpet: 'cloth' };
+  // Belgian block: the picture the ground is painted from (assets/tex/paving.png, js/city/ground.js; red over half: stones), a window of 128 m of it at a time
+  var pave = null; A.stones = function (x, z) {
+    var m = RP.Ground && RP.Ground.pave && RP.Ground.pave.value, i, j; m = m && m.image; if (!m || !(m.width > 1)) return false; x = (x + 1536) / 4 - 0.5; z = (z + 1400) / 4 - 0.5; if (x < 1 || z < 1 || x > m.width - 2 || z > m.height - 2) return false;
+    if (!pave) { var c = document.createElement('canvas'); c.width = c.height = 32; pave = { g: c.getContext('2d', { willReadFrequently: true }), x: -99, z: -99, d: null }; }
+    if (x < pave.x + 1 || z < pave.z + 1 || x > pave.x + 30 || z > pave.z + 30) { pave.x = Math.max(0, Math.floor(x) - 15); pave.z = Math.max(0, Math.floor(z) - 15); pave.g.fillRect(0, 0, 32, 32); pave.g.drawImage(m, pave.x, pave.z, 32, 32, 0, 0, 32, 32); pave.d = pave.g.getImageData(0, 0, 32, 32).data; }
+    i = x - pave.x; j = z - pave.z; var a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, q = function (k, l) { return pave.d[(l * 32 + k) * 4]; };
+    return (q(a, b) * (1 - u) + q(a + 1, b) * u) * (1 - v) + (q(a, b + 1) * (1 - u) + q(a + 1, b + 1) * u) * v > 128 && !(RP.City && RP.City.kind && RP.City.kind(x * 4 - 1534, z * 4 - 1398) !== 0);
+  };
   A.step = function (mat, pos, loud) {
     if (!A.ok || !pos || dist(pos) > 40) return; loud = loud || 1; var m = STEP[mat] || 'stone', n = m === 'cloth' ? 'cloth' : m === 'stone' && loud > 1.25 ? 'step.run' : 'step.' + m, wet = RP.Weather && RP.Weather.wet || 0;
     if (!A.play(n, { pos: pos, gain: 0.1 * loud, bus: 'steps', rev: 0.35, prio: 2, vary: 0.06, wall: false })) return clips[n] ? null : SYN.step(mat, pos, loud);
     if (wet > 0.35 && m === 'stone' && !A.indoor) A.play('step.water', { pos: pos, gain: 0.06 * wet * loud, bus: 'steps', prio: 1, vary: 0.12, rate: 1.25, len: 0.22, wall: false });
+    var p = RP.G && RP.G.player; if (m === 'metal' && p && p.esc && pos === p.pos) A.play('iron', { pos: pos, gain: 0.13 * loud, bus: 'steps', rev: 0.45, prio: 2, vary: 0.08, wall: false });      // (a fire escape: the whole stair answers)
+    if (m === 'stone' && loud > 0.5 && !A.indoor && A.stones(pos.x, pos.z)) A.play('step.heel', { pos: pos, gain: (0.05 + Math.random() * 0.06) * loud, bus: 'steps', rev: 0.4, prio: 2, vary: 0.14, delay: Math.random() * 0.035, wall: false });      // (stones that aren't level: the edge of a heel, never twice the same)
     if (loud > 1.4) A.play('cloth', { pos: pos, gain: 0.22, bus: 'steps', prio: 1, wall: false });
   };
   A.explosion = function (pos, k) {

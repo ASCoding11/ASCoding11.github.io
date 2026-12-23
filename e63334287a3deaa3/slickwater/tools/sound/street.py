@@ -40,7 +40,9 @@ def shout(y, loud):
 def walkie(y): y = filt(filt(y, 'highpass', 420), 'lowpass', 3000); r = np.sqrt((y ** 2).mean()); return np.tanh(y / r * .7)      # (the set's hiss lies under the whole sentence: js/audio.js)
 def one(a):
     import speak; from band import limiter; g, k, t, v = a; crooks = 'crooks' in k; who, sp = WHO['crooks' if crooks else g][v]
-    y = S.resample_poly(speak.say(t, who, sp * (.94 if k in CALM else 1), threads=1), 147, 80)[:, None]; y = walkie(y) if g == 'radio' else shout(y, k not in CALM)
+    w = speak.say(t, who, 1.4 if t in ('East', 'West') and g == 'radio' else sp * (.94 if k in CALM else 1), threads=1)
+    if t == 'East' and g == 'radio': w = w[:-3360].copy(); w[-240:] *= np.linspace(1, 0, 240)      # (its t let go sounds like 'Easter Fifty-third Street': cut off before that)
+    y = S.resample_poly(w, 147, 80)[:, None]; y = walkie(y) if g == 'radio' else shout(y, k not in CALM)
     for _ in range(2): y = limiter(y * 10 ** ((-18 - average(np.concatenate([y, y]) if len(y) < SR * .5 else y)) / 20))
     return y
 if __name__ == '__main__':
@@ -57,6 +59,6 @@ if __name__ == '__main__':
                         T['%s.%s.%d' % (g, k, j)] = t
             q = p.write(out); q['v'] = crc(out + '/voices.mp3'); q['said'] = T; index(out, voices=q); print(q['len'], 's', os.path.getsize(out + '/voices.mp3') // 1000, 'KB', len(q['clips']), 'clips')
         if 'dispatch' in what:
-            C, L = pieces(); p = Pack('dispatch', 1, '24k', .06, hz=16000)
+            C, L = pieces(); p = Pack('dispatch', 1, '16k', .06, hz=16000)
             for n, y in zip(C, pool.map(one, [('radio', 'x', t, 0) for t in C.values()], 4)): p.add('air.' + n, y)
             q = p.write(out); q['v'] = crc(out + '/dispatch.mp3'); q['said'] = L; index(out, dispatch=q); print(q['len'], 's', os.path.getsize(out + '/dispatch.mp3') // 1000, 'KB', len(q['clips']), 'clips')
