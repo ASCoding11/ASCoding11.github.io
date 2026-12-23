@@ -305,8 +305,8 @@
   };
   A.dry = function (pos) { if (!A.play('mech.hammer', { pos: pos, gain: 0.3, bus: 'guns', prio: 5 })) SYN.dry(pos); };
   var MECH = { magOut: ['mech.magOut', 0.22], magIn: ['mech.magIn', 0.21], slide: ['mech.slide', 0.22], bolt: ['mech.bolt', 0.17], shell: ['mech.shell', 0.18], pump: ['mech.pump', 0.2], open: ['mech.open', 0.2], close: ['mech.magIn', 0.21], holster: ['cloth', 0.3], brass: ['case.stone', 0.18] };
-  A.mech = function (kind, pos) {   // reload and handling noises: magOut, magIn, slide, bolt, shell, pump, open, close, pin, swing, brass, holster
-    if (!A.ok) return; var m = MECH[kind]; if (m && A.play(m[0], { pos: pos, gain: m[1], bus: kind === 'holster' ? 'steps' : 'guns', rev: 0.15, prio: 3, vary: 0.05, delay: kind === 'brass' ? 0.02 : 0, far: 40 })) return; if (!m || !clips[m[0]]) SYN.mech(kind, pos);
+  A.mech = function (kind, pos) {   // reload and handling noises: magOut, magIn, slide, bolt, shell, pump, open, close, pin, swing, brass, holster ('close' with nothing being loaded is a car's door: js/nearsound.js has the real one)
+    if (!A.ok || kind === 'close' && RP.G.player && !RP.G.player.reload) return; var m = MECH[kind]; if (m && A.play(m[0], { pos: pos, gain: m[1], bus: kind === 'holster' ? 'steps' : 'guns', rev: 0.15, prio: 3, vary: 0.05, delay: kind === 'brass' ? 0.02 : 0, far: 40 })) return; if (!m || !clips[m[0]]) SYN.mech(kind, pos);
   };
 
   // ------------------------------------------------------------------ impacts, fists, falls, steps

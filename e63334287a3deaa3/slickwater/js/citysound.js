@@ -46,14 +46,16 @@
   var grids = new WeakMap();
   function grid(t) {
     var A = t.props && t.props[0], q = grids.get(t); if (!A) return null; if (q && q.n === A.length) return q.g; q = { n: A.length, g: new Uint8Array(256) };
-    for (var i = 0; i < A.length; i += 6) { var a = Math.floor((A[i] - t.x0) / 16), b = Math.floor((A[i + 2] - t.z0) / 16); if (a >= 0 && b >= 0 && a < 16 && b < 16 && q.g[b * 16 + a] < 255) q.g[b * 16 + a]++; } grids.set(t, q); return q.g;
+    for (var i = 0; i < A.length; i += 6) { var a = Math.floor((A[i] - t.x0) / 16), b = Math.floor((A[i + 2] - t.z0) / 16); if (a >= 0 && b >= 0 && a < 16 && b < 16 && q.g[b * 16 + a] < 255) q.g[b * 16 + a]++; }
+    if (RP.City.trees) RP.City.trees(t.x0, t.z0, t.x0 + 256, t.z0 + 256, true, function (k, x, z) { var a = Math.floor((x - t.x0) / 16), b = Math.floor((z - t.z0) / 16), i = b * 16 + a; if (a >= 0 && b >= 0 && a < 16 && b < 16 && q.g[i] < 255) q.g[i]++; });      // (those on a park's own ground)
+    grids.set(t, q); return q.g;
   }
   function trees(x, z) {
     var C = RP.City && RP.City.tiles, k, n = 0; if (!C) return 0;
     for (k in C) { var t = C[k]; if (!t || t.x0 > x + 48 || t.x0 + 256 < x - 48 || t.z0 > z + 48 || t.z0 + 256 < z - 48) continue; var g = grid(t); if (!g) continue;
       var a0 = Math.max(0, Math.floor((x - 48 - t.x0) / 16)), a1 = Math.min(15, Math.floor((x + 48 - t.x0) / 16)), b0 = Math.max(0, Math.floor((z - 48 - t.z0) / 16)), b1 = Math.min(15, Math.floor((z + 48 - t.z0) / 16));
       for (var b = b0; b <= b1; b++) for (var a = a0; a <= a1; a++) if (g[b * 16 + a]) n += g[b * 16 + a] * (1 - sm(12, 48, Math.hypot(t.x0 + a * 16 + 8 - x, t.z0 + b * 16 + 8 - z))); }
-    return Math.min(1, n / 9);
+    return Math.min(1, n / 14);
   }
   // leaves in the wind (js/weather.js): made here from noise, no recording; one gust after another, left and right not quite together
   var leaf = null;
@@ -163,6 +165,7 @@
     var f = F, i, e, a, d; if (!f || !A.has('horn')) return; if (f.room && f.room !== 'room') { trains(f, x, y, z, dt); return; }
     if (!(S.hush > 0)) for (i = 0; i < EVENTS.length; i++) {
       e = EVENTS[i]; if (e === last && e[1] < 60 || Math.random() > e[1] / 3600 * e[2](f) * (STREET[e[0]] ? f.cables ? 0 : 1 - f.high : 1 - f.high * 0.4) * dt) continue; last = e; a = Math.random() * 6.283; d = e[3] + Math.random() * (e[4] - e[3]); _p.x = x + Math.cos(a) * d; _p.z = z + Math.sin(a) * d; _p.y = e[0] === 'plane' || e[0] === 'heli' ? Math.max(y, 0) + 180 : f.high > 0.2 ? 2 : y + (e[0] === 'flap' || e[0] === 'bird' ? 6 : 2);
+      if (e[0] === 'dog' && RP.NearSound && (a = RP.NearSound.dog(x, z, 12, 90))) { _p.x = a.pos.x; _p.y = a.pos.y + 0.6; _p.z = a.pos.z; }
       if (A.play(e[0], { pos: _p, gain: e[5] * (f.room ? 0.35 : f.car ? 0.6 : 1), bus: 'amb', ref: Math.max(8, e[3] * 0.7), roll: 0.8, far: 1000, rev: 0.6, prio: 0, wall: false, lp: f.room ? 900 : 0, vary: e[0] === 'horn' ? 0.12 : 0.05 })) { S.events++; S.hush = 1.2; } break;
     }
     if (f.sign && !(S.hush > 0) && !f.room && f.high < 0.3) for (i = 0, a = Math.floor(Math.random() * 9); i < f.sign.now.length; i++) {

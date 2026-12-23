@@ -205,6 +205,7 @@
       audio
       citysound
       placesound
+      nearsound
       passers
       motor
       music

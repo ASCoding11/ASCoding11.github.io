@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   var A = RP.Audio, CS = RP.CitySound, S = RP.PlaceSound = { on: true, now: [], seen: {}, drummer: { x: 23, z: -52, on: false }, played: 0, train: null }, P = null, t = 0, busy = {}, want = {}, slots = [null, null], bells = [], _p = { x: 0, y: 0, z: 0 }, _q = { x: 0, y: 0, z: 0, yaw: 0 };
-  var PACK = { fountain: 'water', falls: 'water', lapping: 'water', gull: 'water', ferry: 'water', creak: 'water', halyard: 'water', bell: 'bells', 'bell.small': 'bells', peal: 'bells', 'train.bridge': 'bridge', jazzdoor: 'jazzdoor', beatdoor: 'beatdoor', tram: 'shops', 'tram.tower': 'shops', 'eng.diesel.0': 'cars' };      // (everything else: town)
+  var PACK = { fountain: 'water', falls: 'water', lapping: 'water', gull: 'water', ferry: 'water', creak: 'water', halyard: 'water', bell: 'bells', 'bell.small': 'bells', peal: 'bells', 'train.bridge': 'bridge', jazzdoor: 'jazzdoor', beatdoor: 'beatdoor', tram: 'shops', 'tram.tower': 'shops', 'eng.diesel.0': 'cars', 'lift.doors': 'things' };      // (everything else: town)
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function dist(x, z, a, b) { return Math.sqrt((a - x) * (a - x) + (b - z) * (b - z)); }
   // is it there to be played? If not, ask for its pack: the first time something is near, it comes a few seconds later
@@ -128,11 +128,12 @@
     else if (e.do === 'shut') A.play('lift.doors', { pos: { x: q.x, y: 1.4, z: q.z }, gain: 0.22, rate: 1.2, ref: 6, bus: 'amb', rev: 0.3, len: 1.5 });
     else if (e.do === 'off') A.play('airbrake', { pos: { x: q.x, y: 0.6, z: q.z }, gain: 0.3, ref: 9, bus: 'amb', rev: 0.4 });
   });
+  function stops(x, z) { var L = RP.Stops && RP.Stops.at; if (L) for (var i = 0; i < L.length; i++) if (dist(x, z, L[i].x, L[i].z) < 120) { ready('kneel'); ready('lift.doors'); return; } }      // (a bus has made up its mind to stop: its doors were silent the first time, still on their way here)
   function dist2(q) { var c = RP.R && RP.R.camera.position; return c ? (q.x - c.x) * (q.x - c.x) + (q.z - c.z) * (q.z - c.z) : 1e9; }
   RP.on('cash', function (n) { var h = RP.Rooms && RP.Rooms.here; if (n < 0 && h && /^(tailor|bodyshop|hardware|deli|diner)$/.test(h.id) && A.ok) { var c = h.points && (h.points.till || h.points.counter || h.points.clerk); A.play('till', { pos: c ? { x: c.x, y: (c.y || 0) + 1, z: c.z } : null, gain: 0.4, ref: 3, rev: 0.3, wall: false }); } });
 
   S.tick = function (x, y, z, dt) {
-    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  goes(x, y, z, f); ring(dt); trains(x, y, z, dt); tower(x, y, z);
+    var f = CS.last, k, i; S.x = x; S.z = z; if (!P || !f) return; t += dt; inside = f.room ? (f.room === 'tunnel' ? 0 : f.kind === 'garage' ? 0.4 : 0.2) : f.car ? 0.55 : 1;  stops(x, z); goes(x, y, z, f); ring(dt); trains(x, y, z, dt); tower(x, y, z);
     if (S.post && (dist(x, z, S.post.x, S.post.z) > 22 || inside < 0.5)) { S.post.l && S.post.l.stop(0.2); S.post = null; }
     CS.hush = Math.max(0, (CS.hush || 0) - dt); if (inside >= 0.5 && f.solemn < 0.5 && y < 45 && CS.hush <= 0) { i = Math.floor(Math.random() * OFTEN.length); for (k = 0; k < OFTEN.length; k++) { var o = OFTEN[(i + k) % OFTEN.length]; if (Math.random() < o[0] / 3600 * dt && o[1](x, y, z, f)) { CS.hush = o[0] > 400 ? 0.4 : 2.5; break; } } }
     for (k in want) if (want[k] > 0 && (want[k] -= dt) <= 0) A.free(k);
