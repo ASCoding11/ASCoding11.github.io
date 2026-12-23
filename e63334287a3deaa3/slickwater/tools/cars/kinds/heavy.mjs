@@ -48,15 +48,15 @@ const van = Object.assign({
   name: 'Lodeway Courier', color: '#e4e5e4', any: true, W: 2.06, H: 2.55, wb: 3.70, nose: 1.0, tail: 1.25, R: 0.357, wide: 0.235, arch: 0.418, track: 1.75, flare: 0.014, midZ: 0.2, yf: 0.75, yr: 1.0, cell: 1.12, k: { ws: 0.10, bl: 0.04, roof: 0.14, f: 0.06, r: 0.04 }
 }, shape(vanShape), {
   draw(b) {
-    vanGlass(b); vanFace(b); b.seam(b.side(O([[0.52, 0.37], [-0.82, 0.37, 0.05], [-0.82, 2.24, 0.06], [0.52, 2.24]], 0.03))); patch(b, 'side', [[-0.86, 1.355], [-0.86, 1.385], [-2.55, 1.395], [-2.55, 1.365]], 'hole', -0.014, 'gloss', 0.004);
+    vanGlass(b); vanFace(b); b.seam(b.side(O([[0.44, 0.40, 0.05], [-0.82, 0.40, 0.05], [-0.82, 2.24, 0.06], [0.44, 2.24, 0.05]], 0.03))); patch(b, 'side', [[-0.86, 1.355], [-0.86, 1.385], [-2.55, 1.395], [-2.55, 1.365]], 'hole', -0.014, 'gloss', 0.004);
     // pressed panels along the side, two doors at the back
     for (const [z0, z1] of [[0.38, -0.70], [-0.98, -1.95], [-2.05, -2.85]]) patch(b, 'side', [[z0, 1.50, 0.05], [z0, 2.10, 0.05], [z1, 2.10, 0.05], [z1, 1.50, 0.05]], 'paint', -0.010);
     b.seam(b.rear(O([[-1, 0.60], [0.90, 0.60, 0.05], [0.90, 2.34, 0.10], [-1, 2.36]], 0.03))); patch(b, 'rear', [[-1, 0.60], [0.004, 0.60], [0.004, 2.36], [-1, 2.36]], 'hole', -0.012, 'hole', 0.001);
     b.region({ v: b.screen(O([[0.09, 1.52, 0.05], [0.76, 1.52, 0.06], [0.70, 2.12, 0.08], [0.09, 2.12, 0.05]], 0.03), -1), m: 'privacy', push: -0.004, w: 2 }); lamp(b, [[0.925, 0.90, 0.02], [0.925, 1.44, 0.03], [1.10, 1.44, 0.03], [1.10, 0.90, 0.03]], { tail: true }); patch(b, 'rear', [[-1, 0], [-1, 0.555], [2, 0.555], [2, 0]], 'clad', 0.03, 'clad'); patch(b, 'rear', [[0.06, 1.13, 0.02], [0.06, 1.30, 0.02], [0.36, 1.30, 0.02], [0.36, 1.13, 0.02]], 'gloss', -0.012); skirt(b, 0.385); patch(b, 'side', [[1.30, 0.78], [1.30, 0.87], [-1.30, 0.87], [-1.30, 0.78]], 'clad', 0.008, null, 0.01); flap(b, 0.46, 1.10, 0.15);
   },
   lamps: { head: vanLamps, tail: { w: 0.014, bar: [[0.96, 1.40], [1.07, 1.40]], bar2: [[0.96, 1.33], [1.07, 1.33]], bar3: [[0.96, 0.94], [1.07, 0.94]], turn: [[0.96, 1.22], [1.07, 1.22]], rev: [[0.96, 1.08], [1.07, 1.08]] } },
-  plates: { front: 0.60, rear: 0.70, off: 0.004 }, handles: [[0.66, 1.17, 'clad'], [0.38, 1.17, 'clad']], mirror: [1.62, 1.46, 1.35, 'clad'], wheel: { rim: 0.215, kind: 'steel', m: 'steel' }, seat: [0.48, 1.02, 0.95], dash: 1.72, dashY: 1.36, bench: null, backZ: 0.45, belt: 1.40, floor: 0.62, wipers: true, wipeY: 1.44, wipersAt: [[-0.70, 0.0], [0.10, 0.74]], trimM: 'vinyl', mirrorIn: false,
-  more(b, H, B, near) { if (near) A(B, 1.9, 2.0, 0.03, 0.01, 'partition', 0, 1.45, 0.36, 0); }
+  plates: { front: 0.60, rear: 0.70, off: 0.004 }, handles: [[0.66, 1.17, 'clad'], [0.30, 1.17, 'clad']], mirror: [1.62, 1.46, 1.35, 'clad'], wheel: { rim: 0.215, kind: 'steel', m: 'steel' }, seat: [0.48, 1.02, 0.95], dash: 1.72, dashY: 1.36, bench: null, backZ: 0.45, belt: 1.40, floor: 0.62, wipers: true, wipeY: 1.44, wipersAt: [[-0.70, 0.0], [0.10, 0.74]], trimM: 'vinyl', mirrorIn: false,
+  more(b, H, B, near) { if (near) { A(B, 1.80, 0.95, 0.03, 0.01, 'partition', 0, 0.94, 0.36, 0); A(B, 1.60, 0.88, 0.03, 0.01, 'partition', 0, 1.85, 0.36, 0); } }
 });
 KINDS.van = van;
 

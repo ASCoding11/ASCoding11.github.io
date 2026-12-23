@@ -17,6 +17,8 @@ const M = {
   dest: ['#f7a93a', 0.4, 0, 0, 11], poster: ['#d8cfae', 0.6, 0, 0, 0], teal: ['#1c7c86', 0.5, 0, 0.8, 0], redpaint: ['#a01316', 0.45, 0, 1, 0], hiviz: ['#c9d21c', 0.4, 0, 0.2, 0], cityblue: ['#1d4f8f', 0.5, 0, 0.9, 0],
   wood: ['#7b6246', 0.8, 0, 0, 0], ribbed: ['#b9bcbd', 0.42, 1, 0, 0], boxwhite: ['#dcdcd6', 0.55, 0, 0.25, 0], green: ['#1f5b3c', 0.5, 0, 0.7, 0], orange: ['#d95d14', 0.5, 0, 0.7, 0], cream: ['#dfd6bd', 0.5, 0, 0.6, 0], farglass: ['#0c1213', 0.04, 0, 0.7, 0], farlamp: ['#8d9498', 0.12, 0, 1, 1],
   // these are drawn as clear glass (in the second pass): colour, roughness, how much of what is behind it hides, tint group
-  glass: ['#0d1312', 0.02, 0, 0.42, 20], privacy: ['#060807', 0.02, 0, 0.86, 20], lens: ['#dfe6ea', 0.03, 0, 0.1, 21], lensred: ['#8a0a0d', 0.06, 0, 0.72, 22], shade: ['#000000', 1, 0, 1, 23]
+  glass: ['#0d1312', 0.02, 0, 0.42, 20], privacy: ['#060807', 0.02, 0, 0.86, 20], lens: ['#dfe6ea', 0.03, 0, 0.1, 21], lensred: ['#8a0a0d', 0.06, 0, 0.72, 22], shade: ['#000000', 1, 0, 1, 23],
+  // new ones at the end only: the baked files know these by their number
+  satinwhite: ['#f3f1ec', 0.45, 0, 0.2, 0]
 };
 export const NAMES = Object.keys(M), TABLE = NAMES.map(n => [n, ...M[n]]), ID = Object.fromEntries(NAMES.map((n, i) => [n, i])), CLEAR = new Set(['glass', 'privacy', 'lens', 'lensred', 'shade']);

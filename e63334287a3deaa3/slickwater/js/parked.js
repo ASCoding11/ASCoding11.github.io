@@ -79,7 +79,7 @@
   P.mine = function () { return part().owned; };
   P.keep = function (v) { v.keep = true; v.fromKerb = false; part().owned.push({ kind: v.type, hex: v.hex }); v.mine = part().owned.length; RP.writeSave(); };
   P.bring = function (i, x, z, yaw) { var o = part().owned[i]; if (!o || !C.kinds[o.kind]) return null; for (var k = 0; k < V.list.length; k++) if (V.list[k].mine === i + 1) V.remove(V.list[k]); var v = V.spawn(o.kind, x, z, yaw, o.hex); if (v) { v.mine = i + 1; v.keep = true; v.dirt = 0.05; if (v.h) C.dirt(v.h, 0.05); } return v; };
-  P.stow = function (v, thing) { v.boot = v.boot || []; if (v.boot.length >= (ROOM[v.type] || 4)) return false; v.boot.push(thing); return true; };
+  P.stow = function (v, thing) { v.boot = v.boot || []; if (v.boot.length >= (ROOM[v.type] || ROOM[(V.ALIAS[v.type] || {}).kind] || 4)) return false; v.boot.push(thing); return true; };
   P.unload = function (v) { var L = v.boot || []; v.boot = []; return L; };
 
   P.init = function () {
