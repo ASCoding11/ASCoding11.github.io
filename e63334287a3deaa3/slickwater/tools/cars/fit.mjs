@@ -46,7 +46,7 @@ export function fit(b, sp, near) {
     const S = on(m.on, sg, 0.0036), n0 = B.t.length;
     if (m.text) { const [a, c] = m.at, f = m.on === 'tail' ? p => S(a - (p[0]) * -1 * -1, c + p[1]) : m.on === 'nose' ? p => S(a + p[0], c + p[1]) : m.on === 'roof' ? p => S(a + p[1], c + p[0]) : p => S(a - sg * p[0], c + p[1]); B.text(m.text, q => { const e = [q[0], q[1]]; if (Math.abs(q[0]) === 1 || Math.abs(q[1]) === 1) return f([q[0] * 0.02, q[1] * 0.02]); return f(e); }, m.cw, m.ch, m.b, m.m); }
     else { const [z, y, w, h] = m.box, nx = Math.max(1, Math.ceil(w / 0.09)), ny = Math.max(1, Math.ceil(h / 0.09)), R = []; B.group(); for (let i = 0; i <= nx; i++) { const row = []; for (let j = 0; j <= ny; j++) row.push(S(z - (i / nx - 0.5) * w, y + (j / ny - 0.5) * h)); R.push(row); } B.sheet(R, m.m, sg > 0); }
-    for (const t of B.t.slice(n0)) t.keep = 1;
+    for (const t of B.t.slice(n0)) t.keep = m.ch > 0.22 ? 2 : 1;
   }
   const big = (C, fn) => { const n0 = C.t.length; fn(); for (const t of C.t.slice(n0)) t.big = 1; };
   if (sp.roofSign) big(B, () => { const r = sp.roofSign, y = b.atTop(r.z, 0).p[1], d = r.d || 0.15, h = r.h || 0.125; B.rbox(r.w * 0.72, 0.03, d * 0.7, 0.01, 'sirenbase', place(0, y + 0.004, r.z), 1); B.rbox(r.w, h, d, 0.03, 'sign', place(0, y + 0.018 + h / 2, r.z), near ? 2 : 1); for (const s of [-1, 1]) { B.rbox(0.06, h * 0.86, d * 0.9, 0.025, 'side', place(s * (r.w / 2 + 0.012), y + 0.018 + h / 2, r.z), near ? 2 : 1); const n0 = B.t.length; B.text(r.text, p => [s * p[0], y + 0.018 + h / 2 + p[1], r.z + s * (d / 2 + 0.0025)], r.w * 0.8 / r.text.length, h * 0.66, 0.015, 'ink'); for (const t of B.t.slice(n0)) t.keep = 1; } });
