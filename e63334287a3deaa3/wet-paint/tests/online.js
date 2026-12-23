@@ -10,7 +10,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   async function open(name, hash, o) {
-    const c = o && o.ctx || await b.newContext({ viewport: o && o.phone ? { width: 390, height: 780 } : { width: 900, height: 560 }, hasTouch: !!(o && o.phone), isMobile: !!(o && o.phone) }), p = await c.newPage(); p.name = name; p.on('pageerror', e => errors.push(name + ': ' + e.message + ((e.stack || '').split('\n')[1] || '')));
+    const c = o && o.ctx || await b.newContext({ viewport: o && o.phone ? { width: 390, height: 780 } : { width: 900, height: 560 }, hasTouch: !!(o && o.phone), isMobile: !!(o && o.phone) }), p = await c.newPage(); p.setDefaultNavigationTimeout(120000); p.name = name; p.on('pageerror', e => errors.push(name + ': ' + e.message + ((e.stack || '').split('\n')[1] || '')));
     await c.addInitScript(n => { delete Element.prototype.requestPointerLock; if (!localStorage.getItem('wetpaint:name')) localStorage.setItem('wetpaint:name', n); window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 33); }, name);
     await p.goto(URL_ + (hash || '')); await p.waitForFunction(() => window.WP && WP.online, null, { timeout: 60000 }); if (!SHOTS) await p.evaluate(() => { AutoRes.off(); WP.museum.renderer.render = () => {}; }); return p;
   }
