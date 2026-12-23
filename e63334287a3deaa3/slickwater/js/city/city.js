@@ -118,6 +118,6 @@
   var _v = { x: 0, z: 0 };
   RP.sys.add('city', {
     order: 10, load: C.init,
-    frame: function () { var f = RP.G.focus; if (!f) return; _v.x = f.vx || 0; _v.z = f.vz || 0; C.focus(f, _v); RP.CityLight.update(f, C.heights); }
+    frame: function (dt) { var f = RP.G.focus; if (!f) return; _v.x = f.vx || 0; _v.z = f.vz || 0; C.focus(f, _v); RP.CityLight.update(f, C.heights, dt); }
   });
 })();
