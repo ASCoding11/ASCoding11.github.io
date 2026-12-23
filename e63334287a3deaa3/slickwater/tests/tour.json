@@ -424,5 +424,7 @@
 {"area": "chelsea", "name": "The dry goods house, Fifth to Broadway", "at": [584, 1.7, 1833, 130, 18]},
 {"area": "chelsea", "name": "The Masons' tower, 23rd and Sixth", "at": [270, 1.7, 1765, 45, 42]},
 {"area": "chelsea", "name": "The iron store on 23rd", "at": [352, 1.7, 1764, 0, 24]},
+{"area": "chelsea", "name": "The empty hotel lot opposite the station", "at": [6, 1.7, 1002, 90, 4]},
+{"area": "chelsea", "name": "The empty hotel lot from the air", "at": [-20, 45, 1050, 55, -28]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
