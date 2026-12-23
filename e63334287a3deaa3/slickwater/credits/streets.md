@@ -13,4 +13,11 @@ Where the subway comes up (`assets/streets/subway.json`, made by `tools/streets/
 
 The kiosk at Astor Place was modelled after a photograph of 1905 in the Library of Congress, https://www.loc.gov/ (Detroit Publishing Co., det 4a12443, no known restrictions). The photograph itself is not in the game.
 
+What is painted on the road (`assets/streets/paint.json`, made by `tools/streets/paint.py`), from **NYC Open Data**:
+
+- https://data.cityofnewyork.us/d/ycrg-ses3 : "Bus Lanes - Local Streets"
+- https://data.cityofnewyork.us/d/mzxg-pwib : "New York City Bike Routes"
+
+The words, bicycles and arrows (`assets/streets/paint.png`) are our own drawing (`tools/streets/paintsym.py`).
+
 Where the trees stand and how thick their trunks are comes from the City's street tree census: see `credits/city.md`.

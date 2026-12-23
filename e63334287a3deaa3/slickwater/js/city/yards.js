@@ -235,6 +235,7 @@
 
   // ------------------------------------------------------------------ a tile: plan it at once
   function spoken(x, z, r) {   // somebody else's ground: a mission's set, a landmark, a place with a name
+    if (Math.hypot(x - 458, z - 5628) < 120) return true;   // the World Trade Center memorial: the map's data calls its two pools playgrounds. Nothing of ours stands there
     if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.LM && RP.LM.list || RP.Landmarks && RP.Landmarks.list || [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id)) return true; return false;
   }
   function tileIn(t) {

@@ -52,7 +52,7 @@
     for (var i = 0; i < L.length; i++) {
       var e = L[i].e; if (!e.park || e.kind !== 'street' || e.L < 34) continue;
       for (var s = 14; s < e.L - 14; s += 7) {
-        var id = e.i * 100 + Math.floor(s / 7); if (have[id] || gone[id] || rnd(id) > 0.16) continue; var left = e.park === 1 || e.park === 3 && rnd(id + 0.5) < 0.5, off = left ? -(e.wl - 1.15) : e.wr - 1.15; RP.Roads.at(e, s, off, _p);
+        var id = e.i * 100 + Math.floor(s / 7); if (have[id] || gone[id] || rnd(id) > 0.16) continue; var left = e.park === 1 || e.park === 3 && rnd(id + 0.5) < 0.5, pt = RP.Paint && RP.Paint.of(e), off = pt ? (left ? pt.pl : pt.pr) : left ? -(e.wl - 1.15) : e.wr - 1.15; RP.Roads.at(e, s, off, _p);
         if (Math.hypot(_p.x - f.x, _p.z - f.z) > 110 || !RP.Collide.ready(_p.x, _p.z)) continue; var v = V.spawn(types[Math.floor(rnd(id + 0.7) * types.length)], _p.x, _p.z, _p.yaw + (left && !e.f.length ? Math.PI : 0), null, _p.y); if (!v) continue;
         v.slot = id; v.keep = false; mine.push(v); return;                                  // (one at a time: building a car takes a while)
       }

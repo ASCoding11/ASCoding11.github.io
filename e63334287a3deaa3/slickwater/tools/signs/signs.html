@@ -1,154 +1,28 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600&family=Bebas+Neue&family=Pacifico&family=Lobster&family=Playfair+Display:wght@700&family=Abril+Fatface&family=Montserrat:wght@700&family=Righteous&family=Permanent+Marker&family=Alfa+Slab+One&family=Archivo+Black&family=Yellowtail&family=Cinzel:wght@700&family=Josefin+Sans:wght@600&family=Bungee&display=block">
-</head><body><canvas id="c" width="2048" height="2048"></canvas><script>
-// 128 shop signs, 512 x 64 each, four across; every name is made up. Alpha: how much of it lights up at night.
-var F = { a: 'Anton', o: 'Oswald', b: 'Bebas Neue', p: 'Pacifico', l: 'Lobster', y: 'Playfair Display', f: 'Abril Fatface', m: 'Montserrat', r: 'Righteous', k: 'Permanent Marker', s: 'Alfa Slab One', c: 'Archivo Black', t: 'Yellowtail', z: 'Cinzel', j: 'Josefin Sans', u: 'Bungee' };
-// name | font | ground | letters | small line (left or right of it) | style: g glowing box, n neon, p painted, h halo-lit letters
-var S = `Kostas Deli & Grocery|a|#b3201d|#fff3d6|COFFEE · BEER · SODA|g
-Sunup Bagels|p|#f3e6c4|#7a3410|SINCE 1961|p
-Lucky Eight Noodle|u|#a5161a|#ffd35a|HAND PULLED|g
-Fourth Street Hardware|o|#1f4b33|#f4efd9|KEYS · PAINT · TOOLS|p
-Nina's Nails|t|#f6d3dd|#a82a5c|MANICURE · PEDICURE|g
-Metro Cleaners|m|#1c5fa8|#ffffff|SAME DAY SERVICE|g
-Parkside Drugs|o|#0f6b57|#ffffff|PRESCRIPTIONS|g
-Sal & Sons Pizza|l|#ffffff|#c1201f|BY THE SLICE|g
-Good Penny Discount|c|#ffd400|#c4161c|99¢ AND UP|g
-The Brass Kettle|y|#14211c|#d9b56a|TAVERN|h
-Orchid Laundromat|m|#f0f4f7|#2160a0|WASH · DRY · FOLD|g
-Ferro Shoe Repair|b|#3b2417|#f0d9a8|WHILE YOU WAIT|p
-Casa Mirador|f|#7c1d1d|#ffe2a6|COCINA LATINA|h
-Blue Heron Books|y|#16324f|#efe6cf|NEW & USED|p
-Golden Ladle|l|#8c1414|#ffd982|DIM SUM|g
-Tompkins Barbers|b|#f4f1e8|#13294b|WALK-INS WELCOME|p
-Quickstep Shoes|c|#111111|#ffffff||h
-Halal Corner|a|#0b6a3a|#ffffff|GYRO · RICE · FALAFEL|g
-East River Fish|b|#13486b|#ffffff|FRESH DAILY|p
-Little Odessa Cafe|p|#f1e2c6|#5b2a4e|BREAKFAST ALL DAY|p
-Vinyl Basement|k|#191919|#ff5c39|RECORDS|n
-Maple & Rye|j|#efe8dc|#3a2a1c|BAKERY|h
-City Lock & Key|o|#d71920|#ffffff|24 HOURS|g
-Bright Smile Dental|m|#ffffff|#1489b8|2ND FLOOR|g
-Rosa's Bodega|l|#ffcc1f|#b5121b|CIGARS · FLOWERS|g
-Hudson Wine & Spirits|z|#3a0f1c|#e9cf9c||h
-Kimchi House|u|#ffffff|#d1242b|KOREAN BBQ|g
-Union Paint Supply|c|#ff7a1a|#ffffff||g
-Bank Street Coffee|j|#0f2b25|#f2ead8|ROASTERS|h
-The Velvet Hour|t|#120f1a|#ff6fae|COCKTAILS|n
-Pronto Print|a|#ffffff|#0067b1|COPIES · PASSPORT PHOTO|g
-Sixth Avenue Florist|p|#dfeadb|#2f5d3a||p
-Apollo Diner|r|#c9ced2|#b0181e|OPEN LATE|n
-Mott Street Jewelers|z|#101010|#e6c87e|WE BUY GOLD|h
-Taqueria Paloma|k|#0f7a7a|#fff1c9|TACOS · TORTAS|p
-Uptown Optical|m|#ffffff|#222222|EYE EXAMS|g
-Curry Lantern|l|#5b1a5e|#ffc84a|INDIAN CUISINE|g
-Grand Hotel Supply|o|#2c2c2c|#e9e4d6|RESTAURANT EQUIPMENT|p
-Mercer Tailoring|y|#1b1f2a|#d9d2c0|ALTERATIONS|h
-Fresh Cut Market|c|#2f8f2f|#ffffff|FRUIT · VEGETABLES|g
-Two Bridges Travel|m|#ffd94d|#0a4a8a|TICKETS · VISA|g
-The Loose Screw|k|#e8e2d2|#1c1c1c|REPAIRS|p
-Napoli Espresso Bar|l|#123a2a|#ffffff||h
-Super Sudsy Car Wash|u|#0aa3d8|#ffffff||g
-Diamond Pawn|a|#f2c400|#111111|LOANS · CASH NOW|g
-Bleecker Cheese|f|#f7edd2|#7b4b12||p
-Night Owl Pharmacy|m|#0c3f7a|#ffffff|OPEN 24 HRS|g
-Harbor Oyster Room|z|#0e2f3b|#e8dcc0||h
-Lotus Spa|t|#ece4f5|#5d3b8c|FOOT RUB $25|g
-Fifth Floor Dance|r|#d6249f|#ffffff|CLASSES|n
-Ludlow Guitars|k|#2a1a12|#f4b13e|BUY · SELL · TRADE|p
-Perfect Slice|a|#d62828|#fff4cf|PIZZA|n
-Avenue C Bikes|b|#0a0a0a|#b8ff3c|SALES · SERVICE|p
-Sesame & Salt|j|#f4efe6|#24303a|KITCHEN|h
-Green Dragon Tea|l|#0f4d2f|#f8e7b0||p
-Delancey Fabrics|f|#742343|#ffe9d6|WHOLESALE · RETAIL|p
-Smoke Signals|u|#241b3a|#59e0c5|VAPE · CIGARS|n
-Rapid Phone Repair|c|#0057ff|#ffffff|SCREENS FIXED|g
-Hell's Kettle Bar|s|#161616|#e94b2c||n
-Moonlight Karaoke|r|#0d0b2b|#ff4fd8|3RD FLOOR|n
-Old Slip Outfitters|z|#e9e2d0|#20303c||p
-Pearl River Buffet|s|#b01217|#ffe08a|ALL YOU CAN EAT|g
-Prince Street Papers|y|#f2ece0|#8b1e2d|CARDS · GIFTS|p
-Corner Slice & Grill|c|#ffffff|#0a7d3c||g
-Elmer's Electric|o|#f6c700|#1a1a1a|SUPPLY|p
-Marlow Shirts|z|#1a2433|#ffffff||h
-La Rosa Bakery|p|#fbe3e6|#b3263a|PAN CALIENTE|p
-Knickerbocker Sweets|f|#5a2a18|#ffe7bd|CANDY · NUTS|p
-Atlas Gym|a|#111111|#ffdd00|24/7|h
-Shoe Harbor|m|#c81f2f|#ffffff|SALE SALE SALE|g
-Broad Street Bistro|y|#0f1f2e|#e7d6b0||h
-Magic Wok|u|#d42a1e|#fff200|TAKE OUT|g
-Crown Check Cashing|a|#0a3fa0|#ffe600|MONEY ORDERS|g
-Pet Parade|r|#ff9d2e|#40210a|GROOMING|g
-Cedar & Pine|j|#dfe5da|#26402f|HOME|h
-Stage Door Deli|b|#7a1420|#ffffff|HOT PASTRAMI|n
-Ink & Anchor Tattoo|k|#101010|#e7e1d1||n
-Chelsea Frame Shop|o|#e6ded0|#2d2d2d||p
-Tenth Ave Tires|c|#ffcc00|#101010|FLATS FIXED|p
-Juice Junction|r|#7bc043|#ffffff|SMOOTHIES|g
-Salon Lafayette|y|#f5f1ee|#1b1b1b||h
-Tidewater Travel|m|#0a7ea4|#ffffff||g
-House of Wigs|f|#5f2a7a|#ffd9f2|HUMAN HAIR|g
-Village Vet|m|#e8f3ec|#1f6b48|ANIMAL CLINIC|g
-Bowery Lighting|c|#1b1b1b|#fff2b0|LAMPS · FIXTURES|h
-Papaya Point|a|#ff8a00|#ffffff|HOT DOGS|n
-Cobble & Co|z|#22303a|#dfe6ea||h
-Royal Rugs|f|#7b1e22|#f3dca2|GOING OUT OF BUSINESS|p
-Chess & Checkers|s|#efe9dc|#151515|CLUB|p
-Hop Alley Books|k|#a12a1e|#fbe9c0||p
-Fulton Mail Center|m|#1f3c88|#ffffff|PACK · SHIP|g
-Sugar Hill Donuts|p|#ff9ec4|#5b1033||g
-Gotham Uniforms|o|#24324a|#ffffff|CHEFS · NURSES|p
-Zuzu's Flowers|t|#fbf3e4|#c2306b||p
-Eastside Locksmith|c|#e21e26|#ffffff|KEYS MADE|g
-The Copper Pot|y|#3b1f14|#e8a05c|KITCHEN & BAR|h
-Discount Luggage|a|#f04e23|#ffffff|WHOLESALE|g
-Ginza Garden|r|#101418|#ff5f57|SUSHI|n
-Sunset Tanning|t|#ffb347|#8a2c00||g
-Murray's Menswear|z|#efe8d8|#2a1c12|SUITS|p
-Tango Shoes|l|#1a0d10|#e4433f||n
-Westside Stationers|o|#ffffff|#8a1a1a|OFFICE SUPPLY|p
-New Deal Appliances|c|#1450a3|#ffef5c||g
-Bay Leaf Kitchen|j|#1d4030|#f6eeda|MEDITERRANEAN|h
-Double Happy Bakery|l|#fff0cf|#b01d1d|BUBBLE TEA|g
-Flatiron Camera|b|#0e0e0e|#f0f0f0|FILM · LENSES|h
-Arcade Alley|u|#1a1040|#40f0ff|GAMES|n
-The Paper Crane|j|#f3efe9|#c0392b||p
-Third Rail Coffee Bar|k|#e9dfcb|#3a1d10||p
-Mama Tuan|p|#0c5a4a|#ffe9b8|PHO · BANH MI|g
-Liberty Loans|a|#005a3c|#ffffff|FAST CASH|g
-Big Lou's Mattress|s|#0d47a1|#ffeb3b|SLEEP CHEAP|g
-Pier Nine Seafood|b|#0b3954|#ffffff||n
-Soho Shades|m|#fafafa|#111111|EYEWEAR|h
-Buttons & Bows|f|#f2d7c9|#5b2232|NOTIONS|p
-Kabul Kebab|c|#145a32|#fdf2c0|CHARCOAL GRILL|g
-One Hour Photo|r|#ffd000|#c4001a||g
-Tribeca Tile|z|#dce3e6|#20333d||h
-Phoenix Karate|s|#ffffff|#c4001a|KIDS · ADULTS|g
-Midtown Music|t|#101010|#f6c453||n
-Ray & Ray Realty|y|#0f2f57|#ffffff|APARTMENTS|g
-Cloud Nine Vapes|u|#6a2bd9|#ffffff||n
-Essex Pickles|s|#dfe8c4|#2d5a1b|SOUR · HALF SOUR|p
-Regal Cinema Supply|b|#6b0f1a|#ffe6b0||p
-Harlem Hats|f|#201a2b|#e8c26a||h
-Bodega Uno|a|#ffe100|#1e1e1e|ATM INSIDE|g
-Corner Post Cafe|j|#27465c|#f7f2e6||h
-Hidden Harbor Toys|r|#00909a|#ffffff|GAMES · PUZZLES|g`.split('\n');
-document.fonts.load('40px Anton').then(function () { return Promise.all(Object.values(F).map(function (f) { return document.fonts.load('700 40px "' + f + '"', 'Abg'); })); }).then(function () {
-  var c = document.getElementById('c'), x = c.getContext('2d'), W = 512, H = 64, glow = document.createElement('canvas'); glow.width = glow.height = 2048; var g = glow.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 2048);
-  if (S.length !== 128) document.title = 'COUNT ' + S.length;
-  S.forEach(function (l, i) {
-    var a = l.split('|'), name = a[0], font = F[a[1]], bg = a[2], fg = a[3], sub = a[4], st = a[5], X = (i % 4) * W, Y = (i >> 2) * H;
-    [x, g].forEach(function (k) { k.save(); k.beginPath(); k.rect(X, Y, W, H); k.clip(); });
-    x.fillStyle = bg; x.fillRect(X, Y, W, H); var gr = x.createLinearGradient(0, Y, 0, Y + H); gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.16)'); x.fillStyle = gr; x.fillRect(X, Y, W, H);
-    if (st === 'g') { g.fillStyle = '#b0b0b0'; g.fillRect(X, Y, W, H); }
-    x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 3; x.strokeRect(X + 1.5, Y + 1.5, W - 3, H - 3); if (st === 'p' || st === 'h') { x.strokeStyle = fg; x.globalAlpha = .5; x.lineWidth = 1.5; x.strokeRect(X + 7, Y + 7, W - 14, H - 14); x.globalAlpha = 1; }
-    var up = 'abocsu'.indexOf(a[1]) >= 0 || a[1] === 'z', t = up ? name.toUpperCase() : name, size = sub ? 35 : 46, max = W - 40, wd;
-    if ('plt'.indexOf(a[1]) >= 0) size += 2; do { x.font = '700 ' + size + 'px "' + font + '"'; wd = x.measureText(t).width; size--; } while (wd > max && size > 14);
-    var cy = Y + (sub ? H * .37 : H * .52); [x, g].forEach(function (k) { k.textAlign = 'center'; k.textBaseline = 'middle'; k.font = x.font; });
-    if (st === 'n') { x.shadowColor = fg; x.shadowBlur = 16; x.fillStyle = fg; x.fillText(t, X + W / 2, cy); x.fillText(t, X + W / 2, cy); x.shadowBlur = 0; x.fillStyle = 'rgba(255,255,255,.55)'; x.fillText(t, X + W / 2, cy); g.shadowColor = '#fff'; g.shadowBlur = 14; g.fillStyle = '#fff'; g.fillText(t, X + W / 2, cy); g.shadowBlur = 0; }
-    else { x.fillStyle = 'rgba(0,0,0,.28)'; if (st === 'h') x.fillText(t, X + W / 2 + 1.5, cy + 2.5); x.fillStyle = fg; x.fillText(t, X + W / 2, cy); g.fillStyle = st === 'g' ? '#e0e0e0' : st === 'h' ? '#c0c0c0' : '#303030'; g.fillText(t, X + W / 2, cy); }
-    if (sub) { var s2 = 14, f2 = '600 ' + s2 + 'px "Oswald"'; x.font = f2; g.font = f2; x.fillStyle = fg; x.globalAlpha = .9; x.fillText(sub.split('').join('\u200a'), X + W / 2, Y + H * .83); x.globalAlpha = 1; g.fillText(sub, X + W / 2, Y + H * .83); }
-    [x, g].forEach(function (k) { k.restore(); });
-  });
-  var A = x.getImageData(0, 0, 2048, 2048), B = g.getImageData(0, 0, 2048, 2048); window.OUT = { rgb: c.toDataURL('image/png'), a: glow.toDataURL('image/png') }; window.DONE = true;
-});
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@600&family=Bebas+Neue&family=Pacifico&family=Lobster&family=Playfair+Display:wght@700&family=Abril+Fatface&family=Montserrat:wght@700&family=Righteous&family=Permanent+Marker&family=Alfa+Slab+One&family=Archivo+Black&family=Yellowtail&family=Cinzel:wght@700&family=Josefin+Sans:wght@600&family=Bungee&family=Jost:wght@500&family=Bodoni+Moda:wght@600&family=UnifrakturCook:wght@700&family=Yatra+One&family=Do+Hyeon&family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@900&family=Noto+Emoji:wght@700&display=block">
+</head><body><script>
+// Every shop sign as a black and white picture, four times its final size: 512 x 64 a cell, four across and 32 down a sheet. make.js calls these.
+var F = { a: 'Anton', o: 'Oswald', b: 'Bebas Neue', p: 'Pacifico', l: 'Lobster', y: 'Playfair Display', f: 'Abril Fatface', m: 'Montserrat', r: 'Righteous', k: 'Permanent Marker', s: 'Alfa Slab One', c: 'Archivo Black', t: 'Yellowtail', z: 'Cinzel', j: 'Josefin Sans', u: 'Bungee', i: 'Jost', q: 'Bodoni Moda', S2: 'UnifrakturCook', Y: 'Yatra One', K: 'Do Hyeon', T: 'Noto Serif TC', S: 'Noto Sans TC', E: 'Noto Emoji' };
+var W8 = { o: 600, y: 700, m: 700, z: 700, j: 600, i: 500, q: 600, S2: 700, T: 900, S: 900, E: 700 }, Q = 4, SP = { i: 0.06, q: 0.04, z: 0.03, j: 0.03, b: 0.02 };
+function font(f, px) { return (W8[f] || 400) + ' ' + px + 'px "' + F[f] + '", "Noto Sans TC", "Do Hyeon", "Noto Sans"'; }
+var cv, x;
+function sheet(h) { cv = document.createElement('canvas'); cv.width = 2048 * Q; cv.height = h * Q; x = cv.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#fff'; }
+// words fitted to a box: at most w wide and h high (their ink), the middle at cx cy; gives the width they take
+function fit(txt, f, cx, cy, w, h, track) {
+  var px = 200; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = font(f, px); x.letterSpacing = ((track || 0) + (SP[f] || 0)) * px + 'px';
+  var m = x.measureText(txt), iw = m.actualBoundingBoxRight + m.actualBoundingBoxLeft, ih = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, k = Math.min(w * Q / iw, h * Q / ih), p = px * k;
+  x.font = font(f, p); x.letterSpacing = ((track || 0) + (SP[f] || 0)) * p + 'px'; m = x.measureText(txt); iw = m.actualBoundingBoxRight + m.actualBoundingBoxLeft; ih = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  x.fillText(txt, cx * Q - iw / 2 + m.actualBoundingBoxLeft, cy * Q - ih / 2 + m.actualBoundingBoxAscent); return iw / Q;
+}
+// flat: [words, small line, font] each in its cell; gives how wide each is, in its cell
+function flat(l) { sheet(l.length / 4 * 64); var out = l.map(function (s, i) { if (!s) return 0; var ox = i % 4 * 512, oy = (i >> 2) * 64, w; x.save(); x.beginPath(); x.rect(ox * Q, oy * Q, 512 * Q, 64 * Q); x.clip();
+  if (s[1]) { w = fit(s[0], s[2], ox + 256, oy + 24, 484, 35); w = Math.max(w, fit(s[1], s[2] === 'T' ? 'T' : 'm', ox + 256, oy + 53, 470, 10.5, 0.06)); } else w = fit(s[0], s[2], ox + 256, oy + 32, 484, 44); x.restore(); return w; }); return [cv.toDataURL('image/png'), out]; }
+// tall: words one character under another; lying on its side in the cell (its top is the cell's left)
+function tall(l) { sheet(Math.ceil(l.length / 4) * 64); var out = l.map(function (s, i) { var ox = i % 4 * 512, oy = (i >> 2) * 64, c = Array.from(s[0]), n = c.length, lat = /^[A-Z]/.test(s[0]) && n > 2, st = Math.min(lat ? 56 : 62, 488 / n), a = 256 - n * st / 2; c.forEach(function (g, k) { x.save(); x.translate((ox + a + (k + 0.5) * st) * Q, (oy + 32) * Q); x.rotate(-Math.PI / 2); fit(g, s[1], 0, 0, lat ? 40 : 50, st * (g === 'I' ? 0.8 : 0.8)); x.restore(); }); return n * st; }); return [cv.toDataURL('image/png'), out]; }
+// square: 256 x 128, words over one to three lines
+function square(l) { sheet(Math.ceil(l.length / 8) * 128); var out = l.map(function (s, i) { var ox = i % 8 * 256, oy = (i >> 3) * 128, w = s[0].split(' '), best = null, n = w.length, a, b, lines;
+  for (a = 1; a <= n; a++) for (b = a; b <= n; b++) { lines = [w.slice(0, a).join(' '), w.slice(a, b).join(' '), w.slice(b).join(' ')].filter(Boolean); var m = Math.max.apply(0, lines.map(function (q) { return q.length; })), v = Math.min(230 / m / 0.55, 108 / lines.length); if (!best || v > best[0] + 0.5) best = [v, lines]; }
+  lines = best[1]; var H = 112 / lines.length, wide = 0; lines.forEach(function (q, k) { wide = Math.max(wide, fit(q, s[1], ox + 128, oy + 8 + (k + 0.5) * H, 236, H * 0.78)); }); return wide; }); return [cv.toDataURL('image/png'), out]; }
+function icons(l) { sheet(Math.ceil(l.length / 16) * 128); l.forEach(function (s, i) { fit(s, s.length > 2 ? 'b' : 'E', i % 16 * 128 + 64, (i >> 4) * 128 + 64, 104, 104); }); return [cv.toDataURL('image/png'), l.map(function () { return 104; })]; }
+window.ready = function (all) { return Promise.all(Object.keys(F).map(function (f) { return document.fonts.load(font(f, 40), all + 'ABC').then(function (r) { return [F[f], r.length]; }); })); };
 </script></body></html>
