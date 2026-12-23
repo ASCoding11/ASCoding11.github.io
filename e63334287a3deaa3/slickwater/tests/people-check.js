@@ -24,3 +24,8 @@ ok('films with a phone in front of the face, and puts it away', m.film[0] && Mat
 ok('carries things while walking', ['umbrella', 'coffee', 'bag', 'case', 'duffel'].every(k => m[k]) && m.empty);
 ok('walking off ends an act', m.left[0] && m.left[1] > m.stand - 0.1);
 ok('no pose jumps', m.jump < 0.16);
+const w = await ev(() => {
+  const p = RP.G.player.pos, a = RP.Chars.spawn('guest', { body: 'nym02', plain: true }); a.root.position.set(p.x + 3, p.y, p.z); RP.R.scene.add(a.root); const lean = [];
+  const run = (n, v, turn) => { let top = 0, roll = 0; for (let i = 0; i < n; i++) { a.drive({ speed: v(i), turnRate: 0, accel: 0 }); a.root.rotation.y += turn / 60; a.update(1 / 60); if (Math.abs(a._pitchLean) > Math.abs(top)) top = a._pitchLean; if (Math.abs(a._lean) > Math.abs(roll)) roll = a._lean; } return [+top.toFixed(3), +roll.toFixed(3)]; };
+  run(60, () => 0, 0); const go = run(40, i => Math.min(3.5, i * 0.09), 0); run(90, () => 3.5, 0); const turn = run(60, () => 3.5, 1.5), stop = (run(60, () => 3.5, 0), run(40, i => Math.max(0, 3.5 - i * 0.12), 0)); a.root.removeFromParent(); return { go, turn, stop };
+}); log(w); ok('leans into a start, a stop and a turn', w.go[0] > 0.02 && w.stop[0] < -0.02 && Math.abs(w.turn[1]) > 0.05);

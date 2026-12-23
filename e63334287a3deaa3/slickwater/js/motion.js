@@ -115,6 +115,12 @@
   K.step = function (a, dt) {
     if (a._wantGait && A.clips.cool) a.gait(a._wantGait);
     if (a._fromW > 0) a._fromW = Math.max(0, a._fromW - dt / 0.4);
+    // the weight in a start, a stop and a turn: worked out from how they really move, for everybody whose driver doesn't say (the player's does)
+    if (!a.isPlayer && dt > 0) {
+      var yw = a.root.rotation.y, v = a.st.speed || 0, L = a._last || (a._last = { y: yw, v: v, t: 0, a: 0 }), sm = 1 - Math.exp(-dt * 7);
+      if (a._snap || a._fresh > 0) { L.t = L.a = 0; } else { L.t += (M.clamp(M.wrap(yw - L.y) / dt, -4, 4) - L.t) * sm; L.a += (M.clamp((v - L.v) / dt, -9, 9) - L.a) * sm; }
+      L.y = yw; L.v = v; a.st.turnRate = L.t; a.st.accel = L.a;
+    }
     step(a, dt); var c = a._carry, k;
     if (a._startle > 0) a._startle = Math.max(0, a._startle - dt / 0.75);
     if (a._fear > 0 && (a._fear -= dt) <= 0 && a.mood) a.mood('calm');
