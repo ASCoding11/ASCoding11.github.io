@@ -47,7 +47,7 @@
   Q.roofed = function (x, z) { var D = RP.Roads && RP.Roads.deck, y; if (!D) return false; y = RP.Roads.deck(this.wx(x, z), this.wz(x, z), 40); return y != null && y > 2.5; };
   // things the city itself draws: into the tile's props
   Q.prop = function (k, x, z, yaw, a, b, y) { var X = this.wx(x, z), Z = this.wz(x, z), t = this.t; if (X < t.x0 || Z < t.z0 || X >= t.x0 + 256 || Z >= t.z0 + 256) return false; (t.more[k] = t.more[k] || []).push(X, y == null ? C.floor(X, Z) : y, Z, RP.M.wrap(this.yaw + (yaw || 0)), a || 0, b || 0); return true; };
-  Q.tree = function (x, z, big) { if (this.roofed(x, z) || !this.free(x, z, 1.4)) return; this.take(x, z, 1.4); this.prop(0, x, z, this.rnd() * 6, this.pick([0, 0, 1, 1, 2, 3, 4, 5]), 2 + this.rnd() * (big || 5)); };
+  Q.tree = function (x, z, big) { if (this.t.real || this.roofed(x, z) || !this.free(x, z, 1.4)) return; this.take(x, z, 1.4); this.prop(0, x, z, this.rnd() * 6, this.pick([0, 0, 1, 1, 2, 3, 4, 5]), 2 + this.rnd() * (big || 5)); };
   Q.streetlamp = function (x, z, yaw) { if (this.roofed(x, z) || !this.free(x, z, 0.5)) return; this.take(x, z, 0.5); this.prop(2, x, z, yaw, this.lampKind == null ? 0 : this.lampKind, 0); };
   Q.bench = function (x, z, yaw) { if (this.free(x, z, 0.8)) { this.take(x, z, 0.8); this.prop(13, x, z, yaw, 0, 0); } };
   Q.parked = function (x, z, yaw) { if (!this.free(x, z, 1.6)) return false; this.prop(3, x, z, yaw, 0, 0); return true; };

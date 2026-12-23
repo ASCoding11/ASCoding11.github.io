@@ -4,10 +4,28 @@
 |---|---|---|
 | `air.py` | The front of any building, stood up straight out of aerial photographs: colour, floors, windows, setbacks (how to at its top) | National Agriculture Imagery Program, US Department of Agriculture: public domain. Eight flights, 2015 to 2025, 0.3 to 0.6 m a pixel |
 | `scan.py` | **How high everything really is, to the centimetre**: the floors of a house (`floors x z`), its setbacks, bulkheads and tanks (`tiers`), a street wall seen from the side (`cut`), a block from above (`top`). As it stood in May 2017 | The laser scan of New York of 2017 (NOAA's Digital Coast, data set 9306, collected for the City and the U.S. Geological Survey): public |
+| `compare.py` | **What is wrong with our New York**: every house of the game laid over that scan from above, worst first; for one neighbourhood, for what is missing or too high only (how to at its top) | the scan |
+| `trees/` | Every tree south of 59th Street: where it stands, how high it is, how wide its crown (below) | the scan and the flights |
 | `near.py` | Street photographs near a point, with who took them and under which licence | Panoramax, CC BY-SA 4.0 or etalab 2.0; name the photographer in `credits/` when a building follows one |
 | `colour/` | The colour of 11,600 buildings' walls, measured in the eight flights | as `air.py` |
 
 Not usable: Google Maps, Street View and its 3D buildings, Bing, Apple (their terms forbid copying from them), 1940s.nyc, 80s.nyc, Flickr without a licence. No picture goes into the repo, only what was read off it.
+
+## How the trees were found (`trees/`)
+
+The City counted its street trees in 2015: 25,000 below 59th Street, their kind and trunk, not their height. Nobody counts the ones in courts, back yards and housing estates, and those are more than half.
+
+1. `nodes.py` and `fetch.py` fetch the pieces of the laser scan that lie over Manhattan south of 60th Street (5.2 GB, 985 million points); `grid.py` makes pictures of them, half a metre a dot: highest point, lowest point,
+   and how many pulses came back more than once. Leaves let part of a pulse through, roofs don't.
+2. `veg.py` and `odds.py` read from the infrared of eight flights how green every spot is, having learned from the counted street trees and from bare road what each flight's green looks like; the four flights since 2022 again by themselves.
+3. `crowns.py` finds the crowns: high enough, green, with leaves that let light through, not a house. A counted street tree takes the crown over it; every other top is a tree of its own.
+4. `alltrees.py` makes the list: 54,000 crowns; 700 that are gone since are left out; small ones the count or a park's map knows and the photographs still show green come in, and 1,100 young ones on the sidewalks.
+   A tree nobody has named gets a kind that fits its height, its shape and its place (back yards here are mostly tree of heaven, which has the locust's feathered leaf).
+5. `tools/city/treesbin.py` writes them to `assets/city/trees.bin` (54,000 trees, 266 KB). The streets, the yards and the parks all draw from it (`js/city/worker.js`, `js/city/parks.js`).
+
+Checked by eye against the photographs at nine places, from Turtle Bay's gardens to Seward Park. What it can't do: tell a tree from the one that grew into it, or see a tree under a bigger one.
+
+To run it again: `WORK=<folder for 20 GB>`, with `gcache/` (from `tools/yards/ground.js`), `naip/` (the flights, from `colour/get.py`) and `lidar/ept.json` in it, then the scripts in the order above.
 
 ## How the walls' colours were measured (`colour/`)
 

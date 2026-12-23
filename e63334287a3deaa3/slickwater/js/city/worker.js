@@ -286,6 +286,13 @@ function props(t, ox, oz) {
   return out;
 }
 
+// the real trees of a tile (tools/city/treesbin.py, 5 bytes each) in place of the City's count of 2015: kind and trunk as there, and in the
+// kind's higher places how tall and how wide (trees.js). Those inside a park are the park's own to draw (City.trees)
+function grown(b, ox, oz) {
+  var V = new DataView(b.buffer, b.byteOffset, b.byteLength), A = [], i, v, r, h; for (i = 0; i + 4 < b.length; i += 5) { r = b[i + 4]; if (r & 64) continue; v = V.getUint32(i, true); h = v >>> 25; A.push(ox - 128 + (v & 2047) / 8, 0.15, oz - 128 + (v >>> 11 & 2047) / 8, (v * 0.37) % 6.283, (v >>> 22 & 7) + 8 * (1 + h + 128 * (r & 63)), 4 + h * 0.4); }
+  return new Float32Array(A);
+}
+
 // the skyline (tools/city/far.py, far.js): every square of it, one after the other, so that tiles asked for meanwhile don't wait
 function far(m) {
   fetch(m.far).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (all) {
@@ -308,9 +315,9 @@ self.onmessage = function (ev) {
   var m = ev.data; if (m.far) { far(m); return; }
   if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
-    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; repaint(t, m.seen);
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G, M = marks(t), P = props(t, ox, oz), H, K; repaint(t, m.seen); if (m.trees) P[0] = grown(m.trees, ox, oz);
     m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut); G = ground(t, K);
-    var bld = new Uint8Array(t.bI), msg = { id: m.id, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
+    var bld = new Uint8Array(t.bI), msg = { id: m.id, real: !!m.trees, tops: tops(t, m, ox, oz), walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
     var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
     self.postMessage(msg, tr);
   }).catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });
