@@ -87,6 +87,40 @@
     if (f[4] === 1) { var r = A[0][2] / 2; [0.4, 0.95].forEach(function (g, i) { var q = []; for (var j = 0; j <= 14; j++) q.push([-Math.cos(PI * j / 14) * (r + g), A[0][3] + Math.sin(PI * j / 14) * (r + g), 0.86 + i * 0.1]); k.tube(q, 0.2, 5, 'bsP'); }); [-1, 1].forEach(function (s) { k.box(s * (r + 0.7), 0.95, 1.1, 0.5, 0, A[0][3], 'bsP', P0); k.box(s * (r + 3), 0.9, 1.5, 0.5, 1, 9.5, 'bsP', P0); }); }
   }
 
+  // The shops on the avenue: every building of the plain city has its shops in shops.bin (names, hours, goods), and these towers' own ground floors used to hide theirs.
+  // Each: [side, x, z the middle of that front in shops.bin, how long it is, the lobby's middle from the front's left end (-1: none), how wide]. The glass, goods, names and
+  // people's hours come from shopfront.js and shops.js, through the same list as the iron fronts downtown (RP.Villages.GRAND); piers, sills, the beam and doors from shops() below.
+  var SHOP = {
+    lex599: [['w',1064.8,-590.4,23.9,11.9,4.8]], third919: [['w',1228,-841.6,34.6,19.7,4.7]], third600: [['e',1189.8,439.8,59.3,35.9,6.2]], madison520: [['e',723.5,-682.5,54.1,23.2,6.2]],
+    third800: [['e',1186.3,-364.9,46.9,21.9,6.3]], third605: [['w',1223.8,439.5,29.6,17.9,4.7]], third622: [['e',1189.9,384.6,13.6,6.0,3.0],['e',1189.9,349.9,37.1,20.9,4.6]], madison330: [['e',726.3,191.8,60.4,24.8,6.2]],
+    third633: [['w',1220.9,337.6,12.5,-1,0],['w',1223.6,361.1,30.9,14.7,4.6]], e58_150: [['e',1188.9,-1020.7,15.3,13.8,3.1]], third825: [['w',1224.4,-431.5,25.3,10.3,4.7]], madison275: [['w',749.4,421.3,22.5,10.4,4.8]],
+    madison437: [['w',754.5,-364.5,46,23.0,6.1]], e59_200: [['w',1223,-1113.2,18.4,16.9,3.1]], third900: [['e',1185.8,-756.1,42.8,22.2,4.6]], madison540: [['e',725.9,-777.5,30,15.0,4.7]],
+    third777: [['w',1224.3,-285.2,50.6,21.5,6.1]], third767: [['w',1226.3,-214.6,10.8,-1,0]], third708: [['e',1189.9,47.9,30,15.0,4.7]], third747: [['w',1220.5,-114.2,24.1,12.8,4.5]], lex425: [['w',1062.1,112.5,34.4,16.4,4.7]],
+    third750: [['e',1189.5,-126.5,60.6,23.3,6.2]], third666: [['e',1189.9,191.8,60.8,21.8,6.2]], third909: [['w',1227.1,-762.2,60.8,39.0,6.2]], e57_135: [['e',1038,-1012.6,12.9,-1,0],['e',1037.9,-1031.1,12.1,-1,0]],
+    lex575: [['w',1061.6,-546.5,15.1,7.5,3.0],['w',1061.6,-516.1,45.5,20.4,6.3]], third950: [['e',1185.6,-938.6,18.9,7.9,3.1]], third866: [['e',1188.9,-603.4,60.5,31.0,6.2]], third875: [['w',1220.4,-591.4,24.8,13.2,4.7]],
+    madison555: [['w',750.3,-822.4,23,14.6,4.6],['w',750.3,-853,38,22.0,4.6]], madison503: [['w',751,-588.4,30.6,16.1,4.6]], lex485: [['w',1061.9,-126.2,60.6,26.4,6.2]], madison333: [['w',751,112.1,60.8,31.2,6.2]],
+    third675: [['w',1220.8,188.4,41.8,30.2,4.6]], third730: [['e',1189.9,-47,61.3,37.7,6.3]], madison390: [['e',724.3,-126.2,57.1,40.1,6.2]], summit: [['w',1065.1,-457.6,16.8,9.2,3.1],['w',1061.1,-448.9,9.3,-1,0]],
+    madison400: [['e',726,-205.9,57,33.9,6.2]]
+  };
+  // the same front for both: ends as seen from the street, a hand's breadth before the wall, bays of about 3.2 m
+  var PAINTS = { cream: 'c9bfa9', white: 'cbc9c1', grey: '9c9d9b', blue: 'a3a9ac', tan: 'a89a80', dark: '4a4d4e', black: '2c2d2e', olive: '63675a', red: '5f3329' }, OUT = 0.13;
+  function near(c) { var b = 'grey', m = 1e9, v = parseInt(c.slice(1), 16); Object.keys(PAINTS).forEach(function (n) { var u = parseInt(PAINTS[n], 16), d = Math.abs((u >> 16) - (v >> 16)) + Math.abs((u >> 8 & 255) - (v >> 8 & 255)) + Math.abs((u & 255) - (v & 255)); if (d < m) { m = d; b = n; } }); return b; }
+  function row(id, q, i) {
+    var P = D[id][0][2], w = q[0] === 'w', x = q[1], best = 1, j, n = P.length; for (j = 0; j < n; j += 2) if (Math.abs(P[j] - P[(j + 2) % n]) < 0.6 && Math.abs(P[j] - q[1]) < best) { best = Math.abs(P[j] - q[1]); x = P[j]; }
+    var X = x + (w ? -OUT : OUT), h = q[3] / 2, T0 = T[id], c = near(T0[3] || T0[1]); return { a: [X, q[2] + (w ? -h : h)], b: [X, q[2] + (w ? h : -h)], H: 9, n: Math.max(2, Math.round(q[3] / 3.2)), d: i + id.length, c: c, g: 5, e: 0.4, wall: x };
+  }
+  function shops(k, id, st, plain, glass) {
+    SHOP[id].forEach(function (q, i) {
+      var o = row(id, q, i), L = q[3], n = o.n, bw = (L - 0.8) / n, j; E.front(k, q[0], o.wall, q[2]); var fr = 'tsF' + o.c;
+      for (j = 0; j <= n; j++) { var x = -L / 2 + 0.4 + j * bw, wd = j === 0 || j === n ? 0.7 : Math.min(0.62, bw * 0.17); k.box(x + (j === 0 ? -0.05 : j === n ? 0.05 : 0), 0.17, wd, 0.34, 0, 4.18, plain, P0); }
+      k.box(0, 0.07, L, 0.14, 4.18, 5, fr, { plain: true, under: true }); k.box(0, 0.24, L, 0.48, 5, 5.22, plain, { plain: true, under: true }); k.box(0, 0.09, L, 0.18, 0, 0.5, fr, P0);
+      for (j = 0; j < n; j++) if ((j + o.d) % 3 === 1 || n < 3 && j === n - 1) { var u = -L / 2 + 0.4 + (j + 0.5) * bw; if (q[4] >= 0 && Math.abs(u + L / 2 - q[4]) < q[5] / 2 + 0.6) continue; E.doors(k, u, 1.15, 2.75, 'glassDoor', 0.2); k.box(u, 0.12, 1.5, 0.24, 2.75, 2.9, fr, { plain: true, under: true }); }
+      if (q[4] >= 0) { var m = q[4] - L / 2, w = Math.min(3.6, q[5] - 0.6); E.pane(k, m - q[5] / 2 + 0.1, m + q[5] / 2 - 0.1, 0.05, 4.9, 0.22, plain, P0); E.doors(k, m, w, 3.1, glass ? 'glassDoor' : 'door', 0.25); E.canopy(k, m, w + 1, 2.2, 3.5, 'chrome', { t: 0.35 }); }
+    }); k.at();
+  }
+  Object.keys(PAINTS).forEach(function (n) { S('tsF' + n, { kind: 0, px: 2, py: 1, tex: 'stucco', wall: '#' + PAINTS[n], metal: 0.3, rough: 0.45, grit: 0.35 }); });
+  RP.Villages.GRAND = RP.Villages.GRAND || []; Object.keys(SHOP).forEach(function (id) { SHOP[id].forEach(function (q, i) { RP.Villages.GRAND.push(row(id, q, i)); }); });
+
   // where an avenue runs past, and which way the front on it looks
   var W = [598, 750, 921, 1062, 1220, 1435, 1673], A = [726, 873, 1038, 1190, 1388, 1624];
   // the part of an outline that really stands on one side of it, as a box: a house with a wing at the back has a shorter front than its box
@@ -102,7 +136,7 @@
         (o.arc || []).forEach(function (f) { arcs(k, P, f); }); k.at(); if (o.top) TOPS[o.top](k, t, st, plain); k.at(); E.solid(k, t, 185);
       },
       detail: function (k) {
-        var f = front(b); if (!f) return; f = front(side(t[0][2], f[0])) || f; E.front(k, f[0], f[1], f[2]); var old = q[0] === 'k', w = Math.min(7, f[3] * 0.3); if (o.arc) { E.canopy(k, 0, id === 'beverly' ? 5 : Math.min(17, w * 2.2), 3.4, 3.7, id === 'beverly' ? 'clothR' : 'brass', { t: 0.4 }); [-1, 1].forEach(function (s) { E.flag(k, s * 9.5, 10, 0.9, 5, s < 0 ? 'us' : ['clothB', 'clothW', 'clothB']); }); return; } E.doors(k, 0, w, 3.3, old ? 'door' : 'glassDoor', 0.16); E.canopy(k, 0, w + 1.4, old ? 3 : 2.2, 4.3, old ? 'brass' : 'chrome', { t: 0.4 }); if (old) [-1, 1].forEach(function (s) { E.flag(k, s * (w / 2 + 2.4), Math.min(9, gh - 1), 0.4, 5, s < 0 ? 'us' : ['clothB', 'clothW', 'clothB']); }); else [-1, 1].forEach(function (s) { E.planter(k, s * (w / 2 + 2.2), 1.6, 2, 1.1, 0.7, plain); });
+        if (SHOP[id]) { shops(k, id, st, plain, q[0] !== 'k'); return; } var f = front(b); if (!f) return; f = front(side(t[0][2], f[0])) || f; E.front(k, f[0], f[1], f[2]); var old = q[0] === 'k', w = Math.min(7, f[3] * 0.3); if (o.arc) { E.canopy(k, 0, id === 'beverly' ? 5 : Math.min(17, w * 2.2), 3.4, 3.7, id === 'beverly' ? 'clothR' : 'brass', { t: 0.4 }); [-1, 1].forEach(function (s) { E.flag(k, s * 9.5, 10, 0.9, 5, s < 0 ? 'us' : ['clothB', 'clothW', 'clothB']); }); return; } E.doors(k, 0, w, 3.3, old ? 'door' : 'glassDoor', 0.16); E.canopy(k, 0, w + 1.4, old ? 3 : 2.2, 4.3, old ? 'brass' : 'chrome', { t: 0.4 }); if (old) [-1, 1].forEach(function (s) { E.flag(k, s * (w / 2 + 2.4), Math.min(9, gh - 1), 0.4, 5, s < 0 ? 'us' : ['clothB', 'clothW', 'clothB']); }); else [-1, 1].forEach(function (s) { E.planter(k, s * (w / 2 + 2.2), 1.6, 2, 1.1, 0.7, plain); });
       }
     });
   });

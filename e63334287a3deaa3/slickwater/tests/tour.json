@@ -291,5 +291,7 @@
 {"area": "midtown east", "name": "The Shelton, 49th and Lexington", "at": [1048, 1.7, -330, 140, 14]},
 {"area": "midtown east", "name": "The Armenian cathedral, Second Avenue at 34th", "at": [1412, 1.7, 863, 30, 14]},
 {"area": "chelsea", "name": "The college's old building, 23rd and Lexington", "at": [1036, 1.7, 1741, 135, 24]},
+{"area": "midtown east", "name": "Shops under the office towers, Third Avenue at 52nd", "at": [1196, 1.8, -575, 315, 4]},
+{"area": "midtown east", "name": "Shops under the office towers, Third Avenue at 42nd", "at": [1198, 1.8, 180, 240, 4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
