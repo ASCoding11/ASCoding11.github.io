@@ -39,6 +39,7 @@
     'Everyone is out. The door is locked, and it is not much of a lock.': 'No hay nadie. La puerta está cerrada, y la cerradura no es gran cosa.',
     'Take the second lunch to the records office': 'Lleva el segundo almuerzo al archivo',
     'By City Hall': 'Junto al Ayuntamiento',
+    'Told the glass from the diamonds': 'Distinguiste el vidrio de los diamantes',
     'Honk. It is on his list': 'Toca la bocina. Está en su lista',
     'Park Row, by City Hall': 'Park Row, junto al Ayuntamiento',
     'Find the garage\'s deed': 'Encuentra la escritura del taller',

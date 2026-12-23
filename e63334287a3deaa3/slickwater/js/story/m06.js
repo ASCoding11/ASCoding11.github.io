@@ -51,16 +51,16 @@
 
       { id: 'crew', text: 'Get the garbage truck', sub: 'It is working its route, a few streets from the diner.', at: function () { var v = K.now.cars.truck; return v ? { x: v.pos.x, z: v.pos.z, r: 7 } : { x: CREW.x, z: CREW.z, r: 7 }; }, checkpoint: true,
         enter: function (mm) {
-          mm.leg = 0; mm.met = mm.mine = false; if (!K.car0()) K.sit(K.car(mm, 'mine', 'hatch', lock(), '#3d6b8f')); milk(mm); var t = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); round(mm, t);
+          mm.leg = 0; mm.met = mm.mine = false; K.patrol(false); if (!K.car0()) K.sit(K.car(mm, 'mine', 'hatch', lock(), '#3d6b8f')); milk(mm); var t = K.car(mm, 'truck', 'rubbishTruck', K.curb(CREW), GREEN); round(mm, t);
         },
         check: function (mm, dt) {
           if (!mm.met && K.speed() > 3) K.fill(mm, dt, mm.said.between ? 16 : 7, mm.said.between2 ? 'between3' : mm.said.between ? 'between2' : 'between'); var t = mm.cars.truck; if (!mm.met && t.driven && t.driven.dist < 9) { mm.leg++; round(mm, t); }
           if (!mm.met && t.driven && K.off(t) < 50 && mm.t > (mm.bins || 0)) { t.driven.o.pause = 8; mm.bins = mm.t + 13; }   // (the cans on this block: whoever comes near can catch up with it)
           if (!mm.met && K.off(t) < 11 && K.speed() < 4) {
             mm.met = true; K.halt(t); var c = { x: t.pos.x - Math.cos(t.yaw) * -2.6, z: t.pos.z + Math.sin(t.yaw) * -2.6 }; for (var i = 0; i < 3; i++) K.person(mm, i ? 'crew' + i : 'crew', { x: c.x + i * 1.2, z: c.z + i * 0.8 }, 'worker'); K.face(mm.men.crew);
-            K.say(mm, 'crew', { do: { given: function () { mm.mine = true; }, taken: function () { mm.mine = true; mm.force = true; K.wanted({ level: 1, car: { kind: 'truck', color: GREEN } }); } } });
+            K.say(mm, 'crew', { do: { given: function () { mm.mine = true; K.patrol(true); }, taken: function () { mm.mine = true; mm.force = true; K.patrol(true); K.wanted({ level: 1, car: { kind: 'truck', color: GREEN } }); } } });
           }
-          if (K.in(t) && !mm.mine && mm.met) { mm.mine = mm.force = true; T.hush(); T.save('crewrobbed'); K.wanted({ level: 1, car: { kind: 'truck', color: GREEN } }); }
+          if (K.in(t) && !mm.mine && mm.met) { mm.mine = mm.force = true; T.hush(); T.save('crewrobbed'); K.patrol(true); K.wanted({ level: 1, car: { kind: 'truck', color: GREEN } }); }
           return mm.mine && K.in(t);
         },
         fail: function (mm) { return mm.cars.truck.dead ? 'The truck is garbage now' : null; } },

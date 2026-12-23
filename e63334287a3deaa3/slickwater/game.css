@@ -24,7 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 #meters i{--tick:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px)}
 
 /* ---------- screens */
-.screen{position:fixed;inset:0;z-index:30}
+.screen{position:fixed;inset:0;z-index:30} #lost{z-index:2147483100;background:#10151b} #goOnWhere.why{color:var(--lamp-2)}
 .btn{font:600 17px/1.2 var(--f);min-height:46px;padding:10px 20px;color:var(--chalk);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;background:var(--steel);border:0;border-radius:3px}
 .btn:hover{background:#3a4650} .btn.primary{background:var(--lamp);color:var(--lamp-ink)} .btn.primary:hover{background:#ffb066} .btn:disabled{background:none;color:var(--dim);cursor:default}
 /* a list of words; the lamp notch is where you are */

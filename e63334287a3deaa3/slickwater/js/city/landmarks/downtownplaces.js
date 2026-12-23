@@ -64,4 +64,23 @@
   }, detail: function (k) {
     [[[207.4, 5063.2], [225.6, 5063.8], 3], [[229.2, 5063.95], [237.2, 5064.25], 8], [[237.2, 5064.25], [257.6, 5065.25], 5]].forEach(function (s) { var l = V.front(k, s[0], s[1]); V.mural(k, 0, l, 0.03, 0.94, 0.02, 'muS', RP.M.rng(s[2])); V.slab(k, 0, l, 0.94, 1.02, 0.05, 'muS6'); }); k.at();
   } });
+  // ------------------------------------------------------------------ Stone Street: painted pub fronts with their names, signs that hang out over the tables, lamps, boxes of flowers, strings of lights from house to house
+  (function () {
+    var S = L.style, D = L.D, V = RP.Villages, PU = { plain: true, under: true }, A = [1037, 6250.1], B = [1062.2, 6184.7], HO = 'stone4 stone2 stone1 stone3 stone8 stone6 stone5 stone7 stone10 stone9'.split(' '), COL = ['#1f3b2c', '#5c1f1f', '#1d2c45', '#2b2926', '#6a4a22'], NAME = ['THE SLOOP', 'HANOVER TAP', 'OYSTER CELLAR', 'THE LONG TABLE', 'MILL LANE PIZZA', 'COOPERS HALL', 'DUTCH OVEN', 'THE BREWERS KNOT', 'STONE AND OAK', 'THE LAMPLIGHTER'];
+    if (!D || !D.stone1) return; COL.forEach(function (c, i) { S('ssP' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.45 }); }); S('ssAu', { kind: 0, tex: 'stucco', wall: '#c9a14e', rough: 0.35, metal: 0.4 }); S('ssFe', { kind: 0, tex: 'stucco', wall: '#1f2020', rough: 0.5 }); S('ssLt', { kind: 4, tex: 'stucco', wall: '#f3e2bc', sp: '#ffd48a', glow: 1 }); S('ssGr', { kind: 0, tex: 'meadow', wall: '#4c6a35' }); S('ssRd', { kind: 0, tex: 'stucco', wall: '#b23a35', rough: 0.8 });
+    var F = HO.map(function (id) { var P = L.wound(D[id].l[0][2]), c = D[id].c, ux = B[0] - A[0], uz = B[1] - A[1], t = ((c[0] - A[0]) * ux + (c[1] - A[1]) * uz) / (ux * ux + uz * uz), n = P.length / 2, best = null, i; t = Math.max(0, Math.min(1, t)); var lx = A[0] + ux * t, lz = A[1] + uz * t;
+      for (i = 0; i < n; i++) { var j = (i + 1) % n, l = Math.hypot(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]), d = Math.hypot((P[i * 2] + P[j * 2]) / 2 - lx, (P[i * 2 + 1] + P[j * 2 + 1]) / 2 - lz); if (l > 4 && (!best || d < best.d)) best = { d: d, i: i }; } return V.side(P, best.i); });
+    L.add('stoneSigns', { x: 1050, z: 6217, near: 110, local: true, cut: [], shell: function () {}, detail: [function (k) {
+      F.forEach(function (e, i) {
+        var n = V.front(k, e[0], e[1]), st = 'ssP' + i % 5, m = n / 2, x = i % 2 ? n - 0.9 : 0.9, j; V.slab(k, 0.25, n - 0.25, 3.45, 4.1, 0.24, st, { under: true }); V.slab(k, 0.15, n - 0.15, 4.1, 4.2, 0.34, 'ssAu', { under: true }); k.letters(NAME[i], m, 3.57, 0.26, Math.min(0.4, (n - 0.9) / NAME[i].length * 1.25), 'ssAu');
+        V.slab(k, 0.25, n - 0.25, 0, 0.7, 0.1, st); k.box(x, 0.75, 0.05, 1.3, 5.45, 5.5, 'ssFe', PU); k.box(x, 0.8, 0.07, 0.85, 4.5, 5.35, st, PU); k.lathe(x, 0.8, [[0, 4.72], [0.2, 4.78], [0.2, 5.08], [0, 5.14]], 8, 'ssAu', { sq: 1 });
+        [0.28, 0.72].forEach(function (u) { var q = n * u; k.box(q, 0.3, 0.05, 0.4, 3.28, 3.33, 'ssFe', PU); k.box(q, 0.48, 0.2, 0.2, 2.85, 3.22, 'ssLt', PU); k.box(q, 0.48, 0.26, 0.26, 3.22, 3.28, 'ssFe', PU); k.box(q, 0.26, 1.5, 0.34, 4.2, 4.42, 'ssFe', PU); k.box(q, 0.28, 1.4, 0.36, 4.42, 4.6, 'ssGr', PU); for (j = 0; j < 5; j++) k.box(q - 0.56 + j * 0.28, 0.4 + (j % 2) * 0.06, 0.11, 0.11, 4.56, 4.68, 'ssRd', PU); });
+      }); k.at();
+    }, function (k) {   // the lights: from a house on one side to the two across from it
+      function mid(i) { var e = F[i]; return [(e[0][0] + e[1][0]) / 2, (e[0][1] + e[1][1]) / 2]; } var W = [0, 1, 2, 3].map(mid), E = [4, 5, 6, 7, 8, 9].map(mid);
+      W.forEach(function (a) { E.slice().sort(function (p, q) { return Math.hypot(p[0] - a[0], p[1] - a[1]) - Math.hypot(q[0] - a[0], q[1] - a[1]); }).slice(0, 2).forEach(function (b) {
+        var l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(l / 0.9), P = [], i; for (i = 0; i <= 8; i++) { var u = i / 8; P.push([a[0] + (b[0] - a[0]) * u, 5.9 - 2.4 * u * (1 - u), a[1] + (b[1] - a[1]) * u]); } k.tube(P, 0.015, 3, 'ssFe');
+        for (i = 1; i < n; i++) { var v = i / n; k.box(a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v, 0.09, 0.09, 5.74 - 2.4 * v * (1 - v), 5.87 - 2.4 * v * (1 - v), 'ssLt', PU); } }); });
+    }] });
+  })();
 })();

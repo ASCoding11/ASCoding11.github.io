@@ -5,7 +5,7 @@ have them; cornice, stoop and windows are worked out from the kind or left to ch
     OUT=/tmp/cuts.json Q=low node tests/play.js tests/cuts.js     then     python3 -B tools/landmarks/villages/plain.py /tmp/cuts.json east|west
 It may be run again at any time: the buildings of its own last output don't count as made. Left plain: schools, churches, the project towers, theatres and what has no clear front."""
 import json, re, sys, os, collections, hashlib, numpy as np, shapely, shapely.geometry as sg
-H = os.path.dirname(os.path.abspath(__file__)); G0 = os.path.join(H, '..', '..', '..'); sys.path[:0] = [os.path.join(H, '..')]; from tile import bld
+H = os.path.dirname(os.path.abspath(__file__)); G0 = os.path.join(H, '..', '..', '..'); sys.path[:0] = [os.path.join(H, '..')]; from tile import bld, load, over
 WEST = sys.argv[2] == 'west'; OUT = os.path.join(G0, 'js', 'city', 'landmarks', 'villageplain%s.js' % ('west' if WEST else ''))
 # (west: without the Meatpacking blocks, which are Chelsea's, SoHo's middle, which is Downtown's, and what is south of Canal Street)
 AREA = sg.MultiPolygon([sg.Polygon([(-340, 2470), (600, 2470), (605, 3590), (560, 4322), (484, 4300), (-145, 4146), (-420, 4050), (-900, 2830), (-340, 2700)]), sg.Polygon([(601, 2470), (1150, 2470), (1230, 3480), (925, 3560), (606, 3590)])]) if WEST else sg.box(1150, 2456, 2650, 3510)
@@ -31,6 +31,10 @@ def street(m, n):
         if d < 15 and any(U[i].contains(p) for i in T.query(p)): return None
         c = [i for i in RT.query(p.buffer(2.2)) if L[i].distance(p) < 2.2]
         if c: return LK[min(c, key=lambda i: L[i].distance(p))]
+BARE = {}
+def record(tx, tz, b):
+    if (tx, tz) not in BARE: BARE[tx, tz] = load(tx, tz, True)['bI']
+    m = int(BARE[tx, tz][b][1]); return MATS[m - 8] if 8 <= m < 8 + len(MATS) else 'red'
 def higher(q, h):   # what stands above the main roof
     lv = collections.defaultdict(list)
     for yy, p in q[4]:
@@ -40,7 +44,7 @@ AV = re.compile(r'(^| )Av( |$)|Bowery|Houston|14 St|Marks|Astor|Cooper' + ('|Bro
 old = set()
 if os.path.exists(OUT): old = {(float(a), float(b)) for a, b in re.findall(r'\["[^"]*",(-?[\d.]+),(-?[\d.]+),\[', open(OUT).read())}
 C = [c for c in json.load(open(sys.argv[1])) if (round(c[0], 1), round(c[1], 1)) not in old]; A = np.array([c[:3] for c in C], float)
-SEEN = json.load(open(os.path.join(H, 'aircolours.json')))   # aircolours.py: red in the aerial photos
+SEEN = json.load(open(os.path.join(H, 'aircolours.json')))   # aircolours.py: red in the aerial photos; only where tile.over(), measured in eight flights, says nothing
 AS = {(1457.8, 2872.1): 'new law'}   # a kind given by hand: the corner of the diner on Second Avenue, with a shop of its own in villagesknown.js
 rows, blocks, lofts, why, kinds = [], [], [], collections.Counter(), collections.Counter()
 for i, q in enumerate(B):
@@ -70,7 +74,8 @@ for i, q in enumerate(B):
     if not F or max(f[3] for f in F) < 3.6 or len(P) > 30: why['no front or shape'] += 1; continue
     if F[0][3] < 3.6: F.sort(key=lambda f: -f[3])
     w, st, av = F[0][3], F[0][4], bool(AV.search(F[0][4])); h = hsh('%.0f %.0f' % (x, z)); name = '%s %d' % (st, round(z if av and '14 St' not in st and 'Houston' not in st else x)); fl = int(I[6]); key = (int(q[7][0]), int(q[7][1]), st, int(x // 64), int(z // 64)); head = [name, round(x, 1), round(z, 1), flat(P)]
-    pretty = SEEN.get('%s,%s' % (round(x, 1), round(z, 1)), colour(mat))
+    if q[7][2] in over().get(tuple(q[7][:2]), {}) and not re.search('red|orange|maroon|salmon|brown|white', mat): mat = record(*q[7])   # (measured as tan, grey or pale: not to be trusted, see colours.py; what the City's record says)
+    pretty = colour(mat) if q[7][2] in over().get(tuple(q[7][:2]), {}) else SEEN.get('%s,%s' % (round(x, 1), round(z, 1)), colour(mat))
     if form in ROW and not re.search('glass|metal', mat) and 6.2 < hm < 27 and (w < 24 or (round(x, 1), round(z, 1)) in AS) and len(P) <= 24 and not (form in ('industrial', 'limestone', 'hotel') and w > 13):
         t = ROW[form].split(); t = t[h % len(t)]; ten = form in ('tenement', 'new law', 'arched', 'bay fronts')
         if t in ('fed', 'greek') and hm > 15.5: t = 'ten'

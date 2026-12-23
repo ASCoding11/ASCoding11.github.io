@@ -40,6 +40,7 @@ def load():
     Y = pickle.load(open('layers.pkl', 'rb')); RT = STRtree(Y['road']); COOL = collections.defaultdict(list)
     for r in rows('cooling.ndjson'):
         if r.get('the_geom'): COOL[str(r.get('bin') or '').split('.')[0]].append(r['the_geom'])
+    global TK, TT; TK = np.load('tanks.npy') if os.path.exists('tanks.npy') else np.zeros((0, 10)); TT = STRtree(shapely.points(TK[:, 0], TK[:, 1])) if len(TK) else None
     # every storefront the City knows of: {number of the building: {street: how many}}, restaurants (street unknown) and the shops on the open map
     SHOPS = collections.defaultdict(collections.Counter)
     for r in json.load(open('../nyc2/reg/store.json')):
@@ -201,8 +202,11 @@ def run(cell):
                 if (h < .5) == left and abs(h - .5) > .02 and (PART is None or nm in ('brownstone', 'rowhouse') or h11(n_ + 9) < .33): r0 = r; break
         seed = (o['trim'] & 3) | (o['dark'] & 3) << 2 | bi << 4 | (r0 & 1) << 7; fl |= (r0 >> 1) << 4
         # ---- on the roof
-        gear = []; bg = max(ar, key=lambda q: q[0]) if ar else None
-        if 20 < hm < 160 and (yb or 1930) < 1962 and nm in TANK and hsh(id_, 9) < (.8 if hm > 24 else .5):
+        gear = []; bg = max(ar, key=lambda q: q[0]) if ar else None; real = [TK[j] for j in (TT.query(poly, predicate='contains') if TT else [])]
+        for t in real:                                     # the tanks the laser scan of 2017 saw: x, z, the roof under it, its top, its lid's radius
+            y = max((y for y, rs in b['roofs'] if len(rs[0]) > 2 and sg.Polygon(rs[0], rs[1:]).buffer(.05).contains(sg.Point(t[0], t[1]))), default=None)
+            if y is not None and t[3] - y > 2: gear.append(('tank', t[0], y, t[1], hsh(id_, 10) * 6.28, min(1.3, max(1, (t[4] - .35) / 1.75))))
+        if not gear and 20 < hm < 160 and (yb or 1930) < 1962 and nm in TANK and hsh(id_, 9) < (.8 if hm > 24 else .5):
             j = max(range(len(ar)), key=lambda j: ar[j][1] if ar[j][0] > 26 else -1); y, rs = b['roofs'][j]
             if ar[j][0] > 26:
                 q = sg.Polygon(rs[0], rs[1:]).buffer(0); q2 = q.buffer(-2.4); q = (q2 if not q2.is_empty else q); g = q.representative_point(); gear.append(('tank', g.x, y, g.y, hsh(id_, 10) * 6.28, 1 + hsh(id_, 11) * .35))

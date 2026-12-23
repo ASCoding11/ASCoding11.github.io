@@ -80,6 +80,9 @@ if DINE:
         f, at = q; near = [j for j, c in enumerate(f.cand) if K[c[1]][0] in FOOD and c[4] != 'u' and abs(c[2] - at) < 7]
         if near: j = max(near, key=lambda j: f.cand[j][0] - abs(f.cand[j][2] - at) * 0.2); f.cand[j] = (4.0,) + tuple(f.cand[j][1:]); used['sidewalk cafes, the restaurant known'] += 1
         else: f.cand.append((3.5, 'american', at, '', 'r', None)); used['sidewalk cafes, a restaurant put behind'] += 1
+# what the lists have wrong or lack: byhand.json, [[x, z on the building line, kind, why], ...]. It goes before everything else there
+for x, z, k, why in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/byhand.json')):
+    q = nearest(x, z, None); q[0].cand = [c for c in q[0].cand if not (abs(c[2] - q[1]) < 4 and c[4] != 'r')] + [(4.5, k, q[1], '', 'r', 1)]; used['put in by hand'] += 1
 BYNO = {(f.name, c[5]): (f, c[2]) for f in FR for c in f.cand if c[5]}
 for r in load('store.json'):
     if 'latitude' not in r: continue
@@ -175,8 +178,14 @@ def lay(f, i):
         got.append(q)
     room = f.L - (1.55 if f.L < 11 and f.nf > 2 and f.L > 5.5 else 0)
     if not nr and not f.flag and not always(f, ar, LAT[i]) and not [q for q in got if q[0] > 1.05]: return None
+    if f.L > 25 and not nr and not got and not up and 'tsq' not in ar:   # a long front where no list knows a single shop is a school, an office or a housing block: its doors and plain wall
+        nc = max(2, round(f.L / CELL)); d = min(nc - 1, 3 if f.L < 45 else 4); l = (nc - d) // 2; stat['long fronts without shops'] += 1
+        return [q for q in (('none', l, None), ('lobby', d, None), ('none', nc - d - l, None)) if q[1]], [], seed
     most = max(1, int(room / 3.0)); n = nr if nr else min(len(got), max(1, round(f.L / 6.5))) or 1
     if nr and len(got) > n: n = min(len(got), n + 1 if f.L / (n + 1) > 4.5 else n)   # (the register misses some)
+    if f.name == 'stmarkspl':   # (from Third to Second Avenue every old house has a shop half a flight up and another half a flight down: side by side here. Past Second they are homes)
+        if f.L < 25 and not nr and not got: return [('door', 1, None), ('none', max(1, round(f.L / CELL) - 1), None)], [], seed
+        while n < len(got) and got[n][0] > 1.05 and f.L / (n + 1) > 3.4: n += 1
     while n < len(got) and (got[n][4] == 'r' and f.L / (n + 1) > 4.4 or got[n][0] > 1.2 and f.L / (n + 1) > 5.4): n += 1   # (nor does it stop a place that is known for certain, where the house is wide enough: an avenue's shops are 4 to 6 m wide)
     if {'ct', 'can', 'j47', 'curryhill', 'whole'} & set(ar): n = max(n, min(int(room / 5.0), len(got)))
     if street(f) in BIG and always(f, ar, LAT[i]) and not f.flag: n = max(n, round(room / 8))   # (the big crosstown streets: more shops than the lists of restaurants know of)

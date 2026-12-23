@@ -178,11 +178,13 @@
     var J = p.J, b = J.b, i, own = p.own, near = {}, F = RP.Flora, X = function (v) { return b[0] + v / 100; }, Z = function (v) { return b[1] + v / 100; };
     // street trees the City counted too stand there already
     for (var k in C.tiles) { var t = C.tiles[k], A = t.props[0]; if (A && t.x0 < b[2] && t.x0 + 256 > b[0] && t.z0 < b[3] && t.z0 + 256 > b[1]) for (i = 0; i < A.length; i += 6) near[Math.floor(A[i] / 3) + '_' + Math.floor(A[i + 2] / 3)] = 1; }
+    // the real ones, where somebody has looked (tools/city/treesbin.py): in place of the map's
+    var real = [], J_t = C.trees(b[0], b[1], b[2], b[3], true, function (k, x, z, H, w) { var c = p.cell(x, z); if (c >= 0 && p.R[c] !== 255) real.push([F.kinds[k] || 'elm', (x - b[0]) * 100, (z - b[1]) * 100, H * 10, w]); }) ? real : J.t;
     function tree(a) {
       var x = X(a[1]), z = Z(a[2]), i = Math.floor(x / 3), j = Math.floor(z / 3), u, v; for (u = -1; u < 2; u++) for (v = -1; v < 2; v++) if (near[(i + u) + '_' + (j + v)]) return; if (own.noTree && own.noTree(x, z)) return;
-      var H = a[3] / 10, y = p.y(x, z); F.addTree(S, a[0], x, y - 0.02, z, h(x, z, 8) * TAU, H, 1, J.t.length > 90 ? 'w' : ''); K.solid(p, { x: x, z: z, hx: 0.013 * H, hz: 0.013 * H, y0: y - 0.5, y1: y + 3.2, yaw: 0.4, mat: 'wood', cover: true });
+      var H = a[3] / 10, y = p.y(x, z); F.addTree(S, a[0], x, y - 0.02, z, h(x, z, 8) * TAU, H, 1, J_t.length > 90 ? 'w' : '', a[4]); K.solid(p, { x: x, z: z, hx: 0.013 * H, hz: 0.013 * H, y0: y - 0.5, y1: y + 3.2, yaw: 0.4, mat: 'wood', cover: true });
     }
-    for (i = 0; i < J.t.length; i++) { tree(J.t[i]); if (i % 25 === 24) yield 0; } yield 0;
+    for (i = 0; i < J_t.length; i++) { tree(J_t[i]); if (i % 25 === 24) yield 0; } yield 0;
     function bench(a) { var x = X(a[0]), z = Z(a[1]), y = p.y(x, z), w = a[2] / 57.2958; S.add(own.bench || 'parkbench', x, y, z, w, 0.9); p.seats.push([x, y, z, w]); K.solid(p, { x: x, z: z, hx: 1.02, hz: 0.27, y0: y, y1: y + 0.6, yaw: w, mat: 'wood' }); }
     for (i = 0; i < J.e.length; i++) { bench(J.e[i]); if (i % 60 === 59) yield 0; } yield 0;
     function line(l) { if (own.noLine && own.noLine(l, X, Z)) return;   // (something else stands there: js/sets/terminal.js)

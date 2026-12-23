@@ -117,6 +117,7 @@
       city/landmarks/villagehouse
       city/landmarks/villageparts
       city/landmarks/villagedata
+      city/landmarks/villageironfloors
       city/landmarks/villagerows
       city/landmarks/villagesknown
       city/landmarks/villageplain
@@ -131,15 +132,26 @@
       city/landmarks/chelsealofts
       city/landmarks/chelsearest
       city/landmarks/villageblocksdata
+      city/landmarks/villagecolours
       city/landmarks/midwest-blocks
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
+      city/landmarks/midwest-cakes
+      city/landmarks/midwest8
+      city/landmarks/midwest9
+      city/landmarks/midwest-towers
+      city/landmarks/midwest10
+      city/landmarks/midwest-public
+      city/landmarks/midwest11
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
       city/landmarks/chelsea-left
       city/landmarks/chelsea-fifth
       city/landmarks/chelsea-gramercy
+      city/landmarks/chelsea-big
+      city/landmarks/chelsea-sky
+      city/landmarks/chelsea-sixth
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
@@ -149,6 +161,7 @@
       city/landmarks/chelsea-own
       city/landmarks/villagesmarks
       city/landmarks/villagesabc
+      city/landmarks/villagesgarden
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
@@ -169,6 +182,7 @@
       city/landmarks/mideast-towersdata
       city/landmarks/mideast-towers
       city/landmarks/mideast-small
+      city/landmarks/stations
       city/landmarks/mideast-reg
       city/landmarks/mideast-tudor
       city/landmarks/mideast-first
@@ -176,7 +190,9 @@
       city/landmarks/lowereastdata
       city/landmarks/lowereast
       city/landmarks/lowereastown
+      city/landmarks/lowereastchurch
       city/landmarks/eastsidedata
+      city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsidetowers
       city/landmarks/eastside-own
@@ -265,6 +281,11 @@
       rooms/station
       rooms/tower
       rooms/quiet
+      rooms/home
+      rooms/high
+      rooms/gallery
+      rooms/nine
+      rooms/stacks
       es/rooms`,
 
     yards: `
@@ -288,6 +309,7 @@
       sets/terminal
       sets/slips
       sets/eastwalls
+      sets/forecourt
       sets/under
       sets/wedding
       city/yards

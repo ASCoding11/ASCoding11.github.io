@@ -120,7 +120,7 @@
     if (Math.random() < 0.25 && (m = passer(p))) { take(o, i, p, m); walkTo(m, p); return true; } return false;
   }
   // one more here is one less elsewhere: somebody out of your sight, or anybody when you have only just come
-  X.swap = swap; function swap() { var L = RP.Peds.list, i, m; if (L.length < RP.Peds.want()) return true; for (i = 0; i < 30; i++) { m = L[Math.floor(Math.random() * L.length)]; if (!m.keep && !m.call && !m.scene && m.state !== 'down' && (fresh > 4.2 || !m.seen)) { RP.Peds.remove(m); return true; } } return false; }
+  X.swap = swap; function swap() { var L = RP.Peds.list, i, m; if (L.length < RP.Peds.room()) return true; for (i = 0; i < 30; i++) { m = L[Math.floor(Math.random() * L.length)]; if (!m.keep && !m.call && !m.scene && m.state !== 'down' && (fresh > 4.2 || !m.seen)) { RP.Peds.remove(m); return true; } } return false; }
   // the first in line has their tickets: everybody moves up
   function up(o) { var a = null, i; for (i = 0; i < o.m.length; i++) if (o.m[i].spot.i === 0) a = o.m[i]; if (a) leave(a); for (i = 0; i < o.m.length; i++) { var m = o.m[i], p = o.at(m.spot.i - 1); if (!p || m.state !== 'act') continue; m.spot.i--; m.spot.p = p; walkTo(m, p); } }
 
