@@ -101,6 +101,8 @@ function rough(x, z) {
   return h;
 }
 land.rough = rough;
+// bare, trodden ground in and around Longspur: Main Street, the lane south to the bridge trail, the depot's yard (0..1)
+land.street = (x, z) => Math.max((1 - smooth(11, 23, Math.abs(z))) * (1 - smooth(128, 150, Math.abs(x))), z > -6 && z < 62 ? (1 - smooth(6, 15, Math.abs(x - 40))) * (1 - smooth(46, 62, z)) : 0, 1 - smooth(20, 38, Math.hypot(x - 265, z + 152)), (1 - smooth(5, 12, Math.abs(z + 6 + (x - 125) * 0.83))) * (x > 118 && x < 250 ? 1 : 0) * 0.8);
 // The border of the map: straight lines between the rough land sampled every 64 m, so the far country (a coarse mesh in
 // terrain.js) meets the near ground without a gap. land.edge(x, z) is that height at the border point nearest (x, z).
 let ES = null;
@@ -174,7 +176,7 @@ land.bake = async function (say) {
   for (let j = 0; j < MG; j++) { const z = j * MC - HALF; for (let i = 0; i < MG; i++) { const x = i * MC - HALF, k2 = Math.min(G - 2, j * 2) * G + Math.min(G - 2, i * 2), sl = Math.hypot(H[k2 + 1] - H[k2], H[k2 + G] - H[k2]) / 2;
       land.regions(x, z, o); const rd = land.riverDist(x, z), w = land.riverW(x);
       let v = 0.5 + 0.38 * o.prairie - 0.3 * o.desert - 0.12 * o.mesa + 0.12 * o.up + 0.42 * Math.exp(-(rd * rd) / (90 * 90)) + (N.fbm(x / 170 + 40, z / 170 + 60, 3) - 0.5) * 0.7;
-      v *= 1 - smooth(0.42, 0.85, sl); v *= 1 - RM[k2] / 255; v *= 1 - 0.93 * siteMask(P.town, x, z) * smooth(1.25, 0.9, Math.hypot(x / 215, z / 128)); if (rd < w + 1.5) v = 0;
+      v *= 1 - smooth(0.42, 0.85, sl); v *= 1 - RM[k2] / 255; v *= (1 - 0.96 * land.street(x, z)) * (1 - 0.1 * siteMask(P.town, x, z)); if (rd < w + 1.5) v = 0;
       for (const p of sites) if (p !== P.town && Math.abs(x - p.x) < 200 && Math.abs(z - p.z) < 200) v *= 1 - 0.8 * siteMask(p, x, z) * (p === P.ranch ? 0.35 : 1);
       VG[j * MG + i] = clamp(Math.round(v * 255), 0, 255); } }
   // 5. the highest and lowest ground of every 64 m square and of the squares above it (what to draw, where a view ends)
