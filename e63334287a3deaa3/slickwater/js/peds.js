@@ -65,9 +65,9 @@
      m.hn = C.ready(); m.scale = h.size; m.fem = !!RP.Chars.BODIES[h.body].fem;
   }
   // in the morning they have a coffee in their hand; and where people live, they are out with the dog before work and again after it (js/dogs.js has the dogs)
-  function morning(m, h) { var t = hour(); if (t > 6.3 && t < 10.5 && !h.carry && Math.random() < (rest() ? 0.16 : 0.26)) h.carry = 'coffee'; }
+  function morning(m, h) { var t = hour(); if (t > 6.3 && t < 10.5 && !h.carry && Math.random() < (rest() ? 0.16 : 0.26)) h.carry = 'coffee'; else if (S.shop && !h.carry && Math.random() < S.shop) h.carry = 'bag'; }
   function dogs() {
-    var D = RP.Dogs, h = hour(), k = district(), z = G.focus.z, n = h > 6 && h < 9.5 ? 1 : h > 17.5 && h < 21 ? 0.6 : 0, i; if (!D || !D.give || !n || RP.touch || k !== 'village' && k !== 'uptown' && !(k === 'midtown' && z > 1300 && G.focus.x < 420)) return; n = Math.round(n * (qn() === 'low' ? 4 : qn() === 'high' ? 11 : 9)); if (D.list.length >= n) return;
+    var D = RP.Dogs, h = hour(), k = district(), z = G.focus.z, n = h > 6 && h < 9.5 ? 1 : h > 17.5 && h < 21 ? 0.6 : 0, i; if (!D || !D.give || !n || RP.touch || k !== 'village' && k !== 'soho' && k !== 'uptown' && !(k === 'midtown' && z > 1300 && G.focus.x < 420)) return; n = Math.round(n * (qn() === 'low' ? 4 : qn() === 'high' ? 11 : 9)); if (D.list.length >= n) return;
     for (i = 0; i < 12; i++) { var m = L[Math.floor(Math.random() * L.length)]; if (!m || !m.h || m.dog || m.keep || m.mate || m.lead || m.state !== 'go' || m.h.carry === 'stroller' || m.h.carry === 'bag' || m.seen && m.near < 60 && fresh <= 0) continue; m.noDog = true; m.top = Math.min(m.top, 1.35); D.give(m); return; }
   }
   // onto the nearest sidewalk, going the way it points most nearly
@@ -261,32 +261,35 @@
     village: [0.95, 0.66, 0.42, 0.24, 0.1, 0.12, 0.26, 0.5, 0.64, 0.55, 0.52, 0.6, 0.74, 0.74, 0.66, 0.66, 0.74, 0.84, 0.92, 1.0, 1.08, 1.16, 1.2, 1.12],
     china: [0.62, 0.42, 0.28, 0.16, 0.1, 0.16, 0.36, 0.64, 0.86, 0.96, 1.06, 1.12, 1.18, 1.16, 1.1, 1.08, 1.1, 1.12, 1.08, 1.02, 1.0, 1.0, 1.0, 0.84],
     uptown: [0.2, 0.12, 0.07, 0.05, 0.06, 0.16, 0.36, 0.62, 0.72, 0.6, 0.52, 0.55, 0.64, 0.62, 0.6, 0.66, 0.68, 0.72, 0.7, 0.6, 0.52, 0.45, 0.38, 0.28],
+    soho: [0.4, 0.24, 0.14, 0.08, 0.06, 0.1, 0.24, 0.46, 0.62, 0.62, 0.7, 0.86, 1.04, 1.1, 1.08, 1.06, 1.1, 1.16, 1.16, 1.04, 0.92, 0.84, 0.74, 0.58],
     brooklyn: [0.2, 0.13, 0.08, 0.05, 0.06, 0.12, 0.26, 0.46, 0.56, 0.48, 0.44, 0.48, 0.56, 0.56, 0.5, 0.5, 0.54, 0.62, 0.6, 0.54, 0.48, 0.42, 0.34, 0.26] };
   var OFF = {   // (Saturday; Sunday's mornings are emptier still, and nobody is at work)
     midtown: [0.7, 0.5, 0.3, 0.18, 0.12, 0.12, 0.16, 0.24, 0.36, 0.54, 0.76, 0.96, 1.12, 1.18, 1.2, 1.2, 1.18, 1.16, 1.14, 1.12, 1.08, 1.04, 1.0, 0.86],
     finance: [0.12, 0.08, 0.05, 0.04, 0.05, 0.07, 0.1, 0.14, 0.2, 0.26, 0.34, 0.4, 0.42, 0.42, 0.4, 0.38, 0.36, 0.32, 0.28, 0.24, 0.2, 0.18, 0.16, 0.14],
+    soho: [0.6, 0.4, 0.24, 0.14, 0.08, 0.08, 0.12, 0.2, 0.34, 0.58, 0.92, 1.22, 1.38, 1.44, 1.46, 1.46, 1.44, 1.4, 1.32, 1.16, 1.0, 0.94, 0.88, 0.76],
     village: [1.2, 0.95, 0.66, 0.4, 0.2, 0.12, 0.16, 0.24, 0.36, 0.54, 0.72, 0.88, 0.98, 1.0, 1.0, 1.0, 1.0, 1.02, 1.06, 1.12, 1.18, 1.24, 1.28, 1.26] };
   function lively(k, h, r) { var T = r && OFF[k] || DAYS[k] || DAYS.village, i = Math.floor(h) % 24, d = T[i] + (T[(i + 1) % 24] - T[i]) * (h - Math.floor(h)); if (r && !OFF[k]) d *= h > 5 && h < 10 ? 0.6 : 1.08; if (r === 2) { if (h > 5 && h < 11) d *= 0.6; else if (h > 20 || h < 4) d *= 0.75; } return d; }
   X.lively = lively;
   // where the city's visitors go: cameras, couples, a slower step
   var SIGHTS = [[-8, -40, 190], [758, 6225, 80], [606, 1760, 110], [390, 321, 120], [886, 6000, 90], [552, 321, 80], [565, 3090, 90]]; function sight() { var f = G.focus, i, o; for (i = 0; i < SIGHTS.length; i++) { o = SIGHTS[i]; if (Math.hypot(f.x - o[0], f.z - o[1]) < o[2]) return true; } return false; }
   function hour() { return RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13; }
-  function district() { var f = G.focus; return RP.Traffic && RP.Traffic.district ? RP.Traffic.district(f.x, f.z) : 'village'; }
+  function district() { var f = G.focus; if (f.x > 540 && f.x < 1010 && f.z > 3480 && f.z < 4110) return 'soho'; return RP.Traffic && RP.Traffic.district ? RP.Traffic.district(f.x, f.z) : 'village'; }
   // who walks here at this hour. New Yorkers by what they wear (tools/people/who.py): suits, work clothes, scrubs, running things; the rest are everybody else
   var WEAR = {}; 'nym14 nym15 nym16 nym17 nym18 nym19 nyf13 nyf14 nyf15 nyf16'.split(' ').forEach(function (n) { WEAR[n] = 'suit'; }); 'nym20 nym21 nym22 nym24 nyf17'.split(' ').forEach(function (n) { WEAR[n] = 'work'; }); WEAR.nym23 = WEAR.nyf18 = 'med'; WEAR.nym25 = WEAR.nyf19 = 'sport'; X.WEAR = WEAR;
   function rest() { return RP.Traffic && RP.Traffic.rest ? RP.Traffic.rest() : 0; }
   // S: how likely each of them is, how many come in twos, how many stand about, how many of those are looking through a phone at the sights,
   // how fast they go, and which way the stream runs (1 downtown, -1 uptown). Made again every few seconds
-  var S = { suit: 1, work: 1, med: 1, sport: 1, pair: 0.2, stand: 0.12, film: 0, pace: 1, flow: 0 }, sT = 0; X.mix = S;
+  var S = { suit: 1, work: 1, med: 1, sport: 1, pair: 0.2, stand: 0.12, film: 0, pace: 1, flow: 0, shop: 0 }, sT = 0; X.mix = S;
   // round the World Trade Center memorial it is quiet: people walk slowly, or stand; nobody poses, no scenes in the street (events.js)
   X.quiet = function (x, z) { return Math.abs(x - 450) < 150 && Math.abs(z - 5642) < 170; };
   function scene() {
     var k = district(), h = hour(), r = rest(), am = h > 6.5 && h < 9.8, pm = h > 16.3 && h < 19, rush = !r && (am || pm), late = h > 21 || h < 5, dawn = h >= 4.5 && h < 7.5;
-    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = 1; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0;
+    S.suit = r ? 0.3 : late || dawn ? 0.5 : 1; S.work = dawn ? 3 : r ? 0.5 : h > 16 ? 0.7 : 1.2; S.med = 1; S.sport = dawn ? 4 : h < 10 ? 1.8 : late ? 0.3 : 0.9; S.pair = 0.2; S.stand = 0.12; S.film = 0; S.pace = 1; S.flow = 0; S.shop = 0;
     if (k === 'finance') { S.suit *= r ? 1 : 7.5; S.pair = r ? 0.3 : 0.14; S.film = r ? 0.4 : 0.12; if (rush) S.flow = am ? 0.45 : -0.45; }
     else if (k === 'midtown') { S.suit *= rush ? 2.4 : 1.1; S.pair = 0.24; S.stand = late ? 0.14 : 0.17; S.film = late && h < 5 ? 0 : 0.35; if (rush) S.flow = am ? 0.2 : -0.2; }
     else if (k === 'uptown') { S.suit *= 1.3; S.med = 3; S.sport *= 1.8; S.pair = 0.24; S.stand = 0.08; }
     else if (k === 'china') { S.suit *= 0.4; S.work *= 1.6; S.pair = 0.26; S.stand = 0.2; S.film = 0.12; }
+    else if (k === 'soho') { S.suit *= 0.5; S.work *= 0.6; S.pair = r ? 0.42 : 0.3; S.stand = 0.16; S.film = 0.3; S.shop = h > 10.5 && h < 21 ? r ? 0.3 : 0.16 : 0; }   // (bags in both hands)
     else if (k === 'village') { S.suit *= 0.5; S.pair = h > 18 || h < 3 || r ? 0.36 : 0.24; S.stand = h > 18 && h < 24 ? 0.18 : 0.13; }
     if (sight() && h > 8.5 && h < 23.5) { S.film = Math.max(S.film, 0.55); S.stand += 0.06; S.pair += 0.1; }
     if (rush) { S.pace = 1.12; S.stand *= 0.6; S.pair *= 0.7; } else if (r) { S.pace = 0.92; S.pair += 0.08; } if (h >= 2.5 && h < 5) { S.stand = 0.06; S.film = 0; } if (X.quiet(G.focus.x, G.focus.z)) { S.pace = 0.82; S.film = 0; S.stand = Math.max(S.stand, 0.2); }
