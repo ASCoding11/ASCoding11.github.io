@@ -219,7 +219,7 @@
         st.cpIn = true; M.checkpoint({ x: P.pos.x, z: P.pos.z, yaw: P.yaw }); }
       // --- the alarm: floodlights, the whistle, and the first of the help from outside
       if (!st.alarm && EN.alerted) { st.alarm = true; setFloods(true); A.play('alarm', { x: 40, y: 5, z: -30, vol: 0.8 }); A.play('whistle', { x: P.pos.x + 20, y: 3, z: P.pos.z - 10, vol: 0.8, delay: 0.6 });
-        EN.wave(2, 1, L.gates); MO.hud.msg(MO.T('Floodlights!')); M.say(WHO, 'They know you are in the yard. Keep the wagons between you and them.', 4.5); }
+        MO.hud.msg(MO.T('Floodlights!')); EN.fetch(L.gates, () => EN.wave(2, 1, L.gates)); M.say(WHO, 'They know you are in the yard. Keep the wagons between you and them.', 4.5); }
       // --- the fuse
       if (st.clockOn && !st.blown) { st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
         if (!st.go) MO.hud.clock(MO.T('Fuse: {t}', { t: mm + ':' + (ss < 10 ? '0' : '') + ss }));
