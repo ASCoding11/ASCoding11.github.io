@@ -1,8 +1,13 @@
 // Wet Paint: whole rounds as the guard, by a script that walks from one of the three paintings to the next, answers the radio, goes to a witness less than
 // 15 m away and then to the room they name, and arrests whoever it sees at it, with the eyes and the slips of a person. Not a pass-or-fail test: it prints how often it catches both thieves.
 //   python3 -m http.server 8123 (repo root), then NODE_PATH=$(npm root -g) node e63334287a3deaa3/wet-paint/tests/guards.js <rounds> <level 0 to 3> [seed]
-//   NEW=1: a newcomer who only does what the screen says: goes where the card sends them, slow to notice anything from further than 8 m unless the game marks it
-//   (job.spots, the first level). NEW=2: the same, but arrests somebody on their clothes alone until told that this proves nothing (a wrong arrest)
+//   NEW=1: a newcomer who only does what the screen says. The habits, all of them guesses at a person:
+//     - goes where the card sends them (the radio, then a witness, then the room the witness named), otherwise walks between the three paintings
+//     - knows only the telltales the hints name: drawing, painting, hands on a picture, running, a staff room
+//     - sees them up to 8 m off and takes about 1.7 seconds to notice (the practised one: 12 m, 0.8 s); what the game marks (job.spots, first level) as fast as the practised one
+//     - arrests nobody they haven't seen at it
+//   NEW=2: the same, but arrests the first person in the clothes the witness named, in that room, until told that this proves nothing (once a round)
+//   When this was written, December 2026, level 1 with TWIST=none: NEW=1 79%, NEW=2 69%, practised 93%; level 2: NEW=1 45%. Before the ! and the hints a newcomer won 6%
 //   TWIST=party (js/twists.js) plays every round with that twist, TWIST=none without any; DEAF=1: one who never asks a witness, like somebody who hasn't understood them yet
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8123', N = +process.argv[2] || 10, LV = +process.argv[3] || 0, SEED = +process.argv[4] || 1;
 (async () => {
