@@ -271,7 +271,14 @@
 
   // ------------------------------------------------------------------ screens
   const recLine = () => { const o = HK.record(); return o.m ? L('Matches: {m} · Wins: {w} · Best place: {b}', { m: o.m, w: o.w, b: o.b }) : ''; };
-  function drawRec() { $('rec').textContent = recLine(); $('rec').hidden = !HK.record().m; }
+  // your name with the title you wear (goals.js)
+  const titled = name => { const t = HK.Goals.title(); return t ? L('{name}, {title}', { name, title: t }) : ''; };
+  const recHtml = name => { const t = titled(name), r = recLine(); return (t ? '<b>' + esc(t) + '</b>' + (r ? '<br>' : '') : '') + esc(r); };
+  function drawRec() {
+    $('rec').innerHTML = recHtml(HK.settings.name || L('Contender')); $('rec').hidden = !$('rec').textContent;
+    const l = HK.Goals.state(); $('goalSum').textContent = L('Goals: {n} of {of}', { n: l.filter(g => g.done).length, of: l.length });
+    $('goals').innerHTML = l.map(g => '<li' + (g.done ? ' class="done"' : '') + '><span>' + esc(L(g.say)) + '</span>' + (g.done ? '<button class="btn" data-goal="' + g.id + '" aria-pressed="' + g.worn + '">' + esc(L(g.worn ? 'Worn' : 'Wear')) + '</button>' : '<em>' + g.n + ' / ' + g.of + '</em>') + '<small>' + esc(L('Title: {title}', { title: L(g.title) })) + '</small></li>').join('');
+  }
   UI.show = function (name) {
     if (name === 'menu') drawRec();
     UI.screen = name || '';
@@ -311,7 +318,8 @@
     const dist = s.dist < 1000 ? Math.round(s.dist) + ' m' : (s.dist / 1000).toFixed(1) + ' km';
     const cell = (v, k) => '<div><b>' + esc(v) + '</b><span>' + esc(L(k)) + '</span></div>';
     let h = '<div class="me">' + cell(mmss(t), 'Time') + cell(me.kills, 'Felled') + cell(s.hits, 'Hits') + cell(s.blocks, 'Blocks') + cell(s.parries, 'Parries') + cell(dist, 'Distance') + cell(s.ate, 'Meals') + '</div>';
-    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + esc(recLine()) + '</p>';
+    for (const id of HK.Goals.fresh) { const g = HK.Goals.LIST.find(q => q.id === id); h += '<p class="rec goal"><b>' + esc(L('Goal reached: {goal}', { goal: L(g.say) })) + '</b><br>' + esc(L('Your new title: {title}', { title: L(g.title) })) + '</p>'; }
+    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + recHtml(me.name) + '</p>';
     const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
     const rows = [], w = over && M.winner ? M.byId(M.winner) : null;
     if (w) rows.push(row(1, w, L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
@@ -610,6 +618,8 @@
     $('lookRows').addEventListener('click', lookPick);
     click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); UI.lookFace = true; HK.saveSettings(); renderLook(); });       // (what the rows show stays)
     click('btnLookAll', () => { s.look = Object.assign({ s: HK.newLookSeed() }, HK.LOOK_ANY); UI.lookFace = false; HK.saveSettings(); renderLook(); });
+    $('goals').addEventListener('click', e => { const id = e.target.dataset.goal; if (!id) return; HK.Goals.wear(id); drawRec(); const b = $('goals').querySelector('[data-goal=' + id + ']'); if (b) b.focus(); });
+    $('name').addEventListener('change', () => setTimeout(drawRec));
     click('btnLookDone', () => { $('lookBox').open = false; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && UI.lookOpen && UI.screen === 'menu') $('lookBox').open = false; });
     lookSpin();
