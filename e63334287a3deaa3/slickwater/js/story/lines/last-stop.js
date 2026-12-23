@@ -17,11 +17,11 @@ fenn radio: Five. And he's brought a folding table.
 [wait 0.6]
 mara: Stay where you are.
   > No te muevas de ahí.
-fenn radio: I'm locked in a cupboard, Mara. That's the whole plan.
+fenn radio: I'm locked in a closet, Mara. That's the whole plan.
   > Estoy bajo llave en un armario, Mara. Ese es todo el plan.
 
 == open~2 story
-fenn radio: Still in the cupboard. No rush.
+fenn radio: Still in the closet. No rush.
   > Sigo en el armario. Sin prisa.
 
 == grate chat
@@ -31,9 +31,9 @@ fenn radio: Two of them on the stairs. There's an air grating in the park. Nobod
 == round chat
 jonah: What do the trains do, after the last stop?
   > ¿Qué hacen los trenes después de la última parada?
-mara: They go round and come back.
+mara: They go around and come back.
   > Dan la vuelta y regresan.
-jonah: Round what?
+jonah: Around what?
   > ¿La vuelta a qué?
 [wait 1.2]
 mara: ... Oh, that's good. Don't be smug.
@@ -177,7 +177,7 @@ fenn: That's exactly what Bastion would say.
   > Nell mandó sopa
 - Open the door, Fenn -> wrongopen
   > Abre la puerta, Fenn
-* Jonah got lost in a lift once -> right2
+* Jonah got lost in an elevator once -> right2
   > Jonah se perdió una vez en un elevador
 
 == door3 story
@@ -190,7 +190,7 @@ fenn: Last go. Think about who's standing next to you.
   > Jonah reprobó el examen de manejo. Cuatro veces
 
 == wrongtime
-fenn: Too good. Someone clever would try that.
+fenn: Too good. Someone smart would try that.
   > Demasiado buena. Alguien listo probaría esa.
 == wrongplease
 fenn: Now I know you're not Mara.
@@ -236,7 +236,7 @@ jonah: Three! The fourth one I was early!
 == train story
 stroud loud: Please be advised that this platform is closed. It has been closed since nineteen forty-five.
   > Se les informa que este andén está cerrado. Está cerrado desde mil novecientos cuarenta y cinco.
-fenn: There's a train coming round. It doesn't stop. If it's between us and him, that's ninety seconds.
+fenn: There's a train coming around. It doesn't stop. If it's between us and him, that's ninety seconds.
   > Viene un tren dando la vuelta. No para. Si queda entre él y nosotros, son noventa segundos.
 mara: Other side of the track. Now.
   > Al otro lado de la vía. Ya.

@@ -22,7 +22,7 @@
     { id: 'seaport', x: 1465.8, y: 0.15, z: 5762.5, yaw: -1.98, how: { n: 3, tol: 2, near: 13, slip: 7 } },
     { id: 'highLine', x: -839.48, y: 0.15, z: 1885.55, yaw: 1.57, how: { n: 3, tol: 2, near: 11, turn: -1 } },
     { id: 'federalHall', x: 884.64, y: 0.15, z: 5925.15, yaw: -1.7, how: { n: 3, tol: 2, near: 12, fake: 2 } },
-    { id: 'domino', x: 3642.3, y: 0.15, z: 3487.4, yaw: -1.39, how: { n: 3, tol: 2, near: 12, slow: 14 } },
+    { id: 'eastRiverPark', x: 2912.5, y: 0.15, z: 3586, yaw: -1.39, how: { n: 3, tol: 2, near: 12, slow: 14 } },
     { id: 'lincolnCenter', x: -634.7, y: 0.15, z: -1519.26, yaw: 0, how: { n: 4, tol: 2, near: 12, keep: 14 } },
     { id: 'guggenheim', x: 598.26, y: 0.15, z: -3520.67, yaw: -1.57, how: { n: 4, tol: 1.6, near: 10, turn: -1, blank: true } },
     { id: 'cityHall', x: 904.74, y: 0.15, z: 5238.52, yaw: -0.08, how: { n: 4, tol: 2, near: 10, fake: 3 } },
@@ -123,5 +123,5 @@
       if (on && !s[b.id] && !RP.Run.cur && d < 260) { if (!RP.Marks.all[id]) RP.Marks.add({ id: id, x: b.x, z: b.z, icon: 'dot', name: 'A box of Walter’s', near: 260 }); } else if (RP.Marks.all[id]) RP.Marks.del(id);
     });
   } });
-  RP.on('mission', function (id, st) { if (id === 'borrowed-time' && st === 'done' && RP.Phone) RP.after(140, function () { if (!B.found()) RP.Phone.text('odell', 'Your dad hid twelve little safes round town, in the grey boxes on the pavement that say OUT OF ORDER. He said you’d both hate it.'); }); });
+  RP.on('mission', function (id, st) { if (id === 'borrowed-time' && st === 'done' && RP.Phone) RP.after(140, function () { if (!B.found()) RP.Phone.text('odell', 'Your dad hid twelve little safes around town, in the gray boxes on the sidewalk that say OUT OF ORDER. He said you’d both hate it.'); }); });
 })();
