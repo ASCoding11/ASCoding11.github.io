@@ -342,11 +342,31 @@
     // Rockefeller Center's two low houses on Fifth, with the gardens between them (midtown.js, rockShop)
     [566.6, -334.4, 566.6, -355, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'leather clothes'], [566.6, -374.4, 566.6, -395, 4, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'toys sweets'],
     [507.2, -374.4, 566.6, -374.4, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'books shoes clothes sweets toys'], [566.6, -355, 507.2, -355, 13, 1, 0.773, 0.43, 4.5, 0.03, 0, [], 'cosmetics boutique optician cafe books'],
+    // the old department store at 38th Street, to both sides of its arch (midwest3.js, fifth424)
+    [570.2, 544.9, 570.2, 528.7, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'boutique'], [570.2, 518.3, 570.2, 502.1, 3, 0, 0.77, 0.64, 4.12, 0.14, 0, [], 'leather clothes'],
+    // the one at 34th, a university and a library now: books and pictures between its columns (mideast-5th.js, fifth365)
+    [598.8, 802.45, 598.8, 822.25, 3, 0, 0.636, 0.52, 4.36, 0.1, 0, [], 'gallery books'], [598.8, 842.05, 598.8, 861.85, 3, 0, 0.636, 0.52, 4.36, 0.1, 0, [], 'books'],
+    // the hotel at 59th and Fifth, under its green awnings (mideast-5th.js)
+    [598.2, -1154.9, 598.2, -1142.4, 2, 0, 0.84, 0.52, 4.3, 0.1, 0, [], 'boutique leather'],
     // the Empire State Building, to both sides of its doors on Fifth (towers.js, esbShop)
     [567.25, 952.1, 567.25, 893.9, 11, 1.6, 0.82, 0.46, 5.05, 0.03, 0, [3, 4, 5, 6, 7], 'cafe souvenir']
   ];
+  // The corners of the Ladies' Mile and Park Avenue South (chelsea-fifth.js, chelsea-gramercy.js): what is sold behind each name over the glass, bay after bay from the left;
+  // the lines for them are worked out from the building's own list of fronts and tiers (V.tierFloors). A name of several bays, or none: the shop before goes on
+  var TIERS = { telegraph186: 'books shoes', dome141: 'bakery boutique sweets', druggist874: 'pharmacy phone cosmetics', bookMethod: 'books books furniture clothes', shellGable: 'jewelry', humour110: 'toys toys shoes shoes',
+    carpets880: 'furniture furniture furniture', cabinet876: 'furniture furniture', warren903: 'boutique toys', wool160: 'clothes clothes fabric', fifth111: 'vintage shoes herbs', ladies91: 'boutique leather', fork935: 'cosmetics boutique clothes',
+    masons71: 'juice supply gourmet leather', crest27: 'cosmetics books supply', through149: 'boutique optician', corner79: 'florist fabric', park257: 'boutique bakery supply', park225: 'fabric fabric', park215: 'clothes gourmet',
+    collegeHotel: 'supply cafe', steppedHotel: 'books' };
+  function tiers() {
+    var V = RP.Villages, B = V && V.tierFloors, k; if (!B) return; tiers = function () {};
+    for (k in TIERS) if (B[k]) (function (o, K) {
+      var t = o.T[0], c = (t[1] - t[0]) / 5; if (!/G$/.test(t[2])) return;   // (the style of these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5)
+      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, 0.8, 0.57 * c, 3.46 * c, 0.03, 0, [], K]); });
+    })(B[k], TIERS[k]);
+  }
   O.OWN = OWN;   // (the windows stay lit until midnight, whatever hours the shop keeps)
   function own(t, out) {
+    tiers();
     OWN.forEach(function (o, m) {
       var mx = (o[0] + o[2]) / 2, mz = (o[1] + o[3]) / 2; if (mx < t.x0 || mx >= t.x0 + 256 || mz < t.z0 || mz >= t.z0 + 256) return;
       var L = Math.hypot(o[2] - o[0], o[3] - o[1]), dx = (o[2] - o[0]) / L, dz = (o[3] - o[1]) / L, nx = -dz, nz = dx, bw = (L - 2 * o[5]) / o[4], w = bw * o[6], K = o[12].split(' '), i, yaw = Math.atan2(nx, nz);
@@ -379,7 +399,7 @@
       '  vec3 lc = mix(vec3(1.0, 0.82, 0.58), vec3(0.96, 0.97, 1.0), step(0.45, gE.z)), lit = lc * (0.20 * open + uHr.y * mix(0.08, 1.25, open)), sz = vec3(gD.w, 4.9, 8.0);',
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
       '  if (gE.w > 0.5 && gE.w < 1.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
-      '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
+      '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 || gE.y < 22.5 || gE.y > 25.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
       '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { float wd = altOf(gE.y, gE.z, floor(s)); vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, wd - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), wd, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
       '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(ci * 0.5, vec3(0.035), pane) * (1.0 - pane * gl); }'].join('\n')];
 
