@@ -32,7 +32,7 @@ window.SK_PREVIEW_INVITES = true;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@600;700;800;900&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="sketchy" data-board="off" defer></script> <!-- play time for the Back Room (see README); no Leaderboards entry yet -->
-<script src="/e63334287a3deaa3/gameshop.js" data-game="sketchy" data-name="Scribble Live" data-after=".joinRow" data-class="btn" data-style="width:100%;margin-top:8px" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="sketchy" data-name="Scribble Live" data-after=".joinRow" data-class="btn" data-style="width:100%;margin-top:8px" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) and its Locker (locker.js) -->
 <style>
 /* Scribble Live: draw a word, everyone else guesses it in the chat (see README: Scribble Live). One page, plus words.js. */
 :root{
@@ -494,14 +494,24 @@ function cleanName(n){n=String(n||'').replace(/[\u0000-\u001f\u007f<>]/g,'').rep
 // =====================================================================
 const AV_COLS=['#ff5b5b','#ff9f40','#ffd43b','#7bd65a','#2fbf71','#38c6d9','#4d8dff','#7a5cff','#c45cff','#ff6fb5','#b07a45','#9aa3b5'];
 function avParts(av){av=int(av,0,1199,0);return{c:Math.floor(av/100)%12,e:Math.floor(av/10)%10,m:av%10}}
-function drawAvatar(cv,av){
-  const ctx=cv.getContext('2d'),S=cv.width,p=avParts(av),k=S/100;
+// Looks (locker.js, only for someone who may see the Locker; null is the game's own drawing, and none of it is read by the
+// game): avatar(who) -> null or draw(ctx, parts, face) on a 100 x 100 square; wire() -> the looks worn, as one short string;
+// react(who, 'guess' | 'like'); ui() and layout() after the screen or the picture's size changed; frame() every frame;
+// pad(mode) the room round the picture for a frame (0 on a phone)
+const LOOK={avatar:null,wire:null,react:null,ui:null,layout:null,frame:null,pad:null};
+const lkOf=uid=>!uid||uid===Net.uid?(LOOK.wire?LOOK.wire():''):(Net.nodes.get(uid)||{}).lk||'';
+function drawAvatar(cv,av,who){
+  const ctx=cv.getContext('2d'),S=cv.width,p=avParts(av),k=S/100,L=LOOK.avatar&&LOOK.avatar(who);
   ctx.setTransform(k,0,0,k,0,0);ctx.clearRect(0,0,100,100);
   ctx.lineCap='round';ctx.lineJoin='round';
+  if(L){cv.dataset.av=av;cv.dataset.who=who||'';L(ctx,p,()=>drawFace(ctx,p));return}
   ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(50,93,30,5,0,0,7);ctx.fill();
   ctx.fillStyle=AV_COLS[p.c];ctx.strokeStyle='#1d2140';ctx.lineWidth=4;
   ctx.beginPath();ctx.moveTo(50,10);ctx.bezierCurveTo(80,9,90,32,89,54);ctx.bezierCurveTo(88,80,72,90,50,90);ctx.bezierCurveTo(27,90,11,80,11,54);ctx.bezierCurveTo(11,31,22,11,50,10);ctx.fill();ctx.stroke();
   ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(34,28,9,5,-.5,0,7);ctx.fill();
+  drawFace(ctx,p);
+}
+function drawFace(ctx,p){
   const ink='#1d2140';ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=3.5;
   const eye=(x,y)=>{switch(p.e){
     case 0:ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();break;
@@ -531,7 +541,7 @@ function drawAvatar(cv,av){
   }
   if(p.e!==6&&p.m!==7){ctx.fillStyle='rgba(255,90,120,.35)';ctx.beginPath();ctx.ellipse(27,58,6,4,0,0,7);ctx.ellipse(73,58,6,4,0,0,7);ctx.fill()}
 }
-function avCanvas(av,px){const c=document.createElement('canvas');c.width=c.height=px||80;drawAvatar(c,av);return c}
+function avCanvas(av,px,who){const c=document.createElement('canvas');c.width=c.height=px||80;drawAvatar(c,av,who);return c}
 
 // =====================================================================
 //  Sound: a few small blips made on the spot (no files).
@@ -761,7 +771,7 @@ function drawToolState(){
 // =====================================================================
 //  Network. Each player's node, rooms/sk-<code>/players/<uid>:
 //    n, c, x, z, h, ts  what the shared rules expect (name, avatar colour, x z h always 0, last write in server time)
-//    av  avatar number   j  join time   m  their last few chat lines (JSON)   gk  "<turn>.<ms>" when they guessed it
+//    av  avatar number   lk  the looks worn (locker.js)   j  join time   m  their last few chat lines (JSON)   gk  "<turn>.<ms>" when they guessed it
 //    vk  who they vote to kick          vt  "<turn>:<1|-1>" thumbs up or down for the picture
 //    wp  "<turn>|<word>" the artist's pick (lightly scrambled)   gt, g0…g7  the artist's picture and its turn
 //    rs, he  the host only: the room's state (JSON, see cleanRS) and the host's term
@@ -789,7 +799,11 @@ const Net={
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
     this.ready=true;
   },
-  base(){return{n:myName(),c:AV_COLS[avParts(myAv).c],x:0,z:0,h:0,ts:Math.round(this.now()),av:myAv,j:this.j}},
+  base(){
+    const o={n:myName(),c:AV_COLS[avParts(myAv).c],x:0,z:0,h:0,ts:Math.round(this.now()),av:myAv,j:this.j},lk=LOOK.wire&&LOOK.wire();
+    if(lk)o.lk=lk;                      // the looks worn (locker.js), left out when that's none
+    return o;
+  },
   async count(room){
     const s=await this.db.ref('rooms/'+room+'/players').once('value');let n=0;
     s.forEach(c=>{const v=c.val();if(c.key!==this.uid&&v&&this.now()-(+v.ts||0)<LIVE_MS)n++});
@@ -820,7 +834,7 @@ const Net={
 function cleanNode(v){
   if(!isObj(v))return null;
   const o={n:cleanName(str(v.n,40)),av:int(v.av,0,1199,0),j:int(v.j,0,1e14,0),ts:int(v.ts,0,1e14,0),he:int(v.he,0,1e6,0),rs:str(v.rs,8000),
-    m:str(v.m,3000),gk:str(v.gk,40),vk:isId(v.vk)?v.vk:'',vt:str(v.vt,40),wp:str(v.wp,200),gt:int(v.gt,0,1e9,-1),g:''};
+    m:str(v.m,3000),gk:str(v.gk,40),vk:isId(v.vk)?v.vk:'',vt:str(v.vt,40),wp:str(v.wp,200),gt:int(v.gt,0,1e9,-1),lk:str(v.lk,24),g:''};
   let g='';for(let i=0;i<MAX_CHUNKS;i++){const p=v['g'+i];if(typeof p!=='string'||!p)break;g+=p.slice(0,CHUNK)}o.g=g;
   return o;
 }
@@ -980,7 +994,7 @@ function onNode(uid,raw){
   // votes to kick and thumbs, said once each
   if(v.vk&&v.vk!==(old&&old.vk)&&G.rs){const live=liveIds();const n=live.filter(p=>(p.uid===Net.uid?G.myVk:(Net.nodes.get(p.uid)||{}).vk)===v.vk).length;
     sysLine('<b>'+esc(v.n)+'</b> is voting to kick <b>'+esc(nameOf(v.vk))+'</b> ('+n+'/'+kickNeed(live.length)+')','p')}
-  if(v.vt&&v.vt!==(old&&old.vt)&&G.rs){const [t,s]=v.vt.split(':');if(+t===G.rs.tn&&had)sysLine('<b>'+esc(v.n)+'</b> '+(s==='1'?'liked':'didn\'t like')+' the drawing',s==='1'?'g':'r')}
+  if(v.vt&&v.vt!==(old&&old.vt)&&G.rs){const [t,s]=v.vt.split(':');if(+t===G.rs.tn&&had)sysLine('<b>'+esc(v.n)+'</b> '+(s==='1'?'liked':'didn\'t like')+' the drawing',s==='1'?'g':'r');if(LOOK.react&&s==='1'&&+t===G.rs.tn&&had)LOOK.react(uid,'like')}
   if(G.rs&&uid===G.rs.dr&&(G.rs.ph==='draw'||G.rs.ph==='reveal')&&v.gt===G.rs.tn)Paint.set(v.g,!had);
   if(uid===G.hostUid)applyRS();
   checkGuesses();schedUI();
@@ -996,7 +1010,7 @@ function checkGuesses(){
   for(const [uid] of Net.nodes){
     if(uid===rs.dr)continue;
     const ms=gkOf(uid,rs.tn),key=uid+'@'+rs.tn;
-    if(ms>=0&&!G.seenGk.has(key)){G.seenGk.set(key,1);sysLine('<b>'+esc(nameOf(uid))+'</b> guessed the word!','g');SFX.guess()}
+    if(ms>=0&&!G.seenGk.has(key)){G.seenGk.set(key,1);sysLine('<b>'+esc(nameOf(uid))+'</b> guessed the word!','g');SFX.guess();if(LOOK.react)LOOK.react(uid,'guess')}
   }
 }
 function applyRS(){
@@ -1091,7 +1105,7 @@ $('chatForm').addEventListener('submit',e=>{
     if(g&&g===w){
       const ms=Math.round(clamp(Net.now()-rs.t0,0,rs.set.t*1000));
       G.myGuessTn=rs.tn;G.myGuessMs=ms;Net.upd({gk:rs.tn+'.'+ms});
-      sysLine('You guessed the word! It was <b>'+esc(word)+'</b>','g');SFX.mine();schedUI();return;
+      sysLine('You guessed the word! It was <b>'+esc(word)+'</b>','g');SFX.mine();if(LOOK.react)LOOK.react(Net.uid,'guess');schedUI();return;
     }
     if(containsWord(raw,word)){chatLine(Net.uid,text,false,'(only you can see this)');return}
     const gn=normW(raw);
@@ -1117,13 +1131,13 @@ function sysLine(html,c){addLine('<span class="sys '+(c||'')+'">'+html+'</span>'
 //  Screen
 // =====================================================================
 let uiQueued=false;function schedUI(){if(!uiQueued){uiQueued=true;requestAnimationFrame(()=>{uiQueued=false;drawUI()})}}
-function drawUI(){if(G.screen!=='game')return;drawPlayers();drawBar();drawOverlay();drawToolsVis();}
+function drawUI(){if(G.screen!=='game')return;drawPlayers();drawBar();drawOverlay();drawToolsVis();if(LOOK.ui)LOOK.ui()}
 function scoreOf(uid){return G.rs&&G.rs.sc[uid]||0}
 function drawPlayers(){
   const box=$('players'),rs=G.rs,live=liveIds();
   const list=live.slice().sort((a,b)=>scoreOf(b.uid)-scoreOf(a.uid)||a.j-b.j);
   const ranks=new Map();let r=0,last=null;list.forEach((p,i)=>{const s=scoreOf(p.uid);if(s!==last){r=i+1;last=s}ranks.set(p.uid,r)});
-  const key=JSON.stringify([list.map(p=>[p.uid,p.n,p.av,scoreOf(p.uid),ranks.get(p.uid)]),rs&&rs.dr,rs&&rs.ph,rs&&rs.tn,G.hostUid,[...G.muted],list.map(p=>rs&&rs.ph==='draw'&&gkOf(p.uid,rs.tn)>=0),[...votesNow()]]);
+  const key=JSON.stringify([list.map(p=>[p.uid,p.n,p.av,scoreOf(p.uid),ranks.get(p.uid),lkOf(p.uid)]),rs&&rs.dr,rs&&rs.ph,rs&&rs.tn,G.hostUid,[...G.muted],list.map(p=>rs&&rs.ph==='draw'&&gkOf(p.uid,rs.tn)>=0),[...votesNow()]]);
   if(box.dataset.k===key)return;box.dataset.k=key;
   box.textContent='';
   const votes=votesNow();
@@ -1132,7 +1146,7 @@ function drawPlayers(){
     if(p.uid===Net.uid)row.classList.add('me');
     if(rs&&rs.ph==='draw'&&p.uid!==rs.dr&&gkOf(p.uid,rs.tn)>=0)row.classList.add('got');
     row.innerHTML='<span class="rk">#'+ranks.get(p.uid)+'</span>';
-    row.appendChild(avCanvas(p.av,80));
+    row.appendChild(avCanvas(p.av,80,p.uid));
     const mid=document.createElement('div');mid.className='mid';
     mid.innerHTML='<span class="nm">'+esc(p.n)+(p.uid===Net.uid?' (You)':'')+'</span><span class="pt">'+scoreOf(p.uid)+' points</span>';
     row.appendChild(mid);
@@ -1150,7 +1164,7 @@ $('players').addEventListener('click',e=>{
 });
 function openPMenu(uid,x,y){
   const m=$('pmenu'),rs=G.rs;m.innerHTML='';
-  const t=document.createElement('div');t.className='t';t.appendChild(avCanvas(avOf(uid),64));t.appendChild(document.createTextNode(nameOf(uid)));m.appendChild(t);
+  const t=document.createElement('div');t.className='t';t.appendChild(avCanvas(avOf(uid),64,uid));t.appendChild(document.createTextNode(nameOf(uid)));m.appendChild(t);
   const add=(label,fn,bad)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(bad)b.className='bad';b.onclick=()=>{m.hidden=true;fn()};m.appendChild(b)};
   add(G.muted.has(uid)?'Unmute':'Mute (hide their chat)',()=>{G.muted.has(uid)?G.muted.delete(uid):G.muted.add(uid);schedUI()});
   if(G.host&&rs&&!rs.pub)add('Kick from the room',()=>{if(G.rs.kk.indexOf(uid)<0){G.rs.kk.push(uid);if(G.rs.kk.length>20)G.rs.kk.shift();sysLine('<b>'+esc(nameOf(uid))+'</b> was kicked by the host','r');pubRS()}},true);
@@ -1210,7 +1224,7 @@ function drawToolsVis(){
   $('likeBtn').classList.toggle('on',G.myVt===rs?.tn+':1');$('dislikeBtn').classList.toggle('on',G.myVt===rs?.tn+':-1');
   $('chatIn').placeholder=!rs?'Type here…':rs.ph==='draw'&&rs.dr===Net.uid?'Chat with players who guessed it…':rs.ph==='draw'&&G.myGuessTn===rs.tn?'Chat with players who guessed it…':rs.ph==='draw'?'Type your guess here…':'Say something…';
 }
-function rate(v){const rs=G.rs;if(!rs||rs.dr===Net.uid)return;const s=rs.tn+':'+v;if(G.myVt===s)return;G.myVt=s;Net.upd({vt:s});sysLine('You '+(v>0?'liked':'didn\'t like')+' the drawing',v>0?'g':'r');schedUI()}
+function rate(v){const rs=G.rs;if(!rs||rs.dr===Net.uid)return;const s=rs.tn+':'+v;if(G.myVt===s)return;G.myVt=s;Net.upd({vt:s});sysLine('You '+(v>0?'liked':'didn\'t like')+' the drawing',v>0?'g':'r');if(LOOK.react&&v>0)LOOK.react(Net.uid,'like');schedUI()}
 $('likeBtn').onclick=()=>rate(1);$('dislikeBtn').onclick=()=>rate(-1);
 
 // the panel over the picture
@@ -1233,7 +1247,7 @@ function drawOverlay(force){
       }else{
         const k='wait'+rs.tn;if(ovKey===k)return;
         setOv(k,'<div><div id="ovAv"></div><h2>'+esc(nameOf(rs.dr))+' is choosing a word…</h2><p class="sub">Get ready to guess!</p></div>');
-        $('ovAv').appendChild(avCanvas(avOf(rs.dr),160)).style.cssText='width:80px;height:80px';
+        $('ovAv').appendChild(avCanvas(avOf(rs.dr),160,rs.dr)).style.cssText='width:80px;height:80px';
       }
       return;}
     case'draw':setOv('',null);return;
@@ -1255,7 +1269,7 @@ function drawOverlay(force){
       for(const i of place){const r=rk[i]-1;h+='<div class="pl" data-u="'+esc(ranked[i])+'"><span class="nm">'+esc(nameOf(ranked[i]))+'</span><span class="sc">'+rs.sc[ranked[i]]+' pts</span><div class="blk" style="height:'+hs[r]*.6+'px;background:'+bg[r]+'">'+(r+1)+'</div></div>'}
       h+='</div><p class="sub">'+(rs.pub?'A new game starts soon':'Back to the lobby in a moment')+'</p></div>';
       setOv(k,h);
-      ov.querySelectorAll('.podium .pl').forEach(el=>{el.insertBefore(avCanvas(avOf(el.dataset.u),112),el.firstChild)});
+      ov.querySelectorAll('.podium .pl').forEach(el=>{el.insertBefore(avCanvas(avOf(el.dataset.u),112,el.dataset.u),el.firstChild)});
       return;}
   }
 }
@@ -1366,10 +1380,11 @@ function layout(){
     st.style.width=Math.floor(lobby?bw:sw)+'px';st.style.height=Math.floor(lobby?Math.max(sw*.75,h*.6):sw*.75)+'px';
   }else{
     document.body.style.removeProperty('--sw');
-    const bw=box.clientWidth,bh=box.clientHeight;
+    const pad=LOOK.pad?LOOK.pad(mode):0,bw=box.clientWidth-pad*2,bh=box.clientHeight-pad*2;
     const sw=Math.min(bw,bh*4/3);
     st.style.width=Math.floor(sw)+'px';st.style.height=Math.floor(sw*.75)+'px';
   }
+  if(LOOK.layout)LOOK.layout(mode);
 }
 addEventListener('resize',()=>{layout();schedUI()});
 if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe($('stageBox'));
@@ -1398,6 +1413,7 @@ function tick(){
 setInterval(tick,250);
 function frame(){
   if(G.screen==='game'&&!(G.rs&&G.rs.dr===Net.uid)){const p=Paint.pending();if(p>0)Paint.step(Math.max(6,Math.ceil(p/5)))}
+  if(LOOK.frame)LOOK.frame();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -1491,6 +1507,9 @@ function readInvite(){
   $('room').value=inv[1];setMsg('You were invited to room '+inv[1]+'. Pick a name and press Join.');$('joinRoom').classList.add('go');$('joinRoom').style.color='#fff';
 }
 readInvite();addEventListener('hashchange',readInvite);   // an invite opened while the menu is already up
+
+// For locker.js: what its looks are drawn on
+window.SketchyLooks={LOOK,G,Net,Paint,Pen,PAL,SIZES,AV_COLS,W,H,avParts,drawFace,drawAvatar,avCanvas,drawAvBig,liveIds,me:()=>myAv,layout};
 
 // In automated browsers only: a handle for tests.
 if(navigator.webdriver)window.__sk={G,Net,Paint,Pen,Censor,parseOps,poolFor,choicesFor,cleanRS,normW,guessForm,lev,containsWord,turnWord,hintMask,TOPICS,layout,pickWord,startGame,liveIds};

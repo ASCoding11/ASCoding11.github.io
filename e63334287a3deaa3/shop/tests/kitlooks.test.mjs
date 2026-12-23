@@ -21,6 +21,8 @@ const HOOK = {
     same: () => { const q = []; for (let i = 0; i < 40; i++) q.push([0.4 + i * 0.83, i % 2, 1], [0.5 + i * 0.83, i % 2, 0]); return __hs.run(0, q, 9, 30); } },
   putterby: { ready: () => !!window.__qg, title: () => __qg.toMenu(),   // three putts on the first hole, which has nothing moving on it, drawn as they roll
     same: () => { __qg.startSolo('front'); const o = []; for (const [a, p] of [[0.05, 0.5], [-0.3, 0.42], [0.12, 0.7]]) { __qg.shoot(Math.sin(a), Math.cos(a), p); for (let i = 0; i < 6; i++) { __qg.advance(0.7); __qg.frame(1); } o.push([__qg.ball.x, __qg.ball.y, __qg.ball.z, __qg.G.strokes, __qg.G.state].join()); } return o.join(' '); } },
+  sketchy: { ready: () => !!window.__sk, title: () => {},   // the same strokes, fill and undo: what would be sent, and the picture it makes
+    same: () => { const { Pen, Paint } = __sk; Paint.reset(); Pen.resetFor(); for (let k = 0; k < 6; k++) { Pen.col = 2 + k * 3; Pen.size = k % 5; Pen.tool = 'brush'; Pen.begin(80 + k * 90, 120); for (let i = 1; i < 40; i++) Pen.move(80 + k * 90 + Math.round(60 * Math.sin(i * 0.3 + k)), 120 + i * 9); Pen.end(); } Pen.tool = 'fill'; Pen.col = 7; Pen.begin(5, 5); Pen.undo(); Pen.begin(790, 590); const d = document.getElementById('cv').getContext('2d').getImageData(0, 0, 800, 600).data; let h = 7; for (let i = 0; i < d.length; i++) h = Math.imul(h ^ d[i], 16777619) >>> 0; return Pen.D() + ' ' + h; } },
   rollaway: { ready: () => !!window.__ra, title: () => { save.how = true; __ra.freeze(false); G.paused = false; showOverlay('menu'); renderMenu(); },
     same: () => { __ra.freeze(false); __ra.startRun(false, 77); __ra.bot(true); G.snapAt = 900; G.snap = null; __ra.run(9, 30, false); return G.snap + ' ' + P.R; } }
 };
