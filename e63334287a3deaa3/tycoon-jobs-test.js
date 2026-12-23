@@ -70,6 +70,10 @@ module.exports = function (g) {
   c = at(late, NOON); const hard = LIST.filter(d => d.ok && !d.ok(at(early, NOON))).map(d => d.id)[0], e = g.make(copy(early)); e.jobs.now = () => NOON; e.jobs.look(); e.S.jobs.j[0] = { i: hard, n: 0, g: 5, a: 0 }; e.jobs.look();
   ok(e.jobs.today().length === 3 && !e.jobs.today().some(j => j.i === hard), 'a job that can no longer be done makes room for another (' + hard + ')');
 
+  // starting over with a target that shrinks: what is done shrinks with it, so nothing is suddenly finished
+  { const u = at(late, NOON), run0 = u.S.jobs.r, big = u.S.jobs.j.map(j => { const d = u.jobs.def(j.i); j.g = d.key ? j.g + 6 : j.g * 4; j.n = d.key ? j.g - 1 : Math.floor(j.g * 0.75); delete j.d; return [j.n, j.g]; }); u.S.jobs.r = run0 + 1; u.jobs.look();
+    ok(u.jobs.today().every((j, i) => !j.d && j.n < j.g && j.g <= big[i][1]) && u.jobs.kept() === 0, 'starting over never finishes a job by itself (' + u.jobs.today().map((j, i) => big[i].join('/') + ' is ' + j.n + '/' + j.g).join(', ') + ')'); }
+
   // the saved field
   const base = strip(at(late, NOON).save()), id = LIST[0].id;
   const junk = [5, 'x', true, [], [1, 2], {}, { t: -5 }, { t: 'x', j: [] }, { t: 5000 }, { t: 5000, j: 'x' }, { t: 5000, d: 1, j: [null, 7, 'x', {}] }, { t: 5000, d: 3, p: 'x', j: [{ i: 'nothing', n: 1, g: 5 }], b: -4 }, { t: 1e300, d: 1e300, p: [1e300, 'x', null], b: 1e9, all: 'x', j: [{ i: id, n: 1e300, g: 1e300 }, { i: id, n: 'x', g: 4 }, { i: id, n: -3, g: 'x' }] }, { t: 5000, d: 20000, p: {}, j: [{ i: id, n: 2, g: 5, s: 'x', a: {} }, { i: id, n: 1, g: 5 }], b: 'x' }];

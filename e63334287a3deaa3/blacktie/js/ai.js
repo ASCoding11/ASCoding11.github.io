@@ -228,7 +228,8 @@
   // ------------------------------------------------------------------ civilians
   AI.stepCivs = function (dt) {
     var p = RP.G.player;
-    RP.G.civilians.forEach(function (c) {
+    RP.G.civilians.slice().forEach(function (c) {
+      if (c.brain) return c.brain(c, dt);   // (somebody in the story, tail.js)
       c.think -= dt;
       if (c.think <= 0) {
         c.think = 0.3;
@@ -288,7 +289,7 @@
     AI.frameGuards(dt);
     RP.G.civilians.forEach(function (c) {
       var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
-      a.root.visible = RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
+      a.root.visible = !c.away && RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
       a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
       a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
       a.update(dt);

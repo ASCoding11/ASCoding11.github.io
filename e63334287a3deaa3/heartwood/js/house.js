@@ -42,16 +42,17 @@
     function round5(v, lo, hi) { return Math.max(lo, Math.min(hi, Math.round(v / 5) * 5)); }
     function cut(sp) { return Math.ceil(D.SPECIES[sp].hp / core.dmg()) * core.swingTime(); }   // seconds to fell one
     function inReach() { var l = core.woodsOn().filter(function (sp) { return cut(sp) <= HARD; }); return l.length ? l : [D.WOODS[0]]; }
-    // the best pace, in logs a second, any of these woods can be felled at and brought to the tree
-    function pace(woods) {
-      var best = 0, v = core.moveSpeed(), cap = core.stackCap();
+    // the best pace, in logs a second, any of these woods can be felled at and brought to the tree (or to somewhere else: boat.js)
+    function pace(woods, to) {
+      var best = 0, v = core.moveSpeed(), cap = core.stackCap(); to = to || H.drop;
       woods.forEach(function (sp) {
         var w = D.SPECIES[sp], far = 0, n = 0;
-        D.TREES.forEach(function (t, i) { if (t.sp === sp && core.treeOn(i)) { n++; far += Math.hypot(t.x - H.drop[0], t.z - H.drop[1]); } });
+        D.TREES.forEach(function (t, i) { if (t.sp === sp && core.treeOn(i)) { n++; far += Math.hypot(t.x - to[0], t.z - to[1]); } });
         if (n) best = Math.max(best, w.logs / (cut(sp) + 1.2 + w.logs / cap * (2 * far / n / v + 2)));
       });
       return best;
     }
+    api.pace = pace; api.woods = inReach;
     function job(s) { return s.j || H.parts[s.n][2]; }
     // how many a piece takes: things to carry, nails or spots to paint
     function size(s) {

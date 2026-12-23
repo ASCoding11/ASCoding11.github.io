@@ -390,7 +390,7 @@
     if (this.sleeping) {
       const k = HK.Sky.night > 0.5 ? T.REST_SLEEP_NIGHT : T.REST_SLEEP_DAY;
       this.rest = Math.min(100, this.rest + k * dt);
-      if (this.hunger > 0) this.hp = Math.min(T.HP, this.hp + T.SLEEP_HEAL * dt);
+      if (this.hunger > 0) this.hp = Math.min(T.HP, this.hp + T.SLEEP_HEAL * clamp(1 - ((this.aloneT || 0) - 45) / 90, 0.2, 1) * dt);      // (less the longer nobody has seen you: match.js)
       if (this.rest >= 100 && this.isBot) this.wake();
       if (this.rest >= 100 && this.isLocal && !this.fullMsg) { this.fullMsg = true; HK.emit('msg', HK.t(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.'), 'good'); }
     } else { this.rest = Math.max(0, this.rest - 100 / T.REST_TIME * dt); this.fullMsg = false; }
@@ -540,7 +540,7 @@
     this.pos.set(x, y, z); this.ppos.set(x, y, z); this.vel.set(0, 0, 0); this.yaw = yaw; this.pitch = 0;
     this.alive = true; this.hp = T.HP; this.stamina = T.STAMINA; this.hunger = 100; this.rest = 100; this.poison = null; this.sickT = 0;
     this.belt = [null, null, null, null]; this.pack = null; this.sel = 0; this.arrowsN = 0; this.hasPack = false; this.item = null;
-    this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
+    this.aloneT = 0; this.climb = null; this.sleeping = false; this.swimming = false; this.crouch = false; this.grounded = true; this.kills = 0; this.deadT = 0;
     this.lieK = 0; this.diedSat = false; this.pf = null; this.dead0 = null; this.deathSeen = false; this.lastHitBy = null; this.hidden = false; this.concealed = false; this.showT = 0; this.wp.fresh = false;
     this.act = { type: 'idle', t: 0, seq: ++this.actSeq, t0: HK.now() };
     this.changed();

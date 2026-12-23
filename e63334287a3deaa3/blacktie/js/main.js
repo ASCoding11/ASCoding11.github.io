@@ -191,7 +191,7 @@
     if (!won && d.job && Run.cp && Run.cpS) { Run.cpS.time = G.time; keep(); }   // (a job is against the clock: trying again from a checkpoint does not give the time back)
     if (won) {
       var rec = record(d, d.job ? d.score(mm) : Math.round(G.time));
-      if (d.id === 'villa' && mm.unseen) rec.ghost = true;
+      if ((d.id === 'villa' || d.ghost) && mm.unseen) rec.ghost = true;
       RP.writeSave();
     }
     var rows = (won || d.more) && d.rate ? d.rate(mm) : [];
