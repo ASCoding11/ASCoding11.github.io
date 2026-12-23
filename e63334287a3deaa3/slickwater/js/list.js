@@ -253,6 +253,7 @@
       rooms/hardware
       rooms/station
       rooms/tower
+      rooms/quiet
       es/rooms`,
 
     yards: `
