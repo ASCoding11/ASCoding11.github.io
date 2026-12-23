@@ -229,8 +229,10 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   };
   // somebody on a chair: `at` is where the feet are, facing away from the seat (js/motion.js, 'sit')
   K.sitting = function (mm, id, at, look) {
-    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.pos.x = at.x; e.pos.z = at.z; e.home = { x: at.x, z: at.z }; e.rpos = e.pos.clone ? e.pos.clone() : { x: at.x, y: e.pos.y, z: at.z }; e.ryaw = at.yaw || 0; if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
+    at = K.at(at); var e = K.person(mm, id, at, look); if (!e) return null; e.seat = { x: at.x, z: at.z, yaw: at.yaw || 0 }; keep(e); if (e.actor && e.actor.act) e.actor.act('sit', { fade: 0 }); return e;
   };
+  function keep(e) { var s = e.seat; if (s && e.state !== 'flee') { e.pos.x = s.x; e.pos.z = s.z; e.yaw = s.yaw; } }   // (js/ai.js turns people who have nothing to do, and pushes them off what is solid)
+  function seats(mm) { for (var k in mm.men) if (mm.men[k].seat) keep(mm.men[k]); }
   K.guard = function (mm, id, at, o) {
     var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
   };
@@ -330,7 +332,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); wreck(mm, dt); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); wreck(mm, dt); seats(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

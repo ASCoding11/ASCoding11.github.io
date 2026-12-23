@@ -54,6 +54,7 @@ RP.PLACES = {
   naturalHistory: { x: -408, z: -2749, door: [-408, -2817.5, 0.13], name: 'Museum of Natural History' },
   navyYard: { x: 4132, z: 4946, door: [4132.5, 4946, -0.26], name: 'Navy Yard' },
   oculus: { x: 600, z: 5566, door: [600, 5580.5, 3.14], name: 'The Oculus' },
+  parkRow: { x: 1006, z: 5300, name: 'Park Row, by City Hall' },
   pier36: { x: 2667, z: 4641, door: [2667, 4641, 0], name: 'Pier 36' },
   precinct: { x: -471, z: 794, door: [-471, 799, -1.96], name: 'City Patrol, 35th Street' },
   queensboroBridge: { x: 1379, z: -1197, door: [1379, -1204, 0.13], name: 'Queensboro Bridge, Second Avenue' },
