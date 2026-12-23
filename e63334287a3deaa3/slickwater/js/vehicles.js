@@ -11,7 +11,7 @@
  *   V.HANDLING[kind]                   the numbers of each kind (see below)
  * v also has: pos, yaw, pitch, roll, vx, vz (world speed), w (yaw rate), v (speed along its nose), slip (rad between nose and way), steer (rad),
  *   gear, rpm (0 to 1), load, air, screech (0 to 1), hp (0 to 100), dead, burning, tyres [4 of 1 or 0], siren, ind (-1 right, 1 left, 2 both),
- *   lights (null: by the hour), ty (its measures), h (its drawing), box (what others bump into; box.veh is v), locked, mine.
+ *   bend (rad: a front wheel out of line since a knock), lights (null: by the hour), ty (its measures), h (its drawing), box (what others bump into; box.veh is v), locked, mine.
  *
  * The model: a body on the ground plane (speed and yaw rate) pushed by two axles. An axle's side grip grows with its slip angle, is greatest at
  * 22 degrees and then falls by 19 percent, so a car that lets go still answers. Grip is shared between pulling and turning; the handbrake locks
@@ -27,17 +27,18 @@
   // ------------------------------------------------------------------ what each kind drives like
   // kg · kw engine · a0 the most it pulls away with (m/s²) · top m/s · mu grip · bias: how much of the grip sits at the front (1 even; less
   // runs wide, more swings out) · drive f, r or a · cg how high its weight sits (m) · hz how fast its springs swing, damp · lock (rad) · turn: how
-  // eagerly it turns in (1) · aid: how much a rear-driven one holds its engine back in a bend (0 to 1) · brake (m/s²) · gears
-  var H0 = { kg: 1600, kw: 150, a0: 5.2, top: 53, mu: 1.06, bias: 0.99, drive: 'f', cg: 0.52, hz: 1.5, damp: 0.36, lock: 0.60, turn: 1, brake: 10.2, gears: 6, aid: 0.85 };
+  // eagerly it turns in (1) · aid: how much a rear-driven one holds its engine back in a bend (0 to 1) · wild: how much of
+  // its side grip full throttle takes from the driven rear wheels (0.72: hardly a slide; 0.95: the tail comes round). Both only for you: V.play(v) · brake (m/s²) · gears
+  var H0 = { kg: 1600, kw: 150, a0: 5.2, top: 53, mu: 1.06, bias: 0.99, drive: 'f', cg: 0.52, hz: 1.5, damp: 0.36, lock: 0.60, turn: 1, brake: 10.2, gears: 6, aid: 0.85, wild: 0.72 };
   V.HANDLING = {
     saloon: {}, cab: { kg: 1660, kw: 135, a0: 4.8, top: 50, hz: 1.25, damp: 0.24, mu: 1.0, bias: 0.97 }, patrol: { kg: 1850, kw: 270, a0: 6.8, top: 62, mu: 1.14, drive: 'a', hz: 1.7, brake: 11.2 },
     suv: { kg: 2250, kw: 225, a0: 5.0, top: 55, mu: 0.98, cg: 0.74, hz: 1.25, damp: 0.3, bias: 0.96, drive: 'a' }, cabsuv: { kg: 2200, kw: 165, a0: 4.4, top: 48, mu: 0.95, cg: 0.76, hz: 1.15, damp: 0.22, bias: 0.95 }, patrolsuv: { kg: 2350, kw: 300, a0: 6.4, top: 58, mu: 1.08, cg: 0.72, hz: 1.45, drive: 'a', brake: 10.8 },
     hatch: { kg: 1180, kw: 92, a0: 4.9, top: 49, mu: 1.04, turn: 1.12, cg: 0.5, hz: 1.7 }, crossover: { kg: 1580, kw: 128, a0: 4.7, top: 51, mu: 1.0, cg: 0.62, hz: 1.4, bias: 0.97 },
     blackcar: { kg: 2050, kw: 260, a0: 5.6, top: 58, mu: 1.04, drive: 'r', hz: 1.2, damp: 0.4 }, pickup: { kg: 2350, kw: 250, a0: 5.0, top: 52, mu: 0.93, drive: 'r', cg: 0.75, hz: 1.3, damp: 0.26, bias: 1.02 }, minivan: { kg: 2000, kw: 190, a0: 4.4, top: 50, mu: 0.95, cg: 0.68, hz: 1.2, damp: 0.25, bias: 0.96 },
-    sports: { kg: 1420, kw: 375, a0: 8.8, top: 72, mu: 1.30, drive: 'r', cg: 0.40, hz: 2.2, damp: 0.42, turn: 1.15, brake: 12.6, bias: 1.0, gears: 7 }, muscle: { kg: 1780, kw: 345, a0: 7.6, top: 65, mu: 1.06, drive: 'r', cg: 0.50, hz: 1.6, bias: 1.0, aid: 0.62 },
+    sports: { kg: 1420, kw: 375, a0: 8.8, top: 72, mu: 1.30, drive: 'r', cg: 0.40, hz: 2.2, damp: 0.42, turn: 1.15, brake: 12.6, bias: 1.0, gears: 7, aid: .36, wild: .88 }, muscle: { kg: 1780, kw: 345, a0: 7.6, top: 65, mu: 1.06, drive: 'r', cg: 0.50, hz: 1.6, bias: 1.0, aid: .27, wild: .90 },
     van: { kg: 2500, kw: 140, a0: 3.7, top: 44, mu: 0.88, cg: 0.85, hz: 1.2, damp: 0.24, bias: 0.95, drive: 'r', gears: 5 }, ambulance: { kg: 4300, kw: 260, a0: 4.0, top: 46, mu: 0.88, cg: 1.0, hz: 1.2, damp: 0.28, bias: 0.95, drive: 'r', gears: 5 }, foodtruck: { kg: 4800, kw: 130, a0: 2.6, top: 33, mu: 0.80, cg: 1.15, hz: 1.05, damp: 0.24, bias: 0.93, drive: 'r', gears: 5 },
     boxtruck: { kg: 5600, kw: 160, a0: 2.7, top: 31, mu: 0.80, cg: 1.2, hz: 1.1, damp: 0.26, bias: 0.93, drive: 'r', gears: 5, brake: 8 }, bus: { kg: 13500, kw: 210, a0: 1.7, top: 27, mu: 0.78, cg: 1.15, hz: 0.95, damp: 0.3, bias: 0.93, drive: 'r', gears: 4, brake: 7.4, lock: 0.78 }, garbage: { kg: 17000, kw: 240, a0: 1.7, top: 27, mu: 0.76, cg: 1.3, hz: 1.1, damp: 0.3, bias: 0.93, drive: 'r', gears: 5, brake: 7, lock: 0.72 }, fire: { kg: 18000, kw: 370, a0: 2.3, top: 34, mu: 0.80, cg: 1.3, hz: 1.1, damp: 0.3, bias: 0.94, drive: 'r', gears: 5, brake: 7.6, lock: 0.74 },
-    duchess: { kg: 1750, kw: 215, a0: 6.2, top: 55, mu: 0.96, drive: 'r', cg: 0.55, hz: 1.12, damp: 0.24, bias: 0.97, gears: 4, aid: 0.7 }, armoured: { kg: 6500, kw: 200, a0: 3.0, top: 34, mu: 0.80, cg: 1.1, hz: 1.15, damp: 0.26, bias: 0.94, drive: 'r', gears: 5, brake: 8 },
+    duchess: { kg: 1750, kw: 215, a0: 6.2, top: 55, mu: 0.96, drive: 'r', cg: 0.55, hz: 1.12, damp: 0.24, bias: 0.97, gears: 4, aid: .25, wild: .93 }, armoured: { kg: 6500, kw: 200, a0: 3.0, top: 34, mu: 0.80, cg: 1.1, hz: 1.15, damp: 0.26, bias: 0.94, drive: 'r', gears: 5, brake: 8 },
     motorbike: { kg: 270, kw: 78, a0: 8.6, top: 60, mu: 1.12, drive: 'r', cg: 0.55, hz: 2.0, turn: 1.1, two: true, lock: 0.5 }, ebike: { kg: 120, kw: 2.2, a0: 2.4, top: 12, mu: 0.80, drive: 'r', cg: 0.8, hz: 2.2, two: true, brake: 7.6, lock: 0.6, gears: 1 },
     icecream: { kg: 4400, kw: 130, a0: 2.6, top: 30, mu: 0.80, cg: 1.15, hz: 1.1, damp: 0.24, bias: 0.93, drive: 'r', gears: 5, brake: 8 }, tagtruck: { kg: 5600, kw: 150, a0: 2.6, top: 30, mu: 0.80, cg: 1.2, hz: 1.05, damp: 0.24, bias: 0.93, drive: 'r', gears: 5, brake: 8 },
     schoolbus: { kg: 4900, kw: 190, a0: 3.0, top: 34, mu: 0.84, cg: 1.05, hz: 1.1, damp: 0.24, bias: 0.94, drive: 'r', gears: 5, brake: 8 }, topdeck: { kg: 14500, kw: 210, a0: 1.6, top: 24, mu: 0.74, cg: 1.35, hz: 0.95, damp: 0.3, bias: 0.93, drive: 'r', gears: 5, brake: 7.2 },
@@ -84,6 +85,10 @@
   var PEAK = 0.384;   // 22 degrees
   function curve(a) { var x = a / PEAK; if (x < 1) return Math.sin(PI / 2 * Math.pow(x, 0.82)); x = Math.min(1, (x - 1) / 1.3); return 1 - 0.19 * x * x * (3 - 2 * x); }
   function lockAt(t, sp, mu) { return Math.min(t.lock, t.wb * mu * G9 / Math.max(1, sp * sp) * 1.05 + 0.26 * t.turn); }
+  // whether the tail may come round under power: yours may; whoever else drives keeps to what the road and the story ask of them
+  V.play = function (v) { return v.wild || v.driver && v.driver === RP.G.player; };
+  // what is left of the engine at its health: nothing to notice down to 70, then less and less, and below 35 it misses now and then
+  function health(v, dt) { if (v.hp >= 70) return 1; if (v.hp < 35 && !v.ty.two) { v.missT = (v.missT == null ? 1 : v.missT) - dt; if (v.missT < 0) { v.missT = 0.5 + Math.random() * (0.5 + v.hp * 0.06); v.cut = Math.max(v.cut, 0.10 + Math.random() * 0.16); } } return 0.5 + 0.5 * v.hp / 70; }
   // the ground under each wheel (front left, front right, rear left, rear right)
   function heights(v, now) {
     var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), tw = t.two ? 0 : t.track / 2, zb = t.wb / 2, i, b = v.box, off = b && b.off; if (b) b.off = true;   // (its own bonnet is not ground)
@@ -97,7 +102,7 @@
       if (d > -0.13) { f = G9 / 4 + t.k * d / 4 + t.d * dv / 4; if (d > 0.09) f += t.k * (d - 0.09) * 1.6; if (f < 0) f = 0; } v.lift[i] = M.clamp(d + flat, -0.10, 0.11);
       sum += f; mp -= z * f; mr += x * f; if (i < 2) nf += f; else nr += f;
     }
-    v.vy += (sum - G9 * (sum < 0.5 ? 1.35 : 1)) * dt; v.vp += (mp - v.ax * t.cg * (t.two ? 0.22 : 0.85)) / t.ky2 * dt; v.vr += (mr + v.ay * t.cg * 0.62) / t.kx2 * dt; v.vp *= 1 - 0.8 * dt; v.vr *= 1 - 0.8 * dt;
+    v.vy += (sum - G9 * (sum < 0.5 ? 1.35 : 1)) * dt; v.vp += (mp - v.ax * t.cg * (t.two ? 0.22 : 0.85)) / t.ky2 * dt; v.vr += (mr + v.ay * t.cg * 0.72) / t.kx2 * dt; v.vp *= 1 - 0.8 * dt; v.vr *= 1 - 0.8 * dt;
     v.pos.y += v.vy * dt; v.pitch += v.vp * dt; v.roll += v.vr * dt; v.air = sum < 0.5; v.nf = nf; v.nr = nr;
     // (it can't sink through the road, nor turn over: there is no way to climb out of a car on its roof)
     var low = Math.min(v.gnd[0], v.gnd[1], v.gnd[2], v.gnd[3]) - 0.16; if (v.pos.y < low) { v.pos.y = low; if (v.vy < 0) v.vy = 0; } if (Math.abs(v.pitch) > 0.5) { v.pitch = M.clamp(v.pitch, -0.5, 0.5); v.vp = 0; } if (t.two) { var ln = v.driver || v.ctl || Math.abs(v.v) > 1 ? -Math.atan(M.clamp(v.ay / G9, -1.1, 1.1)) * 0.92 : -0.15; v.vr = 0; v.roll += (ln - v.roll) * Math.min(1, 7 * dt); } else v.roll = M.clamp(v.roll, -0.42, 0.42);
@@ -109,19 +114,20 @@
     if (thr < 0) { if (vf > 0.7) { br = Math.max(br, -thr); thr = 0; } else back = true; } else if (thr > 0 && vf < -0.7) { br = Math.max(br, thr); thr = 0; }
     // the wheel: quick when slow, calmer when fast; in a slide the front wheels swing toward where the car is going
     var beta = sp > 2.5 ? Math.atan2(vl, Math.abs(vf)) : 0, lock = lockAt(t, sp, mu), want = st * lock; if (vf > 4) want += M.clamp(beta, -0.6, 0.6) * M.clamp((Math.abs(beta) - 0.03) * 9, 0, 1) * (0.86 - 0.34 * Math.abs(st) * (st * beta < 0 ? 1 : 0)); want = M.clamp(want, -t.lock, t.lock);
-    v.steer += M.clamp(want - v.steer, -1, 1) * Math.min(1, (st ? 9.5 : 12) * dt); var de = v.steer; if (!v.tyres[0]) de += 0.03; if (!v.tyres[1]) de -= 0.03;
+    v.steer += M.clamp(want - v.steer, -1, 1) * Math.min(1, (st ? 9.5 : 12) * dt); var de = v.steer; if (!v.tyres[0]) de += 0.014; if (!v.tyres[1]) de -= 0.014; de += v.bend || 0;
     // the engine: gears by speed, a breath between them
     var top = back ? 11 : t.top, a = 0; var gs = t.gears, gr = 1 + Math.min(gs - 1, Math.floor(gs * Math.pow(M.clamp(sp / t.top, 0, 0.999), 0.72))); if (gr < v.gear && sp > t.top * Math.pow((v.gear - 1) / gs, 1 / 0.72) * 0.90) gr = v.gear;   // (down only well below where it went up)
     if (gr !== v.gear) { if (gr > v.gear && thr > 0.3) v.cut = 0.13; v.gear = gr; } v.cut = Math.max(0, v.cut - dt);
     var g0 = t.top * Math.pow((gr - 1) / gs, 1 / 0.72), g1 = t.top * Math.pow(gr / gs, 1 / 0.72); v.rpm += ((back ? 0.3 + sp / 14 : v.air && thr ? 0.95 : gr === 1 ? 0.14 + 0.8 * Math.max(sp / g1, thr * 0.35) : 0.42 + 0.55 * (sp - g0) / (g1 - g0)) - v.rpm) * Math.min(1, 9 * dt); v.load += (Math.abs(thr) - v.load) * Math.min(1, 8 * dt);
-    if (thr && Math.abs(vf) < top) a = Math.min(t.a0, t.P / Math.max(2, Math.abs(vf))) * thr * (v.cut > 0 ? 0.2 : 1) * (back ? 0.62 : 1) * (v.hp < 30 ? 0.65 : 1);
+    if (thr && Math.abs(vf) < top) a = Math.min(t.a0, t.P / Math.max(2, Math.abs(vf))) * thr * (v.cut > 0 ? 0.2 : 1) * (back ? 0.62 : 1) * health(v, dt);
     // each axle: what it carries, how it slips, what it gives
     var nf = Math.min(v.nf, 12) * mu * t.bias * (v.tyres[0] && v.tyres[1] ? 1 : 0.72), nr = Math.min(v.nr, 12) * mu * (2 - t.bias) * (v.tyres[2] && v.tyres[3] ? 1 : 0.72), la = t.wb / 2, cd = Math.cos(de), sd = Math.sin(de);
     var lf = (vl + v.w * la) * cd - vf * sd, gf = vf * cd + (vl + v.w * la) * sd, lr = vl - v.w * la, B = Math.min(t.brake * br, Math.abs(vf) / dt * 0.9), bs = nf / Math.max(0.1, nf + nr), sg = vf > 0 ? 1 : vf < 0 ? -1 : 0;
-    if (t.drive === 'r' && !hand && a > 0) { var ask = Math.min(1, Math.atan2(Math.abs(lr), Math.abs(vf) + 0.6) / PEAK * 1.5); a = Math.min(a, nr * (1 - t.aid * ask)); }   // it holds the engine back while the rear is busy cornering
-    var xf = (t.drive === 'f' ? a : t.drive === 'a' ? a * 0.42 : 0) - sg * B * bs, xr = (t.drive === 'r' ? a : t.drive === 'a' ? a * 0.58 : 0) - sg * B * (1 - bs), idle = sg * Math.min(Math.abs(vf) / dt * 0.5, (thr ? 0 : 0.45) + 0.14 + t.cd * vf * vf);
+    var wild = V.play(v), give = t.drive === 'r' && wild ? t.wild : 0.72;
+    if (t.drive === 'r' && !hand && a > 0) { var ask = Math.min(1, Math.atan2(Math.abs(lr), Math.abs(vf) + 0.6) / PEAK * 1.5); a = Math.min(a, nr * (1 - (wild ? t.aid : Math.max(t.aid, 0.85)) * ask)); }   // it holds the engine back while the rear is busy cornering
+    var xf = (t.drive === 'f' ? a : t.drive === 'a' ? a * 0.42 : 0) - sg * B * bs, xr = (t.drive === 'r' ? a : t.drive === 'a' ? a * 0.58 : 0) - sg * B * (1 - bs), idle = sg * Math.min(Math.abs(vf) / dt * 0.5, (thr ? 0 : 0.7) + 0.14 + 14 * Math.abs(v.bend || 0) + t.cd * vf * vf);
     if (v.dead) idle += sg * Math.min(Math.abs(vf) / dt * 0.3, 1.2); var spin = Math.max(0, Math.abs(xf) - nf, Math.abs(xr) - nr);
-    xf = M.clamp(xf, -nf, nf); xr = M.clamp(xr, -nr, nr); var sf = nf > 0.01 ? Math.sqrt(1 - 0.72 * xf * xf / (nf * nf)) : 0, sr = nr > 0.01 ? Math.sqrt(1 - 0.72 * xr * xr / (nr * nr)) : 0;
+    xf = M.clamp(xf, -nf, nf); xr = M.clamp(xr, -nr, nr); var sf = nf > 0.01 ? Math.sqrt(1 - 0.72 * xf * xf / (nf * nf)) : 0, sr = nr > 0.01 ? Math.sqrt(1 - (sg * xr > 0 ? give : 0.72) * xr * xr / (nr * nr)) : 0;
     if (hand) { sr *= 0.30; xr = -M.clamp(vf / Math.max(0.5, sp), -1, 1) * Math.min(nr * 0.72, Math.abs(vf) / dt * 0.6); }
     var af = Math.atan2(Math.abs(lf), Math.abs(gf) + 0.6), ar = Math.atan2(Math.abs(lr), Math.abs(vf) + 0.6), yf = -Math.sign(lf) * Math.min(curve(af) * nf * sf, Math.abs(lf) / dt * 0.42), yr = -Math.sign(lr) * Math.min(curve(ar) * nr * sr, Math.abs(lr) / dt * 0.42);
     var Fl = yf * cd + xf * sd + yr, Ff = xf * cd - yf * sd + xr - idle, tq = la * (yf * cd + xf * sd) - la * yr;
@@ -172,12 +178,14 @@
       if (dep > 0.008) C.dent(v.h, lx, ly, lz, dep, dir); var bits = v.bits, z1 = t.len / 2 + t.oz, z0 = -t.len / 2 + t.oz; dv = dv || 0;
       if (dv > 4.5 && lz > z1 - 0.7 && (dir === 0 || dv > 7)) { if (lx > -0.35) bits |= 1 << 5; if (lx < 0.35) bits |= 1 << 6; } if (dv > 4.5 && lz < z0 + 0.7 && (dir === 1 || dv > 7)) { if (lx > -0.35) bits |= 1 << 7; if (lx < 0.35) bits |= 1 << 8; }
       if (dv > 9 && dir === 0) bits |= 2; if (dv > 9 && dir === 1) bits |= 4; if (dv > 6 && dir > 1) bits |= 1 << (dir === 2 ? 3 : 4); if (dv > 12 && dir < 2 && Math.abs(lx) > t.wid * 0.25) v.tyres[(dir === 0 ? 0 : 2) + (lx > 0 ? 0 : 1)] = 0;
+      // a hard knock at a front corner bends its wheel: from then on it pulls to that side and rubs, until it is mended
+      if (!t.two && dv > 5 && lz > z1 - 1.5 && Math.abs(lx) > t.wid * 0.22) v.bend = M.clamp((v.bend || 0) + (lx > 0 ? 1 : -1) * Math.min(0.006, (dv - 5) * 0.0008 + 0.001), -0.010, 0.010);
       if (bits !== v.bits) { var glass = (bits & 30) !== (v.bits & 30); v.bits = bits; C.broken(v.h, bits); if (glass && RP.FX && RP.FX.glassBurst) { RP.FX.glassBurst(x, y + 0.3, z, nx, nz); if (RP.Audio && RP.Audio.glass) RP.Audio.glass(v.pos); } }
     }
     if (v.hp <= 0 && was > 0) { v.hp = 0; v.dead = true; v.deadT = 0; v.willBurn = (dv || 0) > 11 || Math.random() < 0.35; RP.emit('wreck', v); if (v.driver && v.driver === RP.G.player) RP.emit('callout', RP.t('The {v} is finished', { v: RP.t(t.name) })); }
     if (v.hp < 0) v.hp = 0;
   };
-  V.mend = function (v) { v.hp = 100; v.dead = v.burning = v.burnt = false; v.willBurn = false; v.bits = 0; v.tyres = [1, 1, 1, 1]; if (v.h) { C.mend(v.h); C.color(v.h, v.hex); C.dirt(v.h, v.dirt = 0); } v.asleep = false; };
+  V.mend = function (v) { v.hp = 100; v.dead = v.burning = v.burnt = false; v.willBurn = false; v.bits = v.bend = 0; v.tyres = [1, 1, 1, 1]; if (v.h) { C.mend(v.h); C.color(v.h, v.hex); C.dirt(v.h, v.dirt = 0); } v.asleep = false; };
   function shot(v, hit, dir, def) {
     var dmg = def && def.dmg || 10; if (!hit) return; var t = v.ty, c = Math.cos(v.yaw), s = Math.sin(v.yaw), dx = hit.x - v.pos.x, dz = hit.z - v.pos.z, lx = dx * c - dz * s, lz = dx * s + dz * c, ly = hit.y - v.pos.y, i, z1 = t.len / 2 + t.oz;
     for (i = 0; i < 4; i++) if (Math.abs(lz - (i < 2 ? t.wb / 2 : -t.wb / 2)) < t.wheelR && ly < t.wheelR * 1.7 && (lx > 0) === !(i & 1) && Math.abs(lx) > t.wid * 0.3) { if (v.tyres[i]) { v.tyres[i] = 0; v.asleep = false; v.still = 0; if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, 1); } return; }
@@ -299,7 +307,8 @@
   // the player at the wheel, each step (called by the player's own states)
   V.stepDriver = function (p, dt) {
     if (!p.vehicle) { if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); return; }   // (it was taken away under the driver)
-    var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}); q.throttle = I.move.y; q.steer = -I.move.x; q.brake = 0; q.hand = I.down('jump') ? 1 : 0; if (v.ty.air) { q.lift = q.hand - (I.down('stealth') ? 1 : 0); q.hand = 0; } one(v, dt); v.stepped = true;
+    var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}); q.throttle = I.move.y; q.steer = -I.move.x * Math.pow(Math.abs(I.move.x), 0.4);   // (a thumb or a stick: finer near the middle; keys are all or nothing anyway)
+    q.brake = 0; q.hand = I.down('jump') ? 1 : 0; if (v.ty.air) { q.lift = q.hand - (I.down('stealth') ? 1 : 0); q.hand = 0; } one(v, dt); v.stepped = true;
     if (v.hit > 1.6) { if (RP.Cam && RP.Cam.shake) RP.Cam.shake(Math.min(0.9, v.hit * 0.06)); if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, Math.min(2, v.hit * 0.18)); if (v.hit > 13) p.takeDamage((v.hit - 11) * 3, {}); } v.hit = 0; if (p.vehicle !== v) return;
     V.seat(v, 0, p.pos); p.pos.y -= 0.63 * ((p.actor && p.actor.height || 1.8) / 1.8) * 1.04; p.yaw = v.yaw; p.speed = 0; p.vel.set(v.vx, 0, v.vz); p.onGround = true; p.noise = Math.abs(v.v) > 2 ? 22 : 8;   // (the sitting clip's hips are 0.63 m above its root)
     if (I.pressed('enter') || I.pressed('interact') && !(RP.Use && RP.Use.best)) V.exit(p, true);
