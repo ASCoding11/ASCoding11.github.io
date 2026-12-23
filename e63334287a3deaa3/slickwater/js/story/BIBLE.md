@@ -206,7 +206,7 @@ End: Fenn in the diner with headphones on, eating three breakfasts. "Your sister
 
 **Scout** (Mara, 3 min, daytime, public viewing). Walk round. Photograph three of five: the gull's case, the service lift, the skylight, the guards' desk, the sale list. *What you photograph is what you may use.* Hale speaks to her about the gull. He's charming. He offers her a biscuit. He knows whose daughter she is, and says he's sorry for her loss.
 
-**The board** (garage, 1 min). Choose, and choose who's inside with you:
+**The board** (1 min, in the big radio van from mission 4, parked round the corner: the garage is 9 km away). Choose, and choose who's inside with you:
 
 | | **Loud** | **Clever** | **Quiet** |
 |---|---|---|---|
@@ -216,7 +216,7 @@ End: Fenn in the diner with headphones on, eating three breakfasts. "Your sister
 | What breaks | The lift stops between floors with the gull in it | Jonah wins a *different lot* too: a stuffed bear. It comes along | Somebody else is on the roof: Marlow, who's had the same idea about Hale's office |
 | Pays | $6,000 | $9,000 and the bear | $9,000, $11,000 unseen |
 
-**Out.** The gull weighs 14 kilos and slows whoever carries it. Getaway down York Avenue and the FDR; ends when you're clean, at East River Park.
+**Out.** The gull weighs 14 kilos (Hale says so in the scouting; in the quiet plan you need the number) and slows whoever carries it. Ends when you're clean and 900 m away.
 
 Odell unscrews the base. A small flat key. Number 219. No name on it. Everyone looks at the tin.
 

@@ -15,11 +15,14 @@
  *   K.who() 'mara' or 'jonah' · K.be('mara', place) switch · K.both(mm, on) may the player switch by themselves
  *   K.meter('Room', 0..1, warn) or K.meter(null) · K.lock(on) no moving for a moment · K.fade(fn) a cut
  *
+ *   K.load(14) the player carries so many kilos · a step with plan: 'loud' is only for mm.plan === 'loud'
+ *
  * WHAT IT ASKS OF THE OTHER PARTS (each is used when it's there; the plain stand-in here keeps the mission playable till then):
  *   RP.Police.report({ level, x, z, car: {kind, color}, clothes, easy }), .forget(what), .clear(), .level, .seen    (street life)
  *   RP.Switch.to(who, {x, z, yaw}), .allow(on)  and the event 'switched' (who)                                       (action)
  *   RP.HUD.meter(name, 0..1, warn), RP.HUD.fade(fn)                                                                  (screens)
  *   v.ctl = { throttle, steer, brake, hand } on a car that has no driver (v.ai left alone)                           (cars)
+ *   player.load = kilos carried (slower, no climbing over about 10)                                                 (action)
  *   RP.Vehicles.paint(v, '#hex') · RP.Rooms.spot('loan.desk') -> {x, y, z, yaw} or null                              (cars, rooms)
  */
 (function () {
@@ -32,11 +35,16 @@
     o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (set) set(mm); };
     o.clear = function (mm) { if (clr) clr(mm || K.now); K.clear(mm || K.now); };
     // mm.retry: this step is the first of its run and not the mission's first, so the player comes from a checkpoint
-    o.steps.forEach(function (s, i) { var f = s.enter; s.enter = function (mm) { mm.retry = i > 0 && !mm.on; mm.on = true; mm.stepT = mm.t; if (f) f(mm); }; });
+    o.steps.forEach(function (s, i) {
+      var f = s.enter, c = s.check, at = s.at, bad = s.fail, on = function (mm) { return !s.plan || mm && mm.plan === s.plan; };
+      s.enter = function (mm) { if (!on(mm)) return; mm.retry = i > 0 && !mm.on; mm.on = true; mm.stepT = mm.t; if (f) f(mm); };
+      if (!s.plan) return;                                                     // plan: 'loud' = a step of that way of doing it only; the others walk straight through it
+      s.check = function (mm, dt) { return !on(mm) || c(mm, dt); }; if (at) s.at = function () { return on(K.now) ? typeof at === 'function' ? at() : at : null; }; if (bad) s.fail = function (mm) { return on(mm) ? bad(mm) : null; };
+    });
     K.list.push(o.id); RP.missions.register(o); return o;
   };
   K.clear = function (mm) {
-    if (!mm) return; T.hush(); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
+    if (!mm) return; T.hush(); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
   };
@@ -119,6 +127,7 @@
   K.tip = function (en) { RP.emit('toast', en); };
   K.meter = function (name, v, warn) { K.metered = name ? [name, v, !!warn] : null; if (RP.HUD && RP.HUD.meter) RP.HUD.meter(name, v, warn); else bar(name, v, warn); };
   K.fade = function (fn) { if (RP.HUD && RP.HUD.fade) RP.HUD.fade(fn); else fn(); };
+  K.load = function (kg) { if (G.player) G.player.load = kg || 0; };                                    // what they carry: the action part makes them slower for it
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
   var el = null; function bar(name, v, warn) {
     if (typeof document === 'undefined' || !document.body) return; if (!name) { if (el) el.style.display = 'none'; return; }
