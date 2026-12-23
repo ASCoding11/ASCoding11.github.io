@@ -513,6 +513,18 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 
 *Built so far:* cab fares (twelve) and Nell's deliveries (eight), both in `js/story/errands.js`, car orders (eleven, `js/story/orders.js`: Odell writes, you get into any car of that kind, the way to him shows), Walter's boxes, and four races (`js/story/races.js`: first to a place, any way you like; Fenn does the commentary). Nell's four bounties (`js/story/bounties.js`: one runs, slowly; one flees and signals; one sells the funeral's chairs; one comes if he may sing). Holding up a shop is the Rooms part's (`js/rooms/rob.js`). Whoever you are has something to say about 41 famous places (`js/story/sights.js`). Marlow's three favours (`js/story/favours.js`). Not yet: burglaries, views, the small things in the street.
 
+**Strangers** (`strangers.js`): five small things that only happen on one corner each. No mark on the map from far away: you see them within 85 yards, or you don't.
+
+| Where | Who | What you do |
+|---|---|---|
+| The plaza at the Flatiron | Bernard, a novel in his hands until a second ago | Catch eight pages between two gusts |
+| West 4th Street at West 10th | Milton, who has a map | Walk him to where West 4th meets West 12th |
+| West 78th Street | Alma, who parks | Parallel parking before the sweeper comes |
+| Times Square | Lou, one of two Statues of Liberty | Run after the other one, who has his crown |
+| Bow Bridge | Theo, who is about to propose | One picture, at the right knee |
+
+**Mercy.** Every step that is lost gives more room the next time (`K.tries()` in `kit.js`): City Patrol starts looking later, with one unit fewer from the second loss on, the car shrugs off more, the tower has fewer guards, the others in a race are a little slower. Only real losses count, and once the step is behind you it is all as it was.
+
 ## 8. The city answers
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
