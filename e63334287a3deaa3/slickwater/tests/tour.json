@@ -453,5 +453,12 @@
 {"area": "chelsea", "name": "Bronze chevrons, 29th Street", "at": [800, 1.7, 1270, 185, 14]},
 {"area": "chelsea", "name": "Glass splinters, Park Avenue South", "at": [905, 1.7, 1350, 215, 38]},
 {"area": "chelsea", "name": "Glass splinters from above", "at": [940, 130, 1290, 218, -8]},
-{"area": "chelsea", "name": "Banded hotel from the west", "at": [300, 130, 1460, 40, -10]}
+{"area": "chelsea", "name": "Banded hotel from the west", "at": [300, 130, 1460, 40, -10]},
+{"area": "chelsea", "name": "Sixth Avenue at 24th, stone and glass", "at": [285, 1.7, 1648, 290, 12]},
+{"area": "chelsea", "name": "Sixth Avenue at 24th, red tower", "at": [262, 1.7, 1640, 75, 15]},
+{"area": "chelsea", "name": "Sixth Avenue at 26th, round balconies", "at": [265, 1.7, 1520, 40, 35]},
+{"area": "chelsea", "name": "Sixth Avenue at 27th, beige tower", "at": [330, 90, 1550, 315, -2]},
+{"area": "chelsea", "name": "Sixth Avenue at 28th, curved bay", "at": [262, 1.7, 1430, 50, 30]},
+{"area": "chelsea", "name": "Sixth Avenue at 30th, laced tower", "at": [130, 120, 1330, 50, 5]},
+{"area": "chelsea", "name": "Sixth Avenue's row of towers", "at": [290, 150, 1800, 358, -12]}
 ]

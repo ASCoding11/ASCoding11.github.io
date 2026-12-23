@@ -133,6 +133,7 @@
       city/landmarks/chelsea-gramercy
       city/landmarks/chelsea-big
       city/landmarks/chelsea-sky
+      city/landmarks/chelsea-sixth
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners
