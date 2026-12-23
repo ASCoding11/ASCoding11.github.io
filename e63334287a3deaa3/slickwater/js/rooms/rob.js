@@ -2,6 +2,7 @@
  * Robbing a room (RP.Rob). A room asks for it with rob: { ... } in RP.Rooms.add:
  *
  *   rob: { clerk: { kind: 'guest', at: 'clerk' }, till: { at: 'till', cash: [120, 260] }, safe: { at: 'safe', cash: [900, 1500] },
+ *          cases: { a: [500, 2], ... } (dollars, seconds; parts 'case.a' and 'case.a.loot', point 'case.a'), not: ['mission'] (which brings its own),
  *          fuse: 'fuse', staff: function (q) { q: {x, z} in the room; true where customers may not be }, bell: 6 (seconds until somebody rings) }
  *
  * and names in the room's own data: points 'clerk', 'till', 'safe', 'fuse'; parts of kind 'camera' (they turn, see and can be shot out), 'break'
@@ -19,7 +20,7 @@
   function full(r, w) { var t = part().t[r.id + '.' + w]; return !t || Date.now() - t > REFILL || Date.now() < t; }
   function took(r, w) { part().t[r.id + '.' + w] = Date.now(); RP.writeSave(); }
   function crime(kind, o, loud) { var p = RP.G.player; RP.emit('crime', { kind: kind, pos: p.pos, by: p, victim: o && o.clerk || null, loud: loud }); }
-  function say(o, text, sec) { if (o.clerk && (!o.quietT || o.said !== text)) { o.said = text; o.quietT = 3; RP.emit('sub', RP.t('Clerk') + ': ' + RP.t(text), sec || 3); if (o.clerk.actor.say) o.clerk.actor.say(sec || 2); } }
+  function say(o, text, sec) { if (o.clerk && (!o.quietT || o.said !== text)) { o.said = text; o.quietT = 3; RP.emit('sub', RP.t(o.c.clerk.name || 'Clerk') + ': ' + RP.t(text), sec || 3); if (o.clerk.actor.say) o.clerk.actor.say(sec || 2); } }
   // nothing solid between two places
   function clear(ax, ay, az, bx, by, bz) { _d.set(bx - ax, by - ay, bz - az); var L = _d.length(); if (L < 0.3) return true; _d.multiplyScalar(1 / L); var h = RP.W.ray(ax, ay, az, _d.x, _d.y, _d.z, L - 0.2, SEE); return !h; }
   var SEE = { skip: function (b) { return b.see || b.off; }, res: {} };
@@ -32,16 +33,22 @@
       if (q.kind === 'camera') { var at = r.at(q.q.at[0], 0, q.q.at[2]), c = { p: q, x: at.x + Math.sin(q.q.yaw + r.yaw) * 0.2, z: at.z + Math.cos(q.q.yaw + r.yaw) * 0.2, y: q.q.at[1] + 0.1, k: o.cams.length * 1.7, a: 0, dead: false }; c.box = RP.W.addBox({ x: c.x, z: c.z, y0: c.y - 0.13, y1: c.y + 0.13, hx: 0.13, hz: 0.2, yaw: q.q.yaw + r.yaw, mat: 'metal', kind: 'camera', see: true, room: r.id }); c.box.onHit = function () { blind(o, c); }; o.boxes.push(c.box); o.cams.push(c); }
       if (q.kind === 'break') q.boxes.forEach(function (b) { b[0].onHit = function (h) { smash(o, q, h); }; });
     });
-    function use(id, at, u) { if (!at) return; id = 'rob.' + r.id + '.' + id; o.ids.push(id); u.id = id; u.at = { x: at.x, y: at.y, z: at.z }; RP.Use.add(u); }
+    var not = o.c.not; function use(id, at, u) { if (!at) return; var w = u.when; if (not) u.when = function (a) { return !(RP.G.mission && not.indexOf(RP.G.mission.id) >= 0) && (!w || w(a)); };   // (a mission that uses this room has its own prompts and people)
+       id = 'rob.' + r.id + '.' + id; o.ids.push(id); u.id = id; u.at = { x: at.x, y: at.y, z: at.z }; RP.Use.add(u); }
     if (o.c.till) use('till', p[o.c.till.at || 'till'], { r: 1.0, hold: 2, rank: 1, get label() { return RP.t('Empty the till'); }, when: function () { return full(r, 'till'); }, fn: function () { till(o, false); } });
     if (o.c.till && p.counter) use('give', p.counter, { r: 1.5, rank: 2, get label() { return RP.t('Take the money'); }, when: function () { return o.offer && full(r, 'till'); }, fn: function () { till(o, true); } });
     if (o.c.snack && p.counter) use('snack', p.counter, { r: 1.5, get label() { return RP.t('Buy a sandwich') + ' · $' + o.c.snack; }, when: function (w) { return o.clerk && !o.fear && !o.alarm && w.hp < (w.maxHp || 100); }, fn: function (w) { if (RP.Cash.pay(o.c.snack, 'sandwich')) { w.hp = Math.min(w.maxHp || 100, w.hp + 35); say(o, 'Enjoy it. The pickle is on the house.'); } } });
     if (o.c.safe) {
       use('safe', p[o.c.safe.at || 'safe'], { r: 1.1, get label() { return RP.t('Try the safe'); }, when: function () { return !X.on && !o.wait && r.parts.safe && !r.parts.safe.want && full(r, 'safe'); }, fn: function () { dial(o); } });
-      use('loot', p[o.c.safe.at || 'safe'], { r: 1.1, hold: 0.8, rank: 0, get label() { return RP.t('Take what is inside'); }, when: function () { return r.parts.safe && r.parts.safe.t > 0.6 && full(r, 'safe'); }, fn: function () { loot(o); } });
+      use('loot', p[o.c.safe.loot || o.c.safe.at || 'safe'], { r: 1.1, hold: 0.8, rank: 0, get label() { return RP.t('Take what is inside'); }, when: function () { return r.parts.safe && r.parts.safe.t > 0.6 && full(r, 'safe'); }, fn: function () { loot(o); } });
       if (r.parts.cash && !full(r, 'safe')) { r.parts.cash.show(false); r.parts.safe.want = r.parts.safe.t = 1; r.parts.safe.dir = 1; r.parts.safe.turn(r.parts.safe.q.swing); }
     }
     if (o.c.fuse) use('fuse', p[o.c.fuse], { r: 1.3, hold: 1, get label() { return o.power ? RP.t('Cut the power') : RP.t('Power on'); }, fn: function () { power(o, !o.power); } });
+    // glass cases with something in them: break it, then clear it out
+    for (var k in o.c.cases || {}) (function (k) {
+      var q = r.parts['case.' + k], g = r.parts['case.' + k + '.loot'], c = o.c.cases[k]; if (!q || !g) return; if (!full(r, k)) { g.show(false); q.show(false); q.broken = true; }
+      use('case.' + k, p['case.' + k], { r: 1.3, get hold() { return c[1]; }, get label() { return RP.t('Clear out the case'); }, when: function () { return q.broken && full(r, k); }, fn: function () { stones(o, k, c[0]); } });
+    })(k);
     r.partL.forEach(function (q) { if (q.kind !== 'break') return; var c = q.boxes[0] && q.boxes[0][0]; if (c) use('smash.' + q.name, { x: c.x, y: c.y0, z: c.z }, { r: 1.5, hold: 0.4, rank: -1, get label() { return RP.t('Break the glass'); }, when: function () { return !q.broken; }, fn: function () { smash(o, q, { x: c.x, y: (c.y0 + c.y1) / 2, z: c.z, nx: 0, nz: 1 }); } }); });
   }
   function shut(o) {
@@ -67,6 +74,8 @@
   function loot(o) {
     var c = o.c.safe.cash, n = Math.round((c[0] + Math.random() * (c[1] - c[0])) / 10) * 10; took(o.r, 'safe'); if (o.r.parts.cash) o.r.parts.cash.show(false); RP.Cash.add(n, 'safe'); caught(o, 'The safe! They are in the safe!'); crime('burglary', o, 0); RP.emit('robbed', { room: o.r.id, what: 'safe', n: n, quiet: !o.seen && !o.alarm });
   }
+  function stones(o, k, n) { took(o.r, k); o.r.parts['case.' + k + '.loot'].show(false); RP.Audio.play && RP.Audio.play('keys.jingle', { gain: 0.6 }); RP.Cash.add(n, 'jewels'); caught(o, 'Not the sapphires!'); crime('robbery', o, 0); RP.emit('robbed', { room: o.r.id, what: 'case', n: n, quiet: !o.seen && !o.alarm }); }
+  X.smash = function (id, name) { var r = RP.Rooms.all[id], q = r && r.rob && r.parts[name]; if (q) smash(r.rob, q, { x: 0, y: 0, z: 0, nx: 0, nz: 1 }); };
   function smash(o, q, h) {
     if (q.broken) return; q.broken = true; q.show(false); RP.W.navStale = true; var b = q.boxes[0] && q.boxes[0][0], p = b ? { x: b.x, y: (b.y0 + b.y1) / 2, z: b.z } : h; for (var i = 0; i < 3; i++) RP.FX.glassBurst(p.x + (i - 1) * 0.5 * Math.cos(b ? b.yaw : 0), p.y, p.z - (i - 1) * 0.5 * Math.sin(b ? b.yaw : 0), h.nx || 0, h.nz || 0);
     RP.Audio.glass(new T.Vector3(p.x, p.y, p.z)); RP.emit('broke', { kind: 'glass', pos: p, by: RP.G.player }); crime('damage', o, 20); caught(o, 'You are paying for that!');
@@ -89,7 +98,7 @@
 
   function step(o, dt) {
     var p = RP.G.player, r = o.r, c = o.clerk, inside = RP.Rooms.here === r; if (!p) return; o.quietT = Math.max(0, o.quietT - dt); o.wait = Math.max(0, (o.wait || 0) - dt);
-    var d = Math.hypot(p.pos.x - r.x, p.pos.z - r.z); if (!c && o.c.clerk && d < 32 && !o.noClerk) { hire(o); c = o.clerk; } else if (c && d > 45) { bye(o); c = null; o.fear = o.offer = o.hit = false; o.bell = null; }
+    var d = Math.hypot(p.pos.x - r.x, p.pos.z - r.z); var busy = o.c.not && RP.G.mission && o.c.not.indexOf(RP.G.mission.id) >= 0; if (busy) { if (c) { bye(o); c = null; } o.bell = null; return; } if (!c && o.c.clerk && d < 32) { hire(o); c = o.clerk; } else if (c && d > 45) { bye(o); c = null; o.fear = o.offer = o.hit = false; o.bell = null; }
     o.t -= dt; if (o.t <= 0) {
       o.t = 0.15; var e = inside && p.alive !== false ? eye(o) : null; o.eye = e;
       if (c && inside) {

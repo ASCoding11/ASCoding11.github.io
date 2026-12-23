@@ -37,7 +37,7 @@
   var keepT = 0;
 
   // ------------------------------------------------------------------ the city that is there, and getting to another part of it
-  function here(x, z) { return RP.City.nearMissing === 0 && RP.Collide.ready(x, z); }
+  function here(x, z) { return RP.City.nearMissing === 0 && RP.Collide.ready(x, z) && (!RP.Rooms || RP.Rooms.settled(x, z)); }
   function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
   function dark(on) { var f = $('fade'); f.classList.toggle('on', on); f.classList.remove('slow'); clearTimeout(dark.t); if (on) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
   function look(x, y, z) { focus.x = x; focus.y = y; focus.z = z; focus.vx = focus.vz = 0; }

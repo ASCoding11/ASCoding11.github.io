@@ -253,7 +253,7 @@
     }
     if (H.roof && R.q.shadow) H.roof.p.forEach(function (q) {   // it only casts a shadow: no sun through the seam between wall and ceiling
       var sg = new T.ShapeGeometry(new T.Shape(q.map(function (v) { return new T.Vector2(v[0], v[1]); }))), m = new T.Mesh(sg, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: T.DoubleSide })); sg.rotateX(Math.PI / 2); m.position.y = H.roof.y; m.castShadow = true; m.kind = 'S'; m.renderOrder = -5; r.geos.push(sg); r.mats.push(m.material); r.meshes.push(m); G.add(m); });
-    r.points = {}; H.points.forEach(function (q) { var a = r.at(q.x, q.y, q.z); r.points[q.name] = Object.assign({}, q, { x: a.x, y: a.y, z: a.z, yaw: M.angNorm ? M.angNorm(q.yaw + r.yaw) : q.yaw + r.yaw }); });
+    places(r, H.points);
     G.visible = false; r.g = null; R.scene.add(G); G.updateMatrixWorld(true); r.mix = null;
   }
   function tiles(r) { var L = []; r.walls.forEach(function (w) { if (L.indexOf(w.t) < 0) L.push(w.t); }); return L; }
@@ -318,8 +318,8 @@
     },
     ready: function () {
       var p = this, r = this.r, q = this.q; if (p.kind === 'door') {
-        var w = q.w, c = Math.cos(q.yaw), s = Math.sin(q.yaw), mid = { x: q.at[0] - q.side * w / 2 * c, z: q.at[2] + q.side * w / 2 * s }, a = r.at(mid.x, 0, mid.z), b = RP.W.addBox({ x: a.x, z: a.z, y0: FLOOR, y1: FLOOR + q.h, hx: w / 2, hz: 0.03, yaw: q.yaw + r.yaw, mat: q.mat || 'wood', kind: 'door', room: r.id }); r.boxes.push(b); p.boxes.push([b, { x: mid.x, z: mid.z, yaw: q.yaw }]);
-        p.id = 'room.' + r.id + '.' + p.name; if (q.auto === false) return; RP.Use.add({ id: p.id, at: { x: a.x, y: FLOOR + 1, z: a.z }, r: 1.6, rank: -1, get label() { return p.want ? RP.t('Close the door') : typeof p.locked === 'string' ? RP.t(p.locked) : RP.t('Open the door'); }, when: function () { return p.locked !== true; }, fn: function (who) { if (p.locked) { RP.emit('locked', r.id, p.name); return; } p.open(p.want ? 0 : 1, who.pos); } });
+        var w = q.w, c = Math.cos(q.yaw), s = Math.sin(q.yaw), mid = { x: q.at[0] - q.side * w / 2 * c, z: q.at[2] + q.side * w / 2 * s }, a = r.at(mid.x, 0, mid.z), y = FLOOR + q.at[1], b = RP.W.addBox({ x: a.x, z: a.z, y0: y, y1: y + q.h, hx: w / 2, hz: 0.03, yaw: q.yaw + r.yaw, mat: q.mat || 'wood', kind: 'door', room: r.id }); r.boxes.push(b); p.boxes.push([b, { x: mid.x, z: mid.z, yaw: q.yaw }]);
+        p.id = 'room.' + r.id + '.' + p.name; if (q.auto === false) return; RP.Use.add({ id: p.id, at: { x: a.x, y: y + 1, z: a.z }, r: 1.6, rank: -1, get label() { return p.want ? RP.t('Close the door') : typeof p.locked === 'string' ? RP.t(p.locked) : RP.t('Open the door'); }, when: function () { return p.locked !== true; }, fn: function (who) { if (p.locked) { RP.emit('locked', r.id, p.name); return; } p.open(p.want ? 0 : 1, who.pos); } });
       } else if (p.kind === 'roll' && q.i === 0) { a = r.at(q.at[0], 0, q.at[2]); b = RP.W.addBox({ x: a.x, z: a.z, y0: FLOOR, y1: FLOOR + q.h, hx: q.w ? q.w / 2 : 2.1, hz: 0.05, yaw: q.yaw + r.yaw, mat: 'metal', kind: 'door', room: r.id }); r.boxes.push(b); p.gate = b; }
     },
     gone: function () { if (this.id) RP.Use.del(this.id); },
@@ -343,7 +343,18 @@
   };
   X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); return r; };
   X.of = function (x, z, y) { for (var i = 0; i < X.list.length; i++) if (X.list[i].st === 'in' && X.list[i].has(x, z, y)) return X.list[i]; return null; };
-  // 'garage.plan' -> the point's { x, y, z, yaw, kind } in the world, or null while nobody has been near enough for the room to be known
+  // 'garage.plan' -> the point's { x, y, z, yaw, kind } in the world, or null if there is no such room or place
+  function places(r, L) { r.points = {}; L.forEach(function (q) { var a = r.at(q.x, q.y, q.z); r.points[q.name] = Object.assign({}, q, { x: a.x, y: a.y, z: a.z, yaw: M.angNorm ? M.angNorm(q.yaw + r.yaw) : q.yaw + r.yaw }); }); }
+  // where every room stands and what is where in it (tools/rooms/spots.py): a mission asks for 'jewel.counter' from the other end of the city
+  function known() {
+    return fetch(DIR + 'spots.json?v=' + VERSION).then(function (r) { if (!r.ok) throw new Error('rooms: spots ' + r.status); return r.json(); }).then(function (S) {
+      X.list.forEach(function (r) { var s = S[r.pack]; if (!s) return; if (!r.set) { r.x = s.at[0]; r.z = s.at[1]; r.yaw = s.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; } r.box = s; if (r.st !== 'in') places(r, s.points); });
+    });
+  }
+  // ms a frame for bringing rooms in: more as you come up to the door, and all of it if you are already where the floor should be (one long frame beats an empty shell)
+  function hurry(f) { var k = 1.5; X.list.forEach(function (r) { if (r.st !== 'coming' || !r.box) return; var q = r.loc(f.x, f.z), b = r.box; if (q.x > b.lo[0] && q.x < b.hi[0] && q.z > -1 && q.z < b.hi[2]) k = 400; else if (r.d < 45 && k < 3) k = 3; }); return k; }
+  // may somebody be put down here? Not in a room that is still coming, nor in the street before one (RP.Game.go waits for this, with the picture dark)
+  X.settled = function (x, z) { return X.list.every(function (r) { if (!r.set || !r.box || r.st === 'in' || r.st === 'broken') return true; var q = r.loc(x, z), b = r.box; var w = q.z < 0 ? 25 : 2; return q.x < b.lo[0] - w || q.x > b.hi[0] + w || q.z < -30 || q.z > b.hi[2] + 2; }); };
   X.spot = function (name) { var i = String(name).indexOf('.'), r = i > 0 && X.all[name.slice(0, i)]; return r && r.points[name.slice(i + 1)] || null; };
   X.at = function (x, y, z) { return X.of(x, z, y); };   // the room this spot is in, or null
   X.ready = function (id) { return !!X.all[id] && X.all[id].st === 'in'; };
@@ -352,7 +363,7 @@
   var tick = 0;
   RP.sys.add('rooms', {
     order: 70,
-    init: function () { lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.walls.some(function (w) { return w.t === t; })) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; else mendBox1(w); }); r.walls = []; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; }); }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in') cutBox(r); }); }); },
+    init: function () { known().catch(function (e) { console.warn(e.message); }); lightInit(); RP.City.on('drop', function (t) { X.list.forEach(function (r) { if (r.walls.some(function (w) { return w.t === t; })) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; else mendBox1(w); }); r.walls = []; go(r); } }); }); RP.City.on('far', function (t) { X.list.forEach(function (r) { r.walls.forEach(function (w) { if (w.t === t) w.cut = null; }); }); }); RP.City.on('near', function (t) { X.list.forEach(function (r) { if (r.st === 'in') cutBox(r); }); }); },
     // (a new start takes every prompt away, but the rooms round you stay: theirs come back)
     clear: function () { X.here = null; X.list.forEach(function (r) { r.uses = []; if (r.st === 'in') for (var k in RP.Use.all) if (k.indexOf('room.' + r.id + '.') === 0 || k.indexOf(r.id + '.') === 0) r.uses.push(RP.Use.all[k]); }); },
     start: function () { X.list.forEach(function (r) { if (r.st === 'in') (r.uses || []).forEach(function (u) { if (!RP.Use.all[u.id]) RP.Use.add(u); }); r.uses = []; }); },
@@ -365,7 +376,7 @@
       if (--tick < 0) {
         tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (r.st === 'far' && r.d < NEAR && t && t.walls) come(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) go(r); }
       }
-      if (jobs.length) work(RP.G.loading || X.now ? 400 : 1.5); daylight(E.uRmD.value);
+      if (jobs.length) work(RP.G.loading || X.now ? 400 : hurry(f)); daylight(E.uRmD.value);
       for (i = 0; i < X.list.length; i++) {
         r = X.list[i]; if (r.st !== 'in') continue; r.d = Math.hypot(f.x - r.x, f.z - r.z); if (r.d < bd) { bd = r.d; best = r; }
         if (r.la !== r.ta || r.lb !== r.tb) { var k = (r.lv || 1e9) * dt; r.la = M.clamp(r.ta, r.la - k, r.la + k); r.lb = M.clamp(r.tb, r.lb - k, r.lb + k); }

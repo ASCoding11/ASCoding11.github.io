@@ -30,3 +30,9 @@ Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" 
 `rob: {...}` in the room's `RP.Rooms.add` and names in its script do it all (`js/rooms/rob.js`, its first lines have the fields): points `counter`, `clerk`, `till`, `safe`, `fuse`; parts `safe` (kind `door`, `auto=False, lock=True`), `dial`, `cash`; kind `camera`; kind `break` with a `R.solid(..., 'glass', see=True)` in it. Every room gets **two ways in, one of them out of the clerk's sight**, and a way to win without the bell.
 
 `node tests/play.js tests/rooms-rob.js` robs the corner shop quietly, with a gun, and shoots out its glass and a camera. `node tests/rooms-cost.js` prints what a room costs a frame while it comes in and stands.
+
+**Glass cases.** `cases: { a: [dollars, seconds] }` goes with parts `case.a` (kind `break`) and points `case.a`: a blow, a bullet or the prompt breaks the glass, which rings the bell; then it can be emptied. `gems.py` has the goods (`showcase`, `vitrine`, `bust`, `tray`, `watch`), all counted: a bust is 200 triangles, so no more than you can see. `not: ['mission']`: while that mission runs, the room's own clerk and prompts step back.
+
+**Upstairs.** `with R.frame(0, 3, 0):` builds a floor 3 m up; its planks need `R.solid` slabs, with a gap where the way down is. A part of kind `boards` over the gap comes up on a prompt (`js/rooms/jewel.js`).
+
+**Where things are.** `bake.py` writes `assets/rooms/spots.json` (`spots.py`): where each room stands and its points, known from the start, so a mission may name `jewel.counter` from the other end of the city. `RP.Game.go` waits, in the dark, for a room at or right beside the place it goes to.
