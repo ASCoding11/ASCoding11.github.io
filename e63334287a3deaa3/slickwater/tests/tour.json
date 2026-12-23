@@ -581,5 +581,214 @@
 290,
 6
 ]
+},
+{
+"area": "villages",
+"name": "Washington Square North and the arch",
+"at": [
+640,
+1.7,
+3052,
+-20,
+8
+]
+},
+{
+"area": "villages",
+"name": "Jefferson Market",
+"at": [
+330,
+1.7,
+2905,
+-30,
+18
+]
+},
+{
+"area": "villages",
+"name": "Astor Place and Cooper Union",
+"at": [
+1195,
+1.7,
+3035,
+-25,
+18
+]
+},
+{
+"area": "villages",
+"name": "Cooper Square, the mesh front",
+"at": [
+1195,
+1.7,
+3015,
+115,
+20
+]
+},
+{
+"area": "villages",
+"name": "Lafayette Street, the Public and Colonnade Row",
+"at": [
+1066,
+1.7,
+3035,
+125,
+18
+]
+},
+{
+"area": "villages",
+"name": "Grace Church where Broadway bends",
+"at": [
+955,
+1.7,
+2790,
+40,
+28
+]
+},
+{
+"area": "villages",
+"name": "Broadway and 12th, the book store",
+"at": [
+912,
+1.7,
+2632,
+60,
+18
+]
+},
+{
+"area": "villages",
+"name": "St Mark's in the Bowery",
+"at": [
+1392,
+1.7,
+2785,
+-30,
+18
+]
+},
+{
+"area": "villages",
+"name": "East 7th Street, the ale house",
+"at": [
+1264,
+1.7,
+3018,
+0,
+12
+]
+},
+{
+"area": "villages",
+"name": "Bowery, the stacked boxes",
+"at": [
+1346,
+1.7,
+3790,
+25,
+28
+]
+},
+{
+"area": "villages",
+"name": "Bowery and Spring, the tagged bank",
+"at": [
+1378,
+1.7,
+3935,
+-55,
+18
+]
+},
+{
+"area": "villages",
+"name": "Bowery savings bank",
+"at": [
+1440,
+1.7,
+4165,
+-105,
+14
+]
+},
+{
+"area": "villages",
+"name": "Puck Building",
+"at": [
+1100,
+1.7,
+3590,
+-150,
+20
+]
+},
+{
+"area": "villages",
+"name": "Centre Street, the old police palace",
+"at": [
+1097,
+1.7,
+4232,
+25,
+24
+]
+},
+{
+"area": "villages",
+"name": "Old St Patrick's and its wall",
+"at": [
+1150,
+1.7,
+3768,
+-55,
+8
+]
+},
+{
+"area": "villages",
+"name": "Orchard Street, the Tenement Museum",
+"at": [
+1798,
+1.7,
+4028,
+-60,
+16
+]
+},
+{
+"area": "villages",
+"name": "Eldridge Street Synagogue",
+"at": [
+1718,
+1.7,
+4517,
+90,
+24
+]
+},
+{
+"area": "villages",
+"name": "Seward Park, the newspaper tower",
+"at": [
+2055,
+1.7,
+4405,
+130,
+30
+]
+},
+{
+"area": "villages",
+"name": "Canal and Orchard, the banker's tower",
+"at": [
+1862,
+1.7,
+4435,
+-125,
+34
+]
 }
 ]

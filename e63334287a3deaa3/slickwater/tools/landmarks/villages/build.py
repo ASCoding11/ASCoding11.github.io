@@ -1,8 +1,7 @@
-import subprocess
 """iron.json (iron.py) + our tiles -> js/city/landmarks/villagedata.js: the outline, height, storeys, bays and paint of every cast-iron front in SoHo,
 and for every V.cut(x, z, ...) in the villages' files the middle of the building that stands there (what RP.City.cut asks for).
 RUN IT AGAIN WHENEVER THE TILES CHANGE: a building's middle moves with its walls.   python3 -B build.py <iron.json>"""
-import json, re, sys, os, glob, math, collections, numpy as np, shapely, shapely.geometry as sg
+import json, re, subprocess, sys, os, glob, math, collections, numpy as np, shapely, shapely.geometry as sg
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..')); from tile import bld
 J = os.path.join(H, '..', '..', '..', 'js', 'city', 'landmarks', ''); OUT = J + 'villagedata.js'
 R = json.load(open(os.path.join(H, '..', '..', '..', 'assets', 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10; ST = collections.defaultdict(list)
