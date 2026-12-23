@@ -782,10 +782,11 @@
         Object.assign(sh.uniforms, o.mirror); f = rep(f, '#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\nuniform sampler2D uMir; uniform mat4 uMirM; uniform float uMirOn; uniform vec4 uMirP; varying float vCalm;'); v = v.replace('#include <common>', '#include <common>\nattribute float aCalm; varying float vCalm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvCalm = aCalm;');
         trans = ['if (uMirOn > 0.5 && vCalm > 0.01) { vec3 vd = cameraPosition - vWPos; float ds = length(vd); vd /= ds; float am = mix(0.052, 0.013, smoothstep(0.4, 1.0, vCalm)), nv = max(vd.y, 0.004); vec2 aw = normalize(vd.xz + 1e-5);',
           ' vec2 sl = vec2(0.0); vec2 wp = vWPos.xz; vec4 a1 = texture2D(uNoise, wp * 0.083 + uTime * vec2(0.012, 0.009)), a2 = texture2D(uNoise, wp * 0.31 - uTime * vec2(0.021, 0.027)), a3 = texture2D(uNoise, wp * 1.13 + uTime * vec2(0.06, -0.05)); float k3 = 1.0 - smoothstep(6.0, 40.0, ds), k2 = 1.0 - smoothstep(40.0, 200.0, ds); sl = (a1.xy - 0.5) * 0.9 + (a2.zw - 0.5) * 1.3 * k2 + (a3.xy - 0.5) * 1.7 * k3; float gust = 0.35 + 1.3 * smoothstep(0.35, 0.75, texture2D(uNoise, wp * 0.0045 + uTime * 0.0012).r); sl *= am * gust;',
-          ' vec4 mp = uMirM * vec4(vWPos, 1.0); vec2 mu = mp.xy / mp.w; float along = dot(sl, aw), side = dot(sl, vec2(-aw.y, aw.x)); vec2 of = vec2(side * nv * 2.0, along * 2.0) * uMirP.xy; float sp = am * gust * (1.5 - k2 * 0.5 - k3 * 0.6) * 1.1 * uMirP.y; float jt = ign(gl_FragCoord.xy) - 0.5; vec3 rc = vec3(0.0); for (int i = 0; i < 5; i++) { float g = (float(i) - 2.0 + jt) * 0.5; rc += texture2D(uMir, clamp(mu + of + vec2(0.0, g * sp), 0.002, 0.998)).rgb; } rc /= 5.0;',
+          ' vec4 mp = uMirM * vec4(vWPos, 1.0); vec2 mu = mp.xy / mp.w; float along = dot(sl, aw), side = dot(sl, vec2(-aw.y, aw.x)); vec2 of = vec2(side * nv * 2.0, along * 2.0) * uMirP.xy; float sp = am * gust * (1.5 - k2 * 0.5 - k3 * 0.6) * 1.1 * uMirP.y; float jt = ign(gl_FragCoord.xy) - 0.5; vec3 rc = vec3(0.0); for (int i = 0; i < 9; i++) { float g = (float(i) - 4.0 + jt) * 0.28; rc += texture2D(uMir, clamp(mu + of + vec2(0.0, g * sp), 0.002, 0.998)).rgb; } rc /= 9.0;',
           ' float c5 = 1.0 - clamp(nv + abs(along) * 0.8, 0.0, 1.0), fr = 0.02 + 0.98 * pow(c5, 5.0); vec3 deep = mix(vec3(0.020, 0.030, 0.024), vec3(0.030, 0.040, 0.026), vCalm) * (uSunCol * 0.32 * gShade * max(uSunDir.y, 0.0) + reflectedLight.indirectDiffuse * 14.0 + 0.02); outgoingLight = deep * (1.0 - fr) + rc * fr + totalEmissiveRadiance; }'].join('\n');
       }
       if (o.crown) trans = '{ vec3 vd = normalize(vWPos - cameraPosition); float bk = 0.22 + 0.78 * pow(max(dot(vd, uSunDir), 0.0), 3.0); outgoingLight += diffuseColor.rgb * uSunCol * gShade * bk * ' + o.crown.toFixed(2) + '; }';
+      if (o.petal) { sh.uniforms.uPetal = o.petal; f = rep(f, '#include <clipping_planes_pars_fragment>', '#include <clipping_planes_pars_fragment>\nuniform float uPetal;'); trans += '\noutgoingLight += diffuseColor.rgb * (uSunCol * max(uSunDir.y, 0.0) * 0.055 + reflectedLight.indirectDiffuse * 0.9) * uPetal;'; }   // daylight that has come through many thin petals reaches the shaded side of a tree in bloom
       if (o.mode === 'facade') trans = 'outgoingLight += vec3(1.6, 0.98, 0.48) * uLit.g * gEmis;';
       if (o.mode === 'solid') trans = 'if (vColor.a < 0.99) outgoingLight += vec3(1.9, 1.1, 0.5) * uLit.b * (1.0 - vColor.a);';
       f = rep(f, '#include <opaque_fragment>', trans + '\n#include <opaque_fragment>');
@@ -793,7 +794,7 @@
       if (miss.length) console.warn('explore: material patch missed', miss);
       sh.vertexShader = v; sh.fragmentShader = f;
     };
-    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.wet, o.mirror ? 1 : 0, o.worldN, o.vert ? o.vert[1].length : 0]);
+    mat.customProgramCacheKey = () => 'ex' + JSON.stringify([o.mode, o.fade ? 1 : 0, o.sway, o.ivy, o.crown, o.cut, o.edge, o.spec, o.bump, o.key, o.wet, o.mirror ? 1 : 0, o.petal ? 1 : 0, o.worldN, o.vert ? o.vert[1].length : 0]);
     return mat;
   }
   S.patch = patch;
