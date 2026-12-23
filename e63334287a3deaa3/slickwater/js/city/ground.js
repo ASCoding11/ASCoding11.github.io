@@ -31,7 +31,7 @@
   var WET = [
     'vec2 ring(vec2 p, float t){ vec2 i = floor(p), f = p - i - 0.5; float r = h21(i), k = fract(t + r * 7.0); vec2 d = f - (vec2(h21(i + floor(t + r * 7.0)), h21(i + 9.0 + floor(t + r * 7.0))) - 0.5) * 0.5; float l = length(d), q = abs(l - k * 0.42); return d / (l + 1e-4) * sin((l - k * 0.42) * 45.0) * smoothstep(0.08, 0.0, q) * (1.0 - k); }',
     'void wetDown(inout vec3 c, inout float rough, inout vec3 n, float hgt, vec3 P, float flatness){',
-    '  if (uWet <= 0.0) return; float pud = puddle(P, hgt) * flatness * smoothstep(0.35, 1.0, uWet);',
+    '  if (uWet <= 0.0) return; vec2 px = fwidth(P.xz); float pw = max(px.x, px.y), pud = mix(puddle(P, hgt), 0.16, smoothstep(0.10, 0.70, pw)) * flatness * smoothstep(0.35, 1.0, uWet);',   // (far off, one even sheen: a puddle smaller than the pixels is only a ragged edge)
     '  c *= mix(1.0, 0.50, uWet * 0.85); rough = mix(mix(rough, 0.30, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
     '  float w = length(fwidth(P.xz)); if (uRain > 0.0 && pud > 0.05 && w < 0.05) { vec2 r = ring(P.xz * 3.1, uTime * 1.3) + ring(P.xz * 5.3 + 11.0, uTime * 1.7) * 0.7; n = normalize(n + vec3(r.x, 0.0, r.y) * 0.16 * pud * uRain * smoothstep(0.05, 0.01, w)); }',
     '}'].join('\n');
@@ -94,7 +94,7 @@
         'if (cl == 18) { c *= 0.75; c = mix(c, vec3(0.045, 0.055, 0.035), smoothstep(-1.2, -2.0, P.y + n2 * 0.5)); }',
         'if (up) gN = normalize(vec3(nn.x * vG.y - nn.y * -vG.z, 1.0, nn.x * vG.z + nn.y * -vG.y)); else gN = normalize(gN + vec3(-gN.z, 0.0, gN.x) * nn.x + vec3(0.0, nn.y, 0.0));',
         'if (A.w == 4.0) { vec2 s = P.xz; float t0 = uTime; vec2 d = vec2(vn(s * 1.7 + t0 * 0.35) - vn(s * 1.7 + 9.0 - t0 * 0.3), vn(s * 1.9 + 21.0 + t0 * 0.33) - vn(s * 1.5 + 4.0 - t0 * 0.28)) * 0.07 * exp(-w * 1.5); gN = normalize(vec3(d.x, 1.0, d.y)); c = C.rgb * 0.7; float Fr = 0.02 + 0.98 * pow(1.0 - max(dot(V, gN), 0.0), 5.0); gRough = 0.6; gEmi = cityMirror(P, reflect(-V, gN), 0.0) * Fr; c *= 1.0 - Fr; }',
-        'else if (up) { float ro = gRough; wetDown(c, gRough, gN, hgt, P, cl == 4 || cl == 11 ? 0.25 : 1.0);',
+        'else if (up) { float ro = gRough; wetDown(c, gRough, gN, hgt, P, cl == 4 || cl == 11 ? 0.25 : A.w == 5.0 ? 0.45 : 1.0);',
         '#if MIRROR_N > 0', '  if (uWet > 0.02) { float Fr = (0.03 + 0.97 * pow(1.0 - max(dot(V, gN), 0.0), 5.0)) * mix(0.55 * smoothstep(0.75, 0.30, gRough), 1.0, smoothstep(0.28, 0.05, gRough)) * uWet; vec3 rr = reflect(-V, gN); rr.y = max(abs(rr.y), 0.01); gEmi = cityMirror(P, normalize(rr), 1.0 + 5.0 * gRough) * Fr; c *= 1.0 - Fr; }', '#endif', '}',
         'diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
     // ---- paint, manhole covers, patches
