@@ -93,7 +93,7 @@ def names(wll):   # names.txt: kind | English | Spanish ('' the same) | latitude
     for l in open(os.path.join(HERE, 'names.txt'), encoding='utf-8'):
         q = [v.strip() for v in l.split('|')]
         if len(q) < 6 or l[0] == '#': continue
-        x, z = (float(v) for v in wll(float(q[4]), float(q[3]))); out.append([q[0], q[1], q[2], round(x), round(z), int(q[5])])
+        x, z = (float(v[1:]) for v in q[3:5]) if q[3][0] == '@' else (float(v) for v in wll(float(q[4]), float(q[3]))); out.append([q[0], q[1], q[2], round(x), round(z), int(q[5])])
     return out
 
 def places():   # places.txt: id | sort | English name | Spanish name | English line | Spanish line   (a name left out: the one in known.json; places of js/places.js stand where that says)
@@ -105,6 +105,7 @@ def places():   # places.txt: id | sort | English name | Spanish name | English 
         if len(q) < 6 or l[0] == '#': continue
         i = q[0]; k = K.get(i)
         if not k and i in G: m = G[i]; k = {'name': m[3] or m[4], 'x': float(m[1]), 'z': float(m[2]), 'tier': 'G'}
+        if not k and len(q) > 7: k = {'name': q[2], 'x': float(q[6]), 'z': float(q[7]), 'tier': 'A'}
         if not k: print('no such place:', i); continue
         x, z = k['x'], k['z']; tier = {'G': 0, 'A': 1}.get(k['tier'], 2)
         if i in seen: print('twice:', i)

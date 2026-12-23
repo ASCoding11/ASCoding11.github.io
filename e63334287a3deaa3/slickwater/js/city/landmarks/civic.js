@@ -53,7 +53,7 @@
     local: false, near: 260, high: 100,
     shell: function (k) {
       var P = D.municipal.l[0][2], f = L.wallOf(P, -1, -0.1), W = L.wound(P), n = W.length / 2, i, back = null, pass = { x: f.x, z: f.z, yaw: f.yaw, hw: 5.4, h: 17 }; f.i %= n;
-      for (i = 0; i < n; i++) { var j = (i + 1) % n, dx = W[j * 2] - W[i * 2], dz = W[j * 2 + 1] - W[i * 2 + 1], l = Math.hypot(dx, dz); if (dz / l > 0.9 && l > 35) back = i; }
+      for (i = 0; i < n; i++) { var j = (i + 1) % n, dx = W[j * 2] - W[i * 2], dz = W[j * 2 + 1] - W[i * 2 + 1], l = Math.hypot(dx, dz); if (dz / l > 0.9 && l > 25) back = i; }
       k.flood = ['#fff0d2', 0.55, 0.3, 0, 60]; k.prism(W, 0, 24, 'dMuniP', { sides: seq(n, [f.i, back]) }); k.prism(W, 24, 104, 'dMuni', { t: 1.4 }); k.cap(W, 104, 'gravel'); k.hull(W, 0, 104, pass); k.prism(L.grow(W, 0.05), 3, 21, 'dMuniG', { sides: seq(n, [f.i, back]), fl: 3 });
       // the wall with the great arch, right through to Park Row's side
       var a = f.i * 2, b = (a + 2) % W.length, w = f.len, O = [0, 0, w, 0, w, 24, 0, 24]; k.face(W[b], W[b + 1], W[a], W[a + 1], 0, O, [k.arch(w / 2, 0, 10.8, 12, 16), k.arch(w / 2 - 11.4, 0, 5, 8, 10), k.arch(w / 2 + 11.4, 0, 5, 8, 10)], 'dMuniP', { deep: 37, rim: false });

@@ -93,19 +93,21 @@
   Y.pic = function (name, w, h, fn) { SHEET.pics.push({ name: name, w: w, h: h, fn: fn }); };
   Y.picId = {}; Y.picShape = {};
   function sheet() {
-    var N = SHEET.N, k = RP.R.qname === 'low' ? 0.5 : 1, cv = document.createElement('canvas'), c, x = 4, y = 4, row = 0; cv.width = cv.height = N * k; c = cv.getContext('2d'); c.scale(k, k);
+    var N = SHEET.N, k = RP.R.qname === 'low' ? 0.5 : 1, cv = document.createElement('canvas'), c, sky = new Array(N / 8).fill(0), used = 0; cv.width = cv.height = N * k; c = cv.getContext('2d'); c.scale(k, k);
     SHEET.pics.sort(function (a, b) { return b.h - a.h; }).forEach(function (p, i) {
-      if (x + p.w + 4 > N) { x = 4; y += row + 8; row = 0; } row = Math.max(row, p.h); if (y + p.h > N) { console.warn('yard sheet full at', p.name); return; }
-      c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, p.w, p.h); c.clip(); p.fn(c, p.w, p.h); c.restore(); Y.picId[p.name] = i; Y.picShape[p.name] = p.w / p.h; SHEET.rect[i] = new T.Vector4(x / N, 1 - (y + p.h) / N, p.w / N, p.h / N); x += p.w + 8;
+      // (each goes to the lowest place wide enough for it; eight points of air between two)
+      var w = Math.ceil((p.w + 8) / 8), x = 0, y = 1e9; for (var i0 = 0; i0 + w <= sky.length; i0++) { var top = 0; for (var j = 0; j < w; j++) top = Math.max(top, sky[i0 + j]); if (top < y) { y = top; x = i0; } }
+      if (y + p.h + 8 > N) { console.warn('yard sheet full at', p.name); return; } for (j = 0; j < w; j++) sky[x + j] = y + p.h + 8; used = Math.max(used, y + p.h + 8); x = x * 8 + 4; y += 4;
+      c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, p.w, p.h); c.clip(); p.fn(c, p.w, p.h); c.restore(); Y.picId[p.name] = i; Y.picShape[p.name] = p.w / p.h; SHEET.rect[i] = new T.Vector4(x / N, 1 - (y + p.h) / N, p.w / N, p.h / N);
     });
-    while (SHEET.rect.length < 64) SHEET.rect.push(new T.Vector4()); for (var i = 0; i < 64; i++) if (!SHEET.rect[i]) SHEET.rect[i] = new T.Vector4();
-    var t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, RP.R.aniso || 1); SHEET.used = (y + row) / N; return t;
+    while (SHEET.rect.length < 96) SHEET.rect.push(new T.Vector4()); for (var i = 0; i < 96; i++) if (!SHEET.rect[i]) SHEET.rect[i] = new T.Vector4();
+    var t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, RP.R.aniso || 1); Y.sheetUsed = used / N; return t;
   }
   function paintMat() {
     var SL = RP.Scans.L;
     return lit('yard-paint', { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6, side: T.DoubleSide }, ['void part(){ vec2 e = position.xy; vT = vec4(iB.z, iC.x, iC.y, iC.w + 10.0 * iC.z); vQ = vec4((e - 0.5) * iB.xy, iB.xy); vCol = u24(iB.w); vCol *= vCol;',
       ' bool up = iC.z > 0.5; vec3 p = up ? vec3((e.x - 0.5) * iB.x, e.y * iB.y, 0.0) : vec3((e.x - 0.5) * iB.x, 0.0, (e.y - 0.5) * iB.y); gP = turn(p, iA.w) + iA.xyz; gN2 = up ? turn(vec3(0.0, 0.0, 1.0), iA.w) : vec3(0.0, 1.0, 0.0); }'].join('\n'), '',
-      ['uniform sampler2D tPic; uniform vec4 uRect[64]; uniform float uWetY; uniform highp sampler2DArray uSA;', 'const float SIZE[' + SL.length + '] = float[](' + SL.map(function (l) { return l[1].toFixed(2); }).join(',') + '); const vec3 MEAN[' + SL.length + '] = vec3[](' + SL.map(function (l) { return 'vec3(' + l.slice(2, 5).map(function (v) { return v.toFixed(4); }).join(',') + ')'; }).join(',') + ');', 'float boxd(vec2 p, vec2 b){ vec2 d = abs(p) - b; return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)); }',
+      ['uniform sampler2D tPic; uniform vec4 uRect[96]; uniform float uWetY; uniform highp sampler2DArray uSA;', 'const float SIZE[' + SL.length + '] = float[](' + SL.map(function (l) { return l[1].toFixed(2); }).join(',') + '); const vec3 MEAN[' + SL.length + '] = vec3[](' + SL.map(function (l) { return 'vec3(' + l.slice(2, 5).map(function (v) { return v.toFixed(4); }).join(',') + ')'; }).join(',') + ');', 'float boxd(vec2 p, vec2 b){ vec2 d = abs(p) - b; return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)); }',
         // half a basketball court; b: metres from the baseline
         'float hoopLines(float x, float b, float w, float L, float H){ float t = 0.05, a = 0.0; vec2 c = vec2(x, b - 1.6); float far = L; a = max(a, ln(b - 0.025, t, w) * step(abs(x), H)); a = max(a, ln(abs(x) - H + 0.025, t, w)); a = max(a, ln(b - far, t, w)); a = max(a, ln(length(vec2(x, b - far)) - 1.83, t, w));',
         '  a = max(a, ln(abs(x) - 1.83, t, w) * step(b, 5.8)); a = max(a, ln(b - 5.79, t, w) * step(abs(x), 1.85)); a = max(a, ln(length(vec2(x, b - 5.79)) - 1.83, t, w) * step(5.79, b)); a = max(a, b > 1.6 ? ln(length(c) - 6.02, t, w) : ln(abs(x) - 6.02, t, w));',

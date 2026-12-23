@@ -23,11 +23,12 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `export.py` | writes `out/t/<x>_<z>.bin` and `out/tiles.json`: copy both into `assets/city/` |
 | `graph.py` | `out/roads.json`: the drivable streets with names, lanes, lights and bridge decks (read by `js/city/roads.js`): copy it into `assets/city/` |
 | `far.py` | `out/far.bin`, the skyline: every building again with a fifth of the walls, for everything further off than the tiles (read by `js/city/far.js`): copy it into `assets/city/` |
+| `fixes.py` (here) | puts right in the finished tiles and in `far.bin` what the tables get wrong, from the lists in `fixes/`: `towers.json` has the 78 buildings south of 59th Street the 3D survey lacks (built since about 2015), measured on aerial photos; a line without `tiers` only gives a building another front |
 | `node over.js`, `node doors.js` (here) | `assets/city/over.bin` (buildings that reach into the next tile) and the `door` of each place in `js/places.js` |
 
 `drawt.py` draws the finished tiles as a flat map, which is the quickest way to see a mistake.
 
-**After every new export** run `node over.js`, `python3 ../landmarks/villages/build.py` (if it is there) and `node tests/play.js tests/landmarks-each.js`, and commit the tiles only when everything is right: one export adds about 38 MB to the repo's history for good.
+**After every new export** run `python3 -B fixes.py`, `node over.js`, `node ../yards/find.js`, `python3 ../landmarks/villages/build.py` (if it is there) and `node tests/play.js tests/landmarks-each.js`, and commit the tiles only when everything is right: one export adds about 38 MB to the repo's history for good.
 
 ## What a tile says about a building
 
@@ -39,3 +40,13 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `wX wY wF` | walls. The byte in `wF`: bits 0–1 what is in front (0 the neighbour's lot, 1 a street, 2 a street or park further off, 3 a yard), 4 avenue front, 8 side-street front (for a house: the front with the door), 16 shop, 32 fire escape, 64 cornice, 128 touches the ground |
 | `rY rC rX rI` | roofs, triangulated |
 | `rK` ×4 | what the roof is covered with (0 felt, 1 white or silver paint, 2 tiles or deck, 3 gravel, 4 plants) and its colour, `sqrt(albedo / 0.5) · 255` |
+
+## A building looks wrong
+
+`python3 tools/landmarks/tile.py <x> <z>` prints the building nearest to a place: the point it goes by, its height and form. Then write one line in a `fixes/<part>.json` of your own (how to: top of `fixes.py`), run `python3 -B tools/city/fixes.py` and look at it:
+
+```json
+{"name": "Hudson Commons, 441 9 Av (the old warehouse under it)", "at": [-606.22, 825.16], "form": "daylight", "mat": "blackbrick", "floors": 8, "ground": 5.4, "shop": "a"}
+```
+
+It can also stand for a building that isn't there at all (`tiers`). Tiles are binary and don't merge, so a part commits only its list, not `assets/city`; the lead runs the script when the part comes in. Buildings everybody knows are made by hand instead (`js/city/landmarks/`).

@@ -17,14 +17,15 @@ const isClear = t => CLEAR.has(t.m);
 
 function levels(sp, near, far, W3, W4) {   // near: { half, both } triangles with everything; far: what is worth keeping from a distance
   const out = [];
-  const T = sp.tris || [24000, 6000, 1700, 260], E = [0.0013, 0.008, 0.03, 0.20];
+  const T = sp.tris || [24000, 6000, 1700, 260], E = [0.0013 * (sp.loose || 1), 0.008 * Math.sqrt(sp.loose || 1), 0.03, 0.20];   // (loose: big plain trucks can do with fewer triangles than a saloon's curves)
   for (let l = 0; l < 4; l++) {
     const src = l === 0 ? near : far; let half = src.half, both = src.both;
     if (l >= 2) {   // the skin before anything was sunk into it, with fewer kinds of stuff on it: nothing left to tear
       const F3 = { chrome: 'farglass', gloss: 'farglass', satin: 'hole', reflex: 'paint', under: 'clad', decal: 'paint', tailred: 'tailred' }, out = t => { let m = t.m; if (m === 'lens' || m === 'lensred' || t.lens) return []; if (t.wall && !(m === 'well' && l === 2)) { if (m !== 'well' || t.n[0][0] < 0.9) return []; } if (m === 'glass' || m === 'privacy') m = 'farglass'; if (m === 'bowl') m = 'farlamp'; if (l > 2 && t.q && F3[m]) m = F3[m]; return [Object.assign({}, t, { m, p: t.q || t.p, s: [1, 1, 1] })]; };
       half = half.filter(t => !t.inner).flatMap(out); both = both.filter(t => !t.inner).flatMap(out); if (l > 2) { half = half.filter(t => t.q || t.big); both = both.filter(t => t.q || t.big || t.m === 'plate'); }
     }
-    const kept = L => l < 2 ? L.filter(t => t.keep) : []; half = half.filter(t => !t.keep); const letters = kept(both); both = both.filter(t => !t.keep); const go = (L, tgt) => { if (!L.length) return []; const M = weld(num(L)); return tris(simplify(M, Math.max(60, tgt), E[l], { normal: [0.012, 0.03, 0.03, 0.05][l], seam: [0.1, 0.1, 0, 0][l], flags: l >= 2 ? ['Prune'] : [] })); };
+    const kept = L => L.filter(t => l < 2 ? t.keep : l < 3 && t.keep === 2); half = half.filter(t => !t.keep);   // (keep 2: letters so big that they are what you know it by from a street away)
+     const letters = kept(both); both = both.filter(t => !t.keep); const go = (L, tgt) => { if (!L.length) return []; const M = weld(num(L)); return tris(simplify(M, Math.max(60, tgt), E[l], { normal: [0.012, 0.03, 0.03, 0.05][l], seam: [0.1, 0.1, 0, 0][l], flags: l >= 2 ? ['Prune'] : [] })); };
     const tot = half.length * 2 + both.length, hO = half.filter(t => !isClear(t)), hC = half.filter(isClear), bO = both.filter(t => !isClear(t)), bC = both.filter(isClear); const k = Math.min(1, T[l] / tot);
     const O = back(mirror(name(go(hO, hO.length * k)))).concat(go(bO, bO.length * k), num(letters)), C = back(mirror(name(go(hC, hC.length * Math.min(1, k * 1.4))))).concat(bC.length ? go(bC, bC.length) : []);
     if (l >= 2) for (const a of sp.wheelAt || axles(sp)) for (const t of tris(l > 2 ? W4 : W3)) O.push(sp.air ? rotor(a, t) : Object.assign({}, t, { p: t.p.map(p => [a[0] < 0 ? a[0] - p[0] : a[0] + p[0], a[1] + p[1], a[0] < 0 ? a[2] - p[2] : a[2] + p[2]]), n: t.n.map(n => a[0] < 0 ? [-n[0], n[1], -n[2]] : n) }));
@@ -57,7 +58,7 @@ for (const kind of want.length ? want : Object.keys(KINDS)) {
   const w = Object.assign({ R: sp.R, w: sp.wide }, sp.wheel), rm = l => sp.rim ? sp.rim(l) : l ? farWheel(w, l === 3 ? 3 : undefined) : wheel(w), W = weld(num(rm(0))), W2 = sp.rim ? weld(num(rm(1))) : simplify(W, 800, 0.012, { normal: 0.008, flags: ['Prune'] }), W3 = weld(num(rm(2))); for (const q of [W, W2, W3]) occlude(q, q, { rays: fast ? 10 : 40, far: 0.35 });
   const near = fit(b, sp, 1), far = fit(b, sp, 0), L = levels(sp, near, far, W3, weld(num(rm(3)))), t2 = Date.now();
   // the shade every corner stands in, from the car itself and the road under it
-  const FLAT = new Set(['decal', 'decalw', 'navy', 'ink', 'band', 'cream'].map(m => ID[m])), solidM = n => { const M = L[n][0], i = []; for (let k = 0; k < M.i.length; k += 3) if (!FLAT.has(M.v[M.i[k]].m)) i.push(M.i[k], M.i[k + 1], M.i[k + 2]); return compact({ v: M.v, i }); };   // (writing shades nothing)
+  const FLAT = new Set(['decal', 'decalw', 'navy', 'ink', 'band', 'cream', 'pink', 'tagviolet', 'tagsilver', 'teal'].map(m => ID[m])), solidM = n => { const M = L[n][0], i = []; for (let k = 0; k < M.i.length; k += 3) if (!FLAT.has(M.v[M.i[k]].m)) i.push(M.i[k], M.i[k + 1], M.i[k + 2]); return compact({ v: M.v, i }); };   // (writing shades nothing)
   L.forEach((l, i) => { if (l[0].v.length) occlude(l[0], solidM(i), { rays: fast ? 12 : i ? 40 : 56, far: 1.3 }); if (l[1].v.length) l[1].v.forEach(v => { v.ao = 1; }); });
   const PN = new Set([ID.plateno, ID.platetaxi, ID.platecity]); for (const l of L) for (const e of [-1, 1]) { const Q = l[0].v.filter(v => PN.has(v.m) && v.p[2] * e > 0), y = Q.map(v => v.p[1]), lo = Math.min(...y), hi = Math.max(...y); Q.forEach(v => { v.ao = v.p[1] > (lo + hi) / 2 ? 1 : 0; }); }
   if (!sp.water && !sp.air) L.forEach((l, i) => { l[1] = under(l[1], sp, i); });
