@@ -418,7 +418,7 @@
     var ch = false;
     for (i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }
     if (ch) renderSubs();
-    alertRow(A, dt); marker(p); awareness(p, A); grenades(p);
+    alertRow(A, dt); marker(p, dt); awareness(p, A); grenades(p);
     // ---- what is under the crosshair (for the red one)
     H._xt = (H._xt || 0) + dt;
     if (showX && H._xt > 0.1) {
@@ -457,7 +457,19 @@
   }
   // Where the objective is: a gold diamond over it with the distance; off screen it waits at the edge with a pointer the
   // way to go, stepping round whatever is in the corners. Hidden once you are there and through a scope, faint while aiming.
-  function marker(p) {
+  // what the arrow keeps off: x0, y0, x1, y1 of each part that can be seen, one after the other
+  var boxT = 0, KEEP = ['objective', 'meters', 'way', 'here', 'place', 'minimap', 'speed', 'br', 'feed', 'alert', 'patrol', 'purse', 'hint', 'subs', 'prompt', 'radioTag', 'radioBtn', 'tUse', 'tMap', 'tTel', 'tSwitch', 'tWheel', 'tPause', 'tel'], keepB = [];
+  function boxes(sw, sh) {
+    var B = keepB, n = 0; for (var i = 0; i < KEEP.length; i++) {
+      var e = $(KEEP[i]); if (!e || !e.offsetWidth || KEEP[i] === 'subs' && !e.firstElementChild || KEEP[i] === 'prompt' && !e.textContent) continue; var st = getComputedStyle(e); if (st.visibility === 'hidden' || +st.opacity < 0.1) continue;
+      if (KEEP[i] === 'subs') { var a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (var j = 0; j < e.children.length; j++) { var q = e.children[j].getBoundingClientRect(); a = Math.min(a, q.left); b = Math.min(b, q.top); c = Math.max(c, q.right); d = Math.max(d, q.bottom); } B[n++] = a; B[n++] = b; B[n++] = c; B[n++] = sh; continue; }   // (never under them)
+      var r = e.getBoundingClientRect(); if (!r.height) continue; B[n++] = r.left; B[n++] = r.top; B[n++] = r.right; B[n++] = r.bottom;
+    }
+    if (RP.touch) { var bk = 214 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); B[n++] = sw - bk; B[n++] = sh - bk; B[n++] = sw; B[n++] = sh; }   // the thumb's buttons
+    B.length = n; return B;
+  }
+  function free(L, x, y, up, dn, sd) { for (var i = 0; i < L.length; i += 4) if (x + sd > L[i] && x - sd < L[i + 2] && y + dn > L[i + 1] && y - up < L[i + 3]) return false; return true; }
+  function marker(p, dt) {
     var ob = RP.Gps.goal || RP.G.objPos, om = H.el.objMark, on = false;
     if (ob && p.alive && !RP.G.over && !RP.Cam.scoped) {
       var cam = RP.R.camera, ui = RP.uiScale || 1, sw = window.innerWidth, sh = window.innerHeight, mg = 40 * ui;
@@ -471,23 +483,23 @@
         var hx = sw / 2 - mg, hy = sh / 2 - mg, edge = behind || Math.abs(ox) > hx || Math.abs(oy) > hy;
         if (edge) { var kk = Math.min(hx / Math.max(1e-3, Math.abs(ox)), hy / Math.max(1e-3, Math.abs(oy))); ox *= kk; oy *= kk; }
         var x = sw / 2 + ox, y = sh / 2 + oy; if (edge && RP.Gps.way && dist > 60) on = false;   // (the way there says it better)
-        if (H._inCar !== !!p.vehicle) { H._inCar = !!p.vehicle; H._rects = null; }
-        if (!H._rects) {   // measured once per window size and objective
-          H._rects = (RP.touch ? ['tl', 'bl', 'tWheel', 'tPause'] : ['tl', 'bl', 'br']).concat(p.vehicle ? 'speed' : []).map(function (id) { var r = $(id).getBoundingClientRect(); return [r.left - 16, r.top - 16, r.right + 16, r.bottom + 34]; });
-          if (RP.touch) { var bk = 246 * (parseFloat(getComputedStyle(document.body).getPropertyValue('--k')) || 1); H._rects.push([sw - bk, sh - bk, sw + 99, sh + 99]); }   // the thumb's buttons
-          var sb = H.el.subs, s1 = sb.firstElementChild; if (s1) { var s2 = s1.getBoundingClientRect(), s3 = sb.lastElementChild.getBoundingClientRect(); H._rects.push([Math.min(s2.left, s3.left) - 40, s2.top - 40, Math.max(s2.right, s3.right) + 40, s3.bottom + 34, true]); }   // (last, and always upwards)
+        if ((boxT -= dt || 0.016) <= 0 || !H._rects) { boxT = 0.3; H._rects = boxes(sw, sh); }
+        // off the words and buttons: the nearest spot that is free. (up, down, side: how much room the arrow and its distance take)
+        var up = (edge ? 26 : 38) * ui, dn = (edge ? 30 : 6) * ui, sd = 32 * ui, L = H._rects, nx = x, ny = y;
+        if (!free(L, x, y, up, dn, sd)) {
+          var bd = 1e9; for (var a = -2; a < L.length; a += 2) for (var b = -2; b < L.length; b += 2) {   // (each edge of a box, and where two edges meet)
+            var X = a < 0 ? x : a & 2 ? L[(a >> 2) * 4 + 2] + sd + 1 : L[(a >> 2) * 4] - sd - 1, Y = b < 0 ? y : b & 2 ? L[(b >> 2) * 4 + 3] + up + 1 : L[(b >> 2) * 4 + 1] - dn - 1, d = Math.abs(X - x) + Math.abs(Y - y);
+            if (d < bd && X >= sd && X <= sw - sd && Y >= up && Y <= sh - dn && free(L, X, Y, up, dn, sd)) { bd = d; nx = X; ny = Y; }
+          }
         }
-        for (var i = 0; i < H._rects.length; i++) {
-          var q = H._rects[i]; if (x < q[0] || x > q[2] || y < q[1] || y > q[3]) continue;
-          if (q[4]) { y = q[1]; continue; } var up = y - q[1], dn = q[3] - y, lf = x - q[0], rt = q[2] - x; if (q[1] < mg) up = 1e9; if (q[3] > sh - mg) dn = 1e9; if (q[0] < mg) lf = 1e9; if (q[2] > sw - mg) rt = 1e9;
-          var m = Math.min(up, dn, lf, rt); if (m === up) y = q[1]; else if (m === dn) y = q[3]; else if (m === lf) x = q[0]; else x = q[2];
-        }
+        // (it slides there, it doesn't jump)
+        var e = H._om ? 1 - Math.exp(-(dt || 0.016) * 14) : 1; H._ox = M.lerp(H._ox || 0, nx - x, e); H._oy = M.lerp(H._oy || 0, ny - y, e); x = M.clamp(x + H._ox, sd, sw - sd); y = M.clamp(y + H._oy, up, sh - dn); H._om = on; if (!free(L, x, y, up, dn, sd)) { x = nx; y = ny; H._ox = nx - (sw / 2 + ox); H._oy = ny - (sh / 2 + oy); }   // (over words it does jump)
         om.style.transform = 'translate(' + (x / ui).toFixed(1) + 'px,' + (y / ui).toFixed(1) + 'px)';
         css(om, '--r', Math.atan2(oy, ox).toFixed(2) + 'rad'); cls(om, 'edge', edge); cls(om, 'dim', p.aiming);
         txt(om.lastChild, H.dist(dist));
       }
     }
-    cls(om, 'on', on);
+    cls(om, 'on', on); if (!on) H._om = false;
   }
   // the guard nearest to noticing you: an eye on a ring round the middle, on the side they are on, filling as they grow sure
   function awareness(p, A) {

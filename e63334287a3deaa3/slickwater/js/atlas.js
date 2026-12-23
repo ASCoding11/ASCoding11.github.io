@@ -294,7 +294,8 @@
     for (a in TOO) TOO[a].forEach(function (n) { index.some(function (o) { if (o.n !== n || !o.q.street) return false; push(a, 1, o.q); return true; }); });
     D.stops.forEach(function (q) { if (q[4]) push(q[0], 1.4, { key: 'u' + q[0] + q[2], sort: 'u', name: q[0], line: '', x: q[2], z: q[3], lines: q[1] }); });
     D.names.forEach(function (q) { if (q[0] === 'q' || q[0] === 's' || q[0] === 'i' || q[0] === 'k') { var o = { key: q[0] + q[1], sort: q[0] === 's' || q[0] === 'k' ? 'p' : 'n', name: es() && q[2] || q[1], line: '', x: q[3], z: q[4] }; push(o.name, 0.5, o); if (q[2]) push(es() ? q[1] : q[2], 0.6, o); if (SHORTQ[q[1]]) push(SHORTQ[q[1]], 0.4, o); } });
-    D.parks.forEach(function (q) { if (q.n) push(q.n, 1.2, { key: 'p' + q.n + q.x, sort: 'p', name: q.n, line: '', x: q.x, z: q.z }); });
+    D.parks.forEach(function (q) { if (q.n && !/^(park|plaza|garden|playground|triangle|square|strip|mall|lawn)$/i.test(q.n)) push(q.n, 1.2, { key: 'p' + q.n + q.x, sort: 'p', name: q.n, line: '', x: q.x, z: q.z }); });
+    index.some(function (o) { if (o.q.sort !== 'p' || o.n !== 'Central Park') return false; ['park', 'parque'].forEach(function (n) { push(n, 0.3, o.q); index[index.length - 1].also = true; }); return true; });   // (the park)
     if (!cross) { cross = []; R.N.forEach(function (n) { if (n.e.length < 2 || !A.island(n.x, n.z)) return; var L = []; n.e.forEach(function (i) { var e = R.E[i], a = e.kind !== 'ramp' && by[nice(e.name)] && nice(e.name); if (a && L.indexOf(a) < 0) L.push(a); }); if (L.length > 1) cross.push({ x: n.x, z: n.z, L: L, k: L.map(norm) }); }); }
   }
   // how well a name answers: 0 the very thing … 4 not at all

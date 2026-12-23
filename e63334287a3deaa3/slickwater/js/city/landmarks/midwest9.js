@@ -146,4 +146,21 @@
     shell: function (k) { V.hard(k, GP, 0, 26); k.prism(GP, 0, 5, 'grS', { fl: 1 }); k.prism(GP, 5, 26, 'grB', { fl: 5 }); k.cap(GP, 26, 'gravel'); k.parapet(GP, 26, 1.6, 'grP', 0.35); k.cornice(GP, 4.8, [[0, 0], [0.25, 0.1], [0.25, 0.4], [0, 0.5]], 'grSP'); k.cornice(GP, 25.4, [[0, 0], [0.5, 0.3], [0.5, 0.7], [0, 0.8]], 'grSP'); k.box(-770, -842, 10, 7, 26, 30, 'grP', { plain: true, top: 'gravel' }); },
     detail: function (k) { [[[-810.5, -872.7], [-810.5, -811.3]], [[-810.5, -811.3], [-726.9, -811.4]], [[-711.7, -872.8], [-810.5, -872.7]]].forEach(function (f, n) { on(k, f[0], f[1], function (l) { var m = Math.round((l - 2.4) / 7.4), i, x; for (i = 0; i <= m; i++) { x = 1.2 + i * (l - 2.4) / m; V.slab(k, x - 0.45, x + 0.45, 5.3, 25.4, 0.25, 'grP', { top: false }); V.slab(k, x - 0.6, x + 0.6, 24.2, 25.4, 0.4, 'grSP', { under: true }); } [0.25, 0.75].forEach(function (q) { x = 1.2 + (Math.floor(q * m) + 0.5) * (l - 2.4) / m; V.slab(k, x - 2.4, x + 2.4, 0, 6.6, 0.5, 'grSP'); V.ring(k, x, 3.2, 2.6, 0.35, 0.62, 'grSP', { n: 8, key: true }); k.quad([x - 1.3, 0.1, 0.54], [x + 1.3, 0.1, 0.54], [x + 1.3, 3.2, 0.54], [x - 1.3, 3.2, 0.54], 'vDoor'); V.text(k, n ? 'GIRLS' : 'BOYS', x, 5.6, 0.5, 0.6, 'vBlack', { w: 1.2 }); }); }); }); }
   });
+
+  // 200 Central Park South, 1963: the white house itself is a line of midwest-towers.js; this is what everyone knows it by, the long balconies that sweep round the corner of the park,
+  // one to a storey (storeys of 2.68 m over a ground floor of 5.3, counted by the laser scan). Depth and railings are our judgement.
+  (function () {
+    var C = [[-60, -1122.9]], i, t, a = [-36, -1120.4], c = [-21, -1117], b = [-18.6, -1096]; for (i = 0; i <= 9; i++) { t = i / 9; C.push([(1 - t) * (1 - t) * a[0] + 2 * t * (1 - t) * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * t * (1 - t) * c[1] + t * t * b[1]]); } C.push([-18.2, -1086]);
+    function out(d) { return C.map(function (p, i) { var q = C[Math.max(0, i - 1)], r = C[Math.min(C.length - 1, i + 1)], x = r[0] - q[0], z = r[1] - q[1], l = Math.hypot(x, z); return [p[0] + z / l * d, p[1] - x / l * d]; }); }
+    var O = out(1.5), I = out(-2.2), N = 18;
+    L.add('cps200', { local: true, x: -36, z: -1108, near: 150, high: 60, cut: [],
+      shell: function (k) {
+        for (var f = 1; f <= N; f++) { var y = 5.3 + f * 2.68, i; if (y > 54) break; for (i = 0; i + 1 < C.length; i++) {
+          var p = O[i], q = O[i + 1], r = I[i + 1], s = I[i]; k.quad([q[0], y - 0.2, q[1]], [p[0], y - 0.2, p[1]], [p[0], y + 0.95, p[1]], [q[0], y + 0.95, q[1]], 'vWhite', { plain: true });
+          k.poly([[p[0], y, p[1]], [q[0], y, q[1]], [r[0], y, r[1]], [s[0], y, s[1]]], 'vWhite', { n: [0, 1, 0] }); k.poly([[p[0], y - 0.2, p[1]], [q[0], y - 0.2, q[1]], [r[0], y - 0.2, r[1]], [s[0], y - 0.2, s[1]]], 'vWhite', { n: [0, -1, 0] });
+        } }
+      },
+      detail: function (k) { for (var f = 1; f <= N; f++) { var y = 5.3 + f * 2.68; if (y > 54) break; k.tube(O.map(function (p) { return [p[0], y + 1.05, p[1]]; }), 0.035, 4, 'vSteel'); [0, 4, 7, 10].forEach(function (i) { var p = O[i], q = I[i], x = (p[0] + q[0]) / 2, z = (p[1] + q[1]) / 2; k.box(x, z, 0.12, 3.6, y, y + 2.4, 'vWhite', { plain: true, yaw: Math.atan2(p[0] - q[0], p[1] - q[1]) }); }); } }
+    });
+  })();
 })();

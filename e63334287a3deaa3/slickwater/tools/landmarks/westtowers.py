@@ -17,7 +17,7 @@ for q in R['E']:
     if -1500 < a[0] < 150 and -1300 < a[1] < 1000 and isinstance(q[2], int) and 0 <= q[2] < len(R['names']) and q[15] < 0: L.append(sg.LineString([a[:2], b[:2]]))
 RT = STRtree(L); ring = lambda r: np.array(sg.polygon.orient(sg.Polygon(r), 1).exterior.coords)[:-1]; flat = lambda P: [round(float(v), 1) for p in P for v in p]; out = []
 for w, a, cl, y, h, c in sorted(J('left.json'), key=lambda t: t[1]):
-    if y < 1946 or h < 24 or a in SKIP or 'Broadway' in a or '"%s"' % a in cakes or np.hypot(*(hand - c).T).min() < 2: continue
+    if y < 1946 or h < 24 or a in SKIP or 'Broadway' in a and a not in ('1407 Broadway', '1652 Broadway') or '"%s"' % a in cakes or np.hypot(*(hand - c).T).min() < 2: continue
     bi = [t[5] for t in tile.bld(c[0], c[1], 1) if np.hypot(*(t[1] - c)) < .6]; q = min((o for _, _, o in plans.near(c[0], c[1], 60)), key=lambda o: np.hypot(*(np.array(o['c']) - c)))
     if not bi or np.hypot(*(q['c'] - c)) > .6: print('not found', a); continue
     bi = bi[0]; fh = bi[4] / 50 + 2; t = int(bi[1]) - 8; m = MAT[t] if 0 <= t < len(MAT) else MAT[10]; near = [o['g'] for _, _, o in plans.near(c[0], c[1], 70) if o is not q]

@@ -158,6 +158,8 @@
     'Shopping List': 'La lista de compras',
     'Walter left a list. A taxi, something armored, a garbage truck, and milk. It is either a robbery or a very odd Tuesday.': 'Walter dejó una lista. Un taxi, algo blindado, un camión de basura y leche. O es un robo, o es un martes muy raro.',
     'Borrow the taxi outside': 'Toma prestado el taxi de afuera',
+    'Climb up to the clock of Grand Central': 'Sube al reloj de Grand Central', 'The small door on 42nd Street, under the viaduct.': 'La puerta chica de la calle 42, bajo el viaducto.',
+    'Talk to the woman in the clock': 'Habla con la señora del reloj', 'Open the window in the six': 'Abre la ventana del seis', 'Take the minute hand': 'Toma el minutero', 'Take the minute': 'Tomar el minuto', 'Ask for the milk': 'Pedir la leche',
     'South Street, under the viaduct.': 'South Street, debajo del viaducto.',
     'Get the garbage truck': 'Consigue el camión de basura',
     'It is working its route, a few streets from the diner.': 'Está haciendo su ruta, a unas calles de la fonda.',
