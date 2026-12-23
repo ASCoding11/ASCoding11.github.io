@@ -445,16 +445,18 @@
   "cat": "Sports",
   "players": "1 or 2, local or online",
   "tag": "Air hockey seen from above.",
-  "about": "Glidepuck is air hockey for one player against a bot (Easy to Expert), two players online, or two players on one computer or one touch screen lying flat between them. A match is first to 7, or first to 5 in Quick mode. The puck is simulated in small steps, so a fast shot never passes through a mallet.",
+  "about": "Glidepuck is air hockey for one player against a bot (Easy to Expert), two players online, or two players on one computer or one touch screen lying flat between them. There is also a ladder of eight rivals, each with a style of their own, and practice for shooting and saving. A face-off opens the match, games go to 7 (or 5 in Quick mode), and a match can be one game or a best of three, five or seven, with the players changing ends in between. You have seven seconds to send the puck back over the centre line before it goes to the other player.",
   "how": [
    "Move your mallet to hit the puck into the other goal.",
    "Bank shots off the rails to get around a defender.",
-   "Stay between the puck and your goal when you are not attacking."
+   "Stay between the puck and your goal when you are not attacking.",
+   "Send the puck back over the centre line within seven seconds."
   ],
   "controls": "Player 1: WASD or the mouse. Player 2: arrows or IJKL. Keys can be changed; controllers and touch work.",
   "tips": [
    "A shot off the side rail is harder to block than a straight one.",
-   "Don't chase the puck into the corner: wait in front of your goal."
+   "Don't chase the puck into the corner: wait in front of your goal.",
+   "At a face-off, get close to the puck and hit it the moment it drops."
   ]
  },
  {

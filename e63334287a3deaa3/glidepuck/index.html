@@ -181,7 +181,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 .games{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .games span{padding:2px 9px;border-radius:9px;background:rgba(255,255,255,.08);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 /* A line at the top of the table: the first match's hints, and the replay's label */
-#tip{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;max-width:calc(100% - 20px);padding:7px 16px;border-radius:99px;text-align:center;
+#tip{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 20px);padding:7px 16px;border-radius:99px;text-align:center;
   background:rgba(12,10,20,.9);border:1px solid var(--acc);color:var(--ink);font:800 15px/1.25 var(--f-u);pointer-events:none}
 #tip b{color:var(--acc)}
 #toast{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:99px;
@@ -206,8 +206,6 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   #back .lbl{display:none}
   .seg button{padding:7px 9px}
 }
-/* room to scroll the last row clear of the Ranked and Leaderboard buttons fixed to the bottom on a phone */
-@media (max-width:640px),(max-height:480px){#menu .panel{padding-bottom:62px}}
 @media (max-width:400px){
   .tm .nm{display:none}
   .tm{padding:3px 10px 4px}
@@ -218,7 +216,11 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .mode .seg button{padding:6px 9px;font-size:13px}
   .rec{min-height:0}
   #menu .panel{padding:10px 14px 10px}
-  #over .panel,#ladderOv .panel{width:min(620px,100%);padding:12px 18px}
+  #ladderOv .panel{width:min(620px,100%);padding:12px 18px}
+  /* the results side by side, so the buttons are on screen without scrolling */
+  #over .panel{width:min(740px,100%);padding:14px 18px;display:grid;grid-template-columns:1fr 1.2fr;column-gap:20px;align-content:center;align-items:center}
+  #over .box{grid-column:2;grid-row:1/span 6;margin:0}
+  #over .btns{margin-top:6px}
   .logo{font-size:36px}
   .tag{margin:2px 0 8px;font-size:13.5px}
   .mode{padding:8px 10px;gap:6px}
@@ -252,6 +254,10 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .mode .play{padding:6px 12px}
   .opts{margin-top:6px}
 }
+
+/* on a phone the Ranked and Leaderboard buttons float over the bottom: room to scroll the last button clear of them
+   (at the end of the menu they join the panel by themselves) */
+@media (max-width:640px),(max-height:480px){#ladderOv .panel{padding-bottom:62px}}
 
 /* Controls panel (../keybinds.js) */
 :root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--acc-2);--kb-accent-ink:#3a1600;--kb-warn:#ff8f7a;
@@ -522,10 +528,10 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     S.phase = 'face'; S.pt = 0; S.faceT = 1.2 + 0.7 * rnd(S);
     ev(S, 'face');
   }
-  function faceMallet(m, I) {
+  function keepOff(m, I, b) {
     moveMallet(m, I, DT);
-    var d = Math.sqrt(m.x * m.x + m.y * m.y), min = C.pr + C.mr + FACE_GAP;
-    if (d < min) { var k = d < 1e-6 ? 0 : min / d; m.x *= k; m.y = d < 1e-6 ? sideOf(m.i) * min : m.y * k; clampMallet(m); }
+    var dx = m.x - b.x, dy = m.y - b.y, d = Math.sqrt(dx * dx + dy * dy), min = C.pr + C.mr + FACE_GAP;
+    if (d < min) { if (d < 1e-6) { dy = sideOf(m.i); d = 1; } m.x = b.x + dx * min / d; m.y = b.y + dy * min / d; clampMallet(m); }
   }
 
   function serve(S, i) {
@@ -547,7 +553,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     if (S.over) return;
     if (S.drill) { stepDrill(S, inA); return; }
     if (S.phase === 'face') {
-      for (var f = 0; f < 2; f++) { var fm = S.P[f]; faceMallet(fm, fm.bot ? { pt: 1, x: 0, y: sideOf(f) * 0.3 } : f ? inB : inA); }
+      for (var f = 0; f < 2; f++) { var fm = S.P[f]; keepOff(fm, fm.bot ? { pt: 1, x: 0, y: sideOf(f) * 0.3 } : f ? inB : inA, b); }
       if (S.pt >= S.faceT) { S.phase = 'live'; S.pt = 0; S.dropT = S.t; ev(S, 'drop'); }
       return;
     }
@@ -695,7 +701,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   function stepDrill(S, inA) {
     var D = S.drill, A = S.P[0], B = S.P[1], b = S.puck, save = D.kind === 'save', k, g = 0;
     if (S.phase === 'set' || S.phase === 'done') {
-      moveMallet(A, inA, DT);
+      if (S.phase === 'set') keepOff(A, inA, b); else moveMallet(A, inA, DT);
       if (S.phase === 'done') {
         if (S.pt < 0.9) return;
         if (D.n >= D.of) { S.over = true; S.phase = 'over'; S.winner = 0; ev(S, 'over', { i: 0 }); } else nextPuck(S);
@@ -1125,9 +1131,9 @@ var TABLES = [
   { id: 'classic', bg0: '#2a1f18', bg1: '#120d0a', rim0: '#8a5530', rim1: '#5d361b', grain: 'rgba(40,20,8,.32)', cap: '#d9b27c',
     s0: '#f6f1e6', s1: '#e6ddcb', hole: 'rgba(110,86,60,.22)', line: '#cf3b33', ring: '#2f67bf', crease: 'rgba(47,103,191,.10)', slot: '#140d09', puck: '#1d1b22', puckRing: '#cf3b33', wood: true },
   { id: 'ice', bg0: '#16283a', bg1: '#0a121c', rim0: '#f3f7fa', rim1: '#c9d6e0', cap: '#2f6fd1',
-    s0: '#e9f6fd', s1: '#cfe7f5', hole: 'rgba(60,110,150,.14)', line: '#d83a3a', ring: '#2f6fd1', crease: 'rgba(80,160,230,.22)', slot: '#0e1620', puck: '#121418', puckRing: '#9fd8ff', ice: true },
+    s0: '#e9f6fd', s1: '#cfe7f5', hole: 'rgba(60,110,150,.14)', line: '#d83a3a', ring: '#2f6fd1', crease: 'rgba(80,160,230,.22)', slot: '#0e1620', puck: '#121418', puckRing: '#9fd8ff', streak: '#1f5fc4', ice: true },
   { id: 'sunset', bg0: '#2b1435', bg1: '#120818', rim0: '#43204a', rim1: '#2a1230', cap: '#ff9a4a',
-    s0: '#ffcf8a', s1: '#ff7f6e', s2: '#9a5fd0', hole: 'rgba(70,20,60,.16)', line: '#fff1dc', ring: '#fff1dc', crease: 'rgba(255,241,220,.12)', slot: '#160a1c', puck: '#22142a', puckRing: '#ffcf8a', sun: true }
+    s0: '#ffcf8a', s1: '#ff7f6e', s2: '#9a5fd0', hole: 'rgba(70,20,60,.16)', line: '#fff1dc', ring: '#fff1dc', crease: 'rgba(255,241,220,.12)', slot: '#160a1c', puck: '#22142a', puckRing: '#ffcf8a', streak: '#4a1450', sun: true }
 ];
 var RIM = 0.075;
 
@@ -1423,8 +1429,8 @@ function drawMsgs(c) {
       var seats = m.seat < 0 ? [0, 1] : [m.seat];
       for (var j = 0; j < seats.length; j++) { var sdn = R.sideOf(seats[j]); textAt(c, m.text, 0, sdn * 0.5, faceAngle(seats[j]), size, m.col, a, m.sub); }
     } else {
-      // up: a little above the middle of the screen, clear of a puck on the centre spot
-      var ty = m.seat < 0 ? (m.up && V.por ? -0.34 * FL() : 0) : R.sideOf(m.seat) * 0.5, tx = m.up && !V.por ? -0.27 * FL() : 0;
+      // up: a little above the middle of the screen (or of that half), clear of a puck on its spot
+      var ty = m.seat < 0 ? (m.up && V.por ? -0.34 * FL() : 0) : R.sideOf(m.seat) * (m.up && V.por ? 0.22 : 0.5), tx = m.up && !V.por ? -0.27 * FL() : 0;
       textAt(c, m.text, tx, ty, 0, size, m.col, a, m.sub);
     }
   }
@@ -1524,9 +1530,9 @@ function onEvents(evs) {
       }
     } else if (e.k === 'warn') {
       sfx('warn');
-      if (!G.demo) { var mm = { text: TX('Play it!'), sub: TX('3 seconds before it goes across'), col: '#ffcc33', seat: e.i, t: 0, life: 2.2, small: true }; G.msgs.push(mm); }
+      if (!G.demo) { var mm = { text: TX('Play it!'), sub: S.drill ? '' : TX('3 seconds before it goes across'), col: '#ffcc33', seat: e.i, t: 0, life: 2.2, small: true, up: true }; G.msgs.push(mm); }
     } else if (e.k === 'stall') {
-      sfx('stall'); if (!G.demo) G.msgs.push({ text: TX('Too slow!'), sub: TX('The puck goes across'), col: '#ffcc33', seat: -1, t: 0, life: 1.4, small: true });
+      sfx('stall'); if (!G.demo && !S.drill) G.msgs.push({ text: TX('Too slow!'), sub: TX('The puck goes across'), col: '#ffcc33', seat: -1, t: 0, life: 1.4, small: true });
     } else if (e.k === 'serve') {
       REP.n = 0;
       if (S.t > 0.1) sfx('serve');
@@ -1576,7 +1582,7 @@ function drillGoal(e) {
 function drillRes(e) {
   var D = G.S.drill, save_ = D.kind === 'save';
   if (e.pts) { flashScore(0); if (save_) sfx('save'); }
-  var t = save_ ? (e.pts ? TX('Saved!') : TX('Goal against')) : e.pts > 1 ? TX('Bank shot: 2 points') : e.pts ? TX('Goal: 1 point') : G.S.last === 1 ? TX('Blocked') : TX('Missed');
+  var t = save_ ? (e.pts ? TX('Saved!') : TX('Goal against')) : e.pts > 1 ? TX('Bank shot: 2 points') : e.pts ? TX('Goal: 1 point') : G.S.stallT >= R.STALL_T ? TX('Too slow!') : G.S.last === 1 ? TX('Blocked') : TX('Missed');
   G.msgs.push({ text: t, sub: '', col: e.pts ? '#6ef0a0' : '#ffcc33', seat: -1, t: 0, life: 0.85, small: true });
 }
 function onFinal(e) {
@@ -2212,8 +2218,8 @@ function showOver() {
   if (!old) rows.push(['Goals off a rail', function (p) { return p.banks; }]);
   if (P[0].own + P[1].own) rows.push(['Own goals', function (p) { return p.own; }, function (p) { return -p.own; }]);
   var kmh = function (v) { return TX('{n} km/h', { n: (v * 3.6).toFixed(1) }); };
-  rows.push(['Fastest shot', function (p) { return kmh(p.top); }, function (p) { return p.top; }]);
-  if (!old) rows.push(['Average shot', function (p) { return kmh(p.an ? p.av / p.an : 0); }, function (p) { return p.an ? p.av / p.an : 0; }]);
+  rows.push(['Fastest shot', function (p) { return kmh(p.top); }, function (p) { return Math.round(p.top * 36); }]);
+  if (!old) rows.push(['Average shot', function (p) { return kmh(p.an ? p.av / p.an : 0); }, function (p) { return p.an ? Math.round(p.av / p.an * 36) : 0; }]);
   var hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
   for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = vsBot() ? (i ? oppName() : TX('You')) : cfg.mode === 'online' ? seatName(i) : 'P' + (i + 1); th.style.color = i ? oppCol() : SEAT[0]; hr.appendChild(th); }
   tb.appendChild(hr);
