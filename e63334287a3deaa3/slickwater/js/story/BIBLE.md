@@ -517,7 +517,7 @@ Each kind asks a different question, takes 2 to 6 minutes, never runs out, and s
 
 After each mission: one **call** (within two minutes, never while you're being chased), one **news** line on the radio and the screens in Times Square, one thing people in the street may **say**, and Nell's **bill**. Written per mission with the dialogue. The way you did it matters: loud, clever or quiet each gets its own.
 
-*Built* (`js/story/after.js`, `lines/calls.js`): the call, the paper, which knows how a heist was done, and the bill. Not yet: what people in the street say.
+*Built* (`js/story/after.js`, `lines/calls.js`): the call, the paper, which knows how a heist was done, and the bill. And what people in the street say about it (`js/story/street.js`): one line from somebody close by, when you're on foot and all is quiet.
 
 Messages arrive when quiet. Nobody rings twice about the same thing. Nobody ever rings to ask you to go bowling.
 

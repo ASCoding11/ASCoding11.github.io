@@ -9,7 +9,7 @@
 
   K.mission({
     id: 'slow-tail', num: 4, title: 'Slow Tail', kind: 'story', who: 'jonah', giver: 'odell', at: 'diner', needs: ['wedding-cake'], pay: 1200,
-    blurb: 'Bastion have put their best man on following you. He is following you at nine miles an hour. Whatever you do, do not lose him.',
+    blurb: 'Bastion has put its best man on following you. He is following you at nine miles an hour. Whatever you do, do not lose him.',
     setup: function (mm) { K.be('jonah'); mm.heard = [0, 0, 0]; mm.losses = 0; },
     steps: [
       { id: 'notice', text: 'Get in a car and let the gray van follow you', at: null,
