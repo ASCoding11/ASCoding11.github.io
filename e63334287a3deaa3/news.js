@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.164', title: 'Putt Putt: a back nine makes it eighteen', kind: 'feature',
+     cover: 'Nine new holes!', tags: ['Putt Putt'], items: [
+      'Nine new holes: putt through a windmill, ride the pipes, cross the Toll Bridge and bank round corners off slanted rails.',
+      'Play the front nine, the back nine or all eighteen, each with its own best card. Your old best is still there.',
+      'A new aim line shows where your putt goes until its first bounce, and a flag on the power bar marks the pace that reaches the cup. Turn it off any time.',
+      'Pass and play: 2 to 4 players on one device, one shared card.',
+      'Water costs a stroke, but now your ball drops where it went in. Playing solo or on one device, six putts is the limit, then you score 7.',
+      'Hole in one? You get a proper celebration. Your best on every hole is on the scorecard now too.',
+      'Hold Space to putt from the keyboard, or plug in a controller.',
+      'Fixed: a ball that crept into a loop could hang there for good.']},
     {date: '2026-12-22', version: '2.163', title: 'Blitzline: eleven a side, four quarters and a full playbook', kind: 'feature',
      cover: 'Full football rules!', tags: ['Blitzline'], items: [
       'Eleven players a side and four quarters on a real clock, with timeouts, a two-minute warning, halftime and overtime.',

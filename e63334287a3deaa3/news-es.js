@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Putt Putt: a back nine makes it eighteen": "Putt Putt: nueve hoyos más, y ya son dieciocho",
+    "Nine new holes!": "¡Nueve hoyos nuevos!",
+    "Putt Putt": "Putt Putt",
+    "Nine new holes: putt through a windmill, ride the pipes, cross the Toll Bridge and bank round corners off slanted rails.": "Nueve hoyos nuevos: pasa por un molino, viaja por las tuberías, cruza el Toll Bridge y rebota en las esquinas con bandas inclinadas.",
+    "Play the front nine, the back nine or all eighteen, each with its own best card. Your old best is still there.": "Juega los primeros nueve, los últimos nueve o los dieciocho, cada recorrido con su mejor tarjeta. La que ya tenías sigue ahí.",
+    "A new aim line shows where your putt goes until its first bounce, and a flag on the power bar marks the pace that reaches the cup. Turn it off any time.": "Una nueva línea de tiro muestra adónde va tu golpe hasta el primer rebote, y una banderita en la barra de potencia marca la fuerza que llega al hoyo. Apágala cuando quieras.",
+    "Pass and play: 2 to 4 players on one device, one shared card.": "Pasa y juega: de 2 a 4 jugadores en un mismo dispositivo, con una sola tarjeta.",
+    "Water costs a stroke, but now your ball drops where it went in. Playing solo or on one device, six putts is the limit, then you score 7.": "El agua cuesta un golpe, pero ahora la pelota se coloca donde cayó. Si juegas solo o en un mismo dispositivo, el límite son seis golpes; después anotas 7.",
+    "Hole in one? You get a proper celebration. Your best on every hole is on the scorecard now too.": "¿Hoyo en uno? Ahora se celebra como se merece. Y tu mejor resultado en cada hoyo sale en la tarjeta.",
+    "Hold Space to putt from the keyboard, or plug in a controller.": "Mantén pulsada la barra espaciadora para golpear con el teclado, o conecta un mando.",
+    "Fixed: a ball that crept into a loop could hang there for good.": "Arreglado: una pelota que entraba muy despacio en un rizo podía quedarse atascada para siempre.",
     "Blitzline: eleven a side, four quarters and a full playbook": "Blitzline: once por equipo, cuatro cuartos y un libro de jugadas completo",
     "Full football rules!": "¡Reglas completas!",
     "Blitzline": "Blitzline",
