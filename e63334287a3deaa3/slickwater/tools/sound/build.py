@@ -144,7 +144,31 @@ def city():
     ev('subway', NY + '48073*/*', 74, 100, 15, -16, fi=4, fo=5, at=.5); ev('subway', NY + '46717*/*', 156, 176, 13, -16, fi=3, fo=4, at=.5)
     many(p, 'thunder', 'usc_thunder/*Rolling*', 1, 9, -13, fo=5, gap=1); many(p, 'thunder', 'usc_thunder/*strong_distant*', 1, 5, -13, fo=3, gap=1)
     return p
-PACKS = dict(guns=guns, tails=tails, hits=hits_, foley=foley, city=city, **BEDS)
+def cars():
+    """engines (tools/sound/engine.py for the revs, real cars for ticking over), tyres, road, air, starts and the electronic siren"""
+    import engine as En
+    p = Pack('cars', 1, '96k'); pad = int(.12 * SR); rng = np.random.default_rng(3)
+    def wrap(y): return np.concatenate([y[-pad:], y, y[:pad]])
+    def idle(k, q, t, dur, **o): z, n = loop(ops(load(src(q)), dict(dict(hp=38), **o)), t, dur, .8); p.add('eng.%s.0' % k, level(z, -20, -2, .4), n)
+    idle('four', 'bsb/0967.flac', 8, 4); idle('sport', 'bsb/1145.flac', 14, 4); idle('v8', 'usc_cars/*Sports_Car_Idle*', 16, 4, lp=5200, hp=30)
+    for k, T in En.TYPES.items():
+        for i, rpm in enumerate(T['rev']):
+            if i == 0 and k in ('four', 'sport', 'v8'): continue
+            y, n = En.engine(k, rpm, .25 if i == 0 else .8); p.add('eng.%s.%d' % (k, i), level(wrap(y), -20, -2, .4), n)
+    x = load(src('bsb/2369.flac')); z, n = loop(ops(x, dict(hp=300)), .45, 1.1, .4); p.add('skid', level(z, -17, -2, .4), n)
+    x = load(src('bsb/2371.flac')); z, n = loop(ops(x, dict(hp=300)), 5.0, 1.4, .4); p.add('skid', level(z, -17, -2, .4), n)
+    def hiss(name, lo, hi, tilt, lufs, lump=.12):
+        n = int(3.2 * SR); f = np.fft.rfftfreq(n, 1 / SR); m = (np.maximum(f, 20) / 200) ** -tilt * (f > lo) * (1 / (1 + (f / hi) ** 4)); y = np.fft.irfft(m * np.exp(2j * np.pi * rng.random(len(f))), n)      # (noise made in the frequency domain is a loop already)
+        a = np.fft.irfft((np.fft.rfftfreq(n, 1 / SR) < 9) * np.exp(2j * np.pi * rng.random(len(f))), n); y *= 1 + lump * a / a.std(); p.add(name, level(wrap((y / np.abs(y).max())[:, None]), lufs, -2, .4), n / SR)
+    hiss('road', 45, 1100, .75, -20, .2); hiss('tyre', 180, 2300, .28, -20, .12); hiss('air', 160, 2400, .55, -20, .25); hiss('wet', 900, 7000, .1, -22, .2)
+    one(p, 'eng.start', 'bsb/1145.flac', .0, 1.7, -18, fo=.6, hp=60); one(p, 'eng.start', 'bsb/0967.flac', .0, 1.7, -18, fo=.6, hp=60)
+    # the siren is an oscillator driving a horn loudspeaker, so an oscillator through that horn's narrow band is what it is
+    def siren(name, dur, reps, lo, hi, up):
+        n = int(round(dur * reps * SR)); t = np.arange(n) / SR; u = (t % dur) / dur; s_ = np.where(u < up, .5 - .5 * np.cos(np.pi * u / up), .5 + .5 * np.cos(np.pi * (u - up) / (1 - up))); f = lo * (hi / lo) ** s_; ph = np.cumsum(f) / SR; ph *= round(ph[-1]) / ph[-1]
+        y = np.sin(2 * np.pi * ph); y = np.tanh(3 * y + .4); y = np.tile(y, 3)[:, None]; y = filt(filt(y, 'bandpass', (600, 3100), 2), 'highpass', 450, 1); y = y[n:2 * n]; p.add(name, level(wrap(y), -18, -2, .4), n / SR)
+    siren('siren.wail', 4.6, 1, 640, 1420, .42); siren('siren.yelp', .34, 8, 680, 1380, .5)
+    return p
+PACKS = dict(cars=cars, guns=guns, tails=tails, hits=hits_, foley=foley, city=city, **BEDS)
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); ix = os.path.join(OUT, 'index.json'); X = json.load(open(ix)) if os.path.exists(ix) else {}
     for k in sys.argv[2:] or PACKS:

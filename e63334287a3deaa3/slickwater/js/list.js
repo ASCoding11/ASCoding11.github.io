@@ -19,7 +19,7 @@
 
     landmarks: '',
 
-    sound: 'audio citysound music',
+    sound: 'audio citysound motor music',
 
     people: 'anim chars ragdoll',
 

@@ -27,7 +27,7 @@
     F.inPark = F.green > 0.55 && x > -300 && x < 640 && z < -1120 && z > -5320 ? 1 : F.green > 0.6 ? 0.7 : 0;
     // the rivers: the island's edges are roughly here; the harbour is south of the Battery
     F.water = Math.max(w > 4 ? 0.35 : 0, C && C.shore ? C.shore(x, z) : Math.max(1 - Math.abs(x - (z < 1200 ? -1420 : -1150 + (z - 1200) * 0.17)) / 160, z > 6400 ? 1 - Math.abs(z - 6700) / 260 : 0, 0));
-    F.high = sm(18, 90, y); F.room = A.indoor ? (A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && RP.G.player.car); F.solemn = 1 - sm(60, 150, Math.hypot(x - 175, z - 5480));          // (the memorial at the World Trade Center: the city steps back there)
+    F.high = sm(18, 90, y); F.room = A.indoor ? (A.place === 'hall' ? 'hall' : 'room') : A.place === 'tunnel' ? 'tunnel' : null; F.car = !!(RP.G && RP.G.player && (RP.G.player.vehicle || RP.G.player.car)); F.solemn = 1 - sm(60, 150, Math.hypot(x - 175, z - 5480));          // (the memorial at the World Trade Center: the city steps back there)
     F.people = P * day(h, 1) * (1 - F.rain * 0.65) * (1 - F.inPark * 0.75) * (1 - fear); F.cars = T * day(h, 2) * (1 - F.inPark * 0.8); return F;
   };
   // how loud each bed is, 0 to 1, from the scene

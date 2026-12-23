@@ -62,6 +62,7 @@ The **University of Southern California** optical sound-effects libraries (SSE L
 - IMPACT BLLTImpt Bullets hitting water CS USC (hits)
 - IMPACT BLLTImpt Shooting gallery hitting metal targets CS USC (hits)
 - RICOCHET BLLTRico Rifle ricochets CS USC (hits)
+- G13.2-10-Sports Car Idle (cars)
 - G31-42-Metal Door with Slam (foley)
 - BODYFALL FGHTBf Fight and body falls on stone CS USC (hits)
 - BODYFALL FGHTBf Two body falls on wood CS USC (hits)
@@ -127,7 +128,7 @@ By **Nicholas Judy**, CC0 1.0, [Internet Archive](https://archive.org/details/de
 
 ## BigSoundBank
 
-By **Joseph Sardin**, [bigsoundbank.com](https://bigsoundbank.com/), CC0 1.0. Sound numbers: 0148 (hits), 0257 (city), 0258 (city), 0260 (city), 0476 (city), 0840 (city), 1339 (foley), 1357 (foley), 1359 (foley), 1494 (foley), 1501 (foley), 1511 (foley), 1524 (foley), 1526 (foley), 1591 (hits), 1985 (foley), 1986 (foley), 1987 (foley), 2721 (city), 3593 (city), 3594 (city).
+By **Joseph Sardin**, [bigsoundbank.com](https://bigsoundbank.com/), CC0 1.0. Sound numbers: 0148 (hits), 0257 (city), 0258 (city), 0260 (city), 0476 (city), 0840 (city), 0967 (cars), 1145 (cars), 1339 (foley), 1357 (foley), 1359 (foley), 1494 (foley), 1501 (foley), 1511 (foley), 1524 (foley), 1526 (foley), 1591 (hits), 1985 (foley), 1986 (foley), 1987 (foley), 2369 (cars), 2371 (cars), 2721 (city), 3593 (city), 3594 (city).
 
 ## Looked at and left out
 

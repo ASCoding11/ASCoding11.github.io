@@ -43,7 +43,7 @@
     clip.curve = cv; master.connect(comp); comp.connect(back); back.connect(clip); clip.connect(ctx.destination);
     A.master = master; world = ctx.createGain(); world.connect(master); music = A.music = ctx.createGain(); music.connect(master);      // js/music.js and js/radio.js play into A.music
     for (var k in MIX) { buses[k] = ctx.createGain(); buses[k].gain.value = MIX[k]; buses[k].connect(k === 'voice' || k === 'ui' ? master : world); }
-    A.bus = buses; A.sfxBus = buses.cars;
+    A.bus = buses; A.sfxBus = ctx.createGain(); A.sfxBus.connect(buses.cars);        // (sfxBus: the old engine's way in; js/motor.js turns it down)
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); var d = noiseBuf.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     A.ok = true; A.t0 = -9; A._tail = null; go(A.place);
   };
@@ -215,7 +215,10 @@
   };
   A.glass = function (pos) { if (!A.ok) return; if (!A.play('glass.big', { pos: pos, gain: 0.42, rev: 0.4, prio: 7, ref: 6, vary: 0.06 })) SYN.impact('glass', pos, 1.5); };
   // the horn of a car: `len` seconds, `twice` for a double beep
-  A.horn = function (pos, len, twice) { if (A.ok) SYN.horn(pos, len, twice); };
+  A.horn = function (pos, len, twice) {
+    if (!A.ok) return; if (!A.has('horn')) return SYN.horn(pos, len, twice); len = len || 0.4; var o = { pos: pos, gain: 0.3, bus: 'cars', ref: 7, roll: 1, far: 260, rev: 0.35, len: len, vary: 0.06 };
+    A.play('horn', o); if (twice) { o.delay = len + 0.12; A.play('horn', o); }
+  };
 
   // ------------------------------------------------------------------ voices, alarm, screens
   A.radio = function () { if (A.ok) SYN.radio(); };
