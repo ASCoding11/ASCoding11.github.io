@@ -229,6 +229,7 @@
       rooms/bodyshop
       rooms/hardware
       rooms/station
+      rooms/tower
       es/rooms`,
 
     yards: `

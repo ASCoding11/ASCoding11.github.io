@@ -287,19 +287,34 @@
   }
   function tiles(r) { var L = []; r.walls.forEach(function (w) { if (L.indexOf(w.t) < 0) L.push(w.t); }); return L; }
   // each of its fronts in the city's walls. A tile may come after its room (a slow line, a jump across town), so what isn't there yet is looked for again
+  // def.landmark: the room is the ground floor of a famous building (js/city/landmarks/), whose front there is one flat piece from side to side: its triangles are folded
+  // away while the room is in, and what is solid there, which the kit makes in one block, steps aside (the room's own solids stand in for the rest of the building)
+  function fold(r, on) {
+    var o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2; if (!o) { r.found = r.fronts.length; return; }
+    function one(key, g, X, a, b, done) {
+      if (!g || F.some(function (f) { return f.key === key; })) return; var P = g.attributes.position.array, L = [], i, k, q, lo, ok;
+      for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < 0.16 && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + 0.7; lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && lo < 0.6) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
+      F.push({ key: key, X: X, L: L, done: done }); if (L.length) done();
+    }
+    if (on) {
+      if (o.home && o.many) one(o.home, o.home.m.geometry, o.home.all, o.x0, o.x0 + o.many[0], function () { o.home.dirty = true; });
+      if (o.mesh) { var g = o.mesh.geometry; one(o.mesh, g, g.index.array, 0, g.index.count, function () { g.index.needsUpdate = true; }); }
+      var c = r.at(0, 0, r.bbox.max.z / 2); r.solid = r.solid || []; RP.W.near(c.x, c.z, 2, []).slice(0, RP.W.nearN).forEach(function (b) { if (!b.room && !b.off && !b.live && b.hx > 6 && b.hz > 6 && b.y0 < r.fl + 1) { b.off = true; r.solid.push(b); if (b.y1 > h.h + 1) r.boxes.push(RP.W.addBox({ x: b.x, z: b.z, y0: h.h, y1: b.y1, hx: b.hx, hz: b.hz, yaw: b.yaw, mat: b.mat, kind: b.kind, room: r.id })); if (RP.W.nav) RP.W.navStale = true; } }); r.found = r.fronts.length;
+    } else { F.forEach(function (f) { f.L.forEach(function (t) { f.X[t[0] + 1] = t[1]; f.X[t[0] + 2] = t[2]; }); if (f.L.length) f.done(); }); r.folds = null; (r.solid || []).forEach(function (b) { b.off = false; }); r.solid = null; }
+  }
   function openWall(r) {
-    if (r.noWall || r.found === r.fronts.length) return; var n = r.walls.length;
+    if (r.def.landmark) return fold(r, true); if (r.noWall || r.found === r.fronts.length) return; var n = r.walls.length;
     r.fronts.forEach(function (h) { if (r.walls.some(function (w) { return w.h === h; })) return; var w = findWall(r, h); if (w) { r.walls.push(w); r.found++; } else if (++r.lost === 80) console.warn('room ' + r.id + ': no wall at ' + h.x + ', ' + h.z); });
     if (r.walls.length > n) { r.walls = r.walls.filter(function (w) { return !w.inner || w.cut; }); inner(r).forEach(function (w) { r.walls.push(w); }); r.hole = true; tiles(r).forEach(cutTile); cutBox(r); if (RP.W.nav) RP.W.navStale = true; }
   }
   function stand(r) {   // the wall opens, and there it is
-    r.lost = r.found = 0; openWall(r);
-    r.root.visible = true; r.boxes = []; r.head.solids.forEach(function (q) {
+    r.lost = r.found = 0; r.boxes = []; openWall(r);
+    r.root.visible = true; r.head.solids.forEach(function (q) {
       var a = r.at(q.x, 0, q.z), b = { x: a.x, z: a.z, y0: q.y0 + r.fl, y1: q.y1 + r.fl, hx: q.hx, hz: q.hz, yaw: q.yaw + r.yaw, mat: q.mat, cover: !!q.cover, see: !!q.see, kind: q.kind || 'room', room: r.id }; if (b.y0 < 0.3) b.y0 = -0.5; else if (b.y1 - b.y0 < 0.62) b.deck = true; r.boxes.push(RP.W.addBox(b)); if (q.part) r.partL[q.part - 1].boxes.push([b, q]); });
     r.partL.forEach(function (p) { p.ready(); }); r.st = 'in'; if (RP.W.nav) RP.W.navStale = true; if (r.def.use) r.def.use(r); RP.emit('roomin', r.id);
   }
   function go(r) {
-    r.token = null; if (r.st === 'in') { r.lost = 0; r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); RP.W.drop(r.boxes); r.hole = false; mendBox(r); tiles(r).forEach(cutTile); RP.emit('roomout', r.id); }
+    r.token = null; if (r.st === 'in') { r.lost = 0; r.partL.forEach(function (p) { p.gone(); }); if (r.def.leave) r.def.leave(r); if (r.def.landmark) fold(r, false); RP.W.drop(r.boxes); r.hole = false; mendBox(r); tiles(r).forEach(cutTile); RP.emit('roomout', r.id); }
     if (r.root) { R.scene.remove(r.root); r.root = null; } (r.geos || []).forEach(function (g) { g.dispose(); }); (r.mats || []).forEach(function (m) { m.dispose(); }); (r.tex || []).forEach(function (t) { t.dispose(); });
     if (r.took) { r.head.surf.forEach(function (s) { pools.s.give(s[0]); }); r.head.sheets.forEach(function (s) { pools.p.give(s); }); r.took = false; }
     var c = cache[r.pack]; if (c && --c.n <= 0) delete cache[r.pack]; r.geos = r.mats = r.tex = r.meshes = null; r.vol = r.env = null; r.partL = []; r.parts = {}; r.walls = []; r.st = 'far'; if (volOf === r) volOf = null;
@@ -362,7 +377,7 @@
     gone: function () { if (this.id) RP.Use.del(this.id); },
     step: function (dt) {
       var p = this, w = p.want || 0; if (p.t === w) return; var was = p.t, v = p.q.rate || (p.kind === 'roll' ? 0.42 : 2.1); p.t = w > p.t ? Math.min(w, p.t + dt * v) : Math.max(w, p.t - dt * v); var e = p.t * p.t * (3 - 2 * p.t);
-      if (p.kind === 'door') p.turn((p.q.swing || 1.55) * (p.dir || 1) * e);
+      if (p.kind === 'door') { p.turn((p.q.swing || 1.55) * (p.dir || 1) * e); p.boxes.forEach(function (b) { b[0].nocol = p.t > 0.85; }); }   // (wide open, people brush past it: nobody's way through the room knows of an open leaf. Bullets still do)
       else if (p.kind === 'slide') { p.move(p.q.dx * e, 0, 0); if (p.t === w) RP.W.navStale = true; }
       else if (p.kind === 'roll') {   // up the track and along under the ceiling
         var ph = p.q.h / p.q.n, s = p.q.at[1] + p.t * p.q.h, top = p.q.h - 0.16, R0 = 0.42, L = R0 * Math.PI / 2, y, z, a; if (s < top) { y = s; z = 0; a = 0; } else if (s < top + L) { a = (s - top) / R0; y = top + Math.sin(a) * R0; z = (1 - Math.cos(a)) * R0; } else { a = Math.PI / 2; y = top + R0; z = R0 + s - top - L; }

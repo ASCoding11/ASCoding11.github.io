@@ -104,7 +104,7 @@ class Bake:
                 if 'q' in l: a, b, c = l['q']; r = (h2 + (B.rng.random((n, 2)) - .5) * .3).clip(0, 1); q = a + (b - a) * r[:, :1] + (c - a) * r[:, 1:]; nn = l['n']
                 else: z_ = 1 - 2 * h2[0]; f_ = 6.28318 * h2[1]; r = np.array([math.sqrt(1 - z_ * z_) * math.cos(f_), z_, math.sqrt(1 - z_ * z_) * math.sin(f_)]) + B.rng.normal(size=(n, 3)) * .12; q = l['p'] + r / np.linalg.norm(r, axis=1, keepdims=True) * l['r']; nn = l['d']
                 v = q - P; dist = np.linalg.norm(v, axis=1); d = v / np.maximum(dist, 1e-6)[:, None]; cs = (d * N).sum(1) if SHv is None else np.ones(n); cl = -(d @ nn)
-                if 'q' in l: w = cs * cl * l['A'] / np.maximum(dist ** 2, .01) / np.pi; col = l['E']
+                if 'q' in l: w = cs * cl * l['A'] / np.maximum(dist ** 2, max(.01, l['A'] / k / np.pi)) / np.pi; col = l['E']
                 else: w = cs / np.maximum(dist ** 2, .02) * np.clip((cl - l['c']) / max(1e-3, (1 - l['c']) * l['s']), 0, 1); col = l['I']
                 I = np.nonzero((w > 1e-5) & (cs > 0) & (cl > 0))[0]
                 if not len(I): continue
@@ -114,7 +114,7 @@ class Bake:
         for w in B.R.wins:
             a, b, c = w['q']; A = np.linalg.norm(np.cross(b - a, c - a)); nn = -unit(np.cross(b - a, c - a)); m = max(2, int(kp * A / max(tot, 1e-6)))   # nn: outward
             for _ in range(m):
-                r = B.rng.random((n, 2)); q = a + (b - a) * r[:, :1] + (c - a) * r[:, 1:]; v = q - P; dist = np.linalg.norm(v, axis=1); d = v / np.maximum(dist, 1e-6)[:, None]; cs = (d * N).sum(1) if SHv is None else np.ones(n); cl = d @ nn; ww = cs * cl * A / np.maximum(dist ** 2, .02) / np.pi * B.sky(d) * w['sky']
+                r = B.rng.random((n, 2)); q = a + (b - a) * r[:, :1] + (c - a) * r[:, 1:]; v = q - P; dist = np.linalg.norm(v, axis=1); d = v / np.maximum(dist, 1e-6)[:, None]; cs = (d * N).sum(1) if SHv is None else np.ones(n); cl = d @ nn; ww = cs * cl * A / np.maximum(dist ** 2, max(.02, A / m / np.pi)) / np.pi * B.sky(d) * w['sky']   # (no nearer than its own share of the window is wide: else specks)
                 I = np.nonzero((ww > 1e-5) & (cs > 0) & (cl > 0))[0]
                 if not len(I): continue
                 ok = B.hit(P[I], d[I], dist[I] - .02)[0] < 0; I = I[ok]; add(I, 6, ww[I] / np.maximum(cs[I], 1e-6) / m, d[I], cs[I])
