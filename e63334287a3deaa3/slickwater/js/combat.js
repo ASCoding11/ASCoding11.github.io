@@ -62,7 +62,7 @@
     _u.crossVectors(dir, Math.abs(dir.y) < 0.95 ? UPY : UPX).normalize(); _v.crossVectors(_u, dir);
     for (var p = 0; p < pellets; p++) {
       _bd.copy(dir); if (tan > 0) { var a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * tan; _bd.addScaledVector(_u, Math.cos(a) * r).addScaledVector(_v, Math.sin(a) * r).normalize(); }
-      var wh = W.ray(origin.x, origin.y, origin.z, _bd.x, _bd.y, _bd.z, maxT), eh = C.hitEnts(origin, _bd, wh ? wh.t : maxT, shooter);
+      var wh = W.ray(origin.x, origin.y, origin.z, _bd.x, _bd.y, _bd.z, maxT, W.SHOT), eh = C.hitEnts(origin, _bd, wh ? wh.t : maxT, shooter);
       if (eh) {
         _end.copy(eh.point); fall = def.range ? M.clamp((eh.t - def.range[0]) / Math.max(1, def.range[1] - def.range[0]), 0, 1) : 0; var d = _bd.clone();   // (kept by whoever is hit)
         if (def.taser && eh.ent.zap) eh.ent.zap(def.taser, { from: shooter, dir: d, point: eh.point, region: eh.region, weapon: def });
