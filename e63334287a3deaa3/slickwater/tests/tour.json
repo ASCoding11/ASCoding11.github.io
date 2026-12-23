@@ -415,5 +415,12 @@
 {"area": "chelsea", "name": "High Line: the old rails over 30th Street", "at": [-1080, 10.9, 1178, -80, -4]},
 {"area": "central park", "name": "The sea lions at the zoo", "at": [478, 2.6, -1514, 20, -4]},
 {"area": "central park", "name": "The zoo's colonnade", "at": [470, 1.8, -1575.4, 90, 3]},
+{"area": "chelsea", "name": "34 Gramercy Park East, the turret", "at": [1112, 1.7, 2004, 50, 28]},
+{"area": "chelsea", "name": "The park's hotel, end of Lexington", "at": [1053, 1.7, 1925, 320, 30]},
+{"area": "chelsea", "name": "The first corner of Lexington", "at": [1050, 1.7, 1922, 40, 30]},
+{"area": "chelsea", "name": "The girls' high school on Irving Place", "at": [1058, 1.7, 2300, 310, 24]},
+{"area": "chelsea", "name": "Park Avenue South at 18th", "at": [885, 1.7, 2150, 60, 36]},
+{"area": "chelsea", "name": "The college hotels, Lexington and 23rd", "at": [1050, 1.7, 1760, 25, 28]},
+{"area": "chelsea", "name": "Gramercy Park from the air", "at": [1062, 70, 2060, 0, -20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
