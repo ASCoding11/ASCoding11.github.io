@@ -445,6 +445,7 @@
 {"area": "lower east side", "name": "the shops in the bridge's vaults", "at": [1735, 1.7, 4590, -150, 6]},
 {"area": "lower east side", "name": "Delancey and Essex, the new blocks", "at": [1915, 1.7, 3925, 140, 18]},
 {"area": "lower east side", "name": "Mott and Canal, the merchants' hall", "at": [1322, 1.7, 4480, -150, 20]},
+{"area": "lower east side", "name": "Grand and Ludlow, the high school", "at": [1870,40,4170,28,-14]},
 {"end": "add your views above this line, one a line, each with a comma"},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

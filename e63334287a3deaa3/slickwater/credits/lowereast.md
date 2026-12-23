@@ -10,5 +10,6 @@ Looked at and read, never copied into the game (everything is drawn by our own c
 - The merchants' hall at Mott and Canal, the post office, the shops of Doyers Street and in the bridge's vaults, the telephone booths: outlines and heights from the City's model, looks from written descriptions and general knowledge, not checked against a photograph.
 
 `tools/landmarks/lowereast.py` makes the list of houses (`js/city/landmarks/lowereastdata.js`) out of those records; `E.FIX` in `lowereast.js` has the corrections by hand.
+- The high school at Grand and Ludlow Street: outline and height from the City's footprints and 3D model; its painted roofs only roughly, as blocks of colour seen in the USDA's pictures, not copied; piers, doors and window groups are our reading.
 
 Tried and dropped: the brick of each house out of those aerial photos. In streets this narrow the fronts described as red and as buff measured the same, so the colours stay as said above.

@@ -1,6 +1,6 @@
 /*
  * The Lower East Side's buildings that are only themselves (RP.LowerEast, on top of lowereast.js): the merchants' hall at Mott and Canal, the post office and the barbers of Doyers Street,
- * telephone booths, the shops in the bridge's vaults, the new blocks at Delancey and Essex.
+ * telephone booths, the high school on Grand Street, the shops in the bridge's vaults, the new blocks at Delancey and Essex.
  * Outlines from the City's model; where that has one box as big as the lot, the true shape was measured in the government's aerial photos of 2019 and 2022 (tools/photos/air.py).
  */
 (function () {
@@ -68,6 +68,21 @@
       function (k) { V.front(k, e[0], e[1]); [[0, -0.42, 0.8, 0.04], [-0.42, 0, 0.04, 0.8], [0.42, 0, 0.04, 0.8]].forEach(function (b) { k.box(x + b[0], z + b[1], b[2], b[3], 0.75, 1.95, 'vPane', P0); k.box(x + b[0], z + b[1], b[2], b[3], 0.15, 0.7, 'leCinna', P0); }); k.box(x, z - 0.3, 0.34, 0.2, 1.05, 1.65, 'vBlack', P0); k.box(x, z - 0.19, 0.2, 0.03, 1.2, 1.4, 'vSteel', P0); k.box(x - 0.11, z - 0.17, 0.05, 0.05, 1.2, 1.5, 'vBlack', P0); [1, -1].forEach(function (q) { k.at(); V.front(k, e[0], e[1]); if (q > 0) V.text(k, 'TELEPHONE', x, 1.99, 0.13, z + 0.5, 'leGilt', { w: 1.1 }); }); });
   });
 
+  // ------------------------------------------------------------------ the big high school at Grand, Ludlow and Essex Street (1929): six floors of tan brick between piers, two of limestone below, and painted roofs
+  S('lesW', { kind: 1, bay: 4.3, fh: 4.9, w: 3.1, h: 3.1, sill: 1, n: 3, mw: 0.12, px: 2, py: 2, dep: 0.35, tex: 'brickbuff', wall: '#a48f70', mu: '#d3cdbd', bl: 0.5, lit: 0.5, e: 0.7 }); S('lesP', { kind: 0 }, 'lesW'); S('lesL', { tex: 'stone', wall: '#b9b09c', jw: 1.1, jh: 0.5 }, 'lesW'); S('lesS', { kind: 0, tex: 'stone', wall: '#bdb4a0' }); S('lesA', { kind: 0, tex: 'stucco', wall: '#46647c' }); S('lesB', { kind: 0, tex: 'stucco', wall: '#b2483c' }); S('lesC', { kind: 0, tex: 'stucco', wall: '#cfd3cc' });
+  (function () {
+    var P = [1925.7, 4047.6, 1933.3, 4103.2, 1924.2, 4104.4, 1923.8, 4101.6, 1903.3, 4104.3, 1904.9, 4116, 1902.3, 4116.4, 1902.8, 4120.3, 1934.8, 4116, 1937.1, 4134, 1889.4, 4140.4, 1877.9, 4053.9], H = 31.2, B = 5, long = [];
+    each(P, function (i, a, b, l) { if (l > 17) long.push([a, b, l]); });
+    function mural(k, x, z) { k.at(x, z, -0.136); [[0, 0, 20, 13, 'lesA', 0], [-4, 2, 7, 5, 'lesB', 1], [4, -2, 6, 7, 'lesC', 1], [1, 3.6, 5, 3, 'leGilt', 2], [-6, -3, 4, 4, 'lesC', 2], [7, 4, 4, 3, 'lesB', 2]].forEach(function (q) { k.poly([[q[0] - q[2] / 2, H + 0.06 + q[5] * 0.03, q[1] + q[3] / 2], [q[0] + q[2] / 2, H + 0.06 + q[5] * 0.03, q[1] + q[3] / 2], [q[0] + q[2] / 2, H + 0.06 + q[5] * 0.03, q[1] - q[3] / 2], [q[0] - q[2] / 2, H + 0.06 + q[5] * 0.03, q[1] - q[3] / 2]], q[4], { n: [0, 1, 0] }); }); k.at(); }
+    add('leSeward', 1913.3, 4104.8, 130, [[1913.3, 4104.8, 1]], function (k) {
+      V.hard(k, P, 0, H); each(P, function (i, a, b, l) { l = V.front(k, a, b); k.wall(l, 0, 0, 0, 0, 2 * B, 'lesL', { fl: 2 }); k.wall(l, 0, 0, 0, 2 * B, H - 1.4, 'lesW', { fl: 4 }); k.wall(l, 0, 0, 0, H - 1.4, H + 1, 'lesS', P0); V.slab(k, 0, l, 2 * B - 0.2, 2 * B + 0.35, 0.25, 'lesS', { under: true }); k.at(); }); k.cap(P, H, 'lePale'); mural(k, 1911, 4056); mural(k, 1914, 4086);
+      long.forEach(function (q) { var l = V.front(k, q[0], q[1]), n = Math.round((l - 1.4) / 4.3), i; for (i = 0; i <= n; i++) { var x = Math.max(0.45, Math.min(l - 0.45, 0.7 + i * (l - 1.4) / n)); V.slab(k, x - 0.42, x + 0.42, 2 * B + 0.35, H + 1.8, 0.32, 'lesP'); } });
+    }, long.map(function (q) { return function (k) {
+      var l = V.front(k, q[0], q[1]), n = Math.round((l - 1.4) / 4.3), w = (l - 1.4) / n, i, j; V.run(k, 0, l, H - 1.7, V.belt(0.5, 0.3), 'lesS'); for (i = 0; i < n; i++) { var x = 0.7 + (i + 0.5) * w; V.ring(k, x, H - 1.75, w * 0.62, 0.22, 0.2, 'lesS', { n: 6, inner: false }); for (j = 2; j < 6; j++) V.slab(k, x - 1.65, x + 1.65, 2 * B + (j - 2) * (H - 1.4 - 2 * B) / 4 + 0.75, 2 * B + (j - 2) * (H - 1.4 - 2 * B) / 4 + 0.95, 0.12, 'lesS', { under: true }); }
+      if (l > 40 && l < 60) [l * 0.25, l * 0.75].forEach(function (x) { V.slab(k, x - 2.4, x + 2.4, 0, 5.6, 0.3, 'lesS'); [-0.85, 0.85].forEach(function (d) { k.quad([x + d - 0.75, 0.45, 0.33], [x + d + 0.75, 0.45, 0.33], [x + d + 0.75, 3.4, 0.33], [x + d - 0.75, 3.4, 0.33], 'vDoor'); }); V.slab(k, x - 2.7, x + 2.7, 0, 0.42, 1.5, 'lesS', { z0: 0.3 }); V.slab(k, x - 2.6, x + 2.6, 4.9, 5.7, 0.55, 'lesS', { under: true }); V.text(k, 'HIGH SCHOOL', x, 4.0, 0.4, 0.34, 'vBlack', { w: 1.2 }); });
+    }; }), { high: 32 });
+  })();
+
   // ------------------------------------------------------------------ the shops in the vaults of the Manhattan Bridge between Division Street and East Broadway: glass and shutters under the arches, a board of names over them
   S('levG', { kind: 1, bay: 2.1, fh: 3, w: 1.95, h: 2.6, sill: 0.25, px: 1, py: 1, dep: 0.08, fr: 0.07, tex: 'stucco', wall: '#3a4644', mu: '#3a4644', bl: 0, lit: 3, e: 0 }); S('levB', { kind: 0, tex: 'brick', wall: '#7a5a48' });
   (function () {
@@ -90,10 +105,12 @@
   glass('ledT', '#665249', { bay: 3, fh: 3.1, w: 1.8, h: 2.1, sill: 0.6, tex: 'brick', dep: 0.3, n: 2, mw: 0.06 }); glass('ledB', '#a8957c', { bay: 3, fh: 3.1, w: 1.8, h: 2.1, sill: 0.6, tex: 'brickbuff', dep: 0.3, n: 2, mw: 0.06 });
   glass('leeT', '#8f979c', { bay: 3.3, fh: 3.1, w: 3.0, h: 2.65, sill: 0.25, n: 2, mw: 0.06, gl: '#7f9fc0', dep: 0.2, rough: 0.4 }); S('leGrow', { kind: 0, tex: 'stucco', wall: '#5e7340', rough: 1, grit: 1 }); S('lePale', { kind: 0, tex: 'stucco', wall: '#c9c6bd', rough: 0.9, grit: 0.8 });
   function hull(k, r, P, H, hood, st, o) {   // the low part: the city's shops or a hall of glass below, st above, a pale roof
-    V.realShops(); V.hard(k, P, 0, H); var S0 = r.real || {}; each(P, function (i, a, b, l) { l = V.front(k, a, b); if (S0[i]) k.wall(l, 0, 0, 0, V.G, H, st, { fl: o.fl }); else { k.wall(l, 0, 0, 0, 0, hood, st, { fl: 1 }); k.wall(l, 0, 0, 0, hood, H, st, { fl: o.fl - 1 }); } V.slab(k, 0, l, H - 0.5, H + 0.9, 0.12, st + 'P', { z0: -0.3, under: true }); V.slab(k, 0, l, V.G + 0.02, V.G + 0.45, 0.2, st + 'P', { under: true }); k.at(); }); k.at(); k.cap(P, H, 'lePale');
+    V.realShops(); V.hard(k, P, 0, H); var S0 = r.real || {}; each(P, function (i, a, b, l) { l = V.front(k, a, b); if (S0[i]) k.wall(l, 0, 0, 0, V.G, H, st, { fl: o.fl }); else { k.wall(l, 0, 0, 0, 0, hood, r.real ? st : 'lefG', { fl: 1 }); k.wall(l, 0, 0, 0, hood, H, st, { fl: o.fl - 1 }); } V.slab(k, 0, l, H - 0.5, H + 0.9, 0.12, st + 'P', { z0: -0.3, under: true }); V.slab(k, 0, l, V.G + 0.02, V.G + 0.45, 0.2, st + 'P', { under: true }); k.at(); }); k.at(); k.cap(P, H, 'lePale');
   }
   function up(k, P, y0, y1, st, o) { o = o || {}; V.hard(k, P, y0, y1); k.prism(P, y0, y1, st, { fl: Math.round((y1 - y0) / (o.fh || 3.15)), top: 'lePale' }); k.parapet(P, y1, 1, st + 'P', 0.3); }
   function beds(k, a, b, D, H, n, m) { var l = V.front(k, a, b), i, j; for (i = 0; i < n; i++) for (j = 0; j < m; j++) { var x = l * (i + 0.5) / n, z = -D * (j + 0.5) / m; k.box(x, z, l / n * 0.86, D / m * 0.55, H, H + 0.55, 'leGrow', { plain: true, top: 'leGrow' }); } k.at(); }
+  glass('lefG', '#3b4043', { bay: 3.4, fh: 4.6, w: 3.2, h: 3.5, sill: 0.25, px: 1, py: 1, bl: 0, lit: 3, e: 0.3 });
+  var NAMES = ['THE LONG BAGEL', 'STOREY & SONS GYM', 'SECOND BREAKFAST', 'KNOTS & NEEDLES', 'CLINIC NEXT DOOR', 'PAPER LANTERN BOOKS', 'CORNER PHARMACY', 'HALF A PICKLE', 'THE THIRD NOODLE', 'GROUND FLOOR COFFEE'];
   var SITES = [
     { id: 'leEssex2', nm: '115 Delancey', c: [1969.8, 3983.2], P: [1939.3, 3949.5, 1989.6, 3942.3, 2000.2, 4016.8, 1949.9, 4024], H: 26, hood: 7.6, st: 'leaB', fl: 5,
       up: function (k) { up(k, [1943, 3955, 1970, 3951, 1973.8, 3977, 1946.5, 3981], 26, 95.7, 'leaT'); k.box(1961, 3964, 16, 12, 95.7, 99.5, 'leaTP', { yaw: 0.14, top: 'lePale' }); up(k, [1974, 3951, 1988, 3949, 1991.5, 3974, 1977.6, 3976], 26, 31, 'leaB', { fh: 5 }); beds(k, [1951, 4018], [1990, 4012.5], 27, 26, 4, 9); } },
@@ -109,9 +126,10 @@
   E.SITES = SITES;
   SITES.forEach(function (q) {
     var n = q.P.length / 2, s = [], i; for (i = 0; i < n; i++) { if (i) s.push(i, 8); else s.push(0); }
-    var r = listed(q.nm, q.c[0], q.c[1], q.P, q.H, s);
+    var r = q.id === 'leEssex2' ? listed(q.nm, q.c[0], q.c[1], q.P, q.H, s) : {};   // (only the market has the city's shops at its foot: under the others they came with barred brick windows; here glass and names of ours)
     L.add(q.id, { x: q.c[0], z: q.c[1], near: 160, high: 60, cut: [[q.c[0], q.c[1], 1]], shell: function (k) { hull(k, r, q.P, q.H, q.hood, q.st, q); q.up(k); },
-      detail: function (k) { each(q.P, function (i, a, b, l) { l = V.front(k, a, b); var m = Math.max(2, Math.round(l / 8.4)), j; for (j = 0; j <= m; j++) { var x = Math.max(0.3, Math.min(l - 0.3, l * j / m)); V.slab(k, x - 0.22, x + 0.22, V.G + 0.45, q.H - 0.5, 0.3, q.st + 'P', { top: false }); } V.slab(k, l / 2 - 3, l / 2 + 3, V.G + 0.1, V.G + 0.35, 1.8, q.st + 'P', { under: true }); });
+      detail: function (k) { each(q.P, function (i, a, b, l) { l = V.front(k, a, b); var m = Math.max(2, Math.round(l / 8.4)), j; for (j = 0; j <= m; j++) { var x = Math.max(0.3, Math.min(l - 0.3, l * j / m)); V.slab(k, x - 0.22, x + 0.22, V.G + 0.45, q.H - 0.5, 0.3, q.st + 'P', { top: false }); } V.slab(k, l / 2 - 3, l / 2 + 3, V.G + 0.1, V.G + 0.35, 1.8, q.st + 'P', { under: true });
+          if (!r.real && l > 18) for (j = 0; j < Math.floor(l / 14); j++) { x = l * (j + 0.5) / Math.floor(l / 14); if (Math.abs(x - l / 2) > 6) V.text(k, NAMES[(i * 3 + j + q.id.charCodeAt(6)) % 10], x, V.G - 0.55, 0.42, 0.14, j % 2 ? 'vWhite' : 'neonWarm', { w: 1.2 }); } });
         if (q.id === 'leEssex2') [[1920, 3985], [1965, 3920]].forEach(function (p, j) { var e = V.side(q.P, V.facing(q.P, p[0], p[1])), l = V.front(k, e[0], e[1]), x = j ? l - 9 : 9; V.slab(k, x - 7, x + 7, V.G + 0.6, V.G + 2.3, 0.4, 'vBlack', { under: true }); V.text(k, 'PUBLIC MARKET', x, V.G + 0.95, 0.95, 0.44, 'neonWarm', { w: 1.3 }); }); } });
   });
 })();
