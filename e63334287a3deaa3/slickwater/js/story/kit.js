@@ -8,6 +8,7 @@
  *   K.car(mm, 'duchess', 'coupe', {x, z, yaw}, '#hex')     a car of the mission's, the same one when asked again (while it runs)
  *   K.in(v) the player is in it · K.sit(v) puts them in · K.off(v) metres away from it · K.speed()
  *   K.person(mm, 'nell', {x, z, yaw}, look)  somebody who can talk · K.guard(mm, name, {x, z}, opts) · K.up(mm, prefix) how many still stand
+ *   K.along(mm, 'dov', dt, gap)  that person comes along with you on foot (call it every step)
  *   K.drive(mm, v, { to: fn or place, near: m, speed: m/s, wild: 0..1, trail: follow the way it went })   somebody drives it there, by the streets, until K.halt(v)
  *   K.say(mm, 'open', { do: {...}, then })   a scene of this mission; mm.said.open is true once it is over · K.bark(name)
  *   K.use(mm, id, place, label, hold, fn, when)   an E prompt · K.mark(mm, id, place, name) a second mark on the map · K.unmark
@@ -15,7 +16,7 @@
  *   K.who() 'mara' or 'jonah' · K.be('mara', place) switch · K.both(mm, on) may the player switch by themselves
  *   K.meter('Room', 0..1, warn) or K.meter(null) · K.lock(on) no moving for a moment · K.fade(fn) a cut
  *
- *   K.load(14) the player carries so many kilos · a step with plan: 'loud' is only for mm.plan === 'loud'
+ *   K.dark(0..1) lamps out, below 0 too bright · K.load(14) the player carries so many kilos · a step with plan: 'loud' is only for mm.plan === 'loud'
  *
  * WHAT IT ASKS OF THE OTHER PARTS (each is used when it's there; the plain stand-in here keeps the mission playable till then):
  *   RP.Police.report({ level, x, z, car: {kind, color}, clothes, easy }), .forget(what), .clear(), .level, .seen    (street life)
@@ -67,9 +68,12 @@
     room(at);
     v = mm.cars[id] = RP.Vehicles.spawn(K.type(type), at.x, at.z, at.yaw || 0, color, at.y); if (v) { v.mission = mm.id; v.keep = true; } return v;
   };
+  // a story's car takes only part of every knock (v.tough: the share it shrugs off), so a mission is lost by wrecking it, not by city traffic.
+  // tough 1: battered, never beaten
+  function spare(mm) { for (var k in mm.cars) { var v = mm.cars[k], t = v.tough == null ? 0.6 : v.tough; if (v.dead) continue; if (v.hpWas != null && v.hp < v.hpWas) v.hp += (v.hpWas - v.hp) * t; if (t >= 1 && v.hp < 100) v.hp = Math.max(v.hp, 100); v.hpWas = v.hp; } }
   // parked cars nobody has touched make room for one of ours: otherwise it stands bumper to bumper and can't leave
   function room(at) { (RP.Vehicles.list || []).slice().forEach(function (u) { if (!u.keep && !u.mission && !u.used && !u.driver && !u.driven && !(u.traffic && Math.abs(u.v) > 1) && Math.hypot(u.pos.x - at.x, u.pos.z - at.z) < 11) RP.Vehicles.remove(u); }); }
-  K.put = function (v, at) { at = K.at(at); room(at); v.pos.x = at.x; v.pos.z = at.z; if (at.y != null) v.pos.y = at.y; v.yaw = at.yaw || 0; v.v = 0; if (v.vel && v.vel.x != null) v.vel.x = v.vel.z = 0; if (v.g) { v.g.position.set(v.pos.x, v.pos.y, v.pos.z); v.g.rotation.y = v.yaw; } };
+  K.put = function (v, at) { at = K.at(at); room(at); var dk = at.y == null && RP.Roads && RP.Roads.deck && RP.Roads.deck(at.x, at.z, (v.pos.y || 0) + 3); if (dk != null && dk !== false) at = { x: at.x, y: dk, z: at.z, yaw: at.yaw }; v.pos.x = at.x; v.pos.z = at.z; if (at.y != null) v.pos.y = at.y; v.yaw = at.yaw || 0; v.v = 0; if (v.vel && v.vel.x != null) v.vel.x = v.vel.z = 0; if (v.g) { v.g.position.set(v.pos.x, v.pos.y, v.pos.z); v.g.rotation.y = v.yaw; } };
   K.in = function (v) { return !!v && car() === v; };
   K.car0 = car;
   K.speed = function () { var v = car(); if (!v) return Math.hypot(G.player.vel.x, G.player.vel.z); return v.vel ? Math.hypot(v.vel.x, v.vel.z) : Math.abs(v.v || 0); };
@@ -112,11 +116,11 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     } else if (d.t <= 0) { d.t = 0.8; if (d.P && (Math.hypot(d.gx - g.x, d.gz - g.z) > Math.max(12, dist * 0.12) || Math.hypot(d.P[d.i] - x, d.P[d.i + 1] - z) > (d.last || 0) + 25)) d.P = null; }
     if (d.P) { var pi = Math.max(2, d.i); d.last = Math.hypot(d.P[pi] - d.P[pi - 2], d.P[pi + 1] - d.P[pi - 1]); }
     if (!d.P && o.trail) { d.P = crumbsFrom(x, z, g); if (d.P) { d.i = 2; d.L = d.P.length * 2; d.gx = g.x; d.gz = g.z; } }
-    if (!d.P) { d.gx = g.x; d.gz = g.z; var r = dist > 25 && RP.Roads && RP.Roads.route(x, z, g.x, g.z); d.P = r && r.P.length > 3 ? r.P : [x, z, g.x, g.z]; d.i = 2; d.L = r ? r.L : dist; }
+    if (!d.P) { d.gx = g.x; d.gz = g.z; var r = dist > 25 && RP.Roads && RP.Roads.route(x, z, g.x, g.z); d.P = r && r.P.length > 3 ? iron(r.P) : [x, z, g.x, g.z]; d.i = 2; d.L = r ? r.L : dist; }
     // the point to steer at: so far along the way from where the car is
     var P = d.P, look = 5 + sp * 0.55, n = P.length; while (d.i < n - 2 && ((P[d.i] - x) * (P[d.i] - P[d.i - 2]) + (P[d.i + 1] - z) * (P[d.i + 1] - P[d.i - 1]) < 0 || Math.hypot(P[d.i] - x, P[d.i + 1] - z) < 3)) d.i += 2;
     var i = d.i, left = look, px = x, pz = z, sg = Math.hypot(P[i] - x, P[i + 1] - z); while (sg < left && i < n - 2) { left -= sg; px = P[i]; pz = P[i + 1]; i += 2; sg = Math.hypot(P[i] - px, P[i + 1] - pz); }
-    var k = sg > 0.01 ? Math.min(1, left / sg) : 1, ax = px + (P[i] - px) * k, az = pz + (P[i + 1] - pz) * k, ahead = blocked(v, fx, fz, 6 + sp * 0.9), w;
+    var k = sg > 0.01 ? Math.min(1, left / sg) : 1, ax = px + (P[i] - px) * k, az = pz + (P[i + 1] - pz) * k, ahead = blocked(v, fx, fz, 6 + sp * 0.9, d.fed > 0), w;
     if (by && !(o.near && dist < o.near + 8)) {                                // past it on the side the lane is: aim for the gap there
       var af = Math.max(1, (ax - x) * fx + (az - z) * fz), al = ((ax - x) * fz - (az - z) * fx) * Math.min(1, by.f / af), sd = al >= by.l - 0.2 ? 1 : -1; if (Math.abs(al - by.l) < 2.6) { al = by.l + sd * 2.6; ax = x + fx * by.f + fz * al; az = z + fz * by.f - fx * al; } else by = null;
     } else by = null;
@@ -125,6 +129,8 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (o.near && dist < o.near) want = 0; else if (o.near) want = Math.min(want, 2 + (dist - o.near) * 0.6);
     if (by) want = Math.min(want, 8); if (ahead < 99) want = Math.min(want, Math.max(0, (ahead - 5.5) * 0.7));
     var stood = by && sp < 0.8;
+    if (d.fed > 0) d.fed -= dt; if (d.queue > 5) { d.queue = 0; d.fed = 10; d.back = 1.3; }                             // (had enough: back a little, and round)
+    d.queue = sp > 4 ? 0 : (d.queue || 0) + (ahead < 99 && sp < 1 && !(o.near && dist < o.near + 8) ? dt : 0);
     // stuck against something: back out with the wheel the other way, then go on
     // (measured by where it gets to: a car pushing at a wall shakes, so its speed is never quite nothing)
     if (d.ax == null || Math.hypot(x - d.ax, z - d.az) > 2.5) { if (d.ax != null && d.back <= 0) d.tries = Math.max(0, (d.tries || 0) - 0.25); d.ax = x; d.az = z; d.stuck = 0; } else if (want > 2 || stood) d.stuck += dt;
@@ -132,15 +138,31 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     if (d.back > 0) { d.back -= dt; d.stuck = 0; c.throttle = -0.7; c.brake = 0; c.steer = -Math.sign(w || 1); return; }
     c.steer = Math.max(-1, Math.min(1, w * 1.9)); c.throttle = want > sp ? Math.min(1, (want - sp) * 0.5 + 0.12) : 0; c.brake = want < sp - 0.8 ? Math.min(1, (sp - want) * 0.25) : 0; c.hand = 0;
   }
+  // a way can have a tiny loop where a street meets the wide end of a bridge (200 degrees of turning within 45 m, or 160 within 20): take out the points
+  // that make it, but never the last one before a long straight: that's the one on the bridge
+  function bend(P, a, b, c) { var ux = P[b] - P[a], uz = P[b + 1] - P[a + 1], wx = P[c] - P[b], wz = P[c + 1] - P[b + 1]; return Math.hypot(ux, uz) < 0.5 || Math.hypot(wx, wz) < 0.5 ? 0 : Math.abs(Math.atan2(ux * wz - uz * wx, ux * wx + uz * wz)); }
+  function hook(sum, len) { return sum > 3.5 && len <= 45 || sum > 2.8 && len <= 20 && len > 0; }
+  function iron(P) {
+    P = P.slice(); for (var go = 0, i = 2; i < P.length - 2 && go < 60; i += 2) {
+      var sum = 0, len = 0, j = i; for (; j < P.length - 2; j += 2) { if (j > i) { len += Math.hypot(P[j] - P[j - 2], P[j + 1] - P[j - 1]); if (len > 45) break; } sum += bend(P, j - 2, j, j + 2); if (hook(sum, len)) break; }
+      if (!hook(sum, len) || j >= P.length - 2) continue;
+      var best = -1, k, cut = i; for (k = i; k <= j; k += 2) { if (k === j && j > i && Math.hypot(P[j + 2] - P[j], P[j + 3] - P[j + 1]) > 30) break;      // the one the way gets straightest without
+        var a = k - 4, d = k + 4, was = bend(P, k - 2, k, k + 2) + (a >= 0 ? bend(P, a, k - 2, k) : 0) + (d < P.length ? bend(P, k, k + 2, d) : 0), now = (a >= 0 ? bend(P, a, k - 2, k + 2) : 0) + (d < P.length ? bend(P, k - 2, k + 2, d) : 0);
+        if (was - now > best) { best = was - now; cut = k; }
+      }
+      P.splice(cut, 2); go++; i = Math.max(0, i - 8);
+    } return P;
+  }
+  K.iron = iron;
   // four goes and still there: back on the road, a little further along its way
-  function lift(v, P, i) { i = Math.min(i, P.length - 2); var o = RP.Roads && RP.Roads.snap(P[i], P[i + 1], v.yaw) || { x: P[i], z: P[i + 1], yaw: v.yaw }; if (i + 2 < P.length) o = { x: o.x, z: o.z, yaw: Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1]) }; K.put(v, o); }
+  function lift(v, P, i) { i = Math.min(i, P.length - 2); var o = RP.Roads && RP.Roads.snap(P[i], P[i + 1], v.yaw) || { x: P[i], z: P[i + 1], yaw: v.yaw }; if (i + 2 < P.length) o = { x: o.x, y: o.y, z: o.z, yaw: Math.atan2(P[i + 2] - P[i], P[i + 3] - P[i + 1]) }; K.put(v, o); }
   function wrap(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
   // the nearest car ahead, in m; `by`: the nearest empty one that just stands there, so far ahead (f) and to the left (l)
   var by = null, _by = { f: 0, l: 0 };
-  function blocked(v, fx, fz, far) {
+  function blocked(v, fx, fz, far, fed) {   // (fed up: waited long enough behind somebody at a light who isn't moving)
     var L = RP.Vehicles.list, best = 99, near = 99; by = null; for (var i = 0; i < L.length; i++) {
       var u = L[i]; if (u === v) continue; var dx = u.pos.x - v.pos.x, dz = u.pos.z - v.pos.z, f = dx * fx + dz * fz, l = dx * fz - dz * fx, a = Math.abs(l); if (f < 0.5 || f > Math.max(far, 18) || a > 2.6) continue;
-      if (!u.driver && !u.driven && !u.traffic && Math.abs(u.v || 0) < 0.3) { if (f < near) { near = _by.f = f; _by.l = l; by = _by; } if (a < 1.5 && f < 5) best = Math.min(best, f); } else if (a < 1.7 && f < far) best = Math.min(best, f);
+      if ((fed || !u.driver && !u.driven && !u.traffic) && Math.abs(u.v || 0) < 0.3) { if (f < near) { near = _by.f = f; _by.l = l; by = _by; } if (a < 1.5 && f < 5) best = Math.min(best, f); } else if (a < 1.7 && f < far) best = Math.min(best, f);
     } return best;
   }
   // ------------------------------------------------------------------ people
@@ -153,6 +175,14 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   };
   K.up = function (mm, pre) { var n = 0; for (var k in mm.men) if (k.indexOf(pre) === 0 && mm.men[k] && mm.men[k].alive && !mm.men[k].ko) n++; return n; };
   K.gone = function (mm, id) { var e = mm.men[id]; if (!e) return; delete mm.men[id]; if (T.as[id] === e) delete T.as[id]; e.alive = false; ['ents', 'guards', 'civilians'].forEach(function (k) { var L = G[k]; if (L) { var i = L.indexOf(e); if (i >= 0) L.splice(i, 1); } }); if (e.actor && e.actor.dispose) e.actor.dispose(); };
+  // somebody who comes along on foot, `gap` metres behind: walks, or runs when you do; left far behind, turns up again behind your back
+  K.along = function (mm, id, dt, gap) {
+    var m = mm.men[id], p = G.player, W = RP.W; if (!m || car() || K.going) return; gap = gap || 2.4; var dx = p.pos.x - m.pos.x, dz = p.pos.z - m.pos.z, r = Math.hypot(dx, dz);
+    if (r > 32) { m.pos.x = p.pos.x - Math.sin(p.yaw) * 3; m.pos.z = p.pos.z - Math.cos(p.yaw) * 3; if (W && W.ground) m.pos.y = W.ground(m.pos.x, m.pos.z, p.pos.y + 1).y; m.path = null; return; }
+    if (!RP.AI.stepCivs || !W || !W.path) { if (r > gap) { var s = Math.min(6, r - gap + 1) * dt; m.pos.x += dx / r * s; m.pos.z += dz / r * s; } return; }
+    m.lagT = (m.lagT || 0) - dt; m.wait = 9; m.pace = r > 7 ? 5.6 : r > gap + 1.4 ? 3.6 : 1.7; if (r < gap) { m.path = null; if (r > 0.3) m.yaw += wrap(Math.atan2(dx, dz) - m.yaw) * Math.min(1, dt * 4); return; }
+    if (m.lagT <= 0) { m.lagT = 0.35; var P = W.path(m.pos.x, m.pos.z, p.pos.x, p.pos.z, 2500, m.pos.y); m.path = P && P.length > 1 ? P : [{ x: p.pos.x, z: p.pos.z }]; m.pathI = P && P.length > 1 && !P.snapped ? 1 : 0; m.stuckT = 0; }
+  };
   K.face = function (e, at) { if (!e) return; at = at || here(); e.yaw = Math.atan2(at.x - e.pos.x, at.z - e.pos.z); };
   // ------------------------------------------------------------------ talk, prompts, marks
   K.say = function (mm, scene, o) { o = o || {}; var then = o.then; o.then = function (y) { mm.said[scene] = true; if (then) then(y); }; if (!T.S[mm.id + '/' + scene]) { console.error('[story] no scene ' + scene); o.then(false); return null; } return T.play(mm.id + '/' + scene, o); };
@@ -167,6 +197,12 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.meter = function (name, v, warn) { K.metered = name ? [name, v, !!warn] : null; if (RP.HUD && RP.HUD.meter) RP.HUD.meter(name, v, warn); else bar(name, v, warn); };
   K.fade = function (fn) {                                                                              // dark, fn, light again (Screens' own once RP.HUD.fade is a function)
     if (RP.HUD && typeof RP.HUD.fade === 'function') return RP.HUD.fade(fn); var f = typeof document !== 'undefined' && document.getElementById && document.getElementById('fade'); if (f && f.classList) { f.classList.add('on'); RP.after(0.5, function () { f.classList.remove('on'); }); } fn();
+  };
+  // how dark it is where the player is: 0 as it is, up to 1; below 0 too bright. (A room's own lamps, or, without a room, a shade over the picture under the HUD)
+  var shade = null; K.dark = function (k) {
+    var r = RP.Rooms && RP.Rooms.here; if (r && r.light) { r.light(k <= 0 ? 1 - k : 1 - k, 0, 0.25); k = 0; } if (typeof document === 'undefined' || !document.body || !document.body.appendChild || !shade && !k) return;
+    if (!shade) { shade = document.createElement('div'); shade.style.cssText = 'position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s'; document.body.appendChild(shade); }
+    if (k) shade.style.background = k > 0 ? 'radial-gradient(circle at 50% 55%,rgba(4,8,20,.72),rgba(2,4,10,.98) 70%)' : '#fff6dc'; shade.style.opacity = String(Math.min(1, Math.abs(k)));
   };
   K.load = function (kg) { if (G.player) G.player.load = kg || 0; };                                    // what they carry: the action part makes them slower for it
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
@@ -184,12 +220,17 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   K.wantedOff = function () { if (RP.Police) { if (RP.Police.clear) RP.Police.clear(); } else W.on = false; };
   // ------------------------------------------------------------------ the two of them
   K.who = function () { return G.player && G.player.who || 'jonah'; };
-  K.be = function (who, at) { if (at) at = K.at(at); if (K.who() === who && !at) return; if (RP.Switch) RP.Switch.to(who, at); else { var p = G.player; if (at) trip(at); p.who = who; RP.emit('switched', who); } delete T.as[who]; };
+  K.be = function (who, at) { if (at) at = K.at(at); if (K.who() === who && !at) return; if (RP.Switch) RP.Switch.to(who, at); else { var p = G.player; if (at) trip(at); p.who = who; wear(who); RP.emit('switched', who); } delete T.as[who]; };
+  // until RP.Switch is there: the player's body is the one of whoever you are
+  function wear(who) {
+    var p = G.player, a, old = p && p.actor; if (RP.Switch || !old || !old.root || !RP.Chars || !RP.Chars.spawn || (p.worn || 'mara') === who) return; a = RP.Chars.spawn(who); if (!a) return;
+    a.isPlayer = true; RP.R.scene.add(a.root); a.root.position.copy(old.root.position); a.root.rotation.copy(old.root.rotation); p.actor = a; p.worn = who; old.dispose(); if (RP.Player.refit) RP.Player.refit(p);
+  }
   K.both = function (mm, on) { K.may = !!on; if (RP.Switch && RP.Switch.allow) RP.Switch.allow(!!on); };
   RP.on('switched', function (w) { delete T.as[w]; });
 
-  RP.sys.add('story', { order: 81, step: function (dt) {
-    var mm = K.now, i; if (!mm || !G.player || K.going) return; mm.t += dt; crumb(); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+  RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
+    var mm = K.now, i; if (!mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

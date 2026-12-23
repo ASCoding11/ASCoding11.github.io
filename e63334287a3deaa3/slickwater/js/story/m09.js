@@ -22,8 +22,8 @@
     steps: [
       { id: 'scout', text: 'Look round the shop, as a happy couple', sub: 'Three things: the alarm, the real stones, the back way.', at: function () { return sp('door', 0, 5); },
         enter: function (mm) { K.person(mm, 'mara', K.spot('jewel.outside', J, -8, 5)); mm.saw = 0; K.say(mm, 'open'); },
-        check: function (mm) {
-          var m = mm.men.mara, p = RP.G.player; if (m) { var dx = p.pos.x - m.pos.x, dz = p.pos.z - m.pos.z, r = Math.hypot(dx, dz); if (r > 40) { m.pos.x = p.pos.x - 1.4; m.pos.z = p.pos.z; } else if (r > 1.8 && !(m.go && m.go(p.pos))) { m.pos.x += dx / r * Math.min(5, r - 1.6) / 30; m.pos.z += dz / r * Math.min(5, r - 1.6) / 30; } }
+        check: function (mm, dt) {
+          if (!mm.inside || mm.men.mara) K.along(mm, 'mara', dt, 1.8);
           if (!mm.inside) {
             if (!(K.near(sp('door', 0, 5), 6) && !K.car0() && mm.said.open)) return false;
             mm.inside = true; K.face(K.person(mm, 'pike', sp('pike', 8, 6))); K.say(mm, 'ring1', { then: function () { K.say(mm, 'ring2'); } });

@@ -545,7 +545,7 @@
         if (c.path) {
           var w2 = c.path[Math.min(c.pathI, c.path.length - 1)], ex = w2.x - c.pos.x, ez = w2.z - c.pos.z, ed = Math.hypot(ex, ez);
           if (ed < 0.5) { if (c.pathI < c.path.length - 1) c.pathI++; else c.path = null; }
-          moveBody(c, ed ? ex / ed : 0, ed ? ez / ed : 0, TU.walk * 0.85, dt, true);
+          moveBody(c, ed ? ex / ed : 0, ed ? ez / ed : 0, c.pace || TU.walk * 0.85, dt, true);   // (pace: somebody keeping up with the player, js/story/kit.js)
         } else c.speed = M.approach(c.speed, 0, 6, dt);
       }
     });

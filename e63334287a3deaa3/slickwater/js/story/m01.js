@@ -3,7 +3,7 @@
   'use strict';
   var K = RP.Story, T = RP.Talk, DUST = '#77756f', GREEN = '#1f3d2e';
   var CAR = { x: 2690, z: 4600, yaw: Math.PI }, GATE = { x: 2652, z: 4622, r: 8 }, PETE = { x: 2682, z: 4612, yaw: 0.6 }, WASH = 'carWash';
-  function lady(mm) { return K.car(mm, 'duchess', 'duchess', CAR, mm.washed ? GREEN : DUST); }
+  function lady(mm) { var v = K.car(mm, 'duchess', 'duchess', CAR, mm.washed ? GREEN : DUST); v.tough = 0.9; return v; }   // (the first drive of the game: nobody should lose it to a taxi)
   function wreck(mm) { var d = mm.cars.duchess; return d && d.dead ? "You wrecked your father's hearse" : mm.left > 40 ? 'You left the Duchess behind' : null; }
   // away from her for long: she's not a bicycle
   function mind(mm, dt) { var d = mm.cars.duchess; if (!d || K.in(d) || K.off(d) < 45) { mm.left = 0; return; } mm.left = (mm.left || 0) + dt; if (mm.left > 6) K.bark('away'); }
