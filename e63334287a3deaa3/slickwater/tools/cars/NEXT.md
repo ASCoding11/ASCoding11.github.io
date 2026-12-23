@@ -25,6 +25,13 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 
 ## 3. Known faults
 
+- `js/transit.js`: the subway hangs under the road on both bridges. In life it runs beside the Manhattan Bridge's middle lanes and between the
+  Williamsburg Bridge's roads, but all lanes are on one level here and fill the deck. From the deck itself you hear a train and don't see it.
+- The Manhattan Bridge's trains come out of its anchorage (the approach is solid stone arches), not out of a ramp at Canal Street.
+- The trains, the tram's cabins and the ships can't be boarded. A ship is one box to bump into; whatever stands on it doesn't ride along.
+- The tramway's shell in `js/city/landmarks/mideast-lex.js` is replaced by the one in `js/transit.js` (its cabins move, its tower no longer
+  stands in the Queensboro Bridge's lane). A change there does nothing until the two are made one.
+- The ships' wakes are one flat sheet each: straight behind a ship that turns, and they don't bend with the swell.
 - The helicopter's rotor goes through trees, lamp posts and people.
 - The flanks of the plainer cars are flat, and drivers' faces are weak close up.
 - The school bus is the short kind on a van's nose, not the long one. The sightseeing bus has nobody on its top deck.
@@ -41,4 +48,5 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 
 `node tests/cars-check.js <kind>` (handling), and with `node tests/play.js`: `tests/smoke.js`, `tests/cars-take.js`, `tests/boats.js`,
 `tests/helis.js` (5 minutes), `tests/helis-phone.js` (needs `TOUCH=1`), `tests/edge.js`, `tests/roofs.js` (10 minutes), `tests/garage.js`,
-`tests/cans.js`, `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.
+`tests/cans.js`, `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
+`tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.

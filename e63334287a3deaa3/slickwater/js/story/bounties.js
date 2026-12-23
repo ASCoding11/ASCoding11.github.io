@@ -14,9 +14,7 @@
     // along the pavement from where he stood: f metres on
     function on(f) { return K.spot('', b.at, 12 + f, 4.6); }
     function aboard(mm) { var v = K.car0(); if (v && T.as[who] !== v) { K.gone(mm, who); T.as[who] = v; v.car = v; } }
-    // what stands about there while he's there (b.dress), out of the Yards part's models
-    function dress(mm) { if (!b.dress || !RP.Yard || !RP.Yard.lot || mm.lot) return; try { var c = K.curb(b.at), L = RP.Yard.lot('bounty', { x: c.x + Math.sin(c.yaw) * 12, z: c.z + Math.cos(c.yaw) * 12, yaw: c.yaw }); b.dress(L); L.done(); L.near(true); mm.lot = L; } catch (e) { console.error(e); } }
-    function strip(mm) { if (mm && mm.lot) { mm.lot.drop(); mm.lot = null; } }
+    function dress(mm) { if (b.dress) K.dress(mm, who, b.at, 12, b.dress); }                    // what stands about there while he's there
     var steps = [
       { id: 'word', text: b.find, at: function () { return K.now.men[who] ? K.now.men[who].pos : on(0); },
         enter: function (mm) { T.set('her', K.who() === 'mara'); T.set('note', false); dress(mm); K.face(K.person(mm, who, on(0))); if (b.kind === 'drive') K.car(mm, 'his', 'hatch', at(b.at, 20), '#c7a24a'); if (!K.car0()) K.car(mm, 'ride', 'saloon', at(b.at, -10), '#5b6470');
@@ -50,19 +48,19 @@
         if (!mm.ready || !v || v === h || K.speed() > 1.5) return false; if (h) return K.off(h) < 16; var d = m ? K.to(m.pos) : 0; if (d < 4) return true; if (d > 45) { mm.wait = 0; return false; } go(mm, m, v.pos, 2.6, dt); mm.wait = (mm.wait || 0) + dt; return mm.wait > 5 + d;   // (he comes to the car; and if something is in his way, he's in it all the same)
       } });
     steps.push({ id: 'ride', text: 'Take him to Nell', sub: b.kind === 'care' ? 'Gently. No knocks, no hard braking.' : '', checkpoint: true, at: function () { return home(); },
-      enter: function (mm) { strip(mm); if (!K.car0()) K.sit(mm.cars.ride || K.car(mm, 'ride', 'saloon', at(b.at, -10), '#5b6470')); aboard(mm); mm.care = 1; mm.v0 = 0; mm.still = 8; mm.far = Math.max(300, K.to(home())); },
+      enter: function (mm) { if (!K.car0()) K.sit(mm.cars.ride || K.car(mm, 'ride', 'saloon', at(b.at, -10), '#5b6470')); aboard(mm); mm.care = 1; mm.v0 = 0; mm.still = 8; mm.far = Math.max(300, K.to(home())); },
       check: function (mm, dt) {
         var v = K.car0(), sp = K.speed(), l; if (!v) return false; aboard(mm); { var n = mm.talks || 0; mm.still = T.busy() ? 0 : mm.still + dt; if (n < 3 && mm.still > 5 && 1 - K.to(home()) / mm.far > [0.04, 0.32, 0.6][n]) { mm.talks = n + 1; mm.still = 0; K.say(mm, 'ride' + (n + 1)); } }
         if (b.kind === 'care') {
-          l = (mm.v0 - sp) / dt; if (l > 8.5 && l < 60) { mm.care -= dt * 0.35; if (mm.care <= 0) K.once(mm, 'spent'); else if (!T.busy()) K.bark('rough'); } mm.v0 = sp; K.meter('Comfort', Math.max(0, mm.care), mm.care < 0.5);
+          l = K.jolt(mm, dt); if (l) { mm.care = Math.max(0, mm.care - l); if (mm.care <= 0) K.once(mm, 'spent'); else if (!T.busy()) K.bark('rough'); }  K.meter('Comfort', Math.max(0, mm.care), mm.care < 0.5);
           if (mm.said.ride3 && mm.care > 0.5 && K.to(home()) < mm.far * 0.3 && !T.busy() && K.once(mm, 'note')) T.set('note', true);
         }
         if (!(K.near(home(), 14) && sp < 1.5 && !T.busy(1))) return false; K.meter(null); return true;
       }, fail: function () { var v = K.car0(); return v && v.dead ? b.lost : null; } });
     steps.push({ id: 'end', sights: false, text: '', at: null,
-      enter: function (mm) { var v = K.car0(); if (v) K.halt(v); delete T.as[who]; K.lock(true); K.face(K.person(mm, 'nell', K.spot('street', 'diner', 2, 4.4))); K.person(mm, who, K.spot('street2', 'diner', 3.6, 4.4)); K.face(mm.men[who], mm.men.nell && mm.men.nell.pos); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
-      check: function (mm) { if (!mm.over) return false; K.lock(false); var v = K.car0(); if (v) v.ctl = null; return true; } });
-    K.mission({ id: b.id, num: 0, title: b.title, kind: 'side', giver: 'nell', at: b.at, needs: b.needs, pay: b.pay, blurb: b.blurb, steps: steps, clear: function (mm) { strip(mm); delete T.as[who]; }, medals: b.medals || [] });
+      enter: function (mm) { delete T.as[who]; K.lock(true); var c = K.curb('diner'), n = K.spot('street', 'diner', 2, 6.2), h = K.spot('street2', 'diner', 3.9, 5); K.person(mm, who, h); K.meet(mm, 'nell', n, 2.4, c.yaw, -0.7); K.face(mm.men[who], n); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
+      check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } });
+    K.mission({ id: b.id, num: 0, title: b.title, kind: 'side', giver: 'nell', at: b.at, needs: b.needs, pay: b.pay, blurb: b.blurb, steps: steps, clear: function (mm) { delete T.as[who]; }, medals: b.medals || [] });
   }
   function chairs(L) { L.paint('patch', -5.9, 0, 2.2, 6.4, 0, { c: '#7d2b2f', y: 0.02 }); for (var i = 0; i < 11; i++) L.add('foldchair', -5.4 - (i % 2) * 0.95, -2.7 + Math.floor(i / 2) * 1.05, Math.PI / 2 + (i * 7 % 5 - 2) * 0.05, { solid: false }); }
   // on foot to somewhere, round what's in the way
