@@ -153,11 +153,16 @@ Real fights by touch with damage on: three guards awake, five streets, standing 
 |---|---|---|---|
 | before | 32 | 7 | 21 |
 | aim help sees heads | 42 | 3 | 15 |
-| and guards fight nearer | 41 | 10 | 9 |
 
 - **The cause was the aim help, not the thumb.** It only knew somebody whose chest showed. A guard behind a parked car shows his head, so the help let go of him just where most fights are. Now it takes the chest, or the head when that is all there is, with a smaller catch (`shows`, `targets` and `C.magnet` in camera.js). **Agent 00X has the same gap** (its camera.js, `targets` and the magnet).
-- Guards: `comfort` in ai.js is how far off each gun likes to fight (pistol 16 m, rifle 22 m). They used to go back from car to car and shoot from 35 m. One who sees you and finds no cover he could fire from stays on his feet and moves, and looks for cover every few seconds, not at every step. This wins nobody more fights: they are shorter and more dangerous.
-- Every mission's fights, careful, twice each: 38 of 48 won, 39 before. The last mission's way down (nine guards, all awake) is too hard for the bot either way: 0 of 6, 1 before.
-- Try several streets. On one of them alone the guards' change looked like 8 of 8 against 1 of 8, and over three it was no better at all.
+- **Tried and taken out again:** guards who fight nearer (each gun with a distance it likes, and standing up to fire when no cover near them has a clear line). Same streets, same aim help, 48 fights each: 28 won and 10 died with the guards as they are, 18 and 19 with the change. It also cost them cover (57% of a fight down to 50%). Guards still go back from car to car and shoot from 30 m and more now and then; whoever takes that up again should measure it with this test first.
+- Try several streets, and many rounds. On one street alone that change looked like 8 of 8 against 1 of 8. In fights-check a small loss of cover looked like chance until it had run eight times.
+- In Hell's Kitchen (-551,462) the simulated player dies in cover in 5 to 7 of 8 fights with either version: what stands there doesn't shield from guards 10 m away.
 
 Corners where nothing gives cover within four steps on three sides or more (`tests/cover-check.js`), for Streets: Hell's Kitchen -840,486 (nothing at all: Q finds no cover from any side), Lower East Side 749,2633, Chelsea -807,1205, Upper West Side -814,-1918.
+
+## Glass in rooms (js/scars.js `roomPane`, `K.open`; js/combat.js `flight`; `tests/panes-check.js`)
+- Windows, partitions and door panes in a room crack, go on the third round (or one heavy and one more), and let the next round through, for guards too. Teeth stay round the frame, except on a door, which swings. The glass is whole again when the room is next loaded. Mirrors and cooler doors that are not glass quads stay; the cases of js/rooms/rob.js break as before.
+- What is painted or hung on a pane (a poster, a neon sign) stays where it was when the pane has gone. The hole is for rounds only: nobody climbs through yet.
+- The event is `broke` with kind `pane`, not `glass`: js/rooms/auction.js takes any `glass` for the gull's case.
+- Found on the way: the lobby of the Hale Meridian didn't load at all, because the numbers of its landmark's mesh are thrown away once they are on the graphics card. js/city/landmarks.js keeps them now for a landmark with a room in it.

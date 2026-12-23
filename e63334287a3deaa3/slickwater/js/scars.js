@@ -66,7 +66,7 @@
   var mesh = null, A = null, B = null, L = [], next = 0, cap = 0, dirty = false, _m = new T.Matrix4(), _x = new T.Vector3(), _y = new T.Vector3(), _z = new T.Vector3(), _p = new T.Vector3(), OFF = new T.Matrix4().makeScale(0, 0, 0);
   function build() {
     var low = R.qname === 'low', P = paint(low), g = new T.PlaneGeometry(1, 1), mat; cap = MAX[R.qname] || 200;
-    A = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); B = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); g.setAttribute('aA', A); g.setAttribute('aB', B);     // aA: tile (-1: a broken pane), alpha, gloss, how deep behind the wall it sits · aB: width, height, seed
+    A = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); B = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); g.setAttribute('aA', A); g.setAttribute('aB', B);     // aA: tile (-1: a broken pane, -2: one with a real room behind it), alpha, gloss, how deep behind the wall it sits · aB: width, height, seed
     mat = new T.MeshStandardMaterial({ map: P.map, normalMap: P.nrm, side: T.DoubleSide /* cracks in a room's window, from the street too */, transparent: true, depthWrite: false, roughness: 0.95, metalness: 0 }); if (P.nrm) mat.normalScale.set(1.1, 1.1);
     mat.onBeforeCompile = function (s) {
       s.vertexShader = 'attribute vec4 aA; attribute vec4 aB; flat varying vec4 vA; flat varying vec4 vB; varying vec2 vQ;\n' + s.vertexShader
@@ -76,7 +76,7 @@
       s.fragmentShader = 'flat varying vec4 vA; flat varying vec4 vB; varying vec2 vQ; float mk1(float n){ return fract(sin(n * 91.7) * 4375.85); }\nfloat teeth(float t, float s){ float r = 0.0; for (int j = 0; j < 2; j++) { float k = t * (j == 0 ? 2.3 : 6.1) + s, i = floor(k), f = k - i, c = 0.15 + 0.7 * mk1(i + s), h = mk1(i * 1.7 + s + 5.0); h = j == 0 ? h * h : h * 0.32; r = max(r, h * (f < c ? f / c : (1.0 - f) / (1.0 - c))); } return 0.07 + r; }\n' + s.fragmentShader
         .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.a *= vA.y;\n' +
           // a pane that is gone: teeth of glass round the frame, the dark of the room between them
-          ' if (vA.x < 0.0) { vec2 p = vQ * vB.xy, e = min(p, vB.xy - p); float big = min(0.62, min(vB.x, vB.y) * 0.42); float a = e.x - big * teeth(p.y, vB.z + (p.x < vB.x * 0.5 ? 0.0 : 7.0)), b = e.y - big * teeth(p.x, vB.z + (p.y < vB.y * 0.5 ? 3.0 : 11.0)) * (p.y < vB.y * 0.5 ? 1.3 : 0.7), d = min(a, b), w = max(fwidth(d), 0.004); float edge = 1.0 - smoothstep(0.002, 0.005 + w, abs(d)), hole = smoothstep(0.0, w, d); diffuseColor = vec4(mix(mix(vec3(0.42, 0.52, 0.50), vec3(0.006), hole), vec3(0.72, 0.84, 0.82), edge), max(edge * 0.55, mix(0.13, 0.66, hole)) * vA.y); }')
+          ' if (vA.x < 0.0) { vec2 p = vQ * vB.xy, e = min(p, vB.xy - p); float big = min(0.62, min(vB.x, vB.y) * 0.42); float a = e.x - big * teeth(p.y, vB.z + (p.x < vB.x * 0.5 ? 0.0 : 7.0)), b = e.y - big * teeth(p.x, vB.z + (p.y < vB.y * 0.5 ? 3.0 : 11.0)) * (p.y < vB.y * 0.5 ? 1.3 : 0.7), d = min(a, b), w = max(fwidth(d), 0.004); float edge = 1.0 - smoothstep(0.002, 0.005 + w, abs(d)), hole = smoothstep(0.0, w, d); diffuseColor = vec4(mix(mix(vec3(0.42, 0.52, 0.50), vec3(0.006), hole), vec3(0.72, 0.84, 0.82), edge), max(edge * 0.55, mix(0.13, vA.x < -1.5 ? 0.0 : 0.66, hole)) * vA.y); }')
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(0.95, 0.32, vA.z);');
       if (P.nrm) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', 'if (vA.x >= 0.0) {\n#include <normal_fragment_maps>\n}');
     };
@@ -87,7 +87,7 @@
     nb = BITS[R.qname] || 100; bits = K.bits = new T.InstancedMesh(bg, new T.MeshStandardMaterial({ color: RP.col('#a9c4bf'), roughness: 0.2, metalness: 0.25, transparent: true, opacity: 0.62, side: T.DoubleSide, depthWrite: false }), nb); bits.count = 0; bits.frustumCulled = false; bits.renderOrder = 2; bits.name = 'shards'; R.scene.add(bits);
   }
   function put(tile, alpha, gloss, deep, w, h, seed) {
-    var i = next; next = (next + 1) % cap; var o = L[i] || (L[i] = { i: i, m: new T.Matrix4(), h: null, key: null }); if (o.key && panes[o.key]) delete panes[o.key]; o.h = null; o.key = null; o.on = true;
+    var i = next; next = (next + 1) % cap; var o = L[i] || (L[i] = { i: i, m: new T.Matrix4(), h: null, key: null }); if (o.key && panes[o.key]) delete panes[o.key]; o.h = null; o.key = null; o.rm = o.rs = null; o.on = true;
     A.setXYZW(i, tile, alpha, gloss, deep); B.setXYZW(i, w, h, seed, 0); mesh.count = Math.max(mesh.count, i + 1); dirty = true; return o;
   }
   // flat against n at p, turned by a
@@ -144,11 +144,44 @@
     K.shards(x + w.nx * (p.dep + 0.05), y, z + w.nz * (p.dep + 0.05), w.nx * 0.7, -0.2, w.nz * 0.7, Math.round(9 + pw * ph * 8), pw, ph, w.dx, w.dz); if (RP.Audio) RP.Audio.impact('glass', _p, 1.6); RP.emit('broke', { kind: 'glass', pos: new T.Vector3(x, y, z), by: K.by || null }); return 'glass';
   }
 
+  // ------------------------------------------------------------------ the glass in a room: windows, partitions, the panes of its doors
+  // It is one mesh for each part of the room (js/rooms.js), four corners and six indices a pane. A pane that goes has its triangles folded away; it is whole
+  // again when the room is next loaded. Mirrors stay, and so do the cases that js/rooms/rob.js breaks
+  var _ri = new T.Matrix4(), _ro = new T.Vector3(), _rd = new T.Vector3(), _ra = new T.Vector3(), _ru = new T.Vector3(), _rv = new T.Vector3(), _rn = new T.Vector3(), rp = { m: null, j: 0, w: 0, h: 0, s: 0, t: 0 };
+  function roomPane(h, dx, dy, dz) {
+    var r = h.box && h.box.room && RP.Rooms && RP.Rooms.all[h.box.room], bt = 0.6, i, j; rp.m = null; if (!r || !r.meshes) return null;
+    for (i = 0; i < r.meshes.length; i++) {
+      var m = r.meshes[i], g = m.parent; if (m.kind !== 'G' || !g || !g.visible || h.box.part && h.box.part.m && h.box.part.m.indexOf(m) < 0) continue; if (r.partL.some(function (q) { return q.g === g && q.kind === 'break'; })) continue;
+      var P = m.geometry.attributes.position.array, A = m.geometry.attributes.aG.array; _ri.copy(m.matrixWorld).invert(); _ro.set(h.x - dx * 0.3, h.y - dy * 0.3, h.z - dz * 0.3).applyMatrix4(_ri); _rd.set(dx, dy, dz).transformDirection(_ri);
+      for (j = 0; j < P.length / 12; j++) {
+        if (A[j * 16] > 1.5) continue; var o = j * 12; _ra.set(P[o], P[o + 1], P[o + 2]); _ru.set(P[o + 3], P[o + 4], P[o + 5]).sub(_ra); _rv.set(P[o + 9], P[o + 10], P[o + 11]).sub(_ra); _rn.crossVectors(_ru, _rv).normalize();
+        var dn = _rd.dot(_rn); if (Math.abs(dn) < 0.05) continue; var t = (_ra.dot(_rn) - _ro.dot(_rn)) / dn; if (t < 0 || t > bt) continue; var w = _ru.length(), hh = _rv.length(), px = _ro.x + _rd.x * t - _ra.x, py = _ro.y + _rd.y * t - _ra.y, pz = _ro.z + _rd.z * t - _ra.z, a = (px * _ru.x + py * _ru.y + pz * _ru.z) / w, b = (px * _rv.x + py * _rv.y + pz * _rv.z) / hh;
+        if (a < 0 || a > w || b < 0 || b > hh) continue; bt = t; rp.m = m; rp.j = j; rp.w = w; rp.h = hh; rp.s = a; rp.t = b; rp.x = h.x + dx * (t - 0.3); rp.y = h.y + dy * (t - 0.3); rp.z = h.z + dz * (t - 0.3);
+      }
+    }
+    if (!rp.m) return null; rp.r = r; var S0 = rp.m._panes || (rp.m._panes = {}); rp.st = S0[rp.j] || (S0[rp.j] = { n: 0, gone: false, L: [] }); return rp;
+  }
+  // did this ray meet glass in a room that is no longer there? Then it goes on
+  K.open = function (h, d) { var p = h.box && h.box.room ? roomPane(h, d.x, d.y, d.z) : null; return !!p && p.st.gone; };
+  // marks on a room's glass go when the room does
+  function keep(o, p) { o.rm = p.r; o.rs = p.r.meshes; }
+  function onRoomPane(p, heavy, dx, dy, dz) {
+    var st = p.st, m = p.m, o = p.j * 12, P = m.geometry.attributes.position.array, k; if (st.gone) return 'air'; st.n += heavy ? 2 : 1; K.last = _p.set(p.x, p.y, p.z);
+    _ra.set(P[o], P[o + 1], P[o + 2]); _ru.set(P[o + 3], P[o + 4], P[o + 5]).sub(_ra).transformDirection(m.matrixWorld); _rv.set(P[o + 9], P[o + 10], P[o + 11]).sub(_ra).transformDirection(m.matrixWorld); _rn.crossVectors(_ru, _rv).normalize(); if (_rn.x * dx + _rn.y * dy + _rn.z * dz > 0) _rn.negate();
+    if (st.n < 3 && !(p.w * p.h < 0.4 && (heavy || st.n > 1))) { var sz = Math.min(rnd(0.5, 0.85), 2.2 * Math.min(p.s, p.w - p.s, p.t, p.h - p.t) + 0.16), c = K.add('glass', p.x, p.y, p.z, _rn.x, _rn.y, _rn.z, sz); if (c) { st.L.push(c); keep(c, p); } K.shards(p.x, p.y, p.z, _rn.x * 1.2, 0.3, _rn.z * 1.2, 3); return 'glass'; }
+    st.gone = true; st.L.forEach(function (c) { if (c.rm !== p.r) return; mesh.setMatrixAt(c.i, OFF); c.on = false; c.rm = c.rs = null; }); st.L = []; dirty = true;
+    var I = m.geometry.index; for (k = 0; k < 6; k++) I.array[p.j * 6 + k] = p.j * 4; I.needsUpdate = true;
+    _ra.addScaledVector(_rd.set(P[o + 6] - P[o], P[o + 7] - P[o + 1], P[o + 8] - P[o + 2]), 0.5).applyMatrix4(m.matrixWorld); K.shards(_ra.x, _ra.y, _ra.z, dx * 0.9, -0.2, dz * 0.9, Math.round(9 + p.w * p.h * 8), p.w, p.h, _ru.x, _ru.z);
+    var g = put(-2, 1, 0.9, 0.002, p.w, p.h, Math.random() * 50); g.m.makeBasis(_x.copy(_ru).multiplyScalar(p.w), _y.copy(_rv).multiplyScalar(p.h), _z.copy(_rn)).setPosition(_ra.x + _rn.x * 0.004, _ra.y + _rn.y * 0.004, _ra.z + _rn.z * 0.004); mesh.setMatrixAt(g.i, g.m); keep(g, p); if (p.m.parent !== p.r.root) { mesh.setMatrixAt(g.i, OFF); g.on = false; }   // (not on a door: it swings)
+    if (RP.Audio) RP.Audio.impact('glass', _p, 1.6); RP.emit('broke', { kind: 'pane', room: true, pos: new T.Vector3(_ra.x, _ra.y, _ra.z), by: K.by || null }); return 'glass';
+  }
+
   // ------------------------------------------------------------------ the mark of one round
   K.hit = function (h, dx, dy, dz, heavy) {
     var mat = h.mat || 'stone', b = h.box, x = h.x, y = h.y, z = h.z, s = heavy ? 1.5 : 1; if (!mesh) return mat; K.last = null;
     if (mat === 'water' || mat === 'cloth' || mat === 'flesh') return mat;
     if (b && (b.veh || b.parked || mat === 'car')) { var v = b.veh || b.parked; if (v && v.h) onCar(v.h, x, y, z, dx, dy, dz, rnd(0.07, 0.1) * s); return 'car'; }
+    if (b && b.room) { var rq = roomPane(h, dx, dy, dz); if (rq) return onRoomPane(rq, heavy, dx, dy, dz); }
     if (b && b.dyn) return mat;     // (it may move or be gone in a moment)
     if (b && b.kind === 'building' && Math.abs(h.ny) < 0.3) { var p = K.pane(x, y, z, dx, dy, dz); if (p === 'metal') mat = p; else if (p) return onPane(p, heavy, dx, dy, dz); else if (mat === 'glass') mat = 'metal'; }
     else if (mat === 'glass') { K.add('glass', x, y, z, h.nx, h.ny, h.nz, rnd(0.35, 0.55)); return mat; }
@@ -181,7 +214,7 @@
     frame: function (dt, sdt, on) {
       if (!mesh || !on) return; if (sdt) fall(sdt);
       for (var i = 0; i < L.length; i++) {
-        var o = L[i], h = o.h; if (!h) continue; if (h.i !== o.hi) { o.h = null; mesh.setMatrixAt(i, OFF); dirty = true; continue; } if (o.was.equals(h.m)) continue; o.was.copy(h.m); _m.multiplyMatrices(h.m, o.at); mesh.setMatrixAt(i, _m); dirty = true;
+        var o = L[i], h = o.h; if (o.rm && o.rm.meshes !== o.rs) { mesh.setMatrixAt(i, OFF); o.on = false; o.rm = o.rs = null; dirty = true; } if (!h) continue; if (h.i !== o.hi) { o.h = null; mesh.setMatrixAt(i, OFF); dirty = true; continue; } if (o.was.equals(h.m)) continue; o.was.copy(h.m); _m.multiplyMatrices(h.m, o.at); mesh.setMatrixAt(i, _m); dirty = true;
       }
       if (dirty) { dirty = false; mesh.instanceMatrix.needsUpdate = true; A.needsUpdate = B.needsUpdate = true; }
     },
