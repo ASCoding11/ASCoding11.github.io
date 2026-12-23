@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Leaf Sweep: friendlier garden gloves",
+  "tags": [
+    "Leaf Sweep"
+  ],
+  "items": [
+    "Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool."
+  ],
+  "es": {
+    "Leaf Sweep: friendlier garden gloves": "Leaf Sweep: guantes de jardín más simpáticos",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.": "Ahora llevas guantes acolchados de color crema con las puntas verdes, puños rojos y una hoja cosida en el dorso, con todas las herramientas."
+  }
+}
