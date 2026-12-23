@@ -54,7 +54,7 @@
     },
     clear: function () { var b = RP.G.mission && RP.G.mission.book; if (b && b.parent) b.parent.remove(b); },
     steps: [
-      { text: 'Get into Villa Calcara', sub: { keys: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Ctrl to sneak.', pad: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Click the right stick to sneak.', touch: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Sneak keeps you quiet.' }, at: V(-171, 8, 20.4),
+      { text: 'Get into Villa Calcara', sub: { keys: 'Climb the low garden wall above the lemon grove, or use the service gate in it. C to sneak.', pad: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Click the right stick to sneak.', touch: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Sneak keeps you quiet.' }, at: V(-171, 8, 20.4),
         // the two tools for staying unseen, said once each on the way in
         enter: function (m) { if (m.step) return; RP.after(7, function () { var e = RP.G.player.inv.corsa; if (e && e.mods && e.mods.suppressor) return; RP.emit('sub', 'Radio: There is a suppressor on the ground near you. With it on the pistol, only the closest guards hear a shot.', 5); }); RP.after(14, function () { RP.emit('sub', 'Radio: They can\'t see through smoke. Throw it, then cross.', 4.5); }); },
         check: function (m) { var p = RP.G.player; return p.pos.y > 19.5 && p.pos.x < -138 && p.pos.x > -196 && p.pos.z > 6.4 && p.pos.z < 64; } },

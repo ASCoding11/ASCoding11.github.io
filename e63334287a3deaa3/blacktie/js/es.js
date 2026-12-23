@@ -41,7 +41,7 @@
     'Halcyon Group\'s fixer is hosting a party on the terrace of Villa Calcara. His ledger of payments sits in the study. Slip in from the lemon terraces, take it, and leave by the cliff steps. Going unseen earns the Ghost rating.':
       'El hombre de confianza de Halcyon Group da una fiesta en la terraza de Villa Calcara. Su libro de pagos está en el estudio. Cuélate por los limoneros, tómalo y vete por la escalera del acantilado. Si nadie te ve, te llevas el rango Fantasma.',
     'Get into Villa Calcara': 'Entra en Villa Calcara',
-    'Climb the low garden wall above the lemon grove, or use the service gate in it. Ctrl to sneak.': 'Trepa el muro bajo del jardín, arriba de los limoneros, o usa su puerta de servicio. Ctrl para ir con sigilo.',
+    'Climb the low garden wall above the lemon grove, or use the service gate in it. C to sneak.': 'Trepa el muro bajo del jardín, arriba de los limoneros, o usa su puerta de servicio. C para ir con sigilo.',
     'Climb the low garden wall above the lemon grove, or use the service gate in it. Click the right stick to sneak.': 'Trepa el muro bajo del jardín, arriba de los limoneros, o usa su puerta de servicio. Pulsa la palanca derecha para ir con sigilo.',
     'Climb the low garden wall above the lemon grove, or use the service gate in it. Sneak keeps you quiet.': 'Trepa el muro bajo del jardín, arriba de los limoneros, o usa su puerta de servicio. Con Sigilo no haces ruido.',
     'There is a suppressor on the ground near you. With it on the pistol, only the closest guards hear a shot.': 'Hay un silenciador en el suelo, cerca de ti. Con él en la pistola, solo te oyen los guardias más cercanos.',
@@ -122,7 +122,7 @@
     'Look speed': 'Velocidad de la vista', 'Look speed while aiming': 'Velocidad al apuntar', 'Invert look up and down': 'Invertir la vista vertical', 'Field of view': 'Campo de visión', 'Volume': 'Volumen', 'Music': 'Música', 'Subtitles': 'Subtítulos', 'Camera shake': 'Sacudida de cámara', 'Vibration': 'Vibración', 'Blood effects': 'Efectos de sangre',
 
     // ---------------- controls ----------------
-    'Keyboard and mouse': 'Teclado y mouse', 'Controller': 'Control', 'Touch': 'Pantalla táctil', 'Mouse': 'Mouse', 'Right mouse or Shift': 'Clic derecho o Shift', 'Left mouse': 'Clic izquierdo', 'Space': 'Espacio', 'Click': 'Clic', 'Ctrl or C': 'Ctrl o C',
+    'Keyboard and mouse': 'Teclado y mouse', 'Controller': 'Control', 'Touch': 'Pantalla táctil', 'Mouse': 'Mouse', 'Right mouse or Shift': 'Clic derecho o Shift', 'Left mouse': 'Clic izquierdo', 'Space': 'Espacio', 'Click': 'Clic', 'C or Ctrl': 'C o Ctrl',
     'Move. Tap W twice and hold it to sprint; hold Alt to walk': 'Moverte. Pulsa W dos veces y mantenla para correr a fondo; mantén Alt para caminar',
     'Look. Aiming turns you the way you look': 'Mirar. Al apuntar te giras hacia donde miras',
     'Aim while held. A quick tap of the right button keeps you aiming until the next one, so a trackpad works too': 'Apuntar mientras lo mantienes. Con un clic derecho rápido sigues apuntando hasta el siguiente, así que también sirve un trackpad',
