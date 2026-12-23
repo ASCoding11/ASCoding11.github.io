@@ -7,9 +7,11 @@ const r = await ev(async () => {
   // a curb: across a street, sidewalk to sidewalk. The feet go down and up; the picture must not jolt
   const e = RP.Roads.E.filter(e => e.kind === 'street' && e.L > 200 && e.w > 9 && !e.Y).sort((a, b) => Math.hypot(a.P[0] + 700, a.P[1] - 1900) - Math.hypot(b.P[0] + 700, b.P[1] - 1900))[0], q = {}; RP.Roads.at(e, 40, 0, q);
   await R.go(q.x, q.z, q.yaw); V.list.slice().forEach(v => V.remove && V.remove(v)); p = G.player; put(q.x, q.z, q.yaw + Math.PI / 2);
+  // (between two parked cars, wherever there is a gap)
+  for (let s0 = 40; s0 < 150; s0 += 1.5) { RP.Roads.at(e, s0, 0, q); const c = Math.sin(q.yaw + Math.PI / 2), d = Math.cos(q.yaw + Math.PI / 2); let free = true; for (let k = 0; k < 9 && free; k += 0.5) if (W.blocked(q.x + c * k, W.ground(q.x + c * k, q.z + d * k, 1).y + 0.3, q.z + d * k, 0.45, 1.2)) free = false; if (free) { put(q.x, q.z, q.yaw + Math.PI / 2); out.gap = s0; break; } }
   let lc = null, jolt = 0, ys = []; run(0, 1, 100, () => { const y = RP.R.camera.position.y; if (lc != null) jolt = Math.max(jolt, Math.abs(y - lc)); lc = y; ys.push(p.pos.y); }); out.curb = f1(Math.max(...ys) - Math.min(...ys)); out.curbJolt = Math.round(jolt * 1000) / 1000;
   // a car: over the bonnet from the side, up on the roof from its middle
-  put(q.x, q.z, q.yaw); const v = V.spawn('berlina', q.x + Math.sin(q.yaw) * 6, q.z + Math.cos(q.yaw) * 6, q.yaw); run(0, 0, 3);
+  put(q.x, q.z, q.yaw); const v = V.spawn(V.TYPES.saloon ? 'saloon' : Object.keys(V.TYPES)[0], q.x + Math.sin(q.yaw) * 6, q.z + Math.cos(q.yaw) * 6, q.yaw); run(0, 0, 3);
   const at = (lz, side) => [v.pos.x + Math.sin(v.yaw) * lz + Math.cos(v.yaw) * side, v.pos.z + Math.cos(v.yaw) * lz - Math.sin(v.yaw) * side], loc = () => W.toLocal(v.box, p.pos.x, p.pos.z, {});
   let a = at(1.6, 1.5); put(a[0], a[1], v.yaw - Math.PI / 2); R.press('jump', true); run(0, 1, 3); R.press('jump', false); out.bonnetState = p.state; run(0, 1, 3); run(0, 0, 75); out.bonnetX = f1(loc().x);
   a = at(-0.2, 1.4); put(a[0], a[1], v.yaw - Math.PI / 2); R.press('jump', true); run(0, 1, 3); R.press('jump', false); run(0, 0, 80); out.roofY = f1(p.pos.y - v.pos.y);
