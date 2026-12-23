@@ -94,11 +94,11 @@
       sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uFar = SR.R.farU; sh.uniforms.uFoe = SR.R.foeU; sh.uniforms.uTint = m.userData.tint; SR.R.light(sh);
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
       sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform float uFar; uniform vec4 uFoe; varying vec4 vMat;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float inMouth = clamp(2.0 - abs(vMat.z * 4.0 - 2.0), 0.0, 1.0), eyeK = vMat.z * (1.0 - inMouth);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, eyeK);')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
-          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - vMat.z);',
+          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - eyeK);',
           '  reflectedLight.directDiffuse *= mix(vec3(1.0), vec3(1.1, 0.95, 0.9), (1.0 - nv) * 0.6 * vMat.x);',
           '  reflectedLight.indirectDiffuse *= mix(vec3(1.0), vec3(1.03, 0.98, 0.97), vMat.x);',
           '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
@@ -107,8 +107,10 @@
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55;',
           // at night, dark clothes on dark stone: the further off, the paler, most of all along the edge. And whoever the crosshair is on has an orange one
           '  reflectedLight.indirectDiffuse += vec3(0.24, 0.29, 0.36) * uFar * smoothstep(5.0, 24.0, length(vViewPosition)) * (0.25 + 0.75 * pow(1.0 - nv, 1.3)) * skyK;',
-          '  reflectedLight.indirectSpecular += vec3(1.5, 0.5, 0.08) * pow(1.0 - nv, 2.2) * uFoe.w * (1.0 - smoothstep(1.0, 1.35, distance(-vViewPosition, uFoe.xyz))); }'].join('\n'))
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
+          '  reflectedLight.indirectSpecular += vec3(1.5, 0.5, 0.08) * pow(1.0 - nv, 2.2) * uFoe.w * (1.0 - smoothstep(1.0, 1.35, distance(-vViewPosition, uFoe.xyz)));',
+          // no sky is seen, or mirrored, from inside a mouth
+          '  reflectedLight.indirectSpecular *= 1.0 - inMouth; reflectedLight.directSpecular *= 1.0 - 0.7 * inMouth; reflectedLight.indirectDiffuse *= 1.0 - 0.35 * inMouth; }'].join('\n'))
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, eyeK), vMat.y));');
     };
     m.customProgramCacheKey = function () { return 'sr-person'; };
   }

@@ -19,11 +19,11 @@ clothes recoloured and dirtied, lettering and badges painted out. The library's 
 | `morwenna.glb` | Professions/Construction_Female_01 | Morwenna Nance |
 | `vane.glb` | Professions/Business_Female_02 | Hester Vane |
 | `hand.glb` | Professions/Delivery_Male_01 | a Wrecker, hand |
-| `lampman.glb` | Professions/Fire_Male_02 | a Wrecker, lampman |
+| `lampman.glb` | Professions/Fire_Male_02, with the head of Professions/Fire_Male_05 | a Wrecker, lampman |
 | `stoker.glb` | Professions/Fire_Male_07 | a Wrecker, stoker |
 | `foreman.glb` | Adults/Male_Adult_05 | the foreman |
-| `denzil.glb` | Professions/Gardener_Male_01 | Denzil, taken prisoner |
-| `jago.glb` | Professions/Construction_Male_03 | Jago, taken prisoner |
+| `denzil.glb` | Adults/Male_Adult_03 | Denzil, taken prisoner |
+| `jago.glb` | Adults/Male_Adult_04 | Jago, taken prisoner |
 | `tamsin.glb` | Adults/Female_Adult_07 | Tamsin, taken prisoner |
 
 The skeleton's bone names and rest orientations are those of the Universal Animation Library by Quaternius (CC0).

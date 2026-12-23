@@ -10,7 +10,7 @@ that every clip in the motion library (tools/anims) plays on them, plus the hair
   depends on the joint matrices, so nothing is re-posed or resampled. The turn from each Biped bone to its game joint
   is kept with the rig (rig.py), so Rocketbox's own motion clips play on these bodies exactly as they were made.
   Textures. Body, head and gear go into one atlas; `ops` recolours cloth and paints out lettering and flags.
-  _mat (per vertex, 0..1): x skin, y gloss (from the specular map), z eyeball, w cloth that may take a tint.
+  _mat (per vertex, 0..1): x skin, y gloss (from the specular map), z eyeball (one half: the inside of the mouth), w cloth that may take a tint.
   The face. The avatars come with 28 small bones in the face. FACE gathers them into 14 joints of our own after the 67 (no
   clip knows them; js/face.js moves them): each hangs on the head, stands upright in the bind pose, and turns or slides
   about the place named last. `blink` in the rig says how far an upper lid has to turn until it meets the lower one.
@@ -152,17 +152,30 @@ def quat(m):
     else: s = sqrt(1 + m[2, 2] - m[0, 0] - m[1, 1]) * 2; q = [(m[0, 2] + m[2, 0]) / s, (m[1, 2] + m[2, 1]) / s, s / 4, (m[1, 0] - m[0, 1]) / s]
     return (np.array(q) / np.linalg.norm(q)).tolist()
 
-def build(kind, root, outdir, over=None):
-    spec = dict(CAST[kind]); spec.update(over or {}); folder = os.path.join(root, spec['src']); name = os.path.basename(folder); out = os.path.join(outdir, kind); os.makedirs(out, exist_ok=True)
-    sc = fbx.Scene(os.path.join(folder, 'Export', name + '.fbx'))
+def read(folder):
+    """one avatar, bound to the skeleton: mesh, vertices, normals, joints' turns and places, face pivots, weights, which vertices are eyeball, textures"""
+    sc = fbx.Scene(os.path.join(folder, 'Export', os.path.basename(folder) + '.fbx'))
     hi = [i for i in sc.models() if sc.obj[i].props[2] == 'Mesh' and 'hipoly' in sc.name(i)][0]; me = sc.mesh(hi)
-    V, NM, W, P, turn, pivot = bind(sc, me); jid, wgt = weights(me, len(V)); P, W = finish(P, W, V, jid, wgt)
-    N = (NM @ me['N'].T).T; N /= np.linalg.norm(N, axis=1, keepdims=True)
-    eye = np.zeros(len(V))
+    V, NM, W, P, turn, pivot = bind(sc, me); jid, wgt = weights(me, len(V)); P, W = finish(P, W, V, jid, wgt); eye = np.zeros(len(V)); td = os.path.join(folder, 'Textures')
     for b, w in me['W'].items():
         if bare(b) in ('LEye', 'REye'): np.add.at(eye, w['ix'], w['w'])
+    return me, V, unit_rows((NM @ me['N'].T).T), W, P, turn, pivot, jid, wgt, eye, {f.lower(): os.path.join(td, f) for f in os.listdir(td)}
+
+def graft(a, b):
+    """somebody else's head on this body: their face with its joints and its picture, set where this one's head joint is"""
+    me, V, N, W, P, turn, _, jid, wgt, eye, files = a; m2, V2, N2, _, P2, _, pv2, j2, w2, e2, f2 = b; d = P[IDX['Head']] - P2[IDX['Head']]
+    h, h2 = (next(i for i, m in enumerate(q['mats']) if m.lower().endswith('_head')) for q in (me, m2)); t, u = me['tris'][me['tmat'] != h], m2['tris'][m2['tmat'] == h2]
+    n, c = len(V), len(me['vert']); gone = np.setdiff1d(np.arange(n), me['vert'][t]); jid[gone] = IDX['Head']; wgt[gone] = [1, 0, 0, 0]
+    me.update(vert=np.r_[me['vert'], m2['vert'] + n], UV=np.r_[me['UV'], m2['UV']], tris=np.r_[t, u + c], tmat=np.r_[me['tmat'][me['tmat'] != h], np.full(len(u), h)], mats=[m2['mats'][h2] if i == h else m for i, m in enumerate(me['mats'])])
+    files.update({f: p for f, p in f2.items() if f.startswith(m2['mats'][h2].lower())})
+    return me, np.r_[V, V2 + d], np.r_[N, N2], W, P, turn, pv2 + d, np.r_[jid, j2], np.r_[wgt, w2], np.r_[eye * 0, e2], files
+
+def build(kind, root, outdir, over=None):
+    spec = dict(CAST[kind]); spec.update(over or {}); folder = os.path.join(root, spec['src']); name = os.path.basename(folder); out = os.path.join(outdir, kind); os.makedirs(out, exist_ok=True)
+    got = read(folder)
+    if spec.get('head'): got = graft(got, read(os.path.join(root, spec['head']))); name += ' with the head of ' + os.path.basename(spec['head'])
+    me, V, N, W, P, turn, pivot, jid, wgt, eye, files = got
     # ---- textures
-    td = os.path.join(folder, 'Textures'); files = {f.lower(): os.path.join(td, f) for f in os.listdir(td)}
     def find(m, what):
         c = sorted((f for f in files if f.startswith(m.lower() + '_' + what) or f.startswith(m.lower() + '_opacity_' + what)), key=len); return files[c[0]] if c else None
     part = lambda m: m.split('_', 1)[1].lower().replace('glasses', 'glasses_opacity')   # (the spectacles' own see-through texture)
@@ -179,9 +192,9 @@ def build(kind, root, outdir, over=None):
     for i, m, p in mats:
         x, y, w, h = rects[p]; im = Image.open(find(m, 'color')); a = np.asarray(im.convert('RGBA')).astype(np.float32)
         for op in spec.get('ops', {}).get(p, []): a = op(a)
-        if p == 'head':                                            # inside the mouth it is dark; the teeth (the only pale things there) less so
+        if p == 'head':                                            # inside the mouth it is dark red; the teeth (the only pale things there) less dark
             h_, w_ = a.shape[:2]
-            for y0, x0, x1 in ((.615, 0, .139), (.82, .139, .2)): r = a[int(h_ * y0):, int(w_ * x0):int(w_ * x1), :3]; k = np.clip((r[..., 2:] - 48) / 46, 0, 1); r *= .30 + k * k * (3 - 2 * k) * .48
+            for y0, x0, x1 in ((.615, 0, .139), (.82, .139, .2)): r = a[int(h_ * y0):, int(w_ * x0):int(w_ * x1), :3]; k = np.clip((r[..., 2:] - 48) / 46, 0, 1); k = k * k * (3 - 2 * k); r *= np.array([.95, .46, .46]) * (1 - k) + np.array([.80, .76, .72]) * k
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); full[p] = np.asarray(im); uv = me['UV'][me['tris'][me['tmat'] == i]]
         if p.endswith('opacity'): im = bleed(im).resize((w, h), Image.LANCZOS); atlas[y:y + h, x:x + w] = np.asarray(im)
         else:
@@ -226,7 +239,8 @@ def build(kind, root, outdir, over=None):
             if t is mouth: skin = skin * 0 + 1                                  # (wet and red, and nothing of the sheen cloth has)
             f = find(m, 'specular'); gl = np.zeros(len(vv))
             if f: sp = lum(np.asarray(Image.open(f).convert('RGB').resize((256, 256), Image.BOX)).astype(np.float32)); gl = sp[np.clip((uv[:, 1] * 256).astype(int), 0, 255), np.clip((uv[:, 0] * 256).astype(int), 0, 255)] / 255
-            cols.append((vv, au, np.c_[skin, np.clip(gl * 1.6, 0, 1), (eye[vv] > 0.5) * 1.0, (skin < 0.5) * (p == 'body')], N[c]))
+            if p == 'head': gl = gl * (.25 + .75 * skin)                 # hair painted on the skull is no mirror
+            cols.append((vv, au, np.c_[skin, np.clip(gl * 1.6, 0, 1), (eye[vv] > 0.5) * 1.0 + .5 * (t is mouth), (skin < 0.5) * (p == 'body')], N[c]))
         if not cols: continue
         vv = np.concatenate([c[0] for c in cols]); uv = np.concatenate([c[1] for c in cols]); mt = np.concatenate([c[2] for c in cols]); nn = np.concatenate([c[3] for c in cols])
         if gname == 'Hair':                                         # lit as one head of hair, not as a pile of flat cards facing every way: mostly the
