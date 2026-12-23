@@ -224,6 +224,7 @@ details ul{margin:8px 0;padding-left:20px;font:600 15px/1.35 var(--f)}
 }
 @media (max-height:480px) and (min-width:560px) and (max-width:760px){#menu .panel>.sub{display:none} #menu .panel>.who{grid-area:2/1/span 3;align-self:center} #menu .panel{column-gap:16px} #menu .panel>.opts{gap:5px 18px} #lookN{display:none}}
 @media (max-height:340px){.modes small{display:none}}
+@media (max-height:600px) and (max-width:480px){.modes small,#menu .panel>.sub,#lookN{display:none}}
 @media (max-height:480px){#ward .panel{margin:auto auto 58px}}
 @media (prefers-reduced-motion:reduce){#feed div{animation:none}#toast{transition:none}}
 </style>
@@ -1157,17 +1158,24 @@ function paintTile(t){
   }
   t.dirty=false;
 }
-function drawTiles(g,x0,y0,x1,y1,budget){
+function drawTiles(g,x0,y0,x1,y1,budget,ex){          // ex: where the arena's middle is on screen, when tiles fit the pixels exactly
   const a=Math.floor((x0-V.org)/TU),b=Math.floor((x1-V.org)/TU),c=Math.floor((y0-V.org)/TU),d=Math.floor((y1-V.org)/TU),R=PACore.SHAPES[V.shape].half+330;
-  tileTick++;const px=Math.ceil(TU*TS);let done=0;const t0=performance.now();
-  for(let j=c;j<=d;j++)for(let i=a;i<=b;i++){
+  tileTick++;const px=Math.ceil(TU*TS-.001),o=ex&&Math.round(V.org*ex[2]);if(ex){g.save();g.setTransform(1,0,0,1,ex[0]+o,ex[1]+o)}let done=0;const t0=performance.now();
+  // One tile past each edge is painted ahead of time, when a frame has nothing else to paint, so moving never uncovers many at once.
+  const cold=!tiles.size,late=()=>performance.now()-t0;let ahead=0;       // cold: the first look at an arena, painted whole
+  for(let pass=0;pass<2;pass++)for(let j=c-pass;j<=d+pass;j++)for(let i=a-pass;i<=b+pass;i++){
+    const off=i<a||i>b||j<c||j>d;if(pass&&(!off||done||ahead))continue;
     const wx=V.org+i*TU,wy=V.org+j*TU;if(wx>R||wy>R||wx+TU<-R||wy+TU<-R)continue;
     const key=i+','+j;let t=tiles.get(key);
+    if(pass){if(t){t.used=tileTick;continue}ahead=1}
     if(!t){t={i,j,c:document.createElement('canvas'),dirty:true,fresh:true,px};t.c.width=t.c.height=px;t.g=t.c.getContext('2d',{alpha:false});tiles.set(key,t)}
     t.used=tileTick;
-    if(t.dirty&&(t.fresh||done<2||performance.now()-t0<budget)){if(t.px!==px){t.px=px;t.c.width=t.c.height=px}paintTile(t);t.fresh=false;done++}
-    g.drawImage(t.c,wx,wy,TU+.6,TU+.6);
+    if(t.dirty&&(done<2||late()<budget||t.fresh&&(cold&&!pass||late()<budget*3))){if(t.px!==px){t.px=px;t.c.width=t.c.height=px}paintTile(t);t.fresh=false;done++}
+    if(pass)continue;
+    if(t.fresh){g.fillStyle=PACore.edge(V.shape,wx+TU/2,wy+TU/2)>0?TABLE:CLOTH;if(ex)g.fillRect(i*px,j*px,px,px);else g.fillRect(wx,wy,TU+.6,TU+.6);continue}
+    if(!ex)g.drawImage(t.c,wx,wy,TU+.6,TU+.6);else if(t.px===px)g.drawImage(t.c,i*px,j*px);else g.drawImage(t.c,i*px,j*px,px,px);
   }
+  if(ex)g.restore();
   if(tiles.size>110)for(const [k,t] of tiles)if(t.used<tileTick-240){tiles.delete(k);t.c.width=0}
   return done;
 }
@@ -1410,14 +1418,19 @@ let touchUI=matchMedia('(pointer:coarse)').matches;
 function resize(){
   W=Math.max(1,cv.clientWidth);H=Math.max(1,cv.clientHeight);DPR=Math.min(window.devicePixelRatio||1,2);
   DPR=Math.min(DPR,Math.sqrt(2.9e6/(W*H)))*qual;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-  const k=clamp(Math.round(zoomBase()*DPR*10)/10,.7,1.7);if(k!==TS){TS=k;dirtyAll()}                          // old tiles stay up, a little soft, until each is repainted
+  const k=clamp(Math.round(zoomBase()*DPR*10)/10,.7,1.7);cam.px=0;if(k!==TS){TS=k;dirtyAll()}                 // old tiles stay up, a little soft, until each is repainted
 }
 const zoomBase=()=>Math.sqrt(W*H)/(Math.min(W,H)<520?660:790);
 function wantZoom(){const w=cam.who,n=w&&V&&V.mode!=='team'?V.count[w.land]:V&&V.mode==='team'?1400:0;const s=Math.sqrt(n*64/Math.PI);return zoomBase()*790/(790+Math.min(s,900)*.42)}
 function camTo(dt){
   let w=cam.who;if(state==='menu'&&(!w||!w.alive||clock>cam.next)){cam.next=clock+14;const a=[...V.bodies.values()].filter(b=>b.alive).sort((p,q)=>V.count[q.land]-V.count[p.land]);if(a[0])w=cam.who=a[Math.floor(Math.random()*Math.min(3,a.length))]}
   if(me)w=cam.who=me;if(!w)return;
-  const z=wantZoom()*(1-cam.k*.07);cam.k*=Math.exp(-dt*3.2);cam.z+=(z-cam.z)*(1-Math.exp(-dt*2.2));
+  // The zoom moves in small steps and stops exactly on one where a land tile is a whole number of screen pixels, so tiles
+  // are copied straight to the screen instead of being rescaled every frame (much quicker without a graphics chip, and sharper).
+  const u=TU*DPR,wp=wantZoom()*u;if(!cam.px||Math.abs(wp-cam.px)>Math.max(9,cam.px*.045))cam.px=Math.round(wp/4)*4;
+  const zs=cam.px/u,z=zs*(1-cam.k*.07);cam.k*=Math.exp(-dt*3.2);cam.z+=(z-cam.z)*(1-Math.exp(-dt*2.6));
+  cam.exact=cam.px<=1.75*TU&&Math.abs(cam.z/zs-1)<.004&&cam.k<.05;
+  if(cam.exact){cam.z=zs;const k=cam.px/TU;if(k!==TS){TS=k;dirtyAll()}}
   const h=P.SHAPES[V.shape].half+150,hw=W/2/cam.z,hh=H/2/cam.z;
   let tx=w.x+Math.cos(w.h)*46,ty=w.y+Math.sin(w.h)*46;
   if(state==='menu'&&W>760)tx-=W*.17/cam.z;
@@ -1433,7 +1446,7 @@ function render(dt){
   g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle=TABLE;g.fillRect(0,0,cv.width,cv.height);
   g.setTransform(K,0,0,K,Math.round(cv.width/2-(cam.x+ox)*K),Math.round(cv.height/2-(cam.y+oy)*K));
   const x0=cam.x-W/2/cam.z-20,y0=cam.y-H/2/cam.z-20,x1=cam.x+W/2/cam.z+20,y1=cam.y+H/2/cam.z+20;
-  perf.tiles+=drawTiles(g,x0,y0,x1,y1,4.5);
+  perf.tiles+=drawTiles(g,x0,y0,x1,y1,4.5,cam.exact?[Math.round(cv.width/2-(cam.x+ox)*K),Math.round(cv.height/2-(cam.y+oy)*K),K]:null);
   for(let i=ghosts.length-1;i>=0;i--){const q=ghosts[i];q.t+=dt;if(q.t>.55){ghosts.splice(i,1);continue}g.globalAlpha=1-q.t/.55;g.fillStyle=COLS[q.col].c;g.translate(0,-q.t*26);g.fill(q.p);g.translate(0,q.t*26);g.globalAlpha=1}
   for(let i=waves.length-1;i>=0;i--){                     // claimed land sweeps in from where the loop closed
     const w=waves[i];w.t+=dt;const u=w.t/w.T;if(u>=1.5){waves.splice(i,1);continue}
