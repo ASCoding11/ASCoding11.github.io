@@ -102,18 +102,21 @@ for p in woods:
             if key in cell: continue
             cell.add(key); Tr.append((d,round(a),round(b),round(rn.uniform(12,21))))
 Tr.sort(key=lambda t:t[0]); print('far trees',len(Tr),np.histogram([t[0] for t in Tr],[0,350,800,1500,2600,4500,9000])[0]); Tr=Tr[:F['trees']]
-# ---- a picture of what lies on the ground: red asphalt, green paving, blue water
+# ---- a picture of what lies on the ground: red asphalt, green paving, blue water, a little blue the woods
 pm=F['px']; IW,IH=int((FX1-FX0)/pm),int((FY1-FY0)/pm); SS=2; ch=[Image.new('L',(IW*SS,IH*SS)) for _ in range(3)]; Dw=[ImageDraw.Draw(c) for c in ch]; pt=lambda r:[((x-FX0)/pm*SS,(FY1-y)/pm*SS) for x,y,*_ in r]
 WD=dict(motorway=26,motorway_link=9,trunk=22,trunk_link=9,primary=17,secondary=14,tertiary=11,residential=9,unclassified=8,service=5,living_street=6)
 Dw[1].rectangle([0,0,IW*SS,IH*SS],fill=185)
 for x in load('eifar','land_use')+load('eifar','land'):
     if x['class'] in('park','cemetery','golf_course','grass','garden','recreation_ground','pitch','forest','wood','meadow','farmland','village_green','flowerbed','scrub','grassland','allotments') or x['subtype'] in('park','golf','forest','agriculture'):
         for p in polys(x['g']): Dw[1].polygon(pt(p.exterior.coords),fill=70 if x['class'] in('park','garden','cemetery') and p.area<90000 else 0)
+# woods: a quarter of the way up the blue (surfaces.js paints treetops there), with the clearings in them left out
+gr=sorted(((p,x['class']) for k in('land_use','land') for x in load('eifar',k) if x['class'] in('forest','wood','grass','meadow','pitch','recreation_ground','golf_course','grassland','track','parking','residential','sports_centre') for p in polys(x['g'])),key=lambda t:-t[0].area)
+for p,c in gr: Dw[2].polygon(pt(p.exterior.coords),fill=68 if c in('forest','wood') else 0)
 seg=[x for x in load('eifar','segment') if x['g'].geom_type=='LineString' and not any((f or {}).get('values') and 'is_tunnel' in f['values'] for f in (x['road_flags'] or []))]
 for x in seg:
     if x['subtype']=='rail': Dw[1].line(pt(x['g'].coords),fill=170,width=max(1,int(5/pm*SS))); continue
     w=WD.get(x['class'])
-    if w: Dw[0].line(pt(x['g'].coords),fill=255,width=max(1,round(w/pm*SS)),joint='curve')
+    if w: Dw[0].line(pt(x['g'].coords),fill=255,width=max(1,round(w/pm*SS)),joint='curve'); Dw[2].line(pt(x['g'].coords),fill=0,width=max(1,round(w/pm*SS)))
 BR=[]
 for x in seg:
     w=WD.get(x['class']); g=x['g']

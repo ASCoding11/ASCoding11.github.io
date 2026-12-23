@@ -717,8 +717,8 @@
     'uniform sampler2D uMapA; uniform sampler2D uMapB; uniform sampler2D uMapL; uniform float uSize[NL]; uniform float uGL[8]; uniform vec3 uGrassT; uniform vec3 uPaveT; uniform float uLeafy; uniform float uLeafL;\n#ifdef FARLAND\nuniform sampler2D uFarMap; uniform vec4 uFarBox;\n#endif',
     'float cov(float v){ return smoothstep(0.42, 0.58, v); }',
     'void gl2(int i, float k, vec2 dx, vec2 dy){ if (k <= 0.004) return; float L = uGL[i], z = uSize[int(L + 0.5)]; lay(L, vWPos.xz / z, dx / z, dy / z, k); }',
-    'void ground(){ vec2 dx = dFdx(vWPos.xz), dy = dFdy(vWPos.xz); float dist = distance(vWPos, cameraPosition); vec2 q = (vWPos.xz - uWorld.xy) * uWorld.zw; vec4 a = vec4(0.0), b = vec4(0.0); if (q.x > 0.0 && q.y > 0.0 && q.x < 1.0 && q.y < 1.0) { a = texture2D(uMapA, q); b = texture2D(uMapB, q); b.a = texture2D(uMapL, q).r; }',
-    '#ifdef FARLAND\n  else { vec2 fq = (vWPos.xz - uFarBox.xy) * uFarBox.zw; vec3 fm = texture2D(uFarMap, fq).rgb; if (fm.b > 0.5 && fm.r < 0.3) discard; a.b = smoothstep(0.2, 0.55, fm.r); a.g = fm.g * 0.75; b.a = 0.2; }\n#endif',
+    'void ground(){ float wood = 0.0; vec2 dx = dFdx(vWPos.xz), dy = dFdy(vWPos.xz); float dist = distance(vWPos, cameraPosition); vec2 q = (vWPos.xz - uWorld.xy) * uWorld.zw; vec4 a = vec4(0.0), b = vec4(0.0); if (q.x > 0.0 && q.y > 0.0 && q.x < 1.0 && q.y < 1.0) { a = texture2D(uMapA, q); b = texture2D(uMapB, q); b.a = texture2D(uMapL, q).r; }',
+    '#ifdef FARLAND\n  else { vec2 fq = (vWPos.xz - uFarBox.xy) * uFarBox.zw; vec3 fm = texture2D(uFarMap, fq).rgb; if (fm.b > 0.5 && fm.r < 0.3) discard; a.b = smoothstep(0.2, 0.55, fm.r); a.g = fm.g * 0.75; b.a = 0.2;\n#ifdef FARWOOD\n wood = smoothstep(0.14, 0.22, fm.b) * (1.0 - smoothstep(0.42, 0.5, fm.b)) * (1.0 - smoothstep(0.25, 0.45, fm.r));\n#endif\n }\n#endif',
     '  gEmis = 0.0; gSun = 1.0; float z = uSize[int(uGL[0] + 0.5)]; lay(uGL[0], vWPos.xz / z, dx / z, dy / z, 1.0);',
     '  if (dist > 9.0) { vec2 r2 = mat2(0.81, 0.59, -0.59, 0.81) * vWPos.xz / (z * 2.7); vec4 t = textureGrad(uCol, vec3(r2, uGL[0]), dx / z / 2.7, dy / z / 2.7); gCol = mix(gCol, t.rgb * t.rgb, 0.5 * smoothstep(9.0, 30.0, dist)); }',
     '  \n#ifndef FARLAND\n if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) { gCol *= vec3(0.62, 0.56, 0.5); b.a = 0.75; }\n#endif\n float mac = texture2D(uNoise, vWPos.xz * 0.012).r, mac2 = texture2D(uNoise, vWPos.xz * 0.05 + 0.3).g, mac3 = texture2D(uNoise, vWPos.xz * 0.21).b; gCol *= mix(0.76, 1.2, mac) * mix(0.88, 1.12, mac2) * uGrassT; gCol = mix(gCol, gCol * vec3(1.22, 1.05, 0.66), smoothstep(0.55, 0.8, mac2 * 0.6 + mac3 * 0.4) * 0.6);',
@@ -733,6 +733,8 @@
     '  float hard = max(max(pave, asp), max(conc, blue)); gCol *= mix(1.0, mix(0.84, 1.1, mac) * mix(0.93, 1.06, mac3), hard); if (hard > 0.0 && lf > 0.02) { float lz = uSize[int(uLeafL + 0.5)]; vec2 luv = vWPos.zx / lz * 1.07; vec4 l1 = textureGrad(uCol, vec3(luv, uLeafL), dx.yx / lz, dy.yx / lz); float th = 1.0 - lf * 0.36 * mac3, m = smoothstep(th, th + 0.02, l1.a) * hard * (1.0 - smoothstep(12.0, 40.0, dist) * 0.7); gCol = mix(gCol, l1.rgb * l1.rgb, m); }',
     // miles off, a city is mostly roofs, trees and shaded walls, not the bare paving between them
     '#ifdef FARLAND\n  if (q.x < 0.0 || q.y < 0.0 || q.x > 1.0 || q.y > 1.0) gCol = mix(gCol, vec3(0.030, 0.034, 0.029), smoothstep(1100.0, 4200.0, dist) * mix(0.55, 0.93, hard));\n#endif',
+    // a wood from above: treetops, lit on one side and dark between, some turned by autumn
+    '#ifdef FARWOOD\n  if (wood > 0.01) { vec2 w = vWPos.xz; float n1 = texture2D(uNoise, w * 0.0031).r, n2 = texture2D(uNoise, w * 0.0127 + 0.4).g, n3 = texture2D(uNoise, w * 0.034 + 0.7).b, top = clamp(n2 * 0.9 + n3 * 0.7 - 0.3, 0.0, 1.0); vec3 leaf = mix(vec3(0.004, 0.007, 0.004), vec3(0.021, 0.027, 0.010), top) * mix(0.62, 1.38, smoothstep(0.3, 0.7, n1 * 0.5 + texture2D(uNoise, w * 0.0011).g * 0.5)); leaf = mix(leaf, leaf * vec3(2.6, 1.15, 0.5), clamp(uLeafy, 0.0, 1.0) * smoothstep(0.35, 0.7, n2 * 0.5 + n1 * 0.5)); gCol = mix(gCol, leaf, wood); gRough = mix(gRough, 1.0, wood); }\n#endif',
     '}'
   ].join('\n');
 
@@ -785,7 +787,7 @@
       v = rep(v, '#include <common>', '#include <common>\n' + decl);
       v = rep(v, '#include <begin_vertex>', '#include <begin_vertex>\n' + inst + body);
       v = rep(v, '#include <project_vertex>', '#include <project_vertex>\nvWPos = (mWI * vec4(transformed, 1.0)).xyz; ' + (o.worldN ? 'vWN = ' + o.worldN + ';' : 'vWN = mat3(mWI) * objectNormal;'));
-      let fd = `#define SH_TAPS ${Q > 1 ? 14 : Q > 0 ? 9 : 5}\n#define NL ${S.names.length}\n#define NROOM ${ROOMS.length}\n${S.farland ? '#define FARLAND\n' : ''}` + F_LIGHT + '\n' + (ROOMS.length ? F_ROOM + '\n' : '');
+      let fd = `#define SH_TAPS ${Q > 1 ? 14 : Q > 0 ? 9 : 5}\n#define NL ${S.names.length}\n#define NROOM ${ROOMS.length}\n${S.farland ? '#define FARLAND\n' : ''}${S.farwood ? '#define FARWOOD\n' : ''}` + F_LIGHT + '\n' + (ROOMS.length ? F_ROOM + '\n' : '');
       if (o.mode) fd += F_STACK + '\n';
       if (o.mode === 'facade') fd += 'float h21v(vec2 p){ vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\n' + F_FACADE() + '\n';
       if (o.mode === 'solid') fd += 'varying float vL; varying vec2 vQ; uniform float uSize[NL];\n';

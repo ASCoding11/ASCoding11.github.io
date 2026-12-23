@@ -30,7 +30,7 @@
     A.put = (x, y, yaw, pitch, z) => { flight = null; h = W.floor(x, y, z); [A.x, A.y] = push(x, y); A.yaw = tyaw = yaw; A.pitch = tpitch = pitch || 0; h = W.floor(A.x, A.y, z); A.z = h + EYE; vx = vy = vz = 0; A.fly = false; place(); };
     const place = () => { cam.position.set(A.x, A.z, -A.y); cam.rotation.set(A.pitch, -A.yaw, 0); };
     // a slow flight along a few points, each [x, y, height above the ground] looking at another, for looking at a sight
-    A.glide = (from, at, secs, done) => { flight = { p: from.map(q => new G.THREE.Vector3(q[0], W.ground(q[0], q[1]) + q[2], -q[1])), a: at.map(q => new G.THREE.Vector3(q[0], W.ground(q[0], q[1]) + q[2], -q[1])), t: 0, secs, done }; flight.cp = new G.THREE.CatmullRomCurve3(flight.p, false, 'centripetal'); flight.ca = flight.a.length > 1 ? new G.THREE.CatmullRomCurve3(flight.a, false, 'centripetal') : null; };
+    A.glide = (from, at, secs, done) => { const V = q => new G.THREE.Vector3(q[0], (W.opts.place && W.opts.place.level ? 0 : W.ground(q[0], q[1])) + q[2], -q[1]); flight = { p: from.map(V), a: at.map(V), t: 0, secs, done }; flight.cp = new G.THREE.CatmullRomCurve3(flight.p, false, 'centripetal'); flight.ca = flight.a.length > 1 ? new G.THREE.CatmullRomCurve3(flight.a, false, 'centripetal') : null; };
     A.gliding = () => !!flight; A.stopGlide = () => { flight = null; };
 
     /* keys and mouse */

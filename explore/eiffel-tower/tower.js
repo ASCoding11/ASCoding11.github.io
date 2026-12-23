@@ -24,7 +24,7 @@
 
   /* ---------- paint ---------- */
   // the yellow-brown of the coat begun in 2019, as Eiffel had it in 1907; darker at the foot than at the top, so that it looks even against the sky
-  const paint = h => { const k = 0.80 + 0.42 * Math.max(0, Math.min(1, h / 290)); return [0.385 * k, 0.222 * k, 0.092 * k]; }, DARK = [0.10, 0.055, 0.03];
+  const paint = h => { const k = 0.80 + 0.42 * Math.max(0, Math.min(1, h / 290)); return [0.362 * k, 0.224 * k, 0.108 * k]; }, DARK = [0.10, 0.055, 0.03];
   const turn = (k, p) => k === 0 ? p : k === 1 ? [-p[1], p[0], p[2]] : k === 2 ? [-p[0], -p[1], p[2]] : [p[1], -p[0], p[2]], w3 = (k, p) => { const q = turn(k, p); return [q[0], q[2], -q[1]]; };
   const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add = (a, b, s) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]), unit = a => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mid = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 
@@ -32,8 +32,13 @@
     const b = T.cell(0, 0).b, own = T.cells[name] || (T.cells[name] = { w: new EX.Walls(), b: new K.Builder(T.detail) }), B = own.b, F = T.lace(0, 0, name), I = this; I.k = k; I.b = B; I.lace = F; I.T = T;
     // a flat plate, its rivets running along from a to d; both sides if two is set
     I.plate = (a, c, d, e, tn, key) => {
-      const p = [a, c, d, e].map(q => w3(k, q)), u = sub(p[1], p[0]), v = sub(p[3], p[0]), n = unit(cross(u, v)), lu = len(u), lv = len(v), S = K.SIZES[key || 'rivet'] || 1; B.set(key || 'rivet'); B.tint(...tn); const uv = [[0, 0], [lu, 0], [lu, lv], [0, lv]];
+      const p = [a, c, d, e].map(q => w3(k, q)), u = sub(p[1], p[0]), v = sub(p[3], p[0]), n = unit(cross(u, v)), lu = len(u), lv = len(v), S = K.SIZES[key || 'rivet'] || 1; B.set(key || 'rivet'); B.tint(tn[0], tn[1], tn[2], tn.length > 3 ? tn[3] : key === 'pane' ? 0.05 : undefined); const uv = [[0, 0], [lu, 0], [lu, lv], [0, lv]];
       [0, 1, 2, 0, 2, 3].forEach(i => B.vert(p[i][0], p[i][1], p[i][2], n[0], n[1], n[2], uv[i][0] / S, uv[i][1] / S));
+    };
+    // a wall of glass n panes wide: after dark each pane glows a little differently, brighter near the ceiling lights
+    I.glass = (a, c, d, e, n, tn) => {
+      const mix = (u, v) => [0, 1, 2].map(i => (a[i] * (1 - u) + c[i] * u) * (1 - v) + (e[i] * (1 - u) + d[i] * u) * v), row = [[0, 0.012], [0.24, 0.02], [0.31, 0.034], [1, 0.062]];
+      for (let i = 0; i < n; i++) { const g = 0.6 + 0.7 * ((i * 0.618 + a[0] * 0.37 + 90) % 1); for (let k = 0; k < 3; k++) { const p = mix(i / n, row[k][0]), q = mix((i + 1) / n, row[k][0]), r = mix((i + 1) / n, row[k + 1][0]), s = mix(i / n, row[k + 1][0]); I.plate(p, q, r, s, [...tn, g * (k === 1 ? 0.028 : (row[k][1] + row[k + 1][1]) / 2)], 'pane'); } }
     };
     I.both = (a, c, d, e, tn, key) => { I.plate(a, c, d, e, tn, key); I.plate(c, a, e, d, tn, key); };
     // an upright box from p to q, a wide at the foot and c at the head, its sides facing the map's axes

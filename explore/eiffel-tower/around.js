@@ -7,7 +7,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX, K = G.ASKit, P = EX.parts, L = EX.landmarks, PI = Math.PI, RAD = PI / 180, WL = -6.8, QUAY = -4.1, X = L.extra = L.extra || [];
-  const set = (b, k, r, g, c) => { b.set(k); b.tint(r, g === undefined ? r : g, c === undefined ? r : c); }, at = (b, x, y, z, f) => { b.push(); b.move(x, y, z); f(b); b.pop(); };
+  const set = (b, k, r, g, c) => { b.set(k); b.tint(r, g === undefined ? r : g, c === undefined ? r : c, k === 'pane' ? 0.05 : undefined); }, at = (b, x, y, z, f) => { b.push(); b.move(x, y, z); f(b); b.pop(); };
   const stone = (b, v) => set(b, 'pale', 0.86 * (v || 1), 0.80 * (v || 1), 0.69 * (v || 1)), wall = (b, v) => set(b, 'ashlar', 0.80 * (v || 1), 0.74 * (v || 1), 0.64 * (v || 1)), green = (b, v) => set(b, 'paint', 0.075 * (v || 1), 0.16 * (v || 1), 0.105 * (v || 1)), dark = b => set(b, 'iron', 0.7), white = (b, v) => set(b, 'panel', 0.95 * (v || 1), 0.95 * (v || 1), 0.93 * (v || 1)), steel = (b, v) => set(b, 'steel', v || 0.8), gold = b => set(b, 'gold', 1.0, 0.86, 0.6);
   const block = (T, x, y, r, n, lo, hi) => { n = n || 6; for (let i = 0; i < n; i++) { const a = i / n * PI * 2, c = (i + 1) / n * PI * 2, w = [x + r * Math.cos(a), y + r * Math.sin(a), x + r * Math.cos(c), y + r * Math.sin(c)]; if (lo !== undefined) w.push(lo, hi); T.solidWalls.push(w); } };
   const inW = (T, x, y, m) => { const w = T.place.world; m = m || 0; return x > w[0] + m && x < w[1] - m && y > w[2] + m && y < w[3] - m; };

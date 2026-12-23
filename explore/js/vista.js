@@ -17,7 +17,7 @@
       if (!P.far) return null; const img = fetch(dir + 'far.webp' + v).then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: 'none' })); F = V.far = await (await fetch(dir + 'far.json' + v)).json();
       const [nx, ny] = F.grid; H = new Float32Array(nx * ny); for (let j = 0, k = 0; j < ny; j++) { let h = 0; for (let i = 0; i < nx; i++, k++) { h += F.ground[k]; H[k] = h / 10; } }
       const t = new T.Texture(await img); t.flipY = false; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); t.needsUpdate = true;
-      const [x0, x1, y0, y1] = F.box; S.farland = { uFarMap: { value: t }, uFarBox: { value: new T.Vector4(x0, -y1, 1 / (x1 - x0), 1 / (y1 - y0)) } }; return F;
+      const [x0, x1, y0, y1] = F.box; S.farwood = !!P.woods; S.farland = { uFarMap: { value: t }, uFarBox: { value: new T.Vector4(x0, -y1, 1 / (x1 - x0), 1 / (y1 - y0)) } }; return F;
     };
     V.height = (x, y) => { const [nx, ny, s] = F.grid; let i = (x - F.box[0]) / s, j = (F.box[3] - y) / s; i = Math.max(0, Math.min(nx - 1.001, i)); j = Math.max(0, Math.min(ny - 1.001, j)); const a = i | 0, b = j | 0, u = i - a, v = j - b, o = b * nx + a; return (H[o] * (1 - u) + H[o + 1] * u) * (1 - v) + (H[o + nx] * (1 - u) + H[o + nx + 1] * u) * v; };
     // rings round the survey, each further out than the last
