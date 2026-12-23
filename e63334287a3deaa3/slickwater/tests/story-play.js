@@ -37,7 +37,7 @@ async function run(b, at, max) {
         return true;
       };
       const drive = (to, speed, near) => {
-        const p = G.player; if (!p.vehicle) { const v = Object.values(K.now.cars).filter(v => (!v.driven || v.driven.key) && !v.dead).sort((a, b) => K.off(a) - K.off(b))[0]; if (!v) return walk(to); if (K.off(v) > 3.2) return walk(v.pos); K.sit(v); return; }
+        const p = G.player; if (p.vehicle && p.vehicle.dead) { K.halt(p.vehicle); RP.Vehicles.exit(p); return; } if (!p.vehicle) { const v = Object.values(K.now.cars).concat(RP.Vehicles.list.filter(v => !v.driver && !v.driven && !v.traffic && !v.ty.air && !v.ty.water && K.off(v) < 60)).filter(v => (!v.driven || v.driven.key) && !v.dead).sort((a, b) => K.off(a) - K.off(b))[0]; if (!v) return walk(to); if (K.off(v) > 3.2) return walk(v.pos); K.sit(v); return; }
         const v = p.vehicle, k = String(to.x || to) + speed; if (!v.driven || v.driven.key !== k) K.drive(K.now, v, { to, speed: speed || 14, wild: 0.8, near: near == null ? 4 : near }).key = k;
         if (Math.hypot(v.pos.x - W.x, v.pos.z - W.z) > 3) { W.x = v.pos.x; W.z = v.pos.z; W.t = G.time; } else if (G.time - W.t > 14 && v.driven && v.driven.dist > 12) { L.push('STUCK driving at ' + Math.round(v.pos.x) + ',' + Math.round(v.pos.z)); W.jumps++; W.t = G.time; const P = v.driven.P, i = Math.min(P.length - 2, v.driven.i + 2); const q = RP.Roads.snap(P[i], P[i + 1], v.yaw) || { x: P[i], z: P[i + 1] }; K.put(v, { x: q.x, y: q.y, z: q.z, yaw: Math.atan2(P[i] - v.pos.x, P[i + 1] - v.pos.z) }); } return true;
       };
