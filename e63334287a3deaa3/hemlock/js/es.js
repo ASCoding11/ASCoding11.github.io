@@ -152,6 +152,7 @@
       '<b>Los pasos se oyen.</b> Si corres, te oyen desde lejos; si caminas, más de cerca. Acércate agachándote y nadie te oirá hasta que estés a su espalda.',
     'They heard you coming. Running is heard a long way off; crouch to creep up on someone.': 'Te oyeron llegar. Si corres, te oyen desde lejos; agáchate para acercarte sin que te oigan.',
     '← → turn the page · ↑ ↓ or wheel: read on · L: close': '← → pasar página · ↑ ↓ o rueda: seguir leyendo · L: cerrar', 'in the logbook: turn the page, read on': 'en el diario: pasar página, seguir leyendo',
+    'Which ones are deadly changes every match. Look here each time.': 'Cuáles son mortales cambia en cada partida. Míralo siempre aquí.', 'Matches: {m} · Wins: {w} · Best place: {b}': 'Partidas: {m} · Victorias: {w} · Mejor puesto: {b}', 'Your best place yet!': '¡Tu mejor puesto hasta ahora!',
     'Page {p} of {n}': 'Página {p} de {n}', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente',
 
     // ---------------- the map ----------------

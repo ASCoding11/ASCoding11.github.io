@@ -242,6 +242,9 @@ body.touch .look .sw{width:32px;height:32px}
 }
 .set input[type=range]{width:150px}
 .set.diff{margin:-4px 0 14px}
+#rec{margin:0 0 12px;font-size:15px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+#endSum .rec{margin:0 0 12px;text-align:center;font-size:15px;color:var(--ink-dim)} #endSum .rec b{color:var(--st)}
+#logbook .new{margin:2px 0 6px;font-weight:700}
 .set.diff label{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-dim)}
 .set select{font:600 16px var(--f-hud);background:#1a2016;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
 #plist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px;max-height:38vh;overflow:auto}
@@ -353,9 +356,9 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
 #endSum{text-align:left;margin:-8px 0 16px}
 #endSum:empty{display:none}
 #endSum .me{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px;margin:0 0 12px}
-#endSum .me div{background:rgba(0,0,0,.35);border-radius:4px;padding:6px 3px 5px;text-align:center}
+#endSum .me div{background:rgba(0,0,0,.35);border-radius:4px;padding:6px 1px 5px;text-align:center}
 #endSum .me b{display:block;font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap}
-#endSum .me span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin-top:2px}
+#endSum .me span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:0;color:var(--ink-dim);margin-top:2px}
 #endSum .h{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-dim);margin:0 7px 4px}
 #endSum ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:min(34vh,290px);overflow:auto;overscroll-behavior:contain}
 #endSum li{display:grid;grid-template-columns:22px 10px 1fr auto 18px;align-items:center;gap:7px;padding:4px 7px;border-radius:4px;font-size:15px;background:rgba(0,0,0,.22)}
@@ -441,6 +444,7 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
     <div class="field" id="onlineBox"><label for="room">Play online: room code</label>
       <div class="rowb" style="margin:0"><input type="text" id="room" maxlength="12" autocomplete="off" spellcheck="false" style="flex:1 1 130px;text-transform:uppercase"><button class="btn" id="btnJoin">Join or create</button></div></div>
     <p class="err" id="menuErr"></p>
+    <p id="rec" data-noi18n hidden></p>
     <details id="lookBox"><summary>Your look</summary>
       <button class="btn go" id="btnLookDone">Done</button>
       <div class="look" id="lookRows"></div>
