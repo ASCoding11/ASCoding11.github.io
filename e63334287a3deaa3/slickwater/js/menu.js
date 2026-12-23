@@ -87,7 +87,7 @@
   }
   function playJob() {
     var id = picked, at = id && RP.Run.place(RP.missions.list[id].at); if (!at) return; RP.Audio.init(); if (!G.running) { G.running = true; RP.Clock.set(Game().hour()); }
-    showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, then: function () { Game().sound(); RP.Run.start(id, 0); } });
+    showScreen(null); G.paused = false; Game().lock(); Game().go(at, { fresh: true, wait: RP.Run.cast(id), then: function () { Game().sound(); RP.Run.start(id, 0); } });
   }
   // the title's dial turns until the number of the line you are on stands under the mark
   var turned = 0;

@@ -137,10 +137,16 @@ odell phone: You don't have to use it. Your father never did. He had better hand
 [do gun]
 
 == stairs chat
-fenn radio: Four of them on the stairs. The fuse box is by the trash cans. So's the fire escape.
-  > Son cuatro en la escalera. La caja de fusibles está junto a la basura. La escalera de incendios también.
+fenn radio: Two of them on the stairs. Two more further up, having noodles. Fuse box is by the trash cans.
+  > Dos en la escalera. Otros dos más arriba, comiendo fideos. La caja de fusibles está junto a la basura.
+fenn radio: So's the fire escape.
+  > Y la escalera de incendios.
 fenn radio: Or the front door. If you're the front door type.
   > O la puerta principal. Si eres de los de la puerta principal.
+
+== more chat
+guard: What's going on down there? I'd just got the chopsticks working!
+  > ¿Qué pasa allá abajo? ¡Ya les había agarrado el modo a los palillos!
 
 == dark bark once
 bastion radio: Lights are out. Is that form six? Has anyone got a form six?

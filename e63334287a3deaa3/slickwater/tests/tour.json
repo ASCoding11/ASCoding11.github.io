@@ -1982,6 +1982,72 @@
 ]
 },
 {
+"area": "chelsea",
+"name": "The flower district, 28th Street",
+"at": [
+195,
+1.7,
+1356,
+290,
+5
+]
+},
+{
+"area": "chelsea",
+"name": "Curry Hill, Lexington Avenue",
+"at": [
+1053,
+1.7,
+1390,
+30,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "Broadway's wholesalers",
+"at": [
+460,
+1.7,
+1400,
+330,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Taxi garage, West 27th Street",
+"at": [
+-990,
+1.7,
+1520,
+330,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "The hospital on First Avenue",
+"at": [
+1640,
+1.7,
+900,
+120,
+18
+]
+},
+{
+"area": "chelsea",
+"name": "The cinema on 23rd Street",
+"at": [
+-262,
+1.7,
+1747,
+150,
+12
+]
+},
+{
 "area": "villages",
 "name": "Washington Square North and the arch",
 "at": [
@@ -2357,6 +2423,39 @@
 },
 {
 "area": "villages",
+"name": "Bleecker and MacDougal, the cafes",
+"at": [
+367,
+1.7,
+3430,
+75,
+10
+]
+},
+{
+"area": "villages",
+"name": "Bowery, the lamp shops",
+"at": [
+1424,
+1.7,
+4060,
+20,
+6
+]
+},
+{
+"area": "villages",
+"name": "7 Hudson Square",
+"at": [
+248.8,
+1.7,
+3975.6,
+339,
+20
+]
+},
+{
+"area": "villages",
 "name": "St Marks Place",
 "at": [
 1345,
@@ -2573,6 +2672,50 @@
 5270,
 185,
 10
+]
+},
+{
+"area": "mideast",
+"name": "Lexington's hotels from 48th",
+"at": [
+1046,
+1.7,
+-206,
+60,
+20
+]
+},
+{
+"area": "mideast",
+"name": "Park Avenue's glass, from 46th",
+"at": [
+900,
+1.7,
+-100,
+0,
+10
+]
+},
+{
+"area": "mideast",
+"name": "Third Avenue, uptown from 44th",
+"at": [
+1205,
+1.7,
+100,
+0,
+10
+]
+},
+{
+"area": "mideast",
+"name": "The copper pyramid on 40th",
+"at": [
+600,
+210,
+380,
+130,
+-8
 ]
 }
 ]

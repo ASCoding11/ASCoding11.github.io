@@ -15,3 +15,5 @@ Only the textures of `RP.TEX` exist (brick, brickbuff, brickold, concrete, plank
 
 Solid: a building that is left out of the tiles takes its walls with it. `V.hard` (villagekit.js) puts a box or walls in for each hand-made one; `V.harden()` at the end of
 the last file does it for every prism and big box of a landmark with a cut. `node tests/play.js tests/villages-solid.js` tries all of them from inside, in 16 directions.
+
+The Bowery from Houston to Grand Street isn't in the commission's data: `rows.py` takes our own outlines there (addresses `Bowery kitchens <z>` and `Bowery lamps <z>`), and `villagehouse.js` gives them lamp shops and kitchen suppliers. Shop rows of single corners: `V.CORNERS`; signs painted on party walls: `V.GHOSTS`. Ordinary fronts put right without a model: `tools/city/fixes/villages.json`.

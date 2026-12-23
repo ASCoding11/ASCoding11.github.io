@@ -226,7 +226,7 @@ fenn radio: Yes. That's them.
   > Sí. Son ellos.
 == slow4
 [do wrong]
-fenn radio: Mara. He's measuring the kerb.
+fenn radio: Mara. He's measuring the curb.
   > Mara. Está midiendo la banqueta.
 == known story
 [wait 1.4]
