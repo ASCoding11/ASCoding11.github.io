@@ -74,7 +74,7 @@
       ' if (t == 5.0) p.y -= 0.12 * b * e.y; gP = lean(turn(p, iA.w), iC.x, iC.y) + iA.xyz; gN2 = lean(turn(vec3(-cos(3.14159 * e.x) * iC.z * 2.0 / max(iB.x, 0.5), 0.0, 1.0), iA.w), iC.x, iC.y); }'].join('\n'), '', 'uniform float uLow;', [
       'vec2 q = vQ.xy; int t = int(vT.x + 0.5); vec2 W2 = fwidth(q) + 1e-4; float w = max(W2.x, W2.y), a = 0.0, h = vT.w; vec3 c = vCol; float n = vn(q * 0.9 + vT.y * 7.0);',
       'if (t == 0) { vec2 d = vec2(q.x + q.y, q.x - q.y) * 0.70711; float wd = w * 1.1; a = 1.0 - (1.0 - grid(d.x, 0.0572, 0.0042, wd)) * (1.0 - grid(d.y, 0.0572, 0.0042, wd)); c *= 0.75 + 0.5 * n; c = mix(c, vec3(0.16, 0.075, 0.035), 0.55 * smoothstep(0.62, 0.8, vn(q * vec2(1.3, 2.1) + vT.y * 13.0)) * smoothstep(1.2, 0.0, q.y)); }',
-      'else if (t == 1) { a = 0.93; float f = sin(q.x * 2.1 + vT.y * 5.0 + sin(q.y * 1.3) * 0.7); c *= 0.86 + 0.12 * f + 0.1 * (n - 0.5); c = mix(c, vec3(0.20, 0.18, 0.15), 0.4 * smoothstep(0.7, 0.0, q.y) * (0.5 + n)); a *= 1.0 - 0.9 * step(abs(q.y - h + 0.04), 0.012) * step(abs(fract(q.x / 0.6) - 0.5) * 0.6, 0.012); a *= 1.0 - 0.75 * smoothstep(0.80, 0.84, vn(q * 0.55 + vT.y * 31.0)); }',
+      'else if (t == 1) { a = 0.93; float f = sin(q.x * 2.1 + vT.y * 5.0 + sin(q.y * 1.3) * 0.7); c *= 0.86 + 0.12 * f + 0.1 * (n - 0.5); c = mix(c, vec3(0.20, 0.18, 0.15), 0.4 * smoothstep(0.7, 0.0, q.y) * (0.5 + n)); a *= 1.0 - 0.9 * step(abs(q.y - h + 0.04), 0.012) * step(abs(fract(q.x / 0.6) - 0.5) * 0.6, 0.012); a *= 1.0 - 0.75 * smoothstep(0.86, 0.88, vn(q * 1.3 + vT.y * 31.0)); }',
       'else if (t == 2) { float r = 0.235; vec2 p = q - vec2(0.0, r + 0.02); float s = 0.19, k0 = floor(p.x / s); for (int i = -1; i <= 2; i++) { vec2 e = p - vec2((k0 + float(i)) * s, 0.0); e.x *= 1.25; float d = length(e) - r, an = atan(e.y, e.x); float th = 0.0055 + 0.012 * smoothstep(0.80, 1.0, cos(an * 20.0)); a = max(a, cov(abs(d), 0.0, th, w)); } a = mix(a, 0.16, smoothstep(0.06, 0.16, w)) * step(q.y, 0.52); c *= 1.1; }',
       'else if (t == 3) { float y = abs(fract(q.y / 0.13 + 0.5) - 0.5) * 0.13; a = ln(y, 0.0045, w); vec2 b = vec2((fract(q.x / 0.13 + floor(q.y / 0.13 + 0.5) * 0.4) - 0.5) * 0.13, y); a = max(a, max(ln(b.x - b.y, 0.004, w), ln(b.x + b.y, 0.004, w)) * step(length(b), 0.017)); a = max(a, 0.0045 / 0.13 * smoothstep(0.05, 0.12, w)); }',
       'else if (t == 4) { vec2 g = vec2(grid(q.x, 0.062, 0.020, w), grid(q.y, 0.090, 0.024, w)); a = 1.0 - (1.0 - g.x) * (1.0 - g.y); a = max(a, step(abs(q.y - h * 0.97), 0.03)); }',
@@ -119,7 +119,7 @@
         'else if (t == 3) { float L = vQ.w * 0.5 - 0.6, H = vQ.z * 0.5 - 0.6, b = L - abs(q.y), k; a = hoopLines(q.x, b, w, L, H); k = step(abs(q.x), H) * step(0.0, b); vec3 key = vec3(0.21, 0.045, 0.03), base = vCol; float in_ = step(abs(q.x), 1.83) * step(b, 5.79) * k; vec3 f = mix(base * 0.8, base, k); if (p1 > 1.5) f = mix(f, key, in_); if (p1 > 2.5) f = mix(f, vec3(0.35, 0.22, 0.03), step(length(vec2(q.x, L - b)), 1.83) * k); f *= 0.86 + 0.24 * rub; float has = p1 > 0.5 ? 1.0 : 0.0; c = mix(f, vec3(0.62), a * keep); a = max(a * keep, has * (0.96 - 0.5 * step(rub, 0.20))); keep = 1.0; }',
         'else if (t == 4) { float r = length(q / vQ.zw) * 2.0, n = vn(q * 3.0 + vT.w * 17.0) * 0.6 + vn(q * 11.0 + vT.w * 5.0) * 0.4; a = smoothstep(1.0, 0.35, r + (n - 0.5) * 0.9) * (0.35 + 0.5 * p1) * (0.6 + 0.6 * n); c = vec3(0.012, 0.011, 0.010); keep = 1.0; }',
         'else if (t == 5) a = cov(abs(fract((q.x + q.y) * 0.7071 / p1) - 0.5) * p1, 0.0, p1 * 0.25, w);',
-        'else if (t == 6) { vec4 r = uRect[int(p1 + 0.5)], s = textureGrad(tPic, r.xy + clamp(u, 0.002, 0.998) * r.zw, gX / vQ.zw * r.zw, gY / vQ.zw * r.zw); c = s.rgb * vCol; a = s.a; keep = mix(1.0, keep, step(0.02, wear)); c *= 0.9 + 0.2 * rub; }',
+        'else if (t == 6) { vec4 r = uRect[int(p1 + 0.5)], s = textureGrad(tPic, r.xy + clamp(u, 0.002, 0.998) * r.zw, gX / vQ.zw * r.zw, gY / vQ.zw * r.zw); c = s.rgb * vCol; a = s.a; keep = mix(1.0, keep, step(0.02, wear)); c *= 0.9 + 0.2 * rub; if (!gl_FrontFacing) c = vec3(0.24, 0.25, 0.25); }',
         'else if (t == 7) { float m = vn(vec2(q.y * 0.6, vT.w * 9.0)) * 0.3, s = abs(abs(q.x + m) - p1 * 0.5); a = smoothstep(0.13, 0.07, s) * (0.25 + 0.5 * vn(vec2(q.x * 30.0, q.y * 0.5))) * smoothstep(0.0, 0.2, u.y) * smoothstep(1.0, 0.7, u.y) * 0.8; c = vec3(0.010); keep = 1.0; }',
         'else if (t == 8) { float d = boxd(q, vQ.zw * 0.5 - 0.1) + (vn(q * 3.0 + vT.w) - 0.5) * 0.05; a = smoothstep(0.02, -0.02, d) * 0.80; c = vCol * (0.8 + 0.4 * rub); float s = smoothstep(0.06, 0.02, abs(d)); c = mix(c, vec3(0.010), s * 0.85); a = max(a, s * 0.9); keep = 1.0; }',
         'else if (t == 9) { vec2 s = q * p1 + vT.w * 31.0, g = floor(s), f = s - g; s += (vec2(vn(s * 3.0), vn(s * 3.0 + 9.0)) - 0.5) * 0.28; g = floor(s); f = s - g; float d1 = 9.0, d2 = 9.0; for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { vec2 e = vec2(float(i), float(j)), o = e + vec2(h21(g + e), h21(g + e + 7.7)) - f; float d = dot(o, o); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; } float e = (sqrt(d2) - sqrt(d1)) / p1;',
@@ -129,7 +129,7 @@
         'else if (t == 13) { vec2 d = abs(q) - vQ.zw * 0.5 + 0.55; a = 0.72 * smoothstep(0.55, -0.35, length(max(d, 0.0)) + min(max(d.x, d.y), 0.0)); c = vec3(0.006); keep = 1.0; }',
         'else if (t == 14) { float n = vn(vec2(q.x * 1.3, vT.w * 7.0)) * 0.6 + vn(q * 4.0) * 0.4; a = smoothstep(1.0, 0.0, u.y + (n - 0.5) * 0.9) * (0.35 + 0.45 * n) * smoothstep(0.0, 0.04, u.x) * smoothstep(1.0, 0.96, u.x); c = vCol * (0.7 + 0.6 * vn(q * 13.0)); keep = 1.0; }',
         'else if (t == 16) { float lw = 1.07; a = ln(abs(fract(q.x / lw + 0.5) - 0.5) * lw, 0.05, w); c = vec3(0.62); }',
-        'else if (t == 17 || t == 18) { float n = vn(q * 0.8 + vT.w * 11.0) * 0.6 + vn(q * 3.1 + vT.w) * 0.4; vec2 e = min(u, 1.0 - u) * vQ.zw; float d = min(e.x, e.y); a = smoothstep(0.0, 1.0, d * (0.35 + n) - 0.12) * (t == 17 ? 0.92 : 0.96); vec2 g = floor(wp * 22.0); c = vCol * (0.70 + 0.45 * n) * (0.86 + 0.28 * mix(h21(g), 0.5, smoothstep(0.02, 0.08, w))); keep = 1.0; }',
+        'else if (t == 17 || t == 18) { float n = vn(q * 0.8 + vT.w * 11.0) * 0.6 + vn(q * 3.1 + vT.w) * 0.4; vec2 e = min(u, 1.0 - u) * vQ.zw; float d = p1 > 0.5 ? (1.0 - length(u * 2.0 - 1.0)) * min(vQ.z, vQ.w) * 0.5 : min(e.x, e.y); a = smoothstep(0.0, 1.0, d * (0.35 + n) - 0.12) * (t == 17 ? 0.92 : 0.96); vec2 g = floor(wp * 22.0); c = vCol * (0.70 + 0.45 * n) * (0.86 + 0.28 * mix(h21(g), 0.5, smoothstep(0.02, 0.08, w))); keep = 1.0; }',
         // a surface of its own (p: which scan of RP.Scans), broken up by stains so it never repeats
         'else if (t == 19) { int id = int(p1 + 0.5); float z = SIZE[id]; vec3 s = textureGrad(uSA, vec3(wp / z, p1), hX / z, hY / z).rgb, s2 = textureGrad(uSA, vec3(wp.yx / z * 0.37 + 0.31, p1), hX / z * 0.37, hY / z * 0.37).rgb; s = mix(s, s2, 0.35) / MEAN[id]; float n = vn(wp * 0.13) * 0.5 + vn(wp * 0.45 + 7.0) * 0.3 + vn(wp * 1.9) * 0.2; c = vCol * mix(vec3(1.0), s, 0.85) * (0.72 + 0.56 * n); c *= 1.0 - 0.35 * smoothstep(0.60, 0.78, vn(wp * 0.31 + 19.0)) * (0.5 + 0.5 * rub); vec2 e = min(u, 1.0 - u) * vQ.zw; a = smoothstep(0.0, 0.05 + wear, min(e.x, e.y) - wear * 0.6 * rub); keep = 1.0; }',
         'else if (t == 20) { float d = abs(fract((q.y + vQ.w * 0.5) / p1 + 0.5) - 0.5) * p1; a = max(ln(d, 0.10, W2.y), 0.0); a = max(a, step(vQ.w * 0.5 - 0.05, abs(q.y))); }',   // parking bays: lines across, p metres apart
@@ -149,7 +149,7 @@
   Lot.prototype.add = function (m, x, z, yaw, o) {
     o = o || {}; if (P.id[m] == null) { console.warn('yard: no model', m); return null; } var w = this.at(x, z, yaw || 0), fy = this.floor(w), y = fy + (o.y || 0), s = o.s || 1, i = this.set.add(m, w.x, y, w.z, w.yaw, s, o.sy || s, o.tint ? Y.tint(o.tint) : null, o.slot), S = Y.SOLID[m], h = { i: i, m: m, x: w.x, y: y, z: w.z, yaw: w.yaw, floor: fy, net: [], also: [] };
     this.H.push(h); if (S && o.solid !== false) h.b = this.box({ x: w.x + (S.cx || 0) * s * Math.cos(w.yaw) + (S.cz || 0) * s * Math.sin(w.yaw), z: w.z + (S.cz || 0) * s * Math.cos(w.yaw) - (S.cx || 0) * s * Math.sin(w.yaw), hx: S.hx * s, hz: S.hz * s, y0: y + (S.y0 || 0) - (S.y0 ? 0 : 0.1), y1: y + S.h * (o.sy || s), yaw: w.yaw, mat: S.mat || 'metal', cover: S.cover, see: S.see, ramp: S.ramp ? [y + S.ramp[0], y + S.ramp[1]] : null }, h, o.brk === false ? null : o.brk || S.brk);
-    if (m === 'mast') this.lamp(x, z, yaw, 5, 9, 26, 1.5); else if (m === 'walllamp') this.lamp(x, z, yaw, 1.6, 5, 11, 0.8);
+    if (m === 'mast') this.lamp(x, z, yaw, o.wide ? o.wide * 0.3 : 9, 9, o.wide || 32, o.power || 1.4); else if (m === 'walllamp') this.lamp(x, z, yaw, 1.6, 5, 11, 0.8);
     if (S && S.under && this.G) this.paint('under', x, z, S.hx * 2 * s + 0.7, S.hz * 2 * s + 0.6, yaw, { y: 0.004 }); return h;
   };
   Lot.prototype.box = function (b, h, brk) { if (!b.ramp) delete b.ramp; b.kind = b.kind || 'yard'; if (brk && h) { b.brk = brk; b.h = h; h.lot = this; } this.B.push(b); return b; };
@@ -159,9 +159,12 @@
   // the ground itself: slab('asphalt', x, z, w, l, yaw, { c: '#8a8985' })
   Lot.prototype.slab = function (scan, x, z, w, l, yaw, o) { o = Object.assign({ y: 0.006, wear: 0.0 }, o); o.p = RP.Scans.id[scan]; this.paint('slab', x, z, w, l, yaw || 0, o); };
   Lot.prototype.line = function (x0, z0, x1, z1, w, o) { this.paint('line', (x0 + x1) / 2, (z0 + z1) / 2, w || 0.1, Math.hypot(x1 - x0, z1 - z0), Math.atan2(x1 - x0, z1 - z0), o); };
-  // electric light: for the night's picture (night.js reads t.lamps of each tile: x z dx dz reach height radius y r g b seed)
-  Y.LAMPS = [];
-  Lot.prototype.lamp = function (x, z, yaw, reach, h, radius, power) { var w = this.at(x, z, yaw || 0), t = RP.City.at(w.x, w.z), k = power || 1, r = [w.x, w.z, Math.sin(w.yaw), Math.cos(w.yaw), reach || 0, h, radius || 20, this.floor(w), 1.0 * k, 0.84 * k, 0.58 * k, this.rnd() * 0.9]; if (!this.passing) Y.LAMPS.push(r); if (t) { t.lamps = (t.lamps || []).concat(r); t.night = null; } };
+  // electric light: a pool on the ground reach m ahead of the lamp's foot, and the glow of its head h m up (night.js paints both, frame by frame, near you)
+  Lot.prototype.lamp = function (x, z, yaw, reach, h, radius, power) { var w = this.at(x, z, yaw || 0), k = power || 1; (this.lit = this.lit || []).push([w.x, this.floor(w), w.z, Math.sin(w.yaw), Math.cos(w.yaw), reach || 0, h, radius || 20, k]); };
+  Y.shine = function () {
+    var G = RP.Night, n = 0; Y.shining = 0; if (!G || !G.spot || !(G.k > 0.03)) return; var c = RP.R.camera.position, k, L, i, l, d, f; for (k in Y.lots) { L = Y.lots[k]; if (!L.lit || L.mx == null || Math.hypot(L.mx - c.x, L.mz - c.z) > L.r + 380) continue; for (i = 0; i < L.lit.length; i++) {
+      l = L.lit[i]; d = Math.hypot(l[0] - c.x, l[2] - c.z); if (d > 380) continue; G.glow(l[0] + l[3] * 0.4, l[1] + l[6], l[2] + l[4] * 0.4, l[8] * 1.1, 1.0, 0.93, 0.78); f = Math.min(1, (125 - d) / 35) * l[8]; if (f <= 0 || n >= 28) continue; n++; G.spot(l[0] + l[3] * l[5], l[1] + l[6] * 0.7, l[2] + l[4] * l[5], l[7], 1.0 * f, 0.90 * f, 0.72 * f); } } Y.shining = n;
+  };
   // a picture that hangs on a thing goes when the thing does
   Lot.prototype.hang = function (h) { if (h) (h.pics = h.pics || []).push(this.G.length - F); };
   // a picture: on a wall or a board (h high, standing on y), or on the ground (flat: true, l long)
@@ -206,7 +209,6 @@
   Lot.prototype.drop = function () { this.near(false); var key = 'yard ' + this.key; P.drop(key); nets.drop(key); paints.drop(key); slabs.drop(key); delete Y.lots[this.key]; for (var i = moving.length - 1; i >= 0; i--) if (moving[i].h.lot === this) moving.splice(i, 1); };
   Y.dirty = function () { P.dirty(); nets.stale = paints.stale = true; };
 
-  RP.City.on('tile', function (t) { Y.LAMPS.forEach(function (r) { if (r[0] >= t.x0 && r[0] < t.x0 + 256 && r[1] >= t.z0 && r[1] < t.z0 + 256) t.lamps = (t.lamps || []).concat(r); }); });
 
   // ------------------------------------------------------------------ giving way
   var moving = [], buf = [], _l = {}, _v = null;
@@ -251,6 +253,6 @@
     load: function () { var i = 0, t0 = performance.now(); return (function next() { var t = performance.now(); while (i < Y.jobs.length && performance.now() - t < 12) Y.jobs[i++](); if (i < Y.jobs.length) return new Promise(function (ok) { setTimeout(ok, 0); }).then(next); Y.buildMs = performance.now() - t0; })(); },
     init: function () { Y.sheetU.value = sheet(); var pm = paintMat(); nets.make(netMat(), 4, 3).renderOrder = 4; slabs.make(pm, 1, 1).renderOrder = 1; paints.make(pm, 1, 1).renderOrder = 2; },
     step: function (dt) { Y.step(dt); },
-    frame: function () { var f = RP.R.camera.position; nets.frame(f.x, f.z); slabs.frame(f.x, f.z); paints.frame(f.x, f.z); }
+    frame: function () { var f = RP.R.camera.position; Y.shine(); nets.frame(f.x, f.z); slabs.frame(f.x, f.z); paints.frame(f.x, f.z); }
   });
 })();
