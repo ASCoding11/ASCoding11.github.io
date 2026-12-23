@@ -150,20 +150,23 @@ const PARTS = {
       const p = touch ? await page(b, 390, 844, true) : await page(b, 960, 600, false), say = touch ? 'phone: ' : 'computer: ';
       const big = () => p.evaluate(() => { const e = document.getElementById('big'); return { text: e.textContent, seen: !!e.textContent && getComputedStyle(e).visibility === 'visible' && e.getClientRects().length > 0, screen: HK.UI.screen, phase: HK.Match.phase, t: HK.Match.time() }; });
       const pause = () => touch ? p.tap('#tMenu') : p.evaluate(() => HK.Game.pause(true)), back = () => touch ? p.tap('#btnResume') : p.click('#btnResume');
-      await p.evaluate(() => { HK.Match.t0 = HK.now() + 6500; }); await p.waitForFunction(() => /^[1-6]/.test(document.getElementById('big').textContent));
+      // (the match's own clock is held while things are set up and looked at, so a slow machine can't run out of countdown; it runs free while
+      // the pause is judged, or a pause that didn't stop it would pass)
+      p.setDefaultTimeout(120000); const hold = on => p.evaluate(on => __HK__.manual(on), on);
+      await hold(true); await p.evaluate(() => { HK.Match.phase = 'count'; HK.Match.t0 = HK.now() + 5500; }); await p.waitForFunction(() => /^[1-6]/.test(document.getElementById('big').textContent));
       ok((await big()).seen, say + 'the countdown shows'); await shot(p, 'pause-before-' + (touch ? 'phone' : 'computer'));
-      await pause(); await p.waitForFunction('HK.UI.screen === "pause"'); const a = await big(); await shot(p, 'pause-during-' + (touch ? 'phone' : 'computer'));
+      await pause(); await p.waitForFunction('HK.UI.screen === "pause"'); const a = await big(); await hold(false); await shot(p, 'pause-during-' + (touch ? 'phone' : 'computer'));
       ok(!a.seen, say + 'no countdown on the pause screen', a); await p.waitForTimeout(1600); const c = await big();
       ok(!c.seen && c.t === a.t && c.phase === 'count', say + 'it waits, still out of sight', [a, c]);
-      await back(); await p.waitForFunction('!HK.UI.screen'); const d = await big();
-      ok(d.seen && parseInt(d.text) <= parseInt(a.text) && parseInt(d.text) >= parseInt(a.text) - 1, say + 'it comes back where it was', [a.text, d.text]); await shot(p, 'pause-after-' + (touch ? 'phone' : 'computer'));
-      const n = parseInt(d.text); await p.waitForFunction(n => parseInt(document.getElementById('big').textContent) < n || HK.Match.phase === 'play', n, { timeout: 60000 }); ok(true, say + 'and goes on counting');
+      await hold(true); await back(); await p.waitForFunction('!HK.UI.screen'); await p.waitForTimeout(300); const d = await big();
+      ok(d.seen && parseInt(d.text) <= parseInt(a.text) && parseInt(d.text) >= parseInt(a.text) - 1, say + 'it comes back where it was', [a.text, d.text]); await shot(p, 'pause-after-' + (touch ? 'phone' : 'computer')); await hold(false);
+      const n = parseInt(d.text); await p.waitForFunction(n => parseInt(document.getElementById('big').textContent) < n || HK.Match.phase === 'play', n); ok(true, say + 'and goes on counting');
       // a banner with time left on it: kept for afterwards, then gone as usual
-      await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 60000 });
+      await p.evaluate(() => { for (let i = 0; i < 90 && HK.Match.phase === 'count'; i++) __HK__.step(6); }); await p.waitForFunction('HK.Match.phase === "play"');
       await p.evaluate(() => { HK.UI.big('<small>Test banner</small>', 1); HK.Game.pause(true); }); await p.waitForTimeout(1800);
       let e = await big(); ok(!e.seen && e.text === 'Test banner', say + 'a banner waits behind the pause screen', e);
-      await p.evaluate(() => HK.Game.pause(false)); e = await big(); ok(e.seen && e.text === 'Test banner', say + 'and is there afterwards', e);
-      await p.waitForFunction(() => document.getElementById('big').textContent !== 'Test banner', null, { timeout: 30000 }); ok(true, say + 'then goes');
+      e = await p.evaluate(() => { HK.Game.pause(false); const e = document.getElementById('big'); return { text: e.textContent, seen: getComputedStyle(e).visibility === 'visible' && e.getClientRects().length > 0 }; }); ok(e.seen && e.text === 'Test banner', say + 'and is there afterwards', e);
+      await p.waitForFunction(() => document.getElementById('big').textContent !== 'Test banner'); ok(true, say + 'then goes');
       // left from the pause screen: the next match's countdown shows
       await pause(); const press = id => touch ? p.tap(id) : p.click(id); await press('#btnQuit'); await p.waitForFunction('HK.UI.screen === "menu"'); ok(!(await big()).seen, say + 'no banner on the menu'); await press('#btnSolo'); await p.waitForFunction(() => /^\d/.test(document.getElementById('big').textContent)); ok((await big()).seen, say + 'the next match counts down in sight');
       await p.context().close();
