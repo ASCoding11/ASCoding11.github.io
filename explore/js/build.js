@@ -402,12 +402,12 @@
   function edgeDist(x, y, rings) { let d = 1e9; rings.forEach(r => r.forEach((p, i) => { const q = r[(i + 1) % r.length], dx = q[0] - p[0], dy = q[1] - p[1], t = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1))); d = Math.min(d, Math.hypot(p[0] + dx * t - x, p[1] + dy * t - y)); })); return d; }
   function edgeAngle(r) { let b = 0, a = 0; r.forEach((p, i) => { const q = r[(i + 1) % r.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > b) { b = l; a = Math.atan2(q[1] - p[1], q[0] - p[0]); } }); return a; }
   function box(r) { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; r.forEach(q => { a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]); }); return [a, b, c, d]; }
-  Object.assign(EX, { ringArea, inside, edgeDist, edgeAngle, box });
+  Object.assign(EX, { Walls, ringArea, inside, edgeDist, edgeAngle, box });
 
   /* ---------- beyond the edge ---------- */
   // the buildings of the city past the survey (far.json), as plain blocks: [foot, height, style, outline as steps], in half metres
   TP.beyond = function (list, bridges) {
-    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete'], C2 = 700, cells = {};
+    const T = this, ST = ['federal', 'limemodern', 'glass', 'brickmodern', 'concrete'], big = list.reduce((m, q) => Math.max(m, Math.abs(q[3] / 2), Math.abs(q[4] / 2)), 0) > 6000, C2 = big ? 2400 : 700, cells = {};   // a whole city goes into fewer, bigger pieces
     if (T.detail < 1 && list.length > 4500) list = list.slice(0, 4500);   // the ones that matter most come first
     list.forEach((q, no) => {
       const base = q[0] / 2, h = q[1] / 2, ring = []; let x = 0, y = 0; for (let i = 3; i < q.length; i += 2) { x += q[i] / 2; y += q[i + 1] / 2; ring.push([x, y]); } const r = ringArea(ring) < 0 ? ring.reverse() : ring;
@@ -416,7 +416,7 @@
         for (let k = 0; k < m; k++) { const f = t => m > 1 ? Math.cos(t / m * Math.PI / 2) : 1 - t, z = t => base + h * (m > 1 ? Math.sin(t / m * Math.PI / 2) : t), a = f(k), e = f(k + 1), ya = z(k), ye = z(k + 1), P = (p, s, y) => [cx + (p[0] - cx) * s, y, -(cy + (p[1] - cy) * s)]; r.forEach((p, i) => { const s = r[(i + 1) % r.length]; if (e < 0.02) b.tri(...P(p, a, ya), ...P(s, a, ya), cx, ye, -cy); else b.quad(...P(p, a, ya), ...P(s, a, ya), ...P(s, e, ye), ...P(p, e, ye)); }); }
         return;
       }
-      const id = 'far' + Math.floor(x / C2) + '_' + Math.floor(y / C2), c = cells[id] || (cells[id] = T.cells[id] = { w: new Walls(), b: new K.Builder(0), far: true }), R = K.RNG(no * 7919 + 5), st = ST[q[2]], sid = S.styleId(st), A = S.FA[st], v = R.range(0.58, 0.92), tint = A.wall === 'brick' ? R.pick(BRICKS).map(k => k * v * 1.15) : [v, v * R.range(0.95, 1), v * R.range(0.86, 0.98)], seed = R();
+      const id = 'far' + Math.floor(x / C2) + '_' + Math.floor(y / C2), c = cells[id] || (cells[id] = T.cells[id] = { w: new Walls(), b: new K.Builder(0), far: true }), R = K.RNG(no * 7919 + 5), st = ST[q[2]], sid = S.styleId(st), A = S.FA[st], v = R.range(0.58, 0.92), tint = A.wall === 'brick' ? R.pick(BRICKS).map((k, i) => k * v * 1.15 * (big ? [0.88, 1.03, 1.12][i] : 1)) : [v, v * R.range(0.95, 1), v * R.range(0.86, 0.98)], seed = R();
       r.forEach((p, i) => { const e = r[(i + 1) % r.length], L = Math.hypot(e[0] - p[0], e[1] - p[1]); if (L < 0.4) return; const LL = L < 3 ? 0 : L; c.w.poly([[p[0], base - 3, -p[1]], [e[0], base - 3, -e[1]], [e[0], base + h, -e[1]], [p[0], base + h, -p[1]]], [(e[1] - p[1]) / L, 0, (e[0] - p[0]) / L], [[0, -3, LL, h], [L, -3, LL, h], [L, h, LL, h], [0, h, LL, h]], sid, seed, tint); });
       c.b.set(A.roof); c.b.tint(0.85 + 0.25 * seed); T.lid(c.b, [r], base + h - 0.4);
       const a = Math.abs(ringArea(r)); if (a > 500 && h > 14) { let cx = 0, cy = 0; r.forEach(p => { cx += p[0] / r.length; cy += p[1] / r.length; }); if (inside(cx, cy, [r])) { c.b.push(); c.b.move(cx, base + h, -cy); c.b.turn(edgeAngle(r)); const s = Math.min(9, Math.sqrt(a) * 0.17); c.b.set('concrete'); c.b.tint(0.85); c.b.box(-s, -1, -s * 0.6, s, 3.4, s * 0.6, 'y'); c.b.pop(); } }

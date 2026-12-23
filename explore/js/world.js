@@ -8,7 +8,7 @@
 (function (G) {
   'use strict';
   const EX = G.EX = G.EX || {}, D = G.document;
-  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '4';   // raise with the ?v= numbers on the places' pages
+  const BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, ''), VER = '5';   // raise with the ?v= numbers on the places' pages
   const ALL = ['lime', 'trim', 'sand', 'schist', 'slate', 'tile', 'lead', 'wood', 'paint', 'iron', 'bronze', 'gold', 'brick', 'brown', 'concrete', 'marble', 'stucco', 'clap', 'shingle', 'gravel', 'granite', 'panel', 'glass', 'pane', 'bark', 'lawn', 'pathB', 'pathC', 'asphalt', 'mulch', 'turf', 'pave', 'leaves'];
 
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length; i++) { const q = r[(i + 1) % r.length]; a += r[i][0] * q[1] - q[0] * r[i][1]; } return a / 2; };
@@ -20,7 +20,7 @@
     const PL = opts.place || {}, SURFACES = ALL.filter(n => !(PL.without || []).includes(n)).concat(PL.surfaces || []), V = W.vista = EX.Vista ? new EX.Vista(W, PL) : null;   // place.js, and the long views it may ask for (vista.js)
     R.outputColorSpace = T.LinearSRGBColorSpace; R.toneMapping = T.NoToneMapping; R.shadowMap.enabled = false; R.info.autoReset = false; R.setPixelRatio(1);
     W.scene = new T.Scene(); W.scene.matrixAutoUpdate = false;
-    const cam = W.camera = new T.PerspectiveCamera(62, 1, PL.far > 8000 ? 0.32 : PL.far ? 0.2 : 0.12, PL.far || 2600), shScene = new T.Scene(); cam.rotation.order = 'YXZ';
+    const NEAR = PL.far > 8000 ? 0.32 : PL.far ? 0.2 : 0.12, cam = W.camera = new T.PerspectiveCamera(62, 1, NEAR, PL.far || 2600), shScene = new T.Scene(); cam.rotation.order = 'YXZ';
     const drop = function () { this.array = null; };
     let place = null, ground = null, X0, X1, Y0, Y1, gx, gy, gs;
 
@@ -74,7 +74,7 @@
           const o = c[q[0]]; if (!o) return; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(o.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(o.nrm, q[0] === 'walls' ? 4 : 4, true)); g.setAttribute('color', new T.BufferAttribute(o.col, 4, true));
           if (q[0] === 'walls') { g.setAttribute('aF', new T.BufferAttribute(o.f, 4)); g.setAttribute('aS', new T.BufferAttribute(o.s, 2)); } else { g.setAttribute('uv', new T.BufferAttribute(o.uv, 2)); g.setAttribute('aL', new T.BufferAttribute(o.layer, 1)); }
           g.setIndex(new T.BufferAttribute(o.idx, 1)); g.computeBoundingSphere(); W.tris += o.idx.length / 3; for (const k in g.attributes) g.attributes[k].onUpload(drop); g.index.onUpload(drop);
-          const m = new T.Mesh(g, S.material(c.id === 'clear' ? 'clear' : q[1])); m.matrixAutoUpdate = false; if (c.id === 'clear') m.renderOrder = 6; m.name = c.id + q[1]; W.scene.add(m); if (c.id.startsWith('move:')) { (W.movers[c.id.slice(5)] = W.movers[c.id.slice(5)] || []).push(m); return; } if (c.far) return; const s = new T.Mesh(g, shMat); s.matrixAutoUpdate = false; shScene.add(s);
+          const m = new T.Mesh(g, S.material(c.id === 'clear' ? 'clear' : q[0] === 'solid' && c.id.startsWith('front:') ? 'front' : q[1])); m.matrixAutoUpdate = false; if (c.id === 'clear') m.renderOrder = 6; m.name = c.id + q[1]; W.scene.add(m); if (c.id.startsWith('move:')) { (W.movers[c.id.slice(5)] = W.movers[c.id.slice(5)] || []).push(m); return; } if (c.far) return; const s = new T.Mesh(g, shMat); s.matrixAutoUpdate = false; shScene.add(s);
         });
       });
     }
@@ -250,6 +250,7 @@
     W.draw = dt => {
       R.info.reset(); U.uTime.value += dt || 0; W.light.uni.uTime.value = U.uTime.value; const p = cam.position; cam.updateMatrixWorld();
       W.trees.update(p.x, p.z); W.tiles.forEach(m => { const u = m.userData, d = Math.max(0, Math.hypot(u.c.x - p.x, u.c.z - p.z) - u.r * 1.2) + Math.max(0, p.y - u.c.y - 10), l = d < 60 ? 0 : d < 190 ? 1 : d < 480 ? 2 : 3; if (l !== u.lod) { u.lod = l; m.geometry.setIndex(u.lods[l]); } });
+      if (PL.close) { const n = PL.close.some(c => Math.hypot(p.x - c[0], -p.z - c[1]) < c[2] && p.y > c[3] && p.y < c[4]) ? 0.08 : NEAR; if (n !== cam.near) { cam.near = n; cam.updateProjectionMatrix(); } }   // tight places: the view may start closer to the eye
       W.light.follow(cam); if (W.live) W.live(U.uTime.value);
       { const o = Math.min(S.indoors(p.x, p.y, p.z), Math.max(W.open(p.x, -p.z), Math.min(1, (p.y - W.ground(p.x, -p.z)) / 16))), e = 1 + 0.75 * Math.pow(1 - Math.min(1, o / 0.85), 1.3); W.expo = W.expo === undefined || !dt || dt < 0 ? e : W.expo + (e - W.expo) * Math.min(1, dt * 1.6); }   // the eye opens up under trees and archways
       shadows(p); if (V) V.reflect(cam, [W.water, W.grass && W.grass.mesh, V.spray].filter(Boolean)); W.screen.draw(cam);

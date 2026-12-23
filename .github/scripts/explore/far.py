@@ -98,12 +98,13 @@ green=[p for x in load(fp,'land_use')+load(fp,'land') if x['class'] in('park','c
 urban=T.FAR.get('urban',[])
 for r in urban: D[1].polygon(pt(r),fill=190)
 for p in green: D[1].polygon(pt(p.exterior.coords),fill=0)
+for r in T.FAR.get('lawn',[]): D[1].polygon(pt(r),fill=0)
 for x in load(fp,'segment'):
     if x['subtype']=='rail' and x['g'].geom_type=='LineString': D[1].line(pt(x['g'].coords),fill=170,width=max(1,int(5/pm*SS))); continue
     w=WD.get(x['class'])
     if w and x['g'].geom_type=='LineString' and not any((f or {}).get('values') and 'is_tunnel' in f['values'] for f in (x['road_flags'] or [])): D[0].line(pt(x['g'].coords),fill=255,width=max(1,round(w/pm*SS)),joint='curve')
 # roads over open water are bridges, drawn as such (build.js, beyond): how wide, the height of each bank, and the line
-rd=[(WD[x['class']],x['g']) for x in load(fp,'segment') if x['class'] in WD and x['g'].geom_type=='LineString' and x['class'] not in('service',)]; BR=[]
+rd=[(WD[x['class']],x['g']) for x in load(fp,'segment') if x['class'] in WD and x['g'].geom_type=='LineString' and x['class'] not in('service',) and not any((f or {}).get('values') and 'is_tunnel' in f['values'] for f in (x['road_flags'] or []))]; BR=[]
 for w,g in rd:
     if not g.intersects(water): continue
     c=g.intersection(water.buffer(6)).intersection(Fb).difference(Wb.buffer(-20))

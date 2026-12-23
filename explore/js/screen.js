@@ -137,7 +137,7 @@
       q.uSunCol.value.fromArray(k.sun).multiplyScalar(k.k * 0.5); q.uZen.value.fromArray(k.zen); q.uHor.value.fromArray(k.hor); q.uWarm.value.fromArray(k.warm); q.uGroundCol.value.fromArray(k.ground); q.uGlow.value = k.glow; q.uCloud.value = k.cloud; q.uStars.value = k.stars * 0.5; q.uDisc.value = p.el > -1.2 ? 1 : 0;
       // after sunset what light is left comes from high in the west
       const s = U.uSunDir.value.copy(L.dir); if (p.el < 3) { const y = Math.max(s.y, lerp(0.75, 0.05, sstep(-3.4, 0.8, p.el))); s.y = y; s.normalize(); }
-      U.uSunCol.value.setRGB(k.sun[0] * k.k, k.sun[1] * k.k, k.sun[2] * k.k); U.uFog.value.set(k.fog[0] * ((W.opts.place && W.opts.place.haze) || 1), k.fog[1], W.fogBase || 0, k.reach); U.uFogCol.value.setRGB(...k.fc); U.uFogSun.value.setRGB(...k.fs); U.uLit.value.set(...k.lit);
+      U.uSunCol.value.setRGB(k.sun[0] * k.k, k.sun[1] * k.k, k.sun[2] * k.k); const hz = [].concat((W.opts.place && W.opts.place.haze) || 1); U.uFog.value.set(k.fog[0] * hz[0], k.fog[1] * (hz[1] || 1), W.fogBase || 0, k.reach); U.uFogCol.value.setRGB(...k.fc); U.uFogSun.value.setRGB(...k.fs); U.uLit.value.set(...k.lit);
       L.sun.color.setRGB(...k.sun); L.sun.intensity = k.k; L.sun.position.copy(s).multiplyScalar(500); L.sun.updateMatrixWorld(); L.dirty = true;
     };
     // the sky, blurred, is what lights everything the sun doesn't reach

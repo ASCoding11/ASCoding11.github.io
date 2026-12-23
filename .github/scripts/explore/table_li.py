@@ -87,5 +87,6 @@ def _grove(load,fp,bare,water):      # trees in the parks there, scattered
 _box=lambda x,y,b:b[0]<x<b[1] and b[2]<y<b[3]
 SPANS=[(-1700,1200,-9900,-8600),(3400,4720,1180,2520),(4040,5060,900,3060),(4900,7080,2300,3220)]      # the Verrazzano-Narrows, Brooklyn, Manhattan and Williamsburg bridges, built in skyline.js
 FAR=dict(box=(-9000,10400,-10400,10000),origin=4.8879,water=WL,city=11000,px=10,every=100,shore=6,style=_style,land=_land,grove=_grove,lift=0,
-    skip=[(2642.7,2644.9,60),(2815,2553,60)],      # One World Trade Center is built by hand; the tower next to it on the map is not there yet
-    nobridge=lambda x,y:any(_box(x,y,b) for b in SPANS),urban=[[(-9000,-10400),(10400,-10400),(10400,10000),(-9000,10000)]])
+    skip=[(2642.7,2644.9,60),(422,1106,60),(2815,2553,60)],      # One World Trade Center and the immigration station are built by hand; the tower next to it on the map is not there yet
+    nobridge=lambda x,y:any(_box(x,y,b) for b in SPANS),urban=[[(-9000,-10400),(10400,-10400),(10400,10000),(-9000,10000)]],
+    lawn=[[(-1900,-900),(-300,-900),(120,1500),(-300,1900),(-1500,1500)]])      # the park on the New Jersey shore
