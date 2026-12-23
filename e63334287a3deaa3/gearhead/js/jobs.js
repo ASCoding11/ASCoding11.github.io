@@ -30,7 +30,7 @@
   function handSpeed(c) { return c.workMult() * c.restoreSpeed() * c.upMult('resgear'); }
   function restoreTime(c, car) { return D.RESTORE_WORK(car) / handSpeed(c); }
   // wrecks one can pay for a few times over, that take no longer than two minutes each by hand; and the day's one of the best four
-  function wrecks(c) { return c.wrecks().filter(function (w) { return c.wreckPrice(w.id) * 3 <= c.S.cash && restoreTime(c, w) <= 120; }).sort(function (a, b) { return a.price - b.price; }).slice(-4); }
+  function wrecks(c) { return c.wrecks().filter(function (w) { return c.trade(w.id) && c.wreckPrice(w.id) * 3 <= c.S.cash && restoreTime(c, w) <= 120; }).sort(function (a, b) { return a.price - b.price; }).slice(-4); }
   function wreck(c, day) { var w = wrecks(c); return w.length ? w[day % w.length].id : ''; }
   function auto(c) { return c.S.auto.resto && c.staffCount('restorer') > 0; }
   function gap(c) { return auto(c) ? 4 : 10; }   // seconds from one wreck to the next: Auto-restore brings it, or you go through the panel
