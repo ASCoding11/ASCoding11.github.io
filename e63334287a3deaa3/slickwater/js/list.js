@@ -31,7 +31,7 @@
 
     rooms: 'rooms rooms/rob rooms/garage rooms/diner rooms/deli rooms/jewel es/rooms',
 
-    yards: 'sets/kit sets/models sets/outdoor sets sets/pound sets/carwash sets/bastion sets/auction sets/roofs sets/wedding city/yards city/edges city/play es/yards',
+    yards: 'sets/kit sets/models sets/outdoor sets/plaza sets sets/pound sets/carwash sets/bastion sets/auction sets/roofs sets/wedding city/yards city/edges city/play es/yards',
 
     story: 'talk story/lines/any story/lines/borrowed-time story/lines/lunch-rush story/lines/wedding-cake story/lines/slow-tail story/lines/golden-gull story/lines/shopping-list story/lines/keep-it-running story/lines/evidence story/lines/forty-seven story/lines/dust-to-dust story/lines/last-stop story/lines/safe-deposit story/lines/three-stories story/lines/closing-time story/lines/the-viewing story/lines/the-quiet-room story/lines/calls story/lines/boxes story/lines/errands story/kit story/tower story/m01 story/m02 story/m03 story/m04 story/m05 story/m06 story/m07 story/m08 story/m09 story/m10 story/m11 story/m12 story/m13 story/m14 story/m15 story/m16 story/after story/boxes story/errands es/story',
 
