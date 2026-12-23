@@ -117,6 +117,18 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.177.3', title: 'Boostball\'s menu is ready to click sooner', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The menu no longer freezes for up to a second while the arena gets ready behind it.']},
+    {date: '2026-12-23', version: '2.177.2', title: 'Blitzline: more points, fewer interceptions', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.',
+      'The computer intercepts about half as many of your throws, and its runners gain real yards now, so watch the run.',
+      'Kickoff touchbacks come out to the 35, like in the pros, and both teams start hurrying earlier before halftime.']},
+    {date: '2026-12-23', version: '2.177.1', title: 'Phones: the Leaderboard strip stops covering menu buttons', kind: 'fix',
+     items: [
+      'In 37 games, the Leaderboard and Ranked strip sat on top of menu buttons on phones. It is now one small round button in the corner.',
+      'To switch between Ranked and Unranked on a phone, scroll to the end of the menu.']},
     {date: '2026-12-23', version: '2.177', title: 'Explore: walk around the University of Chicago in 3D', kind: 'feature',
      tags: ['Explore'], link: {text: 'Walk around UChicago', href: '/explore/chicago/'}, items: [
       'The second real place to explore: about 800 buildings and 4,700 trees, each where it really stands.',

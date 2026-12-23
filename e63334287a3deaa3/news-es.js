@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball's menu is ready to click sooner": "El menú de Boostball responde antes",
+    "Boostball": "Boostball",
+    "The menu no longer freezes for up to a second while the arena gets ready behind it.": "El menú ya no se congela hasta un segundo mientras el estadio se prepara detrás.",
+    "Blitzline: more points, fewer interceptions": "Blitzline: más puntos, menos intercepciones",
+    "More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.": "Más ataques terminan en puntos: los partidos cortos ahora promedian unos 13 puntos, antes 10, y menos van a tiempo extra.",
+    "The computer intercepts about half as many of your throws, and its runners gain real yards now, so watch the run.": "La computadora intercepta más o menos la mitad de tus pases que antes, y sus corredores ahora sí ganan yardas, así que cuidado con la carrera.",
+    "Kickoff touchbacks come out to the 35, like in the pros, and both teams start hurrying earlier before halftime.": "Tras un touchback en la patada inicial, el balón sale en la yarda 35, como en la liga profesional, y los dos equipos se apuran antes del descanso.",
+    "Phones: the Leaderboard strip stops covering menu buttons": "Teléfonos: la barra de Tablas ya no tapa los botones del menú",
+    "In 37 games, the Leaderboard and Ranked strip sat on top of menu buttons on phones. It is now one small round button in the corner.": "En 37 juegos, la barra de Tablas y Con ranking tapaba botones del menú en los teléfonos. Ahora es un solo botón redondo y pequeño en la esquina.",
+    "To switch between Ranked and Unranked on a phone, scroll to the end of the menu.": "Para cambiar entre Con ranking y Sin ranking en un teléfono, baja hasta el final del menú.",
     "Explore: walk around the University of Chicago in 3D": "Explore: recorre la Universidad de Chicago en 3D",
     "Explore": "Explore",
     "Walk around UChicago": "Recorrer UChicago",
