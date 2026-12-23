@@ -48,7 +48,7 @@
     };
     function arc(out) { out.copy(Cam.fwd).multiplyScalar(13.5); out.y += 3.6; return out; }
     function toss() {
-      S.cool = 1.0; S.throwT = .34; actor.playUpper('throw', { speed: 1.5 }); snd('whooshS', { vol: .3 }); var v = arc(new V3()), c0 = P.cpos.clone(); SR.after(.2, function () {
+      S.cool = 1.0; S.throwT = .34; actor.playUpper('throw', { cocked: true }); snd('whooshS', { vol: .3 }); var v = arc(new V3()), c0 = P.cpos.clone(); SR.after(.15, function () {
         actor.bones.hand_l.getWorldPosition(v0); if (v0.distanceTo(c0) > 2) v0.copy(P.cpos).setY(P.cpos.y + .6); var m = SR.Props.make('bolt'); m.position.copy(v0); SR.R.scene.add(m); var hitN = 0; SR.Foes.toss(m, v, 12, { r: .03, ws: 14, bounce: true, land: function (d, im) { SR.Foes.at('boltDrop', d.m.position, { vol: Math.min(1, im * .14), rate: M.rnd(.9, 1.15) }); if (!hitN++) P.noiseAt(13, d.m.position.clone()); F.sparks(d.m.position.x, d.m.position.y, d.m.position.z, 0, 1, 0, 3, { speed: 3 }); } });
       });
     }
@@ -61,9 +61,16 @@
     P.carry = function (part) { // { mesh } an object to hold: its origin at the middle, +Z away from the chest
       if (P.carrying && P.carrying.mesh.parent) P.carrying.mesh.parent.remove(P.carrying.mesh); P.carrying = part; if (part) { SR.R.scene.add(part.mesh); S.carryK = 0; S.aim = 0; }
     };
+    // about to throw: the arm goes back past the ear with the bolt in it
+    var inHand = null;
+    function cock(dt) {
+      var on = S.aim > .02 && S.bench < .02; if (!on) { if (inHand) inHand.visible = false; actor.fists.l = M.damp(actor.fists.l, 0, 12, dt); return; }
+      actor.bones.spine_03.getWorldPosition(chestP); var y = actor.root.rotation.y, k = M.smooth(S.aim); cz.set(Math.sin(y), 0, Math.cos(y)); cx.set(cz.z, 0, -cz.x); v1.copy(chestP).addScaledVector(cz, .10 - .26 * k).addScaledVector(cx, .30 + .06 * k); v1.y += -.05 + .30 * k; hands.l.p.copy(v1); hands.l.q = null; hands.l.w = M.damp(hands.l.w, k, 16, dt); actor.fists.l = k * .7;
+      if (!inHand) { inHand = SR.Props.make('bolt'); SR.R.scene.add(inHand); } inHand.visible = true; actor.bones.hand_l.getWorldPosition(v2); actor.bones.middle_01_l.getWorldPosition(v0); inHand.position.lerpVectors(v2, v0, 1.15);
+    }
     var cm = new T.Matrix4(), cx = new V3(), cyv = new V3(0, 1, 0), cz = new V3(), chestP = new V3(), carS = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 } };
     function carryPose(dt) {
-      var c = P.carrying; S.carryK = M.damp(S.carryK || 0, c ? 1 : 0, 6, dt); if (!c) { if (S.bench < .02) { hands.l.w = M.damp(hands.l.w, 0, 9, dt); hands.r.w = M.damp(hands.r.w, 0, 9, dt); } return; }
+      var c = P.carrying; S.carryK = M.damp(S.carryK || 0, c ? 1 : 0, 6, dt); if (!c) { cock(dt); if (S.bench < .02) { if (S.aim <= .02) hands.l.w = M.damp(hands.l.w, 0, S.throwT > 0 ? 20 : 9, dt); hands.r.w = M.damp(hands.r.w, 0, 9, dt); } return; }
       actor.bones.spine_03.getWorldPosition(chestP); var y = actor.root.rotation.y; cz.set(Math.sin(y), 0, Math.cos(y)); cx.set(cz.z, 0, -cz.x); M.spring(carS.y, chestP.y, 16, .5, Math.max(.001, dt)); var h = c.hold || { x: .24, y: -.30, z: .33, gy: -.10 };
       c.mesh.position.copy(chestP).addScaledVector(cz, h.z).setY(carS.y.x + h.y + .13 * S.crK); q0.setFromAxisAngle(cyv, y); c.mesh.quaternion.copy(q0); if (h.pitch) c.mesh.rotateX(h.pitch); var k = S.carryK; ['l', 'r'].forEach(function (s, i) { var sg = i ? -1 : 1; hands[s].p.copy(c.mesh.position).addScaledVector(cx, sg * h.x).addScaledVector(cz, h.gz == null ? -.02 : h.gz); hands[s].p.y += h.gy == null ? -.1 : h.gy; hands[s].w = k; hands[s].q = null; });
     }
@@ -79,7 +86,7 @@
       if (!P.camMode) Cam.mode = S.bench > .5 ? 'bench' : aiming ? 'throw' : P.crouch ? 'sneak' : 'foot'; Cam.look = aiming ? .7 : 1; SR.R.speed = M.damp(SR.R.speed, 0, 6, dt);
     };
     actor.onStep = function (s, at, sp) { if (P.spd < .3) return; var r = P.crouch ? NZ.sneak : P.spd > 3.2 ? NZ.run : NZ.walk; if (P.carrying) r *= P.crouch ? 1.1 : 1.35; P.noiseAt(r, P.pos); if (SR.Audio) { var fl = W.floor(at.x, at.y + .4, at.z); SR.Audio.play('step' + (S.surface ? S.surface(at, fl) : 'Stone'), { vol: P.crouch ? .10 : P.spd > 3.2 ? .5 : .27, rate: M.rnd(.92, 1.08) }); } };
-    P.dispose = function () { P.carry(null); actor.dispose(); };
+    P.dispose = function () { P.carry(null); if (inHand) SR.R.scene.remove(inHand); actor.dispose(); };
     return P;
   };
 })();

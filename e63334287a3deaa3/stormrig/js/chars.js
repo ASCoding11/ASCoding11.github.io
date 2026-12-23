@@ -258,7 +258,7 @@
   // Three sets of legs: at ease (0), weapon up or fists up (1: knees bent, the body quiet over them) and crouched (2);
   // per direction, the clips in order of speed. Women at ease have a walk and a run of their own.
   var GAIT = [
-    { F: ['walk', 'jog', 'sprint'], B: ['walkB'], L: ['aimL', 'aimLr'], R: ['aimR', 'aimRr'] },
+    { F: ['walk', 'aimRun', 'jog', 'sprint'], B: ['walkB'], L: ['aimL', 'aimLr'], R: ['aimR', 'aimRr'] },
     { F: ['aimF', 'aimRun', 'jog', 'sprint'], B: ['aimB', 'aimBr'], L: ['aimL', 'aimLr'], R: ['aimR', 'aimRr'] },
     { F: ['crouchF', 'crouchRun'], B: ['crouchB'], L: ['crouchL'], R: ['crouchR'] }
   ];
@@ -313,6 +313,7 @@
     bigSwing: { dur: 0.95, hit: [0.36, 0.5], clip: 'bigSwing', c0: 0.08, c1: 1.1, mask: 'full', hand: 'r', two: true, in: 0.2, out: 0.25 },
     stab: { dur: 0.48, hit: [0.14, 0.22], clip: 'cross', c0: 0.12, c1: 0.9, mask: 'strike', hand: 'r', hips: 0.4, thrust: true, in: 0.05 },
     _throw: { dur: 1, clip: 'throw', mask: 'strike', hips: 0.4, in: 0.1, out: 0.2 },
+    _cast: { dur: 0.6, clip: 'throw', c0: 0.4, c1: 1, mask: 'strike', hips: 0.4, in: 0.06, out: 0.22 },   // the same throw with the arm already back
     dodge: { dur: 0.42, clip: 'dodge', clipL: 'dodgeL', c0: 0.1, c1: 1.1, mask: 'full', keepWeapon: true, fit: true, in: 0.06, out: 0.12 },
     roll: { dur: 0.62, clip: 'roll', c0: 0.05, c1: 1.2, mask: 'full', fit: true, in: 0.05, out: 0.1 },
     jump: { dur: 0.5, hold: true, proc: 'jump', clip: 'leap', keepWeapon: true, in: 0.06 },
@@ -414,7 +415,7 @@
     o = o || {}; var sp = o.speed || 1;
     if (/^fire/.test(name)) { this._kickT = 0; this._kickK = /Pistol/.test(name) ? 1.25 : 1; return 0.2 / sp; }
     if (name === 'boltCycle') { this._bolt = 0; this._boltSp = sp; return BOLT_DUR / sp; }
-    if (name === 'throw') { var m = this.move('_throw', { stack: true, speed: sp }); return m ? m.dur / sp : 0; }
+    if (name === 'throw') { var m = this.move(o.cocked ? '_cast' : '_throw', { stack: true, speed: sp }); return m ? m.dur / sp : 0; }
     return 0;
   };
   AP.playFull = function (name, o) {
@@ -1460,7 +1461,7 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); };
+  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); };   // the bones live in a texture of their own
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {
