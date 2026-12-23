@@ -22,17 +22,17 @@
  */
 (function () {
   'use strict';
-  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 1;
+  var T = THREE, P = RP.Pool = {}, TAU = Math.PI * 2, DIR = 'assets/streets/', VERSION = 2;
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   // ------------------------------------------------------------------ pictures: one array, a layer each
   // 0 to 15 leaves (tools/streets/leaves.py), then the surfaces (surf.py), then what props.js prints itself (P.print)
   P.LAYER = { plane: 0, locust: 1, pear: 2, oak: 3, ginkgo: 4, cherry: 5, elm: 6, box: 7, ivy: 8, umbel: 9, grass: 10, straw: 11, fern: 12, yew: 13, herb: 14, blossom: 15,
-    bplane: 16, bfurrow: 17, bsmooth: 18, bgrey: 19, paint: 20, film: 21, boards: 22, print: 23, ads: 24, names: 25, names2: 26, subway: 27, spare: 28 };
+    bplane: 16, bfurrow: 17, bsmooth: 18, bgrey: 19, paint: 20, film: 21, boards: 22, print: 23, ads: 24, ads2: 25, ads3: 26, ads4: 27, print2: 28, spare: 29, names: 30 };   // ads: eight posters over four layers, a thing's slot says which; names: P.word
   var NL = 30, SURF = 7;
   P.SCAN = 40;   // layer 40 + n: surface n of RP.Scans (concrete, setts, dirt ...); hard pool only
   P.MEAN = [];   // the average colour of each surface, by which it is divided
-  [[0.42, 0.4, 0.276], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
+  [[0.42, 0.3976, 0.2983], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
   P.uA = { value: null }; P.uB = { value: null };
   function make(N, fmt, srgb) {
     var t = new T.DataArrayTexture(null, N, N, NL); t.format = fmt; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
@@ -69,7 +69,8 @@
   // ------------------------------------------------------------------ building models
   // What a corner is made of: MAT gives roughness, metalness, relief and glow (times the night, or always if negative)
   P.MAT = { leaf: [0.9, 0, 0.8, 0], flower: [0.9, 0, 0.6, 0], bark: [0.95, 0, 1.4, 0], paint: [0.42, 0, 0.8, 0], dull: [0.85, 0, 0.8, 0], steel: [0.38, 0.85, 0.5, 0], galv: [0.55, 0.7, 0.6, 0], chrome: [0.15, 1, 0.1, 0], plastic: [0.33, 0, 1, 0], stone: [0.92, 0, 1, 0],
-    lamp: [0.4, 0, 0, 6], screen: [0.2, 0, 0, -0.9], glow: [0.4, 0, 0, 2], sign: [0.5, 0, 0, 0.0], wood: [0.85, 0, 1.2, 0], dark: [0.95, 0, 0, 0], glass: [0.06, 0, 0, 0], gloss: [0.2, 0, 0.2, 0] };
+    lamp: [0.4, 0, 0, 6], screen: [0.2, 0, 0, -0.9], glow: [0.4, 0, 0, 2], sign: [0.5, 0, 0, 0.0], wood: [0.85, 0, 1.2, 0], dark: [0.95, 0, 0, 0], glass: [0.06, 0, 0, 0], gloss: [0.2, 0, 0.2, 0],
+    sigR: [0.3, 0, 0, 0], sigA: [0.3, 0, 0, 0], sigG: [0.3, 0, 0, 0], walk: [0.3, 0, 0, 0], hand: [0.3, 0, 0, 0], stair: [0.9, 0, 0, 0] };   // the lights: on or off by the thing's slot (100 × 1 main street or 2 cross street + the junction's own delay, as in roads.js); stair: a hole with steps going down
   P.MID = {}; Object.keys(P.MAT).forEach(function (k, i) { P.MID[k] = i; });
   // A level under construction. v: a corner (place, direction, colour (linear, up to 2), brightness, u, v, layer, material,
   // flutter 0 to 1, sway 0 to 0.25 m, sparse: thins out with distance as blossom does); q: a quad of four corners, t: a triangle
@@ -142,15 +143,38 @@
       '}'].join('\n');
   }
   var HEAD = [
-    'varying vec3 vC; varying vec4 vU; varying vec3 vK; uniform highp sampler2DArray uPA; uniform highp sampler2DArray uPB; uniform vec4 uMat[' + Object.keys(P.MAT).length + ']; uniform vec4 uFoc; uniform float uPN; uniform float uNightK;',
+    'varying vec3 vC; varying vec4 vU; varying vec3 vK; uniform highp sampler2DArray uPA; uniform highp sampler2DArray uPB; uniform vec4 uMat[' + Object.keys(P.MAT).length + ']; uniform vec4 uFoc; uniform float uPN; uniform float uNightK; uniform float uSig; uniform sampler2D uSignT;',
     'float ign(){ return fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); }',
     'void dissolve(){ float h = ign(); if (h >= vK.x || h < vK.y) discard; }',
     'vec3 pBump(vec3 N, vec2 t, vec2 uv, vec3 P) {',
     '  vec3 q0 = dFdx(P), q1 = dFdy(P); vec2 s0 = dFdx(uv), s1 = dFdy(uv); vec3 q1p = cross(q1, N), q0p = cross(N, q0);',
     '  vec3 A = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y; float d = max(dot(A, A), dot(B, B)); float k = d == 0.0 ? 0.0 : inversesqrt(d);',
     '  return normalize(A * (t.x * k) + B * (t.y * k) + N * sqrt(max(0.15, 1.0 - dot(t, t)))); }'].join('\n');
-  P.matU = { value: null };
-  function uniforms(sh, pool) { sh.uniforms.uVT = pool.tex; sh.uniforms.uWind = RP.windU; sh.uniforms.uEye = P.eyeU; sh.uniforms.uPA = P.uA; sh.uniforms.uPB = P.uB; sh.uniforms.uMat = P.matU; sh.uniforms.uFoc = P.focU; sh.uniforms.uPN = { value: P.size }; sh.uniforms.uNightK = RP.nightU; }
+  P.matU = { value: null }; P.sigU = { value: 0 };
+  // which lamp is lit (roads.js, R.signal and R.walk, as a shader), and the stairs down to the subway: a flat opening through which
+  // you see steps, tiled walls and the light of the station (u: metres from its middle, v: metres from the top step)
+  var M0 = P.MID.sigR, MS = P.MID.stair, SIG = [
+    'float sigOn(int m, float slot){ if (slot < 50.0 || slot > 1000.0) return 0.0; float c = floor(slot / 100.0), k = mod(uSig - (slot - c * 100.0), 90.0); bool one = c < 1.5;',
+    '  if (m == ' + M0 + ') return one ? step(48.0, k) : 1.0 - step(50.0, k) * step(k, 88.0); if (m == ' + (M0 + 1) + ') return one ? step(45.0, k) * step(k, 48.0) : step(85.0, k) * step(k, 88.0); if (m == ' + (M0 + 2) + ') return one ? step(k, 45.0) : step(50.0, k) * step(k, 85.0);',
+    '  float wk = one ? step(50.0, k) * step(k, 62.0) : step(k, 27.0), fl = one ? step(62.0, k) * step(k, 85.0) : step(27.0, k) * step(k, 45.0); if (m == ' + (M0 + 3) + ') return wk; return fl > 0.5 ? step(0.5, fract(k)) : 1.0 - wk; }',
+    'vec3 stairs(vec2 uv, vec3 P, vec3 N, out vec3 glow){',
+    '  vec3 q0 = dFdx(P), q1 = dFdy(P); vec2 s0 = dFdx(uv), s1 = dFdy(uv); float det = s0.x * s1.y - s0.y * s1.x; det = abs(det) < 1e-12 ? 1e-12 : det; vec3 U = (q0 * s1.y - q1 * s0.y) / det, V = (q1 * s0.x - q0 * s1.x) / det, E = normalize(P);',
+    '  vec3 d = vec3(dot(E, U), dot(E, V), dot(E, N)), o = vec3(uv, 0.0); d.z = min(d.z, -0.01); float hw = 0.72, best = 1e3, t; vec3 c = vec3(0.04), h;',
+    '  t = ((d.x > 0.0 ? hw : -hw) - o.x) / d.x; if (t > 0.0) { h = o + d * t; best = t; vec2 g = vec2(h.y, h.z) / vec2(0.15, 0.075); g.x += 0.5 * mod(floor(g.y), 2.0); vec2 f = abs(fract(g) - 0.5); float jt = smoothstep(0.40, 0.5, max(f.x, f.y)) * clamp(1.0 - t * 0.12, 0.0, 1.0); c = mix(vec3(0.42, 0.41, 0.37), vec3(0.17), jt * 0.7); if (abs(h.z + h.y * 0.62 + 0.25) < 0.05) c = vec3(0.03, 0.14, 0.09); }',
+    '  for (int i = 0; i < 15; i++) { float v = float(i) * 0.28, z1 = -float(i + 1) * 0.175; t = (v - o.y) / d.y; if (d.y > 0.0 ? false : (t > 0.0 && t < best)) { h = o + d * t; if (h.z < z1 + 0.175 && h.z > z1) { best = t; c = vec3(0.13, 0.125, 0.115); } }',
+    '    t = z1 / d.z; if (t > 0.0 && t < best) { h = o + d * t; if (h.y >= v && (h.y < v + 0.28 || i == 14)) { best = t; c = h.y < v + 0.045 ? vec3(0.42, 0.33, 0.05) : vec3(0.21, 0.205, 0.19); } } }',
+    '  if (d.y > 0.0) { t = (4.2 - o.y) / d.y; h = o + d * t; if (t < best && h.z > -0.34) { best = t; c = vec3(0.17, 0.165, 0.15); } }',
+    '  h = o + d * best; float dk = exp(h.z * 1.15 - 0.1); if (h.y > 4.0) dk *= exp(-(h.y - 4.0) * 0.4); glow = c * vec3(1.0, 0.93, 0.78) * (0.05 + 0.30 * smoothstep(-0.6, -2.6, h.z)); return c * dk; }'].join('\n');
+  // short texts, sixty-four at a time (street names, stops): P.word(slot 1 to 64, fn(ctx, 256, 64)) draws one
+  P.uN = { value: null }; var ncv, ncx;
+  P.word = function (slot, fn) {
+    if (!P.uN.value) { var t = new T.DataTexture(new Uint8Array(1024 * 1024 * 4), 1024, 1024, T.RGBAFormat); t.encoding = T.sRGBEncoding; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(8, RP.R.aniso || 1); t.needsUpdate = true; RP.R.renderer.initTexture(t); t.image = { data: null, width: 1024, height: 1024 }; P.uN.value = t; ncv = document.createElement('canvas'); ncv.width = 256; ncv.height = 64; ncx = ncv.getContext('2d', { willReadFrequently: true }); if (!fn) return; }
+    if (!fn) { withTex2(function (gl) { gl.generateMipmap(gl.TEXTURE_2D); }); return; }
+    ncx.setTransform(1, 0, 0, 1, 0, 0); ncx.clearRect(0, 0, 256, 64); ncx.save(); fn(ncx, 256, 64); ncx.restore(); var d = ncx.getImageData(0, 0, 256, 64).data, o = new Uint8Array(d.length), y; for (y = 0; y < 64; y++) o.set(d.subarray(y * 1024, (y + 1) * 1024), (63 - y) * 1024);
+    slot--; withTex2(function (gl) { gl.texSubImage2D(gl.TEXTURE_2D, 0, slot % 4 * 256, (15 - Math.floor(slot / 4)) * 64, 256, 64, gl.RGBA, gl.UNSIGNED_BYTE, o); });
+  };   // (P.word() without a function: done, make the smaller pictures)
+  function withTex2(fn) { var r = RP.R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D, r.properties.get(P.uN.value).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); fn(gl); r.state.unbindTexture(); }
+  function uniforms(sh, pool) { sh.uniforms.uVT = pool.tex; sh.uniforms.uWind = RP.windU; sh.uniforms.uEye = P.eyeU; sh.uniforms.uPA = P.uA; sh.uniforms.uPB = P.uB; sh.uniforms.uMat = P.matU; sh.uniforms.uFoc = P.focU; sh.uniforms.uPN = { value: P.size }; sh.uniforms.uNightK = RP.nightU; sh.uniforms.uSig = P.sigU; sh.uniforms.uSignT = P.uN; }
   function vert(src, pool) { return VERT(pool.nq) + '\n' + src.replace('#include <beginnormal_vertex>', 'getPart(); vec3 objectNormal = gNw;').replace('#include <begin_vertex>', 'vec3 transformed = gP;'); }
   // a leaf's picture: sharp, and filled in as it shrinks, so crowns do not go bare in the distance
   var LEAF = [
@@ -191,12 +215,13 @@
     var means = 'vec3 pMean(float l){ int i = int(l + 0.5); ' + P.MEAN.map(function (v, i) { return 'if (i == ' + i + ') return vec3(' + v.map(function (x) { return x.toFixed(4); }).join(',') + ');'; }).join(' ') + ' return vec3(1.0); }\nvec3 sMean(int i){ ' + S.L.map(function (l, i) { return 'if (i == ' + i + ') return vec3(' + l.slice(2, 5).map(function (x) { return x.toFixed(4); }).join(',') + ');'; }).join(' ') + ' return vec3(1.0); }';
     m.onBeforeCompile = function (sh) {
       uniforms(sh, pool); sh.uniforms.uSA = S.uSA; sh.vertexShader = vert(sh.vertexShader, pool);
-      sh.fragmentShader = (low ? '' : '#define RELIEF\n') + HEAD + '\nuniform highp sampler2DArray uSA; vec4 gM; vec2 gT; vec3 gE;\n' + means + '\n' + sh.fragmentShader
+      sh.fragmentShader = (low ? '' : '#define RELIEF\n') + HEAD + '\nuniform highp sampler2DArray uSA; vec4 gM; vec2 gT; vec3 gE;\n' + means + '\n' + SIG + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', ['dissolve(); { float ly = floor(vU.z + 0.5); vec2 uv = vU.xy; gM = uMat[int(vU.w + 0.5)]; gT = vec2(0.0); gE = vec3(0.0); vec4 s;',
           'if (ly > 38.5) { s = texture(uSA, vec3(uv, ly - 40.0)); s.rgb /= sMean(int(ly - 39.5)); s.a = 1.0; }',
-          'else { if ((ly == 25.0 || ly == 26.0) && vK.z > 0.5) uv.y -= vK.z / 32.0; s = texture(uPA, vec3(uv, ly)); s.rgb /= pMean(ly);', '#ifdef RELIEF', 'gT = (texture(uPB, vec3(uv, ly)).xy * 2.0 - 1.0) * gM.z;', '#endif', '}',
+          'else if (ly > 29.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uSignT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
+          'else { if (ly > 23.5 && ly < 27.5 && vK.z < 8.5) { float w = floor(vK.z + 0.5); uv.x += 0.5 * mod(w, 2.0); ly += floor(w * 0.5); } s = texture(uPA, vec3(uv, ly)); s.rgb /= pMean(ly); float wear = ly == 20.0 ? (gM.y > 0.5 ? 0.12 : 0.4) : 1.0; if (ly == 20.0) s.rgb = mix(vec3(1.0), s.rgb, wear);', '#ifdef RELIEF', 'gT = (texture(uPB, vec3(uv, ly)).xy * 2.0 - 1.0) * gM.z * (ly == 20.0 ? wear * 0.6 : 1.0);', '#endif', '}',
           glass ? '' : 'if (ly > 22.5 && ly < 38.5) s.rgb = mix(vec3(1.0), s.rgb, s.a);',   // (prints: where nothing is drawn, the thing's own colour)
-          'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
+          'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w); int mi = int(vU.w + 0.5); if (mi >= ' + M0 + ' && mi < ' + MS + ') { float on = sigOn(mi, vK.z); gE = diffuseColor.rgb * on * 2.2; diffuseColor.rgb *= 0.10; } else if (mi == ' + MS + ') diffuseColor.rgb = stairs(vU.xy, -vViewPosition, normalize(vNormal), gE);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gM.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gM.y;')
         .replace('#include <normal_fragment_maps>', '#ifdef RELIEF\nif (gM.z > 0.0) { gT *= min(1.0, 0.9 / max(length(gT), 1e-3)); normal = pBump(normal, gT, vU.xy, -vViewPosition); }\n#endif')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gE;');
@@ -212,7 +237,7 @@
   };
   P.ready = false;
   P.finish = function () {   // every model is in: on to the graphics card
-    var U = Object.keys(P.MAT).map(function (k) { return new T.Vector4().fromArray(P.MAT[k]); }); P.matU.value = U; var R = RP.R;
+    if (!P.uN.value) P.word(1); var U = Object.keys(P.MAT).map(function (k) { return new T.Vector4().fromArray(P.MAT[k]); }); P.matU.value = U; var R = RP.R;
     POOLS.forEach(function (p) {
       if (!p.chunks) return; p.upload(); if (!p.mat) p.mat = p === P.leaf ? leafMaterial() : hardMaterial(p === P.glass);
       if (p.main) return; p.main = p.mesh(p.mat); p.main.receiveShadow = R.q.shadow > 0; if (p === P.glass) p.main.renderOrder = 5; R.scene.add(p.main);
@@ -227,7 +252,7 @@
   P.dirty = function () { anew = true; };
   P.tint = function (r, g, b) { var f = function (v) { return clamp(Math.round(Math.sqrt(Math.max(0, v)) * 127.5), 0, 255); }; return f(r) + f(g) * 256 + f(b) * 65536; };
   P.WHITE = P.tint(1, 1, 1);
-  P.set = function () { return { l: [], n: 0, a: null, cells: [], add: function (m, x, y, z, yaw, s, sy, tint, slot) { if (typeof m === 'string') m = P.id[m]; if (m == null) return -1; s = s || 1; this.l.push(x, y, z, yaw || 0, s, sy || s, tint == null ? P.WHITE : tint, m, slot || 0, 0); return this.n++; } }; };
+  P.set = function () { return { l: [], n: 0, a: null, cells: [], add: function (m, x, y, z, yaw, s, sy, tint, slot, way) { if (typeof m === 'string') m = P.id[m]; if (m == null) return -1; s = s || 1; this.l.push(x, y, z, yaw || 0, s, sy || s, tint == null ? P.WHITE : tint, m, slot || 0, way || 0); return this.n++; } }; };
   P.put = function (key, s) {
     var by = {}, n = s.n, l = s.l, i, j, A = new Float32Array(n * N), o = 0; if (sets[key]) P.drop(key);
     for (i = 0; i < n; i++) { var k = Math.floor(l[i * N] / CS) * 10000 + Math.floor(l[i * N + 2] / CS); (by[k] = by[k] || []).push(i); }
@@ -256,7 +281,7 @@
   P.stats = { things: 0, chunks: 0, ms: 0 };
   P.frame = function (cam) {
     if (!P.ready) return;
-    var R = RP.R, G = RP.G, pl = G && G.player, f = P.focU.value; cam.updateMatrixWorld(); P.eyeU.value.setFromMatrixPosition(cam.matrixWorld);
+    var R = RP.R, G = RP.G, pl = G && G.player, f = P.focU.value; cam.updateMatrixWorld(); P.eyeU.value.setFromMatrixPosition(cam.matrixWorld); P.sigU.value = ((G && G.time) || RP.windU.value) % 90;
     if (pl && pl.pos) { _fo.set(pl.pos.x, pl.pos.y + 1.25, pl.pos.z).applyMatrix4(cam.matrixWorldInverse); f.set(_fo.x, _fo.y, _fo.z, _fo.z < -0.6 && _fo.z > -9 ? 1 : 0); } else f.w = 0;
     cam.getWorldDirection(_fw); var x = P.eyeU.value.x, y = P.eyeU.value.y, z = P.eyeU.value.z, dx = x - Sx, dy = y - Sy, dz = z - Sz;
     var st = R.sun.target.position; if (st.distanceToSquared(_so) > 4) anew = true; _so.copy(st);

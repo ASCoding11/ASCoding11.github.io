@@ -11,23 +11,23 @@
   var LIST = {
     base: 'core sys places',
 
-    light: 'render city/light sky scans weather clock city/facade city/ground',
+    light: 'render city/light sky scans weather clock city/shopfront city/facade city/ground night',
 
     city: 'world city/city city/roads city/collide city/water city/far',
 
-    streets: 'city/pool city/shapes city/trees city/streets',
+    streets: 'city/pool city/shapes city/trees city/furniture city/props city/fronts city/streets city/shops city/parks',
 
-    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown',
+    landmarks: 'city/landmarks city/landmarks/parts city/landmarks/towers city/landmarks/midtown city/landmarks/downtown city/landmarks/uptown city/bridges city/landmarks/midwest city/landmarks/timessquare city/screens city/landmarks/mideast city/landmarks/chelsea city/landmarks/villages city/landmarks/fidi city/landmarks/civic',
 
     sound: 'audio citysound motor music radio es/sound',
 
-    people: 'anim chars ragdoll',
+    people: 'anim chars faces ragdoll',
 
-    cars: 'cars vehicles',
+    cars: 'cars vehicles parked',
 
     action: 'gunmodels weapons items fx combat player camera ai',
 
-    life: '',
+    life: 'traffic',
 
     rooms: 'rooms rooms/garage',
 
