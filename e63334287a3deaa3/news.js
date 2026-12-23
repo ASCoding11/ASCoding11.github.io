@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.153', title: 'Slipstream: a new view on every track', kind: 'feature',
+     cover: 'New scenery everywhere!', tags: ['Slipstream'], items: [
+      'Every track has its own place around it now: city skylines, snowy mountains or a red canyon, with landmarks to spot as you race.',
+      'Race past neon hotels in Las Vegas, yachts in Monaco, windmills in Zandvoort and snowy peaks in Spielberg.',
+      'Long straights now lead your eye to something: a tower, a castle, a big wheel or an island.',
+      'Bigger grandstands with cheering fans, team garages, footbridges, hot-air balloons and boats on the water.',
+      'Same tracks and same cars, so your lap times and ghosts still count.']},
     {date: '2026-12-22', version: '2.152.3', title: 'Bed Battles: knockouts, arrows and footsteps feel finished', kind: 'fix',
      tags: ['Bed Battles'], items: [
       'Knocked-out players now fall over and go up in a puff instead of vanishing.',
