@@ -412,7 +412,7 @@
       { k: 'streak', l: 'Most wins in a row against bots', chip: 'Win streak', f: 'n', u: 'win', hi: 1000 },
       { k: 'kills', l: 'Spike winners against bots (all time)', chip: 'Spike winners', f: 'n', u: 'spike winner', rate: 0.25 },
       { k: 'beat', l: 'Toughest bot beaten (1 Easy to 4 Expert)', f: 'n', lo: 1, hi: 4, hide: true }] },
-    // Blitzline counts only games against the computer. The shortest game (3 drives a side) takes well over three minutes,
+    // Blitzline counts only games against the computer. The shortest game (3-minute quarters) takes well over three minutes,
     // hence a win per 180 s played at most; a touchdown takes at least a few seconds of play, and beat is the hardest level beaten.
     { d: 'blitzline', n: 'Blitzline', st: [
       { k: 'wins', l: 'Wins against the computer', chip: 'Wins', f: 'n', u: 'win', rate: 1 / 180 },

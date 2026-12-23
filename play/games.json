@@ -350,11 +350,11 @@
   "cat": "Sports",
   "players": "1 or 2, local or online",
   "tag": "One-on-one arcade basketball at a single hoop.",
-  "about": "Rimshot is one-on-one basketball at a single hoop in side view. Pick one of nine ballers and play against a bot (Easy to Expert), a friend on the same computer, or a player online. Time your jump shot by letting go at the top of the jump, drive in for dunks, and block and steal on defence. Matches last 45, 60 or 90 seconds.",
+  "about": "Rimshot is one-on-one basketball at a single hoop in side view. Pick one of nine ballers or six superheroes and play against a bot (Easy to Expert), a friend on the same computer, or a player online. Time your jump shot by letting go at the top of the jump, step back to make room, drive in for dunks, and block and steal on defence. Matches last 45, 60 or 90 seconds, or go to 11, 15 or 21, and a twelve-stop Street Tour takes you through all six courts.",
   "how": [
    "Hold shoot to jump and let go at the top of the jump for a perfect shot.",
    "Dash past your defender for a layup or dunk.",
-   "On defence, steal or jump to block."
+   "On defence, steal or jump to block, but don't swipe at a player who has gone up to shoot: that's a free throw."
   ],
   "controls": "Player 1: A and D to move, W or Space to shoot, S to steal, Q to dash, E for Heat. Player 2: arrows to move, U to dash, O for Heat. Keys can be changed, and controllers work.",
   "tips": [
@@ -369,13 +369,13 @@
   "cat": "Sports",
   "players": "1 to 8, online or solo",
   "tag": "Online mini golf in a toy-town garden.",
-  "about": "Putterby is online mini golf for up to eight players. The course is nine holes, par 27, in a toy-town garden: ramps, bumpers, sliding gates, a sand bunker, a pond, a spinning bar and two loops. Everyone plays the same hole at the same time and sees each other's balls roll.",
+  "about": "Putterby is online mini golf for up to eight players. The course is eighteen holes in a toy-town garden, played as a front nine, a back nine or the full round: ramps, loops, bumpers, sliding gates, pipes, a windmill, slanted rails, a narrow bridge, sand and ponds. Online, everyone plays the same hole of the front nine at the same time and sees each other's balls roll. Two to four people can also share one device and pass it round.",
   "how": [
    "Aim your shot, then pull back to set the power.",
    "Use the walls and bumpers to bank around corners.",
-   "Finish all nine holes in as few strokes as you can."
+   "Pick nine holes or eighteen and finish in as few strokes as you can."
   ],
-  "controls": "Mouse or touch: drag to aim and set power, release to putt.",
+  "controls": "Mouse or touch: drag to aim and set power, release to putt. Keyboard: arrow keys to aim, hold Space for power. A controller works too.",
   "tips": [
    "On Island Hop you can jump the pond off the ramp or take the safe bridge.",
    "Gentle shots near sand and water save strokes."
@@ -407,14 +407,14 @@
   "name": "Blitzline",
   "cat": "Sports",
   "players": "1, against the computer",
-  "tag": "Arcade eight-on-eight American football under stadium lights.",
-  "about": "Blitzline is original arcade American football, eight on eight, in 3D. Pick from six teams, such as the Saltmarsh Gulls and the Volt City Meteors, and call plays like Quick Slants, Four Verts or an Outside Run. Each team gets the same number of drives. A touchdown is 7, a field goal is 3, and you have four downs to gain ten yards.",
+  "tag": "Eleven-on-eleven American football under stadium lights.",
+  "about": "Blitzline is original American football, eleven on eleven, in 3D. Pick from six teams, such as the Saltmarsh Gulls and the Volt City Meteors, win the toss and play four quarters on a real clock, with kickoffs, punts, timeouts, penalties and overtime. Call one of 21 plays from five formations, such as Quick Slants, Four Verts or an Outside Run, and choose from eight defenses. A touchdown is 6, then you kick for 1 or go for 2; a field goal is 3, and you have four downs to gain ten yards.",
   "how": [
-   "Pick a play from the cards, then snap the ball.",
-   "Throw to an open receiver or run the ball yourself.",
+   "Pick a play from the cards, or take the coach's pick, then snap the ball.",
+   "Tap a receiver for a lob or hold for a bullet, or run the ball and juke, spin or truck past tacklers.",
    "On fourth down, decide whether to go for it, punt or kick a field goal."
   ],
-  "controls": "Keyboard to move, pass and run, with buttons shown in the game. Touch controls appear on phones.",
+  "controls": "Keyboard or gamepad to move, pass and run, with buttons shown in the game. Touch controls appear on phones.",
   "tips": [
    "Short slants are the safest way to keep a drive alive.",
    "For a field goal, stop the needle in the green; the green narrows with distance."
