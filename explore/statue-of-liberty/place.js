@@ -50,8 +50,8 @@
     ],
     seasons: [{ id: 'autumn', name: 'Autumn', decl: -9, noon: 0.70 }, { id: 'spring', name: 'Spring', decl: 5 }, { id: 'summer', name: 'Summer', decl: 21 }],
     opening: [
-      { from: [[172, -208, 12], [84, -196, 20], [-24, -172, 34]], at: [[-4, 5, 52], [-4, 5, 58], [-4, 5, 62]], secs: 26 },
       { from: [[-86, -64, 74], [-64, -76, 80], [-36, -84, 82]], at: [[8, 18, 70], [12, 22, 72], [16, 26, 72]], secs: 24 },
+      { from: [[172, -208, 12], [84, -196, 20], [-24, -172, 34]], at: [[-4, 5, 52], [-4, 5, 58], [-4, 5, 62]], secs: 26 },
       { from: [[-420, -190, 30], [-330, -210, 26], [-220, -200, 22]], at: [[0, 20, 46], [0, 20, 50], [0, 14, 54]], secs: 26 }
     ],
     lifts: [
@@ -74,7 +74,7 @@
         text: 'The way up here has been shut to visitors since July 30, 1916. That night saboteurs blew up a depot full of ammunition across the water, at Black Tom, and the blast pushed her arm against her crown. You can stay as long as you like.' },
       { id: 'museum', name: 'Statue of Liberty Museum', short: 'Museum', by: '2019. FXCollaborative', x: -133.5, y: 177.7, r: 34, go: [...M(0, 23), 303, 5], fly: { from: [[...M(14, 34), 4], [...M(2, 22), 7], [...M(-8, 4), 13]], at: [[...M(0, -14), 4], [...M(0, -20), 5], [...M(4, -30), 5]] },
         text: 'Climb the big stair and you are on the roof, which is planted like a meadow. Turn round at the top for the best seat on the island. The real museum has a full-size copy of her face, so that you can look her in the eye. Her nose is four and a half feet long.' },
-      { id: 'first', name: 'The first torch', short: 'First torch', by: '1876. Bartholdi; up on her arm until 1984', x: old[0], y: old[1], r: 9, z: [-3, 4.4], go: [...M(11.6, 0.4), 330, 6], fly: { from: [[...M(22, 14), 2.6], [...M(16, 7), 2.4], [...M(12, 1), 2]], at: [[...old, 2.4], [...old, 2.6], [...old, 2.8]] },
+      { id: 'first', name: 'The first torch', short: 'First torch', by: '1876. Bartholdi; up on her arm until 1984', x: old[0], y: old[1], r: 9, z: [-3, 4.4], go: [...M(11.6, 0.4), 330, 6, -0.3], fly: { from: [[...M(22, 14), 2.6], [...M(16, 7), 2.4], [...M(12, 1), 2]], at: [[...old, 2.4], [...old, 2.6], [...old, 2.8]] },
         text: 'This is the oldest part of her, and it weighs 3,600 pounds. Over the years most of the copper in the flame was swapped for colored glass so that more light would shine out. The rain got in and ruined it. In 1984 it came down, and a new one was made the way Bartholdi first drew it.' },
       { id: 'plaza', name: 'Flag Plaza', by: '1930s. National Park Service', x: -101, y: 154, r: 28, go: [-79, 121, 326, 17], fly: { from: [[-60, 88, 5], [-76, 114, 8], [-92, 132, 16]], at: [[-100, 152, 8], [-101, 154, 12], [-101, 154, 18]] },
         text: 'When the army left, the island was laid out like a formal garden, with two straight walks that meet at this circle. The dock was moved to the far side at the same time, so that every boat has to sail past her face before anyone can get off.' },

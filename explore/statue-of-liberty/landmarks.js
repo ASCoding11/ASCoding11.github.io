@@ -130,7 +130,7 @@
     four(b, _ => { smooth(b); b.box(-8.4, 21.78, 8.06, 8.4, 23.05, 8.4, 'y'); for (let i = 0; i < 6; i++) { const x = -6.75 + i * 2.7; smooth(b, 0.88); b.quad(x - 1.1, 22.05, 8.405, x + 1.1, 22.05, 8.405, x + 1.1, 22.8, 8.405, x - 1.1, 22.8, 8.405); } cope(b, 1.2); b.box(-8.46, 23.05, 8.0, 8.46, 23.2, 8.48, ''); smooth(b); b.box(7.75, 21.78, 7.75, 8.5, 23.42, 8.5, 'y'); });
     // the block the statue stands on, with a small door out to the balcony on each side
     smooth(b, 0.98); round(b, [[6.95, 21.7], [6.95, 22.3], [6.85, 22.4], [6.72, 26.1], [6.85, 26.2], [7.05, 26.45], [7.05, 26.72], [6.5, 26.9]]); four(b, _ => { smooth(b, 1.03); b.box(-1.25, 21.8, 6.6, -0.75, 24.3, 7.08, 'y'); b.box(0.75, 21.8, 6.6, 1.25, 24.3, 7.08, 'y'); b.push(); b.move(0, 24.3, 0); b.extrude([[-1.4, 0], [1.4, 0], [1.4, 0.22], [0, 0.85], [-1.4, 0.22]], [], 6.5, 7.2, {}); b.pop(); bronze(b, 0.8); b.box(-0.75, 21.8, 6.6, 0.75, 24.3, 6.98, 'y'); b.set('pane'); b.tint(0.8); b.quad(-0.5, 23, 6.99, 0.5, 23, 6.99, 0.5, 24.1, 6.99, -0.5, 24.1, 6.99); smooth(b, 0.92); for (const s of [-1, 1]) for (const x of [2.7, 5.1]) b.box(s * x - 1.0, 22.8, 6.6, s * x + 1.0, 25.7, 6.87, ''); });
-    smooth(b, 0.95); round(b, [[6.5, 26.9], [6.36, 27.0], [6.36, 27.5]]); copper(b, 0.92); round(b, [[6.3, 27.5], [6.22, 28.1], [6.1, 28.3]]); top(b, 6.1, 28.3);
+    smooth(b, 0.95); round(b, [[6.5, 26.9], [6.36, 27.0], [6.36, 27.5]]); copper(b, 0.86); round(b, [[6.3, 27.5], [6.22, 28.1], [6.1, 28.3]]); top(b, 6.1, 28.3);
     b.pop(); deck(T, -8.1, 8.1, -8.1, 8.1, DECK); loop(T, sq(9.62), ONE + 0.5, TWO + 3); loop(T, sq(6.98), DECK - 1, DECK + 3); loop(T, sq(8.03), DECK - 1, DECK + 3);
   }
   // a round shield with a rim and a boss, facing out from (x, y, z)
@@ -140,8 +140,8 @@
   // the top of her head, round the room in the crown: a piece of its own, put away while you are in there (inside.js, place.js)
   const head = (x, y, z) => { if (y < 29.6 || Math.hypot(x - 0.3, z - 0.9) > 3.4) return false; const c = Math.cos(33 * PI / 180), s = Math.sin(33 * PI / 180), X = (x - 0.3) / 0.94, Y = y - 32.54, Z = z - 1.2, v = Y * c - Z * s, w = (Y * s + Z * c) / 1.08; return !(Math.abs(v - 0.05) < 0.3 && Math.hypot(X, w) > 2.42); };
   function lady(T, b) {
-    b = (T.cells['front:lady'] = { w: new EX.Walls(), b: new K.Builder(T.detail) }).b; stand(b, CX, CY, HEEL, DEG); copper(b, 1.02); P.mesh(b, 'liberty', 'patina', head); b.set('gold'); b.tint(0.84, 0.82, 0.78); P.mesh(b, 'flame', 'gold'); b.pop();
-    b = (T.cells['front:head'] = { w: new EX.Walls(), b: new K.Builder(T.detail) }).b; stand(b, CX, CY, HEEL, DEG); copper(b, 1.02); P.mesh(b, 'liberty', 'patina', (x, y, z) => !head(x, y, z)); b.pop();
+    b = (T.cells['front:lady'] = { w: new EX.Walls(), b: new K.Builder(T.detail) }).b; stand(b, CX, CY, HEEL, DEG); copper(b, 0.88); P.mesh(b, 'liberty', 'patina', head); b.set('gold'); b.tint(0.84, 0.82, 0.78); P.mesh(b, 'flame', 'gold'); b.pop();
+    b = (T.cells['front:head'] = { w: new EX.Walls(), b: new K.Builder(T.detail) }).b; stand(b, CX, CY, HEEL, DEG); copper(b, 0.88); P.mesh(b, 'liberty', 'patina', (x, y, z) => !head(x, y, z)); b.pop();
   }
   L.liberty = T => { const b = T.cell(CX, CY).b; fort(T, b); levels(T, b); pedestal(T, b); lady(T, T.cell(CX, CY).b); };
   Object.assign(L, { LI: { CX, CY, DEG, F, H, STAR, ROOF, ONE, TWO, DECK, HEEL, deck, line, loop } });

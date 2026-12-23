@@ -70,11 +70,13 @@
       if (a > 23 && scale > 0.5) { scale = Math.max(0.5, scale * clamp(18 / a, 0.72, 0.92)); calm = 2; backs++; fit(); } else if (a < 17.4 && scale < 1 && backs < 4) { scale = Math.min(1, scale * 1.1); calm = 4; fit(); }
       slow = a > 45 ? slow + 1 : 0; if (slow > 3 && Q > 0 && !offered) { offered = true; toast('Running slowly here. Lighter detail will be smoother.', 'Switch', () => { keep(); set.q = Q - 1; save('explore:set', set); location.reload(); }, 14000); }
     }
+    // how near the sea is, for its sound: 1 at the water's edge, 0 from 70 m inland or as high up
+    const shoreNear = up => { const r = P.sea && W.place.shore; if (!r) return 0; let b = 1e9; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length], dx = q[0] - p[0], dy = q[1] - p[1], t = clamp(((A.x - p[0]) * dx + (A.y - p[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); b = Math.min(b, Math.hypot(A.x - p[0] - dx * t, A.y - p[1] - dy * t)); } return clamp(1 - b / 70, 0, 1) * clamp(1 - up / 70, 0, 1); };
     let sTick = 0, pTick = 0;
     function tick(dt) {
       A.step(dt);
       if (started && (pTick -= dt) < 0) { pTick = 0.25; place(); rides(); }
-      if ((sTick -= dt) < 0) { sTick = 0.4; snd.tick(W.light.el === undefined ? 30 : W.light.el, W.open(A.x, A.y), A.z - W.ground(A.x, A.y), ui.season); }
+      if ((sTick -= dt) < 0) { sTick = 0.4; const up = A.z - W.ground(A.x, A.y); snd.tick(W.light.el === undefined ? 30 : W.light.el, W.open(A.x, A.y), up, ui.season, shoreNear(up)); }
     }
     function loop(t) {
       raf = requestAnimationFrame(loop); const ms = t - last; last = t; if (D.hidden || map && map.on) return; pace(ms); const dt = Math.min(0.066, ms / 1000);

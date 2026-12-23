@@ -131,6 +131,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .touring .tools,.touring #stick,.touring #keys,.touring #lift{display:none!important}
 
 #hud:has(#ride.on) #keys{opacity:0}
+@media (min-width:641px) and (max-width:1120px){#tourbar{left:calc(16px + var(--l));transform:none}}   /* room for the card beside it */
 @media (max-width:1180px){#ride{left:calc(16px + var(--l));transform:translateY(10px)}#ride.on{transform:none}.touch #ride{left:50%;transform:translate(-50%,10px)}.touch #ride.on{transform:translate(-50%,0)}}
 @media (max-width:900px){.tools button span{display:none}.tools button{padding:0 10px;min-width:44px;height:44px}}
 @media (max-width:640px){
