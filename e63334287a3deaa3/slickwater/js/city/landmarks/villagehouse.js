@@ -189,7 +189,10 @@
     V.ROWS.forEach(function (G) { G.forEach(function (r) {
       if (V.NAMED[r[0]] || Object.keys(V.CORNERS).some(function (k) { return k.split('|')[0] === r[0]; }) || r[9] > 0.95 && !(r[11] & 1) && !/(Sixth|Greenwich|Second|Eighth) Av|Hudson/.test(r[0])) return;
       r[12].forEach(function (v, i) { if (i && !(i % 2)) return; var e = V.side(r[3], v), q = RP.Shopfront.near(e[0], e[1]); if (!q) return; (r.real = r.real || {})[v] = q.f; real.push({ r: r, a: e[0], b: e[1], f: q.f, t: q.t, front: !i }); });
-    }); }); return real;
+    }); });
+    // the wide ordinary blocks as well (villageblocks.js), side by side
+    (V.MOREBLOCKS || []).forEach(function (G) { G.forEach(function (r) { if (/stab|gar/.test(r[6]) || r[4] < 4.7) return; r[8].forEach(function (v, i) { var e = V.side(r[3], v), q = RP.Shopfront.near(e[0], e[1]); if (!q) return; (r.real = r.real || {})[v] = q.f; real.push({ r: r, a: e[0], b: e[1], f: q.f, t: q.t, front: !i }); }); }); });
+    return real;
   };
   V.rowFront = function (r) {   // one line of the list as fronts for V.house
     V.realShops(); var R = r.real;
