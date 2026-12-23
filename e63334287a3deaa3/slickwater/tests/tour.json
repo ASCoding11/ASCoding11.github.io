@@ -349,5 +349,8 @@
 {"area": "midtown east", "name": "Third Avenue, 48th to 55th", "at": [1212, 14, -200, 0, 0]},
 {"area": "villages", "name": "St Mark's Place, shops above and below", "at": [1350, 1.7, 2928, 20, 10]},
 {"area": "downtown", "name": "The ferry terminal on Pier 11", "at": [1430, 20, 6215, -20, -18]},
+  {"area": "villages", "name": "The poets' cafe, East 3rd Street", "at": [2236, 1.7, 3310, 180, 10]},
+  {"area": "villages", "name": "The squat museum, Avenue C", "at": [2312, 1.7, 2836, -58, 10]},
+  {"area": "villages", "name": "The corner bar, 7th Street and Avenue B", "at": [2095, 1.7, 3006, -138, 10]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

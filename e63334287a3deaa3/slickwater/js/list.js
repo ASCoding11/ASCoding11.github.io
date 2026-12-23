@@ -130,6 +130,7 @@
       city/landmarks/villagesleft
       city/landmarks/chelsea-own
       city/landmarks/villagesmarks
+      city/landmarks/villagesabc
       city/landmarks/villagesmore
       city/landmarks/fidi
       city/landmarks/civic
