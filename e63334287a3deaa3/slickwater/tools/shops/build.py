@@ -134,6 +134,8 @@ def sign(k, ar, x, z, seed):
         w = h(seed, i) * 2.2 + (2.6 if own and '*' not in s['areas'] else 0) + (1.0 if chain and k in ('coffee', 'pharmacy', 'bank', 'phone') and d > 260 else 0) - (9 * (1 - d / lim) if d < lim else 0) - 0.02 * len(NEAR[i]) - (0.8 if i not in BYKIND[k] else 0) - (1.6 if not own and '*' not in s['areas'] else 0) - (30 if d < 60 else 0)
         if w > bw: best, bw = i, w
     NEAR[best].append((x, z)); return best
+def close(k, i, x, z): return len(NEAR[i]) > 1 and SF[i]['words'] not in GENERIC and min(math.hypot(x - a, z - b) for a, b in NEAR[i][:-1]) < 60
+GENERIC = {s['words'] for s in SF if s['words'].upper() == s['words']}   # PIZZA may hang next to PIZZA
 CHAIN = {s['words'] for s in SF if sum(q['words'] == s['words'] for q in SF) > 1}
 # ---------------------------------------------------------------- front by front
 OUT = collections.defaultdict(list); stat = collections.Counter(); kinds = collections.Counter(); LOOKS = [l.split()[0] for l in re.search(r"KINDS = \[(.*?)\]\.map", open(ROOT + '/js/city/shopfront.js').read(), re.S)[1].replace("'", '').replace(',', '').split('\n') if l.strip()]
@@ -206,6 +208,14 @@ def main():
             sg = 0
             if kk in ('none', 'door', 'lobby'): lk = look(kk)
             else: t = (u + w / 2) * CELL; sg = sign(kk, f.ar, f.x0 + f.dx * t, f.z0 + f.dz * t, q[2] + u) + 1; lk = look(K[kk][0]); kinds[kk] += 1; total += 1
+            if sg and rec and rec[-1][2] == sg and rec[-1][1] + w < 250: rec[-1] = (lk, rec[-1][1] + w, sg); u += w; NEAR[sg - 1].pop(); total -= 1; continue   # twice in a row is one wide shop
+            if sg and kk not in ('empty',) and close(kk, sg - 1, f.x0 + f.dx * t, f.z0 + f.dz * t):   # the same name down the block: something else that is usual here
+                typ = next((TYPICAL[a] for a in f.ar if a in TYPICAL), TYPICAL['*']).split(); x, z = f.x0 + f.dx * t, f.z0 + f.dz * t; NEAR[sg - 1].pop()
+                for n in range(6):
+                    k2 = typ[int(h(q[2], u, 31 + n) * len(typ))]; s2 = sign(k2, f.ar, x, z, q[2] + u + n)
+                    if not close(k2, s2, x, z): sg = s2 + 1; lk = look(K[k2][0]); stat['another trade, the name was next door'] += 1; break
+                    NEAR[s2].pop()
+                else: NEAR[sg - 1].append((x, z))
             u += w
             while w > 250: rec.append((lk, 250, sg)); w -= 250
             rec.append((lk, w, sg))
