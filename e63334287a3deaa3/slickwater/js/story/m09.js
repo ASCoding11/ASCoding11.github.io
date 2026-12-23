@@ -15,7 +15,7 @@
   function step(z) { return { x: 549.79, y: 0.58, z: z, yaw: Math.PI / 2 }; }   // (just behind an edge, and a little into it: the steps are lower than a chair)
   function out(mm) { for (var k in mm.men) K.gone(mm, k); }
   function flags(mm) { ['loud', 'clever', 'quiet'].forEach(function (p) { T.set(p, mm.plan === p); }); ['fenn', 'dov', 'odell'].forEach(function (f) { T.set(f, mm.friend === f); }); }
-  var DO = { plan: function (p) { K.now.plan = mem().plan = p; }, friend: function (f) { K.now.friend = mem().friend = f; RP.writeSave(); }, time: function (n) { K.now.extra += +n; }, free: function () { K.now.freeing = true; }, stone: function (n) { K.now.stone = +n; if (!+n) K.now.take = Math.max(0, K.now.take - 4000); }, officer: function () { var o = K.now.men.officer; if (o) { o.path = [{ x: 552.6, z: 332.4 }]; o.pathI = 0; o.pace = 1.5; o.wait = 9; o.stuckT = 0; } } };
+  var DO = { plan: function (p) { K.now.plan = mem().plan = p; }, friend: function (f) { K.now.friend = mem().friend = f; RP.writeSave(); }, time: function (n) { K.now.extra += +n; }, free: function () { K.now.freeing = true; }, stone: function (n) { K.now.stone = +n; if (!+n) K.now.take = Math.max(0, K.now.take - 4000); }, officer: function () { var o = K.now.men.officer; if (o) { o.path = [{ x: 551.5, z: 330.9 }]; o.pathI = 0; o.pace = 1.5; o.wait = 9; o.stuckT = 0; } } };
 
   K.mission({
     id: 'forty-seven', num: 9, title: 'Forty-Seven', kind: 'heist', who: 'jonah', giver: 'odell', at: 'jewelStreet', needs: ['evidence'], pay: LOAN,
@@ -83,7 +83,7 @@
         check: function (mm) {
           if (!mm.set || K.going) return false; var p = RP.G.player, o = mm.men.officer;
           if (mm.set === 1) {                                                          // (only once the steps are there: the cut can take a while)
-            mm.set = 2; K.sitting(mm, 'mara', step(332.6)); K.person(mm, 'officer', { x: 555, z: 318, yaw: 0 }); p.yaw = Math.PI / 2; if (p.actor && p.actor.act) p.actor.act('sit', { fade: 0 });
+            mm.set = 2; K.sitting(mm, 'mara', step(332.6)); K.person(mm, 'officer', { x: 552.2, z: 319, yaw: 0 }); p.yaw = Math.PI / 2; if (p.actor && p.actor.act) p.actor.act('sit', { fade: 0 });
             if (RP.Cam) { RP.Cam.yaw = -Math.PI / 2 + 0.5; RP.Cam.pitch = -0.06; }      // (from the sidewalk: the two of them, the lion, the columns)
             K.say(mm, 'steps', { do: DO, then: function () { K.say(mm, 'officer', { do: DO, then: function () { mm.ate = true; } }); } });
           }
