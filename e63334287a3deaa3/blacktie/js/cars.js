@@ -533,7 +533,7 @@
       sideTrim(S, H, D, { y: 0.275, z0: -0.80, z1: 0.80, st: 'chrome', w: 0.011, handle: [-0.55, 0.665], mirror: [0.36, 0.80, true] });
     },
     city: function (S, H, B, D, sk) {
-      var i; insides(S, B, H, D, sk, { seat: [0.36, 0.56, -0.25], bench: -1.02, dash: 0.60, wheel: 0.88 });
+      var i; insides(S, B, H, D, sk, { seat: [0.36, 0.47, -0.25], bench: -1.02, dash: 0.60, wheel: 0.88 });
       // nose: a black band with two round lamps and slats, amber lamps, a bright bumper with a rubber strip
       panel(B, S, false, -0.655, 0.655, 0.555, 0.735, 0.085, 0.003, 'trim', 'black', { ring: D ? 'chrome' : null, nx: D ? 18 : 6, ny: D ? 8 : 4 });
       if (D) [0.60, 0.645, 0.69].forEach(function (y) { var P = [], N = []; for (i = 0; i <= 8; i++) { var q = S.end(lerp(0.40, -0.40, i / 8), y); P.push(add(q.p, q.n, 0.007)); N.push(q.n); } B.sweep(P, N, [[-0.006, -0.005], [-0.004, 0.005], [0.004, 0.005], [0.006, -0.005]], 'trim', 'steel'); });
@@ -548,7 +548,7 @@
       sideTrim(S, H, D, { y: 0.545, z0: -1.60, z1: 1.52, st: 'rubber', w: 0.018, handle: [-0.24, 0.80], mirror: [0.60, 0.985] }); wipers(S, B, D, [0.14, -0.42], 0.40);
     },
     berlina: function (S, H, B, D, sk) {
-      var i; insides(S, B, H, D, sk, { seat: [0.38, 0.54, -0.2], bench: -1.0, dash: 0.86, wheel: 0.90 });
+      var i; insides(S, B, H, D, sk, { seat: [0.38, 0.46, -0.2], bench: -1.0, dash: 0.86, wheel: 0.90 });
       panel(B, S, false, -0.79, 0.79, 0.585, 0.785, 0.03, 0.003, 'trim', 'black', { ring: D ? 'chrome' : null, nx: D ? 20 : 6, ny: D ? 8 : 4 });
       if (D) { for (i = 0; i < 15; i++) { var x = (i - 7) * 0.049, q = S.end(x, 0.685); B.rbox(0.008, 0.165, 0.02, 0.003, 'trim', 'chrome', place(x, 0.685, q.p[2] + 0.004, 0, 0, 0)); } B.rbox(0.10, 0.20, 0.03, 0.01, 'trim', 'chrome', place(0, 0.690, S.end(0, 0.69).p[2] + 0.008, 0, 0, 0)); }
       lamp(H, S, 0.475, 0.685, 0.070, D, { out: 0.012 }); lamp(H, S, 0.665, 0.685, 0.070, D, { out: 0.020 });

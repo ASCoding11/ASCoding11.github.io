@@ -176,6 +176,14 @@
     t.who = who;
     return gap;
   }
+  // a chase coming this way: you with Halcyon after you, or one of their cars
+  function chase(v) {
+    var L = RP.Pursuit.cars(), c = RP.G.player && RP.G.player.vehicle; if (!L.length) return false; if (c) L.push(c);
+    return L.some(function (f) {
+      var dx = v.pos.x - f.pos.x, dz = v.pos.z - f.pos.z, d = Math.hypot(dx, dz); if (f === v || Math.abs(f.v) < 10 || d > 75 || Math.abs(v.pos.y - f.pos.y) > 9) return false;
+      return d < 14 || (dx * Math.sin(f.yaw) + dz * Math.cos(f.yaw)) * Math.sign(f.v) > d * 0.3;
+    });
+  }
   TR.step = function (v, dt) {
     var t = v.traffic, V = RP.Vehicles, p = RP.G.player;
     t.s = sOf(v.pos.x, v.pos.z, segOf(t.s) - 2, segOf(t.s) + 2);
@@ -194,11 +202,14 @@
     // lane target: a point ahead along the road, further at speed
     // overtaking a car stopped in the lane (abandoned or parked): out into the other lane until past it
     t.passT = Math.max(0, (t.passT || 0) - dt);
-    var sp = Math.abs(v.v), look = 7 + sp * 0.7, lp = lanePoint(t.s + t.dir * look, t.dir, _p, t.passT > 0 ? -1 : 1);
+    // a chase coming through: over to the side of the road, slower, one blast on the horn
+    if ((t.chT = (t.chT || 0) - dt) <= 0) { t.chT = 0.15; var ch = chase(v); if (ch && !t.ch && !(t.hootT > RP.G.time)) { t.hootT = RP.G.time + 6; RP.Audio.horn(v.pos, 0.55, false, v.type); } t.ch = ch; }
+    t.aside = M.approach(t.aside || 0, t.ch ? 1 : 0, t.ch ? 1.8 : 0.4, dt);
+    var sp = Math.abs(v.v), look = 7 + sp * 0.7, lp = lanePoint(t.s + t.dir * look, t.dir, _p, t.passT > 0 ? -1 : 1 + 0.45 * t.aside);
     var err = M.wrap(Math.atan2(lp.x - v.pos.x, lp.z - v.pos.z) - v.yaw);
     // speed: cruise, less for the bend coming (heading change over the next 30 m), less again for anything ahead
     var h0 = at(t.s, _q).yaw, h1 = at(t.s + t.dir * 30, _q).yaw, bend = Math.abs(M.wrap(h1 - h0));
-    var want = Math.min(t.cruise, M.clamp(16 - bend * 13, 5.5, 16));
+    var want = Math.min(t.cruise, M.clamp(16 - bend * 13, 5.5, 16), M.lerp(16, 6, t.aside));
     var gap = ahead(v, t, 6 + sp * 1.3);
     if (gap < Infinity) want = Math.min(want, Math.max(0, (gap - 2.2) * 0.85));
     // a car standing in the lane (abandoned, parked, the player's car nose to nose with us, a Halcyon car): after a

@@ -27,11 +27,11 @@
   var TN = PU.TUNE = {
     hp: 125, driver: 60,                                             // a saloon's health; its driver's (times the difficulty's)
     help: { grip: 1.4, accel: 1.25, brake: 1.15, top: 1.1 },         // what they get on top of a saloon's own (V.drive)
-    late: { d: 30, accel: 2, top: 1.4 },                             // more, while they are that far back
+    late: { d: 30, accel: 2, top: 1.4, grip: 1.7 },                  // more, while they are that far back, or drawing level
     lat: 12.5, slow: 8.5,                                            // the bends as they take them: sideways, and braking before them
     gap: [9, 17, 25],                                                // clear metres behind you: the first car, the second, the third
     beside: 2.3, swing: 2.85, into: 0.9,                             // from your middle to its middle: drawn level, swinging out, coming in
-    go: [6, 10], rest: { easy: [5, 8], normal: [2.4, 4.4], hard: [1, 2.6] },
+    go: [5, 8], rest: { easy: [5, 8], normal: [2.4, 4.4], hard: [1, 2.6] },
     again: { easy: [14, 20], normal: [8, 13], hard: [5, 9] },        // after one is lost, the next
     start: 5.5,                                                      // from your setting off: no shots and no blows for that long
     gun: { to: 44, best: 15, at: 2, burst: [4, 6], pause: [0.7, 1.25], pace: { easy: 1.35, normal: 1, hard: 0.85 }, out: [2.6, 4.6], rest: [0.8, 1.7], heat: 0.42, hit: 0.62, head: 0.28, dmg: { easy: 0.35, normal: 0.5, hard: 0.62 } },
@@ -82,10 +82,10 @@
   var CLEAR = { noWater: true, skip: function (b) { return !!(b.veh || b.dyn); } };
   function room(s) {
     var i = idx(s), r = RD.room[i]; if (r) return r;
-    var x = RD.X[i], z = RD.Z[i], h = RD.H[i], y = W.ground(x, z, RD.Y[i] + 1.2, 0.5).y; r = [0, 0];
+    var x = RD.X[i], z = RD.Z[i], h = RD.H[i], y = W.ground(x, z, RD.Y[i] + 0.3, 0.3).y; r = [0, 0];   // (looked for from low down: a car standing there is no ground)
     for (var k = 0; k < 2; k++) {
       var dx = -Math.cos(h) * (k ? 1 : -1), dz = Math.sin(h) * (k ? 1 : -1), hit = W.ray(x, y + 0.55, z, dx, 0, dz, 8, CLEAR), lim = hit ? hit.t : 8, was = y, n, q;
-      for (n = 0.5; n <= lim; n += 0.5) { q = W.ground(x + dx * n, z + dz * n, was + 0.6, 0.5).y; if (Math.abs(q - was) > 0.36) break; was = q; }
+      for (n = 0.5; n <= lim; n += 0.5) { q = W.ground(x + dx * n, z + dz * n, was + 0.3, 0.3).y; if (Math.abs(q - was) > 0.36) break; was = q; }
       r[k] = Math.max(0, Math.min(lim, n - 0.5) - 1.05);
     }
     return (RD.room[i] = r);
@@ -95,7 +95,7 @@
   // ==================================================================================== who is where, once a step
   // PL: you, along the road (dir: 1 going east, -1 west; still: seconds you have hardly moved). D: whose go it is, when the next car comes
   var PL, D, _w = {}, _p = {}, _last = -1, _a = new T.Vector3(), _b = new T.Vector3(), _c = new T.Vector3();
-  PU.clear = function () { PL = { i: null, s: 0, n: 0, h: 0, v: 0, dir: 1, still: 0, off: 0, rode: 0 }; D = { turn: null, next: 2.2, rest: 4, sent: 0, lost: 0, guns: 0, tidy: 2, calm: 0, line: -9 }; _last = -1; };
+  PU.clear = function () { PL = { i: null, s: 0, n: 0, h: 0, v: 0, dir: 1, still: 0, off: 0, rode: 0 }; D = { turn: null, t0: 0, next: 2.2, rest: 3.5, sent: 0, lost: 0, guns: 0, tidy: 2, calm: 0, line: -9 }; _last = -1; };
   PU.clear();
   function along(v, h) { var a = v.yaw - v.slip - h; return Math.cos(a) * v.v + v.kx * Math.sin(h) + v.kz * Math.cos(h); }
   function survey(dt) {
@@ -112,7 +112,7 @@
     D.guns = g; D.rest -= dt || 0; if (D.turn && (!D.turn.crew || D.turn.dead || D.turn.ai.role === 'tail' || D.turn.ai.role === 'halt')) endTurn();
     D.rank = PU.cars().sort(function (a, b) { return Math.abs(PL.s - a._rs) - Math.abs(PL.s - b._rs); });
   }
-  function endTurn() { D.turn = null; D.rest = rng(TN.rest[level()]); }
+  function endTurn() { D.turn = null; D.rest = rng(TN.rest[level()]) * (RP.G.time - D.t0 < 3 ? 0.35 : 1); }
   // the cars that are after you, with somebody in them
   PU.cars = function () { return V.list.filter(function (v) { return v.crew && !v.dead; }); };
   // clear metres from a car's nose to your tail; less than nothing when it is level with you or ahead
@@ -196,10 +196,11 @@
   // ==================================================================================== driving
   var HELP = { grip: 1, accel: 1, brake: 1, top: 1 };
   // toward the place n metres right of the road's middle, at `want` metres a second along it.
-  // o: cut, how fast it may change its place across the road; look, how far ahead it steers at; brave, bends taken faster; touch, it means to hit you
+  // o: cut, how fast it may change its place across the road; look, how far ahead it steers at; brave, bends taken faster; touch, it means to hit
+  // you; push, all it has got
   function go(v, q, dt, n, want, o) {
-    var dir = q.dir, sp = Math.abs(v.v), late = gapTo(v) > TN.late.d && q.role === 'tail', r = room(v._rs + dir * 3), f = room(v._rs + dir * (7 + sp * 0.5)), H = TN.help;
-    HELP.grip = H.grip; HELP.brake = H.brake; HELP.accel = late ? TN.late.accel : H.accel; HELP.top = late ? TN.late.top : H.top;
+    var dir = q.dir, sp = Math.abs(v.v), late = o && o.push || gapTo(v) > TN.late.d && q.role === 'tail', r = room(v._rs + dir * 3), f = room(v._rs + dir * (7 + sp * 0.5)), H = TN.help;
+    HELP.grip = late ? TN.late.grip : H.grip; HELP.brake = H.brake; HELP.accel = late ? TN.late.accel : H.accel; HELP.top = late ? TN.late.top : H.top;
     var w = round(v, q, M.clamp(n, -Math.min(r[0], f[0]), Math.min(r[1], f[1])), want, o && o.touch); want = w.want;
     q.n = M.approach(q.n, w.n, o && o.cut || 3.6, dt);
     want = Math.min(want, (dir > 0 ? RD.up : RD.down)[idx(v._rs + dir * 2.5)] * (o && o.brave || 1));
@@ -228,37 +229,37 @@
       var need = wide + v.ty.wid / 2 + 0.3; if (Math.abs(q.n - o._rn) < need && Math.abs(n - o._rn) < need || Math.abs(n - o._rn) < need) {
         q.block = Math.min(q.block, d); if (o === mine) { if (d < 3) want = Math.min(want, ov + Math.max(-4, (d - 3) * 1.5)); continue; }
         var r = room(o._rs), l = o._rn - need, h = o._rn + need, okl = l > -r[0] - 0.15, okh = h < r[1] + 0.15, to = okl && okh ? (Math.abs(l - v._rn) < Math.abs(h - v._rn) ? l : h) : okl ? l : okh ? h : null;
-        if (to == null) want = Math.min(want, Math.max(0, ov + (d - 2.5) * 0.9)); else n = to;
+        if (to == null) want = Math.min(want, Math.max(o.driver || o.crew || o.traffic ? 0 : 5.5, ov + (d - 2.5) * 0.9)); else n = to;   // (a wreck, or a car left standing, is shouldered aside)
       }
-      if (Math.abs(v._rn - o._rn) < need - 0.25 && d < 5 + close * 0.6) want = Math.min(want, Math.max(1.5, ov + Math.max(0, d - 1) * 1.6));   // not clear of it yet
+      if (Math.abs(v._rn - o._rn) < need - 0.25 && d < 5 + close * 0.6) want = Math.min(want, Math.max(o.driver || o.crew || o.traffic ? 1.5 : 5.5, ov + Math.max(0, d - 1) * 1.6));   // not clear of it yet
     }
     _r.n = n; _r.want = want; return _r;
   }
 
   // ------------------------------------------------------------------ what it is about
-  function role(q, name, len) { q.role = name; q.t = 0; q.ph = 0; q.phT = 0; q.len = len || 0; q.t0 = RP.G.time; }
+  function role(q, name, len) { q.role = name; q.t = 0; q.ph = 0; q.lev = 0; q.phT = 0; q.len = len || 0; q.t0 = RP.G.time; }
   function stopped(p) { return !p.vehicle || p.vehicle.ty.water ? true : PL.still > 2.6; }
   var _o = {};
-  function opt(cut, look, brave, touch) { _o.cut = cut; _o.look = look; _o.brave = brave; _o.touch = touch; return _o; }
+  function opt(cut, look, brave, touch, push) { _o.cut = cut; _o.look = look; _o.brave = brave; _o.touch = touch; _o.push = push; return _o; }
   var DO = {
     tail: function (v, q, p, dt) {
       if (stopped(p)) { role(q, 'halt'); return DO.halt(v, q, p, dt); }
       q.dir = PL.dir; var g = gapTo(v), k = Math.max(0, D.rank.indexOf(v)), vP = PL.v * PL.dir, back = TN.gap[Math.min(2, k)], n = PL.n * 0.5 + q.off * (k ? 1.6 : 1), want = vP + M.clamp(0.55 * (g - back), -10, 16);
-      if (g < 1) { n = PL.n + (PL.n > 0 ? -1 : 1) * 2.5; want = Math.min(want, vP - 3); if (g < -4.6 && vP < 6) want = 4; }   // past you, or level: out of your way, and lets you by
+      if (g < 1) { n = PL.n + (PL.n > 0 ? -1 : 1) * 2.5; want = vP - (Math.abs(v._rn - PL.n) > 1.9 ? 6 : 1); if (g < -4.6 && vP < 6) want = 4; }   // past you, or level: out of your way first, then lets you by
       go(v, q, dt, n, Math.max(want, 3), opt(g > 25 ? 4.5 : 2.6, 0, g > 40 ? 1.12 : 1));
       // his go
-      if (!D.turn && D.rest <= 0 && PL.rode > TN.start && k === 0 && g < 30 && g > 1 && vP > 8 && v.hp > v.full * 0.12) attack(v, q);
+      if (!D.turn && D.rest <= 0 && PL.rode > TN.start && k < 2 && g < (k ? 40 : 30) && g > 1 && vP > 8 && v.hp > v.full * 0.12) attack(v, q);
     },
     // level with you, then into you
     side: function (v, q, p, dt) {
-      var ds = PL.dir * (v._rs - PL.s), vP = PL.v * PL.dir, len = (v.ty.len + p.vehicle.ty.len) / 2; if (q.t > q.len || vP < 6 || ds > 30 || ds < -60 || q.block < 26) return role(q, 'tail');
+      var ds = PL.dir * (v._rs - PL.s), vP = PL.v * PL.dir, len = (v.ty.len + p.vehicle.ty.len) / 2; if (q.t > (q.ph ? q.len : 8) || vP < 6 || ds > 30 || ds < -60 || q.block < 26) return role(q, 'tail');
       var lat = TN.beside, off = PL.dir * (v._rn - PL.n) * q.side, near = Math.abs(ds) < 2.9 && off > 1.5 && off < 3.6; q.phT += dt;
-      if (q.ph === 0) { if (near) { q.ph = 1; q.phT = 0; q.hold = q.side < 0 ? rnd(1.3, 2.5) : rnd(0.7, 1.4); } }
-      else if (q.ph === 1) { if (Math.abs(ds) > 6) q.ph = 0; else if (q.phT > q.hold && near) { q.ph = 2; q.phT = 0; say(v.crew[0], 'ram'); } }
+      if (q.ph === 0) { if (near) { if (!q.lev) { q.lev = 1; q.t = 0; } q.ph = 1; q.phT = 0; q.hold = q.side < 0 ? rnd(1.3, 2.5) : rnd(0.7, 1.4); } }
+      else if (q.ph === 1) { if (Math.abs(ds) > 7) q.ph = 0; else if (q.phT > q.hold && near) { q.ph = 2; q.phT = 0; say(v.crew[0], 'ram'); } }
       else if (q.ph === 2) { lat = TN.swing; if (q.phT > 0.36) { q.ph = 3; q.phT = 0; q.touchT = -9; } }
       else { lat = TN.into; if (q.phT > 0.75 || RP.G.time - q.touchT < 0.1 && q.phT > 0.2) { q.ph = 1; q.phT = 0; q.hold = rnd(1, 2.2); } }
       var want = vP + M.clamp(1.15 * (0.4 - ds), -9, 11); if (ds < -len && off < 1.9) want = Math.min(want, vP + 1.5);   // (out of your lane first)
-      go(v, q, dt, PL.n + PL.dir * q.side * lat, want, opt(q.ph === 3 ? 9 : q.ph === 2 ? 5 : 4, q.ph >= 2 ? 4.5 + v.v * 0.25 : 5 + v.v * 0.36, 1.15, true));
+      go(v, q, dt, PL.n + PL.dir * q.side * lat, want, opt(q.ph === 3 ? 9 : q.ph === 2 ? 5 : 4, q.ph >= 2 ? 4.5 + v.v * 0.25 : 5 + v.v * 0.36, 1.18, true, ds < -1));
     },
     // past you, and in front of you
     front: function (v, q, p, dt) {
@@ -266,11 +267,11 @@
       if (q.ph === 0 && ds > len + 2.5) { q.ph = 1; q.t = Math.min(q.t, q.len - 5); }
       if (q.ph === 0 && q.block < 20) return role(q, 'tail');
       var off = PL.dir * (v._rn - PL.n) * q.side, want = vP + (q.ph ? M.clamp(0.7 * (to - ds), -7, 9) : M.clamp(0.9 * (to - ds), 3.5, 11)); if (ds < -len && off < 1.9) want = Math.min(want, vP + 1.5);
-      go(v, q, dt, q.ph ? PL.n + Math.sin(RP.G.time * 1.1 + q.off * 9) * 0.7 : PL.n + PL.dir * q.side * (TN.beside + 0.15), want, opt(q.ph ? 2.2 : 4, 0, 1.18, true));
+      go(v, q, dt, q.ph ? PL.n + Math.sin(RP.G.time * 1.1 + q.off * 9) * 0.7 : PL.n + PL.dir * q.side * (TN.beside + 0.15), want, opt(q.ph ? 2.2 : 4, 0, 1.2, true, !q.ph));
     },
     bump: function (v, q, p, dt) {
       var g = gapTo(v), vP = PL.v * PL.dir, hit = q.touchT > q.t0; if (q.t > 3.4 || vP < 6 || (hit && RP.G.time - q.touchT > 0.25)) return role(q, 'tail');
-      go(v, q, dt, PL.n + q.off * 0.6, g > 0 ? vP + 6.5 : vP + 3, opt(5, 5 + v.v * 0.34, 1.12, true));
+      go(v, q, dt, PL.n + q.off * 0.6, g > 0 ? vP + 6.5 : vP + 3, opt(5, 5 + v.v * 0.34, 1.18, true, true));
     },
     spin: function (v, q, p, dt) {
       HELP.grip = 0.7; HELP.brake = HELP.accel = HELP.top = 1; V.drive(v, dt, 0, q.wst, true, HELP); V.hitPeople(v); if (q.t > q.len && Math.abs(v.v) < 9 || q.t > 3) { q.n = v._rn; role(q, 'tail'); }
@@ -296,13 +297,20 @@
     },
     leave: function (v, q, p, dt) { V.drive(v, dt, 0, 0, true); v.crew.slice().forEach(function (g) { var s = g.seat; if (s.wait > 0) { s.wait -= dt; return; } if (s.lean > 0.05) return; s.out += dt / 0.5; if (s.out >= 1) onFoot(g); }); if (!v.crew || !v.crew.length) done(v, true); }
   };
+  // is that lane beside you free for the next few seconds? (traffic coming the other way, or in the way)
+  function open(side) {
+    var n = PL.n + PL.dir * side * TN.beside; return !V.list.some(function (o) {
+      if (o.gone || o.fly || o.ty.water || o.crew || o === RP.G.player.vehicle || o._rs == null || Math.abs(o._rn - n) > 1.9) return false; var d = PL.dir * (o._rs - PL.s); return d > -12 && d < (o._rv * PL.dir < 2 ? 85 : 40) && Math.abs(o.pos.y - RP.G.player.pos.y) < 6;
+    });
+  }
   function attack(v, q) {
-    var a = room(PL.s + PL.dir * 14), b = room(PL.s + PL.dir * 30), lo = -Math.min(a[0], b[0]), hi = Math.min(a[1], b[1]), left = PL.dir > 0 ? PL.n - TN.beside > lo : PL.n + TN.beside < hi, right = PL.dir > 0 ? PL.n + TN.beside < hi : PL.n - TN.beside > lo, r = Math.random(), gun = v.crew.length > 1;
+    var a = room(PL.s + PL.dir * 14), b = room(PL.s + PL.dir * 30), lo = -Math.min(a[0], b[0]), hi = Math.min(a[1], b[1]), left = PL.dir > 0 ? PL.n - TN.beside > lo : PL.n + TN.beside < hi, right = PL.dir > 0 ? PL.n + TN.beside < hi : PL.n - TN.beside > lo, r = Math.random(), gun = v.crew.length > 1, l0 = left, r0 = right; left = left && open(-1); right = right && open(1);
+    if ((l0 || r0) && !left && !right) { D.rest = 0.7; return; }   // (not now)
     var side = left && right ? (Math.random() < (gun ? 0.68 : 0.5) ? -1 : 1) : left ? -1 : right ? 1 : 0, n = q.went || ''; q.side = side || 1;
-    if (!side || r < 0.16 && n !== 'bump') role(q, 'bump', 3.4);
+    if (!side || r < 0.1 && n !== 'bump') role(q, 'bump', 3.4);
     else if (gun && r < (n === 'front' ? 0.3 : 0.55)) { role(q, 'front', rnd(8, 11)); q.lead = rnd(8, 13); say(v.crew[0], 'front'); }
     else { role(q, 'side', rng(TN.go)); say(v.crew[v.crew.length - 1], 'side'); }
-    q.went = q.role; D.turn = v;
+    q.went = q.role; D.turn = v; D.t0 = RP.G.time;
   }
 
   // called by V.update for every car with a crew
@@ -436,6 +444,15 @@
   // In his seat, or out of the window from the hips up: tipped over the sill, legs still in the car. Everything goes by the car as it is
   // drawn (its slope, its lean, lying on its roof)
   var _q = new T.Quaternion(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _s = new T.Vector3(), AX = new T.Vector3(0, 0, 1), UP = new T.Vector3(0, 1, 0), fake = { vehicle: null, actor: null };
+  // the legs of a man not at the wheel: feet on the floor in front of him, drawn in as he pushes himself up; turned round, he kneels on his seat
+  function legs(v, a, sd, k, back) {
+    var b = a.bones, se = v.ty.seat, w = v.g.matrixWorld;
+    for (var i = 0; i < 2; i++) {
+      var c = i ? 'r' : 'l', x = sd * (se[0] + 0.04 * k) + (back ? (i ? 0.1 : -0.1) : (i ? -0.11 : 0.11));
+      if (back) { _a.set(x, se[1] - 0.02, se[2] + 0.2); _b.set(x, se[1] - 0.25, se[2] - 0.7); } else { _a.set(x, 0.29, se[2] + 0.76 - 0.26 * k); _b.set(x, se[1] + 0.9, se[2] + 0.8); }
+      RP.Chars.ikPole(b['thigh_' + c], b['calf_' + c], b['foot_' + c], _a.applyMatrix4(w), _b.applyMatrix4(w), 1);
+    }
+  }
   PU.frame = function (g, dt) {
     var s = g.seat, v = s.v, a = g.actor, p = RP.G.player, show = v.lod !== 2 && !v.gone && !s.hid; a.setVisible(show); if (!show) return;
     var k = M.smooth(s.lean), se = v.ty.seat, hh = 0.63 * (a.height / 1.8) * 1.04, sd = s.side, o = M.smooth(s.out);
@@ -453,6 +470,7 @@
     a.setUpper(up, 0.16); a.weaponAim = hot ? 1 : 0; a.weaponPitch = hot ? pitch : 0; a.reloadU = -1; a.airborne = true;
     a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
     if (g.alive) a.setAim(hot ? pitch : 0, hot ? M.clamp(yaw, -1.5, 1.5) : M.clamp(yaw, -1, 1) * (s.drive ? 0.45 : 0.6)); else a.setAim(-1.15 * s.slump, sd * 0.25 * s.slump);
-    a.update(dt); if (s.drive && a.lodLevel === 0 && g.alive && !(o > 0)) { fake.vehicle = v; fake.actor = a; V.pose(fake); }
+    a.update(dt); if (o > 0 || a.lodLevel > 1 || a._acc) return;
+    if (s.drive && g.alive) { fake.vehicle = v; fake.actor = a; V.pose(fake); } else legs(v, a, sd, k, s.back);
   };
 })();

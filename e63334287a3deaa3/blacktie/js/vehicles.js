@@ -25,9 +25,9 @@
   var CELL = 8;   // RP.W's broad-phase cell (world.js)
 
   V.TYPES = {
-    city:   { name: 'Lucciola', len: 3.45, wid: 1.56, h: 1.42, wheelR: 0.28, wb: 2.25, track: 1.32, top: 27, accel: 6.2, brake: 15, grip: 0.95, mass: 0.75, seat: [0.36, 0.56, -0.25], doorZ: -0.1, cols: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f'] },
+    city:   { name: 'Lucciola', len: 3.45, wid: 1.56, h: 1.42, wheelR: 0.28, wb: 2.25, track: 1.32, top: 27, accel: 6.2, brake: 15, grip: 0.95, mass: 0.75, seat: [0.36, 0.47, -0.25], doorZ: -0.1, cols: ['#c8402f', '#e9e2cf', '#7fb2c4', '#e2b23a', '#3d6b4f'] },
     spider: { name: 'Brezza Spider', len: 4.15, wid: 1.74, h: 1.16, wheelR: 0.32, wb: 2.45, track: 1.46, top: 46, accel: 10.5, brake: 19, grip: 1.2, mass: 1, open: true, seat: [0.38, 0.4, -0.62], doorZ: -0.4, cols: ['#8f1d22', '#1c2a3f', '#d9d4c6', '#1d1d1f'] },
-    berlina: { name: 'Halcyon saloon', len: 4.4, wid: 1.76, h: 1.44, wheelR: 0.31, wb: 2.7, track: 1.5, top: 40, accel: 8, brake: 17, grip: 1.05, mass: 1.25, seat: [0.38, 0.54, -0.2], doorZ: -0.1, cols: ['#15171a', '#1d2026'] },
+    berlina: { name: 'Halcyon saloon', len: 4.4, wid: 1.76, h: 1.44, wheelR: 0.31, wb: 2.7, track: 1.5, top: 40, accel: 8, brake: 17, grip: 1.05, mass: 1.25, seat: [0.38, 0.46, -0.2], doorZ: -0.1, cols: ['#15171a', '#1d2026'] },
     boat:   { name: 'Marea launch', len: 6.4, wid: 2.1, h: 1.1, top: 19, accel: 5.5, brake: 5, grip: 0.6, mass: 1.6, water: true, seat: [0.4, 0.66, -0.62], doorZ: -0.6, cols: ['#6b4026'] }
   };
 
@@ -72,12 +72,12 @@
     v.box = W.addBox({ x: x, z: z, y0: y - (ty.water ? 0.5 : 0), y1: y + ty.h, hx: ty.wid / 2, hz: ty.len / 2, yaw: v.yaw, mat: 'car', cover: !ty.water, kind: 'car', dyn: true });
     v.box._cells = cellsOf(v.box); v.box.veh = v;
     // bullets on the bodywork: sparks, damage; a finished car smokes and its engine dies
-    v.box.onHit = function (hit, dir, def) {
-      if (v.dead) return; harm(v, (def && def.dmg || 10) * (v.ai && !v.driver ? 0.55 : 0.22), v.driver ? null : RP.G.player);
+    v.box.onHit = function (hit, dir, def, who, k) {
+      if (v.dead) return; var dm = (def && def.dmg || 10) * (k || 1); harm(v, dm * (v.ai && !v.driver ? 0.42 : 0.22), who || (v.driver ? null : RP.G.player));
       if (v.traffic && RP.Traffic) RP.Traffic.hit(v, v.pos.clone().addScaledVector(dir || _a.set(0, 0, 1), -10));
       // through the glass (or over the side of an open car or the launch): the driver is hit too
       if (v.driver && v.driver.alive && hit && hit.y > v.pos.y + V.belt(v) && v.driver.takeDamage) {
-        v.driver.takeDamage((def && def.dmg || 10) * 0.6, { dir: dir, bullet: true, weapon: def, point: new T.Vector3(hit.x, hit.y, hit.z) });
+        v.driver.takeDamage(dm * 0.6, { from: who, dir: dir, bullet: true, region: 'torso', weapon: def, point: new T.Vector3(hit.x, hit.y, hit.z) });
       }
     };
     v.full = v.hp; V.list.push(v); return v;
@@ -425,7 +425,7 @@
     var v = p.vehicle, I = RP.In;
     var thr = I.move.y, st = -I.move.x, hb = I.down('jump');
     drive(v, dt, thr, st, hb); hitPeople(v);
-    if (v.hit > 3) { RP.Cam.shake(Math.min(0.9, v.hit * 0.05)); RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 17) p.takeDamage((v.hit - 8) * 1.4, {}); }   // (a big smash hurts; scrapes and knocks don't)
+    if (v.hit > 3) { RP.Cam.shake(Math.min(0.9, v.hit * 0.05)); RP.Audio.crash(v.pos, v.hit * 0.11); if (v.hit > 15) p.takeDamage(Math.min(20, (v.hit - 12) * 1.1), {}); }   // (a big smash hurts; scrapes and knocks don't)
     v.hit = 0;
     // the player rides in the seat
     var c = Math.cos(v.yaw), s = Math.sin(v.yaw), se = v.ty.seat;

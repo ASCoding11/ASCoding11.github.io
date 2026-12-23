@@ -107,7 +107,7 @@
       } else if (wh) {
         end = new T.Vector3(wh.x, wh.y, wh.z);
         RP.FX.impact(wh, d.x, d.y, d.z, { heavy: def.dmg > 50 });
-        if (wh.box && wh.box.onHit) wh.box.onHit(wh, d, def);
+        if (wh.box && wh.box.onHit) wh.box.onHit(wh, d, def, shooter, opts.dmgMul || 1);
         last = { point: end };
       } else {
         end = origin.clone().addScaledVector(d, Math.min(maxT, 220));
