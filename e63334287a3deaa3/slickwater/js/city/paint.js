@@ -66,6 +66,13 @@
   function inside(e, x, z, pad) { var b = e.box; if (x < b[0] || z < b[1] || x > b[2] || z > b[3]) return false; on(e, x, z); return _p.s > e.sa - pad && _p.s < e.L - e.sb + pad && _p.o > -e.wl - 0.4 && _p.o < e.wr + 0.4; }
   var known = new Map(); function turns(e, way) { var key = e.i * 2 + (way > 0 ? 1 : 0), was = known.get(key); if (was) return was; var o = { l: false, r: false, s: null }, w = 1; RP.Roads.next(e, way).forEach(function (q) { if (q.back || !q.e.ok && q.e.kind === 'street') return; if (q.turn < -0.5) o.l = true; else if (q.turn > 0.5) o.r = true; else if (Math.abs(q.turn) < w) { w = Math.abs(q.turn); o.s = q; } }); known.set(key, o); return o; }
 
+  // nobody parks on a sidewalk, a plaza or an island, before a hydrant (15 feet) or in a bus stop: 15 m to either side of its shelter. Said of a tile's own hydrants and shelters
+  A.free = function (t) {
+    var C = t.props && t.props[3], H = t.props && t.props[1] || [], W = t.props && t.props[6] || [], out = [], i, j; if (!C || !C.length) return;
+    function rel(Q, i, x, z, along) { var dx = x - Q[i], dz = z - Q[i + 2], s = Math.sin(Q[i + 3]), c = Math.cos(Q[i + 3]), f = dx * s + dz * c, a = dx * c - dz * s; return f > 0 && f < 5 && Math.abs(a) < along; }
+    for (j = 0; j < C.length; j += 6) { var x = C[j], z = C[j + 2], g = RP.City.kind(x, z), no = g === 1 || g === 2 || g === 4 || g === 5 || g === 6 || g === 8; for (i = 0; i < H.length && !no; i += 6) no = Math.hypot(H[i] - x, H[i + 2] - z) < 4.6; for (i = 0; i < W.length && !no; i += 6) no = rel(W, i, x, z, 15); if (!no) for (i = 0; i < 6; i++) out.push(C[j + i]); }
+    if (out.length < C.length) t.props[3] = new Float32Array(out);
+  };
   A.tile = function (t) {
     var L = lots.get(t.tx + '_' + t.tz), more = cross.get(t.tx + '_' + t.tz); if (!L && more) L = []; if (!L || !t.marks || !mat) return; var t0 = performance.now(), R = RP.Roads, G = t.marks.geometry, I = G.attributes.aP.data.array, U = G.attributes.aK.data.array, n = U.length / 64, ox = t.x0 + TILE / 2, oz = t.z0 + TILE / 2, low = [], top = [], keep = [], i, k, e;
     var S = L.filter(function (e) { return sec[e.i]; });
