@@ -243,7 +243,7 @@
       // SoHo's banners, and those of Fifth and Madison: cloth between two poles, over the sidewalk, the name running down it
       if ((iron || fifth || mad && q(16) < 0.6) && !esc && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < (iron ? 0.85 : 0.5)) {
         var fu = u0 + (q(15) < 0.5 ? 0.35 : sw - 0.35), fh2 = Math.min(0.5, 3.2 / (8 * wide + 0.5)), fl = fh2 * (8 * wide + 0.5), fy = f.gh + 0.45, pole = [[46, 47, 47], [46, 47, 47], [46, 47, 47]], bare = [0, 0, -1, 0, 1, 1];
-        if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), cols, s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
+        if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), plainInk(cols), s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
       }
       // ---- an awning. With its name on the slope it hangs where the board was; a dear shop has plain canvas over the glass and keeps its letters
       if (q(2) < pa && sw > 2 && lost < 0.3 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
@@ -309,6 +309,8 @@
 
   // ------------------------------------------------------------------ the glass between SoHo's iron columns: one pane a bay, with the shop's room and its goods behind it
   var PAINT = { cream: 'c9bfa9', white: 'cbc9c1', grey: '9c9d9b', blue: 'a3a9ac', tan: 'a89a80', dark: '4a4d4e', black: '2c2d2e', olive: '63675a', red: '5f3329', sand: 'b9ac92' }, GN = 16, PANES = 2600, gmesh = null, gbuf = null;
+  // lettering thin and high up: ink too near the cloth's own shade gives way to near black or near white
+  function plainInk(c) { var l = function (v) { return (v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11) / 255; }, g = l(c[0]); return Math.abs(g - l(c[1])) > 0.45 ? c : [c[0], g > 0.5 ? [30, 29, 28] : [240, 234, 220], g > 0.5 ? [30, 29, 28] : [240, 234, 220]]; }
   function ironCols(c) { var v = parseInt(PAINT[c] || PAINT.cream, 16), k = /dark|black|olive|red/.test(c) ? [239, 233, 218] : [28, 29, 30]; return [[v >> 16, v >> 8 & 255, v & 255], k, k]; }   // the iron's own paint, dark letters on it, or light ones on dark
   var LOFT = { black: '1c1c1d', green: '1f3a2c', red: '6b231d', navy: '1b2740', wood: '5a3a22', cream: 'c9bfa9', teal: '1d4a4a', grey: '6f7374', white: 'cbc9c1' };
   // The old lofts' shops (chelsea-lofts.js, `loft`): each stands between two piers, with a board of its own over the glass. A shop of several bays has its name on each

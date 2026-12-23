@@ -75,26 +75,59 @@
     else o = null; asideOf.set(e.i, o); return o;
   }
   function aside(o, e, s) { if (!o) return 0; var f = M.clamp(s / e.L, 0, 1) * (o.length - 1), i = Math.min(o.length - 2, f | 0); return o[i] + (o[i + 1] - o[i]) * (f - i); }
-  // Where one piece of street simply goes on as the next, their lanes may lie a metre or two beside one another: both bend to the middle between
-  // them over the last metres. end: true at the end of this lane. Metres to add to the lane's place across the street, there
+  // Where a street goes straight on, its next piece's lanes may lie some metres beside its own, or be more or fewer. A car can't step sideways, so
+  // the lanes bend to one another over the last metres: all of it on the piece with more lanes (it has the room), shared by two that have as many.
+  function ends(e) { var a = trim(e, false), b = trim(e, true); if (a + b > e.L - 1) { var q = Math.max(0.05, e.L - 1) / (a + b); a *= q; b *= q; } return [a, b]; }
+  function offs(e, dir) { return dir > 0 ? e.f : e.r; }
+  function tip(e, dir, n, end) { var t = ends(e); R().at(e, (dir > 0) === end ? e.L - t[1] : t[0], offs(e, dir)[n], _p); return { x: _p.x, z: _p.z, y: _p.y, yaw: _p.yaw + (dir > 0 ? 0 : Math.PI) }; }
+  function ahead(e, dir) {   // the piece that is this one's straight on, or null
+    var b = null; R().next(e, dir).forEach(function (q) { if (q.e.ok && !q.back && q.e !== e && Math.abs(q.turn) < 0.45 && (!b || Math.abs(q.turn) < Math.abs(b.turn))) b = q; }); return b;
+  }
+  function behind(e, dir) {   // and the one it is straight on for
+    var N = R().N[dir > 0 ? e.a : e.b], b = null, t = 1; N.e.forEach(function (i) { var o = R().E[i]; if (o === e || !o.ok) return; [1, -1].forEach(function (d) { if ((d > 0 ? o.b : o.a) !== N.i || !offs(o, d).length) return; var q = ahead(o, d); if (q && q.e === e && q.dir === dir && Math.abs(q.turn) < t) { t = Math.abs(q.turn); b = { e: o, dir: d }; } }); }); return b;
+  }
+  function onto(a, da, n, b, db) {   // which lane of b lane n of a goes on as
+    var l = offs(a, da), m = offs(b, db), k = order(l, da).indexOf(n), o = order(m, db); if (m.length >= l.length) return o[k + (m.length > l.length && k * 2 >= l.length ? m.length - l.length : 0)];
+    var p = tip(a, da, n, true), c = Math.cos(p.yaw), s = Math.sin(p.yaw), g = 1e9, r = o[0]; m.forEach(function (x, i) { var t = tip(b, db, i, false), d = Math.abs((t.x - p.x) * c - (t.z - p.z) * s); if (d < g) { g = d; r = i; } }); return r;
+  }
+  function swing(e) { var t = ends(e); return Math.min(9, (e.L - t[0] - t[1]) * 0.14); }   // how far sideways its lanes can go over half its length
+  // metres to add to the lane's place across the street, at its end or its beginning
   function joint(e, dir, n, end) {
-    var N = R().N[(dir > 0) === end ? e.b : e.a], L = N.e.filter(function (i) { return R().E[i].ok; }), l = dir > 0 ? e.f : e.r; if (L.length !== 2 || e.Y || e.L < 12) return 0; var o = R().E[L[0] === e.i ? L[1] : L[0]]; if (o === e || o.Y || o.L < 12 || o.kind !== e.kind) return 0;
-    var d2 = (o.a === N.i) === end ? 1 : -1, l2 = d2 > 0 ? o.f : o.r; if (l2.length !== l.length) return 0; var n2 = order(l2, d2)[order(l, dir).indexOf(n)], s = N.i === e.a ? trim(e, false) : e.L - trim(e, true), s2 = N.i === o.a ? trim(o, false) : o.L - trim(o, true);
-    R().at(e, s, l[n], _p); var x = _p.x, z = _p.z, rx = -Math.cos(_p.yaw), rz = Math.sin(_p.yaw), y = _p.yaw; R().at(o, s2, l2[n2], _p); if (Math.abs(Math.cos(_p.yaw - y)) < 0.9) return 0; return M.clamp(((_p.x - x) * rx + (_p.z - z) * rz) / 2, -1.6, 1.6);
+    var o = end ? ahead(e, dir) : behind(e, dir); if (!o) return 0; var a = end ? { e: e, dir: dir } : o, b = end ? o : { e: e, dir: dir }, la = offs(a.e, a.dir).length, lb = offs(b.e, b.dir).length, i = n, j = -1, k;
+    if (end) { if (la < lb) return 0; j = onto(a.e, a.dir, n, b.e, b.dir); } else { if (lb < la) return 0; for (k = 0, i = -1; k < la; k++) if (onto(a.e, a.dir, k, b.e, b.dir) === n) i = k; if (i < 0) return 0; j = n; }
+    var p = tip(a.e, a.dir, i, true), q = tip(b.e, b.dir, j, false), dx = q.x - p.x, dz = q.z - p.z, w = dz * Math.sin(p.yaw) - dx * Math.cos(p.yaw), f = dx * Math.sin(p.yaw) + dz * Math.cos(p.yaw); if (Math.abs(p.y - q.y) > 2.5 || Math.abs(w) > 16 || f > 5 && Math.abs(w) < 0.3 * f) return 0;
+    var ra = swing(a.e), rb = swing(b.e), h = la !== lb ? 1 : ra / (ra + rb), g = (end ? 1 : -1) * M.clamp(w * (end || la !== lb ? h : 1 - h), end ? -ra : -rb, end ? ra : rb); return Math.abs(g) > 0.8 && facing(e, dir, n, end, g) ? 0 : g;
+  }
+  // all the lanes of a piece bend over the same length at its end; where some run into one, everybody waits while there still is room side by side:
+  // that many metres before the end
+  var funnels = new Map();
+  function funnel(e, dir) {
+    var k = e.i * 2 + (dir > 0 ? 1 : 0), o = funnels.get(k); if (o) return o; var l = offs(e, dir), t = ends(e), h = (e.L - t[0] - t[1]) / 2, J = l.map(function (x, i) { return joint(e, dir, i, true); }), m = Math.max.apply(null, J.map(Math.abs)); o = { len: Math.min(h, Math.max(10, 7 * m)), stop: 1e9 }; var back = 0;
+    for (var a = 0; a < l.length; a++) for (var b = a + 1; b < l.length; b++) { var d0 = (l[a] - l[b]) * dir, d1 = d0 + J[a] - J[b]; if (Math.abs(d1) > 2.4 && d0 * d1 > 0) continue; var u = 0; while (u < 1 && Math.abs(d0 + (d1 - d0) * M.smooth(u)) > 2.75) u += 0.04; back = Math.max(back, o.len * (1 - u) + 0.5); }
+    if (back) o.stop = back; funnels.set(k, o); return o;
+  }
+  // would a lane that goes over sideways by w at that end lie on one of the other direction?
+  function facing(e, dir, n, end, w) {
+    var o = offs(e, dir)[n], z = offs(e, -dir), i, t = ends(e), s = (dir > 0) === end ? e.L - t[1] - 1 : t[0] + 1, bad = z.some(function (x) { return Math.abs(o + w * dir - x) < 2.6 && Math.abs(o + w * dir - x) < Math.abs(o - x); }); if (bad) return true;
+    R().at(e, s, o + w * dir, _p); var x = _p.x, y = _p.y, zz = _p.z, yaw = _p.yaw + (dir > 0 ? 0 : Math.PI); R().at(e, s, o, _p); var x0 = _p.x, z0 = _p.z, L = R().near(x, zz, 14);
+    for (i = 0; i < L.length; i++) { var q = L[i].e; if (q === e || !q.ok) continue; for (var k = 0; k < 2; k++) { var m = k ? q.r : q.f; for (var j = 0; j < m.length; j++) { R().at(q, L[i].s, m[j], _p); if (Math.cos(_p.yaw + (k ? Math.PI : 0) - yaw) > -0.7 || Math.abs(_p.y - y) > 3) continue; var d = Math.hypot(_p.x - x, _p.z - zz); if (d < 2.6 && d < Math.hypot(_p.x - x0, _p.z - z0)) return true; } } }
+    return false;
   }
   X.lane = lane; X.shift = shift;   // (for tests; and js/stops.js, which brings a bus back to the kerb)
   function lane(e, dir, n) {
     var k = e.i * 16 + (dir > 0 ? 0 : 8) + n, o = pieces.get(k); if (o) return o;
-    var l = dir > 0 ? e.f : e.r, off = l[n], ta = trim(e, false), tb = trim(e, true); if (ta + tb > e.L - 1) { var q = Math.max(0.05, e.L - 1) / (ta + tb); ta *= q; tb *= q; }
-    var t0 = dir > 0 ? ta : tb, t1 = dir > 0 ? tb : ta, L = e.L - ta - tb, m = Math.max(2, Math.ceil(L / 3) + 1), P = [], Y = [], i, j, sh = shifts(e), j0 = joint(e, dir, n, false), j1 = joint(e, dir, n, true), jl = Math.min(18, L / 2);
-    for (i = 0; i < m; i++) { var s = t0 + L * i / (m - 1), to = L * i / (m - 1), bend = (j0 ? j0 * M.smooth(1 - to / jl) : 0) + (j1 ? j1 * M.smooth(1 - (L - to) / jl) : 0); if (dir < 0) s = e.L - s; R().at(e, s, off + bend + aside(sh, e, s), _p); P.push(_p.x, _p.z); Y.push(_p.y); }
+    var l = dir > 0 ? e.f : e.r, off = l[n], tr = ends(e), ta = tr[0], tb = tr[1];
+    var t0 = dir > 0 ? ta : tb, t1 = dir > 0 ? tb : ta, L = e.L - ta - tb, m = Math.max(2, Math.ceil(L / 3) + 1), P = [], Y = [], i, j, sh = shifts(e), j0 = joint(e, dir, n, false), j1 = joint(e, dir, n, true), l0 = Math.min(L / 2, Math.max(18, 7 * Math.abs(j0))), l1 = l.length > 1 && j1 ? Math.min(L / 2, funnel(e, dir).len) : Math.min(L / 2, Math.max(18, 7 * Math.abs(j1)));
+    for (i = 0; i < m; i++) { var s = t0 + L * i / (m - 1), to = L * i / (m - 1), bend = (j0 ? j0 * M.smooth(1 - to / l0) : 0) + (j1 ? j1 * M.smooth(1 - (L - to) / l1) : 0); if (dir < 0) s = e.L - s; R().at(e, s, off + bend * dir + aside(sh, e, s), _p); P.push(_p.x, _p.z); Y.push(_p.y); }
     if (e.S.length > 2) for (j = 0; j < 4; j++) { var x = P[0], z = P[1]; for (i = 1; i < m - 1; i++) { var nx = (x + P[i * 2] * 2 + P[i * 2 + 2]) / 4, nz = (z + P[i * 2 + 1] * 2 + P[i * 2 + 3]) / 4; x = P[i * 2]; z = P[i * 2 + 1]; P[i * 2] = nx; P[i * 2 + 1] = nz; } }
     o = make(P, 0, 0, e.Y ? function (t) { t *= m - 1; var a = Math.min(m - 2, Math.floor(t)); return Y[a] + (Y[a + 1] - Y[a]) * (t - a); } : null); speeds(o, e.v);
     o.kind = 0; o.e = e; o.dir = dir; o.n = n; o.off = off * dir; o.rank = order(l, dir).indexOf(n); o.of = l.length; o.node = R().N[dir > 0 ? e.b : e.a]; o.ctl = R().ends(e, dir); o.go = null;
     o.plain = o.node.e.filter(function (i) { return R().E[i].ok; }).length < 3 && o.ctl !== 'lights' && o.ctl !== 'stop';
     if (o.plain && o.of > 1) { var on = R().next(e, dir).filter(function (q) { return q.e.ok && !q.back; }); if (on.length === 1 && (on[0].dir > 0 ? on[0].e.f : on[0].e.r).length < o.of) { o.plain = false; o.merge = true; } }      // (fewer lanes go on: they take turns)
     var cross = dir > 0 ? e.sb : e.sa, d1 = dir > 0 ? e.db : e.da;
-    o.stop = o.plain ? o.L : Math.max(0, o.L - Math.max(0, Math.max(cross, d1 + 0.4) + 1.3 - t1)); if (!o.plain) o.stop = Math.min(o.stop, apart(o)); if (o.merge) o.stop = Math.min(o.stop, Math.max(o.L * 0.5, o.L - 8)); o.tight = !o.plain && o.stop < (o.ctl === 'lights' ? 11 : 6.5);     // (tight: no room to wait between two junctions that belong together)
+    o.stop = o.plain ? o.L : Math.max(0, o.L - Math.max(0, Math.max(cross, d1 + 0.4) + 1.3 - t1)); if (!o.plain) o.stop = Math.min(o.stop, apart(o)); if (o.merge) o.stop = Math.min(o.stop, Math.max(o.L * 0.5, o.L - 8));
+    if (l.length > 1 && !o.plain) { var fn = funnel(e, dir); if (fn.stop < 1e8) o.stop = Math.min(o.stop, Math.max(o.L - fn.stop, 0)); }
+    o.tight = !o.plain && o.stop < (o.ctl === 'lights' ? 11 : 6.5);     // (tight: no room to wait between two junctions that belong together)
     pieces.set(k, o); return o;
   }
   // where streets run together at a sharp angle (a slip road): one waits where there still is a car's width between them
@@ -123,20 +156,24 @@
     var k = a.id * 65536 + b.id, o = links.get(k); if (o) return o;
     var x0 = a.X[a.m - 1], z0 = a.Z[a.m - 1], x1 = b.X[0], z1 = b.Z[0], h0 = a.H[a.m - 1], h1 = b.H[0], d = Math.hypot(x1 - x0, z1 - z0), P = [], c = d * (Math.cos(h1 - h0) < 0.3 ? 0.42 : 0.35);
     if (Math.cos(h1 - h0) < -0.7) c = Math.max(d * 0.7, 4);
+    // straight on, but the next piece begins beside or even behind the end of this one: a short straight bit in front of it, and the car, which is
+    // still where it was, comes over to it a little at a time (place)
+    var sx = x1 - x0, sz = z1 - z0, f = sx * Math.sin(h0) + sz * Math.cos(h0), w = Math.abs(sz * Math.sin(h0) - sx * Math.cos(h0)), jump = null;
+    if (Math.cos(h1 - h0) > 0.8 && w < 6 && f > -4 && (f < 0.3 || w > f * 0.6)) { var b0 = Math.max(0.3, Math.min(f, 4)); x0 = x1 - Math.sin(h1) * b0; z0 = z1 - Math.cos(h1) * b0; h0 = h1; d = b0; c = d * 0.35; jump = { x: a.X[a.m - 1] - x0, z: a.Z[a.m - 1] - z0 }; }
     var ax = x0 + Math.sin(h0) * c, az = z0 + Math.cos(h0) * c, bx = x1 - Math.sin(h1) * c, bz = z1 - Math.cos(h1) * c, m = Math.max(3, Math.ceil(d) + 2);
     for (var i = 0; i < m; i++) { var t = i / (m - 1), u = 1 - t; P.push(u * u * u * x0 + 3 * u * u * t * ax + 3 * u * t * t * bx + t * t * t * x1, u * u * u * z0 + 3 * u * u * t * az + 3 * u * t * t * bz + t * t * t * z1); }
-    o = make(P, a.Y ? a.Y[a.m - 1] : 0, b.Y ? b.Y[0] : 0); speeds(o, Math.max(a.e.v, b.e.v)); o.kind = 1; o.from = a; o.to = b; o.turn = turn; o.node = a.node; o.hits = new Map(); links.set(k, o); return o;
+    o = make(P, a.Y ? a.Y[a.m - 1] : 0, b.Y ? b.Y[0] : 0); speeds(o, Math.max(a.e.v, b.e.v)); o.kind = 1; o.from = a; o.to = b; o.turn = turn; o.node = a.node; o.jump = jump; o.hits = new Map(); links.set(k, o); return o;
   }
   // where one can go from a lane: the left lane turns left, the right one right, every one straight on
   function ways(p) {
     if (p.go) return p.go; var L = R().next(p.e, p.dir), out = [], any = L.filter(function (q) { return q.e.ok && !q.back; }); if (!any.length) any = L.filter(function (q) { return q.e.ok; }); if (!any.length) any = L;
     for (var pass = 0; pass < 2 && !out.length; pass++) any.forEach(function (q) {
-      var l = q.dir > 0 ? q.e.f : q.e.r, side = q.turn > 0.45 ? 1 : q.turn < -0.45 ? -1 : 0, ord = order(l, q.dir), n;
+      var l = q.dir > 0 ? q.e.f : q.e.r, side = q.turn > 0.45 ? 1 : q.turn < -0.45 ? -1 : 0, ord = order(l, q.dir), n, main = !side && ahead(p.e, p.dir);
       if (!pass && side > 0 && p.rank !== p.of - 1 || !pass && side < 0 && p.rank !== 0) return;
-      if (side) n = ord[side > 0 ? ord.length - 1 : 0]; else {
+      if (side) n = ord[side > 0 ? ord.length - 1 : 0]; else if (main && main.e === q.e && main.dir === q.dir) n = onto(p.e, p.dir, p.n, q.e, q.dir); else {
         // straight on: the lane that lies ahead
         var h = p.H[p.m - 1], x = p.X[p.m - 1], z = p.Z[p.m - 1], b = 1e9; n = ord[0];
-        if (any.length === 1 && l.length >= p.of) { n = ord[p.rank + (l.length > p.of && p.rank * 2 >= p.of ? l.length - p.of : 0)]; } else l.forEach(function (o, i) { var t = lane(q.e, q.dir, i), s = Math.abs((t.X[0] - x) * Math.cos(h) - (t.Z[0] - z) * Math.sin(h)); if (s < b) { b = s; n = i; } });
+        if (l.length === p.of || any.length === 1 && l.length > p.of) { n = ord[p.rank + (l.length > p.of && p.rank * 2 >= p.of ? l.length - p.of : 0)]; } else l.forEach(function (o, i) { var t = lane(q.e, q.dir, i), s = Math.abs((t.X[0] - x) * Math.cos(h) - (t.Z[0] - z) * Math.sin(h)); if (s < b) { b = s; n = i; } });
       }
       var to = lane(q.e, q.dir, n); if (to === p) return; out.push({ k: link(p, to, q.turn), side: side, w: q.back ? 0.02 : (side ? 0.22 : 1) * (q.e.kind === 'ramp' && p.e.kind !== 'ramp' ? 0.3 : 1) * (0.5 + 0.25 * l.length) });
     });
@@ -338,7 +375,7 @@
   function move(c, dt) {
     c.sp = Math.max(0, c.sp + c.a * dt); var ds = c.sp * dt; c.gap += (c.lead - c.sp) * dt; if (c.before && c.gap < 0.6 && ds > 0) { ds = Math.min(ds, Math.max(0, c.gap - 0.25)); if (c.gap < 0.35) c.sp = Math.min(c.sp, c.lead); }
     c.s += ds; c.went += ds;
-    while (c.s > c.p.L && c.q.length > 1) { gone(c.p, c); c.s -= c.p.L; c.q.shift(); c.last = c.p; c.p = c.q[0]; c.p.cars.push(c); c.lat *= 1; if (c.p.kind !== 1) { c.halted = null; c.lineT = 1e9; } if (c.task && c.task.p !== c.p) { c.task = null; c.lt = 0; } }
+    while (c.s > c.p.L && c.q.length > 1) { gone(c.p, c); c.s -= c.p.L; c.q.shift(); c.last = c.p; c.p = c.q[0]; c.p.cars.push(c); if (c.p.jump) { c.ox += c.p.jump.x; c.oz += c.p.jump.z; } if (c.p.kind !== 1) { c.halted = null; c.lineT = 1e9; } if (c.task && c.task.p !== c.p) { c.task = null; c.lt = 0; } }
     if (c.s > c.p.L) { c.s = c.p.L; c.sp = 0; }
     if (c.holds.length && c.s > c.hl + 0.3) { for (var i = c.holds.length - 1; i >= 0; i--) if (c.q.indexOf(c.holds[i]) < 0) free(c, c.holds[i]); }
     var r = (0.05 + 0.3 * ds / Math.max(dt, 1e-3)) * dt, l0 = c.lat; if (c.p.kind === 1) c.lt = home(c); if (c.sp > 0.15 && !c.held) c.lat += M.clamp(c.lt - c.lat, -Math.min(r, 1.9 * dt), Math.min(r, 1.9 * dt)); place(c, dt, ds, ds > 1e-4 ? (c.lat - l0) / ds : 0);
@@ -346,8 +383,8 @@
   var _q = { x: 0, y: 0, z: 0, yaw: 0, slope: 0 };
   function NEW() { return !!RP.Vehicles.place; }                 // (the Cars part's vehicles: v.rail, v.owner, V.place)
   function place(c, dt, ds, side) {
-    at(c.p, c.s, _q); var k = Math.exp(-0.16 * ds); c.ox *= k; c.oz *= k; var sn = Math.sin(_q.yaw), cs = Math.cos(_q.yaw), x = _q.x - cs * c.lat + c.ox, z = _q.z + sn * c.lat + c.oz, yaw = _q.yaw - Math.atan(M.clamp(side, -0.5, 0.5)), v = c.v, was = v.yaw;
-    var ny = ds > 0 ? M.dampAngle(v.yaw, yaw, 1.1 * c.sp + 1.5, dt) : v.yaw; if (NEW()) RP.Vehicles.place(v, x, _q.y, z, ny, c.sp); v.yaw = ny; c.x = x; c.z = z; c.y = _q.y; c.fx = Math.sin(v.yaw); c.fz = Math.cos(v.yaw);
+    at(c.p, c.s, _q); var sn = Math.sin(_q.yaw), cs = Math.cos(_q.yaw), far = Math.hypot(c.ox, c.oz), rate = far > 0.02 ? Math.min(0.16, 0.26 / far) : 0.16, k = Math.exp(-rate * ds), to = far > 0.02 ? Math.atan(M.clamp(rate * (c.ox * cs - c.oz * sn), -0.5, 0.5)) : 0; c.ox *= k; c.oz *= k; var x = _q.x - cs * c.lat + c.ox, z = _q.z + sn * c.lat + c.oz, yaw = _q.yaw - Math.atan(M.clamp(side, -0.5, 0.5)) - to, v = c.v, was = v.yaw;
+    var ny = ds > 0 ? M.dampAngle(v.yaw, yaw, 1.1 * c.sp + 1.5, dt) : v.yaw, most = 1.75 * dt; ny = v.yaw + M.clamp(M.wrap(ny - v.yaw), -most, most); if (NEW()) RP.Vehicles.place(v, x, _q.y, z, ny, c.sp); v.yaw = ny; c.x = x; c.z = z; c.y = _q.y; c.fx = Math.sin(v.yaw); c.fz = Math.cos(v.yaw);
     v.pos.x = x; v.pos.z = z; v.pos.y = _q.y; v.v = c.sp; if (v.vel) { v.vel.x = c.fx * c.sp; v.vel.z = c.fz * c.sp; }
     v.pitch = M.damp(v.pitch || 0, -Math.atan(_q.slope) - M.clamp(c.a, -6, 3) * 0.006, 5, dt); v.braking = c.a < -0.7 || c.sp < 0.1; if (c.sp > 0.3 && !NEW()) v.steer = M.damp(v.steer || 0, M.clamp(M.wrap(v.yaw - was) / dt / c.sp * (v.ty.wb || 2.6), -0.6, 0.6), 8, dt); v.roll = M.damp(v.roll || 0, -M.clamp(M.wrap(v.yaw - was) / dt * c.sp * 0.008, -0.05, 0.05), 5, dt); v.slip = 0; v.air = false;
   }
@@ -497,6 +534,13 @@
       if (keep.length < 2) keep = wide > 5.4 && l.length > 1 ? [c + wide * 0.27, c + wide * 0.76] : [c + wide / 2]; todo.push([e, null, dir, keep.map(function (q) { return q * dir; })]);
     });
     todo.forEach(function (q) { var e = q[0]; X.divided++; if (q[1] === true) e.r = []; else if (q[1] === false) e.f = []; else if (q[2] > 0) e.f = q[3]; else e.r = q[3]; });
+    // (and a wide one-way street that lies partly on another gives up the lanes that run against it there)
+    E.forEach(function (e) {
+      if (!e.ok || e.kind === 'park' || e.f.length > 0 === e.r.length > 0 || e.L < 8) return; var dir = e.f.length ? 1 : -1, l = dir > 0 ? e.f : e.r; if (l.length < 2) return; var n = Math.max(3, Math.min(20, Math.round(e.L / 15))), hits = l.map(function () { return 0; }), some = false;
+      for (var i = -3; i < n; i++) { if (i === 0 && !some) return; var s = e.L * (i < 0 ? 0.2 - i * 0.2 - 0.1 : 0.1 + 0.8 * i / (n - 1)), a = R().at(e, s, 0, _p), w = a.yaw + (dir > 0 ? 0 : Math.PI), y = a.y, L = R().near(a.x, a.z, 22).filter(function (h) { return h.e !== e && h.e.ok && h.e.kind !== 'park' && h.s > 0.5 && h.s < h.e.L - 0.5; }); if (!L.length) continue;
+        l.forEach(function (off, k) { R().at(e, s, off, _p); var x = _p.x, z = _p.z; if (L.some(function (h) { return [1, -1].some(function (d) { return (d > 0 ? h.e.f : h.e.r).some(function (q) { R().at(h.e, h.s, q, _p); return Math.abs(_p.y - y) < 3 && Math.cos(_p.yaw + (d > 0 ? 0 : Math.PI) - w) < -0.85 && Math.hypot(_p.x - x, _p.z - z) < 2.2; }); }); })) { some = true; if (i >= 0) hits[k]++; } }); }
+      var keep = l.filter(function (o, k) { return hits[k] < n * 0.2; }); if (keep.length === l.length || !keep.length) return; X.divided++; if (dir > 0) e.f = keep; else e.r = keep;
+    });
   }
   X.divide = divide;
   X.start = function () {

@@ -71,7 +71,7 @@ odell phone: No reason. It's a lovely job. It's just it's Tuesday, and people ke
   > Por nada. Quedó precioso. Es que es martes, y la gente le sigue trayendo sus botes.
 
 == after-keep-it-running story
-dov phone: I have reorganised Nell's receipts by year.
+dov phone: I have reorganized Nell's receipts by year.
   > Ya ordené los recibos de Nell por año.
 {?j} jonah: Did she ask you to?
   > ¿Te lo pidió?
