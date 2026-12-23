@@ -78,8 +78,8 @@
   });
 
   // ------------------------------------------------------------------ Fred F. French Building (1927)
-  S('ffr', { kind: 1, bay: 2.75, fh: 3.35, w: 1.25, h: 1.8, sill: 0.85, n: 1, dep: 0.24, px: 1, py: 2, tex: 'brick', wall: '#a5795a', sp: '#8c5b42', mu: '#45443f', bl: 0.45, e: 1 }); S('ffrP', { kind: 0 }, 'ffr');
-  S('faiG', { kind: 0, tex: 'stucco', wall: '#3f7d5f', rough: 0.22, grit: 0.5 }); S('faiR', { wall: '#a8432f' }, 'faiG'); S('faiY', { wall: '#d9a441' }, 'faiG'); S('faiB', { wall: '#26221f' }, 'faiG'); S('faiC', { wall: '#d6c8a4' }, 'faiG'); S('faiL', { wall: '#78a7b5' }, 'faiG');
+  S('ffr', { kind: 1, bay: 2.75, fh: 3.35, w: 1.25, h: 1.8, sill: 0.85, n: 1, dep: 0.24, px: 1, py: 2, tex: 'brick', wall: '#94705a', sp: '#7c5442', mu: '#45443f', bl: 0.45, e: 1 }); S('ffrP', { kind: 0 }, 'ffr');
+  S('faiG', { kind: 0, tex: 'stucco', wall: '#3f7d5f', rough: 0.22, grit: 0.5 }); S('faiR', { wall: '#a8432f' }, 'faiG'); S('faiY', { wall: '#c08d3c' }, 'faiG'); S('brzF', { kind: 0, tex: 'stucco', wall: '#7d6035', metal: 0.5, rough: 0.4, grit: 0.5 }); S('faiB', { wall: '#26221f' }, 'faiG'); S('faiC', { wall: '#d6c8a4' }, 'faiG'); S('faiL', { wall: '#78a7b5' }, 'faiG');
   L.add('fredFrench', {
     x: 628, z: -31, near: 210, high: 50, cut: [[627.6, -28.4, 3]],
     shell: function (k) {
@@ -93,7 +93,7 @@
       }); [['w', 614.4, -31.4], ['e', 644.3, -31.4]].forEach(function (f) { E.front(k, f[0], f[1], f[2]); k.quad([-5.6, 114.4, 0.12], [5.6, 114.4, 0.12], [5.6, 121.6, 0.12], [-5.6, 121.6, 0.12], 'faiG'); for (var i = -2; i < 3; i++) k.quad([i * 2 - 0.6, 115.2, 0.2], [i * 2 + 0.6, 115.2, 0.2], [i * 2 + 0.6, 120.8, 0.2], [i * 2 - 0.6, 120.8, 0.2], i & 1 ? 'faiY' : 'faiR'); }); k.at(); k.cornice(R(614.4, -37.5, 644.3, -25.3), 121.4, [[0, 0], [0.4, 0.1], [0.4, 0.9], [-0.4, 0.9]], 'faiY'); k.cornice(R(614.4, -37.5, 638.8, -25.3), 128, [[0, 0], [0.3, 0.1], [0.3, 0.9], [-0.4, 0.9]], 'faiR'); k.flood = null; E.solid(k, T, 90);
     },
     detail: function (k) {
-      E.front(k, 'w', 598.3, -27.8); portal(k, 0, 5, 7.4, 8.6, 12.4, 'faiY', { arch: true, off: 0.45, door: 'door' }); for (var i = 0; i < 7; i++) { k.box(-3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); k.box(3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); } shops(k, -11.4, -4.8, 6.6, 5); shops(k, 4.8, 11.4, 6.6, 5); E.front(k, 's', 629, -16.1); shops(k, -29, 28, 5.6, 5, 'clothG');
+      E.front(k, 'w', 598.3, -27.8); portal(k, 0, 5, 7.4, 8.6, 12.4, 'brzF', { arch: true, off: 0.45, door: 'door' }); for (var i = 0; i < 7; i++) { k.box(-3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); k.box(3.6, 0.5, 0.9, 0.2, 0.6 + i * 1.5, 1.5 + i * 1.5, i & 1 ? 'faiB' : 'faiG', { plain: true }); } shops(k, -11.4, -4.8, 6.6, 5); shops(k, 4.8, 11.4, 6.6, 5); E.front(k, 's', 629, -16.1); shops(k, -29, 28, 5.6, 5, 'clothG');
     }
   });
 
@@ -109,7 +109,7 @@
   });
 
   // ------------------------------------------------------------------ the department store by the cathedral (1924): "Ansel & Vane"
-  S('saks', { kind: 1, bay: 5.05, fh: 4.75, w: 1.75, h: 2.7, sill: 1, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stone', wall: '#c3b8a2', mu: '#45413a', jw: 1.6, jh: 0.75, bl: 0.25, e: 2 }); S('saksB', { wall: '#a9977f', tex: 'brickbuff', jw: 0, jh: 0 }, 'saks'); S('storeW', { kind: 1, bay: 4.4, fh: 4.4, w: 4.1, h: 3.9, sill: 0.3, n: 1, dep: 0.25, px: 1, py: 1, fr: 0.07, tex: 'stucco', wall: '#6d5a38', mu: '#8a7244', metal: 0.6, bl: 0, e: 0, lit: 12, f0: 0.06 });
+  S('saks', { kind: 1, bay: 5.05, fh: 4.75, w: 1.75, h: 2.7, sill: 1, n: 1, dep: 0.4, px: 2, py: 3, tex: 'stone', wall: '#b3a893', mu: '#45413a', jw: 1.6, jh: 0.75, bl: 0.25, e: 2 }); S('saksB', { wall: '#a9977f', tex: 'brickbuff', jw: 0, jh: 0 }, 'saks'); S('storeW', { kind: 1, bay: 4.4, fh: 4.4, w: 4.1, h: 3.9, sill: 0.3, n: 1, dep: 0.25, px: 1, py: 1, fr: 0.07, tex: 'stucco', wall: '#6d5a38', mu: '#8a7244', metal: 0.6, bl: 0, e: 0, lit: 12, f0: 0.06 });
   L.add('saks', {
     x: 629, z: -364, near: 210, cut: [[634.3, -360, 3]],
     shell: function (k) {
@@ -196,7 +196,7 @@
   });
 
   // ------------------------------------------------------------------ 590 Madison (1983): a wedge of dark green stone and glass hanging over its corner
-  S('ibm', { kind: 1, bay: 60, fh: 3.95, w: 59.9, h: 1.95, sill: 1, n: 40, mw: 0.04, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#46514b', mu: '#2c3330', gl: '#a9c2b6', f0: 0.16, bl: 0.2, e: 0, rough: 0.25, grit: 0.4, lit: 0.9 }); S('ibmP', { kind: 0, jw: 1.5, jh: 0.98 }, 'ibm'); S('atri', { kind: 1, bay: 1.5, fh: 1.5, w: 1.44, h: 1.44, sill: 0.03, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#cfd5d3', mu: '#d6dbd9', gl: '#cfe6da', bl: 0, e: 0, f0: 0.1, lit: 6, grit: 0.1 });
+  S('ibm', { kind: 1, bay: 1.5, fh: 3.95, w: 1.5, h: 1.95, sill: 1, n: 1, mw: 0.04, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#46514b', mu: '#2c3330', gl: '#a9c2b6', f0: 0.16, bl: 0.2, e: 0, rough: 0.25, grit: 0.4, lit: 0.9 }); S('ibmP', { kind: 0, jw: 1.5, jh: 0.98 }, 'ibm'); S('atri', { kind: 1, bay: 1.5, fh: 1.5, w: 1.44, h: 1.44, sill: 0.03, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#cfd5d3', mu: '#d6dbd9', gl: '#cfe6da', bl: 0, e: 0, f0: 0.1, lit: 6, grit: 0.1 });
   L.add('madison590', {
     x: 696, z: -922, near: 190, high: 60, cut: [[700.1, -924.2, 3]],
     shell: function (k) {
