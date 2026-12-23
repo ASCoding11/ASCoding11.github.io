@@ -1,14 +1,11 @@
-/* Agent 00X: the sound toolkit (RP.DSP). Pure functions on Float32Arrays: noise, filters, envelopes, struck metal and wood,
- * thumps, grit, a small reverb, seamless loops; and Kit(sr, seed), which binds a sample rate and a seeded random to short
- * names so the recipes in sfx.js read like a list of layers. The first part is WWII: Frontline's own library
- * (../../ironveil/js/audio.js), copied as it is; the second part is what this game adds for its recordings.
- * Needs no browser: tools/sfx/render.js runs it in Node. */
+/* Agent 00X: the sound toolkit. Pure functions on Float32Arrays: noise, filters, envelopes, struck metal and wood, thumps,
+ * grit, a small reverb, seamless loops; and Kit(sr, seed), which binds a sample rate and a seeded random to short names so
+ * the recipes in recipes.js read like a list of layers. The first part is WWII: Frontline's own library
+ * (../../../ironveil/js/audio.js), copied as it is; the second part is what this game adds for its recordings. */
+'use strict';
 (function () {
-  'use strict';
-  const W = typeof window !== 'undefined' ? window : globalThis;
-  const RP = W.RP = W.RP || {};
   const PI = Math.PI, TAU = PI * 2;
-  const mkRng = RP.rng || function (seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const mkRng = function (seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
@@ -219,5 +216,5 @@
     return 10 * Math.log10(m / w + 1e-12);
   };
 
-  RP.DSP = { D, Kit, clamp, smooth, mkRng };
+  module.exports = { D, Kit, clamp, smooth, mkRng };
 })();

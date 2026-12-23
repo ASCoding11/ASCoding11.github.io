@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Cuts the recordings listed in clips.txt into one mono sound file, assets/sfx.mp3, with its table assets/sfx.json.
+"""Cuts the recordings listed in clips.txt, each into a mono WAV of its own, for make.js to build the game's sounds from.
 
-    python3 -I build.py <folder with the FSD50K wavs, named <id>.wav> <out folder> [--wav folder]
+    python3 -I cut.py <folder with the FSD50K wavs, named <id>.wav> <out folder>
 
---wav also writes every cut as its own WAV (what tools/sfx/render.js reads, to try the game's recipes outside a browser).
-Needs numpy, scipy and ffmpeg. The recordings come from FSD50K (https://huggingface.co/datasets/Fhrozen/FSD50k); each
-one used here is CC0. A click at 0.1 s marks the start: decoders put a different bit of silence in front of an MP3, and
-js/sfx.js measures it by finding the click.
+Needs numpy and scipy. The recordings come from FSD50K (https://huggingface.co/datasets/Fhrozen/FSD50k, clips/dev and
+clips/eval); each one used here is CC0, see CREDITS.md. They're only needed to make the sounds again, so they aren't in the repo.
 """
-import json, os, subprocess, sys, wave
+import os, sys, wave
 import numpy as np
 from scipy.signal import butter, fftconvolve, medfilt, resample_poly, sosfilt, sosfiltfilt
 
-SR, MARK, GAP = 44100, 0.1, 0.045
+SR = 44100
 SHARP = ('gun', 'hit', 'glass', 'shell', 'click', 'clang', 'clip', 'boom')
 
 
@@ -64,7 +62,7 @@ def cut(line):
         k = int(np.argmax(np.abs(y) > 0.22 * np.abs(y).max())); y = y[max(0, k - int(0.001 * SR)):]; n = len(y)
     fi = int((0.004 if loop else float(o.get('fi', 0.7 if name.split('.')[0] in SHARP else 1.5)) / 1000) * SR); fo = int((0.004 if loop else float(o['fo']) / 1000 if 'fo' in o else min(0.15, n / SR * 0.25)) * SR)
     y[:fi] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(fi) / fi); y[n - fo:] *= 0.5 + 0.5 * np.cos(np.pi * np.arange(fo) / fo)
-    return name, y * float(o.get('pk', 0.9)) / max(1e-9, np.abs(y).max()), loop
+    return name, y * float(o.get('pk', 0.9)) / max(1e-9, np.abs(y).max())
 
 
 def wav(f, x):
@@ -72,17 +70,9 @@ def wav(f, x):
 
 
 if __name__ == '__main__':
-    A = sys.argv[1:]; W = None
-    if '--wav' in A: i = A.index('--wav'); W = A[i + 1]; del A[i:i + 2]; os.makedirs(W, exist_ok=True)
-    SRC, OUT = A; here = os.path.dirname(os.path.abspath(__file__)); os.makedirs(OUT, exist_ok=True)
-    out = [np.zeros(int(0.3 * SR))]; out[0][int(MARK * SR)] = 0.98; out[0][int(MARK * SR) + 1] = -0.98; at = len(out[0]); T = {}
-    for line in open(os.path.join(here, 'clips.txt'), encoding='utf-8'):
+    SRC, OUT = sys.argv[1:]; os.makedirs(OUT, exist_ok=True); names = set(); sec = 0
+    for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'clips.txt'), encoding='utf-8'):
         if not line.strip() or line[0] == '#': continue
-        name, y, loop = cut(line); assert name not in T, name
-        T[name] = [round(at / SR, 5), round(len(y) / SR, 5)] + ([1] if loop else [])
-        if W: wav(os.path.join(W, name + '.wav'), y)
-        out += [y, np.zeros(int(GAP * SR))]; at += len(y) + int(GAP * SR)
-    tmp = os.path.join(OUT, 'sfx.wav'); wav(tmp, np.concatenate(out)); mp3 = os.path.join(OUT, 'sfx.mp3')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-q:a', '5', '-ac', '1', mp3], check=True); os.remove(tmp)
-    json.dump({'mark': MARK, 'len': round(at / SR, 3), 'clips': T}, open(os.path.join(OUT, 'sfx.json'), 'w'), separators=(',', ':'))
-    print(len(T), 'clips,', round(at / SR, 1), 's,', os.path.getsize(mp3) // 1024, 'KB')
+        name, y = cut(line); assert name not in names, name
+        names.add(name); sec += len(y) / SR; wav(os.path.join(OUT, name + '.wav'), y)
+    print(len(names), 'cuts,', round(sec, 1), 's')

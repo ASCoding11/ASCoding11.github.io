@@ -152,9 +152,14 @@ down.c.1         256603   0.284   0.900  hp=100
 down.c.2         256603   3.654   4.220  hp=100
 down.c.3         256603   7.010   7.560  hp=100
 down.c.4         396799   0.000   0.860  hp=90
-scream.1         219660   0.000   1.750  hp=200 fo=350
-scream.2         395736   0.676   2.500  hp=200 fo=350
-scream.3         249791   0.424   1.600  hp=120 fo=300
+shout.1          328842   0.880   1.300  hp=120 fo=60
+shout.2          328842   3.330   3.620  hp=120 fo=50
+scream.w.1       169810   0.280   1.950  hp=200 fo=120
+scream.w.2       343954   0.105   0.560  hp=200 fo=60
+scream.w.3       220822   0.020   0.720  hp=200 fo=120
+scream.m.1       220818   0.040   0.860  hp=200 fo=200
+scream.m.2       220311   0.180   1.330  hp=200 fo=150
+scream.m.3       249791   0.424   1.600  hp=120 fo=300
 # --- cars. hum=lo,hi,note: the engine's note, somewhere between lo and hi Hz, is followed and straightened to one steady note, so the piece can run round
 car.start        425158   0.235   2.200  hp=45 fo=700
 eng.load.1       152661   1.900   3.250  hp=40 hum=55,73,64
@@ -167,9 +172,12 @@ eng.off.3        162525   2.060   2.480  hp=35 hum=84,106,96
 eng.idle.1       269771   0.050   2.250  hp=35 hum=28,31,30
 eng.idle.2       113209   1.300   4.200  hp=35 hum=37,45,41
 eng.launch       394287   0.300   3.300  hp=40
-horn.1           431841   5.400   7.000  hp=150
-horn.2           331540  11.100  12.450  hp=150
-horn.3           331542  16.000  17.250  hp=150
+horn.a.1         164626   0.830   1.750  hp=150 fo=250
+horn.a.2         164627   0.330   2.000  hp=150 fo=300
+horn.b.1         254678   0.985   1.235  hp=220 fo=30
+horn.b.2         254678   0.385   0.950  hp=220 fo=100
+horn.c.1         162540   1.220   2.100  hp=180 fo=300
+horn.c.2         162540  10.150  11.300  hp=180 fo=300
 # --- the place
 bell.1           57070    0.000   4.600  hp=90 fo=1500
 bell.2           321628   0.000   5.200  hp=90 fo=1500
@@ -178,12 +186,12 @@ bed.cicada.2     429181   1.000   6.000  hp=1500 loop
 bed.cricket      428679   0.500   6.500  hp=3500 loop
 bed.sea.calm     77468    2.000  10.500  hp=60 loop
 bed.sea.rock     376799   4.500  15.500  hp=60 loop
-bed.harbour      55041    2.000  10.000  hp=70 loop
+bed.harbour      195877  14.300  23.600  hp=70 loop
 bed.party        174229   1.000  11.000  hp=120 loop
 swift.1          395629   2.500   5.800  hp=1200 fo=500
 swift.2          395629  11.000  13.600  hp=1200 fo=500
-gull.1           166703   0.000   5.200  hp=800 fo=900
-gull.2           331685  15.300  18.700  hp=900 fo=400
+gull.1           318092   3.300   8.000  hp=900 fo=600
+gull.2           318092   7.900  13.600  hp=900 fo=600
 rotor            187681   0.000   2.500  hp=30 loop
 stroke.1         316589   0.050   1.250  hp=120
 stroke.2         316593   0.050   1.700  hp=120
