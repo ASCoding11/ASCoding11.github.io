@@ -52,7 +52,7 @@
 (function () {
   'use strict';
   if (window.GameShop) return;
-  var OPEN = false, LIVE = ['beatvault', 'flipline', 'glidepuck', 'halfsky', 'lunge-line', 'putterby', 'ringout', 'rollaway', 'sketchy', 'tread-duel', 'windrow'];   // written by shop/tools/server-data.js from wallet.js PAYMENTS and shop/catalog/: don't edit by hand
+  var OPEN = false, LIVE = ['beatvault', 'flipline', 'glidepuck', 'halfsky', 'kerfuffle', 'lunge-line', 'putterby', 'ringout', 'rollaway', 'sketchy', 'tread-duel', 'windrow'];   // written by shop/tools/server-data.js from wallet.js PAYMENTS and shop/catalog/: don't edit by hand
   var me = document.currentScript, D = (me && me.dataset) || {}, GAME = D.game || '';
   var BASE = '/e63334287a3deaa3/', CACHE = 'gameshop:v1';
   var API = /(^|\.)ascoding11\.com$/.test(location.hostname) ? '/api/' : 'https://ascoding11.com/api/';

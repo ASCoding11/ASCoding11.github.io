@@ -1,5 +1,5 @@
 /*
- * Parts for drawing looks in the games that draw on a flat canvas (Geometry Run, Halfsky, Glidepuck, Scribble Live, Tank Duel, Sumo Duel, Flip Rider, Lokop): used by a
+ * Parts for drawing looks in the games that draw on a flat canvas (Geometry Run, Halfsky, Glidepuck, Scribble Live, Tank Duel, Sumo Duel, Flip Rider, Lokop, Smash Dudes): used by a
  * game's locker.js (../lockerkit.js) and fetched only with it (gameshop.js data-looks). lookfx.js is the same for the three.js games.
  *
  *   Look2d.three()          what a lockerkit THREE() returns when there is no three.js: its WebGLRenderer draws nothing, but
