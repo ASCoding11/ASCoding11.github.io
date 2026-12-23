@@ -60,7 +60,7 @@
   };
 
   // ---------------- The connection ----------------
-  var N = { on: false, uid: null, db: null, off: 0, room: null, refs: null, j: 0, others: {}, hs: null, amHost: false, host: null, node: null, onTick: null, onNode: null, lastKey: '', lastAt: 0, tm: 0, tk: 0, ready: null, now: function () { return Date.now() + N.off; } };
+  var N = { on: false, uid: null, db: null, off: 0, room: null, refs: null, j: 0, others: {}, hs: null, amHost: false, host: null, node: null, v: 1, onTick: null, onNode: null, lastKey: '', lastAt: 0, tm: 0, tk: 0, ready: null, now: function () { return Date.now() + N.off; } };
   N.name = name; N.Log = Log; N.Remote = Remote; N.COLORS = COLORS; N.MAX = MAX; N.r3 = r3;
   N.init = function () {
     if (N.ready) return N.ready;
@@ -98,23 +98,25 @@
     N.refs = null; N.room = null; N.on = false; N.others = {}; N.hs = null; N.amHost = false; N.host = null;
     try { if (/^#cr-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   };
-  N.build = function () { var o = N.node ? N.node() : {}; o.j = N.j; o.ts = Math.round(N.now()); if (N.amHost && N.hs) o.hs = JSON.stringify(N.hs); return o; };
+  N.build = function () { var o = N.node ? N.node() : {}; o.j = N.j; o.v = N.v; o.ts = Math.round(N.now()); if (N.amHost && N.hs) o.hs = JSON.stringify(N.hs); return o; };
   N.send = function (force) {
     if (!N.on || !N.refs) return; var o = N.build(), t = o.ts, key, at = performance.now(); o.ts = 0; key = JSON.stringify(o); o.ts = t;
     if (!force && key === N.lastKey && at - N.lastAt < 1500) return; N.lastKey = key; N.lastAt = at; N.refs.me.set(JSON.parse(JSON.stringify(o))).catch(function () {});
   };
   function got(uid, v) {
     if (!v || typeof v !== 'object') return;
-    var o = N.others[uid] || (N.others[uid] = { uid: uid }); o.n = name(v.n) || 'Guest'; o.ch = num(v.ch, 0, 63, 0) | 0; o.j = num(v.j, 0, 1e14, 0); o.ts = num(v.ts, 0, 1e14, 0); o.rd = String(v.rd || ''); o.b = num(v.b, 0, 9999, 0); o.o = v.o == null ? null : num(v.o, 0, 9999, 0); o.f = v.f == null ? null : num(v.f, 0, 9999, 0);
+    var o = N.others[uid] || (N.others[uid] = { uid: uid }); o.n = name(v.n) || 'Guest'; o.ch = num(v.ch, 0, 63, 0) | 0; o.j = num(v.j, 0, 1e14, 0); o.ts = num(v.ts, 0, 1e14, 0); o.rd = String(v.rd || ''); o.b = num(v.b, 0, 9999, 0); o.v = num(v.v, 1, 99, 1) | 0; o.o = v.o == null ? null : num(v.o, 0, 9999, 0); o.f = v.f == null ? null : num(v.f, 0, 9999, 0);
     o.hs = v.hs ? cleanHS(parse(v.hs)) : null; o.k = parse(v.k); o.sv = parse(v.sv); o.bt = parse(v.bt); if (N.onNode) N.onNode(o);
   }
   // The host's round, checked field by field so that a broken host can't stop anyone's game.
   function cleanHS(h) {
     if (!h || typeof h !== 'object') return null;
     var who = function (a, bots) { return (Array.isArray(a) ? a : []).slice(0, MAX).filter(Array.isArray).map(function (e) { return [String(e[0]).slice(0, 128), name(e[1]) || 'Guest', num(e[2], 0, 63, 0) | 0]; }); };
-    return { ph: h.ph === 'run' || h.ph === 'end' ? h.ph : 'lobby', id: String(h.id || '').slice(0, 24), mode: h.mode === 'stand' ? 'stand' : 'race', seed: num(h.seed, 0, 4294967295, 1) >>> 0, w: num(h.w, 0, 4, 0) | 0, t0: num(h.t0, 0, 1e14, 0), bots: h.bots ? 1 : 0, el: who(h.el), bl: who(h.bl), nx: num(h.nx, 0, 1e14, 0),
+    return { ph: h.ph === 'run' || h.ph === 'end' ? h.ph : 'lobby', id: String(h.id || '').slice(0, 24), mode: h.mode === 'stand' ? 'stand' : 'race', seed: num(h.seed, 0, 4294967295, 1) >>> 0, w: num(h.w, 0, 4, 0) | 0, v: num(h.v, 1, 99, 1) | 0, t0: num(h.t0, 0, 1e14, 0), bots: h.bots ? 1 : 0, el: who(h.el), bl: who(h.bl), nx: num(h.nx, 0, 1e14, 0),
       rk: (Array.isArray(h.rk) ? h.rk : []).slice(0, MAX).filter(Array.isArray).map(function (e) { return [String(e[0]).slice(0, 128), name(e[1]) || 'Guest', num(e[2], 0, 63, 0) | 0, String(e[3] == null ? '' : e[3]).slice(0, 12)]; }) };
   }
+  // The newest rules everyone here has. A copy of the page from before there were two sets sends no v, which counts as 1.
+  N.rules = function () { return N.humans().reduce(function (v, e) { return Math.min(v, e.me ? N.v : e.v || 1); }, N.v); };
   N.humans = function () { var a = [{ uid: N.uid, j: N.j, me: 1 }], k, o; for (k in N.others) { o = N.others[k]; if (N.now() - o.ts < FRESH) a.push(o); } return a.sort(function (p, q) { return p.j - q.j || (p.uid < q.uid ? -1 : 1); }); };
   function tick() {
     if (!N.on) return; var h = N.humans()[0], was = N.amHost, o;

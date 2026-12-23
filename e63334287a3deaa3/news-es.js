@@ -7,6 +7,23 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slipstream: Grand Prix weekends, a championship and pit stops": "Slipstream: fines de semana de Gran Premio, campeonato y paradas en boxes",
+    "Championship mode added!": "¡Llega el modo campeonato!",
+    "Slipstream": "Slipstream",
+    "Grand Prix weekend: two qualifying laps on an empty track set your place on the grid, then you race for the win.": "Fin de semana de Gran Premio: dos vueltas de clasificación con la pista vacía deciden tu lugar en la parrilla y luego corres por la victoria.",
+    "Championship: 5, 10 or all 26 circuits, points for the top ten, driver and team tables, and a champion at the end. It saves after every race.": "Campeonato: 5, 10 o los 26 circuitos, puntos para los diez primeros, tablas de pilotos y equipos, y un campeón al final. Se guarda después de cada carrera.",
+    "Races of 10 laps or more bring soft, medium and hard tyres that wear out, and one pit stop in a real pit lane. Bots have their own plans.": "Las carreras de 10 vueltas o más traen neumáticos blandos, medios y duros que se gastan, y una parada en una calle de boxes de verdad. Los bots tienen sus propios planes.",
+    "Move before the lights go out and it costs you 5 seconds. Blue and yellow flags warn you about faster and slower cars.": "Si te mueves antes de que se apaguen las luces, te cuesta 5 segundos. Las banderas azul y amarilla te avisan de autos más rápidos y más lentos.",
+    "New driving help: a racing line that turns red where to brake, brake help and steering help. Find the switches in the menu and on the pause screen.": "Nuevas ayudas al conducir: una trazada que se pone roja donde hay que frenar, ayuda de freno y ayuda de dirección. Los botones están en el menú y en la pantalla de pausa.",
+    "Boostball: training, a season and a tutorial": "Boostball: entrenamiento, temporada y tutorial",
+    "Training and seasons!": "¡Entrenamiento y temporadas!",
+    "Boostball": "Boostball",
+    "Training: 60 shots across striker, goalkeeper, aerial and wall drills, on three levels. Every try is fired the same way, reset is instant and your best score is kept.": "Entrenamiento: 60 tiros en ejercicios de delantero, portero, aéreos y de pared, en tres niveles. Cada intento sale igual, reiniciar es instantáneo y se guarda tu mejor puntaje.",
+    "Season: take your own club through a six-club league, then semi-finals and a final. The bots get better every round, and there are three leagues to win.": "Temporada: lleva a tu propio club por una liga de seis clubes, luego semifinales y una final. Los bots mejoran en cada jornada y hay tres ligas por ganar.",
+    "New to it? The tutorial teaches driving, boosting, flips, ball cam and your first aerial in seven quick steps, using your own controls.": "¿Primera vez? El tutorial enseña a manejar, el turbo, las piruetas, la cámara de pelota y tu primer aéreo en siete pasos rápidos, con tus propios controles.",
+    "Matches against bots now last five minutes (or pick two or three), and a tie waits for the ball to land before overtime kicks off.": "Los partidos contra bots ahora duran cinco minutos (o elige dos o tres), y un empate espera a que caiga la pelota antes del saque del tiempo extra.",
+    "Playing with a controller: it now works the menus, unpauses with Start, sends quick chats with the D-pad, and the scoreboard no longer gets stuck.": "Con control: ahora funciona en los menús, Start quita la pausa, la cruceta envía chats rápidos y el marcador ya no se queda pegado.",
+    "Runs lighter: cars and boost pads take far less work to draw, with the same look.": "Más ligero: los autos y las placas de turbo cuestan mucho menos de dibujar y se ven igual.",
     "Rimshot: play to 11, step-backs, fouls and a Street Tour": "Rimshot: juega a 11, pasos atrás, faltas y una Gira callejera",
     "New Street Tour mode": "Nueva Gira callejera",
     "Rimshot": "Rimshot",
