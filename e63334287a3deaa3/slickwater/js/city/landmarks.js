@@ -31,7 +31,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, L = RP.Landmarks = { list: [], by: {}, S: {}, tris: 0 };
-  var MAXN = 256;
+  var MAXN = 512;          // how many with a detail can be here at once (a quarter as many vec4 in the vertex shader, where 256 are certain)
 
   // ------------------------------------------------------------------ styles
   // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
