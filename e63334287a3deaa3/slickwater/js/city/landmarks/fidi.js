@@ -304,10 +304,17 @@
   L.town('perelman', { near: 0, shell: function (k) { var P = D.perelman.l[0][2], n; k.flood = ['#ffb866', 1.1, 0.8, 4, 42]; k.prism(P, 6.4, 42.7, 'dCube'); k.flood = null; k.cap(P, 42.7, 'gravel'); k.hull(P, 0, 42.7); k.prism(L.grow(P, -2.6), 0, 6.4, 'dLobby', { fl: 1 }); k.cap(P, 6.4, 'dCube', { down: true }); n = k.side(P, 0.3, 1); k.box(0, 1, n * 0.5, 9, 0, 2.6, 'granite'); L.walkSteps && 0; k.steps(0, 5.5, n * 0.5, 2.6, 8, 'granite', 0.5); } });
   // where a second tower is still to come: a low roof with painted walls (patterns of our own)
   S('dPaintA', { kind: 6, jw: 0, jh: 0, tex: 'stucco', wall: '#2c6fae', rough: 0.6, grit: 0.35 }); S('dPaintB', { wall: '#d8552f' }, 'dPaintA'); S('dPaintC', { wall: '#e2b12f' }, 'dPaintA');
-  L.add('wtc2low', { x: 566, z: 5482, near: 0, local: true, cut: [[566, 5481.9, 1.5]], shell: function (k) {
-    var P = [521.5, 5470, 612, 5463.5, 622, 5512, 536, 5518.5], i, q, W = L.wound(P); k.prism(P, 0, 12.4, 'dSilver'); k.cap(P, 12.4, 'gravel'); k.hull(P, 0, 12.4);
-    for (i = 0; i < 4; i++) { var a = i * 2, b = (a + 2) % 8, dx = W[b] - W[a], dz = W[b + 1] - W[a + 1], l = Math.hypot(dx, dz), x = 0, r = RP.M.rng(31 + i); k.at(W[b], W[b + 1], Math.atan2(dz, -dx)); q = 0; while (x < l - 4) { var w = 3 + r() * 7, h0 = 1 + r() * 4, h1 = 7 + r() * 5, m = Math.min(l, x + w), t = (r() - 0.5) * 5; k.poly([[x, h0, 0.12], [m, 0.6, 0.12], [Math.min(l, m + Math.max(0, t)), h1, 0.12], [x + Math.max(0, -t) * 0.4, 12, 0.12]], ['dPaintA', 'dPaintB', 'dPaintC'][q++ % 3], { n: [0, 0, 1] }); x += w * 0.92; } } k.at();
-  } });
+  // (open photos of 2025: steel boxes stacked to different heights round the lot, every one painted, black air ducts on top. V.mural: downtownplaces.js)
+  var SHED = [521.5, 5470, 612, 5463.5, 622, 5512, 536, 5518.5];
+  function shedRow(i, f) { var e = RP.Villages.side(SHED, i), l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]), r = RP.M.rng(31 + i), x = 0, n = 0; while (x < l - 0.5) { var w = Math.min(l - x, 6 + Math.floor(r() * 3) * 3); if (l - x - w < 4) w = l - x; var h = x === 0 || x + w > l - 0.5 ? 12.6 : [4.6, 7.4, 7.4, 10][Math.floor(r() * 4)]; f(e, x, w, h, n++, r); x += w; } }
+  L.add('wtc2low', { x: 566, z: 5482, near: 170, local: true, cut: [[566, 5481.9, 1.5]], shell: function (k) {
+    k.prism(L.grow(SHED, -5.5), 0, 6.2, 'dSilver'); k.cap(L.grow(SHED, -5.5), 6.2, 'gravel'); k.hull(SHED, 0, 7);
+    for (var i = 0; i < 4; i++) shedRow(i, function (e, x, w, h, n) { RP.Villages.front(k, e[0], e[1]); k.box(x + w / 2, -2.9, w, 5.8, 0, h, 'muR' + (n * 3 + i) % 8, { plain: true }); }); k.at();
+  }, detail: [0, 1, 2, 3].map(function (i) { return function (k) {
+    shedRow(i, function (e, x, w, h, n, r) {
+      RP.Villages.front(k, e[0], e[1]); RP.Villages.mural(k, x + 0.12, x + w - 0.12, 0.15, h - 0.15, 0.05, 'muR', r); k.box(x, 0.04, 0.16, 0.12, 0, h, 'dRail', { plain: true }); k.box(x + w / 2, 0.04, w, 0.12, h - 0.14, h + 0.04, 'dRail', { plain: true });
+      if (n % 2) { var c = x + w / 2; k.tube([[c, h, -3], [c, h + 1.4, -3], [c + 0.5, h + 2.0, -2.6], [c + 1.6, h + 2.3, -2]], 0.62, 9, 'dRail'); }
+    }); k.at(); }; }) });
 
   // ------------------------------------------------------------------ the Winter Garden: a glass barrel vault that steps down toward the river
   S('wgGlass', { bay: 6, fh: 6, w: 5.96, h: 5.96, sill: 0.02, fr: 0.07, px: 4, py: 4, wall: '#c9d2d2', mu: '#c9d2d2', gl: '#dcecef', f0: 0.24, lit: 1.6, bl: 0 }, 'dGlass'); S('wgRib', { kind: 0, tex: 'stucco', wall: '#d5dad8', rough: 0.4, grit: 0.2 });
@@ -385,7 +392,7 @@
   });
 
   // ------------------------------------------------------------------ Trinity Church (1846): brownstone gothic at the head of Wall Street, 86 m to the cross, among its old stones
-  S('brown', { kind: 0, tex: 'stone', wall: '#735745', jw: 0.9, jh: 0.42, rough: 0.9 }); S('brownP', { jw: 0, jh: 0 }, 'brown');
+  S('brown', { kind: 0, tex: 'stone', wall: '#57463c', jw: 0.9, jh: 0.42, rough: 0.9 }); S('brownP', { jw: 0, jh: 0 }, 'brown');
   S('brownW', { kind: 5, bay: 5.2, fh: 9, w: 2.1, h: 6.2, sill: 1.6, n: 1, dep: 0.5, px: 2, py: 5, fr: 0.1, mu: '#4a382d', gl: '#c9b6e0', bl: 0, lit: 2.5, e: 1.5 }, 'brown');
   S('dOld', { kind: 0, tex: 'stucco', wall: '#8b8578', rough: 0.95 }); S('dOldR', { wall: '#76594a' }, 'dOld'); S('dRail', { kind: 0, tex: 'stucco', wall: '#22262a', rough: 0.6, metal: 0.3 });
   function pin(k, x, z, y, r, h, s) { k.box(x, z, r * 2, r * 2, y - h * 0.4, y, s, { plain: true }); k.pyr(x, z, [[r * 1.15, y], [r * 1.15, y + r * 0.4], [0.04, y + h]], s); }

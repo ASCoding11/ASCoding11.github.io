@@ -6,7 +6,7 @@ They are synthetic: no real person is imitated, and the credits say so.
   pip install kokoro-onnx soundfile numpy;  ffmpeg on the path
   kokoro-v1.0.onnx and voices-v1.0.bin from https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
   node tools/story/dump.js > lines.json
-  python3 tools/story/voice.py lines.json MODELDIR WORKDIR en [mission ...]     -> assets/story/voice/<mission>-en.mp3 and en.json
+  python3 tools/story/voice.py lines.json MODELDIR WORKDIR en [mission ...]     -> assets/story/voice/<mission>-en.mp3 and en.json (or into VOICE_OUT, until they are final)
 
 One file a mission, with every line in it one after another; the JSON says where each is. Lines already made stay in WORKDIR, so only
 changed ones are spoken again. CAST: voice (or two mixed: 'a:0.6+b:0.4'), speed, pitch in semitones.
@@ -36,7 +36,7 @@ MANY = { 'en': [('af_river', 1.06, 0), ('am_michael:0.4+am_eric:0.6', 1.02, -1),
 QUIET = {'Speech! Speech!', 'Awww!', 'Laaa?', 'Ha! ... Why?', 'AAAAAH.', 'Hm hm hmmm.', '...', 'LAAAAAAAAAAAA!'}                    # noises, which it reads as words: these stay subtitles
 lines, model, work, lang, only = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
 K = Kokoro(model + '/kokoro-v1.0.onnx', model + '/voices-v1.0.bin'); os.makedirs(work, exist_ok=True); cache = {}
-OUT = os.path.join(os.path.dirname(__file__), '../../assets/story/voice'); os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('VOICE_OUT') or os.path.join(os.path.dirname(__file__), '../../assets/story/voice'); os.makedirs(OUT, exist_ok=True)
 def style(v):
     if v not in cache: cache[v] = sum(K.get_voice_style(a.split(':')[0]) * float((a.split(':') + ['1'])[1]) for a in v.split('+'))
     return cache[v]

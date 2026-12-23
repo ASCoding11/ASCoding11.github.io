@@ -1,15 +1,26 @@
 /*
  * Union Square: the market's white tents on its west and north sides (Mondays, Wednesdays, Fridays and Saturdays, eight to six), the general on
- * his horse at the south steps, the flagstaff on its drum, the pavilion, the round steel-and-glass heads of the subway. Layout: OpenStreetMap and the State's aerial pictures.
+ * his horse above the south steps, two flights of four (their places from the map; how high they stand is our guess: an eighth of a metre each), the flagstaff on its drum, the pavilion, the round steel-and-glass heads of the subway. Layout: OpenStreetMap and the State's aerial pictures.
  */
 (function () {
   'use strict';
   var K = RP.Parks, TAU = Math.PI * 2, Y = 0.15, GX = 834.1, GZ = 2397.5, FX = 833.7, FZ = 2328.3, PX = 834.5, PZ = 2262, JX = 797.7, JZ = 2338;
   // is it market day? (day 1 of the game is a Monday)
   K.market = function () { var c = RP.Clock, d = c ? (c.day - 1) % 7 : 0, h = c ? c.h : 12; return [0, 2, 4, 5].indexOf(d) >= 0 && h >= 7.5 && h < 18.5; };
+  // The ground: level with the street at 14th, up to the general in two flights of four steps, then slowly down again among the lawns to the north.
+  // Flights: metres from the general where each begins. Between them the beds are banks.
+  var FL = [19.5, 34.5], TREAD = 0.35, RISE = 0.125, FAN = 1.152;
+  function line(P, z) { for (var i = 2; i < P.length - 2 && z > P[i + 1]; i += 2); var t = Math.max(0, Math.min(1, (z - P[i - 1]) / (P[i + 1] - P[i - 1]))); return P[i - 2] + (P[i] - P[i - 2]) * t; }
+  function soft(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function rise(x, z) {
+    if (z < 2340 || z > 2434) return 0; var dx = x - GX, dz = z - GZ, r = Math.hypot(dx, dz), a = Math.abs(Math.atan2(dx, dz)), t = soft((a - FAN) / 0.24), f = 1, b = 0;
+    FL.forEach(function (o) { f -= Math.max(0, Math.min(1, (r - o) / (TREAD * 4))) * RISE * 4; });
+    if (t) b = Math.min(1, (z - 2340) / 48) * Math.max(0, Math.min(1, Math.min(x - line([788, 2340, 790.8, 2371, 796.6, 2395.7, 802.7, 2411.2], z), line([870, 2340, 869.6, 2370.6, 864, 2384, 864, 2391, 869.2, 2402, 864.8, 2411.2], z) - x) / 10)); return f + (b - f) * t;
+  }
   K.add('union', {
+    h: rise, follow: true,
     near: 200, cut: [[834.5, 2262, 5], [866.5, 2262.5, 4], [875.5, 2376, 3]], stone: 'pkGranite',
-    ground: [['water', 0.5, K.disc(JX, JZ, 1.7, 20), true], ['pale', 0.012, K.disc(GX, 2410, 9, 40), true], ['pale', 0.012, K.disc(FX, FZ, 8.2, 40), true]],
+    ground: [['water', 0.5, K.disc(JX, JZ, 1.7, 20), true], ['water', 0.62, K.disc(792.6, 2422.4, 1.9, 20), true], ['pale', 0.012, K.disc(FX, FZ, 8.2, 40), true]],
     noTree: function (x, z) { return x < 787 && z < 2336 || z < 2256 || Math.hypot(x - 813.7, z - 2421.7) < 7 || Math.hypot(x - 869, z - 2388) < 7; },
     things: function (S, p, L) {
       var i, j, T = ['pkstall0', 'pkstall1'], H = RP.M.rng(91), tint = RP.Pool.tint, y = Y;
@@ -21,16 +32,15 @@
       }
       // tables under the plane trees by the pavilion and on the two seating corners; chess players keep the south-west corner
       K.scatter(p, S, ['pkset0', 'pkset2', 'pkset1'], 796, 2350, 804, 2362, 2.6, 0.6, null, [[JX, JZ, 6]]); K.scatter(p, S, ['pkset2', 'pkset1'], 818, 2250, 851, 2255, 2.6, 0.7);
-      for (i = 0; i < 7; i++) { S.add('pkchess', 795 + i * 2.1, y, 2427.4 + (i % 2) * 1.2, 0.2 * i); K.solid(p, { x: 795 + i * 2.1, z: 2427.4 + (i % 2) * 1.2, hx: 0.45, hz: 0.45, y0: y, y1: y + 0.75, mat: 'stone' }); }
-      for (i = 0; i < 26; i++) { var a = -1.25 + i * 0.1, r = 33; x = GX + Math.sin(a) * r; z = 2397.5 + Math.cos(a) * r; if (z < 2431.5) { S.add('pkbollard', x, y, z, 0); K.solid(p, { x: x, z: z, hx: 0.12, hz: 0.12, y0: y, y1: y + 0.9, mat: 'metal' }); } }
-      [[812, 2389], [856, 2389], [815, 2345], [853, 2345], [800, 2290], [866, 2292], [846, 2424], [822, 2428]].forEach(function (q) { S.add('basket', q[0], y, q[1], 0); K.solid(p, { x: q[0], z: q[1], hx: 0.28, hz: 0.28, y0: y, y1: y + 0.86, mat: 'metal' }); });
-      for (j = 0; j < 4; j++) S.add('pkumb', 799 + j * 1.2, y, 2352 + j * 3.1, j, 1, 1, tint(0.9, 0.88, 0.8));
+      for (i = 0; i < 7; i++) { y = p.y(808 + i * 2.4, 2440.6 + (i % 2) * 1.2); S.add('pkchess', 808 + i * 2.4, y, 2440.6 + (i % 2) * 1.2, 0.2 * i); K.solid(p, { x: 808 + i * 2.4, z: 2440.6 + (i % 2) * 1.2, hx: 0.45, hz: 0.45, y0: y, y1: y + 0.75, mat: 'stone' }); }
+      [[812, 2389], [856, 2389], [815, 2345], [853, 2345], [800, 2290], [866, 2292], [837, 2446.6], [802.5, 2443]].forEach(function (q) { y = p.y(q[0], q[1]); S.add('basket', q[0], y, q[1], 0); K.solid(p, { x: q[0], z: q[1], hx: 0.28, hz: 0.28, y0: y, y1: y + 0.86, mat: 'metal' }); });
+      for (j = 0; j < 4; j++) S.add('pkumb', 799 + j * 1.2, p.y(799 + j * 1.2, 2352 + j * 3.1), 2352 + j * 3.1, j, 1, 1, tint(0.9, 0.88, 0.8));
     },
     build: [general, flagstaff, figures, pavilion, domes, stairs],
     here: function (p) { var J = [], i; for (i = 0; i < 4; i++) { var a = i * TAU / 4; J.push([JX + Math.sin(a) * 0.6, 1.45, JZ + Math.cos(a) * 0.6, 0.02, 0.5, a, 0.02, 14, 0.9]); } K.jets(p, J); }, gone: K.jetsOff
   });
   function general(k) {
-    var i, y = K.plinth(k, GX, GZ, 0, [[4.6, 7.0, 0.35], [3.9, 6.2, 0.3], [2.7, 4.9, 0.4]], Y, 'pkGranite'); k.at(GX, GZ, 0, y); k.box(0, 0, 2.35, 4.5, 0, 2.9, 'pkGranite', { plain: true }); k.cornice([-1.17, -2.25, 1.17, -2.25, 1.17, 2.25, -1.17, 2.25], 2.75, [[0, 0], [0.08, 0], [0.24, 0.16], [0.24, 0.28], [0, 0.34]], 'pkGranite'); k.box(0, 0, 1.75, 4.0, 3.0, 3.35, 'pkBronze', { plain: true });
+    var i, Y = 1.15, y = K.plinth(k, GX, GZ, 0, [[4.6, 7.0, 0.35], [3.9, 6.2, 0.3], [2.7, 4.9, 0.4]], Y, 'pkGranite'); k.at(GX, GZ, 0, y); k.box(0, 0, 2.35, 4.5, 0, 2.9, 'pkGranite', { plain: true }); k.cornice([-1.17, -2.25, 1.17, -2.25, 1.17, 2.25, -1.17, 2.25], 2.75, [[0, 0], [0.08, 0], [0.24, 0.16], [0.24, 0.28], [0, 0.34]], 'pkGranite'); k.box(0, 0, 1.75, 4.0, 3.0, 3.35, 'pkBronze', { plain: true });
     k.box(0, 2.27, 1.5, 0.05, 1.0, 1.9, 'pkBronzeD', { plain: true }); k.at(); k.solid(GX, GZ, 1.4, 2.4, y, y + 3.2); K.horse(k, GX, y + 3.35, GZ, 0, 4.1, 'pkBronze', { rider: { arm: [3, 5], hat: 'cocked', cape: true, coat: true } });
     for (i = 0; i < 16; i++) { var a = i / 16 * TAU, b = (i + 1) / 16 * TAU, A = [GX + Math.sin(a) * 4.4, GZ + Math.cos(a) * 5.2], B = [GX + Math.sin(b) * 4.4, GZ + Math.cos(b) * 5.2]; k.lathe(A[0], A[1], [[0.09, Y], [0.07, Y + 0.8], [0.11, Y + 0.86], [0, Y + 0.98]], 6, 'pkIron'); k.tube([[A[0], Y + 0.78, A[1]], [(A[0] + B[0]) / 2, Y + 0.55, (A[1] + B[1]) / 2], [B[0], Y + 0.78, B[1]]], 0.02, 4, 'pkIron'); }
   }
@@ -49,6 +59,7 @@
     y = K.plinth(k, 778.1, 2406.2, 0, [[1.8, 1.8, 0.35], [1.1, 1.1, 0.4]], Y, 'pkGraniteP'); K.man(k, 778.1, y, 2406.2, 0, 2.3, 'pkBronzeD', { robe: true, cape: true, arm: [2, 0], staff: 1 });                                                       // a walker with a staff, in his garden
     // the mother and her children over the drinking fountain
     k.lathe(JX, JZ, [[3.0, Y - 0.1], [3.0, Y + 0.15], [2.6, Y + 0.15], [2.6, Y + 0.3], [2.05, Y + 0.3], [2.05, Y + 0.62], [1.75, Y + 0.62], [1.7, Y + 0.3]], 24, 'pkGranite'); y = K.plinth(k, JX, JZ, Math.PI / 4, [[1.4, 1.4, 0.9], [1.0, 1.0, 0.7], [1.3, 1.3, 0.2]], Y, 'pkGranite'); K.man(k, JX, y, JZ, -Math.PI / 2, 2.3, 'pkBronze', { robe: true, arm: [4, 2] }); K.man(k, JX - 0.5, y, JZ + 0.45, -1.2, 1.15, 'pkBronze', { robe: true, arm: [3, 0] }); k.solid(JX, JZ, 1.75, 1.75, Y, Y + 0.62); k.solid(JX, JZ, 1.75, 1.75, Y, Y + 0.62, Math.PI / 4);
+    k.lathe(792.6, 2422.4, [[2.35, Y - 0.1], [2.35, Y + 0.72], [1.95, Y + 0.72], [1.9, Y + 0.2]], 24, 'pkGranite'); k.solid(792.6, 2422.4, 2, 2, Y, Y + 0.72); k.solid(792.6, 2422.4, 2, 2, Y, Y + 0.72, Math.PI / 4);   // the garden's pool
     K.basin(k, 877.3, 2367.5, 1.2, Y, 0.55, 0.3, 'pkGranite'); K.bowl(k, 877.3, Y + 0.3, 2367.5, 0.7, 0.8, 'pkGranite');
   }
   // the pavilion at 17th Street: an open colonnade of limestone between two brick ends, a loggia above
@@ -62,10 +73,17 @@
   // the subway's two round heads: a drum of steel and glass under a shallow dome
   function domes(k) {
     [[813.7, 2421.7], [869, 2388]].forEach(function (q) {
-      var x = q[0], z = q[1], r = 4.4, i; k.lathe(x, z, [[r, Y - 0.1], [r, Y + 0.7]], 24, 'pkGranite'); for (i = 0; i < 16; i++) { var a = i / 16 * TAU, b = (i + 1) / 16 * TAU, m = (a + b) / 2, P = function (t, h, R) { return [x + Math.sin(t) * R, h, z + Math.cos(t) * R]; }; k.tube([P(a, Y + 0.6, r), P(a, Y + 3.0, r)], 0.06, 6, 'pkGreen'); if (i % 8 !== 3) k.box(x + Math.sin(m) * (r - 0.08), z + Math.cos(m) * (r - 0.08), r * TAU / 16 - 0.1, 0.05, Y + 0.7, Y + 2.7, 'pkGlass', { yaw: m, e: 0 }); }
+      var x = q[0], z = q[1], r = 4.4, i, Y = 0.15 + rise(x, z); k.lathe(x, z, [[r, Y - 0.7], [r, Y + 0.7]], 24, 'pkGranite'); for (i = 0; i < 16; i++) { var a = i / 16 * TAU, b = (i + 1) / 16 * TAU, m = (a + b) / 2, P = function (t, h, R) { return [x + Math.sin(t) * R, h, z + Math.cos(t) * R]; }; k.tube([P(a, Y + 0.6, r), P(a, Y + 3.0, r)], 0.06, 6, 'pkGreen'); if (i % 8 !== 3) k.box(x + Math.sin(m) * (r - 0.08), z + Math.cos(m) * (r - 0.08), r * TAU / 16 - 0.1, 0.05, Y + 0.7, Y + 2.7, 'pkGlass', { yaw: m, e: 0 }); }
       k.lathe(x, z, [[r - 0.3, Y + 2.95], [r + 0.9, Y + 2.9], [r + 0.95, Y + 3.05], [r * 0.86, Y + 3.8], [r * 0.55, Y + 4.5], [r * 0.25, Y + 4.85], [0, Y + 4.95]], 32, 'pkSteel'); k.lathe(x, z, [[0.3, Y + 4.85], [0.22, Y + 5.3], [0, Y + 5.6]], 10, 'pkGreen'); k.solid(x, z, r * 0.8, r * 0.8, 0, Y + 3); k.solid(x, z, r * 0.8, r * 0.8, 0, Y + 3, Math.PI / 4);
     });
   }
   // the broad steps that fan out before the general: people sit on them all day
-  function stairs(k) { for (var i = 0; i < 3; i++) { var r = 8.4 - i * 0.55, y0 = Y + i * 0.16; k.lathe(GX, GZ + 1.6, [[r, y0 - 0.1], [r, y0 + 0.16], [r - 0.56, y0 + 0.16]], 40, 'pkGranite', { a0: -1.35, a1: 1.35 }); } }
+  function stairs(k, p) {
+    FL.forEach(function (r, f) {
+      var P = [], top = Y + 1 - f * RISE * 4, i, a; for (i = 3; i >= 0; i--) P.push([r + TREAD * (i + 1), top - RISE * (i + 1) - 0.02], [r + TREAD * (i + 1), top - RISE * i + 0.012], [r + TREAD * i, top - RISE * i + 0.012]);
+      k.lathe(GX, GZ, P, f ? 64 : 44, 'pkGranite', { a0: -FAN, a1: FAN, flat: true });
+      [-0.62, -0.12, 0.42, 0.95].forEach(function (a) { var A = [GX + Math.sin(a) * (r - 0.2), top, GZ + Math.cos(a) * (r - 0.2)], B = [GX + Math.sin(a) * (r + 1.6), top - RISE * 4, GZ + Math.cos(a) * (r + 1.6)]; k.tube([A, [A[0], A[1] + 0.9, A[2]], [B[0], B[1] + 0.9, B[2]], B], 0.03, 6, 'pkSteel'); });
+      for (i = 0; i < 9 + f * 8; i++) { a = -1.02 + i * 2.04 / (8 + f * 8); p.kitSeats.push([GX + Math.sin(a) * (r + 0.5), top - RISE - 0.33, GZ + Math.cos(a) * (r + 0.5), a]); }
+    });
+  }
 })();
