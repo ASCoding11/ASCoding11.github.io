@@ -18,5 +18,7 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `style.py` | what each building looks like, from its age, use, size and district |
 | `export.py` | writes `out/t/<x>_<z>.bin` and `out/tiles.json`: copy both into `assets/city/` |
 | `graph.py` | `out/roads.json`: the drivable streets with names, lanes, lights and bridge decks (read by `js/city/roads.js`): copy it into `assets/city/` |
+| `far.py` | `out/far.bin`, the skyline: every building again with a fifth of the walls, for everything further off than the tiles (read by `js/city/far.js`): copy it into `assets/city/` |
+| `node over.js`, `node doors.js` (here) | `assets/city/over.bin` (buildings that reach into the next tile) and the `door` of each place in `js/places.js` |
 
 `drawt.py` draws the finished tiles as a flat map, which is the quickest way to see a mistake.

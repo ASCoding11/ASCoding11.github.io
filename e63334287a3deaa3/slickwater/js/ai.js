@@ -49,7 +49,7 @@
     return RP.t(s, { p: RP.t(placeName(g ? g.pos : RP.G.player.pos)), c: RP.t('wall') });
   };
   function placeName(p) {
-    var S = RP.map && RP.map.spots, best = 'town', bd = 1e9;
+    var S = RP.map && RP.map.spots || {}, best = 'town', bd = 1e9;
     var names = { piazza: 'piazza', steps: 'cathedral steps', marina: 'waterfront', harbour: 'harbour', villaTerrace: 'villa terrace', villaGate: 'villa gate', lemons: 'lemon terraces', mainStreet: 'main street', tower: 'watchtower', villaStudy: 'villa',
       tunnel1: 'first tunnel', belvedere: 'belvedere', terraces: 'lemon farm', coveBridge: 'viaduct', cove: 'cove', busStop: 'bus stop', tunnel2: 'second tunnel', bowlTop: 'top road', piazzetta: 'piazzetta', churchSquare: 'church square', bowlBeach: 'beach' };
     for (var k in names) { var s = S[k]; if (!s) continue; var d = Math.hypot(p.x - s.x, p.z - s.z); if (d < bd) { bd = d; best = names[k]; } }

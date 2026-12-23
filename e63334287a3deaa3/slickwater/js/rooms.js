@@ -113,12 +113,14 @@
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(rmR, 0.08, 1.0);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = rmM;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize((viewMatrix * vec4(rmN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '');
       s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if (!(dot(outgoingLight, vec3(1.0)) < 1e4)) outgoingLight = vec3(0.0); outgoingLight = min(outgoingLight, vec3(' + (V ? '4.0' : '12.0') + '));\n#include <opaque_fragment>');
-      if (V) return; s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vGlow * (vGrp < 0.2 ? 1.0 : vGrp < 0.7 ? uRmL.x : uRmL.y);');
-      if (front) { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace('roomLight(', 'roomLight0(').replace('roomLamps(', 'roomLamps0(').replace(/ \+ roomMirror\([^;]*;/, ';')); return; } fin(s, L);
+      if (V) return; s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vGlow * (vGrp < 0.2 ? 1.0 : vGrp < 0.7 ? uRmL.x : uRmL.y)' + (front ? ' * mix(0.3, 1.0, uSgN)' : '') + ';');
+      if (front) { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace('roomLight(', 'roomLight0(').replace('roomLamps(', 'roomLamps0(').replace(/ \+ roomMirror\([^;]*;/, ';') + SIGN).replace('#include <common>', '#include <common>\nuniform vec4 uSg[8]; uniform vec3 uSgC; uniform float uSgN;'); return; } fin(s, L);
     };
     if (def.RM_V) { var c0 = m.onBeforeCompile; m.onBeforeCompile = function (s) { c0(s); fin(s, ['#if defined( RE_IndirectDiffuse )', 'vec3 rL = vLit * (1.0 + 0.55 * (rmN.y - normalize(vNW).y));', 'irradiance = rL * 3.14159; iblIrradiance = vec3(0.0);', '#endif', '#if defined( RE_IndirectSpecular )', MIR, '#endif'].join('\n')); }; }
     return m;
   }
+  // the lamps over a front (head.signs): they come on as it gets dark and light the front only
+  var SIGN = ['', '#if defined( RE_IndirectDiffuse )', 'if (uSgN > 0.01) for (int i = 0; i < 8; i++) { if (uSg[i].w <= 0.0) break; vec3 e = uSg[i].xyz - rmP; float q = dot(e, e); e *= inversesqrt(q); irradiance += uSgC * (uSg[i].w * uSgN * 3.14159 * max(0.0, dot(rmN, e)) * smoothstep(0.05, 0.6, e.y) / (q + 0.05)); }', '#endif', ''].join('\n');
   var MIR = '{ vec3 rr = reflect(vFogDir / max(length(vFogDir), 1e-4), rmN); vec3 ql = rmIn(cameraPosition + vFogDir), rl = vec3(rr.x * uRm[0].z - rr.z * uRm[0].w, rr.y, rr.x * uRm[0].w + rr.z * uRm[0].z); radiance = rmEnv(ql, rl, material.roughness) * clamp(dot(rL, vec3(0.33)) / max(uBox[2].w, 0.02), 0.12, 1.6); }';
   function fin(s, L) {
     // the sun: whether it reaches the street before the window decides (over the room itself the city's own shadow picture only knows the roof)
@@ -223,7 +225,8 @@
     var et = r.envT = new T.DataTexture(new Uint16Array(128 * 64 * 4), 128, 64, T.RGBAFormat, T.HalfFloatType); et.wrapS = T.RepeatWrapping; et.magFilter = T.LinearFilter; et.minFilter = T.LinearMipmapLinearFilter; et.generateMipmaps = true; r.tex.push(et);
     var bx = new Float32Array(12); bx.set([r.vlo[0] - 0.1, r.vlo[1], r.vlo[2] - 0.1, 0, r.vhi[0] + 0.1, r.vhi[1] + 0.05, r.vhi[2] + 0.1, 0, H.env[0], H.env[1], H.env[2], 1]); r.boxU = { value: bx };
     var su = new Float32Array(160), pu = new Float32Array(160); H.surf.forEach(function (s, i) { su.set([s[2], s[3], s[4], r.su[i].i], i * 4); }); H.sheets.forEach(function (s, i) { pu.set([1, 1, 1, r.sh[i].i], i * 4); });
-    var ox = -Math.sin(r.yaw), oz = -Math.cos(r.yaw), pl = r.plane = { value: new T.Vector4(ox, oz, r.x * ox + r.z * oz, 0) }, uni = { tLm: { value: r.lm }, tPrint: { value: r.print }, tEnvR: { value: et }, uBox: r.boxU, uRmO: pl };
+    var sg = new Float32Array(32), sgc = new T.Vector3(1, 0.8, 0.55); (H.signs || []).slice(0, 8).forEach(function (q, i) { var a = r.at(q[0], q[1], q[2]); sg.set([a.x, a.y, a.z, q[3]], i * 4); sgc.set(q[4], q[5], q[6]); });
+    var ox = -Math.sin(r.yaw), oz = -Math.cos(r.yaw), pl = r.plane = { value: new T.Vector4(ox, oz, r.x * ox + r.z * oz, 0) }, uni = { tLm: { value: r.lm }, tPrint: { value: r.print }, tEnvR: { value: et }, uBox: r.boxU, uRmO: pl, uSg: { value: sg }, uSgC: { value: sgc }, uSgN: RP.nightU };
     var make = function (nm, def, u, front) { var m = std(nm, def, front); m.u = Object.assign({}, uni, u); r.mats.push(m); return m; }, S_ = { uSurf: { value: su }, uRA: pools.s.uA, uRB: pools.s.uB }, V_ = { uSurf: { value: pu }, uRA: pools.p.uA, uRB: pools.p.uB };
     var MM = { S: make('S', { RM_S: 1 }, S_), V: make('V', { RM_V: 1 }, V_), K: make('K', { RM_K: 1 }, S_), O: make('O', { RM_O: 1 }, S_, true) }; MM.P = make('P', { RM_K: 1, RM_O: 1 }, S_, true); [MM.K, MM.P].forEach(function (m) { m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -1; delete m.defines.RM_NR; });
     MM.D = mats.D.clone(); MM.D.onBeforeCompile = function (s) { s.uniforms.tPrint = uni.tPrint; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aUV; varying vec2 vUvR;').replace('#include <begin_vertex>', 'vec3 transformed = position; vUvR = aUV / 16384.0;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tPrint; varying vec2 vUvR;').replace('#include <map_fragment>', 'diffuseColor.rgb = texture2D(tPrint, vUvR).rgb;'); }; MM.D.customProgramCacheKey = function () { return 'gb-room-D'; }; r.mats.push(MM.D);
@@ -324,6 +327,8 @@
   };
   X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); return r; };
   X.of = function (x, z, y) { for (var i = 0; i < X.list.length; i++) if (X.list[i].st === 'in' && X.list[i].has(x, z, y)) return X.list[i]; return null; };
+  // 'garage.plan' -> the point's { x, y, z, yaw, kind } in the world, or null while nobody has been near enough for the room to be known
+  X.spot = function (name) { var i = String(name).indexOf('.'), r = i > 0 && X.all[name.slice(0, i)]; return r && r.points[name.slice(i + 1)] || null; };
   X.ready = function (id) { return !!X.all[id] && X.all[id].st === 'in'; };
   X.busy = function () { return X.list.some(function (r) { return r.st === 'coming'; }) || jobs.length > 0; };
 

@@ -6,6 +6,8 @@
  *   uSA  colour with the crevice shading multiplied in (sRGB); alpha: height, 0 deep to 1 proud
  *   uSB  red and green: the surface normal (y up the wall); blue: roughness        (not on Low)
  *
+ *   uSR  the rooms behind the windows (tools/tex/rooms.py): 36 photographed rooms, 240 by 100 degrees each, read by facade.js
+ *
  * High 1024 px a tile, Medium 512, Low 512 with the colour alone. A layer goes to the graphics card as soon as its file
  * arrives, so only one layer at a time is held in memory. RP.Scans.L lists the layers: name, metres a tile covers,
  * mean colour (linear), mean roughness (tools/tex/pack.py prints this table). Shaders divide a layer by its mean, so a
@@ -80,6 +82,22 @@
       im.src = url;
     });
   }
+
+  // the rooms: one picture, 4 across and 9 down
+  S.ROOMS = [20, 12, 4]; S.uSR = { value: null };
+  S.loadRooms = function () {
+    var q = RP.R.qname, w = q === 'high' ? 768 : q === 'low' ? 384 : 512, h = w / 2, n = 36, t = new T.DataArrayTexture(null, w, h, n);
+    t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.encoding = T.sRGBEncoding; t.source.dataReady = false; t.needsUpdate = true;
+    return picture(DIR + 'rooms.webp?v=1').then(function (im) {
+      RP.R.renderer.initTexture(t); var c = document.createElement('canvas'), x, i; c.width = w; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(1, 0, 0, -1, 0, h); x.imageSmoothingQuality = 'high';
+      withTex(t, function (gl) {
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+        for (i = 0; i < n; i++) { x.drawImage(im, (i % 4) * 1024, (i >> 2) * 512, 1024, 512, 0, 0, w, h); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(x.getImageData(0, 0, w, h).data.buffer)); }
+        gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+      });
+      S.uSR.value = t;
+    });
+  };
 
   // onProgress(done 0..1). Resolves when every layer is on the card.
   S.load = function (onProgress) {

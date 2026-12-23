@@ -25,11 +25,15 @@
     'float vn(vec2 p){ vec2 i = floor(p), f = p - i; f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + 1.0), f.x), f.y); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }',
     'float grid(float x, float p, float t, float w){ float d = abs(fract(x / p + 0.5) - 0.5) * p; return mix(cov(d, -t * 0.5, t * 0.5, w), t / p, smoothstep(p * 0.4, p, w)); }'].join('\n');
+  // where water lies: the same everywhere that asks (night.js mirrors the lamps in it)
+  var PUD = 'float puddle(vec3 P, float hgt){ return smoothstep(0.50, 0.36, hgt * 0.30 + vn(P.xz * 0.21) * 0.45 + vn(P.xz * 1.3) * 0.2); }'; G.NOISE = COMMON + '\n' + PUD;
   // water on a surface: soaks in (darker), then lies in the low spots and mirrors the street
   var WET = [
+    'vec2 ring(vec2 p, float t){ vec2 i = floor(p), f = p - i - 0.5; float r = h21(i), k = fract(t + r * 7.0); vec2 d = f - (vec2(h21(i + floor(t + r * 7.0)), h21(i + 9.0 + floor(t + r * 7.0))) - 0.5) * 0.5; float l = length(d), q = abs(l - k * 0.42); return d / (l + 1e-4) * sin((l - k * 0.42) * 45.0) * smoothstep(0.08, 0.0, q) * (1.0 - k); }',
     'void wetDown(inout vec3 c, inout float rough, inout vec3 n, float hgt, vec3 P, float flatness){',
-    '  if (uWet <= 0.0) return; float pud = smoothstep(0.62, 0.40, hgt * 0.35 + vn(P.xz * 0.21) * 0.45 + vn(P.xz * 1.3) * 0.2) * flatness * uWet;',
-    '  c *= mix(1.0, 0.50, uWet * 0.85); rough = mix(mix(rough, 0.34, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
+    '  if (uWet <= 0.0) return; float pud = puddle(P, hgt) * flatness * smoothstep(0.35, 1.0, uWet);',
+    '  c *= mix(1.0, 0.50, uWet * 0.85); rough = mix(mix(rough, 0.30, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
+    '  float w = length(fwidth(P.xz)); if (uRain > 0.0 && pud > 0.05 && w < 0.05) { vec2 r = ring(P.xz * 3.1, uTime * 1.3) + ring(P.xz * 5.3 + 11.0, uTime * 1.7) * 0.7; n = normalize(n + vec3(r.x, 0.0, r.y) * 0.16 * pud * uRain * smoothstep(0.05, 0.01, w)); }',
     '}'].join('\n');
 
   function build(name, vh, vb, vn, fh, fm, extra, defs) {
@@ -39,7 +43,7 @@
       Object.assign(s.uniforms, RP.Facade.U, RP.Sky.U, { uSA: RP.Scans.uSA, uSB: RP.Scans.uSB, tGK: G.table, uTime: G.time });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + vh).replace('#include <beginnormal_vertex>', vn).replace('#include <begin_vertex>', vb);
       s.fragmentShader = s.fragmentShader
-        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\nuniform float uWet; uniform float uNight; uniform float uTime; uniform highp sampler2D tGK; vec3 gN, gEmi; float gRough, gMetal, gOcc;\n' + COMMON + '\n' + WET + '\n' + fh)
+        .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + RP.Scans.glsl() + RP.Sky.GLSL + '\n' + RP.CityLight.MIRROR + '\nuniform float uWet; uniform float uRain; uniform float uNight; uniform float uTime; uniform highp sampler2D tGK; vec3 gN, gEmi; float gRough, gMetal, gOcc;\n' + G.NOISE + '\n' + WET + '\n' + fh)
         .replace('#include <map_fragment>', '{\nvec3 P = cameraPosition + vFogDir, V = normalize(-vFogDir); gEmi = vec3(0.0); gMetal = 0.0; gOcc = 1.0;\n' + fm + '\n}')
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gMetal;')
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize((viewMatrix * vec4(gN, 0.0)).xyz); vec3 nonPerturbedNormal = normal;').replace('#include <normal_fragment_maps>', '')
@@ -77,7 +81,7 @@
         'if (up) gN = normalize(vec3(nn.x * vG.y - nn.y * -vG.z, 1.0, nn.x * vG.z + nn.y * -vG.y)); else gN = normalize(gN + vec3(-gN.z, 0.0, gN.x) * nn.x + vec3(0.0, nn.y, 0.0));',
         'if (A.w == 4.0) { vec2 s = P.xz; float t0 = uTime; vec2 d = vec2(vn(s * 1.7 + t0 * 0.35) - vn(s * 1.7 + 9.0 - t0 * 0.3), vn(s * 1.9 + 21.0 + t0 * 0.33) - vn(s * 1.5 + 4.0 - t0 * 0.28)) * 0.07 * exp(-w * 1.5); gN = normalize(vec3(d.x, 1.0, d.y)); c = C.rgb * 0.7; float Fr = 0.02 + 0.98 * pow(1.0 - max(dot(V, gN), 0.0), 5.0); gRough = 0.6; gEmi = cityMirror(P, reflect(-V, gN), 0.0) * Fr; c *= 1.0 - Fr; }',
         'else if (up) { float ro = gRough; wetDown(c, gRough, gN, hgt, P, cl == 4 || cl == 11 ? 0.25 : 1.0);',
-        '#if MIRROR_N > 0', '  if (uWet > 0.0 && gRough < 0.3) { float Fr = (0.03 + 0.97 * pow(1.0 - max(dot(V, gN), 0.0), 5.0)) * smoothstep(0.3, 0.05, gRough); gEmi = cityMirror(P, reflect(-V, gN), 1.0) * Fr; c *= 1.0 - Fr; }', '#endif', '}',
+        '#if MIRROR_N > 0', '  if (uWet > 0.02) { float Fr = (0.03 + 0.97 * pow(1.0 - max(dot(V, gN), 0.0), 5.0)) * mix(0.55 * smoothstep(0.75, 0.30, gRough), 1.0, smoothstep(0.28, 0.05, gRough)) * uWet; vec3 rr = reflect(-V, gN); rr.y = max(abs(rr.y), 0.01); gEmi = cityMirror(P, normalize(rr), 1.0 + 5.0 * gRough) * Fr; c *= 1.0 - Fr; }', '#endif', '}',
         'diffuseColor.rgb = c;'].join('\n'), { side: T.DoubleSide });
     // ---- paint, manhole covers, patches
     G.markMat = build('marks', 'attribute vec4 aP; attribute vec4 aK; attribute vec2 aL; varying vec2 vL; flat varying vec4 vK; flat varying float vLen;',
@@ -97,7 +101,7 @@
         'a *= 1.0 - wear; if (a < 0.004) discard; float kk = 0.0; vec3 cc = c * (k < 16 ? 0.72 + 0.35 * vn(P.xz * 0.9) : 1.0); wetDown(cc, gRough, gN, 0.6, P, 0.4); diffuseColor = vec4(cc, a);'].join('\n'),
       { transparent: true, depthWrite: false, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
     // ---- roofs: tar, silver paint, gravel, white membrane, and the undersides of overhangs
-    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
+    G.roofMat = build('roofs', 'attribute vec4 aP; attribute vec4 aK; flat varying vec4 vK;', 'vec3 transformed = vec3(aP.x / 64.0, aP.y / 32.0, aP.z / 64.0); if (aK.w > 2.5) transformed.xz *= 2.0; vK = aK;', 'vec3 objectNormal = vec3(0.0, aK.w > 0.5 ? 1.0 : -1.0, 0.0);', 'flat varying vec4 vK;',
       [
         'int k = int(vK.x + 0.5); float r1 = vK.z / 255.0, tn = vK.y / 7.0; gN = vec3(0.0, vK.w > 0.5 ? 1.0 : -1.0, 0.0); vec2 q = P.xz * mat2(0.94, 0.34, -0.34, 0.94) + r1 * 50.0; float w = length(fwidth(q)) + 1e-4;',
         'vec4 t = texture(uSA, vec3(q / 2.2, SCAN_tar)); vec3 rel = t.rgb / vec3(0.0478, 0.0422, 0.0349); float n1 = vn(q * 0.17), n2 = vn(q * 0.8 + 3.0); vec3 c;',

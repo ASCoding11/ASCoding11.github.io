@@ -32,7 +32,7 @@
     'float cityH(vec2 xz, float lod){ return textureLod(tCityH, xz * uCity.z, lod).r; }',
     'float citySun(vec3 p, vec3 n){',
     '  if (uCity.w < 0.5) return 1.0;',
-    '  p += uSunDir * (uCity2.x * 1.5 / max(length(uSunDir.xz), 0.05)); vec2 uv = (p.xz + n.xz * uCity2.x * 1.5 - uCity.xy) * uCity.z, e = abs(uv - 0.5); float edge = max(e.x, e.y); if (edge > 0.5) return 1.0;',
+    '  p += uSunDir * (uCity2.x * 1.5 / max(length(uSunDir.xz), 0.05)); vec2 uv = (p.xz + n.xz * uCity2.x * 1.5 - uCity.xy) * uCity.z, e = abs(uv - 0.5); float edge = max(e.x, e.y); if (edge > 0.5) return p.y < 0.0 ? 1.0 : mix(0.45, 1.0, smoothstep(4.0, 45.0, p.y));',
     '  #ifdef CITY_SOFT',   // (Low: one look; the others compare the four nearest spots first and mix the answers, or every shadow would grow by a step)
     '  vec4 s = textureLod(tCityS, uv, 0.0); vec2 w = 0.22 + s.ga * uCity2.y, k = smoothstep(-w, w, p.y + 0.2 - s.rb);',
     '  #else',
@@ -42,8 +42,9 @@
     '  #endif',
     '  return mix(k.y, k.x, uCity2.w);',
     '}',
+    'bool cityOut(vec2 xz){ vec2 e = abs((xz - uCity.xy) * uCity.z - 0.5); return max(e.x, e.y) > 0.5; }',   // outside the picture of the heights: the skyline (far.js), where only how high you are counts
     'float citySky(vec3 p, vec3 n){',
-    '  if (uCity.w < 0.5) return 1.0;',
+    '  if (uCity.w < 0.5) return 1.0; if (cityOut(p.xz)) return p.y < 0.0 ? 1.0 : 1.0 / (1.0 + uCity2.z * max(26.0 - p.y, 0.0) * 0.03);',
     '  vec2 u = (p.xz + n.xz * 7.0) * uCity.z; float l = -log2(uCity2.x);',
     '  float a = textureLod(tCityH, u, 3.0 + l).r - p.y, b = textureLod(tCityH, u, 4.6 + l).r - p.y, c = textureLod(tCityH, u, 6.0 + l).r - p.y;',
     '  return 1.0 / (1.0 + uCity2.z * (max(a, 0.0) * 0.022 + max(b, 0.0) * 0.012 + max(c, 0.0) * 0.006));',
@@ -53,7 +54,7 @@
   L.MIRROR = [
     'vec3 cityMirror(vec3 p, vec3 r, float lod){',
     '  vec3 sky = skyAt(vec3(r.x, max(r.y, 0.015), r.z), lod); sky = mix(sky, hazeAt(r), exp(-max(r.y, 0.0) * 14.0) * 0.85);',
-    '  if (uCity.w < 0.5) return sky;',
+    '  if (uCity.w < 0.5) return sky; if (cityOut(p.xz)) return r.y < 0.0 ? mix(sky, uSkyC * 0.055, 1.0 - exp(r.y * 60.0)) : sky;',
     '  float hit = 0.0, t = 9.0, near = 1.0; vec3 q = p; float l = -log2(uCity2.x);',
     '  for (int i = 0; i < MIRROR_N; i++) {',
     '    vec3 s = p + r * t; float h = textureLod(tCityH, s.xz * uCity.z, max(0.0, log2(t * 0.09) + l)).r, k = smoothstep(-0.5, 0.5, (h - s.y) / (1.0 + t * 0.045));',
@@ -63,6 +64,7 @@
     '  float lit = citySun(q - vec3(r.x, 0.0, r.z) * 6.0, vec3(0.0)) * max(0.0, -dot(normalize(r.xz + 1e-4), uSunDir.xz));',
     '  vec3 alb = mix(vec3(0.30, 0.245, 0.20), vec3(0.36, 0.34, 0.31), fract(sin(dot(floor(q.xz / 34.0), vec2(12.9, 78.2))) * 437.5));',
     '  vec3 b = alb * (uSkyC * 0.42 * citySky(q, vec3(0.0)) + uSunC * lit * 0.30); b *= 0.80 + 0.2 * smoothstep(0.35, 0.6, abs(fract(q.y / 3.6) - 0.5) * 2.0);',
+    '  if (uHr.y > 0.03) { vec2 wc = floor(vec2((abs(r.x) > abs(r.z) ? q.z : q.x) / 2.3, q.y / 3.5)); float soft = smoothstep(1.3, 2.2, lod), av = mix(uHr.z * 0.4, 0.8, 1.0 - smoothstep(3.0, 6.5, q.y)), on = mix(q.y < 4.4 ? 0.85 : mix(step(fract(sin(dot(wc, vec2(41.3, 17.7)) + floor(q.x / 60.0)) * 4375.85), uHr.z), uHr.z, smoothstep(40.0, 160.0, length(q - p))) * 0.4, av, soft); float sh = fract(sin(floor((abs(r.x) > abs(r.z) ? q.z : q.x) / 6.2) * 78.233) * 4375.85); vec3 lc = mix(vec3(1.0, 0.70, 0.40), vec3(0.92, 0.94, 1.0), step(0.6, sh) * (1.0 - soft)); lc = mix(lc, 0.7 + 0.25 * cos(6.283 * (sh * 3.0 + vec3(0.0, 0.33, 0.67))), step(3.3, q.y) * step(q.y, 4.4) * (1.0 - soft) * smoothstep(60.0, 15.0, length(q - p))); b += (lc * on * 0.34 + cityLamps(q, vec3(0.0)) * alb * 0.25) * uHr.y; }',
     '  if (r.y < 0.0) { vec3 g = vec3(0.09) * (uSkyC * 0.6 * citySky(vec3(p.x, 0.0, p.z) + vec3(r.x, 0.0, r.z) * 8.0, vec3(0.0)) + uSunC * 0.3 * citySun(vec3(p.x + r.x / -r.y * p.y, 0.2, p.z + r.z / -r.y * p.y), vec3(0.0)));',
     '    float gd = p.y / max(-r.y, 0.001); float seen = hit > 0.5 ? step(gd, length(q - p)) : 1.0; b = mix(b, g, seen); hit = max(hit, 1.0 - exp(r.y * 60.0)); }',
     '  return mix(sky, b, hit);',
