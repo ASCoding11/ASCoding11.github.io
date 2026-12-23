@@ -5,10 +5,12 @@
  *
  *   C.focus(p, vel)   every frame: where the player is and how fast they are going
  *   C.at(x, z)        the tile at a place, if it is in · C.height(x, z) how high the roof there is (0: open ground)
- *   C.floor(x, z)     how high the ground is that people walk on there · C.kind(x, z) what it is (GROUND below; 255: water, or
- *                     under a building)
- *   C.building(x, z)  { t: its tile, b: its number in it, style, top } of the building that stands there, or null
- *   C.on('tile', fn)  called with each tile as it comes in (props.js, collide.js); 'drop' as it goes
+ *   C.floor(x, z)     how high the ground is that people walk on there · C.kind(x, z) what it is (GROUND below; 254: under a
+ *                     building, 255: water)
+ *   C.building(x, z)  { k: the tile it belongs to, t: that tile if it is in, b: its number in it, style, top } of the building that stands there, or null
+ *   C.on('tile', fn)  called with each tile as it comes in; 'drop' as it goes. 'near' when the player has come close enough (230 m) for
+ *                     its walls to be put in (collide.js), which is the time to add boxes for its lamps and trees; 'far' when they go again
+ *   C.SEA             how high the rivers and the harbour stand
  *   C.cut(id, x, z, r)  the buildings whose middle is within r metres are left out from now on (a hand-made one stands there).
  *                     Before the tile comes in if you can: a tile that is already in is fetched again. C.uncut(id)
  *   C.cutAt(id, x, z)   the same for the one building that stands at a place (its tile must be in)
@@ -16,49 +18,68 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, C = RP.City = { tiles: {}, count: 0, root: null };
-  var DIR = 'assets/city/', TILE = 256, VERSION = 1, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [] }, ids = 0, wait = {};
+  var DIR = 'assets/city/', TILE = 256, VERSION = 1, list = {}, asked = {}, nAsk = 0, W = null, subs = { tile: [], drop: [], near: [], far: [] }, ids = 0, wait = {}, OVER = {};
   // how far whole tiles reach, and how far road paint is drawn (m), by quality
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;
   C.on = function (n, f) { subs[n].push(f); };
+  C.tell = function (n, t) { for (var i = 0; i < subs[n].length; i++) try { subs[n][i](t); } catch (e) { if (RP.sys.errors.length < 60) RP.sys.errors.push('city.' + n + ': ' + (e && e.stack || e)); console.error('[city.' + n + ']', e); } };
+  C.listed = function (x, z) { return !!list[C.key(x, z)]; };   // (a tile that isn't is open water)
   C.key = function (x, z) { return Math.floor(x / TILE) + '_' + Math.floor(z / TILE); };
-  C.at = function (x, z) { return C.tiles[Math.floor(x / TILE) + '_' + Math.floor(z / TILE)] || null; };
+  // (asked thousands of times a frame, so the tiles are also kept in a flat list, 64 by 64 round the middle of the map)
+  var FLAT = new Array(4096).fill(null);
+  function slot(tx, tz) { return tx < -24 || tx > 39 || tz < -32 || tz > 31 ? -1 : (tz + 32) * 64 + tx + 24; }
+  C.at = function (x, z) { var i = slot(Math.floor(x / TILE), Math.floor(z / TILE)); return i < 0 ? null : FLAT[i]; };
   C.GROUND = ['road', 'sidewalk', 'curb', 'lot', 'grass', 'path', 'plaza', 'parking', 'median', 'pier', 'court', 'dirt', 'turf', 'playground', 'pool', 'lake', 'track', 'boardwalk'];
-  var FLOOR = [0, .15, .15, .15, .15, .15, .15, .02, .15, .15, .15, .15, .15, .15, .05, -.35, .15, .15];   // (GY in worker.js)
+  var FLOOR = [0, .15, .15, .15, .15, .15, .15, .02, .15, .15, .15, .15, .15, .15, -.4, -.85, .15, .15];   // (GY in worker.js, but lakes and pools are waded: their surface is drawn at -0.35 and 0.05)
   C.kind = function (x, z) { var t = C.at(x, z); if (!t) return 255; return t.kinds[Math.floor((z - t.z0) * 2) * 512 + Math.floor((x - t.x0) * 2)]; };
-  C.floor = function (x, z) { var t = C.at(x, z); if (!t) return 0; var i = Math.floor((z - t.z0) * 2) * 512 + Math.floor((x - t.x0) * 2), k = t.kinds[i]; if (k < 18) return FLOOR[k]; return t.h[Math.floor(z - t.z0) * 256 + Math.floor(x - t.x0)] ? 0.15 : -2.5; };
+  C.floor = function (x, z) { var t = C.at(x, z); if (!t) return C.listed(x, z) ? 0 : C.BED; var k = t.kinds[Math.floor((z - t.z0) * 2) * 512 + Math.floor((x - t.x0) * 2)]; return k < 18 ? FLOOR[k] : k === 254 ? 0.15 : C.BED; };
+  C.BED = -6;       // the bottom of the rivers and the harbour
+  C.SEA = -1.9;     // their surface
   C.building = function (x, z) {
-    var t = C.at(x, z), n, i, j, r, b, at, I, inn; if (!t) return null;
-    for (n = 0; n < 9; n++) {   // (a building belongs to the tile its middle is in: it may reach out of that one into this)
-      var u = n ? C.tiles[(t.tx + n % 3 - 1) + '_' + (t.tz + Math.floor(n / 3) - 1)] : t; if (n === 4) u = C.tiles[(t.tx - 1) + '_' + (t.tz - 1)]; if (!u || !u.wallBuf.byteLength) continue;
-      I = new Int16Array(u.wallBuf); var px = (x - u.x0 - TILE / 2) * 64, pz = (z - u.z0 - TILE / 2) * 64;
-      for (b = 0, at = 0; b < u.nb; b++) { for (r = u.bC[b * 2], inn = false, i = at; i < at + r; i++) { j = i * 16; if ((I[j + 1] > pz) !== (I[j + 3] > pz) && px < (I[j + 2] - I[j]) * (pz - I[j + 1]) / (I[j + 3] - I[j + 1]) + I[j]) inn = !inn; } at += r; if (inn) return { t: u, b: b, style: u.bI[b * 8], top: u.bH[b * 2 + 1] / 64 }; }
-    }
-    return null;
+    var t = C.at(x, z); if (!t) return null; var n = t.own[Math.floor(z - t.z0) * 256 + Math.floor(x - t.x0)]; if (!n) return null;
+    if (n < 32768) return { t: t, k: t.k, b: n - 1, style: t.bI[(n - 1) * 8], top: t.bH[(n - 1) * 2 + 1] / 64 };
+    var f = (n - 32768) * 3, k = (t.tx + t.from[f]) + '_' + (t.tz + t.from[f + 1]), u = C.tiles[k] || null, b = t.from[f + 2]; return { t: u, k: k, b: b, style: u ? u.bI[b * 8] : 0, top: u ? u.bH[b * 2 + 1] / 64 : C.height(x, z) };
   };
   var cuts = {};
-  C.cut = function (id, x, z, r) { cuts[id] = { x: x, z: z, r: r }; again(x, z, r); };
-  C.cutAt = function (id, x, z) { var o = C.building(x, z); if (!o) return false; cuts[id] = { k: o.t.k, b: o.b, x: x, z: z, r: 0 }; again(o.t.x0 + 128, o.t.z0 + 128, 0); return true; };
-  C.uncut = function (id) { var c = cuts[id]; if (!c) return; delete cuts[id]; if (c.k) { if (C.tiles[c.k]) ask(c.k); } else again(c.x, c.z, c.r); };
-  function again(x, z, r) { for (var k in C.tiles) { var t = C.tiles[k]; if (x + r > t.x0 && x - r < t.x0 + TILE && z + r > t.z0 && z - r < t.z0 + TILE) ask(k); } }
-  function cutsOf(t) { var l = [], ox = t[0] * TILE + TILE / 2, oz = t[1] * TILE + TILE / 2; for (var id in cuts) { var c = cuts[id]; if (c.k ? c.k === t[0] + '_' + t[1] : Math.abs(c.x - ox) < TILE / 2 + c.r && Math.abs(c.z - oz) < TILE / 2 + c.r) l.push({ x: c.x - ox, z: c.z - oz, r: c.r, b: c.k ? c.b : null }); } return l; }
+  C.cut = function (id, x, z, r) { cuts[id] = { x: x, z: z, r: r }; again(cuts[id]); };
+  C.cutAt = function (id, x, z) { var o = C.building(x, z); if (!o) return false; cuts[id] = { k: o.k, b: o.b }; again(cuts[id]); return true; };
+  C.uncut = function (id) { var c = cuts[id]; if (!c) return; delete cuts[id]; again(c); };
+  function again(c) { for (var k in C.tiles) if (touches(k, c)) ask(k); }
+  // does a cut change this tile: its own buildings, or a neighbour's that reaches into it (over.bin)
+  function touches(k, c) {
+    var t = list[k], ox = t[0] * TILE + TILE / 2, oz = t[1] * TILE + TILE / 2, O = OVER[k]; if (c.k ? c.k === k : Math.abs(c.x - ox) < TILE / 2 + c.r && Math.abs(c.z - oz) < TILE / 2 + c.r) return true; if (!O) return false;
+    for (var V = new DataView(O.buffer, O.byteOffset, O.byteLength), n = V.getUint16(0, true), o = 2; n > 0; n--) {
+      if (c.k ? V.getUint16(o + 2, true) === c.b && (t[0] + V.getInt8(o)) + '_' + (t[1] + V.getInt8(o + 1)) === c.k : Math.hypot(c.x - ox - V.getInt16(o + 4, true) / 8, c.z - oz - V.getInt16(o + 6, true) / 8) < c.r) return true;
+      o += 12 + V.getUint16(o + 10, true) * 3;
+    }
+    return false;
+  }
+  function cutsOf(t) {
+    var l = [], ox = t[0] * TILE + TILE / 2, oz = t[1] * TILE + TILE / 2;
+    for (var id in cuts) { var c = cuts[id]; if (c.k) { var q = list[c.k]; if (Math.abs(q[0] - t[0]) < 2 && Math.abs(q[1] - t[1]) < 2) l.push({ x: q[0] - t[0], z: q[1] - t[1], b: c.b }); } else if (Math.abs(c.x - ox) < TILE * 1.5 + c.r && Math.abs(c.z - oz) < TILE * 1.5 + c.r) l.push({ x: c.x - ox, z: c.z - oz, r: c.r, b: null }); }
+    return l;
+  }
   C.height = function (x, z) { var t = C.at(x, z); if (!t) return 0; var i = Math.floor(x - t.x0), j = Math.floor(z - t.z0); return t.h[j * 256 + i] / 64; };
 
   C.init = function () {
     C.root = new T.Group(); C.root.name = 'city'; C.root.matrixAutoUpdate = false; R.scene.add(C.root); C.reach = REACH[R.qname] || REACH.medium;
     W = [0, 1].map(function () { var w = new Worker('js/city/worker.js?v=' + VERSION); w.onmessage = done; return w; });
-    return fetch(DIR + 'tiles.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (l) { l.forEach(function (t) { list[t[0] + '_' + t[1]] = t; }); });
+    return Promise.all([fetch(DIR + 'tiles.json?v=' + VERSION).then(function (r) { return r.json(); }), new Promise(function (ok) { wait[0] = ok; W[0].postMessage({ id: 0, file: new URL(DIR + 'over.bin?v=' + VERSION, document.baseURI).href }); })]).then(function (q) {
+      q[0].forEach(function (t) { list[t[0] + '_' + t[1]] = t; }); if (!q[1]) return;
+      for (var V = new DataView(q[1]), o = 0; o < q[1].byteLength;) { var n = V.getUint32(o + 2, true); OVER[V.getInt8(o) + '_' + V.getInt8(o + 1)] = new Uint8Array(q[1], o + 6, n).slice(); o += 6 + n; }
+    });
   };
   function ask(k) {
     var t = list[k], id = ++ids; asked[k] = id; wait[id] = k; nAsk++;
-    W[id & 1].postMessage({ id: id, tx: t[0], tz: t[1], url: new URL(DIR + 't/' + k + '.bin?v=' + VERSION, document.baseURI).href, par: RP.Facade.PAR, cut: cutsOf(t) });
+    W[id & 1].postMessage({ id: id, tx: t[0], tz: t[1], url: new URL(DIR + 't/' + k + '.bin?v=' + VERSION, document.baseURI).href, par: RP.Facade.PAR, cut: cutsOf(t), over: OVER[k] });
   }
   function done(ev) {
-    var m = ev.data, k = wait[m.id]; delete wait[m.id]; nAsk--;
+    var m = ev.data, k = wait[m.id]; delete wait[m.id]; if (!m.id) { k(m.buf); return; } nAsk--;
     if (asked[k] !== m.id) return; delete asked[k];
     if (m.error) { C.failed = (C.failed || 0) + 1; list[k].wait = performance.now() + 4000; console.warn('tile', k, m.error); return; }
     if (C.tiles[k]) drop(C.tiles[k]);   // (fetched again, for a cut)
-    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, wallBuf: m.walls, meshes: [] };
+    var q = list[k], t = { k: k, tx: q[0], tz: q[1], x0: q[0] * TILE, z0: q[1] * TILE, h: m.h, hf: m.hf, own: m.own, from: m.from, kinds: m.kinds, props: m.props, txt: m.txt, nb: m.nb, bI: m.bI, bC: m.bC, bH: m.bH, wallBuf: m.walls, meshes: [] };
     var cx = t.x0 + TILE / 2, cz = t.z0 + TILE / 2, top = 4, i; for (i = 0; i < m.bH.length; i++) if (m.bH[i] / 64 > top) top = m.bH[i] / 64;
     t.top = top; var tall = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, top + 3, 170)), flat = new T.Box3(new T.Vector3(-170, -3, -170), new T.Vector3(170, 1, 170));
     var g = t.group = new T.Group(); g.position.set(cx, 0, cz); g.updateMatrix(); g.matrixAutoUpdate = false; g.name = 'tile ' + k;
@@ -67,12 +88,12 @@
     if (m.roofs.n) t.roofs = add(RP.Ground.roofs(m.roofs, tall));
     if (m.ground.n) t.ground = add(RP.Ground.ground(m.ground, flat));
     if (m.marks.n) t.marks = add(RP.Ground.marks(m.marks, flat));
-    C.root.add(g); g.updateMatrixWorld(true); C.tiles[k] = t; C.count++;
-    subs.tile.forEach(function (f) { f(t); });
+    C.root.add(g); g.updateMatrixWorld(true); C.tiles[k] = t; FLAT[slot(t.tx, t.tz)] = t; C.count++;
+    C.tell('tile', t);
   }
   function drop(t) {
-    subs.drop.forEach(function (f) { f(t); });
-    C.root.remove(t.group); t.meshes.forEach(function (o) { var g = o.geometry; g.deleteAttribute('position'); g.index = o === t.walls ? null : g.index; g.dispose(); }); delete C.tiles[t.k]; C.count--;
+    C.tell('drop', t);
+    C.root.remove(t.group); t.meshes.forEach(function (o) { var g = o.geometry; g.deleteAttribute('position'); g.index = o === t.walls ? null : g.index; g.dispose(); }); delete C.tiles[t.k]; FLAT[slot(t.tx, t.tz)] = null; C.count--;
   }
   function dist(k, x, z) { var t = list[k], dx = Math.max(t[0] * TILE - x, 0, x - (t[0] + 1) * TILE), dz = Math.max(t[1] * TILE - z, 0, z - (t[1] + 1) * TILE); return Math.hypot(dx, dz); }
   var last = 0;

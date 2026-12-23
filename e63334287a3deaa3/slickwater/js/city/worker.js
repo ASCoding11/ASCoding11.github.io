@@ -47,12 +47,14 @@ function half(v) {
 //   8 u16x4  y0 y1 main height, top height   20 u8x4  floor code, ground-floor code, floors, wall flags   28 u8x4  parapet (dm), run ends, number, wall seed
 // A run is a line of walls that carry straight on (a facade cut up by its neighbours' heights): windows are spaced over
 // the whole run, so they line up.
-// (a building that a hand-made one stands in for, D.cut, keeps its place in the list but gets no walls and no roof)
+// (a building that a hand-made one stands in for, D.cut, keeps its place in the list but gets no walls and no roof. A cut is one
+// building, { x, z: its tile from this one, b: its number }, or every building whose middle is in a circle, { x, z, r }, from this tile's middle)
+function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return true; } return false; }
 function skipped(t, D) {
   var S = null, at = 0, b, i; if (!D.cut || !D.cut.length) return null;
   for (b = 0; b < t.n_bI; b++) {
-    var n = t.bC[b * 2], x = 0, z = 0; for (i = at; i < at + n; i++) { x += t.wX[i * 4]; z += t.wX[i * 4 + 1]; } at += n; if (!n) continue; x = x / n * Q; z = z / n * Q;
-    for (i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b === b || (c.b == null && Math.hypot(c.x - x, c.z - z) < c.r)) { (S = S || {})[b] = 1; break; } }
+    var n = t.bC[b * 2], x = 0, z = 0; for (i = at; i < at + n; i++) { x += t.wX[i * 4]; z += t.wX[i * 4 + 1]; } at += n; if (!n) continue;
+    if (gone(D, 0, 0, b, x / n * Q, z / n * Q)) (S = S || {})[b] = 1;
   }
   return S;
 }
@@ -153,28 +155,40 @@ function marks(t) {
 }
 
 // ------------------------------------------------------------------ the height picture: 256 x 256, a metre a step, in half floats and in 1/64 m
-function heights(t, ground) {
-  var H = new Uint16Array(65536), rv = 0, ri = 0, r, j, x, z;
-  for (r = 0; r < t.n_rC; r++) {
-    var n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = t.rY[r];
+// (D.over: the roofs of the neighbours' buildings that reach into this tile, tools/city/over.js. cut: where a left-out building stood.
+// own: whose roof it is, the building's number + 1; from 32768 on it is a neighbour's: from[(own - 32768) * 3] is its tile, from this one, and its number)
+function heights(t, D) {
+  var H = new Uint16Array(65536), own = new Uint16Array(65536), from = [], cut = null, rv = 0, ri = 0, r = 0, h, e, j, x, z;
+  for (h = 0; h < t.n_bI; h++) for (e = 0; e < t.bC[h * 2 + 1]; e++, r++) {
+    var n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = t.rY[r], out = D.skip && D.skip[h]; if (out && !cut) cut = new Uint8Array(65536);
     for (j = 0; j < m; j += 3) {
       var a = (rv + t.rI[ri + j]) * 2, b = (rv + t.rI[ri + j + 1]) * 2, c = (rv + t.rI[ri + j + 2]) * 2;
       var ax = t.rX[a] * Q + 127.5, az = t.rX[a + 1] * Q + 127.5, bx = t.rX[b] * Q + 127.5, bz = t.rX[b + 1] * Q + 127.5, cx = t.rX[c] * Q + 127.5, cz = t.rX[c + 1] * Q + 127.5;
       var z0 = Math.max(0, Math.ceil(Math.min(az, bz, cz))), z1 = Math.min(255, Math.floor(Math.max(az, bz, cz)));
       for (z = z0; z <= z1; z++) {
-        var lo = 1e9, hi = -1e9;
-        var e = function (px, pz, qx, qz) { if ((pz <= z && qz >= z) || (qz <= z && pz >= z)) { if (Math.abs(qz - pz) < 1e-6) { lo = Math.min(lo, px, qx); hi = Math.max(hi, px, qx); } else { var k = px + (qx - px) * (z - pz) / (qz - pz); lo = Math.min(lo, k); hi = Math.max(hi, k); } } };
-        e(ax, az, bx, bz); e(bx, bz, cx, cz); e(cx, cz, ax, az);
-        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) if (H[z * 256 + x] < y) H[z * 256 + x] = y;
+        var lo = 1e9, hi = -1e9, p, q, y0, y1;
+        for (var s = 0; s < 3; s++) {
+          p = s === 0 ? ax : s === 1 ? bx : cx; y0 = s === 0 ? az : s === 1 ? bz : cz; q = s === 0 ? bx : s === 1 ? cx : ax; y1 = s === 0 ? bz : s === 1 ? cz : az;
+          if ((y0 <= z && y1 >= z) || (y1 <= z && y0 >= z)) { if (Math.abs(y1 - y0) < 1e-6) { lo = Math.min(lo, p, q); hi = Math.max(hi, p, q); } else { var w = p + (q - p) * (z - y0) / (y1 - y0); lo = Math.min(lo, w); hi = Math.max(hi, w); } }
+        }
+        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) cut[z * 256 + x] = 1; else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
       }
     }
     rv += n; ri += m;
   }
+  if (D.over) {
+    var O = D.over, V = new DataView(O.buffer, O.byteOffset, O.byteLength), o = 2;
+    for (r = V.getUint16(0, true); r > 0; r--) {
+      out = D.cut && D.cut.length && gone(D, V.getInt8(o), V.getInt8(o + 1), V.getUint16(o + 2, true), V.getInt16(o + 4, true) / 8, V.getInt16(o + 6, true) / 8); y = V.getUint16(o + 8, true); n = V.getUint16(o + 10, true); o += 12;
+      if (out && !cut) cut = new Uint8Array(65536); h = 32768 + from.length / 3; from.push(V.getInt8(o - 12), V.getInt8(o - 11), V.getUint16(o - 10, true));
+      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) cut[j] = 1; else if (H[j] < y) { H[j] = y; own[j] = h; } }
+    }
+  }
   var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) if (H[j]) F[j] = half(H[j] * Q);
-  return { h: H, f: F };
+  return { h: H, f: F, cut: cut, own: own, from: from };
 }
 
-// ------------------------------------------------------------------ what the ground is: 512 x 512, half a metre a step, the class at each (255: nothing drawn, water or under a building)
+// ------------------------------------------------------------------ what the ground is: 512 x 512, half a metre a step, the class at each (254: under a building, 255: water)
 function kinds(t) {
   var K = new Uint8Array(262144).fill(255), rv = 0, ri = 0, r, j, x, z, S = Q * 2;
   for (r = 0; r < t.n_gC; r++) {
@@ -197,6 +211,20 @@ function kinds(t) {
   return K;
 }
 
+// Where no ground is drawn there is a building or water. What no roof covers and is at least 2.5 m wide is water; narrower, it is a crack
+// between a wall and the sidewalk, which counts as part of the building.
+function solid(K, h, cut) {
+  var N = 512, n = N * N, A = new Uint8Array(n), B = new Uint8Array(n), i, x, z, run, v;
+  for (z = 0; z < N; z++) for (x = 0; x < N; x++) { i = z * N + x; if (K[i] !== 255) continue; v = (z >> 1) * 256 + (x >> 1); if (cut && cut[v]) K[i] = 3; else if (h[v]) K[i] = 254; else A[i] = 1; }
+  // shrink by 2 cells and grow back by 2 cells, along and then across (beyond the edge of the tile counts as more of the same)
+  function pass(from, to, step, line, want) {   // to = want wherever a cell of `want` is within 2 along the line
+    for (var l = 0; l < N; l++) { var o = l * line, last = -9; for (var k = 0; k < N + 2; k++) { if (k < N && from[o + k * step] === want) last = k; var c = k - 2; if (c >= 0) to[o + c * step] = k - last <= 4 ? want : 1 - want; } }
+  }
+  pass(A, B, 1, N, 0); pass(B, A, N, 1, 0); pass(A, B, 1, N, 1); pass(B, A, N, 1, 1);
+  for (i = 0; i < n; i++) if (K[i] === 255 && !A[i]) K[i] = 254;
+  return K;
+}
+
 // ------------------------------------------------------------------ props, sorted by kind: {kind: Float32Array of x y z yaw v1 v2}
 function props(t, ox, oz) {
   var out = {}, i = 0, n = t.n_pK;
@@ -211,11 +239,12 @@ function props(t, ox, oz) {
 
 self.onmessage = function (ev) {
   var m = ev.data;
+  if (m.file) { fetch(m.file).then(function (r) { if (!r.ok) throw 0; return gunzip(r); }).then(function (b) { self.postMessage({ id: m.id, buf: b }, [b]); }, function () { self.postMessage({ id: m.id, buf: null }); }); return; }
   fetch(m.url).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + m.url); return gunzip(r); }).then(function (buf) {
-    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G = ground(t), M = marks(t), H = heights(t), K = kinds(t), P = props(t, ox, oz);
-    m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m);
-    var bld = new Uint8Array(t.bI), msg = { id: m.id, walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
-    var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
+    var t = unpack(buf), ox = m.tx * 256 + 128, oz = m.tz * 256 + 128, W, R, G = ground(t), M = marks(t), P = props(t, ox, oz), H, K;
+    m.skip = skipped(t, m); W = walls(t, m); R = roofs(t, m); H = heights(t, m); K = solid(kinds(t), H.h, H.cut);
+    var bld = new Uint8Array(t.bI), msg = { id: m.id, walls: W, roofs: R, ground: G, marks: M, h: H.h, hf: H.f, own: H.own, from: H.from, kinds: K, props: P, txt: t.txt, nb: t.n_bI, bI: bld, bC: t.bC, bH: t.bH };
+    var tr = [W, R.v, R.i.buffer, G.v, G.i.buffer, M.v, M.i.buffer, H.h.buffer, H.f.buffer, H.own.buffer, K.buffer, bld.buffer, t.bC.buffer, t.bH.buffer]; for (var k in P) tr.push(P[k].buffer);
     self.postMessage(msg, tr);
   }).catch(function (e) { self.postMessage({ id: m.id, error: String(e && e.message || e) }); });
 };
