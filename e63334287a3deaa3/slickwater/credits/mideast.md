@@ -102,3 +102,11 @@ Third round, compared with aerial photographs (NAIP, U.S. Department of Agricult
 - New from them: **300 East 59th** (dark glass between pale ribs), **301 East 48th**, **300 East 46th**, **846, 820, 806 and 866 Second**, **966 and 995 First**, **405 East 55th**. Colour, ribs, rows of windows and setbacks were seen; the number of windows in a bay, the entrances and the street floors are ours.
 - Corrected: 250 East 53rd and 300 East 54th (paler brick), 310 East 53rd (a stone base with separate windows), 245 and 400 East 54th (less dark), 300 East 55th (grey, not blue), 400 East 51st (yellowish stone, tall piers), 959 First (browner), 200 East 58th (paler base).
 - Too blurred to judge below about the tenth floor on Madison and Lexington; west sides of the avenues only from roofs and colour.
+
+Fourth round, the same photographs, now also the 2022 flight, in which the fronts that look east stand in the sun. Forty-two more avenue buildings: **801, 825, 828, 884, 956, 963 and 1076 Second**, 249 East 48th; **865, 871, 939 and 989 First**, 333 East 56th, 340 and 317 East 57th; **760 and 935 Third**, 155 East 50th, 157 East 57th; **437, 451, 517, 667, 687, 695 and 722 Lexington**, 140 East 46th, 135 East 54th, 136 East 55th and 56th, 130 East 59th; **346, 360, 366, 418, 424, 425, 485, 500, 507, 551 and 592 Madison**.
+
+- Seen: colour and shade, steps, whether a front has stripes, bands or separate windows, the green hipped roofs on 437 Lexington and 551 Madison.
+- Ours: windows in a bay, their exact size, floor heights, all street floors, and the stone foot under the offices of the 1920s (usual for their kind, not seen: the photographs do not reach that low).
+- Not seen well, so the least sure: 507 and 485 Madison, 828 and 884 Second, 340 East 57th.
+- Missing: ornament (cornices, arches, carved panels, balconies) on all of them.
+- 600 Lexington is still the ordinary building: the photographs show a pale narrow tower with cut corners, and no more.
