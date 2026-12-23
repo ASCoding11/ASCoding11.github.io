@@ -411,7 +411,7 @@
         g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.floor.p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.floor.uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(o.floor.c, 3)); g.setIndex(o.floor.i);
         m = floorMats[o.R.floor] || (floorMats[o.R.floor] = new T.MeshBasicMaterial({ map: floorTexture(o.R.floor), vertexColors: true })); add(o, new T.Mesh(g, m), 'floor', o.floor.i.length / 3);
       }
-      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint); add(o, m, 'things', o.kit.tris()); stats.propTris += o.kit.tris(); stats.meshes++; }
+      if (o.kit.tris()) { m = o.kit.mesh(null, o.style.tint, o.from); add(o, m, 'things', o.kit.tris()); stats.propTris += o.kit.tris(); stats.meshes++; }
       if (o.glass.tris()) add(o, o.glass.mesh('glass'), 'glass', o.glass.tris());
       if (o.glow.i.length) { g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(o.glow.p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(o.glow.c, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.glow.uv, 2)); g.setIndex(o.glow.i); m = new T.Mesh(g, glowMat); m.renderOrder = 2; add(o, m, 'glow', o.glow.i.length / 3); }
       scene.add(o.group);
