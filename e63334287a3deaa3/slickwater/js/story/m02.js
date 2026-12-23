@@ -69,7 +69,7 @@
           var cole = function () { K.person(mm, 'cole', K.spot('law.cole', LAW, 8, 5.5), 'guest'); K.use(mm, 'cole', K.spot('law.cole', LAW, 8, 4.5), 'Deliver the soup', 0.6, function () {
             K.say(mm, 'cole', { then: function () { K.say(mm, 'invite', { then: function () { mm.seen = true; } }); } }); }); tip(mm, 3, K.spot('law.tip', LAW, 12, 5));
             K.use(mm, 'card', K.spot('law.card', LAW, 10, 4.2), 'Take the invitation', 0.8, function () { T.set('tookinvite'); }); };
-          K.say(mm, 'law', { then: function () { K.say(mm, 'doctor', { do: { jonah: function () { mm.by = null; K.gone(mm, 'guard'); K.gone(mm, 'guard1'); K.face(K.person(mm, 'jonah', K.spot('law.in', LAW, -2, 4))); }, crash: function () { RP.emit('broke', { kind: 'vase', pos: K.spot('law.in', LAW, -2, 4), by: null }); } }, then: cole }); } });
+          K.say(mm, 'law', { then: function () { K.say(mm, 'doctor', { do: { jonah: function () { K.face(K.person(mm, 'jonah', K.spot('law.in', LAW, -2, 4))); }, crash: function () { RP.emit('broke', { kind: 'vase', pos: K.spot('law.in', LAW, -2, 4), by: null }); } }, then: cole }); } });
         },
         check: function (mm) { return mm.seen; } },
 
@@ -91,17 +91,17 @@
 
       { id: 'chair', sights: false, text: '', at: null,
         enter: function (mm) {
-          var p = RP.G.player, c = chair(0.12, 0); shop(mm); mm.by = null; mm.shaved = false; T.hush(); K.wantedOff(); K.patrol(false); K.lock(true); p.pos.x = c.x; p.pos.z = c.z; p.yaw = c.yaw; sit();
+          var p = RP.G.player, c = chair(0.12, 0); shop(mm); mm.by = null; mm.shaved = false; T.hush(); K.wantedOff(); K.patrol(false); K.lock(true); mm.seated = c; sit();
           K.face(mm.men.winnie, c); mm.look = 0.12;
           K.say(mm, 'towel', { do: {
             towel: function () { K.dark(-0.86); },
             run: function () { K.gone(mm, 'guard'); K.gone(mm, 'guard1'); K.face(K.person(mm, 'guard', { x: 1412.6, z: 4733.4 }, 'guard'), c); K.face(K.person(mm, 'guard1', { x: 1414.6, z: 4734.6 }, 'guard'), c); },
             gone: function () { mm.by = [{}, {}]; }, light: function () { K.dark(0); },
-            jonah: function () { mm.by = null; K.gone(mm, 'guard'); K.gone(mm, 'guard1'); K.face(K.person(mm, 'jonah', chair(2.6, -1.8))); if (p.actor && p.actor.act) p.actor.act(null); },
+            jonah: function () { mm.by = mm.seated = null; K.gone(mm, 'guard'); K.gone(mm, 'guard1'); K.face(K.person(mm, 'jonah', chair(2.6, -1.8))); if (p.actor && p.actor.act) p.actor.act(null); },
             done: function () { mm.shaved = true; }
           } });
         },
-        check: function (mm, dt) { runby(mm, dt); if (mm.look > 0 && (mm.look -= dt) <= 0 && RP.Cam && RP.Cam.reset) { RP.Cam.reset(RP.G.player); RP.Cam.yaw = DOY.yaw + 2.75; sit(); }   // (from the street: the chair, Winnie and her pole)
+        check: function (mm, dt) { runby(mm, dt); var c = mm.seated, p = RP.G.player; if (c) { p.pos.x = c.x; p.pos.z = c.z; p.yaw = c.yaw; sit(); } if (mm.look > 0 && (mm.look -= dt) <= 0 && RP.Cam && RP.Cam.reset) { RP.Cam.reset(RP.G.player); RP.Cam.yaw = DOY.yaw + 2.75; }   // (from the street: the chair, Winnie and her pole)
           if (!mm.shaved) return false; K.lock(false); K.patrol(true); return true; } },
 
       { id: 'end', text: '', enter: function (mm) { K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { return mm.over; } }

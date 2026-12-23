@@ -52,6 +52,7 @@
     'Lose them round the bend in Doyers Street': 'Piérdelos en la curva de la calle Doyers',
     'Chinatown. The street turns where nobody can see it coming.': 'En Chinatown. La calle dobla donde nadie se lo espera.',
     'Sit down': 'Sentarte',
+    'Bastion': 'Bastion',
     'Lose the jacket and walk, or run and be quick about it.': 'Quítate la chaqueta y camina, o corre y que sea rápido.',
     'Still hot: all three on time': 'Todavía caliente: los tres a tiempo',
     'Nobody: walked out unseen': 'Nadie: saliste sin que te vieran',
