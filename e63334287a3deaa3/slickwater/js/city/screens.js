@@ -230,10 +230,12 @@
     var f = R.camera.position, i, j, e = 1 - Math.exp(-dt * 3); if (!(RP.Sky.lampK > 0.03)) return;
     for (i = 0; i < S.groups.length; i++) {
       var g = S.groups[i], d = Math.hypot(g.x - f.x, g.z - f.z); var R1 = g.wide ? 118 : 92; if (d > R1) continue; var c = [0, 0, 0]; for (j = 0; j < g.s.length; j++) { S.colour(g.s[j][0], now, _c); var w = g.s[j][1]; c[0] += _c[0] * w; c[1] += _c[1] * w; c[2] += _c[2] * w; }
-      if (!g.on) { g.on = 1; g.c = c; } else for (j = 0; j < 3; j++) g.c[j] += (c[j] - g.c[j]) * e; var k = g.k * RP.M.clamp((R1 - d) / 25, 0, 1) * S.pour; RP.Night.spot(g.x, g.y, g.z, g.r, g.c[0] * k, g.c[1] * k, g.c[2] * k);
+      if (!g.on) { g.on = 1; g.c = c; } else for (j = 0; j < 3; j++) g.c[j] += (c[j] - g.c[j]) * e; var k = g.k * RP.M.clamp((R1 - d) / 25, 0, 1) * S.pour; 
+      // a wall of light mixes on its way down: a third of its colour goes to white, and no pool is brighter than 2 (white cars burn out)
+      var m = (g.c[0] + g.c[1] + g.c[2]) / 3, r = (g.c[0] * 0.65 + m * 0.35) * k, gr = (g.c[1] * 0.65 + m * 0.35) * k, b = (g.c[2] * 0.65 + m * 0.35) * k, q = Math.min(1, 2 / Math.max(r, gr, b, 0.001)); RP.Night.spot(g.x, g.y, g.z, g.r, r * q, gr * q, b * q);
     }
   }
-  S.pour = 2.1;
+  S.pour = 1.8;
 
   // ------------------------------------------------------------------ in the game
   function story() { var d = (RP.save && RP.save.story || {}).done || {}, add = []; for (var k in S.JOIN) if (d[k]) add.push(adOf[S.JOIN[k]]); var key = add.join(); if (key === S.told) return; S.told = key; S.list.forEach(function (s) { if (s.kind !== 0 || !s.ids || s.o.own) return; s.ads = s.ids.slice(); add.forEach(function (a, i) { if (s.ads.length < NW) s.ads.push(a); else s.ads[(s.i + i * 3) % NW] = a; }); fill(s); }); Un.tSd.value.needsUpdate = true; }
