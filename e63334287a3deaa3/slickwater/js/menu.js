@@ -116,6 +116,8 @@
   }
 
   Mn.open = curScreen; Mn.back = goBack; Mn.pad = menuPad; Mn.map = openMap; Mn.pauseText = pauseText; Mn.offer = offer; Mn.build = buildMenus;
+  // a finished job's medals, for the card in the street: what each is called, and whether you have it
+  Mn.medals = function (id) { return ((RP.missions.list[id] || {}).medals || []).map(function (m) { return '<span' + (wonOf(id, m) ? ' class="on"' : '') + '>' + medal(wonOf(id, m)) + esc(RP.t(m.text).split(': ')[0]) + '</span>'; }).join(''); };
 
   // ------------------------------------------------------------------ Controls
   // [action, words, more words]; '=' in front: fixed, with what is printed on it

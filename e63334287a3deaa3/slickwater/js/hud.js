@@ -170,8 +170,10 @@
     H._dev = RP.In.lastDevice; var o = H.obj; if (!o.raw || typeof o.raw === 'string') return;
     o.sub = H.say(o.raw); txt(H.el.objective.children[2], again(o.sub)); o.hintT = Math.max(o.hintT, 6); cls(H.el.objective, 'calm', false);
   }
+  var ended = ''; RP.on('mission', function (id, what) { ended = what === 'done' ? id : ''; });
   H.card = function (kicker, title, place, secs) {
     var c = H.el.card; H.cardWas = [kicker || '', title || '', place || '']; H.cardWas.forEach(function (w, i) { txt(c.children[i], again(w)); });
+    c.children[3].innerHTML = ended ? RP.Menu.medals(ended) : ''; cls(c, 'done', !!ended); ended = '';   // (a job that is done shows its medals, at the wheel as well)
     cls(c, 'on', true); H.cardT = secs || 5;
   };
   function renderSubs() {

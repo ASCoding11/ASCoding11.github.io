@@ -168,7 +168,8 @@ kbd{font:600 15px/1.2 var(--f);background:rgba(238,240,236,.13);border-radius:3p
 #wLoad{height:3px;width:120px;margin-top:8px;background:var(--lamp);transform-origin:right;transform:scaleX(0)}
 #speed{position:absolute;right:calc(var(--r) - 6px);bottom:calc(var(--b) - 10px);width:168px;height:140px;opacity:0;transition:opacity .3s} #speed.on{opacity:1}
 #feed{position:absolute;right:var(--r);bottom:calc(var(--b) + 176px);text-align:right;font:500 17px/1.5 var(--f)} #feed div{animation:slip .2s} #feed .out{opacity:0;transition:opacity .4s} @keyframes slip{from{opacity:0;transform:translateX(14px)}}
-body.driving #card{opacity:0;transition:none}
+body.driving #card:not(.done){opacity:0;transition:none}
+#card div{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;max-width:560px} #card.on div{transition-delay:.45s} #card div:empty{display:none} #card div span{display:flex;align-items:center;gap:8px;font-size:17px;color:rgba(238,240,236,.72);transform:none;opacity:1} #card div span.on{color:#fff}
 /* lower middle */
 #callout{position:absolute;left:0;right:0;top:min(64%,calc(50% + 56px));text-align:center;font:600 19px/1.2 var(--f);opacity:0;transition:opacity .2s} #callout.on{opacity:1}
 #prompt{display:flex;justify-content:center;align-items:center;gap:10px;font:600 19px/1 var(--f);opacity:0;transition:opacity .15s} #prompt.on{opacity:1} #prompt kbd,#choice kbd{font-size:17px;padding:6px 11px;background:var(--chalk);color:var(--night);text-shadow:none} kbd.pad{border-radius:50%;min-width:32px;padding:8px 5px!important} #prompt kbd:not(:first-child){margin-left:18px}
@@ -330,3 +331,6 @@ body.inmenu #radioTag,body.inmenu #radioBtn{display:none!important}
 /* Jobs on a phone: upright the list stands over the chosen one, sideways they stand side by side */
 @media (max-width:760px){ .jobs{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(120px,1fr) auto} .shead{flex-wrap:wrap;gap:4px 16px} .shead p{margin:0;flex-basis:100%;font-size:15px} #jobPick{border-top:1px solid var(--lamp);padding-top:16px;max-height:56vh} #jobName{font-size:32px;margin-bottom:8px} #jobWhat{font-size:16px;line-height:1.5} #jobMedals{margin:16px 0;gap:9px} #jobMedals li{font-size:15px;gap:10px} .mcard{min-height:52px} .mcard b{font-size:19px} }
 @media (max-height:520px) and (min-width:560px){ .jobs{gap:0 32px} .mcard{min-height:46px;grid-template-columns:34px minmax(0,1fr) auto} .mcard b{font-size:17px} .mcard .mnum{font-size:16px} .medal{width:18px;height:18px} #jobKind{font-size:15px} #jobName{font-size:27px;margin:0 0 5px} #jobWhat{font-size:15px;line-height:1.4} #jobMedals{margin:10px 0;gap:6px} #jobMedals li{font-size:14px;line-height:1.35;gap:9px} #jobMedals .medal{width:19px;height:19px} }
+/* a job done at the wheel: on a sideways phone the card stands beside the speed, and the radio's strip waits */
+@media (max-height:520px){ body.touch.driving #card.done{margin-left:112px} }
+body:has(#card.done.on) #radioTag{opacity:0!important}
