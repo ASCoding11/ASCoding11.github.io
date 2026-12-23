@@ -114,7 +114,9 @@
     var i, t, p, k, f, sum = 0, wrong = 0, there = 0, n = 0, got = c.count.map(function () { return 0; }), off = c.shapes.map(function () { return 0; }), worst = null;
     for (i = 0; i < c.paint.length; i++) { p = c.paint[i]; if (!p) continue; t = c.want[i]; f = c.fits[p - 1][t]; if (f > 0.99) got[t]++; if (f) sum += c.weigh[t] * f; else { wrong += c.weigh[t]; off[c.shape[i]]++; } }
     for (k = 0; k < got.length; k++) if (c.count[k]) { n++; there += Math.min(1, got[k] / c.count[k] / THERE); }
-    there = n ? there / n : 0; c.all = there > 0.8 || sum < ENOUGH; c.like = clamp(sum * 1.04 * there - WRONG * wrong, 0, 1);
+    there = n ? there / n : 0; c.all = there > 0.8 || sum < ENOUGH; sum *= there; k = ENOUGH / 1.04; if (sum > 0.9995) sum = 1;
+    // a little generous up to the pass mark, and all of it only when nothing is left blank
+    c.like = clamp((sum < k ? sum * 1.04 : ENOUGH + (sum - k) / (1 - k) * (1 - ENOUGH)) - WRONG * wrong, 0, 1);
     c.shapes.forEach(function (s, k) { if (off[k] > s.n * 0.5 && s.n > c.paint.length * 0.012 && (!worst || s.n > worst.n)) worst = s; }); c.flaw = worst ? part(c, worst) : '';
     c.holds = Math.round(clamp(60 + 110 * Math.pow(clamp((c.like - ENOUGH) / (1 - ENOUGH), 0, 1), 1.2) - 45 * Math.min(1, c.over / (c.sw * c.sh)), 25, 170)); return c.like;
   }
@@ -144,9 +146,10 @@
   function fill(c, x, y, ink) {
     var W = c.W, H = c.H, i = clamp(Math.floor(y), 0, H - 1) * W + clamp(Math.floor(x), 0, W - 1), k = c.target[i], was = new Uint8Array(W * H), pile = [i], g = c.canvas.getContext('2d'), im = g.getImageData(0, 0, W, H), d = im.data, z, v; if (ink === undefined) ink = k; var col = c.cols[ink]; was[i] = 1;
     while (pile.length) {
-      i = pile.pop(); x = i % W; y = (i - x) / W; v = ((i * 7919) % 13) - 6 + Math.sin((x + y * 2.2) * 0.35) * 6; d[i * 4] = col[0] + v; d[i * 4 + 1] = col[1] + v; d[i * 4 + 2] = col[2] + v; if (x % STEP === 1 && y % STEP === 1) { z = (y - 1) / STEP * c.sw + (x - 1) / STEP; c.paint[z] = ink + 1; }
+      i = pile.pop(); x = i % W; y = (i - x) / W; v = ((i * 7919) % 13) - 6 + Math.sin((x + y * 2.2) * 0.35) * 6; d[i * 4] = col[0] + v; d[i * 4 + 1] = col[1] + v; d[i * 4 + 2] = col[2] + v;
       if (x && !was[i - 1] && c.target[i - 1] === k) { was[i - 1] = 1; pile.push(i - 1); } if (x < W - 1 && !was[i + 1] && c.target[i + 1] === k) { was[i + 1] = 1; pile.push(i + 1); } if (y && !was[i - W] && c.target[i - W] === k) { was[i - W] = 1; pile.push(i - W); } if (y < H - 1 && !was[i + W] && c.target[i + W] === k) { was[i + W] = 1; pile.push(i + W); }
     }
+    for (z = y = 0; y < c.sh; y++) for (x = 0; x < c.sw; x++, z++) if (was[Math.min(H - 1, y * STEP + 1) * W + Math.min(W - 1, x * STEP + 1)]) c.paint[z] = ink + 1;      // the same spots the wanted colours were read at, the last row and column too
     g.putImageData(im, 0, 0); return ink;
   }
   // a tap: the shape under it in that colour, and, if it is the right one, the little shapes (SMALL) that still want the same, so nobody hunts for specks
@@ -210,7 +213,7 @@
   function title() { $('eTitle').textContent = ART.title(cur.id); }
   function tell() {
     fine(cur); wash(); show(); var n = Math.floor(cur.like * 100 + 0.001); if (n + cur.flaw === seen) return; seen = n + cur.flaw; var ok = cur.like >= ENOUGH; $('eLike').textContent = n + '%'; $('eBar').style.transform = 'scaleX(' + n / 100 + ')'; box.classList.toggle('ok', ok); $('eDone').disabled = !ok; $('eDone').textContent = ok ? 'Done' : 'Keep painting';
-    $('eHold').textContent = cur.flaw ? flaw(cur.flaw) : L.t(ok ? 'It will hold for about {n} s.' : n > 15 && !cur.all ? 'Some colours are still missing.' : 'Pick a colour, then tap the shaded shapes.').replace('{n}', Math.round(cur.holds / 5) * 5); $('eHold').classList.toggle('off', !!cur.flaw);
+    $('eHold').textContent = cur.flaw ? flaw(cur.flaw) : L.t(ok ? 'It will hold for about {n} s.' : n > 15 && !cur.all ? 'Some colours are still missing.' : 'Pick a colour, then tap the shaded shapes.').replace('{n}', Math.round(cur.holds * (WP.easel.lasts || 1) / 5) * 5); $('eHold').classList.toggle('off', !!cur.flaw);
   }
   function tabs() {
     var t = $('eTabs'); while (t.firstChild) t.removeChild(t.firstChild); t.hidden = list.length < 2; $('easel').classList.toggle('many', list.length > 1);

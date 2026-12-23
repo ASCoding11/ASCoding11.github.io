@@ -39,7 +39,7 @@ window.WP_PREVIEW = true;
      (--ox) is the danger colour, kept for the guards. Each gallery has one wall colour of its own, so a room is known at a
      glance (WP.MAP.PAL in js/map.js names every building colour; the furniture's are in js/props.js).
   3. Shape language: round and chunky, like a vinyl toy. One soft, slightly squared body, widest at the hips, with the head
-     rising out of it; thick smooth arms with mitten hands; short legs, small shoes. Visitors wear plain clothes. Panels
+     rising out of it; thick smooth arms with mitten hands; legs about two fifths of the height, with knees that bend; small shoes. Visitors wear plain clothes. Panels
      and buttons have the same soft corners.
   4. Lighting: smooth and soft, from one warm key light, with a little shine and no lines drawn round anything. Walls and
      floors are flat colour with painted-in shade where they meet, and painted pools of lamplight and window light.
@@ -125,6 +125,7 @@ window.WP_PREVIEW = true;
     <header><div class="mark"><b data-noi18n>Wet Paint</b></div><div id="sides" role="group" aria-label="Which side are you on?"><button type="button" id="sideThief">Thief</button><button type="button" id="sideGuard">Guard</button></div><button type="button" data-mute>Sound on</button><div data-lang-toggle></div></header>
     <h1 id="cardT"></h1><p id="cardS"></p>
     <div class="lvl"><span id="lvlH">Level</span><div id="levels" role="group" aria-labelledby="lvlH"></div><p id="lvlT"></p></div>
+    <p id="twist" hidden data-noi18n></p>
     <div id="cardPics"></div>
     <dl class="sum"><div><dt>Time</dt><dd id="sTime" data-noi18n></dd></div><div><dt id="sWhat">Fakes noticed</dt><dd id="sSeen" data-noi18n></dd></div><div><dt id="sBestT">Best for all three</dt><dd><span id="sBest" data-noi18n></span> <em id="sNew">New best</em></dd></div></dl>
     <ol class="how thief">
@@ -187,6 +188,7 @@ window.WP_PREVIEW = true;
 <script src="js/parts.js"></script>
 <script src="js/paint.js"></script>
 <script src="js/fake.js"></script>
+<script src="js/twists.js"></script>
 <script src="js/rogues.js"></script>
 <script src="js/guide.js"></script>
 <script src="js/heist.js"></script>
