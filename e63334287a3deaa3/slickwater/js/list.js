@@ -70,6 +70,7 @@
       city/parks/railyard
       city/parks/central
       city/parks/zoo
+      city/parks/reservoir
       city/parks/memorial
       city/parks/through
       city/parks/piers
@@ -218,6 +219,7 @@
       traffic
       peds
       spots
+      outings
       police
       events
       es/life`,
@@ -240,6 +242,7 @@
       rooms/bodyshop
       rooms/hardware
       rooms/station
+      rooms/tower
       es/rooms`,
 
     yards: `
@@ -260,10 +263,12 @@
       sets/landings
       sets/westpads
       sets/sights
+      sets/terminal
       sets/under
       sets/wedding
       city/yards
       city/rooftops
+      city/boards
       city/riverside
       city/edges
       city/play

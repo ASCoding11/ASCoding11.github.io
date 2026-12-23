@@ -13,13 +13,13 @@ const R = {}, S = async (n, s, f) => { await ev(() => { RP.emit('speech', false)
 await ev(() => { const P = RP.G.player; RP.Radio.tune('off'); window.__veh = P.vehicle; P.vehicle = null; });      // (the story starts at the wheel with the radio on; these are on foot)
 await S('standing in the street', 7, () => { RP.Music.start(); RP.Music.force = 0; });      // (without music)
 await S('a job on foot', 6, () => { RP.emit('mission', 'x', 'start'); RP.Music.force = 0; });
-await S('somebody speaks 4 m away', 5, () => { const q = RP.G.player.pos; let n = 0; return t => { if (t > n * 1.6) { n++; RP.Audio.say(['police.stop', 'crowd.bump', 'police.hands'][n % 3], { who: n, pos: { x: q.x + 4, y: q.y + 1.6, z: q.z } }); } }; });
+await S('somebody speaks 4 m away', 5, () => { const q = RP.G.player.pos; let n = 0; return t => { if (t > n * 1.6) { n++; RP.Audio.say(['police.stop', 'crowd.bump', 'police.on'][n % 3], { who: n, pos: { x: q.x + 4, y: q.y + 1.6, z: q.z } }); } }; });
 await S('hunted on foot', 6, () => { RP.Music.force = 1; });
 await S('a gunfight with the chase music', 7, () => { RP.Music.force = 2; const q = RP.G.player.pos; let i = 0; return t => { i++; if (i % 6 < 4) { RP.Audio.shot('pistol', null, { own: true }); RP.Audio.impact('stone', { x: q.x + 12, y: 1, z: q.z }); } else RP.Audio.shot('smg', { x: q.x + 18, y: 1.4, z: q.z + 5 }); }; });
 await ev(() => { RP.Music.force = 0; RP.emit('mission', 'x', 'quit'); RP.G.player.vehicle = window.__veh; RP.Radio.tune('off'); }); await p.waitForTimeout(1500);
 await S('sitting in a car, radio off', 5, () => {});
-const tune = async id => { await ev(async id => { const P = RP.G.player; RP.Radio.tune(id); for (let i = 0; i < 16; i++) { RP.Radio.step(0.25, P.vehicle || null, P.pos); await new Promise(r => setTimeout(r, 250)); } }, id); };      // (a station takes a moment to come in)
-await tune('base'); await S('sitting in a car, radio on', 9, () => {});
+const tune = async (id, n) => { await ev(async ([id, n]) => { const P = RP.G.player; RP.Radio.tune(id); for (let i = 0; i < (n || 16); i++) { RP.Radio.step(0.25, P.vehicle || null, P.pos); await new Promise(r => setTimeout(r, 250)); } }, [id, n]); };      // (a station takes a moment to come in)
+await tune('base', 120); await S('sitting in a car, radio on', 14, () => {});
 await tune('desk'); await S('the news in a car', 6, () => {});
 ok('ordinary play is between -20 and -34', ['standing in the street', 'a job on foot', 'hunted on foot', 'sitting in a car, radio on', 'the news in a car'].every(k => R[k] < -20 && R[k] > -34));
 ok('a fight stands out by 6 or more', R['a gunfight with the chase music'] - R['standing in the street'] >= 6); ok('the radio is over the engine', R['sitting in a car, radio on'] - R['sitting in a car, radio off'] > 3);

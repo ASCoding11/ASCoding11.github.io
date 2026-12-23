@@ -65,7 +65,7 @@
 
   // ------------------------------------------------------------------ nets
   // iA: foot of its left end, yaw · iB: width, height, type, colour · iC: lean and which way (when knocked down), bulge (m), seed
-  Y.NET = { link: 0, cloth: 1, razor: 2, barb: 3, orange: 4, tennis: 5, goal: 6, debris: 7, rope: 8, iron: 9 };
+  Y.NET = { link: 0, cloth: 1, razor: 2, barb: 3, orange: 4, tennis: 5, goal: 6, debris: 7, rope: 8, iron: 9, grid: 10 };
   var nets = Y.nets = new Layer('yard-nets', 240), paints = Y.paints = new Layer('yard-paint', 170), slabs = Y.slabs = new Layer('yard-slabs', 900);   // slabs: whole surfaces, seen from far
   function netMat() {
     return lit('yard-net', { side: T.DoubleSide }, ['void part(){ vec2 e = position.xy; vT = vec4(iB.z, iC.w, iB.xy); vQ = vec4(e * iB.xy, 0.0, 0.0); vCol = u24(iB.w); vCol *= vCol;',
@@ -80,6 +80,7 @@
       'else if (t == 4) { vec2 g = vec2(grid(q.x, 0.062, 0.020, w), grid(q.y, 0.090, 0.024, w)); a = 1.0 - (1.0 - g.x) * (1.0 - g.y); a = max(a, step(abs(q.y - h * 0.97), 0.03)); }',
       'else if (t == 5) { a = 1.0 - (1.0 - grid(q.x, 0.045, 0.0045, w)) * (1.0 - grid(q.y, 0.045, 0.0045, w)); c = vec3(0.02); if (q.y > h - 0.065) { a = 0.97; c = vec3(0.62); } }',
       'else if (t == 6 || t == 8) { float p = t == 6 ? 0.11 : 0.25, e = t == 6 ? 0.006 : 0.022; a = 1.0 - (1.0 - grid(q.x + sin(q.y * 9.0) * 0.008, p, e, w)) * (1.0 - grid(q.y + sin(q.x * 7.0) * 0.01, p, e, w)); }',
+      'else if (t == 10) a = 1.0 - (1.0 - grid(q.x, 0.115, 0.034, W2.x)) * (1.0 - grid(q.y, 0.115, 0.034, W2.y));',
       'else if (t == 9) { a = grid(q.x, 0.125, 0.016, w) * step(q.y, h - 0.02); float r = min(abs(q.y - h * 0.10), abs(q.y - h + 0.09)); a = max(a, ln(r, 0.034, w)); a = max(a, grid(q.x, 2.0, 0.05, w)); }',
       'else { float s = grid(q.x, 2.4, 0.04, W2.x) + grid(q.y, 1.9, 0.05, W2.y); a = 0.80 + 0.18 * s; c *= 0.75 + 0.45 * vn(q * vec2(0.6, 0.35) + vT.y * 3.0) + 0.25 * s; }',
       'float far = length(vFogDir); a *= 1.0 - smoothstep(200.0, 240.0, far); if (a < 0.01) discard; diffuseColor = vec4(c, min(a, 1.0));'].join('\n'));
