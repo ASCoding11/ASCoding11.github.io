@@ -713,5 +713,93 @@
 180,
 14
 ]
+},
+{
+"area": "midtown west",
+"name": "Red steps, Duffy Square",
+"at": [
+-22,
+1.7,
+-88,
+-6,
+14
+]
+},
+{
+"area": "midtown west",
+"name": "Times Square, downtown from 45th",
+"at": [
+4,
+1.7,
+75,
+172,
+14
+]
+},
+{
+"area": "midtown west",
+"name": "44th Street, the theatres",
+"at": [
+-140,
+1.7,
+72,
+-90,
+10
+]
+},
+{
+"area": "midtown west",
+"name": "45th Street, the theatres",
+"at": [
+-202,
+1.7,
+-13,
+186,
+14
+]
+},
+{
+"area": "midtown west",
+"name": "42nd Street, west from Seventh",
+"at": [
+-60,
+1.7,
+238,
+-88,
+10
+]
+},
+{
+"area": "midtown west",
+"name": "Bus terminal and the green tower",
+"at": [
+-262,
+1.7,
+215,
+-150,
+14
+]
+},
+{
+"area": "midtown west",
+"name": "The split hotel",
+"at": [
+-300,
+30,
+130,
+130,
+20
+]
+},
+{
+"area": "midtown west",
+"name": "The newspaper tower",
+"at": [
+-296,
+40,
+430,
+20,
+18
+]
 }
 ]
