@@ -86,6 +86,7 @@
   var turned = 0;
   function dial(el) { var L = focusables($('title')), i = L.indexOf(el); if (i < 0) return; var want = -36 * i, d = ((want - turned) % 360 + 540) % 360 - 180; turned += d; $('dialG').style.transform = 'rotate(' + turned + 'deg)'; }
   function buildMenus() {
+    edges();
     offer(); listJobs();
     $('btnGoOn').onclick = function () { Game().play('load'); };
     $('btnPlay').onclick = function () { if (Game().saved() && !sure) { sure = true; $('btnPlay').textContent = RP.t('Start over? Press again'); return; } Game().play('new'); };
@@ -116,6 +117,9 @@
   }
 
   Mn.open = curScreen; Mn.back = goBack; Mn.pad = menuPad; Mn.map = openMap; Mn.pauseText = pauseText; Mn.offer = offer; Mn.build = buildMenus;
+  // a list that goes on below its edge says so (the class fades it out there)
+  function goesOn(el) { el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 6); }
+  function edges() { document.querySelectorAll('.sheet.tall>.body, #wearRows').forEach(function (el) { var f = function () { goesOn(el); }; el.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(el); new MutationObserver(f).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); }); }
   // a finished job's medals, for the card in the street: what each is called, and whether you have it
   Mn.medals = function (id) { return ((RP.missions.list[id] || {}).medals || []).map(function (m) { return '<span' + (wonOf(id, m) ? ' class="on"' : '') + '>' + medal(wonOf(id, m)) + esc(RP.t(m.text).split(': ')[0]) + '</span>'; }).join(''); };
 
