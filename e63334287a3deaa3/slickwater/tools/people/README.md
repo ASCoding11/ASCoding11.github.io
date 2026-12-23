@@ -21,3 +21,9 @@ Looked at side by side: Rocketbox as it comes has good bodies and cloth but face
 taken out in `skin.py`. `plate()` paints out lettering on uniforms and puts the game's own invented names there: look for new lettering
 whenever a uniform is added. In the game `js/crowd.js` draws everyone who isn't near from the `LOD1` and `LOD2` meshes of the same files,
 so nothing more has to be made for it. See them: `tests/people.html?street=les&crowd=100` and `?who=nym02,nyf07&pairs=1`.
+
+## Other clothes for the two leads
+
+`outfit()` in `who.py` puts Mara's or Jonah's head on another Rocketbox body (`mara_suit`, `mara_guard`, `mara_works`, the same three for
+Jonah). The game fetches one only when it is first worn. Masks, hats and glasses are made in the browser by `js/wear.js` from each
+person's own head, so they need no files. See them: `tests/people.html?who=mara,jonah&wear=outfit:guard;mask:ski`.

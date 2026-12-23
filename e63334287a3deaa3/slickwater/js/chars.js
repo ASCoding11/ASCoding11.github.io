@@ -30,6 +30,7 @@
  *   a.die({...})                     falls: the clip that suits the way he was hit and moving, bent to the room there is
  *   a.update(dt)                     advance (once per rendered frame, after drive)
  *   a.say(seconds|text, mood), a.setMood(name, k) or a.mood(...), a.lookAt(point|null) or a.look(...)   the face (js/faces.js)
+ *   a.wear({ outfit, mask, hat, glasses }) clothes, masks and disguises (js/wear.js)
  *   a.bone(name), a.head(), a.chest(), a.pelvis(): world positions for aiming, hit boxes and sight lines
  *
  * How a pose is made each frame (layered the way shipped third-person games do it):
@@ -69,10 +70,12 @@
   var BODIES = {
     // Grand Burglary's own people (tools/people): a body, a head made from an invented face, and the shapes that move it
     mara: { own: 1, fem: true }, jonah: { own: 1 },
-    odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
+    odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true, wear: { glasses: 'clear' } }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
     // the Bastion's guards; City Patrol; robbers
     sentry: { own: 1 }, sentry2: { own: 1, fem: true }, enforcer: { own: 1 }, marksman: { own: 1 }, elite: { own: 1, shades: 1 },
-    patrol1: { own: 1, late: true }, patrol2: { own: 1, late: true }, patrolf: { own: 1, fem: true, late: true }, rob1: { own: 1, late: true }, rob2: { own: 1, fem: true, late: true }
+    patrol1: { own: 1, late: true, wear: { hat: 'patrol' } }, patrol2: { own: 1, late: true }, patrolf: { own: 1, fem: true, late: true, wear: { hat: 'patrol' } }, rob1: { own: 1, late: true }, rob2: { own: 1, fem: true, late: true },
+    // other clothes for Mara and Jonah (js/wear.js): fetched when they are first put on
+    mara_suit: { own: 1, fem: true, ask: 1 }, mara_guard: { own: 1, fem: true, ask: 1 }, mara_works: { own: 1, fem: true, ask: 1 }, jonah_suit: { own: 1, ask: 1 }, jonah_guard: { own: 1, ask: 1 }, jonah_works: { own: 1, ask: 1 }
   };
   var KINDS = {
     mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
@@ -104,7 +107,7 @@
   }
   C.load = function (onProgress) {
     if (C._p) return C._p;
-    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late; }), seen = {}, totals = { anim: 8.4e5 }; files.forEach(function (n) { totals[n] = 2.5e5; });
+    var files = Object.keys(BODIES).filter(function (n) { return !BODIES[n].late && !BODIES[n].ask; }), seen = {}, totals = { anim: 8.4e5 }; files.forEach(function (n) { totals[n] = 2.5e5; });
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(Math.min(0.99, x / y)); }
     C._p = (window.MeshoptDecoder ? Promise.resolve() : addScript(ASSETS + 'lib/meshopt_decoder.js')).then(function () { return window.MeshoptDecoder && MeshoptDecoder.ready; })
       .then(function () {
@@ -119,6 +122,8 @@
   };
 
   // the bodies only one mission needs; until they are here (or if they never come) their kinds are played by the guests
+  var ASKED = {};
+  C.fetch = function (n) { if (TEMPLATES[n]) return Promise.resolve(n); return ASKED[n] || (ASKED[n] = C.load().then(function () { return loadGLB(n, function () {}); }).then(function (g) { return template(n, g); }).then(function () { return n; }, function (e) { ASKED[n] = null; throw e; })); };
   C.loadLate = function () {
     return C._late || (C._late = C.load().then(function () {
       // four at a time; one that does not come is left out, and the rest go on
@@ -506,19 +511,7 @@
     var name = opts.body || list[Math.floor(Math.random() * list.length)]; if (!TEMPLATES[name]) name = list[0]; var def = BODIES[name], tpl = TEMPLATES[name];
     this.kind = kind; this.body = name; this.def = def;
     this.root = new T.Group();
-    var model = this.model = T.SkeletonUtils.clone(tpl);
-    this.root.add(model);
-    var bones = this.bones = {}, meshes = this.meshes = [], tn = def.tints || TINTS, tint = def.civ ? opts.tint || tn[Math.floor(Math.random() * tn.length)] : null;
-    model.traverse(function (o) {
-      if (o.isBone) bones[o.name] = o;
-      if (!o.isMesh) return;
-      if (tint && tint !== 'none' && !/^Hair|^Face/.test(o.name)) o.material = tinted(name, o.material, tint);
-      meshes.push(o); o.visible = !!o.userData.lods[0];
-    });
-    this.lodLevel = 0;
-    this.height = tpl.userData.h; this.hs = this.height / 1.8;
-    this.sc = tpl.userData.sc || 1;
-    this.jb = A.bones.map(function (n) { return bones[n] || null; });
+    this._body(name, opts.tint);
     this.P = A.pose(); this.T1 = A.pose(); this.T2 = A.pose();
     this._seatH = 0.63 * this.hs * 1.04 / this.sc;
     this.st = { speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 };
@@ -535,16 +528,43 @@
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
     this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.visibleFlag = true; this.rag = null;
+    this._faceway();
+    this._snap = true; this.update(0); this._snap = false;
+    this._lk = null;                    // (made at the origin: the feet take their ground where the actor is put)
+    this._fresh = 3;
+  }
+
+  // put into a body: its own copy of the model, its bones and meshes
+  Actor.prototype._body = function (name, ask) {
+    var def = this.def = BODIES[name], tpl = TEMPLATES[name]; this.body = name;
+    var model = this.model = T.SkeletonUtils.clone(tpl);
+    this.root.add(model);
+    var bones = this.bones = {}, meshes = this.meshes = [], tn = def.tints || TINTS, tint = def.civ ? ask || tn[Math.floor(Math.random() * tn.length)] : null;
+    model.traverse(function (o) {
+      if (o.isBone) bones[o.name] = o;
+      if (!o.isMesh) return;
+      if (tint && tint !== 'none' && !/^Hair|^Face/.test(o.name)) o.material = tinted(name, o.material, tint);
+      meshes.push(o); o.visible = !!o.userData.lods[0];
+    });
+    this.lodLevel = 0;
+    this.height = tpl.userData.h; this.hs = this.height / 1.8;
+    this.sc = tpl.userData.sc || 1;
+    this.jb = A.bones.map(function (n) { return bones[n] || null; });
+  };
+  Actor.prototype._faceway = function () {
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
     if (this.bones.Head) {
       this.root.updateMatrixWorld(true);
       var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
       this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
     }
-    this._snap = true; this.update(0); this._snap = false;
-    this._lk = null;                    // (made at the origin: the feet take their ground where the actor is put)
-    this._fresh = 3;
-  }
+  };
+  // into other clothes: another body, in the same pose, place and moment
+  Actor.prototype.dress = function (name) {
+    if (!TEMPLATES[name] || name === this.body) return; if (this.model.parent) this.root.remove(this.model); this.phone = null; this._face = null;
+    var rq = this.root.quaternion.clone(), rp = this.root.position.clone(), lod = this.lodLevel; this.root.position.set(0, 0, 0); this.root.quaternion.identity(); this._body(name); this._faceway(); this.root.position.copy(rp); this.root.quaternion.copy(rq);
+    this.lodLevel = lod; this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lod]; }); this._seatH = 0.63 * this.hs * 1.04 / this.sc; this._lk = null; this._fp = null; this._fd = null; this._fresh = 3; this.update(0);
+  };
   var AP = Actor.prototype;
   AP.bone = function (n) { return this.bones[n]; };
   AP.drive = function (st) { for (var k in st) this.st[k] = st[k]; return this; };
@@ -1677,13 +1697,15 @@
     var q = hb.getWorldQuaternion(new T.Quaternion()).invert();
     shadeMat = shadeMat || new T.MeshStandardMaterial({ color: RP.col('#0b0b0d'), roughness: 0.18, metalness: 0.1 });
     var m = new T.Mesh(shades(a.body), shadeMat); m.quaternion.copy(q); a.bones.Head.add(m);
-    m.userData.lods = [1, 1, 0]; a.meshes.push(m);
+    m.userData.lods = [1, 1, 0]; a.meshes.push(m); return m;
   }
+  C.darkGlasses = addShades;
 
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!KINDS[kind]) kind = 'sentry';
     var a = new Actor(kind, opts);
     if (!opts.plain && Math.random() < (a.def.shades || (a.def.civ ? 0.08 : 0))) addShades(a);
+    if (a.def.wear && a.wear) a.wear(a.def.wear);
     return a;
   };
   C.KINDS = KINDS; C.BODIES = BODIES; C.template = function (n) { return TEMPLATES[n] || null; };

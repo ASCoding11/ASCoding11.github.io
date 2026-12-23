@@ -107,7 +107,7 @@
     m.customProgramCacheKey = function () { return key; }; return m;
   }
   function build() {
-    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].own; }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
+    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
     ['m', 'f'].forEach(function (s) { for (var a in ACTS) { ROW[s + a] = rows; rows += ACTS[a] + 1; } });
     bones = new T.DataTexture(new Float32Array(NB * 3 * rows * 4), NB * 3, rows, T.RGBAFormat, T.FloatType); bones.needsUpdate = true;
     info = new T.DataTexture(new Float32Array(C.MAX * 2 * 4), C.MAX, 2, T.RGBAFormat, T.FloatType); info.needsUpdate = true;

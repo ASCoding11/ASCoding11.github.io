@@ -52,6 +52,8 @@
       var who = (P.get('who') || 'agent').split(','), gap = n('gap', 0.8);
       who.forEach(function (k, i) { var a = RP.Chars.spawn(P.get('kind') ? k : (RP.Chars.BODIES[k] && RP.Chars.BODIES[k].civ && !RP.Chars.BODIES[k].own ? 'guest' : k), P.get('kind') ? { seed: i } : { body: k, tint: null }); a.root.position.set(at.x + i * gap * c, 0, at.z - i * gap * sn); S.add(a.root); ppl.push(a); });
       if (P.get('pose')) RP.Faces.pose = Object.fromEntries(P.get('pose').split(',').map(function (s) { s = s.split(':'); return [s[0], +s[1]]; }));
+      // wear=mask:ski,hat:cap;glasses:clear: one list for each of `who`, split by ;  (js/wear.js)
+      if (P.get('wear')) { var wl = P.get('wear').split(';'); ppl.forEach(function (a, i) { a.wear(Object.fromEntries(wl[i % wl.length].split(',').filter(Boolean).map(function (s) { return s.split(':'); }))); }); }
       if (P.get('look')) ppl.forEach(function (a) { a.lookAt(R.camera.position); });
       R.camera.far = STREET ? 4000 : 200; R.camera.near = 0.08; R.camera.fov = n('fov', 30); R.camera.updateProjectionMatrix(); act();
       // crowd=100: that many people walking up and down behind (js/crowd.js) · pairs=1: each of `who` again beside them, as the crowd draws them
