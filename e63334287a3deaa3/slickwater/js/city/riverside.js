@@ -4,7 +4,7 @@
  *
  * Found from the ground itself, tile by tile, once every park over a tile has written its ground into it (its classes come after the tile does): a paved
  * spot with the river 2 to 5 m off. A spot is [x, z, nx, nz, w]: 2.3 m in from the water's edge, (nx, nz) the way to the water, w how far the paving goes back.
- * Nothing goes on a bicycle path, into a park's walls and things, a yard, a set or before a mission's place.
+ * Last a railing along what has none (rails). Nothing goes on a bicycle path, into a park's walls and things, a yard, a set or before a mission's place.
  */
 (function () {
   'use strict';
@@ -51,9 +51,46 @@
         Q.push(x, z); if (share && hash(x, z) > share) continue; put(x, z, r); PUT[what](L, S, x, z, Math.atan2(a[2], a[3]), o); o.put.push([what, x, z]);
       }
     }
-    yield* pass('lamp', 24, 0.2, 3, 0.5, 0); yield* pass('ring', 75, -1.3, 3, 0.2, 0); yield* pass('ladder', 58, -1.3, 3, 0.2, 9); yield* pass('viewer', 64, -0.7, 5, 0.5, 2); yield* pass('bin', 34, 0.3, 4, 0.5, 1.2); yield* pass('bench', 6.5, 0, 5, 1.0, 0, 0.86);
+    yield* pass('lamp', 24, 0.2, 3, 0.5, 0); yield* pass('ring', 75, -0.9, 3, 0.5, 0); yield* pass('ladder', 58, -1.3, 3, 0.5, 9); yield* pass('viewer', 64, -0.7, 5, 0.5, 2); yield* pass('bin', 34, 0.3, 4, 0.5, 1.2); yield* pass('bench', 6.5, 0, 5, 1.0, 0, 0.86);
     yield* pass('lamp', 26, 8.5, 13, 0.5, 5); yield* pass('tree', 11, 9.5, 15, 1.3, 0); yield* pass('planter', 13, 7, 11, 1.4, 0); yield* pass('bench', 8, 11.8, 17, 1.0, 0, 0.7);
     yield* pass('tree', 12, 18.5, 23, 1.3, 5); yield* pass('lamp', 28, 16, 21, 0.5, 0);   // (a second row on the widest squares)
+    yield* rails(o, W, KEEP);
+  }
+  // the railing: along every paved edge that has none. The water's line is followed round the half-metre cells, straightened, and moved 1.15 m in (a swimmer climbing out needs 0.75 m of ledge outside it, and the line may be 0.3 m off);
+  // open at the ladders, moorings, sets, yards and missions' places
+  var WALK = { 1: 1, 3: 1, 5: 1, 6: 1, 7: 1, 9: 1, 17: 1 }, IN = 1.15;
+  function straight(Q, tol) {   // (Douglas-Peucker on x, z, x, z ...)
+    var n = Q.length / 2, keep = new Uint8Array(n), st = [0, n - 1], out = [], i; keep[0] = keep[n - 1] = 1;
+    while (st.length) { var b = st.pop(), a = st.pop(), dx = Q[b * 2] - Q[a * 2], dz = Q[b * 2 + 1] - Q[a * 2 + 1], l = Math.hypot(dx, dz), m = tol, at = -1; for (i = a + 1; i < b; i++) { var u = Q[i * 2] - Q[a * 2], v = Q[i * 2 + 1] - Q[a * 2 + 1], d = l < 0.01 ? Math.hypot(u, v) : Math.abs(u * dz - v * dx) / l; if (d > m) { m = d; at = i; } } if (at > 0) { keep[at] = 1; st.push(a, at, at, b); } }
+    for (i = 0; i < n; i++) if (keep[i]) out.push(Q[i * 2], Q[i * 2 + 1]); return out;
+  }
+  function* rails(o, W, KEEP) {
+    var t = o.t, L = o.L, S = o.S, E = {}, N = 513, i, j, k, q, open = [], T = [], R = [];
+    function wet(i, j) { return i < 0 || j < 0 || i > 511 || j > 511 ? kind(t, t.x0 + (i + 0.5) / 2, t.z0 + (j + 0.5) / 2) === 255 : t.kinds[j * 512 + i] === 255; }
+    function edge(a, b, c, d) { (E[b * N + a] = E[b * N + a] || []).push(d * N + c); }
+    for (j = 0; j < 512; j++) { if ((j & 7) === 7) yield; for (i = 0; i < 512; i++) { k = t.kinds[j * 512 + i]; if (k >= 254) continue; if (wet(i, j - 1)) edge(i, j, i + 1, j); if (wet(i + 1, j)) edge(i + 1, j, i + 1, j + 1); if (wet(i, j + 1)) edge(i + 1, j + 1, i, j + 1); if (wet(i - 1, j)) edge(i, j + 1, i, j); } }
+    o.put.forEach(function (p) { if (p[0] === 'ladder') open.push(p[1], p[2], 1.9); }); (RP.Boats && RP.Boats.AT || []).forEach(function (p) { open.push(p[0], p[1], 3.8); }); for (i = 0; i < KEEP.length; i += 2) open.push(KEEP[i], KEEP[i + 1], 5);
+    W.forEach(function (b) { var th = Math.min(b[4], b[5]) < 0.2 && Math.max(b[4], b[5]) > 0.7; if (Math.abs(b[0] - t.x0 - 128) < 170 && Math.abs(b[1] - t.z0 - 128) < 170) (th ? T : R).push(b); }); yield;
+    function hit(B, x, z, r) { for (var i = 0; i < B.length; i++) { var q = B[i], u = x - q[0], v = z - q[1]; if (Math.abs(u) < 90 && Math.abs(v) < 90 && Math.abs(u * q[2] - v * q[3]) < q[4] + r && Math.abs(u * q[3] + v * q[2]) < q[5] + r) return true; } return false; }
+    function ok(x, z, nx, nz) {   // (nx, nz: inland)
+      for (var i = 0; i < 4; i++) if (!WALK[kind(t, x + nx * i * 0.8, z + nz * i * 0.8)]) return false; if (Math.abs(C.floor(x, z) - 0.15) > 0.12 || kind(t, x - nx * 2.6, z - nz * 2.6) !== 255) return false;
+      for (i = 0; i < open.length; i += 3) if (Math.hypot(open[i] - x, open[i + 1] - z) < open[i + 2]) return false; if (hit(T, x, z, 2.4) || hit(R, x, z, 0.3)) return false; return !(RP.Yards && RP.Yards.at(x, z) || RP.Sets && RP.Sets.has(x, z, 1.5));
+    }
+    // chains: those with a beginning first, then the rings
+    var into = {}, heads = []; for (k in E) E[k].forEach(function (e) { into[e] = (into[e] || 0) + 1; }); yield; for (k in E) if (!into[k] || into[k] < E[k].length) heads.unshift(+k); else heads.push(+k); heads.sort(function (a, b) { return (into[a] ? 1 : 0) - (into[b] ? 1 : 0); }); yield;
+    for (var h = 0; h < heads.length; h++) {
+      if (!E[heads[h]] || !E[heads[h]].length) continue; var Q = [], at = heads[h]; Q.push(at % N, Math.floor(at / N)); while (E[at] && E[at].length) { at = E[at].pop(); Q.push(at % N, Math.floor(at / N)); } if (Q.length < 20) continue; yield;
+      for (i = 0; i < Q.length; i += 2) { Q[i] = t.x0 + Q[i] / 2; Q[i + 1] = t.z0 + Q[i + 1] / 2; } Q = straight(Q, 0.62); var n = Q.length / 2, M = [], run = [], ring = Math.hypot(Q[0] - Q[n * 2 - 2], Q[1] - Q[n * 2 - 1]) < 0.1; yield;
+      for (i = 0; i < n - 1; i++) { var dx = Q[i * 2 + 2] - Q[i * 2], dz = Q[i * 2 + 3] - Q[i * 2 + 1], l = Math.hypot(dx, dz) || 1; M.push(-dz / l, dx / l); }
+      var V = []; for (i = 0; i < n; i++) { var a = i ? i - 1 : ring ? n - 2 : 0, b = i < n - 1 ? i : ring ? 0 : n - 2, mx = M[a * 2] + M[b * 2], mz = M[a * 2 + 1] + M[b * 2 + 1], f = 2 * IN / Math.max(0.7, mx * mx + mz * mz); V.push(Q[i * 2] + mx * f, Q[i * 2 + 1] + mz * f); }
+      for (i = 0; i < n - 1; i++) {
+        var x0 = V[i * 2], z0 = V[i * 2 + 1], ex = V[i * 2 + 2] - x0, ez = V[i * 2 + 3] - z0, len = Math.hypot(ex, ez), nx = M[i * 2], nz = M[i * 2 + 1]; if (len < 0.35 || ex * nz - ez * nx < 0) { continue; } var m = Math.max(1, Math.round(len / 2)), first = -1; yield;
+        for (j = 0; j <= m; j++) { var good = j < m && ok(x0 + ex * (j + 0.5) / m, z0 + ez * (j + 0.5) / m, nx, nz) && ok(x0 + ex * (j + 0.05) / m, z0 + ez * (j + 0.05) / m, nx, nz) && ok(x0 + ex * (j + 0.95) / m, z0 + ez * (j + 0.95) / m, nx, nz); if (good && first < 0) first = j; if (!good && first >= 0) { run.push([x0 + ex * first / m, z0 + ez * first / m, x0 + ex * j / m, z0 + ez * j / m, j - first]); first = -1; } }
+      }
+      // (a scrap that joins nothing is left out)
+      run.forEach(function (r, i) { var l = Math.hypot(r[2] - r[0], r[3] - r[1]), p = run[i - 1], w = run[i + 1], joined = p && Math.hypot(p[2] - r[0], p[3] - r[1]) < 0.8 || w && Math.hypot(w[0] - r[2], w[1] - r[3]) < 0.8, yaw = Math.atan2(-(r[3] - r[1]), r[2] - r[0]); if (l < 3.5 && !joined || l < 0.35) return;
+        for (var j = 0; j < r[4]; j++) S.add('pkrail', r[0] + (r[2] - r[0]) * (j + 0.5) / r[4], 0.15, r[1] + (r[3] - r[1]) * (j + 0.5) / r[4], yaw, l / r[4] / 2, 1); L.solid({ x: (r[0] + r[2]) / 2, z: (r[1] + r[3]) / 2, yaw: yaw, hx: l / 2, hz: 0.04, y0: -0.3, y1: 1.1, mat: 'metal', see: true, kind: 'rail' }); o.put.push(['rail', (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, yaw, l]); });
+    }
   }
   function add(L, S, m, x, z, yaw, s, hx, hz, h, mat) { S.add(m, x, 0.15, z, yaw, s); L.solid({ x: x, z: z, hx: hx, hz: hz, y1: h, yaw: yaw, mat: mat, see: h > 2 }); }
   var TREES = ['plane', 'locust', 'oak', 'cherry', 'locust'], PUT = {

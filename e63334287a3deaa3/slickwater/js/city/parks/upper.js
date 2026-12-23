@@ -4,8 +4,8 @@
  */
 (function () {
   'use strict';
-  var K = RP.Parks, TAU = Math.PI * 2, Y = 0.15, S = 'pkSchist', G = 'pkGranite', E = Math.PI / 2;
-  if (RP.Park && RP.Park.OFF) RP.Park.OFF.push([42, -2796, 88, -2748], [308, -2947, 329, -2927]);
+  var K = RP.Parks, TAU = Math.PI * 2, Y = 0.15, S = 'pkSchist', G = 'pkGranite', E = Math.PI / 2, N0 = Math.PI;
+  if (RP.Park && RP.Park.OFF) RP.Park.OFF.push([42, -2804, 89, -2745.5], [308, -2947, 329, -2927]);
   function put(id, b, o, rocks) { K.add(id, Object.assign({ box: b, J: { b: b, g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: (rocks || []).map(function (q) { return q.map(function (v, i) { return Math.round((v - b[i & 1]) * 100); }); }) } }, o)); }
   // a parapet with its teeth round a box
   function teeth(k, x0, z0, x1, z1, y, s) {
@@ -22,34 +22,45 @@
     for (i = 0; i < F.length - 1; i++) { var a = F[i], b = F[i + 1], u = o(a), v = o(b); K.face(k, [f(a[0], a[1], 0.12), f(b[0], b[1], 0.12), f(v[0], v[1], 0.12), f(u[0], u[1], 0.12)], frame || G, [sn, 0, c]); }
   }
   // an open pavilion of timber under a slate roof
-  function pavilion(k, x0, z0, x1, z1) {
+  function pavilion(k, x0, z0, x1, z1, up) {   // (up: the height of the floor it stands on)
     var x = (x0 + x1) / 2, z = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0, h = 3.1, t = 5.0, i, j, nx = Math.max(2, Math.round(w / 3)), nz = Math.max(2, Math.round(d / 3)), T = 'pkTeak';
     k.box(x, z, w + 0.6, d + 0.6, 0, Y + 0.14, G, { plain: true });
-    for (i = 0; i <= nx; i++) for (j = 0; j <= nz; j++) { if (i && j && i < nx && j < nz) continue; var px = x0 + i * w / nx, pz = z0 + j * d / nz; k.box(px, pz, 0.24, 0.24, Y, h, T, { plain: true }); k.solid(px, pz, 0.14, 0.14, 0, h); }
+    for (i = 0; i <= nx; i++) for (j = 0; j <= nz; j++) { if (i && j && i < nx && j < nz) continue; var px = x0 + i * w / nx, pz = z0 + j * d / nz; k.box(px, pz, 0.24, 0.24, Y, h, T, { plain: true }); k.solid(px, pz, 0.14, 0.14, up || 0, h + (up || 0)); }
     [z0, z1].forEach(function (q) { k.box(x, q, w + 0.3, 0.2, h - 0.35, h, T, { plain: true, under: true }); }); [x0, x1].forEach(function (q) { k.box(q, z, 0.2, d + 0.3, h - 0.35, h, T, { plain: true, under: true }); });
     var a = 0.8, A = [x0 - a, h, z0 - a], B = [x1 + a, h, z0 - a], C = [x1 + a, h, z1 + a], D = [x0 - a, h, z1 + a], long = w > d, s = Math.min(w, d) / 2 - 0.2, R0 = long ? [x0 + s, t, z] : [x, t, z0 + s], R1 = long ? [x1 - s, t, z] : [x, t, z1 - s];
     if (long) { K.face(k, [A, B, R1, R0], 'pkSlate', [0, 1, -1]); K.face(k, [C, D, R0, R1], 'pkSlate', [0, 1, 1]); K.face(k, [D, A, R0], 'pkSlate', [-1, 1, 0]); K.face(k, [B, C, R1], 'pkSlate', [1, 1, 0]); }
     else { K.face(k, [A, B, R0], 'pkSlate', [0, 1, -1]); K.face(k, [C, D, R1], 'pkSlate', [0, 1, 1]); K.face(k, [D, A, R0, R1], 'pkSlate', [-1, 1, 0]); K.face(k, [B, C, R1, R0], 'pkSlate', [1, 1, 0]); }
     K.face(k, [A, B, C, D], T, [0, -1, 0]);
   }
-  put('belvedere', [40, -2800, 90, -2746], { near: 420, cut: [[64.5, -2766.5, 7]],
-    ground: [['conc', 0.02, [58.8, -2769, 82.4, -2769, 82.4, -2751, 58.8, -2751], true], ['conc', 0.02, [44.4, -2773.4, 48.2, -2773.4, 48.2, -2766, 44.4, -2766], true]],
-    build: [function (k) {   // the house: two storeys of the rock it stands on, and the tower at its corner
-      var x0 = 48, x1 = 58.8, z0 = -2780, z1 = -2759.6, h = 9.2, i, W = -E, N = Math.PI, D = 'pkPane';
-      k.box((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, 0, h, S, { plain: true }); k.solid((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, 0, h); k.box((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0 + 0.3, z1 - z0 + 0.3, 4.6, 4.9, G, { plain: true, under: true });
-      k.box((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0 + 0.3, z1 - z0 + 0.3, 0, 0.6, G, { plain: true }); teeth(k, x0, z0, x1, z1, h, S); k.cap([x0, z0, x1, z0, x1, z1, x0, z1], h + 0.02, 'pkSlate');
-      arch(k, x0, -2769.5, Y, 1.7, 3.0, W, 'pkTeak'); [-2776.6, -2765.6, -2762.4].forEach(function (z) { arch(k, x0, z, 1.5, 1.1, 2.3, W, D); }); [-2776.6, -2773, -2769.5, -2766, -2762.4].forEach(function (z) { arch(k, x0, z, 5.6, 1.1, 2.4, W, D); arch(k, x1, z, 5.6, 1.1, 2.4, E, D); }); arch(k, x1, -2764.4, Y, 1.7, 3.0, E, 'pkTeak'); [50.6, 53.4, 56.2].forEach(function (x) { arch(k, x, z1, 1.5, 1.1, 2.3, 0, D); arch(k, x, z1, 5.6, 1.1, 2.4, 0, D); if (x > 52) { arch(k, x, z0, 5.6, 1.1, 2.4, N, D); arch(k, x, z0, 1.5, 1.1, 2.3, N, D); } });
-      // the tower, its lookout, its pointed cap and the vane
-      var tx = 49.4, tz = -2778.6; k.lathe(tx, tz, [[3.0, 0], [2.75, 0.8], [2.65, 16.2], [3.05, 16.9], [3.05, 18.0]], 20, S); k.lathe(tx, tz, [[3.05, 18.0], [2.6, 18.0], [2.6, 17.2], [0, 17.2]], 20, S); k.lathe(tx, tz, [[2.75, 9.2], [2.85, 9.3], [2.85, 9.6], [2.7, 9.7]], 20, G); k.solid(tx, tz, 2.1, 2.1, 0, 18); k.solid(tx, tz, 2.1, 2.1, 0, 18, 0.785);
-      for (i = 0; i < 10; i++) { var a = i / 10 * TAU; k.box(tx + Math.sin(a) * 2.83, tz + Math.cos(a) * 2.83, 0.9, 0.45, 18.0, 18.65, S, { yaw: a, plain: true }); } for (i = 0; i < 6; i++) { a = i / 6 * TAU + 0.3; k.tube([[tx + Math.sin(a) * 1.5, 17.2, tz + Math.cos(a) * 1.5], [tx + Math.sin(a) * 1.5, 19.6, tz + Math.cos(a) * 1.5]], 0.13, 6, G); }
-      k.lathe(tx, tz, [[0, 19.6], [2.0, 19.6], [2.0, 19.8], [1.0, 22.4], [0.12, 25.2], [0, 25.3]], 16, 'pkSlate', { flat: true }); k.tube([[tx, 25.1, tz], [tx, 28.6, tz]], 0.05, 6, 'pkIron'); k.tube([[tx - 0.7, 27.4, tz], [tx + 0.7, 27.4, tz]], 0.03, 4, 'pkIron'); K.face(k, [[tx + 0.1, 28.0, tz], [tx + 1.0, 27.9, tz], [tx + 1.0, 28.35, tz], [tx + 0.1, 28.45, tz]], 'pkGold', [0, 0, 1], true);
-      [[W, 3], [N, 6], [W, 13.4], [N, 13.4], [E, 13.4], [0, 13.4]].forEach(function (q) { var r = 2.68; arch(k, tx + Math.sin(q[0]) * r, tz + Math.cos(q[0]) * r, q[1], 0.7, 1.9, q[0], D); });
-    }, function (k) {   // the terrace over the pond: a wall with teeth on three sides, open to the south; two pavilions
-      var x0 = 59.0, x1 = 82, z = -2768.4; k.box((x0 + x1) / 2, z, x1 - x0, 0.5, 0, 1.15, S, { plain: true }); k.solid((x0 + x1) / 2, z, (x1 - x0) / 2, 0.25, 0, 1.6); k.box(x1, -2764.4, 0.5, 8.5, 0, 1.15, S, { plain: true }); k.solid(x1, -2764.4, 0.25, 4.25, 0, 1.6);
-      for (var i = 0; i < 13; i++) k.box(x0 + 0.9 + i * 1.78, z, 0.95, 0.5, 1.15, 1.7, S, { plain: true }); for (i = 0; i < 5; i++) k.box(x1, -2767.6 + i * 1.75, 0.5, 0.95, 1.15, 1.7, S, { plain: true });
-      pavilion(k, 60, -2758.4, 67, -2752.4); pavilion(k, 75, -2766.6, 80.6, -2760.6);
-    }], things: function (T, p) { [[63.5, -2767.2, 0], [70, -2767.2, 0]].forEach(function (q) { T.add('parkbench', q[0], Y, q[1], q[2]); p.seats.push([q[0], Y + 0.45, q[1], q[2]]); }); }
-  }, [[60, -2769.4, 70, -2769.4, 83.5, -2769.6, 84.5, -2773, 82, -2779, 76, -2781, 69, -2780.6, 63, -2782.6, 59.6, -2781, 59.6, -2775], [45, -2781, 52, -2782, 59, -2781.6, 60, -2787, 57, -2792, 50, -2794, 45.4, -2790]]);
+  // Where everything stands and how high it is comes from the public laser scan of 2017 (tools/photos/scan.py): a terrace on the rock with a pavilion at
+  // its west end, a low hall, a taller block and a slim round tower at the corner. The park is flat here, so the terrace is 5.4 m up instead of 6
+  var T0 = 5.4;
+  put('belvedere', [40, -2806, 92, -2743], { near: 420, cut: [[64.5, -2766.5, 7], [52, -2766, 4], [80, -2763, 3], [62, -2755, 2]], rockTop: 5,
+    ground: [['conc', 0.02, [56.5, -2748.4, 64.5, -2748.4, 64.5, -2744, 56.5, -2744], true]],
+    build: [function (k) {   // the terrace: walls of the rock it stands on, a parapet, one broad flight up from the south
+      var B = [[46.5, -2781, 60.8, -2757.4], [60.8, -2770.6, 68, -2757.4], [68, -2763.2, 77.6, -2757.4]], i;
+      B.forEach(function (b) { k.box((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1], 0, T0, S, { plain: true, top: 'pkConc' }); k.solid((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, (b[2] - b[0]) / 2, (b[3] - b[1]) / 2, 0, T0); });
+      [[46.5, -2781, 60.8, -2781], [60.8, -2781, 60.8, -2770.6], [60.8, -2770.6, 68, -2770.6], [63.7, -2757.4, 77.6, -2757.4], [46.5, -2757.4, 57.3, -2757.4], [46.5, -2781, 46.5, -2757.4]].forEach(function (w) {
+        var x = (w[0] + w[2]) / 2, z = (w[1] + w[3]) / 2, dx = Math.abs(w[2] - w[0]), dz = Math.abs(w[3] - w[1]); k.box(x, z, dx + 0.5, dz + 0.5, T0, T0 + 1.05, S, { plain: true, top: null }); k.box(x, z, dx + 0.7, dz + 0.7, T0 + 1.05, T0 + 1.25, G, { plain: true, under: true }); k.solid(x, z, dx / 2 + 0.25, dz / 2 + 0.25, T0 - 0.2, T0 + 1.25);
+        for (i = 0; i <= Math.floor((dx + dz) / 5); i++) { var t = i / Math.max(1, Math.floor((dx + dz) / 5)); k.box(w[0] + (w[2] - w[0]) * t, w[1] + (w[3] - w[1]) * t, 0.85, 0.85, T0 - 0.4, T0 + 1.5, S, { plain: true, top: G }); } });
+      var n = 32, z0 = -2757.4, r = 0.3, g = (T0 - Y) / n, x0 = 57.5, x1 = 63.5; for (i = 0; i < n; i++) { var z = z0 + (n - i) * r, h = Y + g * i; K.face(k, [[x0, h - 0.02, z], [x1, h - 0.02, z], [x1, h + g, z], [x0, h + g, z]], G, [0, 0, 1]); K.face(k, [[x0, h + g, z], [x1, h + g, z], [x1, h + g, z - r], [x0, h + g, z - r]], 'pkConc', [0, 1, 0]); }
+      var e = z0 + n * r, m = (z0 + e) / 2, l = (e - z0) / 2; k.solids.push({ x: 60.5, z: m, hx: 3, hz: l, y0: 0, y1: T0, ramp: [T0, Y + 0.05], yaw: 0, mat: 'stone' });
+      [x0 - 0.3, x1 + 0.3].forEach(function (x) { [-0.35, 0.35].forEach(function (o) { K.face(k, [[x + o, 0, z0], [x + o, 0, e + 0.4], [x + o, 1.15, e + 0.4], [x + o, T0 + 1.05, z0]], S, [o, 0, 0]); }); K.face(k, [[x - 0.45, T0 + 1.05, z0], [x + 0.45, T0 + 1.05, z0], [x + 0.45, 1.15, e + 0.4], [x - 0.45, 1.15, e + 0.4]], G, [0, 1, 0.5]); K.face(k, [[x - 0.35, 0, e + 0.4], [x + 0.35, 0, e + 0.4], [x + 0.35, 1.15, e + 0.4], [x - 0.35, 1.15, e + 0.4]], S, [0, 0, 1]); k.solids.push({ x: x, z: m, hx: 0.35, hz: l + 0.3, y0: 0, y1: T0 + 1.1, ramp: [T0 + 1.1, 1.15], yaw: 0, mat: 'stone' }); });
+      k.at(0, 0, 0, T0 - Y); pavilion(k, 48.8, -2779.2, 59, -2774.6, T0); k.at();
+    }, function (k) {   // the castle: a hall that drops down the rock on its north side, the block, the round tower, a little turret
+      var W = -E, N = Math.PI, D = 'pkPane', i, a, h1 = T0 + 3.9, h2 = T0 + 8;
+      function house(x0, z0, x1, z1, h) { var x = (x0 + x1) / 2, z = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0; k.box(x, z, w, d, 0, h, S, { plain: true, top: 'pkSlate' }); k.box(x, z, w + 0.5, d + 0.5, 0, 0.9, S, { plain: true }); k.box(x, z, w + 0.24, d + 0.24, h - 0.75, h - 0.5, G, { plain: true, under: true }); teeth(k, x0, z0, x1, z1, h - 0.1, S); k.solid(x, z, w / 2, d / 2, 0, h + 0.9); }
+      house(68, -2775, 78, -2763.2, h1); house(77.6, -2766, 83.4, -2757.6, h2);
+      [70, 73, 76].forEach(function (x) { arch(k, x, -2775, T0 + 0.9, 1.15, 2.1, N, D); arch(k, x, -2775, 1.9, 0.6, 1.5, N, D); }); [-2772.2, -2766.6].forEach(function (z) { arch(k, 68, z, T0 + 0.8, 1.1, 2.1, W, D); }); arch(k, 78, -2770.5, T0 + 0.9, 1.1, 2.1, E, D);
+      arch(k, 73, -2763.2, T0, 1.7, 2.9, 0, 'pkTeak'); [70.4, 75.6].forEach(function (x) { arch(k, x, -2763.2, T0 + 0.8, 1.1, 2.1, 0, D); });
+      [T0 + 1, T0 + 4.6].forEach(function (y, n) { [79.2, 81].forEach(function (x) { arch(k, x, -2757.6, y, 0.85, 1.9, 0, D); if (n || x > 80) arch(k, x, -2766, y, 0.85, 1.9, N, D); }); [-2764.4, -2762.2].forEach(function (z) { arch(k, 83.4, z, y, 0.85, 1.9, E, D); }); arch(k, 77.6, n ? -2760.4 : -2759.9, n ? y : T0, n ? 0.85 : 1.2, n ? 1.9 : 2.4, W, n ? D : 'pkTeak'); }); [79.8, 82].forEach(function (x) { arch(k, x, -2757.6, 1.6, 0.6, 1.5, 0, D); });
+      function round(tx, tz, r, y0, y1, cone) { k.lathe(tx, tz, y0 ? [[0.3, y0 - 1.6], [r, y0], [r, y1 - 0.9], [r + 0.3, y1 - 0.3], [r + 0.3, y1]] : [[r + 0.5, 0], [r + 0.15, 1.6], [r, 2.2], [r, y1 - 0.9], [r + 0.35, y1 - 0.2], [r + 0.35, y1]], 18, S); k.lathe(tx, tz, [[r + 0.35, y1], [0, y1]], 18, G); k.lathe(tx, tz, [[0, y1 + 0.1], [r + 0.15, y1 + 0.1], [r + 0.15, y1 + 0.25], [r * 0.5, y1 + cone * 0.55], [0.08, y1 + cone], [0, y1 + cone]], 16, 'pkSlate', { flat: true }); }
+      round(77.7, -2764.6, 1.3, T0 + 6.6, T0 + 10, 1.5); [W, N, 0].forEach(function (q) { arch(k, 77.7 + Math.sin(q) * 1.27, -2764.6 + Math.cos(q) * 1.27, T0 + 8.3, 0.4, 1.0, q, D); });
+      var tx = 82.7, tz = -2759.3, R = 1.75, Q = T0 + 13.2; round(tx, tz, R, 0, Q, 0.01); for (i = 0; i < 8; i++) { a = i / 8 * TAU; k.box(tx + Math.sin(a) * 1.95, tz + Math.cos(a) * 1.95, 0.85, 0.35, Q, Q + 0.75, S, { yaw: a, plain: true }); } for (i = 0; i < 6; i++) { a = i / 6 * TAU + 0.3; k.box(tx + Math.sin(a) * 1.35, tz + Math.cos(a) * 1.35, 0.26, 0.26, Q, Q + 1.5, G, { yaw: a, plain: true }); }
+      k.lathe(tx, tz, [[0, Q + 1.5], [1.8, Q + 1.5], [1.8, Q + 1.7], [0.95, Q + 3], [0.1, Q + 4.9], [0, Q + 4.9]], 16, 'pkSlate', { flat: true }); k.tube([[tx, Q + 4.8, tz], [tx, Q + 8.2, tz]], 0.05, 6, 'pkIron'); k.tube([[tx - 0.6, Q + 7.1, tz], [tx + 0.6, Q + 7.1, tz]], 0.03, 4, 'pkIron'); K.face(k, [[tx + 0.1, Q + 7.7, tz], [tx + 0.95, Q + 7.6, tz], [tx + 0.95, Q + 8.05, tz], [tx + 0.1, Q + 8.15, tz]], 'pkGold', [0, 0, 1], true);
+      [[E, 3], [0, 4.5], [E, T0 + 4], [0, T0 + 9.4], [E, T0 + 9.4], [N, T0 + 9.4], [W, T0 + 9.4]].forEach(function (q) { arch(k, tx + Math.sin(q[0]) * 1.72, tz + Math.cos(q[0]) * 1.72, q[1], 0.55, 1.6, q[0], D); }); k.solid(tx, tz, 1.35, 1.35, 0, Q + 3); k.solid(tx, tz, 1.35, 1.35, 0, Q + 3, 0.785);
+    }], things: function (T, p) { [[52, -2758.4, N0], [48, -2764, E], [48, -2769, E], [66, -2758.4, N0]].forEach(function (q) { T.add('parkbench', q[0], T0, q[1], q[2]); p.seats.push([q[0], T0 + 0.45, q[1], q[2]]); }); }
+  }, [[45.4, -2780.6, 60.4, -2780.6, 61.4, -2787, 57, -2795, 52.5, -2802, 46, -2801, 42.4, -2791], [61, -2770.8, 68.6, -2773, 83, -2766, 86, -2773, 82, -2779, 76, -2781, 69, -2780.6, 62, -2782], [83, -2766, 88, -2763, 88, -2757, 84, -2752.5, 76, -2750, 66, -2750.6, 64.6, -2757.8, 77, -2757.8, 83, -2757.8], [47, -2757.8, 56.6, -2757.8, 56, -2750.5, 48, -2751, 43, -2757, 41.6, -2768, 43, -2779, 47, -2780.6]]);
   // ------------------------------------------------------------------ the obelisk: red granite, some 3,400 years old, 21 metres
   put('obelisk', [300, -2955, 336, -2920], { near: 420, ground: [['conc', 0.02, K.disc(318, -2937.5, 7.4, 32), true]],
     build: [function (k) {

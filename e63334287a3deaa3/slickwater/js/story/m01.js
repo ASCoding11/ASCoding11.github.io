@@ -15,7 +15,7 @@
   var hoots = 0; RP.on('horn', function () { hoots++; });
   function leg(o) {
     return { id: o.id, text: o.text, sub: o.sub, at: function () { return K.at(o.at); }, checkpoint: true,
-      enter: function (mm) { if (mm.retry) mm.washed = mm.toured = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; if (o.enter) o.enter(mm); },
+      enter: function (mm) { if (mm.retry) mm.washed = mm.toured = true; back(mm, o.from); mm.chat = mm.t + 3; mm.still = 0; hoots = 0; K.patrol(false); if (o.enter) o.enter(mm); },     // (they have lost her: from here on it's a drive with your father's list, and a dent in a taxi doesn't end it)
       check: function (mm, dt) { mind(mm, dt); if (K.in(mm.cars.duchess) && K.heat() === 0 && mm.t > mm.chat) o.talk(mm, dt); return o.done ? o.done(mm, dt) : K.in(mm.cars.duchess) && K.near(o.at, 24); }, fail: wreck };
   }
 

@@ -31,6 +31,7 @@ BackRoomLang.add({
   'Caller just saw it at {p}.': 'Una llamada acaba de verlo en {p}.',
   'Caller says it went past {p}, going fast.': 'Nos avisan de que ha pasado por {p} a toda velocidad.',
   'Roadblock at {p}.': 'Control en {p}.',
+  '{p} is closed at the Manhattan end.': '{p}: cerrado por el lado de Manhattan.',
   'Air unit overhead.': 'Unidad aérea en posición.',
   'I see them. {p}.': 'Contacto visual. {p}.',
   'Somebody is calling City Patrol': 'Alguien está llamando a la patrulla',

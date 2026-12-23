@@ -25,14 +25,17 @@
   var INK = P.INK = ['#0d1b26', '#252d35', '#39434d', '#25412f', '#143043', '#313b45', '#3a4550', '#46525e', '#38342e', '#2e4334'], ROAD = ['#4a5560', '#626e7a'];
   P.X0 = X0; P.Z0 = Z0; P.X1 = X0 + PW * PX; P.Z1 = Z0 + PH * PX;
   function hex(h) { h = parseInt(h, 16); return (0xff000000 | (h & 255) << 16 | h & 0xff00 | h >> 16) >>> 0; }
+  // the whole city in our colours, half as fine as the file: the big map has shapes of its own (js/atlas.js), this is for the edge of the small one
+  // and for the moment before those are in
   P.load = function () {
-    var cv = P.base = document.createElement('canvas'); cv.width = cv.height = 4;
     return new Promise(function (ok, no) {
       var i = new Image(); i.onerror = function () { no(new Error('assets/city/map.png')); }; i.src = 'assets/city/map.png';
       i.onload = function () {
-        var k = RP.touch ? 0.5 : 1, x; cv.width = PW * k; cv.height = PH * k; x = cv.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, cv.width, cv.height);
-        var KEY = ['14304a', '7f8490', 'aab0ba', '3f6b45', '2b5f7d', '4c566b', '5a6580', '6f7ca0', '8a7864', '7a6a52'], to = new Map(), D = x.getImageData(0, 0, cv.width, cv.height), U = new Uint32Array(D.data.buffer), j, v;
-        KEY.forEach(function (h, n) { to.set(hex(h), hex(INK[n === 2 ? 1 : n].slice(1))); }); for (j = 0; j < U.length; j++) { v = to.get(U[j]); if (v) U[j] = v; } x.putImageData(D, 0, 0); var g = P.base = document.createElement('canvas'); g.width = cv.width; g.height = cv.height; g.getContext('2d').drawImage(cv, 0, 0); cv.width = 1; ok();   // (streets are drawn as shapes)
+        var k = 0.5, cv = document.createElement('canvas'), W = cv.width = PW * k, H = cv.height = PH * k, o = cv.getContext('2d'), N = 196, s = document.createElement('canvas'), x, y, D, U, j, v, to = new Map();
+        ['14304a', '7f8490', 'aab0ba', '3f6b45', '2b5f7d', '4c566b', '5a6580', '6f7ca0', '8a7864', '7a6a52'].forEach(function (h, n) { to.set(hex(h), hex(INK[n === 2 ? 1 : n].slice(1))); });   // (streets are drawn as shapes)
+        s.width = W; s.height = N; x = s.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false;
+        for (y = 0; y < H; y += N) { x.drawImage(i, 0, y / k, PW, N / k, 0, 0, W, N); D = x.getImageData(0, 0, W, N); U = new Uint32Array(D.data.buffer); for (j = 0; j < U.length; j++) { v = to.get(U[j]); if (v) U[j] = v; } o.putImageData(D, 0, y); }
+        s.width = 1; P.base = cv; ok();
       };
     });
   };
@@ -45,9 +48,12 @@
     P.roads = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return (a.big ? 1 : 0) - (b.big ? 1 : 0) || a.w - b.w; });
   };
   // ---- the tiles that are in, painted a metre a pixel: 0.6 ms each, one a frame
-  var todo = [], done = {}, C32 = INK.map(function (h) { return hex(h.slice(1)); }), OF = [1, 1, 1, 1, 3, 1, 1, 1, 1, 8, 9, 3, 3, 9, 4, 4, 9, 8], edge = hex('1c242b'), lit = hex('5b6874');
-  RP.City.on('tile', function (q) { if (done[q.k]) done[q.k].old = true; if (todo.indexOf(q) < 0) todo.push(q); });
-  RP.City.on('drop', function (q) { var i = todo.indexOf(q); if (i >= 0) todo.splice(i, 1); delete done[q.k]; });
+  // (only those the small map can show; the others are painted when you come near)
+  var tiles = {}, done = {}, C32 = INK.map(function (h) { return hex(h.slice(1)); }), OF = [1, 1, 1, 1, 3, 1, 1, 1, 1, 8, 9, 3, 3, 9, 4, 4, 9, 8], edge = hex('1c242b'), lit = hex('5b6874');
+  RP.City.on('tile', function (q) { tiles[q.k] = q; if (done[q.k]) done[q.k].old = true; });
+  RP.City.on('drop', function (q) { delete tiles[q.k]; if (done[q.k]) done[q.k].cv.width = 1; delete done[q.k]; });
+  function apart(q) { var f = G.focus; return f ? Math.max(Math.abs(q.x0 + 128 - f.x), Math.abs(q.z0 + 128 - f.z)) : 0; }
+  function isNear(q) { return apart(q) < 620; }
   var img = null;
   function paint(q) {
     var o = done[q.k], cv = o && o.cv || document.createElement('canvas'), N = 256, x, own = q.own, kinds = q.kinds, h = q.h, U, i, j, n, c; if (!cv.width || cv.width !== N) cv.width = cv.height = N; x = cv.getContext('2d'); img = img || x.createImageData(N, N); U = new Uint32Array(img.data.buffer);
@@ -59,9 +65,12 @@
       } else { n = kinds[j * 2 * 512 + i * 2]; c = n === 255 ? C32[0] : n === 254 ? C32[5] : C32[OF[n]]; }
       U[a] = c;
     }
-    x.putImageData(img, 0, 0); done[q.k] = { cv: cv, x: q.x0, z: q.z0 }; P.stamp++;
+    x.putImageData(img, 0, 0); done[q.k] = { cv: cv, x: q.x0, z: q.z0, x0: q.x0, z0: q.z0 }; P.stamp++;
   }
-  P.step = function () { if (todo.length) { var f = G.focus, b = 0, bd = 1e9; if (f && todo.length > 1) for (var i = 0; i < todo.length; i++) { var d = Math.abs(todo[i].x0 + 128 - f.x) + Math.abs(todo[i].z0 + 128 - f.z); if (d < bd) { bd = d; b = i; } } paint(todo.splice(b, 1)[0]); } };
+  P.step = function () {
+    var b = null, bd = 560, k, d; for (k in tiles) { if (done[k] && !done[k].old) continue; d = apart(tiles[k]); if (d < bd) { bd = d; b = tiles[k]; } } if (b) paint(b);
+    for (k in done) if (!isNear(done[k])) { done[k].cv.width = 1; delete done[k]; }
+  };
   P.draw = function (c, x0, z0, x1, z1, s) {
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; var k = P.base.width / PW, sx = M.clamp((x0 - X0) / PX, 0, PW), sz = M.clamp((z0 - Z0) / PX, 0, PH), ex = M.clamp((x1 - X0) / PX, 0, PW), ez = M.clamp((z1 - Z0) / PX, 0, PH);
     if (ex > sx && ez > sz) c.drawImage(P.base, sx * k, sz * k, (ex - sx) * k, (ez - sz) * k, X0 + sx * PX, Z0 + sz * PX, (ex - sx) * PX, (ez - sz) * PX);
@@ -185,7 +194,7 @@
     found.forEach(function (o, i) {
       var b = document.createElement('button'), a = At.words(o), z = o.sort === 'n' ? '' : t(RP.Gps.zone(o.x, o.z)); b.className = 'pl'; b.innerHTML = '<i>' + RP.Icons.svg(At.icon(o)) + '</i><b></b><span></span><em></em>'; b.children[1].textContent = a[0]; b.children[2].textContent = RP.HUD.dist(Math.hypot(o.x - p.x, o.z - p.z)); b.children[3].textContent = [At.what(o), z].filter(Boolean).join(' · '); b.onclick = function () { take(i); }; box.appendChild(b);
     });
-    if (!found.length && txt.trim()) { var e = document.createElement('p'); e.textContent = t(At.ready ? 'Nothing by that name on the island.' : 'One moment…'); box.appendChild(e); if (!At.ready) At.load().then(function () { if (f.value === txt) look(); }, function () {}); } light();
+    if (!found.length && txt.trim()) { var e = document.createElement('p'); e.textContent = t(At.ready ? 'Nothing by that name here. The city ends at 110th Street.' : 'One moment…'); box.appendChild(e); if (!At.ready) At.load().then(function () { if (f.value === txt) look(); }, function () {}); } light();
   }
   function light() { Array.prototype.forEach.call($('mapFound').querySelectorAll('.pl'), function (b, i) { b.classList.toggle('on', i === sel); if (i === sel) b.scrollIntoView({ block: 'nearest' }); }); }
   function take(i) { var o = found[i]; if (!o) return; clearFind(); $('mapFind').blur(); choose(o, true, o.sort === 'n' ? 0.55 : o.sort === 'a' ? Math.max(view.s, 0.7) : 1.7); }
@@ -262,5 +271,5 @@
     if (g) { var gx = g.axes[0] || 0, gy = g.axes[1] || 0; if (Math.hypot(gx, gy) > 0.18) { if (!browse) { x += gx; y += gy; Mp.aim = true; } if (!document.body.classList.contains('padnav')) document.body.classList.add('padnav'); } var z = (g.buttons[7] ? g.buttons[7].value : 0) - (g.buttons[6] ? g.buttons[6].value : 0); if (Math.abs(z) > 0.1) halt(), zoom(Math.exp(z * 1.6 * dt)); }
     if (x || y) { halt(); var v = 760 * dt / view.s; view.x += x * v; view.z += y * v; limits(); ask(); }
   };
-  RP.sys.add('map', { order: 90, load: P.load, init: function () { P.init(); init(); }, frame: function (dt, sdt, on) { P.step(); if (on && sdt) Mp.watch(sdt); Mp.move(dt); } });
+  RP.sys.add('map', { order: 90, load: P.load, init: function () { P.init(); init(); }, frame: function (dt, sdt, on) { if (cv && cv.width > 1 && !shown()) cv.width = cv.height = 1; P.step(); if (on && sdt) Mp.watch(sdt); Mp.move(dt); } });
 })();
