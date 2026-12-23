@@ -18,7 +18,7 @@
   TU.accel = 11.5; TU.sprintAccel = 7;
   // the controls, or none at all while a scene holds the player (p.locked)
   var NONE = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, down: function () { return false; }, pressed: function () { return false; } };
-  function In() { var p = RP.G.player; return p && p.locked ? NONE : RP.In; }
+  function In() { var p = RP.G.player; return p && p.locked || RP.Switch && RP.Switch.busy ? NONE : RP.In; }
   // what they carry tells (p.load, kilos): from about 4 kg slower, over 10 no climbing. p.strong: 1, or more for Jonah
   function heavy(p) { return Math.max(0, (p.load || 0) / (p.strong || 1) - 4); }
   // a car isn't a crate: its bonnet and boot are lower than its roof, for feet, cover, bullets and the camera (`prof` in
@@ -29,10 +29,10 @@
   }
 
   P.create = function (spot, loadout) {
-    var a = RP.Chars.spawn('agent'); a.isPlayer = true; if (RP.Locker) RP.Locker.person(a);
+    var who = RP.Switch ? RP.Switch.next() : 'mara', a = RP.Chars.spawn(who); a.isPlayer = true; if (RP.Locker) RP.Locker.person(a);
     RP.R.scene.add(a.root);
     var p = {
-      actor: a, team: 'player', alive: true, radius: TU.radius, height: 1.8,
+      actor: a, who: who, team: 'player', alive: true, radius: TU.radius, height: 1.8,
       pos: new T.Vector3(spot.x, spot.y, spot.z), vel: new T.Vector3(), yaw: spot.yaw || 0, onGround: true, gy: spot.y, gmat: 'stone',
       state: 'move', st: 0, stealth: false, sprinting: false, stamina: 1, speed: 0, turnRate: 0, accel: 0, lastSpeed: 0,
       hp: TU.maxHealth, armour: 0, lastHit: -99, inv: {}, cur: 'fists', prevW: 'fists', throwId: 'coin',
@@ -86,6 +86,12 @@
     RP.emit('weapon', p);
   }
   P.equip = equip;
+  // another body for the same player (js/switch.js); gives back the one they had
+  P.body = function (p, who) {
+    var old = p.actor, a = RP.Chars.spawn(who); a.isPlayer = true; if (RP.Locker) RP.Locker.person(a); old.hold(null); old.setBack(null); old.root.visible = true; if (old.bones.Head) old.bones.Head.scale.setScalar(1); old.strikeAt = null;
+    p.model = null; p.reload = p.swap = p.melee = p.takedown = p.lock = null; p.cover = null; p.aiming = false; p.stealth = false; p.sprinting = false; p.speed = 0; p.lunge = 0; if (!p.vehicle) setState(p, 'move');
+    RP.R.scene.add(a.root); a.root.position.copy(p.pos); a.root.rotation.y = p.yaw; p.actor = a; if (p.vehicle) a.playFull('sitIdle', { fade: 0, loop: true, hold: true }); return old;
+  };
   P.refit = function (p) { if (p.cur !== 'fists') setHeld(p, p.cur); };
 
   // ------------------------------------------------------------------ helpers
@@ -189,7 +195,7 @@
     p.bloom = M.approach(p.bloom, 0, 3, dt);
     p.hipT = Math.max(0, p.hipT - dt);
     var sp = p.speed;
-    p.noise = p.stealth ? (sp > 0.3 ? TU.noiseStealth : 0) : sp > 5 ? TU.noiseSprint : sp > 2.5 ? TU.noiseJog : sp > 0.4 ? TU.noiseWalk : 0;
+    p.noise = p.stealth ? (sp > 0.3 ? TU.noiseStealth : 0) : sp > 5 ? TU.noiseSprint : sp > 2.5 ? TU.noiseJog : sp > 0.4 ? TU.noiseWalk : 0; p.noise *= p.quiet || 1;
     footsteps(p, dt);
     p.vis = (p.stealth ? 0.55 : 1) * (RP.G.night ? 0.7 : 1) * (p.state === 'cover' && !p.aiming ? 0.6 : 1);
     // interact (objectives, weapon swaps), drop the weapon in hand
@@ -909,7 +915,7 @@
     if (p.lunge) { var k = Math.max(0, p.lunge); W.move(p.pos, Math.sin(p.yaw) * k * 4 * dt, Math.cos(p.yaw) * k * 4 * dt, p.radius, 1.7); p.lunge -= dt * 4; if (p.lunge <= 0) p.lunge = 0; }
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
-      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus, { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
+      var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus * (p.strong || 1), { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
       if (e) { m.hit = true; crime(p, 'assault', e, 10); RP.Cam.shake(0.12 * m.knock); RP.G.hitstop = e.alive ? 0.02 + 0.03 * Math.min(2.4, m.knock) : 0.1; RP.haptic('hurt', 0.3 * m.knock); if (e.alive && !e.down) shove(e, p.yaw, 0.1 + 0.16 * m.knock); RP.emit('hitmark', e.alive ? 'hit' : 'kill'); p.countered = false; }
     }
     if (m.t >= m.def.dur) {

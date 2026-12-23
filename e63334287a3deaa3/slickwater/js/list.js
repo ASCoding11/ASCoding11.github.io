@@ -25,7 +25,7 @@
 
     cars: 'cars vehicles parked',
 
-    action: 'gunmodels weapons items fx combat player camera ai',
+    action: 'gunmodels weapons items fx combat player camera ai switch es/action',
 
     life: 'traffic',
 
