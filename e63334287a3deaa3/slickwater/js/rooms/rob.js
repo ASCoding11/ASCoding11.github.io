@@ -41,7 +41,7 @@
     if (o.c.safe) {
       use('safe', p[o.c.safe.at || 'safe'], { r: 1.1, get label() { return RP.t('Try the safe'); }, when: function () { return !X.on && !o.wait && r.parts.safe && !r.parts.safe.want && full(r, 'safe'); }, fn: function () { dial(o); } });
       use('loot', p[o.c.safe.loot || o.c.safe.at || 'safe'], { r: 1.1, hold: 0.8, rank: 0, get label() { return RP.t('Take what is inside'); }, when: function () { return r.parts.safe && r.parts.safe.t > 0.6 && full(r, 'safe'); }, fn: function () { loot(o); } });
-      if (r.parts.cash && !full(r, 'safe')) { r.parts.cash.show(false); r.parts.safe.want = r.parts.safe.t = 1; r.parts.safe.dir = 1; r.parts.safe.turn(r.parts.safe.q.swing); }
+      if (r.parts.cash && !full(r, 'safe')) { r.parts.cash.show(false); r.parts.safe.want = r.parts.safe.t = 1; r.parts.safe.dir = 1; r.parts.safe.turn(r.parts.safe.q.swing); if (r.parts.dial) r.parts.dial.show(false); }
     }
     if (o.c.fuse) use('fuse', p[o.c.fuse], { r: 1.3, hold: 1, get label() { return o.power ? RP.t('Cut the power') : RP.t('Power on'); }, fn: function () { power(o, !o.power); } });
     // glass cases with something in them: break it, then clear it out
@@ -74,7 +74,7 @@
   function loot(o) {
     var c = o.c.safe.cash, n = Math.round((c[0] + Math.random() * (c[1] - c[0])) / 10) * 10; took(o.r, 'safe'); if (o.r.parts.cash) o.r.parts.cash.show(false); RP.Cash.add(n, 'safe'); caught(o, 'The safe! They are in the safe!'); crime('burglary', o, 0); RP.emit('robbed', { room: o.r.id, what: 'safe', n: n, quiet: !o.seen && !o.alarm });
   }
-  function stones(o, k, n) { took(o.r, k); o.r.parts['case.' + k + '.loot'].show(false); RP.Audio.play && RP.Audio.play('keys.jingle', { gain: 0.6 }); RP.Cash.add(n, 'jewels'); caught(o, 'Not the sapphires!'); crime('robbery', o, 0); RP.emit('robbed', { room: o.r.id, what: 'case', n: n, quiet: !o.seen && !o.alarm }); }
+  function stones(o, k, n) { took(o.r, k); o.r.parts['case.' + k + '.loot'].show(false); RP.Audio.play && RP.Audio.play('keys.jingle', { gain: 0.6 }); RP.Cash.add(n, o.c.goods || 'jewels'); caught(o, o.c.plea || 'Not the sapphires!'); crime('robbery', o, 0); RP.emit('robbed', { room: o.r.id, what: 'case', n: n, quiet: !o.seen && !o.alarm }); }
   X.smash = function (id, name) { var r = RP.Rooms.all[id], q = r && r.rob && r.parts[name]; if (q) smash(r.rob, q, { x: 0, y: 0, z: 0, nx: 0, nz: 1 }); };
   function smash(o, q, h) {
     if (q.broken) return; q.broken = true; q.show(false); RP.W.navStale = true; var b = q.boxes[0] && q.boxes[0][0], p = b ? { x: b.x, y: (b.y0 + b.y1) / 2, z: b.z } : h; for (var i = 0; i < 3; i++) RP.FX.glassBurst(p.x + (i - 1) * 0.5 * Math.cos(b ? b.yaw : 0), p.y, p.z - (i - 1) * 0.5 * Math.sin(b ? b.yaw : 0), h.nx || 0, h.nz || 0);
@@ -126,7 +126,7 @@
   }
   function close(won) {
     var q = X.on, p = RP.G.player; if (!q) return; X.on = null; if (p) p.locked = q.was || false; if (el) el.style.display = 'none'; q.o.wait = 0.6;
-    if (won) { var s = q.o.r.parts.safe; s.locked = false; s.dir = 1; s.want = 1; RP.Audio.play && RP.Audio.play('mech.open', { pos: at3(q.o.r.points.safe, 0.4), gain: 1, rate: 0.7 }); RP.emit('door', q.o.r.id, 'safe', 1); }
+    if (won) { var s = q.o.r.parts.safe; if (q.o.r.parts.dial) q.o.r.parts.dial.show(false); s.unlock(); RP.Audio.play && RP.Audio.play('mech.open', { pos: at3(q.o.r.points.safe, 0.4), gain: 1, rate: 0.7 }); RP.emit('door', q.o.r.id, 'safe', 1); }
   }
   X.near = function () { var q = X.on; if (!q || q.n > 2) return 0; var d = Math.abs(((q.v - q.T[q.n]) % 50 + 75) % 50 - 25); return M.clamp(1 - d / 4, 0, 1); };
   function turn(dt) {

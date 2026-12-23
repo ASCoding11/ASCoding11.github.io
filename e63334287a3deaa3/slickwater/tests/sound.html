@@ -38,6 +38,7 @@ SCRIPTS.then(function () {
   'stone metal glass wood water flesh dirt cloth car'.split(' ').forEach(function (m) { add('Bullets and knocks', 'impact ' + m, 1.6, function () { A.impact(m, P(), 1); }); });
   [['guard', 'spot see hear lost calm down reload nade flank cover out'], ['police', 'stop hands run pull lost cuffs shot'], ['crowd', 'fright bump gun car rob'], ['driver', 'horn hit taken'], ['radio', 'up1 up2 up3 up4 up5 lost clear mark']].forEach(function (g) { g[1].split(' ').forEach(function (k) { add('People', 'says ' + g[0] + ' ' + k, 4, function () { A.play('say.' + g[0] + '.' + k + '.0.0', { pos: g[0] === 'radio' ? null : P(), bus: g[0] === 'radio' ? 'ui' : 'voice', gain: g[0] === 'radio' ? 0.22 : 0.32, rev: 0.25, ref: 5, vary: 0 }); }); }); });
   add('Bullets and knocks', 'near miss', 0.8, function () { A.whiz(P()); }); add('Bullets and knocks', 'ricochet', 1.6, function () { A.play('rico', { pos: P(), gain: 0.2, rev: 0.4 }); });
+  ['in', 'out', 'gasp'].forEach(function (k) { add('Handling', 'breath ' + k, 1.8, function () { A.play('breath.' + k, { bus: 'fx', gain: 0.5 }); }); });
   add('Fists and falls', 'punch', 1, function () { A.punch(P(), 1); }); add('Fists and falls', 'body falls', 1.4, function () { A.thud(P(), 1); });
   add('Big things', 'explosion', 5.5, function () { A.explosion(P(), 1); }); add('Big things', 'explosion far', 6, function () { var d = D; D = 200; A.explosion(P(), 1); D = d; }); add('Big things', 'window', 2.6, function () { A.glass(P()); });
   add('Big things', 'car hit light', 1.5, function () { A.impact('car', P(), 0.6); }); add('Big things', 'car hit hard', 3.4, function () { A.impact('car', P(), 1.8); });
@@ -103,6 +104,6 @@ SCRIPTS.then(function () {
   };
   window.__cases = function () { return order.map(function (n) { return { name: n, group: CASES[n].group, secs: CASES[n].secs }; }); };
   A.use(new OfflineAudioContext(2, 48000, 48000)); var t0 = performance.now();
-  A.load().then(function () { return A.load(Object.keys(CS.BEDS).concat(['bridge', 'bells', 'water', 'town', 'rotor', 'hall', 'platform', 'hvac', 'bar', 'play', 'cars', 'score', 'stings', 'voices'])); }).then(function () { var s = 0; for (var k in A.clips) s += A.clips[k].length; st.textContent = s + ' recordings in ' + Object.keys(A.clips).length + ' groups, ready in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s'; window.__ready = true; });
+  A.load().then(function () { return A.load(Object.keys(CS.BEDS).concat(['far', 'jazzdoor', 'beatdoor', 'bridge', 'bells', 'water', 'town', 'rotor', 'hall', 'platform', 'hvac', 'bar', 'play', 'cars', 'score', 'stings', 'voices'])); }).then(function () { var s = 0; for (var k in A.clips) s += A.clips[k].length; st.textContent = s + ' recordings in ' + Object.keys(A.clips).length + ' groups, ready in ' + ((performance.now() - t0) / 1000).toFixed(1) + ' s'; window.__ready = true; });
 }).catch(function (e) { console.error(e && e.stack || e); });
 </script></body></html>

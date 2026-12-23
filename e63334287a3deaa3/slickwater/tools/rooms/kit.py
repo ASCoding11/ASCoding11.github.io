@@ -30,7 +30,7 @@ def unit(v): v = np.asarray(v, float); return v / max(1e-9, np.linalg.norm(v))
 def rot(yaw): c, s = math.cos(yaw), math.sin(yaw); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 
 class Face:   # a grid of n x m points: P, N, uv; how it is lit is a little picture of its own (chart)
-    __slots__ = 'P N uv surf tint glow lamp out part ts poly lm at print nolight two'.split()
+    __slots__ = 'P N uv surf tint glow lamp out part ts poly lm at print nolight two mirror'.split()
 
 class Room:
     def __init__(R, id, at=(0, 0, 0), props=(), h=3.2, name=''):
@@ -40,6 +40,12 @@ class Room:
     @contextlib.contextmanager
     def frame(R, x=0, y=0, z=0, yaw=0):
         m = np.eye(4); m[:3, :3] = rot(yaw); m[:3, 3] = (x, y, z); R.M.append(R.M[-1] @ m)
+        try: yield R
+        finally: R.M.pop()
+    @contextlib.contextmanager
+    def upright(R, z=0, back=False):
+        """stands what is made inside on the wall at z: its (x, z) become (x, height) and its y comes out of the wall, towards -z (back: +z, x mirrored). For round things: poly, lathe, cyl"""
+        m = np.eye(4); m[:3, :3] = [[-1, 0, 0], [0, 0, 1], [0, 1, 0]] if back else [[1, 0, 0], [0, 0, 1], [0, -1, 0]]; m[2, 3] = z; R.M.append(R.M[-1] @ m)
         try: yield R
         finally: R.M.pop()
     def _p(R, p): p = np.asarray(p, float); m = R.M[-1]; return p @ m[:3, :3].T + m[:3, 3]
@@ -88,11 +94,12 @@ class Room:
             for a_, b_ in (('s', 't'), ('n', 't'), ('e', 't'), ('w', 't'), ('s', 'e'), ('s', 'w'), ('n', 'e'), ('n', 'w'), ('s', 'b'), ('n', 'b'), ('e', 'b'), ('w', 'b')):
                 if a_ in skip or b_ in skip: continue
                 na, nb = np.array(s_[a_]), np.array(s_[b_]); ax = np.abs(np.cross(na, nb)); m0 = (na + nb) * (X, Y, Z); e = ax * (X, Y, Z); edge(m0 - e, m0 + e, na, nb)
-    def poly(R, pts, y, surf, tint=None, up=True, holes=(), **k):
+    def poly(R, pts, y, surf, tint=None, up=True, holes=(), cut=None, **k):
         """a level polygon (x, z); its light picture covers its bounding box. holes: [(x0, z0, x1, z1)] are cut out"""
         from shapely.geometry import Polygon, box as sbox
         pg = Polygon(pts)
         for h in holes: pg = pg.difference(sbox(*h))
+        if cut is not None: pg = pg.difference(cut)   # (any shapely shape)
         x0, z0, x1, z1 = pg.bounds; m = SURF[surf.replace('out:', '')][0]; s = 1 if up else -1; n = (0, s, 0)
         C = [(x0, y, z1), (x1, y, z1), (x1, y, z0), (x0, y, z0)] if up else [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
         f = R.quad(*C, surf, tint, off=(0, 0), **k); f.poly = (pg, (x0, z0, x1, z1), up); return f
@@ -204,6 +211,9 @@ class Room:
     def glass(R, a, b, c, d, kind='pane', tint='#cfe0dd', two=True):
         R.G.append(dict(P=np.array([R._p(v) for v in (a, b, c, d)]), kind=kind, tint=lin(tint), part=R.cur))
     # ---------------------------------------------------------------- pictures
+    def mirror(R, a, b, c, d, eye=1.62, far=1.9, px=300):
+        """a looking glass on the face a b c d (a: its lower left corner). bake.py paints what somebody `far` metres before it sees there, their eyes `eye` above the floor"""
+        from PIL import Image; w, h = (float(np.linalg.norm(np.subtract(q, a))) for q in (b, d)); im = Image.new('RGB', (8, 8), '#000000'); f = R.decal(im, a, b, c, d, glow=4, size=(int(px * w), int(px * h))); f.mirror = (R._p((0, eye, 0))[1], far); return f
     def decal(R, img, a, b, c, d, glow=0, tint=(1, 1, 1), size=None, key=None, mul=False):
         """img on the face a b c d (a: its lower left corner); mul: it only darkens what is under it (white: nothing), for dirt and stains; size: how many pixels it gets on the sheet"""
         if not isinstance(img, str): k = key or f'i{len(R.prints)}'; R.prints.setdefault(k, (img, size or img.size)); img = k

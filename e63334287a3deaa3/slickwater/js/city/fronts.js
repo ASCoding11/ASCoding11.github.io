@@ -212,7 +212,7 @@
     if (RP.Shopfront.at(t, i)) return;   // shops (their awnings and signs: shops.js)
     // the front door
     var D = RP.Facade.street(q.si, q.bf, q.wf, q.L, o, q.seed, DR); if (D.dk < 0) return; var du = D.du, here = at(du), rise = D.rise;
-    if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
+    if (here && s.base === 2 && (q.si === 4 || q.si === 5 || q.si === 40 || q.si === 41) && !shed && hh(q.sd, q.b, 9) < 0.5 && !(RP.Rooms && RP.Rooms.front(q.px, q.pz)) && clear(3.9, 1.3)) { S.add('canopy', q.px, 0.15, q.pz, q.yaw, 1, 1, CLOTH[Math.floor(hh(q.sd, q.b, 10) * 4)]); S.add('poles', q.px, 0.15, q.pz, q.yaw); [-1.1, 1.1].forEach(function (o) { solid(j, q.px + q.nx * 3.48 + q.dx * o, q.pz + q.nz * 3.48 + q.dz * o, 0.05, 0.05, 0.15, 2.5, q.yaw, 'metal'); }); }
     // a house: the flight up to its door (its foot stands on the sidewalk), a railing round the area in front
     var id2 = rise > 1.2 ? 'stoop0' : rise > 0.8 ? 'stoop1' : rise ? 'steps' : null, st = B.STOOP[id2], out = 1.15;
     if (st) {

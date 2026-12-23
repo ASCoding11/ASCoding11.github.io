@@ -152,7 +152,9 @@
     if (!out) { out = _gRing[_gI]; _gI = (_gI + 1) & 63; }
     step = step == null ? TUN.stepUp : step;
     var th = W.terrainH(x, z), best = th, bb = null;
-    if (W.roofAt) { var rh = W.roofAt(x, z); if (rh > best && rh <= yRef + step) { best = rh; bb = ROOF; } }
+    if (W.roofAt) { var rh = W.roofAt(x, z); if (rh > best && rh <= yRef + step) { best = rh; bb = ROOF; }
+      // (beside a higher roof its height begins up to a metre before its wall stands: there you are still on the lower one, not falling through the house)
+      else if (rh > yRef && yRef > 3) for (var q = 0; q < 4; q++) { rh = W.roofAt(x + (q === 0 ? 1 : q === 1 ? -1 : 0), z + (q === 2 ? 1 : q === 3 ? -1 : 0)); if (rh > best && rh <= yRef + step && rh > yRef - 1.2) { best = rh; bb = ROOF; } } }
     var l = W.near(x, z, 0.1, _nb), ln = W.nearN;
     for (var i = 0; i < ln; i++) {
       var b = l[i]; toLocal(b, x, z, _l);

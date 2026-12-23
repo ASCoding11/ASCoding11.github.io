@@ -1,7 +1,7 @@
 """The old rows of Chelsea, Gramercy Park and Stuyvesant Square -> js/city/landmarks/chelsearows.js. The method, and most of the code, is the Villages' (villages/rows.py);
 what differs: the districts, the streets around them, the houses' kinds (nearly all are private houses with high stoops), and what is left out.
 The data: the landmark commission's building records on NYC Open Data (gpmc-yuvp), one or more files lpc*.json in a folder outside the repo.
-RUN IT AGAIN WHENEVER THE TILES CHANGE, and after a landmark's cut takes one of its houses.   python3 -B chelsea-rows.py <folder>"""
+chelsea-register.py adds lpc_z.json to that folder from register.json. RUN IT AGAIN WHENEVER THE TILES CHANGE, and after a landmark's cut takes one of its houses.   python3 -B chelsea-rows.py <folder>"""
 import json, re, sys, os, glob, collections, hashlib, subprocess, numpy as np, shapely, shapely.geometry as sg
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city')]; from tile import bld; from common import polys
 OUT = os.path.join(H, '..', '..', 'js', 'city', 'landmarks', 'chelsearows.js')
@@ -14,30 +14,32 @@ def parts(g):  # at most six houses in one piece, fewer when they are big
     Q = [[]]; w = 0
     for o in g:
         q = weight(o)
-        if Q[-1] and (len(Q[-1]) == 6 or w + q > 135): Q.append([]); w = 0
+        if Q[-1] and (len(Q[-1]) == 6 or w + q > 118): Q.append([]); w = 0
         Q[-1].append(o); w += q
     return Q
 def key(s): m = re.search(r'(\d+)(?:st|nd|rd|th)?\b(?! ?-)', s) if re.search(r'^(?:[EW]|East|West)\b\.? \d', s) else None; return m.group(1) if m else re.sub(r'^(West|East|W|E) ', '', s + ' ?').split()[0].lower()
 L = []; LK = []
 for q in R['E']:
     a, b = N[q[0]], N[q[1]]
-    if -1300 < a[0] < 2000 and 700 < a[1] < 2650 and isinstance(q[2], int) and 0 <= q[2] < len(R['names']): L.append(sg.LineString([a[:2], b[:2]])); LK.append(key(R['names'][q[2]]))
+    if -1300 < a[0] < 2000 and 700 < a[1] < 2950 and isinstance(q[2], int) and 0 <= q[2] < len(R['names']): L.append(sg.LineString([a[:2], b[:2]])); LK.append(key(R['names'][q[2]]))
 RT = shapely.STRtree(L)
 B = bld(400, 1750, 1500); U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) for q in B]; T = shapely.STRtree(U)
+geo = lambda x: [sg.shape(x['the_geom'])] if x.get('ours') else polys(x['the_geom'])   # register.json's are in metres already
 big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
-def street(m, n):
-    for d in (3, 6, 9, 12, 15, 18, 21):
+def street(m, n, near=3):   # near: what stands closer than this is a step or a sliver, not a neighbour
+    for d in (3, 6, 9, 12, 15, 18, 21, 24, 27, 30):
         p = sg.Point(m + n * d)
-        if d < 15 and any(U[i].contains(p) for i in T.query(p)): return None
+        if near <= d < 15 and any(U[i].contains(p) for i in T.query(p)): return None
         c = [i for i in RT.query(p.buffer(2.2)) if L[i].distance(p) < 2.2]
         if c: return LK[min(c, key=lambda i: L[i].distance(p))]
 own = set()
-for x, z in json.loads(subprocess.check_output(['node', os.path.join(H, 'chelsea-cuts.js')])):
+for x, z in json.loads(subprocess.check_output(['node', os.path.join(H, 'chelsea-cuts.js')])) + [o[1:3] for o in json.load(open(os.path.join(H, 'chelsea-others.json')))]:   # and what other parts made by hand (tests/chelsea-doubles.js)
     c = [i for i in T.query(sg.Point(x, z)) if U[i].buffer(.1).contains(sg.Point(x, z))]
+    own |= {i for i in range(len(B)) if abs(B[i][1][0] - x) < .06 and abs(B[i][1][1] - z) < .06}   # the middle of a bent building can lie outside it
     if c: own.add(min(c, key=lambda i: np.hypot(B[i][1][0] - x, B[i][1][1] - z)))
 hsh = lambda s: int.from_bytes(hashlib.md5(s.encode()).digest()[:4], 'big'); out = []; why = collections.Counter(); seen = set()
 for x in D:
-    g = shapely.union_all(polys(x['the_geom'])); c = max([(U[i].intersection(g).area, i) for i in T.query(g)], default=(0, 0)); i = c[1]
+    g = shapely.union_all(geo(x)); c = max([(U[i].intersection(g).area, i) for i in T.query(g)], default=(0, 0)); i = c[1]
     if c[0] < .6 * g.area: why['not found'] += 1; continue
     if i in own or i in seen: why['taken'] += 1; continue
     if not .55 < g.area / U[i].area < 1.7: why['several houses in one'] += 1; continue
@@ -48,8 +50,12 @@ for x in D:
         if l < 3: continue
         s = street((a + b) / 2, np.array([(b - a)[1], -(b - a)[0]]) / l)
         if s: F.append((s != sk, j, l))
+    if not F and x.get('ours'):
+        for j in range(len(P)):
+            a, b = P[j], P[(j + 1) % len(P)]; l = float(np.hypot(*(b - a))); s = l > 3 and street((a + b) / 2, np.array([(b - a)[1], -(b - a)[0]]) / l, 7)
+            if s: F.append((s != sk, j, l))
     F.sort(key=lambda f: (f[0], -f[2]))
-    if not F or F[0][0] and len(F) > 1: why['no front'] += 1; continue
+    if not F or F[0][0] and len(F) > 1 and not x.get('ours'): why['no front'] += 1; continue
     if F[0][2] > 17: why['wide'] += 1; continue
     seen.add(i); h = hsh(addr); st, bt, m = x['style_prim'], x['build_type'], x['mat_prim'] + ' ' + x['mat_sec']; y = int(re.search(r'1[789]\d\d|20\d\d', x['date_combo'] + ' 1860').group(0)); ten = bool(re.search('Tenement|Apart', bt)); shop = bool(SHOP.search(bt))
     t = 'fed' if 'Federal' in st else 'greek' if 'Greek' in st and 'neo' not in st else 'neo' if 'neo-Grec' in st else 'ital' if re.search('Italianate|Second Emp', st) else 'queen' if re.search('Queen|Romanesque', st) else 'ren' if re.search('Renaiss|Beaux|Colonial|Neoclass', st) else 'fed' if y < 1833 else 'greek' if y < 1851 else 'ital' if y < 1872 else 'neo' if y < 1884 else 'queen' if y < 1893 else 'ren'
