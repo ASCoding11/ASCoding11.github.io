@@ -6,3 +6,7 @@ Run it again (and raise `?v=` in `js/city/yards.js`) when the city's tiles chang
 `js/places.js` is written into the file as `keep`, and nothing solid is put within 5 m of those.
 
 `ground.js` reads the tiles through the game's own `js/city/worker.js`, so what it finds is what the game has.
+
+## The edges of the map
+
+`node --max-old-space-size=4000 tools/yards/edge.js [cache folder]` (2 s with the cache) writes `assets/yards/edge.json` for `js/city/edges.js`: the fences and closed streets along the three straight cuts (north, east, south), the row of houses across the way (each borrows its looks from a real building nearby) and the pieces of street where no traffic goes. Raise `?v=` in `edges.js` when it changes. Checks: `tests/edges-check.js` and `tests/edges-current.js`, both through `tests/play.js`.
