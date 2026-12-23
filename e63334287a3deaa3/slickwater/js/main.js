@@ -42,8 +42,8 @@
   function dark(on) { var f = $('fade'); f.classList.toggle('on', on); f.classList.remove('slow'); clearTimeout(dark.t); if (on) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
   function look(x, y, z) { focus.x = x; focus.y = y; focus.z = z; focus.vx = focus.vz = 0; }
   // waits until the streets round there are in (the loop goes on turning meanwhile; tests turn it themselves)
-  function wait(x, z) {
-    var t0 = performance.now(), n = 0; return new Promise(function (ok) { (function again() { if (RP.test && !RP.live) tick(1 / 60, true); if (++n > 3 && here(x, z) || performance.now() - t0 > 40000) return ok(); setTimeout(again, RP.test ? 8 : 30); })(); });
+  function wait(x, z, tell) {
+    var t0 = performance.now(), n = 0; return new Promise(function (ok) { (function again() { if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); if (++n > 3 && here(x, z) || performance.now() - t0 > 40000) return ok(); setTimeout(again, RP.test ? 8 : 30); })(); });
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
@@ -203,19 +203,21 @@
   }
 
   // ------------------------------------------------------------------ boot
+  // (the screen while it loads is the Back Room's own, ../loadscreen.js: the download fills its first part by itself)
   Game.boot = function () {
-    var canvas = $('view'), bar = $('loadBar'), say = function (t) { $('loadText').textContent = RP.t(t); };
-    try { R.init(canvas); } catch (e) { console.error(e); say('This device could not start 3D graphics (WebGL).'); return; }
-    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; say('Loading the city');
-    var t0 = performance.now(); G.focus = null;
-    S.load(function (k) { bar.style.width = Math.round(k * 70) + '%'; }).then(function () {
-      say('Building the streets'); bar.style.width = '74%'; return sleep(20);
+    var canvas = $('view'), L = window.LoadScreen || { step: function () {}, part: function () {}, fail: function () {}, done: sleep, painted: sleep }, t0 = performance.now();
+    try { R.init(canvas); } catch (e) { console.error(e); L.fail('This device could not start 3D graphics (WebGL).'); return; }
+    if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
+    S.load().then(function () {
+      RP.loadMs = performance.now(); L.step('Laying the streets'); return L.painted();
     }).then(function () {
-      S.run('init'); RP.Menu.build(); G.focus = focus; titlePlace(); G.loading = true; menuCamera(0); requestAnimationFrame(loop); return wait(focus.x, focus.z);
+      S.run('init'); RP.Menu.build(); G.focus = focus; titlePlace(); G.loading = true; menuCamera(0); requestAnimationFrame(loop); L.step('Putting up the buildings'); return L.painted();
     }).then(function () {
-      G.loading = false; bar.style.width = '100%'; RP.buildMs = performance.now() - t0; $('loading').hidden = true; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
-      showScreen(seen || RP.test ? 'title' : 'note'); window.__ready = true;
-    }).catch(function (e) { console.error(e); $('loadText').textContent = RP.t('Something failed to load: {e}. Try reloading the page.', { e: e && e.message || e }); });
+      return wait(focus.x, focus.z, function () { L.part(RP.City.share()); });
+    }).then(function () {
+      G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
+      showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) return up; if ($('ls')) $('ls').style.display = 'none';
+    }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };
   window.addEventListener('pointerdown', function () { RP.Audio.init(); }, { once: false }); window.addEventListener('keydown', function () { RP.Audio.init(); }, { once: true });
   window.addEventListener('pagehide', function () { if (G.running && !RP.Run.cur) Game.keep(); });

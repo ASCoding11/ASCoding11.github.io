@@ -21,11 +21,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .padnav button:focus,.padnav select:focus,.padnav input:focus,.padnav a.btn:focus{outline:2px solid var(--lamp);outline-offset:3px}
 .wm{margin:0;line-height:0} .wm svg{display:block;width:100%;height:auto;color:var(--chalk)}
 
-/* ---------- loading: the name, and a ruler that fills */
-#loading{position:fixed;inset:0;z-index:40;display:grid;align-items:center;background:var(--night);padding:0 max(24px,7.2vw)}
-#loading .in{width:min(400px,78vw)} #loading p{margin:14px 0 0;color:var(--dim);font-size:16px;line-height:1.4}
-.lbar,#meters i{--tick:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px)}
-.lbar{margin-top:44px;height:14px;background:rgba(238,240,236,.24);-webkit-mask:var(--tick);mask:var(--tick)} #loadBar{height:100%;width:0;background:var(--lamp);transition:width .3s}
+#meters i{--tick:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 8px)}
 
 /* ---------- screens */
 .screen{position:fixed;inset:0;z-index:30}
