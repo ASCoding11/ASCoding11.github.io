@@ -37,10 +37,15 @@ def build(kind, spec, root, outdir):
     k = spec.get('headscale', 1.0) * (.112 if a['gender'] == 'man' else .106) / np.linalg.norm((L[33] + L[263]) / 2 - L[152]); at = (el + er) / 2 + np.array(spec.get('headat', (0, 0, 0))); put = lambda X: (X - em) * k + at
     hp = put(h['pos']); L = put(L); nk, hd = P[IDX['neck_01']], P[IDX['Head']]
     hi_ = [t for t in mats if t[2] == 'head'][0][0]; T = me['tris']; vt = me['vert']; ht = vt[T[me['tmat'] == hi_]]; cut = nk[1] + spec.get('cut', .024)
+    kt_ = T[me['tmat'] == hi_]
+    # (only the piece with the chin on it: the rest is the old head's hair)
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    w_ = vt[kt_]; _, pi = np.unique(np.round(V, 4), axis=0, return_inverse=True); g_ = pi.reshape(-1)[w_]; n_ = g_.max() + 1; _, lab = connected_components(coo_matrix((np.ones(len(g_) * 2), (np.r_[g_[:, 0], g_[:, 0]], np.r_[g_[:, 1], g_[:, 2]])), (n_, n_)), directed=False); skinp = ~np.isin(w_, np.nonzero(eye > .1)[0]).any(1); cd = np.linalg.norm(V[w_].mean(1) - (L[152] + [0, 0, -.005]), axis=1); cd[~skinp] = 9; kt_ = kt_[lab[g_[:, 0]] == lab[g_[cd.argmin(), 0]]]
+    ht = vt[kt_]
     # ---- the neck: its lower part takes the shape of the body's own neck, so that it goes into the collar and meets the chest
     ax = hd - nk; ax /= np.linalg.norm(ax); rel = hp - nk; tt = rel @ ax; r_ = rel - tt[:, None] * ax; rr = np.linalg.norm(r_, axis=1); d = r_ / np.maximum(rr, 1e-6)[:, None]; nh = h['nhead']; cand = np.nonzero((np.arange(len(hp)) < nh) & (hp[:, 1] < L[152][1] + .06) & (hp[:, 1] > cut - .06))[0]; seen = ht[(V[ht][:, :, 1].min(1) > cut - .12)]
     _, u1, iv = np.unique(np.round(hp[cand], 5), axis=0, return_index=True, return_inverse=True); R = radius(V, seen, nk + tt[cand[u1], None] * ax, d[cand[u1]])[iv.reshape(-1)]; 
-    known = ~np.isnan(R); th = np.arctan2(d[cand] @ [1, 0, 0], d[cand] @ [0, 0, 1]); kq = np.c_[np.cos(th) * .06, np.sin(th) * .06, tt[cand]]; low = rr[cand] < .085; dk, ik = cKDTree(kq[known]).query(kq, 4); q_ = 1 / (dk + 1e-3) ** 2; R = np.where(known, R, (R[known][ik] * q_).sum(1) / q_.sum(1) - .002); w = np.zeros(len(hp)); top = cut + .05; ww = 1 - sm(hp[cand, 1], cut + .008, top); jaw = 1 - sm(rr[cand] - R, .010, .034); w[cand] = np.where(np.isnan(R), 0, ww * np.where(hp[cand, 1] < cut + .008, 1, jaw)); R0 = np.zeros(len(hp)); R0[cand] = np.nan_to_num(R)
+    R = np.where((d[cand, 2] < .2) & (R > spec.get('nape', .072)), np.nan, R); known = ~np.isnan(R); th = np.arctan2(d[cand] @ [1, 0, 0], d[cand] @ [0, 0, 1]); kq = np.c_[np.cos(th) * .06, np.sin(th) * .06, tt[cand]]; low = rr[cand] < .085; dk, ik = cKDTree(kq[known]).query(kq, 4); q_ = 1 / (dk + 1e-3) ** 2; R = np.where(known, R, (R[known][ik] * q_).sum(1) / q_.sum(1) - .002); w = np.zeros(len(hp)); top = cut + .05; ww = 1 - sm(hp[cand, 1], cut + .008, top); jaw = 1 - sm(rr[cand] - R, .010, .034); w[cand] = np.where(np.isnan(R), 0, ww * np.where(hp[cand, 1] < cut + .008, 1, jaw)); R0 = np.zeros(len(hp)); R0[cand] = np.nan_to_num(R)
     hp = hp + d * ((R0 + .0009 - rr) * w)[:, None]
     keepv = np.ones(len(hp), bool); keepv[:nh] = hp[:nh, 1] > cut - .050; sh = np.abs(hp[:nh, 0]) > .1; keepv[:nh] &= ~sh; far_ = np.zeros(len(hp), bool); far_[cand] = ((rr[cand] - R > .03) & (hp[cand, 1] < cut + .012)) | ((rr[cand] - R > .022) & (d[cand, 2] < .3) & (hp[cand, 1] < cut + .075) & (rr[cand] > .06)); keepv &= ~far_; ht_ = h['tri'][keepv[h['tri']].all(1)]
     hn = h['nrm'].copy(); nn = mh.normals(hp[:nh], ht_[(ht_ < nh).all(1)]); _, inv = np.unique(np.round(hp[:nh], 5), axis=0, return_inverse=True); inv = inv.reshape(-1); s = np.zeros((inv.max() + 1, 3)); np.add.at(s, inv, nn); s = s[inv]; s /= np.maximum(np.linalg.norm(s, axis=1, keepdims=True), 1e-9); hn[:nh] = np.where((w[:nh] > .001)[:, None], s, hn[:nh])
@@ -61,11 +66,7 @@ def build(kind, spec, root, outdir):
         c = np.asarray(Image.open(find(m, 'color')).convert('RGBA')).astype(np.float32)
         for op in spec.get('ops', {}).get(p, []): c = op(c)
         full[p] = c
-    kt_ = T[me['tmat'] == hi_]
-    # (only the piece with the chin on it: the rest is the old head's hair)
-    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
-    w_ = vt[kt_]; _, pi = np.unique(np.round(V, 4), axis=0, return_inverse=True); g_ = pi.reshape(-1)[w_]; n_ = g_.max() + 1; _, lab = connected_components(coo_matrix((np.ones(len(g_) * 2), (np.r_[g_[:, 0], g_[:, 0]], np.r_[g_[:, 1], g_[:, 2]])), (n_, n_)), directed=False); skinp = ~np.isin(w_, np.nonzero(eye > .1)[0]).any(1); cd = np.linalg.norm(V[w_].mean(1) - (L[152] + [0, 0, -.005]), axis=1); cd[~skinp] = 9; kt_ = kt_[lab[g_[:, 0]] == lab[g_[cd.argmin(), 0]]]
-    kept = kt_[(V[vt[kt_]][:, :, 1] < cut + .006).all(1) & (V[vt[kt_]][:, :, 2].mean(1) > nk[2] - .062)]; un = me['UV'][kept] if len(kept) else np.zeros((1, 3, 2)); u0, u1 = un.reshape(-1, 2).min(0) - .004, un.reshape(-1, 2).max(0) + .004
+    kept = kt_[(V[vt[kt_]][:, :, 1] < cut + .006).all(1) & (V[vt[kt_]][:, :, 2].mean(1) > nk[2] - .062) & ((V[vt[kt_]][:, :, 2].mean(1) > nk[2] - .02) | (V[vt[kt_]][:, :, 1].mean(1) > cut - .012) | bool(spec.get('backless')))]; un = me['UV'][kept] if len(kept) else np.zeros((1, 3, 2)); u0, u1 = un.reshape(-1, 2).min(0) - .004, un.reshape(-1, 2).max(0) + .004
     extra = [p for _, _, p in mats if p not in ('body', 'head')]; AW, AH = BS + HS, max(BS, HS) + EX; atlas = np.zeros((AH, AW, 3), np.float32) + 90; nrm = np.zeros((AH // 2, AW // 2, 3), np.uint8); nrm[...] = (128, 128, 255); rects = {'body': (0, 0, BS, BS), 'head': (0, BS, EX, EX)}
     for n_, p in enumerate(extra): rects[p] = (EX * (1 + 2 * n_), BS, EX, EX)
     # skin on the body: found by its colour and by which bones move it, and brought to the face's own colour
@@ -88,6 +89,22 @@ def build(kind, spec, root, outdir):
             q_ = me['UV'][t]; c_ = np.c_[q_[:, :, 0].mean(1) % 1, 1 - q_[:, :, 1].mean(1) % 1]
             for x0, y0, x1, y1 in spec.get('drop', []): k_ = ~((c_[:, 0] > x0) & (c_[:, 0] < x1) & (c_[:, 1] > y0) & (c_[:, 1] < y1)); t, c_ = t[k_], c_[k_]
         return kept if p == 'head' else t
+    # holes the maker left under the old hair, at the back of the collar: closed with a fan
+    def patch(t, uvt):
+        w_ = np.unique(np.round(V, 4), axis=0, return_inverse=True)[1].reshape(-1)[vt[t]]; ed = {}
+        for f in range(len(t)):
+            for a_ in range(3): ed[(w_[f, a_], w_[f, (a_ + 1) % 3])] = (f, a_)
+        nx = {b_: (a_, ed[(a_, b_)]) for a_, b_ in ed if (b_, a_) not in ed}; seen_, out = set(), []
+        for s0 in list(nx):
+            loop, x = [], s0
+            while x in nx and x not in seen_ and len(loop) < 60: seen_.add(x); loop.append(nx[x][1]); x = nx[x][0]
+            if x != s0 or not 3 <= len(loop) <= 26: continue
+            cs = [t[f][(a_ + 1) % 3] for f, a_ in loop]; X = V[vt[cs]]
+            if np.abs(X[:, 0]).max() < .12 and X[:, 2].max() < nk[2] - .02 and X[:, 1].min() > nk[1] - .22 and np.ptp(X[:, 1]) < .16: out.append(cs)
+        if spec.get('mend') and not out:                                          # a bite out of the collar's own edge: the edge there, taken round its middle
+            cs = {int(w_[f, a_]): t[f][a_] for f, a_ in [nx[x][1] for x in nx]}; cs = [q for q in cs.values() if abs(V[vt[q]][0]) < .085 and V[vt[q]][2] < nk[2] - .03 and nk[1] - .16 < V[vt[q]][1] < cut + .02]
+            if len(cs) > 3: X = V[vt[cs]]; m_ = X.mean(0); cs = [cs[q] for q in np.argsort(np.arctan2(X[:, 1] - m_[1], X[:, 0] - m_[0]))]; print('mend', np.round(X, 3).tolist()); out.append(cs)
+        return out
     parts = []
     for i, m, p in mats:
         x, y, wd, hg = rects[p]; t = region(i, p)
@@ -103,6 +120,13 @@ def build(kind, spec, root, outdir):
         f = find(m, 'specular'); gl = np.zeros(len(vv)); q2 = me['UV'][c]
         if f: sp = BP.lum(np.asarray(Image.open(f).convert('RGB').resize((256, 256), Image.BOX)).astype(np.float32)); gl = sp[np.clip(((1 - q2[:, 1]) * 256).astype(int), 0, 255), np.clip((q2[:, 0] * 256).astype(int), 0, 255)] / 255
         tint = (sk < .5) * (p == 'body') * spec.get('tintable', 1.0); au = np.c_[(x + np.clip(u2.reshape(-1, 2)[:, 0], .003, .997) * wd) / AW, (y + np.clip(u2.reshape(-1, 2)[:, 1], .003, .997) * hg) / AH]
+        if p == 'body':
+            for cs in patch(t, None):
+                cs = np.array(cs); at_ = {int(k2): n for n, k2 in enumerate(c)}; sel = np.array([at_[int(q2)] for q2 in cs]); mid_ = V[vt[cs]].mean(0); n_ = len(cs); cu = au[sel]; best = np.median(cu, 0); cu = cu[np.abs(cu - best).sum(1).argmin()]
+                o3 = np.stack([np.arange(n_), (np.arange(n_) + 1) % n_], 1); P3 = np.stack([V[vt[cs[o3[:, 0]]]], V[vt[cs[o3[:, 1]]]], np.repeat(mid_[None], n_, 0)], 1); nn3 = np.cross(P3[:, 1] - P3[:, 0], P3[:, 2] - P3[:, 0]).sum(0); nn3 /= np.linalg.norm(nn3); 
+                if nn3[2] > 0: P3 = P3[:, ::-1]; o3 = o3[:, ::-1]
+                j3 = np.stack([vt[cs[o3[:, 0]]], vt[cs[o3[:, 1]]], np.full(n_, vt[cs[0]])], 1) if nn3[2] <= 0 else np.stack([np.full(n_, vt[cs[0]]), vt[cs[o3[:, 0]]], vt[cs[o3[:, 1]]]], 1); print('closed a hole of', n_)
+                parts.append(dict(pos=P3.reshape(-1, 3), nrm=np.repeat([[0, .25, -.97]], n_ * 3, 0), uv=np.repeat(cu[None], n_ * 3, 0), mat=np.repeat([[0, .1, 0, 1. * spec.get('tintable', 1.0)]], n_ * 3, 0), jnt=jid[j3.reshape(-1)], wgt=wgt[j3.reshape(-1)]))
         parts.append(dict(pos=V[vv], nrm=N[c], uv=au, mat=np.c_[sk, np.where(sk > .5, .22, np.clip(gl * 1.6, 0, 1)), np.zeros(len(vv)), np.where(sk > .5, 0, tint)], jnt=jid[vv], wgt=wgt[vv]))
     atlas[0:HS, BS:BS + HS] = S.srgb(h['tex']); nm = np.clip(h['nm'] * 127.5 + 127.5, 0, 255).astype(np.uint8); nrm[0:HS // 2, BS // 2:(BS + HS) // 2] = np.asarray(Image.fromarray(nm).resize((HS // 2, HS // 2), Image.LANCZOS))
     def weld(ps):
@@ -113,7 +137,7 @@ def build(kind, spec, root, outdir):
     # what the far versions are cut from: the body with a plain head (no lashes, no teeth, no inside of the mouth)
     nT = ht_[(ht_ < nh).all(1) | (h['mat'][ht_][:, :, 2] > .5).all(1)]; far = [{k2: v[re[nT].reshape(-1)] for k2, v in head.items()}]; fb, fi = weld([{k2: v[bi] for k2, v in body.items()}] + far); meshes.append(('Far', fb, fi, None))
     if spec.get('hair'):
-        import groom; g = groom.grow(h, spec['hair'], put, a); JH = np.zeros((len(g['pos']), 4), int); JH[:, 0] = IDX['Head']; WH = np.zeros((len(g['pos']), 4)); WH[:, 0] = 1
+        import groom; g = groom.grow(h, spec['hair'], put, a, body=((V - at) / k + em, N_v(V, vt[T])) if hs_.get('comb') == 'down' else None); JH = np.zeros((len(g['pos']), 4), int); JH[:, 0] = IDX['Head']; WH = np.zeros((len(g['pos']), 4)); WH[:, 0] = 1
         dn_ = 1 - sm(g['pos'][:, 1], nk[1] - .10, nk[1] + .02) if g.get('long') else np.zeros(len(g['pos'])); JH[:, 1] = IDX['neck_01']; JH[:, 2] = IDX['spine_03']; b1 = 1 - sm(g['pos'][:, 1], hd[1] - .02, hd[1] + .06) if g.get('long') else dn_; WH[:, 2] = dn_; WH[:, 1] = b1 * (1 - dn_) * .8; WH[:, 0] = 1 - WH[:, 1] - WH[:, 2]
         hm_ = dict(pos=g['pos'], nrm=g['nrm'], uv=g['uv'], mat=g['mat'], jnt=JH, wgt=WH); meshes.append(('Hair', hm_, g['idx'].reshape(-1), None)); i2 = g['idx2'].reshape(-1); us, iv2 = np.unique(i2, return_inverse=True); meshes.append(('Hair1', {k2: v[us] for k2, v in hm_.items()}, iv2.reshape(-1), None))
     J = []

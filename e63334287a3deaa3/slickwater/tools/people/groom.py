@@ -54,11 +54,12 @@ class Head:
     def __init__(s, V):
         q = F[G == 'body']; q = q[(V[q][:, :, 1].min(1) > .50) & (np.abs(V[q][:, :, 0]).max(1) < .22)]; T = mh.tri(q); N = mh.normals(V, T); r = np.random.default_rng(1); u = r.random((len(T) * 3, 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u); t = np.tile(T, (3, 1)); w = np.c_[1 - u.sum(1), u]
         s.P = np.r_[V[np.unique(T)], (V[t] * w[..., None]).sum(1)]; s.N = unit(np.r_[N[np.unique(T)], (N[t] * w[..., None]).sum(1)]); s.t = cKDTree(s.P)
+    def add(s, b): k = b[0][:, 1] < s.P[:, 1].min() + .13; s.P = np.r_[s.P, b[0][k]]; s.N = np.r_[s.N, b[1][k]]; s.t = cKDTree(s.P)
     def out(s, X):
         d, i = s.t.query(X, 4); w = 1 / (d + 1e-4) ** 2; w /= w.sum(1, keepdims=True); n = unit((s.N[i] * w[..., None]).sum(1)); p = (s.P[i] * w[..., None]).sum(1); return ((X - p) * n).sum(1), n
 
-def grow(h, style, put, a):
-    st = dict(STYLES[style] if isinstance(style, str) else {**STYLES[style['like']], **style}); g = np.random.default_rng(st.get('seed', 11)); V, L = h['V'], h['L']; hd = Head(V); eyey = (L[33, 1] + L[263, 1]) / 2; brow = L[[105, 334], 1].mean(); ear = (L[234] + L[454]) / 2; top = V[:13380, 1].max(); mid = np.array([0, brow + .01, ear[2] - .035]); half = abs(L[234][0] - L[454][0]) / 2
+def grow(h, style, put, a, body=None):
+    st = dict(STYLES[style] if isinstance(style, str) else {**STYLES[style['like']], **style}); g = np.random.default_rng(st.get('seed', 11)); V, L = h['V'], h['L']; hd = Head(V); hd.add(body) if body is not None else None; eyey = (L[33, 1] + L[263, 1]) / 2; brow = L[[105, 334], 1].mean(); ear = (L[234] + L[454]) / 2; top = V[:13380, 1].max(); mid = np.array([0, brow + .01, ear[2] - .035]); half = abs(L[234][0] - L[454][0]) / 2
     # roots: even over the scalp, a few more along the front edge
     q = F[G == 'body']; T = mh.tri(q[(V[q][:, :, 1].min(1) > eyey - .10)]); ar = np.linalg.norm(np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]), axis=1); N = mh.normals(V, mh.tri(q)); m = st['n'] * 14; t = T[g.choice(len(T), m, p=ar / ar.sum())]; u = g.random((m, 2)); u = np.where(u.sum(1, keepdims=True) > 1, 1 - u, u); w = np.c_[1 - u.sum(1), u][..., None]; P = (V[t] * w).sum(1); Np = unit((N[t] * w).sum(1)); on = S.scalp(P[None], V, a)[0]; earw = (S.EAR[t] * w[..., 0]).sum(1); rec = st.get('recede', 0)
     if rec: on = on * sm(-(P[:, 2] - (L[10][2] - .02 - rec * (1 + 1.2 * np.minimum(1, np.abs(P[:, 0]) / .05) - 1.0))), -.004, .004) if 0 else on * (1 - sm(P[:, 2], L[10][2] - .045 - rec, L[10][2] - .040 - rec) * sm(P[:, 1], brow + .045, brow + .05))
