@@ -33,27 +33,27 @@
   P.SCAN = 40;   // layer 40 + n: surface n of RP.Scans (concrete, setts, dirt ...); hard pool only
   P.MEAN = [];   // the average colour of each surface, by which it is divided
   [[0.42, 0.4013, 0.2999], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
-  P.uA = { value: null }; P.uB = { value: null };
+  P.uA = { value: null }; P.uB = { value: null }; P.sizeU = { value: 256 };   // (sizeU: how wide a layer is just now)
   function make(N, fmt, srgb) {
     var t = new T.DataArrayTexture(null, N, N, NL); t.format = fmt; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter;
     t.generateMipmaps = true; t.anisotropy = Math.min(4, RP.R.aniso || 1); if (srgb) t.encoding = T.sRGBEncoding; t.unpackAlignment = 1; t.source.dataReady = false; t.needsUpdate = true; RP.R.renderer.initTexture(t); return t;
   }
   function withTex(t, fn) { var r = RP.R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D_ARRAY, r.properties.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); fn(gl); r.state.unbindTexture(); }
   function put(t, layer, N, px, two) { withTex(t, function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, layer, N, N, 1, two ? gl.RG : gl.RGBA, gl.UNSIGNED_BYTE, px); }); }
-  function mips(t) { withTex(t, function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }
+  function mips(t) { if (!t.isCompressedTexture) withTex(t, function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); }
   function canvas(n) { if (OFF) return new OffscreenCanvas(n, n); var c = document.createElement('canvas'); c.width = c.height = n; return c; }
   function picture(u) {
     u += '?v=' + VERSION; if (OFF) return fetch(P.base + DIR + u).then(function (q) { if (!q.ok) throw new Error(u); return q.blob(); }).then(function (b) { return createImageBitmap(b); });
     return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(u)); }; im.src = DIR + u; });
   }
   var cv, cx, PN;
-  function size(low) { P.low = low; PN = P.size = low ? 256 : 512; cv = canvas(PN); cx = cv.getContext('2d', { willReadFrequently: true }); }
+  function size(low, first) { var n = low || first ? 256 : 512; P.low = low; if (cx && n === PN) return; PN = P.size = n; cv = canvas(PN); cx = cv.getContext('2d', { willReadFrequently: true }); }
   function cellOf(im, x, y, n) { cx.setTransform(1, 0, 0, -1, 0, PN); cx.clearRect(0, 0, PN, PN); cx.drawImage(im, x, y, n, n, 0, 0, PN, PN); return cx.getImageData(0, 0, PN, PN).data; }   // (upside down: v runs up)
   // The picture files, taken apart: out('A', layer, pixels) for colour, out('B', layer, pixels) for relief, and the far trees'
   // out('far', { w, h, c: [level, ...], n: [level, ...] }). Runs in the worker; in the page only where a worker can't
-  // first: the small files, blown up, so that there is something to see at the title; the full ones come later (P.rest)
+  // first: the small files, so that there is something to see at the title; the full ones come later (P.rest)
   P.pictures = function (low, out, first) {
-    if (!cx || P.low !== low) size(low); var N = PN, full = low; low = low || first; var F = low ? 256 : 512;   // F: a cell in the file
+    size(low, first); var N = PN, full = low; low = low || first; var F = low ? 256 : 512;   // F: a cell in the file
     return Promise.all([full && !first ? null : picture(low ? 'leaves.low.webp' : 'leaves.2048.webp').then(function (I) {
       var W = F * 4, i, k, px, rg, col;
       for (i = 0; i < 16; i++) {
@@ -90,9 +90,9 @@
     return o;
   }
   // The start: pictures and trees come from the worker, a piece at a time, while the page does other things
-  P.load = function () {
-    var low = RP.R.qname === 'low'; size(low); P.uA.value = make(PN, T.RGBAFormat, true); if (!low) P.uB.value = make(PN, T.RGFormat, false);
-    if (!low) { var rg = new Uint8Array(PN * PN * 2).fill(128); for (var i = 0; i < NL; i++) put(P.uB.value, i, PN, rg, true); }
+  P.load = function () {   // (small pictures first, 256 x 256 each and no relief, in arrays that P.rest replaces)
+    var low = RP.R.qname === 'low'; size(low, true); P.uA.value = make(PN, T.RGBAFormat, true);
+    if (!low) { P.uB.value = make(4, T.RGFormat, false); var rg = new Uint8Array(32).fill(128); for (var i = 0; i < NL; i++) put(P.uB.value, i, 4, rg, true); }
     function out(k, i, px) { if (k === 'far') P.farPx = px; else put(k === 'A' ? P.uA.value : P.uB.value, i, PN, px, k === 'B'); }
     RP.sys.later('street pictures', P.rest, 3);
     return fetchAll(low, true, out).then(function (g) { if (!low) mips(P.uB.value); return g; });
@@ -106,19 +106,29 @@
       w.postMessage({ q: RP.R.qname, noFar: !!P.noFar, first: first });
     });
   }
-  // after the title: the full pictures, a layer every other frame or so once the game runs
+  // after the title: the full pictures, in arrays of their own, packed where the card can read it (squeeze.js: 20 MB there instead of 60). When every layer is in, they take
+  // the first ones' places. A layer every other frame or so once the game runs
   P.rest = function () {
-    var low = P.low, l = []; return fetchAll(low, false, function (k, i, px) { l.push([k, i, px]); }).then(function () {
-      return new Promise(function (ok) {
+    var low = P.low, l = [], A = null, B = null, a, b, o = { repeat: true, aniso: Math.min(4, RP.R.aniso || 1) }, had = {};
+    function far(px) { P.farPx = px; if (farMesh) farTex(); }
+    if (low) return fetchAll(low, false, function (k, i, px) { far(px); }).then(function () { P.full = true; });
+    size(low); busy = true; A = RP.Squeeze && RP.Squeeze.array(PN, PN, NL, 'a', o); if (A) B = RP.Squeeze.array(PN, PN, NL, 'n', o); a = A ? A.tex : make(PN, T.RGBAFormat, true); b = B ? B.tex : make(PN, T.RGFormat, false);
+    return fetchAll(low, false, function (k, i, px) { if (k === 'far') return far(px); if (k === 'B') had[i] = 1; l.push([k, i, px]); }).then(function () {
+      for (var i = 0; i < NL; i++) if (!had[i]) l.push(['B', i, null]); Object.keys(prints).forEach(function (n) { l.push(['A', P.LAYER[n], prints[n]]); });
+      return new Promise(function (ok, no) {
         (function one() {
-          var q = l.shift(); if (!q) { if (!low) { mips(P.uB.value); if (P.ready) mips(P.uA.value); } P.full = true; ok(); return; }
-          if (q[0] === 'far') { P.farPx = q[2]; if (farMesh) farTex(); } else put(q[0] === 'A' ? P.uA.value : P.uB.value, q[1], PN, q[2], q[0] === 'B'); if (P.ready) setTimeout(one, 40); else one();
+          var q = l.shift(), px, w; if (!q) { if (!A) { mips(a); mips(b); } var x = P.uA.value, y = P.uB.value; P.uA.value = a; P.uB.value = b; P.sizeU.value = PN; x.dispose(); y.dispose(); P.sheet = A; busy = false; P.full = true; for (var n in fresh) { P.print(n, prints[n]); } fresh = {}; P.printed(); return ok(); }
+          px = q[2] || new Uint8Array(PN * PN * 2).fill(128); if (typeof px === 'function') px = print(px); if (A) w = (q[0] === 'A' ? A : B).lay(q[1], { px: px, w: PN, h: PN }); else { put(q[0] === 'A' ? a : b, q[1], PN, px, q[0] === 'B'); w = Promise.resolve(); }
+          w.then(function () { if (P.ready) setTimeout(one, A ? 4 : 40); else one(); }, no);
         })();
       });
     });
   };
   // P.print('ads', function (ctx, n) { ... draw on an n by n canvas ... }); P.printed() once after the last one
-  P.print = function (name, fn) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, PN, PN); cx.save(); fn(cx, PN); cx.restore(); var d = cx.getImageData(0, 0, PN, PN).data, o = new Uint8Array(d.length), y; for (y = 0; y < PN; y++) o.set(d.subarray(y * PN * 4, (y + 1) * PN * 4), (PN - 1 - y) * PN * 4); put(P.uA.value, P.LAYER[name], PN, o); };
+  // (it may be drawn twice: small, and once more when the full pictures are in)
+  var prints = {}, fresh = {}, busy = false;
+  function print(fn) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, PN, PN); cx.save(); fn(cx, PN); cx.restore(); var d = cx.getImageData(0, 0, PN, PN).data, o = new Uint8Array(d.length), y; for (y = 0; y < PN; y++) o.set(d.subarray(y * PN * 4, (y + 1) * PN * 4), (PN - 1 - y) * PN * 4); return o; }
+  P.print = function (name, fn) { prints[name] = fn; if (busy) { fresh[name] = 1; return; } var px = print(fn); if (P.sheet) P.sheet.lay(P.LAYER[name], { px: px, w: PN, h: PN }); else put(P.uA.value, P.LAYER[name], PN, px); };
   var late = []; P.later = function (fn) { late.push(fn); if (P.ready) lateNext(); };   // work that can wait: once everything is in, one piece every tenth of a second
   function lateNext() { if (late.length) setTimeout(function () { var f = late.shift(); if (f) f(); lateNext(); }, 100); }
   P.printed = function () { if (P.ready) mips(P.uA.value); };   // (before that, finish() does it once for everything)
@@ -232,7 +242,7 @@
     slot--; withTex2(function (gl) { gl.texSubImage2D(gl.TEXTURE_2D, 0, slot % 4 * 256, (15 - Math.floor(slot / 4)) * 64, 256, 64, gl.RGBA, gl.UNSIGNED_BYTE, o); });
   };   // (P.word() without a function: done, make the smaller pictures)
   function withTex2(fn) { var r = RP.R.renderer, gl = r.getContext(); r.state.activeTexture(gl.TEXTURE0); r.state.bindTexture(gl.TEXTURE_2D, r.properties.get(P.uN.value).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); fn(gl); r.state.unbindTexture(); }
-  function uniforms(sh, pool) { sh.uniforms.uVT = pool.tex; sh.uniforms.uWind = RP.windU; sh.uniforms.uEye = P.eyeU; sh.uniforms.uPA = P.uA; sh.uniforms.uPB = P.uB; sh.uniforms.uMat = P.matU; sh.uniforms.uFoc = P.focU; sh.uniforms.uPN = { value: P.size }; sh.uniforms.uNightK = RP.nightU; sh.uniforms.uSig = P.sigU; sh.uniforms.uSignT = P.uN; }
+  function uniforms(sh, pool) { sh.uniforms.uVT = pool.tex; sh.uniforms.uWind = RP.windU; sh.uniforms.uEye = P.eyeU; sh.uniforms.uPA = P.uA; sh.uniforms.uPB = P.uB; sh.uniforms.uMat = P.matU; sh.uniforms.uFoc = P.focU; sh.uniforms.uPN = P.sizeU; sh.uniforms.uNightK = RP.nightU; sh.uniforms.uSig = P.sigU; sh.uniforms.uSignT = P.uN; }
   function vert(src, pool) { return VERT(pool.nq) + '\n' + src.replace('#include <beginnormal_vertex>', 'getPart(); vec3 objectNormal = gNw;').replace('#include <begin_vertex>', 'vec3 transformed = gP;'); }
   // a leaf's picture: sharp, and filled in as it shrinks, so crowns do not go bare in the distance
   var LEAF = [

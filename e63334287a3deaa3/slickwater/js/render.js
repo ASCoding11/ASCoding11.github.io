@@ -55,14 +55,14 @@
     if (sun.castShadow) {
       sun.shadow.mapSize.set(R.q.shadow, R.q.shadow);
       var c = sun.shadow.camera; c.left = -34; c.right = 34; c.top = 34; c.bottom = -34; c.near = 1; c.far = 260; c.layers.enable(2);   // (layer 2: light stand-ins that only cast shadows, see cars.js)
-      sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.035;
+      sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.035; shadowPicture(sun);
     }
     R.scene.add(sun); R.scene.add(sun.target);
     // the shadows of the whole town: a second light that gives no light. What it draws is on layer 1
     if (R.q.wide) {
       var wide = R.wide = new T.DirectionalLight(0xffffff, 0), wc = wide.shadow.camera;
       wide.castShadow = true; wide.shadow.mapSize.set(R.q.wide[0], R.q.wide[0]); wide.shadow.bias = -0.0002; wide.shadow.normalBias = 0.12;
-      wide.shadow.autoUpdate = false; wc.near = 1; wc.far = 1700; wc.layers.set(1);
+      wide.shadow.autoUpdate = false; wc.near = 1; wc.far = 1700; wc.layers.set(1); shadowPicture(wide);
       R.scene.add(wide); R.scene.add(wide.target);
     }
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55);
@@ -119,6 +119,12 @@
   // town has no shadows and looks flat. sunShade() reads the sharp one and goes over to the wide one across its last
   // fifth, so no line travels with you. The sun is the only light of its kind, so three's loop over them is replaced;
   // a material may define SUN_SHADE (it has read sunShade() already) and SUN_PART, a share of the sun it works out itself (openings.js)
+  // three.js gives every shadow a picture in full colour beside the distances (36 MB for 3072 x 3072) that nobody ever looks at: one byte a point will do
+  function shadowPicture(light) {
+    var n = light.shadow.mapSize.x, m = light.shadow.map = new T.WebGLRenderTarget(n, n, { format: T.RedFormat, generateMipmaps: false }), d = m.depthTexture = new T.DepthTexture(n, n, T.UnsignedIntType);
+    d.format = T.DepthFormat; d.compareFunction = T.LessEqualCompare; d.minFilter = d.magFilter = T.LinearFilter; d.name = 'shadows'; light.shadow.camera.updateProjectionMatrix();
+    R.renderer.initRenderTarget(m);   // (on the card from the start: the leaves are tried out before the first shadow is drawn)
+  }
   function patchSun() {
     var SC = T.ShaderChunk, lf = SC.lights_fragment_begin, a = lf.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), b = lf.indexOf('#endif', lf.indexOf('#pragma unroll_loop_end', a)) + 6;
     SC.lights_fragment_begin = lf.slice(0, a) + [

@@ -8,7 +8,7 @@
   var el = null, cv = null, x = null, img = null, t = 0, snow = 0, next = 0, tag = '';
   function make() {
     el = document.createElement('div'); el.setAttribute('data-noi18n', ''); el.setAttribute('aria-hidden', 'true');
-    el.style.cssText = 'position:fixed;left:50%;top:6vh;transform:translateX(-50%);height:52vh;aspect-ratio:8/5;max-width:88vw;max-height:55vw;z-index:3;pointer-events:none;background:#0b0d0f;border:max(4px,.7vh) solid #17191c;border-radius:1.4vh;box-shadow:0 1vh 5vh rgba(0,0,0,.6);overflow:hidden';
+    el.style.cssText = 'position:fixed;right:5vw;top:6vh;height:52vh;aspect-ratio:8/5;max-width:88vw;max-height:55vw;z-index:3;pointer-events:none;background:#0b0d0f;border:max(4px,.7vh) solid #17191c;border-radius:1.4vh;box-shadow:0 1vh 5vh rgba(0,0,0,.6);overflow:hidden';
     cv = document.createElement('canvas'); cv.width = 480; cv.height = 300; cv.style.cssText = 'width:100%;height:100%;display:block'; el.appendChild(cv); document.body.appendChild(el); x = cv.getContext('2d');
   }
   function two(n) { return (n < 10 ? '0' : '') + n; }

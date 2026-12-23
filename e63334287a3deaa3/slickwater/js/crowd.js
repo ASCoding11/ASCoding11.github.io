@@ -26,7 +26,7 @@
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
   var Q = { low: [2, 11, 13, 90], medium: [6, 18, 15, 150], high: [10, 28, 42, 200] };
   var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
-  var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0;
+  var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0, packed = null, coming = {};
 
   // ------------------------------------------------------------------ poses: 67 bones by 3 numbers of 4 a row, one row a moment
   function record(sex, name, act, from) {
@@ -116,7 +116,8 @@
     ['m', 'f'].forEach(function (s) { for (var a in ACTS) { ROW[s + a] = rows; rows += ACTS[a] + 1; } });
     bones = new T.DataTexture(new Float32Array(NB * 3 * rows * 4), NB * 3, rows, T.RGBAFormat, T.FloatType); bones.needsUpdate = true;
     info = new T.DataTexture(new Float32Array(C.MAX * 2 * 4), C.MAX, 2, T.RGBAFormat, T.FloatType); info.needsUpdate = true;
-    atlas = new T.DataArrayTexture(new Uint8Array(W * W * 4 * nb), W, W, nb); atlas.format = T.RGBAFormat; atlas.encoding = T.sRGBEncoding; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = low ? 1 : 4; atlas.needsUpdate = true; C.layers = nb;
+    C.layers = nb; packed = RP.Squeeze && RP.Squeeze.array(W, W, nb, 'c', { aniso: low ? 1 : 4 }); if (packed) atlas = packed.tex;   // (packed where the card can read it: squeeze.js)
+    else { atlas = new T.DataArrayTexture(new Uint8Array(W * W * 4 * nb), W, W, nb); atlas.format = T.RGBAFormat; atlas.encoding = T.sRGBEncoding; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = low ? 1 : 4; atlas.needsUpdate = true; }
     C.TINTS = [null].concat(RP.Chars.CLOTH || []); C.tints = []; for (i = 0; i < 8; i++) C.tints.push(C.TINTS[i] ? RP.col(C.TINTS[i]) : new T.Color(1, 1, 1));
     cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
     var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 2600, nb * 11500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
@@ -132,10 +133,12 @@
     }
     var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
     var id = [1, 2].map(function (l) { return mesh.addGeometry(shape(name, l, tpl, R)); });
-    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map.image; }); cx.clearRect(0, 0, W, W); cx.drawImage(col, 0, 0, W, W);
+    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map; }); cx.clearRect(0, 0, W, W); if (col.userData.small) { cx.putImageData(new ImageData(new Uint8ClampedArray(col.userData.small.buffer), W, W), 0, 0); col.userData.small = null; } else cx.drawImage(col.image, 0, 0, W, W);
     var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
-    atlas.image.data.set(cx.getImageData(0, 0, W, W).data, made * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(made); atlas.needsUpdate = true;
-    SHAPE[name] = { id: id, layer: made++, sex: sex, h: tpl.userData.h / R.h }; return true;
+    var px = cx.getImageData(0, 0, W, W).data, S = { id: id, layer: made++, sex: sex, h: tpl.userData.h / R.h }; coming[name] = 1;
+    if (packed) packed.lay(S.layer, { px: new Uint8Array(px.buffer), w: W, h: W }).then(function () { SHAPE[name] = S; }, function (e) { console.warn('crowd', e); });
+    else { atlas.image.data.set(px, S.layer * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(S.layer); atlas.needsUpdate = true; SHAPE[name] = S; }
+    return true;
   }
 
   // ------------------------------------------------------------------ people
@@ -184,7 +187,7 @@
   C.update = function (dt) {
     if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0;
     // one new body at a time: it takes a few milliseconds
-    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
+    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
     for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
     C.list.sort(function (a, b) { return a.d - b.d; });
     for (i = 0; i < C.list.length; i++) {
