@@ -51,6 +51,43 @@ mara: Does he answer?
 jonah: We've found it twice.
   > La hemos encontrado dos veces.
 
+# --- the longer it takes, the more there is to say
+== way3 chat
+mara: Why a coffee tin?
+  > ¿Por qué una lata de café?
+jonah: He left a note. "Nothing fancy. Don't buy anything."
+  > Dejó una nota. «Nada elegante. No compren nada».
+mara: So you emptied the coffee.
+  > Así que vaciaste el café.
+jonah: No! He'd finished the coffee.
+  > ¡No! Él ya se lo había acabado.
+
+== way4 chat
+fenn radio: Your truck just stopped to wave a lady across the street.
+  > Su camión acaba de parar para dejar cruzar a una señora.
+jonah: He's NICE?
+  > ¿Es AMABLE?
+fenn radio: He's very nice. I'm sorry.
+  > Es muy amable. Lo siento.
+
+== way5 chat
+jonah: What do we tell Nell? If we don't get him back.
+  > ¿Qué le decimos a Nell? Si no lo recuperamos.
+mara: Her nephew threw him out.
+  > Su sobrino lo tiró a la basura.
+jonah: She'll bring food.
+  > Va a traer comida.
+mara: She'll bring so much food.
+  > Va a traer muchísima comida.
+
+== way6 chat
+fenn radio: They're voting on lunch. On the crew's radio.
+  > Están votando por el almuerzo. En la radio del camión.
+mara: How long does that take?
+  > ¿Cuánto tarda eso?
+fenn radio: Yesterday it took them to New Jersey.
+  > Ayer les duró hasta Nueva Jersey.
+
 == crewfed story
 crew: It's the pie man! What've you lost?
   > ¡Es el de los pays! ¿Qué se te perdió?

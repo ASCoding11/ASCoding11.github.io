@@ -90,10 +90,13 @@
   // the rooms: one picture, 4 across and 9 down
   S.ROOMS = [20, 12, 4]; S.uSR = { value: null };
   S.loadRooms = function () {
-    var q = RP.R.qname, w = q === 'high' ? 768 : q === 'low' ? 384 : 512, h = w / 2, n = 36, t = new T.DataArrayTexture(null, w, h, n);
-    t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.encoding = T.sRGBEncoding; t.source.dataReady = false; t.needsUpdate = true;
+    var q = RP.R.qname, w = q === 'high' ? 768 : q === 'low' ? 384 : 512, h = w / 2, n = 36, A = RP.Squeeze && RP.Squeeze.array(w, h, n, 'c', { aniso: 2 }), t = A ? A.tex : new T.DataArrayTexture(null, w, h, n);   // (packed where the card can read it: squeeze.js)
+    if (!A) { t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.ClampToEdgeWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 2; t.encoding = T.sRGBEncoding; t.source.dataReady = false; t.needsUpdate = true; }
     return picture(DIR + 'rooms.webp?v=1').then(function (im) { return im.decode ? im.decode().then(function () { return im; }, function () { return im; }) : im; }).then(function (im) {
-      RP.R.renderer.initTexture(t); var c = document.createElement('canvas'), x, i; c.width = w; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(1, 0, 0, -1, 0, h); x.imageSmoothingQuality = 'high';
+      if (!A) RP.R.renderer.initTexture(t); var c = document.createElement('canvas'), x, i; c.width = w; c.height = h; x = c.getContext('2d', { willReadFrequently: true }); x.setTransform(1, 0, 0, -1, 0, h); x.imageSmoothingQuality = 'high';
+      if (A) return new Promise(function (ok, no) {
+        i = 0; (function one() { if (i >= n) { S.uSR.value = t; c.width = c.height = 1; return ok(); } x.drawImage(im, (i % 4) * 1024, (i >> 2) * 512, 1024, 512, 0, 0, w, h); A.lay(i++, { px: new Uint8Array(x.getImageData(0, 0, w, h).data.buffer), w: w, h: h }).then(one, no); })();
+      });
       return new Promise(function (ok) {   // (two rooms a picture: people may be playing already)
         i = 0; (function some() {
           withTex(t, function (gl) {

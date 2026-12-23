@@ -43,7 +43,7 @@
   C.due = function (h) { return !!(h && h.want && GEO[h.want]); };
   C.stand = function (k) { if (GEO[k]) return k; var s = LIKE[k] == null ? (GEO.van ? 'van' : 'crossover') : LIKE[k]; return s && GEO[s] ? s : null; };
   C.load = function (all) {
-    var v = 'v=' + (C.version || 1);
+    var v = 'v=' + (C.version || 2);
     return fetch(DIR + 'fleet.json?' + v).then(function (r) { return r.json(); }).then(function (F) {
       C.kinds = F.kinds; C.mats = F.mats;
       function get(k) { return fetch(DIR + k + '.bin?' + v).then(function (r) { if (!r.ok) throw new Error(k + '.bin ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) { F.kinds[k].raw = b; }); }

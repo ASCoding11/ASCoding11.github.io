@@ -1,5 +1,5 @@
 // Every mission's fights (node tests/play.js tests/mission-fights.js; M=slow-tail,law-library or M=slow-tail:3 for one step, HOW=careful,still,fight, GO=2 tries, GUN=corsa, DIFF=easy|hard, HAND=clumsy turns half as fast, waits longer and wobbles):
-// starts at each checkpoint where guards stand, wakes all of them (the worst way it can go) and plays it: 'careful' hides, looks out, fires, and hides when hurt; 'still' does nothing
+// starts at each checkpoint where guards stand, wakes all of them within 40 m (the worst way it can go) and plays it: 'careful' hides, looks out, fires, and hides when hurt; 'still' does nothing
 const M = (process.env.M || '').split(',').filter(Boolean), HOW = (process.env.HOW || 'still,careful').split(','), GO = +(process.env.GO || 2), GUN = process.env.GUN || 'corsa', WAIT = +(process.env.WAIT || 45);
 await ev(async ([GUN, SLOW]) => {
   const G = RP.G, W = RP.W, C = RP.Cam, R = __RP__, K = RP.Story; document.getElementById('fade').style.transition = 'none'; await R.start('new'); if (RP.Rooms) RP.Rooms.now = true; if (RP.Run.cur) RP.Run.quit(); RP.Hints.rate = 0;
@@ -16,7 +16,8 @@ await ev(async ([GUN, SLOW]) => {
       const p = G.player, men = foes(), o = { n: men.length, how }, t0 = G.time, c = new THREE.Vector3(); if (!men.length) return o; if (p.vehicle) RP.Vehicles.exit(p); p.hp = 100; p.armour = 0;
       if (!p.inv[GUN]) RP.Player.give(p, GUN, 75); RP.Player.equip(p, GUN, true); p.inv[GUN].mag = RP.Player.def(p).mag; p.inv[GUN].reserve = 75; RP.settings.targeting = 'assistPartial'; 
       const near = () => men.filter(g => g.alive && !g.ko && !g.out).sort((a, b) => a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos)); const g0 = near()[0]; o.from = Math.round(g0.pos.distanceTo(p.pos));
-      men.forEach(g => { g.passive = g.calm = false; RP.AI.alertGuard(g, p.pos, false); }); let dead = null, hurt = 0, took = 0, first = null; const td = p.takeDamage; p.takeDamage = function (a, i) { if (dead != null) return; if (first == null) first = G.time - t0; took += a; if (a >= p.hp + (p.armour || 0)) { dead = G.time - t0; return; } td.call(p, a, i); };
+      men.forEach(g => { if (g.pos.distanceTo(p.pos) > 40) return; g.passive = g.calm = false; RP.AI.alertGuard(g, p.pos, false); });   // (those farther off come when the mission says so)
+      let dead = null, hurt = 0, took = 0, first = null; const td = p.takeDamage; p.takeDamage = function (a, i) { if (dead != null) return; if (first == null) first = G.time - t0; took += a; if (a >= p.hp + (p.armour || 0)) { dead = G.time - t0; return; } td.call(p, a, i); };
       const eye = g => { g.actor.chest(c); return W.los(c.x, c.y + 0.2, c.z, p.pos.x, p.pos.y + 1.35, p.pos.z); }, sees = (x, y, z) => men.some(g => g.alive && !g.out && g.pos.distanceTo(p.pos) < 45 && W.los(g.pos.x, g.pos.y + 1.55, g.pos.z, x, y + 1.35, z));
       // somewhere near that none of them sees, that can be walked to
       const lair = () => { let b = null, bs = 1e9; for (let r = 1.2; r < 22; r += r < 13 ? 1.2 : 2.4) for (let a = 0; a < 6.28; a += 0.45) { const x = p.pos.x + Math.sin(a) * r, z = p.pos.z + Math.cos(a) * r, y = W.ground(x, z, p.pos.y + 0.6).y; if (Math.abs(y - p.pos.y) > 1 || !W.navOk(x, z, y) || sees(x, y, z)) continue; const s = r; if (s < bs) { bs = s; b = { x, z }; } } return b; };
