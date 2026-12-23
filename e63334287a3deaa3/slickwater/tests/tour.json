@@ -581,5 +581,181 @@
 290,
 6
 ]
+},
+{
+"area": "downtown",
+"name": "Memorial, north pool",
+"at": [
+380,
+2,
+5545,
+135,
+-5
+]
+},
+{
+"area": "downtown",
+"name": "Memorial, looking down into the pool",
+"at": [
+425,
+8,
+5538,
+180,
+-22
+]
+},
+{
+"area": "downtown",
+"name": "Courthouse steps, Foley Square",
+"at": [
+1070,
+3,
+4925,
+64,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Surrogate's from City Hall Park",
+"at": [
+1000,
+2,
+5150,
+0,
+16
+]
+},
+{
+"area": "downtown",
+"name": "Little firehouse, North Moore Street",
+"at": [
+497,
+2,
+4555,
+155,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Pagoda bank, Canal and Centre",
+"at": [
+1092,
+3,
+4335,
+212,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Domed bank, Canal and Bowery",
+"at": [
+1482,
+3,
+4470,
+232,
+12
+]
+},
+{
+"area": "downtown",
+"name": "Temple by the bridge",
+"at": [
+1500,
+2,
+4490,
+30,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Harrison Street houses",
+"at": [
+236,
+2,
+4822,
+125,
+6
+]
+},
+{
+"area": "downtown",
+"name": "Marble Palace clocks, Broadway and Chambers",
+"at": [
+812,
+3,
+5110,
+45,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Steamship house, 1 Broadway",
+"at": [
+735,
+2,
+6372,
+350,
+24
+]
+},
+{
+"area": "downtown",
+"name": "Shrine with the curved porch, State Street",
+"at": [
+898,
+2,
+6562,
+0,
+12
+]
+},
+{
+"area": "downtown",
+"name": "Morgan corner, Broad and Wall",
+"at": [
+895,
+2,
+5955,
+165,
+14
+]
+},
+{
+"area": "downtown",
+"name": "Ferry terminal at the Battery",
+"at": [
+1010,
+3,
+6540,
+178,
+8
+]
+},
+{
+"area": "downtown",
+"name": "Hanover Square",
+"at": [
+1100,
+2,
+6140,
+206,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Pier 17 from the river",
+"at": [
+1700,
+22,
+5640,
+220,
+-6
+]
 }
 ]
