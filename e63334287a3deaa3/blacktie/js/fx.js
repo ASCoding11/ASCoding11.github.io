@@ -102,7 +102,8 @@
     var mat = new T.ShaderMaterial({
       uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
       // (a flash adds its light to the picture; a flame also covers part of what is behind it, or it would be nothing but a glare
-      // against a bright sky. Low draws straight to the screen, where light added up clips to flat white: there everything covers)
+      // against a bright sky. Low draws straight to the screen, where light added up clips to flat white: there everything covers, and
+      // the picture's grading comes before the see-through part, or faint edges turn blue)
       transparent: true, depthWrite: false, blending: additive ? T.CustomBlending : T.NormalBlending, blendSrc: additive ? T.OneFactor : T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: [
         'attribute vec4 iPos; attribute vec4 iCol; attribute vec4 iSt; attribute vec2 iFl; varying vec2 vUv; varying vec4 vCol; varying vec3 vAt; varying vec4 vTurn; varying float vHot; varying float vTile;',
@@ -117,16 +118,16 @@
         'uniform vec3 uSunV, uSun, uSky, uGnd;',
         'void main(){ vec4 t = texture2D(tMap, vUv); float a = t.a * vCol.a * clamp(vTurn.w, 0.0, 1.0); if (a < 0.004) discard;',
         '  float f = hazeOver(vAt);',
-        (additive ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f)' + (R.q.post ? ', vTile > 3.5 ? a * 0.72 : 0.0);' : ' * 0.36, a * 0.8);') : [
+        (additive ? (R.q.post ? '  gl_FragColor = vec4(vCol.rgb * a * (1.0 - f), 0.0); if (vTile > 3.5) gl_FragColor *= vec4(mix(vec3(0.38, 0.19, 0.08), vec3(0.62, 0.46, 0.34), smoothstep(0.55, 1.0, a)), 1.0), gl_FragColor.a = a * 0.72;' : '  a *= 1.0 - f; gl_FragColor = vec4(vCol.rgb * (vTile > 3.5 ? mix(vec3(0.34, 0.15, 0.04), vec3(0.42, 0.55, 0.8), smoothstep(0.55, 1.0, a)) : vec3(0.4)), 1.0);') : [
           // lit like a cloud: which way each part of the puff faces, the sky above it and the ground below; the sun wraps
           // round it, and shines through where it is thin when it stands between the camera and the sun
           '  vec2 q = t.rg * 2.0 - 1.0; q = vec2(vTurn.x*q.x - vTurn.y*q.y, vTurn.y*q.x + vTurn.x*q.y); vec3 n = vec3(q, sqrt(max(0.0, 1.0 - dot(q, q))));',
           '  float up = dot(n, viewMatrix[1].xyz), sn = dot(n, uSunV), thr = max(0.0, dot(normalize(vAt), uSunV * mat3(viewMatrix)));',
           '  vec3 L = mix(uGnd, uSky, 0.5 + 0.5 * up) + uSun * vTurn.z * (0.16 + 0.72 * max(0.0, sn * 0.62 + 0.38) + 0.5 * pow(thr, 9.0) * (1.0 - 0.75 * t.a));',
           // fire is smoke that is still burning: it cools from the outside in, yellow to orange to a dull red in the folds
-          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 3.1, 1.4) * vec3(pow(h, 1.35), pow(h, 2.0), pow(h, 4.4))' + (R.q.post ? ';' : ' * 0.34;'),
+          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 3.1, 1.4) * ' + (R.q.post ? 'vec3(pow(h, 1.35), pow(h, 3.2), pow(h, 6.0));' : 'vec3(pow(h, 1.35) * 0.36, h * h * 0.25, pow(h, 4.4) * 0.2);'),
           '  gl_FragColor = vec4(mix(vCol.rgb * L * t.b + glow, hazeAt(normalize(vAt)), f), a);'].join('\n')),
-        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>',
+        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', additive && !R.q.post ? '  gl_FragColor = vec4(gl_FragColor.rgb, 1.0) * a;' : '',
         '}'
       ].join('\n')
     });
@@ -204,8 +205,8 @@
       fragmentShader: [
         'varying vec3 vP; varying vec3 vC;',
         'void main(){ float a = 1.0 - vP.x * vP.x; a *= vP.y * vP.y * smoothstep(1.0, 0.96, vP.y) * vP.z; if (a < 0.004) discard;',
-        '  gl_FragColor = ' + (R.q.post ? 'vec4(vC, a);' : 'vec4(vC * 0.55 * a, a * 0.85);'),
-        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '}'].join('\n')
+        '  gl_FragColor = ' + (R.q.post ? 'vec4(vC, a);' : 'vec4(vC * 0.6, 1.0);'),
+        '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', R.q.post ? '}' : '  gl_FragColor = vec4(gl_FragColor.rgb, 1.0) * a; }'].join('\n')
     }));
     m.frustumCulled = false; m.renderOrder = 6; R.scene.add(m); F.streaks = { g: g, A: A, B: B, mesh: m }; F.tracers = [];
   }
@@ -436,12 +437,12 @@
   F.explosion = function (pos, radius) {
     var k = radius / 6;
     // the flash (a soft ball of light and a ragged star over it), then the fire
-    var i; emit(F.add, { x: pos.x, y: pos.y + 0.5 * k, z: pos.z, vx: 0, vy: 0, vz: 0, max: 0.13, size0: radius * 0.8, size1: radius * 1.5, r: 5, g: 2.9, b: 1.1, a0: 1, a1: 0, tile: 0 });
-    emit(F.add, { x: pos.x, y: pos.y + 0.4, z: pos.z, vx: 0, vy: 0, vz: 0, max: 0.09, size0: radius * 0.9, size1: radius * 1.4, r: 6, g: 4, b: 1.7, a0: 1, a1: 0, tile: 1 });
+    var i, gy = RP.W.ground(pos.x, pos.z, pos.y + 1).y; emit(F.add, { soft: gy,  x: pos.x, y: pos.y + 0.5 * k, z: pos.z, vx: 0, vy: 0, vz: 0, max: 0.13, size0: radius * 0.8, size1: radius * 1.5, r: 5, g: 2.9, b: 1.1, a0: 1, a1: 0, tile: 0 });
+    emit(F.add, { soft: gy, x: pos.x, y: pos.y + 0.4, z: pos.z, vx: 0, vy: 0, vz: 0, max: 0.09, size0: radius * 0.9, size1: radius * 1.4, r: 6, g: 4, b: 1.7, a0: 1, a1: 0, tile: 1 });
     for (i = 0; i < 40 * R.q.particles * k; i++) F.sparks(pos.x, pos.y + 0.5, pos.z, rnd(-1, 1), rnd(0.2, 1.4), rnd(-1, 1), 1);
     // the fireball: burning puffs thrown out hard and stopped by the air, cooling into black smoke that goes on rising;
     // a ring of dust along the ground, embers
-    var gy = RP.W.ground(pos.x, pos.z, pos.y + 1).y, lit = sunny(pos.x, pos.y + 1.5, pos.z), an, sp, el, nf = Math.max(9, 22 * R.q.particles) * Math.min(1.5, k);
+    var lit = sunny(pos.x, pos.y + 1.5, pos.z), an, sp, el, nf = Math.max(9, 22 * R.q.particles) * Math.min(1.5, k);
     for (i = 0; i < nf; i++) { an = Math.random() * 6.283; el = Math.asin(rnd(-0.05, 1)); sp = rnd(3, 11) * k; emit(F.alpha, { x: pos.x + rnd(-0.3, 0.3) * k, y: pos.y + rnd(0.1, 0.7) * k, z: pos.z + rnd(-0.3, 0.3) * k, vx: Math.cos(an) * Math.cos(el) * sp, vy: Math.sin(el) * sp + 1.2, vz: Math.sin(an) * Math.cos(el) * sp, max: rnd(0.9, 2.2), size0: 0.7 * k, size1: rnd(2, 3.3) * k, grow: 0.16,
       r: 0.17, g: 0.155, b: 0.145, a0: 0.96, hold: 0.35, drag: 4.6, grav: -1.6, hot: rnd(0.34, 0.78), tile: 2, spin: rnd(-1.4, 1.4), soft: gy, lit: lit }); }
     for (i = 0; i < 18 * R.q.particles * k; i++) emit(F.alpha, { x: pos.x + rnd(-0.9, 0.9) * k, y: pos.y + rnd(0.2, 1.6) * k, z: pos.z + rnd(-0.9, 0.9) * k, vx: rnd(-1.4, 1.4) * k + WIND.x, vy: rnd(1.6, 4.4) * k, vz: rnd(-1.4, 1.4) * k + WIND.z, max: rnd(3, 6.5), size0: rnd(0.8, 1.4) * k, size1: rnd(3.2, 5.4) * k, grow: 1.5,
@@ -451,7 +452,7 @@
     for (i = 0; i < 18 * R.q.particles * k; i++) emit(F.add, { x: pos.x, y: pos.y + 0.5, z: pos.z, vx: rnd(-4, 4) * k, vy: rnd(2, 7) * k, vz: rnd(-4, 4) * k, max: rnd(0.9, 2.3), size0: 0.05, size1: 0.015, r: 6, g: 2.4, b: 0.5, a0: 1, a1: 0, grav: 2.2, drag: 0.9, floor: gy + 0.03 });
     F.chunks(pos.x, pos.y + 0.3, pos.z, 0, 1, 0, '#5e5850', 14 * k);
     F.light(pos, 40 * k, 0.35, '#ffb066');
-    F.decal(pos.x, RP.W.ground(pos.x, pos.z, pos.y + 1).y + 0.02, pos.z, 0, 1, 0, radius * 0.8);
+    F.decal(pos.x, gy + 0.02, pos.z, 0, 1, 0, radius * 0.8);
     R.flash.set(0.2, 0.12, 0.045).multiplyScalar(Math.max(0, 1 - pos.distanceTo(R.camera.position) / 60));
     RP.Audio.explosion(pos, k);
   };

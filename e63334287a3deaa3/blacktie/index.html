@@ -217,7 +217,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #alert .pips{display:flex;gap:7px} #alert .pips i{width:11px;height:11px;transform:rotate(45deg);border:1.5px solid rgba(255,255,255,.65);background:rgba(8,12,22,.4)}
 #alert .pips i.on{background:var(--danger);border-color:#ffb3a8}
 #alert .cool{grid-column:1/-1;height:2px;background:rgba(8,12,22,.45);opacity:0} #alert .cool i{display:block;height:100%;background:#fff;transform-origin:right} #alert.hunt .cool{opacity:1}
-#alert.hunt .pips i.on{animation:pulse .9s steps(2,jump-none) infinite;border-color:#fff} @keyframes pulse{to{background:rgba(8,12,22,.4)}}
+#alert.hunt .pips{animation:pulse .9s steps(2,jump-none) infinite} #alert.hunt .pips i.on{background:var(--pip);border-color:#fff} @keyframes pulse{from{--pip:var(--danger)}to{--pip:rgba(8,12,22,.4)}}   /* (on the row, so that they all blink together) */
 #alert.lost .pips,#alert.lost .cool{display:none}
 /* following somebody (js/tail.js): how sure they are of you, and under it why. The eye is shut while nobody looks, half open when they are about to */
 #tail{box-sizing:content-box;padding:8px 16px 7px;border-radius:12px;background:rgba(8,12,22,.6);position:fixed;left:50%;top:var(--t);transform:translateX(-50%);display:grid;grid-template-columns:34px 230px;gap:5px 10px;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s} #tail.on{opacity:1;visibility:visible}

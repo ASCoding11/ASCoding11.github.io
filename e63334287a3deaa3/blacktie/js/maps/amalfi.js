@@ -981,10 +981,12 @@
     // low wall between promenade and sand, three gaps with steps
     [[1364, 1388], [1392, 1418], [1422, 1448], [1452, 1478]].forEach(function (s) { B.box('rubble', (s[0] + s[1]) / 2, yB - 1.2, 3.3, s[1] - s[0], 2.15, 0.5, 0, { col: C('#d3c9b7'), uvs: 2, cls: 'shell', collide: 'stone', cover: true, kind: 'wall', topMat: 'stone' }); });
     [1390, 1420, 1450].forEach(function (sx) { K.stair(sx, 3.1, yB, sx, 6.2, W.terrainH(sx, 6.8) + 0.05, 3.6, { base: 0.3 }); });
-    // the beach: rows of umbrellas in two colours (two lidos), loungers, boats hauled out in the middle, a rescue chair
+    // the beach: rows of umbrellas in two colours (two lidos), loungers, boats hauled out in the middle and three more on the way to the
+    // pier (each in the place of an umbrella), a rescue chair
+    var hauled = [[1383.3, 8.3, 0.62, '#2f6fa8', 5, 0.16], [1376.7, 12, 0.8, '#f2efe8', 5, -0.14], [1371, 8, 1.25, '#c9473b', 4.5, 0.12]];
     for (var r = 0; r < 4; r++) for (i = 0; i < 24; i++) {
       var x = 1370 + i * 4.4 + (r % 2) * 2.2, z = 8 + r * 3.6, ty = W.terrainH(x, z);
-      if (ty < 0.35 || Math.abs(x - 1420) < 9 || Math.abs(x - 1390) < 2.4 || Math.abs(x - 1450) < 2.4) continue;
+      if (ty < 0.35 || Math.abs(x - 1420) < 9 || Math.abs(x - 1390) < 2.4 || Math.abs(x - 1450) < 2.4 || hauled.some(function (b) { return Math.hypot(b[0] - x, b[1] - z) < 1.6; })) continue;
       var lido = x < 1420 ? 0 : 2;
       K.umbrella(x, z, ty, lido, { r: 2.5 });
       K.lounger(x + 1, z + 0.5, W.terrainH(x + 1, z + 0.5), 0.05, lido ? '#9fb7c9' : '#f1c9a8'); K.lounger(x - 0.9, z + 0.5, W.terrainH(x - 0.9, z + 0.5), -0.05, lido ? '#9fb7c9' : '#f1c9a8');
@@ -1004,7 +1006,7 @@
     // way across the beach, freight on the pier
     K.keepDraws(0, function () {
       [[1394.6, -35.6, 0.22, 2.6], [1396.2, -25.2, 1.36, 2.4], [1384.6, -21.4, -0.12, 2.6], [1422.4, -20.2, 1.5, 2.4], [1411.6, -21.7, 1.66, 2.4]].forEach(function (t) { K.flowerBox(t[0], t[1], yS, t[2], t[3], ['gerRed', 'gerPink', 'potIvy', 'gerPink', 'gerRed']); });
-      [[1384.4, 9.4, 0.62, '#2f6fa8', 5, 0.16], [1376.6, 11.2, 0.8, '#f2efe8', 5, -0.14], [1371.4, 7.4, 1.25, '#c9473b', 4.5, 0.12]].forEach(function (b) { K.boat(b[0], b[1], b[2], b[3], b[4], W.terrainH(b[0], b[1]) + 0.05, b[5]); });
+      hauled.forEach(function (b) { K.boat(b[0], b[1], b[2], b[3], b[4], W.terrainH(b[0], b[1]) + 0.05, b[5]); });
       [[1366.9, 16.4, 0.08, 1.05, null], [1365.75, 16.7, -0.12, 0.95, '#8f7253'], [1367.4, 29.6, 0.14, 1.05, '#8f7253'], [1366.2, 29.4, -0.05, 1.0, null], [1364.5, 34.4, 0.3, 1.05, null]].forEach(function (q) { K.crate(q[0], q[1], q[2], q[3], q[4], 1.7); });
       K.box(1366.9, 16.4, 2.75, 0.3, '#6f9aa8', 1); K.box(1366.25, 29.4, 2.7, 0.1, '#6f9aa8', 2); K.box(1365.6, 23.6, 1.7, 0.7, '#6f9aa8', 3); K.nets(1367.3, 23.2, 1.7, '#4f7d6a');
     }, 0.57);
