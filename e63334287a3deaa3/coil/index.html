@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="coil" data-name="Slither Snake" data-items="cl-color cl-animal cl-design cl-object cl-head cl-trail cl-burst" data-locker="#wardrobeBtn" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
-<script src="es.js"></script> <!-- Coil's Spanish words -->
+<script src="es.js"></script> <!-- Slither Snake's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Coil</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Slither Snake</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/coil/">
+<meta name="description" content="Coil: A snake arena: eat, grow and cut off the others. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,7 +199,7 @@ details.how[open] summary::before{content:'– '}
   <section id="menu" class="overlay menu">
     <div class="inner">
       <div class="kicker"><span><b>●</b> Online arena</span><span>Eat · grow · cut them off</span></div>
-      <h1 class="title">Coil</h1>
+      <h1 class="title">Slither Snake</h1>
       <p class="lede">Steer a glowing snake around the arena. Eat to grow longer, boost to cut in front of bigger snakes, and eat what's left when they crash into you.</p>
       <div class="field">
         <label class="label" for="name">Your name</label>
@@ -1486,7 +1489,7 @@ setInterval(()=>{
 },250);
 
 // =====================================================================
-//  Wardrobe (captains only for now; README, "Coil")
+//  Wardrobe (captains only for now; README, "Slither Snake")
 // =====================================================================
 // Colours, patterns, object snakes, heads, a sparkle trail and candy or coin bursts, all drawn by wardrobe.js beside this
 // page. wardrobeOn() says whether this player may open it: COIL_PUBLIC (the one line that opens it to everyone), one of
@@ -1516,9 +1519,12 @@ function wrLoad(){
     wrSync();
   }).catch(e=>{wrAsked=false;console.error(e)});
 }
+// my own look, without what I haven't won while the shop is open (../gameshop.js); other players' looks come as they are
+const WR_SLOT={c:'color',a:'animal',d:'design',o:'object',h:'head',t:'trail',b:'burst'};
+function wrOwn(v){return typeof v==='string'&&window.GameShop?v.split('.').filter(t=>GameShop.has(WR_SLOT[t[0]],+t.slice(1))).join('.'):v}
 function wrSync(){
   const on=wardrobeOn();
-  myLook=on?lookOf(store.get('look','')):null;
+  myLook=on?lookOf(wrOwn(store.get('look',''))):null;
   if(on&&!WR)wrLoad();
   if(player&&player.local)player.look=myLook;
   if(WR)WR.access(on);

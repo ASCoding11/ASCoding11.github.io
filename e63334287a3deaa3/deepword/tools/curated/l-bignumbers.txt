@@ -185,6 +185,444 @@ Omega|omega infinity|little omega|first infinite ordinal
 Sagan's number|sagan number|billions and billions|sagan
 Googolgong|googol gong
 Asankhyeya|asamkhyeya|asogi
+tretrigintillion
+quattuortrigintillion
+quintrigintillion
+sextrigintillion
+septentrigintillion
+octotrigintillion
+novemtrigintillion
+unquadragintillion
+duoquadragintillion
+trequadragintillion
+quattuorquadragintillion
+quinquadragintillion
+sexquadragintillion
+septenquadragintillion
+octoquadragintillion
+novemquadragintillion
+unquinquagintillion
+duoquinquagintillion
+trequinquagintillion
+quattuorquinquagintillion
+quinquinquagintillion
+sexquinquagintillion
+septenquinquagintillion
+octoquinquagintillion
+novemquinquagintillion
+unsexagintillion
+duosexagintillion
+tresexagintillion
+quattuorsexagintillion
+quinsexagintillion
+sexsexagintillion
+septensexagintillion
+octosexagintillion
+novemsexagintillion
+unseptuagintillion
+duoseptuagintillion
+treseptuagintillion
+quattuorseptuagintillion
+quinseptuagintillion
+sexseptuagintillion
+septenseptuagintillion
+octoseptuagintillion
+novemseptuagintillion
+unoctogintillion
+duooctogintillion
+treoctogintillion
+quattuoroctogintillion
+quinoctogintillion
+sexoctogintillion
+septenoctogintillion
+octooctogintillion
+novemoctogintillion
+unnonagintillion
+duononagintillion
+trenonagintillion
+quattuornonagintillion
+quinnonagintillion
+sexnonagintillion
+septennonagintillion
+octononagintillion
+novemnonagintillion
+uncentillion
+duocentillion
+trecentillion
+quattuorcentillion
+quincentillion
+sexcentillion
+septencentillion
+octocentillion
+novemcentillion
+decicentillion
+viginticentillion
+ducentillion
+quadringentillion
+quingentillion
+sescentillion
+septingentillion
+octingentillion
+nongentillion
+milliillion
+micrillion
+nanillion
+picillion
+Myriad
+Lakh
+Ten lakh
+Nil
+Jaladhi
+Antya
+Madhya
+Parardha
+Jing
+Kei
+Gogasha
+Nayuta
+Fukashigi
+Muryotaisu
+Eok
+Gyeong
+Gazillion|gajillion
+Jillion
+Bazillion
+Godzillion
+Kabillion
+Giga
+Tera
+Peta
+Exa
+Zetta
+Yotta
+Ronna
+Quetta
+Gigabyte
+Terabyte
+Petabyte
+Exabyte
+Zettabyte
+Yottabyte
+Googolplexplexplex
+Googolplexianite
+Giggol
+Gargoogol
+Grangol
+Googolthrex
+Greagol
+Gigangol
+Boogol
+Megafuga
+Megafugafour
+Fzhundred
+Tritri
+Tetratri
+Tridecal
+Golapulus
+Meameamealokkapoowa oompa
+Bentley number
+Ackermann number
+Megistron
+Ultimate googolplex
+Absolute infinity
+Aleph two
+Epsilon nought
+Omega one
+Transfinite
+Trillions
+Billions
+Millions
+Long thousand
+Myriamyriad
+Megaton
+Gigaton
+Dirac large number
+Billion billion
+Trillion trillion
+Million million
+Hundred thousand million
+Sextilliard
+Septilliard
+Octilliard
+Nonilliard
+Decilliard
+Thousand thousand
+Million billion
+Ten crore
+Hundred crore
+Thousand crore
+Lakh lakh
+Crore crore
+Mahashankh
+Mahapadma
+Shankha
+Ananta
+Asankhya
+Ayuta
+Niyuta
+Prayuta
+Arbuda
+Nyarbuda
+Samudra
+Kharva
+Nikharva
+Ten to the hundredth
+Million trillion
+kilobyte
+megabyte
+ronnabyte
+quettabyte
+brontobyte
+geopbyte
+kibibyte
+mebibyte
+gibibyte
+tebibyte
+pebibyte
+exbibyte
+zebibyte
+yobibyte
+kiloton
+megawatt
+gigawatt
+terawatt
+megahertz
+gigahertz
+megaparsec
+gigaparsec
+gigayear|gigaannum
+megayear|megaannum
+megapixel
+gigapixel
+megabuck|megabucks
+quartet
+quintet
+sextet
+septet
+octet
+nonet
+tetrad
+pentad
+hexad
+heptad
+octad
+ennead
+decad
+dyad
+hendecad
+dodecad
+hecatomb
+half century
+nelson
+double nelson
+banker's dozen
+small gross
+threescore and ten
+twoscore
+fivescore
+sixscore
+c-note|c note
+benjamin
+sawbuck
+double sawbuck
+fiver|fin
+tenner
+big one
+hat trick
+trifecta
+double century
+triple century
+mille
+millenary
+hundredweight
+googoltriplex
+googolquadriplex
+googolchime
+googoltoll
+googolbong
+googolthrong
+gongulus
+gingulus
+gaggol
+geegol
+gigol
+goggol
+gagol
+biggol
+baggol
+beegol
+bigol
+boggol
+bagol
+troogol
+triggol
+traggol
+quadroogol
+goobol
+gootrol
+gossol
+dupertri
+latri
+trimentri
+humongulus
+golapulusplex
+kungulus
+quadrunculus
+supertet
+superpent
+superhex
+supersept
+superoct
+superenn
+superdec
+corporalplex
+generalplex
+graatagold
+greagold
+xappol
+guapamonga
+guapamongaplex
+grand tridecal
+decker
+giggolplex
+scg 13|scg(13)
+sscg 3|sscg(3)
+big foot|bigfoot number
+little bigeddon
+sasquatch
+utter oblivion
+fish number 1
+fish number 2
+fish number 3
+fish number 4
+fish number 5
+fish number 6
+second skewes number
+folkman's number|folkmans number
+little graham
+poincare recurrence time
+hardy ramanujan number|taxicab number|1729
+belphegor's prime|belphegors prime
+largest known prime
+leviathan number
+legion's number|legions number
+dunbar's number|dunbars number
+number of the beast|666
+loschmidt number|loschmidt constant
+trigintacentillion
+quadragintacentillion
+quinquagintacentillion
+sexagintacentillion
+septuagintacentillion
+octogintacentillion
+nonagintacentillion
+duomillinillion|dumillinillion
+trimillinillion
+quadrimillinillion
+quinmillinillion
+decimillinillion
+centimillinillion
+myrillion
+killillion
+megillion
+gigillion
+terillion
+petillion
+exillion
+zettillion
+yottillion
+undecilliard
+duodecilliard
+tredecilliard
+quattuordecilliard
+quindecilliard
+vigintilliard
+centilliard
+ten quadrillion
+hundred quadrillion
+ten quintillion
+hundred quintillion
+thousand trillion
+thousand billion
+ten thousand million
+billion trillion
+trillion billion
+million million million
+ten arab|das arab
+ten kharab
+ten neel
+ten padma
+ten shankh
+udpadha
+shisht
+singhar
+tallakshana
+shanku
+mahaugha
+akshobhya
+baiwan
+qianwan
+wuliangdashu
+hengheshe
+goku
+hyakuman
+saen
+muen
+trieu|triệu
+juta
+miliar
+triliun
+revava
+hezar
+korur
+hazaar|hazar
+millardo
+tma|t'ma
+legion
+leodr
+voron
+koloda
+baktun
+katun
+pictun
+kalabtun
+kinchiltun
+alautun
+calab
+kinchil
+xiquipilli
+tzontli
+aeon|eon
+eleventy billion|eleventy
+oodles
+scads
+slew
+multitude
+aleph omega
+beth two
+beth null
+feferman schutte ordinal|gamma nought
+small veblen ordinal
+large veblen ordinal
+bachmann howard ordinal
+church kleene ordinal
+inaccessible cardinal
+mahlo cardinal
+measurable cardinal
+woodin cardinal
+supercompact cardinal
+huge cardinal
+weakly compact cardinal
+ineffable cardinal
+ramsey cardinal
+extendible cardinal
+reinhardt cardinal
+berkeley cardinal
+large cardinal
+infinity plus one
+omega plus one
+omega to the omega
+omega squared
 
 [drop]
 

@@ -1,8 +1,8 @@
-/* Midnight Ops: core. The MO namespace, maths, seeded random and noise, events, settings and the save.
+/* WWII: Frontline: core. The MO namespace, maths, seeded random and noise, events, settings and the save.
    Everything in the game (models, textures, sound) is made in code at start-up; nothing is downloaded but three.js. */
 (function () {
   'use strict';
-  const MO = window.MO = { GAME_NAME: 'Midnight Ops' };
+  const MO = window.MO = { GAME_NAME: 'WWII: Frontline' };
   const P = MO.params = new URLSearchParams(location.search);
 
   // ---- maths
@@ -34,27 +34,34 @@
   // ---- words (English in the code; Spanish in es.js through the Back Room's lang.js)
   MO.T = (en, vars) => (window.BackRoomLang ? BackRoomLang.t(en, vars) : en.replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m)));
 
-  // ---- settings and save. localStorage 'ironveil:save' = {v: 2, settings, missions: {id: {done, grade, best}}, hintsSeen: {id: count}, seen: {id: 1}}
+  // ---- settings and save. localStorage 'ironveil:save' = {v: 2, settings, missions: {id: {done, best, time, vet}}, hintsSeen: {id: count}, seen: {id: 1}}
   const KEY = 'ironveil:save';
   const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: true, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
-    shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1, vibe: true, hints: true };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes)
-  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {}, seen: {} };      // seen: the missions whose opening film has played (cine.js); hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js)
+  const DEF = { quality: 'auto', sens: 1, invertY: false, vol: 0.8, fov: 74, blood: false, keys: /Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'classic', autoReload: true, diff: 'regular',
+    shake: calm ? 'off' : 'full', flash: calm, music: 0.8, bright: 1, vibe: true, hints: true };      // (someone whose system asks for reduced motion starts with no camera shake and softer flashes; blood is off until it is asked for, and whoever has a save keeps what it says)
+  const S = MO.save = { v: 2, settings: Object.assign({}, DEF), missions: {}, hintsSeen: {}, seen: {} };      // seen: the missions whose opening film has played (cine.js); hintsSeen: control hints already learnt (hud.js); last: the mission to open on next time (missions.js); cp: the last checkpoint reached (mission.js, since 22 December 2026)
   try {
     const j = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.hintsSeen = j.hintsSeen || {}; if (j.seen && typeof j.seen === 'object') S.seen = j.seen; if (typeof j.last === 'string') S.last = j.last; }
+    if (j && j.v === 2) { Object.assign(S.settings, j.settings); S.missions = j.missions || {}; S.hintsSeen = j.hintsSeen || {}; if (j.seen && typeof j.seen === 'object') S.seen = j.seen; if (typeof j.last === 'string') S.last = j.last; if (j.cp && typeof j.cp === 'object') S.cp = j.cp; }
     else if (j && j.settings) {            // v1 (the old game): keep the options that still mean the same thing
       if (typeof j.settings.sens === 'number') S.settings.sens = MO.clamp(j.settings.sens, 0.2, 3);
       if (typeof j.settings.blood === 'boolean') S.settings.blood = j.settings.blood;
     }
   } catch (e) {}
+  /* what was saved is only as good as what wrote it: anything of the wrong kind or out of range goes back to how it starts
+     (one bad number in the look speed or the field of view used to leave the game unplayable until the save was cleared) */
+  { const s = S.settings, num = (k, a, b) => { s[k] = Number.isFinite(s[k]) ? MO.clamp(s[k], a, b) : DEF[k]; }, one = (k, l) => { if (l.indexOf(s[k]) < 0) s[k] = DEF[k]; };
+    num('sens', 0.2, 3); num('fov', 60, 95); num('vol', 0, 1); num('music', 0, 1); num('bright', 0.6, 1.6);
+    one('quality', ['auto', 'low', 'medium', 'high']); one('keys', ['mac', 'classic']); one('diff', ['recruit', 'regular', 'veteran']); one('shake', ['full', 'half', 'off']);
+    for (const k in DEF) if (typeof DEF[k] === 'boolean' && typeof s[k] !== 'boolean') s[k] = DEF[k];
+    for (const k of ['missions', 'hintsSeen', 'seen']) if (!S[k] || typeof S[k] !== 'object') S[k] = {}; }
   MO.settings = S.settings;
   /* Difficulty (Settings): how well the enemy shoots and how often his grenades come (diffK), how much a hit hurts you
      (hurtK), how many may shoot at you at once (tokens), the moment after a hit when the next does not count (guard, seconds;
      blasts and other heavy hits always count) and whether one hit that would kill you from a healthy start leaves you
      alive instead, once until you heal (save). Until December 2026: recruit 0.65 and 0.7, regular 1 and 1, veteran 1.3
      and 1.2, three at once, no guard and no save, with a sharper-eyed enemy (enemy.js): players found Regular impossible. */
-  MO.applyDiff = () => { const d = { recruit: [0.6, 0.65, 2, 0.8, 1], regular: [1, 1, 2, 0.45, 1], veteran: [1.35, 1.25, 3, 0.15, 0] }[S.settings.diff] || [1, 1, 2, 0.45, 1];
+  MO.applyDiff = () => { if (MO.mission && S.settings.diff !== 'veteran') MO.mission.vet = false; const d = { recruit: [0.6, 0.65, 2, 0.8, 1], regular: [1, 1, 2, 0.45, 1], veteran: [1.35, 1.25, 3, 0.15, 0] }[S.settings.diff] || [1, 1, 2, 0.45, 1];
     MO.diffK = d[0]; MO.hurtK = d[1]; MO.diffTokens = d[2]; MO.guardT = d[3]; MO.saveOnce = !!d[4]; };
   MO.applyDiff();
   /* comfort (Settings): how much the camera shakes (shakeK) and how bright the flashes of gunfire and blasts are (flashK) */

@@ -91,7 +91,7 @@
   var capOpen = false;
   function isOpen(i) { return !!state.unlocked[i] || capOpen; }
   function openView() { return { unlocked: A.map(function (a, i) { return isOpen(i) ? 1 : 0; }) }; }
-  WR.buildGrid(state.unlocked);
+  WR.buildGrid(state.unlocked); WR.surf.init(renderer, !WR.fine);
   var world = WR.buildWorld(scene), vm = WR.buildViewModels(scene, state), fx = new WR.Fx(scene, 90), leaves = null;
   world.sun.shadow.autoUpdate = false;
   world.gates.forEach(function (G) { if (state.unlocked[G.def.area]) { G.open = G.target = 1; } });
@@ -114,7 +114,7 @@
     else { pay(w, 1); if (PLAN.gone) PLAN.gone(ar, how, idx, ctx); }   // a story's own way out of the garden (leaves.X.collect)
   }
   function applyQuality() {
-    var q = state.set.q;
+    var q = state.set.q; WR.surf.bumps(q !== 'low');
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, q === 'high' ? 2 : q === 'medium' || touchDev ? 1.5 : 1));
     // nothing that casts a shadow moves, so the shadow map is drawn once and costs almost nothing after that: Medium gets it too
     world.sun.castShadow = q !== 'low'; world.blobs.visible = q === 'low'; world.sun.shadow.needsUpdate = true;
@@ -443,6 +443,15 @@
     hudStatic(); pulse(id === 'sack' || id === 'hands' ? 'hBag' : 'hTools');
     save(); renderJournal();
   }
+  // none of an area's leaves are on the ground, but it is not done: say where the last of them are (the sack, or a net
+  // the water carried them to, which has to be emptied too)
+  function lastLeavesText(ai) {
+    if ((state.bagUnits[ai] || 0) > 1e-6) return T('The last leaves are in your sack');
+    var nets = state.nets || [];
+    for (var k = 0; k < nets.length; k++) if (nets[k] && nets[k].u && nets[k].u[ai] > 1e-6) {
+      var c = WR.CHUTES[k]; return c && c.name ? T('The last leaves are in the {net}: empty it', { net: T(c.name) }) : T('The last leaves are in a net: empty it'); }
+    return T('The last leaves are on their way out');
+  }
   function checkDone() {
     for (var i = 0; i < A.length; i++) {
       if (!isOpen(i) || state.done[i]) continue;
@@ -525,7 +534,7 @@
     var sh = leaves.share(curArea), left = leaves.alive[curArea];
     $('arName').textContent = T(A[curArea].name); $('arBar').style.width = (sh * 100) + '%'; $('arPct').textContent = (sh >= 1 ? 100 : Math.min(99, Math.floor(sh * 100))) + '%';
     var al = $('arLeft'), show = !state.done[curArea] && left <= 60;
-    al.hidden = !show; if (show) al.textContent = left > 0 ? T(left === 1 ? '1 leaf left' : '{n} leaves left', { n: left }) : T('The last leaves are in your sack');
+    al.hidden = !show; if (show) al.textContent = left > 0 ? T(left === 1 ? '1 leaf left' : '{n} leaves left', { n: left }) : lastLeavesText(curArea);
     prompt = findPrompt();
     var hp = $('hPrompt'), ta = $('tAct'), hint = $('hint'), cap2 = SACK[state.up.sack];
     // the opening card first; then what you can do right here (a bin or a gate: on touch its own button); else the hint
@@ -693,6 +702,26 @@
   }
   document.addEventListener('backroom:lang', function () { world.refreshSigns(openView()); hudStatic(); titleText(); renderJournal(); introLine(); slotLabels(); widgetHtml = null; if (ov[ov.length - 1] === 'stories') renderStories(); hudT = 0; });
 
+  /* Never stuck, in every story: once every open garden is 100% clear there is nothing left to earn, so if no locked
+     garden that may be opened (its `need` met) is affordable, the cheapest of them opens by itself. Spending acorns in
+     the shed can otherwise leave a player a few acorns short with nothing left to sweep. Checked every 2 s, so a save
+     that is already stuck is let through a moment after it loads. Captains' open gates (capOpen) skip it. */
+  var keepT = 0;
+  function keeper(dt) {
+    keepT += dt; if (keepT < 2) return; keepT = 0;
+    if (capOpen) return;
+    var i, best = -1;
+    for (i = 0; i < A.length; i++) if (state.unlocked[i] && !state.done[i]) return;
+    for (i = 0; i < A.length; i++) {
+      var a = A[i]; if (state.unlocked[i] || (a.need && leaves.share(a.need[0]) < a.need[1])) continue;
+      if ((a.cost || 0) <= state.acorns) return;   // one can be bought: the player chooses
+      if (best < 0 || a.cost < A[best].cost) best = i;
+    }
+    if (best < 0) return;
+    openFree(best, true);
+    say(T('The gate to {a} has been left open for you', { a: T(A[best].name) }), 10);
+  }
+
   /* ---------- the frame ---------- */
   var last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
   var autoDrive = false;
@@ -701,6 +730,7 @@
     movePlayer(dt); useTools(dt);
     if (state.rewards.magnet && PULLS.length) { magT += dt; var n = PULLS.length, ch = PULLS[frameN % n]; if (Math.abs(ch.x - p.x) < 30 && Math.abs(ch.z - p.z) < 30) leaves.pull(ch.x, ch.z, 2.6, 5, dt * n); }
     if (PLAN.tick) PLAN.tick(dt, ctx);
+    keeper(dt);
     holdPrompt(dt);
     leaves.step(dt, bagPos); fx.step(dt); updateFinder(dt); hud(dt);
     world.gates.forEach(function (G) { if (G.open !== G.target) { G.open += Math.sign(G.target - G.open) * dt * 0.9; if (Math.abs(G.open - G.target) < 0.02) G.open = G.target; world.sun.shadow.needsUpdate = true; } G.leaves.forEach(function (lf) { lf.piv.rotation.y = lf.side * G.open * 1.75; }); });
@@ -716,7 +746,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
-    if (document.hidden || dt <= 0) return;
+    if (document.hidden || dt <= 0) return; WR.surf.tick(now / 1000 % 3600);
     if (playing()) {
       update(dt); if (PLAN.animate) PLAN.animate(dt, ctx); draw();
       avgMs += (ms - avgMs) * 0.03;
@@ -730,6 +760,8 @@
     } else if (needRender) { draw(); }
     needRender = false;
   }
+  // the browser took the graphics card away and gave it back: draw the surfaces and the shadows again
+  canvas.addEventListener('webglcontextrestored', function () { WR.surf.redo(); world.sun.shadow.needsUpdate = true; needRender = true; });
   document.addEventListener('visibilitychange', function () { if (document.hidden) { if (dirty || playing()) save(); Au.suspend(true); if (playing()) pause(); } else Au.suspend(false); });
   addEventListener('pagehide', function () { if (inGame) save(); });
   Au.vol = state.set.vol; world.bins.forEach(function (B) { B.heap.scale.y = 0.3 + (state.binFill || 0) * 0.9; });
@@ -738,7 +770,9 @@
   hudStatic(); titleText(); showOv(); world.refreshSigns(openView()); captainCheck();
   if (PLAN.onLoad) PLAN.onLoad(ctx);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { world.refreshSigns(openView()); });
-  requestAnimationFrame(frame);
+  // the title is up: draw the surfaces' pictures and let the driver build the garden's shaders, then start drawing
+  var t0 = performance.now();
+  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); } })();
 
   // for the test scripts only (nothing in the game calls these)
   WR.test = { state: function () { return state; }, p: p, start: function () { resume(); }, hold: function (on) { mouseUse = !!on; }, key: function (c, on) { if (on) keys.add(c); else keys.delete(c); },

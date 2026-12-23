@@ -83,5 +83,118 @@ kho kho
 croquet
 gateball
 petanque
+kin ball
+cycle ball
+gaga ball
+soft tennis
+crossminton
+chinlone
+jianzi
+roller hockey
+street hockey
+floorball
+roller derby
+boccia
+lawn bowls
+fives
+unicycling
+artistic cycling
+Grass Volleyball
+Park Volleyball
+Indoor Netball
+Fast5 Netball
+Jeu de Paume
+Court Tennis
+Lawn Tennis
+Hardcourt Tennis
+Hardball Squash
+Eton Fives
+Rugby Fives
+Pelota Mixteca
+Valencian Pilota
+Xare
+Pala
+Paleta
+Dek Hockey
+Hardcourt Bike Polo
+Unicycle Basketball
+Unicycle Hockey
+Wheelchair Handball
+Para Badminton
+Double Disc Court
+Jeu Provencal
+Bolas Criollas
+Raffa
+Bocce Volo
+Roller basketball
+Futnet
+Jorkyball
+Twenty one
+Horse
+Slamball
+Deaf basketball
+Ringball
+Biddy basketball
+Six on six basketball
+Indoor volleyball
+Ecuavoley
+Nine man volleyball
+Hooverball
+Jokgu
+Chinese handball
+Patball
+Mesoamerican ballgame
+Touchtennis
+Mini tennis
+Speed badminton
+Air badminton
+Trinquet
+Frontball
+Remonte
+Pala corta
+Doubles squash
+Stické
+Spec tennis
+Padbol
+Squash tennis
+Tennikoit
+Cestoball
+rackets sport
+jai alai cesta punta
+squash 57
+Roll ball
+Wheelchair pickleball
+Wheelchair padel
+Blind tennis
+Sphairee
+Prisoner ball
+Captain ball
+Bench ball
+indiaca
+torball
+indoor cricket
+ringo
+deck shuffleboard
+atya patya
+road tennis
+Pelota mano
+Pasaka
+Joko garbi
+Pala larga
+Raspall
+Escala i corda
+Three wall handball
+Downball
+Two square
+Prellball
+Korbball
+Soft volleyball
+Abula
+czech handball
+mini handball
+hoop takraw
+trampoline dodgeball
+powerchair football
+electric wheelchair hockey
 
 [drop]

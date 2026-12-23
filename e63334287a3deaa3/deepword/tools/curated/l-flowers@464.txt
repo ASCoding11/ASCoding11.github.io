@@ -126,5 +126,93 @@ linnea
 devil in the bush
 jessamine
 rose of sharon
+# More flowers given as girls' names (batch 13): Nerine, Celandine, Wisteria, Acacia, Cassia, Lantana, Sage (salvia),
+# Briar (the briar rose), Begonia, Orchid.
+nerine
+celandine
+wisteria
+Acacia
+Cassia
+lantana
+sage
+briar
+begonia
+orchid
+anemone
+alyssum
+amaranth
+clematis
+edelweiss
+forsythia
+jacaranda
+mimosa
+oleander
+andromeda
+hebe
+cattleya
+vanda
+calypso orchid
+arethusa
+calendula
+celosia
+ohia lehua
+tiger lily
+brown eyed susan
+queen annes lace
+busy lizzie
+bouncing bet
+shasta daisy
+poinsettia
+orange blossom
+apple blossom
+peach blossom
+plum blossom
+almond blossom
+belladonna lily
+betony
+dandelion
+blue daisy
+madonna lily
+primula
+pikake
+ilima
+daffodil
+snowdrop
+narcissus
+lobelia
+yarrow
+virginia bluebell
+gentian
+wild indigo
+ginger lily
+witch hazel
+sea holly
+sweet olive
+crape myrtle
+wood sorrel
+meadow rue
+black eyed susan vine
+jade vine
+champak
+tiare
+peruvian daffodil
+winter jasmine
+autumn crocus
+honesty
+Rosemary|rosemary flower|rosemary blossom
+Senna|senna flower|wild senna
+Sweet cicely|cicely
+Zenobia|honeycup|dusty zenobia
+Laelia|laelia orchid
+victoria water lily
+Creeping Jenny|moneywort|creeping jenny flower
+Blue-eyed Mary|blue eyed mary|collinsia
+Sweet Betsy|sweet betsy trillium
+Thalia|water canna|powdery thalia|alligator flag
+Linden blossom|lime blossom|linden flower
+Mignonette|reseda
+Sweet Annie|sweet wormwood
+Lavender cotton|santolina|cotton lavender
+Night-blooming jasmine|night blooming jasmine|dama de noche|night jessamine
 
 [drop]

@@ -230,6 +230,618 @@ prepared piano
 tack piano
 electric harp
 synthesizer guitar
+bass guitar
+acoustic bass guitar
+classical guitar
+seven string guitar
+archtop guitar
+jazz guitar
+tenor guitar
+travel guitar
+russian guitar|seven string russian guitar
+jarana
+jarana jarocha
+bandola
+laud
+timple
+braguinha
+machete
+rajao
+viola caipira
+viola braguesa
+viola amarantina
+ukulele bass|u bass
+baritone ukulele
+five string banjo
+plectrum banjo
+banjo mandolin
+guitjo
+banjitar
+mandolute
+irish bouzouki
+cura saz
+tzouras
+lavta
+tar
+vichitra veena
+chitra veena
+gottuvadhyam
+swarmandal
+hammered dulcimer
+mandore
+vihuela de arco
+baroque guitar
+baroque violin
+violino piccolo
+viola pomposa
+arpeggione
+lirone
+lira da braccio
+tagelharpa
+cajun fiddle
+five string violin
+electric viola
+contrabass
+xalam
+gimbri|sintir|guembri
+goje
+inanga
+bolon
+endongo
+kundi
+marovany
+celtic harp
+welsh triple harp|triple harp
+wire strung harp
+paraguayan harp|arpa paraguaya
+arpa llanera
+andean harp
+chang
+angular harp
+kugo
+konghou
+ajaeng
+yatga
+dan nhi
+dan ty ba
+dan day
+qinqin
+byzaanchy
+lyra
+lahuta
+sarinda
+taus
+chikara
+kamaicha
+rababa
+imzad
+torban
+contrabass balalaika
+prim balalaika
+brac
+bisernica
+cuatro venezolano
+cuatro puertorriqueno
+walaycho
+hualaycho
+chillador
+jaran
+barbat
+gambus
+qanbus
+cumbus lute
+waldzither
+hummel
+epinette des vosges
+scheitholt
+fretless zither
+guitar zither
+marxophone
+ukelin
+violin uke
+upright piano
+concert grand
+square piano
+lyre harp
+phorminx
+barbiton
+sambuca
+trigon
+harpejji
+warr guitar
+steel string guitar
+twelve string bass
+bandolim
+Eight-string guitar|8 string guitar
+Ten-string guitar|10 string guitar
+Lap steel guitar
+Slide guitar
+Six-string bass|6 string bass
+Piccolo bass
+Parlor guitar
+Selmer guitar
+Hollow body guitar
+Semi-acoustic guitar
+Gibson SG
+Flying V
+Rickenbacker
+Jazzmaster
+Precision Bass|P bass
+Jazz Bass
+Violin bass|Hofner bass
+Silent guitar
+Electro-acoustic guitar
+Lyre guitar
+Guitarra de golpe
+Leona
+Jarana huasteca
+Tololoche
+Guitarron chileno
+Bordonua
+Bandola llanera
+Bandola andina
+Charangon
+Mandolina conchera|concheras
+Viola de cocho
+Viola da terra
+Viola toeira
+Viola beiroa
+Viola campanica
+Sopranino ukulele
+Taropatch
+Tahitian ukulele
+Kabosy
+Ramkie
+Guitarra morisca
+Chitarra battente
+Angelique
+Colascione
+Mandolino
+Mandora
+Gallichon
+Bandora
+Orpharion
+English guittar
+Citole
+Cetera
+Halszither
+Mandriola
+Electric mandolin
+Liuto cantabile
+Mandolone
+Bandolin
+Bass balalaika
+Alto balalaika
+Panduri
+Chonguri
+Chuniri
+Changi
+Shurangiz
+Divan sazi
+Tambouras
+Laouto
+Politiki lyra
+Calabrian lira
+Lijerica
+Gudok
+Husle
+Suka
+Fidel
+Vertical viola
+Violoncello piccolo
+Violoncello da spalla
+Tenor viol
+Pardessus de viole
+Quinton
+Lyra viol
+Division viol
+Viola bastarda
+Viola profonda
+Violotta
+Setesdalsfele
+Kontrabasharpa
+Silverbasharpa
+Clog fiddle|traskofiol
+Psalmodikon
+Hiiu kannel
+Concert zither
+Bowed dulcimer
+Hackbrett
+Santouri
+Salterio
+Tympanon
+Citera
+Chromaharp
+Akkordolia
+Tremoloa
+Dolceola
+Taishogoto
+Benju
+Ichigenkin
+Nigenkin
+Yakumo goto
+Wagon|yamatogoto
+Tonkori
+Sanshin
+Gottan
+Heike biwa
+Satsuma biwa
+Chikuzen biwa
+Gekkin
+Bass koto
+Dihu
+Gehu
+Yehu
+Sihu
+Zhuihu
+Leiqin
+Huqin
+Sanhu
+Tiqin
+Daguangxian
+Erxian
+Tuhu
+Maguhu
+Xiqin
+Zhuqin
+Xiaoruan
+Liuyeqin
+Huobosi
+Tianqin
+Yazheng
+Duxianqin
+Niujinqin
+Bipa
+Hyangbipa
+Wolgeum
+Yanggeum
+Daejaeng
+Cheolhyeongeum
+Ongnyugeum
+Sohaegeum
+Dan tam
+Dan sen
+Dan gao
+Dan ho
+Dan tam thap luc
+K'ni
+Dan tinh
+Saw duang
+Saw u
+Saw sam sai
+Salo
+Phin
+Sueng
+Chakhe
+Tro khmer
+Tro sau
+Tro u
+Chapei dang veng|chapei
+Krapeu|takhe
+Kse diev
+Mi gyaung
+Tayaw
+Siter
+Celempung
+Hasapi
+Kulcapi
+Kudyapi|kutiyapi
+Hegelung
+Octavina
+Kolitong
+Mohan veena
+Sagar veena
+Kinnari veena
+Nanduni
+Pulluvan veena
+Yazh
+Mayuri
+Tar shehnai
+Sindhi sarangi
+Nepali sarangi
+Dhodro banam
+Pena
+Tuila
+Dramyin
+Tungna
+Piwang
+Arbajo
+Sursingar
+Seni rabab
+Kashmiri rabab
+Banam
+Shertar
+Kyl kyak|kyl kiyak
+Topshur|tovshuur
+Doshpuluur
+Chanzy
+Shanz
+Ikili
+Khuuchir
+Pamiri rubab
+Kashgar rubab
+Joza
+Kamanja
+Simsimiyya
+Kissar
+Yayli tambur
+Kabak kemane
+Karadeniz kemencesi
+Cogur
+Bulgari
+Ahenk
+Kamele ngoni
+Simbi
+Seperewa
+Gonje
+Riti
+Nyanyeru
+Kologo
+Molo
+Garaya
+Kontigi|kuntigi
+Gurmi
+Komsa
+Hoddu
+Tidinit
+Ardin
+Tehardent
+Endingidi
+Orutu
+Litungu
+Obokano
+Zeze|izeze
+Umuduri
+Mvet
+Ngombi
+Jejy voatavo
+Lokanga
+Umakhweyana
+Uhadi
+Ugubhu
+Segankuru
+Mouth bow
+Kalumbu
+Chitende
+Chipendani
+Xitende
+Laud cubano
+Arpa jarocha
+Mexican vihuela
+Peruvian harp
+Bass banjo
+Cello banjo
+Banjola
+Banjolin
+Gourd banjo
+Fretless banjo
+Six-string banjo
+Cross-strung harp
+Double harp
+Bray harp
+Gothic harp
+Lap harp
+Harp lute
+Dital harp
+Chelys
+Anglo-Saxon lyre
+Germanic lyre
+Rotte
+Lyre of Ur
+Clavicytherium
+Muselar
+Ottavino
+Spinettone
+Archicembalo
+Pedal piano
+Tangent piano
+Geigenwerk|bowed clavier
+Long string instrument
+NS Stick
+Tap guitar
+Sitar guitar
+GuitarViol
+Bowed guitar
+Cigar box fiddle
+Strumstick|stick dulcimer
+Canjo
+Bladder fiddle|bumbass
+Devil's fiddle
+Treble violin
+Soprano violin
+Mezzo violin
+Alto violin
+Contrabass violin
+Electric banjo
+Electric ukulele
+Electric lap steel
+Console steel guitar
+MIDI guitar
+Earth Harp
+Gravikord
+Pikasso guitar
+Moodswinger
+Yaybahar
+Harmonic Canon
+Adapted viola
+Electric grand piano|Yamaha CP-70
+Benta
+Surmandal
+Kemence
+Sape
+Kecapi
+Rababah
+Tumbura
+Zheng
+Se zither|se
+Dan kim
+Lotar
+Oud arbi
+Kwitra
+Mondol
+Mandole|Algerian mandole
+Kuitra
+Rebab andalou
+Swedish lute
+Wandervogel lute|lute guitar|German lute
+Starosvitska bandura
+Lira|Ukrainian lira|wheel lyre
+Relya
+Dulcimer guitar
+Bass dulcimer
+Banjo dulcimer|banjammer
+Courting dulcimer
+Bell harp
+Fairy bells
+Tremolo zither
+Mandolin harp
+Zither banjo
+Contrabass guitar
+Octave guitar
+Terz guitar
+Alto guitar
+Soprano guitar
+Brahms guitar
+Multi-scale guitar|fanned fret guitar
+Headless guitar
+Fretless guitar
+Harp ukulele
+Lap steel ukulele
+Resonator ukulele
+Resonator mandolin
+Resonator banjo
+Tricone
+Weissenborn
+Kona guitar
+Slack key guitar
+Ki ho'alu
+Cuatro bajo
+Guitarro
+Guitarrico
+Guitarra tenor
+Guitarra de son
+Bandurria filipina
+Laud filipino
+Vihuela de mano
+Viola de arame
+Viola de dois coracoes
+Viola de dez cordas
+Craviola
+Violao|violao de sete cordas
+Cavaquinho brasileiro
+Guitarra baiana
+Bandolim brasileiro
+Rabeca
+Rabel
+Rabeca chuleira
+Violin corneta
+Trumpet violin
+Tenor viola
+Viola alta
+Violoncello
+Contrabass viol
+Great bass viol
+Viola da braccio
+Lira da gamba
+Fiddle
+Hardanger d'amore
+Octave violin
+Violectra
+Zeta violin
+Six-string violin
+Seven-string violin
+Arched harp
+Archtop mandolin
+Arabic oud
+Arpanetta
+Arpicordo
+Automatic piano
+Akkordzither
+Angle harp
+Apache fiddle
+Arpa doppia
+Ala bohemica
+Aliquot piano
+Arababu
+Arbab
+Electric oud
+Electric bouzouki
+Electric saz
+Electric erhu
+Electric dulcimer
+Electric twelve-string guitar|electric 12 string
+English cittern
+English violet
+Epigonion
+Entongoli
+Euphonicon
+Earth bow|ground bow
+Irish banjo
+Italian harpsichord
+Octave spinet
+Orphica
+Oprekelj
+Oil can guitar
+Ukeke
+Umrhubhe
+Una Corda piano|Una Corda
+Banjo guitar
+Banjeaurine
+Bandolon
+Bamboo zither
+Baroque harp
+Baroque lute
+Baroque mandolin
+Baroque cello
+Baroque viola
+Bass cittern
+Bass lute
+Bass viola da gamba
+Bassetto
+Bell cittern
+Berda
+Bhapang
+Bow harp
+Bowed zither
+Bowed piano
+Box fiddle
+Box zither
+Bratsche
+Bladder and string
+Flemish harpsichord
+French harpsichord
+German harpsichord
+English bentside spinet|bentside spinet
+Double manual harpsichord
+Clavecin
+Fretted clavichord
+Unfretted clavichord
+Pedal clavichord
+Pedal harpsichord
+Folding harpsichord
+Hungarian cimbalom
+Concert cimbalom
+Chang zither|Uzbek chang
+Indian santoor
+Persian santur
+Iraqi santur
+Salzburg hackbrett
+Appenzell hackbrett
+Yang chin
+Cymbaly
+Hammered zither
+Fretted dulcimer
+Dulcimore
+Hog fiddle
+Psalterium
+Nuzha
+Rotta
+Cruit
+Cythara
+Sambyke
+Pektis
+Magadis
+Nabla
 
 [drop]
 # A keytar is a keyboard worn like a guitar: it has no strings.

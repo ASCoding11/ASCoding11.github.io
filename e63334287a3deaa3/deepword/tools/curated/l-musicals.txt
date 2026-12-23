@@ -154,6 +154,293 @@ ride the cyclone
 [deep]
 
 [add]
+Raisin
+Shenandoah
+Irene
+Good News
+Lady Be Good
+Oh Kay
+Strike Up the Band
+Babes in Toyland
+Naughty Marietta
+The Red Mill
+Sally
+Sunny
+Roberta
+Music in the Air
+DuBarry Was a Lady|du barry was a lady
+Panama Hattie
+Something for the Boys
+Mexican Hayride
+Out of This World
+Jumbo|billy roses jumbo
+Too Many Girls
+By Jupiter
+A Connecticut Yankee|connecticut yankee
+Bloomer Girl
+Up in Central Park
+St. Louis Woman|saint louis woman
+Street Scene
+Lost in the Stars
+Gentlemen Prefer Blondes
+Top Banana
+Wish You Were Here
+Fanny
+Plain and Fancy
+Happy Hunting
+Jamaica
+New Girl in Town
+Goldilocks
+Take Me Along
+Destry Rides Again
+Greenwillow
+Wildcat
+Tenderloin
+Milk and Honey
+Irma La Douce
+Sail Away
+No Strings
+Mr. President
+Here's Love
+High Spirits
+Fade Out Fade In
+What Makes Sammy Run
+Ben Franklin in Paris
+Baker Street
+Flora the Red Menace
+Skyscraper
+Walking Happy
+Henry Sweet Henry
+How Now Dow Jones
+Illya Darling
+Celebration
+The Rothschilds
+Two by Two
+Sugar
+Don't Bother Me I Can't Cope
+The Magic Show
+Rex
+I Love My Wife
+On the Twentieth Century|on the 20th century
+They're Playing Our Song
+Sugar Babies
+Woman of the Year
+My One and Only
+Doonesbury
+The Tap Dance Kid
+The Mystery of Edwin Drood|drood
+Smile
+Teddy and Alice
+Starmites
+Black and Blue
+Nick and Nora
+Swing!
+Taboo
+Never Gonna Dance
+Brooklyn the Musical|brooklyn
+Lestat
+LoveMusik|love musik
+A Catered Affair|catered affair
+Women on the Verge of a Nervous Breakdown
+Baby It's You
+Lysistrata Jones
+Scandalous
+Soul Doctor
+After Midnight
+Doctor Zhivago|dr zhivago musical
+Allegiance
+Prince of Broadway
+Evening Primrose
+Bounce
+Here We Are
+Marry Me a Little
+Side by Side by Sondheim
+Putting It Together
+The Rink
+The Visit
+70 Girls 70|seventy girls seventy
+The Grand Tour
+All American
+It's a Bird It's a Plane It's Superman|superman musical
+The Body Beautiful
+Love Life
+1600 Pennsylvania Avenue
+Carmelina
+Dance a Little Closer
+I'd Rather Be Right
+I Married an Angel
+Present Arms
+Dearest Enemy
+Peggy-Ann
+Tip-Toes|tiptoes
+Let 'Em Eat Cake
+Show Girl
+Rosalie
+Treasure Girl
+Pardon My English
+Fifty Million Frenchmen
+Red Hot and Blue
+Let's Face It
+Miss Liberty
+As Thousands Cheer
+This Is the Army
+Louisiana Purchase
+Very Good Eddie
+Leave It to Jane
+Oh Boy!
+The Cat and the Fiddle
+Very Warm for May
+The Threepenny Opera|three penny opera
+Rise and Fall of the City of Mahagonny|mahagonny
+One Touch of Venus
+Knickerbocker Holiday
+Johnny Johnson
+Happy End
+Mass|bernstein mass
+Hazel Flagg
+Shinbone Alley
+Hit the Deck
+Whoopee
+Rio Rita
+Blackbirds of 1928|blackbirds
+Runnin' Wild
+Hellzapoppin
+Pins and Needles
+The Cradle Will Rock
+Carmen Jones
+Cabin in the Sky
+Rose-Marie
+The Vagabond King
+The New Moon
+The Firefly
+Maytime
+Blossom Time
+The Chocolate Soldier
+Die Fledermaus|fledermaus
+Orpheus in the Underworld
+The Land of Smiles
+Countess Maritza
+Blitz!
+Maggie May
+Pickwick
+Charlie Girl
+Robert and Elizabeth
+The Commitments
+Spend Spend Spend
+The Go-Between
+Fisherman's Friends the Musical|fishermans friends
+The Lord of the Rings musical|lord of the rings the musical
+Mrs Henderson Presents
+Kipps
+The Hired Man
+Bombay Dreams
+Jeeves
+The Likes of Us
+The Pirate Queen
+Marguerite
+King David
+Weird Romance
+Hot Feet
+Come Fly Away
+Ring of Fire
+Always Patsy Cline
+Love Janis
+Beehive
+Leader of the Pack
+Let It Be
+Daddy Long Legs
+The Times They Are A-Changin'
+Dreamboats and Petticoats
+A Night with Janis Joplin
+Here You Come Again
+Les Dix Commandements|the ten commandments musical
+Le Roi Soleil|roi soleil
+Don Juan
+Cleopatre|cleopatra musical
+1789 Les Amants de la Bastille|1789
+Ludwig II
+Ich war noch niemals in New York
+Hinterm Horizont
+Marie Antoinette
+The Last Empress
+Death Note the Musical
+Fan Letter
+Lady Bess
+Lyle Lyle Crocodile
+Purple Rain
+Pennies from Heaven
+Swing Kids
+Everyone Says I Love You
+Viva Las Vegas
+Doctor Dolittle|dr dolittle
+Star!
+Lili
+Royal Wedding
+Take Me Out to the Ball Game
+The Pirate
+Ziegfeld Follies
+The Great Ziegfeld
+The Broadway Melody
+The Jazz Singer
+Gold Diggers of 1933
+Footlight Parade
+Flying Down to Rio
+Follow the Fleet
+Shall We Dance
+High Society
+Les Girls
+It's Always Fair Weather
+Lost Horizon
+Lady and the Tramp
+Dumbo
+Sing 2
+Trolls World Tour
+Camp Rock 2|camp rock 2 the final jam
+Descendants 2
+Descendants 3
+Zombies 2
+Zombie Prom
+Ruthless!
+Silence! The Musical
+Lucky Stiff
+Hello Again
+John and Jen
+Marie Christine
+Myths and Hymns
+In Trousers
+March of the Falsettos
+A Man of No Importance
+Dessa Rose
+The Glorious Ones
+My Favorite Year
+Knoxville
+Little Miss Sunshine
+Fly by Night
+Edges
+The Burnt Part Boys
+Lizzie
+Jasper in Deadland
+The Mad Ones
+The Spitfire Grill
+Murder for Two
+Ratatouille the TikTok Musical|ratatouille musical
+Peter and the Starcatcher
+Jerry Springer the Opera
+The Secret Life of Bees
+Funny Lady
+For Me and My Gal
+Babes on Broadway
+Cover Girl
+Words and Music
+Till the Clouds Roll By
+Three Little Words
+On Moonlight Bay
+By the Light of the Silvery Moon
+Tea for Two
+Lullaby of Broadway
+Love Me or Leave Me
+Hans Christian Andersen
+There's No Business Like Show Business
 # ---- more spellings for shows the list already has
 hamilton|hamilton an american musical|hamilton the musical|hamilton musical|hamilten
 wicked|wicked the musical|wicked for good|wicked part 2|wicked part two|wicked part one|wicked 2|wicked musical
@@ -689,6 +976,656 @@ Trial by Jury
 Princess Ida
 The Sorcerer|the sorcerer opera
 The Merry Widow|merry widow
+101 Dalmatians|one hundred and one dalmatians
+The Sword in the Stone
+Robin Hood (Disney)|disney robin hood
+The Rescuers
+The Many Adventures of Winnie the Pooh|winnie the pooh
+Pete's Dragon
+The Happiest Millionaire
+The One and Only, Genuine, Original Family Band
+Summer Magic
+Melody Time
+Make Mine Music
+Fun and Fancy Free
+The Three Caballeros
+Saludos Amigos
+Muppet Treasure Island
+The Muppets Take Manhattan
+The Great Muppet Caper
+The Pebble and the Penguin
+Rock-a-Doodle
+A Troll in Central Park
+All Dogs Go to Heaven
+Charlotte's Web
+Gay Purr-ee
+Hey There, It's Yogi Bear
+Gulliver's Travels (1939)|gullivers travels
+Mr. Bug Goes to Town
+Rudolph the Red-Nosed Reindeer
+The Year Without a Santa Claus
+Santa Claus Is Comin' to Town
+Yellow Submarine
+Rock and Rule
+The Book of Life
+Strange Magic
+Barbie as the Island Princess
+Barbie and the Diamond Castle
+Barbie: The Princess and the Popstar
+Snoopy Come Home
+A Boy Named Charlie Brown
+Lagaan
+Devdas
+Mughal-e-Azam
+Om Shanti Om
+Dilwale Dulhania Le Jayenge|ddlj
+Kabhi Khushi Kabhie Gham
+Jagga Jasoos
+Bride and Prejudice
+Pakeezah
+Umrao Jaan
+God Bless You, Mr. Rosewater
+The Connector
+Freestyle Love Supreme
+Warriors (musical)|warriors the musical
+High Fidelity (musical)|high fidelity the musical
+Superhero (musical)
+Queen of the Mist
+See What I Wanna See
+Bernarda Alba
+Giant (musical)|giant the musical
+First Lady Suite
+Elegies
+Snapshots
+Charlie and Algernon
+A Broadway Musical
+Welcome to the Club
+Philemon
+Mr. Wonderful
+Pleasures and Palaces
+The Day Before Spring
+The Little Prince (1974)|the little prince musical
+Look to the Lilies
+Lorelei
+One Night Stand
+The Red Shoes (musical)
+Bar Mitzvah Boy
+America's Sweetheart
+Simple Simon
+Spring Is Here
+Heads Up
+Chee-Chee
+Betsy
+The Garrick Gaieties
+Higher and Higher
+I Remember Mama
+Paris (1928 musical)
+The New Yorkers
+Gay Divorce
+The Gay Divorcee
+Jubilee
+Leave It to Me
+Seven Lively Arts
+Around the World (musical)
+Watch Your Step
+Yip Yip Yaphank
+The Cocoanuts
+Face the Music
+La La Lucille
+Primrose
+Song of the Flame
+Oh, Lady! Lady!!
+Sweet Adeline
+Have a Heart
+Sitting Pretty
+Good Morning, Dearie
+Wildflower
+Great Day
+Hold Everything
+Follow Thru
+Flying High
+The Firebrand of Florence
+Flying Colors
+Revenge with Music
+Between the Devil
+Stars in Your Eyes
+A Tree Grows in Brooklyn
+By the Beautiful Sea
+The Gay Life
+Jennie
+Saratoga
+Hooray for What
+Life Begins at 8:40
+House of Flowers
+Hold On to Your Hats
+Call Me Mister
+I Can Get It for You Wholesale
+The Zulu and the Zayda
+Cry for Us All
+Home Sweet Homer
+Darling of the Day
+Over Here!
+Busker Alley
+Minnie's Boys
+Goodtime Charley
+A Doll's Life
+The Goodbye Girl
+Lend Me a Tenor: The Musical
+Amour
+Martin Short: Fame Becomes Me
+It Shoulda Been You
+In Transit
+Gettin' the Band Back Together
+Make Mine Manhattan
+Inside U.S.A.
+Texas, Li'l Darlin'
+Arms and the Girl
+Two on the Aisle
+New Faces of 1952
+The Girl in Pink Tights
+Oh, Captain!
+Say, Darling
+Kwamina
+Your Own Thing
+Ballroom
+Dancin'
+Grind
+Jerome Robbins' Broadway
+Bubbling Brown Sugar
+Eubie!
+One Mo' Time
+Blues in the Night
+Tintypes
+Forbidden Broadway
+Jacques Brel Is Alive and Well and Living in Paris
+Pump Boys and Dinettes
+Little Mary Sunshine
+The Golden Apple
+The Streets of New York
+Promenade
+The Last Sweet Days of Isaac
+Smoke on the Mountain
+Song of Singapore
+Pageant
+The Great American Trailer Park Musical
+Menopause The Musical
+Thrill Me
+Adding Machine
+Yank!
+The View UpStairs
+Hundred Days
+Alice by Heart
+Kid Victory
+Ghost Quartet
+Preludes
+Octet
+Three Pianos
+Beowulf: A Thousand Years of Baggage
+Between the Lines
+Black No More
+The Gardens of Anuncia
+Three Houses
+Midnight at The Never Get
+We Live in Cairo
+Gun and Powder
+Saturday Church
+Monsoon Wedding
+The Hello Girls
+Bhangin' It
+Soft Power
+Scotland, PA
+Islander
+Next Thing You Know
+Dear Edwina
+The Robber Bridegroom
+Is There Life After High School?
+Romance/Romance|romance romance
+Bed and Sofa
+Vanities (musical)
+The Last Session
+Cotton Patch Gospel
+Darling Grenadine
+Whisper House
+Yeast Nation
+Snoopy!!! The Musical|snoopy the musical
+Captain Louie
+Pinkalicious the Musical|pinkalicious
+Fancy Nancy the Musical
+Elephant and Piggie's We Are in a Play!
+Dog Man: The Musical|dog man
+Pete the Cat (musical)|pete the cat
+Freckleface Strawberry the Musical
+Nativity! The Musical|nativity
+Mrs. Santa Claus
+Jingle Jangle: A Christmas Journey|jingle jangle
+Geppetto
+Spectacular!
+StarStruck
+Let It Shine
+Better Nate Than Ever
+High School Musical: The Musical: The Series
+Julie and the Phantoms
+Galavant
+Crazy Ex-Girlfriend
+Glee
+Zoey's Extraordinary Playlist
+Cop Rock
+The Singing Detective
+Lipstick on Your Collar
+Blackpool (musical drama)
+Utopia, Limited
+The Grand Duke
+Thespis
+Cox and Box
+Haddon Hall
+The Rose of Persia
+The Emerald Isle
+La Belle Hélène|la belle helene|beautiful helen
+La Périchole|la perichole
+La Vie parisienne|la vie parisienne
+The Grand Duchess of Gerolstein
+Barbe-bleue|bluebeard operetta
+Les Brigands
+The Count of Luxembourg
+Paganini (operetta)
+Giuditta
+Frasquita
+The Tsarevich|der zarewitsch
+Friederike
+The Csárdás Princess|csardas princess
+The Circus Princess
+Die Bajadere
+A Night in Venice
+Wiener Blut|vienna blood
+Boccaccio
+The Beautiful Galatea
+Der Vogelhändler|the bird seller
+The Beggar Student|der bettelstudent
+A Waltz Dream
+The White Horse Inn|im weissen rossl
+Victoria and Her Hussar
+Ball at the Savoy|ball im savoy
+The Flower of Hawaii
+The Dollar Princess
+Madame Pompadour
+Der Opernball|the opera ball
+La verbena de la Paloma
+Doña Francisquita|dona francisquita
+Luisa Fernanda
+La Gran Vía|la gran via
+La revoltosa
+El barberillo de Lavapiés|el barberillo de lavapies
+La tabernera del puerto
+A Gaiety Girl
+The Shop Girl
+The Geisha
+Florodora
+A Runaway Girl
+San Toy
+The Messenger Boy
+A Country Girl
+The Arcadians
+The Quaker Girl
+Our Miss Gibbs
+The Belle of New York
+In Town
+The Maid of the Mountains
+Chu Chin Chow
+Lilac Time
+A Chinese Honeymoon
+The Cingalee
+Havana (musical)
+Theodore and Co
+The Bing Boys Are Here
+Bitter Sweet
+Conversation Piece
+Operette
+Pacific 1860
+Ace of Clubs
+After the Ball
+The Girl Who Came to Supper
+Glamorous Night
+Careless Rapture
+Crest of the Wave
+The Dancing Years
+Perchance to Dream
+King's Rhapsody
+Gay's the Word
+Bless the Bride
+Mr. Cinders
+Free as Air
+Valmouth
+Fings Ain't Wot They Used T'Be
+Twang!!
+Lock Up Your Daughters
+Expresso Bongo
+Make Me an Offer
+Grab Me a Gondola
+The Card
+Billy (musical)
+Our Man Crichton
+Ann Veronica
+Two Cities
+Trelawny
+The Matchgirls
+Canterbury Tales (musical)
+Cowardy Custard
+Mutiny!
+Time (musical)|dave clark's time
+Metropolis (musical)
+Which Witch
+Hot Shoe Shuffle
+Maddie
+Napoleon (musical)
+Peggy Sue Got Married (musical)
+From Here to Eternity (musical)
+I Can't Sing! The X Factor Musical
+The Girls (musical)|calendar girls the musical
+Local Hero (musical)
+Hex (musical)
+The Witches (musical)
+The Wind in the Willows (musical)
+Soho Cinders
+The Three Little Pigs (musical)
+Just So
+Flowers for Mrs Harris
+Bad Girls: The Musical
+Gone with the Wind (musical)
+Imagine This
+The Far Pavilions
+Loserville
+Daddy Cool (musical)
+Copacabana (musical)
+The Good Companions (musical)
+John, Paul, George, Ringo... and Bert
+Songbook (musical)
+Poppy (musical)
+Backbeat
+The Choir of Man
+Mystic Pizza (musical)
+Sleepless (musical)
+Bull Durham (musical)
+Diner (musical)
+Dave (musical)
+The Great British Bake Off Musical
+Opening Night (musical)
+Our Day Out
+Our Ladies of Perpetual Succour
+Muriel's Wedding the Musical|muriels wedding
+Keating!
+Ladies in Black
+Shout! The Legend of the Wild One
+Moonshadow (musical)
+Fangirls
+Bran Nue Dae
+The Hatpin
+Sarafina!
+Kat and the Kings
+Ipi Tombi
+Umoja
+Anne of Green Gables – The Musical|anne of green gables
+Billy Bishop Goes to War
+Rockabye Hamlet
+Onegin (musical)
+Linie 1
+Der Schuh des Manitu
+Das Wunder von Bern
+Ku'damm 56
+Die Päpstin
+Rudolf (musical)|rudolf affaire mayerling
+The Count of Monte Cristo (musical)|monte cristo musical
+Mata Hari (musical)
+Excalibur (musical)|xcalibur
+Camille Claudel (musical)
+The Man Who Laughs (musical)
+Frankenstein (Korean musical)|frankenstein the musical
+Ben-Hur (musical)
+Hero (Korean musical)
+Laundry (musical)|ppallae
+Seopyeonje (musical)
+Marie Curie (musical)
+Smoke (musical)
+The Days (musical)
+Gwanghwamun Sonata
+Jack the Ripper (musical)
+La Révolution française|la revolution francaise
+Émilie Jolie|emilie jolie
+Le Petit Prince (musical)
+Le Rouge et le Noir
+Robin des Bois
+Les Trois Mousquetaires
+Mistinguett, Reine des années folles|mistinguett
+La Légende du roi Arthur|la legende du roi arthur
+Résiste|resiste
+Adam et Ève: La Seconde Chance|adam et eve la seconde chance
+Dracula, l'amour plus fort que la mort
+Le Soldat rose
+Molière l'opéra urbain|moliere lopera urbain
+Rugantino
+Aggiungi un posto a tavola
+Forza venite gente
+Hoy no me puedo levantar
+La Llamada
+Marta tiene un marcapasos
+Soldaat van Oranje
+Kruimeltje
+Kristina från Duvemåla|kristina fran duvemala|kristina
+István, a király|istvan a kiraly|stephen the king
+A Pál utcai fiúk|the paul street boys musical
+Nord-Ost|nord ost
+Juno and Avos
+Metro (musical)
+The Rose of Versailles (Takarazuka)|rose of versailles musical
+The Prince of Tennis Musical|tenimyu
+Sailor Moon Musicals|sera myu
+The Black Crook
+Evangeline (musical)
+A Trip to Chinatown
+In Dahomey
+Little Johnny Jones
+Forty-five Minutes from Broadway
+George Washington, Jr.
+The Pink Lady
+El Capitan
+The Fortune Teller
+Mlle. Modiste|mademoiselle modiste
+Sweethearts
+George White's Scandals
+Hot Chocolates
+Death Takes a Holiday
+The Umbrellas of Cherbourg|les parapluies de cherbourg
+The Young Girls of Rochefort|les demoiselles de rochefort
+Donkey Skin|peau d'ane
+8 Women
+Les Chansons d'amour|love songs film
+Jeannette: The Childhood of Joan of Arc
+Annette
+Die Drei von der Tankstelle
+Congress Dances|der kongress tanzt
+Jolly Fellows
+Volga-Volga
+Mary Poppins, Goodbye
+The Happiness of the Katakuris
+Perhaps Love
+Ópera do Malandro|opera do malandro
+Carefree
+The Story of Vernon and Irene Castle
+Dames
+Wonder Bar
+Go Into Your Dance
+Flirtation Walk
+The Singing Fool
+Love Me Tonight
+The Love Parade
+One Hour with You
+The Smiling Lieutenant
+Monte Carlo (1930)
+Hallelujah (1929)
+Sunny Side Up
+King of Jazz
+Born to Dance
+Girl of the Golden West (1938)
+Balalaika
+One Hundred Men and a Girl
+Mad About Music
+Three Smart Girls
+Curly Top
+Poor Little Rich Girl
+Little Miss Broadway
+Road to Morocco
+Road to Rio
+Road to Utopia
+Road to Singapore
+Road to Zanzibar
+Road to Bali
+Blue Skies
+Here Comes the Groom
+Rhythm on the Range
+Waikiki Wedding
+Jailhouse Rock
+Blue Hawaii
+G.I. Blues
+Girls! Girls! Girls!
+Fun in Acapulco
+Roustabout
+Kissin' Cousins
+King Creole
+Loving You
+Clambake
+Speedway
+Spinout
+Harum Scarum
+Girl Happy
+Paradise, Hawaiian Style
+Easy Come, Easy Go
+Follow That Dream
+It Happened at the World's Fair
+A Hard Day's Night
+Help!
+Magical Mystery Tour
+Summer Holiday
+The Young Ones
+Wonderful Life
+Head (1968)
+Quadrophenia
+Pink Floyd – The Wall|the wall film
+Sgt. Pepper's Lonely Hearts Club Band (film)
+The Apple (1980)
+Popeye (1980)
+One from the Heart
+Absolute Beginners
+Camp (2003)
+De-Lovely
+Beyond the Sea
+Romance and Cigarettes
+Better Man
+Wild Rose
+Teen Spirit
+Goodbye, Mr. Chips (1969)
+Darling Lili
+Song of Norway
+Tom Sawyer (1973)
+At Long Last Love
+The Slipper and the Rose
+Can't Stop the Music
+The Five Pennies
+April in Paris
+I'll See You in My Dreams
+Romance on the High Seas
+My Dream Is Yours
+It's a Great Feeling
+Young at Heart
+The Girl Can't Help It
+You Were Never Lovelier
+You'll Never Get Rich
+Tonight and Every Night
+The Jolson Story
+My Sister Eileen (1955)
+Up in Arms
+The Kid from Brooklyn
+Roman Scandals
+Kid Millions
+Strike Me Pink
+The Goldwyn Follies
+Varsity Show
+Hollywood Hotel
+Thank Your Lucky Stars
+Hollywood Canteen
+Rhapsody in Blue
+Night and Day
+Shine On, Harvest Moon
+The Hollywood Revue of 1929
+Dancing Lady
+Hollywood Party
+Ship Ahoy
+I Dood It
+Broadway Rhythm
+Meet the People
+Two Girls and a Sailor
+Ziegfeld Girl
+Thousands Cheer
+Yolanda and the Thief
+Holiday in Mexico
+This Time for Keeps
+A Date with Judy
+Luxury Liner
+On an Island with You
+The Kissing Bandit
+Neptune's Daughter
+The Barkleys of Broadway
+In the Good Old Summertime
+Two Weeks with Love
+Duchess of Idaho
+Pagan Love Song
+Nancy Goes to Rio
+Texas Carnival
+Rich, Young and Pretty
+The Great Caruso
+Lovely to Look At
+Everything I Have Is Yours
+Million Dollar Mermaid
+Small Town Girl
+Dangerous When Wet
+Easy to Love
+Give a Girl a Break
+I Love Melvin
+Athena
+Deep in My Heart
+Jupiter's Darling
+Meet Me in Las Vegas
+Invitation to the Dance
+The Singing Nun
+Presenting Lily Mars
+Best Foot Forward
+Bathing Beauty
+Excuse My Dust
+Alexander's Ragtime Band
+Down Argentine Way
+Weekend in Havana
+That Night in Rio
+Moon Over Miami
+Sun Valley Serenade
+Orchestra Wives
+Springtime in the Rockies
+The Gang's All Here
+Coney Island (1943)
+Sweet Rosie O'Grady
+Mother Wore Tights
+Stormy Weather
+Hello, Frisco, Hello
+With a Song in My Heart
+The Best Things in Life Are Free
+The Big Broadcast
+We're Not Dressing
+Mississippi (1935)
+Artists and Models
+High, Wide and Handsome
+College Swing
+Star Spangled Rhythm
+Here Come the Waves
+The Emperor Waltz
+Red Garters
+The Court Jester
 
 [drop]
 

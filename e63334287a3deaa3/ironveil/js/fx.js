@@ -1,4 +1,4 @@
-/* Midnight Ops: effects, on fixed budgets. Background effects (rain) run entirely in a vertex shader with no state
+/* WWII: Frontline: effects, on fixed budgets. Background effects (rain) run entirely in a vertex shader with no state
    on the CPU. Gameplay effects (sparks, smoke, tracers, splashes, fire, chips) are pools of instanced quads simulated
    on the CPU: one additive, one lit and alpha-blended (smoke and dust, and solid chips and splinters that fall and
    bounce). Plus a ring of bullet holes and scorch marks, bouncing brass, three point lights shared by every flash, and
@@ -195,10 +195,10 @@
   F.shell = (x, y, z, vx, vy, vz) => { const u = shells.userData, s = u.s[u.i]; u.i = (u.i + 1) % 40; s.p.set(x, y, z); s.v.set(vx, vy, vz); s.w.set(rr(30), rr(30), rr(30)); s.life = 6; s.b = 0; };
   /* a tracer from x0.. to x1.. (hot: yours, brighter). Only some rounds are tracers (one in three of yours, one in two of
      theirs), as in a belt or a magazine loaded for it: since streaks first drew (December 2026) every round was one, which
-     read as a laser show */
+     read as a laser show. lk: the look of your own, from the Locker (looks.js: r, g, b and size); the same rounds in three show */
   let trN = 0;
-  F.tracer = (x0, y0, z0, x1, y1, z1, hot) => { const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, d = Math.hypot(dx, dy, dz); if (d < 2 || (trN++ % (hot ? 3 : 2)) !== 0) return; const sp = 260, k = hot ? 1 : 0.55;
-    add.add({ x: x0 + dx / d * 1.2, y: y0 + dy / d * 1.2, z: z0 + dz / d * 1.2, vx: dx / d * sp, vy: dy / d * sp, vz: dz / d * sp, life: Math.max(0.02, (d - 1.2) / sp), size: 0.42, r: 2.6 * k, g: 1.8 * k, b: 0.8 * k, a: 1, kind: 1 }); };
+  F.tracer = (x0, y0, z0, x1, y1, z1, hot, lk) => { const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, d = Math.hypot(dx, dy, dz); if (d < 2 || (trN++ % (hot ? 3 : 2)) !== 0) return; const sp = 260, k = hot ? 1 : 0.55;
+    add.add({ x: x0 + dx / d * 1.2, y: y0 + dy / d * 1.2, z: z0 + dz / d * 1.2, vx: dx / d * sp, vy: dy / d * sp, vz: dz / d * sp, life: Math.max(0.02, (d - 1.2) / sp), size: lk ? lk.size : 0.42, r: lk ? lk.r : 2.6 * k, g: lk ? lk.g : 1.8 * k, b: lk ? lk.b : 0.8 * k, a: 1, kind: 1 }); };
 
   /* What a bullet does to what it hits (December 2026, after the way CoD Ghosts answers a shot): every surface throws its
      own mix, out along the way the round glances off (dir, the round's direction, when the shooter gives it; else straight

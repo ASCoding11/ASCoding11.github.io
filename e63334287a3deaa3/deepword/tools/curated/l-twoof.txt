@@ -193,6 +193,387 @@ Deltoids|deltoid|delts|shoulder muscles
 Traps|trapezius|trapezius muscles
 Rotator cuffs|rotator cuff
 ACLs|acl|anterior cruciate ligaments|anterior cruciate ligament
+# More paired parts: nerves, blood vessels, small bones, muscles, joints and brain parts that come one left and one right
+Submandibular glands
+Sublingual glands
+Thyroid lobes
+Cerebellar hemispheres
+Thalami|thalamus
+Caudate nuclei
+Lateral ventricles
+Olfactory bulbs
+Olfactory nerves
+Oculomotor nerves
+Trochlear nerves
+Trigeminal nerves
+Abducens nerves
+Facial nerves
+Vestibulocochlear nerves|auditory nerves
+Glossopharyngeal nerves
+Vagus nerves
+Accessory nerves
+Hypoglossal nerves
+Sciatic nerves
+Femoral nerves
+Ulnar nerves
+Radial nerves
+Median nerves
+Phrenic nerves
+Tibial nerves
+Brachial plexuses
+Jugular veins
+Subclavian arteries
+Subclavian veins
+Vertebral arteries
+Renal arteries
+Renal veins
+Iliac arteries
+Femoral arteries
+Femoral veins
+Popliteal arteries
+Brachial arteries
+Radial arteries
+Ulnar arteries
+Pulmonary arteries
+Coronary arteries
+Pleurae
+Auricles|pinnae|outer ears
+Middle ears
+Conjunctivas
+Upper eyelids
+Lower eyelids
+Maxillae|upper jaw bones
+Palatine bones
+Lacrimal bones
+Inferior nasal conchae
+Zygomatic arches
+Mastoid processes
+Pisiform bones
+Scaphoid bones
+Lunate bones
+Triquetrum bones
+Trapezium bones
+Trapezoid bones
+Capitate bones
+Hamate bones
+Pubic bones
+Navicular bones
+Cuboid bones
+First ribs
+Shoulder joints
+Elbow joints
+Wrist joints
+Knee joints
+Ankle joints
+Sternoclavicular joints
+Acromioclavicular joints
+MCL|medial collateral ligaments
+PCL|posterior cruciate ligaments
+Gastrocnemius muscles
+Soleus muscles
+Tibialis anterior muscles
+Psoas muscles
+Iliacus muscles
+Gluteus medius
+Sartorius muscles
+Gracilis muscles
+Rectus femoris
+Vastus lateralis
+IT bands|iliotibial bands
+Serratus anterior
+Pectoralis minor
+Deltoid muscles
+Biceps brachii
+Triceps brachii
+Brachioradialis
+Thenar muscles
+Masseters|masseter muscles
+Temporalis muscles
+Sternocleidomastoid muscles
+Erector spinae
+Quadratus lumborum
+Cheek muscles|buccinators
+Zygomaticus muscles
+Palatine tonsils
+Sideburns
+Elbow pits
+Inner elbows
+Hip sockets
+Shoulder sockets
+Outer ankles
+Second toes
+Third toes
+Fourth toes
+Big toenails
+Backs of hands
+Heels of the hands
+Tragus|tragi
+Helixes
+Nose wings|alae|nostril wings
+Maxillary sinuses
+Frontal sinuses
+Sphenoid sinuses
+Corners of the mouth
+Sides of the head
+Lateral malleoli
+Medial malleoli
+Tops of the feet
+Fronts of the thighs
+Backs of the thighs
+Ear flaps
+Inner thighs
+Outer thighs
+Shoulder caps
+Ischial tuberosities
+Greater trochanters
+Renal pelvises
+Inguinal canals
+Femoral triangles
+Axillary arteries
+Axillary nerves
+Musculocutaneous nerves
+Common peroneal nerves|common fibular nerves
+Saphenous veins|great saphenous veins
+Cephalic veins
+Basilic veins
+Internal carotid arteries
+External carotid arteries
+Common iliac arteries
+Ophthalmic arteries
+Temporal arteries
+Facial arteries
+Lingual arteries
+Brachiocephalic veins
+Optic tracts
+Cerebral peduncles
+Insular cortices|insulas
+Cingulate gyri
+Mammillary bodies
+Red nuclei
+Inferior colliculi
+Superior colliculi
+Cerebellar tonsils
+Vestibular folds|false vocal cords
+Arytenoid cartilages
+Piriform sinuses
+Pleural cavities
+Atrial appendages
+Areolae|areola|areolas
+Jowls|jowl
+Nasolabial folds|nasolabial fold|smile lines|laugh lines
+Love handles|love handle
+Pinky nails|pinky nail|little fingernails
+Index fingernails|index fingernail
+Middle fingernails|middle fingernail
+Ring fingernails|ring fingernail
+Little toenails|little toenail|pinky toenails
+Upper canines|upper canine teeth
+Lower canines|lower canine teeth
+Upper central incisors
+Lower central incisors
+Upper lateral incisors
+Lower lateral incisors
+Second ribs|second rib
+Third ribs|third rib
+Fourth ribs|fourth rib
+Fifth ribs|fifth rib
+Sixth ribs|sixth rib
+Seventh ribs|seventh rib
+Eighth ribs|eighth rib
+Ninth ribs|ninth rib
+Tenth ribs|tenth rib
+Eleventh ribs|eleventh rib
+Twelfth ribs|twelfth rib
+First metacarpals|first metacarpal|thumb metacarpals
+Second metacarpals|second metacarpal
+Third metacarpals|third metacarpal
+Fourth metacarpals|fourth metacarpal
+Fifth metacarpals|fifth metacarpal
+First metatarsals|first metatarsal
+Second metatarsals|second metatarsal
+Third metatarsals|third metatarsal
+Fourth metatarsals|fourth metatarsal
+Fifth metatarsals|fifth metatarsal
+Medial cuneiforms|medial cuneiform
+Intermediate cuneiforms|intermediate cuneiform
+Lateral cuneiforms|lateral cuneiform
+Iliac crests|iliac crest
+Femoral heads|femoral head
+Femoral necks|femoral neck
+Lesser trochanters|lesser trochanter
+Tibial tuberosities|tibial tuberosity
+Radial heads|radial head
+Olecranons|olecranon
+Acromions|acromion
+Coracoid processes|coracoid process
+Glenoid cavities|glenoid cavity|glenoid fossa
+Mandibular condyles|mandibular condyle
+Angles of the jaw|angle of the jaw|jaw angles
+Occipital condyles|occipital condyle
+Petrous bones|petrous bone
+Carpal tunnels|carpal tunnel
+Tarsal tunnels|tarsal tunnel
+Cubital tunnels|cubital tunnel
+Anatomical snuffboxes|anatomical snuffbox
+Patellar tendons|patellar tendon
+Quadriceps tendons|quadriceps tendon
+Plantar fasciae|plantar fascia
+LCL|lateral collateral ligaments
+Big toe joints|big toe joint
+Rhomboid major muscles|rhomboid major
+Rhomboid minor muscles|rhomboid minor
+Levator scapulae
+Supraspinatus muscles|supraspinatus
+Infraspinatus muscles|infraspinatus
+Teres major muscles|teres major
+Teres minor muscles|teres minor
+Subscapularis muscles|subscapularis
+Coracobrachialis muscles|coracobrachialis
+Brachialis muscles|brachialis
+Pronator teres
+Supinator muscles|supinator
+Flexor carpi radialis
+Flexor carpi ulnaris
+Extensor carpi ulnaris
+Gluteus minimus
+Piriformis muscles|piriformis
+Tensor fasciae latae|TFL
+Biceps femoris
+Semitendinosus muscles|semitendinosus
+Semimembranosus muscles|semimembranosus
+Adductor longus
+Adductor magnus
+Adductor brevis
+Pectineus muscles|pectineus
+Vastus medialis
+Vastus intermedius
+Popliteus muscles|popliteus
+Plantaris muscles|plantaris
+Peroneus longus|fibularis longus
+Peroneus brevis|fibularis brevis
+Tibialis posterior
+Extensor hallucis longus
+External obliques|external oblique
+Internal obliques|internal oblique
+Pectoralis major
+Orbicularis oculi
+Medial pterygoids|medial pterygoid
+Lateral pterygoids|lateral pterygoid
+Splenius capitis
+Iliopsoas muscles|iliopsoas
+Digastric muscles|digastric
+Obturator nerves|obturator nerve
+Pudendal nerves|pudendal nerve
+Sural nerves|sural nerve
+Saphenous nerves|saphenous nerve
+Suprascapular nerves|suprascapular nerve
+Long thoracic nerves|long thoracic nerve
+Recurrent laryngeal nerves|recurrent laryngeal nerve
+Lingual nerves|lingual nerve
+Great auricular nerves|great auricular nerve
+Sympathetic trunks|sympathetic trunk|sympathetic chains
+Lumbar plexuses|lumbar plexus
+Sacral plexuses|sacral plexus
+Cervical plexuses|cervical plexus
+Superficial peroneal nerves|superficial peroneal nerve
+Deep peroneal nerves|deep peroneal nerve
+Medial plantar nerves|medial plantar nerve
+Lateral plantar nerves|lateral plantar nerve
+Genitofemoral nerves|genitofemoral nerve
+Ilioinguinal nerves|ilioinguinal nerve
+Thoracodorsal nerves|thoracodorsal nerve
+Dorsal scapular nerves|dorsal scapular nerve
+Greater occipital nerves|greater occipital nerve
+Posterior tibial arteries|posterior tibial artery
+Anterior tibial arteries|anterior tibial artery
+Dorsalis pedis arteries|dorsalis pedis
+Peroneal arteries|peroneal artery|fibular arteries
+Internal iliac arteries|internal iliac artery
+External iliac arteries|external iliac artery
+Common carotid arteries|common carotid artery
+Internal jugular veins|internal jugular vein
+External jugular veins|external jugular vein
+Anterior jugular veins|anterior jugular vein
+Gonadal arteries|gonadal artery
+Uterine arteries|uterine artery
+Internal thoracic arteries|internal thoracic artery|internal mammary arteries
+Maxillary arteries|maxillary artery
+Middle meningeal arteries|middle meningeal artery
+Anterior cerebral arteries|anterior cerebral artery
+Middle cerebral arteries|middle cerebral artery
+Posterior cerebral arteries|posterior cerebral artery
+Posterior communicating arteries|posterior communicating artery
+Superior cerebellar arteries|superior cerebellar artery
+Occipital arteries|occipital artery
+Superior thyroid arteries|superior thyroid artery
+Inferior thyroid arteries|inferior thyroid artery
+Popliteal veins|popliteal vein
+Small saphenous veins|small saphenous vein
+Axillary veins|axillary vein
+Common iliac veins|common iliac vein
+External iliac veins|external iliac vein
+Internal iliac veins|internal iliac vein
+Gonadal veins|gonadal vein
+Epididymides|epididymis
+Vas deferens|vasa deferentia
+Seminal vesicles|seminal vesicle
+Bulbourethral glands|Cowper's glands|bulbourethral gland
+Bartholin's glands|Bartholin glands
+Mammary glands|mammary gland
+Lacrimal sacs|lacrimal sac
+Utricles|utricle
+Saccules|saccule
+Oval windows|oval window
+Round windows|round window
+Choroids|choroid
+Ciliary bodies|ciliary body
+Maculae|macula|maculas
+Foveae|fovea
+Optic discs|optic disc|blind spots
+Adrenal cortices|adrenal cortex
+Adrenal medullae|adrenal medulla
+Hemidiaphragms|hemidiaphragm
+Putamina|putamen
+Globus pallidus|globi pallidi
+Subthalamic nuclei|subthalamic nucleus
+Substantia nigra|substantiae nigrae
+Nucleus accumbens
+Lateral geniculate nuclei|lateral geniculate nucleus
+Medial geniculate nuclei|medial geniculate nucleus
+Olfactory tracts|olfactory tract
+Internal capsules|internal capsule
+Motor cortices|motor cortex
+Visual cortices|visual cortex
+Auditory cortices|auditory cortex
+Dentate nuclei|dentate nucleus
+Medullary pyramids|medullary pyramid
+Inferior olives|inferior olive|olivary bodies
+Habenulae|habenula
+Lung apexes|lung apices
+Pulmonary hila|lung hila
+Thumb pads|thumb pad
+Trigeminal ganglia|trigeminal ganglion
+Stellate ganglia|stellate ganglion
+Carotid sinuses|carotid sinus
+Carotid bodies|carotid body
+Cavernous sinuses|cavernous sinus
+Sigmoid sinuses|sigmoid sinus
+Transverse sinuses|transverse sinus
+Subclavius muscles|subclavius
+Inguinal ligaments|inguinal ligament
+Spermatic cords|spermatic cord
+Ovarian ligaments|ovarian ligament
+Vestibular nerves|vestibular nerve
+Cochlear nerves|cochlear nerve
+Auditory tubes|auditory tube
+Mastoid antra|mastoid antrum
+Stylohyoid ligaments|stylohyoid ligament
+Vocal ligaments|vocal ligament
+Cuneiform cartilages|cuneiform cartilage
+Corniculate cartilages|corniculate cartilage
+Lung roots|lung root
+Crura of the diaphragm|diaphragmatic crura
+Lacrimal caruncles|caruncles
 
 [drop]
 

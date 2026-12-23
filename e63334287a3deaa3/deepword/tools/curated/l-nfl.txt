@@ -162,6 +162,35 @@ Boston Yanks
 New York Bulldogs
 New York Yanks
 Dallas Texans
+# batch 16: more short-lived teams of the 1920s to 1940s (names not shared with a baseball team)
+Detroit Heralds
+Detroit Panthers
+Detroit Wolverines
+Chicago Tigers
+Cincinnati Celts
+Tonawanda Kardex
+New York Brickley Giants
+Toledo Maroons
+Oorang Indians
+Akron Indians
+Columbus Tigers
+Kansas City Blues
+Kansas City Cowboys
+Duluth Kelleys
+Minneapolis Marines
+Louisville Brecks
+St. Louis All-Stars
+Los Angeles Buccaneers
+Brooklyn Lions
+Brooklyn Tigers
+Boston Bulldogs
+Newark Tornadoes
+# pass 2: more real answers
+Racine Tornadoes
+Buffalo Bisons
+Buffalo Rangers
+Cleveland Tigers
+Brooklyn Horsemen
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

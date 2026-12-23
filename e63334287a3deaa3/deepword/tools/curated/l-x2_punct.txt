@@ -43,3 +43,1321 @@ Pilcrow
 Manicule
 Asterism
 Guillemets
+
+[add]
+Full stop
+Point
+Dot
+Exclamation point|bang
+Question
+Quote
+Quotation mark
+Inverted comma
+Single quotation marks
+Double quotation marks
+Smart quotes|curly quotes
+Straight quotes
+Scare quotes
+Speech marks
+Angle quotes
+Low quote
+German quotation marks
+Prime mark
+Double prime
+Triple prime
+Hash|hash sign|number sign|pound sign|octothorpe
+Commercial at
+At symbol
+Dollar
+percent sign|Percent
+Percentage sign|Percentage
+And sign
+Star
+Forward slash
+Oblique|virgule
+Stroke
+Reverse solidus
+Vertical bar|vertical line
+Pipe symbol
+Double pipe
+Brackets
+Round brackets
+Open parenthesis
+Close parenthesis
+Braces|curly braces|curly brace
+Angle brackets|chevrons
+Less than sign|less than|Less than key
+Greater than sign
+Less than or equal to
+Greater than or equal to
+Equal sign
+Double equals|Double equal sign
+Triple equals
+not equal sign|Not equal
+plus sign|Plus
+minus sign|Minus
+Hyphen-minus
+En dash
+Em dash
+Figure dash
+Horizontal bar
+Quotation dash
+Non-breaking hyphen
+Division sign|obelus
+Times sign
+Dot operator
+Middle dot
+Bullet
+Triangular bullet
+Hyphen bullet
+White bullet
+Square bullet
+Ellipsis dots
+Three dots
+Colon equals
+Ratio sign
+ditto mark|Ditto
+Tilde accent
+Swung dash tilde
+Grave accent|grave
+Backquote
+Acute|Acute mark
+Double acute accent
+Umlaut
+Trema
+Circumflex accent
+Hacek|háček
+Dot above
+Overdot
+Underdot
+Ring above|Ring above symbol|ring accent
+Hook above
+Horn
+Tittle|Tittle mark
+Diacritic
+Accent mark
+Breathing mark
+Rough breathing
+Smooth breathing
+Iota subscript
+Apostrophe s
+Possessive apostrophe
+Okina|ʻokina
+Glottal stop
+Saltillo
+Interrobang mark
+Percontation point|rhetorical question mark
+Sarcasm mark
+Hedera
+Section mark
+Paragraph mark|paragraph sign
+Paraph
+Capitulum
+Obelisk
+Dagger sign
+Footnote mark
+Numero
+Ordinal indicator
+Masculine ordinal
+Feminine ordinal
+Degree symbol
+Degrees Celsius
+Degrees Fahrenheit
+Kelvin sign
+Ohm sign
+Angstrom sign
+Micro
+Per mil|per thousand
+Per ten thousand|basis point sign|Per ten thousand sign
+Permyriad
+Copyright sign|copyright
+Sound recording copyright|Sound recording copyright symbol|p symbol
+Registered sign|registered|Registered mark|registered symbol
+Trademark sign
+Service mark
+Copyleft|Copyleft symbol
+Dollar symbol
+Cent
+Pound sign currency|pound symbol
+Euro
+Yen
+Yuan sign
+Won sign
+Rupee sign|Rupee
+Indian rupee sign
+Ruble sign
+Lira sign
+Turkish lira sign
+Peso sign|Peso symbol
+Bitcoin sign|bitcoin symbol
+Naira sign
+Shekel sign
+Baht sign
+Dong sign
+Hryvnia sign
+Tenge sign|Tenge
+Lari sign|Lari
+Manat sign|Manat
+Rial sign|Rial
+Riyal sign
+Franc sign
+Mill sign|Mill
+Peseta sign
+Cedi sign
+Guarani sign
+Kip sign
+Tugrik sign
+Austral sign
+Colon sign
+Cruzeiro sign
+Drachma sign
+Pfennig sign
+Spesmilo sign
+Generic currency sign
+section sign|Section symbol
+Pilcrow sign
+Ampersand symbol
+Et sign
+Plus-minus
+Minus-plus sign
+Square root|radical sign
+Cube root
+Integral sign|integral
+Summation sign|sigma sign
+Product sign
+Partial derivative sign
+Nabla|del
+Infinity sign
+Proportional to
+Approximately
+Almost equal to
+Identical to
+Congruent to
+Similar to
+Not less than
+Much less than
+Much greater than
+Element of
+Not an element of
+Subset
+Superset
+Union
+Intersection
+Empty set
+For all
+There exists
+Logical and
+Logical or
+Logical not|not sign
+Exclusive or
+Implies
+If and only if
+Right arrow|Right arrow key
+Left arrow|Left arrow key
+Up arrow|Up arrow key
+Down arrow|Down arrow key
+Double arrow
+Left right arrow
+Return arrow
+Turnstile
+Tack
+Perpendicular
+Parallel sign
+Angle sign
+Right angle
+Measured angle
+Degree minute second
+Minute mark
+Second mark
+Fraction slash
+One half
+One quarter
+Three quarters
+Superscript two|squared
+Superscript three|cubed
+Superscript one
+Subscript
+Vulgar fraction
+Ratio
+Factorial
+Modulo sign
+Hash bang|shebang
+Caret symbol
+Circumflex symbol
+Hat
+Wedge|Wedge symbol
+Vee
+Chevron
+Guillemet
+Left guillemet
+Right guillemet
+Single guillemet
+Corner brackets
+White corner brackets
+Lenticular brackets
+Tortoise shell brackets
+Double angle brackets
+Box brackets
+Floor brackets
+Ceiling brackets
+Double brackets
+Half brackets
+Japanese full stop
+Ideographic comma
+Ideographic full stop
+Arabic comma
+Arabic question mark
+Arabic semicolon
+Armenian question mark
+Armenian exclamation mark
+Greek question mark
+Hebrew punctuation geresh|geresh
+Gershayim
+Maqaf
+Sof pasuq
+Danda
+Double danda
+Devanagari danda
+Ethiopic wordspace
+Ethiopic full stop
+Tibetan tsheg
+Khmer khan
+Thai paiyannoi
+Mongolian full stop
+Wave dash|Wave dash symbol
+Katakana middle dot
+Iteration mark
+Prolonged sound mark
+Repetition mark
+Kome
+Kome mark
+Japanese quotation marks
+Space bar|Space bar key
+Spacebar
+Escape key|esc|Escape character|Escape key symbol
+Control key|ctrl|Control character|Control key symbol
+Alt key|alt
+Shift key|shift|Shift key symbol
+Caps lock|Caps lock symbol|Caps lock key
+Tab key
+Enter key
+Return key|return|Return key symbol
+Backspace|Backspace symbol key
+Delete key|delete|Delete key symbol
+Insert key|insert|Insert key symbol
+Home key|Home symbol|Home key symbol
+End key|End key symbol
+Page up|Page up key
+Page down|Page down key
+Function key|fn
+Windows key
+Command key|command symbol|cmd
+Option key|Option key symbol
+Print screen|Print screen key
+Scroll lock|Scroll lock key
+Num lock|Num lock key
+Menu key
+Super key
+Meta key
+Compose key
+AltGr
+Newline
+Line break
+Carriage return
+Pilcrow symbol
+Non-breaking space nbsp
+Em quad
+En quad
+Hair space
+Figure space
+Punctuation space
+Six-per-em space
+Ideographic space
+Zero width joiner
+Zero width non-joiner
+Pause symbol|Pause button|Pause key
+Play symbol|Play button
+Stop symbol|Stop button
+Record symbol|Record button
+Eject symbol|Eject button|Eject key symbol
+Power symbol|Power button symbol
+Bluetooth symbol|Bluetooth sign
+USB symbol|Usb sign
+Wifi symbol|Wi-fi sign
+Place of interest sign
+Looped square
+Option symbol
+Shift symbol
+Return symbol
+Backspace symbol
+Tab symbol
+Escape symbol
+Up arrowhead
+Down arrowhead
+Check mark|tick
+Ballot box
+Ballot box with check
+Ballot x
+Cross mark|Cross mark symbol|Cross symbol
+Multiplication x
+Saltire
+Plus sign heavy
+Five pointed star
+Six pointed star
+Peace symbol|Peace sign
+Yin yang|Yin yang symbol
+Recycling symbol|Recycling sign
+Radioactive sign|Radioactive symbol|trefoil
+Biohazard symbol|Biohazard sign
+Skull and crossbones
+Warning sign
+High voltage sign
+Wheelchair symbol
+Music note|musical note
+Eighth note
+Beamed notes
+Sharp sign|sharp
+Flat sign|flat
+Natural sign
+Treble clef
+Bass clef
+Fermata
+Segno
+Coda sign
+Heart symbol
+Spade symbol
+Club symbol
+Diamond symbol
+Black heart
+White heart
+Male sign|Male symbol
+Female sign|Female symbol
+Ankh|Ankh symbol
+Latin cross
+Star of David|Star of David symbol|hexagram
+Star and crescent|Star and crescent symbol
+Dharma wheel
+Om symbol|Om
+Khanda|Khanda symbol
+Infinity loop
+Recycle sign
+Telephone sign|Telephone symbol
+Envelope symbol|Envelope sign
+Scissors symbol|Scissors sign
+Pencil symbol|Pencil sign
+Pointing hand|index
+Caret cursor
+Section break
+Dinkus
+Three asterisks
+Asterism symbol
+Fleuron symbol
+Hedera leaf
+Aldus leaf
+Floral heart
+Printer's ornament
+Dingbat
+Exploding head
+Lightning bolt
+Double exclamation mark
+Exclamation question mark
+Trade mark sign
+C in a circle
+R in a circle
+Circled letter
+Circled number
+Roman numeral
+Dot leader|Dot leader symbol
+Leader dots
+Bullet operator|Bullet symbol
+Hyphenation point
+Word separator
+Interpunct dot
+Raised dot
+Middot
+Overline
+Low line|Low line symbol
+Combining low line
+Combining macron
+Spacing macron
+Spacing acute
+Spacing grave
+Modifier letter apostrophe
+Modifier letter colon
+Reversed question mark
+Mirror question mark
+Upside down exclamation point
+Upside down question mark
+Spanish question mark
+Spanish exclamation mark
+Two dots
+Double colon
+Triple colon
+Semicolon parenthesis
+Comma quotation
+ditto mark|Ditto marks
+Quote mark|Quote key
+Long dash
+Short dash
+Swung dash symbol
+Tilde operator
+Approximately sign
+Wavy line
+Squiggle|Squiggle mark
+Squiggly line
+curly brackets|Curly bracket
+square brackets|Square bracket
+Round bracket
+Angle bracket
+Brace
+Paren|Parens
+Slash mark
+Slant
+Diagonal
+Solidus sign
+Backward slash
+Hashtag sign
+Pound key|Pound
+Number key
+Star key
+Asterisk key
+Zero key
+At key
+Underscore character
+Pipe character
+Logical or operator
+Ampersand operator
+Double ampersand
+Arrow operator
+Fat arrow
+Double slash
+Triple slash
+Hashtag comment
+Hash rocket
+Diamond operator
+Pi symbol
+Omega symbol
+Planck constant sign
+Hbar
+Aleph symbol
+Script l
+Weierstrass p
+Mho
+Ounce sign|Ounce
+Recipe sign|prescription sign
+Cross of Lorraine
+Maltese cross
+Celtic cross
+Swiss cross
+Fleur-de-lis|Fleur de lis symbol
+Caduceus
+Rod of Asclepius
+Staff of Hermes
+Trident
+Hammer and sickle
+Atom symbol|Atom sign
+Gear symbol|Gear sign|Gear icon
+Hourglass symbol|Hourglass sign
+At mention
+Hashtag symbol
+Cashtag
+Retweet symbol
+Dollar sign with two strokes
+Cifrão
+Dollarsign
+Pound sterling
+Euro symbol
+Yen symbol
+Cent symbol
+Currency symbol
+Percent symbol
+Degree|Degrees
+Plus or minus
+Equals
+Is greater than
+Is less than
+Hash key
+Black square
+White square
+Black small square
+White small square
+Black circle
+White circle
+Large circle
+Dotted circle
+Bullseye
+Fisheye
+Black triangle
+White triangle
+Black up pointing triangle
+Black down pointing triangle
+Black right pointing triangle
+Black left pointing triangle
+White up pointing triangle
+White down pointing triangle
+Black diamond
+White diamond
+Black diamond suit
+White diamond suit
+Black heart suit
+White heart suit
+Black spade suit
+White spade suit
+Black club suit
+White club suit
+Black star
+White star
+Four pointed star
+Eight pointed star
+Twelve pointed star
+Sparkle
+Black rectangle
+White rectangle
+Parallelogram
+Black pentagon
+Hexagon symbol
+Ellipse symbol
+Square with diagonal
+Squared plus
+Circled plus
+Circled times
+Circled dot
+Circled minus
+Circled slash
+Squared times
+Squared minus
+Squared dot
+White square with rounded corners
+Filled square
+Hollow square
+Solid circle
+Hollow circle
+Open circle
+Closed circle
+Filled circle
+Black bullet
+Round bullet
+Arrowhead bullet
+Diamond bullet
+Check box
+Checked box
+Empty checkbox
+Radio button
+Heavy check mark
+Heavy ballot x
+Heavy multiplication x
+Negative squared cross mark
+North east arrow
+North west arrow
+South east arrow
+South west arrow
+Leftwards arrow
+Rightwards arrow
+Upwards arrow
+Downwards arrow
+Leftwards double arrow
+Rightwards double arrow
+Upwards double arrow
+Downwards double arrow
+Up down arrow
+Left right double arrow
+Long right arrow
+Long left arrow
+Long left right arrow
+Wavy arrow
+Squiggly arrow
+Curved arrow
+Clockwise arrow
+Anticlockwise arrow|counterclockwise arrow
+Circular arrow
+Refresh symbol|reload symbol
+Undo arrow
+Redo arrow
+Hook arrow
+Two headed arrow
+Harpoon
+Leftwards harpoon
+Rightwards harpoon
+Dashed arrow
+Heavy arrow
+Triangle headed arrow
+Arrow with tail
+Maps to arrow
+Mapsto
+Long rightwards double arrow
+Rightwards arrow with hook
+Zigzag arrow
+Lightning arrow
+Downwards zigzag arrow
+Rightwards arrow over leftwards arrow
+Paired arrows
+Box drawing
+Box drawing light horizontal
+Box drawing light vertical
+Box drawing corner
+Full block
+Upper half block
+Lower half block
+Left half block
+Right half block
+Light shade
+Medium shade
+Dark shade
+Quadrant
+Double vertical line
+Horizontal line
+Em rule
+En rule
+Rule line
+Vertical ellipsis
+Midline horizontal ellipsis
+Up right diagonal ellipsis
+Down right diagonal ellipsis
+Two dot leader
+One dot leader
+Middle dot symbol
+Raised colon
+Tricolon
+Vertical four dots
+Four dot punctuation
+Five dot punctuation
+Two dot punctuation
+Three dot punctuation
+Dotted cross
+Reversed comma
+Reversed semicolon
+Turned comma
+Low comma
+High reversed comma
+Double low reversed comma
+Double prime quotation mark
+Reversed double prime quotation mark
+Low double prime quotation mark
+Heavy double comma quotation mark
+Heavy single comma quotation mark
+Ornate parenthesis
+Ornate left parenthesis
+Ornate right parenthesis
+White parenthesis
+Full width parenthesis
+Small parenthesis
+Superscript parenthesis
+Subscript parenthesis
+Medium flattened parenthesis
+Flattened parenthesis
+Heavy angle bracket
+Mathematical angle bracket
+Left angle bracket
+Right angle bracket
+Single chevron
+Double chevron
+Heavy chevron
+Left curly bracket|left brace
+Right curly bracket|right brace
+Left square bracket
+Right square bracket
+Open bracket
+Close bracket
+Opening quotation mark
+Closing quotation mark
+Opening parenthesis
+Closing parenthesis
+Squiggly brackets
+Moustache brackets|mustache brackets
+Flower brackets
+Twirly brackets
+Wiggly brackets
+Hard brackets
+Crotchets
+Pointy brackets
+Diamond brackets
+Tic tac toe
+Gate
+Crunch
+Mesh
+Grid
+Octothorp
+Splat
+asterisk|Asterisk symbol
+Low asterisk
+Two asterisks
+asterisk|Asterisk operator
+Heavy asterisk
+Open centre asterisk
+Teardrop spoked asterisk
+Eight spoked asterisk
+Six spoked asterisk
+Sixteen pointed asterisk
+Arabic five pointed star
+Snowflake symbol
+Sparkler symbol
+Florette
+Rosette symbol
+Flower symbol
+Shriek
+Pling
+Screamer
+Excl
+exclamation mark|Exclamation
+Exclamation mark ornament
+Heavy exclamation mark
+Heavy question mark
+White question mark ornament
+White exclamation mark ornament
+Question exclamation mark
+Double question mark
+interrobang|Interrobang symbol
+Inverted interrobang|gnaborretni
+Irony punctuation
+Certitude point
+Doubt point
+Acclamation point
+Authority point
+Love point
+Hesitation mark
+Exclamation comma
+Question comma
+Quasi-quotation marks
+tilde|Tilde mark
+Swung tilde
+Combining tilde
+Small tilde
+Twiddle
+Squiggly
+Approx
+Up caret
+Commat
+Strudel
+Snail
+Monkey tail
+Arroba
+Asperand
+Ampersat
+dollar sign|Dollar sign symbol
+Escudo sign
+Real sign
+Rand sign
+Taka sign
+Afghani sign
+Riel sign
+Kyat sign
+Som sign
+Dram sign
+Sheqel sign
+cent sign|Cent sign symbol
+per mille|Per mille sign
+plus sign|Plus symbol
+minus sign|Minus symbol
+Multiply sign
+Divide sign
+dagger|Dagger symbol
+double dagger|Double dagger symbol|diesis
+Triple dagger
+lozenge|Lozenge symbol
+Blind p
+Reversed pilcrow
+Reversed p
+fleuron|Fleuron sign
+Rotated floral heart bullet
+Reversed rotated floral heart bullet
+Index finger
+Fist symbol
+White right pointing index
+White left pointing index
+Black right pointing index
+Hand symbol
+copyright symbol|Copyright mark
+trademark symbol|Trademark|tm symbol
+Creative commons symbol
+Public domain symbol
+Equality sign
+not equal sign|Not equals sign
+Strict equality
+Assignment operator
+greater than|Greater than symbol
+Left angle
+Inequality sign
+Minus or plus
+Asymptotically equal
+Tilde equals
+Equivalent sign
+Identical sign
+Triple bar
+Defined as
+Equals colon
+Delta equals
+because sign|Because symbol
+therefore sign|Therefore symbol
+Ergo sign
+Logical conjunction
+Logical disjunction
+Negation sign
+Tilde not
+Turned not sign
+Reversed not sign
+Bitwise and
+Bitwise or
+Bitwise xor
+Bitwise not
+Left shift
+Right shift
+Increment operator
+Decrement operator
+Plus plus
+Minus minus
+Spread operator
+ellipsis|Ellipsis operator
+Range operator
+Scope resolution operator
+Ternary operator
+Null coalescing operator
+Elvis operator
+Safe navigation operator
+Spaceship operator
+pipe|Pipe operator
+Arrow function
+Lambda symbol
+Comment slash
+Block comment
+Hash comment
+Semicolon terminator
+Statement terminator
+Backslash escape
+Front slash
+Shilling mark
+slash|Slash symbol
+Slashed zero
+Division slash
+Set minus
+Reverse slant
+Backwhack
+Hack
+Whack
+Open quote
+Left single quotation mark
+Right single quotation mark
+Left double quotation mark
+Right double quotation mark
+Single low quotation mark
+Double low quotation mark
+Single high reversed quotation mark
+Typewriter apostrophe
+Curly apostrophe
+Smart apostrophe
+Right apostrophe
+Turned apostrophe
+Elision mark
+Omission mark
+Contraction mark
+hyphen|Hyphen symbol
+Hard hyphen
+soft hyphen|Soft hyphen symbol
+Discretionary hyphen
+Hyphen point
+Double oblique hyphen
+double hyphen|Double hyphen symbol
+Minus hyphen
+Two em dash
+Three em dash
+swung dash|Swung dash mark
+underscore|Underscore symbol|understrike
+Double low line
+Underline
+Overscore
+Overbar
+Vinculum
+macron|Macron symbol
+Umlaut mark
+Dieresis
+Double dot
+Kroužek
+ogonek|Ogonek mark
+cedilla|Cedilla mark
+Comma below
+Dot below
+breve|Breve mark
+Inverted breve
+circumflex|Circumflex mark
+Hat accent
+Double grave accent
+Tilde diacritic
+Stroke diacritic
+Slashed o
+Bar diacritic
+Hook diacritic
+Horn diacritic
+Apex
+Tonos
+Dialytika
+Psili
+Dasia
+Perispomeni
+Koronis
+Ypogegrammeni
+Greek semicolon|ano teleia
+Greek comma
+Greek full stop
+Hebrew maqaf
+Hebrew geresh
+Hebrew sof pasuq
+Hebrew paseq|paseq
+Nun hafukha
+Arabic full stop
+Arabic percent sign
+Arabic decimal separator
+Arabic thousands separator
+Arabic star
+Arabic tatweel|tatweel
+Urdu full stop
+Syriac end of paragraph
+Devanagari abbreviation sign
+Avagraha
+Bengali danda
+Chinese full stop
+Chinese comma|dun hao
+Enumeration comma
+Chinese quotation marks
+Book title marks
+Chinese ellipsis
+Middle dot chinese
+Japanese comma|toten
+Japanese period|kuten
+Japanese bracket|kagi kakko
+Double kagi kakko
+Nakaguro
+Chouonpu
+Odoriji
+Kurikaeshi
+Japanese wave dash
+Korean full stop
+Thai fongman
+Thai angkhankhu
+Thai khomut
+Thai maiyamok
+Lao ellipsis
+Tibetan shad
+Tibetan mark
+Khmer bariyoosan
+Burmese section
+Myanmar little section
+Myanmar section
+Balinese carik
+Javanese pada
+Ethiopic comma
+Ethiopic semicolon
+Ethiopic colon
+Ethiopic question mark
+Ethiopic paragraph separator
+Armenian apostrophe
+Armenian emphasis mark
+Armenian comma
+Armenian full stop|verjaket
+Georgian paragraph separator
+Runic punctuation
+Runic single punctuation
+Runic multiple punctuation
+Runic cross punctuation
+Ogham space mark
+Coptic full stop
+Mongolian comma
+Mongolian birga
+Tifinagh separator
+Nko comma
+Vai comma
+Cherokee punctuation
+Canadian syllabics full stop
+tironian et|Tironian sign et
+Paragraphus
+Diple
+Coronis
+Hypodiastole
+Distinctio
+Punctus
+Punctus elevatus
+Punctus interrogativus
+Punctus versus
+Virgula suspensiva
+Positura
+Medial comma
+Percontativus
+Obelos
+Antisigma
+Asteriskos
+pilcrow|Pilcrow mark
+Gnomon
+Fullwidth comma
+Fullwidth colon
+Fullwidth exclamation mark
+Fullwidth question mark
+Fullwidth semicolon
+Fullwidth period
+Halfwidth comma
+Small comma
+Small full stop
+Small semicolon
+Small colon
+Small question mark
+Small exclamation mark
+Small ampersand
+Small number sign
+Small percent sign
+Small asterisk
+Small plus sign
+Small hyphen minus
+Small equals sign
+Small dollar sign
+Small commercial at
+Presentation form comma
+Vertical comma
+Vertical ellipsis form
+Superscript plus
+Superscript minus
+Superscript equals
+Subscript plus
+Subscript minus
+Subscript equals
+Superscript zero
+Superscript four
+Superscript n
+Superscript i
+Modifier letter caret
+Modifier letter tilde
+Modifier letter circumflex
+Modifier letter vertical line
+Modifier letter triangular colon
+Modifier letter half triangular colon
+Triangular colon
+Length mark
+Half length mark
+Stress mark
+Primary stress mark
+Secondary stress mark
+Tone letter
+Tie bar
+Undertie
+tie|Character tie
+Inverted undertie
+Lozenge filled
+Black lozenge
+White lozenge
+Blackboard bold
+Fraktur letter
+Script capital
+Double struck
+Degree celsius symbol
+Degree fahrenheit symbol
+numero sign|Numero symbol
+No sign
+Pound weight sign
+Hashtag pound
+Scruple sign
+Apothecary sign
+care of|Care of sign
+Account of
+Addressed to the subject
+Aktieselskab
+Cada una
+Response sign
+Versicle sign
+Christian cross
+Greek cross
+Saint andrew's cross
+Orthodox cross
+Papal cross
+Patriarchal cross
+Cross pattee
+Jerusalem cross
+Chi rho
+Ichthys
+Crescent
+Wheel of dharma
+Ik onkar
+Menorah symbol
+Pentagram
+Pentacle
+Triskelion
+Triquetra
+Hamsa
+Eye of Horus
+Taijitu
+Trigram
+Hexagram symbol
+Bagua
+Shinto torii
+Anarchy symbol
+Transgender symbol
+Intersex symbol
+Venus symbol
+Mars symbol
+Mercury symbol
+Earth symbol
+Jupiter symbol
+Saturn symbol
+Uranus symbol
+Neptune symbol
+Pluto symbol
+Sun symbol
+Moon symbol
+Crescent moon symbol
+Comet symbol
+Aries symbol
+Taurus symbol
+Gemini symbol
+Cancer symbol
+Leo symbol
+Virgo symbol
+Libra symbol
+Scorpio symbol
+Sagittarius symbol
+Capricorn symbol
+Aquarius symbol
+Pisces symbol
+Ophiuchus symbol
+Ascending node
+Descending node
+Conjunction symbol
+Opposition symbol
+Chess king
+Chess queen
+Chess rook
+Chess bishop
+Chess knight
+Chess pawn
+White chess king
+Black chess king
+Die face
+Dice symbol
+Domino symbol
+Playing card symbol
+Joker symbol
+Hot springs symbol
+Coffee cup symbol
+Umbrella symbol
+Cloud symbol
+Snowman symbol
+Sun with rays
+Thunderstorm symbol
+Universal recycling symbol
+Handicapped sign
+Anchor symbol
+Crossed swords
+Medical symbol
+Staff of aesculapius
+Scales symbol
+Alembic
+Flag symbol
+White flag
+Black flag
+Writing hand
+Black telephone
+White telephone
+Black nib
+White nib
+Black scissors
+Upper blade scissors
+Airplane symbol
+Watch symbol
+Alarm clock symbol
+Keyboard symbol
+Fast forward symbol
+Rewind symbol
+Skip forward symbol
+Skip back symbol
+Repeat symbol
+Shuffle symbol
+Mute symbol
+Speaker symbol
+Volume symbol
+Standby symbol
+Sleep symbol
+Power on off symbol
+Ethernet symbol
+Battery symbol
+Plug symbol
+Lock symbol
+Unlock symbol
+Key symbol
+Magnifying glass symbol
+Hamburger menu|hamburger icon
+Kebab menu
+Meatballs menu
+Bento menu
+Doner menu
+Ellipsis menu
+Three dot menu
+Three line menu
+Breadcrumb separator
+enter|Enter key symbol
+tab|Tab key symbol
+Fn key
+F1 key
+F12 key
+Break key
+Pause break key
+Sys rq key
+System request key
+Clear key
+Help key
+Context menu key
+Application key
+Hyper key
+Mode switch key
+Dead key
+Hangul key
+Kana key
+Henkan key
+Muhenkan key
+Zenkaku key
+Eisu key
+Numpad
+Numeric keypad
+Arrow keys
+Cursor keys
+WASD keys
+plus sign|Plus key
+minus sign|Minus key
+equals sign|Equals key
+slash|Slash key
+backslash|Backslash key
+period|Period key
+comma|Comma key
+semicolon|Semicolon key
+apostrophe|Apostrophe key
+tilde|Tilde key
+Bracket key
+hyphen|Hyphen key
+underscore|Underscore key
+question mark|Question mark key
+exclamation mark|Exclamation key
+at sign|At sign key
+dollar sign|Dollar key
+percent sign|Percent key
+caret|Caret key
+ampersand|Ampersand key
+Parenthesis key
+pipe|Pipe key
+colon|Colon key
+greater than|Greater than key
+space|Space key
+Media keys
+Brightness key
+Windows logo key
+Globe key
+Emoji key
+Fn lock
+F lock
+Print key
+Smiley|smiley symbol
+Winking face
+Frowning face
+Sad face
+Kaomoji
+Shrug emoticon
+Lenny face
+Table flip
+Heart emoticon|less than three
+Sideways smiley
+Colon parenthesis
+Semicolon wink
+Equals sign smiley
+Sticking out tongue emoticon

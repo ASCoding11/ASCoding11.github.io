@@ -666,6 +666,889 @@ Greenhouse gas|greenhouse gases
 # ---- two more the list was missing
 Chitin
 Fluorescein
+Metformin
+Atorvastatin
+Simvastatin
+Rosuvastatin
+Lisinopril
+Amlodipine
+Omeprazole
+Lansoprazole
+Pantoprazole
+Esomeprazole
+Ranitidine
+Famotidine
+Cimetidine
+Loratadine
+Cetirizine
+Fexofenadine
+Diphenhydramine
+Chlorpheniramine
+Promethazine
+Pseudoephedrine
+Phenylephrine
+Ephedrine
+Dextromethorphan
+Guaifenesin
+Codeine
+Morphine
+Oxycodone
+Hydrocodone
+Tramadol
+Methadone
+Buprenorphine
+Naloxone
+Naltrexone
+Propofol
+Midazolam
+Diazepam
+Lorazepam
+Alprazolam
+Clonazepam
+Temazepam
+Zolpidem
+Fluoxetine
+Sertraline
+Citalopram
+Escitalopram
+Paroxetine
+Venlafaxine
+Duloxetine
+Bupropion
+Mirtazapine
+Amitriptyline
+Haloperidol
+Risperidone
+Olanzapine
+Quetiapine
+Aripiprazole
+Clozapine
+Chlorpromazine
+Methylphenidate
+Amphetamine
+Dexamfetamine
+Lisdexamfetamine
+Modafinil
+Levodopa
+Carbidopa
+Donepezil
+Memantine
+Gabapentin
+Pregabalin
+Carbamazepine
+Valproic acid|sodium valproate
+Lamotrigine
+Levetiracetam
+Phenytoin
+Phenobarbital
+Topiramate
+Sumatriptan
+Warfarin
+Heparin
+Apixaban
+Rivaroxaban
+Dabigatran
+Clopidogrel
+Digoxin
+Amiodarone
+Propranolol
+Atenolol
+Metoprolol
+Bisoprolol
+Carvedilol
+Furosemide
+Hydrochlorothiazide
+Spironolactone
+Losartan
+Valsartan
+Ramipril
+Enalapril
+Captopril
+Nifedipine
+Diltiazem
+Verapamil
+Glyceryl trinitrate
+Sildenafil
+Tadalafil
+Finasteride
+Tamsulosin
+Levothyroxine
+Prednisone
+Prednisolone
+Dexamethasone
+Betamethasone
+Budesonide
+Fluticasone
+Salbutamol|albuterol
+Salmeterol
+Montelukast
+Theophylline
+Ipratropium
+Tiotropium
+Atropine
+Scopolamine|hyoscine
+Physostigmine
+Neostigmine
+Pilocarpine
+Dobutamine
+Vasopressin
+Oxymetazoline
+Xylometazoline
+Benzocaine
+Bupivacaine
+Tetracaine
+Nicotine
+Cotinine
+Paraxanthine
+Ampicillin
+Flucloxacillin
+Cephalexin
+Ceftriaxone
+Azithromycin
+Erythromycin
+Clarithromycin
+Doxycycline
+Tetracycline
+Minocycline
+Ciprofloxacin
+Levofloxacin
+Trimethoprim
+Sulfamethoxazole
+Metronidazole
+Nitrofurantoin
+Vancomycin
+Gentamicin
+Streptomycin
+Neomycin
+Chloramphenicol
+Clindamycin
+Rifampicin
+Isoniazid
+Linezolid
+Fluconazole
+Clotrimazole
+Miconazole
+Terbinafine
+Nystatin
+Amphotericin B
+Acyclovir|aciclovir
+Valacyclovir
+Oseltamivir
+Zidovudine
+Remdesivir
+Ivermectin
+Mebendazole
+Albendazole
+Praziquantel
+Chloroquine
+Hydroxychloroquine
+Artemisinin
+Mefloquine
+Primaquine
+Methotrexate
+Cisplatin
+Carboplatin
+Doxorubicin
+Vincristine
+Tamoxifen
+Letrozole
+Anastrozole
+Cyclophosphamide
+Fluorouracil
+Imatinib
+Thalidomide
+Cyclosporine
+Tacrolimus
+Azathioprine
+Colchicine
+Allopurinol
+Febuxostat
+Diclofenac
+Indometacin|indomethacin
+Celecoxib
+Meloxicam
+Ketoprofen
+Mefenamic acid
+Phenacetin
+Metamizole
+Loperamide
+Bismuth subsalicylate
+Simethicone
+Lactulose
+Senna
+Bisacodyl
+Docusate
+Ondansetron
+Metoclopramide
+Domperidone
+Misoprostol
+Mifepristone
+Clomifene
+Levonorgestrel
+Ethinylestradiol
+Norethisterone
+Medroxyprogesterone
+Nandrolone
+Stanozolol
+Erythropoietin|EPO
+Human growth hormone
+Creatine monohydrate
+Beta alanine
+Citrulline
+Ornithine
+Carnitine|L-carnitine
+Coenzyme Q10|ubiquinone
+Glutathione
+Glucosamine
+Chondroitin
+Hyaluronic acid
+Retinoic acid|tretinoin
+Isotretinoin
+Niacinamide
+Azelaic acid
+Kojic acid
+Hydroquinone
+Arbutin
+Mandelic acid
+Ferulic acid
+Panthenol
+Ceramide
+Squalane
+Dimethicone
+Cyclomethicone
+Propylene glycol
+Butylene glycol
+Polyethylene glycol
+Sodium lauryl sulfate
+Sodium laureth sulfate
+Cocamidopropyl betaine
+Triclosan
+Chlorhexidine
+Benzalkonium chloride
+Cetylpyridinium chloride
+Povidone iodine
+Hexachlorophene
+Parabens|paraben
+Methylparaben
+Propylparaben
+Phenoxyethanol
+Oxybenzone
+Avobenzone
+Octinoxate
+Octocrylene
+Homosalate
+Zinc pyrithione
+Selenium sulfide
+Ketoconazole
+Minoxidil
+Aluminium chlorohydrate
+Stannous fluoride
+Sodium monofluorophosphate
+Dicalcium phosphate
+Hydrated silica
+Disodium inosinate
+Disodium guanylate
+Calcium citrate
+Calcium lactate
+Calcium propionate
+Sodium propionate
+Sodium erythorbate
+Erythorbic acid
+BHA|butylated hydroxyanisole
+BHT|butylated hydroxytoluene
+TBHQ
+Propyl gallate
+Ethoxyquin
+Natamycin
+Nisin
+Sodium alginate
+Calcium alginate
+Alginic acid
+Guar gum
+Locust bean gum
+Gum arabic
+Gellan gum
+Agarose
+Methylcellulose
+Carboxymethyl cellulose
+Hydroxypropyl methylcellulose
+Maltodextrin
+Dextrin
+Invert sugar
+Isomalt
+Mannitol
+Lactitol
+Tagatose
+Neotame
+Advantame
+Cyclamic acid
+Glycyrrhizin
+Thaumatin
+Monk fruit extract|mogroside
+Steviol glycoside
+Rebaudioside A
+Brazzein
+Polydextrose
+Inulin
+Fructooligosaccharide
+Galactooligosaccharide
+Resistant starch
+Chitin oligomer
+Hemicellulose
+Lignin
+Cutin
+Suberin
+Sporopollenin
+Catechin
+Epicatechin
+EGCG|epigallocatechin gallate
+Theaflavin
+Thearubigin
+Theanine|L-theanine
+Kaempferol
+Myricetin
+Rutin
+Hesperidin
+Naringin
+Naringenin
+Apigenin
+Luteolin
+Genistein
+Daidzein
+Isoflavone
+Flavonoid
+Polyphenol
+Proanthocyanidin
+Pycnogenol
+Rosmarinic acid
+Chlorogenic acid
+Sinapic acid
+Coumaric acid
+Salicin
+Capsaicinoid
+Dihydrocapsaicin
+Gingerol
+Shogaol
+Zingerone
+Allyl isothiocyanate
+Sulforaphane
+Glucosinolate
+Sinigrin
+Diallyl disulfide
+Alliin
+Ajoene
+Thymol
+Linalool
+Geraniol
+Nerol
+Citronellol
+Pinene|alpha-pinene
+Myrcene
+Terpineol
+Camphene
+Borneol
+Cineole|eucalyptol
+Carvone
+Pulegone
+Thujone
+Ocimene
+Caryophyllene
+Humulene
+Farnesene
+Bisabolol
+Nootkatone
+Ionone
+Damascenone
+Methyl anthranilate
+Benzyl acetate
+Phenylethyl alcohol
+Hexenal
+Hexanal
+Nonanal
+Decanal
+Octanal
+Ethyl vanillin
+Heliotropin|piperonal
+Muscone
+Civetone
+Ambroxide|ambroxan
+Iso E Super
+Galaxolide
+Hedione
+Calone
+Benzyl benzoate
+Benzyl alcohol
+Cinnamyl alcohol
+Estragole
+Myristicin
+Elemicin
+Asarone
+Apiole
+Furaneol
+Sotolon
+Maltol
+Ethyl maltol
+Acetoin
+Delta-decalactone
+Gamma-decalactone
+Raspberry ketone
+Benzyl cyanide
+Mercaptan
+Methanethiol
+Propanethiol
+Butanethiol
+Tert-butylthiol
+Cyanogen bromide
+Phosgene
+Diphosgene
+Chloropicrin
+Mustard gas|sulfur mustard
+Nitrogen mustard
+Lewisite
+Sarin
+Soman
+Tabun
+VX
+Novichok
+Ricin
+Abrin
+Tetrodotoxin
+Saxitoxin
+Conotoxin
+Aconitine
+Coniine
+Cicutoxin
+Oleandrin
+Digitoxin
+Ouabain
+Hyoscyamine
+Muscimol
+Ibotenic acid
+Ergotamine
+Ergine
+CBD|cannabidiol
+Cannabinol
+Anandamide
+Harmine
+Harmaline
+Yohimbine
+Kavain
+Mitragynine
+Arecoline
+Papaverine
+Noscapine
+Narcotine
+Emetine
+Reserpine
+Vinblastine
+Camptothecin
+Sanguinarine
+Galantamine
+Huperzine A
+Lobeline
+Cytisine
+Anabasine
+Nornicotine
+Caffeine citrate
+Theacrine
+Trigonelline
+Choline
+Betaine
+Carnosine
+Anserine
+Ergothioneine
+Spermidine
+Spermine
+Agmatine
+Octopamine
+Synephrine
+Phenethylamine
+Hordenine
+Kynurenine
+Kynurenic acid
+Quinolinic acid
+Picolinic acid
+Nicotinamide
+NADPH
+FAD|flavin adenine dinucleotide
+Coenzyme A
+Pyridoxine
+Cyanocobalamin
+Methylcobalamin
+Tocotrienol
+Menaquinone
+Ergocalciferol
+Calcitriol
+Calcifediol
+Inositol
+Para-aminobenzoic acid|PABA
+Lipoic acid|alpha-lipoic acid
+Pyrroloquinoline quinone
+Ubiquinol
+Heme
+Hemin
+Porphyrin
+Protoporphyrin
+Bacteriochlorophyll
+Phycocyanin
+Phycoerythrin
+Alpha-carotene
+Fucoxanthin
+Canthaxanthin
+Capsanthin
+Crocin
+Crocetin
+Bixin
+Annatto
+Norbixin
+Betanin
+Betalain
+Carminic acid
+Kermesic acid
+Indigotin
+Indigo carmine
+Indirubin
+Shikonin
+Juglone
+Lawsone
+Hypericin
+Emodin
+Aloin
+Purpurin
+Mauveine
+Prussian blue
+Ultramarine
+Egyptian blue
+Han purple
+Orpiment
+Realgar
+Lead white
+Litharge
+Massicot
+Naples yellow
+Cadmium yellow
+Cadmium red
+Cobalt blue
+Cerulean blue
+Viridian
+Scheele's green
+Azurite
+Ochre
+Carbon black
+Zinc white
+Goethite
+Limonite
+Siderite
+Marcasite
+Chalcopyrite
+Stibnite
+Molybdenite
+Rutile
+Ilmenite
+Chromite
+Wolframite
+Scheelite
+Uraninite|pitchblende
+Monazite
+Bastnasite
+Sylvite
+Carnallite
+Epsomite
+Celestine
+Anhydrite
+Aragonite
+Magnesite
+Rhodochrosite
+Smithsonite
+Cerussite
+Witherite
+Strontianite
+Trona
+Natron
+Borax decahydrate
+Kernite
+Colemanite
+Ulexite
+Spinel
+Chrysoberyl
+Beryl
+Topaz
+Zircon
+Garnet
+Olivine
+Tourmaline
+Jadeite
+Nephrite
+Serpentine
+Chrysotile
+Montmorillonite
+Bentonite
+Illite
+Vermiculite
+Perlite
+Muscovite
+Biotite
+Orthoclase
+Albite
+Anorthite
+Plagioclase
+Microcline
+Nepheline
+Leucite
+Sodalite
+Lazurite
+Wollastonite
+Diopside
+Augite
+Hornblende
+Tremolite
+Actinolite
+Kyanite
+Sillimanite
+Andalusite
+Staurolite
+Epidote
+Opal
+Chalcedony
+Tridymite
+Cristobalite
+Coesite
+Stishovite
+Moissanite
+Lonsdaleite
+Carbyne
+Graphyne
+Silicene
+Germanene
+Phosphorene
+Borophene
+Stanene
+Hexagonal boron nitride
+Cubic boron nitride
+Titanium nitride
+Titanium carbide
+Zirconium carbide
+Hafnium carbide
+Tantalum carbide
+Boron carbide
+Aluminium oxynitride
+Yttrium aluminium garnet|YAG
+Yttria
+Lanthanum oxide
+Neodymium magnet
+Samarium cobalt
+Indium tin oxide
+Indium phosphide
+Gallium phosphide
+Cadmium telluride
+Copper indium gallium selenide
+Perovskite
+Lead zirconate titanate
+Barium titanate
+Strontium titanate
+Lithium niobate
+Lithium cobalt oxide
+Lithium iron phosphate
+Lithium manganese oxide
+Lithium titanate
+Lithium hexafluorophosphate
+Nickel metal hydride
+Nickel hydroxide
+Cadmium hydroxide
+Thermite
+Gunpowder|black powder
+Cordite
+Guncotton|nitrocellulose
+RDX
+HMX
+PETN
+Semtex
+C-4
+Picric acid
+Tetryl
+Ammonium picrate
+Dynamite
+ANFO
+Lead styphnate
+Tetrazene
+Triacetone triperoxide|TATP
+HMTD
+Nitroglycol
+Hexanitrostilbene
+CL-20
+Octanitrocubane
+Hydroxylammonium nitrate
+RP-1
+Liquid hydrogen
+Liquid oxygen
+Aerozine 50
+Monomethylhydrazine
+Ammonium dinitramide
+Hydroxyl-terminated polybutadiene
+Polybutadiene
+Butyl rubber
+Nitrile rubber
+Styrene butadiene rubber
+EPDM
+Polychloroprene
+Fluoroelastomer|Viton
+HDPE|high density polyethylene
+LDPE|low density polyethylene
+UHMWPE
+Polyvinyl alcohol
+Polyvinyl acetate|PVA glue
+Polyvinylidene chloride
+Polyvinylidene fluoride
+ETFE
+PEEK
+Polyimide
+Nylon 6
+Nylon 66
+Nomex
+Twaron
+Dyneema
+Spectra fiber
+Vectran
+Zylon
+Carbon fiber
+Fiberglass
+Glass fiber
+Basalt fiber
+Polyacrylonitrile
+Modacrylic
+Acetate fiber
+Triacetate
+Lyocell
+Tencel
+Modal
+Cupro
+Polyhydroxybutyrate
+Polycaprolactone
+Polyglycolic acid
+PLGA
+Polyoxymethylene|acetal|Delrin
+Polybutylene terephthalate
+Polysulfone
+Polyphenylene sulfide
+Polyphenylene oxide
+ABS plastic|acrylonitrile butadiene styrene
+ASA plastic
+HIPS
+Polyacrylamide
+Polyacrylic acid
+Sodium polyacrylate
+Superabsorbent polymer
+Polydimethylsiloxane|PDMS
+Silicone rubber
+Silicone oil
+Siloxane
+Silanol
+Silica gel
+Fumed silica
+Aerogel
+Sodium silicate solution
+Portland cement
+Calcium silicate hydrate
+Tricalcium silicate
+Dicalcium silicate
+Tricalcium aluminate
+Ettringite
+Lime mortar
+Hydraulic lime
+Soda lime
+Zeise's salt
+Reinecke's salt
+Fremy's salt
+Magnus's green salt
+Wilkinson's catalyst
+Grubbs catalyst
+Vaska's complex
+Cobaltocene
+Nickelocene
+Chromocene
+Uranocene
+Raney nickel
+Palladium on carbon
+Adams' catalyst
+Lindlar catalyst
+Grignard reagent
+Gilman reagent
+Tollens' reagent
+Schiff's reagent
+Nessler's reagent
+Millon's reagent
+Biuret reagent
+Ninhydrin
+Barfoed's reagent
+Seliwanoff's reagent
+Molisch's reagent
+Lugol's iodine
+Iodine tincture
+Gentian violet|crystal violet
+Methylene blue
+Eosin
+Giemsa stain
+Wright's stain
+Sudan III
+Sudan IV
+Sudan Black B
+Oil Red O
+Nile red
+Nile blue
+Trypan blue
+Toluidine blue
+Alcian blue
+Coomassie blue
+Bromophenol blue
+Bromocresol green
+Methyl red
+Thymol blue
+Thymolphthalein
+Cresol red
+Phenol red
+Xylenol orange
+Eriochrome black T
+Murexide
+Calcein
+DAPI
+Hoechst stain
+Propidium iodide
+SYBR green
+Acridine orange
+Rhodamine
+Rhodamine B
+Rhodamine 6G
+Fluorescein isothiocyanate
+Green fluorescent protein
+Luciferin
+Luciferase
+Aequorin
+Coelenterazine
+Firefly luciferin
+Dioxetane
+Peroxyoxalate
+Diphenyl oxalate
+TCPO
+Ziegler-Natta catalyst
+Paclitaxel|taxol
+paracetamol|acetaminophen
+adrenaline|epinephrine
+glycerol|glycerin|glycerine
+hydrochloric acid|muriatic acid|spirits of salt
+sulfuric acid|oil of vitriol
+nitric acid|aqua fortis
+methyl salicylate|oil of wintergreen
+ammonium chloride|sal ammoniac
+magnesium sulfate|epsom salt
+potassium sodium tartrate|rochelle salt
+sodium hydroxide|caustic soda|lye
+potassium hydroxide|caustic potash
+sodium carbonate|soda ash|washing soda
+calcium oxide|quicklime
+calcium hydroxide|slaked lime
+potassium nitrate|saltpetre|saltpeter|nitre
+sodium nitrate|chile saltpetre
+potassium carbonate|potash|pearl ash
 [drop]
 # Spellings that pointed at the wrong chemical: glucose is not table sugar, sulfurous acid is not sulfuric acid,
 # calcium nitrate is not potassium nitrate, an amine is not benzene, and "particle" is not helium.

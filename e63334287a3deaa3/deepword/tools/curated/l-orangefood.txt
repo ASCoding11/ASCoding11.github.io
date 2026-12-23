@@ -150,6 +150,8 @@ pumpkin spice latte
 scotch bonnet
 
 [add]
+# plural spellings that belong to the singular answer
+apricot pastry|apricot pastries
 # ---- more spellings for answers the list already has
 orange|navel orange|valencia orange|seville orange|cara cara|orange slices|orange segments
 carrot|baby carrots|carrot sticks|grated carrot|glazed carrots|roast carrots|carrot batons|carot
@@ -218,7 +220,7 @@ orange cauliflower|cheddar cauliflower
 habanero|habanero pepper|habaneros
 scotch bonnet|scotch bonnet pepper
 sea buckthorn|sea buckthorn juice|seaberry
-orange tomato|orange cherry tomatoes|sungold tomatoes|sungold
+orange tomato|orange cherry tomatoes|sungold
 dried apricots|dried apricot|turkish apricots
 orange cake|orange drizzle cake|orange sponge|orange loaf
 orange peel|orange zest|candied orange|orange rind
@@ -257,7 +259,7 @@ Aji amarillo
 Chanterelle|chanterelles|girolles|chanterelle mushrooms
 Chicken of the woods
 Saffron milk cap
-Lobster mushroom
+Lobster mushroom|lobster mushrooms
 Squash blossoms|courgette flowers|zucchini flowers|pumpkin flowers
 Nasturtium|nasturtiums|marigold|edible flowers
 Annatto|achiote|atsuete|annatto oil
@@ -279,7 +281,7 @@ Pimento cheese|pimiento cheese
 Velveeta
 Cheez Whiz|cheese whiz|easy cheese|spray cheese|squeeze cheese
 Cheese powder|cheese dust|cheeto dust|mac and cheese powder
-Cheese straws
+# (merged into cheese straw)
 Grilled cheese|grilled cheese sandwich|cheese toastie
 Cheese fries|cheesy fries|cheesy chips
 Cheese grits|cheesy grits
@@ -310,7 +312,7 @@ Gazpacho|salmorejo
 Canned ravioli|tinned ravioli|chef boyardee|ravioli
 Buffalo chicken|buffalo chicken dip|buffalo cauliflower
 Nashville hot chicken
-Scotch egg
+Scotch egg|scotch eggs
 Scampi|breaded scampi
 Breadcrumbs|golden breadcrumbs
 Coronation chicken
@@ -367,17 +369,17 @@ Pumpkin butter
 Peach jam|peach preserves
 # ---- sweets and puddings
 Circus peanuts
-Butterfinger
+Butterfinger|butterfingers
 Peach rings|peach gummies|gummy peach rings
 Tic tacs|orange tic tacs
-Candy pumpkins|mellowcreme pumpkins|pumpkin candy
+mellowcreme pumpkins|pumpkin candy
 Halloween Oreos|orange oreos
 Orange frosting|orange icing
 Solero
 Push up pop|orange push up|push pop|flintstones push up
 Mango sorbet|mango ice cream|mango kulfi
 Mango pudding
-Mangonada|chamango|mango chamoy
+Mangonada|chamango|mango chamoy|mangonadas
 Peach cobbler|peach crumble
 Peach pie
 Peach yogurt|peach yoghurt|apricot yogurt|mango yogurt
@@ -425,7 +427,7 @@ Pumpkin curry
 Cheese curds|cheddar curds
 Broccoli cheddar soup|broccoli cheese soup
 Cheddar chips|cheddar ruffles|cheddar and sour cream chips
-Twisties|cheese twists
+Twisties
 Cheezels|cheese rings
 Kurkure
 Barley sugar|barley sugars
@@ -454,3 +456,915 @@ Peach ice cream|peach sorbet
 Jarritos|mandarin jarritos
 Frooti|mango frooti|maaza
 Tampico
+oranges
+clementine
+satsuma
+mandarin
+cara cara orange
+jaffa orange
+bitter orange
+dekopon|sumo citrus
+yuzu
+tangor
+honey tangerine
+canned mandarins
+candied orange peel|candied peel
+orange jam
+orange ice cream
+orange gelato
+orange popsicle
+orange starburst
+orange skittles
+orange m and ms
+orange lifesavers
+orange slices candy
+jaffa cakes
+orange creams
+orange muffin
+orange cupcakes
+orange cookies
+orange scones
+orange marmalade cake
+orange pound cake
+orange creme brulee
+orange mousse
+orange tart
+orange custard
+orange cheesecake
+orange glaze
+orange sauce
+duck a l orange|duck a lorange
+orange beef
+orange salmon
+mandarin chicken
+crepes suzette
+orange soda pop
+orange pop
+orange tango
+orange lucozade
+orange juice concentrate
+freshly squeezed orange juice
+blood orange juice
+mimosa
+aperol spritz
+aperol
+campari orange
+tequila sunrise
+screwdriver
+mango juice drink
+mango mochi
+mango float
+mango pancake
+mango cheesecake
+mango sorbetto
+mango salad
+mango chutney sauce
+green mango
+ataulfo mango|honey mango
+kent mango
+tommy atkins mango
+haden mango
+kesar mango
+carabao mango
+fresh mango
+frozen mango
+mango chunks
+mango puree
+mango jam
+mango curry
+mango pickle sauce
+papaya salad
+papaya juice
+papaya smoothie
+dried papaya spears
+fresh apricots
+apricot crumble
+apricot chicken
+apricot glaze
+apricot sauce
+# (merged into apricot pastry)
+apricot halves
+canned apricots
+peaches
+peach melba
+peach tart
+peach puree
+peach iced tea
+peach bellini|bellini
+grilled peaches
+yellow peach
+flat peach|donut peach
+nectarines
+cantaloupe melon
+orange flesh honeydew
+fuyu persimmon
+hachiya persimmon
+kumquats
+mango ginger
+goji berries|goji berry|wolfberry
+yellow raspberry
+golden raspberries
+sungold tomato|sungold tomatoes
+orange heirloom tomato
+apricot tomatoes
+canary melon
+pumpkin bread
+pumpkin scone
+pumpkin roll
+pumpkin gnocchi
+pumpkin pasta
+pumpkin hummus
+pumpkin dip
+pumpkin mash
+pumpkin fritters
+pumpkin cake
+pumpkin pudding
+pumpkin flan
+pumpkin custard
+pumpkin bars
+pumpkin brownies
+pumpkin waffles
+pumpkin french toast
+pumpkin cream cheese
+pumpkin spice cake
+pumpkin spice cold brew
+pumpkin spice cookies
+pumpkin chilli
+pumpkin dumplings
+pumpkin empanadas
+pumpkin tamales
+pumpkin samosa
+calabaza
+jack o lantern pumpkin
+sugar pumpkin
+kent pumpkin
+jarrahdale pumpkin
+crown prince squash
+cinderella pumpkin
+winter squash
+butternut soup
+butternut squash soup
+roast butternut
+butternut ravioli
+butternut risotto
+butternut mash
+squash soup
+squash risotto
+squash puree
+delicata squash
+carnival squash
+buttercup squash
+turban squash
+banana squash
+spaghetti squash
+pumpkin squash
+carrots
+honey roasted carrots
+carrot and swede mash
+carrot and lentil soup
+carrot and ginger soup
+carrot muffins
+carrot cupcakes
+carrot bread
+carrot cookies
+carrot pudding
+carrot slaw
+coleslaw with carrots
+pickled carrots
+carrot kimchi
+korean carrots
+carrot fritters
+carrot latkes
+carrot pancakes
+carrot hummus
+carrot dip
+carrot jam
+carrot ribbons
+carrot noodles
+rainbow carrots
+heritage carrots
+chantenay carrots
+carrot gajrela
+roast sweet potato
+sweet potato tots
+sweet potato gnocchi
+sweet potato curry
+sweet potato soup
+sweet potato hash
+sweet potato salad
+sweet potato brownies
+sweet potato bread
+sweet potato rolls
+sweet potato pancakes
+jewel yam
+garnet yam
+beauregard sweet potato
+camote
+swede mash
+neeps and tatties
+rutabaga
+mashed swede
+orange peppers
+mini sweet peppers
+orange habanero
+aji amarillo paste
+fresno pepper
+orange chillies
+mild cheddar
+red cheddar
+american cheese
+leicester cheese
+red leicester cheese
+gloucester cheese
+orange cheese
+cheshire cheese
+monterey jack
+nacho cheese sauce
+nachos
+cheesy nachos
+cheese nachos
+cheese and onion crisps
+wotsits
+flamin hot cheetos
+cheese puffs
+quavers
+monster munch
+frazzles
+cheddar biscuits
+goldfish
+cheez it crackers
+ritz cheese crackers
+annie s cheddar bunnies|cheddar bunnies
+boxed mac and cheese
+easy mac
+cheese pizza
+cheese on toast
+welsh rarebit
+cheese scone
+cheese straw|cheese straws
+cheese omelette
+cheese quesadilla
+quesadilla
+cheese burrito
+cheese enchiladas
+cheddar soup
+beer cheese
+pub cheese
+cheese spread
+pimento spread
+cheese crisps
+cheese whirls
+cheese twist|cheese twists
+chips and cheese
+loaded fries
+disco fries
+poutine
+cheese puffs snack
+puffcorn
+caramel popcorn
+cheddar fries
+salmon sushi
+salmon steak
+baked salmon
+salmon roll
+salmon poke
+salmon pate
+sockeye salmon
+coho salmon
+king salmon
+atlantic salmon
+salmon skin
+smoked haddock
+finnan haddie
+smoked mackerel
+arbroath smokie
+fish roe
+tarama|taramasalata
+crab legs
+king crab
+snow crab
+crab claws
+crab meat
+crab cakes
+lobster tail
+lobster roll
+lobster thermidor
+crayfish tails
+crawfish boil
+prawn cocktail
+shrimp cocktail
+coconut shrimp
+tempura shrimp
+scampi fries
+shrimp chips|prawn crackers
+cooked prawns
+boiled shrimp
+garlic prawns
+peri peri prawns
+fish fingers sandwich
+breaded fish
+chicken tenders
+chicken strips
+popcorn chicken
+crispy chicken
+orange chicken sauce
+general tsos chicken|general tso chicken
+tikka
+butter chicken sauce
+makhani
+paneer tikka
+tandoori prawns
+rogan josh
+jalfrezi
+madras
+vindaloo
+balti
+dhansak
+pasanda
+massaman curry
+yellow curry
+jungle curry
+chip shop curry sauce
+curry chips
+curry rice
+curry noodles
+singapore noodles
+curry puff
+samosa
+chicken pakora
+vegetable pakora
+bhel puri
+pani puri
+red lentils
+lentil dal
+dal makhani
+tadka dal
+chana masala
+aloo gobi
+bombay potatoes
+saffron buns
+saffron cake
+saffron bread
+lussekatter
+pilau
+biryani rice
+arroz con pollo
+jollof
+nasi goreng
+nasi lemak sambal
+sambal
+gochujang
+spicy rice cakes
+budae jjigae
+buldak
+fire noodles
+spicy ramen
+shin ramyun
+tantanmen
+tom yum goong
+thai iced tea
+thai milk tea
+laksa soup
+mee siam
+mee rebus
+rendang
+satay sauce
+peanut sauce
+nasi kuning
+tomato sauce
+tomato bisque
+roasted red pepper soup
+red pepper soup
+mulligatawny soup
+carrot coriander soup
+pumpkin soup bowl
+squash bisque
+chicken curry soup
+alphabet spaghetti
+ravioli in tomato sauce
+beans on toast
+baked bean
+beanz
+chorizo sausage
+spanish chorizo
+salami picante
+pepperoni
+nduja
+paprika chips
+paprika crisps
+chilli powder
+chili powder
+annatto seeds
+achiote paste
+turmeric latte|golden milk
+haldi doodh
+saffron threads
+harissa
+ras el hanout
+berbere
+jerk seasoning
+jerk chicken
+cajun seasoning
+cajun chicken
+old bay
+taco seasoning
+fajita seasoning
+nacho seasoning
+mayochup
+french dressing bottle
+catalina
+chipotle sauce
+buffalo hot sauce
+valentina sauce
+habanero sauce
+mango habanero sauce
+sweet chili sauce
+apricot preserves
+mango preserves
+orange preserves
+kumquat marmalade
+calamansi juice
+sea buckthorn berries
+rowan berries
+rosehip syrup
+rosehip jam
+hawthorn berries
+orange carrots
+orange beets
+golden beets
+orange cauliflower florets
+orange courgette
+orange zucchini
+orange watermelon slice
+orange flesh melon
+orange dragon fruit
+orange kiwi
+orange mushrooms
+apricot mushroom
+# (merged into lobster mushroom)
+orange peel mushroom
+squash flowers
+marigold petals
+calendula
+duck egg yolk
+fried egg yolk
+deviled eggs|devilled eggs
+# (merged into scotch egg)
+salted egg chips
+creme caramel
+flan
+caramel sauce
+salted caramel
+butterscotch sauce
+butterscotch chips
+butterscotch sweets
+toffee apple
+caramel apple
+violet crumble
+sponge toffee
+peanut brittle
+brittle
+caramels
+caramel chew
+candy pumpkin|candy pumpkins
+harvest corn
+orange jellies
+peach hearts
+orange slices gummies
+sour peach rings
+apricot gummies
+mango gummies
+mango candy
+mango chili candy
+mango lollipop
+chamoy
+tamarind candy
+pulparindo
+mango con chile
+# (merged into mangonada)
+mangoneada
+reeses pieces
+reeses cups|reeses peanut butter cups
+# (merged into butterfinger)
+cheez balls
+fla vor ice orange
+fab lolly
+twister lolly
+orange ice
+orange granita
+mango lassi drink
+mango sago
+mango tango
+mango pomelo
+crush orange soda
+san pellegrino aranciata
+orange pellegrino
+orange vimto
+capri sun orange
+ribena orange
+orange barley water
+robinsons orange
+um bongo
+five alive
+tropical juice
+multivitamin juice
+carrot orange juice
+abc juice
+pumpkin juice
+pumpkin spice
+pumpkin spice latte drink
+thai tea latte
+apricot brandy
+grand marnier
+aperol spritz cocktail
+irn bru drink
+gatorade orange
+powerade orange
+emergen c
+ortanique
+temple orange
+murcott
+ponkan
+kinnow
+pixie tangerine
+orangequat
+keitt mango
+kensington pride mango
+nam dok mai
+amrapali mango
+langra mango
+chaunsa mango
+sindhri mango
+mango shrikhand
+mango mousse
+mango panna cotta
+mango tart
+mango cake
+apricot clafoutis
+apricot cake
+apricot bread
+apricot cookies
+apricot rugelach
+apricot hamantaschen
+qamar al din
+apricot pork
+apricot liqueur
+peach crisp
+peach salsa
+peach smoothie
+peach halves
+clingstone peach
+freestone peach
+nectarine tart
+persimmon pudding
+persimmon bread
+gotgam
+papaya chunks
+red papaya
+maradol papaya
+dried pawpaw
+babaco
+mountain papaya
+canistel
+egg fruit
+mamey shake
+peach palm
+pejibaye
+buriti
+tucuma
+bael
+sea buckthorn oil
+yellow pear tomato
+jaune flamme tomato
+kellogg's breakfast tomato
+persimmon tomato
+carrot coins
+roasted carrots
+carrot souffle
+carrot cake cookies
+carrot cake cupcakes
+moroccan carrot salad
+carrot pickle
+gajar mooli achar
+carrot tzimmes
+tsimmes
+butternut squash fries
+butternut squash gnocchi
+butternut squash pasta
+butternut squash curry
+butternut squash risotto
+butternut squash mac and cheese
+roasted squash
+squash pie
+squash casserole
+hokkaido pumpkin
+uchiki kuri
+blue hubbard
+golden nugget squash
+long island cheese pumpkin
+fairytale pumpkin
+musquee de provence
+atlantic giant pumpkin
+pie pumpkin
+pumpkin whoopie pie
+pumpkin cupcakes
+pumpkin oatmeal
+pumpkin smoothie
+pumpkin lasagna
+pumpkin mousse
+pumpkin creme brulee
+pumpkin fudge
+pumpkin truffles
+pumpkin seeds butter
+kabocha tempura
+pumpkin tempura
+pumpkin croquettes
+kabocha soup
+hobak juk
+pumpkin porridge
+bubur labu
+calabaza en tacha
+ayote en miel
+pumpkin halwa
+kaddu ki sabzi
+kaddu halwa
+erissery
+sweet potato souffle
+sweet potato toast
+sweet potato muffins
+sweet potato cheesecake
+sweet potato biscuits
+sweet potato noodles
+sweet potato chips snack
+goguma
+roasted goguma
+yaki imo
+daigaku imo
+kumara chips
+orange kumara
+batata
+boniato
+sweet potato pudding
+sweet potato pone
+extra mature cheddar
+vintage cheddar
+coloured cheddar
+longhorn cheese
+mimolette cheese
+red windsor
+chile con queso
+cheesy puffs
+cheesestrings
+pom bears
+skips
+mini cheddars crackers
+better cheddars
+hot cheetos
+doritos nacho cheese
+cheddar sour cream chips
+kd
+macaroni cheese
+mac and cheese bites
+salmon tartare
+salmon burger
+salmon cakes
+salmon croquettes
+nova lox
+salmon jerky
+cured salmon
+hot smoked salmon
+kippered salmon
+salmon caviar
+roe
+cod roe
+smoked cod roe
+mentaiko
+lumpfish caviar
+steelhead
+steelhead trout
+orange roughy
+smoked trout
+smoked salmon bagel
+salmon en croute
+crayfish boil
+lobster mac and cheese
+lobster bisque soup
+scampi tails
+spot prawns
+tiger prawns
+king prawns
+shrimp tempura
+shrimp scampi
+shrimp and grits
+shrimp fried rice
+coconut prawns
+dungeness crab
+blue crab
+chilli crab
+crab roe
+salmon belly
+ebi
+amaebi
+sweet shrimp
+canned salmon
+tinned salmon
+katsu curry
+butter paneer
+malai kofta
+lentil curry
+mercimek corbasi
+misir wat
+shiro
+party jollof
+banga
+red stew
+plantain chips
+platanos maduros
+alloco
+ripe plantain
+achiote rice
+arroz amarillo
+yellow rice
+paella valenciana
+seafood paella
+fideua
+saffron chicken
+tahchin
+zereshk polo
+persian saffron rice
+sholeh zard
+shirin polo
+kesar pista kulfi
+kesar milk
+kesar peda
+kesar bhaat
+zarda
+mutanjan
+jalebi rabri
+kesar jalebi
+rava kesari
+sheera
+aloo bhujia
+masala peanuts
+misal pav
+tandoori fish
+tandoori paneer
+schezwan sauce
+orange beef stir fry
+general tso sauce
+sobrasada
+paprika sausage
+orange m&ms
+orange gumdrops
+orange jelly babies
+orange wine gums
+orange chewits
+orange mentos
+orange jolly rancher
+sunkist soda
+mountain dew livewire
+orange vitamin water
+orange juice with pulp
+orange squash drink
+minute maid orange
+florida orange juice
+guava nectar
+guava juice
+passion fruit juice
+apricot paste
+terry's chocolate orange
+orange matchmakers
+orange kit kat
+reese's pumpkins
+reeses peanut butter eggs
+butterfinger bites
+caramac
+butterscotch blondies
+caramel slice
+toffee sauce
+honeycomb toffee
+hokey pokey
+creamsicle ice cream
+orange dreamsicle
+orange push pop
+calippo orange
+fruttare mango
+mango ice lolly
+mango kulfi pop
+apricot sorbet
+blood orange sorbet
+mandarin sorbet
+cantaloupe sorbet
+melon sorbet
+melon ball
+cantaloupe slices
+sugar kiss melon
+tuscan melon
+persian melon
+hami melon
+orange honeydew
+mango salsa dip
+peach salsa dip
+apricot dip
+red pepper hummus
+roasted red pepper dip
+nacho cheese dip
+cheddar cheese sauce
+chilli cheese fries
+shredded cheddar
+cheddar cubes
+tostitos cheese dip
+salsa con queso
+rotel dip
+fritos chili cheese
+cheetos crunchy
+crunchy cheese puffs
+cheese crunchies
+cheddar cheese popcorn
+caramel corn
+cracker jack
+orange popcorn
+orange wedges
+mandarin segments
+mandarin slices
+orange supremes
+candied kumquats
+kumquat jam
+bitter orange marmalade
+three fruit marmalade
+thick cut marmalade
+marmalade on toast
+marmalade cake
+orange polenta cake
+orange almond cake
+whole orange cake
+orange chiffon cake
+orange bundt cake
+orange cream pie
+orange meringue pie
+orange curd tart
+orange posset
+orange jelly sweets
+orange fondant
+orange buttercream
+orange sprinkles
+orange macarons
+orange shortbread
+orange biscotti
+orange madeleines
+orange rolls
+orange sweet rolls
+orange cranberry muffins
+orange cranberry bread
+orange bread
+orange brioche
+orange chicken bowl
+orange glazed chicken
+orange glazed carrots
+orange ginger chicken
+orange teriyaki
+orange pork
+orange duck
+duck with orange sauce
+orange miso salmon
+orange tofu
+orange cauliflower bites
+sweet chili chicken
+sweet chili prawns
+sweet chilli tofu
+sriracha chicken
+buffalo tofu
+peri peri fries
+chamoy candy
+chamoyada
+agua de mango
+agua de melon
+agua de papaya
+licuado de papaya
+licuado de mango
+batido de mamey
+jugo de naranja
+naranjada
+orange lemonade
+orange spritzer
+orange mocktail
+sunrise mocktail
+fuzzy navel
+harvey wallbanger
+orange margarita
+blood orange margarita
+mango margarita
+mango daiquiri
+peach daiquiri
+orange liqueur
+curacao orange
+arancello
+aperol soda
+orange bitters
+orange tea
+rooibos tea
+honeybush tea
+turmeric tea
+saffron tea
+kashmiri kahwa
+pumpkin chai

@@ -212,6 +212,603 @@ overrule
 # None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
+# plural spellings that belong to the singular answer
+knock on rugby
+forward pass rugby
+offside rugby
+not ten
+not straight lineout
+feed
+early engagement
+scrum penalty
+free kick rugby
+penalty advantage
+advantage over
+advantage rugby
+tackler release
+tackler not releasing
+hands in
+offside at the ruck
+offside at the maul
+maul collapsed
+use it or lose it
+ball is out
+held up over the line
+try awarded
+try disallowed
+conversion
+penalty goal
+drop goal
+kick at goal
+five metre scrum
+lineout throw
+quick throw
+mark rugby
+dangerous tackle
+head contact
+red card rugby
+yellow card rugby
+ten minutes in the bin
+binned
+captains rugby
+crouch
+bind
+set
+engage
+ruck over
+penalty try awarded
+time off
+time on
+play the ball
+six again rugby league
+knock on league
+voluntary tackle
+dropped ball league
+obstruction league
+shepherding
+stripping
+strip
+two on one strip
+held league
+held held
+markers
+too slow
+off your feet league
+captains challenge
+bunker review
+on report league
+sin bin league
+twenty metre restart
+seven tackle set
+last tackle
+zero tackle
+handover
+change over
+ball back
+holding the ball afl
+throwing the ball afl
+incorrect disposal afl
+play on afl
+mark afl
+in the back
+high contact
+around the neck
+over the shoulder
+deliberate out of bounds
+insufficient intent
+ball up afl
+boundary throw in
+out of bounds on the full
+out on the full afl
+behind
+rushed behind
+touched off the boot
+touched
+all clear
+goal afl
+holding the man
+kicking in danger
+obstruction netball
+obstruction netball penalty
+contact netball
+footwork
+stepping
+held ball netball
+three seconds netball
+offside netball
+over a third netball
+replayed ball netball
+toss up netball
+penalty pass netball
+penalty shot netball
+playing the ball
+playing the ball while lying
+breaking
+throw in netball
+time netball
+play
+penalty corner hockey
+long corner
+hit in
+push back
+sixteen
+sixteen yard hit
+free hit hockey
+dangerous ball
+raised ball
+obstruction hockey
+third party obstruction
+# (merged into back stick)
+stick tackle
+advantage hockey
+green card hockey
+yellow card hockey
+ten minutes
+penalty minutes
+self pass
+ball over the backline
+crease lacrosse
+slashing lacrosse
+illegal body check lacrosse
+unnecessary roughness lacrosse
+offsides lacrosse
+withholding the ball from play
+stalling lacrosse
+over and back lacrosse
+faceoff lacrosse
+release lacrosse
+flag down
+play on lacrosse
+ordinary foul water polo
+major foul
+exclusion foul
+twenty seconds
+penalty water polo
+five metre penalty
+corner throw
+goal throw
+neutral throw
+brutality
+sinking
+two meter violation
+steps handball
+double dribble handball
+passive play handball
+seven metre throw handball
+two minute suspension
+suspension
+goalkeeper throw
+free throw handball
+line violation
+area violation
+fault badminton
+service fault badminton
+let badminton
+in badminton
+out badminton
+point badminton
+interval badminton
+game point badminton
+setting
+lose service
+change service
+service over
+let table tennis
+edge ball
+side ball
+net ball
+fault table tennis
+illegal serve
+hidden serve
+toss too low
+expedite system
+time out table tennis
+yellow card table tennis
+let squash
+stroke squash
+no let squash
+let point
+down squash
+not up squash
+fault squash
+foot fault squash
+out squash
+tin
+hand in
+interference squash
+touche fencing
+point fencing
+right of way
+parry riposte
+counter attack
+simultaneous
+simultaneous action
+no touch
+off target
+out of bounds fencing
+salute
+forty thirty
+thirty forty
+deuce point
+advantage in
+ad in
+game to
+set to
+first set
+second set
+final set
+tiebreak point
+super tiebreak
+the ball was out
+wide call
+long
+out long
+out wide
+second serve
+first serve
+net cord
+first service
+replay the point
+point replayed
+hindrance tennis
+time violation warning
+warning code violation
+audible obscenity
+unsportsmanlike conduct tennis
+point penalty tennis
+game penalty
+retired
+retirement
+walkover
+challenge tennis
+hawkeye challenge
+challenge remaining
+correction the ball was good
+the ball was good
+mark inspection
+ball mark
+players ready
+time
+time please
+two minute warning tennis
+volleyball net touch
+double hit
+carry volleyball
+lift volleyball
+foot fault volleyball
+out of rotation
+back row block
+attack hit fault
+touched ball
+block touch
+touch out
+wipe
+replay volleyball
+point to
+side out volleyball
+service order fault
+delay warning
+delay sanction
+yellow card volleyball
+match point volleyball
+technical timeout
+set point volleyball
+high sticking the puck
+hand pass hockey
+offside hockey
+two line pass
+waved off icing
+no icing
+hybrid icing
+too many players
+bench minor
+roughing hockey
+fighting major
+two minutes for hooking
+five minutes for fighting
+interference hockey
+delay of game hockey
+diving hockey
+unsportsmanlike hockey
+kicked in
+distinct kicking motion
+no goal kicked in
+high stick goal
+goal hockey
+washout
+puck out of play
+frozen puck
+penalty shot hockey
+shootout
+overtime
+sudden death overtime
+end of period
+period over
+intermission
+box
+break
+break clean
+stop boxing
+keep it clean
+protect yourself at all times
+touch gloves and come out fighting
+low blow warning
+holding boxing
+hitting after the bell
+hitting behind the head
+kidney punch
+clinch
+break the clinch
+count
+youre down
+knockdown call
+slip call
+no knockdown
+doctor stoppage
+corner stoppage
+technical decision
+fight over
+its over
+winner by knockout
+decision
+split decision
+unanimous decision
+majority decision
+draw
+split draw
+no decision
+disqualification
+dq
+foul boxing
+one point deduction
+time boxing
+round one
+last round
+end of round
+illegal elbow
+twelve to six elbow
+illegal knee
+eye gouge
+fish hook
+grounded opponent
+fence grab
+holding the fence
+holding the shorts
+restart standing
+one two three
+the three count
+technical superiority
+match point wrestling
+two points
+takedown two
+reversal two
+escape one
+danger
+caution wrestling
+passivity
+activity clock
+penalty point wrestling
+potentially dangerous
+slam
+stalling warning
+fleeing the mat
+out of bounds wrestling
+blood time
+injury time wrestling
+neutral
+referees position
+offside goal
+goal allowed
+own goal
+spot kick
+dropped ball
+denial of a goal scoring opportunity
+tactical foul
+reckless challenge
+excessive force
+two footed tackle
+studs up
+late tackle
+simulation
+diving
+handball penalty
+deliberate handball
+encroachment at a penalty
+keeper off the line
+goalkeeper moved early
+six second rule
+play the advantage
+goal line technology
+check complete
+on field review
+penalty overturned
+goal confirmed
+no penalty
+play continues
+final whistle
+stoppage time
+silver goal
+penalty shootout
+corner kick
+throw in wrong
+long throw
+quick free kick
+minutes silence
+abandoned
+match abandoned
+postponed
+suspended
+game suspended
+called off
+bad light stopped play
+stumps drawn
+new ball|new balls
+over complete
+last over
+maiden
+dead
+caught
+obstructing the field
+timed out
+retired hurt
+dead ball signal
+short run signal
+boundary four
+boundary six
+no ball free hit
+beamer
+bouncer
+one for the over
+two for the over
+front foot no ball
+back foot no ball
+chucking
+illegal action
+throwing
+ball tampering
+not out third umpire
+soft signal
+review
+drs review
+umpires review
+decision pending
+strike three
+ball four
+strike one
+three and two
+full count
+foul tip strike
+called strike three
+check swing strike
+no he didnt go
+dead ball balk
+illegal substitution baseball
+interference on the batter
+obstruction on the runner
+out on the tag
+force play
+double play
+batter is out
+foul pole
+home run call
+book rule double
+umpire interference
+appeal play
+appeal
+catch and carry
+trapped ball
+he swung
+batters box violation
+out of the batters box
+batter hit by pitch
+award a base
+two bases
+one base
+warnings issued
+warning to both benches
+youre gone
+get out of here
+sent off
+heave ho
+technical
+double technical
+team technical
+coach technical
+take foul basketball
+non shooting foul
+team foul
+and one basketball
+continuation
+no continuation
+block
+charge
+travelling|traveling
+carry
+double dribble basketball
+reset the shot clock
+kicked ball violation
+goaltending basketball
+jump ball basketball
+out of bounds off
+last touch
+off the defense
+off the offense
+our ball
+their ball
+red ball
+one shot
+two free throws
+basket waived off
+shot clock off
+time on the clock
+clock stopped
+timeout called
+full timeout
+twenty second timeout
+holding offense
+holding defense
+illegal formation
+illegal block above the waist
+illegal crackback
+crackback
+tripping football
+unnecessary roughness football
+personal foul football
+roughing the snapper
+leverage
+leaping
+grabbing the facemask
+illegal batting
+illegal kicking
+illegal snap
+offside defense
+offside offense
+false start offense
+delay of game offense
+sideline infraction
+half the distance
+half the distance to the goal
+first down call
+fourth down
+third down
+second down
+touchdown call
+field goal good
+extra point good
+conversion good
+safety call
+touchback call
+muffed punt
+muff
+fumble recovery
+recovered fumble
+loose ball
+dead ball foul
+ball spotted
+spot of the foul
+spot foul
+in the grasp
+forward progress stopped
+whistle blown
+whistle dead
+play dead
+out of bounds football
+incomplete pass
+catch confirmed
+no catch call
+ruling on the field
+ruling confirmed
+the ruling on the field is overturned
+upon further review
+challenge failed
+challenge successful
+booth review
+lost challenge
+time count
+ten second runoff
+running clock
+clock runs
+captains
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 #
@@ -288,7 +885,7 @@ wide|wide ball|wides
 let|yes let|let ball|let serve|net let|let first serve
 love|love all play|fifteen love|15 love|love fifteen|love all|forty love|40 love|thirty love|30 love
 quiet please|silence please|quiet
-new balls please|new balls|ball change
+new balls please|ball change
 change ends|change sides|switch ends|change of ends
 heads or tails|coin toss|coin flip|toss|heads|tails|call it in the air
 restart|do over|redo
@@ -543,8 +1140,753 @@ Track limits|track limits violation|exceeding track limits
 Time in|start the clock|wind the clock|clock starts
 Dead heat
 Penalty corner|short corner
-Back stick|backstick
+Back stick|backstick|back sticks
 Square ball|in the square
+strike three called
+thirty fifteen
+fifteen thirty
+forty fifteen
+fifteen forty
+love forty
+love thirty
+second and long
+second and short
+third and long
+third and short
+fourth and one
+fourth and goal
+first down and ten
+bonus free throw
+two minutes for roughing
+two minutes for tripping
+two minutes for slashing
+two minutes for holding
+two minutes for interference
+two minutes for cross checking
+two minutes for boarding
+two minutes for charging
+two minutes for elbowing
+two minutes for high sticking
+two minutes for delay of game
+two minutes for too many men
+two minutes for unsportsmanlike conduct
+two minutes for diving
+two minutes for embellishment
+two minutes for holding the stick
+two minutes for closing the hand on the puck
+two minutes for instigating
+two minutes for kneeing
+two minutes for spearing
+two minutes for clipping
+four minutes for high sticking
+coincidental majors
+broken stick
+closing hand on puck
+throwing the stick
+leaving the bench
+leaving the penalty box
+abuse of officials
+kicking the puck
+puck hit the netting
+high stick on the puck
+offside challenge
+hand pass violation
+delayed offside
+tag up
+icing waved off
+net dislodged
+goal off the skate
+lost ball
+unplayable lie
+free drop
+free relief
+ground under repair
+embedded ball
+casual water
+temporary water
+abnormal course condition
+penalty area
+wrong ball
+wrong green
+wrong place
+improper drop
+re drop
+grounding the club
+slow play warning
+bad time
+ball moved
+stroke and distance
+false start disqualified
+lane infringement
+stepped on the line
+no jump
+foul jump
+valid jump
+valid throw
+no throw
+sector foul
+three attempts
+no height
+bell lap
+last lap
+one lap to go
+obstruction athletics
+yellow paddle
+red card athletics
+loss of contact
+bent knee
+stroke infringement
+one hand touch
+two hand touch
+touch infringement
+fifteen metre violation
+underwater violation
+early takeoff
+relay exchange fault
+out of the zone
+refusal
+run out equestrian
+elimination
+knockdown equestrian
+rail down
+time fault
+four faults
+clear round
+jump off
+fall of rider
+fall of horse
+error of course
+wrong course
+dressage error
+disobedience
+resistance
+spun
+not presented
+protest
+general recall
+individual recall
+over early
+ocs
+black flag start
+postponement
+abandonment
+course change
+shortened course
+two turns penalty
+one turn penalty
+no overlap
+touching a mark
+redress
+dnf
+dns
+attention go
+crews are level
+stop rowing
+false start rowing
+clash warning
+steering warning
+official result
+photo finish
+stewards inquiry
+objection
+objection sustained
+objection overruled
+placings unaltered
+weighed in
+false start horse racing
+non runner
+withdrawn
+scratched
+late scratch
+winner alright
+result stands
+hold all tickets
+dead heat for second
+short head
+half a length
+hog line violation
+burned stone
+burnt stone
+free guard zone violation
+no tick
+hog
+hogged
+touched stone
+removed stone
+extra end
+bust
+no score
+one hundred and forty
+one hundred
+one hundred and twenty
+game on
+leg shot
+set shot
+bullseye
+treble twenty
+you require
+no darts
+foul four
+foul five
+foul six
+foul seven
+push shot
+jump shot foul
+miss rule
+frame ball
+re rack
+respotted black
+snookered
+touching
+foul on the black
+foul on the pink
+foul pot
+in off
+double kiss
+push out
+three foul rule
+eight ball foul
+ball in hand anywhere
+ball in hand behind the line
+break foul
+illegal break
+re rack the balls
+toucher
+dead end
+burnt end
+jack in the ditch
+dead bowl
+live bowl
+measure bowls
+foot fault bowls
+shot
+two shots bowls
+pick
+travel ultimate
+strip ultimate
+foul ultimate
+violation ultimate
+contest
+no contest ultimate
+up
+brick
+free in
+forty five
+sixty five
+point gaelic
+wide gaelic
+sideline ball
+throw ball in
+hop ball
+throw up
+advantage gaelic
+tap and go
+mark gaelic
+throw in gaelic
+penalty gaelic
+fourteen yard free
+twenty one yard free
+square ball gaelic
+over the bar
+under the bar
+goal gaelic
+pull back
+hand pass gaelic
+throw
+third man tackle
+four steps
+picking up off the ground
+dissent black card
+do or die raid
+bonus point kabaddi
+super tackle
+all out
+lona
+super raid
+technical point
+raider out
+defender out
+touch point
+penalty one
+penalty two
+penalty three
+penalty four
+penalty five
+line of the ball
+crossing polo
+dangerous riding
+throw in polo
+knock in
+three in the key
+three seconds in the key
+carrying violation
+twenty four second violation
+shot clock reset
+kicked ball basketball
+away from the play foul
+technical free throw
+held ball basketball
+jump ball situation
+team control foul
+illegal defense
+offensive three seconds
+offensive goaltending
+and one count it
+shot counts
+no basket offensive foul
+last touched
+side out basketball
+throw in basketball
+five seconds closely guarded
+sixth foul
+fifth foul
+in the bonus
+over the limit
+technical foul on the bench
+delay of game warning
+illegal substitution basketball
+lane violation free throw
+double lane violation
+disconcertion
+hit the ball twice
+caught and bowled
+four byes
+time cricket
+dead ball cricket
+new batter
+covers on
+no ball height
+no ball front foot
+wide down the leg side
+four runs
+leg before wicket
+not out umpires call
+out caught
+soft signal out
+soft signal not out
+free hit no ball
+obstruction cricket
+fake fielding
+illegal fielding
+five penalty runs awarded
+helmet penalty
+short ball warning
+dangerous bowling
+bowler warned
+final warning
+bowler suspended
+retired out
+crossing
+playing the nine
+in at the side
+hands on the ground
+squint feed
+wheel
+scrum reset
+not supporting body weight
+hinging
+standing up in the scrum
+deliberate knock on
+dangerous clean out
+neck roll
+shoulder charge
+no arms tackle
+off the ball
+playing the man without the ball
+kicking the ball from the scrum half
+offside from the kick
+ten metre law
+marching
+reversed penalty
+penalty reversed
+backchat
+sealing off
+not rolling
+not straight at the lineout
+throw not straight
+early push
+pushing early
+pre engagement
+scrum free kick
+five metres
+twenty two restart
+mark claimed
+knock on advantage
+advantage over rugby
+penalty advantage played
+yellow card cynical
+high tackle red card
+bunker review rugby
+tmo review
+go upstairs
+try or no try
+no grounding
+held up no try
+double movement
+foot in touch
+touch in goal
+in touch
+flag up
+quick lineout
+lineout not straight
+maul stopped
+use it maul
+ball available
+ball out of the ruck
+ball is out rugby
+offside line
+behind the hindmost foot
+hindmost foot
+in front of the kicker
+obstruction rugby
+blocking rugby
+crossing rugby
+dangerous play rugby
+repeated infringement
+team warning
+next one is yellow
+interfering with play
+double yellow
+spitting
+abusive language
+offensive language
+penalty retaken
+keeper encroachment
+kick off restart
+drop ball restart
+goal kick restart
+ten yards back
+wall back
+ceremonial free kick
+quick restart
+wait for the whistle
+on the whistle
+four minutes added time
+first half over
+extra time first half
+ball crossed the line
+ball over the line
+not over the line
+goal ruled out
+var check complete
+checking possible penalty
+checking possible offside
+checking possible red card
+on field review penalty
+decision stands
+penalty awarded
+free kick awarded
+corner awarded
+throw in awarded
+tight offside
+level
+onside
+unsporting conduct
+delaying the restart
+failing to respect the distance
+entering the field without permission
+leaving the field without permission
+time wasting yellow
+handball no penalty
+accidental handball
+no advantage
+come back for the foul
+play the advantage over
+break boxing
+stand up mma
+fight mma
+tapped
+verbal tap
+technical submission
+doctors stoppage
+illegal strike
+groin strike
+low blow mma
+knee to a grounded opponent
+soccer kick
+stomp
+headbutt foul
+strike to the back of the head
+spiking
+small joint manipulation
+grabbing the gloves
+timidity
+point deduction mma
+eye poke time
+fight resumes
+last ten seconds
+round over
+flag fall
+draw by repetition
+threefold repetition
+fifty move rule
+time forfeit
+draw agreed
+grid penalty
+blue flag
+double waved yellow
+green flag
+white flag
+black and white flag
+black and orange flag
+meatball flag
+vsc
+red flag session
+under investigation
+noted
+no further action
+reprimand
+jump start
+unsafe release
+causing a collision
+leaving the track
+gaining an advantage
+track limits warning
+lap time deleted
+race neutralised
+code sixty
+caution flag
+competition caution
+lucky dog
+wave around
+green white checkered
+overtime line
+pit road speeding
+too many men over the wall
+uncontrolled tire
+pass through penalty
+take your positions
+ready set
+false start swimming
+disqualified swimming
+early relay takeoff
+non simultaneous touch
+alternating kick
+scissor kick
+flutter kick breaststroke
+downward butterfly kick
+pull out violation
+not on back
+delay of start
+no swim
+balk diving
+failed dive
+restarted dive
+serve
+fault serve
+service error
+reach over
+catch volleyball
+carried ball
+held ball volleyball
+touched out
+tool
+block out
+illegal attack
+libero violation
+centre line fault
+under the net
+antenna touch
+out of position
+play over
+re serve
+point to the serving team
+change of serve
+change of courts
+switch sides
+set ball
+fault let
+service let
+fault second
+foot fault called
+time violation serve
+code violation point penalty
+code violation game penalty
+obscenity
+hindrance replay
+overrule out
+overrule in
+ball good
+good call
+out call
+challenge upheld
+challenge rejected
+call stands tennis
+point awarded
+replay the point tennis
+second serve fault
+first serve fault
+double fault called
+touch net
+the ball touched you
+not up tennis
+carry tennis
+hit twice
+reached over the net
+invasion
+through the net
+game and first set
+game and second set
+game set
+game and match
+set and match
+tiebreak six all
+six all
+five all
+four all
+three all
+two all
+one all
+games level
+stroke to
+no let given
+stroke awarded
+conduct warning
+conduct stroke
+conduct game
+conduct match
+hand out squash
+out of court
+on the line out
+tin out
+below the tin
+double bounce squash
+not up called
+fair rally
+rally ends
+point to server
+ten all
+game ball
+match ball
+tie break squash
+short service
+long service
+service too high
+above the waist
+wood shot
+double hit badminton
+touched the net badminton
+over the net badminton
+obstruction badminton
+distraction
+sling
+throw badminton
+carry badminton
+shuttle out
+shuttle in
+shuttle did not pass
+change shuttle
+two minute interval
+change ends badminton
+service court error
+let net
+let serve table tennis
+fault serve table tennis
+obstruction table tennis
+volley table tennis
+double bounce table tennis
+free hand on the table
+moved the table
+service not visible
+serve not tossed
+toss not vertical
+change of service
+deuce table tennis
+expedite rule
+towel break
+yellow card warning
+yellow red card
+red card disqualification
+allez fencing
+etes vous prets
+fence on
+attack from the left
+attack from the right
+remise
+riposte
+parry
+beat attack
+point in line
+simultaneous attack
+touch left
+touch right
+touch to the left
+touch to the right
+no valid touch
+non valid
+corps a corps
+body contact
+turning the back
+covering target
+cross over
+step off the strip
+end of the strip
+warning line
+passive fencing
+non combativity
+one minute
+priority
+yellow card fencing
+red card fencing
+black card fencing
+hajime judo
+sono mama
+yoshi
+toketa judo
+ippon judo
+waza ari awasete ippon
+hansoku make judo
+shido warning
+matte judo
+sore made judo
+hantei
+jogai
+koka
+chui
+keikoku
+yusei gachi
+hikiwake judo
+kiken gachi
+fusen gachi
+chung
+hong
+hana
+dul
+kyeshi
+kalyeo taekwondo
+shijak taekwondo
+gam jeom taekwondo
+kyong go taekwondo
+golden point
+superiority
+referee stop contest
+shiai
+yame karate
+shobu hajime
+tsuzukete
+yuko karate
+ippon karate
+aiuchi
+torimasen
+mubobi
+jogai karate
+senshu
+hantei karate
+chukoku
+hansoku chui
+hansoku karate
+shikkaku
+kiken
+matta
+torinaoshi
+mono ii
+sumo nokotta
+isamiashi
+tsukite
+shini tai
+fusen
+hansoku sumo
+kinjite
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

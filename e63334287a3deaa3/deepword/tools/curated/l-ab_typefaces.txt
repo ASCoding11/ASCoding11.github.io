@@ -1185,6 +1185,710 @@ Komika|komika axis|komika title
 Anime Ace
 Wild Words|wildwords|cc wild words
 Marvel
+Courier New
+Lucida Grande
+Didot LT
+HTF Didot
+Theano Didot
+Mrs Eaves XL
+Caslon Antique
+Williams Caslon
+Granjon Garamond
+Sabon Next
+Times LT
+Charter BT
+Noto Naskh Arabic
+Noto Kufi Arabic
+Noto Sans Devanagari
+JetBrains Mono NL
+SF Pro
+Helvetica Rounded
+Helvetica Inserat
+Helvetica Compressed
+Nimbus Sans L
+Futura Book
+Tempo
+Metro
+Vogue
+Nobel
+Semplicità
+Mercury Text
+Hoefler Titling
+Knockout HTF
+Sentinel Slab
+Whitney Narrow
+Archer Pro
+Verlag Condensed
+Tungsten Rounded
+Quarto Display
+Surveyor Display
+Chronicle Display
+Forza Rounded
+Kepler Std
+Utopia Std
+Adobe Text
+Adobe Clean Serif
+Brioso
+Calcite
+Cronos Pro
+Hypatia Sans
+Ocean Sans
+Silentium
+Rosewood Std
+Mesquite Std
+Giddyup Std
+Bickham Script Pro
+Kinesis
+Nueva
+Viva
+Postino
+Shuriken Boy
+Bermuda
+Ellington
+Ex Ponto Pro
+Myriad Arabic
+Adobe Arabic
+Adobe Hebrew
+Adobe Thai
+Adobe Song
+Adobe Heiti
+Adobe Kaiti
+Adobe Fangsong
+Adobe Myungjo
+Adobe Gothic
+Source Han Sans K
+Microsoft Uighur
+Microsoft Tai Le
+Microsoft New Tai Lue
+Microsoft PhagsPa
+Microsoft Yi Baiti
+Aldus Nova
+Zapf International
+Zapf Renaissance
+Melior LT
+Marconi
+Edison
+Vario
+Euler
+Hunt Roman
+Kompakt
+Michelangelo
+Sistina
+Saphir
+Virtuosa
+Diotima
+Ariadne
+Smaragd
+Vision
+Augustea
+Nova Augustea
+Neue Haas Unica
+Haas Unica
+Helvetica Textbook
+Akzidenz Grotesk Next
+Basel
+Neue Haas Grotesk Display
+Schmalfette Grotesk
+Berthold City
+Berthold Script
+Berthold Bodoni
+Block
+Formata
+Barmeno
+Boulevard
+Imago
+Comenius
+Poppl Pontifex
+Poppl Laudatio
+Poppl Exquisit
+Poppl Residenz
+Lo-Type
+Post Antiqua
+Post Mediaeval
+Post Fraktur
+Ehmcke
+Weiss Rundgotisch
+Koch Antiqua
+Wallau
+Offenbach
+Marathon
+Claudius
+Textura
+Rotunda
+Bastarda
+Luthersche Fraktur
+Goudy Heavyface
+Goudy Sans
+Kennerley Old Style
+Italian Old Style
+Village
+Hadriano
+Bank Gothic Pro
+Times Gothic
+Venus Egyptienne
+ITC Avant Garde
+Benguiat Gothic
+ITC Souvenir
+ITC Officina Sans
+ITC Officina Serif
+ITC Clearface
+Clearface Gothic
+ITC Eras
+ITC Kabel Ultra
+ITC Busorama
+ITC Pioneer
+ITC Grizzly
+ITC Bolt
+ITC Jamille
+ITC Mendoza
+ITC Legacy
+ITC Giovanni
+ITC Esprit
+ITC Quorum
+ITC Usherwood
+ITC Weidemann
+ITC Novarese
+ITC Symbol
+ITC Edwardian Script
+ITC Bradley Hand
+ITC Kristen
+ITC Juice
+ITC Snap
+ITC Rennie Mackintosh
+ITC Blackadder
+ITC Viner Hand
+ITC Vladimir Script
+ITC Tempus Sans
+ITC Mona Lisa
+ITC Willow
+ITC Ozwald
+ITC Garamond Narrow
+ITC Avant Garde Gothic Pro
+ITC Conduit
+ITC Highlander
+ITC Flora
+ITC Mixage
+ITC Isadora
+ITC Anna
+ITC Arecibo
+ITC Bailey Sans
+ITC Johnston
+P22 Underground
+Gill Sans Shadow
+Joanna Sans
+Joanna Nova
+Perpetua Titling
+Felix Titling MT
+Albertus Nova
+Albertus MT
+Plantin Infant
+Ehrhardt MT
+Poliphilus MT
+Arrighi Italic
+Fournier MT
+Baskerville MT
+Bulmer MT
+Monotype Corsiva Italic
+Monotype Sorts
+Gill Sans Nova Condensed
+Neo Sans
+Neo Tech
+Clarendon LT
+Book Antiqua MT
+Arial Monospaced
+Lucida Blackletter
+Lucida Typewriter
+IBM Courier
+Pica
+Elite
+Prestige Elite Std
+Letter Gothic Std
+Orator Std
+Remington Noiseless
+American Typewriter Condensed
+Abhaya Libre
+Aboreto
+Acme
+Actor
+Adamina
+Advent Pro
+Aguafina Script
+Akronim
+Aladin
+Alata
+Alatsi
+Aldrich
+Alef
+Alegreya SC
+Alike
+Allerta
+Allerta Stencil
+Almarai
+Amaranth
+Amethysta
+Amita
+Anaheim
+Andada
+Angkor
+Antic
+Antic Didone
+Antic Slab
+Anybody
+Arapey
+Arbutus
+Aref Ruqaa
+Arima
+Arsenal
+Artifika
+Asul
+Athiti
+Atma
+Atomic Age
+Aubrey
+Averia
+Average
+Average Sans
+Bad Script
+Bahiana
+Battambang
+Baumans
+Bayon
+Belgrano
+Bellefair
+Belleza
+Benne
+BenchNine
+Berkshire Swash
+Bigelow Rules
+Bilbo
+Biryani
+Bitter Pro
+Black Han Sans
+Blinker
+Bonbon
+Boogaloo
+Bubbler One
+Buda
+Buenard
+Cagliostro
+Cairo Play
+Calistoga
+Cambay
+Cantata One
+Cantora One
+Caprasimo
+Carme
+Carter One
+Castoro
+Caudex
+Ceviche One
+Chango
+Chathura
+Chelsea Market
+Cherry Cream Soda
+Cherry Swash
+Chicle
+Chonburi
+Clicker Script
+Coda
+Combo
+Commissioner
+Contrail One
+Convergence
+Copse
+Corben
+Cormorant Unicase
+Coustard
+Coiny
+Crafty Girls
+Creepster Caps
+Croissant One
+Crushed
+Cuprum
+Cutive
+Cutive Mono
+Damion
+Darker Grotesque
+Dawning of a New Day
+Della Respira
+Denk One
+Devonshire
+Didact Gothic
+Diplomata
+Do Hyeon
+Dokdo
+Dongle
+Dr Sugiyama
+Duru Sans
+Dynalight
+Eagle Lake
+East Sea Dokdo
+Economica
+Eczar
+El Messiri
+Emblema One
+Emilys Candy
+Engagement
+Englebert
+Enriqueta
+Erica One
+Esteban
+Euphoria Script
+Ewert
+Expletus Sans
+Fahkwang
+Fanwood Text
+Farro
+Farsan
+Fascinate
+Federant
+Federo
+Felipa
+Fenix
+Finger Paint
+Fira Sans Condensed
+Fjord One
+Flamenco
+Flavors
+Fondamento
+Fontdiner Swanky
+Francois One
+Freckle Face
+Fresca
+Frijole
+Fruktur
+Gabriela
+Gaegu
+Gafata
+Galada
+Galdeano
+Galindo
+Gamja Flower
+Gayathri
+Geo
+Geostar
+Geostar Fill
+Germania One
+Gilda Display
+Girassol
+Give You Glory
+Glass Antiqua
+Glegoo
+Goblin One
+Gorditas
+Gothic A1
+Grenze
+Griffy
+Gudea
+Gugi
+Habibi
+Hahmlet
+Halant
+Hammersmith One
+Hanalei
+Hanuman
+Happy Monkey
+Headland One
+Hepta Slab
+Herr Von Muellerhoff
+Hi Melody
+Holtwood One SC
+Homenaje
+Ibarra Real Nova
+Iceberg
+Iceland
+Imbue
+Imprima
+Inder
+Inika
+Inknut Antiqua
+Irish Grover
+Istok Web
+Italiana
+Italianno
+Jacques Francois
+Jaldi
+Jim Nightshade
+Jockey One
+Jolly Lodger
+Jomhuria
+Joti One
+Jua
+Judson
+Julee
+Junge
+Jura
+K2D
+Kadwa
+Kalnia
+Kameron
+Karantina
+Karma
+Katibeh
+Kavivanar
+Kavoon
+Keania One
+Kelly Slab
+Kenia
+Khand
+Khula
+Kirang Haerang
+Kite One
+Knewave
+KoHo
+Kodchasan
+Kotta One
+Kranky
+Kreon
+Kristi
+Krona One
+Krub
+Kufam
+Kulim Park
+Kurale
+Laila
+Lakki Reddy
+Lancelot
+Ledger
+Lekton
+Lemon
+Lemonada
+Life Savers
+Limelight
+Linden Hill
+Livvic
+Long Cang
+Love Ya Like A Sister
+Loved by the King
+Lovers Quarrel
+Lusitana
+Lustria
+Ma Shan Zheng
+Macondo
+Magra
+Maiden Orange
+Maitree
+Mako
+Mallanna
+Mandali
+Marcellus SC
+Marck Script
+Margarine
+Markazi Text
+Marko One
+Marmelad
+Martel
+Martel Sans
+Mate
+Mate SC
+McLaren
+Meddon
+Megrim
+Meie Script
+Merienda
+Merriweather Sans
+Metal
+Metamorphous
+Metrophobic
+Milonga
+Miltonian
+Miniver
+Mirza
+Miss Fajardose
+Modak
+Modern Antiqua
+Mogra
+Molengo
+Molle
+Monda
+Monofett
+Monsieur La Doulaise
+Montaga
+Montez
+Montserrat Subrayada
+Moul
+Mouse Memoirs
+Mr Dafoe
+Mr De Haviland
+Mrs Saint Delafield
+Mukta
+Mystery Quest
+Nanum Brush Script
+Nixie One
+Nobile
+Norican
+Nosifer Caps
+Nova Mono
+Nova Square
+Numans
+Odibee Sans
+Offside
+Oi
+Oleo Script
+Oranienbaum
+Oregano
+Orienta
+Original Surfer
+Overlock
+Ovo
+Oxanium
+Padauk Book
+Palanquin
+Pangolin
+Paprika
+Passero One
+Pathway Gothic One
+Patrick Hand SC
+Pattaya
+Peralta
+Petit Formal Script
+Philosopher
+Piedra
+Plaster
+Play
+Playball
+Podkova
+Poller One
+Pompiere
+Port Lligat Sans
+Potta One
+Pragati Narrow
+Princess Sofia
+Prociono
+Prosto One
+Proza Libre
+Puritan
+Purple Purse
+Quando
+Quantico
+Quattrocento
+Quattrocento Sans
+Racing Sans One
+Radley
+Rakkas
+Rammetto One
+Ranchers
+Rancho
+Ranga
+Rasa
+Rationale
+Ravi Prakash
+Red Rose
+Redressed
+Reem Kufi
+Revalia
+Rhodium Libre
+Ribeye
+Ribeye Marrow
+Risque
+Rochester
+Romanesco
+Ropa Sans
+Rosario
+Rosarivo
+Rouge Script
+Ruda
+Rufina
+Ruge Boogie
+Ruluko
+Rum Raisin
+Ruslan Display
+Ruthie
+Sail
+Salsa
+Sancreek
+Sansita
+Sarala
+Sarina
+Sarpanch
+Scada
+Scope One
+Seaweed Script
+Sedgwick Ave
+Sevillana
+Seymour One
+Shanti
+Share
+Shojumaru
+Sintony
+Sirin Stencil
+Six Caps
+Skranji
+Slackey
+Smokum
+Smythe
+Snippet
+Snowburst One
+Sofadi One
+Sonsie One
+Spicy Rice
+Spinnaker
+Spirax
+Sree Krushnadevaraya
+Sriracha
+Stalemate
+Stalinist One
+Stardos Stencil
+Stint Ultra
+Stoke
+Strait
+Stylish
+Sumana
+Sunflower
+Sunshiney
+Supermercado One
+Sura
+Suranna
+Suravaram
+Suwannaphum
+Swanky and Moo Moo
+Tauri
+Taviraj
+Telex
+Tenali Ramakrishna
+Tenor Sans
+Text Me One
+Thasadith
+The Girl Next Door
+Tienne
+Tillana
+Timmana
+Trade Winds
+Trirong
+Trocchi
+Trochut
+Trykker
+Tulpen One
+Turret Road
+Ultra
+Underdog
+Unica One
+Unkempt
+Unlock
+Unna
+Vampiro One
+Vast Shadow
+Vesper Libre
+Vibes
+Vibur
+Vidaloka
+Voces
+Volkhov
+Voltaire
+Wallpoet
+Wellfleet
+Wendy One
+Wire One
+Yatra One
+Yesteryear
+Yrsa
+Yusei Magic
+ZCOOL KuaiLe
+ZCOOL XiaoWei
+Zen Antique
+Zen Old Mincho
+Zhi Mang Xing
+Zilla Slab Highlight
 
 [drop]
 # Kinds of lettering and collections, not typefaces.

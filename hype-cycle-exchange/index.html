@@ -527,7 +527,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1712937102765568"
      crossorigin="anonymous"></script>
 <script src="/adrefresh.js" defer></script>
-<link rel="icon" href="/icons/app.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head>
@@ -2036,10 +2036,22 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
     }
     showLanding();
   });
-  auth.signInAnonymously().catch(() => showNotice("Couldn't sign in. In Firebase, turn on Anonymous sign-in (Security → Authentication → Sign-in method)."));
+  // School Wi-Fi drops the first try now and then, so keep trying quietly. (If it never works for anyone, check that
+  // Anonymous sign-in is on in Firebase: Security → Authentication → Sign-in method.)
+  let tries = 0, again = 0;
+  function signIn(){
+    clearTimeout(again); if (uid) return;
+    auth.signInAnonymously().catch(() => {
+      showNotice("Can't reach the game right now. Check your internet connection; this page keeps trying by itself.");
+      again = setTimeout(signIn, Math.min(60, 5 * 2 ** tries++) * 1000);
+    });
+  }
+  addEventListener("online", signIn);
+  signIn();
 })();
 </script>
 <script src="daily.js"></script>
 <script src="/analytics/tracker.js" data-site="hype-cycle" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hype-cycle-exchange" data-name="Hype Cycle Exchange" data-after=".mast .mast-sw" data-at="append" data-style="margin-inline-start:8px" defer></script> <!-- the shop in this game (gameshop.js) -->
 </body>
 </html>

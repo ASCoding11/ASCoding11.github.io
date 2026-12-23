@@ -585,6 +585,740 @@ Gungahlin
 Woden|woden valley
 # A town the data had under the wrong name: Berri (on the Murray) was a spelling of Berry (near Kiama).
 Berri
+Ryde
+Hurstville
+Chatswood
+Manly
+Bondi
+Cronulla
+Sutherland
+Willoughby
+Randwick
+Marrickville
+Strathfield
+Auburn
+Holroyd
+Canterbury
+Rockdale
+Kogarah
+Botany
+Waverley
+Woollahra
+Ku-ring-gai
+Pittwater
+Warringah
+Mosman
+North Sydney
+Lane Cove
+Hunters Hill
+Leichhardt
+Ashfield
+Castle Hill
+Baulkham Hills
+Rouse Hill
+Mount Druitt
+Hawkesbury
+Wollondilly
+Casula
+Ingleburn
+Narellan
+Oran Park
+Leppington
+Badgerys Creek
+Bringelly
+Kellyville
+Epping
+Eastwood
+Macquarie Park
+Cabramatta
+Merrylands
+Granville
+Lidcombe
+Homebush
+Rhodes
+Concord
+Drummoyne
+Balmain
+Glebe
+Newtown
+Surry Hills
+Paddington
+Darlinghurst
+Kings Cross
+Coogee
+Maroubra
+Bronte
+Dee Why
+Brookvale
+Avalon
+Palm Beach
+Collaroy
+Narrabeen
+Freshwater
+Neutral Bay
+Cremorne
+Kirribilli
+Wahroonga
+Gordon
+Berowra
+Brooklyn
+Engadine
+Menai
+Miranda
+Caringbah
+Sylvania
+Kurnell
+Bundeena
+Charlestown
+Cardiff
+Toronto
+Merewether
+Wallsend
+Kotara
+Mayfield
+Stockton
+Port Stephens
+Medowie
+Thornton
+Rutherford
+Abermain
+Weston
+Greta
+Lochinvar
+Pokolbin
+Morpeth
+Paterson
+Clarence Town
+Karuah
+Tuggerah
+Toukley
+Budgewoi
+Lake Haven
+Bateau Bay
+Erina
+Kincumber
+Avoca Beach
+Umina Beach
+Ettalong Beach
+Wamberal
+Kariong
+Somersby
+Ourimbah
+Dapto
+Albion Park
+Corrimal
+Thirroul
+Bulli
+Austinmer
+Port Kembla
+Warrawong
+Unanderra
+Oak Flats
+Gerroa
+Shoalhaven
+Hyams Beach
+Broulee
+Tomakin
+Mogo
+Bodalla
+Tilba
+Central Tilba
+Wolumla
+Candelo
+Bemboka
+Nimmitabel
+Berridale
+Adaminaby
+Cabramurra
+Khancoban
+Tarcutta
+Wagga
+Uranquinty
+Coolac
+Jugiong
+Binalong
+Murrumburrah
+Galong
+Taralga
+Marulan
+Robertson
+Sutton Forest
+Cobbitty
+Menangle
+Douglas Park
+Yerrinbool
+Warragamba
+Mulgoa
+Glenmore Park
+Emu Plains
+Lapstone
+Woodford
+Linden
+Wentworth Falls
+Medlow Bath
+Mount Victoria
+Hartley
+Wallerawang
+Capertee
+Perthville
+Rockley
+Carcoar
+Mandurama
+Cudal
+Manildra
+Eugowra
+Cumnock
+Yeoval
+Geurie
+Nevertire
+Bogan Gate
+Tottenham
+Tullamore
+Euabalong
+Mossgiel
+Booligal
+Maude
+Oxley
+Moulamein
+Tooleybuc
+Euston
+Buronga
+Gol Gol
+Dareton
+Pooncarie
+Coomealla
+Enngonia
+Goodooga
+Collarenebri
+Mungindi
+Boomi
+Garah
+Ashley
+Pallamallawa
+Gwabegar
+Pilliga
+Binnaway
+Mendooran
+Gulargambone
+Quambone
+Carinda
+Cumborah
+Emmaville
+Deepwater
+Drake
+Urbenville
+Woodenbong
+Bonalbo
+Coraki
+Woodburn
+Broadwater
+Wardell
+Cabarita Beach
+Banora Point
+Uki
+Chillingham
+Tyalgum
+Ulmarra
+Wooli
+Red Rock
+Corindi Beach
+Nambucca
+Scotts Head
+Frederickton
+Hat Head
+Laurieton
+Kendall
+Pacific Palms
+Smiths Lake
+Barrington
+Ashford
+Delungra
+Ebor
+Labrador
+Runaway Bay
+Hope Island
+Helensvale
+Pimpama
+Ormeau
+Upper Coomera
+Oxenford
+Robina
+Varsity Lakes
+Mudgeeraba
+Tugun
+Bilinga
+Kirra
+Main Beach
+Broadbeach
+Mermaid Beach
+Miami
+Ashmore
+Benowa
+Bundall
+Carrara
+Springbrook
+Canungra
+Tamborine
+Rathdowney
+Kalbar
+Harrisville
+Rosewood
+Marburg
+Toogoolawah
+Morayfield
+Burpengary
+Deception Bay
+Bongaree
+Woorim
+Scarborough
+North Lakes
+Petrie
+Strathpine
+Albany Creek
+Samford
+Cleveland
+Victoria Point
+Redland Bay
+Wellington Point
+Thornlands
+Dunwich
+Point Lookout
+Amity Point
+Wynnum
+Manly West
+Sandgate
+Shorncliffe
+Chermside
+Indooroopilly
+Toowong
+Fortitude Valley
+South Brisbane
+West End
+New Farm
+Springfield
+Ripley
+Goodna
+Redbank
+Browns Plains
+Loganholme
+Shailer Park
+Yatala
+Logan Village
+Tamborine Village
+Pialba
+Urangan
+Tiaro
+Noosaville
+Peregian Beach
+Marcoola
+Mudjimba
+Pacific Paradise
+Sippy Downs
+Kawana
+Pelican Waters
+Golden Beach
+Glass House Mountains
+Beerburrum
+Mapleton
+Flaxton
+Kenilworth
+Imbil
+Kandanga
+Kilkivan
+Goomeri
+Proston
+Blackbutt
+Yarraman
+Highfields
+Helidon
+Withcott
+Clifton
+Ballandean
+Wallangarra
+Texas
+Talwood
+Wallumbilla
+Yuleba
+Condamine
+Jandowae
+Bell
+Kumbia
+Eidsvold
+Banana
+Wandoan
+Miriam Vale
+Marlborough
+St Lawrence
+Eimeo
+Bucasia
+Seaforth
+Finch Hatton
+Eungella
+Mirani
+Giru
+Thuringowa
+Halifax
+Lucinda
+El Arish
+Edmonton
+Smithfield
+Trinity Beach
+Laura
+Coen
+Lockhart River
+Seisia
+Dimbulah
+Millaa Millaa
+Mount Garnet
+Forsayth
+Einasleigh
+Camooweal
+Ilfracombe
+Alpha
+Jericho
+Aramac
+Muttaburra
+Isisford
+Morven
+Tieri
+Rolleston
+Bluff
+Dingo
+Duaringa
+St Kilda
+Fitzroy
+Carlton
+Footscray
+Collingwood
+Prahran
+South Yarra
+Toorak
+Hawthorn
+Kew
+Box Hill
+Doncaster
+Ringwood
+Lilydale
+Belgrave
+Olinda
+Ferntree Gully
+Knox
+Boronia
+Bayswater
+Glen Waverley
+Mount Waverley
+Oakleigh
+Clayton
+Springvale
+Noble Park
+Keysborough
+Berwick
+Narre Warren
+Officer
+Clyde
+Carrum Downs
+Seaford
+Mordialloc
+Cheltenham
+Sandringham
+Moorabbin
+Bentleigh
+Altona
+Point Cook
+Hoppers Crossing
+Tarneit
+Truganina
+Sunshine
+Deer Park
+Caroline Springs
+Keilor
+Essendon
+Moonee Ponds
+Broadmeadows
+Craigieburn
+Mill Park
+South Morang
+Doreen
+Mernda
+Greensborough
+Eltham
+Heidelberg
+Preston
+Reservoir
+Coburg
+Northcote
+Thornbury
+Glenroy
+Tullamarine
+Port Melbourne
+Docklands
+Southbank
+Mount Martha
+Mount Eliza
+Safety Beach
+Rye
+Blairgowrie
+Portsea
+Flinders
+Somerville
+Tyabb
+Crib Point
+Balnarring
+San Remo
+Kilcunda
+Grantville
+Tooradin
+Koo Wee Rup
+Lang Lang
+Meeniyan
+Fish Creek
+Toora
+Welshpool
+Rosedale
+Newborough
+Yallourn North
+Yarragon
+Neerim South
+Noojee
+Marlo
+Cann River
+Buchanan
+Bruthen
+Swifts Creek
+Dinner Plain
+Porepunkah
+Harrietville
+Yackandandah
+Wahgunyah
+Elmore
+Eaglehawk
+Kangaroo Flat
+Strathfieldsaye
+Maiden Gully
+Marong
+Dunolly
+Harcourt
+Chewton
+Sebastopol
+Wendouree
+Riddells Creek
+Violet Town
+Milawa
+Whitfield
+Jamieson
+Natimuk
+Murtoa
+Minyip
+Rupanyup
+Talbot
+Skipton
+Princetown
+Lavers Hill
+Wye River
+Kennett River
+Jan Juc
+Corio
+Leopold
+Cavendish
+Penshurst
+Macarthur
+Balmoral
+Harrow
+Pyramid Hill
+Underbool
+Manangatang
+Glenelg
+Henley Beach
+Semaphore
+Largs Bay
+Modbury
+Golden Grove
+Norwood
+Burnside
+Unley
+Mitcham
+Holdfast Bay
+Noarlunga
+Morphett Vale
+Aldinga
+Sellicks Beach
+Crafers
+Oakbank
+Middleton
+Langhorne Creek
+Milang
+American River
+Tintinara
+Morgan
+Blanchetown
+Watervale
+Mintaro
+Riverton
+Saddleworth
+Minlaton
+Edithburgh
+Stansbury
+Port Vincent
+Port Germein
+Orroroo
+Blinman
+Copley
+Pimba
+Glendambo
+Marla
+William Creek
+Coffin Bay
+Smoky Bay
+Penong
+Fowlers Bay
+Border Village
+Subiaco
+Nedlands
+Victoria Park
+Cannington
+Midland
+Ellenbrook
+Morley
+Bassendean
+Canning Vale
+Gosnells
+Kelmscott
+Byford
+Serpentine
+Mundijong
+Baldivis
+Secret Harbour
+Port Kennedy
+Warnbro
+Safety Bay
+Shoalwater
+Cockburn
+Spearwood
+Success
+Murdoch
+Melville
+Applecross
+Como
+South Perth
+Leederville
+Northbridge
+Mount Lawley
+Hillarys
+Butler
+Alkimos
+Currambine
+Ocean Reef
+Duncraig
+Karrinyup
+Innaloo
+Osborne Park
+Falcon
+Dawesville
+Halls Head
+Ravenswood
+Yarloop
+Australind
+Eaton
+Dardanup
+Boyanup
+Yallingup
+Cowaramup
+Witchcliffe
+Balingup
+Greenbushes
+Boyup Brook
+Northcliffe
+Kendenup
+Cranbrook
+Frankland River
+Tambellup
+Gnowangerup
+Williams
+Pingelly
+Wickepin
+Kondinin
+Lake King
+Salmon Gums
+Balladonia
+Caiguna
+Cocklebiddy
+Madura
+Boulder
+Menzies
+Sandstone
+Yalgoo
+Paynes Find
+Port Gregory
+Horrocks
+Green Head
+Leeman
+Guilderton
+Chittering
+Quairading
+Meckering
+Tammin
+Westonia
+Mukinbudin
+Bencubbin
+Koorda
+Carnamah
+Mingenew
+Perenjori
+Point Samson
+Warmun
+Sandy Point
+Sandy Bay
+Battery Point
+Lindisfarne
+Rosny
+Howrah
+Blackmans Bay
+Snug
+Franklin
+Dodges Ferry
+Nubeena
+Eaglehawk Neck
+Binalong Bay
+Invermay
+Prospect Vale
+Kempton
+Ouse
+Moonah
+Mole Creek
+Marrawah
+Tullah
+Lady Barron
+Casuarina
+Nightcliff
+Fannie Bay
+Stuart Park
+Parap
+Karama
+Howard Springs
+Coolalinga
+Berry Springs
+Larrimah
+Renner Springs
+Ali Curung
+Barrow Creek
+Ti Tree
+Aileron
+Santa Teresa
+Cooinda
+Daly River
+Weston Creek
+Molonglo
+Civic
+Braddon
+Manuka
+Fyshwick
+Hall
+Tharwa
+Jerrabomberra
+Googong
+Gunning
+Captains Flat
+Jervis Bay Village
 
 [drop]
 # Not a town: a region and an island.

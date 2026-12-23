@@ -57,6 +57,12 @@ button.btn.primary{color:var(--accent-ink)}
 .hide{display:none!important}
 
 #heroActs{margin-top:20px}
+/* once there are schools the page is a tool, not an introduction: the header shrinks and the overview comes up */
+body.in-use header .kicker,body.in-use header .intro{display:none}
+body.in-use header{padding-top:20px;padding-bottom:20px}
+body.in-use header h1{font-size:clamp(34px,4.6vw,48px);margin:0}
+body.in-use #secOverview{padding-top:24px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
 #app{display:flex;flex-direction:column}
 .pr-sec{padding-top:40px}
 .pr-sec>h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -73,6 +79,8 @@ button.btn.primary{color:var(--accent-ink)}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--ink-2);min-width:0}
 input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{font:inherit;font-size:15px;font-weight:400;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);min-height:40px;min-width:0;width:100%}
 textarea{resize:vertical;line-height:1.55}
+/* iPhones zoom the page in when a box's text is under 16px */
+@media (pointer:coarse){input[type=text],input[type=url],input[type=date],input[type=number],select,textarea,.tools select,.found textarea,.found .row select,.found .row input,.lib-o select,#edPrompt{font-size:16px}}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 .row>*{flex:1 1 140px}
@@ -110,6 +118,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .stat .v{font-family:var(--display);font-weight:700;font-size:34px;line-height:1.05;letter-spacing:-.03em}
 .stat .v small{font-size:20px;color:var(--ink-2)}
 .stat .s{font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:820px){.stat .s{white-space:normal}.stat .v{font-size:clamp(26px,7.6vw,34px)}}
 .stat.bad .v{color:var(--down)} .stat.warn .v{color:var(--warn)}
 
 /* lists */
@@ -122,6 +131,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .erow .meta{grid-column:2/4;display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--ink-2)}
 .erow .cnt{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap;text-align:right}
 .erow .meter{width:90px}
+@media (max-width:640px){
+  .erow .p{grid-column:2/4;-webkit-line-clamp:3}
+  .erow .meta{grid-column:2;grid-row:2}
+  .erow .cnt{grid-column:3;grid-row:2;align-self:start;padding-top:3px}
+}
 .empty-line{padding:14px 4px;color:var(--ink-2);font-size:15px}
 
 /* schools */
@@ -135,6 +149,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .school-h .acts{display:flex;gap:6px;flex-wrap:wrap}
 .school .prog{display:flex;align-items:center;gap:10px;padding:0 20px 12px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 .school .prog .meter{flex:1}
+.fold{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:-6px -8px -6px 0;padding:0 8px;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--ink);font-family:var(--body);font-size:14px;font-weight:600}
+.fold:hover{background:var(--panel-2)}
+.fold svg{transition:transform .18s ease}
+.fold[aria-expanded="true"] svg{transform:rotate(180deg)}
+.school.shut .prog{padding-bottom:18px}
+@media (prefers-reduced-motion:reduce){.fold svg{transition:none}}
 .school .ul{margin:0 16px}
 .school-f{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px 18px}
 .school .notes{margin:0 20px 12px;font-size:14px;color:var(--ink-2);white-space:pre-wrap}
@@ -164,7 +184,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 /* dialogs */
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog.narrow{width:min(560px,calc(100vw - 24px))}
-dialog::backdrop{background:rgba(10,20,15,.55)}
+dialog::backdrop{background:rgba(10,11,13,.62)}
 .dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
 .dlg-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .dlg-h h3{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.1;letter-spacing:-.025em;margin:0}
@@ -225,11 +245,12 @@ details.box>div{padding:0 12px 12px}
 .lib-o{padding:0 6px 12px 36px}
 .lib-o select{background:var(--panel);font-size:14px;min-height:36px;padding:6px 8px}
 @media (max-width:640px){.lib-top{position:static;margin-top:0}.lib-note{font-size:12px}.lib-h{grid-template-columns:auto 30px minmax(0,1fr)}.lib .ld{grid-column:3;text-align:left;white-space:normal}.lib-o{padding-left:6px}}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+dialog[open] .toast{bottom:84px}
 .toast button{background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap}
 .how{margin-top:0}
 </style>
-<link rel="icon" href="/icons/app.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head>
@@ -251,6 +272,7 @@ details.box>div{padding:0 12px 12px}
   <div id="app">
     <section class="pr-sec hide" id="secOverview" aria-labelledby="hOverview">
       <h2 id="hOverview">Overview <span class="sub" id="todayLine"></span></h2>
+      <div class="banner hide" id="exBanner"><span>You're looking at an <b>example</b>. Try things out, then clear it and add your own schools.</span><button class="btn sm" type="button" data-act="clear-example">Clear the example</button></div>
       <div class="stats" id="stats"></div>
       <div class="grid2">
         <div class="card"><h3>Up next</h3><p>Unfinished essays, soonest deadline first.</p><ul class="ul" id="upNext"></ul></div>
@@ -425,9 +447,35 @@ const MAX_VERSIONS = 30;
 const KEY = 'prompted:v1';
 function defaults(){ return {v: 1, schools: [], essays: []}; }
 function load(){
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && Array.isArray(s.schools) && Array.isArray(s.essays)) return s; } catch (e) {}
+  try { const s = tidy(JSON.parse(localStorage.getItem(KEY))); if (s) return s; } catch (e) {}
   return defaults();
 }
+/* saved work or a backup, with anything missing or damaged filled in so it can always be shown; null if it isn't one */
+function tidy(s){
+  if (!s || s.v !== 1 || !Array.isArray(s.schools) || !Array.isArray(s.essays)) return null;
+  s.schools = s.schools.filter(x => x && x.id);
+  s.schools.forEach((x, i) => { x.name = String(x.name || 'Unnamed school'); if (!(x.c >= 0)) x.c = i % 8; x.plan = x.plan || 'Other'; });
+  const ids = new Set(s.schools.map(x => x.id)), seen = new Set();
+  s.essays = s.essays.filter(e => e && e.id && !seen.has(e.id) && seen.add(e.id));
+  // an essay whose school is gone keeps its draft, under a school of its own
+  if (s.essays.some(e => !ids.has(e.schoolId))) {
+    const x = {id: uid(), c: s.schools.length % 8, name: 'Essays without a school', plan: 'Other', deadline: '', url: '', notes: '', done: false, created: Date.now()};
+    s.schools.push(x); s.essays.forEach(e => { if (!ids.has(e.schoolId)) e.schoolId = x.id; });
+  }
+  // a school added from the list while the list had its deadline wrong (schools.js, fixes)
+  const fixes = (window.PR_LIB || {}).fixes || {};
+  s.schools.forEach(x => {
+    const right = (fixes[x.lib] || {})[x.deadline]; if (!right) return;
+    x.deadline = right; if (!x.done && !fixed.includes(x)) fixed.push(x);
+  });
+  s.essays.forEach(e => {
+    e.prompt = String(e.prompt || ''); e.text = String(e.text || ''); e.limit = Math.max(0, +e.limit || 0);
+    if (!TYPE[e.type]) e.type = 'other'; if (!STATUS[e.status]) e.status = 'todo'; if (e.unit !== 'chars') e.unit = 'words';
+    if (!Array.isArray(e.versions)) e.versions = [];
+  });
+  return s;
+}
+let fixed = [];   // schools whose saved deadline was just corrected, to say so once
 let S = load();
 let saveWarned = false;
 function save(){
@@ -489,20 +537,25 @@ function guessType(p, limit, unit){
   if (/\b(list|favou?rite|one word|single word|top (three|five|ten)|in a sentence)\b/.test(t)) return 'short';
   return 'other';
 }
-const LEAD = /^\s*(?:\(?\d{1,2}[.):]|[a-h][.)]|[•●▪◦\-*–—]|q\d+[.):]?|prompt\s*\d+[.):]?|question\s*\d+[.):]?)\s+/i;
+const LEAD = /^\s*(?:\(?\d{1,2}[.):]|[a-h][.)]|[•●▪◦\-*–—]|q\d+[.):]?|prompt\s*\d+[.):]?|question\s*\d+[.):]?|(?:essay\s+)?option\s*(?:\d+|[a-h])\b[.):]?)\s+/i;
 const LIMIT_TXT = /\(?\s*(?:up to|max(?:imum)?(?: of)?|no more than|word limit:?|limit:?)?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*-?\s*(?:words?|characters?|chars?)(?:\s*(?:max(?:imum)?|limit|or (?:fewer|less)|each))?\s*\)?/gi;
 /* A label is a line that is only metadata: "Required – 150 words", "(250 words)", "Optional", "Short answers (35 words each)" */
 function isLabel(s){
   if (/\?/.test(s)) return false;
-  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b(required|optional|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
+  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b(required|optional|(?:choose|select|pick|answer) (?:any )?(?:one|two|three|four|\d)(?: of (?:the )?(?:following|\w+))?|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
   return wordsIn(rest) <= 1 && wordsIn(s) <= 12;
 }
 const INSTRUCT = /\b(applicants?|the following|all (required )?(prompts|questions)|respond to (each|all|the|both|one|two)|answer (each|all|the|both|one|two))\b/i;
+/* "Please respond to each question in 50 words or fewer": instructions whose limit covers the questions after them */
+const EACH = /\b(respond to|answer|complete) (each|all|both|the following|these)\b/i;
 function parsePrompts(raw){
   const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ');
   let blocks = text.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
   blocks = blocks.flatMap(b => {
     const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
+    // "Answer each question in 50 words" with the questions on the lines right under it: one prompt per line
+    const at = lines.findIndex(l => EACH.test(l) && !/\?/.test(l));
+    if (at >= 0 && at < lines.length - 1 && lines.slice(at + 1).filter(l => /\?$/.test(l)).length >= 2) return lines.slice(at);
     // label lines ("Required – 150 words", "(250 words)") stand alone, so they never get glued to a prompt
     const res = []; let grp = [];
     for (const l of lines) {
@@ -543,6 +596,7 @@ function parsePrompts(raw){
       if (opt) pend.optional = true; else if (req) pend.optional = false;
       continue;
     }
+    if (!/\?/.test(b) && EACH.test(b)) { pend = {lim: lim || null, sticky: true}; continue; }
     if (!lim && !/\?/.test(b) && INSTRUCT.test(b)) continue; // instructions, not a prompt
     const L = lim || pend.lim || null;
     const optional = pend.optional != null ? pend.optional : opt;
@@ -556,8 +610,8 @@ function parsePrompts(raw){
 /* ---------- rendering ---------- */
 function statusHTML(st){ return `<span class="st ${st}">${esc(STATUS[st] || st)}</span>`; }
 function meterHTML(e){
-  if (!e.limit) return '';
-  const n = measure(e), pct = Math.min(100, n / e.limit * 100);
+  const n = measure(e); if (!e.limit || !n) return '';
+  const pct = Math.min(100, n / e.limit * 100);
   const cls = n > e.limit ? 'over' : '';
   return `<span class="meter ${cls}" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span>`;
 }
@@ -597,6 +651,8 @@ function essayRow(e, opts = {}){
 function render(){
   COUNTED = countedSet();
   const has = S.schools.length > 0;
+  document.body.classList.toggle('in-use', has);
+  $('#exBanner').classList.toggle('hide', !S.schools.some(s => s.sample));
   $('#heroActs').classList.toggle('hide', has);
   $('#secOverview').classList.toggle('hide', !has);
   $('#secReuse').classList.toggle('hide', S.essays.length < 2);
@@ -672,7 +728,9 @@ function renderSchools(){
     let url = '';
     if (s.url) { try { const u = new URL(s.url); if (/^https?:$/.test(u.protocol)) url = `<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${s.lib ? 'Admissions site' : 'Portal'} ↗</a>`; } catch (e) {} }
     const empty = s.lib ? '' : `<p class="notes">No prompts yet. Paste the school's supplement questions, or add them one at a time.</p>`;
-    return `<article class="school ${s.done ? 'done' : ''}" style="--sc:var(--c${s.c % 8})" aria-label="${esc(s.name)}">
+    const shut = es.length > 0 && (s.shut != null ? s.shut : !!s.done);   // submitted schools start folded
+    const foldBtn = es.length ? `<button class="fold" type="button" data-act="fold" data-id="${s.id}" aria-expanded="${!shut}">${shut ? `Show ${es.length} prompt${es.length === 1 ? '' : 's'}` : 'Hide'}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : '';
+    return `<article class="school ${s.done ? 'done' : ''} ${shut ? 'shut' : ''}" style="--sc:var(--c${s.c % 8})" aria-label="${esc(s.name)}">
       <div class="school-h">
         <div style="min-width:0"><h3>${esc(s.name)}</h3>
           <div class="sub">${s.rank ? `<span class="chip" title="${esc(LIB ? LIB.ranking : '')}">#${s.rank}</span>` : ''}<span class="chip">${esc(s.plan)}</span>${s.deadline ? `<span>${esc(fmtDate(s.deadline, {month: 'long', day: 'numeric', year: 'numeric'}))}</span>` : ''}${s.done ? '<span class="chip acc">Submitted</span>' : `<span class="chip ${dueClass(n)}">${esc(dueText(n))}</span>`}${url}</div>
@@ -680,10 +738,10 @@ function renderSchools(){
         </div>
         <div class="acts"><button class="btn sm ghost" type="button" data-act="edit-school" data-id="${s.id}">Edit</button>${s.done ? '' : `<button class="btn sm ghost" type="button" data-act="mark-done" data-id="${s.id}">Mark submitted</button>`}</div>
       </div>
-      ${need.length ? `<div class="prog"><span>${f} of ${need.length} final</span><span class="meter" aria-hidden="true"><i style="width:${(f / need.length * 100).toFixed(1)}%"></i></span></div>` : ''}
-      ${s.notes ? `<p class="notes">${esc(s.notes)}</p>` : ''}
-      ${es.length ? `<ul class="ul">${es.map(e => essayRow(e)).join('')}</ul>` : empty}
-      <div class="school-f"><button class="btn sm ${s.lib ? '' : 'primary'}" type="button" data-act="paste" data-id="${s.id}">Paste prompts</button><button class="btn sm" type="button" data-act="add-essay" data-id="${s.id}">Add one prompt</button></div>
+      ${need.length || foldBtn ? `<div class="prog">${need.length ? `<span>${f} of ${need.length} final</span><span class="meter" aria-hidden="true"><i style="width:${(f / need.length * 100).toFixed(1)}%"></i></span>` : '<span style="flex:1">All optional</span>'}${foldBtn}</div>` : ''}
+      ${s.notes && !shut ? `<p class="notes">${esc(s.notes)}</p>` : ''}
+      ${shut ? '' : es.length ? `<ul class="ul">${es.map(e => essayRow(e)).join('')}</ul>` : empty}
+      ${shut ? '' : `<div class="school-f"><button class="btn sm ${s.lib ? '' : 'primary'}" type="button" data-act="paste" data-id="${s.id}">Paste prompts</button><button class="btn sm" type="button" data-act="add-essay" data-id="${s.id}">Add one prompt</button></div>`}
     </article>`;
   }).join('');
 }
@@ -691,7 +749,9 @@ function renderSchools(){
 function renderReuse(){
   if (S.essays.length < 2) return;
   const groups = TYPES.map(([k]) => ({k, es: S.essays.filter(e => e.type === k)})).filter(g => g.es.length);
-  groups.sort((a, b) => b.es.length - a.es.length);
+  // the kinds you can reuse come first; short answers and "other" are too different from each other to adapt
+  const last = g => g.k === 'short' || g.k === 'other' ? 1 : 0;
+  groups.sort((a, b) => last(a) - last(b) || b.es.length - a.es.length);
   $('#groups').innerHTML = groups.map(g => {
     const es = g.es.slice().sort((a, b) => (SRANK[b.status] - SRANK[a.status]) || wordsIn(b.text) - wordsIn(a.text));
     const best = es.find(e => wordsIn(e.text) >= 20);
@@ -699,7 +759,7 @@ function renderReuse(){
     let hint = '';
     if (g.k !== 'short' && g.k !== 'other' && es.length >= 2) {
       if (best && empty.length) hint = `Your ${esc(schoolOf(best.schoolId).name)} draft is the furthest along. Open ${empty.length === 1 ? 'the other prompt' : `any of the other ${empty.length}`} and choose “Start from” to adapt it.`;
-      else if (!best) hint = `${es.length} schools ask for this. Write one strong version first, then adapt it for the rest.`;
+      else if (!best) { const ns = new Set(es.map(e => e.schoolId)).size; hint = `${ns === 1 ? `${es.length} of ${esc(schoolOf(es[0].schoolId).name)}'s prompts ask` : `${ns} schools ask`} for this. Write one strong version first, then adapt it for the rest.`; }
     }
     return `<div class="card group">
       <div class="gh"><h3>${esc(TYPE[g.k].label)}</h3><span class="chip">${es.length} prompt${es.length === 1 ? '' : 's'}</span></div>
@@ -734,13 +794,14 @@ $('#formSchool').addEventListener('submit', ev => {
   let url = $('#dsUrl').value.trim(); if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
   const vals = {name, plan: $('#dsPlan').value, deadline: $('#dsDate').value, url, notes: $('#dsNotes').value.trim(), done: $('#dsDone').checked};
   let created = null;
-  if (editingSchool) Object.assign(editingSchool, vals);
+  const old = editingSchool && schoolOf(editingSchool.id);   // looked up again: another tab may have saved since
+  if (old) { if (vals.done !== old.done) delete old.shut; Object.assign(old, vals); }
   else { created = Object.assign({id: uid(), c: nextColor(), created: Date.now()}, vals); S.schools.push(created); }
   save(); $('#dlgSchool').close(); render();
   if (created) { toast(`${created.name} added. Next, paste its supplement prompts.`, 'Paste prompts', () => openPaste(created.id)); }
 });
 $('#dsDelete').addEventListener('click', () => {
-  const s = editingSchool; if (!s) return;
+  const s = editingSchool && schoolOf(editingSchool.id); if (!s) { $('#dlgSchool').close(); return; }
   const n = essaysOf(s.id).length;
   if (!confirm(`Delete ${s.name}${n ? ` and its ${n} prompt${n === 1 ? '' : 's'} and drafts` : ''}? This can't be undone, so download a backup first if you might want them.`)) return;
   S.essays = S.essays.filter(e => e.schoolId !== s.id); S.schools = S.schools.filter(x => x !== s);
@@ -799,6 +860,7 @@ $('#dpGo').addEventListener('click', () => {
     renderFound(); pasteStep(2); return;
   }
   const add = found.filter(f => f.on && f.prompt.trim());
+  if (!schoolOf(pasteSchool)) { $('#dlgPaste').close(); toast('That school was deleted in another tab.'); return; }
   const base = essaysOf(pasteSchool).length;
   add.forEach((f, i) => S.essays.push(newEssay(pasteSchool, {prompt: f.prompt.trim(), limit: f.limit === '' ? 0 : +f.limit, unit: f.unit, type: f.type, required: f.required, order: base + i})));
   save(); $('#dlgPaste').close(); render();
@@ -809,7 +871,8 @@ $('#dpGo').addEventListener('click', () => {
 function newEssay(schoolId, o = {}){
   return Object.assign({id: uid(), schoolId, prompt: '', limit: 0, unit: 'words', type: 'other', required: true, status: 'todo', text: '', notes: '', versions: [], reuseOf: null, group: null, pick: 0, pickLabel: '', groupOpt: false, summary: false, order: essaysOf(schoolId).length, created: Date.now(), updated: Date.now()}, o);
 }
-let cur = null, saveT = null;
+let cur = null, saveT = null, backTo = null;
+const touchScreen = matchMedia('(pointer: coarse)').matches;
 $('#edType').innerHTML = TYPES.map(t => `<option value="${t[0]}">${esc(t[1])}</option>`).join('');
 $('#edStatus').innerHTML = STATUSES.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join('');
 function openEditor(id){
@@ -824,7 +887,8 @@ function openEditor(id){
   $('#edNotesBox').open = !!cur.notes; $('#edVersBox').open = false; $('#edSaved').textContent = '';
   fillFrom(); renderVersions(); updateCount();
   $('#dlgEd').showModal();
-  if (!cur.prompt) $('#edPrompt').focus(); else { const t = $('#edText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); t.scrollTop = 0; }
+  // on a phone the keyboard would cover half the draft, so it waits for a tap
+  if (!cur.prompt) $('#edPrompt').focus(); else if (!touchScreen) { const t = $('#edText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); t.scrollTop = 0; }
   sizePrompt();
 }
 function sizePrompt(){ const p = $('#edPrompt'); p.style.height = 'auto'; p.style.height = Math.min(220, p.scrollHeight + 2) + 'px'; }
@@ -865,8 +929,12 @@ function snapshot(label){
 function touch(){
   cur.updated = Date.now();
   $('#edSaved').textContent = 'Saving…';
-  clearTimeout(saveT); saveT = setTimeout(() => { save(); $('#edSaved').textContent = 'Saved'; }, 350);
+  clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; save(); $('#edSaved').textContent = 'Saved'; }, 350);
 }
+/* closing the tab, or switching apps on a phone, right after typing: save the last words now */
+function flush(){ if (saveT && cur) { clearTimeout(saveT); saveT = null; save(); $('#edSaved').textContent = 'Saved'; } }
+addEventListener('pagehide', flush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 $('#edText').addEventListener('input', () => {
   cur.text = $('#edText').value;
   if (cur.status === 'todo' && cur.text.trim()) { cur.status = 'draft'; $('#edStatus').value = 'draft'; }
@@ -922,25 +990,39 @@ $('#edDelete').addEventListener('click', () => {
   toast('Prompt deleted.', 'Undo', () => { S.essays.splice(Math.min(idx, S.essays.length), 0, gone); save(); render(); });
 });
 $('#dlgEd').addEventListener('keydown', ev => { if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 's') { ev.preventDefault(); $('#edSnap').click(); } });
-$('#dlgEd').addEventListener('close', () => { clearTimeout(saveT); if (cur) save(); cur = null; render(); });
+$('#dlgEd').addEventListener('close', () => {
+  clearTimeout(saveT); saveT = null;
+  if (cur) {
+    // "Add one prompt" closed again with nothing typed: don't leave an empty prompt behind
+    if (cur.fresh && !cur.prompt.trim() && !cur.text.trim() && !(cur.notes || '').trim()) S.essays = S.essays.filter(e => e !== cur);
+    delete cur.fresh; save();
+  }
+  cur = null; render();
+  // back to the row the essay was opened from
+  if (backTo) { const el = $$(`[data-open="${CSS.escape(backTo.id)}"]`)[0], at = backTo.sec && $(`#${backTo.sec} [data-open="${CSS.escape(backTo.id)}"]`); (at || el || document.body).focus({preventScroll: true}); backTo = null; }
+});
 
 /* ---------- dialogs: close buttons, backdrop ---------- */
 $$('dialog').forEach(d => {
-  d.addEventListener('click', ev => { if (ev.target === d) d.close(); if (ev.target.closest('[data-close]')) { ev.preventDefault(); d.close(); } });
+  let down = null;   // selecting text and letting go outside the box isn't a click on the backdrop
+  d.addEventListener('pointerdown', ev => { down = ev.target; });
+  d.addEventListener('click', ev => { if (ev.target === d && down === d) d.close(); if (ev.target.closest('[data-close]')) { ev.preventDefault(); d.close(); } });
 });
 
 /* ---------- global actions ---------- */
 document.addEventListener('click', ev => {
-  const o = ev.target.closest('[data-open]'); if (o) { openEditor(o.dataset.open); return; }
+  const o = ev.target.closest('[data-open]'); if (o) { const sec = o.closest('section'); backTo = {id: o.dataset.open, sec: sec && sec.id}; openEditor(o.dataset.open); return; }
   const b = ev.target.closest('[data-act]'); if (!b) return;
   const id = b.dataset.id;
   switch (b.dataset.act) {
     case 'add-school': openSchool(); break;
     case 'library': openLibrary(); break;
     case 'edit-school': openSchool(id); break;
-    case 'mark-done': { const s = schoolOf(id); s.done = true; save(); render(); toast(`${s.name} marked submitted.`, 'Undo', () => { s.done = false; save(); render(); }); break; }
+    case 'mark-done': { const s = schoolOf(id); const was = s.shut; s.done = true; delete s.shut; save(); render(); toast(`${s.name} marked submitted.`, 'Undo', () => { const x = schoolOf(id); if (x) { x.done = false; x.shut = was; save(); render(); } }); break; }
+    case 'fold': { const s = schoolOf(id); if (!s) break; s.shut = b.getAttribute('aria-expanded') === 'true'; save(); render(); const el = $(`[data-act=fold][data-id="${CSS.escape(id)}"]`); if (el) el.focus({preventScroll: true}); break; }
+    case 'clear-example': { const ids = new Set(S.schools.filter(s => s.sample).map(s => s.id)); S.essays = S.essays.filter(e => !ids.has(e.schoolId)); S.schools = S.schools.filter(s => !s.sample); save(); render(); toast('Example cleared. Now add your own schools.'); window.scrollTo({top: 0, behavior: 'smooth'}); break; }
     case 'paste': openPaste(id); break;
-    case 'add-essay': { const e = newEssay(id); S.essays.push(e); save(); render(); openEditor(e.id); break; }
+    case 'add-essay': { const e = newEssay(id, {fresh: true}); S.essays.push(e); backTo = {id: e.id, sec: 'secSchools'}; save(); render(); openEditor(e.id); break; }
     case 'sample': loadSample(); break;
     case 'export-json': download(`prompted-backup-${isoOf(new Date())}.json`, JSON.stringify(S, null, 2), 'application/json'); dataMsg('Backup downloaded. Keep it somewhere safe, like your school drive.'); break;
     case 'export-txt': download(`supplemental-essays-${isoOf(new Date())}.txt`, exportText(), 'text/plain'); dataMsg('All drafts downloaded as one text file.'); break;
@@ -954,10 +1036,9 @@ function dataMsg(t){ $('#dataMsg').textContent = t; }
 $('#importFile').addEventListener('change', async ev => {
   const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
   try {
-    const d = JSON.parse(await f.text());
-    if (!d || d.v !== 1 || !Array.isArray(d.schools) || !Array.isArray(d.essays)) throw new Error('shape');
+    const d = tidy(JSON.parse(await f.text())); if (!d) throw new Error('shape');
     if (S.schools.length && !confirm(`Replace what's here with the backup (${d.schools.length} schools, ${d.essays.length} prompts)?`)) return;
-    S = d; save(); render(); dataMsg(`Restored ${d.schools.length} schools and ${d.essays.length} prompts.`);
+    S = d; save(); render(); dataMsg(`Restored ${d.schools.length} schools and ${d.essays.length} prompts.`); sayFixed();
   } catch (e) { dataMsg("That file isn't a Prompted backup."); }
 });
 function download(name, content, type){
@@ -1032,7 +1113,7 @@ function renderLib(){
     const ucShared = x.shared === 'uc' && !added && (ucSchool() || Array.from(libSel.keys()).some(j => j !== x.id && libEntry(j).shared === 'uc'));
     let opts = '';
     if (sel) {
-      const plans = spec.plans.map(p => `<option value="${esc(p[0])}" ${p[0] === sel.plan ? 'selected' : ''}>${esc(p[0])} · ${esc(fmtDate(p[1]))}</option>`).join('');
+      const plans = spec.plans.map(p => `<option value="${esc(p[0])}" ${p[0] === sel.plan ? 'selected' : ''}>${esc(p[0])} · ${esc(fmtDate(p[1]))}${daysLeft(p[1]) < 0 ? ' (passed)' : ''}</option>`).join('');
       const cols = spec.colleges ? `<label class="f">Applying to<select data-college="${x.id}">${spec.colleges.map(c => `<option value="${c.id}" ${c.id === sel.college ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>` : '';
       opts = `<div class="lib-o row"><label class="f" style="flex:0 1 220px">Plan & deadline<select data-plan="${x.id}">${plans}</select></label>${cols}</div>${spec.note ? `<p class="muted lib-o" style="margin:-4px 0 0;font-size:13px">${esc(spec.note)}</p>` : ''}`;
     }
@@ -1106,8 +1187,8 @@ function loadSample(){
   const t = today(), y = t.getMonth() >= 7 ? t.getFullYear() : t.getFullYear() - 1;
   let early = new Date(y, 10, 1); if (early < t) early = new Date(t.getTime() + 20 * 864e5);
   let reg = new Date(y + 1, 0, 1); if (reg <= early) reg = new Date(early.getTime() + 60 * 864e5);
-  const a = {id: uid(), c: 0, name: 'Example University', plan: 'EA', deadline: isoOf(early), url: '', notes: 'Example school. Delete it whenever you like (Edit, then Delete school).', done: false, created: Date.now()};
-  const b = {id: uid(), c: 1, name: 'Sample College', plan: 'RD', deadline: isoOf(reg), url: '', notes: '', done: false, created: Date.now()};
+  const a = {id: uid(), c: 0, name: 'Example University', plan: 'EA', deadline: isoOf(early), url: '', notes: 'Notes about a school go here: interviews, portfolios, who is writing your recommendations.', done: false, created: Date.now(), sample: true};
+  const b = {id: uid(), c: 1, name: 'Sample College', plan: 'RD', deadline: isoOf(reg), url: '', notes: '', done: false, created: Date.now(), sample: true};
   S.schools.push(a, b);
   const why = 'The first time I read a course catalog for fun, I was looking for a place where engineering students are expected to take ideas apart in public. Your first-year design studio, where every project is critiqued by students from three different majors, is exactly that place. I want to bring the habit I built running my school\'s robotics team, testing the ugly prototype early, to a room full of people who will tell me what is wrong with it.';
   S.essays.push(
@@ -1130,12 +1211,34 @@ function toast(msg, actLabel, fn){
   const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status');
   d.innerHTML = `<span>${esc(msg)}</span>`;
   if (actLabel) { const b = document.createElement('button'); b.type = 'button'; b.textContent = actLabel; b.onclick = () => { d.remove(); fn(); }; d.appendChild(b); }
-  document.body.appendChild(d);
+  const open = $$('dialog[open]').pop();
+  (open || document.body).appendChild(d);   // an open dialog sits above everything else on the page, so the note goes inside it
   clearTimeout(toastT); toastT = setTimeout(() => d.remove(), actLabel ? 8000 : 4500);
 }
 
-window.addEventListener('storage', ev => { if (ev.key === KEY && !$('#dlgEd').open) { S = load(); render(); } });
+/* A deadline this page had wrong was corrected in someone's saved schools: say so, in a note that stays until it's closed. */
+function sayFixed(){
+  if (!fixed.length) return;
+  const l = fixed.filter(x => daysLeft(x.deadline) >= 0); fixed = [];
+  save();
+  if (!l.length) return;
+  toast(`Deadline corrected: ${l.map(x => `${x.name} (${x.plan}) is due ${fmtDate(x.deadline)}`).join('; ')}. We had it wrong, so check your own calendar too.`, 'Got it', () => {});
+  clearTimeout(toastT);
+}
+
+/* Open in two tabs: take what the other one saved, keeping the essay that's open here as it is on this screen. */
+window.addEventListener('storage', ev => {
+  if (ev.key !== KEY && ev.key !== null) return;
+  const mine = cur, school = mine && schoolOf(mine.schoolId);
+  S = load();
+  if (mine) {
+    const i = S.essays.findIndex(e => e.id === mine.id); if (i >= 0) S.essays[i] = mine; else S.essays.push(mine);
+    if (!schoolOf(mine.schoolId)) S.schools.push(school);
+  }
+  render(); if ($('#dlgLib').open) renderLib();
+});
 render();
+sayFixed();
 // A shared …/prompted/#sample link opens the example, but only for someone with no schools of their own yet.
 if (location.hash === '#sample') {
   history.replaceState(null, '', location.pathname + location.search);

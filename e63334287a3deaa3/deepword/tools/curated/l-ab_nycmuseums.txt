@@ -244,6 +244,217 @@ moma ps1|ps1 contemporary art center|ps1 moma
 # The Rose Museum is Carnegie Hall's own museum; the 9/11 Tribute Museum closed in 2022.
 rose museum|carnegie hall museum|rose museum at carnegie hall
 9/11 tribute museum|tribute museum|9 11 tribute center|tribute center
+Brooklyn Navy Yard Center|Building 92
+Lower East Side Tenement Museum
+New York Hall of Science
+Bronx Museum of the Arts
+Louis Armstrong House Museum
+Van Cortlandt House Museum
+Kehila Kedosha Janina
+China Institute Gallery|China Institute
+Pieter Claesen Wyckoff House
+Hendrick I. Lott House
+Old Stone House Brooklyn
+Seguine Mansion
+Billiou-Stillwell-Perine House
+Godwin-Ternbach Museum
+Wallach Art Gallery
+Grey Art Museum|Grey Art Gallery
+New York Transit Museum Gallery Annex
+Society of Illustrators Museum of Illustration
+Morgan Library and Museum|Pierpont Morgan Library
+Carnegie Hall Rose Museum
+American Irish Historical Society
+Frick Art Reference Library
+Met Breuer
+Metropolitan Museum of Art
+Museum of Modern Art
+Solomon R. Guggenheim Museum
+Whitney Museum of American Art
+Intrepid Sea Air and Space Museum
+Merchant's House Museum
+Fraunces Tavern Museum
+Museum of the American Gangster
+Museum of Interesting Things
+Museum of the Chinese in the Americas
+Asia Society Museum
+Japan Society Gallery
+Swiss Institute Contemporary Art
+New York Transit Museum
+Queens County Farm Museum
+King Manor Museum
+Lewis Latimer House Museum
+Poppenhusen Institute
+Center for Brooklyn History
+Weeksville Heritage Center
+Brooklyn Museum of Art
+Pioneer Works
+Brooklyn Art Library|Sketchbook Project
+Leslie-Lohman Museum
+Museum of Biblical Art
+Temple Emanu-El Museum|Bernard Museum of Judaica
+Museum of Mathematics
+Museum of Illusions New York
+Museum of Ice Cream New York
+Color Factory
+Candytopia
+Museum of Feelings
+ARTECHOUSE
+Hall des Lumieres
+Saint Paul's Church National Historic Site
+New York Earth Room
+Broken Kilometer
+Judd Foundation|101 Spring Street
+Center for Jewish History
+Leo Baeck Institute
+American Jewish Historical Society
+YIVO Institute|yivo
+Anne Frank Center
+Derfner Judaica Museum|judaica museum
+Dr. Bernard Heller Museum|heller museum|hebrew union college museum
+Castle Clinton
+Grant's Tomb|general grant national memorial
+Flushing Town Hall
+Bayside Historical Society
+Fort Totten Visitor Center|fort totten
+Vander Ende Onderdonk House|onderdonk house
+Jamaica Center for Arts and Learning
+QCC Art Gallery
+Living Museum|creedmoor living museum
+Greater Astoria Historical Society
+BLDG 92
+Micro Museum
+BRIC|bric house
+Smack Mellon
+A.I.R. Gallery
+UrbanGlass
+Kentler International Drawing Space
+Williamsburg Art and Historical Center
+Torah Animal World
+Living Torah Museum
+Enrico Caruso Museum of America|enrico caruso museum
+Interference Archive
+Toy Museum of NY|toy museum of new york
+Invisible Dog Art Center|invisible dog
+Brooklyn Seltzer Museum|seltzer museum
+Lesbian Herstory Archives
+PortSide NewYork|mary a whalen
+Park Slope Armory Veterans Museum
+Hall of Fame for Great Americans
+Lehman College Art Gallery
+Andrew Freedman Home
+Maritime Industry Museum|maritime industry museum at fort schuyler
+Bronx Music Hall|bronx music heritage center
+Longwood Art Gallery
+BronxArtSpace
+Bronx County Historical Society
+Bronx Documentary Center
+Newhouse Center for Contemporary Art
+Fort Wadsworth
+Museum of Maritime Navigation and Communication
+Decker Farm
+Voorlezer's House
+Biddle House
+American Academy of Arts and Letters
+Austrian Cultural Forum
+Goethe Institut New York|goethe institut
+Instituto Cervantes
+Czech Center New York|bohemian national hall
+Korean Cultural Center New York
+Tibet House|tibet house us
+Ukrainian Institute of America
+Kosciuszko Foundation
+Schomburg Center|schomburg center for research in black culture
+Maysles Documentary Center
+Center for Architecture
+Storefront for Art and Architecture
+Apexart
+The Kitchen
+International Print Center New York|print center new york
+Aperture Foundation|aperture gallery
+Park Avenue Armory
+National Arts Club
+Salmagundi Club
+Explorers Club
+Forbes Galleries|forbes magazine galleries
+Sony Wonder Technology Lab|sony wonder
+Discovery Times Square
+Gulliver's Gate
+National Geographic Encounter
+Museum of the American Piano
+Trinity Church Museum
+National Archives at New York City
+Ground Zero Museum Workshop
+Stonewall National Monument Visitor Center|stonewall visitor center
+American LGBTQ+ Museum
+Roosevelt House
+Institute for the Study of the Ancient World|isaw
+Museum of 3D Illusions
+Museum of Pizza
+Museum of Failure
+Museum of the Peaceful Arts
+Museum of Holography
+Huntington Free Library
+Museum of Contemporary Hispanic Art
+Alternative Museum
+Guggenheim SoHo
+Whitney Museum at Altria|whitney at philip morris
+Clemente Soto Velez Cultural Center|the clemente
+Renee and Chaim Gross Foundation|chaim gross studio museum
+American Numismatic Society
+Houdini Museum of New York|houdini museum
+National Track and Field Hall of Fame
+Museum of Tolerance New York
+Center for Book Arts
+Elizabeth Foundation for the Arts
+Dorsky Gallery
+Neustadt Collection of Tiffany Glass|neustadt collection
+Sports Museum of America
+Museum of Motherhood
+National Museum of Catholic Art and History
+Lower East Side Troll Museum|troll museum
+Freakatorium
+Elevator Historical Society Museum|elevator museum
+Museum of Public Relations
+Rise NY|riseny
+Sloomoo Institute|sloomoo
+Poets House
+Bowne and Co Stationers|bowne and co
+Lightship Ambrose
+Wavertree
+Sheila C. Johnson Design Center|parsons gallery
+80WSE Gallery|80 washington square east
+Hunter College Art Galleries|leubsdorf gallery
+Shirley Fiterman Art Center
+Mishkin Gallery
+Pratt Manhattan Gallery
+SVA Chelsea Gallery
+Yeh Art Gallery
+Langston Hughes House
+Alexander Hamilton U.S. Custom House|custom house
+Blackwell House
+African American Wax and History Museum|harlem wax museum
+Museum of Street Art|mosa
+Loisaida Center
+Angel Orensanz Foundation
+Coney Island USA
+Gilder Center|richard gilder center
+Louis Armstrong Center
+Pen and Brush
+Arsenal Gallery|arsenal gallery in central park
+Harlem Meer Discovery Center|charles a dana discovery center
+Paradox Museum New York|paradox museum
+Arcadia Earth
+Inter Interactive Art Museum|inter iam
+MoMA QNS
+Trash Museum|treasures in the trash museum|treasures in the trash
+New York Sign Museum
+Tenri Cultural Institute
+Nippon Club Gallery|nippon gallery
+Casa Italiana Zerilli Marimo|casa italiana
+Kings County Distillery Boozeum|boozeum
+Hip Hop Hall of Fame Museum|hip hop hall of fame
+Inwood Hill Nature Center|inwood hill park nature center
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

@@ -49,6 +49,151 @@ gauss
 rankine
 
 [add]
+Kilowatt
+Megawatt
+Gigawatt
+Terawatt
+Milliwatt
+Microwatt
+Kilowatt hour
+Megawatt hour
+Gigawatt hour
+Terawatt hour
+Watt hour
+Watt second
+Watt peak
+Kilowatt peak
+Kilovolt
+Millivolt
+Microvolt
+Megavolt
+Volt ampere
+Kilovolt ampere
+Megavolt ampere
+Volt ampere reactive
+Milliamp
+Microamp
+Nanoamp
+Kiloampere
+Ampere hour
+Milliampere hour
+Ampere turn
+Kilojoule
+Megajoule
+Gigajoule
+Terajoule
+Millijoule
+Kilojoule per mole
+Joule per mole
+Joules per kilogram
+Kilonewton
+Meganewton
+Millinewton
+Newton metre
+Newton second
+Newtons per metre
+Kilohertz
+Megahertz
+Gigahertz
+Terahertz
+Millihertz
+Kilopascal
+Gigapascal
+Hectopascal
+Pascal second
+Microfarad
+Nanofarad
+Picofarad
+Millihenry
+Microhenry
+Kilohm
+Megohm
+Milliohm
+Millitesla
+Microtesla
+Nanotesla
+Milligray
+Millisievert
+Microsievert
+Kilobecquerel
+Megabecquerel
+Millikelvin
+Microkelvin
+Nanokelvin
+Millicoulomb
+Microcoulomb
+Kilodalton
+Decibel watt
+Dbm
+Watt per metre kelvin
+Watts per square metre
+Statvolt
+Abvolt
+Abfarad
+Abhenry
+Statfarad
+Stathenry
+Statohm
+Statcoulomb
+Statampere
+Mho
+Daraf
+Gunter's chain
+Thomson
+Mayer
+Bohr magneton
+Nuclear magneton
+Siegbahn
+X unit
+Clark degree|degree clark
+Sabin
+Hounsfield unit
+centimorgan
+Richter scale
+Beaufort scale
+Mohs scale
+Fujita scale
+Enhanced Fujita scale
+Saffir-Simpson scale
+Mercalli scale
+Brinell hardness
+Rockwell hardness
+Vickers hardness
+Knoop hardness
+Shore hardness|shore durometer
+Mooney viscosity
+Saybolt universal second
+Redwood second
+Hazen unit
+Jackson turbidity unit
+Lovibond
+Degree Oechsle|oechsle
+Twaddell
+Haugh unit
+Pauling scale
+Bark scale
+Douglas sea scale
+Apgar score
+Degree Romer
+Degree Delisle
+Kardashev scale
+Torricelli
+Lenz
+Ampere
+Volta
+Kelvin scale
+Celsius scale
+Fahrenheit scale
+Rankine scale
+Julian year
+Violle
+Blondel
+Talbot
+Balling
+Mickey
+Millihelen
+Helen
+Planck energy
 # Named after a person, and let in by hand: each checked against who it honours.
 mach
 rankine
@@ -76,7 +221,6 @@ oersted
 darwin
 franklin
 einstein
-centimorgan
 reaumur scale
 dobson unit
 erlang
@@ -112,3 +256,606 @@ baume scale
 centipoise
 centistokes
 megapascal
+electronvolt
+megaelectronvolt
+gigaelectronvolt
+kiloelectronvolt
+foot lambert
+pascal per second
+picoampere
+femtoampere
+megaampere
+nanovolt
+picovolt
+gigavolt
+teravolt
+nanowatt
+picowatt
+femtowatt
+petawatt
+exawatt
+zettawatt
+yottawatt
+petajoule
+exajoule
+zettajoule
+yottajoule
+microjoule
+nanojoule
+picojoule
+femtojoule
+attojoule
+zeptojoule
+micronewton
+nanonewton
+piconewton
+femtonewton
+giganewton
+decanewton
+micropascal
+millipascal
+terapascal
+decapascal
+microhertz
+nanohertz
+petahertz
+exahertz
+femtofarad
+attofarad
+millifarad
+kilofarad
+nanohenry
+picohenry
+microohm
+gigaohm
+teraohm
+microsiemens
+millisiemens
+kilosiemens
+megasiemens
+nanosiemens
+picosiemens
+picotesla
+femtotesla
+milliweber
+microweber
+nanoweber
+kilogray
+microgray
+centigray
+nanogray
+nanosievert
+gigabecquerel
+terabecquerel
+petabecquerel
+millibecquerel
+picokelvin
+kilokelvin
+megakelvin
+nanocoulomb
+picocoulomb
+kilocoulomb
+megacoulomb
+femtocoulomb
+millicurie
+microcurie
+nanocurie
+picocurie
+kilocurie
+megacurie
+milliroentgen
+microroentgen
+milligauss
+kilogauss
+microgauss
+millidarcy
+millipoise
+micropoise
+milligal
+microgal
+millitorr
+microtorr
+teraelectronvolt
+petaelectronvolt
+millielectronvolt
+microelectronvolt
+exaelectronvolt
+millibel
+decineper
+megabaud
+kilobaud
+kilowatt year
+millilambert
+watt per steradian
+acoustic ohm
+rydberg unit
+celsius heat unit
+air watt
+statweber
+stattesla
+statmho
+abmho
+abtesla
+abweber
+abwatt
+statwatt
+volt per metre
+ampere per metre
+ohm metre
+siemens per metre
+farad per metre
+henry per metre
+coulomb per kilogram
+watt hour per kilogram
+kilovolt ampere hour
+gemmho
+international ohm
+international volt
+international ampere
+legal ohm
+siemens mercury unit
+hubble time
+planck acceleration
+stoney length
+stoney mass
+stoney time
+stoney charge
+bohr
+compton wavelength
+decibel hearing level
+newtons per square metre
+newtons per square millimetre
+joules per kelvin
+joules per kilogram kelvin
+watts per kilogram
+watts per square centimetre
+lumens per watt
+amperes per square metre
+volts per centimetre
+joules per second
+joules per cubic metre
+kilowatt hours per year
+kilowatt hours per 100 miles
+miles per kilowatt hour
+watt hours per mile
+newton metre second
+becquerels per cubic metre
+becquerels per kilogram
+sieverts per hour
+microsieverts per hour
+grays per second
+roentgens per hour
+curies per litre
+picocuries per litre
+decibels per kilometre
+decibels per metre
+ohms per kilometre
+ohms per square
+watts per metre
+pascals per metre
+kelvins per metre
+degrees celsius per kilometre
+kelvins per watt
+bits per second per hertz
+watts per channel
+clausius
+carnot
+gibbs
+langmuir
+townsend
+haldane
+helmholtz
+mohr cubic centimetre
+jacobi
+varley
+preece
+yukawa
+balmer
+daniell
+kapp line
+dirac
+sagan
+warhol
+kilowarhol
+scaramucci
+wheaton
+altuve
+friedman unit
+wood unit
+todd unit
+somogyi unit
+king armstrong unit
+kunitz unit
+anson unit
+finsen unit
+krebs unit
+leeb hardness
+janka hardness
+meyer hardness
+bloom
+mullen
+gurley second
+bekk second
+charriere
+karnofsky score
+braden scale
+ballard score
+bishop score
+gleason score
+fitzpatrick scale
+borg scale
+likert scale
+munsell value
+forel ule scale
+mulliken scale
+allred rochow scale
+snellen fraction
+jaeger
+rossi forel scale
+medvedev sponheuer karnik scale
+bortle scale
+sunspot number
+julian day
+julian century
+jeroboam
+rehoboam
+methuselah
+salmanazar
+balthazar
+nebuchadnezzar
+melchior
+solomon
+goliath
+melchizedek
+galvat
+sturgeon
+benz
+carcel
+garn
+stubs wire gauge
+dba
+dbv
+dbu
+dbi
+dbd
+dbfs
+dbc
+db spl
+dbz
+dbmv
+pndb
+btu per hour
+Zahn cup second|zahn second
+Ford cup second|ford cup
+Stormer viscosity|stormer
+Gardner color scale|gardner scale
+Saybolt color|saybolt furol second
+Hehner value|hehner number
+Reichert-Meissl value|reichert meissl value|reichert value
+Polenske value
+Kirschner value
+Rockwell C|hrc
+Shore A
+Shore D
+Fujita-Pearson scale|fujita pearson scale
+quectowatt
+rontowatt
+yoctowatt
+zeptowatt
+attowatt
+centiwatt
+deciwatt
+decawatt
+hectowatt
+ronnawatt
+quettawatt
+quectovolt
+rontovolt
+yoctovolt
+zeptovolt
+attovolt
+femtovolt
+centivolt
+decivolt
+decavolt
+hectovolt
+petavolt
+exavolt
+zettavolt
+yottavolt
+ronnavolt
+quettavolt
+quectoampere
+rontoampere
+yoctoampere
+zeptoampere
+attoampere
+centiampere
+deciampere
+decaampere
+hectoampere
+gigaampere
+teraampere
+petaampere
+exaampere
+zettaampere
+yottaampere
+ronnaampere
+quettaampere
+quectoohm
+rontoohm
+yoctoohm
+zeptoohm
+attoohm
+femtoohm
+picoohm
+nanoohm
+centiohm
+deciohm
+decaohm
+hectoohm
+petaohm
+exaohm
+zettaohm
+yottaohm
+ronnaohm
+quettaohm
+quectojoule
+rontojoule
+yoctojoule
+centijoule
+decijoule
+decajoule
+hectojoule
+ronnajoule
+quettajoule
+quectonewton
+rontonewton
+yoctonewton
+zeptonewton
+attonewton
+centinewton
+decinewton
+hectonewton
+teranewton
+petanewton
+exanewton
+zettanewton
+yottanewton
+ronnanewton
+quettanewton
+quectohertz
+rontohertz
+yoctohertz
+zeptohertz
+attohertz
+femtohertz
+picohertz
+centihertz
+decihertz
+decahertz
+hectohertz
+zettahertz
+yottahertz
+ronnahertz
+quettahertz
+quectopascal
+rontopascal
+yoctopascal
+zeptopascal
+attopascal
+femtopascal
+picopascal
+nanopascal
+centipascal
+decipascal
+petapascal
+exapascal
+zettapascal
+yottapascal
+ronnapascal
+quettapascal
+quectocoulomb
+rontocoulomb
+yoctocoulomb
+zeptocoulomb
+attocoulomb
+centicoulomb
+decicoulomb
+decacoulomb
+hectocoulomb
+gigacoulomb
+teracoulomb
+petacoulomb
+exacoulomb
+zettacoulomb
+yottacoulomb
+ronnacoulomb
+quettacoulomb
+quectofarad
+rontofarad
+yoctofarad
+zeptofarad
+centifarad
+decifarad
+decafarad
+hectofarad
+megafarad
+gigafarad
+terafarad
+petafarad
+exafarad
+zettafarad
+yottafarad
+ronnafarad
+quettafarad
+quectohenry
+rontohenry
+yoctohenry
+zeptohenry
+attohenry
+femtohenry
+centihenry
+decihenry
+decahenry
+hectohenry
+kilohenry
+megahenry
+gigahenry
+terahenry
+petahenry
+exahenry
+zettahenry
+yottahenry
+ronnahenry
+quettahenry
+quectotesla
+rontotesla
+yoctotesla
+zeptotesla
+attotesla
+centitesla
+decitesla
+decatesla
+hectotesla
+kilotesla
+megatesla
+gigatesla
+teratesla
+petatesla
+exatesla
+zettatesla
+yottatesla
+ronnatesla
+quettatesla
+quectoweber
+rontoweber
+yoctoweber
+zeptoweber
+attoweber
+femtoweber
+picoweber
+centiweber
+deciweber
+decaweber
+hectoweber
+kiloweber
+megaweber
+gigaweber
+teraweber
+petaweber
+exaweber
+zettaweber
+yottaweber
+ronnaweber
+quettaweber
+quectosiemens
+rontosiemens
+yoctosiemens
+zeptosiemens
+attosiemens
+femtosiemens
+centisiemens
+decisiemens
+decasiemens
+hectosiemens
+gigasiemens
+terasiemens
+petasiemens
+exasiemens
+zettasiemens
+yottasiemens
+ronnasiemens
+quettasiemens
+quectobecquerel
+rontobecquerel
+yoctobecquerel
+zeptobecquerel
+attobecquerel
+femtobecquerel
+picobecquerel
+nanobecquerel
+microbecquerel
+centibecquerel
+decibecquerel
+decabecquerel
+hectobecquerel
+exabecquerel
+zettabecquerel
+yottabecquerel
+ronnabecquerel
+quettabecquerel
+quectogray
+rontogray
+yoctogray
+zeptogray
+attogray
+femtogray
+picogray
+decigray
+decagray
+hectogray
+megagray
+gigagray
+teragray
+petagray
+exagray
+zettagray
+yottagray
+ronnagray
+quettagray
+quectosievert
+rontosievert
+yoctosievert
+zeptosievert
+attosievert
+femtosievert
+picosievert
+centisievert
+decisievert
+decasievert
+hectosievert
+kilosievert
+megasievert
+gigasievert
+terasievert
+petasievert
+exasievert
+zettasievert
+yottasievert
+ronnasievert
+quettasievert
+quectokelvin
+rontokelvin
+yoctokelvin
+zeptokelvin
+attokelvin
+femtokelvin
+centikelvin
+decikelvin
+decakelvin
+hectokelvin
+gigakelvin
+terakelvin
+petakelvin
+exakelvin
+zettakelvin
+yottakelvin
+ronnakelvin
+quettakelvin
+quectoelectronvolt
+rontoelectronvolt
+yoctoelectronvolt
+zeptoelectronvolt
+attoelectronvolt
+femtoelectronvolt
+picoelectronvolt
+nanoelectronvolt
+centielectronvolt
+decielectronvolt
+decaelectronvolt
+hectoelectronvolt
+zettaelectronvolt
+yottaelectronvolt
+ronnaelectronvolt
+quettaelectronvolt

@@ -168,3 +168,117 @@ One hour run|hour run|one hour
 Wheelchair racing|wheelchair race|wheelchair marathon|wheelchair 1500
 Universal relay|4x100 universal relay
 Frame running|racerunning|race running
+# More events: road and mountain running, the old two-handed and Greek-style throws, old steeplechase and walk distances, seated para throws, youth events and old relays.
+Middle distance|middle distance running
+Long distance running|distance running|long distance
+Road running|road race
+Mountain running|mountain race|uphill running
+Trail running|trail race
+10 mile run|10 miles|ten mile run
+15 km road race|15k|15 km
+20 km run|20k run|20 km road race
+25 km run|25k
+30 km run|30k
+Two handed shot put
+Two handed discus
+Two handed javelin
+Greek style discus
+Freestyle javelin
+2500m steeplechase
+4000m steeplechase
+3200m steeplechase
+5 mile run|five mile run
+4 mile team race
+1500m race walk|1500m walk
+3500m race walk|3500m walk
+10 mile walk
+Seated shot put
+Seated discus
+Seated javelin
+Vortex throw|howler throw
+Medicine ball throw
+Hexathlon
+Athletics triathlon
+Tetrathlon
+4x110 hurdle relay
+1 mile relay|mile relay
+4x100 yard relay
+4x440 relay
+4x880 relay
+Hurdles relay
+30 meters
+40 yard dash|40 yard|40 yards
+75 meters
+80 meters
+# ---- second pass: ultra distances, ancient Olympic events, old imperial distances, youth hurdles, more relays and walks
+12 hour run|12 hour race
+48 hour run|48 hour race
+6 day race|six day race
+50 mile run|50 miles|50 miler
+Backyard ultra
+Fell running|fell race|hill running
+Skyrunning|sky running
+Vertical kilometer|vertical kilometre|vertical km
+Tower running|stair climbing|stair race
+Snowshoe running|snowshoe race
+Beach running|beach race
+Stadion|stade|stadion race
+Diaulos
+Dolichos
+Hoplitodromos|race in armour|hoplite race
+Ancient pentathlon
+Stone throw|stone put
+Pole vault for distance
+Standing hop step and jump
+All-around|all around championship
+3 mile run|three miles|3 miles
+6 mile run|six miles|6 miles
+1000 yard run|1000 yards
+660 yards|660 yard run
+1320 yards|three quarter mile
+300 yard dash|300 yards
+70 yard dash|70 yards
+70 meters|70m|70 metres
+120 yard hurdles|120 yard high hurdles|120 hurdles
+180 yard low hurdles|180 low hurdles
+440 yard hurdles
+70m hurdles|70 meter hurdles
+75m hurdles|75 meter hurdles
+50m hurdles|50 meter hurdles|50 yard hurdles
+100m low hurdles
+1500m steeplechase|1500 steeplechase
+1000m steeplechase
+2 mile steeplechase|two mile steeplechase
+20000 meters|20000m|20000 metres
+25000 meters|25000m
+30000 meters|30000m
+2 mile walk|two mile walk
+7 mile walk
+20000 m walk|20000m track walk
+30 km walk|30k walk|30km race walk
+50000 m walk
+2 hour walk|two hour walk
+100 km walk
+50 mile walk
+Centurion walk|100 mile walk
+4x1600 relay|4x1600|4 x 1600
+2x2x400 relay|mixed 2x2x400
+Mixed shuttle hurdles relay
+8x100 relay|8x100
+Cross country relay|mixed cross country relay
+Cross country team race|team cross country
+Throwers relay|throwers 4x100|fat man relay
+Wheelchair 100m|100m wheelchair
+Wheelchair 400m|400m wheelchair
+Wheelchair 800m|800m wheelchair
+Wheelchair 5000m|5000m wheelchair
+Blind long jump|long jump t11
+Kneeling throw
+Overhead backward throw|backward shot throw|overhead shot throw
+Standing shot put
+Superweight throw|super weight|ultra weight throw
+Weight throw for height|56 pound weight for height
+Indoor heptathlon|mens heptathlon
+Womens decathlon
+Formula one relay|kids athletics formula one
+Cross hopping

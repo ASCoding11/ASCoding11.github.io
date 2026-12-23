@@ -128,6 +128,215 @@ tetherball
 [deep]
 
 [add]
+# ---- batch additions
+soccer ball
+cricket ball
+rugby ball
+ping pong ball
+squash ball
+wiffle ball|whiffle ball|wiffleball
+yarn ball
+dust ball
+cheese ball
+popcorn ball
+rice ball
+energy ball
+fish ball
+cake ball
+malt ball
+highball
+moonball
+dragon ball
+airball
+costume ball
+charity ball
+debutante ball
+inaugural ball
+glitter ball
+mirror ball
+wrecking ball
+exercise ball
+yoga ball
+swiss ball
+stability ball
+lacrosse ball
+bocce ball
+pool ball
+billiard ball
+snooker ball
+hockey ball
+polo ball
+musket ball
+spikeball|spike ball
+gaga ball
+wallball
+korfball
+speedball
+goalball
+floorball
+throwball
+fistball
+rollerball
+prisonball
+newcomb ball
+skee ball|skeeball
+nine ball
+fly ball
+fair ball
+no ball
+dead ball
+jump ball
+loose ball
+long ball
+through ball
+play ball
+have a ball
+on the ball
+drop the ball
+prank call
+duck call
+bugle call
+collect call
+emergency call
+distress call
+port of call
+on call
+beck and call
+cattle call
+casting call
+robocall
+margin call
+conference call
+great wall
+wailing wall
+berlin wall
+hadrians wall
+retaining wall
+garden wall
+climbing wall
+rock wall
+curtain wall
+party wall
+cell wall
+chest wall
+fourth wall
+video wall
+hanging wall
+drystone wall
+shield wall
+bingo hall
+village hall
+church hall
+great hall
+banquet hall
+exhibition hall
+lecture hall
+assembly hall
+entrance hall
+beer hall
+mead hall
+union hall
+sports hall
+residence hall
+carnegie hall
+royal albert hall
+exam hall
+drill hall
+outlet mall
+megamall|mega mall
+pall mall
+mini mall
+china doll
+barbie doll
+kewpie doll
+nesting doll
+russian doll
+matryoshka doll
+porcelain doll
+voodoo doll
+fashion doll
+troll doll
+corn husk doll
+worry doll
+kokeshi doll
+daruma doll
+bisque doll
+kachina doll
+market stall
+food stall
+horse stall
+shower stall
+toilet stall
+bathroom stall
+fruit stall
+fingerstall
+uninstall
+preinstall
+pub crawl
+bar crawl
+army crawl
+dungeon crawl
+bear crawl
+urban sprawl
+prayer shawl
+short haul
+shopping haul
+u haul
+darth maul
+splitting maul
+snow squall
+white squall
+line squall
+bar brawl
+street brawl
+southern drawl
+bottom trawl
+all in all
+after all
+above all
+first of all
+once and for all
+thats all
+not at all
+one for all
+be all and end all
+tell all
+stand tall
+walk tall
+bradawl
+oak gall
+gaul
+paul
+nepal
+bengal
+montreal
+taj mahal
+st paul
+neanderthal
+senegal
+glycerol
+propanol
+butanol
+estradiol
+sorbitol
+xylitol
+mannitol
+thymol
+panthenol
+tocopherol
+calciferol
+propranolol
+atenolol
+metoprolol
+paracetamol
+salbutamol
+tramadol
+haloperidol
+lysol
+eucalyptol
+resveratrol
+dall
+smallball
 # ---- more spellings for answers the list already has
 furball|fur ball
 free fall|freefall
@@ -186,6 +395,1086 @@ paper doll
 free for all|free-for-all
 know it all|know-it-all
 methanol
+steel ball
+lint ball
+wool ball
+tinfoil ball
+foil ball
+paper ball
+hamster ball
+plasma ball
+glass ball
+lead ball
+iron ball
+squeeze ball
+juggling ball
+bingo ball
+lottery ball
+lotto ball
+chocolate ball
+rum ball
+protein ball
+bliss ball
+cookie ball
+dough ball
+melon ball
+sesame ball
+tapioca ball
+crab ball
+pork ball
+beef ball
+chicken ball
+veggie ball
+falafel ball
+arancini ball
+mozzarella ball
+bubble ball
+camphor ball
+spitball ball
+breaking ball
+wedding ball
+royal ball
+grand ball
+black tie ball
+fancy dress ball
+hunt ball
+military ball
+victory ball
+cotillion ball
+masquerade ball
+carnival ballstone wall
+glass wall
+ice wall
+plaster wall
+concrete wall
+cinder block wall
+accent wall
+feature wall
+load bearing wall
+partition wall
+sound wall
+noise wall
+border wall
+city wall
+castle wall
+prison wall
+peace wall
+graffiti wall
+green wall
+living wall
+flood wall
+canyon wall
+cliff wall
+north wall
+west wall
+western wall
+kitchen wall
+bedroom wall
+bathroom wall
+facebook wall
+on the wall
+fly on the wall
+writing on the wall
+hole in the wall
+back to the wall
+wall to wall
+up the wall
+over the wall
+stomach wall
+uterine wall
+arterial wall
+abdominal wall
+hadrian wall
+antonine wall
+sick call
+toll call
+cold calling
+dinner call
+mating call
+alarm call
+warning call
+cell call
+zoom call
+facetime call
+skype call
+sales call
+service call
+social call
+courtesy call
+crank call
+spam call
+missed call
+toll free call
+long distance call
+local call
+landline call
+pay phone call
+reverse charge call
+911 call
+mayday call
+wolf call
+whistle call
+moose call
+turkey call
+elk call
+goose call
+crow call
+owl call
+loon call
+siren call
+clarion call
+gut call
+tough call
+good call
+bad call
+wrong call
+answer the call
+dog call
+hog call
+umpires call
+line call
+coin call
+put call
+option call
+function call
+system call
+API call
+procedure call
+food hall
+wedding hall
+reception hall
+gym hall
+gymnasium hall
+school hall
+community hall
+memorial hall
+masonic hall
+legion hall
+scout hall
+dorm hall
+market hall
+trade hall
+convention hall
+event hall
+billiard hall
+gaming hall
+arcade hall
+tammany hall
+faneuil hall
+independence hall
+radio city music hall
+royal festival hall
+symphony hall
+orchestra hall
+boston symphony hall
+walt disney concert hall
+fishmongers hall
+westminster hall
+valhalla hall
+annie hall
+monty hall
+leaf fall
+star fall
+niagara falls
+victoria falls
+angel falls
+iguazu falls
+take the fall
+pride before a fall
+sky fall
+cabbage patch doll
+american girl doll
+reborn doll
+bratz doll
+raggedy ann doll
+cloth doll
+wooden doll
+plastic doll
+vinyl doll
+dutch doll
+peg doll
+sock doll
+yarn doll
+apple doll
+straw doll
+hina doll
+gingerbread doll
+music box doll
+dollhouse doll
+flower stall
+bake stall
+cake stall
+news stall
+fish stall
+meat stall
+vegetable stall
+craft stall
+cattle stall
+cow stall
+engine stall
+aerodynamic stall
+power stallgaul
+west bengal
+cornwall
+whitehall
+donegal
+saint paul
+transvaal
+raul
+national mall
+appal
+benzyl alcohol
+rubbing alcohol
+isopropyl alcohol
+grain alcohol
+ethyl alcohol
+methyl alcohol
+wood alcohol
+internet protocol
+diplomatic protocol
+Kyoto Protocol
+Montreal Protocol
+Geneva Protocol
+Nagoya Protocol
+Cartagena Protocol
+Transmission Control Protocol
+File Transfer Protocol
+Hypertext Transfer Protocol
+Simple Mail Transfer Protocol
+Post Office Protocol
+Border Gateway Protocol
+Network Time Protocol
+Voice over Internet Protocol
+User Datagram Protocol
+Dynamic Host Configuration Protocol
+Address Resolution Protocol
+Session Initiation Protocol
+Model Context Protocol
+denatured alcohol
+absolute alcohol
+cetyl alcohol
+stearyl alcohol
+cetearyl alcohol
+fatty alcohol
+sugar alcohol
+butyl alcohol
+amyl alcohol
+propyl alcohol
+polyvinyl alcohol
+allyl alcohol
+HDL cholesterol
+LDL cholesterol
+good cholesterol
+bad cholesterol
+beach parasol
+garden parasol
+paper parasol
+bisoprolol
+labetalol
+nadolol
+pindolol
+sotalol
+timolol
+nebivolol
+esmolol
+acebutolol
+carvedilol
+salmeterol
+formoterol
+levalbuterol
+clenbuterol
+dronabinol
+calcitriol
+cholecalciferol
+ergocalciferol
+allopurinol
+misoprostol
+ambroxol
+chloramphenicol
+ethambutol
+dimercaprol
+propylene glycol
+ethylene glycol
+polyethylene glycol
+isopropanol
+cyclohexanol
+cresol
+catechol
+resorcinol
+eugenol
+carvacrol
+guaiacol
+bisphenol
+estriol
+maltitol
+erythritol
+lactitol
+inositol
+ubiquinol
+Tylenol
+Panadol
+Dettol
+Pine-Sol|pinesol
+Anbesol
+Bikini Atoll
+Midway Atoll
+Aldabra Atoll
+Kwajalein Atoll
+Palmyra Atoll
+Johnston Atoll
+Enewetak Atoll
+Mururoa Atoll
+Funafuti Atoll
+Rangiroa Atoll
+Tarawa Atoll
+Addu Atoll
+Baa Atoll
+gun moll
+chana dal
+toor dal
+moong dal
+masoor dal
+urad dal
+dal makhani
+Roald Dahl
+Hawa Mahal
+Sheesh Mahal
+Jal Mahal
+Lauren Bacall
+Bacall
+Better Call Saul
+King Saul
+Rand Paul
+Ron Paul
+Les Paul
+Jake Paul
+Logan Paul
+Chris Paul
+RuPaul
+Sean Paul
+John Paul
+Jean Paul
+Bay of Bengal
+Cisalpine Gaul
+Transalpine Gaul
+crown gall
+leaf gall
+wasp gall
+saddle gall
+fantasy baseball
+little league baseball
+college baseball
+fantasy football
+flag football
+touch football
+tackle football
+arena football
+Aussie rules football
+Gaelic football
+American football
+Canadian football
+association football
+college football
+Monday Night Football
+Sunday Night Football
+table football
+five a side football
+beach football
+street football
+bubble football
+fantasy basketball
+wheelchair basketball
+college basketball
+streetball
+beach volleyball
+sitting volleyball
+water volleyball
+slow pitch softball
+fast pitch softball
+beach handball
+team handball
+Gaelic handball
+American handball
+murderball
+bossaball
+teqball
+wallyball
+tchoukball
+kin ball
+slamball
+two seam fastball
+four seam fastball
+split finger fastball
+cut fastball
+palmball
+gyroball
+emery ball
+shine ball
+mud ball
+base on balls
+moneyball
+keep your eye on the ball
+behind the eight ball
+magic eight ball|magic 8 ball
+superball|super ball
+playground ball
+poke ball|pokeball
+master ball
+great ball
+ultra ball
+premier ball
+pachinko ball
+zorb ball
+koosh ball
+nerf ball
+massage ball
+dryer ball
+rubber band ball
+dung ball
+moss ball
+seed ball
+sweetgum ball
+bosu ball
+peanut ball
+physio ball
+therapy ball
+birthing ball
+balance ball
+fitness ball
+gym ball
+range ball
+practice ball
+lost ball
+provisional ball
+wide ball
+dot ball
+new ball
+white ball
+red ball
+pink ball
+short ball
+slower ball
+carrom ball
+arm ball
+golden ball
+match ball
+Hollywood ball
+square ball
+lofted ball
+Vienna Opera Ball
+Mardi Gras ball
+policemens ball
+firemens ball
+May Ball
+winter ball
+Christmas ball
+Times Square ball
+sausage ball
+bourbon ball
+peanut butter ball
+shrimp ball
+glutinous rice ball
+sweet potato ball
+taro ball
+coconut ball
+back crawl
+Australian crawl
+leopard crawl
+commando crawl
+crab crawl
+web crawl
+opening crawl
+news crawl
+art crawl
+zombie crawl
+gallery crawl
+brewery crawl
+food crawl
+lizard crawl
+seal crawl
+text crawl
+slow crawl
+Super Smash Bros Brawl
+tavern brawl
+barroom brawl
+bench clearing brawl
+saloon brawl
+pub brawl
+mass brawl
+Texas drawl
+lazy drawl
+slow drawl
+country drawl
+Kashmir shawl
+paisley shawl
+Shetland shawl
+Orenburg shawl
+Spanish shawl
+Manila shawl
+pashmina shawl
+cashmere shawl
+lace shawl
+wool shawl
+silk shawl
+crochet shawl
+knitted shawl
+piano shawl
+fringed shawl
+suburban sprawl
+scratch awl
+stitching awl
+sewing awl
+leather awl
+diamond awl
+medium haul
+ultra long haul
+heavy haul
+medal haul
+loot haul
+fish haul
+makeup haul
+thrift haul
+grocery haul
+candy haul
+book haul
+Christmas haul
+war maul
+rugby maul
+spike maul
+hawker stall
+street stall
+farm stall
+roadside stall
+noodle stall
+tea stall
+coffee stall
+juice stall
+box stall
+tie stall
+choir stall
+deep stall
+compressor stall
+dead mall
+indoor mall
+pedestrian mall
+Dubai Mall
+Wigmore Hall
+Avery Fisher Hall
+David Geffen Hall
+Alice Tully Hall
+Severance Hall
+Massey Hall
+Roy Thomson Hall
+Davies Symphony Hall
+Free Trade Hall
+Bridgewater Hall
+Usher Hall
+Liberty Hall
+Toad Hall
+Wolf Hall
+Mechanics Hall
+Arsenio Hall
+Jerry Hall
+Daryl Hall
+Regina Hall
+Rebecca Hall
+trust fall
+Yosemite Falls
+Horseshoe Falls
+Bridalveil Fall
+Multnomah Falls
+Sioux Falls
+Wichita Falls
+Idaho Falls
+Great Falls
+Cedar Falls
+Kaieteur Falls
+Reichenbach Falls
+Tugela Falls
+Havasu Falls
+Shoshone Falls
+Snoqualmie Falls
+Rhine Falls
+Ken doll
+Chatty Cathy doll
+Madame Alexander doll
+Blythe doll
+Sindy doll
+Tiny Tears doll
+Baby Alive doll
+Strawberry Shortcake doll
+Holly Hobbie doll
+Rainbow High doll
+Monster High doll
+Skipper doll
+Chucky doll
+Annabelle doll
+bobblehead doll
+topsy turvy doll
+ball jointed doll
+celluloid doll
+composition doll
+parian doll
+wax doll
+Frozen Charlotte doll
+clothespin doll
+talking doll
+Atlantic Wall
+Servian Wall
+Aurelian Wall
+Theodosian Wall
+bouldering wall
+harbor wall
+dam wall
+breakwall
+pony wall
+half wall
+knee wall
+stem wall
+shear wall
+cavity wall
+masonry wall
+block wall
+stud wall
+timber wall
+gabion wall
+crib wall
+sheet pile wall
+slurry wall
+diaphragm wall
+cob wall
+rammed earth wall
+adobe wall
+mud wall
+log wall
+trombe wall
+shower wall
+mirror wall
+hit the wall
+bounce off the wall
+intestinal wall
+bowel wall
+bladder wall
+heart wall
+vessel wall
+thoracic wall
+gastric wall
+group call
+voice call
+audio call
+telephone call
+trunk call
+person to person call
+station to station call
+trumpet call
+deer call
+coyote call
+predator call
+quail call
+hunting call
+SOS call
+telemarketing call
+follow up call
+earnings call
+investor call
+kickoff call
+check in call
+catch up call
+altar call
+open call
+offside call
+penalty call
+foul call
+safe call
+total recall
+product recall
+food recall
+safety recall
+perfect recall
+instant recall
+cued recall
+fresh install
+clean install
+pip install
+npm install
+big and small
+great and small
+all creatures great and small
+extra small
+ten feet tall
+six feet tall
+standing tall
+at all
+one and all
+you all
+we all
+us all
+it all
+best of all
+worst of all
+most of all
+least of all
+last of all
+end all
+winner takes all
+have it all
+seen it all
+heard it all
+done it all
+gotta catch em all
+one size fits all
+love conquers all
+above it all
+rule them all
+game ball
+foam ball
+sponge ball
+inflatable ball
+dog ball
+catnip ball
+trailer ball
+hitch ball
+tow ball
+time ball
+ice ball
+octopus ball
+pit wall
+outfield wall
+quay wall
+wing wall
+parapet wall
+gable wall
+interior wall
+exterior wall
+basement wall
+foundation wall
+mosaic wall
+gallery wall
+prayer wall
+memorial wall
+Lennon Wall
+Kremlin Wall
+Rafael Nadal
+Nadal
+Bhopal
+Walsall
+Mildenhall
+Southall
+Blackwall
+Nainital
+geraniol
+citronellol
+nerol
+farnesol
+bisabolol
+terpineol
+borneol
+phytosterol
+stigmasterol
+ergosterol
+sitosterol
+lanosterol
+carbinol
+pentanol
+hexanol
+octanol
+decanol
+heptanol
+isobutanol
+naphthol
+xylenol
+chloroxylenol
+hexylresorcinol
+propofol
+methocarbamol
+carisoprodol
+tapentadol
+bambuterol
+indacaterol
+olodaterol
+vilanterol
+fenoterol
+procaterol
+bromperidol
+droperidol
+benperidol
+ethinylestradiol
+mestranol
+diethylstilbestrol
+stanozolol
+calcipotriol
+paricalcitol
+alfacalcidol
+calcifediol
+doxercalciferol
+Cepacol
+Tegretol
+Haldol
+Marinol
+Midol
+petrol
+Yule Ball
+Netherfield Ball
+Met Ball
+Rose Ball
+Red Cross Ball
+Queen Charlottes Ball
+Black and White Ball
+opera ball
+Viennese ball
+coronation ball
+Lucille Ball
+Lonzo Ball
+LaMelo Ball
+LiAngelo Ball
+Alan Ball
+John Wall
+Aaron Paul
+Alice Paul
+Albert Hall
+Festival Hall
+parish hall
+grange hall
+livery hall
+expo hall
+rec hall
+meeting hall
+prayer hall
+lodge hall
+Kingdom Hall
+fellowship hall
+eyewall
+headwall
+separation wall
+Moroccan Wall
+Great Green Wall
+bat call
+whale call
+frog call
+contact call
+flight call
+begging call
+courtship call
+territorial call
+all y'all|all yall
+candlepin ball
+duckpin ball
+croquet ball
+water polo ball
+field hockey ball
+table tennis ball
+West Edmonton Mall
+King of Prussia Mall
+ratchet pawl
+held ball
+live ball
+free ball
+down ball
+drop ball
+junkball
+slowball
+get on the ball
+carry the ball
+run with the ball
+take your eye off the ball
+too close to call
+your call
+first call
+final call
+boarding call
+rallying call
+team call
+client call
+status call
+discovery call
+screening call
+warm call
+support call
+slip and fall
+trip and fall
+rise and fall
+duskfall
+Cumberland Falls
+Ruby Falls
+Tahquamenon Falls
+Amicalola Falls
+Linville Falls
+Akaka Falls
+Wailua Falls
+Vernal Fall
+Nevada Fall
+Ribbon Fall
+Palouse Falls
+Latourell Falls
+Gooseberry Falls
+Minnehaha Falls
+Twin Falls
+Fall Creek Falls
+Montmorency Falls
+Kaaterskill Falls
+Rainbow Falls
+Sutherland Falls
+Huka Falls
+Wallaman Falls
+Jim Jim Falls
+Murchison Falls
+Blue Nile Falls
+Dudhsagar Falls
+Jog Falls
+Athirappilly Falls
+Kegon Falls
+Nachi Falls
+Staubbach Falls
+Trummelbach Falls
+Krimml Falls
+Gavarnie Falls
+Royce Hall
+Bass Hall
+Jones Hall
+Powell Hall
+Benaroya Hall
+Heinz Hall
+Kleinhans Music Hall
+moot hall
+shire hall
+county hall
+civic hall
+Hughes Hall
+Trinity Hall
+St Edmund Hall
+water wall
+Chinese wall
+pharyngeal wall
+orbital wall
+septal wall
+ventricular wall
+atrial wall
+capillary wall
+alveolar wall
+bacterial cell wall
+Japanese doll
+Ichimatsu doll
+Lele doll
+Sasha doll
+Ginny doll
+Betsy Wetsy doll
+Shirley Temple doll
+Robert the Doll
+merch stall
+ice cream stall
+hot dog stall
+snack stall
+souvenir stall
+kebab stall
+birthday haul
+back to school haul
+Halloween haul
+record haul
+goal haul
+cash haul
+sterol
+phytol
+pyrogallol
+phloroglucinol
+isoeugenol
+chavicol
+vanillyl alcohol
+coniferyl alcohol
+cinnamyl alcohol
+phenethyl alcohol
+lauryl alcohol
+myristyl alcohol
+oleyl alcohol
+behenyl alcohol
+lanolin alcohol
+tert butyl alcohol
+dienestrol
+hexestrol
+penbutolol
+carteolol
+betaxolol
+oxprenolol
+alprenolol
+practolol
+celiprolol
+levobunolol
+butorphanol
+levorphanol
+dexpanthenol
+campesterol
+brassicasterol
+desmosterol
+coprostanol
+zymosterol
+fucosterol
+benzol
+toluol
+xylol
+midwater trawl
+beam trawl
+otter trawl
+pair trawl
+shrimp trawl
+pelagic trawl
+Billy Paul
+Heather Small
+Millie Small
+for good and all
+lord of all
+grass volleyball
+snow volleyball
+beep baseball
+high school football
+Pop Warner football
+pee wee football
+sprint football
+six man football
+eight man football
+indoor football
+powderpuff football
+rugby football
+gridiron football
+high school basketball
+womens basketball
+minor league baseball
+major league baseball
+vintage baseball
+up against the wall
+back against the wall
+break your fall
+take a fall
+down the hall
+across the hall
+fight city hall
+sit tall
+think small
+start small
+too small
+small world after all
+come one come all
+living doll
+object ball
+ten ball
+brown ball
+green ball
+yellow ball
+pro football
+semipro football
+youth football
+college softball
+NFL football
+NCAA football
+varsity football
+Sunday league football
+non league football
+Premier League football
+spring football
+Thursday Night Football
+European football
+Australian football
+international football
+club football
+Sunday night baseball
 
 [drop]
 # Not said like "ball", or not words at all.

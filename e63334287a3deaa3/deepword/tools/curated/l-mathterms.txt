@@ -204,6 +204,591 @@ lemma
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+Acute triangle
+Obtuse triangle
+Right angled triangle
+Annulus
+Antiderivative
+Arc length
+Archimedes spiral
+Arithmetic mean
+Asymptotic
+Automorphism
+Average rate of change
+Axis of rotation
+Bar chart|bar charts
+Base ten
+Bell curve
+Bernoulli trial
+Bezier curve
+Bijective
+Binary operation
+Binomial coefficient
+Bisect
+Borel set
+Brachistochrone
+Calculus of variations
+Cardioid
+Cartesian coordinates
+Catenary
+Cauchy-Schwarz inequality
+Cavalieri's principle
+Chaos
+Characteristic polynomial
+Circle theorem
+Circular permutation
+Closed interval
+Open interval
+Cofactor
+Collinearity
+Column vector
+Row vector
+Common factor
+Common multiple
+Compact set
+Compactness
+Completeness
+Complex conjugate
+Composite
+Compound angle
+Concurrent lines
+Cone volume
+Conformal map
+Congruence
+Conic|conics
+Connectedness
+Constant term
+Constructible number
+Continuity
+Continuous function
+Contour integral
+Convex hull
+Coordinate geometry
+Coordinate plane
+Coset
+Countably infinite
+Covariance
+Cramer's rule
+Critical value
+# (merged into cube number)
+Cumulative distribution
+Curvature
+Cycloid
+Cyclic group
+Cyclic quadrilateral
+Cylindrical coordinates
+Spherical coordinates
+Decagonal
+Decimal fraction
+Deductive reasoning
+Inductive reasoning
+Definite integral
+Indefinite integral
+Degree of freedom|degrees of freedom
+Deltoid
+Derived function
+Diagonal matrix
+Difference equation
+Differentiable
+Differentiation
+Integration
+Dihedral angle
+Dihedral group
+Dimensional analysis
+Direct variation
+Inverse variation
+Directrix
+Focus
+Foci
+Dirichlet principle
+Discontinuity
+Discrete mathematics
+Distance formula
+Midpoint formula
+Divergence theorem
+Divisibility
+Divisibility rule|divisibility rules
+Divisor function
+Double angle formula
+Half angle formula
+Dual
+Duality
+Dyadic
+Eccentricity
+Edge length
+Eigenspace
+Elementary row operation
+Elliptic curve
+Elliptic integral
+Endomorphism
+Entire function
+Equiangular
+Equidistant
+Equilateral
+Equilibrium
+Equivalence class
+Error function
+Euclid's elements
+Euler line
+Euler's totient function
+Even function
+Odd function
+Exact value
+Expansion
+Exponential decay
+Exponential growth
+Exponential function
+Logarithmic function
+Linear function
+Quadratic function
+Cubic function
+Rational function
+Trigonometric function
+Exterior angle theorem
+Extrapolation
+Interpolation
+Extremum
+Local maximum
+Local minimum
+Global maximum
+Face diagonal
+Factor tree
+Factorise|factorize
+Fermat point
+Fibonacci number|fibonacci numbers
+Finite
+Fixed point
+Fluxion
+Fraction bar
+Frequency table
+Frequency polygon
+Frustum
+Function notation
+Galois theory
+Gamma function
+Gaussian
+Gaussian curvature
+General solution
+Generating function
+Geodesic
+Geometric progression
+Arithmetic progression
+Geometric series
+Arithmetic series
+Harmonic series
+Power series
+Gradient
+Gradient descent
+Graph of a function
+Great circle
+Greatest integer function
+Greens theorem
+Stokes theorem
+Group theory
+Half life
+Hamiltonian path
+Eulerian path
+Hausdorff space
+Heron's formula
+Hexagonal number
+Highest common factor|HCF
+Lowest common multiple|LCM
+Homogeneous
+Hyperplane
+Hypercube|tesseract
+Identity element
+Identity function
+Image
+Preimage
+Implicit function
+Improper integral
+Incircle radius|inradius
+Circumradius
+Independent
+Index
+Indices
+Inequation
+Inference
+Infinite series
+Infinite set
+Inflection
+Injective
+Surjective
+Inner product
+Outer product
+Inscribed angle
+Inscribed circle
+Integer partition
+Integral calculus
+Differential calculus
+Integrand
+Interior
+Boundary
+Intersecting chords
+Interval notation
+Invariant
+Inverse function
+Irrational
+Rational
+Isometry
+Isosceles trapezoid
+Iteration
+Kernel
+Klein bottle
+Mobius strip|Moebius strip
+Koch snowflake
+Mandelbrot set
+Julia set
+Sierpinski triangle
+Lagrange multiplier
+Laplacian
+Lattice point
+Leading term
+Least squares
+Lemniscate
+Level curve
+Limacon
+Line of symmetry
+Line symmetry
+Linear inequality
+Linear regression
+Linear system
+Local extremum
+Logistic function
+Lowest terms
+Lune
+Maclaurin series
+Major arc
+Minor arc
+Major axis
+Minor axis
+Mantissa
+Marginal
+Mathematical induction
+Matrix multiplication
+Maximum likelihood
+Mean value
+Measure of central tendency
+Median of a triangle
+Metric
+Metric space
+Minimal polynomial
+Minor
+Mixed fraction
+Modular
+Modulo
+Moment
+Monic polynomial
+Multinomial
+Multiplication table|multiplication tables
+Multiplicative inverse
+Multiplicative identity
+Additive identity
+Natural log
+Negative exponent
+Nested radical
+Newton's method
+Nonlinear
+Normal vector
+Nth root
+Null
+Number pyramid
+Numerical analysis
+Oblong number
+Octant
+One to one
+Onto
+Open set
+Closed set
+Operator|operators
+Optimal
+Orbit
+Order
+Ordered triple
+Orthocentre
+Orthogonal matrix
+Oscillation
+Parallel lines
+Perpendicular lines
+Parallelepiped
+Parametric equation
+Partial sum
+Particular solution
+Partition
+Path
+Peano axioms
+Pentagonal number
+Percentage
+Percentage error
+Perfect square|perfect squares
+Perfect cube
+Periodic function
+Permutation group
+Perpendicular distance
+Pi day
+Pie graph
+Place holder|placeholder
+Planar graph
+Platonic solid
+Archimedean solid
+Point of tangency
+Point slope form
+Slope intercept form
+Standard form
+Vertex form
+Polar equation
+Polynomial division
+Polynomial long division
+Positive integer
+Negative integer
+Postulate|postulates
+Power
+Powers of ten
+Prime factor|prime factors
+Prime gap
+Principal
+Principal root
+Prism volume
+Probability density function
+Probability distribution
+Proof by contradiction
+Proof by induction
+Proper subset
+Pythagoras
+Pythagoras theorem
+Quadratic equation
+Quadratic sequence
+Quantile
+Radical|radicals
+Radius of curvature
+Random sample
+Range of a function
+Ratio test
+Rational exponent
+Real line
+Rectangular prism
+Recurrence relation
+Reduction formula
+Reflexive
+Symmetric
+Transitive
+Regular tessellation
+Related rates
+Relative error
+Repeating decimal|repeating decimals
+Residue
+Resultant
+Rhombic dodecahedron
+Riemann integral
+Riemann zeta function|zeta function
+Right circular cone
+Rigid motion
+Root of unity
+Rotation matrix
+Row echelon form
+Saddle point
+Sample mean
+Scalar multiplication
+Scale factor
+Scalene
+Second order
+Semi perimeter
+Separable
+Sigma notation
+Sign
+Signed number
+Simple interest
+Simplest form
+Simplex
+Simplex method
+Sine rule
+Cosine rule
+Sine wave
+Skew
+Slope field
+Solid of revolution
+Solution set
+Speed distance time
+Sphere volume
+Spiral
+Square matrix
+Squared
+Cubed
+Squaring
+Stationary point
+Statistic
+Straight line
+Strictly increasing
+Subtraction sign
+Sum of angles
+Surface integral
+Symmetric matrix
+System of equations
+Tally chart
+Tangent line
+Tangent plane
+Taxicab geometry
+Tetration
+Theorem of Pythagoras
+Times table
+Total
+Transcendental
+Trapezium
+Trapezoidal rule
+Simpson's rule
+Triangle congruence
+Triangular prism
+Trig identity
+Trigonometric ratio
+Trinomial square
+Truncation
+Turing machine
+# (merged into twin prime)
+Unit rate
+Unit square
+Unknown
+Upper quartile
+Lower quartile
+Value
+Vector field
+Vector product
+Venn
+Vertex angle
+Vertices
+Volume of a cylinder
+Wallis product
+Weighted mean
+Whole numbers
+X intercept
+Y intercept
+Zero product property
+Zeros of a function
+Abelian
+Absolute error
+Absolute maximum
+Accuracy
+Algebraic expression
+Algebraic fraction
+Alternating series
+Altitude of a triangle
+Angle bisector
+Antiprism
+Apex
+Approximately equal
+Arccos
+Arcsin
+Arctan
+Area model
+Associative property
+Commutative property
+Identity property
+Augmented matrix
+Axiom of choice
+Banach space
+Base angle
+Bayesian
+Bounded set
+Box and whisker plot
+Cantor set
+Cardinality
+Ceiling
+Floor
+Centroid of a triangle
+Chord length
+Circle graph
+Clock arithmetic
+Coefficient of determination
+Combinatorial
+Common logarithm
+Commutative ring
+Comparison test
+Compass construction
+Complement of a set
+Composite figure
+Compound event
+Compound inequality
+Concave polygon
+Convex polygon
+Consecutive integers
+Constant of integration
+Conversion factor
+Coordinate pair
+Cosh
+Sinh
+Tanh
+Counting principle
+Cube net
+Decreasing function
+Increasing function
+Degree measure
+Denary
+Dependent
+Descartes rule of signs
+Diagonalization
+Differential form
+Digit sum
+Dilation factor
+Direct proof
+Directed graph
+Discriminant analysis
+Distributive law
+Divide
+Multiply
+Add
+Subtract
+Plus
+Minus
+Times
+Divided by
+Equal sign|equals sign
+Plus sign
+Minus sign
+Multiplication sign
+Division sign
+Obelus
+Percent sign
+Sum total
+Tens column
+# (merged into unit)
+# (merged into hundred)
+# (merged into thousand)
+Tenths
+Hundredths
+Thousandths
+Fractions
+Decimals
+Percents
+# (merged into number bond)
+Halving
+Doubling
+Bridging
+Carrying
+Borrowing
+Partial products
+Lattice multiplication
+Grid method
+Bus stop method
+Chunking
+Short division
+Number square
+Hundred square
+Multiplication grid
+Times tables grid
+Base ten blocks
+Counters
+Cuisenaire rods
+Geoboard
+Tangram
+Pattern blocks
+Dice
+Spinner
+Coin toss
+Likely
+Unlikely
+Certain
+Impossible
+Even chance
 # ---- more spellings for answers the list already has
 addition|plus|adding|add up|adding up|additon
 subtraction|minus|subtracting|take away|takeaway|subtration|substraction
@@ -286,16 +871,16 @@ y axis|y-axis|vertical axis
 intercept|y intercept|x intercept|y-intercept|x-intercept|intercepts
 theorem|theorems|theorum
 proof|proofs|prove|proving
-axiom|axioms|postulate|postulates
+axiom|axioms|postulate
 set|sets|set theory
 subset|subsets|proper subset
 intersection|intersect|intersecting|intersecting lines|point of intersection
 venn diagram|venn diagrams|ven diagram
-bar graph|bar chart|bar graphs|bar charts
+bar graph|bar chart|bar graphs
 pie chart|pie graph|pie charts|circle graph
 scatter plot|scatter graph|scatterplot|scatter diagram|scattergram|scatter chart
 standard deviation|standard deviations|sigma
-times tables|times table|multiplication table|multiplication tables|timestables|multiplication facts
+times tables|times table|multiplication table|timestables|multiplication facts
 long division|bus stop method|short division
 place value|place values
 rounding|round|round up|round down|rounding off|round off
@@ -319,7 +904,7 @@ Calculation|calculate|calculating|compute|computation|working out
 Mathematics|math|maths|mathematical
 Arithmetic|arithmatic|arithmetics
 Calculator|calculators
-Operation|operations|operator|operators
+Operation|operations|operator
 Operand|operands
 Addend|addends|summand
 Minuend
@@ -358,16 +943,16 @@ Long multiplication|grid method|lattice multiplication|lattice method
 Partitioning|partition
 Array|arrays
 Repeated addition
-Square number|perfect square|squared|square numbers|perfect squares|squaring
+Square number|perfect square|squared|square numbers|squaring
 Cube number|perfect cube|cubed|cube numbers|cubing
 Cube root|cube roots|cuberoot
-Root|roots|nth root|radical|radical sign|radicals
+Root|roots|nth root|radical|radical sign
 Radicand
 Surd|surds
 Triangular number|triangle number|triangular numbers|triangle numbers
 Composite number|composite|composite numbers
-Prime factorization|prime factorisation|prime factors|factor tree|prime factor|prime decomposition
-Divisible|divisibility|divisibility rule|divisibility rules
+Prime factorization|prime factorisation|factor tree|prime factor|prime decomposition
+Divisible|divisibility|divisibility rule
 Reciprocal|multiplicative inverse|reciprocals
 Additive inverse|opposite number
 Greater than|more than|bigger than|greater|greater than sign
@@ -404,7 +989,7 @@ Proper fraction|proper fractions
 Unit fraction|unit fractions
 Common denominator|lowest common denominator|lcd|least common denominator|common denominators
 Vinculum|fraction bar|fraction line
-Recurring decimal|repeating decimal|recurring|repeating decimals
+Recurring decimal|repeating decimal|recurring
 Terminating decimal
 Percent change|percentage change|percent increase|percent decrease|percentage increase|percentage decrease
 Interest|simple interest|interest rate
@@ -457,7 +1042,7 @@ Arithmetic sequence|arithmetic progression|arithmetic series
 Geometric sequence|geometric progression|geometric series
 Common difference
 Common ratio
-Fibonacci sequence|fibonacci|fibonacci numbers|fibonacci series|fibonnaci
+Fibonacci sequence|fibonacci|fibonacci series|fibonnaci
 Recursion|recursive|recurrence relation
 Summation|sigma notation|summation notation
 Binomial theorem|binomial expansion
@@ -470,7 +1055,7 @@ Asymptote|asymptotes|asymtote
 Parabola|parabolas|parabolic
 Hyperbola|hyperbolas
 Ellipse|ellipses
-Conic section|conics|conic sections
+Conic section|conic sections
 Vertex|vertices|vertexes|corner|corners
 Axis of symmetry
 Turning point|turning points
@@ -911,6 +1496,948 @@ Hilbert space
 Abstract algebra|modern algebra
 Applied mathematics|applied math|applied maths
 Pure mathematics|pure math|pure maths
+Trapezoidal number
+Heptagonal number
+Octagonal number
+Figurate number
+Polygonal number
+Centered hexagonal number
+Tetrahedral number
+Pyramidal number
+Square pyramidal number
+Catalan number
+Bell number
+Stirling number
+Lucas number
+Pell number
+Bernoulli number
+Euler number
+Harshad number
+Kaprekar number
+Armstrong number|narcissistic number
+Happy number
+Lucky number
+Abundant number
+Deficient number
+Semiprime
+Sophie Germain prime
+Fermat prime
+Gaussian integer
+Eisenstein integer
+P-adic number|p adic number
+Hyperreal number
+Surreal number
+Transfinite number
+Infinitesimal calculus
+Nonstandard analysis
+Functional analysis
+Harmonic analysis
+Fourier analysis
+Numerical methods
+Approximation theory
+Probability theory
+Lebesgue integral
+Lebesgue measure
+Sigma algebra
+Borel measure
+Random walk
+Brownian motion
+Martingale
+Poisson process
+Queueing theory
+Information theory
+Entropy
+Coding theory
+Cryptography
+Graph colouring|graph coloring
+Four colour theorem|four color theorem
+Chromatic number
+Adjacency matrix
+Spanning tree
+Minimum spanning tree
+Shortest path
+Dijkstras algorithm
+Travelling salesman problem|traveling salesman problem
+Seven bridges of Konigsberg|konigsberg bridges
+Bipartite graph
+Complete graph
+Cycle
+Loop
+Degree of a vertex
+Vertex degree
+Leaf node
+Root node
+Binary tree
+Ramsey theory
+Combinatorial design
+Latin square
+Magic triangle
+Permutation matrix
+Sparse matrix
+Upper triangular matrix
+Lower triangular matrix
+Triangular matrix
+Zero matrix
+Hermitian matrix
+Unitary matrix
+Skew symmetric matrix
+Positive definite
+Adjugate
+Minor matrix
+Cofactor expansion
+Laplace expansion
+Characteristic equation
+Eigendecomposition
+Singular value decomposition
+LU decomposition
+QR decomposition
+Cholesky decomposition
+Jordan normal form
+Rank nullity theorem
+Kernel of a matrix
+Column space
+Row space
+Dimension theorem
+Change of basis
+Dual space
+Bilinear form
+Quadratic form
+Inner product space
+Normed space
+Gram Schmidt process
+Orthogonal complement
+Projection matrix
+Affine transformation
+Shear
+Shear transformation
+Stretch
+Centre of enlargement
+Centre of rotation
+Line of reflection
+Glide reflection
+Translation vector
+Position vector
+Displacement vector
+Zero vector
+Resultant vector
+Component
+Triple product
+Vector addition
+Parallelogram law
+Directional derivative
+Gradient vector
+Divergence of a vector field
+Conservative field
+Potential function
+Flux
+Surface area element
+Volume element
+Iterated integral
+Change of variables
+Substitution rule
+U substitution
+Trigonometric substitution
+Integration by substitution
+Partial fraction decomposition
+Limit comparison test
+Integral test
+Root test
+Alternating series test
+Absolute convergence
+Conditional convergence
+Radius of convergence
+Interval of convergence
+Power rule for integration
+Logarithmic differentiation
+Implicit function theorem
+Inverse function theorem
+Rolles theorem
+Extreme value theorem
+Squeeze theorem|sandwich theorem
+One sided limit
+Left hand limit
+Right hand limit
+Limit at infinity
+Infinite limit
+Removable discontinuity
+Jump discontinuity
+Vertical asymptote
+Horizontal asymptote
+Oblique asymptote|slant asymptote
+End behaviour|end behavior
+First derivative test
+Second derivative test
+Higher order derivative
+Third derivative
+Nth derivative
+Leibniz notation
+Prime notation
+Dot notation
+Differential operator
+Del operator|nabla
+Integral sign
+Summation sign
+Product notation
+Capital pi notation
+Factorial sign
+Infinity symbol
+Therefore sign
+Because sign
+Not equal sign
+Less than or equal to
+Greater than or equal to
+Proportional to
+Element of
+Subset symbol
+For all
+There exists
+Logical and
+Logical or
+Logical not
+Exclusive or
+Necessary condition
+Sufficient condition
+Modus ponens
+Modus tollens
+Syllogism
+Premise
+Inference rule
+Valid argument
+Fallacy
+Paradox
+Russells paradox
+Zenos paradox
+Banach Tarski paradox
+Monty Hall problem
+Birthday paradox|birthday problem
+Gamblers fallacy
+Simpsons paradox
+Hilberts hotel
+Godels incompleteness theorem|incompleteness theorem
+Halting problem
+Computability
+Decidability
+Complexity theory
+P versus NP|p vs np
+Big O notation|big o
+Recursion theory
+Model theory
+Proof theory
+Zermelo Fraenkel set theory|zfc
+Axiom of infinity
+Continuum hypothesis
+Well ordering
+Partial order
+Total order
+Lattice theory
+Boolean ring
+Field theory
+Module
+Ideal
+Prime ideal
+Quotient group
+Normal subgroup
+Subgroup
+Lagranges theorem
+Sylow theorems
+Simple group
+Monster group
+Symmetric group
+Alternating group
+Lie group
+Lie algebra
+Representation theory
+Homology
+Cohomology
+Homotopy
+Fundamental group
+Unknot
+Trefoil knot
+Genus
+Euler characteristic formula
+Eulers formula for polyhedra
+Torus knot
+Simply connected
+Topological space
+Neighbourhood|neighborhood
+Limit point
+Closure of a set
+Interior point
+Boundary point
+Dense set
+Fractal dimension
+Self similarity
+Iterated function
+Strange attractor
+Butterfly effect
+Bifurcation
+Logistic map
+Dynamical system
+Phase space
+Lyapunov exponent
+Hausdorff dimension
+Menger sponge
+Dragon curve
+Hilbert curve
+Peano curve
+Space filling curve
+Penrose tiling
+Aperiodic tiling
+Golden rectangle
+Golden spiral
+Golden angle
+Fibonacci spiral
+Logarithmic spiral
+Spiral of Theodorus
+Rose curve
+Astroid
+Nephroid
+Epicycloid
+Hypocycloid
+Trochoid
+Involute
+Evolute
+Tractrix
+Witch of Agnesi
+Folium of Descartes
+Conchoid
+Cissoid
+Superellipse
+Squircle
+Reuleaux triangle
+Lens
+Vesica piscis
+Arbelos
+Salinon
+Sector area
+Segment area
+Arc measure
+Central angle
+Angle at the centre
+Angle in a semicircle
+Tangent secant theorem
+Power of a point
+Ptolemys theorem
+Ceva theorem
+Menelaus theorem
+Stewarts theorem
+Apollonius theorem
+Napoleons theorem
+Morleys theorem
+Nine point circle
+Excircle
+Excentre|excenter
+Orthic triangle
+Medial triangle
+Pedal triangle
+Cevian
+Median line
+Midsegment
+Midline theorem
+Angle bisector theorem
+SSS
+SAS
+ASA
+AAS
+RHS|hl theorem
+CPCTC
+Isosceles triangle theorem
+Base angles theorem
+Triangle sum theorem
+Pythagorean identity
+Sum to product
+Product to sum
+Angle addition formula
+Triple angle formula
+Inverse trigonometric function
+Secant function
+Cosecant function
+Versine
+Haversine
+Haversine formula
+Coversine
+Exsecant
+Chord function
+Gudermannian function
+Hyperbolic cosine
+Arsinh
+Arcosh
+Gradian|gradians|gon
+Minute of arc|arcminute
+Second of arc|arcsecond
+Steradian
+Solid angle
+Revolution
+Full turn
+Half turn
+Quarter turn
+Clockwise
+Anticlockwise|counterclockwise
+Bearing angle
+Three figure bearing
+Compass point
+Cardinal direction
+Heading
+Plane geometry
+Solid geometry
+Three dimensional
+Two dimensional
+One dimensional
+Fourth dimension
+Hypersphere
+Polytope
+Polychoron
+Simplex shape
+Cross polytope
+Orthoplex
+Johnson solid
+Catalan solid
+Kepler Poinsot polyhedron
+Stellation
+Star polygon
+Pentagram
+Hexagram
+Octagram
+Truncated icosahedron
+Truncated octahedron
+Truncated cube
+Cuboctahedron
+Icosidodecahedron
+Rhombicuboctahedron
+Snub cube
+Snub dodecahedron
+Truncated tetrahedron
+Square antiprism
+Bipyramid
+Dipyramid
+Trapezohedron
+Rhombohedron
+Parallelotope
+Zonohedron
+Deltahedron
+Geodesic dome
+Spherical cap
+Spherical sector
+Spherical segment
+Spherical triangle
+Spheroid
+Oblate spheroid
+Prolate spheroid
+Ellipsoid
+Paraboloid
+Hyperboloid
+Hyperbolic paraboloid
+Saddle surface
+Conical surface
+Developable surface
+Ruled surface
+Minimal surface
+Surface of revolution
+Quadric surface
+Tangent space
+Normal plane
+Osculating circle
+Torsion
+Frenet frame
+Arc length parameter
+Polar curve
+Polar graph
+Polar form
+Rectangular form
+Exponential form
+Trigonometric form
+Cis
+Modulus argument form
+Argument
+Principal argument
+Riemann sphere
+Analytic function
+Holomorphic function
+Meromorphic function
+Cauchy Riemann equations
+Cauchy integral formula
+Residue theorem
+Laurent series
+Pole
+Singularity
+Essential singularity
+Branch cut
+Branch point
+Analytic continuation
+Mobius transformation
+Conformal mapping
+Harmonic function
+Laplaces equation
+Heat equation
+Wave equation
+Poissons equation
+Boundary value problem
+Initial value problem
+Initial condition
+Boundary condition
+First order differential equation
+Second order differential equation
+Linear differential equation
+Homogeneous equation
+Integrating factor
+Characteristic equation of a differential equation
+Separation of variables
+Exact equation
+Wronskian
+Variation of parameters
+Undetermined coefficients
+Eulers method
+Runge Kutta method
+Finite difference
+Finite element method
+Bisection method
+Secant method
+Fixed point iteration
+Newton Raphson method
+Interpolation polynomial
+Lagrange interpolation
+Spline
+Cubic spline
+Bezier
+Numerical integration
+Quadrature
+Gaussian quadrature
+Round off error
+Truncation error
+Floating point
+Fixed point arithmetic
+Bit
+Two's complement
+Base sixteen
+Base eight
+Base sixty|sexagesimal
+Duodecimal
+Vigesimal
+Unary
+Hindu Arabic numerals
+Babylonian numerals
+Mayan numerals
+Egyptian fractions
+Egyptian numerals
+Chinese remainder theorem
+Wilsons theorem
+Eulers theorem
+Quadratic residue
+Legendre symbol
+Primitive root
+Order of an element
+Discrete logarithm
+RSA
+Modular inverse
+Congruence relation
+Congruent modulo
+Residue class
+Proper divisor
+Aliquot sum
+Sigma function
+Mobius function
+Prime counting function
+Twin prime conjecture
+Perfect power
+Square free
+Highly composite number
+Smith number
+Repunit
+Pandigital number
+Automorphic number
+Cyclic number
+Digital root
+Casting out nines
+Divisibility by three
+Rule of three
+Unitary method
+Ratio table
+Part whole model
+Bar model
+Tape diagram
+Number bond diagram
+Ten frame
+Rekenrek
+Place value chart
+Place value counters
+Dienes blocks
+Number rods
+Fraction wall
+Fraction strip
+Fraction circle
+Cancelling
+Common factor tree
+Ladder method
+Prime factor tree
+Venn diagram method
+Near doubles
+Make ten
+Bonds to ten
+Bonds to a hundred
+Counting on
+Counting back
+Counting in fives
+Counting in tens
+Number track
+Empty number line
+Open number line
+Jump strategy
+Split strategy
+Compensation
+Inverse relationship
+Missing number
+Balance
+Inequality sign
+Comparison
+Ordering numbers
+Sorting
+Grouping
+Sharing
+Equal groups
+Identity property of multiplication
+Zero property
+Property
+Law
+Two column proof
+Paragraph proof
+Flowchart proof
+Indirect proof
+Proof by exhaustion
+Proof without words
+Constructive proof
+Existence proof
+Uniqueness
+Well defined
+Trivial
+Nontrivial
+Generalisation|generalization
+Special case
+Conclusion
+Assumption
+Definition
+Mathematical model
+Modelling|modeling
+Simulation
+Rounding up
+Rounding down
+Round to the nearest ten
+Nearest whole number
+Engineering notation
+Order of magnitude
+Logarithmic scale
+Log scale
+Semi log graph
+Log log graph
+Slide rule
+Log table
+Nomogram
+Napiers bones
+Soroban
+Suanpan
+Counting board
+Calculating machine
+Pascaline
+Difference engine
+Analytical engine
+Graphing calculator
+Function machine
+Input output table
+T chart
+Table of values
+Function table
+Growing pattern
+Repeating pattern
+Shape pattern
+Term to term rule
+Position to term rule
+Nth term
+General term
+Explicit formula
+Recursive formula
+Bezouts identity
+Extended Euclidean algorithm
+Long addition
+Long subtraction
+Column multiplication
+Expanded method
+Compact method
+Formal written method
+Partial quotients
+Repeated subtraction
+Map scale
+Ratio notation
+Simplest ratio
+Unit ratio
+Divine proportion
+Reverse percentage
+Percentage multiplier
+Depreciation
+Appreciation
+Annual percentage rate|apr
+Principal amount
+Amortization
+Annuity
+Present value
+Future value
+Net present value
+Expected return
+Arithmetic average
+Mean deviation
+Five number summary
+Lower fence
+Upper fence
+Whisker
+Skewed distribution
+Symmetric distribution
+Bimodal
+Unimodal
+Multimodal
+Grouped data
+Ungrouped data
+Raw data
+Ordinal data
+Nominal data
+Interval data
+Ratio data
+Primary data
+Secondary data
+Data point
+Sample size
+Random sampling
+Stratified sampling
+Systematic sampling
+Cluster sampling
+Convenience sampling
+Sampling error
+Standard error
+Test statistic
+Significance level
+Type I error
+Type II error
+Power of a test
+One tailed test
+Two tailed test
+Alternative hypothesis
+ANOVA|analysis of variance
+F test
+Chi square test
+Student t distribution|t distribution
+Chi square distribution
+F distribution
+Exponential distribution
+Geometric distribution
+Hypergeometric distribution
+Negative binomial distribution
+Bernoulli distribution
+Gamma distribution
+Beta distribution
+Log normal distribution
+Cauchy distribution
+Multinomial distribution
+Joint distribution
+Marginal distribution
+Conditional distribution
+Probability mass function
+Cumulative distribution function
+Moment generating function
+Characteristic function
+Mean squared error
+Correlation coefficient
+Pearson correlation
+Spearman rank correlation
+No correlation
+Causation
+Residual
+Residual plot
+Least squares regression
+Multiple regression
+Logistic regression
+Time series
+Moving average
+Seasonal variation
+Index number
+Weighted index
+Bayesian inference
+Prior probability
+Posterior probability
+Likelihood function
+Maximum likelihood estimation
+Estimator
+Unbiased estimator
+Point estimate
+Interval estimate
+Bootstrap
+Permutation test
+Experimental probability
+Theoretical probability
+Empirical probability
+Relative frequency probability
+Complementary event
+Exhaustive events
+Equally likely
+Fair
+Probability scale
+Sample point
+Addition rule
+Multiplication rule
+Fundamental counting principle
+Combinations with repetition
+Stars and bars
+Inclusion exclusion principle
+Derangement
+Multinomial theorem
+Vandermonde identity
+Hockey stick identity
+Choose
+N choose k
+Arrangements
+Selections
+Factorial notation
+Double factorial
+Subfactorial
+Gamma
+Beta function
+Bessel function
+Legendre polynomial
+Chebyshev polynomial
+Hermite polynomial
+Orthogonal polynomials
+Special functions
+Hypergeometric function
+Dirac delta function
+Heaviside step function
+Indicator function
+Characteristic function of a set
+Sign function|signum function
+Absolute value function
+Reciprocal function
+Square root function
+Cube root function
+Constant function
+Zero function
+Polynomial function
+Power function
+Root function
+Bounded function
+Unbounded
+Convex function
+Concave function
+Smooth function
+Analytic
+Continuous everywhere
+Nowhere differentiable
+Weierstrass function
+Dirichlet function
+Cantor function
+Inverse image
+Domain restriction
+Many to one
+One to many
+Many to many
+Vertical line test
+Horizontal line test
+Transformations of graphs
+Graph translation
+Graph reflection
+Stretch factor
+Parent function
+Family of curves
+Repeated root|double root
+Multiplicity
+Sum of roots
+Product of roots
+Vieta formulas|vietas formulas
+Factor by grouping
+Difference of cubes
+Sum of cubes
+Perfect square trinomial
+Cubic formula
+Quartic formula
+Abel Ruffini theorem
+Galois group
+Field extension
+Splitting field
+Algebraic closure
+Polynomial ring
+Irreducible polynomial
+Eisenstein criterion
+Gaussian elimination method
+Back substitution
+Reduced row echelon form
+Pivot
+Free variable
+Consistent system
+Inconsistent system
+Dependent system
+Unique solution
+No solution
+Linear equation in two variables
+Graphing method
+Substitution method
+Matrix method
+Inverse matrix method
+Simultaneous linear equations
+Strict inequality
+Feasible region
+Objective function
+Constraint
+Optimal solution
+Integer programming
+Convex optimization
+Lagrangian
+Dual problem
+Duality theorem
+Minimax
+Nash equilibrium
+Zero sum game
+Prisoners dilemma
+Payoff matrix
+Dominant strategy
+Mixed strategy
+Saddle point of a game
+Decision tree
+Expected utility
+Utility function
+Voting theory
+Fair division
+Cake cutting
+Knapsack problem
+Bin packing
+Scheduling
+Network flow
+Max flow min cut
+Matching
+Hall's marriage theorem|halls marriage theorem
+Stable marriage problem
+Hamiltonian cycle
+Eulerian circuit
+Handshaking lemma
+Isomorphic graphs
+Subgraph
+Connected graph
+Weighted graph
+Directed edge
+Arc of a graph
+Adjacency list
+Incidence matrix
+Forest
+Path graph
+Cycle graph
+Wheel graph
+Petersen graph
+Planar
+Kuratowski theorem
+Map colouring
+Chromatic polynomial
+Clique
+Independent set
+Vertex cover
+Dominating set
+Graph isomorphism
+Turan theorem
+Hyperbolic sine
+Reciprocal identities
+Factor pairs
 
 [drop]
 

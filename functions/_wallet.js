@@ -6,8 +6,10 @@
  *   wallets/{uid}   balance (whole mangos), owned { item id: time got, ms }, recent [last 40 ledger lines, newest last:
  *                   { t, d (change in mangos), b (balance after), w (why), r (ref) }], notices [gifts not yet seen:
  *                   { id, t, from, what, note, got, refund }], reqs { request id: time } (the last 30, so a request
- *                   sent twice is done once), created, updated
- *   ledger/{id}     one row per change, never edited: uid, t, d, b, w, r, kind (emeralds | buy | chest | gift-out |
+ *                   sent twice is done once), rolls [the last 30 drops this player opened for themselves: { i: id, t,
+ *                   p: drop id, n: item id, d: 1 for a duplicate, f: mangos that duplicate paid back, x: 1 when it can't
+ *                   be rerolled (any more) }], rr (the month of the last reroll, 202612; 0: never), created, updated
+ *   ledger/{id}     one row per change, never edited: uid, t, d, b, w, r, kind (emeralds | buy | chest | reroll | gift-out |
  *                   gift-in | refund | reversal (mangos taken back for a Stripe refund or chargeback, or returned when
  *                   the chargeback is won))
  *   wallets/{uid}.lim  { m: [minute, changes], gd: [day, gifts sent], gr: [day, gifts received] }: the rate limits
@@ -21,8 +23,15 @@
  * Firestore says another request changed the same wallet first, so double clicks and concurrent requests can't
  * overspend or pay twice. Emeralds come only from the Stripe webhook (creditEmeralds), once per Checkout session.
  *
- * The numbers (prices, packs, chest odds, emerald packs) are in _catalog.js, generated from the browser files by
+ * Every look is won by chance: what is sold is a drop (a chest), which gives one random item from its pool at the RARITY odds
+ * (cosmetics.js, Drops). No item can be bought or gifted on its own ('item:<id>' is refused: 409 chance). Once a calendar
+ * month (UTC), never saved up, a player may reroll one drop they bought in the last 30 days (walletReroll).
+ *
+ * The numbers (prices, drops, their odds, emerald packs) are in _catalog.js, generated from the browser files by
  * e63334287a3deaa3/shop/tools/server-data.js; the captains are in _captains.js, generated from miles.js the same way.
+ * Prices an owner has changed on the admin page's Pricing tab (live prices, functions/_prices.js) are charged instead of
+ * the catalogue's, and sent with every wallet state (prices) so the pages show them. A buy or gift may say the price the
+ * page showed (expect, whole mangos): if the price has gone up since, nothing is charged (409 price, with the new prices).
  * Captains are never charged, own everything and are never paid refunds or rewards. While wallet.js's
  * PAYMENTS.enabled is false (CATALOG.PUBLIC), only captains may use any of this: the live captains' preview.
  */
@@ -30,12 +39,15 @@ import { DOCS, FS, googleToken, googleUser, json, cors, readBody, underLimit, st
 import { CATALOG } from './_catalog.js';
 import { OWNERS } from './_captains.js';
 import { NAMEFILTER } from './_namefilter.js';
+import { livePrices, currentPrices, DROPS, RARITIES, dropCost, dropRefund, tycoonCost } from './_prices.js';
 
 export { CATALOG };
 export const MPE = CATALOG.MANGOS_PER_EMERALD;
-const RECENT_MAX = 40, NOTICE_MAX = 20, REQ_MAX = 30, MAX_BAL = 1e12;
+const RECENT_MAX = 40, NOTICE_MAX = 20, REQ_MAX = 30, ROLL_MAX = 30, MAX_BAL = 1e12;
+// A drop can be rerolled for this many days after it was opened.
+export const REROLL_DAYS = 30;
 // Rate limits, kept in the wallet document and checked inside the same transaction (no extra reads or writes):
-// changes a minute per player (buy, chest, gift, seen), gifts sent a day (captains have their own cap), gifts one
+// changes a minute per player (buy, chest, reroll, gift, seen), gifts sent a day (captains have their own cap), gifts one
 // player can receive a day, and plain calls a minute per player per Cloudflare instance (reads included).
 export const LIMITS = { perMinute: 20, giftsPerDay: 30, captainGiftsPerDay: 200, receivedPerDay: 40, callsPerMinute: 120 };
 const MINUTE = 60000, DAY = 86400000, BODY_MAX = 4096;
@@ -75,15 +87,35 @@ export function dec(v) {
 export function decFields(f) { const o = {}; for (const k of Object.keys(f || {})) o[k] = dec(f[k]); return o; }
 
 // ---------- The catalogue ----------
-const ITEMS = CATALOG.ITEMS, PRICE = CATALOG.PRICE;
+// ITEMS[id] = [rarity, kind, name, give ('' or 'free' / 'earned' / 'exclusive': never sold), price in whole mangos (the
+// price book: what the real game that inspired its game charges), 1 when it is only on the back end (not on sale yet),
+// price-book row, 'game:slot' when a game's drops can give it].
+const ITEMS = CATALOG.ITEMS;
 export function itemName(id) { return has(ITEMS, id) ? ITEMS[id][2] : id; }
-// A pack by id, or one item on its own as 'item:<id>' at its rarity's price (items a game gives itself aren't sold).
-export function pack(id) {
-  id = String(id || '');
-  if (has(CATALOG.PACKS, id)) return Object.assign({ id }, CATALOG.PACKS[id]);
-  const m = /^item:(.{1,80})$/.exec(id), it = m && has(ITEMS, m[1]) ? ITEMS[m[1]] : null;
-  if (!it || it[3]) return null;
-  return { id, kind: 'one', name: it[2], price: PRICE[it[0]], contents: { items: [m[1]] } };
+// What is sold: one drop, or 5 or 10 of it at once, by the ids cosmetics.js uses ('draw-1', 'drop:boostball',
+// 'drop:boostball:decal*5'). O: the live price changes (livePrices; null or left out: the catalogue's prices). Anything else
+// is null: no item is sold on its own. -> { id, kind, name, price, refund (for each item already owned), draws, drop }
+export function pack(id, O) {
+  id = String(id || '').slice(0, 80);
+  const m = /^(draw)-(\d+)$/.exec(id) || /^(drop:[a-z0-9-]+(?::[a-z0-9]+)?)(?:\*(\d+))?$/.exec(id), n = m ? Number(m[2] || 1) : 0;
+  if (!m || !has(DROPS, m[1]) || CATALOG.DROP_COUNTS.indexOf(n) < 0 || packId(m[1], n) !== id) return null;
+  const d = DROPS[m[1]], one = dropCost(O, d);
+  return { id, kind: 'draws', name: n > 1 ? n + ' × ' + d.name : d.name, price: n * one, refund: dropRefund(one), draws: n, drop: d };
+}
+export function packId(dropId, n) { return dropId === 'draw' ? 'draw-' + n : dropId + (n > 1 ? '*' + n : ''); }
+// Why something that isn't a pack can't be had.
+function noPack(what, gift) {
+  what = String(what || '');
+  if (/^item:/.test(what)) return new WErr(409, 'chance', 'Looks can’t be picked one by one: they come from chests and drops.');
+  if (/^emeralds[-_]/.test(what)) return new WErr(400, 'money', gift ? 'Emeralds and mangos can’t be gifted.' : 'Emeralds are bought with Buy emeralds.');
+  return new WErr(400, 'unknown', 'Unknown item.');
+}
+// The price the page showed (expect, whole mangos, optional): a price that has gone up since (an owner changed it on the
+// admin page) charges nothing and sends the page the prices now in force. A lower price is simply charged.
+function checkExpect(expect, price) {
+  if (expect === undefined || expect === null) return;
+  if (!int(expect) || expect < 0) throw new WErr(400, 'bad', 'Bad request.');
+  if (price > expect) throw new WErr(409, 'price', 'The price just changed. Check the new price and try again.', { price, prices: currentPrices() });
 }
 
 // ---------- Chest rolls: crypto randomness, the same unbiased roll as cosmetics.js ----------
@@ -96,31 +128,40 @@ export function below(next, n) {
   do { x = next(); } while (x >= lim);
   return x % n;
 }
-const BY_RARITY = {};
-CATALOG.RARITY.forEach(r => { BY_RARITY[r.id] = Object.keys(ITEMS).filter(id => ITEMS[id][1] === 's' && ITEMS[id][0] === r.id); });
-export function roll(next) {
-  const r = below(next, CATALOG.RARITY_TOTAL); let acc = 0, rar = CATALOG.RARITY[CATALOG.RARITY.length - 1];
-  for (const x of CATALOG.RARITY) { acc += x.w; if (r < acc) { rar = x; break; } }
-  const list = BY_RARITY[rar.id];
-  return { rarity: rar.id, skin: list[below(next, list.length)] };
+// One roll of a drop: { rarity, item } at the RARITY weights of the rarities its pool has, then one item of that rarity, all
+// equally likely. not: an item it may not give (a reroll never gives back what was handed in).
+export function roll(next, d, not) {
+  const groups = RARITIES.map(r => [r, (d.groups[r] || []).filter(id => id !== not)]).filter(g => g[1].length);
+  const w = {}; CATALOG.RARITY.forEach(r => { w[r.id] = r.w; });
+  const r = below(next, groups.reduce((t, g) => t + w[g[0]], 0)); let acc = 0, hit = groups[groups.length - 1];
+  for (const g of groups) { acc += w[g[0]]; if (r < acc) { hit = g; break; } }
+  return { rarity: hit[0], item: hit[1][below(next, hit[1].length)] };
 }
-// Put what a pack holds into `owned` (opening chests here). -> { got: { skins, acc, items, draws }, dups, refund }
+// Roll what a pack holds into `owned`. -> { got: { draws: [{ rarity, item, dup }] }, dups, refund }
 export function fill(owned, p, next, now) {
-  const got = { skins: [], acc: [], items: [], draws: [] }; let dups = 0;
-  for (const id of p.contents.items || []) {
-    if (owned[id]) { dups++; continue; }
-    owned[id] = now; (ITEMS[id][1] === 's' ? got.skins : ITEMS[id][1] === 'a' ? got.acc : got.items).push(id);
+  const draws = []; let dups = 0;
+  for (let i = 0; i < p.draws; i++) {
+    const r = roll(next, p.drop), dup = has(owned, r.item);
+    if (dup) dups++; else owned[r.item] = now;
+    draws.push({ rarity: r.rarity, item: r.item, dup });
   }
-  for (let i = 0; i < (p.contents.draws || 0); i++) {
-    const r = roll(next), dup = !!owned[r.skin];
-    if (dup) dups++; else owned[r.skin] = now;
-    got.draws.push({ rarity: r.rarity, skin: r.skin, dup });
-  }
-  return { got, dups, refund: dups * CATALOG.DUP_REFUND };
+  return { got: { draws }, dups, refund: dups * p.refund };
 }
 
 // ---------- The wallet document ----------
-function blank(now) { return { balance: 0, owned: {}, recent: [], notices: [], reqs: {}, lim: {}, created: now, updated: now }; }
+function blank(now) { return { balance: 0, owned: {}, recent: [], notices: [], grants: [], reqs: {}, lim: {}, rolls: [], rr: 0, created: now, updated: now }; }
+// Rerolls: the drops a player opened for themselves (never gifts), and the month (UTC, as 202612) of their last reroll.
+const month = now => { const d = new Date(now); return d.getUTCFullYear() * 100 + d.getUTCMonth() + 1; };
+const nextMonth = now => { const d = new Date(now); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1); };
+function okRoll(r) { return !!(r && typeof r === 'object' && typeof r.i === 'string' && REQ_RE.test(r.i) && int(r.t) && typeof r.p === 'string' && typeof r.n === 'string' && r.n.length <= 80 && int(r.f) && r.f >= 0); }
+function canReroll(r, now) { return !r.x && now - r.t < REROLL_DAYS * DAY && has(DROPS, r.p); }
+// left: how many rerolls this player has now (never more than one, whatever was unused before; captains always one, since
+// they are never charged and are only trying it out). next: when the next one comes.
+function rerollView(w, uid, now) { return { left: isCaptain(uid) || w.rr !== month(now) ? 1 : 0, next: nextMonth(now) }; }
+function keepRolls(w, p, got, now) {
+  for (const x of got.draws) { const r = { i: newId(), t: now, p: p.drop.id, n: x.item, d: x.dup ? 1 : 0, f: x.back || 0, x: 0 }; x.roll = r.i; delete x.back; w.rolls.push(r); }
+  w.rolls = w.rolls.slice(-ROLL_MAX);
+}
 // Counts one more against a limit kept in w.lim[key] (per span of time); refuses with 429 once max is reached.
 function limit(w, key, now, span, max, reason, message) {
   const slot = Math.floor(now / span), c = w.lim[key], n = c && c[0] === slot ? c[1] : 0;
@@ -144,6 +185,9 @@ function clean(d, now) {
   if (Array.isArray(d.recent)) w.recent = d.recent.filter(x => x && int(x.t)).slice(-RECENT_MAX);
   if (Array.isArray(d.notices)) w.notices = d.notices.filter(x => x && typeof x.id === 'string').slice(-NOTICE_MAX);
   if (d.reqs && typeof d.reqs === 'object') for (const k of Object.keys(d.reqs)) if (REQ_RE.test(k) && int(d.reqs[k])) w.reqs[k] = d.reqs[k];
+  if (Array.isArray(d.grants)) w.grants = d.grants.filter(okGrant).slice(-GRANTS_MAX);
+  if (Array.isArray(d.rolls)) w.rolls = d.rolls.filter(okRoll).slice(-ROLL_MAX);
+  if (int(d.rr)) w.rr = d.rr;
   if (int(d.created)) w.created = d.created;
   return w;
 }
@@ -202,11 +246,12 @@ function seenReq(w, req, now) {
   const ks = Object.keys(w.reqs).sort((a, b) => w.reqs[b] - w.reqs[a]);
   for (const k of ks.slice(REQ_MAX)) delete w.reqs[k];
 }
-// What the page is told: never reqs, never anything about another player.
+// What the page is told: never reqs, never anything about another player. prices: the live price changes in force (null:
+// the catalogue's prices), for the page's own price labels (cosmetics.js setPrices).
 export function view(w, uid, env) {
-  w = w || blank(Date.now());
-  return { balance: w.balance, captain: isCaptain(uid), owned: Object.keys(w.owned), notices: w.notices,
-    recent: w.recent.map(l => [l.t, l.d, l.b, l.w, l.r]), mangosPerEmerald: MPE, test: testMode(env), public: !!CATALOG.PUBLIC };
+  const now = Date.now(); w = w || blank(now);
+  return { balance: w.balance, captain: isCaptain(uid), owned: Object.keys(w.owned), notices: w.notices, grants: w.grants || [],
+    recent: w.recent.map(l => [l.t, l.d, l.b, l.w, l.r]), rolls: w.rolls.map(r => [r.i, r.t, r.p, r.n, r.d ? 1 : 0, r.f, canReroll(r, now) ? 1 : 0]), reroll: rerollView(w, uid, now), mangosPerEmerald: MPE, test: testMode(env), public: !!CATALOG.PUBLIC, prices: currentPrices() };
 }
 
 // ---------- Firestore REST, with transactions ----------
@@ -253,25 +298,25 @@ export async function walletGet(env, user) {
   return view(w, user.uid, env);
 }
 
-// Buy a pack, one item ('item:<id>') or chests ('draw-1', 'draw-5', 'draw-10'), for yourself.
+// Buy a drop (what: a pack id, see pack()), for yourself: it is rolled here, and each roll is kept for a reroll.
 export async function walletBuy(env, user, body, next) {
-  const p = pack(body.what);
-  if (!p) throw new WErr(400, /^emeralds[-_]/.test(String(body.what || '')) ? 'money' : 'unknown', /^emeralds[-_]/.test(String(body.what || '')) ? 'Emeralds are bought with Buy emeralds.' : 'Unknown item.');
+  const p = pack(body.what, await livePrices(env));
+  if (!p) throw noPack(body.what);
   const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  if (!cap) checkExpect(body.expect, p.price);
   next = next || cryptoNext();
   return transact(env, async get => {
     const now = Date.now(), writes = [];
     const w = clean(await get(docPath('wallets', user.uid)), now) || blank(now);
     seenReq(w, req, now);
     busy(w, now); notNegative(w);
-    const items = p.contents.items || [];
-    if (!p.contents.draws && (cap || items.every(id => w.owned[id]))) throw new WErr(409, 'owned', p.kind === 'one' ? 'You already own this.' : 'You already own everything in this pack.');
     const price = cap ? 0 : p.price;
     if (w.balance < price) throw new WErr(402, 'funds', 'Not enough emeralds yet.', { need: price - w.balance, balance: w.balance });
     w.balance -= price;
     const f = fill(w.owned, p, next, now), refund = cap ? 0 : f.refund;
-    const kind = p.contents.draws ? 'chest' : 'buy';
-    line(w, user.uid, now, -price, (cap ? 'Free (captain): ' : 'Bought ') + p.name, p.id, kind, writes);
+    if (!cap) f.got.draws.forEach(x => { if (x.dup) x.back = p.refund; });
+    keepRolls(w, p, f.got, now);
+    line(w, user.uid, now, -price, (cap ? 'Free (captain): ' : 'Bought ') + p.name, p.id, 'chest', writes);
     if (refund) { w.balance += refund; line(w, user.uid, now, refund, f.dups === 1 ? 'Back for a duplicate' : 'Back for ' + f.dups + ' duplicates', p.id, 'refund', writes); }
     w.updated = now;
     writes.unshift(put(docPath('wallets', user.uid), w));
@@ -280,21 +325,60 @@ export async function walletBuy(env, user, body, next) {
 }
 export function walletChest(env, user, body, next) {
   const n = typeof body.n === 'number' || typeof body.n === 'string' ? Number(body.n) : NaN;   // not true, [5] or {}
-  if (n !== 1 && n !== 5 && n !== 10) return Promise.reject(new WErr(400, 'bad', 'Chests come in 1, 5 or 10.'));
-  return walletBuy(env, user, { what: 'draw-' + n, req: body.req }, next);
+  if (CATALOG.DROP_COUNTS.indexOf(n) < 0) return Promise.reject(new WErr(400, 'bad', 'Chests come in 1, 5 or 10.'));
+  return walletBuy(env, user, { what: 'draw-' + n, req: body.req, expect: body.expect }, next);
 }
 
-// Send an item, pack or chests to another player: the sender pays the same price, the recipient gets it (a chest is
-// opened for them here) and a notice. The recipient must have a wallet (opened the shop signed in with Google once).
+// The monthly reroll (body.id: one of the wallet's rolls): what that roll gave goes back (the item, or the mangos a
+// duplicate paid) and the same drop is rolled again, at the same odds, never giving the same item back. Free. One a calendar
+// month (UTC), never saved up; only a drop this player bought, in the last REROLL_DAYS days, and never one already rerolled.
+export async function walletReroll(env, user, body, next) {
+  const id = typeof body.id === 'string' ? body.id : '', O = await livePrices(env);
+  if (!REQ_RE.test(id)) throw new WErr(400, 'bad', 'Bad request.');
+  const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  next = next || cryptoNext();
+  return transact(env, async get => {
+    const now = Date.now(), writes = [], gone = () => new WErr(409, 'gone', 'That one can’t be rerolled any more.');
+    const w = clean(await get(docPath('wallets', user.uid)), now);
+    if (!w) throw gone();
+    seenReq(w, req, now);
+    busy(w, now); notNegative(w);
+    const old = w.rolls.find(r => r.i === id);
+    if (!old || !canReroll(old, now)) throw gone();
+    if (!rerollView(w, user.uid, now).left) throw new WErr(409, 'used', 'You’ve used this month’s reroll. The next one comes on the 1st.', { next: nextMonth(now) });
+    const p = pack(packId(old.p, 1), O);
+    // What it gave goes back first: a duplicate's mangos, or the item itself.
+    if (old.d) {
+      if (w.balance < old.f) throw new WErr(402, 'funds', 'That duplicate paid mangos back, and they have to go back before a reroll.', { need: old.f - w.balance, balance: w.balance });
+      if (old.f) { w.balance -= old.f; line(w, user.uid, now, -old.f, 'Duplicate given back for a reroll', old.p, 'reroll', writes); }
+    } else delete w.owned[old.n];
+    const r = roll(next, p.drop, old.n), dup = has(w.owned, r.item), refund = dup && !cap ? p.refund : 0;
+    if (!dup) w.owned[r.item] = now;
+    line(w, user.uid, now, 0, 'Reroll: ' + itemName(old.n) + ' to ' + itemName(r.item), old.p, 'reroll', writes);
+    if (refund) { w.balance += refund; line(w, user.uid, now, refund, 'Back for a duplicate', old.p, 'refund', writes); }
+    const got = { draws: [{ rarity: r.rarity, item: r.item, dup, back: refund }] };
+    w.rolls = w.rolls.filter(x => x !== old);
+    keepRolls(w, p, got, now);
+    w.rolls[w.rolls.length - 1].x = 1;                 // a reroll is final
+    if (!cap) w.rr = month(now);
+    w.updated = now;
+    writes.unshift(put(docPath('wallets', user.uid), w));
+    return { writes, result: { ok: true, from: old.n, pack: p.id, got, refund, balance: w.balance, state: view(w, user.uid, env) } };
+  });
+}
+
+// Send a drop to another player: the sender pays the same price, and it is rolled for the recipient here, with a notice.
+// (A gift can't be rerolled: only what a player bought can.) The recipient must have a wallet (opened the shop signed in with Google once).
 export async function walletGift(env, user, body, next) {
   const to = typeof body.to === 'string' ? body.to : '', what = String(body.what || '');
   if (!UID_RE.test(to)) throw new WErr(400, 'recipient', 'Pick who to send it to.');
   if (to === user.uid) throw new WErr(400, 'self', 'You can’t send a gift to yourself.');
-  const p = pack(what);
-  if (!p) throw new WErr(400, /^emeralds[-_]/.test(what) ? 'money' : 'unknown', /^emeralds[-_]/.test(what) ? 'Emeralds and mangos can’t be gifted.' : 'Unknown item.');
+  const p = pack(what, await livePrices(env));
+  if (!p) throw noPack(what, true);
   if (isCaptain(to)) throw new WErr(409, 'captain', 'Captains already own everything.');
   const note = cleanNote(body.note), from = nameClean(cleanText(body.fromName, 14)) || 'A player', toName = nameClean(cleanText(body.toName, 14)) || 'a player';
   const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  if (!cap) checkExpect(body.expect, p.price);
   next = next || cryptoNext();
   return transact(env, async get => {
     const now = Date.now(), writes = [];
@@ -305,8 +389,6 @@ export async function walletGift(env, user, body, next) {
     busy(w, now); notNegative(w);
     limit(w, 'gd', now, DAY, cap ? LIMITS.captainGiftsPerDay : LIMITS.giftsPerDay, 'gifts', 'That’s the most gifts you can send today. Try again tomorrow.');
     limit(r, 'gr', now, DAY, LIMITS.receivedPerDay, 'inbox', toName + ' has had a lot of gifts today. Try again tomorrow.');
-    const its = p.contents.items || [];
-    if (!p.contents.draws && its.length && its.every(id => r.owned[id])) throw new WErr(409, 'owned', toName + (p.kind === 'one' ? ' already has this.' : ' already has everything in this pack.'));
     const price = cap ? 0 : p.price;
     if (w.balance < price) throw new WErr(402, 'funds', 'Not enough emeralds yet.', { need: price - w.balance, balance: w.balance });
     w.balance -= price;
@@ -352,7 +434,13 @@ export async function creditEmeralds(env, s, at) {
   const uid = String(md.uid || '');
   if (!E || !/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'not an emerald pack' };
   if (md.kind !== 'emeralds' || !UID_RE.test(uid)) return recordUnclaimed(env, s, at, 'not from our checkout');
-  const paidOk = s.amount_total === E.cents && String(s.currency || '').toLowerCase() === E.currency;
+  // Exactly the pack's price must have been paid, in its own currency (dollars). With Stripe's Adaptive Pricing a player
+  // abroad pays in their own currency: a session made since 30 March 2025 still has our amount and currency at the top
+  // (theirs is in presentment_details), but an older Stripe API version shows theirs at the top and ours in
+  // currency_conversion. Either shape counts; anything else is a mismatch and credits nothing.
+  const lc = (x) => String(x || '').toLowerCase(), cc = s.currency_conversion;
+  const paidOk = (s.amount_total === E.cents && lc(s.currency) === E.currency) ||
+    (!!cc && typeof cc === 'object' && cc.amount_total === E.cents && lc(cc.source_currency) === E.currency);
   return transact(env, async get => {
     const op = docPath('orders', s.id);
     if (await get(op)) return { writes: [], result: { already: true } };
@@ -407,9 +495,14 @@ export async function reverseEmeralds(env, ev, at, fetchFn) {
     const order = (await get(op)) || { uid, sku, kind: 'emeralds', status: 'reversed', mangos: 0, created: at, pi,
       amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || '') };
     order.clawed = int(order.clawed) ? order.clawed : 0;
-    if (!isDispute) order.refunded = Math.max(int(order.refunded) ? order.refunded : 0, int(o.amount_refunded) ? o.amount_refunded : 0);
+    if (!isDispute) {
+      order.refunded = Math.max(int(order.refunded) ? order.refunded : 0, int(o.amount_refunded) ? o.amount_refunded : 0);
+      // The share is worked out against the charge's own total, which is in the same currency as amount_refunded (a player
+      // abroad may have paid in their own currency; see creditEmeralds). The session's amount is the fallback.
+      if (int(o.amount) && o.amount > 0) order.charged = o.amount;
+    }
     else if (!int(order.disputeAt) || evAt >= order.disputeAt) { order.dispute = String(o.status || 'needs_response').slice(0, 30); order.disputeAt = evAt; }
-    const m = int(order.mangos) && order.mangos > 0 ? order.mangos : 0, amt = int(order.amount) && order.amount > 0 ? order.amount : 0;
+    const m = int(order.mangos) && order.mangos > 0 ? order.mangos : 0, amt = int(order.charged) && order.charged > 0 ? order.charged : int(order.amount) && order.amount > 0 ? order.amount : 0;
     const disputed = !!order.dispute && DISPUTE_FREE.indexOf(order.dispute) < 0;
     const share = disputed ? m : amt ? Math.min(m, Math.ceil(m * Math.min(order.refunded || 0, amt) / amt)) : 0;
     const delta = share - order.clawed;
@@ -426,6 +519,74 @@ export async function reverseEmeralds(env, ev, at, fetchFn) {
   });
 }
 
+// ---------- Tycoon perks (Heartwood, Motherlode, Gearhead) ----------
+// The tycoon games sell two kinds of thing for mangos (numbers in e63334287a3deaa3/tycoon-shop.js, copied into
+// CATALOG.TYCOON by server-data.js):
+//   passes    bought once and kept, like a Roblox game pass: owned['ty:<game>:<id>'] = time bought.
+//   products  bought as often as wanted, like a Roblox developer product (cash, timed boosts): each purchase adds a
+//             grant { id, g: game, k: product id, t } to wallets/{uid}.grants. The game applies a grant once (it keeps the
+//             ids it has applied in its own save) and then claims it, which removes it here. Until claimed it stays, so
+//             a purchase made just before a tab closed is still delivered next time. At most GRANTS_PER_GAME waiting
+//             per game; a buy past that is refused until the game has claimed them.
+// Captains are never charged (the same as everywhere in the wallet), but get exactly what they buy, so the games can be
+// tried out as players will see them.
+const TY = CATALOG.TYCOON || { GAMES: {}, PASSES: {}, PRODUCTS: {} };
+const GRANTS_MAX = 60, GRANTS_PER_GAME = 20, GRANT_ID_RE = /^[a-z0-9]{8,40}$/;
+function okGrant(x) { return !!(x && typeof x === 'object' && typeof x.id === 'string' && GRANT_ID_RE.test(x.id) && has(TY.GAMES, x.g) && typeof x.k === 'string' && int(x.t)); }
+// O: the live price changes (livePrices; null or left out: the catalogue's prices).
+export function tycoonItem(game, what, O) {
+  game = String(game || ''); what = String(what || '');
+  if (!has(TY.GAMES, game)) return null;
+  const passes = has(TY.PASSES, game) ? TY.PASSES[game] : {};
+  const pass = has(passes, what) ? passes[what] : null;
+  if (pass && int(pass.price) && pass.price >= 0) return { kind: 'pass', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + pass.name, price: tycoonCost(O, game, what, 'pass', pass.price) };
+  const prod = has(TY.PRODUCTS, what) ? TY.PRODUCTS[what] : null;
+  if (prod && int(prod.price) && prod.price >= 0) return { kind: 'product', game, id: what, key: 'ty:' + game + ':' + what, name: TY.GAMES[game] + ': ' + prod.name, price: tycoonCost(O, game, what, 'product', prod.price) };
+  return null;
+}
+// POST /api/wallet/tycoon  { game, what, req }  buys a pass or product; { game, claim: [grant ids] } claims grants.
+export async function walletTycoon(env, user, body) {
+  const game = String(body.game || '');
+  if (!has(TY.GAMES, game)) throw new WErr(400, 'unknown', 'Unknown game.');
+  if (body.claim !== undefined) {
+    const ids = Array.isArray(body.claim) ? body.claim.filter(x => typeof x === 'string' && GRANT_ID_RE.test(x)).slice(0, GRANTS_MAX) : null;
+    if (!ids || !ids.length) throw new WErr(400, 'bad', 'Bad request.');
+    return transact(env, async get => {
+      const now = Date.now();
+      const w = clean(await get(docPath('wallets', user.uid)), now);
+      if (!w) return { writes: [], result: { ok: true, claimed: 0, state: view(null, user.uid, env) } };
+      const before = w.grants.length;
+      w.grants = w.grants.filter(x => !(x.g === game && ids.indexOf(x.id) >= 0));
+      const claimed = before - w.grants.length;
+      if (!claimed) return { writes: [], result: { ok: true, claimed: 0, state: view(w, user.uid, env) } };
+      w.updated = now;
+      return { writes: [put(docPath('wallets', user.uid), w)], result: { ok: true, claimed, state: view(w, user.uid, env) } };
+    });
+  }
+  const it = tycoonItem(game, body.what, await livePrices(env));
+  if (!it) throw new WErr(400, 'unknown', 'Unknown item.');
+  const cap = isCaptain(user.uid), req = body.req ? String(body.req) : '';
+  if (!cap) checkExpect(body.expect, it.price);
+  return transact(env, async get => {
+    const now = Date.now(), writes = [];
+    const w = clean(await get(docPath('wallets', user.uid)), now) || blank(now);
+    seenReq(w, req, now);
+    busy(w, now); notNegative(w);
+    if (it.kind === 'pass' && w.owned[it.key]) throw new WErr(409, 'owned', 'You already own this.');
+    if (it.kind === 'product' && w.grants.filter(x => x.g === game).length >= GRANTS_PER_GAME) throw new WErr(409, 'backlog', 'Open the game to collect what you already bought first.');
+    const price = cap ? 0 : it.price;
+    if (w.balance < price) throw new WErr(402, 'funds', 'Not enough emeralds yet.', { need: price - w.balance, balance: w.balance });
+    w.balance -= price;
+    let grant = null;
+    if (it.kind === 'pass') w.owned[it.key] = now;
+    else { grant = { id: newId(), g: game, k: it.id, t: now }; w.grants.push(grant); w.grants = w.grants.slice(-GRANTS_MAX); }
+    line(w, user.uid, now, -price, (cap ? 'Free (captain): ' : 'Bought ') + it.name, it.key, 'buy', writes);
+    w.updated = now;
+    writes.unshift(put(docPath('wallets', user.uid), w));
+    return { writes, result: { ok: true, what: it.id, kind: it.kind, spent: price, grant, balance: w.balance, state: view(w, user.uid, env) } };
+  });
+}
+
 // ---------- HTTP ----------
 // Every wallet endpoint: the same verified Google sign-in the shop uses, then the preview / public check.
 export function endpoint(fn) {
@@ -436,6 +597,8 @@ export function endpoint(fn) {
     if (!user) return json({ error: 'Buying needs a Google sign-in.', reason: 'signin' }, 401, h);
     if (!allowed(user.uid)) return json({ error: 'The shop isn’t open yet.', reason: 'closed' }, 403, h);
     if (!underLimit('w:' + user.uid, LIMITS.callsPerMinute)) return json({ error: 'That’s a lot of clicks. Wait a minute and try again.', reason: 'slow' }, 429, h);
+    // The live prices, so the state sent back (view) carries them. Without them nothing is sold (a price could be old).
+    try { await livePrices(env); } catch (e) { return json({ error: 'The shop is busy. Try again in a moment.', reason: 'busy' }, 503, h); }
     let body = {};
     if (request.method === 'POST') {
       const raw = await readBody(request, BODY_MAX);

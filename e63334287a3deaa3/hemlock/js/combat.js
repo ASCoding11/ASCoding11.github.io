@@ -1,5 +1,5 @@
 /*
- * Hemlock: fighting.
+ * Hunger Trials: fighting.
  *
  * A swing has three parts: windup, the cut itself, and recovery. During the cut the game sweeps the weapon's real
  * position (the same one that is drawn) through the air and checks it against each body's limbs. Nothing is hit unless
@@ -204,6 +204,7 @@
 
   // ------------------------------------------------------------------ a contact: who decides, and what each side does
   C.claim = function (att, tgt, cl) {
+    if (att.ai && att.isChar) { const s = HK.AI.softer(att, tgt); if (s < 1) { cl.dmg = Math.round(cl.dmg * s * 10) / 10; if (cl.cost) cl.cost *= s; } }      // (Easy bots)
     const M = HK.Match;
     // (where it struck, as seen from the one hit: across them to their right, up from their feet and ahead of them, and
     // the way it was going the same way, so the browser that decides the hit can find the spot on its own view of them,
@@ -223,7 +224,7 @@
       att.pending = att.pending || {};
       att.pending[cl.seq + ':' + cl.tid] = pred;
       C.outcome(att, cl, pred);
-      if (pred === 'hit') HK.emit('fx', 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
+      if (pred === 'hit') HK.emit('fx', 'hit', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       else HK.emit('fx', 'spark', cl.px, cl.py, cl.pz);
       if (pred === 'hit' && cl.kind === 'arrow') Rig.lodge(tgt, cl.seq + ':' + cl.tid, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       // (and the wound it leaves, where we see it go in, until their browser says where: net.js)
@@ -254,7 +255,7 @@
   // Decide what a contact does to v (who must be simulated here), apply it, and say what happened.
   C.resolve = function (v, cl) {
     if (!v.alive) return 'none';
-    if (v.isAnimal) { v.flashK = 1; HK.AI.hurtAnimal(v, cl); HK.emit('fx', 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz); return 'hit'; }
+    if (v.isAnimal) { v.flashK = 1; HK.AI.hurtAnimal(v, cl); HK.emit('fx', 'hit', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz); return 'hit'; }
     const a = v.act;
     let out = 'hit';
     if ((cl.kind === 'melee' || cl.kind === 'bite') && frontOf(v, cl.ax, cl.az)) {
@@ -294,7 +295,7 @@
         const kb = cl.kind === 'arrow' ? 0.8 : cl.heavy ? 3.6 : 2.2;
         v.vel.x -= ax / al * kb; v.vel.z -= az / al * kb;
       }
-      HK.emit('fx', out === 'break' ? 'spark' : 'blood', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
+      HK.emit('fx', out === 'break' ? 'spark' : 'hit', cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz);
       if (out === 'hit') HK.emit('sfx', 'hit', cl.px, cl.py, cl.pz);
     } else if (out === 'block' || out === 'parry') {
       C.guardKick(v, cl.px, cl.py, cl.pz, cl.dx, cl.dy, cl.dz, out === 'parry');

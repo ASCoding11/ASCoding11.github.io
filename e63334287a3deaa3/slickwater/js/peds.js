@@ -16,8 +16,7 @@
 
    Spawning follows the same rule as traffic (far when the spot is in view, near and hidden when it is not; out of
    view for `grace` seconds before removal). 'peds:spawn' and 'peds:despawn' (ped, info) report each one for tests.
-   Drawing is one InstancedMesh of boxes for every body part of everybody (and the phone a reporter holds up), plus
-   one for the reporters' markers. */
+   Drawing is js/crowd.js's (a body for each person here), plus one InstancedMesh for the reporters' markers. */
 (function () {
   'use strict';
   const SW = window.SW, C = SW.city, TP = SW.TUNING.peds, B = SW.TUNING.budget;
@@ -55,14 +54,14 @@
   const rect = { x0: 0, z0: 0, x1: 0, z1: 0 }, rect2 = { x0: 0, z0: 0, x1: 0, z1: 0 }, snap = { x: 0, z: 0, side: 0, d: 0 }, tmp = { x: 0, z: 0 };
   const info = { dist: 0, seen: false, off: 0, why: '' };
   const wit = [], crimes = [];
-  let crimeI = 0, spawnT = 0, filled = false, age = 0, idSeq = 1, sirenT = 0, colDirty = true, emitting = false;
+  let crimeI = 0, spawnT = 0, filled = false, age = 0, idSeq = 1, sirenT = 0, emitting = false;
 
   function ped() {
     return { id: 0, type: 'local', T: TYPES.local, pos: new THREE.Vector3(), vel: new THREE.Vector3(), yaw: 0, radius: A.radius, state: 'walk', t: 0,
       i: 0, j: 0, k: 0, dir: 1, off: A.keepRight, base: 1.3, brisk: 0, rejoin: false, ax: 0, az: 0, ni: 0, nj: 0, nk: 0, axis: 0, node: 0, cx: 0, cz: 0, chk: 0,
       tx: 0, tz: 0, threat: null, free: 0, fdx: 0, fdz: 0, dodge: 0, side: 1, y: 0, vy: 0, pitch: 0, spin: 0, arm: 0, crime: null, pending: null, ph: 0,
       hitT: -9, touch: 0, cool: 0, offT: 0, stuckT: 0, lx: 0, lz: 0,
-      px: 0, pz: 0, pyaw: 0, pph: 0, py: 0, ppitch: 0, parm: 0, cTop: null, cLegs: null, cSkin: null, cHair: null, cArm: null };
+      px: 0, pz: 0, pyaw: 0, pph: 0, py: 0, ppitch: 0, parm: 0, cTop: null, cLegs: null, cSkin: null, cHair: null, cArm: null, body: null, newLook: false };
   }
   const calm = (p) => p.state === 'walk' || p.state === 'wait' || p.state === 'cross' || p.state === 'aside';
 
@@ -171,17 +170,17 @@
       }
     }
     p.pos.x = nx; p.pos.z = nz;
-    C.resolveCircle(p.pos, p.radius);
+    C.resolveCircle(p.pos, p.radius, true);
     if (mode === 1 && C.surface(p.pos.x, p.pos.z) !== 'walk') { p.pos.x = x0; p.pos.z = z0; }
     const dx = p.pos.x - x0, dz = p.pos.z - z0, d = Math.sqrt(dx * dx + dz * dz);
     p.vel.x = dx / dt; p.vel.z = dz / dt;
     if (d > 1e-5) {
-      const run = SW.sat((d / dt - 2) / 2);
-      p.ph += d * Math.PI * 2 / (1.4 + run);
+      p.ph += d * Math.PI * 2 / cycle(d / dt);
       if (face) p.yaw = SW.dampAng(p.yaw, Math.atan2(dx, dz), 10, dt);
     }
     return d;
   }
+  const cycle = (speed) => 1.4 + SW.sat((speed - 2) / 2);          // m walked in a whole cycle of two steps
   function stand(p) { p.vel.x = 0; p.vel.z = 0; }
   function faceTo(p, x, z, dt) { const dx = x - p.pos.x, dz = z - p.pos.z; if (dx * dx + dz * dz > 0.01) p.yaw = SW.dampAng(p.yaw, Math.atan2(dx, dz), 8, dt); }
 
@@ -290,12 +289,12 @@
   }
   function tumble(p, dt) {
     p.vy -= A.gravity * dt; p.y += p.vy * dt; p.pitch += p.spin * dt;
-    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius);
+    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius, true);
     if (p.y <= 0 && p.vy < 0) { p.y = 0; p.pitch = -Math.PI / 2; p.ppitch = p.pitch; p.state = 'down'; p.t = A.lie + rnd() * A.lieVar; }
   }
   function down(p, dt) {
     const k = Math.exp(-5 * dt); p.vel.x *= k; p.vel.z *= k;
-    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius);
+    p.pos.x += p.vel.x * dt; p.pos.z += p.vel.z * dt; C.resolveCircle(p.pos, p.radius, true);
     p.t -= dt; if (p.t <= 0) { p.state = 'getup'; p.t = A.getUp; stand(p); }
   }
   function getup(p, dt) {
@@ -340,7 +339,7 @@
         } else {                                         // a slow or parked car: slide out of it sideways
           const s = ll < 0 ? -1 : 1, push = hw + p.radius - al; p.pos.x += -fz * s * push; p.pos.z += fx * s * push;
           if (p.state === 'cross' || p.state === 'walk') { const e = lf > -hl * 0.4 ? 1 : -1, w = p.base * 1.3 * dt; p.pos.x += fx * e * w; p.pos.z += fz * e * w; }   // and walk round its nearer end rather than push at its side
-          C.resolveCircle(p.pos, p.radius);
+          C.resolveCircle(p.pos, p.radius, true);
         }
       } else if (!up && sp > A.dodgeSpeed && lf > hl && lf < hl + Math.max(A.dodgeAhead, sp) && al < hw + 0.8 && p.state !== 'flee') {
         const s = ll < 0 ? -1 : (ll > 0 ? 1 : p.side);  // a car bearing down: jump clear to the side, then run
@@ -393,7 +392,7 @@
     p.y = 0; p.vy = 0; p.pitch = 0; p.arm = 0; p.crime = null; p.pending = null; p.ph = rnd() * 6; p.hitT = -9; p.touch = 0; p.cool = 0; p.offT = 0; p.stuckT = 0;
     p.cTop = pick(T.top); p.cLegs = pick(T.legs); p.cSkin = pick(SKIN); p.cHair = pick(HAIR); p.cArm = rnd() < T.sleeves ? p.cTop : p.cSkin;
     p.px = x; p.pz = z; p.pyaw = p.yaw; p.pph = p.ph; p.py = 0; p.ppitch = 0; p.parm = 0;
-    list.push(p); colDirty = true; return p;
+    p.newLook = true; list.push(p); return p;
   }
   function note(name, p, why) {
     const dx = p.pos.x - view.x, dz = p.pos.z - view.z;
@@ -402,7 +401,7 @@
   function remove(p, why) {
     if (why) note('peds:despawn', p, why);
     const i = list.indexOf(p); if (i >= 0) { list[i] = list[list.length - 1]; list.pop(); }
-    p.crime = null; p.pending = null; p.threat = null; pool.push(p); colDirty = true;
+    p.crime = null; p.pending = null; p.threat = null; pool.push(p);
   }
   function cap() { return SW.low ? B.pedsLow : B.peds; }
   /* Room for one more who has to appear (a thrown-out driver, a mission extra) when the streets are full: the
@@ -504,49 +503,24 @@
     }
   });
 
-  // ---- drawing: seven boxes a person and an eighth for the phone, all in one InstancedMesh
-  const PARTS = 8, HIP = 0.88, PHONE = -2.6;
-  let mesh = null, mark = null, maxN = 0;
-  const mRoot = new THREE.Matrix4(), mPart = new THREE.Matrix4(), mOut = new THREE.Matrix4(), qRoot = new THREE.Quaternion(), eul = new THREE.Euler(0, 0, 0, 'YXZ'), vPos = new THREE.Vector3(), vOne = new THREE.Vector3(1, 1, 1), vScl = new THREE.Vector3();
-  function part(idx, jx, jy, jz, a, cy, w, h, d) {       // a box hung from the joint (jx, jy, jz), swung by a about X, its centre cy along its own Y
-    const e = mPart.elements, cs = Math.cos(a), sn = Math.sin(a);
-    e[0] = w; e[1] = 0; e[2] = 0; e[3] = 0; e[4] = 0; e[5] = h * cs; e[6] = h * sn; e[7] = 0; e[8] = 0; e[9] = -d * sn; e[10] = d * cs; e[11] = 0;
-    e[12] = jx; e[13] = jy + cy * cs; e[14] = jz + cy * sn; e[15] = 1;
-    mOut.multiplyMatrices(mRoot, mPart); mesh.setMatrixAt(idx, mOut);
-  }
+  // ---- drawing: js/crowd.js has the bodies; this says where each one is and what they are doing
+  let mark = null, maxN = 0;
+  const HIP = 0.88, FOOT = 0.04, mOut = new THREE.Matrix4(), vPos = new THREE.Vector3(), vScl = new THREE.Vector3(), M = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, ph: 0, speed: 0, cycle: 1.4, arm: 0, state: '', fall: 0, spin: 0 };
   function frame(dt, alpha) {
-    if (!mesh) return;
-    const n = Math.min(list.length, maxN); let nm = 0;
+    if (!mark) return;
+    const n = Math.min(list.length, maxN), K = SW.crowd; let nm = 0; K.begin(dt || 0);
     for (let i = 0; i < n; i++) {
-      const p = list[i], x = SW.lerp(p.px, p.pos.x, alpha), z = SW.lerp(p.pz, p.pos.z, alpha), yaw = p.pyaw + SW.angDiff(p.pyaw, p.yaw) * alpha;
-      const ph = SW.lerp(p.pph, p.ph, alpha), y = SW.lerp(p.py, p.y, alpha), arm = SW.lerp(p.parm, p.arm, alpha);
-      const sp = Math.sqrt(p.vel.x * p.vel.x + p.vel.z * p.vel.z), run = SW.sat((sp - 2) / 2), amp = SW.sat(sp / 1.2) * 0.5 + run * 0.45;
-      let pitch = SW.lerp(p.ppitch, p.pitch, alpha), sw = Math.sin(ph) * amp, aL = -sw * 0.85, aR = sw * 0.85, lL = sw, lR = -sw;
-      const st = p.state, air = st === 'tumble';
-      if (air) { const f = Math.sin(SW.time * 22 + p.id); lL = f * 0.8; lR = -f * 0.6; aL = -2 + f * 0.5; aR = -2.2 - f * 0.5; }
-      else if (st === 'down') { lL = 0.25; lR = -0.2; aL = -1.9; aR = -1.2; }
-      else if (st === 'getup') { const f = SW.sat(p.t / A.getUp); lL = 0.25 * f; lR = -0.9 * f; aL = -1.2 * f; aR = -1.2 * f; }
-      else { pitch += run * 0.16; if (arm > 0.01) aR = SW.lerp(aR, PHONE, arm); }
-      const sn = Math.sin(pitch), bob = (air || st === 'down') ? 0 : Math.abs(Math.cos(ph)) * 0.035 * amp * 2;
-      vPos.set(x, y + HIP + bob - (HIP - 0.13) * sn * sn, z);
-      eul.set(pitch, yaw, 0); qRoot.setFromEuler(eul); mRoot.compose(vPos, qRoot, vOne);
-      const o = i * PARTS;
-      part(o, 0, 0.29, 0, 0, 0, 0.4, 0.58, 0.22);                    // torso
-      part(o + 1, 0, 0.72, 0.005, 0, 0, 0.23, 0.24, 0.23);           // head
-      part(o + 2, 0, 0.865, -0.012, 0, 0, 0.25, 0.07, 0.25);         // hair
-      part(o + 3, 0.26, 0.55, 0, aL, -0.29, 0.11, 0.58, 0.13);       // left arm (the +X side of a model facing +Z)
-      part(o + 4, -0.26, 0.55, 0, aR, -0.29, 0.11, 0.58, 0.13);      // right arm: the phone arm
-      part(o + 5, 0.1, 0, 0, lL, -0.44, 0.16, 0.88, 0.18);
-      part(o + 6, -0.1, 0, 0, lR, -0.44, 0.16, 0.88, 0.18);
-      if (arm > 0.3 && st === 'report') part(o + 7, -0.26, 0.55, 0, aR, -0.66, 0.09, 0.17, 0.03); else part(o + 7, 0, 0, 0, 0, 0, 0, 0, 0);     // the phone, held up at the crime
-      if (colDirty) { mesh.setColorAt(o, p.cTop); mesh.setColorAt(o + 1, p.cSkin); mesh.setColorAt(o + 2, p.cHair); mesh.setColorAt(o + 3, p.cArm); mesh.setColorAt(o + 4, p.cArm); mesh.setColorAt(o + 5, p.cLegs); mesh.setColorAt(o + 6, p.cLegs); mesh.setColorAt(o + 7, COL.ink); }
-      if (st === 'report' && nm < mark.instanceMatrix.count) {       // the marker over somebody calling it in
+      const p = list[i];
+      M.x = SW.lerp(p.px, p.pos.x, alpha); M.z = SW.lerp(p.pz, p.pos.z, alpha); M.y = FOOT + SW.lerp(p.py, p.y, alpha); M.yaw = p.pyaw + SW.angDiff(p.pyaw, p.yaw) * alpha; M.pitch = SW.lerp(p.ppitch, p.pitch, alpha);
+      M.ph = SW.lerp(p.pph, p.ph, alpha); M.speed = Math.sqrt(p.vel.x * p.vel.x + p.vel.z * p.vel.z); M.cycle = cycle(M.speed); M.arm = SW.lerp(p.parm, p.arm, alpha); M.state = p.state; M.fall = p.state === 'getup' ? SW.sat(p.t / A.getUp) : 0; M.spin = SW.time * 22 + p.id;
+      if (p.newLook) { p.newLook = false; K.dress(p.body, p); }
+      K.put(p.body, M);
+      if (p.state === 'report' && nm < mark.instanceMatrix.count) {       // the marker over somebody calling it in
         const s = 0.3 + 0.05 * Math.sin(SW.time * 9 + p.id);
-        vPos.set(x, 2.22 + 0.06 * Math.sin(SW.time * 5 + p.id), z); vScl.set(s, s, s); mOut.compose(vPos, SW.R.camera.quaternion, vScl); mark.setMatrixAt(nm++, mOut);
+        vPos.set(M.x, 2.22 + 0.06 * Math.sin(SW.time * 5 + p.id), M.z); vScl.set(s, s, s); mOut.compose(vPos, SW.R.camera.quaternion, vScl); mark.setMatrixAt(nm++, mOut);
       }
     }
-    mesh.count = n * PARTS; mesh.instanceMatrix.needsUpdate = true;
-    if (colDirty && mesh.instanceColor) { mesh.instanceColor.needsUpdate = true; colDirty = false; }
+    K.end();
     mark.count = nm; mark.visible = nm > 0; if (nm) mark.instanceMatrix.needsUpdate = true;
   }
 
@@ -557,10 +531,7 @@
     const keys = SKIN.concat(HAIR); for (const t in TYPES) { TYPES[t].top.forEach((k) => keys.push(k)); TYPES[t].legs.forEach((k) => keys.push(k)); }
     keys.forEach((k) => { if (!COL[k]) COL[k] = SW.lin(SW.PAL[k]); });
     if (!SW.R || !SW.R.scene) return;
-    mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshLambertMaterial({ flatShading: true }), maxN * PARTS);
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.count = 0; mesh.frustumCulled = false; mesh.castShadow = !SW.low; mesh.receiveShadow = false;
-    for (let i = 0; i < maxN * PARTS; i++) mesh.setColorAt(i, COL.skinA);
-    SW.R.scene.add(mesh);
+    SW.crowd.init(maxN); for (let i = 0; i < maxN; i++) pool[i].body = SW.crowd.body();
     const g = new THREE.PlaneGeometry(1, 1); g.rotateZ(Math.PI / 4);
     mark = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial({ color: SW.lin(SW.PAL.accent), side: THREE.DoubleSide }), 4);
     mark.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mark.count = 0; mark.visible = false; mark.frustumCulled = false; mark.castShadow = false;

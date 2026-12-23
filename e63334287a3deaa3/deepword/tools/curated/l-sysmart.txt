@@ -100,6 +100,154 @@ nimble witted
 [deep]
 
 [add]
+Omniscient|all knowing
+Wise beyond their years|wise beyond your years
+Old head on young shoulders
+Profound
+Deep thinking|deep thinker
+Philosophical
+Thoughtful
+Lucid
+Sharp eyed|eagle eyed
+Observant
+Cognizant
+With it
+Level headed
+Good head on your shoulders|good head on their shoulders
+Prodigious
+Prodigy
+Wunderkind
+Whiz|whizz
+Whiz kid|whizz kid
+Mastermind
+Boffin
+Egghead
+Brainbox|brain box
+Einstein
+Rocket scientist
+Polymath
+Savant
+Maven
+Know it all|know all
+Scholar
+Guru
+Mensa level
+Smarty pants|smartypants
+Clever clogs
+Smart cookie
+Bright spark
+Bright bulb
+Brains
+Gifted and talented
+Academically gifted
+Bright minded
+Quick study
+Fast learner|quick learner
+Mentally sharp|mentally agile
+Agile minded
+Sharp as a pin
+Sharp as a needle
+Shrewd minded
+Calculated
+Cagey
+Tricky
+Guileful
+Smooth
+Fox like|foxlike
+Owlish
+Well versed
+Up to speed
+Au fait
+In the know
+Sophisticated
+Cultured
+Cultivated
+Refined
+Urbane
+Suave
+Sleek
+Trendy
+In vogue
+Voguish
+A la mode
+Dressy
+Kempt
+Spiffed up
+Dolled up
+Togged up
+Jaunty
+Rakish
+Sporty
+Swagger|swaggy
+Dandy
+Hip
+Cool
+Glam|glamorous
+Crisp
+Pressed
+Groomed
+Nifty
+Plush
+Luxurious
+Upper crust
+Exclusive
+Select
+High class|high end
+Well put together
+Well tailored|tailored
+Immaculate
+Sharp looking
+Stylin
+Fresh dressed
+Rapid
+Swift
+Speedy
+Spanking
+Energetic
+Spirited
+Nippy
+Zippy
+Rattling
+Cracking
+Prompt
+Smart alecky|smart alec|smart aleck
+Smart mouthed|smart mouth
+Flip
+Brash
+Cocky
+Bold
+Forward
+Disrespectful
+Facetious
+Sarcastic
+Too clever by half
+Stab
+Twinge
+Pang
+Nip
+Bite
+Pinch
+Chafe
+Rankle
+Gall
+Smarting
+Automated
+Connected
+Computerized|computerised
+Digital
+Wireless
+Networked
+AI powered
+High tech|hi tech
+State of the art
+Cutting edge
+Advanced
+Programmable
+Self regulating
+Bright eyed
+Analytic
+Methodical
+Systematic
 # ---- more spellings for answers the list already has
 knowledgeable|knowledgable|knowlegeable
 intelligent|inteligent|highly intelligent
@@ -229,3 +377,377 @@ Throb|throbs|throbbing
 Ache|aches|aching
 Tingle|tingles|tingling
 Prickle|prickles|prickling
+keen minded
+ready witted
+fast thinking
+clear eyed
+deep
+discriminating
+wised up
+cleverest
+smarter
+smartest
+brighter
+brightest
+wiser
+wisest
+sharper
+brainier
+super smart
+super intelligent
+hyperintelligent
+very smart
+really smart
+extremely intelligent
+razor witted
+smart as a fox
+sly as a fox
+cunning as a fox
+wise as solomon
+smart as paint
+bright as a new penny
+sharp as a knife
+quick as a whip
+no slouch
+not born yesterday
+not just a pretty face
+sharpest tool in the shed|the sharpest tool in the shed
+sharpest knife in the drawer
+brightest bulb
+brightest crayon in the box
+top of the class
+head of the class
+ahead of the curve
+a cut above
+one step ahead
+tuned in
+plugged in
+wide awake
+aware
+sharp sighted
+hawk eyed
+keen eyed
+sound
+sound minded
+reasonable
+reasoned
+reasoning
+thinking
+commonsensical
+practical
+pragmatic
+hardheaded|hard headed
+street smart
+street savvy
+tech savvy
+wise to
+nerdish
+bookworm|bookwormish
+book learned|book learnt
+well schooled
+schooled
+well taught
+well grounded
+well up
+encyclopedic
+walking encyclopedia
+walking dictionary
+fount of knowledge|fountain of knowledge
+wise guy|wiseguy
+wiseacre
+wisenheimer
+smarty
+wisecracker
+clever boots
+smarty boots
+brain trust
+intellect
+thinker
+wise man
+wise woman
+wise old owl|wise owl
+oracle
+pundit
+expert
+authority
+ace
+wiz|wizard
+virtuoso
+master
+maestro
+proficient
+accomplished
+masterful
+masterly
+deft
+dexterous
+adroit
+fast study
+apt pupil
+star pupil
+star student
+straight a student
+honor student|honors student
+valedictorian
+intellectual giant
+great mind
+mental giant
+poindexter
+nerd
+geek
+longhair
+double dome
+professorial
+donnish
+numerate
+polymathic
+renaissance man
+pansophic
+all wise
+sapiential
+sagelike
+solomonic
+oracular
+owl like
+provident
+circumspect
+discreet
+advisable
+well advised
+well judged
+well thought out
+tactical
+scheming
+designing
+devious
+machiavellian
+sneaky
+subtle
+penetrative
+piercing
+trenchant
+astucious
+all there
+has their wits about them
+quick wit
+sharp wit
+keen wit
+ready wit
+mother wit
+native wit
+horse sense
+common sense
+good sense
+gumption
+savoir faire
+nous
+acumen
+brainpower
+grey matter|gray matter
+child prodigy
+boy genius
+girl genius
+boy wonder
+wonderkid|wonder kid
+phenom
+natural
+gifted child
+high achiever
+overachiever
+mensan|mensa member
+intellectual powerhouse
+towering intellect
+sharp cookie
+clever cookie
+wise head
+bright boy
+bright girl
+bright kid
+bright lad
+bright young thing
+smart kid
+clever kid
+sharp as they come
+sharp operator
+smooth operator
+smart operator
+old fox|wily old fox
+sly dog
+sly boots
+vulpine
+tricksy
+mentally quick
+mentally acute
+mentally gifted
+intellectually gifted
+intellectually able
+academically able
+academically minded
+scholastic
+well studied
+swotty
+swot
+logical minded
+critical thinker
+reflective
+imaginative
+original
+inspired
+visionary
+scintillating
+ablest
+endowed
+crack
+snappily dressed
+nattily dressed
+tastefully dressed
+well attired
+well presented
+well kept
+soigne|soignee
+tasteful
+styled
+in style
+in fashion
+on trend
+fashion forward
+high fashion
+designer
+chichi
+tony
+glitzy
+plushy
+swell
+jazzy
+sharp suited
+suited
+booted and suited
+dressed to impress
+done up
+decked out
+turned out
+tricked out
+gussied up
+spruced up
+smartened up
+tidied up
+sunday best|in ones sunday best
+best bib and tucker
+glad rags
+black tie
+white tie
+semi formal
+smart casual
+businesslike
+professional
+professional looking
+well scrubbed
+scrubbed up
+clean
+clean shaven
+spotless
+pristine
+starched
+ironed
+neat as a pin
+neat and tidy
+shipshape|ship shape and bristol fashion
+trig
+genteel
+well coiffed|coiffed
+manicured|well manicured
+well kempt
+top drawer
+top end
+deluxe|de luxe
+five star
+fancy schmancy
+upper class
+smart set
+modern
+quickly
+smartly
+briskly
+rapidly
+sharpish
+pronto
+double quick
+lickety split
+spry
+sprightly
+nimble
+agile
+hasty
+backchat
+back talk
+talking back
+answering back
+lip
+cheek
+rude
+irreverent
+impolite
+audacious
+brazen
+bold as brass
+presumptuous
+uppity
+uppish
+malapert
+bumptious
+snarky
+snippy
+glib
+tongue in cheek
+wise cracking
+cocksure
+arch
+too clever for their own good
+too smart for their own good
+nervy
+pain
+be painful
+be sore
+sore
+smarted
+irritate
+wound
+suffer
+wince
+be stung
+feel hurt
+feel wounded
+feel aggrieved
+shooting pain
+sharp pain
+soreness
+ai enabled
+ai driven
+internet connected
+wifi enabled|wi fi enabled
+bluetooth enabled
+app controlled
+voice controlled
+voice activated
+automatic
+self learning
+adaptive
+self adjusting
+sensor driven
+iot|internet of things
+computer controlled
+electronic
+interactive
+responsive
+techy
+next generation|next gen
+robotic
+autonomous
+precision guided
+guided
+laser guided
+chip enabled
+microprocessor controlled
+online
+web enabled
+cloud connected

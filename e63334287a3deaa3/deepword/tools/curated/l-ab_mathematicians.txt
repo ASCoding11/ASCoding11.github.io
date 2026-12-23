@@ -135,6 +135,211 @@ Galileo|galileo galilei
 # Famous people with real mathematics the data missed.
 John Venn|venn
 Florence Nightingale
+Masaki Kashiwara
+Hans Lewy
+Michael Aschbacher
+Ian Agol
+Hiraku Nakajima
+Shou-Wu Zhang
+Xinwen Zhu
+Chandrashekhar Khare
+Jacob Lurie
+Vincent Lafforgue
+Christopher Hacon
+James McKernan
+Simon Brendle
+Larry Guth
+Nets Katz
+Ben Green
+Emmanuel Candes
+Kannan Soundararajan
+Ken Ono
+Andrew Granville
+Jordan Ellenberg
+Steven Strogatz
+Eugenia Cheng
+Marcus du Sautoy
+Keith Devlin
+Persi Diaconis
+Edward Frenkel
+Sylvia Serfaty
+Maria Chudnovsky
+Daniel Spielman
+Nikhil Srivastava
+Mina Aganagic
+Laura DeMarco
+Emily Riehl
+Sophie Bryant
+Grace Chisholm Young
+William Henry Young
+Charlotte Angas Scott
+Olga Oleinik
+Nina Uraltseva
+Sun-Yung Alice Chang
+Chuu-Lian Terng
+Joan Birman
+Lenore Blum
+Evelyn Boyd Granville
+Marjorie Lee Browne
+David Blackwell
+Elbert Frank Cox
+J. Ernest Wilkins Jr.
+Fern Hunt
+Al-Samawal
+Kamal al-Din al-Farisi
+Ibn Munim
+Al-Uqlidisi
+Mahavira
+Baudhayana
+Apastamba
+Katyayana
+Narayana Pandita
+Jyeshtadeva
+Parameshvara
+Sridhara
+Virasena
+Lalla
+Yang Hui
+Li Zhi|Li Ye
+Jia Xian
+Zhang Qiujian
+Sunzi|Sun Zi
+Wang Xiaotong
+Mei Wending
+Li Shanlan
+Hua Luogeng
+Feng Kang
+Wu Wenjun
+Yang Le
+Wei-Liang Chow
+Takebe Katahiro
+Teiji Takagi
+Kiyoshi Oka
+Kenkichi Iwasawa
+Shizuo Kakutani
+Shinichi Mochizuki
+Kazuya Kato
+Yoichi Miyaoka
+Serenus
+Zenodorus
+Dinostratus
+Hypsicles
+Aristaeus
+Nicomedes
+Francesco Severi
+Giuseppe Vitali
+Leonida Tonelli
+Francesco Brioschi
+Salvatore Pincherle
+Cesare Arzela
+Giulio Ascoli
+Bruno de Finetti
+Renato Caccioppoli
+Guido Stampacchia
+Gian-Carlo Rota
+Henry John Stephen Smith
+Percy MacMahon
+W. W. Rouse Ball
+E. T. Whittaker
+G. N. Watson
+E. W. Hobson
+Harold Davenport
+Abram Besicovitch
+Edward Charles Titchmarsh
+Albert Ingham
+E. M. Wright
+Philip Hall
+Graham Higman
+Christopher Zeeman
+Philippa Fawcett
+Hanna Neumann
+Bernhard Neumann
+Kurt Mahler
+Hans Heilbronn
+Richard Rado
+Bela Bollobas
+Imre Leader
+Max Newman
+Simon Norton
+Yuri Linnik
+Lev Schnirelmann
+Alexander Gelfond
+David Kazhdan
+Joseph Bernstein
+Lazar Lyusternik
+Dmitri Anosov
+Mikhail Postnikov
+Eugene Dynkin
+Alexandre Kirillov
+Stanislaw Mazur
+Juliusz Schauder
+Antoni Zygmund
+Jozef Marcinkiewicz
+Zygmunt Janiszewski
+Stefan Mazurkiewicz
+Jerzy Rozycki
+Marcel Riesz
+Gabor Szego
+Jozsef Kurschak
+Laszlo Kalmar
+Lajos Posa
+Erich Hecke
+Oswald Teichmuller
+Hans Grauert
+Reinhold Remmert
+Moritz Pasch
+Beno Eckmann
+E. H. Moore
+R. L. Moore
+Claude Chevalley
+Jean-Louis Koszul
+Edouard Goursat
+Michel Raynaud
+Bernard Malgrange
+Jean-Michel Bismut
+Pierre Cartier
+Jean-Pierre Bourguignon
+Marcel-Paul Schutzenberger
+Laurent Fargues
+Bernhard Bolzano
+Wilhelm Wirtinger
+Philipp Furtwangler
+Ruth Moufang
+Norman Steenrod
+Armand Borel
+Andrew Gleason
+Kurt Heegner
+Ernst Witt
+Richard Brauer
+Otto Blumenthal
+Wilhelm Blaschke
+Ernst Steinitz
+Wolfgang Krull
+Nicolas Bourbaki
+Andrew Odlyzko
+Barry Mazur
+Ken Ribet
+Gerhard Frey
+Jean-Marc Fontaine
+Michael Harris
+Brian Conrad
+Fred Diamond
+Henri Darmon
+Benedict Gross
+Nicholas Katz
+Bryan Birch
+Peter Swinnerton-Dyer
+John Coates
+Dorian Goldfeld
+Jeffrey Lagarias
+Hugh Montgomery
+Harald Helfgott
+Tamar Ziegler
+Melanie Wood
+Sophie Morel
+Ana Caraiani
+Jack Thorne
+Joshua Zahl
 
 [drop]
 # The data's copies of hand-written answers (their names are spellings above now).

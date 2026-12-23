@@ -1,5 +1,5 @@
 /*
- * Black Tie: core namespace (window.RP), tuning numbers, settings, save data, small maths helpers and the
+ * Agent 00X: core namespace (window.RP), tuning numbers, settings, save data, small maths helpers and the
  * registries for maps and missions. Every other file adds itself to RP.
  *
  * Load order (index.html): three r187 global build, ../autores.js, three-addons, then core, audio, input, render,
@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var RP = window.RP = {};
-  RP.GAME_NAME = 'Black Tie';
+  RP.GAME_NAME = 'Agent 00X';
   RP.VERSION = '1';
   RP.SLUG = 'blacktie';
 
@@ -19,7 +19,7 @@
   RP.TUNING = {
     step: 1 / 60,              // s, fixed simulation step
     // locomotion speeds, m/s
-    walk: 1.55, jog: 3.9, sprint: 6.6, stealthWalk: 1.25, stealthJog: 2.3, aimWalk: 1.45, aimJog: 2.6,
+    walk: 1.55, jog: 3.9, sprint: 6.6, stealthWalk: 1.25, stealthJog: 2.3, aimWalk: 1.3, aimJog: 2.2,
     accel: 9,                  // m/s^2 ground acceleration toward the wanted speed (jog)
     sprintAccel: 6,            // m/s^2 when building up to a sprint (weight)
     decel: 12,                 // m/s^2 when stopping from walk/jog
@@ -47,12 +47,12 @@
     regenRate: 6,              // hp/s
     // camera
     camDist: 3.1, camHeight: 1.62, camShoulder: 0.62, camFov: 62,
-    aimDist: 1.85, aimShoulder: 0.62, aimFov: 46, aimHeight: 1.6,
+    aimDist: 1.55, aimShoulder: 0.58, aimFov: 46, aimHeight: 1.7,   // (high enough to look over the arms at the gun)
     sprintDist: 3.5, sprintFov: 68,
     coverDist: 2.7,
     sens: 0.0023,              // rad per mouse pixel
     // stealth
-    noiseWalk: 6, noiseJog: 14, noiseSprint: 22, noiseStealth: 2.5,   // m, hearing radius of footsteps
+    noiseWalk: 6, noiseJog: 14, noiseSprint: 22, noiseStealth: 1.2,   // m, hearing radius of footsteps
     // alert
     alertCool: [0, 18, 24, 30, 38, 46],   // s out of sight to lose each tier
   };
@@ -62,7 +62,7 @@
   RP.settings = {
     quality: null,             // 'low' | 'medium' | 'high' (null: picked on first run)
     targeting: null,           // 'assistFull' | 'assistPartial' | 'freeAssist' | 'free'
-    sens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
+    sens: 1, aimSens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
     blood: false,              // content toggle: off by default (hits show dust instead)
     camShake: true, subtitles: true, firstPerson: false,
     vibrate: true,             // haptic feedback: phone vibration and gamepad rumble (RP.haptic)
@@ -122,7 +122,7 @@
   RP.save = { v: 1, done: {} };
   try {
     var g = JSON.parse(localStorage.getItem(GKEY) || 'null');
-    if (g && g.v === 1) RP.save = g;
+    if (g && g.v === 1) { if (!g.done || typeof g.done !== 'object' || Array.isArray(g.done)) g.done = {}; RP.save = g; }
   } catch (e) {}
   RP.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(RP.save)); } catch (e) {} };
 
@@ -142,7 +142,6 @@
     damp: function (a, b, rate, dt) { return a + (b - a) * (1 - Math.exp(-rate * dt)); },
     approach: function (v, t, rate, dt) { var d = t - v, m = rate * dt; return Math.abs(d) <= m ? t : v + Math.sign(d) * m; },
     wrap: function (a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; },
-    angDiff: function (a, b) { return M.wrap(b - a); },
     dampAngle: function (a, b, rate, dt) { return a + M.wrap(b - a) * (1 - Math.exp(-rate * dt)); },
     approachAngle: function (a, b, rate, dt) { var d = M.wrap(b - a), m = rate * dt; return Math.abs(d) <= m ? b : a + Math.sign(d) * m; },
     smooth: function (x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); },
@@ -159,8 +158,7 @@
       var a = M.hash2(xi, zi), b = M.hash2(xi + 1, zi), c = M.hash2(xi, zi + 1), d = M.hash2(xi + 1, zi + 1);
       return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
     },
-    fbm: function (x, z, oct) { var s = 0, amp = 0.5, f = 1; for (var i = 0; i < (oct || 4); i++) { s += amp * M.noise2(x * f, z * f); f *= 2.03; amp *= 0.5; } return s; },
-    yawTo: function (dx, dz) { return Math.atan2(dx, dz); }
+    fbm: function (x, z, oct) { var s = 0, amp = 0.5, f = 1; for (var i = 0; i < (oct || 4); i++) { s += amp * M.noise2(x * f, z * f); f *= 2.03; amp *= 0.5; } return s; }
   };
 
   // sRGB hex authored colour -> linear THREE.Color (the r187 page runs with colour management off, like r128)
@@ -201,6 +199,25 @@
   var subs = {};
   RP.on = function (n, f) { (subs[n] = subs[n] || []).push(f); };
   RP.emit = function (n, a, b, c) { var l = subs[n]; if (l) for (var i = 0; i < l.length; i++) l[i](a, b, c); };
+
+  // ------------------------------------------------------------------ words
+  // RP.t(english, { parts }): the player's language (../lang.js, js/es.js), kept so the HUD can ask every frame. Translate
+  // the parts too: RP.t('Picked up {w}', { w: RP.t(name) }). For showing only: never save it or compare it.
+  // RP.again(text): the same text in the language of now, whether it is English or something RP.t made before a switch.
+  var made = new Map(), from = new Map();
+  RP.t = function (en, vars) {
+    if (typeof en !== 'string' || !en) return en == null ? '' : String(en);
+    var k = en; if (vars) for (var v in vars) k += '\u0001' + vars[v];
+    var s = made.get(k); if (s !== undefined) return s;
+    var L = window.BackRoomLang; s = L ? L.t(en, vars) : en.replace(/\{(\w+)\}/g, function (m, n) { return vars && vars[n] != null ? vars[n] : m; });
+    if (made.size > 600) made.clear(); if (from.size > 600) from.clear();
+    made.set(k, s); if (s !== en) from.set(s, [en, vars]); return s;
+  };
+  RP.again = function (s) {
+    var f = from.get(s); if (!f) return RP.t(s); if (!f[1]) return RP.t(f[0]);
+    var v = {}; for (var k in f[1]) v[k] = typeof f[1][k] === 'string' ? RP.again(f[1][k]) : f[1][k]; return RP.t(f[0], v);
+  };
+  document.addEventListener('backroom:lang', function () { made.clear(); });
 
   // ------------------------------------------------------------------ the live game state (filled by main.js)
   RP.G = {

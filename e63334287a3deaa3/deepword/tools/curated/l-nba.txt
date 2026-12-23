@@ -145,6 +145,10 @@ Detroit Falcons
 Indianapolis Jets
 Indianapolis Olympians
 Anderson Packers
+# 4. More nicknames and short forms, and two more teams of the early NBA (batch 13).
+knicks|nyk|knickerbockers|new york knickerbockers
+Sheboygan Red Skins
+Waterloo Hawks
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

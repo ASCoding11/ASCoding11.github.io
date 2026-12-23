@@ -15,8 +15,8 @@ Quarry: an endless block world (hills, forests, deserts, snowy peaks) to dig and
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/quarry/`: `index.html`, `preview.jpg`
-- Docs: there is no README entry of its own; see the "Archived Back Room games" point in `README.md`, then the code itself.
+- Folder: `e63334287a3deaa3/quarry/`: `creatures.js` (every creature, miner, hand and shot), `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
+- Docs: there is no README entry of its own; see the "Archived Back Room games" point in `README.md` and "Quarry's models" under it, then the code itself.
 
 ## What it uses (detected from the code)
 

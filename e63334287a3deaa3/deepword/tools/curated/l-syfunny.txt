@@ -222,3 +222,206 @@ Off kilter
 Amiss
 Not quite right|not right
 Lightheaded|light headed
+cracking
+crackup
+laugh provoking
+mirth provoking
+joshing
+kidding
+ribbing
+ludic
+frolicsome
+sportive
+larky
+quick witted
+sharp witted
+pithy
+epigrammatic
+punning
+parodic
+spoofy
+lampooning
+vaudevillian
+cartoony
+clowny
+foolish
+harebrained
+crackpot
+cockamamie
+tomfool
+dotty
+batty
+barmy
+potty
+dippy
+goony
+doofy
+ridic
+ridonk
+lulzy
+lmao
+absurdist
+funny looking
+quaint
+irregular
+anomalous
+atypical
+unconventional
+idiosyncratic
+unorthodox
+way out
+far out
+unnatural
+inexplicable
+unexplained
+baffling
+mystifying
+funky
+sketchy
+shifty
+hinky
+squiffy
+green around the gills
+nauseated
+a bit off
+# pass 2: more real answers
+jolly
+merry
+jovial
+jocund
+daffy
+cuckoo
+goofball
+derisory
+humoristic
+tragicomic
+seriocomic
+funny ha ha
+funny peculiar
+a belly laugh
+a howl|howlingly funny
+a stitch
+too funny
+a lark
+a giggle
+giggleworthy|giggle worthy
+laughworthy|laugh worthy
+chuckleworthy|chuckle worthy
+laugh inducing
+smile inducing
+quizzical
+kookie
+nuts
+nutso
+wacko
+screwy
+flaky
+freakish
+outre
+bizarro
+out of whack
+out of kilter
+odd looking
+strange looking
+weird looking
+aberrant
+deviant
+uncommon
+untypical
+unaccountable
+bewildering
+confounding
+enigmatic
+oddish
+rummy
+sus|suss
+shonky
+crooked
+dishonest
+underhand|underhanded
+untrustworthy
+doubtful
+not kosher
+sickly
+peaked
+rough
+ropey|ropy
+groggy
+dizzy
+giddy
+faint
+unsteady
+wobbly
+shaky
+indisposed
+not well
+not oneself|not myself|not yourself
+bilious
+seedy
+crook
+run down
+below par|under par
+off form
+icky
+sickish
+qualmish
+squeamish
+green
+dicky
+liverish
+grotty
+lousy
+crummy
+amusive
+ha ha|haha
+lolworthy
+bantery
+clever
+sparkling
+scintillating
+saucy
+sassy
+pert
+flippant
+irreverent
+frivolous
+flip
+jestful
+wildly funny
+uproariously funny
+rip roaring
+outrageous
+over the top|ott
+inane
+asinine
+idiotic
+fatuous
+dopey
+mad
+bananas
+wild
+trippy
+chaplinesque
+wodehousian
+mocking
+satiric
+ironical
+parodical
+mock heroic
+caricatural
+cartoonlike
+slapsticky
+hammy
+cornball
+hokey
+groanworthy|groan worthy
+gaggy
+jokesy
+tricksy
+rascally
+pawky
+humorsome
+a caution
+a wag
+a joke
+worth a laugh

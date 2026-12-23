@@ -117,6 +117,345 @@ tickety boo
 [deep]
 
 [add]
+# ---- more answers (batch 62)
+noice
+nice one
+amazeballs
+riveting
+gripping
+captivating
+enthralling
+legendary
+iconic
+textbook
+model
+well played
+bang tidy
+kif
+sharp sharp
+rip roaring
+spirited
+lively
+vibrant
+awfully good
+rather good
+radiant
+resplendent
+nice going
+way to go
+good show
+good on you
+good job
+great job
+nice work
+attaboy
+attagirl
+hear hear
+jolly
+cheerful
+glad
+merry
+joyful
+productive
+fruitful
+civil
+on the money
+on the nose
+on target
+on the ball
+in good form
+in form
+in the zone
+on form
+on fire
+red hot
+white hot
+hot
+cooking
+humming
+firing on all cylinders
+# ---- more answers (batch 62)
+keen
+swell guy
+sound as a pound
+bosting
+cushty
+irie
+bad to the bone
+dynamite
+phat
+tight
+dank
+bussin bussin
+based
+GOAT
+S tier
+god tier
+chef's kiss
+fair enough
+decent enough
+not too shabby
+not shabby
+no slouch
+nothing to sneeze at
+not to be sniffed at
+all good
+all gravy
+gravy
+jolly good
+slick
+kudos
+ripsnorter
+entertaining
+dazzling
+gold medal
+first prize
+standout
+# ---- more answers (batch 62)
+experienced
+qualified
+seasoned
+clever
+efficient
+sincere
+holy
+full
+complete
+whole
+edible
+eatable
+fit to eat
+unspoiled
+orderly
+manageable
+docile
+tractable
+well done
+nicely done
+bravo
+best quality
+highest quality
+super good
+gangbusters
+boffo
+socko
+whiz bang
+sizzling
+cool beans
+most excellent
+beezer
+bonny
+grand job
+boss level
+A1 quality
+primo quality
+top of the line
+best of breed
+best of the best
+cream of the crop
+pick of the bunch
+creme de la creme
+nothing better
+hard to beat
+can't be beat
+worth it
+worth having
+well worth it
+value for money
+# ---- more answers (batch 62)
+beneficent
+well meaning
+well intentioned
+good natured
+goodhearted
+big hearted
+warm hearted
+tender hearted
+softhearted
+sweet natured
+amiable
+genial
+nice as pie
+lovable
+likeable|likable
+charming
+enchanting
+engaging
+winning
+appealing
+attractive
+fetching
+alluring
+desirable
+covetable
+enviable
+prized
+precious
+esteemed
+reputable
+best in class
+state of the art
+cutting edge
+high end
+A grade
+A plus
+class A
+first string
+first water
+blue chip
+gilt edged
+deluxe
+fine quality
+high class
+classy
+polished
+snazzy
+spiffy
+fly
+fresh to death
+on fleek
+on point
+slaps
+hits different
+banger
+goated
+bomb
+da bomb
+bad
+solid gold
+gold
+pure gold
+gem
+jewel
+treasure
+winner
+knockout
+humdinger
+corker
+cracker
+belter
+stunner
+showstopper
+blinder
+beauty
+peach
+dilly
+doozy|doozie
+hot stuff
+finest
+optimal
+optimum
+prime grade
+superfine
+extra fine
+OK doke
+par excellence
+meets expectations
+exceeds expectations
+rewarding
+heartwarming
+encouraging
+heartening
+pleasing to the eye
+easy on the eye
+eye catching
+striking
+stunning
+breathtaking
+jaw dropping
+awe inspiring
+mind blowing
+astonishing
+astounding
+extraordinary
+special
+one of a kind
+one in a million
+unparalleled
+unmatched
+incomparable
+inimitable
+beyond compare
+without equal
+nonpareil
+first rank
+front rank
+highest
+virtuoso
+masterclass
+pro
+professional
+practiced|practised
+wise
+sensible
+conscientious
+aboveboard
+on the level
+spotless
+immaculate
+pristine
+godly
+blessed
+chivalrous
+magnanimous
+unselfish
+altruistic
+philanthropic
+humanitarian
+neighbourly|neighborly
+hospitable
+supportive
+loving
+darling
+lovely jubbly
+cushy
+effective
+successful
+prosperous
+rosy
+happy
+idyllic
+magical
+hale
+hearty
+hale and hearty
+fit as a fiddle
+in good shape
+in fine fettle
+right as rain
+ship shape
+functional
+serviceable
+constructive
+edifying
+thumbs up
+two thumbs up
+ten out of ten
+five out of five
+full marks
+A star
+A+
+top marks
+spot on
+dead on
+bang on
+right on
+just right
+perfect fit
+exactly right
+correct
+true blue
+dinky di
+fair dinkum
+mint condition
+in mint condition
+like new
+as good as new
+savory|savoury
+ambrosial
+finger licking
+finger lickin good
+lip smacking good
 # ---- more spellings for answers the list already has
 okay|all right|alright|a ok|a okay|okey dokey
 brilliant|brill
@@ -147,9 +486,9 @@ Premium
 Prime
 Choice
 Select
-Top
+tops
 Tip top|tiptop
-Five star|5 star
+five stars|5 star
 Blue ribbon
 Gold standard|gold star
 Award winning|prize winning|prize
@@ -396,3 +735,271 @@ Ripper
 Grouse
 Bosker
 Lekker
+High grade
+Top grade
+First grade
+Top of the range
+Top rated
+Highly rated
+Highly recommended
+Recommended
+Well regarded
+Well reviewed
+Acclaimed
+Critically acclaimed
+Four star
+A list
+High caliber
+Chur
+Mean
+Smoking|smokin
+Off the hook
+Off the chain
+Off the charts
+The business|the biz
+The real deal
+The real McCoy
+The berries
+The most
+Mega
+Gucci
+Poggers|pog
+Bueno
+Wunderbar
+Magnifique
+Gert lush
+Stonking
+Storming
+Blinding
+Bobby dazzler
+Hotsy totsy
+Law abiding
+Scrupulous
+Incorruptible
+Uncorrupted
+Sinless
+Guiltless
+Innocent
+Irreproachable
+Unimpeachable
+Above reproach
+Squeaky clean
+Clean living
+High minded
+Pure hearted
+God fearing
+Devout
+Pious
+Reverent
+Saintlike
+Seraphic
+Deserving
+Decorous
+Seemly
+Becoming
+Befitting
+Meet
+Gentlemanly
+Ladylike
+Genteel
+Refined
+Civilized
+Gentle
+Tender
+Sweet tempered
+Good tempered
+Good humored
+Even tempered
+Accommodating
+Cooperative
+Biddable
+Compliant
+Amenable
+Well trained
+Affectionate
+Sympathetic
+Understanding
+Tolerant
+Patient
+Forgiving
+Lenient
+Merciful
+Clement
+Open handed
+Openhearted
+Liberal
+Munificent
+Bountiful
+Bounteous
+Unstinting
+Ungrudging
+Solicitous
+Attentive
+Dexterous
+Versed
+Well versed
+Knowledgeable
+Savvy
+Smart
+Efficacious
+Practical
+Workable
+Usable
+Viable
+Sturdy
+Robust
+Durable
+Hard wearing
+Long lasting
+Well made
+Well built
+Well crafted
+Well designed
+Handsome
+Good looking
+Comely
+Pulchritudinous
+Vigorous
+In the pink
+Fighting fit
+In good health
+Thriving
+Flourishing
+Blooming
+Sound as a bell
+Succulent
+Nummy
+Nectarous
+Sapid
+Timely
+Well timed
+Providential
+Felicitous
+Fortuitous
+Bright
+Halcyon
+Palmy
+Booming
+Lucrative
+Gainful
+Well founded
+Well grounded
+Weighty
+Telling
+Rational
+Logical
+Plausible
+Credible
+Believable
+Tenable
+Defensible
+Justifiable
+Sizable
+Ample
+Hefty
+Princely
+Fair sized
+Amusing
+Diverting
+Cheery
+Festive
+Convivial
+Congenial
+Cozy|cosy
+Comfortable
+Relaxing
+Restful
+Refreshing
+Invigorating
+Uplifting
+Inspiring
+Inspirational
+Stimulating
+Exciting
+Thrilling
+Exhilarating
+Electrifying
+Fascinating
+Absorbing
+Engrossing
+Interesting
+Intriguing
+Unputdownable
+Must see
+Must have
+Must read
+Watchable
+Readable
+Listenable
+Drinkable
+Unbelievable
+Staggering
+Prodigious
+Miraculous
+Tremendous
+Impressive
+Majestic
+Surpassing
+Transcendent
+Unexcelled
+Unsurpassable
+Ultimate
+Faultless
+Unblemished
+Untarnished
+Notable
+Noteworthy
+Distinguished
+Eminent
+Preeminent
+Illustrious
+Glowing
+Shining
+Sparkling
+Scintillating
+Sumptuous
+Celestial
+Paradisiacal
+Blissful
+Bewitching
+Beguiling
+Entrancing
+Ravishing
+Elegant
+Graceful
+Apposite
+Accurate
+Precise
+Exact
+Well brought up
+Staunch
+Steadfast
+Devoted
+Trusted
+Ride or die
+Tried and true
+Tried and tested
+Proven
+Time tested
+Untainted
+In date
+Unexceptionable
+Inculpable
+Benignant
+Self sacrificing
+Noble minded
+High principled
+Right minded
+Right thinking
+Well disposed
+Public spirited
+Civic minded
+Good to go
+Above average
+Better than average
+Better than expected
+Good enough
+Just fine
+Pretty good
+Very good
+Mighty fine

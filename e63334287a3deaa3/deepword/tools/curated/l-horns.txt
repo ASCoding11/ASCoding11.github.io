@@ -333,6 +333,1444 @@ Jackalope|jackelope|jackalopes|antlered rabbit|horned rabbit|horned hare|wolpert
 Satyr|faun|satyrs|fauns|pan
 Qilin|kirin|kylin
 Krampus
+Texas Longhorn
+Hereford
+Dexter cattle
+Kerry cattle
+Gir cattle
+Kankrej
+Ongole
+Nelore
+Sahiwal
+Red Sindhi
+Tharparkar
+Hallikar
+Amrit Mahal
+Kangayam
+Khillari
+Boran cattle
+Afrikaner cattle
+Tuli cattle
+Drakensberger
+Mashona
+Podolica
+Maremmana
+Chianina
+Romagnola
+Marchigiana
+Piedmontese
+Corriente
+Criollo cattle
+Florida Cracker cattle
+Pineywoods cattle
+Randall Lineback
+Milking Devon
+Devon cattle
+Sussex cattle
+Shorthorn
+Milking Shorthorn
+Ayrshire
+Guernsey
+Jersey cow
+Brown Swiss
+Salers
+Aubrac
+Gascon cattle
+Tarentaise
+Montbéliarde
+Normande
+Pinzgauer
+Tux-Zillertal
+Evolène
+Hérens
+Camargue cattle
+Betizu
+Pajuna
+Cachena
+Barrosã
+Mirandesa
+Maronesa
+Mertolenga
+Alentejana
+Busha
+Boskarin|istrian cattle
+Grey steppe cattle
+Kalmyk cattle
+Yakutian cattle
+Wagyu
+Hanwoo
+Mishima cattle
+Kuchinoshima cattle
+Madura cattle
+Selembu
+Murrah buffalo
+Nili-Ravi buffalo
+River buffalo
+Mediterranean buffalo
+Forest buffalo
+Wild water buffalo|arni
+Bison
+American bison
+Wisent
+Bull
+Stag
+Bighorn sheep
+Thinhorn sheep
+Mouflon sheep
+Corsican mouflon
+Sardinian mouflon
+Asiatic mouflon
+Aoudad
+Boreray sheep
+North Ronaldsay sheep
+Shetland sheep
+Swaledale
+Herdwick
+Rough Fell
+Dalesbred
+Lonk
+Derbyshire Gritstone
+Exmoor Horn
+Portland sheep
+Welsh Mountain sheep
+Rambouillet
+Wallachian sheep
+Zackel
+Karakul
+Awassi
+Barbados Blackbelly
+St Croix sheep
+Damara sheep
+Wiltshire Horn
+Gotland sheep
+Spælsau
+Alpine ibex
+Spanish ibex
+Nubian goat|anglo-nubian
+Alpine goat
+Saanen goat
+Toggenburg
+Oberhasli
+LaMancha goat
+Nigerian Dwarf goat
+Kiko goat
+Spanish goat
+Myotonic goat|fainting goat|tennessee fainting goat
+San Clemente Island goat
+Arapawa goat
+Golden Guernsey goat
+Valais Blackneck|valais blackneck goat
+Bagot goat
+Old English goat
+Irish goat
+Damascus goat
+Jamnapari
+Beetal
+Black Bengal goat
+Kalahari Red
+Savanna goat
+Sirohi
+Barbari goat
+Don goat
+Orenburg goat
+Kinder goat
+Wild sheep
+Marco Polo argali
+Tibetan argali
+Altai argali
+Gobi argali
+Karakoram argali
+Ladakh urial
+Punjab urial
+Kopet Dag sheep
+Snow goat
+Himalayan ibex
+Tur
+Caucasian tur
+Bharal blue sheep|blue sheep
+Sumatran serow
+Mainland serow
+Formosan serow
+Muskox
+Barren ground muskox
+Mishmi takin
+Sichuan takin
+Bhutan takin
+Tibetan gazelle
+Slender-horned gazelle
+Mhorr gazelle
+Edmi gazelle
+Springbuck
+Puku antelope
+Kob antelope
+Uganda kob
+Ellipsen waterbuck
+Vaal rhebok
+Grey rhebok
+Klipspringer antelope
+Oribi antelope
+Steenbuck
+Pygmy antelope
+Bates's pygmy antelope
+Suni antelope
+Salt's dik-dik
+Natal red duiker
+Lowland bongo
+Sitatunga antelope
+Cape bushbuck
+Harnessed bushbuck
+Imbabala
+Nyala antelope
+Eland antelope
+Lord Derby eland
+Cape eland
+Nilgai bluebull|blue bull
+Chousingha
+Indian antelope
+Giant sable
+South African oryx
+Beisa oryx
+Scimitar-horned oryx
+Addax antelope
+Kongoni
+Tsessebe
+Topi antelope
+Bontebok antelope
+Common wildebeest
+White-bearded wildebeest
+Brindled gnu
+Gnu
+Pronghorn antelope
+American antelope
+Saiga antelope
+Tamaraw buffalo
+Steppe wisent
+Long-horned bison|bison latifrons
+Ancient bison|bison antiquus
+Shiras moose
+Caribou
+Woodland caribou
+Svalbard reindeer
+Forest reindeer
+Barbary stag
+Kashmir stag|hangul
+Maral
+White-lipped deer
+Sika
+Japanese deer
+Axis deer
+Hog deer
+Sambar
+Rusa deer|javan rusa
+Timor deer
+Philippine sambar
+Philippine spotted deer
+Barasingha swamp deer|swamp deer
+Sangai
+Thamin
+Indian muntjac|barking deer
+Black muntjac
+Leaf deer
+Pygmy muntjac
+Borneo yellow muntjac
+Carmen Mountains white-tailed deer
+Florida white-tailed deer
+Taruca deer
+Grey brocket|gray brocket
+Dwarf brocket
+Western roe deer
+Siberian roe
+Persian fallow
+Mesopotamian fallow deer
+Water deer
+Domestic reindeer
+Rhinoceros
+Sumatran rhino
+Black rhino
+White rhino
+Indian rhino|greater one-horned rhinoceros
+Square-lipped rhinoceros
+Hook-lipped rhinoceros
+Megalotragus
+Myotragus
+Reticulated giraffe
+Rothschild's giraffe
+Northern giraffe
+Southern giraffe
+Kordofan giraffe
+Nubian giraffe
+West African giraffe
+Angolan giraffe
+Kenyan giraffe
+Pachyrhinosaurus
+Achelousaurus
+Crittendenceratops
+Avaceratops
+Mojoceratops
+Bravoceratops
+Horned crocodile|voay
+Many-horned adder
+Eyelash viper
+Spider-tailed horned viper
+Persian horned viper
+Arabian horned viper
+Horned bush viper
+Rhinoceros rat snake
+Cranwell's horned frog
+Surinam horned frog
+Budgett's frog
+Horned treefrog
+Horned marsupial frog
+Coast horned lizard
+Desert horned lizard
+Regal horned lizard
+Short-horned lizard
+Greater short-horned lizard
+Pygmy short-horned lizard
+Round-tailed horned lizard
+Flat-tailed horned lizard
+Giant horned lizard
+Horned toad lizard
+Horny toad
+Thorny devil
+Four-horned chameleon
+Werner's chameleon
+Usambara three-horned chameleon
+Fischer's chameleon
+Mount Kenya chameleon
+Rosette-nosed chameleon
+Parson's chameleon
+Elephant-eared chameleon
+Meller's chameleon
+Horned leaf chameleon
+Pinocchio lizard
+Horned iguana
+Unicorn iguana
+Horned dragon
+Rhino-horned lizard
+Actaeon beetle
+Coconut rhinoceros beetle
+European rhinoceros beetle
+Eastern Hercules beetle
+Western Hercules beetle
+Chalcosoma
+Dynastes
+Megasoma
+Mars rhinoceros beetle
+Neptune beetle
+Satanas beetle
+Giraffe stag beetle
+Rainbow stag beetle
+Golden stag beetle
+Saw-tooth stag beetle
+Lesser stag beetle
+Onthophagus taurus|bull-headed dung beetle
+Minotaur beetle
+Scrawled cowfish
+Karkadann
+Bicorn
+Al-mi'raj
+Re'em
+Shedu
+Lamassu
+Dragon
+Chinese dragon
+Japanese dragon
+Baphomet
+Horned serpent
+Eikthyrnir
+Heiðrún
+Tanngrisnir and Tanngnjóstr
+Capricorn sea-goat
+Bonnacon
+Yale
+Yali
+Catoblepas
+Apennine chamois
+Balkan chamois
+Carpathian chamois
+Isard
+Zebu cattle
+Dwarf zebu
+Kuri cattle
+N'Dama
+Muturu
+Baoulé cattle
+Somba cattle
+Lagune cattle
+White Fulani
+Red Fulani|bororo cattle
+Sokoto Gudali
+Azawak cattle
+Kenana
+Butana
+Boran
+Fogera
+Horro
+Sheko
+Mursi cattle
+Karamojong cattle
+Nkone
+Tswana cattle
+Kerry cow
+Gelbvieh
+Simmental
+Charolais
+Limousin cattle
+Holstein
+Friesian cattle
+Dutch Belted
+Normande cattle
+Vosgienne
+Abondance cattle
+Bazadaise
+Blonde d'Aquitaine
+Parthenaise
+Maine-Anjou
+Rouge des Prés
+Ferrandaise
+Villard-de-Lans cattle
+Lourdaise
+Béarnaise cattle
+Casta cattle
+Mirandaise
+Marine Landaise
+Corse cattle
+Bretonne Pie Noir
+Froment du Léon
+Highland bull
+Gloucester cattle
+Vaynol cattle
+Welsh Black
+Glamorgan cattle
+Beef Shorthorn
+South Devon cattle
+Red Ruby Devon
+Shetland cattle
+Belgian Blue
+Rotbunt
+German Angler
+Hinterwälder
+Vorderwälder
+Murnau-Werdenfels
+Glan cattle
+Limpurger
+Ansbach-Triesdorfer
+Harzer Rotvieh
+Pinzgauer cattle
+Original Braunvieh
+Grauvieh
+Tyrolean Grey
+Ennstaler Bergschecken
+Carinthian Blondvieh
+Waldviertler Blondvieh
+Busa cattle
+Slavonian Syrmian Podolian
+Romanian Grey
+Ukrainian Grey
+Bulgarian Grey
+Iskar cattle
+Rhodopean Shorthorn
+Greek Shorthorn
+Katerini cattle
+Turkish Grey Steppe
+Anatolian Black
+East Anatolian Red
+Kurdi cattle
+Damascus cattle
+Egyptian Baladi
+Sheko cattle
+Ankole-Watusi cattle
+Inkuku
+Bonsmara
+Afrikaner
+Drakensberger cattle
+Kuri
+Red Bororo
+Mbororo
+Wodaabe cattle
+Gudali
+Keteku
+Ndama cattle
+Kapsiki cattle
+Namchi cattle
+Abigar cattle
+Nuer cattle
+Dinka cattle
+Toposa cattle
+Mursi
+Karamojong
+Barotse cattle
+Tonga cattle
+Malawi Zebu
+Madagascar Zebu
+Zebu bull
+American Brahman
+Indu-Brasil
+Guzerat
+Gyr
+Kankrej cattle
+Hariana
+Rathi cattle
+Nagori cattle
+Mewati cattle
+Ponwar cattle
+Malvi cattle
+Nimari cattle
+Dangi cattle
+Deoni cattle
+Red Kandhari
+Gaolao
+Bargur cattle
+Pulikulam
+Umblachery
+Vechur
+Kasaragod Dwarf
+Punganur
+Krishna Valley cattle
+Siri cattle
+Lohani cattle
+Dhanni cattle
+Cholistani cattle
+Achai cattle
+Bhagnari
+Thari cattle
+Kenkatha
+Bachaur
+Khariar
+Binjharpuri
+Ghumusari
+Motu cattle
+Badri cattle
+Ladakhi cattle
+Madura bull
+Philippine Native cattle
+Yellow cattle
+Yanbian cattle
+Qinchuan cattle
+Nanyang cattle
+Luxi cattle
+Jinnan cattle
+Mongolian cattle
+Kazakh Whiteheaded
+Japanese Black
+Japanese Brown
+Japanese Shorthorn
+Kobe beef cattle
+Mishima
+Jeju Black cattle
+Korean Brindle
+Criollo
+Blanco Orejinegro
+Costeño con Cuernos
+Caracu
+Curraleiro
+Pantaneiro
+Crioulo Lageano
+Franqueiro
+Florida Cracker
+Pineywoods
+Texas Longhorn steer
+Corriente cattle
+Lidia
+Retinta
+Berrenda
+Avileña-Negra Ibérica
+Morucha
+Sayaguesa
+Alistana-Sanabresa
+Tudanca
+Monchina
+Asturian Mountain
+Asturian Valley
+Rubia Gallega
+Caldelá
+Vianesa
+Frieiresa
+Limiá
+Pirenaica
+Serrana de Teruel
+Menorquina
+Mallorquina cattle
+Palmera cattle
+Arouquesa
+Brava de Lide
+Garvonesa
+Preta cattle
+Cinisara
+Modicana
+Agerolese
+Calvana
+Garfagnina
+Pontremolese
+Cabannina
+Rendena
+Valdostana
+Sardo-Modicana
+Sarda cattle
+Pustertaler
+Grigio Alpina
+Reggiana
+Bianca Val Padana
+Chianina bull
+Rätisches Grauvieh
+Evolène cattle
+Hérens cattle
+Telemark cattle
+Danish Red
+Jutland cattle
+Polish Red
+Polish Whitebacked
+Carpathian Brown
+Bohemian Red
+Pinzgau
+Kostroma cattle
+Kholmogory
+Yaroslavl cattle
+Red Steppe
+Kalmyk
+Yakut cattle
+Buryat cattle
+Tibetan cattle
+Wild yak
+Tibetan yak
+Dzo bull
+Dzomo
+Gaur bull
+Indian bison
+Banteng bull
+Tembadau
+Kouprey bull
+Carabao
+Kerbau
+Jafarabadi buffalo
+Surti buffalo
+Mehsana buffalo
+Bhadawari buffalo
+Toda buffalo
+Pandharpuri buffalo
+Murrah
+Nili-Ravi
+Kundi buffalo
+Egyptian buffalo
+Anatolian buffalo
+Italian buffalo
+Bulgarian Murrah
+Dwarf buffalo
+Red buffalo
+Mountain anoa bull
+Tamarau
+Asian buffalo
+Bison bull
+Plains buffalo
+Wood buffalo
+Caucasian wisent
+Bison occidentalis
+Steppe wisent bull
+Bison priscus
+Giant long-horned bison
+Bos primigenius
+Indian aurochs
+African aurochs
+Heck cattle
+Tauros cattle
+Pelorovis antiquus
+Giant buffalo
+Bubalus
+Leptobos
+Heifer
+Stone's sheep
+Fannin sheep
+Snow ram
+Siberian snow sheep
+Kamchatka snow sheep
+Kazakh argali
+Tian Shan argali
+Mongolian argali
+Severtzov's argali
+Karatau argali
+Nyan
+Afghan urial
+Bukhara urial
+Transcaspian urial
+Blanford's urial
+Elburz red sheep
+Esfahan mouflon
+Konya mouflon
+Anatolian mouflon
+Red sheep
+Barbary ram
+Dwarf bharal
+Ram sheep
+Spanish Merino
+Rambouillet ram
+Delaine Merino
+Debouillet
+Somerset sheep
+Portland
+Manx Loaghtan sheep
+Multi-horned sheep
+Icelandic ram
+Faroese sheep
+Norwegian Spælsau
+Villsau
+Old Norwegian sheep
+Gute sheep
+Gotland
+Karakul sheep
+Astrakhan sheep
+Tsigai
+Hortobágy Racka
+Zackel sheep
+Wallachian
+Valachian sheep
+Corsican sheep
+Altamurana
+Sopravissana
+Manech
+Basco-Béarnaise
+Churra
+Merino Branco
+Bordaleira
+Churra da Terra Quente
+Mouflon ram
+Tibetan sheep
+Gaddi sheep
+Rampur Bushair
+Deccani sheep
+Nellore sheep
+Afghan Karakul
+Awassi ram
+Kivircik
+Hamdani sheep
+Barki sheep
+Ossimi
+Rahmani sheep
+Damara
+Sudan Desert sheep
+Uda sheep
+Yankasa
+West African Dwarf sheep
+Djallonké
+St. Croix
+Hog Island sheep
+Santa Cruz sheep
+Black Welsh Mountain
+Balwen
+Badger Face Welsh Mountain
+Torddu
+Torwen
+Hill Radnor
+Scottish Blackface ram
+Lewis Blackface
+Lanark Blackface
+Rough Fell sheep
+Swaledale ram
+Whitefaced Woodland
+Penistone sheep
+Lonk sheep
+Derbyshire Gritstone sheep
+Herdwick ram
+Exmoor Horn sheep
+Norfolk Horn
+Wiltshire Horn sheep
+Boreray
+North Ronaldsay
+Shetland ram
+Castlemilk Moorit
+Mull Blackface
+Domestic goat
+Wild goat bull
+Pasang
+Markhor goat
+Straight-horned markhor
+Kabul markhor
+Astor markhor
+Suleiman markhor
+Capricorn
+Nubian ibex bull
+Siberian ibex bull
+Gobi ibex
+Altai ibex
+Asiatic ibex
+Beceite ibex
+Gredos ibex
+Ronda ibex
+Sierra Nevada ibex
+Iberian wild goat
+Caucasian ibex
+Kuban tur
+Dagestan tur
+Walia
+Abyssinian ibex
+Aegagrus
+Cretan ibex
+Cretan wild goat
+Sindh wild goat
+Chiltan ibex
+Turkmen wild goat
+LaMancha
+Saanen
+Toggenburg goat
+British Alpine
+French Alpine
+Oberhasli goat
+Sable Saanen
+Nigerian Dwarf
+Pygmy
+Kiko
+Savanna
+Kalahari Red goat
+Spanish goat buck
+Myotonic
+Arapawa
+San Clemente goat
+Cashmere
+Pygora
+Nigora
+Kinder
+Golden Guernsey
+Bagot
+Irish goat breed
+Dutch Landrace goat
+Thüringer goat
+Bunte Deutsche Edelziege
+Appenzell goat
+Grisons Striped goat
+Peacock goat
+Booted goat
+Verzasca goat
+Nera Verzasca
+Maltese goat
+Murciana-Granadina
+Malagueña goat
+Florida goat
+Payoya
+Blanca Celtibérica
+Serrana goat
+Bravia goat
+Charnequeira
+Poitou goat
+Rove goat
+Pyrenean goat
+Massif Central goat
+Corsican goat
+Sarda goat
+Garganica
+Aspromontana
+Orobica
+Bionda dell'Adamello
+Lop-eared goat
+Damascus
+Shami goat
+Kilis goat
+Hair goat
+Kil goat
+Ankara goat
+Norduz goat
+Black Bedouin goat
+Mamber goat
+Jamnapari goat
+Beetal goat
+Black Bengal
+Barbari
+Sirohi goat
+Osmanabadi goat
+Malabari goat
+Attappady Black
+Changthangi goat
+Chegu goat
+Gaddi goat
+Zalawadi goat
+Mehsana goat
+Kutchi goat
+Surti goat
+Teddy goat
+Kamori goat
+Dera Din Panah goat
+Nachi goat
+Pak Angora
+Jining Grey goat
+Chengdu Ma goat
+Matou goat
+Liaoning Cashmere goat
+Inner Mongolia Cashmere goat
+Tibetan goat
+Zalawadi
+Katjang
+Philippine Native goat
+Korean Native goat
+Japanese Saanen
+Tokara goat
+Shiba goat
+West African Dwarf goat
+Red Sokoto
+Sahel goat
+Small East African goat
+Galla goat
+Somali goat
+Boran goat
+Mubende goat
+Tswana goat
+Mashona goat
+Nguni goat
+Kalahari goat
+Moroccan Draa goat
+Barki goat
+Zaraibi goat
+Nubian
+Sudan Nubian goat
+Desert goat
+Don
+Orenburg
+Soviet Mohair goat
+Russian White goat
+Megrelian goat
+Carpathian goat
+Bilberry goat
+Mountain goat billy
+Oreamnos
+Chamois buck
+Alpine chamois
+Anatolian chamois
+Isard chamois
+Southern chamois
+Gray goral
+Grey long-tailed goral
+Japanese serow buck
+Golden takin
+Tibetan takin
+White-tailed gnu
+Cookson's wildebeest
+Nyasaland gnu
+Eastern white-bearded wildebeest
+Western white-bearded wildebeest
+Hartebeest bull
+Lelwel
+Jackson's hartebeest
+Damaliscus
+Tiang antelope
+Korrigum antelope
+Hunter's antelope
+Hunter's hartebeest
+Blesbuck
+Bontebuck
+Black wildebeest bull
+Palanca negra
+Southern oryx
+Fringe-eared oryx bull
+White oryx
+Addax bull
+Screwhorn antelope
+Waterbuck bull
+Defassa
+Kafue Flats lechwe
+Red lechwe bull
+Black lechwe bull
+Mrs Gray's lechwe
+Nile lechwe bull
+Kob bull
+White-eared kob bull
+Puku bull
+Reedbuck bull
+Bohor
+Impala ram
+Black-faced impala ram
+Rooibok
+Springbok ram
+Gerenuk bull
+Clarke's gazelle
+Dibatag gazelle
+Thomson's gazelle buck
+Dorcas
+Rhim
+Loder's gazelle
+Dama
+Addra gazelle
+Speke's gazelle bull
+Pelzeln's gazelle
+Soemmerring's gazelle bull
+Bright's gazelle
+Arabian mountain gazelle
+Idmi
+Acacia gazelle
+Chinkara gazelle
+Goitered gazelle bull
+Persian gazelle
+Black-tailed gazelle
+Goa antelope
+Mongolian gazelle bull
+Zeren
+Przewalski's gazelle bull
+Chiru
+Tibetan antelope bull
+Saiga bull
+Blackbuck antelope
+Nilgai antelope
+Prongbuck
+Sonoran pronghorn
+Peninsular pronghorn
+Mexican pronghorn
+Oregon pronghorn
+American pronghorn
+Kudu bull
+Greater kudu bull
+Lesser kudu bull
+Cape kudu
+Bongo bull
+Eastern bongo
+Western bongo
+Lowland bongo bull
+Nyala bull
+Lowland nyala
+Mountain nyala bull
+Bushbuck ram
+Kéwel
+Harnessed antelope
+Sitatunga bull
+Marshbuck
+Eland bull
+Common eland bull
+Giant eland bull
+Patterson's eland
+Livingstone's eland
+Cape eland bull
+Duiker antelope
+Grey duiker
+Bush duiker
+Blue duiker buck
+Maxwell's duiker buck
+Red duiker
+Peters' duiker
+Black-backed duiker
+Bay duiker buck
+Ogilby's duiker buck
+Yellow-backed duiker buck
+Zebra duiker buck
+Aders' duiker buck
+Klipspringer buck
+Klippspringer
+Oribi buck
+Steinbok
+Steinbuck
+Cape grysbok buck
+Sharpe's grysbok buck
+Silver dik-dik buck
+Royal antelope buck
+Dwarf antelope
+Neotragus
+Suni buck
+Beira antelope
+Hirola antelope
+Rhebok
+Wapiti
+Mountain caribou
+Grant's caribou
+Porcupine caribou
+Doe reindeer
+Barren-ground reindeer
+Finnish forest reindeer
+Siberian tundra reindeer
+Eurasian elk
+European elk
+Western moose
+Eastern moose
+Shiras moose bull
+Chukotka moose
+Amur moose
+Yakutian moose
+Tule elk bull
+Manchurian wapiti
+Siberian wapiti
+Tian Shan wapiti
+Alashan wapiti
+Kashmir red deer
+Shou
+Sikkim stag
+Bukhara deer
+Barbary red deer
+Atlas deer
+Mesola red deer
+Norwegian red deer
+Swedish red deer
+Crimean red deer
+Caucasian red deer
+Carpathian red deer
+Fallow buck
+White fallow deer
+Whitetail
+Whitetail buck
+Virginia deer
+Northern white-tailed deer
+Texas white-tailed deer
+Dakota white-tailed deer
+Kansas white-tailed deer
+Mexican white-tailed deer
+Venezuelan white-tailed deer
+Coiba Island white-tailed deer
+Columbian black-tailed deer
+Desert mule deer
+Burro deer
+Cedros Island mule deer
+Southern mule deer
+Inyo mule deer
+California mule deer
+Spotted deer
+Calamian hog deer
+Bawean hog deer
+Sunda sambar
+Moluccan rusa
+Philippine sambar deer
+Prince Alfred's deer
+Visayan deer
+Brow-antlered deer
+Manipur brow-antlered deer
+Burmese brow-antlered deer
+Siamese eland's deer
+Schomburgk deer
+Hard-ground barasingha
+Dybowski's sika
+Formosan sika
+Kerama deer
+Yakushima sika deer
+Shansi sika deer
+Red muntjac
+Chinese muntjac
+Fea's barking deer
+Annamite muntjac
+Large-antlered muntjac
+Bornean yellow muntjac buck
+Tufted deer buck
+Michie's tufted deer
+European roe deer
+Capreolus
+Huemul
+Andean deer
+Guemal
+North Andean deer
+Chilean huemul
+Marsh deer stag
+Pampas deer buck
+Red brocket deer
+Brown brocket deer
+Merida brocket deer
+Little red brocket deer
+Pygmy brocket deer
+Ecuador red brocket
+Peruvian dwarf brocket
+Andean pudu
+Irish elk stag
+Giant deer
+Megaloceros giganteus
+Stag-moose
+Cervalces
+Broad-fronted moose
+Cervalces latifrons
+Eucladoceros dicranios
+Sinomegaceros
+Praemegaceros
+Candiacervus
+Cretan dwarf deer
+Ryukyu muntjac
+Schomburgk's deer stag
+Dicrocerus
+Procervulus
+Merycodus
+Ramoceros
+Cranioceras
+Syndyoceras
+Protoceras
+Kyptoceras
+Paleomeryx
+Climacoceras
+Prolibytherium
+Samotherium
+Bramatherium
+Giraffokeryx
+Palaeotragus
+Shansitherium
+Helladotherium
+Okapi bull
+Masai giraffe
+Kilimanjaro giraffe
+Thornicroft's giraffe
+Rhodesian giraffe
+Cape giraffe
+Baringo giraffe
+Uganda giraffe
+Somali giraffe
+Giraffe bull
+Brontops
+Embolotherium
+Dolichorhinus
+Diceratherium
+Menoceras
+Teleoceras
+Aphelops
+Chilotherium
+Coelodonta
+Stephanorhinus
+Dicerorhinus
+Ceratotherium
+Diceros
+Rhinoceros unicornis
+Lesser one-horned rhinoceros
+Asian two-horned rhinoceros
+Hairy rhinoceros
+Javan rhino
+Northern white rhino
+Southern white rhino
+Elasmotherium sibiricum
+Paraceratherium
+Merck's rhino
+Narrow-nosed rhino
+Etruscan rhinoceros
+Kirchberg rhinoceros
+Bovid
+Bovine
+Caprine
+Ovis
+Capra
+Bos
+Bison bison
+Bubalus bubalis
+Syncerus caffer
+Ovibos
+Gazella
+Antilope
+Tragelaphus
+Hippotragus
+Kobus
+Cephalophus
+Alcelaphus
+Connochaetes
+Cervus
+Odocoileus
+Rangifer
+Alces
+Dama dama
+Muntiacus
+Antilocapra
+Giraffa
+Rhinocerotidae
+Rhinoceros beetle larva
+Eastern Hercules
+Elephant stag beetle
+Giant stag beetle
+Prosopocoilus
+Lucanus cervus
+Dorcus titanus
+Titan stag beetle
+Cyclommatus
+Odontolabis
+Hexarthrius
+Chiasognathus
+Darwin's beetle
+Chilean stag beetle
+Sphaenognathus
+Lamprima
+Rhinoceros dung beetle
+Bison dung beetle
+Spanish moon beetle
+Copris lunaris
+Typhaeus typhoeus
+Phanaeus
+Rainbow scarab
+Golofa
+Trypoxylus dichotomus
+Allomyrina
+Xylotrupes
+Oryctes
+Oryctes nasicornis
+Hairy rhinoceros beetle
+Grant's rhinoceros beetle
+Strategus
+Tityus beetle
+Dynastes tityus
+Dynastes hercules
+Dynastes neptunus
+Golofa porteri
+Chalcosoma atlas
+Chalcosoma caucasus
+Megasoma elephas
+Megasoma actaeon
+Eupatorus gracilicornis
+Augosoma centaurus
+Centaurus beetle
+Horned treehopper
+Antlered flower beetle
+Horned passalus
+Horned fungus beetle
+Bolitotherus
+Longhorn cowfish fish
+Horned sungem
+Horned parakeet
+Horned owl bird
+Eurasian eagle owl
+Horned sungem bird
+Horned curassow
+Horned pheasant
+Satyr tragopan
+Temminck's tragopan
+Blyth's tragopan
+Cabot's tragopan
+Western tragopan
+Tragopan
+Horned guan bird
+Horned grebe bird
+Horned puffin bird
+Horned lark bird
+Horned coot bird
+Unicornfish fish
+Orangespine unicornfish
+Whitemargin unicornfish
+Horned iguana lizard
+Jackson's three-horned chameleon
+Trioceros jacksonii
+Trioceros
+Kinyongia
+Furcifer
+Calumma
+Rhampholeon
+Horned pygmy chameleon
+Matschie's chameleon
+Usambara soft-horned chameleon
+Tavetta chameleon
+Werner's three-horned chameleon
+Uluguru one-horned chameleon
+Wiedersheim's chameleon
+Cameroon sailfin chameleon
+Two-horned chameleon
+Rhinoceros viper snake
+Gaboon viper
+West African Gaboon viper
+Bitis nasicornis
+Kenya horned viper
+Mount Rungwe bush viper
+Atheris ceratophora
+Usambara bush viper
+Horned bush viper snake
+Eyelash palm pitviper
+Schlegel's viper
+Horned palm viper
+Horned pit viper
+Horn-nosed viper
+Pseudocerastes
+False horned viper
+Field's horned viper
+Persian horned viper snake
+Horned rat snake
+Rhinoceros snake
+Horned pacman frog
+Bell's horned frog
+Chacoan horned frog
+Amazonian horned frog
+Asian horned frog
+Megophrys
+Horned leaf frog
+Horned land frog
+Solomon Island leaf frog
+Gastrotheca cornuta
+Horned lizard Texas
+Blainville's horned lizard
+San Diego horned lizard
+Mexican plateau horned lizard
+Phrynosoma
+Horned anole lizard
+Ecuadorian horned anole
+Chamaeleolis
+Leaf-nosed lizard
+Ceratophora
+Nose-horned lizard
+Triceratops horridus
+Triceratops prorsus
+Torosaurus latus
+Styracosaurus albertensis
+Centrosaurus apertus
+Pachyrhinosaurus canadensis
+Einiosaurus procurvicornis
+Kosmoceratops richardsoni
+Diabloceratops eatoni
+Nasutoceratops titusi
+Chasmosaurine
+Centrosaurine
+Protoceratops
+Leptoceratops
+Zuniceratops christopheri
+Turanoceratops
+Yehuecauhceratops
+Sierraceratops
+Menefeeceratops
+Furcatoceratops
+Navajoceratops
+Terminocavus
+Bisticeratops
+Stellasaurus
+Wendiceratops pinhornensis
+Xenoceratops foremostensis
+Spiclypeus
+Mercuriceratops
+Judiceratops
+Ojoceratops
+Tatankaceratops
+Tatankacephalus
+Ugrunaaluk
+Pachyrhinosaurus perotorum
+Sinoceratops zhuchengensis
+Ceratosaurus nasicornis
+Carnotaurus sastrei
+Allosaurus
+Majungasaurus crenatissimus
+Rajasaurus narmadensis
+Ankylosaurus
+Euoplocephalus
+Nodocephalosaurus
+Saichania
+Tarchia
+Minotaurasaurus
+Pinacosaurus
+Stygimoloch spinifer
+Dracorex hogwartsia
+Horned crocodile Cuba
+Crocodylus robustus
+Meiolania platyceps
+Ninjemys
+Niolamia
+Horned gopher rodent
+Epigaulus
+Mylagaulid
+Uintatherium anceps
+Dinocerata
+Eobasileus
+Gobiatherium
+Arsinoitherium zitteli
+Embrithopoda
+Sivatherium giganteum
+Synthetoceras tricornatus
+Protoceratid
+Kyptoceras amatorum
+Hoplitomeryx
+Megacerops coloradensis
+Pelorovis oldowayensis
+Homoioceras
+Bison latifrons bull
+Ancient bison bull
+Antique bison
+Steppe bison bull
+Euceratherium
+Shrub-ox
+Bootherium
+Helmeted muskox
+Woodland muskox
+Soergelia
+Myotragus balearicus
+Balearic cave goat
+Megalotragus priscus
+Giant wildebeest
+Rusingoryx
+Gazella borbonica
+Sardinian giant deer
+Praemegaceros cazioti
 
 [drop]
 # Not a kind of animal (a freemartin is a calf born twin to a bull), or a second copy of an answer above (its

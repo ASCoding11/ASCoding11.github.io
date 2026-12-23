@@ -1,4 +1,4 @@
-/* Midnight Ops: the campaign. Each mission file in maps/ registers itself here with its map, soldiers, targets,
+/* WWII: Frontline: the campaign. Each mission file in maps/ registers itself here with its map, soldiers, targets,
    radio lines and script hooks (see maps/hamlet.js for the fields). A mission unlocks when the one before it is
    done (?unlock unlocks all for testing). The page builds one mission's world at start-up; choosing another
    mission on the title reloads the page with ?m=<id>. */

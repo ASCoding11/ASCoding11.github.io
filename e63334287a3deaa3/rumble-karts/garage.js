@@ -90,11 +90,10 @@
 
     // ---------------- drivers (no. 1 to 30; 0 is the usual helmeted driver) ----------------
     const DRIVERS = [
-      { name: 'Classic driver', parts: () => parts((F, P) => {
-        F(ball, C.skin, [0, .52, .05], [.34, .34, .34]);
-        F(box, C.visor, [0, .66, .46], [.72, .22, .2]);
-        P(helmet, [0, .75, 0], [1, 1.05, 1.08]);
-      }) },
+      { name: 'Classic driver', parts: () => {                                                      // the usual helmeted driver (../carkit.js), moved to sit on y = 0
+        const K = window.MK.kart({ trim: '#2e2942', driver: 'only', detail: 0 }), one = g => [{ g, p: [0, -1.16, .42], s: [1, 1, 1] }];
+        return { fixed: one(K.trim), painted: one(K.paint) };
+      } },
       { name: 'Sir Honksalot', taunt: 'HONK!', anim: 'flap', fx: ['#ffffff', '#e8e5f3'], parts: () => parts((F, P) => {
         const W = 0xfbfbff, ST = 0xc9cbd8;
         F(ball, W, [0, .3, -.03], [.32, .33, .36]);                                 // goose body
@@ -573,29 +572,10 @@
     const chassis = F => F(box, C.trim, [0, .55, 0], [2.2, .28, 3.3]);
     const stick = (F, y, z, tilt, c) => { F(cyl8, c || C.steel, [0, y - .18, z + .12], [.05, .45, .05], [-.6, 0, 0]); F(wheelRing, C.trim, [0, y, z], [1, 1, 1], [-(tilt || .9), 0, 0]); };
     const KARTS = [
-      { name: 'Classic kart', seat: { y: 1.2, z: -.4, s: 1 }, parts: () => parts((F, P) => {
-        const tube = cyl8, round = new THREE.CylinderGeometry(1, 1, 1, 14);
-        F(box, C.trim, [0, .55, 0], [2.3, .32, 3.5]);
-        F(box, C.trim, [0, .58, 1.92], [2.5, .3, .4]);
-        F(box, C.trim, [0, 1.45, -1.0], [1.25, .85, .3]);
-        for (const sd of [-1, 1]) {
-          F(box, C.trim, [.8 * sd, 1.35, -1.6], [.18, .7, .18]);
-          F(tube, C.steel, [.45 * sd, .84, -1.62], [.13, .7, .13], [H, 0, 0]);
-          F(box, C.tail, [.72 * sd, 1.06, -1.36], [.42, .16, .06]);
-          F(tube, C.lamp, [.56 * sd, .96, 1.95], [.16, .08, .16], [H, 0, 0]);
-          P(box, [1.14 * sd, .9, .04], [.34, .38, 1.02]);
-          P(box, [1.32 * sd, 1.62, -1.65], [.07, .46, .8]);
-        }
-        F(box, C.engine, [0, 1.42, -1.38], [.8, .3, .42]);
-        F(tube, C.steel, [0, 1.62, -1.38], [.16, .14, .16]);
-        F(wheelRing, C.trim, [0, 1.45, .45], null, [-.9, 0, 0]);
-        F(round, C.white, [0, 1.135, 1.3], [.4, .02, .4]);
-        F(box, C.white, [0, 1.826, -1.65], [.5, .02, .7]);
-        P(box, [0, .98, -.25], [2.0, .6, 2.2]);
-        P(box, [0, .88, 1.3], [1.7, .5, 1.3]);
-        P(box, [0, 1.75, -1.65], [2.6, .14, .7]);
-        round.dispose();
-      }) },
+      { name: 'Classic kart', seat: { y: 1.16, z: -.42, s: 1 }, parts: () => {                    // the usual kart with nobody in it (../carkit.js)
+        const K = window.MK.kart({ trim: '#2e2942', driver: false, detail: 0 }), one = g => [{ g, p: [0, 0, 0], s: [1, 1, 1] }];
+        return { fixed: one(K.trim), painted: one(K.paint) };
+      } },
       { name: 'Bathtub', seat: { y: 1.28, z: -.35, s: 1 }, parts: () => parts((F, P) => {
         chassis(F);
         P(box, [0, 1.0, -.1], [1.9, .8, 2.7]);                                              // the tub, painted outside
@@ -1227,11 +1207,12 @@
 
     // ---------------- what this player wears ----------------
     // Saved in this browser as rk_cos (the same five numbers as sent to the room), only while the Garage is open to them.
-    function mine() { return G.on ? G.cosOf(G.store.get('cos', '')) : null; }
+    const SHOP = ['driver', 'kart', 'wheels', 'wreck', 'horn'], can = (i, n) => !window.GameShop || GameShop.has(SHOP[i], n);   // while the shop is open, only what this player has won (../gameshop.js)
+    function mine() { const c = G.on ? G.cosOf(G.store.get('cos', '')) : null; return c && G.cosOf(c.map((n, i) => can(i, n) ? n : 0).join('.')); }
     function setMine(c) { G.store.set('cos', G.cosStr(c)); const me = G.S.me; if (me && me.isMe) G.setCos(me, c); }
     function botCos() { const r = n => Math.floor(Math.random() * (n + 1)); return [1 + r(DRIVERS.length - 2), r(KARTS.length - 1), r(WHEELS.length - 1), r(WRECKS.length - 1), 1 + r(HORNS.length - 2)]; }
 
-    const API = { DRIVERS, KARTS, WHEELS, HORNS, WRECKS, MOVES, dress, taunt, tauntStep, endTaunt, wreck, onKill, honk, heard, playHorn, mine, setMine, botCos, bodyGeo, wheelGeo, driverGeo, kartGeo, seatOf, TAUNT_S };
+    const API = { DRIVERS, KARTS, WHEELS, HORNS, WRECKS, MOVES, dress, taunt, tauntStep, endTaunt, wreck, onKill, honk, heard, playHorn, mine, setMine, botCos, can, bodyGeo, wheelGeo, driverGeo, kartGeo, seatOf, TAUNT_S };
     Object.assign(API, window.RumbleGarageUI(G, API));
     return API;
   };
@@ -1298,7 +1279,7 @@
     TS.add(new THREE.HemisphereLight(0xffffff, 0x9a94b8, .85));
     const sunL = new THREE.DirectionalLight(0xffffff, .7); sunL.position.set(5, 9, 7); TS.add(sunL);
     const cam = new THREE.PerspectiveCamera(26, 4 / 3, .1, 200);
-    const vcMat = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshPhongMaterial({ color: 0xff4d6d, specular: 0x55555f, shininess: 42 });
+    const vcMat = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshPhongMaterial({ color: 0xff4d6d, specular: 0x55555f, shininess: 42, vertexColors: true });
     const basic = new THREE.MeshBasicMaterial({ color: 0xffffff });
     let rt = null, buf = null, work = null;
     function snap(root, out, camPos, look, fov) {
@@ -1328,7 +1309,7 @@
         const D = A.driverGeo(c[0]), S = A.seatOf(c[1], c[0]); drv = new THREE.Group(); drv.position.set(0, S.y, S.z); drv.scale.setScalar(S.s); body.add(drv);
         for (const [geo, mat] of [[D.fixed, vcMat], [D.painted, paint]]) drv.add(new THREE.Mesh(geo, mat));
       }
-      if (parts !== 'driver') { const wg = A.wheelGeo(c[2]); for (const [x, z, f] of WPOS) { const w = new THREE.Mesh(wg, vcMat); w.position.set(x, .52, z); if (!f) w.scale.set(1.1, 1.08, 1.08); g.add(w); } }
+      if (parts !== 'driver') { const wg = A.wheelGeo(c[2]); for (const [x, z, f] of WPOS) { const w = new THREE.Mesh(wg, vcMat); w.position.set(x, .52, z); if (!f) w.scale.set(1.12, 1.08, 1.08); if (x < 0) w.rotation.y = Math.PI; g.add(w); } }
       return { g, body, drv };
     }
     function thumb(slot, n, out) {
@@ -1390,7 +1371,7 @@
       if (wrap) return;
       wrap = document.createElement('div'); wrap.id = 'garageWrap';
       wrap.innerHTML = `<div id="garage" class="sticker" role="dialog" aria-modal="true" aria-labelledby="gTitle">
-        <div class="g-head"><h2 id="gTitle">Garage</h2><span class="g-cap">Free to wear</span><button class="chip" id="gDone" type="button">Done</button></div>
+        <div class="g-head"><h2 id="gTitle">Garage</h2><span class="g-cap gs-cap">Free to wear</span><button class="chip" id="gDone" type="button">Done</button></div>
         <div class="g-left"><canvas id="gPrev" width="310" height="230" aria-label="Your kart"></canvas><div><div class="g-sum" id="gSum"></div><div class="g-btns" style="margin-top:8px"><button class="chip" id="gTaunt" type="button">Try taunt</button><button class="chip" id="gHorn" type="button">Honk</button></div></div></div>
         <div class="g-right"><div class="g-tabs" role="tablist">${SLOTS.map((s, i) => `<button type="button" role="tab" data-i="${i}">${s.tab}</button>`).join('')}</div><div class="g-grid" id="gGrid" role="tabpanel"></div></div></div>`;
       document.body.appendChild(wrap);
@@ -1414,15 +1395,16 @@
       wrap.querySelectorAll('.g-tabs button').forEach((b, i) => b.setAttribute('aria-selected', String(i === tab)));
       grid.innerHTML = '';
       S.list.forEach((it, n) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'g-tile'; b.setAttribute('aria-pressed', String(c[S.key] === n));
-        const cv = document.createElement('canvas'); cv.width = 224; cv.height = 168; b.appendChild(cv);
+        if (!A.can(S.key, n)) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'g-tile'; b.dataset.n = n; b.setAttribute('aria-pressed', String(c[S.key] === n));
+        const cv = document.createElement('canvas'); cv.dataset.n = n; cv.width = 224; cv.height = 168; b.appendChild(cv);
         const lab = document.createElement('span'); lab.textContent = n ? it.name : S.none; b.appendChild(lab);
         b.addEventListener('click', () => pick(S, n));
         grid.appendChild(b);
       });
       // draw the pictures a few at a time so the screen opens at once
       const tiles = [...grid.querySelectorAll('canvas')]; let i = 0;
-      const step = () => { if (!wrap || grid !== $('#gGrid') || SLOTS[tab] !== S) return; const t0 = performance.now(); while (i < tiles.length && performance.now() - t0 < 24) { try { thumb(S.key, i, tiles[i]); } catch (err) { console.error(err); } i++; } if (i < tiles.length) requestAnimationFrame(step); };
+      const step = () => { if (!wrap || grid !== $('#gGrid') || SLOTS[tab] !== S) return; const t0 = performance.now(); while (i < tiles.length && performance.now() - t0 < 24) { try { thumb(S.key, +tiles[i].dataset.n, tiles[i]); } catch (err) { console.error(err); } i++; } if (i < tiles.length) requestAnimationFrame(step); };
       step();
     }
     function pick(S, n) {
@@ -1430,7 +1412,7 @@
       A.setMine(c.some(v => v) ? c : null);
       if (S.key === 4) A.playHorn(n, 0, 0, true);
       if (S.key === 0 && n) tauntT = 0;
-      wrap.querySelectorAll('.g-tile').forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+      wrap.querySelectorAll('.g-tile').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === n)));
       paintSum(); refreshChip(); refreshHonk();
       if (S.key === 3) wreckFlash = performance.now();
     }
@@ -1462,7 +1444,8 @@
     function refreshHonk() { if (honkBtn) honkBtn.hidden = !(G.on && G.isTouch && cur()[4]); }
     // show or hide everything the Garage adds, as garageOn() says now
     function access() {
-      const on = G.on;
+      const on = G.on, me = G.S.me, c = on ? A.mine() : null;
+      if (me && me.isMe && G.cosStr(me.cos) !== G.cosStr(c)) G.setCos(me, c);
       if (on && !chip) {
         style(); chip = document.createElement('button'); chip.type = 'button'; chip.id = 'bGarage'; chip.className = 'chip';
         chip.addEventListener('click', open); $('#swatches').after(chip); refreshChip();

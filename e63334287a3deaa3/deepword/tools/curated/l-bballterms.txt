@@ -183,6 +183,655 @@ Cherry picking
 # (every hand-written answer of weight 3 to 5 is on the said list)
 
 [add]
+# plural spellings that belong to the singular answer
+# Batch 56: more real answers.
+rim
+basket
+backboard square|the box|square
+net hook
+shot chart
+key area|the paint|paint|lane
+painted area
+free throw lane
+low block|block area
+short corner
+dunker spot
+slot
+high post area
+low post area
+mid post
+nail
+apex of the key
+coaching box
+team bench
+substitution|sub|substitute
+checking in
+timeout huddle|huddle
+full timeout
+twenty second timeout
+media timeout
+challenge|coach's challenge
+replay review|instant replay
+jump ball
+shot attempt
+field goal attempt|fga
+free throw percentage
+three point percentage
+effective field goal percentage
+true shooting percentage
+usage rate
+player efficiency rating|per
+win shares
+offensive rating
+defensive rating
+net rating
+pace
+assist to turnover ratio
+rebounds per game
+assists per game
+steals per game
+blocks per game
+minutes per game
+double digits
+stat line
+stuff the stat sheet
+career high
+season high
+franchise record
+triple double machine
+five by five
+40 point game
+50 point game
+scoring title
+scoring champion
+rebounding title
+assist leader
+most improved player
+defensive player of the year|dpoy
+coach of the year
+executive of the year
+finals mvp
+all nba
+all defensive team|all defense
+all rookie team
+hall of fame|hall of famer
+retired jersey|jersey retirement
+banner
+championship ring|ring
+larry o'brien trophy
+championship
+title
+dynasty
+three peat
+repeat
+back to back
+sweep
+game seven|game 7
+series
+best of seven
+conference finals
+eastern conference
+western conference
+division
+seed|seeding
+play in tournament|play in
+home court advantage
+road game
+home game
+regular season
+preseason
+offseason
+trade deadline
+free agency|free agent
+max contract
+rookie contract
+rookie scale
+salary cap
+luxury tax
+two way contract
+ten day contract
+waived|waivers
+buyout
+sign and trade
+draft night
+lottery pick
+second round pick
+undrafted
+one and done
+redshirt
+walk on
+scholarship
+recruit|recruiting
+five star recruit
+mcdonald's all american
+high school basketball
+selection sunday
+first four
+round of 64
+round of 32
+bubble team
+bid
+at large bid
+automatic bid
+conference tournament
+nit
+upset
+bracket buster
+mid major
+power conference
+euroleague
+fiba
+olympic basketball
+dream team
+world cup
+summer league
+wnba finals
+big3
+pick up run
+run
+open gym
+gym rat
+hooper|hooping
+shooter's touch|touch
+range
+deep range
+green light
+heat
+on fire
+he's on fire
+hot hand
+cold streak
+shooting slump
+slump
+streaky shooter
+catch and shoot
+off the dribble
+pull up three
+transition three
+deep two
+long two
+and one finish
+finish
+finish at the rim
+contested shot
+open shot
+wide open
+good look
+bad shot
+shot selection
+heat check three
+off balance shot
+leaner
+one legged fadeaway
+jumper
+set play
+play call
+inbounds play
+baseline out of bounds play|blob
+sideline out of bounds play|slob
+after timeout play|ato
+last shot
+end of quarter
+two for one
+foul to give
+intentional fouling
+hack a
+bonus free throws
+technical free throw
+and one free throw
+missed free throw
+make
+miss
+airball chant
+bench mob
+second unit
+closing lineup
+death lineup
+twin towers
+big three
+superteam
+showtime
+seven seconds or less
+grit and grind
+pace and space
+positionless basketball
+three and d|3 and d
+stretch five
+point center
+combo forward
+wing player
+guard play
+small forward position
+lead guard
+off guard
+backup point guard
+sixth man role
+bench player
+twelfth man
+waterboy
+assistant coach
+trainer
+general manager
+owner
+commissioner
+scout
+scouting report
+film session|film
+game plan
+adjustment
+halftime adjustment
+matchup
+mismatch
+switch everything
+hedge
+hard hedge
+show
+ice|ice the pick and roll
+blitz
+drop coverage
+go under
+go over
+fight through screen
+help side defense
+weak side
+strong side
+ball side
+rotation
+rotate
+recover
+contest
+hands up
+active hands
+charge taken
+draw a foul
+draw contact
+foul drawing
+free throw rate
+and one opportunity
+whistle
+call
+no call
+bad call
+make up call
+superstar call
+flagrant one
+flagrant two
+technical
+double technical
+suspension
+fined
+unsportsmanlike foul
+disqualifying foul
+team foul
+foul limit
+six fouls
+five fouls
+fouled
+illegal screen|moving screen
+illegal defense
+zone violation
+kicked ball violation
+double foul
+offensive goaltending
+backboard violation
+free throw violation
+jump ball violation
+ten second backcourt
+three second lane violation
+palming violation
+traveling violation
+gather step
+zero step
+two steps
+stride stop
+spin
+euro
+hop step
+gallop step
+up fake
+ball fake
+jab
+rip through
+sweep through
+crossover step
+hesitation move
+in and out
+in and out dribble
+killer crossover
+double crossover
+shamgod|shammgod
+snatch back
+between the legs crossover
+behind the back crossover
+stutter step
+retreat dribble
+pound dribble
+low dribble
+speed dribble
+control dribble
+change of pace
+change of direction
+dribble handoff|dho
+handoff
+pitch
+kick out
+drive and kick
+penetrate|penetration
+attack the rim
+paint touch
+post entry
+duck in
+seal
+back down
+face up
+turnaround hook
+baby hook shot
+drop step move
+up and under move
+dream shake move
+sky hook shot
+alley oop dunk
+self oop
+lob pass
+touch pass
+hockey assist
+secondary assist
+potential assist
+wraparound pass
+baseball pass
+full court pass
+hook pass
+push pass
+one handed pass
+two handed pass
+lead pass
+cross court pass
+swing pass
+dump off
+dump pass
+flip pass
+shovel pass
+errant pass
+bad pass
+pick
+backpick
+back screen
+down screen
+flare screen
+pin down
+cross screen
+stagger screen
+elevator screen
+hammer screen
+ucla cut
+v cut
+l cut
+curl
+fade
+flash
+basket cut
+cut
+off ball movement
+spacing the floor
+floor spacing
+five out
+four out one in
+high low
+# (merged into horn)
+flex offense
+spain pick and roll
+chicago action
+iverson cut
+zipper cut
+shuffle cut
+weave
+dribble drive motion
+read and react
+seven seconds
+pace of play
+half court press
+diamond press
+1 2 1 1 press
+2 2 1 press
+run and jump
+trap defense
+match up
+junk defense
+triangle and two
+2 3 zone defense
+3 2 zone
+1 2 2 zone
+pack line defense
+no middle
+shell drill
+mikan drill
+three man weave
+shooting drill
+free throw drill
+form shooting
+ball handling drill
+dribble drill
+defensive drill
+closeout drill
+scrimmage game
+pick up game
+half court game
+full court game
+game point
+game winner shot
+walk off
+horn|horns
+final buzzer
+halftime show
+tipoff time
+jump ball circle
+center jump
+shot clock reset
+fourteen second reset
+twenty four seconds
+half
+first half
+second half
+end of regulation
+regulation
+double double game
+streak
+winning streak
+losing streak
+tank|tanking
+rebuild
+contender
+underdog
+box score stats
+stats
+rebound margin
+fast break offense
+transition defense
+get back
+sprint back
+leak out
+trailer
+rim run
+rim runner
+lob threat
+vertical spacing
+stretch big
+point god
+bucket getter
+microwave
+sixth man spark
+spark plug
+glue guy
+three point specialist
+specialist
+defensive specialist
+stopper
+enforcer
+bruiser
+energy guy
+hustle play
+hustle
+loose ball dive
+floor burn
+hang on the rim
+rim grab
+rim hanger
+slam dunk
+flush
+throw down
+rattle in
+roll in
+in and out shot
+lip out
+rim out
+front rim
+back iron
+nothing but nylon
+cotton
+string music
+money
+bang
+wet
+dagger
+nail in the coffin
+heater
+microwave scorer
+volume shooter
+iso ball
+hero ball
+ball movement
+extra pass
+unselfish
+team ball
+chemistry
+eurostep
+pro hop
+power dribble
+power layup
+reverse
+scoop layup
+up and under layup
+finger roll layup
+floater shot
+runner shot
+spin layup
+double clutch layup
+360
+cradle dunk
+off the backboard dunk
+elbow dunk
+honey dip
+free throw line dunk
+put back dunk
+alley oop lob
+self alley oop
+rock the cradle
+poster dunk
+facial
+dunk on
+yam
+cooked
+torched
+burned
+blow by
+first step
+quick first step
+explosive
+athleticism
+wingspan
+length
+standing reach
+vertical jump
+max vertical
+combine
+nba combine
+draft combine
+measurements
+big board
+draft prospect
+prospect
+lottery ticket
+bust
+steal of the draft
+sleeper
+rookie wall
+sophomore slump
+veteran
+vet minimum
+journeyman
+two way player
+franchise player
+face of the franchise
+superstar
+all star starter
+all star reserve
+all star weekend
+rising stars
+skills challenge
+jersey swap
+warm up|warmups
+pregame
+postgame
+press conference
+locker room
+tunnel
+courtside
+courtside seats
+season ticket
+arena
+fieldhouse
+gymnasium|gym
+hardwood floor
+parquet
+floor
+court lines
+lane lines
+paint area
+free throw circle
+semicircle
+no charge zone
+painted key
+basket support
+stanchion
+padding
+shot clock display
+backboard light
+red light
+breakaway rim
+double rim
+chain net
+nylon net
+portable hoop
+driveway hoop
+basketball shoe|basketball shoes
+high top|high tops
+signature shoe
+ankle brace
+headband
+wristband
+arm sleeve
+compression sleeve
+knee pads
+mouthguard
+goggles
+jersey number
+warmup shirt
+shooting shirt
+practice jersey
+pinnie
+tank top
+uniform number
+ball pump
+basketball net
+rebounder
+shooting machine
+dribble goggles
+cones
+whistle blow
+clipboard
+playbook
+whiteboard
+coaching staff
 # More names for answers the list has. A kind of an answer is a spelling of it ("windmill dunk" is a dunk, "foul
 # shot" a free throw), and so is the verb ("dribbling", "dunking").
 dunk|slam|jam|dunking|tomahawk dunk|windmill dunk|reverse dunk|360 dunk|two handed dunk|one handed dunk|tomahawk|windmill|between the legs dunk|dunker
@@ -310,7 +959,7 @@ Referee|ref|refs|official
 Jersey|jerseys|uniform
 # The rest of the kit, like the jersey (a typed "shorts" was otherwise read as a misspelt "shots").
 Shorts|basketball shorts
-Sneakers|basketball shoes|shoes|kicks|high tops
+Sneakers|shoes|kicks
 Scoreboard
 HORSE|h o r s e|pig
 Around the world
@@ -395,6 +1044,679 @@ King of the court
 Baller|ballin|balling
 Playmaker
 Press break
+Count it
+And the foul
+Ice cold
+Clutch gene
+Cook
+Dime dropper
+Pill
+Bricklayer|brick layer
+Sniper
+Marksman
+Bomb
+Rainbow shot|rainbow
+Moon ball
+Push shot
+Tip dunk
+Stuff
+Rim rocker
+Chasedown block|chase down block
+Pickpocket
+Strip
+Takeaway
+Live-ball turnover
+Dead-ball turnover
+Unforced turnover
+Pass fake
+Between-the-legs pass
+Post feed
+Defensive foul
+Holding foul
+Illegal contact
+Over the back
+Push off
+Away-from-the-play foul
+Take foul
+Delay of game
+Continuation
+Verticality
+Cylinder rule|cylinder
+Embellishment
+Free throw attempt
+Free throw line extended
+Midcourt line|division line
+Crew chief
+Scorekeeper
+Timekeeper
+Shot clock operator
+Table official
+Glass cleaner
+Second-chance points
+Points in the paint
+Bench points
+Points off turnovers
+VORP|value over replacement player
+Box plus-minus
+Assist percentage
+Rebound percentage
+Block percentage
+Steal percentage
+Turnover percentage
+Minutes played
+Games played
+Games started
+Stocks
+Points per possession
+Points allowed
+Margin of victory
+Point differential
+Record|win loss record
+Winning percentage
+Games back
+Magic number
+Standings
+Tiebreaker
+Head-to-head
+Strength of schedule
+RPI
+NET rankings
+AP Poll
+Top 25
+Number one seed|no 1 seed|one seed
+National championship
+One Shining Moment
+Busted bracket
+Midnight Madness
+In-Season Tournament
+NBA Cup
+Celebrity game
+Training camp
+Media day
+Opening night
+Christmas Day games
+Conference semifinals
+First round
+Elimination game
+Closeout game
+Gentleman's sweep
+EuroBasket
+AfroBasket
+AmeriCup
+Big
+Primary ball handler
+Secondary ball handler
+Facilitator
+Scorer
+Slasher
+Unicorn
+Reserve
+Backup
+Towel waver
+Captain|team captain
+Player-coach
+Interim coach
+Strength coach
+Video coordinator
+Ball boy|ball kid
+Mascot
+Cheerleader
+Dance team
+PA announcer
+Commentator
+Color commentator
+Play-by-play
+Sideline reporter
+Agent
+Front office
+President of basketball operations
+First-round pick
+Number one overall pick|first overall pick
+Draft and stash
+GOAT
+Legend
+Phenom
+Prodigy
+Freshman
+Sophomore
+Junior
+Senior
+Grad transfer
+Transfer portal
+NIL
+Eligibility
+Early entry
+Declare for the draft
+Letter of intent
+Signing day
+Commit
+Decommit
+Official visit
+Prep school
+JUCO|junior college
+D1|division one
+Supermax
+Mid-level exception
+Bi-annual exception
+Trade exception
+Bird rights
+Restricted free agent
+Unrestricted free agent
+Qualifying offer
+Offer sheet
+Player option
+Team option
+No-trade clause
+Extension
+Rookie extension
+Stretch provision
+Amnesty
+Hard cap
+Soft cap
+Apron|second apron
+Repeater tax
+Cap space
+Dead money
+Trade request
+Holdout
+Tampering
+Load management
+DNP|did not play
+Injury report
+Day-to-day
+Minutes restriction
+Hardship exception
+Lockout
+Collective bargaining agreement
+Salary floor
+Jumbotron
+Hash marks
+Substitution box
+Rafters
+Court storming|storm the court
+Student section
+Pep band
+Ball rack
+Game ball
+Low tops
+Shooting sleeve
+Tights
+Knee brace
+Ankle tape
+Face mask|protective mask
+Finger tape
+Screen the screener
+Slip screen|slip the screen
+Ghost screen
+Floppy
+Box set
+1-4 high|one four high
+Stack
+Swing offense
+Pistol action|pistol
+Delay offense
+Four corners
+Stall
+Drag screen
+Step-up screen
+Rescreen
+Reject the screen
+Snake
+Short roll
+Roll man
+Screener
+Off-ball screen
+Split action
+Empty corner
+Inverted pick and roll
+Double drag
+Back cut
+Dribble penetration
+Ball reversal
+Clear out
+Footwork
+Shimmy
+Spin dribble
+Sidestep three|side step
+Spot-up|spot up shooter
+Set point
+Release
+Backspin
+Guide hand
+Shooting hand
+Cookie jar
+Shooting form
+Hail Mary
+Prayer
+Amoeba defense
+Diamond and one
+Press
+Triple team
+Help and recover
+Deny|denial defense
+Front the post|fronting
+On-ball defense
+Off-ball defense
+Ball pressure
+Perimeter defense
+Interior defense
+Rim protection
+Tag
+X-out
+Scram switch
+Crash the boards
+Tap out
+Tip drill
+Long rebound
+Hand in the face
+Stunt
+Dig
+Zone buster
+Zone offense
+Throw-in
+Penalty
+Clock management
+Running clock
+Mercy rule
+30-second timeout|thirty second timeout
+Advance the ball
+Late clock
+Early offense
+Secondary break
+2-on-1|two on one
+3-on-2|three on two
+Breakaway
+Coast to coast
+End to end
+Push the pace
+Tempo
+Half-court offense
+Set offense
+Last possession
+Comeback
+Blowout
+Nail-biter
+Rivalry game|rivalry
+Road trip
+Homestand
+Doubleheader
+Hot shot
+Two-ball dribbling
+Line sprints
+Zig-zag drill
+Figure eight
+11-man break|eleven man break
+5-on-5|five on five
+4-on-4|four on four
+Free throw routine
+Game speed
+Walkthrough
+Film study
+Conditioning
+Practice
+Scout team
+Tryouts
+Varsity
+Junior varsity|jv
+Intramurals
+Rec league
+Church league
+Got next|next
+Winners stay
+Make it take it
+Check ball|check
+Shirts and skins
+Run it back
+Win by two
+Ones and twos|1s and 2s
+Blacktop
+Playground
+The cage
+Mixtape
+Highlight reel|highlight
+B-ball|bball
+Roundball
+The Association
+Deuce
+Frozen rope
+In the zone
+Unconscious
+Feeling it
+Bounce
+Springs
+Vert
+Motor
+Basketball IQ
+Court vision
+Feel for the game
+Soft touch
+Ball control
+Body control
+Post presence
+Go-to move
+Signature move
+Bag
+Ball stopper
+Black hole
+Shot creator
+Instant offense
+Defensive anchor
+Point of attack defender
+Wing stopper
+Floor spacer
+Connector
+Table setter
+Lob catcher
+Vertical threat
+Screen setter
+Screen assist
+Charges drawn
+Contested rebound
+Hustle stats
+Loose balls recovered
+Clutch time
+Crunch time
+Winning time
+Money time
+The bubble
+Lottery team
+Playoff team
+Playoff push
+Ring chaser|ring chasing
+Trophy
+Player of the Year
+All-American
+Clutch Player of the Year
+Shot blocking
+Defending
+Free throw shooting
+Three point shooting
+Post play
+Perimeter
+Interior
+Lane agility
+Shuttle run
+Sprint
+Max vert|max vertical leap
+Hand size
+Wingspan to height ratio
+Pro day
+Workout
+Pre-draft workout
+Draft board
+Draft stock
+Draft day trade
+Trade machine
+Trade rumors
+Trade package
+Protected pick
+Unprotected pick
+Lottery protected
+Lottery odds
+Ping pong balls
+Tank job
+Losing record
+Winning record
+Above 500|over 500
+Under 500
+Fringe playoff team
+Bottom feeder
+Top seed
+Conference leader
+Division title
+Conference title
+Banner season
+Season opener
+Home opener
+Season finale
+Stretch run
+All-Star break
+Trade deadline deal
+Buyout market
+Waiver wire
+Claim off waivers
+Hardship signing
+Two-way deal
+Exhibit 10
+Training camp invite
+G League affiliate
+Assignment
+Recall
+Call-up
+Overseas
+Euro step layup
+Gather
+Two foot jump stop
+One foot takeoff
+Two foot takeoff
+Off one foot
+Inside hand finish
+Outside hand finish
+Off hand
+Weak hand
+Strong hand
+Left hand layup
+Right hand layup
+Mikan layup
+Baby jumper
+Elbow jumper
+Short corner jumper
+Baseline jumper
+Wing three
+Top of the key three
+Above the break three
+Catch and shoot three
+Corner pocket
+Feed the post
+Throw it ahead|hit ahead pass
+Ahead pass
+Bounce pass entry
+Pocket pass
+Wrap pass
+Drop off pass
+Kick ahead
+Hit the roller
+Find the open man
+Open man
+Lift
+Drift
+Shake
+45 cut
+Flare
+Curl cut
+Straight cut
+Banana cut
+Dive
+Roll
+Pop
+Slip
+Ghost
+Reject
+Snake dribble
+Hang dribble
+Stop and pop
+Step-through
+Shot put
+Up fake drive
+Rip and go
+Jab and go
+Hop step layup
+Euro hop
+Skied
+Sky
+Elevate
+Attack the closeout
+Closeout attack
+One pass away
+Two passes away
+Help line
+Gap
+Sag
+Sag off
+Go under the screen
+Over the top
+Lock and trail
+Top lock
+Chase
+Body up
+Wall up
+Verticality defense
+Swipe down
+Strip down
+Poke away
+Tip away
+Jump the passing lane|passing lane
+Gamble
+Ball watching
+Lost his man
+Blow the rotation
+Miscommunication
+Breakdown
+Help the helper
+Sink and fill
+Zone gap
+Overload
+Zone attack
+High post flash
+Flash cut
+Dive man
+Post seal
+Deep post position
+Block to block
+Rim to rim
+Free throw line jumper
+Charity shot
+Alley
+Rim attempt
+Shot at the rim
+Drives per game
+Isolation possessions
+Post-ups per game
+Catch and shoot percentage
+Pull-up percentage
+Corner three percentage
+Free throws made
+Field goals made
+Three pointers made|threes made
+Made basket|made shot
+Missed shot
+Rebound and putback
+Tip-out
+Team rebound
+Offensive rebounding percentage
+Defensive rebounding percentage
+Second chance
+Turnover margin
+Steal and score
+Run-out
+Rebound and outlet
+Push ahead
+Ball pressure defense
+Pressure defense
+Containment
+Keep in front
+Stay in front
+Slide your feet
+Move your feet
+Talk on defense
+Communication
+Call out screens
+Defensive call
+Switch call
+Shot clock winding down
+Clock running out
+Beat the buzzer
+At the buzzer
+Off the glass at the buzzer
+Banked in
+Rattled out
+Halfcourt buzzer beater
+Shot clock buzzer
+Game-tying shot
+Go-ahead basket
+Lead change
+Tie game
+Lead
+Deficit
+Double-digit lead
+Double-digit comeback
+Collapse
+Choke
+Run of points|scoring run
+10-0 run
+Answer back
+Momentum
+Spurt
+Drought
+Scoring drought
+Shooting woes
+Hot start
+Slow start
+Fast start
+Wire to wire
+Start to finish
+Back and forth
+Shootout
+Defensive battle
+Grind it out
+Ugly win
+Moral victory
+Must-win game
+Do or die
+Win or go home
+Rubber match
+Season series
+Tiebreaker game
+Box score line
+Stat stuffer
+Assist machine
+Rebound machine
+Shot swatter
+Volume scorer
+Efficient scorer
+Microwave guy
+Instant replay review
+Clock reset
+Possession review
+Out of bounds review
+Goaltending review
+Two-point attempt
+Three-point attempt
+Old-fashioned three-point play
+Six-point swing
+Four-point swing
+Bench mob energy
+Towel celebration
+Bench celebration
+Finger wag
+Three goggles
+Shimmy celebration
+Flex
+Scowl
+Talk trash|trash talk
+Trash talker
+Jawing
+Taunting
+Technical for taunting
+Hanging on the rim technical
+Delay of game warning
+Flagrant review
+Hostile environment
+Rocking arena
+Sold out
+Sellout crowd
+Home crowd noise
+Fans
+Superfan
+Rally towel
+Thundersticks
+Free throw distraction
+Curtain of distraction
+Halftime entertainment
+Timeout entertainment
+Mascot dunk
+Trampoline dunk
+Perfect 50
 
 [drop]
 # (nothing: the list has no data answers)

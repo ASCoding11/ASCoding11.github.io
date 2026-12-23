@@ -134,5 +134,117 @@ rose of sharon
 devil in the bush
 jessamine
 jonquil
+# More (batch 13): the girls' names on the other flower-name question, and Lobelia.
+nerine
+celandine
+wisteria
+Acacia
+Cassia
+columbine
+verbena
+gardenia
+freesia
+fuchsia
+lobelia
+calla lily
+cherry blossom
+mountain laurel
+anemone
+alyssum
+amaranth
+clematis
+edelweiss
+forsythia
+jacaranda
+mimosa
+oleander
+andromeda
+hebe
+cattleya
+vanda
+calypso orchid
+arethusa
+calendula
+celosia
+ohia lehua
+tiger lily
+brown eyed susan
+queen annes lace
+busy lizzie
+bouncing bet
+shasta daisy
+poinsettia
+orange blossom
+apple blossom
+peach blossom
+plum blossom
+almond blossom
+belladonna lily
+betony
+dandelion
+blue daisy
+madonna lily
+primula
+pikake
+ilima
+virginia bluebell
+gentian
+wild indigo
+ginger lily
+witch hazel
+sea holly
+sweet olive
+crape myrtle
+wood sorrel
+meadow rue
+black eyed susan vine
+jade vine
+champak
+tiare
+peruvian daffodil
+winter jasmine
+autumn crocus
+honesty
+heath
+rosemary
+senna
+sweet cicely
+zenobia
+laelia
+victoria water lily
+creeping jenny
+blue eyed mary
+sweet betsy
+thalia
+linden blossom
+mignonette
+princess flower
+sweet annie
+mountain avens
+lavender cotton
+sweet rocket
+cassiope
+queen of the prairie
+kiss me over the garden gate
+night blooming jasmine
+pheasants eye
+red trillium
+wood avens
+jacobs ladder
+solomons seal
+st johns wort
+goats beard
+mullein
+baneberry
+dusty miller
+maximilian sunflower
+ground ivy
+Garlic mustard|jack by the hedge
+Herb Paris|herb paris flower|true lovers knot
+St Bernard's lily|st bernards lily|saint bernards lily
+Basil flower|basil|sweet basil|holy basil|tulsi
+Aaron's beard|aarons beard|creeping st johns wort
+Asphodel|kings spear|jacobs rod
+Jerusalem sage|phlomis
 
 [drop]

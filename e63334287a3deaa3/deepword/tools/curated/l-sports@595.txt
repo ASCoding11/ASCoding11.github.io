@@ -101,6 +101,280 @@ powerchair football
 wheelchair curling
 wheelchair fencing
 ice speedway
+cycle polo
+Para Cycling
+Electric Wheelchair Hockey
+Inline Hockey
+Quad Skating
+Aggressive Inline Skating
+Roller Soccer
+Skate Cross
+Downhill Skateboarding
+Freestyle Skateboarding
+Vert Skating
+Street Skateboarding
+Park Skating
+Mountain Unicycling
+Trials Unicycling
+Unicycle Hockey
+Unicycle Basketball
+Dirt Jumping
+Slopestyle Mountain Biking
+Cross Country Mountain Biking
+Fat Biking
+Track Sprint
+Team Pursuit
+Individual Pursuit
+Madison Cycling
+Omnium
+Time Trial Cycling
+Criterium Racing
+Hill Climb Cycling
+Hardcourt Bike Polo
+Velodrome Racing
+Recumbent Racing
+Pump Track Racing
+Scooter Racing
+Electric Scooter Racing
+Stock Car Racing
+Late Model Racing
+Enduro Motorcycling
+Hare Scrambles
+Grass Track Racing
+Long Track Speedway
+Hillclimb Motorcycling
+Land Speed Racing
+Rally Raid
+Baja Racing
+Rock Crawling
+Mud Bogging
+Truck Pulling
+Drift Racing
+Time Attack
+Gymkhana
+Formula Two
+Formula Three
+Formula Ford
+Le Mans Racing
+Radio Controlled Car Racing
+Street Luge
+Kite Buggying
+Kite Landboarding
+Chuckwagon Racing
+Six Day Racing
+Stage Racing
+Tour Cycling
+Bike Packing
+Randonneuring
+Audax
+Touring Cycling
+Penny Farthing Racing
+Tandem Cycling
+Mountain Bike Marathon
+Enduro Mountain Biking
+Downhill Racing
+Four Cross
+Dual Slalom
+Freeride Mountain Biking
+Trials Riding
+Flatland BMX
+Street BMX
+Vert BMX
+Cycle Speedway
+Indoor Cycling
+Roller Derby
+Vert skateboarding
+Slalom skateboarding
+Blokart sailing
+Sand yachting
+Formula racing
+Open wheel racing
+GT racing
+Kart racing
+Superkart
+Banger racing
+Hot rod racing
+Autograss
+Autotesting
+Hillclimbing
+Figure 8 racing
+Legends car racing
+Modified racing
+Pickup truck racing
+Bandolero racing
+Folkrace
+Supermoto
+Supersport racing
+Moto2
+Moto3
+MotoE
+Flat track racing
+Endurocross
+Arenacross
+Minibike racing
+Pit bike racing
+Moped racing
+Sidecarcross
+Quad racing
+UTV racing
+Cross country rallying
+Short course off road racing
+Stadium Super Trucks
+Mud racing
+Sand drag racing
+Dune buggy racing
+Swamp buggy racing
+School bus racing
+Caravan racing
+Solar car racing
+Extreme E
+Slot car racing
+Pedal car racing
+Stunt riding
+Fixed gear racing
+Alleycat racing
+Cycle touring
+Sportive
+Time trialling
+Team time trial
+Scratch race
+Points race
+Elimination race
+Motor paced racing
+Mountain bike trials
+E-bike racing
+BMX dirt
+Tricycle racing
+Velomobile racing
+Human powered vehicle racing
+Jam skating
+Rhythm skating
+Roller dance
+Roller figure skating
+Roller speed skating
+Inline alpine
+Inline downhill
+Freestyle slalom skating
+Roller freestyle
+Roller basketball
+Longboard dancing
+Freeboarding
+Caster boarding
+Snakeboarding
+Freestyle scootering
+Onewheel racing
+Electric skateboarding
+Dirtsurfing
+Grass skiing
+Ice karting
+Wheelchair cricket
+Bed racing
+Pram racing
+Coffin racing
+Office chair racing
+Shopping cart racing
+Half Ironman
+Olympic triathlon
+Super sprint triathlon
+Indoor triathlon
+Ultraman
+carriage driving
+mountain bike orienteering
+para triathlon
+wheelchair handball
+wheelchair softball
+wheelchair dance
+wheelchair rugby league
+bikejoring
+triathlon sprint
+aquabike
+cross triathlon
+off road triathlon
+winter triathlon
+paracycling
+speedway bikes
+ironman
+motorcycle racing
+dirt biking
+Powerchair hockey
+Roller polo
+Auto polo
+Roll ball
+Wheelchair pickleball
+Wheelchair padel
+Bowl skating
+Surfskating
+Dog scootering
+Dog carting
+Horse boarding
+Scurry driving
+Chariot racing
+Wheelchair football
+Wheelchair lacrosse
+WCMX
+Wheelchair marathon
+Wheelchair slalom
+Wheelchair Aussie rules
+Motorcycle polo
+Autoball
+Unicycle racing
+Unicycle football
+Freestyle unicycling
+Flatland unicycling
+Street unicycling
+Hour record
+Kermesse
+Ultracycling
+24 hour mountain biking
+Cross country eliminator
+Short track cross country
+Formula 4
+Super Formula
+Indy NXT
+Supercars
+DTM
+Super GT
+BTCC
+IMSA
+WRC
+Isle of Man TT
+Dakar Rally
+Baja 1000
+Pikes Peak hill climb
+Monster Jam
+Nitrocross
+Indoor karting
+Shifter kart racing
+Dirt karting
+Drift triking
+Gravity biking
+Inline marathon
+Inline figure skating
+Footbiking
+Land windsurfing
+Combine demolition derby
+Top fuel
+Funny car
+Pro stock
+Motorcycle drag racing
+Bracket racing
+Formula Drift
+Rallysprint
+Regularity rally
+Road rally
+Autoslalom
+Car trials
+Ultra4 racing
+X-Trial
+Hard enduro
+SuperEnduro
+Beach racing
+Minimoto
+Motogymkhana
+Quadcross
+Truck trials
+Eco-marathon
+Formula Student
 
 [drop]
 street hockey

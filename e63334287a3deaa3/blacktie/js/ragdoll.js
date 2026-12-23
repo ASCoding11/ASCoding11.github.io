@@ -57,7 +57,7 @@
     rag.fChe0 = frame(rag.p.pelvis, rag.p.chest, rag.p.shL.clone().sub(rag.p.shR), new T.Quaternion());
     rag.root0 = actor.root.position.clone();
     actor.rag = rag;
-    actor.mixer.stopAllAction(); actor.nodes = {}; actor.upper = []; actor.fulls = []; actor.moves = []; actor._upperName = undefined;
+    actor.resetAnim();
     Rg.push(actor, impulse, at);
     Rg.list.push(rag);
     rag.pose = function (a) { pose(rag, a); };
@@ -178,18 +178,14 @@
   };
   // true once a body lies still and has been posed there: nothing about it changes until it is pushed again
   Rg.atRest = function (actor) { return !!(actor.rag && actor.rag.frozen && actor.rag.posed); };
-  // blend a living character back into animation (call when it should get up)
+  // blend a living character back into animation (call when it should get up): the actor lines its get-up clip up
+  // with the way the body lies (face up or face down) and blends from the ragdoll's pose into it
   Rg.release = function (actor) {
     var rag = actor.rag; if (!rag) return;
-    var snap = {}; for (var k in actor.bones) snap[k] = actor.bones[k].quaternion.clone();
-    var pelPos = actor.bones.pelvis.position.clone();
-    // face along the body (from feet to head) so the get-up turns the right way
-    var dir = rag.p.chest.clone().sub(rag.p.pelvis); dir.y = 0;
-    var face = Math.atan2(dir.x, dir.z);
+    var r = actor.fromRagdoll(rag);
     actor.rag = null;
-    Rg.list = Rg.list.filter(function (r) { return r !== rag; });
-    actor._blendFrom = snap; actor._blendPel = pelPos; actor._blendT = 0.55; actor._blendMax = 0.55;
-    return { yaw: face, x: rag.p.pelvis.x, z: rag.p.pelvis.z };
+    Rg.list = Rg.list.filter(function (x) { return x !== rag; });
+    return r;
   };
   Rg.update = function (dt) {
     for (var i = 0; i < Rg.list.length; i++) {

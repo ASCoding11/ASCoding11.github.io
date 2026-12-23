@@ -221,6 +221,932 @@ philippine sea|phillipine sea|philipine sea
 norwegian sea|norway sea
 gulf of thailand|thai gulf
 gulf of mexico|mexico gulf
+Plymouth Bay
+Casco Bay
+Penobscot Bay
+Frenchman Bay
+Passamaquoddy Bay
+Cobscook Bay
+Machias Bay
+Saco Bay
+Ipswich Bay
+Boston Bay
+Quincy Bay
+Dorchester Bay
+Duxbury Bay
+Mount Hope Bay
+Greenwich Bay
+Little Narragansett Bay
+Great South Bay
+Peconic Bay
+Gardiners Bay
+Shinnecock Bay
+Moriches Bay
+Great Peconic Bay
+Oyster Bay
+Raritan Bay
+Sandy Hook Bay
+Barnegat Bay
+Great Bay
+Rehoboth Bay
+Indian River Bay
+Assawoman Bay
+Sinepuxent Bay
+Chincoteague Bay
+Mobjack Bay
+Albemarle Sound
+Currituck Sound
+Onslow Bay
+Long Bay
+Winyah Bay
+Bulls Bay
+St Helena Sound
+Port Royal Sound
+Apalachee Bay
+Apalachicola Bay
+St Andrew Bay
+Choctawhatchee Bay
+Pensacola Bay
+Escambia Bay
+Perdido Bay
+Mississippi Sound
+Barataria Bay
+Terrebonne Bay
+Atchafalaya Bay
+Vermilion Bay
+Trinity Bay
+East Bay
+West Bay
+San Antonio Bay
+Aransas Bay
+Copano Bay
+Corpus Christi Bay
+Laguna Madre
+Charlotte Harbor
+Sarasota Bay
+Estero Bay
+Whitewater Bay
+Ponce de Leon Bay
+Hillsborough Bay
+Old Tampa Bay
+Half Moon Bay
+Bodega Bay
+Tomales Bay
+Drakes Bay
+Humboldt Bay
+Morro Bay
+San Pedro Bay
+Mission Bay
+Coos Bay
+Tillamook Bay
+Yaquina Bay
+Willapa Bay
+Grays Harbor
+Bellingham Bay
+Padilla Bay
+Skagit Bay
+Commencement Bay
+Carr Inlet
+Budd Inlet
+Kachemak Bay
+Resurrection Bay
+Glacier Bay
+Norton Sound
+Kuskokwim Bay
+Norton Bay
+Prudhoe Bay
+Harrison Bay
+Camden Bay
+Kaneohe Bay
+Hilo Bay
+Kealakekua Bay
+Maunalua Bay
+Grand Traverse Bay
+Green Bay
+Saginaw Bay
+Thunder Bay
+Georgian Bay
+Little Traverse Bay
+Sandusky Bay
+Maumee Bay
+Chequamegon Bay
+Keweenaw Bay
+Whitefish Bay
+Sturgeon Bay
+Big Bay de Noc
+Little Bay de Noc
+Irondequoit Bay
+Presque Isle Bay
+Hamilton Bay
+Nottawasaga Bay
+Owen Sound
+Bay of Quinte
+Baie des Chaleurs
+Gaspe Bay
+Bay of Islands
+Notre Dame Bay
+Bonavista Bay
+St Marys Bay
+Fortune Bay
+Bay d Espoir
+White Bay
+Mahone Bay
+St Margarets Bay
+Chedabucto Bay
+Minas Basin
+Chignecto Bay
+Cumberland Basin
+Admiralty Inlet
+Committee Bay
+Wager Bay
+Chesterfield Inlet
+Repulse Bay
+Bathurst Inlet
+Liverpool Bay Canada
+Mackenzie Bay
+Franklin Bay
+Darnley Bay
+Burrard Inlet
+Howe Sound
+Barkley Sound
+Clayoquot Sound
+Banderas Bay|Bay of Banderas
+Magdalena Bay
+Bahia de los Angeles
+Bay of La Paz
+Acapulco Bay
+Ascension Bay
+Bay of Honduras
+Gulf of Mosquitos
+Gulf of Chiriqui|Chiriqui Gulf
+Bay of Panama
+Gulf of San Miguel
+Gulf of Morrosquillo
+Bay of Cartagena
+Gulf of Maracaibo
+Gulf of Cariaco
+bay of all saints|todos os santos bay
+Paranagua Bay
+Sepetiba Bay|Bay of Sepetiba
+Ilha Grande Bay
+Bay of Marajo
+Sao Marcos Bay
+Samborombon Bay
+Bahia Blanca
+san matias gulf|golfo san matias
+Bahia Grande
+Gulf of Arauco
+Bay of Valparaiso
+Bay of Concepcion
+Bahia Inutil
+Bay of Paracas
+Callao Bay
+Montego Bay
+Bay of Matanzas
+Cienfuegos Bay
+Bay of Nipe
+Bay of Cardenas
+Bay of Ocoa
+Bay of Ponce
+Mayaguez Bay
+Jobos Bay
+Carlisle Bay
+Grand Anse Bay
+Marigot Bay
+Rodney Bay
+kotor bay|Bay of Kotor
+Bay of Naples
+Bay of Pozzuoli
+Gulf of Sant Eufemia
+Gulf of Gioia
+Gulf of Tigullio
+Gulf of Follonica
+Gulf of Orosei
+Gulf of Cagliari
+Gulf of Palermo
+Gulf of Castellammare
+Gulf of Noto
+Gulf of Gela
+Gulf of Saint Tropez
+Bay of Cannes
+Baie des Anges|Bay of Angels
+Bay of Villefranche
+Gulf of Ajaccio
+Gulf of Porto
+Gulf of Valinco
+Gulf of Saint Florent
+Bay of Calvi
+Gulf of Sant Jordi
+Bay of Alicante
+Bay of Algeciras
+Bay of Malaga
+Bay of Almeria
+Bay of Pollensa
+Bay of Alcudia
+Bay of Santona
+Bay of La Concha
+Bay of Txingudi
+Bay of Vigo
+Ria de Vigo
+Bay of Arousa
+Bay of Ferrol
+Bay of A Coruna
+Bay of Cascais
+Bay of Setubal
+Bay of Lagos
+Bay of Audierne
+Bay of Douarnenez
+Bay of Brest
+Bay of Morlaix
+Bay of Saint Brieuc
+Bay of the Seine
+Bay of Somme
+Bay of Bourgneuf
+Bay of Lannion
+Tremadog Bay
+Caernarfon Bay
+Colwyn Bay
+Whitesand Bay
+St Ives Bay
+Mounts Bay
+Falmouth Bay
+Tor Bay|Torbay
+Weymouth Bay
+Poole Bay
+Studland Bay
+Christchurch Bay
+Pevensey Bay
+Herne Bay
+Pegwell Bay
+Filey Bay
+Bridlington Bay
+Druridge Bay
+Bamburgh Bay
+Firth of Forth
+Firth of Clyde
+Moray Firth
+Firth of Tay
+Dornoch Firth
+Firth of Lorn
+Luce Bay
+Wigtown Bay
+Scapa Bay
+Sound of Mull
+Sound of Jura
+Sound of Sleat
+Bay of Laig
+Killiney Bay
+Sligo Bay
+Kenmare Bay
+Dundalk Bay
+Carlingford Lough
+Strangford Lough
+Lough Foyle
+Dungarvan Bay
+Tramore Bay
+Courtmacsherry Bay
+Ballycotton Bay
+Youghal Bay
+gdansk bay|gulf of gdansk
+Hano Bay|Bay of Hano|Bay of Hanoe
+Laholm Bay
+Skelder Bay
+Trondheimsfjord
+Sognefjord
+Vestfjord
+Varangerfjord
+Porsangerfjord
+faxafloi|faxa bay
+Breidafjordur
+Eyjafjordur
+Inglefield Gulf
+Kangerlussuaq Fjord
+Godthab Fjord
+Chesha Bay
+kresta bay|gulf of kresta
+olyutor gulf|olyutor bay|olyutorsky bay
+karaginsky gulf|karaginsky bay
+avacha bay|avacha gulf
+kronotsky gulf|kronotsky bay
+shelikhov gulf|shelikhov bay
+gizhigin bay|gizhiga bay
+Tauyskaya Bay
+Sakhalin Bay
+gulf of patience|terpeniya bay
+Peter the Great Bay
+Vostok Bay
+Olga Bay
+Golden Horn Bay
+Funka Bay
+Ishikari Bay
+Sendai Bay
+Matsushima Bay
+Beppu Bay
+Nanao Bay
+Maizuru Bay
+Tosa Bay
+Uraga Channel
+Irago Channel
+Gwangyang Bay
+Jinhae Bay
+Masan Bay
+Asan Bay
+Gyeonggi Bay
+Yeongil Bay
+West Korea Bay
+Xiangshan Bay
+Sanmen Bay
+Quanzhou Bay
+Xiamen Bay
+Daya Bay
+Mirs Bay
+Deep Bay
+gulf of tonkin|beibu gulf
+Lan Ha Bay
+Bai Tu Long Bay
+Nha Trang Bay
+Vung Ro Bay
+Da Nang Bay
+Chalong Bay
+Ao Nang Bay
+Maya Bay
+Kompong Som Bay
+Lamon Bay
+Illana Bay
+Sarangani Bay
+Honda Bay
+Puerto Princesa Bay
+Coron Bay
+Bacuit Bay
+Banten Bay
+Pelabuhan Ratu Bay
+gulf of boni|gulf of bone|bone gulf
+gulf of tomini|tomini bay
+Bintuni Bay
+Collingwood Bay
+Hervey Bay
+Keppel Bay
+Shoalwater Bay
+Halifax Bay
+Cleveland Bay
+Albatross Bay
+Cambridge Gulf
+Roebuck Bay
+Exmouth Gulf
+Cockburn Sound
+King George Sound
+Esperance Bay
+Encounter Bay
+Port Phillip Bay
+Western Port Bay
+Discovery Bay
+Portland Bay
+Twofold Bay
+Batemans Bay
+Broken Bay
+Port Stephens
+Byron Bay
+Storm Bay
+Frederick Henry Bay
+Wineglass Bay
+Great Oyster Bay
+Bay of Fires
+Poverty Bay
+Tasman Bay
+Golden Bay
+Cloudy Bay
+Pegasus Bay
+Canterbury Bight
+South Taranaki Bight
+North Taranaki Bight
+Palliser Bay
+Doubtful Sound
+Milford Sound
+gulf of khambhat|gulf of cambay
+Back Bay Mumbai
+Trincomalee Bay
+Arugam Bay
+Mirissa Bay
+persian gulf|arabian gulf
+Gulf of Salwah
+Gulf of Masirah
+gulf of aqaba|gulf of eilat
+Gulf of Iskenderun|Bay of Iskenderun
+Gulf of Mersin
+Gulf of Kusadasi
+Gulf of Edremit
+Bay of Sinop
+Bay of Samsun
+Bay of Varna
+Gulf of Odessa
+Balaklava Bay
+Feodosia Bay
+Novorossiysk Bay
+Tsemes Bay
+Kazakh Gulf
+Mangyshlak Bay
+Komsomolets Bay
+Agrakhan Bay
+gulf of gorgan|gorgan bay
+ambracian gulf|gulf of arta
+North Euboean Gulf
+South Euboean Gulf
+thermaic gulf|gulf of thessaloniki
+Gulf of Kavala
+Gulf of Mirabello
+Chania Bay
+Bay of Navarino
+Phaleron Bay|Bay of Phaleron
+Gulf of Vlore
+Bay of Durres
+Drin Gulf
+kvarner gulf|kvarner bay
+Kastela Bay
+gulf of piran|bay of piran
+Bay of Mali Ston
+gulf of tunis|bay of tunis
+gulf of sidra|gulf of sirte
+Gulf of Bomba
+Bay of Algiers
+Bay of Oran
+Bay of Bejaia
+Bay of Agadir
+Dakhla Bay|Bay of Dakhla
+Bay of Arguin
+Bay of Hann
+Bight of Bonny
+Corisco Bay
+Bay of Luanda
+Walvis Bay
+Mossel Bay
+Plettenberg Bay
+St Francis Bay
+St Helena Bay
+Delagoa Bay
+Sofala Bay
+Inhambane Bay
+Pemba Bay
+Narinda Bay
+Diego Suarez Bay
+Ambaro Bay
+Mahajanga Bay
+Formosa Bay
+Ungwana Bay
+Chake Chake Bay
+Pemba Channel
+Mafia Channel
+Bay of Mahe
+Grand Baie
+Tamarin Bay
+Bay of Saint Paul
+gulf of martaban|gulf of mottama|bay of martaban
+Dumont d Urville Sea
+Maxwell Bay
+Neumayer Channel
+Erebus and Terror Gulf
+sea of japan|east sea
+celebes sea|sulawesi sea
+seram sea|ceram sea
+savu sea|sawu sea
+Mindanao Sea
+Mindoro Sea
+seto inland sea|inland sea
+Harima Sea|Sea of Harima
+Iyo Sea
+Suo Sea
+Hiuchi Sea
+Bingo Sea
+Inner Seas
+sea of crete|cretan sea
+sea of sardinia|sardinian sea
+laccadive sea|lakshadweep sea
+Caribbean Sea
+sea of cortez|vermilion sea|gulf of california
+bay of biscay|gulf of biscay
+iroise sea|mer d iroise
+english channel|la manche
+Oresund
+Oosterschelde
+Westerschelde
+jade bight|jadebusen
+Kieler Forde
+Flensburg Fjord
+Eckernforde Bay
+bay of pomerania|pomeranian bay
+Moonsund
+baydaratskaya bay|baidaratskaya bay
+Taz Bay
+yenisei gulf|yenisei bay
+Faddey Bay
+khatanga gulf|khatanga bay
+Ebelyakh Bay
+Selyakh Bay
+chaunskaya bay|chaun bay
+anadyr|Anadyr Bay
+kamchatka bay|kamchatka gulf|kamchatsky bay
+Ozernoy Gulf
+Nikolaya Bay
+strait of tartary|tatar strait|gulf of tartary
+Bay of Whales
+Bay of Exploits
+Kunda Bay
+Muuga Bay
+Haapsalu Bay
+Szczecin Lagoon
+Aarhus Bay
+Faxe Bay
+Bay of Marseille
+Gulf of Olbia
+Gulf of Alghero
+Eleusis Bay
+Gulf of Erdek
+Gulf of Gulluk
+Gulf of Hisaronu
+Jounieh Bay
+Monastir Bay
+Gulf of Arzew
+Lobito Bay
+Gulf of Zula
+Bandon Bay
+Rach Gia Bay
+Van Phong Bay
+Port Shelter
+Zhanjiang Bay
+Yueqing Bay
+Luoyuan Bay
+Meizhou Bay
+Xinghua Bay
+Ago Bay
+Hakodate Bay
+Lavrentiya Bay
+Mechigmen Bay
+Vineyard Sound
+Nantucket Sound
+Block Island Sound
+Rhode Island Sound
+Fishers Island Sound
+Gravesend Bay
+Flushing Bay
+Little Neck Bay
+Manhasset Bay
+Huntington Bay
+Northport Bay
+Smithtown Bay
+Waquoit Bay
+Pleasant Bay
+Salem Sound
+Hingham Bay
+Muscongus Bay
+Blue Hill Bay
+Englishman Bay
+Somes Sound
+Cobequid Bay
+Shepody Bay
+Hermitage Bay
+St George's Bay
+Port au Port Bay
+Roes Welcome Sound
+Pocomoke Sound
+Lynnhaven Bay
+Croatan Sound
+Roanoke Sound
+Core Sound
+Bogue Sound
+Calibogue Sound
+Wassaw Sound
+Ossabaw Sound
+St Catherines Sound
+Sapelo Sound
+Doboy Sound
+St Simons Sound
+Nassau Sound
+Card Sound
+Barnes Sound
+Pine Island Sound
+San Carlos Bay
+Rookery Bay
+Waccasassa Bay
+Ochlockonee Bay
+Santa Rosa Sound
+Bon Secour Bay
+Biloxi Bay
+Chandeleur Sound
+Breton Sound
+Caillou Bay
+Timbalier Bay
+Cote Blanche Bay
+Christmas Bay
+Tres Palacios Bay
+Lavaca Bay
+Espiritu Santo Bay
+Mesquite Bay
+Nueces Bay
+Oso Bay
+Oxwich Bay
+Rhossili Bay
+Port Eynon Bay
+Fishguard Bay
+Barmouth Bay
+Red Wharf Bay
+Holyhead Bay
+Conwy Bay
+Bigbury Bay
+Start Bay
+Babbacombe Bay
+Whitsand Bay
+Veryan Bay
+Gerrans Bay
+St Austell Bay
+Barnstaple Bay|bideford bay
+Bridgwater Bay
+Porlock Bay
+Swanage Bay
+Worbarrow Bay
+Sandwich Bay
+Runswick Bay
+Alnmouth Bay
+Embleton Bay
+Budle Bay
+Belhaven Bay
+Aberlady Bay
+Largo Bay
+Lunan Bay
+Cruden Bay
+Sinclair's Bay
+Dunnet Bay
+Balnakeil Bay
+Enard Bay
+Gruinard Bay
+Achmelvich Bay
+Applecross Bay
+Kilchattan Bay
+Rothesay Bay
+Kames Bay
+Irvine Bay
+Ballantrae Bay
+Lamlash Bay
+Brodick Bay
+Machrihanish Bay
+Saligo Bay
+Laggan Bay
+Machir Bay
+Kiloran Bay
+Calgary Bay
+Tobermory Bay
+Oban Bay
+Ardmucknish Bay
+Bay of Skaill
+Sound of Harris
+Clifden Bay
+Ballinakill Bay
+Blacksod Bay
+Broadhaven Bay
+Brandon Bay
+Ballinskelligs Bay
+Roaringwater Bay
+Dunmanus Bay
+Clonakilty Bay
+Cork Harbour
+Waterford Harbour
+Wexford Harbour
+Bannow Bay
+Ballyteige Bay
+Dundrum Bay
+Larne Lough
+Whiterocks Bay
+Inver Bay
+Gweebarra Bay
+Trawbreaga Bay
+Sheephaven Bay
+Mulroy Bay
+Ballyness Bay
+Brittas Bay
+St Brides Bay
+Corner Inlet
+Waratah Bay
+Venus Bay
+Anderson Inlet
+Lady Bay
+Apollo Bay
+Guichen Bay
+Rivoli Bay
+Lacepede Bay
+Holdfast Bay
+Streaky Bay
+Smoky Bay
+Fowlers Bay
+Coffin Bay
+Sleaford Bay
+Investigator Strait
+Backstairs Passage
+Nepean Bay
+Israelite Bay
+Two Peoples Bay
+Flinders Bay
+Hamelin Bay
+Koombana Bay
+Warnbro Sound
+Nickol Bay
+Pender Bay
+Collier Bay
+Walcott Inlet
+Napier Broome Bay
+Vansittart Bay
+Fog Bay
+Bynoe Harbour
+Darwin Harbour
+Shoal Bay
+Chambers Bay
+Blue Mud Bay
+Caledon Bay
+Buckingham Bay
+Arnhem Bay
+Castlereagh Bay
+Boucaut Bay
+Junction Bay
+Limmen Bight
+Rockingham Bay
+Upstart Bay
+Edgecumbe Bay
+Broad Sound
+Port Curtis
+Bustard Bay
+Wreck Bay
+Disaster Bay
+Port Hacking
+Pittwater
+Trial Bay
+Norfolk Bay
+Pirates Bay
+Fortescue Bay
+Adventure Bay
+Recherche Bay
+Macquarie Harbour
+Port Davey
+Anson Bay
+Ringarooma Bay
+Pelorus Sound
+Kenepuru Sound
+Port Underwood
+Clifford Bay
+Lyttelton Harbour
+Akaroa Harbour
+Otago Harbour
+Bluff Harbour
+Te Waewae Bay
+Chalky Inlet
+Preservation Inlet
+Bligh Sound
+Karamea Bight
+Tolaga Bay
+Tokomaru Bay
+Firth of Thames
+Tamaki Strait
+Rangitoto Channel
+Manukau Harbour
+Kaipara Harbour
+Hokianga Harbour
+Doubtless Bay
+Rangaunu Bay
+Spirits Bay
+Tom Bowling Bay
+Great Exhibition Bay
+Bream Bay
+Whangarei Harbour
+Whangaroa Harbour
+Mercury Bay
+Tauranga Harbour
+Hicks Bay
+Kino Bay|Bahia Kino
+Tortugas Bay|Bahia Tortugas
+Asuncion Bay|Bahia Asuncion
+Sebastian Vizcaino Bay|Bahia Sebastian Vizcaino
+Navachiste Bay|Bahia de Navachiste
+Santa Maria Bay|Bahia de Santa Maria
+Bluefields Bay
+Kingston Harbour
+Morant Bay
+Annotto Bay
+Lucea Harbour
+Negril Bay
+Fort-Liberte Bay|Baie de Fort-Liberte
+Jacmel Bay|Baie de Jacmel
+Neiba Bay|Bahia de Neiba
+Aguilas Bay|Bahia de las Aguilas
+Guanica Bay|Bahia de Guanica
+Ensenada Honda
+Vieques Sound
+Virgin Passage
+Sir Francis Drake Channel
+Road Bay
+Simpson Bay
+Orient Bay
+Grand Case Bay
+Prince Rupert Bay
+Soufriere Bay
+Tyrrel Bay
+Scarborough Bay
+Man of War Bay
+Courland Bay
+Chaguaramas Bay
+Santiago de Cuba Bay|Bahia de Santiago de Cuba
+Mariel Bay|Bahia de Mariel
+Havana Bay|havana harbor|bahia de la habana
+Nuevitas Bay|Bahia de Nuevitas
+Gulf of Cazones|Golfo de Cazones
+Exuma Sound
+Tongue of the Ocean
+Northeast Providence Channel
+Northwest Providence Channel
+Old Bahama Channel
+Santaren Channel
+Crooked Island Passage
+Caicos Passage
+Turks Island Passage
+Mayaguana Passage
+Bight of Acklins
+Bight of Abaco
+Sea of Abaco
+Tayabas Bay
+Batangas Bay
+Balayan Bay
+Nasugbu Bay
+Sorsogon Bay
+Tabaco Bay
+Baler Bay
+Dingalan Bay
+Casiguran Sound
+Palanan Bay
+Dasol Bay
+Bacoor Bay
+Puerto Galera Bay
+Pagbilao Bay
+Calauag Bay
+Asid Gulf
+Carigara Bay
+Sogod Bay
+Panguil Bay
+Iligan Bay
+Macajalar Bay
+Gingoog Bay
+Butuan Bay
+Pujada Bay
+Sibuguey Bay
+Dumanquilas Bay
+Pagadian Bay
+Ulugan Bay
+Malampaya Sound
+Taytay Bay
+Imuruan Bay
+Lampung Bay
+Semangka Bay
+Kau Bay
+Buli Bay
+Weda Bay
+Ambon Bay
+Kupang Bay
+Saleh Bay
+Bima Bay
+Benoa Bay
+Prigi Bay
+Grajagan Bay
+Marudu Bay
+Darvel Bay
+Cowie Bay
+Sandakan Bay
+Labuk Bay
+Veal Renh Bay
+Ganh Rai Bay
+Phan Thiet Bay
+Phan Rang Bay
+Xuan Dai Bay
+Dung Quat Bay
+Chan May Bay
+Lang Co Bay
+Dien Chau Bay
+Tien Yen Bay
+Fangcheng Bay
+Qinzhou Bay
+Tieshan Bay
+Leizhou Bay
+Hailing Bay
+Guanghai Bay
+Honghai Bay
+Jieshi Bay
+Dongshan Bay
+Weitou Bay
+Shenhu Bay
+Sansha Bay
+Haizhou Bay
+Weihai Bay
+Garorim Bay
+Cheonsu Bay
+Hampyeong Bay
+Gamak Bay
+Ulsan Bay
+Hamhung Bay
+Wonsan Bay
+Kyongsong Bay
 
 [drop]
 # Fresh water, not sea: bays and straits of the Great Lakes, Lake Titicaca and Lake Baikal.

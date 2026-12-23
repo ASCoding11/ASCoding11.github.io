@@ -61,6 +61,24 @@ cyprus|cyprys|ciprus|cypris|cypros|cyprius|cyrpus|cypres
 sudan|soudan|suddan|sudann
 bahrain|baharain|bharain|bahrian|barain|bahrin|bahran|baharin|bahrane|bahrien|bahraine
 
+# More members under the wider MENA definitions, and other names.
+Mauritania|mauretania|mauritana
+Western Sahara|sahrawi republic|sahrawi arab democratic republic
+Djibouti|jibouti|djbouti
+turkey|republic of turkey|turkiye republic
+israel|state of israel|isreal state
+egypt|misr|masr|arab republic of egypt
+syria|syrian arab republic
+jordan|hashemite kingdom of jordan
+lebanon|liban|lubnan
+oman|sultanate of oman
+libya|lybia libya|libia
+algeria|algerie
+tunisia|tunisie
+kuwait|koweit|state of kuwait
+qatar|state of qatar
+yemen|republic of yemen
+
 [drop]
 
 [show]

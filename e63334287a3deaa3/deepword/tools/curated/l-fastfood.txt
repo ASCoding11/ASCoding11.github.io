@@ -267,6 +267,799 @@ chick fil a|chick-fil-a|chickfilet|chick fil et
 max|max hamburgers|max premium burgers
 church's chicken|church's texas chicken
 a and w|a&w|a & w|a&w restaurants|a and w restaurants
+# ---- batch 18: more fast food chains, worldwide and from the past
+Freebirds World Burrito|freebirds
+Chronic Tacos
+Taco Mayo
+Taco Tico
+Pollo Regio
+Hot Head Burritos
+Wing Zone
+Buffalo Wings and Rings|wings and rings
+Pluckers
+Epic Wings
+Wing It On
+Dickey's Barbecue Pit|dickeys
+Sonny's BBQ|sonnys bbq
+Famous Dave's|famous daves
+Mission BBQ
+Rudy's BBQ|rudys
+Shane's Rib Shack
+Papaya King
+Pink's Hot Dogs|pinks hot dogs
+Superdawg
+Teddy's Bigger Burgers
+Char-Grill|char grill
+Hopdoddy
+Elevation Burger
+Bareburger
+Steak Escape
+Pizza Patron
+Rocky Rococo
+Pizza Factory
+Peter Piper Pizza
+Mountain Mike's Pizza|mountain mikes
+Straw Hat Pizza
+Garlic Jim's
+Uncle Maddio's
+Pie Five
+Your Pie
+Villa Italian Kitchen|villa pizza
+Noble Roman's|noble romans
+Newk's Eatery|newks
+Cosi
+Planet Sub
+Cheba Hut
+Groucho's Deli
+Snarf's|snarfs
+Jon Smith Subs
+Maryland Fried Chicken
+Grandy's|grandys
+Tastee Freez|tastee freeze
+16 Handles
+Orange Leaf
+Golden Spoon
+Yogen Fruz
+Llaollao|llao llao
+Black Rock Coffee
+Ziggi's Coffee
+PJ's Coffee
+Coffee Beanery
+Tully's Coffee|tullys
+Philz Coffee
+Blue Bottle Coffee|blue bottle
+Cafe Amazon
+Cafe Coffee Day|ccd
+Barista Coffee
+Chaayos
+Chai Point
+Kopi Kenangan
+Janji Jiwa
+Tomoro Coffee
+Zus Coffee
+Tealive
+Yi Fang
+Presotea
+Machi Machi
+Espresso House
+Joe and the Juice|joe & the juice
+Robin's Donuts|robins donuts
+Coffee Time
+Williams Fresh Cafe
+Lick's Homeburgers|licks
+Teriyaki Experience
+Sushi Shop
+Chungchun Rice Dog|chungchun
+Freshii
+Jugo Juice
+Pizza 73
+Panago
+241 Pizza
+Chez Ashton|ashton
+Lafleur
+Benny and Co|benny & co
+Taco Del Mar
+Burrito Boyz
+Cornish Bakery
+Bleecker Burger|bleecker
+Burger and Lobster|burger & lobster
+MEATliquor|meat liquor
+Sam's Chicken
+Favorite Chicken|favorite fried chicken
+Roosters Piri Piri
+Fireaway Pizza
+Pizza GoGo
+Franco Manca
+Boojum
+Four Star Pizza
+Bagelstein
+Columbus Cafe
+Pitaya
+Speed Rabbit Pizza
+La Mie Caline
+Marie Blachere
+Exki
+Panos
+Kwalitaria
+Bram Ladage
+Burgerme
+Peter Pane
+Call a Pizza
+Joey's Pizza
+Kamps
+Holy Cow
+Brezelkonig|brezelkönig
+Cioccolatitaliani
+La Piadineria|piadineria italiana
+Alice Pizza
+Pizzium
+Grom
+Amorino
+Lizarran
+La Tagliatella
+Ginos
+Bocatta
+Granier
+Bafra Kebab
+Da Grasso
+Sticks'n'Sushi|sticks n sushi
+Shokoladnitsa
+Chaynaya Lozhka
+Mu-Mu|mu mu
+Usta Donerci
+Kahve Dunyasi
+Big Chefs
+Goody's Burger House|goodys
+Everest Greece|everest
+Grigoris
+Coffee Island
+Mikel Coffee
+Malak al Tawook
+Kababji
+Roadster Diner
+Allo Beirut
+Buffalo Burger
+Gad
+Zooba
+Burgers Bar
+Moses Burger|moses
+Aroma Espresso Bar|aroma
+Cofix
+Agadir Burger|agadir
+Biryani By Kilo|bbk
+Behrouz Biryani
+Box8
+Bikanervala
+Sagar Ratna
+Saravana Bhavan
+Adyar Ananda Bhavan|a2b
+Kailash Parbat
+Nirula's|nirulas
+La Pino'z|la pinoz
+Oven Story
+Mojo Pizza
+Smokin' Joe's|smokin joes
+Theobroma
+Rolls Mania
+Kathi Junction
+Student Biryani
+Broadway Pizza
+OPTP
+Kababjees
+Yellow Cab Pizza
+Andok's|andoks
+Baliwag Lechon Manok|baliwag
+Army Navy Burger|army navy
+Zark's Burgers|zarks
+Master Siomai
+Hen Lin
+Ministop
+Gusto|gusto restaurant
+Jonathan's|jonathans
+Royal Host
+Yayoiken
+Fuji Soba|fujisoba
+Hamazushi|hama sushi
+Kappa Sushi
+Tenkaippin
+Kourakuen
+Gyoza no Ohsho|ohsho
+Hidakaya
+Origin Bento
+BHC Chicken|bhc
+Goobne
+Pelicana
+Ediya Coffee|ediya
+Mega Coffee
+Compose Coffee
+Paik's Coffee|paiks coffee
+Hong Kong Banjeom
+Sinjeon Tteokbokki|sinjeon
+Yupdduk|dongdaemun yeopgi tteokbokki
+Mr. Pizza|mr pizza
+Pizza School
+Frank Burger
+Myungrang Hot Dog|myeongnang hotdog
+Lao Xiang Ji|laoxiangji
+Xiabu Xiabu
+Ajisen Ramen
+Little Sheep
+Fairwood
+Tsui Wah
+50 Lan|fifty lan
+Chun Shui Tang
+Comebuy
+Hot-Star Large Fried Chicken|hot star
+Killiney Kopitiam|killiney
+4Fingers Crispy Chicken|4fingers
+Mr Bean
+Stuff'd|stuffd
+Encik Tan
+Ramly Burger
+Richiamo Coffee
+SugarBun
+Rotiboy
+PappaRich
+J.Co Donuts|jco
+Bakmi GM
+Solaria
+MK Restaurants|mk suki
+S&P|s and p
+Trung Nguyen Legend|trung nguyen
+Pho 24
+Pho Hoa
+Pizza Capers
+Eagle Boys
+Jesters Pies
+Brumby's Bakery|brumbys
+Bakers Delight
+Michel's Patisserie|michels
+Hudsons Coffee
+Ribs and Burgers
+Sumo Salad
+Soul Origin
+Jamaica Blue
+Zarraffa's Coffee|zarraffas
+Hog's Breath Cafe|hogs breath
+Frango
+Henny's|hennys
+Lenard's|lenards
+Chargrill Charlie's|chargrill charlies
+Hell Pizza
+Sal's Pizza
+Columbus Coffee
+Mexicali Fresh
+St Pierre's Sushi|st pierres
+Georgie Pie
+Ragazzo
+Mania de Churrasco
+Crepes and Waffles
+Presto
+Sandwich Qbano
+Norky's|norkys
+Rokys
+Pollo Granjero
+Pollo Brujo
+El Fogoncito
+Tacos El Califa|el califa
+Dona Tota
+Super Pollo
+Arturo's|arturos
+Tropiburger
+Doggis
+Juan Maestro
+Schopdog
+Cafe Martinez
+Bonafide
+Kentucky Pizza
+Ugi's|ugis
+Royal Castle
+Mother's Jamaica|mothers
+Juici Patties
+Tastee Patties
+Island Grill
+Barcelos
+Pedros
+Captain DoRegos
+Simply Asia
+Wakaberry
+Milky Lane
+Mama Cass
+Tastee Fried Chicken|tfc
+Crunchies
+The Place
+Bukka Hut
+Kenchic Inn|kenchic
+Big Square
+Kazouza
+Burger Chef
+Howard Johnson's|howard johnsons|hojo
+Lums
+Red Barn
+Burger Queen
+Chi-Chi's|chi chis
+Sandy's|sandys
+Henry's Hamburgers
+Wetson's
+Gino's Hamburgers|ginos hamburgers
+Hot 'n Now|hot n now
+G.D. Ritzy's|ritzys
+Druther's|druthers
+D'Lites|dlites
+Minnie Pearl's Chicken
+Chicken George
+Little Tavern
+Hot Shoppes
+Zantigo
+Naugles
+Taco Viva
+Pup 'N' Taco|pup n taco
+El Chico
+Del Frisco's Grille
+Jerry's Subs and Pizza
+Jreck Subs
+Sub Station II
+Mr. Goodcents
+D'Angelo|D'Angelo Grilled Sandwiches
+Nick the Greek
+Daphne's California Greek
+Pita Jungle
+Hummus Republic
+The Kebab Shop
+Little Greek Fresh Grill
+Wiener King
+Tommy's|Original Tommy's
+Max and Erma's
+Steak 'n Egg Kitchen
+Taco Palenque
+Taqueria Arandas
+Tacodeli
+Tacos 4 Life
+Condado Tacos
+Bartaco
+Tocaya Modern Mexican
+Uncle Julio's
+El Torito
+Acapulco Mexican Restaurant
+Abuelo's
+Rosa's Cafe
+Pappasito's
+Jimboy's Tacos
+Señor Frog's
+Tacos El Gordo
+Tito's Tacos
+Taco Tote
+Cinco Taco
+Salsa Fresh Mex Grill
+Tumbleweed Tex Mex
+Taco Mac
+Twin Peaks
+Quaker Steak and Lube
+Hurricane Grill and Wings
+Native Grill and Wings
+Wing Snob
+Atomic Wings
+Heavenly Hot Wings
+Kennedy Chicken
+Champs Chicken
+Hartz Chicken
+Mrs. Winner's Chicken
+Hot Chicken Takeover
+Hattie B's
+Prince's Hot Chicken
+Gus's Fried Chicken
+Babe's Chicken Dinner House
+Cajun Operating Company
+Lily's Chicken
+Chick N Max
+Puradak Chicken
+Sergio's
+Pincho
+Bulla Gastrobar
+Burger 21
+Burger Lounge
+The Counter
+Burger Baron
+Peter's Drive-In
+Kewpee
+Hires Big H
+Crown Burgers
+Apollo Burger
+Iceberg Drive Inn
+Zesto
+Bobo's Drive In
+Zips Drive-In
+Burgermaster
+Kidd Valley
+Red Mill Burgers
+Giant Burgers
+Nation's Giant Hamburgers
+B. Good
+Tender Greens
+Lemonade
+Mendocino Farms
+Native Foods
+Veggie Grill
+Plant Power Fast Food
+Next Level Burger
+Odd Burger
+Neat Burger
+Copper Branch
+Lettuce Love
+Chick'n Shack
+Mighty Quinn's
+Dinosaur Bar-B-Que
+Smokey Bones
+Spring Creek Barbeque
+Bill Miller Bar-B-Q
+Corky's BBQ
+Sticky Fingers
+Jim 'N Nick's
+City Barbeque
+Smokey Mo's
+Rib Crib
+Joe's Kansas City Bar-B-Que
+Gates Bar-B-Q
+Arthur Bryant's
+Jack Stack Barbecue
+Rudy's Country Store and Bar-B-Q
+Mazzio's
+Vocelli Pizza
+Pizza Boli's
+Westshore Pizza
+Buddy's Pizza
+LaRosa's Pizzeria
+Gionino's
+Marion's Piazza
+Gatti's Pizza|Mr. Gatti's
+Sarpino's Pizzeria
+Zpizza
+Pizza Studio
+Project Pie
+1000 Degrees Pizza
+PizzaRev
+Blaze Fast-Fire'd Pizza
+800 Degrees
+Grimaldi's
+Nancy's Pizza
+Home Run Inn
+Aurelio's Pizza
+Barro's Pizza
+Papa Gino's
+Bertucci's
+Regina Pizzeria
+Benny Tudino's
+2 Bros. Pizza
+Prince Street Pizza
+Greco Pizza
+Pizza Delight
+Leeann Chin
+Mama Fu's
+Genghis Grill
+HuHot Mongolian Grill
+BD's Mongolian Grill
+Flat Top Grill
+Big Bowl
+Noodles World Kitchen
+Ramen Nagi
+Jinya Ramen Bar
+Ramen Tatsu-ya
+Kizuki Ramen
+Menya Musashi
+Ramen Sanpachi
+Santouka
+Go Go Curry
+Matsunoya
+Coco's Bakery Restaurant
+Marie Callender's
+Bakers Square
+Eat'n Park
+Lyon's
+Elmer's Restaurant
+JB's Restaurants
+Country Kitchen
+Old Country Buffet
+HomeTown Buffet
+Fire Mountain
+Furr's
+Luby's
+Piccadilly Cafeteria
+Souper Salad
+Sweet Tomatoes|Souplantation
+Fresh Choice
+Morrison's Cafeteria
+K and W Cafeterias
+MCL Restaurant and Bakery
+Western Sizzlin
+Bonanza Steakhouse
+Mr. Steak
+York Steak House
+Sirloin Stockade
+Ryan's Steakhouse
+Quincy's Family Steakhouse
+Cluckers Wood Roasted Chicken
+Koo Koo Roo
+Boston Chicken
+El Pollo Rey
+Pollo Campestre
+Bewley's
+Insomnia Coffee Company
+Butlers Chocolate Cafe
+Camile Thai
+Base Wood Fired Pizza
+Burritos and Blues
+Chopped
+Benugo
+Gail's Bakery
+Cornish Pasty Company
+Ginsters
+Birds Bakery
+Cooplands
+Poundbakery
+Percy Ingle
+Coffee Republic
+AMT Coffee
+Black Sheep Coffee
+Ping Pong
+Shoryu Ramen
+Bone Daddies
+Kanada-Ya
+Chilango
+Benito's Hat
+Haché
+Handmade Burger Co
+Beefeater
+Brewers Fayre
+Table Table
+Hungry Horse
+Wetherspoon|JD Wetherspoon
+Pizza Union
+Pizza Pilgrims
+Firezza
+Basilico
+Pizza Móvil
+Cañas y Tapas
+La Sureña
+Café de Indias
+Santagloria
+Nostrum
+Fratelli La Bufala
+Burgez
+L'Osteria
+Block House
+Maredo
+Wiener Feinbäcker
+Lila Bäcker
+Brezel Bäckerei
+Sausalitos
+Burgerista
+Lagkagehuset
+Emmerys
+Baresso
+Andersen Bakery
+Gasoline Grill
+Halifax
+Jensen's Bøfhus|Jensens Bofhus
+Dolly Dimple's
+Narvesen
+Deli de Luca
+Kaffebrenneriet
+Robert's Coffee
+Burger Time
+Big Town Hero
+Rutter's
+Kwik Trip
+Maverik
+Love's Travel Stops
+Pilot Flying J
+Royal Farms
+Stewart's Shops
+Cumberland Farms
+Pizza Delight Canada
+Country Style Donuts
+Tutti Frutti
+Eggsmart
+Allo Mon Coco
+Normandin
+Ben and Florentine
+Pacini
+Poulet Rouge
+Ashton Casse-Croute
+Patati Patata
+Frites Alors
+Ma Poule Mouillée
+Pizza Salvatoré
+Pizzaville
+Freshslice Pizza
+Megabite Pizza
+Mmmuffins
+Coffee Culture
+Timothy's World Coffee
+Blenz Coffee
+JJ Bean
+Waves Coffee
+Bridgehead
+Balzac's Coffee
+Good Earth Coffeehouse
+Café Dépôt
+Brûlerie St-Denis
+Van Houtte
+Presse Café
+Dagwoods
+Big Al's Burritos
+La Carnita
+Chop Steakhouse
+Moxie's
+Earls
+Cactus Club Cafe
+Joey Restaurants
+Milestones
+The Old Spaghetti Factory
+Spaghetti Warehouse
+Ka Wing
+Wok Box
+Mr. Mikes
+Ricky's All Day Grill
+White Spot Triple O
+Inasal Chicken Bacolod
+Turks Shawarma
+Shawarma Shack
+Siomai House
+Julie's Bakeshop
+Pan de Manila
+Tapa King
+Tropical Hut
+Kowloon House
+Mr. Kimbap
+Hosigi Two Chicken
+Two Two Chicken
+Mexicana Chicken
+Cheogajip Chicken
+Gamachi Tongdak
+Noranochicken
+60 Gye Chicken
+Mapo Galmaegi
+Bornga
+Yoogane
+Sulbing
+Hollys Coffee
+Angel-in-us Coffee
+Tom N Toms
+Caffe Bene
+Coffee Bay
+The Venti
+Hoho Yogurt
+Bongchu Jjimdak
+Bonjuk
+Kim Ga Ne
+Gimgane
+Dookki
+Yayoi
+Bamiyan
+Gasuto
+Joyfull
+Ikinari Steak
+Tonkatsu Wako
+Kushikatsu Tanaka
+Torikizoku
+Watami
+Shirokiya
+Uotami
+Gyu-Kaku
+Yakiniku King
+Kappa Zushi
+Genki Sushi
+Choshimaru
+Uobei
+Hanamaru Udon
+Becker's
+Excelsior Caffe
+Veloce
+Pronto
+Saint Marc Cafe
+Ueshima Coffee
+Kohikan
+Hoshino Coffee
+Daily Yamazaki
+Taiwan Shake
+Bafang Dumpling
+Bafang Yunji
+Dante Coffee
+Mr. Brown Coffee
+Louisa Coffee
+Cama Cafe
+85 Degrees Celsius
+Ten Ren's Tea
+Ding Tea
+Milksha
+Truedan
+Xing Fu Tang
+The Alley
+Jiyuu Xiaoji
+Wanpo Tea Shop
+Teazzi
+Bawang Chaji
+Guming
+Shuyi Grass Jelly Tea
+Auntea Jenny
+Ningji
+Lelecha
+Moxi Tea
+Tianlala
+Yang Guofu Malatang
+Zhang Liang Malatang
+Huangmenji
+Yixin Fish
+Tai Er Sauerkraut Fish
+Xibei
+Nanjing Impressions
+Wagas
+Baker and Spice
+Pacific Coffee
+Manner Coffee
+Seesaw Coffee
+Lucky Coffee
+Cotti
+Maxim's
+Tai Hing
+Hui Lau Shan
+Honeymoon Dessert
+Kee Wah Bakery
+Saint Honore Cake Shop
+Hang Heung
+Arome Bakery
+Tamjai Samgor
+TamJai Yunnan Mixian
+Mak's Noodle
+Chiu Chow Garden
+Kopitiam
+Koufu
+Food Republic
+Bengawan Solo
+BreadTalk
+Four Leaves
+Polar Puffs and Cakes
+Swee Heng
+Prima Deli
+LiHO Tea
+Each a Cup
+Jollibean
+Fish and Co
+Swensen's
+Seoul Garden
+Pastamania
+Arnold's Fried Chicken
+Cedele
+Wheat Baumkuchen
+Andersen's of Denmark
+The Chicken Rice Shop
+Pak Li Kopitiam
+Hailam Kopitiam
+Nasi Kandar Pelita
+Nasi Kandar Line Clear
+Big Apple Donuts
+Inside Scoop
+Baskbear Coffee
+Fore Coffee
+Point Coffee
+Excelso
+Haus
+Holland Bakery
+Ayam Penyet Ria
+Ayam Bakar Wong Solo
+Ayam Goreng Fatmawati
+Ayam Goreng Suharti
+Pagi Sore
+Bebek Kaleyo
+Warung Tekko
+Pizza Marzano
+Gokana
+Ramen Ya
+Sushi Tei
+Bakso Lapangan Tembak Senayan
+Bakso Boedjangan
+Bakso Solo Samrat
+Martabak Bangka Orins
 
 [drop]
 # Duplicates of chains the list has under another name: their names are now spellings of those chains.

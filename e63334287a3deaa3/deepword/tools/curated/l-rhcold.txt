@@ -119,6 +119,248 @@ mold|mould
 remold|remould
 # ---- fold
 trifold|tri-fold
+Black gold
+Liquid gold
+Old gold
+Pot of gold
+Heart of gold
+Good as gold
+Olympic gold
+Days old
+Weeks old
+Months old
+Centuries old
+All told
+Fortyfold
+Fiftyfold
+Sixtyfold
+Billionfold
+Trillionfold
+Bifold
+Elevenfold
+Slime mold
+Black mold
+Bread mold
+Jello mold
+Radio controlled
+Climate controlled
+Rent controlled
+Temperature controlled
+Barrel rolled
+Rickrolled
+Payrolled
+Hand rolled
+Pre-rolled
+Outpolled
+Doomscrolled
+Pinholed
+Resoled
+Half-soled
+Poled
+Leopold
+Cotswold
+Sleeper hold
+Remolded
+Disenrolled
+Reenrolled
+Accordion fold
+Spun gold
+skoaled|skoled
+acold
+semibold|semi bold
+extrabold|extra bold
+ultrabold|ultra bold
+demibold|demi bold
+buttonholed
+keyholed
+portholed
+blackholed
+cubbyholed
+untolled
+unparoled
+unpatrolled
+missold|mis sold
+short sold
+hard sold
+prefold
+skinfold|skin fold
+thirteenfold
+fourteenfold
+fifteenfold
+sixteenfold
+seventeenfold
+eighteenfold
+nineteenfold
+seventyfold
+eightyfold
+ninetyfold
+scottish fold
+vocal fold
+valley fold
+mountain fold
+reverse fold
+squash fold
+petal fold
+letter fold
+french fold
+z fold
+c fold
+above the fold
+below the fold
+into the fold
+back in the fold
+return to the fold
+leaf mold
+sooty mold
+gray mold|grey mold
+blue mold
+green mold
+white mold
+pink mold
+water mold
+toxic mold
+cake mold
+candle mold
+butter mold
+soap mold
+candy mold
+chocolate mold
+silicone mold
+injection mold
+plaster mold
+ice mold
+muffin mold
+cookie mold
+break the mold|broke the mold
+hot rolled
+cold rolled
+freshly rolled
+voice controlled
+mind controlled
+state controlled
+government controlled
+computer controlled
+well controlled
+price controlled
+quality controlled
+access controlled
+placebo controlled
+tightly controlled
+clean bowled
+outbowled
+rubber soled
+thick soled
+thin soled
+leather soled
+crepe soled
+red soled
+soft soled
+hard soled
+flat soled
+double soled
+take hold
+grab hold
+get hold
+keep hold
+catch hold
+lay hold
+put on hold
+submission hold
+wrist hold
+bear hold
+death hold
+have and hold|to have and to hold
+ships hold
+tight hold
+firm hold
+loose hold
+ye olde
+year old
+ages old
+same old
+grow old
+growing old
+getting old
+good old
+of old
+days of old
+knights of old
+young and old
+new and old
+something old
+never gets old
+too old
+out with the old
+grown old
+decades old
+hours old
+minutes old
+generations old
+big and bold
+brave and bold
+be bold
+fortune favors the bold
+bought and sold
+truth be told|if truth be told
+do as youre told
+twice told
+so im told
+never been told
+story told
+tale told
+as told
+i told
+strike gold|struck gold
+go for gold|going for gold
+worth its weight in gold
+yellow gold
+red gold
+green gold
+rolled gold
+welsh gold
+burnished gold
+antique gold
+metallic gold
+harvest gold
+vegas gold
+california gold
+all that glitters is not gold
+streets paved with gold
+panning for gold
+bar of gold
+bag of gold
+city of gold
+24 karat gold|24k gold
+18 karat gold|18k gold
+14 karat gold|14k gold
+reinhold
+diebold
+griswold
+rheingold
+feingold
+penfold
+newbold
+rumbold
+southwold
+northwold
+stow on the wold
+methwold
+hockwold
+unscrolled
+enscrolled
+eye rolled
+drum rolled
+jelly mold|jelly mould
+gelatin mold
+aspic mold
+bundt mold
+tart mold
+pudding mold
+sand mold
+bullet mold
+cheese mold
+penicillin mold
+downy mold
 
 [drop]
 # Not real words, or prefixes stuck on nothing.

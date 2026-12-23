@@ -152,6 +152,8 @@ singing bowl
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+jingle bell|jingle bells
 # ---- more spellings for answers the list already has
 piano|pianos|grand piano|upright piano|baby grand|baby grand piano|pianoforte piano|acoustic piano|steinway|the piano|paino
 guitar|guitars|six string|gutar|guitare|gitar|the guitar|classical guitar|spanish guitar|nylon string guitar|flamenco guitar|twelve string guitar|12 string guitar|guiter
@@ -230,7 +232,7 @@ theremin|theramin|thereminvox|etherphone
 melodica|melodicas|blow organ|pianica|melodion|key flute
 spoons|musical spoons|spoon
 gong|gongs|tam tam|chau gong|wind gong|tamtam
-bells|bell|hand bells|hand bell|jingle bell|church bells|church bell|desk bells
+bells|bell|hand bells|hand bell|jingle bell|church bells|church bell
 chimes|wind chimes|wind chime|bar chimes|mark tree|chime tree|chime
 fiddle|fiddles|country fiddle|folk fiddle
 keytar|key tar
@@ -508,7 +510,6 @@ Tenori on|tenori-on
 # ---- percussion: drums
 Hi-hat|hi hat|hihat|high hat|hi hats|hihats|high hats|sock cymbal
 Tom-tom|tom tom|tom|toms|tomtom|rack tom|tom toms|quad toms
-Timbales|timbale|pailas
 Taiko|taiko drum|taiko drums|japanese drum|odaiko|wadaiko
 Talking drum|dondo|tama|kalangu|gangan
 Dundun|dun dun|dunun|djun djun|sangban|kenkeni
@@ -614,6 +615,693 @@ Contrabass saxophone|contrabass sax
 Contrabass flute
 Clapsticks|clap sticks|bilma
 Tingsha|tingshas
+gong drum
+shime daiko
+slenthem
+demung
+peking
+agung
+gandingan
+babendil
+pat waing
+saung
+hsaing waing
+dhol
+nagara
+nakkara
+khol
+pung
+naal
+duggi
+chande
+edakka
+urumi
+pambai
+kartal
+chimta
+jhanjh
+thali
+khomus
+kubing
+zanze
+sanza
+array mbira
+rav vast
+gubal
+bougarabou
+sabar
+atumpan
+kidi
+sogo
+kagan
+timbal|timbales|timbale|pailas
+conga drum|tumbadora
+quinto
+guayo
+cajon de tapeo
+caja
+wancara
+tinya
+cascabeles
+# (merged into jingle bell)
+tubular chimes
+temple bell
+nail violin
+desk bell|desk bells
+nakers
+tef
+dayereh
+dap
+buben
+tupan
+tapan
+kos
+qairaq
+dabakan
+rebana
+kundu
+garamut
+pu ili
+kala au
+ili ili
+calabash
+mbila
+marimba grande
+toy xylophone
+chromatic button accordion
+schrammel harmonika
+cajun accordion
+irish accordion
+street organ
+steam organ
+combo organ
+vox continental
+clavinova
+analog synthesizer
+digital synthesizer
+groovebox
+tr 909|909
+dx7|yamaha dx7
+juno 106
+prophet 5
+oberheim
+arp odyssey
+korg ms 20
+terpsitone
+eigenharp
+organistrum
+symphonium
+orchestrina
+euphone
+kempli
+cengceng
+rindik
+jegog
+tingklik
+calung
+Sizzle cymbal
+Piccolo snare
+Long drum
+Requinto drum
+Iya
+Itotele
+Okonkolo
+Bembe drum
+Cajita
+Checo
+Palitos
+Cata
+Guagua
+Afoxe
+Agbe
+Gankogui
+Atoke
+Frikyiwa
+Apentemma
+Brekete
+Gungon
+Lunna
+Bendre
+Bara drum
+Dununba
+Krin
+Kutiriba
+Sikko
+Gome drum
+Atsimevu
+Kloboto
+Totodzi
+Boba drum
+Ngoma
+Entenga
+Ingoma
+Isigubhu
+Moropa
+Murumba
+Nder
+Mbung mbung
+Tungune
+Lambe drum
+Tasha
+Tassa
+Mazhar
+Ghaval
+Doyra
+Toubeleki
+Kudum
+Tof
+Zilli def
+Dimdi
+Dappu
+Tamate
+Thappattai
+Udukku
+Maddale
+Panchamukha vadyam
+Ilathalam|elathalam
+Jalra
+Khanjari
+Dhimay
+Madal
+Damphu
+Tyamko
+Jhyali
+Dhyangro
+Damaha
+Rolmo
+Silnyen
+Drilbu
+Klong yao
+Klong that
+Taphon
+Thon
+Rammana
+Ching
+Krap
+Ranat thum
+Ranat ek lek
+Khong wong lek
+Khong mon
+Pong lang
+Skor
+Sampho
+Roneat ek
+Roneat thung
+Roneat dek
+Kong vong
+Kyi waing
+Maung hsaing
+Chauk lon pat
+Ozi
+Dobat
+Trong com
+Trong cai
+Trong chau
+Dan da
+T'rung
+K'long put
+Song lang
+Sinh tien
+Phach
+Kempyang
+Gong suwukan
+Bonang barung
+Bonang panerus
+Ketipung
+Kecer
+Kajar
+Klentong
+Gangsa
+Jublag
+Jegogan
+Ugal
+Kantilan
+Pemade
+Trompong
+Kemanak
+Tagutok
+Kagul
+Kulintang a kayo
+Saronay
+Gabbang
+Luntang
+Bungkaka
+Tongatong
+Patatag
+Patanggok
+Sulibao
+Kimbal
+Libbit
+Kompang
+Geduk
+Gedombak
+Tetawak
+Canang
+Kesi
+Marwas
+Jidor
+Totobuang
+Nafa
+Fa'atete
+Pa'u
+Puniu
+Ka'eke'eke
+Chu-daiko
+Nagado daiko
+Okedo daiko
+Tsuri daiko
+Kakko
+San no tsuzumi
+Uchiwa daiko
+Hira daiko
+Atarigane
+Chappa
+Shoko
+Binzasara
+Kokiriko
+Sasara
+Kagura suzu|suzu
+Orin
+Dotaku
+Mokkin
+Shakubyoshi
+Tanggu
+Bangu
+Paigu
+Zhangu
+Dagu
+Huagu
+Yaogu
+Bofu
+Taogu
+Daluo
+Xiaoluo
+Yunluo
+Naobo
+Bangzi
+Paiban
+Fangxiang
+Pengling
+Diangu
+Bronze drum|tonggu
+Jing
+Pyeongyeong
+Teukjong
+Teukgyeong
+Banghyang
+Chuk
+Jabara
+Ulla
+Galgo
+Jwago
+Yonggo
+Jingo
+Nogo
+Jeolgo
+Caja chayera
+Cajon peruano
+Zambomba
+Pandereta
+Plenera|pandereta plenera
+Barril de bomba
+Tambor alegre
+Llamador
+Guache
+Guasa
+Marimba de chonta
+Cununo
+Redoblante
+Zabumba
+Alfaia
+Gongue
+Timbau
+Repique de mao
+Rebolo
+Tarol
+Frigideira
+Xequere
+Rum drum|rum
+Rumpi
+Ilu
+Tenor pan
+Double seconds
+Cello pan
+Bass pan
+Guitar pan
+Tamboo bamboo
+Dhantal
+Bottle and spoon
+Boula
+Tanbou
+Ti bwa
+Gwo ka
+Bele drum
+Kete drum
+Funde
+Repeater drum
+Akete
+Gumbe
+Goombay drum
+Rommelpot
+Lagerphone|monkey stick|mendoza|ugly stick
+Zob stick
+Huehuetl
+Ayotl
+Ayoyotes
+Chicahuaztli
+Omichicahuaztli
+Tunkul
+Turtle drum
+Powwow drum
+Rasp
+Peyote rattle
+Tamboril
+Pandeireta
+Pandero cuadrado
+Tamburello
+Tammorra
+Triccheballacche
+Scetavajasse
+Zerbaghali
+Daira
+Tarabuka
+Tobera
+Kirikoketa
+Atabal
+Tarranolas
+Charrasco
+Tower bell
+Chime bars
+Bell plates
+Glass chimes
+Bamboo chimes
+Cup chime
+Ship's bell
+Bicycle bell
+Klaxon
+Taxi horn
+Siren
+Frog guiro|wooden frog
+Ibo drum
+Hadgini
+Glass marimba
+Bottle organ
+Body percussion
+Hand claps|clapping
+Beatboxing|beatbox
+Finger snaps
+Contrabass marimba
+Soprano xylophone
+Soprano metallophone
+Alto metallophone
+Bass metallophone
+Soprano glockenspiel
+Alto glockenspiel
+Keyboard glockenspiel
+Tubaphone
+Xylosynth
+MalletKAT
+Marimba Lumina
+Valimba
+Silimba
+Kashta tarang
+Patala|pattala
+Semantron
+Toaca
+Great Stalacpipe Organ|stalacpipe organ
+Kouxian
+Mukkuri
+Drymba
+Doromb
+Maultrommel
+Munnharpe
+Scacciapensieri|marranzano
+Nyunga nyunga
+Matepe
+Njari
+Ikembe
+Kisanji
+Lamellophone
+Agidigbo
+Sansula
+Hokema
+Terpodion
+Clavicylinder
+Hydraulophone
+Parlor organ
+Dance organ
+Harmoniflute
+Physharmonica
+Seraphine
+Typophone
+Cembalet
+RMI Electra-piano
+Moog modular
+Buchla
+ARP 2600
+EMS VCS3|VCS3
+Synthi AKS
+Fairlight CMI|Fairlight
+Synclavier
+E-mu Emulator|Emulator
+Birotron
+Novachord
+Solovox
+Clavioline
+Electronde
+Rhythmicon
+Theremin cello
+Electro-Theremin|Tannerin
+Croix Sonore
+Spharophon
+Variophone
+Orchestron
+Casio VL-1|VL-Tone
+Casiotone
+TR-707
+TR-606
+TB-303|Roland TB-303|303
+SH-101
+Jupiter-8|Roland Jupiter-8
+Juno-60
+Roland D-50|D-50
+Korg M1
+Korg Wavestation|Wavestation
+Korg Polysix|Polysix
+Korg Triton|Triton
+microKORG
+Minilogue
+Korg Volca|Volca
+Yamaha CS-80|CS-80
+Yamaha Motif
+OP-1
+Pocket Operator
+Digitakt
+Octatrack
+SP-1200
+SP-404
+LinnDrum
+Linn LM-1
+Oberheim DMX
+Pro-One
+Nord Lead
+Nord Stage
+Access Virus
+PPG Wave
+Kurzweil K2000
+Ensoniq Mirage
+Simmons drums
+Syndrum
+LinnStrument
+Ableton Push
+Maschine
+Monome
+Theremini
+Loop station|looper
+AX-Synth
+Atari Punk Console
+Nickelodeon
+Polyphon
+Symphonion
+Serinette|bird organ
+Barrel piano|street piano
+Componium
+Singing Ringing Tree
+Wave Organ
+High Tide Organ
+Marble Machine
+Cloud-Chamber Bowls
+Chromelodeon
+Diamond Marimba
+Quadrangularis Reversum
+Zymo-Xyl
+Spoils of War
+Gourd Tree
+Tubulum|PVC instrument
+Drumbone
+Wrist bells
+Cluster bells
+Lollipop drum
+Gathering drum
+Tubano
+Floor drum
+Clatterpillar
+Finger castanets
+Resonator bells
+Step bells
+Tone bars
+Toy drum
+Toy accordion
+Groan tube
+Whirly tube|corrugaphone|bloogle resonator
+Clacker
+Air horn
+Thundersticks
+Tabla bayan|bayan drum|dagga
+Dayan
+Double bass drum
+Cocktail drum kit|cocktail kit
+Octapad|Roland Octapad
+Gong bass drum
+Concert toms
+Timp-toms
+Bass tom
+Gran cassa
+Rullante
+Piatti
+Opera gong
+Burmese gong
+Bao gong
+Sun gong
+Tiger gong
+Water gong
+Sanctus bell|altar bell
+Camel bells
+Elephant bell
+Goat bell
+Sheep bell
+Jingle ring
+Seed shaker
+Juju shaker
+Kpoko kpoko
+Shell shaker
+Nut shell shaker
+Chullus
+Kayamba
+Tick tock block
+Agogo wood
+Piccolo wood block
+Log xylophone
+Bamboo slit drum
+Kentongan
+Kulkul
+Mokt'ak
+Castanet machine
+Tuned bottles
+Jug drum
+Duet concertina
+Aeolsklavier
+Aeolina
+Aeolodion|aeolodicon
+Apollonicon
+Ayacachtli
+Agung a tamlang
+Ahoko
+Amplified cactus
+African drum
+Agida
+Apinti
+Adja
+Atranatrana
+Arara drums
+AudioCubes
+AlphaSphere
+ARP Solina|Solina string ensemble|Solina
+ARP Omni
+ARP Axxe
+Alesis Andromeda
+Arturia MiniBrute|MiniBrute
+EML ElectroComp|ElectroComp
+Elka Synthex|Synthex
+Elektron Analog Four|Analog Four
+Electribe|Korg Electribe
+EDP Wasp
+Electric bagpipes|electronic bagpipes
+Electric mbira|electric kalimba
+Electronic Sackbut
+Elektronium
+Emiriton
+Ekvodin
+Engalabi
+Ekwe
+Ekpiri
+Ekon
+Enkomo
+Erikundi
+Ilimba
+Ikoro
+Igbin
+Iyaalu
+Ichaka
+Isitolotolo
+Idiophone
+Qilaut|Inuit drum
+Iron bell
+Organetto
+Organette
+Organola
+Ogene
+Omele
+Oberheim OB-X|OB-X
+Oberheim OB-8|OB-8
+Oramics
+One-man band
+Udukkai
+Bayan accordion|Russian bayan
+Barrel drum
+Bamboo xylophone
+Bamboo clapper
+Bamboo scraper
+Stamping tubes|bamboo stamping tubes
+Bamboo jaw harp
+Bamboo organ
+Baroque timpani
+Bass accordion
+Bass synthesizer|bass synth
+Bass handbells
+Bass chimes
+Bheri
+Birimbao
+Bo cymbals
+Boobam
+Bronze bell
+Buffalo drum
+Boomerang clapsticks|boomerangs
+Bicycle horn|bike horn
+Bell cymbal
+Bongo cajon
+Bata cajon
+Free bass accordion
+Livenka
+Saratovskaya garmonika
+Khromka
+Talyanka
+Organetto abruzzese
+Sanfona
+Gaita ponto
+Bandonion
+Flutina
+Lap organ
+Rocking melodeon
+Harmonium pump organ|pedal harmonium
+Suitcase organ
+Guide-chant
+Table harmonium
+Keyboard carillon
+Practice carillon
+Glasschord
+Crystallophone
+Adiaphone
 
 [drop]
 # Words for kinds of instrument, gear, sounds and stray things the data picked up: not an instrument.

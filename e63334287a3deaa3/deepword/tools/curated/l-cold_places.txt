@@ -161,6 +161,7 @@ mauna kea
 # deep already.
 
 [add]
+# plural spellings that belong to the singular answer
 # More spellings for answers the list has (regions people type the long way, other names, common slips).
 antarctica|antarctic|antartica|antartic|antarctic circle
 arctic|artic|artic circle
@@ -189,7 +190,7 @@ vostok station|vostok base|vostok research station|lake vostok
 mcmurdo station|mcmurdo base|mcmurdo sound
 denali|mount denali|mt denali|mount mckinley|mt mckinley|mckinley
 falkland islands|falklands|malvinas
-faroe islands|faroes|faeroe islands
+faroe islands|faeroe islands
 south georgia|south georgia island
 ural mountains|ural
 lake baikal|baikal
@@ -611,6 +612,1244 @@ Perisher
 Charlotte Pass
 Tasmania
 Puncak Jaya|carstensz pyramid
+Neumayer Station
+Troll Station
+Princess Elisabeth Station
+Bharati Station
+Maitri Station
+Zhongshan Station
+Kunlun Station
+Great Wall Station
+Taishan Station
+Jang Bogo Station
+King Sejong Station
+Syowa Station
+Dome Fuji Station
+Mirny Station
+Novolazarevskaya Station
+Progress Station
+Bellingshausen Station
+Belgrano II Station
+Marambio Base
+San Martin Base
+Carlini Base
+Arctowski Station
+Machu Picchu Base
+Artigas Base
+Frei Base
+O'Higgins Base
+Prat Base
+Comandante Ferraz Station
+Vernadsky Station
+Dumont d'Urville Station
+Mario Zucchelli Station
+Wasa Station
+Aboa Station
+Sanae IV
+Maudheim
+Siple Station
+Byrd Station
+Plateau Station
+Little America
+Framheim
+Cape Evans
+Hut Point
+Cape Denison
+Cape Adare
+Cape Crozier
+Mount Kirkpatrick
+Mount Tyree
+Mount Shinn
+Mount Markham
+Mount Sidley
+Mount Siple
+Mount Takahe
+Mount Melbourne
+Mount Terror
+Don Juan Pond
+Blood Falls
+Taylor Valley
+Wright Valley
+Victoria Land
+Wilkes Land
+Enderby Land
+Kemp Land
+Mac Robertson Land
+Princess Elizabeth Land
+Coats Land
+Palmer Land
+Graham Land
+Ellsworth Land
+Ellsworth Mountains
+Sentinel Range
+Pensacola Mountains
+Prince Charles Mountains
+Amery Ice Shelf
+Filchner Ice Shelf
+Ronne Ice Shelf
+Brunt Ice Shelf
+Shackleton Ice Shelf
+West Antarctic Ice Sheet
+East Antarctic Ice Sheet
+Pine Island Glacier
+Totten Glacier
+Byrd Glacier
+Shackleton Glacier
+Scott Glacier
+Bellingshausen Sea
+Amundsen Sea
+Davis Sea
+Cosmonauts Sea
+Lazarev Sea
+Riiser-Larsen Sea
+Scotia Sea
+Peter I Island
+Scott Island
+Balleny Islands
+Berkner Island
+Alexander Island
+Adelaide Island
+Anvers Island
+Livingston Island
+Paulet Island
+Snow Hill Island
+James Ross Island
+Seymour Island
+Half Moon Island
+Lemaire Channel
+Paradise Harbor
+Neko Harbor
+Port Lockroy
+Grytviken
+King Edward Point
+Laurie Island
+Signy Island
+Pole of Inaccessibility
+Southern Pole of Inaccessibility
+Northern Pole of Inaccessibility
+Ridge A
+Magnetic North Pole
+Magnetic South Pole
+Arctic Circle
+High Arctic
+Arctic Archipelago
+Queen Elizabeth Islands
+Bathurst Island
+Cornwallis Island
+Somerset Island
+Prince of Wales Island Nunavut
+King William Island
+Southampton Island
+Coats Island
+Bylot Island
+Melville Island
+Prince Patrick Island
+Ward Hunt Island
+Cape Columbia
+Quttinirpaaq National Park
+Auyuittuq National Park
+Sirmilik National Park
+Ukkusiksalik National Park
+Wapusk National Park
+Ivvavik National Park
+Vuntut National Park
+Kluane National Park
+Tombstone Territorial Park
+Torngat Mountains
+Nain
+Hopedale
+Wabush
+Schefferville
+Chibougamau
+Matagami
+Radisson
+Chisasibi
+Kuujjuarapik
+Inukjuak
+Puvirnituq
+Salluit
+Ivujivik
+Kangiqsujuaq
+Akulivik
+Sept-Iles
+Val-d'Or
+Rouyn-Noranda
+Kapuskasing
+Moosonee
+Attawapiskat
+Fort Severn
+Peawanuck
+Pikangikum
+Red Lake
+Kenora
+Sioux Lookout
+Flin Flon
+The Pas
+Gillam
+Lynn Lake
+Thompson Manitoba
+Brandon
+Prince Albert
+La Ronge
+Uranium City
+Stony Rapids
+Fond du Lac
+Fort Chipewyan
+Grande Prairie
+High Level
+Peace River
+Fort Nelson
+Fort St John
+Dawson Creek
+Prince George
+Watson Lake
+Haines Junction
+Beaver Creek
+Carmacks
+Faro|faroes
+Ross River
+Fort Simpson
+Fort Smith
+Hay River
+Fort Good Hope
+Fort McPherson
+Aklavik
+Paulatuk
+Sachs Harbour
+Ulukhaktok
+Colville Lake
+Deline
+Behchoko
+Lutselk'e
+Gjoa Haven
+Taloyoak
+Kugaaruk
+Naujaat
+Chesterfield Inlet
+Coral Harbour
+Arviat
+Whale Cove
+Clyde River
+Qikiqtarjuaq
+Kimmirut
+Cape Dorset|Kinngait
+Hall Beach|Sanirajak
+Nanisivik
+Wainwright Alaska
+Atqasuk
+Nuiqsut
+Anaktuvuk Pass
+Wiseman
+Bettles
+Allakaket
+Galena
+Ruby Alaska
+Tanana
+Manley Hot Springs
+Circle Alaska
+Central Alaska
+Chicken Alaska
+Eagle Alaska
+Northway
+Delta Junction
+Glennallen
+Chitina
+McCarthy
+Healy
+Cantwell
+Talkeetna
+Nenana
+North Pole Alaska
+Ester
+Two Rivers Alaska
+Chena Hot Springs
+Unalakleet
+Shishmaref
+Wales Alaska
+Savoonga
+Gambell
+St Lawrence Island
+Point Lay
+Kivalina
+Noatak
+Kiana
+Ambler
+Shungnak
+Selawik
+Noorvik
+Buckland
+Koyuk
+Teller
+Brevig Mission
+Chukchi Peninsula
+Providence Bay
+Provideniya
+Uelen
+Lavrentiya
+Egvekinot
+Bilibino
+Cherskiy
+Srednekolymsk
+Zyryanka
+Ust-Nera
+Tomtor
+Delyankir
+Batagay
+Sakkyryr
+Zhigansk
+Olenyok
+Saskylakh
+Udachny
+Aykhal
+Vilyuysk
+Nyurba
+Lensk
+Aldan
+Neryungri
+Tommot
+Khandyga
+Ust-Maya
+Churapcha
+Pokrovsk Yakutia
+Nizhneyansk
+Deputatsky
+Chokurdakh
+Belaya Gora
+Ust-Kuyga
+Kyusyur
+Igarka
+Turukhansk
+Tura
+Baykit
+Vanavara
+Erbogachen
+Bodaybo
+Mama Irkutsk
+Ust-Kut
+Severobaykalsk
+Bratsk
+Ust-Ilimsk
+Kirensk
+Tynda
+Skovorodino
+Mogocha
+Chara
+Oymyakon Plateau
+Pole of Cold
+Verkhoyansk Range
+Chersky Range
+Suntar-Khayata
+Momsky District
+Kolyma Highway|Road of Bones
+Indigirka River
+Lena River
+Lena Delta
+Yana River
+Kolyma River
+Anabar
+Olenek River
+Yenisei River
+Ob River
+Gulf of Ob
+Taz Estuary
+Nadym
+Noyabrsk
+Labytnangi
+Muravlenko
+Gubkinsky
+Tarko-Sale
+Sabetta
+Bovanenkovo
+Yamburg
+Pechora
+Inta
+Usinsk
+Naryan-Mar
+Amderma
+Ukhta
+Syktyvkar
+Kotlas
+Severodvinsk
+Monchegorsk
+Apatity
+Kirovsk
+Kandalaksha
+Olenegorsk
+Kovdor
+Zapolyarny
+Nikel
+Polyarny
+Severomorsk
+Teriberka
+Khibiny Mountains
+Solovetsky Islands
+Pevek Chukotka
+Anadyr Chukotka
+Petropavlovsk-Kamchatsky
+Klyuchevskaya Sopka
+Okhotsk
+Ayan
+Nikolayevsk-on-Amur
+Komsomolsk-on-Amur
+Blagoveshchensk
+Birobidzhan
+Svobodny
+Zeya
+Severo-Kurilsk
+Kuril Islands
+Commander Islands
+Ust-Kamchatsk
+Palana
+Evensk
+Susuman
+Yagodnoye
+Ust-Omchug
+Omsukchan
+Seymchan
+Myaundzha
+Kadykchan
+Hailar
+Manzhouli
+Genhe
+Arxan
+Yakeshi
+Jiagedaqi
+Heihe
+Fuyuan
+Jixi
+Mudanjiang
+Qiqihar
+Daqing
+Yichun Heilongjiang
+Hegang
+Jiamusi
+Shuangyashan
+Tahe
+Beiji Village
+Changbai Mountain
+Tianchi Lake
+Yanji
+Jilin City
+Shenyang
+Hohhot
+Baotou
+Xilinhot
+Erenhot
+Hulunbuir
+Altay City
+Fuyun
+Koktokay
+Urumqi
+Karamay
+Tashkurgan
+Golmud
+Madoi
+Yushu
+Nagqu
+Shiquanhe
+Ngari
+Rongbuk Monastery
+Mount Kailash
+Lake Manasarovar
+Namtso
+Changtang
+Kunlun Mountains
+Pamir Highway
+Murghab
+Khorog
+Karakul Lake
+Naryn
+Song Kol
+Issyk Kul
+Torugart Pass
+Khunjerab Pass
+Deosai Plains
+Zoji La
+Khardung La
+Chang La
+Rohtang Pass
+Kaza
+Kibber
+Keylong
+Tawang
+Sela Pass
+Gurudongmar Lake
+Lachung
+Namche Bazaar
+Lukla
+Gorakshep
+Lobuche
+Dingboche
+Annapurna Base Camp
+Manang
+Muktinath
+Lo Manthang
+Jomsom
+Gangotri
+Kedarnath
+Badrinath
+Auli
+Yamunotri
+Hemkund Sahib
+Pahalgam
+Sonamarg
+Uliastai
+Moron
+Khatgal
+Lake Khovsgol
+Darkhad Valley
+Tsetserleg
+Erdenet
+Darkhan
+Olgii
+Khovd
+Ulaangom
+Altai Tavan Bogd
+Bayan-Ulgii
+Tuva
+Kyzyl
+Abakan
+Barnaul
+Kemerovo
+Novokuznetsk
+Gorno-Altaysk
+Belukha
+Ust-Kamenogorsk|Oskemen
+Semey
+Pavlodar
+Karaganda
+Kostanay
+Petropavl
+Kokshetau
+Shymbulak
+Medeu
+Kangerlussuaq Fjord
+Narsarsuaq
+Qaqortoq
+Paamiut
+Maniitsoq
+Aasiaat
+Qasigiannguit
+Station Nord
+Danmarkshavn
+Daneborg
+Constable Pynt
+Kap Morris Jesup
+Peary Land
+NEEM camp
+NorthGRIP
+EastGRIP
+Camp Century
+Dye 3
+Inland ice
+Hornsund
+Pyramiden
+Sveagruva
+Hopen
+Nordaustlandet
+Edgeoya
+Kong Karls Land
+Kvitoya
+Prins Karls Forland
+Vardo
+Vadso
+Berlevag
+Honningsvag
+Mehamn
+Gamvik
+Batsfjord
+Lakselv
+Karigasniemi
+Nuorgam
+Enontekio
+Kilpisjarvi
+Muonio
+Pallas
+Levi
+Yllas
+Saariselka
+Salla
+Kemijarvi
+Pelkosenniemi
+Savukoski
+Posio
+Taivalkoski
+Lieksa
+Nurmes
+Gallivare
+Pajala
+Arjeplog
+Arvidsjaur
+Vilhelmina
+Storuman
+Tarnaby
+Hemavan
+Ostersund
+Are
+Funasdalen
+Idre
+Kvikkjokk
+Riksgransen
+Bjorkliden
+Karesuando
+Vittangi
+Overkalix
+Lycksele
+Sorsele
+Jamtland
+Norrbotten
+Vasterbotten
+Lappland Sweden
+Finnmarksvidda
+Hardangervidda
+Dovrefjell
+Jotunheimen
+Galdhopiggen
+Rondane
+Folldal
+Tynset
+Dombas
+Geilo
+Finse
+Hemsedal
+Trysil
+Kautokeino plateau
+Karasjok plateau
+Svalbard archipelago
+Langjokull
+Hofsjokull
+Myrdalsjokull
+Highlands of Iceland
+Icelandic highlands
+Grimsey
+Egilsstadir
+Isafjordur
+Myvatn
+Thorshofn
+Raufarhofn
+Siglufjordur
+Bolungarvik
+Dalwhinnie
+Tomintoul
+Kinbrace
+Altnaharra
+Glenmore
+Rannoch Moor
+Shap
+Snowdon
+Cross Fell
+Great Dun Fell
+Wanlockhead
+Leadhills
+Bavarian Alps
+Berchtesgaden
+Garmisch Partenkirchen
+Oberstdorf
+Funtensee
+Feldberg
+Brocken
+Fichtelberg
+Harz Mountains
+Erzgebirge
+Sudetes
+Sniezka
+Krkonose
+Giant Mountains
+Bohemian Forest
+Sumava
+Kvilda
+Jizera Mountains
+Liptov
+Lomnicky Stit
+Kasprowy Wierch
+Bieszczady
+Suwalki
+Hoverla
+Chornohora
+Bukovel
+Ukrainian Carpathians
+Transylvania
+Brasov
+Miercurea Ciuc
+Bucegi Mountains
+Omu Peak
+Rila Mountains
+Musala
+Pirin Mountains
+Borovets
+Bansko
+Mount Olympus
+Durmitor
+Zabljak
+Triglav
+Julian Alps
+Kranjska Gora
+Velebit
+Bjelasnica
+Jahorina
+Kopaonik
+Shar Mountains
+Korab
+Grossglockner
+Pasterze
+Sonnblick
+Kitzbuhel
+Ischgl
+St Anton
+Obergurgl
+Solden
+Saalbach
+Dachstein
+Hintertux
+Kaprun
+Lech
+Zurs
+Arlberg
+Tyrol
+Vorarlberg
+Salzburg Alps
+Grindelwald
+Wengen
+Murren
+Saas Fee
+Verbier
+Crans Montana
+Engelberg
+Mount Titlis
+Andermatt
+Gotthard Pass
+Grimsel Pass
+Furka Pass
+Great St Bernard Pass
+Simplon Pass
+La Brevine
+Glattalp
+Samedan
+Pontresina
+Arosa
+Klosters
+Laax
+Lenzerheide
+Engadin
+Valais
+Bernese Oberland
+Gornergrat
+Monte Rosa
+Dufourspitze
+Weisshorn
+Monch
+Pilatus
+Santis
+Rigi
+Courchevel
+Meribel
+Val Thorens
+Val d Isere
+Tignes
+Les Arcs
+La Plagne
+Alpe d Huez
+Les Deux Alpes
+Megeve
+Morzine
+Avoriaz
+Flaine
+Les Gets
+Chamonix Mont Blanc
+Aiguille du Midi
+Mer de Glace
+Serre Chevalier
+Briancon
+Mouthe
+Jura Mountains
+Puy de Dome
+Pic du Midi
+Andorra
+Baqueira Beret
+Courmayeur
+Cervinia
+Breuil Cervinia
+Cortina d Ampezzo
+Livigno
+Bormio
+Val Gardena
+Marmolada
+Stelvio Pass
+Passo dello Stelvio
+Gran Paradiso
+Sestriere
+Madonna di Campiglio
+Aosta Valley
+South Tyrol
+Ararat summit
+Kackar Mountains
+Palandoken
+Sarikamis
+Ardahan
+Van Turkey
+Hakkari
+Erzincan
+Agri
+Gudauri
+Kazbegi
+Stepantsminda
+Mount Kazbek
+Mestia
+Svaneti
+Ushguli
+Shkhara
+Dombay
+Krasnaya Polyana
+Elbrus region
+Tsakhkadzor
+Lake Sevan
+Gyumri
+Mount Aragats
+Shahdag
+Damavand
+Mount Damavand
+Dizin
+Tochal
+Ardabil
+Tabriz
+Hamadan
+Shahrekord
+Zagros Mountains
+Alborz Mountains
+Salang Pass
+Bamiyan
+Wakhan Corridor
+Band e Amir
+Chitral
+Hunza Valley
+Fairy Meadows
+Baltoro Glacier
+Trango Towers
+Broad Peak
+Gasherbrum
+Masherbrum
+Rakaposhi
+Biafo Glacier
+Hispar Glacier
+Batura Glacier
+Passu
+Sost
+Naltar
+Malam Jabba
+Murree
+Kalam
+Babusar Pass
+Lowari Pass
+Shandur Pass
+Ziarat
+Quetta
+Tirich Mir
+Ismoil Somoni Peak
+Lenin Peak
+Khan Tengri
+Jengish Chokusu
+Pik Pobeda
+Fedchenko Glacier
+Inylchek Glacier
+Murghab Tajikistan
+Bulunkul
+Ak Baital Pass
+Karakol
+Arslanbob
+At Bashy
+Tash Rabat
+Sary Chelek
+Ala Archa
+Chimbulak
+Burabay
+Ridder
+Zyryanovsk
+Katon Karagay
+Bayanaul
+Lake Zaysan
+Mount Saint Elias
+Mount Foraker
+Mount Hunter
+Mount Blackburn
+Mount Sanford
+Wrangell Mountains
+Wrangell St Elias
+Chugach Mountains
+Alaska Range
+Kenai Fjords
+Harding Icefield
+Juneau Icefield
+Malaspina Glacier
+Hubbard Glacier
+Columbia Glacier
+Matanuska Glacier
+Kennicott
+Atigun Pass
+Dalton Highway
+Toolik Lake
+Galbraith Lake
+Sagwon
+Umiat
+Chalkyitsik
+Venetie
+Stevens Village
+Rampart
+Hughes
+Huslia
+Kaltag
+Nulato
+McGrath
+Takotna
+Nikolai
+Ophir
+Iditarod
+Big Delta
+Eielson
+Fairbanks North Star
+Livengood
+Denali National Park
+Wonder Lake
+Kantishna
+Mount Denali summit
+Yukon Flats
+Yukon River
+Porcupine River
+Mackenzie Delta
+Mackenzie River
+Mackenzie Mountains
+Richardson Mountains
+Ogilvie Mountains
+St Elias Mountains
+Saint Elias Icefield
+Kaskawulsh Glacier
+Dempster Highway
+Eagle Plains
+Mayo Yukon
+Keno City
+Pelly Crossing
+Burwash Landing
+Destruction Bay
+Teslin
+Carcross
+Atlin
+Dease Lake
+Telegraph Creek
+Stewart
+Fort Liard
+Wrigley
+Tulita
+Tsiigehtchic
+Fort Resolution
+Fort Providence
+Enterprise NWT
+Wekweeti
+Gameti
+Whati
+Diavik
+Ekati
+Lac de Gras
+Tibbitt to Contwoyto Winter Road
+Contwoyto Lake
+Bathurst Inlet
+Kingauk
+Umingmaktok
+Back River
+Thelon
+Dubawnt Lake
+Nueltin Lake
+Ennadai
+Baker Lake Nunavut
+Kivalliq
+Kitikmeot
+Qikiqtaaluk
+Foxe Basin
+Foxe Peninsula
+Melville Peninsula
+Boothia Peninsula
+Brodeur Peninsula
+Borden Peninsula
+Lancaster Sound
+Jones Sound
+Smith Sound
+Nares Strait
+Kennedy Channel
+Hall Basin
+Lincoln Sea
+Robeson Channel
+Hans Island
+Ellef Ringnes Island
+Amund Ringnes Island
+Borden Island
+Mackenzie King Island
+Lougheed Island
+Little Cornwallis Island
+Polaris mine
+Isachsen
+Mould Bay
+Hudson Strait
+Ungava Bay
+Ungava Peninsula
+James Bay
+Belcher Islands
+Sanikiluaq
+Akimiski Island
+Fort Albany
+Kashechewan
+Moose Factory
+Cochrane Ontario
+Hearst Ontario
+Iroquois Falls
+Kirkland Lake
+Smooth Rock Falls
+Nipigon
+Geraldton
+Longlac
+Armstrong Ontario
+Pickle Lake
+Big Trout Lake
+Sandy Lake Ontario
+Norway House
+Island Lake Manitoba
+Oxford House
+God's Lake Narrows
+Shamattawa
+York Factory
+Tadoule Lake
+Brochet
+Leaf Rapids
+Snow Lake
+Wabowden
+Swan River
+Dauphin
+Yorkton
+Melfort
+Nipawin
+Hudson Bay Saskatchewan
+Meadow Lake
+Buffalo Narrows
+Ile a la Crosse
+Cumberland House
+Wollaston Lake
+Black Lake Saskatchewan
+Athabasca
+Fort Vermilion
+Rainbow Lake
+Manning Alberta
+Slave Lake
+Lac La Biche
+Cold Lake
+Bonnyville
+Wainwright Alberta
+Rocky Mountain House
+Hinton
+Grande Cache
+Nordegg
+Icefields Parkway
+Mount Robson
+Valemount
+McBride
+Mackenzie BC
+Chetwynd
+Tumbler Ridge
+Fort St James
+Vanderhoof
+Burns Lake
+Smithers
+Quesnel
+Williams Lake
+Revelstoke
+Golden BC
+Kicking Horse
+Fernie
+Sun Peaks
+Big White
+Kimberley BC
+Yoho
+Kootenay
+Labrador Sea
+Torngat
+Nachvak Fjord
+Saglek
+Postville
+Makkovik
+Rigolet
+Cartwright
+Churchill Falls
+Fermont
+Gagnon
+Lac Mistassini
+Mistissini
+Waskaganish
+Wemindji
+Eastmain
+Nemaska
+Fort Rupert
+Baie Comeau
+Havre Saint Pierre
+Anticosti Island
+Chic Chocs
+Mont Jacques Cartier
+Saguenay
+Chicoutimi
+Lac Saint Jean
+Roberval
+La Tuque
+Mont Tremblant
+Charlevoix
+Murdochville
+Edmundston
+Saint Pierre and Miquelon
+Gros Morne
+Grand Falls Windsor
+St Anthony Newfoundland
+Mount Katahdin
+Baxter State Park
+Aroostook County
+Presque Isle Maine
+Fort Kent
+Allagash
+Madawaska Maine
+Rangeley
+Jackman Maine
+Bethel Maine
+Sugarloaf Maine
+Errol
+Pittsburg New Hampshire
+Berlin New Hampshire
+Bretton Woods
+Pinkham Notch
+Tuckerman Ravine
+White Mountains
+Mount Mansfield
+Jay Peak
+Island Pond
+Saint Johnsbury
+Northeast Kingdom
+Bloomfield Vermont
+Tug Hill
+Old Forge
+Tupper Lake
+Watertown New York
+Massena
+Plattsburgh
+Whiteface Mountain
+Mount Marcy
+Upper Michigan
+Keweenaw Peninsula
+Houghton
+Calumet
+Copper Harbor
+Ironwood
+Hurley
+Land O Lakes
+Rhinelander
+Eagle River Wisconsin
+Hayward Wisconsin
+Superior Wisconsin
+Ashland Wisconsin
+Iron Range
+Hibbing
+Virginia Minnesota
+Ely
+Tower Minnesota
+Cook Minnesota
+Grand Marais
+Boundary Waters
+Voyageurs National Park
+Warroad
+Roseau
+Thief River Falls
+Northwest Angle
+Hallock
+Crookston
+Moorhead
+Devils Lake
+Langdon
+Rugby North Dakota
+Williston
+Dickinson
+Jamestown North Dakota
+Aberdeen South Dakota
+Watertown South Dakota
+Black Hills
+Lead South Dakota
+Havre
+Glasgow Montana
+Wolf Point
+Cut Bank
+Browning
+Great Falls
+Lewistown Montana
+Red Lodge
+Beartooth Pass
+Lincoln Montana
+Rogers Pass Montana
+Wisdom Montana
+Dillon Montana
+Butte Montana
+Anaconda
+Big Hole Valley
+Island Park Idaho
+Stanley Idaho
+Sawtooth Mountains
+McCall
+Driggs
+Afton Wyoming
+Big Piney
+Pinedale
+Bondurant
+Riverton Wyoming
+Lander
+Laramie
+Medicine Bow
+Saratoga Wyoming
+Rawlins
+Togwotee Pass
+Yellowstone Lake
+Lamar Valley
+West Thumb
+Fraser Colorado
+Walden Colorado
+North Park Colorado
+South Park Colorado
+Fairplay
+Alma Colorado
+Climax
+Monarch Pass
+Wolf Creek Pass
+Independence Pass
+Loveland Pass
+Berthoud Pass
+Mount Evans
+Mount Blue Sky
+Longs Peak
+Rocky Mountain National Park
+Trail Ridge Road
+Brian Head
+Snowbird
+Logan Utah
+Randolph Utah
+Bear Lake
+Mount Hood
+Lassen Peak
+Mammoth Lakes
+Bodie
+Bridgeport California
+Truckee
+Donner Pass
+White Mountains California
+Barcroft Station
+Mount Whitney
+Ely Nevada
+Jarbidge
+Great Basin National Park
+Flagstaff
+Alpine Arizona
+Angel Fire
+Taos Ski Valley
+Red River New Mexico
+Chama
+Mauna Loa summit
 
 [drop]
 # Nothing to drop: the list has no data answers.

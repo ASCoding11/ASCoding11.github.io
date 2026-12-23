@@ -190,6 +190,218 @@ calash
 kufi
 
 [add]
+# plural spellings that belong to the singular answer
+topee
+cavalry hat
+kossuth hat
+igbo red cap|okpu
+yoruba fila
+hausa cap
+somali koofiyad|koofiyad
+ottoman turban
+kurdish turban|kurdish jamadani
+janissary hat|bork
+lambskin hat
+sheepskin hat
+chinchilla hat
+sable hat
+fur beret
+ashanti crown
+moroccan fez
+egyptian tarboosh
+sombrero de paja
+volteao
+sombrero de jipijapa
+ladjogahpir
+borsalino
+bigouden coiffe
+irish walking hat
+bulgarian kalpak
+paeraengi
+jeonrip
+torioigasa
+bukharan kippah
+epanokamelavkion
+shaker bonnet
+flight attendant hat|stewardess hat
+milkman hat
+gondolier hat
+square cap
+breton fisherman cap
+commodore cap
+straw fedora
+straw cowboy hat
+stingy brim
+short brim fedora
+hair turban
+towel turban
+peaked hat
+brimmed hat
+round hat
+tall pointed hat
+woven hat
+palm leaf hat
+coconut hat
+banana leaf hat
+pandan hat
+seagrass hat
+wheat straw hat
+cardboard crown
+foil crown
+party crown
+birthday crown
+prom crown
+homecoming crown
+pageant crown
+miss universe crown
+triple crown tiara
+iron crown
+golden crown
+crown of laurels
+holly wreath
+headwreath
+feather headband
+peacock feather hat
+ostrich feather hat
+swashbuckler hat
+buccaneer hat
+admiral bicorne
+napoleon bicorne
+general's cap
+marine cap
+security cap
+flat brim
+curved brim
+cuffed beanie
+docker beanie
+ear warmer|ear warmers
+red beret
+paper chef hat
+vaquero hat
+sinamay hat
+jipijapa hat
+feldmutze
+schirmmutze
+furazhka
+combination cover
+bonnet de police
+kevlar helmet
+pasgt helmet
+postman's cap
+bus driver cap
+sheriff hat
+lifeguard hat
+umpire cap
+butcher hat
+monk's hood
+clown hat
+ringmaster hat
+animal hat
+bear hat
+panda hat
+dinosaur hat
+unicorn hat
+shark hat
+frog hat
+cat ear beanie|cat ear hat
+admiral's hat
+havelock
+foreign legion cap
+waxed hat
+wool cap
+crochet hat
+blaze orange hat
+shearling hat
+gilgiti cap
+tabungaw
+taj
+dopa
+arakhchin
+tudung
+halo
+gibus
+statute cap
+muffin cap
+thrummed cap
+toorie
+hummel bonnet
+six panel
+watch beanie
+skullie
+rancher hat
+telescope crown
+pinch front
+teardrop fedora
+wide brim fedora
+communion veil
+bridal headpiece
+boxing headgear
+wrestling headgear
+headguard
+polo helmet
+bobsled helmet
+cricket helmet
+hurling helmet
+catcher's helmet
+kausia
+bashlyk
+coxcomb
+heart shaped headdress
+dormeuse
+pouf
+spoon bonnet
+capote
+cottage bonnet
+drawn bonnet
+chip hat
+merry widow hat
+bubble hat
+bandeau
+tricorn hat
+solar topee
+squatter hat
+stockman hat
+rabbit felt hat
+crushable hat
+packable hat
+travel hat
+hiking hat
+desert hat
+tropical hat
+tropical helmet
+cork helmet
+stockinette cap
+fleece hat
+fleece beanie
+thermal hat
+plaid hat
+tweed cap
+tweed hat
+corduroy cap
+denim cap
+leather cap
+leather beret
+wool beret
+felt beret
+velvet hat
+velvet beret
+silk turban
+lace cap
+mourning bonnet
+widow's cap
+pinner
+lappet
+cornet
+pudding cap|pudding hat
+padded cap
+toddler hat
+baby hat
+newborn hat
+christening bonnet
+sun bonnet baby
+court jester cap
+beer hat|drinking hat
+foam hat
 # ---- more spellings for answers the list already has
 baseball|ball cap|ballcap|baseball caps|base ball cap|sports cap|mlb cap|ball hat|curved brim cap|six panel cap
 cowboy|ten gallon hat|ten-gallon hat|10 gallon hat|cowgirl hat|western hat|cowboy hats|rodeo hat|cowboys hat
@@ -229,7 +441,7 @@ boater|skimmer|straw boater|boater hats|canotier|sennit hat|barbershop quartet h
 pork pie|pork pie hats|buster keaton hat|heisenberg hat
 cloche|cloche hats|flapper hat|bell hat|1920s hat
 ski mask|ski masks|balaklava|bally|face mask hat|baklava mask|shiesty|robber mask
-earmuffs|ear muffs|earmuff|ear muff|ear warmers|ear defenders
+earmuffs|ear muffs|earmuff|ear muff|ear defenders
 deerstalker|sherlock holmes hat|sherlock hat|deer stalker|detective deerstalker|fore and aft cap|sherlock holmes cap
 fascinator|fascinators|facinator|hatinator|cocktail fascinator
 ushanka|russian hat|ushanka hats|shapka|russian fur hat|soviet hat|shapka ushanka|chapka|russian winter hat|oushanka|treukh
@@ -638,6 +850,939 @@ Aguadeño hat|aguadeno|sombrero aguadeno|sombrero aguadeño
 Chapéu de couro|chapeu de couro|cangaceiro hat|vaqueiro hat|sertanejo hat|lampiao hat|brazilian leather hat
 Montera cusco hat|montera peruana|peruvian montera
 Tejana|texana|tejana hat|sombrero tejano|texana hat|norteno hat|sombrero norteño
+Wool watch cap
+Officer cap
+Pilot cap
+Conductor cap
+Mortarboard
+Tam
+Slouch beanie
+Pom pom beanie|bobble hat
+Bobble beanie
+Balaclava
+Neck gaiter hat
+Snowboard helmet
+Astronaut helmet
+Lacrosse cap
+Sun visor hat
+Gambler cowboy hat
+Ranch hat
+Mariachi hat
+Jarano
+Vaquero sombrero
+Floppy hat
+Church crown hat
+Derby hat
+Victorian bonnet
+Toque|tuque blanche|chef toque
+Pirate bandana
+Trachten hat
+Billycock
+Silk hat
+Stovepipe hat
+Chimney pot hat
+Tassel cap
+Pointed hat
+New year hat
+Cardboard party hat
+Novelty hat
+Joke hat
+Costume hat
+Halloween hat
+Reindeer antlers
+Bunny ears|easter bunny ears
+Cat ears
+Devil horns
+Halo headband
+Viking horns
+Antenna headband
+Sorting cap
+Bosun hat
+Sola topi
+Aussie bush hat|slouch hat australian
+Emu feather hat
+Cork brim hat
+Mountie hat|stetson mountie
+Ranger hat
+Park ranger hat
+Pillbox bellhop
+Organ grinder hat
+Shriner fez
+Tasseled fez
+Hunza cap
+Qarakul
+Duck hunting hat
+Racing cap
+Motoring cap
+Formula one cap
+Nascar cap
+Team cap
+Baseball fitted cap
+Low profile cap
+Fisherman bucket hat
+Cagoule hood
+Liripipe hood
+Nightcap with tassel
+Rumal
+Keski
+Kolhapuri pheta
+Kinnauri cap
+Topi pahadi
+Assamese jaapi
+Naga headgear
+Mizo hat
+Dastar bunga
+Chakri cap
+Tagiya
+Kanzu cap
+Kente headwrap
+Gele headwrap
+Turban headwrap
+Kufi crown
+Asoke cap
+Igbo cap
+Okpu agu
+Calabash hat
+Maasai headdress
+Feather crown
+Warrior headdress
+Eagle feather bonnet
+Inuit hood
+Amauti
+Fur hood
+Blue beret
+Black beret
+Maroon beret
+Tan beret
+Chef beret
+Slouchy beret
+Painter beret|artists beret
+French beret
+Che guevara beret
+Crown tam
+Dreadlock tam
+Slouch tam
+Mennonite bonnet
+Tichel scarf
+Sheitel hat
+Yarmulke
+Coptic hood
+Monk cowl
+Nun veil|nuns habit headpiece
+Nun's coif
+Wimple veil
+Mantilla veil
+Percher hat
+Headpiece
+Sinamay fascinator
+Derby hat women
+Kentucky derby fascinator
+Basher hat
+Montecristi
+Cuenca hat
+Sisal hat
+Paper straw hat
+Lifeguard straw hat
+Coolie hat
+Rice hat|rice farmer hat|asian conical hat
+Non la
+Farmer's straw hat
+Jipi hat
+Vueltiao hat
+Wayuu hat
+Sombrero cordobes hat
+Boina basque
+Montera torero|bullfighter hat
+Matador hat
+Picador hat
+Bowler hat women|bombin
+Chola bowler|bombin cholita|bolivian bowler
+Cholita hat
+Q'ero hat
+Aztec headdress
+Mayan headdress
+Quetzal headdress
+Bahamian straw hat
+Jamaican straw hat
+Caribbean hat
+Cuban hat|cuban fedora
+Guajiro hat
+Haitian straw hat
+Brazilian hat
+Leather cangaceiro hat
+Pith sun helmet
+Police helmet
+Peaked police cap
+Gendarme cap|kepi gendarme
+French kepi
+Legionnaire kepi
+Yeoman warder hat
+Evzone cap|farion
+Tsarouchi hat
+Montefortino helmet
+Phrygian helmet
+Illyrian helmet
+Boeotian helmet
+Attic helmet
+Chalcidian helmet
+Pilos helmet
+Viking helm
+Sutton hoo helmet
+Coppergate helmet
+Sugarloaf helm
+Frog mouth helm
+Turban helmet
+Mughal helmet
+Shishak
+Tenugui
+Hanten hood
+Furoshiki headwrap
+Koshi hat
+Hachiko
+Ori eboshi
+Tsunokakushi hood
+Wataboshi hood
+Jinbaori hat
+Tanggeon
+Bokgeon
+Hwarang hat
+Skullcap mandarin
+Red guard cap
+People's liberation army cap
+Miao hat
+Bai headdress
+Hani headdress
+Dai hat
+Yi hat
+Tibetan hat
+Tibetan fur hat
+Tibetan monk hat|yellow hat|gelug hat
+Bhutanese hat
+Nepali topi|dhaka cap
+Bhadgaunle cap
+Kashmir topi
+Baltistani cap
+Uzbek doppa|tubeteika uzbek
+Turkmen telpek
+Tajik toki
+Kurdish hat|klaw
+Qajar hat
+Afghan pakol
+Chitrali pakol
+Afghan karakul
+Bedouin headdress
+Ghutra and agal
+Arafat scarf
+Turkish fez
+Ottoman fez
+Sheshia
+Moroccan tarboosh
+Berber turban|tagelmust tuareg
+Sudanese turban|imma
+Emamah
+Amama
+Ethiopian hat
+Ethiopian crown
+Kenyan kofia
+Somali cap
+Senegalese hat
+Ghanaian hat
+Yoruba gobi
+Fila abeti aja
+Agbada cap
+Kente hat
+Ivory coast hat
+South african hat
+Ndebele headdress
+Xhosa headwrap
+Himba headdress|erembe
+Victor's wreath
+Grass crown
+Naval crown|corona navalis
+Triumphal crown
+Prince crown
+Tiara headband
+Bridal tiara
+Pageant tiara
+Kokoshnik crown
+Circlet crown
+Diadem crown
+Baron's coronet
+Earl's coronet
+Duke's coronet
+Papal triregnum|triple tiara
+Crown of thorns
+Pumpkin hat
+Pickle hat
+Taco hat
+Hot dog hat
+Pizza hat
+Shark fin hat
+Chicken hat
+Duck hat
+Penguin hat
+Monkey hat
+Owl hat
+Fox hat
+Wolf hat
+Lion hat
+Pikachu hat
+Mario hat
+Luigi hat
+Sonic hat
+Pierrot hat
+Mexican sombrero
+Straw sombrero
+Felt sombrero
+Sombrero hat costume
+Fiesta hat
+Leprechaun top hat
+Irish flat cap
+Scottish tam
+Feather bonnet scottish
+Welsh steeple hat
+Breton coif
+Alsatian headdress
+Frisian cap
+Hardanger bonnet
+Norwegian bunad hat
+Swedish folk cap
+Sami cap
+Lapland hat
+German student cap
+Bavarian hat|bavarian felt hat
+Hungarian hat
+Slovak hat
+Polish hat|konfederatka
+Kolpak
+Kuchma
+Ukrainian hat|kuchma ukrainian
+Romanian caciula
+Moldovan caciula
+Serbian sajkaca
+Montenegrin cap
+Bosnian fez
+Albanian plis|plis
+Cretan headscarf
+Cypriot hat
+Maltese hat|ghonnella
+Italian cap|coppola
+Sicilian coppola
+Gondolier straw hat
+Venetian hat
+Tricorn venetian
+Carnival hat
+Bauta
+Portuguese hat|barrete verde
+Azorean capote
+Minho hat
+Irish caubeen hat
+Galway hat
+Scottish deerstalker
+Holmes cap
+Boarding school boater
+Eton cap
+Harrow hat
+Academic cap|academic hat|academic bonnet
+Tudor bonnet academic
+Judge's cap
+Sergeant at law coif
+Black cap
+Lord mayor hat
+Mayoral hat
+Fore and aft hat
+Revolutionary hat
+Wizard of oz hat
+Cleopatra headdress
+Hemhem crown
+Vulture crown
+Kalathos
+Petasus
+Imperial gallic helmet
+Coolus helmet
+Ridge helmet
+Stahlhelm helmet
+Pith helmet british
+Sun helmet
+Safari helmet
+Mining hat
+Mining helmet
+Hard hat full brim
+Beekeeping veil
+Fencing mask
+Hockey cage
+Catcher's mask
+Goalie mask
+Rugby headguard
+Taekwondo headgear
+Karate headgear
+Martial arts headband
+Hachimaki headband
+Tennis headband
+Ear warmers headband
+Silk scarf hat
+Headwrap turban
+Snood headscarf
+Silk durag
+Velvet durag
+Hair cap
+Theatre cap|theater cap
+Deli cap
+Diner hat
+Mob cap maid
+Waitress cap
+Nanny hat
+Cattleman crown
+Pinch front cowboy
+Brick crown
+Telescope hat
+Flat top hat
+Gaucho flat hat
+Flat crown hat
+Slouch felt hat
+Coolie straw
+Pixie hood
+Fairy hat
+Medieval hat
+Flat cap tudor
+Bag hat
+Toque dame
+Tam bonnet
+Coif bonnet
+Mob bonnet
+Milkmaid hat
+Shepherd's hat
+John deere cap
+Tractor cap
+Cab driver hat|cabbie hat|taxi driver cap
+Usher hat
+Majorette hat
+Plume hat
+Cheerleader bow
+Bandmaster cap
+Sailor cap navy
+Midshipman cap
+Kepi cadet
+West point cap|tarbucket
+Field cap ranger
+Jungle cap
+Legionnaires cap
+Kepi with havelock
+Long bill cap|long bill fishing cap
+Billfish cap
+Visor beanie
+Peak beanie
+Sherpa hat
+Earflap beanie
+Knit trapper
+Chunky knit hat
+Cable knit beanie
+Rib knit beanie
+Messy bun beanie|ponytail beanie|ponytail hat
+Bun hat
+Light up hat|led beanie
+Headlamp beanie
+Bluetooth beanie
+Heated hat
+Cooling hat
+Sun protection hat
+Upf hat
+Neck cape hat
+Sahara hat
+Packable sun hat
+Wide brim straw
+Cowboy straw
+Palm hat
+Leaf hat
+Rattan hat
+Wicker hat
+Toad hat
+Strawberry hat
+Watermelon hat
+Corn hat
+Beer helmet|drinking helmet
+Cheese hat
+Whirligig hat
+Abbot's mitre
+Rabbi hat
+Imam cap
+Ihram
+Hajj cap
+Kopiah haji
+Iket
+Bali headdress|udeng bali
+Sumatran hat
+Toraja hat
+Buri hat
+Ifugao hat
+Igorot hat
+Khmer hat
+Lao hat
+Hmong hat
+Hilltribe hat
+Akha headdress
+Karen hat
+Kachin headdress
+Hawaiian hat
+Lei hat
+Feather lei hat
+Polynesian headdress
+Tahitian crown
+Maori hat
+Pacific island hat
+Tongan hat
+Fijian hat
+Samoan headdress|tuiga
+Aboriginal headband
+Torres strait headdress|dhari
+9Fifty|nine fifty
+9Forty|nine forty
+39Thirty|thirty nine thirty
+Kangol cap|kangol
+Kangol bermuda
+Resistol hat|resistol
+Christys hat
+Lock and co hat
+Biltmore hat
+Peach basket hat
+Directoire bonnet
+Kiss me quick hat
+Ugly bonnet
+Fanchon bonnet
+Lunardi hat
+Bummer cap
+McDowell cap
+Brodrick cap
+Plug hat
+Full face helmet
+Open face helmet
+Half helmet
+Modular helmet|flip up helmet
+Motocross helmet|dirt bike helmet
+BMX helmet
+Downhill helmet
+Aero helmet|time trial helmet
+Snowmobile helmet
+Paintball mask
+Airsoft helmet
+Tactical helmet
+Riot helmet
+Ballistic helmet
+Fighter pilot helmet
+Rock climbing helmet
+Caving helmet
+Kayak helmet
+Whitewater helmet
+Rafting helmet
+Hunt helmet
+Polo cap riding
+Skull cap riding
+Mich helmet
+Ach helmet
+Fast helmet
+Mk ii helmet|mark 2 helmet
+Mk iii helmet|turtle helmet
+M35 helmet
+Ssh 40
+Ssh 68
+Type 90 helmet
+M1917 helmet
+Zuckerman helmet
+Imperial state crown
+St edwards crown
+Crown of saint wenceslas
+Holy crown of hungary
+Monomakh's cap|cap of monomakh
+Imperial crown of russia|great imperial crown
+Imperial crown of the holy roman empire
+Crown of scotland
+Crown of the andes
+Crown of queen elizabeth the queen mother
+Crown of the netherlands
+Swedish royal crown|crown of eric xiv
+Danish crown|crown of christian iv
+Crown of norway
+Crown of bohemia
+Crown of castile
+Crown of louis xv
+Napoleon's crown
+Iron crown of lombardy
+Crown of princess blanche
+Rudolf ii crown|imperial crown of austria
+Hawaiian crown
+Tongan crown
+Ethiopian imperial crown
+Persian crown|kiani crown
+Pahlavi crown
+Peacock crown
+Chadabhisek
+Mitra crown
+Kirita
+Mukuta
+Jewelled crown
+Garland
+Bay leaf crown
+Ivy wreath
+Mistletoe crown
+Advent crown
+Lucia crown|saint lucy crown|candle crown
+Midsummer wreath
+Bunad crown
+Sami bridal crown
+Kokoshnik headdress
+Sorokas
+Kichka
+Ochipok
+Namitka
+Ubrus
+Shapka monomakha
+Boyar fur hat
+Murmolka
+Kolpak hat
+Bashlyk hood
+Burka hood
+Chokha hat
+Svan hat|svanuri kudi
+Azerbaijani papakha
+Chechen papakha
+Dagestani hat
+Circassian hat
+Kabardian hat
+Tatar hat|kalfak|tubeteika tatar
+Bashkir hat
+Chuvash hat|tukhya
+Mari headdress
+Udmurt headdress
+Nenets hood
+Yakut hat
+Evenk hat
+Chukchi hood
+Buryat hat
+Tuvan hat
+Altai hat
+Khakas hat
+Kalmyk hat
+Siberian fur hat
+Yupik parka hood
+Aleut hat|aleut bentwood visor
+Nuu chah nulth hat|whaler's hat
+Spruce root rain hat
+Plains roach
+Cherokee turban
+Seminole turban
+Navajo hat
+Hopi headdress|tablita
+Apache cap
+Pueblo headdress
+Lakota headdress
+Blackfoot headdress
+Straight up headdress
+Buffalo horn headdress
+Wolf headdress
+Bear headdress
+Coyote headdress
+Otter cap
+Muskrat hat
+Mink beret
+Fox fur beret
+Fur cossack
+Sheepskin trapper
+Shearling trapper
+Lamb wool hat
+Angora beret
+Mohair beret
+Cashmere beanie
+Merino beanie
+Alpaca beanie
+Alpaca chullo
+Llama wool hat
+Acrylic beanie
+Pom beanie
+Double pom hat
+Fur pom beanie
+Fold over beanie
+Long beanie
+Elf beanie
+Gnome beanie
+Santa beanie
+Christmas beanie
+Animal ear beanie
+Bear ear hat
+Bunny ear hat
+Fox ear hat
+Devil horn beanie
+Viking beanie
+Horned hat
+Antler hat
+Reindeer hat
+Moose hat
+Lobster hat
+Crab hat
+Octopus hat
+Jellyfish hat
+Whale hat
+Dolphin hat
+Fish hat
+Ladybug hat
+Butterfly hat
+Spider hat
+Bat hat
+Pumpkin beanie
+Ghost hat
+Zombie hat
+Vampire hat
+Frankenstein hat
+Mummy hat
+Pirate tricorn
+Fire chief hat
+Fire helmet leather|leather fire helmet
+Forest ranger hat
+Coast guard cap
+Cuban guajiro hat
+Panama fedora
+Straw porkpie
+Straw trilby
+Straw bowler
+Straw cloche
+Straw beret
+Straw visor
+Straw bucket hat
+Straw sun hat
+Straw beach hat
+Straw farmer hat
+Straw safari hat
+Straw gambler hat
+Straw outback hat
+Straw boonie
+Straw bolero
+Straw homburg
+Felt bowler
+Felt trilby
+Felt fedora
+Felt cloche
+Felt cowboy hat
+Felt top hat
+Felt boater
+Felt pork pie
+Felt slouch hat
+Felt crown hat
+Felt outback hat
+Wool fedora
+Wool trilby
+Wool bucket hat
+Wool flat cap
+Wool newsboy
+Linen cap
+Linen bucket hat
+Cotton bucket hat
+Canvas hat
+Canvas bucket hat
+Mesh trucker hat
+Foam front cap
+Corduroy bucket hat
+Corduroy newsboy
+Fleece bucket hat
+Fleece trapper
+Puffer hat
+Quilted hat
+Down hood
+Oilskin outback
+Waxed cotton cap
+Rain hood
+Fishing bucket
+Boating hat
+Sailing hat
+Regatta cap
+Rowing cap
+Cycling cap casquette
+Kepi blanc legion
+Chapeau
+Bicorne gendarme
+Chapeau de paille
+Canotier de paille
+Gavroche cap
+Titi parisien cap
+Béret basque|beret basque
+Boina vasca
+Barretina catalana
+Sombrero charro
+Sombrero jarocho
+Sombrero calentano
+Sombrero de palma
+Sombrero zapatista
+Sombrero huichol
+Sombrero de petate
+Paja toquilla
+Sombrero fino
+Superfino montecristi
+Pava cubana
+Yarey hat|sombrero de yarey
+Guano hat
+Sombrero sinuano
+Sombrero de chalán
+Chalan hat
+Sombrero de iraca
+Sombrero huaracho
+Sombrero cajamarquino
+Sombrero de sao
+Montera ayacuchana
+Tarabuco montera|montera tarabuco
+Bolivian montera
+Q'ompi hat
+Aymara bowler
+Mapuche headdress|trarilonco
+Gaucho beret|boina gaucha
+Chambergo
+Brazilian chapéu|chapéu de palha
+Chapéu de vaqueiro
+Chapeu de cangaceiro
+Carnival headdress|samba headdress
+Feather headdress samba
+Baiana turban
+Bahian headwrap
+Pañuelo
+Babuschka headscarf
+Platok
+Al amira hijab
+Chador
+Niqab
+Burqa
+Tudung bawal
+Tudung labuh
+Kerudung
+Ghoonghat
+Mukut
+Sehra
+Safa turban
+Peta turban
+Mysore peta turban
+Pagri rajasthani
+Jodhpuri safa
+Bandhani turban
+Leheriya turban
+Pheta marathi
+Puneri pagdi
+Kodava turban|kodava mande tuni
+Mandasa
+Mundasu
+Thalappavu
+Mughal turban
+Nawabi turban|nawabi cap
+Lucknowi topi
+Hyderabadi cap
+Rumi topi
+Bohri topi
+Memon cap
+Kashti topi|boat cap
+Jinnah topi
+Karakul jinnah cap
+Pashtun pakol
+Waziri hat
+Kalash headdress|kupas
+Shushut
+Hunza topi
+Gilgit topi
+Ladakhi hat|tibi
+Perak
+Ladakhi perak
+Tibetan nomad hat
+Tibetan fox hat
+Monpa hat
+Sherdukpen hat
+Apatani hat
+Nyishi hat
+Adi helmet
+Mishmi hat
+Khamti hat
+Naga warrior headdress
+Konyak headdress
+Angami headgear
+Mizo khumbeu
+Khumbeu
+Manipuri turban
+Meitei headdress
+Garo headdress
+Khasi turban
+Bodo headdress
+Assamese gamosa turban
+Bengali topor|topor
+Mukut bengali
+Shola pith hat
+Sambalpuri hat
+Gurkha hat|gurkha slouch
+Sherpa fur hat
+Bhutanese gho cap
+Lepcha hat|sumok thyaktuk
+Kandyan headdress
+Maldivian cap
+Bangladeshi tupi|tupi
+Rohingya cap
+Burmese gaung baung
+Shan bamboo hat
+Karen headwrap
+Thai ngob
+Thai dancer headdress|chada thai
+Khmer mokot
+Mokot
+Apsara crown
+Cambodian krama
+Krama
+Hmong cap
+Dao hat
+Red dao headdress
+Black lolo hat
+Lolo hat
+Cham turban
+Vietnamese khan van
+Non bai tho|poem hat
+Jin xian guan
+Tongtian crown
+Bian
+Guan
+Liangguan
+Wusha cap
+Bamboo rain hat
+Rain hat bamboo
+Douli rain hat
+Fisherman's straw hat
+Chinese conical hat
+Mandarin court hat
+Summer court hat
+Winter court hat
+Peacock feather court hat
+Manchu headdress|liangbatou
+Erbatou
+Kazakh saukele
+Kazakh borik
+Kyrgyz tebetei
+Tebetei
+Uzbek chustskaya
+Chustskaya doppa
+Turkmen tahya|tahya
+Klash
+Bedouin keffiyeh
+Palestinian keffiyeh
+Oromo headdress
+Maasai beaded headband
+Samburu headdress
+Turkana headdress
+Herero cow horn hat
+Zulu headring|isicoco
+Afrikaner kappie|kappie
+Voortrekker bonnet
+Ashanti headdress
+Yoruba gele
+Yoruba abeti aja
+Igbo okpu
+Isiagu cap
+Okpu ododo
+Edo coral crown
+Benin coral crown
+Tuareg tagelmust
+Berber straw hat
+Djellaba hood
+Burnous hood
+Shannah
 
 [drop]
 # The data lists these beside another answer for the same hat (visor, boater, flat cap, the Cordoban hat, the Fula

@@ -95,6 +95,168 @@ wisteria
 topaz
 
 [add]
+Tulip red
+Tulip pink
+Daisy yellow
+Lotus pink
+Gardenia
+Dahlia
+Zinnia
+Cyclamen
+Bougainvillea
+Foxglove
+Calla lily
+Carnation red
+Geranium
+Geranium red
+Hollyhock
+Freesia
+Anemone
+Clematis
+Sakura pink|sakura
+Blossom pink
+Edelweiss
+Aster
+Phlox
+Verbena
+Jacaranda
+Frangipani
+Wattle yellow
+Gorse yellow
+Hydrangea
+Hydrangea blue
+Delphinium blue
+Gentian blue
+Forget me not blue
+Bluebonnet
+Larkspur
+Tanzanite
+Peridot
+Tsavorite
+Chrysoprase
+Amazonite
+Aventurine
+Moldavite
+Larimar
+Blue topaz
+Blue zircon
+Iolite
+Sodalite
+Azurite
+Celestite
+Kyanite
+Blue agate
+Indicolite
+Tourmaline green
+Tourmaline
+Morganite
+Kunzite
+Alexandrite
+Spinel
+Zircon
+Rhodonite
+Rhodochrosite
+Jasper
+Agate
+Tiger's eye|tigers eye
+Bloodstone
+Diamond
+Diamond white
+Crystal
+Quartz
+Smoky quartz
+Labradorite
+Hematite
+Ruby red
+Sapphire blue
+Emerald green
+Jade green
+Opal white
+Diamond blue
+Green tea
+Granny Smith green
+Grape green
+Pickle green
+Cucumber green
+Broccoli green
+Spinach green
+Kale green
+Jalapeno green
+Lettuce green
+Ketchup red
+Radish
+Butternut
+Squash
+Fudge
+Cookie
+Macadamia
+Cashew
+Coconut
+Coconut white
+Cheddar
+Candy pink
+Candy cane red
+Marshmallow
+Meringue
+Sherbet
+Sorbet
+Gelato
+Taffy
+Marzipan
+Truffle
+Praline
+Nougat
+Frosting
+Icing
+Jam
+Marmalade
+Rhubarb
+Date
+Prune
+Raisin
+Passion fruit
+Lychee
+Dragon fruit
+Kumquat
+Quince
+Satsuma
+Sweet potato
+Yam
+Claret
+Sangria
+Sherry
+Cognac
+Whiskey
+Brandy
+Cola
+Chai
+Earl grey
+Tea
+Caffe latte
+Sweet corn yellow
+Egg yolk yellow
+Mustard seed
+Turmeric yellow
+Paprika red
+Cayenne red
+Mango orange
+Persimmon orange
+Watermelon pink
+Strawberry pink
+Raspberry pink
+Plum purple
+Blackberry purple
+Truffle brown
+Mushroom brown
+Hazelnut brown
+Almond brown
+Pecan brown
+Toffee brown
+Caramel brown
+Gingerbread brown
+Biscuit brown
+Oatmeal beige
+Wheat beige
 # Foods, flowers and gems the filter has no word for.
 tangerine
 eggplant
@@ -219,6 +381,455 @@ tea green
 milk
 grape jelly
 cerise
+Dark cornflower blue
+Light cornflower blue
+Moonstone blue
+Pale cornflower blue
+Clover green|clover
+Olivine
+Vivid malachite
+Hyacinth blue
+Iris blue
+Lobelia blue
+Larkspur blue
+Chicory blue
+Speedwell blue
+Harebell blue
+Borage blue
+Agapanthus blue
+Himalayan poppy blue
+Lupine blue
+Topaz blue
+Zircon blue
+Tanzanite blue
+Peridot green
+Beryl green
+Serpentine green
+Nephrite green|nephrite
+Zucchini green
+Cabbage green
+Leek green
+Parsley green
+Thyme green
+Dill green
+Guacamole green|guacamole
+Pesto green|pesto
+Green bean
+Bubblegum blue
+Cotton candy blue
+Pandan green
+Edamame green
+Okra green
+Green pepper
+Chive green
+Watercress green
+Creme de menthe
+Mojito green
+Mistletoe green
+Agave green
+Lily pad green
+Cobalt turquoise
+Phthalo turquoise
+Blue turquoise
+Blue iris
+Light periwinkle
+Ocean turquoise
+Duck egg green
+Spirulina green|spirulina
+Wheatgrass green|wheatgrass
+Green tomato
+Green chili|green chile
+Lima bean green
+Greengage
+Fennel green
+Monstera green
+Linden green
+Ginkgo green
+Watercress
+Iznik turquoise
+Light turquoise
+Light sage
+Dark sage
+Pale sage
+Deep turquoise
+Deep sage
+Bright turquoise
+Bright sage
+Pastel sage
+Neon turquoise
+Dusty turquoise
+Dusty sage
+Muted turquoise
+Muted sage
+Soft turquoise
+Soft sage
+Vivid turquoise
+Vivid sage
+Tangerine tango
+Pink sherbet|pink sherbert
+Vivid tangerine
+Smashed pumpkin
+Red salsa
+Amaranth pink
+Antique fuchsia
+Black bean
+Brown sugar
+Champagne pink
+Deep champagne
+Deep chestnut
+Deep fuchsia
+Deep saffron
+Fashion fuchsia
+Fire opal
+French fuchsia
+Fuchsia purple
+Glossy grape
+Halaya ube|ube
+Mandarin|mandarin orange
+Medium champagne
+Nadeshiko pink
+Neon fuchsia
+Old burgundy
+Old heliotrope
+Pale dogwood
+Royal fuchsia
+Tangelo
+Tulip
+Vanilla ice
+Vivid burgundy
+Vivid orchid
+Wild orchid
+Lobster pink
+Shrimp pink
+Oyster white
+Eggnog
+Eggshell blue
+Egg white
+Cheese yellow
+Macaroni
+Buttermilk
+Vanilla bean
+French vanilla
+Creme brulee
+Dulce de leche
+Butterscotch yellow
+Lollipop red
+Gumdrop
+Jelly bean
+Acai|acai purple
+Black grape
+Red grape
+Concord grape
+Grape juice
+Damson
+Sloe
+Prune purple
+Date brown
+Raisin brown
+Coconut milk
+Quince yellow
+Rhubarb pink
+Radish red
+Radicchio
+Red cabbage
+Red onion
+Sun dried tomato
+Red pepper
+Chili|chilli red
+Chipotle
+Pumpkin spice
+Squash yellow
+Sweetcorn
+Popcorn
+Cornmeal
+Polenta
+Parsnip
+Turnip
+Cauliflower white
+Garlic white
+Onion skin
+Shallot
+Mushroom grey
+Porcini
+Truffle black
+Pecan pie
+Almond milk
+Pistachio shell
+Brazil nut
+Acorn
+Nutmeg brown
+Clove|clove brown
+Cardamom
+Allspice
+Gingersnap
+Dijon|dijon mustard
+Cumin
+Sesame
+Poppy seed
+Black pepper
+Peppercorn
+Salt white
+Sugar white
+Icing sugar
+Sugar cookie
+Shortbread
+Graham cracker
+Brioche
+Maple syrup
+Maple sugar
+Molasses
+Treacle
+Agave
+Cocoa powder
+Carob
+Brownie
+Black tea
+Milk tea
+Thai tea
+Rooibos
+Oolong
+Chamomile
+Hibiscus tea
+Chianti
+Cabernet
+Chardonnay
+Sangria red
+Bourbon
+Amaretto
+Cola brown
+Ginger ale
+Milkshake pink
+Smoothie pink
+Salsa red
+Lobster bisque
+Oat milk
+Porridge
+Caviar black
+Shrimp
+Prawn pink
+Tulip yellow
+Tulip purple
+Daisy white
+Daisy
+Lotus
+Water lily pink
+Lily of the valley
+Orchid white
+Pansy yellow
+Petunia pink
+Hyacinth purple
+Hyacinth pink
+Crocus purple
+Thistle purple
+Heather pink
+Wisteria purple
+Magnolia pink
+Magnolia white
+Jasmine white
+Jasmine yellow
+Narcissus
+Cowslip
+Mimosa yellow
+Forsythia
+Gardenia white
+Dahlia red
+Dahlia pink
+Zinnia pink
+Cyclamen pink
+Bougainvillea pink
+Foxglove pink
+Snapdragon
+Hollyhock pink
+Rhododendron
+Camellia red
+Begonia pink
+Amaranth red
+Chrysanthemum
+Ranunculus
+Columbine
+Nasturtium|nasturtium orange
+Oleander
+Protea
+Waratah
+Kowhai
+Pohutukawa
+Jacaranda purple
+Lotus white
+Almond blossom
+Cactus flower
+Desert bloom
+Wildflower
+Mallow
+Mallow pink
+Clover pink
+Red clover
+Bluebell purple
+Petal pink
+Bloom
+Diamond dust
+Black diamond
+Pink diamond
+Yellow diamond
+Canary diamond
+Opal pink
+Black opal
+Imperial topaz
+Pink topaz
+Smoky topaz brown
+Citrine yellow
+Padparadscha
+Pink tourmaline
+Rubellite
+Red spinel
+Pink spinel
+Red jasper
+Sardonyx
+Sard
+Chalcedony
+Obsidian black
+Moonstone white
+Sunstone
+Clear quartz
+Crystal clear
+Rock crystal
+Pyrite|fools gold
+Marcasite
+Hematite grey
+Burnt toast
+Burnt sugar
+Burnt almond
+Toasted almond
+Toasted coconut
+Toasted marshmallow
+Roasted chestnut
+Jet grey
+Salt and pepper
+Heather grey
+Deep burgundy
+Pale chestnut
+Bright ube
+Dark burgundy
+Dark tangerine
+Dark vanilla
+Dark chestnut
+Dark fuchsia
+Light fuchsia
+Light orchid
+Light thistle
+Light burgundy
+Walnut ink
+Spinel black
+Salt and pepper grey
+atomic tangerine
+neon carrot
+medium aquamarine
+dark turquoise
+medium turquoise
+turquoise green
+pastel turquoise
+turquoise teal
+Blue aster
+Crystal blue
+Navy peony
+Four leaf clover
+Gumdrop green
+Lily green
+Lily pad
+Lima bean
+Mulled basil
+Pepper green
+Almond buff
+Almond oil
+Tomato puree
+Carrot curl
+Papaya punch
+Desert flower
+Blooming dahlia
+Wild ginger
+Wild aster
+Winter bloom
+Mauve orchid
+Orchid bloom
+Orchid haze
+Orchid ice
+Orchid tint
+Orchid bouquet
+Orchid mist
+Orchid hush
+Orchid petal
+Purple orchid
+Grape royale
+Grape compote
+Grape nectar
+Grape jam
+Vanilla custard
+Egg nog
+Chai tea
+Mocha bisque
+Cocoa creme
+Toasted nut
+Roasted cashew
+Ginger root
+Ginger spice
+Chili oil
+Geranium pink
+Pink carnation
+Crocus petal
+Iris orchid
+Dahlia purple
+Dahlia mauve
+Deep orchid
+Aster purple
+Passion flower|passionflower
+Thistle down|thistledown
+Amethyst orchid
+Blue quartz
+Blue opal
+Opal gray|opal grey
+Crystal gray|crystal grey
+Crystal pink
+Chamomile yellow
+Mandarin red
+Tangerine dream
+Sugared almond
+Candied ginger
+Spiced pumpkin
+Mushroom beige
+Oyster mushroom
+Pickled ginger
+Edamame
+Kale
+Spinach
+Lettuce
+Cucumber
+Zucchini
+Pickle
+Dill pickle
+Artichoke heart
+Asparagus tip
+Broccoli
+Leek
+Parsley
+Basil pesto
+Thyme
+Fennel
+Dill
+Chive
+Sage leaf
+Candy cane
+Licorice red
+Red licorice
+Black licorice
+Frosting pink
+Dulce
+Pumpkin spice latte
+Chai latte
+Matcha latte
+Turmeric latte
+Vanilla latte
+Mocha latte
+dusty rose
+copper orange
 
 [drop]
 # Let through by a word that is not a food, a flower or a gem (sky, sea, forest, sand, snow, rust, brick, smoke,
@@ -278,3 +889,70 @@ firebrick
 screamin green
 slime green
 shell pink
+Dark sky blue
+French sky blue
+Steel teal
+Vivid sky blue
+Sublime green
+Limerick
+UP forest green
+Seagrass green
+Sea glass green
+Chelsea blue
+Copper green
+Aqua sky
+Sea serpent
+Italian sky blue
+Spanish sky blue
+Sea mist
+Sea spray
+Deep sea blue
+Sand dollar
+Blast off bronze
+Plump purple
+Sand dune
+Sandy taupe
+Seance
+Black forest
+Bronze brown
+Limestone
+Snowflake
+Snowdrift
+Peat
+Dusky purple
+Pale copper
+Sandy blonde
+Clear sky
+Gibraltar sea
+Granada sky
+Night sky
+Peacoat
+Sea of belize
+Seaport
+Skydiver
+Skyway
+Turkish sea
+Bronze green
+Deep peacock blue
+Forest biome
+North sea
+Olivenite
+Sea moss
+Sea pine
+Seacrest
+Smoke green
+Smoke pine
+Oxidised copper
+Peacock feather
+Sea breeze
+Deep sea
+Limelight
+Rosewater
+Rosebloom
+Grapeade
+Sea pink
+Amberglow
+Jadesheen
+Snowdrop
+Tuberose
+Heartsease

@@ -135,5 +135,451 @@ horseball
 polo cross
 cave diving
 enduro
+trials
+big wave surfing
+bronc riding
+historical fencing
+naginata
+hurling
+shinty
+box lacrosse
+sled hockey
+rugby
+Pond Hockey
+Inline Hockey
+Aggressive Inline Skating
+Downhill Skateboarding
+Vert Skating
+Dirt Jumping
+Slopestyle Mountain Biking
+Cross Country Mountain Biking
+Track Sprint
+Team Pursuit
+Madison Cycling
+Time Trial Cycling
+Criterium Racing
+Hardcourt Bike Polo
+Velodrome Racing
+Stock Car Racing
+Late Model Racing
+Enduro Motorcycling
+Hare Scrambles
+Grass Track Racing
+Long Track Speedway
+Land Speed Racing
+Rally Raid
+Baja Racing
+Drift Racing
+Formula Two
+Formula Three
+Formula Ford
+Le Mans Racing
+Offshore Powerboat Racing
+Jet Ski Racing
+Street Luge
+Natural Track Luge
+Ice Racing
+Horse Polo
+Hunter Jumper
+Cross Country Riding
+Point to Point
+Steeplechase Racing
+Flat Racing
+Thoroughbred Racing
+Endurance Horse Racing
+Chuckwagon Racing
+Four Cross
+Downhill Racing
+Dual Slalom
+Freeride Mountain Biking
+Enduro Mountain Biking
+Speed Flying
+Speed Riding
+Powered Paragliding
+Skysurfing
+Wingsuit Racing
+Hang Gliding Racing
+Freeride Skiing
+Backcountry Skiing
+Heli Skiing
+Creeking
+Squirt Boating
+Freestyle Kayaking
+Hydrospeed
+River Boarding
+Packrafting
+Bandy Rink
+Underwater Ice Hockey
+Para Cycling
+Electric Wheelchair Hockey
+Wildwater canoeing
+Canoe freestyle
+Park skateboarding
+Vert skateboarding
+Slalom skateboarding
+Scrambling
+Via ferrata
+Alpine climbing
+Aid climbing
+Top rope climbing
+Big wall climbing
+Mixed climbing
+Dry tooling
+Tree climbing
+Crack climbing
+Drag boat racing
+F1 powerboat racing
+Jet sprint
+Water ski racing
+Water ski jumping
+Canyoneering
+Blokart sailing
+Sand yachting
+Drag hunting
+Cutting
+Team penning
+Ranch sorting
+Mutton busting
+Steer riding
+Pony racing
+Hunter trials
+English riding
+Hacking
+Cowboy polo
+TREC
+Steeplechasing
+National Hunt racing
+Arabian racing
+Mule racing
+Formula racing
+Open wheel racing
+GT racing
+Kart racing
+Superkart
+Banger racing
+Hot rod racing
+Autograss
+Autotesting
+Hillclimbing
+Figure 8 racing
+Legends car racing
+Modified racing
+Pickup truck racing
+Bandolero racing
+Folkrace
+Snowmobile racing
+Snocross
+Watercross
+Supermoto
+Supersport racing
+Moto2
+Moto3
+MotoE
+Flat track racing
+Endurocross
+Arenacross
+Minibike racing
+Pit bike racing
+Moped racing
+Sidecarcross
+Quad racing
+UTV racing
+Cross country rallying
+Short course off road racing
+Stadium Super Trucks
+Mud racing
+Sand drag racing
+Dune buggy racing
+Swamp buggy racing
+School bus racing
+Caravan racing
+Solar car racing
+Extreme E
+Pedal car racing
+Stunt riding
+Microlight flying
+Accuracy landing
+Canopy formation
+Freestyle skydiving
+Speed skydiving
+Fixed gear racing
+Alleycat racing
+Cycle touring
+Sportive
+Time trialling
+Team time trial
+Scratch race
+Points race
+Elimination race
+Motor paced racing
+Mountain bike trials
+E-bike racing
+BMX street
+BMX dirt
+Tricycle racing
+Velomobile racing
+Human powered vehicle racing
+Roller speed skating
+Inline alpine
+Inline downhill
+Roller freestyle
+Freestyle scootering
+Onewheel racing
+Electric skateboarding
+Dirtsurfing
+Grass skiing
+Rink bandy
+Ice karting
+Long track speed skating
+Monobob
+Two man bobsleigh
+Four man bobsleigh
+Airboarding
+Freeskiing
+Ski halfpipe
+Ski big air
+Ski slopestyle
+Dual moguls
+Alpine combined
+Parallel slalom
+Parallel giant slalom
+Snowboard halfpipe
+Snowboard slopestyle
+Snowboard big air
+Boardercross
+Snowboard racing
+Freeride snowboarding
+Freestyle snowboarding
+Alpine snowboarding
+Monoskiing
+Sit skiing
+Skiboarding
+Ski biking
+Para snowboard
+Six man football
+Eight man football
+Indoor football
+Sprint football
+Composite rules shinty hurling
+One day cricket
+T10 cricket
+First class cricket
+Village cricket
+Little League
+Sixes lacrosse
+Indoor lacrosse
+Sport chanbara
+Nippon kempo
+Kumdo
+Amateur boxing
+White collar boxing
+Longsword fencing
+Rapier fencing
+Buhurt
+Firefighter combat challenge
+Fire sport
+Tree climbing competition
+Half Ironman
+Olympic triathlon
+Super sprint triathlon
+Ultraman
+Jaripeo
+Escaramuza
+dressage
+drifting
+canoe polo
+harness racing
+camel racing
+telemark skiing
+halfpipe
+slopestyle
+moguls
+aerials
+big air
+slalom
+giant slalom
+banked slalom
+mogul skiing
+ski flying
+para alpine skiing
+motoball
+bicycle polo
+elephant polo
+air racing
+pato
+carriage driving
+skijoring
+trad climbing
+mountain bike orienteering
+para taekwondo
+blind cricket
+para dressage
+ice sledge racing
+dek hockey
+skate cross
+mountain unicycling
+trials unicycling
+fat biking
+hill climb cycling
+recumbent racing
+pump track racing
+scooter racing
+electric scooter racing
+hillclimb motorcycling
+rock crawling
+truck pulling
+time attack
+gymkhana
+personal watercraft racing
+kayak polo
+playboating
+surf kayaking
+jukendo
+fastpitch softball
+cricket sixes
+t20 cricket
+womens cricket
+field lacrosse
+snow polo
+camel polo
+cycle polo
+segway polo
+trail riding
+quarter horse racing
+bikejoring
+canopy piloting
+formation skydiving
+freeflying
+kite buggying
+buttboarding
+classic luge
+skibobbing
+snow biking
+snow scooting
+aquabike
+six day racing
+stage racing
+tour cycling
+bike packing
+touring cycling
+penny farthing racing
+tandem cycling
+paracycling
+mountain bike marathon
+trials riding
+flatland bmx
+vert bmx
+speedway bikes
+cycle speedway
+adventure racing
+sport climbing
+saddle bronc riding
+horse riding
+motorcycle racing
+dirt biking
+parachuting
+alpine skiing
+test cricket
+collegiate wrestling
+Women's ice hockey
+Auto polo
+Whitewater SUP
+Bowl skating
+Jet surfing
+Snowboard slalom
+Snowboard giant slalom
+Woodsball
+Arena polo
+Beach polo
+Chovgan
+Kyz kuu
+O-Mok-See
+Horse boarding
+Competitive trail riding
+Campdrafting
+Hurdle racing
+Pony trekking
+Scurry driving
+Chariot racing
+3 on 3 hockey
+White Turf
+Snowmobile hillclimb
+Cat skiing
+Glade skiing
+Powder skiing
+Extreme skiing
+Indoor skiing
+Dry slope skiing
+Normal hill ski jumping
+Large hill ski jumping
+Team ski jumping
+Doubles luge
+Team relay luge
+Cresta tobogganing
+Horn sledge racing
+Competition ice climbing
+Short track relay
+Puissance
+Wheelchair lacrosse
+WCMX
+Wheelchair marathon
+Motorcycle polo
+Hour record
+Kermesse
+Ultracycling
+24 hour mountain biking
+Cross country eliminator
+Short track cross country
+Formula 4
+Super Formula
+Indy NXT
+Supercars
+DTM
+Super GT
+BTCC
+IMSA
+WRC
+Isle of Man TT
+Dakar Rally
+Baja 1000
+Pikes Peak hill climb
+Monster Jam
+Nitrocross
+Indoor karting
+Shifter kart racing
+Dirt karting
+Drift triking
+Gravity biking
+Inline marathon
+Footbiking
+Combine demolition derby
+Top fuel
+Funny car
+Pro stock
+Motorcycle drag racing
+Bracket racing
+Formula Drift
+Rallysprint
+Regularity rally
+Road rally
+Autoslalom
+Car trials
+Ultra4 racing
+X-Trial
+Hard enduro
+SuperEnduro
+Beach racing
+Minimoto
+Motogymkhana
+Quadcross
+Truck trials
+Eco-marathon
+Formula Student
+Kayak cross
+Boatercross
+Jet ski freestyle
+Thundercat racing
+IRB racing
+Sagol kangjei
 
 [drop]

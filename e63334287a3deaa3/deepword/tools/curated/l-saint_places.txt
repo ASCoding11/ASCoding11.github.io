@@ -159,6 +159,8 @@ st austell
 st anton
 
 [add]
+# plural spellings that belong to the singular answer
+saint ann|saint annes
 # Landmarks named after a saint.
 St Peter's Basilica|st peters|saint peters basilica|st peters square|saint peters square
 St Paul's Cathedral|saint pauls cathedral|st pauls london
@@ -212,8 +214,8 @@ St Francis Bay|saint francis bay|cape st francis
 # Britain and Ireland.
 Bury St Edmunds|bury saint edmunds
 St John's Wood|st johns wood|saint johns wood
-St Leonards|saint leonards|st leonards on sea
-St Annes|lytham st annes|saint annes
+St Leonards|st leonards on sea
+St Annes|lytham st annes
 St Mawes|saint mawes
 St Agnes|saint agnes
 St Just|saint just
@@ -277,6 +279,1504 @@ san buenaventura|ventura
 san carlos de bariloche|bariloche
 saint germain en laye|saint germain|st germain|saint germain des pres
 san miguel de tucuman|tucuman
+San Marino California
+San Gabriel Valley
+San Fernando Valley
+San Francisco Bay
+San Pablo Bay
+San Diego Bay
+Santa Monica Mountains
+San Gabriel Mountains
+San Bernardino Mountains
+Santa Ana Mountains
+San Jacinto Mountains
+Santa Lucia Range
+Santa Ynez Mountains
+San Juan Mountains
+Santa Rita Mountains
+Santa Catalina Mountains
+Santa Ana River
+San Gabriel River
+San Lorenzo River
+San Juan River
+San Pedro River
+San Antonio River
+San Jacinto River
+San Marcos River
+San Saba
+San Saba River
+San Augustine Texas|san augustine
+San Elizario
+San Benito Texas
+San Juan Texas
+San Diego Texas
+San Patricio
+Santa Elena Canyon
+San Clemente Island
+San Nicolas Island
+San Miguel Island
+Santa Barbara Island
+San Juan Bautista
+San Juan Capistrano mission|mission san juan capistrano
+Mission San Luis Rey|san luis rey
+San Gabriel Mission
+Mission San Jose
+Mission San Xavier del Bac|san xavier del bac
+San Miguel Chapel
+San Carlos Borromeo
+San Lucas
+San Martin California
+San German Puerto Rico
+San Sebastian Puerto Rico
+San Lorenzo Puerto Rico
+Santa Isabel Puerto Rico
+Santa Rosa Beach
+Santa Rosa Florida
+Santa Rosa County
+St Johns River
+St Croix River
+St Joseph River
+St Francis
+St Lawrence Seaway
+Gulf of St Lawrence
+St Lawrence Island
+St Paul Island
+St George Island
+St Matthew Island
+St Elias Mountains
+Mount St Helens
+St Clair River
+Lake St Francis
+St Mary's City|st marys city
+St Michaels Maryland
+St Augustine Beach
+East St Louis
+St Charles Missouri
+St Joseph Missouri
+St Cloud Minnesota
+South St Paul
+West St Paul
+St Albans Vermont
+St Ignace Michigan
+St Joseph Michigan
+St Johns Michigan
+St Marys Ohio
+St Marys Pennsylvania
+St Marys Georgia
+St Simons
+St George Utah
+St Anthony Idaho
+St Maries Idaho
+St Helena California
+St Helens Oregon
+St Bernard Louisiana
+St Martinville Louisiana
+St Landry Parish
+St Charles Parish
+St James Parish
+St John the Baptist Parish
+St Mary Parish
+St Francis Kansas
+St Marys Kansas
+St Peter Minnesota
+St Michael Alaska
+St Paul Alaska
+St John's Newfoundland|st johns newfoundland
+St Catharines Ontario
+St Thomas Ontario
+St Marys Ontario
+St Albert Alberta
+Saint-Laurent
+Saint-Lambert
+Saint-Leonard|saint leonards
+Saint-Hubert
+Saint-Bruno
+Saint-Georges Quebec
+Sainte-Agathe-des-Monts
+Saint-Sauveur
+Saint-Tite
+Saint-Pierre and Miquelon|saint pierre et miquelon
+Saint Barthelemy
+Saint Vincent and the Grenadines
+Saint Kitts and Nevis
+St Thomas Virgin Islands
+St Croix Virgin Islands
+St John Virgin Islands
+Saint-Louis Senegal
+Sao Tome and Principe
+Saint Helena Ascension and Tristan da Cunha
+Santa Isabel island
+San Cristobal island
+San Cristobal Galapagos
+San Pedro Sula
+Santa Ana El Salvador
+San Miguel El Salvador
+San Cristobal de las Casas
+San Miguel de Cozumel
+San Felipe Baja
+San Quintin
+San Andres island
+Santiago de Cuba
+Santiago de los Caballeros
+Santiago del Estero
+Santiago de Queretaro
+Santa Clara Cuba
+Santa Rosa de Copan
+San Ignacio Belize
+San Pedro Belize
+San Lorenzo Paraguay
+San Juan Argentina
+San Luis Argentina
+San Rafael Argentina
+San Isidro Argentina
+San Nicolas Argentina
+Santa Rosa Argentina
+San Fernando del Valle de Catamarca
+Santiago de Cali|cali
+San Andres y Providencia
+Santa Marta Colombia
+San Cristobal Venezuela
+San Felipe Venezuela
+San Fernando de Apure
+Santa Ana de Coro|coro
+San Fernando Trinidad
+Saint George's Grenada
+San Fernando Spain
+San Javier Spain
+San Cristobal de La Laguna|la laguna
+San Sebastian de la Gomera
+Santa Pola Spain
+Sant Cugat
+Sant Boi
+Sant Adria
+Sant Feliu
+Sant Joan
+Santiago de Compostela Cathedral
+San Millan de la Cogolla
+San Vicente de la Barquera
+Santillana del Mar
+San Juan de Gaztelugatxe
+Santo Tirso
+Sao Joao da Pesqueira
+Sao Jorge island
+Sao Martinho do Porto
+Sao Pedro do Sul
+Santo Tomas Philippines
+San Fernando Pampanga
+San Pablo Laguna
+Santa Rosa Laguna
+San Juan Metro Manila
+San Carlos Negros
+San Jose Mindoro
+San Mateo Rizal
+Sankt Peter-Ording
+Sankt Anton am Arlberg
+Sankt Blasien
+Sankt Georgen
+Sankt Andreasberg
+Sankt Veit an der Glan
+St Florian Abbey
+Little St Bernard Pass
+St Gotthard tunnel
+San Bernardino tunnel
+St Margrethen
+St Niklaus
+St Ursanne
+St Imier
+Sint-Michielsgestel
+Sint-Oedenrode
+Sint Maartensdijk
+Sint-Genesius-Rode
+Saint-Gilles Belgium
+Sint-Joost
+Saint-Hubert Belgium
+Saint-Denis Reunion
+Saint-Pierre Reunion
+Saint-Paul Reunion
+Saint-Benoit Reunion
+Saint-Remy-de-Provence
+Saint-Martin-de-Re
+Saint-Cirq-Lapopie
+Saint-Guilhem-le-Desert
+Saint-Savin
+Saint-Flour
+Saint-Amand-les-Eaux
+Saint-Valery-sur-Somme
+Saint-Maur
+Saint-Sulpice
+Saint-Eustache church
+Saint-Michel Paris|place saint michel
+Boulevard Saint-Germain
+Saint-Lazare|gare saint lazare
+Faubourg Saint-Honore
+St Petersburg Hermitage
+St Isaac's Cathedral|st isaacs cathedral
+St Michael's Golden-Domed Monastery
+St Vitus Cathedral
+St Wenceslas Square|wenceslas square
+St Stephen's Basilica Budapest|st stephens basilica
+San Marco
+San Giorgio Maggiore
+San Michele
+Santa Maria Maggiore
+San Giovanni in Laterano|st john lateran|archbasilica of st john lateran
+San Paolo fuori le Mura|st paul outside the walls
+San Lorenzo Florence
+San Miniato al Monte
+Sant'Angelo|castel santangelo
+Ponte Sant'Angelo
+Santa Lucia Naples
+Santa Severina
+San Leo
+Santo Stefano
+San Fruttuoso
+San Pietro in Vincoli
+Sankt Petri
+St Petri Church
+St Nicholas Church
+St Nicholas Abbey
+St Mary's Abbey
+St Augustine's Abbey
+St Albans Cathedral
+St Edmundsbury Cathedral
+St Asaph Cathedral
+St Davids Cathedral
+St Giles Cathedral
+St Magnus Cathedral
+St Mungo's Cathedral|glasgow cathedral
+St Michael's Mount
+St Martin-in-the-Fields
+St Bartholomew's Hospital|barts
+St Thomas' Hospital|st thomas hospital
+St George's Hospital
+St Mary's Hospital
+St Katharine Docks
+St Mary Axe
+St James's Palace
+St Pancras station
+St Ives Cornwall
+St Ives Cambridgeshire
+St Austell Bay
+St Mary's Isles of Scilly
+St Martin's Isles of Scilly
+St Agnes Isles of Scilly
+St Andrews Links
+St Andrews University
+St Fillans
+St Boswells
+St Cyrus
+St Combs
+St Ives Bay
+St Margaret's at Cliffe
+St Margarets
+St Helens Merseyside
+Ottery St Mary
+Bury St Edmunds Abbey
+St Columb Major
+Llanelli
+Llanbedr
+Llandeilo
+Llangollen
+Llanfairpwllgwyngyll
+Kilkenny Castle
+Kilmarnock
+Kildonan
+Kilbride
+Kirkoswald
+St Patrick's Cathedral Dublin
+St Stephen's Green
+St Patrick's Island
+St Kevin's Way
+St Columba Iona|iona abbey
+Mont Saint-Michel Bay
+Sant Sadurni
+San Pedro Garza Garcia
+San Juan Teotihuacan
+Santa Ana Chiautempan
+San Pedro Cholula
+Santa Rosalia
+San Ignacio Baja California
+San Jose de Gracia
+San Carlos Sonora
+Basilica of Saint-Denis
+Saint-Denis Paris
+Sainte-Genevieve Missouri
+Santa Rosa Island
+Santo Domingo de la Calzada
+St Florian
+Sao Jose
+Sao Goncalo
+Sao Joao de Ver
+Sao Bernardo do Campo
+Sao Jose do Rio Preto
+Sao Vicente Brazil
+Santo Amaro
+Santa Maria Rio Grande do Sul
+Sao Lourenco
+Sao Cristovao Rio
+Sao Conrado
+Santa Teresa Rio
+Sao Francisco river|sao francisco
+Sao Sebastiao island|ilhabela
+Sao Luis Maranhao
+Santa Barbara County
+San Diego County
+San Bernardino County
+San Mateo County
+Santa Clara County
+San Luis Obispo County
+San Joaquin County
+San Francisco Peaks
+San Francisco Volcanic Field
+San Juan Hill
+San Juan National Forest
+San Isabel National Forest
+St Vrain
+St Charles Illinois
+St Anne Illinois
+St Joseph Indiana
+St Croix Falls
+St Francis Wisconsin
+St Augustine Lighthouse
+St Lucie County
+Port St Joe
+St Petersburg Beach
+St Armands Key|st armands circle
+San Carlos Island
+St Joseph Peninsula
+St Vincent Island
+St Andrews State Park
+St Marks Lighthouse
+St Helena Island South Carolina
+St Stephen South Carolina
+St Matthews South Carolina
+St Pauls North Carolina
+St Mary's County
+St Michael Barbados|saint michael barbados
+St James Barbados
+St Philip Barbados
+St Lucy Barbados
+St Ann Jamaica|saint ann
+St Catherine Jamaica|saint catherine parish
+St Elizabeth Jamaica
+St Andrew Jamaica
+St Thomas Jamaica
+St Mary Jamaica
+St Ann's Bay
+St John's Antigua
+Saint-Pierre Martinique
+Saint-Francois Guadeloupe
+Saint-Georges French Guiana
+St George's Bermuda
+St David's Bermuda
+St Davids Wales
+St Brides Bay
+St Govan's Chapel|st govans head
+St Tudno
+St Asaph Wales
+St Mellons
+St Athan
+St Bees Head
+St Albans Abbey
+St Osyth
+St Germans
+St Erth
+St Keverne
+St Endellion
+St Columb Minor
+St Day
+St Mawgan
+St Breward
+St Teath
+St Minver
+St Just in Roseland
+St Ninian's Isle
+St Kilda Melbourne
+St Kilda Scotland
+St Marys Sydney
+St Leonards Sydney
+St Ives Sydney
+St Peters Adelaide
+St Arnaud
+St Helens Tasmania
+St Lucia South Africa|isimangaliso st lucia
+St Francis Bay South Africa
+Port St Mary
+St Peter Port Guernsey
+St Helier Jersey
+St Aubin
+St Ouen Jersey
+St Sampson
+Sant Llorenc
+Santa Eulalia Ibiza
+Santa Ponsa
+San Agustin Gran Canaria
+San Andres Tenerife
+Santiago del Teide
+Saint-Avold|saint avold
+Saint-Amand-Montrond|saint amand montrond
+Saint-Affrique|saint affrique
+Saint-Gaudens|saint gaudens
+Saint-Girons|saint girons
+Saint-Céré|saint cere
+Saint-Junien|saint junien
+Saint-Yrieix-la-Perche|saint yrieix la perche
+Saint-Léonard-de-Noblat|saint leonard de noblat
+Saint-Pourçain-sur-Sioule|saint pourcain sur sioule
+Saint-Galmier|saint galmier
+Saint-Just-Saint-Rambert|saint just saint rambert
+Saint-Chély-d'Apcher|saint chely dapcher
+Saint-Pons-de-Thomières|saint pons de thomieres
+Saint-Gilles-Croix-de-Vie|saint gilles croix de vie
+Saint-Jean-de-Monts|saint jean de monts
+Saint-Hilaire-de-Riez|saint hilaire de riez
+Saint-Brevin-les-Pins|saint brevin les pins
+Saint-Gildas-de-Rhuys|saint gildas de rhuys
+Saint-Pol-de-Léon|saint pol de leon
+Saint-Renan
+Saint-Quay-Portrieux|saint quay portrieux
+Saint-Cast-le-Guildo|saint cast le guildo
+Saint-Lunaire
+Saint-Briac-sur-Mer|saint briac sur mer
+Saint-Méen-le-Grand|saint meen le grand
+Saint-Aubin-du-Cormier|saint aubin du cormier
+Saint-Hilaire-du-Harcouët|saint hilaire du harcouet
+Saint-Vaast-la-Hougue|saint vaast la hougue
+Sainte-Mère-Église|sainte mere eglise
+Saint-Pierre-sur-Dives|saint pierre sur dives
+Saint-Aubin-sur-Mer|saint aubin sur mer
+Sainte-Adresse|sainte adresse
+Saint-Valery-en-Caux|saint valery en caux
+Saint-Riquier
+Saint-Pol-sur-Ternoise|saint pol sur ternoise
+Saint-Amand
+Saint-Saulve
+Saint-André-lez-Lille|saint andre lez lille
+Saint-Dié|saint die
+Saint-Mihiel
+Saint-Avertin
+Saint-Cyr-sur-Loire|saint cyr sur loire
+Saint-Pierre-des-Corps|saint pierre des corps
+Saint-Jean-de-Braye|saint jean de braye
+Saint-Jean-de-la-Ruelle|saint jean de la ruelle
+Saint-Aignan
+Saint-Benoît-sur-Loire|saint benoit sur loire
+Saint-Florent-sur-Cher|saint florent sur cher
+Saint-Fargeau
+Saint-Julien-du-Sault|saint julien du sault
+Saint-Florentin
+Saint-Dizier-Leyrenne
+Saint-Claude
+Saint-Amour
+Saint-Genis-Pouilly|saint genis pouilly
+Saint-Julien-en-Genevois|saint julien en genevois
+Saint-Jean-de-Maurienne|saint jean de maurienne
+Saint-Michel-de-Maurienne|saint michel de maurienne
+Saint-Martin-de-Belleville|saint martin de belleville
+Saint-Pierre-de-Chartreuse|saint pierre de chartreuse
+Saint-Égrève|saint egreve
+Saint-Martin-d'Hères|saint martin dheres
+Saint-Marcellin
+Saint-Vallier
+Saint-Péray|saint peray
+Saint-Paul-Trois-Châteaux|saint paul trois chateaux
+Saint-Rémy|saint remy
+Saint-Chamas
+Saint-Cannat
+Saint-Maximin-la-Sainte-Baume|saint maximin la sainte baume
+Sainte-Baume|sainte baume
+Saint-Cyr-sur-Mer|saint cyr sur mer
+Saint-Mandrier-sur-Mer|saint mandrier sur mer
+Saint-Aygulf
+Saint-Martin-Vésubie|saint martin vesubie
+Saint-Étienne-de-Tinée|saint etienne de tinee
+Saint-André-de-la-Roche|saint andre de la roche
+Saint-Florent
+Saint-Gilles-du-Gard|saint gilles du gard
+Saint-Hippolyte-du-Fort|saint hippolyte du fort
+Saint-Jean-du-Gard|saint jean du gard
+Saint-Ambroix
+Saint-Chinian
+Saint-Pons
+Saint-Lizier
+Saint-Bertrand-de-Comminges|saint bertrand de comminges
+Saint-Lary-Soulan|saint lary soulan
+Saint-Sever
+Saint-Vincent-de-Tyrosse|saint vincent de tyrosse
+Saint-Paul-lès-Dax|saint paul les dax
+Saint-Médard|saint medard
+Saint-Loubès|saint loubes
+Saint-André-de-Cubzac|saint andre de cubzac
+Saint-Seurin-sur-l'Isle|saint seurin sur lisle
+Saint-Jean-d'Angély|saint jean dangely
+Saint-Georges-de-Didonne|saint georges de didonne
+Saint-Palais-sur-Mer|saint palais sur mer
+Saint-Pierre-d'Oléron|saint pierre doleron
+Saint-Trojan-les-Bains|saint trojan les bains
+Saint-Maixent-l'École|saint maixent lecole
+Saint-Flour-de-Mercoire
+Saint-Nectaire
+Saint-Pourçain
+Saint-Cloud
+Saint-Maurice
+Saint-Ouen-sur-Seine|saint ouen sur seine
+Saint-Gratien
+Saint-Leu-la-Forêt|saint leu la foret
+Saint-Brice-sous-Forêt|saint brice sous foret
+Saint-Michel-sur-Orge|saint michel sur orge
+Sainte-Geneviève|sainte genevieve
+Saint-Fargeau-Ponthierry|saint fargeau ponthierry
+Saint-Cyr-l'École|saint cyr lecole
+Saint-Rémy-lès-Chevreuse|saint remy les chevreuse
+Saint-Nom-la-Bretèche|saint nom la breteche
+Saint-Arnoult-en-Yvelines|saint arnoult en yvelines
+Saint-Leu-d'Esserent|saint leu desserent
+Saint-Just-en-Chaussée|saint just en chaussee
+Saint-Quentin-Fallavier|saint quentin fallavier
+Saint-Fons
+Saint-Cyr-au-Mont-d'Or|saint cyr au mont dor
+Saint-Didier-au-Mont-d'Or|saint didier au mont dor
+Sainte-Foy-lès-Lyon
+Saint-Symphorien-d'Ozon|saint symphorien dozon
+Saint-Étienne-du-Rouvray|saint etienne du rouvray
+Sainte-Savine
+Saint-André-les-Vergers|saint andre les vergers
+Saint-Louis Haut-Rhin|saint louis haut rhin
+Sainte-Marie-aux-Mines|sainte marie aux mines
+Saint-Amarin
+Sainte-Menehould
+Saint-Max
+Saint-Nicolas-de-Port|saint nicolas de port
+Saint-Martin
+Saint-Joseph Réunion|saint joseph reunion
+Saint-Louis Réunion|saint louis reunion
+Saint-Leu Réunion|saint leu reunion
+Saint-André Réunion|saint andre reunion
+Sainte-Suzanne Réunion
+Saint-Philippe Réunion|saint philippe reunion
+Sainte-Rose Réunion
+Saint-Laurent Guyane
+Sainte-Anne Guadeloupe|sainte anne guadeloupe
+Sainte-Luce|sainte luce
+Saint-Esprit martinique|saint esprit
+Sainte-Marie Martinique
+Saint-Joseph Martinique
+Saint-Marc Haiti|saint marc haiti
+Saint-Michel-de-l'Attalaye|saint michel de lattalaye
+Saint-Raphaël Haiti
+Saint-Laurent Montreal|saint laurent montreal
+Saint-Léonard Montreal
+Sainte-Catherine
+Sainte-Marie Quebec
+Saint-Félicien|saint felicien
+Saint-Jovite
+Sainte-Adèle|sainte adele
+Saint-Sauveur-des-Monts|saint sauveur des monts
+Saint-Siméon|saint simeon
+Saint-Fabien
+Sainte-Anne-des-Monts|sainte anne des monts
+Saint-Pacôme|saint pacome
+Saint-Pascal
+Saint-Jean-Port-Joli|saint jean port joli
+Saint-Augustin-de-Desmaures|saint augustin de desmaures
+Saint-Lazare Quebec
+Saint-Colomban
+Sainte-Julienne
+Saint-Lin–Laurentides|saint lin laurentides
+Saint-Rédempteur
+Saint-Basile-le-Grand|saint basile le grand
+Saint-Amable
+Saint-Césaire|saint cesaire
+Saint-Rémi
+Saint-Boniface Winnipeg
+Saint-Pierre-Jolys|saint pierre jolys
+St. Paul Alberta
+St. Walburg
+St. Brieux
+St. Stephen New Brunswick
+St. Andrews New Brunswick
+St. George New Brunswick
+St. Martins New Brunswick
+St. Anthony Newfoundland
+St. Lawrence Newfoundland
+St. Brides
+St. Mary's Bay
+St. Margarets Bay
+St. Peters Nova Scotia
+Saint John New Brunswick|saint john
+St. Jacobs
+St. Clements
+St. Agatha
+St. Joseph Island
+St. Ignace Island
+Sault Ste. Marie Michigan
+St. Clair Shores
+St. Louis Michigan
+St. Helen Michigan
+St. Robert Missouri
+Ste. Genevieve Missouri|ste genevieve
+St. James Missouri
+St. Clair Missouri
+St. Ann Missouri
+St. John Missouri
+St. Peters Missouri
+St. Louis County
+St. Charles County
+St. Francois County|st francois
+St. Clair County
+St. Joseph County
+St. Croix County
+St. Lawrence County
+St. Mary's County Maryland
+St. Inigoes
+St. Leonard Maryland
+St. Johnsbury
+St. Albans West Virginia
+St. Marys West Virginia
+St. Paul Virginia
+St. Stephens Church
+St. Lucie River
+St. Lucie Inlet
+St. Augustine Shores
+St. Cloud Florida
+St. James City
+St. Joseph Bay
+St. Andrew Bay
+St. Marks River
+St. Marks National Wildlife Refuge
+St. Helena Sound
+St. George South Carolina
+St. Matthews Kentucky
+St. Bernard Ohio
+St. Clairsville
+St. Henry Ohio
+St. Paris Ohio
+St. Clair Pennsylvania
+St. Michael Pennsylvania
+St. Albans New York
+St. Johnsville
+St. James New York
+St. Regis Falls
+St. Regis River
+St. Regis Mohawk
+St. Johns Arizona
+St. Michaels Arizona
+St. David Arizona
+Mount St. Helena
+St. Anthony Falls
+St. Croix Island
+St. Germain Wisconsin
+St. Joseph Minnesota
+St. Michael Minnesota
+St. Francis Minnesota
+St. Anthony Minnesota
+St. Bonifacius
+St. Louis Park
+St. Paul Park
+St. Charles Minnesota
+St. James Minnesota
+St. Joseph Illinois
+St. Elmo Illinois
+St. Libory
+St. John Indiana
+St. Meinrad
+St. Joe
+St. Marys Iowa
+St. Ansgar
+St. Lucas Iowa
+St. Paul Nebraska
+St. Edward Nebraska
+St. Francis South Dakota
+St. Marys Alaska
+St. George Island Alaska
+St. Mary Lake
+St. Mary Montana
+St. Ignatius Montana
+St. Regis Montana
+St. Maries
+St. Charles Idaho
+St. Paul Oregon
+St. John Washington
+St. Gabriel Louisiana
+St. Joseph Louisiana
+St. Francisville Louisiana
+St. Rose Louisiana
+St. Tammany Parish
+St. Helena Parish
+St. Martin Parish
+St. Amant
+St. Jo Texas
+San Jacinto Monument
+San Bernard River
+San Felipe Texas
+San Perlita
+San Ygnacio
+San Leon Texas
+Santa Anna Texas
+Santa Rosa New Mexico
+Santa Clara New Mexico
+San Ildefonso Pueblo
+Santa Clara Pueblo
+Santo Domingo Pueblo
+San Felipe Pueblo
+Santa Ana Pueblo
+San Juan Pueblo
+San Miguel County
+San Juan County
+San Benito County
+San Patricio County
+San Jacinto County
+Santa Catalina Island
+Santa Rosa Sound
+San Carlos Bay
+San Carlos Park
+San Antonio Florida
+San Mateo Florida
+San Pablo Florida
+San Fernando California
+San Gabriel California
+San Jacinto California
+Mission San Juan Bautista
+Mission Santa Barbara
+Mission San Miguel
+Mission Santa Clara
+Mission San Rafael
+Mission San Antonio de Padua
+Mission San Fernando
+Mission Santa Inés|mission santa ines
+Mission San Buenaventura
+Mission San Francisco Solano
+Mission Dolores
+Mission San Diego de Alcalá|mission san diego de alcala
+San Antonio Missions
+Mission San Antonio de Valero
+Mission San Juan
+Mission Espada
+San Miguel California
+San Ardo
+San Lucas California
+San Simeon California
+San Lorenzo California
+Santa Venetia
+San Geronimo
+San Ramon California
+San Pablo California
+San Andreas Lake
+San Gregorio
+San Luis Reservoir
+Santa Clara Valley
+Santa Maria Valley
+Santa Clarita Valley
+Santa Margarita
+San Rafael Swell
+San Pedro Bay
+San Pedro Los Angeles
+Santa Catalina Arizona
+San Xavier
+San Manuel Arizona
+San Carlos Arizona
+San Luis Arizona
+San Luis Colorado
+San Luis Valley
+San Isabel
+Saint Elmo Colorado
+Santa Clara Utah
+Saint Marys Kansas
+Saint Paul Kansas
+St. Clair Shores Michigan
+San Lorenzo Honduras
+Santa Bárbara Honduras|santa barbara honduras
+Santa Lucía Honduras|santa lucia honduras
+San Marcos de Colón|san marcos de colon
+San Salvador de Jujuy
+San Nicolás|san nicolas
+San Francisco Córdoba|san francisco cordoba
+San Pedro Buenos Aires
+San Isidro Buenos Aires
+San Fernando Buenos Aires
+San Miguel Buenos Aires
+San Martín Buenos Aires
+San Antonio Oeste
+San Clemente del Tuyú|san clemente del tuyu
+Santa Rosa La Pampa
+Santa Teresita
+San Javier Argentina
+San Lorenzo Argentina
+San Vicente Argentina
+Santo Tomé Argentina|santo tome argentina
+San Juan Bautista Paraguay
+San Bernardino Paraguay
+Santa Rosa Paraguay
+San Estanislao
+San Pedro Paraguay
+San Ignacio Paraguay
+San José Uruguay|san jose uruguay
+Santa Lucía Uruguay|santa lucia uruguay
+San Carlos Uruguay
+Santa Ana Bolivia
+San Ignacio de Velasco
+San José de Chiquitos|san jose de chiquitos
+San Javier Bolivia
+San Borja Bolivia
+San Antonio Chile
+San Felipe Chile
+San Fernando Chile
+San Bernardo Chile
+San Vicente de Tagua Tagua
+San Carlos Chile
+San Javier Chile
+Santiago Chile
+San Isidro Lima
+San Borja Lima
+San Miguel Lima
+San Juan de Lurigancho
+San Juan de Miraflores
+San Martín de Porres|san martin de porres
+Santa Anita Lima
+San Bartolo
+San Vicente de Cañete
+San Ramón Peru|san ramon peru
+Santo Domingo de los Colorados
+Santa Elena Ecuador
+San Gil Colombia
+Santa Rosa de Cabal
+San Bernardo del Viento
+San Jerónimo|san jeronimo
+San Agustín|san agustin
+San José del Guaviare
+Santa Bárbara Antioquia
+San Carlos Venezuela
+Santa Bárbara del Zulia|santa barbara del zulia
+San Mateo Venezuela
+Santa Teresa del Tuy
+Santa Lucía Venezuela
+Santa Rita Venezuela
+San Juan Puerto Rico
+San Germán
+Santa Isabel
+Santo Domingo Este
+Santiago Dominican Republic
+San Cristóbal Dominican Republic|san cristobal dominican republic
+San Juan de la Maguana
+San José de las Lajas
+San Antonio de los Baños|san antonio de los banos
+San Luis Cuba
+San Cristóbal Cuba
+Santa Lucía Cuba
+Santa María del Mar
+Saint Ann's Bay Jamaica
+Saint Andrew Jamaica
+Saint Thomas Jamaica
+Saint James Jamaica
+Saint Andrew Grenada
+Saint David Grenada
+Saint Patrick Grenada
+Saint John Antigua
+Saint Peter Antigua
+Saint Paul Antigua
+Saint Philip Antigua
+Saint Mary Antigua
+Saint George Antigua
+Saint Andrew Barbados
+Saint Joseph Barbados
+Saint Thomas Barbados
+Saint John Barbados
+Saint Peter Barbados
+Saint George Barbados
+Saint Joseph Dominica
+Saint Patrick Dominica
+Saint Paul Dominica
+Saint Mark Dominica
+Saint Luke Dominica
+Saint Andrew Dominica
+Saint David Dominica
+Saint George Dominica
+Saint Peter Dominica
+Saint John Dominica
+Saint Andrew Trinidad
+Saint Augustine Trinidad
+Saint Joseph Trinidad
+Saint James Trinidad
+Sint Maarten
+San Andrés Colombia
+Santa Catalina Panama
+Santiago de Veraguas
+San Miguelito
+San Vicente El Salvador
+San Marcos El Salvador
+Santa Ana Costa Rica
+San Ramón Costa Rica
+San Carlos Costa Rica
+San Isidro de El General
+Santa Teresa Costa Rica
+San Carlos Nicaragua
+San Marcos Nicaragua
+San Rafael del Sur
+Santa Lucía Guatemala
+San Marcos Guatemala
+San Pedro La Laguna
+San Juan La Laguna
+Santiago Atitlán|santiago atitlan
+San Antonio Palopó|san antonio palopo
+Santa Catarina Palopó|santa catarina palopo
+San Lucas Tolimán|san lucas toliman
+San Juan Chamelco
+San Pedro Carchá|san pedro carcha
+San Benito Petén|san benito peten
+San Andrés Petén
+San José Petén
+Santa Elena Belize
+San Luis Río Colorado|san luis rio colorado
+San Felipe Guanajuato
+San José del Cabo
+San Blas Nayarit
+San Pancho
+San Sebastián del Oeste|san sebastian del oeste
+Santa María del Oro
+Santiago Ixcuintla
+Santa Catarina Nuevo León
+San Nicolás de los Garza
+San Ignacio Baja
+San Quintín Baja
+Santo Tomás Baja
+San Vicente Baja
+Santa Ana Sonora
+San Carlos Nuevo Guaymas
+Santiago Papasquiaro
+San Andrés Tuxtla
+Santiago Tuxtla
+San Rafael Veracruz
+San Martín Texmelucan|san martin texmelucan
+San Andrés Cholula
+Santa María Tonantzintla
+San Francisco Totimehuacan
+San Juan del Río
+Santa Rosa Jáuregui|santa rosa jauregui
+San Bartolo Ameyalco
+San Ángel|san angel
+San Jerónimo Lídice
+Santa María Huatulco
+San Pedro Pochutla
+San Agustinillo
+San José del Pacífico
+San Bartolo Coyotepec
+San Martín Tilcajete|san martin tilcajete
+Santa María del Tule|santa maria del tule
+Santo Domingo Tehuantepec
+Santiago Jamiltepec
+San Cristóbal Ecatepec
+San Felipe Bacalar
+Santa Elena Yucatán
+Santa Clara del Cobre
+San Juan Nuevo Parangaricutiro
+San Luis Potosí
+São Luís do Maranhão
+Santo André
+São Caetano
+São José
+São José dos Campos
+São Carlos
+São Vicente
+Santos|santos brazil
+Santa Maria Brazil
+Santa Catarina state
+Santa Cruz do Sul
+Santa Rosa Brazil
+Santo Ângelo
+São Leopoldo
+São Sebastião
+São Thomé das Letras|sao thome das letras
+São João del-Rei
+São Miguel das Missões|sao miguel das missoes
+São Miguel do Gostoso|sao miguel do gostoso
+São Cristóvão
+São Félix|sao felix
+Santo Amaro São Paulo
+Santa Cecília|santa cecilia
+Santa Ifigênia|santa ifigenia
+São Pedro da Serra
+Santa Bárbara Minas Gerais
+São Mateus|sao mateus
+São Roque
+São Joaquim|sao joaquim
+São Bento|sao bento
+São Gabriel da Cachoeira|sao gabriel da cachoeira
+Santarém|santarem
+Santana
+Santana do Parnaíba|santana do parnaiba
+Santana do Livramento
+São Borja
+São Jorge Azores
+São Miguel Azores|sao miguel azores
+Santa Maria Azores
+São Mamede
+São Pedro de Moel
+São Martinho
+Santana Madeira
+São Vicente Madeira
+Santa Luzia Cape Verde
+Santa Maria Cape Verde
+São Filipe|sao filipe
+São Domingos|sao domingos
+São Tomé
+Santo António Príncipe|santo antonio principe
+Saint Helena
+Saint-Louis du Sénégal
+Saint Paul's Island
+Saint Brandon
+Saint-Paul Island
+Saint Martin's Island Bangladesh
+St. Thomas Mount Chennai
+San Thome Chennai|santhome
+San Fernando Philippines
+San Fernando La Union
+San Pablo City
+San Pedro Laguna
+Santa Rosa City
+San Carlos City
+San Jose City
+San Juan City
+Santiago Isabela
+Santa Ana Manila
+San Miguel Manila
+Santa Mesa
+San Andres Manila
+San Nicolas Manila
+Santo Tomas Batangas
+San Juan Batangas
+San Jose Batangas
+Santa Maria Bulacan
+San Rafael Bulacan
+San Ildefonso Bulacan
+San Miguel Bulacan
+San Fernando Cebu
+San Remigio
+San Carlos Pangasinan
+Santa Ignacia
+Santa Barbara Iloilo
+San Joaquin Iloilo
+San Isidro Siargao
+Santa Catalina Negros
+San Vicente Palawan
+San Juan Siquijor
+Sveti Nikole
+Sveti Vlas
+Sveti Konstantin
+Sveti Martin na Muri
+Sveti Ivan Zelina
+Sveti Filip i Jakov
+Sveti Juraj
+Sveti Ivan
+Sveti Jure
+Sveti Naum
+Sveti Đorđe|sveti djordje
+Sveti Rok
+Sveti Andrija
+Sveti Klement
+Sveti Petar
+Sveti Lovreč|sveti lovrec
+Sveti Kuzma
+Sveti Grgur
+Sveti Nikola
+Sveti Pavao
+Sveta Marija
+Svätý Jur|svaty jur
+Svätý Anton|svaty anton
+Svatý Jan pod Skalou|svaty jan pod skalou
+Svatý Kopeček|svaty kopecek
+Szentgotthárd|szentgotthard
+Szentes
+Szentlőrinc|szentlorinc
+Szentmártonkáta|szentmartonkata
+Szent István|szent istvan
+Szentkirály|szentkiraly
+Szentgyörgyvölgy|szentgyorgyvolgy
+Sfântu Gheorghe|sfantu gheorghe
+Sânnicolau Mare|sannicolau mare
+Sveti Vrach
+Sveti Kirik
+Agios Nikolaos Crete
+Agios Georgios
+Agios Stefanos
+Agios Ioannis
+Agios Gordios
+Agios Prokopios
+Agia Napa|ayia napa
+Agia Marina
+Agia Pelagia
+Agia Galini
+Agia Paraskevi
+Agios Dimitrios
+Agios Kirykos
+Agios Sostis
+Agios Efstratios
+Agios Athanasios
+Agios Theodoros
+Agios Konstantinos
+Agios Andreas
+Agios Pavlos
+Agios Fokas
+Ayia Irini
+Agia Varvara
+Agios Spyridon
+Agios Lavrentios
+Agios Mamas
+Agia Kyriaki
+Agios Tychon
+Agios Sergios
+San Giovanni in Fiore
+San Giovanni Valdarno
+San Giovanni in Persiceto
+San Giovanni Bianco
+San Giovanni Gemini
+San Lazzaro di Savena
+San Martino Buon Albergo
+San Martino in Pensilis
+San Michele all'Adige|san michele alladige
+San Miniato
+San Nicola Arcella
+San Pietro in Casale
+San Pietro Vernotico
+San Pietro|san pietro island
+San Quirico d'Orcia|san quirico dorcia
+San Salvo
+San Severino Marche
+San Teodoro
+San Vito Chietino
+San Vito al Tagliamento
+San Vito dei Normanni
+San Zeno
+San Daniele del Friuli
+San Casciano in Val di Pesa
+San Felice Circeo
+San Felice sul Panaro
+San Giorgio di Nogaro
+San Giorgio Ionico
+San Giuliano Terme
+San Marco in Lamis
+San Marcello Pistoiese
+San Mauro Pascoli
+San Mauro Torinese
+San Bonifacio
+San Candido
+San Cipriano d'Aversa
+San Costantino Albanese
+San Fele
+San Fratello
+San Gavino Monreale
+San Lucido
+San Martino al Cimino
+San Nicandro Garganico
+San Pancrazio Salentino
+San Sperate
+San Vincenzo
+San Domino
+San Galgano
+San Clemente a Casauria
+San Leucio
+San Benedetto Po
+San Polo d'Enza
+San Polo Venice
+San Marco Venice
+San Lorenzo Rome
+San Giovanni Rome
+San Saba Rome
+Santa Maria di Leuca
+Santa Cesarea Terme
+Santa Teresa Gallura
+Santa Caterina Valfurva
+Santa Cristina Valgardena
+Santa Flavia
+Santa Severa
+Santa Marinella
+Santa Maria a Vico
+Santa Maria del Cedro
+Santa Ninfa
+Santa Venerina
+Santa Giusta
+Santa Lucia del Mela
+Sant'Agnello|santagnello
+Sant'Antioco|santantioco
+Sant'Agata de' Goti|santagata de goti
+Sant'Agata Feltria|santagata feltria
+Sant'Agata sui Due Golfi
+Sant'Anastasia|santanastasia
+Sant'Angelo Lodigiano|santangelo lodigiano
+Sant'Angelo dei Lombardi
+Sant'Arcangelo|santarcangelo
+Santarcangelo di Romagna
+Sant'Elia Fiumerapido
+Sant'Ilario d'Enza
+Sant'Antimo|santantimo
+Santo Stefano di Cadore
+Santo Stefano Belbo
+Santo Stefano Quisquina
+Santo Stefano di Sessanio
+Santo Stefano al Mare
+Santu Lussurgiu
+Sankt Gallen
+Sankt Gotthard
+St. Gallen Abbey|abbey of saint gall
+St. Margarethen
+St. Antönien|st antonien
+St. Niklausen
+St. Stephan
+St. Ursen
+Saint-Maurice Switzerland|saint maurice switzerland
+Saint-Imier
+Saint-Ursanne
+Saint-Blaise
+Saint-Prex
+Saint-Légier|saint legier
+Saint-Luc
+Saint-Cergue
+Sankt Anton
+Sankt Johann im Pongau
+Sankt Johann in Tirol
+Sankt Wolfgang im Salzkammergut
+Sankt Valentin
+Sankt Lambrecht
+Sankt Michael im Lungau
+Sankt Paul im Lavanttal
+Sankt Andrä|sankt andra
+Sankt Florian
+Sankt Georgen im Attergau
+Sankt Lorenzen
+Sankt Martin
+Sankt Margarethen
+Sankt Leonhard
+Sankt Pölten
+Sankt Oswald
+Sankt Ulrich
+Sankt Jakob
+Sankt Christoph am Arlberg
+Sankt Englmar
+Sankt Märgen|sankt margen
+Sankt Peter im Schwarzwald
+Sankt Georgen im Schwarzwald
+Sankt Goarshausen
+Sankt Michaelisdonn
+Sankt Leon-Rot
+St. Pauli Hamburg
+St. Georg Hamburg
+St. Johann Saarbrücken
+Sint-Joost-ten-Node
+Sint-Agatha-Berchem|sint agatha berchem
+Sint-Lambrechts-Woluwe|sint lambrechts woluwe
+Sint-Pieters-Woluwe|sint pieters woluwe
+Sint-Gillis
+Sint-Jans-Molenbeek|sint jans molenbeek
+Sint-Martens-Latem|sint martens latem
+Sint-Katelijne-Waver|sint katelijne waver
+Sint-Gillis-Waas|sint gillis waas
+Sint-Laureins
+Sint-Lievens-Houtem
+Sint-Amands
+Sint-Idesbald
+Sint-Andries
+Sint-Kruis
+Sint-Michiels
+Sint-Denijs-Westrem
+Sint-Annaland
+Sint-Philipsland
+Sint Jansteen
+Sint Anthonis
+Sint Willebrord
+Sint Odiliënberg|sint odilienberg
+Sint Geertruid
+Sint Jacobiparochie
+Sint Nicolaasga
+Sint Annaparochie
+Saint-Vith|sankt vith
+Saint-Georges-sur-Meuse
+Saint-Nicolas Belgium
+Saint-Gilles Brussels
+Saint-Josse
+Saint-Servais
+San Sebastián|san sebastian spain
+Donostia-San Sebastián
+San Sebastián de los Reyes
+San Fernando Cádiz|san fernando cadiz
+San Roque Cádiz
+San Pedro de Alcántara|san pedro de alcantara
+San Javier Murcia
+San Juan de Alicante
+Sant Joan d'Alacant
+San Vicente del Raspeig
+San José Almería|san jose almeria
+San Agustín de Guadalix
+San Martín de Valdeiglesias|san martin de valdeiglesias
+San Ildefonso Segovia
+San Rafael Segovia
+San Leonardo de Yagüe
+San Esteban de Gormaz
+San Asensio
+San Millán|san millan
+Santo Domingo de Silos
+Santiago de la Ribera
+Santa Ponça|santa ponca
+Santa Margalida
+Santa Eulària|santa eularia
+Santa Eugenia
+Santa Úrsula|santa ursula
+Santa Brígida|santa brigida
+Santa Lucía de Tirajana|santa lucia de tirajana
+Santa María de Guía|santa maria de guia
+Santa Coloma de Farners
+Santa Susanna
+Santa Cristina d'Aro
+Santa Perpètua|santa perpetua
+Sant Cugat del Vallès|sant cugat del valles
+Sant Boi de Llobregat
+Sant Adrià de Besòs|sant adria de besos
+Sant Feliu de Guíxols|sant feliu de guixols
+Sant Feliu de Llobregat
+Sant Joan Despí|sant joan despi
+Sant Just Desvern
+Sant Andreu de la Barca
+Sant Vicenç dels Horts|sant vicenc dels horts
+Sant Quirze del Vallès
+Sant Pere de Ribes
+Sant Carles de la Ràpita|sant carles de la rapita
+Sant Josep de sa Talaia
+Sant Joan de Labritja
+Sant Lluís|sant lluis
+Sant Llorenç des Cardassar|sant llorenc des cardassar
+Sant Elm
+Sant Jordi
+Sant Martí
+Sant Andreu
+Sant Gervasi
+Sant Pol de Mar
+Sant Sadurní d'Anoia|sant sadurni danoia
+Santillana
+Santander Bay
+Santoña|santona
+Santurtzi
+San Vicente de la Sonsierra
+San Tirso
+São Jacinto
+Santa Maria da Feira
+Santa Comba Dão|santa comba dao
+Santa Iria de Azóia|santa iria de azoia
+São João do Estoril|sao joao do estoril
+São Pedro do Estoril
+São Domingos de Benfica
+São Julião da Barra
+São Mamede de Infesta
+São Teotónio|sao teotonio
+Santo Estêvão|santo estevao town
+St Abbs Head
+St Margaret's Hope
+St Fergus
+St Madoes
+St Quivox
+St Vigeans
+Kilmacolm
+Kilbirnie
+Kilwinning
+Kilmartin
+Kilchoman
+Kilmory
+Kilmuir
+Kilchattan
+Kildonan Arran
+Kilbrannan Sound
+Kilkerran
+St Just in Penwith
+St Mawes Castle
+St Merryn
+St Issey
+St Agnes Cornwall
+St Blazey
+St Cleer
+St Dennis
+St Buryan
+St Levan
+St Hilary
+St Mary's Bay Kent
+St Nicholas-at-Wade
+St Florence
+St Ishmael
+St Brides Wentloog
+St Donat's
+St Nicholas Vale of Glamorgan
+St Brides Major
+St Arvans
+St Briavels
+Saint Mary's Bay
+St Ann's Square
+St Katharine's
+St Giles London
+St Pancras London
+St James's London
+St Mary Cray
+St Paul's Cray
+St Margarets Twickenham
+St Brelade's Bay
+St Aubin Jersey
+St Clement Jersey
+St Saviour Jersey
+St Lawrence Jersey
+St Martin Jersey
+St Mary Jersey
+St John Jersey
+St Peter Jersey
+St Sampson Guernsey
+St Saviour Guernsey
+St Martin Guernsey
+St Andrew Guernsey
+St Pierre du Bois
+Port St Mary Isle of Man
+St John's Isle of Man
+St Patrick's Isle
+Kilbeggan
+Kilmallock
+Kilcock
+Kilronan
+St Patrick's Purgatory
+St Mullins
+St John's Point
+Patrickswell
+St Ann's Head
+St Tudwal's Islands
+Llandysul
+Llanidloes
+Llanberis
+Llanwrtyd Wells
+Llanfyllin
+Llantwit Major
+Llanbadarn Fawr
+Llanddwyn Island
+Llanfair Caereinion
+Llanfairfechan
+Llanrwst
+Llansteffan
+Llangrannog
+Llantrisant
+Llanfihangel
+Llanddewi Brefi
+Llansantffraid
+Llandewi
+Petersfield
+Peterhead
+Andreasberg
+Annaberg
+Annaberg-Buchholz
+Marienberg
+Marienbad
+Mariazell
+Mariefred
+Marienburg
+Marienthal
+Michaelsberg
+Nikolaev
+Santa Elena
+San Jose Costa Rica
+St. Helena Bay
+St. Lucia Estuary
+Port Saint Louis
+Saint Barthélemy
 
 [drop]
 santa ana|san joaquin

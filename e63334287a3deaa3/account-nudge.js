@@ -133,8 +133,11 @@
     // Boostball
     'boostball-name', 'boostball-accent', 'boostball-body', 'boostball-ballcam', 'boostball-bots', 'boostball-diff', 'boostball-gfx',
     'boostball-marker', 'boostball-shake', 'boostball-size', 'boostball-teams', 'boostball-vol',
-    // Coil
+    // Slither Snake
     'coil:name', 'coil:best', 'coil:diff', 'coil:muted', 'coil:skin',
+    'powderflip:v1',
+    // Patch Attack
+    'turf:name', 'turf:look', 'turf:stats', 'turf:mode', 'turf:shape', 'turf:level', 'turf:muted', 'turf:shake', 'turf:tips',
     // Showdown
     'sd:name', 'sd:av', 'sd:coach', 'sd:four', 'sd:muted', 'sd:prefs', 'sd:pstats',
     // Chromaflage
@@ -146,7 +149,7 @@
     // Updraft
     'updraft:name', 'updraft:color', 'updraft:best', 'updraft:gfx', 'updraft:sens', 'updraft:inv', 'updraft:vol', 'updraft:mus',
     'updraft:zoom', 'updraft:view',
-    // Odd One Out
+    // Props vs Hunters
     'oddone-name', 'oddone-color', 'oddone-diff', 'oddone-gfx', 'oddone-sens', 'oddone-invY', 'oddone-vol', 'oddone-volFx',
     'oddone-volMu', 'oddone-pmap', 'oddone-hostset',
     // Tumble Trials
@@ -160,6 +163,10 @@
     'gridpop:best', 'gridpop:mute', 'gridpop:seen',
     'stackfall:mute', 'stackfall:sandColours',
     'melon-merge:best', 'melon-merge:mute', 'melon-merge:faces',
+    // Long Hunt's stars, money, rifle parts, bests and settings
+    'longhunt:v1',
+    // Curb Club's goals and bests, skater and board, settings and name
+    'skate:prog', 'skate:look', 'skate:set', 'skate:name', 'drift:save', 'drift:name', 'paddock:save',
     // Rampline's garage (car, paint, pattern, rims, trail, name)
     'rampline:garage'
   ];

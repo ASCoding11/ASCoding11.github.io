@@ -29,3 +29,536 @@ Snares penguin
 Erect-crested penguin
 Prion
 Fiordland penguin
+
+[add]
+Eastern rockhopper penguin
+White-flippered penguin
+Waitaha penguin
+Chatham penguin
+Kairuku
+Kumimanu
+Anthropornis
+Palaeeudyptes
+Icadyptes
+Inkayacu
+Pachydyptes
+Wandering albatross
+Southern royal albatross
+Northern royal albatross
+Antipodean albatross
+Tristan albatross
+Amsterdam albatross
+Light-mantled albatross|light mantled sooty albatross
+Grey-headed albatross|gray headed albatross
+Buller's albatross
+Salvin's albatross
+Chatham albatross
+Shy albatross
+White-capped albatross
+Campbell albatross
+Atlantic yellow-nosed albatross
+Indian yellow-nosed albatross
+Yellow-nosed albatross
+Giant petrel
+Southern giant petrel
+Northern giant petrel
+Snow petrel
+Antarctic petrel
+White-chinned petrel
+Spectacled petrel
+Grey petrel|gray petrel
+Kerguelen petrel
+Soft-plumaged petrel
+Blue petrel
+Great-winged petrel
+Grey-faced petrel
+White-headed petrel
+Mottled petrel
+Westland petrel
+Black petrel|parkinsons petrel
+Cook's petrel
+Chatham petrel
+Magenta petrel|chatham island taiko|taiko
+Atlantic petrel
+Southern fulmar|antarctic fulmar
+Antarctic prion
+Fairy prion
+Slender-billed prion
+Broad-billed prion
+Salvin's prion
+Fulmar prion
+MacGillivray's prion
+Wilson's storm petrel
+Black-bellied storm petrel
+Grey-backed storm petrel
+White-bellied storm petrel
+White-faced storm petrel
+New Zealand storm petrel
+Diving petrel
+Common diving petrel
+South Georgia diving petrel
+Magellanic diving petrel
+Whenua Hou diving petrel
+Shearwater
+Sooty shearwater|muttonbird|titi
+Short-tailed shearwater
+Hutton's shearwater
+Flesh-footed shearwater
+Buller's shearwater
+Fluttering shearwater
+Great shearwater
+South polar skua
+Brown skua|subantarctic skua
+Chilean skua
+Dolphin gull
+Kerguelen tern
+Arctic tern
+South American tern
+Black-fronted tern
+Red-billed gull
+Black-billed gull
+Brown-hooded gull
+Imperial shag|blue eyed shag
+South Georgia shag
+Kerguelen shag
+Crozet shag
+Heard Island shag
+Macquarie shag
+Campbell shag
+Auckland shag
+Bounty shag
+Chatham shag
+Stewart Island shag
+Rock shag|magellanic cormorant
+Pitt shag
+Spotted shag
+King shag
+Otago shag
+Foveaux shag
+Snowy sheathbill
+Black-faced sheathbill
+South Georgia pipit
+South Georgia pintail
+Eaton's pintail
+Yellow-billed pintail
+Auckland Island teal
+Campbell Island teal
+Auckland Island snipe
+Campbell Island snipe
+Antipodes snipe
+Subantarctic snipe
+Antipodes parakeet
+Reischek's parakeet
+Macquarie Island parakeet
+Gough moorhen
+Gough bunting
+Tristan thrush
+Inaccessible Island rail
+Falkland steamer duck
+Flying steamer duck
+Magellanic steamer duck
+Upland goose|magellan goose
+Kelp goose
+Ruddy-headed goose
+Ashy-headed goose
+Falkland thrush
+Cobb's wren
+Striated caracara|johnny rook
+Long-tailed meadowlark
+White-bridled finch
+Blackish cinclodes|tussacbird
+Magellanic snipe
+Rufous-chested dotterel
+Two-banded plover
+Magellanic oystercatcher
+Blackish oystercatcher
+Andean condor
+Magellanic woodpecker
+Austral parakeet
+Austral pygmy owl
+Magellanic horned owl
+Chilean flamingo
+Black-necked swan
+Coscoroba swan
+Darwin's rhea|lesser rhea
+Magellanic plover
+Hooded grebe
+Great grebe
+White-tufted grebe
+Silvery grebe
+Thorn-tailed rayadito
+Austral thrush
+Patagonian sierra finch
+Patagonian mockingbird
+Buff-necked ibis
+Southern crested caracara
+Chimango caracara
+White-throated caracara
+Black-chested buzzard eagle
+Cinereous harrier
+Chilean swallow
+Green-backed firecrown
+Fire-eyed diucon
+Des Murs's wiretail
+Magellanic tapaculo
+Chucao tapaculo
+Black-throated huet-huet
+Austral negrito
+Spectacled duck
+Chiloe wigeon
+Crested duck
+Patagonian tinamou
+Least seedsnipe
+White-bellied seedsnipe
+Kaka
+Tui
+Bellbird|korimako
+New Zealand fantail|piwakawaka
+Morepork|ruru
+Pukeko
+Kereru|new zealand pigeon
+Kokako
+North Island kokako
+South Island kokako
+Saddleback|tieke
+Stitchbird|hihi
+Rifleman|titipounamu
+Tomtit|miromiro
+New Zealand robin
+South Island robin
+North Island robin
+Yellowhead|mohua
+Whitehead|popokatea
+Brown creeper|pipipi
+Grey warbler|riroriro
+Kakariki
+Red-crowned parakeet
+Yellow-crowned parakeet
+Orange-fronted parakeet
+New Zealand falcon|karearea
+Swamp harrier|kahu
+Blue duck|whio
+Paradise shelduck
+Brown teal|pateke
+New Zealand scaup
+New Zealand dabchick
+White heron|kotuku
+Wrybill
+New Zealand dotterel
+Banded dotterel
+Black stilt|kaki
+Variable oystercatcher
+South Island oystercatcher
+Rock wren
+New Zealand pipit
+Fernbird
+Huia
+Moa
+Giant moa
+Haast's eagle
+Adzebill
+Laughing owl
+Piopio
+New Zealand quail
+Brown kiwi
+North Island brown kiwi
+Great spotted kiwi
+Little spotted kiwi
+Tokoeka
+Okarito kiwi|rowi
+Australasian gannet
+Chatham Island black robin|black robin
+Chatham oystercatcher
+Chatham Island pigeon|parea
+Shore plover
+Chatham Island warbler
+Cormorant
+Shag
+Gull
+Tern
+Fulmar
+Gannet
+Condor
+Snowy albatross
+Gibson's albatross
+Mollymawk
+Lesser sheathbill
+Falkland skua
+Tristan skua
+Lesser snow petrel
+Greater snow petrel
+Little shearwater
+Subantarctic shearwater
+Pink-footed shearwater
+Pycroft's petrel
+Juan Fernandez petrel
+Stejneger's petrel
+Masatierra petrel|de filippis petrel
+Gould's petrel
+Providence petrel
+Kermadec petrel
+White-necked petrel
+Black-winged petrel
+Tristan moorhen
+Wilkins's finch|wilkins finch
+Nightingale Island finch
+Inaccessible Island finch
+Kerguelen pintail
+Crozet pintail
+Amsterdam wigeon|amsterdam duck
+Macquarie Island rail
+Auckland Island rail
+Auckland Island merganser|new zealand merganser
+Auckland Island tomtit
+Auckland Island pipit
+Auckland Island banded dotterel
+Campbell Island pipit
+Antipodes pipit
+Snares snipe|snares island snipe
+Snares tomtit
+Snares fernbird
+Chatham Island snipe|chatham snipe
+Chatham Island tui
+Chatham Island tomtit
+Chatham Island fantail
+Forbes' parakeet
+Chatham Island rail|chatham rail
+Dieffenbach's rail
+Hawkins's rail|hawkins rail
+Chatham Island bellbird|chatham bellbird
+Chatham Island fernbird|chatham fernbird
+Chatham Island merganser|chatham merganser
+Chatham duck
+Chatham Island kaka|chatham kaka
+Chatham coot
+Chatham raven
+Silvereye|waxeye
+Welcome swallow
+Sacred kingfisher|new zealand kingfisher|kotare
+Shining cuckoo|shining bronze cuckoo
+Long-tailed cuckoo|long tailed koel
+Bush wren
+Lyall's wren|stephens island wren
+Long-billed wren
+Stout-legged wren
+North Island piopio
+South Island piopio
+New Zealand bittern|new zealand little bittern
+New Zealand raven
+Eyles's harrier|eyles harrier
+New Zealand owlet-nightjar
+South Island goose
+North Island goose
+Finsch's duck
+New Zealand musk duck
+Scarlett's duck
+New Zealand swan|pouwa
+New Zealand coot
+Hodgens' waterhen
+Snipe-rail
+North Island takahe|moho
+South Island takahe
+Upland moa
+Bush moa|little bush moa
+Heavy-footed moa
+Eastern moa
+Coastal moa
+Crested moa
+Mantell's moa
+Stout-legged moa
+South Island giant moa
+North Island giant moa
+South Island snipe
+North Island snipe
+Stewart Island snipe
+Scarlett's shearwater
+White-fronted tern
+Caspian tern
+Fairy tern|new zealand fairy tern
+Black shag|great cormorant
+Little shag|little pied cormorant
+Pied shag|pied cormorant
+Little black shag|little black cormorant
+Royal spoonbill
+Australasian bittern|matuku
+Spotless crake
+Marsh crake|baillons crake
+Banded rail|buff banded rail
+Buff weka
+North Island weka
+Western weka
+Stewart Island weka
+Haast tokoeka
+Fiordland tokoeka
+Rakiura tokoeka|stewart island tokoeka
+Bar-tailed godwit|kuaka
+Pied stilt
+Spur-winged plover|masked lapwing
+Puteketeke|australasian crested grebe|southern crested grebe
+Grey duck|pacific black duck|parera
+Australasian shoveler
+Grey teal
+South Island kaka
+North Island kaka
+South Island saddleback
+North Island saddleback
+South Island fernbird
+North Island rifleman
+South Island tomtit
+North Island tomtit
+North Island fantail
+South Island fantail
+Stewart Island robin
+Codfish Island fernbird
+Southern New Zealand dotterel
+Northern New Zealand dotterel
+Australasian harrier
+Reef heron|pacific reef heron
+White-faced heron
+Tasmanian nativehen|tasmanian native hen
+Forty-spotted pardalote
+Orange-bellied parrot
+Swift parrot
+Green rosella
+Tasmanian thornbill
+Scrubtit
+Yellow wattlebird
+Black currawong
+Dusky robin
+Strong-billed honeyeater
+Black-headed honeyeater
+Yellow-throated honeyeater
+Tasmanian masked owl
+Tasmanian emu
+King Island emu
+Tasmanian wedge-tailed eagle
+Tasmanian scrubwren
+Cape Barren goose
+Pink robin
+Flame robin
+Hooded plover|hooded dotterel
+Pacific gull
+Black-faced cormorant|black faced shag
+Falkland pipit|correndera pipit
+Falkland grass wren|grass wren|sedge wren
+Black-chinned siskin
+Dark-faced ground tyrant
+Silver teal
+Speckled teal|yellow billed teal
+Black-crowned night heron|quark
+Variable hawk|red backed hawk
+Peregrine falcon|cassins falcon
+Short-eared owl
+White-rumped sandpiper
+Andean goose
+Torrent duck
+White-headed steamer duck|chubut steamer duck
+Red shoveler
+Rosy-billed pochard|rosybill
+Lake duck
+Black-headed duck
+Chilean pintail
+Red-gartered coot
+White-winged coot
+Red-fronted coot
+Plumbeous rail
+Austral rail
+Tawny-throated dotterel
+Southern lapwing|tero
+Grey-breasted seedsnipe
+Rufous-bellied seedsnipe
+South American snipe
+Fuegian snipe
+Red-legged cormorant
+Neotropic cormorant
+Olrog's gull
+Chilean hawk
+Rufous-tailed hawk
+White-throated hawk
+Aplomado falcon
+Rufous-legged owl
+Chilean pigeon
+Slender-billed parakeet
+Burrowing parrot|patagonian conure|burrowing parakeet
+Chilean flicker
+Striped woodpecker
+Dark-bellied cinclodes
+Grey-flanked cinclodes
+Buff-winged cinclodes
+Scale-throated earthcreeper
+Band-tailed earthcreeper
+Patagonian forest earthcreeper
+White-throated treerunner
+Wren-like rushbird
+Lesser canastero|sharp billed canastero
+Austral canastero
+Cordilleran canastero
+Ochre-flanked tapaculo
+White-crowned elaenia|chilean elaenia
+Patagonian tyrant
+Chocolate-vented tyrant
+Cinnamon-bellied ground tyrant
+Ochre-naped ground tyrant
+White-browed ground tyrant
+Great shrike-tyrant
+Rufous-tailed plantcutter
+Patagonian yellow finch
+Grey-hooded sierra finch
+Mourning sierra finch
+Yellow-bridled finch
+Austral blackbird
+Rufous-collared sparrow|chingolo
+Chilean mockingbird
+Chilean tinamou
+Elegant crested tinamou
+Black-faced ibis|bandurria
+Mountain caracara
+Hudsonian godwit
+Red knot
+Baird's sandpiper
+Sanderling
+Antarctic cormorant
+Waimanu
+Palaeospheniscus
+Paraptenodytes
+Platydyptes
+Perudyptes
+Archaeospheniscus
+Delphinornis
+Marambiornis
+Mesetaornis
+Crossvallia
+Kupoupou
+Petradyptes
+Sequiwaimanu
+Muriwaimanu
+Marplesornis
+Madrynornis
+Eretiscus
+Korora
+Duntroonornis
+Ridgen's penguin
+Tereingaornis
+Nucleornis
+Inguza
+Arthrodytes
+Anthropodyptes
+Pseudaptenodytes
+Tonniornis
+Wimanornis
+Aprosdokitos
+Pakudyptes
+Hunter Island penguin|tasidyptes
+Colossus penguin
+Australian little penguin
+Crested penguin
+Banded penguin
+Brush-tailed penguin
+Great penguin
+Southern gentoo penguin|southern gentoo
+Northern gentoo penguin|northern gentoo
+Macquarie Island royal penguin
+Penguin
+Antarctic skua
+Southern black-backed gull|karoro
+Black swan

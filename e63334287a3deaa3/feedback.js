@@ -32,8 +32,9 @@
  * Any element with data-bring-back (the end of the games on the Back Room and phone pages) gets the small "Ask for a
  * game back" form: pick an archived game (ARCHIVED below), optionally say what to change, and it's sent as an ordinary
  * note with kind 'idea', game = the archived folder and the sealed message starting "Bring back: " (see mountBack).
- * Above it, the same element gets a one-line "What game do you want us to make?" box, sent as a note with kind 'idea',
- * game 'other' and the sealed message starting "New game idea: " (see mountNew).
+ * Above it, the same element gets a "What game do you want us to make?" form: a one-line name and an optional
+ * description box, sent as a note with kind 'idea', game 'other' and the sealed message starting "New game idea: ",
+ * with "Description: ..." on the next line when they wrote one (see mountNew).
  *
  * Loaded with data-list-only (as the admin page does), it only shares the game lists.
  */
@@ -47,22 +48,23 @@
   var GAMES = [
     ['site', 'The website, not a game'],
     ['rumble-karts', 'Rumble Karts'], ['shell-crackers', 'Shell Crackers'], ['backrooms-1v1', 'Backrooms 1v1–4v4'],
-    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Coil'], ['trivium', 'Trivium'],
+    ['slipstream', 'Slipstream'], ['boostball', 'Boostball'], ['coil', 'Slither Snake'], ['trivium', 'Trivium'],
     ['showdown', 'Showdown'], ['chromaflage', 'Chromaflage'], ['spire', 'Spire'], ['turbo-trail', 'Turbo Trail'],
-    ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Odd One Out'], ['tumble-trials', 'Tumble Trials'],
-    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Lanternhold'], ['bunkfall', 'Bunkfall'], ['hush-pools', 'Blackwade'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putterby'], ['kerfuffle', 'Kerfuffle'], ['fairwild', 'Fairwild'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
+    ['escapade', 'Escapade'], ['updraft', 'Updraft'], ['odd-one-out', 'Props vs Hunters'], ['tumble-trials', 'Tumble Trials'],
+    ['puffer-party', 'Puffer Party'], ['blockstorm', 'Blockstorm'], ['lanternhold', 'Tower Defense'], ['bunkfall', 'Bed Battles'], ['hush-pools', 'Dark Splash'], ['sky-duel', 'Sky Duel'], ['putterby', 'Putt Putt'], ['kerfuffle', 'Smash Dudes'], ['fairwild', 'Golf Tour'], ['blitzline', 'Blitzline'], ['fastbreak', 'Fastbreak'], ['pitchside', 'Pitchside'], ['daily', 'Daily Puzzles (any daily puzzle)'], ['other', 'Something else (the site, parties…)']
   ];
   // Archived Back Room games (README: Archived Back Room games), by folder, with 'p' on the daily puzzles. The "Ask for a
   // game back" form at the end of the games (any element with data-bring-back) lists them, and the admin page names
   // notes about them from here. They're kept out of GAMES, so the admin page's stats are unchanged. When a game comes
-  // back, take its row out of here (and add it to GAMES if it's a game, not a daily puzzle).
+  // back, take its row out of here (and add it to GAMES if it's a game, not a daily puzzle). The Archive tab (archive.js) lists
+  // exactly these, so a game taken out of here leaves the Archive too.
   var ARCHIVED = [
-    ['abyssal', 'Abyssal'], ['flickerwood', 'Flickerwood'], ['hail-mary', 'Hail Mary'], ['halfsky', 'Halfsky'],
+    ['abyssal', 'Abyssal'], ['flickerwood', 'Flickerwood'], ['hail-mary', 'Hail Mary'],
     ['kartwheel', 'Kartwheel'], ['patchwork-tower', 'Patchwork Tower'], ['quarry', 'Quarry'], ['starhop', 'Starhop'],
     ['tidewick', 'Tidewick'],
     ['back-four', 'Back Four', 'p'], ['crossbar', 'Crossbar', 'p'], ['crosslet', 'Crosslet', 'p'], ['deadline-day', 'Deadline Day', 'p'],
-    ['forkful', 'Forkful', 'p'], ['fourcast', 'Fourcast', 'p'], ['journeyman', 'Journeyman', 'p'], ['outline', 'Outline', 'p'],
-    ['overland', 'Overland', 'p'], ['poopdle', 'Poopdle', 'p'], ['quartets', 'Quartets', 'p'], ['scout-report', 'Scout Report', 'p'],
+    ['fourcast', 'Fourcast', 'p'], ['journeyman', 'Journeyman', 'p'], ['outline', 'Outline', 'p'],
+    ['overland', 'Overland', 'p'], ['quartets', 'Quartets', 'p'], ['scout-report', 'Scout Report', 'p'],
     ['sleight', 'Sleight', 'p'], ['stat-duel', 'Stat Duel', 'p'], ['teamsheet', 'Teamsheet', 'p'], ['top-bins', 'Top Bins', 'p'],
     ['unfurl', 'Unfurl', 'p'], ['warmer', 'Warmer', 'p']
   ];
@@ -73,6 +75,8 @@
   var KINDS = [['idea', 'Idea or change'], ['bug', 'Bug'], ['other', 'Something else']];
   var MAX = { msg: 1000, name: 40, contact: 80, page: 200 };
   var GAP = 60e3, PER_DAY = 5;
+  var IDEA = { name: 200, desc: 700 };   // new-game idea form: name and description lengths (together well under MAX.msg)
+  var DESC = '\nDescription: ';
   // Spanish (lang.js): this script's words.
   (function es(n) {
     if (!window.BackRoomLang) { if (n < 100) setTimeout(function () { es(n + 1); }, 100); return; }
@@ -92,7 +96,8 @@
       'Anything you\'d change in it? (optional)': '¿Algo que le cambiarías? (opcional)', 'Pick a game first.': 'Primero elige un juego.',
       'Ask for another': 'Pedir otro',
       'What game do you want us to make?': '¿Qué juego quieres que hagamos?', 'Send idea': 'Enviar idea', 'Suggest another': 'Sugerir otro',
-      'e.g. a tennis game you can play with friends': 'p. ej. un juego de tenis para jugar con amigos', 'Type the game you want first.': 'Primero escribe el juego que quieres.'
+      'e.g. a tennis game you can play with friends': 'p. ej. un juego de tenis para jugar con amigos', 'Type the game you want first.': 'Primero escribe el juego que quieres.',
+      'Describe it: how you play, what makes it fun (optional)': 'Descríbelo: cómo se juega, qué lo hace divertido (opcional)'
     });
   })(0);
 
@@ -374,11 +379,13 @@
       return ARCHIVED.filter(function (g) { return !!g[2] === p; }).map(function (g) { return '<option value="' + g[0] + '">' + g[1] + '</option>'; }).join('');
     };
     host.innerHTML =
-      // Ideas for a new game: one line of text, sent as an ordinary note (kind 'idea', game 'other', "New game idea: ...").
+      // Ideas for a new game: a one-line name and an optional description, sent as an ordinary note (kind 'idea',
+      // game 'other', "New game idea: ..." and "Description: ..." on the next line).
       '<div class="brb-new"><form novalidate>' +
         '<label class="brb-lab" for="brb-n">What game do you want us to make?</label>' +
-        '<div class="brb-row"><input type="text" id="brb-n" name="idea" maxlength="' + (MAX.msg - 60) + '" autocomplete="off" data-noi18n>' +
+        '<div class="brb-row"><input type="text" id="brb-n" name="idea" maxlength="' + IDEA.name + '" autocomplete="off" data-noi18n>' +
           '<button type="submit" class="brb-nsend" data-noi18n>Send idea</button></div>' +
+        '<textarea name="desc" rows="3" maxlength="' + IDEA.desc + '" aria-label="Description (optional)" data-noi18n></textarea>' +
         '<p class="brb-msg" role="status" aria-live="polite" data-noi18n></p>' +
       '</form>' +
       '<div class="brb-done" hidden><p><b>Thanks!</b> We\'ll read it.</p><button type="button" class="brb-nagain">Suggest another</button></div></div>' +
@@ -432,27 +439,31 @@
   // localStorage fbk:idea until it's sent, like the other forms; same limits as the box.
   function mountNew(box) {
     var T = function (en) { return window.BackRoomLang ? BackRoomLang.t(en) : en; };
-    var form = box.querySelector('form'), done = box.querySelector('.brb-done'), inp = form.elements.idea;
+    var form = box.querySelector('form'), done = box.querySelector('.brb-done'), inp = form.elements.idea, ta = form.elements.desc;
     var send = form.querySelector('.brb-nsend'), msg = form.querySelector('.brb-msg'), last = null;
     function words() {
       inp.placeholder = T('e.g. a tennis game you can play with friends');
+      ta.placeholder = T('Describe it: how you play, what makes it fun (optional)');
       send.textContent = send.disabled ? T('Sending…') : T('Send idea');
       if (last) msg.textContent = T(last);
     }
     function say(t, err) { last = t || null; msg.textContent = t ? T(t) : ''; msg.classList.toggle('err', !!err); }
     words(); document.addEventListener('backroom:lang', words);
-    inp.value = String(store('fbk:idea') || '').slice(0, MAX.msg - 60);
-    inp.addEventListener('input', function () { store('fbk:idea', inp.value ? inp.value.slice(0, MAX.msg - 60) : null); if (msg.classList.contains('err')) say(''); });
+    // The name stays a plain string in fbk:idea (as before); the description is kept in fbk:ideadesc.
+    inp.value = String(store('fbk:idea') || '').slice(0, IDEA.name);
+    ta.value = String(store('fbk:ideadesc') || '').slice(0, IDEA.desc);
+    inp.addEventListener('input', function () { store('fbk:idea', inp.value ? inp.value.slice(0, IDEA.name) : null); if (msg.classList.contains('err')) say(''); });
+    ta.addEventListener('input', function () { store('fbk:ideadesc', ta.value ? ta.value.slice(0, IDEA.desc) : null); if (msg.classList.contains('err')) say(''); });
     box.querySelector('.brb-nagain').addEventListener('click', function () { done.hidden = true; form.hidden = false; say(''); inp.focus(); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (send.disabled) return;
-      var idea = cut(inp.value, MAX.msg - 60);
+      var idea = cut(inp.value, IDEA.name).replace(/\s+/g, ' '), more = cut(ta.value, IDEA.desc);
       if (!idea || idea.length < 3) { say('Type the game you want first.', true); inp.focus(); return; }
       var soon = tooSoon(); if (soon) { say(soon, true); return; }
       send.disabled = true; words(); say('');
-      window.BackRoomFeedback.send({ game: 'other', kind: 'idea', msg: NEWG + idea }).then(function () {
-        inp.value = ''; store('fbk:idea', null);
+      window.BackRoomFeedback.send({ game: 'other', kind: 'idea', msg: NEWG + idea + (more ? DESC + more : '') }).then(function () {
+        inp.value = ''; ta.value = ''; store('fbk:idea', null); store('fbk:ideadesc', null);
         form.hidden = true; done.hidden = false; done.querySelector('.brb-nagain').focus({ preventScroll: true });
       }, function (err) {
         say(err && err.code === 'limit' ? (tooSoon() || failText(err)) : failText(err), true);

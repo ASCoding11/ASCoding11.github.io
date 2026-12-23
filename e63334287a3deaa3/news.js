@@ -117,6 +117,849 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.170.3', title: 'Rimshot: fairer matches between all 15 ballers', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Voltrex and Pip lost far too often and Otis won too often. Now all fifteen ballers and heroes win between 42 and 59 of every 100 bot matches at every level, in one-minute games and in games to 11, 15 or 21.',
+      'Pip and Voltrex are sharper shooters, Otis and Bo are quicker, Nav moves faster, Cinder jumps higher and some heights changed. Everyone still has 20 skill points.',
+      'Bulwark\'s Force Field lasts 7 seconds, up from 5.']},
+    {date: '2026-12-23', version: '2.170.2', title: 'Boostball: bots go up for high balls', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots now read a high ball dropping into their goal: they get back, line up, and jump or double-jump to knock it clear. Before, lobs almost always went in.',
+      'How well depends on the level: Rookies still let most lobs in, All-Stars stop most of them.',
+      'Your bot teammates do it for you too, in practice, in the season and online.']},
+    {date: '2026-12-23', version: '2.170.1', title: 'Fastbreak: a fair fight on every level', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The computer\'s shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.',
+      'A hand in your face now really shrinks the green window on your shot meter, so work for the open look.',
+      'Grabbing a rebound in the air no longer carries you out of bounds, and the game is lighter to draw.']},
+    {date: '2026-12-23', version: '2.170', title: 'New intro film on the home page', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'The home page now opens with a half-minute film of two campuses, Chicago\'s Hyde Park and Princeton, drawn live in your browser.',
+      'It plays once. Skip it any time with the button or Esc, and watch it again from the link at the bottom of the home page.',
+      'On Chromebooks and older computers the home page opens straight away instead.']},
+    {date: '2026-12-23', version: '2.169', title: 'Home page: five more sites to open', kind: 'feature',
+     tags: ['Home page'], items: [
+      'The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.',
+      'Avenue & Me is for students who were emailed a code.']},
+    {date: '2026-12-23', version: '2.168.8', title: 'Pitchside is lighter to draw', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.',
+      'Players far from the camera and shadows use simpler shapes, and stands you can\'t see are skipped.',
+      'The rules, the difficulty and the players up close are the same as before.']},
+    {date: '2026-12-23', version: '2.168.7', title: 'A new picture when you share ASCoding', kind: 'fix',
+     items: [
+      'Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.']},
+    {date: '2026-12-23', version: '2.168.6', title: 'Blitzline: quicker games with less waiting', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.',
+      'Press Space (or A on a gamepad), or tap the field, to skip ahead after a play, on field goals and between quarters.',
+      'Want the full match? Long still has six-minute quarters.']},
+    {date: '2026-12-23', version: '2.168.5', title: 'Hunch: the leaderboard is back in reach', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Hunch\'s Leaderboard button was hidden behind the puzzle. It\'s now in your Statistics, which also open when you finish.']},
+    {date: '2026-12-23', version: '2.168.4', title: 'Blockstorm\'s loading screen now shows real progress', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'While Blockstorm loads you see the controls, a tip and how much has really arrived.',
+      'If part of the game does not arrive, it says so and gives you a Try again button.']},
+    {date: '2026-12-23', version: '2.168.3', title: 'Tidier menus on phones, and a fixed Engineering page', kind: 'fix',
+     items: [
+      'The menu at the top takes two lines on a phone instead of three, so every page starts sooner.',
+      'Project Daedalus shows its own build steps instead of the flying car\'s.',
+      'Hype Cycle Exchange keeps trying to connect by itself when the school Wi-Fi drops.']},
+    {date: '2026-12-23', version: '2.168.2', title: 'Prompted: smarter prompt pasting and safer drafts', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Deadlines rechecked with the schools: UChicago is due January 4, not January 5. Northwestern, Georgia Tech and Boston University are corrected too.',
+      'Paste a messy supplement page and get clean prompts: headings are skipped and "answer each in 50 words" fills in every limit.',
+      'Your last words are saved even if you close the tab mid-sentence, and two open tabs no longer overwrite each other.',
+      'Fold away schools you\'re done with, clear the example in one tap, and see which early deadlines have passed.']},
+    {date: '2026-12-23', version: '2.168.1', title: 'Docket: a sharper study planner', kind: 'fix',
+     tags: ['Docket'], link: {text: 'Open Docket', href: '/docket/'}, items: [
+      'Your plan comes first, with a Now marker on the session you should be in and one-tap fixes for anything past due.',
+      'Better guesses: Final drafts and final projects no longer count as exams, and far-off work isn\'t called impossible.',
+      'Edit your activities, undo almost anything, and back up your plan to a file.',
+      'Typing a time, a second Canvas import and two open tabs now all work the way they should.']},
+    {date: '2026-12-23', version: '2.168', title: 'New page: ASCoding Outreach', kind: 'feature',
+     tags: ['Site'], link: {text: 'Open the Outreach page', href: '/outreach/'}, items: [
+      'We will donate 10% of our profits to causes like climate change and cancer research, and to infrastructure projects in Indian villages.',
+      'Read what the promise means on the new Outreach page, linked from the home page.']},
+    {date: '2026-12-22', version: '2.167.4', title: 'Slipstream: a tidier screen on sideways phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The big qualifying and jump start messages no longer sit behind the panels, and the dash no longer covers the timing tower on smaller phones.']},
+    {date: '2026-12-22', version: '2.167.3', title: 'Putt Putt: a clearer menu on sideways phones', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Play, Daily hole, Pass and play and Quick match all fit on the first screen, and the Ranked switch no longer sits on top of Play.']},
+    {date: '2026-12-22', version: '2.167.2', title: 'Golf Tour: a tied online match is a tie', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Finish level at the top of an online match and it now says you tied for first, not that everybody won.',
+      'Players tied for first split the win bonus, and the standings show shared places as T1.']},
+    {date: '2026-12-22', version: '2.167.1', title: 'Game tabs: all of them now fit on smaller laptops', kind: 'fix',
+     items: [
+      'All the game tabs show without scrolling on smaller laptop screens.',
+      'The public Games page uses each game\'s current name.',
+      'The Back Room fits the smallest phones without sliding sideways.',
+      'Favorites has its star back in Edit layout, and the puzzle count is right.']},
+    {date: '2026-12-22', version: '2.167', title: 'Slipstream: Grand Prix weekends, a championship and pit stops', kind: 'feature',
+     cover: 'Championship mode added!', tags: ['Slipstream'], items: [
+      'Grand Prix weekend: two qualifying laps on an empty track set your place on the grid, then you race for the win.',
+      'Championship: 5, 10 or all 26 circuits, points for the top ten, driver and team tables, and a champion at the end. It saves after every race.',
+      'Races of 10 laps or more bring soft, medium and hard tyres that wear out, and one pit stop in a real pit lane. Bots have their own plans.',
+      'Move before the lights go out and it costs you 5 seconds. Blue and yellow flags warn you about faster and slower cars.',
+      'New driving help: a racing line that turns red where to brake, brake help and steering help. Find the switches in the menu and on the pause screen.']},
+    {date: '2026-12-22', version: '2.166', title: 'Boostball: training, a season and a tutorial', kind: 'feature',
+     cover: 'Training and seasons!', tags: ['Boostball'], items: [
+      'Training: 60 shots across striker, goalkeeper, aerial and wall drills, on three levels. Every try is fired the same way, reset is instant and your best score is kept.',
+      'Season: take your own club through a six-club league, then semi-finals and a final. The bots get better every round, and there are three leagues to win.',
+      'New to it? The tutorial teaches driving, boosting, flips, ball cam and your first aerial in seven quick steps, using your own controls.',
+      'Matches against bots now last five minutes (or pick two or three), and a tie waits for the ball to land before overtime kicks off.',
+      'Playing with a controller: it now works the menus, unpauses with Start, sends quick chats with the D-pad, and the scoreboard no longer gets stuck.',
+      'Runs lighter: cars and boost pads take far less work to draw, with the same look.']},
+    {date: '2026-12-22', version: '2.165', title: 'Rimshot: play to 11, step-backs, fouls and a Street Tour', kind: 'feature',
+     cover: 'New Street Tour mode', tags: ['Rimshot'], items: [
+      'Play to 11, 15 or 21 instead of the clock, and win by two. 1s and 2s and Make it, take it are there if you want them.',
+      'The Street Tour: twelve stops, six courts, a tougher baller at every one, and a bonus star to earn at each.',
+      'Two new moves on the keys you already use: dash away from a close defender for a step-back, or fake on the move for a hesitation.',
+      'Swipe at a shooter and he gets a free throw on the shot meter. Don\'t like it? Turn Fouls off.',
+      'Every jump shot now tells you what to fix: hold it longer, or let go sooner. Tips name the key you need while you learn.',
+      'Fairer calls: only the rim resets the shot clock, a ball past the baseline is out, and an airball is no longer goaltending.']},
+    {date: '2026-12-22', version: '2.164', title: 'Putt Putt: a back nine makes it eighteen', kind: 'feature',
+     cover: 'Nine new holes!', tags: ['Putt Putt'], items: [
+      'Nine new holes: putt through a windmill, ride the pipes, cross the Toll Bridge and bank round corners off slanted rails.',
+      'Play the front nine, the back nine or all eighteen, each with its own best card. Your old best is still there.',
+      'A new aim line shows where your putt goes until its first bounce, and a flag on the power bar marks the pace that reaches the cup. Turn it off any time.',
+      'Pass and play: 2 to 4 players on one device, one shared card.',
+      'Water costs a stroke, but now your ball drops where it went in. Playing solo or on one device, six putts is the limit, then you score 7.',
+      'Hole in one? You get a proper celebration. Your best on every hole is on the scorecard now too.',
+      'Hold Space to putt from the keyboard, or plug in a controller.',
+      'Fixed: a ball that crept into a loop could hang there for good.']},
+    {date: '2026-12-22', version: '2.163', title: 'Blitzline: eleven a side, four quarters and a full playbook', kind: 'feature',
+     cover: 'Full football rules!', tags: ['Blitzline'], items: [
+      'Eleven players a side and four quarters on a real clock, with timeouts, a two-minute warning, halftime and overtime.',
+      'Win the coin toss, then run back kickoffs and punts, or wave for a fair catch.',
+      '21 plays from five formations and eight defenses. Not sure? One key takes the coach\'s pick.',
+      'Tap for a lob, hold for a bullet, or throw it away. Then spin, stiff-arm, truck or dive for the line.',
+      'Kick the extra point or go for two, chase down fumbles, and watch for flags (you can turn penalties off).',
+      'Plays with a gamepad too.']},
+    {date: '2026-12-22', version: '2.162', title: 'Pitchside: offside, cards, set pieces and squads', kind: 'feature',
+     cover: 'Offside, cards, penalties', tags: ['Pitchside'], items: [
+      'Offside with a flag and a line on the grass, fouls, advantage, yellow and red cards, and stoppage time.',
+      'Bend free kicks over the wall, take penalties, and dive to save theirs.',
+      'Cup matches go to extra time and a penalty shoot-out.',
+      'Pick from five formations, set your approach, and make five changes from a bench of rated players.',
+      'New moves: curled and chipped shots, driven passes, one-twos, first-time shots, step-overs and jockeying.',
+      'Goal replays, match statistics and controller support. Offside, fouls and replays can be switched off.']},
+    {date: '2026-12-22', version: '2.161', title: 'Fastbreak: five on five, with real rules', kind: 'feature',
+     cover: 'Five on five is here', tags: ['Fastbreak'], items: [
+      'Play five on five with a point guard, wings and big men, or keep it loose in three on three.',
+      'Every team has eight players with their own strengths, and the bench comes in when legs get tired.',
+      'Tip-offs, fouls, free throws, the bonus, timeouts and pro-size lines. Rather just play? Turn fouls off.',
+      'A new shot meter: let go in the green and it drops unless it gets blocked. Guarded, far out or tired, the green gets smaller.',
+      'Crossovers, spins, step-backs, euro steps, floaters, post-ups and alley-oops, all from one move button and one lob button.',
+      'Call a teammate over for a screen, tap a teammate to pass to him, and switch your defense to a zone or a full-court press.',
+      'A full box score at the end, and controllers work.']},
+    {date: '2026-12-22', version: '2.160', title: 'Sandspike: play doubles with a partner', kind: 'feature',
+     cover: '2v2 doubles added!', tags: ['Sandspike'], items: [
+      'Doubles: you and a computer partner against two bots. They set for you, call the ball and cover the job you leave.',
+      'Two people on one computer can team up or play each other, each with a partner.',
+      'Jump at the net to block, and pick your spike: hard across, down the line, a short cut shot, a pokey or a roll shot.',
+      'Full matches: best of three sets to 21, 21 and 15.',
+      'A coach names the key for the moment in your first match, and a ring shows where to stand and when to hit.']},
+    {date: '2026-12-22', version: '2.159', title: 'Golf Tour: tournaments, match play and a caddie', kind: 'feature',
+     cover: 'Tournaments and match play', tags: ['Golf Tour'], items: [
+      'Enter a tournament against 39 computer golfers: one, two or four rounds, a live leaderboard, a cut and a sudden-death play-off.',
+      'Play a match hole by hole, or play for Stableford points, against a computer golfer or friends on the same device.',
+      'Your caddie names the club, how far the shot really plays and where to aim, and reads the slope of every putt. Turn the help up, down or off in Settings.',
+      'Drives, chips and bunker shots now run out like real ones, and greens get faster on Pro and Tour.',
+      'In the water or stuck in the bushes? Choose where to drop.',
+      'New practice ground: hit balls from the tee, the fairway, the sand or the green and see the numbers for every shot.',
+      'Play with a controller, from the menus to the last putt.']},
+    {date: '2026-12-22', version: '2.158', title: 'Sumo Duel: sumo rules, throws and a tournament', kind: 'feature',
+     cover: 'Throws and a tournament', tags: ['Sumo Duel'], items: [
+      'Touch the floor with anything but your feet and you lose, the same as stepping out',
+      'Walk in to take a grip, then drive them out, throw them, dig in or break free',
+      'Time your charge at the start of every bout',
+      'Fight a 15-bout tournament: win 8 and you move up a rank',
+      'Collect 15 winning techniques, each with its Japanese name',
+      'Tips name the key to press while you play']},
+    {date: '2026-12-22', version: '2.157', title: 'Glidepuck: a bot ladder, longer matches and practice', kind: 'feature',
+     cover: 'Climb the bot ladder', tags: ['Glidepuck'], items: [
+      'Eight new rivals to beat in order: blockers, bank-shot players, hard hitters and one who does it all.',
+      'Play one game or a best of three, five or seven, against a bot, on one screen or online.',
+      'Practice your shooting and saving, with three stars to earn in each.',
+      'Fight for the puck at the opening face-off, then send it back over the line within seven seconds.',
+      'The results show shots on goal, saves, goals off a rail and your fastest shot, after another look at the winning goal.']},
+    {date: '2026-12-22', version: '2.156.2', title: 'Search: type a game we don\'t have and it shows our closest one', kind: 'fix',
+     items: [
+      'Looking for a game from somewhere else? Search its name to see the ASCoding game most like it.']},
+    {date: '2026-12-22', version: '2.156.1', title: 'Marketplace: nothing explicit', kind: 'fix',
+     items: [
+      'Explicit listings and offer notes are now refused on the Marketplace, and any that were already up are taken down.']},
+    {date: '2026-12-22', version: '2.154', title: 'Find any game faster: new tabs and a smarter search', kind: 'feature',
+     items: [
+      'Three new tabs: All, Sports and Fighting.',
+      'All has every game A to Z. Pick online with friends, solo, co-op, daily or two on one computer.',
+      'Search shows games with pictures as you type. Press Enter to play the top one.',
+      'Typos are fine: “slpstr” still finds Slipstream, and “raceing” finds the racing games.',
+      'Try “2 player”, “co-op” or a game\'s old name.']},
+    {date: '2026-12-22', version: '2.153.3', title: 'Spire, Turbo Trail and Escapade: blocky again', kind: 'fix',
+     tags: ['Spire', 'Turbo Trail', 'Escapade'], items: [
+      'The box people are back in all three games, with square heads, arms and legs.',
+      'Blocks, towers, desks and scenery are plain and chunky again too.',
+      'Your levels, times, hats and stars are just as you left them.']},
+    {date: '2026-12-22', version: '2.153.2', title: 'Backrooms 1v1–4v4: blocky again', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'The box people are back: square hazmat suits, chunky guns and a square-headed Entity.',
+      'Level 0 is plain again too, with simple walls, builds and carpet.',
+      'Your rating, wins and settings are just as you left them.']},
+    {date: '2026-12-22', version: '2.153.1', title: 'Leaf Sweep: friendlier garden gloves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.']},
+    {date: '2026-12-22', version: '2.153', title: 'Slipstream: a new view on every track', kind: 'feature',
+     cover: 'New scenery everywhere!', tags: ['Slipstream'], items: [
+      'Every track has its own place around it now: city skylines, snowy mountains or a red canyon, with landmarks to spot as you race.',
+      'Race past neon hotels in Las Vegas, yachts in Monaco, windmills in Zandvoort and snowy peaks in Spielberg.',
+      'Long straights now lead your eye to something: a tower, a castle, a big wheel or an island.',
+      'Bigger grandstands with cheering fans, team garages, footbridges, hot-air balloons and boats on the water.',
+      'Same tracks and same cars, so your lap times and ghosts still count.']},
+    {date: '2026-12-22', version: '2.152.3', title: 'Bed Battles: knockouts, arrows and footsteps feel finished', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Knocked-out players now fall over and go up in a puff instead of vanishing.',
+      'Arrows stick in the blocks they hit, and you can see other players draw their bows.',
+      'Footsteps you can hear: sneak to stay silent and hide your name behind walls.',
+      'Press V twice to see yourself from the front.',
+      'Fixed: the win sound plays, and the camera no longer ends up inside your head.']},
+    {date: '2026-12-22', version: '2.152.2', title: 'Quarry worlds always open', kind: 'fix',
+     tags: ['Quarry', 'Archive'], items: [
+      'Starting a world right after opening Quarry no longer gets stuck on "Building terrain".']},
+    {date: '2026-12-22', version: '2.152.1', title: 'Slipstream: the skyline shows up', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'Twelve circuits, Monaco, Singapore and Baku among them, now have a skyline of buildings beyond the barriers. It was missing before.']},
+    {date: '2026-12-22', version: '2.152', title: 'Quarry: new creatures, miners and a hand for your tools', kind: 'feature',
+     cover: 'New creatures and miners', tags: ['Quarry', 'Archive'], items: [
+      'Every animal and monster is rebuilt in painted pixels, with wool, bones and cracks of lava, from woolly sheep to the Void Wyrm with its folding wings.',
+      'Miners get faces, hair, overalls and a lit helmet, and your name decides how you look.',
+      'You now hold your tools in a gloved hand, with an arrow on the string when you draw the bow. Clouds are solid, and everything casts a shadow.',
+      'Your worlds open just as you left them. Quarry is in the Archive tab.']},
+    {date: '2026-12-22', version: '2.151', title: 'Kartwheel: new karts, racers and scenery', kind: 'feature',
+     cover: 'New karts and scenery', tags: ['Kartwheel', 'Archive'], items: [
+      'All eight racers and their karts are rebuilt: light ones carry a whip flag, heavy ones a roll bar and big pipes, and every kart wears its number.',
+      'All four tracks have new scenery: a full grandstand, windmills and balloons, a boardwalk with beach huts, a volcano with rivers of lava, and a space station.',
+      'The karts drive exactly as before. Pick Modern under Graphics to see the most detail. Kartwheel is in the Archive tab.']},
+    {date: '2026-12-22', version: '2.150', title: 'Bed Battles: everything is blocks and pixel art now', kind: 'feature',
+     cover: 'Blocky new look', tags: ['Bed Battles'], items: [
+      'Sleepers, beds, stalls, forges, trees and clouds are all rebuilt out of blocks, in one pixel-art style.',
+      'Every sword, pick, axe and bow is redrawn, and the picture in your hotbar matches the one in your hand.',
+      'Bright blue skies replace the purple dusk, so players and bridges are easier to spot.',
+      'Lighter to run: about half the drawing work per frame, which helps slower laptops.']},
+    {date: '2026-12-22', version: '2.149', title: 'Leaf Sweep looks like real autumn', kind: 'feature',
+     cover: 'Real autumn trees', tags: ['Leaf Sweep'], items: [
+      'Every garden in all nine stories is rebuilt: trees with branches and thousands of leaves, mossy brick and stone, planks, cobbles and rippling water',
+      'Leather gloves, a burlap sack that fills up with leaves, and a new rake, blower, net and leaf vacuum in your hands',
+      'Lantern Night has a real fair: goods on every stall, a fair organ, stained glass in the church and villagers with faces for the lantern walk',
+      'Your leaves, acorns and open gates are exactly where you left them']},
+    {date: '2026-12-22', version: '2.148', title: 'The puppets got a lot creepier', kind: 'feature',
+     cover: 'Creepier puppets', tags: ['Stringwatch'], items: [
+      'Vell, Pirouette, Gully and the Prompter are carved again from scratch: cracked paint, jointed wooden limbs, a jaw that drops open and eyes that follow you.',
+      'Your booth is a real 1960s projection room now, with a film projector, an old telephone, a hand-cranked generator and peeling plaster overhead.',
+      'All eight cameras look into rebuilt rooms: rows of theatre seats, a stage with a velvet curtain, and a dressing room mirror with a real reflection.',
+      'When the power runs out, Vell\'s glowing eyes now always show up in the left doorway.']},
+    {date: '2026-12-22', version: '2.147', title: 'Flood Crew: all 19 places look real now', kind: 'feature',
+     cover: 'Every flood looks real', tags: ['Flood Crew'], items: [
+      'Pell Street is a real row of shops: loaves in the bakery, crates of fruit at the greengrocer, tins in the hardware shop, all mirrored in the flood.',
+      'Brick, slate, stone, timber and snow have real texture up close, and you can see into the rooms behind the windows.',
+      'All nine tools are rebuilt, held in proper work gloves.',
+      'Night Shift gets lit shop fronts, a bike workshop under the railway, a tiled station and big blue pumps.']},
+    {date: '2026-12-22', version: '2.146', title: 'Backrooms Escape: the thing in Level 0 is worse up close', kind: 'feature',
+     cover: 'A far scarier monster', tags: ['Backrooms Escape'], items: [
+      'The monster is rebuilt from the bones out: a starved black body with ribs and a spine you can count, long grasping hands and a jaw that tears open.',
+      'Level 0 looks real now: peeling wallpaper, leaking ceiling tiles, damp carpet, and light that spills through every doorway.',
+      'You can see the flashlight in your hand, and on computers it throws real shadows.',
+      'The tapes are real video cassettes with glowing reels, almond water comes in proper bottles, and the exit is a heavy steel fire door.']},
+    {date: '2026-12-22', version: '2.145', title: 'Sloped now drops through a whole city at night', kind: 'feature',
+     cover: 'A whole city below you', tags: ['Sloped'], items: [
+      'Look down: streets full of traffic, a river, highways and flying cars, with six kinds of skyscraper rushing past.',
+      'Every hazard is a real machine now: ribbed rollers, swinging hammers on gantries, crushers on rails and bladed rotors.',
+      'The track is bolted steel plates that catch the glow of its own edges, and your ball rolls in a steel cage that lights up in its colour.',
+      'Same courses, same speed, same bests. On a slow computer, set Graphics to Low in Settings.']},
+    {date: '2026-12-22', version: '2.144', title: 'Sky Duel has a whole new sky, and new planes to fill it', kind: 'feature',
+     cover: 'New planes, new world!', tags: ['Sky Duel'], items: [
+      'All four planes are rebuilt, with a pilot at the controls, real engines, and wing flaps and tails that move as you turn',
+      'Fly over snowy peaks, striped red canyons and blue lakes, and look for the sailing boats, the little villages and the lighthouse',
+      'Fluffier clouds to fly through, and a new view from every cockpit',
+      'Each ring now shows what it gives you: a spanner, a missile or a flare',
+      'Pick your plane from pictures of the real thing, in your colour']},
+    {date: '2026-12-22', version: '2.143', title: 'Tower Defense is a real little world now', kind: 'feature',
+     cover: 'Brand-new 3D look!', tags: ['Tower Defense'], items: [
+      'All six towers are rebuilt, and each one changes as it levels up: crossbows, barrel mortars, a swinging frost bell, sparking coils, lances and a golden sun',
+      'Meet the Gloom up close: Skitters scurry on six legs, Duskmoths flap, Splitblobs wobble, and the Gloomwarden stomps in with a crown',
+      'Every map is a proper island, with cobbled roads, street lanterns, lily ponds, cliffs and waves rolling in',
+      'Health bars now show how much health is left. Before, they looked empty']},
+    {date: '2026-12-22', version: '2.142', title: 'Asteroid Run goes solid: eight new runners, tiles you can almost touch and a sky full of rocks', kind: 'feature',
+     cover: 'New runners and tunnels', tags: ['Asteroid Run'], items: [
+      'All eight runners are full 3D models with swinging arms and legs, and each one carries the last spark on its back',
+      'Every zone has its own kind of tile: metal panels, frost, rubble, glowing circuits and more',
+      'Cracked tiles break into pieces that drop one by one, ice has cracks deep inside, and goo bubbles',
+      'Look through the holes: stars, clouds, planets and drifting rocks',
+      'Miss a jump and the camera looks down as your runner tumbles away',
+      'The levels, speeds and jumps are exactly the same, so your best times still count']},
+    {date: '2026-12-22', version: '2.141', title: 'Bed Battles: faster fights, real loot drops', kind: 'feature',
+     cover: 'Faster, snappier fights', tags: ['Bed Battles'], items: [
+      'Copper and silver ingots and moonstones now pop out of the forges and land on the pad, ready to grab.',
+      'New pixel-art ingots and moonstone, in the world and in your HUD.',
+      'Walk, sprint and sneak faster, and build twice as fast when you hold Place.',
+      'Quicker combos: shorter hit cooldown and a snappier sword swing.',
+      'Blocks crack in ten stages as you dig and burst into chunks when they break.']},
+    {date: '2026-12-22', version: '2.140', title: 'Putt Putt: a toy town round every hole', kind: 'feature',
+     cover: 'A toy town round every hole', tags: ['Putt Putt'], items: [
+      'Every hole has its own set: beach huts at Sandbar Bend, a big top at Loop-de-Loop, a castle at Grand Tour.',
+      'Bumpers are toadstools with a rubber ring, gates are little steam engines, and the spinner is a candy-striped bar.',
+      'Balls have dimples and a stripe, so you can see them roll.',
+      'Wooden peg people watch your ball and hop when it drops in.',
+      'Fixed: the ponds on Sandbar Bend, Grand Tour and some daily holes were hidden under the felt. Now you can see them before you splash.']},
+    {date: '2026-12-22', version: '2.139', title: 'Shell Crackers: new guns, new faces and rebuilt maps', kind: 'feature',
+     cover: 'New guns, faces and maps!', tags: ['Shell Crackers'], items: [
+      'All seven guns are rebuilt from the grip up, and now you hold them in oven mitts.',
+      'Every egg gets a bigger, cheekier face and a pair of yellow boots that step as it runs.',
+      'Hits show: cracks now spread across the shell the more damage an egg takes.',
+      'The block cars, buses and trees are real ones now, and every map has proper windows, crates, hay bales and lamps.',
+      'Every wall and hiding spot is exactly where you left it.']},
+    {date: '2026-12-22', version: '2.138', title: 'Props vs Hunters gets all-new models', kind: 'feature',
+     cover: 'Every object remodeled!', tags: ['Props vs Hunters'], items: [
+      'All 95 kinds of object are rebuilt: teddy bears with bow ties, leafy plants, plaid armchairs, stocked vending machines',
+      'A new hunter with orange goggles, a headset, a packed backpack and a scoped toy blaster',
+      'Rooms to match: shelves of separate books and toys, a proper car in the garage, a stone fountain, thick jungle bushes',
+      'Disguises are still exact copies, and sizes, speeds, health and aiming haven\'t changed']},
+    {date: '2026-12-22', version: '2.137', title: 'Chromaflage\'s nine maps, rebuilt in detail', kind: 'feature',
+     cover: 'New look for all 9 maps', tags: ['Chromaflage'], items: [
+      'Books and tins stand out of their shelves, chairs have turned legs, beds have real pillows and doorways have carved frames',
+      'Rebuilt piece by piece: the suits of armour, the marble fountain, the arcade cabinets, the statues and the inn\'s stone lanterns',
+      'Your Doll now has mittens and soft shoes, and your saved paint still fits',
+      'Seekers get goggles, a belt of paint tins and a chunkier blaster that points where they aim']},
+    {date: '2026-12-22', version: '2.136', title: 'Battle Royale: rounder fighters and a rebuilt island', kind: 'feature',
+     cover: 'New fighters and island', tags: ['Battle Royale'], items: [
+      'Fighters have real heads, hands, boots and faces instead of boxes, from the front and from behind',
+      'Glide in under a new curved wing with ribs and a scalloped edge',
+      'Leafy trees, layered firs, mossy boulders and full bushes cover Gullrock Isle',
+      'The parked cars and the farm\'s tractor are proper vehicles now, with windows, wheels and lights',
+      'Every wall, tree and rock is as solid as before, so your best cover still works']},
+    {date: '2026-12-21', version: '2.135', title: 'Bed Battles: new sleepers, islands and gear', kind: 'feature',
+     cover: 'Sleepers and islands rebuilt', tags: ['Bed Battles'], items: [
+      'Every sleeper gets a real face, hair, animal slippers and pajamas in their team\'s pattern, and armor you can see: a quilted vest, steel or moonstone scales',
+      'Swords, picks, axes, bows and pillows are now true 3D models, in your hand and on the hotbar',
+      'Fight over new islands: grass, flowers and vines, quilted beds with a teddy on the pillow, and market stalls run by a sleepy sheep',
+      'A new dusk sky with a moving sea of clouds, balloons and faraway windmills, plus real sun shadows on the Pretty setting']},
+    {date: '2026-12-21', version: '2.134', title: 'Blockstorm: new fighters, new guns and a soaked neon skyline', kind: 'feature',
+     cover: 'New fighters, guns and city', tags: ['Blockstorm'], items: [
+      'Fighters have real faces, hair, jackets, sneakers and knees that bend, and your picture on the menu is now your fighter in 3D',
+      'All 11 kinds of gun are rebuilt, from the Pocket Pop to the minigun with spinning barrels, and they shine in the light around you',
+      'Every rooftop is wet: neon, crates and signs reflect in the floor, and rain rings spread in the puddles',
+      'A new storm sky and a lit-up city with traffic far below the glass bridges',
+      'Same maps, same aim, same damage. Slower computers switch to a lighter look by themselves']},
+    {date: '2026-12-21', version: '2.133', title: 'New game: Long Hunt', kind: 'game',
+     games: ['Long Hunt:longhunt'], img: 'm/thumbs/longhunt.jpg', tags: ['Long Hunt', 'Sniper'], items: [
+      'One rifle, 20 hunts and four wild places: find the right animal, read the wind and make the shot.',
+      'Bullets drop and drift on the way, so use the marks in the scope, and hold your breath to steady it.',
+      'Herds run when they hear you, wolves go for the sheep, and a wounded buffalo comes for you.',
+      'Earn stars and money to open new places and fit a better barrel, scope and muffler.',
+      'Open Season gives you three minutes to set a score for the leaderboard.']},
+    {date: '2026-12-21', version: '2.132.1', title: 'ascoding11.com opens straight on the home page', kind: 'fix',
+     items: [
+      'No more showcase page first: ascoding11.com now takes you right to the home page, and old showcase links go there too.']},
+    {date: '2026-12-21', version: '2.132', title: 'Backrooms 1v1–4v4: real hazmat suits, a scarier Entity and a rebuilt Level 0', kind: 'feature',
+     cover: 'Rebuilt suits, guns and rooms', tags: ['Backrooms 1v1–4v4'], items: [
+      'No more box people: hazmat suits with a hood, visor, breathing hoses and air tanks, and knees that bend when you run',
+      'The Entity you practice against wears a torn black suit with a glowing slashed visor',
+      'Level 0 is rebuilt: pressed wallpaper, loop carpet, dropped ceilings, door frames, water stains and dark corners',
+      'Your builds are real plywood now, with frames, braces and knots, and every window you cut gets its own frame',
+      'Hits, builds, maps and ranked ratings work exactly as before']},
+    {date: '2026-12-21', version: '2.131', title: 'Updraft: a new climber and a rebuilt world, all 6,000 m of it', kind: 'feature',
+     cover: 'New look, street to star', tags: ['Updraft'], items: [
+      'Your climber has a real build now: face, hands, boots, and a rucksack with straps and a bedroll',
+      'All 16 zones are rebuilt: brick towers over shopfronts, cloth-bound books, grassy islands with real cliffs, space modules, ruins and brass gears',
+      'Look down: there\'s a whole city under you, then a sea of clouds, then a planet',
+      'Heat vents now blow columns of real-looking fire',
+      'Every jump, platform and record is exactly where you left it']},
+    {date: '2026-12-21', version: '2.130', title: 'Tumble Trials: stitched soft toys and floating islands', kind: 'feature',
+     cover: 'Redesigned characters', tags: ['Tumble Trials'], items: [
+      'Every contestant is now a stitched soft toy, and your pattern picks the animal: stripes get tiger ears and a tail, spots a cow, belly a rabbit, zigzag a dragon',
+      'All 23 rounds float among islands to match their mood, from windmills and palms to neon towers and giant sweets',
+      'Stands of toys cheer you on, with hot-air balloons overhead',
+      'Puffy arches, starred hammers, caged fans and a proper winners\' stage with trophies',
+      'The courses play exactly as before']},
+    {date: '2026-12-21', version: '2.129.1', title: 'Fastbreak and Blitzline boards always show their own lettering', kind: 'fix',
+     tags: ['Fastbreak', 'Blitzline'], items: [
+      'On a slow connection the arena boards and field lettering could come up in a plain font; they now switch to the right one as soon as it loads',
+      'Eleven games have new card pictures, including a dunk for Fastbreak and a catch under the lights for Blitzline']},
+    {date: '2026-12-21', version: '2.129', title: 'Turbo Trail: a new runner and five remade worlds', kind: 'feature',
+     cover: 'Five worlds, all remade!', tags: ['Turbo Trail'], items: [
+      'Meet the courier: a finned helmet, goggles, a backpack and a scarf that streams behind you, all in your colour',
+      'Candy Coast has giant cupcakes, donuts and swirly lollipops, and Neon City has glowing towers on both sides',
+      'Lava Forge has volcanoes and stone columns, Frost Peaks has icebergs, crystals and igloos, and Star Drift has ringed planets and drifting asteroids',
+      'The levels, medal times, your bests and your ghosts are exactly as they were']},
+    {date: '2026-12-21', version: '2.128', title: 'Spire: new climbers and ten remade hats', kind: 'feature',
+     cover: 'New climbers!', tags: ['Spire'], items: [
+      'Climbers now have real faces and real gear: a harness, a rope and a chalk bag, with a shirt in your color.',
+      'All ten hats are remade, from the jeweled crown to the horned Viking helmet and the spinning propeller cap.',
+      'Trusses are real steel towers you climb bar by bar.',
+      'The sky obby floats over rolling banks of cloud and rocky islands, and the tower stands among new hills and mountains.']},
+    {date: '2026-12-21', version: '2.127', title: 'Escapade: new characters with real faces', kind: 'feature',
+     cover: 'New characters!', tags: ['Escapade'], items: [
+      'The box people are gone. Escapers now have faces that blink, hoodies in your color, and elbows and knees that bend.',
+      'Every color is its own person, with a different look and hairstyle. Try a few!',
+      'Desks have drawers, fridges have doors, and the shark in Fish Tank finally looks like a shark.',
+      'Outside the walls: new trees, hills and snowy mountains.']},
+    {date: '2026-12-21', version: '2.126', title: 'The thing in the water has a new face', kind: 'feature',
+     cover: 'New monster, new swimmers', tags: ['Dark Splash'], items: [
+      'The monster is rebuilt from the bones up: ribs, a knobbly spine, long hands that trail in the water and far too many teeth.',
+      'Swimmers are real people now, in wetsuits, caps and goggles in your colour, and they creep, wade, jump and land like it.',
+      'Look out for new ladders, valves, lifebuoys and rusty pipes, all wet and shining under the few lights that still work.',
+      'It hunts exactly as before, so stay quiet.']},
+    {date: '2026-12-21', version: '2.125', title: 'New karts, new drivers, rebuilt arenas', kind: 'feature',
+     cover: 'New karts and arenas', tags: ['Rumble Karts'], items: [
+      'Every kart is a proper go-kart now, with a finned engine, twin exhausts, a rear wing and a driver gripping the wheel',
+      'Wyoming Wesley got a full makeover: shaggy hump, curved horns and a very angry stare',
+      'Plank crates, ice crystals, block-built igloos and a volcano with lava running down its side',
+      'Rockets, mines, boomerangs and ? boxes are redrawn too, and everything still hits exactly the same']},
+    {date: '2026-12-21', version: '2.124', title: 'Every car on the grid is new', kind: 'feature',
+     cover: 'Redesigned race cars', tags: ['Slipstream'], items: [
+      'Curved bodywork, layered front wings, a halo over the cockpit and real suspension arms on all 22 cars',
+      'The paint and carbon catch the light of each circuit, from desert sun to night-race floodlights',
+      'In the cockpit view you now hold a proper racing wheel with a screen, buttons and gloves',
+      'Same speed, same handling, same lap times to beat']},
+    {date: '2026-12-21', version: '2.123', title: 'Comet, Viper and Brick are all new', kind: 'feature',
+     cover: 'Three redesigned cars', tags: ['Boostball'], items: [
+      'Comet is now a sleek coupe, Viper a low supercar with a tall wing, and Brick a chunky off-roader with a light bar and a bull bar',
+      'All three have a rocket at the back, and your boost flame shoots right out of it',
+      'New five-spoke wheels in your accent colour, plus doors, mirrors, lights and windows all round',
+      'Same hitbox, same speed, same handling: they only look different']},
+    {date: '2026-12-21', version: '2.122', title: 'Rampline: new cars and scenery', kind: 'feature',
+     cover: 'Redesigned cars and tracks', tags: ['Rampline'], items: [
+      'All three cars are rebuilt: Pebble is a proper little hatchback, Dart a winged hypercar, and Hopper an open buggy with a roll cage, big springs and a driver in a helmet',
+      'Your paint, stripes, two-tone and rims all carry over, and the paint now shines',
+      'New pine trees, boulders, ridged hills and puffy clouds on every track, with snow on the pines in Snowy pass',
+      'The driving is exactly the same, so every best time and ghost still counts']},
+    {date: '2026-12-21', version: '2.121', title: 'Pitchside: new players and packed stands', kind: 'feature',
+     cover: 'New players, packed stands', tags: ['Pitchside'], items: [
+      'All six clubs get redrawn players in proper soccer kit: a pattern for each club, a crest, numbers, long socks and bright boots.',
+      'Keepers wear gloves, crouch ready on their line and get both hands to the ball when they dive.',
+      'Throw-ins are taken from over the head, and strikes, slides, headers and celebrations all move better.',
+      'Thousands of fans fill two-tier stands and jump up when you score.']},
+    {date: '2026-12-21', version: '2.120', title: 'Blitzline: new players and a full stadium', kind: 'feature',
+     cover: 'New players, packed stadium', tags: ['Blitzline'], items: [
+      'Every player now wears real football kit: shoulder pads, a face mask, cleats and a helmet painted with the team\'s own badge.',
+      'Quarterbacks drop back with the ball by their ear, receivers\' hands go to the ball, and linemen lock onto each other\'s pads.',
+      'Two decks of fans all the way round the field stand up and wave after a big play.',
+      'Benches, teammates and staff line both sidelines in team colors.']},
+    {date: '2026-12-21', version: '2.119', title: 'Fastbreak: new players and a packed arena', kind: 'feature',
+     cover: 'New players, packed arena', tags: ['Fastbreak'], items: [
+      'Every player looks like a real person now, with their own face, hair, number and team kit.',
+      'New moves: a low guard stance, crossover dribbles, jump shots with a follow-through, and one-handed dunks.',
+      'The stands are full of fans who jump up when you score.',
+      'New hoops, glass backboards, rails and scrolling light boards all the way round the court.']},
+    {date: '2026-12-21', version: '2.118', title: 'Deepword: 300,000 more answers count', kind: 'feature',
+     cover: 'Even more answers', tags: ['Deepword'], items: [
+      'Over 300,000 more right answers across 560 prompts, from rare sports and salad dressings to rainforest animals.',
+      '421 prompts now take 1,500 or more answers, so your deep cuts are far more likely to count.',
+      'New answers are rare picks, so they score as deep dives.']},
+    {date: '2026-12-21', version: '2.117.2', title: 'Boostball: a little sharper, a little less bright', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'On Pretty graphics the picture is a touch sharper: the edges of cars, the grass and the banners are crisper.',
+      'The whole stadium is slightly less bright, on Fast graphics too.']},
+    {date: '2026-12-20', version: '2.117.1', title: 'Our games can now show up in Google search', kind: 'fix',
+     items: [
+      'Search for a game\'s name on Google and you can open it straight from the results.']},
+    {date: '2026-12-17', version: '2.117', title: 'Bed Battles: classic block textures', kind: 'feature',
+     cover: 'Classic block look', tags: ['Bed Battles'], items: [
+      'Every block has a new natural texture: green grass, brown dirt, grey stone, wooden planks, red bricks, dark basalt, leafy trees and woolly team felt.',
+      'Swords, picks and axes now come in wood, stone grey, steel and moon colours on dark wooden handles.']},
+    {date: '2026-12-17', version: '2.116.2', title: 'App icon: bigger logo', kind: 'fix',
+     items: [
+      'The tiger and bird logo is bigger on the app icon, so it\'s easier to spot on your home screen.']},
+    {date: '2026-12-17', version: '2.116.1', title: 'App icon: logo centred', kind: 'fix',
+     items: [
+      'The tiger and bird logo now sits in the middle of the app icon on your home screen instead of leaning left.']},
+    {date: '2026-12-17', version: '2.116', title: 'Golf Tour: Wardrobe and better hands', kind: 'feature',
+     cover: 'New golf outfits', tags: ['Golf Tour'], items: [
+      'Open Wardrobe from the title screen to dress your golfer.',
+      'Five hats: cap, visor, bucket hat, flat cap or none.',
+      'Five tops: polo, quarter-zip, windbreaker, sweater vest and a champion\'s green blazer.',
+      'Pick colours for your hat, top, shirt and trousers, or start from six ready-made looks.',
+      'Your golfer\'s hands now wrap round the grip properly.']},
+    {date: '2026-12-17', version: '2.115.1', title: 'Golf Tour: greens stay out of the water', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Ponds no longer run into the greens, so no pin sits at the water\'s edge (Peachwood Glen\'s 3rd most of all).',
+      'Water is smooth again, without the flickering blocks.',
+      'Rough now wraps all the way round every green.',
+      'The golfer no longer gets stuck in the follow-through after a quick shot.']},
+    {date: '2026-12-17', version: '2.115', title: 'Parties can play every game, with a search, and one-page swipes', kind: 'feature',
+     items: [
+      'Party leaders can pick any game in the Back Room now, solo games and daily puzzles included.',
+      'Scribble Live and Golf Tour join one room together, like the other online games.',
+      'A search box over Pick a game and the vote finds a game as you type.',
+      'The games search sticks right above the game types while you scroll.',
+      'Swiping between game types turns one page at a time again, with the tabs sliding along.']},
+    {date: '2026-12-17', version: '2.114', title: 'Golf Tour: up to 8 players on one device, and a smoother, greener course', kind: 'feature',
+     cover: 'Local multiplayer added', tags: ['Golf Tour'], items: [
+      'Play with up to 8 friends on one computer or phone: everyone tees off in turn, then whoever is farthest from the hole plays next.',
+      'Each player gets their own colour, shirt, ball on the course and row on the scorecard, with a live leaderboard.',
+      'Balls fly through leaves and bushes now, slowing down a little instead of stopping dead.',
+      'Smoother play: aiming no longer slows the game down, and trees out of view are no longer drawn.',
+      'Forests and scrub now stretch past every hole, the turf looks like real grass, and tees sit on a collar of rough.']},
+    {date: '2026-12-17', version: '2.113.3', title: 'Smoother swiping between game types', kind: 'fix',
+     items: [
+      'Swiping between game types is smooth now: the next type slides in beside your finger, even halfway down a list.',
+      'Scrolling up and down no longer stutters, and the next type\'s games are loaded before you get there.']},
+    {date: '2026-12-17', version: '2.113.2', title: 'Tab icon: no black box, bigger logo', kind: 'fix',
+     items: [
+      'The tiger and bird in your browser tab now sit on a clear background and fill the whole icon.']},
+    {date: '2026-12-17', version: '2.113.1', title: 'Battle Royale: rocks and trees block you where you see them', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Rocks and boulders now stop you at their real edge, not at an invisible box around them. No more getting stuck under an overhang or sinking into a rock\'s side.',
+      'Rocks you can see a way up are now climbable: jump from ledge to ledge to get on top.',
+      'Shots stop where they hit the rock, not at its invisible corners.',
+      'Tree trunks block you at the bark, not a hand\'s width before it.']},
+    {date: '2026-12-17', version: '2.113', title: 'Swipe between game types and see both at once', kind: 'feature',
+     items: [
+      'Swiping between game types now slides the next type\'s games in right beside the ones you\'re on, so you can see both while you swipe.']},
+    {date: '2026-12-17', version: '2.112.2', title: 'The app is now called ASCoding', kind: 'fix',
+     items: [
+      'Installing the site as an app now names it ASCoding on your home screen, dock and app list.']},
+    {date: '2026-12-17', version: '2.112.1', title: 'New ASCoding icon', kind: 'fix',
+     items: [
+      'The tab icon and the installed app icon are now the new tiger and bird logo.',
+      'The installed app opens on a black background.']},
+    {date: '2026-12-17', version: '2.112', title: 'Golf Tour: upgrades and online matches', kind: 'feature',
+     cover: 'Level up, play friends', tags: ['Golf Tour'], items: [
+      'Earn XP on every hole, with more for birdies, eagles, full rounds and harder difficulty.',
+      'Spend it on Power, Accuracy (a slower swing meter), Spin control, Recovery and four club sets, from Stock to Legend.',
+      'Prices climb with every upgrade you own, so you\'ll have to choose what your game needs.',
+      'Play online: everyone in a room plays the same holes and wind, with a live leaderboard.',
+      'The host picks Own stats or Even field, where upgrades are off for everyone.']},
+    {date: '2026-12-17', version: '2.111', title: 'Leaderboards: Ranked, Unranked and Total boards', kind: 'feature',
+     tags: ['Leaderboards'], items: [
+      'Every score board has a new filter: Ranked, Unranked or Total.',
+      'Unranked play now keeps its own scores, so practice shows up on the Unranked boards from today.',
+      'Total puts ranked and unranked together: counts add up, bests take the better one.',
+      'If another player\'s Ranked choice makes your match ranked, its wins and kills count as ranked too, not just your rating.',
+      'Badges, tiers and miles still go by the Ranked boards.']},
+    {date: '2026-12-17', version: '2.110', title: 'Search finds games even with typos', kind: 'feature',
+     items: [
+      'The game search now understands typos: "slipstrem", "shoter" or "suduko" still find the right game.',
+      'Search by what a game is, not just its name: try "fps", "sports", "obby", "scary" or "chess".']},
+    {date: '2026-12-17', version: '2.109', title: 'Swipe between game types', kind: 'feature',
+     items: [
+      'On a phone, swipe sideways on the games to jump to the next game type, and the tab bar follows your finger.',
+      'The tab bar now stays at the top while you scroll down, so you can switch types from anywhere.']},
+    {date: '2026-12-17', version: '2.108', title: 'Scribble Live: smooth drawing, start to finish', kind: 'feature',
+     cover: 'Smoother drawing', tags: ['Scribble Live', 'Drawing', 'Online'], items: [
+      'Your pen keeps up with your finger all turn: big, detailed pictures no longer slow down as they fill the page.',
+      'Drawing now does about four times less work, so older phones and school laptops stay smooth too.',
+      'Everyone watching still sees exactly the same picture, pixel for pixel.',
+      'Play a round with 2 to 12 friends at ascoding11.com/sketchy.']},
+    {date: '2026-12-17', version: '2.107', title: 'Golf Tour: sharper detail everywhere', kind: 'feature',
+     cover: 'Rebuilt in detail', tags: ['Golf Tour', 'Graphics'], items: [
+      'A new golfer: a real face, a knit polo with collar and buttons, creased trousers, saddle shoes and hands that grip the club.',
+      'Trees rebuilt with bark, curved trunks, roots and layered boughs, and they sway in the wind.',
+      'Up close the ground has blades of grass, grains of sand, gravel and pine straw.',
+      'Bunkers have a turf lip and shade inside, so they look like real hollows.',
+      'A cloth flag with the hole number ripples in the wind over a proper white cup.',
+      'Every tee has a painted hole sign, a bench and its course\'s own markers. Fairways get 100, 150 and 200 posts and bunkers get rakes.',
+      'Mountains show ridges, mesas show worn cliffs, and the Gullcrest lodge has lit windows, verandas and chimneys.',
+      'On computers at High graphics, a soft glow and a little sharpening finish the picture.']},
+    {date: '2026-12-17', version: '2.106.2', title: 'One Ranked player now makes the match ranked in every rated game', kind: 'fix',
+     tags: ['Ranked'], items: [
+      'If you chose Unranked and someone else in your online match chose Ranked, your rating now moves too. It used to work this way only in Boostball.',
+      'It covers every game with a ranked rating, from Rumble Karts and Driftfall to Sky Duel, Lokop and Shell Crackers. In team games a Ranked teammate counts as well.',
+      'The game tells you when it happens: "Ranked match: another player chose Ranked".',
+      'A match where everyone chose Unranked still changes nothing.']},
+    {date: '2026-12-17', version: '2.106.1', title: 'Boostball: smoother goal explosions', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The first goal of a match no longer makes the game hitch: every goal explosion is drawn ahead of time.',
+      'Goal explosions shrink and fade away at the end instead of popping out of sight.',
+      'The Captains\' Sandworm now moves smoothly the whole way, and Doomfire\'s sorcerer king is a real 3D figure that rises, catches lightning and burns away.']},
+    {date: '2026-12-16', version: '2.106', title: 'Pitchside: real kits, a TV camera and sharper passing', kind: 'feature',
+     cover: 'Closer to the action', tags: ['Pitchside'], items: [
+      'Players get proper builds, printed kits with numbers, faces and hairstyles.',
+      'A new TV camera sits lower and closer; press C for the wide view.',
+      'Passes are zippier and the computer finds teammates more often.',
+      'The crowd looks like real fans, and a washed-out pitch glitch is gone.']},
+    {date: '2026-12-16', version: '2.105.5', title: 'Boostball: one Ranked player makes the match ranked', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'If one player picks Ranked and another picks Unranked, the match now counts as ranked for both.',
+      'Playing on Unranked? The game tells you when a match is ranked.',
+      'Matches where everyone picked Unranked still count for nothing.']},
+    {date: '2026-12-16', version: '2.105.4', title: 'Online games: less lag after a Wi-Fi hiccup', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Rimshot: after a Wi-Fi hiccup the guest\'s moves are back on time in about 3 seconds, where they could stay a third of a second late for 20.',
+      'Every online game: other players are no longer shown further in the past for several seconds after one hiccup.',
+      'Rimshot: Play in room no longer fails when part of the game didn\'t load on bad Wi-Fi.']},
+    {date: '2026-12-16', version: '2.105.3', title: 'Boostball: bumps land every time', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Cars now bump exactly where they touch: nose, tail and corners, with no more bumps from a car that only passed close by.',
+      'Online, a car you ram is always shoved, even on slow Wi-Fi.']},
+    {date: '2026-12-16', version: '2.105.2', title: 'Leaf Sweep: Millbrook points you to the net holding the last leaves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'When a garden\'s last leaves have floated into a net, the garden panel now names that net and says to empty it, instead of saying they are in your sack.']},
+    {date: '2026-12-16', version: '2.105.1', title: 'Boostball: no Elo lost when you join a losing match', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Dropped into a match with your team already behind? Lose it and your Elo stays put.',
+      'Turn it around and win, and you still gain Elo as usual.']},
+    {date: '2026-12-16', version: '2.105', title: 'New Games pages for 40 of our games', kind: 'feature',
+     items: [
+      'ascoding11.com/play lists 40 games, each with how to play, controls and tips.',
+      'Share a game\'s page with a friend and they can start playing from there.']},
+    {date: '2026-12-16', version: '2.104.1', title: 'Rimshot: much less lag online', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Online matches now run through our own game server, so moves arrive much faster.',
+      'Your baller moves the moment you press a key, even when you\'re not the host.']},
+    {date: '2026-12-16', version: '2.104', title: 'Rimshot: redrawn players', kind: 'feature',
+     cover: 'Redesigned players', tags: ['Rimshot'], items: [
+      'Every baller and hero is redrawn, your own player too: shaped arms and legs, real jerseys, roomy shorts and high-top sneakers.',
+      'New faces in profile that blink, shout and get dizzy, with beards, high-tops, mohawks and caps.',
+      'Heroes wear real supersuits: gloves, tall boots, glowing seams, a belt buckle, masks with white lenses and capes that fly out behind.',
+      'Clean outlines and cartoon shading on everyone, and slower computers switch to flat shading on their own to stay smooth.']},
+    {date: '2026-12-16', version: '2.103', title: 'Smash Dudes: every fighter redrawn in more detail', kind: 'feature',
+     cover: 'Sharper, detailed fighters', tags: ['Smash Dudes'], items: [
+      'Faces in full: eyes that narrow when they attack, brows, noses and mouths, with Fang, Granite, Sprocket and Rime getting new masks, brows and helmets.',
+      'New gear on everyone: gloves, wraps, knee pads, belts, boots with soles, and armour that fits each fighter.',
+      'Blaze gets a headband and embers, Granite a lava heart and rock spikes, Zephyr a ponytail and a knotted sash, and Fang a tail tuft and fangs.',
+      'Lumen gets bell sleeves and a crystal staff, Sprocket twin fuel tanks, Volt a glowing power pack, and Rime ice armour, a frosted cape and frosty breath.',
+      'Slow computers skip the finest bits by themselves, so the game stays smooth.']},
+    {date: '2026-12-16', version: '2.102.2', title: 'Bed Battles: cleaner stone, pixel bow and pillow', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Stone and basalt are redrawn by hand, felt edges are softer and bark is easier to see.',
+      'The bow and feather pillow are pixel art in your hand too, and drawing the bow pulls the string back with the arrow on it.',
+      'On a phone held upright you can now see what you\'re holding.']},
+    {date: '2026-12-16', version: '2.102.1', title: 'Boostball: Doomfire turns green', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The Captains\' Doomfire goal explosion is now emerald green, and an iron-masked sorcerer king rises in the smoke with energy crackling between his hands.']},
+    {date: '2026-12-15', version: '2.102', title: 'Rimshot: six superheroes and three new courts', kind: 'feature',
+     cover: 'Superheroes hit the court', tags: ['Rimshot'], items: [
+      'Six new superheroes join the nine ballers, each with a power you fire off with a full Heat meter.',
+      'Voltrex speeds up, Skyburst gets rocket hops, Lodestar pulls the ball in, Glacier freezes you in place, Cinder throws a fireball no one can block and Bulwark puts up a force field.',
+      'Three new courts: a Blacktop under street lamps, a Skyline rooftop at night and the neon Hero HQ.',
+      'Sharper look all round, with glowing courts, capes, masks and power effects, and a bigger character select.',
+      'Heroes work against the bot, with a friend on one keyboard and online.']},
+    {date: '2026-12-15', version: '2.101', title: 'Bed Battles: new pixel-art blocks and gear, every click counts', kind: 'feature',
+     cover: 'Fresh pixel-art look', tags: ['Bed Battles'], items: [
+      'Every block is redrawn as crisp pixel art: grass, soil, stone, bricks, planks, basalt, blossom and team felt with clean edges.',
+      'Swords, picks, axes, shears and the rest are new pixel-art items, held in 3D and shown in the hotbar and shop.',
+      'Fast clicking works: every click swings straight away, even at 15–20 clicks a second.']},
+    {date: '2026-12-15', version: '2.100', title: 'Bed Battles: faster fights, bows and a feather pillow', kind: 'feature',
+     cover: 'Bows and knockback combos', tags: ['Bed Battles'], items: [
+      'Every click swings now: time your hits to land the moment they can be hurt again.',
+      'Hits pop people up and back, so you can chain combos and knock them off bridges.',
+      'Sprint hits knock much harder: let go of forward and press it again between hits to keep them coming.',
+      'New at the stall: a bow to pick people off bridges, and a feather pillow that sends them flying.',
+      'Bots fight back harder: they sprint in, jump for critical hits and shoot from range.']},
+    {date: '2026-12-15', version: '2.99.3', title: 'Rimshot: fairer custom players, new pictures', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Players you build can now have up to 4 in a skill, and speed plus jump can add up to 6 at most, so no build beats the whole roster any more.',
+      'Nav, Otis and Pip each moved a point or two so they keep up with the rest.',
+      'New pictures of the all-male roster, and the creator fits better on small phones and iPads.']},
+    {date: '2026-12-15', version: '2.99.2', title: 'Bed Battles: smarter bots and a sunrise finish', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Bots no longer freeze when an enemy is across a gap they can\'t bridge.',
+      'Once the beds are gone, bots hunt down the last sleepers instead of wandering.',
+      'Sunrise at 12:00 ends every match: the team with the most sleepers left wins.']},
+    {date: '2026-12-15', version: '2.99.1', title: 'Leaf Sweep: no more getting stuck short of acorns', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Cleared every open garden but can\'t afford the next gate? It now opens for you, in every story.',
+      'Saves that were already stuck are let through a moment after loading.']},
+    {date: '2026-12-15', version: '2.99', title: 'Rimshot: create your own player', kind: 'feature',
+     cover: 'Build your own player', tags: ['Rimshot'], items: [
+      'Create player: pick a name, skin, hair, beard, kit colours and number, then spread 20 skill points across speed, jump, shooting, handles, defence and physicality.',
+      'Every baller now has exactly 20 skill points, so the roster is evenly matched on paper; a few ratings moved by a point to get there.',
+      'The whole roster is men now: Juno, Mara and Rosa are now Jax, Marco and Ross.',
+      'Nav is no longer a joke pick: still slow and earthbound, but he can shoot and defend.',
+      'Your player is saved in this browser and works against the bot, in 2 Players, in Practice and online.']},
+    {date: '2026-12-15', version: '2.98.1', title: 'Flip Rider: inspired by Lucas Goldberg', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'The Flip Rider menu now credits Lucas Goldberg, who inspired the game.']},
+    {date: '2026-12-15', version: '2.98', title: 'Golf Tour: two new courses and a new look', kind: 'feature',
+     cover: 'Two new courses', tags: ['Golf Tour'], items: [
+      'Gullcrest Bluffs: 18 holes along the top of the sea cliffs, with wind-bent cypress, the ocean in play and a lodge on the headland.',
+      'Peachwood Glen: 18 holes between towering pines, with azaleas and dogwood in bloom, white sand and still ponds.',
+      'Every tree, bush and cactus is rebuilt with real leaves, needles and flowers.',
+      'Redrock Canyon gets a sunset sky with pink clouds, sagebrush, ocotillo, prickly pear and palo verde.',
+      'A new golfer with a full swing: knees, hips, shoulders and wrists all turn.']},
+    {date: '2026-12-15', version: '2.97.1', title: 'Boostball: two new goal explosions for the Captains', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The site\'s two owners now have their own goal explosions: Sandworm, where a sandstorm rolls in and a giant sandworm bursts out of the pitch to swallow the ball, and Doomfire, with burning runes, lightning and a blast of red fire.',
+      'Everyone in the match sees them when an owner scores; nobody else can wear them.']},
+    {date: '2026-12-15', version: '2.97', title: 'Halfsky: back, easier and cleaner', kind: 'feature',
+     cover: 'Back and easier', tags: ['Halfsky'], items: [
+      'Halfsky is back on the Back Room page and the phone page.',
+      'Every level now opens with a longer run-up and one lane at a time.',
+      'Crystals and gap edges are more forgiving, and a slightly late press still jumps.',
+      'The tightest jumps got more room, and Endless speeds up more slowly.',
+      'A calmer sky, a slimmer progress bar and a menu that fits a phone held sideways.']},
+    {date: '2026-12-15', version: '2.96', title: 'Rimshot: catch fire, new Shootout and a sharper arena', kind: 'feature',
+     cover: 'Catch fire!', tags: ['Rimshot'], items: [
+      'Make three in a row and you catch fire: burning sneakers, a flaming ball and a net that bursts into flames.',
+      'New Shootout under Practice: 60 seconds of jump shots, with every 5th ball a money ball worth double.',
+      'Shots leave a trail, green after a perfect release, and the net snaps back on a swish.',
+      'The Gym has a big screen over the court and a shiny floor that mirrors the players.',
+      'A swish, a rim-in and a bank shot each sound different now.']},
+    {date: '2026-12-15', version: '2.95', title: 'Bed Battles: sprinting, sneaking and faster building', kind: 'feature',
+     cover: 'Faster bridging and building', tags: ['Bed Battles'], items: [
+      'Sprint with R or a double tap forward, and sneak with Shift to lean over edges without falling off.',
+      'Blocks now go on the face you\'re looking at, so you can bridge backwards off an edge like a pro.',
+      'New shears and axes: felt, planks, bricks and basalt each break fastest with the right tool.',
+      'Hit while falling for a critical hit, sprint into a hit to knock harder, and long falls hurt.',
+      'On phones, push the stick all the way to sprint and tap the new Sneak button. Keys can be changed in Controls.']},
+    {date: '2026-12-15', version: '2.94', title: 'New Archive tab: every game we took off the lists', kind: 'feature',
+     tags: ['Archive'], items: [
+      'A new Archive tab at the end of the game types lists every game we took off the lists, grouped by type.',
+      'It\'s a short list with small pictures that scrolls in its own box, so the page stays short.',
+      'Tap Play to open any of them, with your saved progress still there. Game search finds them too.']},
+    {date: '2026-12-15', version: '2.93', title: 'Smash Dudes: grabs and throws', kind: 'feature',
+     cover: 'New grab and throws', tags: ['Smash Dudes'], items: [
+      'Grab has its own button now (U, a touch button, or a gamepad\'s left trigger), and it goes straight through shields.',
+      'Every throw has its own move: shove them forward, swing them over your head, launch them up or slam them into the floor.',
+      'Pummel while you hold on, and mash to break free; a dial shows how long the hold has left.',
+      'Computer players now grab anyone who hides behind a shield.']},
+    {date: '2026-12-15', version: '2.92', title: 'Forkful: back on the lists, with a cleaner look', kind: 'feature',
+     cover: 'Back and cleaner', tags: ['Forkful', 'Daily puzzles', 'Chess'], items: [
+      'Forkful\'s daily chess puzzle is back on the Back Room page, the phone page and Daily Puzzles, and your old streak and practice rating carry on where they left off.',
+      'A cleaner board and panel: the goal in big letters, smoother moves, and a wrong move slides back instead of jumping.',
+      'When you finish, the result sits right under the goal: one square per move, your slips and your time, or your rating change in Practice.']},
+    {date: '2026-12-15', version: '2.91', title: 'Poopdle is back, tidied up', kind: 'feature',
+     cover: 'Back and cleaner', tags: ['Poopdle'], items: [
+      'Poopdle, the daily word ladder to POOP, is back on the Back Room page, the phone page and Daily Puzzles.',
+      'A cleaner word list: no gross or unkind words, and nicer start words every day.',
+      'The Leaderboard is a trophy in the top bar, and the game fits properly with your phone sideways.',
+      'Letters pop in as you type, and the goal does a little wave when you get there.',
+      'Your old Poopdle stats are still there.']},
+    {date: '2026-12-15', version: '2.90', title: 'Trivium: a new Basketball category', kind: 'feature',
+     cover: 'New basketball category', tags: ['Trivium'], items: [
+      'Trivium has a Basketball category with 159 new questions on the NBA, WNBA, college hoops, the Olympics, the rules and the game\'s history.',
+      'Pick it in Quick play or for a live contest, and it turns up in Survival and Blitz too.',
+      'Every answer comes with a fact, from Wilt Chamberlain\'s 100-point night to the first WNBA dunk.']},
+    {date: '2026-12-15', version: '2.89.1', title: 'Search finds games by their old names', kind: 'fix',
+     items: [
+      'Search a game\'s old name, like Kerfuffle, Driftfall or Chromeline, and it shows the game, with a note saying what it\'s called now.']},
+    {date: '2026-12-15', version: '2.89', title: 'Pitchside: new look and smoother players', kind: 'feature',
+     cover: 'Sharper, smoother matches', tags: ['Pitchside'], items: [
+      'Players now run, tackle, slide, dive and celebrate with fully jointed bodies.',
+      'A white ring shows who your next pass goes to, and your player\'s number stays on screen.',
+      'A key guide in the corner shows the controls for what you\'re doing (H hides it).',
+      'New sky, sharper grass, bigger stands and a close-up on every goal scorer.']},
+    {date: '2026-12-15', version: '2.88', title: 'Deepword: way more answers count', kind: 'feature',
+     cover: 'Thousands more answers', tags: ['Deepword'], items: [
+      'Nearly 200,000 new answers across hundreds of questions, so more of your picks count.',
+      'Over 470 questions now take 800 or more answers, from vegetables to scientists to film jobs.',
+      'Rare varieties, regional names and lesser-known picks now count, and most score deep.']},
+    {date: '2026-12-15', version: '2.87', title: 'Golf Tour: three courses repainted', kind: 'feature',
+     cover: 'Gorgeous new views', tags: ['Golf Tour', 'Graphics'], items: [
+      'Every course has its own time of day: a gold afternoon by the sea at Saltmere, a clear morning under snow peaks at Pinecrown and the hour before sunset at Redrock.',
+      'Far hills, mountains and mesas fade into haze, so each hole has a real view behind it.',
+      'Fairways are mown in a diamond cross-cut, with striped greens and tees.',
+      'Fuller trees, finer grass, layered red cliffs, a lighthouse off Saltmere and water that glitters towards the sun.',
+      'A new golfer, with a long shadow that follows the swing.']},
+    {date: '2026-12-15', version: '2.86.1', title: 'WWII: Frontline: cars you can climb on, and shots that hit what you aim at', kind: 'fix',
+     tags: ['WWII: Frontline', 'Midnight Ops'], items: [
+      'Shots at a car, a lorry or a crate now hit the metal or wood itself, not an invisible wall around it.',
+      'Rounds that clear a bonnet, or go through a burnt-out car\'s empty windows, carry on through.',
+      'Jump up onto a staff car\'s body or a wrecked car\'s bonnet and fight from up there.',
+      'Huts, tents, walls and vehicles standing at an angle now stop you at their real edges.']},
+    {date: '2026-12-15', version: '2.86', title: 'Pitchside: eleven-a-side soccer', kind: 'game',
+     games: ['Pitchside'], img: 'm/thumbs/pitchside.jpg', tags: ['Pitchside', 'Soccer'], items: [
+      'Pitchside is here: eleven-a-side soccer against the computer, filmed from the TV camera.',
+      'Pass, play a through ball, whip in a cross and power up a shot to pick your corner.',
+      'Keepers dive, catch and parry, and the ball rattles off the posts.',
+      'Six clubs, three difficulty levels and 2, 4 or 6 minute halves, on a keyboard or a phone.']},
+    {date: '2026-12-15', version: '2.85', title: 'Blitzline: new players, new stadium, tougher defense', kind: 'feature',
+     cover: 'Rebuilt and tougher', tags: ['Blitzline'], items: [
+      'Players are rebuilt with real joints: they crouch in stance, pump their arms, throw over the top, reach for catches, dive and go down the way they\'re hit.',
+      'Score and the stadium erupts: the scorer leaps, the camera moves in and fireworks go off over the posts.',
+      'The field is easy to read: team-colour end zones, orange pylons, a thick goal line that lights up as you close in, and a sideline that glows red before you step out.',
+      'Pro and All-Star are harder: faster defenders, surer tackles, tighter coverage, and jukes that don\'t always work.']},
+    {date: '2026-12-15', version: '2.84.2', title: 'Game ideas box is easier to read', kind: 'fix',
+     items: [
+      'The game ideas box under the games now has a solid background like the game cards, so it\'s easy to read over any theme.']},
+    {date: '2026-12-15', version: '2.84.1', title: 'Describe your game idea', kind: 'fix',
+     items: [
+      'When you ask us to make a game, there\'s now a box to describe it: how you play it and what makes it fun.']},
+    {date: '2026-12-15', version: '2.84', title: 'Two new looks: Doomsday and Dune Sea', kind: 'feature',
+     cover: 'Make your choice', img: 'looks.jpg', tags: ['Doomsday', 'Dune Sea'], theme: true, items: [
+      'Pick Doomsday for a storm-lit green citadel, or Dune Sea for drifting sand and a sandworm rising from the dunes.',
+      'Your buttons turn green or brown to match, and a countdown next to the title ticks down to release night.',
+      'Doomsday cards glow green, and Dune Sea leaves a layer of sand on every card.',
+      'Change your pick or go back to Basic any time with 🎨 at the bottom of the page. Both looks run until Sunday night.']},
+    {date: '2026-12-14', version: '2.83.3', title: 'Puffer Party: a new picture on its card', kind: 'fix',
+     img: 'm/thumbs/puffer-party.jpg', tags: ['Puffer Party'], items: [
+      'Puffer Party\'s card now shows its new Deepword pixel look: the big pixel pufferfish, the pixel fish around it and a Sea creatures round.']},
+    {date: '2026-12-14', version: '2.83.2', title: 'Rampline: no more getting caught on the track', kind: 'fix',
+     cover: 'No more glitches', tags: ['Rampline'], items: [
+      'Rampline: the lip of a kicker, a big ramp or a gap no longer catches a fast car and stops it dead, or kicks it up as it takes off.',
+      'Land a little short and you land on the road instead of bouncing back off its edge.',
+      'Come out of a loop, a wall ride or a gap close to the edge and the start of the barrier ahead nudges you back onto the road, instead of stopping you or throwing you across it.',
+      'Your car keeps its grip at the edge of a road with no barriers while its wheels are still on it, and a slow car slides down a loop\'s wall instead of hanging there.',
+      'Your best times, ghosts and the boards all still count: runs from before replay exactly as they were driven.']},
+    {date: '2026-12-14', version: '2.83.1', title: 'Scribble Live: smoother drawing on phones', kind: 'fix',
+     cover: 'Smoother on phones', tags: ['Scribble Live'], items: [
+      'Drawing with your phone held sideways, undo and clear no longer hide under the chat: the tools now sit in a column next to the picture.',
+      'Quick taps on the colours and tools always count on an iPhone, instead of being taken as a zoom.',
+      'If the artist leaves mid-turn, everyone still sees what the word was.',
+      'Rejoin after guessing the word and you still know it.',
+      'A message held back for being too fast stays in the box, so you can send it again.',
+      'Invite links now go through the home page, like the other games.']},
+    {date: '2026-12-14', version: '2.83', title: 'Puffer Party joins Deepword', kind: 'feature',
+     cover: 'Hundreds of new categories', tags: ['Puffer Party', 'Deepword'], items: [
+      'Puffer Party now uses Deepword\'s questions: hundreds of new categories, from word puzzles to topics you\'ve seen in Deepword.',
+      'Answers are checked the way Deepword checks them, with the same spellings and near misses.',
+      'Every answer you give shows how deep it is, from Shallows to Abyss, and the results show each player\'s deepest answer.',
+      'A new pixel-art look to match Deepword, with pixel fish for every player and an air bar for the timer.',
+      'Deepword\'s menu has a Puffer Party button, and Back takes you straight back to Deepword.']},
+    {date: '2026-12-14', version: '2.82', title: 'A New tab with the ten newest games', kind: 'feature',
+     items: [
+      'A New tab sits right after Favorites: the ten newest games, the latest first.',
+      'It updates by itself whenever a new game comes out, on computers and on the phone page.',
+      'Star a game or press Play right from the tab, just like in the other tabs.']},
+    {date: '2026-12-14', version: '2.81', title: 'Tumble Trials: a cleaner look', kind: 'feature',
+     cover: 'A cleaner look', tags: ['Tumble Trials'], items: [
+      'The slime under every course is now a calm, deeper colour that fades softly into the horizon, instead of a bright, busy sheet.',
+      'Softer lighting keeps bright floors and beans from washing out to flat white.',
+      'Fewer floating props in the sky, and the far ones blend into the haze.',
+      'Name tags fade out with distance, so a crowd of beans is easier to read.']},
+    {date: '2026-12-14', version: '2.80', title: 'New names for fourteen games', kind: 'feature',
+     cover: 'New game names', tags: ['Back Room', 'Names'], items: [
+      'Fourteen games have new names that say what they are. Your saved progress, skins, scores and invite links all carry over.',
+      'Sketchy is now called Scribble Live.',
+      'Driftfall is now called Battle Royale.',
+      'Odd One Out is now called Props vs Hunters.',
+      'Blackwade is now called Dark Splash.',
+      'Coil is now called Slither Snake.',
+      'Pulsebox is now called Geometry Run.',
+      'Lanternhold is now called Tower Defense.',
+      'Bunkfall is now called Bed Battles.',
+      'Tread Duel is now called Tank Duel.',
+      'Ringout is now called Sumo Duel.',
+      'Fairwild is now called Golf Tour.',
+      'Putterby is now called Putt Putt.',
+      'Overdrop is now called Sloped.',
+      'Chromeline is now called Flip Rider.',
+      'Typing the old name after ascoding11.com/ still opens the game.']},
+    {date: '2026-12-14', version: '2.79.1', title: 'Faster loading across the Back Room', kind: 'fix',
+     items: [
+      'Game pictures on the Back Room and What\'s new load in a fraction of the bytes, with the same sharpness.',
+      'Point at a game\'s Play button and it starts loading before you click.']},
+    {date: '2026-12-13', version: '2.79', title: 'Smash Dudes: Kerfuffle rebuilt with new fighters, powers and stages', kind: 'feature',
+     cover: 'Bigger, faster, all new', tags: ['Smash Dudes', 'Platform fighter'], items: [
+      'Kerfuffle is now Smash Dudes, with snappier controls: no more slow charge when you just want a quick hit.',
+      'Eight redrawn fighters, two of them new: Volt with lightning and Rime with ice.',
+      'Every fighter has quick hits up close, a long-range attack, a dash attack and powers of their own.',
+      'Smash has its own button, and a Super bar fills as you fight for one huge finishing move.',
+      'Grab and throw, parry a hit by shielding at the last moment, and watch the final blow in slow motion.',
+      'Six detailed stages, including Magma Forge with lava geysers and Orbital Station with low gravity.',
+      'Fixed fighters getting stuck inside the stage, and the camera no longer starts too close.']},
+    {date: '2026-12-13', version: '2.78', title: 'Backrooms Escape: the monster has a face now', kind: 'feature',
+     cover: 'New monster face', tags: ['Backrooms Escape', 'Horror'], items: [
+      'Shine your flashlight on it: dead grey skin, sunken weeping eyes, split cheeks and a mouth full of fangs.',
+      'Its jaw hangs open, and it gapes wide when it hunts you.',
+      'When it spots you, it stops dead and stares before it comes.',
+      'Get close and you can hear it breathing and its jaw clicking. Static creeps over your screen as it nears.',
+      'Getting caught means its face, right in yours. Gentler scare still keeps that calm.']},
     {date: '2026-12-13', version: '2.77.3', title: 'Your school: The Stony Brook School added', kind: 'fix',
      items: [
       'The Stony Brook School (Long Island, New York) is now in the Your school list.']},
@@ -283,7 +1126,7 @@
       'Online wins and knockouts go on the Leaderboards.']},
     {date: '2026-12-10', version: '2.53', title: 'New game: Sketchy', kind: 'game',
      games: ['Sketchy'], img: 'm/thumbs/sketchy.jpg', tags: ['Sketchy', 'Drawing', 'Online'], items: [
-      'Sketchy is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.',
+      'Scribble Live is a drawing and guessing party game for 2 to 12 players: take turns drawing a word while everyone else guesses in the chat.',
       'Guess fast for more points. You\'re told when you\'re close, and letters show up as hints as time runs out.',
       '1,000 words in 16 topics. Play them all, or make a private room and pick only the topics you want, or add your own words.',
       'Press Play! to join a public room, or create a private room and send friends the invite link.',
@@ -1383,8 +2226,8 @@
   // archived gets no "All new" cover, no Play button and no New game chip, so nothing here opens a game that is off the
   // lists. Add a folder here when a game is archived.
   var GONE = ' starhop quarry kartwheel abyssal hail-mary top-bins crosslet outline sleight scout-report teamsheet deadline-day' +
-    ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood halfsky warmer tidewick' +
-    ' poopdle forkful ';
+    ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood warmer tidewick' +
+    ' ';
   function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(function (g) { return g && GONE.indexOf(' ' + g.d + ' ') < 0; }) : []; }
   // Snapshots: plain relative paths inside the Back Room folder only (no scheme, no //, no ..), at most 3.
   var IMG_RE = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_.-]*\.(?:jpe?g|png|webp)$/i;
@@ -1405,7 +2248,8 @@
   var list = NEWS.filter(function (e) {
     return e && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && typeof e.title === 'string' && Array.isArray(e.items) && e.date <= today;
   }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e), cover: coverOf(e) }; }) };
+  // (dirs: each game's folder, in the order of games; newest.js finds the New tab's cards by it)
+  window.BackRoomNews = { entries: list.map(function (e) { return { date: e.date, version: e.version, title: e.title, kind: e.kind, games: gamesOf(e).map(function (g) { return g.n; }), dirs: gamesOf(e).map(function (g) { return g.d; }), items: e.items.slice(), img: imgsOf(e), tags: tagsOf(e), cover: coverOf(e) }; }) };
   if (!list.length) return;
 
   function store(k, v) {
@@ -2169,9 +3013,17 @@
         var im = el('img'); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.width = 1920; im.height = 1200;
         if (eager) im.setAttribute('fetchpriority', 'high'); else im.loading = 'lazy';
         im.addEventListener('error', function () {
+          if (im.hasAttribute('srcset')) { im.removeAttribute('srcset'); im.removeAttribute('sizes'); return; }   // no WebP copy: the preview.jpg itself
           if (p.alt && im.getAttribute('src') !== BASE + p.alt) { im.src = BASE + p.alt; return; }
           im.remove(); if (!ph.querySelector('img')) art();
         });
+        // A game's preview.jpg comes as its smaller WebP copy (preview-1280.webp, made from it) where that is sharp
+        // enough: a cover crops the 16:10 shot to its height, about 720 CSS pixels of it across, so screens of up to
+        // 1.75x get the copy and sharper ones the full preview.jpg.
+        if (/(^|\/)preview\.jpg$/.test(p.src)) {
+          var wb = BASE + p.src.replace(/preview\.jpg$/, 'preview-');
+          im.sizes = '720px'; im.srcset = wb + '1280.webp 1280w, ' + BASE + p.src + ' 1920w';
+        }
         im.src = BASE + p.src;
         ph.appendChild(im);
       });

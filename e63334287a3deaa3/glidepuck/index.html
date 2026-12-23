@@ -7,7 +7,9 @@
 <script src="/e63334287a3deaa3/glidepuck/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Glidepuck</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/glidepuck/">
+<meta name="description" content="Glidepuck: Air hockey seen from above. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14121c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +72,8 @@ body.inmenu #hud,body.inmenu #pauseBtn,body.flat #hud{visibility:hidden}
 #hud.swap .tm.a{border-left:0;border-right:5px solid var(--p1)}
 #hud.swap .tm.b{border-right:0;border-left:5px solid var(--p2)}
 .md{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 10px;min-width:70px;background:rgba(255,255,255,.05)}
-#to{font:900 10.5px/1.2 var(--f-u);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+#to{font:900 10.5px/1.2 var(--f-u);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+#gm{font:900 13px/1.15 var(--f-u);color:var(--acc);white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* Overlays */
 .ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(10,8,18,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -103,12 +106,12 @@ body.touch .touchonly{display:revert!important}
 .c1{color:var(--p1)}.c2{color:var(--p2)}
 
 /* Menu */
-#menu .panel{width:min(700px,100%);padding:18px 20px 14px}
+#menu .panel{width:min(880px,100%);padding:18px 20px 14px}
 .logo{display:flex;align-items:center;justify-content:center;gap:4px;margin:0;font:400 54px/1 var(--f-d);letter-spacing:.02em;color:var(--ink);text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .logo .o{color:var(--acc)}
 .logo svg{width:.72em;height:.72em;margin:0 .04em;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
 .tag{margin:6px 0 14px;color:var(--ink-2);font-size:15.5px;font-weight:700}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .mode{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;border-radius:18px;border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));text-align:left}
 .mode .go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:none;padding:0;text-align:left;width:100%}
@@ -116,14 +119,26 @@ body.touch .touchonly{display:revert!important}
 .mode .s{font-size:13.5px;color:var(--ink-2);font-weight:700;line-height:1.3}
 .mode .play{margin-top:auto}
 .mode.bot .t{color:var(--acc)}
-.mode.two .t{color:var(--p2)}
+.mode.two .t{color:#3fb6ff}
+.mode.lad .t{color:#ffd24a}
+.mode.pra .t{color:#c59bff}
+.mode .seg{display:flex}
+.mode .seg button{flex:1;padding-left:4px;padding-right:4px}
+.mode .row2{margin-top:auto}
+.mode .row2 .cta,.mode .row2 .ghost{padding:9px 6px;font-size:16px}
+.pips{display:flex;gap:5px;margin:0}
+.pips i{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.14)}
+.pips i.done{background:#ffd24a}
+.pips i.now{background:none;box-shadow:inset 0 0 0 2px #ffd24a}
+.stars{display:block;font:800 13px/1.2 var(--f-u);letter-spacing:.12em;color:inherit;opacity:.85}
+.panel .rec{margin:0}
 .rec{font-size:12.5px;color:var(--ink-3);font-weight:800;min-height:1.2em;margin:0}
 .opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:12px 0 0}
 .opt{display:inline-flex;align-items:center;gap:7px;font:800 13.5px var(--f-u);color:var(--ink-2)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:12px}
 
 /* Online: the third card on the menu, and the room's lobby */
-.mode.net{grid-column:1/-1}
+.mode.net{grid-column:span 2}
 .mode.net .t{color:var(--good)}
 .netrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .txt{font:700 16px var(--f-u);color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:8px 11px;min-width:0;user-select:text;-webkit-user-select:text}
@@ -151,15 +166,35 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 .box td{font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .box td:first-child{text-align:left;color:var(--ink-3);font-weight:800}
 .box td.hi{color:var(--ink)}
+/* The rivals of the bot ladder */
+#ladderOv .panel{width:min(580px,100%)}
+#ladList{list-style:none;padding:0;margin:0;display:grid;gap:6px;text-align:left}
+#ladList li{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:10px;margin:0;padding:7px 8px 7px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+#ladList li.now{border-color:#ffd24a;background:rgba(255,210,74,.09)}
+#ladList li.shut{opacity:.7}
+#ladList .dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(0,0,0,.22)}
+#ladList .nm{font:400 17px/1.1 var(--f-d);color:var(--ink)}
+#ladList .st{font-weight:800;font-size:12px;color:var(--ink-2);margin-left:7px;white-space:nowrap}
+#ladList p{margin:1px 0 0;font-size:12.5px;line-height:1.3;font-weight:700}
+#ladList .ghost,#ladList .cta{width:auto;min-width:74px;padding:7px 12px;font-size:15px}
+#ladList .lk{font-size:12px;font-weight:800;color:var(--ink-2);padding:0 6px}
+.games{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.games span{padding:2px 9px;border-radius:9px;background:rgba(255,255,255,.08);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+/* A line at the top of the table: the first match's hints, and the replay's label */
+#tip{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;width:max-content;max-width:calc(100% - 20px);padding:7px 16px;border-radius:99px;text-align:center;
+  background:rgba(12,10,20,.9);border:1px solid var(--acc);color:var(--ink);font:800 15px/1.25 var(--f-u);pointer-events:none}
+#tip b{color:var(--acc)}
 #toast{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:99px;
   background:rgba(12,10,20,.8);border:1px solid var(--line);font:800 14px var(--f-u);white-space:nowrap;pointer-events:none;transition:opacity .3s}
 
 @media (max-width:640px) and (orientation:portrait){
-  .modes{grid-template-columns:1fr}
+  .modes{grid-template-columns:minmax(0,1fr)}
+  .mode.net{grid-column:auto}
+  .mode .play{order:1}
+  .mode .seg,.mode .pips,.mode .rec,.mode .row2{order:2;flex:1 1 100%}
   .mode{flex-direction:row;flex-wrap:wrap;align-items:center}
   .mode .go{flex:1 1 180px}
   .mode .play{margin:0;flex:none;width:auto;padding:10px 18px}
-  .mode .seg,.mode .rec{flex:1 1 100%}
   .logo{font-size:44px}
 }
 @media (max-width:520px){
@@ -181,6 +216,11 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .mode .seg button{padding:6px 9px;font-size:13px}
   .rec{min-height:0}
   #menu .panel{padding:10px 14px 10px}
+  #ladderOv .panel{width:min(620px,100%);padding:12px 18px}
+  /* the results side by side, so the buttons are on screen without scrolling */
+  #over .panel{width:min(740px,100%);padding:14px 18px;display:grid;grid-template-columns:1fr 1.2fr;column-gap:20px;align-content:center;align-items:center}
+  #over .box{grid-column:2;grid-row:1/span 6;margin:0}
+  #over .btns{margin-top:6px}
   .logo{font-size:36px}
   .tag{margin:2px 0 8px;font-size:13.5px}
   .mode{padding:8px 10px;gap:6px}
@@ -190,6 +230,8 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .foot{margin-top:8px}
   .panel h2{font-size:24px;margin-bottom:6px}
   .cta,.ghost{padding:8px 12px;font-size:16px}
+  .mode .row2 .cta,.mode .row2 .ghost{padding:7px 6px;font-size:15px}
+  #tip{font-size:13.5px;padding:5px 13px}
   .win{font-size:30px}
   .final{font-size:40px}
   .box th,.box td{padding:2px 6px}
@@ -213,6 +255,10 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   .opts{margin-top:6px}
 }
 
+/* on a phone the Ranked and Leaderboard buttons float over the bottom: room to scroll the last button clear of them
+   (at the end of the menu they join the panel by themselves) */
+@media (max-width:640px),(max-height:480px){#ladderOv .panel{padding-bottom:62px}}
+
 /* Controls panel (../keybinds.js) */
 :root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--acc-2);--kb-accent-ink:#3a1600;--kb-warn:#ff8f7a;
   --kb-border:1px solid var(--line);--kb-radius:20px;--kb-key-radius:10px;--kb-key-border:1px solid var(--line);--kb-key-bg:rgba(255,255,255,.08);
@@ -220,6 +266,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   --kb-backdrop:rgba(10,8,18,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="glidepuck" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="glidepuck" data-name="Glidepuck" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
@@ -231,7 +278,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     <div id="mid">
       <div id="hud" data-noi18n>
         <div class="tm a" id="tmA"><span class="nm" id="nmA">P1</span><span class="sc" id="scA">0</span></div>
-        <div class="md"><span id="to">First to 7</span></div>
+        <div class="md"><span id="to">First to 7</span><span id="gm" hidden></span></div>
         <div class="tm b" id="tmB"><span class="sc" id="scB">0</span><span class="nm" id="nmB">P2</span></div>
       </div>
     </div>
@@ -240,6 +287,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   </div>
 
   <div id="toast" hidden></div>
+  <div id="tip" role="status" hidden data-noi18n></div>
 
   <div class="ov" id="menu">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
@@ -251,6 +299,16 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
           <div class="seg" id="lvlSeg" role="group" aria-label="Bot level"><button type="button" data-v="easy">Easy</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="hard">Hard</button><button type="button" data-v="expert">Expert</button></div>
           <p class="rec" id="botRec" data-noi18n></p>
           <button class="cta play" id="botPlay" type="button">Play</button>
+        </div>
+        <div class="mode lad">
+          <button class="go" id="ladGo" type="button"><span class="t">Bot ladder</span><span class="s">Eight rivals, each with their own way of playing.</span></button>
+          <div class="pips" id="ladPips" aria-hidden="true"></div>
+          <p class="rec" id="ladNext" data-noi18n></p>
+          <div class="row2"><button class="cta" id="ladPlay" type="button">Play</button><button class="ghost" id="ladAll" type="button">Rivals</button></div>
+        </div>
+        <div class="mode pra">
+          <div class="go"><span class="t">Practice</span><span class="s">Ten pucks past a moving keeper, or fifteen shots to keep out.</span></div>
+          <div class="row2"><button class="ghost" id="shootPlay" type="button"><span>Shooting</span><span class="stars" id="shootSt" data-noi18n></span></button><button class="ghost" id="savePlay" type="button"><span>Saving</span><span class="stars" id="saveSt" data-noi18n></span></button></div>
         </div>
         <div class="mode two">
           <button class="go" id="twoGo" type="button"><span class="t">2 Players</span><span class="s kbonly">Same keyboard (WASD vs arrows) or two controllers.</span><span class="s touchonly">Lay the phone or tablet flat between you. Each of you drags in your own half.</span></button>
@@ -268,6 +326,8 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
       </div>
       <div class="opts">
         <span class="opt"><span>Match</span><span class="seg" id="toSeg" role="group" aria-label="Match"><button type="button" data-v="7">First to 7</button><button type="button" data-v="5">Quick: to 5</button></span></span>
+        <span class="opt"><span>Games</span><span class="seg" id="gamesSeg" role="group" aria-label="Games in a match"><button type="button" data-v="1">1</button><button type="button" data-v="3">Best of 3</button><button type="button" data-v="5" aria-label="Best of 5">5</button><button type="button" data-v="7" aria-label="Best of 7">7</button></span></span>
+        <span class="opt" id="endsOpt"><span>Change ends</span><span class="seg" id="endsSeg" role="group" aria-label="Change ends after each game"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></span></span>
         <span class="opt"><span>Table</span><span class="seg" id="tableSeg" role="group" aria-label="Table"><button type="button" data-v="0">Classic</button><button type="button" data-v="1">Ice</button><button type="button" data-v="2">Sunset</button></span></span>
       </div>
       <div class="foot">
@@ -291,6 +351,15 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     </div>
   </div>
 
+  <div class="ov" id="ladderOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ladT">
+      <h2 id="ladT">Bot ladder</h2>
+      <p>Beat a rival to meet the next. Games go to 7, and the last one plays best of three.</p>
+      <ul id="ladList" data-noi18n></ul>
+      <div class="btns"><button class="ghost" id="ladBack" type="button">Menu</button></div>
+    </div>
+  </div>
+
   <div class="ov" id="helpOv" hidden>
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="helpT">
       <h2 id="helpT">How to play</h2>
@@ -298,8 +367,10 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
         <li>Knock the puck into the other player's slot. A goal counts once the puck is <b>all the way in</b>.</li>
         <li><b>Move fast into the puck to shoot hard.</b> A mallet hit passes on the mallet's speed; a mallet standing still just blocks.</li>
         <li>Bounce it off the side rails for <b>bank shots</b> around the other mallet.</li>
-        <li>Your mallet stays in <b>your own half</b>. Whoever lets in a goal gets the puck next.</li>
-        <li>Don't sit on it: a puck left on one side for <b>8 seconds</b> goes to the other player, after a warning.</li>
+        <li>A match opens with a <b>face-off</b>: get to the puck, wait for it to drop, then hit it first.</li>
+        <li>Your mallet stays in <b>your own half</b>. Whoever lets in a goal gets the puck next, and an own goal counts for the other player.</li>
+        <li>Don't sit on it: you have <b>7 seconds</b> to send the puck over the centre line, or the other player gets it.</li>
+        <li>In a best of 3, 5 or 7 you change ends after each game (Change ends on the menu turns that off). Upright on a phone you always keep the bottom.</li>
         <li>Online, you always defend the bottom of your own screen (the left when it's sideways).</li>
       </ul>
       <dl class="keys kbonly">
@@ -335,9 +406,11 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="winT">
       <div class="win" id="winT" data-noi18n></div>
       <div class="final" data-noi18n><span id="fA">0</span><span class="d">–</span><span id="fB">0</span></div>
+      <div class="games" id="overGames" hidden data-noi18n></div>
       <p class="note" id="overNote" hidden data-noi18n></p>
       <table class="box" id="boxT" data-noi18n></table>
       <div class="btns">
+        <button class="cta" id="nextBtn" type="button" hidden data-noi18n></button>
         <button class="cta" id="againBtn" type="button">Rematch</button>
         <button class="ghost" id="oMenu" type="button">Menu</button>
       </div>
@@ -372,7 +445,11 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   var E_MAL = 0.6;          // how much a mallet hit gives back (moving mallets add their own speed on top)
   var HIT_K = 0.7;          // how much of a moving mallet's speed counts in a hit ((1 + E_MAL) * HIT_K > 1, so the puck still leaves it)
   var GOAL_T = 1.25;        // pause after a goal before the puck is put down
-  var STALL_WARN = 5, STALL_T = 8;
+  // The sport's seven-second rule: seven seconds to send the puck over the centre line, or the other player gets it.
+  // The warning comes 3 s before (its words say so, and an older page online says so too).
+  var STALL_WARN = 4, STALL_T = 7;
+  var NEXT_T = 1.9, BREAK_T = 3.7;   // between two games: when the ends change, and when the next game's puck goes down
+  var FACE_GAP = 0.03;               // at a face-off no mallet comes nearer the puck than this until it's dropped
   var HUMAN = { vmax: 4.2, acc: 55, dec: 120, pacc: 150 };
 
   // Bot levels differ only in these numbers: top mallet speed (m/s), how late they see the puck (s), how far off their
@@ -384,8 +461,23 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     easy:   { vmax: 3.0, react: 0.24, err: 0.3,  aim: 0.12, think: 0.3,  bank: 0,    smart: 0,    strike: 0.65 },
     normal: { vmax: 3.2, react: 0.17, err: 0.18, aim: 0.08, think: 0.18, bank: 0,    smart: 0.3,  strike: 0.8 },
     hard:   { vmax: 4.0, react: 0.1,  err: 0.1,  aim: 0.05, think: 0.11, bank: 0.25, smart: 0.65, strike: 0.95 },
-    expert: { vmax: 4.3, react: 0.07, err: 0.04, aim: 0.03, think: 0.07, bank: 0.6,  smart: 1,    strike: 1 }
+    expert: { vmax: 4.3, react: 0.07, err: 0.04, aim: 0.03, think: 0.07, bank: 0.6,  smart: 1,    strike: 1 },
+    // The ladder's rivals (RIVALS, below), weakest first. The same numbers plus a few that make a style, each left out
+    // (or at its default) for the four levels above: hitV, the mallet's speed while it strikes (default vmax); wait, how
+    // far in front of its goal it waits (0.27); shade, how far it follows the puck sideways while waiting (0.45); reach,
+    // how far from the centre line it starts meeting a puck (0.1); open, how readily it banks a shot nobody is blocking
+    // (0.25); line, how exactly it lines a shot up before it strikes (0.04 m); sure, it allows for the speed a rail
+    // takes and the puck's own, so its bank shots go where it means them to.
+    pebble:  { vmax: 2.9, react: 0.24, err: 0.28, aim: 0.12, think: 0.28, bank: 0.1, smart: 0.1, strike: 0.7 },
+    brick:   { vmax: 3.0, hitV: 2.4, react: 0.2, err: 0.2, aim: 0.1, think: 0.18, bank: 0, smart: 0.2, strike: 0.35, wait: 0.17, shade: 0.55, reach: 0.5 },
+    zigzag:  { vmax: 3.2, react: 0.17, err: 0.11, aim: 0.04, think: 0.17, bank: 1, open: 1.2, sure: 1, line: 0.015, smart: 0.4, strike: 0.3 },
+    thump:   { vmax: 3.3, hitV: 4.4, react: 0.15, err: 0.17, aim: 0.08, think: 0.15, bank: 0, smart: 0.25, strike: 1, wait: 0.4 },
+    shutter: { vmax: 3.6, hitV: 2.5, react: 0.17, err: 0.17, aim: 0.05, think: 0.11, bank: 0.2, smart: 0.6, strike: 0.3, wait: 0.17, shade: 0.6, reach: 0.45 },
+    prism:   { vmax: 4.0, react: 0.1, err: 0.09, aim: 0.02, think: 0.1, bank: 1, open: 1.2, sure: 1, line: 0.012, smart: 0.8, strike: 0.48 },
+    anvil:   { vmax: 4.3, hitV: 4.9, react: 0.07, err: 0.06, aim: 0.05, think: 0.07, bank: 0.2, smart: 0.8, strike: 1, wait: 0.36 },
+    vesper:  { vmax: 4.4, react: 0.06, err: 0.04, aim: 0.02, think: 0.06, bank: 0.7, open: 0.35, sure: 1, smart: 1, strike: 0.9 }
   };
+  var RIVALS = ['pebble', 'brick', 'zigzag', 'thump', 'shutter', 'prism', 'anvil', 'vesper'];
 
   // ---------- small helpers ----------
   function rnd(S) {                     // mulberry32
@@ -403,15 +495,20 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   function mkMallet(i) {
     var s = sideOf(i);
     return { i: i, x: 0, y: s * C.home, vx: 0, vy: 0, ex: 0, ey: 0, bot: null, vmax: HUMAN.vmax,
-      goals: 0, shots: 0, hits: 0, saves: 0, top: 0, lh: -1 };
+      goals: 0, shots: 0, hits: 0, saves: 0, top: 0, sog: 0, banks: 0, own: 0, av: 0, an: 0, lh: -1 };
   }
 
-  // o: { to: goals to win (7 or 5), bots: [lvl|null, lvl|null], seed, first: seat that starts with the puck (else random) }
+  // o: { to: goals to win a game (7 or 5), best: games in the match (1, 3, 5 or 7: the first to win more than half of
+  // them), bots: [lvl|null, lvl|null], seed, first: the seat that won the toss (else random), face: open with a face-off }
+  // As in the sport, a face-off opens the match (without face, the toss winner starts with the puck), then the player who
+  // lost the toss starts games 2, 4 and 6 and the winner games 3, 5 and 7, and the players change ends after each game
+  // (S.swap: the table is the same both ways, so only the page's view of it turns).
   function newMatch(o) {
     var S = {
       seed: (o.seed >>> 0) || 1, t: 0, live: 0, phase: 'live', pt: 0, to: o.to || 7, score: [0, 0], winner: -1, over: false,
       ev: [], P: [mkMallet(0), mkMallet(1)], puck: { x: 0, y: 0, vx: 0, vy: 0 }, last: -1, next: 0,
-      side: 0, stallT: 0, warned: false, flip: false, bot: [{}, {}], hist: [], hn: 0, hitN: 0
+      side: 0, stallT: 0, warned: false, flip: false, bot: [{}, {}], hist: [], hn: 0, hitN: 0,
+      best: o.best || 1, game: 1, games: [0, 0], log: [], swap: false, toss: 0, shot: null, dropT: -9
     };
     for (var i = 0; i < 2; i++) {
       var lv = o.bots && o.bots[i];
@@ -420,14 +517,28 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     var first = o.first === 0 || o.first === 1 ? o.first : (rnd(S) < 0.5 ? 0 : 1);
     // which seat reads the table first on even steps is random too, so neither seat always has the same phase
     S.flip = o.flip != null ? !!o.flip : rnd(S) < 0.5;
-    serve(S, first);
+    S.toss = first;
+    if (o.face) faceOff(S); else serve(S, first);
     return S;
+  }
+
+  // The puck on the middle spot; both mallets may move up to it but not touch it until it's dropped (a moment that varies).
+  function faceOff(S) {
+    var b = S.puck; b.x = b.y = b.vx = b.vy = 0;
+    S.side = sideOf(S.toss); S.stallT = 0; S.warned = false; S.last = -1; S.shot = null;
+    S.phase = 'face'; S.pt = 0; S.faceT = 1.2 + 0.7 * rnd(S);
+    ev(S, 'face');
+  }
+  function keepOff(m, I, b) {
+    moveMallet(m, I, DT);
+    var dx = m.x - b.x, dy = m.y - b.y, d = Math.sqrt(dx * dx + dy * dy), min = C.pr + C.mr + FACE_GAP;
+    if (d < min) { if (d < 1e-6) { dy = sideOf(m.i); d = 1; } m.x = b.x + dx * min / d; m.y = b.y + dy * min / d; clampMallet(m); }
   }
 
   function serve(S, i) {
     var b = S.puck, s = sideOf(i);
     b.x = 0; b.y = s * C.serve; b.vx = b.vy = 0;
-    S.side = s; S.stallT = 0; S.warned = false; S.last = -1;
+    S.side = s; S.stallT = 0; S.warned = false; S.last = -1; S.shot = null;
     S.phase = 'live'; S.pt = 0;
     ev(S, 'serve', { i: i });
   }
@@ -441,6 +552,21 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     S.t += DT; S.pt += DT;
     var A = S.P[0], B = S.P[1], b = S.puck;
     if (S.over) return;
+    if (S.drill) { stepDrill(S, inA); return; }
+    if (S.phase === 'face') {
+      for (var f = 0; f < 2; f++) { var fm = S.P[f]; keepOff(fm, fm.bot ? { pt: 1, x: 0, y: sideOf(f) * 0.3 } : f ? inB : inA, b); }
+      if (S.pt >= S.faceT) { S.phase = 'live'; S.pt = 0; S.dropT = S.t; ev(S, 'drop'); }
+      return;
+    }
+    if (S.phase === 'break') {
+      moveMallet(A, null, DT); moveMallet(B, null, DT);
+      if (S.score[0] + S.score[1] && S.pt >= NEXT_T) {
+        S.game++; S.score[0] = S.score[1] = 0; S.swap = !S.swap; b.x = b.y = 0; resetMallets(S);
+        ev(S, 'next', { i: S.game % 2 ? S.toss : 1 - S.toss });
+      }
+      if (S.pt >= BREAK_T) serve(S, S.game % 2 ? S.toss : 1 - S.toss);
+      return;
+    }
     if (S.phase === 'goal') {
       if (S.pt >= GOAL_T) { resetMallets(S); serve(S, S.next); }
       else { moveMallet(A, null, DT); moveMallet(B, null, DT); }
@@ -469,6 +595,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
       // contact after both mallets have moved, the order alternating
       if ((S.flip ? 1 : 0) ^ k) { hitMallet(S, B, b); hitMallet(S, A, b); } else { hitMallet(S, A, b); hitMallet(S, B, b); }
     }
+    trackShot(S);
     // the bots' memory of the puck (they see it late)
     var hs = S.hist[S.hn % 64] || (S.hist[S.hn % 64] = {});
     hs.x = b.x; hs.y = b.y; hs.vx = b.vx; hs.vy = b.vy; S.hn++;
@@ -488,11 +615,133 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 
   function goal(S, scorer) {
     var b = S.puck;
-    S.score[scorer]++; S.P[scorer].goals++;
-    S.phase = 'goal'; S.pt = 0; S.next = 1 - scorer;
-    ev(S, 'goal', { i: scorer, x: b.x, y: b.y, sp: Math.sqrt(b.vx * b.vx + b.vy * b.vy) });
+    // knocked in by the player defending it: an own goal, which counts for the other player all the same
+    if (S.shot && S.shot.nx && S.shot.nx.i === scorer) settle(S);
+    var sh = S.shot, P = S.P[scorer], own = !!sh && sh.i !== scorer, bank = !!sh && !own && sh.r > 0;
+    S.score[scorer]++; P.goals++;
+    if (own) S.P[1 - scorer].own++;
+    else { if (bank) P.banks++; if (sh && !sh.on) P.sog++; }
+    S.phase = 'goal'; S.pt = 0; S.next = 1 - scorer; S.shot = null;
+    ev(S, 'goal', { i: scorer, x: b.x, y: b.y, sp: Math.sqrt(b.vx * b.vx + b.vy * b.vy), own: own, bank: bank });
     b.vx = b.vy = 0;
-    if (S.score[scorer] >= S.to) { S.over = true; S.winner = scorer; S.phase = 'over'; ev(S, 'over', { i: scorer }); }
+    if (S.score[scorer] >= S.to) {
+      S.games[scorer]++; S.log.push([S.score[0], S.score[1]]);
+      if (S.games[scorer] * 2 > S.best) { S.over = true; S.winner = scorer; S.phase = 'over'; ev(S, 'over', { i: scorer }); }
+      else { S.phase = 'break'; ev(S, 'game', { i: scorer }); }
+    }
+  }
+
+  // ---------- the match statistics ----------
+  // S.shot is the shot on its way: { i: who hit it, on: it goes in if nobody touches it, r: rails it has met, far: it has
+  // been over the centre line }. tally() is called at every touch, with the puck's new speed already set. A player's
+  // touches before the puck has left their half are one shot. When the other mallet gets to it, what that mallet does
+  // waits in nx until the puck is over the centre line or 1.5 s have gone: if it still ends up in the slot (a rebound, a
+  // deflection) it's the shooter's goal, else settle() makes it a save.
+  var TQ = { x: 0, y: 0, vx: 0, vy: 0 };
+  function goesIn(b) {                  // the goal the puck reaches by itself: 1 at y = +1, 2 at y = -1, else 0
+    TQ.x = b.x; TQ.y = b.y; TQ.vx = b.vx; TQ.vy = b.vy;
+    for (var n = 0; n < 600; n++) {
+      var g = movePuck(SIM, TQ, H); if (g) return g;
+      if (!(n & 31) && TQ.vx * TQ.vx + TQ.vy * TQ.vy < 0.02) return 0;
+    }
+    return 0;
+  }
+  function swing(m, sp) { m.av += sp; m.an++; if (sp > m.top) m.top = sp; }     // fastest and average shot
+  function settle(S) {
+    var sh = S.shot, n = sh.nx;
+    if (sh.on) S.P[n.i].saves++;
+    if (n.on) S.P[n.i].sog++;
+    S.shot = n;
+  }
+  function tally(S, i) {
+    var sh = S.shot, m = S.P[i], g = goesIn(S.puck), mine = g === (i === 0 ? 2 : 1);
+    if (sh && sh.nx && sh.nx.i !== i) { settle(S); sh = S.shot; }
+    if (sh && sh.i !== i) {
+      sh.t = S.t; sh.in = !!g && !mine;
+      if (sh.nx) { sh.nx.on = mine; sh.nx.r = 0; } else sh.nx = { i: i, on: mine, r: 0, far: false };
+      return;
+    }
+    if (sh && !sh.far) { if (sh.on !== mine) m.sog += mine ? 1 : -1; sh.on = mine; sh.r = 0; return; }
+    if (mine) m.sog++;
+    S.shot = { i: i, on: mine, r: 0, far: false };
+  }
+  function trackShot(S) {
+    var sh = S.shot; if (!sh) return;
+    var q = sh.nx || sh; if (S.puck.y * sideOf(q.i) < 0) q.far = true;
+    if (sh.nx && !sh.in && (q.far || S.t - sh.t > 1.5)) settle(S);
+  }
+
+  // ---------- practice ----------
+  // One player (seat 0) and a set of pucks; the far mallet is scripted. 'shoot': ten pucks past a keeper sliding across
+  // the slot, 1 point for a goal and 2 off a rail, seven seconds each. 'save': fifteen shots at your slot, faster as they
+  // go, some off a rail, 1 point for each one kept out. The points for one, two and three stars are in stars.
+  var DRILLS = { shoot: { n: 10, stars: [3, 6, 10] }, save: { n: 15, stars: [8, 11, 13] } };
+  function newDrill(o) {
+    var S = newMatch({ to: 99, bots: [null, null], seed: o.seed, first: 0 });
+    S.ev.length = 0;
+    S.drill = { kind: o.kind, n: 0, of: DRILLS[o.kind].n, stars: DRILLS[o.kind].stars, pts: 0, got: 0, bank: 0 };
+    nextPuck(S);
+    return S;
+  }
+  function nextPuck(S) {
+    var D = S.drill, b = S.puck, B = S.P[1], save = D.kind === 'save';
+    D.n++; D.sent = null; S.phase = 'set'; S.pt = 0; S.shot = null; S.stallT = 0; S.warned = false; S.last = -1; b.vx = b.vy = 0;
+    if (!save) { b.x = 0; b.y = C.serve; D.ph = rnd(S) * 6.283; ev(S, 'set'); return; }
+    var k = (D.n - 1) / (D.of - 1), sp = 2 + 2.4 * k, dx, tx;
+    // from out on either wing, nearer as they go, toward a corner of the slot: standing still in the middle won't do
+    b.x = (rnd(S) < 0.5 ? -1 : 1) * (0.18 + 0.24 * rnd(S)); b.y = -0.5 + 0.32 * k; tx = (b.x < 0 ? -1 : 1) * (0.07 + 0.035 * rnd(S));
+    if (D.n > 2 && rnd(S) < 0.55) {
+      // off a side rail, allowing for the speed the rail takes
+      var side = rnd(S) < 0.5 ? -1 : 1, xr = side * (C.hw - C.pr); tx = -side * Math.abs(tx); dx = (xr - b.x) + (xr - tx) / E_RAIL;
+    } else dx = tx - b.x;
+    var dy = C.hl - b.y, l = Math.sqrt(dx * dx + dy * dy);
+    D.vx = dx / l * sp; D.vy = dy / l * sp;
+    B.x = clamp(b.x - dx / l * 0.18, -0.44, 0.44); B.y = b.y - dy / l * 0.18; B.ex = B.ey = 0;
+    ev(S, 'set');
+  }
+  function stepDrill(S, inA) {
+    var D = S.drill, A = S.P[0], B = S.P[1], b = S.puck, save = D.kind === 'save', k, g = 0;
+    if (S.phase === 'set' || S.phase === 'done') {
+      if (S.phase === 'set') keepOff(A, inA, b); else moveMallet(A, inA, DT);
+      if (S.phase === 'done') {
+        if (S.pt < 0.9) return;
+        if (D.n >= D.of) { S.over = true; S.phase = 'over'; S.winner = 0; ev(S, 'over', { i: 0 }); } else nextPuck(S);
+      } else if (save && S.pt >= 0.8) {
+        // the far mallet strikes: it jumps to the puck and the puck leaves
+        S.phase = 'live'; S.pt = 0; b.vx = D.vx; b.vy = D.vy; S.shot = { i: 1, on: true, r: 0, far: false };
+        var l = Math.sqrt(D.vx * D.vx + D.vy * D.vy); B.x = b.x - D.vx / l * 0.1; B.y = b.y - D.vy / l * 0.1;
+        ev(S, 'hit', { i: 1, x: b.x, y: b.y, sp: l, out: l });
+      } else if (!save && S.pt >= 0.35) { S.phase = 'live'; S.pt = 0; }
+      if (!save) keeper(S, B, D);
+      return;
+    }
+    S.live += DT; S.stallT = !save && b.y > 0 ? S.stallT + DT : 0;
+    if (!save) keeper(S, B, D);
+    for (k = 0; k < SUB && !g; k++) {
+      moveMallet(A, inA, H);
+      g = movePuck(S, b, H); if (g) break;
+      hitMallet(S, A, b); if (!save) hitMallet(S, B, b);
+    }
+    trackShot(S);
+    var sh = S.shot;
+    if (g) { result(S, save ? (g === 2 ? 1 : 0) : g === 2 ? (sh && sh.i === 0 && sh.r > 0 ? 2 : 1) : 0, g); return; }
+    if (save) { if (S.pt > 0.3 && (b.y < 0 && b.vy < 0 || S.pt > 3.2 || (S.last === 0 && b.vy < -0.4))) result(S, 1, 0); return; }
+    if (!S.warned && S.stallT >= STALL_WARN) { S.warned = true; ev(S, 'warn', { i: 0 }); }
+    // a shot is spent when the keeper turns it away, it comes back over the line, or 2.6 s after it went over
+    if (b.y < 0) { if (D.sent == null) D.sent = S.pt; }
+    if (S.stallT >= STALL_T) { ev(S, 'stall', { i: 0 }); result(S, 0, 0); }
+    else if (D.sent != null && (b.y > 0 || S.pt - D.sent > 2.6 || (S.last === 1 && !(sh && sh.in)))) result(S, 0, 0);
+  }
+  function result(S, pts, g) {
+    var D = S.drill, b = S.puck;
+    D.pts += pts; if (pts) D.got++; if (pts > 1) D.bank++;
+    S.score[0] = D.pts; S.phase = 'done'; S.pt = 0; S.warned = false; D.sent = null;
+    if (g) { ev(S, 'goal', { i: g === 1 ? 1 : 0, x: b.x, y: b.y, sp: 1, bank: pts > 1 }); b.vx = b.vy = 0; }
+    ev(S, 'res', { i: 0, pts: pts, g: g });
+  }
+  function keeper(S, B, D) {
+    var q = (D.n - 1) / (D.of - 1), amp = 0.3 - 0.07 * q, w = 1.8 + 1.8 * q, x = amp * Math.sin(D.ph + S.t * w);
+    B.ex = (x - B.x) / DT; if (Math.abs(B.ex) > 3) B.ex = 0; B.ey = 0; B.x = x; B.y = -0.86;
   }
 
   // ---------- mallets ----------
@@ -501,7 +750,9 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   function moveMallet(m, I, h) {
     var ox = m.x, oy = m.y, vm = m.vmax, dvx, dvy, rate;
     if (I && I.pt) {
-      var wx = (I.x - m.x) * 26, wy = (I.y - m.y) * 26, wl = Math.sqrt(wx * wx + wy * wy);
+      // I.g: how hard it chases, per second (the bots' 26; the page asks for a tighter 34 for a mouse or a finger, so the
+      // mallet trails a hand moving at 1 m/s by 25 mm instead of 34). Top speed is the same either way.
+      var pg = I.g || 26, wx = (I.x - m.x) * pg, wy = (I.y - m.y) * pg, wl = Math.sqrt(wx * wx + wy * wy);
       if (wl > vm) { wx *= vm / wl; wy *= vm / wl; }
       dvx = wx - m.vx; dvy = wy - m.vy; rate = HUMAN.pacc;
     } else {
@@ -568,7 +819,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     }
     return 0;
   }
-  function rail(S, b, sp, post) { if (!S.sim && sp > 0.15) ev(S, 'rail', { x: b.x, y: b.y, sp: sp, post: !!post }); }
+  function rail(S, b, sp, post) { if (!S.sim && !post && S.shot) (S.shot.nx || S.shot).r++; if (!S.sim && sp > 0.15) ev(S, 'rail', { x: b.x, y: b.y, sp: sp, post: !!post }); }
 
   // A mallet is far heavier than the puck, so a hit is a bounce off a moving wall: the puck leaves with its own speed
   // reflected and the mallet's speed added along the line between their centres.
@@ -590,15 +841,14 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
       if (!S.sim) {
         S.hitN++;
         var sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+        tally(S, m.i);
         // one event per real hit (a puck held against a rail touches the mallet every substep)
         if (-vn > 0.6 && S.t - m.lh > 0.08) {
           m.lh = S.t;
           m.hits++;
-          // a save: the puck was heading for this mallet's goal fast and now isn't
-          var s = sideOf(m.i), was = (b.vy + (1 + E_MAL) * vn * ny) * s;
-          if (was > 1 && b.vy * s < 0 && Math.abs(m.y) > 0.55) m.saves++;
-          if (b.vy * s < -1.7) m.shots++;
-          if (sp > m.top) m.top = sp;
+          var fwd = -b.vy * sideOf(m.i);
+          if (fwd > 1.7) m.shots++;
+          if (fwd > 0) swing(m, sp);
           ev(S, 'hit', { i: m.i, x: m.x + nx * C.mr, y: m.y + ny * C.mr, sp: -vn, out: sp });
         }
         S.last = m.i;
@@ -660,17 +910,30 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     var l = Math.sqrt(dx * dx + dy * dy), ux = dx / l, uy = dy / l;
     var rx = st.ox - q.x, ry = st.oy - q.y, along = rx * ux + ry * uy, off = Math.abs(rx * uy - ry * ux);
     var blocked = along > 0 && along < l && off < C.mr + C.pr + 0.03;
-    if (st.bankP > 0 && (blocked ? st.bankRoll < st.bankP * 1.3 : st.bankRoll < st.bankP * 0.25)) {
+    if (st.bankP > 0 && (blocked ? st.bankRoll < st.bankP * 1.3 : st.bankRoll < st.bankP * (B.open || 0.25))) {
       // bank off the rail on the side away from the other mallet: aim at the goal's mirror image across that rail
       var side = st.ox > q.x ? -1 : 1, rx2 = side * (C.hw - C.pr);
-      tx = 2 * rx2 - st.aimX; dx = tx - q.x;
+      tx = B.sure ? rx2 + (rx2 - st.aimX) / E_RAIL : 2 * rx2 - st.aimX; dx = tx - q.x;
       l = Math.sqrt(dx * dx + dy * dy); ux = dx / l; uy = dy / l;
     }
-    return { x: ux, y: uy };
+    if (!B.sure) return { x: ux, y: uy };
+    // a sure bot allows for the speed the puck already has: which way to push so that it leaves along (ux, uy)
+    var V = (B.hitV || B.vmax) * HIT_K, nx = ux, ny = uy;
+    for (var n = 0; n < 3; n++) {
+      var la = (1 + E_MAL) * (V - (q.vx * nx + q.vy * ny)), al = q.vx * ux + q.vy * uy, pe = q.vx * q.vx + q.vy * q.vy - al * al;
+      if (la * la <= pe || la <= 0) break;
+      var K = al + Math.sqrt(la * la - pe), mx = K * ux - q.vx, my = K * uy - q.vy, ml = Math.sqrt(mx * mx + my * my);
+      if (ml < 1e-6) break;
+      nx = mx / ml; ny = my / ml;
+    }
+    return { x: nx, y: ny };
   }
 
   function botInput(S, m) {
     var B = BOTS[m.bot], st = S.bot[m.i], s = sideOf(m.i);
+    // a face-off's drop takes a bot its usual reaction and a tenth of a second to answer
+    if (S.t < S.dropT + B.react + 0.1) return { pt: 1, x: 0, y: s * 0.3 };
+    if (B.hitV) m.vmax = B.vmax;
     if (S.t >= st.next || !st.path) {
       plan(S, m, B, st);
       st.next = S.t + B.think * (0.7 + 0.6 * rnd(S));
@@ -689,7 +952,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     else if (cur.vy > 0.2) {
       for (var j = j0; j < path.length; j++) {
         var q = path[j], t = (j - j0) * DT * 2;
-        if (q.y < 0.1 || q.y > C.hl - 0.06) continue;
+        if (q.y < (B.reach || 0.1) || q.y > C.hl - 0.06) continue;
         var ddx = q.x - mx, ddy = q.y + R * 0.8 - my, need = Math.sqrt(ddx * ddx + ddy * ddy) / vm + 0.05;
         if (need <= t) { target = q; tt = t; break; }
       }
@@ -703,12 +966,13 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
         // a plain block: stand on the puck's line rather than strike at it
         target = null; tx = path[Math.min(path.length - 1, j0 + Math.round(tt / (DT * 2)))].x; ty = Math.max(my, path[Math.min(path.length - 1, j0 + Math.round(tt / (DT * 2)))].y + R);
       }
-    } else { tx = clamp(cur.x * 0.45, -C.gw, C.gw); ty = C.hl - 0.27; }
+    } else { tx = clamp(cur.x * (B.shade || 0.45), -C.gw, C.gw); ty = C.hl - (B.wait || 0.27); }
     if (target) {
       var d = shotDir(S, st, target, B);
       var rx = mx - target.x, ry = my - target.y, behind = rx * d.x + ry * d.y, lat = rx * d.y - ry * d.x;
-      if (behind < -R * 0.6 && Math.abs(lat) < 0.04 && tt < 0.22) {
+      if (behind < -R * 0.6 && Math.abs(lat) < (B.line || 0.04) && tt < 0.22) {
         tx = target.x + d.x * 0.3; ty = target.y + d.y * 0.3;            // drive through it
+        if (B.hitV) m.vmax = B.hitV;
       } else if (behind > -R * 0.3) {
         // on the wrong side of the puck: go round it, on the side we're already on
         var sd = lat >= 0 ? 1 : -1;
@@ -719,8 +983,8 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
     return T;
   }
 
-  var api = { DT: DT, SUB: SUB, C: C, BOTS: BOTS, HUMAN: HUMAN, PUCK_MAX: PUCK_MAX, STALL_WARN: STALL_WARN, STALL_T: STALL_T, GOAL_T: GOAL_T,
-    newMatch: newMatch, step: step, movePuck: movePuck, moveMallet: moveMallet, hitMallet: hitMallet, sideOf: sideOf };
+  var api = { DT: DT, SUB: SUB, C: C, BOTS: BOTS, RIVALS: RIVALS, DRILLS: DRILLS, HUMAN: HUMAN, PUCK_MAX: PUCK_MAX, STALL_WARN: STALL_WARN, STALL_T: STALL_T, GOAL_T: GOAL_T,
+    newMatch: newMatch, newDrill: newDrill, tally: tally, swing: swing, step: step, movePuck: movePuck, moveMallet: moveMallet, hitMallet: hitMallet, sideOf: sideOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.GPCore = api;
 })(typeof window !== 'undefined' ? window : this);
@@ -737,22 +1001,49 @@ var TEST = !!navigator.webdriver;
 var LV = ['easy', 'normal', 'hard', 'expert'];
 var LVN = { easy: 'Easy', normal: 'Normal', hard: 'Hard', expert: 'Expert' };
 var LVC = { easy: '#6ef0a0', normal: '#9fe0ff', hard: '#ffd24a', expert: '#ff6f9a' };
-var SEAT = ['#ff5a4e', '#3fb6ff'];
+var SEAT = ['#ff5a4e', '#3fb6ff'], BLUE = SEAT[1];      // SEAT[1] takes a ladder rival's own colour while you play them
+// The ladder's rivals (their numbers are in the core's BOTS): name, colour, style, and what to expect
+var RV = {
+  pebble: { n: 'Pebble', c: '#7ed08a', s: 'Beginner', d: 'Friendly, and a little slow to react.' },
+  brick: { n: 'Brick', c: '#9aa4ba', s: 'Blocker', d: 'Parks in front of the slot and rarely swings hard.' },
+  zigzag: { n: 'Zigzag', c: '#b6e04a', s: 'Bank shots', d: 'Nearly every shot comes off a side rail.' },
+  thump: { n: 'Thump', c: '#b06cff', s: 'Hard hitter', d: 'Steps out and swings at everything, leaving room behind.' },
+  shutter: { n: 'Shutter', c: '#4fd6c8', s: 'Blocker', d: 'Quicker hands, a deeper guard and long rallies.' },
+  prism: { n: 'Prism', c: '#ff7ac8', s: 'Bank shots', d: 'Lines up each bank, and few of them miss.' },
+  anvil: { n: 'Anvil', c: '#6f86b8', s: 'Hard hitter', d: 'The hardest swing on the ladder, and quick to use it.' },
+  vesper: { n: 'Vesper', c: '#ffc23a', s: 'All-rounder', d: 'Blocks, banks and hits. Best of three.' }
+};
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
 // ---------------------------------------------------------------- saved data
 var SAVE_KEY = 'glidepuck:save', MUTE_KEY = 'glidepuck:mute';
-var save = { v: 1, lvl: 'normal', to: 7, table: 0, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, run: 0, help: 0, lastMode: 'bot' };
+var save = { v: 1, lvl: 'normal', to: 7, table: 0, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, run: 0, help: 0, lastMode: 'bot', games: 1, ends: 1 };
 try {
   var raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
   if (raw && raw.v === 1) for (var key in save) if (raw[key] != null && typeof raw[key] === typeof save[key]) save[key] = raw[key];
 } catch (e) {}
 if (LV.indexOf(save.lvl) < 0) save.lvl = 'normal';
 if (save.to !== 5 && save.to !== 7) save.to = 7;
-if (['bot', '2p'].indexOf(save.lastMode) < 0) save.lastMode = 'bot';
+if (['bot', '2p', 'ladder', 'shoot', 'save'].indexOf(save.lastMode) < 0) save.lastMode = 'bot';
+if ([1, 3, 5, 7].indexOf(save.games) < 0) save.games = 1;
+save.ends = save.ends ? 1 : 0;
 save.table = clamp(save.table | 0, 0, 2);
 LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; });
 function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+// The ladder ({ v: 1, up: rivals beaten in order, rec: { id: [wins, losses] } }) and the best practice scores
+// ({ v: 1, shoot, save }) have keys of their own.
+var LAD_KEY = 'glidepuck:ladder', PRA_KEY = 'glidepuck:practice';
+var ladder = { v: 1, up: 0, rec: {} }, practice = { v: 1, shoot: 0, save: 0 };
+try {
+  raw = JSON.parse(localStorage.getItem(LAD_KEY) || 'null');
+  if (raw && raw.v === 1) { ladder.up = clamp(raw.up | 0, 0, R.RIVALS.length); if (raw.rec && typeof raw.rec === 'object') ladder.rec = raw.rec; }
+  raw = JSON.parse(localStorage.getItem(PRA_KEY) || 'null');
+  if (raw && raw.v === 1) { practice.shoot = clamp(raw.shoot | 0, 0, 20); practice.save = clamp(raw.save | 0, 0, 15); }
+} catch (e) {}
+function storeAs(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+function ladRec(id) { var r = ladder.rec[id]; return Array.isArray(r) && r.length === 2 ? r : (ladder.rec[id] = [0, 0]); }
+function starsOf(kind, pts) { return R.DRILLS[kind].stars.filter(function (n) { return pts >= n; }).length; }
+function starText(n) { return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
 var muted = false; try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
 function stat(fn, k, v) { if (!TEST && window.BackRoomStats) try { BackRoomStats[fn](k, v); } catch (e) {} }
 
@@ -820,6 +1111,9 @@ var SFX = {
   warn: function () { tone(880, 880, 0.09, 'square', 0.06); tone(880, 880, 0.09, 'square', 0.06, 0.16); },
   stall: function () { noise(0.25, 0.16, 'bandpass', 500, 1800, 1, 0, 0.04); tone(600, 300, 0.2, 'triangle', 0.08); },
   serve: function () { tone(660, 660, 0.06, 'sine', 0.07); },
+  drop: function () { tone(990, 990, 0.12, 'square', 0.06); noise(0.05, 0.2, 'bandpass', 1400, 1000, 1.6); },
+  save: function () { tone(740, 740, 0.08, 'triangle', 0.1); tone(988, 988, 0.12, 'triangle', 0.1, 0.07); },
+  game: function () { [523, 659, 784].forEach(function (f, i) { tone(f, f, 0.22, 'triangle', 0.1, i * 0.09); }); },
   tick: function () { tone(1500, 1500, 0.04, 'square', 0.04); },
   win: function () { [523, 659, 784, 1046, 1318].forEach(function (f, i) { tone(f, f, 0.3, 'triangle', 0.12, i * 0.09); }); },
   lose: function () { [392, 349, 311, 262].forEach(function (f, i) { tone(f, f * 0.98, 0.3, 'triangle', 0.09, i * 0.12); }); }
@@ -838,9 +1132,9 @@ var TABLES = [
   { id: 'classic', bg0: '#2a1f18', bg1: '#120d0a', rim0: '#8a5530', rim1: '#5d361b', grain: 'rgba(40,20,8,.32)', cap: '#d9b27c',
     s0: '#f6f1e6', s1: '#e6ddcb', hole: 'rgba(110,86,60,.22)', line: '#cf3b33', ring: '#2f67bf', crease: 'rgba(47,103,191,.10)', slot: '#140d09', puck: '#1d1b22', puckRing: '#cf3b33', wood: true },
   { id: 'ice', bg0: '#16283a', bg1: '#0a121c', rim0: '#f3f7fa', rim1: '#c9d6e0', cap: '#2f6fd1',
-    s0: '#e9f6fd', s1: '#cfe7f5', hole: 'rgba(60,110,150,.14)', line: '#d83a3a', ring: '#2f6fd1', crease: 'rgba(80,160,230,.22)', slot: '#0e1620', puck: '#121418', puckRing: '#9fd8ff', ice: true },
+    s0: '#e9f6fd', s1: '#cfe7f5', hole: 'rgba(60,110,150,.14)', line: '#d83a3a', ring: '#2f6fd1', crease: 'rgba(80,160,230,.22)', slot: '#0e1620', puck: '#121418', puckRing: '#9fd8ff', streak: '#1f5fc4', ice: true },
   { id: 'sunset', bg0: '#2b1435', bg1: '#120818', rim0: '#43204a', rim1: '#2a1230', cap: '#ff9a4a',
-    s0: '#ffcf8a', s1: '#ff7f6e', s2: '#9a5fd0', hole: 'rgba(70,20,60,.16)', line: '#fff1dc', ring: '#fff1dc', crease: 'rgba(255,241,220,.12)', slot: '#160a1c', puck: '#22142a', puckRing: '#ffcf8a', sun: true }
+    s0: '#ffcf8a', s1: '#ff7f6e', s2: '#9a5fd0', hole: 'rgba(70,20,60,.16)', line: '#fff1dc', ring: '#fff1dc', crease: 'rgba(255,241,220,.12)', slot: '#160a1c', puck: '#22142a', puckRing: '#ffcf8a', streak: '#4a1450', sun: true }
 ];
 var RIM = 0.075;
 
@@ -859,6 +1153,21 @@ function layout() {
   if (V.por) V.s = Math.min(aw / ow, ah / ol); else V.s = Math.min(aw / ol, ah / ow);
   V.cx = V.W / 2; V.cy = top + ah / 2;
   BG.key = '';
+  setFlip();
+}
+// Which way round the table is drawn: online the guest's end is always at the bottom; here the two players change ends
+// after each game when the screen is sideways (upright, you'd be reaching across the table, so you keep the bottom, and so
+// do two people at a phone lying flat between them).
+function setFlip() {
+  var S = G.S, f = netGame() ? ON.seat === 1 : !!(S && S.swap && save.ends && !G.demo && !flat() && !V.por);
+  if (f !== V.flip) {
+    V.flip = f; BG.key = '';
+    // a mouse or finger that hasn't moved now points at another spot on the table
+    var q = toTable(MOUSE.cx, MOUSE.cy); MOUSE.x = q.x; MOUSE.y = q.y;
+    for (var id in PTR) { q = toTable(PTR[id].cx, PTR[id].cy); PTR[id].x = q.x; PTR[id].y = q.y; }
+  }
+  $('hud').classList.toggle('swap', V.flip);
+  hudGames();
 }
 function FL() { return V.flip ? -1 : 1; }
 // table (x, y) -> screen pixels, and back
@@ -972,7 +1281,35 @@ function buildBg() {
 var G = { mode: 'menu', S: null, cfg: null, demo: false, T: 0, acc: 0, table: save.table, intro: 0, overT: 0, flash: 0, flashC: '#fff', msgs: [], fx: [], rings: [], trail: [], frozen: false, res: null };
 // Online state (see the online section below). ox, oy: how far the guest's drawn puck still is from its simulated one.
 var ON = { on: false, seat: 0, mid: 0, rd: 0, oppUid: '', oppName: '', oppSeen: 0, lag: null, snaps: [], evN: 0, evs: [], seenEv: 0,
-  hn: 0, lastHit: 0, lastServe: 0, hc: 0, lastCid: 0, lastClaimFx: 0, cid: 0, claimAt: 0, held: false, ox: 0, oy: 0 };
+  hn: 0, lastHit: 0, lastServe: 0, hc: 0, lastCid: 0, lastClaimFx: 0, cid: 0, claimAt: 0, held: false, ox: 0, oy: 0,
+  ser: null, toss: 0, box: 0 };        // ser: a best of 3, 5 or 7 online (see netSeries); box: how many statistics the host sent
+
+// What is drawn. The match moves in 1/120 s steps, which don't line up with the screen's frames, so the puck and mallets
+// are drawn between the last two steps (PV holds the one before): even on 75, 90 or 144 Hz screens they glide.
+var VW = { b: { x: 0, y: 0, vx: 0, vy: 0 }, m: [{ x: 0, y: 0 }, { x: 0, y: 0 }] }, PV = new Float64Array(6);
+function mark(S) { var a = S.P[0], b = S.P[1], p = S.puck; PV[0] = p.x; PV[1] = p.y; PV[2] = a.x; PV[3] = a.y; PV[4] = b.x; PV[5] = b.y; }
+function tween(o, x, y, i, k) {         // a jump (a new point, a change of ends) isn't a glide
+  var dx = x - PV[i], dy = y - PV[i + 1];
+  if (dx * dx + dy * dy > 0.01) { o.x = x; o.y = y; } else { o.x = PV[i] + dx * k; o.y = PV[i + 1] + dy * k; }
+}
+function setView(S, k) {
+  var p = S.puck; tween(VW.b, p.x, p.y, 0, k); VW.b.x += ON.ox; VW.b.y += ON.oy; VW.b.vx = p.vx; VW.b.vy = p.vy;
+  tween(VW.m[0], S.P[0].x, S.P[0].y, 2, k); tween(VW.m[1], S.P[1].x, S.P[1].y, 4, k);
+}
+// The winning goal again at half speed (never online): the last 1.4 s, kept step by step in one small array.
+var REP = { a: new Float32Array(168 * 6), i: 0, n: 0, t: -1 };
+function recStep(S) {
+  var o = (REP.i % 168) * 6, a = REP.a, p = S.puck, A = S.P[0], B = S.P[1];
+  a[o] = p.x; a[o + 1] = p.y; a[o + 2] = A.x; a[o + 3] = A.y; a[o + 4] = B.x; a[o + 5] = B.y;
+  REP.i++; if (REP.n < 168) REP.n++;
+}
+function repView() {
+  var j = Math.min(REP.n - 2, Math.floor(REP.t)), k = Math.min(1, REP.t - j), a = REP.a, o = ((REP.i - REP.n + j + 336) % 168) * 6, q = ((REP.i - REP.n + j + 337) % 168) * 6;
+  var L = function (i) { return a[o + i] + (a[q + i] - a[o + i]) * k; };
+  var b = VW.b; b.vx = (a[q] - a[o]) / DT; b.vy = (a[q + 1] - a[o + 1]) / DT;
+  b.x = L(0); b.y = L(1); VW.m[0].x = L(2); VW.m[0].y = L(3); VW.m[1].x = L(4); VW.m[1].y = L(5);
+}
+function canReplay() { return !G.demo && G.cfg && G.cfg.mode !== 'online' && G.cfg.mode !== 'drill' && REP.n > 60; }
 
 // ---------------------------------------------------------------- drawing
 function shadowOff() { var f = FL(); return V.por ? { x: 0.01 * f, y: 0.016 * f } : { x: 0.016 * f, y: -0.01 * f }; }
@@ -1000,10 +1337,15 @@ function shade(hex, k) {
 }
 function drawPuck(c, b, T) {
   var so = shadowOff(), r = C.pr, sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-  // a short trail when it's moving fast
-  for (var i = 0; i < G.trail.length; i++) {
-    var p = G.trail[i], a = (i + 1) / (G.trail.length + 1);
-    c.fillStyle = T.puckRing; c.globalAlpha = a * 0.22 * clamp((p.sp - 1.3) / 2, 0, 1); circ(c, p.x, p.y, r * (0.55 + 0.4 * a)); c.fill();
+  // a streak behind a fast puck, in one tapering piece so the eye can follow it even at top speed
+  var n = G.trail.length; c.fillStyle = T.streak || T.puckRing;
+  for (var i = 0; i < n; i++) {
+    var p = G.trail[i], q = i + 1 < n ? G.trail[i + 1] : b, a = (i + 1) / (n + 1), k = clamp((p.sp - 1.3) / 1.8, 0, 1);
+    if (k <= 0) continue;
+    var dx = q.x - p.x, dy = q.y - p.y, l = Math.sqrt(dx * dx + dy * dy); if (l < 1e-4) continue;
+    var w0 = r * (0.25 + 0.65 * a) / l, w1 = r * (0.25 + 0.65 * (i + 2) / (n + 1)) / l;
+    c.globalAlpha = a * 0.5 * k; c.beginPath();
+    c.moveTo(p.x - dy * w0, p.y + dx * w0); c.lineTo(q.x - dy * w1, q.y + dx * w1); c.lineTo(q.x + dy * w1, q.y - dx * w1); c.lineTo(p.x + dy * w0, p.y - dx * w0); c.fill();
   }
   c.globalAlpha = 1;
   c.fillStyle = 'rgba(0,0,0,.3)'; circ(c, b.x + so.x * 0.6, b.y + so.y * 0.6, r); c.fill();
@@ -1011,6 +1353,11 @@ function drawPuck(c, b, T) {
   c.strokeStyle = T.puckRing; c.lineWidth = 0.006; circ(c, b.x, b.y, r * 0.64); c.stroke();
   var ar = V.flip ? Math.PI : 0;
   c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 0.004; c.beginPath(); c.arc(b.x, b.y, r * 0.88, Math.PI * 1.1 + ar, Math.PI * 1.6 + ar); c.stroke();
+  if (G.S && G.S.phase === 'face') {
+    // a face-off: a ring round the puck, gone when it drops
+    c.strokeStyle = '#ffcc33'; c.lineWidth = 0.008; c.globalAlpha = 0.55 + 0.35 * Math.sin(G.T * 9);
+    circ(c, b.x, b.y, r + R.C.mr * 0.5); c.stroke(); c.globalAlpha = 1;
+  }
   if (G.S && G.S.warned && G.S.phase === 'live') {
     // the stall warning: a ring that closes in as the time runs out
     var left = clamp((R.STALL_T - G.S.stallT) / (R.STALL_T - R.STALL_WARN), 0, 1);
@@ -1083,14 +1430,14 @@ function drawMsgs(c) {
       var seats = m.seat < 0 ? [0, 1] : [m.seat];
       for (var j = 0; j < seats.length; j++) { var sdn = R.sideOf(seats[j]); textAt(c, m.text, 0, sdn * 0.5, faceAngle(seats[j]), size, m.col, a, m.sub); }
     } else {
-      var ty = m.seat < 0 ? -0.0 : R.sideOf(m.seat) * 0.5;
-      if (m.seat < 0) { c.setTransform(1, 0, 0, 1, 0, 0); }
-      textAt(c, m.text, 0, ty, 0, size, m.col, a, m.sub);
+      // up: a little above the middle of the screen (or of that half), clear of a puck on its spot
+      var ty = m.seat < 0 ? (m.up && V.por ? -0.34 * FL() : 0) : R.sideOf(m.seat) * (m.up && V.por ? 0.22 : 0.5), tx = m.up && !V.por ? -0.27 * FL() : 0;
+      textAt(c, m.text, tx, ty, 0, size, m.col, a, m.sub);
     }
   }
 }
 function drawScores(c) {
-  var S = G.S; if (!S) return;
+  var S = G.S; if (!S || S.drill) return;
   // the score printed big and faint in each half, beside the centre line, facing its player
   var size = Math.round(V.s * 0.2);
   for (var i = 0; i < 2; i++) {
@@ -1113,9 +1460,9 @@ function render(dt) {
     g.globalAlpha = G.flash * 0.45; g.fillStyle = G.flashC; rr(g, -C.hw, -C.hl, C.hw * 2, C.hl * 2, 0.035); g.fill(); g.globalAlpha = 1;
     if (G.flashSide) { g.globalAlpha = G.flash; g.fillStyle = G.flashC; rr(g, -C.gw, G.flashSide > 0 ? C.hl : -C.hl - RIM * 0.8, C.gw * 2, RIM * 0.8, 0.02); g.fill(); g.globalAlpha = 1; }
   }
-  if (S.phase !== 'goal' || S.pt < 0.1) drawPuck(g, ON.ox || ON.oy ? { x: S.puck.x + ON.ox, y: S.puck.y + ON.oy, vx: S.puck.vx, vy: S.puck.vy } : S.puck, T);
-  drawMallet(g, S.P[0], SEAT[0]);
-  drawMallet(g, S.P[1], SEAT[1]);
+  if (REP.t >= 0 || (S.phase !== 'goal' && S.phase !== 'break' && !(S.drill && S.phase === 'done' && Math.abs(S.puck.y) > C.hl)) || S.pt < 0.1) drawPuck(g, VW.b, T);
+  drawMallet(g, VW.m[0], SEAT[0]);
+  drawMallet(g, VW.m[1], SEAT[1]);
   drawFX(g);
   drawMsgs(g);
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -1126,8 +1473,29 @@ var HC = {};
 function setT(id, v) { v = String(v); if (HC[id] !== v) { HC[id] = v; $(id).textContent = v; } }
 function hud() {
   var S = G.S; if (!S || G.demo) return;
+  if (S.drill) {
+    var D = S.drill, nx = D.stars[starsOf(D.kind, D.pts)];
+    setT('scA', D.pts); setT('scB', '★' + (nx || '')); setT('nmB', starText(starsOf(D.kind, D.pts)));    // points for the next star
+    setT('to', TX('Puck {n} of {of}', { n: D.n, of: D.of }));
+    return;
+  }
   setT('scA', S.score[0]); setT('scB', S.score[1]);
 }
+// the games won so far, in the order the two names are shown
+function serNow() {                     // { best, n: this game's number, g: games won } or null
+  var S = G.S;
+  if (!S || G.demo) return null;
+  if (G.cfg && G.cfg.mode === 'online') return ON.ser;
+  return S.best > 1 ? { best: S.best, n: S.game, g: S.games, done: S.over } : null;
+}
+function hudGames() {
+  var q = serNow(), el = $('gm'); el.hidden = !q; if (!q) return;
+  setT('gm', V.flip ? q.g[1] + ' – ' + q.g[0] : q.g[0] + ' – ' + q.g[1]);
+  setT('to', TX('Game {n} of {of}', { n: q.n, of: q.best }));
+}
+function vsBot() { return !!G.cfg && (G.cfg.mode === 'bot' || G.cfg.mode === 'ladder'); }
+function oppName() { var c = G.cfg; return c.mode === 'ladder' ? RV[c.rival].n : c.mode === 'bot' ? TX('Bot') : c.mode === 'online' ? ON.oppName : 'P2'; }
+function oppCol() { return G.cfg.mode === 'bot' ? LVC[G.cfg.lvl] : SEAT[1]; }
 function flashScore(i) { var el = $(i ? 'tmB' : 'tmA'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 var toastT = 0;
 function toast(m, ms) { var el = $('toast'); el.textContent = m; el.hidden = false; el.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; toastT = setTimeout(function () { el.hidden = true; }, 300); }, ms || 2000); }
@@ -1147,36 +1515,93 @@ function onEvents(evs) {
       sfx(e.post ? 'post' : 'rail', e.sp);
       if (e.sp > 1) fxBurst(e.x, e.y, Math.round(clamp(e.sp * 1.4, 2, 7)), 0.3 + e.sp * 0.14, 'rgba(255,255,255,.9)', 0.2);
     } else if (e.k === 'goal') {
+      if (S.drill) { drillGoal(e); continue; }
       sfx('goal'); G.flash = 1; G.flashC = SEAT[e.i]; G.flashSide = e.i === 0 ? -1 : 1; V.shake = Math.min(1, V.shake + 0.6);
       fxBurst(e.x, e.y, 26, 1.4, SEAT[e.i], 0.5); flashScore(e.i);
       if (!G.demo) {
-        var who = G.cfg.mode === 'bot' ? (e.i === 0 ? TX('GOAL!') : TX('BOT SCORES')) :
-          G.cfg.mode === 'online' ? (e.i === ON.seat ? TX('GOAL!') : TX('{n} SCORES', { n: ON.oppName.toUpperCase() })) : TX('GOAL!');
-        var sub = S.score[0] + ' – ' + S.score[1];
-        if (flat()) { msg(TX('GOAL!'), S.score[e.i] + ' – ' + S.score[1 - e.i], SEAT[e.i], e.i, 1.3); msg(TX('Your puck'), S.score[1 - e.i] + ' – ' + S.score[e.i], SEAT[1 - e.i], 1 - e.i, 1.3); }
+        var mine = G.cfg.mode === '2p' || e.i === (G.cfg.mode === 'online' ? ON.seat : 0);
+        var who = mine ? (e.bank ? TX('BANK SHOT!') : TX('GOAL!')) : G.cfg.mode === 'bot' ? TX('BOT SCORES') : TX('{n} SCORES', { n: oppName().toUpperCase() });
+        // each score is shown in the order the two ends are drawn
+        var sub = score2();
+        if (e.own) sub = TX('Own goal') + ' · ' + sub;
+        if (flat()) { msg(e.bank ? TX('BANK SHOT!') : TX('GOAL!'), S.score[e.i] + ' – ' + S.score[1 - e.i], SEAT[e.i], e.i, 1.3); msg(e.own ? TX('Own goal') : TX('Your puck'), S.score[1 - e.i] + ' – ' + S.score[e.i], SEAT[1 - e.i], 1 - e.i, 1.3); }
         else msg(who, sub, SEAT[e.i], -1, 1.3);
-        if (G.cfg.mode === 'bot' && e.i === 0) stat('add', 'goals', 1);
-        if (!S.over && S.score[e.i] === S.to - 1 && S.score[1 - e.i] < S.to - 1) setTimeout(function () { if (G.mode === 'play') msg(TX('Match point'), '', '#ffd24a', -1, 1.1); }, 700);
+        if (vsBot() && e.i === 0) { stat('add', 'goals', 1); coachDone(2); }
+        if (!S.over && S.phase !== 'break' && S.score[e.i] === S.to - 1 && S.score[1 - e.i] < S.to - 1) setTimeout(function () { if (G.mode === 'play') msg(serNow() && !lastGame(e.i) ? TX('Game point') : TX('Match point'), '', '#ffd24a', -1, 1.1); }, 700);
       }
     } else if (e.k === 'warn') {
       sfx('warn');
-      if (!G.demo) { var mm = { text: TX('Play it!'), sub: TX('3 seconds before it goes across'), col: '#ffcc33', seat: e.i, t: 0, life: 2.2, small: true }; G.msgs.push(mm); }
+      if (!G.demo) { var mm = { text: TX('Play it!'), sub: S.drill ? '' : TX('3 seconds before it goes across'), col: '#ffcc33', seat: e.i, t: 0, life: 2.2, small: true, up: true }; G.msgs.push(mm); }
     } else if (e.k === 'stall') {
-      sfx('stall'); if (!G.demo) G.msgs.push({ text: TX('Too slow!'), sub: TX('The puck goes across'), col: '#ffcc33', seat: -1, t: 0, life: 1.4, small: true });
+      sfx('stall'); if (!G.demo && !S.drill) G.msgs.push({ text: TX('Too slow!'), sub: TX('The puck goes across'), col: '#ffcc33', seat: -1, t: 0, life: 1.4, small: true });
     } else if (e.k === 'serve') {
+      REP.n = 0;
       if (S.t > 0.1) sfx('serve');
+    } else if (e.k === 'face') {
+      if (!G.demo && !flat()) G.msgs.push({ text: TX('Face-off'), sub: TX('Hit it when it drops'), col: '#ffd24a', seat: -1, t: 0, life: 1.3, small: true, up: true });
+    } else if (e.k === 'drop') {
+      sfx('drop'); fxRing(0, 0, '#ffcc33', 0.12, 0.35);
+      if (!G.demo) { if (flat()) { msg(TX('GO!'), '', '#ffd24a', 0, 0.6); msg(TX('GO!'), '', '#ffd24a', 1, 0.6); } else G.msgs.push({ text: TX('GO!'), sub: '', col: '#ffd24a', seat: -1, t: 0, life: 0.6, up: true }); }
+    } else if (e.k === 'game') {
+      onGame(e.i);
+    } else if (e.k === 'next') {
+      onNext(e.i);
+    } else if (e.k === 'set') {
+      REP.n = 0; sfx('serve');
+    } else if (e.k === 'res') {
+      drillRes(e);
     } else if (e.k === 'over') {
       G.overT = 0; onFinal(e);
     }
   }
 }
+// 'a – b' in the order the two ends are drawn (the left or the bottom first)
+function score2() { var a = G.S.score; return V.flip ? a[1] + ' – ' + a[0] : a[0] + ' – ' + a[1]; }
+function lastGame(i) { var q = serNow(); return !q || (q.g[i] + 1) * 2 > q.best; }
+// a game is over but the match isn't: who took it, then (onNext) the ends change and the next one starts
+function onGame(w) {
+  var q = serNow(), me = G.cfg.mode === 'online' ? ON.seat : 0, won = G.cfg.mode === '2p' || w === me;
+  sfx(won ? 'game' : 'stall'); hudGames();
+  var t = G.cfg.mode === '2p' ? TX('Game to {p}', { p: 'P' + (w + 1) }) : w === me ? TX('Your game!') : TX('Game to {p}', { p: oppName() });
+  var sub = TX('{a} – {b} in games', V.flip ? { a: q.g[1], b: q.g[0] } : { a: q.g[0], b: q.g[1] });
+  G.msgs.length = 0;
+  if (flat()) for (var i = 0; i < 2; i++) msg(i === w ? TX('Your game!') : TX('Game to {p}', { p: 'P' + (w + 1) }), TX('{a} – {b} in games', { a: q.g[i], b: q.g[1 - i] }), SEAT[w], i, 1.7);
+  else msg(t, sub, SEAT[w], -1, 1.7);
+}
+function onNext(first) {
+  var was = V.flip, two = G.cfg.mode === '2p', n = G.S.game; setFlip(); hudGames(); G.trail.length = 0;
+  var sub = two ? TX('P{n} starts', { n: first + 1 }) : first === 0 ? TX('Your puck') : TX('{n} starts', { n: oppName() });
+  if (was !== V.flip) sub = TX('Change ends') + ' · ' + sub;
+  if (flat()) for (var i = 0; i < 2; i++) msg(TX('Game {n}', { n: n }), i === first ? TX('Your puck') : '', '#ffd24a', i, 1.6);
+  else G.msgs.push({ text: TX('Game {n}', { n: n }), sub: sub, col: '#ffd24a', seat: -1, t: 0, life: 1.7, up: true });
+  // point out whose mallet is whose now that the ends have changed
+  for (i = 0; i < 2; i++) { var m = G.S.P[i]; if (two || i === 0) { fxRing(m.x, m.y, SEAT[i], 0.16, 0.9); fxRing(m.x, m.y, SEAT[i], 0.1, 1.3); } }
+}
+function drillGoal(e) {
+  G.flash = 0.7; G.flashC = SEAT[e.i]; G.flashSide = e.i === 0 ? -1 : 1; fxBurst(e.x, e.y, 22, 1.4, SEAT[e.i], 0.5); sfx('goal');
+}
+function drillRes(e) {
+  var D = G.S.drill, save_ = D.kind === 'save';
+  if (e.pts) { flashScore(0); if (save_) sfx('save'); }
+  var t = save_ ? (e.pts ? TX('Saved!') : TX('Goal against')) : e.pts > 1 ? TX('Bank shot: 2 points') : e.pts ? TX('Goal: 1 point') : G.S.stallT >= R.STALL_T ? TX('Too slow!') : G.S.last === 1 ? TX('Blocked') : TX('Missed');
+  G.msgs.push({ text: t, sub: '', col: e.pts ? '#6ef0a0' : '#ffcc33', seat: -1, t: 0, life: 0.85, small: true });
+}
 function onFinal(e) {
   if (G.demo) return;
   var cfg = G.cfg, w = e.i, S = G.S;
+  if (cfg.mode === 'drill') { finishDrill(); return; }
+  if (cfg.mode === 'online' && ON.ser && netSeries(w)) return;
+  G.msgs.length = 0;                  // the goal's own words make way
   if (flat()) { msg(TX('YOU WIN!'), '', SEAT[w], w, 2.4); msg(TX('GAME'), '', SEAT[1 - w], 1 - w, 2.4); }
-  else if (cfg.mode === 'online') msg(w === ON.seat ? TX('YOU WIN!') : TX('GAME'), S.score[0] + ' – ' + S.score[1], SEAT[w], -1, 2.4);
-  else msg(cfg.mode === 'bot' ? (w === 0 ? TX('YOU WIN!') : TX('GAME')) : TX('P{n} WINS!', { n: w + 1 }), S.score[0] + ' – ' + S.score[1], SEAT[w], -1, 2.4);
+  else if (cfg.mode === 'online') msg(w === ON.seat ? TX('YOU WIN!') : TX('GAME'), score2(), SEAT[w], -1, 2.4);
+  else msg(vsBot() ? (w === 0 ? TX('YOU WIN!') : TX('GAME')) : TX('P{n} WINS!', { n: w + 1 }), score2(), SEAT[w], -1, 1.6);
+  hudGames();
   G.res = { first: false };
+  if (cfg.mode === 'ladder') {
+    var lr = ladRec(cfg.rival), at = R.RIVALS.indexOf(cfg.rival);
+    if (w === 0) { G.res.first = lr[0] === 0; lr[0]++; stat('add', 'wins', 1); if (at === ladder.up) { ladder.up++; G.res.up = true; } } else lr[1]++;
+    storeAs(LAD_KEY, ladder);
+  }
   if (cfg.mode === 'bot') {
     var r = save.rec[cfg.lvl];
     if (w === 0) {
@@ -1190,7 +1615,8 @@ function onFinal(e) {
 // ---------------------------------------------------------------- input
 var keys = {}, PADS = [null, null], PADP = [{}, {}];
 var PTR = {};            // pointerId -> { seat, x, y } (table coordinates)
-var MOUSE = { on: false, x: 0, y: 0 };
+var MOUSE = { on: false, x: 0, y: 0, cx: 0, cy: 0 };
+var POINT = 34;          // how tightly a mouse or finger is followed (see moveMallet)
 addEventListener('keydown', function (e) {
   if (KB.busy()) return;
   if (e.target && e.target.tagName === 'INPUT') return;     // typing a name or a room code
@@ -1201,6 +1627,7 @@ addEventListener('keydown', function (e) {
     if (G.mode === 'play') { e.preventDefault(); MOUSE.on = false; }
   }
   if (e.repeat) return;
+  if (REP.t >= 0 && !KB.is('mute', code)) { endReplay(); e.preventDefault(); return; }
   if (code === 'Escape') { onEsc(); e.preventDefault(); return; }
   if (KB.is('pause', code) && (G.mode === 'play' || G.mode === 'pause')) { togglePause(); return; }
   if (KB.is('mute', code)) { setMute(!muted); return; }
@@ -1217,8 +1644,8 @@ function inputFor(seat) {
   var S = G.S, P = S.P[seat];
   if (P.bot) return null;
   var two = G.cfg.mode === '2p', p = ptrFor(seat);
-  if (p) return { pt: 1, x: p.x, y: p.y };
-  if (!two && MOUSE.on) return { pt: 1, x: MOUSE.x, y: MOUSE.y };
+  if (p) return { pt: 1, x: p.x, y: p.y, g: POINT };
+  if (!two && MOUSE.on) return { pt: 1, x: MOUSE.x, y: MOUSE.y, g: POINT };
   var d = keyDir(seat), pd = PADS[seat];
   if (!two) { var d2 = keyDir(1 - seat); d.x = d.x || d2.x; d.y = d.y || d2.y; pd = pd || PADS[1 - seat]; }
   var sx = d.x, sy = d.y;
@@ -1241,17 +1668,14 @@ function pollPads() {
     var pv = PADP[n];
     PADS[n] = st;
     if ((ax || ay) && G.mode === 'play') MOUSE.on = false;
-    if (st.a && !pv.a) { audio(); if (G.mode !== 'play') padA(); }
+    if (st.a && !pv.a) { audio(); if (REP.t >= 0) endReplay(); else if (G.mode !== 'play') padA(); }
     if (st.start && !pv.start) { if (G.mode === 'play' || G.mode === 'pause') togglePause(); else padA(); }
     PADP[n] = st; n++;
   }
   for (; n < 2; n++) { PADS[n] = null; PADP[n] = {}; }
 }
 function padA() {
-  if (G.mode === 'menu') startMatch(cfgFor(save.lastMode || 'bot'));
-  else if (G.mode === 'over') rematch();
-  else if (G.mode === 'pause') resume();
-  else if (G.mode === 'help') closeHelp();
+  onEnter();
 }
 
 function setTouch(on) { if (isTouch() === on) return; document.body.classList.toggle('touch', on); }
@@ -1262,19 +1686,20 @@ addEventListener('pointerdown', function (e) { audio(); if (e.pointerType === 't
 cv.addEventListener('pointerdown', function (e) {
   if (G.mode !== 'play' || !G.S) return;
   e.preventDefault();
-  var t = toTable(e.clientX, e.clientY), seat = G.cfg.mode === 'bot' ? 0 : G.cfg.mode === 'online' ? ON.seat : (t.y > 0 ? 0 : 1);
+  if (REP.t >= 0) { endReplay(); return; }
+  var t = toTable(e.clientX, e.clientY), seat = G.cfg.mode === 'online' ? ON.seat : G.cfg.mode === '2p' && t.y < 0 ? 1 : 0;
   if (G.S.P[seat].bot) return;
   if (e.pointerType === 'mouse' && G.cfg.mode === '2p') return;
   for (var id in PTR) if (PTR[id].seat === seat) delete PTR[id];     // a new finger in the same half takes over
-  PTR[e.pointerId] = { seat: seat, x: t.x, y: t.y };
+  PTR[e.pointerId] = { seat: seat, x: t.x, y: t.y, cx: e.clientX, cy: e.clientY };
   try { cv.setPointerCapture(e.pointerId); } catch (_) {}
 });
 cv.addEventListener('pointermove', function (e) {
   var t = toTable(e.clientX, e.clientY), p = PTR[e.pointerId];
-  if (p) { p.x = t.x; p.y = t.y; }
+  if (p) { p.x = t.x; p.y = t.y; p.cx = e.clientX; p.cy = e.clientY; }
   if (e.pointerType === 'mouse' && G.cfg && G.cfg.mode !== '2p' && G.mode === 'play') {
     if (!MOUSE.on && Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0) < 2) return;
-    MOUSE.on = true; MOUSE.x = t.x; MOUSE.y = t.y;
+    MOUSE.on = true; MOUSE.x = t.x; MOUSE.y = t.y; MOUSE.cx = e.clientX; MOUSE.cy = e.clientY;
   }
 });
 function ptrEnd(e) { delete PTR[e.pointerId]; }
@@ -1379,7 +1804,8 @@ var Net = {
         var b = S.puck;
         o.g = { mid: ON.mid, n: ON.oppUid, to: S.to, ph: S.phase, pt: r3(S.pt), sc: [S.score[0], S.score[1]], w: S.winner, wr: S.warned ? 1 : 0, sl: r3(S.stallT),
           lv: Math.round(S.live * 10) / 10, p: [r3(b.x), r3(b.y), r3(b.vx), r3(b.vy)], hc: ON.hc, ev: ON.evs.slice() };
-        if (S.over) o.g.bx = S.P.map(function (p) { return [p.goals, p.shots, p.saves, r3(p.top), p.hits]; });
+        if (S.over) o.g.bx = S.P.map(function (p) { return [p.goals, p.shots, p.saves, r3(p.top), p.hits, p.sog, p.banks, p.own, r3(p.an ? p.av / p.an : 0)]; });
+        if (ON.ser) o.g.sr = [ON.ser.best, ON.ser.g[0], ON.ser.g[1], ON.ser.n];
       } else if (this.claim && this.claim.mid === ON.mid) o.hk = this.claim;
     }
     return o;
@@ -1397,7 +1823,7 @@ var Net = {
     clearInterval(this.pubT); clearInterval(this.tickT);
     if (this.refs) { var r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
     this.refs = null; this.room = ''; this.others = {}; this.claim = null;
-    ON.on = false; ON.mid = 0; ON.rd = 0; ON.oppUid = ''; ON.ox = ON.oy = 0;
+    ON.on = false; ON.mid = 0; ON.rd = 0; ON.oppUid = ''; ON.ox = ON.oy = 0; ON.ser = null;
     try { if (/^#gk-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
 };
@@ -1426,7 +1852,10 @@ function roomTick() {
     // the other player left, or went back to the lobby: end the match here too
     var gone = !opp || opp.uid !== ON.oppUid || (ON.seat === 0) !== host;
     if (gone) { var nm = ON.oppName; ON.mid = 0; ON.rd = 0; showLobby(); toast(TX('{n} left the match', { n: nm }), 2600); return; }
-    if (ON.seat === 0 && G.S.over && ON.rd === ON.mid && opp.rd === ON.mid) hostStart(opp);
+    if (ON.seat === 0 && G.S.over) {
+      if (ON.ser && !ON.ser.done) { if (performance.now() - ON.ser.at > 4000) hostStart(opp, true); }
+      else if (ON.rd === ON.mid && opp.rd === ON.mid) hostStart(opp);
+    }
   } else if (G.mode === 'lobby') {
     if (opp) { if (!ON.oppSeen || ON.oppUid !== opp.uid) { ON.oppSeen = performance.now(); ON.oppUid = opp.uid; } }
     else { ON.oppSeen = 0; ON.oppUid = ''; }
@@ -1434,29 +1863,45 @@ function roomTick() {
     lobbyDraw(l, host, opp);
   }
 }
-function hostStart(opp) {
+// A best of 3, 5 or 7 online is a run of ordinary matches: the host starts the next game (a new match id) by itself 4 s
+// after the last one, and tells the guest how the match stands in g.sr. A guest whose page is older than this just sees
+// each game end and the next one start.
+function hostStart(opp, more) {
   var mid = (Math.floor(Net.now() / 10) % 1e9) || 1;
   if (mid === ON.mid) mid++;
-  netStart(mid, save.to, 0, opp);
+  if (more) ON.ser.n++; else ON.ser = save.games > 1 ? { best: save.games, g: [0, 0], n: 1, done: false, at: 0 } : null;
+  netStart(mid, more ? G.S.to : save.to, 0, opp, more);
+  if (!more) ON.toss = G.S.toss;
   Net.publish(true);
 }
-function netStart(mid, to, seat, opp) {
+// The end of one game online. True when the match goes on.
+function netSeries(w) {
+  var q = ON.ser;
+  if (ON.seat === 0) { q.g[w]++; q.done = q.g[w] * 2 > q.best; q.at = performance.now(); }
+  hudGames(); if (q.done) return false;
+  onGame(w); return true;
+}
+function netStart(mid, to, seat, opp, more) {
+  var old = G.S;
   ON.mid = mid; ON.seat = seat; ON.oppUid = opp.uid; ON.oppName = opp.n || 'Guest'; ON.rd = 0;
   ON.lag = window.NetSmooth ? NetSmooth.lag() : null; ON.snaps = []; ON.evN = 0; ON.evs = []; ON.seenEv = 0; ON.hn = 0;
   ON.lastHit = 0; ON.lastServe = Net.now(); ON.hc = 0; ON.lastCid = 0; ON.cid = 0; ON.claimAt = 0; ON.held = false; Net.claim = null;
   G.cfg = { mode: 'online', lvl: save.lvl, to: to }; G.demo = false;
-  G.S = R.newMatch({ to: to, bots: [null, null], seed: mid >>> 0 });
+  G.S = R.newMatch({ to: to, bots: [null, null], seed: mid >>> 0, first: more ? (ON.ser.n % 2 ? ON.toss : 1 - ON.toss) : null });
+  // the statistics run on through the games of one match
+  if (more && old) G.S.live = old.live;
+  if (more && old) for (var i = 0; i < 2; i++) ['goals', 'shots', 'hits', 'saves', 'top', 'sog', 'banks', 'own', 'av', 'an'].forEach(function (k) { G.S.P[i][k] = old.P[i][k]; });
   G.S.P[1 - seat].ghost = true;
   if (seat === 0) G.S.holdT = HOLD;
-  resetScene(); G.res = null; MOUSE.on = false; keys = {};
-  V.flip = seat === 1; BG.key = ''; $('hud').classList.toggle('swap', seat === 1);
+  resetScene(); G.res = null; keys = {}; rivalColour(null);
+  if (!more) MOUSE.on = false;
   G.mode = 'play'; showOnly(null); bodyMode(false, true); document.body.classList.remove('flat');
   setT('nmA', seatName(0)); setT('nmB', seatName(1)); $('nmB').style.color = '';
-  setT('to', TX('First to {n}', { n: to }));
+  setT('to', TX('First to {n}', { n: to })); setFlip();
   G.intro = 1.1;
-  msg(TX('First to {n}', { n: to }), TX('vs {n}', { n: ON.oppName }), SEAT[seat], -1, 1.6);
-  if (isTouch()) toast(TX('Drag your mallet with a finger'), 2400);
-  else toast(TX('Move with {k}, or use the mouse', { k: KB.label(['p1up', 'p1left', 'p1down', 'p1right'], ' ', '', 1) }), 2600);
+  if (ON.ser) msg(TX('Game {n}', { n: ON.ser.n }), ON.ser.n > 1 ? TX('{a} – {b} in games', { a: ON.ser.g[seat], b: ON.ser.g[1 - seat] }) : TX('Best of {n}', { n: ON.ser.best }) + ' · ' + TX('vs {n}', { n: ON.oppName }), SEAT[seat], -1, 1.6);
+  else msg(TX('First to {n}', { n: to }), TX('vs {n}', { n: ON.oppName }), SEAT[seat], -1, 1.6);
+  if (!more && !(ON.ser && ON.ser.n > 1)) controlToast();
   humTo(0.022);
 }
 function netRematch() {
@@ -1471,7 +1916,7 @@ function netEvents(evs) {
     var e = evs[i];
     if (e.k === 'serve') ON.lastServe = Net.now();
     if (e.k === 'rail') continue;
-    ON.evs.push([++ON.evN, e.k, e.i == null ? -1 : e.i, r3(e.x || 0), r3(e.y || 0), r3(e.sp || 0)]);
+    ON.evs.push([++ON.evN, e.k, e.i == null ? -1 : e.i, r3(e.x || 0), r3(e.y || 0), r3(e.sp || 0), (e.bank ? 1 : 0) + (e.own ? 2 : 0)]);
     if (ON.evs.length > 10) ON.evs.shift();
   }
 }
@@ -1487,11 +1932,10 @@ function applyClaim(c) {
   // move it on by the time the message took
   var n = Math.round(clamp((Net.now() - t) / 1000, 0, 0.4) / (DT / R.SUB));
   for (var i = 0; i < n; i++) if (R.movePuck(SIMQ, b, DT / R.SUB)) break;
-  S.pend = null; S.last = 1;
+  S.pend = null; S.last = 1; R.tally(S, 1);
   var P = S.P[1], now = Net.now();
-  if (sp > P.top) P.top = sp;
   if (now - ON.lastClaimFx > 120) {
-    ON.lastClaimFx = now; P.hits++; if (vy > 1.7) P.shots++;
+    ON.lastClaimFx = now; P.hits++; if (vy > 1.7) P.shots++; if (vy > 0) R.swing(P, sp);
     onEvents([{ k: 'hit', i: 1, x: x, y: y - C.pr, sp: Math.min(sp, 4) }]);
   }
 }
@@ -1501,22 +1945,24 @@ function guestNode(v, ts) {
   var mid = num(g.mid);
   if (mid !== ON.mid) {
     if (g.ph === 'over' || !mid || G.mode === 'menu') return;
+    guestSeries(g.sr);
     var op = Net.others[hostUid()]; netStart(mid, num(g.to) === 5 ? 5 : 7, 1, { uid: hostUid(), n: op ? op.n : 'Host' });
   }
   var S = G.S; if (!S) return;
+  if (g.sr) guestSeries(g.sr);
   if (v.m && ON.lag && ON.lag.note(ts, Net.now())) { ON.snaps.push({ t: ts, x: num(v.m[0]), y: num(v.m[1]) }); if (ON.snaps.length > 24) ON.snaps.shift(); }
   S.score[0] = num(g.sc && g.sc[0]); S.score[1] = num(g.sc && g.sc[1]);
   var ph = g.ph === 'goal' || g.ph === 'over' ? g.ph : 'live';
   if (ph !== S.phase) { S.phase = ph; S.pt = num(g.pt); }
   S.warned = !!g.wr; S.stallT = num(g.sl); S.live = num(g.lv);
-  if (g.bx) for (var i = 0; i < 2; i++) { var bx = g.bx[i] || [], P = S.P[i]; P.goals = num(bx[0]); P.shots = num(bx[1]); P.saves = num(bx[2]); P.top = num(bx[3]); P.hits = num(bx[4]); }
+  if (g.bx) for (var i = 0; i < 2; i++) { var bx = g.bx[i] || [], P = S.P[i]; P.goals = num(bx[0]); P.shots = num(bx[1]); P.saves = num(bx[2]); P.top = num(bx[3]); P.hits = num(bx[4]); P.sog = num(bx[5]); P.banks = num(bx[6]); P.own = num(bx[7]); P.av = num(bx[8]); P.an = 1; ON.box = bx.length; }
   // the host's events, each once
   var evs = Array.isArray(g.ev) ? g.ev : [], out = [];
   for (i = 0; i < evs.length; i++) {
     var e = evs[i]; if (!e || num(e[0]) <= ON.seenEv) continue;
     ON.seenEv = num(e[0]);
     if (e[1] === 'hit' && e[2] === 1) continue;
-    out.push({ k: String(e[1]), i: num(e[2]), x: num(e[3]), y: num(e[4]), sp: num(e[5]) });
+    out.push({ k: String(e[1]), i: num(e[2]), x: num(e[3]), y: num(e[4]), sp: num(e[5]), bank: !!(num(e[6]) & 1), own: !!(num(e[6]) & 2) });
   }
   if (ph === 'over' && !S.over) { S.over = true; S.winner = num(g.w); if (!out.some(function (o) { return o.k === 'over'; })) out.push({ k: 'over', i: S.winner }); }
   if (out.length) onEvents(out);
@@ -1530,6 +1976,12 @@ function guestNode(v, ts) {
   ON.ox += b.x - q.x; ON.oy += b.y - q.y;
   if (ON.ox * ON.ox + ON.oy * ON.oy > 0.09 || ph !== 'live') ON.ox = ON.oy = 0;
   b.x = q.x; b.y = q.y; b.vx = q.vx; b.vy = q.vy; ON.held = false;
+}
+// guest: how the match stands, from the host's g.sr (an older host sends none: one game)
+function guestSeries(sr) {
+  if (!Array.isArray(sr) || !(num(sr[0]) > 1)) { ON.ser = null; return; }
+  var a = num(sr[1]), b = num(sr[2]), best = num(sr[0]);
+  ON.ser = { best: best, g: [a, b], n: num(sr[3]) || 1, done: Math.max(a, b) * 2 > best, at: 0 };
 }
 // guest: one 1/120 s step of its own mallet and its copy of the puck
 function guestStep(S, inp) {
@@ -1573,7 +2025,7 @@ async function joinPrivate() {
   finally { $('joinRoom').disabled = false; }
 }
 function showLobby() {
-  G.mode = 'lobby'; V.flip = false; BG.key = ''; showOnly('lobby'); bodyMode(true, false); document.body.classList.remove('flat');
+  G.mode = 'lobby'; showOnly('lobby'); bodyMode(true, false); document.body.classList.remove('flat'); ON.ser = null;
   if (!G.demo) newDemo();
   humTo(0); $('lobRoom').textContent = Net.room; lobbyDraw(Net.list(), true, null);
 }
@@ -1598,44 +2050,92 @@ function copyInvite() {
 }
 
 // ---------------------------------------------------------------- screens
-var OVS = ['menu', 'lobby', 'helpOv', 'pauseOv', 'over'];
+var OVS = ['menu', 'lobby', 'ladderOv', 'helpOv', 'pauseOv', 'over'];
 function showOnly(id) { OVS.forEach(function (k) { $(k).hidden = k !== id; }); }
 function bodyMode(menu, playing) { document.body.classList.toggle('inmenu', menu); document.body.classList.toggle('playing', playing); }
 function showMenu() {
   if (ON.on) Net.leave();
-  V.flip = false;
-  G.mode = 'menu'; showOnly('menu'); bodyMode(true, false); document.body.classList.remove('flat');
+  G.mode = 'menu'; showOnly('menu'); $('tip').hidden = true; CO.on = false; bodyMode(true, false); document.body.classList.remove('flat');
   refreshMenu(); newDemo(); humTo(0);
 }
 function newDemo() {
-  G.cfg = null; G.demo = true;
+  G.cfg = null; G.demo = true; rivalColour(null);
   G.S = R.newMatch({ to: 99, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0 });
-  resetScene();
+  resetScene(); setFlip();
 }
-function resetScene() { G.fx.length = 0; G.rings.length = 0; G.msgs.length = 0; G.trail.length = 0; G.acc = 0; G.overT = 0; G.flash = 0; V.shake = 0; HC = {}; PTR = {}; ON.ox = ON.oy = 0; }
-function cfgFor(mode) { return { mode: mode, lvl: save.lvl, to: save.to }; }
+// A ladder rival plays in their own colour; everyone else on that side is blue.
+function rivalColour(id) { SEAT[1] = id ? RV[id].c : BLUE; document.documentElement.style.setProperty('--p2', SEAT[1]); }
+function resetScene() { REP.n = 0; REP.t = -1; G.fx.length = 0; G.rings.length = 0; G.msgs.length = 0; G.trail.length = 0; G.acc = 0; G.overT = 0; G.flash = 0; V.shake = 0; HC = {}; PTR = {}; ON.ox = ON.oy = 0; if (G.S) { mark(G.S); setView(G.S, 1); } }
+function cfgFor(mode) {
+  if (mode === 'ladder') return ladderCfg(R.RIVALS[Math.min(ladder.up, R.RIVALS.length - 1)]);
+  if (mode === 'shoot' || mode === 'save') return { mode: 'drill', kind: mode };
+  return { mode: mode, lvl: save.lvl, to: save.to, games: save.games };
+}
+function ladderCfg(id) { return { mode: 'ladder', rival: id, to: 7, games: id === 'vesper' ? 3 : 1 }; }
+// Names the control in use: a finger, a controller, or the keys (as set under Change keys) and the mouse.
+function moveKeys() { return KB.label(['p1up', 'p1left', 'p1down', 'p1right'], ' ', '', 1); }
+function moveHint() {
+  return isTouch() ? TX('Drag your mallet with a finger') : PADS[0] ? TX('Move your mallet with the left stick') : TX('Move with {k}, or use the mouse', { k: moveKeys() });
+}
+function controlToast() { toast(moveHint(), 2600); }
 function startMatch(cfg) {
-  if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
-  G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store(); $('hud').classList.remove('swap');
-  G.S = R.newMatch({ to: cfg.to, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
-  resetScene(); G.res = null; MOUSE.on = false;
+  // your very first match against a bot starts with you on the puck and three short hints (coach); How to play has the rest
+  var first = !save.help && cfg.mode === 'bot';
+  save.help = 1; save.lastMode = cfg.mode === 'drill' ? cfg.kind : cfg.mode; store();
+  G.cfg = cfg; G.demo = false;
+  var drill = cfg.mode === 'drill', two = cfg.mode === '2p', seed = (Math.random() * 4294967296) >>> 0;
+  G.S = drill ? R.newDrill({ kind: cfg.kind, seed: seed }) :
+    R.newMatch({ to: cfg.to, best: cfg.games || 1, bots: two ? [null, null] : [null, cfg.rival || cfg.lvl], seed: seed, face: !first, first: first ? 0 : null });
+  rivalColour(cfg.rival); resetScene(); G.res = null; MOUSE.on = false;
   G.mode = 'play'; showOnly(null); bodyMode(false, true);
-  document.body.classList.toggle('flat', cfg.mode === '2p' && isTouch());
-  setT('nmA', cfg.mode === 'bot' ? TX('You') : 'P1'); setT('nmB', cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) : 'P2');
+  document.body.classList.toggle('flat', two && isTouch());
+  setT('nmA', two ? 'P1' : TX('You')); setT('nmB', cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) : two ? 'P2' : oppName());
   $('nmB').style.color = cfg.mode === 'bot' ? LVC[cfg.lvl] : '';
-  setT('to', TX('First to {n}', { n: cfg.to }));
+  setT('to', TX('First to {n}', { n: cfg.to })); $('gm').hidden = true; setFlip();
   G.intro = 1.1;
-  if (flat()) { msg(TX('Drag in your half'), TX('First to {n}', { n: cfg.to }), SEAT[0], 0, 2); msg(TX('Drag in your half'), TX('First to {n}', { n: cfg.to }), SEAT[1], 1, 2); }
-  else msg(TX('First to {n}', { n: cfg.to }), cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) : TX('WASD vs arrows'), '#fff', -1, 1.6);
-  if (cfg.mode === 'bot' && isTouch()) toast(TX('Drag your mallet with a finger'), 2400);
-  else if (cfg.mode === 'bot') toast(TX('Move with {k}, or use the mouse', { k: KB.label(['p1up', 'p1left', 'p1down', 'p1right'], ' ', '', 1) }), 2600);
+  var goal = TX('First to {n}', { n: cfg.to }), best = cfg.games > 1 ? TX('Best of {n}', { n: cfg.games }) : '';
+  if (drill) msg(cfg.kind === 'shoot' ? TX('Shooting') : TX('Saving'), cfg.kind === 'shoot' ? TX('Goal 1 point, off a rail 2') : TX('Keep them out: 1 point each'), '#fff', -1, 1.7);
+  else if (flat()) for (var i = 0; i < 2; i++) msg(TX('Drag in your half'), (best || goal) + ' · ' + TX('Hit it when it drops'), SEAT[i], i, 2.2);
+  else { msg(best || goal, cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) : two ? twoKeys() : RV[cfg.rival].n + ' · ' + TX(RV[cfg.rival].s), '#fff', -1, 1.1); G.msgs[0].up = true; }
+  CO.on = false; $('tip').hidden = true;
+  if (first) coachStart(); else if (!two) controlToast();
   humTo(0.022);
+}
+function twoKeys() {
+  if (PADS[0] && PADS[1]) return TX('Two controllers');
+  return 'P1: ' + moveKeys() + ' · P2: ' + (PADS[0] ? TX('Controller') : KB.label(['p2up', 'p2left', 'p2down', 'p2right'], ' ', '', 1));
+}
+// The first match's hints, one at a time, each gone once you've done it: move, hit, score. The seven seconds don't run
+// until you've found your mallet.
+var CO = { on: false, step: 0, d: 0, t: 0, x: 0, y: 0 };
+function coachStart() { var m = G.S.P[0]; CO.on = true; CO.step = 0; CO.d = 0; CO.t = 0; CO.x = m.x; CO.y = m.y; coachSay(moveHint()); }
+function coachSay(t) { var el = $('tip'); el.textContent = t; el.hidden = false; }
+function coachDone(step) {
+  if (!CO.on || CO.step > step) return;
+  CO.step = step + 1; CO.t = 0;
+  if (CO.step === 1) coachSay(TX('Now run into the puck: the faster you move, the harder the shot'));
+  else if (CO.step === 2) coachSay(TX('Get it into the slot at the other end. The side rails help'));
+  else { CO.on = false; $('tip').hidden = true; }
+}
+function coach(dt) {
+  var S = G.S, m = S.P[0]; CO.t += dt;
+  if (CO.step === 0) {
+    S.stallT = 0;
+    CO.d += Math.abs(m.x - CO.x) + Math.abs(m.y - CO.y); CO.x = m.x; CO.y = m.y;
+    if (Math.floor(CO.t * 1.4) !== Math.floor((CO.t - dt) * 1.4)) fxRing(m.x, m.y, '#ffd24a', 0.12, 0.6);
+    if (CO.d > 0.3) coachDone(0);
+  } else if (CO.step === 1) { if (m.hits) coachDone(1); }
+  else if (CO.t > 9) coachDone(2);
 }
 function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
 // Online the match can't stop for one player: the menu opens over it and play goes on underneath.
 function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; $('pRestart').hidden = netGame(); showOnly('pauseOv'); keys = {}; PTR = {}; if (!netGame()) humTo(0); }
 function resume() { if (G.mode !== 'pause') return; G.mode = 'play'; showOnly(null); humTo(0.022); }
 function rematch() { if (netGame()) netRematch(); else startMatch(G.cfg); }
+// The main button on the results: the next rival after a ladder win, else the same again.
+function nextRival() { var i = G.cfg && G.cfg.mode === 'ladder' && G.S.winner === 0 ? R.RIVALS.indexOf(G.cfg.rival) + 1 : 0; return i > 0 && i < R.RIVALS.length ? R.RIVALS[i] : ''; }
+function onward() { var id = nextRival(); if (id) startMatch(ladderCfg(id)); else rematch(); }
+function openLadder() { G.mode = 'ladder'; drawLadder(); showOnly('ladderOv'); }
 var helpBack = null;
 function openHelp(after) { helpBack = { mode: G.mode, after: after || null }; G.mode = 'help'; showOnly('helpOv'); }
 function closeHelp() {
@@ -1648,51 +2148,89 @@ function onEsc() {
   if (G.mode === 'play') pause();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
-  else if (G.mode === 'over') showMenu();
+  else if (G.mode === 'over' || G.mode === 'ladder') showMenu();
 }
 function onEnter() {
   if (G.mode === 'menu') startMatch(cfgFor(save.lastMode || 'bot'));
-  else if (G.mode === 'over') rematch();
+  else if (G.mode === 'ladder') startMatch(cfgFor('ladder'));
+  else if (G.mode === 'over') onward();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
 }
 document.addEventListener('visibilitychange', function () { if (document.hidden && G.mode === 'play' && !netGame()) pause(); });
 
-function kmh(v) { return Math.round(v * 3.6); }
+function finishDrill() {
+  var D = G.S.drill, was = practice[D.kind];
+  G.res = { best: D.pts > was, was: was };
+  if (D.pts > was) { practice[D.kind] = D.pts; storeAs(PRA_KEY, practice); }
+}
+function tableRow(tb, cells, hi) {
+  var tr = document.createElement('tr');
+  cells.forEach(function (c, i) { var td = document.createElement('td'); td.textContent = c; if (hi === i) td.className = 'hi'; tr.appendChild(td); });
+  tb.appendChild(tr); return tr;
+}
+function mmss(t) { t = Math.round(t); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + t % 60; }
+function endReplay() { if (REP.t < 0) return; REP.t = -1; $('tip').hidden = true; showOver(); }
 function showOver() {
-  var S = G.S, cfg = G.cfg, w = S.winner, P = S.P;
+  var S = G.S, cfg = G.cfg, w = S.winner, P = S.P, t = $('winT'), note = $('overNote'), tb = $('boxT'), nb = $('nextBtn');
   G.mode = 'over'; bodyMode(false, false); humTo(0);
-  var t = $('winT');
-  if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
+  $('tip').hidden = true; tb.textContent = ''; nb.hidden = true; $('againBtn').className = 'cta';
+  $('againBtn').textContent = TX(S.drill ? 'Again' : 'Rematch'); $('overGames').hidden = true;
+  $('fB').parentNode.hidden = !!S.drill;
+  if (S.drill) {
+    var D = S.drill, st = starsOf(D.kind, D.pts), nx = D.stars[st];
+    t.textContent = starText(st); t.style.color = st ? '#ffd24a' : '';
+    note.textContent = (G.res && G.res.best ? TX('New best!') : TX('Best: {n}', { n: practice[D.kind] })) + ' · ' + (nx ? TX('{n} points for the next star', { n: nx }) : TX('All three stars')); note.hidden = false;
+    tableRow(tb, [TX('Points'), D.pts], 1);
+    tableRow(tb, [D.kind === 'save' ? TX('Saves') : TX('Goals'), TX('{a} of {b}', { a: D.got, b: D.of })]);
+    if (D.kind === 'shoot') tableRow(tb, [TX('Off a rail'), D.bank]);
+    showOnly('over'); sfx(st ? 'win' : 'lose'); return;
+  }
+  if (vsBot()) { t.textContent = w === 0 ? (cfg.mode === 'ladder' ? TX('You beat {p}!', { p: oppName() }) : TX('You win!')) : cfg.mode === 'ladder' ? TX('{p} wins!', { p: oppName() }) : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : oppCol(); }
   else if (cfg.mode === 'online') { t.textContent = w === ON.seat ? TX('You win!') : TX('{p} wins!', { p: ON.oppName }); t.style.color = SEAT[w]; }
   else { t.textContent = TX('{p} wins!', { p: 'P' + (w + 1) }); t.style.color = SEAT[w]; }
-  $('fA').textContent = S.score[0]; $('fB').textContent = S.score[1];
-  $('fA').style.color = SEAT[0]; $('fB').style.color = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
-  var note = $('overNote');
+  // a match of several games shows the games won, with each game's score under it
+  var q = serNow(), sc = q ? q.g : S.score;
+  $('fA').textContent = sc[0]; $('fB').textContent = sc[1];
+  $('fA').style.color = SEAT[0]; $('fB').style.color = oppCol();
+  if (S.log.length > 1) {
+    var gl = $('overGames'); gl.textContent = ''; gl.hidden = false;
+    S.log.forEach(function (r) { var sp = document.createElement('span'); sp.textContent = r[0] + ' – ' + r[1]; sp.style.color = r[0] > r[1] ? SEAT[0] : oppCol(); gl.appendChild(sp); });
+  }
   if (cfg.mode === 'bot') {
     var r = save.rec[cfg.lvl];
     note.textContent = (G.res && G.res.first ? TX('First win against {l}!', { l: TX(LVN[cfg.lvl]) }) + ' ' : '') + TX('Record vs {l}: {w}–{o}', { l: TX(LVN[cfg.lvl]), w: r[0], o: r[1] }) +
       (save.run > 1 ? ' · ' + TX('{n} wins in a row', { n: save.run }) : '');
     note.hidden = false;
+  } else if (cfg.mode === 'ladder') {
+    var id = nextRival(), lr = ladRec(cfg.rival), top = ladder.up >= R.RIVALS.length;
+    note.textContent = w === 0 && top && cfg.rival === 'vesper' ? TX('That’s the whole ladder beaten!') :
+      TX('Record vs {l}: {w}–{o}', { l: oppName(), w: lr[0], o: lr[1] }) + ' · ' + TX('{n} of {of} rivals beaten', { n: ladder.up, of: R.RIVALS.length });
+    note.hidden = false;
+    if (id) { nb.textContent = TX('Next: {p}', { p: RV[id].n }) + ' · ' + TX(RV[id].s); nb.hidden = false; $('againBtn').className = 'ghost'; }
   } else if (cfg.mode === 'online') { note.textContent = TX('Rematch starts when you both press it.'); note.hidden = false; }
   else note.hidden = true;
-  var mins = Math.floor(S.live / 60), secs = Math.round(S.live % 60);
-  var rows = [['Goals', function (p) { return p.goals; }], ['Hard shots', function (p) { return p.shots; }], ['Saves', function (p) { return p.saves; }],
-    ['Hardest hit', function (p) { return TX('{n} km/h', { n: kmh(p.top) }); }, function (p) { return p.top; }]];
-  var tb = $('boxT'); tb.textContent = '';
+  // the statistics, over every game of the match. A host on an older page sends fewer of them.
+  var old = cfg.mode === 'online' && ON.seat === 1 && ON.box < 8;
+  var rows = [['Goals', function (p) { return p.goals; }]];
+  if (old) rows.push(['Hard shots', function (p) { return p.shots; }]);
+  else rows.push(['Shots on goal', function (p) { return p.sog; }]);
+  rows.push(['Saves', function (p) { return p.saves; }]);
+  if (!old) rows.push(['Goals off a rail', function (p) { return p.banks; }]);
+  if (P[0].own + P[1].own) rows.push(['Own goals', function (p) { return p.own; }, function (p) { return -p.own; }]);
+  var kmh = function (v) { return TX('{n} km/h', { n: (v * 3.6).toFixed(1) }); };
+  rows.push(['Fastest shot', function (p) { return kmh(p.top); }, function (p) { return Math.round(p.top * 36); }]);
+  if (!old) rows.push(['Average shot', function (p) { return kmh(p.an ? p.av / p.an : 0); }, function (p) { return p.an ? Math.round(p.av / p.an * 36) : 0; }]);
   var hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
-  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : cfg.mode === 'online' ? seatName(i) : 'P' + (i + 1); th.style.color = i && cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[i]; hr.appendChild(th); }
+  for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = vsBot() ? (i ? oppName() : TX('You')) : cfg.mode === 'online' ? seatName(i) : 'P' + (i + 1); th.style.color = i ? oppCol() : SEAT[0]; hr.appendChild(th); }
   tb.appendChild(hr);
   rows.forEach(function (row) {
-    var tr = document.createElement('tr'), td = document.createElement('td'); td.textContent = TX(row[0]); tr.appendChild(td);
-    var v = (row[2] || row[1]), a = v(P[0]), b = v(P[1]);
-    for (var i = 0; i < 2; i++) { var c = document.createElement('td'); c.textContent = row[1](P[i]); if ((i ? b > a : a > b)) c.className = 'hi'; tr.appendChild(c); }
-    tb.appendChild(tr);
+    var v = row[2] || row[1], a = v(P[0]), b = v(P[1]);
+    tableRow(tb, [TX(row[0]), row[1](P[0]), row[1](P[1])], a > b ? 1 : b > a ? 2 : -1);
   });
-  var trT = document.createElement('tr'), tdT = document.createElement('td'); tdT.textContent = TX('Match time'); trT.appendChild(tdT);
-  var tdV = document.createElement('td'); tdV.colSpan = 2; tdV.textContent = mins + ':' + (secs < 10 ? '0' : '') + secs; trT.appendChild(tdV); tb.appendChild(trT);
+  var tr = tableRow(tb, [TX('Match time'), mmss(S.live)]); tr.lastChild.colSpan = 2;
   showOnly('over');
-  if (cfg.mode === 'bot') sfx(w === 0 ? 'win' : 'lose'); else sfx('win');
+  if (vsBot()) sfx(w === 0 ? 'win' : 'lose'); else sfx('win');
 }
 
 // ---------------------------------------------------------------- menu
@@ -1703,11 +2241,41 @@ function segInit(id, get, set) {
 function segDraw(id, v) { $(id).querySelectorAll('button').forEach(function (bt) { bt.classList.toggle('on', bt.dataset.v === String(v)); }); }
 segInit('lvlSeg', function () { return save.lvl; }, function (v) { save.lvl = v; store(); refreshMenu(); });
 segInit('toSeg', function () { return save.to; }, function (v) { save.to = +v; store(); });
+segInit('gamesSeg', function () { return save.games; }, function (v) { save.games = +v; store(); refreshMenu(); });
+segInit('endsSeg', function () { return save.ends; }, function (v) { save.ends = +v; store(); });
 segInit('tableSeg', function () { return save.table; }, function (v) { save.table = +v; G.table = save.table; store(); BG.key = ''; });
 function refreshMenu() {
   var r = save.rec[save.lvl];
   $('botRec').textContent = r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No games against {l} yet', { l: TX(LVN[save.lvl]) });
+  $('endsOpt').hidden = save.games < 2;
+  var pp = $('ladPips'), all = R.RIVALS.length, nx = $('ladNext'); pp.textContent = '';
+  for (var i = 0; i < all; i++) { var p = document.createElement('i'); p.className = i < ladder.up ? 'done' : i === ladder.up ? 'now' : ''; pp.appendChild(p); }
+  var id = R.RIVALS[Math.min(ladder.up, all - 1)];
+  nx.textContent = ladder.up >= all ? TX('All {n} rivals beaten', { n: all }) : TX('Next: {p}', { p: RV[id].n }) + ' · ' + TX(RV[id].s);
+  $('shootSt').textContent = starText(starsOf('shoot', practice.shoot)); $('saveSt').textContent = starText(starsOf('save', practice.save));
 }
+function drawLadder() {
+  var ul = $('ladList'); ul.textContent = '';
+  R.RIVALS.forEach(function (id, i) {
+    var v = RV[id], li = document.createElement('li'), dot = document.createElement('span'), mid = document.createElement('div'), r = ladRec(id), open = i <= ladder.up, el;
+    li.className = i === ladder.up ? 'now' : open ? '' : 'shut'; dot.className = 'dot'; dot.style.background = v.c;
+    var nm = document.createElement('span'), st = document.createElement('span'), p = document.createElement('p');
+    nm.className = 'nm'; nm.textContent = v.n; st.className = 'st'; st.textContent = TX(v.s) + (r[0] + r[1] ? ' · ' + r[0] + '–' + r[1] : ''); p.textContent = TX(v.d);
+    mid.append(nm, st, p);
+    if (open) {
+      el = document.createElement('button'); el.type = 'button'; el.className = i === ladder.up ? 'cta' : 'ghost'; el.textContent = TX('Play');
+      el.setAttribute('aria-label', TX('Play') + ': ' + v.n); el.addEventListener('click', function () { startMatch(ladderCfg(id)); });
+    } else { el = document.createElement('span'); el.className = 'lk'; el.textContent = TX('Locked'); }
+    li.append(dot, mid, el); ul.appendChild(li);
+  });
+}
+$('ladPlay').addEventListener('click', function () { startMatch(cfgFor('ladder')); });
+$('ladGo').addEventListener('click', openLadder);
+$('ladAll').addEventListener('click', openLadder);
+$('ladBack').addEventListener('click', showMenu);
+$('shootPlay').addEventListener('click', function () { startMatch(cfgFor('shoot')); });
+$('savePlay').addEventListener('click', function () { startMatch(cfgFor('save')); });
+$('nextBtn').addEventListener('click', onward);
 $('botGo').addEventListener('click', function () { startMatch(cfgFor('bot')); });
 $('botPlay').addEventListener('click', function () { startMatch(cfgFor('bot')); });
 $('twoGo').addEventListener('click', function () { startMatch(cfgFor('2p')); });
@@ -1727,10 +2295,18 @@ $('pHelp').addEventListener('click', function () { openHelp(); });
 $('pMute').addEventListener('click', function () { audio(); setMute(!muted); });
 $('againBtn').addEventListener('click', rematch);
 $('oMenu').addEventListener('click', showMenu);
-if (L10) document.addEventListener('backroom:lang', function () { refreshMenu(); setMute(muted); });
+if (L10) document.addEventListener('backroom:lang', function () { refreshMenu(); setMute(muted); if (G.mode === 'ladder') drawLadder(); });
 
 // ---------------------------------------------------------------- the loop
 var lastNow = 0, slowT = 0, slowN = 0;
+function trail() {
+  var b = VW.b, tr = G.trail, p = tr.length > 7 ? tr.shift() : {};
+  p.x = b.x; p.y = b.y; p.sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy); tr.push(p);
+}
+function replayFrame(dt) {
+  REP.t += dt / DT * 0.5; repView(); trail(); stepFX(dt);
+  if (REP.t > REP.n + 30) endReplay();      // half a second on the puck in the slot, then the results
+}
 function frame(now) {
   requestAnimationFrame(frame);
   var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
@@ -1738,6 +2314,7 @@ function frame(now) {
   pollPads();
   var S = G.S, net = netGame(), run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || (net && G.mode === 'pause'));
   if (net) netFrame(dt);
+  if (run && REP.t >= 0) { replayFrame(dt); run = false; }
   if (run && G.intro > 0 && !G.demo) { G.intro -= dt; run = false; stepFX(dt); }
   if (run) {
     G.acc += dt; var n = 0;
@@ -1745,20 +2322,24 @@ function frame(now) {
     if (net) { var mine = G.mode === 'play' ? inputFor(ON.seat) : null; i0 = ON.seat === 0 ? mine : null; i1 = mine; }
     while (G.acc >= DT && n < 24) {
       // online: the host runs the match; the guest moves its own mallet and its own copy of the puck (see netFrame)
+      mark(S);
       if (net && ON.seat === 1) guestStep(S, i1); else R.step(S, i0, net ? null : i1);
+      if (!S.over) recStep(S);
       if (net && ON.seat === 0 && S.hitN !== ON.hn) { ON.hn = S.hitN; ON.lastHit = Net.now(); }
       if (S.ev.length) { if (net && ON.seat === 0) netEvents(S.ev); onEvents(S.ev); S.ev.length = 0; }
       G.acc -= DT; n++;
     }
     if (n >= 24) G.acc = 0;
-    var b = S.puck, sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-    G.trail.push({ x: b.x + ON.ox, y: b.y + ON.oy, sp: sp }); if (G.trail.length > 7) G.trail.shift();
+    setView(S, G.acc / DT); trail();
     if (S.phase !== 'live') G.trail.length = 0;
     stepFX(dt);
+    if (CO.on && G.mode === 'play') coach(dt);
     if (S.over) {
       G.overT += dt;
       if (G.demo && G.overT > 2) newDemo();
-      else if (!G.demo && G.mode === 'play' && G.overT > 2.2) showOver();
+      else if (G.demo || G.mode !== 'play' || (net && ON.ser && !ON.ser.done)) { /* the next game starts by itself */ }
+      else if (canReplay() && G.overT > 1.1) { REP.t = 0; G.trail.length = 0; G.msgs.length = 0; coachSay(TX('The winning goal again')); }
+      else if (G.overT > 2.2) showOver();
     }
   } else if (S && G.mode !== 'pause' && !(G.intro > 0)) stepFX(dt);
   render(dt);
@@ -1775,7 +2356,7 @@ addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestA
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__gp = { G: G, R: R, V: V, save: save, start: startMatch, cfgFor: cfgFor, menu: showMenu, over: showOver, layout: layout,
   keys: function () { return keys; }, ptr: function () { return PTR; },
-  toTable: toTable, SX: SX, SY: SY, freeze: function (on) { G.frozen = on !== false; }, msg: msg };
+  toTable: toTable, SX: SX, SY: SY, VW: VW, REP: REP, CO: CO, ON: ON, Net: Net, ladder: ladder, practice: practice, ladderCfg: ladderCfg, setFlip: setFlip, freeze: function (on) { G.frozen = on !== false; }, msg: msg };
 
 layout();
 setMute(muted);

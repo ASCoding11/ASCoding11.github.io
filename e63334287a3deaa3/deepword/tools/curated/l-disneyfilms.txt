@@ -133,6 +133,50 @@ fun and fancy free
 [deep]
 
 [add]
+The Many Adventures of Winnie the Pooh
+Winnie the Pooh and the Honey Tree
+Winnie the Pooh and the Blustery Day
+Winnie the Pooh and Tigger Too
+Mickey's Christmas Carol
+The Prince and the Pauper
+Frozen Fever
+Olaf's Frozen Adventure
+Once Upon a Snowman
+Song of the South
+So Dear to My Heart
+Disenchanted
+Gnomeo and Juliet
+Strange Magic
+Valiant
+Spies in Disguise
+Ron's Gone Wrong
+The Bob's Burgers Movie
+The Ice Age Adventures of Buck Wild
+Night at the Museum: Kahmunrah Rises Again
+Diary of a Wimpy Kid Christmas: Cabin Fever|cabin fever wimpy kid
+Big City Greens the Movie: Spacecation|big city greens the movie|spacecation
+Recess: Taking the Fifth Grade
+Recess: All Growed Down
+Kim Possible: A Sitch in Time|a sitch in time
+Mickey's Magical Christmas: Snowed in at the House of Mouse|mickeys magical christmas
+Mickey's House of Villains|house of villains
+Winnie the Pooh: Seasons of Giving
+Winnie the Pooh: A Very Merry Pooh Year|a very merry pooh year
+Pooh's Heffalump Halloween Movie
+Winnie the Pooh: Springtime with Roo|springtime with roo
+The Book of Pooh: Stories from the Heart
+Boo to You Too! Winnie the Pooh|boo to you too
+The Lion Guard: Return of the Roar|return of the roar
+Sofia the First: Once Upon a Princess|once upon a princess
+Elena and the Secret of Avalor
+Tinker Bell and the Pixie Hollow Games|pixie hollow games
+Toy Story of Terror
+Toy Story That Time Forgot
+Prep and Landing
+Mickey and the Beanstalk
+The Legend of Sleepy Hollow
+The Wind in the Willows
+Peter and the Wolf
 # ---- more spellings for films the list already has
 the lion king|lion king 1|lion king 1994|lion king one|lion king original
 frozen|frozen 1|frozen one|frozen 2013
@@ -301,6 +345,271 @@ The Three Musketeers|three musketeers|mickey donald goofy the three musketeers|m
 Mickey's Once Upon a Christmas|mickeys once upon a christmas|once upon a christmas
 Mickey's Twice Upon a Christmas|mickeys twice upon a christmas|twice upon a christmas
 Diary of a Wimpy Kid|diary of a wimpy kid 2021|wimpy kid|diary of a wimpy kid rodrick rules|diary of a wimpy kid movie|diary of a wimpy kid the last straw
+Winnie the Pooh: A Valentine for You|a valentine for you
+A Winnie the Pooh Thanksgiving|winnie the pooh thanksgiving
+Winnie the Pooh and Christmas Too
+Winnie the Pooh and a Day for Eeyore|a day for eeyore
+Tigger and Pooh and a Musical Too
+Super Sleuth Christmas Movie|my friends tigger and pooh super sleuth christmas movie
+Super Duper Super Sleuths
+Disney Princess Enchanted Tales: Follow Your Dreams|disney princess enchanted tales|follow your dreams
+Pixie Hollow Bake Off
+Buzz Lightyear of Star Command: The Adventure Begins|buzz lightyear of star command
+Jungle Cubs: Born to Be Wild
+Hercules: Zero to Hero|zero to hero
+Runaway Brain
+Get a Horse
+The Little Matchgirl|little matchgirl
+Lorenzo
+Destino
+One by One
+John Henry
+How to Hook Up Your Home Theater
+The Ballad of Nessie|ballad of nessie
+Tangled Ever After
+Paperman
+Feast
+Inner Workings
+Olaf Presents
+At Home with Olaf
+Myth: A Frozen Tale
+Us Again
+Far from the Tree
+Once Upon a Studio
+Tick Tock Tale
+Prep and Landing: Naughty vs Nice|naughty vs nice
+Prep and Landing: Operation Secret Santa|operation secret santa
+Tangled: Before Ever After|before ever after
+Sofia the First: The Floating Palace|the floating palace
+Sofia the First: The Curse of Princess Ivy|the curse of princess ivy
+Elena of Avalor: Realm of the Jaquins|realm of the jaquins
+Mickeys Tale of Two Witches
+Mickey and Minnie Wish Upon a Christmas
+Mickey Saves Christmas
+Mickey and Friends Trick or Treats
+Phineas and Ferb: Mission Marvel|mission marvel
+Phineas and Ferb: Star Wars
+Phineas and Ferb Christmas Vacation
+Phineas and Ferb: Summer Belongs to You|summer belongs to you
+Phineas and Ferb: Night of the Living Pharmacists|night of the living pharmacists
+Phineas and Ferb: Last Day of Summer
+Star vs the Forces of Evil: The Battle for Mewni|the battle for mewni
+The Phineas and Ferb Effect|milo murphys law the phineas and ferb effect
+DuckTales: Treasure of the Golden Suns|treasure of the golden suns
+Darkly Dawns the Duck|darkwing duck darkly dawns the duck
+Plunder and Lightning|talespin plunder and lightning
+Rescue Rangers to the Rescue|chip n dale rescue rangers to the rescue
+Gargoyles the Movie: The Heroes Awaken|gargoyles the movie|the heroes awaken
+Mighty Ducks the Movie: The First Face-Off|the first face off
+Around the World with Timon and Pumbaa
+Recess Christmas: Miracle on Third Street|miracle on third street
+Mickeys Great Clubhouse Hunt
+Mickeys Adventures in Wonderland
+Mickey Mouse Clubhouse: Road Rally
+Mickey Mouse Clubhouse: Space Adventure
+Mickeys Monster Musical
+Jake and the Never Land Pirates: Peter Pan Returns|peter pan returns
+Jakes Never Land Rescue
+Jake and the Never Land Pirates: Battle for the Book|battle for the book
+Handy Mannys Motorcycle Adventure
+Little Einsteins: Our Huge Adventure|our huge adventure|our big huge adventure
+Little Einsteins: Rockets Firebird Rescue|rockets firebird rescue
+Stanleys Dinosaur Round-Up
+Rolie Polie Olie: The Great Defender of Fun|the great defender of fun
+Rolie Polie Olie: The Baby Bug Blues|the baby bug blues
+Doc McStuffins: Toy Hospital
+Doc McStuffins: The Doc Is 10
+LEGO Star Wars Holiday Special
+LEGO Star Wars Terrifying Tales
+LEGO Star Wars Summer Vacation
+LEGO Frozen Northern Lights
+LEGO Disney Princess: The Castle Quest|the castle quest
+The Wonderful Winter of Mickey Mouse
+The Wonderful Spring of Mickey Mouse
+The Wonderful Summer of Mickey Mouse
+The Wonderful Autumn of Mickey Mouse
+Mickeys Christmas Tales
+Roadside Romeo
+Arjun: The Warrior Prince|arjun the warrior prince
+The Secret of the Magic Gourd
+Sport Goofy in Soccermania|soccermania
+Fluppy Dogs|disneys fluppy dogs
+Once Upon a Halloween
+Luxo Jr
+Tin Toy
+Knick Knack
+Reds Dream
+The Adventures of Andre and Wally B
+Geris Game
+For the Birds
+Boundin
+One Man Band
+Lifted
+Presto
+Partly Cloudy
+Day and Night
+La Luna
+The Blue Umbrella
+Lava
+Sanjays Super Team
+Piper
+Bao
+Mikes New Car
+Jack-Jack Attack
+Mr Incredible and Pals
+Mater and the Ghostlight
+Your Friend the Rat
+BURN-E
+Dugs Special Mission
+George and AJ
+Hawaiian Vacation
+Small Fry
+Partysaurus Rex
+The Legend of Mordu
+Party Central
+Rileys First Date
+Marine Life Interviews
+Miss Fritters Racing Skoool
+Auntie Edna
+Lamp Life
+22 vs Earth
+Ciao Alberto
+Carls Date
+Burrow
+Kitbull
+Purl
+Smash and Grab
+Twenty Something
+Maters Tall Tales
+Dug Days
+Steamboat Willie
+Plane Crazy
+The Gallopin Gaucho
+The Skeleton Dance
+Flowers and Trees
+Three Little Pigs
+The Big Bad Wolf
+Three Little Wolves
+The Tortoise and the Hare
+The Old Mill
+Ferdinand the Bull
+The Ugly Duckling
+The Band Concert
+Lonesome Ghosts
+Clock Cleaners
+Mickeys Trailer
+Brave Little Tailor
+The Pointer
+Der Fuehrers Face
+Lend a Paw
+The Wise Little Hen
+Orphans Benefit
+Thru the Mirror
+Moving Day
+Mickeys Service Station
+Hawaiian Holiday
+Boat Builders
+Donalds Nephews
+The Country Cousin
+Music Land
+The Flying Mouse
+The Grasshopper and the Ants
+Lullaby Land
+Babes in the Woods
+The Goddess of Spring
+The Golden Touch
+Elmer Elephant
+Wynken Blynken and Nod
+Little Hiawatha
+Farmyard Symphony
+Mother Goose Goes Hollywood
+The Practical Pig
+Chicken Little 1943
+Education for Death
+Reason and Emotion
+The New Spirit
+Donalds Snow Fight
+Chip an Dale
+Toy Tinkers
+Trick or Treat 1952
+Plutos Christmas Tree
+Mickeys Birthday Party
+Symphony Hour
+The Little Whirlwind
+The Nifty Nineties
+Mr Duck Steps Out
+Donalds Crime
+Tiger Trouble
+Hockey Homicide
+How to Play Football
+The Art of Skiing
+Motor Mania
+Goofy Gymnastics
+Aquamania
+The Simple Things
+Toot Whistle Plunk and Boom
+Melody 1953
+Ben and Me
+Lambert the Sheepish Lion
+Susie the Little Blue Coupe
+The Little House
+Paul Bunyan
+Pigs Is Pigs
+Donald in Mathmagic Land
+Goliath II
+The Saga of Windwagon Smith
+Its Tough to Be a Bird
+The Small One
+Vincent
+Oilspot and Lipstick
+Tummy Trouble
+Roller Coaster Rabbit
+Trail Mix-Up
+Off His Rockers
+Redux Riding Hood
+The Brave Engineer
+Johnny Appleseed
+Pecos Bill
+Casey at the Bat
+Bongo
+Little Toot
+Once Upon a Wintertime
+Blame It on the Samba
+The Sorcerers Apprentice
+Night on Bald Mountain
+The Rite of Spring
+The Nutcracker Suite
+Dance of the Hours
+Pines of Rome
+Rhapsody in Blue
+The Firebird Suite
+The Steadfast Tin Soldier
+The Carnival of the Animals
+Pomp and Circumstance
+The Pastoral Symphony
+Toccata and Fugue in D Minor
+Pedro
+El Gaucho Goofy
+Aquarela do Brasil
+The Cold-Blooded Penguin
+The Flying Gauchito
+The Whale Who Wanted to Sing at the Met|willie the operatic whale
+Casey Bats Again
+Football Now and Then
+Noahs Ark 1959
+A Symposium on Popular Songs
+Scrooge McDuck and Money
+Winnie the Pooh Discovers the Seasons
+Fun with Mr Future
+The Owl House: Thanks to Them|thanks to them
+The Owl House: For the Future
+The Owl House: Watching and Dreaming|watching and dreaming
+Out (Pixar short)|out pixar
+Loop (Pixar short)|loop pixar
+Float (Pixar short)|float pixar
+Wind (Pixar short)|wind pixar
+Lou (Pixar short)|lou pixar
+Nona (Pixar short)|nona pixar
 
 [drop]
 # "Rescuers Down Under" was a spelling of The Rescuers. It is a separate film, added above.

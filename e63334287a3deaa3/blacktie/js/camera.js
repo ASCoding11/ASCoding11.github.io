@@ -3,10 +3,11 @@
  * aiming, widens with a little motion when sprinting, shifts to the open side in cover, goes to a scope view with the
  * sniper rifle, and V switches to first person. It never passes through walls (casts from the player's axis pull it
  * in and it keeps a margin from every wall); when that leaves it on top of the player, the player isn't drawn.
- * Aim assist lives here too: Assisted Full (snap and follow), Assisted Partial (snap on aim, then free), Free Aim
- * Assisted (slows over targets), Free Aim (none). Flick the look input while locked to switch targets. Every assisted
- * mode also helps without aiming: while firing from the hip the view slows over a target and drifts onto it, and a
- * shot whose sight line passes close to a guard goes to him (C.magnet, used by the player's shots).
+ * Aim assist lives here too (assist, C.magnet). Its one rule: the player's hand always wins. It helps the view onto a
+ * target and never holds it there: a look that points away gets no slowdown and no pull from that very frame, ends a
+ * snap or a lock, and a target left behind isn't taken hold of again for a moment. Four settings: Full (snap and
+ * follow), Partial (a short snap on aim, then only help on the way on), Light (help on the way on, no snap), Off.
+ * The numbers are per device (AA): a mouse needs far less than a stick or a thumb, and never moves by itself.
  */
 (function () {
   'use strict';
@@ -35,7 +36,7 @@
     }
   }
 
-  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
+  C.reset = function (p) { C.yaw = p.yaw; C.pitch = -0.1; first = true; C.lock = null; C._near = null; C._wasAim = false; _lk.x = _lk.y = 0; C.recP = C.recY = 0; C.kickP = C.kickY = 0; };
   // recoil: the view climbs with each shot; 65 % of the climb is given back a moment after the last shot (so a burst
   // settles back near where it started), 35 % stays for the player to pull down
   C.kick = function (dp, dy) { C.kickP += dp; C.kickY += dy; C.recP = (C.recP || 0) + dp * 0.65; C.recY = (C.recY || 0) + dy * 0.65; C.recHold = 0.09; };
@@ -81,65 +82,116 @@
     });
     return list;
   }
-  function aimAt(c, k, dt) {
-    var cam = RP.R.camera, to = c.clone().sub(cam.position);
-    var y = Math.atan2(to.x, to.z), pch = Math.atan2(to.y, Math.hypot(to.x, to.z));
+  // Turn the view toward c so it ends up under the crosshair (the centre of the screen). The camera orbits the pivot
+  // over the shoulder, so turning it also moves it: the angles are worked out from where the camera will be once
+  // it has turned and settled into the aim view (a few rounds of angle -> position -> angle), not from where it is
+  // now. Aiming from its current spot (still pulling in from the hip view when assist snaps) and with a fixed 2
+  // degree nudge to the side left the target well right of the crosshair.
+  // max: at most this many radians of turn (a pull that may only add to the player's own)
+  function aimAt(c, k, dt, max) {
+    var cam = RP.R.camera, ox = cam.position.x, oy = cam.position.y, oz = cam.position.z, y = 0, pch = 0;
+    var settle = !C.fp && !C.scoped && C._gD != null, n = settle ? 4 : 1;
+    for (var i = 0; i < n; i++) {
+      var dx = c.x - ox, dy = c.y - oy, dz = c.z - oz;
+      y = Math.atan2(dx, dz); pch = Math.atan2(dy, Math.hypot(dx, dz));
+      if (i === n - 1) break;
+      // where update() puts the camera for this yaw and pitch: across from the pivot to the shoulder, then back
+      var S = Math.max(0, Math.abs(C._gSh) - (C.shCut || 0)) * (C._gSh < 0 ? -1 : 1), L = Math.max(0.05, C._gD - (C.dCut || 0)), cp = Math.cos(pch);
+      ox = cur.x - Math.cos(y) * S - Math.sin(y) * cp * L; oy = cur.y - Math.sin(pch) * L; oz = cur.z + Math.sin(y) * S - Math.cos(y) * cp * L;
+    }
     // camera looks along (sin yaw, ., cos yaw): adjust yaw/pitch toward the target
-    C.yaw = M.dampAngle(C.yaw, y + 0.035 * C.side, k, dt); C.pitch = M.damp(C.pitch, pch, k, dt);
+    var ny = M.wrap(M.dampAngle(C.yaw, y, k, dt) - C.yaw), np = M.damp(C.pitch, pch, k, dt) - C.pitch, tn = Math.hypot(ny, np);
+    if (max != null && tn > max) { ny *= max / tn; np *= max / tn; }
+    C.yaw += ny; C.pitch += np;
   }
+  // Per device. cone: how far from the crosshair a target may be for a snap (times its size on screen r, and at most
+  // coneMax); snap: seconds it may last; slow: the look's speed right beside a target when moving toward it; pull: how
+  // much a look toward a target is helped along (a share of the player's own turn); follow: how fast the view keeps up
+  // with a target while the thumb rests (only a stick or a thumb, and only on the run or firing); mag: how far from a
+  // body's middle line a round may still be bent to it, in metres [aimed, from the hip].
+  var AA = {
+    kbm:   { cone: 0.8, coneMax: 0.14, snap: 0.12, slow: 0.82, pull: 0,    follow: 0,   mag: [0.32, 0.45] },
+    pad:   { cone: 1.5, coneMax: 0.3,  snap: 0.18, slow: 0.55, pull: 0.35, follow: 3.4, mag: [0.45, 0.65] },
+    touch: { cone: 1.6, coneMax: 0.32, snap: 0.18, slow: 0.6,  pull: 0.4,  follow: 3.6, mag: [0.5, 0.7] }
+  };
+  C.AA = AA;
+  var LEFT = 0.6;   // s: a target the player has moved off isn't taken hold of again for this long
+  var _lk = { x: 0, y: 0 };
+  // which way the look goes against the way to a target, both on screen: 1 straight at it, -1 straight away
+  function toward(lx, ly, t) { var L = Math.hypot(lx, ly) * Math.hypot(t.sx, t.sy); return L > 1e-9 ? (lx * t.sx + ly * t.sy) / L : -1; }
+  // Runs before the frame's look is applied (it sets that look's slowdown, C.friction).
   function assist(p, dt) {
-    var I = RP.In, mode = RP.settings.targeting;
+    var I = RP.In, mode = RP.settings.targeting, A = AA[I.lastDevice] || AA.kbm, lx = p.wheelOpen ? 0 : I.look.x, ly = p.wheelOpen ? 0 : -I.look.y, hand = Math.hypot(lx, ly);
+    // the look of the last tenth of a second or so: one shaky frame doesn't count as a change of mind
+    var ks = Math.exp(-dt * 12); _lk.x = _lk.x * ks + lx; _lk.y = _lk.y * ks + ly;
     // firing from the hip: while the trigger is held, and for about half a second after a shot (clicked pistol shots)
     var dw = RP.Weapons.DEFS[p.cur], firing = !p.aiming && p.hipT > 0 && (I.down('fire') || p.hipT > 0.6);
-    if ((!p.aiming && !firing) || mode === 'free' || dw.melee || dw.cat === 'throw' || p.wheelOpen) { C.lock = null; C._wasAim = p.aiming; return; }
-    var list = targets(p);
+    C.friction = 1;
+    if ((!p.aiming && !firing) || mode === 'free' || dw.melee || dw.cat === 'throw' || p.wheelOpen) { C.lock = null; C._wasAim = p.aiming; C._near = null; return; }
+    var list = targets(p), now = RP.G.time, full = mode === 'assistFull', best = null, bs;
+    list.forEach(function (t) { t.s = Math.hypot(t.sx, t.sy); t.left = t.g._aaLeft > now && t.g._aaLeft < now + 2; });
+    // on aim: the target the crosshair is on or right beside, and never one the player is moving away from
     if (!p.aiming) C.lock = null;
-    if (p.aiming && (I.pressed('aim') || C._wasAim === false)) {
-      // on aim: pick the target nearest the crosshair (assisted modes snap)
-      var best = null, bs = 0.35;
-      list.forEach(function (t) { var s = Math.hypot(t.sx, t.sy); if (s < bs) { bs = s; best = t; } });
-      if (best && mode !== 'freeAssist') C.lock = { g: best.g, t: 0 };
-      else if (best && mode === 'freeAssist') C.snapT = { c: best.c, t: 0.12 };
+    if (p.aiming && C._wasAim === false && mode !== 'freeAssist') {
+      bs = 9;
+      list.forEach(function (t) {
+        if (t.left || t.s >= bs || t.s > Math.min(A.coneMax, t.r * A.cone)) return;
+        if (Math.hypot(_lk.x, _lk.y) > 0.004 && toward(_lk.x, _lk.y, t) < -0.2) return;
+        bs = t.s; best = t;
+      });
+      if (best) C.lock = { g: best.g, t: 0, away: 0 };
     }
     C._wasAim = p.aiming;
-    if (C.snapT) { aimAt(C.snapT.c, 22, dt); C.snapT.t -= dt; if (C.snapT.t <= 0) C.snapT = null; }
     if (C.lock) {
-      var g = C.lock.g, ok = g.alive && list.some(function (t) { return t.g === g; });
-      if (!ok) { C.lock = null; return; }
-      C.lock.t += dt;
-      // flick to switch: a quick look movement picks the next target on that side
-      var flick = I.look.x / Math.max(dt, 1e-3);
-      if (Math.abs(flick) > 6 && C.lock.t > 0.2) {
-        var cur = list.filter(function (t) { return t.g === g; })[0], nxt = null, nd = 9;
-        list.forEach(function (t) { if (t.g === g) return; var dx = t.sx - cur.sx; if (Math.sign(dx) === Math.sign(flick) && Math.abs(dx) < nd) { nd = Math.abs(dx); nxt = t; } });
-        if (nxt) { C.lock = { g: nxt.g, t: 0 }; }
+      var L = C.lock, tg = null; list.forEach(function (t) { if (t.g === L.g) tg = t; });
+      if (!tg) { C.lock = null; return; }
+      L.t += dt;
+      if (full && L.t > 0.2 && Math.abs(lx) / Math.max(dt, 1e-3) > 6) {   // a quick flick takes the next target on that side
+        var nxt = null, nd = 9;
+        list.forEach(function (t) { var dx = t.sx - tg.sx; if (t.g !== L.g && !t.left && Math.sign(dx) === Math.sign(lx) && Math.abs(dx) < nd) { nd = Math.abs(dx); nxt = t; } });
+        if (nxt) { C.lock = { g: nxt.g, t: 0, away: 0 }; return; }
       }
-      var tc = C.lock.g.actor.chest(new T.Vector3()); tc.y += mode === 'assistFull' ? 0.05 : 0;
-      if (mode === 'assistFull') aimAt(tc, 14, dt);
-      else if (C.lock.t < 0.18) aimAt(tc, 20, dt);   // partial: snap, then free
-      else C.lock = null;
-    } else {
-      // near a target: the look slows (friction), and while firing (or aiming with a pad or touch) the view drifts
-      // onto the target's chest, harder the nearer the crosshair already is; it follows a target that moves
-      var best = null, bk = 1;
-      list.forEach(function (t) { var k = Math.hypot(t.sx, t.sy) / t.r; if (k < bk) { bk = k; best = t; } });
-      if (best) {
-        C.friction = bk < 0.45 ? 0.5 : 0.75;
-        var pull = (1 - bk) * (I.down('fire') || I.lastDevice !== 'kbm' ? 1 : 0.35) * (mode === 'freeAssist' ? 0.6 : 1);
-        if (pull > 0.02) aimAt(best.c, 7 * pull, dt);
+      // Any look of the player's own is left alone, frame by frame; more than a hand's shake of it (1 degree, or half
+      // of one during the snap) lets go. Resting, the shake is forgotten.
+      if (hand > 1e-5) {
+        L.away += tg.s > 0.02 && toward(lx, ly, tg) > 0.3 ? 0 : hand;
+        if (L.away > (L.t < A.snap ? 0.009 : 0.0175)) { L.g._aaLeft = now + LEFT; C.lock = null; }
+        return;
       }
+      L.away = Math.max(0, L.away - dt * 0.03);
+      if (!full && L.t > A.snap + 0.02) { C.lock = null; return; }
+      aimAt(L.g.actor.chest(_tc).setY(_tc.y + (full ? 0.05 : 0)), L.t < A.snap ? 28 : 14, dt);
+      return;
     }
+    // Beside a target. Moving toward him the look slows a little, so a sweep settles on him instead of running past, and
+    // on a stick or a thumb the turn is helped along toward him. Moving any other way there is nothing.
+    bs = 1;
+    list.forEach(function (t) { var k = t.s / t.r; if (k < bs) { bs = k; best = t; } });
+    if (C._near && (!best || best.g !== C._near) && toward(_lk.x, _lk.y, C._nearT) < 0) C._near._aaLeft = now + LEFT;   // moved off him
+    C._near = best ? best.g : null; C._nearT = best;
+    if (!best || best.left) return;
+    var light = mode === 'freeAssist' ? 0.6 : 1;
+    if (hand > 1e-5) {
+      var w = M.clamp((toward(lx, ly, best) - 0.3) / 0.4, 0, 1) * M.smooth(M.clamp((1 - bs) / 0.5, 0, 1));
+      if (best.s < 0.012) w = 0;   // already there
+      if (w <= 0) return;
+      C.friction = M.lerp(1, A.slow, w * (0.5 + 0.5 * light));
+      if (A.pull) aimAt(best.c, 9, dt, hand * A.pull * w * light);
+    } else if (A.follow && (p.speed > 0.5 || I.down('fire'))) aimAt(best.c, A.follow * (1 - bs) * light, dt);
   }
+  var _tc = new T.Vector3();
 
-  // Bullet magnetism: a shot whose sight line passes near a guard (within about 0.75 m of the line from his hips to
-  // his head at his range, never under 1.25 or over 6 degrees off) goes to the nearest point of that line, pulled a
-  // little toward the chest (a ray bent only part of the way still misses the body, so it is all or nothing). A line
-  // already on the body is left alone, so aimed head shots stay head shots; either way the shot counts as assisted
-  // (k) and the player's code tightens its spread. -> { dir, k } or null.
+  // Bullet magnetism: a shot whose sight line only just misses a guard (AA.mag metres from the line between his hips and
+  // his head; the body itself reaches about 0.22) goes to the nearest point of that line, pulled a little toward the
+  // chest (a ray bent only part of the way still misses the body, so it is all or nothing). A line already on the body
+  // is left alone, so aimed head shots stay head shots; either way the shot counts as assisted (k) and the player's code
+  // tightens its spread. Nobody the player has moved off, or is moving away from, draws a round. -> { dir, k } or null.
   var _m0 = new T.Vector3(), _m1 = new T.Vector3(), _m2 = new T.Vector3(), _m3 = new T.Vector3(), _mw = new T.Vector3();
+  var BODY = 0.22;
   C.magnet = function (p, ray) {
     if (RP.settings.targeting === 'free') return null;
-    var o = ray.o, dr = ray.dir, best = null, bk = 1, bp = new T.Vector3();
+    var o = ray.o, dr = ray.dir, best = null, bk = 1, bm = 0, bp = new T.Vector3(), A = AA[RP.In.lastDevice] || AA.kbm, now = RP.G.time;
+    var R0 = A.mag[p.aiming ? 0 : 1] * (RP.settings.targeting === 'freeAssist' ? 0.8 : 1), cam = RP.R.camera;
     RP.G.guards.forEach(function (g) {
       if (!g.alive || g.ghost || !g.actor.bones.pelvis) return;
       var a0 = g.actor.bones.pelvis.getWorldPosition(_m0), a1 = g.actor.head(_m1);
@@ -148,13 +200,17 @@
       var den = c - b * b, s = den > 1e-6 ? M.clamp((e - b * dd) / den, 0, 1) : 0, t = b * s - dd;
       if (t < 1.5 || t > 120) return;
       var q = _m3.copy(a0).addScaledVector(u, s), miss = q.distanceTo(_mw.copy(o).addScaledVector(dr, t));
-      var R = M.clamp(0.75, t * 0.022, t * 0.105), k = miss / R;
+      var R = Math.min(R0, t * 0.105), k = miss / R;
       if (k >= bk) return;
+      if (miss > BODY) {
+        if (g._aaLeft > now && g._aaLeft < now + 2) return;
+        var sp = _mw.copy(q).project(cam); if (Math.hypot(_lk.x, _lk.y) > 0.004 && toward(_lk.x, _lk.y, { sx: sp.x * cam.aspect, sy: sp.y }) < -0.2) return;
+      }
       if (!W.los(o.x, o.y, o.z, q.x, q.y, q.z) && !W.los(p.pos.x, p.pos.y + 1.5, p.pos.z, q.x, q.y, q.z)) return;
-      bk = k; best = g; bp.copy(q).lerp(g.actor.chest(_m2), 0.3);
+      bk = k; bm = miss; best = g; bp.copy(q).lerp(g.actor.chest(_m2), 0.3);
     });
     if (!best) return null;
-    if (bk < 0.3) return { dir: dr.clone(), k: 1, g: best };   // already on him
+    if (bm < BODY) return { dir: dr.clone(), k: 1, g: best };   // already on him
     return { dir: bp.sub(o).normalize(), k: 1, g: best };
   };
 
@@ -168,15 +224,16 @@
   C.update = function (dt, p) {
     var I = RP.In, d = RP.Player.def(p);
     // look
-    var fr = C.friction || 1; C.friction = 1;
+    assist(p, dt);
+    var fr = C.friction || 1;
     // the look slows with the zoom, by the ratio of the views' tangents, so the crosshair crosses a target at the same
     // rate on screen whether at the hip, down the sights or through a scope
     var baseFov = narrowFov(TU.camFov + (RP.settings.fov || 0), RP.R.camera.aspect), cf = RP.R.camera.fov;
     var aimSlow = Math.min(1, Math.tan(cf * Math.PI / 360) / Math.tan(baseFov * Math.PI / 360));
+    if (p.aiming) fr *= RP.settings.aimSens || 1;
     if (!p.wheelOpen) { C.yaw -= I.look.x * aimSlow * fr; C.pitch -= I.look.y * aimSlow * fr; }
     // pulling down against the climb uses up what would have been given back
     if (C.recP > 0 && I.look.y > 0) C.recP = Math.max(0, C.recP - I.look.y * aimSlow * fr);
-    assist(p, dt);
     // recoil kicks the view up; it recovers
     C.pitch += C.kickP * Math.min(1, dt * 30); C.yaw += C.kickY * Math.min(1, dt * 30);
     C.kickP *= Math.exp(-dt * 30); C.kickY *= Math.exp(-dt * 30);
@@ -206,6 +263,7 @@
     // a narrow screen (a phone held upright) brings the shoulder in, so the player isn't at the edge of the view; less
     // when aiming, so the body stays clear of the crosshair
     var na = RP.R.camera.aspect / 1.3; if (na < 1) sh *= M.clamp(na, M.lerp(0.35, 0.6, aim), 1);
+    C._gSh = sh * side; C._gD = dist;   // where the camera is heading (aimAt aims from there)
     C.dist = M.damp(C.dist, dist, 9, dt); C.fov = M.damp(C.fov, fov, 10, dt); C.shoulder = M.damp(C.shoulder, sh, 9, dt); C.h = M.damp(C.h, h, 8, dt);
     var cam = RP.R.camera;
     var fwd = new T.Vector3(Math.sin(C.yaw) * Math.cos(C.pitch), Math.sin(C.pitch), Math.cos(C.yaw) * Math.cos(C.pitch));
@@ -221,12 +279,10 @@
       cam.position.copy(eye);
       cam.fov = C.scoped ? 14 : 72;
       p.actor.root.visible = C.scoped ? false : true;
-      if (p.actor.hat) p.actor.hat.visible = false;
       // no head of your own in view (the run leans it past the eye): the head bone shrinks to nothing, taking the face,
       // hair and eyes with it; its position (the eye) is unchanged
       if (p.actor.bones.Head) p.actor.bones.Head.scale.setScalar(0.001);
     } else {
-      if (p.actor.hat) p.actor.hat.visible = true;
       if (p.actor.bones.Head && p.actor.bones.Head.scale.x !== 1) p.actor.bones.Head.scale.setScalar(1);
       // Keep the camera out of walls, with room for the near plane (it reaches 13 to 16 cm out to the corners of the
       // view, so a camera that merely isn't inside a wall still shows through it along one edge of the screen).

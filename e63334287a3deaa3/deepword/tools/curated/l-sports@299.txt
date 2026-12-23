@@ -120,5 +120,246 @@ flyboarding
 bog snorkelling
 surf ski
 canyoning
+beach volleyball
+ice canoeing
+ice fishing
+Offshore Powerboat Racing
+Jet Ski Racing
+Yacht Racing
+Ocean Racing
+Match Racing
+Keelboat Racing
+Catamaran Sailing
+Model Yacht Racing
+Sculling
+Single Sculls
+Gig Rowing
+Surfboat Racing
+Prone Paddleboarding
+Paddleboard Racing
+Stand Up Paddle Surfing
+SUP Yoga
+Waveski
+Wakeskating
+Cable Wakeboarding
+Kite Foiling
+Windfoiling
+Parasailing
+River Surfing
+Tow-in Surfing
+Longboard Surfing
+Shortboard Surfing
+Tandem Surfing
+Rescue Swimming
+Lifeguard Racing
+Apnea
+Underwater Orienteering
+Underwater Football
+Underwater Target Shooting
+Underwater Ice Hockey
+Synchronised Diving
+Water Basketball
+Inner Tube Water Polo
+Freestyle Kayaking
+Playboating
+Squirt Boating
+Surf Kayaking
+Creeking
+River Boarding
+Hydrospeed
+Tubing
+Packrafting
+Bass Fishing
+Big Game Fishing
+Surfcasting
+Bowfishing
+Aquabike
+Log Rolling
+Dock diving
+Canoe marathon
+Wildwater canoeing
+Canoe freestyle
+Beach sprint rowing
+Lightweight rowing
+Sweep rowing
+Double sculls
+Quadruple sculls
+Coxless four
+Coxed eight
+Freestyle swimming
+Backstroke
+Breaststroke
+Butterfly stroke
+Individual medley
+Medley relay
+Masters swimming
+Long distance swimming
+Mermaiding
+Aqua jogging
+Water walking
+Water volleyball
+Flippa ball
+Beach water polo
+Static apnea
+Dynamic apnea
+Skandalopetra
+Underwater wrestling
+Laser sailing
+Dinghy racing
+Skiff sailing
+Offshore sailing
+Team racing
+Fleet racing
+Punting
+Bamboo rafting
+Raft racing
+Bathtub racing
+Cardboard boat racing
+Dory racing
+Whaleboat rowing
+Currach racing
+Ocean rowing
+Skiffing
+Trainera
+Drag boat racing
+F1 powerboat racing
+Jet sprint
+Airboat racing
+Hydrofoiling
+Efoiling
+Water ski racing
+Show skiing
+Slalom water skiing
+Trick skiing
+Water ski jumping
+Banana boating
+Cliff jumping
+Tombstoning
+Canyoneering
+SUP racing
+SUP polo
+SUP surfing
+Tidal bore surfing
+Wave pool surfing
+Kneeboard surfing
+Kite racing
+Windsurf slalom
+Speed sailing
+Coarse fishing
+Match fishing
+Sea fishing
+Trolling
+Noodling
+Tenkara
+Kayak fishing
+Surf fishing
+Tournament fishing
+Trout fishing
+Watercross
+Ice diving
+Biribol
+Vallam kali
+Tin bath racing
+Pumpkin regatta
+Water zorbing
+Lifesaving sport
+Board rescue
+Boom run
+Naval pentathlon
+Biathle
+Triathle
+Canoe orienteering
+Half Ironman
+Olympic triathlon
+Super sprint triathlon
+Indoor triathlon
+Ultraman
+Paipo boarding
+Alaia surfing
+Canoe surfing
+para swimming
+para canoe
+para rowing
+para triathlon
+personal watercraft racing
+rowing eights
+kayak polo
+deep water soloing
+triathlon sprint
+cross triathlon
+off road triathlon
+stand up paddleboarding
+Flowboarding
+Wakefoiling
+Pump foiling
+Downwind foiling
+SUP foiling
+Skurfing
+Bellyboarding
+Whitewater SUP
+iQFoil
+Formula Kite
+Jet surfing
+1 metre springboard
+3 metre springboard
+10 metre platform
+Horse surfing
+Ice mile
+Relay swimming
+Monofin swimming
+Constant weight apnea
+Free immersion
+No limits apnea
+Variable weight apnea
+Wreck diving
+Drift diving
+Technical diving
+Sport diving
+Snuba
+Aqua zumba
+Aqua cycling
+Coxless pair
+Coxed four
+Coxed pair
+Lightweight double sculls
+Octuple sculls
+Bumps racing
+Head racing
+Optimist sailing
+470 sailing
+49er sailing
+Finn class sailing
+Nacra 17
+Star class sailing
+Hobie Cat racing
+Flying Dutchman sailing
+Moth sailing
+Sunfish sailing
+America's Cup
+SailGP
+Solo sailing
+Canoe sailing
+Kayak cross
+Boatercross
+Pedalo racing
+Water jousting
+Gondola racing
+Venetian rowing
+Longboat racing
+Pirogue racing
+Coracle racing
+Cable skiing
+Jet ski freestyle
+Thundercat racing
+Surf ironman
+IRB racing
+Nippers
+Pool lifesaving
+Sea swimming
+Handplaning
+Hiyang tannaba
+Pacu jalur
+Vela latina canaria
+Skûtsjesilen
 
 [drop]

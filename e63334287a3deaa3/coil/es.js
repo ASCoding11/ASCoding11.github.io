@@ -1,4 +1,4 @@
-// Coil in Spanish (see README and /e63334287a3deaa3/lang.js). English → Spanish, our own words.
+// Slither Snake in Spanish (see README and /e63334287a3deaa3/lang.js). English → Spanish, our own words.
 // Wardrobe item names come from cosmetics.js's shared catalogue and stay as they are there.
 if (window.BackRoomLang) BackRoomLang.add({
   'Arena': 'Arena', 'Leaderboard': 'Posiciones', 'Length': 'Largo', 'Rank': 'Puesto', 'Kills': 'Cortes', 'BOOST': 'TURBO', 'Sound on': 'Sonido encendido',

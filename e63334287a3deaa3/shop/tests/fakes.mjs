@@ -94,6 +94,17 @@ export function fakeFirestore() {
         api.batchGets = (api.batchGets || 0) + 1;
         return res(200, body.documents.map(n => { const d = docs.get(pathOf(n)); return d ? { found: { name: n, fields: JSON.parse(JSON.stringify(d.fields)) } } : { missing: n }; }));
       }
+      // Listing a top-level collection (documents.list), with orderBy '<field> desc' or '<field>' and pageSize.
+      if (method === 'GET' && u.pathname.startsWith('/v1/' + DOCS + '/') && !decodeURIComponent(u.pathname.slice(('/v1/' + DOCS + '/').length)).includes('/')) {
+        const col = decodeURIComponent(u.pathname.slice(('/v1/' + DOCS + '/').length)), ob = (u.searchParams.get('orderBy') || '').split(' ');
+        let list = [...docs.entries()].filter(([k]) => k.startsWith(col + '/') && !k.slice(col.length + 1).includes('/')).map(([k, d]) => ({ name: DOCS + '/' + k, fields: JSON.parse(JSON.stringify(d.fields)) }));
+        if (ob[0]) {
+          const val = (d) => { const f = d.fields[ob[0]]; return f ? Number(f.integerValue != null ? f.integerValue : f.doubleValue) : null; };
+          list = list.filter(d => val(d) !== null).sort((a, b) => (val(a) - val(b)) * (ob[1] === 'desc' ? -1 : 1));
+        }
+        const n = Number(u.searchParams.get('pageSize') || 0);
+        return res(200, list.length ? { documents: n ? list.slice(0, n) : list } : {});
+      }
       if (method === 'GET' && u.pathname.startsWith('/v1/' + DOCS + '/')) {
         const p = decodeURIComponent(u.pathname.slice(('/v1/' + DOCS + '/').length)), tx = u.searchParams.get('transaction');
         const d = docs.get(p);

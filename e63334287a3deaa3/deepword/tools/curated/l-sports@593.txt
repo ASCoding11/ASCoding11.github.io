@@ -167,5 +167,468 @@ bmx freestyle
 downhill mountain biking
 road cycling
 open water swimming
+bodybuilding
+ice swimming
+power walking
+juggling
+kendama
+bouldering
+free diving
+spearfishing
+big wave surfing
+snowkiting
+ski mountaineering
+telemark skiing
+speed skiing
+whitewater kayaking
+cave diving
+canyoning
+caving
+keirin
+bmx racing
+trials
+enduro
+aerials
+slalom
+giant slalom
+super g
+ski cross
+ski jumping
+ski ballet
+nordic combined
+short track speed skating
+artistic roller skating
+high diving
+platform diving
+springboard diving
+cliff diving
+finswimming
+modern pentathlon
+rogaining
+ekiden
+clay pigeon shooting
+knife throwing
+kite flying
+Lead Climbing
+Sport Climbing
+Free Solo Climbing
+Trad Climbing
+Deep Water Soloing
+Alpine Skiing
+Freeride Skiing
+Splitboarding
+Banked Slalom
+Snowskating
+Mountain Unicycling
+Trials Unicycling
+Dirt Jumping
+Fat Biking
+Individual Pursuit
+Time Trial Cycling
+Hill Climb Cycling
+Bike Packing
+Randonneuring
+Audax
+Touring Cycling
+Flatland BMX
+Street BMX
+Vert BMX
+Freestyle Skateboarding
+Street Skateboarding
+Downhill Skateboarding
+Vert Skating
+Aggressive Inline Skating
+Freestyle Skating
+Singles Skating
+Long Distance Skating
+Nordic Skating
+Vertical Kilometer
+Cross Country Running
+Road Running
+Half Marathon
+Parkrun
+Backward Running
+Single Sculls
+Sculling
+Prone Paddleboarding
+Paddleboard Racing
+Waveski
+Wakeskating
+Kite Foiling
+Windfoiling
+River Surfing
+Longboard Surfing
+Shortboard Surfing
+Apnea
+Freestyle Kayaking
+Playboating
+Squirt Boating
+Surf Kayaking
+Creeking
+River Boarding
+Packrafting
+Bass Fishing
+Surfcasting
+Bowfishing
+Speed Flying
+Speed Riding
+Powered Paragliding
+Canopy Piloting
+Freeflying
+Skysurfing
+Highlining
+Tricklining
+Sand Skiing
+Volcano Boarding
+Kite Buggying
+Kite Landboarding
+Blokarting
+Street Luge
+Skibobbing
+Pole Sport
+Aerial Silks
+Aerial Hoop
+Double Mini Trampoline
+Power Tumbling
+Artistic Gymnastics
+Joggling
+Diabolo
+Freestyle Frisbee
+Olympic Weightlifting
+Bench Press
+Deadlift
+Raw Powerlifting
+Grip Sport
+Stone Lifting
+Atlas Stones
+Log Lift
+Farmer's Walk
+Hyrox
+Burpee Racing
+Indoor Cycling
+Sim Racing
+Golf Putting
+Long Drive Golf
+Speed Golf
+Crazy Golf
+Adventure Golf
+Pool
+Trick Shot Pool
+Five Pin Bowling
+Skee-Ball
+Ski Archery
+Laser Run
+Triathlon Sprint
+Aquabike
+Cross Triathlon
+Winter Triathlon
+Quadrathlon
+Tetrathlon
+Mile Run
+Memory Sport
+Chess960
+Correspondence Chess
+Model Yacht Racing
+Radio Controlled Car Racing
+Trampoline gymnastics
+Canoe marathon
+Wildwater canoeing
+Canoe freestyle
+Vert skateboarding
+Slalom skateboarding
+Air rifle
+Air pistol
+Double trap
+Five stand
+Benchrest shooting
+Practical shooting
+Cowboy action shooting
+Silhouette shooting
+Bullseye shooting
+Field target
+Long range shooting
+Muzzleloading
+Three gun
+Field archery
+Target archery
+3D archery
+Flight archery
+Clout archery
+Crossbow shooting
+Compound archery
+Recurve archery
+Barebow archery
+Slingshot shooting
+Blowgun
+Atlatl
+Club throw
+Weight throw
+200 metres
+1500 metres
+5000 metres
+10000 metres
+110 metres hurdles
+400 metres hurdles
+Standing long jump
+Standing high jump
+Indoor track
+Snowshoe running
+Plogging
+24 hour run
+Backyard ultra
+Rucking
+Scrambling
+Bushwalking
+Tramping
+Peak bagging
+Geocaching
+Via ferrata
+Aid climbing
+Dry tooling
+Buildering
+Tree climbing
+Competition climbing
+Crack climbing
+Freestyle swimming
+Backstroke
+Breaststroke
+Butterfly stroke
+Individual medley
+Masters swimming
+Long distance swimming
+Mermaiding
+Aqua jogging
+Water walking
+Static apnea
+Dynamic apnea
+Skandalopetra
+Laser sailing
+Punting
+Efoiling
+Cliff jumping
+Tombstoning
+SUP surfing
+Tidal bore surfing
+Wave pool surfing
+Kneeboard surfing
+Coarse fishing
+Match fishing
+Sea fishing
+Noodling
+Fly casting
+Tenkara
+Kayak fishing
+Surf fishing
+Trout fishing
+Deer stalking
+Wildfowling
+Hacking
+Glider aerobatics
+Microlight flying
+Accuracy landing
+Speed skydiving
+Cycle touring
+Time trialling
+Mountain bike trials
+BMX dirt
+Jam skating
+Rhythm skating
+Roller dance
+Roller figure skating
+Freestyle slalom skating
+Longboard dancing
+Freeboarding
+Caster boarding
+Snakeboarding
+Freestyle scootering
+Electric skateboarding
+Solo ice dance
+Monobob
+Kicksledding
+Freeskiing
+Ski halfpipe
+Ski big air
+Ski slopestyle
+Snowboard halfpipe
+Snowboard slopestyle
+Snowboard big air
+Freeride snowboarding
+Freestyle snowboarding
+Alpine snowboarding
+Snow surfing
+Monoskiing
+Sit skiing
+Skiboarding
+Cross country sprint
+Skiathlon
+Ski marathon
+Skate skiing
+Classic skiing
+Horse
+Discathon
+Hopscotch
+Hula hooping
+Pogo
+Stilt walking
+Powerbocking
+Kangoo jumps
+Tricking
+Pole dancing
+Aerial yoga
+Twirling
+Wheel gymnastics
+Cyr wheel
+Chinese pole
+Competitive yoga
+Qigong
+Shadow boxing
+One foot high kick
+Two foot high kick
+Alaskan high kick
+Kneel jump
+Scissor broad jump
+Clean and jerk
+Squat
+Armlifting
+Steinstossen
+Stone carrying
+Harri jasotze
+Pole climbing
+Biathle
+Triathle
+Radio orienteering
+Speedrunning
+Pinball
+Devil sticks
+Poi
+Freestyle footbag
+Top spinning
+Stunt kite flying
+Stone skimming
+Coconut tree climbing
+caber toss
+100 metres
+hill walking
+stand up paddleboarding
+horse riding
+dirt biking
+parachuting
+sledding
+nordic skiing
+tenpin bowling
+rope skipping
+trampolining
+freerunning
+Flowboarding
+Fingerboarding
+Pump foiling
+Downwind foiling
+SUP foiling
+Snurfing
+Bellyboarding
+Bowl skating
+Surfskating
+1 metre springboard
+3 metre springboard
+10 metre platform
+10m air rifle
+10m air pistol
+Rapid fire pistol
+Three position rifle
+Prone rifle
+Free pistol
+Olympic trap
+Olympic skeet
+Running target shooting
+Fullbore rifle
+Smallbore rifle
+F-class shooting
+Service rifle
+High power rifle
+Precision rifle
+Steel challenge
+IDPA
+USPSA
+Action shooting
+Hunter field target
+Gallery rifle
+Helice shooting
+Down the line
+Universal trench
+American trap
+American skeet
+English sporting
+FITASC sporting
+Compak sporting
+Field crossbow
+Match crossbow
+Indoor archery
+Run archery
+Archery golf
+Roving archery
+Wand shooting
+Beursault
+Turkish archery
+Mongolian archery
+Disc accuracy
+Trick roping
+Target sprint
+Hobby horsing
+Tour skating
+Kortebaan
+Cat skiing
+Glade skiing
+Powder skiing
+Extreme skiing
+Indoor skiing
+Dry slope skiing
+Normal hill ski jumping
+Large hill ski jumping
+Cresta tobogganing
+Competition ice climbing
+Ice mile
+Sledge jump
+Compulsory figures
+Standing triple jump
+Vault
+Floor exercise
+Balance beam
+Uneven bars
+Horizontal bar
+Parallel bars
+Pommel horse
+Still rings
+Freestyle jump rope
+Wall trampoline
+Wheelchair marathon
+Wheelchair slalom
+Unicycle racing
+Freestyle unicycling
+Flatland unicycling
+Street unicycling
+Hour record
+Ultracycling
+Inline figure skating
+Footbiking
+Monofin swimming
+Constant weight apnea
+Free immersion
+No limits apnea
+Variable weight apnea
+Optimist sailing
+Finn class sailing
+Moth sailing
+Sunfish sailing
+Solo sailing
+Sea swimming
+Handplaning
+Jacks
+Jegichagi
+Fahombo
+Kiiking
+Flag throwing
+Barra aragonesa
+Salto del pastor
+Highland dancing
 
 [drop]

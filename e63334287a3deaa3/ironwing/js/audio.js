@@ -1,4 +1,4 @@
-/* Ironwing audio: everything synthesised with Web Audio (no sound files). The engine is two detuned saws and a pulse
+/* WWII: Ironwing audio: everything synthesised with Web Audio (no sound files). The engine is two detuned saws and a pulse
    through a low-pass whose pitch follows the propeller; wind is filtered noise that rises with airspeed. One-shots
    (guns, cannon, bombs, flak, splashes, radio clicks) are short noise and tone envelopes, panned and dimmed by distance
    (and delayed by it for anything farther than 300 m: sound travels at 343 m/s). */
@@ -31,7 +31,7 @@
     // warning tone (stall horn)
     const wo = ctx.createOscillator(); wo.type = 'square'; wo.frequency.value = 560; const wgn = ctx.createGain(); wgn.gain.value = 0; wo.connect(wgn); wgn.connect(comp); wo.start();
     warn = { g: wgn };
-    A.ok = true;
+    A.ok = true; A.ctx = ctx; A.master = master;      // (the music plays into the master as well: music.js)
   }
   ['pointerdown', 'keydown', 'touchstart'].forEach(k => addEventListener(k, () => { init(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, { capture: true }));
   A.setVolume = v => { if (master && !muted) master.gain.value = v; };
@@ -39,9 +39,20 @@
   A.setMute = function (m) { muted = m; if (master) master.gain.value = muted ? 0 : IW.S.vol; };
 
   // engine: rpm 0..1, throttle 0..1, airspeed m/s, on: running
-  A.engine = function (rpm, thr, speed, on) {
+  // jet: the same three voices retuned (a turbine's whine well above a propeller's beat) under a wider, hissing filter
+  A.engine = function (rpm, thr, speed, on, jet) {
     if (!ctx) return;
-    const t = ctx.currentTime, f = 34 + rpm * 62;
+    const t = ctx.currentTime;
+    if (jet) {
+      const f = 150 + rpm * 520;
+      eng.o1.frequency.setTargetAtTime(f, t, 0.25); eng.o2.frequency.setTargetAtTime(f * 1.503, t, 0.25); eng.o3.frequency.setTargetAtTime(52 + rpm * 40, t, 0.2);
+      eng.lp.frequency.setTargetAtTime(900 + thr * 2600 + rpm * 900, t, 0.2);
+      eng.g.gain.setTargetAtTime(on ? 0.022 + thr * 0.05 : 0, t, 0.2);
+      wind.g.gain.setTargetAtTime(on ? Math.min(0.42, 0.05 + rpm * 0.1 + speed * speed / 150000) : 0, t, 0.2);
+      wind.bp.frequency.setTargetAtTime(420 + rpm * 500 + speed * 4, t, 0.2);
+      return;
+    }
+    const f = 34 + rpm * 62;
     eng.o1.frequency.setTargetAtTime(f, t, 0.08); eng.o2.frequency.setTargetAtTime(f * 1.012, t, 0.08); eng.o3.frequency.setTargetAtTime(f * 0.5, t, 0.08);
     eng.lp.frequency.setTargetAtTime(380 + thr * 1400 + rpm * 300, t, 0.1);
     eng.g.gain.setTargetAtTime(on ? 0.05 + thr * 0.11 : 0, t, 0.15);
@@ -49,7 +60,7 @@
     wind.bp.frequency.setTargetAtTime(300 + speed * 6, t, 0.2);
   };
   A.stallHorn = function (on) { if (warn) warn.g.gain.setTargetAtTime(on && (ctx.currentTime * 4 | 0) % 2 ? 0.035 : 0, ctx.currentTime, 0.01); };
-  A.silence = function () { if (!ctx) return; const t = ctx.currentTime; eng.g.gain.setTargetAtTime(0, t, 0.2); wind.g.gain.setTargetAtTime(0, t, 0.2); warn.g.gain.setTargetAtTime(0, t, 0.02); };
+  A.silence = function () { if (!ctx) return; const t = ctx.currentTime; eng.g.gain.setTargetAtTime(0, t, 0.2); wind.g.gain.setTargetAtTime(0, t, 0.2); warn.g.gain.setTargetAtTime(0, t, 0.02); if (A.rain) A.rain(0); };
 
   // distance, pan and delay for a sound at world position p
   function place(p) {
@@ -95,5 +106,22 @@
   A.whoosh = function (p) { if (!ctx) return; const o = out(p, 0.6); noise(o.node, o.t, 0.7, 600, 3200, 'bandpass', 1.4, 0.4); };
   A.clunk = function () { if (!ctx) return; const t = ctx.currentTime; noise(sfx, t, 0.18, 600, 120, 'lowpass', 1, 0.5); tone(sfx, t, 0.12, 120, 60, 'square', 0.12); };
   A.radio = function () { if (!ctx) return; const t = ctx.currentTime; noise(sfx, t, 0.08, 3000, 2500, 'bandpass', 4, 0.12); tone(sfx, t + 0.02, 0.05, 1400, 1400, 'sine', 0.04); };
+  // thunder: a crack if it is near, then the long roll, arriving as late as the distance makes it
+  A.thunder = function (p) {
+    if (!ctx) return; const pl = place(p); if (pl.d > 14000) return;
+    const g = ctx.createGain(); g.gain.value = 1.5 / (1 + pl.d / 1800); g.connect(sfx);
+    const t = ctx.currentTime + pl.d / 343, far = IW.clamp(pl.d / 5000, 0, 1);
+    if (far < 0.8) noise(g, t, 0.3, 3200 * (1 - far), 180, 'lowpass', 0.7, 0.9 * (1 - far));
+    for (let i = 0; i < 4; i++) noise(g, t + 0.08 + i * 0.4 + Math.random() * 0.25, 1.5 + Math.random() * 1.2, 240 - i * 35, 32, 'lowpass', 0.8, 0.85 - i * 0.16);
+    tone(g, t, 2.0, 52, 24, 'sine', 0.55);
+  };
+  // rain on the airframe: k 0..1
+  let rainN = null;
+  A.rain = function (k) {
+    if (!ctx) return;
+    if (!rainN) { if (k < 0.01) return; const s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true; const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2600; const g = ctx.createGain(); g.gain.value = 0; s.connect(f); f.connect(g); g.connect(sfx); s.start(); rainN = g; }
+    rainN.gain.setTargetAtTime(IW.playing && IW.playing() ? k * 0.1 : 0, ctx.currentTime, 0.3);
+  };
+  A.bell = function () { if (!ctx) return; const t = ctx.currentTime; for (const d of [0, 0.34]) { tone(sfx, t + d, 1.1, 1244, 1240, 'triangle', 0.09); tone(sfx, t + d, 0.5, 2960, 2950, 'sine', 0.025); } };      // the ship's bell, twice: a new best
   A.click = function () { if (!ctx) return; tone(sfx, ctx.currentTime, 0.03, 900, 700, 'square', 0.05); };
 })();

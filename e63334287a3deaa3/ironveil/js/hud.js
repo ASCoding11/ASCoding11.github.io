@@ -1,4 +1,4 @@
-/* Midnight Ops: the HUD. DOM elements over the canvas, updated only when their value changes. The compass and the
+/* WWII: Frontline: the HUD. DOM elements over the canvas, updated only when their value changes. The compass and the
    radar are small 2D canvases. Objective markers are DOM diamonds placed by projecting their world position. Since
    December 2026 nothing on it names what it is: no "Objective" over the objective, no "Health" over the bar, no mission
    name (the status panel heads with the objective); and the type is Oswald, Teko for the numbers and Barlow Condensed
@@ -11,7 +11,7 @@
   const set = (k, e, val) => { if (last[k] !== val) { last[k] = val; e.textContent = val; } };
   const UI = '"Oswald", "Arial Narrow", sans-serif', SMALL = '"Barlow Condensed", "Arial Narrow", sans-serif';      // (canvas text: the HUD's own faces)
   H.init = () => {
-    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpb', 'h-hpc', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-use', 'scope', 'sc-hint', 'sc-br', 't-steady', 'h-radar'].forEach((k) => { el[k] = $(k); });
+    ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpb', 'h-hpc', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-hit', 't-nade', 't-use', 'scope', 'sc-hint', 'sc-br', 't-steady', 'h-radar'].forEach((k) => { el[k] = $(k); });
     cctx = el.compass.getContext('2d'); radarInit();
     for (let i = 0; i < 30; i++) { const p = document.createElement('i'); el['h-pips'].appendChild(p); pips.push(p); }
     el.dmg = [].slice.call(document.querySelectorAll('.h-dmg i')); el.ct = [].slice.call(document.querySelectorAll('#cross i'));
@@ -23,7 +23,7 @@
     if (MO.touch) document.body.classList.add('touch');
   };
   H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); if (on) { rd.t = 0; rd.chk = 0; }      // (the radar: drawn on the first frame back)
-    el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
+    el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; el.touch.classList.remove('map'); document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
   H.msg = (t) => { const m = el['h-msg']; m.textContent = t; m.className = 'h-msg'; void m.offsetWidth; m.className = 'h-msg on'; };
   H.wave = (t) => { const m = el['h-wave']; m.textContent = t; m.className = 'h-wave'; void m.offsetWidth; m.className = 'h-wave on'; };
   H.objective = (label, title, done, total, word) => {      // (label, "Objective", is no longer shown: the objective speaks for itself)
@@ -48,6 +48,9 @@
      (buildings, walls, hedges, fences), and the mission's place names (mapNotes). Drawn every frame it is open: the
      targets, the way out once it is open, your ping and where you are. Nothing about the enemy: it is a map, not a radar. */
   let mapOn = false, mapStatic = null;
+  /* the outline of a turned collider (phys.js, ob) on a plan; f turns metres into the plan's pixels */
+  function obPath(s, b, f) { s.beginPath(); for (let k = 0; k < 4; k++) { const lx = (k === 1 || k === 2 ? 1 : -1) * b.hx, lz = (k < 2 ? -1 : 1) * b.hz;
+    const x = f(b.ox + b.oc * lx + b.os * lz), z = f(b.oz - b.os * lx + b.oc * lz); if (k) s.lineTo(x, z); else s.moveTo(x, z); } s.closePath(); }
   const MAPR = 76, ms = (v, N) => (v + MAPR) / (2 * MAPR) * N, INK = '#3a3326';
   function mapBase(N) {
     const cv = document.createElement('canvas'); cv.width = cv.height = N; const s = cv.getContext('2d'), G = 304, im = s.createImageData(G, G), d = im.data;
@@ -60,8 +63,8 @@
     for (let v = -60; v <= 60; v += 20) { const p = Math.round(ms(v, N)) + 0.5; s.moveTo(p, 0); s.lineTo(p, N); s.moveTo(0, p); s.lineTo(N, p); } s.stroke();
     const col = { leaf: '#6f8050', dirt: '#7d8857', wood: '#7a5b3b', metal: '#45474a', cloth: '#80785c' };
     for (const b of MO.phys.boxes) { if (b.dead || b.hide || b.maxX - b.minX > 60 || b.maxZ - b.minZ > 60) continue; const x0 = ms(b.minX, N), x1 = ms(b.maxX, N), z0 = ms(b.minZ, N), z1 = ms(b.maxZ, N);
-      if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
-      s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
+      if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.stroke(); } else s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
+      s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.fill(); } else s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
     // place names, with a paper-coloured halo so they read over walls and hedges
     s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 15px ' + SMALL; s.lineJoin = 'round';
     for (const n of MO.missions.current.mapNotes || []) { const x = ms(n[0], N), y = ms(n[1], N), t = MO.T(n[2]); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
@@ -80,10 +83,11 @@
     g.drawImage(mapStatic, 0, 0);
     g.textAlign = 'center'; g.font = '600 15px ' + UI; g.lineJoin = 'round';
     const label = (t, x, y, colr) => { g.strokeStyle = 'rgba(226,219,202,.9)'; g.lineWidth = 4; g.strokeText(t, x, y); g.fillStyle = colr; g.fillText(t, x, y); };
-    for (const t of MO.level.targets) { if (t.hidden && t.hidden(MO.mission)) continue; const x = ms(t.x, N), y = ms(t.z, N), done = t.destroyed, opt = t.optional && !done;
+    if (!MO.mp) for (const t of MO.level.targets) { if (t.hidden && t.hidden(MO.mission)) continue; const x = ms(t.x, N), y = ms(t.z, N), done = t.destroyed, opt = t.optional && !done;
       g.strokeStyle = done ? '#77726a' : opt ? '#8a5a2a' : '#b3261e'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke();
       label(MO.T(t.label), x, y - 11, done ? '#77726a' : '#7a1610'); }
     if (MO.mission.exitOpen && MO.mission.exitOpen()) { const x = ms(MO.level.exit.x, N), y = ms(MO.level.exit.z, N); g.strokeStyle = '#1f4f8a'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 9, 0, 6.283); g.stroke(); label(MO.T(MO.missions.current.exitLabel || 'Exit'), x, y - 13, '#1f4f8a'); }
+    for (const q of marks) if (q.m.col) { const x = ms(q.m.x, N), y = ms(q.m.z, N); g.strokeStyle = '#3a3326'; g.lineWidth = 2; g.fillStyle = q.m.cls === 'f' ? 'rgba(46,120,199,.55)' : q.m.cls === 'e' ? 'rgba(190,60,35,.55)' : 'rgba(90,84,70,.35)'; g.beginPath(); g.arc(x, y, ms(MO.mp.hold.r, N) - ms(0, N), 0, 6.283); g.fill(); g.stroke(); label(q.m.label, x, y + 5, '#2a2619'); }      // (Warzone's strongpoints)
     if (H.pingAt) { g.fillStyle = '#2e78c7'; g.beginPath(); g.arc(ms(H.pingAt.x, N), ms(H.pingAt.z, N), 6, 0, 6.283); g.fill(); }
     const P = MO.player, px = ms(P.pos.x, N), pz = ms(P.pos.z, N); g.save(); g.translate(px, pz); g.rotate(-P.yaw); g.fillStyle = '#d9ad4e'; g.strokeStyle = '#2a2619'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(0, -12); g.lineTo(8, 9); g.lineTo(0, 4); g.lineTo(-8, 9); g.closePath(); g.fill(); g.stroke(); g.restore();
@@ -91,7 +95,7 @@
   H.resetMap = () => { mapStatic = null; };
   function mapKey() {       // the line under the map: what the marks mean and how to close it
     const k = document.getElementById('h-mapk'), part = (cls, text) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = cls; s.appendChild(i); s.appendChild(document.createTextNode(text)); return s; };
-    k.textContent = ''; k.appendChild(part('mk-t', MO.T('Target'))); k.appendChild(part('mk-e', MO.T('Way out'))); k.appendChild(part('mk-y', MO.T('You'))); k.appendChild(part('mk-p', MO.T('Ping')));
+    k.textContent = ''; if (!MO.mp) { k.appendChild(part('mk-t', MO.T('Target'))); k.appendChild(part('mk-e', MO.T('Way out'))); } k.appendChild(part('mk-y', MO.T('You'))); k.appendChild(part('mk-p', MO.T('Ping')));
     const cl = document.createElement('span'); cl.className = 'mk-c'; cl.textContent = MO.T(MO.touch ? 'Tap Map to close' : 'M to close'); k.appendChild(cl);
   }
   H.fuse = (t) => { const f = el['h-fuse']; if (t <= 0) { if (last.fu) { last.fu = ''; f.classList.remove('on'); } return; } const s = t.toFixed(1); if (last.fu !== s) { last.fu = s; f.textContent = s; f.classList.add('on'); } };
@@ -104,22 +108,24 @@
      Settings > Control hints turns them off; turning them back on shows them all again (H.resetHints). */
   const macKeys = () => MO.settings.keys === 'mac';
   const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
-    { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and your health comes back.' },
+    { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.' },
+    { id: 'move', on: (c) => c.t > 1.5 && !c.fight, did: 'move', keys: () => [[['W', 'A', 'S', 'D'], 'Move'], [['Mouse'], 'Look around']], touch: 'Drag on the left of the screen to move, on the right to look around' },
     { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
-    { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], 'Rifle butt: silent, and it kills at once from behind']] },
-    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Hold Aim to look down the sights, then tap Fire' },
+    { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']], touch: MO.mp || window.IV_MP ? 'Tap Hit for the rifle butt: kills at once from behind' : 'Tap Hit for the rifle butt: silent, and it kills at once from behind' },
+    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Tap Aim to look down the sights, then hold Fire' },
     { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
     { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
     { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },
     { id: 'slide', on: (c) => c.runT > 1.2 && !c.fight, did: 'slide', keys: () => [[['C'], 'While sprinting: slide']], touch: 'Tap Duck while sprinting to slide' },
     { id: 'map', on: (c) => c.t > 45 && !c.fight, did: 'map', keys: () => [[['M'], 'Map: where to go next']], touch: 'Tap Map to see where to go next' },
-    { id: 'swap', on: (c) => c.t > 80 && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the weapon name at the top right to switch weapons' }
+    { id: 'swap', on: (c) => c.t > (MO.mp ? 30 : 80) && !c.fight && !!c.other, did: 'swap', keys: () => [[['Q'], 'Switch weapon (or the mouse wheel)']], touch: 'Tap the ammunition count to switch weapons' }
   ];
+  if (MO.mp || window.IV_MP) for (const id of ['stealth', 'map']) HINTS.splice(HINTS.findIndex((h) => h.id === id), 1);      // (Warzone has nobody to sneak past and nowhere to go next)
   const hs = { cur: null, vis: 0, dur: 0, gap: 0, chk: 0, counted: false, doneAt: -1, did: {}, c: { t: 0, fightT: 0, runT: 0 } };
   let hintEl = null;
   function hintReset() { hintEl = hintEl || $('h-hint'); hintEl.classList.remove('on'); hs.cur = null; hs.gap = 2; hs.c.t = 0; hs.c.fightT = 0; hs.c.runT = 0; }
   H.resetHints = () => { hs.did = {}; };
-  const hasLine = (h) => !!(MO.touch ? h.touch || (!h.keys && h.text) : h.keys || h.text);      // (melee has no touch button, so no touch line)
+  const hasLine = (h) => !!(MO.touch ? h.touch || (!h.keys && h.text) : h.keys || h.text);
   function hintShow(h) {
     const e = hintEl; e.textContent = '';
     if (MO.touch) { const p = document.createElement('p'); p.textContent = MO.T(h.touch || h.text); e.appendChild(p); }
@@ -135,13 +141,14 @@
     const I = MO.input, seen = MO.save.hintsSeen, d = hs.did, c = hs.c;
     // what the player already does: each retires its hint for good
     if (P.sprintK > 0.7) d.sprint = 1; if (P.slideT > 0) d.slide = 1; if (P.aimK > 0.7) d.aim = 1; if (W.reloading) d.reload = 1; if (P.crouchK > 0.5) d.low = 1;
-    if (I.meleeP) d.melee = 1; if (I.nadeP) d.nade = 1; if (I.mapP) d.map = 1; if (I.swapP || I.slotP) d.swap = 1;
+    if (Math.abs(I.mx) + Math.abs(I.my) > 0.3 && (c.mvT = (c.mvT || 0) + dt) > 0.8) d.move = 1; if (I.meleeP) d.melee = 1; if (I.nadeP) d.nade = 1; if (I.mapP) d.map = 1; if (I.swapP || I.slotP) d.swap = 1;
     c.t += dt; c.runT = P.sprintK > 0.8 ? c.runT + dt : 0;
     let tick = false;
     if ((hs.chk -= dt) <= 0) { hs.chk = 0.25; tick = true;      // the slower checks, four times a second
       let fight = false, aw = 0, near = false;
-      for (const s of MO.enemies.list) { if (!s.alive) continue; if (s.state === 'combat') fight = true; else if (s.aware > aw) aw = s.aware;
+      for (const s of MO.enemies.list) { if (!s.alive) continue; if (s.state === 'combat' && (!MO.mp || MO.mp.fighting(s))) fight = true; else if (s.aware > aw) aw = s.aware;
         const dx = s.x - P.pos.x, dz = s.z - P.pos.z; if (dx * dx + dz * dz < 5.3 && Math.abs(s.y - P.pos.y) < 1.2 && Math.abs(MO.angDiff(P.yaw + Math.PI, Math.atan2(dx, dz))) < 0.9) near = true; }
+      if (MO.touch) el['t-hit'].classList.toggle('show', near && P.alive !== false);      // (the Hit button is there only while there is a man to hit)
       c.fight = fight; c.seen = aw > 0.25; c.near = near; c.hp = P.hp; c.cap = P.cap || 100; c.ground = P.grounded; c.nades = W.nades; c.other = W.other;
       c.low = W.ammo <= Math.max(1, Math.floor(W.mag / 4)) && W.reserve > 0 && !W.reloading;
       let learnt = false; for (const h of HINTS) if (h.did && d[h.did] && (seen[h.id] || 0) < 9) { seen[h.id] = 9; learnt = true; }
@@ -182,7 +189,7 @@
     const tb = []; for (const tk of (MO.tanks && MO.tanks.list) || []) for (const b of tk.box || []) tb.push(b);
     for (const b of MO.phys.boxes) { if (b.dead || b.hide || b.maxY < 0.5 || b.minY > 2.6 || b.maxX - b.minX > 60 || b.maxZ - b.minZ > 60 || tb.indexOf(b) >= 0) continue;
       s.fillStyle = b.thin ? '#8d877b' : b.tag === 'leaf' ? '#7d8c5f' : b.maxY > 2.2 ? '#e6e0d0' : '#a39d8f';
-      s.fillRect(pm(b.minX), pm(b.minZ), Math.max(1.5, (b.maxX - b.minX) * PPM), Math.max(1.5, (b.maxZ - b.minZ) * PPM)); }
+      if (b.ob) { obPath(s, b, pm); s.fill(); } else s.fillRect(pm(b.minX), pm(b.minZ), Math.max(1.5, (b.maxX - b.minX) * PPM), Math.max(1.5, (b.maxZ - b.minZ) * PPM)); }
   }
   function rpt(x, z, P, k, R, cs, sn) { const dx = x - P.pos.x, dz = z - P.pos.z; PT.x = R + (dx * cs - dz * sn) * k; PT.y = R + (dx * sn + dz * cs) * k; PT.d = Math.hypot(PT.x - R, PT.y - R); return PT; }      // (world to radar: turned by your yaw, so the way you face is up)
   function radarDraw() {
@@ -207,7 +214,7 @@
     for (const q of marks) { const m = q.m; if (m.hide) continue; const p = rpt(m.x, m.z, P, k, R, cs, sn), far = p.d > R - 7 * pr, s = (far ? 3.4 : 4.4) * pr;      // targets: on the rim when further off
       if (far) { PT.x = R + (PT.x - R) / p.d * (R - 7 * pr); PT.y = R + (PT.y - R) / p.d * (R - 7 * pr); }
       g.globalAlpha = far ? 0.75 : 1; g.beginPath(); g.moveTo(PT.x, PT.y - s); g.lineTo(PT.x + s, PT.y); g.lineTo(PT.x, PT.y + s); g.lineTo(PT.x - s, PT.y); g.closePath();
-      g.fillStyle = m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); } g.globalAlpha = 1;
+      g.fillStyle = m.col || (m.opt ? 'rgba(217,173,78,.25)' : '#d9ad4e'); g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.fill(); g.stroke(); if (m.col && !far) { g.font = '600 ' + Math.round(9 * pr) + 'px ' + UI; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(m.label, PT.x, PT.y - 8 * pr); } } g.globalAlpha = 1;
     g.fillStyle = '#f0c96a'; g.strokeStyle = 'rgba(0,0,0,.8)'; g.lineWidth = pr; g.beginPath(); g.moveTo(R, R - 6 * pr); g.lineTo(R + 4.4 * pr, R + 5 * pr); g.lineTo(R, R + 2.6 * pr); g.lineTo(R - 4.4 * pr, R + 5 * pr); g.closePath(); g.fill(); g.stroke();
   }
   function radar(dt) {
@@ -220,7 +227,7 @@
   H.update = (dt) => {
     const P = MO.player, W = MO.weapon, cam = MO.R.camera;
     // ammunition
-    set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= 6);
+    set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= Math.min(6, Math.ceil(W.mag / 4)));
     const pk = W.ammo + '/' + W.mag; if (last.pp !== pk) { last.pp = pk; for (let i = 0; i < 30; i++) pips[i].className = i >= W.mag ? 'none' : i < W.ammo ? '' : 'off'; el['h-pips'].classList.toggle('big', W.mag <= 10); }
     set('wn', el['h-wn'], W.reloading ? MO.T('Reloading') : W.name); set('wo', el['h-wo'] || (el['h-wo'] = document.getElementById('h-wo')), 'Q  ' + W.other);
     // health: the bar while hurt; its far end, past the cap you can no longer heal beyond (player.js, worn down), hatched; dim while whole but worn
@@ -255,17 +262,21 @@
     const K = MO.uiK || 1, vw = MO.R.vw / K, vh = MO.R.vh / K;      // (the HUD is scaled as a whole: its own pixels are K screen pixels)
     const cm = [];
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
-      cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm' }); }
+      cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm', col: m.col }); }
     cm.sort((a, b) => a.x - b.x); cctx.fillStyle = '#d9ad4e'; cctx.font = '600 11px ' + SMALL;
     const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
       const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
-      cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
-    for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
+      cctx.fillStyle = c.col || '#d9ad4e'; cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
+    const seen = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
+      if (m.cls !== undefined && k.cl !== m.cls) { k.cl = m.cls; k.d.classList.remove('f', 'e'); if (m.cls) k.d.classList.add(m.cls); }
       k.d.style.display = ''; k.d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw - 20).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
-      const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; } }
+      const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
+      if (!m.col) seen.push({ k: k, x: (v.x * 0.5 + 0.5) * vw, y: (-v.y * 0.5 + 0.5) * vh, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
+    // two that would be printed over each other: the nearer keeps its name and distance (an optional one gives way first), the other only its diamond (not Warzone's letters, which have a colour)
+    seen.sort((a, b) => a.r - b.r); for (let i = 0; i < seen.length; i++) { const a = seen[i]; let bare = false; for (let j = 0; j < i && !bare; j++) { const b = seen[j]; bare = !b.bare && Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < 50; } a.bare = bare; if (a.k.bare !== bare) { a.k.bare = bare; a.k.d.classList.toggle('bare', bare); } }
     // the squad: a name over each of ours when he is near and in view, so you know who not to worry about
     const sq = MO.squad.list; if (tags.length !== sq.length) { tags.forEach((d) => d.remove()); tags = sq.map((f) => { const d = document.createElement('div'); d.className = 'h-tag'; d.textContent = f.name; el.marks.appendChild(d); return d; }); }
     for (let i = 0; i < sq.length; i++) { const f = sq[i], d = tags[i], dist = Math.hypot(f.x - P.pos.x, f.z - P.pos.z); v.set(f.x, f.y + 2.02 - f.crouch * 0.45, f.z).project(cam);
@@ -279,15 +290,15 @@
     if (ng) { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(ng.p.x - P.pos.x, ng.p.z - P.pos.z)); hn.firstChild.style.transform = 'rotate(' + (-rel * 180 / Math.PI).toFixed(0) + 'deg)';
       const t = MO.T('Grenade') + ' ' + Math.max(1, Math.round(nd)) + 'm'; if (last.wt !== t) { last.wt = t; hn.lastChild.textContent = t; } }
     // grenades, the ping, the map and the status panel
-    const gn = Math.max(0, W.nades); if (last.gn !== gn) { last.gn = gn; const e = el['h-nd'] || (el['h-nd'] = document.getElementById('h-nd')); e.textContent = ''; for (let i = 0; i < Math.min(gn, 6); i++) e.appendChild(document.createElement('i')); e.classList.toggle('none', !gn); }      // grenades: one small grenade each, no word
+    const gn = Math.max(0, W.nades); if (last.gn !== gn) { last.gn = gn; el['t-nade'].dataset.n = gn; const e = el['h-nd'] || (el['h-nd'] = document.getElementById('h-nd')); e.textContent = ''; for (let i = 0; i < Math.min(gn, 6); i++) e.appendChild(document.createElement('i')); e.classList.toggle('none', !gn); }      // grenades: one small grenade each, no word
     if (H.pingAt) { const p = H.pingAt; v.set(p.x, p.y, p.z).project(cam); pingEl = pingEl || document.getElementById('h-ping');
       if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) pingEl.style.display = 'none'; else { pingEl.style.display = ''; pingEl.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw - 20).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 34).toFixed(1) + 'px)';
         const d = Math.round(Math.hypot(p.x - P.pos.x, p.z - P.pos.z)) + 'm'; if (pingD !== d) { pingD = d; pingEl.lastChild.textContent = d; } } }
-    if (MO.input.mapP) { mapOn = !mapOn; document.getElementById('h-map').classList.toggle('on', mapOn); el.radio.classList.toggle('under', mapOn); if (mapOn) mapKey(); MO.audio && MO.audio.play('cloth', { vol: 0.4 }); }
+    if (MO.input.mapP) { mapOn = !mapOn; document.getElementById('h-map').classList.toggle('on', mapOn); el.touch.classList.toggle('map', mapOn); el.radio.classList.toggle('under', mapOn); if (mapOn) mapKey(); MO.audio && MO.audio.play('cloth', { vol: 0.4 }); }
     if (mapOn) drawMap();
     const so = MO.input.status; if (last.so !== so) { last.so = so; document.getElementById('h-status').classList.toggle('on', so); }
-    if (so) { const M = MO.mission, acc = P.shots ? Math.round(P.hits / P.shots * 100) + '%' : '-', tm = Math.floor(M.time / 60) + ':' + String(Math.floor(M.time % 60)).padStart(2, '0');
-      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), MO.enemies.kills], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp) + ' / ' + Math.round(P.cap || 100)]];
+    if (so) { const M = MO.mission, tl = M.tally(), acc = tl.s ? Math.round(tl.h / tl.s * 100) + '%' : '-', tm = Math.floor(M.time / 60) + ':' + String(Math.floor(M.time % 60)).padStart(2, '0');
+      const rows = [[MO.T('Time'), tm], [MO.T('Ammunition'), W.ammo + ' / ' + W.reserve], [MO.T('Grenades'), W.nades], [MO.T('Enemies down'), tl.k], [MO.T('Accuracy'), acc], [MO.T('Health'), Math.round(P.hp) + ' / ' + Math.round(P.cap || 100)]];
       const key = rows.map((r) => r[1]).join('|'); if (last.sk !== key) { last.sk = key; document.getElementById('hs-t').textContent = el['h-objt'].textContent;      // (headed with the objective, not the mission's name)
         const dl = document.getElementById('hs-l'); dl.textContent = '';
         for (const r of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); } } }

@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
-<script src="es.js"></script> <!-- Chromeline's Spanish words -->
+<script src="es.js"></script> <!-- Flip Rider's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chromeline</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Flip Rider</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/flipline/">
+<meta name="description" content="Chromeline: A one-button stunt bike game in a neon city. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070918">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="flipline" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="flipline" data-name="Flip Rider" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
-/* Chromeline (formerly Flipline): a night city of light. The game is one canvas; menus are dark glass panels with a lit edge.
+/* Flip Rider (formerly Flipline): a night city of light. The game is one canvas; menus are dark glass panels with a lit edge.
    Colours are tokens here; the canvas palettes live in THEMES in the script. Red is kept for danger only, gold for coins. */
 :root{
   --bg:#070918;--glass:rgba(13,17,42,.93);--glass-2:#171d48;--edge:#3a4590;--txt:#eef2ff;--txt-2:#aab3e2;--txt-3:#7a84bd;
@@ -95,6 +98,7 @@ h3{font-size:19px}
 #logo{display:block;width:min(460px,88vw);height:auto;margin:6px auto 0}
 .tagline{text-align:center;font-weight:800;color:var(--txt);margin:0 0 2px;font-size:15px}
 .formerly{text-align:center;font-weight:700;color:var(--txt-3);margin:0 0 8px;font-size:12px;letter-spacing:.06em}
+.credit{text-align:center;font-weight:700;color:var(--txt-3);margin:12px 0 0;font-size:12px;letter-spacing:.06em}
 .wallet{display:inline-flex;align-items:center;gap:6px;font-weight:900}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:min(560px,100%);margin-bottom:10px}
 .tabs{display:flex;gap:6px;margin:12px 0 10px;flex-wrap:wrap}
@@ -175,11 +179,11 @@ details.help b{color:var(--txt)}
 </style>
 </head>
 <body>
-<!-- Chromeline (formerly Flipline; the folder, saves and stats keep the old name): a one-button side-view stunt bike game. Hold to ride; in the air the same hold flips you backwards.
+<!-- Flip Rider (formerly Flipline; the folder, saves and stats keep the old name): a one-button side-view stunt bike game. Hold to ride; in the air the same hold flips you backwards.
      Everything is in this file: the core (physics, track modules, levels, checker, bot) between ==CORE== and ==END CORE==,
      then the drawing, sound and menus. Spanish words are in es.js. See README for how levels and saves work. -->
 <div id="app">
-  <canvas id="view" aria-label="Chromeline game view"></canvas>
+  <canvas id="view" aria-label="Flip Rider game view"></canvas>
 
   <div id="hud" hidden>
     <div id="hudL" data-noi18n>
@@ -201,21 +205,21 @@ details.help b{color:var(--txt)}
       <div class="row"><button class="btn sm" id="setBtn" type="button">Settings</button></div>
     </div>
     <div class="card">
-      <svg id="logo" viewBox="0 0 460 128" role="img" aria-label="Chromeline">
+      <svg id="logo" viewBox="0 0 460 128" role="img" aria-label="Flip Rider">
         <defs>
           <linearGradient id="lgChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".36" stop-color="#c4ecff"/><stop offset=".5" stop-color="#5262b4"/><stop offset=".54" stop-color="#161b48"/><stop offset=".76" stop-color="#93b5ff"/><stop offset="1" stop-color="#f0f7ff"/></linearGradient>
           <linearGradient id="lgRail" x1="0" x2="1"><stop offset="0" stop-color="#36e7ff" stop-opacity="0"/><stop offset=".25" stop-color="#36e7ff"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
         </defs>
         <g font-family="Lilita One, Arial Black, sans-serif" font-size="78" text-anchor="middle" transform="translate(14 0) skewX(-9)">
-          <text x="228" y="90" fill="#7a5cff" transform="translate(5 6)" textLength="404" lengthAdjust="spacingAndGlyphs">Chromeline</text>
-          <text x="228" y="90" fill="url(#lgChrome)" stroke="#070918" stroke-width="6" paint-order="stroke" textLength="404" lengthAdjust="spacingAndGlyphs">Chromeline</text>
+          <text x="228" y="90" fill="#7a5cff" transform="translate(5 6)" textLength="404" lengthAdjust="spacingAndGlyphs">Flip Rider</text>
+          <text x="228" y="90" fill="url(#lgChrome)" stroke="#070918" stroke-width="6" paint-order="stroke" textLength="404" lengthAdjust="spacingAndGlyphs">Flip Rider</text>
         </g>
         <path d="M18 113 H442" stroke="url(#lgRail)" stroke-width="5" stroke-linecap="round"/>
         <path d="M70 113 H442" stroke="#f4fdff" stroke-width="1.5" stroke-linecap="round"/>
         <circle cx="356" cy="113" r="13" fill="#36e7ff" opacity=".28"/><circle cx="356" cy="113" r="6" fill="#f4fdff"/>
       </svg>
       <p class="tagline">Hold to ride. Hold in the air to flip. Land it clean.</p>
-      <p class="formerly"><span class="kbonly">Press Space to ride now</span><span class="touchonly">Press and hold the city to ride now</span> · formerly Flipline</p>
+      <p class="formerly"><span class="kbonly">Press Space to ride now</span><span class="touchonly">Press and hold the city to ride now</span> · formerly Chromeline</p>
       <div class="grid2">
         <button class="btn clay mode" id="mEndless" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 16c3-8 6-8 8 0s5 8 8 0" fill="none" stroke="#2b2230" stroke-width="2.6" stroke-linecap="round"/></svg></span><span><b>Endless</b><span id="mEndlessS" data-noi18n>best 0 m</span></span></button>
         <button class="btn teal mode" id="mDaily" type="button"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#2b2230" stroke-width="2.4"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#2b2230" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b>Daily run</b><span id="mDailyS" data-noi18n>same course for everyone</span></span></button>
@@ -238,6 +242,7 @@ details.help b{color:var(--txt)}
           <li><span class="kbonly"><kbd>R</kbd> restarts, <kbd>Esc</kbd> pauses.</span><span class="touchonly">After a crash, tap to go again.</span></li>
         </ul>
       </details>
+      <p class="credit">Inspired by Lucas Goldberg</p>
     </div>
   </section>
 
@@ -350,7 +355,7 @@ const P={
   DT:1/240,          // fixed physics step (s): 240 steps a second whatever the screen does
   G:12,              // gravity (m/s²), a little above Earth's: snappy but with time to flip
   I:0.42,            // chassis moment of inertia per kg (m²)
-  WX:0.60,           // wheel centres sit ±WX ahead of / behind the centre of mass (m) (Chromeline 1.54: the bike alone, 9% smaller than 0.66)
+  WX:0.60,           // wheel centres sit ±WX ahead of / behind the centre of mass (m) (Flip Rider 1.54: the bike alone, 9% smaller than 0.66)
   WY:-0.273,         // ... and WY below it (m)
   WR:0.327,          // wheel radius (m)
   K:900, C:60,       // tyre contact spring (per kg, 1/s²) and damper (1/s). hard update: rigid, the owner's request: stiff and over-damped, so the
@@ -486,7 +491,7 @@ function token(tr,x,y,k){tr.pk.push({x,y,k:k||'x2'})}
 const RUNUP=16;
 const MOD={
   flat:{f(tr,L=20){seg(tr,L,0)}},
-  // ----- set pieces (Chromeline) -----
+  // ----- set pieces (Flip Rider) -----
   // a loop of radius R after a run-up (metres), the last `boost` metres of it a boost strip; tok 1 puts an x2 token at the top
   loop:{need:1,f(tr,R=4,run=16,boost=0,tok=0,crown=0){seg(tr,Math.max(3,run-boost),0);if(boost>0)boostSeg(tr,boost);seg(tr,2,0);const x=tr.cx,y=tr.cy;loopRing(tr,R);
     if(tok)token(tr,x,y+2*R-LOOP_CR-0.3);if(crown)gem(tr,x+0.15,y+2*R-LOOP_CR-0.25,'crown');seg(tr,R+7,0)}},
@@ -803,7 +808,7 @@ function dailySeed(date){const d=date||new Date();const s=d.getUTCFullYear()+'-'
 
 // ---------- levels: name, theme, flips target, time target (s), then the course as module:arg:arg tokens ----------
 const LEVELS=[
-  // Tier 1: one idea each (ids are the original ones so medals already earned stay attached; courses rebuilt for Chromeline).
+  // Tier 1: one idea each (ids are the original ones so medals already earned stay attached; courses rebuilt for Flip Rider).
   // f was set by a flip-seeking version of the bot on the arrow-key physics. t was set again in 1.54 (one button, smaller bike) and
   // made tighter: the bot's time + 8% + 0.5 s (it was + 12% + 1 s).
   {id:'first-gear',n:'First Gear',th:0,f:4,t:20,c:'kick:1:24:12 bigkick:1.8:32:2:12 loop:3.4:12 spikes:2.5 flat:6 hump:1.4:8'},
@@ -1902,7 +1907,7 @@ function endRun(silent){
   if(G.mode==='level'&&s.done){const rec=save.lv[L.id]||(save.lv[L.id]={m:0,t:0,f:0});const old=rec.m|0;let m=old|1;
     if(st.flips>=L.f)m|=2;if(s.t<=L.t)m|=4;
     // a best time or ghost from Flipline's old course (no gv) is replaced by the first finish on the new one; medals already earned stay
-    // a best time or ghost from before Chromeline (no gv, or gv 2: Flipline's courses) is replaced by the first finish on the new
+    // a best time or ghost from before Flip Rider (no gv, or gv 2: Flipline's courses) is replaced by the first finish on the new
     // course; medals already earned stay
     // (1.54: the same for gv 3, the arrow-key ghosts, which can't be replayed with one button)
     if(!rec.t||s.t<rec.t||rec.gv!==4){newBest=!!old&&!!rec.t&&rec.gv===4;rec.t=+s.t.toFixed(2);rec.g=G.toggles.slice(0,6000);rec.gv=4}
@@ -2227,7 +2232,7 @@ $('sMute').onchange=e=>{save.set.mute=e.target.checked?1:0;AU.setVol('mute',!!sa
 $('sFx').onchange=e=>{save.set.fx=e.target.checked?1:0;persist()};
 $('sGhost').onchange=e=>{save.set.ghost=e.target.checked?1:0;persist()};
 $('sKeys').onclick=()=>KB.open();
-$('sReset').onclick=()=>{if(confirm(TX('Erase all your coins, medals, unlocks and settings in Chromeline on this device?'))){save=freshSave();persist();AU.setVol('mus',save.set.mus);toast(TX('Progress erased.'));openSettings()}};
+$('sReset').onclick=()=>{if(confirm(TX('Erase all your coins, medals, unlocks and settings in Flip Rider on this device?'))){save=freshSave();persist();AU.setVol('mus',save.set.mus);toast(TX('Progress erased.'));openSettings()}};
 // track editor (local only; the share code is the track text, compressed a little and base64'd)
 const ED_DEFAULT='flat:10 kick:1.1:26:16 hump:1.4:8 bigkick:2.2:36:4:14 pend:1:3.2:0 gap:5:0:0.7 dropin:7';
 const ED_PAL=['flat:20','roll:3:0.5:6','whoop:6:0.8:4.2','hill:4:26','valley:3:26','hump:1.4:8','kick:1.1:26:16','dkick:1:24:8','bigkick:2.2:36:4:14','tabletop:1.6:7','stepup:2:3','stepdown:3',

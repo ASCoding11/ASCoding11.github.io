@@ -152,3 +152,17 @@ lesotho|lesotu|lesothu|lisotho|lesutu|kingdom of lesotho
 burundi|burandi|borundi|burundy
 equatorial guinea|equitorial guinea|equatorial guniea|equatorial guinnea|guinea ecuatorial|ecuatorial guinea|equatorial guinee
 north macedonia|n macedonia|northern macedonia|fyrom|republic of north macedonia|former yugoslav republic of macedonia|republic of macedonia
+# More other names people type.
+brunei|brunei darussalam|nation of brunei
+montenegro|crna gora
+malta|republic of malta
+mauritius|republic of mauritius
+grenada|isle of spice
+belize|british honduras
+djibouti|jibuti|republic of djibouti
+el salvador|republic of el salvador
+jamaica|jamaca
+barbados|barbadoes
+lebanon|lebanan
+armenia|hayastan
+albania|shqiperia

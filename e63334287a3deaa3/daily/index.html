@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daily Puzzles</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/daily/">
 <meta name="referrer" content="no-referrer">
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room (see README) -->
@@ -12,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261211h"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
+<link rel="stylesheet" href="/e63334287a3deaa3/kit.css?v=20261223a"> <!-- the Back Room's colours, the bar of tabs and the covers (see kit.css) -->
 <script src="/e63334287a3deaa3/stats.js" data-game="daily" defer></script>
 <style>
 /* Daily Puzzles: every daily puzzle on one page, with today's status read from each game's daily:<slug> record, in
@@ -58,7 +59,7 @@ h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045
 .gs-nav{--gs-n:3}
 .tabp{animation:br-in .4s var(--ease) both}
 
-/* the covers: four across on computers (the eight puzzles make two full rows), three on small laptops, two on
+/* the covers: four across on computers, three on small laptops, two on
    tablets and phones */
 .cvg{--gs-wash:var(--br-b);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media (max-width:999px){.cvg{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -192,7 +193,7 @@ h1{margin:0;font:700 clamp(40px,6.4vw,72px)/.95 var(--head);letter-spacing:-.045
   <p class="foot">Your results stay in this browser. Each puzzle has its own stats and share button. · <a href="/privacy.html">Privacy</a></p>
 </div>
 
-<script src="/e63334287a3deaa3/tabs.js?v=20261210c"></script> <!-- the bar of tabs (kit.css has its look) -->
+<script src="/e63334287a3deaa3/tabs.js?v=20261217c"></script> <!-- the bar of tabs (kit.css has its look) -->
 <script>
 (function(){
 'use strict';
@@ -252,20 +253,21 @@ const DAILY_GAMES=[
   {slug:'hotspot',    name:'Hotspot',      icon:'🌍', cat:'geo',    blurb:'Find the mystery country on a globe that glows hotter the closer you get.', ready:true}, // like Globle
   // Logic
   {slug:'ninefold',   name:'Sudoku',       icon:'🔢', cat:'logic',  blurb:'Three new sudokus every day: Easy, Medium and Hard.', ready:true, show:'{score} of 3 solved'}, // sudoku
+  {slug:'poopdle',    name:'Poopdle',      icon:'💩', cat:'logic',  blurb:'Turn today\u2019s word into POOP, one letter at a time.', ready:true, show:'Solved in {tries} moves'}, // a word ladder to POOP (like Weaver)
+  {slug:'forkful',    name:'Forkful',      icon:'♞', cat:'logic',  blurb:'One chess puzzle a day: find the winning move.', ready:true, show:'Solved · {score|slip}', zero:'Spotless'}, // chess puzzles
   {slug:'thereabouts',name:'Thereabouts',  icon:'✉️', cat:'logic',  blurb:'Three numbers to estimate a day. How many times out will you be?', ready:true, show:'Average {score|x100}'}, // estimation questions
   // Estimation
   {slug:'yardstick',  name:'Yardstick',    icon:'📏', cat:'est',    blurb:'Stretch a shape until it looks the right real-life size.', ready:true, show:'{score} / 500'}, // size by eye: five rounds, 100 points each
 ];
 // Daily puzzles taken off the list (the fifteen least played puzzles came off in November 2026, by all-time play
 // time on the Leaderboards, puzzles too new to have any were kept; four more came off in December 2026: Fourcast,
-// Warmer, Poopdle and Forkful). Their folders, saves and boards are kept, so old links still work. They have no cover
-// and don't count toward today's total, but their records still count toward the overall streak, so nobody's streak
-// drops. To bring one back, move its line up into DAILY_GAMES (and give it its covers again: see the README).
+// Warmer, Poopdle and Forkful; Poopdle, cleaned up, and Forkful came back on 15 Dec 2026). Their folders, saves and boards are
+// kept, so old links still work. They have no cover and don't count toward today's total, but their records still
+// count toward the overall streak, so nobody's streak drops. To bring one back, move its line up into DAILY_GAMES
+// (and give it its covers again: see the README).
 const RETIRED=[
   {slug:'fourcast',   name:'Fourcast',     icon:'🔲', cat:'word',   blurb:'Four words at once, nine guesses.', ready:true},                   // like Quordle
   {slug:'warmer',     name:'Warmer',       icon:'🌡️', cat:'word',   blurb:'Find the secret word by getting warmer.', ready:true},            // like Semantle
-  {slug:'poopdle',    name:'Poopdle',      icon:'💩', cat:'logic',  blurb:'Turn today\u2019s word into POOP, one letter at a time.', ready:true, show:'Solved in {tries} moves'}, // a word ladder to POOP (like Weaver)
-  {slug:'forkful',    name:'Forkful',      icon:'♞', cat:'logic',  blurb:'One chess puzzle a day: find the winning move.', ready:true, show:'Solved · {score|slip}', zero:'Spotless'}, // chess puzzles
   {slug:'quartets',   name:'Quartets',     icon:'🟪', cat:'word',   blurb:'Sort sixteen words into four secret groups of four.', ready:true, show:'Solved · {score|mistake}', zero:'Perfect'}, // like Connections
   {slug:'crosslet',   name:'Crosslet',     icon:'✏️', cat:'word',   blurb:'A pocket-sized crossword to fill in a minute or two.', ready:true, show:'Solved in {time}'}, // like the NYT Mini
   {slug:'top-bins',   name:'Top Bins',     icon:'🎯', cat:'soccer', blurb:'Name the whole list before the clock runs out.', ready:true, show:'Found {score}'}, // name the top 10
@@ -369,7 +371,7 @@ function report(doneSlugs,overall){
 // =====================================================================
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const T=(x,v)=>window.BackRoomLang?BackRoomLang.t(x,v):String(x).replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m);
-const EN_ONLY=/^(deepword|trivium|nearword|hunch|mainstream|puffer-party)$/;
+const EN_ONLY=/^(deepword|trivium|nearword|hunch|poopdle|mainstream|puffer-party)$/;
 // A puzzle's cover: its phone thumbnail (or preview.jpg where the cover is big on a sharp screen) with its name across
 // it (kit.css), its line, and today's status (plus its own streak) under it; a "Done" label on the picture once it's
 // finished today.

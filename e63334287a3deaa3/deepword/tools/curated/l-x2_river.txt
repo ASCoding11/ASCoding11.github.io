@@ -44,3 +44,1909 @@ Hellbender
 Sitatunga
 Baikal seal
 Gharial
+
+[add]
+# ---- fish
+Walleye
+Sauger
+Zander
+Yellow perch
+Largemouth bass
+Smallmouth bass
+Spotted bass
+Rock bass
+Striped bass
+White bass
+Peacock bass
+Bluegill
+Pumpkinseed
+Sunfish
+Green sunfish
+Redear sunfish
+Crappie
+Black crappie
+White crappie
+Warmouth
+Northern pike
+Muskellunge|muskie|musky
+Chain pickerel
+Pickerel
+Gar
+Longnose gar
+Alligator gar
+Spotted gar
+Bowfin
+Paddlefish
+Lake sturgeon
+Beluga sturgeon
+White sturgeon
+Sterlet
+Brown trout
+Rainbow trout
+Brook trout
+Lake trout
+Cutthroat trout
+Bull trout
+Golden trout
+Steelhead
+Grayling
+Arctic char
+Char
+Dolly Varden
+Whitefish
+Lake whitefish
+Cisco
+Vendace
+Huchen|Danube salmon
+Taimen
+Atlantic salmon
+Chinook salmon|king salmon
+Coho salmon
+Sockeye salmon
+Pink salmon
+Chum salmon
+Kokanee
+Landlocked salmon
+Shad
+Alewife
+Smelt
+Channel catfish
+Blue catfish
+Flathead catfish
+Bullhead
+Wels catfish
+Mekong giant catfish
+Corydoras
+Plecostomus|pleco
+Redtail catfish
+Glass catfish
+Upside-down catfish
+Common carp
+Koi
+Goldfish
+Grass carp
+Silver carp
+Bighead carp
+Crucian carp
+Mirror carp
+Tench
+Bream
+Roach
+Rudd
+Chub
+Dace
+Barbel
+Gudgeon
+Bleak
+Ide
+Asp
+Nase
+Shiner
+Golden shiner
+Fathead minnow
+Creek chub
+Fallfish
+Sucker
+White sucker
+Buffalo fish
+Redhorse
+Carpsucker
+Loach
+Stone loach
+Weatherfish
+Kuhli loach
+Clown loach
+Burbot
+Ruffe
+Darter
+Sculpin
+Bullhead sculpin
+Mudminnow
+Killifish
+Guppy
+Molly
+Platy
+Swordtail
+Mosquitofish
+Topminnow
+Pupfish
+Tilapia
+Nile perch
+Cichlid
+Oscar
+Angelfish
+Discus
+Jack Dempsey
+Convict cichlid
+Tetra
+Neon tetra
+Cardinal tetra
+Pacu
+Tambaqui
+Tigerfish
+Goliath tigerfish
+Payara
+Arowana
+Silver arowana
+Pirarucu
+Snakehead
+Northern snakehead
+Bichir
+Reedfish
+Elephantnose fish
+Knifefish
+Black ghost knifefish
+Gourami
+Betta|Siamese fighting fish
+Danio
+Zebrafish
+Rasbora
+Barb
+Tiger barb
+Mahseer
+Golden mahseer
+Rohu
+Catla
+Hilsa
+Murrel
+Archerfish
+Mudskipper
+Pufferfish|freshwater puffer
+Freshwater sawfish
+Largetooth sawfish
+Ganges shark
+Candiru
+Wolf fish
+Trahira
+Dorado
+Murray cod
+Golden perch
+Barramundi
+Australian lungfish
+African lungfish
+South American lungfish
+Freshwater drum
+Mooneye
+Goldeye
+Bonytongue
+Eelpout
+American eel
+European eel
+Brook lamprey
+Sea lamprey
+Lake chub
+Stickleback|three-spined stickleback
+Mosquito fish
+Rainbowfish
+Medaka
+Blind cave fish
+Ayu
+# ---- amphibians
+Green frog
+Wood frog
+Pickerel frog
+Spring peeper
+Tree frog
+Common frog
+Marsh frog
+Pool frog
+Edible frog
+African clawed frog
+Goliath frog
+Hairy frog
+Titicaca water frog
+Glass frog
+Cane toad
+American toad
+Common toad
+Natterjack toad
+Fire-bellied toad
+Midwife toad
+Spadefoot toad
+Surinam toad
+Great crested newt
+Smooth newt
+Palmate newt
+Eastern newt
+Red-spotted newt
+Rough-skinned newt
+California newt
+Alpine newt
+Fire salamander
+Tiger salamander
+Spotted salamander
+Siren
+Greater siren
+Lesser siren
+Amphiuma
+Olm
+Chinese giant salamander
+Japanese giant salamander
+Waterdog
+Two-lined salamander
+Dusky salamander
+Caecilian
+# ---- reptiles
+Common snapping turtle
+Alligator snapping turtle
+Red-eared slider
+Slider
+Cooter
+River cooter
+Map turtle
+Mud turtle
+Musk turtle
+Stinkpot
+Blanding's turtle
+Wood turtle
+Spotted turtle
+Bog turtle
+Diamondback terrapin
+European pond turtle
+Chinese softshell turtle
+Spiny softshell turtle
+Pig-nosed turtle
+Matamata
+Snake-necked turtle
+Side-necked turtle
+Arrau turtle
+Mary River turtle
+Big-headed turtle
+Nile crocodile
+Saltwater crocodile
+American crocodile
+Mugger crocodile
+Orinoco crocodile
+Siamese crocodile
+Freshwater crocodile
+Dwarf crocodile
+Philippine crocodile
+Cuban crocodile
+Chinese alligator
+American alligator
+Black caiman
+Spectacled caiman
+Yacare caiman
+Broad-snouted caiman
+Dwarf caiman
+False gharial
+Green anaconda
+Yellow anaconda
+Water snake
+Northern water snake
+Banded water snake
+Cottonmouth|water moccasin
+Grass snake
+Dice snake
+Viperine snake
+Garter snake
+Ribbon snake
+Queen snake
+Mud snake
+Rainbow snake
+Water python
+Tentacled snake
+Dog-faced water snake
+Asian water monitor
+Nile monitor
+Water dragon
+Chinese water dragon
+Australian water dragon
+Crocodile lizard
+Caiman lizard
+Green basilisk
+Water skink
+# ---- mammals
+Eurasian otter
+North American river otter
+Smooth-coated otter
+Asian small-clawed otter
+Spotted-necked otter
+Hairy-nosed otter
+Neotropical otter
+American beaver
+Eurasian beaver
+American mink
+European mink
+Water opossum|yapok
+Water rat
+Rakali
+Coypu
+Water deer
+Swamp deer
+Marsh deer
+hippo|hippopotamus
+Pygmy hippo
+Amazon river dolphin|boto|pink river dolphin
+Ganges river dolphin|susu
+Indus river dolphin
+Irrawaddy dolphin
+Tucuxi
+Baiji|Yangtze river dolphin
+Yangtze finless porpoise
+Amazonian manatee
+West Indian manatee
+African manatee
+Ladoga ringed seal
+Saimaa ringed seal
+Water mouse
+Fish-eating rat
+Marsh rabbit
+Swamp rabbit
+Water chevrotain
+Lechwe
+Waterbuck
+Puku
+Marsh mongoose
+Water mongoose
+Flat-headed cat
+Crab-eating raccoon
+Tapir
+Pyrenean desman
+Russian desman
+Daubenton's bat|water bat
+Fishing bat
+Bulldog bat
+Swamp wallaby
+Round-tailed muskrat
+# ---- birds
+Mute swan
+Trumpeter swan
+Tundra swan
+Whooper swan
+Black swan
+Bewick's swan
+Canada goose
+Greylag goose
+Egyptian goose
+Bar-headed goose
+Snow goose
+mallard|mallard duck
+Teal
+Green-winged teal
+Blue-winged teal
+Cinnamon teal
+Pintail
+Northern shoveler|shoveler
+Gadwall
+Wigeon
+American wigeon
+Eurasian wigeon
+Mandarin duck
+Muscovy duck
+Black duck
+Mottled duck
+Whistling duck
+Canvasback
+Redhead
+Ring-necked duck
+Lesser scaup
+Greater scaup
+Scaup
+Tufted duck
+Pochard
+Bufflehead
+Goldeneye
+Common merganser
+Hooded merganser
+Red-breasted merganser
+Goosander
+Smew
+Ruddy duck
+Harlequin duck
+Torrent duck
+Blue duck
+Great crested grebe
+Little grebe|dabchick
+Pied-billed grebe
+Horned grebe
+Eared grebe
+Western grebe
+Clark's grebe
+Red-necked grebe
+Common loon
+Great northern diver
+Red-throated loon
+Black-throated loon
+Great blue heron
+Grey heron|gray heron
+Green heron
+Little blue heron
+Tricolored heron
+Purple heron
+Goliath heron
+Night heron
+Black-crowned night heron
+Squacco heron
+Egret
+Great egret
+Snowy egret
+Little egret
+Cattle egret
+American bittern
+Least bittern
+Little bittern
+Stork
+White stork
+Wood stork
+Marabou stork
+Shoebill
+Hamerkop
+Ibis
+White ibis
+Glossy ibis
+Scarlet ibis
+Spoonbill
+Roseate spoonbill
+Flamingo
+Crane
+Sandhill crane
+Whooping crane
+Common crane
+Red-crowned crane
+Sarus crane
+Pelican
+American white pelican
+Great white pelican
+Anhinga|snakebird
+Double-crested cormorant
+Great cormorant
+American coot
+Eurasian coot
+Common gallinule
+Purple gallinule
+Purple swamphen
+Pukeko
+Sora
+Virginia rail
+Crake
+Corncrake
+Jacana
+Limpkin
+Belted kingfisher
+Common kingfisher
+Pied kingfisher
+Malachite kingfisher
+Giant kingfisher
+American dipper
+White-throated dipper
+Reed warbler
+Sedge warbler
+Reed bunting
+Red-winged blackbird
+Yellow-headed blackbird
+Marsh wren
+Bearded reedling
+Sand martin|bank swallow
+Bald eagle
+African fish eagle
+White-tailed eagle
+Steller's sea eagle
+Fish owl
+Blakiston's fish owl
+Pel's fishing owl
+Marsh harrier
+Snail kite
+Sandpiper
+Spotted sandpiper
+Common sandpiper
+Avocet
+Black-necked stilt
+Snipe
+Phalarope
+Gull
+Black-headed gull
+Ring-billed gull
+Tern
+Common tern
+Black tern
+Caspian tern
+Skimmer
+Black skimmer
+Grey wagtail
+Water pipit
+Screamer
+Southern screamer
+Magpie goose
+# ---- invertebrates
+Mayfly nymph
+Dragonfly nymph
+Damselfly nymph
+Stonefly
+Caddisfly larva
+Alderfly
+Dobsonfly
+Hellgrammite
+Fishfly
+Water scavenger beetle
+Great diving beetle
+Crawling water beetle
+Riffle beetle
+Water penny
+Water measurer
+Pond skater
+Water treader
+Water cricket
+Creeping water bug
+Toe-biter
+Water stick insect
+Saucer bug
+Lesser water boatman
+Pygmy backswimmer
+Mosquito
+Midge
+Midge larva|bloodworm
+Black fly larva
+Crane fly larva
+Phantom midge
+Rat-tailed maggot
+Fishing spider
+Six-spotted fishing spider
+Dock spider
+Water mite
+Diving bell spider
+Signal crayfish
+Red swamp crayfish
+Marron
+Yabby
+Redclaw crayfish
+Giant Tasmanian crayfish
+crayfish|crawdad|crawfish
+Freshwater crab
+Chinese mitten crab
+Freshwater prawn
+Giant river prawn
+Ghost shrimp
+Grass shrimp
+Cherry shrimp
+Amano shrimp
+Scud|amphipod
+Water louse|water slater
+Isopod
+Copepod
+Cyclops
+Seed shrimp|ostracod
+Fairy shrimp
+Tadpole shrimp|triops
+Clam shrimp
+Daphnia
+Zebra mussel
+Quagga mussel
+Swan mussel
+Duck mussel
+Pearl mussel
+Freshwater pearl mussel
+Asian clam
+Fingernail clam
+Pea clam
+Great pond snail
+Ramshorn snail
+Apple snail
+Mystery snail
+Bladder snail
+Mud snail
+Nerite snail
+Trapdoor snail
+Freshwater limpet
+Horse leech
+Medicinal leech
+Flatworm
+Planarian
+Freshwater sponge
+Freshwater jellyfish
+Bryozoan
+Rotifer
+Tubifex worm
+Sludge worm
+Hairworm|horsehair worm
+Freshwater snail
+Freshwater clam
+mosquito larva|mosquito larvae
+Water bear|tardigrade
+# ---- more fish
+Bigmouth buffalo
+Smallmouth buffalo
+Quillback
+Hogsucker
+Stoneroller
+Redbelly dace
+Longnose dace
+Blacknose dace
+Emerald shiner
+Common shiner
+Spottail shiner
+Red shiner
+Bluntnose minnow
+Silver chub
+Hornyhead chub
+River chub
+Peamouth
+Northern pikeminnow|squawfish
+Colorado pikeminnow
+Humpback chub
+Razorback sucker
+Bonytail chub
+Devils Hole pupfish
+Gila trout
+Apache trout
+Redband trout
+Marble trout
+Sea trout
+Splake
+Tiger trout
+Tiger muskie
+Arctic grayling
+Inconnu|sheefish
+Lake herring
+Mottled sculpin
+Slimy sculpin
+Johnny darter
+Rainbow darter
+Snail darter
+Logperch
+Pirate perch
+Trout-perch
+Brook silverside
+Banded killifish
+Mummichog
+Starhead topminnow
+Blackstripe topminnow
+Least killifish
+Sailfin molly
+Endler's livebearer
+Black tetra
+Rummy-nose tetra
+Ember tetra
+Glowlight tetra
+Congo tetra
+Silver dollar
+Red-bellied piranha
+Black piranha
+Hatchetfish
+Pencilfish
+Headstander
+Leporinus
+Freshwater barracuda
+Ram cichlid
+Severum
+Firemouth cichlid
+Midas cichlid
+Flowerhorn
+Frontosa
+Mbuna
+Peacock cichlid
+Electric blue cichlid
+Kribensis
+Apistogramma
+Pearl gourami
+Dwarf gourami
+Kissing gourami
+Giant gourami
+Paradise fish
+Climbing perch
+Spiny eel
+Fire eel
+Swamp eel
+Bumblebee goby
+Freshwater goby
+Round goby
+Bitterling
+Chinese algae eater
+Siamese algae eater
+Otocinclus
+Bristlenose pleco
+Zebra pleco
+Royal pleco
+Banjo catfish
+Synodontis
+Pictus catfish
+Iridescent shark
+Pangasius|basa
+Striped catfish
+Walking catfish
+Electric catfish
+Piraiba
+Jau catfish
+Tiger shovelnose catfish
+Asian arowana|dragonfish
+Freshwater butterflyfish
+African pike
+Elephantfish
+Mormyrid
+Aba aba
+Polypterus
+Ropefish
+Shovelnose sturgeon
+Pallid sturgeon
+Kaluga
+Amur sturgeon
+Chinese paddlefish
+Atlantic sturgeon
+Green sturgeon
+Siberian sturgeon
+Russian sturgeon
+Starry sturgeon
+Murray River cod
+Macquarie perch
+Silver perch
+Australian bass
+Jungle perch
+Sleepy cod
+Saratoga
+Mekong giant barb
+Giant snakehead
+Nile tilapia
+Mozambique tilapia
+Lake Victoria cichlid
+Tanganyika sardine
+Lake Malawi cichlid
+Omul
+Golomyanka|Baikal oilfish
+Grass pickerel
+Redfin pickerel
+Redfin perch
+European perch
+Pike-perch
+Volga zander
+Wels
+Danube catfish
+Vimba
+Eurasian minnow
+Spined loach
+Wild carp
+Prussian carp
+Asian carp
+Black carp
+Amur carp
+Ghost carp
+Leather carp
+Ghost koi
+Butterfly koi
+Shubunkin
+Comet goldfish
+Oranda
+Ryukin
+Fantail goldfish
+Black moor goldfish
+Bubble eye goldfish
+# ---- more animals
+Emperor dragonfly
+Darner
+Skimmer dragonfly
+Clubtail dragonfly
+Damselfly naiad
+Banded demoiselle
+Beautiful demoiselle
+Ebony jewelwing
+Water lily beetle
+Reed beetle
+Water bug
+Water hog-louse
+Water tiger
+Golden apple snail
+Pond mussel
+Crawfish frog
+Northern leopard frog
+Southern leopard frog
+Mink frog
+Carpenter frog
+Pig frog
+River frog
+Cricket frog
+Chorus frog
+Pacific tree frog
+Red-legged frog
+Foothill yellow-legged frog
+Tailed frog
+Lake Titicaca frog
+Pipa toad
+Yellow-bellied toad
+Western toad
+Fowler's toad
+Southern toad
+Crested newt
+Japanese fire-bellied newt
+Chinese fire-bellied newt
+Spanish ribbed newt
+Marbled newt
+Texas blind salamander
+Lake Patzcuaro salamander
+Red salamander
+Spring salamander
+Brown bullhead
+Black bullhead
+Yellow bullhead
+White catfish
+Madtom
+Stonecat
+Tadpole madtom
+Blue tilapia
+Redbreast sunfish
+Longear sunfish
+Orangespotted sunfish
+Bluespotted sunfish
+Banded sunfish
+Sacramento perch
+Flier
+Redeye bass
+Suwannee bass
+Guadalupe bass
+Alabama bass
+Florida bass
+Shoal bass
+Yellow bass
+White perch
+Hybrid striped bass
+Wiper
+Saugeye
+Amur pike
+Southern pike
+Ohrid trout
+Lahontan cutthroat trout
+Westslope cutthroat trout
+Yellowstone cutthroat trout
+Coastal cutthroat trout
+Bonneville cutthroat trout
+Greenback cutthroat trout
+Paiute cutthroat trout
+Sunapee trout
+Blueback trout
+Aurora trout
+Sevan trout
+Caspian trout
+Masu salmon|cherry salmon
+Amago
+Biwa trout
+Formosan landlocked salmon
+Lenok
+European grayling
+Mongolian grayling
+Round whitefish
+Mountain whitefish
+Pygmy whitefish
+Powan
+Houting
+Gwyniad
+Schelly
+Pollan
+Peled
+Muksun
+Nelma
+Broad whitefish
+Bloater
+Kiyi
+Shortjaw cisco
+Golden orfe
+Silver bream
+Blue bream
+Zope
+Ziege
+Schneider
+Sabrefish
+Souffia
+Mediterranean barbel
+Iberian barbel
+Comizo barbel
+Sunbleak|moderlieschen
+Topmouth gudgeon|stone moroko
+Spirlin
+Lake minnow
+Swamp minnow
+Rosy red minnow
+Spotfin shiner
+Sand shiner
+Mimic shiner
+Pugnose shiner
+Ironcolor shiner
+Rosyface shiner
+Striped shiner
+Satinfin shiner
+Bigeye shiner
+Silver shiner
+Blacknose shiner
+Bridle shiner
+Ghost shiner
+Rainbow shiner
+Flame chub
+Bigmouth chub
+Redtail chub
+Bluehead chub
+Creek chubsucker
+Lake chubsucker
+Spotted sucker
+Northern hog sucker
+Longnose sucker
+Bridgelip sucker
+Mountain sucker
+Lost River sucker
+Shortnose sucker
+Cui ui
+June sucker
+Blue sucker
+Black buffalo
+Silver redhorse
+Shorthead redhorse
+Golden redhorse
+River redhorse
+Robust redhorse
+Copper redhorse
+Highfin carpsucker
+River carpsucker
+Plains minnow
+Silvery minnow
+Rio Grande silvery minnow
+Brassy minnow
+Suckermouth minnow
+Cutlip minnow
+Spotfin chub
+Speckled chub
+Sturgeon chub
+Sicklefin chub
+Flathead chub
+Tui chub
+Utah chub
+Roundtail chub
+Gila chub
+Arroyo chub
+Hitch
+Sacramento blackfish
+Sacramento splittail
+Sacramento pikeminnow
+Hardhead
+Delta smelt
+Longfin smelt
+Rainbow smelt
+Pond smelt
+Chinese icefish|noodlefish
+Mrigal
+Calbasu
+Silver barb
+Deccan mahseer
+Humpback mahseer
+Hampala barb
+Julliens golden carp
+Seven striped barb
+Mud carp
+Black shark minnow
+Red tailed black shark
+Rainbow shark
+Bala shark|silver shark
+Flying fox fish
+Topmouth culter
+Wuchang bream
+Black amur bream
+Chinese sucker|chinese high fin banded shark
+Mandarin fish|chinese perch
+Chinese sturgeon
+Dabrys sturgeon
+Brown hoplo
+Panda cory
+Sterbai cory
+Peppered cory
+Bronze cory
+Emerald cory
+Julii cory
+Twig catfish
+Whiptail catfish
+Royal farlowella
+Sailfin pleco
+Gold nugget pleco
+Snowball pleco
+Rubber lip pleco
+Clown pleco
+Leopard frog pleco
+Vampire pleco
+Sunshine pleco
+Blue phantom pleco
+Asian stinging catfish
+Butter catfish
+Goonch
+Wallago
+Pirarara
+Vundu catfish
+Sharptooth catfish|african catfish
+Cuckoo catfish
+Glass knifefish
+Banded knifefish
+Clown knifefish
+Black arowana
+Australian arowana|jardini arowana
+Red arowana
+Golden arowana
+Shortnose gar
+Florida gar
+Tropical gar
+Cuban gar
+Ornate bichir
+Senegal bichir
+Delhezi bichir
+Saddled bichir
+Gulf sturgeon
+Shortnose sturgeon
+Adriatic sturgeon
+Persian sturgeon
+Ship sturgeon
+Sakhalin sturgeon
+Alabama sturgeon
+Blue acara
+Green terror
+Uaru
+Eartheater cichlid|geophagus
+Chocolate cichlid
+Red devil cichlid
+Texas cichlid
+Salvini cichlid
+Jaguar cichlid
+Blood parrot cichlid
+Yellow lab cichlid
+Electric yellow cichlid
+Kenyi cichlid
+Demasoni cichlid
+Cobalt blue zebra cichlid
+Venustus cichlid
+Livingstonii cichlid
+Malawi eye biter
+Blue dolphin cichlid
+Bumblebee cichlid
+Auratus cichlid
+Tropheus
+Julidochromis
+Calvus cichlid
+Shell dwellers|multies
+Fairy cichlid|brichardi
+Lemon cichlid
+Leleupi cichlid
+Cyprichromis
+Redbelly tilapia
+German blue ram
+Bolivian ram
+Cockatoo cichlid
+Agassizs dwarf cichlid
+Keyhole cichlid
+Festivum cichlid
+Banded cichlid
+Pike cichlid
+Orinoco peacock bass
+Butterfly peacock bass
+Speckled peacock bass
+Four eyed fish|anableps
+Wrestling halfbeak
+Celebes halfbeak
+Pike killifish
+Butterfly goodeid
+Butterfly splitfin|ameca
+Lyretail killifish
+Golden wonder killifish
+Gardneri killifish
+Blue gularis
+Turquoise killifish
+Argentine pearlfish
+American flagfish
+Lampeye killifish
+Rivulus
+Desert pupfish
+Comanche Springs pupfish
+Owens pupfish
+Amargosa pupfish
+Pecos pupfish
+Lemon tetra
+Serpae tetra
+Bleeding heart tetra
+Diamond tetra
+Buenos Aires tetra
+Bloodfin tetra
+X ray tetra|pristella tetra
+Silvertip tetra
+Head and tail light tetra
+Black phantom tetra
+Red phantom tetra
+Penguin tetra
+Emperor tetra
+Green neon tetra
+Splash tetra
+Marbled hatchetfish
+Silver hatchetfish
+Bucktooth tetra
+African moon tetra
+Red bellied pacu
+San Francisco piranha
+Wimple piranha
+Piraya
+Red hook silver dollar
+Bicuda
+Hillstream loach
+Reticulated hillstream loach
+Horseface loach
+Yoyo loach
+Zebra loach
+Dojo loach
+Golden dojo
+Harlequin rasbora
+Chili rasbora
+Celestial pearl danio|galaxy rasbora
+Lambchop rasbora
+Exclamation point rasbora
+Emerald dwarf rasbora
+Pearl danio
+Leopard danio
+White cloud mountain minnow
+Giant danio
+Tubenose goby
+Monkey goby
+Bighead goby
+Knight goby
+Peacock goby
+Stream goby
+Fat sleeper
+Bigmouth sleeper
+Peacock gudgeon
+Purple spotted gudgeon
+Empire gudgeon
+Trout cod
+Mary River cod
+Eastern freshwater cod
+Estuary perch
+Murray Darling rainbowfish
+Southern pygmy perch
+Olive perchlet
+Spangled perch
+Sooty grunter
+Bony bream
+Eel tailed catfish|freshwater catfish
+Common galaxias
+Climbing galaxias
+Inanga
+Koaro
+Giant kokopu
+Banded kokopu
+Shortjaw kokopu
+Bluegill bully
+Common bully
+Redfin bully
+Torrentfish
+Short finned eel
+Long finned eel
+New Zealand longfin eel
+Australian grayling
+Mudfish
+Chambo
+Usipa
+Kampango
+Kapenta
+Tanganyika lates
+Lake Victoria sardine|dagaa|omena
+African knifefish
+Largemouth yellowfish
+Smallmouth yellowfish
+Labeo
+Bulldog fish
+Pirapitinga
+Matrincha
+Curimbata
+Jaraqui
+Piracanjuba
+Motoro stingray|ocellate river stingray
+Black diamond stingray
+Polka dot stingray
+Teacup stingray
+Pearl stingray
+Ispi
+Carachi
+American shad
+Hickory shad
+Gizzard shad
+Threadfin shad
+Skipjack herring
+Alabama shad
+Blueback herring
+Brook stickleback
+Ninespine stickleback
+Threespine stickleback
+Northern cavefish
+Southern cavefish
+Ozark cavefish
+Spring cavefish
+Swampfish
+Deepwater sculpin
+Spoonhead sculpin
+Prickly sculpin
+Riffle sculpin
+Pygmy sculpin
+Shorthead sculpin
+Iowa darter
+Fantail darter
+Orangethroat darter
+Greenside darter
+Tessellated darter
+Banded darter
+Swamp darter
+Fountain darter
+Watercress darter
+Arkansas darter
+Least darter
+Eastern sand darter
+Crystal darter
+Christmas darter
+Blackside darter
+Dusky darter
+Slenderhead darter
+Candy darter
+Kanawha darter
+Tangerine darter
+Bluebreast darter
+Spotted darter
+European bitterling
+Golden loach
+Schraetzer|striped ruffe
+Zingel
+Streber
+Ferox trout
+Sonaghen
+Gillaroo
+Softmouth trout
+Carpione|lake garda trout
+Allis shad
+Twaite shad
+River lamprey
+Ukrainian brook lamprey
+European mudminnow
+Spanish toothcarp
+Valencia toothcarp
+Iberian nase
+Calandino
+Sakhalin taimen
+Yellow catfish
+Japanese eel
+Japanese dace
+Pale chub
+Dark chub
+Oikawa
+Ginbuna|japanese crucian carp
+Biwa salmon
+Nigorobuna
+Singhi|stinging catfish
+Pabda
+Tengra
+Boal
+Rita catfish
+Chital
+Featherback
+Indian glassy fish
+Snakeskin gourami
+Giant freshwater stingray|mekong freshwater stingray
+Giant salmon carp
+Julliens barb
+Giant pangasius
+Clown featherback
+Asian redtail catfish
+Celebes rainbowfish
+Red rainbowfish
+Boesemans rainbowfish
+Neon dwarf rainbowfish
+Threadfin rainbowfish
+Forktail blue eye
+Lake Kutubu rainbowfish
+Iberian water frog
+Perezs frog
+Levant water frog
+Balkan frog
+Agile frog
+Moor frog
+Italian agile frog
+Painted frog
+Parsley frog
+Pyrenean brook newt
+Corsican brook salamander
+Sardinian brook salamander
+Danube crested newt
+Italian crested newt
+Carpathian newt
+Boscas newt
+Italian newt
+Montandons newt
+Paddle tail newt
+Kaisers spotted newt
+Ozark hellbender
+Gulf Coast waterdog
+Neuse River waterdog
+Dwarf waterdog
+Dwarf siren
+Northern dwarf siren
+Two toed amphiuma
+Three toed amphiuma
+One toed amphiuma
+Achoque
+Andersons salamander
+San Marcos salamander
+Barton Springs salamander
+Jollyville Plateau salamander
+Georgetown salamander
+Black bellied salamander
+Seal salamander
+Shovel nosed salamander
+Northern dusky salamander
+Southern two lined salamander
+Many lined salamander
+Coastal giant salamander|pacific giant salamander
+Idaho giant salamander
+Copes giant salamander
+Torrent salamander
+Red bellied newt
+Sierra newt
+Black spotted newt
+Striped newt
+Bronze frog
+Florida bog frog
+Rio Grande leopard frog
+Plains leopard frog
+Lowland leopard frog
+Relict leopard frog
+Chiricahua leopard frog
+Mountain yellow legged frog
+Sierra Nevada yellow legged frog
+Oregon spotted frog
+Columbia spotted frog
+Cascades frog
+Northern cricket frog
+Southern cricket frog
+Blanchards cricket frog
+Green and golden bell frog
+Growling grass frog
+Spotted marsh frog
+Striped marsh frog
+Lake Junin frog
+African dwarf frog
+Western clawed frog
+Tropical clawed frog
+Paradox frog|shrinking frog
+Dwarf Surinam toad
+Oriental fire bellied toad
+European fire bellied toad
+Common spadefoot
+Green toad
+Colorado River toad|sonoran desert toad
+Great Plains toad
+Gulf Coast toad
+Houston toad
+Wyoming toad
+Arroyo toad
+Rubber eel|typhlonectes
+Florida softshell turtle
+Smooth softshell turtle
+Wattle necked softshell turtle
+Indian flapshell turtle
+Asian giant softshell turtle|cantors giant softshell turtle
+Yangtze giant softshell turtle
+Nile softshell turtle
+Indian narrow headed softshell turtle
+Malayan softshell turtle
+Razorback musk turtle
+Loggerhead musk turtle
+Yellow mud turtle
+Striped mud turtle
+Eastern mud turtle
+Sonoran mud turtle
+Florida red bellied cooter
+Northern red bellied cooter
+Yellow bellied slider
+Cumberland slider
+Peninsula cooter
+Rio Grande cooter
+False map turtle
+Ouachita map turtle
+Mississippi map turtle
+Black knobbed map turtle
+Ringed map turtle
+Yellow blotched map turtle
+Barbours map turtle
+Alabama map turtle
+Texas map turtle
+Pascagoula map turtle
+Cagles map turtle
+Western painted turtle
+Eastern painted turtle
+Midland painted turtle
+Southern painted turtle
+Reeves turtle
+Chinese pond turtle
+Japanese pond turtle
+Golden coin turtle
+Asian leaf turtle
+Malayan box turtle
+Black marsh turtle
+Malayan snail eating turtle
+Painted terrapin
+River terrapin|batagur
+Northern river terrapin
+Burmese roofed turtle
+Indian roofed turtle
+Indian tent turtle
+Crowned river turtle
+Spotted pond turtle
+Spanish terrapin|mediterranean pond turtle
+Caspian turtle
+Balkan pond turtle
+Western pond turtle
+Murray River turtle
+Eastern long necked turtle
+Broad shelled river turtle
+Saw shelled turtle
+Kreffts river turtle
+Western swamp turtle
+Fitzroy River turtle
+Red bellied short necked turtle
+Twist necked turtle
+Big headed Amazon river turtle
+Yellow spotted river turtle
+Red headed Amazon river turtle
+Six tubercled Amazon river turtle
+African helmeted turtle|marsh terrapin
+Serrated hinged terrapin
+East African black mud turtle
+Adansons mud turtle
+West African mud turtle
+Central American river turtle
+Mexican giant musk turtle
+Morelets crocodile
+New Guinea crocodile
+Slender snouted crocodile
+West African crocodile
+Schneiders dwarf caiman|smooth fronted caiman
+Brown water snake
+Plain bellied water snake
+Florida water snake
+Diamondback water snake
+Mississippi green water snake
+Florida green water snake
+Lake Erie water snake
+Black swamp snake
+Striped swamp snake
+Glossy crayfish snake
+Grahams crayfish snake
+Western ribbon snake
+Aquatic garter snake
+Giant garter snake
+Western cottonmouth
+Florida cottonmouth
+Checkered keelback|asiatic water snake
+Rice paddy snake
+Bocourts water snake
+Puff faced water snake
+Elephant trunk snake|file snake
+Bolivian anaconda
+Dark spotted anaconda
+Mertens water monitor
+Brown basilisk
+Common basilisk
+Water anole
+Congo clawless otter
+African clawless otter
+Japanese river otter
+Southern river otter
+Otter civet
+Aquatic genet
+Southwestern water vole
+European water vole
+American water shrew
+Eurasian water shrew
+Mediterranean water shrew
+Elegant water shrew
+Himalayan water shrew
+Pacific water shrew
+Glacier Bay water shrew
+Giant otter shrew
+Nimba otter shrew
+Ruwenzori otter shrew
+Crab eating rat
+Marsh rice rat
+Common hippo
+Bolivian river dolphin
+Araguaian river dolphin
+Caspian seal
+Nile lechwe
+Red lechwe
+Black lechwe
+Kafue lechwe
+Barasingha
+Bairds tapir
+Malayan tapir
+South American tapir
+Pond bat
+Lesser white fronted goose
+Greater white fronted goose
+Pink footed goose
+Bean goose
+Rosss goose
+Cackling goose
+Swan goose
+Spur winged goose
+Comb duck|knob billed duck
+African pygmy goose
+Cotton pygmy goose
+Green pygmy goose
+Ruddy shelduck
+Paradise shelduck
+Australian shelduck
+Radjah shelduck
+Pink eared duck
+Freckled duck
+Musk duck
+Blue billed duck
+Hardhead duck|white eyed duck
+Ferruginous duck
+Baers pochard
+Red crested pochard
+Marbled duck
+Falcated duck
+Baikal teal
+Garganey
+Eurasian teal
+Grey teal
+Chestnut teal
+Hottentot teal
+Cape teal
+Red billed teal
+Silver teal
+Speckled teal
+Ringed teal
+Laysan duck
+Hawaiian duck
+Mexican duck
+Pacific black duck
+Spot billed duck
+Philippine duck
+Yellow billed duck
+African black duck
+Mellers duck
+Crested duck
+Bronze winged duck
+White headed duck
+Masked duck
+Maccoa duck
+Fulvous whistling duck
+Black bellied whistling duck
+White faced whistling duck
+Plumed whistling duck
+Wandering whistling duck
+Lesser whistling duck
+Spotted whistling duck
+Barrows goldeneye
+Common goldeneye
+Scaly sided merganser
+Brazilian merganser
+Black necked swan
+Coscoroba swan
+Least grebe
+Great grebe
+Hooded grebe
+Silvery grebe
+Australasian grebe
+Hoary headed grebe
+New Zealand grebe|dabchick
+Junin grebe
+Titicaca grebe
+Alaotra grebe
+Madagascar grebe
+White tufted grebe
+Little cormorant
+Little pied cormorant
+Little black cormorant
+Neotropic cormorant
+Pygmy cormorant
+Reed cormorant
+Indian cormorant
+African darter
+Oriental darter
+Australasian darter
+Black heron
+Black headed heron
+White necked heron
+White faced heron
+Cocoi heron
+Striated heron
+Chinese pond heron
+Indian pond heron
+Javan pond heron
+Malagasy pond heron
+Rufous bellied heron
+Yellow crowned night heron
+Boat billed heron
+Rufescent tiger heron
+Fasciated tiger heron
+Bare throated tiger heron
+Agami heron
+Capped heron
+Whistling heron
+Zigzag heron
+Intermediate egret
+Slaty egret
+Yellow bittern
+Cinnamon bittern
+Black bittern
+Australasian bittern
+Eurasian bittern
+Dwarf bittern
+Stripe backed bittern
+Pinnated bittern
+Saddle billed stork
+Jabiru
+Black stork
+Painted stork
+Asian openbill
+African openbill
+Woolly necked stork
+Black necked stork
+Lesser adjutant
+Greater adjutant
+Yellow billed stork
+Milky stork
+Maguari stork
+Sacred ibis
+Hadada ibis
+Straw necked ibis
+Australian white ibis
+Black headed ibis
+Puna ibis
+Crested ibis
+Eurasian spoonbill
+African spoonbill
+Royal spoonbill
+Yellow billed spoonbill
+Black faced spoonbill
+Greater flamingo
+Lesser flamingo
+Chilean flamingo
+Andean flamingo
+Jamess flamingo
+American flamingo
+Black necked crane
+Siberian crane
+White naped crane
+Hooded crane
+Demoiselle crane
+Brolga
+Wattled crane
+Grey crowned crane
+Black crowned crane
+Blue crane
+Spotted crake
+Baillons crake
+Little crake
+Ruddy breasted crake
+African crake
+Black crake
+Yellow rail
+Black rail
+King rail
+Dusky moorhen
+Lesser moorhen
+Giant coot
+Horned coot
+Red knobbed coot
+Red gartered coot
+Hawaiian coot
+Allens gallinule
+Azure gallinule
+Spot flanked gallinule
+Western swamphen
+African swamphen
+Grey headed swamphen
+Australasian swamphen
+African finfoot
+Masked finfoot
+Sungrebe
+Sunbittern
+Northern jacana
+Wattled jacana
+African jacana
+Pheasant tailed jacana
+Bronze winged jacana
+Comb crested jacana
+Lesser jacana
+Madagascar jacana
+Horned screamer
+Northern screamer
+Greater yellowlegs
+Lesser yellowlegs
+Solitary sandpiper
+Green sandpiper
+Wood sandpiper
+Marsh sandpiper
+Common greenshank
+Spotted redshank
+Ruff
+Wilsons phalarope
+Red necked phalarope
+Pied avocet
+American avocet
+Black winged stilt
+Pied stilt
+Little ringed plover
+Ibisbill
+Wrybill
+Greater painted snipe
+Common snipe
+Wilsons snipe
+Franklins gull
+Bonapartes gull
+Little gull
+Brown headed gull
+Grey headed gull
+Relict gull
+Forsters tern
+Whiskered tern
+White winged tern
+Gull billed tern
+River tern
+Black bellied tern
+Large billed tern
+Yellow billed tern
+African skimmer
+Indian skimmer
+Dalmatian pelican
+Pink backed pelican
+Spot billed pelican
+Australian pelican
+Pallass fish eagle
+Grey headed fish eagle
+Lesser fish eagle
+Madagascar fish eagle
+Black collared hawk
+Buffy fish owl
+Brown fish owl
+Tawny fish owl
+Rufous fishing owl
+Vermiculated fishing owl
+Green kingfisher
+Amazon kingfisher
+Ringed kingfisher
+Green and rufous kingfisher
+American pygmy kingfisher
+Stork billed kingfisher
+Blue eared kingfisher
+Azure kingfisher
+Little kingfisher
+Half collared kingfisher
+Shining blue kingfisher
+Crested kingfisher
+Brown dipper
+White capped dipper
+Rufous throated dipper
+White wagtail
+African pied wagtail
+Mountain wagtail
+Louisiana waterthrush
+Northern waterthrush
+Torrent tyrannulet
+Black phoebe
+Great reed warbler
+Clamorous reed warbler
+Marsh warbler
+Moustached warbler
+Savis warbler
+Cettis warbler
+Aquatic warbler
+Paddyfield warbler
+Prothonotary warbler
+Penduline tit
+Tricolored blackbird
+Boat tailed grackle
+Swamp sparrow
+Sedge wren
+Great silver water beetle
+Screech beetle
+Common blue damselfly
+Azure damselfly
+Large red damselfly
+Blue tailed damselfly
+Emerald damselfly
+White legged damselfly
+Bluet damselfly
+Forktail damselfly
+Spreadwing damselfly
+American rubyspot
+Common darter
+Ruddy darter
+Black darter dragonfly
+Four spotted chaser
+Broad bodied chaser
+Scarce chaser
+Black tailed skimmer
+Keeled skimmer
+Brown hawker
+Southern hawker
+Common hawker
+Norfolk hawker
+Hairy dragonfly
+Downy emerald
+Brilliant emerald
+Common green darner
+Blue dasher
+Eastern pondhawk
+Widow skimmer
+Twelve spotted skimmer
+Common whitetail
+Halloween pennant
+Black saddlebags
+Eastern amberwing
+Golden ringed dragonfly
+Green drake mayfly
+Blue winged olive
+Giant mayfly|hexagenia
+Pale morning dun
+Brown china mark moth
+Great ramshorn snail
+Ear pond snail|big eared radix
+Wandering snail
+Marsh snail
+River snail
+River nerite
+Malaysian trumpet snail
+Rabbit snail
+Assassin snail
+Faucet snail
+New Zealand mud snail
+Painted mussel
+Depressed river mussel
+Eastern elliptio
+Pink heelsplitter
+Washboard mussel
+Pigtoe mussel
+Pocketbook mussel
+Fatmucket
+Threeridge mussel
+Mapleleaf mussel
+Wavy rayed lampmussel
+Higgins eye mussel
+Fat pocketbook
+Noble crayfish|european crayfish
+White clawed crayfish
+Narrow clawed crayfish|turkish crayfish
+Stone crayfish
+Rusty crayfish
+Virile crayfish
+Calico crayfish
+Spinycheek crayfish
+Marbled crayfish|marmorkrebs
+Electric blue crayfish
+Dwarf orange crayfish
+Murray crayfish
+Gilgie
+Koonac
+Lamington blue crayfish
+Thai devil crab
+Vampire crab
+Panther crab
+Blue velvet shrimp
+Crystal red shrimp
+Bamboo shrimp|wood shrimp
+Vampire shrimp
+Whisker shrimp
+Bee shrimp
+Blue tiger shrimp
+Sulawesi shrimp
+Cardinal shrimp
+Brine shrimp|sea monkeys
+Opossum shrimp
+California blackworm
+Water springtail

@@ -96,6 +96,181 @@ yellow bellied
 [deep]
 
 [add]
+scaredy
+frighted
+fearing
+afraid of the dark
+terrorised
+traumatised
+paralysed
+panic struck
+dread filled
+dreading
+filled with dread
+full of fear
+full of dread
+horror stricken
+awestruck
+awed
+cowering in fear
+craven hearted
+pigeon hearted
+mouse hearted
+chicken livered
+weak hearted
+fainting
+swooning
+pale
+pallid
+blanched
+ashen faced
+pale as a ghost
+white as a ghost
+white faced
+grey faced
+green around the gills
+nervous as a cat
+nervous as a kitten
+hot and bothered
+het up
+in a panic
+in a sweat
+in a twitter
+in a tizz
+in a flutter
+aflutter
+all of a flutter
+all of a tremble
+all of a dither
+all a tremble
+atremble
+aquiver
+quaky
+shuddery
+shivering in my shoes
+quaking in my boots
+knees knocking
+knock kneed
+teeth chattering
+hair standing on end
+hackles raised
+blood ran cold
+frozen with fear
+frozen in fear
+scared out of my wits
+scared witless
+scared silly
+scared stupid
+scared to bits
+scared sick
+sick with fear
+sick with worry
+worried sick
+worried to death
+frightened to death
+frightened out of my wits
+frightened stiff
+terrified out of my mind
+petrified with fear
+spooked out
+creeped
+freaked
+wigging out
+flipping out
+bugging out
+shook up
+all shook up
+shaken up
+rattled to the core
+unstrung
+unhinged
+undone
+unmanned
+discomposed
+discomfited
+disconcerted
+nonplussed
+thrown
+flummoxed
+distraught
+beside oneself
+beside myself
+overcome
+overwhelmed
+gripped by fear
+seized with fear
+consternated
+in consternation
+anguished
+tormented
+tortured
+harrowed
+harried
+hounded
+haunted by fear
+cagey
+guarded
+leery
+chary
+suspicious
+mistrustful
+distrustful
+hesitant
+reluctant
+diffident
+shy
+bashful
+self conscious
+insecure
+unsure
+doubtful
+indecisive
+vacillating
+wavering
+irresolute
+sissy
+wussy
+chickened out
+bottled it
+lost your nerve
+lost his nerve
+lost nerve
+lost bottle
+funky
+in a blue funk
+cold footed
+cowering under the covers
+hiding under the bed
+jumping at shadows
+jumpy as a cat
+skittery
+flighty
+hypervigilant
+hyperalert
+on guard
+on high alert
+on alert
+tense as a drum
+wound up
+wound tight
+strung out
+stressed out
+frazzled
+frayed
+on the edge
+at the edge of your seat
+on the edge of your seat
+heart pounding
+heart racing
+heart skipped a beat
+breathless
+gasping
+hyperventilating
+sweaty palmed
+clammy
+goosebumpy
+goose fleshed
+bristling
 # ---- more spellings for answers the list already has
 afraid|fraid|afraid for my life
 afeard|afeared
@@ -225,3 +400,460 @@ Afraid of your own shadow|afraid of my own shadow|afraid of his own shadow|afrai
 Hen hearted
 Milquetoast
 Lost my bottle|bottled it|lost his bottle|lost one's bottle|lost your bottle
+Antsy
+Anxiety ridden
+Awestricken|awe stricken
+Browbeaten
+Crippled with fear
+Fazed
+Fidgety
+Flurried
+Fretting
+Goosey
+Gun shy
+Haunted
+In dread
+Menaced
+Neurotic
+Numb with fear
+Overanxious
+Overstrung
+Panic ridden
+Queasy
+Restive
+Stupefied
+Terror ridden
+Trepid
+Unconfident
+Uncourageous
+Unheroic
+Unbrave
+Nerveless
+Weak willed
+Wimp
+Wuss
+Cowardy custard|cowardly custard
+Ascared
+Scairt
+Skeered|skeert
+Scurred|skurred
+Scared spitless
+Scared speechless
+Scared out of my skin
+Scared to pieces
+Scared as a rabbit|scared like a rabbit
+Scared as a mouse
+Frightened as a rabbit|like a frightened rabbit|like a scared rabbit
+Timid as a mouse
+Terrified to death
+Bricking myself
+Transfixed
+Immobilized|immobilised
+Rigid with fear
+Stiff with fear
+Struck dumb
+Tongue tied
+Speechless with fear
+Wide eyed
+Saucer eyed|eyes like saucers
+Bug eyed
+Goggle eyed
+Pop eyed
+White lipped
+Bloodless
+Drained of colour|drained of color
+Ghostly pale
+Deathly pale
+Pale with fear
+White with fear
+In a muck sweat
+Clammy handed
+Dry mouthed
+Heart in my throat
+Heart in my boots
+Heart stopping
+Heart thumping
+Heart hammering
+Pulse racing
+Stomach churning
+Stomach in knots|knot in my stomach
+Sick to my stomach
+Jelly kneed
+Wobbly
+Wobbly kneed
+Quivering wreck
+Nervous wreck
+Bundle of nerves|a bundle of nerves
+Bag of nerves
+Basket case
+Jangled
+Nerve racked|nerve wracked
+On a knife edge
+Walking on eggshells
+Looking over my shoulder
+Watching my back
+Expecting the worst
+Fearing the worst
+Foreboding|full of foreboding
+Having misgivings|misgiving
+Qualmish|having qualms
+Squeamish
+In terror
+In mortal fear|in mortal terror
+In fear and trembling
+In fear of my life|fearing for my life
+Running scared
+Scared away|scared off
+Frightened off
+Funked|funking it
+Blue funk
+Chickening out
+Wimping out|wimped out
+Bottling out
+Losing my nerve
+Lost courage
+Lost heart
+No stomach for it
+No guts
+No backbone
+Backboneless
+Rabbity
+Rabbit hearted
+Hare hearted
+Sheepish
+Milk livered
+Milksop
+Pigeon livered
+Big chicken
+Yellow streak
+Namby pamby
+Nesh
+Fleyed|fleyd
+Flayed
+Gallied
+Afright
+Affright
+Agape
+Adread
+Timorsome
+Poltroonish
+Poltroon
+Dastardly
+Dastard
+Caitiff
+Niddering
+Nithing
+Cowardy
+Cowardish
+Cravenly
+Pavid
+Horripilated|horripilating
+Goosepimply|goose pimpled|got goose pimples
+Goosebumped|goose bumps
+Got the chills|chills
+Blood curdled
+Blood chilled
+Blood froze
+Blood turned to ice
+Hair raised|hair on end
+Spine tingling
+Spine chilled
+Shivers down my spine
+Got the shivers
+Got the creeps
+Got the jim jams|jim jams
+Got the screaming abdabs|screaming abdabs
+Got the collywobbles|collywobbles
+Got the shakes
+Got the yips|the yips
+Got the frights
+Got the horrors|the horrors
+Got the fantods|the fantods
+Got the vapors|having the vapours|the vapors
+Got the trembles
+All of a doodah
+In a twit
+In a pother
+In a fluster
+In a spin
+In a state of panic
+In a blind panic|blind panic
+Panic mode|in full panic mode
+Panic stations
+Going to pieces
+Coming unglued
+Melting down|having a meltdown
+Having a panic attack|panic attack
+Having a heart attack|nearly had a heart attack
+Died of fright|nearly died of fright
+Jumped out of my skin|nearly jumped out of my skin
+Jumped a mile
+Jump scared
+Startled out of my wits
+Trigger shy
+Twice shy|once bitten twice shy
+Stage frightened|stage fright|having stage fright
+Nervous nellie|nervous nelly
+Worrywart
+Worried stiff
+Worried silly
+Worried out of my mind
+Frightened silly
+Frightened witless
+Frightened rigid
+Frightened half to death
+Frightened out of my skin
+Terrified witless
+Terrified half to death
+Terrified beyond words
+Fear frozen
+Awash with fear
+Consumed by fear
+Consumed with dread
+Wracked with fear|racked with fear
+Riddled with fear
+Riddled with anxiety
+Anxiety stricken
+Plagued by fear
+Hinky
+Skitterish
+Meek
+Numbed|benumbed
+Glued to the spot
+Frozen to the spot
+Stock still
+Unsafe|feeling unsafe
+Vulnerable
+Stampeded
+Wigged
+Wiggy
+Shooketh
+Shaken to the core
+Jarred
+Jolted
+Thrown off
+Ruffled
+Discombobulated
+Unquiet
+Not at ease
+Tensed up|tensed
+Clenched
+Strung up
+Wrought up
+Flinchy
+Flinching
+Wincing
+Recoiling
+Shrinking back
+Shrinking violet
+Blenching
+Blanching
+Balking
+Shying away|shying
+Backing away
+Hiding behind the sofa
+Hiding under the covers
+Peeking through my fingers
+Covering my eyes
+Screaming in terror
+Whimpering
+Whimpery
+Quaking in fear
+Quaking like a leaf
+Trembling with fear
+Shaking with fear
+Shivering with fear
+Shuddering with fear
+Quivering with fear
+Nervous as a long tailed cat|nervous as a long tailed cat in a room full of rocking chairs
+Hunted
+Timid as a rabbit
+Timid as a hare
+Timid as a deer
+Noided
+Para|paro
+Sketched out
+Packing death
+Trembling in my boots
+Quaking in my shoes
+Agoraphobic
+Claustrophobic
+Arachnophobic
+Acrophobic
+Germophobic
+Angst ridden
+Panic prone
+On red alert
+In suspense
+With trepidation|full of trepidation|in trepidation|filled with trepidation
+With bated breath
+Holding my breath
+Dreading it
+Faltering
+Unassertive
+Unadventurous
+Risk averse
+Wussed out
+Big baby
+Crybaby
+Cowardly lion
+Faintheart
+Sook
+Sooky|sooky la la
+Weakling
+Sore afraid
+Deathly afraid
+Mortally afraid
+Desperately afraid
+Half afraid
+Terribly afraid
+Paralyzed with fright
+Stiff with fright
+Rigid with fright
+White with fright
+Pale with fright
+Shaking with fright
+Trembling with fright
+Dumb with fear
+Mute with terror
+Speechless with terror
+Wild eyed
+Frightened for my life
+Fearful for my life
+In a fright
+Taking fright
+Took fright
+Spooked silly
+Frightened to bits
+Terrified to bits
+All a quiver
+All a flutter
+All shaky
+All atremble
+All in a tizzy
+All in a dither
+All in a lather
+All in a flap
+In a right state
+In a proper state
+Beside myself with fear
+Out of my mind with fear
+Out of my wits
+Witless with fear
+Senseless with fear
+Mad with fear
+Wild with fear
+Crazed with fear
+Frantic with fear
+Frantic with worry
+Sick with dread
+Sick with terror
+Sick with fright
+Faint with fear
+Faint with terror
+Weak with fear
+Weak with fright
+Limp with fear
+Breathless with fear
+Choked with fear
+Gripped by terror
+Gripped by panic
+Gripped with dread
+Seized by panic
+Seized by terror
+Seized with dread
+Struck with fear
+Struck with terror
+Stricken with fear
+Stricken with terror
+Stricken with panic
+Smitten with fear
+Filled with terror
+Filled with horror
+Filled with panic
+Full of terror
+Full of anxiety
+Fraught with fear
+Laden with dread
+Heavy with dread
+Overcome by terror
+Overcome with dread
+Overwhelmed by fear
+Overwhelmed with terror
+Overpowered by fear
+Mastered by fear
+Ruled by fear
+Driven by fear
+Tormented by fear
+Tortured by fear
+Possessed by fear
+Besieged by fear
+Assailed by fear
+Beset by fear
+Shot through with fear
+Trembling all over
+Shaking all over
+Shaking uncontrollably
+Shaking like a dog
+Shivering like a dog
+Quivering like jelly
+Quivering like a leaf
+Shuddering all over
+Jumping at every sound|jumping at every noise
+Jumping at noises
+Starting at shadows
+Starting at every sound
+Flinching at shadows
+Imagining the worst
+Thinking the worst
+Awaiting doom
+Sensing doom
+Sense of dread
+Feeling of dread
+Sinking feeling
+Sinking heart
+Heart sinking
+Heart in my shoes
+Heart fluttering
+Heart leaping
+Heart jumping
+Heart missed a beat
+Heart stood still
+Heart stopped
+Heart froze
+Pulse pounding
+Blood pounding
+Blood draining from my face
+Colour drained
+Went white
+Turned white
+Turned pale
+Went pale
+Gone pale
+Gone white
+Turned ashen
+Turned to jelly
+Turned to stone
+Turned to ice
+Froze up
+Frozen solid
+Froze in my tracks
+Stopped in my tracks
+Stopped dead
+Rooted to the ground
+Nailed to the spot
+Riveted to the spot
+Pinned to the spot
+Unable to move
+Too scared to move
+Too scared to speak
+Too scared to breathe
+Too frightened to move
+Too terrified to move
+Afraid to move
+Afraid to breathe
+Afraid to look
+Scared to look
+Scared to move
+Scared to breathe
+Scared for my life

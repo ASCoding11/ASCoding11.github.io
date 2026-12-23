@@ -1,10 +1,11 @@
-/* Chromeline (formerly Flipline) in Spanish: this game's own words for lang.js (see the comment at the top of ../lang.js).
+/* Flip Rider (formerly Flipline) in Spanish: this game's own words for lang.js (see the comment at the top of ../lang.js).
    Level, vehicle, rider and place names stay in English as names; everything else is translated. */
 if (window.BackRoomLang) BackRoomLang.add({
   // page and HUD
-  'Chromeline game view': 'Vista del juego Chromeline', 'Distance': 'Distancia', 'Score': 'Puntos', 'Time': 'Tiempo', 'Flips': 'Giros', 'Pause': 'Pausa',
+  'Flip Rider game view': 'Vista del juego Flip Rider', 'Distance': 'Distancia', 'Score': 'Puntos', 'Time': 'Tiempo', 'Flips': 'Giros', 'Pause': 'Pausa',
   'combo': 'combo', 'Best': 'Récord', 'best': 'récord', 'Hold {k} to ride': 'Mantén {k} para avanzar', 'Touch and hold to ride': 'Toca y mantén para avanzar',
   'Replay: slow motion': 'Repetición: cámara lenta',
+  'Inspired by Lucas Goldberg': 'Inspirado por Lucas Goldberg',
   // arrow-key flips and gravity (November 2026)
   'Touch and hold to ride. ◀ ▶ flip': 'Toca y mantén para avanzar. ◀ ▶ para girar', 'Hold {k} to ride. {b} {f} to flip': 'Mantén {k} para avanzar. {b} {f} para girar',
   'Hold to ride. Flip with ← →. Land it clean.': 'Mantén para avanzar. Gira con ← →. Aterriza limpio.', 'Front flip!': '¡Mortal adelante!',
@@ -38,7 +39,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Loops': 'Los rizos', 'need speed: keep the gas on all the way round. Glowing chevrons are': 'necesitan velocidad: no sueltes el acelerador en toda la vuelta. Las flechas brillantes son',
   'boost strips': 'turbos', '; cracked amber platforms drop away, so don’t stop on them.': '; las plataformas ámbar agrietadas se caen, así que no te pares en ellas.',
   'Moving traps and laser gates are timed for a bike at a good pace: keep your speed up and they open for you.': 'Las trampas que se mueven y las barreras láser están sincronizadas para una moto a buen ritmo: mantén la velocidad y se abren a tu paso.',
-  'Press Space to ride now': 'Pulsa Espacio para salir ya', 'Press and hold the city to ride now': 'Mantén pulsada la ciudad para salir ya', '· formerly Flipline': '· antes Flipline',
+  'Press Space to ride now': 'Pulsa Espacio para salir ya', 'Press and hold the city to ride now': 'Mantén pulsada la ciudad para salir ya', '· formerly Chromeline': '· antes Chromeline',
   'First clean landing!': '¡Primer aterrizaje limpio!', 'Clean': 'Limpio', 'Loop!': '¡Rizo!', 'First loop!': '¡Primer rizo!', '×2 points for {n} s': '×2 puntos durante {n} s', '×2 points': '×2 puntos',
   'Moving traps are timed for a bike at a good pace: keep your speed up and they swing out of your way.': 'Las trampas que se mueven están sincronizadas para una moto a buen ritmo: mantén la velocidad y se apartan de tu camino.',
   'restarts,': 'reinicia,', 'pauses.': 'pausa.', 'After a crash, tap to go again.': 'Después de un choque, toca para volver a empezar.',
@@ -69,7 +70,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Music': 'Música', 'Sound effects': 'Efectos de sonido', 'Mute everything': 'Silenciar todo', 'Fewer effects (no shake, streaks or confetti)': 'Menos efectos (sin sacudidas, estelas ni confeti)',
   'Show my best run as a ghost in levels': 'Mostrar mi mejor carrera como fantasma en los niveles', 'Language': 'Idioma', 'Keys': 'Teclas', 'Controls': 'Controles',
   'Start over': 'Empezar de cero', 'Erase my progress': 'Borrar mi progreso', 'Music volume': 'Volumen de la música', 'Sound effects volume': 'Volumen de los efectos',
-  'Erase all your coins, medals, unlocks and settings in Chromeline on this device?': '¿Borrar todas tus monedas, medallas, desbloqueos y ajustes de Chromeline en este dispositivo?',
+  'Erase all your coins, medals, unlocks and settings in Flip Rider on this device?': '¿Borrar todas tus monedas, medallas, desbloqueos y ajustes de Flip Rider en este dispositivo?',
   'Progress erased.': 'Progreso borrado.', 'Ride / flip': 'Avanzar / girar', 'Hold on the ground to ride, hold in the air to flip': 'Mantén en el suelo para avanzar y en el aire para girar',
   'Restart': 'Reiniciar', 'Ride': 'Andar',
   // editor

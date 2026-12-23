@@ -1,4 +1,4 @@
-// Odd One Out in Spanish (see README and /e63334287a3deaa3/lang.js). English → Spanish, our own words.
+// Props vs Hunters in Spanish (see README and /e63334287a3deaa3/lang.js). English → Spanish, our own words.
 // Map names and the signs drawn inside the maps stay in English (they read as names).
 if (window.BackRoomLang) BackRoomLang.add({
   // props (shown as names; lower-case uses go through T() in the game)
@@ -28,7 +28,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Hydroponic planter': 'Macetero hidropónico', 'Algae tank': 'Tanque de algas', 'Helper bot': 'Robot ayudante', 'Deck terminal': 'Terminal de cubierta', 'Freight pod': 'Cápsula de carga',
   'Pilot seat': 'Butaca de piloto', 'Crew locker': 'Casillero de la tripulación', 'Spare spacesuit': 'Traje espacial de repuesto',
   // HUD
-  'Odd One Out game view': 'Vista del juego Odd One Out', 'Props': 'Objetos', 'Lobby': 'Sala', 'Hunters': 'Cazadores', 'Players': 'Jugadores',
+  'Props vs Hunters game view': 'Vista del juego Props vs Hunters', 'Props': 'Objetos', 'Lobby': 'Sala', 'Hunters': 'Cazadores', 'Players': 'Jugadores',
   "You're a hunter": 'Eres cazador', 'Rotation locked': 'Giro bloqueado', 'Turns with your view': 'Gira con tu vista', 'Click to play': 'Haz clic para jugar',
   'Scores': 'Puntos', 'Next ping in {n}': 'Próximo ping en {n}', 'Starting': 'Empieza',
   'Hide · round {r}': 'Esconderse · ronda {r}', 'Hunt · round {r}': 'Cazar · ronda {r}', 'Match over': 'Fin de partida', 'Round over': 'Fin de ronda',

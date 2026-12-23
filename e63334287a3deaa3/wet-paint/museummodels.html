@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While WP_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'wetpaint:preview' = '1', set by the "Wet Paint (preview)" card on the
+   admin page; this page shares it), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
+   loads. Set it to false to open the game to everyone (then add its Back Room card, phone row, typed address and
+   What's new entry; see README). Page-only gating like Hunger Trials': it is not security. */
+window.WP_PREVIEW = true;
+(function () {
+  if (!window.WP_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('wetpaint:preview') === '1' || localStorage.getItem('wetpaint:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('wetpaint:preview', '1'); } catch (e) {} return; }
+  window.WP_LOCKED = true;
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<!--
+  MUSEUM MODELS. A saved set of ten tall characters (js/museummodels.js): eight visitors and two guards, in a line-up
+  you can walk along (js/lineup.js), with a card and every animation for each. They were the first cast made for Wet Paint; the game
+  now builds its people from the round base body on basebody.html, and these are kept, whole and working, for
+  another game. At the end of the row stand six visitors on the round body (js/sparecast.js) that the game made and then
+  left out, because three looks are plenty for a crowd to hide in. Styles are in wp.css and the room is js/stage.js, both shared with basebody.html; this page follows
+  the style brief on index.html (palette, type, lighting). The one difference is the shape language: these are tall and tapered,
+  long legs, small heads, bead eyes set wide, each one a simple shape (bar, barrel, pear, box, wedge).
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/e63334287a3deaa3/lang.js"></script>
+<title>Museum models</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ece3d2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="wp.css">
+</head>
+<body>
+<canvas id="gl" aria-label="The spare models standing in a line-up"></canvas>
+<header id="top">
+  <div class="mark"><b data-noi18n>Museum models</b><a href="basebody.html">Back to the base body</a></div>
+  <div id="lang" data-lang-toggle></div>
+</header>
+<div id="tags" aria-hidden="true"></div>
+<p id="hint">Pick anyone for a closer look</p>
+<section id="card" hidden aria-live="polite">
+  <p class="kind"><i></i><b id="cRole"></b><span id="cNum" data-noi18n></span></p>
+  <h1 id="cName" data-noi18n></h1>
+  <p class="tagl" id="cTag" data-noi18n></p>
+  <p class="bio" id="cBio" data-noi18n></p>
+  <dl>
+    <dt>Height</dt><dd id="cH" data-noi18n></dd>
+    <dt>Shape</dt><dd id="cShape" data-noi18n></dd>
+    <dt id="cWalkT" data-noi18n>Walk</dt><dd id="cWalk" data-noi18n></dd>
+    <dt id="cLookT">At a painting</dt><dd id="cLook" data-noi18n></dd>
+  </dl>
+  <div id="anims" role="group" aria-label="Animation"></div>
+  <div class="nav">
+    <button type="button" id="back">Line-up</button>
+    <button type="button" class="arrow" id="prev" aria-label="Previous character">&larr;</button>
+    <button type="button" class="arrow" id="next" aria-label="Next character">&rarr;</button>
+  </div>
+</section>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="js/figure.js"></script>
+<script>WP.Figure.toon = true;   // these saved models keep the look they were made in</script>
+<script src="js/stage.js"></script>
+<script src="js/basebody.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/sparecast.js"></script>
+<script src="js/museummodels.js"></script>
+<script src="js/lineup.js"></script>
+<script>
+if (!window.WP_LOCKED) WP.lineup({
+  cast: ['odile', 'barnaby', 'ingrid', 'pell', 'abara', 'dex', 'florian', 'bram', 'marlow', 'pip'].map(function (id) { return WP.MUSEUM_MODELS.filter(function (d) { return d.id === id; })[0]; })
+    .concat(['magnolia', 'quill', 'kofi', 'dunn', 'lotte', 'wren'].map(function (id) { return WP.castMember(id); })),
+  words: function (def, es) {
+    var c = def.who && WP.CAST.filter(function (e) { return e.id === def.who; })[0], w = c ? es ? c.es : c : es && def.es ? def.es : def;
+    return c ? { tag: w.tag, bio: w.bio, walk: w.walk, look: w.look, shape: es ? 'Redonda' : 'Round' } : w;
+  }
+});
+</script>
+</body>
+</html>

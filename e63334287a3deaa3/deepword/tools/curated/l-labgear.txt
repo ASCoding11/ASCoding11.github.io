@@ -130,6 +130,7 @@ magdeburg hemispheres
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 microscope|microscopes|light microscope|optical microscope|compound microscope|mircoscope
 test tube|test tub|tube|tubes|testube
@@ -438,6 +439,1644 @@ scale|kitchen scale
 cover slip|slide cover
 magnifying glass|loupe
 computer|tablet|ipad
+Erlenmeyer flask|conical flask
+Florence flask
+Flat bottom flask
+Filter flask|side arm flask
+Distilling flask
+Three neck flask
+Schlenk flask
+Pear shaped flask
+Iodine flask
+Culture tube
+Graduated cylinder
+Graduated pipette
+Volumetric pipette
+Transfer pipette
+Serological pipette
+Multichannel pipette
+Pipette stand
+Burette stand
+Retort stand|ring stand
+Clamp holder
+Three finger clamp
+Extension clamp
+Flask clamp
+Test tube clamp
+Crucible tongs
+Flask tongs
+Forceps
+Hemostat
+Lab spatula
+Scoopula
+Micro spatula
+Glass rod
+Wire gauze
+Ceramic gauze
+Pipeclay triangle
+Crucible lid
+Porcelain crucible
+Platinum crucible
+Gooch crucible
+Evaporating basin
+Mortar
+Pestle
+Agate mortar
+Funnel stand
+Powder funnel
+Hirsch funnel
+Sintered glass funnel
+Filter crucible
+Vacuum filtration setup
+Aspirator
+Water aspirator
+Vacuum flask
+Vacuum desiccator
+Dewar flask
+Cryo vial
+Cryo box
+Cryogenic gloves
+Freezer box
+Thermal cycler
+Real time PCR machine|qPCR machine
+Gel documentation system|gel doc
+UV transilluminator
+Blue light transilluminator
+Power supply
+Western blot apparatus
+SDS PAGE apparatus
+Electrophoresis chamber
+Gel comb
+Gel casting tray
+Mini centrifuge
+Benchtop centrifuge
+Refrigerated centrifuge
+Centrifuge rotor
+PCR tube
+PCR plate
+Well plate
+Cell culture plate
+Cell culture flask
+Tissue culture dish
+Roller bottle
+Spinner flask
+CO2 incubator
+Shaking incubator
+Rocker|rocking platform
+Tube rotator
+Roller mixer
+Hot block|heat block|dry bath
+Thermomixer
+Class II cabinet
+Clean bench
+PCR hood
+Chemical fume cupboard|fume cupboard
+Ductless fume hood
+Snorkel hood
+Spectrophotometer
+UV vis spectrophotometer
+NanoDrop
+Infrared spectrometer|IR spectrometer
+FTIR spectrometer
+Raman spectrometer
+Atomic absorption spectrometer
+GC MS
+Liquid chromatograph
+Ion chromatograph
+Thin layer chromatography plate|TLC plate
+TLC chamber
+Developing tank
+Flash chromatography column
+Column
+Fraction collector
+Rotavap
+Liebig condenser
+Allihn condenser
+Graham condenser
+Dimroth condenser
+Air condenser
+Short path distillation
+Still head
+Receiver adapter
+Vacuum adapter
+Thermometer adapter
+Claisen adapter
+Keck clip
+Joint clip
+Septum
+Rubber septum
+Hypodermic needle
+Cannula
+Glass syringe
+Gas tight syringe
+Hamilton syringe
+Syringe filter
+Syringe pump
+Peristaltic pump
+Vacuum line
+Manifold
+Inert gas line
+Nitrogen cylinder
+Gas cylinder
+Gas regulator
+Argon balloon
+Bubbler
+Glovebag
+Stir bar retriever
+Overhead stirrer
+Hotplate stirrer
+Heating block
+Heating tape
+Variac
+Bunsen
+Meker burner
+Tirrill burner
+Nichrome wire
+Flame test wire
+Ignition tube rack
+Test tube tongs
+Wooden test tube holder
+Test tube basket
+Pipette rack
+Glassware drying rack|peg board
+Tube furnace
+Vacuum oven
+Lab fridge
+Explosion proof fridge
+Flammables cabinet
+Acid cabinet
+Chemical storage cabinet
+Reagent shelf
+Solvent bottle
+Amber bottle
+Media bottle
+Duran bottle
+Dropper
+Eye dropper
+Graduated beaker
+Griffin beaker
+Berzelius beaker
+Plastic beaker
+Measuring spoon
+Weighing paper
+Weighing dish
+Electronic balance
+Triple beam balance
+Spring balance
+Pan balance
+Moisture analyzer
+Viscometer
+Rheometer
+Tensiometer
+Osmometer
+Densitometer
+Turbidimeter
+Nephelometer
+Luminometer
+Fluorescence microscope
+Inverted microscope
+Phase contrast microscope
+Polarizing microscope
+Digital microscope
+Transmission electron microscope
+Scanning tunneling microscope
+Microscope slide
+Prepared slide
+Cavity slide
+Lens paper
+Slide box
+Haemocytometer counting chamber
+Cell counter
+Automated cell counter
+Tally counter
+Petri dish lid
+Agar plate
+Agar slant
+Streak plate
+Spreader bar|hockey stick spreader
+Turntable
+Anaerobic jar
+Anaerobic chamber
+Candle jar
+Cotton bud
+Biohazard bag
+Biohazard bin
+Autoclave tape
+Autoclave bag
+Pressure cooker
+Steriliser
+UV steriliser
+Bead steriliser
+Alcohol spray|ethanol spray
+Latex gloves
+Vinyl gloves
+Cryo gloves
+Goggles
+Shoe covers
+Sleeve covers
+Rubber apron
+Emergency shower
+Sand tray
+Chemical spill kit
+Broken glass box|glass disposal box
+Waste container
+Chemical waste bottle
+Solvent waste can
+Safety can
+Labeling tape
+Lab notebook
+Timer
+Lab timer
+Infrared thermometer
+Mercury thermometer
+Alcohol thermometer
+Thermocouple probe
+Data logger probe
+pH probe
+pH paper|universal indicator paper
+Red litmus paper
+Blue litmus paper
+Dissolved oxygen meter
+Oxygen sensor
+CO2 sensor
+Gas sensor
+Light sensor
+Temperature sensor
+Pressure sensor
+Force sensor
+Sound sensor
+Humidity sensor
+Heart rate monitor
+Pulse oximeter
+Geiger muller tube|GM tube
+Lead shielding
+Lead apron
+Dosimeter
+Spark counter
+Scaler
+Rate meter
+Electrometer
+Coulomb meter
+Wattmeter
+Energy meter
+Function generator
+Low voltage supply
+High voltage supply
+EHT supply
+Crocodile clips
+Banana plugs
+Patch cables
+Potentiometer
+Lamp holder
+Cell holder
+Battery holder
+Fuse
+Relay
+Reed switch
+Push switch
+Knife switch
+Bar magnet
+Ring magnet
+Plotting compass
+Magnetic field sensor
+Hall probe
+Iron core
+C core
+Induction coil
+Electric bell
+Electric motor kit
+Van de Graaff
+Charged rod
+Perspex rod
+Polythene rod
+Faraday cage
+Pith ball
+Concave mirror
+Convex mirror
+Lens holder
+Optical pins
+Pins and cork board
+Slit
+Light box
+Hand spectroscope
+Polaroid filter|polarising filter
+Glass slab
+Semicircular block
+Fibre optic
+Photo gate
+Speed gate
+Trolley runway
+Dynamics trolley
+Air puck
+Linear air track
+Glider
+Metre rule
+Meter stick
+Half metre rule
+Feeler gauge
+Spirit level
+Plumb line
+Set square
+Weight hanger
+Hooked masses
+Spring scale
+Force meter
+Spring set
+Pulley block
+Lever arm
+Pivot
+Metre rule balance
+Displacement can|eureka can
+Overflow can
+Density bottle
+Hydrometer jar
+Trundle wheel
+Ball bearing launcher
+Pendulum bob
+Projectile launcher
+Drop tube
+Vacuum tube
+Coin and feather tube
+Bell in a vacuum
+Siren disc
+Resonance tube
+Sonometer
+Kundt's tube
+Tuning fork set
+Rubber hammer
+Signal generator speaker
+Vibration generator
+Wave machine
+Spring wave demonstrator
+Heat sink
+Lagging
+Immersion heater block
+Aluminium block
+Copper block
+Specific heat block
+Thermal conductivity apparatus
+Bimetallic strip
+Ball and ring
+Expansion apparatus
+Convection tube
+Boiling tube rack
+Boiling stones|anti bumping granules
+Steam generator
+Kipp generator
+Upturned measuring cylinder
+Pneumatic trough
+Water trough
+Collecting jar
+Gas jar lid|cover slip glass plate
+Combustion tube
+Hard glass tube
+Bent glass tube
+T piece
+Y piece
+Connector
+Tubing clamp|Hoffman clamp|pinch clamp
+Screw clamp
+Rubber stopper
+Cork
+Two hole stopper
+One hole stopper
+Silicone tubing
+Tygon tubing
+PVC tubing
+Gas hose
+Bunsen tubing
+Ceramic tile
+Spotting tile
+Glazed tile
+Reaction tile
+Dimple tray
+Weighing scoop
+Sample bottle
+Sample bag
+Specimen tube
+Screw cap tube
+Scintillation vial
+Shell vial
+Glass vial
+Crimp vial
+Headspace vial
+Vial rack
+Ampoule breaker
+Pipette tip box
+Filter tips
+Reservoir
+Trough reservoir
+Plate sealer
+Plate washer
+Microplate reader
+ELISA reader
+Spectrofluorometer
+Western blot imager
+Chemiluminescence imager
+Scanner
+Imaging system
+Live cell imager
+Cell sorter|FACS machine
+Microarray scanner
+Sequencer
+Next generation sequencer
+Nanopore sequencer
+DNA synthesizer
+Peptide synthesizer
+Liquid handling robot
+Automated pipettor
+Electroporator
+Gene gun
+Micromanipulator
+Microinjector
+Patch clamp rig
+Electrode puller|pipette puller
+Stereotaxic frame
+Vibratome
+Cryotome
+Tissue processor
+Embedding station
+Slide stainer
+Water bath for slides|flotation bath
+Laser capture microdissection
+Fluorescent lamp
+Black light
+UV torch
+Headlamp
+Magnifier lamp
+Microscope camera
+Lab computer
+Barcode scanner
+Lab freezer
+Liquid nitrogen dewar
+Dry ice box
+Cooler box
+Insulated box
+Sample transport box
+Bench top
+Lab sink
+Gas shut off valve
+Gas detector
+Oxygen monitor
+Glassware washer
+Ultrasonic cleaner|ultrasonic bath
+Pipette washer
+Water deioniser
+Reverse osmosis unit
+Milli Q
+Ice maker
+Flake ice machine
+Plastic tray
+Stainless steel tray
+Kidney dish
+Enamel tray
+Dissecting pan
+Wax tray
+Teasing needle
+Bone saw
+Bone cutter
+Blunt probe
+Razor blade
+Scalpel blade
+Scalpel handle
+Fine forceps
+Blunt forceps
+Iris scissors
+Surgical scissors
+Formaldehyde jar
+Heart model
+Brain model
+Eye model
+Ear model
+Cell model
+Skull
+Human skeleton model
+Streak plate tile
+Hardness kit
+Rock hammer
+Geological hammer
+Hand lens loupe
+Sieve|sieves
+# (merged into sieve)
+Soil sieve
+Soil auger
+Soil test kit
+Sediment trap
+Water sampler
+Plankton net
+Kick net
+Dip net
+Insect net
+Insect trap
+Light trap
+Moth trap
+Malaise trap
+Bait trap
+Camera trap
+Belt transect
+Tape transect
+Point frame
+Clinometer
+Secchi disc
+Flow meter
+Current meter
+Wind vane
+Weather station
+Thermohygrometer
+Min max thermometer
+Psychrometer
+Sling psychrometer
+Rain gauge cylinder
+Snow gauge
+Wind turbine model
+Fuel cell
+Hydrogen fuel cell kit
+Electrolysis apparatus
+Voltaic cell
+Daniell cell
+Salt bridge
+Platinum electrode
+Copper electrode
+Zinc electrode
+Reference electrode
+Glass electrode
+Ion selective electrode
+Conductivity probe
+Electrochemical cell
+Potentiostat
+Galvanostat
+Battery tester
+Plant press
+Propagator
+Grow light
+Growth chamber
+Plant growth cabinet
+Hydroponics kit
+Leaf disc punch
+Cork borer set
+Photometer
+Light bank
+Bubble potometer
+Mass potometer
+Vivarium
+Insect cage
+Worm farm
+Ant farm
+Mouse cage
+Rat cage
+Maze
+T maze
+Skinner box
+Running wheel
+Reaction timer
+Reflex hammer
+Peak flow meter
+Spirometer mouthpiece
+Glucometer
+Bell jar lung model
+Kjeldahl apparatus
+Vigreux column
+Friedrichs condenser
+Coil condenser
+Dewar condenser
+Dry ice condenser
+Distillation head
+Fractional distillation apparatus
+Steam distillation apparatus
+Vacuum distillation apparatus
+Spinning band column
+Dean-Stark trap
+Addition funnel
+Pressure equalizing funnel
+Plastic funnel
+Stemless funnel
+Long stem funnel
+Fritted funnel
+Hot filtration funnel
+Safety funnel
+Thistle tube
+Drying pistol|abderhalden pistol
+Thiele tube
+Mel-Temp
+Fisher-Johns apparatus
+Kofler bench
+Coffee cup calorimeter
+Differential scanning calorimeter
+Isothermal titration calorimeter
+Thermogravimetric analyzer
+Dilatometer
+Ebulliometer
+Cryoscope
+Titration kit|titrator
+Automatic titrator
+Karl Fischer titrator
+Burette brush
+Burette funnel
+Pipette controller|pipet aid
+Mohr pipette
+Bulb pipette
+Blowout pipette
+Repeater pipette
+Positive displacement pipette
+Electronic pipette
+Dropping pipette
+Policeman|rubber policeman
+Stirring paddle
+Mechanical stirrer
+Spoon spatula
+Chattaway spatula
+Weighing spatula
+Powder spatula
+Lab scoop
+Evaporating dish tongs
+Dissecting forceps
+Lab scissors
+Retort ring
+Support rod
+Lab frame|lattice frame
+Lab jack
+Cork ring
+Flask stand
+Flask support
+Burner tripod
+Teclu burner
+Fisher burner
+Micro burner
+Wing top|flame spreader
+Blast burner
+Glassblowing torch
+Ashing furnace
+Box furnace
+Induction furnace
+Arc furnace
+Convection oven
+Hybridization oven
+Incubator shaker
+Wrist action shaker
+Platform shaker
+Sieve shaker
+Nutator
+Bead bath
+Circulating bath
+Chiller|recirculating chiller
+Cryocooler
+Cold plate
+Peltier cooler
+Cryogenic freezer
+Controlled rate freezer
+Mr Frosty
+Dry shipper
+Cryo pen
+Cryo cane
+Microtube rack
+Floating rack
+Cooling rack
+Eppendorf rack
+Clinical centrifuge
+Floor centrifuge
+Hematocrit centrifuge
+Cytocentrifuge
+Swinging bucket rotor
+Fixed angle rotor
+Centrifuge bottle
+Centrifugal filter
+Spin column
+Dialysis cassette
+Dialysis clip
+Membrane filter
+Filter holder
+Filter unit|bottle top filter
+Vacuum trap
+Vacuum gauge
+Vacuum grease
+Vacuum tubing
+Diaphragm pump
+Rotary vane pump
+Turbomolecular pump
+Diffusion pump
+Water pump
+HPLC pump
+Dosing pump
+Aspirator bottle
+Vacuum aspirator system
+Pirani gauge
+McLeod gauge
+Pressure gauge
+Bourdon gauge
+Mass flow controller
+Rotameter
+Needle valve
+Check valve
+Three way stopcock
+Glass stopper
+Cork stopper
+Silicone stopper
+Cork press
+Septum cap
+Screw cap
+Crimper
+Decapper
+Bottle carrier
+Winchester bottle
+Wide mouth bottle
+Narrow mouth bottle
+Spray bottle
+Wash bottle rack
+Dropping bottle
+Indicator bottle
+BOD bottle
+Stock bottle
+Aspirator carboy
+Jerrican
+Drum pump
+Pail
+Mixing cylinder
+Nessler tube
+Colour comparator|lovibond comparator
+Cobalt chloride paper
+Starch iodide paper
+Lead acetate paper
+Dipstick
+Polarimeter tube
+Saccharimeter
+Lactometer
+Salinometer
+Hydrometer set
+Pyknometer bottle
+Specific gravity bottle
+Ostwald viscometer
+Ubbelohde viscometer
+Brookfield viscometer
+Falling ball viscometer
+Stalagmometer
+Du Nouy ring
+Wilhelmy plate
+Contact angle goniometer
+Goniometer
+Spectroradiometer
+Monochromator
+Photomultiplier tube
+Photodiode
+CCD camera
+Spectrum tube
+Discharge tube
+Sodium lamp
+Mercury lamp
+Hollow cathode lamp
+Deuterium lamp
+Xenon lamp
+Tungsten lamp
+Helium neon laser
+Laser diode
+Optical table
+Optical breadboard
+Beam splitter
+Beam expander
+Polarizer
+Wave plate
+Optical filter
+Neutral density filter
+Iris diaphragm
+Pinhole
+Double slit
+Single slit
+Collimator
+Kinematic mount
+Mirror mount
+Translation stage
+Rotation stage
+Optical rail
+Optical fibre
+Power meter
+Photodetector
+Michelson interferometer
+Fabry Perot interferometer
+Mach Zehnder interferometer
+Spectrometer table
+Newton's rings apparatus
+Fresnel biprism
+Lloyd's mirror
+Polariscope
+Stage micrometer
+Eyepiece graticule
+Objective lens
+Eyepiece
+Depression slide
+Hanging drop slide
+Slide rack
+Slide warmer
+Slide staining jar|coplin jar
+Staining rack
+Staining tray
+Monocular microscope
+Binocular microscope
+Trinocular microscope
+Dark field microscope
+Two photon microscope
+Light sheet microscope
+Super resolution microscope
+Cryo electron microscope
+Scanning probe microscope
+Petrographic microscope
+Metallurgical microscope
+Comparison microscope
+Travelling microscope
+USB microscope
+Pocket microscope
+Foldscope
+Ultramicrotome
+Rotary microtome
+Sledge microtome
+Microtome blade
+Diamond knife
+Glass knife maker
+Sputter coater
+Critical point dryer
+Carbon coater
+Grid box
+TEM grid
+SEM stub
+Plasma cleaner
+Glow discharge unit
+Ion mill
+Focused ion beam
+Electron gun
+X ray diffractometer
+X ray fluorescence spectrometer
+X ray tube
+Goniometer head
+Single crystal diffractometer
+Powder diffractometer
+Synchrotron
+Linear accelerator
+Van de Graaff accelerator
+Neutron source
+Radioactive source
+Scintillation counter
+Liquid scintillation counter
+Gamma counter
+Gamma spectrometer
+Ionization chamber
+Proportional counter
+Wire chamber
+Spark chamber
+Photographic plate
+Film badge
+Lead castle
+Lead brick
+Lead pot
+Source holder
+Absorber set
+NMR tube
+EPR spectrometer
+MRI scanner
+Superconducting magnet
+Helmholtz coils
+Solenoid coil
+Search coil
+Gaussmeter|teslameter
+Magnetometer
+SQUID
+Neodymium magnet
+Magnadur magnets
+Compass needle
+Dip circle
+Current balance
+Kelvin balance
+Tangent galvanometer
+Ballistic galvanometer
+Wheatstone bridge
+Metre bridge
+Post office box
+Resistance box
+Decade box
+Standard resistor
+Standard cell
+Shunt
+Connecting leads|jumper wires
+Test leads
+Logic probe
+Logic analyzer
+Spectrum analyzer
+Network analyzer
+Signal analyzer
+Lock-in amplifier
+Preamplifier
+Amplifier
+Oscillator
+Pulse generator
+Frequency counter
+LCR meter
+Capacitance meter
+Megger|insulation tester
+Clamp meter
+Bench power supply|dc power supply
+Battery pack
+Dry cell
+Lemon battery
+Leclanche cell
+Lead acid cell
+Photovoltaic cell
+Thermopile
+Thermoelectric generator
+Peltier module
+Light dependent resistor|ldr
+Phototransistor
+Transistor
+Integrated circuit
+Op amp
+Arduino
+Raspberry Pi
+Microcontroller
+Data acquisition card
+Soldering iron
+Solder
+Desoldering pump
+Wire strippers
+Wire cutters
+Pliers
+Screwdriver
+Spanner|wrench
+Allen key
+Hammer
+Hacksaw
+File
+Vice|bench vise
+Drill
+Glass cutter
+Glass tubing cutter
+Tube bender
+Fire polishing torch
+Cork drill
+Triangular file
+Digital calipers
+Spherometer
+Dial gauge
+Height gauge
+Thickness gauge
+Measuring wheel
+Laser rangefinder
+Theodolite
+Sextant
+Metronome
+Photogate timer
+Dynamics cart
+Friction block
+Atwood machine
+Fletcher's trolley
+Force table
+Dynamometer
+Load cell
+Strain gauge
+Accelerometer
+Torsion pendulum
+Compound pendulum
+Kater's pendulum
+Foucault pendulum
+Simple pendulum
+Ballistic pendulum
+Flywheel
+Turntable apparatus
+Centripetal force apparatus
+Rotating platform
+Bicycle wheel gyroscope
+Moment of inertia apparatus
+Young's modulus apparatus
+Searle's apparatus
+Hooke's law apparatus
+Spring constant kit
+Mass set
+Brass weights
+Kilogram mass
+Lever balance
+Precision balance
+Spring balance set
+Platform scale
+Density blocks|density cubes
+Archimedes bucket
+Cartesian diver
+Pascal's vases
+Hare's apparatus
+Hydraulic press model
+Boyle's law apparatus
+Charles's law apparatus
+Gas law apparatus
+Bourdon tube
+Mercury barometer
+Aneroid barometer
+Altimeter
+Vacuum bell
+Hand vacuum pump
+Bicycle pump
+Compressor
+Air blower
+Fan
+Wind tunnel model
+Smoke box
+Smoke cell
+Brownian motion apparatus
+Kinetic theory model
+Crookes tube
+Maltese cross tube
+Deflection tube
+Fine beam tube
+Teltron tube
+Perrin tube
+Thomson apparatus
+Millikan oil drop apparatus
+Franck Hertz apparatus
+Photoelectric effect apparatus
+Planck's constant apparatus
+Zeeman effect apparatus
+Electron diffraction tube
+Microwave transmitter
+Microwave receiver
+Ultrasound transducer
+Ultrasonic generator
+Hydrophone
+Sound level sensor
+Earphones
+Chladni plate
+Rubens tube
+Resonance box
+Monochord
+Organ pipe
+Singing rod
+Standing wave apparatus
+Melde's apparatus
+Wave tank
+Wave generator
+Rope
+String
+Thread
+Fishing line
+Bungee cord
+Steel ball
+Ping pong ball
+Tennis ball
+Golf ball
+Bouncy ball
+Parachute
+Paper cup
+Straw
+Plasticine|modelling clay
+Blu tack
+Duct tape
+Electrical tape
+Aluminium foil|tin foil|kitchen foil
+Cling film|plastic wrap
+Greaseproof paper
+Graph paper
+Pencil
+Pen
+Eraser
+Glue
+Stapler
+Paper clip
+Drawing pin
+Cardboard
+Heat shield
+Insulating mat
+Thermal blanket
+Vacuum flask calorimeter
+Copper calorimeter
+Joule calorimeter
+Lees disc apparatus
+Searle's bar
+Ingenhousz apparatus
+Leslie's cube
+Pyrometer
+Thermal camera|infrared camera
+Thermistor probe
+Resistance thermometer|platinum resistance thermometer
+Gas thermometer
+Clinical thermometer
+Maximum minimum thermometer
+Six's thermometer
+Beckmann thermometer
+Thermometer clamp
+Temperature controller
+Thermostat
+Hot wire anemometer
+Pitot tube
+Venturi meter
+Barograph
+Thermograph
+Hygrograph
+Stevenson screen
+Sunshine recorder
+Evaporation pan
+Weather balloon
+Radiosonde
+Tiltmeter
+Gravimeter
+Ground penetrating radar
+Core sampler
+Rock saw
+Thin section
+Mohs hardness kit
+Acid bottle
+Geologist's compass
+Brunton compass
+Mineral collection
+Rock collection
+Fossil collection
+Sample splitter
+Jaw crusher
+Mortar grinder
+Planetary mill
+Sieve stack
+Settling column
+Imhoff cone
+Turbidity tube
+Water quality meter
+Salinity meter
+TDS meter
+Nitrate test kit
+Chlorine test kit
+BOD incubator
+COD reactor
+Jar tester
+Flocculator
+Winkler bottle
+Van Dorn sampler
+Niskin bottle
+Ekman grab
+Ponar grab
+Surber sampler
+D net
+Seine net
+Drift net
+Mist net
+Pond net
+Beating tray
+Berlese funnel|tullgren funnel
+Baermann funnel
+Longworth trap
+Sherman trap
+Hair tube
+Bat detector
+Hydrophone array
+GPS unit
+Radio collar
+Telemetry receiver
+Drone
+Field notebook
+Hand tally
+Field guide
+Identification chart
+Soil thermometer
+Soil moisture probe
+Soil pH meter
+Soil corer
+Infiltrometer
+Lysimeter
+Penetrometer
+Tensiometer probe
+Light probe
+Canopy densiometer
+Diameter tape
+Increment borer
+Tree calipers
+Hypsometer
+Range pole
+Ranging rod
+Quadrat frame
+Transect line
+Metre square
+Ecology kit
+Pooter jar
+Specimen pot
+Killing jar
+Pinning board
+Insect pins
+Spreading board
+Display case
+Herbarium sheet
+Herbarium press
+Seed germination chamber
+Petri dish rack
+Durham tube
+Inoculating needle
+L shaped spreader
+Bacti-cinerator
+Loop sterilizer
+Discard jar
+Disinfectant pot
+Autoclave basket
+Sterilization pouch
+Sterile filter
+Sterile loop
+Sterile pipette
+Sterile syringe
+Isolator
+Air shower
+HEPA filter
+Airlock
+Pass box
+Sticky mat
+Bouffant cap|hair net
+Beard cover
+Clean room suit|bunny suit
+Tyvek suit
+Lab shoes
+Overshoes
+Safety boots
+Wellington boots
+Neoprene gloves
+Butyl gloves
+Cut resistant gloves
+Thermal gloves
+Gauntlets
+Chemical apron
+Splash goggles
+Laser goggles
+UV goggles
+Welding mask
+Gas mask
+N95 mask
+PAPR
+Ear muffs
+Hard hat
+Drench hose
+CO2 extinguisher
+Dry powder extinguisher
+Fire hose
+Gas alarm
+Panic button
+Warning label
+COSHH cabinet
+Poison cabinet
+Corrosives cabinet
+Gas cage
+Cylinder trolley
+Cylinder stand
+Cylinder key
+Flashback arrestor
+Lecture bottle
+Helium cylinder
+Oxygen cylinder
+Hydrogen cylinder
+CO2 cylinder
+Hydrogen generator
+Nitrogen generator
+Zero air generator
+Gas generator
+Gas burette
+Gas pipette
+Gas sampling bag|tedlar bag
+Gas collection tube
+Electrolysis tank
+Copper voltameter
+Calomel electrode
+Silver chloride electrode
+Working electrode
+Counter electrode
+Rotating disc electrode
+Luggin capillary
+Conductivity cell
+Electrode holder
+Glass beads
+Ceramic saddles
+Raschig rings
+Column packing
+Silica column
+TLC spotter|capillary spotter
+TLC plate cutter
+UV viewing cabinet
+Iodine chamber
+Chromatography jar
+UPLC
+FPLC
+Size exclusion column
+Ion exchange column
+Affinity column
+Guard column
+Sample loop
+Injection valve
+Sample vial
+Autosampler vial
+Vial insert
+Vial cap
+Solvent filter
+Degasser
+Detector
+Flame ionization detector
+Diode array detector
+Mass detector
+Quadrupole mass spectrometer
+Time of flight mass spectrometer
+Orbitrap
+Ion trap
+MALDI plate
+MALDI TOF
+ICP MS
+ICP OES
+Atomic emission spectrometer
+Graphite furnace
+Nebulizer
+Spray chamber
+Plasma torch
+Microwave digester
+Digestion block
+Digestion tube
+Kjeldahl digester
+Parr bomb|pressure vessel
+Hydrothermal autoclave
+Pressure reactor
+Jacketed reactor
+Flow reactor
+Microreactor
+Photoreactor
+Microwave reactor
+Parallel synthesizer
+Reaction block
+Reaction vial
+Reaction flask
+Carousel reactor
+Solvent still
+Solvent purification system
+Solvent cabinet
+Glove box antechamber
+Oxygen analyzer
+Moisture meter
+Dew point meter
+Soxhlet thimble
+Extraction thimble
+Liquid liquid extractor
+Solid phase extraction cartridge
+SPE manifold
+Evaporator
+Nitrogen evaporator|blowdown evaporator
+Centrifugal evaporator|speedvac
+Spray dryer
+Vacuum concentrator
+Crystallizer
+Recrystallization dish
+Seed crystal
+Drying dish
+Tile
+Deep well plate
+384 well plate
+Strip tube
+Tube strip caps
+Plate seal
+Plate lid
+Plate centrifuge
+Plate shaker
+Plate stacker
+Plate hotel
+Gradient cycler
+Digital PCR machine
+PCR workstation
+Gel tray
+Gel imager
+Gel dryer
+Gel knife
+Power supply for gels|electrophoresis power supply
+Capillary electrophoresis
+Bioanalyzer
+Fragment analyzer
+Qubit|qubit fluorometer
+Spectrophotometer cuvette
+Quartz cuvette
+Cuvette rack
+Cuvette holder
+Blot transfer tank
+Semi dry blotter
+Blotting paper
+Nitrocellulose membrane
+PVDF membrane
+Blot roller
+Blot box
+Incubation tray
+X ray film
+Film cassette
+Film developer
+Safelight
+Phosphorimager
+Hybridization bottle
+Hybridization tube
+UV crosslinker
+Microarray
+DNA chip
+Flow cell
+Sequencing chip
+Biosensor
+Surface plasmon resonance instrument|biacore
+Isoelectric focusing unit
+2D gel system
+Protein purification system|akta
+French press
+Bead beater
+Tissue grinder
+Dounce homogenizer
+Potter homogenizer
+Tissue homogenizer
+Probe sonicator
+Cell disruptor
+Stomacher
+Mincer
+Cell scraper
+Cell strainer
+Cell lifter
+Cell culture hood
+T flask
+Culture bag
+Chemostat
+Turbidostat
+Wave bioreactor
+Shake flask
+Baffled flask
+Fernbach flask
+Roux bottle
+Tissue culture incubator
+Hypoxia chamber
+Egg incubator
+Candling lamp
+Brooder
+Fly vial
+Fly bottle
+Fly pad
+Fly morgue
+Zebrafish tank
+Frog tank
+Worm pick
+Worm plate
+Cage rack
+Cage changer
+Metabolic cage
+Water bottle
+Feeding needle|gavage needle
+Restrainer
+Anesthesia machine
+Induction chamber
+Isoflurane vaporizer
+Surgical microscope
+Surgical instruments
+Suture
+Suture needle
+Needle holder
+Retractor
+Clamp forceps
+Bulldog clamp
+Scalpel set
+Dissection microscope
+Cork board
+Preserved specimen
+Model torso
+Atom model
+Crystal lattice model
+Solar system model
+Planetarium
+Star chart
+Celestial globe
+Moon globe
+Tellurion
+Sundial
+Spectroscope glasses
+Diffraction glasses
+Solar filter
+Solar telescope
+Refracting telescope
+Reflecting telescope
+Radio telescope
+Dobsonian telescope
+Telescope mount
+Star tracker
+CCD imager
+Light pollution meter
+Wall chart
+Poster
+Projector
+Overhead projector
+Visualiser|document camera
+Interactive whiteboard
+Chalk
+Demonstration bench
+Gas point
+Water tap
+Vacuum tap
+Compressed air line
+Flask brush
+Beaker brush
+Pipe cleaner
+Sponge
+Washing up bowl
+Lab dishwasher
+Acid bath
+Base bath
+Chromic acid bath
+Glassware cabinet
+Technician's trolley
+Lab chair
+Step stool
+Bench protector|benchkote
+Spill tray
+Secondary container
+Absorbent pads
+Spill pillow
+Mercury spill kit
+Waste jar
+Solvent waste container
+Waste carboy
+Waste funnel
+Lab tissue|kimwipes
+Blue roll
+Lens tissue
+Gauze pad
+Chinagraph pencil|wax pencil
+Label printer
+Label maker
+Cryo labels
+Tube labels
+Barcode labels
+Sample tracker
+Lab tablet
+Plotter
+Chart recorder
+XY recorder
+Datalogger interface
+Data projector
+Webcam
+High speed camera
+Video camera
+Light box viewer
+Tracing box
+Drawing board
+Balance table|anti vibration table
+Balance enclosure|draft shield
+Calibration weights
+Weighing funnel
+Weighing tray
+Tare container
+Static eliminator|ionizer
+Antistatic gun
+Humidity chamber
+Environmental chamber
+Climate chamber
+Stability chamber
+Salt spray chamber
+Altitude chamber
+Anechoic chamber
+Faraday shield
+Vibration table|shaker table
+Tensile tester|universal testing machine
+Hardness tester
+Impact tester|charpy tester
+Fatigue tester
+Creep tester
+Compression tester
+Durometer
+Rockwell tester
+Vickers tester
+Profilometer
+Ellipsometer
+Surface roughness tester
+Thickness monitor
+Spin coater
+Dip coater
+Hot press
+Hydraulic press
+Pellet press|kbr press
+Pellet die
+Polishing machine
+Grinding wheel
+Lapping machine
+Diamond saw
+Wire saw
+Mounting press
+Etching bath
+Annealing furnace
+Vacuum furnace
+Evaporation source
+Thermal evaporator
+Electron beam evaporator
+Sputtering system
+CVD reactor
+ALD system
+Molecular beam epitaxy system
+Plasma etcher
+Mask aligner
+Wafer
+Wafer tweezers
+Wafer carrier
+Probe station
+Wire bonder
+Parameter analyzer
+Curve tracer
+Source meter
+Dilution refrigerator
+Helium dewar
+Helium recovery system
+Transfer line
+Level meter
+Quench pipe
+Cryogenic face shield
+Cryo apron
+Dipper
+Desiccator plate
+Source handling tongs
 [drop]
 # Reflux is a method and growth medium is what the bugs grow on, not equipment; "burner" and "medical glove" were
 # the same things as bunsen burner and gloves (now spellings of them).

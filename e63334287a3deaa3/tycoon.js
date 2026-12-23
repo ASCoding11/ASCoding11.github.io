@@ -1,0 +1,248 @@
+/*
+ * Tycoon kit: the economy helpers shared by the Back Room's tycoon games (Idle Woodshop Tycoon, Idle Mine Tycoon, Idle Garage Tycoon).
+ *
+ *   <script src="../tycoon.js"></script>        before the game's own scripts; gives window.Tycoon
+ *   const T = require('../tycoon.js')           the same object in node, for the games' tests
+ *
+ * It holds only maths and saving. Each game keeps its own state, numbers, save key and look; nothing here knows which
+ * game is running, so one game's money can never reach another's.
+ *
+ * NUMBERS. fmt(n) writes 999, 1.25K, 3.4M, 12B, 1T, then 1aa, 1ab ... 1az, 1ba ... (each step x1000). sci = true on
+ * Tycoon switches every game on the page to 1.23e15 style. NaN, Infinity and negatives (where they shouldn't be) are
+ * shown as 0 and safe(n) turns them into 0, so a bad value never spreads. Plain JS numbers are exact to 2^53 and
+ * reach 1.8e308, past where these games end, so no big-number library is needed; saves store them as plain JSON.
+ *
+ * UPGRADE COSTS. The cost of the next level when a thing is at level L is cost(c0, g, L) = c0 * g^(L-1)
+ * (c0: the first upgrade's price, g: growth per level). Buying n at once costs bulk(c0, g, L, n), the sum of the next
+ * n prices (c0*g^(L-1) * (g^n - 1) / (g - 1), or n times the price when g is 1). maxBuy(...) is the most levels the
+ * cash covers, checked against bulk() so the price shown is always the price charged. qty(mode, ...) turns the buy
+ * button's mode (1, 10, 25, 100, 'next' for the next milestone, 'max') into a level count, capped by maxLevel.
+ *
+ * MILESTONES. A list of levels like [10, 25, 50, 100, 200, 400, 800]; next(L, list) is the next one above L,
+ * passed(L, list) how many are at or below L (so a x2 per milestone is 2^passed, counted once whatever happens).
+ *
+ * PRESTIGE. prestige(value, unit) = floor(10 * sqrt(value / unit)), unit 1e6 by default ($1M = 10, $100M = 100).
+ *
+ * SAVING. store(key, version, migrate) gives { load(), save(obj), wipe(), exportText(obj), importText(text) }.
+ * save() writes the object (with v and savedAt) to localStorage[key], after moving the last good save to
+ * key + ':bak'; load() reads key, falls back to the backup if the main one is missing or broken, runs migrate(obj, v)
+ * for older versions, and returns null when there is nothing (or storage is blocked: the game then just plays without
+ * saving). exportText / importText are a copy-paste code (base64 JSON) for moving a save between browsers.
+ * v is the store's version, or the object's own v where that is higher: a game that numbers its saves itself (Idle Mine
+ * Tycoon's are v 3 in a version 1 store) gets its own number back. Until December 2026 the store wrote its version over it,
+ * so a save with v 1 can still be one of those newer ones: tell its age from the fields it has.
+ *
+ * ONE TAB AT A TIME. Two tabs of the same game each hold their own copy of the save, so the older one would write over
+ * the newer one's progress (and over cash the player paid for). One line, straight after the game has loaded its save:
+ *
+ *   var store = T.store('mygame:v2', 1, migrate), saved = store.load();
+ *   T.oneTab(store, function () { AU.quiet(true); });      // the function is optional: stop the sound (and the clock)
+ *
+ * The tab opened last owns the save. From then on store.save() in any older tab writes nothing and returns false, that
+ * tab shows "You carried on in another tab" over the game, with a button that reloads the newest save and takes over,
+ * and the function runs once, so the game can go quiet. T.stale is true from that moment; a game loop can check it to stop
+ * stepping. T.tabOk() looks again right now and says whether this tab still owns the save: tycoon-shop.js asks it before
+ * paying anything in, and leaves a purchase on the server for the tab that is really playing.
+ * Who owns the save is in localStorage[key + ':tab'], beside the save and not in it, so saves keep their format. Leave
+ * store.wipe() and everything else as it is. Where storage is blocked it does nothing.
+ *
+ * OFFLINE. away(lastSeen, now, capSeconds) = how many seconds to pay for, 0 to cap (24 h by default), never negative
+ * (a clock set back gives 0). A game pays offline earnings once: it adds the reward, sets its own lastSeen to now and
+ * saves straight away, so a reload finds nothing more to pay.
+ *
+ * STEPPING. stepper(dt, fn) returns a function tick(realSeconds) that calls fn(dt) a whole number of times (at most
+ * maxSteps per call, the rest dropped), so the economy runs the same at 20 or 144 frames a second.
+ */
+(function (root) {
+  'use strict';
+  var T = {};
+  T.sci = false;
+  T.stale = false;   // true once a newer tab has taken over this game's save (oneTab)
+  T.tabOk = function () { return true; };
+
+  var SUF = ['', 'K', 'M', 'B', 'T'];
+  function letters(i) {           // 0 -> aa, 1 -> ab, ... 25 -> az, 26 -> ba
+    var a = Math.floor(i / 26), b = i % 26;
+    return String.fromCharCode(97 + (a % 26)) + String.fromCharCode(97 + b);
+  }
+  function safe(n) { return (typeof n === 'number' && isFinite(n) && n > 0) ? n : 0; }
+  T.safe = safe;
+  // Drop trailing zeros after a decimal point only: '1.50' -> '1.5', '2.00' -> '2', but '140' stays '140'.
+  function trim(s) { return s.indexOf('.') >= 0 ? s.replace(/\.?0+$/, '') : s; }
+
+  T.fmt = function (n, digits) {
+    if (typeof n !== 'number' || !isFinite(n)) return '0';
+    var neg = n < 0; n = Math.abs(n);
+    var s;
+    if (n < 1000) {
+      s = n >= 100 || n === Math.floor(n) ? String(Math.floor(n)) : n >= 10 ? n.toFixed(1).replace(/\.0$/, '') : trim(n.toFixed(2));
+    } else if (T.sci && n >= 1e6) {
+      var e = Math.floor(Math.log10(n)), m = n / Math.pow(10, e);
+      if (m >= 9.995) { m = 1; e++; }
+      s = m.toFixed(2) + 'e' + e;
+    } else {
+      var k = Math.floor(Math.log10(n) / 3), v = n / Math.pow(1000, k);
+      if (v >= 999.5) { v = v / 1000; k++; }
+      var suf = k < SUF.length ? SUF[k] : letters(k - SUF.length);
+      var d = digits == null ? (v >= 100 ? 0 : v >= 10 ? 1 : 2) : digits;
+      s = trim(v.toFixed(d)) + suf;
+    }
+    return (neg ? '-' : '') + s;
+  };
+  T.money = function (n) { return (n < 0 ? '-$' : '$') + T.fmt(Math.abs(n)); };
+  T.time = function (sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    if (h) return h + 'h ' + (m < 10 ? '0' : '') + m + 'm';
+    if (m) return m + 'm ' + (s < 10 ? '0' : '') + s + 's';
+    return s + 's';
+  };
+
+  // ---- upgrade costs
+  T.cost = function (c0, g, L) { return c0 * Math.pow(g, Math.max(0, L - 1)); };
+  T.bulk = function (c0, g, L, n) {
+    if (n <= 0) return 0;
+    var first = T.cost(c0, g, L);
+    if (Math.abs(g - 1) < 1e-12) return first * n;
+    return first * (Math.pow(g, n) - 1) / (g - 1);
+  };
+  T.maxBuy = function (c0, g, L, cash, cap) {
+    cash = safe(cash);
+    cap = cap == null ? Infinity : Math.max(0, cap);
+    var first = T.cost(c0, g, L);
+    if (!(first > 0) || cash < first || cap <= 0) return 0;
+    var n = Math.abs(g - 1) < 1e-12 ? Math.floor(cash / first) : Math.floor(Math.log(cash * (g - 1) / first + 1) / Math.log(g));
+    n = Math.min(Math.max(0, n), cap);
+    while (n > 0 && T.bulk(c0, g, L, n) > cash) n--;          // floating point can be one over
+    while (n < cap && T.bulk(c0, g, L, n + 1) <= cash) n++;   // or one under
+    return n;
+  };
+  T.next = function (L, list) { for (var i = 0; i < list.length; i++) if (list[i] > L) return list[i]; return 0; };
+  T.passed = function (L, list) { var c = 0; for (var i = 0; i < list.length; i++) if (L >= list[i]) c++; return c; };
+  // mode: 1 | 10 | 25 | 100 | 'next' | 'max'. Returns how many levels that button buys now (0 if it can't).
+  // For 1/10/25/100 the full count is returned even when unaffordable, so the price can be shown; 'max' is what the
+  // cash covers (at least 1 so it can show the next price).
+  T.qty = function (mode, c0, g, L, cash, maxLevel, milestones) {
+    var room = maxLevel == null ? Infinity : Math.max(0, maxLevel - L);
+    if (room <= 0) return 0;
+    if (mode === 'max') return Math.max(1, T.maxBuy(c0, g, L, cash, room));
+    if (mode === 'next') { var nx = T.next(L, milestones || []); return Math.min(room, nx ? nx - L : 1); }
+    return Math.min(room, +mode || 1);
+  };
+
+  T.prestige = function (value, unit) { return Math.floor(10 * Math.sqrt(safe(value) / (unit || 1e6))); };
+
+  // ---- offline and stepping
+  T.away = function (lastSeen, now, cap) {
+    if (!lastSeen || !now) return 0;
+    var s = (now - lastSeen) / 1000;
+    if (!(s > 0)) return 0;
+    return Math.min(s, cap || 86400);
+  };
+  T.stepper = function (dt, fn, maxSteps) {
+    var acc = 0, max = maxSteps || 240;
+    return function (real) {
+      if (!(real > 0)) return 0;
+      acc += Math.min(real, dt * max);
+      var n = 0;
+      while (acc >= dt && n < max) { fn(dt); acc -= dt; n++; }
+      if (n >= max) acc = 0;
+      return n;
+    };
+  };
+
+  // ---- saving
+  function ls() { try { return root.localStorage || null; } catch (e) { return null; } }
+  function parse(s) { if (!s) return null; try { var o = JSON.parse(s); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+  T.store = function (key, version, migrate) {
+    function verOf(o) { return typeof o.v === 'number' && isFinite(o.v) && o.v > version ? o.v : version; }
+    var api = {
+      ok: true,
+      key: key,
+      load: function () {
+        var st = ls(); if (!st) { api.ok = false; return null; }
+        var raw, bak;
+        try { raw = st.getItem(key); bak = st.getItem(key + ':bak'); } catch (e) { api.ok = false; return null; }
+        var o = parse(raw) || parse(bak);
+        if (!o) return null;
+        if (migrate && (o.v || 0) < version) { try { o = migrate(o, o.v || 0) || o; } catch (e) {} }
+        o.v = verOf(o);
+        return o;
+      },
+      save: function (obj) {
+        var st = ls(); if (!st) { api.ok = false; return false; }
+        obj.v = verOf(obj); obj.savedAt = Date.now();
+        var s;
+        try { s = JSON.stringify(obj); } catch (e) { return false; }
+        try {
+          var prev = st.getItem(key);
+          if (prev && parse(prev)) st.setItem(key + ':bak', prev);
+          st.setItem(key, s);
+          api.ok = true; return true;
+        } catch (e) { api.ok = false; return false; }
+      },
+      wipe: function () { var st = ls(); if (!st) return; try { st.removeItem(key); st.removeItem(key + ':bak'); } catch (e) {} },
+      exportText: function (obj) {
+        var copy = {}; for (var k in obj) copy[k] = obj[k];
+        copy.v = verOf(copy);
+        var s = JSON.stringify(copy);
+        try { return (root.btoa ? root.btoa(unescape(encodeURIComponent(s))) : Buffer.from(s, 'utf8').toString('base64')); } catch (e) { return ''; }
+      },
+      importText: function (text) {
+        var s;
+        try { s = root.atob ? decodeURIComponent(escape(root.atob(String(text).trim()))) : Buffer.from(String(text).trim(), 'base64').toString('utf8'); } catch (e) { return null; }
+        var o = parse(s);
+        if (!o) return null;
+        if (migrate && (o.v || 0) < version) { try { o = migrate(o, o.v || 0) || o; } catch (e) {} }
+        return o;
+      }
+    };
+    return api;
+  };
+
+  // ---- one tab at a time (see the top)
+  T.oneTab = function (store, onStale) {
+    var tabKey = store.key + ':tab', me = Date.now().toString(36) + Math.random().toString(36).slice(2, 10), st = ls(), write = store.save, stale = false;
+    try { st.setItem(tabKey, me); if (st.getItem(tabKey) !== me) return false; } catch (e) { return false; }   // blocked or full: nothing to guard
+    function lost() { try { var o = st.getItem(tabKey); return !!o && o !== me; } catch (e) { return false; } }
+    function stop() {
+      if (stale) return;
+      stale = true; T.stale = true;
+      try { if (onStale) onStale(); } catch (e) {}
+      cover();
+    }
+    T.tabOk = function () { if (!stale && lost()) stop(); return !stale; };
+    store.save = function (obj) {
+      if (!stale && lost()) stop();
+      return stale ? false : write(obj);
+    };
+    if (root.addEventListener && root.document) {
+      root.addEventListener('storage', function (e) { if (e.key === tabKey && lost()) stop(); });
+      root.addEventListener('pageshow', function () { if (lost()) stop(); });                    // back from the browser's Back button
+      root.document.addEventListener('visibilitychange', function () { if (lost()) stop(); });
+    }
+    return true;
+  };
+  // The card over an older tab. It covers the game and takes the keyboard, so nothing under it can be played or bought.
+  function cover() {
+    var doc = root.document; if (!doc || !doc.body) return;
+    var L = root.BackRoomLang;
+    if (L && L.add) L.add({ 'You carried on in another tab': 'Seguiste en otra pestaña', 'Your newest progress is safe. Play here to load it in this tab.': 'Tu progreso más nuevo está a salvo. Juega aquí para cargarlo en esta pestaña.', 'Play here': 'Jugar aquí' });
+    function t(s) { try { return L ? L.t(s) : s; } catch (e) { return s; } }
+    var o = doc.createElement('div');
+    o.id = 'tycoon-tab'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('data-no-ad-refresh', ''); o.setAttribute('data-noi18n', '');
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(10,14,30,.72);font:600 16px/1.4 Nunito,system-ui,sans-serif;color:#1d2340';
+    o.innerHTML = '<div style="background:#fff;border-radius:20px;max-width:360px;width:100%;box-sizing:border-box;padding:22px 20px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.4)"><h2 style="margin:0 0 8px;font-size:21px;line-height:1.2;color:#1d2340"></h2><p style="margin:0 0 16px;color:#4a5274"></p><button type="button" style="font:800 17px Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:13px 26px;min-height:48px;cursor:pointer;color:#fff;background:#1f9e55"></button></div>';
+    o.querySelector('h2').textContent = t('You carried on in another tab');
+    o.querySelector('p').textContent = t('Your newest progress is safe. Play here to load it in this tab.');
+    var b = o.querySelector('button'); b.textContent = t('Play here');
+    b.addEventListener('click', function () { root.location.reload(); });
+    ['pointerdown', 'mousedown', 'touchstart', 'touchmove', 'wheel', 'contextmenu'].forEach(function (k) { o.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); });
+    root.addEventListener('keydown', function (e) { if (e.target !== b) { e.preventDefault(); } e.stopImmediatePropagation(); }, true);
+    doc.body.appendChild(o);
+    try { b.focus(); } catch (e) {}
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = T;
+  else root.Tycoon = T;
+})(typeof window !== 'undefined' ? window : globalThis);

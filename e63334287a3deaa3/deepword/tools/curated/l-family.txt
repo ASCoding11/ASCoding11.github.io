@@ -104,9 +104,328 @@ grandniece
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+gram|grams
+grandkid|grandkids
+Mother
+Father
+Mum
+Mummy
+Mommy
+Mama
+Mamma
+Ma
+Mam
+Mammy
+Daddy
+Papa
+Pa
+Pop|pops
+# (merged into pop)
+Grandmother
+Grandfather
+Granny
+Gran
+Nan
+Nana
+Nanna
+Nanny
+Grammy
+Gramma
+# (merged into gram)
+Meemaw
+Mamaw
+Memaw
+Gigi
+Mimi
+Lola
+Granddad|grandad
+Grandpappy
+Gramps
+Grampa
+Grandpop
+Pop-pop
+Papaw
+Pawpaw
+Peepaw
+Poppy
+Pappy
+Grandaddy
+Abuela
+Abuelo
+Abuelita
+Abuelito
+Nonna
+Nonno
+Oma
+Opa
+Mamie
+Papi
+Papie
+Bubbe|bubby
+Zayde|zeyde
+Baba
+Babushka
+Dedushka
+Yiayia|yaya
+Papou|pappous
+Halmeoni
+Harabeoji
+Obaachan
+Ojiichan
+Nai nai
+Ye ye
+Lao lao
+Lao ye
+Dadi
+Dada
+Nani
+Nana ji
+Avó
+Tia
+Tio
+Tita
+Tito
+Auntie|aunty
+Unc
+Unkie
+Zia
+Zio
+Tante
+Onkel
+Bro
+Sis
+Sissy
+Big brother
+Little brother
+Baby brother
+Older brother
+Younger brother
+Big sister
+Little sister
+Baby sister
+Older sister
+Younger sister
+Twin brother
+Twin sister
+Identical twin|identical twins
+Fraternal twin|fraternal twins
+Sibling in law
+Hermano
+Hermana
+Bruder
+Schwester
+Frère
+Soeur
+Fratello
+Sorella
+Madre
+Padre
+Mutter
+Vater
+Mère
+Père
+Ammi
+Abba
+Amma
+Appa
+Umma
+Ammachi
+Mom-mom
+Firstborn son
+Eldest son
+Eldest daughter
+Youngest son
+Youngest daughter
+Oldest child
+Eldest child
+Older sibling
+Younger sibling
+Baby of the family
+Newborn
+Infant
+Toddler
+Kid|kids
+# (merged into kid)
+Children
+Offspring
+# (merged into grandkid)
+Grandbaby|grandbabies
+Great grandkid|great grandkids
+Grandniece in law
+Great niece
+Great nephew
+Great great grandchild
+Step grandson
+Step granddaughter
+Step grandchild
+Step aunt
+Step uncle
+Step niece
+Step nephew
+Ex husband
+Ex wife
+Ex stepmom
+Wifey
+Hubby
+Missus|missis
+Better half
+Significant other
+Fiancee
+Co-parent
+Co-mother in law|machetonim|consuegra
+Consuegro
+Birth mother
+Birth father
+Birth parent
+Biological mother
+Biological father
+Surrogate mother
+Adoptive mother
+Adoptive father
+Foster mother
+Foster father
+Foster brother
+Foster sister
+Foster son
+Foster daughter
+Adopted son
+Adopted daughter
+Adopted brother
+Adopted sister
+Legal guardian
+# (merged into godparent)
+Kinfolk
+Next of kin
+Relation|relations
+Relative
+Blood relative
+Extended family
+Immediate family
+Nuclear family
+Clan
+Household
+Folks
+Parents
+# (merged into grandparent)
+# (merged into great grandparent)
+Siblings
+Cousins
+Aunts and uncles
+Forebear|forebears
+Forefather|forefathers
+Foremother|foremothers
+Progenitor
+Great great great grandma
+Great great great grandpa
+Great great grandson
+Great great granddaughter
+Grand aunt
+Grand uncle
+Granduncle
+Grandaunt
+Great grand niece
+Great grand nephew
+Half cousin
+Cousin twice removed
+Second cousin once removed
+Kissing cousin
+Fifth cousin
+Sixth cousin
+Ex in laws
+Uncle in law
+Aunt in law
+Niece in law
+Nephew in law
+Grandson in law
+Granddaughter in law
+Stepbrother in law
+Stepsister in law
+Co-sister in law|co-sister
+Co-brother in law|co-brother
+Jethani
+Devrani
+Bhabhi
+Jiju
+Saali
+Saala
+Nanad
+Devar
+Chacha
+Chachi
+Mama ji
+Mami
+Mausi|masi
+Mausa
+Bua
+Phupha
+Tauji
+Taiji
+Kaka
+Kaki
+Bhaiya
+Didi
+Akka
+Anna
+Thambi
+Thangachi
+Ate
+Kuya
+Bunso
+Panganay
+Oppa
+Unni
+Noona
+Hyung
+Dongsaeng
+Onii-chan
+Onee-chan
+Gege
+Jiejie
+Meimei
+Ayi
+Shushu
+Bobo
+Gugu
+Jiujiu
+Yima
+Ninang
+Ninong
+Padrino
+Madrina
+Compadre
+Comadre
+Ahijado
+Ahijada
+Primo
+Prima
+Sobrino
+Sobrina
+Nieto
+Nieta
+Bisabuela
+Bisabuelo
+Suegra
+Suegro
+Cuñado
+Cuñada
+Yerno
+Nuera
+Esposa
+Esposo
+Marido
+Hijo
+Hija
+Hermanito
+Hermanita
+Mijo
+Mija
+Tatay
+Nanay
+Lolo
 # ---- the names families really use for the people the list already has
 mom|ma|mam|mammy|momma|mummy|mumsy|mami|madre|amma|ammi|maman|mother dear|single mom|single mother|birth mother|birth mom|biological mother
-dad|pa|pop|pops|da|dada|papi|padre|abba|old man|pappa|dadda|single dad|single father|birth father|biological father|birth dad
+dad|pa|pop|da|dada|papi|padre|abba|old man|pappa|dadda|single dad|single father|birth father|biological father|birth dad
 brother|bro|big brother|little brother|older brother|younger brother|baby brother|kid brother|elder brother|hermano|brothers|bruv
 sister|sis|sissy|big sister|little sister|older sister|younger sister|baby sister|kid sister|elder sister|hermana|sisters
 grandma|nan|nanny|gran|grammy|grams|gram|mawmaw|memaw|meemaw|mimi|gigi|nonna|abuela|oma|bubbe|babushka|yaya|lola|nani|dadi|mamaw|big mama|grandmama|nanna|grannie|grammie|grandmamma|maternal grandmother|paternal grandmother|abuelita|nai nai|halmoni
@@ -127,7 +446,7 @@ stepbrother|step brother|stepbro
 stepsister|step sister|stepsis
 half brother|halfbrother
 half sister|halfsister
-twin|twin brother|twin sister|identical twin|fraternal twin|identical twins|fraternal twins
+twin|twin brother|twin sister|identical twin|fraternal twin
 great grandma|great gran|great granny|great nan|great nana|great grandmom
 great grandpa|great granddad|great grandad|great gramps
 mother in law|mom in law|mum in law|mil
@@ -144,7 +463,7 @@ son in law|sons in law
 daughter in law|daughters in law
 godson|god son
 goddaughter|god daughter
-grandchild|grandchildren|grandkid|grandkids|grandbaby|grandbabies
+grandchild|grandchildren|grandkid|grandkids|grandbaby
 great aunt|grandaunt|grand aunt|great auntie|great aunty
 great uncle|granduncle|grand uncle
 second cousin|2nd cousin
@@ -154,8 +473,8 @@ spouse|better half|other half|significant other|married partner
 partner|life partner|domestic partner
 fiance|fiancee|betrothed|husband to be|wife to be
 in laws|inlaws|in law|parents in law|the in laws
-relatives|relative|relations|relation|blood relative|blood relation|loved ones|extended family
-ancestors|ancestor|forebears|forefathers|forebear|foremothers
+relatives|relative|relation|blood relative|blood relation|loved ones|extended family
+ancestors|ancestor|forebear
 descendants|descendant
 stepson|step son
 stepdaughter|step daughter
@@ -167,7 +486,7 @@ quadruplets|quadruplet|quads
 kin|kinfolk|kinsman|kinswoman|next of kin|kith and kin|kinsfolk
 family|immediate family|nuclear family|household|whole family
 # ---- children, and a child's place in the family
-Child|kid|children|kids|offspring|little one|my kid|kiddo
+Child|kid|children|offspring|little one|my kid|kiddo
 Firstborn|first born|eldest|oldest|eldest child|oldest child|first child
 Middle child|middle kid|middle sibling
 Youngest|youngest child|baby of the family|last born|youngest sibling
@@ -184,7 +503,7 @@ Great grandparent|great grandparents
 Great great grandma|great great grandmother|great great gran|great great granny
 Great great grandpa|great great grandfather|great great granddad
 Great great grandparent|great great grandparents
-Great grandchild|great grandchildren|great grandkid|great grandkids
+Great grandchild|great grandchildren|great grandkid
 Great grandson
 Great granddaughter
 Step grandma|step grandmother|stepgrandmother|stepgrandma
@@ -221,6 +540,762 @@ Black sheep|black sheep of the family
 Widow
 Widower
 Pet|dog|cat|family pet|the dog|fur baby|pets|the cat
+Poppa
+Nonnie
+Grandmom
+Big daddy
+Old lady
+Bubbie
+Savta
+Saba
+Ima
+Eema
+Ammi jaan
+Abbu
+Abu
+Ammu
+Dadu
+Dadaji
+Dadiji
+Naniji
+Nanu
+Thatha
+Paati
+Ajji
+Ajja
+Aaji
+Ajoba
+Avva
+Appachan
+Ammamma
+Achachan
+Achan
+Muthassi
+Muthachan
+Chithi
+Chithappa
+Periyappa
+Periyamma
+Athai
+Maama
+Maami
+Athimber
+Anni
+Annan
+Thangai
+Machan
+Bhai
+Bhaiji
+Bhabi
+Behen
+Bahan
+Bhatija
+Bhatiji
+Bhanja
+Bhanji
+Pota
+Poti
+Nati
+Natin
+Pati
+Patni
+Sasur
+Saas
+Bahu
+Damad
+Jamai
+Samdhi
+Samdhan
+Jeth
+Nanadoi
+Sadhu bhai
+Taya
+Tayi
+Phuphi
+Phupho
+Khala
+Khalu
+Mamu
+Mumani
+Nani amma
+Dadi amma
+Jaddah
+Jaddi
+Teta
+Jiddo
+Sitto
+Sittoo
+Ammo
+Khalto
+Ukht
+Akh
+Bint
+Ibn
+Hala
+Harabuji
+Eomma
+Halabeoji
+Samchon
+Imo
+Gomo
+Keun appa
+Hyungnim
+Nuna
+Eonni
+Okaasan
+Otousan
+Ojisan
+Obasan
+Oniisan
+Oneesan
+Imouto
+Otouto
+Musuko
+Musume
+Mago
+Sobo
+Sofu
+Waipo
+Waigong
+Biaoge
+Biaojie
+Biaodi
+Biaomei
+Tangge
+Tangjie
+Jiuma
+Shenshen
+Bomu
+Gufu
+Yifu
+Popo
+Gung gung
+Ah ma
+Ah gong
+Ong noi
+Ba noi
+Ong ngoai
+Ba ngoai
+Anh trai
+Chi gai
+Em trai
+Em gai
+Ading
+Manong
+Manang
+Ditse
+Diko
+Sanse
+Inang
+Itay
+Ina
+Ama
+Pamangkin
+Apo
+Biyenan
+Bayaw
+Hipag
+Manugang
+Inaanak
+Kumare
+Kumpare
+Mutti
+Vati
+Opi
+Omi
+Uroma
+Uropa
+Urgrossmutter
+Urgrossvater
+Grossmutter
+Grossvater
+Tantchen
+Neffe
+Nichte
+Enkel
+Enkelin
+Schwager
+Schwagerin
+Schwiegermutter
+Schwiegervater
+Schwiegersohn
+Schwiegertochter
+Vetter
+Cousine
+Sohn
+Tochter
+Ehemann
+Ehefrau
+Grand mere|grand-mere
+Grand pere|grand-pere
+Memere
+Pepere
+Meme
+Pepe
+Mamy
+Papy
+Tonton
+Tata
+Tatie
+Neveu
+Fils
+Fille
+Petit fils
+Petite fille
+Beau frere|beau-frere
+Belle soeur|belle-soeur
+Belle mere|belle-mere
+Beau pere|beau-pere
+Gendre
+Bru
+Cousin germain
+Parrain
+Marraine
+Filleul
+Filleule
+Mamma mia
+Nonnina
+Nonnino
+Bisnonna
+Bisnonno
+Zietta
+Zione
+Nipote
+Cugino
+Cugina
+Suocera
+Suocero
+Cognato
+Cognata
+Genero
+Nuora
+Figlio
+Figlia
+Marito
+Moglie
+Mamae
+Papai
+Vovo
+Vova
+Vozinha
+Vozinho
+Titia
+Titio
+Mana
+Mano
+Irmao
+Irma
+Bisavo
+Sogra
+Sogro
+Genro
+Cunhado
+Cunhada
+Mae
+Pai
+Filho
+Filha
+Neto
+Neta
+Mamita
+Papito
+Papa grande
+Mama grande
+Tatarabuelo
+Tatarabuela
+Bisnieto
+Bisnieta
+Tio abuelo
+Tia abuela
+Concuño
+Concuña
+Madrastra
+Padrastro
+Hermanastro
+Hermanastra
+Medio hermano
+Media hermana
+Hijastro
+Hijastra
+Primo hermano
+Prima hermana
+Mamochka
+Papochka
+Babulya
+Dedulya
+Ded
+Deda
+Babka
+Dyadya
+Tyotya
+Plemyannik
+Plemyannitsa
+Vnuk
+Vnuchka
+Sestra
+Syn
+Doch
+Svekrov
+Tyoshcha
+Zyat
+Nevestka
+Kum
+Kuma
+Matka
+Ojciec
+Babcia
+Dziadek
+Ciocia
+Wujek
+Mamusia
+Tatus
+Dziadzia
+Mormor
+Morfar
+Farmor
+Farfar
+Bestemor
+Bestefar
+Oldemor
+Oldefar
+Moster
+Faster
+Morbror
+Farbror
+Syster
+Bror
+Pappi
+Isa
+Aiti
+Mummo
+Vaari
+Ukki
+Isoisa
+Isoaiti
+Pake
+Beppe
+Pake en beppe
+Moeder
+Vader
+Paps
+Ome
+Oom
+Neef
+Nicht
+Kleinzoon
+Kleindochter
+Theia
+Theios
+Manoula
+Babaanne
+Anneanne
+Dede
+Teyze
+Amca
+Dayi
+Yenge
+Enishte
+Abla
+Abi
+Kardes
+Kuzen
+Torun
+Damat
+Gelin
+Kayinvalide
+Kaynana
+Kayinpeder
+Maman joon
+Baba joon
+Madar bozorg
+Pedar bozorg
+Khaleh
+Ammeh
+Amoo
+Daei
+Hamshira
+Baradar
+Mor
+Bedstemor
+Bedstefar
+Mamushka
+Ouma
+Oupa
+Tannie
+Boet
+Sussie
+Gogo
+Mkhulu
+Makhulu
+Baba mdogo
+Shangazi
+Mjomba
+Bibi
+Babu
+Nne
+Nna
+Nnam
+Nwanne
+Nnenne
+Nnanna
+Iya
+Baba agba
+Iya agba
+Mama agba
+Egbon
+Aburo
+Tutu
+Tutu wahine
+Tutu kane
+Makuahine
+Makuakane
+Kaikuaana
+Kaikaina
+Keiki
+Moopuna
+Ohana
+Kuia
+Koro
+Koroua
+Whaea
+Matua
+Tamaiti
+Mokopuna
+Tuakana
+Teina
+Tuahine
+Tungane
+Whanau
+Grampie
+Grandmaw
+Grandpaw
+Granmama
+Granpapa
+Big mom
+Big pop
+Meemee
+Nonie
+Bompa
+Bomma
+Grootmoeder
+Grootvader
+Grandmum
+Grandy
+Gee gee
+Gaga
+Glamma
+Glampa
+Mumsie
+Mater
+Pater
+Paw
+Maw
+Ma and pa
+Father dear
+Old dear
+Mommy dear
+Momma bear
+Papa bear
+Mama bear
+Baby bear
+Bubba
+Brudder
+Sistah
+Sister wife
+Brother husband
+Twinnie
+Sextuplet
+Septuplet
+Octuplet
+Irish twin
+Mirror twin
+Conjoined twin
+Half twin
+Grand twin
+Junior
+Firstborn daughter
+Second born
+Second son
+Second daughter
+Third son
+Third daughter
+Middle son
+Middle daughter
+Youngest brother
+Youngest sister
+Eldest brother
+Eldest sister
+Oldest brother
+Oldest sister
+Oldest son
+Oldest daughter
+Big bro
+Lil bro
+Big sis
+Lil sis
+Baby sis
+Baby bro
+Older cousin
+Younger cousin
+Favorite cousin
+Favourite aunt
+Favorite uncle
+Cool aunt
+Fun uncle
+Maternal cousin
+Paternal cousin
+Step grandparent
+Step great grandma
+Step great grandpa
+Step mother in law
+Step father in law
+Step son in law
+Step daughter in law
+Step sibling in law
+Step half brother
+Half nephew
+Half niece
+Half first cousin
+Half great uncle
+Half great aunt
+Half grandparent
+Third cousin once removed
+Second cousin twice removed
+Seventh cousin
+Eighth cousin
+Ninth cousin
+Tenth cousin
+Twelfth cousin
+Great great great grandchild
+Great great great grandson
+Great great great granddaughter
+Great great great grandparent
+Great great great aunt
+Great great great uncle
+Great great niece
+Great great nephew
+Great great grandniece
+Great great grandnephew
+Great great great great grandma
+Great great great great grandpa
+Great grandmother
+Great grandfather
+Great great great grandmother
+Great great great grandfather
+Great aunt in law
+Great uncle in law
+Second cousin in law
+Co grandparent
+Co grandmother
+Co grandfather
+Co father in law
+Machatunim
+Mechuten
+Mechuteneste
+Daughter in love
+Son in love
+Bonus kid
+Bonus son
+Bonus daughter
+Bonus brother
+Bonus sister
+Bonus grandma
+Bonus grandpa
+Second mom
+Second dad
+Other mother
+Other father
+Birth son
+Birth daughter
+Birth sibling
+Birth grandmother
+Birth grandfather
+Biological child
+Biological son
+Biological daughter
+Biological sibling
+Biological brother
+Biological sister
+Half blood sibling
+Full sibling
+Full brother
+Full sister
+Blood brother
+Blood sister
+Milk brother
+Milk sister
+Milk mother
+Surrogate
+Donor sibling
+Donor dad
+Adopted grandchild
+Adopted cousin
+Adopted niece
+Adopted nephew
+Foster grandparent
+Kinship carer
+Kinship caregiver
+Grandparent carer
+Custodial parent
+Noncustodial parent
+Stay at home mom
+Stay at home dad
+Working mom
+Homemaker
+Lady of the house
+Mistress of the house
+Master of the house
+Elder
+Family elder
+Grand matriarch
+Grand patriarch
+Clan mother
+Clan chief
+Heir
+Heiress
+Heir apparent
+Scion
+Successor
+Progeny
+Great ancestor
+Nieces and nephews
+Ex
+Ex partner
+Ex girlfriend
+Ex boyfriend
+Ex fiance
+Ex stepdad
+Ex mother in law
+Ex father in law
+Ex brother in law
+Ex sister in law
+Former spouse
+Late husband
+Late wife
+Widowed mother
+Widowed father
+Dowager
+Queen mother
+Queen mum
+Prince consort
+Bride
+Groom
+Bridegroom
+Newlywed
+Bride to be
+Groom to be
+Intended
+Common law wife
+Common law husband
+Civil partner
+Helpmate
+Helpmeet
+Consort
+Mate
+Wedded wife
+Lawful wife
+Lawful husband
+The wife
+The husband
+Hubbie
+Baby daddy
+Baby mama
+Newborn baby
+Nursling
+Suckling
+Babe in arms
+Tot
+Tyke
+Youngster
+Kiddie
+Sprog
+Bairn
+Wean
+Nipper
+Sonny boy
+Daddys girl
+Mamas boy
+Papas boy
+Mommys girl
+Baby of the house
+Caboose baby
+Rainbow baby
+Change of life baby
+Surprise baby
+Love child
+Teenage son
+Teenage daughter
+Adult child
+Grown son
+Grown daughter
+Prodigal son
+Favorite child
+Golden child
+Middle sister
+Middle brother
+Twin daughters
+Twin sons
+Grand kiddo
+Grandgirl
+Grandboy
+Kissing kin
+Coz
+Cuzzo
+Cousin brother
+Cousin sister
+Grand auntie
+Unckie
+Nunkie
+Nunks
+Granma
+Granpa
+Granpop
+Gramper
+Grandpap
+Grandmammy
+Grandmammie
+Grandpappa
+Gran gran
+Nana nana
+Bebe
+Mamo
+Mammaw
+Pappaw
+Granmommy
+Grandmommy
+Grandsire
+Grandam
+Grandame
+Beldam
+Goodwife
+Goodman
+Kindred
+Relatives by marriage
+Affine
+Agnate
+Collateral relative
+Lineal descendant
+Direct ancestor
+Progenitrix
+Honorary aunt
+Honorary uncle
+Play cousin
+Fictive kin
+Chosen family
+Found family
+House mother
+House father
+Mother figure
+Father figure
+Brother from another mother
+Sister from another mister
+Godnephew
+Godniece
+Godgrandchild
+Chacha ji
+Baba ji
+Amma ji
+Didi ji
 
 [drop]
 

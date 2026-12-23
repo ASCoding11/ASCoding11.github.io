@@ -114,6 +114,9 @@ aguachile
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+rosca|roscas
+campechana|campechanas
 # ---- more spellings for answers the list already has
 taco|street taco|street tacos|soft taco|hard taco|hard shell taco|soft shell taco|crunchy taco|beef taco|beef tacos|chicken taco|carne asada tacos|steak tacos|steak taco|tacos de asada|tacos de pollo|tacos de carne asada|taco de asada|carnitas tacos|pork tacos|tacos de carnitas|barbacoa tacos|tacos de barbacoa|taco supreme|tacos de bistec|tacos de chorizo con papa|tacos de camaron|taco de camaron
 burrito|bean burrito|beef burrito|chicken burrito|bean and cheese burrito|wet burrito|smothered burrito|burrito supreme|steak burrito|carne asada burrito|burrito de frijoles|burritos de machaca|mission burrito|burro|bean and rice burrito|shrimp burrito|fish burrito|burrito de camaron|fajita burrito
@@ -183,7 +186,7 @@ cabeza|tacos de cabeza|cabeza tacos|beef head|cachete|tacos de cachete|beef chee
 tripas|tacos de tripa|tripa|tripitas|tripas tacos|tacos de tripas|tripe tacos
 suadero|tacos de suadero|suadero tacos|swadero
 campechano|tacos campechanos|campechanos|taco campechano
-nopales|nopales asados|grilled cactus|cactus paddles|cactus pads|prickly pear cactus|nopales con huevo|ensalada de nopales|cactus salad|nopal salad|nopales salad|nopales guisados
+nopales|nopales asados|grilled cactus|cactus paddles|cactus pads|prickly pear cactus|nopales con huevo|cactus salad|nopal salad|nopales salad|nopales guisados
 frijoles|frijoles de la olla|pot beans|frijoles negros|frijoles pintos|frijoles bayos|frijoles peruanos|frijol|frejoles|whole beans|frijoles de olla
 tamal|tamal oaxaqueno|tamal de elote|tamal de puerco|tamal de pollo|tamal de rajas|tamal verde|tamal rojo
 atole|atol|atole de elote|atole de vainilla|atole de fresa|atole de arroz|atole de guayaba|atolli|atole de nuez|atole blanco
@@ -370,7 +373,7 @@ Lomo adobado|lomo de cerdo|pork loin|lomo relleno|lomo en salsa de ciruela
 Poc chuc|pork poc chuc|poc chuk|pocchuc|yucatan grilled pork
 Queso relleno|stuffed cheese|queso relleno yucateco|stuffed edam
 Escabeche oriental|pollo en escabeche|escabeche de pollo|pavo en escabeche|escabeche de valladolid
-Pibipollo|mucbipollo|pib|mukbil pollo|pibes|pibi pollo|mucbil pollo|buried chicken tamale
+Pibipollo|mucbipollo|pib|mukbil pollo|pibes|pibi pollo|mucbil pollo|buried chicken tamale|pibipollos
 Brazo de reina|queens arm|brazo de mestiza|brazo de reina tamal
 Dzotobichay|dzotobilchay|chaya tamale|tamalitos de chaya
 Kibi|kibis|kibbeh yucateco|quibi|kibis yucatecos
@@ -581,7 +584,7 @@ Paloma|paloma cocktail|palomas
 Escamocha|coctel de frutas|fruit cocktail|mexican fruit cocktail|frutas con crema|ensalada de frutas
 Chilmole|relleno de pavo yucateco|black stuffing|pavo en chilmole|black recado turkey
 Tuetano|bone marrow|roasted bone marrow|tacos de tuetano|bone marrow tacos|esquites con tuetano
-Tuba|tuba colima|coconut palm drink|tuba fresca|tuba con cacahuates
+Tuba|tuba colima|coconut palm drink|tuba fresca
 Cebadina|cebadina leon|cebadina de leon
 Carne a la tampiquena|tampiquena|carne asada a la tampiquena|steak tampiquena|tampiquena steak
 Filete de pescado|filete empanizado|breaded fish fillet|pescado empanizado|filete relleno|fish fillet
@@ -602,7 +605,7 @@ Bolis|boli|ice bags|hielitos|congeladas|congelada|freezies|saborines|sabalitos
 Bunuelos de molde|rosettes|bunuelos de rosa|rosette fritters
 Manitas de puerco|patitas de puerco|pigs feet|pickled pigs feet|manitas de cerdo|patas de puerco|manitas|patitas en vinagre
 Parrillada|mixed grill|parrillada mexicana|parrillada de carnes|parrillada mixta
-Molcajete|molcajete mixto|molcajete de carnes|molcajete caliente|molcajete de mariscos|molcajete ranchero|stone bowl meats
+Molcajete|molcajete mixto|molcajete caliente|molcajete de mariscos|molcajete ranchero|stone bowl meats
 Chile pasado|carne con chile pasado|chile pasado con queso|carne en chile pasado
 Tacos potosinos|taco potosino|tacos rojos potosinos|tacos camila
 Churipo|churipo michoacano|purepecha beef stew
@@ -616,6 +619,1043 @@ Agua de pepino|cucumber water|agua de pepino con limon|cucumber lime water
 Agua de chia|chia water|chia fresca|limonada con chia|iskiate
 Agua de cebada|barley water|cebada
 Pinole|pinol|pinole drink|toasted corn drink|atole de pinole
+tacos de birria
+tacos de chorizo
+tacos de frijol
+tacos de chile relleno
+tacos de canasta de papa
+tacos de lechon
+tacos de mole
+tacos de machaca
+tacos de borrego
+tacos de cabrito
+tacos de res
+tacos de costilla
+tacos de moronga
+tacos de trompa
+tacos de labio
+tacos de maciza
+tacos de surtida
+tacos de pastor
+tacos de jamaica
+tacos de coliflor
+tacos de calabacita
+tacos de soya
+tacos de escamoles
+tacos de pato
+tacos de conejo
+tacos de venado
+tacos de jabali
+tacos de pulpo enamorado
+tacos de marlin ahumado
+tacos de atun
+tacos de mariscos
+tacos de langosta
+tacos de jaiba
+tacos de cazon
+tacos de pejelagarto
+tacos baja
+baja fish taco
+tacos placeros
+tacos de cazuela
+tacos de comal
+tacos de trompo
+tacos rojos
+tacos dorados
+tacos ahogados
+tacos de harina
+tacos de maiz
+taco de cochinita pibil
+quesatacos
+quesotacos
+gringas de pastor
+volcanes de asada
+alambre de camaron
+molcajete de carne|molcajete de carnes
+cabrito en su sangre
+fritada de cabrito
+birria de borrego
+birria tatemada
+caldo de mondongo
+caldo de verduras
+caldo de chipotle
+caldo de habas
+caldo de frijol
+caldo de cabeza
+caldo de pescado blanco
+caldo michi
+caldo de rana
+sopa de tortilla seca
+sopa de arroz
+sopa de verduras
+sopa de papa
+sopa de habas
+sopa de caracol
+sopa de mollejas
+sopa de calabaza
+sopa de hongos silvestres
+sopa de cebolla
+sopa de municiones
+sopa de chile poblano
+crema de cilantro
+crema de champinones
+crema de calabaza
+crema de zanahoria
+fideos secos
+arroz rojo
+arroz blanco
+arroz amarillo
+arroz con frijoles
+arroz con huevo
+arroz con platano
+frijoles refritos
+frijoles colados
+frijoles con elote
+frijoles puercos sinaloenses
+enfrijoladas oaxaquenas
+enchiladas de queso
+enchiladas de pollo
+enchiladas de res
+enchiladas de camaron
+enchiladas zacatecanas
+enchiladas tultecas
+enchiladas del suelo
+enchiladas montadas
+enchiladas tapatias
+enchiladas sonorenses
+enchiladas norteñas|enchiladas nortenas
+enchiladas rancheras
+enchiladas de mole poblano
+enchiladas de chile ancho
+enchiladas en salsa verde
+enchiladas tex mex
+pastel azteca
+budin azteca
+chilaquiles con pollo
+chilaquiles con cecina
+totopos
+tostadas de pulpo
+tostadas raspadas
+tostadas de camaron
+tostada de cueritos
+mole poblano
+mole almendrado
+mole de pepita
+mole blanco
+mole rosa
+mole de pistache
+mole de olla con res
+mole poblano con pollo
+pollo en chipotle
+pollo rostizado
+pollo a la parrilla
+pollo enchilado
+pollo frito
+pollo a la naranja
+pollo en salsa de cacahuate
+pollo a la poblana
+pechuga rellena
+pechuga a la mexicana
+salpicon de res
+salpicon
+carne deshebrada
+carne de puerco en chile verde
+puerco con nopales
+asado placero
+arrachera a la parrilla
+sirloin a la mexicana
+fajitas de camaron
+fajitas mixtas
+puntas al albanil
+bistec en salsa roja
+chile con queso
+choripapas
+papas con chorizo y huevo
+papas al horno
+torta de pastor
+torta de chorizo
+torta de huevo
+torta de pollo
+torta de lomo
+torta de camaron
+torta de papa
+torta de queso de puerco
+torta de tinga
+torta de cochinita
+torta de salchicha
+torta suiza
+torta hawaiana
+torta de aguacate
+torta de sardina
+torta ahogada tapatia
+pambazo de papa con chorizo
+huaraches de bistec
+huaraches con costilla
+sopes de chorizo
+sopes de tinga
+tetelas de frijol
+gorditas de requeson
+quesadillas de champinones
+quesadillas de papa
+quesadillas de tinga
+quesadillas de chicharron
+quesadillas de sesos
+quesadillas de rajas
+empanadas de atun
+empanadas de picadillo
+empanadas de camote
+empanadas de frijol
+empanadas oaxaquenas
+empanadas de mole
+tamales de pescado
+tamales de chaya
+tamales de rajas con queso
+tamales de anis
+tamales de chocolate
+tamales norteños|tamales nortenos
+tamal de muerto
+tamalitos
+uchepos de elote
+# (merged into pibipollo)
+elote cocido
+chileatole verde
+atole agrio
+atole de masa
+cafe de olla con piloncillo
+te de canela
+agua de papaya
+agua de nance
+agua de guanabana
+agua de mamey
+agua de alfalfa
+agua de coco
+agua de arroz
+naranjada
+sangrita
+cantarito
+paloma de toronja
+tequila sunrise
+margarita de mango
+michelada cubana
+clamato preparado
+ojo rojo
+raicilla
+sotol
+bacanora
+charanda
+xtabentun
+rompope de almendra
+tuba con cacahuate|tuba con cacahuates
+cebadina tradicional
+conchas de vainilla
+conchas de chocolate
+# (merged into campechana)
+roles de canela
+moños
+moños de hojaldre
+trenzas
+picones
+chamucos
+# (merged into rosca)
+rosquillas
+mantecadas de naranja
+magdalenas
+panque de nata
+panque de elote
+panque de platano
+pan de muerto oaxaqueno
+hojaldras
+volcanes de pan
+semitas de anis
+bisquets
+conchas rellenas
+pan de agua
+pan de huevo
+pan de nata
+rosca de reyes rellena
+bunuelos con miel
+dulce de leche quemada
+cajeta envinada
+dulce de papaya
+dulce de leche de cabra
+dulce de coco
+cocadas horneadas
+borrachitos de rompope
+jamoncillo de pepita
+alfajor de coco
+palanqueta de nuez
+macarrones de leche
+duraznos en almibar
+higos en almibar
+chilacayote en dulce
+cristalizados
+fruta cristalizada
+cajeta de membrillo
+tamarindo enchilado
+gomitas enchiladas
+paletas de crema
+paleta de mango con chile
+nieve de mamey
+helado de tequila
+raspados de tamarindo
+fresas con crema chantilly
+duraznos con crema
+mangos con chile
+pepino con chile
+pastel de tres leches
+pastel de chocolate mexicano
+pay de nuez
+pay de queso con cajeta
+flan de cajeta
+flan de coco
+gelatina de rompope
+arroz con leche con pasas
+capirotada de semana santa
+torrejas
+caballeros pobres
+huevos reales
+ante
+cocada imperial
+mamon
+ponteduro
+dulce de garbanzo
+tortitas de garbanzo
+bunuelos de yuca
+calabaza con piloncillo
+tostones
+tamales de platano
+nachos supremos
+nachos con carne
+nacho cheese
+nachos de pollo
+chili cheese fries
+taco pie
+taco soup
+tortilla soup
+green chile stew
+chili colorado burrito
+carnitas burrito
+mexican lasagna
+chicken fajitas
+shrimp tacos
+fish tacos
+mahi mahi tacos
+birria tacos
+cheese quesadilla
+chimichanga de pollo
+chimichanga de res
+flautas de papa
+taquitos de res
+rolled tacos
+tacos dorados de pollo
+biscochitos|bizcochitos
+empanaditas
+mexican street corn
+elote salad
+corn salad
+black bean salad
+pico de gallo salad
+tortilla chips
+totopos con frijoles
+coctel de pulpo
+ceviche verde
+ceviche de pulpo
+callos de hacha en aguachile
+camarones aguachile
+pescado a la talla
+filete a la diabla
+camarones al coco
+camarones rellenos
+camarones zarandeados
+jaibas a la diabla
+langosta al mojo de ajo
+langosta frita
+ostiones preparados
+almejas preparadas
+almejas chocolatas
+cahuamanta de mantarraya
+mantarraya
+machaca de camaron
+machaca de pescado
+pescado ahumado
+atun encebollado
+chiles rellenos de queso
+chiles rellenos de picadillo
+chiles en escabeche
+chiles anchos rellenos
+chiles poblanos rellenos
+calabacitas rellenas
+nopales en salsa verde
+ensalada de nopal|ensalada de nopales
+huevos al comal
+huevos poches en salsa
+huevos rancheros divorciados
+chilaquiles con huevo estrellado
+carne seca con huevo
+chorizo de toluca
+salchichas a la mexicana
+jamon a la mexicana
+queso de puerco
+queso de cabeza
+tacos de queso de puerco
+cochinita pibil yucateca
+lechon al horno
+pavo en mole
+pato en mole
+conejo en adobo
+conejo al ajillo
+borrego al pastor
+barbacoa de carnero
+carnero en birria
+chivo tapeado
+chivo en birria
+venado en pipian
+codorniz en salsa
+pichones
+Peneques
+Gorditas de frijol
+Gorditas de papa
+Gorditas de deshebrada
+Gorditas de picadillo
+Gorditas de horno
+Gorditas de migajas
+Sopes de bistec
+Huaraches de huitlacoche
+Tlacoyos de requesón|tlacoyos de requeson
+Chalupas chilapeñas|chilapenas
+Enjitomatadas
+Enchipotladas
+Empipianadas
+Codzitos
+Frijol con puerco
+Chocolomo
+Lomitos de Valladolid
+Sikil p'aak|sikil pak
+X'nipek|xnipek
+Chaya con huevo
+Joroches
+Polcanes
+Ts'iik|tsiik de venado
+Tamales de x'pelón|tamales de xpelon
+Bollitos de chaya
+Mole de chicatana
+Chorizo oaxaqueño|chorizo oaxaqueno
+Nieve de leche quemada
+Estofado de lengua
+Sopa de guías|sopa de guias
+Chepil
+Tamales de chepil
+Chintextle
+Tlayuda con tasajo
+Camotes de Santa Clara
+Pozole seco
+Pozolillo
+Tamales de cambray
+Volovanes|vol au vent mexicano
+Toritos
+Café lechero|cafe lechero
+Camarones a la veracruzana
+Arroz a la veracruzana
+Huatape
+Relleno de puerco
+Chilate
+Tamales nejos
+Tamales de zarzamora
+Tamales de cajeta
+Tamales de ceniza
+Tamales chiapanecos
+Tamales de bola
+Tamales de hoja de plátano|tamales de hoja de platano
+Salsa roja
+Salsa cruda
+Salsa tatemada
+Salsa de chipotle
+Salsa de chile pasilla
+Salsa de guajillo
+Chiltomate
+Salsa de chile morita
+Salsa de chile cascabel
+Salsa de mango
+Salsa de piña|salsa de pina
+Recado rojo
+Achiote paste|achiote
+Sopa de huitlacoche
+Sopa de chícharo|sopa de chicharo
+Sopa de poro y papa
+Caldo de pata
+Caldo de hueso
+Sopa de estrellas
+Cocido mexicano|cocido
+Huacavaque
+Caldillo de carne seca
+Caldillo duranguense
+Caldo de tichinda
+Coctel de mariscos
+Tostada de ceviche
+Chicharrón de pescado|chicharron de pescado
+Coctel de ostión|coctel de ostion
+Ensalada de camarón|ensalada de camaron
+Pescado al pastor
+Chuletas ahumadas
+Carne de puerco con verdolagas
+Espinazo en verde
+Lengua en salsa
+Lengua a la veracruzana
+Pollo ranchero
+Cuete mechado
+Pavo relleno
+Chilaquiles de mole
+Huevos con machaca
+Huevos con cecina
+Charamuscas
+Trompadas
+Besitos de nuez
+Nuez garapiñada|nuez garapinada
+Cacahuates garapiñados|cacahuates garapinados
+Paletas de fresa
+Helado de nuez
+Tostiesquites
+Chicharrones preparados
+Coricos
+Turcos
+Empanadas de nuez
+Rollo de guayaba
+Dulce de guayaba
+Guayabate
+Pan de anís|pan de anis
+Corbatas
+Pan coleto
+Agua de tuna
+Agua de pitaya
+Agua de maracuyá|agua de maracuya
+Agua de chilacayote
+Agua de lima
+Atole de piña|atole de pina
+Atole de cajeta
+Jugo verde
+Batanga
+Mezcalita
+Chicken enchilada soup
+Spanish rice
+King Ranch chicken
+Arroz con elote
+Ejotes a la mexicana
+Champiñones al ajillo|champinones al ajillo
+Tacos de chuleta
+Tacos de requesón|tacos de requeson
+Tacos de picadillo
+Tacos de discada
+Tacos de carne seca
+Tacos de deshebrada
+Tacos de huitlacoche
+Carne apache
+Enchiladas de frijol
+Enchiladas de pipián|enchiladas de pipian
+Enchiladas de mariscos
+Enchiladas de jaiba
+Enchiladas con huevo
+Enchiladas queretanas
+Quesadilla de queso
+Quesadillas de pollo
+Quesadillas de carne
+Quesadilla de camarón|quesadilla de camaron
+Quesadillas de hongos
+Quesadillas de picadillo
+Quesadillas de requesón|quesadillas de requeson
+Quesadillas de pastor
+Burrito de carne asada
+Burrito de machaca
+Burrito de pollo
+Burrito de deshebrada
+Burrito de huevo con chorizo
+Burrito de papa
+Burrito de pastor
+Torta de barbacoa
+Torta de bistec
+Machetes
+Nuégados|nuegados
+Melcocha
+Fiambre potosino
+Queso de tuna
+Tatemado
+Cuachala
+Cebollitas cambray asadas
+Encurtidos
+Pan de muerto relleno
+Rosca de reyes de chocolate
+Huevos ahogados en salsa
+Sopa de fideo seco
+Salbutes de pavo
+Pavo en relleno blanco|relleno blanco
+Escabeche de pavo
+Pescado en escabeche
+Mole de pancita
+Ximbo de pollo
+Mixiote de borrego
+Asado de res
+Carne en salsa roja
+Carne de res en chile colorado
+Arrachera marinada
+Tacos de guisado de chicharrón
+Tamal de dulce rosa
+Tamal oaxaqueño de pollo
+Atole de mora
+Atole de calabaza
+Atole de ciruela
+Agua de jamaica con limón
+Horchata de coco
+Horchata de melón|horchata de melon
+Ponche de guayaba
+Chocolate con churros
+Pan de nata y canela
+Pan de feria de Huitzilan
+Pan dulce de Cuernavaca
+Cuernos de mantequilla
+Pan de canela
+Rol de canela mexicano
+Empanadas de guayaba
+Empanadas de cajeta y nuez
+Pastel de tres leches de chocolate
+Pastel de cajeta
+Pastel de zanahoria mexicano
+Arroz con leche de coco
+Flan de elote
+Flan de café|flan de cafe
+Gelatina de jerez
+Gelatina de fresa con leche
+Dulce de higo
+Dulce de mango
+Dulce de nance
+Mamey con leche
+Cocada de piña|cocada de pina
+Ate de mango
+Higos cristalizados
+Calabaza cristalizada
+Chilacayote cristalizado
+Palanqueta de pepita
+Dulces de leche de Guanajuato
+Cajeta quemada
+Paleta de tamarindo
+Paleta de chamoy
+Paleta de nuez
+Paleta de pepino con chile
+Paleta de arroz con leche
+Nieve de tuna
+Nieve de queso
+Helado de mamey
+Helado de cajeta
+Raspado de mango
+Raspado de fresa
+Raspado de leche
+Chamoyada de mango
+Mangonada de fresa
+Tostilocos preparados
+Esquites con chile
+Elote con mayonesa
+Pepinos con chile y limón
+Jícama con limón
+Sandía con chile
+Fruta con chamoy
+Tamarindo con sal
+Agua de ciruela
+Agua de durazno
+Agua de mora
+Agua de zarzamora
+Agua de uva
+Agua de toronja
+Agua de capulín|agua de capulin
+Agua de mandarina
+Agua de nopal
+Agua de zapote
+Atole de zarzamora
+Atole de canela
+Atole de piloncillo
+Atole de cacahuate
+Atole de mango
+Atole de amaranto
+Atole de trigo
+Paleta de coco
+Paleta de limón|paleta de limon
+Paleta de rompope
+Paleta de mamey
+Paleta de sandía|paleta de sandia
+Paleta de elote
+Paleta de fresa con crema
+Paleta de chocolate
+Nieve de vainilla
+Nieve de rompope
+Nieve de pétalos de rosa|nieve de petalos de rosa
+Nieve de elote
+Nieve de aguacate
+Nieve de chicle
+Nieve de beso de ángel|nieve de beso de angel
+Nieve de tamarindo
+Tacos de ubre
+Tacos de nenepil
+Tacos de cueritos
+Tacos de pata
+Tacos de oreja
+Tacos de cabeza de res
+Tacos de rib eye
+Tacos de sirloin
+Tacos de chistorra
+Tacos de queso
+Tacos de chilorio
+Tacos de tasajo
+Tacos de chamorro
+Tacos de carnero
+Tacos de chivo
+Tacos de pollo frito
+Tacos de milanesa
+Tacos de salchicha
+Tacos de aguacate
+Tacos de pipián|tacos de pipian
+Tacos de escabeche
+Tacos de bacalao
+Tacos de charales
+Tacos de mojarra
+Tacos de huachinango
+Tacos de ceviche
+Tacos de aguachile
+Tacos de chicharrón de pescado|tacos de chicharron de pescado
+Tacos de callo
+Tacos de mantarraya
+Tacos de chinicuiles
+Quesadillas de chorizo
+Quesadillas de queso Oaxaca
+Quesadillas de frijol
+Quesadillas de bistec
+Quesadillas de mole
+Quesadillas de longaniza
+Quesadillas de pancita
+Quesadillas de tasajo
+Quesadillas de cecina
+Torta de pavo
+Torta de bacalao
+Torta de chicharrón|torta de chicharron
+Torta de lengua
+Torta de birria
+Torta de mole
+Torta de pollo empanizado
+Torta de chile relleno
+Torta de frijol
+Torta de chorizo con huevo
+Torta de carne asada
+Torta de arrachera
+Torta de atún|torta de atun
+Enchiladas de chorizo
+Enchiladas de carne
+Enchiladas de pavo
+Enchiladas de pescado
+Enchiladas de nopales
+Enchiladas de espinaca
+Enchiladas de hongos
+Enchiladas de calabacita
+Enchiladas de papa
+Enchiladas de chile guajillo
+Enchiladas de chile colorado
+Enchiladas de chipotle
+Enchiladas de chile pasilla
+Enchiladas de cacahuate
+Enchiladas gratinadas
+Burrito de barbacoa
+Burrito de birria
+Burrito de chile verde
+Burrito de arrachera
+Burrito de tinga
+Burrito de picadillo
+Burrito de chicharrón|burrito de chicharron
+Burrito de pescado
+Burrito de nopal
+Burrito de chilorio
+Burrito de discada
+Burrito de cabeza
+Burrito de lengua
+Sopes de carne asada
+Sopes de barbacoa
+Sopes de pastor
+Sopes de papa
+Sopes de chicharrón|sopes de chicharron
+Sopes de huevo
+Sopes de camarón|sopes de camaron
+Sopes de longaniza
+Huaraches de chorizo
+Huaraches de pollo
+Huaraches de flor de calabaza
+Huaraches de pastor
+Huaraches de suadero
+Huaraches de nopal
+Flautas de barbacoa
+Flautas de requesón|flautas de requeson
+Flautas ahogadas
+Tostadas de picadillo
+Tostadas de chorizo
+Tostadas de aguachile
+Tostadas de marlin
+Tostadas de jaiba
+Tostadas de lengua
+Tostadas de salpicón|tostadas de salpicon
+Gorditas de chorizo
+Gorditas de rajas
+Gorditas de chile colorado
+Gorditas de chile verde
+Gorditas de asado
+Gorditas de huevo
+Gorditas de queso
+Gorditas de cuajada
+Caldo de chivo
+Caldo de borrego
+Caldo de menudencias
+Caldo de iguana
+Caldo de mojarra
+Caldo de jaiba
+Caldo de papa
+Caldo de huevo
+Sopa de calabacita
+Sopa de bolitas de masa
+Sopa de aguacate
+Mole de ciruela
+Mole de camarón|mole de camaron
+Pozole guerrerense
+Tamales de chile verde
+Tamales de res
+Tamales de coco
+Tamales de nuez
+Tamales de calabaza
+Tamales de mole verde
+Tamales de flor de calabaza
+Tamales de huitlacoche
+Tamales de hongos
+Tamales de guajolote
+Tamales huastecos
+Tamales tontos
+Chiles rellenos de camarón|chiles rellenos de camaron
+Chiles rellenos de frijoles
+Chiles rellenos de elote
+Chiles rellenos de pollo
+Chiles capeados
+Arroz con verduras
+Arroz con chorizo
+Arroz a la jardinera
+Frijoles con nopales
+Nopales con camarón|nopales con camaron
+Nopales rellenos
+Huevos con rajas
+Huevos con longaniza
+Huevos con chicharrón|huevos con chicharron
+Huevos en rabo de mestiza
+Pastel de rompope
+Mostachones
+Volteado de piña|pastel volteado de pina
+Gelatina de mango
+Gelatina de nuez
+Gelatina de café|gelatina de cafe
+Empanadas de leche
+Empanadas de membrillo
+Empanadas de chilacayote
+Empanadas de arroz con leche
+Empanadas de papa
+Polvorones de naranja
+Polvorones de canela
+Galletas de nata
+Pan de pueblo
+Pan de leña|pan de lena
+Pan de mujer
+Pan de Acámbaro|pan de acambaro
+Rieles
+Ladrillos
+Tornillos
+Pan de cuajada
+Bate
+Colonche
+Balché|balche
+Chilaquiles con chorizo
+Chilaquiles con carne asada
+Chilaquiles con arrachera
+Chilaquiles con queso
+Chilaquiles rancheros
+Chilaquiles de chipotle
+Chilaquiles suizos
+Chilaquiles tapatíos|chilaquiles tapatios
+Molletes con chorizo
+Molletes con pico de gallo
+Enfrijoladas de pollo
+Enmoladas de pollo
+Entomatadas de pollo
+Tlayuda de chorizo
+Tlayuda de cecina
+Memelas de frijol
+Memelas con quesillo
+Molotes de papa con chorizo
+Empanadas de huitlacoche
+Empanadas de flor de calabaza
+Empanadas de tinga
+Empanadas de champiñones|empanadas de champinones
+Pastes de papa con carne
+Pastes de mole
+Tlacoyos de chicharrón|tlacoyos de chicharron
+Chalupas de pollo
+Chalupas de cerdo
+Panuchos de pollo
+Salbutes de pollo
+Papadzules con huevo
+Codzitos de pollo
+Pibipollo de cerdo
+Cochinita en torta
+Lechón al horno con naranja agria
+Poc chuc de cerdo
+Pollo en barbacoa
+Pollo en salsa de chile pasilla
+Pollo con calabacitas
+Pollo con nopales
+Pollo con papas
+Pollo en adobo rojo
+Pollo a la diabla
+Pollo en salsa de tomate
+Puerco con calabacitas
+Puerco con papas
+Puerco en mole verde
+Puerco en salsa de chipotle
+Costillas de puerco en chile rojo
+Costillas en salsa roja
+Res en salsa verde
+Res con papas
+Res en chile pasilla
+Carne de res con nopales
+Calabacitas con carne
+Bistec con nopales
+Chuleta en salsa verde
+Lengua entomatada
+Pancita de res en salsa
+Menudo con pata
+Cola de res en salsa
+Albóndigas en salsa de jitomate|albondigas en salsa de jitomate
+Albóndigas de camarón|albondigas de camaron
+Albóndigas de pescado|albondigas de pescado
+Tortitas de pollo
+Tortitas de atún|tortitas de atun
+Tortitas de calabacita
+Tortitas de elote
+Tortitas de requesón|tortitas de requeson
+Tortitas de sardina
+Tortitas de charales
+Tortitas de amaranto
+Tortitas de plátano|tortitas de platano
+Tostones de plátano
+Plátanos rellenos de picadillo
+Mole de pollo con arroz
+Arroz con mole
+Ensalada de pollo a la mexicana
+Salpicón de pollo|salpicon de pollo
+Salpicón de venado|salpicon de venado
+Salpicón de pescado|salpicon de pescado
+Ceviche de pulpo y camarón|ceviche mixto
+Ceviche de sierra
+Ceviche de callo
+Ceviche de jícama|ceviche de jicama
+Coctel de callo
+Camarones al mojo de ajo con arroz
+Camarones a la mantequilla
+Camarones al chipotle
+Camarones al tequila
+Camarones con nopales
+Camarones en salsa verde
+Pescado a la diabla
+Pescado a la talla con arroz
+Pescado al mojo de ajo con papas
+Pescado en salsa verde
+Mojarra a la diabla
+Mojarra empapelada
+Huachinango al mojo de ajo
+Huachinango a la talla
+Robalo a la veracruzana
+Pulpo encebollado
+Pulpo a la diabla
+Calamares a la mexicana
+Jaiba en chilpachole
+Caldo de jaiba y camarón
+Sopa de pescado blanco
+Charales en salsa
+Bagre en salsa
+Bagre frito
+Trucha al mojo de ajo
+Trucha empapelada
+Langostinos al mojo de ajo
+Langostinos a la diabla
+Acamayas
+Acamayas al mojo de ajo
+Pigua
+Pigua al mojo de ajo
+Ostiones gratinados
+Ostiones en escabeche
+Almejas a la diabla
+Almejas al vapor
+Tacos de lomo
+Tacos de pierna
+Tacos de costilla de res
+Tacos de picadillo de res
+Tacos de carne molida
+Tacos de pavo
+Tacos de pollo en mole
+Tacos de rajas con crema
+Tacos de frijoles con chorizo
+Tacos de huevo con chorizo
+Tacos de huevo con papa
+Tacos de chile verde
+Tacos de chile colorado
+Tacos de asado
+Tacos de machaca con huevo
+Tacos de lechón al horno|tacos de lechon al horno
+Tacos de cabrito asado
+Tacos de barbacoa de borrego
+Tacos de barbacoa de res
+Tacos de birria de chivo
+Tacos de carnitas de cerdo
+Tacos de cachete de res
+Tacos de lengua de res
+Tacos de suadero con longaniza
+Tacos de pastor con piña
+Tacos de bistec con nopales
+Tacos de pollo con mole
+Tacos de tinga de pollo
+Tacos de pescado empanizado
+Tacos de pescado capeado
+Tacos de camarón capeado|tacos de camaron capeado
+Tacos de camarón enchilado|tacos de camaron enchilado
+Tacos de sierra
+Tacos de marlin a la mexicana
+Tacos de jaiba suave
+Tacos de calamar
+Tacos de ostión|tacos de ostion
+Tacos de abulón|tacos de abulon
+Tacos de langostino
+Tacos de queso fundido
+Tacos de frijol con queso
+Tacos de calabaza
+Tacos de verdolagas
+Tacos de quelites
+Tacos de flor de calabaza
+Tacos de chicharrón en salsa verde
+Tacos de chicharrón en salsa roja
+Tacos de moronga en salsa
+Tacos de longaniza con papa
+Tacos de chorizo verde
+Tacos de cecina enchilada
+Tacos de tasajo con quesillo
+Tacos de pulpo a la gobernador
+Tacos de cazón frito
+Tacos de cochito
+Tacos de carne apache
+Tacos de salpicón|tacos de salpicon
+Tacos de puerco en adobo
+Tacos de pollo en adobo
+Tacos de res en adobo
+Tacos de carne en su jugo
+Tacos de arrachera con nopales
+Tacos de chuleta ahumada
+Tacos de longaniza de Valladolid
+Tacos de poc chuc
+Tacos de tikin xic
 
 [drop]
 # Not Mexican dishes, or only a category: a general wrap, a US pizza, an LA fusion taco, a US juice brand, a

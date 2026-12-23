@@ -52,6 +52,133 @@ Platybelodon
 [deep]
 
 [add]
+Woolly mammoth
+Wild pig
+Feral pig|feral hog
+Razorback
+Hog
+Boar
+Eurasian wild boar
+Visayan warty pig
+Philippine warty pig
+Javan warty pig
+Sulawesi warty pig
+Mindoro warty pig
+Palawan bearded pig
+Bornean bearded pig
+Sulawesi babirusa
+Togian babirusa
+Bola Batu babirusa
+Desert warthog
+Common warthog
+Collared peccary|javelina
+White-lipped peccary
+Chacoan peccary
+Giant peccary
+Siberian musk deer
+Alpine musk deer
+Forest musk deer
+Black musk deer
+Himalayan musk deer
+Kashmir musk deer
+White-bellied musk deer
+Anhui musk deer
+Chinese water deer
+Korean water deer
+Indian muntjac|barking deer
+Reeves's muntjac|reeves muntjac|chinese muntjac
+Giant muntjac
+Fea's muntjac
+Black muntjac
+Bornean yellow muntjac
+Leaf muntjac
+Roosevelt's muntjac
+Truong Son muntjac|annamite muntjac
+Pu Hoat muntjac
+Gongshan muntjac
+Lesser mouse-deer
+Greater mouse-deer
+Water chevrotain
+Indian spotted chevrotain
+Silver-backed chevrotain
+Philippine mouse-deer
+Mouse deer
+Javan rhinoceros|javan rhino
+Sumatran rhinoceros|sumatran rhino
+Common hippopotamus
+Cretan dwarf hippopotamus
+Cyprus dwarf hippopotamus
+Malagasy hippopotamus
+European hippopotamus
+Cuvier's beaked whale
+Blainville's beaked whale
+Sowerby's beaked whale
+Gervais' beaked whale
+True's beaked whale
+Stejneger's beaked whale
+Hubbs' beaked whale
+Gray's beaked whale
+Andrews' beaked whale
+Hector's beaked whale
+Perrin's beaked whale
+Pygmy beaked whale
+Ginkgo-toothed beaked whale
+Deraniyagala's beaked whale
+Spade-toothed whale
+Layard's beaked whale
+Tusked weta|tusked wētā
+Tusk shell
+Rock hyrax
+Tree hyrax
+Yellow-spotted hyrax
+Moeritherium
+Barytherium
+Numidotherium
+Prodeinotherium
+Chilgatherium
+Zygolophodon
+Mammut
+Eozygodon
+Gomphotherium
+Rhynchotherium
+Sinomastodon
+Eubelodon
+Archaeobelodon
+Protanancus
+Choerolophodon
+Konobelodon
+Torynobelodon
+Serbelodon
+Primelephas
+Palaeoloxodon
+Sicilian dwarf elephant
+Cyprus dwarf elephant
+Elephas recki
+Loxodonta atlantica
+Mammuthus meridionalis
+Mammuthus trogontherii
+Wrangel Island mammoth
+Kubanochoerus
+Metridiochoerus
+Kolpochoerus
+Notochoerus
+Dinodontosaurus
+Stahleckeria
+Ischigualastia
+Lisowicia
+Endothiodon
+Aulacephalodon
+Dicynodon
+Oudenodon
+Tetragonias
+Shansiodon
+Wadiasaurus
+Sinokannemeyeria
+Parakannemeyeria
+Jachaleria
+Bush elephant
+Forest elephant
+Savanna elephant
 # More spellings for what is already here.
 elephant|bull elephant|tusker|elephants
 walrus|atlantic walrus|pacific walrus|walrus bull
@@ -124,6 +251,150 @@ Desmostylus
 Astrapotherium
 Coryphodon
 Pyrotherium
+Arnouxs beaked whale
+Northern bottlenose whale
+Southern bottlenose whale
+Shepherds beaked whale
+Ramaris beaked whale
+Flores warty pig
+Heudes pig|vietnamese warty pig
+Banded pig
+Japanese boar
+Ryukyu boar
+Formosan wild boar
+Kunekune
+Mangalica|mangalitsa
+Meishan pig
+Tamworth pig
+Berkshire pig
+Duroc
+Hampshire pig
+Large Black pig
+Ossabaw Island hog
+Mulefoot hog
+Red Wattle hog
+Gloucestershire Old Spot
+Pot-bellied pig|vietnamese pot bellied pig|potbellied pig
+Iberian pig
+Juliana pig
+Guinea hog
+Large White pig|yorkshire pig
+Landrace pig
+Pietrain
+British Saddleback
+Middle White
+Oxford Sandy and Black
+Iron Age pig
+Gottingen minipig
+Chester White
+Poland China
+Sardinian mammoth
+Cretan dwarf mammoth
+Maltese dwarf elephant
+Tilos dwarf elephant
+Borsons mastodon
+Palaeoloxodon namadicus
+Stegolophodon
+Mammuthus subplanifrons
+Mammuthus rumanus
+Gnathabelodon
+Eritreum
+Losodokodon
+Aphanobelodon
+Paratetralophodon
+Stegoloxodon
+Stegodibelodon
+Arcanotherium
+Flores dwarf stegodon|stegodon florensis
+Valenictus
+Dusignathus
+Gomphotaria
+Ontocetus
+Hippopotamus gorgops
+Maltese dwarf hippopotamus
+Sicilian dwarf hippopotamus
+Hexaprotodon
+Archaeopotamus
+Williamsons mouse deer
+Java mouse deer
+Yellow striped chevrotain
+Vietnam mouse deer
+Sumatran muntjac
+Southern red muntjac
+Northern red muntjac
+Western tree hyrax
+Southern tree hyrax
+Eastern tree hyrax
+Rytiodus
+Dioplotherium
+Corystosiren
+Domningia
+Bharatisiren
+Xenosiren
+Daeodon
+Archaeotherium
+Entelodon
+Paraentelodon
+Eobasileus
+Tetheopsis
+Parastrapotherium
+Granastrapotherium
+Xenastrapotherium
+Paleoparadoxia
+Cornwallius
+Behemotops
+Ashoroa
+Eodicynodon
+Robertia
+Pristerodon
+Emydops
+Dicynodontoides
+Daptocephalus
+Dinanomodon
+Vivaxosaurus
+Gordonia
+Jimusaria
+Turfanodon
+Dolichuranus
+Rhinodicynodon
+Rechnisaurus
+Uralokannemeyeria
+Rhadiodromus
+Vinceria
+Zambiasaurus
+Moghreberia
+Pentasaurus
+Sangusaurus
+Xiyukannemeyeria
+Tiarajudens
+Orange dotted tuskfish
+Venus tuskfish
+Blue tuskfish
+Elephant tusk shell
+Northland tusked weta
+Mercury Islands tusked weta
+Raukumara tusked weta
+Heterodontosaurus
+Tianyulong
+Pegomastax
+Fruitadens
+Lycorhinus
+Kaprosuchus
+Paraceratherium
+Chilotherium
+Aceratherium
+Teleoceras
+Metamynodon
+Nyanzachoerus
+Tetraconodon
+Conohyus
+Listriodon
+Bunolistriodon
+Microstonyx
+Propotamochoerus
+Hippopotamodon
+Flat-headed peccary|platygonus
+Long-nosed peccary|mylohyus
 
 [drop]
 # Local races and doubles of an answer above: their names are spellings there now.

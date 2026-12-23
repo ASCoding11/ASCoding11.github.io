@@ -227,6 +227,55 @@ screechers|screecher
 resetters|resetter
 creese|creeses
 # ---- end of the folded forms
+September
+December
+Bethlehem
+Ellesmere
+Beverley
+Everett
+Wellesley
+Westchester
+Hennessey
+Exeter
+Peebles
+Mekele
+Steelers|steeler
+Weezer
+Pepe Le Pew
+Meeseeks
+Federer
+Mendeleev
+Bessemer
+Demeter
+Tweedledee
+Hellene
+Bernese
+Sweeney
+Greene
+Steele
+Beecher
+Seeger
+Helter-skelter|helter skelter|helterskelter
+Retweet
+Retweeted
+Creeped
+Geeked
+Weeded
+Weeder
+Deseeded
+Destressed
+Spellchecker
+Spellchecked
+Jetsetter
+Tweener
+Hexene
+Heptene
+Phenylene
+Methylene
+Deep freeze|deepfreeze|deep-freeze
+Reselected
+Recentered
+Peerlessness
 
 [drop]
 

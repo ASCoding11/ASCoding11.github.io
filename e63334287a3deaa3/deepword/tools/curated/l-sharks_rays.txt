@@ -168,6 +168,407 @@ Squalicorax
 Otodus
 Ptychodus
 Edestus|scissor tooth shark
+Blue pointer
+Whitespotted eagle ray
+Pacific torpedo
+Picked dogfish
+Rough shark
+Grey reef whaler
+Mud shark
+Greenland sleeper
+Bluespotted stingray
+Southern fiddler ray
+Atlantic guitarfish
+Clearnose ray
+Pristis
+Spotted whiptail ray
+Mangrove stingray
+Giant stingray
+Atlantic manta
+Carcharodon carcharias
+Carcharodon
+Rhincodon typus
+Rhincodon
+Galeocerdo cuvier
+Galeocerdo
+Carcharhinus leucas
+Carcharhinus
+Carcharhinus limbatus
+Carcharhinus longimanus
+Carcharhinus plumbeus
+Carcharhinus falciformis
+Carcharhinus obscurus
+Carcharhinus amblyrhynchos
+Carcharhinus melanopterus
+Carcharhinus perezi
+Carcharhinus brevipinna
+Carcharhinus albimarginatus
+Carcharhinus galapagensis
+Carcharhinus brachyurus
+Sphyrna
+Sphyrna mokarran
+Sphyrna lewini
+Sphyrna zygaena
+Sphyrna tiburo
+Eusphyra blochii
+Eusphyra
+Isurus oxyrinchus
+Isurus paucus
+Isurus
+Lamna nasus
+Lamna ditropis
+Lamna
+Cetorhinus maximus
+Cetorhinus
+Prionace glauca
+Prionace
+Negaprion brevirostris
+Negaprion
+Ginglymostoma cirratum
+Ginglymostoma
+Nebrius ferrugineus
+Triaenodon obesus
+Triaenodon
+Mitsukurina owstoni
+Megachasma pelagios
+Megachasma
+Somniosus microcephalus
+Somniosus
+Chlamydoselachus anguineus
+Chlamydoselachus
+Isistius brasiliensis
+Isistius
+Alopias vulpinus
+Alopias
+Alopias pelagicus
+Alopias superciliosus
+Carcharias taurus
+Carcharias
+Odontaspis
+Stegostoma
+Stegostoma tigrinum
+Orectolobus
+Eucrossorhinus dasypogon
+Hemiscyllium ocellatum
+Hemiscyllium
+Chiloscyllium
+Chiloscyllium punctatum
+Heterodontus francisci
+Heterodontus portusjacksoni
+Heterodontus
+Hexanchus griseus
+Hexanchus
+Notorynchus cepedianus
+Notorynchus
+Heptranchias perlo
+Squalus acanthias
+Squalus
+Squatina squatina
+Squatina
+Squatina californica
+Pristiophorus
+Etmopterus
+Etmopterus perryi
+Dalatias licha
+Euprotomicrus bispinatus
+Scyliorhinus canicula
+Scyliorhinus
+Cephaloscyllium ventriosum
+Cephaloscyllium
+Galeorhinus galeus
+Galeorhinus
+Mustelus
+Mustelus canis
+Mustelus mustelus
+Triakis semifasciata
+Triakis
+Rhizoprionodon
+Glyphis
+Glyphis gangeticus
+Lamiopsis
+Loxodon
+Scoliodon
+Hemipristis elongata
+Hemigaleus
+Chaenogaleus
+Paragaleus
+Furgaleus
+Iago
+Apristurus
+Parmaturus
+Galeus
+Galeus melastomus
+Halaelurus
+Haploblepharus
+Poroderma
+Poroderma africanum
+Holohalaelurus
+Atelomycterus
+Asymbolus
+Pseudotriakis microdon
+Ctenacis
+Eridacnis
+Proscyllium
+Leptocharias smithii
+Centrophorus
+Centroscymnus
+Centroscyllium
+Deania
+Oxynotus
+Echinorhinus brucus
+Echinorhinus
+Zameus
+Scymnodon
+Somniosus pacificus
+Squaliolus
+Mollisquama
+Euprotomicroides
+Heteroscymnoides
+Cirrhigaleus
+Aculeola
+Trigonognathus
+Pliotrema
+Pristiophorus cirratus
+Parascyllium
+Cirroscyllium
+Brachaelurus
+Brachaelurus waddi
+Rhincodontidae
+Sutorectus
+Pseudocarcharias kamoharai
+Pseudocarcharias
+Lamnidae
+Carcharhinidae
+Sphyrnidae
+Manta birostris
+Mobula birostris
+Mobula alfredi
+Mobula mobular
+Mobula tarapacana
+Mobula japanica
+Mobula thurstoni
+Mobula munkiana
+Mobula hypostoma
+Rhinoptera bonasus
+Rhinoptera
+Aetobatus narinari
+Aetobatus
+Aetobatus ocellatus
+Myliobatis
+Myliobatis californica
+Myliobatis aquila
+Aetomylaeus
+Pteromylaeus
+Dasyatis
+Dasyatis pastinaca
+Hypanus americanus
+Hypanus
+Bathytoshia
+Pteroplatytrygon violacea
+Taeniura lymma
+Taeniura
+Taeniurops meyeni
+Neotrygon
+Himantura
+Pateobatis
+Maculabatis
+Urogymnus
+Urogymnus polylepis
+Pastinachus
+Hemitrygon
+Telatrygon
+Fontitrygon
+Makararaja
+Potamotrygon motoro
+Potamotrygon leopoldi
+Potamotrygon
+Paratrygon aiereba
+Paratrygon
+Plesiotrygon
+Heliotrygon
+Gymnura
+Gymnura altavela
+Urolophus
+Trygonoptera
+Urobatis halleri
+Urobatis
+Urotrygon
+Hexatrygon
+Plesiobatis
+Torpedo torpedo
+Torpedo marmorata
+Tetronarce
+Tetronarce nobiliana
+Narcine
+Narcine brasiliensis
+Narke
+Diplobatis
+Hypnos
+Benthobatis
+Typhlonarke
+Temera
+Rhinobatos
+Rhinobatos rhinobatos
+Glaucostegus
+Pseudobatos
+Zapteryx
+Trygonorrhina
+Aptychotrema
+Acroteriobatus
+Rhynchobatus
+Rhynchobatus djiddensis
+Rhina ancylostoma
+Rhina
+Rhynchorhina
+Platyrhina
+Platyrhinoidis
+Zanobatus
+Rhinoptera javanica
+Raja
+Raja clavata
+Raja montagui
+Raja brachyura
+Raja undulata
+Dipturus batis
+Dipturus
+Leucoraja
+Leucoraja erinacea
+Leucoraja ocellata
+Amblyraja radiata
+Amblyraja
+Bathyraja
+Rajella
+Rostroraja
+Beringraja binoculata
+Beringraja
+Okamejei
+Malacoraja
+Neoraja
+Gurgesiella
+Breviraja
+Dactylobatus
+Anacanthobatis
+Cruriraja
+Psammobatis
+Rioraja
+Atlantoraja
+Sympterygia
+Zearaja
+Notoraja
+Pavoraja
+Irolita
+Arhynchobatis
+Pristis pristis
+Pristis pectinata
+Pristis zijsron
+Pristis clavata
+Anoxypristis cuspidata
+Anoxypristis
+Plesiorhinobatos
+Carcharocles megalodon
+Carcharocles
+Megalolamna
+Otodus obliquus
+Cretoxyrhina mantelli
+Squalicorax falcatus
+Hybodus hauffianus
+Ptychodus mortoni
+Edestus giganteus
+Orthacodus
+Ischyrhiza
+Sclerorhynchus
+Onchopristis
+Parotodus
+Carcharodon hubbelli
+Cosmopolitodus hastalis
+Isurus hastalis
+Broad-toothed mako
+Physogaleus
+Galeocerdo aduncus
+Hemipristis serra
+Notidanodon
+Megascyliorhinus
+Synechodus
+Palaeospinax
+Cobelodus
+Falcatus
+Akmonistion
+Ctenacanthus
+Orthacanthus
+Tristychius
+Onychoselache
+Ornithoprion
+Sarcoprion
+Bandringa
+Doliodus
+Antarctilamna
+Leonodus
+Squatina armata
+Palaeocarcharias
+Orectoloboides
+Pseudorhinobatos
+Spathobatis
+Asterodermus
+Cyclobatis
+Heliobatis
+Promyliobatis
+Burnhamia
+Rhombodus
+Ptychotrygon
+Blackfin shark
+Blacktail reef shark
+Blackfin reef shark
+Carpetshark
+Longtail carpet shark
+Blind carpetshark
+Arabian bamboo shark
+Fox shark
+Atlantic porbeagle
+Gully shark
+Pacific lemon shark
+Indian lemon shark
+Dusky whaler
+Lake Nicaragua shark
+Swan River whaler
+Black whaler
+Copper whaler
+Whitefin hammerhead
+Thorny stingray
+Porcupine stingray
+Cowtail ray
+Feathertail stingray
+Ribbontail stingray
+Black-blotched stingray
+Spotted stingray
+Kuhl's stingray
+California bat ray
+White-spotted eagle ray
+Golden ray
+Flying mobula
+Pygmy devil ray
+Atlantic devil ray
+Whitespotted wedgefish
+Clown wedgefish
+Guitar shark
+Lesser sandshark
+Giant sandshark
+Panray
+Thornback fanray
+Small-eyed ray
+Thorny ray
+Longnose ray
+Bottlenosed skate
+Legskate
+Softnose skate
+Pygmy skate
+Sandskate
+Fanskate
+Longnose saw shark
+Shortnose saw shark
+Sixgill saw shark
+Bahamas saw shark
+Japanese saw shark
+Tropical saw shark
 
 [drop]
 # A double of the hand-written "dogfish" (its name is added above as a spelling).

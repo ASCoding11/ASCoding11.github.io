@@ -150,6 +150,8 @@ goalball
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+water bead|water beads
 # ---- more spellings for answers the list already has
 soccer ball|soccerball|futbol|soccer balls|jabulani|brazuca|telstar|al rihla|trionda
 basketball|basket ball|bball|b ball|basketballs
@@ -331,7 +333,7 @@ Baoding balls|chinese medicine balls|health balls|chinese stress balls|meditatio
 Gacha ball|gachapon|capsule toy|gashapon
 Roulette ball
 Lottery ball|lotto ball|bingo ball|powerball|lottery balls|bonus ball
-Pachinko ball
+Pachinko ball|pachinko balls
 Trackball|track ball|mouse ball
 Rollerball|roller ball
 Morph ball|morphball
@@ -342,7 +344,7 @@ Blitzball
 # ---- food
 Popcorn ball|popcorn balls
 Cake ball|cake balls
-Malt ball|malted milk ball|whoppers|maltesers
+Malt ball|malted milk ball|whoppers
 Chocolate ball|chocolate balls|chocolate truffle
 Butterball|butter ball
 Sausage ball|sausage balls
@@ -366,7 +368,7 @@ Float ball|toilet float ball
 Ball and chain|prison ball|iron ball
 Ball bearing|bearing|steel ball|ball bearings
 Bb|bbs|airsoft bb|bb pellet
-Musket ball|lead ball|minie ball
+Musket ball|lead ball|minie ball|musket balls
 Ball of string|ball of twine|twine ball|string ball
 Clay ball|ball of clay|playdough ball|play doh ball
 Sock ball|ball of socks|rolled socks
@@ -415,3 +417,781 @@ Yule ball
 Military ball|marine corps ball
 Opera ball|vienna opera ball|viennese ball
 Mardi gras ball|carnival ball
+# ---- more balls of real sports (also let in for #610)
+Canadian football ball
+Arena football ball
+Flag football ball
+Touch football ball
+International rules ball
+Hurling ball
+Rugby sevens ball
+Rugby league football
+Rink hockey ball
+Street hockey ball
+Beach soccer ball
+Footvolley ball
+Teqball ball|teqball
+Carpet bowls ball
+Crown green bowls ball
+Fivepin ball|five pin bowling ball
+Kegel ball
+Pool ball
+Cue ball
+Eight ball|8 ball
+Snooker red
+Carom billiards ball
+English billiards ball
+Russian pyramid ball
+Bandy
+Hurley ball
+Cricket tennis ball
+Indoor cricket ball
+Pink ball cricket|pink ball
+White ball cricket|white ball
+Red ball cricket|red ball
+Baseball five ball
+Fastpitch softball
+Slowpitch softball
+Sixteen inch softball|16 inch softball|clincher
+Vigoro ball
+Lapta ball
+Oina ball
+Brännboll ball|brannboll
+Kilikiti ball
+Water basketball ball
+Wheelchair basketball
+Wheelchair rugby ball|murderball
+Sitting volleyball ball
+Goalball ball
+Blind soccer ball|blind football ball
+Torball
+Showdown ball
+Boccia
+Racquetball ball
+Squash ball double yellow
+Paddleball ball
+Padel tennis ball
+Soft tennis ball
+Table tennis ball
+Platform tennis
+Pelota mixteca ball
+Fronton ball
+Pelota vasca
+Pelota purépecha|pelota purepecha
+Croquet
+Roque ball
+Pall mall ball
+Golf balls
+Hurling sliotar
+Knattleikr ball
+Lacrosse balls
+Intercrosse ball|soft lacrosse ball
+Netball ball
+Korfball ball
+Beach handball ball
+Team handball ball
+Dodgeball ball
+Bossaball ball|bossaball
+Footbag
+Jianzi|shuttlecock kicking
+Kemari ball
+Calcio storico ball
+Harpastum ball
+Episkyros
+Cuju ball
+Royal shrovetide football
+Ba game ball|kirkwall ba
+Cornish hurling ball
+Medieval football
+Polocrosse ball
+Arena polo ball
+Bicycle polo ball
+Elephant polo ball
+Segway polo ball
+Canoe polo ball
+Cycle polo ball
+Water polo balls
+Volleyball ball
+Beach volleyball ball
+Snow volleyball ball
+Newcomb ball
+Spikeball ball|roundnet ball
+Four square
+Tetherball ball
+Wall ball ball
+American handball ball
+Irish handball ball
+Gaelic handball ball
+Real tennis
+Rackets ball|racquets ball
+Rugby fives ball
+Paume ball|jeu de paume ball
+Pelota a mano
+Medicine balls
+Slamball
+Speedball
+Tamburello ball
+Pallone ball
+Balloon ball
+Ballon au poing ball
+Prellball
+Stoolball ball
+Danish longball
+Long ball game
+Kickball ball
+Wiffleball
+Corkball ball
+# ---- more kinds of ball (food, toys, things, dances)
+Kofta ball
+Kibbeh
+Hush puppy|hushpuppy
+Doughnut hole|donut hole|munchkin
+Timbit
+Gulab jamun
+Laddu|ladoo
+Rasgulla
+Brigadeiro
+Rum ball
+Truffle|chocolate truffle
+Coconut ball
+Snowball cake
+Lion's head meatball|lions head
+Knödel|knodel|dumpling ball
+Potato ball|papa rellena
+Sesame seed ball|jian dui
+Fish ball soup
+Beef ball
+Pork ball
+Turkey meatball
+Polpette
+Bola de queijo|pao de queijo
+Croquette
+Rice ball onigiri|onigiri
+Malteser|maltesers
+Ferrero rocher
+Lindor ball|lindor truffle
+Jawbreaker
+Gobstopper
+Gumballs
+Cocoa puffs
+Melon balls
+Cantaloupe ball
+Ice cream scoop|scoop of ice cream
+Peppermint ball
+Cherry ball
+Tennis ball dog toy
+Kong ball
+Chuck it ball
+Squeaky ball
+Treat ball|treat dispensing ball
+Catnip ball
+Jingle bell ball
+Yarn ball
+Rubber ball
+Wooden ball
+Ballcock|float valve ball
+Ball valve
+Snow ball dance|winter ball
+Grand ball
+Hunt ball dance
+Moth ball
+Hair ball
+Tumbleweed ball
+Thistle ball
+Plane tree ball|plane tree seed ball
+Sycamore ball
+Earthstar
+Hedge apple|osage orange
+Monkey ball fruit
+Gall|oak gall|oak apple
+Ball moss
+Fireball candy|atomic fireball
+Crystal balls
+Snow globe
+Mirrorball
+Ornament ball
+Kissing ball
+Pomander
+Topiary ball
+Boxwood ball
+Ball lights|fairy light balls
+Lantern ball
+Paper lantern
+Ball lamp|globe lamp
+Garden sphere
+Hamster exercise ball
+Ball pit balls
+Playground ball|kickball red|red rubber ball
+Gator ball
+Nerf ball|nerf
+Sponge ball
+Juggling balls|beanbag ball
+Contact ball|contact juggling ball
+Stage ball
+Mesh ball|squeeze ball
+# (merged into water bead)
+Bouncing ball
+Super ball|superball
+High bounce
+Clacker balls|lato lato
+Newton's cradle|newtons cradle balls
+# (merged into pachinko ball)
+Raffle ball
+Wrecking balls
+Cannon ball
+Grapeshot
+# (merged into musket ball)
+Buckshot
+Paintballs
+Gel blaster ball
+Slingshot ball
+Hip ball|femoral head
+Eye ball
+Ball of thumb
+Finial ball
+Newel ball
+Ball finial
+Ball hitch
+Ball joint car
+Ball screw
+Computer mouse ball
+Ball head|ballhead
+Ball chain
+Ball stud earring|ball stud
+Ball earring
+Bead
+Pearl
+Marbles
+Aggie
+Cats eye marble
+Jacks ball
+Paddle ball toy|paddleball
+Kendama tama
+Ball in maze|labyrinth ball
+Rubiks sphere
+Puzzle sphere
+Hoberman sphere
+Fidget ball
+Spiky massage ball
+Lacrosse massage ball
+Foam roller ball
+Peanut massage ball
+Physio ball
+Gym ball
+Slam balls
+Wall balls
+Power ball|gyro ball
+Hand exercise ball
+Chinese health balls
+Golf ball cake
+Cake pop
+Ball cake
+Dragon balls
+Poke ball
+Energy sphere
+Orb of light
+Golden orb
+Spark ball
+Thunderball
+Mega ball|megaball
+Lucky ball
+Cueball
+Space ball|spaceball
+Rolling ball
+Giant snowball
+Sphere
+Globe ball
+Earth ball globe
+Inflatable globe
+Hamster ball car
+Ball bath
+highball
+lowball
+oddball
+goofball
+cornball
+slimeball
+sleazeball
+dirtball
+nutball
+breaking ball
+junk ball
+emery ball
+shine ball
+dead ball
+live ball
+fair ball
+passed ball
+batted ball
+ball four
+held ball
+loose ball
+free ball
+wide ball
+new ball
+slower ball
+keno ball
+second ball
+fifty fifty ball
+high ball
+break ball
+albondigas
+keftedes
+frikadeller
+kofte
+bakso
+pentol
+cilok
+suppli
+oliebollen|oliebol
+aebleskiver
+mochi
+daifuku
+tang yuan|tangyuan
+kala jamun
+motichoor laddu
+boondi
+bonda
+mysore bonda
+paniyaram|appe
+pani puri|golgappa
+unniyappam
+kozhukattai
+burrata
+ciliegine
+labneh ball
+shanklish
+semmelknodel|bread dumpling
+kartoffelknodel|potato dumpling
+pyzy
+kroppkakor
+raspeball
+palt
+canederli
+gefilte fish
+shrimp ball
+cuttlefish ball
+lobster ball
+crab ball
+squid ball
+kwek kwek
+klepon
+onde onde
+bola bola
+buchi
+carioca
+bilo bilo
+zeppole
+struffoli
+castagnole
+bomboloni
+loukoumades
+lokma
+luqaimat
+gulgule
+puff puff
+bofrot
+bunuelos
+sonhos
+bolinho de chuva
+bolinho de bacalhau|codfish ball
+beijinho
+cajuzinho
+bourbon ball
+whiskey ball
+oreo ball
+cookie dough ball
+snowball cookie|russian tea cake|mexican wedding cookie
+date ball
+rice krispie ball
+Kix
+Trix
+Reeses Puffs
+Whoppers candy
+Lemonhead
+sour ball
+aniseed ball
+bonbon
+Raffaello
+Mozartkugel|mozart ball
+Sixlets
+Dippin Dots
+sno ball|new orleans snoball
+popping boba
+sago pearl
+scotch egg
+arancini siciliani
+spinach ball
+zucchini ball
+risotto ball
+mac and cheese ball|mac and cheese bite
+goat cheese ball
+fried cheese ball
+pimento cheese ball
+olive ball
+stuffing ball
+sauerkraut ball
+ham ball
+porcupine meatball
+chicken meatball
+lamb meatball
+veggie ball|vegetable ball
+tofu ball
+tuna ball
+salmon ball
+conch fritter
+corn fritter ball
+plantain ball
+yam ball
+cassava ball
+akara
+fufu ball
+mofongo ball
+bolon de verde
+acaraje
+quibe
+bolinha de queijo
+croqueta
+kroket
+ragi mudde|ragi ball
+besan laddu
+coconut laddu
+rava laddu
+til laddu
+peda
+kheer kadam
+tamarind ball
+kulkuls
+pinni
+churma laddu
+gond laddu
+tsampa ball
+glutinous rice ball
+red bean ball
+lotus seed ball
+taro ball
+sweet potato ball
+pumpkin ball
+custard ball
+pineapple ball
+durian puff
+cream puff|profiterole
+chouquette
+cheese gougere|gougere
+choux ball
+doughnut ball
+jam ball
+fritter ball
+cinnamon sugar ball
+pretzel ball|pretzel bite
+pizza ball|pizza bite
+garlic ball|garlic knot
+bread ball
+soup ball
+ice cream ball
+sorbet ball
+frozen yogurt ball
+mochi ice cream
+snow cone
+shaved ice ball
+watermelon ball
+honeydew ball
+fruit ball
+jelly ball
+gummy ball
+candy ball
+sugar ball|sugar pearl|dragee
+sprinkle ball|nonpareil
+chocolate truffle ball
+hot chocolate bomb|cocoa bomb
+chocolate orange
+yogurt ball
+caviar pearl
+superball toy
+Sky Ball
+Waboba ball|waboba
+bumble ball
+pop it ball
+splat ball
+pimple ball
+glitter ball toy
+alley marble
+clearie
+oxblood marble
+onionskin marble
+sulphide marble
+bumblebee marble
+peewee marble
+boulder marble
+toothpaste marble
+china marble
+clay marble
+tornado ball
+sand ball
+hand therapy ball
+foot massage ball
+heavy ball
+toning ball
+utility ball
+parachute ball
+scooter ball
+fleece ball
+bean bag ball
+silicone juggling ball|bounce juggling ball
+russian juggling ball
+crinkle ball
+mylar ball
+sparkle ball
+rope ball
+herding ball
+tug ball
+snuffle ball
+wicker ball
+willow ball
+hay ball
+foraging ball
+hailstone|hail ball
+giant puffball
+marble gall
+snowball bush|viburnum snowball
+buttonbush ball
+bezoar
+owl pellet
+fluff ball
+soap ball
+bath pearl
+camphor ball|naphthalene ball
+roll on ball|deodorant ball
+ballpoint|ballpoint pen ball
+grinding ball
+ball check valve|check ball
+ball detent
+ball nut
+ball peen hammer|ball peen
+ball catch
+ball caster
+ball transfer
+solder ball
+ball lock pin
+ball mount
+ball end
+ball socket
+chain shot
+canister shot
+shrapnel ball
+birdshot
+sling stone|sling bullet
+bolas
+morning star|flail ball
+pepper ball|pepperball
+rubber ball round|rubber bullet ball
+Shadow Ball
+Electro Ball
+Weather Ball
+Mist Ball
+Aura Sphere
+Rasengan
+Spirit Bomb|genki dama
+Death Ball
+palantir
+prophecy orb
+Arkanoid ball
+Peggle ball
+ender pearl
+Minecraft snowball
+power pellet
+Phantasm sphere
+formal ball
+court ball
+state ball
+cotillion|cotillion ball
+army ball
+navy ball
+air force ball
+regimental ball
+officers ball
+ROTC ball
+harvest ball
+summer ball
+autumn ball
+Halloween ball
+Valentines ball
+snowflake ball
+coronation ball
+June ball
+Trinity ball
+graduation ball|grad ball
+freshers ball
+leavers ball
+school ball
+bachelor and spinster ball|b and s ball
+bush ball
+Highland ball
+Caledonian ball
+Black and White Ball
+Beaux Arts Ball
+Bal des Debutantes|le bal
+International Debutante Ball
+Queen Charlottes Ball
+Red Cross Ball
+Rose Ball|bal de la rose
+Life Ball
+Purim ball
+mayors ball
+presidents ball
+Lord Mayors Ball
+diplomatic ball
+press ball
+Philharmonic Ball
+Semperopernball|dresden opera ball
+drag ball
+vogue ball
+kiki ball
+Rex ball
+Comus ball
+Veiled Prophet Ball
+Cattle Barons Ball
+Heart Ball
+black tie ball
+white tie ball
+gala ball
+fundraising ball
+hospital ball
+young farmers ball
+Hogmanay ball
+St Andrews ball
+St Patricks ball
+midsummer ball
+Twelfth Night ball
+Fasching ball
+Venetian ball
+Regency ball
+Jane Austen ball
+Netherfield ball
+Victorian ball
+Fezziwigs ball
+Civil War ball
+steampunk ball
+vampire ball
+witches ball
+Duchess of Richmonds ball
+Bal des Ardents|ball of the burning men
+Bradley Martin Ball
+Vanderbilt ball
+Devonshire House Ball
+Patriarchs Ball
+assembly ball
+Surrealist Ball
+Beistegui Ball|ball of the century
+Proust Ball
+quinceanera ball
+sweet sixteen ball
+wedding ball
+engagement ball
+birthday ball
+jubilee ball
+victory ball
+peace ball
+farewell ball
+welcome ball
+subscription ball
+public ball
+private ball
+country ball
+village ball
+servants ball
+tenants ball
+ghillies ball
+yacht club ball
+rowing ball
+rugby club ball
+law ball
+medics ball|medical ball
+engineers ball
+architects ball
+artists ball
+press club ball
+ball bearing marble
+pachinko steel ball
+ball ice
+ball of fluff
+ball of wax
+ball of mud
+ball of snow
+ball of rubber bands
+ball of lint
+ball of fur
+ball of gas
+ball of plasma
+ball of flame
+ball of rice
+ball of cheese
+ball of butter
+ball of cotton
+ball of hair
+ball of dust
+ball of slime
+ball of putty
+ball of cookie dough
+ball of pizza dough
+Premier Ball
+Safari Ball
+Quick Ball
+Dusk Ball
+Timer Ball
+Nest Ball
+Repeat Ball
+Luxury Ball
+Heal Ball
+Dive Ball
+Love Ball
+Friend Ball
+Heavy Ball pokemon
+Level Ball
+Lure Ball
+Beast Ball
+Cherish Ball
+Dream Ball
+Park Ball
+Sport Ball
+eyeball candy|gummy eyeball
+glass ornament ball
+mercury glass ball
+kugel ornament
+mistletoe ball
+flower ball|pomander ball
+hydrangea ball
+boxwood sphere
+moss sphere
+kokedama
+bath fizzer
+jawbreaker ball
+globe
+marble run ball
+bagatelle steel ball
+air hockey ball
+arcade basketball|mini arcade basketball
+ring toss ball
+pendulum ball|pendulum bob
+fishing float ball|bobber
+net float
+fender ball
+ball pool ball
+play pit ball
+soft play ball
+sensory light ball
+massage roller ball
+magic ball
+mystery ball
+oracle ball
+fortune teller ball
+witchs ball
+fairy orb
+moon ball lamp
+levitating globe
+gyroscope ball
+gyro ball toy
+Sphero
+BB-8 toy ball
+robot ball
+smart ball

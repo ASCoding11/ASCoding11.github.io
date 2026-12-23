@@ -115,6 +115,331 @@ lancelot
 [deep]
 
 [add]
+big shot|bigshot
+Free kick shot
+Layup shot
+Dunk shot
+Hail Mary shot
+Buzzer beater shot
+Warning shot
+Starting shot
+Allergy shot
+Measles shot
+Covid shot
+Espresso shot
+Tequila shot
+Wheatgrass shot
+Ginger shot
+Energy shot
+Establishing shot
+Dolly shot
+Aerial shot
+Pan shot
+Crane shot
+Glamour shot
+Beauty shot
+Money spot
+Commercial spot
+Ad spot
+TV spot
+Radio spot
+Vacation spot
+Holiday spot
+Tourist spot
+Picnic spot
+Penalty spot
+Leopard spot
+Liver spot
+Age spot
+Blood spot
+Wet spot
+X marks the spot
+Johnny on the spot
+Top spot
+Shady spot
+Sunny spot
+Surf spot
+Hunting spot
+Trouble spot
+Rough spot
+Bean pot
+Jelly pot
+Yogurt pot
+Herb pot
+Terracotta pot
+Hanging pot
+Chili pot
+Curry pot
+Pasta pot
+Rice pot
+Cast iron pot
+Copper pot
+Iron pot
+Steel pot
+Neti pot
+Moka pot
+Seed pot
+Lip gloss pot
+Cream pot
+Poker pot
+Prize pot
+Pension pot
+Savings pot
+Money pot
+Crab pot
+Eel pot
+Fish pot
+Potpourri pot
+Garden pot
+Seedling pot
+Nursery pot
+Peat pot
+Red dot
+Blue dot
+Pale blue dot
+Black dot
+White dot
+Green dot
+Yellow dot
+Pink dot
+Purple dot
+Orange dot
+Dot to dot
+Bindi dot
+Ben Day dot
+Laser dot
+Decimal dot
+Car lot
+Back lot
+Studio lot
+Tree lot
+Christmas tree lot
+Dirt lot
+Corner lot
+Gravel lot
+Lot's wife|lots wife
+Thanks a lot
+Quite a lot
+Cast your lot
+Throw in your lot
+Draw lots
+Garden knot
+Hair knot
+Muscle knot
+Stomach knot
+Tummy knot
+Bun knot
+Clove hitch
+Cat's paw knot
+Monkey's fist knot|monkeys fist knot
+Turk's head knot|turks head knot
+Prusik knot
+Trucker's hitch
+Fisherman's knot|fishermans knot
+Surgeon's knot|surgeons knot
+Thief knot
+Carrick bend knot
+Sheepshank knot
+Double knot
+Triple knot
+Running knot
+Hangman knot
+Lover's knot|lovers knot
+True lover's knot
+Pretzel knot
+Shoelace knot
+Tie knot
+Wood knot
+Pine knot
+Must not
+Should not
+Could not
+Would not
+Do not
+Does not
+Did not
+Need not
+Dare not
+Shall not
+Will not
+Is not
+Are not
+Was not
+Were not
+Might not
+Or not
+If not
+Whether or not
+Certainly not
+Absolutely not
+Of course not
+Hopefully not
+Probably not
+Better not
+Rather not
+Kitchen robot
+Toy robot
+Giant robot
+Killer robot
+Battle robot
+Vegetable plot
+Allotment plot
+Cemetery plot
+Data plot
+Scatter plot
+Box plot
+Line plot
+Dot plot
+Bar plot
+Contour plot
+Surface plot
+Polar plot
+Stem and leaf plot
+Residual plot
+Q Q plot
+Sinister plot
+Evil plot
+Secret plot
+Assassination plot
+Murder plot
+Bomb plot
+Rye House Plot
+Babington Plot
+Popish Plot
+Thicken the plot|the plot thickens
+Lose the plot
+Fast trot
+Slow trot
+Sitting trot
+Rising trot
+Posting trot
+Extended trot
+Collected trot
+Working trot
+Army cot
+Folding cot
+Jack squat
+Racing yacht
+Royal yacht
+Luxury yacht
+Steam yacht
+Ice yacht
+Land yacht
+Charter yacht
+Picowatt
+Petawatt
+Femtowatt
+Guess what
+And what
+Or what
+You know what
+Now what
+Say what
+Know what
+No matter what
+Used car lot
+Vacant lot
+Empty lot
+Fondue pot
+Paint pot
+Mustard pot
+Pressure pot
+Clay pot
+Cooking pot
+Soup pot
+Kitty pot
+Bright spot
+Dark spot
+Tight spot
+Weak spot
+Sore spot
+Low spot
+Black spot
+Grease spot
+Rust spot
+Bald spot
+Parking spot
+Camping spot
+Fishing spot
+Hiding spot
+Dot dot dot
+Full stop dot
+Hook shot
+Bank shot
+Parting shot
+Booster shot
+Tetanus shot
+Vaccine shot
+Money shot
+Group shot
+Action shot
+Tracking shot
+Close up shot
+Wide shot
+Grape shot
+Bird shot
+Chip shot
+Lob shot
+Free throw shot
+Three point shot
+Penalty shot
+Overhead shot
+Tiny tot
+Clove hitch knot
+Figure of eight knot
+Sheet bend knot
+Overhand knot
+Bowline knot
+Love knot
+Celtic knot
+Hangman's knot
+Windsor knot
+Half windsor knot
+Tie the knot
+Garden plot
+Burial plot
+Grave plot
+Gunpowder plot
+Story plot
+Main plot
+Cobot
+Microbot
+Killbot
+Battlebot
+Webbot
+Spambot
+Jog trot
+Mail slot
+Coin slot
+Card slot
+Expansion slot
+Root rot
+Brown rot
+Wet rot
+Foot rot
+Heart rot
+Baby cot
+Camp cot
+Travel cot
+Fly swat
+Gigayacht
+Megayacht
+Sailing yacht
+Motor yacht
+Not a lot
+Have got
+Has got
+Shalott|lady of shalott
+Huguenot
+Gavot
+Cocotte
+En cocotte
+What's what|whats what
+So what
+James Watt
+Angkor Wat
+Dicot
+Eudicot
 # ---- more spellings for answers the list already has
 kumquat|cumquat
 polka dot|polkadot|polka dots
@@ -131,7 +456,6 @@ red hot|redhot
 white hot
 piping hot
 # ---- shot, lot, pot, spot, knot, slot, trot, rot, tot, bot, clot
-big shot|bigshot
 flu shot
 jump shot
 slap shot|slapshot
@@ -178,6 +502,191 @@ monoglot
 terawatt
 superyacht|super yacht
 Lancelot|sir lancelot
+taikonaut
+cybernaut
+internaut
+psychonaut
+spationaut
+vyomanaut
+hydronaut
+afronaut
+gastronaut
+wyandotte
+cachalot
+bloodknot
+chocolate pot
+sugar pot
+ceramic pot
+brass pot
+silver pot
+gold pot
+salt pot
+mint pot
+basil pot
+tomato pot
+noodle pot
+dumpling pot
+mini pot
+tiny pot
+big pot
+huge pot
+giant pot
+pirate pot
+treasure pot
+tip pot
+charity pot
+office pot
+team pot
+family pot
+lottery pot
+smudge pot
+glitter pot
+coal pot
+camp pot
+sprout pot
+compost pot
+window pot
+balcony pot
+pitch pot
+paint spot
+ink spot
+oil spot
+coffee spot
+tea spot
+wine spot
+juice spot
+water spot
+snow spot
+surfing spot
+date spot
+dinner spot
+lunch spot
+brunch spot
+party spot
+hangout spot
+chill spot
+quiet spot
+secret spot
+favorite spot
+lucky spot
+happy spot
+second spot
+third spot
+prime spot
+perfect spot
+choice spot
+nice spot
+cozy spot
+windy spot
+cold spot
+warm spot
+dry spot
+cheetah spot
+ladybug spot
+dalmatian spot
+acne spot
+pimple spot
+pitch shot
+tee shot
+drive shot
+approach shot
+bunker shot
+slice shot
+smash shot
+volley shot
+passing shot
+pull shot
+wrist shot
+power shot
+chance shot
+lucky shot
+vitamin shot
+protein shot
+lemon shot
+insulin shot
+glucose shot
+gray dot
+brown dot
+gold dot
+silver dot
+center dot
+middle dot
+tiny dot
+little dot
+big dot
+sailor knot
+shoe knot
+rope knot
+string knot
+fishing knot
+pumpkin lot
+whole lot
+side plot
+memory slot
+key slot
+ad slot
+tv slot
+radio slot
+speaking slot
+guest slot
+starting slot
+top slot
+open slot
+free slot
+empty slot
+landing slot
+tooth rot
+crown rot
+stem rot
+bud rot
+fruit rot
+soft rot
+black rot
+white rot
+hospital cot
+twitter bot
+discord bot
+music bot
+trading bot
+help bot
+news bot
+game bot
+party yacht
+goblet squat
+sumo squat
+jump squat
+front squat
+back squat
+split squat
+pistol squat
+air squat
+box squat
+wall squat
+deep squat
+Western blot
+Southern blot
+Northern blot
+Figure eight knot
+Brain rot
+Believe it or not
+Ready or not
+Like it or not
+On the dot
+Join the dots
+Connect the dots
+Hit the spot
+Give it a shot
+Call the shots
+Take a shot
+Best shot
+Worth a shot
+Last shot
+First shot
+Wat Arun
+Wat Pho
+Wat Phra Kaew
+Laugh a lot
+Hatch a plot
 
 [drop]
 # Data answers that do not end in the sound of "hot".

@@ -21,6 +21,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Puzzle from the Lichess puzzle database (public domain).': 'Problema de la base de problemas de Lichess (dominio público).',
   'Next daily puzzle in {t}': 'Próximo problema diario en {t}', 'Promote to': 'Coronar como',
   'Spotless': 'Impecable', '1 slip': '1 desliz', '2 slips': '2 deslices', '{n} slips': '{n} deslices', '3 or more': '3 o más', 'Not solved': 'Sin resolver', 'Not today': 'Hoy no',
+  'Spotless!': '¡Impecable!', 'Solved': 'Resuelto', 'Solution shown': 'Solución vista', 'Rating': 'Puntuación',
   'Daily results': 'Resultados diarios', 'Solved %': '% resueltos', 'Practice rating {r} · best {b} · {n} puzzles': 'Puntuación de práctica {r} · mejor {b} · {n} problemas',
   'Monday': 'Lunes', 'Tuesday': 'Martes', 'Wednesday': 'Miércoles', 'Thursday': 'Jueves', 'Friday': 'Viernes', 'Saturday': 'Sábado', 'Sunday': 'Domingo',
   'easiest': 'el más fácil', 'easy': 'fácil', 'medium': 'medio', 'tricky': 'difícil', 'hard': 'muy difícil', 'hardest': 'el más difícil',

@@ -11,7 +11,7 @@ Putterby (Back Room), online mini golf for 1 to 8 players in a toy-town garden (
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/putterby/`: `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/putterby/`: `index.html`, `garden.js` (all the drawing: the course, what moves on it, the ball and the toy town round it; built with `../chromaflage/shapes.js`), `preview.jpg`
 - Docs: the bullet for `e63334287a3deaa3/putterby/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/putterby/"` with `data-invite="qg"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/putterby.jpg`.

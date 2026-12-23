@@ -1,5 +1,5 @@
 /*
- * Hemlock: bots and animals.
+ * Hunger Trials: bots and animals.
  *
  * A bot is an ordinary character driven by this file instead of a keyboard: each step it fills in the same input
  * object a player does (HK.newInput), so it obeys every rule a player does (stamina, windups, blocks, hunger).
@@ -45,10 +45,23 @@
     if (seen) k[e.i] = 1;
     return seen;
   }
+  // How gently a bot goes: 0 from Normal up, 1 for the easiest. It hits people (not other bots or animals) softer
+  // (blocking it takes less breath, too), swings less often, guards less, holds its blows for a moment when they are out
+  // of breath rather than pouncing, and starts fewer fights with people from afar.
+  AI.gentle = c => c.ai && c.ai.skill != null ? clamp((HK.EASY_BELOW - c.ai.skill) / 0.1, 0, 1) : 0;
+  AI.softer = (c, o) => o.isChar && !o.ai ? 1 - 0.36 * AI.gentle(c) : 1;
+  // (and leaves someone be who is getting going in the first minute, or has a fight on their hands or has just had one,
+  // unless they come right up or have just struck it)
+  function letBe(c, o, d, t) {
+    if (o.ai || !o.isChar || !(AI.gentle(c) > 0) || (c.lastHitBy === o.id && HK.now() - c.lastHitT < 8000)) return false;
+    if (d > 3.5 && (t < 60 || (o.lastHitBy !== c.id && HK.now() - o.lastHitT < 15000))) return true;
+    if (d > 2.5) for (const p of HK.Match.chars) if (p !== c && p.alive && p.ai && p.ai.target === o && p.ai.state === 'fight' && dist2(p, o) < 6) return true;
+    return false;
+  }
   AI.initBot = function (c, skill) {
     c.ai = { skill: skill == null ? 0.25 + Math.random() * 0.65 : skill, state: 'roam', think: Math.random() * 0.3, target: null, gx: 0, gz: 0, hasGoal: false, item: null, pickT: 0,
       strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
-      fleeT: 0, rush: Math.random() < 0.42, greed: Math.random(), drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false };
+      fleeT: 0, rush: Math.random() < 0.22, greed: Math.random(), drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false };
   };
   function bestSlot(c) {
     let best = -1, br = 0;
@@ -125,6 +138,7 @@
       if (o === c || !o.alive || !o.present) continue;
       const d = dist2(c, o);
       if (d >= td) continue;
+      if (letBe(c, o, d, t)) continue;
       const how = o === ai.target ? (d < (o.concealed ? 9 : 45) ? 1 : 0) : see(c, o, night);
       if (how) { td = d; tgt = o; heard = how === 2; }
     }
@@ -142,6 +156,7 @@
       ai.state = 'search'; ai.searchT = t + 5 + Math.random() * 4; ai.lookYaw = Math.atan2(lost.pos.x - c.pos.x, lost.pos.z - c.pos.z);
     }
     ai.target = tgt;
+    if (tgt && tgt.isChar && ai.state === 'fight') ai.foughtAt = t;
     if (heard && tgt.isLocal && !HK.heardTold) { HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
     const myR = Math.max(rankOf(c.item), bestRank(c));
     const zone = M.zone || M.zoneAt(Math.max(0, t));
@@ -163,7 +178,10 @@
     // says otherwise, or someone climbs up after me
     if (ai.state === 'tree' || ai.state === 'perch' || ai.state === 'down') {
       const tr = ai.tree, leave = c.inFog || dz0 > zone.r - Math.min(5, zone.r * 0.2) || mustMove || !tr || treeHot(c, tr, t);
-      if (ai.state === 'tree' && (leave || t - ai.treeAt > 10 || (ai.treeWhy === 'after' && !onTree(ai.quarry, tr)))) { ai.state = c.climb ? 'down' : 'roam'; ai.hasGoal = false; return; }
+      if (ai.state === 'tree' && (leave || t - ai.treeAt > 10 || (ai.treeWhy === 'after' && !onTree(ai.quarry, tr)))) {
+        // (and no other tree for a while: it stood at the foot of one going back and forth between "up" and "never mind")
+        ai.state = c.climb ? 'down' : 'roam'; ai.hasGoal = false; ai.treeCd = t + 12; return;
+      }
       if (ai.state === 'perch') {
         // something below that would have me the moment I touch the ground: anything still after me, a boar close
         // by, wolves within the distance they would smell me at (hounds on the hunt from much further)
@@ -225,7 +243,8 @@
     // don't follow anyone out into the fog
     if (tgt && Math.hypot(tgt.pos.x - zone.x, tgt.pos.z - zone.z) > zone.r - 2 && td > 3) { ai.target = tgt = null; td = 1e9; }
     // a pack (or a boar) on my heels and a tree close by: up it, out of their reach
-    if (!c.climb && c.grounded && !c.onPlat && c.stamina > 22 && t > 5) {
+    const treeOk = !mustMove && !(t < ai.treeCd);
+    if (treeOk && !c.climb && c.grounded && !c.onPlat && c.stamina > 22 && t > 5) {
       let n = 0, boar = false;
       for (const a of M.animals) {
         if (!a.alive || !a.ai || a.ai.target !== c || a.kind === 'deer' || dist2(c, a) > 20) continue;
@@ -235,7 +254,7 @@
       }
       if (n >= 2 || (n === 1 && (myR < 3 || c.hp < 55 || (boar && myR < 4)))) {
         const tr = W.nearestTree(c.pos.x, c.pos.z, n >= 2 ? 14 : 9);
-        if (tr && tr.perchY - tr.y > 2 && !HK.Arena.unsafe(tr.x, tr.z, t, 3) && Math.hypot(tr.x - zone.x, tr.z - zone.z) < zone.r - 6) {
+        if (tr && tr.perchY - tr.y > 2 && !treeHot(c, tr, t) && Math.hypot(tr.x - zone.x, tr.z - zone.z) < zone.r - 6) {
           ai.state = 'tree'; ai.tree = tr; ai.treeAt = t; ai.treeWhy = 'pack'; ai.item = null; ai.hasGoal = false; return;
         }
       }
@@ -267,6 +286,14 @@
       }
       if (ai.state === 'scatter' && t < 45 && (!tgt || td > 6)) return;
     }
+    // armed, and not one of those who fight over the middle: away from it for now, to see what else the forest has
+    if (t < 25 && myR >= 2 && !ai.rush && !ai.fled && (!tgt || td > 5)) {
+      ai.fled = true;
+      const a = Math.atan2(c.pos.z, c.pos.x) + (Math.random() - 0.5) * 1.2, d = 90 + Math.random() * 90;
+      ai.gx = Math.cos(a) * d; ai.gz = Math.sin(a) * d; ai.hasGoal = true; ai.state = 'scatter'; ai.item = null; ai.fleeT = 0;
+      return;
+    }
+    if (myR >= 2 && ai.state === 'scatter' && ai.hasGoal && t < 40 && (!tgt || td > 5)) return;
     // someone up a tree, out of reach of a blade: a bow still reaches them; otherwise go up after them if I'm the
     // better armed and fit for it, or leave them be (they come down sooner or later)
     if (tgt && tgt.isChar && td < 25 && !c.climb && !perchOf(c)) {
@@ -274,7 +301,7 @@
       if (tt) {
         const bow = c.arrowsN > 0 ? c.belt.findIndex(s => s && s.type === 'bow') : -1;
         if (bow >= 0) { if (c.sel !== bow && c.act.type === 'idle') c.select(bow); ai.state = 'fight'; return; }
-        if (c.hp > 40 && c.stamina > 30 && myR >= Math.max(2, rankOf(tgt.item)) && tt.perchY - tt.y > 2 && !HK.Arena.unsafe(tt.x, tt.z, t, 3)) {
+        if (treeOk && c.hp > 40 && c.stamina > 30 && myR >= Math.max(2, rankOf(tgt.item)) && tt.perchY - tt.y > 2 && !treeHot(c, tt, t)) {
           ai.state = 'tree'; ai.tree = tt; ai.treeAt = t; ai.treeWhy = 'after'; ai.quarry = tgt; ai.item = null; ai.hasGoal = false; return;
         }
         ai.target = tgt = null; td = 1e9;
@@ -283,7 +310,8 @@
     }
     if (tgt) {
       const tr = tgt.isChar ? rankOf(tgt.item) : 3;
-      const scared = (myR < 2 && tgt.isAnimal) || (myR === 0 && tr >= 2) || (c.hp < 34 && tgt.hp > c.hp + 12) || (tgt.isChar && tr - myR >= 3 && tgt.hp >= c.hp) || (c.hp < 48 && tgt.isChar && tgt.hp > 70 && !hasType(c, 'bandage') && td > 5);
+      const two = tgt.isChar && M.aliveCount() < 3;            // (the last two don't run from each other for being hurt)
+      const scared = (myR < 2 && tgt.isAnimal) || (myR === 0 && tr >= 2) || (c.hp < 34 && tgt.hp > c.hp + 12 && !two) || (tgt.isChar && tr - myR >= 3 && tgt.hp >= c.hp) || (c.hp < 48 && tgt.isChar && tgt.hp > 70 && !hasType(c, 'bandage') && td > 5 && !two);
       if (scared && td < 24 && td > 2.6) {
         // hurt, with a thick bush close by and not toward them: into it and keep still, rather than run (only worth it
         // with a few steps' start, and not every time)
@@ -299,8 +327,11 @@
       // otherwise only what is close (and bare hands only fight back)
       const late = zone.r < 130;
       // (in the scramble at the start, the empty-handed running off are let go: there is gear to grab)
-      const engage = tgt.isAnimal ? 8 : myR >= 2 ? (late ? 28 : t < 40 ? (tr >= 2 ? 28 : 12) : c.hp >= 55 ? 17 : 9) : 4.5;
-      if (td < engage || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || t < 40 || c.hp >= 55))) { ai.state = 'fight'; return; }
+      // (and for the first 40 seconds most only fight whoever is in their way, so the match isn't half over by then)
+      // (and after a minute without a fight, someone further off will do, or the middle of the match goes quiet)
+      const quiet = t > 60 && t - (ai.foughtAt || 0) > (two ? 45 : c.hp >= 55 ? 60 : 110);
+      const engage = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? (tr >= 2 && ai.rush ? 20 : 5.5) : c.hp >= 55 ? 17 : 9) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1);
+      if (td < (scared ? Math.min(9, engage) : engage) || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || c.hp >= 55))) { ai.state = 'fight'; return; }
     }
     if (ai.state === 'flee' && ai.fleeT > 0) return;
     // quiet moment: patch up, eat, sleep
@@ -308,7 +339,7 @@
       if (tend(c)) return;
       if (night && c.rest < 38 && !tgt && c.grounded && t > 30 && !mustMove && (zone.nextIn > 70 || dz1 < zone.nr - 12)) {
         // safer up a tree, out of the wolves' reach, if there is one near
-        const tr = !c.onPlat && c.stamina > 30 && M.aliveCount() > 3 && W.nearestTree(c.pos.x, c.pos.z, 22);
+        const tr = treeOk && !c.onPlat && c.stamina > 30 && M.aliveCount() > 3 && W.nearestTree(c.pos.x, c.pos.z, 22);
         if (tr && tr.perchY - tr.y > 2 && !HK.Arena.unsafe(tr.x, tr.z, t, 4)) { ai.state = 'tree'; ai.tree = tr; ai.treeAt = t; ai.treeWhy = 'sleep'; ai.item = null; ai.hasGoal = false; return; }
         // or inside a thick bush, out of sight of anyone passing
         const b = W.bushNear(c.pos.x, c.pos.z, 18, W.HIDE_S);
@@ -324,12 +355,16 @@
     const gift = HK.Arena.gift(c.pos.x, c.pos.z, t, 30);
     if (gift && c.hp > 50 && !c.poison && c.hunger > 25 && ai.greed > 0.25 && Math.hypot(gift.x - zone.nx, gift.z - zone.nz) < zone.nr - 6) {
       const d = Math.hypot(gift.x - c.pos.x, gift.z - c.pos.z), down = t >= gift.ts + 0.6;
-      if (d < 70 + 70 * ai.greed && d > (down ? 13 : 5.6)) {
+      if (d < 70 + 70 * ai.greed && d > (down ? 13 : 8.2)) {
         const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x);
         ai.gx = gift.x + Math.cos(a) * (down ? 3 : 5.2); ai.gz = gift.z + Math.sin(a) * (down ? 3 : 5.2);
-        ai.hasGoal = true; ai.state = 'drop'; ai.item = null; return;
+        ai.hasGoal = true; ai.state = 'drop'; ai.wait = false; ai.item = null; return;
       }
-      if (!down && d <= 5.6) { ai.state = 'drop'; ai.hasGoal = false; ai.item = null; return; }
+      // (waiting for it: slowly round where it will land, rather than stood there)
+      if (!down && d <= 8.2) {
+        if (!ai.hasGoal || !ai.wait) { const a = Math.atan2(c.pos.z - gift.z, c.pos.x - gift.x) + ai.strafe * 0.8; ai.gx = gift.x + Math.cos(a) * 5.4; ai.gz = gift.z + Math.sin(a) * 5.4; ai.hasGoal = true; }
+        ai.state = 'drop'; ai.wait = true; ai.item = null; return;
+      }
     }
     // something worth picking up? (never outside the wall, or where the wall is about to be)
     const hungry = c.hunger < 48, range = t < 25 ? (ai.rush ? 46 : 15) : (hungry ? 90 : 30);
@@ -346,14 +381,30 @@
     ai.item = bi;
     if (bi) { ai.state = 'loot'; return; }
     if (ai.state !== 'roam' || !ai.hasGoal || Math.hypot(ai.gx - c.pos.x, ai.gz - c.pos.z) < 4) {
-      ai.state = 'roam';
+      ai.state = 'roam'; ai.hasGoal = false;
+      // no fight for a while: go by the signs people leave (smoke, tracks, a call), which bring you to within a few
+      // tens of metres of one of the three nearest, not to them. It keeps the middle of the match from going quiet, and
+      // the last two or three from walking past each other for minutes.
+      let sign = null;
+      const last = M.aliveCount() <= 3;
+      if (t > 60 && t - (ai.foughtAt || 0) > (last ? 45 : c.hp >= 55 ? 45 : 90)) {
+        const near = M.chars.filter(o => o !== c && o.alive && o.present && !o.concealed && (o.ai || !AI.gentle(c) || M.aliveCount() < 3)).sort((p, q) => dist2(c, p) - dist2(c, q));
+        sign = near[Math.floor(Math.random() * Math.min(3, near.length))] || null;
+      }
       for (let k = 0; k < 8; k++) {
         let gx, gz;
-        if (Math.random() < 0.5 && W.caches.length) { const cc = W.caches[Math.floor(Math.random() * W.caches.length)]; gx = cc.x; gz = cc.z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) > 170) continue; }
+        if (sign && k < 5) { const a = Math.random() * 6.283, d = Math.random() * 26; gx = sign.pos.x + Math.cos(a) * d; gz = sign.pos.z + Math.sin(a) * d; }
+        else if (Math.random() < 0.5 && W.caches.length) { const cc = W.caches[Math.floor(Math.random() * W.caches.length)]; gx = cc.x; gz = cc.z; if (Math.hypot(gx - c.pos.x, gz - c.pos.z) > 170) continue; }
         else { const a = Math.random() * 6.283, d = 35 + Math.random() * 80; gx = c.pos.x + Math.cos(a) * d; gz = c.pos.z + Math.sin(a) * d; }
         if (Math.hypot(gx - zone.nx, gz - zone.nz) > zone.nr * 0.85 || W.h(gx, gz) < 0.4 || Math.hypot(gx, gz) > 285 || HK.Arena.unsafe(gx, gz, t, 10)) continue;
         ai.gx = gx; ai.gz = gz; ai.hasGoal = true;
         break;
+      }
+      // no luck (a small ring, water, dangers all round): some way in from here toward the middle, rather than stand about
+      if (!ai.hasGoal) {
+        const f = 0.25 + Math.random() * 0.5, a = Math.random() * 6.283, d = Math.random() * Math.min(18, zone.nr * 0.4);
+        const gx = c.pos.x + (zone.nx - c.pos.x) * f + Math.cos(a) * d, gz = c.pos.z + (zone.nz - c.pos.z) * f + Math.sin(a) * d;
+        if (!HK.Arena.unsafe(gx, gz, t, 3)) { ai.gx = gx; ai.gz = gz; ai.hasGoal = true; }
       }
     }
   }
@@ -419,7 +470,7 @@
       const high = o.isChar && !!perchOf(o);
       if (c.arrowsN > 0 && (d > 6.5 || high)) {
         loose(c, o, dt);
-        if (high) inp.mz = d < 5 ? -1 : 0;
+        if (high) { inp.mz = d < 5 ? -1 : 0; inp.mx = ai.strafe * 0.4; }      // (moving round for a clear line past the trunk)
         else if (d > 45) { inp.mz = 1; } else inp.mx = ai.strafe * 0.35;
         ai.strafeT -= dt; if (ai.strafeT <= 0) { ai.strafe = -ai.strafe; ai.strafeT = 1 + Math.random() * 2; }
         return;
@@ -442,7 +493,7 @@
       ai.throwCd = 1.5 + Math.random() * 2.5;
       let spare = false;
       for (let i = 0; i < 4; i++) { const s = c.belt[i]; if (i !== c.sel && s && s.type !== 'bow' && HK.ITEMS[s.type] && HK.ITEMS[s.type].kind === 'weapon') spare = true; }
-      if ((spare || o.hp < 30) && Math.random() < 0.2 + 0.45 * ai.skill && W.clear(c.eye, o.eye, 0)) { inp.throwIt = true; return; }
+      if ((spare || o.hp < 30) && Math.random() < (0.2 + 0.45 * ai.skill) * (1 - 0.6 * (o.ai ? 0 : AI.gentle(c))) && W.clear(c.eye, o.eye, 0)) { inp.throwIt = true; return; }
     }
     const reach = REACH[cls] || 0.8, oa = o.act;
     // ---- defence: see a swing coming, and decide once per swing what to do about it ----
@@ -450,7 +501,7 @@
       Math.abs(HK.angDiff(Math.atan2(-dx, -dz), o.yaw)) < 0.9) {
       ai.seenSeq = oa.seq;
       const committed = c.act.type === 'attack' && c.act.t > c.act.w * 0.85;
-      const roll = Math.random(), pBlock = 0.22 + 0.62 * ai.skill;
+      const roll = Math.random(), pBlock = (0.22 + 0.62 * ai.skill) * (1 - 0.35 * AI.gentle(c));
       if (!committed && roll < pBlock) {
         const hitIn = Math.max(0, oa.w + oa.r * 0.5 - oa.t);
         const parry = Math.random() < 0.12 + 0.5 * ai.skill;
@@ -477,6 +528,7 @@
     ai.strafeT -= dt;
     if (ai.strafeT <= 0) { if (Math.random() < 0.6) ai.strafe = -ai.strafe; ai.strafeT = 0.7 + Math.random() * 1.5; }
     if (ai.backT > 0) { ai.backT -= dt; inp.mz = -1; inp.mx = ai.strafe * 0.4; }
+    else if (d > 6 && !perchOf(c)) { travel(c, o.pos.x, o.pos.z, dt, false); inp.sprint = d > 8 && c.stamina > 35; }      // (round whatever is in the way)
     else if (d > ideal + 0.45) { inp.mz = 1; inp.sprint = d > 8 && c.stamina > 35; }
     else if (d < ideal * 0.5) inp.mz = -0.8;
     else { inp.mx = ai.strafe * 0.85; inp.mz = d > ideal ? 0.5 : -0.15; }
@@ -487,7 +539,8 @@
     const oReach = o.isChar ? (REACH[Rig.clsOf(o.item)] || 0.8) : 1.4;
     if (!ai.breath && c.stamina < 12 && c.act.type !== 'attack') { ai.breath = true; ai.breathTo = 22 + Math.random() * 22; }
     if (ai.breath && c.stamina >= Math.min(ai.breathTo, c.maxStamina() - 4)) ai.breath = false;
-    const oWinded = o.isChar && o.stamina < 12;
+    const ez = o.isChar && !o.ai ? AI.gentle(c) : 0, oWinded = o.isChar && o.stamina < 12 && ez < 0.3;
+    if (ez > 0.3 && o.stamina < 14 && !(ai.clock < ai.easeCd)) { ai.easeTo = ai.clock + 1.2 + 1.3 * ez; ai.easeCd = ai.easeTo + 3; }      // (gentle: see AI.gentle)
     if (ai.breath) {
       inp.sprint = false;
       if (!oWinded || oa.type === 'attack') { inp.mz = -1; inp.mx = 0; if (d < 3.2) inp.block = true; }
@@ -497,11 +550,11 @@
     // ---- attack ----
     ai.atkCd -= dt;
     const open = o.isChar && (oa.type === 'recoil' || oa.type === 'stagger' || oa.type === 'flinch' || (oa.type === 'attack' && oa.t > oa.w + oa.r));
-    if (!inp.block && !ai.breath && d < reach + 0.3 && c.stamina > 18 && (ai.atkCd <= 0 || (open && ai.atkCd < 0.5))) {
+    if (!inp.block && !ai.breath && !(ez > 0.3 && ai.clock < ai.easeTo) && d < reach + 0.3 && c.stamina > 18 && (ai.atkCd <= 0 || (open && ai.atkCd < 0.5 && !(ez > 0 && ai.atkCd > 0.5 * (1 - ez))))) {
       if (c.act.type === 'idle' || c.act.type === 'attack') {
         const guarded = o.isChar && oa.type === 'guard';
         if ((guarded && Math.random() < 0.4) || (open && Math.random() < 0.3)) inp.heavy = true; else inp.attack = true;
-        ai.atkCd = (0.25 + Math.random() * 0.95) * (1.55 - ai.skill * 0.75);
+        ai.atkCd = (0.25 + Math.random() * 0.95) * (1.55 - ai.skill * 0.75) * (1 + 0.65 * ez);
       }
     }
   }
@@ -615,7 +668,7 @@
     } else if (ai.state === 'search' && !ai.hasGoal) {
       inp.yaw = ai.lookYaw + Math.sin(ai.clock * 0.8) * 1.2;          // stood where they were last seen, looking about
     } else if (ai.hasGoal) {
-      if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter' || ai.state === 'drop') < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; }
+      if (travel(c, ai.gx, ai.gz, dt, ai.state === 'zone' || ai.state === 'scatter' || (ai.state === 'drop' && !ai.wait)) < (ai.hzIn && ai.gNear || 2.5)) { ai.hasGoal = false; inp.mz = 0; if (ai.state === 'scatter') ai.state = 'roam'; }
     }
   };
 
@@ -709,6 +762,7 @@
     else { moveAnimal(a, Math.atan2(ai.gx - a.pos.x, ai.gz - a.pos.z), speed, dt); a.headLow = HK.damp(a.headLow, 0, 3, dt); }
   }
   function bite(a, tg, dmg, heavy) {
+    if (tg.isLocal && HK.Match.mode === 'solo' && HK.settings.bots === 'easy') dmg *= 0.7;      // Easy goes for the animals too
     a.biteSeq++;
     const cl = { aid: a.id, tid: tg.id, seq: 'b' + a.biteSeq, kind: 'bite', w: a.kind, dmg, heavy: heavy ? 1 : 0, part: 'torso', px: tg.J.chest.x, py: tg.J.chest.y - 0.2, pz: tg.J.chest.z,
       dx: Math.sin(a.yaw), dy: 0.2, dz: Math.cos(a.yaw), ax: a.pos.x, az: a.pos.z, th: HK.now(), cost: heavy ? 30 : 12 };

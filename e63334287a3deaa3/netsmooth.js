@@ -52,7 +52,10 @@
     if (this.last !== null) {
       // how far behind the newest update was just before this one landed, measured on the sender's clock
       var w = (now - this.off) - this.last;
-      if (w >= 0 && w < 5000) { this.waits.push(w); if (this.waits.length > this.keep) this.waits.shift(); }
+      // Updates that land together (within 4 ms of the one before) are one late delivery, not several: only the first
+      // says how stale the picture had got. Until December 2026 each one counted, so after a single hiccup (a second
+      // with nothing, then thirty updates at once) everyone was shown up to 0.45 s in the past for the next few seconds.
+      if (w >= 0 && w < 5000 && now - this.lastAt > 4) { this.waits.push(w); if (this.waits.length > this.keep) this.waits.shift(); }
       if (this.waits.length >= 4) this.target = clamp(pct(this.waits, this.q) + this.margin, this.min, this.max);
     }
     this.last = ts; this.lastAt = now;

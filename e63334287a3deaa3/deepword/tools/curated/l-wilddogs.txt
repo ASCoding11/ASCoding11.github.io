@@ -81,6 +81,98 @@ crab eating fox
 [deep]
 
 [add]
+Northern kit fox
+San Clemente Island fox
+Santa Catalina Island fox
+Santa Cruz Island fox
+Cozumel fox
+Sacramento Valley red fox
+Caucasian wolf
+Central Asian wolf
+Indian gray wolf
+Persian wolf
+Iranian wolf
+Pakistan wolf
+Chinese wolf
+Korean wolf
+Honshu wolf
+Ezo wolf
+Fraser Island dingo|kgari dingo
+Alpine dingo
+Caucasian jackal
+Himalayan jackal
+Indochinese jackal
+Serengeti jackal
+Egyptian jackal
+Somali jackal
+Moroccan jackal
+Algerian wolf
+Atlas fox
+Barbary fox
+Nile fox
+Kashmir fox
+Montane red fox
+Cascade fox
+Newfoundland red fox
+Nova Scotia red fox
+Kodiak fox
+Pribilof Islands arctic fox|pribilof fox
+Commander Islands arctic fox|commander fox
+Iceland arctic fox|icelandic fox
+Greenland arctic fox
+Hokkaido red fox
+Korean red fox
+Mexican gray wolf
+Vancouver Island wolf
+Queen Charlotte Islands wolf|haida gwaii wolf
+Great Lakes wolf
+Algonquin wolf
+Northern Rocky Mountains wolf
+Banks Island wolf
+Ellesmere Island wolf
+Aenocyon
+Edward's wolf
+Beringian wolf
+Megafaunal wolf
+Mosbach wolf
+Xenocyon
+Etruscan wolf
+Eucyon
+Epicyon
+Borophagus|bone crushing dog
+Aelurodon
+Tomarctus
+Hesperocyon
+Leptocyon
+Cynarctus
+Protocyon
+Theriodictis
+Dusicyon
+Falkland wolf|warrah|antarctic wolf|falkland islands fox
+Sardinian dhole
+European dhole
+Cave fox
+Hagerman fox
+East African golden wolf
+West African golden wolf
+Tibetan red fox
+Indian desert fox
+Marble fox
+Asian golden jackal
+Sri Lankan golden jackal
+Mearns's coyote
+Mexican coyote
+Belize coyote
+Honduras coyote
+Salvador coyote
+Colima coyote
+Durango coyote
+Lower California coyote
+Mountain coyote
+Northern coyote
+Southeastern coyote
+Texas plains coyote
+Tiburon Island coyote
 # Other names people type.
 wolf|wolfe|she wolf
 coyote|song dog
@@ -115,6 +207,137 @@ Baffin Island wolf|baffin wolf
 corsac fox|corsac
 red fox|common fox
 golden jackal|common jackal
+Caspian Sea wolf
+Kamchatka wolf
+Carpathian wolf
+Dinaric wolf
+Scandinavian wolf
+Finnish wolf
+Polish wolf
+Balkan wolf
+Alpine wolf
+Irish wolf
+Scottish wolf
+British wolf
+Sea wolf
+Coastal wolf
+Mississippi Valley red wolf
+Austro-Hungarian wolf
+Spanish wolf
+Chanco wolf
+Pleistocene coyote
+San Pedro Martir coyote
+Lower Rio Grande coyote
+Peninsula coyote
+Ussuri dhole
+Indian dhole
+Tien Shan dhole
+Sumatran dhole
+Javan dhole
+Burmese dhole
+Chinese dhole
+San Miguel island fox
+Santa Rosa island fox
+San Nicolas island fox
+Bering Island arctic fox
+Mednyi Island arctic fox
+Platinum fox
+Sakhalin fox
+Kamchatka fox
+Anadyr fox
+Yakutsk fox
+Tobolsk fox
+Karaganka fox
+Steppe red fox
+Trans-Baikal fox
+Afghan red fox
+Hill fox
+Egyptian fox
+Cyprus fox
+Sardinian fox
+Iberian fox
+North Caucasian fox
+Trans-Caucasian montane fox
+Turkestan fox
+Ussuri fox
+Northern plains fox
+Labrador fox
+British Columbian fox
+Kenai Peninsula fox
+Northern Alaskan fox
+Desert kit fox
+Nevada kit fox
+Northern swift fox
+California gray fox
+Arizona gray fox
+Prairie gray fox
+Florida gray fox
+Eastern gray fox
+Townsend's gray fox
+Wisconsin gray fox
+Royal fox
+King fox
+Balochistan fox
+Andean wolf
+Maikong
+Ussuri raccoon dog
+Korean raccoon dog
+Chinese raccoon dog
+Delalande's fox
+Cape jackal
+East African black-backed jackal
+Sundevall's jackal
+Reed wolf
+Persian jackal
+Siamese jackal
+Mountain wolf
+Arno River dog
+Hare-eating coyote
+Trinil dog
+Merriam's dog
+Megacyon
+Mececyon
+Cynotherium
+Mesocyon
+Cynodesmus
+Enhydrocyon
+Sunkahetanka
+Philotrox
+Osbornodon
+Ectopocynus
+Paraenhydrocyon
+Caedocyon
+Archaeocyon
+Oxetocyon
+Otarocyon
+Rhizocyon
+Cynarctoides
+Phlaocyon
+Desmocyon
+Paracynarctus
+Metatomarctus
+Euoplocyon
+Psalidocyon
+Microtomarctus
+Protomarctus
+Tephrocyon
+Paratomarctus
+Carpocyon
+Protepicyon
+Cormocyon
+Nurocyon
+Prototocyon
+Metalopex
+Tweed wolf
+Pampas gray fox
+Indian plains wolf
+Iranian jackal
+Variegated wolf
+Rueppell's sand fox
+Hondo fox
+Burnt fox
+Brant fox
+Samson fox
 
 [drop]
 # A group name, not an animal.

@@ -13,12 +13,20 @@
 // (/trivium#tv-1234) is passed on as it is. Keep GO in step with the Back Room's cards when a game is added or renamed.
 (function () {
   var GO = ('2048 asteroid-run backroom backrooms backrooms-1v1 backrooms-1v1-4v4 backrooms-escape beatvault blackwade blitzline blockstorm boostball bunkfall ' +
-    'chromaflage chromeline coil daily deepword driftfall drop-zone ebbwork escapade fairwild fastbreak flipline flood-crew ' +
-    'glidepuck gridpop hotspot hunch hush-pools kerfuffle lanternhold leaf-sweep lokop lunge-line mainstream melon-merge nearword ' +
-    'ninefold sudoku odd-one-out overdrop puffer-party pulsebox putterby quizstream rampline rimshot ringout rollaway rumble-karts ' +
-    'sandspike shell-crackers showdown sketchy sky-duel slipstream spire stackfall stringwatch thereabouts tread-duel trivium tumble-trials turbo-trail ' +
-    'updraft windrow yardstick').split(' ');
+    'chromaflage chromeline coil daily deepword driftfall drop-zone ebbwork escapade fairwild fastbreak flipline flood-crew forkful ' +
+    'glidepuck gridpop halfsky hotspot hunch hush-pools kerfuffle lanternhold leaf-sweep lokop long-hunt longhunt lunge-line mainstream melon-merge nearword ' +
+    'ninefold sudoku odd-one-out overdrop pitchside poopdle puffer-party pulsebox putterby quizstream rampline rimshot ringout rollaway rumble-karts ' +
+    'sandspike shell-crackers showdown sketchy sky-duel slipstream smash-dudes spire stackfall stringwatch thereabouts tread-duel trivium tumble-trials turbo-trail ' +
+    'updraft windrow yardstick ' +
+    'scribble-live dark-splash slither-snake geometry-run tower-defense bed-battles tank-duel sumo-duel golf-tour props-vs-hunters putt-putt sloped battle-royale flip-rider').split(' ');
   var m = /^\/([A-Za-z0-9-]{1,40})\/?$/.exec(location.pathname), w = m && m[1].toLowerCase();
+  // Old names of renamed games go to their folder, so typed addresses people already know keep working. An old name that
+  // is the folder itself (kerfuffle, coil, sketchy…) is in GO already; the rest go here. Keep in step with OLD_NAMES in
+  // e63334287a3deaa3/gamesearch.js (the Back Room search), leaving out admin-only previews.
+  var OLD = { blackwade: 'hush-pools', pulsebox: 'beatvault', overdrop: 'rollaway', driftfall: 'drop-zone', chromeline: 'flipline' };
+  if (w && OLD[w]) w = OLD[w];
+  // Motion Lab, the owners' animation playground, has no card for the home page to open, so it goes straight there, settings and all.
+  if (w === 'motion-lab') { document.documentElement.style.visibility = 'hidden'; location.replace('/e63334287a3deaa3/motion-lab/' + location.search + location.hash); return; }
   if (w && GO.indexOf(w) >= 0) {
     document.documentElement.style.visibility = 'hidden';
     location.replace('/' + (/^#[a-z0-9-]{1,20}$/.test(location.hash) ? location.hash : '#play=' + w));
@@ -34,7 +42,7 @@
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/pages.css"> <!-- the home page's look, black like it (see README) -->
-<link rel="icon" href="/icons/app.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <style>
@@ -56,14 +64,14 @@
       <p class="intro">There's nothing at this address. It may have moved, or the link may have a typo in it.</p>
       <div class="nf-actions">
         <a class="btn primary" href="/">Go to the home page</a>
-        <a class="btn" href="/projects/">Games</a>
+        <a class="btn" href="/play/">Games</a>
         <a class="btn" href="/productivity/">Study tools</a>
         <a class="btn" href="/contact/">Report a broken link</a>
       </div>
     </header>
     <p class="nf-where" id="nfWhere" hidden>You asked for <code id="nfPath"></code></p>
   </main>
-  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a></footer>
+  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a></footer>
 </div>
 <script>
 // Show the address that wasn't found (as text, never as HTML), so it's easy to mention in a bug report.

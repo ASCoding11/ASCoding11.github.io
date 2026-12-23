@@ -6,15 +6,17 @@
 <script src="/e63334287a3deaa3/tread-duel/es.js"></script>
 <script src="/namefilter.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tread Duel</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Tank Duel</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/tread-duel/">
+<meta name="description" content="Tread Duel: A top-down tank duel on six hand-made arenas. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#141619">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Tread Duel: one canvas draws the arena, both tanks, the shells and every effect. The score bar along the top, the
+/* Tank Duel: one canvas draws the arena, both tanks, the shells and every effect. The score bar along the top, the
    menus, the touch controls and the results are HTML over it. */
 :root{
   --bg:#141619;
@@ -258,11 +260,12 @@ body.nopicks #tUse{display:none}
   --kb-backdrop:rgba(10,11,14,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:540px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="tread-duel" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="tread-duel" data-name="Tank Duel" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
 <div id="app">
-  <canvas id="cv" aria-label="Tread Duel: two tanks in a walled arena, seen from above"></canvas>
+  <canvas id="cv" aria-label="Tank Duel: two tanks in a walled arena, seen from above"></canvas>
 
   <div id="bar">
     <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room">‹ <span class="lbl">Back</span></a>
@@ -288,7 +291,7 @@ body.nopicks #tUse{display:none}
 
   <div class="ov" id="menu">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
-      <h1 class="logo" id="logoT" data-noi18n><svg viewBox="0 0 52 40" aria-hidden="true"><rect x="3" y="4" width="46" height="9" rx="4.5" fill="#2b2b30"/><rect x="3" y="27" width="46" height="9" rx="4.5" fill="#2b2b30"/><rect x="7" y="10" width="38" height="20" rx="6" fill="#ff8a2b" stroke="#5a2a06" stroke-width="2"/><circle cx="24" cy="20" r="7" fill="#d96a14" stroke="#5a2a06" stroke-width="2"/><rect x="29" y="17.5" width="21" height="5" rx="1.5" fill="#3a3a40"/></svg><span>TREAD <span class="o">DUEL</span></span></h1>
+      <h1 class="logo" id="logoT" data-noi18n><svg viewBox="0 0 52 40" aria-hidden="true"><rect x="3" y="4" width="46" height="9" rx="4.5" fill="#2b2b30"/><rect x="3" y="27" width="46" height="9" rx="4.5" fill="#2b2b30"/><rect x="7" y="10" width="38" height="20" rx="6" fill="#ff8a2b" stroke="#5a2a06" stroke-width="2"/><circle cx="24" cy="20" r="7" fill="#d96a14" stroke="#5a2a06" stroke-width="2"/><rect x="29" y="17.5" width="21" height="5" rx="1.5" fill="#3a3a40"/></svg><span>TANK <span class="o">DUEL</span></span></h1>
       <p class="tag">Two tanks, one arena, shells that bounce. Take on a bot, a friend on the same keyboard, or a friend online.</p>
       <div class="modes">
         <div class="mode bot">
@@ -411,7 +414,7 @@ body.nopicks #tUse{display:none}
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
 <script id="core">
-/* Tread Duel core: the whole match (arena grid, tank and shell physics, rules and the bots) as plain functions on plain
+/* Tank Duel core: the whole match (arena grid, tank and shell physics, rules and the bots) as plain functions on plain
    objects, with no DOM, no clocks and no Math.random, so the page draws it and node can run it headless for bot-vs-bot
    balance runs. Fixed 120 Hz step; one seeded random stream per match (S.seed). Units are tiles (1 tile = 1 unit) and
    seconds; x runs right and y runs down the screen, and angles turn clockwise on screen (0 = facing right). */

@@ -758,6 +758,1469 @@ lake havasu city|havasu
 furnace creek|furnace creak
 mojave|mohave|mohave desert
 sonoran desert|sonoran|sonora desert
+Abu Simbel
+Port Sudan
+Omdurman
+Kassala
+Atbara
+Dongola
+Kufra
+Sabha|sebha
+Benghazi
+Misrata
+Tamanrasset
+Djanet
+Adrar
+Timimoun
+Biskra
+Ghardaia
+Touggourt
+Tozeur
+Douz
+Gabes
+Kairouan
+Tataouine
+Matmata
+Ouarzazate
+Zagora
+Agadir
+Errachidia
+Laayoune
+Dakhla
+Atar
+Tidjikja
+Nema
+Gao
+Mopti
+Djenne
+Zinder
+Maradi
+Tahoua
+Maiduguri
+Sokoto
+Kaduna
+Abeche
+Moundou
+El Fasher
+Nyala
+El Obeid
+Kosti
+Wad Madani
+Gedaref
+Assab
+Dire Dawa
+Semera
+Gode
+Bosaso
+Kismayo
+Garissa
+Lodwar
+Turkana|lake turkana
+Lake Chad
+Lake Assal
+Lake Natron
+Lake Abbe
+Ogaden
+Chalbi Desert
+Malindi
+Lamu
+Dodoma
+Tete
+Beira
+Nampula
+Victoria Falls
+Lake Kariba|kariba
+Okavango Delta|okavango
+Makgadikgadi
+Etosha
+Skeleton Coast
+Sossusvlei
+Upington
+Kruger National Park|kruger
+Durban
+Musina
+Kaolack
+Tambacounda
+Tamale
+Kumasi
+Al Jahra|jahra
+Dammam
+Al Khobar|khobar
+Hofuf|al ahsa
+Tabuk
+Jizan|jazan
+Najran
+Buraidah|al qassim
+Yanbu
+AlUla|al ula
+Fujairah
+Ras al Khaimah
+Ajman
+Umm al Quwain
+Liwa Oasis|liwa
+Salalah
+Nizwa
+Sohar
+Ibri
+Hadramaut|hadhramaut
+Mukalla
+Hodeidah
+Socotra
+Mosul
+Kirkuk
+Najaf
+Karbala
+Nasiriyah
+Amarah
+Fallujah
+Ramadi
+Samarra
+Tikrit
+Deir ez Zor
+Raqqa
+Palmyra
+Damascus
+Masada
+Ein Gedi
+Beersheba
+Gaza
+Amman
+Maan
+Bushehr
+Kish Island
+Qeshm
+Hormuz|strait of hormuz
+Zahedan
+Yazd
+Kerman
+Tabas
+Bam
+Dezful
+Iranshahr
+Chabahar
+Zabol
+Sistan
+Khuzestan
+Persepolis
+Sukkur
+Larkana
+Dadu
+Bahawalpur
+Faisalabad
+Gwadar
+Thatta
+Rohri
+Banda
+Jhansi
+Prayagraj|allahabad
+Lucknow
+Kanpur
+Patna
+Bhubaneswar
+Titlagarh
+Ramagundam
+Vijayawada
+Nellore
+Visakhapatnam|vizag
+Madurai
+Tiruchirappalli|trichy
+Vellore
+Bikaner
+Jaisalmer
+Jodhpur
+Barmer
+Sri Ganganagar
+Kota
+Gwalior
+Akola
+Wardha
+Chandrapur
+Brahmapuri
+Raichur
+Kalaburagi|gulbarga
+Ballari|bellary
+Surat
+Rajkot
+Rann of Kutch|kutch
+Bhuj
+Amritsar
+Ludhiana
+Mathura
+Puri
+Kanyakumari
+Puducherry|pondicherry
+Kochi|cochin
+Thiruvananthapuram|trivandrum
+Andaman Islands
+Lakshadweep
+Chittagong|chattogram
+Khulna
+Rajshahi
+Jaffna
+Trincomalee
+Anuradhapura
+Galle
+Ayutthaya
+Udon Thani
+Khon Kaen
+Hat Yai
+Krabi
+Koh Samui
+Battambang
+Savannakhet
+Pakse
+Bagan
+Naypyidaw
+Magway
+Hue
+Nha Trang
+Can Tho
+Mekong Delta
+Phu Quoc
+Davao
+Zamboanga
+Iloilo
+Palawan
+Boracay
+Surabaya
+Medan
+Makassar
+Lombok
+Semarang
+Palembang
+Pontianak
+Kota Kinabalu
+Kuching
+Sabah
+Sarawak
+Johor Bahru
+Malacca|melaka
+Ipoh
+Langkawi
+Guangzhou
+Shenzhen
+Fuzhou
+Nanchang
+Changsha
+Nanjing
+Xiamen
+Haikou
+Sanya
+Nanning
+Kaohsiung
+Tainan
+Okinawa
+Wyndham
+Kununurra
+Halls Creek
+Port Hedland
+Karratha
+Carnarvon
+Kalgoorlie
+Mount Isa
+Longreach
+Cloncurry
+Townsville
+Rockhampton
+Katherine
+Tennant Creek
+Kakadu
+Arnhem Land
+Kimberley
+Cape York
+Gulf of Carpentaria
+Lake Eyre|kati thanda
+Woomera
+Port Augusta
+Mildura
+Broken Hill
+Bourke
+Moree
+Tibooburra
+Leonora
+Meekatharra
+Daly Waters
+Kingman
+Gila Bend
+Casa Grande
+Glendale
+Goodyear
+Buckeye
+Ajo
+Thermal
+Brawley
+Calexico
+Salton Sea
+Twentynine Palms
+Cathedral City
+Rancho Mirage
+La Quinta
+Victorville
+Lancaster
+Palmdale
+Ridgecrest
+Trona
+North Las Vegas
+Mesquite
+Boulder City
+Lake Mead
+Pahrump
+Big Bend
+Midland
+Odessa
+Lubbock
+Wichita Falls
+Abilene
+Waco
+Del Rio
+Eagle Pass
+Harlingen
+Rio Grande Valley
+Galveston
+Shreveport
+Lafayette
+Lake Charles
+Jackson
+Biloxi
+Mobile
+Montgomery
+Macon
+Augusta
+Columbia
+Myrtle Beach
+Tulsa
+Little Rock
+Naples
+Sarasota
+St Petersburg
+Clearwater
+Daytona Beach
+West Palm Beach
+Boca Raton
+Pensacola
+Gainesville
+Ocala
+Lakeland
+Kona
+San Luis Rio Colorado
+Ciudad Juarez|juarez
+Torreon
+Nuevo Laredo
+Reynosa
+Matamoros
+Tampico
+Villahermosa
+Campeche
+Chetumal
+Culiacan
+Los Mochis
+Guaymas
+La Paz
+San Felipe
+Puerto Escondido
+Huatulco
+Ixtapa
+Zihuatanejo
+Manzanillo
+Tuxtla Gutierrez
+Tapachula
+Altar Desert
+Copper Canyon
+San Pedro Sula
+Roatan
+San Salvador
+Leon
+Guanacaste
+Limon
+Belize City
+Tikal
+Peten
+Darien
+Bocas del Toro
+Santa Marta
+Valledupar
+Cucuta
+Neiva
+Leticia
+Iquitos
+Pucallpa
+Tumbes
+Piura
+Sechura Desert
+Santa Cruz de la Sierra
+Natal
+Joao Pessoa
+Maceio
+Aracaju
+Sao Luis
+Campo Grande
+Goiania
+Porto Velho
+Rio Branco
+Boa Vista
+Macapa
+Santarem
+Pantanal
+Bahia
+Mato Grosso
+Ceara
+Piaui
+Sertao
+Caatinga
+Northeast Brazil
+Filadelfia
+Santiago del Estero
+Rivadavia
+Formosa
+Corrientes
+Posadas
+Iguazu Falls|iguazu
+Resistencia
+Tucuman
+Ciudad Bolivar
+Coro
+Los Llanos|llanos
+Barquisimeto
+Georgetown
+Cayenne
+Negril
+Ocho Rios
+Varadero
+Santiago de Cuba
+Guantanamo
+Puerto Plata
+Granada
+Murcia
+Almeria
+Valencia
+Badajoz
+Toledo
+Zaragoza
+Lisbon
+Evora
+Beja
+Alentejo
+Faro
+Catania
+Sardinia
+Cagliari
+Foggia
+Puglia
+Calabria
+Bari
+Lecce
+Matera
+Florence
+Nicosia
+Valletta
+Gozo
+Mykonos
+Heraklion
+Thessaloniki
+Larissa
+Adana
+Diyarbakir
+Sanliurfa|urfa
+Mardin
+Cizre
+Silopi
+Izmir
+Mersin
+Gaziantep
+Extremadura
+Montoro
+Guadalquivir Valley
+Yellowstone
+Grand Prismatic Spring
+Rotorua
+Beppu
+Kawah Ijen|ijen
+Nyiragongo
+Masaya Volcano
+Mauna Loa
+Mount Etna|etna
+Stromboli
+Vesuvius
+Hydrothermal vent|black smoker|hydrothermal vents
+Door to Hell|darvaza|darvaza gas crater
+Lava lake
+Lava
+Magma chamber
+Geyser
+Hot spring
+Fumarole
+Al Wakrah
+Al Khor
+Lusail
+Mesaieed
+Umm Salal
+Al Rayyan
+Dukhan
+Hafar Al Batin
+Qassim
+Al Kharj
+Hail
+Sakaka
+Arar
+Al Qunfudhah
+Rabigh
+Khamis Mushait
+Al Majmaah
+Al Zulfi
+Wadi al Dawasir
+Sharurah
+Bisha
+Al Lith
+Qatif
+Jubail
+Ras Tanura
+Khafji
+Ahmadi
+Fahaheel
+Sulaibiya
+Wafra
+Abdali
+Hawalli
+Salmiya
+Muharraq
+Riffa
+Isa Town
+Sitra
+Al Dhafra
+Ruwais
+Madinat Zayed
+Mezaira'a
+Sweihan
+Dibba
+Khor Fakkan
+Kalba
+Hatta
+Al Dhaid
+Jebel Ali
+Deira
+Sur
+Ibra
+Rustaq
+Bahla
+Haima
+Duqm
+Khasab
+Thumrait
+Adam
+Buraimi
+Marib
+Taiz
+Zinjibar
+Lahij
+Seiyun
+Shibam
+Tarim
+Al Ghaydah
+Mocha
+Zabid
+Al Bayda
+Nineveh plains
+Al Anbar
+Diyala
+Baqubah
+Kut
+Diwaniyah
+Samawah
+Hillah
+Al Qurnah
+Zubair
+Umm Qasr
+Faw
+Rutba
+Haditha
+Haditha Dam
+Ur
+Babylon
+Erbil
+Sulaymaniyah
+Shush
+Andimeshk
+Masjed Soleyman
+Omidiyeh
+Behbahan
+Ramhormoz
+Izeh
+Shushtar
+Khorramshahr
+Bandar Lengeh
+Minab
+Jask
+Kangan
+Asaluyeh
+Lar
+Jiroft
+Kahnuj
+Rafsanjan
+Sirjan
+Shahdad
+Ardakan
+Kashan
+Qom
+Semnan
+Saravan
+Khash
+Nikshahr
+Dashtestan
+Borazjan
+Lavan Island
+Kharg Island
+Abu Musa
+Sabzevar
+Deh Bala
+Lashkar Gah
+Zaranj
+Herat
+Farah
+Helmand
+Nimruz
+Jalalabad
+Kunduz
+Mazar i Sharif
+Termez
+Bukhara
+Khiva
+Nukus
+Karshi
+Navoi
+Urgench
+Turkmenabat
+Mary
+Dashoguz
+Balkanabat
+Repetek
+Mirpur Khas
+Shikarpur
+Khairpur
+Badin
+Umerkot
+Mithi
+Tharparkar
+Dera Ismail Khan
+Dera Ghazi Khan
+Rahim Yar Khan
+Sadiqabad
+Bahawalnagar
+Sargodha
+Sahiwal
+Okara
+Jhang
+Mianwali
+Bannu
+Kohat
+Nushki
+Kharan
+Dalbandin
+Panjgur
+Pasni
+Ormara
+Las Bela
+Uthal
+Quetta
+Chagai
+Hub
+Nok Kundi
+Kohistan
+Gurgaon|Gurugram
+Noida
+Ghaziabad
+Faridabad
+Meerut
+Aligarh
+Firozabad
+Etawah
+Orai
+Hamirpur
+Mahoba
+Chitrakoot
+Gorakhpur
+Gaya
+Bodh Gaya
+Muzaffarpur
+Bhagalpur
+Daltonganj
+Ranchi
+Jamshedpur
+Dhanbad
+Asansol
+Bankura
+Purulia
+Midnapore
+Sambalpur
+Jharsuguda
+Bolangir
+Angul
+Cuttack
+Raipur
+Bilaspur
+Durg
+Bhilai
+Jagdalpur
+Amravati
+Yavatmal
+Gadchiroli
+Jalgaon
+Bhusawal
+Malegaon
+Nashik
+Aurangabad
+Jalna
+Parbhani
+Nanded
+Latur
+Solapur
+Ahmednagar
+Beed
+Osmanabad
+Indore
+Bhopal
+Jabalpur
+Sagar
+Damoh
+Khajuraho
+Rewa
+Satna
+Ujjain
+Ratlam
+Mandsaur
+Neemuch
+Shivpuri
+Morena
+Bhind
+Datia
+Tikamgarh
+Chhatarpur
+Panna
+Hoshangabad
+Khandwa
+Khargone
+Burhanpur
+Guna
+Vidisha
+Ajmer
+Pushkar
+Udaipur
+Chittorgarh
+Bhilwara
+Tonk
+Sawai Madhopur
+Ranthambore
+Alwar
+Bharatpur
+Dholpur
+Sikar
+Jhunjhunu
+Nagaur
+Pali
+Sirohi
+Jalore
+Hanumangarh
+Pilani
+Bathinda
+Muktsar
+Fazilka
+Ferozepur
+Patiala
+Sirsa
+Hisar
+Bhiwani
+Rohtak
+Gandhinagar
+Vadodara
+Bharuch
+Ankleshwar
+Navsari
+Valsad
+Anand
+Mehsana
+Palanpur
+Patan
+Surendranagar
+Morbi
+Jamnagar
+Dwarka
+Porbandar
+Junagadh
+Bhavnagar
+Amreli
+Gandhidham
+Kandla
+Mundra
+Secunderabad
+Warangal
+Karimnagar
+Nizamabad
+Adilabad
+Khammam
+Nalgonda
+Mahbubnagar
+Kurnool
+Anantapur
+Kadapa
+Tirupati
+Chittoor
+Ongole
+Guntur
+Machilipatnam
+Rajahmundry
+Kakinada
+Eluru
+Srikakulam
+Vizianagaram
+Kanchipuram
+Chengalpattu
+Tiruvannamalai
+Salem
+Erode
+Karur
+Namakkal
+Dindigul
+Theni
+Virudhunagar
+Sivakasi
+Tirunelveli
+Thoothukudi|Tuticorin
+Ramanathapuram
+Rameswaram
+Nagercoil
+Thanjavur
+Kumbakonam
+Nagapattinam
+Cuddalore
+Villupuram
+Dharmapuri
+Krishnagiri
+Hosur
+Bidar
+Bijapur|Vijayapura
+Bagalkot
+Koppal
+Hampi
+Hospet
+Chitradurga
+Davanagere
+Belgaum|Belagavi
+Hubli
+Mangalore
+Udupi
+Kozhikode|Calicut
+Kannur
+Thrissur
+Palakkad
+Kollam
+Alappuzha
+Kottayam
+Malappuram
+Thane
+Navi Mumbai
+Pune
+Kolhapur
+Ratnagiri
+Panaji
+Margao
+Vasco da Gama
+Howrah
+Siliguri
+Malda
+Murshidabad
+Agartala
+Imphal
+Guwahati
+Silchar
+Dibrugarh
+Port Blair
+Havelock Island
+Kavaratti
+Addu Atoll
+Sylhet
+Barisal
+Rangpur
+Mymensingh
+Comilla
+Cox's Bazar
+Jessore
+Bogra
+Dinajpur
+Narayanganj
+Gazipur
+Biratnagar
+Birgunj
+Nepalgunj
+Bhairahawa
+Janakpur
+Dhangadhi
+Terai
+Kandy
+Negombo
+Batticaloa
+Hambantota
+Kurunegala
+Polonnaruwa
+Sigiriya
+Dambulla
+Ratnapura
+Matara
+Mannar
+Vavuniya
+Monywa
+Pakokku
+Meiktila
+Pyay
+Bago
+Mawlamyine
+Pathein
+Myeik
+Sittwe
+Dawei
+Chiang Rai
+Nakhon Ratchasima|Korat
+Ubon Ratchathani
+Nakhon Sawan
+Phitsanulok
+Sukhothai
+Kanchanaburi
+Lampang
+Mae Hong Son
+Tak
+Mae Sot
+Nong Khai
+Surat Thani
+Nakhon Si Thammarat
+Songkhla
+Pattani
+Hua Hin
+Koh Phangan
+Koh Tao
+Koh Chang
+Koh Lanta
+Koh Phi Phi
+Rayong
+Chonburi
+Trat
+Sihanoukville
+Kampot
+Kep
+Kampong Cham
+Kratie
+Takeo
+Luang Prabang
+Thakhek
+Champasak
+Vang Vieng
+Haiphong
+Vinh
+Quy Nhon
+Hoi An
+Vung Tau
+Bien Hoa
+Mui Ne
+Phan Thiet
+Buon Ma Thuot
+Pleiku
+Rach Gia
+Ca Mau
+Ha Long Bay
+Quezon City
+Makati
+Pasig
+Caloocan
+Angeles City
+Olongapo
+Tarlac
+Cabanatuan
+Batangas
+Lucena
+Legazpi
+Naga City
+Tacloban
+Bacolod
+Dumaguete
+Tagbilaran
+Bohol
+Siargao
+Cagayan de Oro
+General Santos
+Cotabato
+Butuan
+Puerto Princesa
+El Nido
+Coron
+Vigan
+Laoag
+Yogyakarta
+Solo|Surakarta
+Denpasar
+Kuta
+Ubud
+Mataram
+Kupang
+Ambon
+Manado
+Jayapura
+Balikpapan
+Samarinda
+Banjarmasin
+Pekanbaru
+Padang
+Jambi
+Bengkulu
+Lampung
+Batam
+Tanjung Pinang
+Banda Aceh
+Gorontalo
+Palu
+Kendari
+Ternate
+Sorong
+Merauke
+Timika
+Komodo Island
+Flores
+Sumba
+Raja Ampat
+Labuan Bajo
+Gili Islands
+Seri Kembangan
+Shah Alam
+Petaling Jaya
+Klang
+Seremban
+Kuantan
+Kuala Terengganu
+Kota Bharu
+Alor Setar
+Kangar
+Sandakan
+Tawau
+Miri
+Sibu
+Bintulu
+Labuan
+Putrajaya
+Cyberjaya
+Sentosa
+Jurong
+Woodlands
+Tampines
+Changi
+Seria
+Kuala Belait
+Tutong
+Baucau
+Suai
+Lautem
+Alexandria
+Port Said
+Suez
+Ismailia
+Asyut
+Sohag
+Qena
+Minya
+Faiyum
+Siwa Oasis
+Bahariya Oasis
+Farafra
+Dakhla Oasis
+Kharga Oasis
+White Desert
+Western Desert
+Eastern Desert
+Marsa Alam
+Safaga
+El Gouna
+Dahab
+Nuweiba
+Saint Catherine
+Kom Ombo
+Edfu
+Esna
+Lake Nasser
+Toshka
+Halaib
+Shalateen
+Berenice
+Ras Lanuf
+Sirte
+Derna
+Tobruk
+Ajdabiya
+Murzuq
+Ubari
+Ghat
+Awbari
+Jalu
+Brega
+Zuwara
+Bizerte
+Sousse
+Sfax
+Monastir
+Hammamet
+Djerba
+Nefta
+Gafsa
+Kasserine
+Medenine
+Zarzis
+Remada
+Chott el Djerid
+Oran
+Constantine
+Bechar
+El Oued
+Hassi Messaoud
+Laghouat
+Djelfa
+Illizi
+Tindouf
+Reggane
+Bordj Badji Mokhtar
+In Amenas
+Hoggar Mountains
+Tassili n'Ajjer
+Grand Erg Oriental
+Grand Erg Occidental
+Fes|Fez
+Meknes
+Taroudant
+Tiznit
+Guelmim
+Tan-Tan
+Rissani
+Tinghir
+Figuig
+Smara
+Boujdour
+Nouadhibou
+Rosso
+Kiffa
+Aleg
+Kaedi
+Zouerate
+Chinguetti
+Ouadane
+Adrar Plateau
+Kidal
+Tessalit
+Araouane
+Taoudenni
+Sikasso
+Segou
+Kati
+Diré
+Menaka
+Ansongo
+Ayorou
+Dosso
+Tillaberi
+Diffa
+Arlit
+Air Mountains
+Djado Plateau
+Termit
+Dori
+Gorom-Gorom
+Bobo-Dioulasso
+Koudougou
+Kaya
+Ouahigouya
+Fada N'gourma
+Tenkodogo
+Mongo
+Sarh
+Bol
+Tibesti Mountains
+Borkou
+Ennedi
+Ounianga
+Zouar
+Bardaï
+Darfur
+Kordofan
+El Geneina
+Kadugli
+Ed Damazin
+Sennar
+Shendi
+Meroe
+Karima
+Kerma
+Abri
+Bayuda Desert
+Suakin
+Tokar
+Malakal
+Bor
+Wau
+Rumbek
+Torit
+Kapoeta
+Aweil
+Bentiu
+Keren
+Tessenei
+Barentu
+Afabet
+Mekele
+Gambela
+Jijiga
+Kebri Dahar
+Asaita
+Lake Afrera
+Hargeisa
+Burao
+Las Anod
+Garowe
+Galkayo
+Beledweyne
+Baidoa
+Merca
+Hobyo
+Eyl
+Tadjoura
+Obock
+Ali Sabieh
+Dikhil
+Arta
+Wajir
+Mandera
+Marsabit
+Moyale
+Isiolo
+Lokichogio
+Kakuma
+Kisumu
+Watamu
+Diani Beach
+Voi
+Tsavo
+Amboseli
+Maasai Mara
+Moshi
+Tanga
+Morogoro
+Mtwara
+Lindi
+Kigoma
+Mwanza
+Tabora
+Singida
+Selous
+Ruaha
+Mafia Island
+Pemba
+Lake Tanganyika
+Entebbe
+Kampala
+Gulu
+Arua
+Moroto
+Kotido
+Karamoja
+Lake Victoria
+Kisangani
+Mbandaka
+Lubumbashi
+Kananga
+Matadi
+Boma
+Brazzaville
+Pointe-Noire
+Ouesso
+Port-Gentil
+Franceville
+Malabo
+Bata
+Bioko
+Yaoundé
+Garoua
+Maroua
+Kribi
+Limbe
+Enugu
+Port Harcourt
+Ibadan
+Benin City
+Calabar
+Onitsha
+Aba
+Owerri
+Zaria
+Katsina
+Bauchi
+Gombe
+Yola
+Potiskum
+Damaturu
+Kebbi
+Birnin Kebbi
+Ilorin
+Makurdi
+Lokoja
+Warri
+Abeokuta
+Porto-Novo
+Parakou
+Kandi
+Natitingou
+Kara
+Sokodé
+Dapaong
+Kpalimé
+Bolgatanga
+Wa
+Takoradi
+Cape Coast
+Tema
+Bouaké
+Korhogo
+Yamoussoukro
+San Pédro
+Odienné
+Ferkessédougou
+Kankan
+Labé
+Kindia
+Nzérékoré
+Boké
+Siguiri
+Bo
+Kenema
+Makeni
+Buchanan
+Gbarnga
+Bissau
+Bafatá
+Gabú
+Bolama
+Bijagós Islands
+Ziguinchor
+Saint-Louis
+Thiès
+Touba
+Matam
+Podor
+Kédougou
+Cap Skirring
+Saly
+Serrekunda
+Basse Santa Su
+Sal
+Praia
+Mindelo
+Fogo
+Príncipe
+Moroni
+Anjouan
+Mohéli
+Mamoudzou
+Victoria Seychelles
+Mahé
+Praslin
+La Digue
+Port Louis
+Saint-Denis Réunion
+Toliara|Tulear
+Morondava
+Mahajanga
+Toamasina
+Antsiranana
+Nosy Be
+Fort Dauphin
+Avenue of the Baobabs
+Tsingy de Bemaraha
+Lusaka
+Livingstone
+Kafue
+Luangwa Valley
+Siavonga
+Chirundu
+Kanyemba
+Mana Pools
+Hwange
+Bulawayo
+Gweru
+Masvingo
+Beitbridge
+Chiredzi
+Gonarezhou
+Zambezi Valley
+Lilongwe
+Blantyre
+Nsanje
+Chikwawa
+Karonga
+Lake Malawi
+Mangochi
+Quelimane
+Inhambane
+Vilanculos
+Xai-Xai
+Lichinga
+Nacala
+Ilha de Moçambique
+Bazaruto
+Maun
+Kasane
+Francistown
+Ghanzi
+Tsabong
+Chobe
+Nxai Pan
+Windhoek
+Swakopmund
+Walvis Bay
+Lüderitz
+Keetmanshoop
+Rundu
+Katima Mulilo
+Oshakati
+Opuwo
+Kaokoland
+Damaraland
+Fish River Canyon
+Twyfelfontein
+Kolmanskop
+Namaqualand
+Richtersveld
+Kgalagadi
+Kuruman
+Polokwane
+Thohoyandou
+Phalaborwa
+Hoedspruit
+Nelspruit|Mbombela
+Komatipoort
+Pietermaritzburg
+Richards Bay
+Kakamas
+Augrabies Falls
+Pofadder
+Springbok
+Vredendal
+Karoo
+Oudtshoorn
+Beaufort West
+Prince Albert
+Bloemfontein
+Kanye
+Manzini
+Lubombo
+Ondjiva
+Namibe
+Benguela
+Lobito
+Menongue
+Cabinda
+Saurimo
+Iona National Park
+Moçâmedes Desert
 
 [show]
 # The usual name of the place.

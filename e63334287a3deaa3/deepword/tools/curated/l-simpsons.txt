@@ -373,6 +373,154 @@ Frank Ormand|the pretzel man|pretzel man
 Dr Velimirovic
 Mr Honeybunny
 Apu's Octuplets|the octuplets|octuplets
+Abe Simpson|Abraham Simpson
+Carl Carlson
+Barney Gumble
+Moe Szyslak
+Clancy Wiggum
+Seymour Skinner
+Nelson Muntz
+Waylon Smithers
+Montgomery Burns|C Montgomery Burns
+Krusty|Herschel Krustofsky
+Robert Terwilliger
+Willie|Groundskeeper Willie MacDougal
+Otto Mann
+Jeff Albertson
+John Frink|Professor John Frink
+Julius Hibbert
+Nick Riviera
+Timothy Lovejoy
+Kearney Zzyzwicz
+Dolph Starbeam
+Gary Chalmers
+Joe Quimby|Diamond Joe Quimby
+Anthony D'Amico
+Snake Jailbird
+Barry Duffman
+Pedro Chespirito
+Doris
+Elizabeth Hoover
+Stu
+Eleanor Abernathy
+Jackie Bouvier
+Marvin Monroe
+Mrs Krabappel
+Superintendent Gary Chalmers
+Snowball II
+Coltrane the cat
+Laddie the dog
+Strangles the snake
+Bart's elephant Stampy
+Lil' Lisa|Lil Lisa
+Bartman
+Lisa Lionheart
+El Barto
+Fatso Bart
+Evil Homer
+Max Power
+Ray Patterson
+Mona Penelope Simpson
+Dr Hibbert's wife|Bernice
+Elizabeth Hibbert
+Ms Pommelhorst
+Lindsay Naegle
+Hugo Simpson
+Herbert Powell
+Bea Simmons
+Jub Jub the iguana
+Lord Thistlewick
+Mr Burns' teddy bear Bobo
+Lugash the gym teacher
+Sherri and Terri Mackleberry
+Francine Rhenquist
+Sideshow Cecil
+Gabbo the puppet
+Dr Nick Riviera
+Rainier
+McBain
+Captain McCallister
+Frink
+Mr Largo
+Reverend Timothy Lovejoy
+Lou the cop
+Eddie the cop
+Akira the waiter
+Gloria Jailbird
+Jenny the vegetarian
+Judge Roy Snyder
+Constance Harm
+Louie the mobster
+J Loren Pryor
+Nahasapeemapetilon octuplets
+Lunchlady Dora
+Kumiko Nakamura
+Jasper Beardly
+Professor Frink Sr
+Dr Pryor
+Gunter and Ernst
+Coach Lugash
+Tabitha Vixx
+Lurlene
+Brodka
+Armin Tamzarian
+Snowball I
+Snowball III
+Orville J Simpson
+Jenda
+Cesar and Ugolin
+Adil Hoxha
+Gil the salesman
+Legs and Louie
+Doug the nerd
+Martha Prince
+Martin Prince Sr
+Lester and Eliza
+Fat Tony D'Amico
+Marion Anthony D'Amico
+Lou the policeman
+Captain Bonita De Wolf
+Llewellyn Sinclair
+Llewelyn Sinclair
+Jacques the bowler
+Krusty the Klown
+Herschel Shmoikel Pinchas Yerucham Krustofsky
+Bartholomew JoJo Simpson
+Lisa Marie Simpson
+Margaret Simpson
+Homer Jay Simpson
+Nedward Flanders
+Edna Krabappel Flanders
+Jebediah Obadiah Zachariah Jedediah Springfield
+Martha Quimby
+Ms Krabappel
+Patches
+Inanimate Carbon Rod
+Maya
+Bort
+The Collector
+King Snorky
+Marge Bouvier
+Tipsy McStagger
+Pimple faced kid
+Anoop
+Gheet
+Uma
+Pria
+Poonam
+Sashi
+Nabendu
+Sandeep
+Kearney Jr
+Zelda
+Ronaldo
+Veronica
+Griff McDonald
+Dr Wolfe
+Zombie Flanders
+Krusty doll
+Linguo
+Jamshed
 
 [drop]
 # Real people who only appear as themselves, and a religious figure.

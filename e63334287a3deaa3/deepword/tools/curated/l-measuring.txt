@@ -181,6 +181,395 @@ ohmmeter
 newton meter
 
 [add]
+# plural spellings that belong to the singular answer
+cloth tape
+surveyor's tape
+graduated pipette
+volumetric pipette
+dropper|eye dropper|medicine dropper
+medicine cup
+shot glass
+top loading balance
+jewelry scale|jewellery scale
+hanging scale
+fish scale
+crane scale
+platform scale
+counting scale
+outside caliper
+inside caliper
+odd leg caliper
+depth micrometer
+inside micrometer
+outside micrometer
+test indicator
+depth gauge micrometer
+radius gauge
+sheet metal gauge
+drill gauge
+boost gauge
+water temperature gauge
+oil temperature gauge
+temperature probe
+fridge thermometer
+freezer thermometer
+deep fry thermometer
+instant read thermometer
+alcohol thermometer
+liquid crystal thermometer|strip thermometer
+pool thermometer
+aquarium thermometer
+wine thermometer
+bimetallic thermometer
+resistance thermometer
+outdoor thermometer
+indoor thermometer
+wall thermometer
+basal thermometer
+holter monitor
+calorie counter
+sleep tracker
+peak flow
+otoscope
+ophthalmoscope
+reflex hammer
+infantometer
+tape measure for babies
+bmi calculator
+fever strip
+urine test strip|dipstick test
+test strip|test strips
+aquarium test kit
+hydrometer for beer
+brix meter
+saccharometer
+salinity meter
+wine hydrometer
+mustimeter
+digital watch
+analog watch
+cuckoo clock
+radio clock
+shot clock
+game clock
+scoreboard clock
+time clock
+punch clock
+parking timer
+lap timer
+photo finish camera
+timing gates
+radar speed sign
+laser speed gun
+average speed camera
+traffic counter
+car speedometer
+cadence sensor
+heart rate strap
+gps watch
+battery gauge
+boost meter
+manifold gauge
+spark plug gauge
+wheel alignment machine
+odometer wheel
+hubometer
+hour meter
+power meter plug
+spot meter
+color meter|colour meter
+footcandle meter
+tuning fork
+strobe tuner
+pitch pipe
+frequency analyzer
+audio analyzer
+vu meter needle
+strong motion accelerometer
+anemometer cup
+hot wire anemometer
+sonic anemometer
+weathercock
+windsock indicator
+storm glass barometer
+hygrometer hair|hair hygrometer
+dew point meter
+thermohygrometer
+solarimeter
+pyrgeometer
+heliograph
+ozone meter
+dobson spectrophotometer
+carbon monoxide alarm
+neutron detector
+cloud chamber
+particle detector
+hydrophone
+sonar buoy|sonobuoy
+knot meter
+patent log
+pitometer log
+tilt sensor
+water level
+line level
+digital level
+transit level
+builder's level
+rotating laser
+golf rangefinder
+optical rangefinder
+range finder camera
+surveying chain|chain
+measuring rod
+prism pole
+gps receiver
+differential gps
+stadia rod
+scale bar
+architect's scale
+engineer's scale
+protractor ruler
+compass protractor
+drawing compass
+beam compass
+radius protractor
+mitre gauge|miter gauge
+digital angle gauge
+sine bar
+centre finder|center finder
+centre gauge|center gauge
+thread gauge
+screw pitch gauge
+taper gauge
+pin gauge
+step gauge
+profile gauge|contour gauge
+dial bore gauge
+small hole gauge
+cylinder bore gauge
+height gauge vernier
+coordinate measuring arm
+optical comparator
+3d scanner
+profile projector
+roughness tester
+surface roughness tester
+hardness gauge
+tensile tester
+universal testing machine
+impact tester|charpy tester
+torque meter
+torque screwdriver
+push pull gauge
+tension meter
+belt tension gauge
+spring tester
+ultrasonic thickness gauge
+coating thickness gauge
+paint thickness gauge
+borescope
+eddy current tester
+xrf analyzer
+leak detector
+digital manometer
+barometric altimeter
+radar altimeter
+aircraft altimeter
+heading indicator
+slip indicator|inclinometer ball
+angle of attack indicator
+fuel flow meter
+egt gauge
+cylinder head temperature gauge
+manifold pressure gauge
+oil pressure indicator
+flight data recorder
+black box
+pitot static system
+anemograph
+current profiler
+flow gauge
+water flow meter
+gas flow meter
+orifice plate
+parshall flume
+river gauge
+hydrostatic balance
+specific gravity bottle
+oil hydrometer
+refractometer for wine
+brix refractometer
+soil thermometer
+soil moisture meter
+rain barrel gauge
+leaf area meter
+chlorophyll meter
+light sensor
+lux sensor
+pressure sensor
+proximity sensor
+motion sensor
+speed sensor
+oxygen sensor
+o2 sensor
+lambda sensor
+knock sensor
+map sensor
+throttle position sensor
+wheel speed sensor
+tpms|tire pressure monitoring system
+geophone
+level app
+measure app
+ruler app
+compass app
+decibel app
+pedometer app
+heart rate app
+fuel gauge float
+water level indicator
+tank gauge
+sight gauge
+dipstick tank
+oil level gauge
+level gauge
+pressure transducer
+displacement transducer
+lvdt
+rotary encoder
+linear encoder
+optical encoder
+tachogenerator
+stroboscope tachometer
+laser tachometer
+clicker counter
+analog multimeter
+digital multimeter
+outlet tester
+non contact voltage tester
+earth tester|ground tester
+power analyzer
+var meter
+power factor meter
+phase meter
+synchroscope
+oscillograph
+network analyzer
+protocol analyzer
+cable tester
+wifi analyzer
+signal strength meter
+bandwidth meter
+stopwatch app
+heart rate variability monitor
+capnometer
+spirometer incentive|incentive spirometer
+tonometer air puff
+retinoscope
+lensometer|lensmeter
+pupilometer
+pachymeter
+fetal monitor|fetal doppler
+doppler ultrasound
+body composition analyzer
+bioimpedance scale
+anthropometer
+craniometer
+cephalometer
+dynamometer grip|hand grip dynamometer
+algometer
+hemoglobin meter
+cholesterol meter
+ketone meter
+inr monitor
+breath analyzer
+alcohol interlock
+sextant marine
+planisphere
+astrolabe mariner's|mariner's astrolabe
+octant marine
+lensatic compass
+baseplate compass
+prismatic compass
+thumb compass
+digital compass
+fluxgate compass
+sun compass
+ship's compass
+radio direction finder
+neutrino detector
+muon detector
+cherenkov detector
+quartz crystal microbalance
+torsion pendulum
+foucault pendulum
+cavendish balance
+current balance
+hygrometer digital
+yardstick ruler
+inch ruler
+centimeter ruler
+school ruler
+flexible ruler|flexi ruler
+french curve
+triangle ruler
+ruler protractor
+sewing gauge|seam gauge
+knitting needle gauge
+needle gauge
+yarn gauge|wraps per inch tool
+hem gauge
+hat sizer
+head measure
+glove sizer
+gemstone gauge|carat gauge
+diamond tester
+gold tester
+pearl gauge
+bead gauge
+coin gauge
+caliper gauge
+hay moisture meter
+concrete moisture meter
+pin type moisture meter
+milk meter
+butterfat tester
+cattle weigh tape|weight tape
+livestock scale
+hoof gauge
+horse measuring stick|hand measuring stick
+dog height measure
+bird ring gauge
+fish measuring board
+tree height gauge|clinometer forestry
+biltmore stick
+wedge prism
+angle gauge forestry
+rain gauge funnel
+evaporation dish
+sap meter
+syrup hydrometer
+milk thermometer
+yogurt thermometer
+coffee scale
+espresso scale
+bean scale
+tea timer
+cooking timer
+microwave timer
+measuring jug kitchen
+dry measuring cup
+pinch spoon
+coffee scoop
+portion scoop
+butter measure
+spaghetti gauge
+pasta measurer
+rice measuring cup
+wine glass measure
+beer meter
+peck measure
+bushel measure
 # ---- more spellings for answers the list already has
 ruler|rulers|foot ruler|metre rule|meter rule|measuring stick|straightedge|folding rule|folding ruler|carpenters rule|12 inch ruler|steel rule|rular
 thermometer|thermometre|mercury thermometer|digital thermometer|temperature gauge|themomiter
@@ -335,7 +724,7 @@ Tide gauge|tide pole|tide staff|mareograph
 Secchi disk|secchi disc|secchi
 Dissolved oxygen meter|do meter|oxygen meter
 Turbidity meter|turbidimeter|turbidity tube
-Pool test kit|chlorine test kit|water test kit|test strips|pool test strips|water testing kit
+Pool test kit|chlorine test kit|water test kit|pool test strips|water testing kit
 Soil test kit|soil ph meter|soil tester|soil probe
 Lysimeter
 Pyrheliometer
@@ -415,6 +804,848 @@ Incense clock|incense timer
 Merkhet
 Astronomical clock|orloj
 chronometer|marine chronometer|ships chronometer|longitude clock
+Kitchen scale
+Bathroom scale
+Spring balance
+Pocket scale
+Food scale
+Body fat scale
+Deli scale
+Shipping scale
+Laboratory balance
+Microbalance
+Precision balance
+Moisture balance
+Fitbit
+Garmin watch
+Oura ring
+Whoop strap
+Withings scale
+Fluke multimeter
+Polar heart rate monitor
+Pulse oximeter
+Finger pulse oximeter
+Sphygmomanometer
+Blood pressure cuff
+Dexcom
+Freestyle Libre
+Glucometer
+Ear thermometer
+Forehead thermometer
+Rectal thermometer
+Tympanic thermometer
+Laboratory thermometer
+Candy thermometer probe
+Oven thermometer
+Grill thermometer
+Wireless meat thermometer
+Smoker thermometer
+Bath thermometer
+Baby bath thermometer
+Room thermometer
+Window thermometer
+Garden thermometer
+Greenhouse thermometer
+Dry bulb thermometer
+Globe thermometer
+Weather thermometer
+Fahrenheit thermometer
+Celsius thermometer
+Kelvin thermometer
+Platinum resistance thermometer
+Infrared ear thermometer
+Pacifier thermometer
+Heat gun thermometer
+Night vision thermal scope
+Wristwatch
+Analog clock
+Grandfather clock
+Mantel clock
+Carriage clock
+Smart clock
+Egg timer
+Sand timer
+Interval timer
+Pomodoro timer
+Visual timer
+Hour glass timer
+Oil lamp clock
+Mechanical watch
+Quartz watch
+Diver's watch
+Chronograph
+Fitness tracker
+Step counter
+Smart ring
+Laser rangefinder
+Distance meter
+Measuring wheel
+Surveyor's wheel
+Click wheel
+Map measurer
+Curvimeter
+Ruler tape
+Measuring tape
+Sewing tape measure
+Steel tape
+Fiberglass tape
+Long tape
+Pi tape
+Zigzag rule
+Metre stick
+Triangular scale
+Scale rule
+Vernier caliper
+Slide caliper
+Spring caliper
+Dial gauge
+Plunger dial indicator
+Lever indicator
+Bevel protractor
+Machinist's square
+Inclinometer
+Digital inclinometer
+Bubble level
+Box level
+Post level
+Laser line level
+Cross line laser
+Dumpy level
+Auto level
+Water level hose
+Sight level
+Hand level
+Theodolite digital
+Transit theodolite
+Electronic distance meter
+Total station surveying
+Surveyor's level
+Leveling rod
+Surveying rod
+Grade rod
+Survey prism
+GNSS receiver
+Satnav
+Car GPS
+Trip computer
+Mileage counter
+Rev counter
+RPM gauge
+Gas gauge
+Ammeter gauge
+Voltmeter gauge
+Vacuum gauge car
+Turbo boost gauge
+Air fuel ratio gauge
+Wideband gauge
+Tire gauge
+Pencil tire gauge
+Dial tire gauge
+Digital tire gauge
+Water pressure gauge
+Gas pressure gauge
+Steam gauge
+Manometer
+Inclined manometer
+Differential pressure gauge
+Piezometer
+Barometer aneroid
+Digital barometer
+Fitzroy barometer
+Banjo barometer
+Wheel barometer
+Hygrometer gauge
+Humidity meter
+Moisture sensor
+Plant moisture meter
+pH paper
+Litmus paper
+Universal indicator
+Graduated cylinder
+Measuring cylinder
+Pipettor
+Dosing cup
+Measuring spoon set
+Measuring jug
+Pint glass
+Optic measure
+Bar jigger
+Rain gauge cylinder
+Ultrasonic snow depth sensor
+Wind vane
+Wind gauge
+Handheld anemometer
+Vane anemometer
+Propeller anemometer
+Seismometer
+Broadband seismometer
+Strainmeter
+Creepmeter
+GPS station
+Wave buoy
+Wave rider buoy
+Ocean buoy
+Argo float
+Current meter ocean
+Flow probe
+Depth sounder
+Echo sounder
+Fish finder
+Sonar fish finder
+Plumb bob
+Sounding line
+Depth finder
+Depth meter
+Dive watch
+Depth gauge diving
+Diving depth gauge
+Submersible pressure gauge
+Bathymeter
+Speed log
+Doppler log
+Marching compass
+Pocket compass
+Orienteering compass
+Mirror compass
+Boy scout compass
+Car compass
+Aircraft compass
+Whiskey compass
+Astrocompass
+Celestial navigation sextant
+Cross staff
+Planispheric astrolabe
+Equatorial ring dial
+Ring dial
+Shepherd's dial
+Pillar dial
+Analemmatic sundial
+Equatorial sundial
+Horizontal sundial
+Vertical sundial
+Water clock clepsydra
+Clepsydra
+Oil clock
+Candle timer
+Seconds pendulum
+Ballistic pendulum
+Spring scale
+Force meter
+Load meter
+Weighing scale
+Weigh scale
+Bascule
+Chinese steelyard
+Equal arm balance
+Unequal arm balance
+Letter scale
+Letter balance
+Coin scale
+Gold scale
+Carat scale
+Diamond scale
+Herb scale
+Grain scale
+Livestock weighing scale
+Cattle scale
+Horse weight tape
+Body tape measure
+BMI scale
+Stadiometer
+Height measuring board
+Baby length board
+Head circumference tape
+Infant scale
+Wall height chart
+Ishihara test
+Color blindness test
+Visual acuity chart
+Audiogram
+Tympanometer
+Peak flow monitor
+Pulse monitor
+Heart monitor
+Cardiac monitor
+Polygraph
+Polysomnograph
+Sleep monitor
+Baby monitor breathing
+Apnea monitor
+Oximeter
+Thermometer strip
+Forehead strip
+Urine dipstick
+Ketone strip
+Breathalyzer
+Dosimeter badge
+Personal dosimeter
+Survey meter
+Geiger Muller tube
+Scintillator
+Bubble chamber
+Spark chamber
+Wire chamber
+Calorimeter detector
+Photomultiplier
+Photodiode
+Light meter photography
+Incident light meter
+Flash meter
+Lux meter
+Illuminance meter
+Luminance meter
+Candela meter
+Radiometer Crookes
+Solar meter
+Solar irradiance meter
+Sunshine recorder Campbell Stokes
+Sound level meter
+Decibel meter
+Noise dosimeter
+Sound pressure meter
+Spectrum analyser
+Audio spectrum analyzer
+Guitar tuner
+Clip on tuner
+Electronic tuner
+Piano tuning fork
+Pitch fork
+Metronome app
+Beat counter
+BPM counter
+Level meter
+Loudness meter
+Peak meter
+Phase scope
+Oscilloscope probe
+Logic probe
+Ampere meter
+Milliammeter
+Microammeter
+Smart meter
+Gas meter
+Water meter
+Electric meter
+Kill a watt
+Bike power meter
+Cycle computer
+Bicycle speedometer
+Heart rate chest strap
+Cadence meter
+Running watch
+Swim tracker
+Golf GPS
+Golf launch monitor
+Launch monitor
+Radar launch monitor
+Shot tracker
+Bat speed sensor
+Pitch counter
+Hawk eye
+Goal line technology
+Photo finish
+Timing system
+Electronic timing
+Touch pad timing
+Starting blocks sensor
+Wind gauge athletics
+Measuring tape athletics
+Electronic distance measurement
+Long jump measuring tape
+Javelin measuring tape
+Shot clock timer
+Play clock
+Stopwatch timer
+Split timer
+Rowing machine monitor
+Treadmill display
+Exercise bike monitor
+Sleep tracking ring
+Smart bed sensor
+Smart thermostat
+Nest thermostat
+Thermostat dial
+Humidistat dehumidifier
+Carbon monoxide detector
+Methane detector
+Hydrogen sulfide detector
+Four gas monitor
+Oxygen analyzer
+Gas analyzer
+Emissions tester
+Smog check machine
+Dynamometer bike
+Engine dyno
+Brake tester
+Wheel balancer
+Alignment rack
+Leak down tester
+Cooling system pressure tester
+Coolant tester
+Battery load tester
+Fuel pressure gauge
+Timing light
+Dwell meter
+Spark tester
+OBD scanner
+OBD2 scanner
+Code reader
+Speed recorder
+Event data recorder
+Altimeter watch
+Barometric altimeter watch
+Variometer gliding
+Airspeed indicator pitot
+Turn coordinator
+Horizontal situation indicator
+Glide slope indicator
+Radar altimeter aircraft
+Fuel quantity indicator
+Outside air temperature gauge
+Accelerometer gauge
+Gyroscope sensor
+Magnetometer sensor
+Barometer sensor
+Ambient light sensor
+Proximity sensor phone
+Compass sensor
+Temperature sensor
+Thermistor probe
+RTD sensor
+Thermocouple probe
+Bimetallic strip
+Temperature data logger
+Humidity data logger
+Weather data logger
+Rain logger
+Tipping bucket rain gauge
+Weighing rain gauge
+Optical rain gauge
+Hail pad
+Snow ruler
+Frost gauge
+Frost tube
+Ground thermometer
+Wet bulb globe thermometer
+Heat stress meter
+Wind chill meter
+Kestrel meter
+Weather meter
+Pocket weather meter
+Personal weather station
+Automatic weather station
+Weather radar
+Doppler radar
+Weather satellite
+Wind profiler
+Sodar
+Lidar sensor
+Ceilometer cloud
+Cloud mirror
+Cloud height meter
+Present weather sensor
+Field mill
+Electric field meter
+Static meter
+Compass magnetometer
+Proton magnetometer
+Fluxgate magnetometer
+Ghost meter
+K2 meter
+Gravity meter
+Spring gravimeter
+Absolute gravimeter
+Torsion balance Eotvos
+Pendulum gravimeter
+Accelerograph
+Vibration meter
+Vibration analyzer
+Ultrasonic tester
+Ultrasonic flaw detector
+Coating gauge
+Mil gauge
+Feeler blade
+Spark plug gap gauge
+Sheet gauge
+Bolt gauge
+Nut gauge
+Drill bit gauge
+Shotgun gauge
+Digital microscope
+Optical microscope
+Scanning electron microscope
+Transmission electron microscope
+Stereo microscope
+Compound microscope
+Reticle
+Graticule
+Stage micrometer
+Eyepiece micrometer
+Ocular micrometer
+Slide rule
+Abacus
+Adding machine
+Counting frame
+Hand tally counter
+Footfall counter
+Traffic counter tube
+Pneumatic road tube
+Induction loop
+Axle scale
+Railroad scale
+Hopper scale
+Belt scale
+Conveyor scale
+Checkweigher
+Batch scale
+Load cell scale
+Crane weigher
+Forklift scale
+Pallet scale
+Floor scale
+Bench scale
+Parcel scale
+Price computing scale
+Shop scale
+Market scale
+Produce scale
+Fruit scale
+Fish market scale
+Grocery scale
+Hanging produce scale
+Butcher scale
+Bakery scale
+Baker's scale
+Jewelry balance
+Ounce scale
+Pound scale
+Kilogram scale
+Gram balance
+Milligram scale
+Carat balance
+Assay balance
+Chemical balance
+Torsion scale
+Pendulum scale
+Dial scale
+Mechanical scale
+Doctor's scale
+Physician scale
+Medical scale
+Hospital scale
+Wheelchair scale
+Bed scale
+Chair scale
+Seat scale
+Pet scale
+Dog scale
+Cat scale
+Bird scale
+Reptile scale
+Vet scale
+Animal scale
+Hay scale
+Bale scale
+Milk scale
+Egg scale
+Egg candler
+Egg grader
+Fruit sizer
+Ring sizer gauge
+Ski boot measure
+Cup size calculator
+Hat size tape
+Collar gauge
+Inseam measure
+Sleeve gauge
+Pattern ruler
+Hip curve
+Quilting ruler
+Knitting gauge
+Crochet hook gauge
+Yarn meter
+Fabric counter
+Thread counter
+Pick glass
+Linen tester
+Densimeter
+Yarn tester
+Twist tester
+Fiber tester
+Paper thickness gauge
+Caliper paper
+Book caliper
+Ink density meter
+Color checker
+Colorimeter screen
+Spectrophotometer
+UV Vis spectrometer
+Infrared spectrometer
+Raman spectrometer
+Atomic absorption spectrometer
+Liquid chromatograph
+Thin layer chromatography
+Paper chromatography
+DNA sequencer
+Gene sequencer
+Spectroscope
+Prism spectroscope
+Interferometer Michelson
+Michelson interferometer
+Fabry Perot interferometer
+Laser interferometer
+Wavemeter
+Optical power meter
+Light power meter
+Laser power meter
+Beam profiler
+Light gate timer
+Spark timer
+Motion detector
+Motion sensor ultrasonic
+Range sensor
+Ultrasonic sensor
+Infrared sensor
+Time of flight sensor
+Depth camera
+Laser measure tape
+Digital tape measure
+Smart tape measure
+Bluetooth tape measure
+Sonic tape measure
+Ultrasonic distance meter
+Wheel meter
+Pedometer watch
+Odometer bicycle
+Fare meter
+Parking sensor
+Reversing sensor
+Blind spot sensor
+Rain sensor
+Light sensor car
+Fuel sender
+Level indicator
+Water gauge glass
+Boiler gauge glass
+Float gauge
+Tank level sensor
+Ultrasonic level sensor
+Radar level sensor
+Dip tape
+Dip rod
+Transmission dipstick
+Gauge stick
+Tank dip stick
+Hydrometer jar
+Specific gravity hydrometer
+Baume hydrometer
+Plato hydrometer
+Twaddell hydrometer
+Proof hydrometer
+Alcohol hydrometer
+Sugar refractometer
+Salinity refractometer
+Honey refractometer
+Coolant refractometer
+Urine refractometer
+Gemstone refractometer
+Abbe refractometer
+Polariscope
+Dichroscope
+Gem tester
+Thermal diamond tester
+Moissanite tester
+Karat tester
+Acid test kit
+Touchstone
+Overflow can
+Eureka can
+Displacement can
+Density bottle
+Pycnometer bottle
+Hydrostatic weighing
+Body fat tester
+Bod Pod
+Bone densitometer
+Spirometer machine
+Inspirometer
+Pneumotachograph
+Body plethysmograph
+Nitric oxide meter
+Peak expiratory flow meter
+Lactate meter
+Lactate analyzer
+Blood gas analyzer
+Hematology analyzer
+Coagulometer
+Urinalysis machine
+Biochemistry analyzer
+Microplate reader
+Plate reader
+Colony counter
+Hemoglobinometer
+Thermometer clinical digital
+Automatic blood pressure monitor
+Wrist blood pressure monitor
+Aneroid sphygmomanometer
+Mercury sphygmomanometer
+Doppler fetal monitor
+Fetoscope
+Tocodynamometer
+Cardiotocograph
+Pelvimeter
+Craniometer calipers
+Head caliper
+Goniometer joint
+Inclinometer spine
+Scoliometer
+Grip strength meter
+Pinch gauge
+Esthesiometer
+Two point discriminator
+Tuning fork medical
+Reflex tester
+Thermometer basal
+Fertility monitor
+Pupillometer
+Exophthalmometer
+Perimeter eye
+Visual field analyzer
+Autorefractor
+Keratometer eye
+Corneal topographer
+Ophthalmometer
+Lens clock
+Lens gauge
+PD ruler
+Pupil distance ruler
+Frame ruler
+Sphygmograph
+Pulse wave analyzer
+Arterial stiffness meter
+Capillaroscope
+Laser Doppler flowmeter
+Bladder scanner
+Uroflowmeter
+Cystometer
+Esophageal manometer
+Holter
+Event monitor
+Loop recorder
+Smartwatch ECG
+Kardia
+Wearable sensor
+Patch monitor
+Smart scale kitchen
+Smart thermometer
+Smart meat probe
+Meater
+Thermapen
+Instant read probe
+Dial thermometer
+Stem thermometer
+Pocket thermometer
+Candy probe
+Chocolate thermometer
+Tempering thermometer
+Fat thermometer
+Frying thermometer
+Thermometer fork
+Coffee thermometer
+Milk frothing thermometer
+Tea thermometer
+Brewing thermometer
+Mash thermometer
+Wort hydrometer
+Beer hydrometer
+Wine refractometer
+Vinometer
+Ebulliometer wine
+Sulfite tester
+Acid titration kit
+Titrator
+Karl Fischer titrator
+Moisture analyzer
+Water activity meter
+Texture analyzer
+Viscosity cup
+Zahn cup
+Ford cup
+Brookfield viscometer
+Falling ball viscometer
+Ostwald viscometer
+Rotational viscometer
+Consistometer
+Bostwick consistometer
+Slump cone
+Concrete test hammer
+Rebound hammer
+Core drill tester
+Nuclear density gauge
+Sand cone
+Soil penetrometer
+Cone penetrometer
+Shear vane
+Vane shear tester
+Inclinometer casing
+Settlement gauge
+Crack monitor
+Crack gauge
+Crack width gauge
+Tell tale
+Strain gauge rosette
+Vibrating wire gauge
+Load cell sensor
+Pressure cell
+Earth pressure cell
+Piezometer well
+Water level meter
+Dip meter
+Well sounder
+Well tape
+Interface probe
+Flow meter clamp on
+Venturi meter
+Orifice meter
+Pitot tube meter
+Weir
+V notch weir
+Flume
+Current meter propeller
+Price current meter
+Acoustic current meter
+Electromagnetic current meter
+Mass spec
+Isotope ratio mass spectrometer
+Bubble level vial
+Gimbal level
+Clinometer compass
+Brunton compass
+Geologist's compass
+Silva compass
+Suunto compass
+Map ruler
+Romer scale
+Grid reference tool
+Protractor map
+Navigation plotter
+Parallel rulers
+Course plotter
+Chart dividers
+Nautical dividers
+Station pointer
+Three arm protractor
+Stadimeter
+Range finder binoculars
+Laser binoculars
+Optical square surveying
+Cross staff surveying
+Measuring chain
+Engineer's chain
+Rope stretcher
+Knotted rope
+Cubit rod
+Royal cubit rod
 
 [drop]
 # Not an instrument: labels for whole families of equipment, a kind of testing, a record on paper, an experiment,

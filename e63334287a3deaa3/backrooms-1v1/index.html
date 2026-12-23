@@ -6,9 +6,11 @@
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="backrooms-1v1" data-name="Backrooms 1v1–4v4" data-items="br-outfit br-wrap br-build br-elim br-celebrate" data-locker="#lkOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backrooms 1v1–4v4</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/backrooms-1v1/">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2549,8 +2551,8 @@ function showOnlineEnd(){
   state='end';lobbyShown=false;$('lobby').hidden=true;$('osd').hidden=false;$('hud').hidden=true;$('pause').hidden=true;paused=false;hideGhosts();
   fillOnlineEnd();
   if(RD&&roster.get(Net.uid)===(RD.mw==='b'?'b':'r')&&window.BackRoomStats)BackRoomStats.add('wins',1);
-  // ranked rating (../elo.js): opp is everyone on the other team
-  if(RD&&roster.has(Net.uid)&&window.BackRoomElo){try{const mt=roster.get(Net.uid),s=mt===(RD.mw==='b'?'b':'r')?1:0;BackRoomElo.report({id:Net.room+':'+RD.id,won:!!s,opp:[...roster].filter(([u,t])=>u!==Net.uid&&t!==mt).map(([u])=>({u,s}))})}catch(e){}}
+  // ranked rating (../elo.js): opp is everyone on the other team (mates: your own team, whose Ranked choice counts too)
+  if(RD&&roster.has(Net.uid)&&window.BackRoomElo){try{const mt=roster.get(Net.uid),s=mt===(RD.mw==='b'?'b':'r')?1:0;BackRoomElo.report({id:Net.room+':'+RD.id,won:!!s,mates:[...roster].filter(([u,t])=>u!==Net.uid&&t===mt).map(([u])=>u),opp:[...roster].filter(([u,t])=>u!==Net.uid&&t!==mt).map(([u])=>({u,s}))})}catch(e){}}
   $('end').hidden=false;showAd('adEnd');
   if(document.pointerLockElement)document.exitPointerLock();
 }

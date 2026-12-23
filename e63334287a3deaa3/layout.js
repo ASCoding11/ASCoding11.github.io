@@ -39,7 +39,7 @@
  *   Back Room page and the home page's copy: party (the Party panel, party.js), online (the Online panel,
  *   social.js), daily (a Daily Puzzles card, .gc-daily, if the page has one: it hasn't since every puzzle got a
  *   tile, and an old saved order that names it still loads), one per genre section (<section class="gs gs-<name>"> inside
- *   section.br-games, so a new section is picked up by itself: cars, shooters, parkour, partygames, puzzles, arcade, horror) and
+ *   section.br-games, so a new section is picked up by itself: cars, shooters, parkour, partygames, puzzles, sports, fighting, arcade, horror) and
  *   leaderboards (leaderboard.js).
  *   Phone page: party, online, every GROUPS row (its <h3> and tile grid; id "m-" + the row's name in lowercase
  *   with dashes, "daily" for a row that is only the Daily Puzzles tile, which the page no longer has) and leaderboards. A mode heading (Puzzles, Parkour…) is shown
@@ -372,7 +372,7 @@
   function evRoot() { return phone ? wrap : games && games.parentNode; }
   function evGrids() {
     var r = evRoot();
-    return r ? Array.prototype.slice.call(r.querySelectorAll(phone ? '.grid' : '.br-games .gc-grid, .br-games .pz-grid')) : [];
+    return r ? Array.prototype.filter.call(r.querySelectorAll(phone ? '.grid' : '.br-games .gc-grid, .br-games .pz-grid'), function (g) { return !g.closest('.gs-peek'); }) : [];
   }
   // A grid's shown cards, and where something that spans the whole row splits them.
   function evParts(grid) {
@@ -407,10 +407,19 @@
   }
   // Even again when a card is shown or hidden (the search), its size wish changes, or cards come and go. Only class
   // changes and added or removed children are watched; evenGrid writes attributes and styles, never classes.
+  // A copy of a tab marked .gs-peek comes and goes and isn't part of the layout. (tabs.js now puts its swipe copy,
+  // .gs-ghost, on <body>, outside everything watched here, so this is only a safety net.)
+  function isPeek(n) { return n.nodeType === 1 && n.classList.contains('gs-peek'); }
+  function peekOnly(m) {
+    if (m.type !== 'childList') return !!(m.target.closest && m.target.closest('.gs-peek'));
+    var a = Array.prototype.slice.call(m.addedNodes).concat(Array.prototype.slice.call(m.removedNodes));
+    return a.length > 0 && a.every(isPeek);
+  }
   function evWatch() {
     var r = evRoot();
     if (evObs || !r || !window.MutationObserver) return;
     evObs = new MutationObserver(function (ms) {
+      ms = ms.filter(function (m) { return !peekOnly(m); });
       for (var i = 0; i < ms.length; i++) {
         var t = ms[i].target, g = ms[i].type === 'childList' ? t : t.parentNode;
         if (g && g.nodeType === 1 && (g.matches('.gc-grid, .pz-grid, .grid') || (ms[i].type === 'childList' && g.querySelector && g.querySelector('.gc-grid, .pz-grid, .grid')))) { evenAll(); return; }
@@ -628,7 +637,7 @@
     applySizes(readSize());
   }
   function observe() {
-    if (!obs) obs = new MutationObserver(function () { sync(); });
+    if (!obs) obs = new MutationObserver(function (ms) { if (!ms.every(peekOnly)) sync(); });
     obs.observe(wrap, { childList: true });
     obs.observe(phone ? lists : games, { childList: true });
   }
@@ -666,7 +675,7 @@
       t = h ? h.textContent : 'Daily Puzzles'; s = 'Today’s puzzles and your streak'; cls = 'gs-puzzles';
       ic.innerHTML = svg(ICONS.daily, 21);
     } else {
-      var sec = b[id][0], h2 = sec.querySelector('.gs-head h2'), n = sec.querySelector('.gs-n'), p = sec.querySelector('.gs-tt p'), gi = sec.querySelector('.gs-ic svg');
+      var sec = b[id][0], h2 = sec.querySelector('.gs-head h2'), n = sec.querySelector('.gs-n'), p = sec.querySelector('.gs-tt p'), gi = sec.querySelector('.gs-ic svg') || doc.querySelector('.gs-nav [data-go="gs-' + id + '"] svg');
       t = h2 ? h2.textContent : id; s = (n ? (id === 'puzzles' && puzNText ? puzNText : n.textContent) : '') + (p ? (n ? ' · ' : '') + p.textContent : '');
       if (id === 'puzzles' && work.indexOf('daily') >= 0 && work[work.indexOf('puzzles') - 1] !== 'daily') s = s.replace(/\s*\+\s*daily/i, '');
       cls = 'gs-' + id;
@@ -1016,7 +1025,7 @@
   function withTabs(fn) {
     if (window.BRTabs) { fn(); return; }
     // the home page's reveal() loads this file without tabs.js: fetch it from this file's own folder
-    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261210c';
+    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261217c';
     s.onload = function () { if (window.BRTabs) fn(); };
     doc.head.appendChild(s);
   }
@@ -1025,10 +1034,10 @@
     var btns = Array.prototype.slice.call(nav.querySelectorAll('[data-go]'));
     if (!btns.length) return;
     function secOf(b) { var h = byId(b.getAttribute('data-go')); return h && h.closest('section.gs'); }
-    function count() {
+    function count() {   // li.ga-it: the Archive's rows (archive.js); .al-it: the All tab's tiles (gamesearch.js)
       btns.forEach(function (b) {
         var s = secOf(b), sm = b.querySelector('small'); if (!s || !sm) return;
-        var n = s.querySelectorAll('article.gc, article.pz').length; if (sm.textContent !== String(n)) sm.textContent = String(n);
+        var n = s.querySelectorAll('article.gc, article.pz, li.ga-it, .al-it').length; if (sm.textContent !== String(n)) sm.textContent = String(n);
         sm.setAttribute('data-noi18n', '');
       });
     }
@@ -1040,7 +1049,8 @@
     // starred a game, and on the first game type while they haven't (an empty tab is no way to start).
     var favTab = btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-favs'; })[0], favN = 0;
     try { var fv = JSON.parse(localStorage.getItem('br:favs') || '[]'); favN = Array.isArray(fv) ? fv.length : 0; } catch (e) {}
-    var first = favTab && !favN ? btns.filter(function (b) { return b !== favTab; })[0] : btns[0];
+    // New (newest.js) and All (gamesearch.js) come next but aren't where the page starts: it opens on the first game type.
+    var first = favTab && favN ? favTab : btns.filter(function (b) { return b !== favTab && b.getAttribute('data-go') !== 'gs-new' && b.getAttribute('data-go') !== 'gs-all'; })[0] || btns[0];
     if (favTab && favN) { kept = 'favs'; try { localStorage.setItem(TAB_KEY, kept); } catch (e) {} }
     else if (favTab && kept === 'favs') { kept = ''; try { localStorage.removeItem(TAB_KEY); } catch (e) {} }
     show(btns.filter(function (b) { return b.getAttribute('data-go') === 'gs-' + kept; })[0] || first);

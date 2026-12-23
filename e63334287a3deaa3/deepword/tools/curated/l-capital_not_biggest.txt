@@ -122,6 +122,8 @@ San Marino|City of San Marino|San Marino City|Citta di San Marino
 Ngerulmud|Melekeok|Ngerulmund|Ngerelmud
 Port of Spain|Puerto Espana
 Naypyidaw|Nay Pyi Daw
+# Sudan: Omdurman, across the Nile, has more people than Khartoum itself.
+Khartoum
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

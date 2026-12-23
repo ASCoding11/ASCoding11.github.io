@@ -140,5 +140,87 @@ dr nutcase
 angel kitty
 reptillus maximus
 pizza planet truck
+# More from the films: Andy's robot and snake, Sid's other toys, Emily and Daisy, Totoro, the Toy Story Toons and TV specials, and the crew of Lightyear (the film Andy saw).
+Robot
+Snake
+Legs
+Frog
+Jingle Joe
+Walking Car
+Emily
+Daisy
+Totoro
+Neptuna
+Fast Food Buzz
+Captain Suds
+Sox
+Izzy Hawthorne
+Mo Morrison
+Darby Steel
+Alisha Hawthorne
+Commander Burnside
+Zyclops
+Ivan
+Kiko
+Transitron
+Mr Jones
+Ron
+Pocketeers
+Battlesaurs
+Cleric
+# pass 2: more real answers
+Mrs Nesbitt
+Troikas
+Magic 8 Ball|magic eight ball
+See n Say|farmer says|the farmer says
+Roly Poly Clown
+Toddle Tots
+Rockmobile
+Burned Rag Doll
+Sids mom
+Mr Konishi|konishi
+Spanish Buzz|spanish mode buzz|el buzzo
+One-Eyed Bart|one eyed bart
+One-Eyed Betty|one eyed betty
+Jack-in-the-Box|jack in the box
+Axel the carnie
+Miss Wendy
+Rib Tickles|miss rib tickles|officer rib tickles
+Rejean
+Combat Carl Jr
+PEZ Cat
+Goliathon
+Mason
+Ray-Gon|ray gon
+T-Bone|t bone
+Lizard Wizard
+Vlad the Engineer
+Tae-Kwon Doe|tae kwon doe
+Super Pirate
+Gary Grappling Hook
+DJ Blu-Jay|dj blu jay
+Funky Monk
+Bozu the Ninja Clown|bozu
+Ghost Burger
+Pizza Bot
+Koala Kopter
+Nervous Sys-Tim|nervous sys tim
+Condorman
+Beef Stewardess
+Roxy Boxy
+Recycle Ben
+Chuck E Duck
+Cuddles
+Drips
+Babs
+Helga
+Mira Nova
+Booster
+XR
+Commander Nebula
+NOS-4-A2|nos4a2
+DERIC
+Airman Diaz|diaz
+Featheringhamstan
 
 [drop]

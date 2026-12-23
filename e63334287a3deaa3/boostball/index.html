@@ -6,9 +6,11 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the hidden garage and the Kit while they are not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="boostball" data-name="Boostball" data-items="bb-decal bb-trail bb-goal bb-topper bb-hat bb-wheels bb-engine" data-gate="garage"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boostball</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/boostball/">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,6 +215,62 @@ body.touch #hint{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 70px)
 body.free #scorebar .sc{display:none}
 @media (max-width:640px){#scorebar .sc{font-size:26px;min-width:48px}#clock{font-size:22px;min-width:82px;padding-top:4px}#tnames{top:calc(max(10px,env(safe-area-inset-top)) + 36px)}}
 
+/* On your own (solo.js): the panel at the top during a drill or the tour, and its screens */
+#soloBar{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);width:min(560px,calc(100vw - 150px));background:rgba(8,12,30,.86);border:1px solid var(--line);border-radius:10px;padding:9px 14px 10px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#soloBar .sb-h{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink-2)}
+#soloBar .sb-h b{font-family:var(--f-d);font-weight:400;font-style:italic;font-size:19px;color:#fff}
+#soloBar .sb-r{margin-left:auto;font-family:var(--f-d);font-weight:400;font-size:15px;color:#ffd34a;white-space:nowrap}
+#soloBar p{margin:4px 0 0;font-size:17px;line-height:1.3;color:#dfe7fb}
+#soloBar p b{color:#ffd34a;font-family:var(--f-d);font-weight:400;font-size:.88em;text-transform:uppercase;white-space:nowrap}
+#soloBar p em{font-style:normal;color:var(--good)}
+.sb-dots{display:inline-flex;gap:5px}.sb-dots i{width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.sb-dots .now{border-color:#ffd34a}.sb-dots .ok{background:var(--good);border-color:var(--good)}.sb-dots .no{background:var(--bad);border-color:var(--bad)}
+.sb-meter{height:7px;margin-top:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}.sb-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd34a,#ff6a1a)}
+.sb-b{display:flex;gap:8px;margin-top:8px}
+.sb-b button{pointer-events:auto;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.08);padding:4px 11px;font-size:14px;font-weight:700}
+.sb-b button:hover{background:rgba(255,255,255,.18)}
+.sb-b kbd{font-family:var(--f-d);font-weight:400;font-size:11px;color:var(--ink-2);margin-left:5px}
+#solo .card{width:min(660px,100%)}
+#solo .row{margin-top:16px}#solo .row.end{justify-content:flex-end}
+.split.solo2{flex-wrap:nowrap}.solo2 .btn{flex:1 1 auto;min-width:0;font-size:15px;padding:11px 10px;white-space:nowrap}
+#newHere{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 8px 9px 12px;border:1px solid rgba(255,211,74,.55);border-radius:10px;background:rgba(255,211,74,.1);font-size:16px}
+#newHere span{flex:1;line-height:1.25}#newHere .btn{flex:none;font-size:15px;padding:9px 16px}
+#newHere .x{flex:none;border:0;background:none;color:var(--ink-2);font-weight:700;font-size:16px;width:34px;height:34px;padding:0}
+.stars{color:#ffd34a;letter-spacing:.06em;white-space:nowrap}.stars u{text-decoration:none;color:rgba(255,255,255,.2)}
+.drills{display:grid;gap:10px}
+.drill{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.35fr);gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.22);padding:10px 12px}
+.drill svg{width:44px;height:44px;fill:none;stroke:var(--blue-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt b{font-family:var(--f-d);font-weight:400;font-style:italic;font-size:18px}.dt p{margin:2px 0 0;font-size:14.5px;line-height:1.3;color:var(--ink-2)}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.lv button{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--line);border-radius:8px;background:rgba(47,140,255,.14);padding:6px 3px;font-size:14px;line-height:1.25}
+.lv button:hover{background:rgba(47,140,255,.32)}.lv small{font-size:12px;color:var(--ink-2)}
+.bigpts{font-family:var(--f-d);font-size:52px;line-height:1;margin:6px 0 10px}.bigpts small{font-size:20px;color:var(--ink-2)}.bigpts .stars{font-size:30px;margin-left:8px;vertical-align:8px}
+.shots{display:flex;gap:8px}.shots span{flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 2px;font-size:13px;color:var(--ink-2)}
+.shots b{display:block;font-family:var(--f-d);font-weight:400;font-size:18px;color:#fff}.shots .ok{background:rgba(70,227,154,.16);border-color:rgba(70,227,154,.5)}.shots .no{background:rgba(255,93,108,.14)}
+.next{border:1px solid rgba(140,200,255,.4);border-radius:10px;background:rgba(47,140,255,.14);padding:11px 14px;margin:0 0 12px;text-align:center}
+.next small,.cupbox>small{display:block;font-family:var(--f-d);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.next b{display:block;font-family:var(--f-d);font-weight:400;font-size:22px;line-height:1.25;margin:2px 0}.next i{color:var(--ink-2);font-size:.75em}.next span{font-size:15px;color:var(--ink-2)}
+.next.gold{border-color:#ffd34a;background:rgba(255,211,74,.14)}.next.gold b,.cups{color:#ffd34a}
+.league td{background:rgba(255,255,255,.04)}.league .me td{background:rgba(var(--t0-rgb),.24)}.league .cut td{border-bottom:2px solid rgba(255,211,74,.6)}
+.cupbox{margin-top:12px;display:grid;gap:5px}.cupbox>small{margin-top:4px}
+.cupbox div{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:16px;background:rgba(0,0,0,.25);border-radius:6px;padding:5px 10px;color:var(--ink-2)}
+.cupbox div span:first-child{text-align:right}.cupbox div b{color:#fff;font-variant-numeric:tabular-nums}.cupbox .w{color:#fff;font-weight:700}
+.padf{box-shadow:inset 0 0 0 3px #ffd34a!important;filter:brightness(1.25)}
+body.touch #soloBar{width:min(520px,calc(100vw - 320px));padding:7px 12px 8px}
+body.touch #soloBar p{font-size:15px}
+body.touch .sb-b button{padding:8px 14px}
+@media (max-width:640px){
+  #soloBar,body.touch #soloBar{left:max(64px,calc(env(safe-area-inset-left) + 64px));right:12px;transform:none;width:auto}
+  body.solo.touch #boost{top:max(190px,calc(env(safe-area-inset-top) + 190px))}
+  #soloBar .sb-h{gap:7px;font-size:13px;flex-wrap:wrap}#soloBar .sb-h b{font-size:16px}#soloBar p{font-size:15px}
+  .drill{grid-template-columns:36px minmax(0,1fr)}.drill svg{width:36px;height:36px}.lv{grid-column:1/-1}
+  #solo .card{padding:18px 14px}
+  .split.solo2{gap:8px}.solo2 .btn{font-size:13.5px;padding:12px 9px}
+  body.touch #hint{top:calc(max(10px,env(safe-area-inset-top)) + 168px)} /* under the boost gauge, not beside it: there is no room */
+}
+body.solo.touch #hint{display:none}
+@media (max-height:480px){body.solo #banner{top:46%}#soloBar p{font-size:14px}}
+
 /* Controls panel (../keybinds.js): dark glass card with the angled buttons */
 :root{--kb-bg:var(--glass-2);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--blue);--kb-accent-ink:#fff;--kb-warn:var(--bad);
   --kb-border:1px solid var(--line);--kb-radius:14px;--kb-key-radius:4px;--kb-key-border:1px solid var(--line);--kb-key-bg:rgba(255,255,255,.08);
@@ -262,6 +320,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
     <div id="speed" data-noi18n>0 KM/H</div>
     <div id="camTag">BALL CAM · <span data-kb="ballcam" data-kb-short data-kb-case="upper">Y</span></div>
     <div id="hint"></div>
+    <div id="soloBar" hidden data-noi18n data-no-ad-refresh></div>
     <div id="flash"></div>
     <button id="pauseBtn" type="button" aria-label="Pause">II</button>
     <div id="touch" hidden>
@@ -282,6 +341,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
           <h1>Boostball</h1>
         </div>
         <p class="tag">Rocket-powered car soccer. Drive, jump, flip and fly to knock a giant ball into the other team's net.</p>
+        <div id="newHere" hidden><span>New here? Learn the controls in two minutes.</span><button id="newYes" class="btn org" type="button">Show me</button><button id="newNo" class="x" type="button" aria-label="No thanks">✕</button></div>
         <button id="quick" class="btn big" type="button">Quick match</button>
         <div class="roomrow">
           <div class="prefix"><span>bb-</span><input id="room" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Room code" placeholder="room code"></div>
@@ -297,9 +357,18 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
           <span class="lbl">Bots</span>
           <div class="seg" id="diffSeg" role="group" aria-label="Bot difficulty"><button type="button" data-d="easy">Rookie</button><button type="button" data-d="normal">Pro</button><button type="button" data-d="hard">All-Star</button></div>
         </div>
-        <div class="split">
+        <div class="opts">
+          <span class="lbl">Length</span>
+          <div class="seg" id="lenSeg" role="group" aria-label="Match length against bots"><button type="button" data-n="2">2 min</button><button type="button" data-n="3">3 min</button><button type="button" data-n="5">5 min</button></div>
+        </div>
+        <div class="split solo2">
           <button id="practice" class="btn alt" type="button">Practice vs bots</button>
+          <button id="season" class="btn alt" type="button">Season</button>
+        </div>
+        <div class="split solo2">
+          <button id="training" class="btn alt" type="button">Training</button>
           <button id="freeplay" class="btn alt" type="button">Free play</button>
+          <button id="learn" class="btn alt" type="button">Tutorial</button>
         </div>
         <p id="netMsg" class="msg" role="status"></p>
         <details>
@@ -315,11 +384,12 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
             <div><dt data-kb="ballcam" data-kb-sep=" · " data-kb-case="upper">Y · M-CLICK</dt><dd>Ball cam on/off</dd></div>
             <div><dt data-kb="chat1 chat2 chat3 chat4" data-kb-short data-kb-case="upper">1 – 4</dt><dd>Quick chat</dd></div>
             <div><dt data-kb="board" data-kb-case="upper">TAB</dt><dd>Scoreboard</dd></div>
-            <div><dt data-kb="reset" data-kb-case="upper">R</dt><dd>Free play: reset ball</dd></div>
+            <div><dt data-kb="reset" data-kb-case="upper">R</dt><dd>Free play and training: reset</dd></div>
+            <div><dt data-kb="skip" data-kb-case="upper">N</dt><dd>Training: skip to the next shot</dd></div>
             <div><dt>ESC</dt><dd>Pause, switch team, invite</dd></div>
           </dl>
           <button class="btn alt" id="keysMenu" type="button" style="margin-top:8px">Change keys</button>
-          <p class="note" style="margin:6px 0 0">Gamepads work too: RT/LT drive, A jump, B boost, X powerslide, Y ball cam.</p>
+          <p class="note" style="margin:6px 0 0">Gamepads work too, menus included: RT/LT drive, left stick steers and tilts, A jump, B boost, X drift, LB/RB air roll, Y ball cam, D-pad quick chat (up resets in free play and training), Back scoreboard, Start pause.</p>
         </details>
         <details>
           <summary>Settings</summary>
@@ -373,6 +443,10 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
     </div>
   </section>
 
+  <section id="solo" class="overlay center" hidden data-noi18n aria-label="Boostball">
+    <div class="card mini" id="soloCard"></div>
+  </section>
+
   <section id="end" class="overlay center" hidden>
     <div class="card mini">
       <h2 id="endTitle">Victory!</h2>
@@ -390,11 +464,14 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../modelkit.js"></script> <!-- shapes for the cars and wheels (see README) -->
+<script src="../carkit.js"></script>
 <script src="../keybinds.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
+<script src="solo.js"></script> <!-- training, the tour and the season against bots (see README) -->
 <script>
 (function(){
 'use strict';
@@ -483,6 +560,8 @@ const TSCALE=2*Math.PI/65536*1000;
 const AIR_T={p:130*TSCALE,y:95*TSCALE,r:400*TSCALE},AIR_D={p:30*TSCALE,y:20*TSCALE,r:50*TSCALE},MAX_ANG=5.5;
 // Getting back on your wheels
 const AUTOFLIP_IMP=200*UU,AUTOFLIP_TORQUE=50,AUTOFLIP_TIME=.4,AUTOROLL_TORQUE=80,AUTOROLL_FORCE=100*UU;
+// Online matches last four minutes: a page from before this change cuts a longer clock down to that, so the length
+// can't differ within a room. Against bots you pick two, three or five minutes (five, the usual length, to start with).
 const MATCH_MS=4*60*1000,CELEBRATE_MS=3500,COUNT_MS=3000,DEMO_MS=3000,MAX_ROOM=6;
 // Team colours: Settings → Team colours picks a pair (saved as boostball-teams); online, everyone uses the room
 // host's pick (round.tc). Every pair was checked with simulated protanopia, deuteranopia and tritanopia (Machado 2009):
@@ -508,7 +587,8 @@ const SCHEMES=[
     ink:lum(c)>.42?'#0d1222':'#fff'},o,{hex:css(c),rgb:[0,1,2].map(i=>ch(c,i)).join(',')})});
 })();
 const TEAM=[{dir:1},{dir:-1}];
-const TN=t=>T(TEAM[t].name);   // a team's colour name, in the player's language
+let SOLO=null;                 // training, the tour and the season (solo.js), made further down; null if it didn't load
+const TN=t=>SOLO&&SOLO.team(t)||T(TEAM[t].name);   // a team's colour name, in the player's language (in a season match, the club's name)
 let schemeIdx=0;
 function useScheme(i){schemeIdx=SCHEMES[i]?i:0;for(let t=0;t<2;t++)Object.assign(TEAM[t],SCHEMES[schemeIdx].t[t])}
 useScheme(0);
@@ -566,16 +646,16 @@ const kitOf=v=>{
 };
 const kitStr=k=>k?k.join('.').replace(/(\.0)+$/,''):'';
 // ---- Exclusive gifts: goal explosions made for one player each (README, "Exclusive gifts"; ../captains.js GIFTS) ----
-// Carbon Star (made for Carbon), Cloudburst (made for Grey), Event Horizon (made for Khoren) and Herman (made for
-// Shaw). Each owner wears theirs from the Locker (a button under the garage that only they see); the captains may wear
+// Carbon Star (made for Carbon), Cloudburst (made for Grey), Event Horizon (made for Khoren), Herman (made for
+// Shaw), and Sandworm and Doomfire (made for the site's two owners, the Captains). Each owner wears theirs from the Locker (a button under the garage that only they see); the captains may wear
 // them too, from their Kit. A gift travels like any goal explosion, as its goal number (no) in the kit (kt), and is
 // drawn by its own file beside this page, fetched only when it can be needed (fx is null until then). Whatever a player's data claims, a page draws a gift only for a goal by an
 // account that has it (giftScorer: its own account here, or the scorer's account id in the room); anyone else, and every
 // bot, gets the plain fireball. Only one can be worn in the goal slot at a time. The test switches ?carbonstar=1,
-// ?cloudburst=1, ?eventhorizon=1 and ?herman=1 (localhost or an automated browser only) show the Locker with that gift
+// ?cloudburst=1, ?eventhorizon=1, ?herman=1, ?sandworm=1 and ?doomfire=1 (localhost or an automated browser only) show the Locker with that gift
 // for testing.
 // To add one: a row here (a new goal number at the end of kit.js's GOALS, a new on/off key), the item in ../cosmetics.js
-// with give 'exclusive', the owner in ../captains.js GIFTS, and a file that offers play/update/stop/warm/Preview.
+// with give 'exclusive', the owner in ../captains.js GIFTS (or, for one made for the Captains, CAPTAIN_GIFTS alone), and a file that offers play/update/stop/warm/Preview.
 const GIFTS=[
   {id:'bb-goal-carbon-star',no:22,name:'Carbon Star',owner:'Carbon',file:'carbon-star.js',make:'BoostballCarbonStar',test:'carbonstar',key:'gift',
     about:'When you score, a dying red star flares in the goal and a ripple carries the whole arena out into deep space until the kickoff. Everyone in the match sees it.'},
@@ -584,7 +664,12 @@ const GIFTS=[
   {id:'bb-goal-event-horizon',no:45,name:'Event Horizon',owner:'Khoren',file:'event-horizon.js',make:'BoostballEventHorizon',test:'eventhorizon',key:'gift-event-horizon',
     about:'When you score, a ring of light bursts out of the goal and races over the pitch, the walls and the ceiling, turning the whole arena into a glowing galactic grid until it rolls back before the kickoff. Everyone in the match sees it.'},
   {id:'bb-goal-herman',no:46,name:'Herman',owner:'Shaw',file:'herman.js',make:'BoostballHerman',test:'herman',key:'gift-herman',
-    about:'When you score, fire bursts out of the goal, HERMAN pops out in big letters and his face flies out to hang in the air in front of the goal, just chilling, with flames flickering behind it until the kickoff. Everyone in the match sees it.'}
+    about:'When you score, fire bursts out of the goal, HERMAN pops out in big letters and his face flies out to hang in the air in front of the goal, just chilling, with flames flickering behind it until the kickoff. Everyone in the match sees it.'},
+  // the owners' own two (the Captains: no GIFTS entry in ../captains.js, only CAPTAIN_GIFTS)
+  {id:'bb-goal-sandworm',no:47,name:'Sandworm',owner:'the Captains',file:'sandworm.js',make:'BoostballSandworm',test:'sandworm',key:'gift-sandworm',
+    about:'When you score, a sandstorm rolls over that end of the arena, the sand in front of the goal bulges and a giant sandworm bursts out, swallows the ball whole and dives back under before the storm clears. Everyone in the match sees it.'},
+  {id:'bb-goal-doomfire',no:48,name:'Doomfire',owner:'the Captains',file:'doomfire.js',make:'BoostballDoomfire',test:'doomfire',key:'gift-doomfire',
+    about:'When you score, a ring of green runes burns into the pitch, green lightning cracks down from a black storm cloud and a blast of emerald fire tears the ground open. A towering sorcerer king in an iron crown rises out of the fire, catches lightning in both fists, throws it down at the pitch in a ring of fire and burns away. Everyone in the match sees it.'}
 ];
 for(const g of GIFTS){g.fx=null;g.asked=false}
 const giftById=id=>GIFTS.find(g=>g.id===id)||null,giftByNo=no=>no?GIFTS.find(g=>g.no===no)||null:null;
@@ -628,9 +713,9 @@ const BOT_NAMES=[
 ];
 const QUICK_CHAT=['Nice shot!','What a save!','Great pass!','Thanks!'];
 const DIFF={
-  easy:{name:'Rookie',react:.42,boost:.38,speed:.8,flip:.38,aerial:0,noise:2.5,keeper:.62,aim:.25,steer:2.6,swing:.35,pads:.5,padsBelow:25},
-  normal:{name:'Pro',react:.15,boost:.78,speed:.95,flip:.78,aerial:.35,noise:1,keeper:.88,aim:.5,steer:3,swing:.35,pads:.8,padsBelow:35},
-  hard:{name:'All-Star',react:.1,boost:1,speed:1,flip:1,aerial:.5,noise:.4,keeper:1,aim:.8,steer:4,swing:.35,pads:1,padsBelow:45}
+  easy:{name:'Rookie',react:.42,boost:.38,speed:.8,flip:.38,aerial:0,noise:2.5,keeper:.62,aim:.25,steer:2.6,swing:.35,pads:.5,padsBelow:25,high:.5,late:.13},
+  normal:{name:'Pro',react:.15,boost:.78,speed:.95,flip:.78,aerial:.35,noise:1,keeper:.88,aim:.5,steer:3,swing:.35,pads:.8,padsBelow:35,high:.85,late:.06},
+  hard:{name:'All-Star',react:.1,boost:1,speed:1,flip:1,aerial:.5,noise:.4,keeper:1,aim:.8,steer:4,swing:.35,pads:1,padsBelow:45,high:1,late:.02}
 };
 
 // ---------- collision world ----------
@@ -1158,8 +1243,8 @@ const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x0b1433,240,640);
 const camera=new THREE.PerspectiveCamera(74,1,.25,1600);
 camera.position.set(0,30,-70);
-scene.add(new THREE.HemisphereLight(0xcfe0ff,0x1a2a22,.82));
-const sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(30,80,-20);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x1a2a22,.78));
+const sun=new THREE.DirectionalLight(0xffffff,.59);sun.position.set(30,80,-20);scene.add(sun);
 // Pretty graphics: the sun moves almost straight overhead and casts real shadows of the cars and the ball onto the pitch, so
 // a shadow sits under the thing that casts it (which is also how you judge the ball's height). One shadow map covers the
 // whole pitch; only cars and the ball are drawn into it, so it costs a handful of draw calls.
@@ -1168,10 +1253,11 @@ const sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(30,80,-20);s
   c.left=-hx;c.right=hx;c.top=hz;c.bottom=-hz;c.near=20;c.far=140;
   sun.shadow.mapSize.set(2048,3072);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=2;
 })();
-const fill=new THREE.DirectionalLight(0x9fb8ff,.25);fill.position.set(-40,30,60);scene.add(fill);
+const fill=new THREE.DirectionalLight(0x9fb8ff,.24);fill.position.set(-40,30,60);scene.add(fill);
 let gfx=store.get('gfx','high');
+let viewW=1,viewH=1;   // the canvas on the page, in CSS pixels
 function resize(){
-  const w=canvas.clientWidth||innerWidth,h=canvas.clientHeight||innerHeight;
+  const w=viewW=canvas.clientWidth||innerWidth,h=viewH=canvas.clientHeight||innerHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,gfx==='high'?2:1));
   renderer.setSize(w,h,false);camera.aspect=w/h;
   camera.fov=baseFov();camera.updateProjectionMatrix();
@@ -1474,7 +1560,7 @@ const bloom=(function(){
   const bright=mk('uniform vec2 px;void main(){vec3 c=(texture2D(t,vUv+px*vec2(-1.,-1.)).rgb+texture2D(t,vUv+px*vec2(1.,-1.)).rgb+texture2D(t,vUv+px*vec2(-1.,1.)).rgb+texture2D(t,vUv+px).rgb)*.25;float m=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.86,1.,m),1.);}',{px:{value:new THREE.Vector2()}});
   const blur=mk('uniform vec2 d;void main(){vec3 c=texture2D(t,vUv).rgb*.227;c+=(texture2D(t,vUv+d*1.385).rgb+texture2D(t,vUv-d*1.385).rgb)*.316;c+=(texture2D(t,vUv+d*3.231).rgb+texture2D(t,vUv-d*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}',{d:{value:new THREE.Vector2()}});
   // the last pass redraws the frame with the glow added, a little more colour and contrast, and darker corners
-  const mix=mk('uniform sampler2D b;uniform sampler2D b2;uniform float k;uniform float k2;void main(){vec3 c=clamp(texture2D(t,vUv).rgb+texture2D(b2,vUv).rgb*k2+texture2D(b,vUv).rgb*k,0.,1.);float l=dot(c,vec3(.2126,.7152,.0722));c=clamp(mix(vec3(l),c,1.1),0.,1.);c=mix(c,c*c*(3.-2.*c),.35);vec2 q=vUv-.5;c*=1.-dot(q,q)*.6;gl_FragColor=vec4(c,1.);}',{b:{value:null},b2:{value:null},k:{value:.3},k2:{value:.32}});
+  const mix=mk('uniform sampler2D b;uniform sampler2D b2;uniform float k;uniform float k2;uniform vec2 px;uniform float sh;void main(){vec3 s=texture2D(t,vUv).rgb;vec3 n=(texture2D(t,vUv+vec2(px.x,0.)).rgb+texture2D(t,vUv-vec2(px.x,0.)).rgb+texture2D(t,vUv+vec2(0.,px.y)).rgb+texture2D(t,vUv-vec2(0.,px.y)).rgb)*.25;s+=clamp(s-n,-.1,.1)*sh;vec3 c=clamp(s+texture2D(b2,vUv).rgb*k2+texture2D(b,vUv).rgb*k,0.,1.);float l=dot(c,vec3(.2126,.7152,.0722));c=clamp(mix(vec3(l),c,1.1),0.,1.);c=mix(c,c*c*(3.-2.*c),.35);vec2 q=vUv-.5;c*=1.-dot(q,q)*.6;gl_FragColor=vec4(c,1.);}',{b:{value:null},b2:{value:null},k:{value:.3},k2:{value:.32},px:{value:new THREE.Vector2()},sh:{value:.3}});
   const cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),bright),sc=new THREE.Scene();sc.add(quad);quad.frustumCulled=false;
   const sz=new THREE.Vector2(),zero=new THREE.Vector2();let tex=null,a=null,b=null,ha=null,hb=null,w=0,h=0,dead=false;
   function pass(m,src,dst){quad.material=m;m.uniforms.t.value=src;renderer.setRenderTarget(dst);renderer.render(sc,cam)}
@@ -1498,7 +1584,7 @@ const bloom=(function(){
       blur.uniforms.d.value.set(1/ha.width,0);pass(blur,ha.texture,hb);blur.uniforms.d.value.set(0,1/ha.height);pass(blur,hb.texture,ha);
       blur.uniforms.d.value.set(1/a.width,0);pass(blur,ha.texture,b);blur.uniforms.d.value.set(0,1/a.height);pass(blur,b.texture,a);
       blur.uniforms.d.value.set(2.2/a.width,0);pass(blur,a.texture,b);blur.uniforms.d.value.set(0,2.2/a.height);pass(blur,b.texture,a);
-      mix.uniforms.b.value=a.texture;mix.uniforms.b2.value=ha.texture;pass(mix,tex,null);
+      mix.uniforms.b.value=a.texture;mix.uniforms.b2.value=ha.texture;mix.uniforms.px.value.set(1/w,1/h);pass(mix,tex,null);
     }catch(e){dead=true;renderer.setRenderTarget(null);renderer.autoClear=true}
   }
   return{run};
@@ -1648,6 +1734,8 @@ function updateLanding(show){
 
 // ---------- boost pads ----------
 const PADS=[];
+let padTops=null;   // the small pads' colours
+const PAD_LIT=new THREE.Color(0xffc04a),PAD_DIM=new THREE.Color(0x4a3a22);
 (function(){
   const sx=AW/4096,sz=AL/5120;
   const small=[[0,-4240],[-1792,-4184],[1792,-4184],[-940,-3308],[940,-3308],[0,-2816],[-3584,-2484],[3584,-2484],[-1788,-2300],[1788,-2300],[-2048,-1036],[0,-1024],[2048,-1036],[-1024,0]];
@@ -1655,25 +1743,25 @@ const PADS=[];
   for(const [x,y] of small){list.push([x*sx,y*sz,false]);list.push([-x*sx,-y*sz,false])}
   for(const [x,y] of [[-3584,0],[-3072,-4096],[3072,-4096]]){list.push([x*sx,y*sz,true]);list.push([-x*sx,-y*sz,true])}
   const baseM=new THREE.MeshLambertMaterial({color:0x22283a}),ringM=new THREE.MeshBasicMaterial({color:0xffb347});
-  const orbM=new THREE.MeshBasicMaterial({color:0xffc04a}),dimM=new THREE.MeshBasicMaterial({color:0x4a3a22});
+  const LIT=0xffc04a,orbM=new THREE.MeshBasicMaterial({color:LIT});
   const bigBase=new THREE.CylinderGeometry(2.1,2.4,.2,6),smBase=new THREE.CylinderGeometry(1.2,1.35,.14,6);
   const orbG=new THREE.SphereGeometry(.85,16,12),smTop=new THREE.CylinderGeometry(.7,.7,.16,16);
+  // Every base is one mesh, so are the rings, and so are the small pads' tops (a pad that is used up darkens its own
+  // stretch of the vertex colours): 9 draw calls for the 34 pads instead of 74. Only the big pads' orbs move on their own.
+  const bases=[],rings=[],tops=[],ringG=new THREE.TorusGeometry(1.8,.1,6,24).rotateX(Math.PI/2),at=(x,y,z)=>new THREE.Matrix4().makeTranslation(x,y,z);
   list.forEach(([x,z,big],i)=>{
-    const g=new THREE.Group();g.position.set(x,0,z);
-    g.add(new THREE.Mesh(big?bigBase:smBase,baseM));
-    let orb;
-    if(big){orb=new THREE.Mesh(orbG,orbM);orb.position.y=1.7;g.add(orb);const r=new THREE.Mesh(new THREE.TorusGeometry(1.8,.1,6,24),ringM);r.rotation.x=Math.PI/2;r.position.y=.14;g.add(r)}
-    else{orb=new THREE.Mesh(smTop,orbM);orb.position.y=.07;g.add(orb)}
-    scene.add(g);
-    PADS.push({i,x,z,big,t:0,g,orb,dim:dimM,lit:orbM});
+    const p={i,x,z,big,t:0,on:true};PADS.push(p);
+    bases.push([big?bigBase:smBase,at(x,0,z)]);
+    if(big){p.g=new THREE.Group();p.g.position.set(x,0,z);p.orb=new THREE.Mesh(orbG,orbM);p.orb.position.y=1.7;p.g.add(p.orb);scene.add(p.g);MAP.push(p.g);rings.push([ringG,at(x,.14,z)])}
+    else{p.v0=tops.length*smTop.attributes.position.count;p.vn=smTop.attributes.position.count;tops.push([smTop,at(x,.07,z),LIT])}
   });
+  for(const [l,m] of [[bases,baseM],[rings,ringM],[tops,new THREE.MeshBasicMaterial({vertexColors:true})]]){const w=new THREE.Mesh(joinGeoms(l),m);w.userData.small=true;scene.add(w);MAP.push(w);if(l===tops)padTops=w.geometry.attributes.color}
 })();
-for(const p of PADS)MAP.push(p.g);
 function padsVisual(now,time){
   for(const p of PADS){
     const up=now>=p.t;
     if(p.big){p.orb.visible=up;p.orb.position.y=1.7+Math.sin(time*2.4+p.i)*.18;p.orb.rotation.y=time}
-    else p.orb.material=up?p.lit:p.dim;
+    else if(up!==p.on){p.on=up;const c=up?PAD_LIT:PAD_DIM;for(let i=0;i<p.vn;i++)padTops.setXYZ(p.v0+i,c.r,c.g,c.b);padTops.needsUpdate=true}
   }
 }
 
@@ -1713,10 +1801,10 @@ function box(g,w,h,d,x,y,z,mat,rx,ry){const m=new THREE.Mesh(new THREE.BoxGeomet
 // wheels and tapers at the nose and tail, a cabin of dark glass that leans in toward the top, and a painted roof.
 // All three bodies fill the same hitbox (CAR_HX/HY/HZ): only the look differs.
 const SHARED_G=new Set();
-const tyreG=(()=>{const g=new THREE.LatheGeometry([[.2,-.15],[.31,-.15],[.35,-.11],[.36,-.05],[.36,.05],[.35,.11],[.31,.15],[.2,.15]].map(([r,y])=>new THREE.Vector2(r,y)),28);g.rotateZ(Math.PI/2);return g})();
-const wheelG=tyreG;
-const hubG=new THREE.CylinderGeometry(.235,.235,.27,20);hubG.rotateZ(Math.PI/2);
-const spokeG=new THREE.BoxGeometry(.3,.44,.06),capG=new THREE.CylinderGeometry(.07,.07,.32,10);capG.rotateZ(Math.PI/2);
+// The wheel is ../carkit.js's: a tyre, a rim in the accent colour, and the dark parts behind the spokes.
+MK.linear=false; // colours here go to the screen as they are written
+const WHL=MK.wheel({r:.36,w:.3,rim:'five',size:.72,detail:1,parts:true,tyre:'#0c0e16',c:'#ffffff'});
+const tyreG=WHL.tyre,wheelG=tyreG,hubCapG=WHL.rim,spokesG=WHL.dark;
 // ---- fewer pieces to draw ----
 // A car used to be about 42 separate meshes (three body shells, a dozen trim boxes, six parts in each wheel), and every
 // one is a separate job for the graphics card, done twice on Pretty graphics (once more for the shadow). Six cars came
@@ -1749,10 +1837,7 @@ function joinMeshes(parent){ // welds parent's own meshes by material; returns t
   }
   return out;
 }
-// the wheel's hub and cap share a material, and so do its three spokes: one shape each, shared by every wheel
-const hubCapG=joinGeoms([[hubG,null],[capG,null]]);
-const spokesG=joinGeoms([0,1,2].map(k=>[spokeG,new THREE.Matrix4().makeRotationX(k*Math.PI/3)]));
-[tyreG,hubG,spokeG,capG,hubCapG,spokesG].forEach(g=>SHARED_G.add(g));
+[tyreG,hubCapG,spokesG].forEach(g=>SHARED_G.add(g));
 // loft(): a smooth solid through a row of cross-sections. keys are [z, half width, bottom y, top y] from tail to nose; each
 // cross-section is a rounded box (n sets how square), narrower toward the top by taper (the way a car's cabin leans in),
 // and the values are eased between keys so the surface flows. This is what shapes the body, the glass and the roof.
@@ -1837,23 +1922,18 @@ function carKit(inner,mats){
   return k;
 }
 const BODY_SHAPES=[
+  // car: what ../carkit.js builds it from (metres, wheels on the ground, so CAR_Y below the middle of the car here)
   { // Comet: the all-rounder
-    low:[[-1.25,.66,-.2,.1],[-1.14,.76,-.29,.19],[-.78,.82,-.3,.21],[-.3,.775,-.3,.2],[.3,.775,-.3,.17],[.78,.82,-.3,.11],[1.1,.76,-.29,.01],[1.24,.66,-.24,-.05]],
-    cab:[[-1.0,.5,.02,.12],[-.72,.6,.02,.4],[-.4,.63,.02,.55],[.12,.61,.02,.55],[.5,.57,.02,.3],[.78,.5,.0,.06]],
-    roof:[[-.56,.44,.49,.555],[-.4,.5,.5,.575],[.1,.5,.5,.575],[.24,.44,.49,.55]],
-    wing:[1.62,.06,.36,.56,-1.06,.34],lightY:-.14,tailY:-.02,lx:.4
+    car:{kind:'coupe',L:2.6,W:1.84,H:1.12,wb:[.72,-.78],wr:.33,ww:.27,wing:1,lip:false},
+    wheels:[[.71,.72,.92],[-.71,.72,.92],[.75,-.78,.92],[-.75,-.78,.92]],glow:[.62,-.03,1.26,.02,-1.5]
   },
   { // Viper: long and low
-    low:[[-1.27,.68,-.21,.05],[-1.14,.79,-.29,.13],[-.78,.83,-.3,.14],[-.2,.775,-.3,.11],[.4,.775,-.3,.05],[.8,.82,-.3,-.01],[1.12,.75,-.29,-.09],[1.27,.64,-.25,-.15]],
-    cab:[[-1.02,.46,-.04,.06],[-.72,.56,-.04,.28],[-.4,.58,-.04,.4],[.0,.56,-.04,.39],[.34,.52,-.04,.2],[.58,.46,-.08,-.02]],
-    roof:[[-.54,.4,.34,.4],[-.4,.46,.35,.42],[-.02,.46,.35,.415],[.1,.4,.34,.39]],
-    wing:[1.72,.06,.4,.44,-1.12,.3],lightY:-.2,tailY:-.07,lx:.42
+    car:{kind:'hyper',L:2.68,W:1.88,H:1,wb:[.72,-.8],wr:.33,ww:.27,wing:2,fin:false},
+    wheels:[[.68,.72,.92],[-.68,.72,.92],[.75,-.8,.92],[-.75,-.8,.92]],glow:[.62,-.13,1.3,.02,-1.52]
   },
   { // Brick: tall and boxy
-    low:[[-1.23,.72,-.24,.2],[-1.12,.79,-.3,.29],[-.78,.83,-.3,.3],[0,.795,-.3,.3],[.56,.795,-.3,.28],[.8,.83,-.3,.26],[1.1,.79,-.3,.18],[1.23,.72,-.27,.08]],
-    cab:[[-1.14,.62,.16,.3],[-1.0,.71,.16,.7],[-.6,.72,.16,.77],[.36,.71,.16,.77],[.58,.69,.16,.5],[.76,.64,.16,.26]],
-    roof:[[-1.04,.6,.71,.775],[-.9,.68,.72,.8],[.34,.68,.72,.8],[.48,.6,.71,.77]],roofAccent:1,
-    bar:1,lightY:-.06,tailY:.0,lx:.46
+    car:{kind:'offroad',L:2.5,W:1.84,H:1.42,wb:[.74,-.78],wr:.35,ww:.28,rails:true,bar:true,spare:false},
+    wheels:[[.73,.74,.97],[-.73,.74,.97],[.75,-.78,.97],[-.75,-.78,.97]],glow:[.62,.12,1.24,.1,-1.46]
   }
 ];
 // ---- the hidden garage bodies (see garageOn) ----
@@ -2052,6 +2132,29 @@ BODY_SHAPES.push(
     }
   }
 );
+// the pieces of one of the first three bodies, by material; made once each for Pretty and Fast graphics
+const partCache={};
+const JET_Y=[-.06,-.12,-.06]; // how high the rocket at the back of each sits (the garage bodies: .02)
+function carParts(body,gl){
+  const key=body+(gl?'g':'');if(partCache[key])return partCache[key];
+  const B=BODY_SHAPES[body].car,ac='#80807e'; // (a stand-in: whatever is this colour gets the accent material)
+  const extra=(put,o)=>{ // the rocket the boost flame comes out of, and for the Brick a bull bar
+    put(MK.at(MK.wheelTurn([[.07,.16],[.1,-.06],[.17,-.02],[.2,.1],[.19,.15],[.165,.15],[.14,.075],[0,.07]],gl?20:10),0,JET_Y[body]+CAR_Y,o.zR+.03,0,Math.PI/2),'#8b93a3',{r:.3,m:.8});
+    if(body===2){const y=.62;put(MK.tube([[-.56,y-.2,o.zF+.03],[-.5,y+.12,o.zF+.09],[.5,y+.12,o.zF+.09],[.56,y-.2,o.zF+.03]],.035,gl?8:5),ac,o.PM);put(MK.tube([[-.52,y-.04,o.zF+.08],[.52,y-.04,o.zF+.08]],.028,gl?8:5,{straight:true}),ac,o.PM)}
+  };
+  const c=MK.car(Object.assign({paint:'#7e8080',second:ac,wingC:ac,roof:body===2?ac:null,trim:'#161a28',glass:'#0b1222',detail:gl?1:0,parts:true,extra},B)),P=c.parts;P.tail=c.tail;
+  for(const k in P){P[k].translate(0,-CAR_Y,0);SHARED_G.add(P[k])}return (partCache[key]=P);
+}
+// the materials that read a part's colour (and on Pretty its shine) from the shape itself
+const partGloss=()=>matCache.partG||(matCache.partG=MK.mat({env:1,more:{envMap:stadiumEnv()}})),trimFlat=()=>matCache.trimL||(matCache.trimL=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true}));
+// The ordinary wheel as one shape (tyre, rim in the accent colour, the dark parts behind it): a third of the draw calls.
+const wheelCache={};
+function wheelOne(aHex){
+  if(wheelCache[aHex])return wheelCache[aHex];
+  const part=(g,c,r,m)=>MK.paint(g.clone(),c,{r,m});
+  const g=wheelCache[aHex]=MK.join([part(wheelG,0x0c0e16,.92,0),part(hubCapG,aHex,.25,.8),part(spokesG,0x161a28,.7,.1)]);
+  SHARED_G.add(g);return g;
+}
 function buildCarModel(team,body,accent,kit){
   const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);
   const T=TEAM[team],gl=glossOn(),aHex=new THREE.Color(ACCENTS[accent]||ACCENTS[0]).getHex(),K=KIT&&kit?kit:null;
@@ -2059,56 +2162,45 @@ function buildCarModel(team,body,accent,kit){
   const mT=gl?std(0x0c0e16,.92,0):lam(0x0c0e16),mR=gl?std(aHex,.25,.8):lam(aHex);
   const mG=gl?std(0x0b1222,.06,.9,{emissive:0x0c1c3a}):(matCache.glass||(matCache.glass=new THREE.MeshLambertMaterial({color:0x0b1222,emissive:0x0c1c3a})));
   const head=bas(0xfff3c4),tail=bas(0xff3048);
-  const B=BODY_SHAPES[body]||BODY_SHAPES[0],zN=B.make?0:B.low[B.low.length-1][0],zT=B.make?0:B.low[0][0];
+  const B=BODY_SHAPES[body]||BODY_SHAPES[0];
   if(B.make){
     // a garage body builds itself from the kit; its trim is one vertex-coloured material (see carKit)
     const mTr=gl?(matCache.trimS||(matCache.trimS=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.5,metalness:.3,envMap:stadiumEnv(),envMapIntensity:1}))):(matCache.trimL||(matCache.trimL=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true})));
     B.make(carKit(inner,{B:mB,G:mG,A:mA,H:head,T:tail,trim:mTr}));
-  }else{
-  loft(inner,B.low,mB,{n:4.5,taper:.07});
-  loft(inner,B.cab,mG,{n:3.2,taper:.2,s:24});
-  loft(inner,B.roof,B.roofAccent?mA:mB,{n:4,taper:.06,s:10,m:20});
-  box(inner,1.42,.1,2.2,0,-.33,0,mD);                                     // underbody
-  box(inner,1.46,.06,.24,0,-.31,zN-.1,mD);                                // front splitter
-  box(inner,1.3,.11,.1,0,-.22,zT+.03,mD);                                 // rear diffuser
-  box(inner,.9,.1,.03,0,B.lightY-.02,zN+.004,mD);                         // grille
-  for(const sx of [-1,1]){
-    box(inner,.26,.075,.04,sx*B.lx,B.lightY+.06,zN-.012,head);
-    box(inner,.04,.07,1.0,sx*.79,-.29,0,mD);                              // side skirts
-  }
-  box(inner,1.1,.06,.04,0,B.tailY+.04,zT-.004,tail);                      // tail light bar
-  if(B.wing){
-    const [ww,wh,wd,wy,wz,sh]=B.wing;
-    box(inner,ww,wh,wd,0,wy,wz,mA);box(inner,.06,.16,wd+.04,-ww/2,wy+.04,wz,mA);box(inner,.06,.16,wd+.04,ww/2,wy+.04,wz,mA);
-    box(inner,.09,sh,.12,-.5,wy-sh/2,wz+.02,mD);box(inner,.09,sh,.12,.5,wy-sh/2,wz+.02,mD);
-  }
-  if(B.bar){box(inner,1.5,.1,.08,0,-.14,zN+.03,mA);box(inner,.9,.05,.5,0,.82,-.3,mD)}
   }
   // Everything so far is fixed to the body: weld it into one mesh per material (see joinMeshes). The lights don't cast a
   // shadow (they sit flush on the body, inside its outline).
   for(const m of joinMeshes(inner))m.castShadow=m.material!==head&&m.material!==tail;
+  if(B.car){ // the three bodies everyone has: one shape per material already, shared by every car that wears it
+    const C=carParts(body,gl),add=(k,mat,sh)=>{if(!C[k])return;const m=new THREE.Mesh(C[k],mat);m.castShadow=sh;inner.add(m)};
+    const mTr=gl?partGloss():trimFlat();
+    add('paint',mB,true);add('second',mA,true);add('glass',mG,true);add('trim',mTr,true);add('lamp',head,false);add('tail',tail,false);
+  }
   // the kit: a decal on the paint, an antenna topper and a roof hat (welded in), other wheels (kit.js)
   const skin=K?KIT.dress(inner,K,{team,body,aHex,gl,mB}):null,wk=K?KIT.wheel(K[5],{gl,aHex,mT,mR,mD}):null;
-  const wG=wk?wk.g:[wheelG,hubCapG,spokesG],wM=wk?wk.m:[mT,mR,mD];
+  const w1=wk?null:wheelOne(aHex),w1M=gl?partGloss():trimFlat();
   const wheels=[];
   // B.wheels (garage bodies): [x, z, size, width] for each wheel, the front pair first. Size and width only stretch
   // the shared wheel shape and keep the tyre on the ground; none of it is physics.
   for(const [x,z,ws,ww] of B.wheels||[[.8,.78],[-.8,.78],[.8,-.78],[-.8,-.78]]){
     const w=new THREE.Group(),sz=ws||1;w.position.set(x,sz===1?-.26:.36*sz-.62,z);if(sz!==1||ww)w.scale.set(sz*(ww||1),sz,sz);
     const spin=new THREE.Group();w.add(spin);
-    // the tyre and the hub that fills its middle cast the shadow; the spokes are inside their outline
-    const tyre=new THREE.Mesh(wG[0],wM[0]),hub=new THREE.Mesh(wG[1],wM[1]);tyre.castShadow=hub.castShadow=true;
-    spin.add(tyre);spin.add(hub);spin.add(new THREE.Mesh(wG[2],wM[2]));
+    if(w1){const m=new THREE.Mesh(w1,w1M);m.castShadow=true;spin.add(m)}
+    else{
+      // the tyre and the hub that fills its middle cast the shadow; the spokes are inside their outline
+      const tyre=new THREE.Mesh(wk.g[0],wk.m[0]),hub=new THREE.Mesh(wk.g[1],wk.m[1]);tyre.castShadow=hub.castShadow=true;
+      spin.add(tyre);spin.add(hub);spin.add(new THREE.Mesh(wk.g[2],wk.m[2]));
+    }
     inner.add(w);wheels.push({g:w,spin,front:z>0,y0:w.position.y,sz});
   }
   const flame=new THREE.Mesh(new THREE.ConeGeometry(.24,1.4,10),new THREE.MeshBasicMaterial({color:T.flame[0],transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
-  flame.rotation.x=-Math.PI/2;flame.position.set(0,.02,-1.6);flame.visible=false;inner.add(flame);
+  flame.rotation.x=-Math.PI/2;const jy=B.car?JET_Y[body]:.02;flame.position.set(0,jy,-1.6);flame.visible=false;inner.add(flame);
   let boostGlow=null;
   if(gl){
-    const [hx,hy,hz,ty,tz]=B.glow||[B.lx,B.lightY+.06,zN+.05,B.tailY+.04,zT-.05]; // where the head and tail lights glow
+    const [hx,hy,hz,ty,tz]=B.glow; // where the head and tail lights glow
     for(const sx of [-1,1]){const h=glowSprite(0xfff3c4,.5,.9);h.position.set(sx*hx,hy,hz);inner.add(h)}
     const t=glowSprite(0xff3048,.45,1.5);t.position.set(0,ty,tz);inner.add(t);
-    boostGlow=glowSprite(T.flame[0],.7,3.2);boostGlow.position.set(0,.02,-1.7);boostGlow.visible=false;inner.add(boostGlow);
+    boostGlow=glowSprite(T.flame[0],.7,3.2);boostGlow.position.set(0,jy,-1.7);boostGlow.visible=false;inner.add(boostGlow);
   }
   return{g,inner,wheels,flame,boostGlow,skin,kitTrail:!!(K&&KIT.has(1,K[1]))};
 }
@@ -2189,17 +2281,20 @@ function burst(pos,n,speed,life,size,cols,grav){
     emit(pos.x,pos.y,pos.z,_v1.x*sp,_v1.y*sp,_v1.z*sp,life*rand(.5,1),size*rand(.6,1.3),pick(cols),grav,1.2);
   }
 }
+let pLive=true;   // anything to draw last frame (if not, and nothing now, there is nothing to send to the graphics chip)
 function updateParts(dt){
+  let live=false;
   for(let i=0;i<PMAX;i++){
     const p=parts[i];
     if(p.life<=0){pA[i]=0;continue}
-    p.life-=dt;
+    p.life-=dt;live=true;
     const d=Math.exp(-p.drag*dt);p.vx*=d;p.vy*=d;p.vz*=d;p.vy-=p.grav*dt;
     p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
     const k=Math.max(0,p.life/p.max);
     pPos[i*3]=p.x;pPos[i*3+1]=p.y;pPos[i*3+2]=p.z;pCol[i*3]=p.r;pCol[i*3+1]=p.g;pCol[i*3+2]=p.b;pA[i]=k;pS[i]=p.s*(.4+.6*k);
   }
-  pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true;pGeo.attributes.alpha.needsUpdate=true;pGeo.attributes.size.needsUpdate=true;
+  if(live||pLive){pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true;pGeo.attributes.alpha.needsUpdate=true;pGeo.attributes.size.needsUpdate=true}
+  pLive=live;
 }
 const rings=[];
 function shockRing(pos,hex,big){
@@ -2247,6 +2342,25 @@ for(const m of [fxRingM,fxGround]){m.visible=false;m.frustumCulled=false;m.rende
 // added up front at zero brightness, so the materials are compiled with it and an explosion doesn't stall a frame
 const fxLight=new THREE.PointLight(0xffffff,0,75,1.4);scene.add(fxLight);
 const boom={t:9,live:0,team:0,n:0,at:new V3()};
+// Drawing a celebration ahead of time. renderer.compile() builds a material's program, but the graphics driver leaves
+// part of that work, and sending the geometry and pictures to the card, to the first real draw: so the first goal of
+// each kind stalled for a frame or several, right as the explosion started. warmDraw draws everything under obj (one
+// object or a list; shown or not) once, clipped to a single pixel of the picture, which the next frame paints over.
+// It is used for the fireball below (a moment after the page loads), by each exclusive gift's warm() and by kit.js
+// for the goal explosions the cars in the match wear (kitWarm).
+const _wsc=new THREE.Vector4();
+function warmDraw(obj,sc,cam,rdr){
+  sc=sc||scene;cam=cam||camera;rdr=rdr||renderer;
+  const L=Array.isArray(obj)?obj:[obj],vis=[],put=[];
+  try{
+    for(const o of L){if(!o.parent){sc.add(o);put.push(o)}o.traverse(x=>{vis.push(x,x.visible);x.visible=true})}
+    const on=rdr.getScissorTest();rdr.getScissor(_wsc);
+    rdr.setScissor(0,0,1,1);rdr.setScissorTest(true);
+    try{rdr.render(sc,cam)}finally{rdr.setScissor(_wsc);rdr.setScissorTest(on)}
+  }catch(e){}
+  finally{for(let i=0;i<vis.length;i+=2)vis[i].visible=vis[i+1];for(const o of put)sc.remove(o)}
+}
+window.addEventListener('load',()=>setTimeout(()=>warmDraw([fxPoints,fxRingM,fxGround]),1500));
 function fxColours(){
   const u=fxMat.uniforms;
   for(let t=0;t<2;t++){const T=TEAM[t];u.uHot.value[t].setHex(T.flame[0]).lerp(_pc.setHex(0xffffff),.15);u.uMid.value[t].setHex(T.col);u.uDark.value[t].setHex(T.dark).multiplyScalar(.55)}
@@ -2337,9 +2451,12 @@ function addSkid(a,b,n,w,alpha,time){
   skPos[o+9]=_sk1.x-_skS.x;skPos[o+10]=_sk1.y-_skS.y;skPos[o+11]=_sk1.z-_skS.z;
   skBorn[i]=time;skBase[i]=alpha;skGeo.attributes.position.needsUpdate=true;
 }
+let skLive=true;
 function updateSkids(time){
-  for(let i=0;i<SKID_N;i++){const k=1-(time-skBorn[i])/SKID_LIFE,a=k>0?skBase[i]*Math.min(1,k*2):0;skA[i*4]=skA[i*4+1]=skA[i*4+2]=skA[i*4+3]=a}
-  skGeo.attributes.alpha.needsUpdate=true;
+  let live=false;
+  for(let i=0;i<SKID_N;i++){const k=1-(time-skBorn[i])/SKID_LIFE,a=k>0?skBase[i]*Math.min(1,k*2):0;if(a>0)live=true;skA[i*4]=skA[i*4+1]=skA[i*4+2]=skA[i*4+3]=a}
+  if(live||skLive)skGeo.attributes.alpha.needsUpdate=true;
+  skLive=live;
 }
 function clearSkids(){skBorn.fill(-99)}
 const WHEEL_REAR=[[.8,-.62,-.78],[-.8,-.62,-.78]];
@@ -2440,6 +2557,7 @@ let state='menu',mode='attract',paused=false,online=false;
 let cars=[],me=null,clock=0;
 const ball=makeBallState();
 const ballVisOff=new V3();
+let ballHold=0;          // training and the tour: 1 = car and ball wait where they are, 2 = the ball hangs until it is touched
 let ballHidden=false,ballBack=0;
 let R=null;              // the match: {id,ends,len,sz,bo,sb,so,g,ko,rem,sc,as,gt,gs,...}
 let touches=[];          // recent touches {id,team,t}, oldest first
@@ -2451,6 +2569,7 @@ const savedBody=()=>{const g=garageOn()?+store.get('gbody',-1):-1;return g>=PUBL
 let myBody=savedBody(),myAccent=clamp(+store.get('accent',0)||0,0,ACCENTS.length-1);
 let teamSize=clamp(+store.get('size',2)||2,1,3),botsOn=store.get('bots','1')!=='0',practiceDiff=store.get('diff','normal');
 if(!DIFF[practiceDiff])practiceDiff='normal';
+let matchMin=[2,3,5].includes(+store.get('len',5))?+store.get('len',5):5;   // minutes in a match against bots
 let ballCam=store.get('ballcam','1')!=='0';
 let volume=clamp(+store.get('vol',.7),0,1),shakeAmt=clamp(+store.get('shake',.6),0,1);
 // Team colours picked in Settings, saved by id; anything unknown (or no saved pick) is blue / orange.
@@ -2495,8 +2614,8 @@ function botName(self){
 // New names for the bots this browser runs (practice, or the host online), at the start of every match.
 function renameBots(){
   const bots=cars.filter(c=>c.isBot&&!c.remote);
-  for(const b of bots)b.name='';
-  for(const b of bots)b.name=botName(b);
+  for(const b of bots)if(!b.nm)b.name='';   // (nm: a season club's own player keeps the name)
+  for(const b of bots)if(!b.nm)b.name=botName(b);
 }
 function addBot(team,diff,name){
   const nm=name||botName(null);
@@ -2507,9 +2626,11 @@ function addBot(team,diff,name){
 function remainingAt(now){if(!R)return MATCH_MS;return R.rem-Math.max(0,now-R.ko)}
 // Time up with the ball in the air: play goes on until the ball next touches the floor (a goal in that time counts),
 // then the match ends; R.fin is when that happened. R.rem>0 means the clock ran out during this stretch of play
-// (not after a goal scored at 0:00). A tie at 0:00 still goes straight to overtime.
+// (not after a goal scored at 0:00). A tie at 0:00 against bots also waits for the ball to come down, then overtime
+// starts with a fresh kickoff (overtimeKick), as it should. Online a tie still plays straight on into overtime: a room
+// can hold a page from before this, and both must see the same thing.
 const BIP_MAX=20000; // safety net: never wait more than 20 s for the ball to come down
-function ballInPlay(now){return !!R&&mode!=='attract'&&mode!=='free'&&R.rem>0&&!R.fin&&now>=R.ko&&remainingAt(now)<=0&&R.sb!==R.so}
+function ballInPlay(now){return !!R&&mode!=='attract'&&mode!=='free'&&R.rem>0&&!R.fin&&now>=R.ko&&remainingAt(now)<=0&&(R.sb!==R.so||mode==='practice')}
 function phaseOf(now){
   if(!R)return 'wait';
   if(mode==='free')return 'play';
@@ -2520,11 +2641,11 @@ function phaseOf(now){
   if(now<R.ko)return 'countdown';
   return 'play';
 }
-function newRoundObj(prev,now,sz,bo){
+function newRoundObj(prev,now,sz,bo,len){
   // tc: team colours. The host's pick; anyone else starting the next match keeps the last one (the host puts its own
   // back during the countdown, see hostDuties).
   const tc=online&&!prev&&Net.roomTc>=0?Net.roomTc:online&&!Net.isHost()&&prev&&prev.tc>=0?prev.tc:teamPref;
-  return{id:(prev&&+prev.id||0)+1,ends:now,len:MATCH_MS,sz,bo:bo?1:0,sb:0,so:0,g:0,ko:now+COUNT_MS+700,rem:MATCH_MS,sd:Math.floor(Math.random()*1e9),tc};
+  return{id:(prev&&+prev.id||0)+1,ends:now,len:len||MATCH_MS,sz,bo:bo?1:0,sb:0,so:0,g:0,ko:now+COUNT_MS+700,rem:len||MATCH_MS,sd:Math.floor(Math.random()*1e9),tc};
 }
 let lastPhase='',kickKey='',cdShown=-1,otShown=false,endShown=false,bipShown=false;
 // Time is up and the ball has touched the floor: end the match. The ball's owner decides (it runs the ball);
@@ -2534,7 +2655,13 @@ function ballDown(now){
   const late=now-(R.ko+R.rem)>BIP_MAX;
   if(!late&&!(sdf(ball.pos,_cn)<BR+.03&&_cn.y>.7))return;
   if(online){if(owner===Net.uid||late&&Net.isHost())Net.finish()}
+  else if(R.sb===R.so)overtimeKick(now);
   else applyRound(Object.assign({},R,{fin:Math.round(now)}));
+}
+// Level when the ball comes down (against bots only): a breath, then a kickoff with the clock counting up from 0:00.
+function overtimeKick(now){
+  applyRound(Object.assign({},R,{ko:Math.round(now)+1600+COUNT_MS,rem:0}));
+  otShown=true;if(state==='playing'){banner('OVERTIME','Next goal wins',2);sfx('whistle')}
 }
 function applyRound(v){
   const prev=R;R=v;syncScheme();
@@ -2592,8 +2719,8 @@ function updateMatch(now){
   }
   if(ph==='play'&&lastPhase==='countdown'&&state==='playing'){banner('GO!','',.6);sfx('go');cdShown=-1}
   if((ph==='play'||ph==='celebrate')&&me&&!me.placed&&me.active!==false)respawnCar(me);
-  if(ph==='play'&&mode!=='free'&&mode!=='attract'&&!otShown&&remainingAt(now)<=0&&R.sb===R.so){otShown=true;banner('OVERTIME','Next goal wins',2.2);sfx('whistle')}
-  if(!bipShown&&ballInPlay(now)&&state==='playing'){bipShown=true;setHint('<b>Time!</b> The match ends when the ball lands',4)}
+  if(ph==='play'&&mode!=='free'&&mode!=='attract'&&!otShown&&remainingAt(now)<=0&&R.sb===R.so&&!ballInPlay(now)){otShown=true;banner('OVERTIME','Next goal wins',2.2);sfx('whistle')}
+  if(!bipShown&&ballInPlay(now)&&state==='playing'){bipShown=true;setHint(R.sb===R.so?'<b>Time!</b> Overtime starts when the ball lands':'<b>Time!</b> The match ends when the ball lands',4)}
   if(ph==='over'&&state==='playing')endMatch();
   lastPhase=ph;
 }
@@ -2613,6 +2740,7 @@ function scoreGoal(team){
   if(online)Net.goal(nr);else applyRound(nr);
 }
 function freeGoal(team){
+  if(SOLO&&SOLO.goal(team)){goalPending=false;return}
   R.sb+=1;goalExplosion(ball.pos,team,me);
   banner('GOAL!',Math.round(ball.vel.length()*3.6)+' km/h',1.6,team);
   ballHidden=true;ballBack=1.8;goalPending=false;
@@ -2623,7 +2751,7 @@ function onGoal(v){
   const sc=carById(v.sc),as=carById(v.as);
   goalExplosion(p,t,sc);ballHidden=true;goalPending=false;
   sfx('goal',null,t);
-  if(sc&&!sc.remote)sc.stats.g++;
+  if(sc&&!sc.remote){sc.stats.g++;if(!online)sc.stats.sh=Math.max(sc.stats.sh,sc.stats.g)}   // every goal is a shot, even a dribble over the line (online keeps the old count)
   if(sc&&sc===me&&mode!=='attract'&&window.BackRoomStats){BackRoomStats.add('goals',1);BackRoomStats.max('mgoals',me.stats.g)}
   if(as&&!as.remote)as.stats.a++;
   const name=sc?sc.name:'';
@@ -2636,22 +2764,29 @@ function endMatch(){
   if(window.BackRoomReplay)BackRoomReplay.end();   // offer the last ~15 s as a clip
   state='end';endShown=true;$('hud').hidden=true;$('board').hidden=true;$('pause').hidden=true;paused=false;
   const win=R.sb>R.so?0:1,mine=me?me.team:0;
+  rankSync();
   if((mode==='online'||mode==='practice')&&me&&win===mine&&window.BackRoomStats)BackRoomStats.add('wins',1);
   // ranked rating (../elo.js): online matches only; opp is everyone on the other team
   if(mode==='online')ffClear();   // finished normally: no forfeit owed (see "leaving a match early")
-  if(mode==='online'&&me&&window.BackRoomElo){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
+  const spared=mode==='online'&&win!==mine&&joinedDown();   // you came in with your team already losing: this loss isn't rated
+  if(mode==='online'&&me&&window.BackRoomElo&&!spared){try{const s=win===mine?1:0;BackRoomElo.report({id:Net.room+':'+R.id,won:!!s,ranked:othersRanked(),opp:cars.filter(c=>c!==me&&c.team!==mine&&c.active!==false).map(c=>c.isBot?{bot:1,s}:{u:c.id,s})})}catch(e){}}
   $('endTitle').textContent=mode==='online'||mode==='practice'?(win===mine?'Victory!':'Defeat'):T('{t} wins',{t:TN(win)});
   $('endTitle').style.color=TEAM[win].lite;
-  $('endSub').textContent=TN(0)+' '+R.sb+' – '+R.so+' '+TN(1)+(R.rem<=0&&R.g>0&&!R.bz?' · '+T('won in overtime'):'');
+  const cup=mode==='practice'&&SOLO?SOLO.seasonEnd(R):null;   // a season match: its result is kept here
+  if(cup&&cup.title)$('endTitle').textContent=cup.title;
+  $('again').textContent=cup?'Continue':'Play again';
+  $('endSub').textContent=cup?cup.sub:TN(0)+' '+R.sb+' – '+R.so+' '+TN(1)+(R.rem<=0&&R.g>0&&!R.bz?' · '+T('won in overtime'):'');
   renderTeams($('endTeams'),true);
   $('again').hidden=false;$('again').disabled=false;
-  $('endMsg').textContent=mode==='online'&&Net.isPublic?'The next match starts in a few seconds.':'';
-  $('end').hidden=false;sfx('whistle');showAd('adEnd');
+  let rated=false;try{rated=spared&&!!window.BackRoomElo&&(BackRoomElo.ranked()||othersRanked())&&cars.some(c=>c.team!==mine&&!c.isBot&&c.active!==false)}catch(e){}
+  $('endMsg').textContent=cup?cup.msg:[rated?T('You joined while your team was losing, so this loss costs you no Elo.'):'',mode==='online'&&Net.isPublic?T('The next match starts in a few seconds.'):''].filter(Boolean).join(' ');
+  $('end').hidden=false;if(inputKind()==='pad')padFocus($('again'));sfx('whistle');showAd('adEnd');
 }
 
 // ---------- touches, ball ownership ----------
 const _pre={pos:new V3(),vel:new V3()};
 function onLocalTouch(c,power,now){
+  if(SOLO&&mode==='free')SOLO.touch(c);
   const prev=touches[touches.length-1];
   const fresh=!prev||prev.id!==c.id||now-c.lastTouchEv>600;
   // (a ball resting on the roof touches it every few ticks: those make no sound)
@@ -2708,24 +2843,101 @@ function demolish(v,a,send){
 // is pushed harder (BUMP_HIT times the usual push) than the one that did the hitting (BUMP_RAM), so ramming a car
 // shoves it away and you carry on; a head-on bump, where both did the hitting, is unchanged.
 const BUMP_SOFT=.72,BUMP_HIT=1.2,BUMP_RAM=.8;
+// Two cars touch when their hitboxes do (the box the ball meets, CAR_HX/HY/HZ), not when their middles are within a
+// set distance: a ball round each car bumped two cars passing with a gap between them, and let a nose sink into a
+// tail or a corner before anything happened. carTouch returns how far to move car a clear (0 = the boxes are apart)
+// and writes the way to push it (a unit vector, from o towards a) to _kN. rv is o's speed less a's, h the step.
+// Which face was hit: of the six box faces the cars have only just met on (overlap no more than they closed on it
+// in two steps, plus a little), the one they met last, so a head-on hit at full speed is pushed back along the cars
+// and never up over the roof. A corner that only just clips (less than CAR_CLIP of overlap across the hit) is
+// pushed off to the side instead of stopped dead, as a real car's rounded corner would be. Cars already well inside
+// each other (a respawn, a late update) are pushed apart middle from middle, as before.
+const _kA=[new V3(),new V3(),new V3()],_kB=[new V3(),new V3(),new V3()],_kT=new V3(),_kN=new V3(),_kX=new V3(),_kV=new V3(),CAR_HE=[CAR_HX,CAR_HY,CAR_HZ],CAR_CLIP=.3;
+const _kOv=[0,0,0,0,0,0],_kSg=[0,0,0,0,0,0];
+function boxAxes(c,o){o[0].set(1,0,0).applyQuaternion(c.q);o[1].set(0,1,0).applyQuaternion(c.q);o[2].set(0,0,1).applyQuaternion(c.q)}
+function boxReach(ax,n){return CAR_HX*Math.abs(ax[0].dot(n))+CAR_HY*Math.abs(ax[1].dot(n))+CAR_HZ*Math.abs(ax[2].dot(n))}
+function carTouch(a,o,rv,h){
+  _kT.subVectors(a.pos,o.pos);
+  if(_kT.lengthSq()>9.3)return 0;   // further apart than two boxes can reach corner to corner (2 × 1.51)
+  boxAxes(a,_kA);boxAxes(o,_kB);
+  let hitK=-1,hitT=0,minOv=Infinity;
+  for(let k=0;k<6;k++){
+    const ax=k<3?_kA[k]:_kB[k-3],dist=_kT.dot(ax);
+    const ov=(k<3?CAR_HE[k]+boxReach(_kB,ax):boxReach(_kA,ax)+CAR_HE[k-3])-Math.abs(dist);
+    if(ov<=0)return 0;
+    if(ov<minOv)minOv=ov;
+    const sg=dist<0?-1:1,cl=Math.max(rv.dot(ax)*sg,0),t=ov/Math.max(cl,.5);_kOv[k]=ov;_kSg[k]=sg;
+    // of the faces only just met, the one met last (overlap over closing speed) is the one that was hit
+    if(ov<=cl*h*2+.12&&(hitK<0||t<hitT)){hitK=k;hitT=t}
+  }
+  // edge against edge (cars at odd angles in the air): only to rule out boxes that aren't touching
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    _kX.crossVectors(_kA[i],_kB[j]);if(_kX.lengthSq()<1e-6)continue;
+    if(Math.abs(_kT.dot(_kX))>=boxReach(_kA,_kX)+boxReach(_kB,_kX))return 0;
+  }
+  if(hitK<0){const d=_kT.length();if(d<1e-4)_kN.set(0,0,1);else _kN.copy(_kT).multiplyScalar(1/d);return Math.min(minOv,.6)}
+  const n1=hitK<3?_kA[hitK]:_kB[hitK-3];
+  _kN.copy(n1).multiplyScalar(_kSg[hitK]);
+  // the shallowest overlap across the hit: under CAR_CLIP, only a corner caught, so lean the push that way
+  let cK=-1;
+  for(let k=0;k<6;k++){
+    if(k===hitK||_kOv[k]>=CAR_CLIP)continue;
+    if(Math.abs((k<3?_kA[k]:_kB[k-3]).dot(n1))>.7)continue;
+    if(cK<0||_kOv[k]<_kOv[cK])cK=k;
+  }
+  if(cK<0)return _kOv[hitK];
+  const w=_kOv[cK]/CAR_CLIP,n2=cK<3?_kA[cK]:_kB[cK-3];
+  _kX.copy(_kN);_kN.multiplyScalar(w).addScaledVector(n2,_kSg[cK]*(1-w)).normalize();
+  return Math.min(_kOv[hitK]/Math.max(_kN.dot(_kX),.05),_kOv[cK]/Math.max(_kN.dot(n2)*_kSg[cK],.05));
+}
+// Online, each player works out only their own car's half of a bump, from where the other car is drawn on their
+// screen. Over slow Wi-Fi the two screens disagree, so a car could ram another, bounce off on its own screen and
+// leave the other untouched. So a bump of BUMP_NET or more on someone else's car is also sent to them (a 'bump' event:
+// v the car hit, a the car that hit it, n the way to push v, r the closing speed, h how much of it was a's doing, ts
+// when), and their side gives their car its share (netBump) unless it felt that same bump on its own screen.
+// c.bT[id] is this car's last hard bump with car id: {t, net} on the room's clock (Net.now()), net when it came over
+// the network. Two within BUMP_SAME ms are one hit seen twice, so nobody is pushed twice for it: a network bump is
+// dropped if this car felt the hit itself, a hit felt here is dropped if the network bump got in first, and a pair
+// of cars sends at most one bump in that time. Softer bumps (shoving) are never sent or held back.
+const BUMP_NET=5,BUMP_SAME=900;
+function bumpPush(c,n,rel,hit,other){
+  // a soft bump moves a car a little less (BUMP_SOFT of the closing speed below 6, back up to .85 by 12)
+  c.vel.addScaledVector(n,rel*lerp(BUMP_SOFT,.85,clamp((rel-6)/6,0,1))*lerp(BUMP_RAM,BUMP_HIT,hit)+.4);
+  if(rel>9&&c.team!==other.team){c.vel.y+=Math.min(9,rel*.22)*lerp(.6,1,clamp(hit*2,0,1));c.onGround=false}
+}
+function netBump(v,a,n,rel,hit,ts){
+  if(!v||!a||v.remote||v.demo>0||!n)return;
+  const T=Net.now(),at=isFinite(+ts)&&+ts>0?+ts:T,m=v.bT||(v.bT={}),b=m[a.id];
+  if(T-at>2500||b&&Math.abs(at-b.t)<BUMP_SAME)return;   // too late to matter, or this car felt that hit already
+  rel=clamp(+rel||0,0,2*MAXB);hit=clamp(+hit||0,0,1);
+  _v1.set(+n[0]||0,+n[1]||0,+n[2]||0);const l=_v1.length();
+  if(!(l>.5)||rel<=0)return;
+  _v1.multiplyScalar(1/l);
+  m[a.id]={t:T,net:true};
+  bumpPush(v,_v1,rel,hit,a);
+  if(v===me&&rel>6)sfx('bump',v.pos,Math.min(1,rel/25));
+}
 function carCar(a,o,now){
   if(a.demo>0||o.demo>0||o.active===false)return;
-  _v1.subVectors(a.pos,o.pos);const d=_v1.length();
-  if(d>=2.3||d<1e-4)return;
-  _v1.multiplyScalar(1/d);
+  const av=a.bv||a.vel,ov=o.bv||o.vel,pen=carTouch(a,o,_kV.subVectors(ov,av),H_STEP);
+  if(!pen)return;
   if(a.team!==o.team&&!(mode==='attract')){
-    carAxes(a);
+    carAxes(a);_v1.subVectors(a.pos,o.pos).normalize();   // a demolition is still judged middle to middle
     if(a.vel.length()>=SUPER-1&&-_f.dot(_v1)>.55&&_v2.subVectors(a.vel,o.vel).dot(_v1)<-14&&!(o.demoGuard>now)){o.demoGuard=now+1500;demolish(o,a,true);return}
   }
-  a.pos.addScaledVector(_v1,(2.3-d)*(o.remote?1:.5));
-  const av=a.bv||a.vel,ov=o.bv||o.vel,rel=_v2.subVectors(ov,av).dot(_v1);
+  _v1.copy(_kN);
+  a.pos.addScaledVector(_v1,pen*(o.remote?1:.5));
+  const rel=_v2.subVectors(ov,av).dot(_v1);
   if(rel>0){
     // how much of the closing speed was the other car's doing: 1 = this car was hit, 0 = this car did the hitting
-    const hit=clamp(ov.dot(_v1)/rel,0,1),share=lerp(BUMP_RAM,BUMP_HIT,hit);
-    // a soft bump moves a car a little less (BUMP_SOFT of the closing speed below 6, back up to .85 by 12)
-    a.vel.addScaledVector(_v1,rel*lerp(BUMP_SOFT,.85,clamp((rel-6)/6,0,1))*share+.4);
-    if(rel>9&&a.team!==o.team){a.vel.y+=Math.min(9,rel*.22)*lerp(.6,1,clamp(hit*2,0,1));a.onGround=false}
-    if(rel>6&&(a===me||o===me))sfx('bump',a.pos,Math.min(1,rel/25));
+    const hit=clamp(ov.dot(_v1)/rel,0,1);
+    let held=false;   // this same hit already came over the network (netBump)
+    if(o.remote&&online&&rel>BUMP_NET){
+      const T=Net.now(),m=a.bT||(a.bT={}),b=m[o.id];
+      if(b&&T-b.t<BUMP_SAME)held=b.net;
+      else{m[o.id]={t:T,net:false};Net.send({type:'bump',v:o.id,a:a.id,n:[r3(-_v1.x),r3(-_v1.y),r3(-_v1.z)].join(','),r:r2(rel),h:r2(clamp(-av.dot(_v1)/rel,0,1)),ts:Math.round(T)})}
+    }
+    if(!held){bumpPush(a,_v1,rel,hit,o);if(rel>6&&(a===me||o===me))sfx('bump',a.pos,Math.min(1,rel/25))}
   }
 }
 function padPickups(c,now){
@@ -2753,6 +2965,7 @@ const PATH=[];for(let i=0;i<=40;i++)PATH.push(new V3());
 function botView(react,now){
   let h=ballHist[ballHist.length-1];
   for(let i=ballHist.length-1;i>=0;i--){if(now-ballHist[i].t>=react*1000){h=ballHist[i];break}h=ballHist[i]}
+  _bv.at=h?h.t:now;   // when it was there
   if(!h){_bv.pos.copy(ball.pos);_bv.vel.copy(ball.vel)}else{_bv.pos.set(h.x,h.y,h.z);_bv.vel.set(h.vx,h.vy,h.vz)}
   return _bv;
 }
@@ -2808,6 +3021,60 @@ function padStop(c,target,now,D,dir,bz){
     const s=extra-(p.big?16:0);
     if(s<bs){bs=s;best=p}
   }
+  return best;
+}
+// ---- high balls coming down into our own goal ----
+// Everywhere else a bot only goes for the ball where it is below 4.2, which for a lob is in the net or past it. Here it
+// works out where the ball comes down, gets to the goal side of that spot, waits, and goes up in time to meet it: a jump,
+// or a double jump (enough to reach anything under the bar), with boost in the air only to put a miss right. It stands a
+// little toward the middle of the goal, so the ball goes out and to the side. With mates, the best placed goes, the next
+// covers a later point of the same path and a third plays on. DIFF: high is how often a bot reads such a ball at all,
+// late how far off (seconds, either way) its jump can be.
+const HIGH_TOP=6,HIGH_MAX=9.2;   // a ball that goes over HIGH_TOP on its way in; the highest a double jump gets a car's middle
+// RISE[0], RISE[1]: how high a car's middle is, every 1/60 s, in a held jump and in a double jump (taken from stepCar).
+const RISE=[[],[]];
+function riseTables(){
+  for(const k of [0,1]){
+    const c=makeCar({});c.inp=newInput();
+    for(let i=0;i<72;i++){c.inp.jump=i<12||k===1&&i>12&&i<15;stepCar(c,1/120,false);stepCar(c,1/120,false);RISE[k].push(c.pos.y)}
+  }
+}
+function riseTime(h,d){
+  const r=RISE[d];
+  for(let i=0;i<r.length;i++){if(r[i]>=h)return (i+1)/60;if(i>14&&r[i]<r[i-1])break}
+  return 9;
+}
+const jumpTime=h=>h<1.4?0:Math.min(riseTime(h,0),riseTime(h,1));
+// How soon the ball the bot sees (seen seconds ago) goes in from high up, or 0. on: it is already going for this one.
+function highBall(seen,dir,on){
+  if(!RISE[0].length)riseTables();
+  let top=0;
+  for(let i=Math.ceil(seen*10);i<=40;i++){const p=PATH[i];if(p.z*dir<-AL-1.2)return on||top>HIGH_TOP?i/10-seen:0;top=Math.max(top,p.y)}
+  return 0;
+}
+// Where a car's middle should be t seconds from now to stop the ball: on its path, just behind it and just under it.
+const _sa=new V3();
+function pathAt(t,out){const x=clamp(t*10,0,39.99),i=x|0;return out.lerpVectors(PATH[i],PATH[i+1],x-i)}
+function saveSpot(t,seen,dir,out){
+  pathAt(t+seen,out);pathAt(Math.max(0,t+seen-.1),_sa);
+  let vx=out.x-_sa.x,vz=out.z-_sa.z;const l=Math.hypot(vx,vz);
+  if(l>.2){vx/=l;vz/=l}else{vx=0;vz=-dir}
+  out.x=clamp(out.x+vx*1.2-Math.sign(out.x)*.6,-GW+1,GW-1);out.y-=.7;out.z=Math.max((out.z+vz*1.2)*dir,-AL-3)*dir;
+  return out;
+}
+// How good it is for car c to meet the ball in t seconds (lower is better): soon and low down, with time to get there,
+// stop and jump.
+function saveCost(c,t,seen,dir){
+  saveSpot(t,seen,dir,_t1);
+  if(_t1.y>HIGH_MAX)return 50+_t1.y;
+  const dx=_t1.x-c.pos.x,dz=_t1.z-c.pos.z,late=t-jumpTime(_t1.y);
+  const spare=Math.hypot(dx,dz)<2?9:t-reachTime(c,_t1)-(c.vel.x*dx+c.vel.z*dz>0?.5:0);
+  return t*.5+Math.max(0,_t1.y-1.4)*.08+(spare<.35?(.35-spare)*6:0)+(late<0?-late*8:0);
+}
+let _saveT=0;   // savePlan's answer: when to meet it, between from and tc (when it goes in)
+function savePlan(c,tc,seen,dir,from){
+  let best=1e9;
+  for(let t=Math.min(from,tc-.05);t<=tc-.05;t+=.1){const k=saveCost(c,t,seen,dir);if(k<best){best=k;_saveT=t}}
   return best;
 }
 function botThink(c,dt,now,ph){
@@ -2894,8 +3161,27 @@ function botThink(c,dt,now,ph){
     const loose=bv.vel.lengthSq()<25&&bv.pos.z*dir<-(AL-25)&&Math.abs(bv.pos.x)<GW+12;
     if(Math.hypot(bv.pos.x-c.pos.x,bv.pos.z-c.pos.z)<14*D.keeper&&(threat||loose)){target.copy(tgt);target.y=0;role='chase'}
   }
+  // a high ball coming down into our net (b.hs: which touch sent it, whether this bot reads it, how far off its jump
+  // is, when it means to meet it, how high that is, and how many mates are better placed)
+  const seen=(now-_bv.at)/1000,hs=b.hs,tc=ballHidden||kick?0:highBall(seen,dir,!!hs&&hs.key===lastTouchBt&&hs.at>now);
+  if(tc>.05){
+    const s=hs&&hs.key===lastTouchBt?hs:b.hs={key:lastTouchBt,ok:Math.random()<D.high,err:rand(-1,1)*D.late,at:0,next:0,y:0,n:0};
+    if(s.ok){
+      if(now>=s.next&&!(b.jp&&b.jp.save)){
+        s.next=now+200;
+        let k=savePlan(c,tc,seen,dir,.05),t=_saveT,n=0;
+        for(const o of mates)if(o!==c){const q=savePlan(o,tc,seen,dir,.05);if(q<k||q===k&&o.id<c.id)n++}
+        if(n){k=savePlan(c,tc,seen,dir,tc*.4*n);t=_saveT}
+        // keep to the plan unless another is clearly better
+        const t0=(s.at-now)/1000;
+        if(!(t0>.05&&t0<tc&&n===s.n&&saveCost(c,t0,seen,dir)<k+.5))s.at=now+t*1000;
+        s.n=n;
+      }
+      if(s.n<2){saveSpot(Math.max(.02,(s.at-now)/1000),seen,dir,target);s.y=target.y;target.y=0;role='save'}
+    }
+  }
   // short of boost on the way somewhere (not to the ball, not while our net is in danger): grab a pad
-  if(role!=='chase'&&!threat||kick&&rank>0){const p=padStop(c,target,now,D,dir,bv.pos.z);if(p){target.set(p.x,0,p.z);role='pad'}}
+  if(role!=='chase'&&role!=='save'&&!threat||kick&&rank>0){const p=padStop(c,target,now,D,dir,bv.pos.z);if(p){target.set(p.x,0,p.z);role='pad'}}
   target.x=clamp(target.x,-AW+1.5,AW-1.5);
   carAxes(c);
   if(Math.abs(target.x)>GW-.5)target.z=clamp(target.z,-AL+1.5,AL-1.5);else target.z=clamp(target.z,-AL-GD+2,AL+GD-2);
@@ -2919,6 +3205,22 @@ function botThink(c,dt,now,ph){
         else if(Math.abs(a2)<.35)inp.thr=0;
         else if(Math.abs(a2)>1.9){inp.thr=-.6;inp.steer=clamp(a2*2,-1,1)}
         else{inp.thr=.5;inp.steer=clamp(-a2*2,-1,1)}
+      }
+    }
+    if(role==='save'){
+      // get there early and stop, or if it's close, arrive just as the ball does; backing up if the spot is just behind
+      const vf=c.vel.dot(_f),T=Math.max((b.hs.at-now)/1000,.03),h=b.hs.y;
+      if(td>1.5){
+        const back=td<12&&Math.abs(ang)>1.7&&vf<8,a=back?Math.atan2(Math.sin(ang-Math.PI),Math.cos(ang-Math.PI)):ang;
+        const want=Math.min(MAXB,T<.8?td/T:Math.max(Math.sqrt(td*80),td/T)*(Math.abs(a)>1.2?.5:1));
+        inp.thr=clamp(((back?-want:want)-vf)*.35,-1,1);
+        if(back)inp.steer=clamp(a*3,-1,1);
+        else if(want>vf+3&&vf>MAXD*.7&&Math.abs(ang)<.3&&c.boost>0&&Math.random()<D.boost)inp.boost=true;
+      }else inp.thr=Math.abs(vf)>3?-Math.sign(vf):0;
+      // up in time to be at the ball's height when it gets here, if the car will be in its way
+      if(h>1.4&&h<HIGH_MAX+.3&&!b.jp){
+        const t1=riseTime(h,0),dbl=t1>5,miss=Math.hypot(target.x-c.pos.x-c.vel.x*T,target.z-c.pos.z-c.vel.z*T);
+        if(T<=(dbl?riseTime(h,1):t1)+.02+b.hs.err&&miss<(c.boost>15?3:2))b.jp={hold:.2,flip:dbl?.23:9,dx:0,dy:0,save:1,at:b.hs.at,t:0};
       }
     }
     if(Math.abs(ang)>1.7&&sp>11)inp.slide=true;
@@ -2953,7 +3255,7 @@ function botThink(c,dt,now,ph){
       else if(role==='chase'&&bh<3.6+BR&&by>2.6&&by<6.2&&Math.abs(toBall)<.7&&close<2&&Math.random()<D.flip*.9)b.jp={hold:.2,flip:by<4.6?.32:9,dx:clamp(-toBall,-.6,.6),dy:1,t:0};
       else if(role==='chase'&&bh<3+BR&&by<2.6&&Math.abs(toBall)<.28&&sp>9&&onLine&&Math.random()<D.flip*.06)b.jp={hold:.05,flip:.11,dx:clamp(-toBall*1.5,-.5,.5),dy:1,t:0};
       else if(D.aerial&&role==='chase'&&by>7&&by<AH-3&&bh<by*1.5+4&&Math.abs(toBall)<.25&&c.boost>35&&Math.random()<D.aerial*.05)b.jp={hold:.22,flip:9,aerial:1,t:0};
-      else if(td>32&&Math.abs(ang)<.08&&sp>14&&sp<30&&c.boost<25&&Math.random()<D.flip*.015)b.jp={hold:.05,flip:.12,dx:0,dy:1,t:0};
+      else if(td>(role==='save'?70:32)&&Math.abs(ang)<.08&&sp>14&&sp<30&&c.boost<25&&Math.random()<D.flip*.015)b.jp={hold:.05,flip:.12,dx:0,dy:1,t:0};
     }
   }
   // ---- jump plan / in the air ----
@@ -2970,9 +3272,20 @@ function botThink(c,dt,now,ph){
       else{inp.pitch=-1}
       if(j.t>2.2||ball.pos.y<3)j.aerial=0;
     }
+    if(j.save&&!c.onGround){
+      // going up for a high ball: nose at the ball, or where the car has to go if it's going to miss it, and boost there
+      const T=Math.max(.03,(j.at-now)/1000);
+      if(!inp.jump||j.t<j.hold){
+        saveSpot(T,seen,dir,_t1);_t1.sub(c.pos).addScaledVector(c.vel,-T);_t1.y+=CAR_GRAV*T*T/2;
+        const go=_t1.length()>1.2&&c.boost>0&&j.at>now;
+        if(!go)pathAt(seen,_t1).sub(c.pos);
+        _t1.normalize();airAim(c,_t1,Y_AXIS);inp.boost=go&&j.t>.1&&_f.dot(_t1)>.75;
+      }
+      if(now>j.at+400)j.save=0;
+    }
     if(j.t>Math.min(j.flip+.8,3)||c.onGround&&j.t>.3)b.jp=null;
   }else inp.jump=false;
-  const planActive=b.jp&&(b.jp.aerial||b.jp.t<Math.min(b.jp.flip+.4,1.1));
+  const planActive=b.jp&&(b.jp.aerial||b.jp.save||b.jp.t<Math.min(b.jp.flip+.4,1.1));
   if(!c.onGround&&!planActive&&!c.flipping){
     // recover: land on the wheels, nose along the direction of travel
     _t1.set(c.vel.x,0,c.vel.z);if(_t1.lengthSq()<4)_t1.set(_f.x,0,_f.z);_t1.normalize();
@@ -3004,25 +3317,78 @@ const KB=Keybinds.create({
     {id:'chat2',label:'Quick chat 2',group:'Match',keys:['Digit2']},
     {id:'chat3',label:'Quick chat 3',group:'Match',keys:['Digit3']},
     {id:'chat4',label:'Quick chat 4',group:'Match',keys:['Digit4']},
-    {id:'reset',label:'Free play: reset ball',group:'Match',keys:['KeyR']},
+    {id:'reset',label:'Free play and training: reset',group:'Match',keys:['KeyR']},
+    {id:'skip',label:'Training: next shot',group:'Match',keys:['KeyN']},
     {id:'pause',label:'Pause, switch team, invite',group:'Match',keys:['Escape'],fixed:true}
   ],
   classes:{button:'btn alt',primary:'btn'}
 });
 const keys={};let boardKey=false;
 const touchIn={x:0,y:0,jump:false,boost:false,slide:false,active:false};
-let padPrev={};
+// The gamepad, read once a frame (padPoll) for both the match and the menus: hit is what went down this frame. A button
+// already down when a menu closes or a match starts is ignored until it comes up (mute), so A on Resume isn't a jump.
+const pad={gp:null,down:[],hit:[],mute:[],board:false};
+let lastIn='';   // what the player used last: 'keys', 'pad' or 'touch' (prompts name the right buttons)
+const inputKind=()=>lastIn||(touchIn.active?'touch':'keys');
+function usedInput(k){if(k!==lastIn){lastIn=k;if(SOLO)SOLO.relabel()}}
+function padPoll(){
+  let gp=null;const L=navigator.getGamepads?navigator.getGamepads():[];
+  for(const g of L)if(g&&g.connected){gp=g;break}
+  pad.gp=gp;
+  for(let i=0;i<16;i++){
+    const b=gp&&gp.buttons[i],d=!!b&&(b.pressed||b.value>.5);
+    pad.hit[i]=d&&!pad.down[i];pad.down[i]=d;if(!d)pad.mute[i]=false;
+  }
+  if(gp&&(pad.hit.includes(true)||Math.abs(gp.axes[0]||0)>.5||Math.abs(gp.axes[1]||0)>.5))usedInput('pad');
+  pad.board=state==='playing'&&pad.down[8]&&!pad.mute[8];
+}
+// A gamepad in the menus: the left stick or the D-pad goes to the nearest button that way, A presses it, B goes back,
+// Start resumes. On a slider left and right change it.
+let padT=0,padRep=false,padEl=null;
+function padTop(){for(const id of ['locker','solo','pause','end','menu'])if(!$(id).hidden)return $(id);return null}
+function padFocus(el){if(padEl&&padEl!==el)padEl.classList.remove('padf');padEl=el;if(el){el.classList.add('padf');el.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})}}
+function padMenu(dt){
+  const root=padTop();if(!root||!pad.gp){if(padEl)padFocus(null);return}
+  if(KB.busy()){if(pad.hit[0]||pad.hit[1]||pad.hit[9])KB.close();return}   // the Controls panel is for keys: any of them closes it
+  for(let i=0;i<16;i++)if(pad.hit[i])pad.mute[i]=true;
+  const ax=pad.gp.axes[0]||0,ay=pad.gp.axes[1]||0;
+  let dx=pad.down[14]||ax<-.55?-1:pad.down[15]||ax>.55?1:0,dy=pad.down[12]||ay<-.55?-1:pad.down[13]||ay>.55?1:0;
+  if(dx&&dy){if(Math.abs(ax)>Math.abs(ay))dy=0;else dx=0}
+  if(!dx&&!dy){padT=0;padRep=false}else if(padT>0){padT-=dt;dx=dy=0}else{padT=padRep?.13:.36;padRep=true}   // held: again after .36 s, then every .13 s
+  const L=[...root.querySelectorAll('button,summary,input')].filter(b=>!b.disabled&&b.getClientRects().length&&b.offsetWidth);
+  if(padEl&&!L.includes(padEl))padFocus(null);
+  if((dx||dy)&&L.length){
+    if(!padEl){padFocus(L.find(b=>b.classList.contains('big')||b.classList.contains('btn'))||L[0]);return}
+    if(dx&&padEl.type==='range'){padEl.value=+padEl.value+dx*.05;padEl.dispatchEvent(new Event('input',{bubbles:true}));return}
+    const a=padEl.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2;let best=null,bs=1e9;
+    for(const b of L){
+      if(b===padEl)continue;
+      const q=b.getBoundingClientRect(),x=clamp(cx,q.left,q.right)-cx,y=clamp(cy,q.top,q.bottom)-cy;
+      const mx=q.left+q.width/2-cx,my=q.top+q.height/2-cy,f=dx?mx*dx:my*dy;if(f<4)continue;
+      const d=(dx?Math.abs(x)+Math.abs(y)*8:Math.abs(y)+Math.abs(x)*2)+f*.05;
+      if(d<bs){bs=d;best=b}
+    }
+    padFocus(best||L[(L.indexOf(padEl)+(dx+dy)+L.length)%L.length]);   // nothing that way: the next one along
+  }
+  if(pad.hit[0]){if(padEl)padEl.click();else if(L.length)padFocus(L.find(b=>b.classList.contains('btn'))||L[0])}
+  else if(pad.hit[1]){
+    const id=root.id;
+    if(id==='pause')resumeGame();else if(id==='solo')SOLO.back();else if(id==='locker')lockerClose();else if(id==='end')$('toMenu').click();
+  }else if(pad.hit[9]&&root.id==='pause')resumeGame();
+}
 function typing(e){const t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')}
 // one-shot actions, from a key or a mouse button
 function pressAction(c){
   if(KB.is('ballcam',c))toggleBallCam();
   if(KB.is('reset',c)&&mode==='free')freeReset();
+  if(KB.is('skip',c)&&mode==='free'&&SOLO)SOLO.skip();
   for(let i=0;i<4;i++)if(KB.is('chat'+(i+1),c))quickChat(i);
 }
 addEventListener('keydown',e=>{
   if(typing(e))return;
-  const c=e.code;
+  const c=e.code;usedInput('keys');
   if(KB.is('board',c)&&state==='playing'){e.preventDefault();boardKey=true;return}
+  if(state==='menu'&&c==='Escape'&&SOLO&&SOLO.view){SOLO.back();return}
   if(state!=='playing')return;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c)||KB.actionsFor(c).length)e.preventDefault();
   if(e.repeat){keys[c]=true;return}
@@ -3033,7 +3399,7 @@ addEventListener('keydown',e=>{
 });
 addEventListener('keyup',e=>{keys[e.code]=false;if(KB.is('board',e.code))boardKey=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;boardKey=false});
-canvas.addEventListener('mousedown',e=>{if(state!=='playing')return;initAudio();const c='Mouse'+e.button;if(e.button===1)e.preventDefault();keys[c]=true;if(KB.is('board',c))boardKey=true;pressAction(c)});
+canvas.addEventListener('mousedown',e=>{if(state!=='playing')return;initAudio();if(!touchIn.active)usedInput('keys');const c='Mouse'+e.button;if(e.button===1)e.preventDefault();keys[c]=true;if(KB.is('board',c))boardKey=true;pressAction(c)});
 addEventListener('mouseup',e=>{const c='Mouse'+e.button;keys[c]=false;if(KB.is('board',c))boardKey=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 $('keysMenu').addEventListener('click',()=>KB.open());
@@ -3044,22 +3410,18 @@ function readInput(inp){
   let steer=(h('right')?1:0)-(h('left')?1:0);
   let pitch=thr,roll=(h('rollRight')?1:0)-(h('rollLeft')?1:0);
   let jump=h('jump'),boost=h('boost'),slide=h('slide');
-  const pads=navigator.getGamepads?navigator.getGamepads():[];
-  for(const gp of pads){
-    if(!gp||!gp.connected)continue;
-    const dz=v=>Math.abs(v)<.15?0:v;
-    const ax=dz(gp.axes[0]||0),ay=dz(gp.axes[1]||0);
-    const bt=i=>gp.buttons[i]?gp.buttons[i]:{pressed:false,value:0};
-    steer+=ax;pitch+=-ay;
-    thr+=(bt(7).value||0)-(bt(6).value||0);
-    if(bt(0).pressed)jump=true;if(bt(1).pressed)boost=true;if(bt(2).pressed)slide=true;
-    if(bt(4).pressed)roll-=1;if(bt(5).pressed)roll+=1;
-    const edge=i=>bt(i).pressed&&!padPrev[gp.index+':'+i];
-    if(edge(3))toggleBallCam();
-    if(edge(9)){paused?resumeGame():showPause()}
-    boardKey=boardKey||bt(8).pressed;
-    for(const i of [3,8,9])padPrev[gp.index+':'+i]=bt(i).pressed;
-    break;
+  const gp=pad.gp;
+  if(gp){
+    const dz=v=>Math.abs(v)<.15?0:v,on=i=>pad.down[i]&&!pad.mute[i],trig=i=>gp.buttons[i]&&!pad.mute[i]?gp.buttons[i].value||0:0;
+    steer+=dz(gp.axes[0]||0);pitch+=-dz(gp.axes[1]||0);
+    thr+=trig(7)-trig(6);
+    if(on(0))jump=true;if(on(1))boost=true;if(on(2))slide=true;
+    if(on(4))roll-=1;if(on(5))roll+=1;
+    if(pad.hit[3])toggleBallCam();
+    if(pad.hit[9])showPause();
+    // the D-pad: up resets the ball (free play, training), right skips a shot; in a match the four quick chats
+    if(mode==='free'){if(pad.hit[12])freeReset();if(pad.hit[15]&&SOLO)SOLO.skip()}
+    else[12,14,15,13].forEach((b,i)=>{if(pad.hit[b])quickChat(i)});
   }
   if(touchIn.active){steer+=touchIn.x;pitch+=touchIn.y;thr+=clamp(touchIn.y*1.6,-1,1);if(touchIn.jump)jump=true;if(touchIn.boost)boost=true;if(touchIn.slide)slide=true}
   inp.thr=clamp(thr,-1,1);inp.steer=clamp(steer,-1,1);inp.pitch=clamp(pitch,-1,1);inp.roll=clamp(roll,-1,1);
@@ -3079,6 +3441,7 @@ function readInput(inp){
   hold('tJump','jump');hold('tBoost','boost');hold('tDrift','slide');
   $('tCam').addEventListener('click',()=>toggleBallCam());
   if(matchMedia('(pointer:coarse)').matches){touchIn.active=true;document.body.classList.add('touch');$('touch').hidden=false}
+  addEventListener('pointerdown',e=>{if(e.pointerType==='touch')usedInput('touch')},true);
   addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchIn.active){touchIn.active=true;document.body.classList.add('touch');$('touch').hidden=false}},true);
 })();
 function toggleBallCam(){ballCam=!ballCam;store.set('ballcam',ballCam?1:0);sfx('click')}
@@ -3090,6 +3453,7 @@ function quickChat(i){
 }
 function freeReset(){
   if(!me)return;
+  if(SOLO&&SOLO.live){SOLO.retry();return}
   ball.pos.set(0,BR,0);ball.vel.set(0,0,0);ballVisOff.set(0,0,0);ballHidden=false;ballBack=0;
   placeCar(me,0,-60,0);me.boost=100;
 }
@@ -3213,9 +3577,9 @@ function updateHud(dt,now){
     else{
       const ph=phaseOf(now);
       let rem=ph==='play'?remainingAt(now):ph==='over'?Math.min(0,R.rem):R.rem;
-      if(rem<=0&&R.sb===R.so){setT('clock','+'+fmtClock(-rem));ck.classList.add('ot')}else{setT('clock',fmtClock(rem));ck.classList.remove('ot')}
       // 0:00 with the ball still in the air: say so under the clock until it lands
       const bip=ballInPlay(now);
+      if(rem<=0&&R.sb===R.so&&!bip){setT('clock','+'+fmtClock(-rem));ck.classList.add('ot')}else{setT('clock',fmtClock(Math.max(0,rem)));ck.classList.remove('ot')}
       if(bip!==hudCache.bip){hudCache.bip=bip;$('tnames').classList.toggle('bip',bip);$('tnames').textContent=bip?T('0:00 · ball in play'):TN(0)+' · '+TN(1)}
     }
   }
@@ -3228,9 +3592,9 @@ function updateHud(dt,now){
   if(bannerT>0){bannerT-=dt;if(bannerT<=0)$('banner').style.opacity=0}
   if(flashT>0){flashT-=dt;if(flashT<=0){$('flash').style.transition='opacity .6s';$('flash').style.opacity=0}}
   if(hintT>0){hintT-=dt;if(hintT<=0)$('hint').style.opacity=0}
-  $('board').hidden=!boardKey;if(boardKey&&(hudCache.boardT=(hudCache.boardT||0)-dt)<0){hudCache.boardT=.5;renderTeams($('boardTeams'),false)}
+  const bd=boardKey||pad.board;$('board').hidden=!bd;if(bd&&(hudCache.boardT=(hudCache.boardT||0)-dt)<0){hudCache.boardT=.5;renderTeams($('boardTeams'),false)}
   // name tags
-  const W=canvas.clientWidth,H=canvas.clientHeight;
+  const W=viewW,H=viewH;   // (kept by resize(): asking the page for them here made it lay itself out again every frame)
   const seen=new Set();
   for(const c of cars){
     if(c===me||c.demo>0||!c.mesh||!c.mesh.g.visible||c.active===false)continue;
@@ -3353,6 +3717,7 @@ function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=
 const NET_BLOCKED='Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play Practice.';
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
 const remoteSeen=new Map(); // uid -> {j,seen}
+let lateDown=null;       // { key, team }: the match you walked into with your team already losing (see "joining a match you're already losing")
 const Net={
   ready:false,uid:null,db:null,roomTc:-1,offset:0,room:null,refs:null,isPublic:false,j:0,joinT:0,seen:new Set(),pubT:0,hostT:0,host:null,overT:0,
   now(){return Date.now()+this.offset},
@@ -3380,6 +3745,7 @@ const Net={
     const c=me;
     const o={n:myName||'Player',c:ACCENTS[myAccent],x:0,z:0,h:0,ts:Math.round(this.now()),j:this.j,tm:c?c.team:0,bd:myBody,ac:myAccent};
     if(myKit)o.kt=kitStr(myKit); // only when you wear something: without a kit the node is what it always was
+    if(rankPref())o.rk=1;        // your own Ranked | Unranked choice (see "ranked wins"); a page from before this sends none and counts as unranked
     if(c){
       o.x=r2(c.pos.x);o.z=r2(c.pos.z);o.y=r2(c.pos.y);o.h=r3(c.yaw);
       o.q=[r3(c.q.x),r3(c.q.y),r3(c.q.z),r3(c.q.w)].join(',');
@@ -3416,6 +3782,7 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.host=null;remoteSeen.clear();
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),round:roundRef,me:roomRef.child('players/'+this.uid)};
     me.team=cnt.t[0]<=cnt.t[1]?0:1;if(cnt.t[me.team]>=size)me.team=1-me.team;
+    {const c=live?sanitizeRound(cur):null;lateDown=c&&(me.team===0?c.sb<c.so:c.so<c.sb)?{key:room+':'+c.id,team:me.team}:null}   // put on the losing side of a match under way: a loss there isn't rated
     me.id=this.uid;online=true;this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){online=false;this.refs=null;me.id='me';throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/bb-… the same way they allow Rumble Karts rooms.')}
@@ -3433,7 +3800,7 @@ const Net={
   },
   tick(now){
     if(!online||!this.refs)return;
-    ffKeep(false);
+    rankSync();ffKeep(false);
     const t=performance.now();
     if(t-this.pubT>=(state==='playing'?55:300)){
       this.pubT=t;
@@ -3482,9 +3849,10 @@ const Net={
   },
   leave(){
     if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.round.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
-    this.refs=null;this.room=null;online=false;remoteSeen.clear();this.roomTc=-1;
+    this.refs=null;this.room=null;online=false;remoteSeen.clear();this.roomTc=-1;lateDown=null;
     for(const c of cars.slice())if(c.remote)removeCar(c);
     if(me)me.id='me';
+    rankSync();
   }
 };
 // A match nobody finished (everyone left) is replaced when someone new arrives.
@@ -3535,6 +3903,7 @@ function onRemoteState(uid,v){
   }
   c.name=cleanName(v.n)||c.name;c.team=team;c.body=bodyId(v.bd);c.accent=clamp(v.ac|0,0,ACCENTS.length-1);
   c.kit=kitOf(v.kt);if(c.kit)kitLoad();
+  c.rk=v.rk?1:0;
   {const g=c.kit&&giftByNo(c.kit[2]);if(g){giftLoad(g);if(CAPTAINS&&CAPTAINS.giftsReady)CAPTAINS.giftsReady()}}   // an exclusive gift may be needed: get ready to check and draw it
   setRemoteKin(c,+v.x,+v.y||CAR_Y,+v.z,parseVec(v.q,4),parseVec(v.v,3),ts);
   c.netGround=v.g===undefined?(+v.y||CAR_Y)<CAR_Y+.1:!!v.g;
@@ -3589,6 +3958,28 @@ function onRemoteLeft(uid){
 // Boostball opens (within 7 days). It uses the match's own id, so a match can't be rated twice.
 // Their side: when an opponent's node goes (onRemoteLeft) while their team is losing or tied, the win against them is
 // reported once they haven't come back for FF_BACK (a Wi-Fi blip that reconnects doesn't count).
+// Joining a match you're already losing: if the match was under way with your team behind at the moment you joined
+// (the round joinRoom read, lateDown), losing it costs no Elo: endMatch doesn't report the loss (the end screen says
+// so) and leaving it isn't a forfeit. A win from there is rated as usual. It holds for that match only, and only while
+// you stay on the team you were put on (switch to the side that was ahead and lose, and it counts). The other team's
+// pages are unchanged: they still rate their win against everyone on your team.
+// Ranked wins: every player sends their own Ranked | Unranked choice (rk: 1 in the player node when Ranked). An online
+// match with anyone else in it who chose Ranked is ranked for everyone in it, whatever their own switch says
+// (othersRanked): the result is rated (ranked: true to BackRoomElo.report, false when nobody else chose it, kept in the forfeit record as rk, and for
+// an opponent who left, what they had chosen) and goals and wins count (rankSync tells ../stats.js, which also shows
+// the switch as Ranked for as long). With everyone Unranked nothing counts, as before. Bots have no say.
+function rankPref(){
+  try{if(window.BackRoomRanked&&BackRoomRanked.pref)return !!BackRoomRanked.pref()}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem('ranked:v1')||'null');return !(o&&o.boostball===0)}catch(e){return true}
+}
+function othersRanked(){return mode==='online'&&online&&cars.some(c=>c.remote&&!c.isBot&&c.active!==false&&c.rk)}
+let rankOn=false,rankTold=false;
+function rankSync(){
+  const on=othersRanked();
+  if(on!==rankOn){rankOn=on;if(!on)rankTold=false;try{if(window.BackRoomRanked&&BackRoomRanked.match)BackRoomRanked.match(on)}catch(e){}}
+  if(on&&!rankTold&&state==='playing'){rankTold=true;if(!rankPref())addFeed(T('Ranked match: another player chose Ranked'))}
+}
+function joinedDown(){return !!lateDown&&!!R&&!!me&&online&&lateDown.team===me.team&&lateDown.key===Net.room+':'+R.id}
 const FF_IN=30000,FF_BACK=20000,FF_KEY='boostball-forfeit';
 function matchLive(now){return mode==='online'&&online&&!!R&&!!me&&state==='playing'&&!endShown&&!((R.g|0)===0&&now<R.ko)&&phaseOf(now)!=='over'}
 function behindOrTied(t){return (t===0?R.sb:R.so)<=(t===0?R.so:R.sb)}
@@ -3598,10 +3989,11 @@ function ffKeep(force){
   const t=performance.now();if(!force&&t-ffT<1000)return;ffT=t;
   try{
     const now=nowMs();
-    if(!matchLive(now)||Net.now()-Net.j<FF_IN||!behindOrTied(me.team)){if(mode==='online')ffClear();return}
+    if(!matchLive(now)||Net.now()-Net.j<FF_IN||!behindOrTied(me.team)||joinedDown()){if(mode==='online')ffClear();return}
     const opp=cars.filter(c=>c!==me&&c.team!==me.team&&c.active!==false).map(c=>c.isBot?{bot:1,s:0}:{u:c.id,s:0});
     if(!opp.some(o=>o.u)){ffClear();return}   // bots only: not rated anyway
-    localStorage.setItem(FF_KEY,JSON.stringify({id:Net.room+':'+R.id,uid:Net.uid,opp,at:Date.now()}));
+    const f={id:Net.room+':'+R.id,uid:Net.uid,opp,at:Date.now()};if(othersRanked())f.rk=1;
+    localStorage.setItem(FF_KEY,JSON.stringify(f));
   }catch(e){}
 }
 function ffSettle(){
@@ -3612,7 +4004,7 @@ function ffSettle(){
   Net.init().then(()=>{
     ffClear();
     if(f.uid&&f.uid!==Net.uid)return;   // someone else is signed in on this computer now
-    BackRoomElo.report({id:f.id,won:false,opp:f.opp});
+    BackRoomElo.report({id:f.id,won:false,ranked:!!f.rk,opp:f.opp});
   }).catch(()=>{});
 }
 window.addEventListener('pagehide',()=>ffKeep(true));
@@ -3621,19 +4013,20 @@ const ffGone=new Map(); // uid -> { key, at }: opponents who left while losing o
 function ffTheyLeft(c,seen){
   const now=nowMs();
   if(c.isBot||!me||c.team===me.team||!seen||!matchLive(now)||Net.now()-seen.j<FF_IN||!behindOrTied(c.team))return;
-  ffGone.set(c.id,{key:Net.room+':'+R.id,at:Date.now()});
+  ffGone.set(c.id,{key:Net.room+':'+R.id,at:Date.now(),rk:c.rk?1:0});
   setTimeout(ffFlush,FF_BACK+100);
 }
 function ffFlush(){
-  const by=new Map();
+  const by=new Map(),rk=new Set();
   for(const [uid,g] of ffGone){
     if(Date.now()-g.at<FF_BACK)continue;
     ffGone.delete(uid);
     if(remoteSeen.has(uid))continue;   // came back
     if(!by.has(g.key))by.set(g.key,[]);by.get(g.key).push(uid);
+    if(g.rk)rk.add(g.key);
   }
   if(!window.BackRoomElo)return;
-  for(const [key,us] of by)BackRoomElo.report({id:key+':left:'+us.map(u=>u.slice(0,6)).join('.'),won:true,opp:us.map(u=>({u,s:1}))});
+  for(const [key,us] of by)BackRoomElo.report({id:key+':left:'+us.map(u=>u.slice(0,6)).join('.'),won:true,ranked:rk.has(key)||othersRanked(),opp:us.map(u=>({u,s:1}))});
 }
 function handleEvent(ev){
   if(!R||ev.m!==R.id)return;
@@ -3644,7 +4037,8 @@ function handleEvent(ev){
     if(!v)return;
     if(!v.remote)demolish(v,a,false);
     else if(v.demo<=0){v.demo=DEMO_MS/1000;v.demoAt=nowMs();burst(_v2.copy(v.pos),110,20,1,1.6,[0xffb347,0xff6a1a,0xffffff,0x555555],8);shockRing(v.pos,0xffa040);sfx('demo',v.pos);addFeed((a?a.name:'Someone')+' demolished '+v.name,a?'t'+a.team:'')}
-  }else if(ev.type==='qc'){const c=carById(ev.by);const m=QUICK_CHAT[ev.k|0];if(c&&m){addFeed(c.name+': '+m,'qc t'+c.team);sfx('chat')}}
+  }else if(ev.type==='bump')netBump(carById(String(ev.v)),carById(String(ev.a)),parseVec(ev.n,3),ev.r,ev.h,ev.ts);
+  else if(ev.type==='qc'){const c=carById(ev.by);const m=QUICK_CHAT[ev.k|0];if(c&&m){addFeed(c.name+': '+m,'qc t'+c.team);sfx('chat')}}
 }
 // Host: runs the bots, takes over the ball if its owner left, and starts the next public match.
 let wasHost=false;
@@ -3719,7 +4113,7 @@ function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('e
 function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^bb-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['nitro','kickoff','turbo','aerial','flip','boost','bicycle','ceiling'])+'-'+Math.floor(100+Math.random()*900)}
-function busy(on){for(const id of ['quick','joinRoom','practice','freeplay'])$(id).disabled=on}
+function busy(on){for(const id of ['quick','joinRoom','practice','freeplay','season','training','learn'])$(id).disabled=on}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName);if(myBody<PUBLIC_BODIES)store.set('body',myBody);if(garageOn())store.set('gbody',myBody<PUBLIC_BODIES?-1:myBody);store.set('accent',myAccent)}
 function makeMe(team){
   if(me)removeCar(me);
@@ -3732,33 +4126,41 @@ function showHud(){
   $('menu').hidden=true;$('hud').hidden=false;$('end').hidden=true;$('pause').hidden=true;
   hudCache.boardT=0;for(const k in hudCache)delete hudCache[k];
 }
-function startLocal(m){
+// A match against bots, or free play. o (solo.js) sets up a match of its own: size, len (ms), and the bots by name and
+// level: mates and foes, [{d: a DIFF key, n: name}].
+let lastLocal=null;
+function startLocal(m,o){
   saveProfile();initAudio();
   Net.leave();clearCars(false);
-  mode=m;state='playing';paused=false;R=null;
+  mode=m;state='playing';paused=false;R=null;ballHold=0;lastLocal=o||null;document.body.classList.remove('solo');
   makeMe(0);
+  const size=o&&o.size||teamSize,len=o&&o.len||matchMin*60000;
   if(m==='practice'){
-    for(let i=1;i<teamSize;i++)addBot(0,practiceDiff);
-    for(let i=0;i<teamSize;i++)addBot(1,practiceDiff);
+    const bot=(t,b)=>{const c=addBot(t,b&&b.d||practiceDiff,b&&b.n);if(b&&b.n)c.nm=true};
+    for(let i=1;i<size;i++)bot(0,o&&o.mates&&o.mates[i-1]);
+    for(let i=0;i<size;i++)bot(1,o&&o.foes&&o.foes[i]);
   }
-  applyRound(newRoundObj(null,nowMs(),m==='free'?1:teamSize,1));
+  applyRound(newRoundObj(null,nowMs(),m==='free'?1:size,1,len));
   if(m==='free'){R.ko=nowMs();setupKickoff();placeCar(me,0,-60,0);me.boost=100}
   showHud();$('tnames').textContent=m==='free'?'Free play':TN(0)+' · '+TN(1);
   $('scorebar').hidden=false;$('waitNote').hidden=true;
   document.body.classList.toggle('free',m==='free');
-  const tch=touchIn.active;
-  setHint(m==='free'?(tch?'Boost is unlimited in free play · <b>CAM</b> switches ball cam':'<b>'+KB.short('reset')+'</b> resets the ball · <b>'+KB.short('ballcam')+'</b> ball cam · <b>Esc</b> menu · Boost is unlimited in free play')
+  const tch=touchIn.active,gp=inputKind()==='pad';
+  if(gp)setHint(m==='free'?'<b>D-pad up</b> resets the ball · <b>Y</b> ball cam · <b>Start</b> menu · Boost is unlimited in free play'
+    :'<b>RT</b> drive · <b>A</b> jump, again with the stick tilted to flip · <b>B</b> boost · hold <b>X</b> and steer to drift · <b>Y</b> ball cam',7);
+  else setHint(m==='free'?(tch?'Boost is unlimited in free play · <b>CAM</b> switches ball cam':'<b>'+KB.short('reset')+'</b> resets the ball · <b>'+KB.short('ballcam')+'</b> ball cam · <b>Esc</b> menu · Boost is unlimited in free play')
     :(tch?'Push the stick up to drive · <b>JUMP</b> twice with the stick tilted to flip · hold <b>BOOST</b> · hold <b>DRIFT</b> and steer':'<b>'+KB.short('forward')+'/'+KB.short('back')+'</b> drive · <b>'+KB.short('jump')+'</b> jump, again with a direction to flip · <b>'+KB.short('boost')+'</b> boost · hold <b>'+KB.short('slide')+'</b> and steer to drift · <b>'+KB.short('ballcam')+'</b> ball cam'),7);
 }
 function setupAttract(){
-  document.body.classList.remove('free');Net.leave();clearCars(false);mode='attract';state='menu';paused=false;R=null;me=null;if(KIT)KIT.clearGoal();giftStop();
+  document.body.classList.remove('free','solo');ballHold=0;Net.leave();clearCars(false);mode='attract';state='menu';paused=false;R=null;me=null;if(KIT)KIT.clearGoal();giftStop();
   for(let t=0;t<2;t++)for(let i=0;i<2;i++)addBot(t,'normal');
   applyRound(newRoundObj(null,nowMs(),2,1));R.rem=1e12;
   $('hud').hidden=true;$('menu').hidden=false;$('end').hidden=true;$('pause').hidden=true;
   for(const [,el] of tagEls)el.remove();tagEls.clear();
 }
 function prepOnline(){
-  document.body.classList.remove('free');saveProfile();initAudio();clearCars(false);R=null;
+  if(SOLO)SOLO.leave();
+  document.body.classList.remove('free');ballHold=0;saveProfile();initAudio();clearCars(false);R=null;
   mode='online';paused=false;
   makeMe(0);me.placed=false;
   touches=[];lastTouchBt=0;owner='';goalPending=false;
@@ -3790,17 +4192,19 @@ async function quickMatch(){
 function toMenu(){
   ffKeep(true);ffSettle();   // leaving a match you're losing or tied: the loss is rated now
   if(window.BackRoomReplay)BackRoomReplay.stop();
-  setupAttract();showAd('adMenu');
+  const was=SOLO?SOLO.leave():'';
+  setupAttract();showAd('adMenu');paintOffer();
   try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  return was;
 }
 let pauseAt=0;
 function showPause(){
   if(state!=='playing')return;
   if(!paused)pauseAt=nowMs();
-  paused=true;$('pause').hidden=false;
+  paused=true;$('pause').hidden=false;padFocus(inputKind()==='pad'?$('resume'):null);
   for(const k in keys)keys[k]=false;
   const on=mode==='online';
-  $('pauseSub').textContent=on?(Net.isPublic?'Public lobby · the match keeps going':'Room '+Net.room.replace(/^bb-/,'')+' · the match keeps going'):mode==='free'?'Free play':T('Practice vs {d} bots · {n}v{n}',{d:T(DIFF[practiceDiff].name),n:teamSize});
+  $('pauseSub').textContent=on?(Net.isPublic?'Public lobby · the match keeps going':'Room '+Net.room.replace(/^bb-/,'')+' · the match keeps going'):SOLO&&SOLO.pauseText()||(mode==='free'?'Free play':T('Practice vs {d} bots · {n}v{n}',{d:T(DIFF[lastLocal&&lastLocal.foes?lastLocal.foes[0].d:practiceDiff].name),n:R?R.sz:teamSize}));
   $('copyInvite').hidden=!on||Net.isPublic;
   const other=me?1-me.team:1;
   $('switchTeam').hidden=!on||!R||cars.filter(c=>c.team===other&&!c.isBot).length>=R.sz;
@@ -3821,14 +4225,17 @@ function switchTeam(){
 }
 $('quick').onclick=quickMatch;$('joinRoom').onclick=joinPrivate;
 $('practice').onclick=()=>startLocal('practice');$('freeplay').onclick=()=>startLocal('free');
+$('training').onclick=()=>{if(SOLO)SOLO.openTraining()};$('season').onclick=()=>{if(SOLO)SOLO.openSeason()};$('learn').onclick=$('newYes').onclick=()=>{if(SOLO)SOLO.startTour()};
+$('newNo').onclick=()=>{SOLO.noOffer();paintOffer();sfx('click')};
 $('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate()});
 $('name').addEventListener('change',saveProfile);
 $('resume').onclick=resumeGame;$('switchTeam').onclick=switchTeam;$('pauseBtn').onclick=()=>{initAudio();showPause()};
-$('leave').onclick=()=>{$('pause').hidden=true;toMenu()};
+$('leave').onclick=()=>{$('pause').hidden=true;const w=toMenu();if(w)SOLO.reopen(w)};
 $('toMenu').onclick=toMenu;
 $('again').onclick=()=>{
   if(mode==='online'){Net.rematch();$('again').disabled=true;$('endMsg').textContent='Starting the next match…'}
-  else{startLocal(mode)}
+  else if(SOLO&&SOLO.cup){toMenu();SOLO.reopen('season')}
+  else startLocal(mode,lastLocal);
 };
 $('copyInvite').onclick=()=>{
   const url=location.origin+'/#'+Net.room;
@@ -3850,6 +4257,7 @@ function paintBotLock(){
 }
 $('room').addEventListener('input',paintBotLock);
 segBind('diffSeg','d',()=>practiceDiff,v=>{practiceDiff=v;store.set('diff',v)});
+segBind('lenSeg','n',()=>matchMin,v=>{matchMin=+v;store.set('len',matchMin)});
 segBind('gfxSeg','q',()=>gfx,v=>{gfx=v;store.set('gfx',v);fxTier=2;resize()});
 segBind('markSeg','m',()=>markerOn?1:0,v=>{markerOn=v==='1';store.set('marker',markerOn?1:0)});
 (function teamPicker(){
@@ -3959,20 +4367,20 @@ function tweenOut(){
   for(const o of tweens){if(!o.ti)continue;o.ti=false;o.pos.copy(o.tp);if(o.q)o.q.copy(o.tq)}
 }
 function physStep(h,now,ph){
-  const frozen=ph==='countdown'||ph==='over'||state==='end';
+  const frozen=ph==='countdown'||ph==='over'||state==='end'||ballHold===1;
   const locals=localCars(),flood=frozen?null:floodFx(ph);   // Cloudburst's water, while it pushes (floodPush)
   for(const c of locals){
     if(c.demo>0)continue;
-    if(mode==='free'&&c===me)c.boost=100;
+    if(mode==='free'&&c===me&&!(SOLO&&!SOLO.unlimited()))c.boost=100;
     if(flood||c.drift)floodPush(c,h,flood);
     const ev=stepCar(c,h,frozen);
     if(ev&&c===me)sfx(ev,null,ev==='land'?clamp((c.landImp-6)/16,0,1):undefined);
   }
   if(!frozen){for(const c of cars)(c.bv||(c.bv=new THREE.Vector3())).copy(c.vel);for(const a of locals)for(const o of cars)if(o!==a)carCar(a,o,now)}
   if(!ballHidden){
-    const hit=stepBall(ball,h);
+    const hit=ballHold?0:stepBall(ball,h);
     if(hit>3)sfx('bounce',ball.pos,hit/25);
-    if(ph!=='countdown')ballVsCars(now,true);else for(const c of cars)c.blOk=false;
+    if(ph!=='countdown'&&ballHold!==1)ballVsCars(now,true);else for(const c of cars)c.blOk=false;
     const mine=!online||owner===Net.uid;
     if(mine&&!goalPending&&(ph==='play')){
       if(ball.pos.z>AL+BR)scoreGoal(0);else if(ball.pos.z<-AL-BR)scoreGoal(1);
@@ -3987,6 +4395,7 @@ function simulate(dt,freeze){
     const ph=R?phaseOf(now):'play';
     if(me){if(testInput)testInput(me.inp,now,me);else if(state==='playing'&&!paused)readInput(me.inp);else Object.assign(me.inp,newInput())}
     for(const c of localCars())if(c.isBot)botThink(c,dt,now,ph);
+    if(SOLO&&mode==='free'&&state==='playing')SOLO.tick(dt);
     // other players' cars move first, so the ball is checked against where they are drawn this frame
     if(online)updateRemotes(dt);
     acc+=dt;let n=0;
@@ -3996,7 +4405,7 @@ function simulate(dt,freeze){
       if(c.demo>0){c.demo-=dt;if(c.demo<=0){c.demo=0;if(ph!=='countdown')respawnCar(c);else{const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z))}}}
       else padPickups(c,now);
     }
-    if(ballHidden&&mode==='free'){ballBack-=dt;if(ballBack<=0){ballHidden=false;ball.pos.set(rand(-6,6),BR+8,rand(-4,4));ball.vel.set(rand(-3,3),4,rand(-3,3));ballVisOff.set(0,0,0)}}
+    if(ballHidden&&mode==='free'&&!(SOLO&&SOLO.live)){ballBack-=dt;if(ballBack<=0){ballHidden=false;ball.pos.set(rand(-6,6),BR+8,rand(-4,4));ball.vel.set(rand(-3,3),4,rand(-3,3));ballVisOff.set(0,0,0)}}
     recordBall(now);
   }
 }
@@ -4005,6 +4414,7 @@ function step(dt,bg){
   const now=nowMs();
   if(online)Net.tick(now);
   const freeze=paused&&mode!=='online';
+  if(!bg){padPoll();if(state!=='playing'||paused)padMenu(dt)}
   simulate(dt,freeze);
   // visuals, drawn part-way between the last two physics ticks (see tweenMark)
   tweenIn();
@@ -4019,7 +4429,7 @@ function stepVisuals(dt,now,freeze){
   if(!ballHidden){
     ballMesh.position.copy(ball.pos).add(ballVisOff);
     if(sdf(ball.pos,_v4)<BR+.08)ball.ang.crossVectors(_v4,ball.vel).multiplyScalar(1/BR);else ball.ang.multiplyScalar(Math.exp(-dt*.3));
-    const w=ball.ang.length();if(w>1e-4&&!freeze){_qa.setFromAxisAngle(_v5.copy(ball.ang).multiplyScalar(1/w),w*dt);ballMesh.quaternion.premultiply(_qa)}
+    const w=ball.ang.length();if(w>1e-4&&!freeze&&!ballHold){_qa.setFromAxisAngle(_v5.copy(ball.ang).multiplyScalar(1/w),w*dt);ballMesh.quaternion.premultiply(_qa)}
     const hgt=ballMesh.position.y-BR;const k=clamp(1-hgt/20,.25,1);
     ballShadow.position.set(ballMesh.position.x,.04,ballMesh.position.z);ballShadow.scale.set(k,k,k);ballShadow.material.opacity=realSh?.85*clamp(1-hgt/3,0,1):k;if(realSh){const c=.62+.38*clamp(hgt/3,0,1);ballShadow.scale.set(c,c,c)}
     ballRing.position.set(ballMesh.position.x,.05,ballMesh.position.z);ballRing.material.opacity=hgt>3?.4:0;
@@ -4032,7 +4442,7 @@ function stepVisuals(dt,now,freeze){
     if(c.vel.length()>=SUPER&&c.demo<=0&&!freeze&&Math.random()<.6)superTrail(c);
   }
   padsVisual(now,clock);
-  if(!freeze){updateParts(dt);updateRings(dt);updateFx(dt);if(KIT)KIT.update(dt)}
+  if(!freeze){updateParts(dt);updateRings(dt);updateFx(dt);if(KIT){KIT.update(dt);kitWarm()}}
   updateSkids(clock);
   updateCamera(dt);
   if(!freeze)for(const g of GIFTS)if(g.fx)g.fx.update(dt);   // the gifts: after everything else has moved, so they can dress the cars as drawn
@@ -4044,15 +4454,28 @@ function stepVisuals(dt,now,freeze){
   audioTick(dt);
 }
 
+// ---- training, the tour and the season against bots (solo.js) ----
+// What it is lent. It sets the scene and watches; the physics, the bots and everything online stay here.
+const SOLOAPI={THREE,scene,$,T,KB,store,clamp,cleanName,ball,BR,AW,AL,GW,GH,GRAV,SUPER,CAR_Y,BOT_NAMES,TEAM,predictGoal,placeCar,banner,sfx,setHint,startLocal,toMenu,
+  me:()=>me,input:inputKind,padId:()=>pad.gp?pad.gp.id:'',wake:initAudio,teamSize:()=>teamSize,matchMin:()=>matchMin,
+  ballCam(v){if(v!==undefined&&v!==ballCam)toggleBallCam();return ballCam},
+  kickoff(){clearFx();setupKickoff();document.body.classList.toggle('solo',!!SOLO&&SOLO.live)},
+  hold(n){ballHold=n},held:()=>ballHold,snap(){camSnap=true},hideBall(){ballHidden=true},boom:t=>goalExplosion(ball.pos,t,me),
+  home(){if(state!=='menu')toMenu()},focus(){if(inputKind()==='pad')padFocus(padTop().querySelector('.btn:not(.alt),.lv button'))}};
+if(window.BoostballSolo)SOLO=BoostballSolo(SOLOAPI);
+else for(const id of ['season','training','learn'])$(id).hidden=true;   // solo.js didn't load: everything else still works
+// "New here?": only for a browser that has never played (nothing saved by a match yet) and hasn't answered it
+function paintOffer(){$('newHere').hidden=!(SOLO&&SOLO.offer&&!inv&&store.get('body',null)===null)}
+
 // An invite opens this page with #bb-<code>: fill in the room and point at the join button.
 const inv=/^#bb-([a-z0-9-]{1,17})$/.exec(location.hash);
 $('room').value=inv?inv[1]:store.get('room','')||'';
-$('name').value=myName;paintBotLock();
+$('name').value=myName;paintBotLock();paintOffer();
 if(inv){setMsg('You were invited to room bb-'+inv[1]+'. Press Play in room to join.');$('joinRoom').classList.remove('alt');$('quick').classList.add('alt')}
 
 // ---- fetching kit.js (see KIT near the top) ----
 // What the kit is lent from this page. It only draws: nothing here lets it touch the physics, the ball or the room.
-const KITAPI={THREE,scene,camera,renderer,TEAM,ACCENTS,BODY_SHAPES,SHARED_G,joinGeoms,loft,stadiumEnv,glossOn,wheelG,hubCapG,spokesG,BR,AW,AL,AH,GW,GH,ballMesh,store,get garageOn(){return garageOn()},cosOn,hiddenOn,KIT_LEN,kitOf,
+const KITAPI={THREE,scene,camera,renderer,warmDraw,TEAM,ACCENTS,BODY_SHAPES,SHARED_G,joinGeoms,loft,stadiumEnv,glossOn,wheelG,hubCapG,spokesG,BR,AW,AL,AH,GW,GH,ballMesh,store,get garageOn(){return garageOn()},cosOn,hiddenOn,KIT_LEN,kitOf,
   low:()=>touchIn.active||gfx==='fast',flash,shake,sfx,audio:()=>actx&&volume>0?{actx,master,tone,noise}:null,reduced:()=>REDUCED_MOTION,
   get garage(){return garage},get state(){return state},get myKit(){return myKit},get myAccent(){return myAccent},
   setKit(k){myKit=withGift(kitOf(k));if(me&&!me.remote)me.kit=myKit},giftOk,giftFor,giftPreview:id=>giftPreview(id),giftFrame:(Gr,dt)=>giftFrame(Gr,dt)};
@@ -4062,13 +4485,33 @@ function kitLoad(){
   loadScript('kit.js').then(()=>{KIT=window.BoostballKit(KITAPI);kitSync()}).catch(e=>{console.error(e)});
 }
 // what this player's own kit is, and whether the Kit section shows: again whenever hiddenOn() may have changed
+let kitWear='';
+document.addEventListener('gameshop:wear',e=>{e.preventDefault();kitWear=e.detail&&e.detail.id||'';if(KIT)kitSync()});   // "Wear it" in the shop (../gameshop.js); kit.js may only now be loading
 function kitSync(){
   if(!KIT)return;
   const on=hiddenOn(),had=!!$('kit');
   myKit=withGift(KIT.mine());if(me&&!me.remote)me.kit=myKit;   // mine() is null whenever the hidden things are off for this player (withGift: the exclusive gifts)
   if(on)KIT.menu();
   const box=$('kit');if(box)box.hidden=!on;
+  if(kitWear&&on&&KIT.wearId(kitWear))kitWear='';
   if(mode==='attract'&&(on||had))for(const c of cars)if(c.isBot&&!c.remote)c.kit=on?KIT.botKit():null;
+}
+// Goal explosions are built ahead of time (KIT.warmGoal: the models, their programs and one hidden draw, see warmDraw),
+// so the goal itself has nothing left to make. Twice a second this looks for a car wearing one that has not been
+// built yet for its team's colour and builds one. During play it waits up to 3 s for a stoppage (the countdown, a
+// celebration, the menu) first, so the pause it can cost, a few tens of milliseconds once per explosion, lands where
+// nothing is moving whenever it can.
+let warmAt=0;const warmSeen=new Map();
+function kitWarm(){
+  if(!KIT||!KIT.warmGoal)return;
+  const t=performance.now();if(t-warmAt<500)return;warmAt=t;
+  const busy=state==='playing'&&mode!=='attract'&&mode!=='free'&&phaseOf(nowMs())==='play';
+  for(const c of cars){
+    const no=c.kit&&c.kit[2];if(!no||giftByNo(no)||KIT.warmed(no,c.team))continue;
+    const k=no+':'+c.team;if(!warmSeen.has(k))warmSeen.set(k,t);
+    if(busy&&t-warmSeen.get(k)<3000)continue;
+    KIT.warmGoal(no,c.team);return;
+  }
 }
 // Whether the hidden garage is on can change after the page has loaded: a captain's account becomes known a moment later,
 // and goes away if they sign out. On: the picker lists every body, the saved hidden body and kit are worn. Off: the
@@ -4087,10 +4530,10 @@ if(CAPTAINS&&CAPTAINS.onAccount)CAPTAINS.onAccount(()=>giftSync());
 if(garageOn())kitLoad();else if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>{if(cosOn())kitLoad()});else if(cosOn())kitLoad();
 
 // ---- the exclusive gifts (see GIFTS near the top) ----
-// What carbon-star.js, cloudburst.js, event-horizon.js and herman.js are lent. Like the kit, they only draw;
+// What carbon-star.js, cloudburst.js, event-horizon.js, herman.js, sandworm.js and doomfire.js are lent. Like the kit, they only draw;
 // Cloudburst's current() is read by floodPush below, which is the one place a gift moves anything. SURF, OCT (the
 // ceiling's outline), AH, BR and allCars() (the cars themselves, no copy) are for Event Horizon.
-const GIFTAPI={THREE,scene,camera,renderer,MAP,ballMesh,AW,AL,AH,GW,GH,GD,BR,CIRCLE:15,buildCarModel,dropModel,SURF,
+const GIFTAPI={THREE,scene,camera,renderer,warmDraw,MAP,ballMesh,AW,AL,AH,GW,GH,GD,BR,CIRCLE:15,buildCarModel,dropModel,SURF,
   OCT:[[IXW,-OAZ],[IXW,OAZ],[OBX,OBZ],[-OBX,OBZ],[-IXW,OAZ],[-IXW,-OAZ],[-OBX,-OBZ],[OBX,-OBZ]],allCars:()=>cars,
   get myBody(){return myBody},get myAccent(){return myAccent},
   carModels:()=>cars.map(c=>c.mesh),
@@ -4200,7 +4643,7 @@ function giftPreview(id){
 }
 function giftFrame(Gr,dt){if(!gpv||!gpv.live)return false;gpv.frame(dt,Gr.cam.aspect);return true}
 giftSync();
-if(navigator.webdriver)window.__bb={get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
+if(navigator.webdriver)window.__bb={get SOLO(){return SOLO},placeCar,toMenu,get matchMin(){return matchMin},DIFF,pad,botView,buildPath,get ballCam(){return ballCam},get ballHold(){return ballHold},get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},get SW(){return GIFTS[4].fx},get DF(){return GIFTS[5].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,carTouch,netBump,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
   get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,
   // fixed-step driving for tests: manual(true) stops the real-time loop; advance() runs whole frames (physics, camera,
   // HUD, landing marker) at 60 Hz without drawing; render() draws one frame.

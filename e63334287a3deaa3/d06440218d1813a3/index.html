@@ -52,6 +52,26 @@ button,input,select{font:inherit;color:inherit}
 .gate input{font-family:var(--body);font-size:17px;letter-spacing:0;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:44px;width:100%}
 .gate input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
 .gate .status{margin:0}
+/* Unreleased-game previews above the tabs: a screenshot card for each (thumbs/ are 480 x 300 copies of each game's
+   preview.jpg, or a screenshot of its menu where it has none), so the games can be told apart at a glance. */
+.pvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+.pv{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none;min-width:0}
+.pv:hover,.pv:focus-visible{border-color:var(--accent)}
+.pv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pv img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--panel-2)}
+.pv-n{padding:9px 12px 2px;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pv-n i{font-style:normal;font-size:10.5px;color:var(--accent);margin-left:4px}
+.pv-d{padding:0 12px 11px;font-size:13px;line-height:1.35;color:var(--ink-2)}
+/* Owner perks: one On/Off per game that gives the captains free things (captains.js PERK_GAMES) */
+.perks{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.perks-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.perks-hd b{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;flex:1;min-width:140px}
+.perks .hint{margin:0 0 8px}
+.perks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 14px}
+.perks li{display:flex;align-items:center;gap:10px;min-width:0;padding:5px 0;border-top:1px solid var(--line)}
+.perks li span{flex:1;min-width:0;font-size:13.5px}.perks li small{display:block;color:var(--ink-2);font-size:12px}
+.perks .seg{display:flex;gap:4px;flex:none}.perks .seg button{font:inherit;font-size:12.5px;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+.perks .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (max-width:480px){.pvs{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-n{font-size:12px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px}
 .tabs button{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
 .tabs button:hover{color:var(--ink);border-color:var(--line)}
@@ -184,7 +204,62 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 .pchart canvas{display:block;width:100%;height:150px;touch-action:pan-y;cursor:crosshair}
 .pchart-tip{margin:6px 0 0;font-family:var(--mono);font-size:12px;color:var(--ink);min-height:1.4em;overflow-wrap:anywhere}
 .pchart-note{margin:2px 0 0;font-size:12.5px;color:var(--ink-2)}
+.eng-mode{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.eng-mode button{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.eng-mode button:hover{color:var(--ink);border-color:var(--ink-2)}
+.eng-mode button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:rgba(56,189,248,.1)}
+.eng-sum{margin:0 0 10px;font-size:14px;color:var(--ink)}
+.eng-sum .up{color:var(--up)}.eng-sum .down{color:var(--down)}
+.echart{min-width:0}
+.echart canvas{display:block;width:100%;height:200px;touch-action:pan-y;cursor:crosshair}
+.eng-tbl{margin-top:8px;font-size:13px}
+.eng-tbl summary{cursor:pointer;color:var(--ink-2);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.eng-tbl td,.eng-tbl th{padding:4px 8px;font-variant-numeric:tabular-nums}
 .empty-l{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:22px;color:var(--ink-2);text-align:center}
+/* Pricing (pricing.js): a sticky bar with the unsaved changes and Save; boxes and price lists; amber marks a change not saved yet. */
+.pz-bar{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#121e2b}
+.pz-bar.on{border-color:#fcd34d}
+.pz-n{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.pz-fx{flex:1 1 240px;min-width:0;font-size:13.5px;color:var(--ink-2)}
+.sm.pz-save:not([disabled]){color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+.pz input[type=text]{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px;width:100%;min-width:0}
+.pz input[type=text]:focus,.pz select:focus{outline:2px solid var(--accent);outline-offset:0}
+.pz input[aria-invalid="true"]{border-color:var(--down);box-shadow:0 0 0 1px var(--down)}
+.pz input::placeholder{color:rgba(195,206,219,.42)}
+.pz-t input[type=text]{min-width:6em}
+.pz select{font-family:var(--body);font-size:14.5px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:38px;max-width:100%}
+.pz .filters input.pz-scale{width:7em}
+.pz-usd{display:flex;align-items:center;gap:4px;font-family:var(--mono);color:var(--ink-2)}
+.pz-usd input[type=text]{width:7.5em}
+.pz-nm{font-weight:600;color:var(--ink)}
+.pz small.pz-id{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-2);overflow-wrap:anywhere}
+.pz-dim{font-size:13px;color:var(--ink-2)}
+.pz-was{display:block;font-size:12px;color:#fcd34d;min-height:0}
+.pz-was:empty{display:none}
+.pz-out{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.pz-h3{margin:16px 0 4px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.pz-rows{display:grid;gap:10px}
+.pz-row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel-2);min-width:0}
+.pz-row.pz-set{border-color:var(--accent)}
+.pz-row.pz-uns,.card.pz-uns{box-shadow:inset 3px 0 0 #fcd34d}
+.pz-rh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 8px}
+.pz-rh small.pz-id{display:inline}
+.pz-rh .sm{margin-left:auto;min-height:32px;padding:4px 10px}
+.pz-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pz-cell{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pz-rar{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.pz-t td{vertical-align:middle}
+.pz-t tr.pz-set td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.pz-t tr.pz-uns td:first-child{box-shadow:inset 3px 0 0 #fcd34d}
+.pz-t td .badge{display:inline-block;margin-top:4px}
+.pz-t .sm{min-height:32px;padding:4px 10px}
+.pz-items select{min-width:10.5em}
+.pz-fixed{margin:0 0 12px;padding-left:18px;color:var(--ink-2);font-size:14px;display:grid;gap:6px}
+.pz-fixed b{color:var(--ink);font-weight:600}
+.pz details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin:0 0 8px}
+.pz .item.pz-h{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.pz .item.pz-h .meta{flex:0 1 auto}
+.pz .item.pz-h p{flex:1 1 220px;margin:0}
 @media (max-width:600px){
   header{padding:26px 0 18px}
   .filters label{flex:1 1 40%}
@@ -197,6 +272,11 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   .act{max-width:none}.actl{max-width:none}
   th,td{padding:8px 6px}
   .item{padding:12px}
+  .pz-cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pz-bar{gap:6px 8px;padding:8px 10px}
+  .pz-n{flex:1 1 auto}
+  .pz-fx{order:5;flex-basis:100%;font-size:12.5px}
+  .pz-items select{min-width:0;max-width:9.5em}
 }
 </style>
 </head>
@@ -223,13 +303,41 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     </div>
 
     <div id="app" hidden>
-      <p style="margin:0 0 12px"><a class="btn" id="swPreview" href="/e63334287a3deaa3/slickwater/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('slickwater:preview','1');localStorage.setItem('slickwater:preview','1')}catch(e){}">Slickwater (preview)</a> <a class="btn" id="ivPreview" href="/e63334287a3deaa3/ironveil/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}">Midnight Ops (preview)</a> <a class="btn" id="wzPreview" href="/e63334287a3deaa3/warzone/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}">Warzone (preview)</a> <a class="btn" id="iwPreview" href="/e63334287a3deaa3/ironwing/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironwing:preview','1');localStorage.setItem('ironwing:preview','1')}catch(e){}">Ironwing (preview)</a> <a class="btn" id="btPreview" href="/e63334287a3deaa3/blacktie/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('blacktie:preview','1');localStorage.setItem('blacktie:preview','1')}catch(e){}">Black Tie (preview)</a> <a class="btn" id="hlPreview" href="/e63334287a3deaa3/hemlock/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('hemlock:preview','1');localStorage.setItem('hemlock:preview','1')}catch(e){}">Hemlock (preview)</a></p> <!-- unreleased games: each button sets that game's preview flag (see README, Midnight Ops, Ironwing, Black Tie and Hemlock); Warzone is the team multiplayer game made from Midnight Ops, behind the same flag -->
+      <div class="pvs" aria-label="Unreleased games"> <!-- unreleased games: each button sets that game's preview flag (see README, WWII: Frontline, WWII: Ironwing, Agent 00X, Hunger Trials, Road Rascals, Curb Club, Patch Attack, Slide Squad, Full Paddock, Groundbreaker and Threeline); WWII Frontline: Warzone is the team multiplayer game made from WWII: Frontline, behind the same flag; the tycoon games (Idle Mine Tycoon, Idle Woodshop Tycoon, Idle Garage Tycoon) share one flag, tycoons:preview, see ../tycoon-gate.js -->
+        <a class="pv" id="swPreview" href="/e63334287a3deaa3/slickwater/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('slickwater:preview','1');localStorage.setItem('slickwater:preview','1')}catch(e){}"><img src="thumbs/slickwater.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Grand Burglary <i>preview</i></span><span class="pv-d">Open-world harbor town, cars and police chases</span></a>
+        <a class="pv" id="ivPreview" href="/e63334287a3deaa3/ironveil/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}"><img src="thumbs/ironveil.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII: Frontline <i>preview</i></span><span class="pv-d">1944 night-time war shooter, story missions</span></a>
+        <a class="pv" id="wzPreview" href="/e63334287a3deaa3/warzone/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironveil:preview','1');localStorage.setItem('ironveil:preview','1')}catch(e){}"><img src="thumbs/warzone.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII Frontline: Warzone <i>preview</i></span><span class="pv-d">Team deathmatch online, 1v1 to 4v4</span></a>
+        <a class="pv" id="iwPreview" href="/e63334287a3deaa3/ironwing/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ironwing:preview','1');localStorage.setItem('ironwing:preview','1')}catch(e){}"><img src="thumbs/ironwing.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">WWII: Ironwing <i>preview</i></span><span class="pv-d">War-series air combat campaign over the sea</span></a>
+        <a class="pv" id="btPreview" href="/e63334287a3deaa3/blacktie/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('blacktie:preview','1');localStorage.setItem('blacktie:preview','1')}catch(e){}"><img src="thumbs/blacktie.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Agent 00X <i>preview</i></span><span class="pv-d">Third-person spy action on the Amalfi Coast</span></a>
+        <a class="pv" id="hlPreview" href="/e63334287a3deaa3/hemlock/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('hemlock:preview','1');localStorage.setItem('hemlock:preview','1')}catch(e){}"><img src="thumbs/hemlock.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Hunger Trials <i>preview</i></span><span class="pv-d">Forest survival arena, last one standing</span></a>
+        <a class="pv" id="rhPreview" href="/e63334287a3deaa3/roadhop/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('roadhop:preview','1');localStorage.setItem('roadhop:preview','1')}catch(e){}"><img src="thumbs/roadhop.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Road Rascals <i>preview</i></span><span class="pv-d">Road-crossing hopper: solo, bots and online for 8</span></a>
+        <a class="pv" id="wpPreview" href="/e63334287a3deaa3/wet-paint/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('wetpaint:preview','1');localStorage.setItem('wetpaint:preview','1')}catch(e){}"><img src="thumbs/wet-paint.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Wet Paint <i>preview</i></span><span class="pv-d">Museum heist: paint your own fakes and swap them, or play the guard</span></a>
+        <a class="pv" id="skPreview" href="/e63334287a3deaa3/skate/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('skate:preview','1');localStorage.setItem('skate:preview','1')}catch(e){}"><img src="thumbs/skate.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Curb Club <i>preview</i></span><span class="pv-d">Arcade skateboarding: two-minute runs and long combos</span></a>
+        <a class="pv" id="tfPreview" href="/e63334287a3deaa3/turf/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('turf:preview','1');localStorage.setItem('turf:preview','1')}catch(e){}"><img src="thumbs/turf.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Patch Attack <i>preview</i></span><span class="pv-d">Land-grabbing arena sewn out of felt, solo or online</span></a>
+        <a class="pv" id="sjPreview" href="/e63334287a3deaa3/ski/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('ski:preview','1');localStorage.setItem('ski:preview','1')}catch(e){}"><img src="thumbs/ski.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Powder Flip <i>preview</i></span><span class="pv-d">Freestyle skiing down an endless mountain, one life</span></a>
+        <a class="pv" id="dfPreview" href="/e63334287a3deaa3/drift/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('drift:preview','1');localStorage.setItem('drift:preview','1')}catch(e){}"><img src="thumbs/drift.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Slide Squad <i>preview</i></span><span class="pv-d">3D drifting: ten cars, six places, solo or online</span></a>
+        <a class="pv" id="fpPreview" href="/e63334287a3deaa3/paddock/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('paddock:preview','1');localStorage.setItem('paddock:preview','1')}catch(e){}"><img src="thumbs/paddock.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Full Paddock <i>preview</i></span><span class="pv-d">Circuit racing: 27 cars of every kind, eight circuits</span></a>
+        <a class="pv" id="gbPreview" href="/e63334287a3deaa3/groundbreaker/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('groundbreaker:preview','1');localStorage.setItem('groundbreaker:preview','1')}catch(e){}"><img src="thumbs/groundbreaker.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Groundbreaker <i>preview</i></span><span class="pv-d">Story action: learn to fly, hit hard, keep getting up</span></a>
+        <a class="pv" id="moPreview" href="/e63334287a3deaa3/motion-lab/" target="_blank" rel="noopener"><img src="thumbs/motion-lab.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Motion Lab <i>tool</i></span><span class="pv-d">Animation playground: any body, any move, a slider for everything</span></a>
+        <a class="pv" id="tlPreview" href="/e63334287a3deaa3/threeline/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('threeline:preview','1');localStorage.setItem('threeline:preview','1')}catch(e){}"><img src="thumbs/threeline.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Threeline <i>preview</i></span><span class="pv-d">Story action: three heroes, three cities, one line to swing on</span></a>
+        <a class="pv" id="mlPreview" href="/e63334287a3deaa3/motherlode/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/motherlode.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Mine Tycoon <i>preview</i></span><span class="pv-d">Idle mining tycoon in a cut-away mine</span></a>
+        <a class="pv" id="hwPreview" href="/e63334287a3deaa3/heartwood/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/heartwood.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Woodshop Tycoon <i>preview</i></span><span class="pv-d">Forestry tycoon: lumberjacks and a sawmill</span></a>
+        <a class="pv" id="ghPreview" href="/e63334287a3deaa3/gearhead/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('tycoons:preview','1');localStorage.setItem('tycoons:preview','1')}catch(e){}"><img src="thumbs/gearhead.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Idle Garage Tycoon <i>preview</i></span><span class="pv-d">Garage tycoon: fix and sell cars</span></a>
+        <a class="pv" id="fhPreview" href="/firsthand/" target="_blank" rel="noopener" onclick="try{sessionStorage.setItem('firsthand:preview','1');localStorage.setItem('firsthand:preview','1')}catch(e){}"><img src="thumbs/firsthand.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="pv-n">Firsthand <i>preview</i></span><span class="pv-d">Nico’s UChicago and Arjun’s Princeton applications, explained. Fill it in on the College tab below</span></a>
+      </div>
+      <div class="perks" id="perks" aria-label="Owner perks">
+        <div class="perks-hd"><b>Owner perks</b><div class="seg" id="perksAll"><button type="button" data-v="1">All on</button><button type="button" data-v="0">All off</button></div></div>
+        <p class="hint">What a captain gets free in each game. Turn a game off to play it like everyone else. Kept in this browser, for this address only (ascoding11.com and ascoding11.github.io each keep their own). Each game also has its own switch: in Settings, or in a tycoon's shop.</p>
+        <ul id="perksList"></ul>
+      </div>
       <div class="tabs" role="tablist" aria-label="Admin">
         <button type="button" role="tab" id="t-stats" aria-controls="p-stats" data-tab="stats">Stats</button>
         <button type="button" role="tab" id="t-players" aria-controls="p-players" data-tab="players">Players</button>
         <button type="button" role="tab" id="t-chat" aria-controls="p-chat" data-tab="chat">Chat</button>
         <button type="button" role="tab" id="t-fb" aria-controls="p-fb" data-tab="fb">Feedback</button>
         <button type="button" role="tab" id="t-aisles" aria-controls="p-aisles" data-tab="aisles">Aisles</button>
+        <button type="button" role="tab" id="t-prices" aria-controls="p-prices" data-tab="prices">Pricing</button>
+        <button type="button" role="tab" id="t-college" aria-controls="p-college" data-tab="college">College</button>
       </div>
 
       <!-- Stats: the Leaderboards' data (rooms/lb-all/players, written by stats.js inside each game), one read, checked like leaderboard.js. -->
@@ -242,6 +350,20 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
         </div>
         <p class="status" id="sStatus" role="status" aria-live="polite"></p>
         <div class="kpis" id="sKpis"></div>
+        <!-- Engagement over time: players and play time per day for the last 30 days, from the same nodes (d, seconds per day per game). -->
+        <div class="card" id="sEngCard">
+          <h2>Engagement over time</h2>
+          <p class="hint">Each day of the last 30: how many accounts played, how much they played, and the minutes per player. Counted from in-game play time (stats.js), so page loads, bots and idle tabs don't count. Follows the Game and Google filters above; the days in the chosen date range are brighter. Accounts removed from the boards are left out, and merged accounts count as one player.</p>
+          <div class="eng-mode" role="group" aria-label="What to show">
+            <button type="button" data-eng="p" aria-pressed="true">Players a day</button>
+            <button type="button" data-eng="h" aria-pressed="false">Hours a day</button>
+            <button type="button" data-eng="m" aria-pressed="false">Minutes per player</button>
+          </div>
+          <p class="eng-sum" id="sEngSum"></p>
+          <div class="echart"><canvas id="sEngChart" role="img"></canvas></div>
+          <p class="pchart-tip" id="sEngTip"></p>
+          <details class="eng-tbl"><summary>Show as a table</summary><div class="scroll"><table id="sEngTable"></table></div></details>
+        </div>
         <!-- Put everyone back: undoes every "Remove from the leaderboards" and every "Reset hours to 0" in one signed save. -->
         <div class="card" id="sBackCard" hidden>
           <h2>Removed accounts</h2>
@@ -335,6 +457,12 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 
       <!-- Aisles (aisles.js): every Aisle, and Remove for an Aisle with a bad name (Captains only, signed with the admin key). -->
       <div role="tabpanel" id="p-aisles" aria-labelledby="t-aisles" hidden></div>
+
+      <!-- Pricing (pricing.js): every price in the shop and live changes to them (saved on the server, signed with the admin key). -->
+      <div role="tabpanel" id="p-prices" aria-labelledby="t-prices" hidden></div>
+
+      <!-- College (college.js): the two applications and questions on /firsthand/ (a private draft, sealed when saved), and the requests people send from it. -->
+      <div role="tabpanel" id="p-college" aria-labelledby="t-college" hidden></div>
     </div>
   </section>
 </div>
@@ -349,6 +477,26 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
 <script src="/e63334287a3deaa3/adminkey.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script>
 <script src="/e63334287a3deaa3/aisles.js" data-admin></script>
+<script src="pricing.js"></script>
+<script src="college.js"></script>
+<script>
+// Owner perks strip (above the tabs): captains.js's per-game switches (br-perks:<game> in localStorage), all in one place.
+(function(){
+  var C=window.BackRoomCaptains,ul=document.getElementById('perksList');
+  if(!C||!C.PERK_GAMES||!ul){var box=document.getElementById('perks');if(box)box.hidden=true;return}
+  function seg(id,on){return '<div class="seg" data-g="'+id+'"><button type="button" data-v="1" aria-pressed="'+on+'">On</button><button type="button" data-v="0" aria-pressed="'+!on+'">Off</button></div>'}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function draw(){
+    ul.innerHTML=C.PERK_GAMES.map(function(g){return '<li><span>'+esc(g.name)+'<small>'+esc(g.what)+'</small></span>'+seg(g.id,C.perksOn(g.id))+'</li>'}).join('');
+    var all=C.PERK_GAMES.map(function(g){return C.perksOn(g.id)});
+    [].forEach.call(document.querySelectorAll('#perksAll button'),function(b){b.setAttribute('aria-pressed',String(all.every(function(x){return x===(b.dataset.v==='1')})))});
+  }
+  ul.addEventListener('click',function(e){var b=e.target.closest('button[data-v]'),s=b&&b.parentNode;if(!s||!s.dataset.g)return;C.setPerks(s.dataset.g,b.dataset.v==='1');draw()});
+  document.getElementById('perksAll').addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;C.setAllPerks(b.dataset.v==='1');draw()});
+  if(C.onPerks)C.onPerks(draw);
+  draw();
+})();
+</script>
 <script>
 (function(){
   'use strict';
@@ -433,7 +581,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   async function openFb(id,x){
     x=x||{};var sealed=typeof x.box==='string',o=sealed?(await tryOpen(x.box)):x;
     var bad=sealed&&!o;o=o||{};
-    return {id:String(id),sealed:sealed,msg:bad?'(couldn\'t open this note)':str(o.msg,5000),game:str(x.game,60)||'other',kind:str(x.kind,20)||'other',
+    // A request from /firsthand/ (game 'college', shown on the College tab): what they want, checked field by field.
+    var q=x.game==='college'&&o.c&&typeof o.c==='object'?o.c:null,c=q&&{type:q.type==='help'?'help':'question',who:q.who==='nico'||q.who==='arjun'?q.who:'either',part:str(q.part,20),school:str(q.school,160),due:/^\d{4}-\d\d-\d\d$/.test(q.due)?q.due:'',q:str(q.q,600),ok:q.ok===true};
+    return {id:String(id),sealed:sealed,c:c,msg:bad?'(couldn\'t open this note)':str(o.msg,c?7000:5000),game:str(x.game,60)||'other',kind:str(x.kind,20)||'other',
       name:str(o.name,120),contact:str(o.contact,200),page:str(o.page,200),uid:str(x.uid,128),ts:toDate(x.ts),done:x.done===true};
   }
   function all(docs,fn){return Promise.all(docs.map(function(d){return fn(d.id,d.data())}))}
@@ -477,6 +627,9 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     chat:function(start,cap){return bounded('chatlog',start,cap).then(function(s){return all(s.docs,openChat)})},
     fbList:function(){return db.collection('feedback').orderBy('ts','desc').limit(FB_CAP).get().then(function(s){return all(s.docs,openFb)})},
     fbDone:function(id,v){return db.collection('feedback').doc(id).update({done:v})},
+    // The College tab's sealed draft: every admin's node, and this browser's own.
+    fhRead:function(){return boot().then(function(){return api.one('rooms/fh-draft/players')})},
+    fhWrite:function(n){return boot().then(function(me){var t,late=new Promise(function(_,rej){t=setTimeout(function(){rej(new Error('no answer in 20 seconds'))},20000)});return Promise.race([rtdb.ref('rooms/fh-draft/players/'+me).set(n),late]).finally(function(){clearTimeout(t)})})},
     // One read of one Realtime Database path (the Players tab's details), or an error after 15 seconds.
     one:function(path){
       var t,read=rtdb.ref(path).once('value').then(function(s){return s.val()});
@@ -497,11 +650,11 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   };
 
   // ---------- Tabs ----------
-  var TABS=['stats','players','chat','fb','aisles'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
+  var TABS=['stats','players','chat','fb','aisles','prices','college'],tab=TABS.indexOf(store('bra:tab'))>=0?store('bra:tab'):'stats',loaded={};
   function showTab(t){
     tab=t;store('bra:tab',t);
     TABS.forEach(function(x){var b=$('t-'+x),on=x===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$('p-'+x).hidden=!on});
-    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles})[t]()}
+    if(!loaded[t]){loaded[t]=1;({stats:loadStats,players:loadPlayers,chat:loadChat,fb:loadFb,aisles:loadAisles,prices:loadPrices,college:loadCollege})[t]()}
   }
   document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
   document.querySelector('.tabs').addEventListener('keydown',function(e){
@@ -514,6 +667,20 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     var A=window.BackRoomAisles;if(!A||!A.admin){$('p-aisles').textContent='Couldn\'t load aisles.js.';return}
     A.admin($('p-aisles'),{boot:function(){return boot().then(function(u){return {db:rtdb,uid:u}})},now:Date.now.bind(Date),
       sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to remove or put back an Aisle.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
+  }
+
+  // ================= College (college.js draws the tab; its saves are sealed to the admin key and signed with it here) =================
+  function loadCollege(){
+    var G=window.BackRoomCollege;if(!G||!G.admin){$('p-college').textContent='Couldn\'t load college.js.';return}
+    G.admin($('p-college'),{read:function(){return api.fhRead()},write:function(n){return api.fhWrite(n)},seal:window.BackRoomSeal,open:openBox,name:savedName,now:Date.now.bind(Date),
+      list:function(){return api.fbList().then(function(r){return r.filter(function(x){return x.game==='college'&&x.c})})},done:function(id,v){return api.fbDone(id,v)},
+      sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
+  }
+
+  // ================= Pricing (pricing.js draws the tab; a save is signed here with the admin key) =================
+  function loadPrices(){
+    var P=window.BackRoomPricing;if(!P||!P.admin){$('p-prices').textContent='Couldn\'t load pricing.js.';return}
+    P.admin($('p-prices'),{sign:async function(r){if(!PRIVS)throw new Error('Unlock the page again to save prices.');var g=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},PRIVS,new TextEncoder().encode(r)));var s='';for(var i=0;i<g.length;i++)s+=String.fromCharCode(g[i]);return btoa(s)}});
   }
 
   // ================= Stats =================
@@ -561,7 +728,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   async function loadStats(){
     var seq=++S.seq;say('sStatus','Loading…');$('sRefresh').disabled=true;
     if(!LB){say('sStatus','Couldn\'t load leaderboard.js, which holds the checks for this data. Reload the page.',true);$('sRefresh').disabled=false;return}
-    try{var r=await api.lb();await api.readResets();if(seq!==S.seq)return;S.nodes=r.val&&typeof r.val==='object'?r.val:{};S.now=r.now;S.loadedAt=Date.now();tellTops(S.nodes,S.now);say('sStatus','')}
+    try{var r=(await Promise.all([api.lb(),api.readResets()]))[0];if(seq!==S.seq)return;S.nodes=r.val&&typeof r.val==='object'?r.val:{};S.now=r.now;S.loadedAt=Date.now();tellTops(S.nodes,S.now);say('sStatus','')}
     catch(e){if(seq!==S.seq)return;S.nodes={};S.now=Date.now();S.loadedAt=Date.now();say('sStatus','Couldn\'t load the play-time data: '+((e&&e.message)||'error'),true)}
     var keys=Object.keys(S.nodes),out=[],skip=0;
     for(var i=0;i<keys.length;i++){if(i>=LB.MAX_NODES){skip++;continue}var p=person(keys[i],S.nodes[keys[i]],S.now);if(p)out.push(p);else skip++}
@@ -653,8 +820,99 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
       b.append(el('span','nm',g.n),tr,n);li.appendChild(b);ul.appendChild(li);
     });
     $('sPeopleHint').textContent='One row per account: the Google name when the account signed in with Google (the badge), else the Online name, with the seat tag the Online panel shows, and the status tier with its miles (all time, self-reported like everything here). Hours are '+when+(st.gv==='all'?'':' in '+where)+'. Tap a row for their games, bests and the last 30 days.';
-    renderPeople(st);renderDups();renderAvis();
+    renderPeople(st);renderDups();renderAvis();renderEng(st);
   }
+  // ---------- Engagement over time ----------
+  // Per day for the last 30 days (the days stats.js keeps): accounts with play time that day, their seconds, and seconds
+  // per player. A merged account's days count under the account it was merged into (one player); removed accounts and
+  // days before an hours reset are left out, like the totals. Game and Google filters apply; the range only brightens bars.
+  var ENG={mode:/^[phm]$/.test(store('bra:eng')||'')?store('bra:eng'):'p',days:null,hover:-1};
+  function engDays(st){
+    var by={};S.people.forEach(function(p){by[p.uid]=p});
+    var out={};for(var i=DAYS-1;i>=0;i--)out[dayAgo(i)]={k:dayAgo(i),s:0,who:{},g:{}};
+    S.people.forEach(function(p){
+      if(p.hidden)return;
+      var root=p.into&&by[p.into]?by[p.into]:p;if(root.hidden)return;
+      if(st.gOnly&&!root.ga)return;
+      Object.keys(p.d).forEach(function(k){
+        var o=out[k],day=p.d[k];if(!o)return;
+        var s=0;Object.keys(day).forEach(function(g){if(st.gv!=='all'&&g!==st.gv)return;s+=day[g];o.g[g]=(o.g[g]||0)+day[g]});
+        if(s>0){o.s+=s;o.who[root.uid]=1}
+      });
+    });
+    return Object.keys(out).sort().map(function(k){var o=out[k],n=Object.keys(o.who).length;return {k:k,s:o.s,n:n,m:n?o.s/n:0,g:o.g}});
+  }
+  function engVal(d,mode){return mode==='p'?d.n:mode==='h'?d.s:d.m}
+  function engFmt(v,mode){return mode==='p'?fmtN(v)+(v===1?' player':' players'):fmtDur(Math.round(v))}
+  function engLong(k){return dayDate(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+  function engDetail(d){
+    if(!d.n)return engLong(d.k)+': nobody played';
+    var g=Object.keys(d.g).sort(function(a,b){return d.g[b]-d.g[a]}).slice(0,3).map(function(q){return gameName(q)+' '+fmtDur(d.g[q])});
+    return engLong(d.k)+': '+fmtN(d.n)+(d.n===1?' player, ':' players, ')+fmtDur(d.s)+' played, '+fmtDur(Math.round(d.m))+' each'+(g.length?' (top: '+g.join(', ')+')':'');
+  }
+  function renderEng(st){
+    var days=ENG.days=engDays(st),mode=ENG.mode;ENG.range=st.days;
+    document.querySelectorAll('#sEngCard [data-eng]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.eng===mode?'true':'false')});
+    // last 7 days against the 7 before them
+    function sumOf(a){var n=0,s=0;a.forEach(function(d){n+=d.n;s+=d.s});return mode==='p'?n/a.length:mode==='h'?s/a.length:(n?s/n:0)}
+    var now7=sumOf(days.slice(-7)),pre7=sumOf(days.slice(-14,-7)),sum=$('sEngSum');sum.textContent='';
+    var label=mode==='p'?'Players a day':mode==='h'?'Play time a day':'Minutes per player',where=st.gv==='all'?'':' in '+gameName(st.gv);
+    var best=days.reduce(function(a,d){return engVal(d,mode)>engVal(a,mode)?d:a},days[0]);
+    if(!days.some(function(d){return d.n})){sum.textContent='No play time in the last 30 days'+where+(st.gOnly?' from Google accounts':'')+'.'}
+    else{
+      sum.append(label+where+', last 7 days: ');sum.appendChild(el('b',null,mode==='p'?(Math.round(now7*10)/10)+' on average':fmtDur(Math.round(now7))+(mode==='h'?' on average':'')));
+      if(pre7>0){var ch=Math.round(100*(now7-pre7)/pre7);sum.append(' (');sum.appendChild(el('span',ch>0?'up':ch<0?'down':'',(ch>0?'▲ +':ch<0?'▼ −':'')+Math.abs(ch)+'%'));sum.append(' on the 7 days before)')}
+      else if(now7>0)sum.append(' (nobody played in the 7 days before)');
+      sum.append((mode==='m'?'. Longest play per player: ':'. Busiest day: ')+engLong(best.k)+', '+engFmt(engVal(best,mode),mode)+'.');
+    }
+    $('sEngTip').textContent=ENG.idle='Point at or tap a day for its numbers.';
+    var cv=$('sEngChart');cv.setAttribute('aria-label',label+where+' over the last 30 days. '+sum.textContent);
+    var tb=$('sEngTable');tb.textContent='';
+    var hr=el('tr');['Day','Players','Play time','Per player'].forEach(function(t){hr.appendChild(el('th',null,t))});tb.appendChild(hr);
+    days.slice().reverse().forEach(function(d){var tr=el('tr');tr.append(el('td',null,engLong(d.k)),el('td',null,fmtN(d.n)),el('td',null,d.s?fmtDur(d.s):'0'),el('td',null,d.n?fmtDur(Math.round(d.m)):'–'));tb.appendChild(tr)});
+    drawEng();
+  }
+  function drawEng(){
+    var cv=$('sEngChart'),days=ENG.days;if(!cv||!days||!cv.parentNode.clientWidth)return;
+    var mode=ENG.mode,w=Math.max(220,Math.floor(cv.parentNode.clientWidth)),h=200,r=Math.min(2,window.devicePixelRatio||1);
+    cv.width=w*r;cv.height=h*r;cv.style.height=h+'px';
+    var cx=cv.getContext('2d');cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,w,h);
+    var cs=getComputedStyle(document.documentElement),acc=cs.getPropertyValue('--accent').trim()||'#7dd3fc',ink2=cs.getPropertyValue('--ink-2').trim()||'#c3cedb',line=cs.getPropertyValue('--line').trim()||'rgba(125,211,252,.24)',ink=cs.getPropertyValue('--ink').trim()||'#f1f5f9';
+    var max=days.reduce(function(a,d){return Math.max(a,engVal(d,mode))},0),top;
+    if(mode==='p'){var st=[1,2,5,10,20,25,50,100,200,250,500,1000,2000,5000,10000];top=st.filter(function(x){return x>=max&&x>=2})[0]||Math.ceil(max)}
+    else{var tt=[300,600,1800,3600,7200,10800,14400,21600,28800,43200,86400,172800,432000,864000,1728000,3600000];top=tt.filter(function(x){return x>=max})[0]||Math.ceil(max)}
+    var L=mode==='p'?40:54,R=6,T=10,B=24,pw=w-L-R,ph=h-T-B,n=days.length,bw=pw/n;
+    cx.font='500 11px "IBM Plex Mono",ui-monospace,monospace';cx.textBaseline='middle';cx.textAlign='right';
+    [0,.5,1].forEach(function(f){var y=T+ph-ph*f;cx.strokeStyle=line;cx.lineWidth=1;cx.beginPath();cx.moveTo(L,Math.round(y)+.5);cx.lineTo(w-R,Math.round(y)+.5);cx.stroke();cx.fillStyle=ink2;cx.fillText(f?(mode==='p'?fmtN(Math.round(top*f*10)/10):fmtDur(top*f)):'0',L-6,y)});
+    var inR=ENG.range;
+    days.forEach(function(d,j){
+      var v=engVal(d,mode),x=L+j*bw,bx=x+Math.max(.5,bw*.14),bwid=Math.max(1,bw*.72),bh=v>0?Math.max(2,ph*v/top):0;
+      if(bh){
+        cx.globalAlpha=!inR||inR[d.k]?1:.4;cx.fillStyle=acc;cx.beginPath();
+        var rr=Math.min(4,bwid/2,bh);cx.moveTo(bx,T+ph);cx.lineTo(bx,T+ph-bh+rr);cx.quadraticCurveTo(bx,T+ph-bh,bx+rr,T+ph-bh);cx.lineTo(bx+bwid-rr,T+ph-bh);cx.quadraticCurveTo(bx+bwid,T+ph-bh,bx+bwid,T+ph-bh+rr);cx.lineTo(bx+bwid,T+ph);cx.closePath();cx.fill();cx.globalAlpha=1;
+      }
+      if(j===ENG.hover){cx.strokeStyle=ink;cx.lineWidth=1;cx.strokeRect(bx-1.5,T+.5,bwid+3,ph-1)}
+      else if(j===n-1){cx.strokeStyle=line;cx.lineWidth=1;cx.strokeRect(bx-1.5,T+.5,bwid+3,ph-1)}
+    });
+    cx.fillStyle=ink2;cx.textBaseline='top';
+    function lab(j,t,al){cx.textAlign=al;cx.fillText(t,L+j*bw+(al==='left'?0:al==='right'?bw:bw/2),T+ph+7)}
+    function short(k){return dayDate(k).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+    lab(0,short(days[0].k),'left');if(w>360)lab(Math.floor(n/2),short(days[Math.floor(n/2)].k),'center');lab(n-1,'Today','right');
+    if(!cv._wired){
+      cv._wired=1;
+      var show=function(e){
+        var b=cv.getBoundingClientRect(),j=Math.floor((e.clientX-b.left-L)/bw);
+        if(!ENG.days||j<0||j>=ENG.days.length){ENG.hover=-1;$('sEngTip').textContent=ENG.idle;drawEng();return}
+        if(ENG.hover!==j){ENG.hover=j;drawEng()}$('sEngTip').textContent=engDetail(ENG.days[j]);
+      };
+      cv.addEventListener('pointermove',show);cv.addEventListener('pointerdown',show);
+      cv.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){ENG.hover=-1;$('sEngTip').textContent=ENG.idle;drawEng()}});
+    }
+  }
+  document.querySelector('#sEngCard .eng-mode').addEventListener('click',function(e){
+    var b=e.target.closest('[data-eng]');if(!b)return;ENG.mode=b.dataset.eng;store('bra:eng',ENG.mode);if(last)renderEng(last);
+  });
+  var eRz=0;addEventListener('resize',function(){clearTimeout(eRz);eRz=setTimeout(drawEng,150)});
   // ---------- Same person? ----------
   // Pairs of accounts that look like one person, scored from what the nodes hold. Only suggestions: the admin decides, and
   // a merge is signed like a reset. Names count most; the rest only adds to (or takes from) a name or avatar match.
@@ -1083,7 +1341,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // field so the node's messages are never downloaded. Nothing in this section writes anything.
   var P={rows:[],now:0,loadedAt:0,sort:'last',dir:'desc',open:'',show:PAGE,seq:0,extra:{}},P_DAYS=60,ONLINE_STALE=75000;
   // Game names for the Online node's g (the invite prefixes, social.js's GAMES).
-  var OL_GAMES={sc:'Shell Crackers',rk:'Rumble Karts',ss:'Slipstream',bb:'Boostball',cl:'Coil',sd:'Showdown',br:'Backrooms 1v1–4v4',cf:'Chromaflage',tw:'Spire',sr:'Turbo Trail',er:'Escapade',up:'Updraft',ph:'Odd One Out',ko:'Tumble Trials',dw:'Deepword',pf:'Puffer Party',bs:'Blockstorm',lh:'Lanternhold',hp:'Blackwade',vq:'Sky Duel',qg:'Putterby',tv:'Trivium',hm:'Hail Mary',qy:'Quarry',kw:'Kartwheel',st:'Starhop',ab:'Abyssal',bx:'Boxed',hc:'Hype Cycle Exchange',kf:'Kerfuffle'};
+  var OL_GAMES={sc:'Shell Crackers',rk:'Rumble Karts',ss:'Slipstream',bb:'Boostball',cl:'Slither Snake',sd:'Showdown',br:'Backrooms 1v1–4v4',cf:'Chromaflage',tw:'Spire',sr:'Turbo Trail',er:'Escapade',up:'Updraft',ph:'Props vs Hunters',ko:'Tumble Trials',dw:'Deepword',pf:'Puffer Party',bs:'Blockstorm',lh:'Tower Defense',hp:'Dark Splash',vq:'Sky Duel',qg:'Putt Putt',tv:'Trivium',hm:'Hail Mary',qy:'Quarry',kw:'Kartwheel',st:'Starhop',ab:'Abyssal',bx:'Boxed',hc:'Hype Cycle Exchange',kf:'Smash Dudes'};
   function pNow(){return P.now+(Date.now()-P.loadedAt)}
   function okNum(x){return typeof x==='number'&&isFinite(x)}
   // Play seconds per day for the last P_DAYS days from the node's d, checked like the Stats tab: real dates, games the boards
@@ -1121,7 +1379,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     var seq=++P.seq;say('pStatus','Loading…');$('pRefresh').disabled=true;
     if(!LB){say('pStatus','Couldn\'t load leaderboard.js, which holds the checks for this data. Reload the page.',true);$('pRefresh').disabled=false;return}
     var nodes={};
-    try{var r=await api.lb();await api.readResets();if(seq!==P.seq)return;nodes=r.val&&typeof r.val==='object'?r.val:{};P.now=r.now;P.loadedAt=Date.now();tellTops(nodes,P.now);say('pStatus','')}
+    try{var r=(await Promise.all([api.lb(),api.readResets()]))[0];if(seq!==P.seq)return;nodes=r.val&&typeof r.val==='object'?r.val:{};P.now=r.now;P.loadedAt=Date.now();tellTops(nodes,P.now);say('pStatus','')}
     catch(e){if(seq!==P.seq)return;P.now=Date.now();P.loadedAt=Date.now();say('pStatus','Couldn\'t load the play-time data: '+((e&&e.message)||'error'),true)}
     P.nodes=nodes;
     P.rows=Object.keys(nodes).slice(0,LB.MAX_NODES).filter(function(u){return /^[A-Za-z0-9_-]{6,128}$/.test(u)}).map(function(u){return playerRow(u,nodes[u],P.now)});
@@ -1578,7 +1836,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   }
   function loadFb(){
     if(F.busy)return;F.busy=true;say('fStatus','Loading…');$('fRefresh').disabled=true;
-    api.fbList().then(function(r){F.rows=r;$('fDenied').hidden=true;say('fStatus','')},function(e){
+    api.fbList().then(function(r){F.rows=r.filter(function(x){return !x.c});$('fDenied').hidden=true;say('fStatus','')},function(e){
       F.rows=[];
       if(isDenied(e)){$('fDenied').hidden=false;say('fStatus','')}else say('fStatus','Couldn\'t load feedback: '+((e&&e.message)||'error'),true);
     }).then(function(){F.busy=false;$('fRefresh').disabled=false;fillFb();renderFb()});
@@ -1660,6 +1918,10 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     $('go').disabled=true;say('gateMsg','Checking…');$('gateMsg').classList.remove('err');
     try{
       if(!handed&&(await digest(num))!==folder){say('gateMsg','Wrong number',true);$('num').value='';$('num').focus();return}
+      // Connecting to Firebase (boot, awaited below) starts now, while the password unlocks the key (the slow part on
+      // purpose), instead of after it. A wrong password leaves it connected like any game page; a failed connection is
+      // tried again below.
+      if(!stubbed)boot().catch(function(){});
       PRIV=await unwrap(num,pw);
     }catch(err){
       say('gateMsg',err&&err.message==='nokey'?'Couldn\'t load the admin key. Reload the page.':'Wrong password',true);$('pw').value='';$('pw').focus();return;
@@ -1678,7 +1940,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // Test hook for automated browsers only: stub() swaps Firestore and the leaderboard read for data held in the page (the
   // codes are still needed to open sealed ones).
   if(navigator.webdriver){
-    var saves=[];
+    var saves=[],fhNodes={};
     window.__admin={
       stub:function(data,o){
         o=o||{};data=data||{};
@@ -1692,6 +1954,8 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
           chat:function(s,c){return o.denyChat?deny():all(docs(range(chat,s,c)),openChat)},
           fbList:function(){return o.denyFb?deny():all(docs(range(fb,null,FB_CAP)),openFb)},
           fbDone:function(id,v){if(o.denyWrite)return deny();fb.forEach(function(x){if(x.id===id)x.done=v});return Promise.resolve()},
+          fhRead:function(){return Promise.resolve(JSON.parse(JSON.stringify(fhNodes)))},
+          fhWrite:o.denyWrite?deny:function(n){fhNodes[data.me||'admin-test']=JSON.parse(JSON.stringify(n));return Promise.resolve()},
           one:function(path){var v=(data.paths||{})[path];return Promise.resolve(v===undefined?null:JSON.parse(JSON.stringify(v)))},
           // The admin nodes (rooms/lb-rs/players) held in the page: data.resets is read like the real ones (signatures
           // checked), and a save goes back into it (never to the live database); window.__admin.saves lists them.
@@ -1702,12 +1966,13 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
           gSignOut:function(){gUserT='';return Promise.resolve()},
           member:function(uid){if(o.denyMembers)return deny();var m=(data.members||{})[uid];return Promise.resolve(m?JSON.parse(JSON.stringify(m)):null)}
         };
-        var gUserT='',rsNodes=JSON.parse(JSON.stringify(data.resets||{}));saves.length=0;
+        var gUserT='',rsNodes=JSON.parse(JSON.stringify(data.resets||{}));fhNodes=JSON.parse(JSON.stringify(data.college||{}));saves.length=0;
         stubbed=true;
         if(PRIV){loaded={};showTab(tab)}
       },
       get unlocked(){return !!PRIV},
       get saves(){return saves},
+      get college(){return JSON.parse(JSON.stringify(fhNodes))},
       get removed(){var x=removedAccounts();return {hidden:x.hid.length,reset:x.rst.length}},
       get stats(){return last&&{total:last.total,players:last.list.length,google:last.google,accounts:S.people.length,skipped:S.skipped,games:last.games.map(function(g){return [g.d,g.s,g.people]}),
         people:last.list.map(function(r){return {into:r.p.into||'',uid:r.p.uid,name:r.p.name,n:r.p.n,gn:r.p.gn,ga:r.p.ga,seat:r.p.seat,v:r.v,top:r.top,n_games:r.n,days:Object.keys(r.p.d).length,miles:r.miles,tier:r.mi?r.mi.tier.k:''}})}},

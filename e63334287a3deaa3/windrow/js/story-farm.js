@@ -80,35 +80,36 @@
       g.fillStyle = '#5f93a0'; g.beginPath(); g.arc(X(POND.x), Z(POND.z), POND.r * s, 0, 7); g.fill();
     },
     draw: function (ctx) {
-      var B = ctx.B, glow = ctx.glow, r = ctx.rng(17), k;
+      var B = ctx.B, glow = ctx.glow, r = ctx.rng(17), tone = ctx.tone, k, cols = ['#5e8f45', '#4d7d3a', '#6f9a58'];
       ctx.house(B, glow, HOUSE, POTS, { wall: '#efe4cc', roof: '#6d6f74', roof2: '#5d5f63', door: '#7a2f2a' });
-      // the barn: red boards, a dark gable roof, big doors facing the yard
-      var bx = (BARN[0] + BARN[1]) / 2, bz = (BARN[2] + BARN[3]) / 2, bw = BARN[1] - BARN[0], bd = BARN[3] - BARN[2];
-      B.box(bx, 2, bz, bw, 4, bd, '#9c3b2c'); B.box(bx, 0.2, bz, bw + 0.1, 0.4, bd + 0.1, '#6e5a48');
-      var half = bw / 2 + 0.3, rise = 2, len = Math.hypot(half, rise), ang = Math.atan2(rise, half);
-      var r1 = new THREE.BoxGeometry(len, 0.16, bd + 0.6); r1.rotateZ(ang); B.add(r1, '#3d3a38', bx - half / 2, 4 + rise / 2, bz);
-      var r2 = new THREE.BoxGeometry(len, 0.16, bd + 0.6); r2.rotateZ(-ang); B.add(r2, '#34312f', bx + half / 2, 4 + rise / 2, bz);
-      B.box(bx, 1.6, BARN[3] + 0.03, 3, 3.2, 0.08, '#7e2c22'); B.box(bx, 1.6, BARN[3] + 0.08, 0.12, 3.2, 0.04, '#f0e6d2');
-      B.box(bx, 1.6, BARN[3] + 0.08, 2.8, 0.12, 0.04, '#f0e6d2'); B.box(bx, 3.6, BARN[3] + 0.05, 1, 0.7, 0.06, '#3b2a20');
-      // a stone trough against the north wall of the yard, hay bales, the paddock's field shelter
-      B.box(0, 0.35, (TROUGH[2] + TROUGH[3]) / 2, 2.4, 0.7, 0.7, '#a8a195'); B.box(0, 0.66, (TROUGH[2] + TROUGH[3]) / 2, 2.1, 0.04, 0.45, '#5b8c98');
-      BALES.forEach(function (b, i) { B.cyl(b[0], 0.55, b[1], 0.6, 0.6, 1.1, i % 2 ? '#d9b65a' : '#cfa94e', 14); B.cyl(b[0], 1.11, b[1], 0.5, 0.58, 0.04, '#e2c470', 14); });
-      var sx = (SHELTER[0] + SHELTER[1]) / 2, sz = (SHELTER[2] + SHELTER[3]) / 2;
-      B.box(sx, 1.2, sz, SHELTER[1] - SHELTER[0], 2.4, SHELTER[3] - SHELTER[2], '#7b5a3a'); B.box(sx, 2.5, sz + 0.2, SHELTER[1] - SHELTER[0] + 0.5, 0.15, SHELTER[3] - SHELTER[2] + 0.8, '#4b4642');
-      B.box(sx, 1.0, SHELTER[3] + 0.02, SHELTER[1] - SHELTER[0] - 0.6, 1.9, 0.04, '#2e2418');
-      // raised beds: boards round dark soil, with the last cabbages and a few pumpkins
-      BEDS.forEach(function (b, bi) {
-        var cx = (b[0] + b[1]) / 2, cz = (b[2] + b[3]) / 2, w = b[1] - b[0], d = b[3] - b[2];
-        B.box(cx, 0.22, cz, w, 0.44, d, '#8a6440'); B.box(cx, 0.45, cz, w - 0.16, 0.03, d - 0.16, '#4a3626');
-        for (k = 0; k < 6; k++) { var pz = b[2] + 0.6 + k * (d - 1.2) / 5; if (bi === 3 && k % 2) B.ball(cx, 0.6, pz, 0.3, 0.24, 0.3, '#d9772a', 10); else B.ball(cx + (r() - 0.5) * 0.3, 0.6, pz, 0.26, 0.18, 0.26, k % 2 ? '#5e8f45' : '#4d7d3a', 8); }
-      });
-      // the pond, with a stone edge and lily pads
-      B.cyl(POND.x, 0.16, POND.z, POND.r, POND.r + 0.12, 0.32, '#a69e8e', 30);
-      var water = new THREE.Mesh(new THREE.CircleGeometry(POND.r - 0.1, 28), new THREE.MeshLambertMaterial({ color: ctx.lin('#4f8a92'), emissive: ctx.lin('#1c3d45') }));
-      water.rotation.x = -Math.PI / 2; water.position.set(POND.x, 0.27, POND.z); ctx.scene.add(water);
-      for (k = 0; k < 10; k++) { var pa = r() * 6.28, pr = r() * (POND.r - 0.8); B.cyl(POND.x + Math.cos(pa) * pr, 0.285, POND.z + Math.sin(pa) * pr, 0.26 + r() * 0.2, 0.26, 0.02, '#4f8a3a', 9); }
-      // gate posts of the lane beyond the meadow, and a lamp by the house door
-      B.cyl(4.3, 1.5, 12.6, 0.05, 0.08, 3, '#2f2f33', 6); glow.ball(4.3, 3.1, 12.6, 0.16, 0.2, 0.16, '#fff1c4', 8); B.box(4.3, 3.32, 12.6, 0.34, 0.05, 0.34, '#2f2f33');
+      // the barn: red boards on a stone foot, a slate roof, big braced doors facing the yard, a hay loft and a weather vane
+      var x0 = BARN[0], x1 = BARN[1], z0 = BARN[2], z1 = BARN[3], w = x1 - x0, m = w / 2, F = ctx.faces(B, x0, x1, z0, z1), f = F[2], red = '#9c3b2c', cream = '#efe4cf', H = 4;
+      B.as('board'); f.wall(0, 0.35, w, H, [[m - 1.5, 0.35, m + 1.5, 3.2]], 0.12, red); F[1].wall(0, 0.35, z1 - z0, H, [[0.9, 1.5, 1.7, 2.3], [3.05, 1.5, 3.85, 2.3]], 0.1, red); [0, 3].forEach(function (i) { F[i].quad(0, 0.35, F[i].len, H, 0, red); });
+      B.as('rubble').bar(x0 - 0.06, 0, z0 - 0.06, x1 + 0.06, 0.36, z1 + 0.06, '#8d8478').as(); [0.9, 3.05].forEach(function (u) { F[1].window(u, 1.5, 0.8, 0.8, { frame: cream, lit: 0, kind: 1, bars: 1, rails: 1 }); });
+      [-1, 1].forEach(function (sd) {   // the doors: boards, a frame and a brace across each
+        var a = sd < 0 ? m - 1.5 : m + 0.012, b = sd < 0 ? m - 0.012 : m + 1.5, y0 = 0.1, y1 = 3.2, n = 9; B.as('timber'); for (k = 0; k < n; k++) f.box(a + (b - a) * k / n + 0.004, y0, a + (b - a) * (k + 1) / n - 0.004, y1, -0.07, -0.02, tone('#8a3226', 0.82 + 0.34 * ((k * 5) % 7) / 7));
+        B.as('paint'); [[a, y0, a + 0.14, y1], [b - 0.14, y0, b, y1], [a, y0, b, y0 + 0.16], [a, y1 - 0.16, b, y1], [a, 1.56, b, 1.72]].forEach(function (q) { f.box(q[0], q[1], q[2], q[3], -0.02, 0.015, cream); });
+        [[0.26, 1.56], [1.72, 3.04]].forEach(function (q) { var p0 = f.at(sd < 0 ? a + 0.1 : b - 0.1, q[0], 0), p1 = f.at(sd < 0 ? b - 0.1 : a + 0.1, q[1], 0); B.rod(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2], 0.055, 0.055, cream, 4); });
+        B.as('metal'); [0.6, 2.6].forEach(function (y) { f.box(sd < 0 ? a : b - 0.7, y, sd < 0 ? a + 0.7 : b, y + 0.06, 0.012, 0.03, '#2c2e31'); }); f.box(sd < 0 ? b - 0.09 : a + 0.05, 1.35, sd < 0 ? b - 0.05 : a + 0.09, 1.95, 0.01, 0.06, '#2c2e31'); });
+      B.as('paint'); f.box(m - 1.64, 0.1, m - 1.5, 3.36, -0.02, 0.05, cream); f.box(m + 1.5, 0.1, m + 1.64, 3.36, -0.02, 0.05, cream); f.box(m - 1.64, 3.2, m + 1.64, 3.36, -0.02, 0.06, cream);
+      ctx.roof(B, x0 - 0.32, z0 - 0.3, x1 + 0.32, z1 + 0.3, H, 2, 'z', { color: '#55585e', color2: '#4d5056', board: cream, ridge: '#5b5148', gable: { color: red, surf: 'board', x0: x0, x1: x1, z0: z0, z1: z1 } });
+      B.as('timber'); f.box(m - 0.55, 4.02, m + 0.55, 5.02, 0, 0.05, '#7e2c22'); B.as('paint'); [[m - 0.65, 3.94, m - 0.55, 5.1], [m + 0.55, 3.94, m + 0.65, 5.1], [m - 0.65, 5.02, m + 0.65, 5.12], [m - 0.65, 3.9, m + 0.65, 4.02]].forEach(function (q) { f.box(q[0], q[1], q[2], q[3], 0, 0.08, cream); });
+      var hx = (x0 + x1) / 2; B.as('timber').bar(hx - 0.07, 5.42, z1 - 0.1, hx + 0.07, 5.57, z1 + 0.9, '#5e4632').as('metal').disc(hx, 5.33, z1 + 0.78, 1, 0, 0, 0.09, 0.05, '#3a3c3f', 12).as('cloth').rod(hx + 0.06, 5.33, z1 + 0.78, hx + 0.06, 2.3, z1 + 0.78, 0.014, 0.014, '#b9a67e', 5);
+      var vx = hx, vz = z0 + 0.5, vy = 6.1; B.as('metal').rod(vx, vy, vz, vx, vy + 1.15, vz, 0.022, 0.014, '#2c2e31', 6).rod(vx - 0.32, vy + 0.55, vz, vx + 0.32, vy + 0.55, vz, 0.01, 0.01, '#2c2e31', 5).rod(vx, vy + 0.55, vz - 0.32, vx, vy + 0.55, vz + 0.32, 0.01, 0.01, '#2c2e31', 5).rod(vx - 0.42, vy + 0.95, vz + 0.12, vx + 0.42, vy + 0.95, vz - 0.12, 0.012, 0.012, '#2c2e31', 5).ball(vx + 0.02, vy + 1.12, vz, 0.15, 0.11, 0.03, '#2c2e31', 10).ball(vx + 0.17, vy + 1.25, vz - 0.05, 0.05, 0.07, 0.022, '#2c2e31', 8).ball(vx - 0.19, vy + 1.22, vz + 0.05, 0.075, 0.12, 0.02, '#2c2e31', 8).as();
+      // a stone trough with a tap over it
+      var T = TROUGH, st = '#a8a195', tz = (T[2] + T[3]) / 2; B.as('stone').bar(T[0], 0.14, T[2], T[1], 0.24, T[3], st).bar(T[0], 0.24, T[2], T[1], 0.7, T[2] + 0.1, st).bar(T[0], 0.24, T[3] - 0.1, T[1], 0.7, T[3], st).bar(T[0], 0.24, T[2] + 0.1, T[0] + 0.12, 0.7, T[3] - 0.1, st).bar(T[1] - 0.12, 0.24, T[2] + 0.1, T[1], 0.7, T[3] - 0.1, st); [-0.8, 0.8].forEach(function (x) { B.bar(x - 0.16, 0, T[2] + 0.05, x + 0.16, 0.14, T[3] - 0.05, tone(st, 0.8)); });
+      ctx.sheet(ctx.scene, T[0] + 0.11, T[1] - 0.11, T[2] + 0.09, T[3] - 0.09, 0.6); B.as('metal').pipe([[0.7, 0.2, T[2] - 0.06], [0.7, 1.0, T[2] - 0.06], [0.7, 1.12, T[2] + 0.04], [0.7, 1.08, tz - 0.05], [0.7, 0.98, tz - 0.02]], 0.022, '#8a7a4a', 7).rod(0.63, 1.14, T[2] + 0.12, 0.77, 1.14, T[2] + 0.12, 0.012, 0.012, '#8a7a4a', 6).as();
+      BALES.forEach(function (b, i) { ctx.bale(B, b[0], b[1], 0.6, 1.1, i % 2 ? '#d9b65a' : '#cfa94e'); });
+      // the paddock's field shelter: boarded at the back and sides, open to the front, with a hay rack
+      var S = SHELTER, wood = '#7b5a3a', dz = S[3] - S[2]; B.as('soil').bar(S[0], 0, S[2], S[1], 0.03, S[3], '#5b4633', 0).as('board'); [[S[0], S[2], S[1], S[2] + 0.06, 2.55], [S[0], S[2], S[0] + 0.06, S[3], 2.3], [S[1] - 0.06, S[2], S[1], S[3], 2.3]].forEach(function (q) { B.bar(q[0], 0.05, q[1], q[2], q[4] - 0.3, q[3], wood, 0); }); B.bar(S[0], 2.2, S[2], S[1], 2.62, S[2] + 0.06, wood, 0);
+      [S[0], S[1]].forEach(function (x, i) { var a = i ? x : x, n = i ? 1 : -1; B.as('board').face([a, 2.0, S[2]], [a, 2.0, S[3]], [a, 2.2, S[3]], [a, 2.66, S[2]], n, 0, 0, wood); });
+      B.as('timber'); [0, 1, 2, 3].forEach(function (i) { var x = S[0] + 0.08 + i * (S[1] - S[0] - 0.16) / 3; B.bar(x - 0.075, 0, S[3] - 0.15, x + 0.075, 2.22, S[3], '#6d4f33'); if (i < 3) { var nx = x + (S[1] - S[0] - 0.16) / 3; B.rod(x, 1.72, S[3] - 0.07, x + 0.42, 2.14, S[3] - 0.07, 0.04, 0.04, '#6d4f33', 4).rod(nx, 1.72, S[3] - 0.07, nx - 0.42, 2.14, S[3] - 0.07, 0.04, 0.04, '#6d4f33', 4); } }); B.bar(S[0], 2.12, S[3] - 0.14, S[1], 2.27, S[3] - 0.01, '#6d4f33');
+      ctx.lean(B, S[0] - 0.25, S[1] + 0.25, S[2] - 0.12, S[3] + 0.4, 2.66, 2.18, '+z', '#4c5054', 'slate'); B.as('timber'); for (k = 0; k < 15; k++) { var rx = S[0] + 1.3 + k * 0.17; B.rod(rx, 0.75, S[2] + 0.12, rx, 1.45, S[2] + 0.52, 0.014, 0.014, '#8d6b47', 5); } B.bar(S[0] + 1.2, 1.43, S[2] + 0.48, S[0] + 3.8, 1.49, S[2] + 0.55, '#8d6b47'); B.as('straw').ball(S[0] + 2.5, 1.12, S[2] + 0.28, 1.15, 0.34, 0.18, '#cdb060', 12).as(); ctx.bale(B, S[1] - 0.85, S[2] + 0.95, 0.55, 0.95, '#cfa94e');
+      if (B.leaf) for (k = 0; k < 70; k++) B.leaf.card(S[0] + 0.3 + r() * (S[1] - S[0] - 0.6), 0.02, S[2] + 0.3 + r() * (dz - 0.5), (r() - 0.5) * 0.5, 0.35, (r() - 0.5) * 0.5, 0.22 + r() * 0.2, tone('#cdb060', 0.7 + 0.5 * r()), 'grass', r, true, 1.4);
+      // raised beds: the last cabbages, and a few pumpkins in the fourth
+      BEDS.forEach(function (b, bi) { ctx.bed(B, b, 0.44, 6, function (x, z, i, y, q) { if (bi === 3 && i % 2) ctx.pumpkin(B, x, y - 0.03, z, 0.27 + q() * 0.05, i % 4 === 1 ? '#d9772a' : '#e08f34', bi * 7 + i); else [-0.36, 0.36].forEach(function (dx) { ctx.cabbage(B, x + dx + (q() - 0.5) * 0.1, y - 0.02, z + (q() - 0.5) * 0.12, 0.20 + q() * 0.07, cols[(q() * 3) | 0], q); }); }); });
+      ctx.pond(B, ctx.scene, POND.x, POND.z, POND.r, { color: '#a69e8e', seed: 33, lilies: 12, rushes: 5 });
+      ctx.lampPost(B, glow, 4.3, 12.6, 3);
     }
   });
 

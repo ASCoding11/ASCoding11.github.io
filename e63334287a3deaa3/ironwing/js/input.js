@@ -1,6 +1,6 @@
-/* Ironwing input: keys and mouse buttons become named actions; mouse movement is gathered for the camera. Look never
+/* WWII: Ironwing input: keys and mouse buttons become named actions; mouse movement is gathered for the camera. Look never
    depends on the pointer lock: without it (refused, or a school browser) moving the mouse over the game still turns
-   the aim, as in Midnight Ops. `pressed(action)` is true for one simulation step after the key went down. */
+   the aim, as in WWII: Frontline. `pressed(action)` is true for one simulation step after the key went down. */
 (function () {
   'use strict';
   const I = IW.input = { dx: 0, dy: 0, mdx: 0, mdy: 0, locked: false };
@@ -12,7 +12,7 @@
     gear: ['KeyG'], flaps: ['KeyF'], land: ['KeyL'], look: ['KeyC'], target: ['KeyT'],
     pause: ['Escape', 'KeyP'], mute: ['KeyM']
   };
-  const down = new Set(), sim = new Set();
+  const down = new Set(), sim = new Set(), swallowed = new Set();
   let edges = new Set(), stepEdges = new Set();
   const codeOf = {}; for (const a in MAP) for (const c of MAP[a]) (codeOf[c] = codeOf[c] || []).push(a);
   function press(code, on) {
@@ -26,14 +26,18 @@
   I.beginStep = function () { stepEdges = edges; edges = new Set(); };
   I.sim = function (a, on) { if (on && !I.held(a)) edges.add(a); if (on) sim.add(a); else sim.delete(a); };
   I.clear = function () { down.clear(); sim.clear(); edges.clear(); stepEdges.clear(); I.dx = I.dy = 0; };
+  /* a key that has just done something outside play (the second Space that skips a film) is ignored until it is let go,
+     so that holding it a moment too long does not also fire the guns */
+  I.swallow = code => { if (code) swallowed.add(code); };
   addEventListener('keydown', e => {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-    if (e.code === 'Escape') { IW.emit('escape'); e.preventDefault(); return; }
-    if (!IW.playing || !IW.playing()) return;
+    if (e.code === 'Escape') { if (!e.repeat) IW.emit('escape'); e.preventDefault(); return; }     // (held down, it acts once)
+    if (!IW.playing || !IW.playing()) { if (MAP.pause.includes(e.code) && !e.repeat && !swallowed.has(e.code)) IW.emit('pausekey'); return; }
+    if (swallowed.has(e.code)) { e.preventDefault(); return; }
     if (press(e.code, true)) e.preventDefault();
   });
-  addEventListener('keyup', e => press(e.code, false));
-  addEventListener('blur', () => { down.clear(); });
+  addEventListener('keyup', e => { swallowed.delete(e.code); press(e.code, false); });
+  addEventListener('blur', () => { down.clear(); swallowed.clear(); });
   const view = () => IW.$('view');
   addEventListener('mousedown', e => {
     if (e.target !== view() || !IW.playing || !IW.playing()) return;

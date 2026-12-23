@@ -1,4 +1,4 @@
-// Lanternhold in Spanish (see README and /e63334287a3deaa3/lang.js). English → Spanish, our own words.
+// Tower Defense in Spanish (see README and /e63334287a3deaa3/lang.js). English → Spanish, our own words.
 // Map names and the Gloom's names stay English (they read as names); towers, descriptions and all the UI are translated.
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD

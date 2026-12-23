@@ -95,6 +95,380 @@ sweet cicely
 [deep]
 
 [add]
+# Batch: more real answers, broad on purpose
+Santo cilantro
+Calypso cilantro
+Slow bolt cilantro
+Confetti cilantro
+Dukat dill
+Long island mammoth dill
+Superbo dill
+Krausa parsley
+Darki parsley
+Fernleaf chervil
+Margarita mint
+Japanese mint
+Cuban basil
+Coconut thyme
+Spicy orange thyme
+Lavender thyme
+Pink hyssop
+Purple bee balm
+Benitade
+Naengi
+Dallae
+Andean mint
+Navajo tea|cota|greenthread
+Pink savory
+Juniper thyme
+Arnica
+Motherwort
+Wood avens|herb bennet
+Herb robert
+Sweet flag
+Speedwell
+Bugleweed
+Germander
+Wall germander
+Wood sage
+Goldenrod
+Boneset
+Elecampane
+Dong quai
+Astragalus
+Burdock
+Blackberry leaf
+Strawberry leaf
+Oat straw
+Alfalfa
+Blessed thistle
+Gentian
+Wild lettuce
+California poppy
+Damiana
+Kava
+Mexican giant hyssop
+Giant hyssop
+Wild oregano
+Thymbra
+Lebanese oregano
+Sea lovage
+Scotch lovage
+Garden angelica
+Wild angelica
+Breckland thyme
+Hall's woolly thyme
+Archer's gold thyme
+Silver posie thyme
+Silver queen thyme
+Hi ho silver thyme
+Orange balsam thyme
+Lemon frost thyme
+Red creeping thyme
+Lady's smock|cuckooflower
+Brooklime
+Gypsywort
+Hemp agrimony
+Water figwort
+Figwort
+Marsh woundwort
+Hedge woundwort
+Woundwort
+Ground elder
+Hogweed shoots
+Sweet gale|bog myrtle
+Bog rosemary
+Mouse ear chickweed
+Red dead nettle
+White dead nettle
+Purple dead nettle
+Henbit
+Wild strawberry leaf
+Blackcurrant leaf
+# Batch: more real answers, broad on purpose
+culantro|fitweed|spiritweed|ngo tau
+cilantro|rau ngo
+lemon basil|kemangi|maenglak|thai lemon basil
+holy basil|krapao|thai holy basil
+rocket|salad rocket
+shiso|perilla leaf|green shiso
+Munstead lavender
+Hidcote lavender
+Lavandin|provence lavender
+Grosso lavender
+Woolly lavender
+Fernleaf lavender
+Egyptian lavender
+White lavender
+Pink lavender
+Blue spire rosemary
+Barbecue rosemary
+Gorizia rosemary
+Salem rosemary
+Hill hardy rosemary
+Pink rosemary
+Golden rain rosemary
+White rosemary
+Creeping rosemary
+Upright rosemary
+Moss curled parsley
+Giant italian parsley
+Triple curled parsley
+Mammoth dill
+Kent beauty oregano
+Compact oregano
+Variegated oregano
+Cretan oregano
+Turkish oregano
+Sicilian oregano
+Variegated sage
+Icterina sage
+Dwarf sage
+Clevelandii sage
+Blue sage
+Lyreleaf sage
+Pitcher sage
+Chia sage
+Silver sage
+Eau de cologne mint
+Black peppermint
+White peppermint
+Chocolate peppermint
+Hillary's sweet lemon mint
+Curly mint
+Variegated mint
+Silver mint
+Bowles mint
+Lemon bergamot mint
+Bergamot mint
+Lime mint
+Slender mint
+Garden calamint
+Ginger thyme
+Nutmeg thyme
+Elfin thyme
+Pink chintz thyme
+Golden thyme
+Variegated lemon thyme
+Narrow leaf french thyme
+Conehead thyme
+Dwarf basil
+Greek columnar basil
+Siam queen basil
+Sweet thai basil
+Queenette basil
+Persian anise basil
+Lemon basil mrs burns|mrs burns basil
+Blue spice basil
+Magical michael basil
+Emily basil
+Amethyst basil
+Fino verde basil
+Purple holy basil
+Kapoor tulsi
+Krishna tulsi
+Rama tulsi
+Vana tulsi
+Fine chives
+Purly chives
+Staro chives
+Mountain savory
+Golden marjoram
+Variegated marjoram
+Hardy marjoram
+Tangerine sage
+Grape scented sage
+Golden lemon balm
+Variegated lemon balm
+Lime balm
+Variegated pineapple mint
+Cat thyme
+Scarlet bee balm
+Spotted bee balm
+Korean licorice mint
+Texas hummingbird mint
+Sweet fennel
+Common fennel
+Mountain sorrel
+Oregano greek kaliteri|kaliteri oregano
+Native lemongrass
+Native oregano
+Native peppermint
+Round leaf mint bush
+Cutleaf mint bush
+Kanuka
+Yerba santa
+Muña
+Peperina
+Chincho
+Ulam
+Cosmos caudatus
+Khmer basil
+Lao basil
+Water pepper|tade
+Mitsuba trefoil|japanese honewort|honewort
+# Batch: more real answers, broad on purpose
+Lime basil
+African blue basil
+Lettuce leaf basil
+Purple ruffles basil
+Spicy globe basil
+Napoletano basil
+Christmas basil
+Licorice basil
+Anise basil
+Mammoth basil
+Red rubin basil
+Cardinal basil
+Boxwood basil
+Pesto perpetuo basil
+Corsican mint
+Banana mint
+Strawberry mint
+Lavender mint
+Grapefruit mint
+Horsemint
+Mountain mint
+Korean mint
+Basil mint
+Swiss mint
+Kentucky colonel mint
+Hamburg parsley
+Orange thyme
+Caraway thyme
+Lime thyme
+Silver thyme
+Woolly thyme
+Lemon oregano
+Golden oregano
+Hot and spicy oregano
+Tricolor sage
+Berggarten sage
+Greek sage
+Spanish sage
+Fruit sage
+Honeydew melon sage
+Mexican sage
+Prostrate rosemary
+Tuscan blue rosemary
+Arp rosemary
+Fernleaf dill
+Bouquet dill
+Giant siberian chives
+Creeping savory
+Lemon savory
+Spanish lavender
+Lemon catmint
+Red shiso
+Korean perilla
+Betel leaf
+Chinese celery
+Lady's bedstraw
+Lemon bee balm
+Korean hyssop
+Garlic scapes
+Society garlic
+Three cornered leek
+Field garlic
+Wild onion
+Red veined sorrel
+Common sorrel
+Buckler leaf sorrel
+Dead nettle
+Fat hen|lamb's quarters
+Alexanders
+Sea fennel|samphire
+Marsh samphire
+Sea purslane
+Scurvy grass
+Land cress
+Upland cress
+Garden cress
+Winter cress
+Pepper cress
+Bittercress
+Hairy bittercress
+Wild rocket
+Shungiku|chrysanthemum greens
+Quelites
+Chepil
+Chipilín
+Za'atar plant|syrian hyssop
+Thyme leaved savory
+Salad burnet leaves
+Great burnet
+Good king henry
+Lemon catnip
+Peppermint geranium
+Apple geranium
+Lemon gem marigold
+Lemon eucalyptus
+California bay
+Mexican bay leaf
+Indonesian bay leaf|salam leaf
+Caribbean bay|west indian bay
+Allspice leaves
+Cinnamon leaf
+Ulam raja
+Sweet leaf|katuk
+Jamaican thyme
+Pimento leaves
+Bitter leaf
+Utazi
+Purslane leaves
+Egyptian mint
+Persian mint
+Persian cress
+Fenugreek greens
+Blue fenugreek
+Green garlic
+Carrot tops|carrot greens
+Mustard cress
+Myoga
+Wasabi leaves
+Southernwood
+Sweet annie
+Lemon southernwood
+Camphor basil
+Lemon mint
+Lemon sage
+Lemon tea tree
+Strawberry gum
+River mint
+Warrigal greens|new zealand spinach
+Sea parsley
+Sea celery
+Native pepperberry leaf|tasmanian pepper leaf
+Cinnamon myrtle
+Kawakawa
+Horopito
+Turkish bay leaf
+Sweet fern
+Labrador tea
+Spruce tips
+Wild sage
+Wild basil
+Wild parsley
+Wild celery
+Cow parsley
+Sweet clover
+Agastache rugosa
+Mint bush
+Sage brush|sagebrush
+Desert sage
+Black sage
+Hummingbird sage
+Cleveland sage
+Golden lemon thyme
+Doone valley thyme
+Rock hyssop
+Plantain
+Burdock leaves
+Yellow dock
+Curly dock
+Tarkhun
+Moringa|moringa leaves
+Tia to|vietnamese perilla
 # ---- more spellings for herbs the list already has
 basil|lemon basil|cinnamon basil|greek basil|bush basil|fresh basil|basil leaves|reyhan|persian basil|basel|bazil
 mint|garden mint|moroccan mint|pineapple mint|ginger mint|orange mint|water mint|wild mint|field mint|fresh mint|mint leaves|pudina|pepermint|spearment
@@ -162,7 +536,7 @@ caraway|caraway leaves
 # kitchen and garden herbs
 Cuban oregano|mexican mint|indian borage|broadleaf thyme|spanish thyme|ajwain leaves|doddapatre|karpooravalli
 Anise hyssop|agastache|licorice mint
-Mexican tarragon|mexican mint marigold|winter tarragon|sweet mace|pericon
+Mexican tarragon|mexican mint marigold|winter tarragon|sweet mace|pericon|mint marigold|texas tarragon
 Calamint|nepitella|lesser calamint
 Yerba buena|hierba buena|mojito mint
 Pennyroyal
@@ -194,9 +568,9 @@ Vietnamese balm|kinh gioi|vietnamese lemon balm
 Rice paddy herb|ngo om|rau om
 Fish mint|houttuynia|diep ca|chameleon plant|fish herb
 La lot|wild betel leaf|piper lolot|lolot
-Water celery|minari|water dropwort
+Water celery|minari|water dropwort|selom
 Kinome|sansho leaves
-Gotu kola|pennywort|asiatic pennywort|centella
+Gotu kola|pennywort|asiatic pennywort|centella|pegaga
 Brahmi|bacopa|water hyssop
 # herbs of Latin American kitchens
 Papalo|papaloquelite|bolivian coriander|quirquina|quilquina
@@ -241,6 +615,591 @@ Cleavers|goosegrass|sticky willy
 Self-heal|heal all|prunella|selfheal
 Ground ivy|creeping charlie
 Plantain leaf|ribwort|ribwort plantain|broadleaf plantain
+Genovese basil|genovese
+Mexican spice basil
+Purple petra basil
+Osmin purple basil
+Red leaf basil
+Ararat basil
+Aromatto basil
+Prospera basil
+Eleonora basil
+Nufar basil
+Everleaf basil
+Rutgers basil
+Thai magic basil
+Lemon Mrs Burns basil
+Sweet dani basil
+Spicy bush basil
+Minette basil
+Pistou basil
+Green ruffles basil
+Mrs Burns lemon basil
+Tree basil
+Wild holy basil
+Hoary basil
+Lettuce basil
+Large leaf basil
+Italian large leaf basil
+Ocimum
+Spearmint
+Peppermint
+Apple mint
+Nana mint
+Pennyroyal mint
+Kentucky mint
+Candy mint
+Spanish mint
+Red raripila mint
+Hart's pennyroyal
+Basil thyme
+German thyme
+Wild creeping thyme
+Mother of thyme
+Highland cream thyme
+Westmoreland thyme
+Foxley thyme
+Pink ripple thyme
+Bressingham thyme
+Minus thyme
+Lemon curd thyme
+Lime green thyme
+Pizza thyme
+Za'atar thyme
+Mastic thyme
+Golden creeping oregano
+Herrenhausen oregano
+Hopley's purple oregano
+Za'atar oregano
+Knotted marjoram
+Purple garden sage
+Broadleaf sage
+Dalmatian sage
+Painted sage
+Russian sage
+Jerusalem sage
+Bog sage
+Mealy sage
+Chia leaves
+Meadow sage
+Autumn sage
+Rosemary Arp|arp
+Miss Jessopp's rosemary
+Majorca pink rosemary
+Spice Islands rosemary
+Huntington carpet rosemary
+Irene rosemary
+Severn Sea rosemary
+Benenden blue rosemary
+Lavender Munstead|munstead
+Lavender Hidcote|hidcote
+Phenomenal lavender
+Grappenhall lavender
+Folgate lavender
+Royal velvet lavender
+Sweet lavender
+Lavender Ellagance
+Fringed lavender
+Toothed lavender
+Spike lavender
+Portuguese lavender
+Italian parsley|flat leaf parsley
+Root parsley
+Parsley root leaves
+Plain leaf parsley
+Gigante d'Italia parsley
+Forest green parsley
+Bravour parsley
+Paramount parsley
+Long standing cilantro
+Leisure cilantro
+Delfino cilantro
+Vietnamese cilantro|rau ram
+Coriander microgreens
+Fernleaf chives
+Chinese chives
+Flat chives
+Siberian chives
+Forescate chives
+Nira
+Hera dill
+Vierling dill
+Tetra dill
+Elephant dill
+Indian dill
+Florence fennel fronds|fennel fronds
+Purple fennel
+Giant fennel
+West Indian lemongrass
+East Indian lemongrass
+Malabar grass
+Silver lemon thyme
+Summer savory
+Winter savory
+Creeping winter savory
+Za'atar savory
+Satureja
+Spanish tarragon
+Wild chamomile
+Dyer's chamomile
+Persian catmint
+Six Hills Giant catmint
+Bee balm
+Horsemint bee balm
+Lemon beebrush
+Lemon scented geranium
+Nutmeg geranium
+Chocolate mint geranium
+Mint geranium
+Sweet woodruff
+Sweet marigold
+Lemon marigold
+Signet marigold
+Blood sorrel
+Red sorrel
+Purple perilla
+Egoma
+Japanese pepper leaf
+Japanese angelica
+Ashitaba
+Seri
+Japanese parsley seri
+Udo
+Fuki
+Garland chrysanthemum
+Vietnamese coriander
+Pak chi farang
+Bai horapha
+Bai krapao
+Bai maenglak
+Daun salam
+Daun kesum
+Polygonum
+Daun kaduk
+Wild betel
+Kaffir lime
+Makrut lime leaves
+Lime leaves
+Curry leaf tree
+Neem leaves
+Drumstick leaves
+Methi
+Kasuri methi
+Country borage
+Patta ajwain
+Tulsi leaves
+Bhringraj
+Ponnanganni
+Mudakathan
+Thuthuvalai
+Manathakkali
+Sessile joyweed
+Agathi leaves
+Gongura
+Chakota
+Bathua
+Sowa
+Kanchan
+Rayhan
+Marzeh
+Shevid
+Tareh
+Persian leek
+Gandana
+Kurrat
+Mloukhieh|molokhia|jute leaves
+Biblical hyssop
+Za'atar farsi
+Sumac leaves
+Arugula|roquette
+Wild arugula
+Sylvetta
+Turkish rocket
+Nettle tops
+Wood nettle
+Orache
+Red orache
+Sea beet
+Sea kale
+Sea aster
+Sea plantain
+Buck's horn plantain
+Rock samphire
+Glasswort
+Saltwort
+Oyster leaf|oyster plant
+Miner's lettuce|claytonia
+Winter purslane
+Golden purslane
+Pigweed
+Amaranth leaves
+Callaloo
+Jamaican mint
+Fever grass
+Leaf of life
+Cerasee
+Soursop leaves
+Bay rum leaves
+Bush tea
+Recao
+Spiny coriander
+Ruda
+Puerto Rican oregano
+Oregano brujo
+Oreganillo
+Hierba santa
+Hierba de limon
+Yerba mate
+Mate leaves
+Yerba luisa
+Muña muña
+Chachacoma
+Cachanlagua
+Matico
+Poleo
+Toronjil
+Hierba del sapo
+Cempasuchil leaves
+Chaya
+Verdolagas
+Quintoniles
+Huauzontle
+Romeritos
+Pipitza
+Quelite cenizo
+Pitiona
+Hoja de aguacate
+Achiote leaves
+Culantro de monte
+Rooibos
+Honeybush
+Buchu
+Wild dagga
+African wormwood
+Wilde als
+Spekboom
+Uda
+Ugu
+Okazi
+Oziza
+Ewedu
+Soko
+Baobab leaves
+Bitter herb
+Maror
+Mentuccia
+Erba cipollina
+Prezzemolo
+Basilico
+Borragine
+Puntarelle
+Agretti
+Lampascioni leaves
+Nepeta
+Mentastro
+Silene leaves
+Bladder campion
+Papavero leaves
+Grespino
+Crespigno
+Raperonzolo
+Pimpinella
+Burnet saxifrage
+Rampion
+Wild chervil
+Bur chervil
+Turnip-rooted chervil
+Sweet chervil
+Myrrhis
+Cicely
+Earth chestnut leaves
+Pignut leaves
+Crow garlic
+Rocambole leaves
+Welsh onion
+Tree onion
+Egyptian walking onion
+Leek greens
+Shallot greens
+Primrose leaves
+Cowslip
+Daisy leaves
+Hawthorn leaves
+Elder leaves
+Bramble tips
+Feverfew leaves
+Tansy leaves
+Sweet wormwood
+Roman wormwood
+White mugwort
+Korean mugwort
+Chwinamul
+Gondre
+Dureup
+Ssamchu
+Bangah
+Chamnamul
+Japanese ginger leaves
+Benitade sprouts
+Kaiware
+Yuzu leaves
+Sudachi leaves
+Chinese mint
+Bo he
+Jiu cai
+Xiang cai
+Chinese leek
+Hong kong celery
+Smartweed
+Knotweed shoots
+Torch ginger
+Bunga kantan
+Sawtooth
+Thai sweet basil
+Thai mint
+Thai coriander
+Thai chives
+Water pennywort
+Wild pepper leaves
+Piper sarmentosum
+Sacred pepper
+California laurel
+Oregon myrtle
+Bay rum
+Greek bay
+Grecian laurel
+Indian bay
+Tamalpatra
+Cassia leaves
+Indonesian bay
+Curry leaf
+Karuvepilai
+Sweet tulsi
+Camphor tulsi
+Lemon tulsi
+Temperate tulsi
+Holy basil Amrita
+Sacred basil
+Clove scented basil
+Camphor plant
+Patchouli
+Vetiver leaves
+Lemon tea grass
+Fever tea
+Palmarosa
+Gingergrass
+Calamus
+Yellow bedstraw
+Avens
+Water avens
+Queen of the meadow
+Gravel root
+Lemon vervain
+Verbena
+Common vervain
+Hedge nettle
+Marsh betony
+Bugle
+Gill over the ground
+Alehoof
+American pennyroyal
+European pennyroyal
+Mountain pennyroyal
+Hoary mountain mint
+Virginia mountain mint
+Clustered mountain mint
+Slender mountain mint
+Narrowleaf mountain mint
+Stone mint
+American dittany
+Lemon mint monarda
+Purple horsemint
+Spotted horsemint
+Lemon horsemint
+Blue hyssop
+White hyssop
+Rose hyssop
+Blue giant hyssop
+Hummingbird mint
+Sunset hyssop
+Mexican hyssop
+Fruit scented sage
+Peach sage
+Mexican bush sage
+Rose scented geranium
+Peppermint scented geranium
+Coconut geranium
+Orange geranium
+Lime geranium
+Ginger geranium
+Strawberry geranium
+Lemon rose geranium
+Attar of roses geranium
+Mabel Grey geranium
+Lady Plymouth geranium
+Prince of Orange geranium
+Lemon fizz geranium
+Tangerine gem marigold
+Mace leaves
+Clove pink
+Gillyflower
+Sweet rocket
+Dame's rocket
+Bistort
+Sorrel dock
+Patience dock
+Monk's rhubarb
+Water dock
+Broad-leaved dock
+Gobo leaves
+Thistle leaves
+Sow thistle
+Chicory leaves
+Wild chicory
+Endive leaves
+Catsear
+Nipplewort
+Hawkbit
+Salsify leaves
+Goatsbeard
+Prickly lettuce
+Corn salad|lamb's lettuce|mache
+Water speedwell
+Marsh mint
+Wild water mint
+Gipsywort leaves
+Lavender cotton|santolina
+Green santolina
+Holy flax
+Everlasting
+Sweet balm
+Aloysia
+Lippia
+Mexican oregano lippia
+Lemon bush
+Lemon ironbark
+Lemon scented myrtle
+Lemon scented gum
+Lemon scented tea tree
+Peppermint gum
+Native mint
+Australian mint
+Slender mint bush
+Alpine mint bush
+Native thyme
+Native basil
+Native coriander
+Sea blite
+Ruby saltbush
+Lemon aspen leaves
+Riberry leaves
+Dorrigo pepper leaf
+Pikopiko
+Puha
+Brown watercress
+Green watercress
+Yellow cress
+Marsh yellow cress
+Wavy bittercress
+Large bittercress
+Penny cress
+Field pennycress
+Fenugreek sprouts
+Micro basil
+Micro cilantro
+Micro mint
+Micro shiso
+Micro chives
+Micro parsley
+Micro dill
+Micro fennel
+Micro celery
+Micro chervil
+Micro arugula
+Micro sorrel
+Par-cel
+Black lovage
+Horse parsley
+Angelica leaves
+Angelica stems
+Masterwort
+Star anise leaves
+Cumin leaves
+Black cumin
+Nigella leaves
+Coriander greens
+Lovage seed
+Lemon sorrel
+Violet sorrel
+Yellow wood sorrel
+Sheep's sorrel
+Rumex
+Dock leaves
+Butterbur
+Sweet coltsfoot
+Great mullein
+Velvet dock
+Comfrey leaves
+Russian comfrey
+Knitbone
+Bocking 14 comfrey
+Bugloss
+Viper's bugloss
+Green alkanet
+Lungwort
+Pulmonaria
+Forget me not leaves
+Mayweed
+Feverfew herb
+Bachelor's buttons
+Golden feverfew
+Double feverfew
+Tansy herb
+Golden buttons
+Camphor tansy
+Lad's love
+Old man herb
+Tangerine southernwood
+Big sagebrush
+Fringed sage
+Prairie sage
+Louisiana sage
+White sagebrush
+Grandmother sage
+Sweet sage
+Juniper tips
+Pine needles
+Fir tips
+Spruce needles
+Douglas fir tips
+Noble yarrow
+Greater plantain
+Hoary plantain
+Alpine lady's mantle
+Bilberry leaves
+Blueberry leaves
+Cranberry leaves
+Olive leaves
+Fig leaves
+Grape leaves|vine leaves
+Mulberry leaves
+Lemon leaves
+Orange leaves
+Citrus leaves
+Bergamot orange leaves
+Fennel pollen
+Three cornered garlic
+Crow's garlic
+Meadow garlic
+Canada garlic
+Prairie onion
+Nodding onion
+Wild chives
+Rush leek
+Siberian garlic chives
+Blue chives
+Giant chives
+Allium tuberosum
 
 [drop]
 # The data has these beside the herb itself ("fresh mint" beside mint, "bay laurel" beside bay leaf). Each is a

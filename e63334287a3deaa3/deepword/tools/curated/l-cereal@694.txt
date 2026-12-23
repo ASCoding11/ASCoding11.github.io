@@ -76,6 +76,15 @@ batman
 teenage mutant ninja turtles
 
 [add]
+# ---- more animals and shapes the filter does not know
+Leapin Lemurs
+Turtle Splash
+Cheetah Chomps
+Choco Chimps
+Mud and Bugs
+Hunny Bs
+Dinersaurs
+Wheat Hearts
 # ---- an animal in the name
 crispy critters
 teenage mutant ninja turtles
@@ -100,8 +109,104 @@ estrelitas
 otees
 ohs
 spongebob squarepants cereal
+# ---- second pass: brown, indigo, a pig, a rhino, a cat, a hedgehog, balls, circles, hearts, hexagons
+Wheaties Dunk-a-Balls
+Peppa Pig cereal
+Maple Brown Sugar Mini-Wheats
+Kashi Indigo Morning
+Barbara's Brown Rice Crisps
+Crispy Hexagons
+Millville Fruit Rounds
+Rhino Rolls
+Maple Brown Sugar Granola
+Friends Bunnies
+One Degree Sprouted Brown Rice Cacao Crisps
+Milo Balls
+Maple Brown Sugar Chex
+Silly Circles
+Brown Sugar Cinnamon Pop-Tarts cereal
+Quaker Whole Hearts
+Cat in the Hat cereal
+Maple Brown Sugar Mini Spooners
+Maple and Brown Sugar Life
+Maple Brown Sugar Oatmeal
+Peanut Butter Puffins
+Cinnamon Puffins
+Chocolate Shells
+Choco Balls
+Sonic the Hedgehog cereal
+Special K Cinnamon Brown Sugar Crunch
+Barbara's Peanut Butter and Chocolate Puffins
+Barbara's Pumpkin Puffins
+Barbara's Multigrain Puffins
 
 [drop]
+# ---- newer adds the loose filter catches: honey, bran, shredded, pops, krispies, coco, strawberry
+Strawberry Mini Wheats
+Coco Pops Chocos
+Rice Krispies Multigrain Shapes
+Sucrilhos
+Shredded Wheat Bitesize
+Honey Nut Shredded Wheat
+Honey Nut Shreddies
+Total Raisin Bran
+Kix Berry Berry
+Honey Kix
+Fiber One Honey Clusters
+Honey Bunches of Oats with Almonds
+Honey Bunches of Oats with Strawberries
+Post Raisin Bran
+Shredded Wheat n Bran
+Spoon Size Shredded Wheat
+Frosted Shredded Wheat
+Berry Colossal Crunch
+Raisin Bran Extra
+Special K Oats and Honey
+Shredded Spoonfuls
+Magic Spoon Cocoa
+Honey Nut Toasted Oats
+Cocoa Crisps
+Honey Granola
+Honey Nut Crispy Oats
+Corn Crackos
+Cheerioats
+Cocoa Pebbles Treats
+Chocolate Rice Krispies
+Tiny Toast Strawberry
+Trix Swirls
+Lucky Charms Honey Clovers
+Cracklin Oat Bran Honey
+Shredded Wheat Original
+Shreddies Original
+Birthday Cake Lucky Charms
+Strawberry Toast Crunch
+Honey Alpha Bits
+Strawberry Life
+Honey Graham Life
+Oat Bran Cereal
+Oat Bran Porridge
+Honey Oat Crunch
+Honey Oat Clusters
+Coconut Granola
+Berry Muesli
+Fitness Honey and Almond
+Cini Minis Churros
+Honey Bunches of Oats Honey Roasted
+Post Shredded Wheat
+Fiber One Raisin Bran Clusters
+Cascadian Farm Honey Vanilla Crunch
+Fingos
+Gluten Free Rice Krispies
+Honey Nut Scooters
+Fruity Marshmallow Krispies
+Graham Crackos
+Uncle Tobys Bran Plus
+Berry Berry Nice
+Strawberry Pops
+Natures Path Smart Bran
+Honey Graham Chex
+Chocolate Shreddies
+Grain Berry cereal
 # A mascot or a title, but no animal, colour or shape in the name.
 lucky charms
 chocolate lucky charms
@@ -169,3 +274,135 @@ oat so simple
 cinnamon toast crunch churros
 waffelos
 millenios
+# ---- second-pass adds the loose filter catches with no animal, colour or shape in the name
+Lucky Charms Marshmallow Clusters
+Galactic Lucky Charms
+Lucky Charms Minis
+Lucky Charms S'mores
+Berry Lucky Charms
+Winter Lucky Charms
+Multi-Bran Chex
+Trix Trolls
+Trix Minis
+Wheaties Raisin Bran
+Total Cranberry Crunch
+Total Honey Clusters
+Fiber One Frosted Shredded Wheat
+Bunuelitos
+Incredibles 2 cereal
+Bluey cereal
+Shredded Wheat Fruitful
+Chocolate Peanut Butter Pops
+Cinnamon Corn Pops
+Razzle Dazzle Rice Krispies
+Berry Krispies
+Marshmallow Rice Krispies
+Apple Cinnamon Rice Krispies
+Rice Krispies Multi-Grain
+Special K Raspberry
+Raisin Bran with Bananas
+Raisin Bran Cranberries
+Fruitful Bran
+Kenmei Rice Bran
+Common Sense Oat Bran
+Cocoa Krispies Choconilla
+FiberPlus Berry Yogurt Crunch
+Crunchy Nut Roasted Nut and Honey
+Kashi Go Honey Almond Flax Crunch
+Kashi Berry Fruitful
+Kashi Strawberry Fields
+Kashi Honey Sunshine
+Kashi Cocoa Beach Granola
+Kashi Summer Berry Granola
+Kashi Sweet Potato Sunshine
+Kashi Toasted Berry Crisp
+Coco Pops Mega Munchers
+Coco Pops Caramel
+Coco Pops Crunchers
+Sultana Bran Buds
+Honey Weets
+San Bran
+Weetabix Crunchy Bran
+Honey Waffles
+Welgar Shredded Wheat
+Honey Bunches of Oats Vanilla Bunches
+Honey Bunches of Oats Cinnamon Bunches
+Honey Bunches of Oats Frosted
+Honey Bunches of Oats Chocolate
+Honey Bunches of Oats with Real Peaches
+Honey Bunches of Oats Granola
+Peanut Butter and Cocoa Pebbles
+Bamm-Bamm Berry Pebbles
+Summer Berry Pebbles
+100% Bran
+Count Off
+Honey Maid S'mores cereal
+Oat Blenders with Honey
+Oat Blenders with Honey and Almonds
+Mom's Best Honey Grahams
+Mom's Best Crispy Cocoa Rice
+Erewhon Raisin Bran
+Quaker Shredded Wheat
+Mother's Toasted Oat Bran
+Cocoa Bumpers
+Honey Nut Heaven
+Cocoa Blasts
+Honey Nut Tasteeos
+Cocoa Crunchies
+Trader Joe's Cocoa Crunch
+Flax Plus Raisin Bran
+Sunrise Crunchy Honey
+Cascadian Farm Raisin Bran
+Oats and Honey Granola
+Van's Honey Crunch
+Tropico's
+Glutino Honey Nut cereal
+Skinner's Raisin Bran
+Country Choice Oats
+Zucosos
+Kellogg's Pops Miel
+Coco Pops Barchette
+Shredded Ralston
+Banana Bread Shreddies
+Egg-O-See
+Wheat Krispies
+Ooobopperoos
+Country Inn Specialties
+Holiday Rice Krispies
+Halloween Rice Krispies
+Cinnamon Vanilla Lucky Charms
+Strawberry Cream Mini Spooners
+Frosted Bran
+Choco Snaps
+Choco Rice Pops
+Cocoa Crisp Rice
+Crunchy Corn Bran
+Cocoa Comets
+Cocoa Munchies
+Shredded Oats
+Coconut Chia Granola
+Honey Almond Granola
+Cascadian Farm Coconut Cashew Granola
+Raisin Bran Toasted Oats and Honey
+Raisin Bran Crunch Vanilla Almond
+Raisin Bran Crunch Apple Strawberry
+JoJo Siwa cereal
+Blasted Shreds
+Special K Touch of Honey Granola
+Crunchy Nut Honey and Nut Granola
+Ready Brek Honey
+Shredded Wheat Big Biscuit
+Shredded Wheat Orchard Fruits
+Dorset Cereals Honey Granola
+Honey Bunches of Oats Maple and Pecans
+Honey Bunches of Oats Strawberry Banana
+Cocoa Pebbles Xtreme
+Malt-O-Meal Raisin Bran
+Kashi Go Coconut Almond Crunch
+Nature's Path Chia Plus Coconut Chia Granola
+Barbara's Shredded Oats Cinnamon Crunch
+Kind Oats and Honey Clusters
+Three Wishes Honey
+Three Wishes Cocoa
+Catalina Crunch Honey Graham
+Seven Sundays Real Cocoa Sunflower Cereal

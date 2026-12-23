@@ -118,6 +118,633 @@ cold sweat
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+sore ear|sore ears
+twitchy eye|twitchy eyes
+wooziness
+feeling drunk
+feeling floaty
+feeling out of it
+zoning out
+staring spells
+absent seizures
+trouble waking up
+confusion on waking
+headache on waking
+morning headache
+nausea in the morning
+vomiting at night
+cough with fever
+dry tickly cough
+painful cough
+cough with blood
+cough that sounds like a bark
+hoarseness
+voice cracking
+feeling of something stuck in the throat
+choking on food
+food going down the wrong way
+sore throat and fever
+swollen uvula
+red spots on the roof of the mouth
+mouth tingling
+lip tingling
+itchy mouth
+burning mouth
+burning tongue
+numb tongue
+numb lips
+jaw stiffness
+locked jaw
+clicking jaw
+earache when chewing
+gum swelling
+swollen cheek
+eye swelling
+eye redness
+eye itching
+burning eyes
+eyes sensitive to light
+pain moving the eyes
+blurred vision in one eye
+sudden loss of vision
+seeing halos
+seeing flashes
+wavy vision
+patchy vision
+yellow tinted vision
+dim vision
+cloudy vision
+eye crust in the morning
+pink eyelids
+swollen eyelid lump
+pallor
+ashen face
+sallow skin
+greyish complexion
+hot face
+burning cheeks
+blushing easily
+skin sensitivity
+skin pain
+skin tingling
+skin burning
+skin crawling
+itchy all over
+itching at night
+skin bumps
+goosebump rash
+welts on the skin
+red lines on the skin
+skin cracks
+green pus
+smelly wound
+swollen wound
+red wound
+warm wound
+fever with chills
+fever that comes and goes
+fever with rash
+fever with headache
+fever and sore throat
+fever and cough
+feeling freezing
+feeling boiling
+sweating then shivering
+cold then hot
+sweaty forehead
+sweaty back
+damp sheets
+breathing through the mouth
+wheezy chest
+sharp chest pain when breathing
+pain under the ribs
+pain in the shoulder tip
+pain radiating down the arm
+jaw pain with chest pain
+pain between the shoulder blades
+heartburn at night
+burning in the chest
+pressure in the chest
+squeezing in the chest
+fluttering in the chest
+skipped beats
+extra heartbeats
+thumping heart
+heart racing at rest
+fainting when standing
+dizziness when standing up
+lightheaded when standing
+feeling faint in the shower
+greying out
+tunnel vision before fainting
+cold extremities
+pale hands
+mottled legs
+swollen ankles at night
+pitting swelling
+tight shoes
+tight rings
+weight loss without trying
+loss of muscle
+weakness in the hands
+trembling hands
+tremor at rest
+tremor when moving
+jerky movements
+uncontrolled movements
+tics
+grimacing
+eye rolling
+head nodding
+falling asleep suddenly
+collapsing suddenly
+cramps at night
+pain at night
+pain that wakes you up
+pain that gets worse
+pain when coughing
+pain when sneezing
+pain when lying down
+pain when sitting
+pain when walking
+pain when standing
+pain when bending
+pain when lifting
+pain when breathing in
+pain when moving
+pain when touched
+tenderness to touch
+pain in the right side
+pain in the left side
+pain around the belly button
+pain in the upper stomach
+pain in the lower stomach
+stomach ache after eating
+stomach gurgling
+diarrhoea and vomiting
+watery diarrhoea
+bloody diarrhoea
+constipation and bloating
+hard stools
+bowel changes
+needing the toilet urgently
+not being able to go
+feeling bunged up
+gassiness
+wind pains
+bloated tummy
+swollen tummy
+tummy pain at night
+tachycardia
+bradycardia
+cyanosis
+edema|oedema
+erythema
+pruritus
+dyspnea|dyspnoea
+dysphagia
+dysphasia
+dysarthria
+aphasia
+ataxia
+apathy
+anhedonia
+paranoia
+psychosis
+agitation
+aggression
+hyperactivity
+mania
+euphoria
+emotional numbness
+feeling detached
+lack of motivation
+social withdrawal
+excessive worry
+racing thoughts
+intrusive thoughts
+panic
+fear
+dread
+jumpiness
+startle easily
+teeth grinding
+jaw clenching
+tense muscles
+muscle stiffness
+muscle wasting
+muscle tenderness
+writer's cramp
+charley horse
+cramp in the foot
+calf pain
+thigh pain
+shin pain
+groin swelling
+hernia bulge
+lump in the armpit
+lump in the groin
+enlarged spleen
+enlarged liver
+pale gums
+gum bleeding
+mouth dryness
+mouth pain
+lip swelling
+hives on the face
+facial swelling
+facial numbness
+facial weakness
+facial twitching
+lopsided smile
+drooping mouth
+one sided weakness
+sudden weakness
+sudden numbness
+sudden confusion
+sudden headache
+worst headache ever
+stiff neck and fever
+rash and fever
+blistering rash
+spreading rash
+ring shaped rash
+bullseye rash
+scaly rash
+silvery patches
+white patches
+dark patches
+skin discoloration
+skin lesions
+skin tags
+moles changing
+itchy moles
+bleeding moles
+skin thickening
+tight skin
+shiny skin
+hot flushes at night
+pale nails
+blue nails
+yellow nails
+clubbed fingers
+spoon shaped nails
+nail pitting
+patchy hair loss
+excess hair growth
+greasy skin
+sweating at night
+no sweating
+heat intolerance
+cold intolerance
+feeling cold all the time
+waking up tired
+unrefreshing sleep
+snoring
+gasping in sleep
+sleepwalking
+talking in sleep
+daytime sleepiness
+yawning
+heavy eyelids
+dark urine and pale stools
+foamy urine
+reduced urine
+no urine
+urgency to pee
+leaking urine
+incontinence
+bed wetting
+pain in the lower back and side
+abdominal swelling
+abdominal tenderness
+cramping after eating
+pain after eating
+nausea after eating
+fullness after eating little
+early fullness
+regurgitation
+sour taste
+salty taste
+sweet smelling breath
+fruity breath
+ammonia breath
+foul smelling stools
+greasy stools
+floating stools
+narrow stools
+straining
+hiccups that won't stop
+excessive yawning
+excessive blinking
+excessive drooling
+dry nose
+crusty nose
+nose sores
+loss of hearing in one ear
+ear fullness
+vertigo spells
+falls
+shuffling walk
+slow movements
+stiff walk
+dragging a foot
+foot drop
+weak grip
+dropping things
+trouble writing
+trouble reading
+word finding problems
+mumbling
+stuttering
+repeating yourself
+getting lost
+not recognising people
+personality change
+behaviour changes
+feeling confused
+sleep changes
+appetite changes
+weight changes
+unexplained weight gain
+bloated face
+moon face
+goitre|goiter
+bulging eyes
+staring eyes
+sunken cheeks
+pale lips
+grey lips
+cold nose
+blue fingers
+white fingers
+red hands
+burning hands
+itchy hands
+itchy feet
+cracked heels
+swollen toes
+red toe
+hot joint
+joint swelling
+joint stiffness in the morning
+creaking joints
+clicking joints
+locked joint
+giving way
+knee swelling
+can't walk
+can't stand
+can't bend
+can't lift your arm
+arm weakness
+leg weakness
+hand weakness
+cold legs
+leg swelling
+varicose veins
+bulging veins
+spider veins
+red streak up the arm
+throbbing finger
+pus filled spots
+yellow crust
+honey coloured crusts
+weeping blisters
+fluid filled blisters
+spots that crust over
+spots on hands and feet
+white spots in mouth
+grey spots
+slapped cheeks
+butterfly rash
+strawberry tongue
+sandpaper rash
+swollen fingers and toes
+peeling fingers
+peeling hands
+peeling feet
+cracked corners of the mouth
+mouth corners sore
+sore nostrils
+# (merged into sore ear)
+hot ears
+red ears
+chest rattle
+chest crackles
+coughing at night
+coughing after eating
+coughing when lying down
+whooping
+stridor
+grunting
+flaring nostrils
+blue around the mouth
+sucking in ribs
+high temperature|temperature
+blocked nose
+congestion
+tension headache
+throbbing headache
+pounding headache
+splitting headache
+sore eyes
+itchy eyes
+red eyes
+eye discharge
+blind spots
+loss of vision
+ear discharge
+popping ears
+fatigue
+exhaustion
+feeling sick
+shivering
+shaking
+night sweats
+low grade fever
+body aches
+muscle aches
+stomach cramps
+swollen glands
+burning throat
+lost voice|loss of voice
+coughing
+coughing up mucus
+green phlegm
+mucus
+snot
+sneezing fits
+breathlessness
+gasping for breath
+noisy breathing
+painful breathing
+crackling lungs
+racing heart
+fast heartbeat
+chest pressure
+tummy ache
+stomach pain
+indigestion
+rumbling stomach
+throwing up
+being sick
+projectile vomiting
+vomiting blood
+runny stomach
+pale stools
+black stools
+mucus in stool
+pain when pooing
+loss of thirst
+peeling lips
+sore mouth
+red tongue
+toothache pain
+loose teeth
+loss of smell
+change in taste
+food tastes funny
+not hungry
+itchy rash
+bumpy rash
+raised rash
+itchy spots
+yellow skin
+mottled skin
+cold skin
+sweaty skin
+sweaty palms
+dry patches
+scaly skin
+boils
+cysts
+pimples
+pustules
+crusting
+weeping skin
+droopy eyelid
+fluid retention
+pins and needles
+tingling
+numb toes
+burning feet
+unsteady on your feet
+stumbling
+falling over
+tremor
+jerking
+restless legs
+fidgeting
+can't sit still
+panic attacks
+crying
+tearfulness
+feeling grumpy
+feeling irritable
+being clingy
+feeling sorry for yourself
+feeling rotten
+feeling awful
+feeling run down
+run down
+off colour|off color
+washed out
+drained
+sluggish
+drowsiness
+can't sleep
+waking up sweaty
+feeling spaced out
+feeling foggy
+headache behind the eyes
+pressure behind the eyes
+toothache from sinuses
+earache from a cold
+sore glands
+sore armpits
+groin pain
+pelvic pain
+period pain
+heavy periods
+missed period
+cramps in your side
+stitch
+kidney pain
+flank pain
+burning when peeing
+cloudy urine
+smelly urine
+blood in urine
+wetting the bed
+peeing at night
+dark yellow pee
+thirst
+dry eyes and mouth
+small red dots
+petechiae
+slow clotting
+cuts that won't heal
+sores that won't heal
+infected cut
+red streaks
+hot to touch
+aching
+cramping pain
+pressure
+heaviness
+tightness
+stiff back
+stiff shoulders
+frozen shoulder
+can't move your neck
+wrist pain
+elbow pain
+ankle pain
+heel pain
+toe pain
+finger pain
+rib pain
+chest ache
+heart pain
+breathing pain
+stomach swelling
+distended belly
+tummy rumbling
+fainting spells
+passing out
+febrile seizure
+# (merged into twitchy eye)
+eye twitching
+squinting
+watery nose
+itchy throat and ears
+clicking ears
+feeling dizzy when standing
+spinning room
+sea sickness
+motion sickness
+travel sickness
+heat rash
+prickly heat
+mouth blisters
+tongue ulcer
+ulcers
+stye
+red throat
+chickenpox spots
+measles rash
+not feeding
+not drinking
+floppiness
+being floppy
+not waking up
+high pitched crying
+bulging soft spot
+sunken soft spot
+no tears
+no wet nappies
 # ---- more spellings for symptoms the list already has
 cough|a cough|coughs|bad cough|hacking cough|cof|caugh|coughing fits|coughing a lot
 fever|high fever|feverish|a temperature|running a temperature|high temp|hot forehead|temp|feaver|feeling hot|burning up
@@ -310,6 +937,401 @@ Pain in your side|side pain|pain in the side|stitch in your side
 Foot pain|sore feet|aching feet
 Aching bones|bone pain|bone ache|sore bones
 Losing interest in things|loss of interest|no motivation|not wanting to do anything|not wanting to get out of bed
+Anorexia
+Arthralgia
+Cephalalgia
+Epistaxis
+Hemoptysis|haemoptysis
+Hematemesis|haematemesis
+Hematuria|haematuria
+Melena|melaena
+Hematochezia
+Dysuria
+Polyuria
+Nocturia
+Oliguria
+Anuria
+Polydipsia
+Polyphagia
+Pyrexia
+Diaphoresis
+Syncope
+Presyncope
+Otalgia
+Otorrhea|otorrhoea
+Rhinorrhea|rhinorrhoea
+Phonophobia
+Diplopia
+Scotoma
+Nystagmus
+Ptosis
+Ageusia
+Dysgeusia
+Xerostomia
+Odynophagia
+Dyspepsia
+Tenesmus
+Steatorrhea
+Ascites
+Splenomegaly
+Hepatomegaly
+Lymphadenopathy
+Paresthesia|paraesthesia
+Hypoesthesia
+Hyperesthesia
+Allodynia
+Dysesthesia
+Myoclonus
+Fasciculations
+Spasticity
+Rigidity
+Bradykinesia
+Akathisia
+Dystonia
+Chorea
+Athetosis
+Asterixis
+Dysmetria
+Orthopnea
+Paroxysmal nocturnal dyspnea
+Tachypnea|tachypnoea
+Hyperventilation
+Hypoxia
+Apnea|apnoea
+Rales
+Rhonchi
+Pleuritic pain
+Angina
+Claudication
+Raynaud's|raynauds
+Purpura
+Ecchymosis
+Papules
+Vesicles
+Macules
+Nodules
+Plaques
+Desquamation
+Alopecia
+Hirsutism
+Gynecomastia
+Galactorrhea
+Amenorrhea
+Menorrhagia
+Dysmenorrhea
+Metrorrhagia
+Hypersomnia
+Somnolence
+Cachexia
+Enuresis
+Delusions
+Catatonia
+Mutism
+Amnesia
+Stupor
+Coma
+Aura
+Sciatica
+Lumbago
+Torticollis
+Trismus
+Glossitis
+Cheilitis
+Stomatitis
+Chemosis
+Epiphora
+Blepharospasm
+Night blindness|nyctalopia
+Dysphonia
+Aphonia
+Icterus
+Hyperhidrosis
+Hypothermia
+Excoriation
+Anasarca
+Heart murmur
+Orthostatic hypotension
+Arrhythmia
+Exercise intolerance
+Breathlessness on exertion
+Streaming nose
+Achy legs
+Feeling shaky|shakiness
+Jitters
+Lump in the neck
+Raw throat
+Can't eat|cant eat
+Feeling bloated
+Itchy bum
+Throbbing ear
+Black tongue
+Hairy tongue
+Burning eyes and nose
+Dull headache
+Gnawing pain
+Colicky pain
+Referred pain
+Nerve pain
+Upper back pain
+Tailbone pain
+Hand pain
+Hand numbness
+Swollen abdomen
+Ear popping
+Sore throat when swallowing
+Hoarse throat
+Night cough
+Smoker's cough
+Low pulse
+Feeling faint and sick
+Agitated
+Poor memory
+Daydreaming
+Grogginess
+Yawning a lot
+Hot sweats
+Feeling clammy
+Sore skin
+Tender skin
+Weals
+Lumps under the skin
+Swelling under the jaw
+Sore neck glands
+Weepy eyes
+Dry nose and lips
+Cracked nose
+Constant cough
+Spitting blood
+Bloody urine
+Dark poo
+Pale poo
+Runny poo
+Hard poo
+Urgency
+Leaking
+Painful peeing
+Stinging when peeing
+Burning pee
+Pee smells
+Achy back
+Achy all over
+Aching all over
+Feeling achy
+Tender glands
+Tender belly
+Tender ribs
+Sore ribs
+Sore hands
+Sore teeth
+Sore lips
+Sore eyes and head
+Weak arms
+Cold shivers
+Temperature spikes
+Lack of energy
+Burnout
+Feeling wiped out
+Feeling flat
+Hopelessness
+Worrying
+Feeling tense
+Feeling wired
+Can't settle
+Not yourself
+Sore groin
+Sore heel
+Sore ankle
+Sore wrist
+Sore elbow
+Sore calf
+Sore thigh
+Sore toe
+Sore finger
+Sore thumb
+Sore collarbone
+Sore sinuses
+Sore scalp
+Sore eyelids
+Swollen knees
+Swollen wrists
+Swollen calf
+Swollen arm
+Swollen lymph glands
+Swollen jaw
+Swollen nose
+Swollen ear
+Itchy arms
+Itchy legs
+Itchy back
+Itchy chest
+Itchy neck
+Itchy face
+Itchy groin
+Numb hands
+Numb feet
+Numb arm
+Numb leg
+Numb face
+Numb chin
+Numb cheek
+Numb foot
+Painful muscles
+Painful ears
+Painful bowel movements
+Painful periods
+Painful glands
+Painful gums
+Painful teeth
+Painful legs
+Painful feet
+Painful hands
+Painful back
+Painful neck
+Painful chest
+Painful stomach
+Painful skin
+Painful lump
+Painful rash
+Stiff fingers
+Stiff knees
+Stiff hips
+Stiff legs
+Weak voice
+Weak hands
+Weak knees
+Weak ankles
+Aching arms
+Aching back
+Aching neck
+Aching head
+Aching shoulders
+Aching hips
+Aching teeth
+Aching jaw
+Oral thrush
+Feeling terrible
+Feeling dreadful
+Feeling grotty
+Feeling crummy
+Feeling sick to your stomach
+Queasy stomach
+Churning stomach
+Butterflies in the stomach
+Gut pain
+Colic
+Spitting up
+Bringing up food
+Bile
+Vomiting bile
+Throwing up bile
+Coffee ground vomit
+Sore after eating
+Burning stomach
+Acid stomach
+Water brash
+Lump in the stomach
+Feeling hungry all the time
+Craving salt
+Craving ice|pica
+Losing weight fast
+Bald patches
+Itchy rash on the body
+Spots on the face
+Spots on the back
+Bumps on the tongue
+Swollen taste buds
+Mouth swelling
+Voice changes
+Deep voice
+Whispery voice
+Head cold feeling
+Pressure in the ears
+Ear blockage
+Ear wax build up
+Earache and fever
+Painful ear lobe
+Itchy eyelids
+Eye floaters
+Glare
+Squinting eyes
+Red eyelids
+Crusty eyelids
+Yellow discharge
+Green discharge
+Discharge
+Nasal discharge
+Thick mucus
+Clear mucus
+Yellow mucus
+Bloody mucus
+Bloody phlegm
+Rust coloured phlegm
+Frothy sputum
+Coughing up green
+Chest pain when coughing
+Rib pain when coughing
+Side pain when breathing
+Can't catch your breath
+Air hunger
+Feeling suffocated
+Feeling smothered
+Slow breathing
+Irregular breathing
+Breath holding
+Sighing a lot
+Heart pounding
+Heart skipping
+Chest flutters
+Neck pulse throbbing
+Throbbing temples
+Throbbing head
+Temple pain
+Forehead pain
+Scalp tenderness
+Head tenderness
+Trigger points
+Knots in muscles
+Muscle knots
+Growing pains
+Foot cramps
+Hand cramps
+Toe cramps
+Night cramps
+Restless arms
+Jumpy legs
+Twitchy muscles
+Eyelid twitching
+Lip twitching
+Shivering fits
+Feeling chilled
+Cold all over
+Hot all over
+Running a fever
+Spiking a fever
+Waking early
+Sleeping badly
+Tired all the time
+Constant tiredness
+Extreme tiredness
+Weariness
+Feeling heavy
+Sluggishness
+Slowness
+Slowed thinking
+Muddled thinking
+Feeling dazed
+Daze
+Feeling weird
+Feeling strange
+Feeling not right
+Feeling peaky
+Peakiness
+Looking grey
+Looking yellow
+Looking flushed
+Looking tired
+Heavy eyes
+Swollen under the eyes
 
 [drop]
 

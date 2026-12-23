@@ -6,13 +6,15 @@
 <script src="/e63334287a3deaa3/poopdle/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Poopdle</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/poopdle/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#04111f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
-<script src="/e63334287a3deaa3/stats.js" data-game="poopdle" defer></script>
+<script src="/e63334287a3deaa3/stats.js" data-game="poopdle" data-board-in="#lbHold" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="poopdle" data-name="Poopdle" data-after="#lbBtn" data-icon defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Poopdle: the daily word ladder to POOP. Same dark navy look, fonts, top bar, pills and modals as Deepword and the daily geography games. */
 :root{
@@ -41,6 +43,7 @@ button:disabled{opacity:.45;cursor:default}
 .ico{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:420px){#top h1 span{display:none}}
+@media (max-width:430px){#top:has(#gameShopBtn) #back{font-size:0;padding:8px 13px}#top:has(#gameShopBtn) #back::before{content:'‹';font-size:15px}}   /* room for the name beside the Shop button */
 @media (max-width:380px){#top h1{font-size:19px}}
 
 #game{position:fixed;left:0;right:0;bottom:0;top:var(--top);display:flex;flex-direction:column;padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px))}
@@ -86,7 +89,14 @@ button:disabled{opacity:.45;cursor:default}
 @keyframes pop{0%{transform:scale(.9);opacity:.4}100%{transform:none;opacity:1}}
 .tip{font:700 12px var(--f-u);color:var(--ink-3);text-align:center;margin-top:2px}
 .win .t{animation:bounce .6s ease-out both}
+.win .t:nth-child(2){animation-delay:.08s}.win .t:nth-child(3){animation-delay:.16s}.win .t:nth-child(4){animation-delay:.24s}
 @keyframes bounce{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:none}}
+.t{transition:background-color .15s,border-color .15s}
+.rw.cur .t.just{animation:tap .12s ease-out}
+@keyframes tap{0%{transform:scale(1.12)}100%{transform:none}}
+.rw.new .t:nth-child(2){animation-delay:.03s}.rw.new .t:nth-child(3){animation-delay:.06s}.rw.new .t:nth-child(4){animation-delay:.09s}
+.rw.new .t{animation-fill-mode:both}
+@media (prefers-reduced-motion:reduce){.t,.rw .tiles,#toast{animation:none!important;transition:none!important}}
 
 /* actions, end card, keyboard */
 .acts{display:flex;gap:6px;flex:none}
@@ -97,6 +107,7 @@ button:disabled{opacity:.45;cursor:default}
 .ghost:hover{background:rgba(255,255,255,.12)}
 .ghost.warn{border-color:rgba(255,122,89,.7);color:#ffc3b2}
 .hintline{flex:none;font:700 14px/1.35 var(--f-u);color:var(--sun);text-align:center;min-height:19px}
+.hintline[hidden]{display:none}
 .end{flex:none;background:var(--panel-3);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .end h2{margin:0;font:700 22px/1.15 var(--f-d)}
 .end h2.win{color:var(--green)}
@@ -122,7 +133,7 @@ button:disabled{opacity:.45;cursor:default}
   .end{padding:8px 12px;gap:5px}.end h2{font-size:19px}.end p{font-size:13px}
   .hintline{font-size:13px;min-height:17px}
 }
-@media (min-height:760px) and (min-width:900px){:root{--tile:64px}.rw .lab{font-size:11px}}
+@media (min-height:860px) and (min-width:900px){:root{--tile:64px}.rw .lab{font-size:11px}}
 @media (max-width:360px){:root{--tile:46px}.rw .lab,.rw .side{width:34px}}
 
 /* modals */
@@ -166,6 +177,7 @@ button:disabled{opacity:.45;cursor:default}
     <div class="kb" id="kb" hidden aria-hidden="true"></div>
   </section>
 </main>
+<div id="lbHold" hidden></div>
 <script src="/e63334287a3deaa3/poopdle/words.js"></script>
 <script src="/e63334287a3deaa3/poopdle/ladder.js"></script>
 <script>
@@ -248,6 +260,7 @@ const distKey = (over) => (over >= 5 ? '5' : String(over));
 const ICONS = {
   help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.6h.01"/></svg>',
   stats: '<svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
 };
 document.body.insertBefore(h('header', { id: 'top' }, [
@@ -255,8 +268,15 @@ document.body.insertBefore(h('header', { id: 'top' }, [
   h('h1', { html: NAME + ' 💩<span>word ladder</span>' }),
   h('span', { class: 'sp' }),
   h('button', { class: 'pill ico', id: 'helpBtn', 'aria-label': 'How to play', title: 'How to play', html: ICONS.help }),
+  h('button', { class: 'pill ico', id: 'lbBtn', 'aria-label': 'Leaderboard', title: 'Leaderboard', html: ICONS.trophy, hidden: '' }),
   h('button', { class: 'pill ico', id: 'statsBtn', 'aria-label': 'Statistics', title: 'Statistics', html: ICONS.stats })
 ]), document.body.firstChild);
+// The Leaderboard: stats.js puts its button in the hidden #lbHold (data-board-in), and the trophy in the top bar presses it,
+// so nothing is added under the keyboard or squeezed in beside the ladder with the phone sideways (as Sudoku does).
+const lbBtn = $('lbBtn');
+lbBtn.addEventListener('click', () => { const b = document.getElementById('brlb-open'); if (b) b.click(); });
+function lbReady() { lbBtn.hidden = !document.getElementById('brlb-open'); }
+document.addEventListener('DOMContentLoaded', lbReady); window.addEventListener('load', lbReady);
 const toastEl = h('div', { id: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(toastEl);
 let tT = 0;
 function toast(msg, ms) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => toastEl.classList.remove('on'), ms || 1800); }
@@ -351,7 +371,7 @@ if (touch) {
 // ------------------------------------------------------------------ game state
 // st: {mode, day, target, start, par, words (the ladder so far, start first), moves, log ('g' closer, 'y' no closer,
 //      'r' further or a dead end, 'u' undo), hints, cue ({pos, word} for the current word), done, win, t0, t1, any}
-let st = null, typed = '', giveArmed = 0, freeAny = !!store.get(SLUG + ':any', false);
+let st = null, typed = '', justTyped = false, giveArmed = 0, freeAny = !!store.get(SLUG + ':any', false);
 const D = () => L.from(st.target).all;
 function save() {
   if (!st) return;
@@ -399,7 +419,7 @@ function key(k) {
   if (!st || st.done || openModal) return;
   if (k === 'Enter') { submit(); return; }
   if (k === 'Backspace') { typed = typed.slice(0, -1); renderLadder(); return; }
-  if (/^[a-z]$/i.test(k) && typed.length < 4) { typed += k.toLowerCase(); renderLadder(); }
+  if (/^[a-z]$/i.test(k) && typed.length < 4) { typed += k.toLowerCase(); justTyped = true; renderLadder(); justTyped = false; }
 }
 function bad(msg) {
   toast(msg);
@@ -496,7 +516,7 @@ function renderLadder(animate) {
     const c = cur();
     const r = row(typed.padEnd(4, ' ').slice(0, 4).replace(/ /g, ''), {
       cls: 'cur', lab: String(ws.length),
-      tile: (k, ch) => (ch ? 'typed' + (ch !== c[k] ? ' diff' : '') : 'ghost') + (st.cue && st.cue.pos === k ? ' cue' : '')
+      tile: (k, ch) => (ch ? 'typed' + (ch !== c[k] ? ' diff' : '') + (justTyped && k === typed.length - 1 ? ' just' : '') : 'ghost') + (st.cue && st.cue.pos === k ? ' cue' : '')
     });
     // empty slots show the current word's letter faintly, so you can see what you're changing
     r.querySelectorAll('.t').forEach((t, k) => { if (!typed[k]) t.textContent = UP(c[k]); });
@@ -522,6 +542,7 @@ function render(animate) {
   info.innerHTML = TR('Moves <b>{m}</b> · Par <b>{p}</b>', { m: st.moves, p: st.par });
   renderLadder(animate);
   renderActs();
+  $('hintLine').hidden = st.done;
   if (st.done) setHintLine('');
   else if (st.cue && st.cue.at === st.words.length) setHintLine(st.cue.word ? 'Try ' + UP(st.cue.word) + ', then press Enter.' : 'Change letter ' + (st.cue.pos + 1) + ' (the ' + UP(cur()[st.cue.pos]) + ').');
   else setHintLine('');
@@ -531,7 +552,7 @@ function render(animate) {
     end.className = 'end';
     const over = st.moves - st.par;
     const p = L.path(st.start, st.target) || [];
-    const title = st.win ? (over === 0 ? (st.target === 'poop' ? 'Par! Perfectly pooped 💩' : 'Par! Perfect ladder') : over === 1 ? 'Made it, one over par' : 'Made it, ' + over + ' over par') : 'Better luck tomorrow';
+    const title = st.win ? (over === 0 ? 'Par! Perfect ladder' : over === 1 ? 'Made it, one over par' : 'Made it, ' + over + ' over par') : 'Better luck tomorrow';
     end.append(
       h('h2', { class: st.win ? 'win' : 'lose', text: st.mode === 'free' && !st.win ? 'Here\'s a way' : title }),
       h('p', { 'data-noi18n': '', html: st.win ? TR(st.moves === 1 ? 'You reached <b>{w}</b> in <b>{m}</b> move (par {p})' : 'You reached <b>{w}</b> in <b>{m}</b> moves (par {p})', { w: UP(st.target), m: st.moves, p: st.par }) + (st.hints ? TR(st.hints > 1 ? ' with {n} hints' : ' with {n} hint', { n: st.hints }) : '') + '.' : TR('A shortest ladder from {w} has {p} steps:', { w: UP(st.start), p: st.par }) }),

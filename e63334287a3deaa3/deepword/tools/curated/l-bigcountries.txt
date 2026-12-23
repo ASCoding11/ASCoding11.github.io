@@ -86,6 +86,17 @@ south sudan
 # Norway is 385,000 square km with Svalbard and Jan Mayen (the usual figure), which puts it above Japan and
 # Germany; they count, so it has to.
 Norway|norge|noruega|kingdom of norway
+# batch 16: the next countries over 300,000 square km, just below Germany (Congo 342k, Finland 338k, Vietnam 331k,
+# Malaysia 330k, Ivory Coast 322k, Poland 313k, Oman 310k, Italy 301k, the Philippines 300k): still in the top 75.
+Republic of the Congo|congo-brazzaville|congo brazzaville|republic of congo|congo republic
+Finland|suomi
+Vietnam|viet nam
+Malaysia
+Ivory Coast|cote d'ivoire|cote divoire
+Poland|polska
+Oman
+Italy|italia
+Philippines|the philippines
 # Other names people type.
 united states|states|us of a|us of america|murica|merica|estados unidos|eeuu|ee uu
 russia|rossiya|russland

@@ -138,6 +138,7 @@ bedfordshire clanger
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 croissant|butter croissant|plain croissant|croissants au beurre|gipfeli|kruvasan|crescent pastry|ham and cheese croissant|croissant au jambon|chocolate filled croissant|cuernito|croisont|crossaint|croissaint
 donut|glazed donut|glazed doughnut|ring donut|ring doughnut|krispy kreme|sprinkle donut|chocolate donut|sugar donut|old fashioned donut|cake donut|dunkin donut|powdered donut|doughnuts and donuts|dona|apple cider donut|cider donut|chocolate glazed donut|frosted donut|ponchik|ponchiki|gogosi|maple donut
@@ -197,7 +198,7 @@ iced bun|iced buns|iced fingers|finger buns|london bun|swiss bun|sticky finger b
 yum yum|yumyum|yumyums|yum yum doughnut
 spanakopita|spanakopitas|spanikopita|spanokopita|spinach and feta pie|spinach feta pie|spanakopitakia|spinach triangles
 tiropita|tyropita|tiropitakia|tiropites|cheese triangles
-burek|bourek|boureka|bourekas|borek pastry|boreks|burekas|meat burek|cheese burek|pita bosnian
+burek|bourek|boureka|bourekas|borek pastry|boreks|meat burek|cheese burek|pita bosnian
 jamaican patty|jamaican patties|jamaican beef patty|beef patties|jamaican pattie|chicken patty jamaican|haitian patty|pate haitien|haitian pate
 concha|conchas|mexican sweet bread|pan dulce mexicano|concha bread
 mooncake|mooncakes|yue bing|moon cakes chinese|snow skin mooncake
@@ -693,3 +694,1041 @@ Savory pastry|savoury pastry|cheese pastry|meat pastry|spinach pastry|ham and ch
 Fruit pastry|fruit pastries|apple pastry|cherry pastry|berry pastry|jam pastry|jam puff
 Nutella pastry|nutella puff|chocolate puff
 Custard pie|custard pies|egg custard pie|coconut custard pie|buttermilk pie|chess pie|sugar cream pie indiana
+Chicken pot pie
+Shepherd's pie
+Cornish pasty
+Bacon turnover
+Cheese twist
+Cinnamon twist
+Chocolate twist
+Cherry danish
+Prune danish
+Almond danish
+Chocolate croissant
+Pain au lait
+Pain aux amandes
+Chausson
+Cream puff
+Choux bun
+Craquelin
+Profiteroles au chocolat
+Gateau St Honore
+Tarte au citron
+Tarte aux framboises
+Galette des rois
+Bichon au citron
+Pain viennois
+Chocolatine
+Bostock
+Choquette
+Tourte
+Chausson aux poires
+Duchesse
+Divorce
+Polonaise
+Conversation
+Apple strudel
+Krautstrudel
+Millirahmstrudel
+Krapfen
+Kipferl
+Vanillekipferl
+Plunderteig
+Bienenstich
+Florentiner
+Bethmannchen
+Eberswalder spritzkuchen
+Prasselkuchen
+Croissant aux framboises
+Mohnkuchen
+Danish pastry
+Kringel
+Birthday kringle
+Saffron bun|lussekatt
+Cinnamon swirl
+Prinsesstarta
+Napoleonbakelse
+Wienerbrod pinwheel
+Karelian pie
+Runeberg torte|runebergintorttu
+Berlinermunkki
+Pasty bun
+Joulutorttu star
+Appelbol
+Speculaasbrokken
+Gevulde speculaas
+Banketstaaf
+Olykoek
+Pao de Deus
+Pastel de nata de Belem
+Bolo de arroz
+Croissant brioche
+Caña de crema
+Bartolillo
+Pantxineta
+Tarta de Santiago
+Pastel cordobes
+Flaó
+Santa Rosa
+Zeppola di San Giuseppe
+Pasticcini
+Diplomatico
+Bomba
+Frittella
+Ventaglio
+Cannoncini
+Treccia
+Sfogliatina
+Strudel di mele
+Bocconotto
+Pardula
+Cuddura
+Buccellato
+Pignolata
+Crema catalana tart
+Chocolate eclair
+Coffee danish
+Cinnamon bun
+Pecan roll
+Honey bun
+Jelly donut
+Boston cream donut
+French cruller
+Maple bar
+Bavarian cream donut
+Cream stick
+Toaster strudel
+Pie pop
+Kouign amann muffin
+Cruffin
+Cruff
+Brownie croissant
+Sourdough croissant
+Bostock brioche
+Pumpkin danish
+Pastry puff
+Cheese straws
+Chicken bake
+Mince and onion pie
+Pork and apple roll
+Vanilla slice
+Custard slice
+Maid of honour
+Cumberland rum nicky
+Jam tart
+Butterscotch tart
+Belgian slice
+Fudge doughnut
+Sugar doughnut
+Iced finger
+Lattice pie
+Fruit tart
+Custard tart
+Egg tart
+Pao doce
+Pastel de choclo
+Pastel de queso
+Pastel de pollo
+Empanada tucumana
+Empanada mendocina
+Cañoncito de dulce de leche
+Pastafrola|pasta frola
+Sacramento
+Bizcochito
+Chilenitos
+Sopaipilla pasada
+Alfajor de maicena
+Pastel de yuca
+Pastelito de carne
+Pan de jamon
+Mallorca bun
+Cuerno
+Marranito|puerquito
+Oreja mexicana
+Empanada de calabaza
+Beso
+Bigote
+Novia
+Garibaldi
+Gorditas de nata
+Pan dulce
+Bunuelos de rodilla
+Turrón de doña pepa
+Alfajor de penca
+Kolach
+Oponki
+Napoleonka krakowska
+Szarlotka
+Babka drozdzowa
+Kremesnita
+Burek sa mesom
+Baklava sarma
+Strukli
+Bureka|burekas
+Rugelach chocolate
+Hamantash
+Babka chocolate
+Knafeh
+Kanafeh nabulsieh
+Sambusa
+Lahm bi ajeen
+Borek
+Su borek
+Pogaca peynirli
+Fistik dolama
+Havuc dilim
+Sarigi burma
+Trilece
+Simit pogaca
+Paçanga boregi
+Nazook armenian
+Shekerbura azeri
+Qutab
+Samsa uzbek
+Pirog
+Ushki
+Vertuta
+Kiflik
+Indiáner
+Linzer
+Buchta
+Rakvička
+Laskonka
+Indianek
+Šáteček|satecek
+Štrúdla
+Mahua twist
+Egg tart hong kong
+Husband cake
+Lotus seed paste bun
+Ham and egg bun
+Taro puff
+Wu gok
+Flaky egg tart
+Lo po beng
+Sun cake taiwanese
+Taro cake pastry
+Shanghai mooncake
+Cantonese mooncake
+Suzhou mooncake
+Egg yolk crisp
+Uguisu pan
+Jam pan
+An butter
+Mont blanc
+Hokkaido cheese tart
+BAKE cheese tart
+Maejakgwa
+Curry puff
+Roti john
+Roti boy
+Mexican bun
+Ensaymada filipina
+Inipit
+Buko tart
+Empanada ilocos
+Egg pie filipino
+Martabak manis
+Pyaaz kachori
+Patti samosa
+Puff pastry samosa
+Veg puff
+Mawa kachori
+Elephant ear
+Palmier biscuit
+Koloocheh
+Qottab yazdi
+Baghlava
+Koolooche
+Chebakia moroccan
+M'hencha|snake pastry
+Briouat with almonds
+Pastilla au poulet
+Dziriate
+Kahk
+Goulash egyptian
+Mandazi swahili
+Kaimati
+Buns nigerian
+Meat pie
+Sausage roll nigerian
+Vetkoek mince
+Vanilla slice australian
+Custard tart australian
+Matchstick|cream matchstick
+Jam doughnut
+Finger bun
+Pasty australian
+Sausage roll australian
+Mince pie australian
+Cheese and bacon roll
+Steak pie
+Peppersteak pie
+Butter chicken pie
+Mussel pie
+Louise slice
+Neenish
+Fruit mince pie
+Pinwheel scone
+Date scone
+Pumpkin scone
+Butter tart canadian
+Nanaimo
+Dutchie
+Babka cinnamon
+Danish ring
+Bear paw
+Kolache sausage
+Sopapilla cheesecake
+Beignets
+Calas
+Zeppoles
+Haupia pie
+Guava cheese danish
+Empanada argentina
+Pastel brasileiro
+Coxinha de frango
+Enroladinho
+Torta de limao
+Pastel de queijo brasileiro
+Carolina
+Bola de berlim portuguesa
+Palmier portuguese
+Travesseiro de Sintra
+Pastel de Chaves
+Croissant brioche portugues
+Merendeira
+Folar
+Empada de galinha
+Pastel de massa tenra
+Chamuça
+Peach cobbler
+Apple crumble pie
+Banoffee pie
+Fig tart
+Mixed berry pie
+Strawberry rhubarb pie
+Sweet potato pie
+Shoofly pie
+Boston cream pie
+Mississippi mud pie
+French silk pie
+Coconut cream pie
+Banana cream pie
+Chocolate cream pie
+Lemon bar
+Pear danish
+Cream cheese croissant
+Spinach and feta pastry
+Spanakopita triangle
+Feta parcel
+Empanada de queso
+Spinach puff
+Gruyere puff
+Cheese danish braid
+Danish braid
+Blueberry croissant
+Raspberry croissant
+Matcha croissant
+Ube croissant
+Bacon croissant
+Croissant aux epinards
+Croissant au fromage
+Spinach croissant
+Hazelnut croissant
+Nutella croissant
+Cinnamon danish
+Peach danish
+Pecan pinwheel
+Choux au craquelin
+Salted caramel eclair
+Vanilla eclair
+Strawberry eclair
+Pistachio eclair
+Raspberry eclair
+Lemon eclair
+Caramel eclair
+Matcha eclair
+Hazelnut eclair
+Passion fruit eclair
+Mango eclair
+Rose eclair
+Mocha eclair
+Praline eclair
+Chestnut eclair
+Blueberry eclair
+Banana eclair
+Mint eclair
+Orange eclair
+Apple danish
+Chocolate danish
+Raisin danish
+Plum danish
+Rhubarb danish
+Mixed berry danish
+Cardamom danish
+Pumpkin cream cheese danish
+Pistachio danish
+Strawberry croissant
+Cherry croissant
+Apricot croissant
+Apple croissant
+Cinnamon croissant
+Maple croissant
+Pumpkin croissant
+Red bean croissant
+Mushroom croissant
+Egg and bacon croissant
+Turkey croissant
+Smoked salmon croissant
+Black sesame croissant
+Coconut croissant
+Mango croissant
+Lemon curd croissant
+Praline croissant
+Caramel croissant
+Honey croissant
+Rainbow croissant
+Charcoal croissant
+Whole wheat croissant
+Vegan croissant
+Ham croissant
+Cheese and tomato croissant
+Chicken croissant
+Tuna croissant
+Spinach and cheese croissant
+Pesto croissant
+Biscoff croissant
+Cookies and cream croissant
+Dulce de leche croissant
+Taro croissant
+Pandan croissant
+Sugar croissant
+Croque monsieur croissant
+Pear turnover
+Mixed berry turnover
+Apricot turnover
+Rhubarb turnover
+Lemon turnover
+Pumpkin turnover
+Cheese turnover
+Chicken turnover
+Beef turnover
+Spinach turnover
+Mushroom turnover
+Guava turnover
+Pineapple turnover
+Mango turnover
+Cherry tart
+Key lime tart
+Passion fruit tart
+Pistachio tart
+Onion tart
+Tomato tart
+Leek tart
+Cheese tart
+Mushroom tart
+Banana tart
+Blackberry tart
+Gooseberry tart
+Mince tart
+Pecan pie tart
+Sweet potato tart
+Pumpkin tart
+Bakewell cherry tart
+Walnut tart
+Hazelnut tart
+Nectarine tart
+Mango tart
+Grape tart
+Kiwi tart
+Orange tart
+Yuzu tart
+Matcha tart
+Salted caramel tart
+Chocolate ganache tart
+Creme brulee tart
+Asparagus tart
+Goat cheese tart
+Ricotta tart
+Fish pie
+Mince beef and onion pie
+Strawberry pie
+Blackberry pie
+Raspberry pie
+Gooseberry pie
+Plum pie
+Apricot pie
+Pear pie
+Bean pie
+Lamb pie
+Potato pie
+Chicken and leek pie
+Vegetable pie
+Mushroom pie
+Turkey pie
+Ham and egg pie
+Rabbit pie
+Venison pie
+Beef and onion pie
+Chocolate pie
+Coconut pie
+Lemon pie
+Lime pie
+Grape pie
+Elderberry pie
+Huckleberry pie
+Marionberry pie
+Boysenberry pie
+Cranberry pie
+Mulberry pie
+Sour cherry pie
+Raisin pie
+Walnut pie
+Peanut butter pie
+Oatmeal pie
+Lemon poppy seed muffin
+Corn muffin
+Double chocolate muffin
+Apple cinnamon muffin
+Pumpkin muffin
+Raspberry muffin
+Carrot muffin
+Oatmeal muffin
+Cranberry orange muffin
+Banana nut muffin
+Strawberry muffin
+Coffee cake muffin
+Morning glory muffin
+Zucchini muffin
+Cheese muffin
+Savory muffin
+Cherry scone
+Cranberry scone
+Chocolate chip scone
+Lemon scone
+Cinnamon scone
+Treacle scone
+Raspberry scone
+Orange scone
+Apple scone
+Maple scone
+Strawberry scone
+Ginger scone
+Lavender scone
+Bacon and cheese scone
+Herb scone
+Chocolate doughnut
+Powdered doughnut
+Sprinkle doughnut
+Old fashioned doughnut
+Cake doughnut
+Apple cider doughnut
+Sour cream doughnut
+Honey dip doughnut
+Coconut doughnut
+Strawberry doughnut
+Blueberry doughnut
+Red velvet doughnut
+Cinnamon sugar doughnut
+Twist doughnut
+Raised doughnut
+Yeast doughnut
+Mochi doughnut
+Crumb doughnut
+Chocolate frosted doughnut
+Maple doughnut
+Glazed twist doughnut
+Lemon doughnut
+Pumpkin doughnut
+Bavarian doughnut
+Bacon maple doughnut
+Pink frosted doughnut
+Cheese puff
+Mushroom puff
+Sardine puff
+Sausage puff
+Beef puff
+Cheese strudel
+Plum strudel
+Nut strudel
+Pumpkin strudel
+Apricot strudel
+Spinach strudel
+Sour cherry strudel
+Raspberry strudel
+Blueberry strudel
+Berry strudel
+Peach strudel
+Pineapple strudel
+Vegetable strudel
+Meat strudel
+Potato strudel
+Mushroom strudel
+Chicken pasty
+Lamb and mint pasty
+Corned beef pasty
+Chicken and mushroom pasty
+Breakfast pasty
+Pork and apple pasty
+Beef and potato pasty
+Spinach empanada
+Tuna empanada
+Apple empanada
+Guava empanada
+Sweet potato empanada
+Corn empanada
+Ham and cheese empanada
+Mushroom empanada
+Shrimp empanada
+Pork empanada
+Pineapple empanada
+Cheese empanada
+Chorizo empanada
+Potato empanada
+Black bean empanada
+Chicken samosa
+Lamb samosa
+Sweet samosa
+Paneer samosa
+Potato samosa
+Chocolate samosa
+Onion samosa
+Beef samosa
+Chocolate baklava
+Hazelnut baklava
+Almond baklava
+Cashew baklava
+Chocolate chip cannoli
+Pistachio cannoli
+Ricotta cannoli
+Chocolate cannoli
+Lemon cannoli
+Cream cheese cinnamon roll
+Pecan cinnamon roll
+Raspberry cinnamon roll
+Orange cinnamon roll
+Apple cinnamon roll
+Pumpkin cinnamon roll
+Caramel cinnamon roll
+Vegan cinnamon roll
+Mini cinnamon roll
+Giant cinnamon roll
+Chocolate churro
+Dulce de leche churro
+Nutella churro
+Cream filled churro
+Chicken and mushroom slice
+Bacon and cheese slice
+Victoria slice
+Jam slice
+Coconut slice
+Caramel slice
+Neapolitan slice
+Mince slice
+Cheese and ham roll
+Chicken roll
+Beef roll
+Vegetable roll
+Pork and fennel roll
+Apple roll
+Lamb roll
+Steak roll
+Pizza roll
+Pepperoni roll
+Chocolate palmier
+Cinnamon palmier
+Cheese palmier
+Pesto palmier
+Parmesan palmier
+Cherry kolache
+Apricot kolache
+Poppy seed kolache
+Cream cheese kolache
+Prune kolache
+Peach kolache
+Blueberry kolache
+Strawberry kolache
+Pineapple kolache
+Cottage cheese kolache
+Peach hand pie
+Blueberry hand pie
+Strawberry hand pie
+Chicken hand pie
+Beef hand pie
+Sweet potato hand pie
+Pumpkin hand pie
+Pear hand pie
+Pastizzi
+Qassatat
+Pastelito de guayaba
+Pastelito de queso
+Kalacs
+Nussschnecke
+Tarte alsacienne
+Tarte au fromage
+Chou chantilly
+Carolines
+Pont-Neuf|pont neuf
+Merveilleux
+Pastis landais
+Fouace
+Coventry godcake
+Veal and ham pie
+Raised pie
+Scuffin
+Fried apple pie
+Cangrejito
+Bolas de fraile
+Panuelitos
+Bizcochitos de grasa
+Kuchen
+Pastelitos de hojaldre
+Masitas
+Bombas de crema
+Phoenix cake
+Beh teh saw
+Xian bing
+Su bing
+Huang qiao shao bing
+Shanghai flaky pastry
+Lotus mooncake
+Spanish bread
+Empanaditas
+Pheni
+Puff samosa
+Mafroukeh
+Halawet el jibn
+Bobotie pie
+Ghanaian meat pie
+Mlawi
+Msemen
+Rghaif
+Bulochka
+Plyushka
+Penovani khachapuri
+Kubdari
+Achma
+Lobiani
+Shor gogal
+Vaniljebolle
+Napoleonskake
+Pita sa jabukama
+Tikvenica
+Milinki
+Byrek
+Lakror
+Pastel de frango
+Pastel de palmito
+Quindim tart
+Bolinho
+Zaatar croissant
+Halloumi pastry
+Cheese borek
+Spinach borek
+Meat borek
+Potato borek
+Kiymali borek
+Danish twist
+Butter horn
+Horn pastry
+Cream puff swan
+Craquelin choux
+Gateau Paris-Brest
+Pithivier galette
+Jalousie
+Quiche florentine
+Mushroom quiche
+Broccoli quiche
+Crab quiche
+Salmon quiche
+Leek quiche
+Egg and bacon quiche
+Cheese and onion quiche
+Tomato quiche
+Pear frangipane tart
+Esterhazy slice
+Kremsnita samoborska
+Cremeschnitte Swiss
+Schneeballen
+Salzstangerl
+Kardinalschnitte
+Punschkrapfen
+Linzer schnitte
+Bee sting cake
+Florentine slice
+Tarte au sucre brune
+Butter tart square
+beaver tail|Beavertail pastry
+Queue de castor
+Tarte au sirop d'erable|maple syrup tart
+Cipaille
+Pate a la viande
+Pain au fromage
+Chausson au fromage
+Bretzel pastry
+Pretzel danish
+Cronut glazed
+Dutch cruller
+Bavarian cream puff
+Mille-feuille aux fraises
+Napoleon slice
+Puff pastry heart
+palmier|Elephant ears pastry
+palmier|Pigs ears pastry
+Ox tongue pastry
+Phoenix roll
+Shortcake pastry
+Sesame pastry
+Red bean pastry
+Lotus paste pastry
+Black sesame puff
+Tuna bun
+cream horn|Cream horn pastry
+Coronet
+Choco roll
+Chocolate horn
+Chocolate strudel
+Chocolate turnover
+Chocolate cream horn
+Chocolate pinwheel
+Cheese babka
+Apple strudel slice
+Apple roses|Apple rose pastry
+Peach galette
+Plum galette
+Berry galette
+Pear galette
+Tomato galette
+Mushroom galette
+Fruit slice
+Fruit strudel
+Fruit puff
+Fruit crumble tart
+Berry danish
+Berry turnover
+Berry puff
+Berry hand pie
+Berry croissant
+danish|Lemon danish pastry
+Lemon pastry
+Lemon puff
+Lemon croissant
+Orange danish
+Orange twist
+Orange pastry
+danish|Raspberry danish pastry
+Raspberry twist
+Raspberry pastry
+Strawberry puff
+Cherry puff
+cherry strudel|Cherry strudel pastry
+Blueberry pastry
+Blueberry puff
+danish|Blueberry danish pastry
+Peach pastry
+Mango pastry
+Coconut pastry
+Almond pastry
+Almond puff
+Almond twist
+Almond horn
+Almond slice
+Hazelnut pastry
+Pistachio pastry
+Pistachio twist
+Pecan pastry
+Maple danish
+Maple pastry
+Maple twist
+Caramel pastry
+Caramel danish
+Toffee pastry
+Nutella pastry puff
+Cheese puff|Cheese puff pastry
+Ham and cheese puff
+Chicken pastry
+Beef pastry
+Sausage pastry
+Mushroom pastry
+Vegetable pastry
+Potato pastry
+Curry pastry
+Tuna pastry
+Salmon pastry
+Egg pastry
+Bacon pastry
+Breakfast pastry
+Savory danish
+Savory croissant
+Savory puff
+Savory tart
+Savory pie
+Sweet tart
+Danish bun
+Danish plait
+Danish wreath
+Stollen
+Cantonese egg tart
+Shortcrust egg tart
+Ginger milk egg tart
+Bird's nest egg tart
+Chocolate egg tart
+Matcha egg tart
+Taro egg tart
+Durian egg tart
+Five nut mooncake
+Red bean mooncake
+Salted egg yolk mooncake
+Durian mooncake
+Ice cream mooncake
+Taro mooncake
+Black sesame mooncake
+Green tea mooncake
+Pineapple mooncake
+Custard mooncake
+Lava mooncake
+Mung bean mooncake
+Ham mooncake
+Lemon blueberry muffin
+Chocolate banana muffin
+Peanut butter muffin
+Sweet potato muffin
+Cherry muffin
+Peach muffin
+Apple crumb muffin
+Triple berry muffin
+White chocolate raspberry muffin
+Coconut muffin
+Matcha muffin
+Mocha muffin
+Pistachio muffin
+Gingerbread muffin
+Eggnog muffin
+Rhubarb muffin
+Cinnamon muffin
+Poppy seed muffin
+Fig muffin
+Date muffin
+Cheddar chive scone
+Rosemary scone
+Matcha scone
+Earl grey scone
+White chocolate raspberry scone
+Oat scone
+Coconut scone
+Pecan scone
+Chocolate scone
+Peach scone
+Cherry almond scone
+Lemon blueberry scone
+Cinnamon raisin scone
+Ham and cheese scone
+Sun dried tomato scone
+Matcha doughnut
+Ube doughnut
+Churro doughnut
+Nutella doughnut
+Cookies and cream doughnut
+Lemon meringue doughnut
+Salted caramel doughnut
+Pistachio doughnut
+Creme brulee doughnut
+Tres leches doughnut
+Original glazed doughnut
+Banana doughnut
+Peanut butter doughnut
+Raspberry doughnut
+Cherry doughnut
+Vanilla doughnut
+Caramel doughnut
+Coffee doughnut
+Chocolate glazed doughnut
+Biscoff doughnut
+Cherry pie doughnut
+Crumb cake doughnut
+Funfetti doughnut
+Rose doughnut
+Earl grey doughnut
+Brown butter doughnut
+Honey doughnut
+Honey glazed doughnut
+Prune tart
+Quince tart
+Persimmon tart
+Lychee tart
+Chestnut tart
+Honey tart
+Maple tart
+Lemon lime tart
+Grapefruit tart
+Pomegranate tart
+Cranberry tart
+Date tart
+Rose tart
+Lavender tart
+Earl grey tart
+Coffee tart
+Mocha tart
+Peanut butter tart
+Nutella tart
+Brie tart
+Feta tart
+Caramelised onion tart
+Spinach tart
+Pea tart
+Courgette tart
+Ratatouille tart
+Smoked salmon tart
+Bacon tart
+Crab tart
+Prawn tart
+Pear and almond tart
+Apple and blackberry tart
+Plum and almond tart
+Cherry bear claw
+Apple bear claw
+Chocolate bear claw
+Cinnamon bear claw
+Raspberry bear claw
+Strawberry cream horn
+Vanilla cream horn
+Lemon cream horn
+Coffee cream horn
+Fig pie
+Persimmon pie
+Quince pie
+Mango pie
+Pineapple pie
+Banana pie
+Guava pie
+Passion fruit pie
+Tomato pie
+Spinach pie
+Onion pie
+Leek pie
+Fish and potato pie
+Salmon pie
+Tuna pie
+Crab pie
+Lobster pie
+Shrimp pie
+Duck pie
+Pheasant pie
+Goose pie
+Kangaroo pie
+Goat pie
+Chickpea pie
+Lentil pie
+Macaroni pie
+Breakfast pie
+Sausage pie
+Chocolate kouign amann
+Raspberry kouign amann
+Pistachio kouign amann
+Apple kouign amann
+Matcha kouign amann
+Caramel kouign amann
+Lemon kouign amann
+pain au Chocolat aux noisettes
+pain au Citron

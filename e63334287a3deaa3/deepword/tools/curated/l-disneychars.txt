@@ -274,6 +274,8 @@ morph
 # Nothing to write: every hand-written answer of weight 3 or more is famous enough to stay on the said list.
 
 [add]
+# plural spellings that belong to the singular answer
+si|sis
 # ---- more spellings and short names for answers the list already has
 mickey mouse|mickey|micky mouse|mickie mouse|sorcerer mickey|steamboat willie
 minnie mouse|minnie|mini mouse|minny mouse
@@ -489,13 +491,13 @@ Three Little Pigs|the three little pigs
 Big Bad Wolf|the big bad wolf|zeke wolf
 Practical Pig
 Fiddler Pig
-Fifer Pig
+Fifer Pig|fifer
 Ugly Duckling|the ugly duckling
 Max Hare
 Ferdinand the Bull|ferdinand
 Pecos Bill
 Paul Bunyan
-Ichabod Crane|ichabod
+Ichabod Crane|ichabod|crane
 Headless Horseman|the headless horseman
 Mr. Toad|mr toad|j thaddeus toad|toad
 Bongo|bongo the bear
@@ -516,8 +518,8 @@ Toodles
 Prince Florian|the prince|florian
 Gideon the Cat|gideon
 Cleo|cleo the goldfish
-Mrs. Jumbo|mrs jumbo|dumbos mother|dumbos mom
-Casey Junior|casey jr
+Mrs. Jumbo|mrs jumbo|dumbos mother|dumbos mom|jumbo
+Casey Junior|casey jr|casey
 Ringmaster|the ringmaster
 Friend Owl
 Bambi's Mother|bambis mom
@@ -551,7 +553,7 @@ Sir Kay|kay
 Bert|bert the chimney sweep
 Jane Banks
 Michael Banks
-Mr. Banks|mr banks|george banks
+Mr. Banks|mr banks|george banks|banks
 Mrs. Banks|mrs banks|winifred banks
 Uncle Albert
 Bird Woman|the bird woman
@@ -568,10 +570,10 @@ Napoleon
 Lafayette
 Abigail Gabble
 Amelia Gabble
-Uncle Waldo
+Uncle Waldo|waldo
 Sheriff of Nottingham|the sheriff of nottingham
 Alan-a-Dale|allan a dale|the rooster
-Lady Kluck
+Lady Kluck|kluck
 Skippy|skippy rabbit
 Trigger
 Nutsy
@@ -616,7 +618,7 @@ Fuli
 Beshte
 Ono
 Janja
-John Rolfe
+John Rolfe|rolfe
 Madellaine
 Hera
 Hermes
@@ -642,7 +644,7 @@ Helga Sinclair|helga
 Audrey Ramirez
 Vinny Santorini|vinny
 Mole|moliere|gaetan moliere
-Dr. Sweet|dr sweet|joshua sweet
+Dr. Sweet|dr sweet|joshua sweet|sweet
 Mrs. Packard|mrs packard|wilhelmina packard
 Preston Whitmore|whitmore
 Pudge the Fish|pudge
@@ -663,7 +665,7 @@ Eudora
 Evangeline
 Ulf
 Varian
-Lance Strongbow
+Lance Strongbow|lance
 # ---- 2012 to now
 Cy-Bug|cybug|cy bugs
 J.P. Spamley|spamley
@@ -720,7 +722,7 @@ Blaze
 # ---- live-action films
 Jack Sparrow|captain jack sparrow|jack sparow
 Will Turner|william turner
-Elizabeth Swann|elizabeth swan
+Elizabeth Swann|elizabeth swan|swann
 Captain Barbossa|barbossa|hector barbossa
 Davy Jones
 Mr. Gibbs|gibbs|joshamee gibbs
@@ -762,24 +764,24 @@ Rinzler
 Ares
 # ---- Disney Channel and Disney television
 Troy Bolton|troy
-Gabriella Montez|gabriella
+Gabriella Montez|gabriella|montez
 Sharpay Evans|sharpay
 Ryan Evans
 Chad Danforth|chad
-Taylor McKessie
+Taylor McKessie|mckessie
 Mal
 Evie
 Carlos|carlos de vil
 Jay
 Uma
-Harry Hook
+Harry Hook|harry
 King Ben
 Audrey
 Zed
 Addison
 Mitchie Torres|mitchie
 Marnie Piper|marnie
-Aggie Cromwell
+Aggie Cromwell|aggie
 Lilly Truscott|lilly
 Gordo
 Raven Baxter|raven
@@ -793,13 +795,13 @@ Alex Russo|alex
 Justin Russo
 Max Russo
 Harper Finkle
-Teddy Duncan
+Teddy Duncan|teddy
 Austin Moon
 Liv Rooney
 Maddie Rooney
 Riley Matthews
 Maya Hart
-Sonny Munroe
+Sonny Munroe|sonny|munroe
 Louis Stevens
 Luz Noceda|luz
 Eda Clawthorne|eda|eda the owl lady|the owl lady
@@ -820,7 +822,7 @@ Sofia the First|sofia|princess sofia
 Princess Amber|amber
 Clover
 Cedric the Sorcerer|cedric
-Doc McStuffins|dottie mcstuffins
+Doc McStuffins|dottie mcstuffins|mcstuffins
 Lambie
 Stuffy
 Hallie
@@ -834,7 +836,7 @@ Demona
 Brooklyn
 Lexington
 Broadway
-Elisa Maza
+Elisa Maza|elisa|maza
 David Xanatos|xanatos
 Spinelli|ashley spinelli
 Vince LaSalle|vince
@@ -865,6 +867,1454 @@ Axel|lea
 Xehanort|master xehanort
 Aqua
 Ventus|ven
+mudka
+melvin
+morkubine porcupine
+mildred
+marina del rey
+freckles
+doli
+orddu
+orwen
+orgoch
+dallben
+mr spell
+mrs davis
+buttercup
+chatter telephone
+big baby
+chunk
+twitch
+sparks
+lenny
+etch
+rocky gibraltar|rocky
+benson
+harmony
+peas in a pod
+little green men|aliens|the claw aliens
+needleman
+smitty
+george sanderson
+ms flint|flint
+terri and terry
+archie the scare pig|archie
+chum
+sheldon
+dr sherman
+minny
+mama topolino
+miles axlerod|miles
+grem
+acer
+smokey
+miss fritter
+natalie certain
+river scott|river
+louise nash
+junior moon
+kevin
+ellie
+mordu|mor'du
+maudie
+young macguffin|macguffin
+lord macguffin
+lord macintosh|macintosh
+lord dingwall
+wee dingwall
+angus
+riley
+nostalgia
+bloofy
+pouchy
+lance slashblade
+val ortiz
+bree
+coach roberts
+poppa
+momma
+libby
+nash
+ramsey
+thunderclap
+forrest woodbush
+earl
+ernesto de la cruz|ernesto
+mama imelda|imelda
+dante
+pepita
+tia victoria
+chicharron
+frida kahlo|frida
+corey the manticore|corey|manticore
+colt bronco
+moonwind
+terry
+jerry
+dorothea williams
+libba gardner|libba
+curley
+dez
+giulia
+massimo
+ercole
+machiavelli
+uncle ugo
+daniela
+lorenzo
+4 town
+sox
+izzy hawthorne
+alisha hawthorne
+mo morrison
+darby steel
+aphie
+tuck and roll|tuck|roll
+major friedkin
+mark beaks|beaks
+violet sabrewing
+molly cunningham
+mepps
+gruffi
+zummi
+grammi
+sunni
+tummi
+cubbi
+gusto
+cavin
+calla
+toadie
+waffles
+morgana macawber
+moliarty
+monty monogram
+milly
+mitch
+meap
+moon butterfly
+mina loveberry
+meteora
+miss heinous
+hunter
+kikimora
+lilith clawthorne
+raine whispers|raine
+gus porter
+andrias
+mateo
+migs
+zuzo
+naomi
+isabel
+gabe
+shuriki
+minimus
+baileywick
+wormwood
+miranda
+king roland
+james
+princess vivian
+lucinda
+hildegard
+jade
+ruby
+squeakers
+donny
+poppy
+bridget
+gregoria
+demi
+oxana
+bingo
+hissy
+mr lopart
+marina
+clank
+bobble
+fairy mary
+gruff
+nyx
+lord milori|milori
+minister of summer
+minister of winter
+minister of autumn
+minister of spring
+marty
+murtogg
+mullroy
+mr cotton
+jack the monkey
+angelica
+philip swift
+syrena
+weatherby swann
+henry turner|henry
+carina smyth
+maccus
+mercer
+max dennison
+dani dennison
+allison
+emily binx|emily
+topsy
+mr dawes|dawes
+admiral boom
+mrs brill|brill
+mrs corry|corry
+martha cox
+ms darbus
+kelsi nielsen|kelsi
+jason cross|jason
+zeke baylor
+coach bolton
+mikayla
+robby ray stewart|robby ray|robby
+jackson stewart
+oliver oken
+jake ryan
+mason greyback|mason
+theresa russo
+jerry russo
+professor crumbs
+muriel
+arwin
+carey martin|carey
+bailey pickett
+woody fink
+miranda sanchez
+matt mcguire
+kate sanders
+ethan craft
+lanny
+eddie thomas
+victor baxter
+tanya baxter|tanya
+muffy
+mrs dabney
+charlie duncan
+pj duncan
+gabe duncan
+amy duncan
+bob duncan
+jessie prescott
+emma ross
+luke ross
+ravi ross
+zuri ross
+mrs kipling
+bertram
+trish
+farkle
+morpholomew
+ms grotke
+milo kamalani
+moose pruitt|moose
+michael collins
+remy remington
+nancy green
+gloria sato
+benny
+chip whistler
+makini
+mzingo
+mwoga
+cheezi
+chungu
+reirei
+goigoi
+kiburi
+ushari
+anga
+timon's ma|timons mom
+mindy
+gunther
+gabo
+hal
+safi
+dario
+simon
+bazeema
+legend
+max keeble
+merlin jones
+dexter riley
+master gracey
+little leota
+constance hatchaway
+ezra
+phineas the ghost
+gelatoni
+stellalou
+cookieann
+olu mel
+wendell
+liver lips mcgrowl|mcgrowl
+teddi barra|teddi
+gomer
+shaker
+lester
+stacey
+beret girl
+tank
+mr stork|stork
+miss kitty
+mr mole
+# (merged into si)
+tagalong
+toby turtle
+otto
+shun gon
+hit cat
+peppo
+billy boss
+buster
+lumpjaw
+goosey loosey
+mayor turkey lurkey
+vinnie
+joey
+b dawg
+budderball
+mudbud
+rosebud
+buddha
+chloe the chihuahua
+papi
+delgado
+el diablo
+darwin
+blaster
+juarez
+hurley
+speckles
+mooch
+stan the dog
+underdog
+mrs quail|quail
+lucy goose
+captain the horse
+junior the buffalo
+audrey the hen
+dijon
+buzzie
+flaps
+ziggy
+dizzy
+mrs potts|potts
+judy hopps|hopps
+nick wilde|wilde
+clara cluck|clara
+lumpy the heffalump|lumpy
+chick hicks|hicks
+eddie valiant|eddie
+stacy hirano|stacy
+bubba the caveduck|bubba
+dusty crophopper|dusty
+elena of avalor|elena
+morty fieldmouse|morty
+hiram flaversham|hiram
+sergeant tibbs|tibbs
+mr arrow|arrow
+sprig plantar|sprig
+polly plantar|polly
+ethan clade|ethan
+marcy wu|marcy
+nancy tremaine|nancy
+widow tweed|tweed
+anton ego|anton
+priya mangal|priya
+tyler nguyen baker|tyler
+brook ripple|brook
+candy chiu|candy
+billy bones|billy
+sarah hawkins|sarah
+oscar proud|oscar
+robert zimmeruski|bobby
+carla veloso|carla
+tilly green|tilly
+linda flynn fletcher|linda
+haley long|haley
+witch hazel|hazel
+robin hood|robin
+john smith|smith
+randall boggs|boggs
+amos slade|slade
+bill sykes|sykes
+brick flagg|brick
+klara von drake|klara
+sheriff blubs|blubs
+betty jo flynn|betty
+hildy gloom|hildy
+brian winddancer|brian
+eliza fletcher|eliza
+professor derek knight|derek
+sheri squibbles|sheri
+ambassador helix|helix
+donna duck|donna
+dugan duck|dugan
+fanny coot|fanny
+downy odrake|downy
+soapy slick|soapy
+argus mcswine|argus|mcswine
+glory bee|glory
+salty the seal|salty
+spike the bee|spike
+jubal pomp|jubal
+dudly d duck|dudly
+big blonk|blonk
+arpin lusene|arpin
+raoul caroule|raoul
+nadar kessard|nadar
+lynda weathers|lynda
+pronk oryx antlerson|pronk
+launchpad mcquack|mcquack
+lizzie mcguire|mcguire
+captain b mccrea|mccrea
+nibbles maplestick|maplestick
+edna mode|mode
+gosalyn mallard|mallard
+honker muddlefoot|muddlefoot
+finn mcmissile|mcmissile
+officer mchorn|mchorn
+peter moosebridge|moosebridge
+taffyta muttonfudge|muttonfudge
+rumble mcskirmish|mcskirmish
+giggle mcdimples|mcdimples
+al mcwhiggin|mcwhiggin
+scottie mcterrier|mcterrier
+ambassador mira|mira
+dangerous dan mcboo|mcboo
+rumpus mcfowl|mcfowl
+brigitta macbridge|macbridge
+frank mccay|mccay
+grunkle stan|mr mystery
+Miraz|king miraz
+Mr Tumnus|tumnus
+Mallory McMallard|mallory
+Minima De Spell|minima
+Megabyte Beagle|megabyte
+Millionara Vanderbucks|millionara
+Major Courage
+Myra Foxworthy|myra
+Mrs Snarly
+Moloculo Macawber|moloculo
+Major Synapse
+Mona
+Mr Mike
+Mr Shark
+Mrs Nesbitt
+Mel Dorado
+Mama Bernoulli
+Matai Vasa
+Mini Maui
+Mrs Hogenson
+Mr Gao
+Mr Kieslowski
+Melba
+Miho
+Mr Mittens
+Mallymkun
+Minstrel
+Mullins
+Mr Walker
+Mr Wheeler
+Melinda
+Georges Hautecourt|monsieur hautecourt
+Mama Gunda
+Mabaya
+Princess Su
+Ting Ting|princess ting ting
+Mr Jameson
+Melty
+Maddie Flour
+Mayor Toadstool|toadstool
+Mrs Croaker
+Mr Boonchuy
+Mrs Boonchuy
+Mattholomule|matt tholomule
+Malphas
+Masha
+Morton
+Manny Noceda
+Marius von Fundshauser|marius
+Manotaurs
+Melissa Chase
+Mort Schaeffer|mort
+Martin Murphy
+Mrs Murawski
+Mr Drako
+Moranica
+Mishti Patel|mishti
+Mary McGuffin
+Mego
+Hego
+Wego
+Master Sensei
+Mr Nakasumi|nakasumi
+Martin Smarty
+Mim Possible
+Maya Leibowitz Jenkins
+Myron Lewinski|myron
+Menlo
+Conrad Mundy|mundy
+Miss Lemon
+Melina Bianco|melina
+Mr Dig
+Mr Pettus
+Millicent
+Maya Bennett
+Marcus Little
+Mr Blanket
+Ms Tutweiller|tutweiller
+Mamaw Ruthie|mamaw
+Mr Dontzig
+Mr Laritate|laritate
+Megan Russo|megan
+Maxine Russo|maxine
+Mel Duncan
+Mary Lou Wentz
+Morgan Ross
+Ms Chesterfield|chesterfield
+Mimi Moon
+Mike Moon
+Missy Bradford|missy
+Stuart Minkus|minkus
+Matteo Silva|matteo
+Marty from the Party
+Mad Maddy
+Mayor Missy
+Mr Fulton
+Miss Lark
+Mr Binnacle
+Miss Persimmon
+Mistress Ching
+Mr Brown
+Mallot
+MCP|master control program
+Mitch Wilkinson
+Michael Moscovitz
+Meredith Blake|meredith
+Martin the butler|martin
+Mother Nature
+Malvina Monroe|malvina
+Master Tinker
+Mombi|princess mombi
+Mother Ginger
+Mouse King
+Miss Price|eglantine price
+Mr Browne|emelius browne|professor browne
+Mr Jelk
+Maggie Peyton
+Mrs Snow
+Mr Pendergast
+Medda Larkson|medda
+Mush Meyers|mush
+Mighty Joe Young|mighty joe
+Mimi Siku
+Mr Sir
+Mr Pendanski|pendanski
+Madame Zeroni
+Magnet
+May Belle Aarons|may belle
+Ms Edmunds
+Mrs Myers
+Magenta
+Mr Boy
+Mr Medulla|medulla
+Mae Tuck
+Miles Tuck
+Maxim Horvath|horvath
+MacGregor Houghton|macgregor
+Mulch Diggums|mulch
+Mackenzie Walsh|mackenzie
+Moira
+Melanie Ravenswood
+Lord Henry Mystic|henry mystic
+Marluxia
+Master Eraqus|eraqus
+Meow Wow
+Master of Masters
+Master Ava
+Master Ira
+Master Invi
+Master Aced
+Master Gula
+Mizrabel
+Malleus Draconia|malleus
+Merry Walrus
+Messua
+Mother Church Mouse
+Elephant Matriarch|matriarch
+Marlon
+Mr Winkie|winkie
+Monty the city mouse
+Mother Rabbit
+Mome Raths
+Mermaids
+Mr Centipede|centipede
+Miss Spider
+Mr Grasshopper|old green grasshopper
+Mrs Ladybug
+Mr Codfish
+Maugrim
+Mr Beaver
+Mrs Beaver
+Ma Tembo
+Makuu
+Mtoto
+Muhimu
+Mjomba
+Mbuni
+Mbeya
+Madoa
+Makucha
+Mama Binturong
+Majinuni
+Mwenzi
+Mikku
+Mr Jolly
+Milo Fishtooth
+Mr Baldwin
+Moosel
+Mad Dog
+Mwizi
+Mwevi
+Kwato
+Swala
+Twiga
+Laini
+Tiifu
+Tamaa
+Ogopa
+Ajabu
+Kenge
+Njano
+Tamka
+Nduli
+Imara
+Sokwe|king sokwe
+Domog
+Surak
+Varya
+Tenuk
+Kiril
+Uroho
+Gumba
+Sasem
+Cliff
+Gothi
+Tomas
+Buzzy
+Faris Djinn|djinn
+Klang|colonel klang
+Snout
+Tammy
+Plato
+Kirby
+Gumbo
+Kurst the Worst|kurst
+Pepper Ann|pepper ann pearson
+Nicky Little|nicky
+Lydia Pearson|lydia
+Trinket St Blaire|trinket
+Dieter Lederhosen|dieter
+Doug Funnie
+Skeeter Valentine|skeeter
+Patti Mayonnaise|patti|mayonnaise
+Roger Klotz|klotz
+Porkchop
+Judy Funnie
+Beebe Bluff|beebe
+Mr Dink
+Mrs Dink
+Chalky Studebaker|chalky
+Quailman
+Josh Mankey|mankey
+Zita Flores|zita
+Yori
+DNAmy|amy hall
+Bates
+Warmonga
+Warhok
+Senor Senior Senior
+Frugal Lucre
+Camille Leon
+Adrena Lynn
+Gill Moss
+Aviarius
+Electronique
+Hank Perkins
+Yono the Destroyer|yono
+Joss Possible|joss
+Nana Possible
+Slim Possible
+Rockhopper|captain rockhopper
+Aunt Arctic
+Cadence
+Sensei
+Rookie
+Jet Pack Guy
+Herbert P Bear
+Klutzy
+Tusk
+Gary the Gadget Guy
+Puffle|puffles
+Yarr
+Aslan
+Reepicheep
+Trufflehunter
+Peter Pevensie
+Susan Pevensie
+Edmund Pevensie|edmund
+Lucy Pevensie
+White Witch|jadis
+Prince Caspian|caspian
+Trumpkin
+Nikabrik
+Glenstorm
+Valiant
+Bugsy
+Frankie the Frog|frankie
+King Leonidas|leonidas
+Secretary Bird
+Fisherman Bear
+Miss Hedgehog
+Earthworm
+Glowworm
+James Henry Trotter
+Aunt Sponge
+Aunt Spiker
+Brer Rabbit
+Brer Fox
+Brer Bear
+Uncle Remus
+Mr Bluebird
+Elmer Elephant|elmer
+Tillie Tiger|tillie
+Wise Little Hen
+Jenny Wren
+Grasshopper
+Ratty|rat
+Angus MacBadger|macbadger
+Cyril Proudbottom|cyril
+Kazar
+Storkules
+Black Heron
+Bradford Buzzard|bradford
+Zan Owlson|owlson
+Roxanne Featherly
+Toad Liu Hai|liu hai
+Toth Ra
+Jim Starling
+Phooey Duck|phooey
+May Duck
+June Duck
+April Duck
+Baron von Sheldgoose|sheldgoose
+Colonel Spigot|spigot
+Dumptruck
+Trader Moe
+Foxglove
+Herb Muddlefoot|herb
+Binkie Muddlefoot|binkie
+Tank Muddlefoot
+Steelbeak
+Taurus Bulba
+Tuskernini
+Jambalaya Jake
+Ammonia Pine
+Splatter Phoenix
+Stegmutt
+Neptunia
+J Gander Hooter|hooter
+Agent Gryzlikoff|gryzlikoff
+Fall Apart Rabbit
+Toots
+Fawn Deer
+Bumblelion
+Eleroo
+Hoppopotamus
+Rhinokey
+Butterbear
+Wildwing
+Nosedive
+Duke LOrange
+Tanya Vanderflock
+Grin
+Dragaunus
+Lola Boa
+Gaspar Le Gecko|gaspar
+Pretty Boy
+Bea Goldfishberg|bea
+Oscar Fishtooth
+Albert Glass
+Clamantha
+Jocktopus
+Shellsea
+Finberley
+Captain Grime|grime
+Lady Olivia
+General Yunan|yunan
+Ivy Sundew|ivy
+Felicia Sundew
+Wally Ribbiton|one eyed wally|wally
+Leopold Loggle|loggle
+Albus Duckweed|duckweed
+Sylvia Sundew
+Soggy Joe
+Tritonio Espada|tritonio
+Kiff Chatterley|kiff
+Barry Buns|barry
+Candle Fox|candle
+Cuckoo Loca
+Captain Beakman|beakman
+Freddy the Flamingo|freddy
+Keia
+Crackle
+Skylar
+Chikku
+Flick Duck|flick
+Pinch Raccoon|pinch
+Scootch Raccoon|scootch
+Akua
+Amara
+Chigaru
+Ajarry
+Zebros
+Captain Hoggbottom|hoggbottom
+Francine
+Officer Wolfard|wolfard
+Officer Delgato|delgato
+Officer Fangmeyer|fangmeyer
+Officer Grizzoli|grizzoli
+Officer Snarlov|snarlov
+Doug Ramses
+Dr Madge Honey Badger|honey badger
+Bubbha
+Undertow
+Tip
+Xerxes
+Speedy the Snail|speedy
+Boss Beaver
+Smolder the Bear|smolder
+Cheetata
+Cheetato
+Irwin
+Toucan Dan
+Cash
+Dixie
+Granny Rose
+Papa Heffalump
+Mama Heffalump
+Stan Woozle
+Heff Heffalump
+Three Little Wolves
+Si and Am|siamese cats
+Ellie Mae
+Deadeye
+Deacon Owl
+Digger
+Gramps
+Brandy Harrington|brandy
+Ryan
+Luke
+Brock Pearson|brock
+Tylor Tuskmon|tylor
+Fritz
+Boost
+Wingo
+Tubbs Pacer|tubbs
+Brent Mustangburger|brent
+Chase Racelott|chase
+Talon Labarthe|talon
+Harris
+Hubert
+Hamish
+Papa Julio|julio
+Tio Berto|berto
+Devon
+DERIC|deric
+Yuwen
+Giddy
+Catty
+Pablo the Penguin|pablo
+Sonia
+Misha
+Yasha
+Major
+Perla
+Bill Jukes|jukes
+Cloak and Dagger
+Ollie
+Forte|maestro forte
+Fasir
+Nefir
+Prince Wazoo|wazoo
+Saluk
+Hakim
+Cupid
+Pyros
+Lythos
+Hydros
+Stratos
+Zugor
+Guaca
+Moxie
+Yatta
+Ramon
+Keoni Jameson|keoni
+Slick
+Yaarp
+Spats
+Shush
+Ploot
+Woops
+Snafu
+Remmy
+Bugby
+Holio
+Retro
+Lefty
+Lizzy
+Blake
+Adira
+Angry
+Kiera
+Lady Caine|caine
+Mr Matthews|matthews
+Minty Zaki|minty
+Gloyd Orangeboar|gloyd
+Maybe
+Obake
+Karmi
+Momakase
+Trina
+Mini Max
+Megan Cruz
+Mayoi
+Mr Sparkles
+Pengu
+Jagan
+Parce
+Franz
+Bravo
+Blade Ranger|blade
+Gliss
+Slush
+Lyria
+Viola
+Ajax the gorilla|ajax
+Clarice
+Baggy Beagle|baggy
+Bebop Beagle|bebop
+Bugle Beagle|bugle
+Bankjob Beagle|bankjob
+Babyface Beagle|babyface
+Bigtime Beagle|bigtime|big time
+Burger Beagle|burger
+Bouncer Beagle|bouncer
+Mad Dog McGurk
+Mena
+Mert
+Margaret
+Miss Wendy
+Melephant Brooks
+Mrs Anderson
+Mr Anderson
+Moonfish
+Mr Johannsen
+Meta Man
+Macro Burst
+Mia and Tia
+Murray Clutchburn
+Maddy McGear
+Mr Drippy
+Mrs Marsigliese
+Mr Woolensworth
+Mr Willerstein
+Mr Harrington
+Mrs Harrington
+Malcho
+Mukhtar
+King Minos|minos
+Merc
+Mamluks
+Mrs Turtle
+Martian Mickey
+Martian Minnie
+Mr Pettibone
+Sergeant Spinelli
+Muldoon
+Marzipan
+Ursa
+Buddi
+Gritty
+Chummi
+Toadwart
+Unwin
+King Gregor
+Lady Bane
+Sir Tuxford
+Sir Thornberry
+Zorlock
+Artie Deco|artie
+Mayor Baba
+Miranda Wright
+Marilyn Piquel|marilyn
+Mammoth Mammoth
+Mr Doodles
+Ma Parker
+Macbeth
+Matt Bluestone
+Margot Yale
+Maggie the Cat|maggie reed
+Malibu
+Magus
+Mace Malone
+Bronx
+Hakon
+Dingo
+Hyena
+Jackal
+Hudson
+Angela
+Thailog
+Coldstone
+Owen Burnett|owen
+Fox Xanatos
+Anton Sevarius|sevarius
+Puck
+Oberon
+Titania
+Tony Dracon|dracon
+Derek Maza
+Princess Katharine|katharine
+Ophelia
+Mr Stoppable
+Mrs Stoppable
+Monkey Ninjas
+Mrs Edmonds
+Professor Rotwood|rotwood
+Councilor Chang
+Bananas B
+Fred Nerk
+Sun Park
+Faffy
+Malsquando
+Lula
+Oswidge
+Lloyd Nebulon|lloyd
+Tino Tonitini|tino
+Lor McQuarrie|lor
+Carver Descartes|carver
+Tish Katsufrakis|tish
+Mira Nova
+Booster Sinclair Munchapper|booster
+XR
+Commander Nebula
+Torque
+Ty Parsec
+Mike the Microphone
+Pinky the Chihuahua|pinky
+Ducky Momo
+Holly
+Katie
+Mr Block
+Gompers
+Giffany
+Darlene
+Leaderaur
+Chutzpar
+Time Baby
+Kryptos
+Keyhole
+Xanthar
+Probabilitor
+Ghost Eyes
+Killbone
+Love God
+Priscilla Northwest
+Tom Lucitor
+Janna
+Jackie Lynn Thomas|jackie
+Kelly
+Buff Frog
+Hekapoo
+Rhombulus
+Omnitraxus Prime|omnitraxus
+Lekmet
+Glossaryck
+Globgor
+Mariposa
+Miss Skullnick|skullnick
+Rafael Diaz|mr diaz
+Angie Diaz|mrs diaz
+Mr Candle
+Manfred
+Oskar Greason
+Higgs
+Queen Solaria|solaria
+Queen Comet|comet
+Rasticore
+Ruberiot
+Foolduke
+Emira Blight|emira
+Edric Blight|edric
+Alador Blight|alador
+Odalia Blight|odalia
+Boscha
+Skara
+Viney
+Jerbo
+Barcus
+Camila Noceda|camila
+Vee
+Principal Bump|bump
+Warden Wrath
+Owlbert
+Stringbean
+Flapjack
+Bat Queen
+Katya
+Darius Deamonne|darius
+Eberwolf
+Terra Snapdragon
+Steve
+Gwendolyn Clawthorne
+Dell Clawthorne
+Darcy
+Frobo
+Bessie
+Joe Sparrow
+Chuck
+Lysil
+Angwin
+Mr X
+Mother Olm
+King Aldrich|aldrich
+Leif
+Stumpy
+Braddock
+Valeriana
+Apothecary Gary
+Dr Jan
+Frodrick Toadstool
+Humphrey Westwood
+Domino
+Brett
+Gregly
+Kiki
+Weezie
+Andromeda
+Community Sue
+Maria Media
+Phoenix the dog
+Saxon
+Officer Keys
+Vasquez
+Molly McGee
+Scratch
+Libby Stein Torres
+Darryl McGee
+Pete McGee
+Sharon McGee
+Grandma Nin
+Andrea Davenport
+Geoff
+Jinx
+Tater
+Martin Chatterley
+Beryl
+Bonzo
+Zoey
+Zevon
+Wyatt
+Willa
+Wynter
+Lonnie
+Chad Charming
+Gil
+Celia Facilier
+Uliana
+Morgie
+Maddox Hatter
+Squeaky Smee
+Squirmy Smee
+Dude
+Tiara Gold|tiara
+Ricky Bowen|ricky
+Nini Salazar Roberts|nini
+Gina Porter
+EJ Caswell
+Ashlyn Caswell|ashlyn
+Kourtney Greene|kourtney
+Big Red
+Miss Jenn
+Mr Mazzara|mazzara
+Shane Gray|shane
+Tess Tyler
+Caitlyn Gellar|caitlyn
+Nate Gray
+Mo Banjaree
+Stella Yamada
+Wen Gifford
+Brady
+Lela
+Tanner
+Butchy
+Cheechee
+Seacat
+Zenon Kar|zenon
+Nebula Wade
+Proto Zoa
+Margie Hammond
+Dylan Piper|dylan
+Sophie Piper
+Gwen Piper
+Kalabar
+Galleria Garibaldi|galleria
+Chanel Simmons|chanel
+Dorinda Thomas|dorinda
+Aqua Walker
+Ren Stevens|ren
+Donnie Stevens
+Alan Twitty|twitty
+Tawny Dean|tawny
+Beans Aranguren|beans
+Larry Tudgeman|tudgeman
+Claire Miller
+Jo McGuire
+Sam McGuire
+Paolo
+Miss Ungermeyer|ungermeyer
+Nia Baxter|nia
+Booker Baxter|booker
+Levi Grayson|levi
+Esteban
+Agnes
+Mary Margaret
+Amber Addison
+Ashley Dewitt
+Traci Van Horn|traci
+Roxy
+Siena
+Blue Jeans
+Travis Brody
+Lola Luftnagle
+Mike Standley III
+Juliet van Heusen|juliet
+Zeke Beakerman
+Stevie Nichols|stevie
+Dean Moriarty|moriarty
+Uncle Kelbo|kelbo
+Gorog
+Talia Robinson|talia
+Tawni Hart|tawni
+Chad Dylan Cooper
+Nico Harris|nico
+Grady Mitchell|grady
+Zora Lancaster|zora
+Marshall Pike
+Mr Condor
+Stella Malone
+Macy Misa
+Kevin Lucas
+Joe Lucas
+Nick Lucas
+Ivy Wentz
+Spencer Walsh|spencer
+Emmett Heglin|emmett
+Jo Keener
+Beau Landry|beau
+Rocky Blue
+Flynn Jones
+Ty Blue
+Deuce Martinez|deuce
+Tinka Hessenheffer|tinka
+Gunther Hessenheffer
+Chyna Parks|chyna
+Olive Doyle|olive
+Fletcher Quimby|fletcher
+Lexi Reed|lexi
+Paisley Houndstooth|paisley
+Angus Chestnut
+Principal Skidmore|skidmore
+Christina Ross
+Stuart Wooten|stuart
+Lou Hockhauser|lou
+Xander McCormick|xander
+Jorge Ramirez|jorge
+Hazel Swearengen
+Joey Rooney
+Parker Rooney
+Diggie Smalls|diggie
+Andie Bustamante|andie
+Holden Dippledorf|holden
+Zay Babineaux|zay
+Isadora Smackle|smackle
+Auggie Matthews|auggie
+Cory Matthews
+Topanga Matthews|topanga
+Shawn Hunter|shawn
+Mr Feeny|feeny|george feeny
+Avery Jennings|avery
+Nikki Ortiz|nikki
+Lindy Watson|lindy
+Logan Watson|logan
+Delia Delfano|delia
+KC Cooper
+Ernie Cooper|ernie
+Marisa Clark|marisa
+Cyd Ripley|cyd
+Shelby Marcus|shelby
+Naldo Montoya|naldo
+Harley Diaz|harley
+Lewie Diaz|lewie
+Paige Olvera|paige
+Frankie Wong
+Andi Mack|andi
+Bex Mack|bex
+Cyrus Goodman|cyrus
+Buffy Driscoll|buffy
+Jonah Beck|jonah
+TJ Kippen
+Bowie Quinn|bowie
+Sydney Reynolds
+Olive Rozalski
+Leo Webb
+Milo Russo
+Mr Gore
+Prince Zandar|zandar
+Prince Khalid|khalid
+Prince Desmond|desmond
+Princess Jun
+Princess Leena|leena
+Princess Zooey|zooey
+Princess Astrid|astrid
+Miss Nettle|nettle
+Madam Ubetcha|ubetcha
+Mamanu
+Gnarlie
+Teeny
+Mazzimo
+Prisma
+Vor
+Mingo
+Fiero
+Troyo
+Marimonda
+Marlena
+Marzel
+Findo
+Boppy
+Millie the Microphone
+Moo Moo
+Bones
+Mama Hook
+Miles Callisto
+Loretta Callisto|loretta
+Mirandos
+Mr Dillo
+Sheriff Callie|callie
+Deputy Peck|peck
+Magic Gnome
+Mama Bear
+Mother Goose
+Arf
+Lollie
+Cupcake
+Dallie
+Bulworth
+Cagey
+Hedgie
+Bodhi
+Mr Woodbird
+Meena
+Manjeet
+Fergie
+Hattie
+Ginny
+Bitsy
+Mr Puppypaws
+Mayor Gilmore
+Murphy
+Lucia
+Cobby
+Daddo
+Roddy
+Bungo
+Miss Jolly
+Mr Dos
+Mayor Rosa
+Mrs Portillo
+Elsie
+Marci
+Mimi
+Zowie
+Pappy
+Gizmo
+Mr Bigdog
+Lt Pug
+Tripod
+Two Tone
+Whizzer
+Dipstick
+Swamp Rat
+Cydne
+Mayor Ed Pig
+Dumpling
+Zoey Howzer
+Sticky Webb|sticky
+Nubia Gross
+Wizard Kelly
+Peabo
+Felix Boulevardez
+Sunset Boulevardez
+KG Leibowitz Jenkins
+Maggie Pesky
+Aldrin Pesky|aldrin
+Mr Bugspit
+Rayna Cartflight|rayna
+Todd Daring
+Riley Daring
+Agent K
+Conrad Fleem
+Tasumi
+Jacobo
+Shelton Klutzberry|shelton
+Johnny Hitswell
+Kick Buttowski|kick
+Brad Buttowski
+Kendall Perkins|kendall
+Mouth
+Mr Vickle
+Magnus Magnuson|magnus
+Ozzie
+Milton Krupnick
+Marcus Davenport
+Chase Davenport
+Bree Davenport
+Adam Davenport
+Leo Dooley
+Krane
+Megahertz
+Crash
+Pesto
+Wander
+Sylvia
+Lord Hater
+Commander Peepers|peepers
+Lord Dominator|dominator
+Emperor Awesome
+Major Threat
+Beeza
+Penn Zero|penn
+Sashi Kobayashi|sashi
+Boone Wiseman|boone
+Rippen
+McSweats
 
 [drop]
 # The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).

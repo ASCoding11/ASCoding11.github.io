@@ -44,3 +44,1313 @@ Gort
 GERTY
 Marvin the Paranoid Android
 Orac
+
+
+[add]
+# plural spellings that belong to the singular answer
+Rosie|rosie jetson
+K-9|k9
+Johnny 5|johnny five|number 5
+Robot B-9|b9|robot from lost in space|lost in space robot
+Huey, Dewey and Louie|huey dewey and louie|drones from silent running
+Box|box from logans run
+Maximilian|max from the black hole
+V.I.N.CENT.|vincent|vincent robot
+Bob the robot|old bob
+Muffit
+Number Six|cylon|cylons|centurion
+Cylon Centurion
+Boomer
+Caprica Six
+HAL|hal
+Mother|muthur
+Call
+David 8
+Walter One
+T-800|t800|the terminator|arnold terminator
+T-1000|t1000
+T-X|tx
+T-3000
+Rev-9
+Marcus Wright
+Cameron Phillips|cameron
+Legion AI|legion terminator
+Smith
+The Architect
+The Oracle
+Sentinel
+Deus Ex Machina
+Pris
+Leon Kowalski
+Zhora
+Officer K|joe k
+Joi
+Luv
+Teddy
+David|david from ai
+Bicentennial Man
+Kyoko
+KIPP
+GO-4
+BURN-E
+Fender Pinwheeler
+Cappy
+Wonderbot
+Aunt Fanny
+Piper Pinwheeler
+Crank Casey
+Tim the Gatekeeper
+Madame Gasket
+Sideswipe
+Sunstreaker
+Prowl
+Bluestreak
+Hound
+Trailbreaker
+Hoist
+Smokescreen
+Tracks
+Inferno
+Red Alert
+Blaster
+Perceptor
+Ultra Magnus
+Hot Rod|rodimus prime|rodimus
+Springer
+Kup
+Blurr
+Slag
+Sludge
+Snarl
+Swoop
+# (merged into dinobot)
+Omega Supreme
+Metroplex
+Jetfire|skyfire
+Thundercracker
+Skywarp
+Ravage
+Laserbeak
+Rumble
+Frenzy
+Buzzsaw
+Devastator
+Bruticus
+Menasor
+Superion
+Defensor
+Computron
+Predaking
+Cyclonus
+Scourge
+Primus
+Astrotrain
+Blitzwing
+Thrust
+Ramjet
+Dirge
+Bonecrusher
+Barricade
+Sentinel Prime
+The Fallen
+Lockdown
+Drift
+Crosshairs
+Cogman
+Sqweeks
+Optimus Primal
+Rhinox
+Cheetor
+Rattrap
+Dinobot|dinobots
+Tigatron
+Airazor
+Silverbolt
+Blackarachnia
+Waspinator
+Tarantulas
+Scorponok
+Terrorsaur
+Rampage
+Bulkhead
+Steeljaw
+Strongarm
+Fixit
+Knock Out
+Gundam|rx 78 2|rx-78-2
+Zaku
+Char's Zaku
+Unicorn Gundam
+Wing Gundam|wing zero
+Strike Freedom
+Barbatos
+Evangelion|eva 01|unit 01|evangelion unit 01
+Eva Unit-00|unit 00
+Eva Unit-02|unit 02
+Great Mazinger
+Grendizer
+Getter Robo
+Tetsujin 28
+Dorami
+Arale Norimaki
+Obotchaman
+Android 16
+Android 19
+Android 20|dr gero
+Android 21
+Robot from Castle in the Sky|laputa robot|robot soldier
+Giant God Warrior
+Pluto
+Jocasta
+Human Torch
+FRIDAY
+EDITH
+Karen
+Iron Legion
+Hulkbuster
+Iron Man suit
+Arnim Zola
+Mandroids
+Master Mold
+Nimrod
+Machine Man
+H.E.R.B.I.E.|herbie
+Robotman
+Metal Men
+Platinum
+Hourman
+Tomorrow Woman
+OMAC
+L-Ron
+Dr. Robotnik's Badniks|badniks
+Mecha Sonic
+Silver Sonic
+E-102 Gamma|gamma
+E-123 Omega|omega
+Emerl
+Gemerl
+Orbot
+Cubot
+Eggrobo
+Mega Man|rockman
+Mega Man X
+Proto Man|blues
+Bass|forte
+Roll
+Rush
+Beat
+Treble
+Sigma
+Vile
+Axl
+Ciel
+Copy X
+Cut Man
+Guts Man
+Ice Man
+Fire Man
+Elec Man
+Bomb Man
+Metal Man
+Air Man
+Bubble Man
+Quick Man
+Crash Man
+Flash Man
+Heat Man
+Wood Man
+Magnet Man
+Hard Man
+Top Man
+Shadow Man
+Spark Man
+Snake Man
+Gemini Man
+Needle Man
+Skull Man
+Pharaoh Man
+Dust Man
+Dive Man
+Drill Man
+Ring Man
+Toad Man
+Bright Man
+Star Man
+Wave Man
+Gyro Man
+Napalm Man
+Gravity Man
+Charge Man
+Crystal Man
+Stone Man
+Plant Man
+Tomahawk Man
+Yamato Man
+Knight Man
+Centaur Man
+Flame Man
+Blizzard Man
+Wind Man
+Freeze Man
+Slash Man
+Cloud Man
+Junk Man
+Turbo Man
+Burst Man
+Spring Man
+Shade Man
+Concrete Man
+Plug Man
+Splash Woman
+Tornado Man
+Galaxy Man
+Jewel Man
+Hornet Man
+Magma Man
+Blade Man
+Pump Man
+Commando Man
+Chill Man
+Sheep Man
+Nitro Man
+Solar Man
+Strike Man
+Fuse Man
+Block Man
+Acid Man
+Torch Man
+Bounce Man
+Impact Man
+Tundra Man
+Mega Man Volnutt
+MegaMan.EXE|megaman exe|lan's megaman
+Protoman.EXE
+Roll.EXE
+Atlas
+P-Body
+Turret|portal turret
+Space Core
+Fact Core
+Adventure Core
+Caroline
+Guilty Spark
+The Weapon
+Roland
+Mendicant Bias
+Offensive Bias
+Black-Box
+Geth
+Reapers
+Sovereign
+Harbinger
+Avina
+CL4P-TP
+Loaderbot
+Hyperion loader
+Deathtrap
+FL4K
+Zane's Digi-Clone
+Handsome Jack's Loader Bot
+Gortys
+Aurelia
+XERXES
+T3-M4
+G0-T0
+HK-50
+B-4D4
+A2
+Pascal
+Adam
+Emil
+Devola
+Popola
+Kaine
+Labrys
+Metis
+KOS-MOS
+T-elos
+MOMO
+Ziggy
+Clu
+Rinzler
+Quorra
+MCP|master control program
+Sark
+Bit
+Robo|prometheus|r 66y
+Bastion|bastion overwatch
+Mauga
+OR15
+Omnics
+Mondatta
+Iris
+Viktor
+Orianna
+Camille
+DiMA
+Mister Handy
+Mister Gutsy
+Protectron
+Assaultron
+Sentry Bot
+Eyebot
+ED-E
+Rex
+Victor
+Yes Man
+Muggy
+Robobrain
+Ada
+Jezebel
+Golden Freddy
+Mangle
+Toy Freddy
+Toy Bonnie
+Toy Chica
+Balloon Boy
+Puppet|marionette
+Springtrap
+Ballora
+Funtime Freddy
+Funtime Foxy
+Ennard
+Lefty
+Glamrock Freddy
+Glamrock Chica
+Montgomery Gator
+Roxanne Wolf
+Sun|sundrop|moondrop|daycare attendant
+Moon
+Endo
+Endoskeleton
+Robotnik's Egg Pawn|egg pawn
+Mettaton
+Kiryu
+Mecha-King Ghidorah
+Jet Jaguar
+Moguera
+Gipsy Danger
+Striker Eureka
+Crimson Typhoon
+Cherno Alpha
+Coyote Tango
+Gipsy Avenger
+Obsidian Fury
+Bracer Phoenix
+Saber Athena
+Guardian Bravo
+Titan Redeemer
+Zeus
+Midas
+Ambush
+Twin Cities
+Robocop|alex murphy
+ED-209|ed 209
+Robocop 2|cain
+Lore
+Lal
+B-4
+Borg
+Borg Queen
+Seven of Nine
+Locutus
+The Doctor|emh|emergency medical hologram
+Moriarty
+Vic Fontaine
+Soji
+Dahj
+Sutra
+Zora
+M-5
+Nomad
+V'Ger
+Landru
+Ruk
+Norman
+Exocomp
+Peanut Hamper
+Agimus
+Dalek|daleks
+Cybermen|cyberman
+K-9|k9 mark ii
+Kamelion
+Handbots
+Heavenly Host
+Nardole
+The Kandyman
+Voc robots
+Gundan
+Robots of Death
+Movellans
+Raston Warrior Robot
+Cybermats
+Clockwork Droids
+Smilers
+Talkie Toaster
+Hudzen 10
+Able
+Crichton
+Metalhead
+Marvin
+Eddie the shipboard computer
+Slave
+Maria|false maria|metropolis robot
+Tik-Tok|tik tok of oz
+Tin Man|tin woodman|tin woodsman
+Proteus IV
+Guardian
+Alpha 60
+WOPR|joshua
+Edgar
+Nexus 6
+Rosie the robot maid
+Mecha
+Dolores Abernathy
+Maeve Millay|maeve
+Bernard Lowe
+Teddy Flood
+Clementine
+Synths
+Mia
+Niska
+Anita
+Vera
+Odi
+Bender|bender bending rodriguez
+URL
+iHawk
+Robot Santa
+Kwanzaabot
+Joey Mousepad
+Billionairebot
+Crushinator
+Flexo
+XJ-9|jenny wakeman|jenny
+Vexus
+Killgore
+Gir|g i r
+Ratchet's Clank
+Dr. Nefarious
+Lawrence
+Kit
+Mr. Zurkon
+Zurkon Jr.
+Mouser|mousers
+Uniblab
+Chopper|c1 10p
+AP-5
+Huyang
+BB-9E
+4-LOM
+2-1B
+FX-7
+R5-D4
+Gonk droid|gonk|ge 2
+Mouse droid|msk-4
+Probe droid|viper probe droid
+Super battle droid
+Battle droid|b1 battle droid
+Droideka|destroyer droid
+Magnaguard
+Buzz droid
+Vulture droid
+Tri-fighter
+HK-51
+BT-1
+0-0-0|triple zero
+R4-P17
+R7-A7
+R2-Q5
+WAC-47
+CH-33P
+Q9-0
+Battle droids
+Seeker droid
+Medical droid
+Treadwell droid
+EV-9D9
+DJ-R3X
+Sentinel droid
+Imperial probe droid
+Dark Trooper|dark troopers
+B2EMO
+ID9 seeker droid
+Mr. Bones
+Robo-Dog
+R.O.B.|robotic operating buddy
+Robot|scarecrow
+Johnny Cab
+Hector
+Vicki|vicki|v i c i
+KARR
+Bubo
+Mechanical Hound
+Rook
+Andy
+Mecha Bowser
+Mecha-Koopa|mechakoopa
+Mecha Ridley
+Nova
+Star Dream
+Kirby's Robobot Armor|robobot armor
+Porygon
+Porygon2
+Porygon-Z
+Genesect
+Magearna
+Iron Valiant
+Iron Treads
+Iron Bundle
+Iron Hands
+Iron Jugulis
+Iron Moth
+Iron Thorns
+Iron Leaves
+Iron Boulder
+Iron Crown
+Mecha Kong
+Robo Kirby
+Robo-Ky
+Sektor
+Cyrax
+Cyber Smoke|robot smoke
+Cyber Sub-Zero
+Johnny 5 robot
+Alpha 5
+Megazord
+Dragonzord
+Thunderzord
+Titanus
+Zeo Megazord
+Lord Zedd's Serpentera|serpentera
+Machine Empire
+King Mondo
+Alpha 6
+D.E.C.A.|deca
+Cogs
+Ultrazord
+Robo Knight
+Tensou
+SDF-1
+Destroid
+Veritech|veritech fighter
+VF-1 Valkyrie
+Voltes V
+Daimos
+Combattler V
+Getter 1
+Daitarn 3
+Gaogaigar
+Gurren Lagann
+Lagann
+Gurren
+Tengen Toppa Gurren Lagann
+R. Dorothy Wayneright|dorothy
+Chii
+Sumomo
+Motoko Kusanagi
+Batou
+Tachikoma|tachikomas
+Fuchikoma
+Puppet Master
+Alita
+Grewishka
+Zapan
+Uran
+Gesicht
+Epsilon
+North No. 2
+Brando
+Mont Blanc
+Hercules
+Kikaider
+Patlabor|ingram
+Escaflowne
+Dunbine
+Layzner
+Aestivalis
+Nirvash
+Knightmare Frame|lancelot
+Guren
+Zeta Gundam
+Nu Gundam
+Sazabi
+Qubeley
+Exia|gundam exia
+00 Raiser
+Freedom Gundam
+Justice Gundam
+Aerial|gundam aerial
+Turn A Gundam
+G Gundam|god gundam|shining gundam
+Master Gundam
+Deathscythe
+Heavyarms
+Sandrock
+Shenlong
+Epyon
+Tallgeese
+Gouf
+Dom
+Gelgoog
+Hyaku Shiki
+Psycho Gundam
+Gundam Wing Zero
+Cyborg Frieza|mecha frieza
+Android 13
+Android 14
+Android 15
+Super 17
+Hell Fighter 17
+Android 8|eighter
+Gatchan
+Mechagodzilla 2
+Garuda
+Robots from The Mitchells vs the Machines|pal|pal max
+Eric
+Deborahbot 5000
+Zurg's robots|zurg
+Emperor Zurg
+Wall-A
+Steward bots
+VN-GO
+PR-T
+Roz|rozzum|rozzum 7134
+Vontra
+Ultron's sentries|ultron sentries|ultron drones
+White Vision
+Planktons Karen|karen plankton|plankton's computer wife
+Robot Krabs|robo krabs
+AWESOM-O|awesome o|awesomo
+Mecha-Streisand
+Butter robot|butter passing robot|pass the butter robot
+Robot Rick|robot rick
+XR|xr
+Bob
+Enzo
+Megabyte
+Hexadecimal
+AndrAIa
+Mouse
+Phong
+Glitch
+Cliff Steele
+Cyborg|victor stone
+Robot|rudy
+D.A. Sinclair's reanimen|reanimen
+Toaster|toaster|toasters
+Number Eight|sharon valerii
+Leoben
+Cavil
+Doral
+Simon
+D'Anna Biers
+Tory Foster
+Cylon Raider
+Data's daughter Lal
+Robot Wars Sir Killalot|sir killalot
+Matilda
+Shunt
+Mr Psycho
+Dead Metal
+Sgt Bash
+Refbot
+Growler
+Chaos 2
+Hypno-Disc
+Razer
+Bite Force
+Tombstone
+Minotaur
+Witch Doctor
+End Game
+Hypershock
+Mike
+Zane|zane julien
+Echo Zane
+Nindroids
+Cryptor
+General Cryptor
+Inspector Gadget
+Bucky O'Hare's Blinky|blinky
+Microbots
+Optimus
+B-127
+D-16
+Orion Pax
+Alpha Trion
+Elita-1
+XBOT 4000
+K-VRC
+11-45-G
+Three robots|three robots love death robots
+Robot from Bicentennial|andrew
+Finch's Jeff|jeff|jeff finch
+Harlan
+The Machine|the machine
+Samaritan
+Mecha-Strike
+Ultron Prime
+Arnim Zola robot
+Spider-Slayer|spider slayers
+Doombot|doombots
+Whiplash drones
+Hammer drones
+Dum-E|dummy
+Butterfingers
+Torch android
+Alkhema
+Ultron 5
+Victor Mancha
+Aida
+LMD|life model decoy
+Sentinel Master Mold
+Danger|danger room
+Cerebro
+Doctor Doom's Doombot
+Teletraan I|teletraan 1|teletraan
+Vector Sigma
+Sharkticons
+Wreck-Gar
+Junkions
+Trypticon
+Fortress Maximus
+Tigerhawk
+Depth Charge
+Airachnid
+Breakdown
+Shatter
+Dropkick
+Cliffjumper
+Brawn
+Gears
+Huffer
+Windcharger
+Warpath
+Grapple
+Cosmos
+Powerglide
+Seaspray
+Beachcomber
+Swerve
+Skids
+Topspin
+Twin Twist
+Roadbuster
+Whirl
+Sandstorm
+Broadside
+Outback
+Pipes
+Tailgate
+Hot Spot
+Groove
+Streetwise
+First Aid
+Blades
+Air Raid
+Skydive
+Fireflight
+Slingshot
+Onslaught
+Brawl
+Swindle
+Vortex
+Blast Off
+Motormaster
+Dead End
+Wildrider
+Drag Strip
+Scrapper
+Hook
+Long Haul
+Mixmaster
+Scavenger
+Hun-Gurrr
+Cutthroat
+Blot
+Rippersnapper
+Sinnertwin
+Abominus
+Octane
+Sixshot
+Reflector
+Shrapnel
+Bombshell
+Kickback
+Insecticons
+Lugnut
+Nightbird
+Battletrap
+Robotnik's Death Egg Robot|death egg robot
+ZERO|e 100 alpha
+E-101 Beta
+E-103 Delta
+E-104 Epsilon
+E-105 Zeta
+Metal Knuckles
+Mecha Knuckles
+Mecha Sonic Mk II
+Robotnik's Metal Sonic
+Robot Masters
+Wily Machine
+King
+Duo
+Tango
+Reggae
+Eddie|flip top
+Enker
+Punk
+Ballade
+Quint
+Sunstar
+Terra
+Mercury
+Venus
+Mars
+Jupiter
+Saturn
+Uranus
+Neptune
+Dark Man
+Bond Man
+Fake Man
+Aqua Man
+Tengu Man
+Astro Man
+Search Man
+Grenade Man
+Frost Man
+Clown Man
+Sword Man
+Cold Man
+Burner Man
+Ground Man
+Pirate Man
+Dynamo Man
+Mega Man Zero
+Harpuia
+Leviathan
+Fefnir
+Phantom
+Elpizo
+Prometheus and Pandora
+Lumine
+Dr. Doppler
+Repliforce
+General
+Colonel
+Double
+Dynamo
+Storm Eagle
+Chill Penguin
+Spark Mandrill
+Armored Armadillo
+Launch Octopus
+Boomer Kuwanger
+Sting Chameleon
+Flame Mammoth
+Wire Sponge
+Wheel Gator
+Bubble Crab
+Flame Stag
+Morph Moth
+Magna Centipede
+Crystal Snail
+Overdrive Ostrich
+Blizzard Buffalo
+Toxic Seahorse
+Tunnel Rhino
+Volt Catfish
+Crush Crawfish
+Neon Tiger
+Gravity Beetle
+Blast Hornet
+Web Spider
+Cyber Peacock
+Storm Owl
+Magma Dragoon
+Jet Stingray
+Slash Beast
+Frost Walrus
+Split Mushroom
+Dark Dizzy
+Gate
+AZI-3
+R2-KT
+OOM-9
+TC-14
+TC-16
+L0-LA59|Lola
+IG-12
+R1 unit
+R3-S6|Goldie
+CZ-3
+LEP droid
+Power droid
+Pit droid
+Astromech droid
+Protocol droid
+Interrogator droid
+Dwarf spider droid
+Octuptarra droid
+Crab droid
+Commando droid
+Hailfire droid
+Spider droid
+KX security droid
+Kaytoo
+Nanny droid
+Hot Shot
+Nemesis Prime
+Shockblast
+Mudflap
+Jolt
+Sideways
+Demolishor
+Chromia
+Moonracer
+Firestar
+Elita One
+Windblade
+Nautica
+Slug
+Strafe
+Scorn
+Junkheap
+Soundblaster
+Megatronus
+Nova Prime
+Vector Prime
+Solus Prime
+Quickstrike
+Stratosphere
+Quintessons
+Sky Lynx
+Volcanicus
+Leader-1
+Cy-Kill
+Turbo
+Scooter
+Bugbite
+Zod
+Voltron Lion Force
+Black Lion
+Red Lion
+Green Lion
+Blue Lion
+Yellow Lion
+Vehicle Voltron
+Robotech Valkyrie
+Macross
+VF-1S
+VF-25 Messiah
+Mazinkaiser
+Mazinger
+Getter Robo G
+Combattler
+Voltes
+Trider G7
+Zambot 3
+Daitarn
+Gaiking
+Grendizer U
+Dancougar
+Raideen
+Danguard Ace
+Baldios
+Ideon
+Xabungle
+L-Gaim
+Votoms|Scopedog
+Dragonar
+Granzort
+Brave Exkaiser
+Fighbird
+Da Garn
+Might Gaine
+J-Decker
+Goldran
+Dagwon
+Getter Arc
+Big Zam
+Zeong
+Psyco Gundam
+The O
+Quin Mantha
+Hi-Nu Gundam
+Gundam Mk-II
+Zaku II
+GM
+Guncannon
+Guntank
+Acguy
+Z'Gok
+Gyan
+Rick Dias
+Methuss
+ZZ Gundam
+Full Armor Gundam
+Gundam Ez8
+Gundam Unicorn
+Banshee
+Sinanju
+Kshatriya
+Xi Gundam
+Penelope
+Crossbone Gundam
+Victory Gundam
+V2 Gundam
+Burning Gundam
+Gundam X
+Gundam Deathscythe Hell
+Altron Gundam
+Strike Gundam
+Aegis Gundam
+Buster Gundam
+Duel Gundam
+Blitz Gundam
+Infinite Justice
+Destiny Gundam
+Impulse Gundam
+Akatsuki
+Gundam Dynames
+Gundam Kyrios
+Gundam Virtue
+Cherudim
+Arios
+Seravee
+Gundam AGE-1
+Reconguista G-Self
+Gundam Barbatos Lupus Rex
+Gusion
+Kimaris
+Bael
+Calibarn
+Pharact
+Darilbalde
+Unit-04
+Mark.06
+Unit-08
+Unit-13
+Jet Alone
+Armitage
+Chi
+Plum
+Astro
+Cobalt
+Tetsuwan Atom
+King Joe
+Windom
+Mechagodzilla 1974
+Kiryu Mechagodzilla
+MechaGodzilla 2021
+Romeo Blue
+Horizon Brave
+Tacit Ronin
+Lucky Seven
+Echo Saber
+Vulcan Specter
+Mammoth Apex
+November Ajax
+Metro
+Axelrod
+Short Circuit robot
+S.A.I.N.T.
+Max
+Tobor
+Kronos
+Killbots
+Huey
+Dewey
+Louie
+Drones
+Robot Monster
+Ro-Man
+Futura
+SID 6.7
+Vicky
+NS-5
+NS-4
+NDR-114
+OS1
+Pris Stratton
+Nexus-7
+Nexus-9
+Sapper Morton
+Freysa
+Replicant
+MU-TH-UR 6000
+Annalee Call
+T-850
+T-5000
+T-600
+T-1000000
+Carl
+Pops
+Marcus
+John Henry
+Catherine Weaver
+Cromartie
+Genisys
+HK Aerial
+Hunter-Killer
+Moto-Terminator
+Harvester
+EM-208
+Otomo
+Snacky
+Scutters
+Juliana Tainer
+Soong-type android
+Vic
+Rayna
+Andrea
+Vaal
+Control
+Hugh
+Seven
+Borg drone
+Soji Asha
+Dahj Asha
+Badgey
+Holo-Janeway
+Yellow Devil
+CWU-01P
+Rock Monster
+Alia
+Layer
+Pallette
+Signas
+Infinity Mijinion
+Vanishing Gungaroo
+Commander Yammark
+Ground Scaravich
+Blaze Heatnix
+Blizzard Wolfang
+Metal Shark Player
+Rainy Turtloid
+Shield Sheldon
+Optic Sunflower
+Gravity Antonion
+Tornado Tonion
+Burn Rooster
+Avalanche Yeti
+Bamboo Pandamonium
+Spiral Pegasus
+Dark Mantis
+Ground Dino
+Wind Crowrang
+Omega Zero
+Craft
+Pandora
+Model A
+Grey
+GutsMan.EXE
+Bass.EXE
+Mega Man Star Force
+Chaos Gamma
+Motobug
+Buzz Bomber
+Crabmeat
+Chopper Badnik
+Caterkiller
+Newtron
+Tails Doll
+Shard
+Metal Overlord
+Robo Bowser
+Golurk
+Golett
+Smoke
+Triborg
+Jack-6
+Jack-7
+Combot
+Alisa Bosconovitch
+Prototype Jack
+Gun Jack
+Mechagon
+Null Sector
+MEKA
+Wrecking Ball
+Camille Ferros
+Rumble's mech
+Constructor
+Felicity
+Morality Core
+Curiosity Core
+Anger Core
+Animal King
+Defective Turret
+Cave Johnson AI
+The Many
+Durandal
+Leela
+Tycho
+Serina
+Isabel
+Promethean Knight
+Sentinel Halo
+Penitent Tangent
+Geth Prime
+Nazara
+Catalyst
+Glyph
+SAM
+Vigil
+21O
+Pod 042
+Pod 153
+Engels
+Simone
+Beauvoir
+Hegel
+Grun
+Operator 6O
+Operator 21O
+Machine lifeform
+Weltall
+Xenogears
+Brigandier
+Heimdal
+Stier
+Seibzehn
+Yggdrasil
+Omega Xenogears
+Alkanshel
+Chrono Trigger Robo|Prometheus Robo
+R66-Y
+Atropos XR
+Mother Brain
+Golbez's Giant of Babil
+Giant of Babil
+Cait Sith
+Roche
+Magitek Armor
+Miss Nanny
+Securitron
+Mr. House
+Automatron
+Cronk
+Zephyr
+B2 Battle Droid
+IG-100 MagnaGuard
+Octuptarra
+Hyena bomber
+MSE-6
+GNK power droid
+Treadwell
+ID10
+ID9
+KX-series
+Death Star droid
+R5-D2
+Q9-0 Zero
+CB-23
+CT-6LO
+Mister Bones
+8D8
+IG-88B
+DUM series
+GoBots|Go-Bots

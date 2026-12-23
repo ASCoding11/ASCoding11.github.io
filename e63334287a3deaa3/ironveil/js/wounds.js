@@ -1,4 +1,4 @@
-/* Midnight Ops: what a round does to a man (December 2026). Every round that strikes a soldier is followed through him, from
+/* WWII: Frontline: what a round does to a man (December 2026). Every round that strikes a soldier is followed through him, from
    his bones as they are posed this frame (zone(): the head, the chest, the belly, an arm, a leg; where it went in, where it
    came out): a little blood puffs back toward the shooter where it went in; out of the far side, the way the round was
    going, comes a spray of drops and a mist (much more from the head), and if a wall is close behind him it is spattered
@@ -137,14 +137,14 @@
       if (kind < 0.5) {      // a pool: a ragged edge that creeps out, lobes where it found low ground, darker and thicker in the middle
         float g = 1.0 - exp(-max(age, 0.0) / vD.w), R = 0.86 * g * (0.72 + 0.4 * n1);
         a = smoothstep(R, R - 0.06, r + (n2 - 0.5) * 0.16 + (n3 - 0.5) * 0.04);
-        col = mix(vec3(0.27, 0.042, 0.035), vec3(0.14, 0.018, 0.016), smoothstep(R, R * 0.3, r)); }
+        col = mix(vec3(0.13, 0.024, 0.021), vec3(0.055, 0.010, 0.009), smoothstep(R, R * 0.3, r)); }
       else if (kind < 1.5) {      // a spatter: a blot where most of it struck, streaks and drops thrown on the way it was going (+u)
         float blot = smoothstep(0.3, 0.12, length(vec2(p.x + 0.25, p.y * 1.3)) + (n2 - 0.5) * 0.22);
         float ang = atan(p.y, p.x + 0.45), rad = length(vec2(p.x + 0.45, p.y)), rays = smoothstep(0.75, 0.97, n(vec2(ang * 9.0 + sd, rad * 1.5)));
         float streak = rays * smoothstep(1.05, 0.35, rad) * smoothstep(0.1, 0.3, rad) * smoothstep(0.5, 0.0, abs(ang));
         float drops = smoothstep(0.82, 0.9, n3) * smoothstep(1.0, 0.45, r);
-        a = max(blot, max(streak, drops * 0.9)); col = vec3(0.28, 0.04, 0.035); }
-      else { a = smoothstep(1.0, 0.55, r + (n2 - 0.5) * 0.45); col = vec3(0.3, 0.045, 0.04); }      // a drop's spot
+        a = max(blot, max(streak, drops * 0.9)); col = vec3(0.17, 0.027, 0.023); }
+      else { a = smoothstep(1.0, 0.55, r + (n2 - 0.5) * 0.45); col = vec3(0.17, 0.028, 0.024); }      // a drop's spot (all three about half as bright since December 2026: they were scarlet by starlight)
       a *= smoothstep(0.0, 0.06, age) * smoothstep(90.0, 60.0, vDist);
       if (a < 0.01) discard;
       gl_FragColor = vec4(col * (uLight * 0.95 + vec3(0.012, 0.004, 0.004)), a * 0.93); }`;
@@ -226,7 +226,7 @@
      geometry is shared by every man who wears it), so a new wound looks only at the triangles on the bones it can mark */
   const TRI = new Map();
   function tris(s) {
-    const D = s.wd, src = []; for (const m of s.group.children) if (m.isSkinnedMesh && m !== s.sh && m !== D.mesh && m.geometry.attributes.skinIndex) src.push(m.geometry);
+    const D = s.wd, src = []; for (const m of s.group.children) if (m.isSkinnedMesh && m.visible && m !== s.sh && m !== D.mesh && m.geometry.attributes.skinIndex) src.push(m.userData.fine || m.geometry);      // (his full figure, however far off he is)
     const key = src.map((g) => g.uuid).join(); let T = TRI.get(key); if (T) return T;
     const by = []; for (let b = 0; b < 32; b++) by.push([]);
     src.forEach((g, gi) => { const pa = g.attributes.position.array, si = g.attributes.skinIndex.array, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : pa.length / 3) / 3;

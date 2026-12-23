@@ -192,6 +192,556 @@ sudrophone
 kuhlohorn
 comb and paper
 musical leaf
+subcontrabass saxophone
+c melody saxophone
+alto flute
+wooden flute
+baroque flute|traverso
+penny whistle
+bawu
+guan
+koudi
+paixiao
+danso
+taepyeongso
+sompoton
+venu
+mukhaveena
+murali
+frula
+dvojnice
+tilinca
+syrinx
+antara
+quenacho
+pinkillo
+moseno
+plains flute
+eagle bone whistle
+bone flute
+clay whistle
+pocket trumpet
+valve trombone
+contrabass trombone
+helicon
+fanfare trumpet
+herald trumpet
+aida trumpet
+alto clarinet
+clarinette d amour
+oboe da caccia
+rauschpfeife
+gemshorn
+sordun
+kortholt
+bassanelli
+douçaine
+biniou
+scottish smallpipes|smallpipes
+galician gaita|gaita gallega
+duda
+tsampouna
+biniou kozh
+cornemuse
+sackpipa
+torupill
+dudka
+mezwed
+shuvyr
+mey
+tenor recorder
+great bass recorder
+contrabass recorder
+sopranino recorder
+garklein recorder
+diatonic harmonica|blues harp
+tremolo harmonica
+octave harmonica
+bass harmonica
+chord harmonica
+pitch pipe
+police whistle
+sports whistle
+referee whistle
+swanee whistle
+siren whistle
+transverse ocarina
+xun
+saxello
+saxonette
+xaphoon
+venova
+tubax
+tenoroon
+octavin
+clarineo
+lyricon
+akai ewi
+pianica
+accordina
+claviola
+hornpipe
+pibcorn
+zummara
+tutek
+kawala
+shabbaba
+sipsi
+pipiza
+cifteli
+yidaki
+tsiranapogh
+chromatic harmonica
+Soprano flute
+Treble flute
+Flute d'amour|flauto d'amore
+Contra-alto flute
+Subcontrabass flute
+Hyperbass flute
+Double contrabass flute
+Fipple flute
+Duct flute
+Komabue
+Kagurabue
+Hotchiku
+Sogeum
+Junggeum
+Tungso
+Xindi
+Bangdi
+Qudi
+Khlui
+Khloy
+Palwei
+Suling
+Saluang
+Bangsi
+Tumpong
+Palendag
+Kalaleng
+Koauau
+Nguru
+Putorino
+Pukaea
+Putatara
+Fangufangu
+Rondador
+Pifano
+Flauta de millo
+Kuisi|gaita colombiana
+Chirimia
+Washint
+Atenteben
+Fula flute|tambin
+Odurugya
+Endere
+Lekolulo
+Alghoza|algoza
+Satara
+Pullanguzhal
+Tarpa
+Ney anban
+Salamuri
+Blul
+Choor
+Chopo choor
+Limbe
+Tsuur
+Svirel|svyrel
+Zhaleika
+Rozhok
+Kugikly
+Fluier
+Romanian pan flute|nai panflute
+Cimpoi
+Bucium
+Tulnic
+Floghera
+Souravli
+Askomandoura
+Furulya
+Hungarian duda
+Pistalka
+Willow flute|seljefloyte
+Tussefloyte
+Sjofloyte
+Spilapipa
+Harjedalspipa
+Stabule
+Birbyne
+Skuduciai
+Daudyte
+Trimitas
+Fluviol
+Txirula
+Silbote
+Pito rociero
+Gaita charra
+Xeremia
+Sac de gemecs
+Gaita de boto
+Cabrette
+Chabrette
+Bodega bagpipe|bodega
+Boha
+Veuze
+Great Irish warpipes
+Pastoral pipes
+Lincolnshire bagpipes
+Welsh pipes
+Cornish bagpipes
+Uilleann pipes
+Piva
+Baghet
+Surdelina
+Piffero
+Friscalettu
+Gajdy
+Koziol
+Diple
+Mih
+Gajde
+Dankiyo
+Mashak
+Sruti upanga
+Habban
+Jirba
+Soprillo
+Mezzo-soprano saxophone
+Conn-o-sax
+Slide saxophone
+Aulochrome
+Piccolo clarinet
+A clarinet
+Octocontrabass clarinet
+Soprano clarinet
+Turkish clarinet
+Contrabass sarrusophone
+Rothphone
+Piccolo oboe
+Baroque oboe
+Hautbois
+Lupophone
+Contrabass oboe
+Piccolo heckelphone
+Baroque bassoon
+Contraforte
+Bajon
+Cromorne
+Kelhorn
+Schreierpfeife
+Bass shawm
+Bladder pipe|platerspiel
+Stock-and-horn
+Reed pipe
+Diaulos
+Tibia
+Monaulos
+Memet
+Algaita
+Kakaki
+Pi nai
+Pi chanai
+Pi chawa
+Pi mon
+Sralai
+Sarunai|serunai
+Selompret
+Tarompet
+Preret
+Hne
+Kangling
+Dungkar
+Mohori
+Ransingha|narsinga
+Bhankora
+Turhi
+Nagfani
+Ken bau
+Lusheng
+Hulusheng
+Bili
+Houguan
+Haidi
+Mangtong
+Qeej
+Pi saw
+Saenghwang
+Nabal
+Nagak
+Hyangpiri
+Sepiri
+Dangpiri
+Horagai
+Charumera
+Baroque trumpet
+Rotary trumpet
+C trumpet
+E-flat trumpet
+Keyed trumpet
+Firebird trumpet
+Sopranino trombone
+Piccolo trombone
+Buccin
+Single horn
+Double horn
+Triple horn
+Vienna horn
+Mellophonium
+Parforce horn
+Descant horn
+Tenor tuba
+Subcontrabass tuba
+French tuba
+Soprano cornet
+E-flat cornet
+Cornett
+Cornettino
+Tenor cornett|lysarden
+Mute cornett
+Bass horn
+Russian bassoon
+Quinticlave
+Buccina
+Roman tuba
+Lituus
+Salpinx
+Nafir
+Boru
+Ligawka
+Erke
+Wakrapuku
+Trutruca
+Pifilca
+Pu conch|Hawaiian conch
+Bamboo trumpet
+Vaksin
+Abeng
+Kelp horn
+Whithorn
+Birch trumpet|naverlur
+Prillarhorn
+Fiscorn
+Flugabone
+Marching baritone
+Marching euphonium
+Contrabass bugle
+Soprano bugle
+Mellophone bugle
+Double-bell euphonium
+Saxtuba
+Antoniophone
+Normaphon
+Fluba
+Tromboon
+Trombonium
+Stadium horn
+Lepatata
+Kuduzela
+Sneng
+Tirucinnam
+Ekkalam
+Dord
+Harmonetta
+Party horn|party blower
+Duck call
+Goose call
+Train whistle
+Boatswain's call|bosun's whistle|boatswain's pipe
+Pea whistle
+Cuckoo whistle
+Blown bottle|bottle
+Wot
+Quills
+Larchemi|soinari
+Pendant ocarina
+Double ocarina
+Inline ocarina
+Huaca
+Tsuchibue
+Borrindo
+Bamboo saxophone
+Double clarinet
+Mock trumpet
+Benas
+Reclam de xeremies
+Yamaha WX5
+Roland Aerophone|aerophone
+Subcontrabass recorder
+Voice flute
+Sixth flute
+Precorder
+Hosaphone|hosepipe trumpet
+Blade of grass|grass whistle
+Lesiba
+Tangmuri
+Pepa
+Bulgarian duduk
+Yokobue
+Daepyeongso
+Hun
+Pasiyak
+Seruling
+Anata
+Pife
+Sundari
+Dvoyanka
+Dvojacka
+Fujarka
+Ocarina
+Sarewa
+Farai
+Double flute
+Triple flute
+Overtone flute
+Kalyuka
+Slide flute
+Garklein
+Csakan
+Double flageolet
+Picco pipe
+Boehm flute
+Keyed flute
+Renaissance flute
+Crystal flute
+Glass flute
+Jade flute
+Anasazi flute
+Hopi flute
+Tarahumara flute
+Mayan flute
+Aztec flute
+Chilean trutruka
+Tolo
+Pinquillo
+Mohoceno
+Clarin
+Clarin cajamarquino
+Quenilla
+Kena kena
+Lichiguayo
+Sicura
+Toyo
+Zanka
+Malta
+Chuli
+Jula jula
+Ayarachi
+Alto sarrusophone
+Alto crumhorn
+Alto shawm
+Alto bugle
+Alto melodica
+Bass melodica
+Echo cornet
+E-flat tuba
+E-flat alto horn
+E-flat bass
+B-flat bass
+BB-flat tuba
+English flageolet
+Enkwanzi
+EVI|electronic valve instrument
+Icilongo
+Igemfe
+Octocontra-alto clarinet
+Olifant
+Oja flute|oja
+Orlo
+Ottu
+Umtshingo
+Bass cornett
+Bass crumhorn
+Bass dulcian
+Bass ocarina
+Bass panpipes
+Bass rackett
+Bass sackbut
+Bass sarrusophone
+Bazooka
+Bifora
+Bigophone
+Bishguur
+Bock bagpipe
+Baroque recorder
+Bamboo clarinet
+Buffalo horn
+Bugle horn
+Buisine
+Bird call
+Tenor sackbut
+Alto sackbut
+Tenor crumhorn
+Soprano crumhorn
+Tenor shawm
+Soprano shawm|treble shawm
+Tenor sarrusophone
+Soprano sarrusophone
+Baritone sarrusophone
+Soprano ocarina
+Alto ocarina
+Tenor ocarina
+Triple ocarina
+Sweet potato ocarina
+Renaissance recorder
+Tenor flute
+Contrabass ocarina
+Great bass shawm
+Tenor dulcian
+Alto dulcian
+Soprano dulcian
+Contrabass sackbut
+Alto fife
+Bass fife
+Marching flute
+Band flute
+B-flat flute
+Piccolo fife
+Clarion
+Clarino
+Natural bugle
+Valve bugle
+Regent's bugle
+Tenor cor
+Tenor saxhorn
+Baritone saxhorn
+Bass saxhorn
+Contrabass saxhorn
+Soprano saxhorn
+Koenig horn
+Ballad horn
+Bersag horn
+Signal horn
+Jagdhorn
+Furst Pless horn|Pless horn
+Waldhorn
+Inventionshorn
+Omnitonic horn
+Hand horn
+Taille de hautbois
+Deutsche schalmei
+Slide cornet
+Bass flugelhorn
+Tenor trumpet
+Contrabass trumpet
+D trumpet
+Bach trumpet
+Jazz trumpet
+Herald horn
+State trumpet
+Long trumpet
+Thai trumpet|trae
+Trae ngon
+Pey ar|pey au
+Pey pok
+Khloy ek
+Sao truc
+Sao meo
+Tieu flute|tieu
+Ding nam
+Ding tac ta
+Keluri
+Kledi
 
 [drop]
 # You squeeze bellows on an accordion or concertina, and an organ is fed by bellows or a fan: nobody blows into them.

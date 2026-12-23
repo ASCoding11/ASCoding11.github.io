@@ -96,6 +96,268 @@ corrugator supercilii
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+scalp muscle|scalp muscles
+Epitrochleoanconeus
+Levator claviculae
+Peroneus quartus
+Accessory soleus
+Horner's muscle|horners muscle|tensor tarsi
+Riolan's muscle|riolans muscle
+Inferior tarsal muscle
+Thoracic diaphragm
+Pelvic diaphragm
+Gemellus
+Levator costae
+Transversus nuchae
+Chondroepitrochlearis
+Axillary arch muscle|langers arch
+Third head of biceps
+Fibularis digiti minimi
+Tibialis secundus
+Quadratus labii superioris
+Quadratus labii inferioris
+Triangularis
+Caninus
+Quadratus menti
+Pyramidalis nasi
+Compressor naris
+Dilator naris
+Levator menti
+Tensor palati
+Levator palati
+Azygos uvulae
+Ceratoglossus
+Arytenoid muscle
+Suspensory muscle of duodenum|ligament of treitz
+Sacrospinalis
+Longissimus dorsi
+Splenius colli
+Rectus capitis
+Serratus magnus
+Deltoideus
+Gluteus
+Levator glandulae thyroideae
+Thyroepiglottic
+Aryepiglottic
+Extensor carpi
+Flexor carpi
+Pronator
+Supinator brevis
+Extensor communis
+Flexor sublimis
+Flexor profundus
+Interosseous muscle|interosseous muscles
+Hamstrings muscle
+Biceps of the thigh
+Tibial muscle
+Fibular muscle
+Flexor accessorius
+Opponens hallucis
+Gemellus superior
+Gemellus inferior
+Obturator|obturators
+Quadratus
+Spinalis dorsi
+Semispinalis dorsi
+Rotatores breves
+Rotatores longi
+Interspinalis
+Intertransversarius
+Mimetic muscles
+Ciliaris
+Gluteus maximus
+Pectoralis major
+Latissimus dorsi
+Trapezius
+Rectus abdominis
+Gastrocnemius
+Masseter
+Sternocleidomastoid
+Iliopsoas
+Psoas
+Triceps brachii
+Deltoids|delts
+Upper traps
+Lower traps
+Middle traps
+Six pack
+Shin muscle
+Pyloric sphincter
+Upper esophageal sphincter
+Sphincter of Oddi
+Pubococcygeus
+Iliococcygeus
+Innermost intercostals
+Serratus posterior
+Rhomboid minor
+Longissimus capitis
+Longissimus cervicis
+Longissimus thoracis
+Iliocostalis cervicis
+Iliocostalis thoracis
+Spinalis thoracis
+Spinalis cervicis
+Obliquus capitis
+Suboccipital muscles
+Scalenus minimus
+Hyoglossus muscle
+Styloglossus muscle
+Palatoglossus
+Genioglossus muscle
+Palatopharyngeus
+Superior constrictor
+Middle constrictor
+Inferior constrictor
+Cricopharyngeus
+Aryepiglottic muscle
+Thyroepiglottic muscle
+Tensor tympani
+Superior tarsal muscle|mullers muscle
+Dilator pupillae
+Depressor septi
+Zygomaticus major
+Levator anguli oris muscle
+Risorius muscle
+Mentalis muscle
+Buccinator muscle
+Temporoparietalis
+Auricularis anterior
+Auricularis superior
+Auricularis posterior
+Pectoralis major muscle
+Brachialis muscle
+Brachioradialis muscle
+Triceps long head
+Triceps lateral head
+Triceps medial head
+Biceps long head
+Biceps short head
+Anconeus muscle
+Flexor pollicis brevis
+Extensor carpi radialis brevis
+Abductor digiti minimi
+Flexor digiti minimi
+Opponens digiti minimi
+Hypothenar muscles|hypothenar eminence
+Gluteus maximus muscle
+Obturator internus
+Obturator externus
+Tensor fascia lata|tfl
+Adductor magnus
+Biceps femoris long head
+Biceps femoris short head
+Gastrocnemius medial head
+Gastrocnemius lateral head
+Triceps surae
+Peroneus longus|fibularis longus
+Peroneus brevis
+Peroneus tertius
+Abductor digiti minimi pedis
+Flexor digiti minimi brevis
+Lumbricals of foot
+Dorsal interossei of foot
+Plantar muscles
+Abdominal muscles
+Core muscles
+Face muscles
+Transversus abdominis
+Quadratus lumborum muscle
+Intertransversarii muscles
+Subcostal muscles
+Diaphragm muscle
+Paraspinal muscles
+Deep neck flexors
+Levator ani muscle
+Papillary muscles
+Trabeculae carneae
+Pectinate muscles
+Muscularis mucosae
+Muscularis externa
+Muscularis propria
+Taenia coli
+Bronchial smooth muscle
+Vascular smooth muscle
+Fast twitch muscle
+Slow twitch muscle
+Supraspinatus muscle
+Teres minor muscle
+Teres major muscle
+Upper trapezius
+Lower trapezius
+Middle trapezius
+Pecs major
+Pecs minor
+Lat
+Trap
+Quad
+Glute
+Bi|bis
+Tri|tris
+Ab
+Oblique
+Calf muscle
+Hamstring
+Flexor
+Extensor
+Abductor
+Adductor
+Rotator|rotatores
+Sphincter muscle
+Infrahyoid
+Suprahyoid
+Strap muscles
+Intrinsic muscles of the hand
+Intrinsic muscles of the foot
+Hip external rotators
+Deep six
+Gemelli
+# (merged into obturator)
+Hip flexor
+Serratus
+Rhomboid
+Pectorals
+Abdominals
+Bicep
+Tricep
+Glute max
+Lats muscle
+Sternalis
+Platysma neck muscle
+Epicranius muscle
+Levator labii
+Depressor anguli
+Depressor labii
+Incisivus labii superioris
+Buccinators
+Smile muscle
+Quadriceps muscle
+Vastus intermedius muscle
+Tensor fasciae latae muscle
+Gluteus medius muscle
+Gluteus minimus muscle
+Obliquus externus abdominis
+Obliquus internus abdominis
+Rectus abdominis muscle
+Esophageal muscle
+Pyloric sphincter muscle
+Sphincter pupillae muscle
+Salpingopharyngeal
+Levator veli palatini muscle
+Musculus uvulae muscle
+Palatoglossal
+Hyoid muscles
+Facial expression muscles
+# (merged into scalp muscle)
+Shoulder blade muscles
+Scapular stabilizers
+Intercostal muscles
+Little finger muscles
+Big toe muscles
+Little toe muscles
+Hip rotators
+Posterior tibialis
+Fibularis tertius muscle
 # ---- everyday names and the data's repeats, as spellings of the hand-written muscle
 calf|gastrocnemius muscle|calf muscles|gastroc|lower leg muscle|gastrocnemeus
 neck muscle|sternocleidomastoid muscle|sternomastoid|sternocleidomastoideus|neck muscles|scm|neck|sternocleidomastoid muscles|sternocleidomastoids
@@ -191,7 +453,7 @@ Nasalis muscle|nasalis|nasal muscle|nose muscle
 Psoas major muscle|psoas major
 Muscles of mastication|mastication muscles|masticatory muscle
 Lumbricals of the hand|lumbricals|lumbrical|lumbrical muscles
-Dorsal interossei of the hand|dorsal interossei|interossei|interosseous muscles
+Dorsal interossei of the hand|dorsal interossei|interossei
 Musculus uvulae|uvula muscle|muscle of the uvula
 Auricular muscles|ear muscles|ear wiggling muscles|ear muscle
 Vocal muscle|vocalis|vocalis muscle
@@ -271,7 +533,7 @@ Rectus capitis anterior muscle|rectus capitis anterior
 Posterior cricoarytenoid muscle|posterior cricoarytenoid
 Salpingopharyngeus muscle|salpingopharyngeus
 Adductor hallucis muscle|adductor hallucis
-Rotatores muscles|rotatores
+Rotatores muscles
 Obliquus capitis superior muscle|obliquus capitis superior
 Flexor hallucis brevis muscle|flexor hallucis brevis
 Rectus capitis posterior minor muscle|rectus capitis posterior minor
@@ -311,6 +573,46 @@ Arrector pili|arrector pili muscle|arrector pili muscles|goosebump muscles|goose
 Detrusor|detrusor muscle|bladder muscle
 # The pad of muscle at the base of the thumb.
 Thenar muscles|thenar|thenar eminence|thumb muscle|thumb muscles|thumb pad muscles
+cremaster
+puborectalis
+myometrium
+uterine muscle
+precapillary sphincter
+orbicularis
+depressor
+levator
+arm muscle
+leg muscle
+hand muscle
+foot muscle
+finger muscle
+toe muscle
+throat muscle
+external rotators
+plantar flexors
+dorsiflexors
+neck flexors
+neck extensors
+inspiratory muscles
+expiratory muscles
+accessory muscles of respiration
+intrinsic laryngeal muscles
+extrinsic tongue muscles
+intrinsic tongue muscles
+deep back muscles
+gluteus quartus|scansorius
+palmaris profundus
+extensor digitorum brevis manus
+peroneocalcaneus internus
+dorsoepitrochlearis
+tensor fasciae suralis
+pectoralis minimus
+accessory flexor digitorum longus
+flexor carpi radialis brevis
+supraclavicularis
+cleido-occipitalis
+psoas tertius
+pectoralis intermedius
 
 [drop]
 # The same muscle the hand-written list already has, under its "X muscle" name (now a spelling, see [add]).

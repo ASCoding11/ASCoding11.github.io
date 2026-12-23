@@ -64,6 +64,17 @@ phoebe
 [deep]
 
 [add]
+# ---- batch additions
+Varuna
+Ixion
+Huya
+Varda
+Hygiea
+Vesta
+Pallas
+Dziewanna
+Gǃkúnǁʼhòmdímà|gkunhomdima
+2015 RR245
 # ---- spellings for the planets and dwarf planets
 earth|terra|world|our planet|planet earth|tierra|blue planet|gaia|erth
 mars|red planet|planet mars|marz

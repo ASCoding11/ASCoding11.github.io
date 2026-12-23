@@ -163,6 +163,498 @@ Glorified rice
 [deep]
 
 [add]
+# ---- more answers (batch 62)
+pea and feta salad
+radish and herb salad
+fennel and orange salad
+jicama and mango salad
+chayote salad
+okra salad
+plantain salad
+breadfruit salad
+taro salad
+cassava salad
+Brussels sprout and apple salad
+shaved carrot salad
+spiralized salad
+broccoli rice salad
+Asian kale salad
+kale and sweet potato salad
+kale and farro salad
+barley and mushroom salad
+bulgur and chickpea salad
+quinoa fattoush
+kale fattoush
+crouton salad
+ramen noodle slaw
+Thai quinoa salad
+jalapeno slaw
+Cajun slaw
+mustard slaw
+Hawaiian slaw
+papaya slaw
+fruit slaw
+beet slaw
+zucchini slaw
+cucumber slaw
+Asian pear salad
+persimmon and pomegranate salad
+kiwi and strawberry salad
+pineapple and mango salad
+guava salad
+starfruit salad
+rambutan salad
+berry and spinach salad
+grape and walnut salad
+date and orange salad
+plum and tomato salad
+nectarine and burrata salad
+raspberry and spinach salad
+# ---- more answers (batch 62)
+som tam poo
+yam pla duk fu
+yam khai dao|fried egg salad
+yam hed|mushroom yum
+crispy rice salad
+nam khao tod
+larb pla
+koi pla
+Vietnamese papaya salad
+nom banh choc
+Cambodian green mango salad
+Burmese pennywort salad
+lahpet
+Malaysian rojak
+pasembur salad
+Indonesian rujak
+lotek salad
+pecel
+Filipino atchara
+eggplant salad Filipino
+soybean sprout salad
+oi sobagi
+horenso goma ae
+gomae
+tofu dressing salad
+Japanese tuna salad
+Chinese wood ear salad
+Sichuan cucumber salad
+liangban
+cold tofu salad
+Chinese spinach peanut salad
+jellyfish salad
+Chinese chicken shredded salad|bang bang chicken salad
+bang bang chicken
+Indian koshimbir
+Maharashtrian kosambari
+Indian sprouts salad
+Indian corn salad
+kala chana salad
+Sri Lankan pol sambol salad
+mallum
+gotu kola mallum
+Nepali achar salad|achar
+aloo ko achar
+Pakistani kachumber
+Persian salad olivieh
+borani
+Turkish piyaz salad
+Turkish carrot salad
+Lebanese tabouleh
+Syrian fattoush
+batata harra salad
+salata tahini
+Israeli beet salad
+Israeli eggplant salad
+Israeli cabbage salad
+Moroccan zaalouk|zaalouk
+Moroccan taktouka
+Tunisian mechouia
+Algerian chakchouka salad
+Egyptian salata baladi
+Ethiopian azifa
+Ethiopian timatim fitfit
+Kenyan kachumbari salad
+South African potato salad
+South African beetroot salad
+South African three bean salad
+South African carrot and pineapple salad
+Mexican ensalada de pepino
+ensalada rusa Mexicana
+Mexican potato salad
+Mexican macaroni salad
+ensalada de nochebuena|Christmas Eve salad
+xec|xek
+Venezuelan chicken salad
+Peruvian solterito|solterito
+Peruvian causa salad
+Argentine ensalada rusa
+Chilean pebre salad
+Brazilian maionese salad|maionese
+Cuban ensalada de aguacate
+Dominican potato salad
+Puerto Rican potato salad
+Puerto Rican macaroni salad
+Trinidad chow|chow
+Hawaiian poke salad
+lomi lomi salmon
+Samoan oka|oka
+Tahitian poisson cru|poisson cru
+Fijian kokoda|kokoda
+Chicago chopped salad
+Cajun potato salad
+# ---- more answers (batch 62)
+arugula and parmesan salad
+arugula and pear salad
+kale and apple salad
+kale and cranberry salad
+spinach and feta salad
+spinach and quinoa salad
+quinoa and roasted vegetable salad
+couscous and chickpea salad
+chickpea and avocado salad
+white bean and tuna salad
+edamame and corn salad
+corn and zucchini salad
+cucumber and mint salad
+cucumber and radish salad
+cucumber and feta salad
+cucumber avocado salad
+marinated cucumber salad
+tomato and basil salad
+tomato and burrata salad
+tomato and peach salad
+tomato and watermelon salad
+tomato and bread salad
+tomato and cucumber and onion salad
+beet and apple salad
+beet and walnut salad
+carrot and ginger salad
+carrot and orange salad
+carrot and cabbage salad
+carrot and beetroot salad
+apple and fennel salad
+apple and cheddar salad
+apple and cabbage slaw
+pear and arugula salad
+melon and prosciutto salad
+watermelon and feta salad
+strawberry and goat cheese salad
+orange and avocado salad
+citrus and avocado salad
+grapefruit and avocado salad
+pomelo and shrimp salad
+mango and chicken salad
+mango and shrimp salad
+mango and black bean salad
+papaya and shrimp salad
+pineapple chicken salad
+grape and chicken salad
+cherry and arugula salad
+persimmon salad
+pomegranate and feta salad
+cookout pasta salad
+diner salad
+wedge with blue cheese
+chopped wedge salad
+blue cheese wedge salad
+egg and bacon salad
+ham and pasta salad
+chicken and mango salad
+chicken and avocado salad
+chicken and quinoa salad
+chicken and rice salad
+chicken and potato salad
+chicken and apple salad
+chicken and pear salad
+chicken and noodle salad
+chicken orzo salad
+chicken couscous salad
+chicken kale salad
+chicken spinach salad
+chicken tortellini salad
+chicken shawarma salad
+chicken souvlaki salad
+chicken gyro salad
+chicken tikka salad
+tandoori chicken salad
+teriyaki chicken salad
+ranch chicken salad
+chicken satay salad
+peanut chicken salad
+roast duck salad
+pork belly salad
+lamb and feta salad
+lamb kofta salad
+beef bulgogi salad
+beef and noodle salad
+beef and broccoli salad
+steak and avocado salad
+tuna and potato salad
+tuna and sweetcorn salad
+tuna and cucumber salad
+tuna and tomato salad
+salmon and quinoa salad
+salmon and potato salad
+salmon and asparagus salad
+salmon and cucumber salad
+shrimp and pasta salad
+shrimp and mango salad
+shrimp and corn salad
+shrimp and cucumber salad
+shrimp and noodle salad
+shrimp and quinoa salad
+shrimp and grapefruit salad
+prawn noodle salad
+crab and mango salad
+scallop and bacon salad
+mussel salad
+clam salad
+squid and chorizo salad
+octopus and chickpea salad
+herring and potato salad
+smoked mackerel and beet salad
+smoked fish salad
+whitefish salad
+cod salad
+anchovy and tomato salad
+sardine and tomato salad
+feta and watermelon salad
+goat cheese and beet salad
+bocconcini salad
+halloumi and watermelon salad
+paneer salad
+blue cheese and pear salad
+cheddar and apple salad
+parmesan salad
+tofu and noodle salad
+tofu and sesame salad
+tempeh salad
+seitan salad
+vegan chicken salad
+vegan potato salad
+vegan pasta salad
+vegan Caesar salad
+vegan Greek salad
+vegan taco salad
+vegetarian Cobb salad
+roasted mushroom salad
+roasted beet and arugula salad
+grilled onion salad
+caramelized onion salad
+shallot salad
+artichoke and olive salad
+heart of palm salad
+palm heart salad
+avocado and corn salad
+avocado and mango salad
+caper salad
+giardiniera
+marinated vegetable salad
+antipasto pasta salad
+Cobb pasta salad
+pesto orzo salad
+Mediterranean lentil salad
+Mediterranean bean salad
+Asian quinoa salad
+Japanese noodle salad
+Korean noodle salad
+Chinese potato salad
+Chinese tofu salad
+ginger dressing salad
+Japanese steakhouse salad
+Korean beef salad
+kimchi salad
+Indian chickpea salad
+Indian onion salad
+Indian carrot salad
+Mexican cucumber salad
+taco pasta salad
+enchilada salad
+Cuban avocado salad
+Peruvian quinoa salad
+Brazilian potato salad
+Argentine potato salad
+Chilean potato salad
+Colombian fruit salad|salpicon de frutas
+Jamaican coleslaw
+Hawaiian chicken salad
+Hawaiian potato salad
+Polynesian salad
+African salad|abacha
+Nigerian coleslaw
+Ghana salad
+Moroccan beet salad
+Moroccan lentil salad
+Tunisian tuna salad
+Egyptian lentil salad
+Turkish white bean salad
+Turkish eggplant salad
+Lebanese fattoush
+Lebanese tabbouleh
+Israeli tomato salad
+Yemeni salad
+Greek potato salad
+Greek bean salad
+Greek orzo
+Greek lentil salad
+Greek cucumber salad
+Italian potato salad
+Italian bean salad
+Italian tomato salad
+Italian seafood salad
+Italian rice salad
+Spanish potato salad
+Spanish tomato salad
+Spanish rice salad
+French tomato salad
+French green salad
+German bean salad
+German egg salad
+German herring salad
+Swiss cheese salad
+Austrian cucumber salad
+Belgian salad
+Scandinavian salad
+Swedish potato salad
+Swedish beet salad
+Danish cucumber salad
+Russian potato salad
+Russian carrot salad
+Polish cucumber salad
+Czech cabbage salad
+Hungarian potato salad
+Bulgarian cucumber salad
+Serbian cabbage salad
+Croatian potato salad
+Bosnian salad
+Albanian salad
+Georgian tomato salad
+Armenian bean salad
+# ---- more answers (batch 62)
+microgreens salad
+Brussels sprouts slaw
+Cajun chicken salad
+turkey Cobb salad
+tuna bean salad
+smoked trout salad
+mackerel salad
+sardine salad
+anchovy salad
+scallop salad
+taco bowl salad
+chorizo salad
+prosciutto salad
+pastrami salad
+pork salad
+lamb salad
+egg mayonnaise salad
+cobb egg salad
+pear and gorgonzola salad
+candied pecan salad
+pomegranate salad
+banana salad
+Chinese cucumber salad
+Cypriot salad
+Moroccan salad
+Tunisian salad
+Algerian salad
+Ethiopian salad
+Nigerian salad
+Ghanaian salad
+South African salad
+chakalaka
+Romanian salad
+Hungarian cucumber salad
+Polish salad
+Czech potato salad
+Dutch salad
+Swedish salad
+Danish potato salad
+Norwegian salad
+Finnish salad
+Lithuanian salad
+Ukrainian salad
+Georgian salad
+Armenian salad
+Azerbaijani salad
+Kazakh salad
+Mongolian salad
+Chinese smashed cucumber
+Sichuan salad
+Taiwanese salad
+Japanese salad
+wafu salad
+Korean salad
+Filipino salad
+Singapore salad
+yam woon sen
+yam nua
+Burmese tea leaf salad|lahpet thoke
+Lao salad
+Sri Lankan salad
+pol sambol
+gotu kola sambol
+Nepali salad
+Pakistani salad
+Iranian salad
+Turkish shepherd salad
+Mexican street corn salad|esquites salad
+jicama salad
+Peruvian salad
+Brazilian salad
+vinagrete
+Argentine salad
+Colombian salad
+Cuban salad
+Caribbean salad
+Jamaican salad
+Puerto Rican salad
+Portuguese salad
+caponata
+Tuscan salad
+Neapolitan salad
+Sardinian salad
+Maltese salad
+French salad
+German salad
+British salad
+ploughmans salad
+Irish salad
+Scottish salad
+American salad
+bacon ranch potato salad
+succotash salad
+Mexican pasta salad
+Southwest pasta salad
+Frito salad
+cottage cheese jello salad
+perfection salad
+cauliflower bacon salad
+spinach artichoke salad
+lentil and beet salad
+chickpea and tuna salad
+Buddha bowl salad
+cobb chopped salad
+Israeli chopped salad
+Persian cucumber salad
+Lebanese potato salad
+Egyptian tomato salad
+avocado and egg salad
+tuna and avocado salad
+salmon avocado salad
+avocado tomato salad
+guacamole salad
+mango salsa
+fruit salsa
+spinach orange salad
+mushroom and herb salad
+herb salad
+mint salad
+dill salad
+Sauerkraut salad
+pickle salad
+nettle salad
 # ---- answers the said list names that the list was missing
 Mediterranean salad|mediterranean salads|mediterranean chopped salad|mediterranean green salad
 Fajita salad|chicken fajita salad|fajita salads
@@ -221,7 +713,6 @@ coronation chicken|coronation chicken salad|coronation salad|jubilee chicken|cor
 crab salad|crabmeat salad|imitation crab salad|krab salad|crab stick salad|crab and corn salad|krabovy salat|seafood pasta crab salad|crab mayo|dressed crab salad|crab and avocado salad|surimi salad|deli seafood salad|mixed seafood salad|king crab salad|seafood louie
 lobster salad|lobster and avocado salad|lobster mayo|maine lobster salad|lobster roll filling|langostino salad|crayfish salad|crawfish salad
 antipasto salad|italian sub salad|italian deli salad|antipasta salad|italian house salad|olive garden salad|salami salad|italian grinder salad|grinder salad|sub in a tub|hoagie salad|italian antipasto salad|pepperoni salad
-panzanella|panzanella salad|tuscan bread salad|italian bread salad|panzanella toscana|bread and tomato salad|panmolle|panzanella di pane
 thai salad|yam nuea|yum nua|thai beef noodle salad|yam neua|thai steak salad|thai waterfall beef|crying tiger salad|thai noodle salad|yum nuea|spicy thai salad|thai chopped salad
 larb|laap|lahb|larb gai|laab gai|larb moo|chicken larb|pork larb|larb salad|laap salad|larp|lao meat salad|larb neua|beef larb|minced meat salad|duck larb|larb ped
 beetroot salad|roasted beet salad|beet and feta salad|beetroot and feta salad|rote bete salat|salade de betteraves|pantzarosalata|pickled beet salad|rodbetssallad|rödbetssallad|ensalada de betabel|ensalada de remolacha|beetroot and walnut salad|beet and orange salad|beet arugula salad|golden beet salad|beet walnut salad|ensalada de betarraga|svekolny salat|beet and garlic salad
@@ -245,11 +736,6 @@ cookie salad|fudge stripe cookie salad|oreo fluff|oreo salad|cookies and cream s
 macedonia|macedonia di frutta|macedoine de fruits|macedonia de frutas|macedonia salad|italian fruit salad|macedoine de legumes
 shopska salad|shopska salata|sopska salata|sopska|bulgarian salad|shopska salat|šopska salata|šopska|balkan salad|macedonian salad|ovcharska salad|ovcharska salata|shepherd's salad bulgarian
 israeli salad|salat katzutz|salat aravi|salad shirazi|salade shirazi|persian salad|jerusalem salad|salata arabieh|arabic salad|salatat arabiya|lebanese salad|palestinian salad|salata falahiyeh|farmers salad|middle eastern salad|salat yerakot|salata baladi|egyptian salad|chopped israeli salad|salade arabe|syrian salad|jordanian salad|salat israeli|iraqi salad|salata naameh
-turkish salad|coban salad|choban salad|çoban salatası|çoban salad|coban salata|turkish shepherd's salad|shepherds salad turkish|choban salatasi|turkish tomato salad|turkish chopped salad|mevsim salatasi|kasik salatasi|spoon salad|turkish spoon salad
-kisir|kısır|turkish bulgur salad|kisir salad|kisir salatasi|bulgur salad turkish|turkish tabbouleh|eetch|itch|armenian bulgur salad
-piyaz|turkish bean salad|antalya piyazi|fasulye piyazi|piyaz salad|white bean piyaz|tahinli piyaz
-horta|horta vrasta|boiled greens|greek greens|wild greens salad|vlita|horta salad|greek boiled greens
-dakos|ntakos|dakos salad|cretan salad|koukouvagia|cretan dakos|kritiki salata|cretan rusk salad
 lentil salad|french lentil salad|puy lentil salad|salade de lentilles|green lentil salad|black lentil salad|beluga lentil salad|linsensalat|lentil and feta salad|warm lentil salad|ensalada de lentejas|lentil tabbouleh|azifa|lentil and goat cheese salad|red lentil salad|lentil and halloumi salad
 chickpea salad|garbanzo salad|garbanzo bean salad|mediterranean chickpea salad|chickpea and feta salad|greek chickpea salad|balela|balela salad|chana salad|chickpea tuna salad|chickpea cucumber salad|chana chaat|kala chana chaat|sundal|chickpea avocado salad|moroccan chickpea salad|ensalada de garbanzos|chickpea tomato salad|smashed chickpea salad|curried chickpea salad|salada de grao|salada de grao de bico|chickpea and cod salad
 black bean salad|black bean and corn salad|black bean corn salad|bean and corn salsa salad|mexican bean salad|black bean mango salad|black bean quinoa salad|texas caviar salad|cowboy salad|black bean avocado salad|southwestern black bean salad|black bean and rice salad
@@ -297,7 +783,6 @@ namul|kong namul|sigeumchi namul|spinach namul|bean sprout namul|namul banchan|s
 musaengchae|mu saengchae|korean radish salad|spicy radish salad|korean radish slaw|mu saeng chae|korean daikon salad|musaengchae salad|spicy korean radish
 korean potato salad|gamja salad|gamja saelleodeu|korean style potato salad|korean bbq potato salad|kbbq potato salad
 japanese potato salad|potato sarada|poteto sarada|japanese style potato salad|izakaya potato salad|potesara|japanese mashed potato salad
-kani salad|kanikama salad|japanese crab salad|spicy kani salad|kani mango salad|crab stick cucumber salad|kani cucumber salad|sushi crab salad|spicy crab salad|kani kama salad|kani su
 glass noodle salad|yum woonsen|yam wun sen|thai glass noodle salad|harusame salad|bean thread salad|cellophane noodle salad|yum woon sen salad|mung bean noodle salad|vermicelli salad|japchae salad|chinese glass noodle salad|liang ban fen si|spicy glass noodle salad|yam wunsen|yum wun sen|bean thread noodle salad
 noodle salad|sesame noodle salad|cold sesame noodles|vietnamese noodle salad|bun salad|rice noodle salad|bun thit nuong salad|udon salad|peanut noodle salad|cold soba salad|hiyashi chuka|vermicelli noodle salad|bun cha salad|vermicelli bowl|soba noodle salad|rice vermicelli salad|cold ramen salad|chilled noodle salad|egg noodle salad|thai rice noodle salad|bun bo xao|liangmian salad|cold noodles|chinese noodle salad|zoodle salad|pad thai salad|chow mein salad|crunchy noodle salad
 rainbow salad|rainbow chopped salad|rainbow slaw|eat the rainbow salad|let thoke sone|burmese rainbow salad|rainbow veggie salad|rainbow thai salad|rainbow pasta salad|let thoke|rainbow crunch salad
@@ -316,11 +801,9 @@ tuna nicoise|tuna nicoise salad|seared tuna nicoise|tuna pasta|tuna pasta mayo|t
 orzo salad|greek orzo salad|lemon orzo salad|orzo pasta salad|mediterranean orzo salad|orzo feta salad|orzo and feta salad|risoni salad|shrimp orzo salad|orzo vegetable salad|orzo spinach salad|kritharaki salat|kritharaki salad
 tortellini salad|tortellini pasta salad|cheese tortellini salad|pesto tortellini salad|italian tortellini salad|tortellini caprese|greek tortellini salad|ravioli salad|cold tortellini salad|tortellini antipasto salad|spinach tortellini salad|caesar tortellini salad
 greek pasta salad|mediterranean pasta salad|greek rotini salad|greek macaroni salad|greek penne salad|feta pasta salad greek|greek pasta|greek tortellini pasta salad|greek orzo pasta salad
-macaroni and cheese salad|macaroni salad hawaiian|hawaiian macaroni salad|plate lunch mac salad|macaroni cheese salad|local mac salad|hawaiian style mac salad|cheddar macaroni salad|mac and cheese salad|ono mac salad|potato mac salad|hawaiian potato mac salad
 amish macaroni salad|amish pasta salad|sweet macaroni salad|amish potato salad|pennsylvania dutch macaroni salad|amish style macaroni salad|sweet amish macaroni salad
 seven layer salad|7-layer salad|seven-layer salad|7 layer pea salad|overnight salad|overnight layered salad|seven layer pea salad|24 hour layered salad|7 layer|seven layer|seven layer lettuce salad|make ahead layered salad|twenty four hour layered salad
 layered salad|schichtsalat|layer salad|trifle salad|trifle bowl salad|layered taco salad|mason jar salad|salad in a jar|jar salad|layered greek salad|layered cobb salad|layered vegetable salad|layered pasta salad|stacked salad|layered lettuce salad|layered cornbread salad
-cornbread salad|corn bread salad|southern cornbread salad|layered cornbread|cornbread panzanella|mexican cornbread salad|cornbread and bean salad
 ramen salad|ramen slaw salad|crunchy ramen salad|oriental ramen salad|ramen cabbage salad|ramen coleslaw|ramen broccoli slaw|top ramen salad|ramen crunch salad|chinese ramen salad|crunchy ramen noodle salad|asian ramen salad|ramen noodle coleslaw
 wheat berry salad|farro and vegetable salad|pearl barley salad|bulgur wheat salad|bulghur salad|spelt salad|grain salad|ancient grain salad|mixed grain salad|cracked wheat salad|insalata di farro|wheatberry salad|buckwheat salad|millet salad|kasha salad|kamut salad|wild rice and cranberry salad|ebly salad|rye berry salad|sorghum salad|amaranth salad|whole grain salad|grain and vegetable salad|dinkelsalat|farro and arugula salad|roasted vegetable grain salad
 freekeh salad|freekah salad|frikeh salad|freekeh and herb salad|freekeh tabbouleh|farik salad|freekeh pomegranate salad|freekeh and chickpea salad|smoked wheat salad|freeka salad
@@ -347,7 +830,6 @@ fig salad|fig and goat cheese salad|fig and prosciutto salad|fig and arugula sal
 peach salad|peach and burrata salad|peach caprese|peach and prosciutto salad|peach and tomato salad|peach and mozzarella salad|peach arugula salad|peach and feta salad|peach and goat cheese salad|nectarine salad|peach panzanella|grilled nectarine salad|peach and corn salad|stone fruit salad|peach caprese salad|peach and blueberry salad|peach and basil salad|plum salad|apricot salad|grilled stone fruit salad|peach and pecan salad
 melon salad|melon and ham|prosciutto e melone|prosciutto and melon|cantaloupe salad|melon and feta salad|melon mint salad|honeydew salad|melon ball salad|melon and cucumber salad|melon balls|prosciutto melon salad|cantaloupe and prosciutto|melon and mozzarella|three melon salad|compressed melon salad|melon and parma ham|ham and melon|melon and mint salad|rockmelon salad|cantaloupe prosciutto salad|melon prosciutto mozzarella
 berry salad|mixed berry salad|berry spinach salad|triple berry salad|blueberry salad|berry and feta salad|berry and goat cheese salad|blueberry spinach salad|berry fruit salad|summer berry salad|raspberry salad|blackberry salad|berry and almond salad|blueberry feta salad|red white and blue salad|berry chicken salad|berry almond salad|berry pecan salad|blueberry corn salad|very berry salad|blueberry and goat cheese salad|berry walnut salad|blueberry walnut salad
-tropical fruit salad|tropical salad|hawaiian fruit salad|pineapple mango salad|caribbean fruit salad|tropical fruit bowl|island fruit salad|exotic fruit salad|tropical fruit medley|papaya fruit salad|buko salad|buko fruit salad|filipino buko salad|young coconut salad|buko pandan|buko pandan salad|coconut fruit salad|bionico|bionicos|mexican fruit salad|fruta con chile|fruta picada|fruit with tajin|mexican fruit cup|vaso de fruta|pina colada fruit salad|kiwi salad|papaya mango salad|dragon fruit salad|lychee salad|passion fruit salad|es buah salad|ripe papaya salad
 # ---- data answers that need their common spellings
 Eggplant salads and appetizers|aubergine salad|roasted eggplant salad|melitzanosalata|patlican salatasi|salat hatzilim|eggplant salad israeli|ensaladang talong|filipino eggplant salad|salata de vinete|romanian eggplant salad|grilled aubergine salad|smoky eggplant salad|kyopolou|salata aswad|babaganoush salad|malidzano|patlican salata|baigan salad|charred eggplant salad|marinated eggplant salad|thai eggplant salad|yam makhuea yao|chinese eggplant salad|liangban qiezi|eggplant and tomato salad|badrijani salad
 cabbage salad|shredded cabbage salad|lahanosalata|politiki salata|politiki|salatat malfouf|malfouf salad|lebanese cabbage salad|white cabbage salad|kapusta salad|cabbage and carrot salad|chinese cabbage salad|ensalada de repollo|kaposztasalata|savoy cabbage salad|cabbage carrot salad|surowka z kapusty|surowka|surówka|japanese cabbage salad|tonkatsu cabbage|sambharo|green cabbage salad|vitaminny salat|ethiopian cabbage salad|cabbage and apple salad|salade de chou|cabbage and peanut salad|crunchy cabbage salad|hawaij cabbage salad|kool sla|koolsla|cabbage mint salad|cabbage and dill salad|salata de varza|zelny salat|kupus salata|sweet and sour cabbage salad|repollo salad|ensalada de col
@@ -373,7 +855,6 @@ Mechouia salad|mechouia|slata mechouia|salade mechouia|tunisian grilled salad|me
 Dandelion salad|dandelion greens salad|salade de pissenlits|pissenlit salad|dandelion and bacon salad|salade de pissenlit au lard|radicchio di campo|lowenzahnsalat|dandelion green salad|pissenlits au lard|rohrlsalat|regrat salad|wild dandelion salad|cicoria salad|pennsylvania dutch dandelion salad
 Sabich salad|sabich bowl|sabih salad|sabich plate|deconstructed sabich|sabich salad bowl
 pizza salad|pizzasallad|swedish pizza salad|pizza slaw|pizzasalat|swedish cabbage salad|pizza cabbage salad|pizzeria salad|pizzasalad|vitkalssallad|vitkålssallad|kebab salad swedish
-California salad|california chicken salad|california avocado salad|cali salad|california chopped salad|california greens|california roll salad|sushi salad|california kale salad|california harvest salad|california sprout salad
 celery root salad|celeriac and apple salad|kereviz salatasi|celery root slaw|celery root and apple salad|celeriac apple salad|waldorf celeriac salad|selleriesalat mit apfel|rauwe selderij salade|knolselderij salade|turkish celeriac salad|celeriac walnut salad
 Chilean salad|ensalada chilena|ensalada a la chilena|tomato onion salad chilean|chilean tomato salad|chilean tomato onion salad
 Afghan salad|salata afghani|afghan salata|afghani salad|salaata|afghan tomato cucumber salad
@@ -413,7 +894,6 @@ Salade périgourdine|perigourdine salad|salade perigourdine|perigord salad|salad
 Salade cauchoise|cauchoise salad|normandy potato salad|normandy salad|salade normande|potato celery ham salad
 Salade comtoise|comtoise salad|comte salad|franche comte salad|salade franc comtoise|salade au comte|salade jurassienne
 Lyutika|ljutika|lutika|bulgarian pepper relish salad|lyutika salad|lyutenitsa salad|roasted pepper and tomato salad bulgarian
-Urnebes|urnebes salata|urnebes salad|serbian cheese salad|serbian spicy cheese salad|urnebes spread
 Hmiss|hmis|felfel mechoui|algerian pepper salad|algerian roasted pepper salad|slata mechouia algerienne|ifelfel|algerian grilled salad|salade de poivrons grilles|hmiss algerien|chlita|felfla|hmiss salad
 Kuluban|kuluban jepara|javanese kuluban
 Plecing kangkung|pelecing kangkung|plecing|lombok water spinach salad|kangkung plecing|plecing kangkung lombok|water spinach salad|kangkong salad|ensaladang kangkong|morning glory salad|yam pak boong|ong choy salad|rau muong salad
@@ -448,6 +928,732 @@ Gỏi nhệch|goi nhech|eel salad vietnamese|goi ca nhech|nhech salad
 Käferbohnensalat|kaferbohnensalat|styrian bean salad|scarlet runner bean salad|styrian runner bean salad|austrian bean salad|kaeferbohnensalat|steirischer kaferbohnensalat|runner bean and pumpkin seed oil salad|bohnensalat mit kernol|styrian salad|kernol salat|pumpkin seed oil salad|steirischer salat|backhendlsalat|fried chicken salad austrian|styrian fried chicken salad|vogerlsalat|feldsalat|lamb's lettuce salad|lambs lettuce salad|mache salad|corn salad greens|rapunzel salad|nusslisalat|nüsslisalat|field salad|feldsalat mit speck|salade de mache|vogerlsalat mit erdapfel|rapunzelsalat|doucette salad
 Salată de boeuf|salata de boeuf|salata boeuf|romanian beef salad|romanian potato salad|salata de beuf|romanian olivier|boeuf salad|salata de bef|romanian christmas salad|beef salad romanian
 Şakşuka|saksuka|turkish saksuka|turkish fried vegetable salad|sakshuka turkish|patlican saksuka|saksuka meze
+sorrel salad
+alfalfa salad
+ditalini salad
+dill pickle pasta salad
+crab pasta salad
+hawaiian macaroni salad
+ham macaroni salad
+chicken macaroni salad
+buko salad
+apple snickers salad
+banana pudding salad
+heavenly hash
+dill cucumber salad
+sour cream cucumber salad
+burdock salad
+gobo salad
+potato salad japanese style
+macaroni salad japanese style
+chuka salad
+negi salad
+cold eggplant salad
+liang ban huang gua
+tofu skin salad
+celtuce salad
+pig ear salad
+tripe salad
+chicken feet salad
+shredded potato salad
+barbecue slaw
+apple coleslaw
+cilantro lime slaw
+chipotle slaw
+blue cheese slaw
+bacon slaw
+grilled caesar
+steak caesar salad
+caesar wrap salad
+brussels sprout caesar
+cretan salad
+politiki salad
+fava salad
+gigantes salad
+soybean salad
+borlotti bean salad
+split pea salad
+mexican quinoa salad
+lemon quinoa salad
+jeweled couscous salad
+crouton and tomato salad
+cornbread panzanella
+sourdough panzanella
+winter panzanella
+grilled bread salad
+egg salad with bacon
+egg and potato salad
+egg and avocado salad
+egg and pickle salad
+buffalo chicken pasta salad
+chicken bacon ranch pasta salad
+popcorn chicken salad
+mediterranean chicken salad
+orange chicken salad
+jerk chicken salad
+elote salad
+esquites
+corn salad mexican style
+mango pico salad
+cucumber pico salad
+ensalada de palta
+ensalada de chayote
+ensalada de berros
+ensalada de mariscos
+ensalada de pasta
+leche de tigre salad
+mango ceviche
+hearts of palm ceviche
+seafood ceviche
+tuna poke salad
+sashimi salad
+sushi salad
+chirashi salad
+tuna tartare salad
+salmon tartare salad
+nicoise with seared tuna
+salade parisienne
+salade de concombre
+salade au chevre
+salade auvergnate
+salade savoyarde
+salade nordique
+salade grecque
+mushroom a la grecque
+leeks a la grecque
+artichokes a la grecque
+salade de haricots verts
+salade cesar
+salade de quinoa
+salade de pates
+insalata di mare
+panzanella toscana
+caprese with burrata
+caprese with peaches
+strawberry caprese
+avocado caprese
+pasta caprese
+fennel and parmesan salad
+shaved beet salad
+raw beet salad
+kale quinoa salad
+kale and brussels sprout salad
+kale and butternut salad
+kale and pomegranate salad
+spinach and apple salad
+spinach and pear salad
+spinach and orange salad
+spinach and goat cheese salad
+spinach and beet salad
+arugula and fig salad
+arugula and strawberry salad
+arugula and watermelon salad
+arugula and prosciutto salad
+arugula and orange salad
+arugula and avocado salad
+arugula and tomato salad
+rocket and parmesan salad
+endive and blue cheese salad
+radicchio and pear salad
+chicory and orange salad
+boston lettuce salad
+buttercrunch salad
+cos lettuce salad
+gem lettuce salad
+hearts of romaine salad
+grilled romaine salad
+grilled lettuce salad
+charred broccoli salad
+cauliflower salad with bacon
+cauliflower couscous salad
+mock potato salad
+keto potato salad
+fingerling potato salad
+herb potato salad
+pesto potato salad
+greek yogurt potato salad
+potato egg salad
+potato and green bean salad
+potato and leek salad
+potato and herring salad
+potato and beet salad
+potato and pickle salad
+potato and cucumber salad
+potato and chorizo salad
+sweet potato and kale salad
+butternut and lentil salad
+squash and farro salad
+carrot and cumin salad
+carrot and coriander salad
+beet and lentil salad
+beet and quinoa salad
+beet and horseradish salad
+beetroot and goat cheese salad
+beetroot and orange salad
+beetroot and apple salad
+grilled pepper salad
+pepper and onion salad
+pepper and tomato salad
+summer squash salad
+tomato and avocado salad
+tomato and olive salad
+tomato and corn salad
+tomato and bean salad
+green tomato salad
+corn and pepper salad
+corn and cucumber salad
+creamed corn salad
+pea and radish salad
+snow pea salad
+asparagus and prosciutto salad
+grilled artichoke salad
+olive and feta salad
+shiitake salad
+oyster mushroom salad
+avocado and cucumber salad
+avocado and citrus salad
+avocado and orange salad
+avocado and crab salad
+avocado tuna salad
+avocado salmon salad
+avocado bean salad
+avocado quinoa salad
+radish and butter salad
+radish and orange salad
+daikon radish salad
+jicama and orange salad
+jicama and cucumber salad
+jicama and apple salad
+kohlrabi and apple salad
+celery and walnut salad
+celery and blue cheese salad
+celery and parsley salad
+coriander salad
+basil salad
+herb and grain salad
+herby salad
+green herb salad
+fines herbes salad
+microgreen salad
+flower salad
+edible flower salad
+nasturtium salad
+nettle and potato salad
+foraged salad
+wild green salad
+mixed bean and herb salad
+apple and pecan salad
+apple and blue cheese salad
+apple and cranberry salad
+apple and beet salad
+apple and carrot salad
+apple and kale salad
+apple and spinach salad
+apple and grape salad
+pear and pomegranate salad
+pear and fig salad
+pear and spinach salad
+pear and prosciutto salad
+peach and arugula salad
+grape salad with cream cheese
+blood orange and fennel salad
+kiwi salad
+pineapple salsa salad
+mango and avocado salad
+mango and papaya salad
+papaya and lime salad
+som tam lao
+tum som
+yam som o salad
+yam pla
+yam pla muk
+yam moo yor
+yam kai dao
+yam nam tok
+thai shrimp salad
+lao larb
+laphet thoke
+tea leaf salad
+burmese chickpea tofu salad
+filipino ensalada
+ensaladang pipino
+ulam raja salad
+pecel salad
+balinese salad
+lawar
+rujak pengantin
+lohei
+oi muchim salad
+korean scallion salad
+naengchae
+gyeoja naengchae
+tofu muchim
+gim muchim
+kkaennip salad
+yangbaechu salad
+korean slaw
+kimchi slaw
+onion salad indian
+laccha onion salad
+sirka pyaz
+dahi chaat
+moong salad
+chickpea chaat
+masala peanut salad
+paneer tikka salad
+tandoori salad
+kerala salad
+gujarati salad
+bengali salad
+kashmiri salad
+sri lankan salad mallung
+gotukola salad
+kale mallung
+cabbage mallung
+seeni sambol
+lunu miris
+nepali cucumber salad
+tibetan salad
+afghan tomato salad
+salata shirazi
+persian shirazi salad
+olivieh salad
+borani esfanaj
+borani bademjan
+kashk e bademjan
+mirza ghasemi
+salad e fasl
+salata arabiya
+fattoush lebanese
+tabbouleh lebanese
+batata salad
+tahini salad
+eggplant tahini salad
+baba ganoush salad
+muhammara salad
+kisir salad
+piyaz salatasi
+havuc salatasi
+mercimek salatasi
+patates salatasi
+yesil salata
+mevsim salatasi
+cretan dakos
+greek horta salad
+horta vrasta
+skordalia salad
+santorini salad
+cypriot village salad
+cypriot potato salad
+arab chopped salad
+matbucha salad
+turkish salad israeli
+carrot salad moroccan
+moroccan cucumber salad
+moroccan eggplant salad
+moroccan couscous
+bakoula
+salade marocaine
+salade tunisienne
+omek houria
+egyptian cucumber yogurt salad
+sudanese salad
+ethiopian tomato salad
+timatim salad
+azifa salad
+senedafich salad
+tanzanian salad
+ugandan salad
+nigerian salad with baked beans
+nigerian vegetable salad
+ghana salad with baked beans
+ghanaian vegetable salad
+west african salad
+senegalese salad
+salade senegalaise
+ivorian salad
+cameroonian salad
+south african chakalaka salad
+beetroot salad south african
+south african carrot salad
+three bean salad south african
+south african curry salad
+moroccan salad platter
+russian salad olivier
+mimosa salad russian
+crab salad russian
+crab stick salad russian
+korean carrot salad russian
+morkovcha salad
+red cabbage salad russian
+radish salad russian
+cucumber and dill salad
+mizeria polish
+polish cabbage salad
+polish leek salad
+czech potato salad bramborovy salat
+hungarian salad
+cucumber salad hungarian
+salata de boeuf romanian
+salata de cruditati
+snow white salad bulgarian
+shepherd salad bulgarian
+serbian srpska salata
+urnebes salad
+croatian salad
+slovenian salad
+bosnian shepherd salad
+greek cabbage salad
+georgian walnut salad
+georgian cucumber and tomato salad
+armenian eggplant salad
+azerbaijani shepherd salad
+german potato salad warm
+krautsalat bayerisch
+gurkensalat german
+wurstsalat schweizer
+swiss wurstsalat
+huzarensalade dutch
+danish salad
+scandinavian potato salad
+swedish herring salad
+swedish cucumber salad
+norwegian potato salad
+norwegian cabbage salad
+icelandic salad
+estonian potato salad
+rasolje
+latvian potato salad
+lithuanian beet salad
+british salad cream salad
+prawn cocktail salad
+coronation egg salad
+ploughmans
+pub salad
+english garden salad
+irish potato salad
+welsh salad
+cornish salad
+antipasti salad
+italian green salad
+italian pasta salad with salami
+mortadella salad
+prosciutto and fig salad
+bresaola salad
+carpaccio salad
+beef carpaccio
+salmon carpaccio
+tuna carpaccio
+octopus carpaccio
+scallop carpaccio
+vegetable carpaccio
+beet carpaccio
+mushroom carpaccio
+seafood salad italian
+insalata di mare italian
+lobster salad roll
+lobster cobb salad
+seafood cobb salad
+salmon cobb salad
+california cobb salad
+brown derby cobb salad
+wedge salad with bacon
+antipasto platter salad
+garbage salad
+kitchen sink salad
+dump salad
+everything salad
+energy salad
+glow salad
+green power salad
+fourth of july salad
+church supper salad
+ladies luncheon salad
+mandarin orange jello salad
+cherry jello salad
+lemon jello salad
+pineapple jello salad
+lime jello and cottage cheese salad
+blueberry jello salad
+jello poke salad
+aspic
+ribbon salad
+rainbow jello salad
+cottage cheese fruit salad
+fruit and yogurt salad
+yogurt fruit salad
+poppy seed fruit salad
+tropical salad
+berry and melon salad
+watermelon and mint salad
+watermelon and tomato salad
+watermelon and arugula salad
+fruit salad with custard
+fruit custard salad
+mexican fruit salad
+fruta picada
+fruit salad with condensed milk
+hawaiian ambrosia
+watergate salad pistachio
+twinkie salad
+peanut butter apple salad
+sweet potato fruit salad
+banana and peanut salad
+date salad
+pomegranate and cucumber salad
+pomegranate and orange salad
+persimmon and arugula salad
+quince salad
+lychee salad
+dragon fruit salad
+passion fruit salad
+guava and cheese salad
+durian salad
+rambutan and lychee salad
+apple cider vinaigrette salad
+apricot and goat cheese salad
+artichoke and white bean salad
+arugula and quinoa salad
+asparagus and feta salad
+avocado and radish salad
+bacon and egg potato salad
+balsamic strawberry salad
+barley and pea salad
+bean and feta salad
+beef and mango salad
+beef and rice noodle salad
+beet and carrot slaw
+beet and citrus salad
+beet and farro salad
+beet and kale salad
+black bean and mango salad
+black eyed pea and corn salad
+blood orange and avocado salad
+blueberry and feta salad
+bok choy salad
+breakfast salad
+broad bean and pea salad
+broccoli and apple salad
+broccoli and chickpea salad
+broccoli and feta salad
+broccolini salad
+brown rice and lentil salad
+brussels sprout and bacon salad
+brussels sprout and pomegranate salad
+bulgur and lentil salad
+butter bean and tomato salad
+cajun shrimp salad
+calamari and rocket salad
+cantaloupe and prosciutto salad
+caprese orzo salad
+carrot and date salad
+carrot and lentil salad
+carrot and raisin slaw
+cauliflower and chickpea salad
+cauliflower and lentil salad
+cheddar and broccoli salad
+cherry tomato and mozzarella salad
+chickpea and cucumber salad
+chickpea and quinoa salad
+chickpea and spinach salad
+chickpea and tomato salad
+chicken and bean salad
+chicken and corn salad
+chicken and peach salad
+chicken and strawberry salad
+chicken and walnut salad
+chicken and watermelon salad
+chicken and zucchini salad
+chicken pesto salad
+chili lime salad
+chimichurri steak salad
+chorizo and potato salad
+citrus and fennel salad
+citrus beet salad
+coconut and mango salad
+cod and potato salad
+coriander and lime salad
+corn and edamame salad
+corn and feta salad
+corn and pea salad
+couscous and feta salad
+couscous and vegetable salad
+cranberry and pecan salad
+cranberry and walnut salad
+cranberry spinach salad
+crispy tofu salad
+cucumber and dill potato salad
+cucumber and yogurt salad
+cucumber and watermelon salad
+cumin carrot salad
+curried lentil salad
+curried quinoa salad
+date and almond salad
+dill and potato salad
+edamame and quinoa salad
+egg and spinach salad
+farro and tomato salad
+fennel and citrus salad
+fennel and radish salad
+fig and orange salad
+fresh pea salad
+garlic shrimp salad
+ginger chicken salad
+gorgonzola and pear salad
+grape and feta salad
+grapefruit and fennel salad
+greek salad with chicken
+green bean and almond salad
+green bean and feta salad
+ham and potato salad
+haricot bean salad
+heirloom carrot salad
+herb and lentil salad
+herbed potato salad
+honey mustard potato salad
+honeydew and cucumber salad
+jicama and mango slaw
+kale and beet salad
+kale and chickpea salad
+kale and lentil salad
+kale and orange salad
+kale and pear salad
+kidney bean and corn salad
+kiwi and avocado salad
+lamb and couscous salad
+lamb and lentil salad
+lemon potato salad
+lentil and carrot salad
+lentil and roasted vegetable salad
+lentil and spinach salad
+lentil and tomato salad
+lime and cilantro rice salad
+lobster and corn salad
+mackerel and potato salad
+mango and cucumber salad
+mango and quinoa salad
+mango and tomato salad
+millet and vegetable salad
+mint and pea salad
+mozzarella and peach salad
+mushroom and barley salad
+mushroom and lentil salad
+nectarine and arugula salad
+noodle and cucumber salad
+nut salad
+onion and tomato salad
+orange and beet salad
+orange and radish salad
+orzo and spinach salad
+papaya and avocado salad
+parsley and lemon salad
+pasta and bean salad
+pasta and pea salad
+pea and ham salad
+peanut and cabbage salad
+pear and cheddar salad
+pear and endive salad
+pear and walnut slaw
+pepper and chickpea salad
+pine nut salad
+pineapple and cucumber salsa salad
+pinto bean and corn salad
+plum and feta salad
+pomegranate and quinoa salad
+pork and noodle salad
+pork and apple salad
+potato and bacon salad
+potato and radish salad
+potato and pea salad
+prawn and avocado cocktail
+prawn and cucumber salad
+quinoa and avocado salad
+quinoa and black bean salad
+quinoa and beet salad
+quinoa and chickpea salad
+quinoa and cucumber salad
+quinoa and mango salad
+quinoa and feta salad
+radicchio and fennel salad
+radish and apple salad
+radish and pea salad
+red pepper salad
+rice and pea salad
+roast chicken salad
+roasted beet and feta salad
+roasted chickpea salad
+roasted fennel salad
+roasted grape salad
+roasted pepper and feta salad
+roasted squash and quinoa salad
+roasted tomato salad
+salmon and lentil salad
+salmon and rice salad
+salmon and spinach salad
+sardine and potato salad
+sausage and potato salad
+seared salmon salad
+seared scallop salad
+sesame cucumber salad
+sesame kale salad
+shrimp and orzo salad
+shrimp and rice salad
+shrimp and tomato salad
+smoked chicken salad
+smoked salmon and potato salad
+smoked tofu salad
+snap pea and radish salad
+spicy noodle salad
+spicy tuna and avocado salad
+spinach and avocado salad
+spinach and blueberry salad
+spinach and chickpea salad
+spinach and mango salad
+spinach and walnut salad
+squash and lentil salad
+steak and tomato salad
+strawberry and avocado salad
+strawberry and cucumber salad
+strawberry and feta salad
+strawberry and kale salad
+strawberry and quinoa salad
+sugar snap salad
+summer bean salad
+sweet potato and quinoa salad
+sweet potato and lentil salad
+tahini kale salad
+three grain salad
+tofu and cucumber salad
+tomato and chickpea salad
+tomato and egg salad
+tomato and feta salad
+tomato and peach panzanella
+tomato and white bean salad
+trout salad
+tuna and chickpea salad
+tuna and olive salad
+tuna and pasta salad
+tuna and rice salad
+turkey and avocado salad
+turkey taco salad
+vegetable pasta salad
+vegetable quinoa salad
+vegetable rice salad
+walnut and blue cheese salad
+warm chicken salad
+warm quinoa salad
+warm salmon salad
+warm steak salad
+watermelon and blueberry salad
+watermelon and halloumi salad
+white bean and arugula salad
+white bean and kale salad
+white bean and tomato salad
+yogurt cucumber salad
+zucchini and corn salad
+zucchini and feta salad
+zucchini and mint salad
+zucchini and tomato salad
 
 [drop]
 # "ensalada" just means salad

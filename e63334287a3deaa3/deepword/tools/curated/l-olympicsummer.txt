@@ -187,6 +187,13 @@ Rackets|racquets
 Basque pelota|pelota|jai alai|cesta punta
 Motorboating|powerboating|motorboat racing|powerboat racing
 Rope climbing|rope climb
+Plunge for distance
+Club swinging|Indian clubs
+Tumbling
+Obstacle swimming
+Underwater swimming
+Equestrian vaulting|Vaulting on horseback
+Weight throw|56 pound weight throw
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

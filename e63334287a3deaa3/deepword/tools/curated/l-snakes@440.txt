@@ -148,6 +148,29 @@ habu
 chinese moccasin
 
 [add]
+himehabu
+short tailed mamushi
+southern copperhead
+broad banded copperhead
+trans pecos copperhead
+osage copperhead
+florida cottonmouth
+northern cottonmouth
+common lancehead
+brazilian lancehead
+neuwieds lancehead
+andean lancehead
+two striped lancehead
+cotiara
+chonta
+black headed bushmaster
+central american bushmaster
+chocoan bushmaster
+sakishima habu
+tokara habu
+chinese habu
+chinese copperhead
+common cantil
 # Real vipers, rattlesnakes and one python that the filter cannot see, because the name does not say what
 # they are. All of these are answers the list already has.
 copperhead

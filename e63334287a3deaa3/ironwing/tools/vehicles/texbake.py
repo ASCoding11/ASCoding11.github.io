@@ -1,4 +1,4 @@
-# Ironwing texture sets for the two hero models (the player's fighter and the carrier), the Midnight Ops weapons way
+# Ironwing texture sets for the aircraft and the ships, the Midnight Ops weapons way
 # (ironveil/tools/weapons/build.py): unwrap everything into one atlas, bake what the surface IS with Cycles (paint colour,
 # position, normal, edges, occlusion, which material), then paint what happened TO it in numpy (panel lines, rivets,
 # chipped paint, exhaust and gun soot, oil, rust streaks, waterline grime, funnel soot) and write albedo, normal and
@@ -241,9 +241,38 @@ def material(name, alb, nrm, orm):
     return m
 
 # ------------------------------------------------------------------ the bake driver
-def bake(kind, objs, size, outdir, hide=(), keep=('glass',), edge_r=0.02, ao_near=0.08, ao_far=1.2, island_fn=None, scales=None, painter=None, strength=1.0, cut_fn=None):
+def bake_all(sc, objs, size, lo, inv, mid, edge_r, ao_near, ao_far, apart, kind, mats):
+    base = bake_emit(sc, objs, size, 'base', lambda nt, em, k: _attr(nt, em, 'Base')); log('base')
+    pos = bake_emit(sc, objs, size, 'pos', lambda nt, em, k: _vec(nt, em, 'Position', lo, inv)); log('pos')
+    nrm = bake_emit(sc, objs, size, 'nrm', lambda nt, em, k: _vec(nt, em, 'Normal', Vector((-1, -1, -1)), Vector((0.5, 0.5, 0.5)))); log('nrm')
+    ids = bake_emit(sc, objs, size, 'id', lambda nt, em, k: _const(nt, em, (k / 64.0, 0, 0)), per_mat=mid); log('id', mats)
+    for i, o in enumerate(apart): o.location.z -= 60 + i * 12
+    bpy.context.view_layer.update()
+    edg = bake_emit(sc, objs, size, 'edge', lambda nt, em, k: _edges(nt, em, edge_r, ao_near), samples=4); log('edges')
+    ao = bake_emit(sc, objs, size, 'ao', lambda nt, em, k: _ao(nt, em, ao_far, 16), samples=6); log('ao')
+    for i, o in enumerate(apart): o.location.z += 60 + i * 12
+    bpy.context.view_layer.update()
+    return base, pos, nrm, ids, edg, ao
+
+def fits(objs, P, cov):
+    """Is this bake of these meshes as they are unwrapped now? (Blender's decimation is not the same on every run, and one
+    triangle more or less moves the whole atlas.) The middle of each face is looked up in the baked positions."""
+    good = total = 0.0; S = P.shape[0]
+    for o in objs:
+        me = o.data; uv = me.uv_layers['atlas'].data; mw = o.matrix_world
+        for p in me.polygons:
+            if len(p.vertices) > 4: continue
+            u = sum(uv[i].uv[0] for i in p.loop_indices) / p.loop_total; v = sum(uv[i].uv[1] for i in p.loop_indices) / p.loop_total
+            r, c = min(S - 1, max(0, int(v * S))), min(S - 1, max(0, int(u * S))); total += p.area
+            if cov[r, c] and (Vector([float(a) for a in P[r, c]]) - mw @ p.center).length < 0.05 + 0.25 * p.area ** 0.5: good += p.area
+    log('%.1f%% of the surface fits' % (100 * good / max(1e-9, total))); return good > 0.97 * total
+
+def bake(kind, objs, size, outdir, hide=(), keep=('glass',), edge_r=0.02, ao_near=0.08, ao_far=1.2, island_fn=None, scales=None, painter=None, strength=1.0, cut_fn=None, apart=(), crew=(), aboard=None):
     """objs: the meshes that share the set (each must carry a 'Base' colour attribute: the paint scheme without
-    occlusion). Slots whose material is in keep stay as they are (glass); every other slot becomes 'tex_<kind>'."""
+    occlusion). Slots whose material is in keep stay as they are (glass); every other slot becomes 'tex_<kind>'. The
+    objects in apart are baked away from the rest, so that wheels and bombs leave no shadow where they hang. Slots named in crew, on the
+    objects in aboard (all of them if None), get the same maps as a second material, 'tex_<kind>_crew': the game hides
+    those faces once a ship is sinking or an aircraft is lost."""
     sc = setup(); os.makedirs(outdir, exist_ok=True)
     for o in hide:
         o.hide_render = True
@@ -258,16 +287,20 @@ def bake(kind, objs, size, outdir, hide=(), keep=('glass',), edge_r=0.02, ao_nea
         n = name.split('.')[0]
         if n not in mats: mats.append(n)
         return mats.index(n)
-    base = bake_emit(sc, objs, size, 'base', lambda nt, em, k: _attr(nt, em, 'Base')); log('base')
-    pos = bake_emit(sc, objs, size, 'pos', lambda nt, em, k: _vec(nt, em, 'Position', lo, inv)); log('pos')
-    nrm = bake_emit(sc, objs, size, 'nrm', lambda nt, em, k: _vec(nt, em, 'Normal', Vector((-1, -1, -1)), Vector((0.5, 0.5, 0.5)))); log('nrm')
-    ids = bake_emit(sc, objs, size, 'id', lambda nt, em, k: _const(nt, em, (k / 16.0, 0, 0)), per_mat=mid); log('id', mats)
-    edg = bake_emit(sc, objs, size, 'edge', lambda nt, em, k: _edges(nt, em, edge_r, ao_near), samples=4); log('edges')
-    ao = bake_emit(sc, objs, size, 'ao', lambda nt, em, k: _ao(nt, em, ao_far, 16), samples=6); log('ao')
+    # CACHE=<folder> keeps the slow part (what Cycles baked) between runs, for work on a painter alone: clear it when a shape changes
+    store = os.path.join(os.environ['CACHE'], '%s_%d.npz' % (kind, size)) if os.environ.get('CACHE') else None; kept = False
+    if store and os.path.exists(store):
+        q = np.load(store); base, pos, nrm, ids, edg, ao = [q[n].astype(np.float32) for n in ('base', 'pos', 'nrm', 'ids', 'edg', 'ao')]
+        kept = fits(objs, lo[:] + pos[..., :3] * np.array(ext, np.float32), base[..., 3] > 0.5)
+        if kept: mats = [str(m) for m in q['mats']]
+        log('from the cache' if kept else 'the cached bake is of another unwrap: baking again', store)
+    if not kept:
+        base, pos, nrm, ids, edg, ao = bake_all(sc, objs, size, lo, inv, mid, edge_r, ao_near, ao_far, apart, kind, mats)
+        if store: os.makedirs(os.path.dirname(store), exist_ok=True); np.savez(store, base=base.astype(np.float16), pos=pos, nrm=nrm.astype(np.float16), ids=ids, edg=edg.astype(np.float16), ao=ao.astype(np.float16), mats=np.array(mats))
     cov = base[..., 3] > 0.5
     P = lo[:] + pos[..., :3] * np.array(ext, np.float32)
     N = nrm[..., :3] * 2 - 1; N /= np.maximum(1e-6, np.linalg.norm(N, axis=-1, keepdims=True))
-    ID = np.rint(ids[..., 0] * 16).astype(np.int32); names = {i: n for i, n in enumerate(mats)}
+    ID = np.rint(ids[..., 0] * 64).astype(np.int32); names = {i: n for i, n in enumerate(mats)}
     texel = float(np.sqrt(sum(sum(p.area for p in o.data.polygons) for o in objs) / max(1, cov.sum())))
     log('texel %.1f mm' % (texel * 1000))
     c = cov
@@ -279,10 +312,12 @@ def bake(kind, objs, size, outdir, hide=(), keep=('glass',), edge_r=0.02, ao_nea
     pa, pn, po = [os.path.join(outdir, '%s_%s.png' % (kind, s)) for s in ('albedo', 'normal', 'orm')]
     save_png(alb, pa); save_png(n, pn); save_png(orm, po); log('saved maps')
     tm = material('tex_' + kind, pa, pn, po)
+    tc = None
+    if crew: tc = tm.copy(); tc.name = 'tex_' + kind + '_crew'
     for o in objs:
         me = o.data
-        ms = [s.material for s in o.material_slots]
-        new = [m if (m and m.name.split('.')[0] in keep) else tm for m in ms]
+        ms = [s.material for s in o.material_slots]; on = tc and (aboard is None or o in aboard)
+        new = [m if (m and m.name.split('.')[0] in keep) else tc if (on and m and m.name.split('.')[0] in crew) else tm for m in ms]
         uniq = []
         for m in new:
             if m not in uniq: uniq.append(m)
@@ -323,182 +358,6 @@ def _rivets(d, along, pitch, off, r):
     a = np.abs(np.mod(along, pitch) - pitch / 2) / (pitch / 2)
     return band * ss(1 - r * 2.2 / pitch, 1.0, a)
 
-def fighter_painter(T):
-    """T: the aircraft TYPES entry (wing and tail planforms, exhaust, guns)."""
-    W, TL = T['wing'], T['tail']
-    def paint(P, N, C, ID, AO, E, AOn, texel):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]; ax = np.abs(x); nx, ny, nz = N[:, 0], N[:, 1], N[:, 2]
-        gx, gy, gz = np.sqrt(1 - nx ** 2), np.sqrt(1 - ny ** 2), np.sqrt(1 - nz ** 2)
-        paint_ = (ID == 'paint'); dark = (ID == 'dark')
-        w = max(0.006, texel * 1.4)
-        # where things are: wing, tailplane, fin, fuselage
-        u = np.clip((ax - W['x0']) / (W['x1'] - W['x0']), 0, 1)
-        le, ch = W['le0'] + (W['le1'] - W['le0']) * u, W['c0'] + (W['c1'] - W['c0']) * u
-        fw = (y - le) / ch
-        wing = (ax > W['x0'] + 0.08) & (np.abs(z - (W['z'] + (ax - W['x0']) * math.tan(math.radians(W['di'])))) < 0.35) & (fw > -0.05) & (fw < 1.05)
-        ut = np.clip((ax - 0.15) / (TL['x1'] - 0.15), 0, 1)
-        tle, tch = TL['le0'] + (TL['le1'] - TL['le0']) * ut, TL['c0'] + (TL['c1'] - TL['c0']) * ut
-        ft = (y - tle) / tch
-        tail = (ax > 0.3) & (y > TL['le0'] - 0.2) & (np.abs(z - TL['z']) < 0.3)
-        fin = (ax < 0.16) & (y > 3.3) & (z > 0.45) & (np.abs(nx) > 0.6)
-        fus = ~(wing | tail | fin)
-        cowl = fus & (y < -3.05)
-        # panel lines (distance to the nearest seam, metres) and where along it the rivets go
-        D = np.full(len(x), 9.0, np.float32); A = np.zeros(len(x), np.float32)
-        def seam(mask, d, along):
-            m = mask & (d < D); D[m] = d[m]; A[m] = along[m]
-        ang = np.arctan2(z - 0.0, x) * 0.8
-        seam(fus & ~cowl, _lines(y, 0.66, 0.21, gy), ang)
-        side = fus & (np.abs(nx) > 0.55) & ~cowl
-        seam(side, _lines(z, 0.42, 0.05, gz), y)
-        topb = fus & (np.abs(nz) > 0.55) & (ax < 0.8) & ~cowl
-        seam(topb, _lines(x, 0.38, 0.0, gx), y)
-        for yy in (-3.08, -3.62, -4.1):
-            seam(cowl, np.abs(y - yy) / np.maximum(gy, 0.2), ang)
-        seam(cowl & (y > -3.6), _lines(np.arctan2(z, x) * 0.72, 0.42, 0.1, 1.0), y)
-        seam(wing, _lines(ax, 0.52, W['x0'], gx), y)
-        for f in (0.14, 0.34, 0.66):
-            seam(wing, np.abs(fw - f) * ch / np.maximum(gy, 0.3), ax)
-        seam(tail, _lines(ax, 0.4, 0.15, gx), y)
-        for f in (0.2, 0.6):
-            seam(tail, np.abs(ft - f) * tch / np.maximum(gy, 0.3), ax)
-        seam(fin, _lines(z, 0.42, 0.45, gz), y); seam(fin, _lines(y, 0.55, 0.1, gy), z)
-        # access hatches: small rectangles (centre y, z, half sizes) on both sides of the fuselage
-        for (cy, cz, hy, hz) in ((1.55, 0.18, 0.28, 0.2), (-2.3, -0.05, 0.22, 0.16), (2.9, -0.25, 0.18, 0.13)):
-            m = side & (np.abs(y - cy) < hy + 0.01) & (np.abs(z - cz) < hz + 0.01)
-            dd = np.minimum(np.abs(np.abs(y - cy) - hy), np.abs(np.abs(z - cz) - hz))
-            seam(m, dd, y + z)
-        groove = 1 - np.clip(D / w, 0, 1)
-        riv = _rivets(D, A, 0.042, 0.016, max(0.0035, texel * 0.75)) * (D < 0.03) * paint_
-        # paint wear, soot, oil, grime
-        nlo = fbm(x * 1.3, y * 1.3, z * 1.3, 3, 1)
-        cells = vnoise(np.floor((y - 0.21) / 0.66) * 3.1, np.floor(z / 0.42) * 1.7 + np.floor(ax / 0.52) * 2.3, np.zeros_like(x), 5)
-        chipn = fbm(x * 11, y * 11, z * 11, 3, 2)
-        walk = wing & (nz > 0.5) & (ax < W['x0'] + 1.1) & (fw > 0.05) & (fw < 0.75) & (x > 0)
-        lead = (wing | tail) & (ny < -0.55)
-        chip = np.clip(ss(0.15, 0.55, E) * ss(0.42, 0.62, chipn) + walk * ss(0.6, 0.75, fbm(x * 16, y * 16, z * 16, 3, 3)) * 0.9 + lead * ss(0.55, 0.72, chipn) * 0.8, 0, 1) * paint_
-        bare = ss(0.55, 0.85, chip)
-        soot = np.zeros_like(x)
-        ex = T.get('exhaust')
-        if ex:
-            t = (y - ex[0]) / 3.0
-            cz_ = ex[2] + t * 0.12 - t * t * 0.08; hh = 0.12 + np.clip(t, 0, 1) * 0.38
-            pl = np.clip(1 - np.abs(z - cz_) / hh, 0, 1) * (t > 0) * (t < 1) * (1 - np.clip(t, 0, 1)) ** 1.2 * (ax > 0.25)
-            soot = np.maximum(soot, np.clip(pl * (0.65 + 0.8 * (fbm(x * 3, y * 0.9, z * 14, 3, 4) - 0.5)) * 2.0, 0, 1))
-        for (gx_, gy_, gz_) in T['guns']:
-            if gx_ > 0.5:
-                t = (y - gy_ + 0.2) / 1.1
-                g = np.clip(1 - np.abs(ax - gx_) / (0.07 + np.clip(t, 0, 1) * 0.12), 0, 1) * (t > 0) * (t < 1) * (1 - np.clip(t, 0, 1)) * wing
-                soot = np.maximum(soot, g * 0.85)
-        under = (nz < -0.35) & (y > -3.4) & (y < 2.0) & fus
-        oil = under * ss(0.55, 0.78, fbm(x * 14, y * 0.7, z * 14, 3, 6)) * (1 - np.clip((y + 3.4) / 5.4, 0, 1)) * 0.8
-        streak = fbm(x * 6, y * 0.6, z * 6, 3, 7)
-        # colour
-        col = C.copy()
-        col *= (0.93 + 0.14 * nlo)[:, None] * (0.94 + 0.12 * cells)[:, None]
-        top = np.clip(nz, 0, 1)[:, None] * paint_[:, None]
-        grey = col.mean(axis=1, keepdims=True)
-        col = col * (1 + 0.07 * top) * (1 - 0.15 * top) + grey * 0.15 * top
-        col *= (1 - 0.18 * ss(0.45, 0.8, streak))[:, None]
-        col = mixc(col, col * 0.55 + lin('#2b241c') * 0.05, ss(0.55, 0.95, 1 - AOn) * paint_)
-        col = mixc(col, col * 0.45, groove * 0.9)
-        col = mixc(col, lin('#7c8452'), chip * (1 - bare))
-        col = mixc(col, lin('#a3a7ab'), bare)
-        col = mixc(col, lin('#1d1a17'), soot * 0.9)
-        col = mixc(col, lin('#2c2418'), oil * 0.6)
-        col = mixc(col, col * 1.3, riv * 0.6)
-        col *= (0.66 + 0.24 * AO)[:, None]   # a little darker overall: the old vertex-AO look, which players know
-        rough = np.where(paint_, 0.5 + 0.1 * (nlo - 0.5) + 0.08 * top[:, 0] + 0.06 * ss(0.45, 0.8, streak), 0.45)
-        lum = C.mean(axis=1)
-        rubber = dark & (lum < 0.016)
-        rough = np.where(rubber, 0.78, rough)
-        rough = rough * (1 - bare) + 0.32 * bare
-        rough = rough + soot * (0.85 - rough) + oil * (0.28 - rough) * 0.8
-        metal = np.where(paint_, 0.18, np.where(rubber, 0.05, 0.55))
-        metal = metal * (1 - bare) + 0.95 * bare
-        height = -groove * 1.0 + riv * 0.55 - bare * 0.25 - chip * 0.08
-        occ = np.clip(0.35 + 0.65 * AO, 0, 1) * (1 - 0.25 * groove)
-        return dict(alb=np.clip(col, 0, 1), rough=np.clip(rough, 0.05, 1), metal=np.clip(metal, 0, 1), height=height, ao=occ)
-    return paint
-
-def carrier_painter(D=15.0, L=236.0, island=(-15.5, -16.0), funnel=(-15.8, -8.0)):
-    def paint(P, N, C, ID, AO, E, AOn, texel):
-        x, y, z = P[:, 0], P[:, 1], P[:, 2]; nx, ny, nz = N[:, 0], N[:, 1], N[:, 2]
-        gx, gy, gz = np.sqrt(1 - nx ** 2), np.sqrt(1 - ny ** 2), np.sqrt(1 - nz ** 2)
-        paint_ = ID == 'paint'; dark = ID == 'dark'
-        w = max(0.03, texel * 0.8)
-        sidev = np.abs(nx) > 0.55
-        hull = (np.abs(x) > 9) & (z < D - 1.5) & sidev
-        isl = (x < -11.5) & (z > D + 1.0) & (np.abs(y - island[1]) < 22)
-        under = z < -0.75
-        boot = (z > -0.75) & (z < 0.95)
-        # hull plating: strakes (constant height) and butts (constant length, staggered by strake)
-        strake = np.floor((z - 0.4) / 2.3)
-        dS = _lines(z, 2.3, 0.4, gz)
-        dB = _lines(y + np.mod(strake, 2) * 3.6, 7.2, 1.0, gy)
-        seamH = np.where(hull & ~under, np.minimum(dS, dB), 9.0)
-        # superstructure panels: whatever axis the face is not facing
-        dI = np.minimum(_lines(z, 1.6, 0.3, gz), np.where(np.abs(nx) > np.abs(ny), _lines(y, 2.4, 0.5, gy), _lines(x, 2.4, 0.5, gx)))
-        seamI = np.where(isl & paint_, dI, 9.0)
-        weld = 1 - np.clip(seamH / w, 0, 1)
-        panel = 1 - np.clip(seamI / w, 0, 1)
-        # portholes along the forward and after hull, a deck below the gallery
-        pz = D - 3.2
-        pk = np.round((y - 1.5) / 3.0)
-        ph = hull & (np.abs(y) > 18) & (np.abs(y) < 100)
-        pd = np.sqrt(((y - 1.5) - pk * 3.0) ** 2 + (z - pz) ** 2)
-        port = ph * (1 - ss(0.16, 0.24, pd))
-        # rust streaks: from the portholes, from scuppers under the gallery and from the hawse pipes at the bow
-        rust = np.zeros_like(x)
-        def streaks(mask, spacing, off, z0, lmin, lmax, wid, seed, amount):
-            k = np.round((y - off) / spacing)
-            yk = k * spacing + off + (_hash(k, k * 0 + 3, k * 0, seed) - 0.5) * spacing * 0.5
-            ln = lmin + (lmax - lmin) * _hash(k, k * 0 + 7, k * 0, seed + 1)
-            on = _hash(k, k * 0 + 11, k * 0, seed + 2) < amount
-            dz = z0 - z
-            s = mask * on * (dz > 0) * (dz < ln) * np.clip(1 - np.abs(y - yk) / (wid + 0.03 * dz), 0, 1) * (1 - np.clip(dz / ln, 0, 1)) ** 0.8
-            return s * (0.55 + 0.9 * (vnoise(y * 4, z * 0.35, x * 0.1, seed + 9) - 0.5))
-        rust = np.maximum(rust, streaks(ph, 3.0, 1.5, pz - 0.15, 1.5, 6.0, 0.09, 21, 0.45))
-        rust = np.maximum(rust, streaks(hull, 6.4, 2.0, D - 1.2, 2.0, 9.0, 0.14, 31, 0.6))
-        bow = hull & (y < -L * 0.36)
-        rust = np.maximum(rust, streaks(bow, 9.0, -L * 0.43, D - 0.6, 6.0, 11.0, 0.35, 41, 1.0) * (np.abs(y + L * 0.43) < 2.5))
-        specks = ss(0.3, 0.7, E) * ss(0.6, 0.78, fbm(x * 2, y * 2, z * 2, 3, 12)) * paint_
-        rust = np.clip(np.maximum(rust, specks), 0, 1)
-        # waterline grime, salt on the bow, funnel soot, general downward streaking
-        wl = hull & (z > 0.9) & (z < 3.2)
-        grime = wl * (1 - np.clip((z - 0.9) / 2.3, 0, 1)) ** 1.5 * (0.55 + 0.7 * (fbm(y * 0.35, z * 1.5, x * 0.1, 3, 13) - 0.5))
-        salt = hull & (y < -L * 0.25)
-        salt = salt * ss(0.55, 0.85, fbm(y * 0.5, z * 0.9, x * 0.2, 4, 14)) * (1 - np.clip((y + L / 2) / (L * 0.3), 0, 1)) * 0.6
-        fd = np.sqrt((x - funnel[0]) ** 2 + ((y - funnel[1]) / 1.35) ** 2)
-        soot = (fd < 4.5) * np.clip((z - (D + 15)) / 6, 0, 1) * (0.6 + 0.8 * (vnoise(np.arctan2(y - funnel[1], x - funnel[0]) * 5, z * 0.4, x * 0, 15) - 0.5))
-        soot = np.maximum(soot, isl * (z > D + 14.5) * (np.abs(y - funnel[1]) < 9) * ss(0.4, 0.75, fbm(x * 0.6, y * 0.6, z * 0.6, 3, 16)) * 0.6)
-        vert = ss(0.4, 0.85, fbm(y * 0.9 + x * 0.9, z * 0.05, x * 0.05, 3, 17)) * (np.abs(nz) < 0.5)
-        flat_ = (nz > 0.6) & (z < D + 0.5) & (z > 1)
-        nlo = fbm(x * 0.08, y * 0.08, z * 0.08, 3, 18)
-        cells = vnoise(strake * 2.3, np.floor((y + np.mod(strake, 2) * 3.6 - 1.0) / 7.2) * 1.9, x * 0, 19)
-        col = C.copy()
-        col *= (0.93 + 0.14 * nlo)[:, None] * np.where(hull, 0.965 + 0.07 * cells, 1.0)[:, None]
-        col *= (1 - 0.13 * vert)[:, None]
-        col = mixc(col, col * 0.7, flat_ * 0.5 * ss(0.4, 0.7, fbm(x * 0.3, y * 0.3, z, 3, 20)))
-        col = mixc(col, col * 0.6, ss(0.5, 0.95, 1 - AOn) * 0.6)
-        col = mixc(col, col * 0.86, weld * 0.7)
-        col = mixc(col, col * 0.82, panel * 0.7)
-        col = mixc(col, lin('#3b4036'), grime * 0.55)
-        col = mixc(col, lin('#c9cbc7'), salt)
-        col = mixc(col, lin('#6a4329'), rust * 0.7)
-        col = mixc(col, lin('#17191a'), port)
-        col = mixc(col, lin('#1b1a19'), np.clip(soot, 0, 1) * 0.85)
-        col *= (0.7 + 0.3 * AO)[:, None]
-        rough = np.where(paint_, 0.66 + 0.12 * (nlo - 0.5), np.where(dark, 0.5, 0.6))
-        rough = np.where(under, 0.75, np.where(boot, 0.58, rough))
-        rough = rough + rust * (0.9 - rough) + np.clip(soot, 0, 1) * (0.85 - rough) + flat_ * 0.1 + grime * 0.1
-        metal = np.where(paint_, 0.15, np.where(dark, 0.45, 0.1)) * (1 - rust * 0.7)
-        height = weld * 0.6 - panel * 0.8 - port * 1.0 - rust * 0.1
-        occ = np.clip(0.4 + 0.6 * AO, 0, 1)
-        return dict(alb=np.clip(col, 0, 1), rough=np.clip(rough, 0.05, 1), metal=np.clip(metal, 0, 1), height=height, ao=occ)
-    return paint
-
-# ------------------------------------------------------------------ the flight deck: a tiling plank set (34 m square)
 def deck_set(size, outdir):
     os.makedirs(outdir, exist_ok=True)
     S = size; M = 34.0

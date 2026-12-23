@@ -1,4 +1,4 @@
-/* Midnight Ops: geometry. Everything is built from a "part list": make a primitive, bake its transform and a vertex
+/* WWII: Frontline: geometry. Everything is built from a "part list": make a primitive, bake its transform and a vertex
    colour into it, drop it in a bucket per material, and merge each bucket into one mesh at the end, so draw calls
    follow the number of materials, not the number of objects. UVs are projected in metres after the transform, so
    texel density is the same on every part and textures line up across parts. */
@@ -6,6 +6,7 @@
   'use strict';
   const MO = window.MO, V = new THREE.Vector3(), N = new THREE.Vector3(), M3 = new THREE.Matrix3();
   const E = new THREE.Euler(), Q = new THREE.Quaternion();
+  const OBB_MIN = 0.004;      // |cos * sin| of a heading under which a collider is kept axis-aligned (within about a quarter of a degree)
 
   MO.xf = (x, y, z, rx, ry, rz, sx, sy, sz) => new THREE.Matrix4().compose(new THREE.Vector3(x || 0, y || 0, z || 0),
     Q.setFromEuler(E.set(rx || 0, ry || 0, rz || 0, 'YXZ')).clone(), new THREE.Vector3(sx === undefined ? 1 : sx, sy === undefined ? (sx === undefined ? 1 : sx) : sy, sz === undefined ? (sx === undefined ? 1 : sx) : sz));
@@ -119,23 +120,36 @@
     /* a leaf card: a small alpha-cut quad, turned at random, lit as if it faced (nx, ny, nz) */
     card(mat, s, x, y, z, nx, ny, nz, col) { const l = Math.hypot(nx, ny, nz) || 1; return this.add(cardGeo, mat, MO.xf(x, y, z, Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28, s), col, { keepUV: true, normal: [nx / l, ny / l + 0.25, nz / l] }); }
     sph(mat, r, x, y, z, o) { o = o || {}; return this.add(new THREE.SphereGeometry(r, o.seg || 10, o.seg2 || 8), mat, MO.xf(x, y, z, o.rx, o.ry, o.rz, o.sx, o.sy, o.sz), o.col, o); }
-    /* an axis-aligned collider: centre and size. tag marks what it is ('wood', 'stone', 'metal', 'dirt', 'cloth') for
-       impact effects; low: true means bullets and sight pass over it when the eye is above its top */
+    /* a collider: centre and size. tag marks what it is ('wood', 'stone', 'metal', 'dirt', 'cloth') for impact effects;
+       soft: hedges and foliage (bullets pass at close range). Under a turned at() it is turned with it: an oriented box
+       (see colR), so a car or a hut parked at an angle stops you, bullets and sight at its own sides. Until December 2026
+       it was the axis-aligned box round the turned box, up to half as wide again: shots up close hit air round a car. */
     col(x, y, z, w, h, d, tag, soft) {
       let minX = x - w / 2, maxX = x + w / 2, minZ = z - d / 2, maxZ = z + d / 2, minY = y - h / 2, maxY = y + h / 2;
-      if (this.base) {   // the box of the turned box (slice long turned things with colSeg instead)
-        let a = 1e9, b = -1e9, c = 1e9, e = -1e9;
-        for (let i = 0; i < 4; i++) { V.set(i & 1 ? maxX : minX, 0, i & 2 ? maxZ : minZ).applyMatrix4(this.base); a = Math.min(a, V.x); b = Math.max(b, V.x); c = Math.min(c, V.z); e = Math.max(e, V.z); }
-        V.set(0, 0, 0).applyMatrix4(this.base); minX = a; maxX = b; minZ = c; maxZ = e; minY += V.y; maxY += V.y;
+      if (this.base) {
+        const e = this.base.elements; if (Math.abs(e[0] * e[8]) > OBB_MIN) return this.colR(0, x, y, z, w, h, d, tag, soft);
+        let a = 1e9, b = -1e9, c = 1e9, f = -1e9;     // (turned a whole number of right angles: the box itself, as before)
+        for (let i = 0; i < 4; i++) { V.set(i & 1 ? maxX : minX, 0, i & 2 ? maxZ : minZ).applyMatrix4(this.base); a = Math.min(a, V.x); b = Math.max(b, V.x); c = Math.min(c, V.z); f = Math.max(f, V.z); }
+        V.set(0, 0, 0).applyMatrix4(this.base); minX = a; maxX = b; minZ = c; maxZ = f; minY += V.y; maxY += V.y;
       }
       this.colliders.push({ minX: minX, maxX: maxX, minY: minY, maxY: maxY, minZ: minZ, maxZ: maxZ, tag: tag || 'stone', soft: !!soft }); return this; }
-    /* a wall-like collider between two points (world space, or base space), sliced into short boxes so a turned wall stays thin */
+    /* a collider turned ry about its centre (on top of the at() heading): an oriented box. phys.js keeps its axis-aligned
+       bounds (minX..maxZ, for the grid) and, with ob set, ox/oz its centre, oc/os the cosine and sine of its heading and hx/hz
+       its half width (local x) and half length (local z); movement, ray casts, the path grid, the map and falling bodies
+       all test the turned box itself. Within a fraction of a degree of a right angle it is stored as a plain box. */
+    colR(ry, x, y, z, w, h, d, tag, soft) {
+      let a = ry || 0; V.set(x, y, z); if (this.base) { const e = this.base.elements; a += Math.atan2(e[8], e[0]); V.applyMatrix4(this.base); }
+      const c = Math.cos(a), s = Math.sin(a), hx = w / 2, hz = d / 2, ex = Math.abs(c) * hx + Math.abs(s) * hz, ez = Math.abs(s) * hx + Math.abs(c) * hz;
+      const o = { minX: V.x - ex, maxX: V.x + ex, minY: V.y - h / 2, maxY: V.y + h / 2, minZ: V.z - ez, maxZ: V.z + ez, tag: tag || 'stone', soft: !!soft };
+      if (Math.abs(c * s) > OBB_MIN) { o.ob = true; o.ox = V.x; o.oz = V.z; o.oc = c; o.os = s; o.hx = hx; o.hz = hz; }
+      this.colliders.push(o); return this; }
+    /* a wall-like collider between two points (world space, or base space): one turned box t thick along it (until
+       December 2026 a staircase of short axis-aligned boxes, each as wide as its slice plus t, so a wall at 45 degrees
+       stopped you and bullets well short of its face) */
     colSeg(x1, z1, x2, z2, t, y0, y1, tag, soft) {
-      const len = Math.hypot(x2 - x1, z2 - z1), n = Math.max(1, Math.ceil(len / Math.max(0.6, t * 1.2))), sb = this.base;
-      const ax = Math.abs(x2 - x1) < 0.01 || Math.abs(z2 - z1) < 0.01;
-      for (let i = 0; i < (ax ? 1 : n); i++) { const a = ax ? 0 : i / n, b = ax ? 1 : (i + 1) / n, xa = x1 + (x2 - x1) * a, xb = x1 + (x2 - x1) * b, za = z1 + (z2 - z1) * a, zb = z1 + (z2 - z1) * b;
-        this.col((xa + xb) / 2, (y0 + y1) / 2, (za + zb) / 2, Math.abs(xb - xa) + t, y1 - y0, Math.abs(zb - za) + t, tag, soft); }
-      void sb; return this; }
+      const len = Math.hypot(x2 - x1, z2 - z1), ax = Math.abs(x2 - x1) < 0.01 || Math.abs(z2 - z1) < 0.01;
+      if (ax) return this.col((x1 + x2) / 2, (y0 + y1) / 2, (z1 + z2) / 2, Math.abs(x2 - x1) + t, y1 - y0, Math.abs(z2 - z1) + t, tag, soft);
+      return this.colR(Math.atan2(x2 - x1, z2 - z1), (x1 + x2) / 2, (y0 + y1) / 2, (z1 + z2) / 2, t, y1 - y0, len + t, tag, soft); }
     merged(mat, ao, list) {
       const L = list || this.b[mat]; let n = 0; L.forEach((q) => { n += q.P.length / 3; });
       const P = new Float32Array(n * 3), Nn = new Float32Array(n * 3), U = new Float32Array(n * 2), C = new Float32Array(n * 3); let o = 0;

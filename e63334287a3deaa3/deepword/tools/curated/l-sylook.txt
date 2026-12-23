@@ -93,6 +93,122 @@ espy
 once over
 
 [add]
+gawp|gawps|gawping|gawped|gawp at
+gaze at
+stare at
+look at
+look upon
+look on
+look around
+look about
+look out
+look in on
+look round
+have a look
+have a gander
+have a butchers
+have a squiz
+have a dekko
+have a shufti
+have a peek
+have a peep
+have a glance
+have a look see
+take a gander
+take a peek
+take a peep
+take a glance
+take a squint
+take a butchers
+cast an eye over
+run your eye over
+run an eye over
+cast a glance
+dart a glance
+shoot a glance
+steal a glance
+sneak a look
+take a gander at
+clap eyes on
+set eyes on
+lay your eyes on
+eyes on
+keep watch
+keep tabs on
+keep a lookout
+keep a weather eye on
+keep an eye out
+be on the lookout
+stand watch
+gaze upon
+squint at
+peer at
+peer into
+goggle at
+gape at
+gawk at
+stare down
+stare out
+eye up
+eye over
+look daggers
+glare at
+lour
+lower
+glimpse at
+glance at
+glance over
+glance through
+dip into
+skim through
+skim over
+scan over
+browse through
+riffle through
+flip through
+page through
+sift through
+check over
+check up on
+inspect closely
+examine closely
+view closely
+regard closely
+reconnoiter
+reconnoitre
+scout out
+spy on
+spy out
+snoop around
+nose about
+poke around
+peek at
+peep at
+peek in
+peep through
+peek through
+watch closely
+surveil
+eyeball it
+gawk around
+lock onto
+home in
+zero in
+focus on
+concentrate on
+witness firsthand
+take a dekko
+cop a look
+cop a squiz
+cop an eyeful
+get an eyeful
+lamp
+clock it
+peep it
+scope
+check it
+lookit
+lo and behold
 # ---- more spellings for answers the list already has (the forms of each verb)
 see|sees|seeing|saw|seen
 watch|watches|watching|watched
@@ -113,7 +229,7 @@ check|checks|checking|checked|check on
 study|studies|studying|studied
 survey|surveys|surveying|surveyed
 eye|eyes|eyeing|eyed|eye up|eyeing|eye over|eyeing up
-gawk|gawks|gawking|gawked|gawk at|gawp at|gawp|gawping|gawped|gawps
+gawk|gawks|gawking|gawked|gawk at
 squint|squints|squinting|squinted|squint at|a squint
 spy|spies|spying|spied|spying|spied|spy on|spying on|spied on
 peep|peeps|peeping|peeped|peep at|have a peep|take a peep
@@ -253,3 +369,478 @@ Open onto|opens onto|opening onto|opened onto|opens onto
 # ---- look out: watch out
 Watch out|watches out|watching out|watched out|watch it|watch out for|look out|lookout|look out for
 Beware
+Look into|looks into|looking into|looked into
+Look up|looks up|looking up|looked up
+Look for|looks for|looking for|looked for
+Look as if|look as though
+Look through|looks through|looking through|looked through
+Look back|look back at|looking back
+Look ahead
+Look across
+Look inside|look within
+Look under|look underneath
+Look behind
+Look up at
+Look down at
+Look askance|look askance at
+Look sideways|look sidelong
+Look closely|look close|look closer
+Look hard|look hard at
+Look twice
+Look again
+Look carefully
+Look intently
+Look fixedly
+Look straight at|look directly at
+Look someone in the eye|look in the eye|look you in the eye
+Look both ways
+Look left and right
+Look over your shoulder
+Look high and low|search high and low|hunt high and low
+Look sharp
+Look alive|look lively
+Look here|looky here|lookee here|see here
+Looky|lookee
+Lo
+Look at that|look at this
+Check this out
+Get this
+Peep this
+Dig this
+Clock this
+Listen
+Gaze out|gaze out at
+Gaze into|gaze into space|stare into space
+Stare into
+Gaze around|stare around
+Gaze in wonder
+Fixate|fixate on|fixated
+Watch for
+Oversee|oversees|overseeing|oversaw
+Supervise|supervises|supervising|supervised
+Track|tracks|tracking|tracked
+Follow|follow with your eyes
+Observe closely
+Eye closely
+Study closely
+Heed|pay heed|take heed
+Attend|attend to
+Mind|mind out|mind the gap
+Take notice|take notice of
+Take note|take note of
+Mark|mark well
+Gongoozle|gongoozling
+Keek
+Deek
+Geek|have a geek
+Stickybeak|sticky beak|have a stickybeak
+Bo-peep|have a bo peep
+Mean mug|mug|mean mugging
+Grill
+Mad dog|mad dogging
+Death glare
+Daggers|stare daggers|shoot daggers
+Twice-over
+Quick look
+Long look
+Hard look
+Close look|closer look
+Second look
+Good look
+First look
+Last look
+Fresh look
+New look
+Backward glance|backwards glance
+Furtive glance|furtive look
+Fleeting glance|fleeting look
+Cursory glance|cursory look
+Quick glance
+Passing glance
+Black look
+Filthy look
+Funny look
+Blank look|blank stare
+Vacant stare|vacant look
+Thousand-yard stare
+Fixed stare
+Icy stare|icy glare|cold stare
+Hard stare
+Steady gaze
+Lingering look
+Knowing look
+Withering look
+Quizzical look
+Looks
+Bearing
+Manner
+Exterior
+Facade
+Complexion
+Features
+Physiognomy
+Impression
+Fashion
+Look and feel
+Design
+Styling
+Presentation
+Likeness
+Show|outward show
+Turnout
+Come off as
+Present as
+Show signs of
+Have the appearance of
+Pass for
+Take after
+Favor|favour
+Cast about|cast around
+Quest
+Rifle through
+Poke about
+Nose out
+Google|googling
+Research
+Check into
+See about
+Inquire into|enquire into|inquire|enquire
+Analyze|analyse
+Assess
+Appraise
+Evaluate
+Consider
+Canvass
+Sweep
+Patrol
+Trawl through
+Scan through
+Run through
+Read through
+Read over
+Proofread
+Study up
+Case out
+Face onto|face on to
+Look onto|look out on|look out over|look out onto
+Be careful|careful
+Take care
+Heads up
+Keep your eyes peeled|keep your eyes skinned|eyes peeled
+Keep your eyes open
+Stay alert|be alert
+Be vigilant
+Be wary
+Have a care
+Watch your step|mind your step
+Watch yourself
+Caution
+Attention
+Fore
+Gardyloo
+Admire|admires|admiring|admired
+Marvel at
+Wonder at
+Peer out
+Peer through
+Peer over
+Peer round|peer around
+Peer down
+Peep out
+Peek out
+Peek over
+Peek around
+Peek inside
+Catch someone's eye
+Lock gazes
+Hold someone's gaze
+Exchange glances
+Trade looks
+Glance up
+Glance down
+Glance back
+Glance around|glance round
+Scan the horizon
+Scan the room
+Survey the scene
+Take stock
+Pass your eye over
+Cast a look
+Throw a glance|throw a look
+Shoot a look
+Flash a look
+Dart a look
+Give a glance
+Give the once over
+Give the eye|give someone the eye
+Give the glad eye|glad eye
+Make eyes at
+Eye someone up
+Check someone out
+Ogle at
+Stare openly
+Stare hard
+Stare blankly
+Stare fixedly
+Stare wide-eyed
+Stand and stare
+Watch intently
+Watch carefully
+Watch like a hawk
+Keep under observation
+Keep under surveillance
+Keep in sight|keep in view
+Keep vigil|vigil
+Stand guard
+Stand sentinel
+Be on watch
+Be on guard
+Spy upon
+Perlustrate
+Overview
+Preview
+Surveillance
+Reconnaissance
+Investigation
+Analysis
+People-watch|people watching
+Window-shop|window shopping
+Browse around
+Have a browse
+Just looking
+Stargaze|stargazing
+Birdwatch|bird watch|birdwatching
+Take in the sights|see the sights
+Squinny
+Pry into
+Pore through
+Peer closely
+Examine thoroughly
+Go over with a fine-tooth comb|fine tooth comb
+Put under the microscope|look at under a microscope
+Focus in on
+Train your eyes on
+Fasten your eyes on
+Turn to look|turn and look
+Direct your gaze|direct your eyes
+Raise your eyes|lift your eyes
+Eyeshot
+Keep an eye peeled
+Have eyes for
+Have your eye on
+Get a look at
+Get a glimpse of
+Get a peek
+Catch a look
+Grab a look
+Snatch a glance
+Chance a look|chance a glance
+Risk a glance|risk a look
+Spare a glance
+Take a long look
+Take a hard look
+Take a good look|have a good look
+Take a closer look|take a close look
+Take a second look
+Take a quick look|have a quick look
+Give a look over
+Run your gaze over
+Sweep your eyes over|sweep your gaze
+Rake your eyes over
+Eyeball closely
+Give a going over
+Vet thoroughly
+Look-in
+Double-check
+Cross-check
+Spot-check
+Scan for
+Search out
+Root out
+Scrabble around
+Fossick|fossick around
+Mooch around
+Sleuth
+Reconnoitering
+Scry
+Crystal-gaze
+Gape open-mouthed
+Catch a glance
+See for yourself
+Witness for yourself
+Observe firsthand
+View firsthand
+Peep in
+Squiz at
+Gander around
+Visualize|visualise
+Glance sideways
+Glance over your shoulder
+Peek through the curtains
+Peek through your fingers
+Peer into the distance|gaze into the distance|stare into the distance
+Stare at the ceiling
+Stare out the window|gaze out the window|look out the window
+Look in the mirror
+Look around the corner
+Look up and down|eye up and down
+Look from side to side
+Look every which way
+Look far and wide
+Look everywhere
+Look all over
+Look near and far
+Look to
+Look toward|look towards
+Look upward|look skyward
+Look downward
+Look outward
+Look inward
+Look beyond
+Look on at
+Look the part
+Stare someone down
+Stare straight ahead
+Not take your eyes off|can't take your eyes off
+Keep your eyes on|keep eyes on
+Keep your eye on the ball
+Keep an eagle eye on|eagle eye
+Keep a close eye on|keep a close watch on
+Keep a watchful eye on|watchful eye
+Keep a sharp lookout|keep a sharp eye out
+Keep a beady eye on|beady eye
+Have a shufty
+Have a deek
+Have a keek
+Have a nosey|have a nosy
+Have a scout round|have a scout around
+Have a mooch
+Have a root around
+Have a poke around
+Have a rummage
+Take a shufti
+Take a look-see
+Take a peep at
+Take a peek at
+Take a glance at
+Take a squint at
+Get a gander
+Get a good look
+Get an eye on
+Get eyes on
+Put eyes on
+Run an eye down
+Run your eye down
+Cast an eye
+Cast your eyes around|cast your eyes about
+Clap eyes upon
+Lay eyes upon
+Feast one's gaze
+Drink in the sight
+Take in the view
+Admire the view
+Soak up the view
+Savor the sight
+Survey the land
+Scan the crowd
+Scan the sky
+Scan the page
+Search the horizon
+Sweep the room
+Study the map
+Read the room
+Inspect carefully
+Inspect thoroughly
+Examine carefully
+Examine in detail
+Study carefully
+Study in detail
+Analyze closely
+Check carefully
+Check thoroughly
+Look into closely
+Give a once-over
+Give a thorough going-over
+Give a quick look
+Give a hard look
+Give a sideways look
+Give a dirty look
+Give the side eye
+Give the stink eye
+Give the evil eye
+Give a death stare
+Glower at someone
+Scowl at
+Squint into the sun
+Gawp open-mouthed
+Stare agape|agape
+Stare open-mouthed
+Stare in amazement|stare in wonder
+Stare in disbelief
+Stare in awe|gaze in awe
+Gaze lovingly|gaze adoringly
+Gaze longingly
+Gaze dreamily
+Gaze steadily
+Gaze intently
+Gaze fixedly
+Eye warily
+Eye suspiciously
+Eye curiously
+Eye hungrily
+Eye greedily
+Watch closely for
+Watch from afar
+Watch from a distance
+Watch in silence
+Watch in awe
+Watch the world go by
+Look on from afar
+Observe from afar
+Observe carefully
+Observe quietly
+Witness in person
+See with your own eyes
+See firsthand
+Behold with wonder
+Spot from afar
+Spy from afar
+Sight land
+Catch a peek
+Catch sight
+Catch the eye of
+Glimpse briefly
+Notice in passing
+Detect visually
+Make visual contact|visual contact
+Visual inspection|visual check
+Lookabout
+Shufty around
+Reccy around
+Scout about
+Nosey around|nosey about
+Snoop about
+Prowl around
+Search around|search about
+Fish around
+Scratch around
+Scrabble about
+Grub around
+Truffle out
+Track down
+Hunt down
+Seek after
+Go looking|go looking for
+Go in search of|in search of
+Be on the hunt for|on the hunt
+Be on the prowl
+Go on a recce
+Do a recce
+Do a sweep
+Do a search
+Do a check
+Do a scan
+Do a survey
+Do a walk-around|walk around inspection
+Vet closely
+Eye over carefully

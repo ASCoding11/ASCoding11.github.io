@@ -127,6 +127,367 @@ super swimming
 digging
 
 [add]
+# plural spellings that belong to the singular answer
+rocket power|rocket powers
+mirror image|mirror images
+cold absorption
+light absorption
+matter absorption
+energy healing
+magic sensing
+life sensing
+death sensing
+spirit sensing
+ghost sensing
+evil sensing
+water sensing
+metal sensing
+mineral sensing
+weather sensing
+earthquake sensing
+direction sensing
+time sensing
+thought projection
+sound mimicry
+ventriloquism
+singing powers
+musical hypnosis
+writing reality
+rune magic
+sigil magic
+bone magic
+fire magic
+earth magic
+lightning magic
+nature magic
+healing magic
+space magic
+gravity magic
+dream magic
+spirit magic
+celestial magic
+star magic
+sun magic
+druid magic
+shamanism
+cursing
+blessing touch
+oath binding
+contract magic
+soul binding
+soul sight
+water travel
+fire travel
+plant travel
+earth travel
+lightning travel
+light travel
+cloud riding
+storm riding
+wave riding
+ice sliding
+blizzard creation
+rain powers
+fog creation
+mist creation
+flood creation
+mountain moving
+continent moving
+planet moving
+star creation
+antimatter
+dark matter powers
+quantum powers
+quantum tunneling
+probability sight
+infinite possibilities
+alternate selves
+summoning alternate selves
+narrative control
+meta awareness
+fourth wall awareness
+item summoning
+mount summoning
+vehicle summoning
+army summoning
+ghost army
+golem creation
+homunculus creation
+clone creation
+breathing life into objects
+toy animation
+statue animation
+shadow animation
+puppet creation
+doll control
+nail growth
+quill shooting
+phoenix tears
+healing blood
+immortal blood
+werecreature
+shapeshifting into animals
+mythical creature form
+titan form
+kaiju form
+god form
+angel form
+demon form
+devil form
+animal companion
+familiar
+dragon riding
+monster taming
+horse whispering
+dog whispering
+pyrokinesis
+cryokinesis
+electrokinesis
+cryomancy
+pyromancy
+hydromancy
+aeromancy
+geomancy
+chronomancy
+biokinesis
+vitakinesis
+necrokinesis
+lumenkinesis
+magnokinesis
+gravikinesis
+astrokinesis
+cosmokinesis
+lithokinesis
+crystallokinesis
+ergokinesis
+dermokinesis
+trichokinesis
+cyberkinesis
+plasma manipulation
+time manipulation
+lightning manipulation
+magnetism manipulation
+friction manipulation
+inertia control
+biological manipulation
+disease manipulation
+gas manipulation
+cloud manipulation
+fog manipulation
+mist manipulation
+steam manipulation
+mud manipulation
+rock manipulation
+thread manipulation
+web creation
+silk generation
+slime generation
+goo manipulation
+oil manipulation
+ash manipulation
+dust manipulation
+salt manipulation
+sugar manipulation
+cake creation
+cooking powers
+cold generation
+fire generation
+ice generation
+water generation
+electricity generation
+wind generation
+sound generation
+heat vision
+freeze breath
+ice breath
+spike projection
+healing factor
+regeneration
+cure any disease
+detox
+cleansing
+precognition
+clairsentience
+telepathy
+empathy powers
+mental link
+mind projection
+dream entering
+dream invasion
+nightmare creation
+hypnosis
+voice command
+glamour
+cloaking
+optical camouflage
+# (merged into mirror image)
+intangibility
+spectral form
+possession of objects
+animating statues
+puppet master powers
+marionette control
+nerve control
+pain inducement
+damage reflection
+energy reflection
+force reflection
+shield creation
+barrier creation
+telepathic immunity
+radiation immunity
+electric immunity
+bulletproof skin
+invulnerability
+nigh invulnerability
+super vision
+telescopic vision
+ultraviolet vision
+360 degree vision
+heat sensing
+danger sense
+sixth sense
+super reflexes
+super dexterity
+stretching
+malleable body
+shadow body
+electric body
+lightning body
+light body
+plasma body
+lava body
+cloud body
+cat form
+bird form
+fish form
+insect form
+swarm form
+ant powers
+bee powers
+bat powers
+cat powers
+shark powers
+lion powers
+gorilla strength
+bear strength
+cheetah speed
+owl vision
+dog smell
+snake powers
+lizard regeneration
+octopus powers
+jellyfish sting
+electric eel powers
+butterfly wings
+dragonfly wings
+demon wings
+flight
+hovering
+# (merged into rocket power)
+super leaping
+wall running
+super swimming speed
+fins
+amphibious
+cold blooded
+never get hungry
+deathlessness
+cheating death
+oracle powers
+reading auras
+reading body language
+lie detecting
+knowing names
+knowing languages
+speaking every language
+talking to spirits
+talking to birds
+talking to insects
+beast mastery
+flower blooming
+tree growing
+vine control
+earthquake creation
+tsunami creation
+storm creation
+tornado creation
+hurricane creation
+lightning summoning
+rain making
+snow making
+day and night control
+starlight powers
+planet creation
+world building
+power stealing
+power copying
+mimicry
+freezing touch
+burning touch
+shocking touch
+turning things to stone
+turning things to ice
+turning invisible
+turning into animals
+turning into objects
+growing giant
+going giant
+shrinking tiny
+mass shifting
+super weight
+super density
+unstoppable force
+super driving
+vehicle control
+electronics control
+computer control
+internet access in your head
+technopathic hacking
+bionic eye
+bionic legs
+mechanical wings
+energy armor
+light saber|lightsaber
+magic wand
+magic staff
+magic sword
+potion making
+conjuration
+evocation
+divination
+abjuration
+enchanting objects
+summoning spirits
+summoning demons
+summoning dragons
+summoning familiars
+opening portals
+creating doors
+blinking
+short range teleportation
+long range teleportation
+teleporting others
+object teleportation
+apporting
+spatial awareness
+super navigation
+perfect direction
+photographic memory
+genius intellect
+super logic
+super creativity
+super art skills
+super dancing
+super beauty
+super luck
+super cooking
+super stealth
+noiselessness
+scentlessness
+undetectability
+anonymity
+forgettable presence
 # ---- more spellings for answers the list already has
 flying|the ability to fly|can fly|to fly|power of flight|being able to fly|flying power|super flight|flight power|flying fast|soaring|fly like superman
 invisibility|go invisible|become invisible|invisibility power|invisable|invisibilty|power of invisibility|turn invisible|being invisable|invisibility cloak|vanish|vanishing|disappearing|disappear
@@ -417,3 +778,276 @@ Phoenix Force|phoenix force powers|dark phoenix|phoenix powers|the phoenix force
 Fairy Powers|fairy magic|pixie dust|fairy dust|being a fairy|fairy|pixie powers|fairy wings|tinker bell powers|pixie
 Demigod Powers|being a demigod|demigod|son of poseidon|child of zeus|half god|godly parent powers|percy jackson powers|half blood powers
 Seeing Other Timelines|see other timelines|what if vision|alternate timelines|see alternate realities|see parallel universes|multiverse vision|see every outcome|see all outcomes|see all possible futures|seeing every possibility|14 million futures|possibility vision
+pyrokinesis
+cryokinesis
+electrokinesis
+phytokinesis
+zoopathy
+metallokinesis
+audiokinesis
+hygrokinesis
+nephokinesis
+dendrokinesis
+florakinesis
+psammokinesis
+ammokinesis
+oceanokinesis
+glaciokinesis
+vitrikinesis
+chromokinesis
+spatiokinesis
+subatomic manipulation
+time manipulation
+flesh manipulation
+magma manipulation
+snow manipulation
+rain manipulation
+lightning generation
+storm manipulation
+cold manipulation
+pressure manipulation
+shape manipulation
+life manipulation
+plastic manipulation
+rubber manipulation
+wood manipulation
+stone manipulation
+mineral manipulation
+gem manipulation
+iron manipulation
+radiation manipulation
+star manipulation
+solar manipulation
+lunar manipulation
+darkness generation
+shadow generation
+smoke generation
+plasma generation
+energy generation
+ice creation
+water creation
+fire creation
+earth creation
+plant creation
+light creation
+vibration manipulation
+wave manipulation
+ocean control
+river control
+volcano control
+electricity absorption
+water absorption
+fire absorption
+memory absorption
+power copying
+ability copying
+power stealing
+poison resistance
+electricity resistance
+acid resistance
+fear immunity
+aging immunity
+super vision
+super healing
+regeneration
+healing factor
+limb regrowth
+super reflexes
+super punching
+super kicking
+super grip
+photographic memory
+hypnosis
+mesmerism
+precognition
+telepathy
+intangibility
+invulnerability
+psionic blades
+iron suit
+hovering
+anti gravity
+wall crawling
+organic webbing
+quantum realm travel
+microscopic size
+body stretching
+plasticity
+mimicry
+cloning
+future sight
+mutant powers
+healing song
+roar
+ice breath
+electric touch
+static electricity
+storm summoning
+cloud creation
+rainbow creation
+sixth sense
+danger sense
+master of disguise
+escape artistry
+color changing skin
+heat vision
+laser vision
+energy beams
+fireballs
+water jets
+force blasts
+earth shaking
+gravity wells
+parallel world travel
+demonic powers
+hellfire
+holy fire
+white magic
+mind magic
+elemental summoning
+dematerialization
+fish control
+dragon taming
+de aging
+weather prediction
+dream reading
+dream sharing
+sleep inducing
+memory implanting
+memory stealing
+drone control
+instant expertise
+archery mastery
+tirelessness
+super lifting
+Shadow clone jutsu
+Conqueror's haki
+Bankai
+Quirk
+Alchemy powers
+Kaioken
+Titan shifting
+Geass
+Death note
+Zanpakuto
+Spider sense tingle
+Healing factor Wolverine
+Adrenaline boost
+Power surge
+Overdrive
+Robot transformation
+Car transformation
+Mech pilot
+Super computer brain
+Enhanced intellect
+Hyper intelligence
+Animal speech
+Plant speech
+Machine speech
+Universal translation
+Language comprehension
+Speaking every language
+Reading minds of animals
+Thought reading
+Empathic link
+Telescopic vision
+Underwater vision
+Perfect pitch
+Electroreception
+Magnetoreception
+Vibration sensing
+Scent tracking
+Bloodhound nose
+Poison detection
+Lie sensing
+Truth sensing
+Heart reading
+Biokinetic healing
+Cell regeneration
+Organ regeneration
+Healing aura
+Life force transfer
+Energy transfer
+Superpower sharing
+Super slam
+Thunder punch
+Fire punch
+Ice punch
+Iron fist
+Chi blast
+Extrasensory perception
+Kinetic energy absorption
+Velocity control
+Acceleration
+Deceleration
+Freeze frame
+Quantum leap
+Walking through walls
+Poltergeist powers
+Haunting
+Spectral powers
+Soul eating
+Energy draining
+Power draining
+Hypnotic gaze
+Fear inducing
+Sleep walking powers
+Shadow merging
+Speed of sound
+Super sonic
+Hyper speed
+Super speed running
+Speed blitz
+Afterimages
+Vibrating through walls
+Molecular vibration
+Whirlwind spin
+Ice slide
+Ice bridge
+Ice shield
+Ice weapons
+Ice sculpting
+Snowball powers
+Winter powers
+Summer powers
+Season control
+Spring powers
+Forest powers
+Earthbending
+Waterbending
+Airbending
+Metalbending
+Lightningbending
+Energybending
+Fifth element
+Aether
+Save and reload
+Checkpoints
+Extra life
+Inventory powers
+Item duplication
+Money duplication
+Jewel creation
+Treasure finding
+Treasure sensing
+Perfect tracking
+Homing
+Super memory palace
+Instant replay
+Knowing the answer
+Knowing secrets
+Knowing everything about anyone
+Hearing everything
+Voice amplification
+Muting
+Silence field
+Sound cancellation
+Echo powers
+Music magic
+Dance magic
+Art magic
+Drawing magic
+Writing magic
+Name magic
+Truth magic
+Rhyme magic

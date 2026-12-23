@@ -18,12 +18,13 @@
     id: 'atoll', num: 2, title: 'Hold the Atoll', kind: 'Base defence', mood: 'noon',
     line: 'Three raids are coming for Kestrel Field. Break them up.',
     briefing: [
-      'Kestrel Field is the only airstrip between the enemy and our fleet anchorage. Radar has a raid forming to the north-east, and it will not be the last.',
+      'Kestrel Field is the only airstrip between the enemy and our fleet anchorage. Radar has a raid forming to the north-west, and it will not be the last.',
       'You scramble from the field with two wingmen. Get your height first: bombers fly high, and their escorts will try to drag you away from them. Ignore the escorts if you can and go for the bombers.',
       'The field\'s own guns will help, but they cannot stop a raid alone. If the base falls under a third of its strength we lose it.',
       'Land back on the runway at any time to refuel, rearm and patch up.'
     ],
     loadout: { bombs: 0, rockets: 4 },
+    par: 540,
     medals: [
       { text: 'Keep the base above 75%', ok: () => integrity() > 0.75 },
       { text: 'Shoot down 10 aircraft yourself', ok: s => s.kills >= 10 },
@@ -54,14 +55,16 @@
         groups.forEach((g, gi) => {
           const a = g.from, dist = 10500, pos = new V3(Math.sin(a) * dist, g.alt, Math.cos(a) * dist);
           const pick = (i) => { const pref = targets.filter(e => g.role === 'dive' ? e.kind === 'fuel' || e.kind === 'tower' : e.kind === 'hangar'); const L = pref.length ? pref : targets; return L[(i + gi) % Math.max(1, L.length)]; };
-          const r = U.raid({ pos, dir: new V3(-Math.sin(a), 0, -Math.cos(a)), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: pick(0), tag, escort: gi === 0 ? esc : 0, escortTag: tag, wave });
+          const r = U.raid({ pos, dir: new V3(-Math.sin(a), 0, -Math.cos(a)), count: g.n, kind: g.kind, role: g.role, alt: g.alt, target: pick(0), tag, escort: gi === 0 ? esc - (M.diff < 1 ? 1 : 0) : 0, escortTag: tag, wave });
           r.planes.forEach((p, i) => p.target = pick(i));
         });
-        const bearing = Math.round(((groups[0].from / IW.deg) % 360 + 360) % 360);
+        const bearing = Math.round(((-groups[0].from / IW.deg) % 360 + 360) % 360);   // a compass bearing: +X is west, so the angle runs the other way
         M.say('Radar', 'Raid ' + (wave + 1) + ' inbound, bearing ' + String(bearing).padStart(3, '0') + ', ten kilometres, ' + (groups[0].role === 'dive' ? 'high' : 'angels two') + '.');
         const left = () => U.byTag(tag).filter(b => b.alive && b.role !== 'fighter' && b.st !== 'egress').length;
-        M.obj('wave' + wave, 'Stop raid ' + (wave + 1) + ' of 3', { count: () => left() + ' bombers', marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
+        M.obj('wave' + wave, 'Stop raid ' + (wave + 1) + ' of 3', { count: () => left() + (left() === 1 ? ' bomber' : ' bombers'), marker: () => U.byTag(tag).filter(e => e.alive && e.role !== 'fighter' && e.st !== 'egress') });
         M.when(() => left() === 0, () => {
+          // nothing left to guard: the escorts turn for home, so there is time to land before the next raid
+          for (const e of U.byTag(tag)) if (e.alive && e.role === 'fighter') e.quit = e.pos.clone().setY(0).normalize();
           M.done('wave' + wave); wave++;
           if (wave >= 3) { M.say('Kestrel Field', 'Radar\'s clear. The field held. Bring it in.'); M.obj('land', 'Land at Kestrel Field', { marker: () => deck.toWorld(0, RW.y + 30, -RW.len / 2 + 200) }); M.when(() => P.state === 'rearm' || P.grounded && P.speed < 3, () => { M.done('land'); M.after(2, () => M.complete()); }); return; }
           M.checkpoint(wave, { wave });

@@ -1,6 +1,7 @@
 /*
- * Hemlock: sky, sun and moon, fog, and the day and night clock.
- * Sky.update(t) takes seconds since play began: a long day (TUNING.DAY_LEN), then a shorter night (TUNING.NIGHT_LEN).
+ * Hunger Trials: sky, sun and moon, fog, and the day and night clock.
+ * Sky.update(t) takes seconds since play began: a long day (TUNING.DAY_LEN; the first only TUNING.DAY_ONE), then a
+ * shorter night (TUNING.NIGHT_LEN).
  * Sky.night is 0 by day and 1 in the dark; other systems read it (wolves hunt, sleep restores more, you see less far).
  */
 (function () {
@@ -29,10 +30,10 @@
     scene.fog = new THREE.Fog(0xffffff, 90, 420);
     const mat = S.domeMat = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: S.sunDir }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, time: { value: 0 }, cloudCol: { value: new THREE.Color() }, cloudShade: { value: new THREE.Color() }, hkZoneFog: { value: HK.zoneFog }, hkZoneCol: { value: HK.zoneCol } },
+      uniforms: { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, sunDir: { value: S.sunDir }, sunCol: { value: new THREE.Color() }, disc: { value: 1 }, time: { value: 0 }, cloudCol: { value: new THREE.Color() }, cloudShade: { value: new THREE.Color() }, hkZoneFog: { value: HK.zoneFog }, hkZoneCol: { value: HK.zoneCol }, hkPostZone: { value: HK.Post.zone } },
       vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',
       fragmentShader: [
-        'uniform vec4 hkZoneFog;', HK.ZONE_SKY_GLSL,
+        'uniform vec4 hkZoneFog; uniform vec4 hkPostZone;', HK.ZONE_SKY_GLSL,
         'uniform vec3 hkZoneCol; uniform vec3 top; uniform vec3 hor; uniform vec3 sunDir; uniform vec3 sunCol; uniform float disc; uniform float time; uniform vec3 cloudCol; uniform vec3 cloudShade; varying vec3 vDir;',
         'float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
         'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }',
@@ -55,7 +56,7 @@
         '  #include <tonemapping_fragment>',
         '  #include <encodings_fragment>',
         // the closing fog (HK.zoneFog in core.js), by how far this line of sight runs outside the ring below its top
-        '  if (hkZoneFog.w > 0.0) gl_FragColor.rgb = mix(gl_FragColor.rgb, hkZoneCol, hkZoneSky(normalize(vDir)));',
+        '  if (hkZoneFog.w > 0.0) gl_FragColor.rgb = mix(gl_FragColor.rgb, hkPostZone.w > 0.5 ? hkPostZone.rgb : hkZoneCol, hkZoneSky(normalize(vDir)));',
         '}'].join('\n')
     });
     const dome = S.dome = new THREE.Mesh(new THREE.SphereGeometry(560, 28, 14), mat);
@@ -85,6 +86,8 @@
 
   // t: seconds since play began. focus: where the camera is looking from (the shadow map follows it).
   S.update = function (t, focus) {
+    const now = t;
+    t = t < T.DAY_ONE ? t * T.DAY_LEN / T.DAY_ONE : t - T.DAY_ONE + T.DAY_LEN;
     const cyc = T.DAY_LEN + T.NIGHT_LEN, f = ((t % cyc) + cyc) % cyc, day = f < T.DAY_LEN;
     S.dayNum = Math.floor(t / cyc) + 1;
     let L, el, az;
@@ -111,17 +114,17 @@
     const u = S.domeMat.uniforms;
     u.top.value.copy(top); u.hor.value.copy(hor);
     // clouds: white by day, warm at the edges of the day, dark slate at night
-    u.time.value = t;
+    u.time.value = now;
     u.cloudCol.value.copy(C.cloudNight).lerp(C.cloudDay, smooth(0.15, 0.85, L)).lerp(C.cloudDusk, gold * 0.6);
     u.cloudShade.value.copy(u.cloudCol.value).multiplyScalar(0.62).lerp(hor, 0.25);
     const low = 1 - smooth(0.12, 0.6, S.sunDir.y);
     if (day) { tmp.copy(C.sunHigh).lerp(C.sunLow, low); u.sunCol.value.copy(tmp); u.disc.value = 1; }
     else { u.sunCol.value.copy(C.moon).multiplyScalar(0.9); u.disc.value = 0.7; }
     S.sun.color.copy(day ? tmp : C.moon);
-    S.sun.intensity = day ? 1.12 * smooth(0.02, 0.3, S.sunDir.y) * (0.45 + 0.55 * L) : 0.3 * smooth(0.02, 0.25, S.sunDir.y) * (1 - smooth(0.2, 0.5, L));
+    S.sun.intensity = day ? 1.12 * smooth(0.02, 0.3, S.sunDir.y) * (0.45 + 0.55 * L) : 0.85 * smooth(0.02, 0.25, S.sunDir.y) * (1 - smooth(0.2, 0.5, L));
     S.hemi.color.copy(C.hemiNightSky).lerp(C.hemiDaySky, smooth(0.1, 0.9, L));
     S.hemi.groundColor.copy(C.hemiNightGnd).lerp(C.hemiDayGnd, smooth(0.1, 0.9, L));
-    S.hemi.intensity = lerp(0.46, 0.66, smooth(0.1, 0.9, L));
+    S.hemi.intensity = lerp(1.05, 0.66, smooth(0.1, 0.9, L));
     const fog = S.scene.fog;
     fog.color.copy(hor);
     fog.near = lerp(18, 70, smooth(0.05, 0.9, L)); fog.far = S.fogFar = lerp(150, 350, smooth(0.05, 0.9, L));
@@ -134,6 +137,16 @@
       S.sun.position.set(fx + S.sunDir.x * 130, fy + S.sunDir.y * 130, fz + S.sunDir.z * 130);
       S.sun.target.updateMatrixWorld();
     }
+  };
+  // the winner at night (main.js's heroK): the moon's light warms, brightens a little and comes from beside the camera, on their face.
+  // The one light there is, moved, so it costs nothing. k 0 to 1; p: who; dx, dz: from them toward the camera
+  const WARM = new THREE.Color(1.0, 0.8, 0.55);
+  S.winner = function (k, p, dx, dz) {
+    k *= S.night; if (!(k > 0.001)) return 0;
+    const l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, c = 0.8, s = 0.6, step = 92 / 2048 * 4;
+    S.sun.color.lerp(WARM, k); S.sun.intensity = lerp(S.sun.intensity, 1.05, k);
+    const x = lerp(S.sunDir.x, (ux * c + uz * s) * 0.76, k), y = lerp(S.sunDir.y, 0.65, k), z = lerp(S.sunDir.z, (uz * c - ux * s) * 0.76, k), n = 130 / (Math.hypot(x, y, z) || 1), fx = Math.round(p.x / step) * step, fz = Math.round(p.z / step) * step, fy = Math.round(p.y);
+    S.sun.target.position.set(fx, fy, fz); S.sun.position.set(fx + x * n, fy + y * n, fz + z * n); S.sun.target.updateMatrixWorld(); return k;
   };
   S.clockText = function () { return HK.t('Day {n} · {phase}', { n: S.dayNum, phase: HK.t(S.phaseName) }); };
 })();

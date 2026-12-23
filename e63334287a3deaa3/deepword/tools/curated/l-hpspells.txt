@@ -312,6 +312,127 @@ Lumos Duo
 Incendio Tria
 Multicorfors
 Mutatio Skullus
+Snufflifors
+Vermiculus
+Crinus Muto
+Flipendo Duo
+Flipendo Tria
+Glacius Duo
+Glacius Tria
+Incendio Duo
+Verdimillious Duo
+Verdimillious Tria
+Vermillious Duo
+Vermillious Tria
+Herbifors
+Diminuendo
+Priori Incantatem|priori incantatum
+Full Body-Bind Curse|full body bind|body bind curse|body bind
+Hover Charm
+Growth Charm
+Shield Penetration Spell
+Bone-Breaking Curse|bone breaking curse
+Bludgeoning Spell
+Ageing Charm|aging charm
+Age Line
+Muffling Charm
+Basic Cast
+Conjuration Spell
+Altering Spell
+Transformation Spell
+Sardine Hex
+Levicorpus Jinx
+Densaugeo Hex
+Tarantallegra Jinx
+Rictusempra Charm
+Petrifying Spell
+Aberto
+Amato Animo Animato Animagus|Animagus spell
+Dolohov's Curse|Antonin Dolohov's curse
+Arrow-shooting spell
+Atmospheric Charm
+Cascading Jinx
+Cracker Jinx
+Cribbing Spell
+Entrancing Enchantments
+Flying Charm
+Hair Loss Curse
+Homonculous Charm
+Hour-Reversal Charm
+Leek Jinx
+Patented Daydream Charm|Daydream Charm
+Placement Charm
+Pus-squirting hex
+Reverte
+Smashing spell
+Substantive Charm
+Talon-clipping charm
+Transmogrifian Torture
+Unsupported flight
+Ventus Duo
+Verdillious
+Pullus
+Scribblifors
+Incarcifors
+Circumrota
+Stupefy Duo
+Snake-Vanishing Spell
+Eradication spell
+Backfiring Jinx
+Finger-removing jinx
+Ear-shrivelling curse
+Thief's Curse
+Horcrux curse|Horcrux
+Anti-Alohomora Charm
+Anti-Intruder Jinx
+Anti-Theft Charm
+Braking Charm|Horton-Keitch Braking Charm
+Enlargement Charm
+Fixing Charm
+Freezing Spell
+Invisibility Spell
+Packing charm
+Repelling spell
+Seize and Pull Charm
+Tracking spell
+Unplottable Charm
+Cross-Species Switch
+Untransfiguration
+Human Transfiguration
+Match to needle
+Mice to snuffboxes
+Teapot to tortoise
+Hedgehog to pincushion
+Owl to opera glasses
+Guinea fowl to guinea pig
+Beetle to button
+Desk to pig
+Side-Along Apparition
+Occlumency
+Bond of Blood charm|Bond of Blood
+Sacrificial protection
+The Trace
+Ancient Magic
+Ancient Magic Throw
+Anti-Jinx
+Fumos Duo
+Bubble-producing spell
+Bewitched Snowballs
+Broom jinx
+Cauldron to Sieve
+Ears to kumquats
+Rose Growth
+Rowboat spell
+Scorching Spell
+Shooting spell
+Washing up spell
+Gubraithian Fire|everlasting fire
+Feather-light charm
+Water to rum|Eye of rabbit harp string hum
+Sunshine daisies butter mellow|turn this stupid fat rat yellow
+Pepper Breath
+Green sparks
+Red sparks
 
 [drop]
 

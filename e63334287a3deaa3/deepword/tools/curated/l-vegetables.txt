@@ -166,7 +166,7 @@ mangelwurzel
 [add]
 # ---- more spellings for vegetables the list already has. A named variety is a spelling of its vegetable
 # ("yukon gold" scores as potato does) unless the list already keeps that kind as an answer of its own.
-carrot|purple carrot|rainbow carrots|heirloom carrots|chantenay carrot|chantenay|carrot sticks|gajar|carrit
+carrot|purple carrot|heirloom carrots|chantenay carrot|chantenay|carrot sticks|gajar|carrit
 broccoli|calabrese|broccoli florets|broccoli crowns|head of broccoli|brocoli|broccoli stalk
 potato|yukon gold|yukon gold potato|maris piper|king edward|king edward potato|jersey royal|jersey royals|idaho potato|baking potato|white potato|gold potato|yellow potato|desiree|tater|taters|tattie|tatties|aloo|pototo
 tomato|vine tomato|tomatoes on the vine|yellow tomato|tamatar
@@ -175,7 +175,7 @@ onion|spanish onion|bermuda onion|cooking onion|pyaz|onoin
 cucumber|english cucumber|persian cucumber|kirby cucumber|pickling cucumber|mini cucumber|lebanese cucumber|lemon cucumber|cuke|kheera|cucumer|cucumbar
 corn|corn cob|ear of corn|corn kernels|mealies|mielie|choclo|field corn
 spinach|baby spinach|spinach leaves|palak|spinage
-pepper|red bell pepper|green bell pepper|yellow bell pepper|orange pepper|orange bell pepper|mini sweet peppers|shimla mirch
+pepper|red bell pepper|green bell pepper|yellow bell pepper|orange pepper|orange bell pepper|shimla mirch
 cabbage|green cabbage|head of cabbage|patta gobi|cabbidge
 cauliflower|purple cauliflower|orange cauliflower|gobi|gobhi|phool gobi|cauliflower florets|coliflower
 celery|chinese celery|leaf celery|celery stalk|celery sticks|celery hearts|celery stick|selery
@@ -238,13 +238,13 @@ habanero|habanero pepper
 poblano|poblano pepper|ancho
 tomatillo|husk tomato|mexican husk tomato|tomate verde|tomatilla
 avocado|hass avocado|alligator pear|avo|avacado|avocardo|avacodo
-olive|green olive|black olive|kalamata olive|kalamata|kalamata olives
+olive|green olive|black olive|kalamata olive|kalamata
 rhubarb|rubarb|ruhbarb|rhubarb stalks|pie plant
 celeriac|celery knob|knob celery|turnip rooted celery
 salsify|oyster plant|vegetable oyster|white salsify
 sorrel|garden sorrel|french sorrel|common sorrel
 dandelion greens|dandelion|dandelion leaves
-purslane|verdolagas|pigweed purslane|pusley
+purslane|pigweed purslane|pusley
 mustard greens|gai choy|chinese mustard|sarson|leaf mustard|mustard leaves|red mustard
 radicchio|red chicory|italian chicory|radichio
 frisee|curly endive
@@ -293,7 +293,7 @@ gourd|dudhi|doodhi|upo|bottle squash
 ash gourd|white gourd|petha
 drumstick|moringa pods|drumsticks vegetable|sahjan
 cluster beans|guar beans|gawar
-yardlong bean|chinese long beans|asparagus bean|sitaw|yard long beans|long bean
+yardlong bean|asparagus bean|sitaw|yard long beans|long bean
 kidney beans|rajma|red kidney beans
 soybeans|soy
 black eyed peas|cowpeas|black eyed beans|lobia|cow peas
@@ -323,7 +323,7 @@ garlic scapes|garlic shoots|garlic stems|garlic sprouts|suan tai|scapes
 kelp|sugar kelp|kelp noodles
 water spinach|ong choy|swamp cabbage|kangkung
 molokhia|saluyot|jute mallow|mulukhiyah|ewedu|mloukhia
-cactus|cactus pads|cactus paddles|prickly pear pads|nopalitos
+cactus|cactus pads|prickly pear pads|nopalitos
 hearts of palm|heart of palm|palmito|palm heart
 capers|caper
 gherkin|pickles|pickled cucumber|dill pickle
@@ -361,7 +361,7 @@ white asparagus|spargel
 calabaza|kalabasa|west indian pumpkin
 winter squash|winter squashes
 grape tomato|grape tomatoes
-heirloom tomatoes|heirloom tomato
+heirloom tomato
 # ---- vegetables the list was missing, by kind. Each is something people grow, buy or forage and cook as a
 # vegetable.
 # the lazy answer
@@ -424,7 +424,7 @@ Dulse
 Sea lettuce
 Hijiki
 Arame
-Sea grapes|umibudo|green caviar
+umibudo|green caviar
 Sea spaghetti|thongweed
 Irish moss|carrageen|carrageen moss
 # stalks, shoots and flowers
@@ -508,6 +508,913 @@ Snow fungus|tremella|white fungus|silver ear
 Blewit|wood blewit|blewits
 Saffron milk cap|saffron milkcap|red pine mushroom
 Shaggy mane|shaggy ink cap|lawyer's wig
+# ---- batch 18: more vegetables (varieties people name as their own thing, regional greens, more peppers, beans, mushrooms)
+Guajillo|guajillo chili|guajillo pepper
+Chipotle|chipotle pepper
+Cascabel pepper|cascabel
+Chiltepin|chiltepin pepper|chile tepin
+Pequin pepper|chile pequin|piquin pepper
+Chile de arbol|arbol chili|de arbol
+Puya chili|chile puya
+Mulato chili|mulato pepper
+Chilaca pepper|chilaca
+Manzano pepper|chile manzano|rocoto manzano
+Aji panca
+Aji dulce|aji cachucha|cachucha pepper
+Aji charapita|charapita
+Datil pepper|datil
+Trinidad scorpion|scorpion pepper|trinidad moruga scorpion
+Seven pot pepper|7 pot pepper|7 pot
+Naga viper
+Red savina
+Chocolate habanero
+Lemon drop pepper|aji limon
+Habanada
+Fatalii|fatalii pepper
+Madame jeanette
+Wiri wiri|wiri wiri pepper
+Biquinho pepper|biquinho
+Malagueta pepper|malagueta
+Espelette pepper|piment d'espelette
+Aleppo pepper|halaby pepper
+Urfa biber|urfa pepper
+Kashmiri chili|kashmiri chilli|kashmiri mirch
+Byadgi chili|byadgi chilli
+Guntur chili|guntur chilli
+Gochu|korean chili pepper|cheongyang pepper
+Jimmy nardello pepper|jimmy nardello
+Corno di toro|bull's horn pepper
+Lipstick pepper
+Cherry bomb pepper
+Santa fe grande pepper|santa fe grande
+Big jim pepper|big jim chile
+Sport pepper
+Mirasol pepper|chile mirasol
+Costeno chili|chile costeno
+Sivri biber|turkish long pepper
+Carmen pepper
+Bishop's crown pepper|bishops crown pepper
+Holy mole pepper
+Pimiento de gernika|gernika pepper
+Chilhuacle
+Pepper X
+Dragon's breath pepper
+Brandywine tomato|brandywine
+Cherokee purple tomato|cherokee purple
+Green zebra tomato|green zebra
+Mortgage lifter tomato|mortgage lifter
+Black krim tomato|black krim
+Sungold tomato|sungold
+Sweet 100 tomato|sweet 100
+Early girl tomato|early girl
+Better boy tomato|better boy
+Celebrity tomato
+Amish paste tomato|amish paste
+Yellow pear tomato|pear tomato
+Currant tomato
+Campari tomato|campari
+Kumato|brown tomato
+Oxheart tomato|oxheart|cuore di bue
+Pineapple tomato
+Mr stripey tomato|mr stripey
+Costoluto tomato|costoluto genovese
+Tigerella tomato|tigerella
+Moneymaker tomato|moneymaker
+Beefmaster tomato|beefmaster
+Black cherry tomato
+Juliet tomato
+Principe borghese tomato|principe borghese
+Pomodorino|datterini|datterino tomato
+Stupice tomato
+Paul robeson tomato
+Kennebec potato|kennebec
+Charlotte potato|charlotte
+La ratte potato|ratte potato|la ratte
+Kipfler potato|kipfler
+Pink fir apple potato|pink fir apple
+Nicola potato
+Anya potato
+Rooster potato
+Red bliss potato|red bliss
+Purple peruvian potato
+Adirondack blue potato|adirondack blue
+Bintje potato|bintje
+Vitelotte potato|vitelotte
+Marfona potato
+Kerr's pink potato|kerrs pink
+Golden wonder potato
+Cara potato
+Russian banana potato|russian banana fingerling
+German butterball potato
+Purple majesty potato
+Agria potato|agria
+Sebago potato|sebago
+Nadine potato
+Papa amarilla|yellow andean potato
+Papa criolla
+Chuno|freeze dried potato
+Nantes carrot|nantes
+Danvers carrot|danvers
+Imperator carrot
+Paris market carrot|round carrot|parisian carrot
+Kuroda carrot
+Atomic red carrot
+Cosmic purple carrot
+White satin carrot|white carrot
+Yellow carrot
+Black carrot|kali gajar
+Baby carrots|baby carrot
+Cylindra beet|cylindra
+Bull's blood beet|bulls blood beet
+White beet|albino beet
+Baby beets
+Detroit dark red beet
+Cherry belle radish|cherry belle
+White icicle radish|icicle radish
+Green meat radish|green luobo|qingluobo
+China rose radish
+Sparkler radish
+Purple daikon
+Purple top turnip|purple top white globe turnip
+Golden ball turnip|golden turnip
+Navet|french turnip
+Teltow turnip|teltower rubchen
+Vardaman sweet potato
+Hannah sweet potato|white sweet potato
+Garnet yam|garnet sweet potato
+Jewel yam|jewel sweet potato
+Beauregard sweet potato|beauregard
+Stokes purple sweet potato|stokes purple
+Murasaki sweet potato|murasaki
+Water yam|greater yam
+Cush cush yam|mapuey|yampi
+Air potato|aerial yam
+Lesser yam
+Swamp taro|pulaka|giant swamp taro
+Giant taro|alocasia|ape
+Achira|canna root|queensland arrowroot
+Ahipa|andean yam bean
+Mauka
+Enset|false banana|ensete
+Kudzu root|kudzu
+Chervil root|tuberous chervil|turnip rooted chervil
+Chicory root
+Dandelion root
+Pignut|earthnut
+Tropea onion|torpedo onion|red tropea onion
+Borettane onion|borettana|borettane
+Lampascioni|tassel hyacinth bulb
+Potato onion|multiplier onion
+Pickling onion|pickling onions|baby pickling onions
+Boiling onion|boiling onions
+Wakegi
+Rakkyo|japanese scallion|chinese onion
+Babington leek
+Solo garlic|single clove garlic
+Rocambole garlic|rocambole
+Purple garlic|purple stripe garlic
+Hardneck garlic
+Softneck garlic
+Creole garlic
+Garlic flowers
+Runner beans scarlet|scarlet runner beans|scarlet runner
+Purple beans|purple string beans|royal burgundy beans
+Dragon tongue beans|dragon tongue|dragon's tongue beans
+Sword bean
+Jack bean
+Velvet bean|mucuna
+tepary
+Anasazi beans|anasazi
+Appaloosa beans
+Black turtle beans
+Red beans|small red beans
+Pink beans
+Mayocoba beans|peruano beans|canary beans
+Crowder peas|crowders
+Purple hull peas|purple hull
+Lady peas|lady cream peas
+Zipper peas|zipper cream peas
+Field peas
+Marrowfat peas|marrowfat
+Mushy peas
+Grass pea|chickling pea|khesari
+Indian flat beans|val papdi|papdi|surti papdi
+matki|moth bean
+Horse gram|kulthi|kollu
+Urad beans|black gram|urad|urad dal
+Pigeon pea pods|tuvar|toor
+Chana dal|split chickpeas
+Puy lentils|french green lentils|lentilles du puy
+Beluga lentils|black lentils
+Yellow lentils|yellow split lentils
+Black chickpeas|kala chana|desi chickpeas
+Black soybeans|black soy beans
+Bambara groundnut|bambara beans|bambara nuts
+African yam bean
+Gigante beans|gigantes|giant white beans
+Corona beans
+Butter peas|speckled butter beans
+Christmas lima beans|christmas limas
+Fava pods|broad bean pods
+Lentil sprouts
+Clover sprouts
+Onion sprouts
+Mustard sprouts
+Fenugreek sprouts|methi sprouts
+Chickpea sprouts
+Zephyr squash|zephyr
+Eight ball zucchini|round zucchini|eight ball squash
+Costata romanesco zucchini|costata romanesco|romanesco zucchini
+Tatume squash|tatume
+Chilacayote|fig leaf gourd|malabar gourd
+Trombetta squash|zucchetta rampicante
+Jack o lantern pumpkin|carving pumpkin|halloween pumpkin
+Cinderella pumpkin|rouge vif d'etampes
+Fairytale pumpkin|musquee de provence
+Jarrahdale pumpkin|jarrahdale
+Queensland blue pumpkin|queensland blue
+Long island cheese pumpkin|cheese pumpkin
+White pumpkin|lumina pumpkin|lumina
+Baby boo pumpkin|baby boo
+Jack be little pumpkin|jack be little|mini pumpkin
+Atlantic giant pumpkin|giant pumpkin
+Blue hubbard squash|blue hubbard
+Galeux d'eysines|peanut pumpkin
+Seminole pumpkin
+Candy roaster squash|candy roaster
+Pink banana squash
+Kakai pumpkin|hulless pumpkin
+Sunshine squash
+Triamble squash|shamrock squash
+Ambercup squash|ambercup
+Autumn cup squash
+Golden nugget squash
+Tahitian squash|tahitian melon squash
+Kent pumpkin
+Butterkin squash|butterkin
+Japanese cucumber|kyuri
+Chinese cucumber|snake cucumber
+Sikkim cucumber
+West indian gherkin|maroon cucumber|burr gherkin
+Dosakai|yellow cucumber|mangalore cucumber
+Suyo long cucumber|suyo long
+Painted serpent cucumber
+Blue corn
+White corn
+Bicolor corn|peaches and cream corn|butter and sugar corn
+Purple corn|maiz morado
+Elote|mexican street corn
+Hominy|pozole corn
+Popcorn kernels
+Lovage|lovage stalks
+Borage leaves|borage
+Sea rocket
+Scurvy grass
+Bistort|pink bistort
+Garlic mustard|jack by the hedge
+Hairy bittercress|bittercress
+Curly dock|yellow dock|dock leaves
+Wild mustard greens|charlock
+Shepherd's purse|shepherds purse|naengi
+Salad burnet|burnet
+Milkweed pods|milkweed shoots
+Fireweed shoots
+Sochan|cutleaf coneflower greens
+Bladder campion|stridolo|silene
+Tree collards|tree kale
+Walking stick kale
+Siberian kale
+Redbor kale|redbor
+Scarlet kale
+Perpetual kale|daubenton kale
+Ethiopian kale|gomen|abyssinian mustard
+Senposai
+Hon tsai tai|purple choy sum|purple flowering choy sum
+Giant red mustard|red giant mustard
+Wasabi greens|wasabina
+Mustard spinach
+Zenmai|royal fern shoots
+Tara no me|angelica tree shoots
+Junsai|water shield
+Mitsuba|japanese parsley|japanese wild parsley
+Okahijiki|land seaweed|saltwort japanese
+Sansai|japanese mountain vegetables
+Nalmul greens|chwinamul|aster scaber
+Deodeok|lance asiatica root
+Bom dong|spring cabbage korean
+Yeolmu|young summer radish
+Chamnamul
+Gondre|thistle greens
+Sweet leaf|katuk|star gooseberry leaves|sauropus
+Cha om|acacia pennata|climbing wattle shoots
+Pea eggplant|turkey berry|makhuea phuang
+Fairy tale eggplant|fairytale eggplant
+White eggplant
+Listada de gandia|striped eggplant
+Rosa bianca eggplant
+Sicilian eggplant
+Indian eggplant|baby brinjal
+Black beauty eggplant
+Ethiopian eggplant|scarlet eggplant|gilo|jilo
+Kachri|wild cucumber melon
+Ker sangri|sangri|sangri beans
+Ambat chukka|chukkakura
+Chakramuni|sweet leaf bush
+Ponnanganni|sessile joyweed|matsyakshi
+Agathi keerai|agathi leaves|sesbania leaves
+Pirandai|veldt grape|adamant creeper
+Vallarai|gotu kola|centella|pennywort
+Avarakkai|broad flat beans
+Mochai|field beans
+Garden egg leaves|igbagba
+Scent leaf|african basil|nchanwu|efirin
+Utazi|gongronema
+Oha leaves|ora leaves
+Afang|okazi|ukazi|eru
+Uziza leaves|uziza
+Soko|lagos spinach|celosia
+Ebolo|crassocephalum|thickhead
+Spider plant|cleome|cat's whiskers|saget|chinsaga
+Black nightshade|managu|african nightshade|osun
+Cowpea leaves|kunde|cowpea greens
+Okra leaves
+Moroho|morogo
+Pacaya|palm flower|tepejilote
+Izote flower|yucca flower|izote
+Flor de izote
+Chepil
+Quelites|quelite
+Papalo|papaloquelite
+Romeritos|seepweed
+Tarwi|chocho beans|andean lupin
+Achojcha
+Huacatay|black mint
+Quinoa leaves|quinoa greens
+Chayote leaves|chayote shoots|long xu cai|dragon whiskers
+Taiwanese lettuce|a choy|a-choy|you mai cai
+Chinese leek flowers
+Lily bulb|lily bulbs|bai he
+Water lily stems|sai bua
+Snow vegetable|xue cai
+Zha cai|sichuan pickled mustard stem|mustard tuber
+Bitter gourd leaves
+Daylily shoots
+Wolfberry leaves|goji leaves|gou qi cai
+Indian aster|ma lan tou|malantou
+Fish mint|houttuynia|ze er gen|diep ca
+Mozuku
+Ogonori|ogo|limu
+Bladderwrack
+Winged kelp|alaria
+Pepper dulse
+Gutweed
+Sea palm
+Caraflex cabbage|caraflex
+January king cabbage|january king
+Drumhead cabbage|drumhead
+Late flat dutch cabbage|flat dutch cabbage
+Kalibos cabbage
+Red savoy cabbage
+Joi choi
+Speckled lettuce|forellenschluss|speckled trout lettuce
+Deer tongue lettuce|deer tongue
+Merlot lettuce
+Rouge d'hiver lettuce|rouge d'hiver
+Lollo bianco
+Red butterhead lettuce
+Tom thumb lettuce
+Baby leaf salad|baby salad leaves
+Chioggia radicchio|radicchio di chioggia
+Radicchio tardivo|tardivo
+Rosa del veneto|radicchio rosa
+Verona radicchio|radicchio di verona
+Sugarloaf chicory|pain de sucre
+Grumolo chicory|grumolo
+Chicory greens|cicoria
+Witloof red|red endive|red belgian endive
+# (merged into celery leaf)
+Baby fennel
+Wild fennel|fennel fronds
+Baby artichokes violetta|violetta artichoke|purple artichoke
+Red okra|burgundy okra
+Clemson spineless okra
+White okra
+Purple kohlrabi
+Green kohlrabi
+Kohlrabi greens
+Nasturtium leaves|nasturtium
+Hosta shoots|urui
+Perpetual spinach|spinach beet
+Strawberry spinach|strawberry blite
+Saltbush|old man saltbush
+Karkalla|pigface
+Sea blite
+Sea fennel|rock samphire|crithmum
+Sea arrowgrass
+Oyster leaf|oyster plant leaf|mertensia
+Broccoli leaves
+Cauliflower leaves
+Chickpea leaves
+Evening primrose root
+Salsify greens
+Red mustard frills|mustard frills
+Tokyo bekana|tokyo bekana cabbage
+Chinese savoy|tah tsai
+Michihili cabbage|michihili
+Yam leaves
+Pioppino|black poplar mushroom|velvet pioppino
+Summer truffle|burgundy truffle
+White alba truffle|alba truffle
+Perigord truffle
+Yellowfoot|yellowfoot chanterelle|winter chanterelle
+Cauliflower mushroom|sparassis
+Lobster mushroom
+Bay bolete
+Slippery jack
+Honey mushroom|honey fungus
+Golden oyster mushroom|golden oyster
+Blue oyster mushroom|blue oyster
+Wine cap|wine cap mushroom|king stropharia|garden giant
+Parasol mushroom|parasol
+Horse mushroom
+St george's mushroom|st georges mushroom
+Beefsteak fungus|ox tongue fungus
+Velvet shank|wild enoki
+Termite mushroom|termitomyces
+Milk mushroom|calocybe
+Abalone mushroom
+Almond mushroom|agaricus blazei|himematsutake
+Candy cap
+Chestnut mushroom wild|pholiota adiposa
+Russula|green russula
+Milk cap|milkcap
+Trumpet royale
+Cordyceps flowers|cordyceps militaris
+Coral mushroom|coral fungus
+Jelly ear|jews ear wild
+Chinese black mushroom|dried shiitake|donko
+Pom pom mushroom
+Fairy ring mushroom|fairy ring champignon|scotch bonnet mushroom
+Velvet foot
+Elm oyster
+Phoenix oyster
+Shaggy parasol
+Chanterelle red|cinnabar chanterelle
+Scaly hedgehog
+Brooklime
+Water parsnip
+Asparagus pea|winged pea
+Roma tomato|roma tomatoes
+Big Boy tomato
+Big Beef tomato
+Black Prince tomato
+Black from Tula tomato
+Japanese Black Trifele tomato|black trifele
+Indigo Rose tomato
+Black Beauty tomato
+Blue Berries tomato
+Chocolate Stripes tomato
+Chocolate Cherry tomato
+Green Zebra cherry tomato
+Hillbilly tomato
+Big Rainbow tomato
+Striped German tomato
+Gold Medal tomato
+Kelloggs Breakfast tomato|kellogg's breakfast
+Persimmon tomato
+Amana Orange tomato
+Jubilee tomato|golden jubilee tomato
+Lemon Boy tomato
+Yellow Brandywine tomato
+Dr Wyches Yellow tomato
+Garden Peach tomato
+White Wonder tomato
+Great White tomato
+Snow White cherry tomato
+Sun Sugar tomato
+Sweet Million tomato
+Supersweet 100 tomato
+Sweet Aperitif tomato
+Gardeners Delight tomato|gardener's delight
+Tumbling Tom tomato
+Tiny Tim tomato
+Micro Tom tomato
+Red Robin tomato
+Matts Wild Cherry tomato|matt's wild cherry
+Black Pearl tomato
+Rosella tomato
+Sakura tomato
+Piccolo tomato
+Pachino tomato|pomodoro di pachino
+Piennolo tomato|pomodorino del piennolo
+Corbarino tomato
+Cuore di Bue tomato|cuor di bue
+Marmande tomato|super marmande
+Raf tomato
+Montserrat tomato
+Coeur de Boeuf tomato
+Noire de Crimee tomato
+Rose de Berne tomato
+Saint Pierre tomato
+Ailsa Craig tomato
+Alicante tomato
+Shirley tomato
+Sungella tomato
+Money Maker tomato
+Outdoor Girl tomato
+Red Alert tomato
+Totem tomato
+Ferline tomato
+Crimson Crush tomato
+Mountain Magic tomato
+Mountain Fresh tomato
+Defiant tomato
+Jet Star tomato
+Rutgers tomato
+Marglobe tomato
+Homestead tomato
+Arkansas Traveler tomato
+Creole tomato
+Bradley tomato
+German Johnson tomato
+Box Car Willie tomato
+Abe Lincoln tomato
+Aunt Ginnys Purple tomato
+Eva Purple Ball tomato
+Pruden's Purple tomato|prudens purple
+Purple Calabash tomato
+Carbon tomato
+Black Sea Man tomato
+Opalka tomato
+Polish Linguisa tomato
+Jersey Devil tomato
+Speckled Roman tomato
+Striped Roman tomato
+Martino's Roma tomato
+Heinz 1350 tomato|heinz tomato
+Rio Grande tomato
+Viva Italia tomato
+Plum Regal tomato
+Big Mama tomato
+Super Sauce tomato
+Sauce tomato|paste tomato
+Canning tomato
+Salad tomato
+Slicing tomato
+Cocktail tomato
+Teardrop tomato
+Vine cherry tomatoes
+Yellow cherry tomato
+Orange cherry tomato
+Sweetie tomato
+Fourth of July tomato
+Glacier tomato
+Siberian tomato
+Sub Arctic tomato
+Oregon Spring tomato
+Legend tomato
+Stupice cherry tomato
+Bloody Butcher tomato
+Moskvich tomato
+Thessaloniki tomato
+Momotaro tomato
+Odoriko tomato
+Tomaccio
+Tomberry
+Zebrino tomato
+Wild tomato|spoon tomato
+California Wonder pepper
+Yolo Wonder pepper
+Bell Boy pepper
+King of the North pepper
+Purple Beauty pepper
+Chocolate Beauty pepper
+Golden California Wonder pepper
+Orange Sun pepper
+Purple bell pepper
+White bell pepper
+Mini sweet peppers|snacking peppers|lunchbox peppers
+Pointed pepper|romano pepper|ramiro pepper|sweet pointed pepper
+Marconi pepper|giant marconi
+Sweet banana pepper
+Sweet cherry pepper
+Kapia pepper|kapija
+Ajvar pepper
+Paprika pepper|hungarian paprika
+Alma paprika pepper
+Feher Ozon pepper
+Szentes pepper|szentesi paprika
+Pimiento del Piquillo de Lodosa
+Pimiento choricero|choricero pepper
+Nora pepper|ñora pepper
+Pimenton pepper
+Italian long hot pepper|long hots
+Calabrian chili|peperoncino calabrese
+Peperone di Senise|peperone crusco
+Peperone di Carmagnola
+Cornetto pepper
+Friariello pepper
+Chimayo chile
+Sandia pepper
+NuMex Joe E Parker pepper
+Pueblo chile|mirasol pueblo chile
+Ancho chile|ancho pepper
+Morita chile
+Chile guero|guero pepper
+Chile caribe
+Chile piquin
+Chile mora
+Chile meco
+Chile pasado
+Chile japones|japones pepper
+Tien Tsin pepper|tianjin pepper
+Facing heaven pepper|chao tian jiao
+Erjingtiao pepper|er jing tiao
+Lantern chili|deng long jiao
+Xiao mi la|millet pepper
+Hangzhou pepper
+Thai chili|prik kee noo
+Prik chee fah
+Prik yuak
+Prik kaleang
+Cabe rawit
+Cabe merah
+Cabe keriting
+Siling labuyo
+Siling haba
+Naga morich|dorset naga
+Trinidad Scorpion Butch T|butch t
+Komodo dragon pepper
+Infinity chili
+Apocalypse scorpion pepper
+Death Spiral pepper
+7 Pot Douglah|douglah
+7 Pot Primo
+7 Pot Barrackpore
+7 Pot Jonah
+Bhutlah pepper
+Jigsaw pepper
+Reaper Peach pepper|peach reaper
+Sugar Rush Peach pepper|sugar rush peach
+Aji Pineapple
+Aji Mango
+Aji Cristal
+Aji Mirasol
+Aji Limo
+Aji Rico
+Aji Fantasy
+Aji Omnicolor
+Aji Colorado
+Mad Hatter pepper
+Brazilian Starfish pepper
+Peter pepper
+Fish pepper
+Hinkelhatz pepper
+Bolivian Rainbow pepper
+Chinese Five Color pepper
+Numex Twilight pepper
+Black Pearl pepper
+Black Cobra pepper
+Purple jalapeno
+Mucho Nacho jalapeno
+Early jalapeno
+TAM jalapeno
+Jaloro pepper
+Zapotec jalapeno
+Farmers Market jalapeno|potato jalapeno
+Lemon Spice jalapeno
+Cow Horn pepper|cowhorn pepper
+Goat Horn pepper
+Thai Dragon pepper
+Super Chili pepper
+Cayenne Long Slim
+Ring of Fire pepper
+Joe's Long cayenne
+Charleston Hot pepper
+Carolina Cayenne
+Bahamian pepper
+Bird pepper
+Piri piri|peri peri|african birds eye
+Pili pili
+Kambuzi pepper
+Scotch Bonnet yellow|jamaican hot pepper
+Caribbean Red habanero
+Orange habanero
+Red habanero
+White habanero|peruvian white habanero
+Mustard habanero
+Paper Lantern habanero
+Trinidad Perfume pepper
+Trinidad Seasoning pepper
+Tobago Seasoning pepper
+Grenada Seasoning pepper
+Zavory pepper
+Pimenta de cheiro
+Pimenta biquinho
+Pimenta dedo de moca|dedo de moca
+Cumari pepper
+Murupi pepper
+Bode pepper
+Rocotillo
+Cheiro Roxa pepper
+Tepin pepper
+Wild chili
+Shipkas pepper|bulgarian carrot pepper
+Cherry Bomb
+Hot cherry pepper
+Pepperoncino greco
+Golden Greek pepperoncini
+Kardoula pepper
+Florina pepper
+Macedonian pepper
+Maras pepper|marash pepper
+Isot pepper
+Pul biber
+Kirmizi biber
+Dolma biber|dolma pepper
+Baklouti pepper
+Harissa pepper
+Niora
+Guindilla roja
+Cayenne chili
+Italian eggplant
+Globe eggplant|american eggplant
+Baby eggplant
+Purple eggplant
+Ping Tung eggplant|ping tung long
+Ichiban eggplant
+Millionaire eggplant
+Orient Express eggplant
+Little Fingers eggplant
+Hansel eggplant
+Gretel eggplant
+Casper eggplant
+Rosita eggplant
+Violetta di Firenze eggplant
+Prosperosa eggplant
+Barbarella eggplant
+Nadia eggplant
+Classic eggplant
+Santana eggplant
+Kermit eggplant
+Turkish orange eggplant
+Brinjal
+Kamo nasu|kamo eggplant
+Mizu nasu
+Thai long green eggplant
+Thai purple eggplant
+Lao eggplant
+Bitter tomato
+Sweet corn|corn on the cob|maize
+Silver Queen corn
+Golden Bantam corn
+Country Gentleman corn
+Stowell's Evergreen corn|stowells evergreen
+Honey and Cream corn
+Kandy Korn
+Ambrosia corn
+Incredible corn
+Bodacious corn
+Jubilee corn
+Silver King corn
+Mirai corn
+Olathe sweet corn
+Glass Gem corn
+Bloody Butcher corn
+Hickory King corn
+Hopi Blue corn
+Oaxacan Green corn
+Painted Mountain corn
+Flint corn
+Flour corn
+Indian corn
+Red corn
+Yellow corn
+Cacahuazintle
+Waxy corn|glutinous corn|sticky corn
+Corn shoots
+Butternut pumpkin
+Waltham butternut
+Honey Bear acorn squash
+Table Ace acorn squash
+White acorn squash
+Golden acorn squash
+Vegetable spaghetti
+Orangetti squash
+Stripetti squash
+Small Wonder spaghetti squash
+Sunburst squash
+Peter Pan squash
+Lemon squash
+Ball squash
+Tinda squash
+Opo
+Marina di Chioggia|marina di chioggia squash
+Lakota squash
+Boston Marrow squash
+North Georgia Candy Roaster
+Thelma Sanders squash
+Sweet Meat squash
+Pennsylvania Dutch Crookneck squash|neck pumpkin
+Futsu squash|black futsu
+Red Hokkaido squash
+Blue Kuri squash
+Blue Ballet squash
+Baby Blue Hubbard
+Golden Hubbard squash
+Warted Hubbard
+Green striped cushaw
+Tennessee Sweet Potato squash
+Winter Luxury pumpkin
+Small Sugar pumpkin
+Connecticut Field pumpkin
+Howden pumpkin
+Big Max pumpkin
+Dill's Atlantic Giant
+Casper pumpkin
+Knucklehead pumpkin
+Warty Goblin pumpkin
+Porcelain Doll pumpkin
+Blue Doll pumpkin
+One Too Many pumpkin
+Munchkin pumpkin
+Wee Be Little pumpkin
+Hooligan pumpkin
+Styrian pumpkin|oil seed pumpkin
+Japanese pumpkin
+Crown pumpkin
+Grey pumpkin
+Ironbark pumpkin
+Golden nugget pumpkin
+Dumpling squash
+Mashed potato squash
+Festival squash
+Heart of Gold squash
+Celebration squash
+Argonaut squash
+Honeyboat delicata
+Sugar Loaf delicata
+Bohemian squash
+Kuri squash
+Georgia candy roaster
+Zapallo|zapallo macre
+Zapallito
+Ayote
+Auyama
+Abobora
+Kumro
+White mushroom
+Chestnut mushroom
+Portabellini
+Flat mushroom
+Cup mushroom
+Hon shimeji
+Bunapi
+Sheepshead mushroom
+Caesar's mushroom|caesars mushroom|ovolo
+Birch bolete
+Orange birch bolete
+Larch bolete
+Summer cep
+Queen bolete
+Scarletina bolete
+Trumpet chanterelle
+Pieds de mouton
+Mousseron
+Field blewit
+The prince mushroom
+Amethyst deceiver
+The deceiver
+Charcoal burner
+Dryad's saddle|dryads saddle|pheasant back mushroom
+Common ink cap
+Black morel
+Yellow morel
+Half free morel
+Oregon truffle
+Desert truffle|terfez
+Tea tree mushroom
+Bamboo fungus|bamboo pith|veiled lady mushroom
+Monkey head mushroom
+Nameko mushroom
+Slippery jack bolete
+Weeping bolete
+Indigo milk cap
+Shoro
+Kikurage
+Eringi
+Hiratake
+Mukitake
+Hatakeshimeji
+Yamabushitake
+Tamogitake
+Pioppini
+Cardoncello
+Chiodini
+Finferli
+Prataiolo
+Ovoli
+Spugnole
 
 [drop]
 # The data has these beside the same vegetable under its other name. Each is one answer now (see [add]).

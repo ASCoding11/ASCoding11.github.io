@@ -11,7 +11,7 @@ You are the specialist for **Ironwing**, a game on Arjun's site (ascoding11.gith
 
 ## What it is
 
-Ironwing (**preview, admin page only**; Back Room folder; the display name lives in ONE constant, `IW.GAME_NAME` in `js/core.js`), the air entry in the Midnight Ops war series: a single-player campaign of carrier-fighter missions over the sea and the islands, flown from a third-person chase camera (three.js r187 with the r128 compatibility layer from `/lib/three/`, plus `../autores.js`; Web Audio; no Firebase, nothing online). **Preview gate:** like Midnight Ops, `window.IW_PREVIEW = true` at the top of `index.html` lets the game run only in a browser holding `ironwing:preview` = `1` (set by the "Ironwing (preview)" button on the admin page); without it the page says "Not available yet" and loads none of the game.
+Ironwing (**preview, admin page only**; Back Room folder; the display name lives in ONE constant, `IW.GAME_NAME` in `js/core.js`), the air entry in the Midnight Ops war series: a single-player story campaign of ten missions over the sea and the islands, in a carrier fighter and later a jet, flown from a third-person chase camera (three.js r187 with the r128 compatibility layer from `/lib/three/`, plus `../autores.js`; Web Audio; no Firebase, nothing online). **Preview gate:** like Midnight Ops, `window.IW_PREVIEW = true` at the top of `index.html` lets the game run only in a browser holding `ironwing:preview` = `1` (set by the "Ironwing (preview)" button on the admin page); without it the page says "Not available yet" and loads none of the game. The unlock order applies in the preview as well (see Campaign; `?unlock` opens every mission for testing).
 
 ## Where it lives
 

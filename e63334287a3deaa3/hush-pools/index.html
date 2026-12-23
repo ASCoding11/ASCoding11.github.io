@@ -4,18 +4,21 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Blackwade</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Dark Splash</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/hush-pools/">
+<meta name="description" content="Blackwade: A co-op horror obby in flooded, abandoned pool halls. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070b0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="hush-pools" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hush-pools" data-name="Dark Splash" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="hush-pools" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
-/* Blackwade (first released as Hush Pools; the folder, room prefix and storage keys keep that name). Layout: a full-screen WebGL view (#view) with the HUD hugging the edges: room and objective top left,
+/* Dark Splash (first released as Hush Pools; the folder, room prefix and storage keys keep that name). Layout: a full-screen WebGL view (#view) with the HUD hugging the edges: room and objective top left,
    clock and coins top right, the team down the left, the noise meter bottom left, the hotbar bottom centre, the E
    prompt under the crosshair. Panels (menu, party, shop, keypad, settings, results) sit centred over a dimmed view.
    Touch screens get the stick and buttons in #touch, and the HUD moves up out of their way. */
@@ -145,7 +148,8 @@ input,select{font:inherit}
 #menu .panel{width:min(560px,100%)}
 /* The wordmark: the word stands in black water up to its waist, bone-pale above the line and drowned below it,
    with a dim, broken reflection under it. One colour (the bone) still reads at favicon size. */
-.logo{margin:0 0 8px;font:900 clamp(42px,10.5vw,70px)/.92 var(--f-d);letter-spacing:.07em}
+.logo{margin:0 0 8px;font:900 clamp(28px,8.4vw,46px)/.92 var(--f-d);letter-spacing:.06em}
+.logo .wm{white-space:nowrap}
 .logo .wm{position:relative;display:inline-block;color:transparent;background:linear-gradient(180deg,#efeadb 0%,#cfc8b2 40%,#9a9886 56%,#3a4a40 57.5%,#16211c 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 rgba(0,0,0,.65))}
 .logo .wm::before{content:"";position:absolute;left:-4%;right:-4%;top:56.5%;height:2px;background:linear-gradient(90deg,transparent,rgba(170,215,195,.55) 20%,rgba(170,215,195,.25) 70%,transparent)}
 .logo .wm::after{content:attr(data-t);position:absolute;left:0;top:100%;color:rgba(150,180,165,.13);transform:scaleY(-.42);transform-origin:50% 0;filter:blur(1.2px);pointer-events:none}
@@ -266,7 +270,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 </style>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Blackwade"></canvas>
+<canvas id="view" tabindex="0" aria-label="Dark Splash"></canvas>
 <div id="tags" aria-hidden="true"><div id="mkTag" class="mk" hidden></div></div>
 <div id="dim"></div><div id="vig"></div>
 <div id="hud" hidden>
@@ -300,7 +304,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 
 <div id="menu" class="scrim">
   <div class="panel">
-    <h1 class="logo"><span class="wm" data-t="BLACKWADE">BLACKWADE</span><span class="tag">IT HEARS THE WATER</span></h1>
+    <h1 class="logo"><span class="wm" data-t="DARK SPLASH">DARK SPLASH</span><span class="tag">IT HEARS THE WATER</span></h1>
     <p class="sub">The pool halls were shut and left to rot. Hop across them with up to three friends while something tall and blind wades the black water. It can't see you, but it hears every splash.</p>
     <label class="f">Your name<input id="name" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Swimmer"></label>
     <div class="row" style="margin-bottom:10px"><button class="btn primary wide" id="solo" type="button">Play solo</button><button class="btn wide" id="quick" type="button">Quick match</button></div>
@@ -399,6 +403,8 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 <script src="../netsmooth.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../modelkit.js"></script> <!-- better 3D models, made in code (see README) -->
+<script src="figures.js"></script> <!-- the swimmers, the monster and the small props -->
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -490,7 +496,7 @@ const runCoins = (df, rooms, escaped) => rooms * roomCoins(df) + (escaped ? esca
 const hardUnlocked = s => s.nw >= 2;
 function upgradeOpen(s, k) { const u = UPGRADES.find(x => x.k === k); return !!u && (!u.need || !!s.ever[u.need]); }
 function upgradeCost(s, k) { const l = s.up[k]; return l >= 3 ? null : UP_COST[l]; }
-// The shop is open: equipment and upgrades are how you get further in Blackwade, so buying stays on (it was shut for a day in 1.65.1).
+// The shop is open: equipment and upgrades are how you get further in Dark Splash, so buying stays on (it was shut for a day in 1.65.1).
 // Setting this to false closes it again: nothing can be bought, and what a save owns is kept.
 const SHOP_OPEN = true;
 const SHOP_CLOSED_MSG = 'The shop is closed for now. Coming soon.';
@@ -1675,7 +1681,7 @@ function ownMat(m) { m.userData.own = 1; return m; }
 function buildLevel(W) {
   disposeLevel();
   const G = new THREE.Group(); scene.add(G);
-  LV = { group: G, W, dyn: [], planks: [], waters: [], stones: [], valves: [], lights: [], flick: [], mist: [], doors: [], lamps: [], keypadLamp: null };
+  LV = { group: G, W, dyn: [], planks: [], waters: [], stones: [], valves: [], lights: [], flick: [], mist: [], doors: [], lamps: [], trays: [], keypadLamp: null };
   const rnd = mulberry32(hash32('decor:' + W.df));   // the same dressing in every browser
   const stat = { tile: [], float: [], pillar: [], wall: [], mem: [], lane: [], crush: [], door: [], dark: [] };
   const dynBoxes = new Set(W.dyn.map(d => d.b));
@@ -1767,6 +1773,7 @@ function buildLevel(W) {
     });
     q.identity();
     im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; G.add(im);
+    const tr = new THREE.InstancedMesh(figGeo('tray'), FMAT, pts.length); tr.instanceMatrix.copy(im.instanceMatrix); tr.frustumCulled = false; G.add(tr); LV.trays.push({ m: tr, R });   // the metal tray each panel sits in
     // dressing: old pipes along the top of the walls, pool ladders, a lifebuoy, broken tile on the decks, rubbish on the water
     if (R.i >= 0) {
       for (const sx of [-1, 1]) { deco.pipe.push([sx * (hw - 0.2), 4.85, cz, len, 0.11]); deco.pipe.push([sx * (hw - 0.16), 5.2, cz, len, 0.06]); }
@@ -1788,10 +1795,10 @@ function buildLevel(W) {
     list.forEach((e, i) => { place(e, c); im.setMatrixAt(i, m4); if (c.r + c.g + c.b < 2.99) im.setColorAt(i, c); }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; G.add(im); return im; };   // (instances spread over the whole level: the base shape's bounds would cull them wrongly)
   const PIPE = new THREE.CylinderGeometry(1, 1, 1, 10).rotateX(Math.PI / 2);
   inst(PIPE, MAT.rust, deco.pipe, (e, c) => { m4.compose(v.set(e[0], e[1], e[2]), q.identity(), s.set(e[4], e[4], e[3])); c.setRGB(1, 1, 1); });
-  const LADP = []; for (const l of deco.lad) { for (const dx of [-0.28, 0.28]) { LADP.push([l[0] + dx, -0.4, l[1] + 0.06, 0.05, 2.4, 0.05]); LADP.push([l[0] + dx, TOP + 0.85, l[1] - 0.12, 0.05, 0.05, 0.36]); LADP.push([l[0] + dx, TOP + 0.42, l[1] - 0.3, 0.05, 0.86, 0.05]); } for (const y of [-0.3, 0.1, 0.5]) LADP.push([l[0], y, l[1] + 0.06, 0.56, 0.04, 0.04]); }
-  inst(BOX, MAT.door, LADP, (e, c) => { m4.compose(v.set(e[0], e[1], e[2]), q.identity(), s.set(e[3], e[4], e[5])); c.setRGB(0.75, 0.62, 0.5); });
-  const buoyM = ownMat(lampPatch(new THREE.MeshLambertMaterial({ map: canvasTex(64, 16, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#c8c0aa' : '#8c3326'; g.fillRect(i * 8, 0, 8, h); } grime(g, w, h, 'buoy', 1); }) }), 0x0c0f0e));
-  inst(new THREE.TorusGeometry(0.32, 0.085, 6, 14), buoyM, deco.buoy, (e, c) => { q.setFromEuler(new THREE.Euler(e[3] ? 0 : Math.PI / 2, e[3] ? Math.PI / 2 : 0, 0.3)); m4.compose(v.set(e[0], e[1], e[2]), q, s.set(1, 1, 1)); c.setRGB(1, 1, 1); });
+  inst(figGeo('ladder'), FMAT, deco.lad, (e, c) => { m4.compose(v.set(e[0], TOP, e[1] - 0.07), q.identity(), s.set(1, 1, 1)); c.setRGB(1, 1, 1); });
+  inst(figGeo('buoy'), FMAT, deco.buoy, (e, c) => { q.setFromEuler(new THREE.Euler(e[3] ? 0 : Math.PI / 2, e[3] ? Math.PI / 2 : 0, 0.3)); m4.compose(v.set(e[0], e[1], e[2]), q, s.set(1, 1, 1)); c.setRGB(1, 1, 1); });
+  const JO = []; for (const e of deco.pipe) for (let z = e[2] - e[3] / 2 + 1.7; z < e[2] + e[3] / 2 - 0.5; z += 4.1) JO.push([e[0], e[1], z, e[4]]);
+  inst(figGeo('joint'), FMAT, JO, (e, c) => { m4.compose(v.set(e[0], e[1], e[2]), q.identity(), s.set(e[3], e[3], 1)); c.setRGB(1, 1, 1); });
   inst(BOX, MAT.debris, deco.rub, (e, c) => { const r = e[3]; q.setFromEuler(new THREE.Euler((r - 0.5) * 0.3, r * 9, (r - 0.5) * 0.3)); const sz = 0.08 + r * r * 0.3;
     m4.compose(v.set(e[0], e[1] + 0.02, e[2]), q, s.set(sz, 0.035 + r * 0.04, sz * (0.6 + r))); const k = r < 0.5 ? 0.55 + r * 0.6 : 0.22 + r * 0.2; c.setRGB(k, k * 0.97, k * 0.86); });
   inst(BOX, MAT.debris, deco.flo, (e, c) => { const r = e[2]; q.setFromEuler(new THREE.Euler(0, r * 17, 0)); m4.compose(v.set(e[0], 0.012, e[1]), q, s.set(0.12 + r * 0.6, 0.02, 0.08 + r * 0.25));
@@ -1811,21 +1818,17 @@ function buildLevel(W) {
   }
   const arrowMat = ownMat(new THREE.MeshBasicMaterial({ map: ARROW_TEX, transparent: true, depthWrite: false }));
   for (const a of W.arrows) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.8), arrowMat); m.position.set(a.x - a.side * 0.01, a.y, a.z); m.rotation.y = a.side < 0 ? Math.PI / 2 : -Math.PI / 2; if (a.side < 0) m.scale.x = -1; G.add(m); }
-  const rockG = new THREE.DodecahedronGeometry(0.16, 0), rockM = ownMat(lampPatch(new THREE.MeshLambertMaterial({ color: 0x9aa09a }), 0x2a3330));
   for (const st of W.stones) {
     const g = new THREE.Group(); g.position.set(st.x, st.y, st.z);
-    for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(rockG, rockM); const a = i * 1.9; r.position.set(Math.cos(a) * 0.22 * (i % 3), 0.08, Math.sin(a) * 0.2 * (i % 2 + 0.5)); r.scale.setScalar(0.7 + (i * 37 % 5) * 0.12); r.rotation.set(i, i * 2, 0); g.add(r); }
+    g.add(new THREE.Mesh(figGeo('pile'), FMAT));
     G.add(g); LV.stones.push(g);
   }
   for (const V of W.valves) {
     const g = new THREE.Group(); g.position.set(V.x, V.y, V.z);
-    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 10), MAT.door); pipe.position.y = 0.55; g.add(pipe);
-    const wheel = new THREE.Group(); wheel.position.set(0, 1.12, 0); g.add(wheel);
-    const red = ownMat(lampPatch(new THREE.MeshLambertMaterial({ color: 0xc9352b, emissive: 0x4a0a07 }), 0x301010));
-    const tor = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.055, 8, 24), red); tor.rotation.x = Math.PI / 2; wheel.add(tor);
-    for (let i = 0; i < 4; i++) { const sp = new THREE.Mesh(BOX, red); sp.scale.set(0.84, 0.05, 0.05); sp.rotation.y = i * Math.PI / 4 * 2 / 2 + (i % 2) * Math.PI / 2; wheel.add(sp); }
+    g.add(new THREE.Mesh(figGeo('stand'), FMAT));
+    const wheel = new THREE.Mesh(figGeo('wheel'), FMAT); wheel.position.set(0, 1.12, 0); g.add(wheel);
     const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), ownMat(new THREE.MeshBasicMaterial({ color: 0xff4b3e }))); lamp.position.y = 1.5; g.add(lamp);
-    G.add(g); LV.valves.push({ g, wheel, lamp, red });
+    G.add(g); LV.valves.push({ g, wheel, lamp });
   }
   for (const D of W.digits) {
     const tex = digitTex(D.n, D.d), mat = ownMat(new THREE.MeshBasicMaterial({ map: tex, color: 0xcfcbbd, fog: true }));
@@ -1875,7 +1878,7 @@ function buildLevel(W) {
   pad.position.set(L.pad.x, L.pad.y + 0.01, L.pad.z); G.add(pad); LV.pad = pad;
   const ps = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('TOUCH TO CREATE A PARTY|Stand in the ring · Tab opens it too'), color: 0xb5b2a6 })));
   ps.position.set(0, 3.2, -1.2); ps.rotation.y = Math.PI; G.add(ps);
-  const ls = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('BLACKWADE|Don\'t splash. Escape together.'), color: 0xb5b2a6 })));
+  const ls = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('DARK SPLASH|Don\'t splash. Escape together.'), color: 0xb5b2a6 })));
   ls.position.set(0, 3.4, -25.9); G.add(ls);
   return LV;
 }
@@ -1946,111 +1949,34 @@ const CONE_MAT = new THREE.ShaderMaterial({
       gl_FragColor = vec4(uTint * vC * k * 1.6, 1.0); }`
 });
 // ---- People and the monster ----
-const SKIN = 0xe8c4a8;
-function makeSwimmer(color) {
-  // a soft warm rim on every swimmer so teammates (and you) stay findable in the dark
-  const g = new THREE.Group(), cm = lampPatch(new THREE.MeshLambertMaterial({ color }), 0x3a3428), dm = lampPatch(new THREE.MeshLambertMaterial({ color: 0x2a3433 }), 0x2a2a22), sm = lampPatch(new THREE.MeshLambertMaterial({ color: SKIN }), 0x3a3428);
-  const body = new THREE.Group(); g.add(body);
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.72, 12), cm); torso.position.y = 1.08; body.add(torso);
-  const hood = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10, 0, Math.PI * 2, 0, Math.PI / 2), cm); hood.position.y = 1.43; body.add(hood);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 12), sm); head.position.y = 1.56; body.add(head);
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), cm); cap.position.y = 1.58; body.add(cap);
-  const gog = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.07, 0.06), dm); gog.position.set(0, 1.58, 0.17); body.add(gog);
-  const mkLimb = (w, h, m) => { const p = new THREE.Group(), l = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), m); l.position.y = -h / 2; p.add(l); return p; };
-  const aL = mkLimb(0.11, 0.62, cm), aR = mkLimb(0.11, 0.62, cm); aL.position.set(-0.31, 1.38, 0); aR.position.set(0.31, 1.38, 0); body.add(aL, aR);
-  const lL = mkLimb(0.14, 0.72, dm), lR = mkLimb(0.14, 0.72, dm); lL.position.set(-0.12, 0.72, 0); lR.position.set(0.12, 0.72, 0); body.add(lL, lR);
+// (figures.js makes the shapes; everything here is where they stand and what they're doing)
+const FIG = DarkFigures(THREE, { LAMPU, GLSL_LAMPS, low: matchMedia('(hover: none) and (pointer: coarse)').matches });
+const FMAT = FIG.mat(), FGEO = {};   // one shared material for the painted props; each shape is built the first time it's wanted
+const figGeo = k => { if (!FGEO[k]) { FGEO[k] = FIG.props[k](); FGEO[k].userData.shared = 1; } return FGEO[k]; };
+function makeSwimmer(color, mine) {
+  const S = FIG.swimmer(color, mine);
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: BLOB_TEX, transparent: true, depthWrite: false }));
   blob.scale.set(0.9, 1, 0.9); scene.add(blob);
-  scene.add(g);
-  return { g, body, aL, aR, lL, lR, blob, ph: 0, cm };
+  scene.add(S.g); S.blob = blob; S.at = 0;
+  return S;
 }
 function poseSwimmer(S, o) {
-  // o: { x, y, z, h, speed, air, inW, down, crouch, wy, gy (ground under) }
-  const g = S.g; g.position.set(o.x, o.y, o.z); g.rotation.y = o.h;
-  S.ph += o.speed * 0.016 * 2.4;
-  const sw = Math.sin(S.ph) * Math.min(1, o.speed / 4) * 0.7;
-  S.body.rotation.set(0, 0, 0); S.body.position.y = 0;
-  if (o.down) { S.body.rotation.x = -1.45; S.body.position.y = 0.25 + Math.sin(performance.now() / 300) * 0.05; S.aL.rotation.x = -2.6 + Math.sin(performance.now() / 180) * 0.5; S.aR.rotation.x = -2.6 + Math.cos(performance.now() / 180) * 0.5; S.lL.rotation.x = S.lR.rotation.x = 0; }
-  else if (o.inW && !o.air) { S.aL.rotation.set(sw * 0.6 - 0.35, 0, 0.45); S.aR.rotation.set(-sw * 0.6 - 0.35, 0, -0.45); S.lL.rotation.x = -sw * 1.1; S.lR.rotation.x = sw * 1.1; S.body.rotation.x = 0.12; }
-  else if (o.air) { S.aL.rotation.x = S.aR.rotation.x = -2.4; S.aL.rotation.z = 0.3; S.aR.rotation.z = -0.3; S.lL.rotation.x = -0.5; S.lR.rotation.x = 0.3; }
-  else { S.aL.rotation.set(sw, 0, 0.05); S.aR.rotation.set(-sw, 0, -0.05); S.lL.rotation.x = -sw; S.lR.rotation.x = sw; if (o.crouch) { S.body.position.y = -0.25; S.body.rotation.x = 0.25; } }
+  // o: { x, y, z, h, speed, air, inW, down, held, crouch, vy, gy (ground under) }
+  const g = S.g, now = U.time.value, dt = clamp(now - S.at, 0, 0.1); S.at = now;
+  g.position.set(o.x, o.y, o.z); g.rotation.y = o.h;
+  S.pose(o, dt);
   S.blob.visible = !o.inW && !o.down && o.gy != null && o.gy > 0;
   if (S.blob.visible) { S.blob.position.set(o.x, o.gy + 0.012, o.z); const k = clamp(1 - (o.y - o.gy) / 3, 0.3, 1); S.blob.scale.set(0.9 * k, 1, 0.9 * k); }
 }
-function dropSwimmer(S) { scene.remove(S.g); scene.remove(S.blob); S.g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+function dropSwimmer(S) { scene.remove(S.g); scene.remove(S.blob); S.blob.geometry.dispose(); S.dispose(); }
 // The monster: very tall, starved and hunched, dark wet skin like something that's been in the water too long, milky
 // blind eyes, long black hair stuck to it, a mouth that splits back to where ears would be, arms long enough to trail
 // in the water, and knees that bend the wrong way.
-// (Blackwade: lit by the working lamps too, with a cold rim so its silhouette still reads against the dark halls)
-const MON_MAT = lampPatch(new THREE.MeshPhongMaterial({ color: 0x4c5650, specular: 0x6c7f7a, shininess: 90, emissive: 0x050706 }), 0x55716b);
-const MON_EYE = new THREE.MeshPhongMaterial({ color: 0xc9d3cc, specular: 0x9aa6a0, shininess: 40, emissive: 0x3a4440 });
-const MON_HAIR = new THREE.MeshPhongMaterial({ color: 0x070808, specular: 0x5c6a68, shininess: 120, side: THREE.DoubleSide });
-const MON_DARK = new THREE.MeshBasicMaterial({ color: 0x050404 });
-const MON_SOCKET = new THREE.MeshPhongMaterial({ color: 0x101412, specular: 0x3a4a46, shininess: 60 });
-const MON_GUM = new THREE.MeshBasicMaterial({ color: 0x0e0202, side: THREE.DoubleSide });
-const MON_TOOTH = new THREE.MeshPhongMaterial({ color: 0xe9e2c4, specular: 0xffffff, shininess: 60, emissive: 0x1a1810 });
+// (Dark Splash: lit by the working lamps too, with a cold rim so its silhouette still reads against the dark halls)
 function makeMonster() {
-  const g = new THREE.Group(), m = MON_MAT, cyl = (r0, r1, h, mat) => new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, 8), mat || m);
-  // a limb part hanging from its pivot (pointing down -y), so rotating the pivot swings it
-  const seg = (parent, r0, r1, len, x, y, z) => { const p = new THREE.Group(); p.position.set(x, y, z); const c = cyl(r0, r1, len); c.position.y = -len / 2; p.add(c); parent.add(p); p.len = len; return p; };
-  const body = new THREE.Group(); g.add(body);
-  // legs: thigh forward, shin back, a long foot
-  const legs = [-1, 1].map(s => {
-    const hip = seg(body, 0.075, 0.06, 0.8, s * 0.15, 1.55, 0); const knee = seg(hip, 0.06, 0.045, 0.85, 0, -0.8, 0);
-    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), m); knob.position.y = 0; knee.add(knob);
-    const ank = seg(knee, 0.045, 0.03, 0.42, 0, -0.85, 0); const foot = cyl(0.03, 0.012, 0.32); foot.rotation.x = Math.PI / 2; foot.position.set(0, -0.42, 0.14); ank.add(foot);
-    return { hip, knee, ank, s };
-  });
-  const pelvis = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), m); pelvis.scale.set(1.25, 0.6, 0.8); pelvis.position.y = 1.55; body.add(pelvis);
-  // the torso hinges at the hips
-  const torso = new THREE.Group(); torso.position.y = 1.55; body.add(torso);
-  const waist = cyl(0.1, 0.13, 0.55); waist.position.y = 0.27; waist.scale.z = 0.75; torso.add(waist);
-  const chest = cyl(0.3, 0.15, 0.85); chest.position.y = 0.92; chest.scale.z = 0.58; torso.add(chest);
-  for (let i = 0; i < 5; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.21 - i * 0.018, 0.016, 5, 14, Math.PI), m); r.position.set(0, 0.68 + i * 0.12, 0.02); r.rotation.set(Math.PI / 2, 0, 0); r.scale.set(1, 0.95, 1); torso.add(r); }
-  for (let i = 0; i < 9; i++) { const v = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 5), m); v.position.set(0, 0.08 + i * 0.15, -0.12 - Math.sin(i / 8 * Math.PI) * 0.06); torso.add(v); }
-  for (const s of [-1, 1]) { const sh = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), m); sh.position.set(s * 0.33, 1.3, -0.02); torso.add(sh); }
-  // neck and head, thrust forward
-  const neck = new THREE.Group(); neck.position.set(0, 1.34, 0.02); torso.add(neck);
-  const nk = cyl(0.05, 0.07, 0.55); nk.position.y = 0.27; neck.add(nk);
-  const headP = new THREE.Group(); headP.position.y = 0.55; neck.add(headP);
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.2, 28, 20), m); skull.scale.set(0.88, 1.2, 1.18); skull.position.set(0, 0.16, -0.04); headP.add(skull);
-  // blind: sunken sockets with milky eyes that don't look at anything, and dark streaks running down from them
-  // deep slanted holes with a pale pinprick far back in each; the two aren't quite the same size or height
-  for (const s of [-1, 1]) {
-    const pit = new THREE.Mesh(new THREE.SphereGeometry(0.046, 14, 10), MON_SOCKET); pit.scale.set(1.3, 0.75, 0.7); pit.rotation.z = -s * 0.38; pit.position.set(s * 0.072, 0.195 + (s > 0 ? -0.008 : 0), 0.158); headP.add(pit);
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(s > 0 ? 0.015 : 0.012, 12, 10), MON_EYE); eye.scale.z = 0.6; eye.position.set(s * 0.078, 0.19 + (s > 0 ? -0.01 : 0.004), 0.184); headP.add(eye);
-    const st = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.15, 0.006), MON_DARK); st.position.set(s * 0.076, 0.105, 0.192); st.rotation.z = s * 0.06; headP.add(st);
-  }
-  // long wet hair, parted over the face, hanging past the shoulders
-  const hair = new THREE.Group(); hair.position.set(0, 0.36, -0.02); headP.add(hair); const strands = [];
-  for (let i = 0; i < 22; i++) {
-    const a = (i / 22) * Math.PI * 2, front = Math.cos(a) > 0.55, len = front ? 0.45 + (i % 3) * 0.12 : 0.7 + ((i * 7) % 5) * 0.11;
-    if (front && Math.abs(Math.sin(a)) < 0.6) continue;   // a wide parting: the face shows through
-    const p = new THREE.Group(); p.position.set(Math.sin(a) * 0.17, 0, Math.cos(a) * 0.19); p.rotation.y = a;
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.075, len), MON_HAIR); sh.position.y = -len / 2; p.add(sh);
-    p.rotation.x = front ? 0.12 : 0.2; p.base = p.rotation.x; hair.add(p); strands.push(p);
-  }
-  // the mouth: a dark wet hole edged with needles; the jaw drops open
-  const mouth = new THREE.Mesh(new THREE.CircleGeometry(0.16, 24), MON_GUM); mouth.scale.set(1.15, 0.08, 1); mouth.position.set(0, -0.005, 0.15); headP.add(mouth);
-  const TOOTH = new THREE.ConeGeometry(0.008, 0.1, 5);
-  const upper = new THREE.Group(); upper.position.set(0, 0.02, 0.168); headP.add(upper);
-  for (let i = 0; i < 23; i++) { const a = (i / 22 - 0.5) * 2.5, t = new THREE.Mesh(TOOTH, MON_TOOTH); t.position.set(Math.sin(a) * 0.17, -0.03, Math.cos(a) * 0.05 - 0.02); t.rotation.x = Math.PI; t.rotation.z = Math.sin(i * 2.7) * 0.25; t.scale.y = 0.6 + ((i * 37) % 9) / 10; upper.add(t); }
-  const jaw = new THREE.Group(); jaw.position.set(0, 0.01, -0.06); headP.add(jaw);
-  const chin = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), m); chin.scale.set(0.95, 0.75, 1.45); chin.position.set(0, -0.005, 0.07); jaw.add(chin);
-  for (let i = 0; i < 19; i++) { const a = (i / 18 - 0.5) * 2.3, t = new THREE.Mesh(TOOTH, MON_TOOTH); t.position.set(Math.sin(a) * 0.15, 0.01, 0.07 + Math.cos(a) * 0.155); t.rotation.z = Math.sin(i * 1.9) * 0.3; t.scale.y = 0.5 + ((i * 53) % 9) / 10; jaw.add(t); }
-  // arms: shoulder, elbow, a hand with four long fingers
-  const arms = [-1, 1].map(s => {
-    const sh = seg(torso, 0.055, 0.045, 1.0, s * 0.36, 1.28, 0); const el = seg(sh, 0.045, 0.035, 1.05, 0, -1.0, 0);
-    const hand = new THREE.Group(); hand.position.y = -1.05; el.add(hand);
-    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.13, 0.04), m); palm.position.y = -0.05; hand.add(palm);
-    const fingers = [];
-    for (let i = 0; i < 4; i++) { const f = seg(hand, 0.014, 0.006, 0.36 - Math.abs(i - 1.5) * 0.04, (i - 1.5) * 0.028, -0.1, 0); f.rotation.z = (i - 1.5) * 0.12; fingers.push(f); }
-    return { sh, el, hand, fingers, s };
-  });
-  g.scale.setScalar(1.2);
-  scene.add(g);
-  return { g, body, torso, neck, headP, jaw, mouth, legs, arms, strands, aL: arms[0].sh, aR: arms[1].sh, ph: Math.random() * 6, walk: 0, lean: 0, open: 0, x: 0, z: 0, h: 0, y: 0, init: false,
-    st: -1, stT: 0, tw: 1.5, twT: 0, twA: 0, spd: 0, wake: 0 };
+  const M = FIG.monster(); scene.add(M.g);
+  return Object.assign(M, { aL: M.arms[0].sh, aR: M.arms[1].sh, ph: Math.random() * 6, walk: 0, lean: 0, open: 0, x: 0, z: 0, h: 0, y: 0, init: false,
+    st: -1, stT: 0, tw: 1.5, twT: 0, twA: 0, spd: 0, wake: 0 });
 }
 // st: the monster's state (see monStep); scare: 0..1 when it's right in your face
 function poseMonster(M, x, z, h, st, dt, scare) {
@@ -2131,10 +2057,9 @@ function stepDrops(dt) {
   dropGeo.attributes.position.needsUpdate = true;
 }
 // ---- Thrown things, toys and flares ----
-const PROJ_GEO = [new THREE.DodecahedronGeometry(0.07, 0), new THREE.CylinderGeometry(0.05, 0.06, 0.26, 8), new THREE.BoxGeometry(0.2, 0.16, 0.14), new THREE.CylinderGeometry(0.035, 0.035, 0.3, 8)];
-const PROJ_MAT = [new THREE.MeshLambertMaterial({ color: 0x8c9394 }), new THREE.MeshPhongMaterial({ color: 0x4f9a64, transparent: true, opacity: 0.8, shininess: 90 }), new THREE.MeshLambertMaterial({ color: 0xf2c14e }), new THREE.MeshBasicMaterial({ color: 0xff5a40 })];
+const PROJ_KIND = ['stone', 'bottle', 'toy', 'flare'];
 const projPool = [];
-function projMesh(k) { let m = projPool.find(p => !p.visible && p.userData.k === k); if (!m) { m = new THREE.Mesh(PROJ_GEO[k], PROJ_MAT[k]); m.userData.k = k; scene.add(m); projPool.push(m); } m.visible = true; return m; }
+function projMesh(k) { let m = projPool.find(p => !p.visible && p.userData.k === k); if (!m) { m = new THREE.Mesh(figGeo(PROJ_KIND[k]), FMAT); m.userData.k = k; scene.add(m); projPool.push(m); } m.visible = true; return m; }
 const flareLights = [new THREE.PointLight(0xff5038, 0, 10, 1.6), new THREE.PointLight(0xff5038, 0, 10, 1.6)];
 flareLights.forEach(l => scene.add(l));
 // the aim: a dotted arc and a ring where it will land
@@ -2549,7 +2474,7 @@ function enterPlay(online) {
   ensureWorld(1, 0);
   const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = Math.PI; G.pitch = -0.12;
   G.tpSeen = 0; G.runG = -1; G.lastNoise = 0; G.rings.length = 0; G.snaps = [null, null, null, null];
-  if (!ME) ME = makeSwimmer(colorOf(myUid())); else ME.cm.color.set(colorOf(myUid()));
+  if (!ME) ME = makeSwimmer(colorOf(myUid()), true); else ME.cm.color.set(colorOf(myUid()));
   if (!online) { G.host = true; G.S = newState(); G.S.pl.me = newPlayerRec(myName()); G.S.pl.me.pack = parsePack(packStr()); G.S.pl.me.up = upStr(SAVE.up); G.V = G.S; G.hostUid = 'me'; }
   lockPointer();
   renderHotbar(); renderTeam();
@@ -3268,6 +3193,7 @@ function drawWorld(dt, it) {
   for (const p of LV.planks) { p.m.position.set(p.p.cx, p.p.top - 0.11, p.p.cz); p.m.rotation.y = -p.p.ang; }
   for (const ff of LV.fframes) { const fo = floatOf(ff.b), c = boxCenter(ff.b); ff.f.position.set(c[0], ff.b.y1 + 0.006 + fo.y, c[2]); ff.f.rotation.set(-Math.atan(fo.tz), 0, Math.atan(fo.tx)); }
   for (const w of LV.waters) w.m.position.y = w.R.wy;
+  for (const t of LV.trays) t.m.visible = camera.position.z > t.R.z0 - 20 && camera.position.z < t.R.z1 + 20;   // further than the mist lets you see
   // mist: the lobby is clear, the halls are thick with it (eased, so walking through the door isn't a jump)
   const fogT = G.body && G.body.z > 0.5 ? 1 : 0; G.fogK = G.fogK == null ? fogT : G.fogK + (fogT - G.fogK) * Math.min(1, dt * 2.5);
   scene.fog.near = 7 + (FOG_NEAR - 7) * G.fogK; scene.fog.far = 40 + (FOG_FAR - 40) * G.fogK;
@@ -3289,8 +3215,8 @@ function drawWorld(dt, it) {
     const face = Math.hypot(p.vx, p.vz) > 0.3 ? Math.atan2(p.vx, p.vz) : (ME.face != null ? ME.face : Math.atan2(-Math.sin(G.yaw), Math.cos(G.yaw)));
     let dh = face - (ME.face || 0); dh = Math.atan2(Math.sin(dh), Math.cos(dh)); ME.face = (ME.face || 0) + dh * Math.min(1, dt * 12);
     if (down) poseSwimmer(ME, { x: me.dx, y: me.dy, z: me.dz, h: ME.face, speed: 0, down: true });
-    else if (held) { const m = V.mons.find(m => m.grab === myUid()); poseSwimmer(ME, { x: m ? m.x + Math.sin(m.h) * 0.75 : p.x, y: FLOOR + 1.5, z: m ? m.z + Math.cos(m.h) * 0.75 : p.z, h: m ? m.h + Math.PI : ME.face, speed: 0, air: true }); }
-    else { const fy = p.gr && !p.inW ? floatAt(p.gr, p.x, p.z) : 0; poseSwimmer(ME, { x: p.x, y: p.y + fy, z: p.z, h: ME.face, speed: Math.hypot(p.vx, p.vz), air: !p.gr && !p.inW, inW: p.inW, crouch: G.crouch, gy: gy != null ? gy + fy : null }); }
+    else if (held) { const m = V.mons.find(m => m.grab === myUid()); poseSwimmer(ME, { x: m ? m.x + Math.sin(m.h) * 0.75 : p.x, y: FLOOR + 1.5, z: m ? m.z + Math.cos(m.h) * 0.75 : p.z, h: m ? m.h + Math.PI : ME.face, speed: 0, held: true }); }
+    else { const fy = p.gr && !p.inW ? floatAt(p.gr, p.x, p.z) : 0; poseSwimmer(ME, { x: p.x, y: p.y + fy, z: p.z, h: ME.face, speed: Math.hypot(p.vx, p.vz), vy: p.vy, air: !p.gr && !p.inW, inW: p.inW, crouch: G.crouch, gy: gy != null ? gy + fy : null }); }
     ME.g.visible = !(G.scare && !SET.soft);
     const sh = me && me.sh > 0 && V.ph === 'run'; ME.cm.emissive && ME.cm.emissive.setHex(sh && Math.sin(U.time.value * 12) > 0 ? 0x225555 : 0);
   }
@@ -3301,17 +3227,18 @@ function drawWorld(dt, it) {
     if (!o.view) o.view = makeSwimmer(o.c);
     const P = V.pl && V.pl[u], s = o.smp || (o.smp = { x: o.x, y: o.y, z: o.z, h: o.h });
     NetSmooth.sample(o.snaps, o.lag.time(now), s, ['x', 'y', 'z'], ['h']);
+    const vy = (s.y - (o.py == null ? s.y : o.py)) / Math.max(dt, 1e-3); o.py = s.y;
     const vx = (s.x - (o.px || s.x)) / Math.max(dt, 1e-3), vz = (s.z - (o.pz || s.z)) / Math.max(dt, 1e-3); o.px = s.x; o.pz = s.z;
     const sp = Math.hypot(vx, vz); if (sp > 0.3) o.face = Math.atan2(vx, vz);
     const inPlay = V.ph === 'run' || V.ph === 'wipe';
     if (inPlay && P && P.st === 2) poseSwimmer(o.view, { x: P.dx, y: P.dy, z: P.dz, h: o.face || 0, speed: 0, down: true });
-    else if (inPlay && P && P.st === 1) { const m = V.mons.find(m => m.grab === u); poseSwimmer(o.view, { x: m ? m.x + Math.sin(m.h) * 0.75 : s.x, y: FLOOR + 1.5, z: m ? m.z + Math.cos(m.h) * 0.75 : s.z, h: m ? m.h + Math.PI : o.face || 0, speed: 0, air: true }); }
+    else if (inPlay && P && P.st === 1) { const m = V.mons.find(m => m.grab === u); poseSwimmer(o.view, { x: m ? m.x + Math.sin(m.h) * 0.75 : s.x, y: FLOOR + 1.5, z: m ? m.z + Math.cos(m.h) * 0.75 : s.z, h: m ? m.h + Math.PI : o.face || 0, speed: 0, held: true }); }
     else {
       const sup = supportAt(W, s.x, s.y, s.z, 0.1), gy = sup ? s.y : null, air = !!(o.a & 16), inW = !!(o.a & 8), fy = sup && !air && !inW ? floatAt(sup, s.x, s.z) : 0;
       // a teammate coming down on a tile: the same dip and ring you'd see for your own (the host's noise makes it bigger if it was loud)
       if (o.wasAir && !air && !inW && sup) landKick(sup, s.x, s.z, 0, 1);
       o.wasAir = air && inPlay;
-      poseSwimmer(o.view, { x: s.x, y: s.y + fy, z: s.z, h: o.face || 0, speed: sp, air, inW, crouch: !!(o.a & 4), gy: gy != null ? gy + fy : null });
+      poseSwimmer(o.view, { x: s.x, y: s.y + fy, z: s.z, h: o.face || 0, speed: sp, vy, air, inW, crouch: !!(o.a & 4), gy: gy != null ? gy + fy : null });
     }
     o.view.g.visible = !(P && P.st === 3);
   }
@@ -3337,7 +3264,7 @@ function drawWorld(dt, it) {
   for (const [id, pv] of G.projViews) if (!seen.has(id)) { pv.m.visible = false; G.projViews.delete(id); }
   // toys on the floor, flares burning
   G.toyViews = G.toyViews || [];
-  (V.toys || []).forEach((t, i) => { let m = G.toyViews[i]; if (!m) { m = G.toyViews[i] = new THREE.Mesh(PROJ_GEO[2], PROJ_MAT[2]); scene.add(m); } m.visible = true; m.position.set(t.x + Math.sin(U.time.value * 40) * 0.02, t.y + 0.08, t.z); m.rotation.y += dt * 3; });
+  (V.toys || []).forEach((t, i) => { let m = G.toyViews[i]; if (!m) { m = G.toyViews[i] = new THREE.Mesh(figGeo('toy'), FMAT); scene.add(m); } m.visible = true; m.position.set(t.x + Math.sin(U.time.value * 40) * 0.02, t.y + 0.08, t.z); m.rotation.y += dt * 3; });
   for (let i = (V.toys || []).length; i < G.toyViews.length; i++) G.toyViews[i].visible = false;
   const fls = (V.flares || []).map(f => ({ x: f.x, y: f.y, z: f.z, left: f.left != null ? f.left : f.until - V.t }));
   flareLights.forEach((l, i) => { const f = fls[i]; l.intensity = f ? 2.2 * Math.min(1, f.left) * (0.85 + Math.random() * 0.3) : 0; if (f) l.position.set(f.x, f.y + 0.6, f.z); });
@@ -3561,7 +3488,7 @@ document.body.classList.toggle('touch', TOUCH);
 camera.fov = SET.fov; applyGfx(); startAttract(); renderMenuExtras();
 requestAnimationFrame(t => { last = t; frame(t); });
 // Test hook (automated browsers only)
-if (navigator.webdriver) window.__hp = { G, Net, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
+if (navigator.webdriver) window.__hp = { poseMonster, G, Net, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
   tp(x, y, z) { const li = G.body.li; G.body = newBody(x, y, z); G.body.li = li; const P = G.S.pl[myUid()]; if (P) { P.x = x; P.y = y; P.z = z; P.has = false; P.unsup = 0; } }, jump() { jumpQ = true; }, useItem, pressE, sel(i) { G.sel = i; }, openParty, openShop, buildLevel,
   hold(on) { G.hold = !!on; }, SET, renderNoiseHelp, predictLanding, landNoise };
 </script>

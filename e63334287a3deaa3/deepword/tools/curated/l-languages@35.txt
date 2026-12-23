@@ -76,6 +76,126 @@ manx
 cornish
 
 [add]
+north frisian
+saterland frisian
+low german
+plautdietsch
+limburgish
+walloon
+picard
+norman
+jerriais
+guernesiais
+gallo
+ligurian
+lombard
+piedmontese
+venetian
+emilian
+friulian
+ladin
+asturian
+aragonese
+mirandese
+leonese
+extremaduran
+gascon
+alsatian
+bavarian
+swabian
+silesian
+upper sorbian
+lower sorbian
+montenegrin
+moldovan
+karaim
+crimean tatar
+tatar
+mari
+udmurt
+komi
+erzya
+moksha
+veps
+voro
+ingrian
+kven
+elfdalian
+ulster scots
+inari sami
+kildin sami
+kalmyk
+nogai
+kabardian
+adyghe
+ingush
+lezgian
+dargwa
+lak
+tabasaran
+kumyk
+gagauz
+tsakonian
+griko
+arberesh
+ladino
+megleno romanian
+esperanto
+vlax romani
+caló
+erromintxela
+yenish
+mocheno
+cimbrian
+hutsul
+lemko
+chakavian
+torlakian
+banat bulgarian
+pomak
+monegasque
+valencian
+aranese
+balearic
+corsu
+sassarese
+tabarchino
+auvergnat
+limousin
+vivaro alpine
+nissart
+burgundian
+champenois
+lorrain
+francique
+moselle franconian
+ripuarian
+east frisian
+north low saxon
+westphalian
+eastphalian
+mecklenburgish
+pomeranian
+prussian
+latgalian
+samogitian
+french sign language
+cypriot greek
+cypriot turkish
+maltese english
+irish english
+scottish english
+hiberno english
+old english
+anglo norman
+old french
+dalmatian
+norn
+pictish
+cumbric
+polabian
+slovincian
+yola
 belarusian
 luxembourgish
 flemish
@@ -95,5 +215,1252 @@ aromanian
 livonian
 manx
 cornish
+Abaza
+Ubykh
+Karachay-Balkar
+Andi
+Botlikh
+Godoberi
+Chamalal
+Bagvalal
+Tindi
+Karata
+Akhvakh
+Hinukh
+Khwarshi
+Kaitag
+Kubachi
+Aghul
+Rutul
+Tsakhur
+Archi
+Kryts
+Budukh
+Khinalug
+Tat
+Talysh
+Lomavren
+Trukhmen
+Hill Mari
+Meadow Mari
+Mordvin
+Komi-Permyak
+Komi-Zyrian
+Nenets
+Tundra Nenets
+Merya
+Muromian
+Meshcherian
+Ter Sami
+Akkala Sami
+Livvi-Karelian
+Tver Karelian
+Csango
+Old Hungarian
+Old Finnish
+Proto-Finnic
+Proto-Uralic
+Cuman
+Pecheneg
+Bulgar
+Khazar
+Hunnic
+Ottoman Turkish
+Karamanli Turkish
+Kipchak
+Doric
+Doric Scots
+Shetlandic|shetland dialect|shetland scots
+Orcadian|orkney dialect|orkney scots
+Glaswegian
+Geordie
+Scouse|liverpudlian
+Cockney
+Brummie
+Mackem
+Pitmatic
+Yorkshire dialect|broad yorkshire|tyke
+Lancashire dialect|lanky
+West Country English|west country dialect
+Cumbrian dialect|cumbrian
+Northumbrian
+Mancunian
+Bristolian
+Dundonian
+Aberdonian
+Estuary English
+Received Pronunciation|queens english|kings english
+British English
+Welsh English|wenglish
+Manx English
+Channel Island English
+Gibraltarian English
+Llanito|yanito
+Fingallian
+Early Modern English
+Mercian
+West Saxon
+Kentish
+Anglian
+East Anglian English|norfolk dialect|broad norfolk
+Black Country dialect
+Potteries dialect
+Cornish English|anglo cornish
+Multicultural London English
+Mid Ulster English
+Old Irish
+Middle Irish
+Primitive Irish
+Old Welsh
+Middle Welsh
+Old Cornish
+Old Breton
+Ulster Irish
+Munster Irish
+Connacht Irish
+Galwegian Gaelic
+Vannetais
+Gaulish
+Lepontic
+Celtiberian
+Galatian
+Gallaecian
+Brittonic
+Goidelic
+Proto-Celtic
+Noric
+Lusitanian
+Tartessian
+Iberian
+Aquitanian
+Turdetanian
+Etruscan
+Raetian
+Lemnian
+Camunic
+Sicanian
+Sicel
+Elymian
+Oscan
+Sabine
+Volscian
+Marsian
+Paelignian
+Marrucinian
+Vestinian
+Aequian
+Faliscan
+Venetic
+Messapic
+Illyrian
+Thracian
+Dacian
+Phrygian
+Paeonian
+Ancient Macedonian
+Pelasgian
+Eteocretan
+Mycenaean Greek
+Ancient Greek
+Koine Greek
+Byzantine Greek|medieval greek
+Attic Greek|attic
+Ionic Greek|ionic
+Doric Greek
+Aeolic Greek|aeolic
+Homeric Greek
+Arcadocypriot
+Katharevousa
+Demotic Greek
+Cretan Greek|cretan
+Maniot Greek
+Yevanic
+Mariupol Greek|rumeika
+Calabrian Greek|grecanico
+Italiot Greek
+Sarakatsanika
+Vulgar Latin
+Classical Latin
+Late Latin
+Medieval Latin
+Ecclesiastical Latin|church latin
+Neo-Latin|new latin
+Old Latin
+British Latin
+Pannonian Latin
+Moselle Romance
+Mozarabic
+Haketia
+Judeo-Spanish|judaeo spanish|judezmo
+Castilian
+Andalusian Spanish|andalusian
+Murcian
+Canarian Spanish|canarian
+Riojan
+Cantabrian|montanes
+Eonavian
+Minhoto
+Old Spanish
+Old Portuguese
+Old Catalan
+Majorcan|mallorquin
+Menorcan
+Ibizan
+Northern Catalan|roussillonese
+Ribagorçan|ribagorzan
+Benasquese
+Bearnese
+Languedocien|languedocian
+Old Occitan
+Mentonasque
+Shuadit
+Zarphatic
+Savoyard
+Valdotain
+Faetar
+Franc-Comtois
+Poitevin
+Saintongeais
+Poitevin-Saintongeais
+Berrichon
+Bourbonnais
+Angevin
+Mayennais
+Orleanais
+Tourangeau
+Francien
+Sercquiais|sark french
+Auregnais
+Belgian French
+Swiss French
+Meridional French
+Middle French
+Verlan
+Louchebem
+Old Norman
+Wallo-Picard
+Romanesco
+Florentine
+Calabrian
+Salentino
+Apulian|pugliese
+Barese
+Abruzzese
+Molisan
+Lucanian
+Marchigiano
+Sabino
+Campidanese
+Logudorese
+Nuorese
+Genoese|zeneize
+Western Lombard
+Eastern Lombard
+Milanese
+Bergamasque|bergamasco
+Brescian
+Ticinese
+Bolognese
+Modenese
+Parmigiano dialect|parmesan dialect
+Ferrarese
+Paduan
+Veronese
+Triestine
+Vegliote
+Ragusan
+Gallo-Italic of Sicily
+Sursilvan
+Sutsilvan
+Surmiran
+Puter
+Vallader
+Rumantsch Grischun
+Old Italian
+Old Romanian
+Proto-Romanian
+Brabantian
+East Flemish
+Hollandic
+Limburgian
+Kleverlandish
+Gronings
+Achterhoeks
+Dutch Low Saxon
+Stadsfries|town frisian
+Sylt Frisian|solring
+Fohr Frisian|fering
+Amrum Frisian|oomrang
+Heligolandic|halunder
+Mooring|bokingharde frisian
+Wiedingharde Frisian
+Goesharde Frisian
+Karrharde Frisian
+Halligen Frisian
+Strand Frisian
+Wangerooge Frisian
+Wursten Frisian
+Schiermonnikoog Frisian
+Hindeloopen Frisian
+Terschelling Frisian
+Clay Frisian
+Wood Frisian
+Old Frisian
+Middle Frisian
+Middle Dutch
+High German
+Central German
+Upper German
+East Central German
+West Central German
+Middle High German
+Old High German
+Middle Low German
+Early New High German
+New High German
+Old Saxon
+East Low German
+East Franconian German|east franconian
+South Franconian German
+Rhine Franconian
+Central Franconian
+Low Franconian
+Old Frankish
+Lorraine Franconian
+Hessian
+Thuringian
+Colognian|kolsch
+Berlinerisch|berlin german
+Viennese German|viennese
+Bernese German
+Zurich German
+Basel German
+High Alemannic German
+Highest Alemannic German
+Low Alemannic German
+Vorarlbergerisch
+Tyrolean German|south tyrolean german
+Gottscheerish
+Transylvanian Saxon
+Zipser German
+Danube Swabian
+Volga German
+High Prussian
+Low Prussian
+East Pomeranian
+Central Pomeranian
+Holsteinisch
+Brandenburgisch|markisch
+Missingsch
+Kiezdeutsch
+Rotwelsch
+Lachoudisch
+Western Yiddish
+Eastern Yiddish
+Belgian German
+Liechtenstein German
+Luxembourg German
+Scanian
+Bornholmian|bornholmsk
+South Jutlandic|sonderjysk
+Insular Danish
+Dano-Norwegian
+Riksmal
+Hognorsk
+Trondersk
+Jamtlandic
+Old Gutnish
+Old Swedish
+Old Danish
+Old Norwegian
+Middle Norwegian
+Old West Norse
+Old East Norse
+Proto-Norse
+Proto-Germanic
+Crimean Gothic
+Vandalic
+Lombardic
+Suebian
+Rinkeby Swedish
+Kebabnorsk
+Russenorsk
+Svorsk
+Carpathian Rusyn
+Boyko
+Old Ruthenian
+Old East Slavic
+Old Novgorod dialect
+Old Polish
+Old Czech
+Proto-Slavic
+Knaanic
+Interslavic
+Surzhyk
+Trasianka
+Balachka
+Podlachian
+West Polesian
+Masurian
+Goral|podhale dialect
+Moravian
+Bohemian
+Lach
+Resian
+Slovene
+Bunjevac
+Shtokavian
+Burgenland Croatian
+Gorani
+Aegean Macedonian
+Old Bulgarian
+Middle Bulgarian
+Aukstaitian
+Galindian
+Skalvian
+kursenieki
+Yotvingian
+Semigallian
+Biscayan
+Gipuzkoan
+Upper Navarrese
+Navarro-Lapurdian
+Lapurdian
+Souletin|zuberoan
+Batua|standard basque
+Proto-Basque
+Kalderash
+Lovari
+Bohemian Romani
+Para-Romani
+Bargoens
+Scottish Cant|scots cant
+Interlingua
+Interlingue
+Novial
+Europanto
+Slovio
+Solresol
+Lingua Franca Nova
+Idiom Neutral
+Sabir
+Proto-Indo-European
+International Sign
+Russian Sign Language
+Turkish Sign Language
+Yugoslav Sign Language|serbian sign language
+Slovenian Sign Language
+Cypriot Sign Language
+Northern Ireland Sign Language
+Belgian French Sign Language|french belgian sign language|lsfb
+Moldovan Sign Language
+Georgian Sign Language
+Armenian Sign Language
+Kosovar Sign Language
+Old French Sign Language
+Old Kentish Sign Language
+Monastic sign language
+Makaton
+Valencian Sign Language
+Galician Sign Language
+Swiss French Sign Language
+Swiss Italian Sign Language
+Welsh Sign Language
+Moroccan Arabic
+Algerian Arabic
+Tunisian Arabic
+Egyptian Arabic
+Iraqi Arabic
+Syrian Arabic
+Maghrebi Arabic
+Siculo-Arabic
+Berber
+Kabyle
+Tarifit
+Tashelhit
+Hindi
+Bengali
+Gujarati
+Tamil
+Pashto
+Persian
+Dari
+Chinese
+Cantonese
+Wenzhounese
+Vietnamese
+Tagalog
+Thai
+Japanese
+Korean
+Somali
+Tigrinya
+Amharic
+Swahili
+Yoruba
+Igbo
+Twi
+Akan
+Wolof
+Fula
+Lingala
+Bambara
+Soninke
+Cape Verdean Creole
+Papiamento
+Sranan Tongo
+Sarnami
+Haitian Creole
+Jamaican Patois
+Hebrew
+Turoyo
+Uzbek
+Tajik
+Kyrgyz
+Nepali
+Sinhala
+Malayalam
+Telugu
+Indonesian
+Malay
+Jersey Legal French
+Cappadocian
+Arbereshe
+Souliotic
+Istro-Venetian
+Bergamasque Gai
+Fiuman
+Zaratin
+Sappada German|plodarisch
+Sauris German|zahre
+Timau German|tischelwangerisch
+Toitschu
+Titsch
+Carinthian Slovene
+Hianzisch
+Halcnovian
+Alzenau dialect
+Hungarian German
+Schwyzerdutsch
+Letzeburgesch
+Elsassisch
+Platt
+Oeselian
+Kihnu dialect
+Mulgi
+Tartu dialect
+Savonian|savo dialect
+Tavastian
+Ostrobothnian
+Rauma dialect
+Stadin slangi|helsinki slang
+Sea Sami
+Kainuu Sami
+Alandic|aland swedish
+Gammalsvenska|old swedish dialect of ukraine
+Norrland dialects|norrlandska
+Gøtudanskt|gotudanskt
+Old Faroese
+Shetland Norn
+Orkney Norn
+Caithness Norn
+circassian
+modern english
+high icelandic
+komi yazva language
+cieszyn silesian dialect
+judeo latin
+judaeo aragonese
+navarrese romance
+early modern spanish
+middle polish
+classical gaelic
+eiderstedt frisian
+paleo sardinian language
+caucasian albanian language
+old georgian
+classical armenian
+middle armenian
+western armenian
+proto italic language
+Eastern Armenian
+Gallo-Italian
+Dagestanian
+Nakh-Dagestanian
+Abkhazo-Adyghean
+Zan
+Kartvelian
+Northeast Caucasian
+Northwest Caucasian
+Caucasian languages
+Indo-European
+Finno-Ugrian
+Permian
+Ugrian
+Tyrsenian
+Paleo-Balkan
+Graeco-Armenian
+Graeco-Phrygian
+Thraco-Illyrian
+Daco-Thracian
+Germanic languages|germanic
+Romance languages|romance
+Slavic languages|slavic|slavonic
+Celtic languages|celtic
+Baltic languages|baltic
+Uralic languages|uralic
+Finnic languages|finnic|balto finnic
+turkic
+Italic languages|italic
+Hellenic languages|hellenic
+North Germanic|scandinavian languages|scandinavian
+West Germanic
+East Germanic
+East Slavic
+West Slavic
+South Slavic
+Balto-Slavic
+Italo-Celtic
+Insular Celtic
+Continental Celtic
+Gallo-Romance
+Ibero-Romance
+Italo-Dalmatian
+Rhaeto-Romance|rhaetian romance
+Occitano-Romance
+Eastern Romance|balkan romance
+Langues d'oil|langue d oil|oil languages
+Vasconic
+Anglo-Frisian
+Ingvaeonic|north sea germanic
+Istvaeonic|weser rhine germanic
+Irminonic|elbe germanic
+Lechitic
+Czech-Slovak|czechoslovak
+Oghur
+Lezgic
+Nakh
+Tsezic
+Andic
+Mordvinic
+Permic
+Samoyedic
+Ugric
+Standard Italian
+Standard French
+Standard Dutch
+Standard Swedish
+Standard Spanish|peninsular spanish|european spanish
+European Portuguese
+Standard Russian
+Standard Polish
+Standard Albanian
+Standard Estonian
+Standard Finnish|yleiskieli
+Standard Hungarian
+Northern Italian
+Central Italian
+Southern Italian
+Regional Italian
+Swiss Italian
+Sicilian Italian
+Sardinian Italian
+Roman dialect|romanesco dialect
+Turinese|torinese
+Canavese
+Monferrino
+Langarolo
+Biellese
+Novarese
+Comasco
+Varesino
+Bustocco
+Lodigiano
+Pavese
+Cremasco
+Mantuan|mantovano
+Piacentino
+Reggiano
+Carrarese
+Lunigiano
+Spezzino
+Savonese
+Intemelio
+Brigasc
+Royasc
+Tabarchin
+Sienese
+Pisan|pisano
+Lucchese
+Livornese
+Aretino
+Perugino
+Anconitano
+Maceratese
+Aquilano
+Teramano
+Pescarese
+Foggiano
+Leccese
+Cosentino
+Reggino
+Catanzarese
+Palermitan|palermitano
+Catanese
+Messinese
+Pantesco
+Cagliaritan|cagliaritano
+Arborense
+Ogliastrino
+Algherese Catalan
+Castellanese
+Maddalenino
+Venetian Lagoon dialect|chioggiotto
+Vicentino
+Trevigiano
+Bellunese
+Feltrino
+Primierotto
+Trentino
+Nones
+Solandro
+Fassan
+Gardenese|gherdeina
+Badiot
+Ampezzan|ampezzano
+Fodom
+Carnic Friulian
+Bisiaco
+Gradese
+Muggiese
+Tergestino
+Istrian Venetian
+Dalmatian Venetian
+Capodistrian
+Corfiot Italian
+Maltese Italian
+Swiss Lombard
+Poschiavino
+Bregagliotto
+Jauer
+Tuatschin
+Bargunsegner
+Bernese Jura French
+Vaudois
+Genevan
+Fribourgeois
+Neuchatelois
+Valaisan
+Jurassien
+Dauphinois
+Lyonnais
+Forezien
+Bressan
+Morvandiau
+Bourguignon
+Welche
+Vosgien
+Rouchi
+Boulonnais
+Cauchois
+Cotentinais
+Augeron
+Brayon
+Percheron
+Manceau
+Sarthois
+Nantais
+Vendeen
+Maraichin
+Solognot
+Beauceron
+Gatinais
+Briard
+Parisian French
+Marseillais
+Toulousain
+Bordeluche
+Rouergat
+Gevaudanais
+Cevenol
+Nimois
+Aurillacois
+Perigordin|perigourdin
+Quercynois
+Agenais
+Landais
+Bigourdan
+Commingeois
+Medocain
+Bazadais
+Guyennais
+Brianconnais
+Gavot
+Rhodanien
+Maritime Provencal
+Nissart dialect|nicois
+Royasque
+Corsican Italian
+Bonifacian|bonifacino
+Calvese
+Northern Corsican|cismontano
+Southern Corsican|oltramontano
+Old Leonese
+Old Asturian
+Manchego
+Madrileno
+Toledano
+Castuo
+Churro
+Panocho
+Aranese Gascon
+Pallarese
+Tortosin|tortosi
+Lleidata|lleidata catalan
+Empordanese
+Barcelona Catalan|barceloni
+Alicante Valencian|alacanti
+Apitxat
+Central Catalan
+Northwestern Catalan
+Eastern Catalan
+Western Catalan
+Cheso
+Ansotano
+Chistabino
+Belsetan
+Ribagorzano
+Sanabrese
+Pasiegu
+Cabreires
+Berciano
+Central Asturian
+Western Asturian
+Eastern Asturian
+Western Galician
+Central Galician
+Eastern Galician
+Alentejano
+Algarvio
+Azorean Portuguese|azorean
+Madeiran Portuguese|madeiran
+Beirao
+Transmontano
+Estremenho
+Sendinese
+Oliventine Portuguese
+Rionorese
+Guadramilese
+Northern Bavarian
+Central Bavarian
+Southern Bavarian
+Upper Bavarian
+Lower Bavarian
+Upper Palatine dialect|oberpfalzisch
+Munich dialect|munchnerisch
+Salzburgish
+Styrian|steirisch
+Carinthian|karntnerisch
+Tyrolean
+Upper Austrian dialect
+Lower Austrian dialect
+Burgenlandish
+Upper Swabian
+Lower Swabian
+Allgauerisch
+Badisch
+Kurpfalzisch
+Saarlandish
+Hunsruckisch
+Siegerlandisch
+Sauerlandisch
+Munsterlandisch
+East Westphalian
+South Westphalian
+Ruhrdeutsch
+Rhinelandic
+Oecher Platt|aachen dialect
+Bonnsch
+Dusseldorfer Platt
+Krieewelsch
+Frankfurterisch
+North Hessian
+Central Hessian
+East Hessian
+South Hessian
+Upper Franconian
+Nuremberg dialect|nurnbergerisch
+Vogtlandish
+Erzgebirgisch
+Lusatian dialect
+Anhaltish
+Meissen dialect|meissnisch
+Osterlandish
+North Upper Saxon
+Markish
+Berlin Brandenburgish
+Mecklenburg Western Pomeranian|mecklenburgisch vorpommersch
+Hamburg dialect|hamburger platt
+Bremen dialect
+Schleswigsch
+Dithmarsch
+Oldenburg dialect
+Emsland dialect
+East Prussian dialect
+Baltic German
+Sudeten German
+Bukovina German
+Bessarabia German
+Black Sea German
+Russia German dialects|russlanddeutsch
+Sathmar Swabian
+Banat Swabian
+Carpathian German
+Landler
+Zimbrisch
+Fersentalerisch
+Pladen dialect
+Glarus German
+Lucerne German
+St Gallen German
+Graubunden German
+Appenzell German
+Aargau German
+Solothurn German
+Thurgau German
+Schaffhausen German
+Uri German
+Sense District German|seislertutsch
+Sundgau Alsatian
+Strasbourg Alsatian
+Antwerpian|antwerps
+Ghent dialect|gents
+Bruges dialect|brugs
+Brussels dialect|brusseleir|marols
+Leuven dialect
+Kempen dialect
+Hasselt dialect|hessels
+Maastrichtian|maastrichts
+Venlo dialect|venloos
+Roermond dialect
+Kerkrade dialect|kirchroadsj
+Sittard dialect
+Weert dialect
+Amsterdam dialect|amsterdams
+Rotterdam dialect|rotterdams
+The Hague dialect|haags
+Utrecht dialect|utrechts
+Leiden dialect|leids
+West Frisian Dutch|westfries
+Zaans
+Waterlands
+Kennemerlands
+Volendams
+Urkers
+Bildts
+Amelands
+Midslands
+Westerkwartiers
+Hogelandsters
+Oldambtsters
+Veenkoloniaals
+Zeeuws Flemish
+French Flemish
+Belgian Dutch
+Tussentaal
+Poldernederlands
+Straattaal
+Old East Low Franconian
+Old West Low Franconian
+East Midlands English
+West Midlands English
+Yorkshire English
+Lancashire English
+Cheshire dialect
+Derbyshire dialect
+Nottingham dialect
+Lincolnshire dialect
+Leicester dialect
+Northamptonshire dialect
+Suffolk dialect
+Essex dialect
+Kentish dialect
+Sussex dialect
+Surrey dialect
+Hampshire dialect
+Isle of Wight dialect
+Dorset dialect
+Somerset dialect
+Devon dialect|devonshire dialect
+Bristol dialect
+Gloucestershire dialect
+Wiltshire dialect
+Berkshire dialect
+Oxfordshire dialect
+Herefordshire dialect
+Shropshire dialect
+Staffordshire dialect
+Stoke dialect
+Cardiff English
+Port Talbot English
+Abercraf English
+Gower dialect
+Pembrokeshire English
+Edinburgh dialect
+Fife dialect
+Border Scots
+Central Scots
+Northern Scots
+Southern Scots
+Insular Scots
+Caithness dialect
+Highland English
+Hebridean English
+Belfast English
+Dublin English
+Cork English
+Kerry English
+Ulster English
+South Ulster English
+Hull dialect
+Sheffield dialect
+Leeds dialect
+Teesside dialect|smoggie
+Sunderland dialect
+Newcastle dialect
+Barrovian
+Wiganese
+Boltonian
+Jafaican
+Mockney
+Thieves cant
+Back slang
+Rhyming slang|cockney rhyming slang
+Gibraltarian Spanish
+Stockholm dialect|stockholmska
+Gothenburg dialect|goteborgska
+Malmo dialect
+Smalandic|smalandska
+Varmlandic|varmlandska
+Halsingland dialect|halsingemal
+Bohuslan dialect|bohuslanska
+Vastgotska
+Ostgotska
+Sormlandska
+Upplandska
+Norrbotten dialect
+Vasterbotten dialect
+Angermanland dialect
+Medelpad dialect
+Jamtland dialect|jamska
+Harjedalen dialect
+Kalix dialect|kalixmal
+Pitea dialect|pitemal
+Lulea dialect|lulemal
+Overkalix dialect
+Skellefte dialect
+Ostrobothnian Swedish
+Nyland Swedish
+Aboland Swedish
+Narpes dialect
+Bergen dialect|bergensk
+Oslo dialect
+Stavanger dialect
+Trondheim dialect
+Tromso dialect
+Sognamal
+Valdres dialect|valdris
+Hallingdal dialect|halling
+Setesdal dialect|setesdalsk
+Telemark dialect
+Gudbrandsdal dialect
+Osterdal dialect
+Nordland dialect
+Finnmark dialect
+Jaeren dialect
+Sunnmore dialect
+Nordmore dialect
+Romsdal dialect
+Hardanger dialect
+Vossamal
+Copenhagen dialect|kobenhavnsk
+Funen dialect|fynsk
+Zealandic Danish|sjaellandsk
+Lolland Falster dialect
+Vendelbo dialect|vendelbomal
+Thy dialect|thybomal
+West Jutlandic
+East Jutlandic
+Als dialect|alsisk
+Aero dialect
+Langeland dialect
+Amager dialect
+Rigsdansk
+Perkerdansk
+Sudurmal
+Northern Faroese
+Reykjavik dialect
+Northern Icelandic|hardmaeli
+Flamaeli
+Greater Polish dialect|wielkopolski
+Lesser Polish dialect|malopolski
+Masovian dialect|mazowiecki
+Kurpie dialect
+Lowicz dialect
+Kujawy dialect
+Podlasie dialect
+Lasovian
+Krakow dialect
+Lublin dialect
+Poznan dialect
+Warsaw dialect
+Lodz dialect
+Lwow dialect
+Northern Borderlands dialect
+Southern Borderlands dialect
+Wilno Polish
+Lach dialects
+Hanakian
+Moravian Wallachian
+Moravian Slovak
+Chod dialect
+Central Bohemian
+Southwest Bohemian
+Northeast Bohemian
+Common Czech|obecna cestina
+Prague German
+Brno dialect|hantec
+Ostrava dialect
+Western Slovak
+Central Slovak
+Eastern Slovak
+Saris dialect
+Zemplin dialect
+Spis dialect
+Zahorie dialect
+Upper Carniolan
+Lower Carniolan
+Inner Carniolan
+Styrian Slovene
+Pannonian Slovene
+Littoral Slovene
+Rovte dialects
+Gail Valley dialect
+Jaun Valley dialect
+Rosen Valley dialect
+Natisone Valley dialect
+Torre Valley dialect
+Karst dialect
+Ikavian
+Ijekavian
+Ekavian
+Zagreb dialect
+Split dialect
+Dubrovnik dialect
+Istrian Croatian
+Slavonian dialect
+Bosnian Ikavian
+Zeta Raska dialect
+Kosovo Resava dialect
+Smederevo Vrsac dialect
+Sumadija Vojvodina dialect
+Eastern Herzegovinian
+Prizren Timok dialect
+Timok dialect
+Svrljig Zaplanje dialect
+Krashovani
+Sopi dialect
+Shopski
+Rup dialects
+Rhodope dialect
+Moesian dialects
+Thracian Bulgarian
+Pirin dialect
+Bessarabian Bulgarian
+Maleshevo Pirin dialect
+Prilep Bitola dialect
+Skopje Veles dialect
+Ohrid dialect
+Struga dialect
+Debar dialect
+Galicnik dialect
+Kumanovo dialect
+Strumica dialect
+Kostur dialect
+Lerin dialect
+Solun Voden dialect
+Nestram Kostenar dialect
+North Catalan
+Walser German
+Kajkavian
+Molise Croatian
+Gheg Albanian
+Tosk Albanian
+Dzūkian
+South Estonian
+Lachian
+Lusatian
+Ludian
+Viena Karelian
+Mordvinian
+Mordovian
+Besermyan
+Tornedalian
+Franconian
+East Franconian
+Main Franconian
+Tuscan
+Campanian
+Irpinian
+Istrian
+Gallo-Sicilian
+Andalusian
+Iron Ossetian
+Digor Ossetian
+Swiss German
+Austrian German
+Upper Saxon
+Alemannic German
+Rusyn
+Istro-Romanian
+Bashkir
+Chuvash
+Votic
+Karelian
+Meänkieli
+Northern Sami
+Skolt Sami
+Lule Sami
+Ume Sami
+Pite Sami
+Southern Sami
+Old Norse
+Gothic
+Middle English
+Shelta
+Neapolitan
+Arpitan
+Fala
+Low Saxon
+Pontic Greek
+Arvanitika
+Chechen
+Avar
+Abkhaz
+Ossetian
+Basque
+Old Church Slavonic
+Prekmurje Slovene
+Wymysorys
+Zeelandic
+West Flemish
+Gutnish
+ruthenian language
+lak language
+dargwa language
+judaeo catalan
+vlach language
+ladin dolomitan
+north picene language
 
 [drop]

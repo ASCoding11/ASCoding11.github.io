@@ -198,12 +198,14 @@ blackfriars
 orange free state
 
 [add]
+# plural spellings that belong to the singular answer
+cairngorm|cairngorms
 # Every line was checked: the place is real and the colour word is really in its name. Foreign words: rouge
 # and rosso red, verde and vert green, blanca, branco, weiss and bel- white, preto black, plata and argent-
 # silver, dorada, d'or and ouro gold. Amber Fort is the palace above Jaipur, Emerald a town in Queensland, Pink
 # a town in Oklahoma, Violet a town in Louisiana, Emerald City the nickname Seattle gave itself.
 Redwood City
-Redlands
+# (merged into redland)
 Red Fort
 Red Centre|red center
 Red Lion
@@ -246,7 +248,7 @@ Cote d'Or|cote dor
 Greenbelt
 Greendale
 Greensburg
-Greenacres
+# (merged into greenacre)
 Greenport
 Green Gables
 Greenford
@@ -320,6 +322,895 @@ White Pass
 Whitecourt
 Whiteface Mountain|whiteface
 White Temple
+Red Rocks Amphitheatre|red rocks
+Red Rock Canyon
+Red River Gorge
+Redwood Falls
+Redwood Valley
+Redcliff
+Redwater
+Red Lake Falls
+Red Springs
+Red Mountain
+Red Butte
+Redstone
+Redland|redlands
+Reddish
+Red Dog Mine
+Redbourn
+Redbrook
+Red Wharf Bay
+Red Banks
+Redkey
+Red Boiling Springs
+Red Bud
+Red Creek
+Redgranite
+Red Feather Lakes
+Redcrest
+Red Mountain Pass
+Red Sea Hills
+Red Beach
+Redhead
+Redhills
+Redwood Shores
+Redwood Coast
+Red Rock Lakes
+Red Lake Nation
+Red River of the North
+Red River County
+Ruby Falls
+Ruby Valley
+Ruby Mountains
+Ruby Beach
+Ruby Lake
+Ruby Ridge
+Ruby Alaska
+Blackrock
+Black Rock City
+Blackall
+Black Point
+Blackwell
+Blackbutt
+Black Creek
+Black Butte
+Black Range
+Black Canyon City
+Blackfoot River
+Black Warrior River
+Blackstone River
+Blackville
+Blackduck
+Blacklick
+Blackshear
+Black Earth
+Blackford
+Blackmore
+Blackley
+Blackrod
+Blackhall
+Black Bay
+Black Head
+Blackdown Hills
+Black Mountains
+Black Cuillin
+Blackfriars Bridge
+Blackness Castle
+Blackford Hill
+Black Notley
+Blacksod Bay
+Black Valley
+Blackstairs Mountains
+Black River Falls
+Black Eagle
+Black Hawk County
+Black Mountain North Carolina
+Black Sea Coast
+Black Rock Forest
+Blackwater River
+Blacktown City
+Black Swamp
+Black Belt
+Blackheath Sydney
+Greenlawn
+Greenbrae
+Greenbrier
+Green Cove Springs
+Greencastle
+Green Hills
+Green Ridge
+Greenhithe
+Greenore
+# (merged into green lane)
+Green Mountain Falls
+Green Lane|green lanes
+Greenside
+Greenmount
+Greenvale
+Greenslopes
+Greenacre|greenacres
+Greenwood Lake
+Greenburgh
+Greenlaw
+Greenhead
+Greenham Common
+Greenhorn Mountains
+Greenbush
+Green Cay
+Green Turtle Cay
+Green River Utah
+Green Mountain
+Green Lakes State Park
+Greenhill
+Greenwich Park
+Greenmarket Square
+Greene County
+Green County
+Greenwich Connecticut
+Green Harbor
+Green Brook
+Greensborough
+Greenmeadows
+White Mountain
+White Bear
+Whitehead
+Whiteabbey
+White Cloud
+White Salmon
+White Lake
+White Pine
+White Pigeon
+White Castle
+White Marsh
+White Cliffs
+White Horse Hill
+Uffington White Horse
+Whitecliff
+White Park Bay
+Whitehaven Beach
+White Bay
+White Point
+Whitstable
+Whitley Bay
+Whitland
+White Notley
+Whiteparish
+White Waltham
+Whitchurch
+Whitwell
+White Mountains National Forest
+White Tank Mountains
+White Butte
+Whitesboro
+Whitestone
+Whiteland
+White Tower
+White Palace
+White Pine County
+White County
+Whitesburg
+White City Tel Aviv
+White Rim
+White Pocket
+White Cliffs of Dover Kent
+White Island Ireland
+Whitewell
+Whitecraigs
+White Peak
+Bluegrass
+Blue Lakes
+Blue Mounds
+Blue Mountain Lake
+Blue Mesa Reservoir
+Blue Pool
+Blue Cave
+Blue Eye
+Blue Ridge Georgia
+Blue Rapids
+Blue Anchor
+Blue John Cavern
+Blue Water Bridge
+Blue Bay
+Bluefields
+Blue City
+Blue Lick
+Bluestone
+Blue Canyon
+Bluemont
+Blue Ridge Summit
+Blue Stack Mountains
+Great Blue Hole
+Blue Hole Belize
+Blue Lake Mount Gambier
+Blue Mountains Jamaica
+Blue Lagoon Iceland
+Blue Spring
+Blue Ridge Mountains Virginia
+Golden Gate Park
+Gold Hill
+Gold River
+Gold Bar
+Goldendale
+Golden Beach
+Golden Plains
+Golden Ears
+Golden Mile
+Golden Square
+Golden Lane
+Golden Horseshoe
+Golden Isles
+Golden Spike
+Golden Meadow
+Golden Hill
+Goldthwaite
+Goldfields
+Goldstream
+Gold Mountain
+Golden Colorado
+Golden British Columbia
+Golden Gate Strait
+Golden City
+Golden Bay
+Golden Crescent
+Golden Valley County
+Golden Ring
+Silver Springs
+Silver Creek
+Silver Plume
+Silver Peak
+Silver Cliff
+Silvertown
+Silver Sands
+Silver Star Mountain
+Silverwood
+Silver Falls
+Silver Coast
+Silver End
+Silver Bow County
+Silver Lake Los Angeles
+Silver Spring Maryland
+Grey River
+Greyfriars
+Greyabbey
+Grays
+Grays Peak
+Grays Thurrock
+Gray Summit
+Greystoke
+Grey Mares Tail
+Browns Valley
+Brownstown
+Browns Bay
+Browns Mills
+Brownsea Island
+Browns Plains
+Brown Mountain
+Orange Park
+Orange Grove
+Orangevale
+Orangetown
+Orangefield
+Orange Lake
+Oranjestad
+Orange France
+Orange New South Wales
+Orange Texas
+Orange Connecticut
+Orange New Jersey
+Orange Cove
+Orange Coast
+Yellow Medicine County
+Yellow Pine
+Yellowstone Lake
+Yellowstone River
+Yellowstone County
+Yellow Creek
+Yellow Bluff
+Yellowstone National Park
+Pink Beach
+Pink City|jaipur pink city
+Pink Hill
+Pink Mountain
+Pink Lake Hillier
+Coral Sea
+Coral Gables
+Coral Springs
+Coral Bay
+Coral Coast
+Jade Dragon Snow Mountain
+Sapphire Coast
+Amber Valley
+Navy Pier
+Copper Canyon
+Copper Harbor
+Coppermine
+Copper Mountain
+Copperbelt
+Cobalt
+Sable Island
+Cape Sable
+Saffron Walden
+Emerald Pool
+Emerald Hills
+Emerald Coast Florida
+Emerald Isle North Carolina
+Turquoise Lake
+Lavender Mountain
+Crimson Lake
+Rosebud
+Roseburg
+Rose Hill
+Rosedale
+Rosebank
+Rose Bay
+Roselle
+Rosemont
+Rose Valley
+Monte Rosa
+Lilac Hill
+Cabo Rojo
+Rio Bermejo|bermejo river
+Punta Roja
+Mar Rojo
+Montrouge
+Rouge Park
+Cote Vermeille
+Cote d'Emeraude|emerald coast france
+Cote d'Argent
+Cote de Granit Rose|pink granite coast
+Aiguille Verte
+Aiguille Noire
+Lac Blanc
+Lac Noir
+Lac Vert
+Montagne Noire
+Maison Blanche
+Noirmoutier
+Pointe Noire
+Cap Vert
+Costa Verde
+Vila Verde
+Verde Island
+Rio Verde|rioverde
+Valle Verde
+Cabo Blanco
+Playa Blanca
+Isla Blanca
+Agua Blanca
+Rio Blanco
+Ciudad Blanca
+Laguna Blanca
+Piedras Negras
+Punta Negra
+Laguna Negra
+Sierra Negra
+Negros
+Agua Negra
+Cerro Colorado
+Rio Colorado Argentina
+Colorado River
+Colorado Plateau
+Colorado Desert
+Casa Rosada
+Monte Bianco
+Mar Nero
+Mar Rosso
+Castelo Branco
+Cabo Branco
+Sao Jose do Rio Preto
+Rio Preto
+Weissenburg
+Weissenfels
+Weisswasser
+Weissensee
+Schwarzwald
+Schwarzenberg
+Schwarzach
+Rotenburg
+Grunwald
+Zielona Gora
+Bialystok
+Biala Podlaska
+Bielsko-Biala
+Bila Tserkva
+Belgorod
+Bijelo Polje
+Bela Crkva
+Bila Hora|white mountain prague
+Belaya River
+Belogradchik
+Crna Gora
+Crna Reka
+Czarny Dunajec
+Krasnoyarsk
+Krasnodar
+Krasnogorsk
+Krasnokamensk
+Krasnaya Polyana
+Karakum
+Kara Sea
+Karakoram
+Kara-Balta
+Karabakh
+Karadeniz
+Karakoy
+Kizilirmak
+Aksaray
+Aksehir
+Aksu
+Aktobe
+Aktau
+Akmola
+Akdeniz
+Goksu
+Kokshetau
+Kok Tobe
+Sariyer
+Sarikamis
+Yesilkoy
+Yesilirmak
+Heilongjiang
+Heihe
+Honghe
+Chifeng
+Qingdao
+Qinghai
+Qinghai Lake
+Huangpu River
+Huang He
+Baiyun Mountain
+Jinshan
+Baekdu Mountain|baekdusan
+Ulaanbaatar|ulan bator
+Ulan-Ude
+Ulaangom
+Aomori
+Aoyama
+Shirakawa
+Shiroishi
+Shirahama
+Hakuba
+Hakusan
+Ginza
+Akasaka
+Akashi
+Mount Akagi
+Kurobe
+Kurokawa
+Nilgiri Hills|nilgiris
+Lal Bagh
+Blue City Jodhpur
+Golden City Jaisalmer
+Alhambra
+Al Bayda
+Zarqa
+Valkeakoski
+Grona Lund
+Witwatersrand
+Witbank
+Witsand
+Swartland
+Swartberg
+Blouberg
+Rooiberg
+Rooi-Els
+Groenkloof
+Roodepoort
+Ruthin
+Rhuddlan
+Castell Coch
+Lough Derg
+Cairn Gorm|cairngorm
+# (merged into cairngorm)
+Glasgow
+Dublin
+Douglas
+Whitby
+Blackburn Lancashire
+Redruth Cornwall
+Vermilion Bay
+Vermilion Lake
+Vermilion River
+Vermilion Range
+Magenta Italy
+Burgundy France
+Azure Lake
+Red Rock Arizona
+Red Wing Minnesota
+Red Hook Brooklyn
+Whitefriars
+Blackfriars Station
+Black Rock Desert Nevada
+Greenwich Village New York
+White Plains New York
+Blue Ridge Parkway Virginia
+Black Mountain Canberra|black mountain tower
+Blue Lake Rotorua
+Green Lake Rotorua
+Blue Pools Haast
+Emerald Lakes Tongariro
+Red Crater
+Blue Lake New Zealand
+Green Island Taiwan
+Green Island Queensland
+Black Island
+White Island Western Australia
+Blue Mountains Oregon
+Blue Mountains Washington
+White River National Forest
+Black Hills National Forest
+Green Mountain National Forest
+White Mountain Apache
+Red Rock Canyon Nevada
+Black Canyon Arizona
+Blacks Beach
+Whites Beach
+Red Beach Panjin
+Yellow Crane Tower
+Red Cliffs
+Red Cliffs Victoria
+Red Hill Victoria
+Black Rock Victoria
+White Hills
+Silver Bay Minnesota
+Golden Bay New Zealand
+Greenpoint Brooklyn
+Greenpoint Cape Town
+Green Point Stadium
+Blouberg Strand|bloubergstrand
+Groenpunt
+Rooikrans
+Swartkops
+Witkoppen
+Witbank Mpumalanga
+Swartruggens
+Blue Downs
+Black River Jamaica
+White River Jamaica
+White River South Africa
+Golden Hinde Vancouver Island
+Golden Horn Istanbul
+Golden Rock Myanmar
+Black Pagoda
+White Pagoda
+Golden Pagoda
+White Desert Egypt
+White Lake Arkansas
+Greenwood Mississippi
+Greenwood South Carolina
+Greenville South Carolina
+Greenville North Carolina
+Greenville Mississippi
+Greenville Texas
+Greensboro North Carolina
+Bluefield West Virginia
+Brownsville Texas
+Redding California
+Redmond Washington
+Orangeburg South Carolina
+Whitehorse Yukon
+Red Deer Alberta
+Yellowknife Northwest Territories
+Blackpool Lancashire
+Greenock Scotland
+Greymouth New Zealand
+Silverton Colorado
+Silver City New Mexico
+Blacksburg Virginia
+Greenfield Massachusetts
+Golden Gate Bridge San Francisco
+Red Canyon
+Redwood Grove
+Red Willow County
+Red Sucker Lake
+Redvers
+Redmire
+Redmarley
+Redbourne
+Rednal
+Redpoint
+Red Tarn
+Red Pike
+Red Screes
+Red Island
+Red Indian Lake
+Blacklion
+Blackwatertown
+Blacksod
+Blackstairs
+Black Combe
+Black Sail
+Blackgang Chine
+Blackmoor
+Blackmoor Vale
+Black Torrington
+Blackawton
+Blackshaw Head
+Blacklands
+Blackhorse Road
+Black Park
+Blackbird Leys
+Blackfalds
+Black Tickle
+Black Sand Basin
+Black Dragon Pool
+Black Dragon River
+Black Spur
+Black Swan Lake
+Blackmans Bay
+Green Hammerton
+Green Street
+Green Street Green
+Green Lake
+Green Mountain Reservoir
+Green Point Lighthouse
+Green Knoll
+Greentree
+Green Bridge
+Greenway
+Greenwell Point
+Green Square
+White Horse Pass
+White Bluffs
+Whiteknights
+White Ladies Aston
+Whiteside County
+White Island
+Blue Ridge
+Blue Mountain Resort
+Blue Ridge Lake
+Silvermine Bay
+Silvermines
+Silverwater
+Brown Willy
+Brown Clee Hill
+Yellowhead Highway
+Yellowwood State Forest
+Yellow Medicine River
+Copper Cliff
+Copper Center
+Sapphire Valley
+Sapphire Queensland
+Maroon Lake
+Vermilion Parish
+Teal Lake
+Navy Island
+Tan Hill
+Fawn Creek
+Ochre Pits
+Ochre Point
+Cream Ridge
+Carmine Street
+Rothenburg ob der Tauber
+Rotenburg an der Fulda
+Rotes Rathaus
+Rote Fabrik
+Schwarzsee
+Schwarzheide
+Schwarzenbek
+Schwarzach im Pongau
+Schwarzburg
+Weissenburg in Bayern
+Weisskirchen
+Weissenhorn
+Weissenstein
+Grunau
+Grunewald
+Grunberg
+Gelbensande
+Blaubeuren
+Blautopf
+Blaue Grotte
+Blaues Wunder
+Goldach
+Goldberg
+Silberberg
+Groenlo
+Zwartsluis
+Zwartewaterland
+Witteveen
+Roodeschool
+Blauwe Stad
+Roquebrune
+Mont Noir
+Montagne Verte
+Vert-Galant
+Rouge Cloitre
+Blanc-Mesnil|Le Blanc-Mesnil
+Blancafort
+Aiguilles Rouges
+Croix-Rousse
+Cerro Verde
+Cerro Blanco
+Pico Blanco
+Aguas Blancas
+Ponta Negra
+Praia Vermelha
+Lagoa Azul
+Costa Azul
+Areia Branca
+Pedra Branca
+Morro Branco
+Serra Negra
+Praia Verde
+Montenero
+Castelbianco
+Bialowieza
+Bialogard
+Biala Rawska
+Czarnkow
+Czerwionka
+Czerwiensk
+Zielonka
+Belogorsk
+Belozersk
+Beloretsk
+Belokurikha
+Belomorsk
+Krasnoarmeysk
+Krasnokamsk
+Krasnoturinsk
+Krasnoufimsk
+Krasnoperekopsk
+Chernogorsk
+Chernomorsk
+Chernobyl|Chornobyl
+Chernaya River
+Zelenograd
+Zelenogorsk
+Zelenodolsk
+Zelenokumsk
+Zelenogradsk
+Cerna Hora
+Cerne Jezero
+Bela pod Bezdezem
+Beli Manastir
+Crna Trava
+Crni Vrh
+Zeleni Vir
+Zlatibor
+Zlatni Rat
+Zlatna
+Zlatograd
+Zlatoust
+Zlata Praha
+Ak-Dovurak
+Akkerman
+Akmescit
+Aksai Chin
+Karachay
+Karakalpakstan
+Kizilkum|Kyzylkum|Kyzyl Kum
+Kyzyl
+Kyzylorda
+Gok Tepe
+Yesilyurt
+Bozcaada
+Bozdag
+Bozkurt
+Kizil Kule
+Hamra Street
+Al Azraq|Azraq
+Zarqa River
+Ras al Abyad
+Honghu
+Hongshan
+Baiyin
+Baishan
+Baicheng
+Baihe
+Baidi Cheng
+Baima Temple
+Huangshi
+Huangdao
+Huanggang
+Huangguoshu Falls
+Huanglong
+Heishui
+Heishan
+Qingcheng Mountain
+Qinglong
+Zijin
+Jinhua
+Aokigahara
+Aoba
+Aoshima
+Akaishi Mountains
+Shirakami
+Shiraoi
+Kuroishi
+Kinmen
+Midori
+Baengnyeong
+Hwangju
+Hwanghae
+Cheongsong
+Heuksando
+Lal Chowk
+Lalbagh Fort
+Kali Gandaki
+Kala Pathar
+Kalapani
+Neelam Valley
+Neelkanth
+Safed Koh|Sufaid Koh
+Siah Koh
+Sabzevar
+Shahrisabz
+Siahkal
+Sorkh Hesar
+Kabud Gonbad
+Zard Kuh
+Zardab
+Ak-Suu
+Kok-Jangak
+Sarysu
+Altyn-Emel
+Khar Us Lake
+Khar Nuur
+Tsagaan Nuur
+Hoh Xil
+Hohhot
+Koko Nor|Kokonor
+Goldthorpe
+Whiteley
+Greenodd
+Redcastle
+Redpath
+Redesdale
+Blackwaterfoot
+Blacko
+Blackhall Colliery
+Blackmill
+Blackbrook
+Whiteinch
+Whiteway
+Goldsithney
+Goldcliff
+Golden Green
+Silverknowes
+Greenburn
+Greengairs
+Greenholm
+Greenloaning
+Greenstead
+Blue Bell Hill
+Brown Edge
+Brownsover
+Brown Candover
+Pinkneys Green
+Rose Green
+Orange Hill
+Grayslake
+Greenleaf
+Goldsby
+Redfield
+Whiteford
+Whitewright
+Blacksville
+Golden Grove
+Golden Point
+Greenwith
+Redlynch
+Redbank Plains
+Redland Bay
+Redland City
+Blackball
+Grey County
+The Blue Mountains
+Blackstone Valley
+Black Hill Reservoir
+Blackwater Falls
+White Oak Mountain
+White Clay Creek
+White Rock Canyon
+Whitewater Canyon
+Whitewater River
+Brownsboro
+Brownlee Reservoir
+Pink Cliffs
+Redstone Arsenal
+Red Rock Crossing
 
 [drop]
 

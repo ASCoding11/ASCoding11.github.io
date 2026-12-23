@@ -81,6 +81,116 @@ thylacoleo
 [deep]
 
 [add]
+eastern grey kangaroo
+forester kangaroo
+euro
+hill kangaroo
+roo
+virginia opossum
+common brushtail possum
+mountain pygmy possum
+little pygmy possum
+southern greater glider
+gray kangaroo
+red legged wallaby
+black footed rock wallaby
+tammar
+thylogale
+tasmanian tiger
+tasmanian wolf
+spotted tailed quoll
+chuditch
+burrowing bettong
+brush tailed bettong
+rufous bettong
+tasmanian bettong
+northern hairy nosed wombat
+southern hairy nosed wombat
+bare nosed wombat
+koala bear
+banded anteater
+rabbit eared bandicoot
+dalgyte
+western barred bandicoot
+pig footed bandicoot
+mardo
+dusky marsupial mouse
+fat tailed antechinus
+striped dunnart
+common dunnart
+little red kaluta
+red eared antechinus
+long tailed marsupial mouse
+broad footed marsupial mouse
+itjaritjari
+kakarratul
+rock ringtail possum
+green possum
+daintree ringtail
+lemur like ringtail
+herbert river ringtail
+western ringtail
+spotted cuscus
+grey cuscus
+musky rat kangaroo
+burrowing rat kangaroo
+western hare wallaby
+central hare wallaby
+ingram's planigale
+pygmy planigale
+kimberley planigale
+ampurta
+southern dibbler
+northern dibbler
+red tailed wambenger
+tuan
+brush tailed tuan
+virginia possum
+southern opossum
+black eared opossum
+common mouse opossum
+murine opossum
+water possum
+yapok
+lutrine opossum
+thick tailed opossum
+little water opossum
+laboratory opossum
+colocolo opossum
+monito
+chilean shrew opossum
+thylacinid
+sthenurus
+simosthenurus
+protemnodon
+marsupial lion
+wakaleo
+nimbadon
+ngapakaldia
+diprotodontid
+yalkaparidon
+ektopodon
+propleopus
+balbaroo
+ekaltadeta
+fanged kangaroo
+pouched mouse
+wallabies
+kangaroos
+wombats
+koalas
+possums
+opossums
+pademelons
+bettongs
+potoroos
+bandicoots
+bilbies
+quolls
+cuscuses
+dunnarts
+antechinuses
+phascogales
 # ---- everyday and local names for answers the list already has
 kangaroo|boomer|kanga|old man kangaroo
 red kangaroo|big red|red roo
@@ -127,6 +237,137 @@ Krefft's glider|kreffts glider
 Savanna glider|savannah glider
 Zygomaturus
 Palorchestes|marsupial tapir
+Phascolonus
+Ramsayia
+Warendja
+Euowenia
+Euryzygoma
+Neohelos
+Silvabestius
+Hulitherium
+Maokopia
+Kolopsis
+Nototherium
+Priscileo
+Microleo
+Lekaneleo
+Nambaroo
+Ganguroo
+Hadronomas
+Troposodon
+Bohra
+Congruus
+Nimbacinus
+Badjcinus
+Ngamalacinus
+Wabulacinus
+Mutpuracinus
+Djarthia
+Malleodectes
+Eastern wallaroo
+Wilkins' rock wallaby|Wilkins rock wallaby
+New Guinea forest wallaby
+Lesser glider
+Great glider
+Koomal
+Mainland dusky antechinus
+Swainson's antechinus|Swainsons antechinus
+Stuart's antechinus|Stuarts antechinus
+Archer's dunnart|Archers dunnart
+Carpentarian false antechinus
+Shark Bay bandicoot
+Rufous spiny bandicoot
+Kalubu bandicoot
+Dusky shrew opossum
+Philander opossum
+Marmosa
+Macropus
+Petaurus
+Dasyurus
+Didelphis
+Phascolarctos
+Vombatus
+Sarcophilus
+Trichosurus
+Pseudocheirus
+Sminthopsis
+Petrogale
+Wallabia
+Onychogalea
+Lagorchestes
+Dendrolagus
+Potorous
+Bettongia
+Isoodon
+Perameles
+Macrotis
+Spilocuscus
+Ailurops
+Strigocuscus
+Cercartetus
+Acrobates
+Tarsipes
+Dactylopsila
+Gymnobelideus
+Petauroides
+Hemibelideus
+Petropseudes
+Pseudochirops
+Pseudochirulus
+Setonix
+Lagostrophus
+Dorcopsulus
+Aepyprymnus
+Caloprymnus
+Hypsiprymnodon
+Myrmecobius
+Notoryctes
+Thylacinus
+Dasycercus
+Dasyuroides
+Parantechinus
+Pseudantechinus
+Antechinomys
+Murexia
+Phascolosorex
+Myoictis
+Neophascogale
+Echymipera
+Microperoryctes
+Peroryctes
+Chaeropus
+Caenolestes
+Lestoros
+Rhyncholestes
+Dromiciops
+Monodelphis
+Thylamys
+Gracilinanus
+Marmosops
+Caluromys
+Caluromysiops
+Chironectes
+Lutreolina
+Philander
+Metachirus
+Glironia
+Lestodelphys
+Chacodelphys
+Cryptonanus
+Hyladelphys
+Tlacuatzin
+Osphranter
+Notamacropus
+Western grey
+Kangaroo Island western grey kangaroo
+Lumholtz
+Brushtail
+Ringtail
+Glider possum
+Ringtailed possum
+Pouched cat
+Western native cat
+Spotted native cat
 
 [drop]
 

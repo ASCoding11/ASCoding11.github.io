@@ -89,9 +89,11 @@ function wireOf(k){if(!k)return '';const w=SLOTS.map(s=>((k[s]|0)>=1&&(k[s]|0)<=
 // ---------------- what this player wears ----------------
 const cat=()=>{const C=window.BackRoomCosmetics;return C&&C.gameItems?C:null};
 const FREE=()=>{const C=cat();return !(C&&C.on&&C.on())};
+const can=(slot,no)=>!window.GameShop||GameShop.has(slot,no);   // while the shop is open, only what this player has won (../gameshop.js)
+const ownOf=k=>{for(const s of SLOTS)if(k[s]&&!can(s,k[s]))k[s]=0;return k};
 function mine(){
   if(!X.on)return parse('');
-  if(FREE())return parse(String(store.get('kit','')));
+  if(FREE())return ownOf(parse(String(store.get('kit',''))));
   const e=cat().gameEquipped(GAME)||{},k=parse('');
   for(const s of SLOTS)if(e[s]&&e[s].no>=1&&e[s].no<=N[s])k[s]=e[s].no;
   return k;
@@ -99,7 +101,7 @@ function mine(){
 let myKit=parse(''),myWire='';
 function refreshMine(){myKit=mine();myWire=wireOf(myKit)}
 function wear(slot,no){
-  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot])return false;
+  if(!X.on||!N[slot])return false;no=no|0;if(no<0||no>N[slot]||!can(slot,no))return false;
   if(FREE()){const k=parse(String(store.get('kit','')));k[slot]=no;store.set('kit',wireOf(k)||'')}
   else{const C=cat(),it=no?C.gameItems(GAME,slot).find(i=>i.no===no):null;
     if(it){if(C.owned().items.indexOf(it.id)<0)return false;C.equip(it.id)}else C.unequip(GAME+':'+slot)}
@@ -229,25 +231,29 @@ vec3 skNose(vec3 c){
   if(id<4.5)return mix(a,b,step(.5,fract(t*3.)));
   return mix(a,b,step(abs(t-.25),.12));
 }`;
-// Where things are on each airframe, in the units the planes are built in (index.html's buildPlanes):
+// Where things are on each airframe, in the units the planes are built in:
 // [half the wingspan, the fins' distance from the middle, the fins' z, the tail's radius], [the main wing's z],
 // and the nose cone: [z where it starts, z of its tip]
-const FRAME_INFO=[[6.8,0,-3.9,.45,1.45],[7.25,0,-4.5,.4,.3],[8.5,2.9,-4.6,.5,.9],[6.25,0,-4.2,.7,-1.1]];
-const NOSE_INFO=[[4.45,5.95],[5.5,8.1],[5.2,7.0],[5.5,8.7]];
+// (airframes.js keeps both beside each plane's shape: info and nose)
+const FRAME_INFO=X.PLANE_GEO.map(p=>p.info),NOSE_INFO=X.PLANE_GEO.map(p=>p.nose);
 const PAINT_ON=X.BODY_MAT,NOSE_ON=X.TRIM_MAT;
 const skS={value:S};
 function patch(){
   if(PAINT_ON.userData.sk)return;PAINT_ON.userData.sk=1;
+  // the materials' own changes (airframes.js: livery, shine, moving parts) stay; the paint goes in at the line they mark skin
+  const body0=PAINT_ON.onBeforeCompile,trim0=NOSE_ON.onBeforeCompile;
   PAINT_ON.onBeforeCompile=sh=>{
+    body0(sh);
     sh.uniforms.skS=skS;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aSk1;attribute vec4 aSk2;attribute vec4 aSkF;attribute vec4 aSkG;varying vec3 vSkP;varying vec3 vSkN;varying vec4 vSk1;varying vec4 vSk2;varying vec4 vSkF;varying vec4 vSkG;')
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvSkP=position;vSk1=aSk1;vSk2=aSk2;vSkF=aSkF;vSkG=aSkG;')
       .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvSkN=objectNormal;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+GLSL_PAINT)
-      .replace('#include <color_fragment>','#if defined(USE_COLOR)||defined(USE_INSTANCING_COLOR)\ndiffuseColor.rgb*=skPaint(vColor);\n#endif');
+      .replace('/*skin*/','pc=skPaint(pc);if(vSk1.w>.5)mk=0.;');   // (a painted plane has no cream markings of its own)
   };
   PAINT_ON.customProgramCacheKey=()=>'skyPaint';PAINT_ON.needsUpdate=true;
   NOSE_ON.onBeforeCompile=sh=>{
+    trim0(sh);
     sh.uniforms.skS=skS;
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aSn1;attribute vec4 aSn2;attribute vec4 aSkT;varying vec3 vSkP;varying vec4 vSn1;varying vec4 vSn2;varying vec4 vSkT;')
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvSkP=position;vSn1=aSn1;vSn2=aSn2;vSkT=aSkT;');
@@ -343,11 +349,11 @@ function pvInit(){
   if(pv)return pv;const scene=new THREE.Scene();
   scene.add(new THREE.HemisphereLight(0xdcefff,0x7a8a6a,.62));const sun=new THREE.DirectionalLight(0xfff3d6,.95);sun.position.set(.45,.62,.35);scene.add(sun);
   const cam=new THREE.PerspectiveCamera(30,1,1,400);
-  const planes=X.PLANE_GEO.map((pg,f)=>{const b=pg.body.clone(),t=pg.trim.clone();for(const k of ['aSk1','aSk2'])b.deleteAttribute(k);for(const k of ['aSn1','aSn2'])t.deleteAttribute(k);
+  const planes=X.PLANE_GEO.map((pg,f)=>{const b=pg.body.clone(),t=pg.trim.clone();for(const k of ['aSk1','aSk2'])b.deleteAttribute(k);for(const k of ['aSn1','aSn2'])t.deleteAttribute(k);b.setAttribute('aCtl',new THREE.InstancedBufferAttribute(new Float32Array(4),4));
     const A=dressGeo(b,t,f,1);const body=new THREE.InstancedMesh(b,X.BODY_MAT,1),trim=new THREE.InstancedMesh(t,X.TRIM_MAT,1);body.setColorAt(0,C1.set('#ffffff'));
     const I=new THREE.Matrix4();body.setMatrixAt(0,I);trim.setMatrixAt(0,I);body.frustumCulled=trim.frustumCulled=false;
-    const g=new THREE.Group();g.add(body,trim);g.rotation.order='YXZ';
-    let pr=null;if(pg.prop){pr=new THREE.Mesh(X.PROP_GEO,new THREE.MeshBasicMaterial({color:0xdfe8f2,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false}));pr.scale.setScalar(pg.propR);pr.position.z=pg.prop;g.add(pr)}
+    const g=new THREE.Group(),top=new THREE.Mesh(pg.top,X.TOP_MAT);top.renderOrder=3;g.add(body,trim,top);g.rotation.order='YXZ';
+    let pr=null;if(pg.prop){pr=new THREE.Mesh(X.PROP_GEO,new THREE.MeshBasicMaterial({color:0xffffff,map:X.PROP_MAT.map,transparent:true,side:THREE.DoubleSide,depthWrite:false}));pr.scale.setScalar(pg.propR);pr.position.z=pg.prop;g.add(pr)}
     g.visible=false;scene.add(g);return {g,body,trim,A,pr}});
   return pv={scene,cam,planes,rt:null,buf:null};
 }
@@ -356,7 +362,7 @@ function pvSet(k,frame,color){
   hexC(C1,color);q.body.setColorAt(0,C1);q.body.instanceColor.needsUpdate=true;
   const P=k.paint?PAINT[k.paint]:null;if(P){if(P[0]!=='own'){q.body.setColorAt(0,hexC(C1,P[0]))}c2Of(P,color);hexC(C3,P[2]);q.A.a1.setXYZW(0,C2.r,C2.g,C2.b,k.paint);q.A.a2.setXYZW(0,C3.r,C3.g,C3.b,P[3])}else q.A.a1.setW(0,0);
   const M=k.nose?NOSE[k.nose]:null;if(M){hexC(C1,M[0]);hexC(C2,M[1]);q.A.n1.setXYZW(0,C1.r,C1.g,C1.b,k.nose);q.A.n2.setXYZW(0,C2.r,C2.g,C2.b,0)}else q.A.n1.setW(0,0);
-  if(q.pr)q.pr.material.color.set(M?M[2]:'#dfe8f2');
+  if(q.pr)q.pr.material.color.set(M?M[2]:'#ffffff');
   for(const a of [q.A.a1,q.A.a2,q.A.n1,q.A.n2])a.needsUpdate=true;q.body.instanceColor.needsUpdate=true;
   return q;
 }
@@ -452,14 +458,14 @@ function css(){
 function build(){
   if(ui)return ui;css();
   const row=document.createElement('div');row.id='kitRow';
-  row.innerHTML='<button class="btn alt sm" id="kitOpen" type="button">Paint Shop</button><small>Paints, noses, trails and shoot-down effects. Captains only for now.</small>';
+  row.innerHTML='<button class="btn alt sm" id="kitOpen" type="button">Paint Shop</button><small class="gs-cap">Paints, noses, trails and shoot-down effects. Captains only for now.</small>';
   $('swatches').insertAdjacentElement('afterend',row);
   const sec=document.createElement('section');sec.id='kitShop';sec.className='overlay center';sec.hidden=true;sec.setAttribute('role','dialog');sec.setAttribute('aria-label','Paint Shop');
   sec.innerHTML='<div class="card kit-card"><div class="kit-head"><h2>Paint Shop</h2><div class="seg" id="kitTabs" role="group" aria-label="Paint Shop section">'+
     TABS.map(t=>'<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><button class="btn alt sm kit-x" id="kitClose" type="button">Done</button></div>'+
     '<div class="kit-body"><div class="kit-pv"><div class="kit-stage"><canvas id="kitCv" width="300" height="300" aria-hidden="true"></canvas></div><p class="kit-info" id="kitInfo"></p></div>'+
     '<div class="kit-grid" id="kitGrid" role="group" aria-label="Items"></div></div>'+
-    '<p class="kit-note">Everything is free to wear while the Paint Shop is captains only. Looks only: every plane is the same size with the same hit sphere, and in 2v2 planes keep their team colour.</p></div>';
+    '<p class="kit-note gs-cap">Everything is free to wear while the Paint Shop is captains only. Looks only: every plane is the same size with the same hit sphere, and in 2v2 planes keep their team colour.</p></div>';
   $('menu').insertAdjacentElement('afterend',sec);
   $('kitOpen').addEventListener('click',open);$('kitClose').addEventListener('click',close);
   sec.addEventListener('click',e=>{if(e.target===sec)close()});
@@ -481,7 +487,7 @@ function info(slot,no){const it=no?items(slot).find(i=>i.no===no):null;const el=
 function draw(){
   if(!ui)return;for(const b of $('kitTabs').children)b.classList.toggle('on',b.dataset.t===tab);
   const grid=$('kitGrid');grid.textContent='';const worn=myKit[tab]|0;
-  const list=[{no:0,name:'Plain',rarity:''}].concat(items(tab));
+  const list=[{no:0,name:'Plain',rarity:''}].concat(items(tab).filter(i=>can(tab,i.no)));
   for(const it of list){const b=document.createElement('button');b.type='button';b.className='kit-tile';b.setAttribute('aria-pressed',String(it.no===worn));b.title=it.desc?TX(it.desc):'';
     const img=document.createElement('img');img.alt='';img.src=thumb(tab,it.no);const n=document.createElement('span');n.textContent=TX(it.name);b.append(img,n);
     if(it.rarity){const r=document.createElement('i');r.style.setProperty('--rc',RAR[it.rarity]||'#7d8ea3');r.textContent=TX(it.rarity);b.append(r)}

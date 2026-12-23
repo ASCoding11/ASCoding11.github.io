@@ -165,6 +165,152 @@ cream stew
 [deep]
 
 [add]
+Pheasant casserole
+Steak and ale casserole
+Crab curry
+Lobster curry
+Mussel curry
+Squid curry
+Thai red duck curry
+Chana dal
+Aloo palak
+Jackfruit curry
+Lamb kofta curry
+Kheema matar
+Methi chicken
+Chicken do pyaza
+Kashmiri chicken
+Malabar fish curry
+Lamb rendang
+Kari kambing
+Massaman beef
+Kaeng phanaeng
+Japanese beef curry
+Haitian goat stew|kabrit
+Cabrito stew
+Trinidad curry duck
+Curry crab and dumplings
+Chicken colombo|colombo
+Massalé
+Bunny chow curry
+Chicken potjie
+Kedjenou
+Sauce graine
+Palm butter
+Owo soup
+Groundnut chop
+Garden egg stew
+Tagine kefta
+Tfaya
+Merguez stew
+Mloukhieh
+Kibbeh bil saniyeh
+Yakhnet
+Fasoulia bi lahme
+Piti stew
+Bozbash stew
+Chanakhi stew
+Chakapuli
+Ajapsandali
+Khorkhog
+Dongbei stew
+Luan dun
+Lu rou
+Three cup chicken
+Clay pot chicken
+Hong Kong curry
+Curry fish balls
+Mala xiang guo
+Mongolian hotpot
+Taiwanese beef stew
+Korean beef stew
+Dak bokkeum
+Haemul jeongol
+Japanese stew
+Ishikari nabe
+Kiritanpo nabe
+Sukiyaki nabe
+Curry nabe
+Nikujaga stew
+Filipino stew
+Menudo Filipino
+Thit bo kho
+Cambodian curry
+Kare
+Sayur asem
+Rendang tok
+Dhal curry
+Kiri hodi
+Nepalese curry
+Dal bhat
+Kwati soup
+Bhutanese stew
+Datshi
+Maldivian curry
+Mas riha curry
+Pakistani curry
+Afghan stew
+Bangladeshi curry
+Rezala
+Chingri bhuna
+Dak bungalow chicken
+Railway mutton curry
+Mappas
+Prawn balchao
+Varutharacha curry
+Mangalorean curry
+Kundapur chicken
+Andhra chicken curry
+Gongura mutton
+Chettinad mutton
+Kozhi kuzhambu
+Olan curry
+Erissery curry
+Pulissery curry
+Mor kulambu
+Dal dhokli
+Sev tameta
+Lasaniya batata
+Gatte ki sabzi
+Ker sangri
+Laal maas curry
+Safed maas
+Jungli maas
+Goshtaba curry
+Pindi chole
+Amritsari chole
+Aloo baingan
+Aloo shimla mirch
+Mix veg
+Veg jalfrezi
+Malai kofta curry
+Dum ka murgh
+Murgh musallam
+Chicken changezi
+Chicken lababdar
+Chicken rezala
+Mutton rezala
+Mutton do pyaza
+Kid stew
+Lamb navarin
+Fish pie
+Sausage and mash casserole
+Chicken and leek casserole
+Chicken and mushroom casserole
+Chicken and chorizo casserole
+Chorizo stew
+Carne en su jugo
+Olla podrida stew
+Marmitako stew
+Pollo en pepitoria
+Patatas a la riojana
+Feijoada stew
+Bobó
+Carne de panela
+Chanfana stew
+Alcatra
+Cabidela
+Carne de porco a alentejana
 # ---- more spellings for answers the list already has
 beef stew|stewed beef|beef and vegetable stew|dinty moore|dinty moore beef stew|beef stew with potatoes|hearty beef stew|stew beef|stew meat|beef and barley stew|old fashioned beef stew|hawaiian beef stew|beef in ale|steak and ale stew|beef and ale stew|stews
 chili|chili beans|bowl of chili|beef chili|chili with beans|chilli beef|chili soup|homemade chili|wendys chili|hot dog chili|chile con carne|chili con carne with beans
@@ -764,6 +910,755 @@ Pork stew|stewed pork|pork and bean stew|pork and potato stew|pork ragout|pork a
 Turkey stew|turkey and vegetable stew|leftover turkey stew|turkey curry
 Seafood casserole|fish casserole|fish pie casserole|seafood bake|fish bake|salmon casserole|shrimp casserole|crab casserole|seafood gratin
 Duck stew|braised duck|duck casserole|duck curry|duck ragout|salmis|duck red curry
+Mutton casserole
+Goat casserole
+Venison curry
+Rabbit curry
+Prawn casserole
+Shrimp stew
+Seafood curry
+Chickpea casserole
+Bean curry
+Bean casserole
+Mushroom casserole
+Sweet potato stew
+Pumpkin stew
+Pumpkin casserole
+Squash stew
+Squash curry
+Eggplant stew
+Eggplant casserole
+Aubergine stew
+Aubergine casserole
+Tofu casserole
+Paneer stew
+Paneer casserole
+Cauliflower stew
+Spinach stew
+Spinach casserole
+Okra casserole
+Cabbage curry
+Sausage curry
+Chorizo curry
+Chorizo casserole
+Meatball casserole
+Oxtail casserole
+Kidney bean stew
+Kidney bean casserole
+Black bean curry
+Black bean casserole
+White bean curry
+White bean casserole
+Butter bean curry
+Butter bean casserole
+Cod curry
+Cod casserole
+Salmon curry
+Mackerel stew
+Mackerel curry
+Mackerel casserole
+Crab stew
+Lobster casserole
+Mussel casserole
+Squid stew
+Squid casserole
+Octopus stew
+Octopus curry
+Octopus casserole
+Clam stew
+Clam curry
+Clam casserole
+Pheasant stew
+Pheasant curry
+Pigeon stew
+Pigeon casserole
+Quail stew
+Quail curry
+Quail casserole
+Wild boar curry
+Wild boar casserole
+Elk casserole
+Bison stew
+Bison casserole
+Kangaroo stew
+Kangaroo curry
+Kangaroo casserole
+Alligator stew
+Alligator curry
+Hare casserole
+Veal curry
+Veal casserole
+Ham stew
+Split pea casserole
+Barley stew
+Barley casserole
+Root vegetable casserole
+Winter vegetable casserole
+Tomato curry
+Zucchini stew
+Zucchini curry
+Jackfruit casserole
+Kale stew
+Kale casserole
+Leek stew
+Leek casserole
+Pepper stew
+Pepper casserole
+Corn stew
+Beef and mushroom stew
+Curry shrimp
+Cow foot stew
+Pigtail stew
+Saltfish stew
+Bean goulash
+Czech goulash
+Plov
+Lagman
+Beshbarmak
+Panchmel dal
+Dal palak
+Gobi masala
+Kaju curry
+Methi malai matar
+Chicken saagwala
+Black pork curry
+Cashew curry
+Beetroot curry
+Hinlay
+Pork menudo
+Bopis
+Dinengdeng
+Haemul tang
+Galbitang
+Dry pot
+Toltott kaposzta
+Stuffed cabbage
+Cabbage rolls
+Golabki
+Holubtsi
+Sarmale
+Begova corba
+Vepro knedlo zelo
+Rinderroulade
+Kartoffelgulasch
+Wildragout
+Hirschgulasch
+Azu
+Zrazy
+Brasato
+Coniglio in umido
+Ciuppin
+Burrida
+Acquacotta
+Genovese
+Timballo
+Vincisgrassi
+Lapin a la moutarde
+Poulet basquaise
+Petit sale aux lentilles
+Olla gitana
+Caldereta de langosta
+Arroz caldoso
+Etli kuru fasulye
+Karniyarik
+Turlu turlu
+Bamieh
+Yakhnit batata
+Shish barak
+Quzi
+Mesaqa'a
+Zilzil tibs
+Abunabun
+Romazava stew
+Curry duck
+Curry crab
+Mole amarillo
+Mole coloradito
+Manchamanteles
+Puerco en salsa verde
+Albondigas
+Caldo de albondigas
+Caldo de camaron
+Chilpachole
+Pescado a la veracruzana
+Jocon
+Hilachas
+Revolcado
+Sopa de caracol
+Mute santandereano
+Cuchuco
+Hervido
+Olluquito con charqui
+Picante de cuy
+Chairo
+Fricase pacenio
+Picana
+Escondidinho
+Chicken and rice
+Chicken pot pie
+Son of a gun stew
+Pork green chile
+Green chile chicken
+Navajo mutton stew
+Wild rice casserole
+Lasagna casserole
+Ravioli casserole
+Beef cobbler
+Steak casserole
+Unstuffed cabbage roll casserole
+Rice casserole
+Quinoa casserole
+Polenta casserole
+Biscuit casserole
+Shipwreck casserole
+Chili casserole
+Hamburger noodle casserole
+Goulash casserole
+Beef and rice casserole
+Pork chop casserole
+Chicken and biscuits
+Vegetable bake
+Fisherman's pie
+Steak and kidney pudding
+Beef in beer
+Beef in red wine
+Beef casserole with dumplings
+Gammon casserole
+Pork and cider casserole
+Chicken and cider casserole
+Game casserole
+Kidney casserole
+Pease pudding
+Cock a leekie
+Partan bree
+Ham hock stew
+Judd mat Gaardebounen
+Tafelspitz
+Gregada
+Bosanski lonac
+Tave kosi
+Fergese
+Mastava
+Kurutob
+Phaksha paa
+Jasha maru
+Shorshe ilish
+Sindhi curry
+Qorma-e-sabzi
+Chow mein casserole
+Beef cheek stew
+Ox cheek casserole
+Pork cheek stew
+Brisket stew
+Chuck stew
+Beef bourguignon pie
+Beef carbonnade
+Chicken marengo
+Chicken provencal
+Chicken normandy
+Chicken veronique
+Chicken a la king
+Chicken supreme
+Chicken fricasse
+Poulet au vinaigre
+Poulet vallee d'auge
+Canard aux navets
+Canard a l'orange stew
+Daube de canard
+Duck confit cassoulet
+Lamb daube
+Gigot de sept heures
+Boeuf mode
+Boeuf a la mode
+Boeuf a la ficelle
+Pot-au-feu de la mer
+Marmite dieppoise
+Choucroute de la mer
+Ttoro stew
+Elzekaria
+Ragout de mouton
+Ragout of veal
+Veal marengo
+Veal goulash
+Pollo alla romana
+Pollo in umido
+Agnello in umido
+Abbacchio alla cacciatora
+Coniglio alla ligure
+Coniglio all'ischitana
+Pasta e ceci
+Guazzetto
+Pesce all'acqua pazza
+Seppie con piselli
+Calamari in umido
+Polpo in umido
+Cozze alla marinara
+Ciambotta stew
+Tumbet
+Pollo al chilindron
+Cordero al chilindron
+Ternera guisada
+Carne guisada con patatas
+Estofado de cordero
+Guiso de ternera
+Guiso de pollo
+Guiso de garbanzos
+Fabes con almejas
+Lacon con grelos
+Michirones
+Conejo al salmorejo
+Rancho canario
+Sopa de picadillo
+Carne mechada cubana
+Ropa vieja canaria
+Pollo en salsa
+Albondigas en salsa
+Callos con garbanzos
+Mondongo stew
+Birria tatemada
+Estofado mexicano
+Ternera en salsa
+Entomatado
+Tatemado
+Huaxmole
+Chileatole
+Caldo de piedra
+Caldo de siete mares
+Siete mares
+Sopa de lima
+Puerco con verdolagas
+Chamorro
+Chilorio
+Carne en salsa roja
+Chicharron en salsa verde
+Bistec ranchero
+Bistec en salsa
+Pollo ranchero
+Frijol con puerco
+Chocolomo
+Escabeche oriental
+Pavo en relleno blanco
+Sopa de frijol
+Subanik
+Pulique
+Chirmol
+Tapado
+Rondon
+Run down soup
+Sopa de res
+Sopa de gallina
+Sancocho panameno
+Sancocho de pescado
+Mondongo antioqueno
+Sobrebarriga
+Posta negra
+Viudo de pescado
+Pisca andina
+Ajiaco de pollo
+Hervido de gallina
+Hervido de res
+Pisillo
+Guatita stew
+Caldo de bolas
+Caldo de manguera
+Locro de queso
+Sopa de quinoa
+Pesque
+Picante de pollo
+Picante de lengua
+Chairo pacenio
+Sajta de pollo
+Fricase boliviano
+Sopa de mani
+Cabrito con frijoles
+Cau cau de mariscos
+Parihuela stew
+Aji de pollo
+Aji de calabaza
+Adobo arequipeno
+Patasca
+Puca picante
+Cazuela de pollo
+Porotos con riendas stew
+Plateada
+Valdiviano
+Pastel de jaiba
+Chupe de jaiba
+Puchero uruguayo
+Tuco
+Estofado de pollo uruguayo
+Carne de olla
+So'o yosopy
+Vori vori
+Bori bori
+Pira caldo
+Feijoada vegana
+Vaca atolada stew
+Frango com quiabo
+Galinha caipira
+Frango ao molho pardo
+Buchada de bode
+Mocoto
+Quibebe
+Caldo verde stew
+Tacaca
+Pato no tucupi
+Manicoba
+Caldeirada amazonica
+Pepperpot Guyanese
+Metemgee stew
+Pom
+Pinda soup
+Pelau Trinidad
+Oil down Grenada
+Goat water stew
+Fungee and pepperpot
+Conch stew
+Conch chowder
+Bahamian stew fish
+Boil fish
+Stew conch
+Curry chana
+Curry aloo
+Curry channa and aloo
+Curry mango
+Curried mango
+Curry duck Trinidad
+Curry shrimp Trinidad
+Curry cascadura
+Bhagi
+Legim stew
+Bouyon bef
+Poul ak nwa
+Dominican sancocho
+Locrio
+Chivo picante
+Res guisada
+Fricase de conejo
+Fricase de cabro
+Pastelon
+Piñon
+Gandinga
+Mondongo puertorriqueno
+Sopa de mondongo puertorriqueña
+Carne mechada venezolana
+Asado de olla
+Pollo en salsa criolla
+Tasajo
+Ajiaco criollo
+Potaje de frijoles negros
+Bacalao a la criolla
+Enchilado de camarones
+Langosta enchilada
+Chilindron de chivo
+Fricase de guinea
+Caldosa
+Chicken mappas
+Duck roast curry
+Kerala duck curry
+Prawn moilee
+Chicken ishtu
+Vegetable stew Kerala
+Thalassery chicken curry
+Nadan beef curry
+Beef ularthiyathu
+Pork vindaloo Goan
+Sarapatel Goan
+Prawn balchao curry
+Kundapura koli saaru
+Kootu curry
+Kurma kuzhambu
+Chicken uppu kari
+Nattu kozhi kuzhambu
+Mutton kuzhambu
+Paruppu kuzhambu
+Vendakkai puli kuzhambu
+Kodi kura
+Chepala pulusu
+Royyala iguru
+Natu kodi pulusu
+Mamsam koora
+Dalcha curry
+Nihari gosht
+Aab gosht
+Nadru yakhni
+Chaman qaliya
+Aloo bukhara gosht
+Murgh korma
+Badami korma
+Kesari korma
+Afghani chicken curry
+Chicken lazeez
+Chicken angara
+Chicken patiala
+Chicken bharta
+Kozhi varutha curry
+Chicken roast Kerala
+Bengali chicken curry
+Murgir jhol
+Mangsher jhol
+Doi maach
+Shorshe maach
+Macher kalia
+Rui macher kalia
+Dalna
+Chhanar dalna
+Dhokar dalna
+Echorer dalna
+Masoor dal Bengali
+Odia dalma
+Dalma
+Besara
+Machha besara
+Mutton kassa
+Santula curry
+Chhena tarkari
+Assamese fish curry
+Masor tenga
+Duck with ash gourd
+Pork with bamboo shoot
+Axone pork
+Smoked pork curry
+Dohneiiong
+Bihari mutton curry
+Champaran mutton
+Aloo ka jhol
+Sindhi kadhi
+Sai bhaji stew
+Bhindi masala curry
+Undhiyu casserole
+Kolhapuri mutton
+Chicken Xacuti Goan
+Pork bafat
+Mangalorean pork bafat
+Coorg pandi curry
+Kodava chicken curry
+Chana kadala curry
+Green moong curry
+Cherupayar curry
+Vegetable kurma Kerala
+Rasam curry
+Mor curry
+Pulinkari
+Olan stew
+Avial stew
+Erissery stew
+Tamarind curry
+Mango curry
+Raw mango curry
+Pineapple curry
+Banana curry
+Raw banana curry
+Jackfruit seed curry
+Breadfruit curry
+Drumstick curry
+Bitter gourd curry
+Bottle gourd curry
+Ridge gourd curry
+Snake gourd curry
+Ash gourd curry
+Yam curry
+Colocasia curry
+Arbi curry
+Lotus stem curry
+Kamal kakdi
+Mushroom masala
+Mushroom matar
+Paneer do pyaza
+Paneer lababdar
+Paneer makhani
+Paneer kofta
+Malai paneer
+Corn palak
+Corn curry
+Peas curry
+Soya chunks curry
+Nutrela curry
+Black eyed pea curry
+Lobia curry
+Moth bean curry
+Horse gram curry
+Kulthi dal
+Onion curry
+Potato kurma
+Aloo kurma
+Kaddu ki sabzi
+Khatta meetha kaddu
+Lauki chana dal
+Tinda masala
+Karela masala
+Bhindi kadhi
+Aloo palak curry
+Methi aloo
+Gobhi matar
+Veg makhanwala
+Veg handi
+Veg Diwani handi
+Paneer pasanda
+Shahi kofta
+Kaeng tai pla stew
+Kaeng om
+Kaeng liang
+Kaeng jued
+Kaeng hung lay
+Gaeng massaman
+Kaeng khanun
+Kaeng no mai
+Kaeng hed
+Kaeng kua
+Kaeng kua sapparot
+Kaeng kati
+Kaeng pet ped yang
+Roast duck red curry
+Pineapple curry with mussels
+Kaeng som pla
+Tom khlong
+Jungle curry with pork
+Burmese fish curry
+Sibyan
+Pe hin ye
+Or lam stew
+Keng no mai
+Cambodian red curry
+Kari sach moan
+Samlor machu kreung
+Ga kho gung
+Lau thai
+Lau mam
+Canh chua
+Bo sot vang stew
+Malaysian beef curry
+Kari daging
+Kari kambing stew
+Kari ikan
+Kari ayam kapitan
+Daging masak hitam
+Masak lemak cili api
+Gulai daun ubi
+Kurma ayam
+Kurma daging
+Ayam pongteh stew
+Itik tim
+Kiam chye ark
+Ayam buah keluak
+Babi assam
+Kari lemak
+Kare ayam
+Kare kambing
+Gulai sapi
+Gulai tunjang
+Gulai cubadak
+Gulai paku
+Rendang jengkol
+Rawon daging
+Brongkos
+Sayur godog
+Sayur ketupat
+Opor ayam stew
+Tengkleng kambing
+Pindang
+Pindang patin
+Brenebon
+Garang asem
+Ayam rica rica
+Ayam woku
+Tinutuan
+Ikan kuah kuning
+Kuah asam
+Filipino beef stew
+Pork binagoongan
+Binagoongan
+Bicol express stew
+Kare kare oxtail
+Paklay
+Higado
+Callos filipino
+Lengua estofado
+Pata tim
+Humba stew
+Adobong pusit
+Pinakbet stew
+Lauya
+Sinampalukan
+Chicken binakol
+Linagpang
+Sinanglay
+Ginataang alimasag
+Afritadang baboy
+Chinese stew
+Red cooked chicken
+Braised lamb Chinese
+Lamb stew Chinese
+Taro and pork stew
+Kou rou
+Mei cai kou rou
+Beef with turnip stew
+Lo bak ngau naam
+Ngau naam
+Chu hou braised beef
+Braised pork knuckle
+Braised tofu
+Hot and sour stew
+Fish in chili oil
+Water boiled beef
+Xinjiang chicken stew
+Lamb pilaf stew
+Suan tang yu
+Sour soup fish
+Chongqing chicken pot
+Huangmen ji
+Yellow braised chicken
+Three cup duck
+Mushroom stew Chinese
+Korean curry
+Ottogi curry
+Jangjorim
+Dubu jorim
+Gamja jorim
+Kkongchi jorim
+Godeungeo jorim
+Eomuk tang
+Kongbiji jjigae
+Gochujang jjigae
+Kimchi jjigae with tuna
+Chamchi jjigae
+Altang
+Dak hanmari
+Japanese beef stew
+Tonjiru stew
+Satsuma jiru
+Hoto stew
+Nikomi
+Motsu nikomi
+Gyusuji nikomi
+Daikon nimono
+Kabocha nimono
+Sabanomisoni
+Saba misoni
+Buri daikon
+Karei nitsuke
+Nizakana
+Japanese chicken curry
+Seafood curry Japanese
+Yokosuka navy curry
+Hokkaido soup curry stew
+Beef hayashi
+Cream stew Japanese
+Kiritanpo
+Ishikari nabe stew
+Unagi nabe
+Anko nabe
+Fugu nabe
+Kaki nabe
+Tara chiri
+Yudofu
+Tonyu nabe
+Tomato nabe
+Kimchi nabe stew
+Gyoza nabe
+Tsukune nabe
+Shio chanko
+Miso chanko
 
 [drop]
 # Not a stew, curry or casserole: two sauces, an encyclopaedia article, a cuisine, stuffed vegetables, mashed
@@ -776,7 +1671,6 @@ Dolma
 Kuru dolma
 rice-stuffed artichoke
 Stuffed squash
-Stoemp
 Potthucke
 Mezhukkupuratti
 ilish macher paturi

@@ -147,6 +147,7 @@ awl
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 hammer|hammers|claw hammer|hamer|hammar|carpenters hammer|framing hammer
 screwdriver|screw driver|screwdrivers|flathead|flat head|flathead screwdriver|flat head screwdriver|phillips|phillips screwdriver|phillips head|phillips head screwdriver|philips screwdriver|screwdriver set|slotted screwdriver|cross head screwdriver|skrewdriver
@@ -214,7 +215,7 @@ plumb bob|plumb line|plumb|plummet
 caulk gun|caulking gun|sealant gun|silicone gun|mastic gun
 putty knife|filling knife|spackle knife|taping knife|drywall knife|joint knife
 pipe cutter|tube cutter|tubing cutter
-tile cutter|tile saw|wet saw|tile nippers
+tile cutter|tile saw|wet saw
 grinder|grinding wheel|disc grinder
 router|wood router|plunge router|router table
 planer|electric planer|thickness planer|thicknesser
@@ -309,7 +310,7 @@ Washer|washers
 Rivet|rivets|rivet gun|pop rivet gun|riveter|pop riveter
 Staples|staple|tacks|thumbtacks|brad nails
 Glue|wood glue|super glue|superglue|epoxy|adhesive|gorilla glue|pva glue|elmers glue
-Wall anchor|drywall anchor|wall plug|rawl plug|rawlplug|anchors
+Wall anchor|drywall anchor|wall plug|rawl plug|rawlplug
 Pencil|carpenters pencil|carpenter pencil|marking pencil
 Marker|sharpie|paint marker|marking pen
 Chalk|carpenters chalk
@@ -360,7 +361,7 @@ Speed handle|speed brace
 Ratcheting screwdriver|ratchet screwdriver|yankee screwdriver|push screwdriver
 Electric screwdriver|power screwdriver|cordless screwdriver|screw gun|drywall screw gun
 Offset screwdriver|stubby screwdriver|stubby
-Bit driver|bit holder|bit set|screwdriver bits
+Bit driver|bit holder|bit set
 # ---- measuring and marking
 Folding ruler|carpenters rule|zigzag rule
 Measuring wheel|surveyors wheel|trundle wheel
@@ -628,6 +629,1104 @@ Hand bellows|fireplace bellows
 Lighter|matches|fire starter|flint and steel|ferro rod
 Wheel and axle
 Angle gauge|inclinometer|digital angle finder
+planishing hammer
+cross peen hammer
+straight peen hammer
+soft face mallet
+carving mallet
+rawhide mallet
+blacksmith hammer
+power hammer
+trip hammer
+drywall hammer
+welding hammer|chipping hammer
+mechanics hammer
+geologist hammer
+stone mason hammer
+bushing hammer
+pozidriv screwdriver
+impact screwdriver
+screwdriver bit|screwdriver bits
+hex key|allen wrench
+ratcheting wrench
+crowfoot wrench
+chain wrench
+cross wrench
+hydrant wrench
+die stock
+ratchet
+deep socket
+impact socket
+universal joint
+torque screwdriver
+lineman pliers
+end cutting nippers
+snap ring pliers|circlip pliers
+hose clamp pliers
+bent nose pliers
+flat nose pliers
+duckbill pliers
+quick clamp
+corner clamp
+band clamp
+toggle clamp
+hand screw clamp
+machinists vise
+drill press vise
+woodworking vise
+corded drill
+right angle drill
+gimlet
+twist drill
+masonry bit
+step bit
+paddle bit
+mag drill|magnetic drill
+flush cut saw
+buck saw
+frame saw
+folding saw
+cold saw
+abrasive saw
+sliding miter saw
+flooring saw
+scroll saw blade
+saw blade
+diamond blade
+jointer plane
+rabbet plane
+shoulder plane
+plow plane
+moulding plane
+scrub plane
+bench chisel
+paring chisel
+firmer chisel
+masonry chisel
+wood carving tools
+v tool
+skew chisel
+roughing gouge
+bowl gouge
+parting tool
+lathe tool
+chip carving knife
+box cutter
+snap off knife
+linoleum knife
+hook blade
+razor blade
+mud pan
+corner trowel
+margin trowel
+bricklaying trowel
+power trowel
+darby
+groover
+jointer tool
+mortar mixer
+brick tongs
+mason line
+post level
+laser distance meter
+tape rule
+speed square
+digital angle gauge
+trammel points
+digital calipers
+thread gauge
+radius gauge
+height gauge
+bore gauge
+torque gauge
+gauge
+pin punch
+transfer punch
+letter punches
+gasket punch
+eyelet setter
+hog ring pliers
+staple hammer
+hammer tacker
+upholstery stapler
+pneumatic stapler
+roofing nailer
+palm nailer
+nail bar
+pry bar set
+demolition bar
+digging bar
+tile nipper|tile nippers
+tile scribe
+tile float
+tile leveling system
+tile breaker
+glass suction lifter
+caulking tool
+oil filter pliers
+funnel set
+fluid extractor
+brake bleeder
+valve spring compressor
+piston ring compressor
+harmonic balancer puller
+gear puller
+bearing puller
+slide hammer
+body hammer
+dolly block
+panel beater
+air hammer
+air ratchet
+angle grinder
+cut off tool
+belt grinder
+polisher
+buffer
+detail sander
+drum sander
+spindle sander
+emery board
+flap disc
+cutting disc
+diamond plate
+file card
+mill file
+half round file
+round file
+chainsaw file
+rifler
+trim router
+router bit
+dado blade
+tenoner
+dovetail jig
+bench plane
+workmate
+clamp rack
+featherboard
+push stick
+miter gauge
+taper jig
+sawbuck
+chopping block
+broad axe
+double bit axe
+transplanting spade
+border spade
+bypass pruners
+pole pruner saw
+tree pruner
+thatch rake
+bow rake
+landscape rake
+garden kneeler
+hose reel
+soaker hose
+reel mower
+leaf vacuum
+chainsaw mill
+roof rake
+auger drill
+trenching shovel
+drain spade
+square shovel
+round point shovel
+coal shovel
+grain scoop
+dirt rake
+tamping bar
+jumping jack
+sod cutter
+stump grinder
+forklift
+hi lift jack
+transmission jack
+car jack
+tire changer
+wheel balancer
+valve core tool
+spoke wrench
+chain whip
+cassette tool
+bottom bracket tool
+pedal wrench
+floor pump
+hand pump
+inflator
+compressor hose
+shop light
+torch
+lamp
+step stool
+platform ladder
+multipurpose ladder
+work platform
+tool cabinet
+toolbox
+pegboard
+magnetic tool holder
+parts tray
+flux pen
+hot air rework station
+logic analyzer
+function generator
+power supply
+megger|insulation tester
+outlet tester
+non contact voltage tester
+wire crimper
+cable crimper
+fish stick
+knockout punch
+pipe reamer
+pipe threading die
+hacksaw blade
+plumbers torch
+oxyacetylene torch
+stick welder
+spot welder
+welding clamp
+welding gloves
+slag hammer
+faucet key
+seat wrench
+pipe dope
+plumbers putty
+hose clamp
+zip tie gun
+staple gun tacker
+glue stick
+hot glue gun
+caulk
+putty
+spackle
+joint compound
+multi tool
+bushcraft knife
+fillet knife
+chef knife
+bread knife
+paring knife
+boning knife
+santoku
+oyster knife
+cheese knife
+mandoline
+melon baller
+apple corer
+pastry brush
+pastry cutter
+cookie cutter
+piping bag
+kitchen tongs
+slotted spoon
+potato masher
+ice cream scoop
+meat thermometer
+kitchen scale
+timer
+baster
+salad spinner
+egg slicer
+cherry pitter
+can crusher
+nut pick
+lobster cracker
+jar opener
+ricer
+food mill
+spiralizer
+pizza peel
+grill brush
+grill tongs
+basting brush
+mixing bowl
+blender
+food processor
+mixer
+hand mixer
+stand mixer
+sewing machine
+serger
+embroidery hoop
+tailors chalk
+needle threader
+pin cushion
+yarn swift
+ball winder
+carder
+weaving shuttle
+heddle
+tapestry needle
+leather awl
+edge beveler
+skiving knife
+swivel knife
+stamping tool
+burnisher
+engraving tool
+graver
+etching needle
+burin
+brayer roller
+linocut tools
+pottery tools
+loop tool
+rib tool
+kiln
+clay extruder
+glass grinder
+grozing pliers
+running pliers
+jewelers saw
+ring mandrel
+ring sizer
+bench pin
+draw plate
+doming block
+dapping punch
+flex shaft
+paint brush
+artist brush
+fan brush
+palette
+mahl stick
+roller frame
+roller cover
+paint grid
+texture sprayer
+airless sprayer
+caulk smoothing tool
+smoothing brush
+wallpaper scorer
+utility blade
+key duplicator
+lock pick
+tension wrench
+bump key
+key cutter
+slim jim
+glass breaker
+seatbelt cutter
+fire extinguisher
+first aid kit
+otoscope
+ophthalmoscope
+tongue depressor
+clamp forceps
+needle holder
+bone chisel
+surgical drill
+curette
+dental scaler
+microscope
+telescope
+spectroscope
+centrifuge
+pipette pump
+burette
+graduated cylinder
+beaker
+flask
+spatula scoop
+lab scale
+hot plate
+petri dish
+test tube
+calculator
+slide rule
+french curve
+drafting table
+drafting compass
+technical pen
+eraser
+pencil eraser
+scale ruler
+clipboard
+paper clip
+binder clip
+laminator
+shredder
+tape dispenser
+letter opener
+rubber stamp
+fountain pen
+quill
+chisel tip marker
+whiteboard marker
+crayon
+oar
+paddle
+anchor|anchors
+fishing net
+fish hook
+spear gun
+harpoon
+lasso
+snare
+trap
+net
+fly swatter
+rat trap
+mouse trap
+hoof pick
+curry comb
+horse brush
+hoof knife
+hoof nippers
+farrier rasp
+dehorner
+ear tag applicator
+hay knife
+hay baler
+sprayer tank
+milking machine
+butter churn
+cheese press
+grain mill
+hand mill
+coffee grinder
+pepper mill
+spoon carving knife
+crook knife
+shave horse
+bark spud
+peeling iron
+cant dog
+pulp hook
+log dog
+timber carrier
+hand adze
+foot adze
+bench holdfast
+marking wheel
+sloyd knife
+crampons
+belay device
+ascender
+descender
+nut tool
+chalk bag
+headtorch
+trekking pole
+avalanche shovel
+tent stake
+magnesium block
+camp saw
+entrenching shovel
+paracord
+water filter
+GPS
+emergency whistle
+signal mirror
+pry axe
+k tool
+hydraulic spreader
+hydraulic cutter
+rescue saw
+door ram
+hook and ladder
+fire hose
+pike pole hook
+pickaroon
+hacksaw frame
+junior hacksaw
+bow sander
+hose nozzle
+hose splitter
+rain gauge
+soil tester
+pH meter
+light meter
+anemometer
+barometer
+hygrometer
+stopwatch
+wood splitter
+shop press
+sheet metal shears
+throatless shears
+bench shears
+power shears
+nibbler tool
+shaper
+surface grinder
+tool grinder
+band saw
+3d printer
+laser cutter
+laser engraver
+vinyl cutter
+water jet cutter
+sewing awl
+cobblers hammer
+heel nail
+bootjack
+shoe stretcher
+glazier points
+glazing tool
+point driver
+window scraper
+squeegee blade
+window washer
+pole squeegee
+toilet brush
+bottle brush
+grout brush
+lint roller
+carpet cleaner
+steam cleaner
+floor buffer
+floor polisher
+trash grabber|reacher grabber
+pooper scooper
+icebreaker
+recovery strap
+snatch block
+brass hammer
+copper mallet
+tinners hammer
+riveting hammer
+chasing hammer
+warrington hammer
+shingling hatchet
+drywall axe
+hudson bay axe
+carpenters axe
+cutter mattock
+mcleod tool
+fire rake
+council rake
+broadfork
+spading fork
+bale spear
+transplanting trowel
+soil knife
+garden knife
+anvil pruners
+topiary shears
+grass whip
+kama
+corn knife
+parang
+kukri
+golok
+fiskars axe
+shrub rake
+lawn scarifier
+dethatcher
+dandelion digger
+fork weeder
+cape cod weeder
+flower snips
+harvest knife
+fruit picker
+apple picker
+pole fruit picker
+leaf grabber
+garden cart
+yard cart
+lawn tractor
+zero turn mower
+robotic mower
+flail mower
+tree spade
+wire tensioner
+t post driver
+post puller
+lever hoist
+cherry picker
+bucket truck
+scissor lift
+boom lift
+telehandler
+skid steer
+backhoe
+excavator
+bulldozer
+mini excavator
+trencher
+roller compactor
+concrete edger
+concrete groover
+mag float
+fresno trowel
+concrete rake
+brick set
+plugging chisel
+point chisel
+claw chisel
+tooth chisel
+pitching tool
+stone splitter
+feather and wedges
+plug and feathers
+stone axe hammer
+scutch hammer
+gin pole
+straight grinder
+bench sander
+sheet sander
+finishing sander
+edge sander
+floor sander
+oscillating spindle sander
+cup brush
+water stone
+diamond stone
+honing guide
+leather strop
+slipstone
+axe stone
+puck sharpener
+chainsaw sharpener
+saw set
+saw vise
+saw file
+triangle file
+flat file
+warding file
+riffler file
+cabinet rasp
+farriers rasp
+four in hand
+hand rasp
+scraper plane
+spokeshave plane
+fore plane
+try plane
+low angle plane
+bullnose plane
+combination plane
+compass plane
+chisel plane
+toothing plane
+fillister plane
+dado plane
+tongue and groove plane
+beading plane
+hollows and rounds
+power planer
+spindle moulder
+shaper cutter
+hollow chisel mortiser
+box joint jig
+tenoning jig
+gents saw
+flooring nailer
+kataba
+kugihiki
+pruning handsaw
+worm drive saw
+sidewinder saw
+demo saw
+ring saw
+wall chaser
+bandsaw mill
+cabinet saw
+contractor saw
+jobsite saw
+hybrid table saw
+beam saw
+veneer press
+hide glue pot
+glue pot
+glue brush
+glue roller
+glue spreader
+clamp pads
+parallel clamp
+web clamp
+strap clamp
+edge clamp
+cam clamp
+kant twist clamp
+locking c clamp
+deep throat clamp
+miter clamp
+picture frame clamp
+hold down clamp
+planing stop
+leg vise
+face vise
+tail vise
+wagon vise
+moxon vise
+twin screw vise
+chain vise
+pin vise
+hand vise
+ring clamp
+jewelers clamp
+fly press
+bearing press
+c frame press
+rivnut tool
+rivet setter
+bucking bar
+clecos
+cleco pliers
+dimpling tool
+countersink cage
+hand reamer
+taper reamer
+thread chaser
+thread file
+thread repair kit
+helicoil
+stud extractor
+nut splitter
+air impact wrench
+cordless impact wrench
+air drill
+air chisel
+air sander
+air grinder
+air stapler
+air nailer
+siding nailer
+coil nailer
+automatic center punch
+drift punch
+taper punch
+hollow punch
+belt punch
+ticket punch
+snap setter
+hand press
+setting tool
+powder actuated tool
+hilti gun
+ramset
+stud gun
+concrete nailer
+needle scaler
+scaler
+rust remover
+wire brush wheel
+caulk remover
+sponge float
+rubber float
+tile sponge
+tile wedge
+tile cutter wheel
+tile drill bit
+glass drill bit
+brad point bit
+plug cutter
+flat bit
+spur bit
+cobalt bit
+titanium bit
+self feed bit
+installer bit
+hole saw kit
+annular cutter
+core bit
+tile hole saw
+push drill
+birdcage awl
+square awl
+cutting gauge
+panel gauge
+t bevel
+engineers square
+double square
+drywall square
+miter square
+bevel protractor
+digital level
+box level
+post level tool
+rotary laser
+cross line laser
+transit level
+leveling rod
+range pole
+surveyors chain
+gunters chain
+surveyors tape
+pocket tape
+sewing tape
+machinists rule
+dial caliper
+outside micrometer
+depth micrometer
+telescoping gauge
+small hole gauge
+plug gauge
+ring gauge
+go no go gauge
+wire gauge
+sheet metal gauge
+tread depth gauge
+spark plug gauge
+compression tester
+vacuum gauge
+fuel pressure gauge
+manifold gauge
+refrigerant gauge
+leak detector
+smoke machine
+mechanics stethoscope
+dwell meter
+hydrometer
+refractometer
+coolant tester
+antifreeze tester
+radiator pressure tester
+brake caliper tool
+brake spoon
+brake spring pliers
+drum brake tool
+caliper piston tool
+oil filter socket
+o2 sensor socket
+axle nut socket
+four way lug wrench
+torque stick
+flex head ratchet
+stubby ratchet
+ratcheting box wrench
+flare wrench
+strap pipe wrench
+spline wrench
+spoke key
+truing stand
+headset press
+crank puller
+derailleur hanger tool
+bike stand
+patch kit
+bleed kit
+pliers wrench
+flush cutters
+end nippers
+electricians pliers
+wire stripping pliers
+coax crimper
+rj45 crimper
+tone generator
+toner probe
+fish rod
+cable lubricant
+hickey
+conduit reamer
+cable ripper
+electrical box punch
+voltage detector
+continuity tester
+gfci tester
+breaker finder
+earth tester
+power meter
+watt meter
+lcr meter
+signal generator
+spectrum analyzer
+frequency counter
+flux brush
+reflow oven
+wire wrap tool
+ic extractor
+chip puller
+pcb holder
+esd wrist strap
+anti static mat
+pry pick
+opening pick
+suction handle
+pentalobe screwdriver
+tri wing screwdriver
+security bit
+watchmakers screwdriver
+watch case opener
+caseback wrench
+spring bar tool
+watchmakers loupe
+headband magnifier
+magnifying lamp
+inspection mirror
+telescoping mirror
+pickup tool
+grabber tool
+reacher
+mechanical fingers
+claw pickup
+flexible grabber
+snake camera
+trouble light
+penlight
+utility light
+drum auger
+sink auger
+power auger
+hydro jetter
+drain cleaner
+force cup
+flange plunger
+cup plunger
+pipe wrench set
+pvc cutter
+pipe saw
+pex cutter
+pex expander
+propress tool
+press fitting tool
+compression sleeve puller
+deburring pen
+pipe deburrer
+plumbers solder
+sparker
+flint striker
+gas torch
+mapp torch
+oxy fuel torch
+welding torch
+flux core welder
+gas welder
+auto darkening helmet
+welding goggles
+welding magnet
+welding pliers
+mig pliers
+soapstone
+soapstone marker
+scribe tool
+carbide scribe
+metal scribe
+punch set
+letter stamps
+number stamps
+metal stamps
+leather stamps
+box and pan brake
+finger brake
+hand seamer
+sheet metal seamer
+duct crimper
+duct stapler
+offset snips
+compound snips
+hand shears
+shrinker stretcher
+bead roller
+slapper
+body file
+spoon dolly
+hammer and dolly
+paintless dent repair tool
+stud welder
+glue puller
+suction dent puller
+body filler spreader
+bondo spreader
+squeegee spreader
+tack cloth
+masking paper
+paint stick
+paint shaker
+paint strainer
+paint pail
+paint bucket
+roller extension pole
+trim brush
+angle brush
+flat brush
+foam brush
+chip brush
+stain brush
+stencil brush
+hvlp sprayer
+detail gun
+touch up gun
+pressure pot
+paint booth
+sausage gun
+glazing gun
+adhesive gun
+hot melt gun
+glue syringe
+epoxy gun
+spatula knife
+mud knife
+corner tool
+inside corner tool
+outside corner tool
+drywall trowel
+banjo taper
+drywall taper
+automatic taper
+bazooka taper
+flat box
+corner roller
+drywall stilts
+drywall rasp
+drywall router
+rotozip
+spiral saw
+drywall screwdriver
+collated screw gun
+deck screw gun
+torque driver
+impact driver bit
+nut setter
+magnetic nut driver
+mechanics tool set
+tool roll
+nail apron
+knee pads
+face shield
+gas mask
+cut resistant gloves
+nitrile gloves
+rubber gloves
+welding apron
+fall arrest harness
+lanyard
+self retracting lifeline
+reflective vest
+lockout tag
+lockout hasp
+padlock
+wire rope
+sling
+lifting sling
+chain sling
+spreader bar
+lifting clamp
+beam clamp
+beam trolley
+gantry crane
+jib crane
+overhead crane
+crane
+tower crane
+mobile crane
+derrick
+boat winch
+electric winch
+cable winch
+pulley block
+snatch block pulley
+rope pulley
+rope grab
+prusik
+figure eight
+quickdraw
+belay plate
+grigri
+nut key
+piton hammer
+bolt hanger
+etrier
+aider
+fifi hook
+daisy chain
+jumar
+chalk brush
+brush stick
 
 [drop]
 # Data rows that are the same tool as another answer: dropped so that their names (spellings under [add])

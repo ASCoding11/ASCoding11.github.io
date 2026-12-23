@@ -1,5 +1,5 @@
 /*
- * Driftfall: the Locker's extras. HIDDEN (captains only for now, like the Locker itself).
+ * Battle Royale: the Locker's extras. HIDDEN (captains only for now, like the Locker itself).
  *
  * index.html fetches this file only when something needs it: the Locker is on for this player (lockerOn: a captain's
  * account, LOCKER_PUBLIC or the test address), or another player arrives wearing an extra (`lx` in their node). Players
@@ -13,7 +13,7 @@
  *   botLx(i)            what a practice bot wears while the Locker is on (so every item can be seen in a match)
  *
  * What someone wears is one short string (index.html's lxOf): a letter per slot and the item's number, 'g12t3w5b2'.
- * The numbers are the `no` of Driftfall's items in ../cosmetics.js (GAME_ITEMS, game 'drop-zone'), which also holds their
+ * The numbers are the `no` of Battle Royale's items in ../cosmetics.js (GAME_ITEMS, game 'drop-zone'), which also holds their
  * names and descriptions; the lists below are in number order and say what each LOOKS like. A number this file does not
  * know draws the standard look, so an older copy copes with newer items. Never reorder a list: add new ones at the end,
  * and add the item with the same number to cosmetics.js.
@@ -825,9 +825,10 @@ function emote(e,u,pf,m,now){
 // you: start your chosen emote, and stop it when you move, jump, shoot or it ends
 let emoteBtn=null;
 function canEmote(){const p=G.player;return G.lockerOn()&&G.canLook()&&p.alive&&p.onGround&&p.st==='ground'&&Math.hypot(p.vel.x,p.vel.z)<1}
-function startEmote(){if(!canEmote())return;const n=myEmote(),o=worn();o.e=n;G.setLxNet(str(o));G.player.lxEA=performance.now();G.player.lxEN=n}
+function startEmote(){if(!canEmote())return;const n=myEmote(),o=worn();if(!n)return;o.e=n;G.setLxNet(str(o));G.player.lxEA=performance.now();G.player.lxEN=n}
 function stopEmote(){const o=worn();if(!o.e)return;delete o.e;G.setLxNet(str(o))}
-const myEmote=()=>{const n=+G.store.get('em','1')|0;return n>=1&&n<=EMOTE_NAMES.length?n:1};
+// your emote (the first one until you pick); while the shop is open, one you have won, or 0 when you have none
+const myEmote=()=>{let n=+G.store.get('em','1')|0;if(!(n>=1&&n<=EMOTE_NAMES.length))n=1;if(G.ownsLx('e',n))return n;for(n=1;n<=EMOTE_NAMES.length;n++)if(G.ownsLx('e',n))return n;return 0};
 // The emote's key (wave four): J, or what the player set for Emote in Controls (G.isEmoteKey). It was T, but in a party
 // frame gamechat.js takes T for chat first, so it never reached here. (An older page without isEmoteKey keeps T.)
 const isEmoteKey=c=>G.isEmoteKey?G.isEmoteKey(c):c==='KeyT'&&!G.kbUsed('KeyT');
@@ -943,8 +944,8 @@ function buildMenu(){
   setTab('outfits');
 }
 function pick(id,n){if(!G.lockerOn())return;if(id==='e'){G.store.set('em',String(n||1));stageA=performance.now();mark();return}const o=worn();delete o.e;if(n)o[id]=n;else delete o[id];if(id==='v')stageA=performance.now();G.setLx(str(o));mark()}
-function nameOf(id){const o=worn();o.e=myEmote();const n=o[id];return n?SLOT[id][n-1]:id==='o'?'Crowbar':id==='w'?'No skin':id==='t'?'No trail':id==='b'?'Plywood':id==='p'?'The outfit\'s own':id==='v'?'No victory pose':'Standard glider'}
-function mark(){if(!built)return;const o=worn();o.e=myEmote();for(const id in cards)cards[id].forEach((b,n)=>b.setAttribute('aria-pressed',(o[id]||0)===n?'true':'false'));
+function nameOf(id){const o=worn();o.e=myEmote();const n=o[id];return n?SLOT[id][n-1]:id==='e'?'No emote':id==='o'?'Crowbar':id==='w'?'No skin':id==='t'?'No trail':id==='b'?'Plywood':id==='p'?'The outfit\'s own':id==='v'?'No victory pose':'Standard glider'}
+function mark(){if(!built)return;const o=worn();o.e=myEmote();for(const id in cards)cards[id].forEach((b,n)=>{b.hidden=!G.ownsLx(id,n);b.setAttribute('aria-pressed',(o[id]||0)===n?'true':'false')});
   if(tab!=='outfits')G.$('lkName').textContent=nameOf(tab)+(tab==='e'&&!G.touchUI&&emoteKeyName()?'  ['+emoteKeyName()+']':'')}
 function setTab(id){tab=id;const sec=G.Locker.sec;
   for(const b of sec.querySelectorAll('.lk-tabs button')){b.setAttribute('aria-pressed',b.dataset.tab===id?'true':'false');if(b.dataset.tab===id&&sec.offsetParent!==null){const bar=b.parentNode;if(b.offsetLeft<bar.scrollLeft||b.offsetLeft+b.offsetWidth>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=b.offsetLeft-12}}

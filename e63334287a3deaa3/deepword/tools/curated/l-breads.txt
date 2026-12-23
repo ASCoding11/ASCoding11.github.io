@@ -151,6 +151,7 @@ simit
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for the everyday breads
 white bread|white sandwich bread|white toast bread|plain white|white sliced|sliced white|toastie loaf|sandwich loaf|white bred|loaf of bread|bread loaf|country white|amish white bread|weissbrot|pan blanco|pain blanc|toastbrot|sliced loaf
 sourdough|san francisco sourdough|sourdough loaf|sourdoh|sourdough boule|levain|sour dough loaf|sourdough toast|sourdo|sowerdough
@@ -185,7 +186,7 @@ toast|toasts|buttered toast
 scone|scones|cheese scone|fruit scone|plain scone|skone
 brown bread|brown loaf|brown sliced|hovis|brown toast
 potato bread|potato loaf|martins potato bread|kartoffelbrot
-hawaiian roll|sweet rolls|hawaiian sweet rolls|hawaiian sweet bread|kings hawaiian rolls|hawaiian buns|hawiian rolls|hawaiian sweet roll
+hawaiian roll|hawaiian sweet rolls|hawaiian sweet bread|kings hawaiian rolls|hawaiian buns|hawiian rolls|hawaiian sweet roll
 cinnamon roll|cinnamon rolls|cinnamon buns|cinnabon|cinnamon scroll|sticky bun|sticky buns|kanelbulle|kanelbullar|cinamon roll|cinnamon role|cinnamon swirl bun
 monkey bread|pull apart bread|pull apart|bubble bread|monkey bred
 zucchini bread|courgette bread|courgette loaf|zuchini bread|zucchini loaf
@@ -407,6 +408,804 @@ Mbeju
 Pan de jamón|ham bread|venezuelan ham bread
 Torta frita|tortas fritas
 Medianoche bread|pan de medianoche|pan suave
+Seven grain bread
+Twelve grain bread
+Cracked wheat bread
+Wheat berry bread
+Sourdough baguette
+Farmhouse bread
+Artisan bread
+Toast bread
+Danish loaf
+Bloomer loaf
+Coburg loaf
+Plait loaf
+Teacake bread
+Buttery rowie|rowie|butterie
+Scottish morning roll
+Softie
+Huffkin
+Kentish huffkin
+Manchet
+Cottage bread
+Bridge roll
+Finger roll
+Brown and serve roll
+Clover leaf roll
+Knot roll
+Sweet roll|sweet rolls
+Checkerboard bread
+Tandoori kulcha
+Ragi roti
+Nachni bhakri
+Pav bread
+Brun pav
+Yufka
+Gozleme bread
+Tandir ekmek
+Kete
+Tonir hats
+Tandoor bread
+Non
+Pakistani naan
+Lavash crackers
+Greek pita
+Ka'ak bread
+Lahoh bread
+Malooga
+Khamir
+Rgag
+Muufo
+Mkate wa sinia
+Mkate wa ufuta
+Kenyan chapati
+Ugandan chapati
+Pan de agua bread
+Pan de manteca
+Pan de leche
+Pan de huevo
+Pan de sal bread
+Pan integral
+Pan de molde
+Pan rustico
+Pan gallego
+Pan payes
+Pan de pueblo
+Pan de horno
+Pan de campo
+Pan de pascua
+Pan de yema
+Pan francés
+Pan de maíz
+Pan de elote
+Pan de anis
+Pan de mais
+Pan sobado
+Pan de piso
+Pan bimbo
+Bimbo bread
+Birote salado
+Bolillo roll
+Telera roll
+Cemita roll
+Cuernito
+Pan de cemita
+Pan de feria
+Pan de pulque
+Pan de nata
+Pan de rosca
+Chipa guazu
+Chipa so'o
+Chipa almidón
+Pan de arroz
+Pan de tapioca
+Beiju
+Pão de forma
+Pão de queijo mineiro
+Pão sovado
+Pão caseiro
+Pão de batata
+Pão de milho
+Pão de centeio
+Pão de leite
+Pão australiano
+Pão sírio
+Pão de Deus
+Pão de Mafra
+Pão de Rio Maior
+Regueifa
+Carcaça
+Bola de Mafra
+Pão de trigo
+Pão de água
+Pão de Natal
+Pan d'Ou
+Pa amb tomaquet
+Coca de recapte
+Llonguet
+Mollete bread
+Molletes
+Pan de Alfacar
+Pan de Valladolid
+Lechuguino
+Fabiola bread
+Barra de pan
+Pistola bread
+Viena bread
+Chapata
+Baguette viennoise
+Parisienne
+Pain rustique
+Pain de son
+Pain brioche
+Pain paysan
+Pain au lait bread
+Pain tradition
+Pain de Beaucaire
+Pain de Lodève
+Pain bagnat
+Fouace
+Fouee
+Pompe a l'huile
+Gibassier
+Brioche de Nanterre
+Brioche tressée
+Brioche vendéenne
+Pain d'Aix
+Pain de Provence
+Tourte de seigle
+Craquelin bread
+Cramique
+Craquelin belge
+Pistolet|pistolets
+Sandwich mou
+Kramiek
+Suikerbrood
+Volkorenbrood
+Roggebrood
+Krentenbrood
+Krentenbol
+Kadetje
+Bruinbrood
+Witbrood
+Tijgerbrood
+Duivekater
+Ontbijtkoek
+Fries suikerbrood
+# (merged into pistolet)
+Mastel
+Sandwich belge
+Brioche belge
+Laugenstange
+Weggli
+Bürli
+Pfünderli
+Tessinerbrot
+Zopfbrot
+Mohnzopf
+Osterzopf
+Rosinenstuten
+Stuten
+Krentenwegge
+Weckmann
+Stutenkerl
+Dinkelbrot
+Weizenmischbrot
+Sauerteigbrot
+Graubrot
+Kastenbrot
+Weißbrot
+Bauernlaib
+Fladenbrot
+Schüttelbrot
+Paarl
+Vinschgerl
+Kornspitz
+Salzstangerl
+Handsemmel
+Mohnflesserl
+Kipferl bread
+Briochekipferl
+Waldviertler
+Kärntner Reindling
+Reinling
+Somun bread
+Česnica
+Pinca
+Kruh
+Proja bread
+Hlib
+Hlyab
+Pitka
+Tutmanik
+Pogacha bread
+Kozunak
+Pâine
+Mălai
+Turtă
+Colac
+Bulka
+Baton bread
+Batone
+Chleb
+Chleb żytni
+Bułka
+Kajzerka
+Bułka paryska
+Chałka
+Rogal
+Obwarzanek krakowski
+Podpłomyk
+Proziaki
+Podplomyki
+Žitný chléb
+Veka
+Zsemle
+Fehér kenyér
+Rozskenyér
+Házi kenyér
+Bejgli bread
+Pogácsa bread
+Hapankorppu
+Limppu
+Saaristolaisleipä
+Rieska bread
+Kakko
+Näkkileipä
+Kavring
+Vörtbröd
+Rågbröd
+Kardemummabröd
+Skorpor
+Rugbrød
+Franskbrød
+Rundstykke
+Birkes
+Kuvertbrød
+Grovbrød
+Flatbrød
+Lomper
+Polarbrød
+Hverabrauð
+Flatkaka
+Treacle bread
+Brown soda bread
+White soda bread
+Guinness bread
+Blaa
+Waterford blaa
+Bap roll
+Scuffler
+Oatcakes
+Staffordshire oatcake
+Derbyshire oatcake
+Welsh bara brith
+Bara planc
+Cornish splits
+Devonshire split
+Sally Lunn bun
+Hot cross bread
+Fig bread
+Apricot bread
+Prune bread
+Pecan bread
+Hazelnut bread
+Chestnut bread
+Sweet potato bread
+Pumpkin rolls
+Carrot rolls
+Beet bread
+Spinach bread
+Pesto bread
+Garlic and herb bread
+Cheese and herb bread
+Parmesan bread
+Bacon bread
+Cheese pull apart bread
+Bubble loaf
+Sweet bread rolls
+Focaccia roll
+New England hot dog bun
+Torpedo roll
+Italian roll
+Steak roll
+Club roll
+Deli roll
+Rye roll
+Pumpernickel roll
+Marble rye bread
+Corn rye
+Swedish rye
+Lithuanian rye
+Latvian rye
+Estonian rye
+Rupjmaize
+Saldskābmaize
+Leib
+Juoda duona
+Darnitsky
+Rizhsky
+Karelian bread
+Bulochka
+Ploshka
+Khala
+Shmura matzo
+Kubbanah
+Challah roll
+Round challah
+Bialy roll
+Onion board
+Pletzl
+Bulkie
+Pumpernickel bagel
+Salt bagel
+Water bagel
+Egg bagel
+Egg twist
+Taiwanese bread
+Hong Kong milk bread
+Shokupan loaf
+Cornet
+Pain de mie japonais
+Huajuan bread
+Flower roll
+Silver thread roll
+Roujiamo bun
+Bing
+Jianbing
+Naan bing
+Guokui
+Nang
+Xinjiang nang
+Kashgar nang
+Tibetan bread
+Balep korkun
+Mongolian bread
+Gyeranppang
+Korean milk bread
+Roti john
+Roti tissue
+Roti boom
+Roti planta
+Murtabak bread
+Sri Lankan roti
+Pol roti
+Godamba roti
+Coin paratha
+Veechu parotta
+Bun parotta
+Ceylon parotta
+Burmese palata
+Nan bya
+Pan de sal roll
+Kababayan
+Spanish bread roll
+Pan de regla
+Pianono bread
+Monay bread
+Putok bread
+Kalihim
+Tasty bread
+Star bread
+Pan de limon
+Pan de muerto bread
+Orejas
+Marranitos
+Puerquitos
+Cocol bread
+Chilindrina
+Pan de agua roll
+Pan sobao bread
+Pan criollo
+Pan de manteca roll
+Pan de piquito
+Pan de molde blanco
+Pan de guineo
+Plantain bread
+Coco bread roll
+Easter bun
+Bun and cheese
+Sada roti
+Paratha roti
+Sweet bread Caribbean
+Coconut bake
+Fried dumpling
+Festival dumpling
+Bammy bread
+Cassava bammy
+Arepa de choclo
+Arepa de queso
+Arepa boyacense
+Cachapa
+Pan de bono colombiano
+Pan aliñado
+Mogolla
+Roscón
+Pan de yuca colombiano
+Marraqueta roll
+Dobladitas
+Pan de pascua chileno
+Sopaipilla bread
+Tortilla de harina
+Blue corn tortilla
+Pan árabe
+Pita árabe
+Pan de leche argentino
+Mignon
+Felipe
+Flautita
+Criollitos
+Bizcochitos de grasa
+Galleta de campo
+Pan casero
+Pan dulce navideño
+Pan de Viena
+Pan de hot dog
+Sopa paraguaya bread
+Pan de arroz boliviano
+Marraqueta boliviana
+Tanta wawa
+Pan chuta
+Pan de Oropesa
+Pan de yema peruano
+Pan francés peruano
+Pan de piso peruano
+Chapla
+Pan serrano
+Pan de tres puntas
+Wawa bread
+Pan de molde integral
+Warburtons
+Kingsmill
+Sunblest
+Mother's Pride
+Allinson
+Pepperidge Farm
+Sara Lee
+Dave's Killer Bread
+Arnold bread
+Oroweat
+Nature's Own
+King's Hawaiian
+Sunbeam bread
+Bunny Bread
+Merita
+Holsum
+Butternut bread
+Stroehmann
+Tip Top
+Helga's
+Burgen
+Vogel's
+Soreen
+black bread
+rye sourdough
+spelt sourdough
+einkorn bread
+emmer bread
+kamut bread
+millet bread
+sorghum bread
+quinoa bread
+amaranth bread
+chickpea bread
+almond flour bread
+coconut flour bread
+oat flour bread
+stoneground bread
+high fibre bread|high fiber bread
+low carb bread
+paleo bread
+vegan bread
+sandwich bread
+toasting loaf
+maple oat bread
+molasses bread
+raisin bread
+cinnamon raisin bread
+sultana loaf
+cherry bread
+blueberry bread
+strawberry bread
+lemon poppy seed bread
+orange bread
+coconut bread
+mango bread
+pineapple bread
+persimmon bread
+pear bread
+rhubarb bread
+walnut bread
+almond bread
+pistachio bread
+poppy seed bread
+sesame bread
+chia bread
+hemp bread
+cheese loaf
+garlic naan
+onion naan
+jowar roti
+jowar bhakri
+Arabic bread
+khobz
+kocho
+dabo kolo
+malawah
+saluf
+gevrek
+acma
+tirnakli pide
+Trabzon bread
+pain polka
+petit pain
+pain au son
+fougassette
+ciabattina
+rosetta
+biova
+pane di Matera
+pane siciliano
+mafalda
+pane nero di Castelvetrano
+pane cafone
+moddizzosu
+spaccatina
+pane di Lariano
+pane azzimo
+focaccia barese
+focaccia di Recco
+sfincione
+pinsa
+crescia
+crescentina
+torta al testo
+pandolce
+buccellato
+pane di Pasqua
+pane all'olio
+Laugenbrezel
+Semmel
+Zwiebelbrot
+Mehrkornbrot
+Dreikornbrot
+Funfkornbrot
+Buttermilchbrot
+Malzbrot
+Fruchtebrot
+Hutzelbrot
+Kletzenbrot
+Franzbrotchen
+Kipferl
+Seele|schwabische seele
+Krustenbrot
+Paderborner
+Frankenlaib
+Holzofenbrot
+Steinofenbrot
+Gersterbrot
+tekaka
+vetebrod
+ruisreikaleipa
+saffranslangd
+kringle
+soda farl
+bap
+barm
+griddle bread
+spotted dog
+Irish soda bread
+giraffe bread
+crusty cob
+plait
+pikelet
+Cornish saffron bread
+Yorkshire teacake
+Aberdeen buttery
+beaten biscuit
+sourdough biscuit
+Navajo frybread
+pretzel roll
+pretzel bun
+sourdough bread bowl
+Portuguese roll
+papo seco
+sweet potato biscuit
+kare pan
+yakisoba pan
+korokke pan
+Hong Kong pineapple bun|polo bao
+pandan bread
+Mexican coffee bun|rotiboy
+Hokkaido milk bread
+roti prata|prata
+murtabak
+banh mi que
+taboon bread
+tandyr nan
+tonis puri
+mofo gasy
+feteer meshaltet
+taguella
+pan cubano
+chalka
+horiatiko psomi
+eftazymo
+arkatena
+kitke
+berches|barches
+mouna
+pani popo
+brioche loaf
+honey bun
+iced finger
+Belgian bun
+Swiss bun
+raisin bun
+bolo rei
+brioche des rois
+folar
+bisnaguinha
+broa de milho
+bread roll
+breakfast roll
+crostini
+manna bread
+Essene bread
+communion bread
+communion wafer
+shewbread|showbread
+ash cake
+corn dodger
+cracklin bread
+Mexican cornbread
+sweet cornbread
+polenta bread
+blue corn bread
+lotus leaf bun
+Dampfnudel
+fainá|faina
+coca
+torta de aceite
+hogaza
+pao de mel
+five grain bread
+nine grain bread
+fifteen grain bread
+pumpernickel raisin
+onion rye
+German rye
+Polish rye
+village bread
+rustic bread
+crusty bread
+French bread
+split top bread
+tin loaf
+white loaf
+khakhra
+dhebra
+koki|sindhi koki
+kuttu ki roti
+singhare ki roti
+rajgira paratha
+aloo puri
+bedmi puri
+adai
+Kandahari naan
+khambir
+toqash
+churek
+Adjarian khachapuri|adjaruli
+Imeretian khachapuri|imeruli
+Megrelian khachapuri|megruli
+penovani
+tamees
+mafrood
+ruqaq
+chebab
+kmaj
+Ghana tea bread
+Ghana sugar bread
+meloui
+krachel
+khobz eddar
+mbesses
+khubza
+masa bread
+mealie bread
+krentenbollen
+kerststol
+paasbrood
+waldkornbrot
+picos
+reganas
+bollo preñao|bollo prenao
+pan de cruz
+pan de Aranda
+torta de gazpacho
+panecillo
+bollito
+pain bouille
+tordu
+tabatiere
+pain cordon
+pain fendu
+pain plie
+pain aux olives
+boule de campagne
+pane di Como
+pane di Terni
+coccoi
+pistoccu
+puccia
+ciriola
+montasu
+crescenta
+panigaccio
+testarolo
+pane di patate
+tortano
+bobota
+kritsini
+ekmek
+koy ekmegi
+misir ekmegi
+halka
+pyshka
+korovai
+knysh
+perepichka
+sepik
+skolebrod
+hveteboller
+kardemommebolle
+sausage bun
+custard bun|lai wong bao
+taro bun
+mushipan
+jam pan
+furansu pan
+kurumi pan
+danpat ppang
+bonete
+senorita bread
+pinagong
+malunggay pandesal
+roti sobek
+roti unyil
+bakpao
+roti Benggali
+kurakkan roti
+kimbula bun|kimbula banis
+bigote
+campechana
+ojo de buey
+rebanada
+picon
+semita
+butter bread
+salara
+casabe
+rosca de pascua
+golfeado
+bizcochos
+cheese twist
+cheese stick
+brown roll
+white roll
+wholemeal roll
+seeded roll
+poppy seed roll
+sesame roll
+French stick
+tear and share bread
+garlic baguette
+olive focaccia
+sun-dried tomato bread
+walnut raisin bread
+fig and walnut bread
+cranberry walnut bread
 
 [drop]
 # Not a kind of bread: crumbs, a slice, a cake, boiled wheat, stuffed snacks, dishes and a baking method.

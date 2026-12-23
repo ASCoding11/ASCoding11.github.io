@@ -57,5 +57,137 @@ halfpipe
 slopestyle
 big air
 surf lifesaving
+skimboarding
+bodyboarding
+kneeboarding
+mountainboarding
+sandboarding
+snowkiting
+wake surfing
+wakeboarding
+kitesurfing
+surf ski
+snowboard cross
+washers
+ladder golf
+cornhole
+springboard diving
+platform diving
+tiddlywinks
+chess boxing
+Splitboarding
+Banked Slalom
+Snowskating
+Downhill Skateboarding
+Freestyle Skateboarding
+Vert Skating
+Street Skateboarding
+Park Skating
+Skate Cross
+Prone Paddleboarding
+Paddleboard Racing
+Stand Up Paddle Surfing
+SUP Yoga
+Wakeskating
+Cable Wakeboarding
+Kite Foiling
+Windfoiling
+River Surfing
+Tow-in Surfing
+Longboard Surfing
+Shortboard Surfing
+Tandem Surfing
+River Boarding
+Hydrospeed
+Kite Landboarding
+Volcano Boarding
+Street Luge
+Buttboarding
+Skysurfing
+Go
+Xiangqi
+Shogi
+Checkers
+Draughts
+Backgammon
+Chess960
+Blitz Chess
+Bullet Chess
+Subbuteo
+Bagatelle
+Synchronised Diving
+Vert skateboarding
+Slalom skateboarding
+Hydrofoiling
+Efoiling
+SUP racing
+SUP polo
+SUP surfing
+Tidal bore surfing
+Wave pool surfing
+Kneeboard surfing
+Kite racing
+Windsurf slalom
+Longboard dancing
+Freeboarding
+Caster boarding
+Snakeboarding
+Onewheel racing
+Electric skateboarding
+Dirtsurfing
+Parallel giant slalom
+Snowboard halfpipe
+Snowboard slopestyle
+Snowboard big air
+Boardercross
+Snowboard racing
+Freeride snowboarding
+Freestyle snowboarding
+Alpine snowboarding
+Snow surfing
+Para snowboard
+Board rescue
+Paipo boarding
+Alaia surfing
+waveski
+bodyboard racing
+classic luge
+correspondence chess
+stand up paddleboarding
+Flowboarding
+Fingerboarding
+Wakefoiling
+Pump foiling
+Downwind foiling
+SUP foiling
+Skurfing
+Snurfing
+Bellyboarding
+Whitewater SUP
+iQFoil
+Formula Kite
+Bowl skating
+Surfskating
+Jet surfing
+Snowboard slalom
+Snowboard giant slalom
+1 metre springboard
+3 metre springboard
+Horse boarding
+Horse surfing
+Ice surfing
+Land windsurfing
+sjoelen
+shove ha'penny
+novuss
+pichenotte
+scrabble
+othello
+international draughts
+speed chess
+rapid chess
+airboarding
+soft tip darts
+steel tip darts
 
 [drop]

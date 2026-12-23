@@ -70,5 +70,196 @@ Saddleback|tieke
 New Zealand rock wren|rock wren
 # Lost from Reunion around 1700: travellers wrote that it flew only when chased, and badly.
 Reunion ibis|reunion solitaire
+Quail
+California quail
+Bobwhite quail|northern bobwhite|bobwhite
+Gambel's quail
+Japanese quail|coturnix quail
+Button quail|buttonquail
+Chukar
+Grey partridge|gray partridge
+Red legged partridge
+Partridge
+Red junglefowl|junglefowl
+Francolin
+Spurfowl
+Megapode
+Scrubfowl
+Curassow
+Chachalaca
+Emu wren
+Fernbird
+Bristlebird
+Rockfowl|picathartes
+Plains wanderer
+Wild turkey
+Great tinamou
+Elegant crested tinamou|martineta
+Little tinamou
+Solitary tinamou
+Undulated tinamou
+Red winged tinamou
+Ornate tinamou
+Chilean tinamou
+Highland tinamou
+Thicket tinamou
+Variegated tinamou
+Cinereous tinamou
+Brushland tinamou
+Spotted nothura
+Darwin's nothura
+Patagonian tinamou
+Puna tinamou
+Indian peafowl|blue peafowl|indian peacock
+Green peafowl|java peafowl
+Congo peafowl|congo peacock
+Golden pheasant
+Lady Amherst's pheasant
+Ring necked pheasant|common pheasant
+Silver pheasant
+Reeves's pheasant
+Himalayan monal|monal|impeyan pheasant
+Tragopan|satyr tragopan|temminck's tragopan
+Great argus|argus pheasant
+Crested argus
+Kalij pheasant
+Mikado pheasant
+Swinhoe's pheasant
+Elliot's pheasant
+Copper pheasant
+Green pheasant|japanese pheasant
+Cheer pheasant
+Koklass pheasant
+Blood pheasant
+Eared pheasant|brown eared pheasant|blue eared pheasant|white eared pheasant
+Peacock pheasant|palawan peacock pheasant|grey peacock pheasant
+Crested fireback|fireback
+Siamese fireback
+Bulwer's pheasant
+Grey junglefowl|sonnerat's junglefowl
+Green junglefowl
+Sri Lanka junglefowl|ceylon junglefowl
+Helmeted guineafowl
+Vulturine guineafowl
+Crested guineafowl
+Ocellated turkey
+Maleo
+Orange footed scrubfowl
+Micronesian megapode
+Nicobar megapode
+Moluccan megapode
+Tongan megapode
+Melanesian megapode
+Dusky megapode
+Wattled brushturkey
+Scaled quail
+Mountain quail
+Montezuma quail|mearns quail
+King quail|blue breasted quail|chinese painted quail
+Harlequin quail
+Brown quail
+Stubble quail
+Rain quail
+Jungle bush quail
+Elegant quail
+Banded quail
+Singing quail
+Spotted wood quail
+Marbled wood quail
+Rock partridge
+Barbary partridge
+Sand partridge
+See see partridge
+Crested partridge|roul roul|crested wood partridge
+Hill partridge
+Stone partridge
+Daurian partridge
+Tibetan partridge
+Snow partridge
+Madagascar partridge
+Black francolin
+Grey francolin
+Swainson's spurfowl
+Red necked spurfowl
+Cape spurfowl|cape francolin
+Erckel's francolin
+Crested francolin
+Coqui francolin
+Painted francolin
+Chinese francolin
+Snowcock|himalayan snowcock|caspian snowcock
+Great curassow
+Razor billed curassow
+Wattled curassow
+Bare faced curassow
+Helmeted curassow
+Nocturnal curassow
+Plain chachalaca
+Guan|crested guan|horned guan
+Lesser roadrunner
+Ground cuckoo|bornean ground cuckoo|rufous vented ground cuckoo
+Coua|giant coua|crested coua|running coua
+Coucal|pheasant coucal|greater coucal
+Ground roller|long tailed ground roller
+Albert's lyrebird
+Rufous scrubbird
+Antpitta|giant antpitta
+Antthrush
+Red legged seriema
+Black legged seriema
+Pale winged trumpeter
+Dark winged trumpeter
+White breasted mesite
+Brown mesite
+Subdesert mesite
+Night parrot
+Ground parrot|eastern ground parrot|western ground parrot
+Antipodes parakeet|antipodes island parakeet
+Logrunner
+Chowchilla
+Quail thrush
+Grasswren|striated grasswren
+Rail babbler
+Zapata rail
+Auckland rail|auckland island rail
+Purple swamphen|australasian swamphen
+Flying steamer duck
+Spectacled cormorant|pallas's cormorant
+Rodrigues night heron
+Mauritius night heron
+Reunion night heron
+Bermuda night heron
+Australian bustard
+Sage grouse|greater sage grouse
+Capercaillie
+Ptarmigan|rock ptarmigan|willow ptarmigan
+Ruffed grouse
+Prairie chicken|greater prairie chicken
+Spruce grouse
+Hazel grouse
+Black grouse
+Sharp tailed grouse
+Dusky grouse|blue grouse
+Ground hornbill|southern ground hornbill
+Bush stone curlew
+South Island saddleback
+North Island kokako
+South Island kokako
+Bush wren
+Leghorn chicken
+Rhode Island Red
+Plymouth Rock chicken|barred rock
+Wyandotte
+Sussex chicken
+Australorp
+Bantam|bantam chicken
+Muscovy duck
+Chinese goose
+Heritage turkey|bourbon red
+Tapaculo chucao|chucao tapaculo|chucao
+Huet huet|black throated huet huet
+Turca|moustached turca
+Crested gallito
+Wrenthrush|zeledonia
 
 [drop]

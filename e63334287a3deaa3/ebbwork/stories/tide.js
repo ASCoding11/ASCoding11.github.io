@@ -352,7 +352,7 @@ root.EWTools.tide_hook={name:'Boat hook',desc:'A long pole with a hook on the en
 // spray and the crash when it hits; water fountaining from a gully whose flap is jammed; the flaps, the boards, the
 // sluice gate and the mill wheel; tide boards on the walls; gulls, moored boats, and the lifeboat station's floodlights.
 // The page's own water mesh is left to the job's cells: where the sea is, it is drawn here instead (blankSea).
-var VIS=typeof window!=='undefined'&&!!root.EWLook;
+var VIS=typeof window!=='undefined'&&!!root.EWLook,LAY=VIS?root.EWLook.H.LAY:{};
 function sm(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
 // the bed under any point: the map's own ground (its edge carried on along the coast), then on down beyond the seaward
 // edge, or up again to a far bank across an estuary
@@ -438,19 +438,19 @@ function particles(c,n,size,op,tex,grav,drag){var THREE=root.THREE,P=new Float32
 function pipeTo(B,H,ax,ay,az,bx,by,bz,r,col){var dx=bx-ax,dy=by-ay,dz=bz-az,l=Math.sqrt(dx*dx+dy*dy+dz*dz)||0.001;H.Q.setFromUnitVectors(H.UP,H.V.set(dx/l,dy/l,dz/l));
   H.M4.compose(H.V.set((ax+bx)/2,(ay+by)/2,(az+bz)/2),H.Q,H.SC.set(r,l,r));B.geo(H.UNIT.cyl,H.M4,col)}
 function railX(B,x0,x1,z,base,col){for(var x=x0;x<=x1+0.01;x+=1.5)B.box(x-0.04,base,z-0.04,x+0.04,base+1.06,z+0.04,col);B.rod(x0,base+1.05,z,x1,base+1.05,z,0.035,col);B.rod(x0,base+0.55,z,x1,base+0.55,z,0.025,col)}
-function seaWallRun(B,SH,x0,x1,z0,z1,top,bot,col,lip,stain){B.plain.box(x0,bot,z0,x1,top-0.14,z1,col);B.plain.box(x0-0.02,top-0.14,z0-0.06,x1+0.02,top,z1+0.04,SH(col,1.1));
-  if(lip)B.plain.box(x0,top-0.5,z0-0.22,x1,top-0.1,z0,SH(col,0.94));if(stain!=null)B.plain.box(x0,bot,z0-0.015,x1,stain,z0,SH(col,0.6))}
+function seaWallRun(B,SH,x0,x1,z0,z1,top,bot,col,lip,stain){B.plain.box(x0,bot,z0,x1,top-0.14,z1,col,LAY.render);B.plain.box(x0-0.02,top-0.14,z0-0.06,x1+0.02,top,z1+0.04,SH(col,1.1),LAY.stone);
+  if(lip)B.plain.box(x0,top-0.5,z0-0.22,x1,top-0.1,z0,SH(col,0.94),LAY.render);if(stain!=null)B.plain.box(x0,bot,z0-0.015,x1,stain,z0,SH(col,0.6),LAY.render)}
 function hut(B,b,H){var SH=H.shade,gy=b.y0+0.6,c=b.col,x0=b.x0,x1=b.x1,z0=b.z0,z1=b.z1,y1=b.y1,tr=0xf2f0e8,mx=(x0+x1)/2;
-  B.wood.box(x0,gy-0.3,z0,x1,y1,z1,c);B.roof.pitch(x0-0.15,z0-0.35,x1+0.15,z1+0.15,y1,0.8,0x8d8f91,B.wood,c,'z');   // planked walls, a roof with its gable to the sea
+  B.wood.box(x0,gy-0.3,z0,x1,y1,z1,c);B.roof.pitch(x0-0.15,z0-0.35,x1+0.15,z1+0.15,y1,0.8,0x8d8f91,B.wood,c,'z',{walls:[x0,z0,x1,z1],board:tr});   // planked walls, a roof with its gable to the sea
   B.wood.box(x0-0.05,gy-0.3,z0-0.6,x1+0.05,gy+0.1,z0,0x8a7556);                                                      // a deck in front
   B.plain.box(mx-0.62,gy+0.1,z0-0.03,mx+0.62,gy+1.95,z0,SH(c,0.78));B.plain.box(mx-0.025,gy+0.1,z0-0.05,mx+0.025,gy+1.95,z0-0.02,tr);   // double doors
   B.plain.box(x0,y1-0.12,z0-0.05,x1,y1,z0,tr);B.plain.box(x0,gy+0.1,z0-0.05,x0+0.1,y1,z0,tr);B.plain.box(x1-0.1,gy+0.1,z0-0.05,x1,y1,z0,tr)}
 var CONEG=null;function spike(B,x,y0,z,r,h,col){var H=root.EWLook.H;if(!CONEG){CONEG=new root.THREE.ConeGeometry(1,1,10).toNonIndexed();CONEG.computeVertexNormals()}H.M4.makeScale(r,h,r).setPosition(x,y0+h/2,z);B.geo(CONEG,H.M4,col)}
 // a window on a face looking along +x/-x (s = which way) or +z/-z
-function winX(B,x,s,z,y,wd,ht){B.glass.box(Math.min(x,x+s*0.03),y,z-wd/2,Math.max(x,x+s*0.03),y+ht,z+wd/2,0x24333f);var f=0xf1eee6,t=0.07;
+function winX(B,x,s,z,y,wd,ht){B.win.glass(x+s*0.03,y,z+s*wd/2,0,-s,wd,ht,Math.abs(z*0.37+y*0.19)%1,0,0);var f=0xf1eee6,t=0.07;
   B.plain.box(Math.min(x,x+s*0.07),y-t,z-wd/2-t,Math.max(x,x+s*0.07),y,z+wd/2+t,f);B.plain.box(Math.min(x,x+s*0.07),y+ht,z-wd/2-t,Math.max(x,x+s*0.07),y+ht+t,z+wd/2+t,f);
   B.plain.box(Math.min(x,x+s*0.07),y,z-wd/2-t,Math.max(x,x+s*0.07),y+ht,z-wd/2,f);B.plain.box(Math.min(x,x+s*0.07),y,z+wd/2,Math.max(x,x+s*0.07),y+ht,z+wd/2+t,f);B.plain.box(Math.min(x,x+s*0.05),y+ht*0.5-0.02,z-wd/2,Math.max(x,x+s*0.05),y+ht*0.5+0.02,z+wd/2,f)}
-function winZ(B,z,s,x,y,wd,ht){B.glass.box(x-wd/2,y,Math.min(z,z+s*0.03),x+wd/2,y+ht,Math.max(z,z+s*0.03),0x24333f);var f=0xf1eee6,t=0.07;
+function winZ(B,z,s,x,y,wd,ht){B.win.glass(x-s*wd/2,y,z+s*0.03,s,0,wd,ht,Math.abs(x*0.37+y*0.19)%1,0,0);var f=0xf1eee6,t=0.07;
   B.plain.box(x-wd/2-t,y-t,Math.min(z,z+s*0.07),x+wd/2+t,y,Math.max(z,z+s*0.07),f);B.plain.box(x-wd/2-t,y+ht,Math.min(z,z+s*0.07),x+wd/2+t,y+ht+t,Math.max(z,z+s*0.07),f);
   B.plain.box(x-wd/2-t,y,Math.min(z,z+s*0.07),x-wd/2,y+ht,Math.max(z,z+s*0.07),f);B.plain.box(x+wd/2,y,Math.min(z,z+s*0.07),x+wd/2+t,y+ht,Math.max(z,z+s*0.07),f);B.plain.box(x-wd/2,y+ht*0.5-0.02,Math.min(z,z+s*0.05),x+wd/2,y+ht*0.5+0.02,Math.max(z,z+s*0.05),f)}
 // a picture on a plane: a sign, a tide board
@@ -591,14 +591,14 @@ function tideAmb(w,pl,api){var V=w.def.vis,c=w._tv,n=V.side==='n',d=Math.max(0,n
 // ---------------------------------------------------------------- the blocks' kinds (b.wall(..., 'tide_...'))
 if(VIS){(function(){var K=root.EWLook.kind,SH=root.EWLook.H.shade;
   // the harbour quay: granite courses, a coping that overhangs the water, weed below low water and a dark band to high water
-  K('tide_quay',function(B,b){var top=b.y1,bot=b.y0;B.brick.box(b.x0,bot,b.z0,b.x1,top-0.12,b.z1,b.col);B.plain.box(b.x0,top-0.12,b.z0-0.1,b.x1,top,b.z1,0x9e9a91);
-    B.plain.box(b.x0,bot,b.z0-0.02,b.x1,-0.95,b.z0,0x26302a);B.plain.box(b.x0,-0.95,b.z0-0.015,b.x1,0.45,b.z0,0x4c5244)});
+  K('tide_quay',function(B,b){var top=b.y1,bot=b.y0;B.brick.box(b.x0,bot,b.z0,b.x1,top-0.12,b.z1,b.col,LAY.rubble);for(var q=b.x0;q<b.x1-0.01;q+=1.5)B.plain.box(q+0.004,top-0.12,b.z0-0.1,Math.min(b.x1,q+1.5)-0.004,top,b.z1,SH(0x9e9a91,0.94+0.1*((q*7)%3)/3),LAY.stone);
+    B.plain.box(b.x0,bot,b.z0-0.02,b.x1,-0.95,b.z0,0x26302a,LAY.rubble);B.plain.box(b.x0,-0.95,b.z0-0.015,b.x1,0.45,b.z0,0x4c5244,LAY.rubble)});
   K('tide_rail',function(B,b){railX(B.plain,b.x0+0.05,b.x1-0.05,(b.z0+b.z1)/2,b.base||b.y0+0.6,b.col)});
   K('tide_chain',function(B,b){var base=b.base||b.y0+0.6,z=(b.z0+b.z1)/2;[b.x0+0.06,b.x1-0.06].forEach(function(x){B.plain.box(x-0.06,base,z-0.06,x+0.06,base+1.1,z+0.06,b.col);B.plain.blob(x,base+1.12,z,0.08,0.05,0.08,b.col)});
     [0.95,0.5].forEach(function(hy){for(var k=0;k<=18;k++){var t=k/18,x=b.x0+0.06+(b.x1-b.x0-0.12)*t;B.plain.blob(x,base+hy-0.28*4*t*(1-t),z,0.045,0.03,0.025,0x3a3d40,k%2?1.57:0)}})});
-  K('tide_step',function(B,b){B.brick.box(b.x0,b.y0,b.z0,b.x1,b.y1-0.05,b.z1,b.col);B.plain.box(b.x0,b.y1-0.05,b.z0-0.03,b.x1,b.y1,b.z1,SH(b.col,1.1))});
-  K('tide_bollard',function(B,b){var base=b.base||b.y0+0.6,x=(b.x0+b.x1)/2,z=(b.z0+b.z1)/2;B.plain.cyl(x,base,z,0.24,0.05,b.col);B.plain.cyl(x,base,z,0.17,0.32,b.col);B.plain.cyl(x,base+0.32,z,0.13,0.08,b.col);B.plain.cyl(x,base+0.4,z,0.23,0.1,b.col)});
-  K('tide_granite',function(B,b){B.brick.box(b.x0,b.y0,b.z0,b.x1,b.y1-0.15,b.z1,b.col);B.plain.box(b.x0-0.05,b.y1-0.15,b.z0-0.05,b.x1+0.05,b.y1,b.z1+0.05,SH(b.col,1.12))});
+  K('tide_step',function(B,b){B.brick.box(b.x0,b.y0,b.z0,b.x1,b.y1-0.05,b.z1,b.col,LAY.stone);B.plain.box(b.x0,b.y1-0.05,b.z0-0.03,b.x1,b.y1,b.z1,SH(b.col,1.1),LAY.stone)});
+  K('tide_bollard',function(B,b){var base=b.base||b.y0+0.6,x=(b.x0+b.x1)/2,z=(b.z0+b.z1)/2;B.plain.turn([[0,0],[0.25,0],[0.25,0.035],[0.2,0.055],[0.175,0.09],[0.155,0.2],[0.15,0.32],[0.17,0.37],[0.23,0.4],[0.245,0.44],[0.225,0.485],[0.14,0.51],[0,0.515]],x,base,z,b.col,LAY.metal,22)});
+  K('tide_granite',function(B,b){B.brick.box(b.x0,b.y0,b.z0,b.x1,b.y1-0.15,b.z1,b.col,LAY.rubble);B.plain.box(b.x0-0.05,b.y1-0.15,b.z0-0.05,b.x1+0.05,b.y1,b.z1+0.05,SH(b.col,1.12),LAY.stone,0.02)});
   K('tide_pots',function(B,b){var gy=b.y0+0.6,x=(b.x0+b.x1)/2,z=(b.z0+b.z1)/2;for(var l=0;l<2;l++){var y=gy+l*0.44;B.wood.box(x-0.42,y,z-0.28,x+0.42,y+0.05,z+0.28,0x6a5236);B.plain.blob(x,y+0.05,z,0.4,0.36,0.26,b.col,0);
       [-0.25,0,0.25].forEach(function(o){B.plain.rod(x+o,y+0.05,z-0.27,x+o,y+0.38,z,0.012,0xb89a5a);B.plain.rod(x+o,y+0.38,z,x+o,y+0.05,z+0.27,0.012,0xb89a5a)})}});
   K('tide_fishbox',function(B,b){var gy=b.y0+0.6,cs=[0x2f6fa0,0xc0463a,0xe58a3a];for(var l=0;l<3;l++){var o=(l%2)*0.04;B.plain.box(b.x0+0.02+o,gy+l*0.19,b.z0+0.05,b.x1-0.02+o,gy+l*0.19+0.18,b.z1-0.05,cs[l])}});
@@ -610,29 +610,29 @@ if(VIS){(function(){var K=root.EWLook.kind,SH=root.EWLook.H.shade;
   // the race's banks: a stone kerb half a metre above the yard, its faces running down to the bed of the race, with iron
   // railings on it (about 1.2 m in all), so the water in the race, the gate and the wheel can be seen from the yard
   K('tide_parapet',function(B,b){var gy=b.y0+0.6,top=gy+0.5,z=(b.z0+b.z1)/2,n=Math.max(2,Math.round((b.x1-b.x0)/0.9)),k,x,rc=0x2b3034;
-    B.brick.box(b.x0,-1.25,b.z0,b.x1,top,b.z1,b.col);B.plain.box(b.x0-0.03,top,b.z0-0.05,b.x1+0.03,top+0.1,b.z1+0.05,SH(b.col,1.12));
+    B.brick.box(b.x0,-1.25,b.z0,b.x1,top,b.z1,b.col,LAY.rubble);B.plain.box(b.x0-0.03,top,b.z0-0.05,b.x1+0.03,top+0.1,b.z1+0.05,SH(b.col,1.12),LAY.stone);
     for(k=0;k<=n;k++){x=b.x0+0.08+(b.x1-b.x0-0.16)*k/n;B.plain.box(x-0.03,top+0.1,z-0.03,x+0.03,top+0.72,z+0.03,rc)}
     B.plain.rod(b.x0+0.05,top+0.7,z,b.x1-0.05,top+0.7,z,0.03,rc);B.plain.rod(b.x0+0.05,top+0.38,z,b.x1-0.05,top+0.38,z,0.018,rc)});
   // the mill: whitewashed stone over the race (its roof, and the part over the race, are in the job's look)
-  function mill(B,b,south){var gy=b.y0+0.6,c=b.col,y1=b.y1;B.brick.box(b.x0,-1.25,b.z0,b.x1,y1,b.z1,c);B.plain.box(b.x0-0.03,gy-0.05,b.z0-0.03,b.x1+0.03,gy+0.35,b.z1+0.03,SH(c,0.72));
+  function mill(B,b,south){var gy=b.y0+0.6,c=b.col,y1=b.y1;B.brick.box(b.x0,-1.25,b.z0,b.x1,y1,b.z1,c,LAY.render);B.plain.box(b.x0-0.03,gy-0.05,b.z0-0.03,b.x1+0.03,gy+0.35,b.z1+0.03,SH(c,0.72),LAY.stone);
     for(var z=b.z0+1.0;z<b.z1-0.6;z+=1.9){winX(B,b.x0,-1,z,gy+1.3,0.9,1.1);winX(B,b.x1,1,z,gy+1.3,0.9,1.1);winX(B,b.x0,-1,z,gy+3.3,0.9,1.0);winX(B,b.x1,1,z,gy+3.3,0.9,1.0)}
     if(south){winZ(B,b.z1,1,19.6,gy+3.3,0.9,1.0);winZ(B,b.z1,1,22.4,gy+3.3,0.9,1.0);B.plain.box(20.4,gy,b.z1,21.6,gy+2.2,b.z1+0.06,0x4e3b28);B.plain.box(20.3,gy+2.2,b.z1,21.7,gy+2.3,b.z1+0.09,0xf1eee6)}
     else{winZ(B,b.z0,-1,21,gy+3.3,1.1,1.2);B.plain.box(20.3,gy+1.3,b.z0-0.06,21.7,gy+2.9,b.z0,0x4e3b28);B.wood.box(20.9,y1-0.3,b.z0-1.3,21.1,y1-0.1,b.z0,0x5b4630)}}   // a loading door and its hoist beam
   K('tide_mill',function(B,b){mill(B,b,false)});K('tide_millS',function(B,b){mill(B,b,true)});
-  K('tide_quayE',function(B,b){var top=b.y1,bot=b.deep!=null?b.deep:b.y0;B.brick.box(b.x0,bot,b.z0,b.x1,top-0.12,b.z1,b.col);B.plain.box(b.x0,top-0.12,b.z0,b.x1+0.1,top,b.z1,0x9e9a91);
+  K('tide_quayE',function(B,b){var top=b.y1,bot=b.deep!=null?b.deep:b.y0;B.brick.box(b.x0,bot,b.z0,b.x1,top-0.12,b.z1,b.col,LAY.rubble);B.plain.box(b.x0,top-0.12,b.z0,b.x1+0.1,top,b.z1,0x9e9a91,LAY.stone);
     B.plain.box(b.x1,bot,b.z0,b.x1+0.02,-1.3,b.z1,0x26302a);B.plain.box(b.x1,-1.3,b.z0,b.x1+0.015,0.4,b.z1,0x4c5244)});
-  K('tide_sacks',function(B,b){var gy=b.y0+0.6,cs=[0xd8ccb0,0xcfc2a2,0xe0d6bc],k=0;B.wood.box(b.x0+0.1,gy,b.z0+0.1,b.x1-0.1,gy+0.12,b.z1-0.1,0x8a6a42);
-    for(var l=0;l<2;l++)for(var x=b.x0+0.45+l*0.3;x<b.x1-0.3;x+=0.62)[b.z0+0.42,b.z1-0.42].forEach(function(z){B.plain.blob(x,gy+0.28+l*0.3,z,0.3,0.17,0.22,cs[k++%3],k*0.7)})});
+  K('tide_sacks',function(B,b,H){var gy=b.y0+0.6,cs=[0xd8ccb0,0xcfc2a2,0xe0d6bc],k=0;B.wood.box(b.x0+0.1,gy,b.z0+0.1,b.x1-0.1,gy+0.12,b.z1-0.1,0x8a6a42);
+    for(var l=0;l<2;l++)for(var x=b.x0+0.45+l*0.3;x<b.x1-0.3;x+=0.62)[b.z0+0.42,b.z1-0.42].forEach(function(z){H.parts.bag(B.plain,x,gy+0.27+l*0.3,z,k*0.7,cs[k++%3],1.02)})});
   K('tide_cart',function(B,b,H){var gy=b.y0+0.6,mz=(b.z0+b.z1)/2,c=b.col;B.wood.box(b.x0+0.25,gy+0.75,b.z0+0.1,b.x1-0.25,gy+0.85,b.z1-0.1,c);
     B.wood.box(b.x0+0.25,gy+0.85,b.z0+0.1,b.x0+0.31,gy+1.3,b.z1-0.1,c);B.wood.box(b.x1-0.31,gy+0.85,b.z0+0.1,b.x1-0.25,gy+1.3,b.z1-0.1,c);B.wood.box(b.x0+0.25,gy+0.85,b.z1-0.16,b.x1-0.25,gy+1.3,b.z1-0.1,c);
     [b.x0+0.16,b.x1-0.16].forEach(function(x){H.M4.makeRotationZ(Math.PI/2).scale(H.V.set(0.62,0.08,0.62)).setPosition(x,gy+0.62,mz);B.wood.geo(H.UNIT.cyl,H.M4,0x5b4630);B.plain.cyl(x-0.06,gy+0.56,mz,0.06,0.12,0x2b2f33)});
     B.wood.rod(b.x0+0.5,gy+0.78,b.z0+0.1,b.x0+0.6,gy+0.06,b.z0-1.5,0.045,c);B.wood.rod(b.x1-0.5,gy+0.78,b.z0+0.1,b.x1-0.6,gy+0.06,b.z0-1.5,0.045,c)});
-  K('tide_stone',function(B,b){var gy=b.y0+0.6,x=(b.x0+b.x1)/2,z=(b.z0+b.z1)/2;B.plain.cyl(x,gy,z,0.72,0.28,b.col);B.plain.cyl(x,gy+0.28,z,0.15,0.012,0x3a3530)});
+  K('tide_stone',function(B,b){var gy=b.y0+0.6,x=(b.x0+b.x1)/2,z=(b.z0+b.z1)/2;B.plain.turn([[0,0],[0.7,0],[0.72,0.03],[0.72,0.25],[0.7,0.28],[0.16,0.285],[0.15,0.27],[0.15,0.2],[0,0.2]],x,gy,z,b.col,LAY.stone,30);for(var k=0;k<10;k++){var a=k/10*6.283;B.plain.box(x+Math.cos(a)*0.44-0.012,gy+0.279,z+Math.sin(a)*0.44-0.012,x+Math.cos(a)*0.44+0.012,gy+0.286,z+Math.sin(a)*0.44+0.012,0x6d675e)}});
   // the boathouse: rendered walls with tall windows down the sides (its roof, the wall over the doors and the sign are in the look)
-  function bh(B,b,s){var gy=b.y0+0.6,c=b.col;B.plain.box(b.x0,b.y0,b.z0,b.x1,b.y1,b.z1,c);B.plain.box(b.x0-0.04,gy-0.05,b.z0-0.04,b.x1+0.04,gy+0.4,b.z1+0.04,SH(c,0.7));
+  function bh(B,b,s){var gy=b.y0+0.6,c=b.col;B.plain.box(b.x0,b.y0,b.z0,b.x1,b.y1,b.z1,c,LAY.render);B.plain.box(b.x0-0.04,gy-0.05,b.z0-0.04,b.x1+0.04,gy+0.4,b.z1+0.04,SH(c,0.7));
     var x=s<0?b.x0:b.x1;for(var z=10.2;z<15.5;z+=2.2)winX(B,x,s,z,gy+1.6,0.9,2.0)}
   K('tide_boathouse',function(B,b){bh(B,b,-1)});K('tide_boathouseE',function(B,b){bh(B,b,1)});
-  K('tide_jamb',function(B,b){var gy=b.y0+0.6;B.plain.box(b.x0,b.y0,b.z0,b.x1,b.y1,b.z1,b.col);B.plain.box(b.x0-0.04,gy-0.05,b.z0-0.04,b.x1+0.04,gy+0.4,b.z1+0.04,SH(b.col,0.7))});
+  K('tide_jamb',function(B,b){var gy=b.y0+0.6;B.plain.box(b.x0,b.y0,b.z0,b.x1,b.y1,b.z1,b.col,LAY.render);B.plain.box(b.x0-0.04,gy-0.05,b.z0-0.04,b.x1+0.04,gy+0.4,b.z1+0.04,SH(b.col,0.7))});
   // the lifeboat on its cradle: navy hull, orange wheelhouse, its bow to the sea
   K('tide_lifeboat',function(B,b){var gy=b.y0+0.6,x=(b.x0+b.x1)/2,z=(b.z0+b.z1)/2;B.plain.box(x-0.9,gy,z-1.7,x+0.9,gy+0.34,z+1.7,0x3a3d40);
     B.plain.blob(x,gy+1.08,z,1.28,0.74,2.15,0x203c66);B.plain.blob(x,gy+1.42,z,1.3,0.12,2.17,0xf2efe8);B.plain.blob(x,gy+1.5,z-1.6,0.6,0.35,0.9,0x203c66);
@@ -714,7 +714,7 @@ prom.amb=tideAmb;prom.around=function(B,H,w,o){var SH=H.shade,V=w.def.vis,k,z;
   for(z=10;z>-75;z-=7){[70.4,73.6].forEach(function(x){var g=bedAt(w,V,x,z);B.plain.cyl(x,g-1,z,0.22,3.0-g,0x4a4f53)})}
   B.wood.box(70,2.0,-76,74,2.2,10.6,0x8a7556);B.plain.rod(70.05,3.05,-76,70.05,3.05,10.6,0.04,0xe9e4d8);B.plain.rod(73.95,3.05,-76,73.95,3.05,10.6,0.04,0xe9e4d8);
   for(z=10;z>-76;z-=2.5){B.plain.box(69.99,2.2,z-0.04,70.11,3.05,z+0.04,0xe9e4d8);B.plain.box(73.89,2.2,z-0.04,74.01,3.05,z+0.04,0xe9e4d8)}
-  B.plain.box(67,2.2,-86,77,5.2,-76,0xf2efe8);B.roof.pitch(66.6,-86.4,77.4,-75.6,5.2,2.2,0x5f8a8f,B.plain,0xf2efe8,'x');
+  B.plain.box(67,2.2,-86,77,5.2,-76,0xf2efe8);B.roof.pitch(66.6,-86.4,77.4,-75.6,5.2,2.2,0x5f8a8f,B.plain,0xf2efe8,'x',{walls:[67,-86,77,-76]});
   H.town(B,w,0.9,{skip:function(a,x,z){return z<26},n:18,R:30});
   B.plain.blob(-230,-20,-150,130,46,80,0x6d7a62);B.plain.blob(260,-26,-90,120,40,70,0x67745e)};
 
@@ -722,7 +722,7 @@ tidemill.vis={side:'e',wall:28,face:28,deep:0x2b3a33,shal:0x5a6a52,bed:0x6b5f4e,
   gauges:[{x:16.9,z:9,nx:0,nz:1,y0:-1.1,y1:1.8}],boats:[[31,4.5,1.45,0.7,0x7a9a6a],[36,17,1.2,0.75,0xc9b48a]],
   amb:function(w,pl,api,o){var c=w._tv;if(c&&c.race)o.surf=Math.max(o.surf,Math.min(1,Math.abs(c.race)*1.6)/(1+Math.max(0,Math.hypot(pl.x-17,pl.z-9.75)-3)*0.12))}};
 tidemill.look=function(L,w,H,B,grp,opt){return tideLook(L,w,H,B,grp,opt,function(c){var THREE=root.THREE,cream=0xd9cdb6,k;
-  B.roof.pitch(17.7,3.2,24.3,14.3,5.6,2.6,0x4e5560,B.brick,cream,'z');B.brick.box(18,1.3,9,24,5.6,10.5,cream);   // one roof over the mill, which bridges the race
+  B.roof.pitch(17.7,3.2,24.3,14.3,5.6,2.6,0x4e5560,B.brick,cream,'z',{walls:[18,3.5,24,14],gl:LAY.render});B.brick.box(18,1.3,9,24,5.6,10.5,cream,LAY.render);   // one roof over the mill, which bridges the race
   [17.95,24.05].forEach(function(x){B.plain.box(x-0.06,1.12,8.9,x+0.06,1.36,10.6,0x8b8378)});
   plane(c,H.signTex('TIDE MILL','#2b3a33','#f1ead2'),1.8,0.45,21,w.groundAt(21,14.2)+2.75,14,0,1,true);
   // the sluice: guide posts, a beam, the gate on its rack, and the winding wheel on a post by the parapet
@@ -765,7 +765,7 @@ tidemill.amb=tideAmb;tidemill.around=function(B,H,w,o){
   B.plain.box(146,0.6,-250,420,1.4,280,0x6f8a4a);
   for(var z=-200;z<260;z+=38)B.plain.box(146,1.4,z,300,2.4,z+1.2,0x3f5a2e);for(var x=180;x<300;x+=55)B.plain.box(x,1.4,-200,x+1.2,2.3,260,0x3f5a2e);
   H.house(B,{x0:156,x1:168,z0:-24,z1:-16,y0:0.8,y1:6.2,col:0xe9e4d8,noDoor:true,far:true},false,3);H.house(B,{x0:170,x1:176,z0:-30,z1:-24,y0:0.8,y1:5.2,col:0xc9b48a,noDoor:true,far:true},false,4);
-  B.plain.box(178,1.4,40,186,14,48,0xb9b2a8);spike(B.plain,182,14,44,4.2,10,0x5a606a);B.plain.box(186,1.4,40,198,8,48,0xb9b2a8);B.roof.pitch(186,40,198,48,8,3,0x5a606a,B.plain,0xb9b2a8,'x');
+  B.plain.box(178,1.4,40,186,14,48,0xb9b2a8);spike(B.plain,182,14,44,4.2,10,0x5a606a);B.plain.box(186,1.4,40,198,8,48,0xb9b2a8);B.roof.pitch(186,40,198,48,8,3,0x5a606a,B.plain,0xb9b2a8,'x',{in:0});
   B.plain.blob(260,-30,-60,90,46,120,0x6f8059);B.plain.blob(250,-26,150,90,40,110,0x75866a);B.plain.blob(-180,-24,-160,110,40,70,0x6d7a62);
   H.town(B,w,0.6,{skip:function(a,x,z){return x>18},n:16,R:30})};
 
@@ -781,7 +781,7 @@ function envMix(a,b,t){var o={},k,keys={};if(!EA){EA=new root.THREE.Color();EB=n
   for(k in keys){if(k==='sunDir'){o[k]=a[k]||b[k];continue}var x=a[k]!=null?a[k]:b[k],y=b[k]!=null?b[k]:x;
     if(/fog$|zen|hor|sunC|sunL|hemiSky|hemiGnd/.test(k)){EA.setHex(x);EB.setHex(y);o[k]=EA.lerp(EB,t).getHex()}else o[k]=x+(y-x)*t}return o}
 lifeboat.look=function(L,w,H,B,grp,opt){return tideLook(L,w,H,B,grp,opt,function(c){var THREE=root.THREE,wh=0xe8e2d4;
-  B.roof.pitch(10.7,8.2,21.3,16.3,6.2,2.6,0x5a5f66,B.plain,wh,'z');B.plain.box(13,4.3,8.5,19,6.2,9,wh);B.plain.box(13,4.0,8.62,19,4.3,8.98,0x6d7378);   // roof, the wall over the doors, the rolled-up door
+  B.roof.pitch(10.7,8.2,21.3,16.3,6.2,2.6,0x5a5f66,B.plain,wh,'z',{walls:[11,8.5,21,16],gl:LAY.render});B.plain.box(13,4.3,8.5,19,6.2,9,wh);B.plain.box(13,4.0,8.62,19,4.3,8.98,0x6d7378);   // roof, the wall over the doors, the rolled-up door
   B.plain.box(15,2.95,15.5,17,6.2,16,wh);B.plain.box(14.95,2.85,15.96,17.05,2.97,16.06,0xd0c9b8);winZ(B,16,1,13.4,3.9,0.9,1.1);winZ(B,16,1,18.6,3.9,0.9,1.1);   // the wall over the back door, its lintel, two high windows
   B.plain.box(26,-1.2,6.96,32,1.17,7.3,0x9a968c);B.plain.box(26,-1.2,6.945,32,0.9,6.96,0x5a5a55);   // the low stretch of the sea wall
   [15.25,16.75].forEach(function(x){for(var z=15.4;z>0.6;z-=0.5)B.plain.rod(x,w.groundAt(x,z)+0.06,z,x,w.groundAt(x,z-0.5)+0.06,z-0.5,0.04,0x5d6266)});   // the launching rails

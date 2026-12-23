@@ -1,5 +1,5 @@
 // Rimshot in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
-// The players' names (Juno, Otis, ...) are invented and stay as they are. The help text is split around its bold
+// The players' names (Jax, Otis, ...) are invented and stay as they are. The help text is split around its bold
 // words, so each piece is translated to read right when the pieces are put back together.
 (function () {
   if (!window.BackRoomLang) return;
@@ -14,7 +14,6 @@
     'Bot level': 'Nivel del bot', 'Easy': 'Fácil', 'Normal': 'Normal', 'Hard': 'Difícil', 'Expert': 'Experto',
     '2 Players': '2 jugadores', 'Same keyboard (WASD vs arrows), or two controllers.': 'El mismo teclado (WASD contra flechas) o dos mandos.',
     'Needs a keyboard or two controllers.': 'Hace falta un teclado o dos mandos.',
-    'Shoot around with no clock. The ball comes back to you.': 'Tira al aro sin reloj. La pelota vuelve sola a tus manos.',
     'Length': 'Duración', 'Court': 'Cancha', 'Rooftop': 'Azotea', 'Park': 'Parque', 'Gym': 'Gimnasio',
     'Gold ball': 'Pelota dorada', 'Take it back': 'Llevarla atrás', 'How to play': 'Cómo jugar', 'Change keys': 'Cambiar teclas',
     'No games against {l} yet': 'Todavía no jugaste contra {l}', 'Record vs {l}: {w}–{o}': 'Historial contra {l}: {w}–{o}',
@@ -22,9 +21,18 @@
     // picking players
     'Pick your baller': 'Elige a tu jugador', 'Pick your ballers': 'Elijan a sus jugadores',
     'Picking…': 'Eligiendo…', 'Ready!': '¡Listo!', 'Random': 'Al azar', 'Bot': 'Bot', 'Bot: {l}': 'Bot: {l}',
-    'Jet': 'Cohete', 'The Wall': 'El Muro', 'Splash': 'Tiradora', 'Hops': 'Resorte', 'Handles': 'Manejo', 'Glue': 'Comodín',
+    'Jet': 'Cohete', 'The Wall': 'El Muro', 'Splash': 'Tirador', 'Hops': 'Resorte', 'Handles': 'Manejo', 'Glue': 'Comodín',
     'Bulldozer': 'Aplanadora', 'Spark': 'Chispa', 'Big Body': 'Cuerpazo',
     'SPD': 'VEL', 'JMP': 'SAL', 'SHT': 'TIR', 'HND': 'MAN', 'DEF': 'DEF', 'PHY': 'FÍS',
+    // Create player
+    'Create player': 'Crear jugador', 'Edit player': 'Editar jugador', 'Create': 'Crear', 'Your player': 'Tu jugador',
+    'Name': 'Nombre', 'Skin': 'Piel', 'Hair': 'Pelo', 'Hair colour': 'Color de pelo', 'Beard': 'Barba', 'Kit': 'Equipo', 'Number': 'Número',
+    'Short': 'Corto', 'Buzz cut': 'Rapado', 'High top': 'Alto', 'Mohawk': 'Cresta', 'Cap': 'Gorra', 'Bald': 'Calvo', 'Yes': 'Sí', 'No': 'No',
+    'Previous': 'Anterior', 'Next': 'Siguiente', 'Less': 'Menos', 'More': 'Más',
+    'Speed': 'Velocidad', 'Jumping': 'Salto', 'Shooting': 'Tiro', 'Defence': 'Defensa', 'Physicality': 'Físico',
+    'Points left: {n} of {t}': 'Puntos libres: {n} de {t}', 'All {t} points spent': 'Los {t} puntos repartidos',
+    'Every baller has exactly {t} points. To keep it fair, yours gets 1 to {m} per skill and speed + jump of {sj} at most. Height 1.90 m.': 'Cada jugador tiene exactamente {t} puntos. Para que sea justo, el tuyo tiene de 1 a {m} por habilidad y velocidad + salto de {sj} como mucho. Altura 1,90 m.',
+    'Spend all {t} points first.': 'Primero reparte los {t} puntos.', 'Cancel': 'Cancelar', 'Save player': 'Guardar jugador', 'Rookie': 'Novato',
     '{a} to pick, {s} to play. Or click a card.': '{a} para elegir, {s} para jugar. O haz clic en una carta.',
     'Click the BOT slot to choose who you play.': 'Haz clic en el lugar del BOT para elegir contra quién juegas.',
     'P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.': 'P1: {a} para elegir, {s} al estar listo. P2: {b} para elegir, {t} al estar listo. O hagan clic en una carta cada uno.',
@@ -93,6 +101,71 @@
     'The game server turned the room down ({e}).': 'El servidor del juego rechazó la sala ({e}).', 'Your opponent left the room.': 'Tu rival salió de la sala.',
     'You were invited to room rs-{c}. Press Play in room to join.': 'Te invitaron a la sala rs-{c}. Pulsa Jugar en la sala para entrar.',
     'Couldn’t reach the game server. If you’re on a school or work network it may be blocking it; try another network, or play the bot.': 'No se pudo conectar con el servidor del juego. Si estás en una red de escuela o de trabajo, puede que lo bloquee; prueba otra red o juega contra el bot.',
-    'One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.'
+    'One hoop, one minute, one-on-one streetball. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.',
+    // on fire, the screen over the Gym court, and the Shootout
+    'HEATING UP': 'SE CALIENTA', 'ON FIRE': 'EN LLAMAS', '{p}: three in a row': '{p}: tres seguidos', 'COOLED OFF': 'SE ENFRIÓ',
+    'FROM DEEP!': '¡DE LEJOS!', 'BUCKET!': '¡CANASTA!', 'SCORE': 'PUNTOS', 'STREAK': 'RACHA',
+    'Shoot around with no clock, or try the 60-second Shootout.': 'Tira al aro sin reloj o prueba el concurso de tiro de 60 segundos.',
+    'Free': 'Libre', 'Shootout': 'Concurso', 'Best Shootout: {n} points': 'Mejor concurso: {n} puntos',
+    '60 seconds, jump shots only': '60 segundos, solo tiros en suspensión',
+    'SHOOTOUT': 'CONCURSO DE TIRO', '{s} seconds · jump shots only · every 5th ball is a money ball': '{s} segundos · solo tiros en suspensión · cada 5.ª pelota vale doble',
+    'JUMP SHOTS ONLY': 'SOLO TIROS EN SUSPENSIÓN', 'TOO LATE': 'DEMASIADO TARDE', 'MONEY BALL': 'PELOTA DE ORO',
+    'Score three times in a row and you are': 'Encesta tres veces seguidas y estarás', 'on fire': 'en llamas',
+    ', until the other player scores. It is just for show: the rules stay the same.': ', hasta que el otro jugador anote. Es solo para lucirse: las reglas no cambian.',
+    '(under Practice): 60 seconds of jump shots, 2 inside the arc and 3 behind it. Every 5th ball is a money ball worth double.': '(en Práctica): 60 segundos de tiros en suspensión, 2 dentro del arco y 3 detrás. Cada 5.ª pelota es una pelota de oro que vale doble.',
+    'New best!': '¡Nuevo récord!', '{n} points': '{n} puntos', 'Money balls': 'Pelotas de oro', 'Go again': 'Otra vez',
+    // superheroes and the new courts (December 2026); the heroes' names stay as they are
+    'One hoop, one minute, one-on-one streetball, now with six superheroes. Play a bot, a friend on the same keyboard, or a friend online.': 'Un aro, un minuto, básquet callejero uno contra uno, ahora con seis superhéroes. Juega contra un bot, contra un amigo en el mismo teclado o contra un amigo en línea.',
+    'Blacktop': 'Asfalto', 'Skyline': 'Rascacielos', 'Hero HQ': 'Base de héroes', 'HERO': 'HÉROE', 'POWER': 'PODER',
+    'Overdrive': 'Turbo', 'Rocket Hops': 'Saltos cohete', 'Magnet Hands': 'Manos imán', 'Deep Freeze': 'Congelación', 'Fireball': 'Bola de fuego', 'Force Field': 'Campo de fuerza',
+    'OVERDRIVE': 'TURBO', 'ROCKET HOPS': 'SALTOS COHETE', 'MAGNET HANDS': 'MANOS IMÁN', 'DEEP FREEZE': 'CONGELACIÓN', 'FIREBALL': 'BOLA DE FUEGO', 'FORCE FIELD': 'CAMPO DE FUERZA', 'FROZEN!': '¡CONGELADO!',
+    'Power: 4 s of extra speed, and dashes with no wait': 'Poder: 4 s de velocidad extra y sprints sin espera',
+    'Power: 5 s of higher jumps and dunks from far out': 'Poder: 5 s de saltos más altos y mates desde lejos',
+    'Power: 6 s of shots pulled into the rim and loose balls pulled to his hands': 'Poder: 6 s en que el aro atrae sus tiros y las pelotas sueltas van a sus manos',
+    'Power: freezes a nearby player in ice': 'Poder: congela en hielo a un jugador cercano',
+    'Power: his next shot is a fireball that can’t be blocked': 'Poder: su próximo tiro es una bola de fuego que no se puede tapar',
+    'Power: 7 s force field: no steals, no ankle-breakers, a bigger block': 'Poder: 7 s de campo de fuerza: sin robos, sin rompetobillos y tapones más grandes',
+    'Heroes': 'Los héroes',
+    "have a power in place of the Heat move: when Heat is full, Heat sets it off. Voltrex runs faster, Skyburst jumps higher and dunks from far out, Lodestar's shots and loose balls are pulled in, Glacier freezes the other player, Cinder's next shot is an unblockable fireball, and Bulwark's force field stops steals.": 'tienen un poder en lugar de la jugada de Fuego: cuando el Fuego está lleno, el botón de Fuego lo activa. Voltrex corre más rápido, Skyburst salta más alto y hace mates desde lejos, a Lodestar el aro le atrae los tiros y las pelotas sueltas, Glacier congela al otro jugador, el próximo tiro de Cinder es una bola de fuego imposible de tapar y el campo de fuerza de Bulwark frena los robos.',
+    // games to a score, the house rules, step-backs, fouls, tips and the Street Tour (December 2026)
+    'One hoop, one-on-one streetball: beat the clock, or play to 11, 15 or 21.': 'Un aro, básquet callejero uno contra uno: contra el reloj, o a 11, 15 o 21.',
+    'To 11': 'A 11', 'To 15': 'A 15', 'To 21': 'A 21', 'To {n}': 'A {n}',
+    'Fouls': 'Faltas', '1s and 2s': 'De 1 y de 2', 'Make it, take it': 'El que anota, saca', 'Tips': 'Consejos',
+    'After a steal or a rebound, carry the ball behind the arc before you score': 'Después de un robo o un rebote, lleva la pelota detrás del arco antes de anotar',
+    'Reaching in on a shooter gives him a free throw': 'Manotear a un tirador le da un tiro libre',
+    'Streetball scoring: 1 inside the arc, 2 behind it': 'Puntos de calle: 1 dentro del arco, 2 detrás',
+    'Score and you keep the ball': 'Si anotas, sigues con la pelota', 'Halfway through, one basket counts double': 'A mitad del partido, una canasta vale doble',
+    'First to {n}, win by 2': 'El primero en llegar a {n}, por 2 de ventaja', '{s} shoot, {t} steal': '{s} tirar, {t} robar',
+    'Free throw': 'Tiro libre', 'Game point': 'Punto final', 'Win by 2': 'Por 2', 'GAME POINT': 'PUNTO DE PARTIDO',
+    'STEP-BACK': 'PASO ATRÁS', 'STEP-BACK!': '¡PASO ATRÁS!', 'HESITATION': 'AMAGUE', 'OUT!': '¡FUERA!', '{p} ball': 'Saca {p}', 'FOUL!': '¡FALTA!',
+    'Reached in on the shooter': 'Le manoteó el tiro', 'FREE THROW': 'TIRO LIBRE', '{p} shoots for 1 point': '{p} tira por 1 punto', 'AND ONE!': '¡Y FALTA!',
+    'VERY EARLY': 'MUY ANTES', 'VERY LATE': 'MUY TARDE', 'a touch early': 'un poco antes', 'a touch late': 'un poco tarde', 'hold it longer': 'mantén un poco más', 'let go sooner': 'suelta antes',
+    'smothered': 'muy tapado', 'contested': 'con marca', 'wide open': 'solo',
+    // the tips under the court ({s}, {t}, {h} and {l} are keys)
+    'Hold {s}, let go at the top of the jump': 'Mantén {s} y suelta en lo más alto del salto', 'Run at the rim and press {s}: layup or dunk': 'Corre hacia el aro y pulsa {s}: bandeja o volcada',
+    'Take it back behind the arc first: {l}': 'Primero llévala detrás del arco: {l}', '{s}: jump to block it': '{s}: salta para taparlo',
+    '{t} when the ball is by the floor: steal': '{t} cuando la pelota está cerca del piso: robo', 'Loose ball! {s} to jump for it': '¡Pelota suelta! {s} para saltar por ella',
+    'Heat is full: {h} to use it': 'Fuego lleno: {h} para usarlo', 'He is up on you: double-tap {l} to step back, then {s}': 'Lo tienes encima: toca {l} dos veces para el paso atrás y luego {s}',
+    '{t} on the move: hesitate, then burst past': '{t} en carrera: amaga y luego acelera', 'Free throw: hold {s}, let go at the top': 'Tiro libre: mantén {s} y suelta arriba de todo',
+    'Stay between him and the rim': 'Quédate entre él y el aro',
+    'That was a foul: no {k} once he has gone up to shoot': 'Eso fue falta: nada de {k} cuando ya saltó para tirar', 'That was a foul: no STEAL once he has gone up to shoot': 'Eso fue falta: nada de ROBAR cuando ya saltó para tirar',
+    // results
+    'From deep': 'De lejos', 'Free throws': 'Tiros libres', 'Turnovers': 'Pérdidas', 'Biggest lead': 'Mayor ventaja', '{n} off.': '{n} of.',
+    // the Street Tour
+    'Street Tour': 'Gira callejera', 'Twelve stops, six courts, a tougher baller at every one.': 'Doce paradas, seis canchas y un rival más duro en cada una.',
+    '{a} of {b} stops won': '{a} de {b} paradas ganadas', 'Lap {n}': 'Vuelta {n}', 'Stop {n}': 'Parada {n}', 'Bonus star': 'Estrella extra', 'Change baller': 'Cambiar jugador',
+    'Play': 'Jugar', 'Play again': 'Jugar de nuevo', 'New lap, harder': 'Otra vuelta, más difícil', 'Next stop': 'Siguiente parada', 'Try again': 'Intentar otra vez',
+    'Stop {n} won': 'Parada {n} ganada', 'Stop {n}: win it to move on': 'Parada {n}: gánala para seguir', 'Tour champion!': '¡Campeón de la gira!',
+    '{n} green releases': '{n} tiros en verde', 'win by {n} or more': 'gana por {n} o más', '{n} rebounds': '{n} rebotes', '{n} dunks': '{n} volcadas', 'block a shot': 'tapa un tiro',
+    '{n} baskets from behind the arc': '{n} canastas desde detrás del arco', '{n} steals': '{n} robos',
+    'Fouls on': 'Faltas: sí', 'Fouls off': 'Faltas: no',
+    // how to play: the new lines
+    'Or pick a game': 'O elige un partido', 'to 11, 15 or 21': 'a 11, 15 o 21', ': no clock, and you have to win by two.': ': sin reloj, y hay que ganar por dos.',
+    'is streetball scoring, and with': 'son los puntos de calle, y con', 'the scorer keeps the ball.': 'sigue sacando el que anota.',
+    'With a defender up on you, dash away from the rim for a': 'Con un defensor encima, haz un sprint alejándote del aro para un', 'step-back': 'paso atrás',
+    ', then shoot. On the move, the pump fake key is a': ', y luego tira. En carrera, la tecla de la finta es un', 'hesitation': 'amague',
+    ': you nearly stop, then burst past.': ': casi te frenas y luego aceleras.',
+    ": swipe at a player who has gone up to shoot and he gets a free throw, worth 1. If his shot drops, it counts as well.": ': si manoteas a un jugador que ya saltó para tirar, tiene un tiro libre que vale 1. Si su tiro entra, también cuenta.',
+    "behind the arc before you can score. 12-second shot clock, and only the rim resets it. A ball that bounces past the baseline goes to the player who didn't touch it last. Halfway through comes the": 'del arco antes de poder anotar. Reloj de tiro de 12 segundos, y solo el aro lo reinicia. Si la pelota pica detrás de la línea de fondo, es del jugador que no la tocó último. A mitad del partido llega la'
   });
 })();

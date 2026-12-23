@@ -1030,8 +1030,10 @@ function Sprites(n,parent,renderer,camera){
     transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor
   });
   const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;pts.visible=false;pts.renderOrder=5;parent.add(pts);
-  let alive=0,clock=0;const _c=new THREE.Color();
+  let alive=0,clock=0,dLo=0,dHi=0,dK=1;const _c=new THREE.Color();
   const S={n,pts,floor:.14,
+    // sprites lo to hi are drawn k times as strong (1 is as usual): a set piece fades its last ones out with this
+    dim(lo,hi,k){dLo=lo;dHi=hi;dK=k},
     // R is the share of the pool to use: {lo, hi, i}
     emit(R,x,y,z,vx,vy,vz,lf,sz,cell,hex,o){
       const i=R.i;R.i=i+1>=R.hi?R.lo:i+1;const j=i*3;
@@ -1056,7 +1058,7 @@ function Sprites(n,parent,renderer,camera){
         misc[k+2]+=spin[i]*dt;
         misc[k]=size[i]*Math.max(0,1+o.grow*age);misc[k+1]=o.flap?cell0[i]+(Math.floor(clock*o.flap+seed[i])&1):cell0[i];
         col[k]=rgb[j];col[k+1]=rgb[j+1];col[k+2]=rgb[j+2];
-        col[k+3]=o.a*(o.fade===0?1-age:o.fade===2?Math.sin(age*Math.PI)*(.55+.45*Math.sin(seed[i]*9+clock*26)):Math.min(1,age*14,(1-age)*4));
+        col[k+3]=o.a*(o.fade===0?1-age:o.fade===2?Math.sin(age*Math.PI)*(.55+.45*Math.sin(seed[i]*9+clock*26)):Math.min(1,age*14,(1-age)*4))*(i>=dLo&&i<dHi?dK:1);
       }
       alive=live;
       geo.attributes.position.needsUpdate=geo.attributes.aCol.needsUpdate=geo.attributes.aMisc.needsUpdate=true;
@@ -1193,11 +1195,18 @@ function Build(){
     tor:(R,r,col,x,y,z,rx,ry,rz)=>add(new THREE.TorusGeometry(R,r,6,22),col,x,y,z,rx,ry,rz),
     mesh:mat=>new THREE.Mesh(G.joinGeoms(L),mat||vcMat())};
 }
+const _wp=new V3();
 function Stage(parent,spr,R,main,camera){
   const root=new THREE.Group();root.visible=false;parent.add(root);
   const ball=new THREE.Mesh(G.ballMesh.geometry,G.ballMesh.material);ball.visible=false;root.add(ball);
   const rings=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.RingGeometry(.82,1,48),glowMat(0xffffff,0));m.visible=false;m.renderOrder=4;root.add(m);rings.push({m,t:0,d:0,r0:0,r1:0,a:1})}
   const _p=new V3();
+  // How a set piece leaves. Whatever a piece still shows in its last EXIT seconds shrinks away to nothing (after the
+  // piece has set its own size for the frame, and put back before it does so again), and the sprites still in the air
+  // when it is cleared fade over the FADE seconds before that: nothing is cut off at full size.
+  const EXIT=.22,FADE=.3,exitL=[];
+  const unshrink=()=>{for(const m of exitL)m.scale.copy(m.userData.xs);exitL.length=0};
+  const shrink=(m,k)=>{if(!m.visible)return;(m.userData.xs||(m.userData.xs=new V3())).copy(m.scale);m.scale.multiplyScalar(k);exitL.push(m)};
   const S={root,spr,R,main,ball,cam:camera,t:0,dt:0,prev:0,no:0,def:null,q:1,sg:1,ox:0,oz:0,B:new V3(),x0:0,team:0,T:null,col:0,models:{},d:{},
     // sizes in a set piece are written at car scale and drawn BIG times larger, so they read from across the pitch
     em(x,y,z,vx,vy,vz,life,size,cell,hex,o){spr.emit(R,S.ox+S.sg*x,y,S.oz+S.sg*z,S.sg*vx,vy,S.sg*vz,life,size*BIG,cell,hex,o)},
@@ -1214,9 +1223,9 @@ function Stage(parent,spr,R,main,camera){
     at(time){return S.prev<time&&S.t>=time},
     model(name,make){let m=S.models[name];if(!m){m=S.models[name]=make();root.add(m)}m.visible=true;return m},
     world(x,y,z){return _p.set(S.ox+S.sg*x,y,S.oz+S.sg*z)},
-    shake(a){if(main){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.shake(a*clamp(1.3-d/70,.25,1))}},
-    flash(a){if(main){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.flash(a*clamp(1.2-d/150,.25,1))}},
-    snd(fn){const A=G.audio();if(A)try{fn(A,A.actx.currentTime,main?1:.6)}catch(e){}},
+    shake(a){if(main&&!S.mute){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.shake(a*clamp(1.3-d/70,.25,1))}},
+    flash(a){if(main&&!S.mute){const d=G.camera.position.distanceTo(S.world(S.x0,3,3));G.flash(a*clamp(1.2-d/150,.25,1))}},
+    snd(fn){const A=S.mute?null:G.audio();if(A)try{fn(A,A.actx.currentTime,main?1:.6)}catch(e){}},
     play(no,p,team){
       const def=GOALS[no];if(!def||def.gift)return false;
       S.stop();
@@ -1231,12 +1240,27 @@ function Stage(parent,spr,R,main,camera){
     step(dt){
       if(!S.def)return;
       S.prev=S.t;S.t+=dt;S.dt=dt;
-      if(S.t<S.def.dur)S.def.step(S,S.t,dt);
-      else if(S.t>=Math.min(S.def.dur+.9,3.3)||!spr.alive){S.stop();return}
-      else{for(const k in S.models)S.models[k].visible=false;ball.visible=false} // the models go at the end; the last sprites finish falling
+      const dur=S.def.dur,cut=Math.min(dur+.9,3.3);
+      if(S.t<dur){
+        unshrink();S.def.step(S,S.t,dt);
+        if(S.t>dur-EXIT){const u=1-(dur-S.t)/EXIT,k=Math.max(.001,1-u*u*(3-2*u));for(const n in S.models)shrink(S.models[n],k);shrink(ball,k)}
+      }
+      else if(S.t>=cut||!spr.alive){S.stop();return}
+      else{for(const k in S.models)S.models[k].visible=false;ball.visible=false} // the models have gone; the last sprites finish falling
+      spr.dim(R.lo,R.hi,clamp((cut-S.t)/FADE,0,1));
       for(const r of rings)if(r.m.visible){r.t+=dt;const k=r.t/r.d;if(k>=1){r.m.visible=false;continue}const e=Math.sqrt(k);r.m.scale.setScalar(lerp(r.r0,r.r1,e));r.m.material.opacity=r.a*(1-k);if(!r.flat)r.m.lookAt(camera.position)}
     },
-    stop(){S.def=null;root.visible=false;ball.visible=false;for(const k in S.models)S.models[k].visible=false;for(const r of rings)r.m.visible=false;spr.clear(R.lo,R.hi)},
+    // Builds a set piece ahead of time: plays it through once, silently and unseen (no sound, shake or flash), so every
+    // model it makes along the way exists, then draws the lot once (G.warmDraw) so the programs are built and the
+    // geometry is on the card. After this a goal makes nothing new.
+    warm(no,team){
+      const def=GOALS[no];if(!def||def.gift||S.def)return false;
+      S.mute=true;
+      try{S.play(no,_wp.set(0,3,G.AL),team);while(S.def&&S.t+.05<def.dur)S.step(.05);if(G.warmDraw)G.warmDraw([root,spr.pts],parent,camera)}
+      catch(e){console.error(e)}
+      S.mute=false;S.stop();return true;
+    },
+    stop(){unshrink();spr.dim(0,0,1);S.def=null;root.visible=false;ball.visible=false;for(const k in S.models)S.models[k].visible=false;for(const r of rings)r.m.visible=false;spr.clear(R.lo,R.hi)},
     get live(){return !!S.def}
   };
   return S;
@@ -1578,9 +1602,11 @@ const GOALS=[null,
       w.scale.setScalar(Math.max(.01,R0*backOut(seg(t,0,.3))*(1-seg(t,2.5,2.9))));
       if(t<.95){const k=seg(t,.1,.8);S.ball.position.set(lerp(S.d.b0.x,c.x,k),lerp(S.d.b0.y,BR*.7,k)+Math.sin(t*7)*.25,lerp(S.d.b0.z,c.z,k));S.ball.rotation.z=Math.sin(t*5)*.3}
       else if(t<1.36){const k=seg(t,.95,1.36);S.ball.position.set(c.x,lerp(BR*.7,12,1-(1-k)*(1-k)),c.z);S.ball.rotation.x+=dt*9}else S.ball.visible=false;
-      if(t<.95){const a=t*6.5;s.position.set(c.x+Math.cos(a)*5.2,-3.9,c.z+Math.sin(a)*5.2);s.rotation.set(0,-a,0);if(Math.random()<.6)S.em(s.position.x,.3,s.position.z,rand(-1,1),rand(2,4),rand(-1,1),.4,rand(.3,.5),CELL.drop,0xcfeaff,oDrop)}
-      else if(t<2.15){const a=seg(t,.95,2.15)*Math.PI;s.position.set(c.x-Math.cos(a)*6.5,Math.sin(a)*13-3,c.z);s.rotation.set(-Math.atan2(13*Math.cos(a),6.5*Math.sin(a)),Math.PI/2,0)}
-      else s.position.y=-30;
+      // the fin's circle ends on the side the shark leaps from, and it slips under just before; the leap starts from
+      // below the floor and the dive carries on down, so the shark never jumps from one place to another
+      if(t<.95){const a=Math.PI+(t-.95)*6.5,dip=seg(t,.8,.95);s.position.set(c.x+Math.cos(a)*5.2,-3.9-dip*dip*4,c.z+Math.sin(a)*5.2);s.rotation.set(0,-a,0);if(t<.85&&Math.random()<.6)S.em(s.position.x,.3,s.position.z,rand(-1,1),rand(2,4),rand(-1,1),.4,rand(.3,.5),CELL.drop,0xcfeaff,oDrop)}
+      else if(t<2.15){const a=seg(t,.95,2.15)*Math.PI,d=1-seg(t,.95,1.07);s.position.set(c.x-Math.cos(a)*6.5,Math.sin(a)*13-3-d*d*5,c.z);s.rotation.set(-Math.atan2(13*Math.cos(a),6.5*Math.sin(a)),Math.PI/2,0)}
+      else s.position.set(c.x+6.5,-3-(t-2.15)*34,c.z);
       const splash=(x,n)=>{S.burst(x,.4,c.z,n,8,22,1.1,.4,.9,[CELL.drop,CELL.disc],[0xcfeaff,0x5cc8ff,0xffffff],oDrop,.8);S.ring(x,.2,c.z,0xcfeaff,1,13,.6,1);S.shake(.6);S.snd((A,tt,v)=>{A.noise(tt,.5,900,.6,.4*v);A.noise(tt,.3,300,.7,.3*v,'lowpass')})};
       if(S.at(.97))splash(c.x-6,70);if(S.at(1.36))S.snd((A,tt,v)=>{A.noise(tt,.09,700,1,.4*v);A.tone(tt,.1,'square',140,70,.1*v)});if(S.at(2.05))splash(c.x+6,90);
     }
@@ -1918,7 +1944,7 @@ const GOALS=[null,
     dur:2.5,
     go(S){
       const A=area(S);
-      S.d.f=S.model('disco',()=>{const g=new THREE.Group(),W=A.w*2-6,L=A.l*.62,geo=new THREE.PlaneGeometry(W,L);geo.rotateX(-Math.PI/2);geo.translate(0,0,L/2);
+      S.d.f=S.model('discoFloor',()=>{const g=new THREE.Group(),W=A.w*2-6,L=A.l*.62,geo=new THREE.PlaneGeometry(W,L);geo.rotateX(-Math.PI/2);geo.translate(0,0,L/2);
         const fl=new THREE.Mesh(geo,fxShader('varying vec2 vP;void main(){vP=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
           'varying vec2 vP;uniform float uR,uA,uB,uTile;uniform vec3 uC[4];float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}'+
           'vec3 pk(float k){return k<.25?uC[0]:k<.5?uC[1]:k<.75?uC[2]:uC[3];}'+
@@ -2155,7 +2181,12 @@ const GOALS=[null,
   {gift:'bb-goal-event-horizon',dur:0},
   // 46 Herman: an exclusive gift like 22 (made for Shaw). It is drawn by herman.js, never by a Stage here; this entry
   // only lets the Kit list it for those who have it. An older page has no 46 here and plays the fireball.
-  {gift:'bb-goal-herman',dur:0}
+  {gift:'bb-goal-herman',dur:0},
+  // 47 Sandworm and 48 Doomfire: exclusive gifts like 22, made for the site's two owners (the Captains). Drawn by
+  // sandworm.js and doomfire.js, never by a Stage here; these entries only let the Kit list them for those who have them.
+  // An older page has no 47 or 48 here and plays the fireball.
+  {gift:'bb-goal-sandworm',dur:0},
+  {gift:'bb-goal-doomfire',dur:0}
 ];
 let mainStage=null;
 function goal(no,p,team){
@@ -2163,6 +2194,17 @@ function goal(no,p,team){
   const spr=sprites();
   if(!mainStage)mainStage=Stage(G.scene,spr,{lo:TRAIL_SLOTS*TRAIL_MAX,hi:spr.n,i:TRAIL_SLOTS*TRAIL_MAX},true,G.camera);
   return mainStage.play(no,p,team);
+}
+// see kitWarm in index.html: one explosion, for one team's colour, built before anyone scores with it
+const warmDone=new Set(),warmKey=(no,team)=>no+':'+(G.TEAM[team]?G.TEAM[team].col:team);
+const warmed=(no,team)=>!GOALS[no]||!!GOALS[no].gift||warmDone.has(warmKey(no,team));
+function warmGoal(no,team){
+  if(warmed(no,team))return true;
+  const spr=sprites();
+  if(!mainStage)mainStage=Stage(G.scene,spr,{lo:TRAIL_SLOTS*TRAIL_MAX,hi:spr.n,i:TRAIL_SLOTS*TRAIL_MAX},true,G.camera);
+  if(mainStage.live)return false;
+  warmDone.add(warmKey(no,team));
+  return mainStage.warm(no,team);
 }
 function update(dt){frameNo++;if(mainStage)mainStage.step(dt);if(mainSpr){mainSpr.cap(G.low()?90:150);mainSpr.update(dt)}}
 function clearGoal(){if(mainStage)mainStage.stop()}
@@ -2173,12 +2215,14 @@ function clearGoal(){if(mainStage)mainStage.stop()}
 // With the cosmetics switch on, you wear what your locker there owns and the choice is saved in that locker.
 // With only the garage switch on (as it is for a captain), every item is free and the choice is saved here as
 // boostball-kit ({slot: item id}).
+const TR=(s,v)=>window.BackRoomLang?BackRoomLang.t(s,v):s.replace(/\{(\w+)\}/g,(m,k)=>v&&v[k]!=null?v[k]:m);
 const CAT=()=>window.BackRoomCosmetics&&window.BackRoomCosmetics.gameItems?window.BackRoomCosmetics:null;
 const LISTS=[DECALS,TRAILS,GOALS,TOPPERS,HATS,WHEELS,ENGINES],TABS=['Decal','Boost trail','Goal explosion','Topper','Hat','Wheels','Engine'];
-// an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst, GOALS[45] Event Horizon, GOALS[46] Herman) is listed only for a player
+// an exclusive gift (GOALS[22] Carbon Star, GOALS[44] Cloudburst, GOALS[45] Event Horizon, GOALS[46] Herman, GOALS[47]
+// Sandworm, GOALS[48] Doomfire) is listed only for a player
 // who has it (G.giftOk: its owner, a captain, or the test switch), labelled with whom it was made for (G.giftFor)
 const giftOf=(slot,no)=>{const d=LISTS[slot]&&LISTS[slot][no];return d&&d.gift||''};
-const shown=(slot,no)=>{const g=giftOf(slot,no);return !g||!!(G.giftOk&&G.giftOk(g))};
+const shown=(slot,no)=>{const g=giftOf(slot,no);return g?!!(G.giftOk&&G.giftOk(g)):G.cosOn()||!window.GameShop||GameShop.has(SLOTS[slot],no)};   // while the shop is open, only what this player has won (../gameshop.js)
 function items(slot){
   const C=CAT(),L=C?C.gameItems('boostball',SLOTS[slot]).filter(it=>has(slot,it.no)&&shown(slot,it.no)):[];
   if(L.length||!LISTS[slot])return L;
@@ -2198,6 +2242,8 @@ function wear(slot,it){
   else{const o=saved();if(it)o[SLOTS[slot]]=it.id;else delete o[SLOTS[slot]];G.store.set('kit',JSON.stringify(o))}
   G.setKit(mine());paintMenu();
 }
+// "Wear it" in the shop, just after a drop (index.html, gameshop:wear): put it on, with its tab open. True once it is known
+function wearId(id){for(let s=0;s<SLOTS.length;s++){const it=items(s).find(x=>x.id===id);if(it&&owns(it)){tab=s;note='';wear(s,it);const b=document.getElementById('kit');if(b)b.scrollIntoView({block:'center'});return true}}return false}
 function botKit(){const r=(L,p)=>{if(Math.random()>=p)return 0;let i;do{i=1+Math.floor(Math.random()*(L.length-1))}while(!L[i]||L[i].gift);return i};   /* never a gift, nor a number this file does not know */return G.kitOf([r(DECALS,.7),r(TRAILS,.7),r(GOALS,.8),r(TOPPERS,.3),r(HATS,.3),r(WHEELS,.4)])}
 let tab=0,note='',swKey='';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2217,15 +2263,16 @@ function menu(){
     '@media (max-width:420px){#kit .kit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}';
   document.head.appendChild(st);
   const box=document.createElement('div');box.id='kit';
-  box.innerHTML='<div class="label">Kit <span style="text-transform:none;letter-spacing:0">· not public yet</span></div><div class="kit-tabs" role="tablist" aria-label="Kit">'+TABS.map((t,i)=>'<button type="button" role="tab" data-tab="'+i+'">'+t+'</button>').join('')+
+  box.innerHTML='<div class="label">Kit <span class="gs-cap" style="text-transform:none;letter-spacing:0">· not public yet</span></div><div class="kit-tabs" role="tablist" aria-label="Kit">'+TABS.map((t,i)=>'<button type="button" role="tab" data-tab="'+i+'">'+t+'</button>').join('')+
     '</div><div class="kit-grid" id="kitGrid" role="group"></div><div class="kit-foot"><p class="note" id="kitNote"></p><button type="button" id="kitPreview" hidden>Preview</button></div>';
   sw.after(box);
   box.addEventListener('click',e=>{
     const t=e.target.closest('[data-tab]');if(t){tab=+t.dataset.tab;note='';paintMenu();G.sfx('click');return}
     if(e.target.closest('#kitPreview')){preview(cur[2]);return}
+    if(e.target.closest('#kitShop')){if(window.GameShop)GameShop.open('game');return}
     const b=e.target.closest('[data-no]');if(!b)return;
     const no=+b.dataset.no,it=no?items(tab).find(x=>x.no===no):null;
-    if(it&&!owns(it)){note='<b>'+esc(it.name)+'</b> is not in your locker yet. <a href="/e63334287a3deaa3/shop/'+(/[?&]cosmetics=1/.test(location.search)?'?cosmetics=1':'')+'" style="color:var(--blue-2)">Shop</a>';paintMenu();return}
+    if(it&&!owns(it)){const od=CAT().odds(it.id);note='<b>'+esc(it.name)+'</b> is not in your locker yet. '+(od?esc(TR('{p}% chance in {drop}.',{p:od.pct,drop:od.name}))+' ':'')+'<button type="button" id="kitShop" style="color:var(--blue-2);background:none;border:0;padding:6px 4px;font:inherit;text-decoration:underline;cursor:pointer">'+esc(TR('Open the shop'))+'</button>';paintMenu();return}
     note='';wear(tab,it);G.sfx('click');if(tab===2&&it)preview(it.no);
   });
   document.addEventListener('backroom:cosmetics',()=>{G.setKit(mine());paintMenu()});
@@ -2268,7 +2315,7 @@ const _z=new V3();
 function garageFrame(Gr,dt){
   paintSwatches();
   if(!Gr.model)return false;
-  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // an exclusive gift's preview (carbon-star.js, cloudburst.js, event-horizon.js) is playing in the garage picture
+  if(G.giftFrame&&G.giftFrame(Gr,dt))return true;   // an exclusive gift's preview (carbon-star.js, cloudburst.js, event-horizon.js, herman.js, ...) is playing in the garage picture
   if(!pv){if(!(tab===1&&cur[1]))return false;pvInit(Gr)}
   const car=Gr.model.g;
   if(pv.stage.live){
@@ -2288,7 +2335,7 @@ function garageFrame(Gr,dt){
   return false;
 }
 
-return{has,dress,wheel,release,trail,goal,update,clearGoal,garageFrame,mine,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
+return{has,dress,wheel,release,trail,goal,warmGoal,warmed,get stage(){return mainStage},update,clearGoal,garageFrame,mine,wearId,menu,botKit,preview,engine,TOPPERS,HATS,WHEELS,ENGINES,
   DECALS,TRAILS,GOALS,CELL,paintDecal,decalSwatch,sheet,get stage(){return mainStage},get sprites(){return mainSpr},get pv(){return pv},get cur(){return cur},setTab(i){tab=i;paintMenu()},
   counts:()=>LISTS.map(L=>L.length-1)};
 };

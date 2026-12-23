@@ -120,6 +120,122 @@ zimbabwean dollar
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
+# ---- batch 16: coins and units people name as money, old coins and moneys, more countries, more crypto
+Nickel
+Dime
+Quarter
+Half dollar
+Silver dollar
+Eagle (US gold coin)|eagle|gold eagle
+Double eagle
+Half eagle
+Quarter eagle
+Half dime
+Mill|mil
+Sixpence
+Threepence|thruppence|threepenny bit
+Halfpenny|ha'penny|hapenny
+Half crown|half a crown
+Noble
+Unite
+Double florin
+Dupondius
+Follis
+Nummus
+Antoninianus
+Miliarense
+Didrachm
+Siglos
+Genovino
+Dobla
+Excelente
+Castellano
+Teston
+Bracteate
+Daalder
+Stuiver
+Duit
+Rijksdaalder
+Leeuwendaalder|lion dollar
+Ducaton|dukaton
+Altyn
+Chervonets
+Imperial (Russian coin)|imperial
+Poltina
+Ban liang
+Kaiyuan tongbao
+Liang
+Oban
+Bu
+Shu
+Rin
+Jeon
+Kurus|kurush
+Para
+Pie (Indian coin)|pie
+Varaha
+Manilla
+Katanga cross
+Mithqal
+Tally stick
+Shinplaster
+Trade dollar
+Maria Theresa thaler|maria theresa taler
+Rhodesian dollar
+Maltese lira
+Cypriot pound
+Slovak koruna
+lat|latvian lats|lats
+litas|lithuanian litas
+kroon|estonian kroon
+Luxembourg franc
+Russian ruble|russian rouble
+Cruzeiro real
+Special drawing rights|sdr
+Polkadot
+Avalanche (crypto)|avalanche
+Chainlink
+Stellar|stellar lumens|xlm
+Polygon (crypto)|polygon|matic
+Toncoin
+Dai
+Uniswap
+Ethereum Classic
+Namecoin
+Peercoin
+Tezos
+Cosmos (crypto)|cosmos
+Algorand
+Filecoin
+Hedera
+Bitcoin SV
+Assignat
+Hemidrachm
+Decadrachm
+Sceat|sceatta
+Styca
+Thrymsa
+Eyrir
+Tiyin|tyiyn
+Tetri
+Luma
+Qapik
+Kopiyka
+Pya
+Att
+Thebe
+Ngwee
+Butut
+Khoums
+Santim
+Sene
+Toea
+Seniti
+Lisente
+Avo
+Mongo
+Agora|agorot
+Diram
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 # the everyday ways of typing the big ones
@@ -189,6 +305,1016 @@ Continental dollar|continental|continental currency
 Maravedí|maravedi
 Pistole
 Daric
+Indian rupee
+Nepalese rupee
+Mauritian rupee
+Seychellois rupee
+Indonesian rupiah
+Japanese yen
+Chinese yuan|renminbi
+South African rand
+Mexican peso
+Colombian peso
+Philippine peso
+Dominican peso
+New Zealand dollar
+Singapore dollar
+Hong Kong dollar
+Zimbabwean gold
+Cayman Islands dollar
+Saudi riyal
+Yemeni rial
+UAE dirham|emirati dirham
+Jordanian dinar
+Libyan dinar
+Algerian dinar
+Serbian dinar
+Macedonian denar
+Bosnian convertible mark|convertible mark
+Bulgarian lev
+Moldovan leu
+Albanian lek
+Georgian lari
+Armenian dram
+Azerbaijani manat
+Kyrgyzstani som
+Tajikistani somoni
+Mongolian tugrik
+Lao kip
+Cambodian riel
+Myanmar kyat|burmese kyat
+Thai baht
+Bhutanese ngultrum
+Maldivian rufiyaa
+Afghan afghani
+Turkish new lira
+Kenyan shilling
+Nigerian naira
+Ghanaian cedi
+Malawian kwacha
+Mozambican metical
+Angolan kwanza
+Malagasy ariary
+Mauritanian ouguiya
+Gambian dalasi
+Sierra Leonean leone
+Peruvian sol
+Bolivian boliviano
+Paraguayan guarani
+Guatemalan quetzal
+Haitian gourde
+Lesotho loti
+Eritrean nakfa
+Sudanese dinar
+Comorian franc new
+Papua New Guinean kina
+Tongan paanga
+Samoan tala
+Vanuatu vatu
+CFP franc
+Icelandic krona
+Norwegian krone
+Hungarian forint
+Polish zloty
+Slovenian tolar
+Deutsche mark|deutschmark
+Sammarinese euro
+Vatican euro
+Monegasque euro
+Kosovan euro
+Montenegrin euro
+Ukrainian karbovanets
+Yugoslav new dinar
+Czechoslovak crown
+Mexican dollar
+Straits Settlements dollar
+British trade dollar
+Japanese trade dollar
+Hong Kong trade dollar
+Ming dynasty banknote
+Jiaozi
+Huizi
+Flying money
+Wen
+Liang silver
+Mace
+Candareen
+Cash coin
+Chinese cash
+Boat money
+Shell money
+Feather money
+Tabua
+Tevau
+Kula ring valuables
+Salt money
+Tea brick
+Cacao bean money
+Quinto
+Real columnario
+Macuquina
+Cob coin
+Gold escudo
+Doubloon de a ocho
+Cruzado novo
+Cruzeiro novo
+Peso convertible
+Sol de oro
+Nuevo peso
+Bolivar fuerte
+Bolivar soberano
+Bolivar digital
+Colon El Salvador|salvadoran colon
+Cordoba oro
+Jamaican pound
+Bahamian pound
+Bermuda dollar
+British Guiana dollar
+British Honduras dollar
+Newfoundland pound
+Canadian pound
+Upper Canada halfpenny
+Scrip
+Company scrip
+Bank of the United States note
+Silver certificate
+Gold certificate
+Federal Reserve note
+United States note
+Treasury note
+Fractional currency
+Postage currency
+Eisenhower dollar
+Susan B Anthony dollar
+Sacagawea dollar
+Morgan dollar
+Peace dollar
+Kennedy half dollar
+Buffalo nickel
+Indian head penny
+Lincoln cent
+Wheat penny
+Steel penny
+Mercury dime
+Roosevelt dime
+Washington quarter
+State quarter
+Standing Liberty quarter
+Barber dime
+Large cent
+Half cent
+Two cent piece
+Three cent nickel
+Twenty cent piece
+Gold dollar
+Three dollar gold piece
+Stella gold coin
+Krugerrand
+Gold Maple Leaf
+American Gold Eagle
+American Silver Eagle
+Britannia coin
+Vienna Philharmonic coin
+Panda coin
+Kangaroo gold coin
+Libertad coin
+Napoleon gold coin
+Vreneli
+Gold sovereign
+Half sovereign
+Guinea coin
+Shilling coin
+Florin coin
+Crown coin
+Double crown
+Twopence
+Groat coin
+Mark weight
+Pound Scots merk|merk
+Bawbee
+Plack
+Bodle
+Turner coin
+Unicorn coin
+Lion coin
+Ryal coin
+Rose noble
+Angel coin
+Laurel coin
+Shilling Scots
+Manx crown
+Jersey pound
+Guernsey penny
+Scottish pound
+Ulster bank note
+Bank of England note
+Toonie
+Pfennig coin
+Reichspfennig
+Rentenpfennig
+Kreuzer coin
+Heller coin
+Groschen coin
+Batzen coin
+Vierer
+Rappen coin
+Centime coin
+Sou coin
+Obole
+Ecu coin
+Franc germinal
+Napoleon d'or
+Franc a cheval
+Gros tournois
+Agnel
+Teston coin
+Liard coin
+Double tournois
+Kronenthaler coin
+Conventionsthaler coin
+Speciesthaler
+Reichsthaler coin
+Gulden coin
+Rhine gulden
+Goldgulden
+Ducat coin
+Venetian ducat
+Florentine florin
+Genoese genovino
+Lira coin
+Soldo coin
+Denaro
+Piastra
+Tari
+Grano
+Tornese
+Carlino coin
+Cavallo coin
+Baiocco coin
+Scudo coin
+Paolo coin
+Testone coin
+Marchetto
+Gazzetta
+Matapan
+Grosso coin
+Bagattino
+Real coin
+Maravedi coin
+Blanca
+Cuarto coin
+Ochavo
+Dobla coin
+Excelente coin
+Escudo coin
+Duro
+Peseta coin
+Centimo coin
+Real de vellon
+Cruzado coin
+Portuguese real
+Dobra coin
+Peca
+Moidore coin
+Tostao coin
+Vintem
+Pataco
+Reis
+Mil reis|milreis
+Conto
+Stuiver coin
+Duit coin
+Oortje
+Schelling
+Daalder coin
+Rijksdaalder coin
+Leeuwendaalder coin
+Ducaton coin
+Dubbeltje
+Kwartje
+Skilling coin
+Ore coin
+Daler
+Riksdaler
+Speciedaler
+Krone coin
+Fyrk
+Denga coin
+Polushka coin
+Altyn coin
+Grivennik
+Poltina coin
+Polupoltinnik
+Chervonets coin
+Rouble coin
+Sovznak note
+Kerenka note
+Grivna coin
+Kuna fur money
+Rezana
+Nogata coin
+Zolotnik
+Srebrenik coin
+Zlotnik coin
+Grosz coin
+Szelag
+Trojak
+Szostak
+Ort
+Talar
+Dukat
+Zloty coin
+Korona Hungarian
+Pengo note
+Adopengo note
+Filler coin
+Forint coin
+Ban coin
+Stotinka coin
+Para coin
+Akce coin
+Kurus coin
+Mecidiye
+Sultani coin
+Altin
+Beshlik
+Mahmudiye
+Qirsh coin
+Millieme
+Piastre coin
+Fils coin
+Dirham coin
+Dinar coin
+Mithqal coin
+Danik
+Dang coin
+Shahi coin
+Abbasi
+Toman coin
+Rial coin
+Qiran coin
+Ashrafi
+Larin coin
+Fulus
+Mohur coin
+Rupee coin
+Anna coin
+Pice coin
+Pie coin
+Paisa coin
+Fanam
+Pagoda coin
+Varaha coin
+Kori
+Dam
+Jital coin
+Tanka coin
+Rupiya
+Karshapana
+Punch marked coin
+Satamana
+Nishka
+Pana
+Kahapana
+Dinara
+Gadyana
+Suvarna
+Pratapa
+Hun
+Tola
+Bahar
+Kahan
+Damri
+Srang
+Sho
+Skar
+Chhertum
+Laari
+Fuang
+Salung
+Tical
+Att coin
+Pot duang|bullet money
+Tamlung
+Catty
+Pikul
+Sen coin
+Rin coin
+Mon coin
+Ryo coin
+Bu coin
+Shu coin
+Oban coin
+Koban coin
+Mameita gin
+Chogin
+Hansatsu
+Kan'ei Tsuho
+Jeon coin
+Hwan coin
+Yang coin
+Sangpyeong tongbo
+Chon coin
+Hao
+Xu
+Su Vietnamese
+Mach coin
+Quan
+Tien coin
+Ringgit coin
+Sen Malaysia
+Pitis
+Kupang
+Tampang
+Tin hat money
+Real Philippines
+Peso fuerte
+Centavo Philippines
+Sentimo
+Rupiah coin
+Sen Indonesia
+Gulden Netherlands Indies
+Kepeng
+Uang
+Kina coin
+Toea coin
+Tala coin
+Sene coin
+Paanga coin
+Seniti coin
+Vatu coin
+Tabua whale tooth
+Rai
+Red feather money
+Tridacna shell money
+Diwarra
+Tambu
+Mis
+Pound Australian
+Australian shilling
+Holey dollar
+Dump coin
+Rum currency
+Proclamation money
+New Zealand pound
+Cook Islands tenga
+Kiribati cent
+Fiji pound
+Samoan pound
+Tongan pound
+Rand coin
+Kruger pond
+Pond
+ZAR pound
+Rhodesian pound
+Nyasaland pound
+East African shilling note
+Kenya pound
+Somali shilling coin
+Djibouti franc
+Ethiopian talari|maria theresa talari
+Ethiopian dollar
+Matonya
+Amole|amole salt bar
+Gersh
+Eritrean lira
+Sudanese pound coin
+Egyptian piastre
+Millime
+Libyan pound
+Tunisian rial
+Moroccan franc
+Hassani
+Mazuna
+Algerian rial
+Budju coin
+Mauritanian khoums
+Senegalese franc
+Malian franc
+Guinean syli|syli
+Ghanaian pound
+Nigerian pound
+Gambian pound
+Sierra Leone pound
+Liberian dollar coin
+Krajina money
+Kissi money
+Manilla bracelet
+Cross money
+Katanga cross coin
+Copper ingot money
+Iron bar money
+Spear money
+Cloth money
+Raffia cloth
+Salt bar
+Kola nut currency
+Zimbabwe bond note|bond note
+RTGS dollar
+Zimbabwe gold coin|ZiG
+Zaire coin
+New zaire
+Congolese franc coin
+Burundi franc
+Rwandan franc coin
+Ugandan shilling coin
+Tanzanian shilling coin
+Zambian ngwee
+Malawi tambala|tambala
+Mozambican escudo
+Angolan kwanza reajustado
+Angolan novo kwanza
+Namibian cent
+Botswana thebe
+Lesotho sente|sente
+Swazi cent
+Malagasy franc
+Iraimbilanja coin
+Comoros franc
+Seychelles cent
+Mauritian cent
+Cape Verde centavo
+Sao Tome dobra coin
+Gabonese franc
+Cameroonian franc
+Chadian franc
+Congo Brazzaville franc
+Equatorial Guinea ekwele|ekwele
+Biafra shilling
+Aussie dollar|aussie
+Quid
+Simoleons
+Benjamins
+C note
+Sawbuck
+Bitcoin satoshi|satoshi
+Wei ether
+Gwei
+Binance USD
+TrueUSD
+Pax dollar
+PayPal USD
+Euro coin crypto
+Shiba Inu coin
+Pepe coin
+Bonk
+Dogwifhat
+Floki
+Sui
+Aptos
+Near
+Internet Computer
+Arbitrum
+Optimism
+Celestia
+Injective
+Render token
+Fetch ai
+The Graph
+Aave
+Maker
+Compound
+Curve
+Lido
+Pancakeswap
+Sushi
+Yearn finance
+Synthetix
+Chiliz
+Decentraland mana
+Sandbox sand
+Axie Infinity
+Apecoin
+Enjin coin
+Basic Attention Token
+Zilliqa
+Vechain
+Theta
+Hedera hashgraph
+EOS
+Neo
+Waves
+Qtum
+Icon
+Ontology
+Nano
+Harmony
+Kusama
+Fantom
+Sonic
+Klaytn
+Kava
+Flow
+Mina protocol
+Stacks
+Kaspa
+Ravencoin
+Dogecoin cash
+Feathercoin
+Primecoin
+Auroracoin
+Vertcoin
+Digibyte
+Siacoin
+Decred
+Horizen
+Grin
+Beam
+Libra
+Petro
+e-CNY|digital yuan
+e-krona
+Jam-Dex
+eNaira
+Digital euro
+Digital pound
+Linden dollar
+Robux
+V-Bucks
+Minecoins
+Rupees Zelda
+Bells
+Poke dollar
+Gil
+Zenny
+Caps
+Zeni
+Galleon
+Sickle
+Knut
+Republic credit
+Imperial credit
+Latinum
+Darsek
+Quatloo
+Monopoly money
+Schrute buck
+Stanley nickel
+Berry
+Subway token
+Arcade token
+Ration coupon
+Travelers cheque|travelers check
+Digital currency
+Cryptocurrency
+Stablecoin
+Central bank digital currency
+Time bank hours
+Bristol pound
+Brixton pound
+Lewes pound
+Totnes pound
+Stroud pound
+Cardiff pound
+BerkShares
+Ithaca hours
+Chiemgauer
+Sardex
+WIR franc
+Banco Palmas
+Eusko
+Abeille
+Sol violette
+Gonne
+Notgeld
+Emergency money
+Siege money
+Obsidional coin
+Camp money
+Prisoner of war scrip
+Military payment certificate
+Invasion money
+Allied military currency
+Occupation currency
+Plantation token
+Hard times token
+Conder token
+Trade token
+Wooden nickel
+Elongated coin
+Challenge coin
+Commemorative coin
+Bullion coin
+Proof coin
+Hacksilver piece
+Ring money
+Bracelet money
+Bead money
+Shell bead
+Dentalium shell money
+Clamshell money
+Whale tooth
+Dog teeth money
+Beaver pelt
+Tobacco money
+Cocoa beans
+Copper axe money
+Bronze knife money
+Bridge money
+Ant nose money
+Hell bank note|joss paper
+Indian anna coin
+Spanish real
+Portuguese escudo coin
+Venetian lira
+Milanese lira
+Neapolitan ducat
+Neapolitan piastra
+Sicilian onza|oncia
+Papal scudo
+Papal baiocco
+Tuscan paolo
+Genoese scudo
+Savoy lira
+Piedmontese lira
+Napoleonic lira
+Kingdom of Italy lira
+Venetian zecchino
+Byzantine solidus
+Byzantine histamenon
+Byzantine tetarteron
+Byzantine miliaresion
+Sasanian drachm
+Parthian drachm
+Kushan dinar
+Gupta dinar
+Indo-Greek drachm
+Athenian owl|owl tetradrachm
+Corinthian stater
+Aeginetan stater|turtle stater
+Lydian stater
+Croesid
+Electrum stater
+Persian siglos
+Achaemenid daric
+Celtic stater
+Gold quarter stater
+Roman sestertius coin
+Roman denarius coin
+Roman aureus coin
+Roman as coin
+Roman semis coin
+Roman triens
+Roman uncia
+Roman quadrans coin
+Roman dupondius coin
+Roman follis coin
+Roman siliqua coin
+Roman solidus coin
+Antoninianus coin
+Carolingian denier
+Anglo-Saxon penny
+Saxon sceat
+Viking penny
+Norman penny
+Long cross penny
+Short cross penny
+Hammered coin
+Milled coin
+Gold noble
+Spur ryal
+Sovereign of Henry VII
+Testoon
+Groat of Henry VIII
+Maundy money
+Cartwheel penny
+Bun penny
+Britannia penny
+Brass threepence
+Sixpence coin|tanner
+Silver threepence
+Fourpence
+Half farthing
+Third farthing
+Quarter farthing
+Decimal halfpenny
+New penny
+Twenty pence
+Fifty pence|50p
+Ten pence|10p
+Five pence|5p
+One penny|1p
+Crown of five shillings
+Double sovereign
+Five guinea
+Two guinea
+Half guinea
+Third guinea
+Quarter guinea
+Seven shilling piece
+Spade guinea
+Bank token
+Cartwheel twopence
+Irish penny
+Irish farthing
+Irish florin
+Irish half crown
+Irish shilling
+Irish sixpence
+Irish threepence
+Irish halfpenny
+Saorstat coin
+Barnacle bill coin
+Scottish merk
+Scottish dollar
+Scottish noble
+Bonnet piece
+Rider coin
+Scottish testoon
+Hardhead
+Lion of Scotland coin
+Ryal of Mary
+Sword and sceptre piece
+Thistle merk
+Thistle dollar
+Pistole of William
+Manx penny
+Isle of Man pound
+Jersey penny
+Jersey livre
+Guernsey double
+Alderney coin
+Gibraltar quarto
+Maltese grano
+Maltese scudo coin
+Ionian lepton
+Greek lepton|lepta
+Greek phoenix|phoenix currency
+Cretan drachma
+Samos drachma
+Cypriot piastre
+Cypriot shilling
+Cypriot cent|cypriot mil
+Palestine mil
+Israeli pruta
+Israeli agora
+Israeli lira
+Jordanian fils
+Iraqi fils
+Kuwaiti fils
+Bahraini fils
+Emirati fils
+Yemeni fils
+Saudi halala coin
+Qatari dirham
+Omani baisa coin
+Gulf rupee
+Persian Gulf rupee
+Indian rupee note
+Sri Lankan cent
+Nepalese paisa
+Bhutanese chetrum
+Maldivian laari
+Burmese pya
+Thai satang
+Lao att
+Cambodian sen
+Vietnamese hao
+Malaysian sen
+Singapore cent
+Brunei sen
+Indonesian sen
+Philippine sentimo
+Hong Kong cent
+Macanese avo
+Chinese fen
+Chinese jiao
+Taiwanese jiao
+Korean jeon
+North Korean chon
+Japanese sen
+Japanese rin
+Mongolian mongo
+Kazakh tiyn
+Kyrgyz tyiyn
+Uzbek tiyin
+Tajik diram
+Turkmen tenge coin
+Azerbaijani qapik
+Georgian tetri
+Armenian luma
+Russian kopek
+Ukrainian kopiyka
+Belarusian kapeyka
+Moldovan ban
+Romanian ban
+Bulgarian stotinka
+Serbian para
+Macedonian deni
+Albanian qindarka
+Bosnian fening
+Croatian lipa
+Slovenian stotin
+Hungarian filler
+Czech haler
+Slovak halier
+Polish grosz
+Lithuanian centas
+Latvian santims
+Estonian sent
+Finnish penni
+Swedish ore
+Norwegian ore
+Danish ore
+Icelandic eyrir
+Faroese oyra
+Greenlandic ore
+Dutch cent
+Belgian centime
+French centime
+Swiss centime
+Luxembourg centime
+Monegasque centime
+German pfennig
+Austrian groschen
+Italian centesimo
+Spanish centimo
+Portuguese centavo
+Andorran diner
+Sammarinese centesimo
+Vatican centesimo
+Maltese cent
+Cypriot euro cent
+Mexican centavo
+Guatemalan centavo
+Honduran centavo
+Salvadoran centavo
+Nicaraguan centavo
+Costa Rican centimo
+Panamanian centesimo
+Cuban centavo
+Haitian centime
+Dominican centavo
+Jamaican cent
+Bahamian cent
+Barbadian cent
+Trinidad cent
+Guyanese cent
+Surinamese cent
+Venezuelan centimo
+Colombian centavo
+Ecuadorian centavo
+Peruvian centimo
+Bolivian centavo
+Chilean centavo
+Argentine centavo
+Uruguayan centesimo
+Paraguayan centimo
+Brazilian centavo
+Canadian cent
+Canadian nickel
+Canadian dime
+Canadian quarter|caribou quarter
+Canadian fifty cent
+Bluenose dime
+Australian cent
+Australian twenty cent
+Australian fifty cent
+Australian two dollar coin
+Australian one dollar coin
+New Zealand cent
+Fijian cent
+Samoan sene
+Tongan seniti
+PNG toea
+Solomon cent
+Vanuatu centime
+Kiribati two dollar
+South African cent
+Namibian dollar coin
+Botswana thebe coin
+Zambian ngwee coin
+Malawian tambala coin
+Kenyan cent
+Ugandan cent
+Tanzanian senti
+Ethiopian santim
+Eritrean cent
+Somali senti
+Djiboutian centime
+Sudanese ghirsh
+Egyptian millieme
+Libyan dirham
+Tunisian millime
+Algerian centime
+Moroccan santim
+Nigerian kobo|kobo
+Ghanaian pesewa|pesewa
+Gambian butut
+Sierra Leonean cent
+Liberian cent
+Guinean centime
+Malagasy iraimbilanja
+Mauritian cent coin
+Seychellois cent
+Comorian centime
+Cape Verdean centavo
+Angolan centimo
+Mozambican centavo
+Lesotho sente coin
+Swazi cent coin
+Zimbabwean cent
+Rhodesian cent
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

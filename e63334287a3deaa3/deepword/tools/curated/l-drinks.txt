@@ -836,7 +836,6 @@ Stoney|stoney tangawizi
 Krest|krest bitter lemon
 Mazoe|mazoe orange crush
 Maheu|mahewu|mageu|amahewu
-Oros
 Ceres|ceres juice
 Liqui Fruit
 Qamar al-din|amar al din|qamar al deen
@@ -914,6 +913,976 @@ Lemon lime and bitters|llb
 Just Juice
 Fresh Up
 Raro
+# Teas, coffees and coffee-bar drinks by name, and more drinks that start with C
+Rose tea
+Lavender tea
+Nettle tea
+Fennel tea
+Licorice tea
+Cinnamon tea
+Cardamom tea
+Clove tea
+Turmeric tea
+Sage tea
+Thyme tea
+Rosemary tea
+Lemon balm tea
+Linden tea
+Elderflower tea
+Rosehip tea
+Blackberry leaf tea
+Raspberry leaf tea
+Dandelion tea
+Burdock tea
+Echinacea tea
+Valerian tea
+Passionflower tea
+Lemon verbena tea
+Spearmint tea
+Orange peel tea
+Osmanthus tea
+Goji tea
+Black bean tea
+Mulberry leaf tea
+Guava leaf tea
+Moringa tea
+Soursop leaf tea
+Bay leaf tea
+Sorrel tea
+Honeybush tea
+Coca tea|mate de coca
+Muna tea
+Horsetail tea
+Yarrow tea
+Catnip tea
+Anise tea
+Star anise tea
+Fenugreek tea
+Cumin tea|jeera water
+Ajwain tea
+Tulsi tea
+Ashwagandha tea
+Ginger lemon tea|lemon and ginger tea
+Honey ginger tea
+Apple cinnamon tea
+Spiced tea
+Russian tea
+Samovar tea
+Darjeeling tea
+Keemun tea
+Yunnan tea|dian hong
+Nilgiri tea
+Kenyan tea
+Scottish breakfast tea
+Russian caravan tea
+Prince of Wales tea
+Lady Grey tea
+Orange pekoe tea
+Masala tea
+Ginger milk tea
+Cardamom milk tea
+Sweet milk tea
+Lemongrass ginger tea
+Peach oolong tea
+Milk oolong tea
+Tieguanyin tea
+Silver needle tea
+White peony tea
+Gunpowder tea
+Sencha tea
+Kukicha tea
+Bancha tea
+Gyokuro tea
+Lapsang souchong tea
+Smoked tea
+Chrysanthemum pu erh
+Blooming tea|flowering tea
+Honey tea
+Lemon honey tea
+Cranberry tea
+Blackcurrant tea
+Strawberry tea
+Raspberry tea
+Mango tea
+Vanilla tea
+Caramel tea
+Chocolate tea
+Coconut tea
+Kona coffee
+Blue Mountain coffee|jamaican blue mountain
+Ethiopian coffee
+Colombian coffee
+Sumatra coffee
+Kenyan coffee
+Guatemalan coffee
+Costa Rican coffee
+French roast coffee
+Italian roast coffee
+Dark roast coffee
+Light roast coffee
+White coffee
+Milk coffee
+Sweet coffee
+Hazelnut coffee
+Vanilla coffee
+Caramel coffee
+Cinnamon coffee
+Mocha coffee
+Hazelnut latte
+Honey latte
+Lavender latte
+Gingerbread latte
+Eggnog latte
+Toffee nut latte
+Caramel brulee latte
+Chestnut praline latte
+Maple latte
+Spanish latte
+Rose latte
+Ube latte
+Peppermint hot chocolate
+White hot chocolate
+Salted caramel hot chocolate
+Mint hot chocolate
+Spiced hot chocolate
+Hot malted milk
+Hot lemonade
+Hot cranberry juice
+Hot ginger water
+Hot milk tea
+Hot mocha
+Hot oat milk
+Hot vanilla milk
+Hot honey lemon
+Coffee frappuccino
+Cookies and cream milkshake
+Coffee milkshake
+Citrus soda
+Cran raspberry
+Cantaloupe juice
+Cactus water
+Coconut kefir
+Chia fresca
+Chia water
+Carrot ginger juice
+Cherry lemonade
+Cucumber lemonade
+Chocolate egg cream
+Chocolate phosphate
+Cola float
+Cherry Sprite
+Citrus Punch
+Coke Life
+Coke Vanilla Zero
+Cott
+Cragmont
+Califia Farms
+Calistoga
+Crystal Geyser
+Cascade Ice
+Core water
+Coolatta
+Cold brew tonic|coffee tonic
+Charcoal lemonade
+Chlorophyll water
+Collagen water
+Chocolate Yoo-hoo
+Caramel milk
+Chai smoothie
+Cherry smoothie
+Coconut smoothie
+Chocolate protein shake
+Cucumber mint cooler
+Cold coffee
+Coconut horchata
+Chocolisto
+Ceremonial cacao|cacao drink
+Chocolate oat milk
+Condensed milk tea
+Coca-Cola Blak
+Coca-Cola Cherry Zero
+Coke Lime
+Cola Turka
+Cheribundi
+Cream soda float
+Creamsicle shake
+Cookie butter latte
+Cinnamon dolce latte
+Coconut milk latte
+Cold foam cold brew
+Cappuccino freddo
+Coconut cold brew
+Cherry juice drink
+Cranberry spritzer
+Citrus water
+Chamomile lemonade
+Cherry tea
+Ceylon cinnamon tea
+Cola Light
+Coconut milk tea
+Crystal boba
+Coffee jelly drink
+Coconut jelly drink
+Cendol drink
+Chè ba màu|che ba mau
+Calamansi tea
+Corn milk
+Corn juice
+Cucumber juice
+Coconut punch
+Christmas punch
+Nesbitt's
+Senzao
+Frutsi
+Bonafont
+Arrowhead water|Arrowhead
+Ozarka
+Zephyrhills
+Ice Mountain
+Lifewtr
+Bai
+Culture Pop
+KeVita
+Soylent
+Huel
+SlimFast|Slim Fast
+Florida's Natural
+Apple and Eve
+Tampico
+Fruitopia
+Harmless Harvest
+Ripple milk|Ripple
+Guru energy drink
+V energy drink
+Hell energy drink
+Tiger energy drink
+XL energy drink
+Battery energy drink
+Shark energy drink
+Pokka
+Bacchus
+Paper Boat
+Panakam
+Masala soda
+Ben Shaws
+Rola Cola
+Purdey's
+Belvoir
+Copella
+Red Kola
+Pub Squash
+Bickford's
+Kinnie
+Crodino
+Gazzosa
+Pschitt
+Banga
+Teisseire
+Grenadine
+Bitter Kas
+Bretaña
+Pritty
+Terma
+Tropical
+Fresco de cas
+Horchata de morro
+Kolashanpan
+Tiky
+Salvavidas
+Bigga
+Cydrax
+Busta
+Malta Carib
+Novida
+Kharoub
+Laban
+Barbican
+Moussy
+Mecca-Cola
+Parsi Cola
+Shezan
+Amrat Cola
+Şıra|Sira
+Yedigün
+Narzan
+Essentuki
+Jermuk
+Tan
+Kisel|Kissel
+Rice milk
+Hemp milk
+Goat milk
+Vanilla milk
+Virgin mojito|Nojito
+Switchel
+Shrub|Drinking vinegar
+Water kefir|Tibicos
+Rice water
+Lime juice
+Sea buckthorn juice
+Elderberry juice
+Loka
+Ramlösa
+MER
+Villa
+Farris
+Mozell
+Tuborg Squash
+Malt og Appelsín
+Mix
+Lavender lemonade
+Watermelon lemonade
+Peach lemonade
+Strawberry smoothie
+Banana smoothie
+Peanut butter smoothie
+Peanut butter milkshake
+Mint chocolate chip milkshake
+Frosty
+Blizzard drink
+Lime spider
+Coconut milkshake
+Tiger's milk
+Golden Monkey
+Guanabana nectar
+Spinach juice
+Turmeric shot
+Lemonade iced slush
+Pepsi Twist
+Pepsi Lime
+Pepsi Mango
+Pepsi Vanilla
+Pepsi Nitro
+Pepsi Fire
+Pepsi Throwback
+Pepsi One
+Pepsi AM
+Mountain Dew White Out|White Out
+Mountain Dew Major Melon|Major Melon
+Mountain Dew Spark
+Mountain Dew Zero Sugar
+Sprite Lymonade
+Sprite Tropical Mix
+Sprite Ice
+Fanta Exotic
+Fanta Shokata
+Fanta Peach
+Fanta Berry
+Fanta Fruit Twist
+7UP Free
+Dnl
+Hubert's Lemonade|Huberts
+Calypso lemonade
+Tum-E Yummies|Tummy Yummies
+Bug Juice
+Fruit2O
+Sobe
+Sobe Life Water
+Arizona Fruit Punch
+Nantucket Nectars
+Langers
+V8 Fusion
+Barley squash
+Spruce beer soda
+Lemon soda
+Peach soda
+Blue raspberry soda
+Watermelon soda
+Lychee soda
+Tamarind soda
+Mandarin soda
+Grapefruit soda
+Apple soda|Manzana soda
+Guava soda
+Mango soda
+Banana soda
+Bubblegum soda
+Cotton candy soda
+Blue cream soda
+Orange cream soda
+Tutti frutti soda
+Lemon-lime soda
+Bi Luo Chun tea|Biluochun
+Huangshan Maofeng tea
+Junshan Yinzhen tea
+Dian Hong tea|Yunnan black tea
+Jin Jun Mei tea
+Rou Gui tea
+Shui Xian tea
+Dong Ding oolong tea|Dong Ding
+Alishan oolong tea|Alishan tea
+Oriental Beauty tea
+Baozhong tea|Pouchong tea
+Phoenix Dancong tea|Dancong tea
+Liu Bao tea
+Anji Bai Cha tea|Anji white tea
+Lu An Gua Pian tea|Melon seed tea
+Tai Ping Hou Kui tea
+Xinyang Maojian tea
+Yellow tea
+Dark tea|Hei cha tea
+Kabusecha tea
+Tamaryokucha tea
+Shincha tea
+Konacha tea
+Kelp tea|Kombu tea|Kobucha
+Cherry blossom tea|Sakura tea|Sakurayu
+Job's tears tea|Yulmu tea|Hatomugi tea|Coix tea
+Plum tea|Maesil tea
+Quince tea|Mogwa tea
+Ssanghwa tea|Ssanghwacha
+Cassia seed tea
+Solomon's seal tea|Dunggeulle tea
+Elaichi chai|Cardamom chai
+Tandoori chai
+Zafrani chai|Saffron chai
+Teh halia
+Teh O
+Teh C
+Kopi susu coffee|Kopi susu
+Kopi joss coffee|Kopi joss|Charcoal coffee
+Kopi gu you coffee|Kopi gu you
+Kopi jahe coffee|Kopi jahe|Ginger coffee
+Teh poci tea|Teh poci
+Shir chai
+Tuareg tea
+Cypriot coffee
+Serbian coffee
+Yemeni coffee
+Viennese coffee|Wiener Melange|Melange
+Espresso con panna|Cafe con panna
+Ginseng coffee|Caffe al ginseng
+Espressino coffee|Espressino
+Caffe misto latte|Caffe misto|Cafe misto
+Black eye coffee|Black eye
+Dead eye coffee|Dead eye
+Long macchiato
+Magic coffee
+Brown sugar latte
+Almond milk latte
+Soy latte
+Taro latte
+Hojicha latte
+Sweet potato latte|Goguma latte
+Black sesame latte
+Injeolmi latte
+Tiramisu latte
+Pistachio latte
+Cinnamon latte
+Tea latte
+Rooibos latte|Red latte
+Red cappuccino|Rooibos cappuccino
+Maple pecan latte
+Sugar cookie latte
+Apple crisp macchiato
+Hazelnut macchiato
+Aeropress coffee
+Siphon coffee|Syphon coffee|Vacuum pot coffee
+Chemex coffee
+Cowboy coffee|Campfire coffee
+Boiled coffee|Kokekaffe
+Swedish egg coffee
+Half caff coffee|Half caff
+Camp Coffee
+Cacao husk tea|Cacao tea|Cocoa shell tea
+Spanish hot chocolate|Chocolate a la taza
+Viennese hot chocolate|Chocolat viennois
+Caramel hot chocolate
+Hazelnut hot chocolate
+Orange hot chocolate
+Chili hot chocolate|Aztec hot chocolate
+Hot Dr Pepper
+Hot Calpis
+Hot yuzu
+Hot canned coffee
+Almond tea|Xingren cha
+Hot coke with ginger|Hot ginger coke|Boiled coke with ginger
+Hot lemon coke|Hot coke with lemon
+Hot lemon tea
+Hot almond milk
+Brown sugar ginger tea
+Longan red date tea|Longan tea
+Eight treasure tea|Babao cha|Eight treasures tea
+Kuding tea|Kudingcha
+Jiaogulan tea
+Monk fruit tea|Luo han guo tea
+Tangerine peel tea|Chenpi tea
+Hawthorn tea
+Honeysuckle tea
+Chicory root tea
+Kumbakonam degree coffee|Degree coffee
+Jaggery coffee|Bellam coffee|Karupatti coffee
+Jaggery tea|Gur chai
+Dry ginger coffee|Sukku coffee|Sukku kaapi|Chukku kaapi
+Kangra tea
+Sikkim tea|Temi tea
+Dooars tea
+Munnar tea
+Nepali tea|Ilam tea
+Uva tea
+Dimbula tea
+Nuwara Eliya tea
+Rwandan tea
+Malawi tea
+Azerbaijani tea
+Persian tea
+Georgian tea
+Fireweed tea|Ivan chai|Koporye tea
+Yorkshire Tea
+Tetley tea|Tetley
+PG Tips tea|PG Tips
+Typhoo tea|Typhoo
+Twinings tea|Twinings
+Barry's Tea|Barrys
+Lyons Tea
+Red Rose tea
+Bigelow tea|Bigelow
+Celestial Seasonings tea|Celestial Seasonings
+Sleepytime tea
+Constant Comment tea|Constant Comment
+Stash tea
+Harney and Sons tea|Harney and Sons
+Yogi tea
+Pukka tea|Pukka
+Dilmah tea|Dilmah
+Ahmad Tea
+Tata Tea
+Red Label tea|Brooke Bond Red Label|Brooke Bond
+Taj Mahal tea
+Wagh Bakri tea|Wagh Bakri
+Cadbury hot chocolate|Cadbury drinking chocolate
+Galaxy hot chocolate
+Options hot chocolate
+Carnation hot chocolate
+Ibarra hot chocolate|Ibarra|Chocolate Ibarra
+Ghirardelli hot cocoa
+Hershey's cocoa
+Van Houten cocoa
+Droste cocoa
+Marmite hot drink|Hot Marmite
+Hot orange squash|Hot orange
+Mulled apple juice|Hot spiced apple juice
+Hot cranberry cider
+Caramel apple cider
+Hot raspberry|Horka malina
+Menengic coffee|Menengic kahvesi|Terebinth coffee|Pistachio coffee
+Dibek coffee|Dibek kahvesi
+Mirra coffee|Mirra
+Cinnamon roll latte
+Condensed milk coffee
+Hot Vietnamese milk coffee|Ca phe sua nong
+Lotus tea|Tra sen
+Artichoke tea|Tra atiso
+Hot Thai tea|Cha ron
+Thai traditional coffee|Kafae boran
+Korean mix coffee|Dabang coffee|Mix coffee|Maxim coffee
+Hazelnut espresso|Caffe alla nocciola
+Nescafe tarik coffee|Nescafe tarik
+Ipoh white coffee
+Old Town White Coffee
+G7 coffee
+Trung Nguyen coffee|Trung Nguyen
+Sanka coffee|Sanka
+Taster's Choice coffee|Tasters Choice
+Cafe Bustelo coffee|Cafe Bustelo|Bustelo
+Cafe Pilon coffee|Cafe Pilon|Pilon
+Cafe du Monde coffee|Cafe du Monde
+Cafe La Llave coffee|Cafe La Llave
+Lavazza coffee|Lavazza
+Illy coffee|Illy
+Kenco coffee|Kenco
+Douwe Egberts coffee|Douwe Egberts
+Jacobs coffee|Jacobs
+Tchibo coffee|Tchibo
+Nespresso coffee|Nespresso
+Moccona coffee|Moccona
+Bru coffee|Bru
+Chock full o'Nuts coffee|Chock full o Nuts
+Community Coffee
+Peet's coffee|Peets
+Dunkin coffee
+Starbucks coffee
+Caribou Coffee
+Keurig coffee|K-cup coffee
+Chocolate chai
+Chanca piedra tea
+Cat's claw tea|Una de gato tea
+Cedar tea
+Chocolate mint tea
+Chun mee tea
+Coriander tea
+Chagaccino latte|Chagaccino
+Pine needle tea
+Spruce tip tea
+Labrador tea
+Birch tea|Chaga tea
+Mullein tea
+Marshmallow root tea
+Slippery elm tea
+Olive leaf tea
+Hawthorn berry tea
+Milk thistle tea
+Red clover tea
+Skullcap tea
+St John's wort tea
+Yerba santa tea
+Mormon tea|Ephedra tea
+Senna tea
+Persimmon leaf tea
+Loquat leaf tea|Biwa cha
+Bamboo leaf tea
+Ginkgo tea
+Lotus leaf tea
+Mugwort tea|Ssuk tea
+Perilla tea|Shiso tea
+Roasted corn tea
+Burdock root tea
+Kumquat tea
+Pomelo tea
+Lychee black tea|Lychee tea
+Rose black tea
+Mayan hot chocolate
+Peanut butter hot chocolate
+Lavender hot chocolate
+Hot white chocolate
+Ruby hot chocolate
+Vegan hot chocolate
+Malted hot chocolate
+Hot carob
+Honey cinnamon tea
+Garlic tea
+Onion tea
+Saffron tea
+Orange spice tea
+Christmas tea
+Bedtime tea
+Detox tea
+Afternoon tea blend
+Decaf tea
+Fruit tea
+Berry tea
+Blueberry tea
+Pomegranate tea
+Apple spice tea
+Pumpkin spice tea
+Pumpkin chai
+Vanilla chai
+Chocolate coffee
+Mint mocha
+Orange mocha
+Raspberry mocha
+Coconut mocha
+Toasted white chocolate mocha
+Salted caramel mocha
+Salted caramel latte
+Pecan latte
+Toffee latte
+Butterscotch latte
+Almond latte
+Coconut latte
+Banana latte
+Strawberry latte
+Mint latte
+Nutella latte
+Biscoff latte
+Marshmallow latte
+S'mores latte
+White chocolate latte
+Dulce de leche latte
+Horchata latte
+Churro latte
+Cajeta latte
+Mazapan latte
+Flat white coffee
+Cappuccino con panna
+Dry cappuccino
+Wet cappuccino
+Bone dry cappuccino
+Espresso romano
+Coca-Cola Citra
+Coca-Cola Clear
+Coca-Cola Plus
+Coca-Cola Energy
+Coca-Cola Orange Vanilla|Orange Vanilla Coke
+Coca-Cola Raspberry
+Coca-Cola Ginger
+Coca-Cola Cinnamon
+Coca-Cola Dreamworld
+Coca-Cola Byte
+Coca-Cola Move
+Coca-Cola Y3000
+Coca-Cola Ultimate
+Coca-Cola Oreo
+Coca-Cola C2
+Coca-Cola Peach
+Coca-Cola Georgia Peach
+Coca-Cola California Raspberry
+Coca-Cola Light Sango
+Coca-Cola Black Cherry Vanilla
+Coca-Cola Marshmello
+Cherry Fanta
+Cherry Crush
+Cherry RC
+Cherry Vanilla Dr Pepper
+Chocolate soda
+Chocolate smoothie
+Chocolate soy milk
+Chocolate almond milk
+Chocolate Nesquik|Chocolate Quik
+Club Cola
+Chek cola|Chek
+C&C Cola
+Cricket Cola
+Corsica Cola
+Curiosity Cola
+Cavan Cola
+Cawston Press
+Cascal
+Choc-Ola
+Cacolac
+Chocoleche
+Cherry cream soda
+Cola Shaler
+Cifrut
+Ciel
+Cielo
+Cristal water|Agua Cristal
+Crystal Springs
+Culligan water|Culligan
+Contrex
+Cristaline
+Chaudfontaine
+Courmayeur
+Carola
+Coconut soda
+Coconut lassi
+Cocada
+Cantaloupe smoothie
+Carrot smoothie
+Carrot orange juice
+Carrot apple juice
+Carrot milk
+Cherimoya juice|Chirimoya juice
+Cranberry lemonade
+Cranberry soda
+Cranberry ginger ale
+Citronnade
+Citrus Cooler Gatorade|Citrus Cooler
+Cucumber Lime Gatorade
+Custard apple milkshake|Custard apple shake|Sitaphal shake
+Chikoo shake|Chikoo milkshake|Sapota milkshake
+Cold coco
+Chicha de piña
+Cremolada
+Cholado
+Chamoyada
+Chamango
+Cupuaçu juice
+Camu camu juice
+Carambola juice|Starfruit juice
+Chá mate
+Calamansi soda
+C2
+Cobra energy drink|Cobra
+Cali
+Chanmery
+Coolpis
+Cawy
+Caffeine Free Mountain Dew
+Caffeine Free Dr Pepper
+Cactus juice|Prickly pear juice
+Cactus lemonade|Prickly pear lemonade
+Chayote juice
+Chanh muối|Salted lime drink
+Chanh đá|Chanh da
+Cherry Italian soda
+Creamsicle float
+Cherry Coke float
+Cola Baladin
+Club Lemon
+Club Rock Shandy
+Cinnamon water|Agua de canela
+Coriander water|Dhania water
+Chandan sharbat|Sandalwood sharbat
+Cinderella mocktail|Cinderella
+Cucumber cooler
+Cucumber mint lemonade
+Cucumber agua fresca|Agua de pepino
+Citrus fizz
+Cherry fizz
+Cherry limeade slush
+Cherry smash
+Catawba juice|Sparkling Catawba
+Cereal milk
+Camel milk
+Chan
+Carao drink|Fresco de carao
+Chinchivi
+Chilacayote water|Agua de chilacayota
+Cebadina
+Chontaduro juice
+Curuba juice|Sorbete de curuba
+Corozo juice
+Carato
+Colita
+Capilé
+Chernogolovka
+Caramel milkshake
+Cookie dough milkshake
+Cotton candy frappuccino
+Cake batter milkshake|Birthday cake milkshake
+Cherry milkshake
+Caffè freddo
+Caffè del nonno
+Caffè leccese|Caffe in ghiaccio
+Crema di caffè
+Café con hielo
+Café del tiempo
+Chocolate frappe
+Chocolate egg cream soda
+Caramel cream soda
+Cranberry apple juice
+Cranberry grape juice
+Cranberry pomegranate juice
+Cranberry orange juice
+Coconut pineapple juice
+Coconut lime water
+Citrus green juice
+Cherry limeade soda
+Cherry Vanilla Pepsi
+Cherry Vanilla Coke Zero
+Cherry Sprite Zero
+Cherry Pepsi Zero
+Cheerwine Zero
+Cheerwine float
+Canada Dry Cranberry Ginger Ale
+Canada Dry Blackberry Ginger Ale
+Canada Dry Bold
+Canada Dry Lemonade
+Country Time Pink Lemonade
+Crush Pineapple|Pineapple Crush
+Crush Peach|Peach Crush
+Crush Watermelon|Watermelon Crush
+Capri Sun Fruit Punch
+Capri Sun Pacific Cooler|Pacific Cooler
+Capri Sun Strawberry Kiwi
+Capri Sun Wild Cherry
+Capri Sun Roarin' Waters|Roarin Waters
+Celsius Kiwi Guava
+Celsius Sparkling Orange
+Chobani drink|Chobani yogurt drink
+Chocolate Ensure
+Chocolate Muscle Milk
+Chocolate Fairlife
+Chocolate Silk
+Chocolate Oatly
+Chocolate kefir
+Chocolate banana smoothie
+Chocolate peanut butter smoothie
+Chocolate peanut butter shake
+Chocolate strawberry shake
+Chocolate cherry shake
+Chocolate mint shake
+Chocolate cow
+Chia seed drink
+Chia lemonade
+Chlorophyll drink
+Charcoal water
+Coconut chia drink
+Cold-pressed green juice
+Carrot beet juice
+Carrot turmeric juice
+Celery apple juice
+Cucumber celery juice
+Cucumber melon water
+Citrus mint water
+Cherry lime water
+Coconut pineapple smoothie
+Coconut mango smoothie
+Cherry banana smoothie
+Cherry almond smoothie
+Cranberry smoothie
+Cantaloupe milkshake
+Cashew shake|Cashew milkshake
+Caramel banana shake
+Cinnamon roll milkshake
+Cinnamon Toast Crunch milkshake
+Cheesecake milkshake
+Cookie butter milkshake
+Cotton candy milkshake
+Cotton candy slush
+Cherry limeade Slurpee
+Cream slush
+Coconut slush
+Cola slushie
+Cactus Cooler slush
+Calamansi slush
+Calamansi honey drink
+Cantaloupe slush
+Coconut jelly milk
+Coconut pandan drink|Buko pandan drink
+Coco Max|Cocomax
+Chabaa juice|Chabaa
+Cheese foam fruit drink|Cheese foam drink
+Colada de avena
+Colada de maíz
+Chucula
+Chicha de avena
+Chicha de quinoa|Quinoa drink
+Chicha de maní
+Cebada con leche
+Cas juice
+Ciruela juice|Jocote drink
+Citrus Twist Kool-Aid
+Cott Cola
+Chubby Bubble Gum soda
+Cawy Watermelon|Watermelon Cawy
+Cawy Lemon-Lime
+Cabana lemonade
+Calypso Ocean Blue Lemonade|Ocean Blue Lemonade
+Cherikee Red
+Cherry Lime Bubly
+Cherry Bubly
+Coconut LaCroix
+Cran-Raspberry LaCroix
+Cerise Limon LaCroix
+Cranberry Lime seltzer
+Cherry Pomegranate seltzer
+Clementine Izze
+Clementine San Pellegrino|Clementina
+Chinotto San Pellegrino
+Cortese
+Chinotto Neri
+Club-Mate Cola
+Club-Mate Winter
+Capri-Sun Multivitamin|Multivitamin juice
+Cassis schorle|Johannisbeerschorle
+Cola orange
+Citro
+Citron soda
+Calamondin juice
+Cornelian cherry juice|Cornelian cherry sherbet
+Cherry kompot|Cherry compote drink
+Cherry sharbat|Sharbat albalou|Sour cherry sherbet
+Carob molasses drink|Carob sharbat
+Cucumber doogh
+Carbonated doogh
+Cumin lassi|Jeera lassi
+Chikoo lassi
+Custard apple lassi
+Cardamom lassi
+Cashew lassi|Kaju lassi
+Chilled coconut water
+Coconut milk drink
+Cantaloupe seed drink|Horchata de melon
+Chocolate horchata
+Citrus kombucha
+Cherry kombucha
+Cranberry kombucha
+Cucumber kombucha
+Cayenne lemonade|Master cleanse lemonade
+Cayenne shot
+Cascara soda|Cascara fizz
 
 [drop]
 # Not a drink: a company, and a description from a dictionary.

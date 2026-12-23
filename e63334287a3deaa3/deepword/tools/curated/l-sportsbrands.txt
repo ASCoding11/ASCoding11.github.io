@@ -879,3 +879,989 @@ House of Highlights
 Star Sports
 SuperSport
 talkSPORT
+# ---- more brands: outdoor and climbing, Decathlon's own brands, running, team kit, cricket, hockey, lacrosse, baseball,
+# racket sports, golf, bikes and bike parts, gym kit, combat sports, swimming, skate, surf, kite and snow
+Hanwag
+Lowa
+Meindl
+Asolo
+Zamberlan
+Black Yak
+Kolon Sport
+Ortovox
+Gregory
+Mystery Ranch
+Kelty
+Big Agnes
+Therm-a-Rest|thermarest
+Sea to Summit
+Nemo
+Hilleberg
+Exped
+Ultimate Direction
+Salewa
+Dynafit
+Montane
+Paramo
+Wild Country
+Mad Rock
+Butora
+Tenaya
+Ocun
+Beal
+Edelweiss
+CAMP
+Grivel
+Climbing Technology
+Trango
+Moon Climbing
+Tribord
+Inesis
+Wedze
+Kiprun
+Rockrider
+Forclaz
+Simond
+Olaian
+Nabaiji
+Caperlan
+Oxelo
+Kuikma
+Solognac
+Satisfy
+District Vision
+Bandit Running
+Janji
+Oiselle
+Saysky
+Norda
+Nnormal
+VJ Shoes|vj
+Soar Running|soar
+Capelli
+Stanno
+Masita
+Acerbis
+Pantofola d'Oro|pantofola doro
+BAS
+Woodworm
+Newbery
+Salix
+Hunts County
+Laver and Wood|laver & wood
+Kippax
+Albion
+Shrey
+Moonwalkr
+Kingsgrove
+Gryphon
+TK Hockey|tk
+Dita
+Mazon
+Malik
+JDH
+Ritual Hockey
+Brabo
+Indian Maharadja
+Mercian
+OBO
+Koho
+Jofa
+Vaughn
+Brian's|brians
+Itech
+Hespeler
+East Coast Dyes|ecd
+StringKing
+Epoch
+Gait
+Nokona
+Old Hickory
+Chandler
+Dove Tail
+Axe Bat
+Mako
+44 Pro
+Akadema
+Boombah
+Sam Bat
+ProKennex
+Diadem
+Kirschbaum
+Polyfibre
+Signum Pro
+Toalson
+Snauwaert
+Ashaway
+Apacs
+Forza
+RSL
+Felet
+Kawasaki
+Kumpoo
+Donic
+Tibhar
+Andro
+Yasaka
+Xiom
+Victas
+TSP
+Gewo
+Palio
+Sanwei
+729 Friendship
+Adams Golf|adams
+Nike Golf
+Ben Hogan
+Tour Edge
+Sub 70
+Miura
+Vokey
+Bettinardi
+Evnroll
+LA Golf
+Fujikura
+Golf Pride
+Lamkin
+SuperStroke
+Puma Golf
+Galvin Green
+Peter Millar
+Greyson
+Malbon
+Sun Mountain
+Ogio
+Jones Sports
+Bag Boy
+Clicgear
+Motocaddy
+Stewart Golf
+PowaKaddy
+Vice Golf
+Volvik
+Precept
+MacGregor
+Ram Golf
+Tommy Armour
+Benross
+Krank
+Ecco Golf
+Voice Caddie
+Shot Scope
+Arccos
+SkyCaddie
+Orange Bikes|orange
+Nukeproof
+Vitus
+Whyte
+Cotic
+YT Industries|yt
+Propain
+Radon
+Rose Bikes
+Lapierre
+Haibike
+Stevens
+Corratec
+KTM
+Basso
+Argon 18
+Cipollini
+3T
+Bottecchia
+Olmo
+Gios
+Eddy Merckx
+Pegoretti
+Moots
+Litespeed
+Lynskey
+Niner
+Devinci
+Guerrilla Gravity
+Knolly
+Banshee
+Mondraker
+BH
+Megamo
+Tern
+Dahon
+Bike Friday
+Strida
+Pashley
+Electra
+Linus
+State Bicycle
+Cinelli
+Bombtrack
+WeThePeople|wtp
+Sunday Bikes
+Fit Bike Co
+Subrosa
+Eastern Bikes
+Hoffman Bikes
+Kuwahara
+DT Swiss
+Chris King
+Race Face
+Industry Nine
+FSA
+Ritchey
+Thomson
+Deda
+Fizik
+Selle Italia
+Brooks England
+Prologo
+Crankbrothers
+Speedplay
+Hammerhead
+Bryton
+Lezyne
+Topeak
+Blackburn
+Knog
+Lupine
+Magicshine
+Hayes
+Magura
+TRP
+Tektro
+Manitou
+Marzocchi
+Cane Creek
+Ohlins
+Hunt Wheels
+Roval
+Reynolds
+Fulcrum
+Bontrager
+Northwave
+Sidi
+DMT
+Bont
+Gaerne
+Sweet Protection
+Gore Wear|gore
+MAAP
+Pas Normal Studios
+Velocio
+Attaquer
+Cafe du Cycliste
+Isadore
+Black Sheep Cycling
+Sportful
+Nalini
+Q36.5
+Bioracer
+Kalas
+Vermarc
+dhb
+Galibier
+Saris
+CycleOps
+Favero
+4iiii
+Quarq
+SRM
+Rotor
+TrainerRoad
+Rouvy
+Matrix Fitness
+Star Trac
+Keiser
+Assault Fitness
+Sole Fitness
+Horizon Fitness
+Echelon
+Ergatta
+Total Gym
+Rep Fitness
+Titan Fitness
+Bells of Steel
+Hoist
+Body-Solid|body solid
+Marcy
+Weider
+Gold's Gym|golds gym
+PowerBlock
+Ironmaster
+Kabuki Strength
+Westside Barbell
+Texas Power Bar
+American Barbell
+Again Faster
+Onnit
+Perform Better
+Escape Fitness
+Jordan Fitness
+Physical Company
+Ziva
+CAP Barbell
+Valeo
+Schiek
+Inzer
+Titan Support Systems
+Iron Bull Strength
+Stoic
+Slingshot
+Top King
+Yokkao
+Raja Boxing
+Boon Sport
+Grant Boxing
+Century Martial Arts|century
+RDX
+Sanabul
+Hatashita
+Fuji Sports
+Tatami Fightwear|tatami
+Shoyoroll
+Kingz
+Gameness
+Hyperfly
+Progress Jiu Jitsu
+Throwdown
+Cage Fighter
+Pro Mex
+Funkita
+Funky Trunks
+Jolyn
+Jaked
+Blueseventy
+HUUB
+Zone3
+Sailfish
+Head Swimming
+Kiefer
+Amanzi
+Supreme
+Palace
+Krooked
+Anti Hero
+Real Skateboards
+Deathwish
+Alien Workshop
+World Industries
+Darkstar
+Polar Skate Co
+Magenta
+Quasi
+Jart
+Habitat
+Zoo York
+Mob Grip
+Jessup
+Krux
+Tensor
+Ace Trucks
+OJ Wheels
+Ricta
+Mini Logo
+Bronson Speed Co
+Landyachtz
+Carver
+Madrid Skateboards
+Z-Flex
+Hamboards
+Futures Fins|futures
+Al Merrick
+Pyzel
+JS Industries
+DHD
+Sharp Eye
+Haydenshapes
+Torq
+NSP
+Softech
+Catch Surf
+Wavestorm
+Creatures of Leisure
+Ocean and Earth|ocean & earth
+Matuse
+Need Essentials
+Buell
+Mystic
+North Kiteboarding|north
+Cabrinha
+Naish
+Duotone
+F-One|f one
+Core Kiteboarding
+Ozone
+Airush
+Starboard
+Red Paddle Co
+iRocker
+JP Australia
+Severne
+NeilPryde
+Goya
+Gaastra
+Tabou
+Kastle
+Stockli
+DPS
+4FRNT
+Icelantic
+J Skis
+ON3P
+Folsom
+Majesty
+Zag
+Ski Trab
+Full Tilt
+Roxa
+Tyrolia
+G3
+Leki
+Komperdell
+Kombi
+Hestra
+Yes Snowboards|yes
+Bataleon
+Union Bindings|union
+Now Bindings
+Endeavor
+Weston
+Korua
+Gentemstick
+Moss Snowstick
+Bogner
+Kjus
+Phenix
+Goldwin
+686
+Airblaster
+Picture Organic
+Orage
+Rojo
+Protest
+Flylow
+Strafe
+Trew Gear
+Toko
+Holmenkol
+OneBall
+Erke
+Qiaodan
+Guirenniao
+Hongxing Erke
+Septwolves Sport
+Bmai
+Do-Win
+Luanvi
+Bullpadel
+Nox
+Siux
+Starvie
+Drop Shot
+Royal Padel
+Vibora
+Black Crown
+Gamma Sports
+Black Knight
+Eye Rackets
+Xamsa
+Unsquashable
+Grays of Cambridge
+Spartan Sports
+Y1 Hockey
+Byte Hockey
+Princess Sportsgear
+Voodoo Hockey
+X Blades
+ISC
+Burley Sekem
+Champion System
+Mycro helmets
+Warstic
+Force3
+Worth
+Miken
+Anderson Bats
+Champro
+Jugs
+Hack Attack
+Heater Sports
+ATEC
+Rukket
+Diamond Sports
+Goaliath
+Silverback
+Bison
+Porter Athletic
+Gared Sports
+Senoh
+Hydrogen
+Bidi Badu
+Robe di Kappa
+Kaliaaer
+HO Soccer
+Rinat
+West Coast Goalkeeping
+One Glove
+Aviata
+Concave
+Pirma
+Charly Futbol
+Keuka
+Garcis
+Zeus Sport
+Score Draw
+Toffs
+Copa Football
+Dryworld
+Burrda
+Precision Training
+Riverside
+Itiwit
+Pongori
+Perfly
+Evadict
+Outshock
+Aptonia
+Corength
+Geologic
+Kimjaly
+Fouganza
+Nyamba
+Subea
+Allsix
+Tarmak
+Offload
+Triban
+Elops
+Stilla
+Look Cycle
+Time Sport
+Ekoi
+Alé Cycling
+Biemme
+Giordana
+Primal Wear
+Voler
+Hincapie Sportswear
+Jakroo
+Podiumwear
+Pactimo
+Ornot
+Search and State
+Machines for Freedom
+Polar Electro
+Amazfit
+Oura
+Myzone
+JetBlack
+Stages Cycling
+Favero Assioma
+Pioneer Power
+Power2Max
+Microshift
+Sunrace
+Box Components
+DVO Suspension
+X-Fusion
+Suntour
+EXT Suspension
+Push Industries
+Formula Brakes
+Hope Technology
+Spank
+OneUp Components
+Wolf Tooth
+Deity Components
+Burgtec
+Chromag
+Renthal
+Pro Bikegear
+Truvativ
+Zipp Speed Weaponry
+Hed Cycling
+Princeton CarbonWorks
+Lightweight
+Corima
+Vision wheels
+Spinergy
+Stan's NoTubes
+WTB
+Pirelli Cycling
+Michelin Cycling
+Vittoria Corsa
+Panaracer
+Kenda
+IRC Tires
+Teravail
+Rene Herse
+Challenge Tires
+Hutchinson
+Bern Helmets
+Nutcase
+Thousand Helmets
+Ion Bike
+Evoc
+USWE
+Source Hydration
+Platypus
+Hydrapak
+Amphipod
+FlipBelt
+SPIbelt
+Compressport
+Zensah
+CW-X
+Skins Compression
+2XU Compression
+Kangaroos
+British Knights
+Etnies Skate
+DC Skate
+Supra
+New Balance Numeric
+Last Resort AB
+Flip Skateboards
+Creature Skateboards
+Thunder Trucks
+Venture Trucks
+Silver Trucks
+Theeve
+Destructo
+Sector Nine
+Loaded Boards
+Mindless Longboards
+Rayne Longboards
+Original Skateboards
+Gravity Skateboards
+Riptide Bushings
+Venom Bushings
+Paris Trucks
+Caliber Trucks
+Orangatang
+Abec 11
+Seismic
+Hawgs
+Kryptonics
+Roller Derby skates
+Chicago Skates
+Sure-Grip
+Antik Skates
+Atom Wheels
+Radar Wheels
+FR Skates
+Powerslide
+Seba
+USD Skates
+Them Skates
+Roces
+Ground Control
+Undercover Wheels
+Mission Roller Hockey
+Tour Hockey
+Alkali
+Labeda
+Revision Hockey
+Verbero
+Riedell Figure Skates
+Risport
+Graf Skates
+Gam Skates
+John Wilson Blades
+MK Blades
+Paramount Blades
+Eclipse Blades
+Graf Canada
+Mission Hockey
+Lefevre
+Howies Hockey Tape
+Renfrew Tape
+Elite Hockey
+Green Biscuit
+Snipers Edge
+HockeyShot
+Sauce Hockey
+Superdeker
+Prosharp
+Sparx Hockey
+Blademaster
+Gold Tip
+Victory Archery
+Carbon Express
+Black Eagle Arrows
+Bowtech
+Win & Win
+Samick Sports
+Kinetic Archery
+Fivics
+Shibuya Archery
+Axcel
+Spot-Hogg
+Trophy Ridge
+QAD
+Hamskea
+B-Stinger
+Doinker
+Easton Target
+Rinehart Targets
+Morrell Targets
+Block Targets
+TenPoint
+Barnett Crossbows
+Ravin Crossbows
+Excalibur Crossbows
+Martin Archery
+Feather Flex
+Beiter
+Voice Caddie GPS
+Precision Pro
+Mileseey
+Blue Tees
+XXIO
+Yamaha Golf
+Snell Golf
+OnCore Golf
+Seed Golf
+Pinnacle golf ball
+Noodle golf ball
+L.A.B. Golf
+Toulon Design
+Sik Golf
+Piretti
+Wishon Golf
+Edel Golf
+Takomo Golf
+Haywood Golf
+Stix Golf
+Winn Grips
+Iomic
+Garsen
+Graphite Design
+Project X
+KBS
+Nippon Shaft
+Aerotech
+UST Mamiya
+Accra
+Oban
+J.Lindeberg
+Holderness & Bourne
+Johnnie-O
+Rhoback
+Linksoul
+Bad Birdie
+Sunday Red
+Primo Golf
+Cross Sportswear
+Abacus Sportswear
+RLX
+Lyle & Scott
+Pringle Golf
+Glenmuir
+Ashworth
+Greg Norman Collection
+Oscar Jacobson
+Druids
+Vessel Golf
+Ghost Golf
+Big Max
+Ben Sayers
+MKids Golf
+US Kids Golf
+SNAG Golf
+Spornia
+Net Return
+Uneekor
+Foresight Sports
+GCQuad
+Full Swing Golf
+SkyTrak
+Rapsodo
+FlightScope
+Mevo
+TopTracer
+Swing Caddie
+Golfzon
+Trugolf
+Aboutgolf
+Optishot
+PhiGolf
+Breezer
+Kink BMX
+Cult BMX
+Fiend BMX
+Mafia Bikes
+Colony BMX
+Federal Bikes
+Shadow Conspiracy
+S&M Bikes
+Animal Bikes
+BSD
+Stolen BMX
+DK Bicycles
+Chase Bicycles
+Meybo
+Inspyre
+Supercross BMX
+Speedco
+Yess BMX
+Tangent
+Promax
+Profile Racing
+Demolition
+Eclat
+Salt BMX
+Duo Brand
+Dans Comp
+JMC
+Fly Bikes
+Volume Bikes
+Verde BMX
+Premium BMX
+Transition Bikes
+Evil Bikes
+Forbidden Bikes
+Starling Cycles
+Atherton Bikes
+Frameworks Bikes
+Polygon Bikes
+Focus Bikes
+Bulls Bikes
+Conway Bikes
+Simplon
+Storck
+Factor Bikes
+Wilier Triestina
+Fondriest
+Guerciotti
+Daccordi
+Tommasini
+Masi Bikes
+Kuota
+Jamis
+Ventum
+Quintana Roo
+Dawes
+Claud Butler
+Moulton
+Hercules Cycles
+Hero Cycles
+Atlas Cycles
+Avon Cycles
+Firefox Bikes
+Montra
+Liv Cycling
+Kent Bicycles
+Roadmaster
+Murray Bicycles
+Answer Racing
+Shift Racing
+Seven MX
+Klim
+Rev'it
+Spidi
+Furygan
+Bering
+Ixon
+Richa
+Knox
+Forcefield
+Shark Helmets
+Nolan
+X-Lite
+Schuberth
+LS2 Helmets
+Airoh
+Suomy
+Scorpion Sports
+Kabuto
+Stilo
+Sabelt
+Schroth
+Takata Racing
+Bride Seats
+Rockstar Energy
+Aquarius Sports Drink
+100Plus
+Revive Isotonic
+Staminade
+Maximus
+Mizone
+Accelerade
+Tailwind Nutrition
+Precision Fuel & Hydration
+High5
+Honey Stinger
+Spring Energy
+Huma Gel
+Neversecond
+Enervit
+Named Sport
+Etixx
+Overstims
+Apurna
+OTE Sports
+Veloforte
+Muscletech
+Cellucor
+Ghost Lifestyle
+Transparent Labs
+Dymatize
+MusclePharm
+Quest Nutrition
+Premier Protein
+Core Power
+Vega Sport
+Grenade Bars
+Barebells
+PhD Nutrition
+USN
+Bulk Powders
+The Protein Works
+Applied Nutrition
+Kaged
+Legion Athletics
+Gorilla Mind
+Raw Nutrition
+Ryse
+Alani Nu
+Bucked Up
+Jocko Fuel
+LMNT
+Drip Drop
+Vivobarefoot
+Xero Shoes
+Vibram|Vibram FiveFingers
+Luna Sandals
+Bedrock Sandals
+Oofos
+Kane Footwear
+C-Skins
+Alder
+Gul
+Hyperflex
+Sisstrevolution
+Feel Wetsuits
+Rusty Surfboards
+Chilli Surfboards
+Album Surf
+Christenson
+Lightning Bolt
+Bing Surfboards
+Takayama
+Gerry Lopez
+Bic Surf
+Odysea
+Creatures Leashes
+Mr Zogs
+Fu Wax
+Bubble Gum Surf Wax
+Surf Ears
+Boardriders
+Captain Fin
+Salty Crew
+Dark Seas
+Katin
+Birdwell
+Gotcha
+Seea
+Kassia Surf
+Maaji

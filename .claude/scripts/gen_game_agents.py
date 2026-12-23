@@ -22,8 +22,9 @@ ARCHIVED = {'starhop', 'quarry', 'kartwheel', 'abyssal', 'hail-mary',
             # daily puzzles archived in November 2026 (off the puzzle lists since the 18th)
             'top-bins', 'crosslet', 'outline', 'sleight', 'scout-report', 'teamsheet', 'deadline-day', 'crossbar',
             'journeyman', 'stat-duel', 'quartets', 'unfurl', 'overland', 'back-four',
-            # archived on 10 Dec 2026: four arcade games and four daily puzzles (README: Archived Back Room games)
-            'tidewick', 'halfsky', 'patchwork-tower', 'flickerwood', 'fourcast', 'warmer', 'poopdle', 'forkful'}
+            # archived on 10 Dec 2026: four arcade games and four daily puzzles (README: Archived Back Room games);
+            # Poopdle, Forkful and Halfsky came back on 15 Dec 2026
+            'tidewick', 'patchwork-tower', 'flickerwood', 'fourcast', 'warmer'}
 ARCHIVED_ABOUT = {
     'quarry': 'Quarry: an endless block world (hills, forests, deserts, snowy peaks) to dig and build in, with crafting, '
               'smelting, a survival mode, a helper drone and shared online worlds under `rooms/qy-<code>` that keep what '

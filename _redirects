@@ -12,3 +12,7 @@
 /starhop/*  /  301!
 /abyssal    /  301!
 /abyssal/*  /  301!
+
+# The showcase page (the ascoding11.com landing page until December 2026) is gone: the home page is the landing page
+/showcase    /  301
+/showcase/*  /  301

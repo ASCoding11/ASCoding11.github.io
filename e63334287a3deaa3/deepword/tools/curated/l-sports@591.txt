@@ -138,5 +138,377 @@ bog snorkelling
 beach soccer
 ice swimming
 dragon boat racing
+rugby league
+rugby union
+rugby sevens
+beach rugby
+canadian football
+gaelic football
+camogie
+shinty
+bandy
+fell running
+trail running
+cross country skiing
+mountain biking
+downhill mountain biking
+supercross
+rallycross
+off road racing
+orienteering
+nordic walking
+power walking
+race walking
+steeplechase
+ekiden
+open water swimming
+wake surfing
+wing foiling
+foil surfing
+kitesurfing
+caving
+white water rafting
+canoe sprint
+coastal rowing
+dinghy sailing
+surf ski
+ice fishing
+finswimming
+cave diving
+free diving
+high diving
+indoor rowing
+indoor skydiving
+indoor cricket
+futsal
+handball
+netball
+squash
+racquetball
+fencing
+kickboxing
+muay thai
+jiu jitsu
+sumo
+sambo
+weightlifting
+powerlifting
+bodybuilding
+calisthenics
+crossfit
+bouldering
+speed climbing
+kendo
+aikido
+capoeira
+kung fu
+ballet
+breakdancing
+billiards
+air hockey
+table football
+carrom
+bowling
+candlepin bowling
+duckpin bowling
+laser tag
+paintball
+airsoft
+obstacle course racing
+strongman
+highland games
+tug of war
+wrestling
+Mud Run
+Obstacle Racing
+Cross Country Running
+Road Running
+Half Marathon
+Parkrun
+Fat Biking
+Cross Country Mountain Biking
+Enduro Mountain Biking
+Hare Scrambles
+Mud Bogging
+Rally Raid
+Gig Rowing
+Surfboat Racing
+River Surfing
+Longboard Surfing
+Shortboard Surfing
+Rescue Swimming
+Apnea
+Water Basketball
+Underwater Football
+Inner Tube Water Polo
+Playboating
+Creeking
+River Boarding
+Hydrospeed
+Packrafting
+Bass Fishing
+Surfcasting
+Subbuteo
+Five Pin Bowling
+Skee-Ball
+Indoor Bowls
+Indoor Netball
+Indoor Cycling
+Spinning
+Hyrox
+Sim Racing
+Sport Climbing
+Lead Climbing
+Speedcubing
+Snow Rugby
+Snow Football
+Pond Hockey
+Trampoline gymnastics
+Canoe marathon
+Wildwater canoeing
+Canoe freestyle
+Beach sprint rowing
+Lightweight rowing
+Sweep rowing
+Double sculls
+Quadruple sculls
+Coxless four
+Coxed eight
+Air rifle
+Air pistol
+Blowgun
+200 metres
+1500 metres
+5000 metres
+10000 metres
+Indoor track
+Plogging
+Hashing
+24 hour run
+Backyard ultra
+Rucking
+Bushwalking
+Tramping
+Peak bagging
+Geocaching
+Competition climbing
+Freestyle swimming
+Backstroke
+Breaststroke
+Butterfly stroke
+Individual medley
+Medley relay
+Masters swimming
+Long distance swimming
+Mermaiding
+Aqua jogging
+Water walking
+Water volleyball
+Flippa ball
+Static apnea
+Dynamic apnea
+Underwater wrestling
+Laser sailing
+Dinghy racing
+Skiff sailing
+Offshore sailing
+Team racing
+Fleet racing
+Punting
+Bamboo rafting
+Raft racing
+Bathtub racing
+Cardboard boat racing
+Dory racing
+Whaleboat rowing
+Currach racing
+Ocean rowing
+Skiffing
+Trainera
+SUP racing
+Coarse fishing
+Match fishing
+Sea fishing
+Trolling
+Tenkara
+Kayak fishing
+Surf fishing
+Tournament fishing
+Trout fishing
+Slot car racing
+Cycle touring
+Sportive
+Time trialling
+Cycling esports
+Seven a side football
+Street soccer
+Futnet
+Jorkyball
+Swamp football
+Cerebral palsy football
+Minifootball
+Socca
+Showbol
+Rugby X
+Rugby nines
+Oztag
+League tag
+Indoor football
+AFLX
+Ladies Gaelic football
+Indoor volleyball
+Table cricket
+Indoor hockey
+Floor hockey
+Knee hockey
+Hardbat
+Sandpaper table tennis
+Headis
+Doubles squash
+Squash tennis
+Table skittles
+Hood skittles
+Soft tip darts
+Par 3 golf
+Sjoelen
+Shove ha'penny
+Hula hooping
+Trampoline dodgeball
+Acrobatic rock and roll
+Competitive dance
+Boogie woogie
+Pole dancing
+Aerial yoga
+Acro yoga
+Aesthetic group gymnastics
+Wheel gymnastics
+Cyr wheel
+Competitive yoga
+Vallam kali
+Qigong
+Amateur boxing
+White collar boxing
+Shadow boxing
+No gi grappling
+Clean and jerk
+Squat
+Armlifting
+Warrior Dash
+Color run
+Fun run
+Lifesaving sport
+Biathle
+Triathle
+Radio orienteering
+Canoe orienteering
+Expedition racing
+Multisport
+Half Ironman
+Olympic triathlon
+Super sprint triathlon
+Indoor triathlon
+Ultraman
+Speedrunning
+Speed chess
+Rapid chess
+International draughts
+Othello
+Scrabble
+Poker
+Mahjong
+Dominoes
+Mental calculation
+Quizzing
+Speed puzzling
+Pinball
+Ten ball
+Six red snooker
+Balkline
+Straight rail
+Five pin billiards
+Kaisa
+Blackball
+Bumper pool
+Cutthroat pool
+Bank pool
+Speed pool
+Novuss
+Pichenotte
+Button football
+Sectorball
+Tipp-Kick
+artistic gymnastics
+sculling
+100 metres
+stair climbing
+hill walking
+yachting
+stand up paddleboarding
+five a side football
+touch rugby
+squash 57
+kegeln
+rope skipping
+trampolining
+dancesport
+chase tag
+collegiate wrestling
+kettlebell lifting
+Women's football
+Bell target shooting
+Indoor archery
+Steel tip darts
+Ringing the bull
+Toad in the hole
+Floor curling
+Target sprint
+Vault
+Floor exercise
+Balance beam
+Uneven bars
+Horizontal bar
+Parallel bars
+Pommel horse
+Still rings
+Ultracycling
+Indoor karting
+X-Trial
+Relay swimming
+Monofin swimming
+Sport diving
+Aqua zumba
+Aqua cycling
+Coxless pair
+Coxed four
+Coxed pair
+Lightweight double sculls
+Octuple sculls
+Bumps racing
+Head racing
+Optimist sailing
+470 sailing
+49er sailing
+Finn class sailing
+Nacra 17
+Star class sailing
+Hobie Cat racing
+Flying Dutchman sailing
+Moth sailing
+Sunfish sailing
+America's Cup
+SailGP
+Solo sailing
+Canoe sailing
+Pedalo racing
+Gondola racing
+Venetian rowing
+Longboat racing
+Pirogue racing
+Coracle racing
+Model boat racing
+Surf ironman
+Nippers
+Pool lifesaving
+Sea swimming
 
 [drop]

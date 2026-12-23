@@ -168,6 +168,759 @@ monocle
 cochlear implant
 
 [add]
+Snapback cap
+Flat brim cap
+Five panel cap
+Six panel cap
+Camp cap
+Rope hat
+Visor beanie
+Pom beanie
+Cuffed beanie
+Rain bonnet
+Plastic rain hat
+Oilskin hat
+Waxed hat
+Sou wester hat
+Wellington hat
+Garden hat
+Gardening hat
+Beach hat
+Raffia hat
+Wicker hat
+Palm leaf hat
+Coconut hat
+Lampshade hat
+Pith hat
+Topee
+Sola topi
+Solar topee
+Bombin
+Chola bowler hat
+Montecristi hat
+Toquilla hat
+Jipijapa
+Chupalla
+Sombrero cordobes
+Sombrero calañes
+Llanero hat
+Vaquero hat
+Wide brim hat
+Brimmed hat
+Brimless hat
+Flat top hat
+Telescope crown hat
+Gambler hat
+Outback hat
+Drover hat
+Swagman hat|cork hat
+Cork hat with corks
+Slouch felt hat
+Trench cap
+Crusher hat
+Tyrolean hat
+Alpine hat
+Feathered hat
+Hunting hat
+Loden hat
+Gamsbart
+Breton hat
+Sailor beret
+Bakers hat
+Paper chef hat
+Fast food cap
+Soda jerk hat
+Paper boat hat
+Origami hat
+Party cone
+Foil crown
+Leaf crown
+Daisy crown
+Rose crown
+Bridal tiara
+Bridal headband
+Bridal comb
+Bridal flower
+Hair vine
+Hair pins with pearls
+Pearl hair clips
+Bobby pins
+Kirby grips
+Duckbill clips
+Spin pin
+U pin
+French pin
+Hair fork
+Chopstick hair pin
+Hair barrette
+Hair cuff
+Dreadlock beads
+Braid cuffs
+Hair rings
+Hair beads braids
+Hair tinsel
+Hair glitter
+Hair feathers
+Hair chalk
+Coloured hair extensions|colored hair extensions
+Ponytail extension
+Hair bun
+Top knot
+Head cover
+Hair covering
+Tichel
+Sheitel
+Mitpachat
+Fascinator headband
+Sinamay hat
+Ascot hat
+Derby fascinator
+Racing hat
+Wedding hat
+Mother of the bride hat
+Funeral veil
+Mourning veil
+Birdcage veil
+Blusher veil
+Cathedral veil
+Juliet cap
+Lace cap
+Dust cap
+Maid cap
+Waitress cap
+Milkmaid cap
+Bergère hat
+Shepherdess hat
+Poke bonnet
+Sunbonnet
+Prairie bonnet
+Calash
+Coal scuttle bonnet
+Drawn bonnet
+Quilted hood
+Ski hood
+Snow hood
+Neckwarmer hood
+Fleece hat
+Thermal hat
+Running beanie
+Running headband
+Tennis headband
+Yoga headband
+Ear muffs headband
+Turban headband
+Knotted headband
+Twist headband
+Padded headband
+Velvet headband
+Plastic headband
+Tooth comb headband
+Stretch comb
+Spiral hairband
+Telephone cord hair tie
+Hair scrunchie
+Velvet scrunchie
+Silk scrunchie
+Bow clip
+Giant bow
+Hair bow clip
+JoJo bow
+Cheer bow
+Snow queen tiara
+Toy crown
+Viking horns
+Horned helmet
+Winged helmet
+Valkyrie helmet
+Centurion helmet
+Trojan helmet
+Medieval helmet
+Chain mail coif|mail coif
+Aventail
+Barbute
+Close helmet
+Burgonet
+Cabasset
+Spangenhelm
+Pot helm
+Zischagge|lobster tail pot
+Pith helmet colonial
+Adrian helmet
+M1 helmet
+PASGT helmet
+Ballistic helmet
+Tanker helmet
+Pilot helmet
+Fighter pilot helmet
+Leather flying helmet
+Aviator cap
+Aviator goggles
+Steampunk goggles
+Motorcycle goggles
+Dust goggles
+Swim mask
+Free diving mask
+Rebreather
+Hood diving
+Wetsuit hood
+Neoprene cap
+Surf helmet
+Kayak helmet
+Rafting helmet
+Caving helmet
+Spelunking helmet
+Ice hockey helmet
+Bobsled helmet
+Luge helmet
+Skeleton helmet
+Ski racing helmet
+BMX helmet
+Downhill helmet
+Time trial helmet|aero helmet
+Kids helmet
+Baby helmet
+Helmet for babies|cranial helmet
+Head guard
+Rugby headguard
+Wrestling headgear
+Ear guards
+Taekwondo helmet
+Karate headgear
+Kendo helmet
+Fencing helmet
+Beekeeper hat|beekeeping veil|bee veil
+Mosquito net hat
+Head net
+Fly veil
+Sun shade hat
+Neck flap hat|legionnaire hat
+Kepi blanc
+Desert cap
+Shemagh scarf
+Arab headdress
+Bedouin headdress
+Turkish fez
+Moroccan fez
+Egyptian headdress
+Cleopatra headdress
+Royal headdress
+Tribal headdress
+Maasai headdress
+Zulu headdress
+Isicholo
+Ikhiyo
+Beaded headband
+Beaded crown
+Yoruba crown
+Ade
+Ashanti crown
+Coral beads crown
+Okuku
+Fila abetiaja
+Hula headpiece|haku lei
+Haku
+Flower lei crown
+Polynesian headdress
+Feather crown
+War headdress
+Plains headdress
+Mohawk wig
+Mullet wig
+Beehive wig
+Bob wig
+Pixie wig
+Rainbow wig
+Halloween wig
+Cosplay wig
+Medical wig
+Synthetic wig
+Human hair wig
+Headscarf turban
+Turban cap
+Chemo hat
+Chemo cap
+Kerchief bandana
+Do rag cap
+Silk durag
+Velvet durag
+Wave builder cap
+Nylon cap
+Wig grip
+Hair net wig
+Bald head cap
+Skull mask
+Pumpkin head
+Space helmet bubble
+Diving bell helmet
+Saucepan hat
+Tea cosy|tea cozy
+Sunglasses on head
+Glasses on head
+Flower behind ear
+Boonie hat
+Bolero hat
+Gaucho hat
+Akubra
+Slouch hat
+Bush hat
+Campaign hat|drill sergeant hat
+Smokey Bear hat
+Homburg
+Boater hat
+Straw boater
+Cloche hat
+Fascinator hat
+Pillbox
+Picture hat
+Floppy hat
+Cartwheel hat
+Church hat
+Bonnet hat
+Mob cap
+Coif
+Snood hat
+Wimple veil
+Tiara crown
+Papal tiara
+Biretta
+Galero
+Cardinal hat
+Kamilavka
+Klobuk
+Shtreimel
+Spodik
+Kolpik
+Fedora hat
+Tallit
+Turban hat
+Keski
+Tubeteika|tubeteyka
+Karakul hat|karakul
+Jinnah cap
+Gandhi cap
+Nehru cap
+Pakol
+Chitrali cap
+Dhaka topi
+Topi
+Songkok
+Peci
+Kopiah
+Tengkolok
+Rumal
+Agal|igal
+Tagelmust
+Chador
+Khimar
+Al amira
+Shayla
+Gele
+Doek
+Tignon
+Hair scarf
+Headkerchief
+Cornette
+Nun headdress
+Habit veil
+Cowl
+Hoodie hood
+Balaclava hat
+Snood scarf
+Sweatband headband
+Elastic headband
+Hair crown
+Hair wreath
+Flower garland
+Lei
+Hair flower
+Kanzashi
+Alligator clip
+Side comb
+Mantilla comb|peineta
+Hair bobble
+Hair jewellery|hair jewelry
+Hair chain
+Headchain|head chain
+Maang tikka|tikka
+Matha patti
+Jhoomar|passa
+Bindi
+Forehead jewelry
+Septum ring
+Eyebrow piercing
+Ear stud
+Hoop earrings
+Clip on earrings
+Earplugs
+Ear defenders
+Ear wrap
+Headphones over ear
+Aviation headset
+Call centre headset
+Bifocals
+Pince nez
+Lorgnette
+Contact lenses
+Safety glasses
+Welding helmet
+Face shield
+Visor helmet
+Respirator
+Surgical mask
+Domino mask
+Snowboard helmet
+Climbing helmet
+Cycling helmet
+Full face helmet
+Racing helmet
+Equestrian helmet
+Jockey cap
+Horse riding helmet
+Polo helmet
+Cricket helmet
+Hurling helmet
+Boxing headgear
+Scrum cap
+Skateboard helmet
+Skydiving helmet
+Firefighter helmet
+Fire helmet
+Police helmet
+Custodian helmet
+Riot helmet
+Combat helmet
+Kevlar helmet
+Tin hat|brodie helmet
+Stahlhelm
+Pickelhaube
+Galea
+Gladiator helmet
+Corinthian helmet
+Knight helmet
+Great helm
+Bascinet
+Sallet
+Armet
+Morion
+Kettle hat
+Nasal helmet
+Samurai helmet|kabuto
+Hachimaki
+Tenugui
+Jingasa
+Sugegasa
+Kasa
+Salakot
+Trapper
+Aviator hat
+Bomber hat
+Cossack hat|papakha
+Shapka
+Fur cap
+Coonskin cap|davy crockett hat
+Raccoon hat
+Fisherman beanie
+Slouchy beanie
+Peruvian hat
+Ear flap hat
+Fools cap
+Bicorne
+Napoleon hat
+Admiral hat
+Cocked hat
+Pirate tricorn
+Musketeer hat|cavalier hat
+Plumed hat
+Capotain|pilgrim hat
+Puritan hat
+Sorcerers hat
+Opera hat
+Silk hat
+Chimney pot hat
+Beaver hat
+Gibus
+Deerstalker cap
+Ivy cap
+Gatsby cap
+Bakerboy cap
+Driving cap
+Cabbie hat
+Breton cap
+Fisherman cap|greek fisherman cap
+Mariner cap
+Dixie cup hat
+Bucket cap
+Engineer cap|railroad cap
+Conductor hat
+Train driver hat
+Bellhop hat
+Pillbox cap
+Usher hat
+Garrison cap|side cap
+Forage cap
+Field cap
+Patrol cap
+Boonie cap
+Beret military
+Green beret
+Red beret
+Glengarry
+Balmoral bonnet
+Feather bonnet
+Bearskin hat
+Busby hat
+Shako
+Czapka
+Kepi hat
+Campaign cover
+Service cap
+Combination cap
+Officers cap
+Custodian hat
+Bobby helmet
+Police cap
+Sheriff hat
+Ranger hat
+Mountie hat
+Rodeo helmet
+Western hat
+Charro hat
+Sombrero vueltiao
+Montera
+Torero hat
+Barretina
+Txapela
+Boina
+Basque beret
+Tam oshanter
+Cappello romano
+Coppola
+Chef cap
+Skull cap chef
+Kitchen hat
+Bouffant cap
+Surgical cap
+Scrub cap
+Theatre cap
+Shower cap hat
+Swimming hat
+Mortar board|mortar board hat
+Academic cap
+Tudor bonnet
+Doctoral bonnet
+Square academic cap
+Judges wig
+Barristers wig
+Powdered wig
+Periwig
+Full bottomed wig
+Clown wig
+Afro wig
+Hair topper
+Hair piece
+Fake bun
+Hair donut
+Hair rats
+Crown braid
+Halo braid
+Imperial crown
+Crown of thorns
+Oak wreath
+Holly crown
+Unicorn horn headband
+Cat ear headband
+Bunny ear headband
+Bear ears
+Fox ears
+Dog ears
+Alien antennae
+Deely boppers
+Bopper headband
+Pirate bandana
+Pirate headscarf
+Headdress feathers
+Native headdress
+Indian headdress
+Roach headdress
+Pharaoh headdress|nemes
+Khat
+Pschent
+Hedjet
+Deshret
+Atef crown
+Showgirl headdress
+Carnival headdress
+Samba headdress
+Pearl headband
+Jeweled headband
+Flapper headband
+Fillet
+Snood net
+Hairnet snood
+Caul
+Hennin
+Escoffion
+Gable hood
+French hood
+Attifet
+Chaperon
+Liripipe
+Phrygian cap
+Liberty cap
+Pileus cap
+Petasos
+Pilos
+Fez hat
+Tarboosh
+Kalpak
+Ak kalpak
+Borik
+Malakhai
+Ushanka hat
+Budenovka
+Karakul cap
+Astrakhan hat
+Kolah
+Kolah namadi
+Rumi topi
+Tibetan hat
+Mongol hat
+Chinese skullcap|guapi mao
+Mandarin hat
+Gat
+Gwanmo
+Jokduri
+Hwagwan
+Ayam
+Kkokkal
+Eboshi
+Kanmuri
+Tsunokakushi
+Wataboshi
+Hachigane
+Menpo
+Jaapi
+Japi
+Mysore peta
+Pheta
+Kolhapuri pheta
+Rajasthani turban
+Safa
+Pag
+Dastar bunga
+Mundasu
+Thalappavu
+Gamosa
+Chunari
+Odhni
+Ghoonghat
+Boshiya
+Batula
+Niqaab
+Litham
+Mexican sombrero
+Witches cap
+Rudolph antlers
+Reindeer headband
+Christmas tree hat
+Turkey hat
+Pumpkin hat
+Chicken hat
+Shark hat
+Dinosaur hat
+Banana hat
+Hot dog hat
+Beer hat
+Hard hat helmet
+Bump cap
+Head torch light
+GoPro mount
+Headcam
+Head mounted display
+Google Glass
+Smart glasses
+Oculus Rift
+HoloLens
+Headset microphone
+Headband microphone
+Head mic
+Earpiece radio
+Sleep headphones
+Towel turban
+Hair turban
+Face mask sheet
+Clay mask
+Hair mask
+Hair dye
+Hair colour|hair color
+Mousse
+Hair oil
+Dry shampoo
+Conditioner
+Sun hat wide brim
+Visor cap
+Poker visor
+Green eyeshade
+Eyeshade
+Cap and gown
+Hood academic
+Fishing cap
+Camo cap
+Hunting cap
+Orange hunting hat
+Blaze orange cap
+Duck hat
+Fur hood
+Jacket hood
+Cloak hood
+Monk hood
+Executioner hood
+Mascot head
+Costume head
+Bald cap
+Swim cap silicone
+Latex mask
+Clown nose
+Fake glasses
+Groucho glasses
+Halo ring
+Angel halo
+Devil headband
+Party crown
+Prom crown
+Homecoming crown
+Pageant crown
+Beauty queen tiara
+Kokoshnik
+Hair bun cover
+Bun net
+Ballet bun net
+Kente headwrap
+Ankara headwrap
+Fila
+Kufi cap
+Tagiyah
+Hausa cap
+Abeti aja
+Fula hat
+Chechia
+Shashia
+Imamah
+Sikh turban
+Hard hat liner
+Thermal headband
+Running cap
+Cycling cap
+Casquette
+Skull cap cycling
+Helmet liner
+Hockey cage
+Fencing mask
+Goalie mask
+Lacrosse goggles
+Paintball mask
+Airsoft mask
+Plague doctor mask
 # One more name for an answer the list has. A kind of an answer is a spelling of it (a trucker hat is a cap, a
 # football helmet a helmet, a burger king crown a crown); a different kind of hat is an answer of its own.
 cap|ball cap|baseball hat|fitted cap|fitted hat|dad hat|dad cap|trucker hat|trucker cap|golf cap|sports cap
@@ -278,6 +1031,723 @@ Nurse's cap|nurse hat|nurses cap|nurse cap
 bearskin|royal guard hat|queens guard hat|kings guard hat
 ushanka|russian hat|russian fur hat
 sou'wester|southwester
+Kangol
+New Era cap|new era
+Newsboy hat
+Toboggan hat
+Sock hat
+Tennis cap
+Team cap
+Moped helmet
+Scooter helmet
+Horse helmet
+Pith
+Oxygen mask
+N95 mask|n95
+Cloth mask
+Venetian mask
+Batman mask|batman cowl
+Spider man mask
+Darth Vader helmet
+Stormtrooper helmet
+Mandalorian helmet
+Iron man helmet
+Daft punk helmet
+Power rangers helmet
+Mario hat|mario cap
+Luigi hat
+Ash Ketchum hat|ash's hat
+Robin hood hat
+Peter pan hat
+Leprechaun hat
+Uncle Sam hat
+Cat in the hat hat
+Bakers cap
+Head tie
+Shower cap plastic
+Hair dryer hood
+Hair turban towel
+Bow headband
+Pashmina
+Shawl
+Sari pallu
+Headkerchief scarf
+Tichel scarf
+Rumal turban
+Chunni
+Nose chain
+Ear climber
+Huggie earrings
+Stud earrings
+Drop earrings
+Dangle earrings
+Chandelier earrings
+Jhumka|jhumki
+Pearl earrings
+Diamond earrings
+Gauges|ear gauges
+Ear plugs jewelry|plugs
+Tunnels
+Helix piercing
+Tragus piercing
+Daith piercing
+Industrial piercing
+Conch piercing
+Rook piercing
+Lobe piercing
+Lip ring
+Tongue ring|tongue piercing
+Labret
+Nostril ring
+Eyebrow ring
+AirPods|airpods pro
+AirPods Max
+Beats|beats headphones|beats by dre
+Bose headphones
+Sony headphones
+Wireless earbuds
+Noise cancelling headphones
+Over ear headphones
+On ear headphones
+Bone conduction headphones
+Earmuff headphones
+PlayStation VR|psvr
+HTC Vive
+Valve Index
+Ray Ban|ray bans
+Wayfarers
+Aviators|aviator sunglasses
+Oakleys
+Prescription glasses
+Welding goggles
+Dive mask
+Cucumber slices
+Face mask skincare
+Headscarf hijab
+Under scarf|underscarf|hijab cap
+Ninja hijab
+Al amira hijab
+Turban hijab
+Abaya hood
+Jilbab
+Purdah
+Mitznefet
+Tembel hat
+Sheitel wig
+Frontal wig
+Braids wig
+Hair piece wig
+Comb over
+Crown jewels
+Imperial State Crown
+St Edward's Crown|saint edwards crown
+Flower clip
+Hair flower clip
+Lei po'o|lei poo
+Hatinator
+Cocktail hat
+Tilt hat
+Kentucky Derby hat
+Baby hat
+Newborn hat
+Knotted baby hat
+Aviator baby hat
+Pixie hat
+Elf ears
+Pointed ears
+Horns headband
+Cat ear headphones
+Bunny ears headband
+Tiara pageant
+Sash
+Visor helmet motorcycle
+Chin strap
+Mouthguard
+Nose clip
+Ear plugs swimming
+Swimming earplugs
+Ear band swimming
+Head light
+Carbide lamp
+Headlight hat
+Lighted hat
+Light up headband
+Glow stick headband
+LED crown
+Rasta hat|rasta cap|tam
+Slouch beanie
+Cowboy helmet
+Soldier helmet
+Viking hat
+Knight's helm
+Armour helmet
+Chainmail hood
+Ninja mask
+Ninja headband
+Bandana headband
+Cycling cap under helmet
+Shell helmet
+Antenna headband
+Beer helmet|drinking helmet
+Foam hat
+Foam finger hat
+Giant foam cowboy hat
+Sports fan hat
+Viking fan helmet
+Moose antlers hat
+Mouse ears hat
+Ears headband
+Straw sombrero
+Coolie hat
+Farmers hat
+Sunhat straw
+Lifeguard hat
+Gardener's hat
+Gardeners bonnet
+Sun hood
+Kepi cap
+Foreign legion cap
+Explorer hat
+Jungle hat
+Hiking hat
+Fly fishing hat
+Sailing cap
+Yachting cap|yacht cap
+Skipper cap
+Captain cap
+Flight cap
+Airline hat
+Stewardess hat
+Bus driver hat
+Doorman hat
+Porter cap
+Chauffeur cap
+Postman hat
+Mailman hat
+Milkman hat
+Paperboy cap
+Butcher hat
+Pizza hat
+Diner hat
+Paper cap
+Soda jerk cap
+Fast food visor
+Ice cream hat
+Hairnet food
+Beard net
+Mob hat
+Victorian bonnet
+Regency bonnet
+Amish bonnet|prayer kapp|kapp
+Mennonite cap
+Prayer shawl
+Head covering veil
+Chapel veil
+Fingertip veil
+Short veil
+Veil comb
+Pearl tiara
+Bridal crown
+Bride crown
+Quinceanera tiara|quince crown
+Communion veil
+Fascinator clip
+Feather clip
+Kanzashi pin
+Hair slide|slide
+Mini claw clips
+Hair pearls
+Hair jewels
+Hair gems
+Hair rhinestones
+Hair sticker
+Face gems
+Forehead chain
+Head jewelry
+Hair ornament
+Hair accessory
+Hair band elastic
+Satin ribbon
+Grosgrain bow
+Pigtail bows
+Big bow
+Headwrap bow
+Bow headwrap
+Turban knot headband
+Wide headband
+Thin headband
+Metal headband
+Pearl headband padded
+Crown headband
+Flower crown headband
+Sports headband
+Head sweatband
+Ear warmer headband
+Fleece headband
+Knit headband
+Face warmer
+Cowl hood
+Trapper cap
+Bomber cap
+Andean hat
+Bowler hat bolivian
+Cholita hat
+Montera hat
+Vaquero
+Llanero
+Panama sombrero
+Toquilla straw hat
+Charro sombrero
+Mariachi hat
+Matador hat
+Flamenco hat
+Cordobes hat
+Spanish hat
+Italian hat
+French beret
+Basque cap
+Scottish bonnet
+Tammy
+Kilmarnock bonnet
+Glengarry bonnet
+Feather bonnet scottish
+Irish flat cap
+Welsh hat
+Welsh lady hat
+Dutch bonnet|dutch cap
+Bavarian hat
+Trachten hat
+German hat
+Cossack papakha
+Turkish hat
+Greek hat
+Korean hat|korean gat
+Japanese hat
+Chinese hat
+Thai hat
+Vietnamese hat
+Indonesian hat
+Filipino hat
+Indian hat
+Pakistani hat
+Afghan hat
+Persian hat
+Arab hat
+Egyptian hat
+Moroccan hat
+African hat
+Nigerian hat
+Ghana hat
+Kenyan hat
+Maasai beads
+Zulu hat
+Mexican hat
+Peruvian beanie
+Inuit hood
+Anorak hood
+Raincoat hood
+Sweatshirt hood
+Zip up hood
+Cape hood
+Robe hood
+Jedi hood
+Grim reaper hood
+Ghost sheet
+Paper bag
+Pillowcase
+Sock
+Underwear on head
+Plant pot
+Bowl
+Ice cream tub
+Watermelon helmet
+Pumpkin
+Hat pin
+Hatband
+Cap badge
+Bowler hat feather
+Bandeau
+Tignon wrap
+Gele headtie
+Duku
+Dhuku
+Hatta
+Mashadah
+Kofia
+Fes
+Tarbush
+Toque cap
+Bobble beanie
+Earflap beanie
+Chunky beanie
+Pom pom beanie
+Fisherman beanie hat
+Watch beanie
+Skully
+Touque
+Bowler derby
+Billycock
+Coke hat
+Wideawake hat
+Planter's hat
+Plantation hat
+Gaucho
+Cordovan hat
+Capotain hat
+Topper
+Silk top hat
+Collapsible top hat
+Crush cap
+Eight panel cap
+Baggy cap
+Applejack cap
+Apple cap
+Big apple hat
+Ivy league cap
+Sixpence cap
+Golf flat cap
+Cheese cutter
+Scally cap
+Paddy cap
+Duckbill cap
+Jeff cap
+Long bill cap
+Swordfish cap
+Fishing visor
+Shade hat
+UV hat
+Cooling hat
+Cooling bandana
+Flap cap
+Desert hat
+Sahara cap
+Bush cap
+Jungle cap
+Patrol hat
+Combat cap
+Kepi military
+Wedge cap
+Overseas cap
+Pinch cap
+Peaked hat
+Visor cap military
+Cover
+Barracks cover
+Tam cap
+Cap comforter
+Comforter cap
+Rangers beret
+Maroon beret
+Blue beret
+Black beret
+Tan beret
+Sand beret
+Paratrooper beret
+Commando beret
+Beret basque
+Frogman hood
+Dive hood
+Dry hood
+Hood neoprene
+Sauna hat
+Banya hat
+Bath cap
+Spa headband
+Makeup headband
+Face wash headband
+Skincare headband
+Bunny ear spa headband
+Hair towel wrap
+Turbie twist
+Microfibre hair towel
+Hair rollers velcro
+Hot rollers
+Foam rollers
+Perm rods
+Pin curls
+Satin scarf
+Wool scarf
+Pirate scarf
+Fortune teller scarf
+Hair wrap scarf
+Beach scarf
+Bandana scarf
+Paisley bandana
+Western bandana
+Biker bandana
+Skull bandana
+Headsock
+Tube scarf
+Multifunctional headwear
+Skullcap helmet liner
+Cycling skull cap
+Winter cycling cap
+Head gaiter
+Face gaiter
+Hockey visor
+Football visor
+Eye shield
+Cage mask
+Wrestling ear guard
+Swim goggles mirrored
+Ski mask knitted
+Snowmobile helmet
+ATV helmet
+Dirt bike helmet
+Motocross helmet
+Open face helmet
+Half helmet
+Modular helmet
+Flip up helmet
+Dual sport helmet
+Adventure helmet
+Retro helmet
+Cafe racer helmet
+Pudding basin helmet
+Skid lid
+Brain bucket
+Leather helmet
+Football leather helmet
+Rugby cap
+Honour cap|honours cap
+Test cap
+Baggy green
+Cricket cap
+Cricket hat
+Floppy cricket hat
+Umpire hat
+Sun hat cricket
+Bowls hat
+Bowling hat
+Bush hat cricket
+Wide awake
+Jockey helmet
+Racing cap
+Driver helmet
+F1 helmet
+NASCAR helmet
+Kart helmet
+Go kart helmet
+Pilot headset
+Flight helmet
+Astronaut cap
+Snoopy cap
+Comms cap
+Headset radio
+Two way radio headset
+Walkie talkie headset
+Wireless headset
+Headworn mic
+Hearing protection
+Ear defenders kids
+Noise cancelling ear muffs
+Shooting earmuffs
+Shooting glasses
+Blue light glasses
+Computer glasses
+Gaming glasses
+Sports glasses
+Swim glasses
+Ski glasses
+Glacier glasses
+Snow glasses
+Cat eye glasses
+Round glasses
+Harry Potter glasses
+Heart sunglasses
+Star sunglasses
+Novelty glasses
+Party glasses
+Light up glasses
+Shutter shades
+Steampunk hat
+Mini top hat
+Mini hat
+Doll hat
+Tiny hat
+Pet hat
+Hat with veil
+Netting veil
+Russian veil
+Bandeau veil
+Pillbox veil
+Funeral hat
+Mourning hat
+Black veil
+Lace veil
+Chapel cap
+Communion headpiece
+Baptism bonnet
+Christening bonnet
+Christening cap
+Baby turban
+Baby headband
+Baby bow
+Baby beanie
+Hospital hat
+Newborn cap
+Baby sun hat
+Toddler hat
+Kids cap
+Animal ears hat
+Bear hat
+Panda hat
+Frog hat
+Unicorn hat
+Dragon hat
+Monkey hat
+Penguin hat
+Owl hat
+Fox hat
+Wolf hat
+Tiger hat
+Lion mane
+Lion hat
+Cow hat
+Pig hat
+Sheep hat
+Lobster hat
+Octopus hat
+Crab hat
+Fish hat
+Taco hat
+Pizza slice hat
+Cake hat
+Cupcake hat
+Pineapple hat
+Strawberry hat
+Mushroom hat
+Frog bucket hat
+Sushi hat
+Burger hat
+Donut hat
+Popcorn hat
+Cheese wedge hat
+Corn hat
+Potato hat
+Hat with ear flaps
+Viking beanie
+Knitted crown
+Felt crown
+Cardboard crown
+Plastic crown
+Gold crown
+Silver crown
+Jewelled crown
+Prince crown
+King crown
+Queen crown
+Coronation crown
+Papal mitre
+Bishop's mitre
+Camauro
+Saturno|cappello romano hat
+Pileolus
+Kalimavkion
+Epanokamelavkion
+Crown of Charlemagne
+Iron Crown of Lombardy
+Crown of the Andes
+Holy Crown of Hungary
+Monomakh's cap|cap of monomakh
+Crown of Saint Wenceslas
+Imperial Crown of Russia
+Bavarian crown
+Crown of Scotland
+Coronet earl
+Ducal coronet
+Tiara Cartier
+Kokoshnik tiara
+Fringe tiara
+Bandeau tiara
+Halo tiara
+Hair comb tiara
+Aigrette
+Plume
+Ostrich feather
+Peacock feather
+Hat plume
+Hackle
+Cockade
+Rosette
+Hat badge
+Cap feather
+Hat with feather
+Robin Hood cap
+Tyrolean cap
+Alpine cap
+Edelweiss hat
+Lederhosen hat
+Oktoberfest hat
+Chicken leg hat
+Antenna hat
+Alien headband
+Spring bopper
+Sequin hat
+Glitter hat
+Tinsel crown
+Tinsel headband
+Christmas headband
+Snowman hat
+Gingerbread hat
+Elf ears headband
+Holly headband
+Mistletoe headband
+Pumpkin headband
+Witch headband
+Spider headband
+Bat headband
+Skeleton mask
+Zombie mask
+Werewolf mask
+Vampire cape hood
+Scream mask
+Jason mask
+Guy Fawkes mask
+Ghostface mask
+Michael Myers mask
+Freddy Krueger hat
+Gandalf hat
+Dumbledore hat
+Merlin hat
+Hogwarts hat
+Jedi hood cloak
+Princess Leia buns
+Chewbacca mask
+Yoda ears
+Spock ears
+Starfleet headset
+Ghostbusters goggles
+Minion goggles
+Steampunk helmet
+Cyberpunk visor
+Cyber goggles
+Visor glasses
+Link hat
+Wario hat
+Waluigi hat
+Toad hat
+Peach crown
+Bowser crown
+Pikachu hat
+Eevee ears
+Sonic ears
+Minnie bow
+Goofy hat
+Donald Duck hat
+Jack Sparrow hat
+Captain Hook hat
+Willy Wonka hat
+Mad Hatter top hat
+Cheshire cat ears
+Charlie Chaplin bowler
+Frank Sinatra fedora
+Michael Jackson fedora
+Pharrell hat
+Buffalo hat
+Bob Marley tam
+Rasta tam
+Crochet tam
 
 [drop]
 # Spellings written under the wrong answer in prompts.js; each one is added back above, under the right answer.

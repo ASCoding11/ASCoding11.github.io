@@ -139,6 +139,8 @@ sprouts
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+tumbling tower|tumbling towers
 # ---- more spellings for answers the list already has
 tic tac toe|tictactoe|tick tack toe|tic tac toes|x and o|xs and os game|tick tac toe|ticktacktoe|x o|xox|tic tack toe
 rock paper scissors|rps|rock paper scissors shoot|rock scissors paper|ro sham bo|rochambeau|janken|jan ken pon|rock paper sissors
@@ -580,7 +582,7 @@ Q*bert|qbert|q bert
 Defender|defender arcade|stargate arcade
 Missile Command|missile command arcade
 Joust|joust arcade
-Tron|tron light cycles|light cycles|lightbike
+Tron|tron light cycles|lightbike
 Arcade Basketball|pop a shot|hoop shot|basketball arcade|basketball machine|hoops arcade|street basketball arcade
 Claw Machine|crane game|claw game|the claw|ufo catcher|grabber machine|claw crane
 Dance Dance Revolution|ddr|dance dance|dance machine|pump it up|dance rush
@@ -795,3 +797,788 @@ Dunk Tank|dunking booth|soak the teacher|sponge throw|wet sponge throw
 Welly Wanging|welly throwing|boot toss|shoe toss|shoe kick
 Egg Rolling|egg roll|egg tapping|egg jarping|egg knocking
 Splat the Rat|whack the rat|bat the rat
+Phase 10 round
+Spit
+Slap
+Snip Snap Snorum
+Clock patience
+TriPeaks
+Golf solitaire
+Accordion patience
+Idiot
+Durak
+Scopa
+Briscola
+Cuarenta
+Truco
+Kemps
+Hearts hand
+Euchre hand
+Cribbage hand
+Fives and threes
+Mexican train round
+Domino draw
+Block dominoes
+Tic tac toe on paper
+Noughts and crosses
+Connect 4
+Squares game
+Hangman word game
+Paper fortune teller
+Cootie catcher
+Odds and evens game
+Coin toss
+Thumb wrestling
+Slaps
+Red hands
+Chicken
+Jenga round
+# (merged into tumbling tower)
+Pick up sticks game
+Jacks game
+Marbles game
+Ringer marbles
+Tiddlywinks game
+Bottle cap game
+Beyblade battle
+Battle tops
+Spinning top battle
+Yo yo trick
+Kendama
+Cup and ball
+Ball in a cup
+Rubik's Cube solve|rubiks cube solve
+rubik s cube|2x2 rubik s cube
+Tangram
+Tower of Hanoi
+15 puzzle
+Sliding puzzle
+Lights Out
+Peg solitaire
+Triangle peg game
+Cracker Barrel peg game
+Rush Hour
+Rush Hour puzzle
+Gravity Maze
+Laser Maze
+IQ Puzzler Pro
+Kanoodle
+Chocolate Fix
+Camelot Jr
+Shape by Shape
+Q bitz
+Qwirkle
+Blokus Duo
+Blokus
+Ubongo
+Dobble
+Spot It Junior
+Uno Junior
+Zingo bingo
+Pairs
+Concentration
+Matching game
+Snap card game
+Happy Families card game
+Top Trumps card game
+BS card game
+liar s dice|liars dice game
+Yahtzee game
+Qwixx
+Can't Stop|cant stop
+Kingdomino
+Love Letter card game
+The Game card game
+No Thanks
+For Sale
+Skull
+Cockroach Poker
+Ticket to Ride First Journey
+Hive Pocket
+Hive
+Tic Tac Toe Bolt
+Codenames Duet
+Codenames
+Skull King round
+6 Nimmt
+Take 5
+Flip 7
+Pie Face Showdown
+Guess Who game
+Sorry Sliders
+Snakes and Ladders game
+Chutes and Ladders
+Hi Ho Cherry O game
+Go Fish card game
+Crazy Eights card game
+Dara
+Achi
+Tapatan
+Shisima
+Picaria
+Twelve mens morris
+Mu torere
+Bao
+Sungka
+Pallanguzhi
+Dots game
+Sim
+Hackenbush
+Chomp
+Kayles
+Dawson's chess|dawsons chess
+Gomoku game
+Connect6
+Squava
+Quixo
+Gobblet Gobblers
+Gobblet
+Otrio
+Quoridor
+Ricochet Robots
+Boggle game
+Bananagrams game
+Scrabble Slam
+Pass the Bomb
+Word on the Street
+Stadt Land Fluss
+Countdown letters round
+Countdown numbers round
+Heads Up game
+Charades round
+Pictionary round
+Speed Pictionary
+Never have I ever
+Would you rather game
+Hot seat game
+Mafia round
+Werewolf round
+Wink murder game
+Sardines game
+Rhythm game
+Down down baby
+Say say oh playmate
+Slide game
+Rock paper scissors tournament
+Hokey cokey
+Hokey pokey
+Head shoulders knees and toes
+Simon says game
+Grandmother's footsteps|grandmothers footsteps
+What's the time Mr Wolf|whats the time mr wolf
+Sharks and minnows game
+Cat and mouse
+Fox and geese tag
+Zombie tag
+Band aid tag
+Elbow tag
+Hot lava monster
+Red light green light game
+Statues tag
+Mother may I game
+Port and starboard
+captain s coming|captains coming game
+Bean game
+Traffic lights game
+Islands
+Hula hoop pass
+Human ladder
+Balloon race
+Paper plate frisbee
+Bag toss
+Molkky
+Mini golf hole
+Putt putt
+Crazy golf hole
+Ten pin bowling frame
+Bowls end
+Curling end
+Shuffleboard round
+Foosball
+Air hockey game
+Crokinole
+Bar billiards
+Bagatelle
+Pinball game
+Skee ball game
+Air hockey arcade
+Stacker arcade
+Cyclone arcade
+Wheel of Fortune arcade
+Big Bass Wheel
+Coin pusher
+Penny falls
+Tickets arcade
+Ping pong game
+Table tennis game
+Paddle ball
+Paddleball
+Spikeball round
+Totem tennis
+Tetherball game
+Kickball inning
+Wiffle ball
+Stickball
+Stoopball
+Box baseball
+Hit the bat
+Pickle game
+Around the bases
+Three and in
+Crossbar challenge game
+Rondo game
+Cone dribble
+Juggling challenge
+Hacky sack circle
+Kemari
+Sepak takraw
+Jianzi
+Shuttlecock kicking
+Chinlone
+Jump rope game
+Skipping rhyme
+Potsy
+Escargot
+Marelle
+Snail hopscotch
+Leapfrog game
+Wheelbarrow racing
+Sack racing
+Three legged
+Obstacle course
+Sprint race
+Arm wrestle
+Thumb war game
+Snowball fight game
+Snow fort battle
+Laser tag round
+Paintball round
+Prison dodgeball
+Bombardment
+Battleball
+Four square game
+Wall ball game
+Handball game
+Fives
+Squash game
+Racquetball game
+Paddle tennis
+Padel
+Beach tennis
+Matkot
+Frescobol
+Kadima
+Ultimate frisbee point
+Disc golf hole
+Cornhole game
+Ring toss game
+Horseshoe pitching
+Tug of war game
+Musical chairs game
+Pin the tail game
+Scavenger hunt game
+I Spy game
+Eye spy
+Twenty questions
+20 Qs
+Botticelli
+Celebrity heads
+Guess the celebrity
+Name that tune
+Song association
+Finish the lyric
+Guess the song
+Spotify quiz
+Quizlet Live game
+Jeopardy game
+Family Feud game
+Wheel of Fortune game
+Hangman online
+Wordle game
+Quordle game
+Octordle game
+Mathler
+Connections game
+Strands game
+Mini crossword puzzle
+Letter Boxed game
+Tiles game
+Vertex
+Sudoku puzzle
+Kakuro puzzle
+Hashi
+Bridges puzzle
+Slitherlink
+Hidato
+Star Battle
+LinkedIn Queens
+LinkedIn Tango
+LinkedIn Pinpoint
+Crossclimb
+LinkedIn Zip
+Wordament
+Words With Friends
+Words With Friends turn
+Wordfeud
+Letterpress
+Ruzzle
+Word Bites
+8 Ball GamePigeon
+Sea Battle GamePigeon
+Darts GamePigeon
+Mini golf GamePigeon
+Basketball GamePigeon
+Knockout GamePigeon
+Archery GamePigeon
+Word Hunt GamePigeon
+Four in a Row GamePigeon
+Paintball GamePigeon
+Shuffleboard GamePigeon
+Anagrams GamePigeon
+Checkers GamePigeon
+Mancala GamePigeon
+Gomoku GamePigeon
+Dots and Boxes GamePigeon
+Bullet chess
+Blitz chess game
+Chess960 blitz
+Lichess puzzle storm
+Puzzle Rush game
+Chess.com puzzle|chesscom puzzle
+Checkers game
+Draughts
+Speed checkers
+Tic Tac Toe app
+Chrome dino
+Pac Man doodle
+Google Memory Game
+Google Spinner
+Google Earth Day quiz
+Champion Island
+Doodle Champion Island Games
+Google basketball
+Google soccer
+Google Rubik's Cube
+Google Coding for Carrots
+Coding for Carrots
+Google Halloween game
+Google Pony Express
+Google Garden Gnomes
+Garden Gnomes
+Google Loteria
+Loteria
+Google Pangolin Love
+Pangolin Love
+Google Scoville
+Google Hip Hop
+Google Bach doodle
+Quick Draw game
+Little Alchemy
+Little Alchemy 2
+Infinite Craft
+Neal fun games
+Spend Bill Gates money
+Absurd Trolley Problems
+Trolley problem game
+Draw a perfect circle
+Perfect circle
+Human Benchmark
+Reaction time test
+TypeRacer race
+10fastfingers
+Keybr
+Seterra
+Geography quiz
+Map quiz
+Flag quiz
+City Guesser
+WhereTaken
+TimeGuessr
+Costcodle
+Songle
+Spotle
+Who's That Pokemon|whos that pokemon
+Squirdle
+Pokedle
+Loldle
+Smashdle
+Weaver
+Squaredle game
+Semantle
+Redactle
+Wordle Junior
+Phoodle
+Foodle
+Gamedle
+Gisnep
+Tradle game
+Factle
+Murdle
+Murdle puzzle
+Minute Cryptic
+Cryptic crossword clue
+Sudoku NYT
+Wordiply
+Quartiles
+Apple News Quartiles
+Emoji game
+Emoji quiz
+Guess the emoji
+Logo quiz
+Shell Shockers game
+Smash Karts game
+Venge.io|venge io
+Zombs.io
+Starve.io
+Moomoo.io
+Lordz.io
+Narwhale.io
+Wings.io
+Superhex.io
+Yohoho.io
+Worms Zone.io|worms zone io
+Moto X3M game
+Run 3 level
+Retro Bowl game
+Football Legends
+Getaway Shootout game
+Rooftop Snipers game
+Tank Trouble game
+Duck Life game
+1v1 lol|1v1 lol game
+Paper Minecraft
+Eaglercraft
+Subway Surfers run
+Crossy Road run
+Flappy Bird game
+Jetpack Joyride run
+Doodle Jump game
+Fruit Ninja Arcade
+Cut the Rope level
+Tetris Blitz
+Jstris
+Tetr.io|tetr io
+Tetris Friends
+Columns
+Lumines
+Meteos
+Luxor
+Bloons Tower Defense round
+Bloons TD 6 round
+Brawl Stars match
+Clash Royale battle
+Clash of Clans raid
+Stumble Guys round
+Among Us game
+Fortnite Box Fight
+Creative 1v1
+Rocket Racing race
+Doors Roblox
+Piggy Roblox
+Flee the Facility
+Natural Disaster Survival
+Murder Mystery 2 round
+Arsenal Roblox
+Rivals Roblox
+Skywars match
+Hypixel Skywars
+Hypixel Bedwars
+Hunger Games Minecraft
+Spleef game
+Mario Kart 8 race
+Super Smash Bros match
+Street Fighter round
+Tekken round
+Mortal Kombat round
+Wii Sports bowling
+Wii Sports tennis
+Wii Sports boxing
+Dance Dance Revolution song
+Friday Night Funkin week
+Celeste level
+Liar's Bar|liars bar
+Buckshot Roulette
+Downwell
+Downwell run
+Mini Metro
+Mini Motorways
+Monument Valley level
+alto s adventure|altos adventure game
+Piano Tiles game
+Block Blast game
+Nuts and Bolts puzzle
+Parking Jam
+Car Parking Jam
+Traffic Escape
+Bus Jam
+Hole.io game
+Mob Control game
+Stack Colors
+Monkey Mart game
+Snow Rider 3D game
+Bob the Robber game
+Wheely game
+Cubefield game
+Curve Fever game
+Light cycle|light cycles
+Space Invaders arcade
+Pac Man arcade
+Q bert arcade
+Robotron 2084
+Berzerk
+Tempest
+Breakout arcade
+Pong arcade
+Tank arcade
+Combat Atari
+Pitfall Atari
+Adventure Atari
+River Raid
+Kaboom
+H.E.R.O.|hero atari
+Burger Time
+BurgerTime
+Mappy
+Xevious
+1942
+Gyruss
+Rally X
+Out Run
+Hang On
+Spy Hunter
+Paperboy arcade
+Marble Madness
+Rampage arcade
+Gauntlet arcade
+Double Dragon
+Bubble Bobble game
+Snow Bros
+Rainbow Islands
+Pang
+Buster Bros
+Tetris arcade
+Silent Scope
+Big Buck Hunter
+Big Buck Hunter round
+San Francisco Rush
+Hydro Thunder
+NFL Blitz
+Ice Ball
+Hoop Fever
+Dance Dance Revolution arcade
+Guitar Freaks
+Drum Mania
+Taiko no Tatsujin song
+Maimai
+Chunithm
+Sound Voltex
+Beatmania
+Yukon solitaire
+Forty thieves
+Scorpion solitaire
+Bakers dozen solitaire
+Patience
+Beleaguered castle
+Canfield
+Monte Carlo solitaire
+Aces up
+Elevens
+Gaps
+Casino card game
+Sixty six
+Schnapsen
+Goofspiel|gops
+Spades hand
+Baccarat
+Three card poker
+Texas holdem hand
+Poker hand
+Video poker
+Red dog
+Skip bo
+Throw throw burrito
+Happy salmon
+Jungle speed
+Ghost blitz
+Halli galli
+Slapzi
+Fast flip
+Speed cups
+Mexico dice game
+Chuck a luck
+Craps
+Sic bo
+Roulette
+Crown and anchor
+Cee lo
+Yacht dice game
+Gonggi
+Otedama
+Pop it
+Lucky ducks
+Honey bee tree
+Dont step in it
+Greedy granny
+Gooey Louie
+Doggie doo
+Toilet trouble
+Konane
+Alquerque
+Pong hau ki
+Brussels sprouts game
+Wythoffs game
+Subtract a square
+Northcotts game
+Numerical tic tac toe
+Caro
+Tsoro yematatu
+Congkak
+Donkey Kong Jr
+Klax
+Pengo
+Mr Do
+Bomb Jack
+Elevator Action
+Hyper Sports
+Kung Fu Master
+Commando arcade
+Moon Patrol
+Scramble arcade
+Phoenix arcade
+Pooyan
+Time Pilot
+Zaxxon
+Tapper|Root Beer Tapper
+Crystal Castles
+Star Wars arcade
+Battlezone
+Lunar Lander
+Night Driver
+Ridge Racer
+Initial D arcade
+Pac Man Championship Edition
+Rise up
+Knife hit
+Mr Bullet
+Draw climber
+Ball blast
+Two dots
+Bad Piggies
+Wheres my water
+Rayman Jungle Run
+Badland
+The Impossible Game
+Swing Copters
+aa
+Snake vs Block
+Color road
+WordBrain
+4 Pics 1 Word
+Spyfall
+Contact word game
+Jotto
+Racetrack paper game
+Salvo
+FLAMES
+Most likely to
+Grandmothers trunk
+Tig
+Ball tag
+Off ground touch
+Crusts and crumbs
+Peek a boo
+Hot shot
+Dunk contest
+Long drive contest
+Pepper
+500 ball game
+Flies and grounders
+Prisoner ball
+Newcomb ball
+Cricket darts
+301 darts
+Killer darts
+Shanghai darts
+Cutthroat pool
+Key master
+Speed of light arcade
+Wave Race
+Soulcalibur
+King of Fighters
+Marvel vs Capcom
+Guilty Gear
+Super Smash Flash
+Pistol Whip
+Synth Riders
+Hearthstone
+What the Golf
+Desert Golfing
+Rocket Bot Royale
+Bullet Force
+Tamingio
+Evowarsio
+Snowballio
+Spinzio
+Bonkio
+Evio
+Hexanaut
+Splixio
+Wrestle Jump
+Bowman
+Madalin Stunt Cars
+Death Run 3D
+Escape Road
+Toss the Turtle
+Kitten Cannon
+Burrito Bison
+Effing Worms
+QWOP
+GIRP
+LinkedIn Mini Sudoku
+Travle
+Crosswordle
+Actorle
+Chronophoto
+Wikitrivia
+Wiki race|Wikipedia game
+Six degrees of Kevin Bacon
+Puzzgrid
+Only Connect wall
+Primel
+Sumplete
+Digits
+Bracket City
+Really Bad Chess
+Bughouse
+Crazyhouse
+King of the hill chess
+Three check chess
+Atomic chess
+Antichess
+Racing kings
+Horde chess
+Pencil fight
+Slot car race
+Sokoban
+Nurikabe
+Masyu
+Akari|light up puzzle
+Takuzu|binairo
+Tents puzzle
+Battleships puzzle
+Logic grid puzzle
+Word wheel
+Codeword
+Arrowword
+Dot to dot
+Wheres Waldo|Wheres Wally
+Matchstick puzzle
+24 game
+Krypto
+Make ten
+Unblock Me
+Suika game|watermelon game
+Super Hexagon
+Mummy wrap
+Freeze dance
+Chocolate game

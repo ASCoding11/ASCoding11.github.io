@@ -24,9 +24,9 @@
  *     every livery (256 x 128 cells: the side view over the top view) of the cars in the race, drawn in code. Cars that
  *     wear something use one shared material that reads it (paintTex; chrome and matte are two more with the same
  *     picture). A car wearing nothing keeps the game's own geometry and material.
- *   - Stickers are flat panels 12 mm proud of the paint, merged into the car's one body mesh (seven: nose, two
- *     sidepods, two engine-cover sides, two rear-wing endplates) and into the DRS flap (one, readable from behind).
- *     16 triangles a car at most. The helmet's sticker is painted on the helmet's own picture.
+ *   - Stickers are thin skins 8 mm proud of the paint that follow the bodywork, merged into the car's one body mesh (seven:
+ *     nose, two sidepods, two engine-cover sides, two rear-wing endplates) and into the DRS flap (one, readable from
+ *     behind). About 330 triangles a car at most. The helmet's sticker is painted on the helmet's own picture.
  *   - A livery repaints only the panels index.html marks with colour slot 4 (nose, tub, sidepods, engine cover). The
  *     airbox, fin, mirrors, both wings and the endplates always stay in the team's two colours, and the name tags, the
  *     timing tower and the map never change, so a team can still be told apart under any livery.
@@ -39,7 +39,7 @@
  */
 window.SlipstreamGarage=function(X){
 'use strict';
-const {THREE,C,renderer,TEAMS,SEATS,CAR_GEO,MAT,store,strHash,mulberry,esc,$,toast}=X;
+const {THREE,C,renderer,TEAMS,SEATS,CAR_GEO,MAT,store,strHash,mulberry,esc,$,toast}=X,MK=window.MK;
 const GAME='slipstream',NF=window.NameFilter;
 const T=window.BackRoomLang?BackRoomLang.t:(s,v)=>s.replace(/\{(\w+)\}/g,(m,n)=>v&&v[n]!=null?v[n]:m);   // Spanish (../lang.js, es.js)
 // The catalogue (../cosmetics.js, GAME_ITEMS) knows each item by its slot and number. In here each has a short key
@@ -57,7 +57,7 @@ const FREE=()=>!C.on();              // the shop is not open: every item is free
 function kit(){const o=store.get('kit',null),k={};if(o&&typeof o==='object')for(const s in NAMES){const it=BY_ID[o[s]];if(it&&it.slot===s&&KEY[it.id])k[s]=it.id}return k}
 const worn=()=>{if(!X.on)return {};if(FREE())return kit();const e=C.gameEquipped(GAME),o={};for(const s in e)o[s]=e[s].id;return o};   // slot -> item id
 const owns=it=>FREE()||it.give==='free'||C.owned().items.indexOf(it.id)>=0;
-const packOf=it=>C.PACKS.find(p=>p.kind==='items'&&p.contents.items.indexOf(it.id)>=0)||null;
+const oddsOf=it=>it.give?null:C.odds(it.id);   // the drop that can give it, and the chance (../cosmetics.js); nothing is sold on its own
 function wear(it){
   if(FREE()){const k=kit();k[it.slot]=it.id;store.set('kit',k);return true}
   if(it.give==='free')C.grant(it.id);return C.equip(it.id);   // free items go into the locker the first time they are worn
@@ -195,57 +195,63 @@ function cell(lv,key,pv,paint){
   if(fresh){ag.save();ag.beginPath();ag.rect(x,y,w,hh);ag.clip();ag.clearRect(x,y,w,hh);ag.translate(x,y);ag.scale(SC,SC);try{paint(ag)}catch(e){console.error(e)}ag.restore();dirty=true}
   const e=1.5;return {u0:(x+e)/AW,u1:(x+w-e)/AW,vt:1-(y+e)/AH,vb:1-(y+hh-e)/AH};
 }
-const mat=o=>{const m=new THREE.MeshPhongMaterial(Object.assign({vertexColors:true,map:atex,alphaTest:.5},o));m.shared=true;return m};
+// Computers: the game's own reflecting paint, reading the atlas (how each part shines is in the shape itself, see dressGeo).
+// Phones: the plainer paint, a shinier or duller one for chrome and matt liveries.
+const mat=o=>{const m=X.touch?new THREE.MeshPhongMaterial(Object.assign({vertexColors:true,map:atex,alphaTest:.5},o)):MK.mat({map:atex,env:.75,more:{alphaTest:.5}});m.shared=true;return m};
 const paintTex=mat({shininess:70,specular:0x4a4a4a});   // the game's own paint, reading the atlas
 
 // =====================================================================
 //  Sticker panels on the car (car space: +x forward, +y up, +z the driver's right)
-//  Each is four corners as its reader sees them: bottom left, bottom right, top right, top left.
+//  Each is a skin lying on the bodywork (MK.patch on the shapes ../carkit.js built the car from): { bit, pos, nor, uv, idx },
+//  with uv 0..1 across the picture as its reader sees it, left to right and bottom to top.
 // =====================================================================
-const OFF=.012;
+const OFF=.008;
+const flat=(P,n)=>({pos:[].concat(...P.map(p=>p.map((v,i)=>v+n[i]*OFF))),nor:[].concat(n,n,n,n),uv:[0,0,1,0,1,1,0,1],idx:[0,1,2,0,2,3]});
 const PANELS=(()=>{
-  const out=[],add=(bit,P,n)=>out.push({bit,P:P.map(p=>[p[0]+n[0]*OFF,p[1]+n[1]*OFF,p[2]+n[2]*OFF]),n});
-  // nose: along the top of the nose cone, over the stripe, read from the car's right
-  {const y=x=>.352+(2.9-x)/1.45*.26,a=1.45,b=2.55,w=.135;add(1,[[a,y(a),w],[b,y(b),w],[b,y(b),-w],[a,y(a),-w]],[.176,.984,0])}
-  for(const s of [1,-1]){
-    // sidepod: the outer face, ahead of the rear wheel
-    {const z=x=>s*(.95-(.55-x)*.152),y=x=>.44-(.55-x)*.048,a=-.64,b=.4,h=.13,A=s>0?a:b,B=s>0?b:a;
-      add(2,[[A,y(A)-h,z(A)],[B,y(B)-h,z(B)],[B,y(B)+h,z(B)],[A,y(A)+h,z(A)]],[-.15,0,.989*s])}
-    // engine cover: the band of its side that shows above the sidepod
-    {const z=x=>s*(.4-(-.5-x)/1.9*.27),t=x=>.89-(-.5-x)/1.9*.42,a=-1.35,b=-.55,h=.2,A=s>0?a:b,B=s>0?b:a;
-      add(8,[[A,t(A)-h,z(A)],[B,t(B)-h,z(B)],[B,t(B),z(B)],[A,t(A),z(A)]],[-.141,0,.99*s])}
-    // rear wing endplate: the outer face
-    {const a=-2.91,b=-2.19,A=s>0?a:b,B=s>0?b:a,z=s*.605;add(4,[[A,.86,z],[B,.86,z],[B,1.04,z],[A,1.04,z]],[0,0,s])}
+  const out=[],R=CAR_GEO.rings,Q=X.touch?[2,4]:[4,8];
+  // right: the same panel on the car's right side, where the front of the car is on the reader's right
+  const skin=(bit,rings,o,right)=>{
+    const g=MK.patch(rings,Object.assign({off:OFF,grid:Q,uv:right?[1,0,0,1]:[0,0,1,1]},o));if(right)MK.at(g,0,0,0,0,0,0,-1,1,1);MK.at(g,0,0,0,0,Math.PI/2,0);
+    const A=g.attributes;out.push({bit,pos:A.position.array,nor:A.normal.array,uv:A.uv.array,idx:g.index.array});
+  };
+  skin(1,R.nose,{wide:.135,t:[.24,.45],uv:[1,0,0,1]});                     // nose: along its top, over the stripe, read from the car's right
+  for(const right of [true,false]){
+    skin(2,R.pod,{a:[-.34,.44],t:[.27,.54]},right);                        // sidepod: the outer face, ahead of the rear wheel
+    skin(8,R.cover,{a:[.12,.72],t:[.24,.52]},right);                       // engine cover: the band of its side that shows above the sidepod
+    const s=right?1:-1,a=-2.91,b=-2.19,A=s>0?a:b,B=s>0?b:a,z=s*.605;       // rear wing endplate: the outer face
+    out.push(Object.assign({bit:4},flat([[A,.86,z],[B,.86,z],[B,1.04,z],[A,1.04,z]],[0,0,s])));
   }
   return out;
 })();
 // the DRS flap (in the flap mesh's own space): across its top, read from behind the car
-const FLAP_PANEL={bit:4,P:[[-.13,.025+OFF,-.5],[-.13,.025+OFF,.5],[.13,.025+OFF,.5],[.13,.025+OFF,-.5]],n:[0,1,0]};
-const BODY=CAR_GEO.body,NB=BODY.slot.length;
-// A copy of the car's ordinary geometry with uvs for the atlas, the livery panels mapped onto `liv`, and sticker panels added.
-function dressGeo(g0,n0,slotOf,liv,quads){
-  const n=n0+quads.length*6,P0=g0.attributes.position.array,N0=g0.attributes.normal.array,C0=g0.attributes.color.array;
-  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3),uv=new Float32Array(n*2);
-  pos.set(P0.subarray(0,n0*3));nor.set(N0.subarray(0,n0*3));col.set(C0.subarray(0,n0*3));
-  const d=liv?1.5/AH:0,vm=liv?(liv.vt+liv.vb)/2:0;
-  for(let i=0;i<n0;i++){
-    let u=WHITE_U,v=WHITE_V;
-    if(liv&&slotOf&&slotOf[i]===4){
-      const x=P0[i*3],y=P0[i*3+1],z=P0[i*3+2],ny=Math.abs(N0[i*3+1]);
-      u=lerp(liv.u0,liv.u1,clamp((x+3)/6.1,0,1));
-      v=ny>=.7?lerp(liv.vb,vm-d,clamp((z+1)/2,0,1)):lerp(vm+d,liv.vt,clamp((y-.1)/.9,0,1));   // seen from above, or from the side
-      col[i*3]=col[i*3+1]=col[i*3+2]=1;
+const FLAP_PANEL=Object.assign({bit:4},flat([[-.13,.0175,-.5],[-.13,.0175,.5],[.13,.0175,.5],[.13,.0175,-.5]],[0,1,0]));
+const BODY=CAR_GEO.body;
+// A copy of the car's ordinary geometry with uvs for the atlas, the livery panels mapped onto `liv` (shining as `srf` says,
+// [roughness, metal]), and sticker panels added. tpl is the shape it was painted from (mergeParts in index.html).
+function dressGeo(g0,tpl,liv,quads,srf){
+  const A0=g0.attributes,P0=A0.position.array,N0=A0.normal.array,C0=A0.color.array,S0=A0.surf.array,I0=g0.index.array;
+  // A livery is drawn once from above and once from the side, so each triangle picks one: they can't share corners any more.
+  const n0=liv?I0.length:A0.position.count,ni=I0.length+quads.reduce((a,[q])=>a+q.idx.length,0),n=n0+quads.reduce((a,[q])=>a+q.pos.length/3,0);
+  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3),sf=new Float32Array(n*3),uv=new Float32Array(n*2),idx=n>65535?new Uint32Array(ni):new Uint16Array(ni);
+  if(!liv){pos.set(P0);nor.set(N0);col.set(C0);sf.set(S0);idx.set(I0);for(let i=0;i<n0;i++){uv[i*2]=WHITE_U;uv[i*2+1]=WHITE_V}}
+  else{
+    const d=1.5/AH,vm=(liv.vt+liv.vb)/2;let top=false;
+    for(let i=0;i<n0;i++){
+      const k=I0[i],body=tpl.slot[k]===4;idx[i]=i;
+      if(i%3===0&&body)top=(Math.abs(N0[k*3+1])+Math.abs(N0[I0[i+1]*3+1])+Math.abs(N0[I0[i+2]*3+1]))/3>=.7;
+      for(let j=0;j<3;j++){pos[i*3+j]=P0[k*3+j];nor[i*3+j]=N0[k*3+j];col[i*3+j]=body?tpl.ao[k]:C0[k*3+j];sf[i*3+j]=body&&srf?srf[j]||0:S0[k*3+j]}
+      uv[i*2]=body?lerp(liv.u0,liv.u1,clamp((P0[k*3]+3)/6.1,0,1)):WHITE_U;
+      uv[i*2+1]=!body?WHITE_V:top?lerp(liv.vb,vm-d,clamp((P0[k*3+2]+1)/2,0,1)):lerp(vm+d,liv.vt,clamp((P0[k*3+1]-.1)/.9,0,1));
     }
-    uv[i*2]=u;uv[i*2+1]=v;
   }
-  let o=n0;
+  let o=n0,q=I0.length;
   for(const [pn,r] of quads){
-    const UV=[[r.u0,r.vb],[r.u1,r.vb],[r.u1,r.vt],[r.u0,r.vt]];
-    for(const k of [0,1,2,0,2,3]){pos.set(pn.P[k],o*3);nor.set(pn.n,o*3);col[o*3]=col[o*3+1]=col[o*3+2]=1;uv[o*2]=UV[k][0];uv[o*2+1]=UV[k][1];o++}
+    const k=pn.pos.length/3;pos.set(pn.pos,o*3);nor.set(pn.nor,o*3);
+    for(let i=0;i<k;i++){const j=o+i;col[j*3]=col[j*3+1]=col[j*3+2]=1;sf[j*3]=.35;uv[j*2]=lerp(r.u0,r.u1,pn.uv[i*2]);uv[j*2+1]=lerp(r.vb,r.vt,pn.uv[i*2+1])}
+    for(const i of pn.idx)idx[q++]=o+i;o+=k;
   }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  const g=new THREE.BufferGeometry(),B=(a,k)=>new THREE.BufferAttribute(a,k);
+  g.setAttribute('position',B(pos,3));g.setAttribute('normal',B(nor,3));g.setAttribute('color',B(col,3));g.setAttribute('surf',B(sf,3));g.setAttribute('uv',B(uv,2));g.setIndex(B(idx,1));
   return g;
 }
 
@@ -269,18 +275,19 @@ function applyTo(c,m){
   const p=m&&m.cos;if(!p)return;
   for(const g of p.own)g.dispose();p.own.length=0;
   // back to the game's own car first
-  p.body.geometry=p.g0;p.body.material=MAT.paint;p.fm.geometry=p.f0;p.fm.material=MAT.paint;
+  m.far=undefined;p.body.geometry=p.g0;p.body.material=MAT.paint;p.fm.geometry=p.f0;p.fm.material=MAT.paint;
   m.hel.geometry=CAR_GEO.helmet;m.hel.material=X.helmetMat(c.bot?TEAMS[c.team].c2:'#ffffff');
   p.fo.material=MAT.flameOut;p.fi.material=MAT.flameIn;c.cosFx='';c.smokeCol=null;
   const L=lookOf(c);if(bare(L))return;
   const pv=c.preview,liv=liveryCell(c,L,pv),quads=[];
   for(const pn of PANELS){const r=stickerCell(L,pn.bit,pv);if(r)quads.push([pn,r])}
-  if(liv||quads.length){const g=dressGeo(p.g0,NB,BODY.slot,liv,quads);p.own.push(g);p.body.geometry=g;p.body.material=bodyMat(L)}
+  if(liv||quads.length){const g=dressGeo(p.g0,BODY,liv,quads,shineOf(L));p.own.push(g);p.body.geometry=g;p.body.material=bodyMat(L)}
   const fr=stickerCell(L,4,pv);
-  if(fr){const g=dressGeo(p.f0,p.f0.attributes.position.count,null,null,[[FLAP_PANEL,fr]]);p.own.push(g);p.fm.geometry=g;p.fm.material=paintTex}
+  if(fr){const g=dressGeo(p.f0,CAR_GEO.flapT,null,[[FLAP_PANEL,fr]]);p.own.push(g);p.fm.geometry=g;p.fm.material=paintTex}
   dressRest(c,m,p,L,pv);
 }
 const chromeMat=mat({shininess:230,specular:0xffffff}),matteMat=mat({shininess:8,specular:0x161616});
+const shineOf=L=>L.lv==='lv-chrome'?[.07,1]:L.lv==='lv-neon'||L.lv==='lv-carbon'?[.75,.05]:null;
 function bodyMat(L){return L.lv==='lv-chrome'?chromeMat:L.lv==='lv-neon'||L.lv==='lv-carbon'?matteMat:paintTex}
 function dressRest(c,m,p,L,pv){
   const def=c.bot?TEAMS[c.team].c2:'#ffffff',hs=L.st&&L.st.m&16?L.st:null,sp=!hs&&L.hm?'':sponsorOf(L);   // a helmet design keeps its own face unless the custom sticker asks for the helmet
@@ -541,7 +548,7 @@ function paintHelmet(g,k,base){
     case 'pinstripe':{fill('#2a2c38');g.fillStyle='#8c90a4';for(let x=2;x<128;x+=6)g.fillRect(x,0,.8,64);g.fillStyle='#15161c';g.fillRect(0,14,128,6);g.fillStyle='#d9a441';g.fillRect(0,19,128,1.2);visor(g);break}
     case 'robot':{const gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,'#e4e8ee');gr.addColorStop(1,'#9aa2ae');g.fillStyle=gr;g.fillRect(0,0,128,64);g.fillStyle='#7c8492';for(const x of [20,108])g.fillRect(x,0,1.5,64);g.fillRect(0,46,128,1.5);
       for(const x of [8,32,96,120])for(const y of [8,56])disc(g,x,y,1.6,'#6b7280');rr(g,40,22,48,15,7);g.fillStyle='#101216';g.fill();for(const x of [50,70]){rr(g,x,26,9,6,2);g.fillStyle='#3fd2ff';g.fill()}disc(g,64,4,3,'#ff3b3b');break}
-    default:fill(base);
+    default:fill(base);g.fillStyle=lum(base)>.6?'#17191e':'#ffffff';g.fillRect(59,0,3,23);g.fillRect(66,0,3,23);g.fillRect(0,48,128,2);visor(g);
   }
 }
 const helmets=new Map();   // design | usual colour | sticker -> { mat }
@@ -552,7 +559,7 @@ function helmet(k,base,st,sp){
   if(st||sp){g.save();g.translate(37,6.5);g.scale(54/256,13.5/64);if(st)paintSticker(g,st);else paintSponsor(g,sp);g.restore()}   // the helmet's sticker: a strip over the visor
   const tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
   const shiny=k==='disco'||k==='chromevisor'||k==='eightball';
-  h={mat:new THREE.MeshPhongMaterial({map:tex,shininess:shiny?170:90,specular:shiny?0xaaaaaa:0x555555}),cv};h.mat.shared=true;helmets.set(key,h);return h;
+  h={mat:X.shellMat(tex,shiny),cv};h.mat.shared=true;helmets.set(key,h);return h;
 }
 let ears=null;
 function earsGeo(){ // the helmet with two ears, still one mesh
@@ -771,6 +778,7 @@ function buildGarage(){
     '<div id="gteam"><i></i><span></span><button type="button" data-d="-1" aria-label="Previous team">‹</button><button type="button" data-d="1" aria-label="Next team">›</button></div>';
   $('app').appendChild(el);
   const sc=new THREE.Scene();sc.background=new THREE.Color(0x0a0d13);
+  if(!X.touch)sc.environment=MK.env(renderer,{sky:'#8793a5',horizon:'#cfd6e0',ground:'#1b202a',k:.8,lights:[[12,30,22,12,'#ffffff',5],[-28,20,8,9,'#dfe9ff',4],[20,14,-26,8,'#ffe9cf',4]]});
   sc.add(new THREE.HemisphereLight(0xffffff,0x39424f,.85));const sun=new THREE.DirectionalLight(0xffffff,1.05);sun.position.set(4,9,6);sc.add(sun);
   const floor=new THREE.Mesh(new THREE.CircleGeometry(5.4,48).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:X.lin('#1b202a')}));sc.add(floor);
   const ring=new THREE.Mesh(new THREE.RingGeometry(5.25,5.4,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:X.lin('#ff2a36')}));ring.position.y=.01;sc.add(ring);
@@ -911,9 +919,9 @@ function itemsHtml(tab){
     if(tab!=='extras')h+='<button type="button" class="gi'+(!e[slot]?' on':'')+(G.sel==='none:'+slot?' sel':'')+'" data-none="'+slot+'"><canvas data-th="none:'+slot+'" width="192" height="96" style="width:96px;height:48px"></canvas><b>'+(slot==='livery'?'Team colours':slot==='helmet'?'Plain helmet':'None')+'</b><small>&nbsp;</small><em>'+(!e[slot]?'Wearing':'Free')+'</em></button>';
     for(const it of C.gameItems(GAME,slot).sort((a,b)=>(a.give==='earned')-(b.give==='earned'))){
       if(!KEY[it.id])continue;
-      const has=owns(it),on=e[slot]===it.id,r=rarity(it),pk=packOf(it);
+      const has=owns(it),on=e[slot]===it.id,r=rarity(it),od=oddsOf(it);
       h+='<button type="button" class="gi'+(on?' on':'')+(G.sel===it.id?' sel':'')+'" data-id="'+it.id+'"><canvas data-th="'+KEY[it.id]+'" width="192" height="96" style="width:96px;height:48px"></canvas><b>'+esc(it.name.replace(/ (helmet|livery|tyre smoke)$/,''))+'</b>'+
-        '<small style="color:'+r.color+'">'+r.name+'</small><em>'+(on?'Wearing':has?(it.give||FREE()?'Free':'Owned'):it.give?'Locked':pk?esc(pk.name)+' pack':'')+'</em></button>';
+        '<small style="color:'+r.color+'">'+r.name+'</small><em>'+(on?'Wearing':has?(it.give||FREE()?'Free':'Owned'):it.give?'Locked':od?od.pct+'%':'')+'</em></button>';
     }
   }
   return h+'</div>';
@@ -922,14 +930,14 @@ function renderAct(){
   const a=G.act,id=G.sel,it=BY_ID[id];
   if(G.tab==='sticker'){const s=myLook().st;a.innerHTML='<div></div><button type="button" class="ghost" data-act="st-remove"'+(s?'':' disabled')+'>Remove</button><button type="button" class="cta" data-act="st-save">Save sticker</button>';return}
   if(!it){a.innerHTML=G.tab==='sponsor'?'':'<div>Pick one to try it on the car.</div>';return}
-  const on=worn()[it.slot]===id,has=owns(it),w=wallet(),bal=w?w.balance():0,pk=packOf(it),fm=m=>w?w.format(m,true):String(m);   // whole mangos, like pack prices
+  const on=worn()[it.slot]===id,has=owns(it),w=wallet(),od=oddsOf(it);
   let btn='',txt=it.desc;
   if(on)btn='<button type="button" class="ghost" data-act="off">Take off</button>';
   else if(has)btn='<button type="button" class="cta" data-act="wear">Wear</button>';
   else if(it.give)txt='Finish '+it.name.replace(/ livery$/,'')+'\'s challenges (Sponsor tab) to unlock it.';
-  else if(pk){ // sold the way the shop sells everything: in a pack
-    txt='In the '+pk.name+' pack ('+pk.contents.items.length+' items). '+(bal<pk.price?'You have '+fm(bal)+' emeralds.':'');
-    btn='<button type="button" class="cta" data-act="buy"'+(bal<pk.price?' disabled':'')+'>Buy pack · '+fm(pk.price)+' emeralds</button>'}
+  else if(od){ // it comes out of a drop, opened in the shop over the game (../gameshop.js)
+    txt=T('{p}% chance in {drop}, {n} to open.',{p:od.pct,drop:od.name,n:w?w.format(od.price):''});
+    if(window.GameShop&&GameShop.on())btn='<button type="button" class="cta" data-act="shop">'+T('Open the shop')+'</button>'}
   a.innerHTML='<div><b>'+esc(it.name)+'</b>'+esc(txt)+'</div>'+btn;
 }
 function onBodyClick(e){
@@ -968,11 +976,8 @@ function onActClick(e){
   }
   if(act==='st-remove'){setSticker(null);G.draft.t='';$('gsText').value='';m.className='msg';m.textContent='Sticker removed.';renderAct();refreshPv();return}
   const it=BY_ID[G.sel];if(!it)return;
-  if(act==='buy'){const pk=packOf(it),r=pk?C.buy(pk.id):{ok:false};
-    // the server wallet (wallet.js PAYMENTS.enabled): buy() answers with a promise
-    if(r&&typeof r.then==='function'){r.then(x=>{if(x&&x.ok)wear(it);mine=null;G.tryOn={};showBalance();keepScroll(render);refreshPv()});return}
-    if(!r.ok){renderAct();return}wear(it)}
-  else if(act==='wear')wear(it);
+  if(act==='shop'){GameShop.open('game');return}
+  if(act==='wear')wear(it);
   else if(act==='off')takeOff(it.id);
   mine=null;G.tryOn={};showBalance();keepScroll(render);refreshPv();
 }

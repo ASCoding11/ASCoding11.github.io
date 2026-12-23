@@ -6,7 +6,7 @@
  * ads that are showing load a fresh ad. To stay within AdSense's rules (no timed refresh, only on what the person does):
  *   - at most once every MIN_MS (30 s), and only while the tab is visible;
  *   - never for the in-game touch controls (sticks and Fire / Jump / Boost buttons, which get tapped constantly during
- *     play): anything inside #touch, the .tb / .tbtn buttons, Coil's #boostBtn, Hail Mary's #tA / #tB, or marked
+ *     play): anything inside #touch, the .tb / .tbtn buttons, Slither Snake's #boostBtn, Hail Mary's #tA / #tB, or marked
  *     data-no-ad-refresh;
  *   - only ads that are on screen and were filled (data-ad-status="filled"); empty or blocked slots are left alone.
  * Refreshing an ad means replacing its <ins class="adsbygoogle"> with a fresh copy and asking AdSense to fill it again.

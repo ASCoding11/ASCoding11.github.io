@@ -177,6 +177,1370 @@ long ton
 half done
 all done
 handspun|hand spun
+dart gun
+gatling gun
+harpoon gun
+heat gun
+light gun
+paint gun
+potato gun
+radar gun
+rivet gun
+soldering gun
+speed gun
+starter gun
+submachine gun
+tattoo gun
+tranquilizer gun
+zip gun
+cannon gun
+caulk gun
+caulking gun
+grease gun
+foam gun
+bubble gun
+confetti gun
+t-shirt gun
+tennis ball gun
+massage gun
+label gun
+price gun
+price tag gun
+piping gun
+icing gun
+sealant gun
+silicone gun
+loaded gun
+empty gun
+hired gun
+young gun
+fast gun
+quick gun
+Maxim gun
+Lewis gun
+anti-aircraft gun
+deck gun
+naval gun
+field gun
+siege gun
+rail gun
+coil gun
+plasma gun
+freeze gun
+portal gun
+gravity gun
+grappling gun
+spud gun
+marshmallow gun
+rubber band gun
+cork gun
+sound gun
+line throwing gun
+signal gun
+smoothbore gun
+rifled gun
+antitank gun
+flak gun
+swivel gun
+electron gun
+ion gun
+spray tan gun
+sandblasting gun
+pressure gun
+airbrush gun
+short run
+toboggan run
+sled run
+bobsled run
+beer run
+booze run
+rum run
+supply run
+bombing run
+bomb run
+bread run
+school run
+paper run
+newspaper run
+mail run
+delivery run
+grocery run
+coffee run
+donut run
+taco run
+pizza run
+snack run
+beach run
+morning run
+evening run
+night run
+midnight run
+first run
+second run
+final run
+last run
+record run
+debut run
+production run
+limited run
+initial run
+opening run
+winning run
+scoring run
+losing run
+hot run
+cold run
+cross country run
+charity run
+color run
+colour run
+zombie run
+mud run
+obstacle run
+park run
+marathon run
+half marathon run
+5K run
+10K run
+relay run
+inside the park run
+solo run
+two run run
+three run run
+game winning run
+walk off run
+go ahead run
+tying run
+insurance run
+leadoff run
+pinch run
+dog run
+cattle run
+rabbit run
+trout run
+salmon run
+river run
+pond run
+rat run
+cat run
+hen run
+duck run
+slalom run
+downhill run
+bunny run
+piste run
+fell run
+trail run
+road run
+tempo run
+easy run
+recovery run
+interval run
+long slow run
+sprint run
+dash run
+qualifying run
+practice run
+warm up run
+cool down run
+cash run
+bank run
+crash run
+gold run
+land run
+Oklahoma land run
+sound run
+blue run
+red run
+green run
+daily run
+weekly run
+pamplona run
+box office run
+theatrical run
+Broadway run
+West End run
+sell out run
+sold out run
+successful run
+smash run
+hit run
+record breaking run
+title run
+championship run
+cup run
+playoff run
+postseason run
+Super Bowl run
+world series run
+tournament run
+unbeaten run
+undefeated run
+morning sun
+evening sun
+afternoon sun
+noon sun
+noonday sun
+midday sun
+summer sun
+winter sun
+spring sun
+autumn sun
+desert sun
+tropical sun
+hot sun
+blazing sun
+burning sun
+scorching sun
+bright sun
+golden sun
+warm sun
+red sun
+orange sun
+yellow sun
+pale sun
+weak sun
+low sun
+high sun
+full sun
+baking sun
+beating sun
+glaring sun
+dazzling sun
+harsh sun
+gentle sun
+soft sun
+winter's sun
+summer's sun
+island sun
+beach sun
+California sun
+Florida sun
+Arizona sun
+Mexican sun
+Spanish sun
+Italian sun
+Tuscan sun
+Mediterranean sun
+Caribbean sun
+Aussie sun
+Australian sun
+Kiwi sun
+African sun
+Saharan sun
+Arctic sun
+Antarctic sun
+polar sun
+tropic sun
+equatorial sun
+Hawaiian sun
+Vegas sun
+Texas sun
+Miami sun
+Malibu sun
+Sunday sun
+Saturday sun
+Monday sun
+tomorrow's sun
+today's sun
+holiday sun
+vacation sun
+seaside sun
+coastal sun
+mountain sun
+alpine sun
+morning's sun
+sinking sun
+dying sun
+rising red sun
+blood red sun
+new sun
+young sun
+old sun
+ancient sun
+distant sun
+nearest sun
+our sun
+another sun
+twin sun
+binary sun
+dwarf sun
+red dwarf sun
+yellow dwarf sun
+white dwarf sun
+giant sun
+red giant sun
+blue giant sun
+supergiant sun
+mock sun
+false sun
+double sun
+eclipsed sun
+partial sun
+total sun
+bare sun
+direct sun
+indirect sun
+filtered sun
+dappled sun
+hazy sun
+smoggy sun
+watery sun
+misty sun
+wintry sun
+wintertime sun
+summertime sun
+springtime sun
+harvest sun
+after sun
+before sun
+under the sun
+in the sun
+out in the sun
+day in the sun
+place in the sun
+catch some sun
+soak up the sun
+bask in the sun
+chase the sun
+follow the sun
+worship the sun
+here comes the sun
+land of the rising sun
+kingdom of the sun
+empire of the sun
+house of the rising sun
+eye of the sun
+east of the sun
+west of the sun
+edge of the sun
+heart of the sun
+light of the sun
+warmth of the sun
+heat of the sun
+rays of the sun
+son of the sun
+daughter of the sun
+child of the sun
+people of the sun
+temple of the sun
+pyramid of the sun
+stone of the sun
+disc of the sun
+face of the sun
+halo around the sun
+nothing new under the sun
+everything under the sun
+time in the sun
+fun in the sun
+spot in the sun
+seat in the sun
+chair in the sun
+day out in the sun
+hours of sun
+brioche bun
+sesame bun
+sesame seed bun
+seeded bun
+soft bun
+steamed bun
+pork bun
+BBQ pork bun
+char siu bun
+custard bun
+red bean bun
+lotus bun
+pineapple bun
+cocktail bun
+coconut bun
+iced bun
+Bath bun
+Belgian bun
+Swedish bun
+saffron bun
+cardamom bun
+cream bun
+Sally Lunn bun
+Easter bun
+bread bun
+sweet bun
+milk bun
+potato bun
+pretzel bun
+slider bun
+brioche burger bun
+toasted bun
+lettuce bun
+whole wheat bun
+gluten free bun
+glazed bun
+jam bun
+raisin bun
+fruit bun
+cherry bun
+apple bun
+Chinese bun
+Jamaican bun
+Easter spice bun
+spiced bun
+cheese bun
+Japanese bun
+space bun
+top bun
+messy bun
+sock bun
+low bun
+high bun
+double bun
+half up bun
+side bun
+braided bun
+ballet bun
+ballerina bun
+dancer's bun
+Leia bun
+imperial ton
+US ton
+half ton
+quarter ton
+two ton
+three ton
+four ton
+five ton
+ten ton
+twenty ton
+hundred ton
+thousand ton
+whole ton
+full ton
+heavy ton
+half a ton
+a ton
+by the ton
+weighs a ton
+a whole ton
+hundred and one
+thousand and one
+big one
+first one
+last one
+next one
+other one
+another one
+chosen one
+lucky one
+only one
+special one
+right one
+wrong one
+holy one
+evil one
+old one
+new one
+young one
+grown one
+precious one
+dear one
+sweet one
+darling one
+baby one
+tiny one
+brave one
+wise one
+clever one
+smart one
+bright one
+great one
+best one
+worst one
+better one
+good one
+bad one
+mad one
+sad one
+happy one
+lonely one
+lone one
+single one
+one and only one
+the real one
+the true one
+Air Force one
+Formula one
+Capital one
+Rogue one
+Ready Player one
+Xbox one
+chapter one
+level one
+class one
+grade one
+week one
+year one
+page one
+lane one
+track one
+gear one
+form one
+stage one
+phase one
+part one
+act one
+scene one
+book one
+season one
+episode one
+world war one
+top one
+plus one
+minus one
+room one
+rule one
+step one
+row one
+seat one
+game one
+round one
+lap one
+heat one
+race one
+match one
+eldest son
+youngest son
+only son
+first son
+second son
+third son
+favorite son
+favourite son
+prodigal son
+native son
+beloved son
+adopted son
+foster son
+twin son
+oldest son
+middle son
+baby son
+little son
+big son
+elder son
+younger son
+older son
+first born son
+newborn son
+grown son
+teenage son
+number one son
+precious son
+dear son
+father and son
+mother and son
+like father like son
+only begotten son
+dutiful son
+faithful son
+loyal son
+devoted son
+favoured son
+lost son
+long lost son
+missing son
+illegitimate son
+disowned son
+rebel son
+wayward son
+black sheep son
+rich man's son
+poor man's son
+farmer's son
+miller's son
+carpenter's son
+fisherman's son
+king's son
+queen's son
+duke's son
+earl's son
+lord's son
+preacher's son
+minister's son
+pastor's son
+vicar's son
+job well done
+deed well done
+nothing done
+easier said than done
+said and done
+what's done
+what's done is done
+signed sealed done
+bought and done
+over and done
+been there done
+medium well done
+overly done
+mostly done
+nearly done
+almost done
+just done
+quickly done
+finally done
+already done
+freshly done
+newly done
+recently done
+once done
+twice done
+properly done
+badly done
+nicely done
+perfectly done
+beautifully done
+neatly done
+poorly done
+easily done
+barely done
+truly done
+largely done
+partly done
+partially done
+fully done
+never done
+always done
+often done
+seldom done
+rarely done
+deal done
+homework done
+work done
+chores done
+job done
+task done
+well won
+game won
+battle won
+war won
+bet won
+prize won
+title won
+cup won
+race won
+match won
+case won
+award won
+trophy won
+vote won
+seat won
+election won
+medal won
+money won
+cash won
+point won
+bout won
+fight won
+duel won
+contest won
+competition won
+tournament won
+championship won
+pennant won
+series won
+crown won
+heart won
+love won
+hand won
+argument won
+debate won
+lottery won
+jackpot won
+raffle won
+bingo won
+lotto won
+scholarship won
+grant won
+contract won
+bid won
+deal won
+Catholic nun
+Buddhist nun
+Anglican nun
+Orthodox nun
+Benedictine nun
+Carmelite nun
+Franciscan nun
+Dominican nun
+Ursuline nun
+cloistered nun
+old nun
+young nun
+kind nun
+singing nun
+flying nun
+teaching nun
+nursing nun
+praying nun
+novice nun
+fighting nun
+Trappist nun
+Poor Clare nun
+bad pun
+good pun
+clever pun
+terrible pun
+awful pun
+great pun
+witty pun
+funny pun
+cheesy pun
+groan worthy pun
+corny pun
+silly pun
+visual pun
+double pun
+clever little pun
+bilingual pun
+food pun
+animal pun
+cat pun
+dog pun
+fish pun
+math pun
+science pun
+music pun
+name pun
+silk spun
+tightly spun
+loosely spun
+freshly spun
+newly spun
+well spun
+wool spun
+cotton spun
+web spun
+spider spun
+yarn spun
+thread spun
+sugar spun
+top spun
+wheel spun
+gold spun
+Attila the Hun
+barbarian Hun
+Fun
+Dunn
+Dunne
+John Donne
+Lunn
+Gunn
+Nunn
+Trevor Nunn
+Sam Nunn
+Chun
+Unwon
+Overspun
+Chun Li
+Venison
+Benison
+Jettison
+Garrison
+Caparison
+Orison
+Simpleton
+Singleton
+a hundred and one
+one hundred one
+two hundred one
+five hundred one
+one oh one
+catch twenty one
+blackjack twenty one
+apollo one
+voyager one
+sputnik one
+gemini one
+mercury one
+bren gun
+sten gun
+vickers gun
+hotchkiss gun
+gardner gun
+nordenfelt gun
+paris gun
+krupp gun
+armstrong gun
+parrott gun
+dahlgren gun
+rodman gun
+whitworth gun
+napoleon gun
+bofors gun
+oerlikon gun
+pom pom gun
+elephant gun
+punt gun
+duck gun
+bird gun
+long gun
+belly gun
+pocket gun
+chain gun
+assault gun
+tank gun
+main gun
+turret gun
+railway gun
+mountain gun
+snow gun
+impact gun
+brad gun
+tag gun
+fog gun
+smoke gun
+net gun
+taser gun
+hunting gun
+service gun
+noon gun
+one oclock gun
+spray foam gun
+powder coating gun
+solder gun
+barcode gun
+scan gun
+air blow gun
+ear piercing gun
+radar speed gun
+lidar gun
+jump the gun
+under the gun
+run and gun
+dummy run
+maiden run
+inaugural run
+cut and run
+in the long run
+in the short run
+logans run
+cannonball run
+kessel run
+temple run
+run lola run
+turkey run
+treasure run
+liquor run
+smuggling run
+gun run
+blockade run
+bootleg run
+ammo run
+food run
+burger run
+fast food run
+starbucks run
+target run
+costco run
+walmart run
+store run
+shopping run
+laundry run
+dump run
+tip run
+recycling run
+airport run
+station run
+nursery run
+daycare run
+carpool run
+shuttle run
+bus run
+train run
+ferry run
+courier run
+errand run
+pharmacy run
+ice cream run
+candy run
+water run
+fuel run
+gas run
+petrol run
+wine run
+breakfast run
+lunch run
+dinner run
+supper run
+late night run
+tea run
+bagel run
+sandwich run
+mcdonalds run
+drive thru run
+late run
+early run
+sunday run
+saturday run
+weekend run
+holiday run
+christmas run
+santa run
+turkey trot run
+new years run
+fun charity run
+sponsored run
+mile run
+100 meter run
+200 meter run
+400 meter run
+800 meter run
+1500 meter run
+five mile run
+ten mile run
+twenty mile run
+ultra run
+ultramarathon run
+endurance run
+hill run
+snow run
+fartlek run
+progression run
+threshold run
+steady run
+shakeout run
+fasted run
+treadmill run
+track run
+hash run
+hash house run
+poker run
+toy run
+motorcycle run
+bike run
+car run
+rally run
+coast to coast run
+gumball run
+earned run
+unearned run
+grand slam home run
+solo home run
+fast break run
+ten nothing run
+career run
+title defense run
+cinderella run
+dream run
+fairytale run
+magical run
+improbable run
+historic run
+deep run
+wild card run
+bowl run
+final four run
+march madness run
+stanley cup run
+cup final run
+fa cup run
+world cup run
+champions league run
+grand slam run
+wimbledon run
+us open run
+french open run
+australian open run
+olympic run
+oscar run
+awards run
+campaign run
+political run
+presidential run
+senate run
+mayoral run
+house run
+governor run
+reelection run
+comeback run
+long shot run
+third party run
+write in run
+independent run
+primary run
+simulation run
+training run
+experiment run
+pilot run
+manufacturing run
+ski slope run
+red ski run
+blue ski run
+green ski run
+bunny slope run
+luge run
+skeleton run
+chicken coop run
+rabbit hutch run
+herring run
+sardine run
+smelt run
+shad run
+alewife run
+steelhead run
+sockeye run
+chinook run
+coho run
+pink salmon run
+chum run
+spawning run
+grunion run
+tights run
+paint run
+mascara run
+market run
+bull market run
+stock run
+meme stock run
+toilet paper run
+supermarket run
+christmas shopping run
+flea market run
+garage sale run
+yard sale run
+estate sale run
+book run
+library run
+comic run
+comic book run
+creative run
+speedrun|speed run
+any percent run
+glitchless run
+hundred percent run
+no hit run
+nuzlocke run
+ironman run
+hardcore run
+permadeath run
+new game plus run
+blind run
+randomizer run
+world record run
+pb run
+personal best run
+dungeon run
+raid run
+mythic run
+key run
+boss run
+farm run
+farming run
+grind run
+loot run
+xp run
+gold farming run
+fetch run
+escort run
+trade run
+merchant run
+caravan run
+silk road run
+spice run
+clipper run
+voyage run
+stagecoach run
+pony express run
+subway run
+metro run
+tram run
+commuter run
+night bus run
+red eye run
+overnight run
+transatlantic run
+transpacific run
+cross channel run
+channel run
+island run
+lake run
+canal run
+fishing run
+trawl run
+delivery route run
+paper route run
+milkman run
+bread van run
+ice cream van run
+pie run
+bakery run
+cake run
+cupcake run
+cookie run
+doughnut run
+pastry run
+croissant run
+juice run
+smoothie run
+boba run
+bubble tea run
+frozen yogurt run
+froyo run
+slurpee run
+big gulp run
+gas station run
+convenience store run
+corner shop run
+bodega run
+deli run
+butcher run
+fishmonger run
+greengrocer run
+farmers market run
+market stall run
+pick your own run
+orchard run
+pumpkin patch run
+tree farm run
+christmas tree run
+fireworks run
+duty free run
+booze cruise run
+cigarette run
+tobacco run
+border run
+visa run
+passport run
+embassy run
+post office run
+dmv run
+vet run
+dentist run
+doctor run
+hospital run
+er run
+urgent care run
+medicine run
+vaccine run
+oxygen run
+relief run
+aid run
+evacuation run
+rescue run
+search run
+patrol run
+police run
+fire run
+ambulance run
+emergency run
+scrimmage run
+cricket run
+overthrow run
+penalty run
+breakaway run
+attack run
+strafing run
+torpedo run
+depth charge run
+recon run
+reconnaissance run
+survey run
+mapping run
+supply drop run
+airdrop run
+cargo run
+freight run
+haul run
+long haul run
+short haul run
+truck run
+trucking run
+big rig run
+convoy run
+ice road run
+tanker run
+oil tanker run
+cherokee strip run
+klondike run
+first bull run
+second bull run
+san fermin run
+pamplona bull run
+Bolt action gun
+Double barrel gun
+Starting pistol gun
+Temperature gun
+Glitter gun
+Money gun
+Black run
+Double black diamond run
+Powder run
+Mogul run
+Groomed run
+Backcountry run
+Bob run
+Cresta run
+Tobogganing run
+Water slide run
+Guinea pig run
+Ferret run
+Tortoise run
+Aviary run
+Puppy run
+Kennel run
+Deer run
+Fox run
+Wildebeest run
+Stocking run
+Pantyhose run
+Paint drip run
+First print run
+Short print run
+Limited print run
+Reprint run
+Pressing run
+Vinyl run
+Factory run
+Batch run
+Test batch run
+Program run
+Script run
+Build run
+Model run
+Lab run
+Sample run
+Tour run
+Concert run
+Residency run
+Las Vegas run
+Festival run
+Stage run
+Series run
+Network run
+Syndication run
+TV run
+Grocery store run
+Second to none
+Bar none
+All or none
+Slim to none
+Slim and none
+Next to none
+Get it done
+Get things done
+Got it done
+Consider it done
+The deed is done
+When all is said and done
+Thy will be done
+Done and done
+Your will be done
+Ill be done
+South Korean won
+North Korean won
+Korean won
+One on one
+All for one
+Back to square one
+For one
+As one
+This one
+That one
+Which one
+Each and every one
+Marine One
+Army One
+Navy One
+BBC One
+Radio One
+Channel One
+PS One
+There can be only one
+Three in one
+Four in one
+Five in one
+Nine one one
+Four one one
+Kun
+Rock bun
+Melon bun
+Curry bun
+Pork floss bun
+Mantou bun
+Gua bao bun
+Siopao bun
+Maritozzo bun
+Semla bun
+Onion bun
+Poppy seed bun
+Kaiser bun
+Ciabatta bun
+Sourdough bun
+Rye bun
+Brown bun
+White bun
+Wholemeal bun
+Multigrain bun
+Keto bun
+Vegan bun
+Honey wheat bun
+Hawaiian bun
+Hawaiian sweet bun
+Sweet potato bun
+Lardy bun
+Penny bun
+Sticky toffee bun
+Toffee bun
+Chocolate bun
+Chocolate chip bun
+Great great grandson
+Explorer One
+Vostok One
+Falcon One
+Soyuz One
+Luna One
+Vanguard One
+Ranger One
+Surveyor One
+Mariner One
+Viking One
+Pioneer One
+Delta One
+Alpha One
+Station One
+Terminal One
+Platform One
+Gate One
+Studio One
+Engine One
+Ladder One
+Zone One
+Unit One
+Ward One
+Camera One
+Mark One
+Tier one
+Category one
+Type one
+Size one
+Volume one
+Issue one
+Series one
+Lesson one
+Mile one
+Party of one
+Table for one
+Army of one
+Meal for one
+Dinner for one
+Hundred to one
+Thousand to one
+Million to one
+Ten to one
+Two to one
+Three to one
+Fifty to one
+One to one
+Two for one
+Buy one get one
+One for one
 
 [drop]
 

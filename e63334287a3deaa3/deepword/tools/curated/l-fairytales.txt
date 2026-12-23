@@ -107,6 +107,7 @@ the six swans
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # English folk tale and pantomime (now allowed in check-safe.js)
 Dick Whittington
 # ---- the titles people really use for tales the list already has
@@ -525,7 +526,7 @@ The Legend of the Pineapple|alamat ng pinya
 Malin Kundang
 Timun Mas|golden cucumber
 Bawang Merah Bawang Putih|bawang putih bawang merah|shallot and garlic
-Sang Kancil|the mouse deer and the crocodiles|kancil
+Sang Kancil|kancil
 Keloglan|keloglan and the giant
 # ---- Africa and the Americas
 Anansi the Spider|anansi|anancy|kwaku anansi|anansi and the pot of wisdom|how anansi got his stories|ananse
@@ -565,7 +566,6 @@ The White Bride and the Black Bride|the white bride and the black one
 The Iron Stove
 The Lazy Spinner
 The Old Woman in the Wood|the old woman in the forest
-The Drummer
 The Poor Miller's Boy and the Cat|the poor millers boy and the kitten
 The Two Travelers|the two travellers
 The Three Army Surgeons
@@ -584,17 +584,12 @@ The Poor Man and the Rich Man|the rich man and the poor man
 The Wonderful Musician|the strange musician
 The Louse and the Flea|little louse and little flea
 The Twelve Idle Servants
-The Moon
 The Three Apprentices
 The Bright Sun Brings It to Light
 The Lambkin and the Little Fish
-The Owl
-The Sole
 The Wedding of Mrs Fox|the wedding of mistress fox
 The Cunning Little Tailor|the clever little tailor
 The Twelve Apostles
-The Shroud
-The Nail
 The Peasant in Heaven
 The Giant and the Tailor
 The Thief and His Master
@@ -864,6 +859,769 @@ The Princess and the Goblin
 The Reluctant Dragon|reluctant dragon
 The Three Questions
 How Much Land Does a Man Need
+The Fox and the Geese
+The Ear of Corn
+The Grave Mound
+The Little Peasant
+The Three Little Birds
+Old Hildebrand
+The Jew Among Thorns
+The Flail from Heaven
+The Duration of Life
+Death's Messengers
+Going a-Travelling
+The Stolen Farthings
+The Sparrow and His Four Children
+The Tale of the Land of Cockaigne
+The Boots of Buffalo Leather
+The Goblins
+Sharing Joy and Sorrow
+The Bittern and the Hoopoe
+The Ungrateful Son
+The Peasant and the Devil
+The Wise Servant
+The Rabbit's Bride
+The Poor Boy in the Grave
+The True Bride
+The Old Beggar-Woman
+The Three Sluggards
+The Shepherd Boy
+The Stubborn Child
+The Golden Mountain
+At the Back of the North Wind
+The Velveteen Rabbit
+Master of All Masters
+The Cat and the Mouse
+Assipattle and the Mester Stoorworm
+The Tale of Peter Rabbit
+The Tale of Squirrel Nutkin
+The Tale of Benjamin Bunny
+The Tale of Jemima Puddle-Duck
+The Tale of Mrs Tiggy-Winkle
+The Tailor of Gloucester
+The Story of Doctor Dolittle
+How the First Letter Was Written
+The Crab That Played with the Sea
+The Sing-Song of Old Man Kangaroo
+Rikki-Tikki-Tavi
+The White Seal
+Toomai of the Elephants
+Mowgli's Brothers
+The Cat and the Fox
+The Shepherd's Boy
+The Lion and the Shepherd
+The Horse and the Donkey
+The Cat the Weasel and the Little Rabbit
+The Rat and the Elephant
+The Hare and the Frogs
+The Acorn and the Pumpkin
+The Cunning Hare
+The Hermit and the Mouse
+Panchatantra
+Jataka tales
+The Monkey King and the Mango Tree
+The Hare in the Moon
+Tenali Raman
+Akbar and Birbal
+Vikram and Betaal
+The Golden Mongoose
+The Clever Crow
+The Story of Prince Ahmed
+Ali Baba and the Forty Thieves
+The Barber's Tale
+The Porter and the Three Ladies
+Arabian Nights
+One Thousand and One Nights
+The Tale of the Three Apples
+Abu Kir and Abu Sir
+The Talking Bird
+Finist the Bright Falcon
+Sivko-Burko
+By the Pike's Command
+At the Pike's Bidding
+The Tale of the Dead Princess
+The Tale of the Priest and of His Workman Balda
+The Malachite Box
+Sadko the Merchant
+Zayushkina Izbushka
+The Wolf and the Fox Russian
+Prince Ivan and the Firebird
+Vasilisa the Wise
+The Golden Spinning Wheel
+Rumcajs
+The Fern Flower
+The Golden Duck
+Krakatuk
+The Pied Piper of Hamelin
+Till Eulenspiegel
+Baron Munchausen
+Boots and the Troll
+Ashlad
+The Mastermaid
+The Three Princesses in the Blue Mountain
+The Polar Bear King
+Sampo
+The Old Man Who Made Dead Trees Blossom
+Princess Kaguya
+The Story of Urashima Taro
+The White Snake Chinese
+The Fool Who Moved Mountains
+The Old Man Who Moved Mountains
+The Sun and the Moon Korean
+The Tiger and the Persimmon
+The Legend of Son Tinh and Thuy Tinh
+The Mouse Deer and the Crocodile|mouse deer and the crocodiles
+Sangkuriang
+Anansi and the Moss-Covered Rock
+The Talking Skull
+The Lion and the Jackal
+The Wonderful Tar-Baby Story
+How the Tortoise Got Its Shell
+How the Tortoise Cracked His Shell
+The Legend of the Indian Paintbrush
+Tikki Tikki Tembo
+The Legend of Sleepy Hollow
+Br'er Fox and Br'er Rabbit
+Pedro Urdemales
+The Lazy Lad
+Grisélidis
+The Benevolent Frog
+The Golden Branch
+The Wonderful Sheep
+Fortunatus
+Gracieuse and Percinet
+The Orange Tree and the Bee
+The Dolphin
+Fairer-than-a-Fairy
+Princess Mayblossom
+The Happy Family
+The Collar
+The Leap-Frog
+The Old Street Lamp
+The Neighbouring Families
+The Elderbush
+Little Tuk
+The Puppet-Show Man
+The Philosopher's Stone
+The Wind's Tale
+Holger Danske
+Ib and Little Christina
+Jack the Dullard
+In the Duck Yard
+The Pen and Inkstand
+Twelve by the Mail
+The Thorny Road of Honour
+The Child in the Grave
+The Old Bachelor's Nightcap
+The Dryad
+Soup on a Sausage-Peg
+The Gardener and the Noble Family
+The Psyche
+Mrs Fox's Wedding
+Mary's Child
+The Good Bargain
+The Pack of Ragamuffins
+The Tailor in Heaven
+Herr Korbes
+Frau Trude
+The Wolf and the Man
+The Fox and the Godmother
+The Death of the Little Hen
+Brother Lustig
+Gambling Hansel
+Hans Married
+Wise Folks
+Tales of the Toad
+The Shroud
+The Two Kings' Children
+The King's Son Who Feared Nothing
+The Three Brothers
+Ferdinand the Faithful
+Fair Katrinelje and Pif-Paf-Poltrie
+Knoist and His Three Sons
+The Maid of Brakel
+The Domestic Servants
+The Little Donkey
+The Old Man Made Young Again
+The Lord's Animals and the Devil's
+Choosing a Bride
+The Hurds
+The Ditmarsch Tale of Wonders
+A Riddling Tale
+Lazy Heinz
+Strong Hans
+Lean Lisa
+The Sole
+The Owl
+Master Pfriem
+Eve's Unequal Children
+The Gifts of the Little People
+The Nail
+The Crumbs on the Table
+The Drummer
+Old Rinkrank
+Saint Joseph in the Forest
+The Rose
+Poverty and Humility Lead to Heaven
+God's Food
+The Three Green Twigs
+Our Lady's Little Glass
+The Aged Mother
+The Heavenly Wedding
+The Hazel Branch
+The Bronze Pig|the metal pig
+The Bond of Friendship
+A Rose from Homer's Grave
+The Swans' Nest
+A Leaf from Heaven
+Under the Willow Tree
+In a Thousand Years
+The Old Gravestone
+The World's Fairest Rose
+The Story of the Year
+On Judgment Day
+There Is a Difference
+The Drop of Water
+The Bishop of Borglum and His Warriors
+In the Children's Room
+Golden Treasure
+The Storm Shifts the Signboards
+The Bird of Popular Song
+The Pixy and the Gardener's Wife
+Peiter Peter and Peer
+Hidden but Not Forgotten
+The Janitor's Son
+Moving Day
+The Days of the Week
+Sunshine Stories
+Great-Grandfather
+What the Whole Family Said
+Dance Dance Doll of Mine
+The Great Sea Serpent
+The Flea and the Professor
+What Old Johanne Told
+The Front Door Key
+The Comet
+Chicken Grethe's Family
+Ole the Tower-Keeper
+Anne Lisbeth
+Children's Prattle
+A String of Pearls
+The Old Church Bell
+The Thistle's Experiences
+Two Maidens
+The Jewish Girl
+The Will-o'-the-Wisps Are in Town
+The Windmill
+The Silent Book
+Grandmother
+Everything in Its Right Place
+She Was Good for Nothing
+The Last Pearl
+At the Uttermost Parts of the Sea
+The Donkey and His Purchaser
+The Donkey and the Lapdog
+The Donkey Carrying the Image
+The Donkey and the Grasshopper
+The Donkey and the Wolf
+The Bat and the Weasels
+The Bees and Jupiter
+The Birdcatcher and the Partridge
+The Boasting Traveler
+The Boy Bathing
+The Boy and the Nettles
+The Bull and the Goat
+The Cat and the Birds
+The Cat and the Rooster
+The Dog and the Hare
+The Dogs and the Hides
+The Farmer and the Cranes
+The Fawn and His Mother
+The Fisherman Piping
+The Flies and the Honey Pot
+The Fox and the Bramble
+The Fox and the Leopard
+The Fox and the Mosquitoes
+The Gnat and the Lion
+The Hart and the Vine
+The Hawk and the Nightingale
+The Herdsman and the Lost Bull
+The Horse and His Rider
+The Kingdom of the Lion
+The Lion and the Donkey
+The Lion the Fox and the Donkey
+The Lion and the Three Bulls
+The Lion in a Farmyard
+The Man and His Two Wives
+The Mice and the Weasels
+The Monkey as King
+The Nurse and the Wolf
+The Old Lion
+The Owl and the Birds
+The Quack Frog
+The Raven and the Swan
+The Donkey and the Load of Salt|the salt merchant and his donkey
+The Seaside Travellers
+The Swallow and the Crow
+The Thirsty Pigeon
+The Two Travellers and the Axe
+The Wasp and the Snake
+The Widow and Her Little Maidens
+The Widow and the Hen
+The Wild Donkey and the Lion
+The Wolf and the Sheep
+The Wolves and the Sheep
+Zeus and the Tortoise
+Mercury and the Sculptor
+The Crow and the Swan
+The Kid on the Housetop
+The Dog the Rooster and the Fox
+The Ant and the Chrysalis
+The Donkey and the Charger
+The Donkey's Shadow
+The Dog and the Oyster
+The Thief and the Housedog
+The Sick Kite
+The Stag in the Ox-Stall
+The Fox Who Served a Lion
+The Walnut Tree
+The Lion and the Bull
+The Hunter and the Woodman
+The Mole and His Mother
+The Oxen and the Axle-Trees
+The Rich Man and the Tanner
+The Shipwrecked Man and the Sea
+The Sick Stag
+The Bear and the Fox
+The Fly and the Draught-Mule
+The Lark Burying Her Father
+The Oak and the Woodcutters
+The Old Woman and the Wine-Jar
+The Tunny-Fish and the Dolphin
+The Two Soldiers and the Robber
+Jupiter and the Monkey
+The Monkey and the Camel
+The Monkeys and Their Mother
+The Leopard and the Fox
+The Lioness
+The Fisherman and His Nets
+The Cobbler Turned Doctor
+The Crab and the Fox
+The Charger and the Miller
+The Cat-Maiden|venus and the cat
+The Kingfisher
+The Hen and the Swallow
+The Eagle and His Captor
+The Bowman and the Lion
+The Spendthrift and the Swallow
+The Rat and the Oyster
+The Old Cat and the Young Mouse
+The Lion and the Gnat
+The Cat and the Old Rat
+The Fox and the Turkeys
+The Shepherd and the Sea
+The Monkey and the Leopard
+The Mogul's Dream
+The Two Friends
+The Gardener and His Lord
+The Wolf Turned Shepherd
+The Hornets and the Bees
+The Coach and the Fly
+The Rat Retired from the World
+The Fox the Wolf and the Horse
+The Bear and the Amateur Gardener
+The Two Mules
+The Raven Who Would Rival the Eagle
+The Hare and the Partridge
+The Scythian Philosopher
+The Fortune-Tellers
+The Lioness and the Bear
+The Old Man and the Three Young Men
+The Dragon with Many Heads and the Dragon with Many Tails
+The Mouse Metamorphosed into a Maid|the mouse maiden
+The Monkey and the Spectacles
+The Pig Under the Oak
+The Dragonfly and the Ant
+The Cuckoo and the Rooster
+Demyan's Fish Soup
+Trishka's Caftan
+The Wolf in the Kennel
+The Inquisitive Man
+The Mirror and the Monkey
+The Hermit and the Bear
+The Cat and the Cook
+The Two Barrels
+The Casket
+The Pike and the Cat
+The Crows and the Owls
+The Brahmin and the Three Thieves|the brahmin's goat
+The Sparrow and the Elephant
+The Donkey Without Heart and Ears
+The Old Tiger and the Gold Bangle
+The Greedy Jackal
+The Four Treasure Seekers
+The Quail King
+The Ox Who Won the Forfeit
+The Ox Who Envied the Pig
+The Monkey Gardeners
+The Measure of Rice
+The Brave Little Parrot
+The Woodpecker the Turtle and the Deer
+The Wise Partridge
+The Sandy Road
+Hitopadesha
+Kalila and Dimna
+Hasan of Basra
+The Tale of the Ensorcelled Prince
+Khudadad and His Brothers
+Ali Cogia
+Camaralzaman and Badoura|qamar al-zaman
+Zayn al-Asnam
+Ghanim ibn Ayyub
+Aziz and Azizah
+Abdullah the Fisherman and Abdullah the Merman
+Nur al-Din Ali and Badr al-Din Hasan
+The Envious Sisters
+Tiny Khavroshechka|kroshechka-khavroshechka
+The Fox and the Rolling Pin
+The Crane and the Heron
+Prince Danila Govorila
+Ivan Bykovich
+The Rooster and the Bean Seed
+The Silver Saucer and the Transparent Apple
+Bony-Legs
+Vasilisa the Priest's Daughter
+Two Frosts
+The Fool and the Birch Tree
+The Cockerel with the Golden Comb
+The Fox and the Thrush
+Sirko
+The Straw Ox
+Kotyhoroshko
+Ivasyk-Telesyk
+Kyrylo Kozhumyaka
+The Mermaid of Warsaw
+Clever Manka
+The Golden-Fleeced Ram
+Fairy Ilona
+The Goat and Her Three Kids
+The Purse with Two Coins
+Ivan Turbinca
+Danila Prepeleac
+Il Pentamerone
+The Facetious Nights
+Bella Venezia
+The Dragon with Seven Heads
+Giovannuzza the Fox
+Giufa
+Bertoldo
+Fair Brow
+Cannelora
+Vardiello
+Peruonto
+The Old Woman Who Was Skinned
+The Golden Root
+Penta of the Chopped-off Hands
+Nennillo and Nennella
+Rosella
+Viola
+La Llorona
+The Legend of the Poinsettia
+Saci Perere
+Princess Belle-Etoile
+Prince Marcassin
+Fortunee
+Babiole
+Prince Desir
+Tom Hickathrift
+Mr Vinegar
+Yallery Brown
+The Hedley Kow
+The Pedlar of Swaffham
+The Babes in the Wood
+Mossycoat
+The Wee Bannock
+The Brown Bear of Norway
+Fairy Ointment
+The Wise Men of Gotham
+Earl Mar's Daughter
+Habetrot
+The Small-Tooth Dog
+Hudden and Dudden and Donald O'Neary
+The Legend of Knockgrafton
+Munachar and Manachar
+The Horned Women
+Conn-eda
+Daniel O'Rourke
+King O'Toole and His Goose
+Jamie Freel and the Young Lady
+Rashin-Coatie
+Peerifool
+The Lady of Llyn y Fan Fach
+Duffy and the Devil
+The Old Woman Against the Stream
+The Bushy Bride
+The Widow's Son
+The Big Bird Dan
+Little Annie the Goose Girl
+The Seven Foals
+Hacon Grizzlebeard
+One's Own Children Are Always the Prettiest
+Boots and His Brothers
+The Wonderful Adventures of Nils
+Bukolla
+The Ghost Ship
+The Young Englishman
+Gockel Hinkel and Gackeleia
+Little Havelman
+Little Zaches
+Struwwelpeter
+Max and Moritz
+The Lorelei
+The Jellyfish and the Monkey
+Taro the Dragon Boy
+The Spider's Thread
+The Mountain Where Old People Were Abandoned
+The Goblin Spider
+Mujina
+The Story of Aoyagi
+Chang'e Flies to the Moon
+Hou Yi Shoots the Suns
+Nezha Conquers the Dragon King
+Kua Fu Chases the Sun
+Jingwei Fills the Sea
+Nuwa Mends the Sky
+The Legend of Nian
+The Carp Leaps over the Dragon Gate
+The Story about Ping
+The Painted Skin
+The Tale of Chunhyang
+Janghwa Hongryeon
+The Story of Hong Gildong
+The Toad Bridegroom
+The Grateful Magpie
+Princess Bari
+The Legend of the Watermelon
+Thach Sanh
+Lac Long Quan and Au Co
+The Legend of Banh Chung
+The Legend of the Restored Sword
+Saint Giong
+Cuoi on the Moon
+The Areca and the Betel
+Maria Makiling
+Juan Tamad
+Daragang Magayon
+Lutung Kasarung
+Roro Jonggrang
+Ande Ande Lumut
+Keong Mas
+Jaka Tarub
+Si Tanggang
+Puteri Gunung Ledang
+Batu Belah Batu Bertangkup
+Kraithong
+Suho's White Horse
+Nasreddin Hodja
+Amir Arsalan
+Shangul and Mangul
+Auntie Beetle|khaleh sooskeh
+The Little Black Fish
+Juha|goha
+Hershel of Ostropol
+Zlateh the Goat
+A Story a Story|how anansi got the stories
+Why Anansi Has Thin Legs
+Kalulu the Hare
+Kintu and Nambi
+Why the Crab Has No Head
+Abunuwas
+The Tortoise's Tug of War
+The Cow-Tail Switch
+The Shipwrecked Sailor
+Rhodopis
+The Eloquent Peasant
+The Doomed Prince
+Sky Woman
+The Legend of the Dreamcatcher
+How Grandmother Spider Stole the Sun
+The Two Wolves
+Why Possum's Tail Is Bare
+The First Strawberries
+The Legend of Sleeping Bear
+Iktomi and the Boulder
+The Girl Who Loved Wild Horses
+White Buffalo Calf Woman
+The Mud Pony
+Arrow to the Sun
+How the Chipmunk Got Its Stripes
+The Owl and the Raven
+The Rainbow Serpent
+How the Echidna Got Its Spines
+Why the Emu Can't Fly
+The Bunyip
+Mirrabooka
+How Maui Fished Up the North Island
+Maui and the Sun
+Hinemoa and Tutanekai
+Rona and the Moon
+The Beginning of the Armadillos
+How the Alphabet Was Made
+Kaa's Hunting
+Tiger Tiger
+The Day Boy and the Night Girl
+The Giant's Heart
+Little Daylight
+Prince Prigio
+The Griffin and the Minor Canon
+The Bee-Man of Orn
+Rootabaga Stories
+The Great Quillow
+The Three Hermits
+Smith of Wootton Major
+Farmer Giles of Ham
+The Tale of Tom Kitten
+The Tale of Two Bad Mice
+The Tale of Mr. Jeremy Fisher
+The Tale of the Pie and the Patty-Pan
+The Tale of Mrs. Tittlemouse
+The Tale of Timmy Tiptoes
+The Tale of Mr. Tod
+The Tale of Pigling Bland
+The Tale of Johnny Town-Mouse
+The Tale of Ginger and Pickles
+The Tale of Samuel Whiskers|the roly-poly pudding
+The Tale of the Flopsy Bunnies
+The Tale of Little Pig Robinson
+The Story of a Fierce Bad Rabbit
+The Story of Miss Moppet
+The Paper Bag Princess
+The Stinky Cheese Man
+The True Story of the Three Little Pigs
+The Little Girl and the Wolf
+The Moth and the Star
+The Owl Who Was God
+Frederick
+Swimmy
+The Lamb and the Wolves
+The Donkey and the Flute
+The Kind and the Unkind Girls
+The Bronze Ring
+Prince Hyacinth and the Dear Little Princess
+Felicia and the Pot of Pinks
+The Water-Lily
+The Black Thief and Knight of the Glen
+The Norka
+The Wonderful Birch
+The Voice of Death
+The Six Sillies
+Drakestail
+The Ratcatcher
+The True History of Little Golden-Hood
+The Enchanted Canary
+The Nettle Spinner
+Farmer Weatherbeard
+Minnikin
+The Enchanted Watch
+Rosanella
+Sylvain and Jocosa
+Fairy Gifts
+Prince Narcissus and the Princess Potentilla
+Prince Featherhead and the Princess Celandine
+Heart of Ice
+The Enchanted Ring
+The Magic Swan
+The Dirty Shepherdess
+The Enchanted Snake
+The Biter Bit
+King Kojata
+Prince Fickle and Fair Helena
+Puddocky
+The Story of Little King Loc
+The Dragon of the North
+The Golden Crab
+The Little Green Frog
+The Seven-Headed Serpent
+The Grateful Beasts
+The Giants and the Herd-Boy
+The Invisible Prince
+The Crow
+The Wizard King
+The Glass Axe
+The White Duck
+The Witch and Her Servants
+The Magic Ring
+The Flower Queen's Daughter
+The Snow-Daughter and the Fire-Son
+The Death of the Sun-Hero
+The Hazel-Nut Child
+Prince Ring
+The Blue Mountains
+The Witch in the Stone Boat
+Hermod and Hadvor
+The Cat's Elopement
+How the Dragon Was Tricked
+The Princess in the Chest
+Hans the Mermaid's Son
+Peter Bull
+The Bird Grip
+Snowflake
+I Know What I Have Learned
+The Cunning Shoemaker
+The King Who Would Be Stronger Than Fate
+Wali Dad the Simple-Hearted
+The Tale of the Tontlawald
+The Finest Liar in the World
+The Three Wonderful Beggars
+The Groac'h of the Isle of Lok
+The Child Who Came from an Egg
+Stan Bolovan
+The Lute Player
+The Goblin Pony
+The Fairy of the Dawn
+Fortune and the Wood-Cutter
+The Two Caskets
+Zoulvisia
+The Boys with the Golden Stars
+Mohammed with the Magic Finger
+Lucky Luck
+To Your Good Health
+The Seven Simons
+The Language of Beasts
+The Boy Who Could Keep a Secret
+The Prince and the Dragon
+Little Wildrose
+Tiidu the Piper
+Paperarello
+The Three Treasures of the Giants
+Ian the Soldier's Son
+Father Grumbler
+The Story of the Yara
+The Sacred Milk of Koumongoe
+The Stones of Plouhinec
+The Hero Makoma
+The King Who Would See Paradise
+How Isuro the Rabbit Tricked Gudu
+Ian Direach
+The Fox and the Lapp
+Kisa the Cat
+The Rich Brother and the Poor Brother
+The Frog and the Lion Fairy
+Covan the Brown-Haired
+The Sprig of Rosemary
+The Story of Manus
+The Clever Weaver
+Samba the Coward
+Udea and Her Seven Brothers
+Asmund and Signy
+The Prince and the Three Fates
+Ball-Carrier and the Bad One
+The Silent Princess
+The Jackal or the Tiger
+The Shepherd of Myddvai
+The Hoodie-Crow
+The Brown Bear of the Green Glen
+The Girl-Fish
 
 [drop]
 # A heading and a kind of demon that came in with the data: neither is a tale.

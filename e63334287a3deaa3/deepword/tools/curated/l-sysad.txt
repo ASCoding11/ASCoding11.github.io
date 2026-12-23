@@ -234,3 +234,392 @@ Heart wrenching
 Traumatic
 Shameful
 Disgraceful
+sad
+sadder
+saddened
+despondency
+morbid
+moody
+grim
+grave
+solemn
+world weary
+heavy
+low in spirits
+down and out
+on the verge of tears
+close to tears
+fed up
+blah
+meh
+sulky
+sulking
+pouty
+grumpy
+glummer
+dreich
+forsaken
+lovelorn
+lovesick
+homesick
+maudlin
+red eyed
+sniffling
+snivelling
+whimpering
+keening
+wailing
+tortured
+agonized
+agonised
+in agony
+traumatized
+traumatised
+glum faced
+discomfited
+disappointing
+discouraging
+depressive
+the blues
+blues
+heart heavy
+sadly
+unhappily
+gloomily
+miserably
+mournfully
+sorrowfully
+dejectedly
+despondently
+glumly
+woefully
+forlornly
+wistfully
+dolefully
+tearfully
+regretfully
+ruefully
+somberly
+sombrely
+bleakly
+dismally
+wretchedly
+pitifully
+pathetically
+tragically
+blue funk
+funk
+in a slump
+slumped
+down at heel
+crestfallen looking
+dashed
+hopes dashed
+disillusioned
+disenchanted
+comfortless
+uncomforted
+remorseful
+contrite
+dolesome
+sorrow laden
+grief laden
+sorrow stricken
+woe stricken
+heart stricken
+careworn
+burdened
+weighed down
+sore at heart
+sad at heart
+soul sick
+afflicted
+aggrieved
+racked with grief|wracked with grief
+overcome
+overwhelmed
+overwrought
+beside oneself|beside myself
+prostrate|prostrated
+torn apart
+torn
+ripped apart
+in tatters
+falling apart
+in grief
+in sorrow
+in floods of tears
+in pain
+in a bad way
+in a dark place
+in the pits
+in a blue mood
+in a black mood
+in a mood
+in a state
+at rock bottom
+at a low point
+feeling sad
+out of heart
+out of spirits
+under a cloud
+singing the blues
+the dumps|dumps
+the mopes
+mulligrubs|the mulligrubs
+megrims|the megrims
+blue devils
+black dog
+mubble fubbles
+melancholia
+sadness
+sorrow
+grief
+woe
+misery
+unhappiness
+heartache
+heartbreak
+despair
+gloom
+dejection
+depression
+anguish
+desolation
+wretchedness
+glumness
+gloominess
+dolor|dolour
+mournfulness
+low spirits
+downheartedness
+hopelessness
+doldrums|the doldrums
+tristesse
+uncheerful
+uncheery
+unjoyful
+unjoyous
+unsmiling
+unmirthful
+unglad
+sunless
+spiritless
+listless
+lifeless
+languishing
+flat
+empty
+hollow
+numb
+drained
+weary
+sickened
+bitter
+embittered
+dour
+sober
+serious
+sepulchral
+dark
+black
+gray|grey
+murky
+overcast
+cloudy
+wintry
+drear
+drearisome
+stark
+melancholious
+splenetic
+hipped
+hippish
+vaporish|vapourish
+mumpish
+dumpy
+atrabiliar
+ruthful
+wailful
+plangent
+threnodic
+dirgelike
+tearstained
+tear streaked
+wet eyed
+moist eyed
+howling
+sniffly
+welling up
+tearing up
+crying inside
+larmoyant
+heart struck
+leaden
+leaden hearted
+sunk
+sunken
+sinking
+shot down
+knocked back
+knocked for six
+knocked sideways
+floored
+flattened
+squashed
+bumming
+down bad
+sadge
+sad boy|sadboi
+sorry looking
+sad eyed
+sad faced
+sad hearted
+sad looking
+saddish
+saddest
+saddening
+tragical
+calamitous
+dire
+ill starred
+star crossed
+unlucky
+hapless
+luckless
+ill fated
+lame
+poor
+feeble
+contemptible
+grief filled
+pain filled
+full of grief
+consumed by grief
+crushed in spirit
+broken in spirit|broken spirited
+cut to the quick
+cut to the heart
+stung
+bruised
+sore
+aching
+lump in the throat|with a lump in your throat
+glumpy
+glumpish
+grum
+sad sack
+nostalgic
+yearning
+longing
+bittersweet
+jilted
+rejected
+abandoned
+deserted
+friendless
+alone
+isolated
+unloved
+unwanted
+neglected
+lorn
+chagrined
+disturbed
+perturbed
+bothered
+shaken|shaken up
+dysphoric
+dysthymic
+anhedonic
+despairful
+desperate
+pessimistic
+unconsoled
+agonizing|agonising
+morosely
+sullenly
+drearily
+cheerlessly
+joylessly
+disconsolately
+inconsolably
+lugubriously
+dolorously
+plaintively
+heavily
+downheartedly
+hopelessly
+despairingly
+heartbrokenly|brokenheartedly
+piteously
+lamentably
+regrettably
+unfortunately
+pensively
+moodily
+weepily
+grievously
+bitterly
+not okay|not ok
+going through it
+having a hard time|having a rough time
+having a bad day
+at my lowest
+moving
+touching
+affecting
+wrenching
+devastating
+crushing
+soul crushing
+soul destroying
+sobering
+demoralizing|demoralising
+deflating
+dismaying
+distressful
+sorry sight
+heartsickening
+saddened by
+low down
+blue as can be
+sad as can be
+sorrowing heart
+heavy laden
+care laden
+woeful looking
+miserable looking
+unhappy looking
+gloomy looking
+mournful looking
+weeping inside
+aching heart
+broken inside
+dead inside
+empty inside
+torn up inside
+cut up inside
+hurting inside
+bereft of joy
+without joy
+without hope
+robbed of joy
+cheerless looking
+down and blue
+low and blue
+blue and lonely
+sad and lonely
+sad and blue
+melancholy mood
+in a melancholy mood
+in a gloomy mood
+in a sad mood
+in a somber mood
+in a low mood
+low mood
+dark mood
+black mood
+blue mood
+gloomy mood
+heavy mood

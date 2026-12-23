@@ -17,7 +17,9 @@
  *
  * Where it lives: in this browser under localStorage 'elo:<folder>' ({ r, g matches, wn wins, pk peak, uid }), and in the
  * Firebase Realtime Database (same project and rules as the games) at rooms/elo-<folder>/players/<uid>, written by the
- * player's own browser as { n, c, x: 0, z: 0, h: 0, ts, r, g, wn, pk } (the shared rules need the first six). On load the
+ * player's own browser as { n, c, x: 0, z: 0, h: 0, ts, r, g, wn, pk, u } (the shared rules need the first six; u is the
+ * player's Ranked | Unranked choice for this game, 0 or 1, see Ranked wins below; r, g, wn and pk only once a match has
+ * been rated). On load the
  * account's saved rating wins over this browser's; a new account keeps this browser's. Opponents' ratings are read from
  * their nodes when a match is reported (anyone without one counts as 1000). The Leaderboards get the rating through
  * stats.js, which reads 'elo:<folder>' (READ there) into the game's 'elo' stat.
@@ -26,10 +28,24 @@
  * not cheat-proof. Nothing here can break a game: every entry point swallows its own errors, and a game that can't reach
  * the database still gets a rating from the opponents it could read.
  *
- * A game the player has set to Unranked (the Ranked | Unranked switch from stats.js) is never rated: report() gives null
- * and the pill says "Unranked match · rating unchanged" instead (BackRoomElo.ranked() tells a game which it is).
+ * A game the player has set to Unranked (the Ranked | Unranked switch from stats.js) isn't rated when everyone else in
+ * the match chose Unranked too: report() gives null and the pill says "Unranked match · rating unchanged" instead
+ * (BackRoomElo.ranked() tells a game which it is).
+ * Ranked wins: one Ranked player makes the match ranked for everyone in it. Every player's own choice is kept on their
+ * rating node (u: 0 Ranked, u: 1 Unranked), written when the game signs in and whenever the switch is flipped. When an
+ * Unranked player's match is reported, the other real players' nodes are read (they are read for their ratings anyway):
+ * if any of them says Ranked (u: 0) the match is rated after all, the pill says why, and the result carries forced:
+ * true. Only a node that says so forces it: no node, a node from a page older than this (no u) or one that couldn't be
+ * read leaves the match unranked, as it was before. opp only lists opponents, so a team game also passes mates: [uids of the real teammates],
+ * whose choice counts the same way (they are never rated against). The match's other Leaderboard stats follow the
+ * verdict too: stats.js holds an Unranked player's results back in a rated game until report() tells it (held, below)
+ * whether they are ranked or unranked.
+ * A game whose players share their choice live does the check itself and passes ranked: true or false to report(), which
+ * then looks nothing up (Boostball does; see BackRoomRanked.match in stats.js, which also makes ranked() true while such
+ * a match is on, so there the stats count too).
  *
- * BackRoomElo.get() gives { r, g, wn, pk }; a 'backroom:elo' event on document carries { game, before, after, delta }.
+ * BackRoomElo.get() gives { r, g, wn, pk }; a 'backroom:elo' event on document carries { game, before, after, delta }
+ * (and forced: true for an Unranked player's match that another player's choice made ranked).
  * After a rated match a small pill at the top of the page shows the new rating for a few seconds (BackRoomElo.quiet = true
  * turns that off for a game that shows it itself). Then flex.js is loaded to offer a share card when the match took the
  * player to a new Elo tier or into the game's top 100 (BackRoomElo.noFlex = true turns that off).
@@ -71,10 +87,31 @@
   function push() {
     var c = conn(); if (!c || !rank.g) return;
     try {
-      c.db.ref(PATH + c.uid).set({ n: myName(), c: '#8b95b8', x: 0, z: 0, h: 0, ts: c.F.database.ServerValue.TIMESTAMP,
-        r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) }).catch(function () {});
+      var o = { n: myName(), c: '#8b95b8', x: 0, z: 0, h: 0, ts: c.F.database.ServerValue.TIMESTAMP,
+        r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) };
+      o.u = prefRanked() ? 0 : 1;
+      told = { uid: c.uid, u: o.u };
+      c.db.ref(PATH + c.uid).set(o).catch(function () { if (told && told.uid === c.uid) told.u = -1; });
     } catch (e) {}
   }
+  // The player's own Ranked | Unranked choice for this game (never what a match made it), and telling the others: the
+  // rating node carries it as u (0 Ranked, 1 Unranked; see Ranked wins at the top). told is what the node says now
+  // (-1 when it says nothing yet).
+  function prefRanked() {
+    try { var R = window.BackRoomRanked; if (R && R.game === GAME && R.pref) return !!R.pref(); } catch (e) {}
+    try { var o = JSON.parse(localStorage.getItem('ranked:v1') || 'null'); return !(o && o[GAME] === 0); } catch (e) { return true; }
+  }
+  var told = null;
+  function tell() {
+    var c = conn(); if (!c || synced !== c.uid || !told || told.uid !== c.uid) return;
+    var u = prefRanked() ? 0 : 1, t = told; if (t.u === u) return;
+    t.u = u;
+    try {
+      c.db.ref(PATH + c.uid).update({ n: myName(), c: '#8b95b8', x: 0, z: 0, h: 0, ts: c.F.database.ServerValue.TIMESTAMP, u: u })
+        .catch(function () { if (t.u === u) t.u = -1; });   // not written: the next flip of the switch or reported match tries again
+    } catch (e) { t.u = -1; }
+  }
+  try { document.addEventListener('backroom:ranked', function (e) { if (e && e.detail && e.detail.game === GAME) tell(); }); } catch (e) {}
   // Once the game is signed in: the account's saved rating wins; a new account keeps (and saves) this browser's.
   var synced = null;
   function sync() {
@@ -83,19 +120,28 @@
     return timeout(c.db.ref(PATH + c.uid).once('value'), 6000).then(function (s) {
       if (!s) return false;
       var n = s.val(); synced = c.uid;
+      told = { uid: c.uid, u: n && (n.u === 0 || n.u === 1) ? n.u : -1 };
       if (n && isFinite(+n.r) && (+n.g || 0) > 0) {
         rank = { r: clamp(+n.r, LO, HI), g: n.g | 0, wn: n.wn | 0, pk: clamp(+n.pk || +n.r, LO, HI), uid: c.uid }; saveLocal();
       } else if (rank.uid && rank.uid !== c.uid) {
         rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid }; saveLocal();   // another account's rating was in this browser
       } else { rank.uid = c.uid; saveLocal(); if (rank.g) push(); }
+      tell();
       return true;
     });
   }
-  (function waitSignIn(n) { if (conn()) { sync(); return; } if (n < 120) setTimeout(function () { waitSignIn(n + 1); }, 1000); })(0);
+  // The game may only sign in when the player goes online, however long they sit on the menu first, so this keeps
+  // looking (the others need this player's Unranked choice before the match ends); a read that didn't come back is
+  // tried again.
+  (function waitSignIn(n) {
+    if (n > 3000) return;
+    if (conn()) { sync().then(function (ok) { if (!ok) setTimeout(function () { waitSignIn(n + 20); }, 8000); }); return; }
+    setTimeout(function () { waitSignIn(n + 1); }, n < 120 ? 1000 : 3000);
+  })(0);
 
   // ---------------- The pill ----------------
   var pill = null, pillT = 0;
-  function show(before, after, delta) {
+  function show(before, after, delta, note) {
     if (api.quiet) return;
     try {
       if (!pill) {
@@ -112,6 +158,12 @@
       var b = document.createElement('span'); b.textContent = same ? '±0' : (up ? '▲ +' : '▼ −') + Math.abs(delta);
       b.style.color = same ? '#c9d2ea' : up ? '#7dffa8' : '#ff9a9a';
       pill.appendChild(a); pill.appendChild(b);
+      pill.style.borderRadius = note ? '16px' : '999px'; pill.style.textAlign = 'center';
+      if (note) {                           // a line above the rating: why an Unranked player's match was rated
+        var nt = document.createElement('div'); nt.textContent = note;
+        nt.style.cssText = 'font-size:12px;font-weight:600;color:#ffd66b;margin-bottom:3px';
+        pill.insertBefore(nt, a);
+      }
       pill.title = 'Ranked rating: ' + before + ' → ' + after;
       requestAnimationFrame(function () { pill.style.opacity = '1'; pill.style.transform = 'translate(-50%,0)'; });
       clearTimeout(pillT);
@@ -170,7 +222,13 @@
       pill.title = t('Unranked match · rating unchanged');
     } catch (e) {}
   }
-  try { window.BackRoomLang && window.BackRoomLang.add({ 'Unranked match · rating unchanged': 'Partida sin ranking · tu puntaje queda igual' }); } catch (e) {}
+  function tr(s) { try { return window.BackRoomLang ? window.BackRoomLang.t(s) : s; } catch (e) { return s; } }
+  try { window.BackRoomLang && window.BackRoomLang.add({ 'Unranked match · rating unchanged': 'Partida sin ranking · tu puntaje queda igual',
+    'Ranked match: another player chose Ranked': 'Partida con ranking: otro jugador eligió Con ranking' }); } catch (e) {}
+
+  // An Unranked player's match has its verdict: stats.js was holding the match's other results (wins, kills…) back, and
+  // now files them as ranked (another player's choice made the match ranked) or unranked. See "Held results" there.
+  function held(on) { try { var R = window.BackRoomRanked; if (R && R.game === GAME && R.settle) R.settle(!!on); } catch (e) {} }
 
   // ---------------- Reporting a match ----------------
   var lastId = null; try { lastId = sessionStorage.getItem('elo:last:' + GAME); } catch (e) {}
@@ -189,21 +247,36 @@
       opp = opp.filter(function (x) { return !x.u || x.u !== mine; });
       var humans = opp.filter(function (x) { return x.u; });
       if (!humans.length) return Promise.resolve(null);                 // nobody real to be rated against
-      if (!rankedNow()) {                                              // the player chose Unranked for this game: no change
-        if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
+      // The player chose Unranked for this game: the match is still rated if someone else in it chose Ranked (Ranked wins).
+      // A game that shares the choices itself has said so (ranked: true or false); otherwise the others' nodes say.
+      var rated = o.ranked === true || rankedNow(), ask = !rated && o.ranked == null && !!c, forced = false;
+      var unranked = function () {
+        held(false);
         unrankedPill();
         try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: { game: GAME, unranked: true } })); } catch (e) {}
-        return Promise.resolve(null);
-      }
-      busy = true;
+        return null;
+      };
       if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
+      if (!rated && !ask) return Promise.resolve(unranked());
+      busy = true;
+      tell();
+      var chose = function (s) { var n = s && s.val(); if (ask && n && n.u === 0) forced = true; return n; };   // their node says Ranked
       var reads = humans.map(function (x) {
         if (!c) { x.r = START; return Promise.resolve(); }
         return timeout(c.db.ref(PATH + x.u).once('value'), 3000).then(function (s) {
-          var n = s && s.val(); x.r = n && isFinite(+n.r) && (+n.g || 0) > 0 ? clamp(+n.r, LO, HI) : START;
+          var n = chose(s); x.r = n && isFinite(+n.r) && (+n.g || 0) > 0 ? clamp(+n.r, LO, HI) : START;
         });
       });
+      if (ask && Array.isArray(o.mates)) {                             // real teammates: their choice counts, their rating doesn't
+        var seen = {}; humans.forEach(function (x) { seen[x.u] = 1; });
+        o.mates.slice(0, 40).forEach(function (u) {
+          if (typeof u !== 'string' || !/^[A-Za-z0-9]{20,128}$/.test(u) || u === mine || seen[u]) return;
+          seen[u] = 1; reads.push(timeout(c.db.ref(PATH + u).once('value'), 3000).then(chose));
+        });
+      }
       return Promise.all([sync()].concat(reads)).then(function () {
+        if (!rated && !forced) { busy = false; return unranked(); }
+        if (!rated) held(true);                                        // the match's other stats count as ranked too
         var sum = 0;
         opp.forEach(function (x) { sum += x.s - 1 / (1 + Math.pow(10, (x.r - rank.r) / 400)); });
         var K = rank.g < NEW_GAMES ? K_NEW : K_BASE, w = humanW(humans.length);
@@ -212,7 +285,8 @@
         if (c) rank.uid = c.uid;
         saveLocal(); push();
         var res = { game: GAME, before: before, after: Math.round(rank.r), delta: Math.round(rank.r) - before, humans: humans.length, w: w };
-        show(res.before, res.after, res.delta);
+        if (!rated) res.forced = true;
+        show(res.before, res.after, res.delta, rated ? '' : tr('Ranked match: another player chose Ranked'));
         try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: res })); } catch (e) {}
         flex(res); day(res.delta);
         busy = false; return res;

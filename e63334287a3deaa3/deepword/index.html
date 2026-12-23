@@ -7,13 +7,16 @@
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Deepword</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/deepword/">
+<meta name="description" content="Deepword: A daily word game where the rarest right answer wins. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#04111f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&family=Silkscreen&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="deepword" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="deepword" data-name="Deepword" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/elo.js" data-game="deepword" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 <style>
@@ -523,6 +526,16 @@ li.open>.rhead{background:#1a3460}
           <button id="joinRoom" class="ghost" type="button">Play in room</button>
         </div>
         <p class="msg" id="netMsg">Everyone gets the same prompt and ten seconds. Blank, invalid or already taken, and you puff up. Three puffs and you pop.</p>
+      </div>
+
+      <!-- Puffer Party: Deepword's hot-potato mode, on its own page (../puffer-party/, rooms pf-…) with this game's answers -->
+      <div class="group">
+        <span class="label">Puffer Party · 2–12 players</span>
+        <div class="row">
+          <button id="pfGo" class="cta coral" type="button">Puffer Party</button>
+          <span style="color:var(--ink-2);font:600 14px var(--f-u)">Hot potato with Deepword's answers.</span>
+        </div>
+        <p class="msg">Take turns naming answers while the pufferfish swells. Run out of time and it pops on you. Online, or solo against bots.</p>
       </div>
 
       <div class="group">
@@ -2706,6 +2719,7 @@ async function joinBrawl(room,isPublic){
   renderLobby();
 }
 $('quick').addEventListener('click',()=>joinBrawl('',true));
+$('pfGo').addEventListener('click',()=>{saveName();location.href='/e63334287a3deaa3/puffer-party/?from=dw'}); // Puffer Party, Deepword's hot-potato mode
 $('joinRoom').addEventListener('click',()=>{const code=sanitizeRoom($('room').value)||randomRoom();$('room').value=code;store.set('room',code);joinBrawl(code,/^pub-\d$/.test(code))});
 $('room').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('joinRoom').click()}});
 $('leaveLobby').addEventListener('click',toMenu);$('bLeave').addEventListener('click',toMenu);$('oLeave').addEventListener('click',toMenu);

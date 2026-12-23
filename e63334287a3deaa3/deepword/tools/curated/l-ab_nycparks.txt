@@ -138,6 +138,283 @@ hunts point riverside park
 concrete plant park
 
 [add]
+Red Hook Recreation Area
+Alley Pond Environmental Center
+Annunciation Park
+Underwood Park
+Putnam Triangle
+Cuyler Gore
+Gravesend Park
+Seth Low Playground
+Marlboro Park
+Kelly Park
+Lindower Park
+Kolbert Park
+Paerdegat Basin Park
+Bergen Beach
+Canarsie Beach Park
+Four Sparrow Marsh
+Thomas Greene Playground
+Park Slope Playground
+J J Byrne Park|jj byrne park
+Hillside Park
+Harry Chapin Playground
+Pierrepont Playground
+Mother Cabrini Park
+Rodney Park
+Ten Eyck Playground
+Thomas Boyland Park
+Paerdegat Park
+Coney Island Creek Park
+John J Carty Park
+Russell Pedersen Playground
+Brighton Playground
+Lou Lodati Playground
+Torsney Playground
+Frontera Park
+Maspeth Playground
+Hoffman Park
+William F Moore Park
+Margaret I Carman Green
+Hoover Manton Playground
+Wayanda Park
+Rochdale Park
+Lost Battalion Hall
+Real Good Playground
+Charles Park
+Arverne East Nature Preserve
+Broad Channel American Park
+Bell Tower Park
+Fort Independence Park
+Fort Four Park
+Washington's Walk
+Harris Park
+Bill Rainey Park
+Ciccarone Park
+Vidalia Park
+Owen Dolen Park
+Hugh J Grant Circle
+Virginia Park
+Bicentennial Veterans Memorial Park
+Arlington Marsh
+Northerleigh Park
+De Matti Park
+Sobel Court Park
+Harlem Art Park
+Crack is Wack Playground
+Andrew Haswell Green Park
+Honey Locust Park
+Finn Square
+Vietnam Veterans Plaza
+Coenties Slip
+Jeannette Park
+Titanic Memorial Park
+Ramon Aponte Park
+Clinton Community Garden
+Minetta Triangle
+Minetta Green
+Sheridan Square Viewing Garden
+Allen Mall
+Worth Square
+St Johns Park|st johns rotary
+Rafferty Triangle
+Whitey Ford Field
+Strack Pond
+Haggerty Park
+Bushwick Playground
+Heckscher Park
+Ocean Hill Playground
+Nostrand Playground
+Wyckoff Gardens
+Grand Street Park
+Gowanus Canal Sponge Park|sponge park
+Saratoga Square Park
+Jackie Robinson Park Brooklyn
+Sperandeo Brothers Playground
+Breezy Point Tip
+Barrett Park
+Stapleton Waterfront Park
+Brooklyn Bridge Park Pier 1|pier 1 brooklyn
+Brooklyn Bridge Park Pier 6|pier 6 brooklyn
+Alice Austen Park
+Annadale Green
+Arden Woods
+Blood Root Valley
+Brookfield Park
+Corporal Thompson Park
+Eibs Pond Park
+Egbertville Ravine
+Fort Hill Park
+Gericke Farm Park
+Graniteville Swamp Park
+Hero Park
+Kingfisher Park
+Ocean Breeze
+Snug Harbor Cultural Center
+Staten Island Botanical Garden
+Sailors Snug Harbor
+Tottenville Shore Park
+Seaside Wildlife Nature Park
+Last Chance Pond Park
+Willowbrook
+Old Place Creek Park
+Saw Mill Creek Park
+Mariners Marsh Park
+Faber Pool and Park
+Prall's Island|pralls island
+Shooters Island
+Hunter Island
+Orchard Beach Park
+New York Botanical Garden
+Wave Hill Gardens
+Bronx River Park
+Hunts Point
+Castle Hill
+Clason Point Park
+Shoelace
+Devoe
+University Woods
+Aqueduct Walk
+Old Croton Aqueduct
+Ewen
+Seton
+Henry Hudson
+Spuyten Duyvil Shorefront Park
+Riverdale
+Raoul Wallenberg Forest
+Tremont
+Echo Park
+Haffen
+Starlight Park Bronx
+Ruppert
+Jefferson Park
+Damrosch
+Richard Tucker Park
+Clinton Cove
+Pier 84
+Bella Abzug
+Chelsea Waterside
+Chelsea
+Clement Clarke Moore
+Gansevoort Peninsula
+Pier 40
+Pier 46
+Pier 51
+Pier 66
+Pier 97
+James J Walker
+Abingdon Square
+Ralph Bunche
+Sutton Place
+Tramway Plaza
+St Vartan
+Bellevue South
+First Park
+Chatham Square
+Kimlau Square
+Thomas Paine
+Washington Market
+Tribeca
+Albert Capsouto
+Robert F Wagner Jr Park
+The Battery
+Liberty
+Pier 35
+Pier 42
+Statue of Liberty National Monument
+Main Street Park
+Columbus Park Brooklyn
+Walt Whitman
+Coffey
+Red Hook
+Louis Valentino Jr Park
+Carroll
+Cobble Hill
+Brooklyn Heights Promenade|brooklyn promenade|the promenade
+Brooklyn Botanic Garden
+Mount Prospect
+Saratoga
+Fulton
+Cooper
+Sternberg
+Newtown Creek Nature Walk
+Box Street Park
+Msgr McGolrick
+Forest
+Ridgewood Reservoir
+Linden
+Spring Creek
+Canarsie
+Jamaica Bay
+Plumb Beach
+Manhattan Beach
+Kaiser
+Steeplechase Park
+Asser Levy Seaside Park
+Luna
+Bensonhurst
+Shore Road
+John Paul Jones
+Wingate
+Amersfort
+Fidelity Memorial Park
+Hallets Cove
+Queensbridge
+Sunnyside Gardens Park
+Windmuller
+Doughboy
+Frank Principe Park
+Elmhurst
+Kissena Corridor Park
+John Golden
+Francis Lewis
+MacNeil
+College Point Fields
+Bowne
+Weeping Beech Park
+Rufus King
+Captain Tilly
+Highland Park Queens
+St Albans
+Springfield
+Brookville
+Idlewild
+Bayswater
+Frank M Charles Memorial Park
+Spring Creek Park Queens
+Grover Cleveland
+Rockaway Community Park
+O'Donohue Park|odonohue park
+Travers
+Dutch Kills Green
+Court Square Park
+Andrews Grove
+Oakland Lake
+Udalls Cove
+Douglaston Park
+Clearview Park
+Dubos Point
+Hook Creek
+Idlewild Park Preserve
+Brookville Park Queens
+Detective Keith L Williams Park
+Liberty Park Queens
+Forest Hills Park
+MacDonald
+Yellowstone Park
+Kew Gardens Park
+St Michael's Park
+Linden Park Queens
+Midland Beach Park
+South Beach Boardwalk|franklin d roosevelt boardwalk
+Conference House Park Beach
+Long Pond
+Bloomingdale
+Tappen
+Walker
+Faber
+Westerleigh
+Schmul
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 #
@@ -343,6 +620,141 @@ socrates sculpture park|socrates park|socrates
 # Empire-Fulton Ferry State Park became part of Brooklyn Bridge Park in 2010; Little Island stands on Pier 55.
 brooklyn bridge|empire fulton ferry|empire fulton ferry park|empire fulton ferry state park
 little island|pier 55
+Kowsky Plaza
+Irish Hunger Memorial
+Esplanade Plaza
+South Cove
+North Cove
+Pier A Plaza
+Peter Minuit Plaza
+Hanover Square
+Battery Bosque
+Baruch Playground
+Luther Gulick Park
+Lillian Wald Playground
+Cherry Clinton Playground
+Coleman Playground
+Tanahey Playground
+Alfred E. Smith Playground|Al Smith Playground
+DeSalvio Playground
+Ahearn Park
+Dry Dock Playground
+Father Duffy Square|Duffy Square
+Mathews-Palmer Playground
+Bleecker Playground
+Winston Churchill Square
+La Plaza Cultural
+Robert Moses Playground
+Twenty-Four Sycamores Park
+Samuel Paley Plaza
+Joan of Arc Park|Joan of Arc Island
+General Grant National Memorial|Grant's Tomb
+Colonel Charles Young Playground
+Anne Loftus Playground
+Frederick Johnson Playground
+Marx Brothers Playground
+Augustus St. Gaudens Playground
+Duarte Square
+Pier 62
+Pier 63
+Pier 64
+Pier 76
+Pier 34
+Pier 15
+Pier 2|Brooklyn Bridge Park Pier 2
+Pier 3|Brooklyn Bridge Park Pier 3
+Pier 4 Beach
+Pier 5|Brooklyn Bridge Park Pier 5
+Battery Park City Esplanade
+Riverside Park's Hippo Playground|Hippo Playground
+African Burial Ground National Monument
+Castle Clinton National Monument|Castle Clinton
+Hamilton Grange National Memorial|Hamilton Grange
+Mosholu Parkway
+Pelham Parkway
+Ocean Parkway
+Eastern Parkway
+Crooke's Point
+Evergreen Park
+Murray Playground
+Drier Offerman Park
+Jacob Riis Beach
+Pier 4|Brooklyn Bridge Park Pier 4
+Bronx River Forest
+Agnes Haywood Playground
+Garrison Playground
+Lyons Square Playground
+Rev. T. Wendell Foster Park
+Seabury Playground
+Story Playground
+North Shore Esplanade
+Deere Park
+High Line at the Spur|The Spur
+Continental Army Plaza
+Bartel-Pritchard Square
+Erie Basin Park
+Brownsville Playground
+Steeplechase Pier
+Canarsie Pier
+Fresh Creek Nature Preserve
+Beach 9 Playground
+Moore Homestead Playground
+College Point Park
+Flushing Bay Promenade
+Willow Lake Nature Area
+Carmansville Playground
+Jacob H. Schiff Playground
+Booker T. Washington Playground
+Frederick Douglass Playground
+Harlem Lane Playground
+Rev. Linnette C. Williamson Memorial Park
+Happy Warrior Playground
+Frederick Douglass Circle
+Duke Ellington Circle
+Dorrance Brooks Square
+Blake Hobbs Playground
+Poor Richard's Playground
+Collyer Brothers Park
+Payson Playground
+Monsignor Kett Playground
+Little Flower Playground
+Vesuvio Playground
+Thompson Street Playground
+Passannante Ballfield
+Downing Street Playground
+Jefferson Market Garden
+Seravalli Playground
+Stanley Isaacs Playground
+Samuel Seabury Playground
+Mill Rock Park|Mill Rock Island
+Firefighter's Field
+Saint Andrew's Playground
+Hattie Carthan Community Garden
+Martinez Playground
+Green Central Knoll
+Colonel David Marcus Playground
+Friends Field
+Homecrest Playground
+Bill Brown Playground
+DiMattina Playground
+Van Voorhees Park
+American Playground
+William Sheridan Playground
+Taaffe Playground
+Astoria Heights Playground
+Ditmars Playground
+Newtown Playground
+Park of the Americas
+Bland Playground
+Pomonok Playground
+Electric Playground
+Hollis Playground
+Montbellier Park
+Tudor Park
+Smokey Oval Park
+Rosemary's Playground
+Kosciuszko Pool
+Hunts Point Landing
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

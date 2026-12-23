@@ -264,6 +264,389 @@ El Dorado|eldorado
 Virgo
 Scorpio
 Leo
+radio show
+horror show
+puppet show
+art show
+car show
+dog show
+fashion show
+light show
+magic show
+quiz show
+reality show
+TV show|tv show
+air show
+boat show
+cooking show
+variety show
+trade show
+horse show
+flower show
+chat show
+peep show
+lava flow
+data flow
+traffic flow
+blood flow
+ice floe
+go with the flow
+ebb and flow
+let it go
+let go
+here we go
+ready set go
+on the go
+to go
+touch and go
+stop and go
+no go
+all systems go
+way to go
+give it a go
+long ago
+years ago
+not long ago
+weeks ago
+door bow
+hair bow
+bow and arrow
+front row
+back row
+skid row
+death row
+in a row
+toe to toe
+big toe
+pinky toe
+little toe
+from head to toe
+stub toe
+pizza dough
+bread dough
+sugar cookie dough
+mashed potato
+baked potato
+jacket potato
+small potato
+fried potato
+cherry tomato
+plum tomato
+roma tomato
+green tomato
+beefsteak tomato
+grape tomato
+heirloom tomato
+sun-dried tomato|sundried tomato
+let it snow
+first snow
+fresh snow
+heavy snow
+melting snow
+black crow
+cockcrow
+Reno
+Fresno
+Waco
+Laredo
+Sorrento
+Palermo
+Milano
+Torino
+Bergamo
+Trento
+Taranto
+Livorno
+Pesaro
+Salerno
+Porto
+Oporto
+Bordeaux
+Glasgow
+Moscow
+Jericho
+Santiago
+Santo Domingo
+Montevideo
+Quito
+Acapulco
+Tampico
+Durango
+Sapporo
+Nagano
+New Mexico
+San Antonio
+Kosovo
+Bilbao
+Valparaiso
+Rosario
+Tobago
+Trinidad and Tobago
+Lesotho
+Borneo
+Pablo
+Diego
+Marco
+Bruno
+Hugo
+Theo
+Arlo
+Rocco
+Alejandro
+Antonio
+Fernando
+Roberto
+Alberto
+Eduardo
+Gustavo
+Ricardo
+Sergio
+Mauricio
+Lorenzo
+Matteo
+Paolo
+Rodrigo
+Francisco
+Gonzalo
+Arturo
+Alonso
+Emilio
+Julio
+Ringo
+Bono
+Geppetto
+Kylo
+Han Solo
+Cato
+Nero
+Juno
+Io
+Sappho
+Clio
+Erato
+bordello
+amaretto
+cappelletto
+pomodoro
+prosecco
+merlot
+pinot
+pinot grigio
+Barolo
+Lambrusco
+Montepulciano
+Primitivo
+Tempranillo
+Brunello
+moscato
+Bardolino
+pisco
+limoncello
+frappuccino
+americano
+affogato
+cortado
+lungo
+ristretto
+doppio
+mochaccino
+cuatro
+cinco
+uno
+mucho gusto
+adios amigo
+hasta luego
+gringo
+loco moco
+pollo
+pollo asado
+pollo loco
+taco bueno
+pico de gallo
+tamarindo
+huevo
+churrasco
+guisado
+sofrito
+adobo
+gallo pinto
+mofongo
+picadillo
+plantano
+platano
+bacalao
+pulpo
+calamari fritto
+farro
+osso buco
+vitello
+pecorino romano
+parmigiano reggiano
+grana padano
+taleggio
+panino
+biscotto
+crostino
+grissino
+libido
+kiddo
+daddy-o|daddyo
+arvo
+avo
+garbo
+rego
+smoko
+journo
+muso
+doco
+milko
+bottle-o|bottleo
+Lambo
+Volvo
+Alfa Romeo
+Peugeot
+Renault
+Van Gogh
+Caravaggio
+Tintoretto
+Giotto
+Canaletto
+Donatello
+Watteau
+Cocteau
+Truffaut
+Marlon Brando|brando
+DiCaprio
+De Niro
+Al Pacino|pacino
+Tarantino
+Guillermo del Toro|del toro
+Marilyn Monroe|monroe
+Edgar Allan Poe|poe
+Thoreau
+Daniel Defoe|defoe
+Harpo
+Groucho
+Zeppo
+Gummo
+Marco Polo
+Jojo
+Flo
+Moe
+Tonto
+Rambo
+Columbo
+Wario
+Pokemon Go
+Cheeto
+Dorito
+Frito
+Tostito
+Ho Ho
+Prego
+Old El Paso
+Rolo
+Ferrero Rocher|ferrero
+Moschino
+Valentino
+Ferragamo
+Kenzo
+kakapo
+pukeko
+galago
+Dogo Argentino
+Lagotto Romagnolo
+Spinone Italiano
+Bracco Italiano
+Mastino Napoletano
+Podenco
+Presa Canario
+San Marino
+Sao Paulo
+Rio de Janeiro
+Rio
+Mindanao
+Soweto
+Bamako
+Ouagadougou
+Maputo
+Oviedo
+Logrono
+Matsumoto
+Mito
+Sasebo
+Kushiro
+Obihiro
+Modesto
+Escondido
+Palo Alto
+Sausalito
+Lake Tahoe|tahoe
+Kokomo
+Oswego
+Orono
+Pocatello
+Vallejo
+Mendocino
+Encino
+Camarillo
+Cupertino
+San Bernardino
+Rancho Cucamonga
+Alamogordo
+Amarillo
+Del Rio
+Plano
+Frisco
+cadeau
+niveau
+fabliau
+Cointreau
+Rimbaud
+Marceau
+Moreau
+Inspector Clouseau|clouseau
+Godot
+Margaux
+gigot
+Brigitte Bardot|bardot
+Joan Miro|miro
+Christopher Marlowe|marlowe
+Robinson Crusoe|crusoe
+Prospero
+Horatio
+Benvolio
+Mercutio
+Bassanio
+Malvolio
+Iago
+Cassio
+Petruchio
+Leonato
+Claudio
+oho
+oh no
+diminuendo
+sforzando
+ritardando
+accelerando
+glissando
+continuo
+contralto
+castrato
+basso profundo
+Callisto
+alter ego
+babycino
+fritto misto
+tinto de verano
+rosso
+Frangelico
+ouzo
+Pernod
+Jose Cuervo
+mojito
+Cosmo
 
 [drop]
 # Data answers that do not end in the sound of "go": these four rhyme with "cow".

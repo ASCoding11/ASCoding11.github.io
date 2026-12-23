@@ -111,6 +111,14 @@ ball lightning
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+monsoon rain|monsoon rains
+clear night|clear nights
+thundercloud|thunderclouds
+thunderhead|thunderheads
+etesian|etesians
+sundowner wind|sundowner winds
+red sprite|red sprites
 # ---- more spellings for answers the list already has
 rain|rainy|raining|rainfall|rains|wet weather|rainy weather|rain shower|rain showers
 sunny|hazy sunshine|bright spells|sunshine and showers|sun|the sun|sunny weather|bright|sunny day|sunny skies|sunny spells|sunny intervals
@@ -227,7 +235,7 @@ Medicane
 Funnel cloud
 # ---- winds
 Trade winds|trade wind|trades
-Westerlies|prevailing westerlies
+prevailing westerlies
 Santa Ana|santa ana winds|santa ana wind|santa anas
 Foehn|fohn|foehn wind
 Bora
@@ -317,6 +325,721 @@ Brocken spectre|brocken specter
 Sprite|red sprite|lightning sprite|sprites
 Fire weather|red flag conditions|red flag warning
 Freezing spray
+windy
+sleety
+oppressive
+dank
+biting cold
+bone dry
+parched
+glorious
+gorgeous
+lovely
+nice
+tepid
+toasty
+sunshine
+bleak
+dismal
+drab
+leaden
+steady rain
+pelting rain
+sideways rain
+sleet shower
+snowstorm
+tropical storm warning
+summer storm
+spring storm
+autumn storm|fall storm
+severe weather
+bad weather
+good weather
+foul weather
+rough weather
+nasty weather
+wild weather
+extreme weather
+inclement weather
+changeable weather
+fine weather
+beach weather
+sweater weather
+jacket weather
+shorts weather
+picnic weather
+football weather
+hoodie weather
+snow day
+rain day|rainy day
+heatwave day
+sizzler
+warm spell
+wet spell
+freeze
+frost warning
+first frost
+white frost
+icicles
+snowflakes
+wet snow
+dry snow
+sticky snow
+packing snow
+corn snow
+firn
+sugar snow
+champagne powder
+small hail
+sleet storm
+rain and snow mix
+snizzle
+frozen rain
+ice crystals
+frost flowers
+frost heave
+thaw and freeze
+January thaw
+false spring
+spring thaw
+second winter
+fogbank
+upslope fog
+evaporation fog
+frost smoke
+marine layer
+June gloom
+May gray
+low cloud
+high cloud
+clouds
+# (merged into thundercloud)
+# (merged into thunderhead)
+anvil cloud
+cumulus congestus
+towering cumulus
+fair weather cumulus
+cumulus humilis
+pileus
+scud
+fractus
+pannus
+arcus
+roll cloud
+morning glory cloud
+asperitas
+undulatus
+castellanus
+floccus
+Kelvin-Helmholtz clouds|wave clouds
+pyrocumulus
+pyrocumulonimbus|fire cloud
+contrails
+nacreous clouds|mother of pearl clouds
+polar stratospheric clouds
+cap cloud
+banner cloud
+orographic cloud
+cloud street
+ship tracks
+chain lightning
+bead lightning
+ribbon lightning
+cloud to ground lightning
+positive lightning
+anvil crawler
+bolt from the blue
+# (merged into red sprite)
+blue jets
+elves
+rumble of thunder
+twister
+tornado outbreak
+multi-vortex tornado
+wedge tornado
+rope tornado
+EF5 tornado
+hook echo
+mesocyclone
+gust front
+outflow boundary
+straight-line winds
+bow echo
+mesoscale convective system
+dust haze
+dust cloud
+dust bowl
+brownout
+yellow dust|Asian dust
+calima
+Saharan dust
+blood rain
+red rain
+mud rain
+sand haze
+volcanic smog|vog
+laze
+ash fall
+photochemical smog
+inversion layer
+mirage
+fata morgana
+looming
+circumhorizontal arc|fire rainbow
+circumzenithal arc
+22 degree halo
+moon dog
+corona
+iridescent clouds
+cloud iridescence
+supernumerary rainbow
+twinned rainbow
+red rainbow
+anticrepuscular rays
+alpenglow
+belt of Venus
+STEVE
+airglow
+zodiacal light
+whirlwind
+dust whirl
+snow devil
+steam devil
+waterspout outbreak
+gustiness
+wind gust
+light winds
+moderate breeze
+fresh breeze
+strong breeze
+near gale
+strong gale
+severe gale
+storm force winds
+hurricane force winds
+violent storm
+still air
+dead calm
+onshore wind
+offshore wind
+lake breeze
+valley breeze
+mountain breeze
+anabatic wind
+gravity wind
+fall wind
+gap wind
+jet effect
+polar easterlies
+# (merged into easterly)
+roaring forties
+furious fifties
+screaming sixties
+horse latitudes
+ITCZ|intertropical convergence zone
+# (merged into monsoon rain)
+southwest monsoon
+northeast monsoon
+pre-monsoon showers
+retreating monsoon
+dry season
+hurricane season
+tornado season
+cyclone season
+storm season
+hot and humid
+hot and dry
+cold and wet
+cold and dry
+warm and sunny
+cool and cloudy
+bluebird day
+bluebird skies
+blue sky day
+flat light
+avalanche weather
+polar low
+polar air
+arctic air
+arctic outbreak
+siberian express
+nor'easters
+panhandle hook
+Colorado low
+Hatteras low
+lake effect rain
+lake effect snowstorm
+ocean effect snow
+bay effect snow
+upslope snow
+graupel showers
+cat's paw
+mackerel sky clouds
+Alpine foehn
+helm bar
+Elephanta
+gregale
+libeccio
+ostro
+levante
+poniente
+garbi
+marin
+autan
+vent d'autan
+cers
+etesian winds
+karaburan
+sharav
+ghibli
+leveche
+chergui
+samiel
+datoo
+aandhi
+sumatras
+barat
+koembang
+brubu
+bohorok
+wambraw
+amihan
+habagat
+monsoon trough
+southerly change
+Gippsland gully
+cockeyed bob
+sou'wester|southwester
+northeaster
+southeaster
+northwester
+southwesterly
+northerly
+southerly
+easterly|easterlies
+westerly|westerlies
+Chinook arch
+Nor'west arch
+Wreckhouse winds
+Coho wind
+Diablo wind|diablo winds
+# (merged into sundowner wind)
+Washoe zephyr
+Taku wind
+Knik wind
+Matanuska wind
+Tehuantepecer
+papagayo
+norte
+surazo
+friagem
+viento blanco
+puelche
+terral
+minuano
+suestado
+barber
+Witch of November|November gales
+snow eater
+sleet and hail
+thunder showers
+heat lightning storm
+torrent
+inundation
+storm tide
+king tide
+coastal flooding
+tidal surge
+rain bomb
+microburst rain
+wet microburst
+dry microburst
+megastorm
+mega drought
+heat emergency
+urban heat island
+dry heat
+wet heat
+humidity
+high humidity
+low humidity
+dew point
+fog drip
+smirr
+dreich
+spitting snow
+dusting of snow
+blanket of snow
+snow cover
+snowpack
+sleet pellets
+graupel pellets
+giant hail
+hail fog
+white Christmas
+green Christmas
+Indian summer day
+Saint Martin's summer
+halcyon days
+Old wives' summer
+blackberry winter
+dogwood winter
+locust winter
+redbud winter
+whippoorwill winter
+linen britches winter
+Easter freeze
+ice days
+frost days
+frost-free days
+hot days
+tropical nights
+cold nights
+# (merged into clear night)
+starry night
+moonlit night
+fog lifting
+burning off
+clearing
+clearing skies
+clouding over
+bright intervals
+cloudy periods
+outbreaks of rain
+patchy rain
+patchy drizzle
+sunny breaks
+showers and sunshine
+sun and cloud
+mixed weather
+variable weather
+settled weather
+cyclonic weather
+low
+high
+trough of low pressure
+col
+rex block
+heat ridge
+upper level low
+cold low
+frontal system
+cold front passage
+dry front
+sea breeze front
+backdoor cold front
+arctic front
+polar front
+Windy
+Squally
+Sizzling
+Searing
+Torrid
+Stifling
+Sticky heat
+Humid heat
+Heat spell
+Frosty morning
+Bracing
+Fresh
+Summery
+Springlike
+Autumnal
+Tropical
+Polar
+Desert heat
+Moist
+Sodden
+Waterlogged
+Rain soaked
+Dripping
+Teeming
+Fine rain
+Misty rain
+Spits of rain
+Snowstorm
+Lake snow
+Wet snow storm
+Blizzard conditions
+Glaze
+Verglas
+Jack Frost
+Frozen
+Below freezing
+Cold air outbreak
+Cold day
+Warm day
+Nice day
+Windy day
+Snowy day
+Foggy day
+Cloudy day
+Grey day
+Hazy day
+Humid day
+Muggy day
+Sea mist
+Hill fog
+Frost fog
+Low visibility
+Cloudless sky
+Fair skies
+Dark clouds
+Snow clouds
+Black clouds
+Puffy clouds
+Fluffy clouds
+River flood
+Floodwaters
+Rainburst
+Washout
+Storm front
+Sandstorm
+Twister
+Cyclonic storm
+Category 5 hurricane
+Major hurricane
+Severe tropical cyclone
+Subtropical storm
+Post tropical cyclone
+Bordoisila
+Western disturbance
+Loo wind
+Triple rainbow
+Ring around the moon
+Solar halo
+Lunar corona
+Heiligenschein
+Heat shimmer
+Shimmer
+Humidity
+Muggy heat
+Dampness
+Precipitation
+Chill
+Snap freeze
+Ice glaze
+Silver thaw
+Silver frost
+Freezing mist
+Frozen fog
+Snow rollers
+Snow donuts
+Sudden stratospheric warming
+Record heat
+Record cold
+Freezing weather
+Bright weather
+Grey weather
+Dull weather
+Clear weather
+Summer weather
+Spring weather
+Autumn weather|Fall weather
+Winter weather
+Tropical weather
+Golf weather
+Barbecue weather
+Kite weather
+Ski weather
+Swimming weather
+Sledding weather
+Brass monkey weather
+Typhoon season
+Nor'easter storm
+Snow thunder
+Sleet and snow
+Mixed precipitation
+Ice rain
+Rain on snow
+Hail and rain
+Rain and wind
+Wind and rain
+Driving snow
+Horizontal rain
+Fine mist
+Heavy drizzle
+Pelting hail
+Golf ball hail
+Baseball sized hail
+Macroburst
+Waterspout tornado
+Bushfire weather
+Sunshine
+Bright sunshine
+Glorious sunshine
+Bitter wind
+Icy wind
+Biting wind
+Howling wind
+Whistling wind
+Cool breeze
+Warm breeze
+Lake breeze
+Ocean breeze
+Mountain wind
+Valley wind
+Desert wind
+Polar wind
+Arctic wind
+Gusting winds
+Puff of wind
+Air current
+Updraught
+Downdraft
+Turbulence
+Clear air turbulence
+Rumbling thunder
+Thunderbolt
+Peal of thunder
+Crack of thunder
+Clap of thunder
+Abrolhos
+Austru
+Bayamo
+Belat
+Buran
+Purga
+Cordonazo
+Crivetz
+Joran
+Kloof wind
+Kossava|Kosava
+Lodos
+Poyraz
+Imbat
+Maestro wind
+Nashi
+Reshabar
+Sansar
+Sharki
+Solano
+Sukhovey|Sukhovei
+Vardar wind|Vardarac
+Virazon
+Yamase
+Oroshi
+Rokko oroshi
+Karakaze
+Seistan
+Tivano
+Breva
+Ora wind
+Maloja wind
+Bise noire
+Black northeaster
+Kaus
+Coromell
+Chubasco
+Collada
+Southerly burster
+Snowmageddon
+Snowpocalypse
+Snowzilla
+Needle ice
+Hair ice
+Frost feathers
+Radiation frost
+Advection frost
+Hoar
+Ice needles
+Spring shower
+Summer shower
+Summer rain
+Winter rain
+Autumn rain
+Cold rain
+Warm rain
+Drenching rain
+Soaking rain
+Gentle rain
+Steady drizzle
+Blowing dust
+Blowing sand
+Drifting sand
+Rain of animals|animal rain
+Fish rain|raining fish
+Frog rain|raining frogs
+Freak storm
+Freak weather
+Perfect storm
+Storm of the century
+Hundred year storm
+Thundery showers
+Heavy showers
+Unseasonable warmth
+Unseasonably warm
+Unseasonably cold
+Windswept
+Rain swept
+Monsoon depression
+Tropical low
+Hurricane eye
+Calm before the storm
+Lake effect squall
+Snow haze
+Ice haze
+Blue haze
+Wind blown snow
+Polar storm
+Arctic chill
+Big chill
+Deep cold
+Bitter chill
+Heavy frost
+Light frost
+Patchy frost
+Light fog
+Light snowfall
+Record snowfall
+Rain shadow
+Dry air
+Moist air
+Warm air
+Cold air
+Sticky air
+Muggy air
+Damp air
+Humid air
+Heavy weather
+Dirty weather
+Filthy weather
+Dusty
+Hot wind
+Cold wind
+Warm wind
+Dry wind
+Wet wind
+North wind
+South wind
+East wind
+West wind
+Northeast wind
+Northwest wind
+Southeast wind
+Southwest wind
+Bitter northerly
+Hot northerly
+Cool change
+Black blizzard
+Devil wind
+Witch wind
+Wind devil
+Fire devil
+Sand devil
+Dust spout
+Sand auger
+Sea squall
+White squall
+Black squall
+Arched squall
+Rain squall
+Hail squall
+Ice crystal haze
+Glazed frost
+Frozen dew
+Frost dew
+Freezing dew
 
 [drop]
 

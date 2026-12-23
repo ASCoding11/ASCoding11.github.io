@@ -99,5 +99,594 @@ camas
 breadroot
 groundnut
 bellflower root
+# ---- batch 18: more root vegetables (potatoes, carrots, beets, radishes, turnips, sweet potatoes, yams, onions)
+kennebec potato
+charlotte potato
+la ratte potato
+kipfler potato
+pink fir apple potato
+nicola potato
+anya potato
+rooster potato
+red bliss potato
+purple peruvian potato
+adirondack blue potato
+bintje potato
+marfona potato
+kerr's pink potato
+golden wonder potato
+cara potato
+russian banana potato
+german butterball potato
+purple majesty potato
+agria potato
+sebago potato
+nadine potato
+papa amarilla
+papa criolla
+nantes carrot
+danvers carrot
+imperator carrot
+paris market carrot
+kuroda carrot
+atomic red carrot
+cosmic purple carrot
+white satin carrot
+yellow carrot
+black carrot
+baby carrots
+cylindra beet
+bull's blood beet
+white beet
+baby beets
+detroit dark red beet
+cherry belle radish
+white icicle radish
+green meat radish
+china rose radish
+sparkler radish
+purple daikon
+purple top turnip
+golden ball turnip
+navet
+teltow turnip
+vardaman sweet potato
+hannah sweet potato
+garnet yam
+jewel yam
+beauregard sweet potato
+stokes purple sweet potato
+murasaki sweet potato
+water yam
+cush cush yam
+air potato
+lesser yam
+swamp taro
+giant taro
+achira
+ahipa
+mauka
+enset
+kudzu root
+chervil root
+chicory root
+dandelion root
+pignut
+tropea onion
+borettane onion
+lampascioni
+potato onion
+pickling onion
+boiling onion
+rakkyo
+solo garlic
+rocambole garlic
+purple garlic
+hardneck garlic
+softneck garlic
+creole garlic
+deodeok
+yeolmu
+evening primrose root
+purple kohlrabi
+green kohlrabi
+lily bulb
+hog peanut
+calcot
+tree onion
+green garlic
+Russet Burbank potato|russet burbank
+Russet Norkotah potato|russet norkotah
+Ranger Russet potato|ranger russet
+Umatilla Russet potato|umatilla russet
+Shepody potato|shepody
+Atlantic potato
+Superior potato
+Katahdin potato|katahdin
+Red Pontiac potato|red pontiac|pontiac potato
+Red Norland potato|red norland|norland potato
+Chieftain potato
+Red La Soda potato|red la soda
+Yukon Gem potato|yukon gem
+Yellow Finn potato|yellow finn
+Carola potato|carola
+Satina potato
+Austrian Crescent potato|austrian crescent
+French Fingerling potato|french fingerling
+Rose Finn Apple potato|rose finn apple
+Ruby Crescent potato|ruby crescent
+Purple Viking potato|purple viking
+All Blue potato|all blue
+All Red potato
+Huckleberry Gold potato|huckleberry gold
+Mountain Rose potato
+Cranberry Red potato
+Caribe potato
+Irish Cobbler potato|irish cobbler
+Green Mountain potato
+Elba potato
+Goldrush potato
+Maris Peer potato|maris peer
+Maris Bard potato|maris bard
+Estima potato|estima
+Wilja potato|wilja
+Pentland Javelin potato|pentland javelin
+Pentland Dell potato|pentland dell
+Pentland Crown potato|pentland crown
+Pentland Squire potato|pentland squire
+Arran Pilot potato|arran pilot
+Arran Victory potato|arran victory
+Duke of York potato|red duke of york
+Sharpe's Express potato|sharpes express
+Home Guard potato
+Epicure potato
+Foremost potato
+Rocket potato
+Swift potato
+Lady Christl potato|lady christl
+Lady Balfour potato|lady balfour
+Lady Rosetta potato|lady rosetta
+Sarpo Mira potato|sarpo mira
+Sarpo Axona potato|sarpo axona
+Setanta potato
+Orla potato
+Cultra potato
+Records potato
+Markies potato|markies
+Melody potato
+Mozart potato
+Vivaldi potato
+Accent potato
+Ambo potato
+Saxon potato
+Sante potato
+Valor potato
+Romano potato
+Picasso potato
+Harmony potato
+Hermes potato
+Saturna potato
+Innovator potato
+Fontane potato
+Challenger potato
+Spunta potato|spunta
+Mona Lisa potato
+Belle de Fontenay potato|belle de fontenay
+Amandine potato|amandine
+Annabelle potato
+Linda potato
+Sieglinde potato|sieglinde
+Bamberger Hornla potato|bamberg potato|bamberger hornla
+Shetland Black potato|shetland black
+Highland Burgundy Red potato|highland burgundy red
+Salad Blue potato|salad blue
+Edzell Blue potato|edzell blue
+British Queen potato|british queens
+Lumper potato|irish lumper
+Champion potato
+Up to Date potato
+Majestic potato
+Dunbar Standard potato|dunbar standard
+Dunbar Rover potato
+International Kidney potato|international kidney
+Juliette potato
+Jazzy potato
+Gemson potato
+Casablanca potato
+Winston potato
+Premiere potato
+Colleen potato
+Nectar potato
+Cabaret potato
+Royal Blue potato
+Dutch Cream potato|dutch creams
+Coliban potato|coliban
+Kestrel potato
+Toolangi Delight potato|toolangi delight
+Otway Red potato
+Pink Eye potato|southern gold potato
+Sapphire potato
+Purple Congo potato|purple congo
+Papa Huayro|huayro potato
+Papa Peruanita|peruanita potato
+Papa Canchan|canchan potato
+Papa Yungay|yungay potato
+Papa Negra
+Papa Blanca
+Papa Nativa|native potato
+Papa Huamantanga
+Papa Tumbay
+Kufri Jyoti potato|kufri jyoti
+Kufri Chandramukhi potato|kufri chandramukhi
+Kufri Pukhraj potato|kufri pukhraj
+Kufri Bahar potato
+Kufri Sindhuri potato
+Danshaku potato|danshaku
+May Queen potato
+Kita Akari potato|kitaakari
+Inca no Mezame potato|inca no mezame
+Sumi potato
+Waxy potato
+Floury potato
+Salad potato
+Creamer potato|creamer potatoes
+Petite potato
+Pink potato
+Heirloom potato
+Early potato|first earlies
+Scarlet Nantes carrot|scarlet nantes
+Little Finger carrot
+Thumbelina carrot
+Bolero carrot
+Napoli carrot
+Mokum carrot
+Yaya carrot
+Sugarsnax carrot|sugarsnax
+Purple Haze carrot
+Purple Dragon carrot
+Deep Purple carrot
+Black Nebula carrot
+Dragon carrot
+Solar Yellow carrot
+Yellowstone carrot
+Lunar White carrot
+Autumn King carrot|autumn king
+Early Nantes carrot
+Amsterdam Forcing carrot|amsterdam forcing
+St Valery carrot
+Flyaway carrot
+Resistafly carrot
+Oxheart carrot
+Royal Chantenay carrot
+Red Cored Chantenay carrot
+Touchon carrot
+Tendersweet carrot
+Nelson carrot
+Parmex carrot
+Romeo carrot
+Rainbow carrots|rainbow carrot
+Kintoki carrot|kyoto red carrot|kyo ninjin
+Pusa Rudhira carrot
+Red carrot|delhi carrot
+Orange carrot
+Berlicum carrot
+Flakkee carrot
+Jaune du Doubs carrot|jaune du doubs
+Kuttiger carrot|küttiger rüebli
+Afghan purple carrot
+Wild carrot|queen annes lace root
+Red beet
+Boltardy beet|boltardy
+Red Ace beet
+Early Wonder beet
+Ruby Queen beet
+Touchstone Gold beet
+Burpee's Golden beet|burpees golden
+Avalanche beet
+Boldor beet
+Crosby Egyptian beet
+Egyptian Flat beet|flat of egypt beet
+Lutz Green Leaf beet
+Merlin beet
+Pablo beet
+Moneta beet
+Formanova beet
+Forono beet
+Badger Flame beet
+Crapaudine beet|crapaudine
+MacGregor's Favorite beet
+Striped beet
+Pink Beauty radish
+Champion radish
+Crimson Giant radish
+Scarlet Globe radish|early scarlet globe
+White Hailstone radish|hailstone radish
+Plum Purple radish
+Amethyst radish
+Zlata radish
+Helios radish
+Black Spanish radish|round black spanish|long black spanish
+Munchen Bier radish|munich beer radish
+Miyashige daikon|miyashige
+Minowase daikon|minowase
+Sakurajima radish|sakurajima daikon
+Shogoin daikon
+Shunkyo radish
+Red Meat radish|misato rose radish
+Green Luobo radish|qingluobo
+Rudolf radish
+Saxa radish
+D'Avignon radish
+Philadelphia White Box radish
+Nero Tondo radish
+Pink Lady Slipper radish
+Malaga radish
+Viola radish
+Rover radish
+Sora radish
+Celesta radish
+Cherriette radish
+Perfecto radish
+Ping Pong radish
+Red radish
+White radish
+Pink radish
+Purple radish
+Globe radish
+Spring radish
+Summer radish
+Tokyo Cross turnip
+Tokyo Market turnip
+Scarlet Queen turnip
+Milan Purple Top turnip|milan turnip
+Snowball turnip
+Golden Globe turnip
+Gilfeather turnip|gilfeather
+Shogoin turnip
+White Egg turnip
+Just Right turnip
+Orange Jelly turnip
+Manchester Market turnip
+Petrowski turnip
+Kabu|japanese turnip|kabura
+Tennoji turnip|tennoji kabura
+Hinona turnip|hinona kabu
+Market Express turnip
+Green Top Yellow Aberdeen turnip|aberdeen turnip
+Veitch's Red Globe turnip
+Norfolk Green turnip
+Nancy turnip|navet de nancy
+Pardailhan turnip|navet de pardailhan|black turnip
+White turnip
+Red turnip
+Yellow turnip
+Salad turnip
+American Purple Top rutabaga
+Laurentian rutabaga
+Joan rutabaga
+Helenor rutabaga
+Marian swede
+Wilhelmsburger rutabaga
+Champion Purple Top swede
+Nadmorska rutabaga
+Hollow Crown parsnip|hollow crown
+Gladiator parsnip
+Javelin parsnip
+Tender and True parsnip
+Harris Model parsnip
+All American parsnip
+White Gem parsnip
+Albion parsnip
+Lancer parsnip
+Countess parsnip
+Palace parsnip
+Half Long Guernsey parsnip|guernsey parsnip
+The Student parsnip
+Avonresister parsnip
+Panorama parsnip
+Kral Russian parsnip
+Wild parsnip
+Baby parsnip
+Covington sweet potato|covington
+O'Henry sweet potato|ohenry sweet potato
+Bonita sweet potato
+Evangeline sweet potato
+Bayou Belle sweet potato
+Orleans sweet potato
+Centennial sweet potato
+Georgia Jet sweet potato|georgia jet
+Carolina Ruby sweet potato
+Nancy Hall sweet potato
+Porto Rico sweet potato
+Beni Haruka sweet potato|beni haruka
+Beni Azuma sweet potato
+Annou imo|anno imo
+Naruto Kintoki sweet potato
+Korean sweet potato|goguma
+Owairaka Red kumara
+Toka Toka Gold kumara
+Camote
+Molokai Purple sweet potato
+Speckled Purple sweet potato
+Diane sweet potato
+Orange sweet potato
+Sumor sweet potato
+Envy sweet potato
+Burgundy sweet potato
+Bellevue sweet potato
+All Purple sweet potato
+Charleston Purple sweet potato
+Yellow yam
+Puna yam
+Jinenjo
+Tsukune imo
+Ichoimo
+Bitter yam
+Fiveleaf yam
+Texas 1015 onion|texas sweet onion|texas supersweet
+Candy onion
+Red Burgundy onion
+Red Baron onion
+Red Wing onion
+Red Zeppelin onion
+Ailsa Craig onion|ailsa craig
+Bedfordshire Champion onion
+Sturon onion
+Stuttgarter onion|stuttgart giant
+Centurion onion
+Copra onion
+Patterson onion
+Cortland onion
+Granex onion|yellow granex
+Texas Grano onion
+Giarratana onion|cipolla di giarratana
+Long Red Florence onion|rossa di firenze|rossa lunga di firenze
+Rossa di Milano onion
+Red Torpedo onion|torpedo onion
+Cevennes onion|oignon doux des cevennes
+Roscoff onion|rose de roscoff
+Figueres onion
+Fuentes de Ebro onion
+Pukekohe Longkeeper onion
+Creamgold onion
+Southport White Globe onion
+Southport Red Globe onion
+White Sweet Spanish onion
+Yellow Sweet Spanish onion
+Crystal White Wax onion
+Paris Silverskin onion|silverskin onion
+Barletta onion
+Purplette onion
+Red Creole onion
+White Creole onion
+Nasik onion
+Bombay onion
+Bellary onion
+Bangalore rose onion|rose onion
+Senshyu Yellow onion|senshyu
+Kelsae onion
+Mammoth onion
+Sweet Imperial onion
+Peruvian sweet onion
+Mayan sweet onion
+OSO Sweet onion
+NuMex Sweet onion
+Texas Legend onion
+Cannara onion|cipolla di cannara
+Montoro onion|cipolla ramata di montoro
+Certaldo onion|cipolla di certaldo
+Acquaviva red onion|cipolla rossa di acquaviva
+Storage onion
+French grey shallot|griselle|grey shallot
+Jersey shallot
+Dutch yellow shallot
+Red shallot
+Thai shallot
+Zebrune shallot
+Ambition shallot
+Conservor shallot
+Golden Gourmet shallot
+Longor shallot
+Jermor shallot
+Red Sun shallot
+Picasso shallot
+Prisma shallot
+Matador shallot
+Pink shallot
+Music garlic
+German Extra Hardy garlic|german extra hardy
+German Red garlic
+Chesnok Red garlic|chesnok red
+Spanish Roja garlic|spanish roja
+Purple Glazer garlic
+Georgian Crystal garlic
+Georgian Fire garlic
+Romanian Red garlic
+Russian Red garlic
+Siberian garlic
+Persian Star garlic
+Killarney Red garlic
+Metechi garlic
+Bogatyr garlic
+Brown Tempest garlic
+Inchelium Red garlic|inchelium red
+California Early garlic
+California Late garlic
+Silver White garlic
+Nootka Rose garlic
+Lorz Italian garlic
+Red Toch garlic
+Italian Late garlic
+Polish White garlic
+Susanville garlic
+Early Italian garlic
+Transylvanian garlic
+Thermadrone garlic
+Ajo Rojo garlic
+Creole Red garlic
+Asian Tempest garlic
+Pyongyang garlic
+Korean Red garlic
+Aomori garlic
+Chinese Pink garlic
+Shandong garlic
+Uzbek Turban garlic
+Tuscan garlic
+Lautrec pink garlic|ail rose de lautrec
+Lomagne white garlic|ail blanc de lomagne
+Cadours violet garlic|ail violet de cadours
+Arleux smoked garlic|smoked garlic
+Sulmona red garlic|aglio rosso di sulmona
+Nubia red garlic|aglio rosso di nubia
+Voghiera garlic|aglio di voghiera
+Las Pedroneras purple garlic|ajo morado
+Isle of Wight garlic
+Solent Wight garlic
+Porcelain garlic
+Artichoke garlic
+Silverskin garlic
+Turban garlic
+Asiatic garlic
+Snow Mountain garlic|kashmiri garlic
+Wet garlic
+White garlic
+Red garlic
+Pink garlic
+Lesser galangal
+Fingerroot|krachai|chinese keys
+Zedoary|white turmeric
+Mango ginger
+Black turmeric
+Sand ginger|kencur
+Dasheen
+Bun Long taro
+Bitter cassava
+Sweet cassava
+Earthnut pea|tuberous pea
+Biscuitroot
+Bitterroot
+Sego lily bulb|sego lily
+Yampah
+Balsamroot
+Spring beauty|fairy spuds
+Indian cucumber root
+Cattail root|cattail rhizome
+Daylily tubers
+Dahlia tubers|dahlia root
+Pia|polynesian arrowroot
+Ti root
+Ginseng
+Sea holly root|eryngo
+Spanish salsify|golden thistle root
+Great pignut|earth chestnut
+Hausa potato|chinese potato|koorka
+Livingstone potato
+Bulrush root
+Angelica root
+Lovage root
+Sweet cicely root
+Caraway root
+Soncino chicory root
+Magdeburg chicory root
 
 [drop]

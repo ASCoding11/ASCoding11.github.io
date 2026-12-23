@@ -193,6 +193,7 @@ mimbulus mimbletonia
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- the hero, missing from the data
 Harry Potter|harry|potter|harry james potter|the boy who lived|boy who lived|the chosen one|chosen one|harry poter|hary potter|harry pottor
 # ---- first names, surnames and misspellings of people the list has
@@ -975,6 +976,392 @@ Ancient Magic
 The Weasleys|weasleys|weasley family|the weasley family|weasley
 The Dursleys|dursleys|dursley family
 Honeydukes Express Trolley|trolley|the trolley|sweet trolley|food trolley|trolley cart
+Bathsheda Babbling
+Garrick Ollivander
+Locomotor Wibbly
+Killing Curse
+Full Body-Bind Curse
+Memory Charm
+Jelly-Fingers Curse
+Jelly-Brain Jinx
+Spell-Checking Quill
+Wiggenweld Potion
+Baruffio's Brain Elixir
+Burn-Healing Paste
+Murtlap Essence
+Garrotting Gas
+Golpalott's Third Law
+Leeches
+Scarab beetles
+Porcupine quills
+Doxy eggs
+Puffer-fish eyes
+Belladonna
+Dragon's blood
+Toadstool
+Sneezewort
+Scurvy-grass
+Moondew
+Honking daffodils
+Mountain troll
+River troll
+Forest troll
+Dabberblimp
+Moon frogs
+Aquavirius maggots
+Catalonian Fireball
+Twigger 90
+Moontrimmer
+Which Broomstick
+Challenges in Charming
+Break with a Banshee
+Gadding with Ghouls
+Holidays with Hags
+Travels with Trolls
+Sonnets of a Sorcerer
+The Wizard and the Hopping Pot
+Babbitty Rabbitty and her Cackling Stump
+Sorcerer's Stone
+Bertie Bott's Every Flavour Beans
+Daisyroot Draught
+Cherry syrup and soda
+Red currant rum
+Peppermint humbugs
+Bouillabaisse
+Platform Nine and Three-Quarters
+Carkitt Market
+Improper Use of Magic Office
+Committee for the Disposal of Dangerous Creatures
+Department for the Regulation and Control of Magical Creatures
+Department of International Magical Cooperation
+Department of Magical Accidents and Catastrophes
+Accidental Magic Reversal Squad
+Muggle Liaison Office
+Muggle-Worthy Excuse Committee
+Goblin Liaison Office
+Portkey Office
+Apparition Test Centre
+Ludicrous Patents Office
+Occlumens
+Exceeds Expectations
+Acceptable
+Poor
+Floo call
+Moony
+I solemnly swear that I am up to no good
+Phineas Nigellus Black
+Leanne
+Kenneth Towler
+Geoffrey Hooper
+Stephen Cornfoot
+Jeremy Stretton
+Randolph Burrow
+Duncan Inglebee
+Otto Bagman
+Arnold Peasegood
+Willy Widdershins
+Mary Cattermole
+Poliakoff
+Molly Prewett
+Anne Sallow
+Solomon Sallow
+Victor Rookwood
+Deek
+Arthur Plummly
+Everett Clopton
+Amit Thakkar
+Garreth Weasley
+Nellie Oggspire
+Leander Prewett
+Lucan Brattleby
+Cressida Blume
+Marunweem Lake
+Brocburrow
+Keenbridge
+Collector's Cave
+Henrietta's Hideaway
+Tomes and Scrolls
+J. Pippin's Potions
+Spintwitches Sporting Needs
+Magic Neep
+Dogweed and Deathcap
+Map Chamber
+Charles Rookwood
+Bigonville Bombers
+Sweetwater All-Stars
+Moose Jaw Meteorites
+Haileybury Hammers
+Heidelberg Harriers
+Quiberon Quafflepunchers
+Thundelarra Thunderers
+Woollongong Warriors
+Braga Broomfleet
+Stonewall Stormers
+Sloth Grip Roll
+Porskoff Ploy
+Hawkshead Attacking Formation
+Dopplebeater Defence
+Double Eight Loop
+Reverse Pass
+Woollongong Shimmy
+Cobbing
+Blagging
+Quaffle-pocking
+Stooging
+Sorcerer
+Sorceress
+Gobbledegook
+Apparate
+Disapparate
+You-Know-Who
+Tom Marvolo Riddle
+Shuntbumps
+Creaothceann
+Aingingein
+Stichstock
+Kwidditch
+Smeltings
+Smeltings stick
+Grunnings
+St Brutus's Secure Centre for Incurably Criminal Boys
+Aunt Marge
+Mrs Figg
+Mr Tibbles
+Tufty
+Snowy
+Mr Paws
+Elf-made wine
+# (merged into goblin rebellion)
+The Prince's Tale
+Self-stirring cauldron
+Collapsible cauldron
+Brass scales
+Halloween feast
+Wizard crackers
+Selkies
+Merrows
+Appare Vestigium
+Harmonia Nectere Passus
+Molliare
+Protego Horribilis
+Redactum Skullus
+Vermillious
+Pullus
+Engorgio Skullus
+Essence of Insanity
+Clock Tower Courtyard
+Seventh-floor corridor
+Charms classroom
+Transfiguration classroom
+Herbology greenhouses
+Hogwarts Boathouse
+Entrance Hall
+Mulpepper's Apothecary
+Vault 711
+Dai Llewellyn Ward
+Time Room
+Deputy Headmistress
+Quidditch Captain
+Order of Merlin, First Class
+Moste Potente Potions
+Flesh-Eating Trees of the World
+Achievements in Charming
+Prefects Who Gained Power
+The Handbook of Do-It-Yourself Broomcare
+Charm Your Own Cheese
+Self-Defensive Spellwork
+Sites of Historical Sorcery
+Spellman's Syllabary
+Quintessence: A Quest
+Magical Water Plants of the Mediterranean
+Olde and Forgotten Bewitchments and Charmes
+Dreadful Denizens of the Deep
+Men Who Love Dragons Too Much
+From Egg to Inferno
+Home Life and Social Habits of British Muggles
+A Beginner's Guide to Transfiguration
+Harry Potter and the Philosopher's Stone
+Harry Potter and the Sorcerer's Stone
+Harry Potter and the Chamber of Secrets
+Harry Potter and the Prisoner of Azkaban
+Harry Potter and the Goblet of Fire
+Harry Potter and the Order of the Phoenix
+Harry Potter and the Half-Blood Prince
+Harry Potter and the Deathly Hallows
+Harry Potter and the Cursed Child
+Harry Potter: Magic Awakened
+Harry Potter: Wizards Unite
+Harry Potter: Hogwarts Mystery
+Harry Potter: Quidditch Champions
+Harry Potter: Puzzles and Spells
+The Wizarding World of Harry Potter
+Harry Potter and the Forbidden Journey
+Harry Potter and the Escape from Gringotts
+Flight of the Hippogriff
+Pottermore
+Kowalski Quality Baked Goods
+Gryffindor Quidditch Captain
+Hufflepuff Quidditch team
+Slytherin Quidditch team
+Ravenclaw Quidditch team
+Quidditch commentator
+Quidditch referee
+Quidditch final
+British and Irish Quidditch League
+Hogwarts School of Witchcraft and Wizardry
+Potions classroom
+Potions master
+Glass phials
+Quidditch boots
+Wizard's hat
+Witch's hat
+Weird Sisters concert
+Golden egg clue
+Merpeople village
+Hogwarts Express trolley
+Gringotts cart
+Goblin rebellion|goblin rebellions
+Nifflers
+Hippogriffs
+Thestrals
+Doxy venom
+Tentacula seeds
+Puffapod beans
+Hogwarts Castle
+Snape's Patronus
+Dumbledore's funeral
+Dumbledore's portrait
+Dumbledore's Phoenix
+Hogwarts Christmas
+Christmas crackers
+Mermaid song
+Hogwarts Valley
+Professor Sprout's greenhouses
+Boys' dormitory
+Girls' dormitory
+Gryffindor dormitory
+Dumbledore's Pensieve
+Wand cupboard
+Smelting stick
+Grunnings drills
+Ripper the bulldog
+Snape's office
+Slughorn's office
+Slug Club party
+Slughorn's Christmas party
+Hufflepuff's badger
+Gryffindor's lion
+Hufflepuff colours
+Gryffindor colours
+Hufflepuff scarf
+Quidditch trials
+Quidditch season
+Gryffindor Quidditch Cup
+Inter-House Quidditch Cup
+House Cup ceremony
+Leaving feast
+End-of-term feast
+Hogwarts kitchen elves
+Christmas tree
+Hogwarts Christmas tree
+Hogsmeade village
+Hogsmeade high street
+Hufflepuff dormitory
+Gryffindor girls' dormitory
+Hogwarts staffroom
+Staffroom
+Professor Slughorn
+Professor Kettleburn
+Professor Grubbly-Plank
+Professor Babbling
+Madam Hooch
+Madam Puddifoot
+Mr Filch's office
+Filch's office
+Moaning Myrtle's ghost
+Bloody Baron's chains
+Hagrid's crossbow
+Crossbow
+Hagrid's umbrella
+Pink umbrella
+Hagrid's flute
+Hagrid's dragon egg
+Dragon egg hatching
+Fluffy the dog
+Hedwig's cage
+Owl droppings
+Owl pellets
+Hogwarts owls
+Albus Potter
+Repello Inimicum
+Dissendium
+Bedazzling Hex
+Muffling Charm
+Fire-Making Spell|fire making spell
+Anti-Disapparition Jinx|anti disapparition jinx
+Anti-Cheating Spell|anti cheating spell
+Smokescreen Spell
+Whizz Hard Books
+Spell Damage Ward
+Stonewall High
+Self-Inking Quill|self inking quill
+Nimbus 1700
+Hiccup Sweets
+Mulled mead
+Plumpton Pass
+Tarapoto Tree-Skimmers|tarapoto tree skimmers
+Peregrine Derrick
+Herbert Fleet
+Adalbert Waffling
+Riddle
+Muggle-Born Registration Commission|muggle born registration commission
+Misuse of Magic Office
+Floo Network
+Committee on Experimental Charms
+Centaur Liaison Office
+Ben Copper
+Badeea Ali
+Talbott Winger
+Liz Tuttle
+Upper Hogsfield
+Rookwood Castle
+Pitt-Upon-Ford|pitt upon ford
+Bell Tower
+Ministere des Affaires Magiques
+Veela hair
+Disapparition
+Potter Stinks
+Support Cedric Diggory
+Professor Weasley
+Gerbold Ollivander
+Spattergroit
+Vanishing sickness
+Donaghan Tremlett
+Elfrida Clagg
+Gunhilda of Gorsemoor
+Hengist of Woodcroft
+Uric the Oddball
+Cornelius Agrippa
+Alberta Toothill
+Burdock Muldoon
+Felix Summerbee
+Goodwin Kneen
+Mirabella Plunkett
+Sacharissa Tugwood
+Thaddeus Thurkell
+Tilly Toke
+Yardley Platt
+Godric's Hollow Graveyard
+Trolls in tutus
+Daisy roots
+Billywig stings
+Jobberknoll feathers
+Flobberworm mucus
+Salamander blood
+Hellebore syrup
+Essence of Murtlap
+Hippogriff feather
+Wiggentree bark
 
 [drop]
 # Not from the books, films or games: a Star Wars phrase, two fan-fiction inventions, and two team names that are

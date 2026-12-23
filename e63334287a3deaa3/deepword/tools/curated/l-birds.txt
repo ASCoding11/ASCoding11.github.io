@@ -212,6 +212,97 @@ common gull|mew gull
 northern parula|parula
 blue jay|jaybird
 european robin|red robin
+Pale sand martin
+Painted quail
+Prion
+Prinia
+Piha
+Poorwill
+Peesweep
+Pinkfoot
+Pigeon hawk
+Pied goose
+Purple swamphen
+Plymouth Rock chicken|plymouth rock
+Polish chicken
+Phoenix chicken
+Penedesenca
+Poltava chicken
+Pavlovskaya chicken
+Pita Pinta chicken|pita pinta
+Prat chicken
+Pekin bantam
+Pomeranian duck
+Pomeranian goose
+Pilgrim goose
+Pouter pigeon|pouter
+Pomeranian pouter
+Pygmy pouter
+Polish lynx pigeon
+Parlor roller|parlour roller
+Portuguese tumbler
+Parisian frill canary|parisian frill
+Padovan frill canary|padovan frill
+Pionus parrot|pionus
+Patagonian conure
+Peach faced lovebird
+Pearl cockatiel
+Pied cockatiel
+Pineapple conure
+Pyrrhura conure|pyrrhura
+Poicephalus parrot|poicephalus
+Plum headed parrot
+Passerine
+Peachick
+Pullet
+Pin tailed duck
+Paradise whydah
+Plain wren
+Pelagic shag
+Pink flamingo
+Pied hornbill
+Pied myna
+Pied barbet
+Parson finch
+Peter's twinspot
+Pennant's parakeet
+Port Lincoln parrot
+Port Lincoln ringneck
+Plum crowned pionus
+Puffback
+Plantain eater
+Palmcreeper
+Parotia
+Peltops
+Pytilia
+Parrotbill
+Pygmy tyrant
+Pueo
+Pateke
+Piwakawaka
+Pihoihoi
+Parera
+Putangitangi
+Pipiwharauroa
+Popokotea
+Puteketeke
+Pee wee|peewee
+Plains turkey
+Palm dove
+Prairie hen
+Pinnated grouse
+Pied crested cuckoo
+Purple grackle
+Polish crested chicken
+Purple moorhen
+Pied cuckoo
+Purple crested lourie
+Pine linnet
+Peabody bird
+Preacher bird
+Peruvian penguin
+Philippine mallard
+Panama amazon
 
 [drop]
 # Group and family names, not birds. Then one stray spelling ("shell" for a Galapagos finch).

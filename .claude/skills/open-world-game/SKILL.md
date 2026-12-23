@@ -27,14 +27,18 @@ or "knocked out". No gore, no real-world symbols or brands.
 - Gameplay reads `SW.city` data, never rendered meshes. A visual change must not move a wall.
 - Feel numbers live in `SW.TUNING` with units. Colours come from `SW.PAL` through `SW.lin`.
 - No allocation in `step` or `frame`. Never change the number of lights.
+- Graphics: High and Low looks in `render.js` (see DESIGN.md, "Graphics"). Geometry on `SW.R.vc` carries a `surf`
+  attribute (`SW.R.SURF`) so the detail shader knows asphalt from glass; detail is drawn from world position, not
+  textures.
 - Update order: player 10, vehicles 20, traffic 30, peds 40, heat 50, mission 60, stream 70, hud 80, audio 90.
 - `SW.input.pressed()` is cleared by the fixed step, so anything that reacts to a press must do it in `step`.
 
 ## Budgets (targets until measured on a real laptop and phone)
 
-200 draw calls and 250k triangles in view; 18 ambient cars (10 on Low), 7 with full physics, 10 parked; 28 people
+200 draw calls and 300k triangles a frame, shadows included; 18 ambient cars (10 on Low), 7 with full physics, 10 parked; 28 people
 (14 on Low); 4 patrol cars; 1.5 ms of chunk building a frame. Measured in the first milestone with the software
-renderer: about 45 to 80 draw calls and 55k to 85k triangles in a busy pursuit. Frame time on real hardware has
+renderer: about 45 to 80 draw calls; since the new models (December 2026) 190k to 296k triangles in a busy street on High
+and 90k to 112k on Low. Frame time on real hardware has
 not been measured: do that before raising any cap.
 
 ## Heat and the Harbor Patrol (heat.js)
@@ -49,7 +53,8 @@ not been measured: do that before raising any cap.
 - Units spawn on a road, 90 to 160 m away, out of view and with no line of sight. They drive through `veh.ctrl`
   only: perceive, pick a role (chase, flank, block), path on the road graph, steer. No rubber-banding.
 - Tune to the measured escape rate from `tests/heat-check.js` (10 seeded bot runs a level): about 40 to 80% at
-  level 1 and 20 to 60% at level 2. The first milestone measured 40% and 40%.
+  level 1 and 20 to 60% at level 2. The first milestone measured 40% and 40%. That driver has the streets to itself:
+  `tests/esc.js` measures the same with traffic, on foot and in the first two jobs. Use 40 goes or more; 20 is mostly luck.
 
 ## Missions (mission.js, js/missions/)
 

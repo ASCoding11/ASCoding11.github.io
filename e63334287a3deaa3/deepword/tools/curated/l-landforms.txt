@@ -199,6 +199,386 @@ boulder field
 overhang
 
 [add]
+# plural spellings that belong to the singular answer
+Natural arch
+Wave cut notch
+Beach ridge
+Storm beach
+Black sand beach
+Pocket beach
+Bayhead beach
+Barrier spit
+Cuspate foreland
+Foreland
+Baymouth bar
+Offshore bar
+Longshore bar
+Hooked spit
+Recurved spit
+Coastal dune
+Foredune
+Sand sheet
+Parabolic dune
+Transverse dune
+Dome dune
+Climbing dune
+Falling dune
+Lunette
+Sand ramp
+Ventifact
+Desert varnish
+Deflation hollow|blowout
+Pan|salt pan
+Clay pan
+Sabkha
+Chott
+Castle kopje
+Tafoni
+Rock pinnacle
+Chimney rock
+Rock tower
+Column
+Stalactite
+Stalagmite
+Flowstone
+Cave column
+Mogote
+Cockpit karst
+Polje
+Uvala
+Ponor
+Karst spring
+Resurgence
+Clint
+Grike
+Limestone gorge
+Tufa terrace
+Travertine terrace
+Hot spring terrace
+Sinter terrace
+Geyser cone
+Mud pool
+Solfatara
+Lava lake
+Lava delta
+Lava fountain
+Lava pillar
+Lava tree
+Pressure ridge
+Tumulus
+Cinder cone
+Scoria cone
+Tuff ring
+Volcanic dike|dike
+Sill
+Laccolith
+Batholith
+Pluton
+Stock
+Diatreme
+Kimberlite pipe
+Columnar basalt|basalt columns
+Basalt plateau
+Flood basalt
+Pyroclastic plain
+Ash plain
+Lahar plain
+Explosion crater
+Astrobleme
+Crater lake
+Volcanic lake
+Kettle lake
+Proglacial lake
+Moraine lake
+Cirque lake
+Paternoster lakes
+Rock basin
+Recessional moraine
+End moraine
+Push moraine
+Drumlin field
+Kame terrace
+Kame delta
+Outwash fan
+Valley train
+Perched boulder
+Icefall
+Serac
+Bergschrund
+Ice tongue
+Piedmont glacier
+Tidewater glacier
+Hanging glacier
+Cirque glacier
+Ice dome
+Ice rise
+Ice piedmont
+Polynya
+Fast ice
+Ice island
+Tabular iceberg
+Growler
+Bergy bit
+Patterned ground
+Ice wedge
+Palsa
+Thermokarst
+Solifluction lobe
+Frost heave
+Stone circle
+Stone stripes
+Rock stream
+Block field
+Landslide
+Landslip
+Rockslide
+Mudslide
+Earthflow
+Slump
+Debris flow
+Debris fan
+Talus cone
+Colluvium
+Alluvial terrace
+River terrace
+Point bar
+Cut bank
+Natural levee
+Crevasse splay
+Backswamp
+Cutoff
+Meander scar
+Braided channel
+Anabranch
+River delta
+Bird's foot delta|birds foot delta
+Arcuate delta
+Cuspate delta
+Inland delta
+Estuarine delta
+Fan delta
+Tidal delta
+Ebb tide delta
+Flood tide delta
+Canyon rim
+Inner gorge
+Narrows
+Cleft
+Crevice
+Fissure valley
+Bourne
+Winterbourne
+Chine
+Gill|ghyll
+Beck
+Burn
+Rill
+Rivulet
+Runnel
+Quebrada
+Cañada|canada valley
+Clough
+Coire
+Hope
+Dingle
+Bottom
+Flats
+Floodway
+Backwater
+Water meadow
+Carr
+Blanket bog
+Raised bog
+Quaking bog
+Moorland
+Lowland plain
+Upland plain
+High plain
+Alpine meadow
+Mountain pass
+Ridge crest
+Arête ridge
+Knife edge ridge
+Spur ridge
+Shoulder
+Summit
+Brow
+Brae
+Bank
+Valley side
+Valley floor
+Escarpment face
+Fault line scarp
+Rift
+Rift zone
+Trench valley
+Pull apart basin
+Sag pond
+Shutter ridge
+Offset stream
+Horst and graben
+Tilted fault block
+Anticline
+Syncline
+Monocline
+Structural dome
+Structural basin
+Plunging fold
+Ridge and valley
+Back arc basin
+Fore arc basin
+Ocean trench
+Spreading ridge
+Rift valley lake
+Fracture zone
+Transform fault
+Abyssal hill
+Seamount chain
+Oceanic plateau
+Continental margin
+Continental divide
+Watershed divide
+River basin
+Endorheic basin
+Closed basin
+Bolson
+Sink
+Salt dome
+Salt glacier
+Clay flat
+Coastal marsh
+Coastal lagoon
+Coral reef
+Patch reef
+Coral atoll
+Coral cay
+Motu
+Sand cay
+Key
+Holm
+Inch
+Rock island
+Sea pillar
+Chimney stack
+Gloup
+Geo
+Zawn
+Sea loch
+Fjard
+Fiord
+Roadstead
+Haven
+Anchorage
+Embayment
+Bay head
+Headland bay
+Ness
+Mull
+Bill
+Head
+Naze
+Neck of land
+Tongue of land
+Land spit
+Causeway
+Tied island
+Tidal causeway
+Atoll lagoon
+Lagoon island
+Floating island
+Mud island
+River bar
+Mudbank
+Gravel bar
+Shingle spit
+Machair
+Links
+Dune slack
+Fixed dune
+Mobile dune
+White dune
+Grey dune
+Yellow dune
+Embryo dune
+Nebkha
+Coppice dune
+Draa
+Megadune
+Tump
+Volcanic mound
+Earth mound
+Esker ridge
+Kame and kettle
+Moraine ridge
+Till plain
+Lake plain
+Glacial plain
+Loess plain
+Loess plateau
+Loess hill
+Pediplain
+Etchplain
+Erosion surface
+Plantation surface
+Strath terrace
+Kame moraine
+Rock step
+Riegel
+Rock bar
+Chute
+Riffle
+Pool
+Rapid|rapids
+Plunge basin
+Knickpoint
+Nickpoint
+Valley head
+Mountain foot
+Piedmont plain
+Foothill belt
+Bajada slope
+Alluvial cone
+Talus apron
+Hoodoo field
+Earth pyramid
+Earth pillar
+Demoiselle
+Rock window
+Natural tunnel
+Natural well
+Sea tunnel
+Spouting horn
+Ice arch
+Snow bridge
+Snow cornice
+Cornice
+Snow patch
+Nivation hollow
+Protalus rampart
+Rock wall
+Drop off
+Gully head
+Badland
+Ravine gully
+Donga
+Lavaka
+Arroyo seco
+Wadi bed
+Oued
+Nullah
+Khor
+Sebkha
+Takyr
+Shott
+Hamada plateau
+Serir
+Gibber plain
+Stony desert
+Sand desert
+Rock desert
+Ice desert
+Flat topped mountain
+Cuesta ridge
 # One more name for an answer the list has.
 mountain|mount|mtn
 hill|rolling hills
@@ -295,7 +675,7 @@ sound
 channel
 harbor|natural harbor
 bayou
-rapids|whitewater
+whitewater
 oxbow lake|oxbow|billabong
 tarn
 ribbon lake|finger lake
@@ -410,6 +790,171 @@ island arc|volcanic arc
 submarine canyon|undersea canyon|underwater canyon
 continental slope
 continental rise
+Alp
+Ben
+Kop
+Berg
+Bald
+Ridge top
+Sugarloaf
+Oceanic island
+Desert island
+Lake island
+Rocky shore
+Gravel beach
+Foreshore
+Backshore
+Seashore
+Seaboard
+Coastline
+Raised reef
+Delta plain
+Deltaic plain
+Soda lake
+Rift lake
+Zeugen
+Exfoliation dome
+Residual mountain
+Plateau mountain
+Flat top
+Pahoehoe
+Aa lava|aa
+Pillow lava
+Volcanic vent
+Volcanic field
+Hornito
+Fumarole field
+Geyser field
+Geothermal field
+Fault valley
+Fault block
+Cuesta scarp
+Dip slope
+Scarp slope
+Canyon wall
+Canyon floor
+Submarine trench
+Ice front
+Ice cliff
+Glacier tongue
+Continental glacier
+Outlet glacier
+Ice stream
+Ice tunnel
+Moulin
+Hummocky moraine
+Glacial cirque
+Kame field
+Kettle pond
+Ice dammed lake
+Jokulhlaup channel
+Tunnel valley
+Fluted moraine
+Permafrost mound
+Frost mound
+Tundra polygon
+Thermokarst lake
+Alas
+Bog island
+Morass
+Everglade|everglades
+Flood meadow
+Riverside
+River valley
+Horseshoe bend
+Meander loop
+Incised meander
+Entrenched meander
+Gooseneck
+Spring line
+Artesian spring
+Mineral spring
+Seep
+Swallet
+Shaft cave
+Pit cave
+Underground river
+Cone karst
+Karst plateau
+Karst valley
+Blind valley
+Dry gorge
+Limestone cliff
+Limestone cave
+Chalk cliff
+Chalk down
+Chalk hill
+Wold
+Weald
+Broad
+Bourn
+Fjordland
+Holme
+Sand island
+Salient
+Beach cusp
+Berm
+Sand ripple
+Sand wave
+Sand dune
+Barchanoid ridge
+Reversing dune
+Echo dune
+Singing dune
+Desert basin
+Desert plateau
+Desert plain
+Salt desert
+Semi desert
+Gully erosion
+Canyon country
+Mesa country
+Rimrock
+Caprock
+Upland plateau
+Intermontane plateau
+Piedmont plateau
+Continental plateau
+Puna
+Paramo
+Highveld
+Lowveld
+Karoo
+Great plain
+Coastal lowland
+Campo
+Cerrado
+Maquis
+Garrigue
+Mountain face
+Mountain flank
+Valley wall
+Crag face
+Bluff edge
+Rim
+Brink
+Aiguille
+Sea needle
+Rock needle
+Mountain saddle
+Dry creek
+Dry river
+Ephemeral stream
+Intermittent lake
+Alluvial valley
+Alluvial fan slope
+Debris cone
+Rockfall
+Avalanche chute
+Avalanche cone
+Snow slope
+Snowcap
+Firn field
+Neve
+Glacier snout
+Glacier terminus
+Ice wall
+Ice ridge
 
 [drop]
 # (nothing: every answer here was written by hand)

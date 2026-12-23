@@ -16,12 +16,12 @@ stand still · 7 Ground types and moving water · 8 The light (look) and changin
 ## 1. Rules for story writers
 
 - A story is **one file**, `js/story-<id>.js`, plus a `<script>` line for it in `index.html` among the other story
-  files (before `world.js`). It does not change `world.js`, `leaves.js`, `game.js`, `audio.js`, `models.js`, `es.js` or
-  `story-main.js`. If the framework lacks something, build it inside the story's file with the hooks below; if that is
+  files (before `surfaces.js`). It does not change `surfaces.js`, `parts.js`, `plants.js`, `places.js`, `world.js`,
+  `leaves.js`, `game.js`, `audio.js`, `hands.js`, `models.js`, `es.js` or `story-main.js`. If the framework lacks something, build it inside the story's file with the hooks below; if that is
   impossible, add it to the engine in a form every story can use, and check that the Walled Gardens still plays,
   looks and saves exactly as before (section 17).
 - The file only defines the plan (and its Spanish). **All code runs inside hooks** (`draw`, `afterBuild`, `onLoad`,
-  `tick`, `animate`, `prompts`, ...). At file load time THREE exists but `WR.AREAS`, `WR.leaves` and the rest do not.
+  `tick`, `animate`, `prompts`, ...). At file load time THREE exists but `WR.kit`, `WR.surf`, `WR.AREAS`, `WR.leaves` and the rest do not.
 - Start the file with `var WR = window.WR = window.WR || {}; WR.PLANS = WR.PLANS || {};` (never replace
   `window.WR`; tests inject plans before the page's scripts run).
 - Everything is made in code: no downloads, images, fonts or outside scripts. Colours are screen colours: pass them to
@@ -38,8 +38,9 @@ stand still · 7 Ground types and moving water · 8 The light (look) and changin
 **Plain stories.** A story with no mechanics of its own (only areas, walls, props, bins, chutes and scenery) can be
 written as `WR.PLANS.<id> = WR.storyKit.plan({ ... })` (`js/story-kit.js`): it adds the rake start, `wallList` (a list
 of `['x', z, from, to, [gaps], height]` / `['z', x, ...]`, height `'low'` or a number), `ring` (trees and hills beyond
-the walls) and a `tick` that opens the next gate when every open area is clear and the gate costs more than the player
-has. `js/story-farm.js` is the shortest example. `js/story-weekly.js` (Weekly Garden) builds its whole plan from the
+the walls). No story can soft-lock: in every story `game.js` (`keeper`) opens the cheapest gate that may be opened,
+free, when every open area is 100% clear and no such gate is affordable (checked every 2 s, so stuck saves recover on
+load); stories need no rule of their own for that. `js/story-farm.js` is the shortest example. `js/story-weekly.js` (Weekly Garden) builds its whole plan from the
 week's number at load time, so its layout changes every Monday (00:00 UTC) with no hand-made level.
 
 ## 2. Loading and choosing a story
@@ -129,8 +130,10 @@ along -z when `yaw` is 0.
 | `scatterOk(c)` | Return false to keep leaves from being scattered on cell `c` (e.g. a pond); such cells also do not count toward the area's leaf number. |
 | `countGateCells` | Main only (keeps old saves loading). Leave unset: gateways are never scattered on and never counted. |
 | `look` | Light, fog and sky (section 8). [the Walled Gardens' afternoon] |
-| `wallStyle` | `{ tex ('brick' or a texture function), scale (repeats a metre, 0.42), cap (colour, or null for none; '#d6cdbb'), piers (true) }` |
-| `hedgeStyle` | `{ tex ('hedge'), h (1.9 m), scale (0.5) }` |
+| `wallStyle` | `{ surf ('brick'; or 'rubble', 'ashlar', 'stone', 'render', a surface of section 9), color ('#a86c54'), cap (colour, or null for none; '#d6cdbb'), piers (true; 'gates': only beside gates; false) }` |
+| `hedgeStyle` | `{ h (1.9 m), color ('#4a7a38') }` |
+| `dress` | `false`: no long grass at the feet of walls and no creepers on them. [both] |
+| `arches` | `false`: no iron arch over gates whose `from` is an area. [arches] |
 | `titleCam` | Camera behind the title card: `{ x, y, z, sx, sz, at: [x, y, z], speed }` (it circles sx by sz around x, z at `speed` radians a ms), or `function (now, camera)`. [6 m behind the spawn, 4.2 m up]. Check it is not inside a tree. |
 | `map` | Journal map: `{ x, z, s }` (canvas x = (x - map.x) * s). [fitted to the grid] |
 | `mapDraw(g, X, Z, s, ctx)` | Draw your own shapes on the map canvas `g`; `X(x)`, `Z(z)` map a position; `s` px a metre. |
@@ -216,9 +219,11 @@ z1)`, `WR.discCells(x, z, r)` (cell lists). Do not write the arrays after loadin
 
 ## 7. Ground types and moving water
 
-`grounds: [{ id, tex, scale, friction, map, step }]`, indexed by `gtype`:
-`tex` is 'lawn', 'pave', 'deck', 'gravel', 'brick', 'hedge' or `function (kit) { return kit.canvas(n, function (g, n)
-{ ...draw... }); }` (a square canvas, repeated; colours as drawn); `scale`: repeats a metre; `friction`: how fast a
+`grounds: [{ id, surf, tint, friction, map, step }]`, indexed by `gtype`:
+`surf` is one of `WR.surf.KINDS` ('lawn', 'pave', 'deck', 'gravel', 'turf', 'meadow', 'field', 'cobble', 'flag',
+'board', 'soil', 'path', 'water'), [the `id`, or 'pave' if that is not one]; `tint`: its colour instead of the usual
+one. All ground is one material that reads which kind a cell is, so soft kinds wander into each other at the edge and
+hard ones keep it straight; at most 8 kinds. (`tex` and `scale` of older plans are not used.) `friction`: how fast a
 sliding leaf stops (lawn 7.5, gravel 6, deck 4.2, paving 3.2; water about 0.6); `map`: its colour on the journal map;
 `step: 'wood'`: hollow footsteps. An area's `ground` covers its rectangle; `overlays: [{ ground, rects: [[x0, x1, z0,
 z1], ...], y, gates }]` paint patches on top (drawn at height `y` [0.012], `gates: true` also paints the gate gaps) and
@@ -248,7 +253,7 @@ cover your grid. The shadow map is drawn once (Medium and High) and again only w
 
 **During play:** `ctx.setLook(o)` with any of `exposure`, `sun { pos, at, color, intensity }`, `hemi { sky, ground,
 intensity }`, `ambient`, `fog { color, near, far }`, `sky { tint }` (multiplies the painted sky: cheap; `'#ffffff'`
-restores it) or `sky { stops / paint / ... }` (paints the sky again: tens of milliseconds, do it rarely), `far`. Moving the
+restores it), `sky { map }` (a sky texture you made earlier with `skyTexture`: also cheap) or `sky { stops / paint / ... }` (paints the sky again: tens of milliseconds, do it rarely), `far`. Moving the
 sun more than about half a degree redraws the shadow map once. Looks are not saved: keep what you need in
 `state.story` and apply it again in `onLoad` (see the example). Low-level access: `ctx.world.sun` (DirectionalLight),
 `.hemi`, `.amb`, `.sky` (sphere mesh), `.far`, `scene.fog`; after changing `world.sun` yourself set
@@ -267,10 +272,19 @@ gates. Add your things:
 - `ctx.scene`: add your own meshes (water planes, moving things you animate later). Use `MeshLambertMaterial` and
   colours through `ctx.lin`.
 - Helpers (also `WR.kit`): `rng(seed)`, `lin(colour)`, `Builder`, `tex(canvas, repeat)`, `canvas(n, fn)`,
-  `speckle(g, n, count, colours, min, max, rnd)`, `textures` (by name), `texCanvas(nameOrFn)`, `texBoxes(list, h, y0,
-  scale)`, `groundGeo(rects, y, scale)`, `signTexture([line1, line2])`, `skyTexture(az, o)`, `tree(B, x, z, s, n,
-  fine, crownBuilder)` (a crown in its own Builder lets you hide or change it later), `bench(B, x, z, turned)`,
-  `house(B, glow, { x0, x1, z0, z1 }, pots, { wall, trim, roof, roof2, door })`, `gateBox(gate)`.
+  `speckle(g, n, count, colours, min, max, rnd)`, `signTexture([line1, line2])`, `skyTexture(az, o)`, everything in
+  `js/plants.js` (`tree`, `bush(B, x, y, z, rx, ry, rz, colour, { size })`, `hedge`, `climber`, `flowers`, `pumpkin` ...)
+  and `js/places.js` (`house(B, glow, { x0, x1, z0, z1 }, pots, { wall, trim, roof, roof2, door })`, `shed`, `roof`,
+  `face(...)` for windows and doors on any wall, `lampPost`, `bench(B, x, z, turned)`, `barrel`, `cart`, `heap(rng)` ...);
+  the comment above each one says what it takes.
+- **Surfaces.** What a piece is made of is guessed from its colour (greys are stone, browns wood, greens leaves);
+  `B.as('timber')` says it outright for everything after it, until `B.as()`. The names are the keys of `WR.kit.LAY`. More
+  shapes: `bar` (a box from corner to corner), `turn(profile, x, y, z, color, seg, matrix)` (a lathe), `rod`, `pipe`,
+  `disc`, `face`. `B.leaf` is the Builder for leaf cards (`card`, `clump`) and `B.panes` the one for windows (`glass`).
+  `B.plain = true` draws what follows without eased edges, for things far off or behind a wall.
+- `ctx.surf` / `WR.surf`: materials for your own meshes: `skin()` (what `Builder.mesh()` uses), `leaves({ sway })`,
+  `water(o)`, `pane({ dim })` (glass whose lamps can be turned down). Check `WR.fine` before adding detail: it is false
+  on phones and on Low.
 - `ctx.out` is what `buildWorld` returns (later `ctx.world` in the game ctx); `ctx.plan`, `ctx.T`, `ctx.cellOf`.
 
 `afterBuild(ctx)` runs at the very end (chutes, nets, bins and gates exist: `ctx.out.collectors[k]`, `ctx.out.bins`,
@@ -398,8 +412,11 @@ or tapped this frame; `how.alt`: the second action this frame (right mouse butto
 mode button); `how.raise` 0..1 as it comes up; `how.t` seconds in hand; `how.fwd` the camera direction (Vector3),
 `how.right`, `how.ahead` (`{ x, z }` unit vectors). Return `hits` (leaves touched: the first use dismisses the opening
 card), `scrape` / `blow` (play the rake scrape or blower sound) or null. Do the work with `ctx.leaves.blow/rake/
-scoop/...` or `ctx.X`. `vmKit` (`WR.vmKit`): `Builder`, `lin`, `tube`, `openGlove`, `fist`, glove colours `TAN, TAN2,
-CUFF, SLEEVE`. Keys 4/5 are rebindable ("tool4"/"tool5"), registered only in stories that have the tools.
+scoop/...` or `ctx.X`. `vmKit` (`WR.vmKit`, `js/hands.js`): `Builder` (its meshes are lit like the hands), `lin`,
+`tube`, `openGlove(side)`, `fist(side)` (closed round a handle; side 1 right, -1 left), `arm(length)`, `hold(fist, side,
+at, thumbDirection, elbow, arm, true)` (puts a closed hand on a handle and leads its sleeve to the elbow), `motor`
+(the blower's housing), `shell` (cloth), glove colours `GLOVE, DIP, CUFF, SLEEVE`. A tool parented to `scene` stands in the
+garden: give its hands and meshes `vmKit.out` as their material. Keys 4/5 are rebindable ("tool4"/"tool5"), registered only in stories that have the tools.
 
 ### 15.2 Upgrades (`upgrades`, `hide`)
 `upgrades: [{ id, name, text, costs: [lv1, lv2, ...], needs: 'otherId', show: function (state, isOpen) {...},
@@ -512,10 +529,9 @@ HUD line, a hint, and its Spanish.
     card: { color: '#6a7d3a' },
     grid: { x0: -12, z0: -12, w: 96, h: 96 },          // 24 x 24 m of 0.25 m cells, from (-12, -12)
     grounds: [
-      { id: 'lawn', tex: 'lawn', scale: 0.5, friction: 7.5, map: '#86a85c' },
-      { id: 'gravel', tex: 'gravel', scale: 0.6, friction: 6.0, map: '#d6c8a4' },
-      { id: 'water', scale: 0.3, friction: 0.6, map: '#5f93a0',
-        tex: function (kit) { return kit.canvas(128, function (g, n) { g.fillStyle = '#3d6f8a'; g.fillRect(0, 0, n, n); g.strokeStyle = 'rgba(255,255,255,.22)'; for (var k = 0; k < 18; k++) { g.beginPath(); g.moveTo(0, k * 7.5); g.lineTo(n, k * 7.5 + 4); g.stroke(); } }); } }
+      { id: 'lawn', friction: 7.5, map: '#86a85c' },
+      { id: 'gravel', friction: 6.0, map: '#d6c8a4' },
+      { id: 'water', friction: 0.6, map: '#5f93a0' }
     ],
     areas: [
       { id: 'lawn', name: 'Pear Lawn', x0: -10, x1: 0, z0: -10, z1: 10, ground: LAWN, leaves: 300, units: 150, cost: 0, need: null, bonus: 40,

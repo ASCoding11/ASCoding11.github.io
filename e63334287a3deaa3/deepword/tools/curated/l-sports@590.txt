@@ -90,5 +90,258 @@ shuffleboard
 table shuffleboard
 beep baseball
 basque pelota
+speedminton
+jai alai
+pelota
+fives
+rackets
+footgolf
+disc golf
+horseball
+underwater hockey
+gilli danda
+stickball
+streetball
+frescobol
+beach tennis
+sled hockey
+fencing
+kendo
+historical fencing
+naginata
+jousting
+gatka
+iaido
+canoe polo
+skittles
+tejo
+Ball Hockey
+Dek Hockey
+Inline Hockey
+Pond Hockey
+Rinkball
+Unicycle Hockey
+Underwater Ice Hockey
+Electric Wheelchair Hockey
+Bandy Rink
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Polocrosse
+Horse Polo
+Snow Polo
+Yak Polo
+Segway Polo
+Camel Polo
+Cycle Polo
+Hardcourt Bike Polo
+Jeu de Paume
+Court Tennis
+Lawn Tennis
+Hardball Squash
+Pelota Mixteca
+Valencian Pilota
+Xare
+Pala
+Paleta
+Bat and Trap
+Knur and Spell
+Trap Ball
+Town Ball
+Vintage Base Ball
+Brannbal
+Fastpitch Softball
+Slowpitch Softball
+Over the Line
+Corkball
+Cricket Sixes
+T20 Cricket
+Test Cricket
+Beach Cricket
+Tape Ball Cricket
+Gully Cricket
+Single Wicket
+Blind Cricket
+Wheelchair Softball
+Pool
+English Billiards
+Three Cushion Billiards
+Bar Billiards
+Trick Shot Pool
+Straight Pool
+One Pocket
+Golf Putting
+Long Drive Golf
+Speed Golf
+Urban Golf
+Crazy Golf
+Adventure Golf
+Ice Golf
+Snow Golf
+Stick Curling
+Para Badminton
+Para Table Tennis
+Kenjutsu
+Bojutsu
+Jukendo
+Singlestick
+Quarterstaff
+Canne de Combat
+Sport Fencing
+Epee
+Foil Fencing
+Sabre Fencing
+Cowboy polo
+Rink bandy
+Spongee
+Ice cricket
+Poc fada
+Composite rules shinty hurling
+Choctaw stickball
+Double ball
+Knattleikr
+Danish longball
+British baseball
+Palant
+Schlagball
+Bete-ombro
+Plaquita
+French cricket
+Continuous cricket
+Backyard cricket
+One day cricket
+T10 cricket
+First class cricket
+Village cricket
+Wheelchair cricket
+Deaf cricket
+Little League
+Vitilla
+Half rubber
+Fuzzball
+Indian ball
+Blitzball
+Home run derby
+16 inch softball
+Indoor hockey
+Hockey5s
+Floor hockey
+Knee hockey
+Beach hockey
+Bando
+Cammag
+Ritinis
+Khong kangjei
+Beikou
+Palin
+Genna
+Sixes lacrosse
+Indoor lacrosse
+Touchtennis
+Mini tennis
+Road tennis
+Speed badminton
+Air badminton
+Battledore and shuttlecock
+Hardbat
+Sandpaper table tennis
+Qianball
+Matkot
+Smashball
+Remonte
+Pala corta
+Doubles squash
+Stické
+Swingball
+Spec tennis
+Squash tennis
+Fling golf
+Snag golf
+Par 3 golf
+Park golf
+Ground golf
+Woodball
+Mallet golf
+Golf croquet
+Association croquet
+Roque
+Garden croquet
+Pall mall
+Trucco
+Kolf
+Beugelen
+Gorodki
+Kyykka
+Deck shuffleboard
+Silambam
+Lathi khela
+Elle
+Krabi krabong
+Jodo
+Donga
+Nguni stick fighting
+Tahtib
+Maculele
+Calinda
+Juego del palo
+Jogo do pau
+Baton francais
+Stick fighting
+Ten ball
+Six red snooker
+Balkline
+Straight rail
+Five pin billiards
+Kaisa
+Blackball
+Bumper pool
+Cutthroat pool
+Bank pool
+Speed pool
+Novuss
+Trobriand cricket
+Pelota purepecha
+Tamboreu
+rackets sport
+old cat
+brannboll
+softball slowpitch
+womens cricket
+hardcourt tennis
+artistic billiards
+squash 57
+Women's ice hockey
+Powerchair hockey
+Roller polo
+Auto polo
+Wheelchair pickleball
+Wheelchair padel
+Blind tennis
+Sphairee
+Tennis ball cricket
+Hickory golf
+Beach golf
+Arena polo
+Beach polo
+Chovgan
+3 on 3 hockey
+Ice polo
+Wheelchair lacrosse
+Motorcycle polo
+russian pyramid
+bagatelle
+wheelchair tennis
+la canne
+Joko garbi
+Rebote
+Pala larga
+Longue paume
+Hanetsuki
+Chuiwan
+Rouliqiu
+Sagol kangjei
+Trugo
+Abula
+Salto del pastor
 
 [drop]

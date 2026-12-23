@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While WP_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'wetpaint:preview' = '1', set by the "Wet Paint (preview)" card on the
+   admin page; this page shares it), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
+   loads. Set it to false to open the game to everyone (then add its Back Room card, phone row, typed address and
+   What's new entry; see README). Page-only gating like Hunger Trials': it is not security. */
+window.WP_PREVIEW = true;
+(function () {
+  if (!window.WP_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('wetpaint:preview') === '1' || localStorage.getItem('wetpaint:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('wetpaint:preview', '1'); } catch (e) {} return; }
+  window.WP_LOCKED = true;
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<!--
+  THE CAST. The three visitors the museum is full of (js/cast.js), and the guards in each of their outfits
+  (js/guardwear.js), all on the round base body from basebody.html, in a line-up you can walk along (js/lineup.js).
+  Pick a visitor for a card with every animation, and "Walk the museum" plays as them ('wetpaint:who'). Pick an outfit to
+  try it on either guard, and "Dress the guards in this" puts every guard in the museum in it ('wetpaint:guard'). Both are kept in this
+  browser and read by index.html. Outfits are looks only; `later` ones are meant to be unlocked one day, and until
+  there is a way to do that they are all free to try. Styles are in wp.css and the room is js/stage.js, shared with the
+  other character pages; the style brief is on index.html.
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/e63334287a3deaa3/lang.js"></script>
+<title>The cast · Wet Paint</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ece3d2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="wp.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Three visitors, and guards in six outfits, standing in a line-up"></canvas>
+<header id="top">
+  <div class="mark"><b>The cast</b><a href="./">Back to the museum</a></div>
+  <div id="lang" data-lang-toggle></div>
+</header>
+<div id="tags" aria-hidden="true"></div>
+<p id="hint">Pick anyone for a closer look</p>
+<section id="card" hidden aria-live="polite">
+  <p class="kind"><i></i><b id="cRole"></b><span id="cNum" data-noi18n></span></p>
+  <h1 id="cName" data-noi18n></h1>
+  <p class="tagl" id="cTag" data-noi18n></p>
+  <p class="bio" id="cBio" data-noi18n></p>
+  <dl>
+    <dt>Height</dt><dd id="cH" data-noi18n></dd>
+    <dt id="cWalkT" class="more" data-noi18n>Walk</dt><dd id="cWalk" class="more" data-noi18n></dd>
+    <dt id="cLookT" class="more">At a painting</dt><dd id="cLook" class="more" data-noi18n></dd>
+    <dt id="cWearT" hidden>In play</dt><dd id="cWear" data-noi18n hidden></dd>
+    <dt id="cByT" hidden>Worn by</dt><dd id="cBy" hidden><span id="cByN" data-noi18n></span><button type="button" id="alt" data-noi18n></button></dd>
+  </dl>
+  <div id="anims" role="group" aria-label="Animation"></div>
+  <div class="nav">
+    <button type="button" id="pick" data-noi18n>Walk the museum</button>
+    <button type="button" id="back">Line-up</button>
+    <button type="button" class="arrow" id="prev" aria-label="Previous character">&larr;</button>
+    <button type="button" class="arrow" id="next" aria-label="Next character">&rarr;</button>
+  </div>
+</section>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/basebody.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/guardwear.js"></script>
+<script src="../shop/catalog/wet-paint.js"></script>
+<script src="js/looks.js"></script>
+<script src="js/lineup.js"></script>
+<script>
+if (!window.WP_LOCKED) (function () {
+  var member = WP.castMember, guards = WP.CAST.filter(function (c) { return c.role === 'guard'; }).map(function (c) { return c.id; });
+  function entry(def) { return WP.CAST.filter(function (c) { return c.id === def.who; })[0]; }
+  function wear(def) { return WP.GUARDWEAR.filter(function (o) { return o.id === def.wear; })[0]; }
+  function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} location.href = './'; }
+  WP.lineup({
+    fit: 19,
+    cast: WP.CAST.filter(function (c) { return c.role === 'visitor'; }).map(function (c) { return member(c.id); })
+      .concat(WP.GUARDWEAR.filter(function (o) { return !WP.LOCKER_PUBLIC || !o.later; }).map(function (o, i) { return member(guards[i % guards.length], o.id); })),
+    words: function (def, es) {
+      var c = entry(def), o = wear(def), e = es ? c.es : c; if (!o) return e;
+      return { name: (es ? o.es : o).name, tag: es ? 'Conjunto de guardia' : 'Guard outfit', sub: def.name, bio: (es ? o.es : o).line, walk: e.walk, look: e.look,
+        wear: es ? 'Solo cambia el aspecto: misma velocidad, misma vista.' + (o.later ? ' Se podrá desbloquear más adelante.' : '') : 'Looks only: same speed, same eyesight.' + (o.later ? ' To be unlocked later on.' : '') };
+    },
+    alt: function (def) { return def.wear ? member(guards[(guards.indexOf(def.who) + 1) % guards.length], def.wear) : null; },
+    pickText: function (def) { return def.wear ? 'Dress the guards in this' : 'Walk the museum'; },
+    pick: function (def) { if (def.wear) keep('wetpaint:guard', def.wear); else keep('wetpaint:who', def.who); }
+  });
+})();
+</script>
+</body>
+</html>

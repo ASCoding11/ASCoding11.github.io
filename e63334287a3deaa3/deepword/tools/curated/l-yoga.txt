@@ -113,6 +113,139 @@ fallen triangle
 [deep]
 
 [add]
+Crescent moon pose
+Half camel
+One-legged bridge
+One-legged wheel
+Half wheel
+Drop back|dropback
+Tick tock
+Baby crow
+Flying lizard
+Twisted lizard
+Dragonfly pose
+Lotus peacock
+Fetal pose
+Windshield wiper
+Half happy baby
+Supine butterfly
+Bound side angle
+Bound triangle
+Bound half moon
+Kneeling lunge
+Fallen angel
+Horse face pose|vatayanasana
+Raised leg pose|uttanpadasana
+Yoga mudra
+Seated wide-legged twist
+Revolved wide-legged forward bend
+Revolved bound side angle
+Revolved pyramid
+Revolved sage twist
+Wide child's pose
+Supported child's pose
+Supported bound angle
+Supported shoulder stand
+Restorative fish
+Half shoulder stand
+Unsupported shoulder stand
+Lotus headstand
+Lotus shoulder stand
+Bound headstand
+Peacock feather pose
+Hollowback
+Hollow body
+Supine hand to toe
+Seated cat cow
+Standing cat cow
+Kneeling side stretch
+Side-reclining leg lift|anantasana|vishnus couch
+Sleeping vishnu
+Child's pose with twist
+Standing half forward bend
+Wide-legged standing forward fold
+Standing wide-legged twist
+Revolved extended hand to big toe
+Revolved standing split
+Dancer's twist
+Tree with prayer hands
+Half lotus tree
+Half bound lotus forward bend|ardha baddha padmottanasana
+Half bound lotus standing
+One-legged mountain
+Toppling tree
+Airplane
+Superman pose
+Superwoman
+Swimming pose
+Half bow
+Full bow
+Rolling bow
+Inverted staff|dwi pada viparita dandasana
+One-legged inverted staff
+Mermaid pigeon
+Lizard twist
+Frog lizard
+Low squat
+Garland twist
+Yogic sleep
+Sage koundinya
+Grasshopper twist
+Flying grasshopper
+Handstand scorpion
+Forearm scorpion
+King cobra
+Bound fish
+Full locust
+Half locust
+Boat with twist
+Revolved boat
+Inverted table
+Little thunderbolt|laghu vajrasana
+Pigeon backbend
+Full pigeon
+Bow and arrow
+Sleeping tortoise|supta kurmasana
+Wide-legged seated forward bend
+Seated wide angle twist
+Tabletop balance
+Sunbird pose
+Cat pull
+Child's pose with arms back
+Shoemaker's pose
+Bound angle forward fold
+Upward facing forward bend
+Upward facing two foot staff
+Knee to ear pose
+Deaf man's pose
+Goddess twist
+Warrior four
+Flying warrior
+Flamingo pose
+Stork pose
+Tree twist
+Revolved tree
+Revolved eagle
+Prayer twist
+Seated prayer twist
+Revolved half splits
+Low lunge twist
+High lunge twist
+Crescent twist
+Monkey twist
+Easy seated twist
+Seated side stretch
+Side bend
+Standing side bend
+Half moon side bend
+Swaying palm tree
+Waist rotating pose
+Upward hand stretch
+Upward bound hands
+Raised arms pose
+Volcano pose
+Earth salutation
+Reclining thunderbolt
 # ---- one pose, two names: the Sanskrit (or second English) name the data listed separately, now a spelling
 downward dog|adho mukha svanasana|downdog|inverted v|dog pose
 child's pose|balasana|child pose|resting pose|extended childs pose|child
@@ -265,6 +398,606 @@ Banana pose|bananasana|supine side bend
 Deer pose
 Seated side bend|parsva sukhasana
 Standing backbend|anuvittasana|standing back bend
+Ubhaya Padangusthasana
+Urdhva Mukha Paschimottanasana
+Tiryam Mukha Eka Pada Paschimottanasana
+Ardha Baddha Padma Paschimottanasana
+Marichyasana A
+Marichyasana B
+Marichyasana C
+Marichyasana D
+Baddha Konasana B
+Supta Konasana
+Supta Parsvasahita
+Urdhva Padmasana
+Pindasana
+Uttana Padasana
+Utpluthih
+Supta Vajrasana
+Bakasana B
+Dwi Pada Sirsasana
+Tittibhasana B
+Karandavasana
+Nakrasana
+Mukta Hasta Sirsasana
+Baddha Hasta Sirsasana
+Viranchyasana
+Kasyapasana
+Eka Pada Bakasana
+Parsva Kukkutasana
+Sayanasana
+Punga Kukkutasana
+Gandha Bherundasana
+Supta Trivikramasana
+Trivikramasana|standing splits pose
+Digasana
+Raja Kapotasana
+Eka Pada Raja Kapotasana II
+Natarajasana full
+Parivrtta Ardha Chandrasana
+Parivrtta Paschimottanasana
+Parivrtta Upavistha Konasana
+Parivrtta Hasta Padangusthasana
+Baddha Parsvakonasana
+Baddha Trikonasana
+Viparita Dandasana
+Eka Pada Viparita Dandasana
+Viparita Chakrasana
+Urdhva Prasarita Padasana
+Adho Mukha Virasana
+Adho Mukha Sukhasana
+Adho Mukha Mandukasana
+Adho Mukha Kapotasana
+Eka Pada Adho Mukha Svanasana
+Ardha Dhanurasana
+Ardha Salabhasana
+Ardha Ustrasana
+Ardha Matsyendrasana II
+Paripurna Matsyendrasana|full lord of the fishes
+Ardha Sirsasana
+Ardha Halasana
+Ardha Chakrasana
+Ardha Bhujangasana
+Ardha Mandalasana
+Mandalasana
+Chakra Bandhasana
+Padangustha Dhanurasana
+Parsva Dhanurasana
+Purna Dhanurasana
+Purna Salabhasana
+Purna Matsyendrasana
+Padma Mayurasana
+Padma Sirsasana
+Padma Sarvangasana
+Padma Matsyasana
+Pinda Sirsasana
+Parsva Sirsasana
+Parsva Halasana
+Parsva Sarvangasana
+Parsvaika Pada Sarvangasana
+Eka Pada Sarvangasana
+Eka Pada Setu Bandha Sarvangasana
+Niralamba Sarvangasana
+Salamba Kapotasana
+Niralamba Sirsasana
+Parsva Upavistha Konasana
+Parsva Virasana
+Bharadvajasana II
+Yogadandasana
+Supta Bhekasana
+Supta Tadasana
+Supta Sukhasana
+Supta Gomukhasana
+Supta Kapotasana
+Supta Garudasana
+Supta Ardha Padmasana
+Supta Urdhva Hastasana
+Supta Vrksasana
+Supta Dandasana
+Supta Hasta Padangusthasana
+Tarasana
+Deviasana
+Kaliasana
+Prasarita Padottanasana C
+Prasarita Padottanasana D
+Dandayamana Dhanurasana
+Dandayamana Bibhaktapada Paschimottanasana
+Tuladandasana|balancing stick pose
+Padangustasana toe stand
+Ardha Chandrasana with Pada Hastasana
+Standing bow pulling pose
+Standing separate leg stretching pose
+Standing separate leg head to knee pose
+Fixed firm pose
+Half tortoise bikram
+Full locust bikram
+Head to knee with stretching pose
+Blowing in firm pose
+Standing deep breathing
+Hands to feet pose
+Sit up pose
+Vayu Muktyasana
+Baddhahasta Uttanasana|ragdoll pose
+Vinyasa
+Jump through
+Jump back
+Rocket pose
+Rocket man
+Super soldier
+Dragon flying high
+Dragon flying low
+Winged dragon
+Twisted dragon
+Fire breathing dragon
+Swan pose
+Saddle pose
+Caterpillar pose
+Snail pose
+Shoelace pose
+Melting heart pose
+Dangling pose
+Cat pulling its tail
+Toe squat yin
+Ankle stretch
+Half butterfly
+Dragonfly straddle
+Half saddle
+Half shoelace
+Twisted roots
+Stirrup pose
+Supported fish
+Waterfall pose
+Wall straddle
+Twisted pigeon
+One legged crow
+One legged crane
+Baby grasshopper
+Rockstar pose
+Wild child
+Three legged plank
+Knee to nose
+Knee to elbow plank
+Dolphin push up
+Side forearm plank
+Knees chest chin pose
+Low cobra
+High cobra
+Full cobra
+Twisted cobra
+Puppy dog twist
+Bear pose
+Crouching tiger
+Tiger curl
+Unicorn pose
+Hunting dog
+Fire hydrant
+Donkey kick
+Cow face arms
+Eagle arms
+Eagle legs
+Reverse plank one leg
+Staff pose twist
+Seated pigeon
+Seated figure four
+Sundial pose
+Seated angle
+Wide angle
+Three limbed forward bend
+Half hero forward fold
+Toes pose
+Broken toe pose
+Half camel twist
+Kneeling crescent
+Crescent warrior
+Low crescent
+Lizard lunge
+Dragon lunge
+Open lunge twist
+Cossack squat
+Half squat
+Victory squat
+Sumo squat
+Lightning bolt pose
+Chair pose on toes
+Extended mountain
+Upward tree
+Ragdoll forward fold
+Big toe forward bend
+Hand under foot pose
+Runner's pyramid
+Reverse triangle
+Reverse side angle
+Retreating warrior
+Baby dancer
+Standing knee to chest
+Standing wind release
+Stork
+Crane balance
+Candy cane pose
+Balancing half moon
+Shiva squat
+Shiva twist
+Warrior three with eagle arms
+Standing compass
+Candle pose
+Headstand tripod
+Crown pose
+Little bridge
+Supported bridge pose
+Forearm wheel
+One arm wheel
+Upward lotus
+Bound lotus pose
+Lotus in headstand
+Embryo in womb
+Swing pose
+Shoulder press
+Arm pressure pose
+Elephant trunk
+Eight crooked limbs
+Sage Galava's pose
+Sage Marichi's pose
+Sage Vasistha's pose
+Sage Visvamitra's pose
+Sage Kasyapa's pose
+Kapinjala's pose
+One handed peacock
+Side bow
+Upward bow pose
+Half frog pose
+Sleeping frog
+Reverse corpse pose|advasana
+Constructive rest
+Reclined cobbler
+Tailor pose
+Easy seat
+Burmese pose
+Prosperous pose
+Seated meditation
+Meditation pose
+Easy pose twist
+Seated mountain
+Chair yoga cat cow
+Chair pigeon
+Chair warrior
+Chair eagle
+Seated eagle
+Wall dog
+Wall plank
+Wall chair
+L shape handstand
+Handstand split
+Scorpion handstand
+Chest stand
+Formidable face pose
+Shoulder balance
+Sideways shoulder stand
+Needle pose
+Standing needle
+Eye of needle
+Reclined cow face
+Reclined eagle
+Reclined tree
+Reclined mountain
+Reclined half lotus
+Reclined big toe
+Reclined leg stretch
+Reclined spinal twist
+Revolved abdomen pose
+Half belly twist
+Supine star
+Pentacle pose
+Supine crescent
+Side lying pose
+Side lying savasana
+Prone savasana
+Face down corpse
+Infant pose
+Thread needle
+Mouse pose
+Box pose
+Tiger pose|vyaghrasana
+Cat stretch
+Cat tail pull
+Camel prep
+Gate latch
+Half circle pose
+Side plank tree
+Side plank with leg lift
+Baby wild thing
+Knee down side plank
+Kickstand side plank
+Scissor legs side crow
+Twisted crow
+Flying man
+Flying crow pose
+Hummingbird pose
+Grasshopper pose
+Peacock feather
+Naginyasana
+Seated wide leg forward fold
+Sleeping turtle
+Yoga nidra pose
+Yogi's sleep
+Foot behind head pose
+Both feet behind head
+Reclining leg behind head
+Standing leg behind head
+Skanda's pose
+Durvasa's pose
+Richika's pose
+Bhairava's pose
+Chakora pose
+Om pose
+Womb pose
+Knot pose
+Root lock pose
+Curlew pose
+Partridge pose
+Dove pose
+Peacock pose in lotus
+Upward rooster
+Side rooster
+Wounded peacock
+Locust scorpion
+Chin balance
+Ganda bherunda
+Upward staff
+Inverted staff pose
+Two legged inverted staff
+Upward facing intense stretch
+Intense west stretch
+Intense east stretch
+Both big toes pose
+Balancing bear
+Joyful baby
+Blissful baby
+Rock and roll
+Rolling like a ball
+Supine twist with eagle legs
+Knee down twist
+Two knee twist
+Bridge lifts
+Pelvic tilt
+Half bridge
+Rolling bridge
+Shoulder bridge
+Hindu push up|dand
+Hindu squat|baithak
+Eye yoga
+Neck rolls
+Shoulder rolls
+Wrist circles
+Ankle circles
+Hip circles
+Barrel rolls
+Sufi grind|sufi circles
+Spinal flex
+Ego eradicator
+Frog pose kundalini
+Stretch pose
+Sat kriya
+Breath of fire pose
+Bear grip
+Camel ride
+Life nerve stretch
+Triangle pose kundalini
+Bundle roll
+Guru pranam
+Baby pose
+Celibate pose
+Crow pose kundalini
+Chair pose kundalini
+Bowing pose
+Yoga mudrasana
+Maha mudra
+Viparita karani mudra
+Ashwini mudra
+Tadagi mudra|pond pose
+Shanmukhi mudra
+Anjali mudra
+Jnana mudra
+Mula bandha
+Uddiyana bandha
+Jalandhara bandha
+Nauli
+Agnisara
+Kapalabhati
+Tratak
+Pranayama seat
+Alternate nostril breathing
+Downward dog split
+Downward dog twist
+One legged dolphin
+Upward facing plank
+Warrior one pose
+Warrior two pose
+Warrior three pose
+Mountain pose with arms overhead
+Chair pose twist
+Chair with prayer hands
+Half lotus tree pose
+King dancer pose
+Standing crescent
+Low lunge with backbend
+Standing fold
+Seated fold
+Wide leg fold
+Straddle fold
+Butterfly fold
+Cobbler pose
+Canoe pose
+Half boat pose
+V sit
+Superman
+Savasana pose
+Fallen angel pose
+Devotional pose
+Prayer squat
+Yogi toe lock
+Puppy heart opener
+Wall heart opener
+Supported backbend
+Bolster backbend
+Bolster twist
+Restorative twist
+Restorative bridge
+Restorative butterfly
+Restorative savasana
+Supported forward fold
+Supported pigeon
+Supported legs up the wall
+Supported side lying
+Goddess pose reclined
+Basic relaxation pose
+Elevated legs pose
+Side lying stretch
+Supported heart bench
+Chair savasana
+Chair forward fold
+Chair cat cow
+Chair mountain
+Chair sun salutation
+Chair downward dog
+Chair triangle
+Chair side angle
+Chair tree
+Chair camel
+Chair cobra
+Seated tadasana
+Seated crescent moon
+Seated figure four stretch
+Seated neck stretch
+Desk downward dog
+Wall downward dog
+Wall forward fold
+Wall warrior three
+Wall half moon
+Wall triangle
+Wall tree
+Wall handstand
+Wall headstand
+Wall splits
+Wall butterfly
+Wall bridge
+Wall squat
+Wall pigeon
+Wall camel
+Wall cobra
+Partner boat
+Partner tree
+Partner forward fold
+Partner twist
+Double downward dog
+Double plank
+Double tree
+Flying warrior acro
+Front bird
+Back bird
+Throne pose
+Folded leaf
+High flying whale
+Star acro
+Shoulder stand acro
+Foot to hand
+Front plank acro
+Bow acro
+Reverse throne
+Side star
+Aerial lotus
+Aerial pigeon
+Aerial star
+Aerial warrior
+Inverted bow aerial
+Hammock savasana|floating savasana
+Cocoon pose
+Aerial plank
+Aerial monkey
+Bat pose
+Womb pose aerial
+Sun salutation C
+Classical sun salutation
+Half sun salutation
+Moon salutation flow
+Dancing warrior
+Warrior flow
+Vinyasa flow
+Cat cow flow
+Cobra flow
+Mandala flow
+Five Tibetans|five tibetan rites
+Tibetan rite one
+Spinning rite
+Leg raise rite
+Kneeling backbend rite
+Tabletop rite
+Two dogs rite
+Joint freeing series|pawanmuktasana series
+Shakti bandha
+Chopping wood pose|kashtha takshanasana
+Rowing the boat pose|nauka sanchalanasana
+Churning the mill pose|chakki chalanasana
+Pulling the rope pose|rajju karshanasana
+Crow walking|kawa chalasana
+Namaskarasana
+Udarakarshanasana|abdominal stretch pose
+Tiryaka tadasana
+Kati chakrasana
+Tiryaka bhujangasana|twisting cobra
+Shashank bhujangasana|striking cobra
+Ushtrasana
+Sarpasana
+Ardha shalabhasana
+Saral dhanurasana|easy bow
+Kandharasana|shoulder pose
+Gupta padmasana|hidden lotus
+Garbhasana
+Tolangulasana|weighing scale pose
+Hamsasana|swan pose hatha
+Santolanasana|balancing pose
+Vashishthasana
+Pada angushthasana
+Baka dhyanasana
+Eka pada pranamasana
+Natavarasana|lord krishna pose
+Eka padasana
+Merudandasana|spinal column pose
+Bhu namanasana|spinal twist prostration pose
+Parivritti janu sirshasana
+Moordhasana|crown based pose
+Salamba sirshasana
+Oordhwa padmasana
+Druta halasana|dynamic plough
+Ardha padma halasana
+Vipareeta karani asana
+Brahmacharyasana|celibates pose
+Poorna bhujangasana
+Poorna shalabhasana
+Poorna dhanurasana
+Dhanurakarshanasana|archers pose hatha
+Vrishchikasana
+Moolabandhasana
+Gorakshasana|yogi gorakhnaths pose
+Koormasana
+Dwi hasta bhujasana|two hands and arms pose
+Eka pada sirasana
+Dwi pada sirasana
+Dwi pada kandharasana
+Padma parvatasana|lotus mountain
+Kashyapasana
+Vishwamitrasana
+Simhagarjanasana
+Veerasana
+Marjari asana
+Naman pranamasana|prostration pose
+Ashwa sanchalanasana
+Hasta utthanasana
+Parvatasana|mountain pose hatha
+Ananda madirasana|intoxicating bliss pose
+Padadhirasana|breath balancing pose
+Bhadrasana|gracious pose
+Utthita lolasana|swinging while standing
+Dwikonasana|double angle pose
 
 [drop]
 # The second name of a pose that is already an answer (see the top of this file and the first block of [add]).

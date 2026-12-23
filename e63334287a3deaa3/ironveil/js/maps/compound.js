@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 8 (the last, and the winter one): The Radio Mast. 22 December 1944, a signals compound in the
+/* WWII: Frontline, mission 8 (the last, and the winter one): The Radio Mast. 22 December 1944, a signals compound in the
    Ardennes woods (until December 2026 this was mission 2, in Normandy three hours after Night Drop). A wire fence around huts, a concrete bunker with the transmitter, a 32 m lattice mast and a generator shed,
    watched by a sweeping searchlight on a wooden tower. Three ways in: the guarded main gate (south), a drainage
    ditch under the west fence, and a collapsed stretch of fence behind the generator (east).
@@ -113,7 +113,7 @@
 
       L.targets = [
         { id: 'R', label: 'Radio', kind: 'radio', x: -20.15, z: -27, my: 2.2, light: bk.light, reach: 2.8, cp: { x: -13.2, z: -27, yaw: -1.57 } },      // inside the bunker, facing its door
-        { id: 'M', label: 'Mast', kind: 'mast', x: 8, z: -20, fallDir: 0.6, reach: 2.9, cp: { x: -6.5, z: -21, yaw: 3.14 } },      // on the trench floor, facing the way out
+        { id: 'M', label: 'Mast', kind: 'mast', later: () => !MO.level.targets[0].destroyed, x: 8, z: -20, fallDir: 0.6, reach: 2.9, cp: { x: -6.5, z: -21, yaw: 3.14 } },      // on the trench floor, facing the way out
         { id: 'G', label: 'Power', kind: 'generator', x: 24.5, z: -28.2, optional: true, cp: { x: 18, z: -20, yaw: 2.5 } }
       ];
       L.spawn = { x: -46, z: 70, yaw: -0.5 };

@@ -85,6 +85,15 @@ kickers offenbach
 # None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
+# More short names and full names fans type
+bayern munich|fc bayern|fc bayern munich|fc bayern munchen|bayern munchen
+borussia dortmund|bvb|bvb 09|dortmund
+eintracht frankfurt|frankfurt|sge
+borussia monchengladbach|gladbach|monchengladbach|vfl borussia monchengladbach
+schalke|schalke 04|fc schalke 04
+st pauli|fc st pauli
+arminia bielefeld|bielefeld|dsc arminia bielefeld
+hansa rostock|rostock|fc hansa rostock
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 #

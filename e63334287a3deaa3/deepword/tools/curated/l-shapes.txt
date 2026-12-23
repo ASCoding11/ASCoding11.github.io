@@ -349,6 +349,924 @@ Spherinder
 Cubinder
 Polytope
 Polychoron|4-polytope|4 polytope
+Undecagon
+Enneagon
+Tetragon
+Trapezium
+Oblong
+Maltese cross
+Celtic cross
+Latin cross
+Check mark|checkmark|tick
+Ring
+Doughnut|donut
+Lozenge
+Rhomb
+Rectangular prism
+Parallelepiped
+Rhombohedron
+Triangular pyramid
+Octagonal pyramid
+Heptagonal pyramid
+Decagonal pyramid
+Square bipyramid
+Octagonal bipyramid
+Heptagonal bipyramid
+Triangular antiprism
+Oblique cylinder
+Oblique cone
+Right circular cone
+Elliptic cone
+Elliptic cylinder
+Right circular cylinder
+Truncated square pyramid
+Pentagonal frustum
+Star of Lakshmi
+Rub el Hizb
+Seal of Solomon
+Nautical star
+Compass rose
+Pentacle
+Triacontahenagon
+Triacontatrigon
+Triacontapentagon
+Triacontaheptagon
+Triacontaoctagon
+Triacontaenneagon
+Tetracontahenagon
+Tetracontatrigon
+Tetracontatetragon
+Tetracontapentagon
+Pentacontadigon
+Dihectogon
+Trihectogon
+Ogee
+Ogive
+Lancet arch
+Leaf shape
+Petal
+Kidney shape
+Bean shape
+Fleur de lis
+Three quarter circle
+Square wave
+Sawtooth wave
+Triangle wave
+Lemniscate of Gerono
+Kampyle of Eudoxus
+Quadratrix
+Devil's curve|devils curve
+Bullet nose curve
+Cochleoid
+Trident curve
+Serpentine curve
+Fermat's spiral|fermats spiral
+Hyperbolic spiral
+Lituus
+Spiral of Theodorus
+Loxodrome
+Rhumb line
+Butterfly curve
+Heart curve
+Superformula
+Elliptic paraboloid
+Hyperboloid of one sheet
+Hyperboloid of two sheets
+Torus knot
+Figure eight knot
+Unknot
+Hopf link
+Solomon's knot|solomons knot
+Celtic knot
+Gosper curve
+T square fractal
+H tree
+Cesaro fractal
+Minkowski sausage
+Sierpinski arrowhead curve
+Moore curve
+Z order curve
+Hyperoctahedron
+Duoprism
+Clifford torus
+Hexeract
+Hepteract
+Octeract
+Equiangular triangle
+Golden gnomon
+Dart
+Root 2 rectangle
+Monomino
+T tetromino
+L tetromino
+S tetromino
+Z tetromino
+I tetromino
+O tetromino
+J tetromino
+Triamond
+Tetriamond
+Pentiamond
+Hexiamond
+Moniamond
+Dihex
+Trihex
+Tricube
+Tetracube
+Pentacube
+Soma cube
+Compound of five tetrahedra
+Compound of ten tetrahedra
+Compound of five cubes
+Compound of five octahedra
+Compound of three cubes
+Compound of cube and octahedron
+Compound of dodecahedron and icosahedron
+Echidnahedron
+Medial rhombic triacontahedron
+Great rhombic triacontahedron
+Medial deltoidal hexecontahedron
+Great deltoidal hexecontahedron
+Small hexagonal hexecontahedron
+Great pentagonal hexecontahedron
+Medial pentagonal hexecontahedron
+Small rhombidodecacron
+Great rhombidodecacron
+Medial disdyakis triacontahedron
+Great disdyakis triacontahedron
+Small hexacronic icositetrahedron
+Great hexacronic icositetrahedron
+Small rhombihexacron
+Great triakis octahedron
+Great triakis icosahedron
+Great pentakis dodecahedron
+Small stellapentakis dodecahedron
+Great stellapentakis dodecahedron
+Tetrahemihexacron
+Octahemioctacron
+Hexahemioctacron
+Small icosihemidodecacron
+Great icosihemidodecacron
+Small dodecahemicosacron
+Great dodecahemicosacron
+Small dodecahemidodecacron
+Great dodecahemidodecacron
+Medial icosacronic hexecontahedron
+Great icosacronic hexecontahedron
+Small icosacronic hexecontahedron
+Small dodecacronic hexecontahedron
+Great dodecacronic hexecontahedron
+Medial hexagonal hexecontahedron
+Small ditrigonal dodecacronic hexecontahedron
+Great ditrigonal dodecacronic hexecontahedron
+Medial triambic icosahedron
+Great dirhombicosidodecacron
+Great pentagrammic hexecontahedron
+Medial inverted pentagonal hexecontahedron
+Great inverted pentagonal hexecontahedron
+Great dodecicosacron
+Small dodecicosacron
+Great deltoidal icositetrahedron
+Great disdyakis dodecahedron
+Truncated rhombic dodecahedron
+Chamfered octahedron
+Chamfered tetrahedron
+Truncated rhombic triacontahedron
+Snub tetrahedron
+Hexakis octahedron
+Hexakis icosahedron
+Tetartoid
+Dyakis dodecahedron
+Diploid
+Schwarz P surface
+Scherk surface
+Hemicube
+Semi ellipse
+Quarter ellipse
+Curved line
+Equilateral pentagon
+Regular pentagon
+Regular hexagon
+Regular octagon
+Regular heptagon
+Regular nonagon
+Regular decagon
+Regular dodecagon
+Regular hendecagon
+Regular icosagon
+Regular tetrahedron
+Regular icosahedron
+Regular cube|regular hexahedron
+Irregular polygon
+Irregular pentagon
+Irregular hexagon
+Irregular quadrilateral
+Concave quadrilateral
+Convex quadrilateral
+Concave hexagon
+Concave pentagon
+Self-intersecting polygon
+Star pentagon
+Star hexagon
+Eight-pointed star|eight pointed star
+Twelve-pointed star
+Three-pointed star
+Star of Bethlehem
+Moravian star
+Shooting star
+Full moon
+Snowflake
+Oval ring
+Hoop
+Wheel
+Cog|gear
+Hexagonal tile
+Honeycomb
+Major sector
+Minor sector
+Eighth circle
+Three-quarter ring
+Semi-annulus|half ring
+Bean
+Oblique prism
+Right prism
+Square pyramid frustum
+Cone frustum
+Ellipsoidal cap
+Spherical shell
+Hollow sphere
+Elliptical cylinder
+Parabolic cylinder
+Elliptic hyperboloid
+Lemon shape
+Rugby ball shape
+Cigar shape
+Spindle
+crescent|Crescent shape
+arc|Arc shape
+U-turn arrow
+Double arrow
+Curved arrow
+Circular arrow
+Block arrow
+Minus sign
+Multiplication sign
+Equals sign
+Hashtag shape
+Asterisk
+Ampersand
+Peace sign
+Ankh
+Cross pattée|cross pattee
+Tau cross
+Patriarchal cross
+Papal cross
+Orthodox cross
+Ankh cross
+Jerusalem cross
+Cross of Lorraine
+Endless knot
+Cinquefoil knot
+Pretzel shape
+Broken heart
+Diamond suit
+Club suit
+Spade suit
+Heart suit
+Crown
+Teardrop gem
+Marquise
+Trillion
+Baguette cut
+Emerald cut
+Princess cut
+Brilliant cut
+Pear cut
+Cushion cut
+Rose cut
+Hexagram star
+Unicursal hexagram
+Nonagram
+Star of Lakshmi star
+Flower of life
+Seed of life
+Metatrons cube
+Sri Yantra
+Mandala
+Labyrinth
+Maze
+spiral|Spiral shape
+Double spiral
+Involute of a circle
+Ellipse arc
+Parabolic arc
+Conic section
+Cubic curve
+Cosine wave
+Spline
+Bezier curve
+Polyline
+Zig-zag line
+Dotted line
+Dashed line
+Scribble
+Blob
+Freeform shape|freeform
+Organic shape
+Abstract shape
+Two-dimensional shape|2d shape
+Three-dimensional shape|3d shape
+Solid shape
+Polyform
+Polystick
+Polyking
+Polyplet
+Pentahex
+Hexahex
+Tetrahex
+Heptiamond
+Octiamond
+Heptacube
+Octacube
+Tesseract cube
+Hyperprism
+Hyperpyramid
+Hypercone
+Tiger torus
+Ditorus
+Hyperbolic plane
+Dini surface
+Klein quartic
+Projective plane
+torus|Torus shape
+Triple torus
+Pretzel surface
+Annular ring
+Spherical triangle
+Spherical square
+Spherical polygon
+Hyperbolic triangle
+Ideal triangle
+Curve of constant width
+Body of constant width
+Rounded triangle
+Rounded hexagon
+Rounded star
+squircle|Squircle shape
+Superellipsoid
+Supershape
+Vesica
+Ichthys|fish symbol
+Triple spiral
+Tomoe
+Mitsudomoe
+Hamsa
+Eye of Horus
+Ouroboros
+Pentagram star
+Heartagram
+Tetractys
+Spectre tile
+Truchet tile
+Escher tessellation
+Tessellation
+Rhombille
+Chevron pattern
+Pinwheel
+Pinwheel tiling
+Windmill shape
+Propeller shape
+Fan shape
+Shell shape
+Scallop
+Scalloped edge
+Ogee arch
+Horseshoe arch
+Pointed arch
+Round arch
+Tudor arch
+Gothic arch
+Keel arch
+Trefoil arch
+Parabolic arch
+Catenary arch
+Onion dome
+Cupola dome
+Hemispherical dome
+Pyramidal roof
+Triangular gable
+Staircase shape|step shape
+Ladder shape
+Grid
+Lattice
+Spiderweb shape|spider web
+Starfish shape
+Butterfly shape
+Bird shape
+Fish shape
+Leaf
+Tree shape
+Mountain shape
+House shape
+Bell shape
+Bowl shape
+Cup shape
+Funnel
+Bottle shape
+Vase shape
+Pear shape
+Apple shape
+Banana shape
+Kidney
+Dumbbell shape
+Bone shape
+Key shape
+Lock shape
+Badge shape
+Banner shape
+Ribbon shape
+Bow
+Flag shape
+Pennant
+Triangular pennant
+Swallowtail
+Pointer
+Cursor shape
+Label shape
+Tag shape
+Ticket shape
+Frame
+Square frame
+Picture frame shape
+Octagon stop sign
+Yield sign
+Triangle warning sign
+Road sign diamond
+Bullseye
+Target
+Concentric circles
+Venn diagram
+Olympic rings
+Interlocking rings
+Chain link
+Braid
+Rope
+Helix spring
+Solenoid shape
+Conical spiral
+Conical helix
+Spherical spiral
+Toroidal helix
+Slinky shape
+Diadem
+Star burst
+Explosion shape
+Splat
+Splash
+Paint splatter shape
+Flame
+Fire shape
+Water drop
+Bubble
+Circle dot
+Crescent star
+Star and crescent
+Half square
+Half oval
+Half star
+Half heart
+Right isosceles triangle
+Obtuse isosceles triangle
+Acute isosceles triangle
+Obtuse scalene triangle
+Acute scalene triangle
+Right scalene triangle
+Degenerate triangle
+Golden ratio triangle
+Sublime triangle
+45 45 90 triangle
+reuleaux triangle|Reuleaux shape
+Right trapezium
+Isosceles trapezium
+Scalene trapezoid
+Acute trapezoid
+Obtuse trapezoid
+Oblique parallelogram
+Rectangle with rounded corners
+Long rectangle
+golden rectangle|Golden rectangle shape
+A4 rectangle
+Square with rounded corners
+Diamond square
+Tilted square
+Oblique square
+Trapezoidal prism
+Right rectangular prism
+Block
+disk|Disk shape
+Coin shape
+Wafer shape
+Plate shape
+pyramid|Pyramid shape
+Tent shape
+triangular prism|Triangular prism shape|toblerone shape
+Pentagonal dodecahedron
+Tetragonal bipyramid
+Rhombic prism
+cuboid|Cuboid shape
+Cube octahedron
+Chamfered icosahedron
+Snub octahedron
+Snub icosahedron
+truncated octahedron|Truncated octahedron shape|permutohedron
+Bitruncated cube
+Rhombitruncated cuboctahedron
+Great rhombicuboctahedron
+Small rhombicuboctahedron
+Great rhombicosidodecahedron
+Small rhombicosidodecahedron
+pentagonal icositetrahedron|Pentagonal icositetrahedron solid
+Truncated tetrakis cube
+Elongated octahedron
+Elongated square dipyramid
+hexagonal prism|Hexagonal prism shape
+octagonal prism|Octagonal prism shape
+Nonagonal prism
+Nonagonal pyramid
+Hendecagonal pyramid
+Dodecagonal pyramid
+Dodecagonal antiprism
+Enneagonal antiprism
+Nonagonal antiprism
+pentagonal antiprism|Pentagonal antiprism solid
+Square trapezohedron
+Octagonal trapezohedron
+Decagonal trapezohedron
+square antiprism|Square antiprism solid
+Triangular trapezohedron
+Rhombic hexahedron
+Golden rhombohedron
+Acute golden rhombohedron
+Obtuse golden rhombohedron
+Hexagonal bifrustum
+Square bifrustum
+Pentagonal bifrustum
+Triangular frustum
+Hexagonal frustum
+Truncated hexagonal pyramid
+Truncated triangular pyramid
+Cuboctahedral shape
+Disphenoid tetrahedron
+Trirectangular tetrahedron
+Orthoscheme
+Isosceles tetrahedron
+Heronian tetrahedron
+Hill tetrahedron
+Schläfli orthoscheme|schlafli orthoscheme
+Goursat tetrahedron
+Trihedron
+Polyhedral cone
+Spherical cone
+Hemiellipsoid
+Paraboloid of revolution
+Torus of revolution
+Surface of revolution
+Solid of revolution
+ellipse|Ellipse shape
+circle|Circle shape
+square|Square shape
+triangle|Triangle shape
+rectangle|Rectangle shape
+oval|Oval shape
+pentagon|Pentagon shape
+hexagon|Hexagon shape
+octagon|Octagon shape
+kite|Kite shape
+trapezoid|Trapezoid shape
+sphere|Sphere shape
+pyramid|Pyramid solid
+prism|Prism solid
+bipyramid|Bipyramid solid
+Lozenge|Lozenge shape
+rhombus|Rhombus shape
+parallelogram|Parallelogram shape
+Circle sector
+Ellipse sector
+Elliptical arc
+Elliptical segment
+Parabolic segment
+Hyperbolic sector
+lune|Lune shape
+crescent|Moon shape
+Waxing crescent
+Gibbous
+Sickle shape
+Scimitar shape
+Comma shape
+Paisley
+Boteh
+quatrefoil|Quatrefoil shape
+trefoil|Trefoil shape
+Sexfoil
+Octofoil
+Multifoil
+Rose window
+Roundel
+Medallion
+Fleur-de-lys|fleur de lys
+Cross moline
+Cross fleury
+Cross crosslet
+Cross potent
+Cross bottony
+Cross fitchy
+Calvary cross
+Byzantine cross
+Coptic cross
+Armenian cross
+Cross of St Peter|inverted cross
+Chi Rho
+Triquetra knot
+Valknut
+Awen
+Om symbol
+Dharma wheel
+Lotus shape
+Khanda
+Crescent and star
+Nine-pointed star
+Bahai star
+Rub el Hizb star
+Khatim
+Girih tiles
+Meander|greek key
+Fret pattern
+Spirograph
+Limaçon trisectrix
+Trisectrix
+Strophoid
+Right strophoid
+Ophiuride
+Kappa curve
+Deltoid curve
+Tricuspoid
+Ranunculoid
+Freeth's nephroid|freeths nephroid
+Cayley's sextic|cayleys sextic
+Watt's curve|watts curve
+Bean curve
+Dumbbell curve
+Bow curve
+Teardrop curve
+Piriform curve
+Cassinian oval
+Lemniscate of Booth
+Hippopede of Proclus
+Spiric section
+Cruciform curve
+Pear-shaped quartic
+Durer's folium|durers folium
+Trifolium
+Quadrifolium
+Bifolium
+Maltese cross curve
+Talbot's curve|talbots curve
+Atriphtaloid
+Besace
+Cubical parabola
+Semicubical parabola
+Neile's parabola|neiles parabola
+Tschirnhausen cubic
+Conchoid of de Sluze
+Folium
+Trident of Newton
+Galileo's spiral|galileos spiral
+Poinsot's spirals|poinsot spiral
+Doppler spiral
+Nielsen spiral
+Polygonal spiral
+Square spiral
+Ulam spiral
+Pythagorean spiral
+Baravelle spiral
+Curlicue
+Fractal curve
+Space-filling curve|space filling curve
+Sierpinski curve
+Twindragon
+Terdragon
+Lévy dragon|levy dragon
+Quadratic Koch curve
+Peano-Gosper curve
+Gosper island|flowsnake
+Fibonacci word fractal
+Pentaflake
+Hexaflake
+Sierpinski pentagon
+Sierpinski hexagon
+Jerusalem cube
+Mosely snowflake
+Cantor cube
+Takagi curve|blancmange curve
+Burning ship fractal
+Newton fractal
+Lyapunov fractal
+Buddhabrot
+Mandelbox
+Quaternion julia set
+Romanesco shape
+Spiral galaxy shape
+Crescent lune
+arbelos|Arbelos shape
+Twin circles
+Pappus chain
+Steiner chain
+Ford circles
+Malfatti circles
+Nine-point circle|nine point circle
+Incircle
+Circumcircle
+Excircle
+Inscribed circle
+Inscribed square
+Inscribed triangle
+Circumscribed circle
+Circumscribed polygon
+Inscribed polygon
+Pedal curve
+Evolute
+Tautochrone
+Elastica
+Euler elastica
+Catenary curve
+Chainette
+Velaria
+Syntractrix
+Pursuit curve
+Kepler orbit|elliptical orbit
+Hyperbolic orbit
+Parabolic trajectory
+Bell-shaped curve
+Logistic curve|s curve
+Sigmoid
+Exponential curve
+Logarithmic curve
+Square root curve
+Cubic parabola
+Quartic curve
+Quintic curve
+Sextic curve
+Plane curve
+Space curve
+Closed curve
+Open curve
+Simple closed curve|jordan curve
+Convex curve
+Spiral curve
+Twisted cubic
+Viviani's curve|vivianis curve
+Seiffert's spiral|seifferts spiral
+Clelia
+Baseball curve|tennis ball curve
+Slinky curve
+Spherical helix
+Crescent curve
+F pentomino
+I pentomino
+L pentomino
+N pentomino
+P pentomino
+T pentomino
+U pentomino
+V pentomino
+W pentomino
+X pentomino
+Y pentomino
+Z pentomino
+A shape
+C shape
+E shape
+H shape
+O shape
+S shape
+Z shape
+Y shape
+W shape
+M shape
+N shape
+Rectified 5-cell|rectified 5 cell
+Truncated 5-cell|truncated 5 cell
+Runcinated 5-cell|runcinated 5 cell
+Rectified tesseract
+Truncated tesseract
+Bitruncated tesseract
+Cantellated tesseract
+Runcinated tesseract
+Omnitruncated tesseract
+Rectified 24-cell|rectified 24 cell
+Truncated 24-cell|truncated 24 cell
+Snub 24-cell|snub 24 cell
+Rectified 120-cell|rectified 120 cell
+Truncated 120-cell|truncated 120 cell
+Rectified 600-cell|rectified 600 cell
+Truncated 600-cell|truncated 600 cell
+Grand antiprism
+Demitesseract
+5-demicube|5 demicube
+5-orthoplex|5 orthoplex|pentacross
+5-simplex|5 simplex|hexateron
+6-simplex|6 simplex
+6-orthoplex|6 orthoplex
+Gosset polytope
+3-3 duoprism|3 3 duoprism
+4-4 duoprism
+Cubic honeycomb
+Tetrahedral-octahedral honeycomb|tetrahedral octahedral honeycomb
+Bitruncated cubic honeycomb
+Hexagonal tiling
+Square tiling
+Triangular tiling
+Trihexagonal tiling
+Snub square tiling
+Snub hexagonal tiling
+Truncated square tiling
+Truncated hexagonal tiling
+Rhombitrihexagonal tiling
+Truncated trihexagonal tiling
+Elongated triangular tiling
+Cairo pentagonal tiling
+Weaire-Phelan structure|weaire phelan structure
+Cyclic pentagon
+Cyclic hexagon
+Equilateral hexagon
+Equiangular hexagon
+equilateral triangle|Equilateral triangle shape
+Brahmagupta quadrilateral
+Brahmagupta triangle
+Morley triangle
+Napoleon triangle
+Intouch triangle|contact triangle
+Excentral triangle
+Anticomplementary triangle
+Steiner inellipse
+Mandart inellipse
+Brocard inellipse
+Steiner circumellipse
+Kiepert hyperbola
+Feuerbach hyperbola
+Rectangular hyperbola
+Unit circle
+Unit sphere
+Unit disk
+Great circle
+Osculating circle
+Apollonian circles
+Rectilinear polygon|orthogonal polygon
+Lattice polygon
+Empty polygon
+Isothetic polygon
+Equable shape
+Pick polygon
+Golden spiral rectangle
+Silver ratio triangle
+Plastic number shape
+Triangular number shape
+Hexagonal number shape
+Pentagonal number shape
+Square annulus
+Square ring
+Triangular ring
+Hexagonal ring
+Star polygon pentagram
+Regular star polygon
+Compound polygon
+Star figure
+Polygram
+Hexagonal star
+Rhombic star
+Tetrakis square tiling
+Kisrhombille tiling
+Deltoidal trihexagonal tiling
+Floret pentagonal tiling
+Prismatic pentagonal tiling
+Rhombitetrapentagonal tiling
+Order-7 triangular tiling|order 7 triangular tiling
+Heptagonal tiling
+Octagonal tiling
+Truncated heptagonal tiling
+Infinite-order triangular tiling
+Apeirogonal tiling
+Ammann-Beenker tiling|ammann beenker tiling
+Socolar tiling
+Rep-tile|reptile tiling
+Sphinx tiling
+Hilbert cube
+Moore cube
+snub disphenoid|Snub disphenoid solid
+triangular orthobicupola|Triangular orthobicupola solid
+Truncated square antiprism
+snub square antiprism|Snub square antiprism solid
+pentagonal orthobirotunda|Pentagonal orthobirotunda solid
 
 [drop]
 # Not shapes: a map grid system, 3D-modelling terms, labels for the whole subject, a graph-paper idea, a

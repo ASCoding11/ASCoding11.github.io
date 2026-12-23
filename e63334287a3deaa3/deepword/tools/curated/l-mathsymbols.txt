@@ -127,6 +127,329 @@ element of
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+brace|braces
+plus sign
+minus sign
+multiplication sign|times sign
+division sign|obelus
+equals sign|equal sign
+percent sign|percentage sign
+radical sign|radical
+vinculum
+solidus|slash
+forward slash
+fraction slash
+infinity sign|lemniscate
+not equal to
+approximately|approx
+tilde
+asymptotic
+equivalent
+equivalence
+congruent to
+congruence
+similar to
+not congruent
+not similar
+less than sign
+greater than sign
+not less than
+not greater than
+less than or similar to
+greater than or similar to
+precedes
+succeeds
+proportional
+varies as
+degree sign|degrees
+degrees celsius
+degrees fahrenheit
+gradians
+pi symbol
+tau symbol
+euler's number|eulers number
+golden ratio|phi symbol
+imaginary unit
+infinity symbol
+plus minus sign
+minus plus sign
+sum|summation|sigma notation|summation sign
+product|product sign|pi notation
+coproduct
+integral sign
+triple integral
+surface integral
+volume integral
+line integral
+closed integral
+partial
+del|del operator
+gradient
+divergence
+curl
+dot product
+cross product
+tensor product
+direct sum
+wedge product
+exterior product
+inner product
+outer product
+hadamard product
+convolution
+asterisk operator
+center dot|middle dot|interpunct
+ring operator
+function composition
+square root sign
+fourth root
+radical index
+exponent
+superscript
+logarithm
+natural log
+log base
+antilog
+exponential
+e to the x
+sine
+cosine
+tangent
+secant
+cosecant
+cotangent
+arcsine
+arccosine
+arctangent
+inverse sine
+inverse cosine
+inverse tangent
+sin inverse
+hyperbolic sine
+hyperbolic cosine
+hyperbolic tangent
+sech
+csch
+coth
+arsinh
+arcosh
+artanh
+versine
+haversine
+sinc
+signum|sgn
+sign function
+floor function
+ceiling function
+fractional part
+integer part
+absolute value bars
+modulus
+mod sign
+modulo
+congruent modulo
+divides
+divisibility
+vertical line
+pipe
+double vertical bar|double bar|double vertical bars|double bars
+parallel lines
+parallel sign
+perpendicular sign|up tack
+down tack
+right tack
+left tack
+models
+satisfies
+proves
+entails
+therefore sign
+because sign
+QED|q e d
+halmos|tombstone
+end of proof symbol
+implies arrow|implication
+double arrow
+right arrow
+left arrow
+left right arrow
+maps to
+long right arrow
+up arrow|up arrows
+down arrow
+hook arrow
+two headed arrow
+squiggly arrow
+tends to
+limit sign
+lim sup|limsup|limit superior
+lim inf|liminf|limit inferior
+sup|supremum
+inf|infimum
+argmax
+argmin
+arg
+for all symbol|universal quantifier|turned a
+there exists symbol|existential quantifier|backwards e
+there exists unique
+not exists
+logical and|conjunction
+logical or|disjunction
+logical not|negation
+exclusive or|xor
+nand
+nor
+xnor
+material implication
+biconditional
+iff
+falsum
+verum
+element of symbol|is an element of|epsilon symbol
+contains as member
+not an element
+subset of
+proper subset
+subset or equal|subseteq
+superset of
+proper superset
+not a superset
+union symbol|cup
+intersection symbol|cap
+set minus|set difference
+relative complement
+cartesian product
+disjoint union
+empty set symbol|null set|varnothing
+universal set
+natural numbers|naturals|blackboard n
+whole numbers
+reals|blackboard r
+integers symbol|blackboard z
+rationals|blackboard q
+complex|blackboard c
+quaternions|blackboard h
+aleph null|aleph zero|aleph naught
+aleph one
+beth one
+such that
+colon equals|walrus
+defined equal
+equals by definition
+delta equals
+triangle equals
+hat equals
+dot equals
+nearly equal
+equal tilde
+identity
+not identical
+strictly less than
+strictly greater than
+much greater
+much less
+very much greater
+plus or minus symbol
+mp
+pm
+dagger symbol
+double dagger
+adjoint
+conjugate
+complex conjugate
+double dot
+ddot
+prime symbol|prime mark
+triple prime
+apostrophe
+exclamation mark|exclamation point
+double exclamation
+subfactorial
+primorial
+totient|euler phi|euler's totient
+legendre symbol
+jacobi symbol
+kronecker delta
+dirac delta
+levi civita symbol|levi civita
+christoffel symbol
+del squared
+d'alembert operator|box operator
+commutator
+anticommutator
+poisson bracket
+lie bracket
+tr
+determinant
+ker|kernel
+transpose symbol
+conjugate transpose
+infinity norm
+parentheses|round brackets
+curved brackets
+# (merged into brace)
+unit vector
+i hat
+j hat
+k hat
+arrow over
+blackboard bold
+alpha symbol
+beta symbol
+gamma symbol
+delta symbol
+varepsilon
+theta symbol
+vartheta
+lambda symbol
+mu symbol
+varpi
+rho symbol
+varrho
+sigma symbol
+varsigma
+final sigma
+varphi
+psi symbol
+omega symbol
+capital delta
+capital gamma
+capital theta
+capital lambda
+capital xi
+capital sigma
+capital phi
+capital psi
+capital omega
+big omega
+big theta
+little o
+small o
+order of
+gimel
+daleth
+weierstrass p|weierstrass
+ell|script l
+planck constant
+h bar|hbar|reduced planck constant
+nabla symbol
+partial derivative symbol|curly d|del d
+d by dx|dy by dx|dy dx|dy/dx
+f prime
+f double prime
+convolution star
+per
+caret symbol
+subtraction sign
+addition sign
+division slash
+ratio sign
+colon sign
+proportion sign
+vertical ellipsis
+diagonal ellipsis
+horizontal ellipsis
 # ---- more spellings for answers the list already has
 plus|plus symbol|positive sign|positive|adding sign
 minus|minus symbol|negative sign|negative|dash|hyphen|takeaway sign
@@ -230,7 +553,7 @@ Per ten thousand|permyriad|basis point|per myriad
 Cube root|cube root sign|cube root symbol|third root
 Nth root|fourth root|root index|higher root
 Double factorial|semifactorial
-Up arrow notation|knuth up arrow|knuth's up arrow notation|up arrow|up arrows|tetration arrow
+Up arrow notation|knuth up arrow|knuth's up arrow notation|up arrow|tetration arrow
 Binomial coefficient|n choose k|n choose r|choose|ncr|combination|combinations|n over k
 Permutation sign|npr|permutations|permutation
 Composition|function composition|ring operator|circle operator|small circle|of sign|composed with
@@ -249,12 +572,12 @@ Does not divide|not divides|does not divide sign
 Not parallel|not parallel sign
 Asymptotically equal|asymptotic to|asymptotically equal to|tilde equals
 # ---- brackets and marks above a letter
-Square brackets|square bracket|box brackets|closed interval|interval brackets
+square bracket|square brackets|box brackets|closed interval|interval brackets
 Curly brackets|braces|curly braces|set brackets|brace|curly bracket|squiggly brackets|set braces
-Angle brackets|chevrons|dirac notation|angle bracket|pointy brackets|inner product brackets
+chevrons|dirac notation|angle bracket|pointy brackets|inner product brackets|angle brackets
 Floor|floor function|floor brackets|floor symbol|floor sign|round down brackets
 Ceiling|ceiling function|ceiling brackets|ceiling symbol|ceiling sign|round up brackets
-Norm|double bars|norm bars|double vertical bar|double vertical bars
+Norm|norm bars|double vertical bar
 Overdot|dot above|recurring dot|recurring decimal dot|newton's notation|newtons dot|dot over|repeating dot
 Vector arrow|arrow above|overarrow|vector sign|arrow over|vector symbol
 Underline|underbar|underscore
@@ -328,6 +651,245 @@ Variance|sigma squared|var|variance sign
 Chi squared|chi-squared|chi square|chi squared sign
 Null hypothesis|h0|h nought|h zero|h naught|h sub zero
 Estimate hat|p hat|y hat|hat symbol|estimator hat
+Underbrace
+Overbrace
+Bra
+Ket
+Iverson bracket
+Double square brackets
+Open interval
+Half-open interval|Half open interval
+Interval notation
+Set-builder notation|Set builder notation
+Ordered pair
+Tuple
+Cardinality
+Euler-Mascheroni constant|Euler Mascheroni constant
+Tilde operator
+Corresponds to
+Estimates
+Questioned equal to
+Equiangular to
+Star equals
+Geometrically equivalent
+Approaches the limit
+Geometrically equal to
+Image of
+Ring equal to
+All equal to
+Not equivalent
+Square cap
+Square cup
+Square subset
+Big cup
+Big cap
+N-ary union|Nary union
+N-ary intersection|Nary intersection
+Multiset union
+Top
+Bottom
+Tautology
+Sheffer stroke
+Peirce arrow
+Quine corners
+Diamond operator
+Necessity
+Possibility
+Lambda abstraction
+Converse implication
+Strict implication
+dx
+Lagrange notation
+Differential
+Infinitesimal
+Definite integral
+Indefinite integral
+Evaluation bar
+Div
+Rot
+Jacobian
+Hessian
+Wronskian
+Variation
+Functional derivative
+Material derivative
+Square symbol
+Circle symbol
+Parallelogram symbol
+Ray
+Line symbol
+Vector
+LCM|Lowest common multiple
+Mobius function|Moebius function
+Prime counting function
+Von Mangoldt function
+Riemann zeta function
+Beta function
+Bessel function
+Digamma
+Polygamma
+Error function
+erf
+erfc
+Logarithmic integral
+Exponential integral
+Gudermannian
+Lambert W
+s squared
+Standard deviation
+Correlation coefficient
+r squared
+Cov
+Covariance
+Conditional probability
+Distributed as
+Identity matrix
+Zero matrix
+Inverse
+Rank
+Span
+Dim
+Null space
+Hom
+Aut
+Coker
+Im
+Re
+Adj
+Diag
+Kronecker product
+Algebraic numbers
+Irrational numbers
+Prime numbers
+f
+g
+k
+t
+m
+a
+b
+Kleene star
+Quadruple integral
+Clockwise integral
+Wreath product
+Semidirect product
+Free product
+Smash product
+Bowtie
+Join
+Meet
+Normal subgroup
+Isomorphic
+Homeomorphic
+Homotopic
+Quotient
+Ordinal omega
+Epsilon nought|Epsilon zero
+Continuum
+Aleph two
+Beth two
+Repeating decimal bar
+Unary minus
+Second sign
+Reciprocal
+Negative infinity|Minus infinity
+Positive infinity|Plus infinity
+Implied by
+Long double arrow
+Harpoon
+Injection arrow
+Surjection arrow
+Bijection
+Weak convergence
+Knuth arrow
+Conway chained arrow
+Gamma constant
+Catalan's constant|Catalans constant
+Apery's constant|Aperys constant
+Feigenbaum constant
+Pythagoras' constant|Pythagoras constant
+Silver ratio
+Plastic number
+Archimedes' constant|Archimedes constant
+Equals sign with dot
+Not parallel to
+Increment
+Nabla operator
+Vertical tilde
+Reversed tilde
+Not almost equal to
+Almost equal or equal to
+Triple tilde
+Proportion colon
+Excess
+Homothetic
+Plus sign in circle
+Circled minus
+Circled dot
+Circled slash
+Squared plus
+Squared times
+Squared minus
+Squared dot
+Right normal factor semidirect product
+Left normal factor semidirect product
+Curly logical or
+Curly logical and
+Double subset
+Double superset
+Pitchfork
+Equal and parallel to
+Spherical angle sign
+Right angle with arc
+Script f
+Script h
+Blackboard bold n
+Blackboard bold z
+Blackboard bold q
+Blackboard bold r
+Blackboard bold c
+Dotless i
+Dotless j
+Planck constant over two pi
+Angstrom sign
+Micro sign
+Estimated sign
+Ohm sign
+Mho
+Kelvin sign
+Degree Celsius sign
+Inverted ohm
+Turned f
+Turned g
+Turned sans serif capital y
+Common logarithm
+Binary logarithm|lb
+lg
+Iterated logarithm|log star
+Sum of divisors
+Number of divisors
+Carmichael function
+Dedekind psi function
+Liouville function
+Mertens function
+Pochhammer symbol
+Falling factorial
+Rising factorial
+Multinomial coefficient
+Gaussian binomial coefficient
+Hypergeometric function
+Jacobi theta
+Weierstrass sigma
+Dedekind eta
+Kronecker symbol
+Hilbert symbol
+Soft O
+Theta notation
+Omega notation
+Tetration
+Pentation
+Hyperoperation
+Steinhaus-Moser notation|Steinhaus Moser notation
 
 [drop]
 

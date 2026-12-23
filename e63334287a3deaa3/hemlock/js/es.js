@@ -1,4 +1,4 @@
-/* Hemlock in Spanish (the Back Room's lang.js: see its notes). English → Spanish, in our own words. Loaded in the
+/* Hunger Trials in Spanish (the Back Room's lang.js: see its notes). English → Spanish, in our own words. Loaded in the
    <head> right after lang.js, before the game's own scripts. Fixed page text is switched by lang.js itself; words the
    game puts together (the HUD, messages, the feed, the logbook, the map) go through HK.t() in core.js, which uses this
    list and fills in the {name} parts. Bot names, player names and the game's name stay as they are. Spanish is "tú",
@@ -7,27 +7,28 @@
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // ---------------- menu, lobby, pause, end ----------------
-    'Twelve walk into the forest. One walks out.': 'Doce entran al bosque. Uno sale.',
+    'Find a weapon. Find cover. Be the last one standing.': 'Busca un arma. Busca dónde cubrirte. Sé quien quede en pie.',
     'Your name': 'Tu nombre', 'Contender': 'Contendiente',
     'Play solo against bots': 'Jugar solo contra bots',
     'Play online: room code': 'Jugar en línea: código de sala', 'Join or create': 'Entrar o crear',
     'How to play': 'Cómo se juega', 'Settings': 'Ajustes', 'Language': 'Idioma',
     'Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.':
       'Todos empiezan sobre una piedra alrededor del círculo, con las manos vacías. Las armas y las provisiones están en el centro y por todo el bosque. Gana quien quede en pie. Una hoja solo hiere lo que de verdad atraviesa: apunta tus cortes, sube la guardia cuando venga un golpe (súbela en el último momento y lo desvías) y cuida tu aguante.',
-    'The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack, a gale and a stampede are let loose as the match goes on, and if you stay put too long they come looking for you. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.':
-      'La arena no te deja en paz. A medida que avanza la partida se desatan tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval y una estampida, y si te quedas demasiado tiempo en un sitio, vienen a buscarte. Cada uno se anuncia y aparece en el mapa, y cualquiera puede matarte: el diario explica cómo sobrevivir.',
-    'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
-    'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear', 'Blood': 'Sangre',
+    'The forest is as dangerous as the others in it. Storms, scalding vents, wildfires, crows, a hunting pack, a gale, a stampede and a flash flood break out as the match goes on, more often near anyone who stays in one place for long. Each is announced and shown on the map, and each can put you out: the logbook says how to get through them.':
+      'El bosque es tan peligroso como los demás. A medida que avanza la partida aparecen tormentas, fumarolas hirvientes, incendios, cuervos, una jauría de caza, un vendaval, una estampida y una crecida repentina, y más a menudo cerca de quien se queda mucho tiempo en un sitio. Cada uno se anuncia y aparece en el mapa, y cualquiera puede dejarte fuera: el diario explica cómo superarlos.',
+    'Look speed': 'Velocidad de la vista', 'Sound': 'Sonido', 'Music': 'Música', 'Screen shake': 'Temblor de pantalla', 'Flash when hit': 'Destello al recibir un golpe',
+    'Turn to face the nearest foe when you swing': 'Girar hacia el rival más cercano al golpear',
     'Invert look up and down': 'Invertir la vista arriba y abajo', 'Graphics': 'Gráficos',
     'Auto': 'Auto', 'Fast': 'Rápidos', 'Balanced': 'Equilibrados', 'Pretty': 'Bonitos',
     'Auto has put the graphics on Fast, because the game was running slowly here.': 'Auto puso los gráficos en Rápidos, porque el juego iba lento en este equipo.',
     'The game was running slowly here, so the graphics are now on Fast. You can change that in Settings.': 'El juego iba lento en este equipo, así que ahora los gráficos están en Rápidos. Puedes cambiarlo en Ajustes.',
-    'Early version. Tell us what feels wrong.': 'Versión temprana. Cuéntanos qué se siente mal.',
-    'Playable preview of the first draft: you against 11 bots. Online rooms run from the real site, not from this preview page.':
-      'Vista previa jugable del primer borrador: tú contra 11 bots. Las salas en línea funcionan desde el sitio real, no desde esta vista previa.',
+    'Back to the Back Room': 'Volver al Back Room',
+    'Playable preview: you against 11 bots. Online rooms run from the real site, not from this preview page.':
+      'Vista previa jugable: tú contra 11 bots. Las salas en línea funcionan desde el sitio real, no desde esta vista previa.',
     'Room': 'Sala', 'Share the code. Up to 12 can play.': 'Comparte el código. Pueden jugar hasta 12.',
     'Share the code. Up to 12 can play. You start the match.': 'Comparte el código. Pueden jugar hasta 12. Tú empiezas la partida.',
     'Waiting for the host to start the match.': 'Esperando a que el anfitrión empiece la partida.',
+    'You were away or offline for too long, so the match went on without you. You will be in the next one.': 'Estuviste demasiado tiempo fuera o sin conexión, así que la partida siguió sin ti. Entrarás en la próxima.',
     'A match is under way in this room. You will be in the next one.': 'Hay una partida en curso en esta sala. Entrarás en la próxima.',
     'Fill empty places with bots': 'Llenar los lugares vacíos con bots', 'Start the match': 'Empezar la partida', 'Leave': 'Salir',
     'host': 'anfitrión', '{name} (you)': '{name} (tú)',
@@ -72,7 +73,7 @@
     'Health': 'Salud', 'Stamina': 'Aguante', 'Hunger': 'Hambre', 'Rest': 'Descanso',
     'Get ready': 'Prepárate', 'Day {n} · {phase}': 'Día {n} · {phase}',
     'Morning': 'Mañana', 'Midday': 'Mediodía', 'Afternoon': 'Tarde', 'Dusk': 'Anochecer', 'Dawn': 'Amanecer', 'Night': 'Noche',
-    'You start with nothing. Pick what you will run for.': 'Empiezas sin nada. Elige por qué vas a correr.',
+    'You start with nothing. Pick what you will run for.': 'Empiezas sin nada. Elige adónde correr.',
     'GO': '¡YA!',
     'You are in the fog. Get back inside the wall.': 'Estás en la niebla. Vuelve adentro del muro.',
     'The fog is closing in': 'La niebla se está cerrando', 'Fog closes in {t}': 'La niebla se cierra en {t}', 'The fog has closed': 'La niebla ya se cerró',
@@ -93,7 +94,7 @@
     'Backpack': 'Mochila', 'Use': 'Usar', 'Drop': 'Soltar', 'Close': 'Cerrar', 'Eat': 'Comer', 'Hold': 'Empuñar',
     'Click a thing, then another place to move it there.': 'Haz clic en una cosa y luego en otro lugar para moverla allí.',
     'No backpack yet: you carry four things on your belt. A backpack holds six more.': 'Todavía no tienes mochila: llevas cuatro cosas en el cinturón. Una mochila guarda seis más.',
-    'food. Check the logbook before you eat it.': 'comida. Revisa el diario antes de comerla.',
+    'food. Check the logbook before you eat it.': 'comida. Revisa el diario antes de comerla.', 'food, always safe to eat.': 'comida, siempre segura.',
     'heals a good part of your health.': 'cura buena parte de tu salud.', 'cures poison.': 'cura el veneno.',
 
     // ---------------- things ----------------
@@ -102,7 +103,7 @@
     'Sunberries': 'Bayas de sol', 'Duskberries': 'Bayas de ocaso', 'Redcap': 'Capuchón rojo', 'Browncap': 'Capuchón pardo', 'Marsh bulb': 'Bulbo de pantano', 'Thornfruit': 'Fruto espinoso',
 
     // ---------------- the logbook ----------------
-    'Logbook': 'Diario', 'Forage in this arena': 'Qué recolectar en esta arena',
+    'Logbook': 'Diario', 'What you can forage': 'Qué puedes recolectar',
     'DEADLY. Do not eat.': 'MORTAL. No comer.', 'Makes you sick.': 'Te enferma.', 'Safe to eat.': 'Se puede comer.',
     'yellow-orange berries, by bushes': 'bayas amarillo anaranjadas, junto a los arbustos',
     'dark violet berries, by bushes': 'bayas violeta oscuro, junto a los arbustos',
@@ -120,9 +121,9 @@
     '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.':
       '<b>Los jabalíes</b> embisten a quien se acerque. No giran rápido: hazte a un lado y golpea mientras recuperan el aliento.',
     '<b>Deer</b> run. Their meat is worth the arrow.': '<b>Los ciervos</b> huyen. Su carne vale la flecha.',
-    'The arena itself': 'La arena misma',
-    '<b>The arena is watching.</b> Its dangers go where people are, more often to anyone who stays in one place too long (hiding or not) and to fights.':
-      '<b>La arena te observa.</b> Sus peligros van a donde está la gente, y más a menudo a quien se queda demasiado tiempo en un sitio (escondido o no) y a las peleas.',
+    'Dangers of the forest': 'Peligros del bosque',
+    '<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.':
+      '<b>No te quedes quieto.</b> Los peligros aparecen donde hay gente, más a menudo cerca de las peleas y de quien se queda demasiado tiempo en un sitio, escondido o no.',
     '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.':
       '<b>Frente de tormenta.</b> Los rayos recorren el suelo y eligen a quien se quede quieto: un anillo de luz marca el lugar un momento antes de que caigan. Buscan los árboles y corren por el agua. Sigue moviéndote a campo abierto, o agáchate.',
     '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.':
@@ -150,24 +151,38 @@
     '<b>Footsteps carry.</b> Running is heard a long way off, walking closer by. Creep up crouched and nobody hears you until you are at their back.':
       '<b>Los pasos se oyen.</b> Si corres, te oyen desde lejos; si caminas, más de cerca. Acércate agachándote y nadie te oirá hasta que estés a su espalda.',
     'They heard you coming. Running is heard a long way off; crouch to creep up on someone.': 'Te oyeron llegar. Si corres, te oyen desde lejos; agáchate para acercarte sin que te oigan.',
+    '← → turn the page · ↑ ↓ or wheel: read on · L: close': '← → pasar página · ↑ ↓ o rueda: seguir leyendo · L: cerrar', 'in the logbook: turn the page, read on': 'en el diario: pasar página, seguir leyendo',
+    'Which ones are deadly changes every match. Look here each time.': 'Cuáles son mortales cambia en cada partida. Míralo siempre aquí.', 'Matches: {m} · Wins: {w} · Best place: {b}': 'Partidas: {m} · Victorias: {w} · Mejor puesto: {b}', 'Your best place yet!': '¡Tu mejor puesto hasta ahora!',
     'Page {p} of {n}': 'Página {p} de {n}', 'Previous page': 'Página anterior', 'Next page': 'Página siguiente',
 
     // ---------------- the map ----------------
-    'Map of the arena': 'Mapa de la arena', 'Stone Ring': 'Círculo de Piedra',
+    'Map of the forest': 'Mapa del bosque', 'Stone Ring': 'Círculo de Piedra',
     'The Spire': 'La Aguja', 'Elder Oak': 'Roble Anciano', 'Old Arch': 'Arco Viejo', 'Stepping Stones': 'Piedras del Vado',
-    'White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: what the arena has let loose.':
-      'Anillo blanco: el muro de niebla ahora. Punteado: dónde se detendrá después. Manchas de color: lo que la arena ha desatado.',
+    'White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: dangers right now.':
+      'Anillo blanco: el muro de niebla ahora. Punteado: dónde se detendrá después. Manchas de color: los peligros de ahora.',
 
     // ---------------- touch buttons and keys ----------------
-    'Run': 'Correr', 'Duck': 'Agachar', 'Hit': 'Golpe', 'Block': 'Guardia', 'Jump': 'Saltar', 'Pack': 'Mochila', 'Log': 'Diario', 'Map': 'Mapa',
-    'Sleep': 'Dormir', 'Throw': 'Lanzar',
+    // (Run to Throw are round buttons as small as 46 px across: short words; ui.js's fitTouch sets a long one smaller)
+    'Run': 'Correr', 'Duck': 'Agachar', 'Hit': 'Golpe', 'Block': 'Guardia', 'Jump': 'Saltar', 'Pack': 'Bolsa', 'Log': 'Diario', 'Map': 'Mapa',
+    'Sleep': 'Dormir', 'Throw': 'Tirar',
     'Left stick': 'Palanca izquierda', 'move': 'moverse', 'Drag the right side': 'Arrastra el lado derecho', 'look and aim': 'mirar y apuntar',
     'swing (hold for a heavy cut, or to draw the bow)': 'golpear (mantén para un corte fuerte, o para tensar el arco)',
     'raise your guard (with a bow: aim)': 'subir la guardia (con arco: apuntar)', 'pick up, climb a tree': 'recoger, trepar a un árbol',
     'Belt': 'Cinturón', 'tap a slot to hold what is in it': 'toca una casilla para empuñar lo que hay en ella',
-    'the logbook: what is safe to eat': 'el diario: qué se puede comer', 'the arena and the fog wall': 'la arena y el muro de niebla',
+    'the logbook: what is safe to eat': 'el diario: qué se puede comer', 'the forest and the fog wall': 'el bosque y el muro de niebla',
     'your backpack (drop things from here)': 'tu mochila (suelta cosas desde aquí)',
     'Mouse': 'Mouse', 'Left click': 'Clic izquierdo', 'Right click': 'Clic derecho', 'Space': 'Espacio', 'Click': 'Clic',
+    // the loading screen (index.html) and the controls card (howto.js); short, they sit beside a key
+    'Fetching the forest': 'Trayendo el bosque', 'Growing the forest': 'Haciendo crecer el bosque', 'Hiding weapons and supplies': 'Escondiendo armas y provisiones', 'Waiting for daylight': 'Esperando la luz del día',
+    'Raise your guard just as a swing comes in and you parry it.': 'Sube la guardia justo cuando llegue un golpe y lo desvías.',
+    'Some food in the forest is poisonous, and it changes every match. The logbook knows which.': 'Parte de la comida del bosque es venenosa, y cambia en cada partida. El diario dice cuál.',
+    'Hounds can\'t climb. A tree is a good place to wait.': 'Los sabuesos no pueden trepar. Un árbol es buen lugar para esperar.',
+    'Crouched steps are only heard close behind someone.': 'Los pasos agachados solo se oyen muy cerca, a la espalda.',
+    'Move': 'Moverse', 'Fight': 'Pelear', 'Survive': 'Sobrevivir', 'Walk': 'Caminar', 'Sprint: tap twice, hold the second': 'Correr: pulsa dos veces y mantén la segunda', 'Crouch (hold)': 'Agacharse (mantén)', 'Look and aim': 'Mirar y apuntar',
+    'Swing': 'Golpear', 'Swing. Hold it for a heavy cut': 'Golpear. Mantén para un corte fuerte', 'Block (hold). Bow: aim': 'Subir la guardia (mantén). Arco: apuntar', 'Choose from your belt': 'Elegir del cinturón', 'Throw what you hold': 'Lanzar lo que empuñas', 'Drop it': 'Soltarlo',
+    'Pick up, climb a tree': 'Recoger, trepar a un árbol', 'Bag': 'Mochila', 'Logbook: what is safe to eat': 'Diario: qué se puede comer', 'Map and fog wall': 'Mapa y muro de niebla',
+    'Sprint (tap)': 'Correr (tocar)', 'Crouch (tap)': 'Agacharse (tocar)', 'Drag right side': 'Arrastra a la derecha', 'Tap a slot to hold it': 'Toca una casilla para empuñar',
+    'Start the match': 'Empezar la partida', 'Ready': 'Listo', 'Back': 'Volver', 'Starts in {n}': 'Empieza en {n}', 'The match starts when you do. This is in the pause menu too.': 'La partida empieza cuando tú quieras. Esto también está en el menú de pausa.',
     'tap W twice and keep it held to sprint': 'pulsa W dos veces y mantenla para correr', 'heavy cut': 'corte fuerte', 'crouch': 'agacharse',
     'hold to raise your guard (or hold the right button). With a bow: aim': 'mantén para subir la guardia (o mantén el botón derecho). Con arco: apuntar',
     'Click to swing. Hold Shift (or the right button) to raise your guard: raise it just as a swing comes in and you parry.': 'Haz clic para golpear. Mantén Shift (o el botón derecho) para subir la guardia: súbela justo cuando llegue un golpe y lo desvías.',
@@ -189,6 +204,14 @@
     'Out of breath.': 'Sin aliento.', 'No arrows.': 'Sin flechas.',
     'You are up in the branches. Wolves can\'t reach you here.': 'Estás entre las ramas. Aquí los lobos no te alcanzan.',
     'You are not tired enough to sleep.': 'Todavía no tienes sueño.',
+    '{food}: check the logbook first, some wild food is deadly. Eat again to eat it.': '{food}: mira antes el cuaderno, hay comida silvestre mortal. Pulsa comer otra vez para comerlo.',
+    'Goals: {n} of {of}': 'Metas: {n} de {of}', 'Goal reached: {goal}': 'Meta cumplida: {goal}', 'Your new title: {title}': 'Tu nuevo título: {title}', 'Title: {title}': 'Título: {title}', '{name}, {title}': '{name}, {title}',
+    'Wear': 'Usar', 'Worn': 'En uso', 'Each goal gives a title to wear beside your name. Matches need six or more contenders.': 'Cada meta da un título para llevar junto a tu nombre. Las partidas necesitan seis contendientes o más.',
+    'Parry 10 swings': 'Desvía 10 golpes', 'the Steady': 'pulso firme', 'Reach 3 supply crates after they land': 'Llega a 3 cajas de suministros ya en tierra', 'the Quick': 'pies ligeros',
+    'Eat 3 kinds of safe wild food in one match': 'Come 3 tipos de comida silvestre segura en una partida', 'the Forager': 'olfato de bosque', 'Live from dusk to dawn in one match': 'Sobrevive del anochecer al amanecer en una partida', 'the Nightwatcher': 'guardia de la noche',
+    'Finish in the top five without felling anyone': 'Queda entre los cinco primeros sin eliminar a nadie', 'the Unseen': 'sombra del bosque', 'Finish in the top five without stepping inside the starting ring': 'Queda entre los cinco primeros sin entrar en el anillo de salida', 'the Wayfarer': 'alma errante',
+    'Win without ever holding a bow': 'Gana sin empuñar nunca un arco', 'the Close Hand': 'mano a mano', 'Win a solo match on Easy, on Normal and on Hard': 'Gana una partida en solitario en Fácil, en Normal y en Difícil', 'the Proven': 'temple probado',
+    'Safe wild food mends you a little. So does sleep, unless your stomach is empty.': 'La comida silvestre segura te cura un poco. Dormir también, salvo con el estómago vacío.',
     'You have nothing to eat.': 'No tienes nada para comer.', 'You have no bandages.': 'No tienes vendas.', 'You have no charcoal root.': 'No tienes raíz de carbón.',
     'You are not hurt.': 'No tienes heridas.',
     '{food} — that was poisonous. Find charcoal root, fast.': '{food}: era venenoso. Busca raíz de carbón, rápido.',
@@ -199,11 +222,12 @@
     'Fully rested. Move to get up.': 'Descansaste por completo. Muévete para levantarte.',
     'Still standing': 'Siguen en pie', 'Tap a name to follow them': 'Toca un nombre para seguir a esa persona',
     'Click to switch, or press their number': 'Haz clic para cambiar, o pulsa su número',
-    'Asleep': 'Durmiendo', 'Resting…': 'Descansando…', 'Hemlock game view': 'Vista del juego Hemlock',
+    'Asleep': 'Durmiendo', 'Resting…': 'Descansando…', 'Game view': 'Vista del juego',
     'Picked up {what}.': 'Recogiste: {what}.', 'You already carry a backpack.': 'Ya llevas una mochila.',
     'No room for the {item}. Drop something first (Q).': 'No hay lugar para: {item}. Suelta algo primero (Q).',
     'No room for the {item}. Drop something first.': 'No hay lugar para: {item}. Suelta algo primero.',
     'You killed a wolf.': 'Mataste un lobo.', 'You killed a boar.': 'Mataste un jabalí.', 'You killed a deer.': 'Mataste un ciervo.', 'You killed a hound.': 'Mataste un sabueso.',
+    'You are tiring. Swim for the shore.': 'Te estás cansando. Nada hacia la orilla.', 'You are too tired to stay up. Get out of the water!': 'No te quedan fuerzas para flotar. ¡Sal del agua!',
     'The water puts you out.': 'El agua te apaga.',
     'Struck! Lightning goes for the trees. Get clear of them.': '¡Te alcanzó un rayo! Buscan los árboles. Aléjate de ellos.',
     'Struck! The water carries it. Get out.': '¡Te alcanzó un rayo! El agua lo conduce. Sal de ahí.',
@@ -214,45 +238,45 @@
     'The host left. You now run the bots.': 'El anfitrión se fue. Ahora tú manejas los bots.',
     '{name} left the forest': '{name} dejó el bosque',
 
-    // ---------------- the arena's dangers ----------------
+    // ---------------- the forest's dangers ----------------
     'Stormfront': 'Frente de tormenta', 'Scalding vents': 'Fumarolas hirvientes', 'Wildfire': 'Incendio', 'Carrion flock': 'Bandada carroñera', 'Hunting pack': 'Jauría de caza',
-    'A stormfront is gathering': 'Se acerca un frente de tormenta', 'The ground is splitting open': 'El suelo se está abriendo', 'A wildfire has been lit': 'Se desató un incendio',
-    'Crows are massing': 'Se juntan los cuervos', 'A hunting pack has been let loose': 'Soltaron una jauría de caza',
+    'A stormfront is gathering': 'Se acerca un frente de tormenta', 'The ground is splitting open': 'El suelo se está abriendo', 'A wildfire has broken out': 'Se desató un incendio',
+    'Crows are massing': 'Se juntan los cuervos', 'A hunting pack is on the move': 'Una jauría de caza anda suelta',
     'Gale': 'Vendaval', 'A gale is rising': 'Se levanta un vendaval',
     'Stampede': 'Estampida', 'The ground is shaking': 'La tierra tiembla',
     'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.': 'Viene una manada en estampida. Sal de su carril, sube a un árbol o ponte justo detrás de una roca grande.',
     'Trampled! Get out of the lane, up a tree, or tuck in right behind a big rock.': '¡La manada te pasó por encima! Sal del carril, sube a un árbol o ponte justo detrás de una roca grande.',
-    '{name} was trampled by the herd': 'La manada arrolló a {name}',
+    '{name} was run down by the herd': 'La estampida alcanzó a {name}',
     'Flash flood': 'Crecida repentina', 'A pond is overflowing': 'Una laguna se está desbordando',
     'The water is rising and a whirlpool is opening. Get to high ground, or up a tree, and stay out of the water.': 'El agua está subiendo y se está abriendo un remolino. Sube a terreno alto o a un árbol, y no te metas al agua.',
     'The water wakes you. Get to high ground!': 'El agua te despierta. ¡Sube a terreno alto!',
     'The whirlpool has you! Swim out, hard!': '¡El remolino te atrapó! ¡Nada hacia afuera con todas tus fuerzas!',
-    '{name} was pulled under by the whirlpool': 'El remolino se tragó a {name}',
+    '{name} was swept away by the whirlpool': 'El remolino se llevó a {name}',
     'Hidden': 'Fuera de vista',
     'Hidden in the bush. Keep still and they will walk right past; moving gives you away up close, and so does a blow.': 'Estás en el arbusto, fuera de vista. Sin moverte, pasarán de largo; si te mueves, te verán de cerca, y un golpe también te delata.',
     'Supply crate': 'Caja de suministros', 'A supply crate is coming down': 'Está bajando una caja de suministros',
     'Good gear is falling from the sky. Others will be heading for it too.': 'Cae equipo bueno del cielo. Los demás también van a ir por él.',
     'The crate comes down right on top of you!': '¡La caja te cae justo encima!',
-    '{name} was flattened by a supply crate': 'Una caja de suministros aplastó a {name}',
+    '{name} stood under a supply crate': '{name} se quedó debajo de una caja de suministros',
     'right above you': 'justo encima de ti', 'landed': 'en el suelo', '■ crate': '■ caja',
     'Trees are coming down. Get out from under them, into the open.': 'Se están cayendo árboles. Sal de debajo de ellos, a campo abierto.',
     'The tree is going over, and you with it!': '¡El árbol se viene abajo, y tú con él!',
     'Crushed by a falling trunk! Watch for the band of light on the ground.': '¡Te aplastó un tronco! Fíjate en la franja de luz del suelo.',
     'The branches knock you flat. Get out from under the trees.': 'Las ramas te derriban. Sal de debajo de los árboles.',
-    '{name} was crushed by a falling tree': 'Un árbol cayó sobre {name}',
+    '{name} was caught by a falling tree': 'Un árbol caído alcanzó a {name}',
     'Lightning is coming. Keep away from trees and out of the water.': 'Se vienen los rayos. Aléjate de los árboles y sal del agua.',
     'Vents hiss before they blow. Do not stand on one.': 'Las fumarolas silban antes de estallar. No te pares encima de una.',
     'Outrun the flames, or get into water.': 'Corre más rápido que las llamas, o métete al agua.',
     'Crows mob anyone out in the open. Get under a tree.': 'Los cuervos atacan a quien esté a cielo abierto. Ponte bajo un árbol.',
     'Hounds cannot climb. Get up a tree, or stand and fight.': 'Los sabuesos no pueden trepar. Sube a un árbol o planta cara y pelea.',
     'around the Stone Ring': 'alrededor del Círculo de Piedra', 'by the Spire': 'junto a la Aguja', 'by the Elder Oak': 'junto al Roble Anciano',
-    'by the Old Arch': 'junto al Arco Viejo', 'by the Stepping Stones': 'junto a las Piedras del Vado', 'in the {dir} of the arena': 'en el {dir} de la arena',
+    'by the Old Arch': 'junto al Arco Viejo', 'by the Stepping Stones': 'junto a las Piedras del Vado', 'in the {dir} of the forest': 'en el {dir} del bosque',
 
     // ---------------- the feed: how people die ----------------
-    '{name} ate something poisonous': '{name} comió algo venenoso', '{name} starved': '{name} murió de hambre',
-    '{name} was lost to the fog': '{name} se perdió en la niebla', '{name} fell from a height': '{name} cayó desde lo alto', '{name} drowned': '{name} se ahogó',
-    '{name} was struck by lightning': 'A {name} lo alcanzó un rayo', '{name} was scalded by a vent': '{name} se escaldó en una fumarola',
-    '{name} burned in the wildfire': '{name} ardió en el incendio', '{name} was picked apart by crows': 'Los cuervos despedazaron a {name}', '{name} died': '{name} murió',
+    '{name} ate something poisonous': '{name} comió algo venenoso', '{name} ran out of food': '{name} se quedó sin comida',
+    '{name} was lost to the fog': '{name} se perdió en la niebla', '{name} fell from a height': '{name} cayó desde lo alto', '{name} swam too far': '{name} nadó demasiado lejos',
+    '{name} was struck by lightning': 'A {name} lo alcanzó un rayo', '{name} stood on a steam vent': '{name} pisó una fumarola',
+    '{name} was caught by the wildfire': 'El incendio alcanzó a {name}', '{name} was chased down by crows': 'Los cuervos alcanzaron a {name}', '{name} died': '{name} murió',
     '{line}, with {killer} close behind': '{line}, con {killer} pisándole los talones',
     '{name} fell to {killer}’s knife': '{name} cayó ante el cuchillo de {killer}', '{name} fell to {killer}’s sword': '{name} cayó ante la espada de {killer}',
     '{name} fell to {killer}’s axe': '{name} cayó ante el hacha de {killer}', '{name} fell to {killer}’s spear': '{name} cayó ante la lanza de {killer}',

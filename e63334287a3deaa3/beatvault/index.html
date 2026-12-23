@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
-<script src="es.js"></script> <!-- Pulsebox's Spanish words -->
+<script src="es.js"></script> <!-- Geometry Run's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in level names typed or pasted in (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pulsebox</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Geometry Run</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/beatvault/">
+<meta name="description" content="Pulsebox: A one-button rhythm runner on a neon disco stage. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#030208">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Pulsebox (formerly Beatvault): a disco stage at night. Everything sits on black and the light is neon: thin bright
+/* Geometry Run (formerly Beatvault): a disco stage at night. Everything sits on black and the light is neon: thin bright
    lines with a soft glow. Red-orange is only ever a spark (hazard), gold only ever a gold disc (pickup), and the
    player is the only white square. Menus are dark glass panels with a neon edge; nothing on the page flashes. */
 :root{
@@ -64,7 +66,7 @@ input[type=range]{accent-color:var(--neon);width:180px;max-width:50vw}
 
 /* ---------- title and level select ---------- */
 #menu{gap:14px;background:linear-gradient(rgba(3,2,8,.55),rgba(3,2,8,.25) 40%,rgba(3,2,8,.6))}
-.logo{margin:8px 0 0;line-height:0;width:min(560px,86vw)}
+.logo{margin:8px 0 0;line-height:0;width:min(640px,90vw)}
 .logo svg{display:block;width:100%;height:auto;overflow:visible}
 .logo .tube{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .logo .halo{stroke-width:2.6;opacity:.28}
@@ -168,14 +170,15 @@ body.touch #cpBtns:not([hidden]){display:flex!important}
 body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="beatvault" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="beatvault" data-name="Geometry Run" defer></script> <!-- the shop in this game (gameshop.js) -->
 </head>
 <body>
-<!-- Pulsebox (formerly Beatvault; the folder, storage keys and stats id keep that name): a one-button rhythm runner on
+<!-- Geometry Run (formerly Beatvault; the folder, storage keys and stats id keep that name): a one-button rhythm runner on
      a neon disco stage. The rules, the levels, the songs and the bot are the BV
      module between "// ==CORE==" and "// ==/LEVELS==" in the first script (no DOM, so Node can run it); the page,
      drawing, sound, menus and the editor are the second script. See README for how to add a level. -->
 <div id="app">
-  <canvas id="view" aria-label="Pulsebox stage"></canvas>
+  <canvas id="view" aria-label="Geometry Run stage"></canvas>
   <div id="hud" hidden>
     <div id="hudTop"><div id="prog"><b></b><i></i></div><div id="pct" data-noi18n>0%</div></div>
     <div id="att" data-noi18n>Attempt 1</div>
@@ -188,7 +191,7 @@ body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
   </div>
 
   <div id="menu" class="overlay">
-    <h1 class="logo" aria-label="Pulsebox" data-noi18n><svg viewBox="-2.2 -2.2 46.2 12.6" aria-hidden="true" focusable="false"><defs><path id="pbP" d="M0 6V0H3L4 1V2L3 3H0"/><path id="pbU" d="M0 0V5L1 6H3L4 5V0"/><path id="pbL" d="M0 0V6H4"/><path id="pbS" d="M4 1L3 0H1L0 1V2L1 3H3L4 4V5L3 6H1L0 5"/><path id="pbE" d="M4 0H0V6H4M0 3H3"/><path id="pbB" d="M0 0V6H3L4 5V4L3 3H0M0 0H3L4 1V2L3 3"/><path id="pbO" d="M0 0H4V6H0Z"/><path id="pbX" d="M0 0L4 6M4 0L0 6"/></defs><path class="tube" stroke="#b38cff" stroke-width=".9" opacity=".25" d="M0 9H41.8"/><g class="tube halo" stroke="#5cf2ff"><use href="#pbP" x="0"/><use href="#pbU" x="5.4"/><use href="#pbL" x="10.8"/><use href="#pbS" x="16.2"/><use href="#pbE" x="21.6"/></g><g class="tube halo" stroke="#ff4fd8"><use href="#pbB" x="27"/><use href="#pbO" x="32.4"/><use href="#pbX" x="37.8"/></g><g class="tube core" stroke="#5cf2ff"><use href="#pbP" x="0"/><use href="#pbU" x="5.4"/><use href="#pbL" x="10.8"/><use href="#pbS" x="16.2"/><use href="#pbE" x="21.6"/></g><g class="tube core" stroke="#ff4fd8"><use href="#pbB" x="27"/><use href="#pbO" x="32.4"/><use href="#pbX" x="37.8"/></g><g class="tube hot"><use href="#pbP" x="0"/><use href="#pbU" x="5.4"/><use href="#pbL" x="10.8"/><use href="#pbS" x="16.2"/><use href="#pbE" x="21.6"/><use href="#pbB" x="27"/><use href="#pbO" x="32.4"/><use href="#pbX" x="37.8"/></g><path class="tube core" stroke="#b38cff" stroke-width=".3" d="M0 9H41.8"/></svg></h1>
+    <h1 class="logo" aria-label="Geometry Run" data-noi18n><svg viewBox="-2.2 -2.2 65.1 12.6" aria-hidden="true" focusable="false"><defs><path id="grG" d="M4 1L3 0H1L0 1V5L1 6H3L4 5V3H2"/><path id="grE" d="M4 0H0V6H4M0 3H3"/><path id="grO" d="M0 0H4V6H0Z"/><path id="grM" d="M0 6V0L2 3L4 0V6"/><path id="grT" d="M0 0H4M2 0V6"/><path id="grR" d="M0 6V0H3L4 1V2L3 3H0M2 3L4 6"/><path id="grY" d="M0 0L2 3L4 0M2 3V6"/><path id="grU" d="M0 0V5L1 6H3L4 5V0"/><path id="grN" d="M0 6V0L4 6V0"/></defs><path class="tube" stroke="#b38cff" stroke-width=".9" opacity=".25" d="M0 9H60.7"/><g class="tube halo" stroke="#5cf2ff"><use href="#grG" x="0"/><use href="#grE" x="5.4"/><use href="#grO" x="10.8"/><use href="#grM" x="16.2"/><use href="#grE" x="21.6"/><use href="#grT" x="27"/><use href="#grR" x="32.4"/><use href="#grY" x="37.8"/></g><g class="tube halo" stroke="#ff4fd8"><use href="#grR" x="45.9"/><use href="#grU" x="51.3"/><use href="#grN" x="56.7"/></g><g class="tube core" stroke="#5cf2ff"><use href="#grG" x="0"/><use href="#grE" x="5.4"/><use href="#grO" x="10.8"/><use href="#grM" x="16.2"/><use href="#grE" x="21.6"/><use href="#grT" x="27"/><use href="#grR" x="32.4"/><use href="#grY" x="37.8"/></g><g class="tube core" stroke="#ff4fd8"><use href="#grR" x="45.9"/><use href="#grU" x="51.3"/><use href="#grN" x="56.7"/></g><g class="tube hot"><use href="#grG" x="0"/><use href="#grE" x="5.4"/><use href="#grO" x="10.8"/><use href="#grM" x="16.2"/><use href="#grE" x="21.6"/><use href="#grT" x="27"/><use href="#grR" x="32.4"/><use href="#grY" x="37.8"/><use href="#grR" x="45.9"/><use href="#grU" x="51.3"/><use href="#grN" x="56.7"/></g><path class="tube core" stroke="#b38cff" stroke-width=".3" d="M0 9H60.7"/></svg></h1>
     <p class="tag">One button. Every jump on the beat.</p>
     <div class="tabs" role="tablist"><button type="button" role="tab" id="tabLv" aria-selected="true">Levels</button><button type="button" role="tab" id="tabMine" aria-selected="false">Made here</button></div>
     <div id="levels" class="levels"></div>
@@ -297,7 +300,7 @@ var BV = (function () {
   var SPEEDS = [0.75, 1, 1.25, 1.5];       // speed gates: 3, 4, 5 or 6 units a beat
   var COYOTE = 0.07, BUFFER = 0.1;         // seconds: jump just after leaving an edge / press just before landing
   var FORMS = ['hop', 'glide', 'flip', 'dart', 'spring'];
-  // Names here are the rules' own and predate the Pulsebox look: players see the forms as Hop, Float, Flip, Zigzag and
+  // Names here are the rules' own and predate the Geometry Run look: players see the forms as Hop, Float, Flip, Zigzag and
   // Pogo (the Lantern, Kite, Pinwheel, Swift and Frog of the comments below), burrs as sparks and vault keys as gold discs.
   var MIN_Y = -5, MAX_Y = 26;              // leave this band and the run ends
 
@@ -1510,7 +1513,7 @@ var BV = (function () {
   }
 
   // ================================================================ DRAWING
-  // Pulsebox's look: a black disco stage lit by neon. The rules every picture follows (README has them too):
+  // Geometry Run's look: a black disco stage lit by neon. The rules every picture follows (README has them too):
   //  - Black is the base. Light is a thin bright line plus a wider, fainter copy drawn with 'lighter', or a soft
   //    sprite drawn once and reused. No shadowBlur and no canvas filters in the frame loop.
   //  - Hazard red-orange (C.haz) is only ever a spark, and a spark is always a spiky starburst with a white-hot core.
@@ -2522,7 +2525,7 @@ var BV = (function () {
         var e = { id: 'c' + Date.now().toString(36), name: cleanName(d.name), track: d.track, start: d.start || { f: 'hop', sp: 1 }, o: d.o, by: 'code', at: Date.now() };
         e.vf = d.vf ? contentHash(e) : 0;
         EDIT.lv.unshift(e); storeEdit(); $('codeBox').hidden = true; renderMine(); toast(TX('Level added'));
-      } catch (er) { $('codeErr').hidden = false; $('codeErr').textContent = TX(er.message === 'damaged' ? 'That code is damaged: part of it is missing or changed.' : 'That doesn\'t look like a Pulsebox level code.'); }
+      } catch (er) { $('codeErr').hidden = false; $('codeErr').textContent = TX(er.message === 'damaged' ? 'That code is damaged: part of it is missing or changed.' : 'That doesn\'t look like a Geometry Run level code.'); }
     };
     setTimeout(function () { $('codeTxt').focus(); }, 0);
   });

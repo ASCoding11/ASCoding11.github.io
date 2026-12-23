@@ -1,4 +1,4 @@
-/* Midnight Ops: the squad. One or two paratroopers who go where you go and fight beside you, in the manner of a
+/* WWII: Frontline: the squad. One or two paratroopers who go where you go and fight beside you, in the manner of a
    campaign shooter's allies: your own bullets and grenades pass them by, and they are not in your way (you can walk
    through them). The enemy can hurt them (December 2026; until then nothing could): in a fight some of his men pick one of
    ours they can see instead of you (enemy.js, "mark"), his grenades, mortar bombs and tank shells reach them, and a man
@@ -56,6 +56,7 @@
   SQ.update = (dt) => {
     const P = MO.player, EN = MO.enemies, hot = (EN.inCombat || 0) > 0, sy = Math.sin(P.yaw), cy = Math.cos(P.yaw);
     for (const f of SQ.list) {
+      EN.bandSize(f);
       if (!f.alive) { f.deadT += dt; f.pose(dt, 0, 0); if (!f.pooled && f.rag && (f.rag.asleep || f.rag.t > 3)) { f.pooled = true; MO.wounds && MO.wounds.settle(f); } continue; }      // down: he lies where he fell
       { const ox = f._ox === undefined ? f.x : f._ox, oz = f._oz === undefined ? f.z : f._oz; if (dt > 1e-4) { f.vx = (f.x - ox) / dt; f.vz = (f.z - oz) / dt; } f._ox = f.x; f._oz = f.z; }      // how he is moving, for the fall if he goes down now
       f.hurtT += dt; if (f.hurtT > TS.regenWait && f.hp < TS.hp) f.hp = Math.min(TS.hp, f.hp + TS.regen * dt);

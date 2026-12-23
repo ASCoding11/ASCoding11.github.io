@@ -133,6 +133,299 @@ roll top desk
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+sofa
+settee
+chaise
+swivel rocker
+power recliner
+wall hugger recliner
+armless chair
+parlor chair
+conference chair
+balance ball chair
+backless stool
+swivel stool
+stepladder stool
+gaming bean bag
+floor rocker
+egg swing chair
+bamboo chair
+monobloc chair
+resin chair
+chaise lounger
+camp stool
+shooting stick
+hunting chair
+fishing chair
+bleacher
+grandstand seat
+c table
+lift top coffee table
+ottoman coffee table
+trunk coffee table
+glass table
+marble table
+extending table|extendable table
+butterfly table
+draw leaf table
+pedestal dining table
+oval table
+square table
+counter height table
+cocktail bar table
+coffee bar
+microwave cart
+hostess trolley
+buffet
+sideboard buffet
+dresser hutch
+corner hutch
+vitrine
+display cabinet
+etagere
+bookshelf with ladder
+room divider shelf
+media cabinet
+display unit
+sideboard cabinet
+accent cabinet
+coat rack
+coat stand
+umbrella rack
+key cabinet
+mail organizer
+sofa console
+pier table
+vanity mirror
+toilet cabinet
+linen tower
+laundry cabinet
+armoire
+clothes press
+double dresser
+six drawer dresser
+dresser with mirror
+bedside table
+bedside chest
+bedside cart
+toy chest
+california king bed
+super king bed
+loft bed with desk
+futon mattress
+platform bed frame
+upholstered bed
+panel bed
+wrought iron bed
+wooden bed
+travel cot
+changing unit
+kids desk
+book display
+kids armchair
+step stool for kids
+child's rocking chair
+school bench
+lecture desk
+reading desk
+u shaped desk
+corner computer desk
+standing desk converter
+murphy desk
+slant top desk
+cylinder desk
+wooton desk
+plantation desk
+clerks desk
+writing slope
+bureau plat
+filing drawer|filing drawers
+map cabinet
+card file
+cubby storage
+locker cabinet
+sports locker
+wardrobe locker
+cloakroom bench
+pew bench
+sedilia
+bishop's chair|cathedra
+throne chair
+sedan chair
+saddle stand
+gun cabinet
+humidor cabinet
+wine cooler cabinet
+liquor cabinet
+cellarette
+cocktail cabinet
+jardiniere stand
+fern stand
+torchere
+candelabra stand
+column pedestal
+sculpture stand
+display stand
+coat hanger stand
+boot bench
+boot rack
+built in bench
+inglenook
+high back settle
+hanging swing
+daybed swing
+canopy swing
+garden arbour seat
+loveseat glider
+log bench
+stone bench
+concrete bench
+outdoor dining table
+picnic table bench
+teak bench
+adirondack loveseat
+cape cod chair
+westport chair
+folding lawn chair
+web chair
+tripod stool
+bar height stool
+counter chair
+breakfast bar stool
+saddle bar stool
+tractor seat stool
+log stool
+tree stump stool
+cork stool
+wobble stool
+ottoman pouf
+knitted pouf
+moroccan leather pouf
+tatami bed
+futon shikibuton
+takht
+manjia
+diwan bed
+majlis seating
+chowki
+peeta
+mudha
+hammock bed
+string bed
+tabouret table
+moroccan table
+mosaic table
+mashrabiya screen
+kaidan dansu
+mizuya
+chabudai table
+kotatsu table
+scholar's desk
+kang table
+lohan bed
+moon bed
+corner chair
+roundabout chair
+smoking chair
+confidante
+borne settee
+indiscret
+causeuse
+marquise
+cabriolet chair
+gondola chair
+trafalgar chair
+regency chair
+sheraton chair
+hepplewhite chair
+adam chair
+georgian chair
+victorian chair
+louis xv chair
+louis xvi chair
+balloon back chair
+spoon back chair
+shield back chair
+ribbon back chair
+splat back chair
+slat back chair
+comb back chair
+hoop back chair
+lath back chair
+rush seat chair
+cane seat chair
+shaker rocking chair
+platform rocker
+lincoln rocker
+bentwood rocker
+cesca chair
+brno chair
+mr chair
+red and blue chair
+zig zag chair
+ant chair
+series 7 chair
+swan chair
+diamond chair
+bertoia chair
+eames dsw chair
+eames molded plastic chair
+la chaise
+saarinen table
+noguchi table
+panton s chair
+up chair
+bubble chair
+pastil chair
+ox chair
+papa bear chair
+pelican chair
+cherner chair
+chandigarh chair
+paimio chair
+lc2 chair
+lc4 chaise
+grand confort
+barcelona daybed
+wassily lounge
+bucket chair
+slipper sofa
+chaise sofa
+corner sectional
+u shaped sectional
+curved sofa
+cloud sofa
+modular sectional
+sofa sleeper sectional
+two seater sofa
+three seater sofa
+power reclining sofa
+cinema chair
+gaming rocker
+racing chair
+tattoo chair
+pedicure chair
+shampoo chair
+hairdresser chair
+nail table
+reception counter
+shop counter
+service counter
+display table
+nesting stools
+vinyl storage
+cd rack
+dvd rack
+tv wall unit
+corner tv stand
+fireplace mantel
+mantelpiece
+draft screen
+folding room divider
+coromandel screen
+lectern stand
+pulpit lectern
 # ---- more spellings for answers the list already has
 chair|chairs|a chair|wooden chair|plastic chair|seat chair
 table|tables|wooden table|oak table|wood table|a table
@@ -175,7 +468,7 @@ headboard|head board|bed head
 hammock|hammock chair|hammocks
 daybed|day beds
 chaise lounge|chaise longue|chaise lounge chair|lounge chair|chaise chair|chase lounge|shay lounge
-filing cabinet|file cabinet|filing cabinets|file drawer|filing drawers
+filing cabinet|file cabinet|filing cabinets|file drawer
 shoe rack|shoe shelf|shoe cabinet|shoe stand|shoe cubby|shoe storage
 bar stool|bar stools|counter stool|bar chair|pub stool
 folding chair|fold up chair|folding chairs|foldable chair|fold out chair
@@ -559,6 +852,441 @@ Speaker stand|speaker stands
 Television cabinet|tv armoire|tv lift cabinet
 Deck box|garden storage box|patio storage box|outdoor storage box
 Learning tower|kitchen helper|toddler tower
+Knole sofa
+English roll arm sofa
+Bridgewater sofa
+Cabriole sofa
+Mid century sofa
+Bureau bookcase
+Tambour desk
+Carlton House desk
+Bureau Mazarin
+Cabinet on stand
+Encoignure
+Loo table
+Games table
+Chess table
+Backgammon table
+Roulette table
+Rent table
+Sutherland table
+Monastery table
+Navy chair|emeco navy chair
+Victoria ghost chair
+Masters chair
+Eames DCW
+Eames LCW
+Eames rocker
+Eames DSR
+Eiffel chair
+Eames aluminum chair
+Eames storage unit
+Shell chair
+Ercol chair
+Bow back chair
+Fiddleback chair
+Wheelback chair
+Lyre back chair
+Reading chair
+Host chair
+Upholstered chair
+Porter's chair|porters chair
+Hall chair
+Rocking stool
+Dish chair
+Spaghetti chair
+Acapulco chair
+Wicker sofa
+Lloyd Loom chair|loom chair
+Rush chair
+Balans chair
+Organ bench
+Drum throne
+Princess bed
+Smart bed
+Slatted base
+Bateau bed|lit bateau
+Campaign bed
+Gentleman's chest
+Kist
+Mule chest
+Six board chest
+Tower shelf
+Showcase
+Base cabinet
+Wall cabinet
+Console cabinet
+AV unit
+Wet bar
+Printers chest
+Spice cabinet
+Trumeau mirror
+Overmantel mirror
+Outdoor daybed
+Rocking bench
+Glider rocker chair
+Louis XIV chair
+Empire chair
+Biedermeier sofa
+Art deco cabinet
+Duncan Phyfe table
+Arts and crafts chair
+Danish modern chair
+Mid century modern chair
+Salem rocker
+Windsor rocker
+Gustavian chair
+Barcalounger
+Stressless chair
+Lovesac
+Sactional
+Togo sofa
+Ploum sofa
+Mah Jong sofa
+Camaleonda sofa
+Djinn chair
+Herman Miller Aeron|aeron chair
+Steelcase Leap
+Steelcase Gesture
+Herman Miller Embody
+Herman Miller Mirra
+Herman Miller Sayl
+Humanscale Freedom
+Secretlab Titan
+Platner chair
+Platner table
+Nelson bench
+Marshmallow sofa
+Coconut chair
+Wegner round chair
+Flag halyard chair
+Finn Juhl chair
+Chieftain chair
+Drop chair
+Grand Prix chair
+Cone chair
+Heart cone chair
+Pony chair
+LC3 chair
+Isokon long chair
+Stool 60
+Hill House chair
+Argyle chair
+Tube chair
+Elda chair
+Sacco bean bag|sacco chair
+Costes chair
+Well tempered chair
+Rover chair
+Bookworm shelf
+Embryo chair
+Chair One
+Vegetal chair
+DS 600 sofa
+Ribbon chair
+Tongue chair
+Mushroom chair
+Pratone
+Bocca sofa|lips sofa|mae west sofa
+Bibendum chair
+E 1027 table
+Conoid chair
+Maloof rocker
+Bird chair
+Florence Knoll sofa
+Serpentine sofa
+Polyprop chair
+Antelope chair
+Wiggle chair
+Kallax|kallax shelf
+Expedit
+Malm dresser
+Malm bed
+Hemnes dresser
+Lack table
+Ektorp sofa
+Klippan sofa
+Kivik sofa
+Friheten sofa bed
+Soderhamn sofa
+Vimle sofa
+Strandmon chair
+Pello chair
+Ingolf chair
+Stefan chair
+Terje folding chair
+Nisse folding chair
+Adde chair
+Teodores chair
+Lisabo table
+Ingatorp table
+Norden table
+Morbylanga table
+Ekedalen table
+Melltorp table
+Docksta table
+Tarva dresser
+Rast dresser
+Kullen dresser
+Koppang dresser
+Brimnes bed
+Neiden bed
+Nordli dresser
+Songesand bed
+Hauga wardrobe
+Idanas bed
+Pax wardrobe
+Ivar shelf
+Gorm shelf
+Hyllis shelf
+Omar shelf
+Alex drawers
+Micke desk
+Linnmon table
+Bekant desk
+Trotten desk
+Flisat table
+Sundvik crib
+Gulliver crib
+Smagora crib
+Mammut chair
+Antilop high chair
+Trofast storage
+Stuva storage
+Besta unit
+Eket cabinet
+Raskog cart
+Frosta stool
+Marius stool
+Bekvam step stool
+Dalfred bar stool
+Janinge chair
+Tobias chair
+Markus chair
+Millberget chair
+Flintan chair
+Vittsjo shelf
+Liatorp sideboard
+Havsta cabinet
+Fjalkinge shelf
+Aneboda wardrobe
+Askvoll dresser
+Sniglar crib
+Leksvik bed
+Jokkmokk table
+Beddinge sofa bed
+Lycksele sofa bed
+Poang
+Lockheed Lounge
+Safari chair
+Campaign chair
+Officer's chair
+Plantation chair
+Planter's chair
+Morris recliner
+Lift recliner
+Rocker recliner
+Glider recliner
+Push back recliner
+Theater recliner
+Sofa chair
+Chair and ottoman
+Footstool ottoman
+Cocktail ottoman
+Tufted ottoman
+Round ottoman
+Cube ottoman
+Bench ottoman
+Pouf ottoman
+Bolster cushion
+Daybed sofa
+Chaise sectional
+Sleeper sectional
+Reversible sectional
+Loveseat sofa
+Apartment sofa
+Small sofa
+Futon sofa
+Click clack sofa
+Sofa lounger
+Lounge sofa
+Leather sofa
+Velvet sofa
+Fabric sofa
+Beanbag lounger
+Giant bean bag
+Fatboy
+Cardboard chair
+Metal chair
+Steel chair
+Aluminum chair
+Lucite chair
+Perspex chair
+Leather chair
+Velvet chair
+Upholstered bench
+Tufted bench
+Window seat bench
+Blanket bench
+Dining banquette
+Corner bench
+Workbench
+Woodworking bench
+Sawhorse
+Tool bench
+Sewing chair
+Dressing stool
+Makeup stool
+Piano chair
+Cello chair
+Organ stool
+Bistro table set
+Tulip dining table
+Round dining table
+Extendable dining table
+Glass dining table
+Marble dining table
+Live edge dining table
+Pedestal side table
+Nightstand with drawers
+Floating nightstand
+Bedside drawers
+Two drawer chest
+Tall dresser
+Low dresser
+Wide dresser
+Changing dresser
+Kids dresser
+Toy storage unit
+Bookshelf headboard
+Storage headboard
+Bookcase headboard
+Upholstered headboard
+Wingback headboard
+Bed canopy
+Wall system
+Modular shelving
+Industrial shelf
+Pipe shelf
+Wire shelving
+Metal shelving
+Garage shelving
+Pantry shelf
+Kitchen shelf
+Shoe tower
+Shoe organizer
+Hall tree bench
+Entryway cabinet
+Console with drawers
+Sofa back table
+Behind the couch table
+Narrow console
+Secretary cabinet
+Bureau desk
+Desk with drawers
+Height adjustable desk
+Credenza desk
+Bench desk
+Training table
+Seminar table
+Folding banquet table
+Banquet table
+Serving table
+Wedding table
+Sweetheart table
+Cake table
+Gift table
+Head table
+Dessert table
+Prayer table
+Puja table|mandir
+Shrine cabinet|butsudan
+Kamidana
+Prayer bench
+Ambo
+Bimah
+Minbar
+Rehal
+Choir chair
+Throne seat
+Coronation chair
+Speaker's chair
+Judge's bench
+Jury box
+Witness stand
+Rostrum
+Combo desk
+Flip top desk
+Kindergarten table
+Art table
+Craft desk
+Ironing table
+Folding chair set
+Event chair
+Ballroom chair
+Cross back chair
+X back chair
+Napoleon chair
+Phoenix chair
+Ghost stool
+Bar cart table
+Trolley table
+Side cart
+Nesting coffee tables
+Round coffee table
+Square coffee table
+Oval coffee table
+Rectangular coffee table
+Glass coffee table
+Wood coffee table
+Stone coffee table
+Drum coffee table
+Cube table
+Block table
+Waterfall table
+Waterfall coffee table
+Plinth table
+Pedestal coffee table
+Tray top table
+Storage coffee table
+Chest coffee table
+Book cart
+Library cart
+Step ladder chair
+Metamorphic chair
+Metamorphic library steps
+Bed steps
+Pet stairs
+Dog bed
+Cat bed
+Pet sofa
+Cat scratching post
+Bird cage stand
+Terrarium stand
+Plant ladder
+Garden bench seat
+Rattan sofa
+Rattan sectional
+Wicker loveseat
+Teak chair
+Teak table
+Patio loveseat
+Patio rocker
+Patio bench
+Patio bar set
+Fire pit chair
+Hammock swing
+Tree swing
+Rope swing seat
+Pergola swing
+Folding beach chair
+Low beach chair
+Sand chair
+Camping table
+Folding camp table
+Stadium seat
+Bleacher seat
+Weight bench
 
 [drop]
 # Not furniture at all, or a kind of furniture rather than a piece of it.

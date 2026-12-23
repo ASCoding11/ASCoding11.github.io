@@ -295,6 +295,1205 @@ Bilimora
 Mbanza Kongo|mbanza congo
 Durbanville
 Bata
+# Towns and cities with burg, ville or a -ton ending (for prompt 401), from the US, Canada, the UK, Australia,
+# New Zealand and Europe.
+Orangeburg
+Strasburg
+Emmitsburg
+Shippensburg
+Bloomsburg
+Stroudsburg
+East Stroudsburg
+Hollidaysburg
+Waynesburg
+Middleburg
+Lawrenceburg
+Harrodsburg
+Prestonsburg
+Louisburg
+Walsenburg
+Schulenburg
+Elizabethton
+Waynesville
+Boonville
+Batesville
+Coatesville
+Crossville
+Pikeville
+Paintsville
+Shepherdsville
+Campbellsville
+Yanceyville
+Reidsville
+Taylorville
+Hallettsville
+Bellville
+Woodville
+Groton
+Fenton
+Warrenton
+Worthington
+Bennington
+Harrington
+Pennington
+Bridgeton
+Edgerton
+Kenton
+Upton
+Penticton
+Yorkton
+Hinton
+Edmundston
+Campbellton
+Kyneton
+Leeton
+Singleton
+Picton
+Smithton
+Masterton
+Featherston
+Ashburton
+Rolleston
+Ulverston
+Angaston
+Honiton
+Okehampton
+Crediton
+Halton
+Chipping Norton
+Church Stretton
+Kirton
+Tillsonburg
+Orangeville
+Bowmanville
+Kemptville
+Victoriaville
+Boucherville
+Blainville
+Louiseville
+Berthierville
+Plessisville
+Beauceville
+Cowansville
+Princeville
+Marieville
+Wolfville
+Kentville
+Sackville
+Huonville
+Hurstville
+Healesville
+Morrinsville
+Dargaville
+Jedburgh
+Roxburgh
+Valkenburg
+Oostburg
+Aardenburg
+Burgdorf
+Lenzburg
+Aarburg
+Laufenburg
+Korneuburg
+Judenburg
+Mattersburg
+Herzogenburg
+Eggenburg
+Hainburg
+Ahrensburg
+Bad Harzburg
+Burghausen
+Burglengenfeld
+Burgwedel
+Lauenburg
+Wittenburg
+Boizenburg
+Glucksburg
+Hammelburg
+Neuburg an der Donau
+Weissenburg in Bayern
+Bad Berleburg
+Warburg
+Nienburg
+Augustusburg
+Blankenburg
+Burgstadt
+Harburg
+Shlisselburg
+Trouville sur Mer
+Villepinte
+Villemomble
+Villeparisis
+Villetaneuse
+Villefontaine
+Villenave d'Ornon
+Villeneuve Saint Georges
+Villeneuve la Garenne
+Villeneuve les Avignon
+Villefranche de Rouergue
+Villedieu les Poeles
+Ville d'Avray
+Romainville
+Sotteville les Rouen
+Deville les Rouen
+Gonfreville l'Orcher
+Equeurdreville Hainneville
+Merville
+Amneville
+Valenton
+Bonneville
+Belleville sur Saone
+Neuville sur Saone
+Charleville Mezieres
+Joinville le Pont
+Villers la Ville
+Lake Worth
+Lakewood Ranch
+Lenexa
+Lodi
+Lake City
+Lake Forest Park
+Leduc
+Lachine
+Lasalle
+Lac Megantic
+Langen
+Lauda
+Lemgo
+Limburg
+Luckenwalde
+Lauf an der Pegnitz
+Leonberg
+Lehrte
+Lichtenfels
+Lahnstein
+Lagny sur Marne
+Les Sables d'Olonne
+Lambersart
+Lanzarote
+La Laguna
+Los Cristianos
+Lamego
+Loule
+Lousa
+Leidschendam
+Lokeren
+Louvain la Neuve
+Lommel
+Langenthal
+Liestal
+Lillestrom
+Larvik
+Lidkoping
+Ludvika
+Landskrona
+Lemvig
+Lyngby
+Lomza
+Lodz
+Lugansk
+Lida
+Larissa
+Lefkada
+Lakhdaria
+Lobatse
+Lephalale
+Lambarene
+Lonavala
+Lamphun
+Loei
+Langkawi
+Legazpi
+Laiwu
+Lüliang
+Lucea
+Lota
+Lencois
+Lambayeque
+Lithgow
+Lakes Entrance
+Levin
+Labasa
+Letchworth
+Liskeard
+Lymington
+Lanark
+Largs
+Leven
+Livingston
+Lochgilphead
+Letterkenny
+Longford
+Listowel
+Tallulah
+Tonawanda
+Terrace
+Thompson
+Trail
+Thetford Mines
+Tepatitlan
+Texcoco
+Taxco
+Teotihuacan
+Tulum
+Tela
+Teresina
+Tigre
+Tocopilla
+Thurso
+Totnes
+Tralee
+Tramore
+Tullamore
+Thurles
+Tipperary
+Tuam
+Taree
+Tea Gardens
+Toowong
+Taupo
+Timaru
+Te Awamutu
+Thames
+Trappes
+Torgau
+Traunstein
+Tuttlingen
+Tortosa
+Tomar
+Torres Vedras
+Torino
+Terneuzen
+Tiel
+Turnhout
+Thun
+Tonsberg
+Trelleborg
+Trollhattan
+Tornio
+Tabor
+Trebic
+Tirgu Mures
+Travnik
+Togliatti
+Tiksi
+Turkestan
+Tabas
+Tafila
+Thamud
+Tozeur
+Tabarka
+Tillaberi
+Tororo
+Tshwane
+Tzaneen
+Tansen
+Tak
+Trat
+Taiping
+Temerloh
+Tarlac
+Taebaek
+Martinsville
+Monterey
+Moose Jaw
+Mirabel
+Magog
+Matane
+Mascouche
+Matamoros
+Mollendo
+Moron
+Maldonado
+Melaka
+Mae Sot
+Mae Hong Son
+Mukdahan
+Mandaue
+Marawi
+Makati
+Marikina
+Mohe
+Mangalore
+Mysuru
+Mussoorie
+Mapusa
+Mount Abu
+Mahabaleshwar
+Mirpur
+Moulvibazar
+Mannar
+Mazar e Sharif
+Mudanya
+Mozdok
+Mykolaiv
+Molodechno
+Moss
+Molde
+Motala
+Middelfart
+Meppel
+Middelharnis
+Meppen
+Monschau
+Mosbach
+Mulheim an der Ruhr
+Mieres
+Monforte de Lemos
+Matosinhos
+Mirandela
+Moura
+Marmande
+Montreux
+Martigny
+Mendrisio
+Meyrin
+Modling
+Mako
+Mangalia
+Mioveni
+Moldova Noua
+Mladenovac
+Missolonghi
+Marsaskala
+Mallow
+Maynooth
+Midleton
+Monaghan
+Maldon
+Malvern
+Minehead
+Morpeth
+Merimbula
+Moree
+Morwell
+Moruya
+Mount Barker
+Motueka
+Marton
+Mahalapye
+Musina
+Marsa Matruh
+Mahalla
+Altoona
+Alma
+Amos
+Antigonish
+Apizaco
+Arima
+Apure
+Andahuaylas
+Angol
+Anapolis
+Ararat
+Ashby de la Zouch
+Arklow
+Ardee
+Athy
+Ashbourne
+Ales
+Arras
+Aalen
+Aarau
+Altdorf
+Arbon
+Ascona
+Amstetten
+Ansfelden
+Arlon
+Ath
+Arendal
+Alta
+Avesta
+Arvika
+Angelholm
+Abrantes
+Almada
+Angra do Heroismo
+Arandelovac
+Agios Nikolaos
+Argos
+Adapazari
+Adiyaman
+Afyon
+Aydin
+Alushta
+Artemivsk
+Achinsk
+Almalyk
+Abu Kamal
+Al Kut
+Al Hillah
+Akko
+Al Jubail
+Al Khobar
+Al Hofuf
+Al Mukalla
+Aliwal North
+Assab
+Al Fashir
+Al Minya
+Abu Simbel
+Al Bayda
+Ambositra
+Allahabad
+Ampara
+Arughat
+Ayutthaya
+Aranyaprathet
+Alaminos
+Aksu
+Altay
+Anseong
+Auki
+Creston
+Canton
+Fulton
+Wolverton
+Seaton
+Helston
+South Molton
+Midsomer Norton
+Easington
+Haddington
+Galston
+Meyerton
+Stapleton
+Clarkston
+Ellerton
+Elberton
+Brenton
+Kingston upon Hull
+Paddington
+Eketahuna
+Kaikoura
+Leamington
+Moreton in Marsh
+Bourton on the Water
+Bampton
+Kirkby Stephen
+Bilston
+Dunston
+Hetton le Hole
+Haltwhistle
+Shotton
+Felton
+Eaton Socon
+Freiburg
+Neuburg
+Tecklenburg
+Saarburg
+Burg
+Elburg
+Lydenburg
+Burgersdorp
+Magaliesburg
+Postmasburg
+Vredenburg
+Fredericksburg
+Pittsburg
+Edinburg
+Hillsburgh
+Wolfeboro
+Painesville
+Coffeyville
+Maryville
+Farmville
+Shelbyville
+Centreville
+Centerville
+Brookville
+Hodgenville
+Maysville
+Barbourville
+Rogersville
+Greeneville
+Circleville
+Wellsville
+Orrville
+Kittanning
+Bastrop
+Yountville
+Weaverville
+Northville
+Fowlerville
+Bainbridge
+Adairsville
+Dahlonega
+Rushville
+Greencastle
+Granite City
+Platte City
+Hartsville
+Gaffney
+Greenwood
+Trouville
+Villerupt
+Longueville
+Boisbriand
+Bracebridge
+Bridgeville
+Coquilhatville
+Leopoldville
+Stanleyville
+Elisabethville
+Jadotville
+Rouville
+Mareeba
+Cullera
+Villarrica
+Villa Gesell
+Villa Constitucion
+Villeta
+Villarreal
+Villaviciosa
+Leon
+Cluj
+Naga
+Gaza
+Selb
+Roth
+Biel
+Chur
+Sion
+Baar
+Olten
+Enns
+Steyr
+Ried
+Gmund
+Krems
+Huy
+Mol
+Geel
+Diss
+Wick
+Rye
+Troon
+Nairn
+Cupar
+Forres
+Tain
+Kells
+Naas
+Navan
+Trim
+Birr
+Gort
+Doolin
+Bray
+Vire
+Gien
+Lure
+Riom
+Thiers
+Murat
+Brive
+Sarlat
+Apt
+Aue
+Peine
+Werl
+Kehl
+Buhl
+Goch
+Diez
+Mayen
+Prum
+Bitburg
+Daun
+Wittlich
+Bingen
+Olpe
+Lobau
+Zwenkau
+Delitzsch
+Aken
+Hamar
+Bodo
+Voss
+Visby
+Kiruna
+Pitea
+Falun
+Kalix
+Vasa
+Bauska
+Tukums
+Talsi
+Rezekne
+Tapa
+Rakvere
+Valga
+Voru
+Polva
+Varena
+Elk
+Pila
+Kalisz
+Plock
+Sopot
+Brzeg
+Zary
+Zagan
+Glogow
+Kolo
+Kutno
+Jaslo
+Sanok
+Zamosc
+Chelm
+Hel
+Leba
+Ustka
+Puck
+Reda
+Rumia
+Alva
+Boaz
+Clio
+Iola
+Ojai
+Peru
+Taft
+Linn
+Mena
+Vale
+Wray
+Edna
+Mart
+Bude
+Looe
+Duns
+Mold
+Cong
+Lusk
+Reze
+Bron
+Haan
+Plon
+Rees
+Lohr
+Hude
+Lauf
+Cham
+Wehr
+Este
+Atri
+Orte
+Arco
+Olot
+Haro
+Jaca
+Toro
+Mula
+Aspe
+Onda
+Noia
+Inca
+Ovar
+Maia
+Fafe
+Seia
+Gaia
+Nora
+Sola
+Hofn
+Cheb
+Baja
+Paks
+Tata
+Papa
+Senj
+Omis
+Knin
+Kola
+Inta
+Side
+Tank
+Solo
+Poso
+Wuyi
+Suwa
+Naju
+Merv
+Huye
+Siwa
+Coca
+Buga
+Coro
+Apan
+Yoro
+Olds
+Nain
+Pleasant Grove
+Port Townsend
+Presque Isle
+Paradise
+Prince Rupert
+Pembroke
+Parry Sound
+Port Alberni
+Powell River
+Port Moody
+Pointe Claire
+Port Hawkesbury
+Pachuca
+Papantla
+Parral
+Progreso
+Puerto Escondido
+Puerto Morelos
+Puerto Cortes
+Puerto Cabezas
+Puerto Limon
+Puntarenas
+Penonome
+Port Antonio
+Point Fortin
+Port Maria
+Pointe a Pitre
+Puerto Asis
+Pedernales
+Puerto Suarez
+Piriapolis
+Pinamar
+Puerto Varas
+Puerto Aysen
+Puerto Williams
+Patos de Minas
+Penedo
+Paraty
+Pontivy
+Ploermel
+Paimpol
+Pithiviers
+Pezenas
+Propriano
+Prenzlau
+Pinneberg
+Puttgarden
+Parchim
+Pasewalk
+Perleberg
+Pfaffenhofen
+Prien am Chiemsee
+Ploen
+Pijnacker
+Putten
+Poperinge
+Peer
+Pully
+Payerne
+Porrentruy
+Pontresina
+Poschiavo
+Perchtoldsdorf
+Pochlarn
+Pinkafeld
+Padova
+Partinico
+Paola
+Poggibonsi
+Pompeii
+Ponza
+Palafrugell
+Puigcerda
+Pollensa
+Puerto de la Cruz
+Puerto del Rosario
+Puerto Banus
+Peniche
+Penafiel
+Pombal
+Ponte de Lima
+Portalegre
+Portimao
+Povoa de Varzim
+Paredes
+Pomorie
+Petrich
+Panagyurishte
+Pirot
+Pozarevac
+Pyrgos
+Ptolemaida
+Polygyros
+Paralimni
+Pazin
+Porec
+Petrinja
+Ploce
+Portoroz
+Pale
+Prerov
+Pribram
+Pisek
+Pulawy
+Pasvalys
+Preili
+Paide
+Paldiski
+Pavlograd
+Pervomaisk
+Pochaiv
+Pechora
+Polevskoy
+Phonsavan
+Phetchaburi
+Phang Nga
+Pattani
+Phrae
+Phayao
+Pak Chong
+Prachuap Khiri Khan
+Phan Rang
+Prey Veng
+Poipet
+Pekan
+Penampang
+Puerto Galera
+Pasig
+Paranaque
+Pagudpud
+Panglao
+Phuntsholing
+Panauti
+Puducherry
+Perambalur
+Parli
+Pratapgarh
+Purulia
+Pathanamthitta
+Peddapalli
+Pithoragarh
+Pauri
+Poonch
+Pulwama
+Pahalgam
+Pasighat
+Panjgur
+Pasni
+Panchagarh
+Polonnaruwa
+Puttalam
+Pinghu
+Penglai
+Pingtan
+Pingtung
+Popondetta
+Paraparaumu
+Pukekohe
+Petone
+Paihia
+Port Stephens
+Port Kembla
+Proserpine
+Port Elizabeth
+Port Alfred
+Plettenberg Bay
+Parys
+Pobe
+Pout
+Podor
+Pita
+Port Loko
+Paynesville
+Pleebo
+Pankshin
+Port Fuad
+Port Tewfik
+Lampasas
+Lansdowne
+Lantana
+Lapeer
+Larkspur
+Las Animas
+Latrobe
+Lewistown
+Lexington Park
+Lincolnton
+Lindsay
+Litchfield
+Lithonia
+Louisa
+Lovington
+Ludington
+Lac La Biche
+Lacombe
+La Tuque
+L'Assomption
+La Prairie
+La Malbaie
+Labrador City
+Lewisporte
+Lunenburg
+Lerma
+La Piedad
+Los Cabos
+Lazaro Cardenas
+La Antigua
+La Esperanza
+Las Tablas
+Linstead
+Lechería
+Lorica
+Leticia
+Lago Agrio
+Luque
+La Paloma
+La Banda
+Las Heras
+Los Alamos Chile
+Los Vilos
+Lebrija
+Llanes
+Lalin
+Lollar
+Luckau
+Lubben
+Lubbenau
+Lauscha
+Lutherstadt Eisleben
+Lutherstadt Wittenberg
+Lindlar
+Leichlingen
+Lennestadt
+Louviers
+Loudun
+Luçon
+Lamballe
+Landerneau
+Lesneven
+Loches
+Le Touquet
+Le Crotoy
+Le Treport
+Lillebonne
+Lagny
+Livry Gargan
+Landivisiau
+Le Lamentin
+Le Robert
+Le Port
+Le Tampon
+Lamezia
+Latisana
+Lonato
+Lydney
+Lynton
+Lostwithiel
+Langport
+Lechlade
+Lingfield
+Liphook
+Liss
+Laugharne
+Llandeilo
+Llandovery
+Llanidloes
+Llangollen
+Llanberis
+Llandrindod Wells
+Lockerbie
+Langholm
+Lauder
+Lossiemouth
+Limavady
+Lisnaskea
+Lifford
+Lahinch
+Lucan
+Laytown
+Lixnaw
+Lindesberg
+Ljungby
+Lycksele
+Leksand
+Lillesand
+Levanger
+Lieto
+Loviisa
+Laukaa
+Lieksa
+Lapua
+Lokken
+Lyngby Taarbaek
+Lysekil
+Lezajsk
+Lubartow
+Lowicz
+Lebork
+Lancut
+Limanowa
+Litomerice
+Lipany
+Leoben
+Lustenau
+Landeck
+Laa an der Thaya
+Lyss
+Laufen
+Le Locle
+La Chaux de Fonds
+Lugoj
+Lupeni
+Lovech
+Loznica
+Lazarevac
+Livno
+Lukavac
+Lavrio
+Lagkadas
+Lapseki
+Leninsk Kuznetsky
+Lesosibirsk
+Langepas
+Lyantor
+The Colony
+The Dalles
+Thibodaux
+Thousand Palms
+Tolleson
+Tomball
+Tuba City
+Tybee Island
+Tarboro
+Thomaston
+Toccoa
+Tyngsboro
+Temiskaming Shores
+Tecumseh
+Tisdale
+Taber
+Three Hills
+Tofino
+Tumbler Ridge
+Tuktoyaktuk
+Tequila
+Tizimin
+Ticul
+Teapa
+Tenosique
+Tlacotalpan
+Tamazunchale
+Tantoyuca
+Tuxpan
+Tehuantepec
+Tapanatepec
+Tilaran
+Turrialba
+Tunapuna
+Tumeremo
+Tucacas
+Tocaima
+Tolu
+Tafi Viejo
+Tilcara
+Tome Chile
+Taltal
+Tiradentes
+Torres
+Tiete
+Tarrega
+Tafalla
+Tomelloso
+Tarancon
+Torrox
+Teguise
+Tazacorte
+Tondela
+Trofa
+Torres Novas
+Tregastel
+Treguier
+Thouars
+Trets
+Tergnier
+Tourrettes
+Tignes
+Tolentino
+Triggiano
+Taurianova
+Thiene
+Trecate
+Tegernsee
+Tauberbischofsheim
+Templin
+Teterow
+Tonning
+Travemunde
+Trittau
+Trostberg
+Telgte
+Tubbergen
+Tervuren
+Thuin
+Tielt
+Torhout
+Tubize
+Teufen
+Thalwil
+Thusis
+Tulln
+Traun
+Trofaiach
+Telfs
+Ternitz
+Turnov
+Trutnov
+Tachov
+Tisnov
+Tvrdosin
+Tiszaujvaros
+Torokszentmiklos
+Tapolca
+Turda
+Tecuci
+Techirghiol
+Tirgu Neamt
+Toplita
+Turnu Magurele
+Targovishte
+Troyan
+Tryavna
+Teteven
+Topola
+Trstenik
+Tutin
+Tesanj
+Tomislavgrad
+Tribunj
+Tropoje
+Tolo
+Tsotyli
+Tosya
+Tirebolu
+Torbali
+Terme
+Torzhok
+Tynda
+Tulun
+Talgar
+Tekeli
+Tokmok
+Takhiatash
+Tuy Phuoc
+Tachileik
+Toungoo
+Tawang
+Tenkasi
+Thalassery
+Theni
+Tumakuru
+Tadipatri
+Talegaon
+Tasgaon
+Tirora
+Tanda
+Teknaf
+Tulsipur
+Tangalle
 
 [drop]
 # Cities filed under another city's name, which are not a spelling of it.

@@ -302,7 +302,7 @@
   var css = document.createElement('style');
   css.textContent =
     '.sch{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:16px 0 0;padding:14px 16px;' +
-      'background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}' +
+      'background:var(--panel);border:1px solid var(--line);border-radius:14px;box-sizing:border-box;min-width:0;max-width:100%}' +   // (never wider than the smallest phone's screen)
     // Choosing: on a wide screen the title, the search and the choices share one row across the whole column.
     '@media (min-width:860px){.sch:not(.picked){display:grid;grid-template-columns:minmax(200px,auto) minmax(220px,1fr) auto;align-items:center}' +
       '.sch:not(.picked) .sch-find{grid-column:2}.sch:not(.picked) .sch-none,.sch:not(.picked) .sch-form{grid-column:1/-1}}' +
@@ -332,7 +332,7 @@
     '.sch-opt[aria-checked="true"]::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--panel-2)}' +
     '.sch-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}' +
     '.sch [hidden]{display:none!important}' +   // the styles below set display, which would otherwise beat [hidden]
-    '.sch-find{flex:1 1 100%;display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px}' +
+    '.sch-find{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px}' +
     '.sch-find:focus-within{border-color:var(--accent)}' +
     '.sch-find svg{flex:none;color:var(--ink-2)}' +
     '.sch-find input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;padding:9px 0;outline:none}' +

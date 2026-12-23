@@ -6,7 +6,9 @@
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rampline</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/rampline/">
+<meta name="description" content="Rampline: A stunt time-trial racer with loops, ramps and a track builder. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#7cc4ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Nunito:wght@600;700;800;900&display=swap">
 <script src="/namefilter.js"></script>
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the hidden garage while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="rampline" data-name="Rampline" data-items="rl-car rl-paint rl-wheels rl-smoke rl-horn" data-locker="#gxOpen" data-gate="garage"></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Layout: a full-bleed WebGL scene. Menus are cards over a still view of a track; while racing the HUD hugs
    the top edge and the touch buttons the bottom corners; the editor has a bar on top and the piece palette at the bottom. */
@@ -453,6 +456,8 @@ body.touch #edHelp{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../modelkit.js"></script> <!-- the cars, trees and rocks (see README) -->
+<script src="../carkit.js"></script>
 <script src="../keybinds.js"></script>
 <script>
 // ==CORE==
@@ -466,7 +471,10 @@ const DT=1/120,PHYS_V=2;
 // PHYS_NOW 3 (the side-ramp fix) is the same car on the same boards with better contact on roads that twist (banked
 // curves and the wall ride): the body follows the real surface and the ride height is smooth. A run remembers which
 // one it was driven with (car.pv); recordings from before are replayed with the old rules (pv 2), bit for bit.
-const PHYS_NOW=3;
+// PHYS_NOW 4 (the glitch fix, December 2026): one-sided surfaces, closed barrier ends, grip while either side of the car
+// is on the road, landing on a road's near edge, brakes that need grip (see collide, edgeHold and step). Runs from
+// rules 3 replay with rules 3, bit for bit, and all of them share the same boards.
+const PHYS_NOW=4;
 // Car physics. Only + - * / and sqrt are used while stepping (no sin, cos, exp or pow), and the track geometry is
 // rounded to 1/1024 m, so a recording of inputs replays to exactly the same run.
 // PHYS_V 2 (the handling pass): quicker to a higher top speed, sharper steering at low speed, brake-to-drift, spin
@@ -477,7 +485,9 @@ const PH={g:15,ride:0.55,acc:20,vmax:82,brake:32,rev:12,revAcc:10,roll:0.9,drag:
   driftV:14,driftK:1.1,driftAng:0.5,driftTurn:5,dBrake:5,driftKeep:0.5,driftDrag:0.06,
   // air: a share of the road's turn at take-off carries into the air as spin; the air brake (or brake) damps it and levels the car
   carryW:0.45,airDamp:0.35,abDamp:7,abLevel:3.2,outT:0.25,
-  boostAcc:16,boostT:1.4,boostMax:1.3};
+  boostAcc:16,boostT:1.4,boostMax:1.3,
+  // contact rules 4: how far out to each side the car still finds the road under its wheels
+  edgeW:0.7};
 const q=v=>Math.round(v*1024)/1024;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
@@ -591,7 +601,7 @@ function Ctx(B,pc,idx){
     if(type!==3){B.rp.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);B.rc.push(col);B.rpc.push(idx)}
     if(type!==2){
       const N=na?[rv(na),rv(nb),rv(nc)].map(n=>n.map(v=>Math.round(v*4096)/4096)):[fn,fn,fn];
-      B.tris.push({a,b,c,fn,na:N[0],nb:N[1],nc:N[2],type:type===3?1:type,pc:idx,g:gd?rv(gd):null,gc:gd&&this.gcen?this.tp(this.gcen):null,fx:type===0?this.fx|0:this.cap|0,ck:this.cap?this.ck:null,
+      B.tris.push({a,b,c,fn,na:N[0],nb:N[1],nc:N[2],type:type===3?1:type,pc:idx,g:gd?rv(gd):null,gc:gd&&this.gcen?this.tp(this.gcen):null,fx:type===0?this.fx|0:this.cap|0,ck:this.cap?this.ck:null,ci:this.cap===5?this.ci:null,sd:this.side|0,
         x3:x3&&type===0?{n:x3.n.map(n=>rv(n).map(v=>Math.round(v*4096)/4096)),l:x3.l,lane:x3.lane,r:x3.r,q:x3.q,dg:x3.dg}:null});
     }
   };
@@ -637,9 +647,10 @@ function sweep(ctx,fr,n,o){
       ctx.quad(PF(A,xa[k],-SLAB),PF(Z,xz[k],-SLAB),PF(Z,xz[k+1],-SLAB),PF(A,xa[k+1],-SLAB),o.under||C.under,1,mul(A.u,-1));
     }
     ctx.cap=o.tw?3:0; // the two sides of a slab that twists (FX 3): a car riding this piece (PHYS_NOW) never hits its own road's side, it just drops off it
+    ctx.side=1; // every slab's sides (B.SD, for contact rules 4)
     ctx.quad(PF(A,xa[0],0),PF(Z,xz[0],0),PF(Z,xz[0],-SLAB),PF(A,xa[0],-SLAB),side,1,mul(A.s,-1));
     ctx.quad(PF(A,xa[L],0),PF(Z,xz[L],0),PF(Z,xz[L],-SLAB),PF(A,xa[L],-SLAB),side,1,A.s);
-    ctx.cap=0;
+    ctx.cap=0;ctx.side=0;
     if(o.walls){
       const bc=i%2?C.bar:C.bar2;
       for(const sd of [-1,1]){
@@ -656,6 +667,12 @@ function sweep(ctx,fr,n,o){
   for(const [Fk,sg] of [[F[0],-1],[F[n],1]]){
     const x=[-Fk.w/2,Fk.w/2];ctx.cap=4;ctx.ck=ctx.tp(Fk.c).join(',');
     ctx.quad(PF(Fk,x[0],0),PF(Fk,x[1],0),PF(Fk,x[1],-SLAB),PF(Fk,x[0],-SLAB),side,1,mul(Fk.t,sg));
+    // the barriers' two ends (FX 5; contact rules 4 only). Before, a barrier was an open tube, and a car meeting its blunt
+    // start caught the tube's edges; where it carries on into the next piece's barrier the end is inside the wall (FX 6, never hit)
+    // ci: the barrier's inner face (the way it faces, towards the road, and a point on it) for the rule in collide
+    if(o.walls)for(const sd of [-1,1]){const ia=sd*Fk.w/2,oa=sd*(Fk.w/2+BAR_W);ctx.cap=5;ctx.ck='b'+ctx.tp(PF(Fk,(ia+oa)/2,0)).map(v=>Math.round(v*8)).join(',');
+      ctx.ci=[ctx.tv(mul(Fk.s,-sd)),ctx.tp(PF(Fk,ia,0))];
+      ctx.quad(PF(Fk,ia,-SLAB),PF(Fk,oa,-SLAB),PF(Fk,oa,BAR_H),PF(Fk,ia,BAR_H),C.bar,1,mul(Fk.t,sg))}
   }
   ctx.cap=0;
   return F;
@@ -666,6 +683,12 @@ function cone(ctx,x,y,z,r,h,sides,col,rot){
   for(let i=0;i<sides;i++){const a=pts[i],b=pts[(i+1)%sides],m=[(a[0]+b[0])/2-x,h*.4,(a[2]+b[2])/2-z];ctx.tri(a,b,top,col,1,m);ctx.tri(a,b,[x,y,z],col,1,[0,-1,0])}
 }
 function hash2(a,b,c){let h=(a*73856093)^(b*19349663)^(c*83492791);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967296}
+// where a tree or rock stands and how big it is, for drawing (the same numbers buildPiece uses below): the foot of it,
+// its size, how much trunk is added on the ground, and two more random numbers for its turn and tint
+function decoAt(pc){
+  const R=hash2(pc.x,pc.y,pc.z),R2=hash2(pc.z,pc.x,pc.y+7),r=pc.r&3;let x=(R-.5)*3,z=(R2-.5)*3;for(let i=0;i<r;i++){const nx=z,nz=-x;x=nx;z=nz}
+  return {x:x+pc.x*T,y:pc.y*H+(pc.y===0?GROUND_Y:-SLAB),z:z+pc.z*T,s:PIECES[pc.t].deco==='tree'?.8+R*.5:1.4+R*1.4,trunk:pc.y===0?1.6:0,a:R2,b:hash2(pc.z,pc.y+3,pc.x)};
+}
 function buildPiece(B,pc,idx){
   const def=PIECES[pc.t],ctx=new Ctx(B,pc,idx);
   const walls=def.walls&&pc.w;
@@ -748,13 +771,13 @@ function buildTrack(track){
   pillars(B,track.pieces);
   const N=B.tris.length,D=new Float64Array(N*24),TY=new Int8Array(N),FX=new Int8Array(N),PC=new Int32Array(N),GC=new Float64Array(N*3);
   const grid=new Map();let minY=Infinity,maxY=-Infinity,minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
-  const ends=new Map(),endOf=new Map();B.tris.forEach(t=>{if(t.fx===4&&t.type!==0&&endOf.get(t.ck)!==t.pc){endOf.set(t.ck,t.pc);ends.set(t.ck,(ends.get(t.ck)||0)+1)}}); // slab ends that meet another piece's
+  const ends=new Map(),endOf=new Map();B.tris.forEach(t=>{if((t.fx===4||t.fx===5)&&t.type!==0&&endOf.get(t.ck)!==t.pc){endOf.set(t.ck,t.pc);ends.set(t.ck,(ends.get(t.ck)||0)+1)}}); // slab and barrier ends that meet another piece's
   B.tris.forEach((t,i)=>{
     const o=i*24,a=t.a,b=t.b,c=t.c;
     D[o]=a[0];D[o+1]=a[1];D[o+2]=a[2];D[o+3]=b[0]-a[0];D[o+4]=b[1]-a[1];D[o+5]=b[2]-a[2];D[o+6]=c[0]-a[0];D[o+7]=c[1]-a[1];D[o+8]=c[2]-a[2];
     D[o+9]=t.fn[0];D[o+10]=t.fn[1];D[o+11]=t.fn[2];
     for(let k=0;k<3;k++){D[o+12+k]=t.na[k];D[o+15+k]=t.nb[k];D[o+18+k]=t.nc[k];D[o+21+k]=t.g?Math.round(t.g[k]*4096)/4096:0}
-    TY[i]=t.type;FX[i]=t.fx===4?(ends.get(t.ck)>1?2:0):t.fx;PC[i]=t.pc;if(t.gc){GC[i*3]=t.gc[0];GC[i*3+1]=t.gc[1];GC[i*3+2]=t.gc[2]}
+    TY[i]=t.type;FX[i]=t.fx===4?(ends.get(t.ck)>1?2:0):t.fx===5?(ends.get(t.ck)>1?6:5):t.fx;PC[i]=t.pc;if(t.gc){GC[i*3]=t.gc[0];GC[i*3+1]=t.gc[1];GC[i*3+2]=t.gc[2]}
     const x0=Math.min(a[0],b[0],c[0]),x1=Math.max(a[0],b[0],c[0]),y0=Math.min(a[1],b[1],c[1]),y1=Math.max(a[1],b[1],c[1]),z0=Math.min(a[2],b[2],c[2]),z1=Math.max(a[2],b[2],c[2]);
     minY=Math.min(minY,y0);maxY=Math.max(maxY,y1);minX=Math.min(minX,x0);maxX=Math.max(maxX,x1);minZ=Math.min(minZ,z0);maxZ=Math.max(maxZ,z1);
     for(let x=Math.floor(x0/CELL);x<=Math.floor(x1/CELL);x++)for(let y=Math.floor(y0/CELL);y<=Math.floor(y1/CELL);y++)for(let z=Math.floor(z0/CELL);z<=Math.floor(z1/CELL);z++){
@@ -767,6 +790,10 @@ function buildTrack(track){
   const XD=new Float64Array(nx*20);B.tris.forEach((t,i)=>{const j=X3[i];if(j<0)return;const o=j*20,x=t.x3;
     for(let k=0;k<3;k++){XD[o+k]=x.n[0][k];XD[o+3+k]=x.n[1][k];XD[o+6+k]=x.n[2][k];XD[o+9+k]=x.q[k];XD[o+13+k]=x.l[k];XD[o+17+k]=Math.round(x.r[k]*4096)/4096}XD[o+12]=x.dg;XD[o+16]=x.lane});
   B.X3=X3;B.XD=XD;
+  // a barrier's open end (FX 5): the way its inner face faces (rounded like the normals) and how far along that the face is
+  const CI=new Float64Array(N*4);B.tris.forEach((t,i)=>{if(!t.ci)return;const w=t.ci[0].map(v=>Math.round(v*4096)/4096),p=t.ci[1];
+    CI[i*4]=w[0];CI[i*4+1]=w[1];CI[i*4+2]=w[2];CI[i*4+3]=w[0]*p[0]+w[1]*p[1]+w[2]*p[2]});
+  B.CI=CI;B.SD=Uint8Array.from(B.tris,t=>t.sd);
   B.bounds=N?{minX,maxX,minY,maxY,minZ,maxZ}:{minX:-10,maxX:10,minY:0,maxY:0,minZ:-10,maxZ:10};
   B.cps=B.gates.filter(g=>g.k==='cp');B.fin=B.gates.find(g=>g.k==='fin')||null;
   B.spawn=B.spawns[0]||{p:[0,0,-2],f:[0,0,1],u:[0,1,0]};
@@ -788,7 +815,7 @@ function rayCast(B,o,dir,maxT,onlyRoad,facing,pv){
   const ex=[o[0]+dir[0]*maxT,o[1]+dir[1]*maxT,o[2]+dir[2]*maxT];
   gather(B,Math.min(o[0],ex[0]),Math.min(o[1],ex[1]),Math.min(o[2],ex[2]),Math.max(o[0],ex[0]),Math.max(o[1],ex[1]),Math.max(o[2],ex[2]),_cand);
   let best=maxT,bi=-1,bu=0,bv=0;const D=B.D;
-  for(let k=0;k<_cand.length;k++){const i=_cand[k],tyy=B.TY[i];if(onlyRoad===true&&tyy!==0)continue;const b=i*24;
+  for(let k=0;k<_cand.length;k++){const i=_cand[k],tyy=B.TY[i];if(onlyRoad===true&&tyy!==0)continue;if(B.FX[i]>=5&&!(pv>=4))continue;const b=i*24;
     // onlyRoad 'ground': roads, plus the flat tops of solid things (a car that lands on a barrier sits on it)
     if(facing&&(D[b+9]*facing[0]+D[b+10]*facing[1]+D[b+11]*facing[2])<(onlyRoad==="ground"&&tyy!==0?0.75:0.2))continue;
     const e1x=D[b+3],e1y=D[b+4],e1z=D[b+5],e2x=D[b+6],e2y=D[b+7],e2z=D[b+8];
@@ -835,11 +862,13 @@ function snap(car){return {p:car.p.slice(),v:car.v.slice(),f:car.f.slice(),u:car
 // bd: how far the body leans from the car's own up (u). With pv 3 it follows the gap between the surface's real normal
 // (tn) and the frame's (n), so on a road that twists the body pitches with the climb; n and u stay the frame's, which
 // is what the driving itself uses (so the car handles as before). Everywhere else bd is exactly 0 and nothing changes.
+// the contact rules a recording names: 3 up to PHYS_NOW as they are, anything else (none, or from before) 2
+function pvOk(v){return v===3||v===PHYS_NOW?v:2}
 function newCar(B,pv){
   const sp=B.spawn;
   return {p:madd(sp.p,sp.u,PH.ride),v:[0,0,0],f:sp.f.slice(),u:sp.u.slice(),n:sp.u.slice(),gr:true,steer:0,air:0,slip:0,
     step:0,cpt:B.cps.map(()=>-1),last:null,fin:-1,out:0,hit:0,land:0,prevIn:0,resp:0,yaw:0,falls:0,drift:0,boost:0,w:[0,0,0],wg:[0,0,0],ab:false,
-    pv:pv===2?2:PHYS_NOW,bd:[0,0,0],tn:sp.u.slice(),gp:-1,lat:null,lp:-1};
+    pv:pv===2||pv===3?pv:PHYS_NOW,bd:[0,0,0],tn:sp.u.slice(),gp:-1,lat:null,lp:-1};
 }
 // where to draw the car (and where its two spheres sit): p, f, u as arrays. With pv 2 that is the car's own p, f, u.
 function bodyPose(car){
@@ -884,13 +913,35 @@ function collide(B,car,v){
       if(tilt){const b=bodyPose(car),bp=b[0],bf=b[1],bu=b[2];cx=bp[0]+bf[0]*off+bu[0]*PH.sphU;cy=bp[1]+bf[1]*off+bu[1]*PH.sphU;cz=bp[2]+bf[2]*off+bu[2]*PH.sphU}
       else{cx=car.p[0]+car.f[0]*off+car.u[0]*PH.sphU;cy=car.p[1]+car.f[1]*off+car.u[1]*PH.sphU;cz=car.p[2]+car.f[2]*off+car.u[2]*PH.sphU}
       gather(B,cx-R,cy-R,cz-R,cx+R,cy+R,cz+R,_cand);
-      let best=0,bm=null,bi=-1;
+      let best=0,bm=null,bi=-1;const gx=car.p[0]-car.n[0]*PH.ride,gy=car.p[1]-car.n[1]*PH.ride,gz=car.p[2]-car.n[2]*PH.ride; // the road under the car
       for(let j=0;j<_cand.length;j++){const i=_cand[j],b=i*24;
         if(B.TY[i]===0&&car.gr&&(D[b+9]*car.n[0]+D[b+10]*car.n[1]+D[b+11]*car.n[2])>0.5)continue;
-        if(B.FX[i]>=2&&car.gr&&car.pv>=3&&(B.FX[i]===2||B.PC[i]===car.gp))continue;
+        const fx=B.FX[i];
+        if(fx>=5){if(car.pv<4||fx===6)continue}
+        else if(fx>=2&&car.pv>=3&&(fx===2&&(car.gr||car.pv>=4)||car.gr&&B.PC[i]===car.gp))continue;
         closestOnTri(D,i,cx,cy,cz,_c);
         const dx=cx-_c[0],dy=cy-_c[1],dz=cz-_c[2],d2=dx*dx+dy*dy+dz*dz;
-        if(d2>=R*R)continue;const d=Math.sqrt(d2),pen=R-d;
+        if(d2>=R*R)continue;
+        // pv 4: every surface is one-sided. A sphere whose centre is behind a face (the lip of a ramp seen from the
+        // ramp, the end of the road it is about to leave) can't be touching it from outside, so it isn't pushed by it
+        if(car.pv>=4&&dx*D[b+9]+dy*D[b+10]+dz*D[b+11]<0)continue;
+        // pv 4: a car on the road is never stopped by an edge at the level of the road it is on, or by one right under
+        // its sphere (the end of a ramp's lip as the front of the car goes over it used to kick a fast car up and back;
+        // the edge of a loop under the front of a car near the side stopped it dead): only by what stands above the road
+        // and a slab's side reaches only down from the road, so a car on the road meeting one from above is over the edge
+        if(car.pv>=4&&car.gr){const up=dx*car.n[0]+dy*car.n[1]+dz*car.n[2];
+          if((_c[0]-gx)*car.n[0]+(_c[1]-gy)*car.n[1]+(_c[2]-gz)*car.n[2]<0.2||up>0.7*Math.sqrt(d2)||B.SD[i]&&up>0)continue}
+        // pv 4: the blunt start of a barrier (FX 5), met by a car that is inside the line of the barrier's inner face
+        // (coming out of a loop, a wall ride or a gap close to the edge), pushes it back onto the road like the rest of
+        // that barrier would, instead of stopping it on the corner; a car in line with the barrier still hits it head-on
+        if(fx===5){const o=i*4,dl=cx*B.CI[o]+cy*B.CI[o+1]+cz*B.CI[o+2]-B.CI[o+3];
+          if(dl>0){if(dl>=R)continue;const pen=R-dl;if(pen>best){best=pen;bi=i;bm=[B.CI[o],B.CI[o+1],B.CI[o+2]]}continue}}
+        const d=Math.sqrt(d2);
+        // pv 4: a car in the air whose sphere meets the near edge of a road from above (landing a little short, the
+        // nose over the start of the road) lands on it: pushed straight up off the road's surface, not back off the edge
+        if(car.pv>=4&&!car.gr&&B.TY[i]===0&&d>1e-6){const h=dx*D[b+9]+dy*D[b+10]+dz*D[b+11];
+          if(h>0.5*d){const pen=R-h;if(pen>best){best=pen;bi=i;bm=[D[b+9],D[b+10],D[b+11]]}continue}}
+        const pen=R-d;
         if(pen>best){best=pen;bi=i;bm=d>1e-6?[dx/d,dy/d,dz/d]:[D[b+9],D[b+10],D[b+11]]}}
       if(bi<0)break;
       touched=true;
@@ -919,6 +970,16 @@ function gateCross(g,p0,p1,anyDir){
   const fr=s0/(s0-s1),pt=lerp3(p0,p1,fr),d=sub(pt,g.o);
   if(Math.abs(dot(d,g.s))>g.hw)return -1;const h=dot(d,g.u);if(h<-1.5||h>g.h)return -1;
   return fr;
+}
+// pv 4: the car is on the road while the wheels on either side still are. Before, only the middle of the car counted,
+// so a car whose middle had just passed the edge of a road with no barriers had no grip and hung on the edge on its
+// spheres, sliding off sideways. Now a ray from each side of the car looks for the road too, and the road found there
+// is carried across to under the middle of the car (so nothing jumps sideways); off the side of the road, the car drops.
+function edgeHold(B,car,qu,reach){
+  const s=norm(cross(qu,car.f));let best=null;
+  for(const off of [PH.edgeW,-PH.edgeW]){const h=rayCast(B,madd(madd(car.p,qu,0.3),s,off),mul(qu,-1),reach+0.3,'ground',qu,car.pv);
+    if(h&&h.type===0&&h.d-0.3<=reach&&dot(h.n,qu)>0.9&&(!best||h.d<best.d)){h.p=madd(h.p,s,-off);best=h}}
+  return best;
 }
 // inputs: 1 accelerate, 2 brake / reverse, 4 steer left, 8 steer right, 16 back to the last checkpoint (pressed this step),
 // 32 air brake (in the air the brake does the same)
@@ -956,9 +1017,12 @@ function step(B,car,inp){
     else if(car.drift>0){if((car.steer>0.2||car.steer<-0.2)&&(vs>1||vs<-1))car.drift=Math.max(car.drift,0.12);car.drift-=DT}
     const drifting=car.drift>0;
     let ax=0;
-    if(gas&&!brk){if(vf<-0.5)ax=PH.brake;else{const k=vf/PH.vmax;ax=k<1?PH.acc*(1-k*k)*trac:0}}
-    else if(brk&&!gas){if(vf>0.5)ax=-(drifting?PH.dBrake:PH.brake);else ax=vf>-PH.rev?-PH.revAcc*trac:0}
-    else if(gas&&brk){ax=vf>0.5?-(drifting?PH.dBrake:PH.brake*.6):0}
+    // pv 4: the brakes hold only as hard as the tyres are pressed on, like the engine. Before, holding go while rolling
+    // backwards braked at full strength even on a loop's wall or a wall ride, so a slow car could hang there going nowhere
+    const bk=car.pv>=4?trac:1;
+    if(gas&&!brk){if(vf<-0.5)ax=PH.brake*bk;else{const k=vf/PH.vmax;ax=k<1?PH.acc*(1-k*k)*trac:0}}
+    else if(brk&&!gas){if(vf>0.5)ax=-(drifting?PH.dBrake:PH.brake)*bk;else ax=vf>-PH.rev?-PH.revAcc*trac:0}
+    else if(gas&&brk){ax=vf>0.5?-(drifting?PH.dBrake:PH.brake*.6)*bk:0}
     else ax=vf>0?-PH.roll:PH.roll;
     if(car.boost>0){car.boost-=DT;if(!brk&&vf>0&&vf<PH.vmax*PH.boostMax)ax+=PH.boostAcc*trac}
     const dv=ax*DT;
@@ -1017,7 +1081,8 @@ function step(B,car,inp){
   const qu=car.gr?car.n:car.u;
   const vin=Math.max(0,-dot(v,qu))*DT;
   const reach=PH.ride+(car.gr?0.45:0.12)+vin;
-  const hit=rayCast(B,madd(car.p,qu,0.3),mul(qu,-1),reach+0.3,'ground',qu,car.pv);
+  let hit=rayCast(B,madd(car.p,qu,0.3),mul(qu,-1),reach+0.3,'ground',qu,car.pv);
+  if(car.pv>=4&&!(hit&&hit.d-0.3<=reach))hit=edgeHold(B,car,qu,reach)||hit;
   if(hit&&hit.d-0.3<=reach){
     car.tn=hit.tn;car.gp=hit.pc;
     const n2=hit.n,sep=dot(v,n2);
@@ -1324,7 +1389,7 @@ const TRACKS=[
 TRACKS.forEach(t=>{t.m=MED[t.id]||[60000,70000,90000,120000];t.om=OLD_MED[t.id]||null});
 function trackOf(i){const d=TRACKS[i],c=new Course(d.name);d.b(c);const tr=c.done();scatter(tr,fnv(utf8(d.id)),0.22);tr.id=d.id;tr.theme=d.th|0;return tr}
 
-return {TRACKS,TIERS,trackOf,THEMES,T,H,RW,DT,PHYS_V,PHYS_NOW,bodyPose,PH,GROUND_Y,C,PIECES,BY,DIRS,rotT,cellsOf,portsOf,overlaps,buildTrack,rayCast,newCar,step,respawn,snap,
+return {TRACKS,TIERS,trackOf,THEMES,T,H,RW,DT,PHYS_V,PHYS_NOW,pvOk,bodyPose,PH,GROUND_Y,C,PIECES,BY,DIRS,rotT,cellsOf,portsOf,overlaps,buildTrack,decoAt,rayCast,newCar,step,respawn,snap,
   encInputs,decInputs,encodeTrack,decodeTrack,trackKey,cleanName,validate,Course,scatter,runBot,replay,b64enc,b64dec,fnv,framesWorld,
   v:{add,sub,mul,dot,cross,len,norm,madd,lerp3,clamp}};
 })();
@@ -1486,12 +1551,14 @@ function buildScenery(bounds,seed){
   let s=seed>>>0;const rnd=()=>{s=Math.imul(s^(s>>>15),2246822519)+0x9e3779b9>>>0;return s/4294967296};
   const cx=(bounds.minX+bounds.maxX)/2,cz=(bounds.minZ+bounds.maxZ)/2,rad=Math.max(bounds.maxX-bounds.minX,bounds.maxZ-bounds.minZ)/2+140;
   const TT=THEME[curTheme]||THEME[0];
-  const P=[],Cc=[],G=RL.GROUND_Y,cols=TT.hills;
-  for(let i=0;i<46;i++){const a=i/46*Math.PI*2+rnd()*.1,r=rad+rnd()*260,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,h=30+rnd()*90,w=60+rnd()*90,sides=6+Math.floor(rnd()*3);
-    const top=[x,G+h,z];for(let k=0;k<sides;k++){const a0=k/sides*Math.PI*2,a1=(k+1)/sides*Math.PI*2;
-      const p0=[x+Math.cos(a0)*w,G,z+Math.sin(a0)*w],p1=[x+Math.cos(a1)*w,G,z+Math.sin(a1)*w];
-      const m0=[x+Math.cos(a0+.3)*w*.55,G+h*.55,z+Math.sin(a0+.3)*w*.55],m1=[x+Math.cos(a1+.3)*w*.55,G+h*.55,z+Math.sin(a1+.3)*w*.55];
-      const cc=cols[(i+k)%cols.length];addTri(P,Cc,p0,m1,m0,cc);addTri(P,Cc,p0,p1,m1,cc);addTri(P,Cc,m0,m1,top,i%3===0&&h>90?TT.cap:cols[(i+k+2)%cols.length])}}
+  const P=[],Cc=[],G=RL.GROUND_Y,cols=TT.hills,hc=new THREE.Color(),hd=new THREE.Color();
+  // each hill is a ridged cone: rings of points pushed in and out along its ridges, lighter towards the top, bare or snowy caps
+  for(let i=0;i<46;i++){const a=i/46*Math.PI*2+rnd()*.1,r=rad+rnd()*260,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,h=30+rnd()*90,w=60+rnd()*90,sides=11+Math.floor(rnd()*4),capped=i%3===0&&h>90||h>104;
+    const RI=[[1,0],[.8,.2],[.58,.46],[.36,.7],[.15,.9]],ph=rnd()*6,ridge=k=>.84+.13*Math.sin(k*2.4+ph)+.08*Math.sin(k*4.1+ph*2),pt=[];
+    for(let q=0;q<RI.length;q++){const row=[];for(let k=0;k<sides;k++){const an=(k+(q&1)*.5)/sides*Math.PI*2,m=w*RI[q][0]*(1+(ridge(k+(q&1)*.5)-1)*(q?1:.5))*(.94+rnd()*.12);row.push([x+Math.cos(an)*m,q?G+h*(RI[q][1]+(rnd()-.5)*.07):G,z+Math.sin(an)*m])}pt.push(row)}
+    const top=[x+(rnd()-.5)*w*.1,G+h,z+(rnd()-.5)*w*.1],paint=(A,B,C,q,k)=>{const y=((A[1]+B[1]+C[1])/3-G)/h;if(capped&&y>.68+.09*Math.sin(k*1.9+ph))hc.setHex(TT.cap).multiplyScalar(.95);else hc.setHex(cols[(i+(k>>1))%cols.length]).lerp(hd.setHex(cols[(i+q+2)%cols.length]),.5).multiplyScalar(.6+y*.16);addTri(P,Cc,A,B,C,hc.getHex())};
+    for(let q=0;q<RI.length-1;q++)for(let k=0;k<sides;k++){const n=(k+1)%sides,A=pt[q][k],B=pt[q][n],C=pt[q+1][k],D=pt[q+1][n];if(q&1){paint(A,C,D,q,k);B&&paint(A,D,B,q,k)}else{paint(A,C,B,q,k);paint(B,C,D,q,k)}}
+    const L=pt[RI.length-1];for(let k=0;k<sides;k++)paint(L[k],top,L[(k+1)%sides],RI.length,k)}
   hills=triMesh(P,Cc);hills.material.emissive=new THREE.Color(TT.em);hills.receiveShadow=false;scene.add(hills);
   // the ground: round the track a patchwork of flat triangles in slightly different tones of the ground colour, so it isn't
   // one flat colour and you can see it move; its tones fade out towards its edge, where four plain sheets carry on to the
@@ -1510,21 +1577,83 @@ function buildScenery(bounds,seed){
     sheet(cx-F,cz-F,cx+F,z0);sheet(cx-F,z1,cx+F,cz+F);sheet(cx-F,z0,x0,z1);sheet(x1,z0,cx+F,z1);
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
     patch=new THREE.Mesh(g,patchMat);patch.name='patch';patch.position.y=G-0.02;patch.receiveShadow=true;scene.add(patch)}
-  const Q=[],Qc=[];
-  for(let i=0;i<16;i++){const a=rnd()*Math.PI*2,r=rad*.4+rnd()*rad*1.4,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,y=90+rnd()*90,n=3+Math.floor(rnd()*3);
-    for(let k=0;k<n;k++){const ox=x+(k-n/2)*14+rnd()*6,oz=z+rnd()*10,rr=9+rnd()*9,oy=y+rnd()*5;const ico=new THREE.IcosahedronGeometry(rr,0),p=ico.attributes.position;
-      for(let t=0;t<p.count;t+=3){const v=[0,1,2].map(j=>[p.getX(t+j)+ox,p.getY(t+j)*.6+oy,p.getZ(t+j)+oz]);addTri(Q,Qc,v[0],v[1],v[2],p.getY(t)<-2?0xe3ecf6:TT.cloud)}ico.dispose()}}
-  clouds=triMesh(Q,Qc,{fog:false});clouds.material.emissive=new THREE.Color(0x667788);scene.add(clouds);
+  // clouds: a row of round puffs on a flat base, lit from above and shaded underneath
+  const Q=[],up=new THREE.Color(TT.cloud),dn=new THREE.Color(TT.cloud).lerp(new THREE.Color(TT.sky[0]),.22),cc=new THREE.Color();
+  for(let i=0;i<16;i++){const a=rnd()*Math.PI*2,r=rad*.4+rnd()*rad*1.4,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,y=90+rnd()*90,n=4+Math.floor(rnd()*4),turn=a+1.57+(rnd()-.5)*.9; // side-on from the track
+    for(let k=0;k<n;k++){const u=n>1?k/(n-1)*2-1:0,rr=(6+rnd()*4)+(1-u*u)*6,dx=u*n*4.9,dz=(rnd()-.5)*9,ox=x+dx*Math.cos(turn)-dz*Math.sin(turn),oz=z+dx*Math.sin(turn)+dz*Math.cos(turn);
+      const g=MK.blob(12,8,d=>[ox+d[0]*rr,y+Math.max(-rr*.24,d[1]*rr*.86+rr*.2),oz+d[2]*rr*.9]),p=g.attributes.position,c=new Float32Array(p.count*3);
+      for(let j=0;j<p.count;j++){cc.copy(dn).lerp(up,clamp((p.getY(j)-y)/9+.35,0,1));c.set([cc.r,cc.g,cc.b],j*3)}g.setAttribute('color',new THREE.BufferAttribute(c,3));Q.push(g)}}
+  clouds=new THREE.Mesh(MK.join(Q),new THREE.MeshLambertMaterial({vertexColors:true,fog:false,emissive:0x667788}));scene.add(clouds);
+}
+
+/* Trees and rocks. The track's own triangles for them (RL.addPiece's deco part) are what a car hits; they stay in the
+   mesh, so the builder can still click them, but are not drawn. What you see is one instanced mesh each of the models
+   below, the same size and in the same place as the shape you hit. Colours come from the look's map, like the track's. */
+const DECO={};
+function facet(g,colour){ // flat faces, each with one colour from its middle and which way it points
+  const n=g.toNonIndexed();for(const k in n.attributes)if(k!=='position')n.deleteAttribute(k);n.computeVertexNormals();
+  const p=n.attributes.position,N=n.attributes.normal,c=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i+=3){const k=colour((p.getX(i)+p.getX(i+1)+p.getX(i+2))/3,(p.getY(i)+p.getY(i+1)+p.getY(i+2))/3,(p.getZ(i)+p.getZ(i+1)+p.getZ(i+2))/3,N.getY(i),i);for(let j=0;j<3;j++)c.set([k.r,k.g,k.b],(i+j)*3)}
+  n.setAttribute('color',new THREE.BufferAttribute(c,3));return n;
+}
+function mergeFacets(L){let n=0;L.forEach(g=>n+=g.attributes.position.count);const g=new THREE.BufferGeometry();for(const k of ['position','normal','color']){const a=new Float32Array(n*3);let o=0;L.forEach(q=>{a.set(q.attributes[k].array,o);o+=q.attributes[k].array.length});g.setAttribute(k,new THREE.BufferAttribute(a,3))}return g}
+function decoGeo(kind,th,low){
+  const key=kind+th+(low?'l':'h');if(DECO[key])return DECO[key];
+  const map=(THEME[th]||THEME[0]).map,col=h=>new THREE.Color(map[h]!=null?map[h]:h),out=new THREE.Color();let g;
+  const hs=(i,j)=>{const v=Math.sin(i*12.9898+j*78.233)*43758.5453;return v-Math.floor(v)};
+  if(kind!=='rock'){ // unit scale s=1, the leaves start at y=0, the trunk goes down from there (a short one for a tree up on a deck): tiers of drooping, ragged branches, light at the tips
+    const leaf=col(RL.C.leaf),leaf2=col(RL.C.leaf2),bark=col(RL.C.trunk),snow=th===1,L=[],TI=low?[[0,2.7,2.5],[1.9,2.1,2.2],[3.5,1.35,1.7]]:[[-.1,2.75,2.1],[1.15,2.3,1.95],[2.35,1.8,1.7],[3.45,1.25,1.75]];
+    TI.forEach(([y,r,h],t)=>{const n=low?7:11,rows=[[1,-.32],[.6,.42],[.0,1]],pos=[],idx=[];
+      rows.forEach(([f,u],q)=>{for(let k=0;k<n*2;k++){const a=(k+t*.7)/(n*2)*Math.PI*2,j=k&1?.72+.08*hs(k,t):1.02+.1*(hs(k,t+3)-.5),m=q===0?r*j:r*f*(1+(j-.87)*.5);pos.push(Math.cos(a)*m,y+(q===0?(k&1?.16:-.18-.12*hs(k,t+9)):u*h),Math.sin(a)*m)}});
+      const w=n*2;for(let q=0;q<2;q++)for(let k=0;k<w;k++){const A=q*w+k,B=q*w+(k+1)%w,C=A+w,D=B+w;idx.push(A,C,B);if(q<1)idx.push(B,C,D)}
+      const c0=pos.length/3;pos.push(0,y+.12*h,0);for(let k=0;k<w;k++)idx.push(c0,k,(k+1)%w); // the shaded underside
+      const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));b.setIndex(idx);
+      L.push(facet(b,(x,yy,z,ny,i)=>{const e=Math.hypot(x,z)/r,v=hs(i,t);if(ny<0)return out.copy(leaf).multiplyScalar(.5);if(snow)return out.copy(leaf).lerp(leaf2,clamp((ny-.18)*1.9+v*.45-.05,0,1));return out.copy(leaf).lerp(leaf2,clamp(.12+t*.16+(e-.4)*.5+v*.22,0,1)).multiplyScalar(.9+v*.14)}))});
+    const sd=low?6:9,cyl=(a,b,y1,y0)=>{const q=new THREE.CylinderGeometry(a,b,y1-y0,sd,1,true);q.translate(0,(y0+y1)/2,0);return q};
+    for(const q of kind==='treeUp'?[cyl(.32,.5,.5,-1.3),cyl(.5,.8,-1.3,-2.1)]:[cyl(.3,.46,.5,-2.5),cyl(.46,.9,-2.5,-4.1)])L.push(facet(q,(x,y,z,ny,i)=>out.copy(bark).multiplyScalar(.82+.3*hs(i,1))));
+    g=mergeFacets(L);
+  }else{ // a rock of radius 1: a big one with two smaller leaning on it
+    const c1=col(RL.C.rock),c2=col(RL.C.rock2),one=(ox,oz,r,h,sd)=>facet(MK.blob(low?7:10,low?5:7,d=>{const n=1+.16*Math.sin(d[0]*3.1+sd)+.14*Math.sin(d[2]*3.7+sd*2)+.08*Math.sin(d[1]*5+sd*3),f=d[1]>.55?.86:1;return [ox+d[0]*r*n,h*(.42+d[1]*.6*n*f),oz+d[2]*r*n]}),(x,y,z,ny,i)=>out.copy(c2).lerp(c1,clamp(ny*.7+.3+hs(i,sd)*.25,0,1)).multiplyScalar(ny>.55?1.1:.94));
+    g=mergeFacets(low?[one(0,0,.86,1.5,1)]:[one(-.05,0,.8,1.5,1),one(.62,.42,.36,.62,2.3),one(-.55,.6,.27,.42,4.1)]);
+  }
+  g.computeBoundingSphere();return (DECO[key]=g);
+}
+function tuftGeo(th){ // eleven bent blades, the ground's colour at the foot; they face up for the light, like the ground they stand on
+  const key='tuft'+th;if(DECO[key])return DECO[key];const P=[],C=[],N=[],g=new THREE.BufferGeometry(),a=new THREE.Color((THEME[th]||THEME[0]).ground).multiplyScalar(.92),b=new THREE.Color([0x8fd062,0xf4f8fb,0xb79a4c][th]||0x8fd062);
+  for(let i=0;i<11;i++){const t=i/11*6.283+i*.7,r=.1+(i%4)*.09,h=.34+((i*7)%5)*.1,w=.055,x=Math.cos(t)*r,z=Math.sin(t)*r,l=.1+(i%3)*.09,X=-Math.sin(t)*w,Z=Math.cos(t)*w;
+    for(const f of [1,-1]){P.push(x-X*f,0,z-Z*f,x+X*f,0,z+Z*f,x+Math.cos(t)*l,h,z+Math.sin(t)*l);C.push(a.r,a.g,a.b,a.r,a.g,a.b,b.r,b.g,b.b);N.push(0,1,0,0,1,0,0,1,0)}}
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return (DECO[key]=g);
+}
+// what hangs off a track mesh when it goes: the road lines' own shape, and the trees' and rocks' places (their shapes are kept)
+const dropKids=o=>o.children.forEach(c=>{if(c.isInstancedMesh)c.dispose&&c.dispose();else c.geometry.dispose()});
+const decoMat=new THREE.MeshLambertMaterial({vertexColors:true}),hideMat=new THREE.MeshBasicMaterial({visible:false});
+function makeDeco(pieces,th){
+  const L={tree:[],treeUp:[],rock:[]},low=!hiQ(),out=[],q=new THREE.Quaternion(),e=new THREE.Euler(),m=new THREE.Matrix4(),v=new THREE.Vector3(),s3=new THREE.Vector3(),c=new THREE.Color();
+  for(const pc of pieces){const d=RL.PIECES[pc.t];if(d&&L[d.deco])L[d.deco==='tree'&&pc.y?'treeUp':d.deco].push(RL.decoAt(pc))}
+  for(const k in L){if(!L[k].length)continue;const im=new THREE.InstancedMesh(decoGeo(k,th|0,low),decoMat,L[k].length);
+    L[k].forEach((o,i)=>{q.setFromEuler(e.set(0,o.a*6.283,0));s3.setScalar(o.s);v.set(o.x,k==='rock'?o.y:o.y+o.trunk+2*o.s,o.z);im.setMatrixAt(i,m.compose(v,q,s3));const t=.9+.2*o.b;im.setColorAt(i,c.setRGB(t*(.97+.06*o.a),t,t*(1.03-.06*o.a)))});
+    im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;im.name=k+'s';out.push(im)}
+  if(!low){ // Pretty only: tufts of grass (dry brush in the canyon) on the empty ground round the track, the same ones every time
+    const used=new Set(),T=RL.T;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const pc of pieces){for(const o of RL.cellsOf(pc)){const k=o.split(',');used.add(k[0]+','+k[2])}x0=Math.min(x0,pc.x);x1=Math.max(x1,pc.x);z0=Math.min(z0,pc.z);z1=Math.max(z1,pc.z)}
+    const at=[],h=(a,b,k)=>{const n=Math.sin(a*127.1+b*311.7+k*74.7)*43758.5453;return n-Math.floor(n)},skip=Math.max(.35,1-1500/((x1-x0+7)*(z1-z0+7)*2));
+    for(let x=x0-3;x<=x1+3;x++)for(let z=z0-3;z<=z1+3;z++){if(used.has(x+','+z))continue;for(let k=0;k<2;k++)if(h(x,z,k)>skip)at.push([(x+h(x,z,k+3)-.5)*T,(z+h(x,z,k+6)-.5)*T,h(x,z,k+9)])}
+    if(at.length){const im=new THREE.InstancedMesh(tuftGeo(th|0),decoMat,at.length);at.forEach((o,i)=>{q.setFromEuler(e.set(0,o[2]*6.283,0));im.setMatrixAt(i,m.compose(v.set(o[0],RL.GROUND_Y-.03,o[1]),q,s3.setScalar(.7+o[2]*.75)));im.setColorAt(i,c.setScalar(.86+((o[2]*7)%1)*.24))});im.frustumCulled=false;im.receiveShadow=true;im.name='grass';out.push(im)}
+  }
+  return out;
 }
 
 // the track: one merged, flat-shaded mesh built from the same triangles the physics uses
 let trackMesh=null,gateObjs=[];
 const trackMat=new THREE.MeshLambertMaterial({vertexColors:true});
-function makeTrackMesh(B,th){
-  const n=B.rp.length/3,pos=new Float32Array(B.rp),col=new Float32Array(n*3),c=new THREE.Color(),map=(THEME[th|0]||THEME[0]).map;
-  for(let t=0;t<B.rc.length;t++){const h=B.rc[t];c.setHex(map[h]!=null?map[h]:h);for(let k=0;k<3;k++){const o=(t*3+k)*3;col[o]=c.r;col[o+1]=c.g;col[o+2]=c.b}}
+function makeTrackMesh(B,th,pieces){
+  const n=B.rp.length/3,N=B.rc.length,pos=new Float32Array(B.rp.length),col=new Float32Array(n*3),c=new THREE.Color(),map=(THEME[th|0]||THEME[0]).map,rpc=new Array(N);
+  const deco=t=>{const d=pieces&&pieces[B.rpc[t]]&&RL.PIECES[pieces[B.rpc[t]].t];return !!d&&(d.deco==='tree'||d.deco==='rock')};
+  let i=0,shown=0;for(let pass=0;pass<2;pass++){for(let t=0;t<N;t++){if(deco(t)!==!!pass)continue; // trees and rocks go last: see makeDeco
+      const h=B.rc[t];c.setHex(map[h]!=null?map[h]:h);for(let k=0;k<9;k++)pos[i*9+k]=B.rp[t*9+k];for(let k=0;k<3;k++)col.set([c.r,c.g,c.b],i*9+k*3);rpc[i++]=B.rpc[t]}if(!pass)shown=i}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
-  const m=new THREE.Mesh(g,trackMat);m.castShadow=true;m.receiveShadow=true;m.userData.rpc=B.rpc;return m;
+  g.addGroup(0,shown*3,0);if(shown<N)g.addGroup(shown*3,(N-shown)*3,1);
+  const m=new THREE.Mesh(g,pieces?[trackMat,hideMat]:trackMat);m.castShadow=true;m.receiveShadow=true;m.userData.rpc=rpc;
+  if(pieces)makeDeco(pieces,th).forEach(o=>m.add(o));return m;
 }
 // Painted centre dashes: their own drawn-only mesh a hair above the road, made from the same frames the road is swept
 // from (every other segment, so they line up with the kerb stripes). The road's own triangles are not touched.
@@ -1564,76 +1693,47 @@ function paintGates(car){gateObjs.forEach(o=>{const g=o.userData.g;if(g.k!=='cp'
 // ---------- cars ----------
 const CARS=[{id:'pebble',name:'Pebble'},{id:'dart',name:'Dart'},{id:'hopper',name:'Hopper'}];
 const PAINT=[0xff5a4e,0xffc21a,0x2f9bff,0x34d27f,0xa66bff,0xff7ab8,0xf8fafc,0x2a3346];
-function carGeo(kind,paint,pat,acc){
-  const P=[],Cc=[];
-  const box=(x,y,z,sx,sy,sz,col,top)=>{const x0=x-sx/2,x1=x+sx/2,y0=y,y1=y+sy,z0=z-sz/2,z1=z+sz/2,tc=top==null?col:top;
-    const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
-    const F=[[0,2,1,0,3,2,col],[4,5,6,4,6,7,col],[0,4,7,0,7,3,col],[1,2,6,1,6,5,col],[3,7,6,3,6,2,tc],[0,1,5,0,5,4,col]];
-    for(const f of F){addTri(P,Cc,v[f[0]],v[f[1]],v[f[2]],f[6]);addTri(P,Cc,v[f[3]],v[f[4]],v[f[5]],f[6])}};
-  let qc=null; // when set, quads are turned to face away from this point
-  const quad=(a,b,c,d,col)=>{if(qc){const n=[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])];
-    if((a[0]-qc[0])*n[0]+(a[1]-qc[1])*n[1]+(a[2]-qc[2])*n[2]<0){const t=b;b=d;d=t}}addTri(P,Cc,a,b,c,col);addTri(P,Cc,a,c,d,col)};
-  const dark=0x1d2333,glass=0x9fd8ff,light=0xfff6c8,tail=0xff3344;
-  const prism=(x0,x1,y0,y1,zb0,zb1,zt0,zt1,ti,col,glass)=>{ // a cabin: bottom from zb0 to zb1, roof from zt0 to zt1, roof narrower by ti
-    const a=[x0,y0,zb0],b=[x1,y0,zb0],c=[x1,y0,zb1],d=[x0,y0,zb1],e=[x0+ti,y1,zt0],f=[x1-ti,y1,zt0],g=[x1-ti,y1,zt1],h=[x0+ti,y1,zt1];
-    const cen=[(x0+x1)/2,(y0+y1)/2,(zb0+zb1+zt0+zt1)/4];
-    const oq=(p,q,r,t,cc)=>{const n=[(q[1]-p[1])*(r[2]-p[2])-(q[2]-p[2])*(r[1]-p[1]),(q[2]-p[2])*(r[0]-p[0])-(q[0]-p[0])*(r[2]-p[2]),(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])];
-      const o=(p[0]-cen[0])*n[0]+(p[1]-cen[1])*n[1]+(p[2]-cen[2])*n[2];if(o<0)quad(p,t,r,q,cc);else quad(p,q,r,t,cc)};
-    oq(e,f,g,h,col);oq(d,c,g,h,glass);oq(a,b,f,e,glass);oq(a,d,h,e,glass);oq(b,c,g,f,glass)};
-  if(kind===0){ // Pebble: a round little hatchback
-    box(0,-.22,0,1.86,.52,3.7,paint);
-    prism(-.84,.84,.3,.82,-1.55,.75,-1.3,.15,.12,paint,glass);
-    box(0,.04,1.86,1.5,.2,.08,dark);box(0,-.2,0,1.9,.12,3.74,dark);
-    box(.62,.12,1.86,.36,.14,.06,light);box(-.62,.12,1.86,.36,.14,.06,light);box(.66,.12,-1.86,.3,.14,.06,tail);box(-.66,.12,-1.86,.3,.14,.06,tail);
-  }else if(kind===1){ // Dart: a low wedge with a wing
-    const w=.95,y0=-.25;qc=[0,y0+.2,0];
-    quad([-w,y0+.42,1.95],[w,y0+.42,1.95],[w,y0+.62,.2],[-w,y0+.62,.2],paint);
-    quad([-w,y0+.62,.2],[w,y0+.62,.2],[w,y0+.72,-1.9],[-w,y0+.72,-1.9],paint);
-    box(0,y0,0,1.9,.42,3.9,paint,paint);quad([-w,y0+.42,1.95],[-w,y0+.42,-1.95],[-w,y0+.72,-1.9],[-w,y0+.62,.2],paint);
-    quad([w,y0+.42,1.95],[w,y0+.62,.2],[w,y0+.72,-1.9],[w,y0+.42,-1.95],paint);
-    quad([-w,y0+.42,-1.95],[w,y0+.42,-1.95],[w,y0+.72,-1.9],[-w,y0+.72,-1.9],dark);
-    qc=null;box(0,y0+.62,-.25,1.2,.36,1.3,glass,dark);
-    box(.75,y0+.72,-1.7,.12,.35,.12,dark);box(-.75,y0+.72,-1.7,.12,.35,.12,dark);box(0,y0+1.05,-1.75,2.0,.07,.55,paint);
-    box(.62,y0+.28,1.96,.4,.1,.05,light);box(-.62,y0+.28,1.96,.4,.1,.05,light);box(0,y0+.3,-1.97,1.4,.12,.05,tail);
-  }else{ // Hopper: an open buggy with a roll cage
-    box(0,-.18,0,1.5,.36,3.4,paint);box(0,.18,.95,1.3,.22,1.2,paint);box(0,.18,-1.25,1.2,.3,.8,dark);
-    box(0,.18,-.25,.9,.4,.8,0x30384d);
-    for(const sx of [-.62,.62]){box(sx,.18,.35,.1,.85,.1,dark);box(sx,.18,-.75,.1,.85,.1,dark);box(sx,1.0,-.2,.1,.1,1.2,dark)}
-    box(0,1.0,.35,1.34,.1,.1,dark);box(0,1.0,-.75,1.34,.1,.1,dark);
-    box(.45,.4,1.56,.26,.18,.06,light);box(-.45,.4,1.56,.26,.18,.06,light);box(0,.1,1.72,1.4,.14,.12,paint);
-  }
-  // patterns in the second colour: 1 racing stripe, 2 twin stripes, 3 two-tone
-  if(pat&&acc!=null){
-    const strips=pat===1?[[0,.42]]:pat===2?[[-.3,.2],[.3,.2]]:[];
-    for(const [sx,w] of strips){
-      if(kind===0){box(sx,.3,1.3,w,.025,1.12,acc);box(sx,.82,-.57,w*.9,.025,1.4,acc);box(sx,.3,-1.7,w,.025,.3,acc)}
-      else if(kind===1){const y0=-.25;qc=null;quad([sx-w/2,y0+.435,1.95],[sx+w/2,y0+.435,1.95],[sx+w/2,y0+.635,.2],[sx-w/2,y0+.635,.2],acc);quad([sx-w/2,y0+.635,.2],[sx+w/2,y0+.635,.2],[sx+w/2,y0+.735,-1.9],[sx-w/2,y0+.735,-1.9],acc);
-        quad([sx-w/2,y0+.635,.2],[sx-w/2,y0+.735,-1.9],[sx+w/2,y0+.735,-1.9],[sx+w/2,y0+.635,.2],acc);quad([sx-w/2,y0+.435,1.95],[sx-w/2,y0+.635,.2],[sx+w/2,y0+.635,.2],[sx+w/2,y0+.435,1.95],acc)}
-      else{box(sx,.4,.95,w,.025,1.2,acc);box(sx,.18,-.1,w,.02,1.5,acc)}}
-    if(pat===3){if(kind===0)box(0,-.23,0,1.9,.22,3.76,acc);else if(kind===1)box(0,-.26,0,1.94,.18,3.94,acc);else box(0,-.19,0,1.54,.16,3.44,acc)}
-  }
-  return triMesh(P,Cc).geometry;
+MK.linear=false; // colours here go to the screen as they are written
+/* The three cars are made by ../carkit.js, to the sizes the game always used (length, width, axles and wheels), standing
+   PH.ride below the car's middle like the physics has it. pat and acc: 1 racing stripe, 2 twin stripes, 3 two-tone, in the
+   second colour. low: the lighter shape, for ghosts, phones and the Fast graphics setting. Shapes are kept, so a dozen
+   ghosts in the same car are built once; dispose() on a car leaves these alone (geometry.userData.keep). */
+const CARSPEC=[{kind:'compact',L:3.72,W:1.84,H:1.41,wb:[1.2,-1.2],wr:.36,ww:.28,chrome:true},{kind:'hyper',L:3.95,W:1.94,H:1.06,wb:[1.28,-1.28],wr:.35,ww:.32},{L:3.4,W:2.26,H:1.66,wb:[1.15,-1.15],wr:.46,ww:.42}];
+const carGeos=new Map(),hex6=c=>'#'+(c>>>0).toString(16).padStart(6,'0');
+// glossy paint reflects some sky on top of its colour, so the colour under it is a shade deeper than the one you picked
+const deep=c=>{const k=new THREE.Color(c),h=k.getHSL({h:0,s:0,l:0});return h.s<.2?hex6(c):'#'+k.setHSL(h.h,Math.min(1,h.s*1.08),h.l*.86).getHexString()};
+function carGeo(kind,paint,pat,acc,low){
+  const key=[kind,paint,pat|0,pat?acc:'',low?0:1].join();let g=carGeos.get(key);if(g){carGeos.delete(key);carGeos.set(key,g);return g}
+  const o=Object.assign({paint:deep(paint),glass:'#22455f',detail:low?0:1},CARSPEC[kind]||CARSPEC[0]),c2=pat&&acc!=null?deep(acc):null;
+  if(c2){if(pat===1)o.stripe={c:c2,x:[0],w:.4};else if(pat===2)o.stripe={c:c2,x:[-.24,.24],w:.18};else o.lower=c2}
+  if(kind===2)o.second=c2||(paint===0xf8fafc?'#ff5a4e':'#f4f1e8');
+  const m=kind===2?MK.buggy(o):MK.car(o);g=MK.join([m.geo,m.tail]);g.translate(0,-RL.PH.ride,0);g.userData.keep=true;carGeos.set(key,g);
+  if(carGeos.size>36){const k=carGeos.keys().next().value;carGeos.get(k).dispose();carGeos.delete(k)}
+  return g;
 }
-const WHEEL={0:{x:.86,z:1.2,r:.36,w:.32},1:{x:.9,z:1.28,r:.35,w:.36},2:{x:.92,z:1.15,r:.46,w:.42}};
+const WHEEL={0:{x:.76,z:1.2,r:.36,w:.28},1:{x:.79,z:1.28,r:.35,w:.32},2:{x:.92,z:1.15,r:.46,w:.42}}; // where the wheels are drawn (the physics has its own)
 const RIMS=[{name:'Silver',c:0xcfd6e2},{name:'Gold',c:0xffc61a},{name:'Black',c:0x2a3346},{name:'Neon',c:0x3ddc97}];
-const wheelGeos={};
-function wheelGeoFor(rim){
-  if(wheelGeos[rim])return wheelGeos[rim];const g=new THREE.CylinderGeometry(1,1,1,10);g.rotateZ(Math.PI/2);
-  const p=g.attributes.position,c=new Float32Array(p.count*3),rc=new THREE.Color(RIMS[rim].c);
-  for(let i=0;i<p.count;i++){const hub=Math.abs(p.getX(i))>.45&&Math.hypot(p.getY(i),p.getZ(i))<.6;if(hub)c.set([rc.r,rc.g,rc.b],i*3);else c.set([.13,.13,.143],i*3)}
-  g.setAttribute('color',new THREE.BufferAttribute(c,3));wheelGeos[rim]=g;return g;
+const wheelGeos={},RIMK=['five','multi','dish'];
+// one unit wheel (radius 1, width 1) per rim colour and car: poseCar stretches it to size
+function wheelGeoFor(rim,kind,low){
+  kind=kind|0;const k=rim+'|'+kind+'|'+(low?0:1);if(wheelGeos[k])return wheelGeos[k];const W=WHEEL[kind]||WHEEL[0],w=W.w/W.r;
+  const g=MK.wheel({r:1,w,rim:RIMK[kind]||'five',c:hex6(RIMS[rim].c),knob:kind===2,size:kind===2?.58:.7,tyre:'#1c1d22',detail:low?0:1});g.scale(1/w,1,1);return (wheelGeos[k]=g);
 }
-const wheelGeo=wheelGeoFor(0);
+// paint, glass and tyres in one material: it reads its shine from the shape, and reflects a small made-up sky (Pretty only)
+const kitMats={};
+function kitMat(){const q=hiQ()?1:0;if(!kitMats[q])kitMats[q]=q?MK.mat({env:.55,more:{envMap:MK.env(renderer,{sky:'#5aa6f2',horizon:'#e9f5ff',ground:'#7d9471',lights:[[14,30,10,12,'#ffffff',2]]})}}):MK.mat({low:true});return kitMats[q]}
 function makeCarObj(kind,paint,ghost,look){
   look=look||{};
   const grp=new THREE.Group(),body=new THREE.Group();grp.add(body);
-  const mat=ghost?new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:.42,depthWrite:false,emissive:0x2a4a66}):new THREE.MeshLambertMaterial({vertexColors:true});
   const cx=GX&&look.x?GX.build(kind,paint,look):null; // the hidden garage: {geo, wgeo, W (its wheels, or null), hood}
-  const bm=new THREE.Mesh(cx?cx.geo:carGeo(kind,paint,look.pat|0,look.acc!=null?PAINT[look.acc]:null),mat);bm.castShadow=!ghost;body.add(bm);
-  const wm=new THREE.InstancedMesh(cx&&cx.wgeo||wheelGeoFor(look.rim|0),ghost?new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:.38,depthWrite:false}):new THREE.MeshLambertMaterial({vertexColors:true}),cx&&cx.W?cx.W.length:4);
+  const low=ghost||!hiQ(),geo=cx?cx.geo:carGeo(kind,paint,look.pat|0,look.acc!=null?PAINT[look.acc]:null,low),wg=cx&&cx.wgeo||wheelGeoFor(look.rim|0,kind,low);
+  const matFor=(g,op)=>ghost?new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,opacity:op,depthWrite:false,emissive:op>.4?0x2a4a66:0}):g.attributes.surf?kitMat():new THREE.MeshLambertMaterial({vertexColors:true});
+  const mat=matFor(geo,.42),wmat=matFor(wg,.38),drop=m=>{if(m!==kitMats[0]&&m!==kitMats[1])m.dispose()};
+  const bm=new THREE.Mesh(geo,mat);bm.castShadow=!ghost;bm.receiveShadow=!ghost;body.add(bm);
+  const wm=new THREE.InstancedMesh(wg,wmat,cx&&cx.W?cx.W.length:4);
   wm.castShadow=!ghost;wm.frustumCulled=false;grp.add(wm);
   if(ghost)grp.renderOrder=2;
-  return {grp,body,bm,wm,kind,W:cx&&cx.W,hood:!!(cx&&cx.hood),spin:0,susp:0,suspV:0,dispose(){bm.geometry.dispose();mat.dispose();wm.material.dispose();wm.dispose&&wm.dispose()}};
+  return {grp,body,bm,wm,kind,W:cx&&cx.W,hood:!!(cx&&cx.hood),spin:0,susp:0,suspV:0,dispose(){if(!geo.userData.keep)geo.dispose();drop(mat);drop(wmat);wm.dispose&&wm.dispose()}};
 }
 const _m4=new THREE.Matrix4(),_q=new THREE.Quaternion(),_v=new THREE.Vector3(),_s=new THREE.Vector3(1,1,1),_e=new THREE.Euler();
 const _bx=new THREE.Vector3(),_by=new THREE.Vector3(),_bz=new THREE.Vector3();
@@ -1704,9 +1804,9 @@ function trailStep(p,f,u,car,dt){
 // keeping every step's pose, so racing up to 10 ghosts costs almost nothing, a restart doesn't drive them again, and the
 // replay viewer can jump anywhere in a run. Ghosts never touch your car.
 const GF=12; // floats a step: p(3) f(3) u(3) steer, forward speed, flags (1 in the air, 2 falling, 4 finished)
-// A recording remembers the contact rules it was driven with (rec.pv, set by tagRec; none means from before PHYS_NOW: 2).
-const tagRec=(rec,v)=>{if(rec)rec.pv=+v===RL.PHYS_NOW?RL.PHYS_NOW:2;return rec};
-const pvOf=rec=>rec&&rec.pv===RL.PHYS_NOW?RL.PHYS_NOW:2;
+// A recording remembers the contact rules it was driven with (rec.pv, set by tagRec: 2, 3 or PHYS_NOW; none means 2).
+const tagRec=(rec,v)=>{if(rec)rec.pv=RL.pvOk(+v);return rec};
+const pvOf=rec=>rec?RL.pvOk(rec.pv):2;
 function GTrack(B,rec){this.B=B;this.rec=rec;this.car=RL.newCar(B,pvOf(rec));this.n=0;this.cap=rec.length+1;this.P=new Float32Array(this.cap*GF);this.fin=-1;this.put()}
 GTrack.prototype.put=function(){const c=this.car,o=this.n*GF,P=this.P,b=RL.bodyPose(c),bp=b[0],bf=b[1],bu=b[2];P[o]=bp[0];P[o+1]=bp[1];P[o+2]=bp[2];P[o+3]=bf[0];P[o+4]=bf[1];P[o+5]=bf[2];
   P[o+6]=bu[0];P[o+7]=bu[1];P[o+8]=bu[2];P[o+9]=c.steer;P[o+10]=Vm.len(c.v)*(Vm.dot(c.v,c.f)<0?-1:1);P[o+11]=(c.gr?0:1)|(c.out>0?2:0)|(c.fin>=0?4:0);this.n++};
@@ -1726,7 +1826,7 @@ function labelSprite(text,col){
   const t=new THREE.CanvasTexture(c),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,opacity:.9}));sp.scale.set(2.8,.7,1);sp.renderOrder=6;return sp;
 }
 // which ghosts race with you: your best (Ghost setting) plus the board ghosts you picked for this track, at most 10 together
-function pbGhost(key){const gs=store.get(ghostKey(key),null);if(gs&&(gs.v===RL.PHYS_V||gs.v===RL.PHYS_NOW)&&typeof gs.g==='string'){const r=tagRec(RL.decInputs(gs.g,72000,gs.f||1),gs.v);if(r)return {rec:r,t:gs.t,g:gs.g,v:gs.v}}return null}
+function pbGhost(key){const gs=store.get(ghostKey(key),null);if(gs&&(gs.v===RL.PHYS_V||RL.pvOk(gs.v)>2)&&typeof gs.g==='string'){const r=tagRec(RL.decInputs(gs.g,72000,gs.f||1),gs.v);if(r)return {rec:r,t:gs.t,g:gs.g,v:gs.v}}return null}
 function wantedGhosts(){
   const out=[];
   if(set.ghost&&G.key){const pg=pbGhost(G.key);if(pg)out.push({id:'pb',name:'Your best',rec:pg.rec,car:gar.car,col:-1,lk:myLk(),sig:pg.g.length+':'+pg.t})}
@@ -1844,8 +1944,8 @@ function setTrack(track,key,builtin){
   G.track=track;G.key=key;G.builtin=builtin;
   const t0=performance.now();
   G.B=RL.buildTrack(track);applyTheme(track.theme|0);
-  if(trackMesh){scene.remove(trackMesh);trackMesh.geometry.dispose();trackMesh.children.forEach(c=>c.geometry.dispose())}
-  trackMesh=makeTrackMesh(G.B,track.theme);trackMesh.add(makeRoadLines(track.pieces));scene.add(trackMesh);makeGates(G.B);
+  if(trackMesh){scene.remove(trackMesh);trackMesh.geometry.dispose();dropKids(trackMesh)}
+  trackMesh=makeTrackMesh(G.B,track.theme,track.pieces);trackMesh.add(makeRoadLines(track.pieces));scene.add(trackMesh);makeGates(G.B);
   buildScenery(G.B.bounds,RL.fnv(RL.b64dec(RL.encodeTrack({name:'',pieces:track.pieces}).slice(4))||[1]));
   G.buildMs=performance.now()-t0;
 }
@@ -2205,7 +2305,7 @@ function renderSegs(){
   document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fx===(set.fx?1:0))));
 }
 document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.fx=+b.dataset.fx;saveSet();renderSegs()}));
-document.querySelectorAll('#gfxSeg button').forEach(b=>b.addEventListener('click',()=>{set.gfx=b.dataset.q;saveSet();renderSegs();applyQuality()}));
+document.querySelectorAll('#gfxSeg button').forEach(b=>b.addEventListener('click',()=>{set.gfx=b.dataset.q;saveSet();renderSegs();applyQuality();rebuildCars()}));
 document.querySelectorAll('#camSeg button').forEach(b=>b.addEventListener('click',()=>{set.cam=+b.dataset.c;saveSet();renderSegs()}));
 document.querySelectorAll('#ghostSeg button,#ghostSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.ghost=+b.dataset.g;saveSet();renderSegs();
   if(G.mode==='race'&&G.overlay==='pause'){if(!set.ghost){G.gcar=null;ghostObj.grp.visible=false}}}));
@@ -2326,7 +2426,7 @@ function leaveEditor(){if(ED.grid)ED.grid.visible=false;ED.paste=null;ED.sel=new
 function boundsOf(pcs){if(!pcs.length)return {cx:0,cz:0,r:30};let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const p of pcs){a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.z);d=Math.max(d,p.z)}return {cx:(a+b)/2*T,cz:(c+d)/2*T,r:Math.max(b-a,d-c)*T/2+10}}
 function edRebuild(){
   edB=RL.buildTrack(ED.track);
-  if(edMesh){scene.remove(edMesh);edMesh.geometry.dispose();edMesh.children.forEach(c=>c.geometry.dispose())}edMesh=makeTrackMesh(edB,ED.track.theme);edMesh.add(makeRoadLines(ED.track.pieces));scene.add(edMesh);
+  if(edMesh){scene.remove(edMesh);edMesh.geometry.dispose();dropKids(edMesh)}edMesh=makeTrackMesh(edB,ED.track.theme,ED.track.pieces);edMesh.add(makeRoadLines(ED.track.pieces));scene.add(edMesh);
   if(trackMesh){scene.remove(trackMesh);trackMesh.geometry.dispose();trackMesh=null}
   makeGates(edB);G.B=edB;G.builtin=-1;
   edCheck();
@@ -2581,7 +2681,7 @@ function updateEditor(dt){
 // (prefix rl):
 //   rl-b2-<key>  the board of a track: { n, c, x:0, z:0, h:0, ts, t: best ms, k: car, p: paint, pa: pattern, a: accent,
 //                lk: the hidden garage's look, only when one is worn: see lkOf; pages from before it ignore it }
-//   rl-g2-<key>  the ghost behind it:  { n, c, x:0, z:0, h:0, ts, t: ms, g: the run's inputs (format 2), f: 2, v: 2 or PHYS_NOW }
+//   rl-g2-<key>  the ghost behind it:  { n, c, x:0, z:0, h:0, ts, t: ms, g: the run's inputs (format 2), f: 2, v: the contact rules, 2, 3 or PHYS_NOW }
 //                (<key> is a built-in track's id or a custom track's trackKey; "2" is PHYS_V, so new physics gets new boards.
 //                 v says which contact rules the run was driven with: it is checked, and raced as a ghost, with those)
 //   rl-tracks    published tracks:     { n, c, x:0, z:0, h:0, ts, tr: { <trackKey>: { nm, code, at } } } (at most 5 each)
@@ -2620,7 +2720,7 @@ const Online={
     if(!force&&!(G.builtin>=0||G.community))return;
     try{await this.init();const k2='b'+RL.PHYS_V+'-'+key,mine=await this.ref(k2,this.uid).once('value');const v=mine.val();
       if(v&&+v.t>0&&+v.t<=ms)return;
-      await this.ref('g'+RL.PHYS_V+'-'+key,this.uid).set(Object.assign(this.base(),{t:ms,g,f:2,v:pv===RL.PHYS_NOW?RL.PHYS_NOW:RL.PHYS_V}));
+      await this.ref('g'+RL.PHYS_V+'-'+key,this.uid).set(Object.assign(this.base(),{t:ms,g,f:2,v:RL.pvOk(pv)}));
       const lk=myLk();await this.ref(k2,this.uid).set(Object.assign(this.base(),{t:ms,k:gar.car,p:gar.col,pa:gar.pat,a:gar.acc},lk?{lk}:{}));
       delete this.boards[key];if(G.overlay==='results'&&G.key===key)renderResBoard();
     }catch(e){console.warn('Rampline: upload failed',e&&e.message||e)}
@@ -2644,7 +2744,7 @@ const Online={
   async verify(key,B,e){
     const s=await withTimeout(this.ref('g'+RL.PHYS_V+'-'+key,e.uid).once('value'),15000),v=s.val();
     if(!v||typeof v.g!=='string'||v.g.length>GHOST_MAX_CHARS||+v.t!==e.t||+v.f!==2)return false;
-    const rec=tagRec(RL.decInputs(v.g,Math.ceil(e.t/1000/DT)+2,2),v.v);if(!rec)return false; // v: the rules the run was driven with (2, or PHYS_NOW)
+    const rec=tagRec(RL.decInputs(v.g,Math.ceil(e.t/1000/DT)+2,2),v.v);if(!rec)return false; // v: the rules the run was driven with (2, 3 or PHYS_NOW)
     // (a page from before PHYS_NOW checks every run with the old rules, so its remembered answers for newer runs don't count here)
     e.rec=rec;const sig=key+'|'+e.uid+'|'+e.t+'|'+RL.fnv(RL.b64dec(v.g)||[])+(rec.pv>2?'|'+rec.pv:'');const vc=this.vcache();
     if(vc[sig]!=null)return vc[sig]===1;
@@ -2898,7 +2998,7 @@ function updateReplay(dt){
 // ---------- start ----------
 // Test hook (automated browsers only): step the game without waiting for frames, drive it, read its state.
 if(navigator.webdriver)window.__rl={RL,G,ED,KB,keys,tIn,RV,Online,gar,get save(){return save},set save(v){save=v},startRace,restart,toMenu,openTracks,openMine,openEditor,testDrive,backToEditor,showPause,builtinTrack,renderer,scene,camera,
-  get GX(){return GX},gxLoad,garageOn,myLk,lkOf,makeCarObj,poseCar,carObj:()=>carObj,
+  get GX(){return GX},gxLoad,garageOn,myLk,lkOf,makeCarObj,rebuildCars,poseCar,carObj:()=>carObj,
   openSheet,openComm,openReplay,closeReplay,publishSlot,slotsGet,edCopy,edPaste,edMove,edPickUp,edCancelPaste,edSelChanged,updateRace,
   advance(sec){G.noRender=true;try{const n=Math.round(sec/DT);for(let i=0;i<n;i++){if(G.paused||G.overlay)break;if(G.wait){G.wait=false;$('waitHint').hidden=true}tick()}}finally{G.noRender=false}},
   frame(n){for(let i=0;i<(n||1);i++)update(1/60);return {frame:perf.frame,phys:perf.phys,render:perf.render}},
@@ -2929,7 +3029,7 @@ function gxRedraw(){
   if(GX)GX.access();
 }
 // a captain's answer arrives a moment after the page loads, and goes away again on sign-out
-function gxSync(){if(garageOn())gxLoad();else if(GX)gxRedraw()}
+function gxSync(){if(GX)gxRedraw();else if(garageOn())gxLoad()}
 if(CAPTAINS)CAPTAINS.onChange(gxSync);
 setTouchUI(touchUI);renderSegs();renderCars();rebuildCars();applyVol();syncVol();applyQuality();
 gxSync();

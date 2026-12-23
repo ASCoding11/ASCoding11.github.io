@@ -44,3 +44,2890 @@ Shan't
 Bo's'n
 Amn't
 Daren't
+
+[add]
+Chute|parachute
+Flick|film
+Movie|moving picture
+Cinema|cinematograph
+Disco|discotheque
+Gig
+Pants|pantaloons
+Wig|periwig
+Curio|curiosity
+Still|distillery
+Sport|disport
+Tend|attend
+Mend|amend
+Spite|despite
+Fence|defence
+Squire|esquire
+Chap|chapman
+Fro|afro
+Combo|combination
+Ambo|ambulance
+Arvo|afternoon
+Barbie|barbecue
+BBQ|barbeque
+Bikkie
+Brekky
+Cabbie|cab driver
+Chockie
+Footy|football
+Rellies|relatives
+Sunnies|sunglasses
+Uey|u turn
+Servo|service station
+Smoko|smoke break
+Postie|postman
+Garbo|garbage collector
+Firie|firefighter
+Muso|musician
+Journo|journalist
+Pollie|politician
+Tradie|tradesperson
+Mozzie|mosquito
+Aussie|australian
+Brit|british
+Sesh|session
+Staycay
+Intro|introduction
+Outro
+Recap|recapitulation
+Reno|renovation
+Rev|revolution|revs
+Stats|statistics|stat
+Sats|satellites
+Sat nav|satellite navigation
+Satnav
+Telecom|telecommunications
+Telco
+Tele
+Cell|cellphone
+Pc|personal computer
+Vcr
+Dvd
+Cd|compact disc
+Lp|long playing record
+Ep|extended play
+Mp3
+Hd|high definition
+Ai|artificial intelligence
+Vr|virtual reality
+Ar|augmented reality
+Gps
+Usb
+Faq
+Atm
+Ceo|chief executive officer
+Cfo
+Pr|public relations
+Mba
+Phd
+Md
+Er|emergency room
+Icu
+Ent
+Pt|physical therapy
+Ot
+Ekg
+Mri
+Ct scan
+Dna
+Rna
+Hiv
+Adhd
+Ocd
+Ptsd
+Vip
+Mvp|most valuable player
+Ko|knockout
+Tko
+Wwe
+Nba
+Nfl
+Mlb
+Nhl
+Usa
+Uk
+Eu
+Un
+Nato
+Fbi
+Cia
+Nsa
+Irs
+Dmv
+Ymca
+Psa
+Pta
+Gpa
+Ap
+Ib
+Gcse
+A level
+Mph|miles per hour
+Kph
+Rpm
+Kg|kilogram
+Km|kilometer
+Cm|centimeter
+Mm|millimeter
+Lb|pound
+Oz|ounce
+Yd|yard
+Mi|mile
+Gal|gallon
+Qt|quart
+Tsp|teaspoon
+Tbsp|tablespoon
+Ml|milliliter
+Mg|milligram
+Kb|kilobyte
+Mb|megabyte
+Gb|gigabyte
+Tb|terabyte
+Hz|hertz
+Pm|post meridiem
+Bce
+Ce
+Ps|postscript
+Nb|nota bene
+Eg|for example
+Ie|that is
+Cc|carbon copy
+Bcc
+Fwd|forward
+Attn|attention
+Asst|assistant
+Mgr|manager
+Supt|superintendent
+Col|colonel
+Cpl|corporal
+Pvt|private
+Adm|admiral
+Cmdr|commander
+Fr|father
+Assoc|associate
+Univ
+Coll|college
+Acad|academy
+Inst|institute
+Hosp|hospital
+Apt|apartment
+Bldg|building
+Fl|floor
+Ste|suite
+Rm|room
+Hwy|highway
+Fwy|freeway
+Pkwy|parkway
+Ln|lane
+Ct|court
+Sq|square
+Cres|crescent
+Tce|terrace
+Jan|january
+Feb|february
+Apr|april
+Aug|august
+Sept|september
+Oct|october
+Nov|november
+Dec|december
+Mon|monday
+Tue|tuesday|tues
+Thu|thursday
+Thurs
+Fri|friday
+Nos
+Vol|volume
+Ch|chapter
+Pg|page|pp|pages
+Esp|especially
+Incl|including
+Excl|excluding
+Est|established
+Avg|average
+Qty|quantity
+Pkg|package
+Doz|dozen
+Opp|opposite
+Dem|democrat
+Ind|independent
+Assn|association
+Bros|brothers|bro|brother
+Mfg|manufacturing
+Div|division
+Dist|district
+Cty|county
+Twp|township
+It'd've|itdve
+How're
+What're
+Where're
+Why're
+When're
+This'll
+That'd
+That've
+These're
+Those're
+Who've
+What've
+Where've
+How've
+Mightn't've|mightntve
+Shouldn't've|shouldntve
+Couldn't've|couldntve
+Wouldn't've|wouldntve
+Mustn't've|mustntve
+I'd've|idve
+You'd've|youdve
+He'd've|hedve
+She'd've|shedve
+We'd've|wedve
+They'd've|theydve
+Y'all're|yallre
+Y'all've|yallve
+Y'all'll|yallll
+'Twill|twill
+'Twere|twere
+'Twould|twould
+'Tisn't|tisnt
+'Tain't|taint
+E'en|een
+Hallowe'en|halloween
+Fish 'n' chips|fish n chips
+Pick 'n' mix|pick n mix
+Salt 'n' vinegar|salt n vinegar
+'Cept|cept
+'Fraid|fraid
+'Sup|sup
+'Bout|bout
+'Nother|nother
+Goin'|goin
+Nothin'|nothin
+Somethin'|somethin
+Doin'|doin
+Lovin'|lovin
+Oughta
+Lotta
+Musta
+Mighta
+Needa
+Hadda
+Useta
+S'more|smore
+S'pose|spose
+Whaddaya
+Didja
+Wouldja
+Couldja
+Gotchu
+Ya
+Yer
+Phone|telephone
+Fridge|refrigerator
+Gym|gymnasium
+Math|mathematics|maths
+Ad|advertisement
+Advert
+Exam|examination
+Lab|laboratory
+Flu|influenza
+Bike|bicycle
+Photo|photograph
+Info|information
+App|application
+Demo|demonstration
+Memo|memorandum
+Limo|limousine
+Condo|condominium
+Vet|veterinarian
+Doc|doctor
+Pic|picture
+Sis|sister
+Rehab|rehabilitation
+Sub|submarine
+Uni|university
+Telly|television
+Plane|airplane
+Bus|omnibus
+Cab|cabriolet
+Taxi|taxicab
+Pram|perambulator
+Piano|pianoforte
+Zoo|zoological garden
+Gas|gasoline
+Fan|fanatic
+Mob|mobile vulgus
+Pub|public house
+Pop|popular
+Hippo|hippopotamus
+Rhino|rhinoceros
+Croc|crocodile
+Gator|alligator
+Roo|kangaroo
+Chimp|chimpanzee
+Orang|orangutan
+Possum|opossum
+Burger|hamburger
+Veggie|vegetable
+Veg
+Tater|potato
+Cuke|cucumber
+Avo|avocado
+Brekkie|breakfast
+Sammie|sandwich
+Sarnie
+Choc|chocolate
+Biccie|biscuit
+Cuppa|cup of
+Fave|favorite
+Fav
+Abs|abdominals
+Pecs|pectorals
+Bod|body
+Tum|tummy
+Mic|microphone
+Mike
+Amp|amplifier
+Sax|saxophone
+Uke|ukulele
+Vibes|vibraphone
+Cello|violoncello
+Tux|tuxedo
+Undies|underwear
+Pjs|pajamas
+Jammies
+Specs|spectacles|spec
+Sneaks|sneakers
+Hanky|handkerchief
+Brolly|umbrella
+Comfy|comfortable
+Sweats|sweatpants
+Fab|fabulous
+Totes|totally
+Obvi|obviously
+Def|definitely
+Prob|probably|probs
+Perf|perfect
+Adorbs|adorable
+Ridic|ridiculous
+Legit|legitimate
+Convo|conversation
+Rando|random person
+Bestie|best friend
+Fam|family
+Grandma|grandmother
+Grandpa|grandfather
+Gran
+Nan
+Ma
+Pa
+Teen|teenager
+Prof|professor
+Ref|referee
+Ump|umpire
+Cop
+Rep|representative
+Sec|second
+Min|minute
+Hr|hour
+Mo|moment
+Yr|year
+Wk|week
+Prez|president
+Gov|governor
+Sen|senator
+Admin|administrator
+Exec|executive
+Temp|temporary worker
+Biz|business
+Corp|corporation
+Co|company
+Inc|incorporated
+Ltd|limited
+Dept|department
+Govt|government
+Intl|international
+Natl|national
+Ave|avenue
+St|street
+Rd|road
+Blvd|boulevard
+Mt|mount
+Ft|fort
+Mr|mister|mrs|missus
+Ms
+Jr|junior
+Sr|senior
+Vs|versus
+Etc|et cetera
+Approx|approximately
+Max|maximum
+Misc|miscellaneous
+Pro|professional
+Ammo|ammunition
+Recon|reconnaissance
+Sarge|sergeant
+Lieut|lieutenant
+Cap|captain
+Cap'n|capn
+Sou'wester|souwester
+Nor'easter|noreaster
+Nor'wester|norwester
+Gun'l|gunwale
+Mid|middle
+Gen|generation
+Sci-fi|scifi|science fiction
+Hi-fi|hifi|high fidelity
+Wi-fi|wifi
+Rom-com|romcom|romantic comedy
+Sitcom|situation comedy
+Biopic|biographical picture
+Doco|documentary
+Promo|promotion
+Bio|biography
+Auto|automobile
+Van|caravan
+Copter|helicopter
+Metro|metropolitan
+El|elevated railway
+Tram|tramway
+Carbs|carbohydrates|carb
+Lube|lubricant
+Mag|magazine
+Zine
+Blog|weblog
+Vlog|video blog
+Web|world wide web
+Net|internet
+Email|electronic mail
+Vid|video
+Insta|instagram
+Pod|podcast
+Cam|camera
+Comp|computer
+Calc|calculator
+Fax|facsimile
+Tech|technology
+Config|configuration
+Diff|difference
+Dev|developer
+Repo|repository
+Sync|synchronize
+Bot|robot
+Mech|mechanic
+Hydro|hydroelectric
+Nuke|nuclear
+Chem|chemistry
+Phys ed|physical education
+PE
+Geo|geography
+Psych|psychology
+Soc|sociology
+Econ|economics
+Lit|literature
+Comp sci|computer science
+Poli sci|political science
+Gen ed|general education
+Ed|education
+Grad|graduate
+Undergrad|undergraduate
+Frosh|freshman
+Soph|sophomore
+Alum|alumnus
+Dorm|dormitory
+Caf|cafeteria
+Lav|lavatory
+Hood|neighborhood
+Burbs|suburbs
+Rec|recreation
+Champ|champion
+Hon|honey
+Luv|love
+Thx|thanks
+Ty|thank you
+Pls|please
+Plz
+Tho|though
+Thru|through
+Nite|night
+Lite|light
+Tonite|tonight
+Bc
+Rn|right now
+Ok|okay
+Bday|birthday
+Xmas|christmas
+Hols|holidays
+Vacay|vacation
+Bye|goodbye
+Cya|see you
+Ttyl|talk to you later
+Lol|laughing out loud
+Brb|be right back
+Omg|oh my god
+Idk|i dont know
+Btw|by the way
+Asap|as soon as possible
+Fyi|for your information
+Diy|do it yourself
+Aka|also known as
+Hazmat|hazardous materials
+Sitrep
+Op|operation|ops
+Comms|communications
+Intel|intelligence
+Deli|delicatessen
+Mayo|mayonnaise
+Za|pizza
+Spag bol|spaghetti bolognese
+Mac|macaroni
+Pud|pudding
+Cig|cigarette
+OJ|orange juice
+Choccy
+Sarny
+Bevvy|beverage
+Bev
+Champers|champagne
+Mozz|mozzarella
+Parm|parmesan
+Nana|banana
+Glam|glamorous
+Mod|modern
+Retro|retrospective
+Trad|traditional
+Lux|luxury
+Eco|ecological
+Perp|perpetrator
+Vic|victim
+Con|convict
+Ex|ex partner
+Fella|fellow
+Gent|gentleman
+Dr
+Coz
+Marge|margarine
+Lil|li'l
+Nuff|'nuff
+Wassup|whassup|wazzup
+Y'all'd
+D'ya|dya
+C'mere|cmere
+Lookit
+Gotchya
+Needn't've
+Hadn't've
+Don't've
+Won't've
+Ain'tcha
+Aren'tcha
+Didn'tcha
+Wontcha|won'tcha
+Getcha
+Letcha
+Gonna've
+Shoulda've
+Musn't
+Ne'er-do-well
+Will-o'-wisp
+Man o' war|man-of-war
+O' Clock
+Gov'nor|guvnor|guv
+Sou'west
+Nor'east
+Ev'ry|evry
+Ev'ryone
+Heav'n|heavn
+Pow'r
+Fall'n
+Giv'n
+Can'tcha
+Y'ain't
+Y'see
+Y'hear
+How'dy|howdy
+'Twixt|twixt
+'Tween|tween
+'Neath|neath
+'Gainst|gainst
+'Midst|midst
+'Mongst|mongst
+'Round
+Ad lib
+Alright
+Wanna be|wannabe
+Coupla|coupla
+Watcha
+Wotcha
+Init
+'Ello|ello
+'Ere|ere
+'Alf|alf
+Tryin'
+Lookin'
+Talkin'
+Walkin'
+Runnin'
+Rockin'
+Cookin'
+Fishin'
+Huntin'
+Singin'
+Dancin'
+Rollin'
+Jumpin'
+Swingin'
+Livin'
+Kickin'
+Chillin'|chillin
+Workin'
+Playin'
+Sayin'
+Feelin'
+Thinkin'
+Waitin'
+Gettin'
+Makin'
+Takin'
+Comin'
+Havin'
+Fixin'|fixin to
+Abbrev|abbr
+Acct
+Addl
+Advt
+Agt
+Alt
+Amt
+Anon
+Ans
+Appt
+Arr
+Aux
+Bal
+Bk
+Blk
+Btwn
+Cal
+Cert
+Cf
+Chg
+Cmd
+Cnr
+Cont
+Corr
+Ctr
+Cust
+Cwt
+Del
+Dep
+Dft
+Diag
+Dim
+Disc
+Dlr
+Dpt
+Ea
+Educ
+Elec
+Encl
+Eng
+Equiv
+Esq
+Et al
+Exc
+Exp
+Ext
+Fig
+Fin
+Freq
+Gdn
+Glos
+Gr
+Hdqrs|HQ
+Hgt
+Ht
+Illus
+Imp
+Ins
+Int
+Inv
+Lat
+Lib
+Loc
+Long.
+Lt
+Maj
+Mkt
+Mngr
+Mtg
+Mtn
+Neg
+Num
+Obj
+Obs
+Orig
+Para
+Pct
+Ph
+Pkt
+Poss
+Pref
+Prev
+Prin
+Prop
+Qtr
+Reg
+Rel
+Req
+Res
+Ret
+Rly
+Sch
+Sect
+Sep
+Sgt
+Sig
+Sing
+Std
+Sth
+Str
+Subj
+Supp
+Surg
+Tel
+Tpk
+Trans
+Treas
+Var
+Ver
+Viz
+Wt
+Zool
+Typo
+Hypo
+Hyper
+Mono
+Stereo
+Polio vaccine|polio
+Abe
+Al
+Alex
+Andy
+Barb
+Ben
+Bert
+Bob
+Chris
+Dan
+Dave
+Deb
+Don
+Fred
+Gabe
+Greg
+Jake
+Jen
+Jim
+Joe
+Jon
+Kat
+Ken
+Liz
+Matt
+Meg
+Nat
+Nick
+Pat
+Pete
+Ron
+Rob
+Sam
+Steve
+Sue
+Tom
+Tony
+Val
+Vince
+Zach
+Ali
+Jess
+Accel
+Addy
+Aero
+Aggro
+Anthro
+Arb
+Astro
+Atty
+Bach
+Bicky
+Brekkers
+Bud
+Budgie
+Butty
+Cardi|cardie
+Cardio
+Carny
+Caff
+Chippy
+Choccie
+Choco
+Chrissy
+Ciggy|ciggie
+Civvies
+Compo
+Cossie|cozzie
+Crim
+Crit
+Cyber
+Deco
+Deets
+Defo
+Delish
+Derm
+Dino
+Dis
+Divvy
+Docu
+Electro
+Emo
+Expo
+Feds
+Fest
+Frat
+Fro-yo|froyo
+Fundie
+Geog
+Goalie
+Goss
+Hab
+Heli
+Hi-vis|hi vis
+Hubby
+Indie
+Invite
+Iso
+Jag
+Kiddo
+Lappy
+Lecky
+Lino
+Lippy
+Lolly
+Lotto
+Maccas
+Mani
+Mani-pedi
+Marg
+Merch
+Micro
+Milko
+Mini
+Mobo
+Morph
+Mozza
+Muni
+Natch
+Neuro
+Nightie
+Ob-gyn
+Obgyn
+Ortho
+Pav
+Pedi
+Peeps
+Perm
+Phys
+Physio
+Pix
+Pokie|pokies
+Presh
+Pseudo
+Quad
+Quals
+Quango
+Rad
+Rebar
+Recce
+Rego
+Relo
+Rents
+Resto
+Rez
+Ro-ro
+Sanger
+Shrink
+Sozz|soz
+Spag
+Spesh
+Stache|tache
+Strat
+Subbie
+Suss
+Thermo
+Tix
+Trig
+Truckie
+Tute
+Twofer
+U-ey
+Ute
+Vac
+Vaca
+Varsity
+Vax
+Vego
+Vino
+Wellies
+Westie
+Woolies
+Zuke
+Jct
+IMO
+IMHO
+TBH
+SMH
+NVM
+JK
+NP
+GG
+AFK
+FTW
+IRL
+DM
+AMA
+TLDR
+FOMO
+YOLO
+BFF
+ROFL
+IKR
+ICYMI
+GTG|G2G
+HMU
+IDC
+JW
+NGL
+OMW
+OOTD
+SRSLY
+TMI
+YW
+WYD
+WBU
+HBD
+BBL
+BBS
+B4
+CU
+GR8
+L8R
+2day
+2nite
+4ever
+NBD
+POV
+PPL
+RSVP
+SOS
+ETA
+PTO
+OOO
+EOD
+COB
+TBA
+TBC
+TBD
+Ha
+Sq ft
+Fl oz
+kWh
+kW
+mAh
+dB
+PSI
+BPM
+FPS
+DPI
+PPM
+MPG
+Kcal
+Sq mi
+Cu ft
+NZ
+UAE
+USSR
+PRC
+NYC
+LA
+DC
+SF
+Philly
+Vegas
+Cincy
+NOLA
+Jo'burg|Joburg
+Calif
+Fla
+Mich
+Minn
+Tenn
+Ariz
+Okla
+Colo
+Conn
+Penn
+'90s|90s
+'80s|80s
+'70s|70s
+'60s|60s
+'Nam|nam
+Bub
+Sib|sibs
+Hubs
+Bezzie
+Hist
+Lang
+Philo
+Socio
+Poli
+Engl
+Precalc
+Alg
+Geom
+APUSH
+Orgo|o-chem
+JV
+QB
+PB
+Pen
+Semis
+Prelims
+Rugger
+Soccer
+Footer
+Preggers
+Auth
+Async
+Ctrl
+Esc
+Fn
+PgUp
+PgDn
+Dir
+Env
+Exe
+Func
+Img
+Msg
+Nav
+Param
+Proc
+Prod
+Prog
+Ptr
+Regex
+Src
+Sys
+Tmp
+Usr
+Modem
+GIF
+JPEG|jpg
+PDF
+HTML
+CSS
+URL
+WWW
+ISP
+IP
+OS
+RAM
+ROM
+CPU
+GPU
+SSD
+HDD
+LAN
+VPN
+API
+SDK
+IDE
+UI
+UX
+SEO
+SaaS
+Bra
+Coed
+Co-op|coop
+Pep
+Perk
+Prom
+Slo-mo|slomo
+Tab
+Trike
+Cox
+Frank
+Gin
+Op-ed
+Super
+Tranq
+Vamp
+Panto
+Pressie|prezzie
+Footie
+Hankie
+Tellie
+Chewie
+Fisho
+Povo
+Rellos
+Trackies
+Kindy|kindie
+Salvos
+Devo
+Obvs
+Whatevs
+Jelly|jel
+Cray|cray cray
+Gorge|gorj
+Hilar
+Inspo
+Sitch
+Vom
+Awks
+Bants
+Cazh|cas
+Fash
+Feels
+Lunchie
+Fess
+Mar
+Jun
+Jul
+Sun.
+Capt
+Insp
+Det
+Msgr
+Lt Col
+Expy
+Tpke
+Cir
+Ter
+Bsmt
+Pfc
+Spc
+Ssgt
+Lt Gen
+Brig
+Comdr
+Ens
+BA
+BSc
+MSc
+JD
+DDS
+LPN
+CPA
+COO
+CTO
+CMO
+VP
+SVP
+EVP
+GM
+QA
+R&D|R and D
+Mgmt
+Mktg
+Acctg
+B2B
+B2C
+P&L|P and L
+ROI
+KPI
+YTD
+YoY
+MoM
+QoQ
+EBITDA
+IPO
+LLC
+LLP
+PLC
+GmbH
+NGO
+NPO
+Pty
+Mfrs
+Fedex
+UPS
+USPS
+PO Box
+POB
+ZIP
+Fw
+ibid
+op cit
+et seq
+sic
+QED
+AM
+GMT
+UTC
+PST
+CST
+MST
+EDT
+PDT
+BST
+CET
+DST
+EOM
+EOY
+FY
+Q1
+Q4
+H1
+Bottle-o|bottleo
+Rte
+NBA 2K
+LMK
+TTYS
+ROTFL
+TYSM
+NM
+NMU
+TFW
+MFW
+IYKYK
+DIL
+FIL
+BIL
+SIL
+BF
+GF
+BFFL
+BAE
+NEET
+PDA
+DND|D&D
+RSI
+TMJ
+ER doctor
+CAT scan
+SLP
+NP nurse
+LPN nurse
+EMT-P
+CNA nurse
+PCP
+HMO
+PPO
+CHIP
+COBRA
+HSA
+FSA
+HIPAA
+DO
+DVM
+PharmD
+CRNA
+APRN
+NICU nurse
+ICU nurse
+PACU
+OR nurse
+CABG
+AFib
+CVA
+TIA
+DKA
+GERD
+PCOS
+CP
+BPD
+GAD
+CBT
+DBT
+EMDR
+ECT
+SSRI
+NSAID
+ACE inhibitor
+O2 sat|SpO2
+LDL
+HDL
+A1C
+BMP
+CMP
+TSH
+PSA test
+HPV
+RSV
+COVID|COVID-19
+SARS
+MERS
+MRSA
+HPV vaccine
+MMR
+DTaP
+BCG
+EpiPen
+POLST
+EHR
+EMR
+ICD
+DRG
+GP surgery
+CQC
+NICE
+EMA
+MHRA
+UNAIDS
+UNFPA
+UNDP
+UNEP
+UNRWA
+ILO
+FAO
+WIPO
+ITU
+ICAO
+UPU
+WMO
+IFAD
+UNIDO
+UNWTO
+IPCC
+UNFCCC
+INGO
+MSF
+ICRC
+IFRC
+IUCN
+RSPB
+NRA
+SPLC
+ADL
+AAU
+NAIA
+NJCAA
+AAU basketball
+USOPC
+IPC
+CONCACAF
+CONMEBOL
+OFC
+FIBA
+FIVB
+FINA
+ITF
+IAAF
+WADA
+USADA
+CFL
+XFL
+USFL
+MiLB
+AHL
+ECHL
+KHL
+NWSL
+USL
+EPL
+SPL
+La Liga
+Serie A
+MLR
+AFLW
+PSL
+DP World Tour
+ITF tennis
+TSN
+BT Sport
+FOX
+CW
+USA Network
+A&E network
+TLC network
+HSN
+CMT
+VH1
+CSPAN|C-SPAN
+STV
+ABC Australia
+SBS
+NHK
+SBS Korea
+MBC
+TVB
+RAI
+TF1
+ZDF
+ARD
+NRK
+YLE
+TVNZ
+BBC One
+BBC Two
+BBC Three
+BBC Four
+BBC iPlayer
+ITVX
+Channel 4
+UKTV
+GB News
+CNN International
+DW
+UPI
+BBC News
+WaPo
+SCMP
+NME
+GQ
+TMZ
+BET Awards
+VMA|VMAs
+EMA awards
+BAFTA
+SAG
+SAG-AFTRA
+WGA
+DGA
+MPAA
+MPA
+RIAA
+ASCAP
+BMI music
+BPI
+IFPI
+EGOT
+NBA Finals
+ROY
+DPOY
+6MOY
+MIP
+PPG
+RPG stat
+APG
+FG
+3PT
+PER
+WAR
+OBP
+SLG
+WHIP
+TE
+FS
+K kicker
+FG kick
+YAC
+YPC
+PBU
+FF
+QBR
+PPR
+ADP
+DFS
+PUP
+NFI
+DNP
+DNF
+DQ
+WR record
+OR record
+NR
+WC
+UEL
+UECL
+FA Cup
+EFL Cup
+VAR check
+GD
+xG
+xA
+GAA
+SV%
+PIM
+PK hockey
+GWG
+OTL
+ROW
+NHL Draft
+NFL Draft
+NBA Draft
+MLB Draft
+AEW
+NJPW
+TNA
+ROH
+PFL
+ONE FC
+BJJ
+UD
+SD
+MD decision
+NC
+PPV
+WBC
+IBF
+WBO
+WBC belt
+F2
+F3
+FE
+NHRA
+WRC
+WEC
+IMSA
+MotoGP
+WSBK
+BTCC
+DTM
+V8
+KERS
+SC
+VSC
+DNF race
+FP1
+FP2
+FP3
+Q2
+Q3
+PB time
+PB golf
+HCP
+GIR
+FIR
+PGA Tour
+LPGA Tour
+TPC
+NCAA Tournament
+CFP
+ACC
+Big Ten|B1G
+Big 12
+AAC
+MWC
+WAC
+CUSA
+SBC
+FCS
+FBS
+HBCU
+D1
+D2
+D3
+JUCO
+NIL
+DAT
+NCLEX
+USMLE
+TOEFL
+IELTS
+TOEIC
+CELTA
+PGCE
+NQT
+AS level
+BTEC
+NVQ
+HNC
+UCAS
+FAFSA
+CSS Profile
+SAI
+RA
+TA
+GSI
+PI
+RA dorm
+RD dorm
+PTSA
+504 plan
+ESOL
+EAL
+SEND
+EHCP
+TA classroom
+DHT
+SLT
+SMT
+SIMS
+VLE
+LMS
+MOOC
+BEng
+BEd
+BFA
+MFA
+MEd
+MSW
+EMBA
+DBA
+EdD
+PsyD
+LLB
+MD degree
+MBBS
+BDS
+DMD
+OD
+DPM
+ND
+PA-C
+NP-C
+CMA
+CIA auditor
+CISSP
+CCNA
+CompTIA
+PMP
+SHRM
+PHR
+SPHR
+LVN
+FD
+PD
+K9
+CID
+DCI
+DC officer
+PC officer
+PCSO
+DCFS
+CPS agent
+DA
+ADA
+AUSA
+SOTU
+AF1|Air Force One
+WH
+LV
+KC
+OKC
+DMV area
+NOVA
+SoCal
+NorCal
+PNW
+OC
+SoHo
+NoHo
+DUMBO
+UWS
+UES
+LES
+FiDi
+UCSF
+UGA
+USF
+FIU
+FAU
+UF
+MSU
+PSU
+ASU
+UTSA
+UConn
+UMass
+UMD
+UMich|U of M
+UIUC
+UPenn
+WPI
+Caltech
+GT|Georgia Tech
+VT|Virginia Tech
+JMU
+VCU
+ODU
+WVU
+ECU
+NCSU|NC State
+UNCW
+USD
+SDSU
+SJSU
+CSU
+UCI
+UCR
+UCD
+UCSC
+LMU
+NAU
+UNM
+UNT
+TAMU
+UTD
+UTA
+UH
+KU
+K-State|KSU
+ISU
+OU
+OSU Oklahoma
+LSHTM
+SOAS
+ICL|Imperial
+QMUL
+UEA
+UWE
+NUS
+NTU
+HKU
+UBC
+UofT|U of T
+ANU
+UNSW
+USYD
+UQ
+UWA
+UCT
+IIT
+IIM
+AIIMS
+ETH
+EPFL
+KTH
+KU Leuven
+HEC
+INSEAD
+ESADE
+GSB
+NBA team
+OKC Thunder
+ATL Hawks
+UTA Jazz
+PHX Suns
+STL Cardinals
+KC Royals
+LAC Chargers
+LV Raiders
+SF 49ers
+KC Chiefs
+CLE Browns
+MIA Dolphins
+HOU Texans
+IND Colts
+DEN Broncos
+DAL Cowboys
+PHI Eagles
+WAS Commanders
+ATL Falcons
+TB Bucs
+DET Lions
+CHI Bears
+MIN Vikings
+PSG
+OM
+BVB
+FCB
+RMA|RMCF
+MUFC
+MCFC
+LFC
+AFC Arsenal
+THFC
+QPR
+FC Bayern|FCB Munich
+RB Leipzig
+AC Milan
+SSC Napoli
+AFC Ajax
+PSV
+LM10
+MbappéKM|KM7
+CP3
+SGA
+PG13
+TB12
+AR12
+CMC
+JJ
+AJ
+AJ Styles
+SJP
+JT
+MGK
+NBA YoungBoy|YB
+XXXTentacion|XXX
+TXT
+NCT
+EXO
+SNSD
+AKB48
+TLC group
+SWV
+EWF
+KISS
+OMD
+XTC
+ABC band
+ZZ Top
+SZA
+DMX
+LL Cool J
+KRS-One
+MF DOOM
+ASAP Rocky
+RZA
+GZA
+ODB
+TLOP
+GKMC
+TPAB
+MBDTF
+OK Computer
+HOTD
+TVD
+PLL
+OTH
+IASIP
+ATLA
+LOK
+MLP
+G.I. Joe
+X-Men
+SHIELD
+SWAT TV
+CSI TV
+SVU
+JAG TV
+MASH|M*A*S*H
+ER TV
+AI movie
+LOL Surprise
+DC Comics
+DCU
+HP points
+AP points
+HOT
+GG WP|GGWP
+EZ
+POG|PogChamp
+BRB stream
+TTV
+VOD
+IRL stream
+TPS
+JRPG
+CRPG
+ARPG
+MMO
+TBS game
+4X
+CCG
+TCG
+FPS rate
+XR
+DAO
+DeFi
+BTC
+DOGE
+SOL
+USDT
+ICO
+KYC
+AML
+DEX
+CEX
+P2P
+P2E
+F2P
+P2W
+MTX
+PS1
+PS3
+PS Vita
+PS VR
+DS Lite
+GBC
+SNES Classic
+NES Classic
+GC|GameCube
+Wii U
+NS|Switch
+NSO
+PSN
+XBL
+APU
+NVMe
+SATA
+USB-C
+USB-A
+QLED
+AMOLED
+HDR
+SDR
+8K
+720p
+FHD
+QHD
+GHz
+MHz
+Mbps
+Gbps
+WLAN
+VM
+macOS
+iPadOS
+watchOS
+Android OS
+ChromeOS
+GNU
+UEFI
+GLONASS
+BLE
+RF
+AM radio
+FM radio
+DAB
+HD Radio
+CB radio
+VHF
+UHF
+EMF
+ISSN
+DOI
+URI
+IP address
+IPv4
+IPv6
+DHCP
+TCP
+UDP
+FTP
+SFTP
+SSH
+SMTP
+IMAP
+POP3
+VoIP
+SIP
+LTE
+4G
+3G
+2G
+GSM
+CDMA
+eSIM
+IMEI
+PUK
+2FA
+SSO
+OAuth
+REST
+SOAP
+YAML
+CSV
+NoSQL
+CRUD
+ORM
+MVC
+MVP pattern
+OOP
+TDD
+BDD
+CD pipeline
+DevOps
+SRE
+UAT
+SDLC
+PRD
+MVP product
+PR request
+LGTM
+TODO
+FIXME
+RTFM
+ELI5
+OP post
+AFAIK
+YMMV
+TBF
+RTO
+OOH
+ROAS
+CAC
+LTV
+MRR
+COGS
+GMV
+AOV
+PaaS
+IaaS
+HRIS
+ATS
+SMM
+KOL
+L&D
+DEI
+ESG
+CSR
+CHRO
+CPO
+CSO
+CDO
+AVP
+TPM
+SWE
+SDE
+SRE engineer
+AGI
+NLP
+GPT
+OCR
+IIoT
+AR glasses
+CNC
+HMI
+SCADA
+MEP
+LEED
+OSHA
+MSDS
+EHS
+HSE
+CO detector
+PHEV
+HEV
+ICE
+MPGe
+BHP
+TCS
+CVT
+DCT
+DSG
+OBD
+DPF
+EGR
+VIN
+DVLA
+DWI
+OWI
+BAC
+CDL
+GVWR
+MPV
+OHV
+PWC
+BMX
+MTB
+EUC
+HGV
+LGV
+CBP
+ICE agency
+USCIS
+NHC
+USGS
+BLM
+DOT agency
+HHS
+USDA
+ED dept
+SBA
+OPM
+DIA
+NRO
+NGA
+USMS
+NCTC
+ODNI
+NSC
+JCS
+CENTCOM
+SOCOM
+DARPA
+CNSA
+CSA
+UKSA
+ROSCOSMOS|RKA
+ULA
+LEO
+MEO
+HEO
+EVA
+CSM
+JWST
+HST
+LIGO
+VLT
+ELT
+ALMA
+AARO
+LGM
+RN Navy
+NCA
+HMRC
+DWP
+DVSA
+DfE
+DHSC
+FCDO
+HO
+MOJ
+MPP
+MNA
+PMQs
+HoC
+SNP
+DUP
+SDLP
+UUP
+SF party
+Lib Dems|LD
+UKIP
+BNP
+DCCC
+NRCC
+PAC
+Super PAC
+SCOTUS justice
+JFK Jr
+GWB|Dubya
+DJT
+POTUS 45
+TR
+UNSC
+UNGA
+EC
+ECB
+ECJ
+ECHR
+EEA
+EFTA
+G8
+G77
+APEC
+SAARC
+SCO
+CSTO
+EAEU
+GCC
+ECOWAS
+SADC
+EAC
+COMESA
+CARICOM
+MERCOSUR
+CELAC
+CPTPP
+RCEP
+TPP
+WB
+IBRD
+IDA
+ADB
+AfDB
+EBRD
+AIIB
+BIS
+FATF
+SWIFT
+FOMC
+FDIC
+CFTC
+FINRA
+CFPB
+OCC
+NYSE
+NASDAQ
+AMEX
+LSE exchange
+FTSE
+DAX
+CAC 40
+TSX
+ASX
+HSI
+SSE
+NSE
+BSE
+DJIA|Dow
+S&P|S&P 500
+PPI
+PCE
+GNP
+GNI
+PPP
+FDI
+EUR
+JPY
+CNY|RMB
+APY
+ARM
+FRM
+HELOC
+LTV ratio
+DTI
+PMI
+HOA
+REIT
+SPAC
+M&A
+LBO
+PE firm
+VC
+Roth IRA
+403b
+HSA account
+529
+SSDI
+EITC
+CTC
+MAGI
+W-2|W2
+W-4
+1099
+K-1
+EIN
+TIN
+ITIN
+Pty Ltd
+Pvt Ltd
+NGO org
+CIC
+CIO charity
+QST
+NI
+PAYE
+P60
+P45
+ISA
+ULEZ
+LNER
+GWR
+PATH
+MBTA|T
+WMATA
+LA Metro
+GO Transit
+TGV
+ICE train
+KTX
+RER
+U-Bahn
+S-Bahn
+MRT
+LRT
+BRT
+JR Pass
+ANA
+JAL
+KLM
+TAP
+LOT
+CSA airline
+EL AL
+PIA
+CAA
+EASA
+NTSB
+ATC
+ILS
+VOR
+ETA flight
+ETD flight
+TSA PreCheck
+JFK airport
+LGA
+EWR
+ATL airport
+DFW airport
+LGW
+STN
+CDG
+DXB
+HKG
+AAA travel
+RAC
+AA breakdown
+RAC breakdown
+NRMA
+CAA club
+McD|McDonald's
+CPK
+PF Chang's|PF Changs
+BJ's
+BWW|B-Dubs
+J&J
+GE
+FCA
+JLR
+BYD
+AMG
+GTI
+GTR
+AMG GT
+G-Class|G-Wagon
+WRX STI
+ATS car
+HP Inc
+HPE
+TSMC
+ASML
+NEC
+NTT
+TDK
+JVC
+MSI
+HTC
+ZTE
+TCL
+T-Mobile
+EE
+TPG
+RCA
+JBL
+B&O|Bang and Olufsen
+B&W
+AV receiver
+TNT express
+OOO mail
+PO
+SKU
+UPC
+EAN
+QR code
+RFID tag
+FOB
+OEM
+EMS manufacturing
+PCB
+IC
+FPGA
+ASIC
+DSP
+ADC
+DAC
+PWM
+LED strip
+RGB
+CMYK
+HEX
+SVG
+TIFF
+RAW
+HEIC
+WebP
+DOCX
+XLSX
+PPTX
+RTF
+EPUB
+WAV
+FLAC
+OGG
+AVI
+MOV
+MKV
+RAR
+DMG
+APK
+DLL
+PS1 script
+JS
+JSX
+ASP
+JSP
+XHTML
+W3C
+IETF
+IEEE
+ISO standard
+ANSI
+UTF-8
+NIST
+NFPA
+CE mark
+FCC ID
+CSA mark
+KC mark
+BIS mark
+NASA
+TV
+UFO
+IQ
+AC
+BMI
+BLT
+BYOB
+CGI
+CPR
+CSI
+DJ
+DOB
+EMT
+ESPN
+FIFA
+ISBN
+KFC
+LED
+LGBTQ
+MIA
+NCAA
+QR
+RPG
+RV
+SMS
+SPF
+SUV
+SWAT
+TGIF
+TLC
+TNT
+UNICEF
+UV
+AWOL
+POTUS
+SCOTUS
+FLOTUS
+LCD
+OPEC
+NAFTA
+UNESCO
+NASCAR
+ASCII
+FWIW
+IIRC
+WFH
+NPC
+OG
+CV
+ESL
+IEP
+PPE
+ZIP code
+HVAC
+PVC
+WD-40
+AAA
+A&E
+NHS
+BBC
+MOT
+VAT
+Q&A
+R&B
+R&R
+PB&J
+M&Ms
+H2O
+CO2
+3D
+4K
+5G
+ABC
+CBS
+NBC
+CNN
+NPR
+HBO
+MTV
+ITV
+CBBC
+CBC
+BET
+AMC
+FX
+HGTV
+QVC
+ESPN2
+WNBA
+PGA
+LPGA
+UFC
+WWF
+UEFA
+IOC
+F1
+MMA
+ATP
+WTA
+ICC
+IPL
+NRL
+AFL
+RFU
+RBI
+TD
+PK
+DH
+NL
+WR
+RB
+NFC
+AFC
+WTO
+IMF
+ASEAN
+USMCA
+G7
+G20
+BRICS
+OAS
+AU
+UNHCR
+WFP
+IAEA
+ICJ
+OECD
+OSCE
+RSPCA
+ASPCA
+SPCA
+PETA
+RNLI
+NSPCC
+YWCA
+NAACP
+ACLU
+AARP
+AA
+NA
+MADD
+4-H
+FFA
+FBLA
+DECA
+BSA
+GSA
+DEA
+ATF
+TSA
+FEMA
+EPA
+FDA
+CDC
+NIH
+NOAA
+NWS
+FAA
+FCC
+FTC
+DOJ
+DOD
+DOE
+DOT
+DHL
+SSA
+SSN
+SSI
+HUD
+VA
+NSF
+GAO
+CBO
+OMB
+DNC
+RNC
+GOP
+VPOTUS
+NYPD
+LAPD
+NYFD
+NCIS
+KGB
+MI5
+MI6
+GCHQ
+SAS
+RAF
+USMC
+USAF
+USN
+GI
+POW
+ROTC
+JROTC
+NCO
+XO
+MRE
+IED
+ICBM
+WMD
+EMP
+UAV
+NORAD
+DEFCON
+ESA
+JPL
+ISS
+ISRO
+JAXA
+SETI
+UAP
+ET
+CERN
+MIT
+UCLA
+USC
+NYU
+LSU
+BYU
+TCU
+SMU
+UNC
+UVA
+UCF
+FSU
+OSU
+UNLV
+UTEP
+UCSD
+UCSB
+RPI
+CMU
+LSE
+UCL
+KCL
+HBS
+GRE
+GMAT
+LSAT
+MCAT
+PSAT
+GED
+LLM
+CNA
+CFA
+CIO
+QC
+CRM
+ERP
+GUI
+CLI
+iOS
+HDMI
+VGA
+DVI
+WAN
+DNS
+HTTP
+XML
+JSON
+SQL
+PHP
+AWS
+IBM
+HP
+AMD
+LG
+BMW
+VW
+GMC
+HSBC
+JP Morgan
+AT&T
+AOL
+MSN
+H&M
+TJ Maxx
+JCPenney
+IHOP
+A&W
+TCBY
+P&G
+3M
+ASOS
+REI
+TGI Fridays
+BOGO
+ETD
+MP4
+MC
+VJ
+EDM
+K-pop
+J-pop
+UK garage
+OST
+VHS
+UHD
+IoT
+NFT
+PNG
+RFID
+OLED
+ATV
+UTV
+4WD
+AWD
+RWD
+EV
+DUI
+DOA
+DNR
+AED
+NICU
+PICU
+ASD
+COPD
+UTI
+DVT
+PET scan
+ECG
+EEG
+IV
+BP
+mRNA
+IVF
+OTC
+Rx
+N95
+UVB
+GMO
+BPA
+CBD
+O2
+NaCl
+DDT
+CFC
+LPG
+LNG
+CNG
+PVA
+MDF
+IRA
+401k
+ETF
+GDP
+CPI
+FICO
+GST
+IOU
+COD
+NSFW
+SFW
+LMAO
+JOMO
+TBT
+EOW
+OKR
+SOP
+SLA
+NDA
+MOU
+RFP
+RFQ
+LOI
+QTD
+MTD
+WIP
+POC
+D2C
+CTA
+SEM
+PPC
+CPC
+CPM
+UGC
+SMB
+SME
+IPA
+APA
+MLA
+EFL
+TEFL
+TESOL
+ELL
+SPED
+ICT
+DT
+PSHE
+SENCO
+TfL
+MTR
+BART
+MTA
+DART
+MARTA
+SEPTA
+NJ Transit
+LIRR
+TTC
+JFK
+LAX
+LHR
+SFO
+ORD
+ATL
+DFW
+FDR
+LBJ
+MLK
+RFK
+JLo
+ARod
+KD
+CR7
+MJ
+AOC
+RBG
+BTS
+NSYNC
+AC/DC
+ABBA
+REM
+UB40
+ELO
+INXS
+SNL
+CBeebies
+NYT
+WSJ
+LA Times
+USA Today
+AFP
+CNBC
+MSNBC
+GTA
+MMORPG
+RTS
+MOBA
+DLC
+XP
+PvP
+PvE
+AoE
+DPS
+WoW
+PS5
+PS4
+PS2
+PSP
+DS
+SNES
+NES
+N64
+GBA
+Xbox One X
+LOTR
+MCU
+DCEU
+GoT
+TMNT
+PJ Masks
+HIMYM
+TBBT
+OITNB
+AHS
+B99
+TWD
+BYOD
+BOGOF
+OTP
+LDR
+ILY
+ILU
+XOXO

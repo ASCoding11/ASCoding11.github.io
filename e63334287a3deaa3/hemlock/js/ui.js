@@ -1,5 +1,5 @@
 /*
- * Hemlock: everything on the page that isn't the 3D view: the HUD (bars, belt, compass, fog-wall line, feed),
+ * Hunger Trials: everything on the page that isn't the 3D view: the HUD (bars, belt, compass, fog-wall line, feed),
  * the logbook, the backpack panel, the menus, and the touch controls.
  * The game tells this file what happened through HK.on(...) events; this file never changes the simulation except
  * through the same calls a key press makes (select a slot, drop, eat).
@@ -38,7 +38,7 @@
 
   // ------------------------------------------------------------------ messages
   const lastMsg = { text: '', at: 0 };
-  UI.msg = function (text, tone) {
+  UI.msg = function (text, tone, secs) {      // (secs: how long it stays, for a long one)
     const now = performance.now();
     if (text === lastMsg.text && now - lastMsg.at < 1500) return;
     lastMsg.text = text; lastMsg.at = now;
@@ -46,8 +46,9 @@
     d.textContent = text; if (tone) d.className = tone;
     box.prepend(d);
     while (box.children.length > 4) box.lastChild.remove();
-    setTimeout(() => { d.style.opacity = 0; }, tone === 'bad' ? 5200 : 3200);
-    setTimeout(() => d.remove(), tone === 'bad' ? 5800 : 3800);
+    const ms = secs ? secs * 1000 : tone === 'bad' ? 5200 : 3200;
+    setTimeout(() => { d.style.opacity = 0; }, ms);
+    setTimeout(() => d.remove(), ms + 600);
   };
   UI.feed = function (text) {
     const box = $('feed'), d = document.createElement('div');
@@ -93,7 +94,7 @@
       const g = pick[0] ? me.pack : me.belt, s = g && g[pick[1]];
       const el = document.querySelector('#pack .slot[data-i="' + pick[0] + ':' + pick[1] + '"]');
       if (el) el.classList.add('pick');
-      if (s) { const d = HK.ITEMS[s.type], what = d.kind === 'food' ? 'food. Check the logbook before you eat it.' : d.kind === 'heal' ? 'heals a good part of your health.' : d.kind === 'cure' ? 'cures poison.' : ''; info = L(d.name) + (s.n > 1 ? ' ×' + s.n : '') + (what ? ' — ' + L(what) : ''); }
+      if (s) { const d = HK.ITEMS[s.type], what = d.kind === 'food' ? (d.forage ? 'food. Check the logbook before you eat it.' : 'food, always safe to eat.') : d.kind === 'heal' ? 'heals a good part of your health.' : d.kind === 'cure' ? 'cures poison.' : ''; info = L(d.name) + (s.n > 1 ? ' ×' + s.n : '') + (what ? ' — ' + L(what) : ''); }
     }
     $('packInfo').textContent = info;
     const s = pick && ((pick[0] ? me.pack : me.belt) || [])[pick[1]];
@@ -104,6 +105,7 @@
     const me = HK.Match.me;
     on = on == null ? !UI.packOpen : on;
     if (on && (!me || !me.alive || UI.screen)) return;
+    if (on) { UI.toggleMap(false); if (HK.isTouch) UI.toggleLog(false); }      // (they would lie on top of each other)
     UI.packOpen = on; pick = null;
     $('pack').hidden = !on;
     if (on) { renderPack(); if (document.pointerLockElement) document.exitPointerLock(); }
@@ -142,24 +144,26 @@
   }
 
   const LOOK = { sunberry: 'yellow-orange berries, by bushes', duskberry: 'dark violet berries, by bushes', redcap: 'red cap with white spots, under trees', browncap: 'plain brown cap, under trees', marshbulb: 'white bulb with green shoots, at the water', thornfruit: 'green and spiky, among rocks' };
+  let logAt = -1;
+  UI.logScroll = function (px) { const e = $('logbook').querySelector('.pg'); if (e) e.scrollTop += px; };
   function renderLog() {
     const M = HK.Match, p = UI.logPage;
     let h = '';
     if (p === 0) {
-      h = '<h3>' + L('Forage in this arena') + '</h3>';
+      h = '<h3>' + L('What you can forage') + '</h3><p class="new">' + L('Which ones are deadly changes every match. Look here each time.') + '</p>';
       for (const t of HK.FORAGE) {
         const tox = M.toxic[t] || 0;
         h += '<div class="row">' + UI.icon(t) + '<div><b>' + L(HK.ITEMS[t].name) + '</b><span class="v ' + (tox === 2 ? 'no">' + L('DEADLY. Do not eat.') : tox === 1 ? 'ill">' + L('Makes you sick.') : 'ok">' + L('Safe to eat.')) + '</span><br><span style="font-size:17px;opacity:.75">' + L(LOOK[t]) + '</span></div></div>';
       }
     } else if (p === 1) {
       const row = (icon, name, line) => '<div class="row">' + UI.icon(icon) + '<div><b>' + L(name) + '</b>' + L(line) + '</div></div>';
-      h = '<h3>' + L('Always safe') + '</h3>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
+      h = '<h3>' + L('Always safe') + '</h3><p class="new">' + L('Safe wild food mends you a little. So does sleep, unless your stomach is empty.') + '</p>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
         '<h3 style="margin-top:10px">' + L('If you eat the wrong thing') + '</h3>' + row('cure', 'Charcoal root', 'cures poison. Deadly food kills in about a quarter of a minute without it.') + row('bandage', 'Bandage', 'mends wounds, not poison.');
     } else if (p === 2) {
       h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
         '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.', '<b>Deer</b> run. Their meat is worth the arrow.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else if (p === 4) {
-      h = '<h3>' + L('The arena itself') + '</h3>' + ['<b>The arena is watching.</b> Its dangers go where people are, more often to anyone who stays in one place too long (hiding or not) and to fights.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
+      h = '<h3>' + L('Dangers of the forest') + '</h3>' + ['<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
@@ -175,13 +179,16 @@
     // the page scrolls inside the book when it is taller than the screen (a phone held sideways); the buttons stay put
     h = '<div class="pg">' + h + '</div>';
     h += '<nav><button id="logPrev" aria-label="' + esc(L('Previous page')) + '">&#8249;</button><span>' + L('Page {p} of {n}', { p: p + 1, n: 5 }) + '</span><button id="logShut">' + L('Close') + '</button><button id="logNext" aria-label="' + esc(L('Next page')) + '">&#8250;</button></nav>';
-    $('logbook').innerHTML = h; $('logbook').setAttribute('aria-label', L('Logbook'));
+    // with a mouse the game has hold of the pointer, so the buttons can't be clicked: say which keys do it
+    if (!HK.isTouch) h += '<div class="how">' + L('← → turn the page · ↑ ↓ or wheel: read on · L: close') + '</div>';
+    const was = $('logbook').querySelector('.pg'), top = was && logAt === p ? was.scrollTop : 0; logAt = p;
+    $('logbook').innerHTML = h; $('logbook').querySelector('.pg').scrollTop = top; $('logbook').setAttribute('aria-label', L('Logbook'));
   }
   UI.toggleLog = function (on) {
     on = on == null ? !UI.logOpen : on;
     if (on && UI.screen) return;
     UI.logOpen = on;
-    if (on) renderLog();
+    if (on) { if (HK.isTouch) { UI.toggleMap(false); if (UI.packOpen) UI.togglePack(false); } renderLog(); }
     $('logbook').classList.toggle('on', on);
   };
   UI.logFlip = function (d) { UI.logPage = (UI.logPage + d + 5) % 5; if (UI.logOpen) renderLog(); };
@@ -256,28 +263,45 @@
   UI.toggleMap = function (on) {
     on = on == null ? !UI.mapOpen : on;
     if (on && (UI.screen || !HK.Match.me)) return;
+    if (on && UI.packOpen) UI.togglePack(false);
+    if (on && HK.isTouch) UI.toggleLog(false);
     UI.mapOpen = on; $('map').hidden = !on;
     if (on) drawMap();
   };
 
   // ------------------------------------------------------------------ screens
+  const recLine = () => { const o = HK.record(); return o.m ? L('Matches: {m} · Wins: {w} · Best place: {b}', { m: o.m, w: o.w, b: o.b }) : ''; };
+  // your name with the title you wear (goals.js)
+  const titled = name => { const t = HK.Goals.title(); return t ? L('{name}, {title}', { name, title: t }) : ''; };
+  const recHtml = name => { const t = titled(name), r = recLine(); return (t ? '<b>' + esc(t) + '</b>' + (r ? '<br>' : '') : '') + esc(r); };
+  function drawRec() {
+    $('rec').innerHTML = recHtml(HK.settings.name || L('Contender')); $('rec').hidden = !$('rec').textContent;
+    const l = HK.Goals.state(); $('goalSum').textContent = L('Goals: {n} of {of}', { n: l.filter(g => g.done).length, of: l.length });
+    $('goals').innerHTML = l.map(g => '<li' + (g.done ? ' class="done"' : '') + '><span>' + esc(L(g.say)) + '</span>' + (g.done ? '<button class="btn" data-goal="' + g.id + '" aria-pressed="' + g.worn + '">' + esc(L(g.worn ? 'Worn' : 'Wear')) + '</button>' : '<em>' + g.n + ' / ' + g.of + '</em>') + '<small>' + esc(L('Title: {title}', { title: L(g.title) })) + '</small></li>').join('');
+  }
   UI.show = function (name) {
+    if (name === 'menu') drawRec();
     UI.screen = name || '';
     for (const id of ['menu', 'lobby', 'end', 'pause']) $(id).hidden = id !== name;
     if (name !== 'menu' && UI.lookOpen) $('lookBox').open = false;
-    $('loading').hidden = name !== 'loading';
+    if (name === 'menu' || name === 'pause') $(name === 'menu' ? 'setMenu' : 'setPause').appendChild($('setBox'));      // (one set of settings, on whichever of the two is up)
     $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
     $('touch').hidden = !HK.isTouch || !!name;
     if (name) { if (UI.packOpen) { UI.packOpen = false; $('pack').hidden = true; } UI.toggleLog(false); UI.toggleMap(false); }
+    document.body.classList.toggle('paused', name === 'pause');      // (the words across the middle wait underneath: #big)
+    fitTouch();
     if (name && document.pointerLockElement) document.exitPointerLock();
   };
+  const tag = t => (t ? ' <small class="ttl">' + esc(t) + '</small>' : '');      // (someone's title, beside their name)
   UI.lobby = function (players, isHost, code, note) {
     UI.lobbyArgs = [players, isHost, code, note];
     $('code').textContent = code;
-    $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.you ? L('{name} (you)', { name: p.name }) : p.name) + (p.host ? '<em>' + L('host') + '</em>' : '') + '</li>').join('');
+    $('plist').innerHTML = players.map(p => '<li><i style="background:#' + ('000000' + p.color.toString(16)).slice(-6) + '"></i>' + esc(p.you ? L('{name} (you)', { name: p.name }) : p.name) + tag(HK.Goals.titleOf(p.title)) + (p.host ? '<em>' + L('host') + '</em>' : '') + '</li>').join('');
     $('btnStart').hidden = !isHost; $('sBots').disabled = $('sDiff2').disabled = !isHost;
     $('lobbyNote').textContent = L(note || (isHost ? 'Share the code. Up to 12 can play. You start the match.' : 'Waiting for the host to start the match.'));
   };
+  // something you need to know when you find yourself back in the lobby (net.js)
+  UI.lobbyWarn = function (text) { UI.lobbyMsg = text; $('lobbyErr').textContent = text ? L(text) : ''; };
   UI.end = function (title, line, canWatch) {
     $('endTitle').textContent = title; $('endLine').textContent = line;
     $('btnWatch').hidden = !canWatch;
@@ -295,7 +319,9 @@
     const dist = s.dist < 1000 ? Math.round(s.dist) + ' m' : (s.dist / 1000).toFixed(1) + ' km';
     const cell = (v, k) => '<div><b>' + esc(v) + '</b><span>' + esc(L(k)) + '</span></div>';
     let h = '<div class="me">' + cell(mmss(t), 'Time') + cell(me.kills, 'Felled') + cell(s.hits, 'Hits') + cell(s.blocks, 'Blocks') + cell(s.parries, 'Parries') + cell(dist, 'Distance') + cell(s.ate, 'Meals') + '</div>';
-    const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
+    for (const id of HK.Goals.fresh) { const g = HK.Goals.LIST.find(q => q.id === id); h += '<p class="rec goal"><b>' + esc(L('Goal reached: {goal}', { goal: L(g.say) })) + '</b><br>' + esc(L('Your new title: {title}', { title: L(g.title) })) + '</p>'; }
+    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + recHtml(me.name) + '</p>';
+    const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + tag(c.isLocal ? HK.Goals.title() : HK.Goals.titleOf(c.title)) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
     const rows = [], w = over && M.winner ? M.byId(M.winner) : null;
     if (w) rows.push(row(1, w, L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
     if (!over) for (const c of standing(M)) rows.push(row('–', c, L('{name} is still standing', { name: c.name }), '', c === me ? 'you' : ''));
@@ -316,7 +342,7 @@
   UI.watchPick = function (i) { const M = HK.Match, l = standing(M); if (l[i]) { M.spec = l[i].id; watchT = 0; } };
   function updateWatch(dt, me, M) {
     const on = !me.alive && M.phase === 'play' && !UI.screen;
-    if (cache.watching !== on) { cache.watching = on; document.body.classList.toggle('watching', on); $('watch').hidden = !on; watchSig = ''; watchT = 0; }
+    if (cache.watching !== on) { cache.watching = on; document.body.classList.toggle('watching', on); $('watch').hidden = !on; watchSig = ''; watchT = 0; if (!on) fitTouch(); }
     if (!on) return;
     const quick = M.spec + '|' + M.aliveCount();                    // someone fell, or you switched: at once
     if (quick !== watchQuick) { watchQuick = quick; watchT = 0; }
@@ -334,13 +360,15 @@
   }
   UI.update = function (dt, me, camYaw, view) {
     const M = HK.Match;
-    if (bigT > 0) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
+    if (bigT > 0 && !(HK.Game.paused && M.mode !== 'online')) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
     if (!me) return;
     updateWatch(dt, me, M);
     if (UI.mapOpen) { mapT -= dt; if (mapT <= 0) { mapT = 0.25; drawMap(); } }
     if (M.phase === 'count') {
       const left = -M.time();
-      UI.big(left > 0 ? Math.ceil(left) + '<small>' + L('You start with nothing. Pick what you will run for.') + '</small>' : '', 0);
+      const tips = HK.isTouch && !!$('msgs').firstChild;      // (a phone has no room for both: the first tips, then this line)
+      document.body.classList.toggle('tips', tips);
+      UI.big(left > 0 ? Math.ceil(left) + (tips ? '' : '<small>' + L('You start with nothing. Pick what you will run for.') + '</small>') : '', 0);
     }
     set('bHp', 'w', clamp(me.hp, 0, 100) + '%');
     set('bSt', 'w', clamp(me.stamina, 0, 100) + '%');
@@ -355,7 +383,8 @@
     set('clock', 'text', M.phase === 'count' ? L('Get ready') : HK.Sky.clockText());
     // the fog wall
     const z = M.zone;
-    if (z && M.phase !== 'count') {
+    if (M.phase !== 'count') document.body.classList.remove('tips');
+    if (z && M.phase === 'play') {      // (over: nothing to run from)
       const out = me.alive && me.inFog;
       const txt = out ? L('You are in the fog. Get back inside the wall.') : z.shrinking ? L('The fog is closing in') : z.nextIn > 0 ? L('Fog closes in {t}', { t: mmss(z.nextIn) }) : L('The fog has closed');
       set('zoneLine', 'text', txt); set('zoneLine', 'cls', out ? 'bad' : '');
@@ -432,6 +461,7 @@
     e.className = ''; void e.offsetWidth; e.className = 'on';
   };
   UI.prompt = function (text, key) {
+    if (HK.Match.phase === 'end') text = '';
     const e = $('prompt'), k = text ? (HK.isTouch || !key ? '' : '<kbd>' + key + '</kbd>') + esc(text) : '';
     if (cache.prompt === k) return;
     cache.prompt = k; e.hidden = !text; e.innerHTML = k;
@@ -444,7 +474,24 @@
 
   // ------------------------------------------------------------------ touch controls
   const TC = UI.touch = { mx: 0, mz: 0, lx: 0, ly: 0, atk: false, blk: false, run: false, crouch: false, jump: false, use: false, atkEdge: false, eat: false, sleep: false, throwIt: false, drop: false };
+  // Every button's word inside its circle, corners and all: a word too long for it at the usual size (Spanish, or a phone
+  // that couldn't load the narrow font) is set smaller, never the button.
+  function fitTouch() {
+    if (!HK.isTouch || $('touch').hidden) return;
+    const r = document.createRange();
+    for (const b of document.querySelectorAll('#touch .tb')) {
+      const room = b.offsetWidth / 2 - 2;
+      if (room <= 0) continue;                                      // (not showing: watching)
+      b.style.fontSize = ''; r.selectNodeContents(b);
+      for (let px = parseFloat(getComputedStyle(b).fontSize); px > 7; px -= 0.5) {
+        const t = r.getBoundingClientRect();
+        if (Math.hypot(t.width, t.height) / 2 <= room) break;
+        b.style.fontSize = px - 0.5 + 'px';
+      }
+    }
+  }
   function initTouch() {
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitTouch);
     document.body.classList.add('touch');
     const stick = $('stick'), nub = stick.firstElementChild;
     let sid = null;
@@ -486,6 +533,7 @@
     hold('tSleep', () => { TC.sleep = true; });
     hold('tThrow', () => { TC.throwIt = true; });
     hold('tPack', () => UI.togglePack());
+    hold('tMenu', () => {}, () => HK.Game.pause(true));           // (as the finger lifts, so it isn't still down on the screen that opens)
     hold('tLog', () => UI.toggleLog());
     hold('tMap', () => UI.toggleMap());
     const tog = (id, key) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); TC[key] = !TC[key]; b.classList.toggle('on', TC[key]); }); };
@@ -543,10 +591,10 @@
     const G = HK.Game, s = HK.settings;
     $('name').value = s.name || '';
     $('name').addEventListener('change', e => { s.name = e.target.value.trim().slice(0, 14); HK.saveSettings(); });
-    $('sSens').value = s.sens; $('sVol').value = s.volume; $('sBlood').checked = s.blood; $('sInv').checked = s.invertY; $('sQual').value = s.quality;
+    $('sSens').value = s.sens; $('sVol').value = s.volume; $('sInv').checked = s.invertY; $('sQual').value = s.quality;
     $('sSens').addEventListener('input', e => { s.sens = +e.target.value; HK.saveSettings(); });
     $('sVol').addEventListener('input', e => { s.volume = +e.target.value; HK.Sfx.setVolume(s.volume); HK.saveSettings(); });
-    $('sBlood').addEventListener('change', e => { s.blood = e.target.checked; HK.saveSettings(); });
+    $('sMus').value = s.music; $('sMus').addEventListener('input', e => { s.music = +e.target.value; HK.Sfx.setMusic(); HK.saveSettings(); });
     $('sShake').value = s.shake; $('sFlash').checked = s.flash; $('sAssist').checked = s.assist || HK.isTouch; $('sAssist').disabled = HK.isTouch;
     $('sShake').addEventListener('input', e => { s.shake = +e.target.value; HK.saveSettings(); });
     $('sFlash').addEventListener('change', e => { s.flash = e.target.checked; HK.saveSettings(); });
@@ -560,8 +608,8 @@
       $(id).addEventListener('change', e => { s.bots = e.target.value; $('sDiff').value = $('sDiff2').value = s.bots; HK.saveSettings(); });
     }
     const keys = HK.isTouch
-      ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the arena and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
-      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
+      ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the forest and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
+      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['← → ↑ ↓', 'in the logbook: turn the page, read on'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
     $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
     const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
     const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };
@@ -571,6 +619,8 @@
     $('lookRows').addEventListener('click', lookPick);
     click('btnFace', () => { const l = s.look; Object.assign(l, lookIdx()); l.s = HK.newLookSeed(); UI.lookFace = true; HK.saveSettings(); renderLook(); });       // (what the rows show stays)
     click('btnLookAll', () => { s.look = Object.assign({ s: HK.newLookSeed() }, HK.LOOK_ANY); UI.lookFace = false; HK.saveSettings(); renderLook(); });
+    $('goals').addEventListener('click', e => { const id = e.target.dataset.goal; if (!id) return; HK.Goals.wear(id); drawRec(); const b = $('goals').querySelector('[data-goal=' + id + ']'); if (b) b.focus(); });
+    $('name').addEventListener('change', () => setTimeout(drawRec));
     click('btnLookDone', () => { $('lookBox').open = false; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && UI.lookOpen && UI.screen === 'menu') $('lookBox').open = false; });
     lookSpin();
@@ -615,16 +665,18 @@
     });
     HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); UI.logPage = 0; });
     // the preview page (a hosted copy outside the site) can't reach the game database: solo only there
-    if (window.HK_PREVIEW) { $('onlineBox').hidden = true; $('draftNote').textContent = L('Playable preview of the first draft: you against 11 bots. Online rooms run from the real site, not from this preview page.'); }
+    if (window.HK_PREVIEW) { $('onlineBox').hidden = true; $('btnSite').hidden = true; $('draftNote').hidden = false; $('draftNote').textContent = L('Playable preview: you against 11 bots. Online rooms run from the real site, not from this preview page.'); }
     // English / Spanish switched (lang.js): redo what this file put together itself (fixed page text switches by itself)
     document.addEventListener('backroom:lang', () => {
       cache = {}; beltSig = ''; delete cache.prompt;
+      fitTouch();
       if (cmp) cmp.label();
       if (UI.logOpen) renderLog();
       if (UI.packOpen) renderPack();
       if (UI.mapOpen) drawMap();
       if (UI.lookOpen) renderLook();
-      if (UI.screen === 'lobby' && UI.lobbyArgs) UI.lobby.apply(UI, UI.lobbyArgs);
+      drawRec();
+      if (UI.screen === 'lobby' && UI.lobbyArgs) { UI.lobby.apply(UI, UI.lobbyArgs); UI.lobbyWarn(UI.lobbyMsg); }
       if (UI.screen === 'end' && HK.Game.endInfo) UI.end(HK.Game.endInfo[0](), HK.Game.endInfo[1](), !$('btnWatch').hidden);
     });
     if (HK.params.get('room')) $('room').value = HK.params.get('room');

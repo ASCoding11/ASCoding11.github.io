@@ -104,6 +104,233 @@ hyperboloid
 [deep]
 
 [add]
+tetracube
+pentacube
+tricube
+soma cube
+regular tetrahedron
+regular icosahedron
+regular hexahedron
+kepler poinsot solid
+kite prism
+paraboloid of revolution
+ellipsoid of revolution
+truncated sphere
+truncated cylinder
+oblique pyramid
+right pyramid
+regular pyramid
+truncated prism
+snub tetrahedron
+triangular prism
+triangular pyramid
+triangular antiprism
+triangular trapezohedron
+triangular frustum
+square pyramid
+square trapezohedron
+pentagonal bipyramid
+pentagonal frustum
+hexagonal frustum
+heptagonal bipyramid
+heptagonal trapezohedron
+heptagonal frustum
+octagonal bipyramid
+octagonal trapezohedron
+octagonal frustum
+enneagonal pyramid|nonagonal pyramid
+enneagonal antiprism|nonagonal antiprism
+enneagonal bipyramid|nonagonal bipyramid
+enneagonal trapezohedron|nonagonal trapezohedron
+enneagonal frustum|nonagonal frustum
+decagonal pyramid
+decagonal bipyramid
+decagonal trapezohedron
+decagonal frustum
+hendecagonal pyramid
+hendecagonal antiprism
+hendecagonal bipyramid
+hendecagonal trapezohedron
+hendecagonal frustum
+dodecagonal pyramid
+dodecagonal antiprism
+dodecagonal bipyramid
+dodecagonal trapezohedron
+dodecagonal frustum
+tridecagonal prism
+tridecagonal pyramid
+tridecagonal antiprism
+tridecagonal bipyramid
+tridecagonal trapezohedron
+tridecagonal frustum
+tetradecagonal prism
+tetradecagonal pyramid
+tetradecagonal antiprism
+tetradecagonal bipyramid
+tetradecagonal trapezohedron
+tetradecagonal frustum
+pentadecagonal prism
+pentadecagonal pyramid
+pentadecagonal antiprism
+pentadecagonal bipyramid
+pentadecagonal trapezohedron
+pentadecagonal frustum
+hexadecagonal prism
+hexadecagonal pyramid
+hexadecagonal antiprism
+hexadecagonal bipyramid
+hexadecagonal trapezohedron
+hexadecagonal frustum
+icosagonal prism
+icosagonal pyramid
+icosagonal antiprism
+icosagonal bipyramid
+icosagonal trapezohedron
+icosagonal frustum
+pentagrammic bipyramid
+pentagrammic crossed antiprism
+octagrammic prism
+heptagrammic prism
+hexagrammic prism
+decagrammic prism
+trigonal prism
+trigonal pyramid
+trigonal bipyramid
+tetragonal prism
+tetragonal pyramid
+tetragonal bipyramid
+square dipyramid
+rectangular prism
+rectangular cuboid
+right prism
+right cylinder
+elliptic cone
+truncated cone
+conical frustum
+cylindrical wedge
+napkin ring
+spherical ring
+oblate spheroid
+elliptic paraboloid
+superquadric
+supertoroid
+torus knot
+conical helix
+conical spiral
+coil
+spring
+monkey saddle
+schwarz lantern
+schwarz p surface
+schwarz d surface
+minimal surface
+costa surface
+enneper surface
+scherk surface
+dinis surface
+kuen surface
+whitney umbrella
+plucker conoid
+cylindroid
+alexander horned sphere
+mosely snowflake
+mandelbox
+solid of constant width
+twisted prism
+compound of five cubes
+compound of five tetrahedra
+compound of ten tetrahedra
+compound of five octahedra
+compound of two tetrahedra
+compound of cube and octahedron
+compound of dodecahedron and icosahedron
+compound of three cubes
+compound of three octahedra
+polyhedral compound
+echidnahedron
+medial rhombic triacontahedron
+great rhombic triacontahedron
+medial triambic icosahedron
+medial deltoidal hexecontahedron
+great deltoidal hexecontahedron
+small stellapentakis dodecahedron
+great pentakis dodecahedron
+great stellapentakis dodecahedron
+medial pentagonal hexecontahedron
+great pentagonal hexecontahedron
+small hexagonal hexecontahedron
+great hexagonal hexecontahedron
+medial hexagonal hexecontahedron
+small rhombihexacron
+small dodecacronic hexecontahedron
+great dodecacronic hexecontahedron
+small icosacronic hexecontahedron
+great icosacronic hexecontahedron
+medial icosacronic hexecontahedron
+small rhombidodecacron
+great rhombidodecacron
+rhombicosacron
+small dodecicosacron
+great dodecicosacron
+great disdyakis triacontahedron
+great disdyakis dodecahedron
+tetrahemihexacron
+octahemioctacron
+hexahemioctacron
+small dodecahemidodecacron
+great triakis octahedron
+great triakis icosahedron
+medial disdyakis triacontahedron
+great pentagrammic hexecontahedron
+great dirhombicosidodecacron
+great rhombicuboctahedron
+great rhombicosidodecahedron
+small rhombicuboctahedron
+snub cuboctahedron
+snub icosidodecahedron
+truncated hexahedron
+truncated rhombic dodecahedron
+truncated rhombic triacontahedron
+truncated triakis octahedron
+chamfered octahedron
+chamfered tetrahedron
+chamfered icosahedron
+rectified truncated octahedron
+expanded cuboctahedron
+tetrahexahedron
+hexoctahedron
+trisoctahedron
+hexakis octahedron
+hexakis icosahedron
+tetartoid
+deltoid dodecahedron
+diploid
+sphenoid
+elongated hexagonal bipyramid
+geodesic polyhedron
+goldberg sphere
+truncated rhombicuboctahedron
+tetrakis cuboctahedron
+dome
+spire
+ball
+globe
+orb
+egg
+ovoid
+box
+carton
+pipe
+pillar
+column
+hollow cube
+hollow cone
+quarter sphere
+cube with rounded edges
+rounded cylinder
+rhomboid prism
+icosphere
+uv sphere
 # ---- more spellings for answers the list already has
 cube|cubes|ice cube|rubiks cube|rubik's cube|square box|3d square|block|unit cube|cube shape|d6
 sphere|spheres|round ball|marble|bubble|3d circle|spere|spheer|round|football shape round
@@ -217,6 +444,136 @@ Menger sponge
 Sierpinski tetrahedron|tetrix|sierpinski pyramid
 Mandelbulb
 Jerusalem cube
+heptadecagonal prism
+heptadecagonal pyramid
+heptadecagonal antiprism
+heptadecagonal bipyramid
+heptadecagonal trapezohedron
+heptadecagonal frustum
+octadecagonal prism
+octadecagonal pyramid
+octadecagonal antiprism
+octadecagonal bipyramid
+octadecagonal trapezohedron
+octadecagonal frustum
+enneadecagonal prism
+enneadecagonal pyramid
+enneadecagonal antiprism
+enneadecagonal bipyramid
+enneadecagonal trapezohedron
+enneadecagonal frustum
+icositetragonal prism
+icositetragonal pyramid
+icositetragonal antiprism
+icositetragonal bipyramid
+icositetragonal trapezohedron
+icositetragonal frustum
+triacontagonal prism
+triacontagonal pyramid
+triacontagonal antiprism
+triacontagonal bipyramid
+triacontagonal trapezohedron
+triacontagonal frustum
+pentagrammic trapezohedron
+pentagrammic pyramid
+heptagrammic antiprism
+heptagrammic crossed antiprism
+heptagrammic bipyramid
+heptagrammic trapezohedron
+heptagrammic pyramid
+octagrammic antiprism
+octagrammic crossed antiprism
+octagrammic bipyramid
+octagrammic trapezohedron
+octagrammic pyramid
+decagrammic antiprism
+decagrammic crossed antiprism
+decagrammic bipyramid
+decagrammic trapezohedron
+decagrammic pyramid
+enneagrammic prism
+dodecagrammic prism
+square bifrustum
+pentagonal bifrustum
+pentagonal cupolarotunda
+hexagonal bifrustum
+heptagonal bifrustum
+octagonal bifrustum
+Tristetrahedron
+Trapezoidal icositetrahedron
+Rhombic dipyramid
+Ditetragonal prism
+Ditetragonal dipyramid
+Dihexagonal prism
+Dihexagonal dipyramid
+Ditrigonal prism
+Ditrigonal dipyramid
+Ditrigonal pyramid
+Dihexagonal pyramid
+Ditetragonal pyramid
+Trigonal dipyramid
+Trigonal scalenohedron
+Hexagonal scalenohedron
+Tetragonal scalenohedron
+Tetragonal disphenoid
+Rhombic disphenoid
+Digonal disphenoid
+Stellated dodecahedron
+Stellated icosahedron
+Compound of six tetrahedra
+Compound of four octahedra
+Compound of ten octahedra
+Compound of six cubes
+Compound of five truncated tetrahedra
+Compound of five cuboctahedra
+Compound of twenty octahedra
+Compound of two cubes
+Compound of four cubes
+Compound of three tetrahedra
+Hexacube
+Heptacube
+Octacube
+Dicube
+Bedlam cube
+Figure eight knot
+Conical shell
+Ellipsoidal shell
+Elliptic hyperboloid
+Parabolic cylinder
+Hyperbolic cylinder
+Spherical lune
+Cylinder segment
+Cylindrical segment
+Elliptic paraboloid cap
+Spindle
+Square cuboid
+Oblique circular cone
+Ellipsoidal cone
+Cone frustum
+Tetrahedral kite
+Tetragonal antiwedge
+Onion dome
+Cylindrical pipe
+Annular cylinder
+Spring helix
+Helical spring
+Toroidal helix
+Twisted torus
+Breather surface
+Kuen's surface
+Torispherical head
+Ellipsoidal head
+Hemispherical head
+Dished end
+Paraboloid dish
+Biconcave lens
+Plano convex lens
+Meniscus lens
+Disk
+Polyhedral dice
+D100
+Zocchihedron
+Truncated triangular bipyramid
 
 [drop]
 # Not 3D shapes: a map grid system, 3D-modelling terms, an idea about pairs of polyhedra, a colouring scheme, a

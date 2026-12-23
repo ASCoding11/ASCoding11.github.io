@@ -109,6 +109,61 @@ havana brown
 [deep]
 
 [add]
+Napoleon
+Celtic Shorthair
+Asian Semi-longhair
+Thai Bobtail
+Oriental Longhair
+Colorpoint Longhair
+Domestic Longhair
+Domestic Mediumhair|domestic medium hair
+Moggy|moggie
+American Lynx
+Highland Lynx
+Mojave Spotted
+Torbie
+Tortie
+Caliby
+Dilute Calico
+Orange Tabby
+Mackerel Tabby
+Classic Tabby
+Spotted Tabby
+Siamese Tabby|lynx point
+Bicolor|bicolour
+Harlequin
+Van Pattern
+Smoke
+Golden Persian
+Silver Persian
+Asian Smoke
+Asian Tabby
+Bombay Longhair
+Japanese Bobtail Longhair
+Manx Longhair
+Selkirk Rex Longhair
+American Curl Longhair
+Scottish Fold Longhair
+Exotic Shorthair Longhair
+Wichien Maat
+Konja|kohana
+Bramble
+Si-Sawat
+Russian Black
+Russian Tabby
+Pixie-bob Longhair
+Cyprus Cat
+Anatolian Cat
+Van Kedisi
+Ankara Cat
+Brazilian Longhair
+Chinese Harlequin
+Tabby Point
+Lilac Point
+Seal Point
+Blue Point
+Flame Point
+Chocolate Point
 # spellings the school-safe filter used to refuse (now allowed in check-safe.js)
 maine coon|maine coon cat|coon cat
 # ---- more spellings for answers the list already has
@@ -210,6 +265,70 @@ Pantherette|pantherette cat
 Bristol|bristol cat
 Mexican Hairless cat|aztec cat|new mexican hairless|mexican hairless
 Sumxu|chinese lop eared cat|droop eared cat|chinese lop
+Brooklyn Wooly
+Cashmere Bengal|bengal longhair
+Marble Bengal
+Dutch Rex
+Missouri Rex
+Ohio Rex
+Karakul cat
+Prussian Rex
+Munchkin longhair
+Gaelic Fold
+Machbagral
+Viverral
+Euro-chausie
+Stone Cougar
+Jungle Bob
+Bahraini Dilmun cat|dilmun cat
+Shirazi
+Lion cat|linqing lion cat|shandong lion cat
+Scyth-Toy-Bob
+Templecat
+Tibetan cat
+Australian Tiffanie
+Burmoire
+LaPerm Shorthair
+Sterling
+Clippercat
+Arctic Curl
+Vienna Woods
+Indian Mau|indian billi
+Ticked tabby
+Tortie point
+Cream point
+Red point
+Blue cream
+Black cat
+White cat
+Colorpoint
+Mitted
+Cameo
+Maltese cat
+Odd-eyed white
+Cinnamon point
+Fawn point
+Black smoke
+Blue smoke
+Chinchilla silver
+Shaded golden
+Lavender|lilac cat
+Sepia
+Mink
+Blue bicolor
+Seal bicolor
+Seal mitted
+Seal lynx point
+Blue lynx point
+Chocolate tortie
+Blue tortie|dilute tortoiseshell|dilute tortie
+Honeybear
+Cherubim
+Snow-Bob
+Antipodean
+Si-Rex
+Selkirk Straight
+German Angora
 
 [drop]
 # Not breeds.

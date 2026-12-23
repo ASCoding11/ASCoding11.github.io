@@ -17,12 +17,12 @@
   // social.js's game keys → folder and name (only games that live in the Back Room folder).
   var GAMES = {
     sc: ['shell-crackers', 'Shell Crackers'], rk: ['rumble-karts', 'Rumble Karts'], ss: ['slipstream', 'Slipstream'],
-    bb: ['boostball', 'Boostball'], cl: ['coil', 'Coil'], sd: ['showdown', 'Showdown'], br: ['backrooms-1v1', 'Backrooms 1v1–4v4'],
+    bb: ['boostball', 'Boostball'], cl: ['coil', 'Slither Snake'], sd: ['showdown', 'Showdown'], br: ['backrooms-1v1', 'Backrooms 1v1–4v4'],
     cf: ['chromaflage', 'Chromaflage'], tw: ['spire', 'Spire'], sr: ['turbo-trail', 'Turbo Trail'], er: ['escapade', 'Escapade'],
-    up: ['updraft', 'Updraft'], ph: ['odd-one-out', 'Odd One Out'], ko: ['tumble-trials', 'Tumble Trials'], dw: ['deepword', 'Deepword'],
-    pf: ['puffer-party', 'Puffer Party'], bs: ['blockstorm', 'Blockstorm'], lh: ['lanternhold', 'Lanternhold'], bf: ['bunkfall', 'Bunkfall'],
-    hp: ['hush-pools', 'Blackwade'], vq: ['sky-duel', 'Sky Duel'], qg: ['putterby', 'Putterby'], kf: ['kerfuffle', 'Kerfuffle'], rs: ['rimshot', 'Rimshot'], gk: ['glidepuck', 'Glidepuck'], vb: ['sandspike', 'Sandspike'], td: ['tread-duel', 'Tread Duel'], rg: ['ringout', 'Ringout'], tv: ['trivium', 'Trivium'],
-    dz: ['drop-zone', 'Driftfall'], gd: ['lunge-line', 'Lokop']
+    up: ['updraft', 'Updraft'], ph: ['odd-one-out', 'Props vs Hunters'], ko: ['tumble-trials', 'Tumble Trials'], dw: ['deepword', 'Deepword'],
+    pf: ['puffer-party', 'Puffer Party'], bs: ['blockstorm', 'Blockstorm'], lh: ['lanternhold', 'Tower Defense'], bf: ['bunkfall', 'Bed Battles'],
+    hp: ['hush-pools', 'Dark Splash'], vq: ['sky-duel', 'Sky Duel'], qg: ['putterby', 'Putt Putt'], kf: ['kerfuffle', 'Smash Dudes'], rs: ['rimshot', 'Rimshot'], gk: ['glidepuck', 'Glidepuck'], vb: ['sandspike', 'Sandspike'], td: ['tread-duel', 'Tank Duel'], rg: ['ringout', 'Sumo Duel'], tv: ['trivium', 'Trivium'],
+    dz: ['drop-zone', 'Battle Royale'], gd: ['lunge-line', 'Lokop']
   };
   var ES = { 'Hot right now': 'Lo más jugado ahora', 'The games people are in right now.': 'Los juegos en los que hay gente ahora mismo.', 'playing': 'jugando', 'surging': 'subiendo' };
   function es() { try { return !!(window.BackRoomLang && BackRoomLang.get && BackRoomLang.get() === 'es'); } catch (e) { return false; } }

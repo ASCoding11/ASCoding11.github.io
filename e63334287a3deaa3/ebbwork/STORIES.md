@@ -80,12 +80,22 @@ bringing), `digFloor, sky` (`'day'`, `'cellar'` or a name in `EWEnvs`). Stars: o
   can teach its new idea the way Marlow Row does, one short line at a time, each gone when done. It runs until the job
   has a star, and the job cannot finish while it runs, so make every `ok` reachable in any order.
 - `look(L, w, H, B, grp, opt)`: draws the story's own things, once, when the job is built. Still things go into the
-  merged batches `B.brick, B.wood, B.roof, B.plain, B.glass` (`box(x0, y0, z0, x1, y1, z1, col)`, `cyl(x, y0, z, r,
-  h, col, six)`, `cone`, `rod(ax, ay, az, bx, by, bz, r, col)`, `blob(x, y, z, rx, ry, rz, col, rotY)`, `pitch(...)`),
-  so they cost no draw calls; things that move are their own meshes in `grp` (keep them few). It returns
+  merged batches `B.brick, B.wood, B.roof, B.plain, B.glass` (`box(x0, y0, z0, x1, y1, z1, col, layer, cut)`, `cyl(x,
+  y0, z, r, h, col, six, layer)`, `cone`, `rod(ax, ay, az, bx, by, bz, r, col, layer)`, `blob(x, y, z, rx, ry, rz, col,
+  rotY, layer)`, `turn(profile, x, y, z, col, layer)` for anything round, `pipe(points, r, col, layer)`, `pitch(...)`),
+  so they cost no draw calls; things that move are their own meshes in `grp` (keep them few). `layer` is the close-up
+  picture the surface wears, from `H.LAY` (`brick, board, timber, slate, paint, render, grass, stone, soil, road, gravel,
+  sand, snow, metal, rubble, bark, cloth, cobble, cloud, tile`; each batch has its own when it is left out) and `cut` how
+  far a box's edges are rounded off (0 for none). `B.win.glass(...)` (or a face's `pane`) is a window with a room behind
+  it: its last two numbers are how lit it is (1 and over is a cold light) and what kind of room (0 a home, 0.33 a
+  launderette, 0.42 to 0.66 a shop, 1 bare; see `pane` in `surfaces.js`). `B.leaf.clump(...)` is a spray of leaves. It
+  returns
   `{enter(api), update(dt, time, api)}`: `update` runs every frame while playing (gates, the sea, lamps, a wheel,
-  `api.mixEnv`, `api.splash / ring / drop / rip`). `H` holds the helpers (`Batch, UNIT, shade, rnd, house, fence,
-  hedge, shed, thing, deco, signTex, tex, TEX, bake, skirt, town, tube, linePts`, three's maths and the materials).
+  `api.mixEnv`, `api.splash / ring / drop / rip`). `H` holds the helpers (`Batch, UNIT, LAY, K` (`K.hi` is High
+  graphics), `shade, rnd, house, fence, hedge, shed, thing, deco, tree, car, signTex, tex, bake, dress, merge, skirt,
+  town, tube, linePts`, three's maths and the materials), and `H.parts` the finer ones (`Face` (a wall you can cut holes
+  in), `sash, lintel, door, shopFront, bag, pump, generator, grate, wheel`). A geometry of your own needs
+  `H.dress(geometry, layer)` before it can use the shared materials.
   `L` has the level's meshes (`L.drains, L.valves, L.leaks, L.deb, L.wm` (the water), `L.mats`).
 - `around(B, H, w, o)`: what lies past the edge of the map (by default grass and a ring of houses). `o = {bg (ground
   height at the edge), cx, cz}`. `H.skirt(B, w, bg, col, F)` lays a flat skirt and `H.town(B, w, bg, {skip(angle, x,
@@ -121,10 +131,10 @@ bringing), `digFloor, sky` (`'day'`, `'cellar'` or a name in `EWEnvs`). Stars: o
 
 - `EWLook.kind('name', function(B, b, H, rnd, seed, cx, cz){...})`: draws a block kind used by `b.wall(..., 'name')`.
 - `EWLook.debrisKind(k, {geo: function(){return new THREE.BufferGeometry(...)}, cols: [hex...], lift: 0.02, scale: 1,
-  shadow: false})`, for k of 3 and up (0 leaves, 1 twigs and 2 litter are taken; each story keeps to its own numbers).
+  shadow: false, layer: EWLook.H.LAY.cloth})`, for k of 3 and up (0 leaves, 1 twigs and 2 litter are taken; each story keeps to its own numbers).
 - `EWLook.toolModel('id', function(k){... return group})`: the held model of a lent tool, from the parts the existing
   tools use (`k.pole(headFn, len)`, `k.carry(buildFn, x, y, z)`, `k.box, rod, ball, grip`, `k.L(color)` and the
-  materials). See `hands()` in `models.js`.
+  materials). See `hands.js`.
 - `window.EWTools.id = {name, desc, icon: '<path .../>' (inside a 24 × 24 SVG), tip, ttip, alt: 0 or 1, reach, auto,
   use(api, alt), ghost(api), anim(model, s, api, t)}`: a lent tool. `use` runs on a click or Use (`alt` on a right
   click or Alt; `alt: 1` shows the Alt button on touch); call `api.cool(sec)` and `api.swing(0.42, 1)` for a stroke,

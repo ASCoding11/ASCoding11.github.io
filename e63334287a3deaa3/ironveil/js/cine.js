@@ -1,4 +1,4 @@
-/* Midnight Ops: cutscenes. Each mission opens with a short film of how you came to be standing where it starts
+/* WWII: Frontline: cutscenes. Each mission opens with a short film of how you came to be standing where it starts
    (story.js holds the films and the words; this file plays them). A film is a list of shots, played in the mission's own
    world with the game's own figures, props and effects, between two black bars, with the narrator's lines under the
    picture and the place and time over it. The last shot ends at your own eyes, so the film hands over to play without a cut.
@@ -43,7 +43,7 @@
     sfx(name, o) { if (MO.audio && MO.audio.ready) MO.audio.play(name, o || {}); }
     loop(name) { const A = MO.audio; if (!A || !A.ready || !A.loop) return { set() {}, stop() {} }; let l = null; try { l = A.loop(name); } catch (e) {} if (!l) return { set() {}, stop() {} }; this.loops.push(l); return l; }
     step(dt) { const EN = MO.enemies;
-      for (const a of this.actors) { const c = a.cine; let tx = a.x, tz = a.z, sp = 0, face = c.face;
+      for (const a of this.actors) { MO.enemies.bandSize(a); const c = a.cine; let tx = a.x, tz = a.z, sp = 0, face = c.face;
         if (c.pts && c.i < c.pts.length) { const p = c.pts[c.i]; tx = p[0]; tz = p[1]; const d = Math.hypot(tx - a.x, tz - a.z); if (d < 0.35) { c.i++; if (c.i >= c.pts.length) { if (c.endFace !== undefined) c.face = c.endFace; if (c.endCrouch !== undefined) c.crouch = c.endCrouch; } } else { sp = c.sp; face = Math.atan2(tx - a.x, tz - a.z); c.face = face; } }
         EN.drive(a, dt, tx, tz, sp, face, false, c.crouch && sp < 0.1, 0); }
       for (const f of MO.squad.list) if (f.alive && f.group && f.group.visible) EN.drive(f, dt, f.x, f.z, 0, f.h, false, false, 0); }
@@ -145,6 +145,7 @@
   C.skip = () => { if (!C.on) return; C.stop(true); };
   C.stop = (skipped) => {
     if (!C.on) return; C.on = false; const cb = done, id = MO.missions.current.id; done = null;
+    const cur = skipped && film && film.shots[si]; if (cur && cur.off && S) { try { cur.off(S); } catch (e) { MO.errors.push('cine off: ' + e.message); } }      // (skipped in the middle of a shot: it puts back what it changed)
     if (S) S.clear(); S = null; el.box.classList.remove('on'); el.map.classList.remove('on'); el.black.style.opacity = 0; capKey = '';
     const cam = MO.R.camera; cam.fov = fov0; cam.updateProjectionMatrix(); MO.fx.shake = 0;
     (MO.save.seen = MO.save.seen || {})[id] = 1; MO.store();

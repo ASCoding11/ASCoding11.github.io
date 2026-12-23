@@ -35,12 +35,12 @@
   // The games elo.js rates: display name and the typed address (README, "Typed game addresses").
   var GAMES = {
     'boostball': ['Boostball', 'boostball'], 'rumble-karts': ['Rumble Karts', 'rumble-karts'],
-    'backrooms-1v1': ['Backrooms 1v1–4v4', 'backrooms-1v1'], 'drop-zone': ['Driftfall', 'driftfall'],
+    'backrooms-1v1': ['Backrooms 1v1–4v4', 'backrooms-1v1'], 'drop-zone': ['Battle Royale', 'driftfall'],
     'slipstream': ['Slipstream', 'slipstream'], 'turbo-trail': ['Turbo Trail', 'turbo-trail'],
     'tumble-trials': ['Tumble Trials', 'tumble-trials'], 'chromaflage': ['Chromaflage', 'chromaflage'],
-    'odd-one-out': ['Odd One Out', 'odd-one-out'], 'puffer-party': ['Puffer Party', 'puffer-party'],
+    'odd-one-out': ['Props vs Hunters', 'odd-one-out'], 'puffer-party': ['Puffer Party', 'puffer-party'],
     'deepword': ['Deepword', 'deepword'], 'lunge-line': ['Lokop', 'lokop'], 'sky-duel': ['Sky Duel', 'sky-duel'],
-    'hush-pools': ['Blackwade', 'blackwade']
+    'hush-pools': ['Dark Splash', 'blackwade']
   };
   var SITE = 'ascoding11.com';
 

@@ -257,3 +257,361 @@ Sphere
 Base on balls|free pass|bases on balls
 Walkover|walk over
 Go free=went free,gone free|walk free|get off
+go walking
+take a hike
+foot
+hoof
+ambulation
+perambulation
+nature walk
+nordic walking
+moonwalk
+sleepwalk
+jaywalk
+boardwalking
+mall walk
+dog walk
+stroll along
+mosey along
+pick your way
+thread your way
+tramp about
+trail walk
+pound the pavement
+beat the pavement
+hit the trail
+hit the road
+take to the road
+strike out
+set out
+set off
+sally forth
+venture
+journey
+traverse
+cover ground
+make tracks
+toddle off
+waddle along
+stalk off
+stamp off
+trot
+dogtrot
+jogtrot
+pootle
+mozy
+dander
+daunder
+dawner
+traipse around
+gad
+gad about
+gallivant around
+rove about
+range over
+straggle
+ride shanks pony
+heel and toe
+step out
+step along
+stride out
+quickstep
+march along
+route march
+frog march
+slow walk
+stravaig
+mope around
+slouch
+skulk
+pussyfoot
+creep about
+stomp off
+clump along
+trundle
+tootle
+take steps
+take a step
+put one foot in front of the other
+wade through
+plough through
+plow through
+take a constitutional
+amble along
+trudge along
+tiptoe around
+creep along
+sneak about
+prowl around
+march on
+march off
+step lively
+step forward
+stroll around
+stroll about
+mosey on
+mosey over
+pace around
+pace about
+pace back and forth
+tramp along
+tread softly
+tread lightly
+walk on tiptoe
+go by foot
+pad along
+pad about
+passeggiata
+paseo
+lane
+track
+mall
+avenue
+allee
+cloister
+arcade
+colonnade
+ambulatory
+byway
+bridleway|bridle path
+garden path
+pedestrian way
+walking path
+catwalk
+crosswalk
+skywalk
+career
+trade
+craft
+metier
+pursuit
+domain
+arena
+province
+area
+chaperone
+attend
+convoy
+steer
+squire
+carriage
+bearing
+stretch
+tour
+expedition
+peregrination
+bustle
+scurry
+scamper
+scuttle
+scoot
+hurry
+hasten
+stride along
+strike off
+noctambulate
+somnambulate
+funambulate
+deambulate
+obambulate
+tittup
+parade about
+peacock
+waltz
+breeze
+sweep
+glide
+drift
+gumshoe
+soft shoe
+slope off
+sneak off
+steal away
+creep up
+splash
+splosh
+squish
+trample
+tread on
+stomp around
+stamp around
+tramp around
+clatter
+thump
+pound
+barge
+strut about
+strut around
+swagger about
+wamble
+shamble along
+shuffle off
+scuffle
+falter
+flounder
+blunder
+bumble
+stumble along
+stagger along
+sway
+weave
+zigzag
+hirple
+hobble along
+limp along
+claudicate
+stump along
+pad the hoof
+beat the hoof
+hit the bricks
+pound the beat
+walk the beat
+do the rounds
+make the rounds
+explore
+stray
+meander along
+divagate
+maunder
+moon about
+mill about|mill around
+bum around
+toddle about
+dodder along
+jog along
+scramble
+clamber
+bumble along
+pootle along
+tootle along
+trundle along
+bowl along
+ruck|ruck march
+forced march
+speed march
+hump it
+countermarch
+file past
+march past
+process
+trail along
+tag along
+follow
+exercise
+pace out
+pace off
+wayfare
+fare forth
+go
+move along
+locomote
+bop along
+strut your stuff
+vagabond
+bushwhack
+bushbash
+snowshoe
+slog along
+soldier on
+intentional walk
+four balls
+be acquitted
+go scot free|get off scot free
+beat the rap
+walk out
+walk off
+walk away
+leave
+quit
+depart
+go on strike
+cakewalk
+doddle
+romp
+walk in the park|stroll in the park
+breeze through
+walkies
+pilgrimage
+volksmarch
+pub crawl
+sponsored walk
+charity walk
+walkathon
+fun walk
+nature trail
+thru hike|through hike
+day hike
+night hike
+ghost walk
+guided walk
+walking tour
+duck walk
+toe walk
+tightrope walk|wire walk
+stilt walk
+firewalk
+spacewalk
+wing walk
+funambulism
+noctambulism
+somnambulism
+walk tall
+walk the plank
+walk the line
+walk on air
+walk the dog
+footwork
+legwork
+shuffle step
+march in step
+goosestep along
+stalk about
+stride about
+lumber along
+lope along
+tread the boards
+walk the streets
+roam the streets
+wander the streets
+prowl the streets
+take a ramble
+go for a ramble
+go for a hike
+go for a wander
+have a wander
+go for a turn
+go rambling
+go trekking
+go on a trek
+go for a trek
+go for a tramp
+go bushwalking
+stroll on
+saunter over
+amble over
+amble off
+wander over
+stroll over
+stride off
+trot along
+trot off
+toddle over
+potter along
+mosey around
+mosey down
+drift along
+tool along
+tool around
+traipse about
+trek across
+hike up
+trudge through
+slog through
+squelch through
+tramp through
+hike it
+trek it
+foot the distance
+hoof along
+cover the ground
+take a walkabout

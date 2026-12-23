@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/tycoon-gate.js"></script> <!-- admin-only preview until payments are open (see the file) -->
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="es.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Idle Mine Tycoon</title>
+<meta name="description" content="A bright idle mining tycoon: tap your miners, run the lift and the minecart, hire managers, wake up the slackers and dig ever deeper.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<script src="/e63334287a3deaa3/captains.js"></script> <!-- captains may try the tycoon shop while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="motherlode" data-name="Idle Mine Tycoon"></script> <!-- the shop in this game (gameshop.js) -->
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3fb6ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap">
+<style>
+/* Idle Mine Tycoon: one canvas (#view) draws the mine as a side-on cross-section you scroll up and down. Two more sit
+   over it: #fxb (under the panels) for confetti and the slacker arrows, and #fx (on top of everything) for the coins
+   that fly to the cash counter and the confetti of the biggest moments. #cine is the banner for those moments (a new
+   shaft, a new mine, cashing in). The HUD is chunky candy buttons with a dark outline; toasts sit in the HUD band,
+   never over the mine. The upgrade panel is a bottom sheet on a phone held upright and a side panel otherwise.
+   Shop buttons carry data-tycoon-shop (tycoon-shop.js shows them only when the shop is open to this player). */
+:root{--ink:#2a1840;--card:#fff;--sun:#ffd21f;--orange:#ff8a1f;--hot:#ff4f8b;--lime:#6be04a;--green:#22c55e;--sky:#3fb6ff;--violet:#8b5cf6;--dim:#7a6a92;
+  --f-d:'Fredoka',ui-rounded,system-ui,sans-serif;--f-b:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#3fb6ff;color:var(--ink);font-family:var(--f-b);font-weight:800;-webkit-font-smoothing:antialiased}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+[hidden]{display:none!important}
+#app{position:fixed;inset:0;overflow:hidden}
+canvas{display:block;position:absolute;left:0;top:0;width:100%;height:100%}
+#view{touch-action:none}
+#fx{pointer-events:none;z-index:9}
+#fxb{pointer-events:none;z-index:6}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+/* candy button: thick outline and a hard drop shadow that squashes when pressed */
+.cb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:16px;border:3px solid var(--ink);
+  box-shadow:0 4px 0 var(--ink);background:linear-gradient(180deg,#fff,#e9e2f5);font-family:var(--f-d);font-weight:700;font-size:17px;color:var(--ink);transition:transform .06s}
+.cb:active,.cb.press{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.cb.hit{animation:hit .24s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hit{0%{transform:translateY(3px) scale(1.04,.9)}55%{transform:scale(.97,1.06)}100%{transform:none}}
+.cb.y{background:linear-gradient(180deg,#ffe766,#ffb21f)}
+.cb.g{background:linear-gradient(180deg,#9dff6a,#2fcf4a)}
+.cb.p{background:linear-gradient(180deg,#ff8fd0,#b04dff);color:#fff;text-shadow:0 2px 0 rgba(42,24,64,.6)}
+.cb.b{background:linear-gradient(180deg,#8fe0ff,#2f9bff);color:#fff;text-shadow:0 2px 0 rgba(42,24,64,.6)}
+.cb.r{background:linear-gradient(180deg,#ff9a8a,#ff4f5e);color:#fff;text-shadow:0 2px 0 rgba(42,24,64,.6)}
+.cb.off{background:linear-gradient(180deg,#ece6f4,#cfc5df);color:#5b4f75}
+.cb i{font-style:normal}
+.gem{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;background:linear-gradient(135deg,#bfffe0 0 20%,#2fe08a 21% 55%,#0aa860 56%);clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%)}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:rotate(20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+
+/* ---- top HUD ---- */
+#top{position:absolute;left:calc(8px + var(--sl));right:calc(8px + var(--sr));top:calc(8px + var(--st));display:flex;align-items:flex-start;gap:8px;z-index:5;pointer-events:none}
+#top>*{pointer-events:auto}
+#money{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 8px;border-radius:20px;background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);min-width:0}
+#coin{width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7b0 0 18%,#ffd21f 19% 62%,#f0a400 63%);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--f-d);font-size:17px;color:#9a5a00}
+#money .tx{display:flex;flex-direction:column;line-height:1;min-width:0}
+#cash{font-family:var(--f-d);font-weight:700;font-size:28px;letter-spacing:.01em;white-space:nowrap}
+#cash.pop{animation:pop .28s}
+@keyframes pop{40%{transform:scale(1.12);color:#ff8a1f}}
+#inc{font-size:13px;color:#16a34a;white-space:nowrap;margin-top:2px}
+#cashPlus{width:34px;height:34px;min-height:0;padding:0;border-radius:12px;font-size:22px}
+#topR{margin-left:auto;display:flex;gap:8px;align-items:flex-start}
+/* the Stars chip: how many Stars you hold; gold and pulsing once cashing in is worth it */
+#starBtn{min-height:48px;padding:4px 12px;gap:5px;font-size:18px;white-space:nowrap}
+#starBtn .sl{display:none;font-size:14px}
+#starBtn.ready{background:linear-gradient(180deg,#fff07a,#ffb21f);animation:sready 1.3s ease-in-out infinite}
+#starBtn.ready .sl{display:inline}
+@keyframes sready{50%{transform:scale(1.06);box-shadow:0 4px 0 var(--ink),0 0 16px 4px rgba(255,210,31,.9)}}
+#menuBtn{position:relative;width:48px;padding:0;font-size:24px}
+#menuBtn.alert{animation:wob 1s ease-in-out infinite}
+
+#sub{position:absolute;left:calc(8px + var(--sl));right:calc(8px + var(--sr));top:calc(70px + var(--st));display:flex;gap:8px;align-items:flex-start;z-index:4;pointer-events:none}
+/* one box: the goal, and under it one line about whichever matters now, today's job or the dig (secondLine in game.js) */
+#goal{pointer-events:auto;border-radius:16px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);min-width:0;max-width:min(380px,calc(100vw - 24px));font-size:14px;overflow:hidden}
+#goalB{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px 6px 6px;text-align:left}
+#gTwo,#jobLn{width:100%;min-height:30px;border-top:2px dashed #d9cdea;border-radius:0;background:none;padding:3px 10px 4px}
+#gTwo{display:flex;align-items:center;gap:8px;text-align:left;font-size:13px;line-height:1.15}
+#gTwo span{flex:1;min-width:0}
+#gTwo b{flex:none;color:#16a34a;font-weight:900}
+#goal button:focus-visible{outline:3px solid #2f9bff;outline-offset:-3px}
+#goal .gi{flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(180deg,#ffe766,#ffb21f);border:2px solid var(--ink);display:grid;place-items:center;font-size:17px}
+#goal .gt{display:flex;flex-direction:column;gap:3px;min-width:0}
+#goal .gt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#goal .gb{height:7px;border-radius:4px;background:#eee6f7;overflow:hidden}
+#goal .gb i{display:block;height:100%;background:linear-gradient(90deg,#6be04a,#22c55e);border-radius:4px;transition:width .25s}
+#goal .gr{flex:none;font-family:var(--f-d);font-size:14px;color:#16a34a;white-space:nowrap}
+#goal.done{animation:gdone .6s}
+/* today's jobs (../tycoon-jobs.js): the line in the box, and the card */
+#app{--tj-ink:var(--ink);--tj-hi:#16a34a;--tj-dim:var(--dim);--tj-line:#d9cdea;--tj-row:#f6f1fc}
+@keyframes gdone{30%{transform:scale(1.08);background:#fff6b0}}
+#boosts{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.chip{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:linear-gradient(180deg,#ff8fd0,#b04dff);color:#fff;border:2px solid var(--ink);font-size:13px;white-space:nowrap;box-shadow:0 2px 0 var(--ink)}
+.chip.ab{background:linear-gradient(180deg,#8fe0ff,#2f9bff)}
+
+/* ---- bottom dock ---- */
+#dock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sb));display:flex;align-items:flex-end;gap:8px;z-index:5}
+#dock.pop>*{animation:mpop .35s cubic-bezier(.2,1.5,.4,1)}
+#dock .cb{flex-direction:column;gap:0;min-width:64px;min-height:56px;padding:4px 8px;font-size:13px;border-radius:18px}
+#dock .cb i{font-size:23px;line-height:1.1}
+#dock #shopBtn{min-width:84px;min-height:66px;font-size:15px}
+#dock #shopBtn i{font-size:28px}
+#boostBtn{position:relative}
+#boostBtn.on{animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 4px 0 var(--ink),0 0 18px 4px rgba(255,143,208,.9)}}
+.badge{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff4f5e;color:#fff;border:2px solid var(--ink);font-size:12px;display:grid;place-items:center}
+
+#crewBtn,#minesBtn{position:relative}
+#minesBtn.alert{animation:wob 1s ease-in-out infinite}
+#crewBtn.alert{animation:wob 1s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+/* rewarded ads (tycoon-ads.js): bright, and clearly marked AD */
+#ads{position:absolute;right:calc(10px + var(--sr));bottom:calc(14px + var(--sb));display:flex;flex-direction:column;gap:6px;align-items:flex-end;z-index:5;pointer-events:none}
+#ads>*{pointer-events:auto}
+.adb,.adw{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border-radius:14px;border:3px solid var(--ink);background:linear-gradient(160deg,#7ee8ff,#3f8cff);color:#fff;box-shadow:0 3px 0 var(--ink);font:700 15px var(--f-d);white-space:nowrap;text-shadow:0 2px 0 rgba(42,24,64,.5)}
+.adb:active,.adw:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.adb .tv,.adw .tv{font-size:18px;text-shadow:none}
+.adb .adt,.adw .adt{font:900 10px var(--f-b);background:var(--ink);color:#fff;border-radius:5px;padding:1px 4px;letter-spacing:.06em;text-shadow:none}
+.adb small[data-ad-left]{font:800 11px var(--f-b);opacity:.92}
+.adb small[data-ad-left]:empty{display:none}
+.adw{width:100%;justify-content:center;min-height:52px;font-size:19px;margin-top:10px}
+body.panel #ads{display:none}
+/* one ad button at a time: the 2x boost while it can be watched, otherwise free cash */
+#ads .adb:not([hidden])~.adb{display:none}
+/* the menu (Stars, Trophies, Settings) */
+.menu{display:flex;flex-direction:column;gap:8px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:18px;background:#f6f1fc;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);text-align:left}
+a.mi{color:inherit;text-decoration:none}
+.mi:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.mi .ci{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#fff;border:2px solid var(--ink)}
+.mi .cn{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--dim);min-width:0}
+.mi .cn b{font-family:var(--f-d);font-size:19px;color:var(--ink)}
+.mi.hot{background:linear-gradient(180deg,#fff7b0,#ffd21f)}
+.mg.hands .hi{flex:none;width:56px;height:56px;border-radius:50%;background:#dff6ff;border:3px solid var(--ink);display:grid;place-items:center;font-size:28px}
+.mg.hands{background:#eaf8ff;border-color:#9fdcff}
+.mg.hands .mt{color:#2a5a7a}
+#wAmt.pop{animation:pop .4s}
+/* crew list */
+.ch{font-size:18px;margin:4px 0 8px}
+.ch:not(:first-child){margin-top:16px}
+.crow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:#f6f1fc;border:2px solid #e4daf2;margin-bottom:6px}
+.crow.slk{background:#ffe3ef;border-color:#ff8fd0;animation:gdone 1.2s ease-in-out infinite}
+.crow.tap{background:#fff7d6;border-color:#ffd98a}
+.crow .ci,.hcard .ci{flex:none;width:38px;height:38px;border-radius:12px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:20px}
+.crow .cn,.hcard .cn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--dim);line-height:1.25}
+.crow .cn b,.hcard .cn b{font-family:var(--f-d);font-size:16px;color:var(--ink)}
+.crow .cn b em,.hcard .cn b em{font-style:normal;font-family:var(--f-b);font-size:12px;color:var(--dim)}
+.crow .cb,.hcard .cb{flex:none;min-height:40px;font-size:15px;padding:4px 10px;flex-direction:column;gap:0;line-height:1.05}
+.crow .cb small,.hcard .cb small{font-family:var(--f-b);font-size:12px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.hcard{padding:8px 10px;border-radius:16px;background:#f6f1fc;border:2px solid #e4daf2;display:flex;flex-direction:column;gap:6px}
+.hcard.got{background:#eaffdf;border-color:#9dff6a}
+.hcard .hrow{display:flex;align-items:center;gap:10px}
+.seg.sm button{min-height:34px;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--ink)}
+.st .spd{color:var(--ink);font-size:17px}
+.st b.spd{font-size:19px}
+@media (max-width:420px){.hgrid{grid-template-columns:1fr}}
+
+/* ---- panel ---- */
+#panel{position:absolute;z-index:7;display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:24px;overflow:hidden;
+  right:calc(10px + var(--sr));top:calc(126px + var(--st));bottom:calc(84px + var(--sb));width:min(380px,calc(100vw - 20px));animation:slin .22s cubic-bezier(.2,1.4,.4,1)}
+@keyframes slin{from{transform:translateX(40px);opacity:0}}
+#panel .hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(180deg,#ffe766,#ffb21f);border-bottom:3px solid var(--ink)}
+#panel .hd .ic{width:44px;height:44px;border-radius:14px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+#panel .hd .ic canvas{position:static;width:38px;height:38px}
+#panel .hd h2{font-size:22px;line-height:1.05}
+#panel .hd small{display:block;font-family:var(--f-b);font-size:13px;color:#7a4a00}
+#panel .hd .t{flex:1;min-width:0}
+.x{width:42px;height:42px;min-height:0;padding:0;border-radius:14px;font-size:20px}
+#pbody{flex:1;overflow:auto;padding:12px 14px 16px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#pbody::after{content:'';display:block;position:sticky;bottom:-16px;height:34px;margin:-34px -14px 0;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none;opacity:0;transition:opacity .15s}
+#pbody.more::after{opacity:1}
+@media (min-width:1120px){#panel{bottom:calc(14px + var(--sb))}}
+.lv{display:flex;align-items:baseline;gap:8px;font-family:var(--f-d);font-weight:700}
+.lv b{font-size:34px;line-height:1}
+.lv .to{font-size:22px;color:#16a34a}
+.ms{font-size:13px;color:var(--dim);margin:4px 0 2px}
+.ms b{color:#ff4f8b}
+.bar{height:12px;border-radius:6px;background:#eee6f7;border:2px solid var(--ink);overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd21f,#ff8a1f)}
+.st{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:15px;padding:8px 12px;border-radius:16px;background:#f6f1fc;border:2px solid #e4daf2}
+.st span{color:var(--dim)}
+.st b{font-family:var(--f-d);font-weight:700;font-size:17px;text-align:right;white-space:nowrap}
+.st b em{font-style:normal;color:#16a34a}
+.modes{display:flex;gap:6px;margin:9px 0 8px}
+.modes button{flex:1;min-height:40px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-family:var(--f-d);font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--ink)}
+.modes button.on{background:linear-gradient(180deg,#8fe0ff,#2f9bff);color:#fff}
+#buy{width:100%;min-height:64px;flex-direction:column;gap:0;font-size:22px;border-radius:20px}
+#buy small{font-family:var(--f-b);font-size:14px;opacity:.9}
+.needcash{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:14px;color:var(--dim)}
+.needcash .cb{min-height:38px;font-size:15px}
+.mg{display:flex;gap:10px;align-items:center;margin-top:9px;padding:9px 10px;border-radius:16px;background:#fff7d6;border:2px solid #ffd98a}
+.mg canvas{position:static;width:56px;height:56px;flex:none}
+.mg .mt{flex:1;min-width:0;font-size:13px;color:#7a5a20;line-height:1.3}
+.mg .mt b{display:block;font-family:var(--f-d);font-size:17px;color:var(--ink)}
+.mg .cb{min-height:44px;font-size:15px;padding:4px 12px;white-space:nowrap}
+/* a price button with a small "Buy now" under it */
+.bc{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.bc .cb.qn{min-height:30px;padding:1px 8px;border-width:2px;border-radius:11px;box-shadow:0 2px 0 var(--ink);font-size:13px;flex-direction:row;gap:4px;white-space:nowrap}
+.bc .cb.qn small{font:800 12px var(--f-b)}
+.note{font-size:13px;color:var(--dim);line-height:1.35;margin:10px 2px 0}
+
+/* ---- modals ---- */
+#modal{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:rgba(42,24,64,.5);padding:calc(12px + var(--st)) calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl))}
+#mbox{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:26px;overflow:hidden;animation:mpop .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes mpop{from{transform:scale(.8);opacity:0}}
+#mbox.sm{width:min(440px,100%)}
+#mbox .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#8fe0ff,#2f9bff);border-bottom:3px solid var(--ink);color:#fff}
+#mbox .hd h2{flex:1;font-size:26px;text-shadow:0 2px 0 rgba(42,24,64,.5)}
+#mbody{overflow:auto;padding:14px 16px 18px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#boardHost{padding:0 16px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{position:relative;padding:12px;border-radius:18px;background:#f6f1fc;border:3px solid var(--ink);display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dim);overflow:hidden}
+.card b{font-family:var(--f-d);font-size:19px;color:var(--ink)}
+.card .cb{margin-top:auto}
+.card.lock{filter:saturate(.4);opacity:.8}
+.card.got{background:#eaffdf}
+.mine .art{height:84px;margin:-12px -12px 6px;border-bottom:3px solid var(--ink);position:relative}
+.mine .art canvas{position:absolute;inset:0;width:100%;height:100%}
+.troph{flex-direction:row;align-items:center;gap:10px}
+.troph .ti{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#e4dcef;border:2px solid var(--ink)}
+.troph.got .ti{background:linear-gradient(180deg,#ffe766,#ffb21f)}
+.big{font-family:var(--f-d);font-size:44px;color:#f59e0b;text-shadow:0 3px 0 var(--ink);-webkit-text-stroke:1px var(--ink)}
+.ctr{text-align:center}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:42px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-family:var(--f-d);font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.seg button.on{background:linear-gradient(180deg,#8fe0ff,#2f9bff);color:#fff}
+.srow{margin:12px 0}
+.srow h3{font-size:16px;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#ff8a1f}
+textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--ink);padding:8px;font:13px/1.3 ui-monospace,monospace;user-select:text;-webkit-user-select:text}
+.lng{display:inline-flex;align-items:center;gap:8px}
+.lng .lng-opts{display:flex;gap:6px}
+.lng button{min-width:52px;min-height:40px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-family:var(--f-d);font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.lng button[aria-checked=true]{background:linear-gradient(180deg,#8fe0ff,#2f9bff);color:#fff}
+
+/* toasts: one at a time. game.js placeToasts puts them in the top bar on a wide screen and under the goal box otherwise, and to the
+   left of a job's crystal when there is one at that height */
+#toasts{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;z-index:8;pointer-events:none;width:min(400px,calc(100vw - 20px))}
+.toast{padding:5px 16px;border-radius:20px;background:#fff;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-size:13px;text-align:center;animation:tin .34s cubic-bezier(.2,1.5,.4,1);max-width:100%;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.toast.out{animation:tout .22s ease-in forwards}
+.toast b{display:block;font-family:var(--f-d);font-size:17px;line-height:1.15;color:#ff8a1f}
+.toast span{display:block;line-height:1.2;text-wrap:balance}
+.toast.gold{background:linear-gradient(180deg,#fff7b0,#ffd21f)}
+.toast.gold b{color:var(--ink)}
+.toast.pink{background:linear-gradient(180deg,#ffd6ef,#ff8fd0)}
+.toast.pink b{color:var(--ink)}
+@keyframes tin{from{transform:translateY(-18px) scale(.8);opacity:0}}
+@keyframes tout{to{transform:translateY(-12px) scale(.94);opacity:0}}
+
+/* the banner for the big moments: a flash, then a title that pops in, holds and lifts away */
+#cine{position:absolute;inset:0;z-index:9;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+#cineFlash{position:absolute;inset:0;background:#fff;opacity:0}
+#cine.flash #cineFlash{animation:cflash .55s ease-out}
+@keyframes cflash{0%{opacity:.85}100%{opacity:0}}
+#cineBox{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 14px;text-align:center;opacity:0}
+#cine.go #cineBox{animation:cbox var(--cd,2.4s) both}
+@keyframes cbox{0%{transform:scale(.3);opacity:0}9%{transform:scale(1.1);opacity:1}15%{transform:scale(.97)}20%{transform:scale(1)}84%{transform:scale(1);opacity:1}100%{transform:translateY(-30px) scale(1.06);opacity:0}}
+#cineK{font:700 17px var(--f-d);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:linear-gradient(180deg,#fff07a,#ffb21f);border:3px solid var(--ink);border-radius:999px;padding:3px 16px;box-shadow:0 3px 0 var(--ink)}
+#cineT{font:700 clamp(40px,9vw,76px)/1 var(--f-d);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+#cineS{font:800 clamp(15px,3.4vw,21px) var(--f-b);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 16px;box-shadow:0 3px 0 var(--ink);max-width:min(560px,92vw)}
+#cineS:empty,#cineK:empty{display:none}
+#cine.sm #cineT{font-size:clamp(30px,6.5vw,50px)}
+#cine.sm #cineBox{margin-top:-18vh}
+#cine.star #cineT{color:#ffd21f}
+
+/* Stars: what they are worth now and after cashing in, then the Star Powers */
+.shead{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.shead .big{font-size:40px;line-height:1}
+.smul{font:700 17px var(--f-d);background:#f6f1fc;border:2px solid #e4daf2;border-radius:999px;padding:4px 14px}
+.smul b{color:#16a34a;font-size:20px}
+.scash{margin:12px 0 4px;padding:12px;border-radius:20px;background:#f6f1fc;border:3px solid var(--ink)}
+.scash.ready{background:linear-gradient(180deg,#fffbe0,#ffe98a)}
+.sflow{display:flex;align-items:center;justify-content:center;gap:12px}
+.sflow>div{display:flex;flex-direction:column;align-items:center;min-width:96px;padding:6px 10px;border-radius:14px;background:#fff;border:2px solid var(--ink)}
+.sflow small{font-size:12px;color:var(--dim)}
+.sflow b{font:700 26px/1.1 var(--f-d)}
+.sflow .to b{color:#16a34a}
+.sflow>i{font-style:normal;font-size:24px;animation:nudge 1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.sgain{text-align:center;font:700 16px var(--f-d);margin:8px 0 2px}
+.sbar{margin:8px 0 2px}
+.sbar i{background:linear-gradient(90deg,#ffe766,#ffb21f);transition:width .3s}
+.snext{font-size:13px;color:var(--dim);text-align:center}
+#starGo{width:100%;min-height:58px;font-size:20px;margin-top:10px}
+.swarn{margin-top:8px;padding:5px 10px;border-radius:12px;background:#ffe3ef;border:2px solid #ff8fd0;color:#8a1f55;font-size:14px;text-align:center;line-height:1.25}
+.ch em{font-style:normal;font-family:var(--f-b);font-size:14px;color:#b45309;margin-left:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+.pw{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:#f6f1fc;border:2px solid #e4daf2}
+.pw.can{background:#fffbe0;border-color:#ffd98a}
+.pw.max{background:#eaffdf;border-color:#9dff6a}
+.pw.bought{animation:gdone .5s}
+.pw .pi{flex:none;width:42px;height:42px;border-radius:13px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:22px}
+.pw .pn{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--dim);line-height:1.25}
+.pw .pn b{font-family:var(--f-d);font-size:16px;color:var(--ink)}
+.pw .pn b em{font-style:normal;font-family:var(--f-b);font-size:12px;color:var(--dim);margin-left:4px}
+.pw .pn i{font-style:normal;color:#16a34a}
+.pw .cb{flex:none;min-height:40px;min-width:74px;font-size:16px;padding:4px 10px}
+/* who earns what: a slim bar and a line under it */
+.shr{height:9px;border-radius:5px;background:#e4daf2;overflow:hidden;border:2px solid var(--ink)}
+.shr i{display:block;height:100%;background:linear-gradient(90deg,#ffe766,#ff8a1f);transition:width .4s}
+.card .shl{font-size:12px}
+.card .rule{color:#6b3fd6;font-weight:700;font-size:13px}
+.mine.tow{background:#fff6d6}
+.card .step{color:#b45309;font-family:var(--f-d);font-size:15px}
+.card .step.got{color:#15803d}
+/* ---- the dig (js/digview.js): its own screen over the mine. The picture is one canvas; these are the words and buttons on it ---- */
+#dig{position:absolute;inset:0;z-index:8;background:#1d1230;padding-bottom:var(--sb)}
+#digC{touch-action:none}
+#digTop{position:absolute;top:calc(6px + var(--st));left:6px;display:flex;align-items:center;gap:8px;padding:4px 5px 4px 12px;border-radius:18px;background:linear-gradient(180deg,#ffe766,#ffb21f);border:3px solid var(--ink)}
+#digTop h2{font-size:21px;line-height:1.1;white-space:nowrap}
+#digPay{margin-left:auto;font-size:14px;line-height:1.15;color:#7a4a00;text-align:right}
+#digTop .x{flex:none}
+.digA{position:absolute;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.45);color:#fff;font:700 26px/1 var(--f-d)}
+.digA:active{background:rgba(255,255,255,.3)}
+#digHint{text-wrap:balance;position:absolute;padding:7px 12px;border-radius:14px;background:#fff;border:3px solid var(--ink);font-size:14px;line-height:1.25;text-align:center;pointer-events:none}
+#digCard{position:absolute;transform:translate(-50%,-50%);width:max-content;padding:14px 18px 18px;border-radius:22px;background:#fff;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);text-align:center;font-size:15px;line-height:1.35;color:var(--dim)}
+#digCard h3{font-size:22px;line-height:1.15;color:var(--ink);margin-bottom:4px}
+#digCard .cb{margin-top:12px;width:100%}
+@media (max-height:500px){#digTop h2{font-size:18px}#digPay{font-size:12.5px;white-space:nowrap}#digTop .x{width:38px;height:36px}#digHint{font-size:12.5px;padding:5px 10px}#digCard{padding:9px 14px 12px;font-size:13px}#digCard h3{font-size:18px}#digCard .cb{margin-top:8px}}
+#dev{position:absolute;left:calc(6px + var(--sl));top:calc(50% - 12px);z-index:6;font-size:11px;opacity:.6}
+#dev:hover,#dev.open{opacity:1}
+#devB{display:flex;flex-wrap:wrap;gap:4px;max-width:340px;padding:6px;margin-top:4px;border-radius:12px;background:rgba(255,255,255,.92);border:2px solid var(--ink)}
+#devB[hidden]{display:none!important}
+#dev button{padding:3px 7px;border-radius:7px;border:2px solid var(--ink);background:#fff;font-size:11px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#3fb6ff,#9be3ff);z-index:20;font-family:var(--f-d);font-size:44px;color:#fff;text-shadow:0 4px 0 var(--ink);-webkit-text-stroke:2px var(--ink)}
+
+/* ---- phones held upright: panel becomes a bottom sheet ---- */
+@media (max-width:700px){
+  #cash{font-size:24px}
+  #coin{width:30px;height:30px;font-size:15px}
+  #sub{top:calc(64px + var(--st))}
+  #goal{font-size:13px}
+  #panel{left:calc(8px + var(--sl));right:calc(8px + var(--sr));top:auto;bottom:calc(8px + var(--sb));width:auto;max-height:67%;animation:suin .25s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes suin{from{transform:translateY(60px);opacity:0}}
+  body.panel #dock{display:none}
+  .mg{margin-top:8px;padding:7px 8px}
+  .mg canvas{width:44px;height:44px}
+  .mg.hands .hi{width:44px;height:44px;font-size:22px}
+  .lv b{font-size:28px}
+  #dock{gap:6px}
+  #dock .cb{min-width:58px;min-height:52px;font-size:12px;padding:3px 6px}
+  #dock #shopBtn{min-width:72px;min-height:60px}
+  #starBtn{min-height:44px;padding:3px 9px;font-size:15px;gap:4px}
+  #starBtn .sl{font-size:12px}
+  .sflow b{font-size:22px}
+  .sflow>div{min-width:84px}
+  /* the ad button is the last one in the dock (its AD mark on the corner), so it covers nothing of the mine */
+  #ads{bottom:calc(10px + var(--sb));right:calc(8px + var(--sr))}
+  body.adon #dock{left:calc(50% - 37px)}
+  .adb{position:relative;flex-direction:column;justify-content:center;gap:0;width:70px;height:54px;padding:0 2px;font-size:11px;line-height:1.05;white-space:nowrap;letter-spacing:-.01em;text-align:center;border-radius:18px}
+  .adb .tv{font-size:19px;line-height:1.1}
+  .adb .adt{position:absolute;top:-7px;right:-5px;border:2px solid #fff}
+  .adb small[data-ad-left]{display:none}
+}
+@media (max-width:374px){
+  #dock{gap:4px}
+  #dock .cb{min-width:50px;padding:3px 4px}
+  #dock #shopBtn{min-width:62px}
+  body.adon #dock{left:calc(50% - 34px)}
+  .adb{width:62px;font-size:10px}
+  #starBtn.ready .sl{display:none}
+}
+/* ---- phones held sideways: everything slimmer, panel on the right ---- */
+@media (max-height:500px){
+  #top{top:calc(6px + var(--st))}
+  #cash{font-size:21px}
+  #coin{width:28px;height:28px;font-size:14px}
+  #money{padding:2px 6px}
+  #inc{font-size:12px}
+  #menuBtn{min-height:38px}
+  #sub{top:calc(6px + var(--st));left:calc(200px + var(--sl));right:auto;flex-direction:row;max-width:calc(100vw - 390px)}
+  #boosts{margin-left:0;justify-content:flex-start}
+  #goal{font-size:12px}
+  #goalB{padding:4px 8px 4px 4px}
+  #goal .gi{width:26px;height:26px;font-size:14px}
+  #gTwo,#jobLn{font-size:12px;min-height:26px;padding:2px 8px}
+  /* the two lines side by side, clear of the lift's button, while there is room and no panel is open; the shadow is the line between them */
+  body:not(.panel) #goal{display:flex;flex-wrap:wrap;max-width:min(480px,calc(100vw - 390px))}
+  body:not(.panel) #goalB{flex:1 1 auto;width:auto;max-width:100%}
+  body:not(.panel) #goal :is(#gTwo,#jobLn){flex:1 1 auto;width:auto;max-width:100%;border-top:0;box-shadow:-2px 0 #d9cdea,0 -2px #d9cdea}
+  #dock{left:auto;right:calc(8px + var(--sr));transform:none;flex-direction:column;bottom:calc(6px + var(--sb));top:calc(56px + var(--st));justify-content:flex-end;gap:5px}
+  #dock .cb{min-width:56px;min-height:40px;font-size:11px;padding:2px 6px;flex-direction:row;gap:4px}
+  #dock .cb i{font-size:17px}
+  #dock #shopBtn{min-width:56px;min-height:46px;font-size:12px}
+  #dock #shopBtn i{font-size:20px}
+  #panel{left:auto;right:calc(8px + var(--sr));top:calc(6px + var(--st));bottom:calc(6px + var(--sb));width:min(340px,46vw);max-height:none}
+  body.panel #dock{display:none}
+  body.panel #goal{max-width:calc(100vw - min(340px,46vw) - 216px - var(--sl) - var(--sr))}
+  /* the panel sideways: compact, with the buy button always on screen while the rest scrolls under it */
+  #panel .hd{padding:4px 10px}
+  #panel .hd .ic{width:36px;height:36px}
+  #panel .hd h2{font-size:19px}
+  #panel .hd small{display:none}
+  #pbody{padding:8px 12px 10px}
+  .lv b{font-size:24px}.lv .to{font-size:18px}
+  .ms{margin:1px 0;font-size:12px}
+  .bar{height:10px;margin:2px 0 6px}
+  .st{gap:1px 8px;padding:5px 10px;font-size:13px}
+  .st b,.st b.spd{font-size:15px}.st .spd{font-size:14px}
+  .modes{margin:6px 0}
+  .modes button{min-height:36px}
+  .mg{margin-top:8px;padding:7px 8px}
+  .mg canvas{width:44px;height:44px}
+  .mg.hands .hi{width:44px;height:44px;font-size:22px}
+  #buy{min-height:50px;font-size:19px;position:sticky;bottom:0;z-index:2}
+  .toast{min-height:42px;padding:2px 12px}
+  .toast b{font-size:15px}
+  .toast span{font-size:12px}
+  #starBtn{min-height:38px;padding:2px 9px;font-size:15px}
+  #starBtn .sl{font-size:13px}
+  /* modals sideways: a slim header and compact content, so the main button is on screen without scrolling */
+  #modal{padding:calc(6px + var(--st)) calc(8px + var(--sr)) calc(6px + var(--sb)) calc(8px + var(--sl))}
+  #mbox.sm{width:min(640px,100%)}
+  #mbox .hd{padding:5px 12px}
+  #mbox .hd h2{font-size:20px}
+  #mbox .x{width:36px;height:36px}
+  #mbody{padding:8px 12px 10px}
+  .big{font-size:30px}
+  .ctr p{margin:4px 0}
+  .menu{display:grid;grid-template-columns:1fr 1fr}
+  .mi{padding:6px 10px}
+  .mi .ci{width:38px;height:38px;font-size:20px}
+  .shead .big{font-size:30px}
+  .scash{margin:6px 0 2px;padding:8px 10px;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;align-items:center}
+  .scash .note{margin:0;grid-column:1/-1}
+  #starGo{min-height:48px;font-size:18px;margin-top:0;grid-column:2;grid-row:1/span 3}
+  .sflow{grid-column:1}.sgain{grid-column:1;margin:2px 0}.sbar{grid-column:1}.snext{grid-column:1}
+  .welc{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:center}
+  .welc .wl{grid-column:1;grid-row:1/span 2}
+  .welc #wGo{margin-top:4px;min-height:48px}
+  #cine.sm #cineBox{margin-top:-8vh}
+  #ads{right:auto;left:calc(8px + var(--sl));bottom:calc(6px + var(--sb));flex-direction:row;align-items:flex-end}
+  .adb{height:34px;font-size:13px;padding:0 8px}
+}
+/* ---- reduced motion: nothing pulses, wobbles or shines on its own, and cards and banners fade instead of bouncing in ---- */
+@media (prefers-reduced-motion:reduce){
+  .shine::after,#starBtn.ready,#menuBtn.alert,#minesBtn.alert,#crewBtn.alert,#boostBtn.on,.crow.slk,.sflow>i,#goal.done,.pw.bought,#cash.pop,#wAmt.pop,.cb.hit,#dock.pop>*,#cine.flash #cineFlash{animation:none}
+  .shine::after{display:none}
+  #panel,#mbox,.toast{animation:cfade .2s}
+  .toast.out{animation:cfade .2s reverse forwards}
+  #cine.go #cineBox{animation:chold var(--cd,2.4s) both}
+}
+@keyframes cfade{from{opacity:0}}
+@keyframes chold{0%{opacity:0}10%,88%{opacity:1}100%{opacity:0}}
+</style>
+<script src="/e63334287a3deaa3/stats.js" data-game="motherlode" data-board-in="#boardHost" defer></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="The mine, drawn side-on: tap a miner to dig, tap a level button to upgrade"></canvas>
+
+  <header id="top">
+    <div id="money" data-noi18n>
+      <div id="coin">$</div>
+      <div class="tx"><div id="cash" class="num">$0</div><div id="inc" class="num"></div></div>
+      <button class="cb y shine" id="cashPlus" data-tycoon-shop="cash" hidden title="Get cash" aria-label="Get cash">+</button>
+    </div>
+    <div id="topR">
+      <button class="cb" id="starBtn" hidden data-noi18n title="Stars" aria-label="Stars"><i>⭐</i><span class="sl"></span><b id="starTx" class="num"></b></button>
+      <button class="cb" id="menuBtn" title="Menu: Stars, Trophies, Settings" aria-label="Menu">☰<span class="badge" id="menuN" hidden data-noi18n>!</span></button>
+    </div>
+  </header>
+
+  <div id="sub">
+    <div id="goal" data-noi18n hidden>
+      <button id="goalB" type="button"><span class="gi">🎯</span><span class="gt"><span id="gtx"></span><span class="gb"><i id="gbar"></i></span></span><span class="gr" id="grw"></span></button>
+      <button id="gTwo" type="button" hidden></button>
+      <button id="jobLn" class="tj-line" type="button" hidden></button>
+    </div>
+    <div id="boosts" data-noi18n></div>
+  </div>
+  <div id="ads">
+    <button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" aria-label="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
+    <button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
+  </div>
+
+  <nav id="dock">
+    <button class="cb b" id="minesBtn" hidden><i>🗺️</i>Mines<span class="badge" id="minesN" hidden data-noi18n>!</span></button>
+    <button class="cb g" id="crewBtn" hidden><i>👷</i>Crew<span class="badge" id="crewN" hidden data-noi18n>0</span></button>
+    <button class="cb p shine" id="shopBtn" data-tycoon-shop hidden><i><span class="gem"></span></i>Shop</button>
+    <button class="cb p" id="boostBtn" data-tycoon-shop="boost" hidden><i>⚡</i><span id="boostTx">2x</span></button>
+  </nav>
+
+  <section id="dig" hidden role="dialog" aria-label="The dig" data-noi18n data-no-ad-refresh>
+    <canvas id="digC"></canvas>
+    <div id="digTop"><h2 id="digT"></h2><span id="digPay" class="num"></span><button class="cb x" id="digX" type="button" aria-label="Close">✕</button></div>
+    <button class="digA" id="digL" type="button" aria-label="Back">‹</button><button class="digA" id="digR" type="button" aria-label="Next">›</button>
+    <div id="digHint" hidden></div>
+    <div id="digCard" hidden><h3 id="digCardT"></h3><span id="digCardS"></span><button class="cb y" id="digBack" type="button"></button></div>
+  </section>
+  <div id="toasts" data-noi18n></div>
+
+  <aside id="panel" hidden data-noi18n>
+    <div class="hd"><div class="ic" id="pic"></div><div class="t"><h2 id="ptitle"></h2><small id="psub"></small></div><button class="cb x" id="pclose" aria-label="Close">✕</button></div>
+    <div id="pbody"></div>
+  </aside>
+
+  <div id="modal" hidden>
+    <div id="mbox" data-noi18n>
+      <div class="hd"><h2 id="mtitle"></h2><button class="cb x" id="mclose" aria-label="Close">✕</button></div>
+      <div id="mbody"></div>
+      <div id="boardHost" hidden></div>
+    </div>
+  </div>
+  <canvas id="fxb"></canvas>
+  <div id="cine" hidden data-noi18n aria-live="polite"><div id="cineFlash"></div><div id="cineBox"><div id="cineK"></div><div id="cineT"></div><div id="cineS"></div></div></div>
+  <canvas id="fx"></canvas>
+  <div id="dev" hidden><button id="devT" type="button">dev</button><div id="devB" hidden></div></div>
+  <div id="loading">Idle Mine Tycoon</div>
+</div>
+<script src="../tycoon.js"></script>
+<script src="../wallet.js"></script>
+<script src="../tycoon-shop.js"></script>
+<script src="../tycoon-ads.js"></script>
+<script src="js/data.js"></script>
+<script src="js/dig.js"></script>
+<script src="../tycoon-jobs.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/bones.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/digview.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -44,3 +44,298 @@ Compose
 Muhenkan
 Alt Gr
 Any key
+
+[add]
+F14
+F15
+F16
+F17
+F18
+F19
+F20
+F21
+F22
+F23
+F24
+Numpad 1|Keypad 1
+Numpad 2|Keypad 2
+Numpad 3|Keypad 3
+Numpad 4|Keypad 4
+Numpad 5|Keypad 5
+Numpad 6|Keypad 6
+Numpad 7|Keypad 7
+Numpad 8|Keypad 8
+Numpad 9|Keypad 9
+Numpad equals|Keypad equals
+Numpad comma
+Left Alt
+Right Alt
+Left Windows key
+Right Windows key
+Left Command
+Right Command
+Left Option
+Right Option
+Fn Lock|Function lock
+Next track
+Previous track
+Stop key|Media stop
+Fast forward
+Rewind
+Mic mute|Microphone mute
+Camera key|Camera toggle
+Keyboard backlight|Backlight key|Keyboard brightness
+Lock key|Screen lock
+Zoom in key
+Zoom out key
+Task view key
+Emoji key
+Overview key|Show windows
+Fullscreen key|Full screen
+Refresh key|Reload
+Back key
+Forward key
+Assistant key
+Eisu
+Zenkaku Hankaku|Zenkaku/Hankaku|Hankaku
+Hiragana Katakana|Katakana|Hiragana
+Romaji
+Cancel
+Execute
+Select
+Undo key|Undo
+Redo key|Redo
+Copy key
+Paste key
+Cut key
+Find key
+Again key
+Props key
+Open key
+Front key
+Line feed
+Attn
+Erase EOF
+Shift Lock
+Hash key|Pound key|Number sign key
+At key|At sign key
+Browser forward
+Browser refresh
+Browser search
+Browser stop
+Browser favorites|Favorites key
+My Computer key
+Media select|Media key
+Wi-Fi key|Airplane mode key
+Display key|Projector key|Display switch
+Touchpad toggle|Trackpad key
+Screenshot key|Snipping tool key
+Office key
+Delete forward
+Numeric keypad|Numpad
+Euro key
+Pound sign key
+Underscore
+Asterisk
+Ampersand
+Caret
+Percent
+Dollar sign
+Exclamation mark
+Less than
+Greater than
+Quotation mark|Double quote
+Curly brace|Brace
+Windows Lock key|Win Lock
+Power button|Power key
+Pipe|vertical bar|pipe key
+Left parenthesis|open parenthesis|left paren
+Right parenthesis|close parenthesis|right paren
+Backtick|backquote|grave accent|grave
+Number keys|number row
+Letter keys
+Modifier keys
+Home row
+Function keys|F keys|function row
+Navigation keys
+Hotkeys|shortcut keys
+Not sign key|negation key
+Eszett key|sharp s key
+A umlaut key
+O umlaut key
+U umlaut key
+Enye key|n tilde key
+C cedilla key
+E acute key
+E grave key
+A grave key
+U grave key
+A ring key
+AE key
+O slash key
+Inverted question mark key
+Inverted exclamation mark key
+Dead key
+Acute accent key
+Diaeresis key|umlaut key
+Cedilla key
+Circumflex key
+Ordinal indicator key
+Superscript two key
+Currency sign key
+Won key
+Rupee key
+Half key
+Degree key
+Numpad 00|double zero key
+Numpad 000|triple zero key
+Numpad tab
+Numpad backspace
+Numpad left parenthesis
+Numpad right parenthesis
+F lock
+Volume knob|volume wheel|volume dial|rotary encoder
+Record key
+Brightness up
+Brightness down
+Bluetooth key
+Battery key
+Settings key
+Notification center key
+Language key|input language key|lang key
+IME key
+Mode change key
+Kana lock
+Ro key
+ABNT C1 key
+Level 3 shift
+Level 5 shift
+Rub out|rubout key
+Abort key
+Resume key
+Network key
+Repeat key
+Mode lock
+Alt lock
+Alt mode|altmode key
+Status key
+Terminal key
+Diamond key|Sun meta key
+Apple key|open apple key
+Closed Apple key|solid apple key
+Reset key
+Expose key
+Dashboard key
+Spotlight key
+Commodore key
+Run Stop key|run stop
+Restore key
+Amiga key|left Amiga key|right Amiga key
+Atari key|inverse video key
+System Reset
+Symbol Shift
+Caps Shift
+Extend Mode key
+Graph key
+True Video key
+Inv Video key
+Edit key
+F0
+Code key
+Cursor Select|CrSel
+ExSel
+Erase Input
+Field Exit
+Field Plus
+Field Minus
+Dup key
+Field Mark
+PA1
+PA2
+PA3
+Back tab
+New Line key
+Here Is key
+No Scroll key
+Set Up key
+PF1
+PF2
+PF3
+PF4
+Do key
+Remove key
+Insert Here
+Prev Screen
+Next Screen
+Hold Screen
+Gold key
+Launcher key|everything button
+Quick Insert key
+Privacy screen key
+Connect key
+Share key
+Snip key
+Easy Switch key
+ThinkVantage key|Access IBM key
+Answer call key|call answer key
+End call key|hang up key
+Profile key|profile switch key
+Macro record key|MR key
+My Documents key
+My Pictures key
+My Music key
+Messenger key
+Log off key
+New key
+Close key
+Reply key
+Send key
+Spell check key|spell key
+Save key
+Print key
+Word key
+Excel key
+Calendar key
+Zoom slider
+123 key|numbers key
+Go key
+Done key
+Next key
+GIF key
+Sym key|symbol key|symbols key
+Raise key
+Lower key
+Layer key
+Meh key
+Thumb keys|thumb cluster
+Touch Bar
+Scroll wheel key
+Print Screen SysRq
+Insert Delete
+Home End
+Plus minus key
+Micro key|mu key
+Left meta
+Right meta
+Left super
+Right super
+Right fn
+Game mode key
+Fan key|performance mode key
+Mic key
+Webcam key|camera shutter key
+Keyboard lock key
+Screen rotate key
+Presentation key
+Hibernate key
+Web key|internet key
+Email key
+Shop key
+Photo key
+Music key
+Video key
+Rotate key
+Burn key
+DVD key
+Game key
+Volume slider

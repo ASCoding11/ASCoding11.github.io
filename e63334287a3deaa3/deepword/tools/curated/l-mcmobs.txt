@@ -114,6 +114,31 @@ skeleton horse
 [deep]
 
 [add]
+# Batch 56: more real answers.
+Redstone Cube
+Corrupted Beacon
+Obsidian Monstrosity
+Chillager
+Poison Anemone
+Quick Growing Vine
+Poison Quill Vine
+Twisting Vine
+Conjured Slime
+Piggy Bank
+Devourer
+The Unbreakable|unbreakable
+Sporeback
+Seeker
+Spore Medic
+Mace Runt
+Blaze Runt
+Rana
+Black Steve
+Beast Boy
+Human|steve mob
+Diamond Chicken
+Pink Wither
+Red Dragon
 # ---- new in Deep Freeze (December 2026): the frozen zombie of the ice caves that throws ice balls
 Frostbite|frostbite zombie|frost bite
 # ---- a rabbit that only a command can spawn, and it attacks
@@ -203,6 +228,50 @@ allay|alay
 silverfish|silver fish
 endermite|ender mite
 squid|squids
+# Second pass: more real answers.
+Abominable Weaver
+Ancient Terror
+Unstoppable Tusk
+Tiny Scourge
+Thundering Growth
+Solemn Giant
+Seeking Flame
+Grim Guardian
+Haunted Caller
+Frostwarden
+First Enchanter
+Cursed Presence
+Colossal Rampart
+Elder Broodmother
+Hungriest Horror
+Ooze-Fueled Inferno
+Pestilent Conjurer
+Hooded Horror
+Vigilant Scoundrel
+Piglin Merchant
+Luxury Merchant
+Mystery Merchant
+Gift Wrapper
+Village Merchant
+Fungus Thrower|piglin fungus thrower
+Quick Growing Kelp
+Enchanted Sheep
+Soul Wizard
+Dried Muddy Pig
+Runt|piglin runt
+Bruiser|piglin bruiser
+Clanger
+Piglin Builder
+The Beast|beast piglin
+Foresight
+Action
+Knowledge
+Zombie Horseman
+Ravager Jockey
+Hoglin Jockey
+Strider Jockey
+Camel Husk Jockey
+Redstone Bug
 
 [drop]
 # Folded into the mob they are a kind of (see [add]): villager jobs, tropical fish patterns, babies.

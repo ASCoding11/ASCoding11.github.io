@@ -95,8 +95,8 @@ red sox|bosox|bo sox|red socks|boston red socks|medias rojas
 dodgers|doyers|los doyers|trolley dodgers|brooklyn trolley dodgers|lad
 cubs|chicago cubbies|north siders|chc|cachorros
 mets|amazins|amazin mets|metropolitans|new york metropolitans|nym
-braves|bravos|atl
-giants|sf|san fran|san fran giants|sfg|gigantes
+braves|bravos|atl|boston braves|milwaukee braves
+giants|sf|san fran|san fran giants|sfg|gigantes|new york giants|ny giants
 astros|houston stros
 phillies|fightin phils|fighting phils|phightin phils|phila|filis
 cardinals|saint louis|stl|stl cardinals|st louis cards|redbirds|cardenales
@@ -104,12 +104,12 @@ blue jays|azulejos
 white sox|pale hose|south siders|white socks|chicago white socks|cws|chw|medias blancas
 padres|sd|sd padres
 mariners|ms|seattle ms|marineros
-angels|los angeles angels of anaheim|la angels of anaheim|angels of anaheim|laa|angelinos
+angels|los angeles angels of anaheim|la angels of anaheim|angels of anaheim|laa|angelinos|california angels
 tigers|tigres
 orioles|os|baltimore os
 pirates|buccos|piratas
 guardians|guards|cleveland guards|tribe|guardianes
-athletics|oakland as|oakland|sacramento as|las vegas as|oak|atleticos
+athletics|oakland as|oakland|sacramento as|las vegas as|oak|atleticos|philadelphia athletics|philadelphia as|philly as|kansas city athletics|kansas city as|kc as|kc athletics
 twins|twinkies|minneapolis|mellizos
 royals|kc|kcr|reales
 reds|cincy|cinci|cincy reds|rojos|big red machine
@@ -121,10 +121,6 @@ rays|tampa|tampa rays|tampa devil rays|d rays|drays|tb|tb rays
 marlins|fish
 # The same nickname in another city or an older form is the same answer (see the top of this file). The data's
 # own answers for these six are dropped below and their names come back here as spellings.
-braves|boston braves|milwaukee braves
-athletics|philadelphia athletics|philadelphia as|philly as|kansas city athletics|kansas city as|kc as|kc athletics
-angels|california angels
-giants|new york giants|ny giants
 # 2. More ways of writing the old teams the list already has.
 expos|montreal|les expos|spos
 seattle pilots|pilots
@@ -162,14 +158,14 @@ Buffalo Bisons
 Detroit Wolverines
 Troy Trojans
 Worcester Ruby Legs|ruby legs|worcester worcesters|worcesters
-Hartford Dark Blues|dark blues
+Hartford Dark Blues|dark blues|brooklyn hartfords|hartfords of brooklyn
 Louisville Grays
 New York Mutuals|mutuals
 Indianapolis Hoosiers
-Kansas City Cowboys
+Kansas City Cowboys|kansas city unions
 St. Louis Maroons|saint louis maroons|maroons
 Syracuse Stars
-Milwaukee Grays
+Milwaukee Grays|milwaukee cream citys|cream citys
 Indianapolis Blues
 # 5. Clubs of the other leagues that Major League Baseball's own record books count as major: the American
 #    Association (1882-91), the Union Association (1884), the Players' League (1890) and the Federal League
@@ -177,7 +173,7 @@ Indianapolis Blues
 Toledo Blue Stockings
 Columbus Solons|solons
 Rochester Broncos
-Kelly's Killers|cincinnati kellys killers
+Kelly's Killers|cincinnati kellys killers|cincinnati porkers|porkers
 Brooklyn Gladiators
 Wilmington Quicksteps|quicksteps
 Altoona Mountain Citys|altoona mountain city|mountain citys
@@ -200,7 +196,7 @@ Pittsburgh Crawfords|crawfords
 Newark Eagles
 Birmingham Black Barons|black barons
 Chicago American Giants|american giants
-Baltimore Elite Giants|elite giants|nashville elite giants
+Baltimore Elite Giants|elite giants|nashville elite giants|washington elite giants
 New York Cubans
 Indianapolis Clowns
 Memphis Red Sox
@@ -208,7 +204,7 @@ Philadelphia Stars
 Cleveland Buckeyes
 New York Black Yankees|black yankees
 Detroit Stars
-St. Louis Stars|saint louis stars
+St. Louis Stars|saint louis stars|harrisburg stars|harrisburg st louis stars|new orleans stars|st louis new orleans stars|new orleans st louis stars
 Hilldale Club|hilldale|hilldale daisies|hilldale giants
 Bacharach Giants|atlantic city bacharach giants
 Baltimore Black Sox
@@ -216,6 +212,88 @@ Indianapolis ABCs
 Brooklyn Royal Giants
 Lincoln Giants|new york lincoln giants
 Cuban Stars
+Columbus Buckeyes
+Richmond Virginians
+Washington Statesmen
+Philadelphia Keystones
+Toledo Maumees|toledo black pirates
+Boston Reds
+Chicago Pirates
+Chicago Browns
+Cincinnati Outlaw Reds
+Brooklyn Atlantics
+Baltimore Monumentals
+Boston Unions
+St. Paul White Caps|st paul saints|saint paul saints
+Washington Olympics
+Troy Haymakers
+Fort Wayne Kekiongas
+Rockford Forest Citys
+Cleveland Forest Citys
+Brooklyn Eckfords
+Baltimore Canaries|lord baltimores|baltimore lord baltimores
+Middletown Mansfields
+Elizabeth Resolutes
+Washington Blue Legs
+Keokuk Westerns
+St. Louis Red Stockings
+New Haven Elm Citys
+Philadelphia White Stockings|philadelphia pearls
+Philadelphia Centennials
+Atlanta Black Crackers
+Newark Dodgers
+Cleveland Cubs
+Harrisburg Giants
+Columbus Blue Birds
+Toledo Crawfords
+Jacksonville Red Caps
+Cincinnati Tigers
+Louisville Buckeyes
+Detroit Wolves
+Washington Pilots
+Cleveland Tigers
+Dayton Marcos
+Milwaukee Bears
+Brooklyn Eagles
+Cleveland Elites
+Cleveland Hornets
+Cleveland Red Sox
+Cleveland Stars
+Cleveland Bears
+Cleveland Giants
+Columbus Elite Giants
+Washington Potomacs|wilmington potomacs
+Washington Black Senators
+Cole's American Giants
+Indianapolis Athletics
+Indianapolis Crawfords
+St. Louis Giants
+Louisville White Sox
+Baltimore Stars
+Philadelphia Royal Giants
+Pittsburgh Keystones
+Chicago Columbia Giants
+Detroit Senators
+Cincinnati Clowns
+Cincinnati Buckeyes
+Chicago Giants
+Cleveland Tate Stars|tate stars
+Toledo Tigers
+Cleveland Browns
+Newark Stars
+Philadelphia Tigers
+Newark Browns
+Columbus Turfs
+Little Rock Grays
+Louisville Black Caps
+Monroe Monarchs
+Montgomery Grey Sox|montgomery gray sox
+Akron Black Tyrites|akron grays|black tyrites
+Pittsburgh Stogies|stogies
+Baltimore Marylands|marylands
+Brooklyn Grays
+Cuban Stars West|cuban stars of havana
+Cuban Stars East
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

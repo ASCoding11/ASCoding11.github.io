@@ -261,6 +261,224 @@ cleaner shrimp
 cleaner wrasse
 emperor penguin
 by the wind sailor
+Sea robin
+Sea raven
+Sea toad
+Sea cow
+Sea elephant
+Sea hen
+Sea moth
+Sea cockroach
+Sea centipede
+Sea grasshopper
+Snake mackerel
+Sargassum triggerfish
+Scrawled cowfish
+Smooth trunkfish
+Spotted trunkfish
+Spotted boxfish
+Spiny spider crab
+Skunk cleaner shrimp
+Stargazer snake eel
+Spotted snake eel
+Sharptail snake eel
+Sheepshead porgy
+Spotted wolffish
+Snake prickleback
+Sturgeon poacher
+Spiny king crab
+Scarlet king crab
+Spotted porcelain crab
+Smooth porcelain crab
+Smasher mantis shrimp
+Spearing mantis shrimp
+Stovepipe sponge
+Spiral wire coral
+Spaghetti coral
+Sea mushroom
+Spaghetti worm
+Sand mason worm
+Scotch bonnet
+Slipper shell
+Saddle oyster
+Spider conch
+Swordspine rockfish
+Sabertooth fish
+Sea pork
+Sea strawberry
+Sea tomato
+Sea gherkin
+Sea comb
+Spoon clam
+Ram's horn squid
+Sergeant fish
+Sea vase
+Sea peach
+Strawberry vase sponge
+Strawberry anemone
+Sea firefly
+Shingle urchin
+Ratfish
+Monkeyface prickleback
+Horse mackerel
+Donkey dung sea cucumber
+Owl limpet
+Crocodile icefish
+Pigfish
+Hedgehog seahorse
+Camel shrimp
+Elephant ear sponge
+Pencil urchin
+Pincushion starfish
+Bumblebee shrimp
+Candy cane shrimp
+Pillar coral
+Cabbage coral
+Carnation coral
+Toadstool coral
+Leather coral
+cushion stars
+Sea bat
+Pillow star
+Bread crumb sponge
+Carpet shark
+Torpedo ray
+Banjo shark
+Elephant shark
+Monkfish
+Goosefish
+sea lily
+umbrella octopus
+common blanket octopus
+crown shark
+sea daisy
+sicklefin weasel shark
+porcupine ray
+necklace carpetshark
+common mushroom coral
+straight tooth weasel shark
+daisy stingray
+whip rays
+cooks swellshark
+biscuit skate
+whitetip weasel shark
+slender weasel shark
+whip lash squid
+porcupine river stingray
+headless chicken sea monster
+zipper sandskate
+white thread fish
+australian weasel shark
+kite ray
+bowl coral
+elongate carpet shark
+rose coral
+false peacock skate
+thin leaf lettuce coral
+carpet sea squirt
+smalleye whip ray
+orange cup coral
+donkey dung
+crisp pillow coral
+devonshire cup coral
+tall sea pen
+slender sea pen
+hidden cup coral
+african pillow coral
+lowrelief lettuce coral
+lace coral
+leaf coral
+chinese lettuce coral
+false pillow coral
+ivory tree coral
+robust ivory tree coral
+fox coral
+new zealand sea tulip
+gelatinous blanket octopus
+cake sand dollar
+sinuous cup coral
+elongate mushroom coral
+distorted mushroom coral
+orange roughy
+tulip snail
+lamp shell
+sea orange
+sea tulip
+saucer jelly
+sand rose anemone
+sea duck
+sand fiddler crab
+sea whip coral
+Fox shark
+Panther grouper
+Hippo tang
+Porcupine pufferfish
+Sea fox
+Sea mink
+Sea bear
+Sea calf
+Sea grape
+Sea walnut
+Sea pansy
+Plate coral
+Torch coral
+Candy cane coral
+Daisy coral
+Button polyp
+Tree coral
+Bamboo coral
+Peacock worm
+Teddy bear crab
+Mushroom jellyfish
+Cauliflower jellyfish
+Blue button
+Bonnet mouth
+Viper moray
+Telescope fish
+Telescope octopus
+Barber pole shrimp
+Fiddler ray
+Banjo ray
+Bonnet shell
+Crown conch
+Mitre shell
+Cup and saucer limpet
+Auger shell
+Screw shell
+Tower shell
+Spindle shell
+Tulip shell
+Rice shell
+Jingle shell
+Wing oyster
+Butter clam
+Strawberry cockle
+Egg cockle
+Duck clam
+Tusk shell
+Crown of thorns
+Duck mussel
+Swan mussel
+Hound whelk
+Scorpion conch
+Partridge tun
+Tulip cone
+Rat cone
+Ox heart clam
+Sheep nudibranch
+Shaggy mouse nudibranch
+Spotted estuary smooth hound
+Striped sea robin
+Southern fiddler ray
+Sea wasp
+Sea biscuit urchin
+Saucer scallop
+Strawberry conch
+Shepherd's beaked whale
+Southern sea otter
+Sailor's choice
+Spotted rose snapper
+Strawberry grouper
 
 [drop]
 # A filter word only inside another word, or (dolphin, sea squirt, oceanic whitetip) only inside a stray spelling.

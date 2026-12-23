@@ -318,3 +318,1407 @@ Rope access technician|climbing safety|mountain guide|climbing safety officer|mo
 Language creator|conlanger|language inventor|language consultant|constructed language creator
 Etiquette coach|etiquette advisor|etiquette consultant|manners coach
 Lyricist|lyric writer|song lyricist
+
+# ---- more crew roles (camera, grip, electric)
+gaffer
+key grip
+key gaffer
+camera operator|camera op
+director of photography|dop|dp
+second unit cinematographer
+aerial cinematographer
+splinter unit director
+camera utility
+remote head technician
+grip trainee
+key rigging grip
+company grip
+fixture technician
+electrical trainee
+balloon light technician
+# ---- sound
+boom swinger
+second boom operator
+sound designer
+supervising sound editor
+effects editor
+foley editor
+# ---- direction and production
+trainee assistant director
+key production assistant
+production assistant|pa
+set production assistant
+office production assistant
+assistant production accountant
+payroll accountant
+assistant location manager
+key location assistant
+locations assistant
+co executive producer
+supervising producer
+segment producer
+field producer
+creative producer
+development executive
+office runner
+crowd assistant director
+background casting
+clearance coordinator
+rights clearance officer
+production designer
+supervising art director
+standby art director
+on set dresser
+props master
+assistant prop master
+set designer draughtsman
+head carpenter
+standby carpenter
+standby painter
+standby rigger
+plasterer foreman
+head plasterer
+paint foreman
+mural artist
+graphics artist
+head greensman
+florist
+home economist
+key costumer
+set costumer
+dyer
+makeup assistant
+hair and makeup artist
+key hairstylist
+body makeup artist
+prosthetic designer
+# ---- effects
+visual effects artist|vfx artist
+lighting artist
+rigging artist
+cg supervisor
+pipeline technical director
+technical director
+motion graphics designer
+animation director
+key animator
+lead animator
+storyboard revisionist
+background painter
+effects animator
+character animator
+# ---- post production
+first assistant editor
+post production assistant
+online editor
+offline editor
+conform editor
+trailer editor
+dailies operator
+negative cutter
+lab technician
+color timer|colour timer
+captioner
+dubbing director
+mixing engineer
+mastering engineer
+projectionist
+# ---- people on camera
+lead actor
+actress
+character actor
+bit part player
+day player
+body double
+hand model
+stunt performer|stuntman|stuntwoman
+stunt person
+stunt double for animals
+utility stunt
+background actor
+featured extra
+announcer
+presenter
+newsreader
+comedian
+magician
+acrobat
+circus performer
+skater
+swimmer
+athlete
+model
+mime
+ventriloquist
+puppeteer assistant
+# ---- support and health
+massage therapist
+health and safety advisor
+dive safety officer
+water safety coordinator
+rescue swimmer
+security
+security supervisor
+night watchman
+police liaison
+locations marshal
+unit base manager
+facilities manager
+cast driver
+low loader driver
+forklift driver
+caterer chef
+catering assistant
+craft service assistant
+tea runner
+dishwasher
+cleaner supervisor
+child chaperone
+falconer
+cast liaison
+talent coordinator
+electronic press kit producer|epk producer
+making of director
+documentary maker
+archivist
+medical advisor
+legal advisor
+police advisor
+language coach
+singing coach
+fitness coach
+intimacy coordinator
+wellbeing coordinator
+mental health first aider
+diversity coordinator
+fixer
+location fixer
+production fixer
+completion guarantor
+sales agent
+insurance agent
+auditor
+payroll clerk
+receptionist
+office manager
+it technician
+computer technician
+radio technician
+walkie talkie coordinator
+video engineer
+vision mixer
+floor director
+broadcast engineer
+livestream operator
+360 camera operator
+grip electric swing
+plumber
+locksmith
+glazier
+fabricator
+engineer
+structural engineer
+surveyor
+architect
+landscaper
+tree surgeon
+snow maker
+special effects snow technician
+smoke technician
+pyrotechnics supervisor
+fire performer
+car mechanic|mechanic
+picture vehicle mechanic
+motorcycle stunt rider
+horse rider
+jockey
+stunt horse rider
+equestrian coordinator
+# ---- more roles
+clapper
+camera intern
+camera department coordinator
+lens technician
+camera technician
+film stock manager
+underwater gaffer
+underwater grip
+underwater stunt coordinator
+cable cam operator
+spidercam operator
+car rig technician
+process trailer driver
+russian arm operator
+crane technician
+dolly track layer
+grip driver
+electric driver
+lighting truck driver
+wardrobe truck driver
+makeup trailer driver
+catering truck driver
+water truck driver
+fuel truck driver
+travel agent
+hotel coordinator
+immigration coordinator
+customs broker
+shipping coordinator
+freight forwarder
+procurement manager
+purchasing agent
+inventory manager
+stores manager
+props storekeeper
+wardrobe storekeeper
+costume illustrator
+costume buyer
+embroiderer
+leatherworker
+armour maker|armor maker
+weapons maker
+sword maker
+martial arts coordinator
+martial arts instructor
+kung fu choreographer
+wire work coordinator
+high fall stunt performer
+fire stunt performer
+car stunt coordinator
+crash test driver
+stunt safety officer
+air ram operator
+descender rig operator
+dance captain
+dance assistant
+assistant choreographer
+orchestra member
+copyist
+music copyist
+music coordinator
+music clearance coordinator
+on set musician
+sound mixer assistant
+radio mic technician
+sound trainee
+audio describer
+audio description writer
+closed caption writer
+transcriber
+logger
+script typist
+screenwriter
+co writer
+story producer
+staff writer
+ghostwriter
+dialogue writer
+gag writer
+joke writer
+adaptation writer
+playwright
+script translator
+dubbing translator
+localisation manager|localization manager
+co director
+directing intern
+shadow director
+director trainee
+producer trainee
+production trainee
+work experience student
+film student
+volunteer
+location scout assistant
+location photographer
+location security
+location coordinator
+permit coordinator
+community liaison
+neighbourhood liaison|neighborhood liaison
+residents liaison
+council liaison officer
+unit base assistant
+base camp manager
+lollipop person
+road crossing marshal
+crowd control officer
+steward
+event manager
+sales executive
+marketing executive
+advertising executive
+trailer producer
+junket coordinator
+journalist
+interviewer
+bts photographer
+picture researcher
+archive researcher
+footage researcher
+continuity photographer
+continuity assistant
+script supervisor assistant
+production designer assistant
+art finisher
+miniature effects artist
+miniatures supervisor
+creature effects artist
+creature effects supervisor
+animatronic puppeteer
+mask maker
+mould maker|mold maker
+fibreglass technician|fiberglass technician
+foam fabricator
+silicone artist
+hair punch artist
+hair technician
+eyebrow technician
+contact lens technician
+dental technician
+denture maker
+special effects makeup assistant
+blood effects technician
+gore effects artist
+bladder effects technician
+squib technician
+bullet hit technician
+breakaway glass technician
+atmospheric effects technician
+water effects technician
+mechanical effects technician
+hydraulics engineer
+electronics engineer
+robotics engineer
+software engineer
+programmer
+game engine artist
+virtual production supervisor
+virtual production technician
+led wall technician|led volume technician
+unreal engine operator
+motion capture technician|mocap technician
+performance capture supervisor
+facial capture technician
+lidar scanner|lidar technician
+photogrammetry artist
+3d scanner technician
+digital double artist
+crowd simulation artist
+fx artist|effects artist
+fluid simulation artist
+hair and fur artist
+groomer
+cloth simulation artist
+lookdev artist
+environment artist
+digital matte painter
+set extension artist
+paint and roto artist
+prep artist
+stereo artist|stereoscopic artist
+3d conversion artist
+dailies colorist
+digital intermediate colorist
+di producer
+post producer
+vfx line producer
+vfx wrangler|on set vfx supervisor
+data manager
+archivist assistant
+deliverables coordinator
+quality control operator|qc operator
+walla actor
+voice double
+dance double
+driving double
+riding double
+fight double
+lookalike
+celebrity impersonator
+puppeteer performer
+creature suit actor
+body performer
+reference actor
+tennis ball holder
+stand in coordinator
+casting director assistant
+street casting scout
+talent scout
+child actor agent
+child performance licence officer
+education officer
+welfare officer
+dietitian
+yoga instructor
+meditation teacher
+pilates instructor
+stunt trainer
+boxing coach
+fencing master
+archery coach
+riding instructor
+swimming instructor
+dive master
+scuba instructor
+underwater safety supervisor
+mountain rescue technician
+avalanche expert
+ice safety officer
+desert guide
+jungle guide
+wildlife expert
+wildlife cameraman
+bee wrangler
+reptile handler
+marine biologist
+zoologist
+botanist
+geologist
+meteorologist
+weather forecaster
+tech adviser
+gun safety coordinator
+firearms safety officer
+explosives licence holder
+bomb disposal adviser
+special forces adviser
+navy adviser
+aviation adviser
+legal clearance lawyer
+union representative
+shop steward
+production executive
+head of production
+financial controller
+cashier
+petty cash keeper
+# ---- more roles
+grip best boy assistant
+camera crane grip
+key second grip|second grip
+third grip
+key electrician
+assistant chief lighting technician
+set lighting technician
+practical electrician
+lighting trainee
+lamp technician
+cable man
+video operator
+video playback technician
+monitor technician
+comms technician
+satellite technician
+digital asset manager
+color scientist
+camera mechanic
+lens designer
+film processor
+film archivist
+film restorer
+restoration artist
+sound restorer
+props hand
+prop dresser
+props driver
+armoury assistant|armory assistant
+food props cook
+props food stylist
+vehicles coordinator
+picture vehicle driver
+picture car mechanic
+picture boat coordinator
+aircraft coordinator
+livestock handler
+cattle wrangler
+camel handler
+elephant handler
+dog walker
+pet groomer
+hairdresser
+colourist hairdresser
+pedicurist
+beautician
+skin specialist
+makeup trainee
+hair trainee
+costume trainee
+costume dailies assistant
+crowd costume supervisor
+crowd makeup artist
+crowd hair stylist
+background wardrobe
+wardrobe master
+laundry assistant
+seamster
+pattern cutter
+costume painter
+shoe dyer
+corset maker
+wigmaker assistant
+jewellery maker|jewelry maker
+props jeweller
+set construction worker
+set builder
+wood turner
+turner
+stonemason
+bricklayer
+tiler
+concrete finisher
+plaster caster
+sculptor assistant
+polystyrene carver
+foam carver
+sign maker
+scenic carpenter
+standby stagehand
+grip carpenter
+texture painter
+ager and dyer
+scenic texture artist
+wallpaper hanger
+interior designer
+drapery maker
+curtain maker
+upholstery assistant
+lighting fixture maker
+graphic artist assistant
+lettering artist
+calligrapher
+map maker|cartographer
+newspaper prop designer
+book prop maker
+paper engineer
+font designer
+logo designer
+art department researcher
+art department coordinator assistant
+antique dealer
+prop hire manager
+costume hire manager
+equipment rental manager
+camera rental technician
+lighting rental technician
+studio technician
+stage manager assistant
+sound stage manager
+backlot manager
+studio security
+studio tour guide
+studio firefighter
+studio electrician
+studio carpenter
+studio painter
+studio rigger
+grid rigger
+high rigger
+scaffold rigger
+tower crane operator
+cherry picker operator
+scissor lift operator
+telehandler operator
+digger driver
+excavator operator
+bulldozer driver
+water tanker driver
+rain tower operator
+water pump operator
+tank operator
+dock master
+harbour master|harbor master
+boat builder
+shipwright
+ship captain
+sailor
+deckhand
+lifeboat crew
+coastguard liaison
+air traffic liaison
+helicopter coordinator
+drone technician
+fpv drone pilot
+balloon pilot
+parachutist
+skydiver
+skydiving cameraman
+base jumper
+climber
+rock climbing double
+ski double
+skier
+snowboarder
+surfer
+surf double
+cyclist
+bmx rider
+parkour performer|free runner
+gymnast
+trapeze artist
+juggler
+fire breather
+stilt walker
+clown
+dancer captain
+ballet dancer
+tap dancer
+breakdancer
+figure skater
+ice hockey double
+boxer
+wrestler
+martial artist
+fencer
+archer
+marksman
+sniper adviser
+head of costume
+wardrobe coordinator
+wardrobe trainee
+makeup coordinator
+makeup supervisor
+head of makeup
+hair assistant
+hair coordinator
+hair supervisor
+head of hair
+props coordinator
+props supervisor
+props trainee
+head of props
+art department supervisor
+art department trainee
+head of art department
+camera coordinator
+camera supervisor
+head of camera
+grip assistant
+grip coordinator
+grip supervisor
+head of grip
+electrical assistant
+electrical coordinator
+electrical supervisor
+head of electrical
+sound coordinator
+sound supervisor
+head of sound
+locations coordinator
+locations supervisor
+locations trainee
+head of locations
+casting coordinator
+casting supervisor
+casting trainee
+head of casting
+post production trainee
+head of post production
+visual effects assistant
+visual effects trainee
+head of visual effects
+special effects assistant
+special effects trainee
+head of special effects
+stunt assistant
+stunt trainee
+head of stunt
+transport assistant
+transport supervisor
+transport trainee
+head of transport
+catering coordinator
+catering supervisor
+catering trainee
+head of catering
+construction assistant
+construction supervisor
+construction trainee
+head of construction
+set decoration assistant
+set decoration coordinator
+set decoration supervisor
+set decoration trainee
+head of set decoration
+greens assistant
+greens coordinator
+greens supervisor
+greens trainee
+head of greens
+script assistant
+script trainee
+head of script
+music assistant
+music trainee
+head of music
+editorial assistant
+editorial coordinator
+editorial supervisor
+editorial trainee
+head of editorial
+publicity assistant
+publicity coordinator
+publicity supervisor
+publicity trainee
+head of publicity
+accounts assistant
+accounts coordinator
+accounts supervisor
+accounts trainee
+head of accounts
+health and safety assistant
+health and safety coordinator
+health and safety supervisor
+health and safety trainee
+head of health and safety
+animation assistant
+animation coordinator
+animation supervisor
+animation trainee
+head of animation
+lighting assistant
+lighting coordinator
+lighting supervisor
+head of lighting
+unit assistant
+unit coordinator
+unit supervisor
+unit trainee
+head of unit
+rigging assistant
+rigging coordinator
+rigging supervisor
+rigging trainee
+head of rigging
+armoury coordinator
+armoury supervisor
+armoury trainee
+head of armoury
+picture vehicle assistant
+picture vehicle supervisor
+picture vehicle trainee
+head of picture vehicle
+marine assistant
+marine supervisor
+marine trainee
+head of marine
+aerial assistant
+aerial trainee
+head of aerial
+animal assistant
+animal supervisor
+animal trainee
+head of animal
+crowd assistant
+crowd supervisor
+crowd trainee
+head of crowd
+video assistant
+video coordinator
+video supervisor
+video trainee
+head of video
+dubbing assistant
+dubbing coordinator
+dubbing supervisor
+dubbing trainee
+head of dubbing
+localization assistant
+localization coordinator
+localization supervisor
+localization trainee
+head of localization
+marketing assistant
+marketing coordinator
+marketing supervisor
+marketing trainee
+head of marketing
+development assistant
+development coordinator
+development supervisor
+development trainee
+head of development
+legal assistant
+legal coordinator
+legal supervisor
+legal trainee
+head of legal
+payroll assistant
+payroll coordinator
+payroll supervisor
+payroll trainee
+head of payroll
+travel assistant
+travel supervisor
+travel trainee
+head of travel
+facilities assistant
+facilities coordinator
+facilities supervisor
+facilities trainee
+head of facilities
+security assistant
+security coordinator
+security trainee
+head of security
+medical assistant
+medical coordinator
+medical supervisor
+medical trainee
+head of medical
+creature effects assistant
+creature effects coordinator
+creature effects trainee
+head of creature effects
+prosthetics assistant
+prosthetics coordinator
+prosthetics supervisor
+prosthetics trainee
+head of prosthetics
+wig assistant
+wig coordinator
+wig supervisor
+wig trainee
+head of wig
+scenic assistant
+scenic coordinator
+scenic supervisor
+scenic trainee
+head of scenic
+paint assistant
+paint coordinator
+paint supervisor
+paint trainee
+head of paint
+plaster assistant
+plaster coordinator
+plaster supervisor
+plaster trainee
+head of plaster
+carpentry assistant
+carpentry coordinator
+carpentry supervisor
+carpentry trainee
+head of carpentry
+dialogue assistant
+dialogue coordinator
+dialogue trainee
+head of dialogue
+foley assistant
+foley coordinator
+foley supervisor
+foley trainee
+head of foley
+sound effects assistant
+sound effects coordinator
+sound effects supervisor
+sound effects trainee
+head of sound effects
+colour assistant
+colour coordinator
+colour supervisor
+colour trainee
+head of colour
+dailies assistant
+dailies coordinator
+dailies supervisor
+dailies trainee
+head of dailies
+data assistant
+data coordinator
+data supervisor
+data trainee
+head of data
+virtual production assistant
+virtual production coordinator
+virtual production trainee
+head of virtual production
+motion capture assistant
+motion capture coordinator
+motion capture supervisor
+motion capture trainee
+head of motion capture
+previs assistant
+previs coordinator
+previs supervisor
+previs trainee
+head of previs
+storyboard assistant
+storyboard coordinator
+storyboard supervisor
+storyboard trainee
+head of storyboard
+layout assistant
+layout coordinator
+layout supervisor
+layout trainee
+head of layout
+modelling assistant
+modelling coordinator
+modelling supervisor
+modelling trainee
+head of modelling
+texturing assistant
+texturing coordinator
+texturing supervisor
+texturing trainee
+head of texturing
+compositing assistant
+compositing coordinator
+compositing supervisor
+compositing trainee
+head of compositing
+roto assistant
+roto coordinator
+roto supervisor
+roto trainee
+head of roto
+matchmove assistant
+matchmove coordinator
+matchmove supervisor
+matchmove trainee
+head of matchmove
+fx assistant
+fx coordinator
+fx supervisor
+fx trainee
+head of fx
+pipeline assistant
+pipeline coordinator
+pipeline supervisor
+pipeline trainee
+head of pipeline
+render assistant
+render coordinator
+render supervisor
+render trainee
+head of render
+A camera operator
+B camera operator
+C camera operator
+Third assistant camera
+Camera loader
+Additional assistant director
+Unit runner
+Post runner
+Edit runner
+Costume runner
+Locations runner
+Camera runner
+Lighting desk operator
+Follow spot operator
+Electrician trainee
+Location sound recordist
+Music playback operator
+Supervising dialogue editor
+Adr recordist
+Foley walker
+Foley recordist
+Temp music editor
+Score mixer
+Score recordist
+Scoring mixer
+Orchestra contractor
+Music preparation
+Choir director
+Junior art director
+Buyer assistant
+Set buyer
+Prop buyer
+Prop builder
+Food stylist assistant
+Props standby
+Action props
+Dressing props
+Carpenter foreman
+Lead scenic artist
+Charge scenic artist
+Sculptor modeller
+Plasterer labourer
+Grip rigger
+Electrical rigger
+Scaffold erector
+Supervising location manager
+Assistant production coordinator
+First assistant accountant
+Second assistant accountant
+Cost report accountant
+Post production accountant
+Cashier accountant
+Writers assistant
+Writer's room assistant
+Story consultant
+Animatic editor
+Previsualization supervisor
+Associate editor
+Additional editor
+Supervising editor
+Avid assistant
+Edit assistant
+Post coordinator
+Post production manager
+Vfx data wrangler
+Paint artist
+Lighter
+Lighting td
+Fx td
+Character td
+Rigger td
+Surfacing artist
+Shading artist
+Animator assistant
+Key frame animator
+Cg artist
+3d artist
+2d artist
+Pipeline developer
+Tools developer
+Systems administrator
+Sfx supervisor
+Sfx coordinator
+Sfx technician
+Demolition expert
+Snow machine operator
+Stunt coordinator assistant
+Stunt rigger assistant
+Stunt double for actors
+Stunt rider
+Stunt boat driver
+Second unit stunt coordinator
+Fight arranger
+Assistant costume designer
+Makeup department head
+Wig dresser
+Head of hair and makeup
+Extras casting director
+Talent manager
+Assistant to the producer
+Consulting producer
+Producer's rep
+Epk camera operator
+Making of camera operator
+Bts camera operator
+Second unit camera operator
+Splinter unit camera operator
+Camera boat operator
+Car rig operator
+Insert car driver
+Driver captain
+Van driver
+Location marshal
+Parking assistant
+Close protection officer
+Lifeguard assistant
+Catering manager
+Chef de partie
+Kitchen porter
+Craft services assistant
+Craftie
+Bird trainer
+Studio teacher assistant
+Choreographer assistant
+Opera coach
+Instrument coach
+Medical consultant
+Police consultant
+Cultural consultant
+Sensitivity reader
+Clearance coordinator assistant
+Product placement coordinator
+Brand integration manager
+Sales rep
+Film projectionist
+Film editor
+Movie star
+Background artist extra
+Crowd artist
+Splash double
+Narrator voice
+Puppeteer lead
+Focus puller assistant
+Crane grip
+Gimbal operator
+Ronin operator
+Phantom camera technician
+High speed camera operator
+Time lapse photographer
+Underwater cinematographer
+Wildlife cinematographer
+Cinematographer assistant
+Camera director
+Gaffer assistant
+Electrician best boy
+Lighting cameraperson
+Cameraperson
+Camerawoman
+assistant gaffer
+second gaffer
+assistant grip
+assistant boom operator
+assistant colorist
+assistant sound editor
+assistant foley artist
+assistant animator
+assistant set decorator
+assistant set designer
+assistant hair stylist
+assistant makeup artist
+assistant stunt coordinator
+assistant casting director
+assistant location scout
+assistant script supervisor
+assistant cinematographer
+assistant production designer
+assistant composer
+assistant music supervisor
+assistant dialogue coach
+assistant animal trainer
+assistant puppeteer
+assistant storyboard artist
+assistant concept artist
+assistant matte painter
+assistant sculptor
+assistant scenic artist
+assistant carpenter
+assistant painter
+assistant rigger
+assistant pyrotechnician
+assistant armourer
+assistant publicist
+assistant line producer
+assistant unit manager
+assistant camera operator
+second camera operator
+assistant steadicam operator
+assistant drone pilot
+assistant crane operator
+assistant dolly grip
+assistant key grip
+assistant sound mixer
+assistant re recording mixer
+assistant visual effects supervisor
+assistant special effects supervisor
+assistant wardrobe supervisor
+assistant costume supervisor
+assistant makeup supervisor
+assistant hair supervisor
+assistant dialect coach
+assistant acting coach
+assistant stunt performer
+assistant stunt driver
+assistant transport coordinator
+assistant picture car coordinator
+assistant marine coordinator
+assistant aerial coordinator
+assistant fight coordinator
+assistant intimacy coordinator
+assistant technical director
+assistant vfx producer
+assistant post production supervisor
+assistant compositor
+assistant modeller
+assistant texture artist
+assistant lighting artist
+assistant layout artist
+assistant character designer
+assistant background painter
+assistant sound designer
+assistant music editor
+assistant orchestrator
+assistant conductor
+assistant lyricist
+assistant researcher
+assistant translator
+additional director
+additional producer
+co editor
+additional cinematographer
+co cinematographer
+additional writer
+additional animator
+co animator
+additional colorist
+co colorist
+additional sound designer
+co sound designer
+additional composer
+co composer
+additional choreographer
+co choreographer
+additional stunt coordinator
+co stunt coordinator
+additional production designer
+co production designer
+additional costume designer
+co costume designer
+additional art director
+co art director
+additional casting director
+co casting director
+additional vfx supervisor
+co vfx supervisor
+additional music supervisor
+co music supervisor
+additional script supervisor
+co script supervisor
+additional location manager
+co location manager
+additional production manager
+co production manager
+camera department head
+camera crew member
+lighting department head
+lighting crew member
+lighting intern
+sound department head
+sound crew member
+sound intern
+props department head
+props crew member
+props intern
+costume department head
+costume crew member
+costume intern
+makeup crew member
+makeup intern
+hair department head
+hair crew member
+hair intern
+art department head
+art crew member
+art intern
+grip department head
+grip crew member
+grip intern
+electric department head
+electric crew member
+electric intern
+stunt department head
+stunt crew member
+stunt intern
+special effects department head
+special effects crew member
+special effects intern
+locations department head
+locations crew member
+locations intern
+transport department head
+transport crew member
+transport intern
+catering department head
+catering crew member
+catering intern
+wardrobe department head
+wardrobe crew member
+wardrobe intern
+construction department head
+construction crew member
+construction intern
+set dressing department head
+set dressing crew member
+set dressing intern
+greens department head
+greens crew member
+greens intern
+video department head
+video crew member
+video intern
+vfx department head
+vfx crew member
+vfx intern
+animation department head
+animation crew member
+animation intern
+editorial department head
+editorial crew member
+editorial intern
+post production department head
+post production crew member
+post production intern
+production department head
+production crew member
+production intern
+casting department head
+casting crew member
+casting intern
+music department head
+music crew member
+music intern
+publicity department head
+publicity crew member
+publicity intern
+accounting department head
+accounting crew member
+accounting intern
+lead director
+lead producer
+lead editor
+chief editor
+lead writer
+lead cinematographer
+lead composer
+lead stunt coordinator
+lead production designer
+lead costume designer
+lead casting director
+lead sound designer
+lead vfx supervisor
+lead art director
+lead colorist
+lead script supervisor
+lead location manager
+lead choreographer
+documentary director
+documentary producer
+commercial director
+commercial producer
+music video director
+music video producer
+tv director
+tv producer
+television director
+television producer
+animation producer
+short film director
+short film producer
+feature film director
+feature film producer
+indie film director
+indie film producer
+stage director
+stage producer
+reality tv director
+reality tv producer
+sitcom director
+sitcom producer
+soap opera director
+soap opera producer
+trailer director
+game cinematic director
+game cinematic producer
+matte animator
+glass animator
+model animator
+miniature animator
+cel animator
+rotoscope animator
+pencil animator
+flash animator
+motion graphics animator
+puppet animator
+pixilation animator
+Sand animator
+Cutout animator
+Second assistant editor
+Third assistant editor
+Chief electrician
+Head electrician
+Head grip
+Second camera assistant
+Night shift security
+Overnight security
+Set guard
+Gate guard
+Studio receptionist
+Production office manager
+Office coordinator

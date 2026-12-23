@@ -1,5 +1,5 @@
 # Ironwing vehicles: shared pipeline helpers (Blender as a Python module, bpy 5.x).
-# Geometry primitives come from Midnight Ops' weapons pipeline (ironveil/tools/weapons/geo.py), imported, not copied.
+# Geometry primitives are in geo.py beside this file (the shape helpers first written for Midnight Ops' weapons).
 # Blender frame (as there): forward is -Y, up is +Z, the model's right side is -X, metres. The glTF exporter turns this
 # into forward +Z, up +Y, which is the game's frame.
 #
@@ -12,7 +12,7 @@ from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'ironveil', 'tools', 'weapons'))
+sys.path.insert(0, HERE)
 import geo   # noqa: E402
 from geo import (link, set_active, mesh_obj, apply_mods, tris, loft_y, sweep, lathe, cyl, box, plate, torus, sphere,   # noqa: E402,F401
                  fix_normals, boolean, bevel, transform, move, rot, scale, mirror_x, join, smooth_by_angle, bezier, path_arc)

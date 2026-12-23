@@ -178,6 +178,20 @@ ghost ship
 turtle
 
 [add]
+# plural spellings that belong to the singular answer
+stolen ship|stolen ships
+oil lamp|oil lamps
+gold crown|gold crowns
+boarding net|boarding nets
+deck gun|deck guns
+elephant tusk|elephant tusks
+silver candlestick|silver candlesticks
+sea chest|sea chests
+locker|lockers
+water cask|water casks
+flint|flints
+stool|stools
+bench|benches
 # ---- more spellings for answers the list already has
 treasure|treasures|buried treasure|hidden treasure|treasure box|chest of gold|chest of treasure|pirate treasure|riches|fortune|dead mans chest|buried chest|stolen treasure|treasure chests|one piece|the one piece
 ship|captured ship|stolen ship|prize ship|vessel|sailing ship|tall ship|pirates ship|man of war|man o war|ships|his ship|a ship|black pearl|the black pearl|queen annes revenge|whydah|adventure galley|royal fortune|hispaniola
@@ -186,16 +200,16 @@ eye patch|eye patches|eyepatches|eye cover|eye covering|i patch|black eye patch|
 map|maps|treasure maps|map to treasure|secret map|pirate map|x marks the spot|map of the island|old map
 hook|hooks|hook for a hand|metal hook|hooked hand|iron hook|hook arm|silver hook
 hat|captains hat|captain hat|bicorne|bicorn|cocked hat|feathered hat|three cornered hat|pirates hat|skull hat|big hat|hats|straw hat|knitted cap|monmouth cap|wool cap
-gold|gold bars|gold bar|bullion|ingots|gold ingots|gold doubloons|pieces of 8|coin|gold coin|golden coins|gold pieces|spanish gold|dubloons|dubloon|golden coin
+gold|gold bars|gold bar|bullion|ingots|gold doubloons|pieces of 8|coin|gold coin|golden coins|gold pieces|spanish gold|dubloons|dubloon|golden coin
 flag|black flag|flags|skull flag|crossbones|skull and bones|jolly rodger|pirates flag|red flag|skull and cross bones|skull and crossbones flag|the jolly roger
 peg leg|wooden peg|peg|fake leg|peg legs|wood leg|peg foot|false leg|stump
 telescope|spy glass|scope|spyglasses|telescopes|monocular|binoculars|brass telescope
 compass|magic compass|compas|ships compass|brass compass|compasses
-cannonball|cannon balls|cannon ball|round shot|iron balls
+cannonball|cannon balls|cannon ball|round shot
 anchor|anchors|anchor chain|ships anchor
 bandana|bandanas|red bandana|head bandana|bandannas
 boots|leather boots|sea boots|tall boots|boot|bucket boots|black boots|pirate boots|buckled boots
-jewels|gemstones|precious stones|jewel|gem|opals|amethysts|topaz|jade|amber|garnets|stolen jewels|crown jewels|gem stones
+jewels|gemstones|precious stones|jewel|gem|opals|topaz|jade|amber|garnets|stolen jewels|crown jewels|gem stones
 barrel|keg|cask|kegs|casks|wooden barrel|wooden barrels
 rope|line|cordage|coil of rope|hawser|cable|length of rope|knotted rope
 headscarf|head scarf|head wrap|kerchief|head cloth|headwrap
@@ -313,7 +327,7 @@ Gunpowder|gun powder|powder|black powder|powder keg|powder kegs|barrel of gunpow
 Powder horn|powder flask
 Chain shot|chainshot|bar shot|grapeshot|grape shot
 Bullets|bullet|musket ball|musket balls|lead shot|ammunition|ammo|lead balls
-Boarding axe|axe|ax|hatchet|boarding ax|axes|tomahawk
+Boarding axe|axe|ax|hatchet|boarding ax|axes|tomahawk|boarding axes
 Harpoon|harpoons|spear|pike|boarding pike
 Scabbard|sheath|sword sheath|sword holder|sword case
 Holster|pistol holster|gun holster
@@ -344,7 +358,7 @@ Long hair|dreadlocks|braids|ponytail|pigtail|hair|plait
 Ribbon|hair ribbon|ribbons|beard ribbons
 Beads|hair beads|bead|beaded necklace
 Crutch|crutches|walking stick|cane|wooden crutch
-Tiara|diadem|coronet
+Tiara|diadem|coronet|tiaras
 # ---- treasure and stolen cargo
 Emeralds|emerald
 Sapphires|sapphire
@@ -373,7 +387,7 @@ Trunk|sea chest|sea trunk|locker|foot locker|footlocker|travelling trunk
 Lock|padlock|locks|iron lock
 Scales|weighing scales|balance|coin scales|gold scales
 Secret compartment|hidden compartment|false bottom|secret drawer|hidden drawer
-Sceptre|scepter|royal sceptre
+Sceptre|scepter|royal sceptre|sceptres
 # ---- the ship and its parts
 Fleet|armada|fleet of ships|flotilla
 Brigantine|two masted ship
@@ -479,7 +493,7 @@ Soap|bar of soap|lye soap
 Pillow|pillows|cushion
 Medicine chest|medicine|surgeons kit|bandages|bandage|medical kit|first aid kit|medicine box
 Fishing line|fishing hook|fish hooks|fishing pole|bait|fishing hooks
-Pickaxe|pick|pick axe|pickax
+Pickaxe|pick|pick axe|pickax|pickaxes
 Bird cage|cage|birdcage|parrot cage|parrot perch
 Dog|pet dog|dogs
 Tent|canvas tent
@@ -493,12 +507,996 @@ Navigation tools|navigational instruments|instruments|navigation instruments|nav
 Oakum|caulking iron|caulking mallet|caulk
 Sailmakers palm|sailmaker palm|sailors palm
 Indigo|dye|dyes|cochineal|logwood
-Iron|iron bars|lead|copper|tin|metal bars
+Iron|iron bars|lead|copper|tin|metal bars|irons
 Ambergris|ambergrease
 Tortoiseshell|turtle shell|tortoise shell
 Plum duff|duff|pudding|figgy duff
 Jaw harp|mouth harp
 Hornpipe|horn pipe
+doubloons|doubloon
+pieces of eight
+gold coins
+treasure chest
+treasure map
+jolly roger
+pirate flag
+tricorn hat|tricorne|tricorn
+pirate hat
+waistcoat
+striped shirt
+thigh high boots
+wooden leg
+hook hand
+gold tooth
+gold earring
+nose ring
+ships wheel
+treasure island
+sunken treasure
+stolen gold
+amethyst|amethysts
+gold goblet
+silver plate
+silverware
+gold plate|gold plates
+ale
+beer
+wine
+brandy
+gin
+weevils
+turtle soup
+coconuts
+sauerkraut
+pirate ship
+cutter
+privateer ship
+ketch
+pinnace
+xebec
+junk
+dhow
+corsair galley
+longship
+raft of barrels
+canister shot
+flintlock musket
+gun flints
+powder barrel
+cartridge box
+boarding knife
+machete
+cat o nine tails
+whip
+# (merged into iron)
+brig cell
+prisoners
+hostages
+ransom
+ransom note
+captives
+cook
+surgeon
+powder monkey
+carpenter
+cooper
+sailmaker
+musician
+pirate code
+treasure share
+plunder list
+bounty
+reward poster
+pardon letter
+ships flag
+topsail
+jib
+spanker
+jibboom
+crows nest lookout
+gaff
+halyard
+sheets
+knots
+cleat
+binnacle
+sea chart
+sea charts
+map case
+rolled map
+pencil
+candle stub
+storm lantern
+matches
+tinder
+tobacco
+clay pipe
+snuff
+snuff box
+pouch of tobacco
+dice cup
+dominoes
+knucklebones
+fiddle bow
+bagpipes
+shanty book
+songbook
+voodoo doll
+shrunken head
+ships cat
+parakeet
+dog on board
+chickens on deck
+cow
+sheep
+fishing rod
+fishing net
+trident
+diving bell
+diving helmet
+treasure hunting tools
+# (merged into pickaxe)
+spades
+crowbar
+lockpick
+iron chest
+wooden chest
+money chest
+coffer
+purse
+gold pouch
+money belt
+bag of coins
+gold nuggets
+gold dust
+gold ingot|gold ingots
+royal crown
+jeweled dagger
+jeweled sword
+# (merged into elephant tusk)
+rare spices
+saffron
+lace
+fine clothes
+perfume
+wig powder
+# (merged into tea chest)
+tobacco leaves
+rum casks
+wine bottles
+madeira
+port
+sherry
+cognac
+cigar|cigars
+# (merged into cigar)
+pirate island
+tavern
+pirate den
+pirate port
+port town
+cipher wheel
+message in a bottle
+yo ho ho
+sea legs
+seasickness
+scurvy
+dentures
+splint
+bone saw
+leech jar
+medicine bottle
+laudanum
+ointment
+eye glass
+pocket telescope
+pocket compass
+cufflinks
+gun belt
+silk sash
+headscarf bandana
+jabot
+tunic
+sou wester
+woolly hat
+watch cap
+earrings
+pirate earring
+anklet
+pirate ring
+pirate beard
+pirate tattoo
+painted hull
+cannon port
+gun deck
+forecastle
+orlop deck
+stateroom
+captains desk
+four poster bed
+# (merged into sea chest)
+# (merged into locker)
+storeroom
+powder magazine
+armoury|armory
+# (merged into water cask)
+food stores
+contraband
+smuggled goods
+loot sack
+prize money
+second ship
+pirate fleet
+navy uniform
+stolen uniform
+disguise
+fake beard
+spyglass stand
+weathervane
+barometer
+half hour glass
+logbook entries
+treasure ledger
+black spot note
+pirate name
+nickname
+reputation
+legend
+curse
+cursed gold
+cursed treasure
+gold crucifix
+church silver
+emerald necklace
+diamond ring
+sapphire ring
+pearl earring
+silver crown
+treasure trove
+hoard
+spanish doubloons
+silver pesos
+pesos
+ducats
+guineas
+crowns
+sovereigns
+escudos
+louis dor
+coins
+coin collection
+# (merged into gold crown)
+gold sovereigns
+treasure hoard
+treasure haul
+treasure trove chest
+gold chest
+silver chest
+jewel box
+jewellery box|jewelry box
+casket
+gem box
+gold bangle
+silver bracelet
+silver ring
+silver chain
+silver earring
+pirate medallion
+gold locket
+cameo
+# (merged into tiara)
+# (merged into sceptre)
+orb
+silver cup
+silver tankard
+tin plate
+cooking pot over fire
+spit roast
+ships stove
+beef jerky
+pickled herring
+herring
+dried cod
+stockfish
+fresh fish
+crab
+lobster
+oysters
+clams
+mussels
+shellfish
+seaweed
+papayas
+sweet potatoes
+limes and lemons
+citrus fruit
+barley
+porridge
+gruel
+pease pudding
+plum pudding
+pie
+meat pie
+cheese wheel
+bread loaf
+ship bread
+biscuit barrel
+rainwater barrel
+grog ration
+tot of rum
+spiced rum
+dark rum
+whisky
+whiskey
+bourbon
+claret
+champagne
+wine casks
+ale casks
+cider
+mead
+lemonade
+coconut water
+spoils of war
+# (merged into stolen ship)
+captured cargo
+captured cannons
+prize cargo
+stolen maps
+stolen charts
+stolen jewellery
+gold teeth
+false teeth
+wooden hand
+wooden peg leg
+eye patch black
+spare eyepatch
+glass eyeball
+monocle eyeglass
+spectacles case
+long coat red
+blue coat
+naval coat
+admirals coat
+gold braid
+epaulettes
+captains uniform
+leather jerkin
+leather belt pouch
+leather satchel
+haversack
+bindle
+sea chest key
+chest of drawers
+dining table
+oak table
+# (merged into bench)
+# (merged into stool)
+barrels to sit on
+wooden chairs
+rocking chair
+four poster
+feather bed
+fur blanket
+fur coat
+fur hat
+bear skin
+tiger skin
+leopard skin
+fine rugs
+paintings
+portrait
+oil painting
+stolen paintings
+gold frame
+mirror gold
+chandelier
+candles wax
+# (merged into oil lamp)
+hurricane lamp
+signal lamp
+flags of many nations
+spanish flag
+british flag
+french flag
+dutch flag
+white flag
+signal pennants
+ensign
+burgee
+jolly roger flag
+red sails
+tattered sails
+patched sails
+canvas sails
+oars set
+punt pole
+boathook
+anchor rope
+anchor cable
+spare anchor
+kedge anchor
+sea anchor
+fishing boat
+canoe dugout
+war canoe
+pirate galleon
+treasure galleon
+captured galleon
+merchant ship
+flagship
+fast ship
+warships
+gunboat
+fireship
+cannons on deck
+# (merged into deck gun)
+bow chaser
+stern chaser
+long nine
+falconet
+blunderbuss pistol
+duelling pistols
+pair of pistols
+pistol belt
+gunpowder barrels
+priming flask
+shot pouch
+musket balls bag
+bullet mould
+# (merged into flint)
+pistol cartridges
+worm
+handspike
+grenadoes
+stinkpots
+smoke bombs
+fire pots
+# (merged into boarding net)
+cutlass rack
+weapons rack
+gun rack
+sword rack
+throwing knife
+throwing axe
+hand axe
+# (merged into boarding axe)
+belaying pin rack
+adze
+auger
+chisel
+plane
+drawknife
+spare mast
+spare yard
+spare rope
+spare canvas
+needle and twine
+sailors needle
+palm thimble
+twine
+tar bucket
+pitch pot
+resin
+grease
+candle wax
+soap bar
+lye
+sponge
+bilge pump handle
+hand pump
+copper kettle
+brass lantern
+brass spyglass
+brass cannon
+bronze cannon
+iron cannon
+iron ball|iron balls
+iron key
+silver key
+stolen horses
+horse
+mule
+donkey
+tame monkey
+pet iguana
+pet snake
+pet lizard
+seagull
+albatross
+pet octopus
+octopus
+squid
+whale tooth
+whalebone
+scrimshaw
+carved bone
+carved ivory
+narwhal tusk
+walrus tusk
+sharks jaw
+crocodile tooth
+alligator skin
+snakeskin belt
+shell necklace
+sea glass
+driftwood
+message bottle
+treasure bottle
+rum jug
+water jug
+clay jug
+pottery
+amphora
+urn
+ming vase
+china plates
+teapot
+tea set
+silver teapot
+silver spoons
+gold spoons
+gold forks
+# (merged into gold plate)
+gold dishes
+gold candlesticks
+# (merged into silver candlestick)
+church bells
+stolen bell
+compass rose
+weather glass
+spy hole
+treasure hunting map
+torn map
+half a map
+map piece
+map fragment
+riddle
+clue
+treasure clue
+secret passage
+secret tunnel
+secret door
+hidden room
+smugglers tunnel
+smugglers cave
+sea cave
+beach
+lagoon
+reef
+harbour
+dock
+jetty
+wharf
+warehouse
+pirate town
+pirate republic
+nassau
+port royal
+tortuga hideout
+pirate flagship
+ships cook pot
+ships biscuit tin
+spice chest
+tea chest|tea chests
+coffee sack
+sugar loaf
+salt barrel
+flour sack
+potato sack
+onion sack
+grain sack
+tobacco pouch
+pipe tobacco
+long pipe
+Cob coins
+Silver cobs
+Moidores
+Sequins
+Rupees
+Gold mohurs
+Crowns coins
+Shillings
+Florins
+Guilders
+Thalers
+Gold bullion
+Silver bullion
+Copper coins
+Onyx
+Turquoise
+Jet
+Moonstone
+Peridot
+Aquamarine
+Tourmaline
+Lapis lazuli
+Jasper
+Agate
+Carnelian
+Bloodstone
+Citrine
+Quartz
+Crystal
+Uncut diamonds
+Gold snuffbox
+Silver flask
+Ivory comb
+Tortoiseshell comb
+Fan
+Jade figurine
+Silk scarf
+Damask
+Brocade
+Muslin
+Chintz
+Cotton bales
+Black pepper
+Mace spice
+Cardamom
+Mahogany
+Ebony
+Sandalwood
+Quicksilver
+Hanger
+Half-pike
+Poniard
+Kris
+Main gauche
+Short sword
+Mortar
+Culverin
+Demi-culverin
+Hot shot
+Fire arrows
+Barque|bark
+Carrack
+Caravel
+Fluyt
+Snow
+Lugger
+Felucca
+Polacre
+Tartane
+Galliot
+Shallop
+Yawl
+Clipper
+Topgallant
+Foresail
+Studding sail
+Lateen sail
+Spritsail
+Royal sail
+Forestay
+Backstay
+Mooring line
+Cathead
+Chain locker
+Lower deck
+Whipstaff
+Transom
+Taffrail
+Gunwale
+Gunports
+Scuppers
+Bilge
+Stern lantern
+Great cabin
+Chart room
+Petticoat breeches
+Leather hat
+Pea coat
+Nocturnal
+Portolan chart
+Protractor
+Raisins
+Dried fruit
+Guava
+Coconut milk
+Hot chocolate
+Vinegar
+Garlic
+Pickles
+Mutton
+Ham
+Sausage
+Lard
+Butter
+Salted fish
+Boucan
+Smoked meat
+Bumbo
+Flip
+Punch
+Rum punch
+Rumfustian
+Sangaree
+Kill-devil
+Arrack
+Toddy
+Hurdy-gurdy
+Cribbage board
+Tarot cards
+Liar's dice
+Ditty box
+Sword cane
+Powder measure
+Cleaning rod
+Lanyard
+Jacob's ladder
+Bosun's chair
+Gaff hook
+Lobster pot
+Crab trap
+Buoy
+Gig
+Launch
+Commission
+Bill of lading
+Ship's manifest|manifest
+Deed
+IOU
+Last will
+Alias
+African grey parrot
+Toucan
+Mynah bird
+Ship's dog
+Cattle
+Crystal glasses
+Wine glasses
+Decanter
+Punch bowl
+Pewter tankard
+Horn cup
+Drinking horn
+Leather bottle
+Wineskin
+Hogshead
+Puncheon
+Firkin
+Model ship
+Figurehead carving
+Charm bracelet
+Horseshoe
+Saint's medal
+Cross necklace
+Ship's articles book
+Gambling debts
+Bag of dice
+Marked cards
+Treasure coins
+Bag of jewels
+Pouch of pearls
+Sack of loot
+Lost treasure
+Treasure room
+Vault
+Hiding place
+Stash
+Prize
+Ship's boy
+Pirate captain hat
+Plumed hat
+Peacock feather
+Wide-brimmed hat
+Knit cap
+Stocking cap
+Woolen cap
+Billowy shirt
+Knee-high boots
+Cuffed boots
+Leather coat
+Brocade coat
+Embroidered coat
+Silk shirt
+Silk stockings
+Gold hoop earring
+Ear stud
+Silver necklace
+Bead necklace
+Tooth necklace
+Bone necklace
+Leather bracelet
+Leather wristband
+Gold armband
+Ruby necklace
+Diamond necklace
+Gold coin necklace
+Doubloon necklace
+Medallion necklace
+Clasp knife
+Splicing fid
+Serving mallet
+Axe for boarding
+Boarding ladder
+Sand bucket
+Water bucket
+Slop bucket
+Rope coil
+Coiled rope
+Hemp rope
+Manila rope
+Rope knots
+Blocks
+Deadeyes
+Capstan bars
+Handcuffs
+Ring of keys
+Master key
+Coin chest
+Jewel chest
+War chest
+Treasure trunk
+Gunpowder keg
+Rum keg
+Wine barrel
+Beer barrel
+Barrels of rum
+Food barrels
+Crates of cargo
+Bales of silk
+Rolls of silk
+Chests of tea
+Sacks of coffee
+Sacks of sugar
+Bags of spices
+Spice jars
+Pepper corns
+Tobacco twist
+Plug tobacco
+Chewing tobacco
+Cigars box
+Pipe and tobacco
+Smoking pipe
+Meerschaum pipe
+Corncob pipe
+Churchwarden pipe
+Flint striker
+Signal fire
+Beacon
+Flare
+Fireworks
+Rockets
+Gunpowder horn
+Pistol shot
+Cannon shot
+Grape shot canister
+Fuse cord
+Cannon brush
+Sponge rod
+Gun carriage
+Cannon wheels
+Gun tackle
+Gunpowder room
+Magazine
+Weapons chest
+Arms chest
+Sword collection
+Pistol collection
+Musket rack
+Two pistols
+Wheellock pistol
+Matchlock
+Arquebus
+Caliver
+Fowling piece
+Long rifle
+Carbine
+Dragon pistol
+Pocket pistol
+Hand cannon
+Grenade
+Hand grenade
+Bombs
+Stink bombs
+Knuckle duster
+Billy club
+Truncheon
+Shillelagh
+Staff
+Trident spear
+Boarding spear
+Cleaver
+Butcher knife
+Carving knife
+Fillet knife
+Bowie knife
+Dagger sheath
+Knife sheath
+Boot knife
+Hidden knife
+Sword scabbard
+Gold-hilted sword
+Silver sword
+Jewelled cutlass
+Ceremonial sword
+Captain's sword
+Naval sword
+Spanish sword
+Toledo sword
+Sword hilt
+Sword guard
+Sword knot
+Oilstone
+Gun oil
+Polish
+Boot polish
+Brass polish
+Spectacle case
+Pocket mirror
+Shaving kit
+Straight razor
+Shaving brush
+Hairbrush
+Beard oil
+Piercings
+Mermaid tattoo
+Swallow tattoo
+Ship tattoo
+Compass tattoo
+Sling
+Prosthetic leg
+Leather eyepatch
+Medicine kit
+Surgeon's saw
+Amputation saw
+Scalpel
+Forceps
+Tourniquet
+Herbs
+Remedies
+Cures
+Tonic
+Elixir
+Potion
+Quinine
+Lime ration
+Ship's rations
+Water rations
+Rainwater
+Fishing gear
+Fishing tackle
+Net and line
+Whaling gear
+Blubber
+Pearl oysters
+Mother of pearl
+Coral necklace
+Red coral
+Sea sponge
+Starfish
+Sea urchin
+Shrimp
+Skull cup
+Skull candle
+Skeleton key ring
+Bone flute
+Bone comb
+Bone handle knife
+Ivory handle
+Ivory dice
+Ivory chess set
+Elephant ivory
+Hippo tooth
+Boar tusk
+Bear claw
+Lion's tooth
+Tiger claw
+Shark teeth necklace
+Jaw bone
+Monkey skull
+Exotic birds
+Exotic animals
+Pet goat
+Pet pig
+Pet hen
+Pet rooster
+Cockerel
+Ducks
+Geese
+Turkeys
 
 [drop]
 

@@ -836,6 +836,874 @@ Striped anemone|orange striped anemone|orange striped green anemone|lined anemon
 Candy cane coral|candycane coral|trumpet coral|caulastrea
 Striped mushroom coral|striped mushroom|striped disc mushroom|green striped mushroom|blue striped mushroom|pinstripe mushroom
 Gold-mouth sea squirt|ox heart ascidian|ink spot sea squirt|golden sea squirt|lined sea squirt|striped sea squirt
+Hartmann's mountain zebra|hartmanns mountain zebra
+Zony
+Saharan striped polecat
+Spotted skunk
+Malagasy civet
+Small Indian civet
+Banded pitta
+Ring tailed lemur
+Baird's tapir calf|bairds tapir calf
+Plott hound
+Dutch Shepherd
+Kai Ken
+Treeing Tennessee Brindle
+Banded Galloway
+Belted Galloway
+Dutch Belted cattle
+Lakenvelder cattle
+Banded wrasse
+Christmas wrasse
+Mystery wrasse
+Raccoon butterflyfish
+Foureye butterflyfish
+Majestic angelfish
+Lamarck's angelfish|lamarcks angelfish
+Flame angelfish
+Coral beauty
+Tomato clownfish
+Orange skunk clownfish
+Sergeant major
+Banded sergeant
+Black and white heniochus
+Pennant bannerfish
+Zebra blenny
+Striped blenny
+Tiger blenny
+Striped fangblenny
+Devil firefish
+Radial firefish
+Spotfin lionfish
+Fuzzy dwarf lionfish
+Clearfin lionfish
+Yellowbanded sweetlips
+Cottonwick
+Tomtate
+Pajama cardinalfish
+Ring tailed cardinalfish
+Bluehead wrasse
+Yellow head wrasse
+Wedge tail triggerfish
+Bluestriped triggerfish
+Striped triggerfish
+Saddled puffer
+Stars and stripes puffer
+Banded toby
+Zebra pufferfish
+Striped dwarf catfish
+Leopard frog pleco
+Royal pleco
+Queen Arabesque pleco
+Yoyo loach
+Glowlight danio
+Tiger barb green
+Arulius barb
+Snakeskin barb
+Three striped pencilfish
+Penguinfish
+Anostomus
+Tiger oscar
+Blue acara
+Cobalt blue zebra
+Saulosi cichlid
+Elongatus cichlid
+Johanni cichlid
+Maylandia zebra
+Neolamprologus multifasciatus
+Compressiceps
+Marlieri julie
+Regani julie
+Transcriptus julie
+Five bar cichlid
+Festivum
+Pike cichlid
+Nile tilapia
+Cockatoo cichlid
+Agassiz's dwarf cichlid|agassizs dwarf cichlid
+Banded jewelfish
+Swordtail
+Banded topminnow
+Striped panchax
+Rachow's nothobranch|rachows nothobranch
+Thick lipped gourami
+Croaking gourami
+Licorice gourami
+Banded climbing perch
+Siamese tiger perch
+Indonesian tiger fish
+Tiger scat
+Lima shovelnose
+Banded corydoras
+Pygmy corydoras
+Arched corydoras
+Mask corydoras
+Candy striped pleco
+Peppermint pleco
+Zebra hillstream loach
+Orange finned danio
+Striped shiner
+Bandfin shiner
+Tennessee shiner
+Greenside darter
+Variegate darter
+Harlequin darter
+Zebra darter
+Striped darter
+Redline darter
+Blueside darter
+Tippecanoe darter
+Snail darter
+Gilt darter
+Blackbanded darter
+Saddleback darter
+Splendid darter
+Mud sunfish
+White crappie
+Spotted bass
+Guadalupe bass
+Shoal bass
+Coho salmon parr
+Atlantic salmon parr
+Striped tigerfish
+Banded grunter
+Tarwhine
+Atlantic wolffish
+Shiner perch
+Cero
+Indian mackerel
+Frigate tuna
+Bullet tuna
+Banded sweep
+Moonlighter
+Western footballer
+Talma
+Jackass morwong
+Striped trevally
+Barred javelin
+Leopard shark
+Puffadder shyshark
+Banded eagle ray
+Banded fiddler ray
+Blue banded sea krait
+Yellow bellied sea snake
+Turtle headed sea snake
+Elegant sea snake
+Banded water cobra
+Water cobra
+Chinese cobra
+Black necked spitting cobra
+Banded Egyptian cobra
+Snouted cobra
+Blue krait
+Banded coral snake
+Sonoran coral snake
+Brazilian coral snake
+Aquatic coral snake
+Painted coral snake
+Malayan blue coral snake
+Long glanded coral snake
+Harlequin snake
+Eastern kingsnake
+Gray banded kingsnake
+Arizona mountain kingsnake
+Sonoran mountain kingsnake
+Nelson's milk snake|nelsons milk snake
+Black milk snake
+Mexican milk snake
+Andean milk snake
+Ecuadorian milk snake
+Everglades rat snake
+Baird's rat snake|bairds rat snake
+Beauty snake
+Striped trinket snake
+Radiated rat snake
+Mandarin rat snake
+Japanese rat snake
+Ladder snake
+Barred grass snake
+Checkered garter snake
+Red sided garter snake
+California red sided garter snake
+Plains garter snake
+Western terrestrial garter snake
+Northwestern garter snake
+Two striped garter snake
+Giant garter snake
+Black necked garter snake
+Western ribbon snake
+Butler's garter snake|butlers garter snake
+Short headed garter snake
+Mexican garter snake
+Striped crayfish snake
+Glossy crayfish snake
+Graham's crayfish snake|grahams crayfish snake
+Ring necked snake
+Southern ring necked snake
+Ground snake
+Western ground snake
+Banded sand snake
+Sonoran shovel nosed snake
+Western shovel nosed snake
+Variable ground snake
+Sonoran whipsnake
+Alameda whipsnake
+Mountain patch nosed snake
+Big Bend patch nosed snake
+Eastern patch nosed snake
+Rainbow snake
+Rock rattlesnake
+Broad banded copperhead
+Southern copperhead
+Trans Pecos copperhead
+Osage copperhead
+Cantil
+Mexican cantil
+Temple pit viper
+Banded pit viper
+Painted bronzeback
+Golden tree snake
+Ornate flying snake
+Twin barred tree snake
+Banded cat snake
+Tiger cat snake
+Banded wolf snake
+Common wolf snake
+Barred wolf snake
+Bridal snake
+Banded kukri snake
+Striped kukri snake
+Russell's kukri snake|russells kukri snake
+Western tiger snake
+Krefft's tiger snake|kreffts tiger snake
+Rough scaled snake
+Broad headed snake
+Stephens banded snake
+Orange naped snake
+Narrow banded shovel nosed snake
+Desert banded snake
+Half girdled snake
+Collett's snake|colletts snake
+Ringed brown snake
+Death adder
+Desert death adder
+Northern death adder
+Boelen's python|boelens python
+Tiger reticulated python
+Super tiger reticulated python
+Pinstripe ball python
+Rosy boa coastal
+Mexican rosy boa
+Three lined boa
+Striped rosy boa
+Emerald tree boa
+Annulated tree boa
+Ringed tree boa
+thylacine|tasmanian tiger
+Brown tabby
+Silver tabby
+American shorthair
+Egyptian mau
+Boxer
+Greyhound
+Whippet
+Great Dane
+Bullmastiff
+Akita
+Cairn terrier
+Boston terrier
+French bulldog
+Staffordshire bull terrier
+Cane corso
+Mountain cur
+Black mouth cur
+Jindo
+Tarpan
+Highland pony
+Grulla horse
+Crawshays zebra
+Selous zebra
+Caspian tiger
+Javan tiger
+Bali tiger
+Brown hyena
+Fork marked lemur
+Slow loris
+Pygmy slow loris
+Bornean slow loris
+Grants gazelle
+Red fronted gazelle
+Spekes gazelle
+Dorcas gazelle
+Pronghorn
+Lowland tapir calf
+Mountain tapir calf
+Cliff chipmunk
+Uinta chipmunk
+Alpine chipmunk
+Townsends chipmunk
+Colorado chipmunk
+Merriams chipmunk
+Lodgepole chipmunk
+Panamint chipmunk
+Red tailed chipmunk
+Gray collared chipmunk
+African striped ground squirrel
+Striped bush squirrel
+Plantain squirrel
+Prevosts squirrel
+Western striped squirrel
+Striped desert hamster
+Northern birch mouse
+Southern birch mouse
+Western spotted skunk
+Eastern spotted skunk
+Molinas hog nosed skunk
+Striped hog nosed skunk
+Sunda stink badger
+Palawan stink badger
+Honey badger|ratel
+Japanese badger
+Asian badger
+Chinese ferret badger
+Cozumel raccoon
+Masked palm civet
+Owstons palm civet
+Common palm civet
+Mahogany glider
+Leadbeaters possum
+Whiptail wallaby|pretty faced wallaby
+Agile wallaby
+Great tailed triok
+Long fingered triok
+Tates triok
+Tent making bat
+Greater sac winged bat
+White lined broad nosed bat
+Great stripe faced bat
+Checkered elephant shrew|checkered sengi
+Dusky dolphin
+Common dolphin
+Atlantic white sided dolphin
+Pacific white sided dolphin
+Hourglass dolphin
+Clymene dolphin
+Frasers dolphin
+Peales dolphin
+Commersons dolphin
+Jungle cat
+Sand cat
+Black footed cat
+Margay
+Serval
+Ocelot
+Pampas cat
+Andean mountain cat
+Bobcat
+Chinese mountain cat
+Pallas cat|pallass cat|manul
+Oncilla
+Barred warbler
+Barred forest falcon
+Barred cuckoo dove
+Barred buttonquail
+Barred eagle owl
+Barred owlet
+Barred woodcreeper
+Barred puffbird
+Barred tinamou
+Barred wren
+Barred fruiteater
+Barred honeyeater
+Barred long tailed cuckoo
+Barred hawk
+Striped cuckoo
+Striped crake
+Striped manakin
+Striped woodcreeper
+Striped sparrow
+Striped honeyeater
+Striped pipit
+Striped laughingthrush
+Striped prinia
+Striped flowerpecker
+Striped treehunter
+Striped woodhaunter
+Banded stilt
+Banded lapwing
+Banded rail
+Banded dotterel
+Banded honeyeater
+Banded broadbill
+Banded bay cuckoo
+Banded wren
+Banded whiteface
+Banded quail
+Banded ground cuckoo
+Banded snake eagle
+Banded antbird
+Tiger shrike
+Tiger finch
+Great tit
+Ringed plover
+Little ringed plover
+Semipalmated plover
+Piping plover
+Wilsons plover
+Red cockaded woodpecker
+Nuttalls woodpecker
+Yellow bellied sapsucker
+Red naped sapsucker
+Lesser spotted woodpecker
+Three toed woodpecker
+Black backed woodpecker
+Wryneck
+Lark sparrow
+Five striped sparrow
+Black striped sparrow
+Stripe headed sparrow
+Worm eating warbler
+Ovenbird
+Red shouldered hawk
+Broad winged hawk
+Zone tailed hawk
+Gray hawk
+Gyrfalcon
+Hobby
+Crested caracara
+Honey buzzard
+Northern hawk owl
+Great horned owl
+Eastern screech owl
+Great grey owl
+Northern bobwhite|bobwhite quail
+Mountain quail
+Rock partridge
+Grey partridge
+Ruffed grouse
+Greater prairie chicken
+Reeves pheasant
+Silver pheasant
+Elliots pheasant
+Mikado pheasant
+Cheer pheasant
+Campine chicken
+Scots grey chicken
+Harlequin duck
+Wood duck
+Garganey
+Northern pintail
+Bar tailed godwit
+Whimbrel
+Jack snipe
+Painted snipe
+Laughing kookaburra
+Eastern meadowlark
+Western meadowlark
+Bar shouldered dove
+Fasciated antshrike
+Lined antshrike
+Undulated tinamou
+Buff banded rail
+Clapper rail
+King rail
+Corncrake
+Cactus wren
+Stripe backed wren
+Coast garter snake
+California striped racer
+Leopard snake
+Florida kingsnake
+Beaked sea snake
+Mojave rattlesnake
+Striped swamp snake
+Broad headed skink
+Coal skink
+Prairie skink
+Gilberts skink
+African striped skink
+Western whiptail
+Checkered whiptail
+Little striped whiptail
+New Mexico whiptail
+Orange throated whiptail
+Sand lizard
+Spiny footed lizard
+Large psammodromus
+Algerian sand racer
+Black spiny tailed iguana
+Greater earless lizard
+Striped plateau lizard
+Sagebrush lizard
+Rosenbergs monitor
+Ackie monitor|ridge tailed monitor
+Beaded lizard
+Mexican beaded lizard
+Slow worm
+California legless lizard
+Butterfly lizard
+Southern painted turtle
+Cumberland slider
+Florida cooter
+Ouachita map turtle
+Reeves turtle
+Pancake tortoise
+Spider tortoise
+Southern red backed salamander
+Many lined salamander
+Banded rubber frog
+Kokoe poison frog
+Dyeing poison frog
+Mexican burrowing toad
+Striped grass frog
+Striped stream frog
+Clarks clownfish|clarks anemonefish
+Cinnamon clownfish
+Wide band anemonefish
+Three band anemonefish
+Two band anemonefish|red sea clownfish
+Orange fin anemonefish
+Allards clownfish
+Mccullochs clownfish
+Australian clownfish
+Black ocellaris clownfish
+Blue ringed angelfish
+Semicircle angelfish
+Gray angelfish
+Bandit angelfish
+Arabian angelfish
+Eight banded butterflyfish
+Chevron butterflyfish
+Striped bristletooth
+Orangeband surgeonfish
+Yellowtail coris
+Melanurus wrasse
+Eightline wrasse
+Randalls shrimp goby
+Wheelers shrimp goby
+Threadfin cardinalfish
+Five lined snapper
+Bengal snapper
+Lined rabbitfish
+Narrow barred Spanish mackerel
+Dwarf chain loach
+Clown barb
+Buenos Aires tetra
+Afra cichlid
+Salvini cichlid
+Jaguar cichlid
+Three lined corydoras
+Sparkling gourami
+Silver moony|mono fish
+Banded pygmy sunfish
+Chain pickerel
+Golden trout
+Bluntnose minnow
+Golden topminnow
+Plains killifish
+Bayou killifish
+Eastern mudminnow
+Central mudminnow
+White tailed bumblebee
+Red tailed bumblebee
+Garden bumblebee
+Tree bumblebee
+American bumblebee
+Common eastern bumblebee
+Rusty patched bumblebee
+Yellow banded bumblebee
+Western bumblebee
+Brown belted bumblebee
+Common carder bee
+Ashy mining bee
+Digger bee
+Northern paper wasp
+Golden paper wasp
+Median wasp
+Tree wasp
+Norwegian wasp
+Saxon wasp
+Mud dauber
+Hornet mimic hoverfly
+Pied hoverfly
+Striped horse fly
+Stable fly
+Banded longhorn beetle
+Red headed ash borer
+Striped ladybird
+Queen butterfly
+Io moth caterpillar
+Dark blue tiger butterfly
+Glassy tiger butterfly
+Chestnut tiger butterfly
+Banded peacock
+Banded purplewing
+Common sergeant butterfly
+Common sailer
+Lorquins admiral
+Weidemeyers admiral
+California sister
+Zebra blue
+Broad bordered bee hawk moth
+Southern hawker
+Common hawker
+Migrant hawker
+Canada darner
+Zebra clubtail
+Arrowhead spiketail
+Harlequin bug
+Nursery web spider
+Brazilian whiteknee tarantula
+Brazilian black and white tarantula
+Giant desert centipede
+Zebra shrimp
+Blue tiger shrimp
+Banded mystery snail
+Hampshire pig
+Saddleback pig|british saddleback
+Mangalica piglet
+Checkered giant rabbit
+English spot rabbit
+Rhinelander rabbit
+Brindle guinea pig
+Oberhasli goat
+Chinese sea krait
+Stokes sea snake
+Durango mountain kingsnake
+Queretaro kingsnake
+San Luis Potosi kingsnake
+Australian coral snake
+Shield nosed cobra
+Cape coral snake
+African garter snake
+Striped skaapsteker
+Striped sand snake
+Southeastern five lined skink
+Copper tailed skink
+Striped legless lizard
+Eastern striped skink
+Banded rock lizard
+Ornate monitor
+Nile monitor
+Gold tegu
+Southern alligator lizard
+Northern alligator lizard
+Northern red bellied cooter
+Rio Grande cooter
+Barbours map turtle
+Alabama map turtle
+Ringed map turtle
+Black knobbed map turtle
+Malayan box turtle
+Amboina box turtle
+Golden coin turtle
+Painted terrapin
+Striped caecilian
+Striped spiny reed frog
+Great barred frog
+Giant barred frog
+Fleays barred frog
+Harlequin poison frog
+Lehmanns poison frog
+Mimic poison frog
+Amazonian poison frog
+Clown tree frog
+Long horned bee
+Mining bee
+Short haired bumblebee
+Shrill carder bee
+Great yellow bumblebee
+Bilberry bumblebee
+Early bumblebee
+Heath bumblebee
+Moss carder bee
+Large garden bumblebee
+Cuckoo bumblebee
+Southern yellowjacket
+Western yellowjacket
+Aerial yellowjacket
+Four toothed mason wasp
+Great golden digger wasp
+Weevil wasp
+Ornate tailed digger wasp
+Lesser banded hornet
+Greater banded hornet
+Yellow hornet
+Common banded hoverfly
+Long hoverfly
+Footballer hoverfly
+Tiger longhorn beetle
+Four banded longhorn beetle
+Cottonwood borer
+Banded cucumber beetle
+Red banded stink bug
+Small milkweed bug
+Malayan zebra
+Common banded awl
+Red banded hairstreak
+Lesser zebra
+Common map butterfly
+Map butterfly
+Commander butterfly
+Banded sphinx
+Hummingbird clearwing
+Snowberry clearwing
+Yellow banded underwing
+Spiny oakworm
+Silver argiope
+Racer nerite
+Horned nerite
+Banded dye murex
+Burrowing owl
+Merlin
+Prairie falcon
+Lanner falcon
+Aplomado falcon
+Bat falcon
+Orange breasted falcon
+Crowned eagle
+Harpy eagle
+Ornate hawk eagle
+Channel billed cuckoo
+Ground parrot
+Barnacle goose
+Emperor goose
+Hooded merganser
+Smew
+Torrent duck
+Montezuma quail
+Japanese quail
+Common quail
+Harlequin quail
+Stubble quail
+Snow partridge
+Sand partridge
+Barbary partridge
+See see partridge
+Hazel grouse
+Lesser prairie chicken
+Stricklands woodpecker
+White backed woodpecker
+Fernandina flicker
+Gilded flicker
+Campo flicker
+Andean flicker
+Chilean flicker
+Lineated woodpecker
+Crimson crested woodpecker
+Common waxbill
+Barred waxbill
+Black throated gray warbler
+Sedge warbler
+Aquatic warbler
+Zitting cisticola
+Pallas leaf warbler
+Rock bunting
+Cirl bunting
+Little bunting
+Cape bunting
+Golden breasted bunting
+Cinnamon breasted bunting
+Barred becard
+Barred cuckooshrike
+Barred rail
+Barred antthrush
+Barred laughingthrush
+Jungle owlet
+Striped wren babbler
+Lesser striped swallow
+Greater striped swallow
+Striped bulbul
+Stripe tailed hummingbird
+Stripe throated hermit
+Stripe breasted woodpecker
+Stripe crowned spinetail
+Stripe headed brushfinch
+Banded martin
+Banded prinia
+Banded woodpecker
+Banded barbet
+Banded fruit dove
+Three banded courser
+Two banded courser
+Banded sandgrouse
+Banded wattle eye
+Single striped grass mouse
+Stripe backed shrew
+Dusky palm squirrel
+Layards palm squirrel
+Jungle palm squirrel
+Three striped ground squirrel
+Four striped ground squirrel
+Cambodian striped squirrel
+Hopi chipmunk
+Palmers chipmunk
+Sonoma chipmunk
+Allens chipmunk
+Siskiyou chipmunk
+Durango chipmunk
+Bullers chipmunk
+Long eared chipmunk
+California chipmunk
+Harriss antelope squirrel
+Texas antelope squirrel
+Nelsons antelope squirrel
+Cascade golden mantled ground squirrel
+Soemmerrings gazelle
+Fishing cat
+Mastiff
+Scottish deerhound
+Lurcher
+Sloughi
+Azawakh
+Tosa
+Presa canario
+Boerboel
+Dulmen pony
+Long beaked common dolphin
+Short beaked common dolphin
+Spinner dolphin
+Banded mudskipper
+Banded goby
+Banded jawfish
+Squash bee
+Torbie cat|patched tabby
+Black banded owl
+Bar tailed trogon
+Bar breasted mousebird
+Bar bellied woodpecker
+Bar bellied cuckooshrike
+Bar winged prinia
+Bar throated apalis
+Bar crested antshrike
+Bar breasted firefinch
+Bar tailed lark
+Banded racer
+Ringed hognose snake
+Twin striped clubtail
+Lancet clubtail
+Black tipped darner
+Shadow darner
+Lance tipped darner
+Green striped darner
+Swamp darner
+Variable darner
+Striped saddlebags
+Banded pennant
+Striped meadowhawk
+Band winged meadowhawk
+Banded groundling
+Banded tilapia
+Clown wrasse
+Night sergeant
+Spanish grunt
+Doctorfish
+Julii corydoras
+Savannah sparrow
+Grasshopper sparrow
+Clay colored sparrow
+Henslows sparrow
+Lincolns sparrow
 
 [drop]
 

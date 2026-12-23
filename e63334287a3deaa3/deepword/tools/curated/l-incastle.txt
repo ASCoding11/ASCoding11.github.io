@@ -215,6 +215,692 @@ priest hole
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+guest room|guest rooms
+pulley|pulleys
+private chamber|private chambers
+slipper|slippers
+lily pads
+reeds
+weeds
+frogs
+toads
+newts
+pike fish
+deer
+stag
+hare
+rabbits
+squirrel
+fox
+badger
+weasel
+ferret
+cockroach
+beetles
+moths
+flies
+worms
+snails
+pigeon droppings
+nests
+birds nest
+starlings
+swallows
+sparrows
+robin
+magpie
+kestrel
+ermine cloak
+fur trim
+crown of thorns
+laurel wreath
+wreath
+garland
+lilies
+lavender
+rosemary
+thyme
+sage
+straw floor
+sawdust
+sand
+boots
+riding boots
+shoes
+# (merged into slipper)
+gloves
+leather gloves
+hat
+feathered hat
+hood
+veil
+wimple
+hennin
+coif
+belt
+girdle
+purse
+pouch
+scabbard
+sheath
+sword belt
+baldric
+golden spurs
+chains of office
+medal|medals
+# (merged into medal)
+order of the garter
+sash
+seal ring
+mace of office
+walking stick
+crook
+crosier|crozier
+banner pole
+flag tower
+gutter
+gargoyle spout
+downspout
+moat drain
+water pipes
+lead pipes
+aqueduct
+reservoir
+spring
+# (merged into pulley)
+chain and pulley
+counterweight
+lever
+crank
+wheel
+cogwheels
+gears
+machinery
+grappling hook
+pitch
+tar
+stones for throwing
+fire arrows
+flaming arrows
+oil pots
+caltrops
+spikes
+sharpened stakes
+pit trap
+tripwire
+hidden lever
+false wall
+false floor
+revolving bookcase
+peephole
+spyhole
+squint
+listening hole
+speaking tube
+bell pull
+servants bells
+service stairs
+servants stairs
+back stairs
+servants quarters
+servants hall
+mess hall
+armoury store
+watch room
+lookout post
+horn signal
+drawbridge chain|drawbridge chains
+gate chains
+gate bar
+crossbar
+hinges
+iron hinges
+iron studs
+nails
+rivets
+grille
+grate
+iron grate
+window bars
+lattice
+diamond panes
+glass
+bullseye glass
+horn window
+oilcloth
+wooden shutters
+door frame
+lintel
+threshold
+doorstep
+reception room
+waiting room
+# (merged into private chamber)
+apartments
+royal apartments
+guest chamber
+# (merged into guest room)
+childrens room
+playroom
+schoolroom
+classroom
+spinning top
+# (merged into marble)
+ball and cup
+skittles
+quoits
+croquet
+tennis court
+real tennis court
+billiard table
+billiards
+card table
+gaming table
+fencing
+fencing room
+sword fighting
+duel
+duelling pistols
+pistols
+rifles
+guns
+gun room
+hunting rifles
+trophy room
+smoking room
+gun rack
+trophy wall
+spears on the wall
+crossed swords
+display of arms
+weapons display
+wall of shields
+mounted swords
+heraldic lion
+lion statue
+stone lions
+statue of a knight
+knight statue
+equestrian statue
+memorial
+plaque on the wall
+inscription
+wood carvings
+carved ceiling
+painted ceiling
+gilding
+gold leaf
+ornaments
+# (merged into vase)
+vase|vases
+urn|urns
+# (merged into urn)
+pottery
+china
+porcelain
+crystal
+glassware
+clockwork
+music box
+harpsichord
+spinet
+piano
+grand piano
+violin
+viol
+cello
+sackbut
+shawm
+crumhorn
+pipe and tabor
+choir
+choir stalls
+pulpit
+church bell
+sanctuary
+vestry
+sacristy
+holy relic|holy relics
+stained glass saint
+icon|icons
+# (merged into icon)
+prayer beads
+candle altar
+incense
+censer
+marshal
+almoner
+houndsman
+kennel keeper
+porter
+doorkeeper
+bodyguard
+soldier
+pikeman
+spearman
+halberdier
+mercenary
+captain of the guard
+jailer|gaoler
+torturer
+diplomat
+queen mother
+regent
+emperor
+empress
+tsar
+sultan
+sovereign
+ruler
+viceroy
+guest
+banshee
+werewolf
+goblin
+imp
+evil queen
+wicked stepmother
+frog prince
+unicorn
+griffin|gryphon
+bat
+rat
+raven
+pigeon|pigeons
+dove|doves
+peregrine
+horses
+mule
+donkey
+hunting dog|hunting dogs
+deerhound|deerhounds
+throne room
+circlet
+royal robe|royal robes
+doublet
+hose
+tights
+codpiece
+banners
+flags
+rugs
+mounted head|mounted heads
+trophy|trophies
+# (merged into trophy)
+portrait
+portraits
+paintings
+statues
+suit of armour|suit of armor
+shields
+two handed sword
+scimitar
+knife
+javelin
+trident
+arrows
+arrowhead
+musket
+weapon rack
+armoury room
+towers
+turrets
+square tower
+bell tower
+mural tower
+walls
+gates
+embrasure
+bartizan
+bastion
+redoubt
+earthworks
+glacis
+fortifications
+# (merged into defense)
+dungeons
+cells
+iron bars
+bars
+torture rack
+iron maiden
+thumbscrews
+gallows
+chopping block
+executioners block
+guillotine
+whip
+keys
+keyring
+latch
+doors
+secret door
+tunnels
+spiral staircase
+landing
+loggia
+windows
+alcove
+niche
+chimney stack
+great hearth
+fire
+andirons
+fire dogs
+fire irons
+poker
+coal
+torches
+candle
+candlestick
+tallow
+wax
+rushlight
+hall
+banquet hall
+feast hall
+chamber
+chambers
+royal bedchamber
+music room
+reliquary
+holy water
+font
+psalter
+rosary
+confessional
+kitchens
+ladle
+cleaver
+chopping board
+mortar and pestle
+butter churn
+churn
+# (merged into storeroom)
+dairy
+pump
+washtub
+stables
+aviary
+chicken coop
+henhouse
+workshop
+gardens
+vineyard
+deer park
+hunting park
+park
+practice ground
+straw dummy
+estate
+land
+moat bridge
+hill
+cliff
+river
+island
+long table
+round table
+high chair
+oak chest
+casket
+cabinet
+cupboard
+dresser
+sideboard
+shelves
+book
+scrolls
+deed
+writing desk
+desk
+lectern
+bed
+canopy
+mattress
+fur blanket
+linen
+bolster
+cradle
+crib
+trundle bed
+comb
+hairbrush
+perfume
+jewel box
+jewellery box
+pendant
+brooch
+bracelet
+earrings
+treasury
+wealth
+treasure room
+vault door
+goblets
+wine
+mead
+ale
+beer
+cider
+wine barrel
+spoon|spoons
+knife and spoon
+roast
+beef
+roast swan
+honey
+dinner
+supper
+music
+recorder
+flute
+tambourine
+hurdy gurdy
+dulcimer
+song|songs
+# (merged into song)
+dance
+ball
+masquerade
+masquerade ball
+# (merged into mask)
+mask|masks
+cards
+juggling
+juggling balls
+puppet show
+jesters hat
+fools cap
+jesters stick
+marotte
+rattle
+court
+council
+parliament
+trial
+judge
+ceremony
+coronation
+royal wedding
+christening
+knighting
+knighting ceremony
+dubbing
+oath
+vows
+celebration
+festival
+hunting party
+hunt
+falconry display
+siege
+battle
+war
+attack
+invasion
+defence|defense|defences|defenses
+rebellion
+uprising
+plot
+intrigue
+rumours|rumors
+gossip
+romance
+love
+spell|spells
+# (merged into spell)
+enchanted rose
+weaving
+yarn
+wool
+thread
+needle
+tapestry loom
+fabric
+cloth|clothes
+silk
+velvet
+satin
+brocade
+damask
+lace
+leather
+oats
+feed
+litter
+sleigh
+stones
+marble|marbles
+marble floor
+tiles
+floor tiles
+mosaic
+wood
+oak
+panelling|paneling
+wood panelling|wood paneling
+plaster
+whitewash
+iron|irons
+ironwork
+wrought iron
+lead
+bronze
+brass
+copper
+silence
+smoke
+soot
+cobweb covered corner
+old stones
+cracks
+graffiti
+map of the castle
+car park
+gift
+wedding venue
+volunteer
+visitors centre
+visitor center
+fire extinguisher
+security camera
+cctv
+alarm
+electric lights
+radiator
+heating
+wifi
+elevator
+lift
+ramp
+handrail
+keepsakes
+postcards
+ghost stories
+ghost tour
+story|stories
+# (merged into story)
+fairy tale
+heirloom|heirlooms
+# (merged into heirloom)
+ancestors
+lineage
+title|titles
+# (merged into title)
+rule
+power
+kingdom
+realm
+domain
+dominion
+fief
+vassal|vassals
+# (merged into vassal)
+servants
+staff of servants
+household
+retinue
+entourage
+maidservant
+manservant
+lackey
+wine taster
+sommelier
+pantler
+butler and steward
+laundress
+washerwoman
+seamstress
+tailor
+dressmaker
+cobbler
+shoemaker
+weaver
+spinner
+woodcutter
+poacher
+miller
+brewer
+vintner
+cellarer
+dairymaid
+milkmaid
+shepherd
+swineherd
+goatherd
+cowherd
+fisherman
+ferryman
+boatman
+rat catcher
+chimney sweep
+lamplighter
+candlemaker
+chandler
+glazier
+plumber
+roofer
+thatcher
+tiler
+painter
+artist
+sculptor
+dancer
+poet
+storyteller
+playwright
+actor|actors
+mummer
+fire eater
+puppeteer
+bear tamer
+dancing bear
+elephant
+monkey
+parrot
+exotic animals
 # ---- more spellings for answers the list already has
 king|kings|the king|his majesty|king and queen
 queen|queens|the queen|her majesty
@@ -318,8 +1004,8 @@ lute|lutes|mandolin|lyre
 minstrel|minstrels|troubadour|troubadours|singer|singers
 bard|bards
 musicians|musician|piper|pipers|drummer|trumpeter|trumpeters|fiddler|lutenist|harpist
-dog|hunting dogs|wolfhound|wolfhounds|greyhound|greyhounds|mastiff
-hounds|hound|hunting hounds|deerhounds
+dog|wolfhound|wolfhounds|greyhound|greyhounds|mastiff
+hounds|hound|hunting hounds
 falcon|hawk|hawks|birds of prey|eagle|falconry|mews
 ravens|crow|crows|rooks|jackdaws|ravens of the tower
 mice|mouse
@@ -328,7 +1014,7 @@ cobwebs|cobweb|spider webs|spiderwebs|webs|spider web
 carpet|carpets|red carpets
 gargoyle|grotesque|grotesques|stone gargoyle|water spout
 bricks|brick|brickwork|mortar
-shackles|manacles|fetters|leg irons|handcuffs|irons|ball and chain|cuffs
+shackles|manacles|fetters|leg irons|handcuffs|ball and chain|cuffs
 cell|prison cell|jail cell|holding cell
 prisoner|captive|captives|hostage|hostages
 jail|gaol|prison|lockup
@@ -366,7 +1052,7 @@ Gunpowder|powder store|powder magazine|powder
 Guardroom|guard room|guardhouse|guard house|sentry box
 Barracks|soldiers quarters|garrison quarters
 Beacon|signal fire|beacon fire|watch fire
-Winch|windlass|pulley|capstan|drawbridge winch|portcullis winch|drawbridge chains|treadwheel|treadwheel crane
+Winch|windlass|pulley|capstan|drawbridge winch|portcullis winch|treadwheel|treadwheel crane
 Traps|trap|spike pit|pitfall|hidden traps
 Crocodiles|alligators|crocodile|alligator|sharks|moat monster
 # ---- weapons and armour
@@ -395,9 +1081,9 @@ Bakehouse|bakery|bread oven|oven|ovens|brick oven
 Brewhouse|brewery
 Undercroft|storage vault
 Crypt|tomb|tombs|catacombs|burial vault|royal tomb|mausoleum|sarcophagus|coffin|coffins|graves|graveyard
-Storeroom|store room|storehouse|granary|store|stores|supplies|storage room|grain store
+Storeroom|store room|storehouse|granary|store|stores|supplies|storage room|grain store|storerooms
 Ice house|icehouse
-Dovecote|dovecot|pigeon loft|doves|pigeons|dove house
+Dovecote|dovecot|pigeon loft|dove house
 Kennels|kennel|dog kennels
 Study|writing room|scriptorium|office
 Council chamber|council room|war room|map room|privy chamber|privy council
@@ -468,7 +1154,7 @@ Fletcher|bowyer|arrow maker|bow maker
 Carpenter|stonemason|mason|masons|carpenters|craftsmen|craftsman|builder|builders
 Priest|chaplain|monk|monks|friar|bishop|nun|nuns|clergyman
 Executioner|hangman|headsman
-Reenactors|re enactors|actors|costumed guides|reenactment
+Reenactors|re enactors|costumed guides|reenactment
 # ---- stories
 Witch|witches|evil witch|wicked witch
 Giant|ogre|troll|giants|shrek
@@ -494,7 +1180,7 @@ Peacock|peacocks|peafowl
 Swans|swan|ducks|duck|geese
 Livestock|cattle|cows|pigs|sheep|goats|oxen|farm animals
 Chickens|hens|chicken|hen|rooster|poultry
-Antlers|stags head|deer head|hunting trophies|mounted heads|trophy heads|animal heads|stag head|boars head|taxidermy
+Antlers|stags head|deer head|hunting trophies|trophy heads|animal heads|stag head|boars head|taxidermy
 Menagerie|royal menagerie|lions|lion|bear|polar bear|leopards
 # ---- furnishings and treasures
 Chair|chairs|wooden chair|high backed chair|stool|stools|armchair
@@ -502,11 +1188,11 @@ Bench|benches|wooden bench|settle
 Furs|fur|fur rug|animal skins|bearskin|bearskin rug|bear skin rug|pelts|animal furs|wolf skin
 Pillows|pillow|cushions|cushion|velvet cushion
 Blankets|blanket|quilt|bedding|sheets|bed covers|bedspread
-Robes|royal robes|robe|cloak|cloaks|cape|ermine|ermine robe|velvet robes|royal cloak|mantle
-Gown|gowns|ball gown|ballgown|dress|dresses|fine clothes|royal clothes|clothes|tunic|finery
+Robes|robe|cloak|cloaks|cape|ermine|ermine robe|velvet robes|royal cloak|mantle
+Gown|gowns|ball gown|ballgown|dress|dresses|fine clothes|royal clothes|tunic|finery
 Crown jewels|the crown jewels|royal jewels|regalia|royal regalia
 Sceptre|scepter|orb|orb and sceptre|royal sceptre
-Silverware|silver|silver plate|gold plate|pewter|cutlery|spoons|silver spoon|silver cutlery
+Silverware|silver|silver plate|gold plate|pewter|cutlery|silver spoon|silver cutlery
 Plates|plate|platter|platters|dishes|trencher|trenchers|bowls|bowl|golden plates|gold plates
 Royal seal|seal|wax seal|sealing wax|signet ring|great seal
 Quill|quills|quill pen|ink|inkwell|ink pot|feather pen|quill and ink
@@ -521,7 +1207,7 @@ Chess set|chess|chessboard|chess board|chess pieces
 Dice|die|backgammon|nine mens morris|board game|board games|playing cards|games
 Toys|toy|rocking horse|dolls|doll|wooden toys|hobby horse|toy soldiers|wooden sword|dollhouse
 Loom|weaving loom|embroidery|needlework|embroidery frame|sewing
-Altar|altars|shrine|holy relics|relics|relic
+Altar|altars|shrine|relics|relic
 Cross|crucifix|bible|prayer book|holy book|pews
 Family tree|family motto|motto|genealogy|pedigree
 Skeleton|skeletons|bones|skull|skulls
@@ -557,6 +1243,349 @@ Rope barrier|velvet rope|barrier|barriers|red rope
 Draught|draughts|draft|drafts|cold draught|cold air|chill|cold
 Echo|echoes|echos
 Shadows|darkness|shadow|gloom|dark corners
+tower house
+D-shaped tower
+battlement walk
+wall tower
+drum tower
+chemise
+fosse
+counterscarp
+scarp
+berm
+rampart walk
+ravelin
+hornwork
+casemate
+gun loop
+gunport
+cross slit
+crosslet
+oillet
+batter|talus
+plinth
+barbican gate
+outer gate
+inner gate
+wicket gate
+keyhole
+cuirass
+greaves
+vambrace
+pauldron
+gorget
+bascinet
+sallet
+kettle hat
+aventail
+gambeson
+coat of plates
+brigandine
+kite shield
+pavise
+tower shield
+arming sword
+falchion
+estoc
+zweihander
+glaive
+bill
+partisan
+bearded axe
+rondel dagger
+misericorde
+stiletto
+quarterstaff
+battering ram shed
+sow
+mantlet
+sap
+mine
+countermine
+quicklime
+Greek fire
+burning oil
+gun deck
+magazine
+shot tower
+weaponsmith
+swordsmith
+locksmith
+master mason
+kennelman
+forester
+marshal of the household
+master of horse
+master of the hunt
+confessor
+almoner's purse
+secretary
+treasurer's chest
+exchequer
+counting house
+counting room
+silver coins
+ingots
+amethyst
+crown jewel room|jewel house
+royal orb
+amulet
+locket
+kirtle
+surcote
+houppelande
+bliaut
+chemise dress
+gown of silk
+wedding dress
+pointed shoes
+poulaines
+hood and liripipe
+chaperon
+cap
+crown cushion
+coronation chair
+great chamber
+oriel
+mullioned window
+banners and pennants
+pennon
+guidon
+herald's tabard
+escutcheon
+armorial bearings
+wall painting
+marble bust
+statue of the king
+suit of armor on a stand
+stuffed bear
+deer antlers
+boar head
+roast pheasant
+roast goose
+manchet bread
+subtlety
+mince pie
+jellies
+wine cup
+mazer
+basin
+aquamanile
+great salt
+pewter plates
+pewter tankard
+wine flagon
+wine jug
+ale barrel
+barrels of wine
+wine press
+flour sacks
+salted meat
+salted fish
+smoked ham
+hanging hams
+privy garden
+pleasure garden
+parterre
+bowling green
+grotto
+water garden
+moat fish
+hawk mews
+hooded falcon
+gyrfalcon
+goshawk
+sparrowhawk
+merlin falcon
+jesses
+falconer's glove
+hawking glove
+lure
+hounds kennel
+alaunt
+lymer
+lapdog
+spaniel
+palfrey
+courser
+rouncey
+packhorse
+ox
+bees
+beehive
+skep
+hayloft
+stable yard
+tack room
+harness
+caparison
+barding
+lance rest
+tilt
+tournament field
+practice sword
+sparring
+melee
+merels
+dice game
+tarot cards
+game of fox and geese
+hoodman blind|blind man's buff
+storytelling
+ballad
+trouvere
+jongleur
+minnesinger
+herald trumpet
+choirboy
+organist
+psaltery
+rebec
+gittern
+citole
+vielle
+crwth
+pipe organ
+portative organ
+harpsichord stand
+virginals
+handbells
+carillon
+gong
+curfew bell
+hourglass timer
+candle clock
+water clock
+mechanical clock
+armillary sphere
+map table
+war table
+charts
+globe of the world
+seal matrix
+Magna Carta
+treaty
+scroll case
+codex
+missal
+ledger
+accounts
+tally sticks
+abacus
+counting board
+scales
+weights
+lockbox
+newel stair
+strewing herbs
+bed hangings
+tester
+coverlet
+sheepskin
+top of the tower
+roof walk
+fire screen
+log basket
+tinderbox
+flint and steel
+cresset
+beeswax candle
+pricket candlestick
+mirror on the wall
+dressing table
+vanity
+wash basin
+washstand
+copper tub
+gong pit
+chute
+well bucket
+cistern tank
+mounting block
+hitching post
+cobbled courtyard
+gravel path
+statue garden
+sundial garden
+obelisk
+monument
+churchyard
+family crypt
+ghost of a queen
+cursed object
+bolt hole
+sally tunnel
+hiding place
+pit
+well shaft
+deep well
+cave
+caverns
+cell door
+iron cage
+gibbet
+ducking stool
+branding iron
+scold's bridle
+pear of anguish
+strappado
+torture wheel
+breaking wheel
+prisoner's graffiti
+straw bedding
+bread and water
+turnkey
+warden
+dungeon keeper
+guard dog
+night watch
+patrol
+pikemen
+foot soldier
+knights templar
+champion
+banneret
+baronet
+dowager
+queen consort
+prince consort
+princess royal
+infanta
+young prince
+ward of the king
+lady's maid
+spit dog
+turnspit dog
+butcher
+fishmonger
+confectioner
+pastry cook
+carver
+sewer servant
+usher
+squire's horse
+messenger boy
+visiting king
+foreign prince
+suitor
+bride
+groom at the altar
+royal guest
+pilgrim
+abbot
+cardinal
+archbishop
+hermit
+enchantress
+herbalist
+midwife
+schoolmaster
+music teacher
+dancing master
+fencing master
+court painter
+court poet
+court musician
 
 [drop]
 # An arrow slit is part of the wall, not a bow: it is its own answer above.

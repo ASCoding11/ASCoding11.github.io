@@ -248,6 +248,9 @@ Selam|dinkineshs moon|dinkinesh moon|selam moon
 Squannit|moshups moon
 Alexhelios|alex helios|kleopatra i
 Cleoselene|cleo selene|kleopatra ii
+Peneius
+Pabu
+Somnus
 
 [drop]
 # Not a moon: an old Chinese word for the Moon itself that the data listed as if it were a separate satellite.

@@ -134,6 +134,117 @@ ubykh
 Silbo Gomero
 
 [add]
+Phrygian
+Thracian
+Dacian
+Illyrian
+Messapian
+Lusitanian
+Celtiberian
+Faliscan
+Volscian
+Raetian
+Iberian
+Aquitanian
+Luwian
+Lycian
+Lydian
+Carian
+Samaritan
+Sabaean
+Minaean
+Qatabanian
+Mycenaean
+Minoan
+Eteocretan
+Bactrian
+Sogdian
+Parthian
+Median
+Scythian
+Sarmatian
+Alanian
+Khwarezmian
+Kapampangan
+Pangasinan
+Ivatan
+Marquesan
+Tuvaluan
+Tokelauan
+Niuean
+Rarotongan
+Mangarevan
+Tuamotuan
+Wallisian
+Futunan
+Rotuman
+Nauruan
+Palauan
+Pohnpeian
+Kosraean
+Ulithian
+Woleaian
+Carolinian
+Sranan
+Saramaccan
+Paiwan
+Kavalan
+Gan
+Shan
+Maldivian
+Tepehuan
+Powhatan
+Mohican
+Mahican
+Mandan
+Quechan
+Nisenan
+Salinan
+Gitxsan
+Okanagan
+Chipewyan
+Han
+Unangan
+Persian
+Asturian
+Venetian
+Friulian
+Abkhazian
+Lezgian
+Kabardian
+Tabasaran
+Dargwan
+Tasmanian
+Silesian
+Bavarian
+Swabian
+Ligurian
+Ruthenian
+Slovincian
+Polabian
+Ingrian
+Latgalian
+Samogitian
+Curonian
+Sudovian
+Old Prussian
+Kinaray an
+Iban
+Moroccan
+Mauritian
+Haitian
+Jamaican
+Malaysian
+Afghan
+Laotian
+Cambodian
+Assyrian
+Kadazan
+Melanau
+Kayan
+Penan
+Kelabit
+Lun Bawang
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Classical Arabic
 # Real languages and varieties the data missed, and spellings players type for ones it has.
@@ -145,7 +256,763 @@ Silbo Gomero|silbo
 haitian creole|creole
 old norse|norse
 louisiana french|cajun french|cajun
+Algonquian
+Athabaskan|athabascan|athapaskan
+Austronesian
+Dravidian
+Indo-European
+Indo-Iranian
+Indo-Aryan
+Iroquoian
+Muskogean
+Salishan
+Siouan
+Uto-Aztecan
+Tupian
+Arawakan
+Cariban
+Chibchan
+Aymaran
+Panoan
+Tacanan
+Tucanoan
+Witotoan
+Zaparoan
+Jivaroan
+Cahuapanan|kawapanan
+Guaicuruan
+Matacoan|mataguayan
+Mascoian
+Zamucoan
+Chonan
+Araucanian
+Nambikwaran
+Yanomaman
+Guahiban
+Arauan|arawan
+Katukinan
+Chapacuran
+Bororoan
+Peba-Yaguan
+Barbacoan
+Chocoan
+Paezan
+Misumalpan
+Totonacan
+Mixe-Zoquean
+Oto-Manguean|otomanguean
+Tequistlatecan
+Coahuiltecan
+Comecrudan
+Tunican
+Natchezan
+Caddoan
+Keresan
+Tanoan
+Kiowa-Tanoan
+Hokan
+Penutian
+Wakashan
+Chimakuan
+Chinookan
+Sahaptian
+Shastan
+Pomoan
+Wintuan
+Maiduan
+Utian
+Miwokan
+Costanoan|ohlone costanoan
+Palaihnihan
+Chumashan
+Yuman
+Timucuan
+Tsimshian
+Finno-Ugrian
+Ugrian
+Permian
+Tibeto-Burman
+Sino-Tibetan
+Hmong-Mien|miao yao
+Malayo-Polynesian
+Polynesian
+Micronesian
+Melanesian
+Formosan
+Papuan
+Trans-New Guinean
+Pama-Nyungan
+Australian Aboriginal languages
+Ongan
+Kartvelian
+Northeast Caucasian
+Northwest Caucasian
+Caucasian languages|caucasian
+Hurro-Urartian
+Tyrsenian|tyrrhenian
+Yeniseian
+Dene-Yeniseian
+Chukotko-Kamchatkan
+Paleosiberian|paleo siberian
+Nilo-Saharan
+Saharan
+Ubangian
+Khoisan
+Koman
+Kordofanian
+Paleo-Balkan
+Macro-Mayan
+Macro-Siouan
+Loglan
+Low Valyrian
+Astapori Valyrian
+Meereenese Valyrian
+Kryptonian
+Gallifreyan
+Vulcan
+Romulan
+Cardassian
+Bajoran
+Tamarian
+Mandalorian|mandoa
+Wakandan
+Syldavian
+Bordurian
+Utopian
+Lilliputian
+Brobdingnagian
+Barsoomian
+Martian
+Eridian
+Alteran
+Krakoan
+Hylian
+Gutian
+Neo-Babylonian
+Middle Babylonian
+Standard Babylonian
+Old Assyrian
+Middle Assyrian
+Neo-Assyrian
+Old Akkadian
+Eastern Armenian
+Old Mon
+Old Malay
+Proto-Austronesian
+Proto-Polynesian
+Proto-Algonquian
+Proto-Uto-Aztecan
+Proto-Mayan
+Proto-Dravidian
+Proto-Indo-Iranian
+Proto-Iranian
+Proto-Sino-Tibetan
+Yucatecan
+Huastecan
+Quichean
+Mamean
+Cholan
+Tzeltalan
+Qanjobalan
+Zapotecan
+Mixtecan
+Popolocan
+Tlapanecan
+Otopamean
+Subtiaba-Tlapanecan
+Nahuan
+Taracahitan
+Tepiman
+Shoshonean
+Takic
+Cupan
+Piman
+Opatan
+Cahitan
+Aztecan
+Eastern Algonquian
+Plains Algonquian
+Central Algonquian
+Northern Athabaskan
+Southern Athabaskan|apachean
+Pacific Coast Athabaskan
+Northern Iroquoian
+Southern Iroquoian
+Western Siouan
+Catawban
+Dhegihan
+Mississippi Valley Siouan
+Ohio Valley Siouan
+Northern Wakashan
+Southern Wakashan|nootkan
+Kwakiutlan
+Plateau Penutian
+Oregon Penutian
+California Penutian
+Yok-Utian
+Northern Hokan
+Esselen-Yuman
+Cochimi-Yuman
+Delta-California Yuman
+River Yuman
+Upland Yuman
+Talamancan
+Huavean
+Maipurean
+Ta-Arawakan
+Boran
+Mosetenan
+Chimuan
+Timotean
+Jirajaran
+Saliban|salivan
+Otomacoan
+Charruan
+Huarpean
+Alacalufan
+Gallo-Italian
+Kalagan
+Blaan|bilaan
+Tadyawan
+Batangan|tawbuid
+Kallahan
+Mangyan languages|mangyan
+Mansakan
+Minahasan
+Bulungan
+Kedayan
+Sihan
+Beketan
+Seputan
+Bentian
+Tawoyan
+Kahayan
+Katingan
+Uma Lasan
+Baukan
+Ubian
+Trobiawan
+Nataoran
+Mangaian
+Paumotuan
+Bauan|bau fijian
+Erromangan|sie
+Naman
+Nasarian
+Sorsorian
+Columbian|columbia moses|columbia salish
+Kalapuyan
+Coosan
+Carolina Algonquian|pamlico
+Sonoran languages|sonoran
+Matagalpan|matagalpa
+Mosan
+Macro-Chibchan
+Macro-Arawakan
+Macro-Tucanoan
+Macro-Penutian
+Hokan-Siouan
+Aztec-Tanoan
+Almosan
+Dene-Caucasian
+Sino-Caucasian
+Uralo-Siberian
+Graeco-Armenian|greco armenian
+Graeco-Aryan|greco aryan
+Graeco-Phrygian|greco phrygian
+Thraco-Illyrian
+Daco-Thracian
+Afroasiatic|afro asiatic|afrasian
+Old South Arabian
+Modern South Arabian
+Hatran|hatran aramaic
+Galilean Aramaic|galilean
+Sutean
+Malankuravan
+Malavedan
+Thachanadan
+Ganan
+Chashan
+Central Plains Mandarin|zhongyuan mandarin|zhongyuan
+Dagestanian|daghestanian
+Nakh-Dagestanian|nakh daghestanian|northeast caucasian languages
+Abkhazo-Adyghean|abkhaz adyghean
+Zan|colchian|zan languages
+Senegambian
+Rodriguan Creole|rodriguan
+Antillean Creole|antillean
+Martinican Creole|martinican
+Dominican Creole French|dominican creole|dominican
+Grenadian Creole|grenadian
+Trinidadian Creole|trinidadian
+Tobagonian Creole|tobagonian
+Vincentian Creole|vincentian
+Antiguan Creole|antiguan
+Bermudian English|bermudian
+Caymanian English|caymanian
+Montserrat Creole|montserratian
+Kittitian Creole|kittitian
+Anguillan Creole|anguillan
+Paramaccan
+Pidgin Hawaiian
+Acadian French|acadian
+Appalachian English|appalachian
+Kuku Thaypan
+Wik Ngathan
+Ngalakgan
+Limilngan
+Ngarinyman
+Warnman
+Nehan
+Mauritanian Arabic|mauritanian
+Cameroonian Pidgin
+Singaporean Mandarin
+Malaysian Mandarin
+Taiwanese Mandarin
+Standard Mandarin
+Northeastern Mandarin
+Southwestern Mandarin
+Beijing Mandarin
+Jilu Mandarin
+Jiaoliao Mandarin
+Lower Yangtze Mandarin|jianghuai mandarin
+Lan-Yin Mandarin|lanyin mandarin
+Singaporean Hokkien
+Penang Hokkien
+Medan Hokkien
+Philippine Hokkien
+Zhangzhou Hokkien
+Quanzhou Hokkien
+Amoy Hokkien|amoy
+Argentinian Spanish|rioplatense spanish|argentinian
+Chilean Spanish|chilean
+Colombian Spanish|colombian
+Peruvian Spanish|peruvian
+Venezuelan Spanish|venezuelan
+Cuban Spanish|cuban
+Puerto Rican Spanish|puerto rican
+Dominican Spanish
+Bolivian Spanish|bolivian
+Ecuadorian Spanish|ecuadorian
+Paraguayan Spanish|paraguayan
+Uruguayan Spanish|uruguayan
+Costa Rican Spanish|costa rican
+Guatemalan Spanish|guatemalan
+Honduran Spanish|honduran
+Nicaraguan Spanish|nicaraguan
+Salvadoran Spanish|salvadoran
+Panamanian Spanish|panamanian
+Equatoguinean Spanish|equatoguinean
+Brazilian Portuguese|brazilian
+Angolan Portuguese|angolan
+Mozambican Portuguese|mozambican
+New Zealand English
+South African English
+Indian English
+Nigerian English
+Malaysian English
+Philippine English
+Wallachian|muntenian
+Moldavian dialect|moldavian
+Oltenian
+Banat Romanian
+Talian|brazilian venetian
+North Korean standard language|munhwaeo|north korean
+Modern Korean
+Early Modern Korean
+Standard Korean
+Zainichi Korean
+Yanbian Korean
+Pyongan dialect|pyongan
+Classical Persian
+Early New Persian
+Tehrani Persian
+Hill Nubian
+Nile Nubian
+Standard Mongolian
+Old Mongolian
+Proto-Mongolian
+Western Archaic Tibetan
+Western Innovative Tibetan
+Niihau Hawaiian|niihau dialect
+Middle Georgian
+Standard Georgian
+Hamshen Armenian|homshetsi
+Karabakh Armenian
+Cham Albanian
+Lab Albanian
+Old Albanian
+Proto-Albanian
+Kosovo Albanian|kosovar albanian
+Old Serbian
+Standard Slovenian
+Canadian Ukrainian
+Standard Ukrainian
+Northern Russian
+Southern Russian
+Central Russian
+Odessan Russian
+Doukhobor Russian
+Alaskan Russian|ninilchik russian
+Middle Russian
+Old Belarusian
+Old Lithuanian
+Standard Lithuanian
+Prussian Lithuanian
+Old Latvian
+Standard Latvian
+High Latvian
+Middle Latvian
+Insular Estonian
+Middle Hungarian
+Csango Hungarian
+Transylvanian Hungarian
+Szekely Hungarian
+Eastern Norwegian
+Western Norwegian
+Northern Norwegian
+Urban East Norwegian
+American Norwegian
+Modern Norwegian
+Colloquial Indonesian
+Standard Indonesian
+Namibian German
+Brazilian German
+Barossa German
+Amana German
+Chilean German|launa deitsch
+Ruhr German
+West Low German
+Wisconsin High German
+Oregon Athabaskan
+California Athabaskan
+Southern New England Algonquian
+Lycopolitan|subakhmimic
+Chelkan
+Dukhan|dukha
+Meskhetian Turkish|ahiska turkish|meskhetian
+Aslian
+Khasian|khasic
+Longyan dialect|longyan min|longyan
+Zhenan Min|zhenan
+Datian Min|datian
+Zhongshan Min|zhongshan
+Taishanese|toisan|toishan|hoisan
+Channel Island Norman|insular norman
+Old Norman French
+Late Babylonian
+Cuneiform Luwian
+Old Avestan|gathic avestan
+Young Avestan|younger avestan
+Mitanni Aryan|mitanni indo aryan
+Eastern Indo-Aryan
+Northwestern Indo-Aryan
+Insular Indo-Aryan
+Old Indo-Aryan
+Middle Indo-Aryan
+New Indo-Aryan|modern indo aryan
+Eastern Iranian
+Western Iranian
+Northwestern Iranian
+Southwestern Iranian
+Old Iranian
+Middle Iranian
+North Dravidian
+South Dravidian
+Central Dravidian
+South-Central Dravidian
+Nuclear Polynesian
+Eastern Polynesian
+Nuclear Micronesian
+Northern Formosan
+East Formosan
+North Bornean
+Cordilleran|cordilleran languages
+Bisayan|visayan|bisayan languages
+Central Indo-Aryan|central zone indo aryan
 
+# ---- second pass: languages and varieties ending in -an
+Guan
+Tusian|toussian
+Wapan
+Mabaan
+Ghulfan
+Mian
+Valman
+Worrorran
+Bunuban
+Jarrakan
+Nyulnyulan
+Gunwinyguan
+Burarran
+Iwaidjan
+Garrwan
+Paman
+Wangaaybuwan
+Maran
+Ibatan
+Kalibugan
+Sarangani Blaan
+Koronadal Blaan
+Kejaman
+Inanwatan
+Sempan
+Ogan
+Tongarevan
+Aitutakian
+Niuafo'ouan|niuafoouan
+Anutan
+Isan|isaan
+Khiamniungan
+Kisan
+Altaian
+Mohegan
+Laurentian|st lawrence iroquoian
+Awajún|awajun
+Tallán|tallan
+Southern Tsimshian
+Coast Tsimshian
+Atakapan
+Siuslawan
+Eyak-Athabaskan
+Beothukan
+Ritwan
+Puinavean
+Lule-Vilelan
+Uru-Chipayan
+Cholonan
+Muran
+Tuparian
+Mundurukuan
+Awetian
+Furan
+West Papuan
+Engan
+Angan
+Kiwaian
+Eleman
+Goilalan
+Koiarian
+Mailuan
+Yareban
+Dagan
+Binanderean
+Kutubuan
+Teberan
+Konda-Yahadian
+Amto-Musan
+Meso-Melanesian
+Malayo-Sumbawan
+Central Malayo-Polynesian
+Eastern Malayo-Polynesian
+Western Malayo-Polynesian
+Proto-Malayo-Polynesian
+Proto-Indo-Aryan
+Proto-Armenian
+Proto-Anatolian
+Proto-Tocharian
+Proto-Afroasiatic
+Proto-Austroasiatic
+Proto-Kartvelian
+Proto-Athabaskan
+Proto-Siouan
+Proto-Iroquoian
+Proto-Salishan
+Proto-Wakashan
+Proto-Yuman
+Proto-Tupian
+Proto-Arawakan
+Proto-Cariban
+Proto-Quechuan
+Proto-Aymaran
+Proto-Panoan
+Proto-Chibchan
+Proto-Otomanguean
+Proto-Mixe-Zoquean
+Proto-Totonacan
+Proto-Muskogean
+Proto-Caddoan
+Proto-Tanoan
+Proto-Tibeto-Burman
+Proto-Pama-Nyungan
+Proto-Northeast Caucasian
+Proto-Northwest Caucasian
+Proto-Yeniseian
+Proto-Dene-Yeniseian
+Proto-Chukotko-Kamchatkan
+Proto-Nilo-Saharan
+Proto-Micronesian
+Proto-Eastern Polynesian
+Proto-Hurro-Urartian
+Old Hungarian
+Old Romanian
+Old Italian
+Swiss Italian
+Central Catalan
+North Catalan
+Algherese Catalan
+Old Bulgarian
+Banat Bulgarian
+Chakhar Mongolian
+Old Venetian
+Old Tuscan
+Old Sicilian
+Old Low Franconian
+Texas German
+Belgian German
+Bernese German
+Zurich German
+Basel German
+Volga German
+Ptolemaic Egyptian
+Epigraphic South Arabian
+Dari Persian
+Standard Russian
+Old Ruthenian
+Torlakian
+Shtokavian
+Chakavian
+Ekavian
+Ijekavian
+Burgenland Croatian
+Resian
+Aukštaitian|aukstaitian
+Dzūkian|dzukian
+Moravian
+Lachian
+Lusatian
+Podlachian
+Tver Karelian
+Mordvinian
+Meryan
+Tyrolean
+Carinthian
+Styrian
+Franconian
+East Franconian
+Rhine Franconian
+Moselle Franconian
+Hessian
+Thuringian
+Low Prussian
+Eastphalian
+Brabantian
+Calabrian
+Apulian
+Molisan
+Lucanian
+Campanian
+Irpinian
+Brescian
+Mantuan
+Paduan
+Fiuman
+Istrian
+Gallo-Sicilian
+Ragusan
+Cantabrian
+Murcian
+Andalusian
+Canarian
+Riojan
+Santomean
+Biscayan
+Gipuzkoan
+Navarro-Lapurdian
+Scanian
+Ostrobothnian
+Anglian
+Mercian
+Northumbrian
+Cumbrian
+Orcadian
+Galwegian
+Subartian
+Sicanian
+Ausonian
+Oenotrian
+Daunian
+Peucetian
+Hernican
+Paelignian
+Marrucinian
+Sabellian
+Osco-Umbrian
+Pannonian
+Bithynian
+Cimmerian
+Blemmyan
+Nabataean|nabatean
+Ausanian
+Pelasgian
+Aeolian
+Arcadian
+Thessalian
+Boeotian
+Pamphylian
+Laconian
+Cretan
+Elean
+Locrian
+Phocian
+Corinthian
+Megarian
+Mandaean
+Iron Ossetian
+Digor Ossetian
+Algerian
+Jordanian
+Chadian
+Libyan
+Belizean
+Bahamian
+Barbadian
+Saint Lucian
+Guadeloupean
+Guianan
+Chagossian
+Andorian
+Númenórean|numenorean
+Laomian
+Bawean
+Sapuan
+Moran
+Kaman
+Besermyan
+Mordovian
+Viena Karelian
+Tornedalian
+Savonian
+Tavastian
+Otomian
+Amuzgan
+Triquean
+Totozoquean
+Classic Mayan
+Western Mayan
+Eastern Mayan
+Chujean
+Cholan-Tzeltalan
+Southern Uto-Aztecan
+Northern Uto-Aztecan
+Arapahoan
+Five Nations Iroquoian
+Lake Iroquoian
+Missouri River Siouan
+Southeastern Siouan
+Tsamosan
+Takelman
+Mexican Penutian
+Maxakalian
+Krenakan
+Kamakanan
+Purian
+Karirian
+Tupi-Guaranian
+Pano-Tacanan
+Harakmbut-Katukinan
+Macro-Panoan
+Temeinian
 [drop]
 # A set of picture symbols, not a language.
 blissymbols

@@ -25,9 +25,11 @@
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened pages and games for no-internet play (see README) -->
 <meta name="theme-color" content="#08090B">
-<link rel="icon" href="/icons/app.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ASCoding"> <!-- name under the icon on iPhone and iPad -->
+<meta name="application-name" content="ASCoding">
 </head>
 <body>
 <div class="wrap">
@@ -47,7 +49,7 @@
     <div class="stack">
     <article class="project">
       <a class="shot" href="../docket/" aria-label="Open Docket">
-        <img src="../docket/preview.jpg" alt="Docket's weekly plan: study sessions for each class fitted around soccer practice, a club meeting and family dinner, with the week's total work and each day's load." width="1920" height="1200" loading="lazy">
+        <img src="../docket/preview.jpg" srcset="../docket/preview-1920.webp" alt="Docket's weekly plan: study sessions for each class fitted around soccer practice, a club meeting and family dinner, with the week's total work and each day's load." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Docket</h3>
@@ -78,7 +80,7 @@
     </div>
     <article class="project">
       <a class="shot" href="../prompted/" aria-label="Open Prompted">
-        <img src="../prompted/preview.jpg" alt="Prompted's overview: essays still to write sorted by deadline, each with a word count against its limit, beside a deadline timeline showing how far along each college is." width="1920" height="1200" loading="lazy">
+        <img src="../prompted/preview.jpg" srcset="../prompted/preview-1920.webp" alt="Prompted's overview: essays still to write sorted by deadline, each with a word count against its limit, beside a deadline timeline showing how far along each college is." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Prompted</h3>
@@ -111,7 +113,7 @@
     </div>
   </section>
 
-  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>
 <script src="/analytics/tracker.js" data-site="productivity" defer></script>
 <script src="/account/account.js" defer></script>

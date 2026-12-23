@@ -44,6 +44,11 @@
   var MAX = { s: NAMES.skin.length - 1, p: NAMES.pack.length - 1, r: 3, x: NAMES.scream.length - 1, t: NAMES.trail.length - 1 };
   var KEYS = ['s', 'p', 'r', 'x', 't'];
   function earned(h) { var n = 0; for (var i = 1; i < REWARD_AT.length; i++) if (h >= REWARD_AT[i]) n = i; return n; }
+  // Captains (the site's owners, ../captains.js) may wear every height reward before their best height reaches it (the
+  // owners' rule since 17 Dec 2026). That is their own climber on their own page: other players still draw a reward only
+  // once the sender's best height (b) has reached it, as below.
+  // A captain can switch this off (captains.js perks('updraft'): Settings, or the admin page) to earn them like anyone else.
+  function capt() { try { var c = window.BackRoomCaptains; return !!(c && (c.perks ? c.perks('updraft') : c.captain && c.captain())); } catch (e) { return false; } }
   // a look from anywhere (storage, another player): whole numbers in range, anything else is the default
   function clean(o, h) {
     var L = {}; o = o && typeof o === 'object' ? o : {};
@@ -65,29 +70,8 @@
   // arm/fore/thigh/shin are made for both sides (x mirrored); armL, foreR... for one side only (L is +x).
   // tag 'hat': taken off for the Space Helmet and the Crown; 'hair': only when no hat is on; 'helm': taken off for the Space Helmet; 'back': taken off when
   // a backpack is chosen. A colour starting with ! glows (drawn unlit); ~ is the helmet's glass.
-  function figure(b, k) {
-    b.k = k;   // the look's settings (crown height, chest front) for the rewards
-    var skin = k.skin || '#efc6a2', sh = k.shirt;
-    b.box('hips', [0, 0, 0], [.34, .17, .22], k.pants);
-    b.box('spine', [0, .25, 0], [.4, .46, .24], sh);
-    b.ball('spine', [0, .44, 0], [.2, .12, .13], k.chest || sh);
-    b.ball2('neck', [0, .14, 0], [.15, .16, .15], skin);
-    b.hemi('neck', [0, .16, -.005], [.158, .152, .16], k.hair || '#5a3c28', null, 'hair');
-    b.ball('neck', [.05, .13, .14], [.018, .018, .018], k.eye || '#1d2230', null, k.eyeTag);
-    b.ball('neck', [-.05, .13, .14], [.018, .018, .018], k.eye || '#1d2230', null, k.eyeTag);
-    var sl = k.sleeve || sh, fo = k.fore || skin, ha = k.hand || skin, th = k.thigh || k.pants, sn = k.shin || k.pants;
-    b.cyl8('arm', [0, -.135, 0], [.058, .27, .058], sl); b.ball('arm', [0, 0, 0], [.06264, .06264, .06264], sl);
-    b.cyl8('fore', [0, -.125, 0], [.05, .25, .05], fo); b.ball('fore', [0, 0, 0], [.054, .054, .054], fo);
-    b.ball('fore', [0, -.28, 0], [.06 * (k.handK || 1), .06 * (k.handK || 1), .06 * (k.handK || 1)], ha);
-    b.cyl8('thigh', [0, -.2, 0], [.078, .4, .078], th); b.ball('thigh', [0, 0, 0], [.08424, .08424, .08424], th);
-    b.cyl8('shin', [0, -.195, 0], [.066, .39, .066], sn); b.ball('shin', [0, 0, 0], [.07128, .07128, .07128], sn);
-    b.box('shin', [0, -.42, .05], k.foot || [.12, .075, .25], k.shoe);
-    // the climbing pack as it always was, in the look's own colour (a chosen backpack takes its place)
-    if (!k.noPack) {
-      b.box('spine', [0, .27, -.19], [.3, .34, .15], k.bag || '#3a3f4a', null, 'back');
-      b.cyl('spine', [0, .47, -.2], [.07, .32, .07], k.roll || '#d8c9a6', [0, 0, Math.PI / 2], 'back');
-    }
-  }
+  // The person inside (climber.js) is figure(b, k): k's colours, and what's special about this look.
+  function figure(b, k) { b.figure(k); }
   // little things many looks share
   function belt(b, col, buckle, y) { b.box('hips', [0, y || .06, 0], [.352, .05, .232], col); if (buckle) b.box('hips', [0, y || .06, .117], [.055, .04, .01], buckle); }
   function boots(b, col, h) { b.cyl('shin', [0, -.39 + h / 2, 0], [.074, h, .074], col); }
@@ -109,11 +93,7 @@
 
   var SKIN = [];
   // 0: the climber everyone has, in the player's own colour (cap, visor, shirt and pack shade come from it)
-  SKIN[0] = function (b, c) {
-    figure(b, { shirt: c, pants: '#2b3346', shoe: '#f3f3f3', bag: shadeHex(c, .5) });
-    b.hemi('neck', [0, .16, 0], [.158, .12, .158], c, null, 'hat');
-    b.box('neck', [0, .17, .15], [.2, .025, .12], c, null, 'hat');
-  };
+  SKIN[0] = function (b, c) { b.plain(c); };
   // ---- Adventurers ----
   SKIN[1] = function (b) {   // jungle explorer: fedora, leather jacket, satchel
     figure(b, { shirt: '#6b4428', sleeve: '#6b4428', fore: '#6b4428', pants: '#c8b48a', shoe: '#4a2f1c', hair: '#5a3c28', bag: '#5a4a32' });
@@ -138,7 +118,7 @@
     b.cyl('neck', [0, .2, 0], [.168, .05, .168], '#1f5fa0', null, 'hat');
     b.ball('neck', [0, .32, 0], [.05, .05, .05], '#ffd23f', null, 'hat');
     goggles(b, .245, .135, '#ffb347', '#2a2d34', 'hat', .5);
-    b.ring('spine', [0, .28, 0], [.15, .37, 1], '#e8c547', [0, Math.PI / 2, .7, 'ZYX']);
+    for (s = -1; s <= 1; s++) b.ring('spine', [s * .006, .28 + s * .03, 0], [.15, .37, .16], s ? '#e8c547' : '#d2ac34', [0, Math.PI / 2, .7, 'ZYX']);
   };
   SKIN[3] = function (b) {   // arctic explorer: parka with a fur-trimmed hood, mittens
     figure(b, { shirt: '#2f7fb8', sleeve: '#2f7fb8', fore: '#2f7fb8', hand: '#e8e2d6', handK: 1.2, pants: '#2f3a4a', shin: '#e9e4da', shoe: '#5a4030', foot: [.14, .085, .26], hair: '#3a2a1a', bag: '#c8502a' });
@@ -166,7 +146,7 @@
     b.ball('neck', [0, .352, 0], [.022, .015, .022], '#e6dcc0', null, 'hat');
   };
   SKIN[5] = function (b) {   // deep-sea diver: brass helmet with portholes, canvas suit, lead boots
-    figure(b, { shirt: '#8a8f7a', sleeve: '#8a8f7a', fore: '#8a8f7a', hand: '#7a5a3a', handK: 1.15, pants: '#8a8f7a', shoe: '#3a3d44', foot: [.14, .1, .27], hair: '#3a2a1a', bag: '#e0b050', roll: '#3a3d44', crownY: .38, front: .13 });
+    figure(b, { mask: true, shirt: '#8a8f7a', sleeve: '#8a8f7a', fore: '#8a8f7a', hand: '#7a5a3a', handK: 1.15, pants: '#8a8f7a', shoe: '#3a3d44', foot: [.14, .1, .27], hair: '#3a2a1a', bag: '#e0b050', roll: '#3a3d44', crownY: .38, front: .13 });
     b.cyl('spine', [0, .52, 0], [.24, .08, .2], '#c9923a', null, 'helm');
     for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2; b.ball('spine', [Math.sin(a) * .235, .56, Math.cos(a) * .195], [.018, .018, .018], '#7a5a2a', null, 'helm'); }
     b.ball2('neck', [0, .15, 0], [.22, .22, .22], '#c9923a', null, 'helm');
@@ -213,7 +193,7 @@
     b.box('foreL', [0, -.33, .07], [.02, .16, .2], '#efe0b0');
     for (var s = -1; s <= 1; s += 2) b.box('foreL', [.012, -.33, .1], [.004, .07, .014], '#c8302e', [s * .785, 0, 0]);
     b.box('foreL', [.012, -.28, .02], [.004, .012, .06], '#8a6a3c');
-    b.hemi('neck', [0, .165, 0], [.164, .125, .164], '#c8302e', null, 'hat');
+    b.hemi('neck', [0, .17, 0], [.164, .14, .166], '#c8302e', null, 'hat');
     for (s = -1; s <= 1; s += 2) b.ball('neck', [s * .05, .2, .08], [.012, .012, .012], '#f2ede0', null, 'hat');
     b.ball('neck', [0, .17, -.16], [.035, .03, .03], '#c8302e', null, 'hat');
     b.box('neck', [.025, .1, -.16], [.03, .1, .015], '#c8302e', [0, 0, .3], 'hat'); b.box('neck', [-.025, .1, -.16], [.03, .09, .015], '#c8302e', [0, 0, -.3], 'hat');
@@ -282,14 +262,7 @@
     b.box('hips', [0, -.12, -.07], [.42, .26, .1], '#a8232a');
     b.cyl('fore', [0, -.21, 0], [.058, .05, .058], '#e0b040');
     b.box('hips', [0, .07, 0], [.36, .07, .236], '#2a2a6a'); b.ball('hips', [.1, .05, .12], [.04, .04, .02], '#2a2a6a');
-    b.box('neck', [.05, .13, .152], [.055, .05, .012], '#111');
-    b.ring('neck', [0, .15, 0], [.16, .16, .16], '#111', [Math.PI / 2, 0, .35]);
-    b.cyl('neck', [0, .25, 0], [.15, .1, .15], '#1d1f24', null, 'hat');
-    for (i = 0; i < 3; i++) {   // three brims turned up, a corner at the front
-      var a = i / 3 * Math.PI * 2 + Math.PI / 3;
-      b.box('neck', [Math.sin(a) * .15, .275, Math.cos(a) * .15], [.31, .11, .025], '#1d1f24', [.45, a, 0, 'YXZ'], 'hat');
-      b.box('neck', [Math.sin(a) * .175, .325, Math.cos(a) * .175], [.31, .014, .03], '#e0b040', [.45, a, 0, 'YXZ'], 'hat');
-    }
+    eyePatch(b); tricorn(b, '#1d1f24', '#e0b040');
     b.cyl('foreL', [0, -.29, .1], [.025, .2, .025], '#b08a3a', [Math.PI / 2, 0, 0]); b.cyl('foreL', [0, -.29, .2], [.03, .03, .03], '#2a2d34', [Math.PI / 2, 0, 0]);
   };
   SKIN[14] = function (b) {   // park ranger: flat-brimmed ranger hat, badge, radio
@@ -304,7 +277,7 @@
     b.cyl('neck', [0, .25, 0], [.112, .03, .112], '#5a3a1a', null, 'hat');
   };
   SKIN[15] = function (b) {   // astronaut: white suit, gold-visored helmet, life support pack
-    figure(b, { shirt: '#f2f2ee', sleeve: '#f2f2ee', fore: '#f2f2ee', hand: '#e2e2dc', handK: 1.2, pants: '#f2f2ee', shoe: '#d8d8d2', foot: [.14, .1, .27], hair: '#3a2a1a', noPack: true, crownY: .35, front: .175 });
+    figure(b, { mask: true, shirt: '#f2f2ee', sleeve: '#f2f2ee', fore: '#f2f2ee', hand: '#e2e2dc', handK: 1.2, pants: '#f2f2ee', shoe: '#d8d8d2', foot: [.14, .1, .27], hair: '#3a2a1a', noPack: true, crownY: .35, front: .175 });
     b.box('spine', [0, .3, .14], [.22, .14, .06], '#cfd3d8');
     b.box('spine', [-.05, .32, .172], [.04, .03, .01], '#e8452f'); b.box('spine', [.01, .32, .172], [.04, .03, .01], '#2f7fd6'); b.box('spine', [.065, .32, .172], [.03, .03, .01], '#ffd23f');
     b.box('armL', [.06, -.07, 0], [.01, .06, .07], '#2f7fd6'); b.ball('armL', [.066, -.07, 0], [.005, .015, .015], '#f6f6f2');
@@ -313,7 +286,7 @@
     b.box('spine', [0, .27, -.2], [.36, .44, .17], '#e8e8e4', null, 'back');
     b.box('spine', [0, .4, -.29], [.24, .05, .01], '#9aa0aa', null, 'back'); b.box('spine', [0, .2, -.29], [.2, .12, .01], '#cfd3d8', null, 'back');
     b.ball2('neck', [0, .15, 0], [.21, .21, .21], '#f6f6f2', null, 'helm');
-    b.ball2('neck', [0, .14, .075], [.165, .135, .15], '#d8a62e', null, 'helm');
+    b.shape('neck', 'visor', '#d8a62e', 'helm', [.21, .21, .21], [0, .15, 0]);
     b.box('neck', [0, .33, .03], [.08, .03, .14], '#cfd3d8', null, 'helm');
   };
   // ---- Silly ----
@@ -327,8 +300,8 @@
     b.box('shin', [0, -.462, .05], [.13, .022, .27], '#8a5a2a'); b.box('shin', [0, -.4, .11], [.13, .02, .035], '#8a5a2a');
     b.box('spine', [0, .3, .16], [.12, .08, .06], '#2a2d34'); b.cyl('spine', [0, .3, .2], [.03, .03, .03], '#5a6a7a', [Math.PI / 2, 0, 0]);
     for (var s = -1; s <= 1; s += 2) b.box('spine', [s * .085, .41, .14], [.015, .2, .01], '#2a2d34', [0, 0, s * .55]);
-    b.box('neck', [0, .135, .152], [.15, .045, .012], '#1d1f24');
-    b.ball('neck', [0, .095, .155], [.022, .02, .02], '#ff8a7a');
+    shades(b);
+    b.ball('neck', [0, .105, .15], [.024, .022, .022], '#ff8a7a');
     b.cyl('neck', [0, .255, 0], [.16, .1, .16], '#e8d08a', null, 'hat');
     b.cyl('neck', [0, .21, 0], [.25, .012, .25], '#dcc27a', null, 'hat');
     b.cyl('neck', [0, .232, 0], [.163, .03, .163], '#ff5d8f', null, 'hat');
@@ -341,8 +314,7 @@
     b.box('spine', [0, .47, -.2], [.39, .02, .14], '#2a2d34', null, 'back');
     b.cone3('spine', [0, .3, -.267], [.1, .01, .13], '#ffcf5a', [Math.PI / 2, 0, Math.PI], 'back');
     for (var i = 0; i < 3; i++) b.ball('spine', [[-.03, .03, 0][i], [.33, .3, .26][i], -.27], [.018, .018, .008], '#c23a2b', null, 'back');
-    b.hemi('neck', [0, .16, 0], [.158, .12, .158], '#d8302a', null, 'hat');
-    b.box('neck', [0, .17, .15], [.2, .025, .12], '#d8302a', null, 'hat');
+    cap(b, '#d8302a');
     b.cone3('neck', [0, .22, .14], [.04, .01, .04], '#ffcf5a', [Math.PI / 2 - .5, 0, Math.PI], 'hat');
   };
   SKIN[18] = function (b) {   // window washer: overalls, harness, a squeegee and a bucket
@@ -376,7 +348,7 @@
     b.cyl('body', [0, .86, .54], [.016, .46, .016], M, [0, 0, Math.PI / 2]);
   };
   SKIN[20] = function (b) {   // knight: great helm with a plume, armour, a blue tabard
-    figure(b, { shirt: '#9aa3b0', sleeve: '#9aa3b0', fore: '#9aa3b0', hand: '#6a717c', handK: 1.15, pants: '#6a717c', shin: '#9aa3b0', shoe: '#6a717c', hair: '#5a3c28', bag: '#6a4a2a', crownY: .34, front: .132 });
+    figure(b, { mask: true, shirt: '#9aa3b0', sleeve: '#9aa3b0', fore: '#9aa3b0', hand: '#6a717c', handK: 1.15, pants: '#6a717c', shin: '#9aa3b0', shoe: '#6a717c', hair: '#5a3c28', bag: '#6a4a2a', crownY: .34, front: .132 });
     for (var z = -1; z <= 1; z += 2) b.box('spine', [0, .17, .126 * z], [.3, .42, .01], '#2a55c8');
     b.box('spine', [0, .22, .133], [.045, .24, .004], '#ffd23f'); b.box('spine', [0, .27, .133], [.17, .045, .004], '#ffd23f');
     b.ball('arm', [0, .01, 0], [.095, .075, .095], '#b8c0cc');
@@ -390,7 +362,7 @@
     b.cone('neck', [0, .43, -.03], [.05, .16, .05], '#e8452f', null, 'hat'); b.ball('neck', [0, .38, -.03], [.045, .045, .045], '#e8452f', null, 'hat');
   };
   SKIN[21] = function (b) {   // ninja: dark suit, hood with an eye slit, red headband and sash
-    figure(b, { shirt: '#2c2f45', sleeve: '#2c2f45', fore: '#2c2f45', hand: '#2c2f45', pants: '#2c2f45', shoe: '#2c2f45', hair: '#2c2f45', bag: '#3a3f58', eyeTag: 'eyes' });
+    figure(b, { mask: true, shirt: '#2c2f45', sleeve: '#2c2f45', fore: '#2c2f45', hand: '#2c2f45', pants: '#2c2f45', shoe: '#2c2f45', hair: '#2c2f45', bag: '#3a3f58', eyeTag: 'eyes' });
     b.box('spine', [0, .3, .123], [.22, .2, .01], '#363a54', [0, 0, .8]);
     b.cyl('fore', [0, -.15, 0], [.054, .1, .054], '#4a4f6a'); b.cyl('shin', [0, -.28, 0], [.07, .14, .07], '#4a4f6a');
     b.box('hips', [0, .06, 0], [.36, .06, .24], '#e0342f'); b.ball('hips', [.12, .05, .12], [.04, .035, .02], '#e0342f');
@@ -402,7 +374,7 @@
     for (s = -1; s <= 1; s += 2) b.box('neck', [s * .03, .15, -.19], [.03, .13, .01], '#e0342f', [.4, 0, s * .2], 'helm');
   };
   SKIN[22] = function (b) {   // chicken suit: the whole chicken
-    figure(b, { shirt: '#f6f2e6', sleeve: '#f6f2e6', fore: '#f6f2e6', hand: '#f6f2e6', pants: '#f6f2e6', shin: '#f2a03a', shoe: '#f2a03a', foot: [.1, .04, .2], hair: '#f6f2e6', bag: '#e0b850', crownY: .4, front: .19 });
+    figure(b, { mask: true, shirt: '#f6f2e6', sleeve: '#f6f2e6', fore: '#f6f2e6', hand: '#f6f2e6', pants: '#f6f2e6', shin: '#f2a03a', shoe: '#f2a03a', foot: [.1, .04, .2], hair: '#f6f2e6', bag: '#e0b850', crownY: .4, front: .19 });
     b.ball2('spine', [0, .26, .02], [.25, .29, .19], '#f6f2e6');
     b.box('arm', [.035, -.15, -.03], [.03, .28, .17], '#efe8d6', [0, 0, .08]);
     for (var i = 0; i < 3; i++) b.box('arm', [.04, -.27 - i * .02, -.06 + i * .04], [.025, .1, .045], '#e2dac4', [.2, 0, .1]);
@@ -485,11 +457,11 @@
     }
   }
   var SKT = ['#efc6a2', '#c68a5e', '#8d5a3b'];   // skin tones
-  function cap(b, col, brim) { b.hemi('neck', [0, .16, 0], [.162, .12, .162], col, null, 'hat'); b.box('neck', [0, .17, .15], [.2, .022, .13], brim || col, [-.1, 0, 0], 'hat'); b.ball('neck', [0, .28, 0], [.02, .015, .02], brim || col, null, 'hat'); }
+  function cap(b, col, brim) { b.shape('neck', 'cap', col, 'hat'); b.shape('neck', 'peak', brim || col, 'hat'); b.shape('neck', 'button', brim || col, 'hat', null, [0, .305, -.002]); }
   function band(b, col, y) { b.cyl('neck', [0, y || .21, 0], [.166, .04, .166], col); }
   function cuffs(b, col, bone, y, r) { b.cyl(bone, [0, y, 0], [r, .035, r], col); }
-  function shades(b, col) { b.box('neck', [0, .135, .152], [.16, .045, .014], col || '#1d1f24'); for (var s = -1; s <= 1; s += 2) b.box('neck', [s * .12, .14, .09], [.012, .012, .12], col || '#1d1f24'); }
-  function eyePatch(b) { b.box('neck', [.05, .13, .153], [.055, .05, .014], '#111'); b.ring('neck', [0, .15, 0], [.16, .16, .16], '#111', [Math.PI / 2, 0, .35]); }
+  function shades(b, col) { b.shape('neck', 'shades', col || '#1d1f24'); }
+  function eyePatch(b, col) { b.shape('neck', 'patch', col || '#15161a'); b.shape('neck', 'patchband', col || '#15161a'); }
   function tie(b, col, w) { b.box('spine', [0, .29, .124], [w || .045, .3, .008], col); b.box('spine', [0, .45, .126], [.05, .04, .012], col); }
   function suitFront(b, shirt, lap, tieCol) {   // a shirt V, lapels and a tie on the jacket's front
     b.box('spine', [0, .38, .122], [.13, .2, .01], shirt);
@@ -498,16 +470,9 @@
     for (var y = .12; y < .25; y += .08) b.ball('spine', [0, y, .126], [.012, .012, .008], '#1d1f24');
   }
   function coatTails(b, col, len) { b.box('hips', [0, -.04 - (len || .3) / 2 + .08, 0], [.43, len || .3, .27], col); }
-  function tricorn(b, col, trim) {
-    b.cyl('neck', [0, .25, 0], [.15, .1, .15], col, null, 'hat');
-    for (var i = 0; i < 3; i++) {
-      var a = i / 3 * Math.PI * 2 + Math.PI / 3;
-      b.box('neck', [Math.sin(a) * .15, .275, Math.cos(a) * .15], [.31, .11, .025], col, [.45, a, 0, 'YXZ'], 'hat');
-      if (trim) b.box('neck', [Math.sin(a) * .175, .325, Math.cos(a) * .175], [.31, .014, .03], trim, [.45, a, 0, 'YXZ'], 'hat');
-    }
-  }
+  function tricorn(b, col, trim) { b.shape('neck', 'tricorn', col, 'hat'); if (trim) b.shape('neck', 'tricorntrim', trim, 'hat'); }
   function bandana(b, col, dot) {
-    b.hemi('neck', [0, .165, 0], [.164, .125, .164], col, null, 'hat');
+    b.hemi('neck', [0, .17, 0], [.164, .14, .166], col, null, 'hat');
     if (dot) for (var s = -1; s <= 1; s += 2) b.ball('neck', [s * .05, .2, .08], [.014, .014, .014], dot, null, 'hat');
     b.ball('neck', [0, .17, -.16], [.035, .03, .03], col, null, 'hat');
     b.box('neck', [.025, .1, -.16], [.03, .1, .015], col, [0, 0, .3], 'hat'); b.box('neck', [-.025, .1, -.16], [.03, .09, .015], col, [0, 0, -.3], 'hat');
@@ -571,13 +536,12 @@
     b.box('hips', [0, .07, 0], [.36, .06, .236], '#ffffff'); b.cyl('thigh', [0, -.06, 0], [.096, .14, .096], '#e8282b'); b.cyl('thigh', [0, -.13, 0], [.098, .02, .098], '#ffffff');
     boots(b, '#ffffff', .14); cuffs(b, '#ffffff', 'fore', -.2, .056);
     b.box('hips', [0, .13, 0], [.38, .07, .25], '#ffcf3d'); b.cyl('hips', [0, .13, .125], [.06, .015, .06], '#ffe58a', [Math.PI / 2, 0, 0]); b.ball('hips', [0, .13, .135], [.02, .02, .01], '#e8282b');
-    b.hemi('neck', [0, .17, 0], [.172, .15, .175], '#e8282b', null, 'helm'); for (var s = -1; s <= 1; s += 2) b.box('neck', [s * .13, .09, .06], [.05, .1, .1], '#e8282b', [0, s * .4, 0], 'helm');
+    b.hemi('neck', [0, .17, 0], [.172, .15, .175], '#e8282b', null, 'helm'); for (var s = -1; s <= 1; s += 2) b.box('neck', [s * .128, .105, .04], [.045, .15, .13], '#e8282b', [0, s * .2, s * .12], 'helm');
     b.box('neck', [0, .23, .15], [.16, .04, .04], '#e8282b', null, 'helm');
   };
   SKIN[30] = function (b) {   // sprinter
     var sk = SKT[2];
     figure(b, { shirt: '#ff3b5c', sleeve: sk, pants: '#1f3b73', thigh: sk, shin: sk, shoe: '#9be84a', hair: '#1d1410', bag: '#c8203e', skin: sk });
-    b.cyl('thigh', [0, -.04, 0], [.088, .1, .088], '#1f3b73');
     b.box('spine', [0, .29, .124], [.2, .14, .008], '#ffffff'); digits(b, 'spine', '205', .29, .129, .07, '#1d1f24', 1);
     for (var s = -1; s <= 1; s += 2) b.box('spine', [s * .2, .25, 0], [.012, .46, .1], '#ffffff');
   };
@@ -597,12 +561,12 @@
   };
   SKIN[33] = function (b) {   // racing driver
     var O = '#ff6b1a';
-    figure(b, { shirt: O, sleeve: O, fore: O, hand: '#1d1f24', pants: O, shoe: '#1d1f24', hair: '#3a2a1a', bag: '#c94e0e', crownY: .37, front: .13 });
+    figure(b, { mask: true, shirt: O, sleeve: O, fore: O, hand: '#1d1f24', pants: O, shoe: '#1d1f24', hair: '#3a2a1a', bag: '#c94e0e', crownY: .37, front: .13 });
     for (var i = 0; i < 8; i++) for (var r = 0; r < 2; r++) { b.box('spine', [-.175 + i * .05, .07 + r * .04, .121], [.05, .04, .008], (i + r) % 2 ? '#ffffff' : '#1d1f24'); b.box('spine', [-.175 + i * .05, .07 + r * .04, -.121], [.05, .04, .008], (i + r) % 2 ? '#ffffff' : '#1d1f24'); }
     b.box('spine', [-.1, .38, .124], [.09, .06, .008], '#ffffff'); b.cone5('spine', [-.1, .38, .129], [.022, .01, .022], O, [Math.PI / 2, 0, 0]);
     b.box('spine', [.1, .38, .124], [.09, .06, .008], '#1f3b73'); for (var s = -1; s <= 1; s += 2) b.box('thigh', [.08, -.2, 0], [.012, .4, .06], '#1d1f24');
     digits(b, 'spine', '1', .3, -.126, .16, '#ffffff', -1);
-    b.ball2('neck', [0, .15, 0], [.2, .205, .2], '#ffffff', null, 'helm'); b.box('neck', [0, .14, .165], [.22, .09, .07], '#2a3a5a', null, 'helm');
+    b.ball2('neck', [0, .15, 0], [.2, .205, .2], '#ffffff', null, 'helm'); b.shape('neck', 'slot', '#1c2a44', 'helm', [.2, .205, .2], [0, .155, 0]);
     b.box('neck', [0, .3, .02], [.05, .08, .36], O, null, 'helm'); b.cyl('neck', [0, -.06, 0], [.17, .04, .17], '#1d1f24', null, 'helm');
   };
   SKIN[34] = function (b) {   // skateboarder: beanie, hoodie, knee pads, a board on the back
@@ -631,7 +595,7 @@
   };
   SKIN[37] = function (b) {   // team mascot: a fluffy bird with a big head
     var Y = '#ffb21f';
-    figure(b, { shirt: '#2e5ad9', sleeve: Y, fore: Y, hand: Y, handK: 1.35, pants: Y, shoe: '#ff7a1a', foot: [.16, .07, .3], hair: Y, bag: '#2e5ad9', crownY: .45, front: .13 });
+    figure(b, { mask: true, shirt: '#2e5ad9', sleeve: Y, fore: Y, hand: Y, handK: 1.35, pants: Y, shoe: '#ff7a1a', foot: [.16, .07, .3], hair: Y, bag: '#2e5ad9', crownY: .45, front: .13 });
     b.box('spine', [0, .1, 0], [.414, .04, .254], '#ffffff'); b.box('spine', [0, .45, 0], [.414, .04, .254], '#ffffff');
     digits(b, 'spine', '00', .27, -.126, .15, '#ffffff', -1); b.ball('thigh', [0, -.15, 0], [.11, .18, .11], Y);
     b.ball2('neck', [0, .18, 0], [.25, .25, .24], Y, null, 'helm');
@@ -651,7 +615,7 @@
   // ---- Robots ----
   SKIN[39] = function (b) {   // tin robot
     var M = '#aab3bd', D = '#7d8794';
-    figure(b, { shirt: M, sleeve: M, fore: M, hand: D, pants: D, thigh: M, shin: M, shoe: '#6b7480', hair: M, noPack: true, crownY: .32, front: .14 });
+    figure(b, { mask: true, shirt: M, sleeve: M, fore: M, hand: D, pants: D, thigh: M, shin: M, shoe: '#6b7480', hair: M, noPack: true, crownY: .32, front: .14 });
     for (var y = .06; y < .5; y += .14) b.box('spine', [0, y, 0], [.414, .018, .254], D);
     b.box('spine', [0, .27, .13], [.24, .2, .02], D); b.ball('spine', [-.06, .33, .142], [.022, .022, .01], '#e8282b'); b.ball('spine', [0, .33, .142], [.022, .022, .01], '#ffd23f'); b.ball('spine', [.06, .33, .142], [.022, .022, .01], '#46d37a');
     b.cyl('spine', [.04, .23, .142], [.045, .01, .045], '#f6f6f2', [Math.PI / 2, 0, 0]); b.box('spine', [-.07, .22, .142], [.06, .02, .006], '#2ec5ff');
@@ -664,11 +628,11 @@
   };
   SKIN[40] = function (b) {   // sleek android
     var W = '#f4f7fb', C = '#2ec5ff';
-    figure(b, { shirt: W, sleeve: W, fore: W, hand: '#e6ecf3', pants: W, shoe: '#c9d3df', hair: W, bag: '#c9d3df', crownY: .31, front: .13 });
+    figure(b, { mask: true, shirt: W, sleeve: W, fore: W, hand: '#e6ecf3', pants: W, shoe: '#c9d3df', hair: W, bag: '#c9d3df', crownY: .31, front: .13 });
     for (var s = -1; s <= 1; s += 2) { b.box('spine', [s * .09, .25, .122], [.012, .4, .006], C); b.box('spine', [s * .2, .25, 0], [.006, .4, .14], C); b.box('thigh', [.079, -.2, 0], [.006, .34, .04], C); }
     b.cyl('spine', [0, .36, .123], [.04, .008, .04], C, [Math.PI / 2, 0, 0]); b.box('spine', [0, .12, .122], [.2, .012, .006], C);
-    b.ball2('neck', [0, .15, 0], [.165, .175, .165], W, null, 'helm'); b.box('neck', [0, .14, .12], [.22, .075, .07], '#1b2333', null, 'helm'); b.box('neck', [0, .14, .156], [.16, .012, .006], C, null, 'helm');
-    for (s = -1; s <= 1; s += 2) { b.cyl('neck', [s * .16, .15, 0], [.06, .03, .06], '#e6ecf3', [0, 0, Math.PI / 2], 'helm'); b.cyl('neck', [s * .17, .15, 0], [.04, .03, .04], C, [0, 0, Math.PI / 2], 'helm'); }
+    b.ball2('neck', [0, .15, 0], [.165, .175, .165], W, null, 'helm'); b.shape('neck', 'slot', '#1b2333', 'helm', [.165, .175, .165], [0, .15, 0]);
+    for (s = -1; s <= 1; s += 2) { b.ball('neck', [s * .055, .145, .16], [.03, .012, .012], '!#5fdcff', [0, s * .35, 0], 'helm'); b.cyl('neck', [s * .16, .15, 0], [.06, .03, .06], '#e6ecf3', [0, 0, Math.PI / 2], 'helm'); b.cyl('neck', [s * .17, .15, 0], [.04, .03, .04], C, [0, 0, Math.PI / 2], 'helm'); }
   };
   SKIN[41] = function (b) {   // mech pilot
     var S = '#3b4a6b', Y = '#ffd23f';
@@ -701,14 +665,14 @@
     b.box('spine', [0, .3, .122], [.1, .34, .012], '#e8fff9');
     for (var i = 0; i < 7; i++) b.box('hips', [-.18 + i * .06, -.12 - (i % 3) * .05, .1], [.055, .2 + (i % 3) * .1, .07], T);
     for (i = 0; i < 7; i++) b.box('hips', [-.18 + i * .06, -.12 - ((i + 1) % 3) * .05, -.1], [.055, .2 + ((i + 1) % 3) * .1, .07], T);
-    tricorn(b, '#8fd9c8'); b.box('neck', [.05, .13, .153], [.055, .05, .014], '#2f5d58'); b.ring('neck', [0, .15, 0], [.16, .16, .16], '#2f5d58', [Math.PI / 2, 0, .35]);
+    tricorn(b, '#8fd9c8'); eyePatch(b, '#2f5d58');
   };
   // ---- Mobsters and suits ----
   SKIN[45] = function (b) {   // 1920s pinstripe suit
     var N = '#2b3550';
-    figure(b, { shirt: N, sleeve: N, fore: N, pants: N, shoe: '#f7f5ee', hair: '#1d1410', bag: '#1d2438' });
+    figure(b, { shirt: N, sleeve: N, fore: N, pants: N, shoe: '#1d1f24', hair: '#1d1410', bag: '#1d2438' });
     sevenStripes(b, '#7f8aa8', 7, .121); sevenStripes(b, '#7f8aa8', 7, -.121); suitFront(b, '#ffffff', '#232b42', '#e8282b');
-    b.box('spine', [.12, .4, .126], [.05, .03, .008], '#ffffff'); b.box('shin', [0, -.43, .14], [.12, .07, .07], '#1d1f24');
+    b.box('spine', [.12, .4, .126], [.05, .03, .008], '#ffffff'); b.cyl('shin', [0, -.386, .004], [.068, .06, .074], '#f7f5ee'); for (var y = -1; y <= 1; y++) b.ball('shin', [.066, -.386 + y * .017, .02], [.006, .006, .006], '#1d1f24');
     fedora(b, '#4a5163', '#1d1f24');
   };
   SKIN[46] = function (b) {   // the boss: long coat, fur collar, fur hat
@@ -757,10 +721,10 @@
   SKIN[52] = function (b) {   // wizard: starry robe, pointy hat, long beard
     var P = '#6a3cc8', G = '#ffd23f';
     figure(b, { shirt: P, sleeve: P, fore: P, pants: P, thigh: P, shin: P, shoe: '#3b2a7a', hair: '#e8e4dc', bag: '#4a2a98' });
-    b.frust('hips', [0, -.25, 0], [.25, .5, .19], P, null, null, [.82, 1.12]); b.cyl('hips', [0, -.49, 0], [.282, .03, .215], G);
+    b.frust('hips', [0, -.25, 0], [.25, .5, .19], P, null, null, [.82, 1.12]); b.cyl('hips', [0, -.488, 0], [.287, .03, .22], G);
     [[.1, .1, 1], [-.09, .32, 1], [.06, .4, -1], [-.12, .15, -1], [.14, .36, 1]].forEach(function (f) { b.cone5('spine', [f[0], f[1], .124 * f[2]], [.022, .01, .022], G, [Math.PI / 2 * f[2], 0, 0]); });
     b.box('hips', [0, .07, 0], [.36, .04, .236], G); b.cyl('fore', [0, -.2, 0], [.075, .08, .075], P);
-    b.cone('neck', [0, .06, .14], [.09, .16, .04], '#f6f2ea', [Math.PI, 0, 0]); b.ball('neck', [0, .09, .13], [.1, .05, .04], '#f6f2ea');
+    b.cone('neck', [0, -.03, .125], [.085, .2, .045], '#f6f2ea', [Math.PI, 0, 0]); b.ball('neck', [0, .055, .115], [.098, .048, .048], '#f6f2ea'); for (var m = -1; m <= 1; m += 2) b.ball('neck', [m * .032, .085, .148], [.04, .014, .016], '#fffdf8', [0, 0, -m * .3]);
     b.cyl('neck', [0, .235, 0], [.26, .015, .26], P, null, 'hat'); b.frust('neck', [0, .33, 0], [.15, .18, .15], P, null, 'hat', [.62, 1]);
     b.cone('neck', [0, .5, -.04], [.095, .2, .095], P, [-.35, 0, 0], 'hat'); b.cyl('neck', [0, .26, 0], [.153, .04, .153], G, null, 'hat'); b.ball('neck', [0, .6, -.09], [.02, .02, .02], G, null, 'hat');
   };
@@ -834,42 +798,8 @@
 
   // ---------------- Init: everything below needs the page ----------------
   function init(X) {
-    var THREE = X.THREE, GEO = X.GEO;
-    var geos = {
-      box: GEO.box, sph: GEO.sph, sph2: GEO.sph2, cyl8: X.cylG(8), cyl: X.cylG(12),
-      cone: new THREE.ConeGeometry(1, 1, 12), cone4: new THREE.ConeGeometry(1, 1, 4), cone3: new THREE.ConeGeometry(1, 1, 3), cone5: new THREE.ConeGeometry(1, 1, 5),
-      hemi: new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), tor: new THREE.TorusGeometry(1, .28, 6, 18), ring: new THREE.TorusGeometry(1, .1, 5, 22),
-      oct: new THREE.OctahedronGeometry(1, 0)
-    };
-    var frusts = {};
-    function frustG(t, bt) { var k = t + '_' + bt; return frusts[k] || (frusts[k] = new THREE.CylinderGeometry(t, bt, 1, 16, 1)); }
-    // one shared material for every dressed figure (vertex colours), one for glowing bits, one for the helmet glass
-    var MAT = new THREE.MeshLambertMaterial({ vertexColors: true });
-    var GLOW = new THREE.MeshBasicMaterial({ vertexColors: true });
-    var GLASS = new THREE.MeshPhongMaterial({ color: 0xcfeaff, transparent: true, opacity: .26, shininess: 90, specular: 0xffffff, depthWrite: false });
-
-    function Builder() {
-      var P = [];
-      function add(geo) { return function (bone, p, s, col, r, tag, extra) { P.push({ bone: bone, geo: geo, p: p, s: s, col: col, r: r || null, tag: tag || '', extra: extra }); }; }
-      var b = { P: P };
-      ['box', 'cyl', 'cyl8', 'cone', 'cone3', 'cone4', 'cone5', 'hemi', 'tor', 'ring', 'oct'].forEach(function (g) { b[g] = add(g); });
-      b.ball = add('sph'); b.ball2 = add('sph2'); b.frust = add('frust');
-      return b;
-    }
-    var SIDE = { arm: ['aL', 'aR'], fore: ['eL', 'eR'], thigh: ['lL', 'lR'], shin: ['kL', 'kR'] };
-    var ONE = { armL: 'aL', armR: 'aR', foreL: 'eL', foreR: 'eR', thighL: 'lL', thighR: 'lR', shinL: 'kL', shinR: 'kR', hips: 'hips', spine: 'spine', neck: 'neck', body: 'body' };
-    var _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _n = new THREE.Matrix3(), _c = new THREE.Color(), _w = new THREE.Vector3();
-    function put(B, geo, x, y, z, s, r, mir, col) {
-      if (r) _e.set(r[0], mir ? -r[1] : r[1], mir ? -r[2] : r[2], r[3] || 'XYZ'); else _e.set(0, 0, 0, 'XYZ');
-      _q.setFromEuler(_e); _m.compose(_v.set(x, y, z), _q, _s.set(s[0], s[1], s[2])); _n.getNormalMatrix(_m); _c.set(col);
-      var P = geo.attributes.position, N = geo.attributes.normal, I = geo.index, o = B.p.length / 3, i;
-      for (i = 0; i < P.count; i++) {
-        _w.fromBufferAttribute(P, i).applyMatrix4(_m); B.p.push(_w.x, _w.y, _w.z);
-        _w.fromBufferAttribute(N, i).applyMatrix3(_n).normalize(); B.n.push(_w.x, _w.y, _w.z);
-        B.c.push(_c.r, _c.g, _c.b);
-      }
-      if (I) for (i = 0; i < I.count; i++) B.i.push(I.getX(i) + o); else for (i = 0; i < P.count; i++) B.i.push(o + i);
-    }
+    var THREE = X.THREE, CLIMB = X.CLIMB, _c = new THREE.Color();
+    function Builder() { var b = CLIMB.Builder(); b.figure = function (k) { CLIMB.figure(b, k); }; b.plain = function (c) { CLIMB.plain(b, c); }; return b; }
     // build the meshes' geometries for a look (cached: the same look always gives the same shapes)
     var cache = new Map();
     function partsFor(L, color) {
@@ -880,27 +810,9 @@
       var k = b.k || {};
       if (L.p && PACK[L.p]) PACK[L.p](b, k);
       if (L.r && REWARD[L.r]) REWARD[L.r](b, k);
-      var out = {}, bare = L.r === 2 || L.r === 3 || !b.P.some(function (p) { return p.tag === 'hat'; });
-      b.P.forEach(function (p) {
-        var t = p.tag;
-        if ((t === 'hat' && (L.r === 2 || L.r === 3)) || (t === 'hair' && !bare) || (t === 'helm' && L.r === 2) || (t === 'back' && L.p)) return;
-        var kind = p.col.charAt(0) === '!' ? 'glow' : p.col.charAt(0) === '~' ? 'glass' : 'lam', col = kind === 'lam' ? p.col : p.col.slice(1);
-        var geo = p.geo === 'frust' ? frustG(p.extra[0], p.extra[1]) : geos[p.geo];
-        var bones = SIDE[p.bone] ? [[SIDE[p.bone][0], false], [SIDE[p.bone][1], true]] : [[ONE[p.bone], false]];
-        bones.forEach(function (bm) {
-          var bone = bm[0], mir = bm[1];
-          var B = (out[bone] || (out[bone] = {}))[kind] || (out[bone][kind] = { p: [], n: [], c: [], i: [] });
-          put(B, geo, mir ? -p.p[0] : p.p[0], p.p[1], p.p[2], p.s, p.r, mir, col);
-        });
-      });
-      var res = {};
-      Object.keys(out).forEach(function (bone) {
-        res[bone] = {};
-        Object.keys(out[bone]).forEach(function (kind) {
-          var B = out[bone][kind], g = new THREE.BufferGeometry();
-          g.setAttribute('position', new THREE.Float32BufferAttribute(B.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(B.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(B.c, 3));
-          g.setIndex(B.i); g.computeBoundingSphere(); res[bone][kind] = g;
-        });
+      var bare = L.r === 2 || L.r === 3 || !b.P.some(function (p) { return p.tag === 'hat'; });
+      var res = CLIMB.build(b, function (t) {
+        return !((t === 'hat' && (L.r === 2 || L.r === 3)) || (t === 'hair' && !bare) || (t === 'low' && bare) || (t === 'face' && k.mask && L.r !== 2) || (t === 'helm' && L.r === 2) || (t === 'back' && L.p));
       });
       cache.set(key, res);
       return res;
@@ -918,7 +830,7 @@
       var parts = partsFor(L, A.color), meshes = [];
       Object.keys(parts).forEach(function (bone) {
         Object.keys(parts[bone]).forEach(function (kind) {
-          var m = new THREE.Mesh(parts[bone][kind], kind === 'glow' ? GLOW : kind === 'glass' ? GLASS : MAT);
+          var m = new THREE.Mesh(parts[bone][kind], CLIMB.MAT[kind]);
           if (kind === 'glass') m.renderOrder = 4;
           A[bone].add(m); meshes.push(m);
         });
@@ -927,7 +839,13 @@
     }
 
     // ---------------- My look ----------------
-    var access = false, mine = clean(X.store.get('gear', null), X.best.h), lvl = earned(X.best.h);
+    // reach(): the height the rewards are checked against here (every reward for a captain); lvl stays the real one, for
+    // the "New in your Gear" line when a height is really reached.
+    function reach() { return capt() ? Infinity : X.best.h; }
+    var SHOP = { s: 'skin', p: 'pack', x: 'scream', t: 'trail' };   // these slots' names in ../cosmetics.js (a height reward is earned, never won)
+    function can(k, n) { return !SHOP[k] || !window.GameShop || window.GameShop.has(SHOP[k], n); }   // while the shop is open, only what this player has won (../gameshop.js)
+    function load() { var L = clean(X.store.get('gear', null), reach()); KEYS.forEach(function (k) { if (!can(k, L[k])) L[k] = 0; }); return L; }
+    var access = false, mine = load(), lvl = earned(X.best.h);
     function myLook() { return access ? mine : null; }
     function apply() { dress(X.myAv, access ? mine : null); if (X.changed) X.changed(); }
     function save() { X.store.set('gear', { s: mine.s, p: mine.p, r: mine.r, x: mine.x, t: mine.t }); }
@@ -1065,7 +983,7 @@
       if (ui) return;
       var st = el('style'); st.id = 'gearCss'; st.textContent = CSS; document.head.appendChild(st);
       var sec = el('section'); sec.id = 'gear'; sec.hidden = true; sec.setAttribute('aria-label', 'Gear');
-      sec.setAttribute('aria-label', TX('Gear')); sec.innerHTML = '<div class="ghint">Drag to turn</div><div class="gp card" role="dialog" aria-label="Gear"><div class="gh"><h2>Gear</h2><span class="gcap">Captains only</span></div><div class="seg gtabs" role="tablist"></div><div class="gscroll"></div><p class="gdesc"></p><div class="gfoot"><button class="btn go" type="button" data-done>Done</button></div></div>';
+      sec.setAttribute('aria-label', TX('Gear')); sec.innerHTML = '<div class="ghint">Drag to turn</div><div class="gp card" role="dialog" aria-label="Gear"><div class="gh"><h2>Gear</h2><span class="gcap gs-cap">Captains only</span></div><div class="seg gtabs" role="tablist"></div><div class="gscroll"></div><p class="gdesc"></p><div class="gfoot"><button class="btn go" type="button" data-done>Done</button></div></div>';
       X.$('app').appendChild(sec);
       var tabs = sec.querySelector('.gtabs');
       TABS.forEach(function (t) { var b = el('button', '', t[1]); b.type = 'button'; b.dataset.tab = t[0]; b.setAttribute('role', 'tab'); tabs.appendChild(b); });
@@ -1075,7 +993,7 @@
       ui.scroll.onclick = function (e) {
         var b = e.target.closest && e.target.closest('.gt'); if (!b) return;
         var k = b.dataset.k, n = +b.dataset.n;
-        if (k === 'r' && n > earned(X.best.h)) { showDesc('reward', n); X.sfx('bonk'); return; }
+        if (k === 'r' && n > earned(reach())) { showDesc('reward', n); X.sfx('bonk'); return; }
         mine[k] = n; save(); apply(); render(); X.sfx('ui');
         if (k === 'x' || k === 't') { demo.until = performance.now() / 1000 + 2.2; demo.t = mine.t; if (k === 'x' && n) { X.initAudio(); scream(n, .5); } }
       };
@@ -1100,11 +1018,12 @@
     }
     function showDesc(k, n) {
       var txt = DESC[k][n], nm = NAMES[k][n];
-      if (k === 'reward' && n) { var need = REWARD_AT[n], h = Math.floor(X.best.h); txt = TX(txt) + ' ' + (n > earned(X.best.h) ? TX('Reach {a} m ({w}) to earn it. Your best: {b} m.', { a: NUM(need), w: TX(REWARD_WHERE[n]), b: NUM(h) }) : TX('Earned.')); } else txt = TX(txt);
+      if (k === 'reward' && n) { var need = REWARD_AT[n], h = Math.floor(X.best.h); txt = TX(txt) + ' ' + (n > earned(X.best.h) ? (capt() ? TX('Yours as a captain. Players earn it at {a} m.', { a: NUM(need) }) : TX('Reach {a} m ({w}) to earn it. Your best: {b} m.', { a: NUM(need), w: TX(REWARD_WHERE[n]), b: NUM(h) })) : TX('Earned.')); } else txt = TX(txt);
       ui.desc.innerHTML = '<b>' + esc(TX(nm)) + '.</b> ' + esc(txt);
     }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function tile(k, n, label, lock) {
+      if (!can(k, n)) return document.createDocumentFragment();
       var b = el('button', 'gt' + (lock ? ' lock' : '')); b.type = 'button'; b.dataset.k = k; b.dataset.n = n; b.setAttribute('aria-pressed', String(mine[k] === n));
       var c = thumb(k, n); b.appendChild(c); b.appendChild(document.createTextNode(label));
       if (lock) b.appendChild(el('span', 'lk', lock));
@@ -1115,12 +1034,13 @@
       Array.prototype.forEach.call(ui.sec.querySelectorAll('.gtabs button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.tab === ui.tab)); b.setAttribute('aria-selected', String(b.dataset.tab === ui.tab)); });
       var S = ui.scroll; S.textContent = '';
       var grid = function (label) { if (label) S.appendChild(el('div', 'glab', label)); var g = el('div', 'ggrid'); S.appendChild(g); return g; };
-      var g, i, lv = earned(X.best.h);
+      var g, i, lv = earned(reach());
       if (ui.tab === 'skin') {
         g = grid('Classic'); g.appendChild(tile('s', 0, NAMES.skin[0]));
         g = grid('Adventurers'); for (i = 1; i <= ADVENTURERS; i++) g.appendChild(tile('s', i, NAMES.skin[i]));
         g = grid('Silly'); for (i = ADVENTURERS + 1; i <= 22; i++) g.appendChild(tile('s', i, NAMES.skin[i]));
         GROUPS2.forEach(function (G2) { g = grid(G2[0]); for (i = G2[1]; i <= Math.min(G2[2], MAX.s); i++) g.appendChild(tile('s', i, NAMES.skin[i])); });
+        Array.prototype.forEach.call(S.querySelectorAll('.ggrid'), function (e) { if (!e.firstChild) { S.removeChild(e.previousSibling); S.removeChild(e); } });   // a group with nothing in it (see can)
         showDesc('skin', mine.s);
       } else if (ui.tab === 'pack') {
         g = grid(''); for (i = 0; i <= MAX.p; i++) g.appendChild(tile('p', i, NAMES.pack[i]));
@@ -1163,7 +1083,7 @@
       var R = X.renderer;
       if (!TS) {
         TS = new THREE.Scene(); TS.background = new THREE.Color('#1c2748');
-        TS.add(new THREE.HemisphereLight(0xdcecff, 0x7d7468, .8)); var d = new THREE.DirectionalLight(0xfff2d8, 1); d.position.set(.6, 1, .9); TS.add(d);
+        TS.add(new THREE.HemisphereLight(0xe6f0ff, 0xa89e90, 1.05)); var d = new THREE.DirectionalLight(0xfff2d8, 1.25); d.position.set(.6, 1, .9); TS.add(d);
         var d2 = new THREE.DirectionalLight(0xbfd8ff, .35); d2.position.set(-.8, .4, -.9); TS.add(d2);
         TC = new THREE.PerspectiveCamera(30, 1, .05, 30); MAN = X.makeAvatar(X.myColor()); TS.add(MAN.root);
         X.poseIdle(MAN);
@@ -1220,11 +1140,14 @@
       A.root.visible = true;
     }
 
+    // The owner perks switch (captains.js perks('updraft')): a reward worn only as a captain comes off when it's switched
+    // off and back on when it's switched on again (the saved choice isn't changed).
+    try { var C = window.BackRoomCaptains; if (C && C.onPerks) C.onPerks(function (g) { if (g !== 'updraft' || !access) return; mine = load(); apply(); if (ui && !ui.sec.hidden) render(); }); } catch (e) {}
     function setAccess(on) {
       on = !!on;
-      if (on === access) { if (on) addButtons(); return; }
+      if (on === access) { if (on) { var was = code(mine); mine = load(); addButtons(); if (code(mine) !== was) apply(); if (ui && !ui.sec.hidden) render(); } return; }
       access = on;
-      if (on) { mine = clean(X.store.get('gear', null), X.best.h); lvl = earned(X.best.h); addButtons(); }
+      if (on) { mine = load(); lvl = earned(X.best.h); addButtons(); }
       else removeUI();
       apply();
     }
@@ -1234,7 +1157,7 @@
       get look() { return myLook(); }, get isOpen() { return !!(ui && !ui.sec.hidden); },
       // tests (automated browsers): every item by slot and number, the screen, a look by hand
       NAMES: NAMES, REWARD_AT: REWARD_AT, earned: earned, clean: clean, codeOf: code, partsFor: partsFor, scream: scream,
-      set: function (L) { mine = clean(L, X.best.h); save(); apply(); if (ui && !ui.sec.hidden) render(); },
+      set: function (L) { mine = clean(L, reach()); save(); apply(); if (ui && !ui.sec.hidden) render(); },
       demo: function (t) { demo.until = performance.now() / 1000 + 2.2; demo.t = t; },
       _trails: function () { var n = 0; states.forEach(function (S) { if (S.mesh && S.mesh.visible) n++; }); return n; }, get _screams() { return screams; }
     };

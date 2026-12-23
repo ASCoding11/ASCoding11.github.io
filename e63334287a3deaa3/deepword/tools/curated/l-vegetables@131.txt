@@ -206,5 +206,649 @@ green banana
 hop shoots
 broccoli sprouts
 wheatgrass
+# ---- batch 18: more green vegetables the list has
+green zebra tomato
+scarlet runner beans
+sword bean
+indian flat beans
+eight ball zucchini
+costata romanesco zucchini
+tatume squash
+chilacayote
+trombetta squash
+japanese cucumber
+chinese cucumber
+west indian gherkin
+suyo long cucumber
+lovage
+borage
+sea rocket
+scurvy grass
+garlic mustard
+hairy bittercress
+curly dock
+wild mustard greens
+shepherd's purse
+salad burnet
+milkweed pods
+fireweed shoots
+sochan
+bladder campion
+tree collards
+walking stick kale
+siberian kale
+perpetual kale
+ethiopian kale
+senposai
+wasabi greens
+mustard spinach
+zenmai
+tara no me
+junsai
+mitsuba
+okahijiki
+nalmul greens
+bom dong
+chamnamul
+gondre
+sweet leaf
+cha om
+pea eggplant
+ponnanganni
+agathi keerai
+pirandai
+vallarai
+avarakkai
+garden egg leaves
+scent leaf
+utazi
+oha leaves
+afang
+uziza leaves
+soko
+ebolo
+spider plant
+black nightshade
+cowpea leaves
+okra leaves
+morogo
+chepil
+quelites
+papalo
+romeritos
+quinoa leaves
+huacatay
+chayote leaves
+taiwanese lettuce
+water lily stems
+snow vegetable
+wolfberry leaves
+indian aster
+fish mint
+bitter gourd leaves
+daylily shoots
+gutweed
+caraflex cabbage
+drumhead cabbage
+late flat dutch cabbage
+joi choi
+speckled lettuce
+deer tongue lettuce
+tom thumb lettuce
+baby leaf salad
+sugarloaf chicory
+grumolo chicory
+chicory greens
+# (merged into celery leaf)
+baby fennel
+wild fennel
+clemson spineless okra
+green kohlrabi
+kohlrabi greens
+nasturtium leaves
+hosta shoots
+perpetual spinach
+strawberry spinach
+saltbush
+karkalla
+sea blite
+sea fennel
+sea arrowgrass
+oyster leaf
+broccoli leaves
+cauliflower leaves
+chickpea leaves
+tokyo bekana
+chinese savoy
+michihili cabbage
+yam leaves
+brooklime
+asparagus pea
+big jim pepper
+sivri biber
+gochu
+puha
+wood sorrel
+ground elder
+sea aster
+gongura
+water mimosa
+chipilin
+huauzontle
+sunflower sprouts
+# (merged into sea grape)
+fuki
+green mango
+green jackfruit
+ash gourd
+winter melon
+cardoon
+purple sprouting broccoli
+radish sprouts
+water bamboo
+lemongrass
+wax beans
+mung beans
+split peas
+capers
+caper berries
+olive
+kelp
+amaranth
+alfalfa
+acorn squash
+kabocha
+buttercup squash
+tromboncino
+painted serpent cucumber
+chilaca pepper
+sport pepper
+loroco
+clover sprouts
+mustard sprouts
+fenugreek sprouts
+onion sprouts
+lentil sprouts
+umibudo
+fava pods
+pigeon pea pods
+garlic flowers
+chinese leek flowers
+wakegi
+babington leek
+lollo bianco
+pattypan squash
+hearts of palm
+bracken fern
+udo
+zha cai
+ker sangri
+chakramuni
+mochai
+pacaya
+tarwi
+achojcha
+winged kelp
+sea spaghetti
+january king cabbage
+merlot lettuce
+white okra
+habanada
+holy mole pepper
+zephyr squash
+banana stem
+soybeans
+pimiento de gernika
+birds eye chili
+Sugar snap peas
+Mangetout
+Petit pois
+Little Marvel peas
+Kelvedon Wonder peas
+Hurst Green Shaft peas
+Onward peas
+Alderman peas|tall telephone peas
+Lincoln peas
+Green Arrow peas
+Wando peas
+Thomas Laxton peas
+Meteor peas
+Feltham First peas
+Douce Provence peas
+Oregon Sugar Pod peas
+Mammoth Melting Sugar peas
+Sugar Ann peas
+Cascadia peas
+Sugar Daddy peas
+Super Sugar Snap peas
+Dwarf Grey Sugar peas
+String beans
+Blue Lake beans|blue lake green beans
+Kentucky Wonder beans|kentucky wonder
+Provider beans
+Contender beans
+Tendergreen beans
+Jade beans
+Derby beans
+Maxibel beans
+Fortex beans
+Rattlesnake beans
+Cobra beans
+Scarlet Emperor runner beans
+Painted Lady runner beans
+White Lady runner beans
+Enorma runner beans
+Polestar runner beans
+Kenyan beans|fine beans
+Bobby beans
+Stringless beans
+Tenderette beans
+Top Crop beans
+Strike beans
+Green lima beans|baby limas
+Fordhook lima beans
+Green soybeans
+Green chickpeas|fresh chickpeas|hara chana
+Green fava beans
+Aquadulce broad beans
+The Sutton broad beans
+Green lentils
+Green gram
+Moth bean pods
+Lablab pods
+Green cowpeas|long cowpea pods
+Sem phali
+Papdi beans|valor papdi
+Tindly
+Karela
+Chichinda
+Ivy gourd leaves
+Wax gourd
+Green zucchini|courgette verte
+Black Beauty zucchini
+Dark green zucchini
+Raven zucchini
+Dunja zucchini
+Defender courgette
+Cocozelle zucchini|cocozelle
+Grey zucchini|mexican grey squash|calabacita
+Lebanese zucchini|white bush marrow
+Baby zucchini|baby courgettes
+Zucchini leaves
+Green pattypan
+Bennings Green Tint squash
+Green acorn squash
+Table Queen squash
+Green kabocha
+Green hubbard squash
+Marketmore cucumber|marketmore
+Straight Eight cucumber
+Boston Pickling cucumber
+National Pickling cucumber
+Diva cucumber
+Telegraph cucumber
+Burpless cucumber
+Tasty Green cucumber
+Sweet Success cucumber
+Spacemaster cucumber
+Bush Champion cucumber
+Muncher cucumber
+Beit Alpha cucumber|beit alpha
+Socrates cucumber
+Tyria cucumber
+Corinto cucumber
+Poinsett cucumber
+Ashley cucumber
+Slicing cucumber
+Hothouse cucumber|greenhouse cucumber
+Dill pickle cucumber
+Korean cucumber|dadagi oi
+Indian cucumber|kakdi
+Thai cucumber
+Crystal Apple cucumber
+Calabrese broccoli
+Green Magic broccoli
+Belstar broccoli
+Waltham 29 broccoli|waltham broccoli
+De Cicco broccoli|di cicco
+Packman broccoli
+Marathon broccoli
+Arcadia broccoli
+Green Goliath broccoli
+Destiny broccoli
+Aspabroc
+Chinese broccoli leaves
+Broccoli raab leaves
+Spigariello|spigarello|broccolo spigariello
+Piracicaba broccoli
+Romanesco broccoli leaves
+Green cabbage
+Savoy King cabbage
+Golden Acre cabbage
+Copenhagen Market cabbage
+Early Jersey Wakefield cabbage|jersey wakefield
+Brunswick cabbage
+Danish Ballhead cabbage
+Stonehead cabbage
+Greyhound cabbage
+Durham Early cabbage
+Primo cabbage
+Tundra cabbage
+Vertus savoy
+Ormskirk savoy
+Filderkraut|filder cabbage
+Flat cabbage|taiwanese cabbage
+Winter cabbage
+Summer cabbage
+Jersey cabbage
+Cabbage leaves
+Collards
+Georgia Southern collards
+Vates collards
+Champion collards
+Morris Heading collards
+Couve manteiga
+Winterbor kale
+Dwarf Blue Curled kale|vates kale
+Dwarf Green Curled kale
+Pentland Brig kale
+Thousand Head kale
+Hungry Gap kale
+Starbor kale
+Darkibor kale
+Premier kale
+White Russian kale
+Baby kale
+Sea kale shoots
+Jersey kale
+Long Island Improved Brussels sprouts
+Jade Cross Brussels sprouts
+Baby spinach
+Savoy spinach
+Flat leaf spinach
+Bloomsdale spinach|bloomsdale
+Tyee spinach
+Giant Noble spinach
+Matador spinach
+Medania spinach
+Space spinach
+Winter Giant spinach
+Viroflay spinach
+Okinawan spinach
+Longevity spinach
+Egyptian spinach
+Surinam spinach
+Brazilian spinach|sissoo spinach
+Water spinach leaves
+Saag
+Sarson
+Poi saag
+Kulfa
+Curry leaves
+Makrut lime leaves|lime leaves
+Grape leaves|vine leaves
+Shiso|green shiso
+Bitter melon leaves
+Squash leaves
+Pepper leaves|dahon ng sili
+Chili leaves
+Sayote tops
+Pechay
+Kulitis
+Pako|vegetable fern
+Malabar nightshade
+Fordhook Giant chard
+Lucullus chard
+Perpetual chard
+Rainbow chard leaves
+Erbette
+Rocket
+Baby arugula
+Sylvetta
+Romaine hearts
+Parris Island cos|parris island romaine
+Little Caesar lettuce
+Winter Density lettuce
+Lobjoits Green cos
+Buttercrunch lettuce|buttercrunch
+Black Seeded Simpson lettuce
+Salad Bowl lettuce|green salad bowl
+Grand Rapids lettuce
+Green Ice lettuce
+Tango lettuce
+Nevada lettuce
+Muir lettuce
+Great Lakes lettuce
+Webbs Wonderful lettuce
+Saladin lettuce
+All the Year Round lettuce
+Arctic King lettuce
+Marvel of Four Seasons lettuce|merveille des quatre saisons
+Crisphead lettuce
+Green oak leaf lettuce
+Green romaine
+Green butter lettuce
+Hydroponic lettuce|living lettuce
+Sweet gem lettuce
+Lettuce hearts
+Baby greens
+Field greens
+Broad leaf endive
+Green chicory
+Dandelion
+Italian dandelion
+Belgian endive leaves
+Curly cress
+Pepper cress
+Persian cress
+Water pepper
+Watercress sprouts
+Green Wave mustard
+Southern Giant Curled mustard
+Florida Broadleaf mustard
+Green in Snow mustard|xue li hong
+Golden Frills mustard
+Wrapped heart mustard|dai gai choy
+Takana
+Karashina
+Sawi
+Dwarf bok choy
+Bok choy sum
+Yu choy sum
+Choy sum flowers
+Kai lan miew|baby gai lan
+AA choy|a choy|taiwanese a choy
+Chinese leaves
+Ung choi
+Gau choy
+Yam greens
+Pumpkin greens|ugu|fluted pumpkin leaves
+Kontomire
+Ndole leaves
+Matembele
+Mchicha
+Terere
+Kunde leaves
+Sombe|pondu|saka saka
+Muriwo
+Covo
+Chomolia
+Imifino
+Hakusai
+Mizuna greens
+Nanohana
+Komatsuna greens
+Mitsuba leaves
+Seri
+Nozawana
+Hiroshimana
+Buchu
+Kkaetnip
+Sigeumchi
+Dallae
+Dolnamul
+Baechu
+Gat|korean mustard greens
+Putgochu
+Cheongyang chili|cheongyang pepper
+Oi
+Rau muong
+Rau ram|vietnamese coriander|laksa leaf
+Rau ma
+Ngo gai|culantro|sawtooth coriander|recao
+Thai basil
+Holy basil|tulsi
+Lemon basil
+Genovese basil
+Sweet basil
+Flat leaf parsley|italian parsley
+Curly parsley
+Chervil
+Lovage leaves
+Celery leaves|leaf celery|cutting celery
+Celery hearts
+Pascal celery|green celery
+Tall Utah celery
+Epazote
+Hoja santa
+Verdolagas
+Quelite cenizo
+Chaya leaves
+Green chile|hatch green chile|new mexico green chile
+Thai green chili
+Green jalapeno
+Green habanero
+Green finger chili
+Turkish green pepper|carliston pepper
+Long green pepper
+Korean green pepper
+Guindilla|piparra
+Green cayenne
+Green tabasco
+Green tomatillo
+Green beefsteak tomato
+Aunt Rubys German Green tomato|aunt ruby's german green
+Green Giant tomato
+Green Grape tomato
+Cherokee Green tomato
+Lime Green Salad tomato
+Emerald Evergreen tomato|evergreen tomato
+Green eggplant|thai green eggplant
+Louisiana Long Green eggplant
+Thai eggplant
+Green apple eggplant|lao green eggplant
+Green okra
+Emerald okra
+Perkins Long Pod okra
+Cow Horn okra
+Star of David okra
+Green asparagus
+Jersey Giant asparagus|jersey knight asparagus
+Mary Washington asparagus
+Connover's Colossal asparagus
+Gijnlim asparagus
+Thai asparagus
+Baby artichoke
+Imperial Star artichoke
+Romanesco artichoke|carciofo romanesco
+Big Heart artichoke
+Green onion
+White Lisbon onion|white lisbon
+Ishikura onion
+Evergreen bunching onion
+Onion greens|onion tops
+Leek greens
+Baby leeks
+Wild leeks
+Musselburgh leek|musselburgh
+King Richard leek
+American Flag leek
+Bandit leek
+Blue Solaise leek|bleu de solaise
+Giant Winter leek
+Lyon leek
+Tadorna leek
+Elephant leek
+Garlic greens|garlic leaves|garlic shoots
+Three cornered leek
+Field garlic
+Crow garlic
+Wild onion
+Wild chives
+Kohlrabi leaves
+Green kale sprouts
+Mustard tops
+Beetroot leaves
+Celeriac leaves
+Parsnip tops
+Nettle tops|stinging nettle
+Dead nettle
+Pigweed
+Sheep sorrel
+Wood sorrel leaves
+Plantain leaves|ribwort plantain
+Cleavers
+Hedge mustard
+Ox eye daisy leaves
+Violet leaves
+Linden leaves|lime tree leaves
+Mallow leaves
+Hollyhock leaves
+Cats ear
+Chicory leaves
+Wild lettuce
+Prickly lettuce
+Sea sandwort
+Sea plantain
+Sea radish leaves
+Sea mustard
+Scots lovage
+Reedmace shoots
+Kogomi
+Lady fern shoots
+Aonori|green laver
+Sea grapes|green caviar
+Green seaweed
+Laver
+Sea moss
+Aosa
+Duckweed|mankai|water lentils
+Watermeal
+Mung bean sprouts
+Cress sprouts
+Arugula microgreens
+Pea microgreens
+Barley grass
+Green plantain
+Castelvetrano olive
+Manzanilla olive
+Picholine olive
+Cerignola olive
+Hass avocado
+Fuerte avocado
+Reed avocado
+Bacon avocado
+Zutano avocado
+Pinkerton avocado
+Choquette avocado
+Florida avocado|green skin avocado
+Baby avocado|cocktail avocado
+Tomatillo verde
+Cucuzza|cucuzzi|italian edible gourd
+Tenerumi
+Green string bean
+Sator|petai
+Melinjo leaves
+Daun singkong
+Daun pepaya|papaya leaves
+Daun kemangi
+Kenikir
+Genjer
+Pucuk labu
+Ulam raja
+Pegaga
+Kacang panjang
+Kacang botol
+Sayur manis
 
 [drop]

@@ -152,6 +152,636 @@ melon
 cranberry sauce
 guava paste
 durian
+Yellow peppers
+Mini sweet peppers
+Shishito peppers
+Padron peppers
+Serrano peppers
+Fresno chiles
+# (merged into thai chili)
+Peppadew|peppadew peppers
+Piquillo peppers
+Pickled jalapenos
+Candied jalapenos
+Charred corn
+Sweet corn
+Black olives
+Gaeta olives
+Oil cured olives
+Cherry tomatoes
+Roasted tomatoes
+Green tomatoes
+Fried green tomatoes
+Crushed tomatoes
+Puttanesca
+Vodka tomato sauce
+White onion
+Vidalia onion
+Green onions
+Pickled red onion
+Fried onions
+Roasted garlic
+Bear's garlic
+Button mushrooms
+Portobello mushrooms
+King trumpet mushrooms
+Lion's mane
+Black truffle
+Baby spinach
+Creamed spinach
+Wilted spinach
+Lacinato kale
+Collard greens
+Mustard greens
+Turnip greens
+Beet greens
+Dandelion greens
+Endive
+Frisee
+Spring mix
+Purslane
+Sorrel
+Sunflower sprouts
+Broccoli florets
+Purple cauliflower
+Charred brussels sprouts
+Grilled zucchini
+Summer squash
+Delicata squash
+Spaghetti squash
+Roasted pumpkin
+Grilled eggplant
+Japanese eggplant
+Baba ganoush
+Caponata
+Ratatouille
+Artichoke hearts
+Baby artichokes
+Roasted asparagus
+White asparagus
+Green asparagus
+Fiddleheads
+Okra
+Fried okra
+Snow peas
+Sugar snap peas
+Edamame
+English peas
+Fava beans
+Broad beans
+Pinto beans
+Kidney beans
+Lentils
+Roasted potatoes
+Fingerling potatoes
+Red potatoes
+Baby potatoes
+Purple potatoes
+Yukon gold potatoes
+Potato wedges
+Scalloped potatoes
+Roasted sweet potato
+Yams
+Taro
+Cassava
+Yuca
+Parsnip
+Turnip
+Rutabaga
+Celeriac
+Kohlrabi
+Jicama
+Daikon
+Watermelon radish
+Roasted beets
+Pickled beets
+Shredded carrots
+Rainbow carrots
+Bok choy
+Baby bok choy
+Pickled cabbage
+Curtido
+Pickled peppers
+Pickled garlic
+Relish
+Sweet relish
+Chow chow
+Pepper relish
+Celery root
+Water chestnuts
+Bamboo shoots
+Lotus root
+Seaweed salad
+Nori
+Kelp
+Sea beans
+Samphire
+Leek confit
+Charred leeks
+Ramp pesto
+Basil pesto
+Arugula pesto
+Kale pesto
+Sun dried tomato pesto
+Pesto rosso
+Pistou
+Gremolata
+Mango salsa
+Pineapple salsa
+Corn salsa
+Avocado slices
+Mashed avocado
+Fresh basil
+Thai basil
+Purple basil
+Lemon basil
+Fresh oregano
+Marjoram
+Tarragon
+Chervil
+Lovage
+Curry leaves
+Bay leaf
+Lemongrass
+Flat leaf parsley
+Coriander
+Garlic chives
+Chive blossoms
+squash blossoms
+Fig jam
+Sliced pear
+Roasted pear
+Asian pear
+Apple slices
+Granny smith apple
+Caramelized apples
+Green grapes
+Dried cherries
+Peaches
+Pluots
+Persimmon
+Quince
+Quince paste|membrillo
+Mango chutney
+Apple chutney
+Tomato jam
+Onion jam
+Pepper jelly
+Hot pepper jelly
+Fresh cranberries
+Strawberry slices
+Mixed berries
+Berries
+Gooseberries
+Mulberries
+Huckleberries
+Lingonberries
+Elderberries
+Watermelon
+Papaya
+Passion fruit
+Dragon fruit
+Lychee
+Star fruit
+Banana slices
+Grilled pineapple
+Pineapple chunks
+Pineapple tidbits
+Canned pineapple
+Clementine
+Grapefruit
+Kumquat
+Yuzu
+Tamarind
+Sun dried tomatoes in oil
+Roasted red pepper sauce
+Romesco
+Muhammara
+Ajvar
+Peperonata
+Sofrito
+Caramelized shallots
+Crispy garlic
+Garlic chips
+Potato skins
+Sweet potato fries
+Curly fries
+Home fries
+Smashed potatoes
+Creamed corn
+Hominy
+Chickpea
+Black eyed peas
+Refried pinto beans
+Lima beans
+Tomatillo
+Salsa verde cruda
+Red chile sauce
+Enchilada sauce
+Ancho chile
+Guajillo
+Pasilla
+Arbol chiles
+Chile de arbol
+Calabrian peppers
+Sport peppers
+Wax peppers
+Cubanelle
+Italian frying peppers
+Long hot peppers
+Pickled hot peppers
+Pimientos
+Pimento
+Bitter melon
+Chayote
+Spinach leaves
+Fresh herbs
+Garden vegetables
+Veggies|vegetables
+Mixed vegetables
+Grilled vegetables
+Roasted vegetables
+Mediterranean vegetables
+Mushroom duxelles
+Mushroom ragu
+Sauteed mushrooms
+Roasted mushrooms
+Hen of the woods
+Matsutake
+Chicken of the woods
+Pomodorini
+Aji amarillo
+Friggitelli
+Roasted green chiles
+Butter lettuce
+Mache|lambs lettuce
+Mizuna
+Tatsoi
+Radish sprouts
+Puntarelle
+Agretti
+Chicory
+Turnip tops
+Savoy cabbage
+Braised cabbage
+Roasted cabbage
+Sunchokes|jerusalem artichokes
+Salsify
+Horseradish
+Ginger
+Pickled ginger
+Orange segments
+Breadfruit
+Ackee
+Feijoa
+Loquat
+Cape gooseberry
+Rhubarb
+Boysenberries
+Red currants
+Blackcurrants
+Mixed fruit
+Tropical fruit
+Dried fruit
+Candied fruit
+Candied orange peel
+Runner beans
+Wax beans
+Borlotti beans
+Petit pois
+Summer savory|savory
+Culantro
+Epazote
+Shiso
+Mitsuba
+Borage
+Fennel fronds
+Wild fennel
+Caramelized fennel
+Braised fennel
+Dulse
+Pickled radish
+Pickled daikon
+Pickled turnips
+Pickled okra
+Pickled green beans
+Pickled fennel
+Pickled cauliflower
+Pickled mustard greens
+Pickled red cabbage
+Pickled ramps
+Gai lan|chinese broccoli
+Choy sum
+Long beans
+Chinese chives
+Huitlacoche
+Calabacitas
+Aji dulce
+Fenugreek leaves|methi
+Saag
+Buffalo cauliflower
+Fried cauliflower
+Roasted brussels sprouts
+Cucumber ribbons
+Radish slices
+Shaved radish
+Roasted radishes
+Roasted radicchio
+Grilled endive
+Braised escarole
+Sauteed chard
+Sauteed greens
+Braised greens
+Bitter greens
+Wild greens|horta
+Caprese
+Greek salad
+Tabbouleh
+Bruschetta topping
+Grilled vegetable medley
+Stir fried vegetables
+Antipasto vegetables
+Vegetable medley
+Roasted root vegetables
+Spring vegetables
+Summer vegetables
+Primavera vegetables
+Sottaceti
+Sottoli
+Cardoons
+Celtuce
+Sliced fennel
+Celery slices
+Sliced celery
+Chopped celery
+Green cabbage
+Chinese cabbage
+Pak choi
+Mustard cress
+Garden cress
+Sprouts
+Lentil sprouts
+Okra slices
+Grilled okra
+Roasted okra
+Vegetable chips
+Parsnip chips
+Kohlrabi slaw
+Fennel slaw
+Red slaw
+Grilled watermelon
+Grilled nectarines
+Grilled apricots
+Grilled plums
+Roasted plums
+Roasted cherries
+Roasted strawberries
+Roasted apricots
+Roasted nectarines
+Sliced plums
+Sliced nectarines
+Sliced apricots
+Sliced grapes
+Sliced orange
+Sliced lime
+Sliced persimmon
+Dried plums
+Dried blueberries
+Dried strawberries
+Dried papaya
+Dried dates
+Stuffed dates
+Dried currants
+Dried mulberries
+Goji berries
+Fresh cherries
+Fresh blackberries
+Fresh apricots
+Fresh plums
+Fresh grapes
+Fresh lemon
+Fresh lime
+Fresh orange
+Fresh papaya
+Fresh melon
+Fresh berries
+Fresh fruit
+Fresh greens
+Fresh vegetables
+Fresh fennel
+Fresh tarragon
+Fresh marjoram
+Fresh cucumber
+Fresh ginger
+Fresh horseradish
+Fresh lettuce
+Fresh radish
+Fresh coconut
+Fresh pomegranate
+Black cherries
+Bing cherries
+Morello cherries
+Rainier cherries
+Concord grapes
+White grapes
+Muscat grapes
+Champagne grapes
+Black plums
+Red plums
+Mirabelle plums
+Damsons
+Greengages
+Italian plums
+Blood plum
+Navel orange
+Cara cara orange
+Seville orange
+Tangerine
+Satsuma
+Pomelo
+Key lime
+Finger lime
+Kaffir lime leaves|makrut lime leaves
+Bergamot
+Citron
+Buddhas hand
+Calamansi
+Golden kiwi
+Kiwi berries
+Green plantain
+Ripe plantain
+Yellow watermelon
+Galia melon
+Canary melon
+Charentais melon
+Piel de sapo melon
+Crenshaw melon
+Casaba melon
+Honeydew melon
+Muskmelon
+Horned melon
+Sea buckthorn
+Cloudberries
+Acai
+Jabuticaba
+Cupuacu
+Pequi
+Tucuma
+Jambu
+Fruit compote
+Berry compote
+Belgian endive
+Black radish
+Broccoflower
+Burdock root|gobo
+Crosnes
+Daikon sprouts
+Galangal
+Green papaya
+Hijiki
+Komatsuna
+Kombu
+Land cress
+Mibuna
+Orach
+Perilla
+Radish greens
+Red mustard greens
+Red sorrel
+Sea lettuce
+Sea purslane
+Tokyo turnips
+Turmeric root
+Upland cress
+Miners lettuce|winter purslane
+Zaatar leaves
+Borage flowers
+Viola flowers
+Pansies
+Marigold petals
+Calendula petals
+Rose petals
+Lavender
+Elderflower
+Hibiscus flowers
+Aji panca
+Aji limo
+Rocoto
+Chiltepin
+Mulato chile
+Cascabel chile
+Morita chile
+New mexico chile
+Chimayo chile
+Puya chile
+Ramp bulbs
+Zacusca
+Kyopolou
+Malidzano
+Matbucha
+Zaalouk
+Mechouia
+Imam bayildi
+Briam
+Escalivada
+Pisto
+Samfaina
+Soffritto
+Mirepoix
+Piccalilli
+Kkakdugi
+Atchara
+Achar
+Tsukemono
+Takuan
+Umeboshi
+Beni shoga
+Kimchi slaw
+Pikliz
+Torshi
+Lime pickle
+Tamarind chutney
+Mint chutney
+Coconut chutney
+Cranberry chutney
+Guava jelly
+Date syrup
+Date paste
+Tamarind paste
+Plum chutney
+Black lentils|beluga lentils
+Red lentils
+Puy lentils
+Gigante beans
+Great northern beans
+Cranberry beans
+Adzuki beans
+Soybeans
+Lupini beans
+Bean salad
+Three bean salad
+Charro beans
+Black salsify
+Yacon
+Oca
+Ulluco
+Purple yam|ube
+Boniato
+Malanga
+Eddoe
+Skordalia
+Aloo tikki
+Patatas bravas
+Calabaza
+Tromboncino
+Marrow
+Kohlrabi greens
+Chard stems
+Cauliflower leaves
+Cauliflower steak
+Cabbage steak
+Charred cabbage
+Grilled romaine
+Grilled lettuce
+Wilted lettuce
+Wilted greens
+Fried pickles
+Fried green beans
+Fried cauliflower bites
+Tempura vegetables
+Vegetable tempura
+Vegetable fritters
+Pakora
+Bhaji
+Vegetable pakora
+Vegetable samosa filling
+Saag aloo
+Aloo matar
+Baingan bharta
+Bhindi masala
+Ratatouille vegetables
+Vegetable curry
+Vegetable ragu
+Vegetable stew
+Vegetable stir fry
+Vegetable kebab
+Veggie skewers
+Veggie supreme
+Garden salad
+House salad
+Chopped salad
+Waldorf salad
+Fattoush
+Panzanella
+Horiatiki
+Shopska salad
+Israeli salad
+Kachumber
+Som tam
+Fruit salad
+Fruit salsa
+Citrus salad
+Orange and fennel salad
 
 [drop]
 # Not a vegetable or a fruit: meat and cheese caught by "pepper", "pea" or "corn" inside their names, and oils,
@@ -183,3 +813,61 @@ garlic powder
 pumpkin seeds
 potato chips
 tortilla chips
+# Meat, sauces, seasonings and sweets added to the list that the plant-name filter lets in by mistake.
+Applewood bacon
+Ham and pineapple
+Sliced pepperoni
+Mini pepperoni
+Double pepperoni
+Beef pepperoni
+Chicken pepperoni
+Popcorn chicken
+Honey garlic chicken
+Pesto chicken
+Corn dogs
+Garlic shrimp
+Popcorn shrimp
+Truffle honey
+Cayenne pepper
+Sichuan peppercorns
+Onion powder
+Truffle salt
+Corned beef hash
+Apple pie
+Candy corn
+Peanut brittle
+Mozzarella pearls
+Cornish yarg
+Chilli paneer
+Garlic crust
+Peppered bacon
+Peppered salami
+Old world pepperoni
+Spicy pepperoni
+Mango habanero chicken
+Garlic parmesan chicken
+Chili garlic sauce
+Chili jam
+Sweet chilli jam
+Mango habanero sauce
+Truffle aioli
+Truffle butter
+Rosemary oil
+Sweet thai chili
+Garlic yogurt sauce
+Aleppo pepper
+Coriander seeds
+Onion salt
+White pepper
+Lemon pepper
+Garlic breadcrumbs
+Honey roasted peanuts
+Garlic knots
+Chili fries
+Chili cheese fries
+Garlic fries
+Peanut butter cups
+Peanut butter chips
+Nutella and banana
+Peanut butter and jelly
+Pumpkin pie filling

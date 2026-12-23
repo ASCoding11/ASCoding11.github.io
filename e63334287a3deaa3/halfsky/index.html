@@ -6,7 +6,8 @@
 <script src="/e63334287a3deaa3/halfsky/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Halfsky</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/halfsky/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#151a40">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,16 +54,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset
 body.muted .ib .on{display:none}
 body.muted .ib .off{display:block}
 #prog{flex:1;min-width:60px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
-#progTop{display:flex;gap:12px;font:700 14px var(--f-d);color:var(--ink-2);letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap}
-#progTop b{color:var(--ink);font-weight:700}
-#progBar{width:min(420px,100%);height:7px;border-radius:99px;background:rgba(10,12,34,.6);border:1px solid var(--line);overflow:hidden}
-#progFill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sun),#fff 50%,var(--moon))}
+#progTop{display:flex;gap:10px;font:600 14px var(--f-d);color:var(--ink);letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.35);white-space:nowrap}
+#pAtt{color:var(--ink-3)}
+#progBar{width:min(360px,100%);height:4px;border-radius:99px;background:rgba(10,12,34,.45);overflow:hidden}
+#progFill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sun),var(--moon))}
 body.inmenu #prog,body.inmenu #pauseBtn{visibility:hidden}
 
 /* Overlays */
 .ov{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,9,28,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .panel{width:min(440px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;
-  background:linear-gradient(180deg,rgba(40,36,80,.97),rgba(22,24,58,.97));box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);text-align:center}
+  background:rgba(24,26,62,.97);box-shadow:0 16px 48px rgba(0,0,0,.4);text-align:center}
 .panel h2{margin:0 0 10px;font:700 28px/1.1 var(--f-d);color:var(--sun)}
 .panel p{margin:0 0 10px;color:var(--ink-2);font-size:15px;line-height:1.45}
 .panel ul{margin:0 0 12px;padding:0 0 0 18px;text-align:left;color:var(--ink-2);font-size:14.5px;line-height:1.45}
@@ -80,25 +81,26 @@ body.touch .kbonly{display:none!important}
 body.touch .touchonly{display:revert!important}
 
 /* Menu */
-#menu .panel{width:min(760px,100%);padding:20px 20px 16px}
+#menu .panel{width:min(700px,100%);padding:20px 20px 16px}
 .logo{margin:2px 0 2px;font:700 46px/1 var(--f-d);letter-spacing:.01em}
-.logo .a{color:var(--sun);text-shadow:0 0 18px rgba(255,170,60,.45)}
-.logo .b{color:var(--moon);text-shadow:0 0 18px rgba(150,170,255,.45)}
+.logo .a{color:var(--sun)}
+.logo .b{color:var(--moon)}
 .tag{margin:6px 0 14px;color:var(--ink-2);font-size:15px}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 10px}
 .lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px 11px;border-radius:15px;border:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));min-height:86px}
+  background:rgba(255,255,255,.05);min-height:78px}
 .lv:hover{background:rgba(255,255,255,.12)}
 .lv .n{font:700 12px var(--f-d);color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
 .lv .t{font:700 18px/1.1 var(--f-d);color:var(--ink)}
 .lv .d{font:700 12px var(--f-u);padding:1px 8px;border-radius:99px;border:1px solid currentColor}
-.lv .bar{align-self:stretch;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto}
+.lv .bar{align-self:stretch;height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto}
 .lv .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--moon))}
+.lv .bar.none{visibility:hidden}
 .lv .pc{position:absolute;right:11px;top:9px;font:700 13px var(--f-d);color:var(--ink-2)}
 .lv.done .pc{color:#7ff0b8}
 .d1{color:#7ff0b8}.d2{color:#9fe0ff}.d3{color:#ffd76a}.d4{color:#ff9d6b}.d5{color:#ff6f9a}
 .endless{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 14px;border-radius:15px;border:1px solid rgba(185,198,255,.35);
-  background:linear-gradient(90deg,rgba(255,193,69,.14),rgba(185,198,255,.14));text-align:left}
+  background:linear-gradient(90deg,rgba(255,193,69,.1),rgba(185,198,255,.1));text-align:left}
 .endless:hover{filter:brightness(1.15)}
 .endless .t{font:700 18px var(--f-d)}
 .endless .s{font-size:13px;color:var(--ink-2)}
@@ -134,13 +136,18 @@ body.touch .touchonly{display:revert!important}
   .logo{font-size:38px}
 }
 @media (max-height:520px){
-  #menu .panel{padding:12px 14px 10px}
-  .logo{font-size:32px}
-  .tag{margin:2px 0 8px;font-size:13.5px}
-  .levels{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
-  .lv{min-height:68px;padding:7px 10px 8px}
+  /* short screens (a phone held sideways): the whole menu fits without scrolling */
+  #menu .panel{padding:10px 14px 8px}
+  .logo{font-size:30px}
+  .tag,.endless .s{display:none}
+  .levels{grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 6px}
+  .lv{min-height:0;padding:6px 10px 7px;gap:2px}
+  .lv .n{display:none}
   .lv .t{font-size:16px}
-  .endless{padding:8px 12px}
+  .endless{padding:7px 12px}
+  .opts{margin-top:6px;gap:4px 12px}
+  .sw{padding:2px 4px}
+  .small{padding:5px 12px}
   .panel h2{font-size:24px;margin-bottom:6px}
   .cta,.ghost{padding:8px 12px;font-size:16px}
   .big{font-size:40px}
@@ -154,6 +161,7 @@ body.touch .touchonly{display:revert!important}
   --kb-backdrop:rgba(8,9,28,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:460px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="halfsky" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="halfsky" data-name="Halfsky" defer></script> <!-- the shop in this game (gameshop.js) -->
 </head>
 <body class="inmenu">
 <div id="app">
@@ -251,9 +259,10 @@ var HS = (function () {
   var R = 0.8;           // runner box (units); the ball is drawn to fit it
   var G = 56, JV = 16;   // gravity and jump speed: a hop 2.29 high, 0.571 s in the air
   var PV = 22;           // pad launch: 4.3 high, 0.79 s
-  var BUF = 0.1 * HZ, COY = 0.07 * HZ;
-  var SNAP = 0.22;       // a block corner clipped by less than this is stepped onto
-  var SH = { x0: 0.26, x1: 0.74, h: 0.58 };   // a shard's hurt box inside its 1-unit cell
+  var BUF = 0.14 * HZ, COY = 0.1 * HZ;   // press buffering and coyote time (Dec 2026: were 0.1 and 0.07 s)
+  var SNAP = 0.3;        // a block corner clipped by less than this is stepped onto
+  var SH = { x0: 0.3, x1: 0.7, h: 0.5 };      // a shard's hurt box inside its 1-unit cell (Dec 2026: was 0.26-0.74 by 0.58)
+  var LIP = 0.2;         // forgiveness at the lips of a gap (was 0.12)
 
   // Seeded random (mulberry32)
   function rng(seed) {
@@ -279,22 +288,22 @@ var HS = (function () {
     gap2:    { t: 1, len: 2, o: [['g', 0, 2]] },
     // tier 2
     shard3:  { t: 2, len: 3, o: [['s', 0, 0], ['s', 1, 0], ['s', 2, 0]] },
-    stair:   { t: 2, len: 6, o: [['b', 0, 2, 1], ['b', 2, 4, 2]] },
+    stair:   { t: 2, len: 7, o: [['b', 0, 3, 1], ['b', 3, 4, 2]] },
     gap3:    { t: 2, len: 3, o: [['g', 0, 3]] },
-    ledge:   { t: 2, len: 5, o: [['b', 0, 5, 1], ['s', 2, 1]] },
+    ledge:   { t: 2, len: 6, o: [['b', 0, 6, 1], ['s', 3.5, 1]] },
     twice:   { t: 2, len: 8, o: [['s', 0, 0], ['s', 7, 0]] },
     pad:     { t: 2, len: 6, o: [['p', 0, 0], ['b', 2.5, 2, 3]] },
     roof:    { t: 2, len: 5, o: [['r', 0, 5, 1.25]] },
     // tier 3
     gapShard:{ t: 3, len: 9, o: [['g', 0, 2.5], ['s', 8, 0]] },
-    pillars: { t: 3, len: 11, o: [['g', 0, 11], ['b', 3.5, 1.5, 1, -9], ['b', 7.5, 1.5, 1, -9]] },
-    tower:   { t: 3, len: 9, o: [['b', 0, 3, 1], ['b', 3, 3, 2], ['s', 4.5, 2], ['b', 6, 3, 1]] },
+    pillars: { t: 3, len: 11, o: [['g', 0, 11], ['b', 3.25, 2, 1, -9], ['b', 7.25, 2, 1, -9]] },
+    tower:   { t: 3, len: 10, o: [['b', 0, 3, 1], ['b', 3, 4, 2], ['b', 7, 3, 1], ['s', 8.5, 1]] },
     shardRoof:{ t: 3, len: 11, o: [['s', 0, 0], ['r', 5, 6, 1.25]] },
-    padGap:  { t: 3, len: 9, o: [['p', 0, 0], ['g', 1.5, 6]] },
+    padGap:  { t: 3, len: 8, o: [['p', 0, 0], ['g', 1.5, 5]] },
     // tier 4
     gap4:    { t: 4, len: 4, o: [['g', 0, 4]] },
     float:   { t: 4, len: 13, o: [['g', 0, 13], ['b', 3.5, 2.5, 1, -9], ['b', 8.5, 2.5, 2, -9]] },
-    roofStep:{ t: 4, len: 10, o: [['b', 0, 10, 1], ['r', 2, 6, 2.25], ['s', 9, 1]] },
+    roofStep:{ t: 4, len: 11, o: [['b', 0, 11, 1], ['r', 2, 6, 2.25], ['s', 10, 1]] },
     triple:  { t: 4, len: 14, o: [['s', 0, 0], ['s', 6.5, 0], ['s', 13, 0]] }
   };
   var NAMES = Object.keys(P);
@@ -302,19 +311,20 @@ var HS = (function () {
   // Levels: a seed, a speed (units a second), sections, the hardest tier, and how often both lanes are busy at once.
   var LEVELS = [
     { id: 'first-light', name: 'First Light',  seed: 11, v: 8,    n: 30, tier: 1, both: 0,    bpm: 112 },
-    { id: 'low-tide',    name: 'Low Tide',     seed: 23, v: 8.5,  n: 32, tier: 2, both: 0.15, bpm: 120 },
-    { id: 'crosswind',   name: 'Crosswind',    seed: 37, v: 9,    n: 34, tier: 2, both: 0.4,  bpm: 126 },
-    { id: 'glasshouse',  name: 'Glasshouse',   seed: 41, v: 9.5,  n: 38, tier: 3, both: 0.45, bpm: 132 },
-    { id: 'meridian',    name: 'Meridian',     seed: 59, v: 10,   n: 42, tier: 3, both: 0.6,  bpm: 140 },
-    { id: 'eclipse',     name: 'Eclipse',      seed: 73, v: 10.5, n: 46, tier: 4, both: 0.75, bpm: 148 }
+    { id: 'low-tide',    name: 'Low Tide',     seed: 23, v: 8.5,  n: 32, tier: 2, both: 0.1,  bpm: 120 },
+    { id: 'crosswind',   name: 'Crosswind',    seed: 37, v: 9,    n: 34, tier: 2, both: 0.3,  bpm: 126 },
+    { id: 'glasshouse',  name: 'Glasshouse',   seed: 41, v: 9.5,  n: 38, tier: 3, both: 0.35, bpm: 132 },
+    { id: 'meridian',    name: 'Meridian',     seed: 59, v: 10,   n: 42, tier: 3, both: 0.5,  bpm: 140 },
+    { id: 'eclipse',     name: 'Eclipse',      seed: 73, v: 10.5, n: 46, tier: 4, both: 0.65, bpm: 148 }
   ];
 
-  var LEAD = 10;   // flat run-in at the start
+  var LEAD = 16;   // flat run-in at the start (about 2 s of grace)
+  var EASE = 4;    // a level's first sections: one lane at a time, and the tier climbs one step every EASE sections
 
   function pick(r, tier, prev) {
     var ok = NAMES.filter(function (k) { return P[k].t <= tier && k !== prev; });
     // favour the level's top tier a little
-    var w = ok.map(function (k) { return P[k].t === tier ? 1.6 : 1; });
+    var w = ok.map(function (k) { return P[k].t === tier ? 1.3 : 1; });
     var sum = w.reduce(function (a, b) { return a + b; }, 0), q = r() * sum;
     for (var i = 0; i < ok.length; i++) { q -= w[i]; if (q <= 0) return ok[i]; }
     return ok[ok.length - 1];
@@ -346,7 +356,7 @@ var HS = (function () {
       end = Math.max(end, x0 + off + P[name].len);
     });
     prevs[0] = used[0] || prevs[0]; prevs[1] = used[1] || prevs[1];
-    return end + 2 + Math.floor(r() * 3);
+    return end + 3 + Math.floor(r() * 3);
   }
 
   function build(def) {
@@ -355,7 +365,7 @@ var HS = (function () {
     var x = LEAD, prevs = [null, null];
     for (var i = 0; i < def.n; i++) {
       L.cps.push(x);
-      x = section(L, r, x, def.tier, def.both, prevs);
+      x = section(L, r, x, Math.min(def.tier, 1 + Math.floor(i / EASE)), i < EASE ? 0 : def.both, prevs);
     }
     L.len = x + 4;
     return L;
@@ -363,12 +373,12 @@ var HS = (function () {
 
   // Endless: sections keep coming, harder and faster the further you go.
   function endless(seed) {
-    var L = { lanes: [emptyLane(), emptyLane()], cps: [], len: Infinity, v: 8, endless: true, made: LEAD, r: rng(seed), prevs: [null, null] };
+    var L = { lanes: [emptyLane(), emptyLane()], cps: [], len: Infinity, v: 7.5, endless: true, made: LEAD, r: rng(seed), prevs: [null, null] };
     extend(L, 120);
     return L;
   }
   function endlessAt(x) {   // difficulty at distance x
-    return { tier: x < 150 ? 1 : x < 400 ? 2 : x < 800 ? 3 : 4, both: Math.min(0.8, x / 1200), v: Math.min(11.5, 8 + x / 260) };
+    return { tier: x < 220 ? 1 : x < 520 ? 2 : x < 950 ? 3 : 4, both: x < 120 ? 0 : Math.min(0.75, x / 1500), v: Math.min(11.5, 7.5 + x / 320) };
   }
   function extend(L, upTo) {
     while (L.made < upTo) {
@@ -387,7 +397,7 @@ var HS = (function () {
   function floorAt(lane, x0, x1) {   // is there floor under [x0, x1]? (a bit of forgiveness at the lips)
     for (var i = 0; i < lane.g.length; i++) {
       var g = lane.g[i];
-      if (x0 >= g.x - 0.12 && x1 <= g.x + g.w + 0.12) return false;
+      if (x0 >= g.x - LIP && x1 <= g.x + g.w + LIP) return false;
     }
     return true;
   }
@@ -813,30 +823,28 @@ function drawSky(T, cam, time) {
   cx.fillStyle = T.n[0]; cx.beginPath(); cx.arc(mx - mr * 0.38, LAY.seam - mr * 0.05, mr * 0.9, Math.PI, 0); cx.fill();
   // stars (night), drifting slowly
   var off = cam * 0.04;
-  for (var i = 0; i < 70; i++) {
+  for (var i = 0; i < 40; i++) {
     var x0 = (hash(i) * 40 - off) % 40; if (x0 < 0) x0 += 40;
     var px = x0 / 40 * (w + 20) - 10, py = LAY.roof - 30 + hash(i + 99) * (LAY.seam - LAY.roof + 20);
     if (py > LAY.seam - 4) continue;
     var tw = 0.45 + 0.55 * Math.abs(Math.sin(time * (0.6 + hash(i + 7)) + i));
-    cx.globalAlpha = tw * 0.8; cx.fillStyle = '#fff';
+    cx.globalAlpha = tw * 0.6; cx.fillStyle = '#fff';
     var s = hash(i + 3) < 0.15 ? 2 : 1.2;
     cx.fillRect(px, py, s, s);
   }
   cx.globalAlpha = 1;
   // clouds (day)
-  for (i = 0; i < 6; i++) {
+  for (i = 0; i < 3; i++) {
     var cw = (4 + hash(i + 40) * 4) * u, period = 60;
     var cxp = ((hash(i + 50) * period - cam * 0.12) % period + period) % period;
     var px2 = cxp / period * (w + cw * 2) - cw, py2 = LAY.seam + (0.6 + hash(i + 60) * 2.2) * u;
-    cx.globalAlpha = 0.35; cx.fillStyle = '#fff';
+    cx.globalAlpha = 0.22; cx.fillStyle = '#fff';
     cx.beginPath(); cx.ellipse(px2, py2, cw * 0.5, u * 0.32, 0, 0, Math.PI * 2); cx.ellipse(px2 + cw * 0.18, py2 - u * 0.22, cw * 0.26, u * 0.3, 0, 0, Math.PI * 2); cx.fill();
   }
   cx.globalAlpha = 1;
   // hills: day ones stand on the floor, night ones hang from the roof
-  hills(0, T.h[0], cam * 0.18, 2.4, 0.5, 11);
-  hills(0, T.h[1], cam * 0.38, 1.5, 0.75, 23);
-  hills(1, T.hn[0], cam * 0.18, 2.4, 0.5, 31);
-  hills(1, T.hn[1], cam * 0.38, 1.5, 0.75, 47);
+  hills(0, T.h[1], cam * 0.3, 1.7, 0.45, 23);
+  hills(1, T.hn[1], cam * 0.3, 1.7, 0.6, 47);
   // the seam: a soft band of light where day meets night
   var sb = cx.createLinearGradient(0, LAY.seam - u * 0.5, 0, LAY.seam + u * 0.5);
   sb.addColorStop(0, 'rgba(255,255,255,0)'); sb.addColorStop(0.5, 'rgba(255,248,230,.55)'); sb.addColorStop(1, 'rgba(255,255,255,0)');
@@ -868,12 +876,8 @@ function drawGround(T, li, lane, cam) {
     var a = X(s[0], cam), b = X(s[1], cam);
     cx.fillStyle = gc;
     cx.fillRect(a, Math.min(base, farEdge), b - a, Math.abs(farEdge - base));
-    // tiles: faint seams every unit
-    cx.fillStyle = 'rgba(255,255,255,.05)';
-    for (var tx = Math.ceil(s[0]); tx < s[1]; tx++) { var px = X(tx, cam); cx.fillRect(px, Math.min(base, base - laneUp(li) * u * 1.2) , 1, u * 1.2); }
     // lit edge
     cx.fillStyle = ec; cx.fillRect(a, li === 0 ? base : base - 3, b - a, 3);
-    cx.fillStyle = 'rgba(255,255,255,.18)'; cx.fillRect(a, li === 0 ? base + 3 : base - 6, b - a, 3);
   });
   // gap mouths: a dark drop
   gaps.forEach(function (g) {
@@ -891,11 +895,8 @@ function drawBlock(T, li, b, cam) {
   var bc = li === 0 ? T.b : T.k, ec = li === 0 ? T.e : T.f;
   cx.fillStyle = bc; roundRect(a, y0, wpx, hpx, Math.min(6, u * 0.12)); cx.fill();
   cx.globalAlpha = li === 0 ? 0.35 : 0.55; cx.strokeStyle = ec; cx.lineWidth = 1.5; cx.stroke(); cx.globalAlpha = 1;
-  // inner bevel
-  cx.strokeStyle = 'rgba(255,255,255,.12)'; cx.lineWidth = 1.5;
-  roundRect(a + 2, y0 + 2, wpx - 4, hpx - 4, Math.min(5, u * 0.1)); cx.stroke();
   // brick lines
-  cx.fillStyle = 'rgba(0,0,0,.16)';
+  cx.fillStyle = 'rgba(0,0,0,.12)';
   for (var r = 1; r < Math.abs(b.h) && b.y >= 0; r++) cx.fillRect(a + 3, Y(li, b.y + r) - 0.5, wpx - 6, 1);
   // lit top (the side you stand on)
   cx.fillStyle = ec; cx.fillRect(a, li === 0 ? yTop : yTop - 3, wpx, 3);
@@ -917,7 +918,7 @@ function drawShard(li, s, cam, time) {
   var u = LAY.u, bx = X(s.x + 0.5, cam), by = Y(li, s.y), up = laneUp(li) < 0 ? -Math.PI / 2 : Math.PI / 2;
   var pulse = 0.85 + 0.15 * Math.sin(time * 6 + s.x);
   var gl = cx.createRadialGradient(bx, by + laneUp(li) * u * 0.35, 0, bx, by + laneUp(li) * u * 0.35, u * 0.75);
-  gl.addColorStop(0, 'rgba(255,61,127,' + (0.38 * pulse) + ')'); gl.addColorStop(1, 'rgba(255,61,127,0)');
+  gl.addColorStop(0, 'rgba(255,61,127,' + (0.26 * pulse) + ')'); gl.addColorStop(1, 'rgba(255,61,127,0)');
   cx.fillStyle = gl; cx.fillRect(bx - u, by - u * 1.2, u * 2, u * 2.4);
   crystal(bx - u * 0.22, by, up - 0.45 * Math.sign(up), u * 0.5, u * 0.11, '#c41d5e', '#ff6f9f');
   crystal(bx + u * 0.24, by, up + 0.38 * Math.sign(up), u * 0.56, u * 0.12, '#c41d5e', '#ff6f9f');
@@ -983,14 +984,14 @@ function drawRunner(li, cam, time) {
   var tr = FX.trail[li];
   for (var i = 0; i < tr.length; i++) {
     var q = tr[i], a = (i + 1) / (tr.length + 1);
-    cx.globalAlpha = a * 0.28; cx.fillStyle = li ? '#c8d2ff' : '#ffc86a';
+    cx.globalAlpha = a * 0.16; cx.fillStyle = li ? '#c8d2ff' : '#ffc86a';
     cx.beginPath(); cx.arc(X(q.x + HS.R / 2, cam), Y(li, q.y + HS.R / 2), r * (0.5 + a * 0.45), 0, Math.PI * 2); cx.fill();
   }
   cx.globalAlpha = 1;
   // glow
-  var gl = cx.createRadialGradient(cxp, cyp, r * 0.5, cxp, cyp, r * 2.6);
+  var gl = cx.createRadialGradient(cxp, cyp, r * 0.5, cxp, cyp, r * 2);
   gl.addColorStop(0, li ? 'rgba(200,212,255,.45)' : 'rgba(255,200,90,.5)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
-  cx.fillStyle = gl; cx.fillRect(cxp - r * 3, cyp - r * 3, r * 6, r * 6);
+  cx.fillStyle = gl; cx.fillRect(cxp - r * 2, cyp - r * 2, r * 4, r * 4);
   // squash and stretch along the lane's up axis
   var sq = FX.squash[li], sy = 1 - sq * 0.16, sx = 1 + sq * 0.12;
   cx.save(); cx.translate(cxp, cyp + (li === 0 ? 1 : -1) * r * (1 - sy)); cx.scale(sx, sy);
@@ -1073,7 +1074,7 @@ function frame(now) {
   else camX = S.x - LAY.viewW * LAY.runX;
   var T = themeFor();
   cx.save();
-  if (FX.shake > 0) { var k = FX.shake * LAY.u * 0.18; cx.translate((Math.random() - 0.5) * k, (Math.random() - 0.5) * k); FX.shake = Math.max(0, FX.shake - dt * 3.5); }
+  if (FX.shake > 0) { var k = FX.shake * LAY.u * 0.12; cx.translate((Math.random() - 0.5) * k, (Math.random() - 0.5) * k); FX.shake = Math.max(0, FX.shake - dt * 3.5); }
   drawSky(T, camX, time);
   var x0 = camX - 3, x1 = camX + LAY.viewW + 3;
   for (var li = 0; li < 2; li++) {
@@ -1088,7 +1089,7 @@ function frame(now) {
   if (G.mode !== 'menu') {
     drawCheckpoints(camX);
     for (li = 0; li < 2; li++) {
-      var tr = FX.trail[li]; tr.push({ x: S.x, y: S.r[li].y }); if (tr.length > 7) tr.shift();
+      var tr = FX.trail[li]; tr.push({ x: S.x, y: S.r[li].y }); if (tr.length > 4) tr.shift();
       FX.squash[li] *= Math.pow(0.0005, dt);
       drawRunner(li, camX, time);
     }
@@ -1096,7 +1097,7 @@ function frame(now) {
   drawParts(camX, dt);
   for (var key in FX.padGlow) { FX.padGlow[key] -= dt * 2.5; if (FX.padGlow[key] <= 0) delete FX.padGlow[key]; }
   cx.restore();
-  if (FX.flash > 0) { cx.fillStyle = 'rgba(255,255,255,' + (FX.flash * 0.35) + ')'; cx.fillRect(0, 0, LAY.w, LAY.h); FX.flash = Math.max(0, FX.flash - dt * 4); }
+  if (FX.flash > 0) { cx.fillStyle = 'rgba(255,255,255,' + (FX.flash * 0.2) + ')'; cx.fillRect(0, 0, LAY.w, LAY.h); FX.flash = Math.max(0, FX.flash - dt * 4); }
   drawTouchHints(time);
   drawHint(time);
   if (G.mode === 'play' || G.mode === 'paused') hud(false);
@@ -1126,7 +1127,7 @@ function buildMenu() {
   HS.LEVELS.forEach(function (d, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'lv' + (save.clr[i] ? ' done' : '');
     var best = save.best[i] || 0;
-    b.innerHTML = '<span class="n"></span><span class="t" data-noi18n></span><span class="d ' + DIFF[i][1] + '"></span><span class="pc" data-noi18n></span><span class="bar"><i style="width:' + best + '%"></i></span>';
+    b.innerHTML = '<span class="n"></span><span class="t" data-noi18n></span><span class="d ' + DIFF[i][1] + '"></span><span class="pc" data-noi18n></span><span class="bar' + (best ? '' : ' none') + '"><i style="width:' + best + '%"></i></span>';
     b.querySelector('.n').textContent = TX('Level {n}', { n: i + 1 });
     b.querySelector('.t').textContent = d.name;
     b.querySelector('.d').textContent = TX(DIFF[i][0]);

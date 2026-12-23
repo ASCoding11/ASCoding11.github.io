@@ -335,5 +335,1147 @@ great smoky mountains national park
 indianapolis motor speedway
 graceland
 fallingwater
+Grand Canyon Skywalk
+Mesa Arch
+Landscape Arch
+Double Arch
+Rainbow Bridge
+Goblin Valley
+Dead Horse Point
+Monument Valley Navajo Tribal Park
+Valley of the Gods
+Natural Bridges National Monument
+Cedar Breaks
+Coral Pink Sand Dunes
+Great Sand Dunes National Park
+Black Canyon of the Gunnison
+Maroon Bells
+Royal Gorge Bridge
+Hanging Lake
+Trail Ridge Road
+Coors Field
+Denver Mint
+Colorado State Capitol
+Stanley Hotel
+Million Dollar Highway
+Taos Ski Valley
+Shiprock
+Bandelier National Monument
+Santa Fe Plaza
+Palace of the Governors
+Loretto Chapel
+San Miguel Chapel
+Very Large Array
+Petroglyph National Monument
+Sandia Peak Tramway
+Chaco Canyon
+Gila Cliff Dwellings
+OK Corral
+London Bridge Lake Havasu
+Chapel of the Holy Cross
+Bell Rock
+Montezuma Castle
+Tuzigoot
+Wupatki
+Sunset Crater
+Biosphere 2
+Kartchner Caverns
+Caesars Palace
+Luxor Las Vegas
+High Roller
+Seven Magic Mountains
+Great Basin National Park
+Pyramid Lake
+Palace of Fine Arts
+Ghirardelli Square
+Alamo Square
+Twin Peaks
+Sutro Baths
+Salesforce Tower
+Oracle Park
+Levi's Stadium
+Point Reyes
+Point Bonita Lighthouse
+Monterey Bay Aquarium
+Cannery Row
+17-Mile Drive
+Lone Cypress
+McWay Falls
+Pfeiffer Beach
+Morro Rock
+Mission Santa Barbara
+Stearns Wharf
+Santa Barbara County Courthouse
+Malibu Pier
+Getty Villa
+Hollywood Forever Cemetery
+Walt Disney Concert Hall
+Crypto.com Arena
+SoFi Stadium
+Los Angeles City Hall
+Olvera Street
+The Broad
+LACMA
+Urban Light
+Venice Canals
+Muscle Beach
+Huntington Beach Pier
+Queen Mary
+Knott's Berry Farm
+Six Flags Magic Mountain
+Mission San Juan Capistrano
+La Jolla Cove
+Coronado Bridge
+USS Midway
+Old Town San Diego
+Torrey Pines
+Cabrillo National Monument
+Salton Sea
+Palm Springs Aerial Tramway
+Mount San Jacinto
+Mono Lake
+Bodie State Historic Park
+Glacier Point
+Tunnel View
+Mariposa Grove
+General Grant Tree
+Moro Rock
+Lassen Volcanic National Park
+Avenue of the Giants
+Lake Shasta
+Shasta Dam
+Pinnacles National Park
+Channel Islands National Park
+Zabriskie Point
+Racetrack Playa
+Dante's View
+Scotty's Castle
+Mount Hood Timberline Lodge
+Timberline Lodge
+Thor's Well
+Smith Rock
+Painted Hills
+Oregon Vortex
+Astoria Column
+Powell's Books
+Pioneer Courthouse Square
+Portland Japanese Garden
+Mount Baker
+North Cascades National Park
+Hurricane Ridge
+Hoh Rain Forest
+Deception Pass
+Palouse Falls
+Fremont Troll
+Chihuly Garden and Glass
+Kerry Park
+Lumen Field
+T-Mobile Park
+Seattle Great Wheel
+Smith Tower
+Mount Adams
+Yellowstone Lake
+Grand Canyon of the Yellowstone
+Mammoth Hot Springs
+Old Faithful Inn
+Morning Glory Pool
+Lamar Valley
+Beartooth Highway
+Going-to-the-Sun Road
+Lake McDonald
+Many Glacier
+Glacier Park Lodge
+Fort Laramie
+Independence Rock
+Jenny Lake
+Mormon Row
+Snake River Overlook
+National Elk Refuge
+Hells Canyon
+Sawtooth Mountains
+Custer State Park
+Needles Highway
+Jewel Cave
+Scotts Bluff
+Monument Rocks
+Boot Hill
+Keeper of the Plains
+Gathering Place
+Philbrook Museum
+Blue Whale of Catoosa
+Golden Driller
+Cowboy Hall of Fame
+Galveston Seawall
+Padre Island
+Palo Duro Canyon
+Enchanted Rock
+Guadalupe Mountains
+Prada Marfa
+Fort Worth Stockyards
+Sixth Floor Museum
+Reunion Tower
+AT&T Stadium
+Texas Motor Speedway
+Big Tex
+Mission Concepcion
+Tower of the Americas
+Hot Springs National Park
+Crystal Bridges
+Thorncrown Chapel
+Clinton Presidential Library
+Little Rock Central High School
+Vicksburg National Military Park
+Natchez Trace Parkway
+Elvis Presley Birthplace
+Garden District
+Cafe Du Monde
+Oak Alley Plantation
+Mardi Gras World
+Preservation Hall
+Frenchmen Street
+Lafayette Cemetery
+USS Kidd
+Bellingrath Gardens
+Vulcan statue
+Rosa Parks Museum
+Dexter Avenue Baptist Church
+16th Street Baptist Church
+US Space and Rocket Center
+Talladega Superspeedway
+Bryant-Denny Stadium
+Ruby Falls
+Lookout Mountain Incline Railway
+Grand Ole Opry
+Parthenon Nashville
+Broadway Nashville
+Country Music Hall of Fame
+Sun Studio
+National Civil Rights Museum
+Lorraine Motel
+Stax Museum
+Memphis Pyramid
+Clingmans Dome
+Cades Cove
+Grandfather Mountain
+Mile High Swinging Bridge
+Linville Falls
+Cape Lookout Lighthouse
+Bodie Island Lighthouse
+Jockey's Ridge
+Old Salem
+Fort Sumter National Monument
+Rainbow Row
+Angel Oak
+Magnolia Plantation
+Myrtle Beach SkyWheel
+Savannah Historic District
+Forsyth Park
+Martin Luther King Jr National Historical Park
+Centennial Olympic Park
+Mercedes-Benz Stadium
+Jekyll Island
+Amicalola Falls
+Tallulah Gorge
+Augusta National
+Key West Southernmost Point
+Mallory Square
+Bahia Honda
+Little Havana
+Calle Ocho
+Art Deco District
+Coral Castle
+Wynwood Walls
+Hard Rock Stadium
+Bok Tower
+St Augustine Lighthouse
+Flagler College
+Ponce de Leon Inlet Lighthouse
+Busch Gardens
+SeaWorld Orlando
+Universal Islands of Adventure
+Tampa Theatre
+Sunshine Skyway Bridge
+Ringling Museum
+Salvador Dali Museum
+Weeki Wachee Springs
+Wakulla Springs
+Pensacola Beach
+National Naval Aviation Museum
+Yorktown Battlefield
+Arlington House
+Assateague Island
+Chincoteague
+Chesapeake Bay Bridge
+Inner Harbor
+Camden Yards
+M&T Bank Stadium
+Antietam
+Harpers Ferry
+New River Gorge Bridge
+Greenbrier
+Blackwater Falls
+Seneca Rocks
+Lincoln Cottage
+Jefferson Pier
+White House Ellipse
+Lafayette Square
+Supreme Court Building
+Smithsonian Castle
+National Museum of African American History and Culture
+International Spy Museum
+Georgetown Waterfront
+Theodore Roosevelt Island
+Tidal Basin
+Albert Einstein Memorial
+Bureau of Engraving and Printing
+Nationals Park
+Capital One Arena
+Old Post Office Pavilion
+Reading Terminal Market
+Eastern State Penitentiary
+Elfreth's Alley
+Betsy Ross House
+Benjamin Franklin Bridge
+Constitution Center
+Franklin Institute
+Longwood Gardens
+Hershey Park
+Flight 93 National Memorial
+Duquesne Incline
+PNC Park
+Acrisure Stadium
+Cathedral of Learning
+Andy Warhol Museum
+Bushkill Falls
+Niagara Falls State Park
+Horseshoe Falls
+American Falls
+Bridal Veil Falls
+Cave of the Winds
+Maid of the Mist
+Letchworth State Park
+Watkins Glen
+Howe Caverns
+Lake Placid
+Whiteface Mountain
+Baseball Hall of Fame
+Storm King
+Edge observation deck
+Summit One Vanderbilt
+Little Island
+Bryant Park
+New York Public Library
+Oculus
+Battery Park
+Staten Island Ferry
+Washington Square Park
+Washington Square Arch
+Fearless Girl
+Bethesda Fountain
+Strawberry Fields
+Belvedere Castle
+Bow Bridge
+Dakota Building
+Lincoln Center
+Macy's Herald Square
+Empire State Plaza
+Coney Island Cyclone
+Wonder Wheel
+Brooklyn Botanic Garden
+Prospect Park
+Barclays Center
+Citi Field
+USTA Billie Jean King Tennis Center
+Unisphere
+MetLife Stadium
+Liberty State Park
+Princeton University
+Grounds For Sculpture
+Thomas Edison National Historical Park
+Mark Twain House
+Yale University
+Mystic Aquarium
+Gillette Castle
+Newport Mansions
+Cliff Walk
+Block Island
+WaterFire
+Mayflower II
+Plimoth Patuxet
+Old North Bridge
+Minute Man National Historical Park
+Salem Witch Museum
+Boston Tea Party Ships
+Paul Revere House
+USS Constitution Museum
+Quincy Market
+Massachusetts Institute of Technology
+TD Garden
+Gillette Stadium
+Mount Greylock
+Basketball Hall of Fame
+Mount Washington Cog Railway
+Kancamagus Highway
+Flume Gorge
+Canterbury Shaker Village
+Ben and Jerry's Factory
+Shelburne Museum
+Lake Champlain
+Thunder Hole
+Bass Harbor Head Light
+Pemaquid Point Light
+Nubble Lighthouse
+L.L.Bean Flagship
+Mount Katahdin
+Henry Ford Museum
+Greenfield Village
+Detroit Institute of Arts
+Renaissance Center
+Motown Museum
+Comerica Park
+Ford Field
+Belle Isle
+Grand Hotel Mackinac
+Tahquamenon Falls
+Ohio State Capitol
+Pro Football Hall of Fame
+Cleveland Museum of Art
+Great Lakes Science Center
+West Side Market
+Kings Island
+Hocking Hills
+Old Man's Cave
+National Museum of the US Air Force
+Cincinnati Music Hall
+Roebling Suspension Bridge
+Lucas Oil Stadium
+Indiana Dunes National Park
+Touchdown Jesus
+Lincoln Home
+Abraham Lincoln Presidential Library
+Starved Rock
+Wrigley Building
+Tribune Tower
+Chicago Water Tower
+Magnificent Mile
+Museum of Science and Industry
+Lincoln Park Zoo
+Chicago Theatre
+United Center
+360 Chicago
+Marina City
+Frank Lloyd Wright Home and Studio
+Unity Temple
+Milwaukee Art Museum
+Harley-Davidson Museum
+Wisconsin Dells
+House on the Rock
+Apostle Islands
+Minnehaha Falls
+Spoonbridge and Cherry
+Stone Arch Bridge
+Mississippi River Headwaters
+Lake Itasca
+Paul Bunyan and Babe the Blue Ox
+Boundary Waters
+Gooseberry Falls
+US Bank Stadium
+Field of Dreams
+Bridges of Madison County
+Iowa State Capitol
+Effigy Mounds
+Gateway Arch National Park
+City Museum
+Anheuser-Busch Brewery
+Busch Stadium
+Lake of the Ozarks
+Silver Dollar City
+Ha Ha Tonka
+Mark Twain Boyhood Home
+Harry S Truman Library
+Arrowhead Stadium
+Kauffman Stadium
+Nelson-Atkins Museum
+Country Club Plaza
+Liberty Memorial
+National WWI Museum
+Kentucky Derby Museum
+Louisville Slugger Museum
+Ark Encounter
+Creation Museum
+Cumberland Falls
+Red River Gorge
+Abraham Lincoln Birthplace
+Denali Highway
+Hubbard Glacier
+Exit Glacier
+Matanuska Glacier
+Portage Glacier
+Katmai National Park
+Brooks Falls
+Valley of Ten Thousand Smokes
+Trans-Alaska Pipeline
+Iditarod Trail
+White Pass and Yukon Route
+Arctic National Wildlife Refuge
+Point Barrow
+Pearl Harbor National Memorial
+Punchbowl Crater
+National Memorial Cemetery of the Pacific
+Hanauma Bay
+Kailua Beach
+Lanikai Beach
+Banzai Pipeline
+Waimea Bay
+Polynesian Cultural Center
+Byodo-In Temple
+Ka'ena Point
+Akaka Falls
+Rainbow Falls
+Punalu'u Black Sand Beach
+Pu'uhonua o Honaunau
+Mauna Kea Observatories
+Iao Valley
+Molokini
+Kalaupapa
+Hanalei Bay
+Spouting Horn
+Wailua Falls
+Fern Grotto
+Hawaii State Capitol
+Aloha Tower
+Rockefeller Center Christmas Tree
+Grand Central Oyster Bar
+Seagram Building
+Lever House
+Citigroup Center
+One Vanderbilt
+432 Park Avenue
+Central Park Tower
+Chelsea Market
+Penn Station
+Moynihan Train Hall
+Trinity Church Wall Street
+Cathedral of St John the Divine
+Riverside Church
+Grants Tomb
+Cleopatras Needle
+Castle Clinton
+Fraunces Tavern
+Tweed Courthouse
+Manhattan Municipal Building
+Apollo Theater Harlem
+Brooklyn Bridge Park
+Brooklyn Heights Promenade
+Williamsburgh Savings Bank Tower
+Kings Theatre
+Bronx Zoo
+New York Aquarium
+Roosevelt Island Tramway
+Little Red Lighthouse
+Gracie Mansion
+Frick Collection
+Whitney Museum
+The Cloisters
+Intrepid Sea Air Space Museum
+Tenement Museum
+South Street Seaport
+Chelsea Hotel
+Waldorf Astoria
+Algonquin Hotel
+Studio 54
+Ed Sullivan Theater
+Carnegie Deli
+Katzs Delicatessen
+Peter Luger
+Nathans Famous
+Luna Park Coney Island
+Parachute Jump
+Jacob Riis Park
+Hell Gate Bridge
+Queensboro Bridge
+Robert F Kennedy Bridge
+Throgs Neck Bridge
+Bronx Whitestone Bridge
+Bayonne Bridge
+Lincoln Tunnel
+Port Authority Bus Terminal
+JFK Airport
+LaGuardia Airport
+TWA Flight Center
+Javits Center
+Hudson River Park
+Chelsea Piers
+Wollman Rink
+Tavern on the Green
+Alice in Wonderland statue
+Balto statue
+Columbus Circle
+Time Warner Center
+Lincoln Center fountain
+Metropolitan Opera House
+David Geffen Hall
+Juilliard School
+Columbia University
+New York University
+Fort Tryon Park
+Morris Jumel Mansion
+Dyckman Farmhouse
+Hamilton Grange
+Schomburg Center
+Sylvias Restaurant
+Yankee Stadium Monument Park
+New York Botanical Garden conservatory
+Woodlawn Cemetery Bronx
+Poe Cottage
+City Island
+Orchard Beach
+Snug Harbor
+Alice Austen House
+Fort Wadsworth
+Historic Richmond Town
+Freshkills Park
+Ellis Island Immigration Museum
+Fearless Girl statue
+New York Stock Exchange
+Federal Reserve Bank of New York
+Federal Hall National Memorial
+Bowling Green
+Battery Park City
+Brookfield Place
+9 11 Memorial pools
+Survivor Tree
+Tribute in Light
+Shubert Alley
+SoHo Cast Iron Historic District
+Meatpacking District
+Fifth Avenue
+Museum Mile
+Bloomingdales
+Saks Fifth Avenue
+Tiffany and Co flagship
+FAO Schwarz
+Apple Fifth Avenue
+Plaza Hotel fountain
+Pulitzer Fountain
+Grand Army Plaza Brooklyn
+Soldiers and Sailors Arch
+Brooklyn Navy Yard
+Domino Sugar Refinery
+Pepsi Cola sign
+Silvercup Studios
+Kaufman Astoria Studios
+Steinway Factory
+Museum of the Moving Image
+New York Hall of Science
+Queens Museum
+Louis Armstrong House
+Arthur Ashe Stadium
+Forest Hills Stadium
+Belmont Park
+Aqueduct Racetrack
+Jones Beach
+Fire Island Lighthouse
+Sagamore Hill
+Old Westbury Gardens
+Oheka Castle
+Vanderbilt Museum
+Walt Whitman Birthplace
+Big Duck
+Bear Mountain Bridge
+Bear Mountain State Park
+Walkway Over the Hudson
+Kykuit
+Lyndhurst
+Sleepy Hollow Cemetery
+Olana
+Franklin D Roosevelt Home
+Vanderbilt Mansion
+Bethel Woods
+Kaaterskill Falls
+Catskill Mountains
+Mohonk Mountain House
+Storm King Art Center
+Dia Beacon
+Saratoga Race Course
+Fort William Henry
+Ausable Chasm
+High Falls Gorge
+Mount Marcy
+Adirondack Mountains
+Thousand Islands Bridge
+Boldt Castle
+Singer Castle
+Corning Museum of Glass
+Taughannock Falls
+Cornell University
+Erie Canal locks
+Buffalo City Hall
+Darwin Martin House
+Albright Knox Art Gallery
+Anchor Bar
+Highmark Stadium
+Rochester Strong Museum
+Strong National Museum of Play
+Susan B Anthony House
+Chautauqua Institution
+Fort Stanwix
+Saratoga National Historical Park
+Women s Rights National Historical Park
+Harriet Tubman Home
+Howe Caverns New York
+Boston Public Library
+Trinity Church Boston
+Old South Meeting House
+Bunker Hill
+Boston Harbor
+Boston Harbor Islands
+Fenway Park Green Monster
+Prudential Tower
+John Hancock Tower
+200 Clarendon
+Cheers bar|Bull and Finch Pub
+Isabella Stewart Gardner Museum
+Museum of Fine Arts Boston
+New England Aquarium
+Museum of Science Boston
+John Harvard statue
+Harvard Bridge
+Longfellow Bridge
+Zakim Bridge
+Charles River Esplanade
+Hatch Shell
+Make Way for Ducklings statue
+Swan Boats
+Acorn Street
+Copley Square
+Boston Marathon finish line
+JFK Presidential Library
+Plymouth Rock Massachusetts
+Cape Cod National Seashore
+Pilgrim Monument
+Marthas Vineyard
+Nantucket
+Gay Head Cliffs
+Aquinnah Cliffs
+Edgartown Lighthouse
+Highland Lighthouse
+Nauset Light
+Chatham Lighthouse
+Kennedy Compound
+House of the Seven Gables
+Gloucester Fishermans Memorial
+Rockport Motif Number 1
+Motif Number 1
+Orchard House
+Emily Dickinson Museum
+Norman Rockwell Museum
+Tanglewood
+Mass MoCA
+Clark Art Institute
+Old Sturbridge Village
+Plimoth Plantation
+Lowell National Historical Park
+Battleship Cove
+New Bedford Whaling Museum
+Lizzie Borden House
+Newport Cliff Walk
+The Breakers
+Marble House
+Rosecliff
+Touro Synagogue
+Fort Adams
+International Tennis Hall of Fame
+Rhode Island State House
+Providence Athenaeum
+Brown University
+RISD Museum
+Watch Hill
+Point Judith Lighthouse
+Castle Hill Lighthouse
+Beavertail Lighthouse
+Yale Art Gallery
+Louis Pastes Lunch
+Frank Pepes
+Mark Twain House and Museum
+Wadsworth Atheneum
+Mystic Seaport Museum
+Lake Compounce
+Gillette Castle State Park
+Philip Johnson Glass House
+Kent Falls
+Mount Washington Hotel
+Omni Mount Washington Resort
+Old Man of the Mountain memorial
+Franconia Notch
+Flume Gorge New Hampshire
+Lake Winnipesaukee
+Hampton Beach
+Portsmouth Athenaeum
+Strawbery Banke
+Saint Gaudens National Historical Park
+Dartmouth College
+Polar Caves
+Lost River Gorge
+Mount Monadnock
+Mount Mansfield
+Trapp Family Lodge
+Smugglers Notch
+Quechee Gorge
+Rock of Ages Quarry
+Hildene
+Bennington Battle Monument
+Robert Frost Stone House
+Billings Farm
+Vermont Teddy Bear Factory
+Church Street Marketplace
+Jordan Pond
+West Quoddy Head Light
+Old Orchard Beach
+Marginal Way
+Kennebunkport
+Walkers Point
+Baxter State Park
+Moosehead Lake
+Allagash Wilderness Waterway
+Penobscot Narrows Bridge
+Fort Knox Maine
+Eagle Island
+Owls Head Light
+Rockland Breakwater Light
+Farnsworth Art Museum
+Stephen King House
+Paul Bunyan statue Bangor
+Capitol Records Building
+Hollywood Roosevelt Hotel
+Chateau Marmont
+Beverly Hills Hotel
+Beverly Wilshire
+Greystone Mansion
+Mulholland Drive
+Sunset Strip
+Whisky a Go Go
+Mount Wilson Observatory
+Huntington Library
+Rose Bowl Stadium
+Gamble House
+Mission San Gabriel
+Mission San Fernando
+Union Station Los Angeles
+Grand Central Market
+Angels Flight
+Bradbury Building Los Angeles
+Petersen Automotive Museum
+California Science Center
+Space Shuttle Endeavour
+Natural History Museum of Los Angeles
+Exposition Park
+Echo Park Lake
+Abbot Kinney
+Manhattan Beach Pier
+Redondo Beach Pier
+Point Vicente Lighthouse
+Wayfarers Chapel
+Avalon Casino
+Crystal Cathedral
+Christ Cathedral
+Nixon Library
+Reagan Library
+Mission Inn
+Salvation Mountain
+Slab City
+Cabazon Dinosaurs
+Calico Ghost Town
+Elmer s Bottle Tree Ranch
+Bagdad Cafe
+Amboy Crater
+Kelso Dunes
+Trona Pinnacles
+Alabama Hills
+Manzanar National Historic Site
+Devils Postpile
+Rainbow Falls California
+Ancient Bristlecone Pine Forest
+Methuselah tree
+Tunnel Log
+Crystal Cave Sequoia
+Vernal Fall
+Nevada Fall
+Mirror Lake Yosemite
+Tuolumne Meadows
+Tioga Pass
+Hetch Hetchy
+Ahwahnee Hotel
+Emerald Bay
+Vikingsholm
+Donner Lake
+Palisades Tahoe
+Sutters Fort
+California State Capitol
+Tower Bridge Sacramento
+Old Sacramento
+Castello di Amorosa
+Jack London State Park
+Point Arena Lighthouse
+Glass Beach
+Mendocino Headlands
+Lost Coast
+Fern Canyon
+Trees of Mystery
+Drive Thru Tree
+Chandelier Tree
+Shrine Drive Thru Tree
+Carson Mansion
+Mount Tamalpais
+Japanese Tea Garden|Golden Gate Park Japanese Tea Garden
+California Academy of Sciences
+de Young Museum
+Chinatown Gate San Francisco
+Dragon Gate
+Ferry Building
+Musee Mecanique
+Exploratorium
+SFMOMA
+Sutro Tower
+Mission Dolores
+Castro Theatre
+City Lights Bookstore
+Hyde Street Pier
+Cable car museum
+Grace Cathedral
+Fairmont San Francisco
+Neptune Pool|Hearst Castle Neptune Pool
+Point Lobos
+Carmel Mission
+Elephant Seal Vista Point
+Piedras Blancas
+Madonna Inn
+Oceano Dunes
+Santa Ynez Mission
+Painted Cave
+Warner Bros Studios
+Paramount Pictures Studios
+Sleeping Beauty Castle|Disneyland Sleeping Beauty Castle
+Matterhorn Bobsleds
+Balboa Park California Tower
+California Tower
+San Diego Air and Space Museum
+Gaslamp Quarter
+Petco Park
+Hotel del Coronado California
+Mission San Diego de Alcala
+Sunny Jim Cave
+Potato Chip Rock
+Anza Borrego
+Imperial Sand Dunes
+Hoover Dam Bypass Bridge
+Mike O Callaghan Pat Tillman Memorial Bridge
+Venetian Las Vegas
+Paris Las Vegas Eiffel Tower
+Stratosphere Tower
+Excalibur Hotel
+MGM Grand
+Neon Museum
+Mob Museum
+Reno Arch
+Lehman Caves
+Rhyolite Ghost Town
+Goldwell Open Air Museum
+Extraterrestrial Highway
+Little A Le Inn
+Hoover Tower
+El Tovar Hotel
+Desert View Watchtower
+Bright Angel Trail
+Mather Point
+Phantom Ranch
+Lees Ferry
+Navajo Bridge
+Vermilion Cliffs
+White Pocket
+Slide Rock State Park
+Oak Creek Canyon
+Red Rock Crossing
+Devils Bridge Arizona
+Airport Mesa
+Tumacacori
+Mission San Xavier del Bac|San Xavier del Bac
+Pima Air and Space Museum
+Davis Monthan Boneyard
+Arizona State Capitol
+Camelback Mountain
+Taliesin West Scottsdale
+Heard Museum
+Superstition Mountains
+Apache Trail
+Roosevelt Dam
+Tonto Natural Bridge
+Fossil Creek
+Painted Desert
+Standin on the Corner
+Wigwam Motel
+Hubbell Trading Post
+Window Rock
+Cliff Palace
+Balcony House
+Durango and Silverton Railroad
+Box Canyon Falls
+Colorado National Monument
+Dinosaur National Monument
+Rifle Falls
+Glenwood Hot Springs
+Mount Evans Scenic Byway
+Pikes Peak Cog Railway
+Cave of the Winds Colorado
+Seven Falls
+Manitou Cliff Dwellings
+United States Air Force Academy
+Cadet Chapel|Air Force Academy Cadet Chapel
+Bent s Old Fort
+Zapata Falls
+Sand Creek Massacre site
+Union Station Denver
+16th Street Mall
+Larimer Square
+Denver Art Museum
+Blue Bear|Big Blue Bear
+Mile High Stadium
+Empower Field
+Ball Arena
+Red Rocks Park
+Buffalo Bill Grave
+Dinosaur Ridge
+St Louis Cathedral New Orleans
+Pontalba Buildings
+Lake Pontchartrain
+Audubon Zoo
+National WWII Museum
+Houmas House
+Laura Plantation
+Whitney Plantation
+Avery Island
+Tabasco Factory
+Atchafalaya Basin
+Louisiana Purchase State Park
+Houston Museum of Natural Science
+Rothko Chapel
+Minute Maid Park
+NRG Stadium
+Battleship Texas
+Moody Gardens
+Bishop s Palace Galveston
+Galveston Pleasure Pier
+South Padre Island
+King Ranch
+San Antonio Missions
+Mission San Jose
+Natural Bridge Caverns
+Hamilton Pool
+Jacob s Well
+Texas Capitol
+Congress Avenue Bridge bats
+Barton Springs
+LBJ Presidential Library
+Bush Library
+Grassy Knoll
+Pioneer Plaza cattle drive
+Fort Worth Water Gardens
+Kimbell Art Museum
+Billy Bob s Texas
+Southfork Ranch
+Santa Elena Canyon
+McDonald Observatory
+Marfa Lights
+Monahans Sandhills
+Carlsbad Caverns Big Room
+Roswell UFO Museum
+Trinity Site
+Rio Grande Gorge Bridge
+Ghost Ranch
+El Santuario de Chimayo
+Tent Rocks
+Kasha Katuwe Tent Rocks
+Albuquerque Balloon Fiesta Park
+Blue Hole Santa Rosa
+Oklahoma State Capitol
+Bricktown
+Will Rogers Memorial
+Gilcrease Museum
+Center of the Universe Tulsa
+Woolaroc
+Chickasaw National Recreation Area
+Turner Falls
+Wichita Mountains
+Eisenhower Presidential Library
+Monument Rocks Kansas
+Castle Rock Kansas
+Cosmosphere
+Garden of Eden Lucas
+Omaha Henry Doorly Zoo
+Strategic Air Command Museum
+Chimney Rock Nebraska
+Arbor Lodge
+Homestead National Historical Park
+Badlands Loop Road
+Sylvan Lake
+Spearfish Canyon
+Falls Park Sioux Falls
+Enchanted Highway
+Fort Abraham Lincoln
+North Dakota State Capitol
+International Peace Garden
+Aerial Lift Bridge
+Duluth Lift Bridge
+Mayo Clinic
+Grand Portage
+Pipestone National Monument
+Jolly Green Giant statue
+American Gothic House
+Amana Colonies
+Maquoketa Caves
+Taliesin Spring Green
+Cave Point
+Arch Rock
+Fort Mackinac
+Holland Michigan Windmill de Zwaan
+Bronner s Christmas Wonderland
+Kalamazoo Mall
+Detroit People Mover
+Spirit of Detroit
+Joe Louis Fist
+Fox Theatre Detroit
+Eastern Market Detroit
+Gerald Ford Museum
+Kitch iti kipi
+Ohio Caverns
+Marblehead Lighthouse
+Perrys Victory Monument
+Neil Armstrong Air and Space Museum
+Wright Brothers Memorial Dayton
+Carillon Historical Park
+Longaberger Basket Building
+Big Basket
+German Village Columbus
+Ohio Stadium
+Horseshoe Columbus
+Cincinnati Zoo
+Fountain Square Cincinnati
+Great American Ball Park
+Indianapolis Soldiers and Sailors Monument
+Monument Circle
+Children s Museum of Indianapolis
+Indiana Statehouse
+Notre Dame Golden Dome
+Golden Dome
+Studebaker Museum
+West Baden Springs Hotel
+Lincoln Boyhood
+Kentucky Horse Park
+Keeneland
+Shaker Village of Pleasant Hill
+Natural Bridge Kentucky
+Muhammad Ali Center
+Belle of Louisville
+Big Four Bridge
 
 [drop]

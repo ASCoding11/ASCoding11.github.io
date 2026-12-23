@@ -2,17 +2,21 @@
  * Back Room: who may see the cosmetics that are not public yet (one answer for every page).
  *
  *   <script src="/e63334287a3deaa3/captains.js"></script>   in the <head> of a game, so the answer is ready early
- *   <script src="/e63334287a3deaa3/captains.js" data-switches defer></script>   before cosmetics.js on a hub page or the
- *                                                             shop: only the test switches are wanted there, so with
- *                                                             data-switches the account is never looked up
+ *   <script src="/e63334287a3deaa3/captains.js" defer></script>   before cosmetics.js on a hub page or the shop, deferred
+ *                                                             like it (the hub pages show a captain the ∞ · Shop chip:
+ *                                                             cosmetics.js, "captains' preview")
+ *   data-switches on that tag: only the test switches are wanted on the page, so the account is never looked up and
+ *   captain() stays false (no page uses it now; the Back Room page and the phone page did until December 2026)
  *
  * The site has cosmetics that are finished but not open to players: the shop and wallet (cosmetics.js, wallet.js,
- * shop/), Driftfall's Locker, Boostball's extra bodies and Kit, and Slipstream's Garage. Each has its own one-line
+ * shop/), Battle Royale's Locker, Boostball's extra bodies and Kit, and Slipstream's Garage. Each has its own one-line
  * switch that opens it to everyone (ENABLED in cosmetics.js, LOCKER_PUBLIC in drop-zone/, GARAGE_PUBLIC in boostball/).
  * Until a switch is flipped, this file is the only other way in:
  *
  *   may(open, name, remember)   "may this player see it?": true when the feature's own switch `open` is on, OR the
  *                               account signed in on this site is a captain, OR the test switch ?<name>=1 is used
+ *                               OR this game's shop is open and the player has won something for it (gameshop.js,
+ *                               data-gate): its locker opens for them, with only what they have in it
  *   open(open, name, remember)  the same without the captains' pass, for the parts that stay shut for captains too
  *                               (the shop, the wallet, earning and buying: cosmetics.js's on())
  *   test(name, remember)        the test switch alone: ?<name>=1 in the page address (or in the address of the page
@@ -25,6 +29,7 @@
  *                               show for anyone else while the page is still finding out.
  *   known(), ready              whether the first check has finished; a promise for it (resolves with captain())
  *   onChange(fn)                fn(captain) whenever the answer changes: the account became known, or signed out
+ *   changed()                   tell those listeners to look again (gameshop.js: what the player owns changed)
  *
  * WHO IS A CAPTAIN: every account in miles.js's OWNERS (shown as Captain) and, while VICE_CAPTAINS_TOO below is true,
  * VICE_CAPTAINS (shown as Vice Captain). The lists stay in miles.js, the one place they are kept: this file asks
@@ -51,6 +56,20 @@
  * site's Firebase project), add the item to cosmetics.js with give: 'exclusive', and make its game draw it only when
  * gift(item, scorer) is true. See README, captains.js.
  *
+ * OWNER PERKS: some games give the captains things players have to earn or buy (Golf Tour: every upgrade and unlimited
+ * XP; Flood Crew: every job open and all the gear; the three tycoons: every game pass; Updraft: every height reward;
+ * Spire: every hat; Turbo Trail: every trail). A captain can switch them off and on again, game by game, to play like
+ * everyone else: from that game's own screen (Settings, or the tycoon shop) or for every game at once from the admin
+ * page's Owner perks strip. The choice is kept in this browser, per address (localStorage 'br-perks:<game>' = 'off'),
+ * so ascoding11.com and ascoding11.github.io each keep their own.
+ *   perks(game)                 a captain with this game's perks switched on (the default)
+ *   perksOn(game)               the switch alone, for drawing it (true unless switched off)
+ *   setPerks(game, on)          switch them; tells onPerks listeners on this page and in other tabs
+ *   setAllPerks(on)             setPerks for every game in PERK_GAMES
+ *   onPerks(fn)                 fn(game, on) whenever a switch changes
+ *   PERK_GAMES                  the games that have perks: { id, name, what }
+ * A new game with perks for the captains asks perks('<id>') instead of captain() and adds itself to PERK_GAMES.
+ *
  * THIS IS NOT A LOCK. The check runs in the visitor's own browser and the account ids are public, so someone who
  * edits the page in their browser can still open these screens. It keeps the options out of sight; nothing on the
  * server enforces it. What a player wears is looks only in every game.
@@ -72,7 +91,9 @@
     'WqBfkaHnXRRbeaY6kXj8AKkUjtN2': ['bb-goal-herman']   // Shaw McGrath: Boostball's Herman goal explosion
   };
   // Gifts the captains (the same captains as above) may wear too, in their own Kit, labelled as made for their owner.
-  var CAPTAIN_GIFTS = ['bb-goal-carbon-star', 'bb-goal-cloudburst', 'bb-goal-event-horizon', 'bb-goal-herman'];
+  // Sandworm and Doomfire are made for the captains themselves (the site's two owners), so they have no entry in GIFTS.
+  var CAPTAIN_GIFTS = ['bb-goal-carbon-star', 'bb-goal-cloudburst', 'bb-goal-event-horizon', 'bb-goal-herman',
+    'bb-goal-sandworm', 'bb-goal-doomfire'];
 
   var API_KEY = 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM';   // the site's Firebase project (public; the same one as in stats.js)
   var AUTH_KEY = 'firebase:authUser:' + API_KEY + ':[DEFAULT]';
@@ -151,6 +172,7 @@
 
   // ---------------- The answer ----------------
   var cap = false, known = false, uid = '', seq = 0, listeners = [], accountListeners = [], readyDone, ready = new Promise(function (r) { readyDone = r; });
+  function tellAll() { listeners.forEach(function (f) { try { f(cap); } catch (e) { try { console.error(e); } catch (_) {} } }); }
   function settle(n, c, u) {
     if (n !== seq) return;                 // a newer check is running: its answer is the one that counts
     var changed = c !== cap, moved = u !== uid;
@@ -158,7 +180,7 @@
     if (!known) { known = true; readyDone(cap); }
     if (moved) accountListeners.forEach(function (f) { try { f(uid); } catch (e) { try { console.error(e); } catch (_) {} } });
     if (!changed) return;
-    listeners.forEach(function (f) { try { f(cap); } catch (e) { try { console.error(e); } catch (_) {} } });
+    tellAll();
     try { document.dispatchEvent(new CustomEvent('backroom:captain', { detail: { captain: cap } })); } catch (e) {}
   }
   function isCaptain(M, id) { return !!M && !!id && (M.isOwner(id) || (VICE_CAPTAINS_TOO && M.isVice(id))); }
@@ -198,19 +220,45 @@
     document.addEventListener('DOMContentLoaded', hook);
   }
 
+  // ---------------- Owner perks, game by game ----------------
+  var PERK_GAMES = [
+    { id: 'golf', name: 'Golf Tour', what: 'Every upgrade at the level you pick, and unlimited XP' },
+    { id: 'floodcrew', name: 'Flood Crew', what: 'Every job open, and all the gear in the van' },
+    { id: 'heartwood', name: 'Idle Woodshop Tycoon', what: 'Every game pass (2x Profits, Faster Crews, Extra Hands and the rest)' },
+    { id: 'motherlode', name: 'Idle Mine Tycoon', what: 'Every game pass (2x Profits, Auto-Run, Extra Hands and the rest)' },
+    { id: 'gearhead', name: 'Idle Garage Tycoon', what: 'Every game pass (2x Profits, Turbo Crew, VIP and the rest)' },
+    { id: 'updraft', name: 'Updraft', what: 'Every height reward in Gear, before you climb to it' },
+    { id: 'spire', name: 'Spire', what: 'Every hat, before you reach its level or buy it' },
+    { id: 'turbotrail', name: 'Turbo Trail', what: 'Every trail, before you earn its stars' }
+  ], perkListeners = [];
+  function perksOn(game) { try { return localStorage.getItem('br-perks:' + game) !== 'off'; } catch (e) { return true; } }
+  function tellPerks(game, on) { perkListeners.forEach(function (f) { try { f(game, on); } catch (e) { try { console.error(e); } catch (_) {} } }); }
+  function setPerks(game, on) {
+    try { if (on) localStorage.removeItem('br-perks:' + game); else localStorage.setItem('br-perks:' + game, 'off'); } catch (e) {}
+    tellPerks(game, !!on);
+  }
+  window.addEventListener('storage', function (e) { if (e.key && e.key.indexOf('br-perks:') === 0) tellPerks(e.key.slice(9), e.newValue !== 'off'); });
+
   window.BackRoomCaptains = {
-    may: function (open, name, remember) { return !!open || cap || test(name, remember); },
+    may: function (open, name, remember) { return !!open || cap || test(name, remember) || !!(window.GameShop && window.GameShop.unlocks && window.GameShop.unlocks(name)); },
     open: function (open, name, remember) { return !!open || test(name, remember); },
     test: test,
     captain: function () { return cap; },
     known: function () { return known; },
     ready: ready,
     onChange: function (f) { if (typeof f === 'function') listeners.push(f); },
+    changed: tellAll,
     check: check,
     gift: gift,
     giftsReady: function () { return lists().then(function () {}, function () {}); },
     account: function () { return uid; },
-    onAccount: function (f) { if (typeof f === 'function') accountListeners.push(f); }
+    onAccount: function (f) { if (typeof f === 'function') accountListeners.push(f); },
+    perks: function (game) { return cap && perksOn(game); },
+    perksOn: perksOn,
+    setPerks: setPerks,
+    setAllPerks: function (on) { PERK_GAMES.forEach(function (g) { setPerks(g.id, on); }); },
+    onPerks: function (f) { if (typeof f === 'function') perkListeners.push(f); },
+    PERK_GAMES: PERK_GAMES
   };
   // Test hook (automated browsers only): stand in for the signed-in account. as(uid) a Google account, as(uid, false)
   // a guest (anonymous) account, as(null) signed out, real() the browser's own again. Each returns a promise for the check.

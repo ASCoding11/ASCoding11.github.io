@@ -131,5 +131,363 @@ snow volleyball
 footvolley
 kho kho
 gaelic handball
+cricket
+rugby union
+water polo
+hornussen
+kwik cricket
+gaga ball
+coastal rowing
+acrobatic gymnastics
+polo cross
+tug of war
+canoe polo
+dragon boat racing
+Baseball5
+Fastpitch Softball
+Slowpitch Softball
+Cricket Sixes
+T20 Cricket
+Indoor Netball
+Fast5 Netball
+Rugby Tens
+Touch Rugby
+Mini Rugby
+Wheelchair Rugby League
+Mob Football
+Royal Shrovetide Football
+Ba Game
+Marn Grook
+International Rules Football
+Horse Polo
+Snow Polo
+Yak Polo
+Segway Polo
+Camel Polo
+Cycle Polo
+Hardcourt Bike Polo
+Intercrosse
+Field Lacrosse
+Women's Lacrosse
+Ball Hockey
+Dek Hockey
+Inline Hockey
+Pond Hockey
+Rinkball
+Roller Soccer
+Unicycle Hockey
+Unicycle Basketball
+Water Basketball
+Underwater Football
+Underwater Ice Hockey
+Inner Tube Water Polo
+Snow Rugby
+Snow Football
+Drone Soccer
+Wheelchair Handball
+Wheelchair Softball
+Blind Cricket
+Deaf Football
+Electric Wheelchair Hockey
+Team Pursuit
+Madison Cycling
+Teamgym
+Rowing Eights
+Gig Rowing
+Surfboat Racing
+Brannbal
+Over the Line
+Town Ball
+Vintage Base Ball
+Bandy Rink
+Para Ice Hockey
+Goaltimate
+Double Disc Court
+Quidditch
+Bossaball
+Yukigassen
+Lightweight rowing
+Sweep rowing
+Quadruple sculls
+Coxless four
+Coxed eight
+4x100 relay
+4x400 relay
+Medley relay
+Water volleyball
+Flippa ball
+Beach water polo
+Team racing
+Raft racing
+Whaleboat rowing
+Currach racing
+Trainera
+SUP polo
+Team penning
+Ranch sorting
+Cowboy polo
+Indian relay
+Canopy formation
+Team time trial
+Roller basketball
+Rink bandy
+Spongee
+Ice cricket
+Theatre on ice
+Two man bobsleigh
+Four man bobsleigh
+Military patrol
+Snow soccer
+Seven a side football
+Street soccer
+Jorkyball
+Bubble football
+Swamp football
+Three sided football
+Cerebral palsy football
+Crab soccer
+Minifootball
+Socca
+Showbol
+Rugby X
+Rugby nines
+Oztag
+League tag
+Six man football
+Eight man football
+Indoor football
+Sprint football
+Powderpuff football
+Backyard football
+AFLX
+Austus
+Samoa rules
+Ladies Gaelic football
+Composite rules shinty hurling
+Slamball
+Beach basketball
+Deaf basketball
+Ringball
+Beach korfball
+Biddy basketball
+Six on six basketball
+Donkey basketball
+Indoor volleyball
+Ecuavoley
+Biribol
+Nine man volleyball
+Hooverball
+Jokgu
+Field handball
+Czech handball
+Mini handball
+Frisian handball
+Pallone
+Pallapugno
+Tamburello
+Balle pelote
+Llargues
+Ulama
+Mesoamerican ballgame
+Batey
+Choctaw stickball
+Double ball
+Knattleikr
+La soule
+Harpastum
+Episkyros
+Matball
+Danish longball
+British baseball
+Palant
+Schlagball
+Continuous cricket
+One day cricket
+T10 cricket
+First class cricket
+Village cricket
+Wheelchair cricket
+Deaf cricket
+Little League
+Vitilla
+Half rubber
+Indian ball
+16 inch softball
+Indoor hockey
+Hockey5s
+Floor hockey
+Beach hockey
+Bando
+Cammag
+Ritinis
+Khong kangjei
+Beikou
+Palin
+Genna
+Sixes lacrosse
+Indoor lacrosse
+Indiaca
+Hot box
+Pärk
+Ringo
+Trampoline dodgeball
+Majorettes
+Color guard
+Drill team
+Aesthetic group gymnastics
+Capture the flag
+Atya patya
+Langdi
+Surr
+Vallam kali
+Elle
+Hoop takraw
+Lion dance
+Dragon dance
+Buhurt
+Jugger
+Sokatira
+Egg throwing
+Dwile flonking
+Bed racing
+Human foosball
+Cestoball
+Cornish hurling
+Uppies and Downies
+Bottle kicking
+Atherstone Ball Game
+Lelo burti
+Ki-o-rahi
+Trobriand cricket
+Woggabaliri
+Buroinjin
+Rarajipari
+Pelota purepecha
+Chaza
+Escaramuza
+kayak polo
+grass volleyball
+softball slowpitch
+corkball
+beach cricket
+tape ball cricket
+gully cricket
+womens cricket
+curling mixed doubles
+stick curling
+formation skydiving
+team pursuit skating
+synchronised diving
+synchronised trampoline
+trap ball
+stickball
+five a side football
+indoor soccer
+Women's football
+Women's ice hockey
+Robot soccer
+Powerchair hockey
+Speedball
+Kronum
+Eton wall game
+Eton field game
+Harrow football
+Winchester College football
+Roller polo
+Auto polo
+Roll ball
+Prisoner ball
+Captain ball
+Bench ball
+Tunnel ball
+Tennis ball cricket
+Crossnet
+Datse
+Khuru
+Woodsball
+Gelsoft
+Arena polo
+Beach polo
+Chovgan
+Ride and tie
+3 on 3 hockey
+Ice polo
+Mixed curling
+Team ski jumping
+Doubles luge
+Team relay luge
+Horn sledge racing
+Pole push
+Short track relay
+Stunt cheer
+Wheelchair football
+Wheelchair lacrosse
+Wheelchair Aussie rules
+Motorcycle polo
+Autoball
+Unicycle football
+Relay swimming
+Coxless pair
+Coxed four
+Coxed pair
+Lightweight double sculls
+Octuple sculls
+Bumps racing
+Head racing
+America's Cup
+SailGP
+Water jousting
+Longboat racing
+Pirogue racing
+IRB racing
+eton fives
+relay
+pato
+buzkashi
+haxey hood
+cuju
+kemari
+brannboll
+single wicket
+lagori
+tchoukball
+ultimate frisbee
+curling
+six day racing
+stage racing
+tour cycling
+Pasaka
+Joko garbi
+Rebote
+Laxoa
+Bote luzea
+Escala i corda
+Galotxa
+Longue paume
+Ballon au poing
+Prellball
+Schleuderball
+Korbball
+Soft volleyball
+Bo-taoshi
+Kibasen
+Tama-ire
+Yubi lakpi
+Hiyang tannaba
+Sagol kangjei
+Dhopkhel
+Pacu jalur
+Patintero
+Nzango
+Dibeke
+Jukskei
+Langa
+Abula
+Tbourida
+Kila
+Castells
+Vela latina canaria
+Skûtsjesilen
+Cnapan
 
 [drop]

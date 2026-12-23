@@ -153,6 +153,212 @@ Dromornis|mihirung|stirton's thunder bird
 Bullockornis|demon duck of doom
 Genyornis
 Hesperornis
+Cuban giant owl|ornimegalonyx
+Sylviornis
+Viti Levu giant pigeon|natunaornis
+Kumimanu
+Anthropornis
+Palaeeudyptes
+Icadyptes
+Inkayacu
+Pachydyptes
+Mancalla
+Chendytes|law's diving goose
+New Zealand goose|cnemiornis
+Chatham duck
+Finsch's duck
+Hodgson's waterhen|hodgens waterhen
+North Island takahe
+Tokoeka
+Haast tokoeka
+Rowi
+Buff weka
+North Island weka
+Western weka
+Stewart Island weka
+Bar winged rail
+New Caledonian rail
+Samoan moorhen
+North Island adzebill
+South Island adzebill
+Puna rhea
+Lesser rhea
+Common ostrich
+Red necked ostrich
+Mullerornis
+Dodo bird|raphus
+Brahma chicken
+Cochin chicken
+Orpington chicken|buff orpington
+Jersey giant chicken
+Cornish cross chicken|cornish cross|broiler
+Broad breasted white turkey|broad breasted white
+Broad breasted bronze turkey|broad breasted bronze
+Aylesbury duck
+Rouen duck
+Saxony duck
+Embden goose
+Toulouse goose
+African goose
+Sebastopol goose
+Domestic goose
+Domestic duck
+Dinornis
+Pachyornis
+Anomalopteryx
+Megalapteryx
+Brontornis
+Paraphysornis
+Andalgalornis
+Devincenzia
+Mesembriornis
+Psilopterus
+Patagornis
+Llallawavis
+Physornis
+Procariama
+Bathornis
+Ilbandornis
+Barawertornis
+Gargantuavis
+Garganornis|gargano giant goose
+Giant Maltese swan|cygnus falconeri|giant swan
+Kauai mole duck|talpanas|mole duck
+Thambetochen|maui nui moa nalo|large billed moa nalo
+Turtle jawed moa nalo|chelychelynechen
+Small billed moa nalo|ptaiochen
+Cayaoa
+Bermuda flightless duck
+Shiriyanetta
+Annakacygna|annaka short winged swan
+Giant Hawaii goose|giant hawaiian goose
+Waimanu
+Kairuku
+Perudyptes
+Anthropodyptes
+Archaeospheniscus
+Paraptenodytes
+Platydyptes
+Delphinornis
+Marambiornis
+Mesetaornis
+Crossvallia
+Sequiwaimanu
+Muriwaimanu
+Petradyptes
+Kupoupou
+Madrynornis
+Marplesornis
+Palaeospheniscus
+Eretiscus
+Chatham penguin|chatham island penguin|eudyptes warhami
+Nucleornis
+Inguza
+Duntroonornis
+Tereingaornis
+Pseudaptenodytes
+Arthrodytes
+Colossus penguin|palaeeudyptes klekowskii
+Ridgen's penguin|aptenodytes ridgeni
+Wilson's little penguin|eudyptula wilsonae
+Plotopterum|plotopterid
+Copepteryx
+Tonsala
+Hokkaidornis
+Phocavis
+Klallamornis
+Olympidytes
+Miomancalla
+Praemancalla
+Baptornis
+Parahesperornis
+Canadaga
+Asiahesperornis
+Fumicollis
+Patagopteryx
+Remiornis
+Eremopezus
+Diogenornis
+Emuarius
+Pachystruthio|giant ostrich
+East Asian ostrich|struthio anderssoni
+Opisthodactylus
+Heterorhea
+Pygmy cassowary|casuarius lydekkeri
+Reunion rail|dryolimnas augusti
+Tahiti rail|tahitian red billed rail
+Kosrae crake|kusaie crake
+Miller's rail|tahiti crake
+Snipe rail|capellirallus
+Viti Levu rail
+Niue rail
+Mangaia rail
+Mangaia crake
+Eua rail
+Huahine rail
+Nuku Hiva rail
+Ua Huka rail
+Tahuata rail
+Tinian rail
+Aguiguan rail
+Rota rail
+Marquesas swamphen
+Huahine swamphen
+New Caledonian swamphen|new caledonian gallinule
+Great Maui crake
+Small Maui crake
+Great Oahu crake
+Small Oahu crake
+Great Hawaii crake
+Molokai crake
+Antillean cave rail|nesotrochis|debooy's rail
+Cuban cave rail
+Haitian cave rail
+Ibiza rail
+Madeira rail
+Porto Santo rail
+Sao Miguel rail
+Pico rail
+Sao Jorge rail
+Fernando de Noronha rail
+Astolfo's rail|bermuda hawk rail
+Long billed wren|dendroscansor
+Stout legged wren|pachyplichas
+Saint Helena hoopoe|giant hoopoe|st helena hoopoe
+Cuban flightless crane|cuban crane
+Saint Helena dove|dysmoropelia|st helena flightless pigeon
+Viti Levu scrubfowl|megavitiornis|deep billed megapode
+Jamaican caracara|terrestrial caracara
+Magellanic flightless steamer duck
+Cornish chicken|indian game chicken
+Malines chicken|mechelen cuckoo
+Langshan chicken|croad langshan
+Khaki Campbell|khaki campbell duck
+Cayuga duck
+Swedish Blue duck|swedish duck
+Welsh Harlequin|welsh harlequin duck
+Silver Appleyard|appleyard duck
+Magpie duck
+Ancona duck
+Crested duck|domestic crested duck
+Buff Orpington duck|buff duck
+American Buff goose
+Pilgrim goose
+Pomeranian goose
+Dewlap Toulouse
+American Pekin
+Duclair duck
+Challans duck
+Black East Indian duck|black east indie
+Hook Bill duck|hookbill duck
+Abacot Ranger
+Golden Cascade duck
+Steinbacher goose
+West of England goose
+Brecon Buff goose
+Buff Back goose
+Nicholas turkey
+Long legged bunting
 
 [drop]
 

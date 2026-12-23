@@ -131,6 +131,48 @@ leap
 clowder
 
 [add]
+# ---- more answers (batch 62)
+maelstrom|maelstrom of salamanders
+consortium|consortium of crabs
+chorus|chorus of frogs
+hurtle|hurtle of sheep
+nye|nide|nide of pheasants
+wreck|wreck of seabirds
+chirm|chirm of finches
+dout|dout of wildcats
+dowt|dowt of wildcats
+hermitage|hermitage of thrushes
+prattle|prattle of parrots
+chattering|chatter of budgerigars
+badling|badling of ducks
+safe|safe of ducks
+rush|rush of pochards
+knob|knob of teal
+ubiquity|ubiquity of sparrows
+flotilla|flotilla of swordfish
+galaxy|galaxy of starfish
+dule|dole
+glide|glide of flying fish
+loomery|loomery of guillemots
+gannetry
+heronry
+gullery
+ternery
+swannery
+aviary
+apiary
+cattery
+remuda|remuda of horses
+flange|flange of baboons
+pitying|piteousness of doves
+cote|cote of doves
+crowd
+gathering
+throng
+multitude
+assembly
+pageant|pageant of peacocks
+pod of hippos
 # ---- the whole phrase, for answers the list already has
 herd|herd of cows|herd of cattle|herd of elephants|herd of deer|herd of horses|herd of buffalo|herd of sheep|herd of goats|herd of zebras
 flock|flock of sheep|flock of birds|flock of geese|flock of seagulls|flock of pigeons
@@ -336,7 +378,7 @@ Farrow|farrow of piglets|farrow of pigs
 Rangale|rangale of deer
 Den|den of snakes|den of foxes|den of wolves
 Roost|roost of bats|roost of birds
-Pair|couple|pair of horses
+Pair|couple|pair of horses|couple of hounds
 Brace|brace of ducks|brace of pheasants|brace of grouse
 Menagerie
 Livestock
@@ -432,6 +474,161 @@ Loveliness|loveliness of ladybugs|loveliness of ladybirds
 Hatch|hatch of flies
 Escargatoire|escargatoire of snails
 Clew|clew of worms
+Chine|chine of polecats
+Clash|clash of bucks
+Corps|corps of giraffes
+Culture|culture of bacteria
+Doylt|doylt of swine|doylt of pigs
+Fleet|fleet of mudhens|fleet of birds
+Flick|flick of rabbits|flick of hares
+Gatling|gatling of woodpeckers
+Generation|generation of vipers
+Hedge|hedge of herons
+Hill|hill of ruffs
+Hum|hum of bees
+Infestation|infestation of lice|infestation of rats
+Kine|kine of cows
+Mews|mews of hawks
+Pomp|pomp of pekingese
+Puddling|puddling of mallards|puddling of ducks
+Raffle|raffle of turkeys
+Rumpus|rumpus of baboons
+Seething|seething of eels
+Steam|steam of minnows
+Sute|sute of mallards|suit of mallards
+Tok|tok of capercaillie
+Turmoil|turmoil of porpoises
+Bew|bew of partridges
+Blessing|blessing of unicorns|blessing of narwhals
+Chain|chain of bobolinks
+Coil|coil of teal|coil of wigeon
+Cornucopia|cornucopia of slugs
+Crown|crown of kingfishers
+Glittering|glittering of hummingbirds
+Tune|tune of hummingbirds
+Gobble|gobble of turkeys
+Grumble|grumble of pugs
+Lap|lap of cod
+Mask|mask of raccoons
+Pladge|pladge of wasps
+Roll|roll of armadillos
+Sett|set|sett of badgers|set of badgers
+Smuck|smuck of jellyfish
+Stuck|stuck of jellyfish
+Stream|stream of minnows
+Tuxedo|tuxedo of penguins
+Whisper|whisper of snipe
+Wobble|wobble of ostriches
+Screech|screech of gulls
+Squirm|squirm of worms
+Concentration|concentration of kingfishers
+Realm|realm of kingfishers
+Rattle|rattle of kingfishers
+Scattering|scattering of herons
+Regatta|regatta of swans
+Game|game of swans
+Wilderness|wilderness of monkeys
+Pouch|pouch of pelicans
+Brief|brief of pelicans
+Lump|lump of toads
+Cavvy|cavvy of horses
+Curfew|curfew of curlews
+Soar|soar of eagles
+Regiment|regiment of flamingos
+Conventicle|conventicle of magpies
+Study|study of owls
+Stew|stew of oystercatchers
+Pulchritude|pulchritude of peacocks
+Constable|constable of ravens
+Contradiction|contradiction of sandpipers
+Volley|volley of snipe
+Winnowing|winnowing of snipe
+Crew|crew of sparrows
+Affliction|affliction of starlings
+Constellation|constellation of starlings
+Filth|filth of starlings
+Vulgarity|vulgarity of starlings
+Swoop|swoop of swallows|swoop of swifts
+Eyrar|eyrar of swans
+Diving|diving of teal
+Omniscience|omniscience of godwits
+Pantheon|pantheon of godwits
+Salon|salon of curlews
+Glister|glister of goldfinches
+Drum|drum of goldfinches
+Trimming|trimming of finches
+Happiness|happiness of larks
+Mumble|mumble of moles
+Mission|mission of monkeys
+Clat|clat of worms
+Rainbow|rainbow of butterflies
+Cran|cran of herring
+Fry|fry of fish
+Spawn|spawn of frogs|frogspawn
+Poultry
+Cattle
+Fauna
+Piggery
+Rabbitry
+Hennery
+Goosery
+Pigeonry
+Fishery
+Hatchery
+Formicary|formicary of ants
+Termitary
+Vespiary
+Superpod|superpod of dolphins
+Supercolony|supercolony of ants
+Bait ball|baitball
+Dog team|sled team|dogsled team
+Pack train
+Camel train
+Stampede|stampede of cattle
+Bachelor herd
+Breeding herd
+Nursery herd
+Maternity colony
+Mixed flock
+Megaherd|superherd
+Legion|legion of ants
+Totter|totter of giraffes
+Crossing|crossing of zebras
+Stripe|stripe of zebras
+Cupboard|cupboard of pandas
+Bamboo|bamboo of pandas
+Cling|cling of koalas
+Twack|twack of ducks
+Waddling|waddling of ducks
+Chevron|chevron of geese
+Station|station of herons
+Pose|pose of herons
+Sunning|sunning of cormorants
+Stooping|stooping of falcons
+Jugging|jugging of partridges|jug of quail
+Shake|shake of quail
+Ponderance|ponderance of plovers
+Invisibleness|invisibleness of plovers
+Rave|rave of ravens
+Looming|looming of owls
+Silence|silence of owls
+Circlage|circlage of house martins
+Rash|rash of thrushes
+Meinie|meinie of sparrows
+Sownder|sownder of swans
+Cord|cord of woodcocks
+Whirlagust|whirlagust of woodpeckers
+Meal|meal of vultures
+Crop|crop of turkeys
+Dropping|dropping of pigeons
+Staff|staff of hawks
+Scale|scale of fish
+Quantity|quantity of smelt
+Community|community of flies
+State|state of ants
+Hood|hood of snails
+Froggery|froggery of frogs
+Snuggle|snuggle of sloths
 
 [drop]
 

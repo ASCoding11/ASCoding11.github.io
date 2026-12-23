@@ -106,6 +106,238 @@ pokemon mini
 [deep]
 
 [add]
+Atari 1200XL
+Atari 65XE
+Atari 130XE
+Atari 520ST
+Atari 1040ST
+Atari 800XL
+Amiga 600
+Amiga 2000
+Amiga 3000
+Amiga 4000
+MSX2
+Commodore 116
+Commodore PET 2001
+Spectrum 128
+Spectrum +2
+Spectrum +3
+Amstrad CPC 464
+Amstrad CPC 6128
+Sharp X68000 Compact
+PC-6001
+PC-8801
+PC-9801
+Philips CD-i 210
+Coleco Telstar Alpha
+Magnavox Odyssey 500
+Magnavox Odyssey 2000
+Magnavox Odyssey 3000
+Oculus DK1
+Oculus DK2
+HTC Vive XR Elite
+Pico Neo 3
+HTC Vive Pro
+Oculus Go
+Oculus Quest|meta quest 1
+Apple Vision Pro
+Samsung Gear VR
+Nintendo Labo VR
+Bigscreen Beyond
+Pico 4
+Anbernic RG353V
+Anbernic RG405M
+Anbernic RG556
+Retroid Pocket 4 Pro
+Retroid Pocket Mini
+AYN Thor
+OneXFly
+Ayaneo 2
+Ayaneo Air
+Ayaneo Pocket S
+Zotac Zone
+Razer Edge
+PlayStation Vita TV
+Commodore 64 Mini|thec64 mini
+TheC64
+Atari Gamestation Pro
+Neo Geo MVS
+Neo Geo Pocket Color
+Game and Watch Super Mario Bros
+Game and Watch The Legend of Zelda
+Atari 400
+Atari 800
+Atari ST
+Atari Falcon
+Philips Videopac G7000
+Sega SC-3000|sc 3000
+Sega Teradrive
+Sega Game Gear Micro
+Sega Mega Drive|mega drive
+Sega Mega-CD|mega cd
+Sega 32X
+Sega Beena
+Sega Advanced Pico Beena
+Sega Toylet
+Sega Dreamcast VMU
+PC Engine
+PC Engine GT
+PC Engine Duo
+TurboGrafx-CD
+Sharp C1
+Sharp X68000
+Sharp X1
+NEC PC-88|pc 88
+NEC PC-98|pc 98
+FM-7
+Fujitsu FM Towns
+Amstrad CPC
+Commodore 16
+Commodore Plus 4
+Commodore VIC-20|vic 20
+Commodore CDTV
+Commodore 128
+Amiga 1200
+BBC Micro
+Acorn Electron
+Acorn Archimedes
+Sinclair ZX81|zx81
+ZX Spectrum Next
+Oric 1
+Dragon 32
+Tandy TRS-80|trs 80
+Tandy CoCo|trs 80 color computer
+Texas Instruments TI-99 4A|ti 99 4a
+Apple II
+Mattel Aquarius
+Mattel HyperScan
+Mattel Electronics Football
+Coleco Adam
+Coleco ColecoVision Flashback
+Emerson Arcadia 2001
+Interton VC 4000
+Radofin 1292
+Bally Professional Arcade
+Atari 2600 Jr
+Atari Flashback 9
+Atari Lynx II
+Atari VCS 2021
+Nintendo Game Boy Light|game boy light
+Nintendo Virtual Boy
+Nintendo 2DS XL
+Nintendo Entertainment System|nes console
+Nintendo Power Famicom
+Nintendo Color TV-Game 6
+Nintendo Color TV-Game 15
+Nintendo Color TV-Game Racing 112
+Nintendo Color TV-Game Block Breaker
+Nintendo Computer TV-Game
+Nintendo Game and Watch Ball
+Nintendo Pokemon Pikachu|pocket pikachu
+Pokemon Pikachu 2 GS
+Pocket Sakura
+Tamagotchi
+Digimon Virtual Pet|digivice
+Bandai WonderSwan Color
+Bandai Tamagotchi Uni
+Tiger R-Zone
+Tiger Game.com Pocket Pro
+Milton Bradley Microvision
+Epoch Super Cassette Vision
+Epoch Game Pocket Computer
+Casio PV-1000
+Casio PV-2000
+Sord M5
+Takara Video Challenger
+Hanimex Pencil II
+VTech V.Smile Pocket
+VTech V.Smile Motion
+VTech MobiGo
+VTech InnoTab
+LeapFrog LeapPad
+LeapFrog Leapster GS
+LeapFrog Leapster TV
+Sony PocketStation
+Nvidia Shield Portable
+Mad Catz MOJO
+GameStick Lite
+Atari Cosmos
+Atari 5200 SuperSystem
+Atari XE Game System
+Bandai Pippin Atmark|pippin atmark
+Bandai Wonderswan Crystal
+Bandai Design Master Senshi Mangajin
+Bandai Super Note Club
+Nokia N-Gage QD
+Panasonic Jungle
+Sega Genesis 3
+Sega Genesis CDX|cdx
+Sega Multi-Mega
+JVC X'Eye|jvc xeye
+Pioneer LaserActive
+Memorex VIS
+Tandy VIS
+FM Towns Marty 2
+NEC PC-FX
+NEC SuperGrafx
+NEC TurboExpress
+Sega SG-1000 II
+Sega Game Gear
+Atari Video Computer System
+Nintendo GameCube
+Nintendo Wii U
+Analogue Super Nt
+Analogue Mega Sg
+Hyperkin RetroN 5|retron 5
+Hyperkin RetroN 3
+RetroN 77
+Hyperkin Supaboy
+Generation NEX
+Sega Genesis Firecore
+AtGames Legends Ultimate
+AtGames Legends Flashback
+Arcade1Up
+iiRcade
+Polycade
+Pandora Box
+Pandora Handheld|openpandora
+Dingoo A320
+JXD S7300
+Game Park GP32
+PiBoy DMG
+ClockworkPi GameShell
+ModRetro M64
+Panic Playdate
+Evercade Alpha
+Evercade Super Pocket
+Blaze Evercade
+Super NES Classic|snes classic|snes mini
+NES Classic|nes mini
+PlayStation Classic Mini
+Sega Mega Drive Mini
+Neo Geo X Gold
+Intellivision Sprint
+Intellivision II
+INTV System III
+Sears Super Pong
+Magnavox Odyssey 100
+Magnavox Odyssey 200
+Magnavox Odyssey 300
+Magnavox Odyssey 4000
+Coleco Telstar Arcade
+Coleco Telstar Combat
+APF M1000
+Fairchild Video Entertainment System
+Videopac+ G7400|g7400
+Binatone TV Master
+Soundic Pong
+Ultravision
+Atari Super Pong
+Atari Video Music
+Coleco Quiz Wiz
+Coleco Head to Head
+Mattel Auto Race
+Mattel Football
 # ---- 2025 and 2026 hardware the list lacked
 Steam Machine|valve steam machine|steam box|steambox|gabecube
 Steam Frame|valve steam frame
@@ -202,6 +434,883 @@ philips cd-i|philips cdi
 arcade machine|arcade game|arcade machines
 atari flashback 2|atari flashback|flashback
 atari video pinball|video pinball console
+Anbernic RG35XX Plus
+Anbernic RG35XX H
+Anbernic RG35XX SP
+Anbernic RG28XX
+Anbernic RG34XX
+Anbernic RG40XX H
+Anbernic RG40XX V
+Anbernic RG350
+Anbernic RG350M
+Anbernic RG280V
+Anbernic RG300
+Anbernic RG351P
+Anbernic RG351M
+Anbernic RG351V
+Anbernic RG351MP
+Anbernic RG552
+Anbernic RG353P
+Anbernic RG353M
+Anbernic RG503
+Anbernic RG505
+Anbernic RG405V
+Anbernic RG406V
+Anbernic RG406H
+Anbernic RG Cube
+Anbernic RG CubeXX
+Anbernic RG Nano
+Anbernic RG ARC
+Anbernic RG477M
+Anbernic RG557
+Anbernic RG34XXSP
+Anbernic Win600
+Retroid Pocket 2 Plus
+Retroid Pocket 3
+Retroid Pocket 3 Plus
+Retroid Pocket Flip
+Retroid Pocket Flip 2
+Retroid Pocket 6
+Retroid Pocket Classic
+Miyoo A30
+Miyoo Flip
+TrimUI Smart
+TrimUI Smart Pro
+TrimUI Brick
+TrimUI Model S
+Powkiddy RGB30
+Powkiddy RGB10
+Powkiddy RGB20S
+Powkiddy X55
+Powkiddy V90
+Powkiddy RK2023
+Powkiddy A20
+Powkiddy Q90
+Powkiddy X18S
+Powkiddy RGB10 Max 3
+Powkiddy V10
+Data Frog SF2000
+R36S
+R35S
+GKD Pixel
+GKD Mini Plus
+GKD350H
+Game Kiddy Pixel 2
+BittBoy
+PocketGo
+PocketGo S30
+PocketGo 2|New PocketGo|Bittboy PocketGo 2
+LDK Game
+MagicX XU10
+MagicX Mini Zero 28
+MagicX Zero 40
+AYN Odin 2 Mini
+AYN Odin 2 Portal
+AYN Odin Lite
+AYN Loki
+AYN Loki Zero
+AYN Odin 3
+Ayaneo Next
+Ayaneo Geek
+Ayaneo Kun
+Ayaneo Flip DS
+Ayaneo Flip KB
+Ayaneo Pocket Air
+Ayaneo Pocket Micro
+Ayaneo Pocket DMG
+Ayaneo Pocket Evo
+Ayaneo Air Plus
+Ayaneo Air 1S
+Ayaneo 3
+Ayaneo Pocket ACE
+Ayaneo Pocket DS
+Ayaneo Next Lite
+Ayaneo 2021
+Ayaneo Air Pro
+GPD Win 3
+GPD Win Mini
+GPD Win Max 2
+GPD Win 5
+GPD XP
+GPD XP Plus
+GPD Q9
+GPD G5A
+OneXPlayer Mini
+OneXPlayer X1
+OneXPlayer X1 Mini
+OneXFly F1 Pro
+OneXPlayer G1
+OneXSugar
+Aokzoe A1
+Aokzoe A1 Pro
+Aokzoe A2
+MSI Claw 8 AI Plus
+MSI Claw 7 AI Plus
+MSI Claw A8
+Acer Nitro Blaze 7
+Acer Nitro Blaze 11
+Alienware UFO
+Dell Alienware Alpha
+Smach Z
+Antec Core HS
+Tencent Sunday Dragon 3D One
+Terrans Force Handle 5
+Abxylute
+Abxylute One Pro
+Atari Flashback 3
+Atari Flashback 4
+Atari Flashback 5
+Atari Flashback 6
+Atari Flashback 7
+Atari Flashback 8
+Atari Flashback X
+Atari Flashback 50th Anniversary
+Atari Jaguar II
+Atari TT030
+Atari Mega STE
+Atari 600XL
+Atari 1450XLD
+Atari 2800
+Atari 3200
+Atari Touch Me
+Atari Ultra Pong
+Atari Gamestation Go
+Hi-Saturn|Hitachi Hi-Saturn
+Sega Pluto
+Sega Master System 3
+Sega Dreamcast Divers 2000
+Sega Genesis Flashback HD
+Sega Mega Drive Ultimate Portable
+Mega Drive 4
+Mega Drive Portable
+Master System Evolution
+Master System Compact
+Master System Super Compact
+Master System Girl
+SNK MVSX
+Famicom Box
+Super Famicom Box
+Game and Watch Donkey Kong
+Game and Watch Multi Screen
+Game and Watch Octopus
+Game and Watch Fire
+Game and Watch Parachute
+Game and Watch Mario Bros
+Game and Watch Crystal Screen
+Game and Watch Panorama
+Game and Watch Tabletop
+Game and Watch Micro Vs System
+Game and Watch Super Color
+Nintendo Mini Classics
+Pokewalker
+Net Yaroze
+Sony MSX HitBit
+Sony SMC-777
+Oculus Rift S
+HTC Vive Cosmos
+HTC Vive Focus 3
+HTC Vive Focus Vision
+HTC Vive Pro 2
+HTC Vive Flow
+Pico 4 Ultra
+Pico G3
+Pico Neo 2
+HP Reverb G2
+Pimax 8K
+Pimax 5K Plus
+Pimax Crystal
+Samsung Odyssey Plus
+Samsung Galaxy XR
+Lenovo Explorer
+Acer Windows Mixed Reality Headset
+Google Cardboard
+Google Daydream View
+Varjo Aero
+Sega VR
+Atari Jaguar VR
+Forte VFX1
+Virtuality 1000
+Victormaxx Stuntmaster
+Nano Pets
+Digimon Pendulum
+Digimon Vital Bracelet
+Tamagotchi Connection
+Tamagotchi On
+Tamagotchi Pix
+Tamagotchi Smart
+Tamagotchi Paradise
+Pixel Chix
+Bitzee
+Punirunes
+Mattel Electronics Basketball
+Mattel Electronics Baseball
+Mattel Electronics Hockey
+Mattel Electronics Soccer
+Mattel Electronics Football 2
+Mattel Intellivision Flashback
+Intellivision III
+Coleco Mini Arcade
+Coleco Pac-Man tabletop
+Coleco Electronic Quarterback
+Coleco Total Control 4
+Coleco Telstar Galaxy
+Coleco Telstar Regent
+Coleco Telstar Sportsman
+Coleco Telstar Deluxe
+Coleco Evolved Mini Arcade
+Simon|Milton Bradley Simon
+Merlin|Parker Brothers Merlin
+Entex Space Invader
+Tomy Tutor Play
+Tomy Pyuuta
+Tomy Blip
+Bandai LCD Solarpower
+Bandai TV Jack 1000
+Bandai TV Jack 1200
+Bandai TV Jack 1500
+Bandai TV Jack 2500
+Bandai TV Jack 3000
+Bandai TV Jack 8000
+Bandai Intellivision
+Bandai Let's TV Play Classic
+Epoch TV Baseball
+Epoch System 10
+Casio PV-7
+Casio MX-10
+Panasonic 3DO FZ-1
+Panasonic 3DO FZ-10
+Goldstar 3DO
+Sanyo 3DO Try
+Panasonic CF-2700
+Philips CD-i 450
+Philips CD-i 910
+Philips CD-i 220
+Philips CD-i 550
+Philips Odyssey 2001
+Philips Odyssey 2100
+Philips Odyssey 200
+Philips Tele-Spiel ES-2203
+Philips Tele-Spiel ES-2204
+Philips Tele-Spiel ES-2207
+Philips Tele-Spiel ES-2208
+Philips Tele-Spiel ES-2218
+Philips P2000
+Magnavox Odyssey 400
+Magnavox Odyssey 5000
+Odyssey 3 Command Center|Magnavox Odyssey 3|Odyssey 3
+Magnavox Odyssey 4305
+Sears Tele-Games Pong
+Sears Tele-Games Super Video Arcade
+Sears Speedway IV
+Sears Hockey Pong
+Sears Pong IV
+Sears Motocross
+Tandy TRS-80 Color Computer 2
+Tandy TRS-80 Color Computer 3
+Tandy 1000
+TRS-80 Model I
+TRS-80 Model III
+TRS-80 Model 4
+TRS-80 MC-10
+Tandy Pocket Computer
+Channel F System II|Fairchild Channel F System II|Channel F II
+Saba Videoplay
+Saba Videoplay 2
+Luxor Video Entertainment System
+ITT Telematch Processor
+Nordmende Teleplay
+Grandstand Video Entertainment Computer
+Adman Grandstand 2000
+Grandstand 3600
+Grandstand Colour Programmable
+Binatone TV Master MK IV
+Binatone TV Master MK 6
+Binatone TV Master MK 8
+Binatone TV Master MK 10
+Binatone Superstar
+Binatone Colour TV Game
+Videomaster Home T.V. Game
+Videomaster Superscore
+Videomaster Star Chess
+Videomaster Colourscore
+Videomaster Olympic
+Prinztronic Micro 5500
+Prinztronic Tournament
+Hanimex TVG-070C
+Hanimex 7771
+Hanimex HMG 2650
+Hanimex SD 050
+Soundic SD-290
+Soundic MPT-03
+Rowtron Television Computer System
+Voltmace Database
+Acetronic MPU-1000
+Acetronic MPU-2000
+Audiosonic PP-1292
+Radofin 1392
+Radofin Tele-Sports
+Radofin Tele-Sports III
+Radofin Tele-Sports IV
+Prinztronic VC-6000
+Teleng Television Computer System
+Lansay 1392
+Grundig Super Play Computer 4000
+ITMC MPT-05
+Rollet Video-Color
+Ormatu 2001
+Tunix Home Arcade
+Intercord XL 2000
+Schmid TVG 2000
+Tempest MPT-03
+Polybrain Video Computer Game
+Poppy MPT-03
+Tryom Video Game Brain
+Unisonic Champion 2711
+Unisonic Tournament 2000
+Unisonic Sportsman T101
+Unisonic Olympian 2600
+APF TV Fun 401
+APF TV Fun 402
+APF TV Fun 405
+APF TV Fun 406
+APF TV Fun 442
+APF TV Fun 444
+Interact Home Computer
+RCA Studio III
+RCA COSMAC VIP
+COSMAC Elf
+Telmac 1800
+Mego Fabulous Fred
+VTech V.Smile Baby
+VTech V.Smile Cyber Pocket
+VTech V.Reader
+VTech InnoTab 2
+VTech InnoTab 3
+VTech InnoTab Max
+VTech MobiGo 2
+VTech Genius Leader
+VTech PreComputer Power Pad
+VTech Laser 200
+VTech Laser 310
+VTech Laser 500
+VTech Storio
+VTech Storio 2
+VTech Storio 3S
+VTech IQ Unlimited
+VTech Whiz Kid
+LeapFrog Leapster L-Max
+LeapFrog Leapster 2
+LeapFrog LeapPad 2
+LeapFrog LeapPad 3
+LeapFrog LeapPad Ultra
+LeapFrog LeapPad Platinum
+LeapFrog LeapPad Jr
+LeapFrog LeapPad Academy
+LeapFrog LeapPad Glo
+LeapFrog Epic
+LeapFrog LeapBand
+LeapFrog Zippity
+LeapFrog ClickStart
+LeapFrog Rockit Twist
+LeapFrog Turbo Twist
+LeapFrog iQuest
+LeapFrog My First LeapPad
+LeapFrog Quantum Pad
+LeapFrog LeapLand Adventures
+Fisher-Price Pixter Color
+Fisher-Price Pixter Multimedia
+Fisher-Price Smart Cycle
+Fisher-Price iXL
+Fisher-Price Fun 2 Learn Computer Cool School
+Fisher-Price InteracTV
+Fisher-Price Learn Through Music
+Jakks Pacific TV Games|Jakks TV Games|Plug It In and Play TV Games
+Jakks Telestory
+Namco Plug and Play
+Ms. Pac-Man Plug and Play
+Pac-Man Connect and Play
+Radica Play TV
+Radica Arcade Legends|Radica Genesis Plug and Play
+Radica Space Invaders
+Radica Digi Makeover
+20Q|Radica 20Q
+Toymax Activision TV Games
+Toymax Arcadia
+Majesco Frogger TV Arcade
+Konami Live Plug and Play
+Konami Arcade Advanced
+Techno Source Intellivision 25
+Techno Source Intellivision 10
+Basic Fun Arcade Classics
+Basic Fun Oregon Trail handheld
+My Arcade Pocket Player
+My Arcade Micro Player
+My Arcade Nano Player
+My Arcade Gamer V
+My Arcade Pixel Classic
+My Arcade Go Gamer
+My Arcade Retro Champ
+My Arcade Super Retro Champ
+My Arcade Data East Classics
+Arcade1Up Countercade
+Arcade1Up Partycade
+Arcade1Up Infinity Game Table
+Numskull Quarter Arcades
+Replicade|New Wave Toys Replicade
+Super Impulse Micro Arcade
+Hasbro ION Educational Gaming System
+Hasbro Pox
+Zone 40
+Zone 60
+Zone 100
+WiWi 18
+MiWi
+Popstation
+PCP Station
+SouljaGame Console
+SouljaGame Handheld
+PolyStation 2
+PolyStation 3
+Funstation 3
+PX-3600
+GameStation 5
+X-Game 360
+Micro Genius|Micro Genius IQ-501
+Micro Genius IQ-1000
+Dendy Classic
+Dendy Junior
+Dendy Classic 2
+Dendy Junior II
+Subor SB-486
+Little Master
+Family Game
+Turbo Game CCE
+Top Game VG-9000
+Bit System
+Hi-Top Game
+Geniecom
+Dynavision 2
+Dynavision 3
+Dynavision 4
+Dynavision Xtreme
+Dynavision Radical
+CCE Supergame
+Dismac VJ 9000
+Dactar
+Splicevision
+Onyx Jr
+Canal 3
+Supergame VG 2800
+Mega Drive 3
+Master System 3 Collection
+Master System Handy
+Tectoy MD Play
+Tectoy Zeenix
+Tectoy Zeenix Pro
+GB Boy Colour
+GB Boy Classic
+FunnyPlaying FPGBC
+Analogue 8
+Retro-Bit Super Retro Trio Plus
+Retro-Bit Super Retro Cade
+Retro-Bit Generations
+Retro-Bit Retro Duo Portable
+Retro-Bit Res Plus
+Retro-Bit Go Retro Portable
+Hyperkin RetroN 1
+Hyperkin RetroN 2
+Hyperkin RetroN 3 HD
+Hyperkin RetroN Sq
+Hyperkin RetroN 1 HD
+Hyperkin RetroN 2 HD
+Hyperkin RetroN GX
+Hyperkin SupaBoy S
+Hyperkin SupaBoy SFC
+Hyperkin SmartBoy
+Hyperkin Mega 95
+Hyperkin MegaRetroN HD
+Hyperkin Ultra Retron
+Yobo FC 3 Plus
+FC Mobile II
+FC 16 Go
+GenMobile
+Gen-X Dual Station
+Old Skool Classiq 2
+Old Skool Classiq N
+Columbus Circle 16 Bit Pocket MD
+RetroUSB AVS
+Polymega Remix
+AtGames Legends Pinball
+AtGames Legends Gamer
+AtGames Legends Core
+AtGames Legends Connect
+AtGames Blast
+Pandora's Box 3D
+Pandora's Box 4S
+Pandora's Box 5S
+Pandora's Box 6
+Pandora's Box 9
+Pandora's Box DX
+Pandora's Box 12
+Pandora Box 18S
+Pandora Saga
+Super Console X
+Super Console X Pro
+Super Console X Cube
+Super Console X2
+Super Console X3
+Super Console X5 Pro
+Kinhank Super Console X King
+Game Stick Lite 4K
+GD10 Game Stick
+M8 Game Stick
+X2 Plus Game Stick
+SUP Game Box 400 in 1
+G5 Retro Handheld
+Game Box G11
+G11 Pro
+X7 Handheld
+X12 Plus
+X6 Handheld
+X9 Handheld
+X16 Handheld
+X20 Handheld
+X40 Handheld
+X80 Handheld
+Q400 Handheld
+JXD S7800B
+JXD S192
+JXD S602
+JXD S601
+JXD S5110
+JXD S7100
+JXD V5000
+JXD F3000
+GPD G7
+GPD Q88
+GPD G58
+Much i5
+Much W1
+Much G2
+MOQI i7S
+Yinlips YDPG18
+GP2X Caanoo
+Odroid Go Advance
+Odroid Go Super
+Odroid Go Ultra
+Odroid XU4 OGST
+PiBoy XRS
+PiBoy Mini
+RetroFlag GPi Case
+RetroFlag GPi Case 2
+RetroFlag GPi Case 2W
+PicoSystem|Pimoroni PicoSystem
+32blit|Pimoroni 32blit
+Arduboy FX
+Arduboy Mini
+Thumby Color
+Gamebuino Meta
+MAKERbuino
+TinyCircuits Tiny Arcade
+PocketSprite
+Meowbit
+Kittenbot Meowbit
+Micro:bit Retro Arcade
+GameGo
+PyGamer|Adafruit PyGamer
+PewPew
+XGameStation Micro Edition
+XGameStation Pico
+Nuon Samsung N-501
+Samsung Nuon N-2000
+Toshiba SD-2300 Nuon
+RCA DRC300N Nuon
+Samsung Gam Boy
+Samsung Aladdin Boy
+Samsung Super Gam Boy
+Samsung Saturn
+Hyundai Super Comboy
+Hyundai Comboy 64
+Hyundai Mini Comboy
+Daewoo Zemmix Neo
+Sharp X1 Twin
+Sharp X68000 XVI
+Sharp X68030
+Sharp MZ-700
+Sharp MZ-80K
+Sharp MZ-2500
+PC Engine CD-ROM2
+PC-FXGA
+NEC PC-6601
+NEC PC-8001
+NEC PC-8201
+NEC PC-9821
+NEC PC-100
+Fujitsu FM-8
+Fujitsu FM-77
+Fujitsu FM-77AV
+Fujitsu FM Towns II
+Fujitsu FM Towns Car Marty
+Fujitsu FM-11
+Fujitsu FM-16 Beta
+Hitachi Basic Master
+Hitachi MB-H1
+Toshiba Pasopia 7
+Toshiba HX-10
+Sanyo MPC-100
+Sanyo PHC-25
+Mitsubishi ML-8000
+Yamaha CX5M
+Yamaha YIS-503
+Canon V-20
+Spectravideo SV-318
+Spectravideo SV-328
+Spectravideo SVI-728
+MSX2 Plus
+MSX Turbo R
+Panasonic FS-A1
+Panasonic FS-A1GT
+Sony HB-F1
+Sony HB-10
+Philips NMS 8250
+Philips VG-8020
+Gradiente Expert
+Sharp Hotbit
+Talent MSX
+1chipMSX
+Omega MSX
+MSX0
+MSX3
+Commodore 64C
+Commodore SX-64
+Commodore 65
+Commodore 128D
+Commodore MAX Machine
+Commodore PET 4032
+Commodore PET 8032
+Commodore CBM-II
+Commodore 264
+Commodore LCD
+Commodore Amiga 1000
+Commodore Amiga 500 Plus
+Commodore Amiga CD32
+Commodore Amiga 1500
+Commodore Amiga 3000T
+Commodore Amiga 4000T
+C64 Direct-to-TV|C64DTV|Commodore 64 Direct-to-TV
+TheVIC20
+The A1200
+Commodore 64x
+Commodore 64 Ultimate
+Mega65
+C-One
+Commander X16
+Foenix F256K
+Agon Light
+Neo6502
+ZX Spectrum 48K
+ZX Spectrum 16K
+ZX80
+Sinclair QL
+ZX Evolution
+ZX-Uno
+Timex Sinclair 1000
+Timex Sinclair 1500
+Timex Sinclair 2068
+Timex Computer 2048
+Pentagon 128
+Scorpion ZS-256
+Didaktik Gama
+Didaktik M
+Hobbit computer
+Elektronika BK-0010
+Elektronika BK-0011M
+Elektronika IM-01
+Elektronika IM-02
+Elektronika IM-03
+Elektronika IM-04
+Elektronika IM-09
+Elektronika IM-10
+Elektronika IM-11 Lunokhod
+Elektronika IM-12
+Elektronika IM-13
+Elektronika IM-15
+Elektronika IM-16
+Elektronika IM-18
+Elektronika IM-19
+Elektronika IM-22
+Elektronika IM-32
+Elektronika IM-33
+Elektronika IM-50
+Elektronika 24-01
+Elektronika MG-09
+Elektronika MG-13
+Elektronika MG-50
+Elektronika Video Sport 3
+Elektronika Eksi Video 01
+Elektronika Eksi Video 02
+Palestra-02
+Vector-06C
+Agat-7
+Agat-9
+Korvet
+Radio-86RK
+Mikrosha
+Specialist
+Orion-128
+Lviv PC-01
+Poisk
+Robotron KC 85
+Robotron KC 87
+Robotron Z 1013
+KC compact
+Amstrad CPC 664
+Amstrad CPC 472
+Amstrad 464 Plus
+Amstrad 6128 Plus
+Amstrad PCW 8256
+Amstrad PC1512
+Amstrad NC100
+Amstrad E-m@iler Plus
+Acorn Atom
+Acorn BBC Master
+BBC Master Compact
+BBC Micro Model B
+BBC Micro Model A
+Acorn A3000
+Acorn A3010
+Acorn A5000
+Acorn RiscPC
+Acorn A7000
+Acorn A4000
+Acorn A310
+Acorn A440
+Dragon 64
+Dragon 200
+Oric Atmos
+Oric Telestrat
+Camputers Lynx
+Memotech MTX500
+Memotech MTX512
+Enterprise 64
+Enterprise 128
+Jupiter Ace
+Grundy NewBrain
+Tatung Einstein
+Mattel Aquarius II
+Texas Instruments TI-99/4
+TI-99/8
+Apple IIe
+Apple IIc
+Apple IIGS
+Apple II Plus
+Apple III
+Apple Lisa 2
+Apple Pippin @World
+IBM PCjr
+Exidy Sorcerer
+Ohio Scientific Challenger 1P
+Thomson MO5
+Thomson TO7
+Thomson TO7/70
+Thomson TO8
+Thomson MO6
+Thomson TO9
+Matra Alice
+Matra Alice 32
+Matra Alice 90
+Exelvision EXL 100
+Hector HRX
+Philips VG 5000
+Micronique Hector 2HR
+Videopac N60
+Jopac JO7400
+Radiola Jet 25
+Schneider 7400
+Brandt Jopac
+Siera G7000
+Continental Edison JO 1450
+Universum TV Multi-Spiel 2006
+Universum Color Multi-Spiel 4014
+Grundig Tele-Spiel 1
+Körting Tele-Multi-Play 825
+Blaupunkt TV Action
+ITT Odyssee
+Zanussi Play-O-Tronic
+Overkal|Inter Electronica Overkal
+Tesla XD 8001
+Videoton Sportron 101
+Videoton Sportron 103
+Tomy TV Fun 401
+Tomy TV Fun 501
+Tomy TV Fun 602
+Tomy TV Fun 701
+Tomy TV Fun 801
+Tomy TV Fun 901
+Toshiba Visicom
+Toshiba TVG-610
+Hitachi VG-104
+Sharp TV Game XG-106
+Epoch System 10 M2
+Bit 90
+Bit 60
+Tiger R-Zone X.P.G.
+Tiger R-Zone SuperScreen
+Turbo Twist Brain Quest
+Cybiko Xtreme
+Snail OBox
+Snail W3D
+Huawei Tron
+ZTE FunBox
+Archos GamePad 2
+Tencent TGP Box
+Subor Z Plus|Subor Z+
+Eedoo CT510
+Ultimate Zone 3
+Zone 3D
+Zone 7 in 1
+Wireless 60
+Wireless Air 60
+Zone Mini
+Lexibook TV Game Console JG7420
+Lexibook Compact Cyber Arcade
+Lexibook Cyber Arcade Pocket
+Millennium Arcade 250
+Millennium M505
+Coolbaby RS-97
+Coolbaby RS-8
+Coolboy RS-6
+PVP Station Light 3000
+PXP 3 Slim Station|PXP3
+FC Pocket
+Game Axe|GameAxe|Redant Game Axe
+Top Guy|NC-3000 Top Guy
+Game Theory Admiral
+GB Station Light
+GB Station Light 2
+Revo K101
+Revo K101 Plus
+Exeq Game Box
+Exeq Set
+EXEQ Net
+Exeq Ray
+Ritmix RZX-40
+DVTech Nimbus
+Simba's Junior
+Magistr Drive 2
+Magistr Titan 3
+Magistr X
+Hamy 4
+Retro Genesis HD Ultra
+Retro Genesis 8 Bit
+Dendy Smart
+V-Saturn|JVC V-Saturn|Victor V-Saturn
+Wondermega|Sega Wondermega|JVC Wondermega|Victor Wondermega
+GameKing 2|Timetop GameKing 2
+GameKing 3|Timetop GameKing 3
+Game Axe Color
+Giga Pets|Tiger Giga Pets
+VideoBrain Family Computer|VideoBrain|Video Brain
 
 [drop]
 # Page titles that are a kind of machine or a whole family, not a machine.
@@ -258,7 +1367,6 @@ N-Gage QD
 WonderSwan Color
 SwanCrystal
 New Nintendo 3DS XL
-Super Game Boy 2
 Evercade VS
 Evercade EXP
 GPD Win 2

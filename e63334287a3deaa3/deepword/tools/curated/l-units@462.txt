@@ -44,6 +44,50 @@ planck length
 verst
 
 [add]
+Palm
+Cable length
+Shackle
+Mickey
+Microinch
+Survey foot
+Statute mile
+Light nanosecond
+Earth radius
+Gunter's chain
+Engineer's chain
+Thou
+Pace
+Roman pace
+Megameter
+Em
+En
+Micrometre
+Centimetre
+Millimetre
+Kilometre
+Hubble length
+Beard second
+Barn megaparsec
+Cun
+German mile
+Swedish mile
+Norwegian mil|norwegian mile
+Royal cubit
+Irish mile
+Scots mile|scottish mile
+Scots ell
+English ell
+Flemish ell
+Rhineland rod
+Roman foot
+French foot|pied du roi
+French inch
+French league|lieue
+Braccio
+Palmo
+Legua
+Khet
+Remen
 # Lengths the hand-written filter misses, each a real unit of length.
 smoot
 barleycorn
@@ -73,7 +117,6 @@ decametre
 hectometre
 picometre
 femtometre
-megametre
 gigametre
 lunar distance
 solar radius
@@ -100,3 +143,230 @@ megalithic yard
 rack unit
 x unit
 attoparsec
+kilolight year
+megalight year
+gigalight year
+light millisecond
+light microsecond
+marine league
+sea mile
+data mile
+radar mile
+telegraph mile
+metric mile
+country mile
+kiloyard
+rin
+fen
+bu
+kanejaku
+kujirajaku
+sok
+khuep
+niu
+sen
+yot
+gaj
+hath
+depa
+hasta
+jengkal
+braza
+zira
+parmak
+kulac
+farsakh
+barid
+dhira
+farsang
+zar
+amah
+zeret
+etzba
+parsa
+iteru
+djeba
+shesep
+orguia
+dolichos
+diaulos
+passus
+stadium
+leuga
+actus
+palmus
+cubitus
+decempeda
+pertica
+liniya
+pyad
+lokot
+codo
+pulgada
+cuarta
+estadal
+cuerda
+braca
+polegada
+covado
+toesa
+perche
+aune
+encablure
+brasse
+fuss
+zoll
+elle
+rute
+duim
+voet
+roede
+mijl
+streep
+tum
+fot
+famn
+stang
+kvartmil
+fjardingsvag
+favn
+tomme
+linje
+virsta
+peninkulma
+syli
+kyynara
+vaaksa
+kortteli
+fall
+bohr
+stoney length
+compton wavelength
+classical electron radius
+sheppey
+potrzebie
+football field
+kyu
+big point
+scaled point
+mondopoint
+pixel
+kenning
+spat
+Hair's breadth|hairs breadth|hairsbreadth|hairbreadth
+Stone's throw|stones throw
+Bowshot
+City block|block
+Car length
+Boat length
+Gry
+Sabbath day's journey|sabbath days journey
+Lug
+Goad
+Cloth yard
+Fistmele
+Pygme
+Orthodoron
+Kondylos
+Hemipodion
+Kalamos
+Amma
+Hippikon
+Vitasti
+Gavyuti
+Danda
+Yin
+Mo
+Ja
+Pun
+Jeong
+Thuoc
+Tac
+Truong
+Krabiat
+Taung
+Htwa
+Maik
+Taing
+Isba
+Qabda
+Shibr
+Cemmatl
+Rikra
+Tupu
+Anana
+Iwilei
+Hailima
+Muku
+Lokiec
+Staje
+Pret
+Loket
+Sah
+Provazec
+Hon
+Ol
+Lab
+Huvelyk
+Rof
+Merfold
+Stanjen
+Prajina
+Piede
+Miglio
+Passo
+Raso
+Xiber
+Qasba
+Scots inch
+Scots foot
+Scots chain
+Irish perch
+Welsh mile
+Italian mile
+Dutch mile
+Danish mile
+Prussian mile
+Austrian mile
+Hungarian mile
+Russian mile
+Polish mile
+Portuguese mile
+Bohemian mile
+Rhineland foot|prussian foot
+Vienna foot
+Swedish foot
+Danish foot
+Amsterdam foot
+Drusian foot
+Attic foot
+Doric foot
+Byzantine foot
+Indian survey foot
+Clarke's foot|clarkes foot
+Sears foot
+Metric foot
+Metric inch
+Nippur cubit
+Common cubit
+Long cubit
+Angstrom star
+Micromicron
+Millimicron
+Skein
+Hank
+Spindle
+Heer
+Neck
+Short head
+Wiener Klafter|vienna klafter
+Vienna inch
+Ramsden's link|ramsdens link
+Half mile
+Quarter mile
+Eighth mile
+Kilofoot
+Light-fortnight|light fortnight
+Earth diameter
+Solar diameter
+Lunar radius

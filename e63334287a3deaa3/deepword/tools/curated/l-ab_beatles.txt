@@ -181,6 +181,137 @@ In Spite of All the Danger|in spite of all the danger
 That Means a Lot|that means a lot
 If You've Got Trouble|if youve got trouble
 Not Guilty|not guilty beatles
+Baby You're a Rich Man|baby youre a rich man
+I Call Your Name
+Bésame Mucho|besame mucho
+Searchin'|searchin|searching
+Like Dreamers Do
+Hello Little Girl
+Love of the Loved
+Three Cool Cats
+The Sheik of Araby|sheik of araby
+You'll Be Mine|youll be mine
+Cayenne
+12-Bar Original|12 bar original|twelve bar original
+You Know What to Do
+Come and Get It
+Teddy Boy
+Junk
+All Things Must Pass
+What's the New Mary Jane|whats the new mary jane
+Child of Nature
+Circles
+Sour Milk Sea
+Step Inside Love
+Los Paranoias
+Lucille
+I Got a Woman
+Sure to Fall
+Clarabella
+Young Blood
+Carol
+Soldier of Love
+Lend Me Your Comb
+Johnny B. Goode|johnny b goode
+Memphis, Tennessee|memphis tennessee|memphis
+To Know Her Is to Love Her
+Nothin' Shakin'|nothin shakin|nothing shakin
+I'm Gonna Sit Right Down and Cry|im gonna sit right down and cry
+Crying, Waiting, Hoping|crying waiting hoping
+Don't Ever Change|dont ever change
+Ooh! My Soul|ooh my soul
+The Hippy Hippy Shake|hippy hippy shake
+Sweet Little Sixteen
+Lonesome Tears in My Eyes
+So How Come
+I Just Don't Understand|i just dont understand
+A Shot of Rhythm and Blues|shot of rhythm and blues
+Some Other Guy
+That's All Right|thats all right
+I Forgot to Remember to Forget
+Too Much Monkey Business
+I'm Talking About You|im talking about you
+Shout
+Hallelujah I Love Her So
+Take Good Care of My Baby
+Mailman, Bring Me No More Blues|mailman bring me no more blues
+How Do You Do It
+Rip It Up
+Shake, Rattle and Roll|shake rattle and roll
+Blue Suede Shoes
+Why (Can't You Love Me Again)|why cant you love me again
+Glad All Over
+Sgt. Pepper's Lonely Hearts Club Band (Reprise)|sgt peppers reprise|sgt peppers lonely hearts club band reprise
+Keep Your Hands Off My Baby
+I'll Be on My Way
+The Honeymoon Song
+I Got to Find My Baby
+From Us to You
+Beautiful Dreamer
+Hey Hey Hey Hey|kansas city hey hey hey hey
+Happy Birthday Dear Saturday Club
+That'll Be the Day
+Moonlight Bay
+The Saints|when the saints go marching in
+Sweet Georgia Brown
+Take Out Some Insurance on Me Baby|take out some insurance
+Nobody's Child
+If You Love Me Baby
+Your Feet's Too Big
+Red Sails in the Sunset
+I Remember You
+Reminiscing
+Little Queenie
+Falling in Love Again
+Be-Bop-A-Lula
+Red Hot
+Sheila
+Where Have You Been All My Life
+I Wish I Could Shimmy Like My Sister Kate|shimmy like kate|shimmy shake
+September in the Rain
+Save the Last Dance for Me
+Rocker
+Watching Rainbows
+Commonwealth
+Suzy Parker
+Madman
+The Walk
+Hi-Heel Sneakers|high heel sneakers
+Because I Know You Love Me So
+Fancy My Chances with You
+Too Bad About Sorrows
+Just Fun
+I Lost My Little Girl
+Thinking of Linking
+Won't You Please Say Goodbye
+Looking Glass
+Winston's Walk
+Catswalk
+Hot as Sun
+Bad to Me
+I'm in Love
+Can You Take Me Back
+Etcetera
+Carnival of Light
+Jessie's Dream
+Shirley's Wild Accordion
+Jazz Piano Song
+Everywhere It's Christmas
+Please Don't Bring Your Banjo Back
+Plenty of Jam Jars
+Happy Christmas Happy New Year
+Gnik Nus
+Pepperland
+Sea of Time
+Sea of Holes
+Sea of Monsters
+March of the Meanies
+Pepperland Laid Waste
+Yellow Submarine in Pepperland
+A Beginning
+The Palace of the King of the Birds
+Paul's Piano Piece
+Whole Lotta Shakin' Goin' On
 
 [drop]
 # Data copies of hand-written songs: their names are spellings above.

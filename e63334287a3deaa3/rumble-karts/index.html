@@ -6,6 +6,7 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Garage while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="rumble-karts" data-name="Rumble Karts" data-items="rk-driver rk-kart rk-wheels rk-horn rk-wreck" data-locker="#bGarage" data-gate="garage"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#8fd3ff">
 <title>Rumble Karts – Free Multiplayer Kart Battle Game Online</title>
@@ -344,6 +345,9 @@ body.touch #hint,body.touch #itemTip{bottom:calc(210px + var(--sab))}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../modelkit.js"></script>
+<script src="../carkit.js"></script>
+<script src="props.js"></script> <!-- crates, walls, trees and weapons (see README) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -629,7 +633,7 @@ sun.position.set(40, 90, 30);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -72, right: 72, top: 72, bottom: -72, near: 20, far: 220 });
-sun.shadow.bias = -0.0006;
+sun.shadow.bias = -0.0006; sun.shadow.normalBias = .1;
 scene.add(sun, sun.target);
 const SUN_OFF = new THREE.Vector3(40, 90, 30);
 // Shadows only need to cover what's near the player, so the shadow box follows the action:
@@ -694,6 +698,13 @@ function rrect(g, x, y, w, h, r) {
 }
 const lam = (color, extra) => new THREE.MeshLambertMaterial(Object.assign({ color }, extra || {}));
 
+// ---------- models ----------
+// Karts come from ../carkit.js, everything else from props.js; both paint their shapes point by point, so one plain
+// material (vc) draws them all. FANCY is off on touch screens, which get simpler shapes and no reflections.
+MK.linear = false;                                  // this game writes its colours straight to the screen
+const FANCY = !matchMedia('(pointer: coarse)').matches;
+const RP = window.RumbleProps(THREE, FANCY ? 1 : 0), vc = extra => lam(0xffffff, Object.assign({ vertexColors: true }, extra || {})), propMat = vc();
+
 // ---------- sky ----------
 // One dome with a painted sky (a top-to-horizon fade, clouds and the sun) and one ring of far-off hills, per map. The
 // dome follows the camera so it never gets closer; the hills stay put, so they slide behind the trees as you drive.
@@ -710,7 +721,7 @@ function buildSky(L, G, seed) {
     g.fillStyle = gr; g.fillRect(0, 0, w, hz + 1);
     g.fillStyle = fogHex; g.fillRect(0, hz, w, h - hz);
     const fade = g.createLinearGradient(0, hz - h * .05, 0, hz + 2);          // the horizon melts into the haze the ground fades to
-    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, fogHex);
+    fade.addColorStop(0, fogHex + '00'); fade.addColorStop(1, fogHex);
     if (!D.glow) { g.fillStyle = fade; g.fillRect(0, hz - h * .05, w, h * .05 + 2); }
     const blob = (x, y, rx, ry, col, a, soft) => {
       for (const ox of [-w, 0, w]) {
@@ -785,7 +796,7 @@ function setMap(i) {
   scene.background.setHex(L.sky); scene.fog.color.setHex(L.fogColor || L.sky); scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
   hemi.color.setHex(L.hemi[0]); hemi.groundColor.setHex(L.hemi[1]); hemi.intensity = L.hemi[2];
   sun.color.setHex(L.sun[0]); sun.intensity = L.sun[1];
-  world.sky = buildSky(L, G, 31 + i * 977);
+  world.sky = buildSky(L, G, 31 + i * 977); kartEnv(L);
 
   // ground around the arena
   const groundTex = canvasTex(256, 256, (g, w, h) => {      // soft light and dark patches, drawn so the texture tiles
@@ -887,79 +898,61 @@ function setMap(i) {
   }
 
   // perimeter barriers
-  const LEN = ARENA * 2 + 4;
+  const LEN = ARENA * 2 + 4, barGeo = RP.barrier(LEN), barMat = lam(0xffffff, { map: stripeTex(L.barrier[0], L.barrier[1], LEN / 3, 1) });
   for (const [x, z, r] of [[0, ARENA + 1, 0], [0, -ARENA - 1, 0], [ARENA + 1, 0, 1], [-ARENA - 1, 0, 1]]) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(LEN, 2.2, 2), lam(0xffffff, { map: stripeTex(L.barrier[0], L.barrier[1], LEN / 3, 1) }));
-    m.position.set(x, 1.1, z); if (r) m.rotation.y = Math.PI / 2; add(m);
+    const m = new THREE.Mesh(barGeo, barMat);
+    m.position.set(x, 0, z); if (r) m.rotation.y = Math.PI / 2; add(m);
   }
 
-  // blocks
-  const wallMat = M.id === 'frost' ? lam(L.wall, { transparent: true, opacity: .88 }) : lam(L.wall), capMat = lam(L.cap);
-  const crateTex = canvasTex(128, 128, (g, w, h) => {
-    g.fillStyle = '#d4924f'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#b8743a'; for (let y = 0; y < h; y += 32) g.fillRect(0, y + 28, w, 4);
-    g.strokeStyle = '#8f5526'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12);
-    g.beginPath(); g.moveTo(12, 12); g.lineTo(w - 12, h - 12); g.stroke();
-  });
-  const crateMat = lam(0xffffff, { map: crateTex });
-  const steelMat = lam(0xffffff, { map: canvasTex(128, 128, (g, w, h) => {
-    g.fillStyle = '#6d6880'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a5570'; g.fillRect(0, 54, w, 20);
-    g.fillStyle = '#ffc93c'; for (let x = -20; x < w; x += 24) { g.beginPath(); g.moveTo(x, 54); g.lineTo(x + 12, 54); g.lineTo(x + 32, 74); g.lineTo(x + 20, 74); g.fill(); }
-    g.fillStyle = '#9d98b2'; for (const [x, y] of [[12, 12], [116, 12], [12, 116], [116, 116]]) { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); }
-  }) });
-  const snowMat = lam(0xffffff);
+  // Everything that stands still is joined into one mesh for each quarter of the arena (solid), so a map full of crates,
+  // walls and towers is a handful of draw calls and the quarters behind you are skipped. Clear ice has its own (clear).
+  const quarters = [[], [], [], []], clear = [];
+  const solid = (g, x, z, y = 0, ry = 0) => quarters[(x > 0 ? 1 : 0) + (z > 0 ? 2 : 0)].push(MK.at(g, x, y, z, 0, ry));
   for (const b of OB_BOX) {
+    const w = b.w * 2, d = b.d * 2, sd = Math.round(b.x * 7 + b.z * 13) + 999;
     if (b.k === 'crate' || b.k === 'steel') {
-      const mat = b.k === 'steel' ? steelMat : crateMat;
-      const m = new THREE.Mesh(new THREE.BoxGeometry(b.w * 2, b.h, b.d * 2), mat); m.position.set(b.x, b.h / 2, b.z); add(m);
-      const top = new THREE.Mesh(new THREE.BoxGeometry(b.w * 1.3, b.h * .7, b.d * 1.3), mat);
-      top.position.set(b.x + .3, b.h + b.h * .35, b.z - .2); top.rotation.y = .5; add(top);
-      if (M.id === 'frost') { const s = new THREE.Mesh(new THREE.BoxGeometry(b.w * 2 + .2, .35, b.d * 2 + .2), snowMat); s.position.set(b.x, b.h + .12, b.z); add(s); }
-    } else {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(b.w * 2, b.h, b.d * 2), wallMat); m.position.set(b.x, b.h / 2, b.z); add(m);
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(b.w * 2 + .3, .35, b.d * 2 + .3), capMat); cap.position.set(b.x, b.h + .17, b.z); add(cap);
-    }
+      const make = b.k === 'steel' ? RP.steel : RP.crate;
+      solid(make(w, b.h, d, sd), b.x, b.z); solid(make(b.w * 1.3, b.h * .7, b.d * 1.3, sd + 1), b.x + .3, b.z - .2, b.h, .5);
+      if (M.id === 'frost') { solid(MK.paint(MK.box(w + .16, .3, d + .16, .14, 1), '#ffffff'), b.x, b.z, b.h + .08); solid(MK.paint(MK.box(b.w * 1.3 + .12, .24, b.d * 1.3 + .12, .11, 1), '#ffffff'), b.x + .3, b.z - .2, b.h * 1.7 + .06, .5); }
+    } else if (M.id === 'frost') { clear.push(MK.at(RP.wall(w, b.h, d, L.wall, null), b.x, 0, b.z)); solid(RP.wall(w, b.h, d, null, L.cap), b.x, b.z); }
+    else solid(RP.wall(w, b.h, d, L.wall, L.cap), b.x, b.z);
   }
-  const pillarMat = lam(0xffffff, { map: stripeTex(L.barrier[0], L.barrier[1], 4, 1.5) });
+  const drums = [];
   for (const c of OB_CIR) {
     if (c.k === 'tower') {
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(c.r, c.r + .6, c.h, 28), lam(0xdcd9ea)); base.position.set(c.x, c.h / 2, c.z); add(base);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(c.r + .08, c.r + .08, .9, 28), lam(0xff4d6d)); band.position.set(c.x, c.h - 1.3, c.z); add(band, false);
-      const top = new THREE.Mesh(new THREE.CylinderGeometry(c.r - 1.5, c.r + .2, 1.4, 28), lam(0xffc93c)); top.position.set(c.x, c.h + .7, c.z); add(top);
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, 9, 8), lam(0x39334f)); pole.position.set(c.x, c.h + 5.5, c.z); add(pole, false);
-      const flag = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2), lam(0xff4d6d, { side: THREE.DoubleSide })); flag.position.set(c.x + 1.7, c.h + 8.8, c.z); add(flag, false);
-      world.flag = flag;
-    } else if (c.k === 'pillar') {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(c.r, c.r, c.h, 20), pillarMat); m.position.set(c.x, c.h / 2, c.z); add(m);
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(c.r + .25, c.r + .25, .4, 20), lam(0x39334f)); cap.position.set(c.x, c.h + .2, c.z); add(cap, false);
-    } else if (c.k === 'spire') {
-      const iceMat = lam(0xa9dcff, { transparent: true, opacity: .9, emissive: new THREE.Color(0x103050) });
-      const m = new THREE.Mesh(new THREE.ConeGeometry(c.r, c.h, 6), iceMat); m.position.set(c.x, c.h / 2, c.z); add(m);
-      for (let n = 0; n < 3; n++) { const a = n * TAU / 3 + c.x, s = new THREE.Mesh(new THREE.ConeGeometry(c.r * .45, c.h * .45, 5), iceMat); s.position.set(c.x + Math.cos(a) * c.r * .9, c.h * .22, c.z + Math.sin(a) * c.r * .9); s.rotation.z = Math.cos(a) * .35; s.rotation.x = -Math.sin(a) * .35; add(s); }
-    } else if (c.k === 'igloo') {
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(c.r, 24, 12, 0, TAU, 0, Math.PI / 2), lam(0xf4f9ff)); dome.position.set(c.x, 0, c.z); dome.scale.y = c.h / c.r; add(dome);
-      const ang = Math.atan2(-c.x, -c.z), door = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 1.6, 16, 1, false, 0, Math.PI), lam(0xe6f0fa));
-      door.rotation.z = Math.PI / 2; door.rotation.y = ang + Math.PI / 2; door.position.set(c.x + Math.sin(ang) * c.r * .92, .1, c.z + Math.cos(ang) * c.r * .92); add(door);
-    } else if (c.k === 'furnace') {
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(c.r, c.r + .8, c.h, 24), lam(0x4a4458)); body.position.set(c.x, c.h / 2, c.z); add(body);
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(c.r + .1, c.r + .1, .8, 24), lam(0xffffff, { map: stripeTex('#1b1733', '#ffc93c', 8, 1) })); band.position.set(c.x, 1, c.z); add(band, false);
+      solid(RP.tower(c.r, c.h), c.x, c.z);
+      const flag = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2, 10, 1), lam(0xff4d6d, { side: THREE.DoubleSide })), fp = flag.geometry.attributes.position; flag.geometry.translate(1.75, 0, 0); flag.position.set(c.x, c.h + 9, c.z); add(flag, false);
+      world.flag = flag; world.anim.push((dt, t) => { for (let i = 0; i < fp.count; i++) { const u = fp.getX(i) / 3.4; fp.setZ(i, Math.sin(t * 5 - u * 6) * .28 * u); } fp.needsUpdate = true; });
+    } else if (c.k === 'pillar') { solid(RP.pillarEnds(c.r, c.h), c.x, c.z); drums.push(c); }
+    else if (c.k === 'spire') clear.push(MK.at(RP.spire(c.r, c.h, Math.round(c.x * 3 + c.z * 5) + 500), c.x, 0, c.z));
+    else if (c.k === 'igloo') solid(RP.igloo(c.r, c.h, Math.atan2(-c.x, -c.z)), c.x, c.z);
+    else if (c.k === 'furnace') {
+      solid(RP.furnace(c.r, c.h), c.x, c.z);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(c.r + .72, c.r + .86, .8, 32, 1, true), lam(0xffffff, { map: stripeTex('#1b1733', '#ffc93c', 8, 1) })); band.position.set(c.x, 1, c.z); add(band, false);
       const glowMat = new THREE.MeshBasicMaterial({ color: 0xff7a2b });
       const mouth = new THREE.Mesh(new THREE.CylinderGeometry(c.r - .6, c.r - .6, .25, 24), glowMat); mouth.position.set(c.x, c.h + .05, c.z); add(mouth, false, false);
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(c.r - .3, .35, 8, 28), lam(0x2b2632)); rim.rotation.x = Math.PI / 2; rim.position.set(c.x, c.h + .1, c.z); add(rim, false);
       let sparkT = 0;
       world.anim.push((dt, t) => {
         glowMat.color.setHSL(.06 + Math.sin(t * 3) * .015, 1, .52 + Math.sin(t * 7.3) * .06);
         sparkT -= dt; if (sparkT <= 0) { sparkT = rand(.05, .15); particle({ x: c.x + rand(-2, 2), y: c.h + .4, z: c.z + rand(-2, 2), vy: rand(4, 9), vx: rand(-1.5, 1.5), vz: rand(-1.5, 1.5), life: rand(.5, 1), size: rand(.15, .3), color: Math.random() < .5 ? '#ffc93c' : '#ff6a2b', grav: -4 }); }
       });
     } else if (c.k === 'stack') {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(c.r * .85, c.r, c.h, 16), lam(0x4a4458)); m.position.set(c.x, c.h / 2, c.z); add(m);
-      for (const y of [2.2, c.h - 1.2]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(c.r * .95, c.r * .95, .6, 16), lam(0xffffff, { map: stripeTex('#1b1733', '#ffc93c', 5, 1) })); b.position.set(c.x, y, c.z); add(b, false); }
-      const glow = new THREE.Mesh(new THREE.CylinderGeometry(c.r * .7, c.r * .7, .2, 16), new THREE.MeshBasicMaterial({ color: 0xff8a3d })); glow.position.set(c.x, c.h + .02, c.z); add(glow, false, false);
+      solid(RP.stack(c.r, c.h), c.x, c.z); drums.push(c);
       let smokeT = rand(0, 1);
       world.anim.push(dt => {
         smokeT -= dt; if (smokeT <= 0) { smokeT = rand(.25, .5); particle({ x: c.x + rand(-.4, .4), y: c.h + .5, z: c.z + rand(-.4, .4), vy: rand(2, 3.5), vx: rand(-.4, .8), vz: rand(-.4, .4), life: rand(1.6, 2.4), size: rand(.7, 1.1), grow: 2.2, color: '#4a4052', op: .5, drag: .3 }); }
       });
     }
+  }
+  for (const q of quarters) if (q.length) add(new THREE.Mesh(MK.join(q), propMat));
+  if (clear.length) add(new THREE.Mesh(MK.join(clear), vc({ transparent: true, opacity: .92, emissive: new THREE.Color(0x0c2236) })));
+  // the striped parts of pillars and chimneys keep a picture, one draw call for all of them
+  if (drums.length) {
+    const c0 = drums[0], stack = c0.k === 'stack', o = new THREE.Object3D(), n = stack ? 2 : 1;
+    const im = new THREE.InstancedMesh(stack ? new THREE.CylinderGeometry(c0.r * .97, c0.r * .97, .7, 24, 1, true) : RP.drum(c0.r, c0.h), lam(0xffffff, { map: stack ? stripeTex('#1b1733', '#ffc93c', 5, 1) : stripeTex(L.barrier[0], L.barrier[1], 4, 1.5) }), drums.length * n);
+    drums.forEach((c, i) => (stack ? [2.2, c.h - 1.5] : [0]).forEach((y, j) => { o.position.set(c.x, y, c.z); o.updateMatrix(); im.setMatrixAt(i * n + j, o.matrix); }));
+    im.frustumCulled = false; add(im, !stack, false);
+    if (stack) { const gl = new THREE.InstancedMesh(new THREE.CircleGeometry(c0.r * .7, 18).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff8a3d }), drums.length); drums.forEach((c, i) => { o.position.set(c.x, c.h - .1, c.z); o.updateMatrix(); gl.setMatrixAt(i, o.matrix); }); gl.frustumCulled = false; add(gl, false, false); }
   }
 
   // boost pads
@@ -975,33 +968,35 @@ function setMap(i) {
 
   // scenery outside the arena
   let seed = 7 + i * 101; const srand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3();
+  const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), pos = new THREE.Vector3(), mtxY = new THREE.Vector3(0, 1, 0);
   if (L.scenery === 'trees' || L.scenery === 'snow') {
-    const N = 90, trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.5, .7, 3, 6), lam(0x8a5a3b), N);
-    const crowns = new THREE.InstancedMesh(new THREE.ConeGeometry(3.2, 7, 7), lam(L.scenery === 'snow' ? 0x2f7a5c : 0x3f9e4d), N);
-    const caps = L.scenery === 'snow' ? new THREE.InstancedMesh(new THREE.ConeGeometry(2, 3.4, 7), lam(0xffffff), N) : null;
+    const N = 90, snow = L.scenery === 'snow', pines = new THREE.InstancedMesh(RP.pine(snow), vc(), N), tone = new THREE.Color();
     for (let n = 0; n < N; n++) {
       const a = srand() * TAU, r = ARENA + 18 + srand() * 90, s = .8 + srand() * .8, x = Math.cos(a) * r, z = Math.sin(a) * r;
-      sc.set(s, s, s); pos.set(x, 1.5 * s, z); mtx.compose(pos, q, sc); trunks.setMatrixAt(n, mtx);
-      pos.set(x, 6.2 * s, z); mtx.compose(pos, q, sc); crowns.setMatrixAt(n, mtx);
-      if (caps) { pos.set(x, 8.6 * s, z); mtx.compose(pos, q, sc); caps.setMatrixAt(n, mtx); }
+      sc.set(s, s * (.9 + .3 * ((n * 7) % 5) / 4), s); pos.set(x, 0, z); q.setFromAxisAngle(mtxY, n * 2.4); mtx.compose(pos, q, sc); pines.setMatrixAt(n, mtx);
+      const v = .86 + .24 * ((n * 11) % 7) / 6; pines.setColorAt(n, tone.setRGB(v * (snow ? 1 : .95 + .12 * (n % 3)), v, v));
     }
-    crowns.castShadow = true; G.add(trunks, crowns); if (caps) G.add(caps);
+    q.identity(); G.add(pines);
+    if (!snow) {                                                   // bushes along the fence
+      const B = FANCY ? 54 : 30, bushes = new THREE.InstancedMesh(RP.bush('#58b45a'), vc(), B);
+      for (let n = 0; n < B; n++) { const e = n % 4, u = (srand() * 2 - 1) * (ARENA + 8), o = ARENA + 5 + srand() * 9, s = 1 + srand() * 1.5; pos.set(e < 2 ? u : e === 2 ? o : -o, 0, e < 2 ? (e ? o : -o) : u); sc.set(s, s * .9, s); q.setFromAxisAngle(mtxY, srand() * TAU); mtx.compose(pos, q, sc); bushes.setMatrixAt(n, mtx); }
+      q.identity(); G.add(bushes);
+    }
     if (L.scenery === 'snow') {
-      const drifts = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), lam(0xffffff), 40);
+      const drifts = new THREE.InstancedMesh(RP.drift(), vc(), 40);
       for (let n = 0; n < 40; n++) { const a = srand() * TAU, r = ARENA + 6 + srand() * 40, s = 2 + srand() * 4; sc.set(s * 1.6, s * .5, s); pos.set(Math.cos(a) * r, 0, Math.sin(a) * r); mtx.compose(pos, q, sc); drifts.setMatrixAt(n, mtx); }
       G.add(drifts);
     }
   } else {
-    const N = 70, rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), lam(0x3a3340), N);
+    const N = 70, rocks = new THREE.InstancedMesh(RP.rock('#4a4152', '#2a1c26'), vc(), N);
     for (let n = 0; n < N; n++) {
       const a = srand() * TAU, r = ARENA + 10 + srand() * 100, s = 1.5 + srand() * 5;
       sc.set(s, s * (.6 + srand() * .8), s); pos.set(Math.cos(a) * r, s * .3, Math.sin(a) * r);
       q.setFromEuler(new THREE.Euler(srand() * 3, srand() * 3, 0)); mtx.compose(pos, q, sc); rocks.setMatrixAt(n, mtx);
     }
     q.identity(); rocks.castShadow = true; G.add(rocks);
-    const volcano = new THREE.Mesh(new THREE.ConeGeometry(70, 60, 24, 1, true), lam(0x2a2230)); volcano.position.set(-80, 26, -250); G.add(volcano);
-    const crater = new THREE.Mesh(new THREE.CircleGeometry(14, 20), new THREE.MeshBasicMaterial({ color: 0xff6a2b, fog: false })); crater.rotation.x = -Math.PI / 2; crater.position.set(-80, 49, -250); G.add(crater);
+    const volcano = new THREE.Mesh(RP.volcano(), vc()); volcano.position.set(-80, -4, -250); G.add(volcano);
+    const crater = new THREE.Mesh(new THREE.CircleGeometry(14, 20), new THREE.MeshBasicMaterial({ color: 0xff6a2b, fog: false })); crater.rotation.x = -Math.PI / 2; crater.position.set(-80, 51, -250); G.add(crater);
   }
 
   buildBoxes();
@@ -1019,7 +1014,7 @@ const itemTex = canvasTex(128, 128, (g, w, h) => {
   g.font = '700 84px Arial Black, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineWidth = 10; g.strokeText('?', 64, 70); g.fillStyle = '#fff'; g.fillText('?', 64, 70);
 });
-const boxGeo = new THREE.BoxGeometry(1.9, 1.9, 1.9), boxMat = new THREE.MeshLambertMaterial({ map: itemTex });
+const boxGeo = RP.roundCube(1.96, .26), boxMat = new THREE.MeshLambertMaterial({ map: itemTex });
 const boxes = [];
 // Soft round shadows on the floor under karts and ? boxes. They are flat patches, not real shadows, so they cost next to
 // nothing and still hold things to the ground when real shadows are switched off on a slow computer.
@@ -1215,24 +1210,34 @@ const EVT = window.BackRoomEvents && BackRoomEvents.turkey;
 const TK = { base: 0x2e2942, body: 0x8a5a2b, chest: 0xa66b34, wing: 0x5a3219, beak: 0xf4a41c, red: 0xd8392b, eye: 0xffffff, ink: 0x1b1733, feather: 0xffc93c };
 const TKON = !!(EVT && EVT.on()), turkeyOn = () => TKON;
 let turkeyGeos = null;
-const turkeyMat = lam(0xffffff, { vertexColors: true });
-// several shapes as one geometry: each is moved into place and (optionally) given a colour as vertex colours
+// Everything on a kart that isn't paint: colours, shine and glow are stored in the shape's points (../modelkit.js). On
+// computers it reflects the map's sky a little (kartEnv); touch screens get the plain version.
+const turkeyMat = MK.mat({ low: !FANCY, env: .55 });
+function kartEnv(L) {
+  if (!FANCY) return;
+  const D = L.dome, hex = v => '#' + new THREE.Color(v).getHexString(), old = scene.environment;
+  scene.environment = MK.env(renderer, { sky: D.top, horizon: D.low, ground: L.floor[0], k: .85, lights: [[SUN_OFF.x, SUN_OFF.y, SUN_OFF.z, 16, D.sun || hex(L.sun[0]), 2.4], [-60, 40, -50, 26, D.mid, .7]] });
+  if (old) old.dispose();
+}
+// several shapes as one geometry: each is moved into place and (optionally) given a colour as vertex colours; a shape that
+// comes painted already (from ../modelkit.js) keeps its colours and shine
 function mergeGeo(parts) {
-  const pos = [], nor = [], col = [], o = new THREE.Object3D(), v = new THREE.Vector3(), n3 = new THREE.Matrix3(), c = new THREE.Color();
+  const pos = [], nor = [], col = [], srf = [], o = new THREE.Object3D(), v = new THREE.Vector3(), n3 = new THREE.Matrix3(), c = new THREE.Color();
   for (const q of parts) {
-    const geo = q.g.index ? q.g.toNonIndexed() : q.g, P = geo.attributes.position, N = geo.attributes.normal;
+    const geo = q.g.index ? q.g.toNonIndexed() : q.g, P = geo.attributes.position, N = geo.attributes.normal, C = q.c == null && geo.attributes.color, S = geo.attributes.surf;
     o.position.set(q.p[0], q.p[1], q.p[2]); o.scale.set(q.s[0], q.s[1], q.s[2]); o.rotation.set(q.r ? q.r[0] : 0, q.r ? q.r[1] : 0, q.r ? q.r[2] : 0); o.updateMatrix();
     n3.getNormalMatrix(o.matrix); c.set(q.c == null ? 0xffffff : q.c);
     for (let i = 0; i < P.count; i++) {
       v.fromBufferAttribute(P, i).applyMatrix4(o.matrix); pos.push(v.x, v.y, v.z);
       v.fromBufferAttribute(N, i).applyMatrix3(n3).normalize(); nor.push(v.x, v.y, v.z);
-      col.push(c.r, c.g, c.b);
+      if (C) col.push(C.getX(i), C.getY(i), C.getZ(i)); else col.push(c.r, c.g, c.b);
+      if (S) srf.push(S.getX(i), S.getY(i), S.getZ(i)); else srf.push(q.c == null ? .35 : .7, 0, 0);
     }
     if (geo !== q.g) geo.dispose();
   }
   const out = new THREE.BufferGeometry();
   out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); out.computeBoundingSphere();
+  out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); out.setAttribute('surf', new THREE.Float32BufferAttribute(srf, 3)); out.computeBoundingSphere();
   return out;
 }
 function turkeyParts() {
@@ -1273,51 +1278,34 @@ function dressKart(P) {
   P.shellG.visible = !on;
 }
 
-// The usual kart body is two meshes made once and shared by every kart, like the turkey: everything in fixed colours
-// (vertex colours) and everything in the driver's paint. A wheel with its rim and hub cap is one shared mesh too.
-const KC = { trim: 0x2e2942, skin: 0xffd2a8, visor: 0x1b1733, tire: 0x23202e, rim: 0x6d6880, hub: 0xd9d6e8, steel: 0x8d8aa0, engine: 0x4a4563, lamp: 0xfff3b0, tail: 0xff3b4e, white: 0xf6f4ff };
+// The usual kart is MK.kart from ../carkit.js: two meshes made once and shared by every kart, like the turkey: everything
+// in the driver's paint, and everything else in its own colours. A wheel with its rim is one shared mesh too.
+const KC = { trim: '#2e2942', tire: '#23202e', rim: '#e4e1f0', hub: '#2e2942' }, KART_D = FANCY ? 1 : 0;
 let kartGeos = null;
 function kartParts() {
   if (kartGeos) return kartGeos;
-  const fixed = [], painted = [], tube = new THREE.CylinderGeometry(1, 1, 1, 8), round = new THREE.CylinderGeometry(1, 1, 1, 14), head = new THREE.SphereGeometry(1, 10, 8), helmet = new THREE.SphereGeometry(.52, 12, 10, 0, TAU, 0, Math.PI * .62), wheelRing = new THREE.TorusGeometry(.3, .07, 5, 10);
-  const F = (g, c, p, s, r) => fixed.push({ g, c, p, s: s || [1, 1, 1], r }), Pn = (g, p, s, r) => painted.push({ g, p, s: s || [1, 1, 1], r });
-  F(cubeGeo, KC.trim, [0, .55, 0], [2.3, .32, 3.5]);                                  // chassis
-  F(cubeGeo, KC.trim, [0, .58, 1.92], [2.5, .3, .4]);                                 // front bumper
-  F(cubeGeo, KC.trim, [0, 1.45, -1.0], [1.25, .85, .3]);                              // seat back
-  for (const sd of [-1, 1]) {
-    F(cubeGeo, KC.trim, [.8 * sd, 1.35, -1.6], [.18, .7, .18]);                       // spoiler posts
-    F(tube, KC.steel, [.45 * sd, .84, -1.62], [.13, .7, .13], [Math.PI / 2, 0, 0]);   // exhaust pipes
-    F(cubeGeo, KC.tail, [.72 * sd, 1.06, -1.36], [.42, .16, .06]);                    // tail lights
-    F(tube, KC.lamp, [.56 * sd, .96, 1.95], [.16, .08, .16], [Math.PI / 2, 0, 0]);    // headlights
-    Pn(cubeGeo, [1.14 * sd, .9, .04], [.34, .38, 1.02]);                              // side pods between the wheels
-    Pn(cubeGeo, [1.32 * sd, 1.62, -1.65], [.07, .46, .8]);                            // spoiler end plates
-  }
-  F(cubeGeo, KC.engine, [0, 1.42, -1.38], [.8, .3, .42]);                             // engine cover behind the seat
-  F(tube, KC.steel, [0, 1.62, -1.38], [.16, .14, .16]);
-  F(wheelRing, KC.trim, [0, 1.45, .45], null, [-.9, 0, 0]);                           // steering wheel
-  F(head, KC.skin, [0, 1.72, -.35], [.34, .34, .34]);                                 // driver
-  F(cubeGeo, KC.visor, [0, 1.86, .06], [.72, .22, .2]);
-  F(round, KC.white, [0, 1.135, 1.3], [.4, .02, .4]);                                  // number roundel on the nose
-  F(cubeGeo, KC.white, [0, 1.826, -1.65], [.5, .02, .7]);                             // stripe on the spoiler
-  Pn(cubeGeo, [0, .98, -.25], [2.0, .6, 2.2]);                                        // body
-  Pn(cubeGeo, [0, .88, 1.3], [1.7, .5, 1.3]);                                         // nose
-  Pn(cubeGeo, [0, 1.75, -1.65], [2.6, .14, .7]);                                      // spoiler
-  Pn(helmet, [0, 1.95, -.4], [1, 1.05, 1.08]);
-  const hubGeo = new THREE.CylinderGeometry(.22, .22, .56, 8).rotateZ(Math.PI / 2), rimGeo = new THREE.CylinderGeometry(.36, .36, .52, 10).rotateZ(Math.PI / 2), one = [1, 1, 1], at = [0, 0, 0];
-  kartGeos = { fixed: mergeGeo(fixed), painted: mergeGeo(painted), wheel: mergeGeo([{ g: wheelGeo, c: KC.tire, p: at, s: one }, { g: rimGeo, c: KC.rim, p: at, s: one }, { g: hubGeo, c: KC.hub, p: at, s: one }]) };
-  for (const g of [tube, round, head, helmet, wheelRing, hubGeo, rimGeo]) g.dispose();
+  const make = d => { const K = MK.kart({ trim: KC.trim, detail: d }); return { fixed: K.trim, painted: K.paint, wheel: MK.wheel({ r: .52, w: .5, size: .62, rim: 'five', c: KC.rim, tyre: KC.tire, hub: KC.hub, metal: .35, sides: 1, detail: d }) }; };
+  kartGeos = make(KART_D); kartGeos.far = FANCY ? make(0) : kartGeos;
   return kartGeos;
+}
+// a kart further off than this is drawn from the simpler shapes (looks only; one dressed in the Garage keeps its own)
+const FAR_KART = 26;
+function lodKart(k) {
+  const P = k.parts, K = kartParts(); if (K.far === K || P.cos || k.cos || k.taunt) { P.far = null; return; }
+  const d = Math.hypot(camera.position.x - k.obj.position.x, camera.position.y - k.obj.position.y, camera.position.z - k.obj.position.z), far = d > FAR_KART + (P.far ? -2 : 2);
+  if (P.far === far) return; P.far = far;
+  const G = far ? K.far : K, M = P.shellG.children; M[0].geometry = G.fixed; M[1].geometry = G.painted; for (const w of P.wheels) w.geometry = G.wheel;
 }
 function buildKart(color) {
   const g = new THREE.Group(), body = new THREE.Group(), shellG = new THREE.Group(); g.add(body); body.add(shellG);
-  // glossy paint: the only shiny material in the game, so karts catch the sun and stand out from the matte world
-  const paint = new THREE.MeshPhongMaterial({ color: new THREE.Color(color), specular: 0x55555f, shininess: 42 });
+  // glossy paint: the shiniest thing in the game, so karts catch the sun and stand out from the matte world
+  const pc = new THREE.Color(color), paint = FANCY ? MK.mat({ env: .45, more: { color: pc } }) : new THREE.MeshPhongMaterial({ color: pc, specular: 0x55555f, shininess: 42, vertexColors: true });
   const K = kartParts();
   for (const [geo, mat] of [[K.fixed, turkeyMat], [K.painted, paint]]) { const m = new THREE.Mesh(geo, mat); m.castShadow = true; shellG.add(m); }
   const wheels = [], pivots = [];
   for (const [x, z, front] of [[-1.2, 1.2, 1], [1.2, 1.2, 1], [-1.25, -1.15, 0], [1.25, -1.15, 0]]) {
     const piv = new THREE.Group(); piv.position.set(x, .52, z); g.add(piv);
-    const w = new THREE.Mesh(K.wheel, turkeyMat); w.castShadow = true; if (!front) w.scale.set(1.1, 1.08, 1.08); piv.add(w);
+    const w = new THREE.Mesh(K.wheel, turkeyMat); w.castShadow = true; if (!front) w.scale.set(1.12, 1.08, 1.08); if (x < 0) w.rotation.y = Math.PI; piv.add(w);      // a wheel has one good side, turned outwards
     wheels.push(w); if (front) pivots.push(piv);
   }
   const shield = new THREE.Mesh(shieldGeo, new THREE.MeshBasicMaterial({ color: 0x5ee8ff, transparent: true, opacity: .28, depthWrite: false }));
@@ -1734,6 +1722,7 @@ class Kart {
       if (this.dripT <= 0 && this.goo > .6) { this.dripT = .12; particle({ ball: true, x: this.x + rand(-1.2, 1.2), y: this.y + .8, z: this.z + rand(-1.6, 1.6), vy: -1, life: .5, size: rand(.15, .3), color: '#fffdf6', grav: -14, op: .9 }); }
     } else if (P.goo.visible) P.goo.visible = false;
     this.wheelRot += this.fwd * dt / .52;
+    lodKart(this);
     for (const w of P.wheels) w.rotation.x = this.wheelRot;
     for (const p of P.pivots) p.rotation.y = -this.steerIn * .42;
     P.body.rotation.z = this.steerIn * clamp(this.fwd / 26, -1, 1) * .07;
@@ -1870,22 +1859,11 @@ function assistAim(k, range, cone, speed) {
 //  Projectiles & mines
 // =====================================================================
 const projectiles = [], mines = [];
-const rocketMatW = lam(0xf4f4f8), rocketMatR = lam(0xff4d6d);
-const RG = {
-  body: new THREE.CylinderGeometry(.28, .28, 1.5, 10).rotateX(Math.PI / 2),
-  nose: new THREE.ConeGeometry(.28, .6, 10).rotateX(Math.PI / 2),
-  fin: new THREE.BoxGeometry(1, .08, .4),
-  glow: new THREE.SphereGeometry(.3, 8, 6),
-  glowMat: new THREE.MeshBasicMaterial({ color: 0xffc93c })
-};
+let rocketGeo = null;
+const RG = { glow: new THREE.SphereGeometry(.3, 8, 6), glowMat: new THREE.MeshBasicMaterial({ color: 0xffc93c }) };
 function makeRocketMesh() {
-  const g = new THREE.Group();
-  const b = new THREE.Mesh(RG.body, rocketMatW); g.add(b);
-  const n = new THREE.Mesh(RG.nose, rocketMatR); n.position.z = 1.05; g.add(n);
-  const f = new THREE.Mesh(RG.fin, rocketMatR); f.position.z = -.55; g.add(f);
-  const f2 = f.clone(); f2.rotation.z = Math.PI / 2; g.add(f2);
-  const glow = new THREE.Mesh(RG.glow, RG.glowMat); glow.position.z = -.85; g.add(glow);
-  g.traverse(m => { if (m.isMesh) m.castShadow = true; });
+  const g = new THREE.Group(), b = new THREE.Mesh(rocketGeo || (rocketGeo = RP.rocket()), propMat); b.castShadow = true; g.add(b);
+  const glow = new THREE.Mesh(RG.glow, RG.glowMat); glow.position.z = -1.02; glow.scale.set(.8, .8, 1.5); g.add(glow);
   return g;
 }
 const bulletGeo = new THREE.BoxGeometry(.22, .22, 1.4), bulletMat = new THREE.MeshBasicMaterial({ color: 0xffe45c });
@@ -1977,7 +1955,7 @@ function updateProjectiles(dt) {
   }
 }
 
-const mineMat = lam(0xff4d6d), mineCapMat = lam(0x39334f);
+let mineGeo = null;
 const decoyMat = new THREE.MeshLambertMaterial({ map: itemTex, color: 0xffc4c4 });   // a faint red tint is the only tell
 function spawnMine(e) {
   if (e.dc) {
@@ -1987,9 +1965,8 @@ function spawnMine(e) {
     Snd.play('mine', e.x, e.z); return;
   }
   const g = new THREE.Group();
-  const d = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.05, .35, 16), mineMat); d.position.y = .18; d.castShadow = true; g.add(d);
-  const c = new THREE.Mesh(new THREE.CylinderGeometry(.45, .5, .2, 12), mineCapMat); c.position.y = .45; g.add(c);
-  const light = new THREE.Mesh(new THREE.SphereGeometry(.2, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffc93c })); light.position.y = .6; g.add(light);
+  const d = new THREE.Mesh(mineGeo || (mineGeo = RP.mine()), propMat); d.castShadow = true; g.add(d);
+  const light = new THREE.Mesh(new THREE.SphereGeometry(.2, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffc93c })); light.position.y = .68; g.add(light);
   g.position.set(e.x, 0, e.z); scene.add(g);
   const age = clamp((Net.now() - e.t) / 1000, 0, .5);
   mines.push({ id: e.id, o: e.o, x: e.x, z: e.z, arm: .9 - age, life: 45, g, light, boom: false });
@@ -2038,12 +2015,11 @@ function updateRings(dt) {
 }
 
 // ---------- boomerang: flies a loop (out one side, back the other) over walls, hits on both passes ----------
-const bmArm = new THREE.BoxGeometry(1.5, .2, .42), bmMatA = lam(0xff8a3d), bmMatB = lam(0xffc93c);
+let boomGeo = null;
 function makeBoomMesh() {
   const g = new THREE.Group(), s = new THREE.Group(); g.add(s);
-  const a = new THREE.Mesh(bmArm, bmMatA); a.position.set(.55, 0, .25); a.rotation.y = -.6; s.add(a);
-  const b = new THREE.Mesh(bmArm, bmMatB); b.position.set(-.55, 0, .25); b.rotation.y = .6; s.add(b);
-  a.castShadow = b.castShadow = true; g.userData.spin = s; return g;
+  const m = new THREE.Mesh(boomGeo || (boomGeo = RP.boomerang()), propMat); m.scale.setScalar(.92); s.add(m);
+  m.castShadow = true; g.userData.spin = s; return g;
 }
 const BOOM_T = 1.8, BOOM_REACH = 30, BOOM_WIDE = 9, BOOM_DMG = 60;
 // Flies out in a shallow arc and comes back along the same arc, so it passes through its target twice.
@@ -2183,16 +2159,13 @@ function updateWeapons(dt) { updateBooms(dt); updateGravity(dt); updateRings(dt)
 // ---------- Copper Popper: a copper grenade that bounces once, booms, then pops four more times ----------
 // Everything runs off the throw's timestamp, so every computer bounces and pops at the same moment,
 // and each computer applies the damage to its own karts (like mines and gravity bombs).
-const cpBody = new THREE.SphereGeometry(.62, 16, 12), cpBand = new THREE.TorusGeometry(.62, .1, 6, 20), cpPin = new THREE.BoxGeometry(.25, .35, .25);
-const cpMat = lam(0xc8743a, { emissive: new THREE.Color(0x3a1a08) }), cpBandMat = lam(0x7a3e18), cpPinMat = lam(0x9d98b2);
+let cpGeo = null; const cpMat = vc({ emissive: new THREE.Color(0x3a1a08) });
 const poppers = [];
 const CP_LAND1 = .45, CP_LAND2 = .72, CP_BOOM = 1.15, CP_POPS = .3, CP_R = 10;   // CP_POPS: delay after the boom
 const CP_COLS = ['#c8743a', '#ffb36b', '#ffe2b0'];
 function spawnPopper(e) {
   const g = new THREE.Group(), s = new THREE.Group(); g.add(s);
-  s.add(new THREE.Mesh(cpBody, cpMat));
-  const band = new THREE.Mesh(cpBand, cpBandMat); band.rotation.x = Math.PI / 2; s.add(band);
-  const pin = new THREE.Mesh(cpPin, cpPinMat); pin.position.y = .7; s.add(pin);
+  s.add(new THREE.Mesh(cpGeo || (cpGeo = RP.popper()), cpMat));
   g.traverse(m => { if (m.isMesh) m.castShadow = true; });
   g.position.set(e.x, 1.2, e.z); scene.add(g);
   const mx = lerp(e.x, e.tx, .7), mz = lerp(e.z, e.tz, .7);
@@ -2255,26 +2228,14 @@ function updatePoppers(dt) {
 // Its whole path is worked out from the throw (walls never move), so every computer sees the same stampede.
 // The thrower's computer decides who gets trampled.
 const BF_SPEED = 33, BF_TIME = 3.4, BF_R = 2.3;
-const bfMats = { body: lam(0x6b4423), dark: lam(0x3b2414), snout: lam(0x8a6a50), horn: lam(0xf2ead8), eye: lam(0x111111) };
+let bfGeo = null;
 function makeBuffalo() {
-  const g = new THREE.Group(), b = new THREE.Group(); g.add(b);
-  const box = (w, h, d, m, x, y, z, par = b) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = true; par.add(o); return o; };
-  box(2.4, 1.8, 3.8, bfMats.body, 0, 2.1, -.3);
-  const hump = new THREE.Mesh(new THREE.SphereGeometry(1.65, 12, 10), bfMats.dark); hump.position.set(0, 2.75, .95); hump.scale.set(1, .95, 1.15); hump.castShadow = true; b.add(hump);
-  const head = new THREE.Group(); head.position.set(0, 2.05, 2.5); b.add(head);
-  box(1.35, 1.3, 1.3, bfMats.dark, 0, 0, 0, head);
-  box(1, .7, .55, bfMats.snout, 0, -.3, .85, head);
-  box(.9, .5, .35, bfMats.dark, 0, -.95, .35, head);               // beard
-  for (const s of [-1, 1]) {
-    const horn = new THREE.Mesh(new THREE.ConeGeometry(.2, 1.1, 8), bfMats.horn); horn.position.set(s * .95, .55, .1); horn.rotation.z = -s * 1.1; horn.castShadow = true; head.add(horn);
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(.11, 8, 6), bfMats.eye); eye.position.set(s * .5, .2, .66); head.add(eye);
-  }
+  const A = bfGeo || (bfGeo = RP.buffalo()), g = new THREE.Group(), b = new THREE.Group(); g.add(b);
+  const put = (geo, par) => { const m = new THREE.Mesh(geo, propMat); m.castShadow = true; par.add(m); return m; };
+  put(A.body, b);
+  const head = new THREE.Group(); head.position.set(0, 2.05, 2.5); b.add(head); put(A.head, head);
   const legs = [];
-  for (const [x, z] of [[-.75, 1.2], [.75, 1.2], [-.75, -1.6], [.75, -1.6]]) {
-    const piv = new THREE.Group(); piv.position.set(x, 1.4, z); b.add(piv);
-    box(.5, 1.45, .5, bfMats.dark, 0, -.7, 0, piv); legs.push(piv);
-  }
-  box(.18, .9, .18, bfMats.dark, 0, 2.3, -2.25).rotation.x = .5;     // tail
+  for (const [x, z] of [[-.72, 1.2], [.72, 1.2], [-.66, -1.6], [.66, -1.6]]) { const piv = new THREE.Group(); piv.position.set(x, 1.4, z); b.add(piv); put(A.leg, piv); legs.push(piv); }
   g.scale.setScalar(1.1);
   g.userData = { legs, body: b, head };
   return g;

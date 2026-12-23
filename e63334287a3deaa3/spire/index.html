@@ -6,9 +6,12 @@
 <script src="es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may open the Wardrobe while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="spire" data-name="Spire" data-items="sp-outfit sp-cheer" data-locker="#wrBtn" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Spire</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/spire/">
+<meta name="description" content="Spire: Race up a tower of random obby sections. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -430,6 +433,7 @@ body.touch #banner b{font-size:clamp(28px,9vw,46px)}
           <div class="setting"><span>Music</span><input id="mus" type="range" min="0" max="1" step=".05"><output id="musOut">40</output></div>
           <div class="setting"><span>Graphics</span><div class="seg" id="gfxSeg"><button type="button" data-q="low">Fast</button><button type="button" data-q="high">Pretty</button></div></div>
           <div class="setting"><span>Guide arrow</span><div class="seg" id="guideSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
+          <div class="setting" id="perkRow" hidden><span>Owner perks</span><div class="seg" id="perkSeg"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>
           <div class="row" style="margin-top:12px"><button class="btn sm alt" id="keysMenu" type="button">Controls</button><div data-lang-toggle></div></div>
         </div>
         <div class="pane" data-pane="help" hidden>
@@ -2079,7 +2083,10 @@ function setView(v,quiet){
 const toggleView=()=>setView(G.view==='fp'?'tp':'fp');
 
 let myHat=store.get('hat','');
-function hatOwned(h){return !!h&&(h.coins?profile.hats.indexOf(h.id)>=0:levelOf(profile.xp).l>=h.lv)}
+// Captains (the site's owners, ../captains.js) wear every hat, level and coin hats alike, without the level or the coins
+// (the owners' rule since 17 Dec 2026). Nothing is bought or saved for it: the profile is left as it is.
+function capHats(){try{const c=window.BackRoomCaptains;return !!(c&&(c.perks?c.perks('spire'):c.captain&&c.captain()))}catch(e){return false}}   // captains' free hats; switch: captains.js perks('spire')
+function hatOwned(h){return !!h&&(capHats()||(h.coins?profile.hats.indexOf(h.id)>=0:levelOf(profile.xp).l>=h.lv))}
 if(!hatOwned(HATS.find(h=>h.id===myHat)))myHat='';
 function makeMe(){
   if(G.av)G.av.dispose();
@@ -3112,6 +3119,11 @@ $('mus').oninput=()=>setMus($('mus').value);$('mus2').oninput=()=>setMus($('mus2
 const renderGfx=()=>{for(const b of $('gfxSeg').children)b.setAttribute('aria-pressed',String(b.dataset.q===gfx))};
 const renderGuide=()=>{for(const b of $('guideSeg').children)b.setAttribute('aria-pressed',String(b.dataset.v==='1'===guideOn))};
 $('guideSeg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;guideOn=b.dataset.v==='1';store.set('guide',guideOn);renderGuide();sfx('ui')};
+// Owner perks (captains only): every hat for free; Off plays like everyone else (captains.js perks('spire')).
+const renderPerk=()=>{const C=window.BackRoomCaptains,r=$('perkRow');r.hidden=!(C&&C.captain&&C.captain()&&C.perksOn);if(r.hidden)return;const on=C.perksOn('spire');for(const b of $('perkSeg').children)b.setAttribute('aria-pressed',String(b.dataset.v==='1'===on))};
+$('perkSeg').onclick=ev=>{const b=ev.target.closest('button'),C=window.BackRoomCaptains;if(!b||!C||!C.setPerks)return;C.setPerks('spire',b.dataset.v==='1');renderPerk();sfx('ui')};
+if(window.BackRoomCaptains&&BackRoomCaptains.onChange){BackRoomCaptains.onChange(renderPerk);if(BackRoomCaptains.onPerks)BackRoomCaptains.onPerks(renderPerk)}
+renderPerk();
 $('gfxSeg').onclick=ev=>{const q=ev.target.dataset&&ev.target.dataset.q;if(!q)return;gfx=q;store.set('gfx',q);renderGfx();applyQuality()};
 // Pretty turns on the sun's shadows (every material needs rebuilding for that), the finer clouds and more particles.
 function applyQuality(){
@@ -3251,6 +3263,17 @@ function wrSync(){
   WR.menu(wardrobeOn());wrDressMe();ents.forEach(wrDressEnt);wrSend();
 }
 if(CAPTAINS)CAPTAINS.onChange(wrSync);
+// A captain's saved hat comes back once captains.js knows the account (at load it doesn't yet), and goes again if they
+// sign out and haven't earned it.
+function hatsForCaptain(){
+  const want=store.get('hat','');let id=myHat;
+  if(want!==myHat&&hatOwned(HATS.find(h=>h.id===want)))id=want;
+  else if(myHat&&!hatOwned(HATS.find(h=>h.id===myHat)))id='';
+  if(id!==myHat){myHat=id;if(G.av)G.av.setHat(id);if(Net.refs)Net.upd({k:id})}
+  renderHats();
+}
+if(CAPTAINS)CAPTAINS.onChange(hatsForCaptain);
+if(CAPTAINS&&CAPTAINS.onPerks)CAPTAINS.onPerks(g=>{if(g==='spire')hatsForCaptain()});   // the owner perks switch (Settings, or the admin page)
 
 // Test hook (automated browsers only): step the simulation without waiting for frames, check modules, drive the climber.
 if(navigator.webdriver)window.__tw={G,PHYS,MODS,WORLDS,OBBY_STAGES,get me(){return me},ents,Net,onNode,KB,keys,tAct,tMove,

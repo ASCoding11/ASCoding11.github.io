@@ -4,35 +4,42 @@
 <meta charset="utf-8">
 <script>
 /* PREVIEW GATE. While IV_PREVIEW is true the game is a private preview: it runs only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "Midnight Ops (preview)" button on
+   preview flag (sessionStorage or localStorage 'ironveil:preview' = '1', set by the "WWII: Frontline (preview)" button on
    the admin page). Without the flag the page shows "Not available yet" and loads none of the game's scripts. Set it
    to false to open the game to everyone (the play-time counting below then loads too). It was open for an hour on
    7 December 2026 and went back to preview for a last play-through. This is page-only gating, like the site's other
    hidden features: anyone who reads the source can set the flag. It is not security. */
 window.IV_PREVIEW = true;
+/* The same switch for WWII Frontline: Warzone, which is this page too (window.IV_WZ, set by ../warzone/index.html): each game opens on
+   its own. The browser's flag is one for both ('ironveil:preview'). */
+window.WZ_PREVIEW = true;
+/* THE LOCKER (looks and the shop: js/looks.js, js/locker.js). false: only the site's captains (../captains.js) can see it,
+   and everything in it is free for them to try. True opens it to everyone, together with `live: true` in
+   ../shop/catalog/ironveil.js or warzone.js (README, WWII: Frontline, Locker: the one step). [Frontline, Warzone] */
+window.IV_LOCKER = [false, false][window.IV_WZ === true ? 1 : 0];
 /* WARZONE (team multiplayer, a preview: js/mp.js) is this page opened by ../warzone/index.html, which writes it out
-   under its own address with window.IV_WZ set. The campaign's menu is not shown there, and the name is Warzone. An
+   under its own address with window.IV_WZ set. The campaign's menu is not shown there, and the name is WWII Frontline: Warzone. An
    invite link is /warzone/#mo-<room code>. */
 window.IV_MP = window.IV_WZ === true;
 (function () {
-  if (!window.IV_PREVIEW) return;
+  if (!(window.IV_WZ === true ? window.WZ_PREVIEW : window.IV_PREVIEW)) return;
   var ok = false;
   try { ok = sessionStorage.getItem('ironveil:preview') === '1' || localStorage.getItem('ironveil:preview') === '1'; } catch (e) {}
   if (ok) { try { sessionStorage.setItem('ironveil:preview', '1'); } catch (e) {} return; }
-  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
+  if (window.IV_MP && /^#mo-[a-z0-9]{3,8}$/i.test(location.hash)) return;      // an invite link to a WWII Frontline: Warzone room: the friend it was sent to gets the lobby, and nothing else of the game
   window.IV_LOCKED = true;
 })();
 </script>
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
-<script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script>');</script>
+<script>if (!window.IV_LOCKED) document.write('<script src="es.js"><\/script><script src="/e63334287a3deaa3/captains.js"><\/script><script src="/e63334287a3deaa3/gameshop.js" data-game="' + (window.IV_MP ? 'warzone" data-name="WWII Frontline: Warzone" data-after="#mp-set1' : 'ironveil" data-name="WWII: Frontline" data-after="#b-settings') + '" data-at="before"><\/script>');   /* (the last one: the shop in this game) */</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Midnight Ops</title>
-<script>if (window.IV_MP) document.title = 'Warzone';</script>
+<title>WWII: Frontline</title>
+<script>if (window.IV_MP) document.title = 'WWII Frontline: Warzone';</script>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <script>if (!window.IV_LOCKED) document.write('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;500;600;700&family=Teko:wght@500;600&family=Barlow+Condensed:wght@400;500;600;700&display=swap">');</script>
 <style>
-/* Midnight Ops. A full-bleed 3D view; the HUD keeps to the corners (objective top left, compass top centre, ammunition
+/* WWII: Frontline. A full-bleed 3D view; the HUD keeps to the corners (objective top left, compass top centre, ammunition
    bottom right, the radar with health over it bottom left; on touch screens the radar sits under the objective) so the
    middle stays clear. Type (December 2026, after Call of Duty): Black Ops One, a heavy stencil chipped by --grit
    (js/title.js), for big titles; Oswald, a rugged condensed sans, for the interface; Teko for big numbers; Barlow
@@ -84,6 +91,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 /* ---- HUD ---- */
 #hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;text-shadow:var(--shadow)}
 body:not(.touch) #hud,body:not(.touch) #radio{zoom:var(--ui,1)}
+/* a small window on a computer: the radio stays between the radar and the ammunition, and the place and time above it */
+@media (max-width:1100px),(max-height:620px){body:not(.touch) #radio{width:min(640px,calc(100vw - 400px))}body:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}}
 #hud.on{opacity:1}
 .h-obj{position:absolute;left:var(--gl);top:var(--gt);max-width:min(330px,calc(50vw - 240px));border-left:3px solid var(--brass);padding:1px 0 3px 11px}
 .h-obj small{display:none}
@@ -186,7 +195,7 @@ body.touch #scope .sc-hint{bottom:auto;top:calc(var(--gt) + 84px);font-size:11px
 .mk-e{border:2px solid #1f4f8a;border-radius:50%}.mk-y{background:#b98a2c;clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}.mk-p{background:#2e78c7;border-radius:50%}.mk-c{opacity:.7}
 .h-ammo #h-wo{opacity:.6;margin-top:2px}body.touch #h-wo{display:none}
 .h-mark i{width:11px;height:11px;border:1.5px solid var(--brass);transform:rotate(45deg);margin:3px}.h-mark.exit i{background:var(--brass)}.h-mark.opt{color:var(--dim)}.h-mark.opt i{border-style:dashed;border-color:var(--dim)}.h-mark b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.1em}
-.h-mark span{font-family:var(--f-num);font-weight:500;font-size:16px;line-height:1;letter-spacing:.04em}
+.h-mark.bare b,.h-mark.bare span{visibility:hidden}.h-mark span{font-family:var(--f-num);font-weight:500;font-size:16px;line-height:1;letter-spacing:.04em}
 #radio{position:absolute;left:50%;bottom:calc(var(--gb) + 74px);transform:translateX(-50%);width:min(640px,76vw);text-align:center;opacity:0;transition:opacity .3s;text-shadow:var(--shadow);pointer-events:none}
 #radio.on{opacity:1}#radio.under{opacity:0}#radio b{font-family:var(--f-ui);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--brass);text-transform:uppercase;margin-right:8px}
 #radio span{font-family:var(--f-text);font-weight:500;font-size:clamp(16px,1.7vw,19px);line-height:1.35}
@@ -197,6 +206,7 @@ body.touch #touch.on{display:block}
 #t-stick{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border:1.5px solid var(--faint);border-radius:50%;opacity:0;pointer-events:none;left:110px;top:70%}
 #t-stick.on{opacity:1}#t-nub{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(228,220,198,.28);transform:translate(-50%,-50%)}
 .tb{position:absolute;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(228,220,198,.4);background:rgba(9,11,13,.38);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);touch-action:none}
+html[lang=es] .tb:not(#t-fire):not(#t-swap){font-size:10px;letter-spacing:.02em}html[lang=es] #t-fire{font-size:12px;letter-spacing:.04em}      /* (Apuntar and Agachar are wider than Aim and Duck) */
 .tb.on{background:rgba(217,173,78,.4)}.tb.held{border-color:var(--brass);color:var(--brass)}
 #t-fire{width:84px;height:84px;right:calc(var(--gr) + 14px);bottom:calc(var(--gb) + 86px);font-size:14px}
 #t-aim{right:calc(var(--gr) + 110px);bottom:calc(var(--gb) + 70px)}
@@ -206,7 +216,12 @@ body.touch #touch.on{display:block}
 #t-use{left:50%;margin-left:-44px;width:88px;top:calc(62% + 44px);border-radius:8px;height:44px;display:none;border-color:var(--brass);color:var(--brass)}
 #t-use.show{display:block}
 #t-nade{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 100px)}
+#t-nade::after{content:attr(data-n);position:absolute;right:-3px;top:-5px;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:var(--brass);color:#14110a;font-weight:600;font-size:12px;letter-spacing:0;text-align:center}#t-nade[data-n="0"]{opacity:.45}
+#t-hit{right:calc(var(--gr) + 178px);bottom:calc(var(--gb) + 178px);display:none;border-color:var(--brass);color:var(--brass)}#t-hit.show{display:block}
+/* the map is open: the buttons that would lie over it and its legend step aside */
+#touch.map #t-use,#touch.map #t-crouch,#touch.map #t-nade,#touch.map #t-hit,#touch.map #t-reload{display:none}
 #t-pause{right:var(--gr);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:16px}
+.lng{--panel:transparent;--accent:var(--brass);--accent-ink:#14110a}
 #t-swap{right:var(--gr);top:calc(var(--gt) + 50px);width:104px;height:48px;border-radius:6px;border-color:transparent;background:none;font-size:0}
 #t-map{right:calc(var(--gr) + 50px);top:var(--gt);width:42px;height:42px;border-radius:6px;font-size:11px;letter-spacing:.04em}
 #t-steady{left:calc(var(--gl) + 18px);bottom:calc(var(--gb) + 168px);width:72px;height:72px;display:none;border-color:var(--brass);color:var(--brass)}#t-steady.show{display:block}
@@ -217,7 +232,9 @@ body.touch #h-radar{bottom:auto;top:calc(var(--gt) + 62px)}
 body.touch .h-hp{bottom:auto;top:calc(var(--gt) + 68px + var(--rs))}
 body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 14px);top:calc(var(--gt) + 64px)}
 body.touch #radio{bottom:auto;top:calc(var(--gt) + 110px);width:min(560px,60vw)}
+body.touch #radio.on{padding:5px 12px 6px;background:rgba(9,11,13,.62)}
 body.touch .h-prompt kbd{display:none}
+body.touch #controls .card{display:flex;flex-direction:column}body.touch #controls h2{order:-2}body.touch #controls .card>p{order:-1;color:var(--ink)}
 body.touch #h-hint{left:50%;top:calc(var(--gt) + 110px);transform:translateX(-50%);display:block;max-width:none;width:min(520px,58vw);text-align:center;border-left:0;border-top:2px solid var(--brass)}body.touch #h-hint p{font-size:15px}
 
 /* ---- menus ---- */
@@ -230,6 +247,7 @@ body.touch #h-hint{left:50%;top:calc(var(--gt) + 110px);transform:translateX(-50
 .t-col{position:relative;width:min(470px,42vw);margin-top:-6vh}
 .t-logo{display:inline-block;width:max-content;font-family:var(--f-stencil);font-weight:400;font-size:clamp(38px,4.3vw,62px);line-height:1;letter-spacing:.015em;margin:0;padding:2px 0;text-transform:uppercase;white-space:nowrap;text-shadow:0 3px 18px rgba(0,0,0,.7)}
 .n-head{font-size:clamp(30px,3.4vw,50px);white-space:normal;width:auto}
+.n-opt{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:10px;font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer}.n-opt input{width:20px;height:20px;margin:0;accent-color:var(--brass)}
 .t-tag{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-top:12px}
 .t-tag b{font-weight:600;background:var(--brass);color:#14110a;padding:0 7px;letter-spacing:.1em}
 .t-tag span+span::before{content:'·';margin-right:10px;color:var(--faint)}
@@ -242,6 +260,9 @@ body.touch .t-menu .btn.sel::after{display:none}
 .t-menu .btn:focus-visible{outline:none}
 .t-line,.t-desc{position:relative;font-family:var(--f-text);font-weight:500;font-size:16px;line-height:1.4;color:rgba(232,227,214,.82);margin:14px 0 0;padding-left:16px;min-height:2.8em}
 .t-line::before,.t-desc::before{content:'';position:absolute;left:1px;top:.5em;width:6px;height:6px;background:var(--brass);transform:rotate(45deg)}
+/* the mission's own line and the lit bar's description share one place, and the one not shown still takes its room, so
+   pointing at a bar never moves the menu */
+.t-say{display:grid}.t-say>p{grid-area:1/1}.t-say>.off{visibility:hidden}
 .btn{font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.22em;text-transform:uppercase;padding:0 24px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-top:1px solid rgba(232,227,214,.08);background:var(--bar);color:var(--ink);transition:background .15s,color .15s}
 .btn:hover{background:linear-gradient(90deg,rgba(232,227,214,.2),rgba(232,227,214,.06))}.btn.go{background:var(--lit);color:#0c0d0e}.btn.go:hover{background:#fff}
 .t-foot{position:absolute;right:var(--gr);bottom:calc(var(--gb) + 8px);font-family:var(--f-text);font-weight:500;font-size:13px;letter-spacing:.04em;color:rgba(232,227,214,.4);margin:0;max-width:min(40em,44vw);line-height:1.35;text-align:right}
@@ -264,10 +285,12 @@ body.touch .t-keys{display:none}
 .stats{display:grid;grid-template-columns:1fr auto;gap:7px 18px;font-family:var(--f-ui);font-size:16px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:14px}
 .stats dt{color:var(--dim);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:500}.stats dd{margin:0;text-align:right}
 .grade{font-family:var(--f-stencil);font-size:44px;color:var(--brass);letter-spacing:.04em;line-height:1;text-transform:uppercase}
+.card p.g-of{margin:4px 0 0;font-size:14px}#glost{z-index:60;background:rgba(5,7,9,.95)}#boot-sub .btn{display:flex;margin-top:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--f-ui);font-weight:500;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
 .row input[type=range]{width:150px;accent-color:var(--brass)}.row select{background:var(--night);color:var(--ink);border:1px solid var(--line);font-family:var(--f-text);font-weight:500;font-size:15px;letter-spacing:.02em;text-transform:none;padding:4px 6px;max-width:64%;min-width:0;text-overflow:ellipsis}
 .row input[type=checkbox]{width:20px;height:20px;accent-color:var(--brass)}
 .ctl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-family:var(--f-text);font-weight:500;font-size:15px;color:var(--dim);margin:10px 0}
+@media (min-width:760px){body:not(.touch) #controls .card{width:min(820px,100%)}body:not(.touch) #controls .ctl{grid-template-columns:auto 1fr auto 1fr}}
 .ctl b{white-space:nowrap;color:var(--ink);font-weight:400}
 /* the opening card: since December 2026 no mission name over the play, only the stamp (place and time), typed out */
 #intro{align-items:flex-end;padding:0 var(--gr) 18vh calc(var(--gl) + clamp(8px,4vw,56px));pointer-events:none}
@@ -290,7 +313,7 @@ body.touch .t-keys{display:none}
 #c-skip:hover,#c-skip.arm{color:var(--brass-hot)}#c-skip kbd{font-family:var(--f-ui);font-size:11px;letter-spacing:.1em;padding:2px 7px;border:1px solid currentColor;border-radius:2px}body.touch #c-skip kbd{display:none}
 @media (max-height:460px){#cine{--cb:9vh}#c-cap{padding:5px 12px 6px}#c-cap span{font-size:15px}}
 /* the Story screen: a chapter a mission */
-#b-yreset{margin-left:auto;color:var(--dim)}#b-yreset.arm{color:#fff;background:#8f2f26}#story .t-btns{flex-wrap:wrap}
+#b-yreset{margin-left:auto;color:var(--dim)}#b-yreset.arm,#pause .btn.arm{color:#fff;background:#8f2f26}#story .t-btns{flex-wrap:wrap}
 #y-list{max-height:min(58vh,520px);overflow-y:auto;margin:10px 0 4px;padding-right:8px;-webkit-overflow-scrolling:touch}
 @media (max-height:460px){#y-list{max-height:calc(100vh - 190px)}#story .t-btns .btn{padding:0 13px;font-size:13px;letter-spacing:.14em}}
 .ch{border-left:3px solid var(--line);padding:2px 0 4px 14px;margin:0 0 16px}.ch.cur{border-left-color:var(--brass)}.ch.lock{opacity:.45}
@@ -310,7 +333,7 @@ body.touch .t-keys{display:none}
   .h-wave{top:max(36%,calc(var(--gt) + 250px))}
   /* the title on a phone held upright: the soldier above, the menu below him */
   #title,#note{justify-content:flex-end;padding-bottom:calc(var(--gb) + 22px);background:linear-gradient(0deg,rgba(5,7,9,.96) 0,rgba(5,7,9,.9) 46%,rgba(5,7,9,.2) 72%,rgba(5,7,9,.5) 100%)}
-  .t-col{width:100%;margin-top:0}.t-logo{font-size:clamp(30px,10.5vw,52px)}.n-head{font-size:clamp(26px,8.6vw,40px)}.t-tag{font-size:11px;letter-spacing:.16em}
+  .t-col{width:100%;margin-top:0}.t-logo{font-size:clamp(26px,8.8vw,52px)}.n-head{font-size:clamp(26px,8.6vw,40px)}.t-tag{font-size:11px;letter-spacing:.16em}
   .t-menu .btn{height:44px}.t-line,.t-desc{font-size:15px;min-height:0}
 }
 @media (orientation:portrait) and (max-width:640px){.poster{left:0;right:0;top:0;bottom:auto;width:100%;height:auto;max-width:none;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 30%);mask-image:linear-gradient(0deg,transparent 0,#000 30%)}#boot .b-col{top:auto;bottom:calc(var(--gb) + 190px);transform:none}}
@@ -320,10 +343,17 @@ body.touch .t-keys{display:none}
   body.touch{--rs:84px}
   body.touch #h-radar{top:calc(var(--gt) + 58px)}body.touch .h-hp{top:calc(var(--gt) + 148px)}
   body.touch .h-clock,body.touch .h-esc{left:calc(var(--gl) + var(--rs) + 12px);top:calc(var(--gt) + 60px)}
+  body.touch #radio{top:calc(var(--gt) + 98px);width:min(570px,64vw)}body.touch #radio.on{padding:3px 10px 4px;background:rgba(9,11,13,.5)}body.touch #radio span{font-size:14px;line-height:1.3}body.touch #radio b{font-size:11px}      /* (clear of the crosshair and what you are aiming at) */
   .t-logo{font-size:clamp(30px,10vh,48px)}.n-head{font-size:clamp(24px,8vh,36px)}.t-tag{margin-top:6px}.t-menu{margin-top:12px;gap:2px}.t-menu .btn{height:32px;font-size:13px}.t-foot,.t-keys{display:none}.t-line,.t-desc{font-size:14px;margin-top:8px;min-height:0}.t-col{margin-top:0}
+  /* a phone held sideways (its browser's bars can leave only 330 px): the bars two by two, the way in on its own row when there is only one */
+  #title .t-col{width:min(520px,60vw)}#t-menu{display:grid;grid-template-columns:1fr 1fr}#t-menu .btn{height:38px;font-size:12px;letter-spacing:.2em;padding:0 10px}#b-cont[hidden]+#b-deploy{grid-column:1/-1}
   .b-tip{font-size:14px;margin-top:10px}.b-col{top:34%}
   #t-jump{bottom:calc(var(--gb) + 14px);right:calc(var(--gr) + 112px)}#t-fire{bottom:calc(var(--gb) + 60px)}#t-aim{right:calc(var(--gr) + 112px);bottom:calc(var(--gb) + 82px)}#t-reload{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 46px)}#t-crouch{right:calc(var(--gr) + 250px);bottom:calc(var(--gb) + 6px);width:50px;height:50px}
+  #t-hit{right:calc(var(--gr) + 186px);bottom:calc(var(--gb) + 120px)}
+  /* the end of a mission: the grade beside the numbers, so its buttons stay on the screen */
+  #done .card{width:min(660px,100%);display:grid;grid-template-columns:auto 1fr;gap:0 28px;align-items:center}#done h2,#done p,#done .t-btns{grid-column:1/-1}#done p{margin-bottom:6px}#done .stats{grid-template-columns:1fr auto 1fr auto;margin:6px 0 0;padding-top:10px}#done .g-of,#done .lk-line{order:1}#done .t-btns{order:2;margin-top:12px}
   .card{padding:16px 20px}.h-prompt{top:58%}body.touch #h-map{left:42%;top:50%}
+  body.touch #h-map.on{display:flex;gap:14px}body.touch #h-map canvas{width:min(80vh,56vw);height:min(80vh,56vw)}body.touch #h-map p{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;margin:0;max-width:120px}      /* the legend beside the map */
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
@@ -369,6 +399,7 @@ body.touch .t-keys{display:none}
     <button class="tb" id="t-crouch" data-no-ad-refresh>Duck</button>
     <button class="tb" id="t-use" data-no-ad-refresh>Hold</button>
     <button class="tb" id="t-nade" data-no-ad-refresh>Nade</button>
+    <button class="tb" id="t-hit" data-no-ad-refresh>Hit</button>
     <button class="tb" id="t-swap" data-no-ad-refresh aria-label="Switch weapon">Swap</button>
     <button class="tb" id="t-map" data-no-ad-refresh>Map</button>
     <button class="tb" id="t-steady" data-no-ad-refresh>Steady</button>
@@ -388,13 +419,13 @@ body.touch .t-keys{display:none}
     <canvas class="poster" id="t-art" aria-hidden="true"></canvas>
     <div class="smoke t-haze" aria-hidden="true"></div>
     <div class="t-col">
-      <h1 class="t-logo grit" id="logo">Midnight Ops</h1>
+      <h1 class="t-logo grit" id="logo">WWII: Frontline</h1>
       <div class="t-tag"><b id="t-num">M1</b><span id="t-title"></span><span id="t-place"></span></div>
-      <nav class="t-menu" id="t-menu"><button class="btn sel" id="b-deploy">Deploy</button><button class="btn" id="b-missions">Missions</button><button class="btn" id="b-story">Story</button><button class="btn" id="b-settings">Settings</button><button class="btn" id="b-controls">Controls</button><a class="btn" id="b-back" href="/e63334287a3deaa3/">Back</a></nav>
-      <p class="t-line" id="t-line"></p><p class="t-desc" id="t-desc" hidden data-noi18n></p>
+      <nav class="t-menu" id="t-menu"><button class="btn" id="b-cont" hidden>Continue</button><button class="btn sel" id="b-deploy">Deploy</button><button class="btn" id="b-missions">Missions</button><button class="btn" id="b-story">Story</button><button class="btn" id="b-settings">Settings</button><button class="btn" id="b-controls">Controls</button><a class="btn" id="b-back" href="/e63334287a3deaa3/">Back</a></nav>
+      <div class="t-say"><p class="t-line" id="t-line"></p><p class="t-desc off" id="t-desc" data-noi18n></p></div>
     </div>
     <div class="t-keys" id="t-keys"></div>
-    <p class="t-foot">Every stone, weapon and sound is made in your browser as the game starts. More missions are on the way.</p>
+    <p class="t-foot">Every stone, weapon and sound is made in your browser as the game starts.</p>
   </div>
 
   <div class="screen card-wrap" id="missions"><div class="card wide">
@@ -406,7 +437,7 @@ body.touch .t-keys{display:none}
   <div class="screen card-wrap" id="story"><div class="card wide">
     <h2>The story so far</h2>
     <div id="y-list" data-noi18n></div>
-    <div class="t-btns"><button class="btn go" id="b-ywatch">Play this mission from its opening</button><button class="btn" id="b-yclose">Back</button><button class="btn" id="b-yreset">Reset the story</button></div>
+    <div class="t-btns"><button class="btn go" id="b-ywatch">Play this mission from its opening</button><button class="btn" id="b-yend" hidden>Watch the ending</button><button class="btn" id="b-yclose">Back</button><button class="btn" id="b-yreset">Reset the story</button></div>
   </div></div>
 
   <div class="screen" id="note">
@@ -414,7 +445,8 @@ body.touch .t-keys{display:none}
     <div class="smoke t-haze" aria-hidden="true"></div>
     <div class="t-col">
       <h2 class="t-logo n-head grit">Before you play</h2>
-      <p class="t-line">Midnight Ops is a war game set in 1944. It shows soldiers shooting at each other, and some blood. You can turn the blood off in Settings.</p>
+      <p class="t-line" id="n-say">WWII: Frontline is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.</p>
+      <label class="n-opt"><input type="checkbox" id="n-blood"><span>Show blood</span></label>
       <nav class="t-menu" id="n-menu"><button class="btn sel" id="b-accept">I understand, continue</button><a class="btn" href="/e63334287a3deaa3/">Back</a></nav>
     </div>
   </div>
@@ -425,13 +457,18 @@ body.touch .t-keys{display:none}
   </div></div>
 
   <div class="screen card-wrap" id="dead"><div class="card">
-    <h2>Killed in action</h2><p id="d-line" data-noi18n></p>
+    <h2 id="d-head" data-noi18n>Killed in action</h2><p id="d-line" data-noi18n></p>
     <div class="t-btns"><button class="btn go" id="b-retry">Try again</button><button class="btn" id="b-dquit">Quit</button></div>
+  </div></div>
+
+  <div class="screen card-wrap" id="glost"><div class="card">
+    <h2>The picture was lost</h2><p id="x-line" data-noi18n></p>
+    <div class="t-btns"><button class="btn go" id="b-reload">Reload the page</button></div>
   </div></div>
 
   <div class="screen card-wrap" id="done"><div class="card">
     <h2>Mission complete</h2><p id="g-line" data-noi18n></p>
-    <div class="grade" id="g-grade" data-noi18n></div>
+    <div class="grade" id="g-grade" data-noi18n></div><p class="g-of" id="g-of" data-noi18n></p>
     <dl class="stats" data-noi18n><dt id="g-l1"></dt><dd id="g-time"></dd><dt id="g-l2"></dt><dd id="g-acc"></dd><dt id="g-l3"></dt><dd id="g-kills"></dd><dt id="g-l4"></dt><dd id="g-tries"></dd></dl>
     <div class="t-btns"><button class="btn go" id="b-next" hidden>Next mission</button><button class="btn" id="b-again">Play again</button><button class="btn" id="b-gquit">Title</button></div>
   </div></div>
@@ -468,8 +505,8 @@ body.touch .t-keys{display:none}
   <div id="boot">
     <div class="smoke"></div>
     <canvas class="poster" id="boot-art" aria-hidden="true"></canvas>
-    <div class="b-col"><div class="boot-mark grit">Midnight Ops</div><div class="b-tag" id="boot-tag" data-noi18n></div></div>
-    <div class="b-foot"><div class="boot-sub" id="boot-sub">Building the hamlet</div><div class="boot-bar"><i id="boot-bar"></i></div><p class="b-tip" id="boot-tip" data-noi18n></p></div>
+    <div class="b-col"><div class="boot-mark grit">WWII: Frontline</div><div class="b-tag" id="boot-tag" data-noi18n></div></div>
+    <div class="b-foot"><div class="boot-sub" id="boot-sub">Building the map</div><div class="boot-bar"><i id="boot-bar"></i></div><p class="b-tip" id="boot-tip" data-noi18n></p></div>
   </div>
 </div>
 
@@ -477,16 +514,29 @@ body.touch .t-keys{display:none}
   <div><p style="font-size:26px;font-weight:700;margin:0 0 10px">Not available yet</p><p style="margin:0 0 18px;opacity:.75">This game is still being made.</p><a href="/e63334287a3deaa3/" style="color:#d0a84c">Back to the Back Room</a></div>
 </div>
 <script>
-if (window.IV_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex'; }
+if (window.IV_LOCKED) { document.getElementById('app').remove(); document.getElementById('locked').style.display = 'flex';
+  if (window.BackRoomLang) { BackRoomLang.add({ 'Not available yet': 'Aún no disponible', 'This game is still being made.': 'Este juego todavía se está haciendo.', 'Back to the Back Room': 'Volver al Back Room' }); BackRoomLang.apply(document.getElementById('locked')); } }
 else {
   // play time for the Back Room Leaderboards (stats.js) and the site's own page counts, only once the game is public
-  if (!window.IV_PREVIEW) document.write('<script src="/e63334287a3deaa3/stats.js" data-game="ironveil" defer><\/script><script src="/analytics/tracker.js" data-site="ironveil" defer><\/script>');
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/gear.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
-  if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'Warzone'; }
-  // Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
-  if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js');
+  if (!(window.IV_MP ? window.WZ_PREVIEW : window.IV_PREVIEW)) { var gm = window.IV_MP ? 'warzone' : 'ironveil'; document.write('<script src="/e63334287a3deaa3/stats.js" data-game="' + gm + '"' + (window.IV_MP ? ' data-board="off"' : ' data-board-in="#title .t-col"') + ' defer><\/script><script src="/analytics/tracker.js" data-site="' + gm + '" defer><\/script>'); }      // (Warzone has no rating, so no Ranked switch)
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', 'js/core.js', 'js/geo.js', 'js/tex.js', 'js/render.js', 'js/sky.js', 'js/ground.js', 'js/phys.js', 'js/props.js', 'js/vehicles.js', 'js/missions.js', 'js/maps/hamlet.js', 'js/maps/compound.js', 'js/maps/bridge.js', 'js/maps/railyard.js', 'js/maps/clocktower.js', 'js/maps/battery.js', 'js/maps/crossroads.js', 'js/maps/chateau.js', 'js/level.js', 'js/fx.js', 'js/weather.js', 'js/actions.js', 'js/audio.js', 'js/input.js', 'js/player.js', 'js/glove.js', 'js/gunmodel.js', 'js/weapon.js', 'js/ragdoll.js', 'js/body.js', 'js/gear.js', 'js/arms.js', 'js/enemy.js', 'js/wounds.js', 'js/squad.js', 'js/tank.js', 'js/hud.js', 'js/cine.js', 'js/story.js', 'js/mission.js', 'js/main.js'];
+  if (window.IV_MP) { var bm = document.querySelector('.boot-mark'); if (bm) bm.textContent = 'WWII Frontline: Warzone';
+    document.getElementById('n-say').textContent = 'WWII Frontline: Warzone is a war game set in 1944. It shows soldiers shooting at each other. Blood stays off unless you turn it on, here or later in Settings.'; }
+  // WWII Frontline: Warzone: the name filter, smooth movement for other players, the game relay (as the site's other online games) and the mode itself
+  if (window.IV_MP) files.splice(files.indexOf('js/main.js'), 0, '/namefilter.js', '../netsmooth.js', '../colyseus.js', '../netrelay.js', '../netrelay-config.js', 'js/mp.js', 'js/record.js', 'js/bots.js', 'js/hold.js');
   files.unshift('js/title.js');      // the loading screen and the title menu: first, so the soldier is drawing while the rest downloads
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
+  // the Locker's files, once the game has started, for a player who may see it (captains.js can also say so later, or take it back)
+  document.write('<script>(' + function () {
+    var C = window.BackRoomCaptains, MO = window.MO, ready = false, got = {}, looks = ['js/looks.js'].concat(window.IV_MP ? ['js/looks-mp.js'] : []);
+    if (!MO) return;
+    function load(list, then) { var f = list[0]; if (!f) return then && then(); if (got[f] === 2) return load(list.slice(1), then); if (got[f]) return got[f].push(function () { load(list, then); });
+      var w = got[f] = [], s = document.createElement('script'); s.src = f; s.onload = function () { got[f] = 2; load(list.slice(1), then); w.forEach(function (g) { g(); }); }; s.onerror = function () { s.remove(); setTimeout(function () { got[f] = 0; }, 5000); }; document.head.appendChild(s); }
+    // Warzone: another player here wears something: only the files that draw it, no Locker (js/mp.js)
+    MO.needLooks = function () { if (ready && window.IV_MP) load(looks, function () { if (MO.mp.newLook && !MO.looksIn) { MO.looksIn = 1; MO.mp.newLook(); } }); };
+    function sync() { if (!ready) return; var ok = !!(window.IV_LOCKER || (C && C.may(false, 'locker', 'ironveil-locker'))); if (MO.locker) MO.locker.allow(ok); else if (ok) load(looks.concat(['js/locker.js']), function () { if (MO.locker) sync(); }); }
+    MO.on('ready', function () { ready = true; sync(); }); if (C) C.onChange(sync);
+  } + ')()<\/script>');
 }
 </script>
 </body>

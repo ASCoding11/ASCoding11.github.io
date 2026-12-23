@@ -636,6 +636,1176 @@ Masato Nakamura
 Shoji Meguro|meguro
 Laura Shigihara|shigihara
 Yu-Peng Chen|yu peng chen|hoyo-mix
+# ---- added in batch 27: more composers, every era and screen
+Philippe de Vitry
+Francesco Landini
+John Dunstaple
+Gilles Binchois
+Jacob Obrecht
+Heinrich Isaac
+Pierre de la Rue
+Antoine Brumel
+Loyset Compère
+Clément Janequin
+Nicolas Gombert
+Adrian Willaert
+Cipriano de Rore
+Jacques Arcadelt
+Claudio Merulo
+Andrea Gabrieli
+Luca Marenzio
+Thomas Weelkes
+John Wilbye
+John Bull
+Thomas Tomkins
+Christopher Tye
+Robert Fayrfax
+John Sheppard
+Robert Parsons
+Thomas Campion
+Cristóbal de Morales
+Francisco Guerrero
+Antonio de Cabezón
+Luis de Milán
+Alonso Lobo
+Hans Leo Hassler
+Ludwig Senfl
+Jacobus Gallus
+Giulio Caccini
+Jacopo Peri
+Emilio de' Cavalieri
+Francesco Cavalli
+Antonio Cesti
+Giacomo Carissimi
+Stefano Landi
+Biagio Marini
+Dario Castello
+Alessandro Stradella
+Giovanni Legrenzi
+Giuseppe Torelli
+Tomaso Vitali
+Antonio Caldara
+Nicola Porpora
+Leonardo Vinci
+Leonardo Leo
+Francesco Durante
+Johann Adolph Hasse
+Baldassare Galuppi
+Niccolò Jommelli
+Tommaso Traetta
+Giovanni Battista Sammartini
+Pietro Antonio Locatelli
+Francesco Maria Veracini
+Evaristo Felice Dall'Abaco
+Johann Jakob Froberger
+Johann Kuhnau
+Johann Fischer
+Georg Böhm
+Vincent Lübeck
+Nicolaus Bruhns
+Johann Joseph Fux
+Johann Friedrich Fasch
+Christoph Graupner
+Johann David Heinichen
+Johann Gottlieb Graun
+Carl Heinrich Graun
+Johann Joachim Quantz
+Franz Benda
+Georg Muffat
+Johann Caspar Kerll
+Samuel Scheidt
+Johann Hermann Schein
+Matthias Weckmann
+Johann Rosenmüller
+Andreas Hammerschmidt
+Wilhelm Friedemann Bach
+Johann Christoph Friedrich Bach
+Johann Christoph Bach
+John Blow
+Pelham Humfrey
+Matthew Locke
+William Lawes
+Henry Lawes
+William Boyce
+Thomas Arne
+Charles Avison
+John Stanley
+William Croft
+Michel-Richard de Lalande
+André Campra
+Jean-Marie Leclair
+Louis-Nicolas Clérambault
+Louis Marchand
+Nicolas de Grigny
+Jean-Joseph de Mondonville
+Michel Corrette
+Joseph Bodin de Boismortier
+Jacques-Martin Hotteterre
+Sainte-Colombe
+Denis Gaultier
+Jacques Champion de Chambonnières
+Louis Couperin
+Antoine Forqueray
+Jean-Féry Rebel
+Santiago de Murcia
+Gaspar Sanz
+Juan Cabanilles
+Antonio Soler
+José de Nebra
+Domenico Zipoli
+Carl Ditters von Dittersdorf
+Johann Baptist Vanhal
+Leopold Hofmann
+Florian Leopold Gassmann
+Ignaz Pleyel
+Leopold Kozeluch
+Jan Ladislav Dussek
+Josef Mysliveček
+Antonio Rosetti
+Franz Xaver Richter
+Christian Cannabich
+Johann Wilhelm Hertel
+Georg Christoph Wagenseil
+Johann Georg Albrechtsberger
+Joseph Martin Kraus
+Johann Gottlieb Naumann
+André Grétry
+François-Joseph Gossec
+Étienne Méhul
+François-Adrien Boieldieu
+Gaspare Spontini
+Antonio Sacchini
+Giovanni Battista Viotti
+Rodolphe Kreutzer
+Pierre Rode
+Johann Baptist Cramer
+Daniel Steibelt
+Ferdinand Ries
+Ignaz Moscheles
+Friedrich Kalkbrenner
+Franz Danzi
+Anton Reicha
+Bernhard Romberg
+Franz Krommer
+Antonín Rejcha
+Václav Tomášek
+Jan Václav Voříšek
+Ludwig Spohr
+Heinrich Marschner
+Albert Lortzing
+Otto Nicolai
+Friedrich von Flotow
+Peter Cornelius
+Joachim Raff
+Carl Reinecke
+Robert Volkmann
+Ferdinand Hiller
+Niels Wilhelm Gade
+Felix Draeseke
+Hermann Goetz
+Karl Goldmark
+Ignaz Brüll
+Robert Fuchs
+Heinrich von Herzogenberg
+Josef Rheinberger
+Max Reger
+Hans Pfitzner
+Siegfried Wagner
+Alexander von Zemlinsky
+Franz Schreker
+Franz Schmidt
+Joseph Marx
+Ernst Krenek
+Hanns Eisler
+Paul Dessau
+Boris Blacher
+Hans Werner Henze
+Bernd Alois Zimmermann
+Wolfgang Rihm
+Helmut Lachenmann
+Aribert Reimann
+Mauricio Kagel
+Hans Zender
+Jörg Widmann
+Heiner Goebbels
+Edward German
+Granville Bantock
+Havergal Brian
+Frank Bridge
+John Ireland
+Cyril Scott
+Rebecca Clarke
+Ivor Gurney
+Peter Warlock
+E. J. Moeran
+Constant Lambert
+Lennox Berkeley
+Alan Rawsthorne
+Elisabeth Lutyens
+Edmund Rubbra
+William Alwyn
+Malcolm Arnold
+Richard Rodney Bennett
+Peter Maxwell Davies
+Harrison Birtwistle
+Oliver Knussen
+George Benjamin
+Gavin Bryars
+John McCabe
+Brian Ferneyhough
+Jonathan Harvey
+Thea Musgrave
+Mark-Anthony Turnage
+Julian Anderson
+Tarik O'Regan
+Roxanna Panufnik
+Andrzej Panufnik
+Grace Williams
+William Mathias
+Alun Hoddinott
+Hamish MacCunn
+Charles Wood
+Samuel Wesley
+Samuel Sebastian Wesley
+John Stainer
+Joseph Barnby
+William Sterndale Bennett
+Michael Balfe
+William Vincent Wallace
+Ivor Novello
+Noël Coward
+Vivian Ellis
+Lionel Bart
+Leslie Bricusse
+Eric Coates
+Albert Ketèlbey
+Haydn Wood
+Ronald Binge
+Robert Farnon
+Ernest Tomlinson
+Ron Goodwin
+Ernest Gold
+Victor Young
+Hugo Friedhofer
+David Raksin
+Alex North
+Jerome Moross
+Leonard Rosenman
+Johnny Green
+André Previn
+Quincy Jones
+John Addison
+Richard Addinsell
+Malcolm Williamson
+Stanley Myers
+Carl Davis
+Rachel Elkind
+Wendy Carlos
+Tangerine Dream
+Jean-Michel Jarre
+Ennio Morricone
+Armando Trovajoli
+Riz Ortolani
+Piero Piccioni
+Stelvio Cipriani
+Luis Bacalov
+Carlo Rustichelli
+Fabio Frizzi
+Goblin
+Claudio Simonetti
+Nicola Piovani
+Pino Donaggio
+Georges Delerue
+Michel Legrand
+Francis Lai
+Philippe Sarde
+Vladimir Cosma
+Gabriel Yared
+Bruno Coulais
+Eric Serra
+Joseph Kosma
+Paul Misraki
+Michel Magne
+Klaus Doldinger
+Peer Raben
+Popol Vuh
+Hans Zimmer
+Harold Faltermeyer
+Christopher Young
+Christopher Gordon
+Don Davis
+Graeme Revell
+Elliot Goldenthal
+Howard Shore
+Cliff Martinez
+Tyler Bates
+Marco Beltrami
+Rolfe Kent
+Edward Shearmur
+Stephen Warbeck
+Anne Dudley
+Debbie Wiseman
+Jocelyn Pook
+Anne Nikitin
+Ilan Eshkeri
+Steven Price
+Dustin O'Halloran
+Volker Bertelmann|Hauschka
+Abel Korzeniowski
+Jan A. P. Kaczmarek
+Alberto Iglesias
+Roque Baños
+Javier Navarrete
+Fernando Velázquez
+Lucas Vidal
+Heitor Pereira
+Antonio Pinto
+Cristobal Tapia de Veer
+Jeff Beal
+Sean Callery
+W. G. Snuffy Walden
+Thomas Wander
+Harald Kloser
+David Buckley
+Atli Örvarsson
+John Ottman
+Danny Bensi
+Saunder Jurriaans
+Rob Simonsen
+Alex Somers
+Bryce Dessner
+Jed Kurzel
+Jeff Russo
+Joseph Bishara
+Johnny Klimek
+Reinhold Heil
+Tom Tykwer
+Marcelo Zarvos
+Dan Romer
+Kathryn Bostic
+Terence Blanchard
+Bill Lee
+Nathan Johnson
+Michael Andrews
+Jon Brion
+Mark Orton
+Alex Wurman
+David Julyan
+Lisa Gerrard
+Ryan Shore
+Joe Kraemer
+Jim Dooley
+Daniel Lopatin
+Ben Salisbury
+Geoff Barrow
+Ari Pulkkinen
+Jake Monaco
+Joel McNeely
+Bruce Broughton
+Laurence Rosenthal
+Lee Holdridge
+John Scott
+Randy Edelman
+Cliff Eidelman
+Michael Convertino
+J. A. C. Redford
+Richard Gibbs
+Christopher Lennertz
+Kevin Kiner
+Frederik Wiedmann
+Kevin Manthei
+Shirley Walker
+Lolita Ritmanis
+Michael McCuistion
+Kristopher Carter
+Danny Pelfrey
+Mark Watters
+Dennis McCarthy
+Jay Chattaway
+Ron Jones
+Fred Steiner
+Alexander Courage
+Gerald Fried
+Earle Hagen
+Neal Hefti
+Jack Elliott
+Pete Rugolo
+Nelson Riddle
+Billy May
+Les Baxter
+Hoyt Curtin
+Scott Bradley
+Carl Stalling
+Milt Franklyn
+William Lava
+Leigh Harline
+Frank Churchill
+Paul J. Smith
+Oliver Wallace
+George Bruns
+Buddy Baker
+Robert B. Sherman
+Howard Ashman
+Joseph Trapanese
+Tom Howe
+Jeff Danna
+Walter Murphy
+Stewart Copeland
+John Paesano
+Joel P. West
+Jermaine Stegall
+Dave Porter
+Kow Otani
+Takeshi Furukawa
+Hiroki Kikuta
+Kenji Ito
+Tsuyoshi Sekito
+Naoki Kodaka
+Hitoshi Sakimoto
+Masashi Hamauzu
+Noriyuki Iwadare
+Toshio Masuda
+Joe Hisaishi
+Takashi Yoshimatsu
+Akira Senju
+Michiru Oshima
+Ryo Kunihiko
+Yasuharu Takanashi
+Shunsuke Kikuchi
+Kohei Tanaka
+Tatsuya Kato
+Kenichiro Suehiro
+Kaoru Wada
+Toshiyuki Watanabe
+Masaru Sato
+Toshiro Mayuzumi
+Yasushi Akutagawa
+Kiyoshige Koyama
+Toshio Hosokawa
+Akira Miyoshi
+Kosaku Yamada
+Rentaro Taki
+Isao Tomita
+Jun Maeda
+Kazuhiko Toyama
+Yuki Hayashi
+Masaru Yokoyama
+Ryo Takahashi
+Evan Call
+Hiroaki Tsutsumi
+Ken Arai
+Chen Yi
+Zhou Long
+Bright Sheng
+Ye Xiaogang
+Guo Wenjing
+Du Yun
+Xian Xinghai
+Nie Er
+He Zhanhao
+Chen Gang
+Huang Zi
+Liu Tianhua
+Hua Yanjun|Abing
+Jo Yeong-wook
+Jung Jae-il
+Lee Byung-woo
+Mowg
+Shigeru Umebayashi
+Shankar–Ehsaan–Loy|Shankar Ehsaan Loy
+R. D. Burman
+S. D. Burman
+Naushad
+Shankar Jaikishan
+Laxmikant–Pyarelal|Laxmikant Pyarelal
+Kalyanji–Anandji|Kalyanji Anandji
+Madan Mohan
+O. P. Nayyar
+Salil Chowdhury
+Khayyam
+Jatin–Lalit|Jatin Lalit
+Vishal–Shekhar|Vishal Shekhar
+Pritam
+Amit Trivedi
+Anirudh Ravichander
+Harris Jayaraj
+Yuvan Shankar Raja
+Devi Sri Prasad
+Thaman S
+G. V. Prakash Kumar
+Santhosh Narayanan
+M. S. Viswanathan
+K. V. Mahadevan
+Vidyasagar
+Ravi Shankar
+L. Subramaniam
+Vanraj Bhatia
+Ismail Darbar
+Sachin–Jigar
+Ajay–Atul|Ajay Atul
+Vishal Bhardwaj
+Mikis Theodorakis
+Manos Hadjidakis
+Eleni Karaindrou
+Stamatis Spanoudakis
+Nikos Skalkottas
+Tigran Mansurian
+Arno Babajanian
+Komitas
+Uzeyir Hajibeyov
+Fikret Amirov
+Kara Karayev
+Gia Kancheli
+Zakaria Paliashvili
+Valentin Silvestrov
+Myroslav Skoryk
+Mykola Lysenko
+Mykola Leontovych
+Boris Lyatoshynsky
+Nikolai Myaskovsky
+Georgy Sviridov
+Rodion Shchedrin
+Edison Denisov
+Galina Ustvolskaya
+Mieczysław Weinberg
+Isaac Dunaevsky
+Tikhon Khrennikov
+Eduard Artemyev
+Andrey Petrov
+Gennady Gladkov
+Mikael Tariverdiev
+Alexander Zatsepin
+Yevgeny Krylatov
+Vladimir Dashkevich
+Igor Krutoy
+Sergei Taneyev
+Alexander Dargomyzhsky
+Mikhail Ippolitov-Ivanov
+Vasily Kalinnikov
+Sergei Lyapunov
+Alexander Gretchaninov
+Nikolai Tcherepnin
+Alexander Tcherepnin
+Nikolai Roslavets
+Alexander Mosolov
+Arthur Lourié
+Vernon Duke
+Igor Markevitch
+Nikolai Kapustin
+Vladimir Martynov
+Leonid Desyatnikov
+Zdeněk Fibich
+Vítězslav Novák
+Josef Bohuslav Foerster
+Ervín Schulhoff
+Pavel Haas
+Hans Krása
+Gideon Klein
+Viktor Ullmann
+Petr Eben
+Luboš Fišer
+Jan Novák
+Eugen Suchoň
+Ján Cikker
+Ferenc Erkel
+Ernő Dohnányi
+Leó Weiner
+Jenő Hubay
+Imre Kálmán
+Sándor Veress
+György Kurtág
+Péter Eötvös
+Mihály Mosonyi
+Ignacy Jan Paderewski
+Feliks Nowowiejski
+Mieczysław Karłowicz
+Grażyna Bacewicz
+Tadeusz Baird
+Kazimierz Serocki
+Paweł Mykietyn
+Agata Zubel
+Ciprian Porumbescu
+Paul Constantinescu
+Dinu Lipatti
+Pancho Vladigerov
+Marin Goleminov
+Stevan Mokranjac
+Josip Štolcer-Slavenski
+Jakov Gotovac
+Ivan Zajc
+Dora Pejačević
+Blagoje Bersa
+Lojze Lebič
+Uroš Krek
+Rued Langgaard
+Per Nørgård
+Poul Ruders
+Hans Abrahamsen
+Bent Sørensen
+Christian Sinding
+Johan Halvorsen
+Harald Sæverud
+Arne Nordheim
+Ole Bull
+Geirr Tveitt
+Wilhelm Stenhammar
+Wilhelm Peterson-Berger
+Kurt Atterberg
+Lars-Erik Larsson
+Allan Pettersson
+Anders Hillborg
+Leevi Madetoja
+Toivo Kuula
+Uuno Klami
+Aulis Sallinen
+Magnus Lindberg
+Jaakko Mäntyjärvi
+Jón Leifs
+Anna Thorvaldsdottir
+Arvo Pärt
+Eduard Tubin
+Veljo Tormis
+Heino Eller
+Erkki-Sven Tüür
+Rudolf Tobias
+Emīls Dārziņš
+Ēriks Ešenvalds
+Mikalojus Konstantinas Čiurlionis
+Bronius Kutavičius
+Onutė Narbutaitė
+Joaquín Turina
+Federico Mompou
+Ruperto Chapí
+Tomás Bretón
+Federico Chueca
+Francisco Asenjo Barbieri
+Jesús Guridi
+Pablo Sorozábal
+Roberto Gerhard
+Xavier Montsalvatge
+Cristóbal Halffter
+Luis de Pablo
+Juan Crisóstomo Arriaga
+Fernando Lopes-Graça
+Luís de Freitas Branco
+Emmanuel Nunes
+Domingos Bomtempo
+Carlos Seixas
+Georges Auric
+Louis Durey
+Germaine Tailleferre
+Albert Roussel
+Florent Schmitt
+Charles Koechlin
+Reynaldo Hahn
+André Messager
+Vincent d'Indy
+Henri Duparc
+Guy Ropartz
+Gabriel Pierné
+Albéric Magnard
+Déodat de Séverac
+Joseph Canteloube
+Jean Françaix
+Henri Sauguet
+André Jolivet
+Jehan Alain
+Marcel Dupré
+Jean Langlais
+Olivier Latry
+Pierre Schaeffer
+Pierre Henry
+Gérard Grisey
+Tristan Murail
+Pascal Dusapin
+Philippe Hersant
+Guillaume Connesson
+Thierry Escaich
+Ambroise Thomas
+Charles Lecocq
+Fromental Halévy
+Daniel Auber
+Victor Massé
+Benjamin Godard
+Pauline Viardot
+Augusta Holmès
+Mel Bonis
+Marie Jaëll
+Louise Bertin
+Josephine Lang
+Johanna Kinkel
+Emilie Mayer
+Luise Adolpha Le Beau
+Alma Mahler
+Elizabeth Maconchy
+Imogen Holst
+Priaulx Rainier
+Doreen Carwithen
+Ruth Gipps
+Madeleine Dring
+Errollyn Wallen
+Cheryl Frances-Hoad
+Tania León
+Joan Tower
+Ellen Taaffe Zwilich
+Libby Larsen
+Gabriela Lena Frank
+Julia Wolfe
+David Lang
+Michael Gordon
+Meredith Monk
+Pauline Oliveros
+Laurie Anderson
+Ann Southam
+Augusta Read Thomas
+Valerie Coleman
+Jessie Montgomery
+Reena Esmail
+Carlos Simon
+Adolphus Hailstork
+Undine Smith Moore
+Julia Perry
+Ulysses Kay
+George Walker
+Hale Smith
+Olly Wilson
+T. J. Anderson
+Anthony Davis
+Jeffrey Mumford
+Tyshawn Sorey
+Daniel Bernard Roumain
+Scott Joplin
+James Scott
+Joseph Lamb
+Eubie Blake
+James P. Johnson
+Will Marion Cook
+Harry T. Burleigh
+R. Nathaniel Dett
+John Philip Sousa
+Edwin Franko Goldman
+Horatio Parker
+George Chadwick
+John Knowles Paine
+Arthur Foote
+Charles Tomlinson Griffes
+Howard Hanson
+Walter Piston
+Roger Sessions
+Roy Harris
+Virgil Thomson
+William Schuman
+Paul Creston
+Peter Mennin
+Vincent Persichetti
+David Diamond
+Norman Dello Joio
+Gian Carlo Menotti
+Samuel Barber
+Ned Rorem
+Carlisle Floyd
+Dominick Argento
+Lee Hoiby
+Jack Beeson
+Douglas Moore
+Marc Blitzstein
+Morton Gould
+Robert Russell Bennett
+Don Gillis
+Alan Hovhaness
+George Crumb
+George Rochberg
+Jacob Druckman
+Charles Wuorinen
+Steve Reich
+Philip Glass
+John Zorn
+Frederic Rzewski
+William Bolcom
+Christopher Rouse
+Joseph Schwantner
+Michael Torke
+Aaron Jay Kernis
+Richard Danielpour
+Michael Daugherty
+Steven Stucky
+Paul Moravec
+Jake Heggie
+Ricky Ian Gordon
+Adam Guettel
+Michael John LaChiusa
+William Finn
+Andrew Lippa
+Tom Kitt
+David Yazbek
+Duncan Sheik
+Dave Malloy
+Cy Coleman
+Burton Lane
+Arthur Schwartz
+Vincent Youmans
+Sigmund Romberg
+Rudolf Friml
+Victor Herbert
+George M. Cohan
+Mitch Leigh
+Harvey Schmidt
+Galt MacDermot
+Maury Yeston
+Henry Krieger
+Stephen Flaherty
+Lucy Simon
+Frank Wildhorn
+Richard Adler
+Albert Hague
+Alain Boublil
+Kentaro Haneda
+Takeharu Ishimoto
+Naoshi Mizuta
+Yasunori Nishiki
+Mitsuto Suzuki
+Keiki Kobayashi
+Tetsuya Shibata
+Hideki Naganuma
+Tomoya Ohtani
+Shota Kageyama
+Kenji Yamamoto
+Akihiko Narita
+Chris Hülsbeck
+Rob Hubbard
+Martin Galway
+Tim Follin
+David Whittaker
+Ben Daglish
+Frank Klepacki
+Russell Brower
+Jason Hayes
+Neal Acree
+Glenn Stafford
+Derek Duke
+Tracy W. Bush
+Jason Graves
+Sarah Schachner
+Garry Schyman
+Michael Salvatori
+Kazuma Jinnouchi
+Stan LePard
+Paul Lipson
+Tom Salta
+Bill Brown
+Jack Wall
+Sam Hulick
+Cris Velasco
+Petri Alanko
+Olivier Deriviere
+Gerard Marino
+Ron Fish
+Mike Reagan
+Jessica Curry
+Ben Prunty
+Chipzel
+Lifeformed
+Jim Guthrie
+Kevin Riepl
+Aaron Cherof
+Kumi Tanioka
+Ryuji Sasai
+Nobuko Toda
+Akari Kaida
+Harumi Fujita
+Manami Matsumae
+Takashi Tateishi
+Yoshihiro Sakaguchi
+Mitsuhiko Takano
+Koichi Ishikawa
+Hiroshi Okubo
+Hideki Sakamoto
+Yasuaki Fujita
+Kenichi Tsuchiya
+Atsushi Kitajoh
+Ryota Kozuka
+Toshiyuki Kita
+Mac Quayle
+Rael Jones
+Thomas Bergersen
+Two Steps from Hell
+Nick Phoenix
+# ---- second pass
+Leopold Godowsky
+Ernest Bloch
+Mario Castelnuovo-Tedesco|mario castelnuovo tedesco
+Italo Montemezzi
+Riccardo Zandonai
+Francesco Cilea
+Alfredo Catalani
+Ermanno Wolf-Ferrari|ermanno wolf ferrari
+Gian Francesco Malipiero
+Alfredo Casella
+Ildebrando Pizzetti
+Luigi Dallapiccola
+Goffredo Petrassi
+Bruno Maderna
+Luigi Nono
+Salvatore Sciarrino
+Giacinto Scelsi
+Franco Donatoni
+Giovanni Sollima
+Giovanni Allevi
+Roberto Cacciapaglia
+Paolo Buonvino
+Marco Frisina
+Paolo Tosti|francesco paolo tosti
+Saverio Mercadante
+Giovanni Pacini
+Nicola Vaccai
+Ferdinando Paer
+Simon Mayr|johann simon mayr
+Errico Petrella
+Alberto Franchetti
+Giovanni Sgambati
+Giuseppe Martucci
+Marco Enrico Bossi
+Leone Sinigaglia
+Ludwig Thuille
+Max von Schillings
+Eugen d'Albert|eugen dalbert
+Felix Weingartner
+Walter Braunfels
+Wilhelm Kienzl
+Emil von Reznicek
+Werner Egk
+Wolfgang Fortner
+Karl Amadeus Hartmann
+Gottfried von Einem
+Hans Gal
+Egon Wellesz
+Ernst Toch
+Berthold Goldschmidt
+Hugo Distler
+Ernst Pepping
+Carl Loewe
+Friedrich Silcher
+Conradin Kreutzer
+Peter von Winter
+Johann Friedrich Reichardt
+Carl Friedrich Zelter
+Frederick the Great
+Anna Amalia of Prussia
+Woldemar Bargiel
+Theodor Kirchner
+Julius Rontgen
+Joseph Joachim
+Ferdinand David
+Friedrich Gernsheim
+Xaver Scharwenka
+Philipp Scharwenka
+Paul Juon
+Hans Huber
+Hans von Bulow
+Adolf Jensen
+Hans Rott
+Julius Reubke
+Sigfrid Karg-Elert|sigfrid karg elert
+Johann Gottfried Walther
+Gottfried Heinrich Stolzel
+Johann Ludwig Krebs
+Christian Gottlob Neefe
+Johann Adam Hiller
+Georg Benda
+Christian Petzold
+Johann Mattheson
+Reinhard Keiser
+Johann Wenzel Kalliwoda
+Jiri Antonin Benda
+Frantisek Xaver Brixi
+Bohuslav Matej Cernohorsky
+Adam Michna
+Pavel Josef Vejvanovsky
+Johann Heinrich Schmelzer
+Antonio Bertali
+Georg Reutter
+Joseph Weigl
+Anton Eberl
+Paul Wranitzky
+Joseph Eybler
+Sigismund Neukomm
+Simon Sechter
+Franz Lachner
+Carl Michael Ziehrer
+Joseph Lanner
+Carl Zeller
+Karl Millocker
+Richard Heuberger
+Leo Fall
+Oscar Straus
+Edmund Eysler
+Ralph Benatzky
+Robert Stolz
+Paul Abraham
+Paul Lincke
+Walter Kollo
+Eduard Kunneke
+Werner Richard Heymann
+Friedrich Hollaender
+Mischa Spoliansky
+Thomas Linley
+Stephen Storace
+Charles Dibdin
+William Shield
+Samuel Arnold
+Henry Bishop
+Herbert Sumsion
+Bob Chilcott
+Paul Mealor
+Will Todd
+Gabriel Jackson
+Cecilia McDowall
+Philip Stopford
+Dan Forrest
+Rene Clausen
+F Melius Christiansen
+Stephen Paulus
+Gwyneth Walker
+Rosephanye Powell
+Moses Hogan
+Jake Runestad
+Elaine Hagenberg
+Kim Andre Arnesen
+Urmas Sisask
+Vytautas Miskinis
+Rihards Dubra
+Carlos Guastavino
+Ariel Ramirez
+Juan Jose Castro
+Alberto Williams
+Julian Aguirre
+Osvaldo Golijov
+Leo Brouwer
+Amadeo Roldan
+Alejandro Garcia Caturla
+Jose White
+Ignacio Cervantes
+Teresa Carreno
+Antonio Lauro
+Ernesto Nazareth
+Chiquinha Gonzaga
+Alberto Nepomuceno
+Camargo Guarnieri
+Francisco Mignone
+Claudio Santoro
+Marlos Nobre
+Blas Galindo
+Jose Pablo Moncayo
+Julian Carrillo
+Ricardo Castro
+Gabriela Ortiz
+Javier Alvarez
+Mario Lavista
+Domingo Santa Cruz
+Juan Orrego-Salas|juan orrego salas
+Celso Garrido-Lecca|celso garrido lecca
+Daniel Alomia Robles
+Roque Cordero
+Ernesto Halffter
+Rodolfo Halffter
+Fela Sowande
+Akin Euba
+Ephraim Amu
+Kevin Volans
+Halim El-Dabh|halim el dabh
+Fazil Say
+Ahmed Adnan Saygun
+Ulvi Cemal Erkin
+Cemal Resit Rey
+Peggy Glanville-Hicks|peggy glanville hicks
+Peter Sculthorpe
+Ross Edwards
+Carl Vine
+Richard Mills
+Brett Dean
+Elena Kats-Chernin|elena kats chernin
+Nigel Westlake
+Liza Lim
+Miriam Hyde
+Alfred Hill
+Douglas Lilburn
+Gillian Whitehead
+John Psathas
+Healey Willan
+Claude Vivier
+R Murray Schafer
+Harry Somers
+Jean Coulthard
+Violet Archer
+Calixa Lavallee
+Alexina Louie
+Paul Ben-Haim|paul ben haim
+Noam Sheriff
+Tzvi Avni
+Odon Partos
+Avner Dorman
+Chaya Czernowin
+John Lunn
+Alex Heffes
+Stephen Barton
+Anne-Kathrin Dern|anne kathrin dern
+Blake Neely
+Nathaniel Blume
+Sherri Chung
+Siddhartha Khosla
+Mark Snow
+Trevor Morris
+Brian Reitzell
+Paul Haslinger
+Charlie Clouser
+Rob Lane
+Martin Phipps
+Dominik Scherrer
+Ben Frost
+Max Aruj
+Steffen Thum
+Andrew Kawczynski
+Jacob Shea
+David Fleming
+Carmine Coppola
+Dave Grusin
+Jerry Fielding
+Patrick Williams
+Brad Fiedel
+Sylvester Levay
+Jan Hammer
+Jonathan Elias
+Ira Newborn
+David Shire
+John Morris
+Richard Robbins
+Gordy Haab
+Mark Morgan
+Bobby Tahouri
+Wilbert Roget II|wilbert roget
+Stephanie Economou
+Pedro Camacho
+Sascha Dikiciyan
+Peter McConnell
+Michael Land
+Clint Bajakian
+Winifred Phillips
+Chance Thomas
+Toshihiko Sahashi
+Ryo Nagamatsu
+Hajime Wakai
+Kenta Nagata
+Manaka Kataoka
+Yasuaki Iwata
+Soyo Oka
+Kotaro Nakagawa
+Akira Kosemura
+Yugo Kanno
+Takatsugu Muramatsu
+Yoshihiro Ike
+Tomoki Hasegawa
+Masamichi Amano
+Shinji Miyazaki
 
 [show]
 mozart|Mozart

@@ -183,6 +183,153 @@ ruffed lemur
 nuthatch
 
 [add]
+Burchell's zebra
+Grant's zebra
+Chapman's zebra
+Hartmann's mountain zebra
+Cape mountain zebra
+Angolan colobus
+Western black and white colobus
+Francois langur
+Pied tamarin
+Cotton top tamarin
+Black and white tassel ear marmoset
+Moonrat
+Moon bear|asiatic black bear
+Western spotted skunk
+Eastern spotted skunk
+Saharan striped polecat
+Piebald horse|piebald
+Pinto pony
+Paint pony
+Dominique chicken
+Polish chicken
+Appenzeller Spitzhauben
+Columbian Wyandotte
+Houdan chicken
+Campine chicken
+Magpie pigeon
+Malabar pied hornbill
+Silvery cheeked hornbill
+Von der Decken's hornbill
+Lesser spotted woodpecker
+White backed woodpecker
+Three toed woodpecker
+Coal tit
+Barrow's goldeneye
+Cape gannet
+Australasian gannet
+Masked booby
+Common murre
+Thick billed murre
+Pigeon guillemot
+Atlantic puffin
+Black naped tern
+Western gull
+Swallow tailed gull
+Spur winged lapwing
+Masked lapwing
+Banded lapwing
+Abdim's stork
+Woolly necked stork
+Asian openbill
+Oriental stork
+Maguari stork
+Siberian crane
+Straw necked ibis
+Anhinga
+Little pied cormorant
+Antarctic shag
+Great white pelican
+Magnificent frigatebird
+Great frigatebird
+Great shearwater
+Black capped petrel
+Letter winged kite
+Black and white manakin
+White bearded manakin
+White monjita
+Black and white monjita
+Black and white becard
+Pied puffbird
+Black and white tody flycatcher
+Rose breasted grosbeak
+African pied wagtail
+Mekong wagtail
+Little pied flycatcher
+Restless flycatcher
+Pied monarch
+Varied triller
+Oriental magpie
+White necked raven
+Northern white crowned shrike
+Black wheatear
+Mourning wheatear
+Hooded wheatear
+White crowned wheatear
+Black and white shrike flycatcher
+Southern rockhopper penguin
+Northern rockhopper penguin
+Domino damselfish
+Four stripe damselfish
+Panda garra
+Black and white snapper
+Harlequin sweetlips
+Polka dot grouper
+Spotted eagle ray
+Oceanic manta ray
+Reef manta ray
+Zebra bullhead shark
+Banded bamboo shark
+Bekko koi
+Marble betta
+Zebra tilapia
+Polka dot stingray
+Leopoldi stingray|white blotched river stingray
+Zebra loach
+Zebra oto
+High hat fish
+Black and white heniochus
+Marble angelfish
+Zebra angelfish
+Malabar tree nymph
+Black arches moth
+White ermine moth
+Puss moth
+White spotted sawyer
+Widow skimmer
+Black and white cobra|forest cobra
+Malayan krait|blue krait
+Dutch Belted cow
+Speckle Park cattle
+British White cattle
+Randall Lineback
+Lakenvelder cattle
+Belted Welsh
+Valais Blacknose sheep
+Zwartbles sheep
+Dorper sheep
+Valais Blackneck goat
+English Spot rabbit
+Checkered Giant rabbit
+Dalmatian rabbit
+Siberian Laika
+West Siberian Laika
+East Siberian Laika
+Finnish Lapphund
+Swedish Lapphund
+Icelandic Sheepdog
+Small Munsterlander
+Parson Russell Terrier
+Toy Fox Terrier
+Jack Russell Terrier
+Welsh Sheepdog
+Llewellin Setter
+Landseer Newfoundland
+American Bulldog
+American Pit Bull Terrier
+American Staffordshire Terrier
+Phalene
 # ---- more spellings for answers the list already has
 zebra|plains zebra|grevys zebra|mountain zebra
 cow|dairy cow|friesian cow|black and white cow|dutch belted|lakenvelder|randall cattle|panda cow|british white|white park cattle|speckle park
@@ -326,7 +473,6 @@ Royal penguin
 Fiordland penguin
 Snares penguin
 Erect crested penguin
-Yellow eyed penguin
 # ---- sea birds
 Great auk
 Little auk|dovekie
@@ -488,6 +634,194 @@ Banded sea urchin
 Egg cowrie
 Magpie shell|west indian top shell
 Striped pyjama squid|pyjama squid|pajama squid
+Ursine colobus
+Abyssinian colobus
+Crowned sifaka
+Verreaux's sifaka
+Pygmy spotted skunk
+Molina's hog-nosed skunk
+Humboldt's hog-nosed skunk
+Palawan stink badger
+Selous zebra
+Crawshay's zebra
+Maneless zebra
+Damara zebra
+Black wildebeest|white tailed gnu
+Peale's dolphin
+Chilean dolphin|black dolphin
+Atlantic white sided dolphin
+Antarctic minke whale
+Killer whale
+Dutch rabbit
+Dalmatian guinea pig
+Berkshire rat
+Piebald mouse|pied mouse
+Pied gerbil
+Tuxedo cat
+Harlequin Great Dane
+Wetterhoun
+Danish Swedish farmdog
+Teddy Roosevelt terrier
+Spotted saddle horse
+Pony of the Americas
+Black Baldy
+Gloucester cattle
+Vaynol cattle
+Pustertaler Sprinzen
+Hampshire Down sheep
+Swaledale sheep
+Badger face Welsh mountain sheep|torddu
+Balwen sheep
+Kerry Hill sheep
+Clun Forest sheep
+Dalesbred sheep
+Poland China pig
+Pietrain pig
+Bentheim Black Pied
+Swabian Hall pig
+Angeln Saddleback
+Cinta Senese
+Exchequer Leghorn
+Delaware chicken
+Silver laced Polish
+Magpie duck
+Banded stilt
+Barnacle goose
+Black stork
+Sacred ibis|african sacred ibis
+Royal albatross
+Herring gull
+Franklin's gull
+Sabine's gull
+Kittiwake|black legged kittiwake
+Sandwich tern
+Caspian tern
+Bridled tern
+Little tern
+Royal tern
+Elegant tern
+Least tern
+Forster's tern
+Brunnich's guillemot
+Xantus's murrelet
+Yellow billed loon
+Hooded grebe
+Spotted shag
+Australian pied cormorant
+Guanay cormorant
+White tailed tropicbird
+Red billed tropicbird
+Red tailed tropicbird
+Diving petrel
+Antarctic petrel
+Little penguin|fairy penguin|little blue penguin
+Yellow eyed penguin
+White flippered penguin
+Variable oystercatcher
+Northern lapwing
+Pied plover
+Black fronted dotterel
+African fish eagle
+White hawk
+Andean condor
+Collared falconet
+Crested caracara
+Gyrfalcon
+Pearl kite
+Downy woodpecker
+Great spotted woodpecker
+Middle spotted woodpecker
+Red cockaded woodpecker
+Syrian woodpecker
+White woodpecker
+Marsh tit
+Pied crow
+Mudlark|peewee
+Black backed wagtail
+Japanese wagtail
+McKay's bunting
+Pied kingfisher
+Giant kingfisher
+Wattled starling
+White capped redstart
+Little forktail
+Levaillant's cuckoo
+Southern red billed hornbill
+Black collared starling
+Pin tailed whydah
+White rumped munia
+Black and white tanager
+White necked puffbird
+White breasted woodswallow
+Tomtit|miromiro
+Nun pigeon
+Helmet pigeon
+Crested guineafowl
+Black banded sea krait
+Rinkhals
+Piebald ball python|pied ball python
+Pennant bannerfish|longfin bannerfish
+Black backed butterflyfish
+Pyramid butterflyfish
+Oriental sweetlips
+Valentin's sharpnose puffer
+Map puffer
+Pictus catfish
+Polka dot synodontis|synodontis angelicus
+Tropheus duboisi
+Shiro bekko
+Dalmatian betta
+Panda betta
+Cubbyu
+Magpie morwong
+Panda guppy
+Citrus longhorn beetle
+Pine sawyer beetle
+Pied shieldbug
+Common sailer|common sailor butterfly
+Large white butterfly
+Pine white
+Common map butterfly
+Jersey tiger moth
+Clouded magpie moth
+Panda sea squirt
+Black and white sea urchin
+Pied barbet
+Gull billed tern
+Black bellied storm petrel
+Audubon's shearwater
+Hawaiian petrel
+Coscoroba swan
+Norfolk Horn sheep
+Shropshire sheep
+Rough Fell sheep
+Lonk sheep
+Derbyshire Gritstone sheep
+Blackhead Persian sheep
+Somali sheep
+Shetland cattle
+Valdostana Pezzata Nera
+Groningen Whiteheaded cattle|groninger blaarkop
+Swedish Friesian
+Danish Black Pied cattle
+German Black Pied cattle
+British Friesian
+Black Hereford
+Swallow bellied Mangalica
+Bazna pig
+Pulawska pig
+Magpie harlequin rabbit
+Sheepadoodle
+Spotted draft horse
+British spotted pony
+Pintabian|pinto arabian
+Snowball pleco
+Striped eel catfish
+Spotted boxfish
+Zebra sole
+Clouded Apollo
+Southern white admiral
+Brazilian black and white tarantula
 
 [drop]
 

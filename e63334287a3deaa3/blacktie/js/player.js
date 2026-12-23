@@ -16,7 +16,7 @@
   var P = RP.Player = {};
 
   P.create = function (spot, loadout) {
-    var a = RP.Chars.spawn('agent'); a.isPlayer = true;
+    var a = RP.Chars.spawn('agent'); a.isPlayer = true; if (RP.Locker) RP.Locker.person(a);
     RP.R.scene.add(a.root);
     var p = {
       actor: a, team: 'player', alive: true, radius: TU.radius, height: 1.8,
@@ -68,6 +68,7 @@
   function setHeld(p, id) {
     p.cur = id;
     var m = id === 'fists' ? null : WP.dress(WP.model(id), p.inv[id] && p.inv[id].mods);
+    if (RP.Locker) RP.Locker.gun(id, m);
     p.actor.hold(m); p.model = m;
     RP.emit('weapon', p);
   }
@@ -368,7 +369,7 @@
     var dir = fwdOf(p.yaw, _v2), ox = p.pos.x, oz = p.pos.z;
     W.move(p.pos, dir.x * p.speed * dt, dir.z * p.speed * dt, p.radius, 1.2, 0.1);
     p.vel.set((p.pos.x - ox) / dt, 0, (p.pos.z - oz) / dt);
-    p.pos.y = M.damp(p.pos.y, W.water - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
+    p.pos.y = M.damp(p.pos.y, W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t) - SWIM_Y + M.clamp(p.speed / 1.7, 0, 1) * 0.3 + Math.sin(RP.G.time * 2.2) * 0.04, 6, dt);   // a swimmer moving forward rides higher
     p.noise = p.speed > 2 ? 8 : 3; p.vis = 0.75;
     // splashes now and then while swimming
     p._swT = (p._swT || 0) - dt; if (p.speed > 0.6 && p._swT <= 0) { p._swT = 0.55; RP.FX.splash(p.pos.x + dir.x * 0.6, W.water, p.pos.z + dir.z * 0.6, 0.4); }
@@ -464,7 +465,7 @@
         if (!best || score > best.score) best = { score: score, box: b, nx: h.nx, nz: h.nz, t: h.t, hit: hit, top: top };
       }
     }
-    if (!best) { RP.emit('toast', 'No cover nearby'); return; }
+    if (!best) { RP.emit('callout', 'No cover nearby'); return; }
     var c = p.cover = { box: best.box, n: new T.Vector3(best.nx, 0, best.nz), low: best.top < 1.45, top: best.top, side: 1, edge: 0, enterFrom: p.pos.clone(), entering: true, out: 0, peek: 0, blind: false };
     c.target = best.hit.clone().addScaledVector(c.n, p.radius + 0.06); c.target.y = p.pos.y;
     // face along the wall toward the camera's side
@@ -584,19 +585,24 @@
     });
     return best && best.g;
   };
+  var _td = new T.Vector3();
   function startTakedown(p, g) {
     setState(p, 'takedown');
     p.takedown = { g: g };
-    var gy = g.yaw; p.yaw = gy;
-    var tp = g.pos.clone().addScaledVector(fwdOf(gy), -0.42); p.tdFrom = p.pos.clone(); p.tdTo = tp;
+    p.yaw = g.yaw; p.tdFrom = p.pos.clone(); p.tdFwd = fwdOf(g.yaw);
+    // the clip says how far behind him the agent stands as it goes (he steps back to lay him down): less far with a wall there
+    p.tdPath = RP.Anim.clips.takedown.path; p.tdBack = 0.6;
+    while (p.tdBack < 1.22 && !RP.W.blocked(g.pos.x - p.tdFwd.x * (p.tdBack + 0.1), g.pos.y + 0.1, g.pos.z - p.tdFwd.z * (p.tdBack + 0.1), TU.radius, 1.5)) p.tdBack += 0.1;
     p.actor.playFull('takedown', { fade: 0.15 });
     RP.AI.takenDown(g, p);
     RP.Combat.noise(p.pos, 3, 'fight', p);
   }
   function stepTakedown(p, dt) {
-    var u = Math.min(1, p.st / 0.25); p.pos.lerpVectors(p.tdFrom, p.tdTo, M.smooth(u));
+    var k = p.tdPath, i = 0, g = p.takedown.g; while (i < k.length - 2 && p.st > k[i + 1][0]) i++;
+    var z = M.lerp(k[i][1], k[i + 1][1], M.smooth((p.st - k[i][0]) / (k[i + 1][0] - k[i][0])));
+    _td.copy(g.pos).addScaledVector(p.tdFwd, Math.max(z, -p.tdBack)); p.pos.lerpVectors(p.tdFrom, _td, M.smooth(p.st / 0.2));
     p.speed = 0;
-    if (p.st > 2.5) { setState(p, 'move'); p.actor.stopFull(0.3); p.takedown = null; }
+    if (p.st > 1.95) { setState(p, 'move'); p.actor.stopFull(0.3); p.takedown = null; }
   }
 
   // ---- weapons
@@ -734,7 +740,6 @@
       inv.mag += take; inv.reserve -= take; p.reload = null;
     }
   }
-  P.reloadFrac = function (p) { var r = p.reload; if (!r) return 0; return r.type === 'shell' ? r.t / r.per : r.t / r.dur; };
 
   // ---- melee: combos with fists, swings with weapons, gun butt with firearms
   function startMelee(p, withGun) {
@@ -761,7 +766,7 @@
     p.actor.move(move, { speed: speed, side: 1 });
     p.guardT = 3; p.comboT = md.dur / speed + 0.45;
     // soft lock: turn to the nearest enemy in front
-    var tgt = nearestEnemy(p, 3.2, 120);
+    var tgt = move === 'stomp' ? down : nearestEnemy(p, 3.2, 120);
     if (tgt) p.yaw = Math.atan2(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z);
     p.melee.tgt = tgt && tgt.pos.distanceTo(p.pos) < 2 ? tgt : null;
     // step in so the blow lands: close most of the gap beyond arm's length
@@ -783,7 +788,7 @@
     var m = p.melee; m.t += dt * m.speed;
     var hw = m.def.hit;
     // where the blow should land: the victim's head for punches (chest for a body shot), tracked while it flies
-    if (m.tgt && m.tgt.actor && !m.tgt.actor.rag) { p.actor.strikeAt = (p.actor.strikeAt || new T.Vector3()); (m.move === 'hook' || m.move === 'kick' || m.move === 'stab' ? m.tgt.actor.chest(p.actor.strikeAt) : m.tgt.actor.head(p.actor.strikeAt)); }
+    if (m.tgt && m.tgt.actor && (m.move === 'stomp' || !m.tgt.actor.rag)) { p.actor.strikeAt = (p.actor.strikeAt || new T.Vector3()); (m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? m.tgt.actor.chest(p.actor.strikeAt) : m.tgt.actor.head(p.actor.strikeAt)); }
     else p.actor.strikeAt = null;
     if (p.lunge) { var k = Math.max(0, p.lunge); W.move(p.pos, Math.sin(p.yaw) * k * 4 * dt, Math.cos(p.yaw) * k * 4 * dt, p.radius, 1.7); p.lunge -= dt * 4; if (p.lunge <= 0) p.lunge = 0; }
     if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
@@ -803,14 +808,14 @@
     if (!I.pressed('throw')) return;
     var id = p.throwId, inv = p.inv[id];
     if (id === 'sticky' && RP.Combat.detonateSticky(p)) { RP.Audio.ui('tick'); return; }
-    if (!inv || inv.reserve <= 0) { RP.emit('toast', 'No ' + (WP.DEFS[id] ? WP.DEFS[id].name.toLowerCase() + 's' : 'throwables') + ' left'); return; }
+    if (!inv || inv.reserve <= 0) { RP.emit('callout', RP.t('No ' + (WP.DEFS[id] ? WP.DEFS[id].name.toLowerCase() + 's' : 'throwables') + ' left')); return; }
     inv.reserve--;
     p.actor.playUpper('throw', { fade: 0.08, speed: 1.6 });
     p.reload = null;
     var d = WP.DEFS[id];
     RP.after(0.38, function () {
       if (!p.alive) return;
-      var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_r.getWorldPosition(new T.Vector3());
+      var aim = RP.Cam.aimRay(), hand = p.actor.bones.hand_l.getWorldPosition(new T.Vector3());
       var dir = aim.dir.clone(); dir.y += 0.28; dir.normalize();
       var v = dir.multiplyScalar(id === 'sticky' ? 13 : 15).add(p.vel.clone().multiplyScalar(0.5));
       RP.Combat.throwProj(id, p, hand, v, d);
@@ -824,7 +829,7 @@
     if (p.state === 'roll' && info && info.bullet) amt *= 0.5;   // rolling is harder to hit cleanly
     if (info && info.from && info.from !== p && !info.fall) amt *= RP.diff().dmgTaken;
     // a melee attack during a dodge misses and opens a counter
-    if (info && info.melee && p.state === 'dodge') { p.countered = true; p.counterT = 0.9; RP.emit('toast', 'Counter!'); return; }
+    if (info && info.melee && p.state === 'dodge') { p.countered = true; p.counterT = 0.9; RP.emit('callout', 'Counter'); return; }
     if (p.armour > 0 && info && info.region === 'torso' && !info.fall) { var ab = Math.min(p.armour, amt * 0.66); p.armour -= ab; amt -= ab; }
     p.hp -= amt; p.lastHit = RP.G.time;
     RP.emit('hurt', p, info);
@@ -858,8 +863,10 @@
   }
   function die(p, info) {
     p.alive = false; p.cover = null; p.melee = null;
-    var imp = info && info.dir ? info.dir.clone().multiplyScalar(info.force || 2) : new T.Vector3();
-    if (!p.actor.rag) { p.actor._vel = p.vel.clone(); RP.Rag.start(p.actor, imp, info && info.point, { dead: true }); }
+    // falls by a death clip (chars.js AP.die); a body already knocked down by the ragdoll stays down where it lies
+    if (p.actor.rag) p.actor.rag.alive = false;
+    else p.actor.die({ dir: info && info.dir, speed: p.speed, cover: p.state === 'cover' || p.stealth, shove: info && (info.explosion || info.car) ? Math.min(2.2, (info.force || 3) * 0.35) : 0 });
+    p.speed = 0; p.vel.set(0, 0, 0);
     setState(p, 'dead');
     RP.emit('playerDead', p);
   }
@@ -901,7 +908,7 @@
       var sw = M.clamp(p.speed / 1.7, 0, 1);
       a.setUpper(null, 0.2); a.weaponAim = 0; a.reloadU = -1; a.airborne = true;
       if (!a.moveOf('swim')) a.move('swim', { stack: true });
-      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = sw;
+      var mv = a.moveOf('swim'); mv.w = 1; mv.speed = 0.8 + sw * 0.6; mv.pitch = M.smooth(sw); a.waterY = W.water + RP.Sea.height(p.pos.x, p.pos.z, RP.Sea.t);
       a.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 });
       a.setAim(0, 0); a.update(dt);
       return;
@@ -924,7 +931,9 @@
     if (d.melee) up = null;
     else if (aimingPose) up = long ? (p.stealth || (cv && p.cover.low && p.cover.peek < 0.5) ? 'crouchAim' : 'aimIdle') : 'aimPistol';
     else if (p.sprinting) up = long ? 'sprintRifle' : null;
-    else up = long ? 'holdRifle' : pistol && p.speed < 2.8 ? 'holdPistol' : null;   // a pistol is carried down at a run, arms pumping
+    // a pistol is carried ready in the right hand, the elbow bent, the left arm free; it comes into both hands when it
+    // matters: sneaking, and in cover
+    else up = long ? 'holdRifle' : pistol ? (p.stealth || cv ? 'holdPistol' : 'readyPistol') : null;
     if (p.swap && !p.swap.drawn) up = null;
     a.setUpper(up, 0.18);
     // fist fight guard stance
@@ -945,7 +954,9 @@
     var moving = p.speed > 3.2 && p.state === 'move';
     if (p._wasFast && p.state === 'move' && p.accel < -6 && p.speed < 3 && !a.moveOf('brake') && !p.melee) a.move('brake', { stack: true });
     p._wasFast = moving;
-    a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, stealth: stealthW,
+    a.setIdle(cv && p.cover.low && !aimingPose ? 'hide' : null);
+    if (p.state === 'air') a.airU = M.clamp((1 - p.vel.y / TU.jumpV) / 2, 0, 1);
+    a.drive({ speed: p.speed, dir: p.moveDir || 0, strafe: (p.aiming || p.hipT > 0 || cv || fighting) ? 1 : 0, ready: aimingPose || fighting ? 1 : 0, stealth: stealthW,
       sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0 });
     // aim offsets: pitch from the camera, yaw from the gap between body and crosshair
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));

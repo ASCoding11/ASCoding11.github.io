@@ -736,3 +736,937 @@ Huancayo
 Salta
 Patagonia
 Greenland
+Champagne
+Cognac
+Armagnac
+Calvados
+Chablis
+Beaujolais
+Sauternes
+Sancerre
+Vouvray
+Chateauneuf du Pape
+Tokaj
+Chianti
+Barolo
+Barbaresco
+Montalcino
+Montepulciano
+Prosecco
+Asti
+Soave
+Valpolicella
+Bardolino
+Frascati
+Orvieto
+Jerez
+Ribera del Duero
+Mosel
+Hochheim
+Tequila
+Bourbon County
+Pilsen|plzen
+Ceske Budejovice|budweis
+Dortmund
+Einbeck
+Burton upon Trent
+Cologne
+Goslar
+Lembeek
+Westmalle
+Orval
+Hoegaarden
+Selters
+Evian
+San Pellegrino
+Bronx
+Brooklyn
+Moscow
+Montecristo
+Marengo
+Thousand Islands
+Hangtown
+Port Salut|entrammes
+Mont d Or
+Havarti
+Samso
+Esrum
+Buxton
+Cashel
+Casar de Caceres
+Zamora
+Fuerteventura
+Liptov
+Allgau
+Brienz
+Bellelay
+Valais
+Montasio
+Bra
+Andria
+Gruyere
+Mont Saint Michel
+Marseille
+Lamotte Beuvron
+Cambrai
+Troyes
+Vire
+Guemene sur Scorff
+Regensburg
+Rugenwalde|darlowo
+Mainz
+Harz
+Bautzen
+Teltow
+Bern
+Engadin
+Zug
+Lucerne
+Deventer
+Groningen
+Ghent
+Antwerp
+Dinant
+Biscay|vizcaya
+Navarre
+Sintra
+Azores
+Santorini
+Aegina
+Leskovac
+Dalmatia
+Pag
+Samobor
+Zagorje
+Prekmurje
+Carniola
+Idrija
+Bled
+Cluj
+Imereti
+Megrelia|mingrelia
+Samarkand
+Bukhara
+Tashkent
+Kerman
+Lahore
+Karachi
+Multan
+Sindh
+Jaffna
+Lucknow
+Kolkata|calcutta
+Goa
+Agra
+Mathura
+Dharwad
+Ratlam
+Nagpur
+Varanasi|banaras|benares
+Kolhapur
+Udupi
+Mangalore
+Ambur
+Dindigul
+Malvan
+Kerala
+Coorg
+Rampur
+Punjab
+Byadgi
+Kayseri
+Afyon
+Trabzon
+Erzurum
+Tokat
+Beypazari
+Durban
+Zanzibar
+Kenya
+Ethiopia
+Sidama|sidamo
+Kilimanjaro
+Morocco
+Grenada
+Antigua
+Huehuetenango
+Tarrazu
+Gesha
+Toraja
+Sulawesi|celebes
+Yucatan
+Michoacan
+Costa Rica
+Guatemala
+Bundaberg
+Ipoh
+Makassar
+Batangas
+Bacolod
+Cebu
+Vigan
+Lucban
+Busan
+Suwon
+Uijeongbu
+Kitakata
+Osaka
+Hiroshima
+Edo
+Sanuki
+Inaniwa
+Shinshu
+Omi
+Yonezawa
+Hida
+Wuhan
+Guilin
+Liuzhou
+Tianjin
+Shaoxing
+Xuanwei
+Fuzhou
+Chaozhou|teochew
+Macau
+Anxi
+Tarbes
+Soissons
+Castelvetrano
+Belice
+Gaeta
+Arbeca
+Cerignola
+Taggia
+Nyons
+Puglia
+Genzano
+Ferrara
+Matera
+La Vera
+Borodino
+Alba
+Sulmona
+La Paz
+Egypt
+Peru
+Murcia
+Florida Keys
+Florida
+Delaware
+Lombardy
+Campania
+Liguria
+Trentino
+Friuli
+Lucania|Basilicata
+Maremma
+Marche
+Bergamo
+Mantua|Mantova
+Piacenza
+Lucca
+Ariccia
+Gragnano
+Lecce
+Taranto
+Spilinga
+Palermo
+Salina
+Cuneo
+Novara
+Padua|Padova
+Bassano|Bassano del Grappa
+Sauris
+Fabriano
+Pienza
+Tortona
+Saronno
+Avola
+Noto
+Giffoni
+Langhe
+Mugello
+Montella
+Vignola
+Marostica
+Leonforte
+Bivona
+Castelfranco
+Lusia
+Albenga
+Cetara
+Carpegna
+Arnad
+Grisciano
+Ogliastra
+Sila
+Diamante
+Nemi
+Sorana
+Controne
+Lamon
+Sarconi
+Piave
+Bitto
+Roccaverano
+Murazzano
+Filiano
+Enna
+Moena
+Stelvio
+Aosta|Valle d'Aosta
+Urbino
+Picinisco
+Nebrodi
+Val Trompia
+Giudicarie
+Bagolino
+Po Valley
+Pasanauri
+Svaneti
+Racha
+Guria
+Baku
+Sheki
+Fergana
+Astrakhan
+Kamchatka
+Siberia
+Poltava
+Lviv
+Darnytsia
+Kherson
+Lublin
+Silesia
+Ruthenia
+Pardubice
+Znojmo
+Horice
+Moravia
+Mako
+Gyula
+Bekescsaba|Csaba
+Transylvania
+Ibanesti
+Uzice
+Zlatibor
+Sjenica
+Pirot
+Sarajevo
+Travnik
+Livno
+Banja Luka
+Njegusi
+Istria
+Drnis
+Slavonia
+Zagreb
+Rab
+Varazdin
+Karst|Kras
+Tolmin
+Bovec
+Elbasan
+Crete
+Naxos
+Metsovo
+Kozani
+Amfissa
+Halkidiki
+Thasos
+Mytilene|Lesbos
+Florina
+Kefalonia
+Arachova
+Thessaloniki
+Syros
+Hymettus
+Kos
+Konya
+Hatay
+Malatya
+Giresun
+Rize
+Ezine
+Edirne
+Tekirdag
+Inegol
+Diyarbakir
+Kars
+Kastamonu
+Van
+Mosul
+Isfahan
+Yazd
+Qom
+Kashan
+Hunza
+Ladakh
+Alexandria
+Siwa
+Marrakech
+Kairouan
+Tunis
+Jolof|Jolof Empire
+Cape of Good Hope
+Natal
+Karoo
+Mozambique
+Suriname
+Bahia
+Arequipa
+Tucuman
+Chiloe
+Cusco|Cuzco
+Chimayo
+Espanola
+Santa Fe
+Pueblo
+Palisade
+Olathe
+Toluca
+Morelia
+Celaya
+Cholula
+Jalisco
+Chiapas
+Coatepec
+Pluma Hidalgo
+Real del Monte
+Natchitoches
+Ozarks
+Lowcountry
+Savannah
+Lexington
+Fredericksburg
+Indian River
+Mackinac Island|Mackinac
+Door County
+Traverse City
+Hood River
+Hama Hama
+Penn Cove
+Willapa Bay
+Point Reyes
+Humboldt
+Marin
+Santa Barbara
+Molokai
+Kauai
+Ka'u
+Smith Island
+Wellesley
+Marblehead
+Peconic Bay
+Cape Cod
+Duxbury
+Cotuit
+Pemaquid
+Damariscotta
+Adirondacks
+Newtown
+Roxbury
+Esopus
+Wolf River
+Hubbardston
+Westfield
+Albemarle County|Albemarle
+Tompkins County
+Danvers
+Mineola
+Orlando
+Marion County
+Utah
+Grafton
+Cabot
+Pinconning
+Rogue River
+Alberta
+Manitoba
+Lac-Saint-Jean
+King Island
+Kangaroo Island
+Bega
+Pitcairn
+Braeburn
+Bramley
+Worcester
+Evesham
+Pershore
+Denbigh
+Fens|Fenland
+Wakefield
+Yarmouth|Great Yarmouth
+Richmond
+Ashbourne
+Grantham
+Market Drayton
+Ormskirk
+Goosnargh
+Cotswolds|Cotswold
+Somerset
+Isle of Wight
+Alderney
+Pembrokeshire
+Carmarthen
+Conwy
+Penclawdd
+Armagh
+Comber
+Lough Neagh
+Connemara
+Kerry
+Limerick
+Wexford
+Durrus
+Dingle
+Achill
+Orkney
+Shetland
+Hebrides
+Arran
+Mull
+Scottish Highlands|Highlands
+Berwick|Berwick-upon-Tweed
+Ecclefechan
+Hawick
+Jedburgh
+Doncaster
+Malvern
+Monmouth
+Snowdon
+Ripon
+Aberffraw
+Branston
+Tiptree
+Reading
+Houses of Parliament
+Bradenham
+Bonchester
+Dovedale
+Coquetdale
+Northumberland
+Tunworth
+Exmoor
+Beenleigh
+Barkham
+Romney Marsh
+South Downs|Southdown
+Cheviot Hills|Cheviot
+Lindisfarne
+West Mersea|Mersea
+River Fal|Fal
+Helford
+Loch Ryan
+Carlingford
+Arcachon
+Bouzigues
+Plougastel
+Paimpol
+Arpajon
+Vendee
+Noirmoutier
+Ile de Re
+Artois
+Fontenay
+Chantenay
+Lautrec
+Lomagne
+Arleux
+Marmande
+Eysines
+Etampes
+Argenteuil
+Crecy
+Clamart
+Bercy
+Nantua
+Perigueux
+Albufera
+Pithiviers
+Saint-Tropez
+Carpentras
+Sete
+Pezenas
+Montpellier
+Pont-Aven
+Caen
+Dieppe
+Boulogne-sur-Mer|Boulogne
+Arras
+Amiens
+Saint-Emilion
+Verdun
+Bar-le-Duc
+Sainte-Menehould
+Rethel
+Arles
+Lacaune
+Luxeuil
+Kintoa
+Lodeve
+Beaucaire
+Aigues-Mortes
+Flavigny|Flavigny-sur-Ozerain
+Nevers
+Bourges
+Quiberon
+Moret-sur-Loing|Moret
+Montargis
+Sarlat
+Brive
+Collioure
+Ceret
+Sisteron
+Pauillac
+Quercy
+Gascony
+Landes
+Bigorre
+Aquitaine
+Aubrac
+Bazas
+Parthenay
+Vosges
+Tarentaise
+Causses
+Montbrison
+Saint-Felicien
+Condrieu
+Ossau|Ossau Valley
+Iraty
+Poitou
+Pouligny-Saint-Pierre|Pouligny
+Macon
+Soumaintrain
+Melun
+Tamie
+Citeaux
+Pyrenees
+Avesnes
+Mont des Cats
+Bergues
+Murol
+Bauges
+Ardeche
+Corsica
+Etivaz|L'Etivaz
+Glarus
+Vaud
+Ticino
+St. Gallen|Sankt Gallen
+Neuchatel
+Toggenburg
+Saanen
+Styria
+Wachau
+Vorarlberg
+Carinthia
+Pinzgau
+Montafon
+Bad Ischl|Ischl
+Bremen
+Gottingen
+Eichsfeld
+Halberstadt
+Coburg
+Palatinate|Pfalz
+Ammerland
+East Frisia|Ostfriesland
+Mecklenburg
+Pulsnitz
+Nieheim
+Altenburg
+Schwetzingen
+Beelitz
+Berlicum
+Flakkee
+Beit Alpha
+Copenhagen
+Gotland
+Scania|Skane
+Smaland
+Kalix
+Falun
+Gudbrandsdal|Gudbrandsdalen
+Bergen
+Lofoten
+Voss
+Bornholm
+Limfjord
+Maribo
+Funen|Fyn
+Mols
+Aland|Aland Islands
+Bruges|Brugge
+Mechelen
+Spa
+Lier
+Geraardsbergen
+Maredsous
+Passendale
+Amsterdam
+Beemster
+Barneveld
+Welsum
+Brabant
+Kollum
+Oldenburg
+Boskoop
+Calleville
+Gravenstein|Grasten
+Mutsu
+Tsugaru
+Iyo
+Hyuga
+Wenzhou
+Guanxi
+Shatian
+Rangpur
+Palestine
+Cochin|Kochi
+Calicut|Kozhikode
+Alleppey|Alappuzha
+Erode
+Lakadong
+Sangli
+Kandhamal
+Pampore
+L'Aquila|Aquila
+San Gimignano
+Navelli
+Amritsar
+Kanchipuram
+Tirunelveli
+Kovilpatti
+Srivilliputhur
+Palani
+Jodhpur
+Ajmer
+Indore
+Surat
+Kutch
+Awadh
+Dhaka
+Chittagong
+Bogra
+Kangra
+Muzaffarpur
+Ratnagiri
+Devgad
+Banganapalle
+Malda
+Dasheri
+Sindhri
+Chausa|Chaunsa
+Gir
+Badami
+Rataul
+Dehradun
+Bhatkal
+Vijayawada
+Kakori
+Bellary|Ballari
+Nashik
+Chikmagalur
+Araku
+Cuddapah|Kadapa
+Bandel
+Kalimpong
+Dooars
+Munnar
+Uva
+Dimbula
+Nuwara Eliya
+Kandy
+Ruhuna
+Ilam
+Alishan
+Dong Ding
+Lishan
+Sun Moon Lake
+Mandalay
+Shan State|Shan
+Xi'an
+Shaanxi
+Shanxi
+Shandong
+Dezhou
+Suzhou
+Wuxi
+Ningbo
+Tainan
+Changsha
+Liuyang
+Xinjiang
+Harbin
+Junshan
+Huangshan
+Lu'an
+Taiping
+Dongting
+Anji
+Kyoto
+Kagoshima
+Miyazaki
+Sendai
+Uonuma
+Shizuoka
+Sayama
+Yame
+Saga
+Ise
+Nagoya
+Mito
+Kishu
+Tosa
+Sasebo
+Chikuzen
+Echizen
+Izumo
+Togakushi
+Sakurajima
+Nerima
+Kujo
+Shimonita
+Kamo
+Shogoin
+Hamhung
+Tongyeong|Chungmu
+Naju
+Hoengseong
+Yeongdeok
+Boseong
+Icheon
+Gyeongju
+Cheonan
+Hoi An
+Quang Nam
+Phu Quoc
+Phan Thiet
+Klang
+Terengganu
+Muar
+Seremban
+Chiang Mai
+Isan
+Luang Prabang
+Molo
+Bicol
+Malabon
+Guimaras
+Medellin
+Huila
+Narino
+Cauca
+Antioquia
+Bugisu
+Limu
+Guji
+Jimma
+Nyeri
+Kirinyaga
+Aceh
+Flores
+Kintamani
+Timor
+Yauco
+Barahona
+Chanchamayo
+Cerrado
+Boquete
+Tres Rios
+Copan
+Marcala
+Jinotega
+Matagalpa
+Atitlan
+Coban
+Acatenango
+Fraijanes
+Vittel
+Contrexeville
+Volvic
+Gerolstein
+Borjomi
+Essentuki
+Naleczow
+Radenci
+Ballygowan
+Daiquiri
+Martinez
+Dead Sea
+Himalayas|Himalaya
+Ibiza
+Menorca
+La Palma
+Banyuls
+Mirandela
+Chaves
+Lamego
+Barrancos
+Bairrada
+Mealhada
+Ovar
+Alfeizerao
+Tentugal
+Vouzela
+Nisa
+Azeitao
+Evora
+Serpa
+Castelo Branco
+Cordoba
+Segovia
+Avila
+Salamanca
+Leon
+Bierzo
+Arzua
+San Simon da Costa
+Tronchon
+La Serena
+Cebreiro
+Gamonedo
+Tresviso
+Liebana
+Ibores
+Valdeon
+Garrotxa
+Urgell
+Valls
+Vic
+Tudela
+Lodosa
+Gernika|Guernica
+Herbon
+Tolosa
+Santona
+Aragon
+Denia
+Huelva
+Sanlucar|Sanlucar de Barrameda
+Antequera
+Estepa
+Astorga
+Villalon
+Graus
+Pamplona
+Trevelez
+Los Pedroches
+Gandia
+Almagro
+Almeria
+Las Pedroneras
+La Baneza
+El Barco de Avila
+Fuentesauco
+Jerte|Jerte Valley
+Fundao
+Cadiz
+Alfacar
+Vinschgau|Val Venosta
+Montserrat
+Ailsa Craig
+Vesuvius
+Batavia

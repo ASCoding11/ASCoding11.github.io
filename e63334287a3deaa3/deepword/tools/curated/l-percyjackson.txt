@@ -114,6 +114,12 @@ rainbow
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+hundred handed one|hundred handed ones
+ella|ella the harpy
+Rainbow|rainbow the hippocampus
+Gale|gale the polecat
+Hecuba
 # ---- short names and spellings for answers the list has
 percy jackson|percy jacson|persy jackson|seaweed brain|perseus|peter johnson|percy jakson|kelp head|water boy
 annabeth chase|annabeth|anabeth|annabeth chase jackson|wise girl|annabeth chace|annabelle
@@ -165,7 +171,6 @@ mrs dodds|mrs dods|alecto the fury|mrs dodd
 will solace|will|will solice
 juniper|juniper the dryad
 argus|argus the security guard
-ella|ella the harpy
 paul blofis|paul|mr blofis|paul blowfish|blowfish
 gaea|gaia mother earth|mother earth|terra|dirt face|gea
 auntie em|aunty ems garden gnome emporium
@@ -212,7 +217,6 @@ Scylla
 Charybdis
 The Sirens|sirens
 Matt Sloan|sloan
-Rainbow|rainbow the hippocampus
 Bessie|bessie the ophiotaurus|ophiotaurus|the ophiotaurus
 Dr Thorn|doctor thorn|the manticore|manticore|thorn
 Ladon|ladon the dragon
@@ -296,7 +300,7 @@ The Party Ponies|party ponies
 Stymphalian Birds|the stymphalian birds
 Clazmonian Sow|the clazmonian sow|flying pig
 Telekhines|telkhines|the telekhines
-Hunters of Artemis|the hunters|hunters|the hunters of artemis
+Hunters of Artemis|hunters|the hunters of artemis
 Porkpie
 Guido
 Tisiphone
@@ -379,8 +383,6 @@ Kekrops
 Buford|buford the table
 Tempest|tempest the storm horse
 Fleecy
-Gale|gale the polecat
-Hecuba
 Don the Faun|don
 # ---- The Trials of Apollo and the Nico books
 Peaches|peaches the karpos
@@ -451,6 +453,396 @@ Set
 Setne
 Khufu|khufu the baboon
 Apophis
+Percy|Perseus Jackson
+Grover
+Luke
+Thalia
+Nico
+Clarisse
+Dionysus
+Seymour
+Hellhound
+Guido the pegasus
+Porkpie the pegasus
+Hazel
+Frank
+Leo
+Piper
+Jason
+Hylla Ramirez-Arellano
+Octavian the augur
+Gleeson Hedge
+Mellie the cloud nymph
+Nike goddess of victory
+Meg
+Nero Claudius
+Commodus emperor
+Caligula emperor
+Triumvirate
+Gabe
+Smelly Gabe
+Alecto
+Clotho
+Lachesis
+Atropos
+Hyperion the titan
+Iapetus
+Bob
+Small Bob the cat
+Koios
+Coeus
+Phoebe the titan
+Leto
+Epimetheus
+Calypso the nymph
+Zoë Nightshade
+Bianca
+Artemis's wolves
+Cerberus the dog
+Medusa's head
+Echidna the mother of monsters
+Chimera dog
+Minotaur bull
+Crusty the waterbed salesman
+Hermes the messenger god
+Iris goddess of the rainbow
+Fleecy the nymph
+Clovis the sleepy kid
+Dakota the Kool-Aid drinker
+Bobby
+Hank
+Larry
+Michael Varus
+Hylla Two-Knives
+Kinzie the amazon
+Otrera queen
+Tyche goddess of luck
+Nemesis goddess of revenge
+Hypnos god of sleep
+Morpheus god of dreams
+Thanatos god of death
+Lycaon the werewolf king
+Cyclopes
+Ma Gasket the cyclops
+Torque
+Sump
+Sumper
+Briares the hundred-handed one
+Cottus
+Gyges
+# (merged into hundred handed one)
+Typhon the storm giant
+Gaia|Earth Mother
+Ouranos
+Tartarus the pit
+Nyx goddess of night
+Akhlys goddess of misery
+Kymopoleia goddess of storms
+Delphyne
+Python the serpent
+Hesperides sisters
+Aegle
+Erytheia
+Hesperia
+Arethusa
+Sphinx monster
+Antaeus the giant
+Tammi the empousa
+Serena the empousa
+Empousai|empousa
+Telchines
+Dracaenae|scythian dracaenae
+Bobofit
+Matt
+Pegasi
+Leneus the satyr
+Maron the satyr
+Silenus the satyr
+Grover's uncle Ferdinand
+Nature spirits
+Naiads
+Dryads
+Nereids
+Hamadryads
+Melinoe
+Hecate goddess of magic
+Hecuba the dog
+Hebe goddess of youth
+Ganymede cupbearer
+Janus two-faced god
+Terminus god of boundaries
+Julia the girl
+Vitellius the ghost
+Lares
+Wasp
+Anger
+Stheno and Euryale
+Gorgons
+Phorcys the sea god
+Keto the sea goddess
+Medea the sorceress
+Hylla queen of the amazons
+Mr. Dare
+Helen Chase
+Natalie Chase
+Frederick
+Shen Lun
+Tristan
+Beryl
+Jane
+Tempest the venti
+Dylan the venti
+Ventus
+Venti
+Boreads
+Boreas god of the north wind
+Zethes the boread
+Calais the boread
+Khione goddess of snow
+Notus god of the south wind
+Favonius god of the west wind
+Aeolus keeper of the winds
+Mellie the aura
+Sciron the bandit
+Midas king
+Lityerses the cornhusker
+Porphyrion the giant king
+Polybotes the giant
+Clytius the giant
+Enceladus the giant
+Mimas the giant
+Thoon the giant
+Damasen the giant
+Hippolytos
+Gration
+Leon
+Orion the hunter
+Nemesis the goddess
+Arae
+Kakia
+Arai
+Gegenees|earthborn
+Six-armed giants
+Gryphons
+Griffin
+Basilisk
+Katobleps
+Myrmekes
+Cynocephali
+Pandai|pandos
+Crest the pandos
+Blemmyae
+Strix|striges
+Lamia monster
+Eurynomos
+Keres
+Scylla the monster
+Charybdis whirlpool
+Sirens of the sea
+Quintus
+Mrs. O'Leary the hellhound
+Kampe the jailer
+Geryon three-bodied rancher
+Eurytion the cowherd
+Orthus the two-headed dog
+Antaeus giant
+Luke's mother May
+Valentina
+Ellis Wakefield
+Hunter|hunters
+Jake
+Harley the kid
+Lee
+Michael
+Beckendorf
+Pollux the twin
+Castor the twin
+Katie
+Miranda
+Billie
+Mark
+Holly Victor
+Laurel Victor
+Ellis
+Bryce
+Gwen the centurion
+Scipio the pegasus
+Talos the automaton
+Delphic Oracle
+Trophonius god
+Agamethus spirit
+Herophile the sibyl
+Caligula's horse
+Incitatus horse
+Python serpent
+Dodona grove
+Grove of Dodona
+Britomartis goddess of nets
+Josephine the hunter
+Calypso the girl
+Aphrodite goddess
+Bellona the goddess
+Fortuna
+Tarquin the zombie king
+Michael Kahale the giant
+Kronos the titan lord
+Krios the ram
+Prometheus the titan
+Atlas the titan
+Rhea the titan
+Oceanus the titan
+Iapetus the titan
+Phobos the god
+Deimos the god
+Asclepius the healer
+Hercules the hero
+Achelous the river god
+Tiberinus river god
+Akheloios
+Minos the ghost king
+Thanatos the god
+Achilles
+Achilles's ghost
+Pasiphae the sorceress
+Ariadne the wife of Dionysus
+Pirithous the ghost
+Elpis|hope spirit
+Kekrops the snake king
+Gleeson
+Julius
+Ruby Kane
+Bast the cat goddess
+Freak the griffin
+Sobek
+Ra
+Thoth
+Osiris
+Nephthys
+Shu
+Tefnut
+Geb
+Nut
+Sekhmet
+Bes
+Serqet
+Michel Desjardins
+Iskandar
+Kwai
+Leonid
+Jaz
+Felix
+Cleo
+Alyssa
+Julian
+Shelby
+Philip of Macedonia the albino crocodile
+Mimir
+Frey
+Freya
+Heimdall
+Sif
+Ran
+Aegir
+Sigyn
+Hel
+Fenris Wolf
+Surt
+Utgard-Loki
+Thrym
+Hrungnir
+Njord
+Valkyries
+Gunilla
+Helgi
+Hunding
+Amir Fadlan
+Marshmallow the goat
+Otis the goat
+Tanngrisnir
+Stanley the eight-legged horse
+Sleipnir
+Hydra
+Spartoi|skeleton warriors
+Rosa Valdez|tia rosa
+Grandpa Tom
+Prickly Pear
+Naevius Sertorius Macro|macro
+Theseus
+Atalanta
+Bellerophon
+Orpheus
+Eurydice
+Psyche
+Phaethon
+Cyrene
+Andromeda
+Danae
+Polydectes
+Acrisius
+Aegeus
+Pandora
+Hippomenes
+Metis
+Themis
+Mnemosyne
+Selene
+Eos
+Semele
+Europa
+Io
+Callisto
+Coronis
+Niobe
+Marsyas
+Adonis
+Ixion
+Sisyphus
+Pelops
+Deucalion
+Pyrrha
+Phrixus
+Helle
+Aeetes
+Androgeus
+Hippolyta
+Antiope
+Phaedra
+Pelias
+Aeson
+Tethys
+Theia
+Uranus
+Asteria
+Dione
+Vlad Menshikov
+Sarah Jacobi
+Tawaret
+Khonsu
+Neith
+Nekhbet
+Babi
+Ammit|ammit the devourer
+Shezmu
+Bloodstained Blade
+Doughboy
+X the half troll|x
+Skadi
+Kvasir
+Harald
+Jormungandr
+Nidhogg
+Ratatosk
+Eitri Junior|junior
+Alderman
+Andiron
+Inge
+Geirrod
+Gjalp
+Greip
+Jid
+Bibi
+Uncle Frederick
+Meliai
 
 [drop]
 

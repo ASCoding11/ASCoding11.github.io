@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 7: The Château. Night, 13 June 1944. The armour you stopped at the crossroads came on orders
+/* WWII: Frontline, mission 7: The Château. Night, 13 June 1944. The armour you stopped at the crossroads came on orders
    from a corps headquarters in the Château de Mérival, a few kilometres behind their line. Marcel, who drove supplies
    to the house before the war, brings you, Hale and Marsh to the woods north of its park (Dunning talks you through it
    on the radio). In through a breach in the park wall, across the lawn and in by the kitchen door; along the house to
@@ -227,22 +227,14 @@
   }
   /* an open staff car (or, closed, Marcel's black saloon), its nose toward local +z */
   function car(b, x, z, ry, mat, closed) {
-    b.at(x, 0, z, ry);
-    b.box(mat, 1.66, 0.52, 4.3, 0, 0.8, -0.15, { ch: 0.14 }); b.box(mat, 1.04, 0.44, 1.35, 0, 0.95, 1.55, { ch: 0.12 });
-    b.box('steel_dark', 0.86, 0.5, 0.06, 0, 0.9, 2.24, { ch: 0.02 }); for (let i = 0; i < 8; i++) b.box('steel', 0.03, 0.44, 0.03, -0.36 + i * 0.103, 0.9, 2.28, { ch: 0, col: 0.6 });
-    b.box('steel_dark', 1.8, 0.1, 0.1, 0, 0.45, 2.32, { ch: 0.03 }); b.box('steel_dark', 1.8, 0.1, 0.1, 0, 0.45, -2.42, { ch: 0.03 });
-    for (const s of [-1, 1]) {
-      for (const wz of [1.45, -1.4]) { b.cyl('rubber', 0.38, 0.38, 0.22, s * 0.76, 0.38, wz, { rz: PI / 2, seg: 16 }); b.cyl('steel', 0.2, 0.2, 0.24, s * 0.76, 0.38, wz, { rz: PI / 2, seg: 10, col: 0.5 });
-        b.box(mat, 0.32, 0.07, 1.05, s * 0.76, 0.84, wz, { ch: 0.03 }); }
-      b.box(mat, 0.26, 0.05, 1.6, s * 0.9, 0.5, 0.02, { ch: 0.02, col: 0.8 });
-      b.cyl('steel_dark', 0.12, 0.12, 0.16, s * 0.48, 1.15, 2.08, { rx: PI / 2, seg: 10 }); b.cyl('glass', 0.09, 0.09, 0.02, s * 0.48, 1.15, 2.17, { rx: PI / 2, seg: 10 }); }
-    b.box('glass', 1.42, 0.42, 0.03, 0, 1.3, 0.72, { ch: 0, rx: -0.18 }); b.box('steel_dark', 1.5, 0.04, 0.05, 0, 1.52, 0.68, { ch: 0.01, rx: -0.18 });
-    if (closed) { b.box(mat, 1.58, 0.62, 2.4, 0, 1.36, -0.55, { ch: 0.16 }); for (const s of [-1, 1]) b.box('glass', 0.02, 0.4, 2.0, s * 0.8, 1.38, -0.5, { ch: 0 }); b.box('glass', 1.3, 0.36, 0.02, 0, 1.38, -1.76, { ch: 0, rx: 0.2 }); }
-    else { b.box('leather_dark', 1.36, 0.22, 0.6, 0, 1.04, 0.15, { ch: 0.06 }); b.box('leather_dark', 1.36, 0.22, 0.6, 0, 1.04, -1.0, { ch: 0.06 });
-      b.box('leather_dark', 1.36, 0.45, 0.14, 0, 1.3, -0.18, { ch: 0.05 }); b.box('leather_dark', 1.36, 0.45, 0.14, 0, 1.3, -1.32, { ch: 0.05 });
-      b.box('canvas_dark', 1.56, 0.3, 0.55, 0, 1.18, -2.05, { ch: 0.12 }); b.cyl('steel_dark', 0.012, 0.012, 0.9, 0.55, 1.5, 1.0, { seg: 4, rx: 0.2 }); }
-    b.cyl('rubber', 0.37, 0.37, 0.2, 0, 0.78, -2.52, { rx: PI / 2, seg: 16 });
-    b.col(0, 0.75, -0.1, 1.8, 1.5, 4.8, 'metal'); b.at();
+    b.at(x, 0, z, ry); PR.staffCar(b, mat, closed);      // vehicles.js
+    /* colliders fitted to it (until December 2026 one 1.5 m box over the whole car): the running gear and running boards,
+       the body (stand on it), the bonnet and grille, the windscreen; closed, the saloon's roof; open, the seat backs, the
+       folded hood and the spare wheel. A round over the body and past the windscreen goes on through */
+    b.col(0, 0.44, -0.05, 1.84, 0.88, 4.84, 'metal'); b.col(0, 0.97, -0.15, 1.66, 0.18, 4.3, 'metal'); b.col(0, 1.025, 1.59, 1.04, 0.29, 1.42, 'metal'); b.col(0, 1.3, 0.7, 1.5, 0.48, 0.12, 'metal');
+    if (closed) b.col(0, 1.36, -0.55, 1.6, 0.62, 2.4, 'metal');
+    else { b.col(0, 1.29, -0.18, 1.36, 0.46, 0.14, 'cloth'); b.col(0, 1.29, -1.32, 1.36, 0.46, 0.14, 'cloth'); b.col(0, 1.18, -2.05, 1.56, 0.3, 0.55, 'cloth'); b.col(0, 0.78, -2.52, 0.74, 0.74, 0.2, 'metal'); }
+    b.at();
   }
 
   /* ---- the soldiers. Every post belongs to a part of the grounds (its `part`): the lawn, the house, the forecourt are
@@ -510,17 +502,18 @@
       //     them, the maps on the operations room's table
       const safeOpen = () => tg('S').destroyed;
       L.targets = [
-        { id: 'S', label: 'Safe', kind: 'safe', x: SAFE.x, z: SAFE.z, ry: -PI / 2, reach: 2.4, big: 0.7, verb: 'Hold to set the charge on the safe door', cp: { x: 13.5, z: -20.5, yaw: -PI / 2 } },
+        { id: 'S', label: 'Safe', kind: 'safe', later: (M) => phase(M.state_()) < 1, x: SAFE.x, z: SAFE.z, ry: -PI / 2, reach: 2.4, big: 0.7, verb: 'Hold to set the charge on the safe door', cp: { x: 13.5, z: -20.5, yaw: -PI / 2 } },
         { id: 'P', label: 'Plans', kind: 'papers', x: SAFE.x, z: SAFE.z, ry: -PI / 2, py: 0.52, reach: 2.3, instant: true, verb: 'Hold to take the plans', doneMsg: 'Plans taken',
           locked: () => !safeOpen(), hidden: () => !safeOpen(), cp: { x: 18, z: -20, yaw: -PI / 2 } },
-        { id: 'R', label: 'Radio', kind: 'radio', x: 37, z: -9.0, ry: PI / 2, my: 2.2, light: ol, reach: 2.8, cp: { x: 37, z: -12, yaw: 0 } },
-        { id: 'O', label: 'Maps', kind: 'papers', x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
+        { id: 'R', label: 'Radio', kind: 'radio', later: (M) => phase(M.state_()) < 3, x: 37, z: -9.0, ry: PI / 2, my: 2.2, light: ol, reach: 2.8, cp: { x: 37, z: -12, yaw: 0 } },
+        { id: 'O', label: 'Maps', kind: 'papers', later: (M) => phase(M.state_()) !== 1, x: 9, z: -21.5, py: 0.9, flat: true, optional: true, instant: true, reach: 2.2, verb: 'Hold to take the maps', doneMsg: 'Maps taken', cp: { x: 7.4, z: -21.5, yaw: -PI / 2 } }
       ];
       b.col(37, 0.9, -8.95, 2.3, 1.8, 0.6, 'metal');      // the radio's cabinets (the target has no collider of its own)
       // --- the soldiers (see PART)
-      const post = (part, k, x, z, o) => { L.posts.push(Object.assign({ part: part, k: k, x: x, z: z }, o)); };
-      post('lawn', 'r', -44.5, -48.5, { path: [[-44.5, -48.5], [-12.5, -48.5]], lag: 2 }); post('lawn', 'r', 14.5, -35.5, { path: [[14.5, -35.5], [-24.5, -35.5]], lag: 5 });
-      post('lawn', 'r', -17.5, -32.5, { face: PI }); post('lawn', 'r', -27.5, -38.5, { face: PI / 2 }); post('lawn', 'r', 14.5, -42.5, { face: 0.3 });
+      const post = (part, k, x, z, o) => { L.posts.push(Object.assign({ part: part, k: k, x: x, z: z }, part === 'lawn' ? { drowsy: 0.6 } : {}, o)); };      // (the lawn's five: Dunning says quietly, and kept low you have a chance of it)
+      post('lawn', 'r', -44.5, -48.5, { path: [[-44.5, -48.5], [-12.5, -48.5]], lag: 2 }); post('lawn', 'r', 14.5, -35.5, { path: [[14.5, -35.5], [-8.5, -35.5]], lag: 5 });
+      post('lawn', 'r', -17.5, -32.5, { face: PI / 2 }); post('lawn', 'r', -27.5, -38.5, { face: -PI / 2 });      // (each looks along the house and away from the way in, so his back can be reached)
+      post('lawn', 'r', 14.5, -42.5, { face: 0.3 });
       post('house', 'r', -17.5, -21.5, { face: -PI / 2 }); post('house', 's', -14.5, -25.5, { face: PI / 2 });
       post('house', 'r', -10.5, -27.5, { path: [[-10.5, -27.5], [17.5, -27.5]], lag: 3 });
       post('house', 's', -10.5, -23.5, { face: PI / 2 }); post('house', 'r', -7.5, -18.5, { face: -PI / 2 });
@@ -594,6 +587,9 @@
       //     there is still room by room (a 60 m call from the breach used to bring the whole house out onto the lawn)
       if (ph === 0 && !st.alarm && EN.onYou > 0) { st.alarm = 1; A.play('alarm', { x: 30, y: 6, z: 30, vol: 0.7 }); MO.hud.wave(MO.T('Reinforcements')); EN.shout(p.x, p.z, 30, p.x, p.z); EN.wave(2, 1, [G_HUT, G_W]);
         M.say(WHO, 'They have seen us! Never mind quiet now: into the house, fast.', 4); }
+      // --- the lawn is held for you: past the first beat unseen, or three more of theirs down and nobody shooting, and you come back in
+      //     at the breach (never among them) with those men still down and the alarm not raised a second time
+      if (ph === 0 && P.alive && !EN.onYou) { const n = (st.dead || '').split(',').filter(Boolean).length; if (n >= (st.lawnN || 0) + 3 || (!st.lawnN && !n && !st.alarm && !st.past && p.z > -46)) { st.past = 1; st.lawnN = n; M.checkpoint({ x: START.x, z: START.z, yaw: PI }); } }
       // --- in (by the kitchen door, or any door)
       if (ph === 0 && inHouse(p.x, p.z)) { st.phase = 'house'; M.checkpoint(entry(p)); M.objective();
         M.say(WHO, 'We are in. The corridor runs along the back of the house, all the way to the study at the far end.', 5); }

@@ -121,6 +121,293 @@ stanley the bugman
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+lakitu bro|lakitu bros
+Fire Bro
+Sumo Bro
+Jumping Piranha Plant
+Big Boo
+Splunkin
+Nep-Enut|nep enut
+Spike
+Bill Blaster
+Missile Bill
+Parabomb
+Grrrol
+Parabones
+# (merged into lakitu bro)
+Fishin' Boo|fishin boo
+Magikoopa
+Super Koopa
+Goombaria
+Goompa
+Goomama
+Goompapa
+Merlow
+Merluvlee
+Merlee
+Chuck Quizmo
+Russ T
+Rowf
+Rhuff
+Mamar
+Skolar
+Muskular
+Misstar
+Klevar
+Kalmar
+Moustafa
+Buzzar
+Lantern Ghost
+Big Lantern Ghost
+Fuzzipede
+Kent C Koopa
+Bootler
+Duplighost
+Admiral Bobbery
+Grubba
+Jolene
+Smorg
+Prince Mush
+Petuni
+Puni Elder
+Jabble
+Mayor Kroop
+Koopley
+Ishnail
+Don Pianta
+Frankie
+Francesca
+Bandy Andy
+Pine T
+Podley
+Charlieton
+Darkly
+Bub
+Bub-ulber|bub ulber
+Bestovius
+Luvbi
+Jaydes
+Grambi
+Blumiere
+Timpani
+Carrie
+Thoreau
+Boomer
+Slim
+Thudley
+Fleep
+Cudge
+Dottie
+Barry
+Dashell
+Piccolo
+Tiptron
+Old Man Watchitt
+Bobby
+Captain T Ode
+Earth Vellumental
+Water Vellumental
+Fire Vellumental
+Ice Vellumental
+Rookie
+Lady Lima
+Hoohooros
+Blablanadon
+Chuckolator
+Tolstar
+Trunkle
+Jojora
+Elder Princess Shroob
+Swiggler
+Dark Star
+Bedsmith
+Big Massif
+Brickle
+Paper Bowser
+Paper Toad
+Knife Guy
+Grate Guy
+Czar Dragon
+Zombone
+Count Down
+Toadofsky
+Raz
+Raini
+Gaz
+Chancellor
+Queen Nimbus
+Mokura
+Cloaker
+Domino
+Box Boy
+Smilax
+Megasmilax
+Bundt
+Birdy
+Shelly
+Hidon
+Jagger
+Neville
+Lydia
+Melody Pianissima
+Madame Clairvoya
+Biff Atlas
+Mr Luggs
+Spooky
+Shivers
+Nana
+Slim Bankshot
+Sue Pea
+Henry and Orville
+Floating Whirlindas
+Jarvis
+Uncle Grimmly
+Sir Weston
+Vincent Van Gore
+Miss Petunia
+Steward
+Chambrea
+Johnny Deepend
+Morty
+Amadeus Wolfgeist
+Kruller
+Koopa Kid
+Proto Piranha
+Electrokoopa
+Strollin' Stu|strollin stu
+Gearmo
+Star Bunny
+Banktoad
+Mailtoad
+Prince Pikante
+Glamdozer
+Megahammer
+Boomsday Machine
+Sorbetti
+Whittle
+Talkatoo
+Uncle amiibo
+Moe-Eye|moe eye
+Chincho
+Goombette
+Tostarenan
+Bubblainian
+Volbonan
+Shiverian
+Lochlady
+Steam Gardener
+Pokio
+Tropical Wiggler
+Bitefrost
+Burrbo
+Smogrin
+Trottin' Piranha Plant|trottin piranha plant
+Hoppo
+Condarts
+Bigger Boo
+Roger the Potted Ghost
+Prince Froggy
+Sluggy the Unshaven
+Marching Milde
+Tap-Tap|tap tap
+Miss Warp
+Woozy Guy
+Baron von Zeppelin
+Goonie
+Little Mouser
+Gusty
+Clawdaddy
+Lunge Fish
+Spear Guy
+Mace Guy
+Stilt Guy
+Red
+Mike
+Master Mantis
+Jimmy P
+Lulu
+5-Volt|5 volt
+Pyoro
+Mama T
+Papa T
+Necky
+Gnawty
+Very Gnawty
+Master Necky
+Queen B
+Dumb Drum
+Krow
+Kleever
+Kudgel
+King Zing
+Kreepy Krow
+Kaos
+Baron K Roolenstein
+Belcha
+Arich
+Squirt
+Bleak
+Barbos
+Kaptain Skurvy
+Snide
+Army Dillo
+Dogadon
+Mad Jack
+Puftoss
+Troff
+Scoff
+K Lumsy
+Klobber
+Klank
+Klinger
+Kruncha
+Kannon
+Clapper
+Parry
+Glimmer
+Manky Kong
+Pompy
+Bashmaster
+Skowl
+Mugly
+Spark
+Hiyoihoi
+Dragonzamasu
+King Totomesu
+Biokinton
+Bunbun
+Pionpi
+Chibibo
+Nokobon
+Gao
+Tokotoko
+Batadon
+Gira
+Yurarin
+Torion
+Kumo
+Ganchan
+Uncle Tony
+Perry
+Stella
+Grape
+Theet
+Gene
+Ella
+Neil
+Grace
+Hint Toad
+Princess Toadstool
+King Koopa
+Spiny Egg
+Pink Bob-omb
+Ty-Foo|ty foo
+Rotodisc
+Boo Guy
+Fishbone
+Clampy
+Eep Cheep
 # ---- spellings and other names for answers the list has
 mario|mario the plumber|super mario bros|mareo|marrio|it's a me mario|red mario
 luigi|luigi the plumber|green mario|luiji|lugi|weegee
@@ -477,6 +764,471 @@ Poppy Kong
 Cat Goomba
 Ant Trooper
 Hawkmouth
+jumpman
+snapjaw
+nitpicker
+gotcha wrench
+eggplant man
+shellcreeper
+fighter fly
+slipice
+freezie
+blue koopa troopa
+yellow koopa troopa
+red koopa paratroopa
+galoomba
+micro goomba
+tanooki goomba
+goombas shoe|kuribos shoe|goomba shoe
+atomic boo
+boo ring
+amazing flyin hammer brother|flying hammer bro
+piranha creeper
+big piranha plant
+stalking piranha plant
+poison piranha plant
+snow spike
+blurp
+crowber
+sparky
+bramball
+waddlewing
+cooligan
+snailicorn
+spine coaster
+monty tank
+mummipokey
+cheepskipper
+lakithunder
+mega cheep cheep
+grinder
+climbing koopa
+net koopa
+splittin chuck
+clappin chuck
+diggin chuck
+puntin chuck
+pitchin chuck
+whistlin chuck
+bouncin chuck
+purple yoshi
+green yoshi
+red shy guy
+blue shy guy
+green shy guy
+yellow shy guy
+black shy guy
+gray shy guy
+red magikoopa
+green magikoopa
+blue magikoopa
+yellow magikoopa
+red noki
+blue noki
+green noki
+red pianta
+blue pianta
+yellow pianta
+fat guy
+dancing spear guy
+piro dangle
+fang
+little skull mouser
+chomp rock
+incoming chomp
+blow hard
+wild piranha
+wild ptooie piranha
+flightless skeleton goonie
+harry hedgehog
+milde
+grim leecher
+coin bandit
+aqua lakitu
+lemon drop
+cloud drop
+don bongo
+inviso
+pak e derm
+cloud n candy
+suu
+honen
+pakkun flower
+mekabon
+chikako
+three little pigheads
+sabasa
+golden diva
+cractus
+cuckoo condor
+aerodent
+catbat
+spoiled rotten
+princess shokora
+bobo
+shake king
+queen merelda
+black jewel
+wario man|wario-man
+slippa
+rockkroc
+mincer
+croctopus
+squidge
+bitesize
+clambo
+mini necky
+master necky snr
+kaboing
+klampon
+krook
+click clack
+flitter
+puftup
+lockjaw
+shuri
+cat o 9 tails
+kutlass
+bazaar
+brash
+blunder
+barter
+benny
+bjorn
+baffle
+koindozer
+knik knak
+kuchuka
+re koil
+krumple
+karbine
+bazuka
+nibbla
+lurchin
+sneek
+bristles
+kobble
+skidda
+klasp
+booty bird
+tiki tak tribe
+kalimba
+gong oh
+maraca
+xylobone
+wacky pipes
+mangoruby
+colonel pluck
+snowmads
+hootz
+tuckalrus
+waldough
+kasplat
+kosha
+kaboom
+robo zinger
+mr dice
+sir domino
+banana fairy princess
+krossbones
+ninja kong
+karate kong
+sumo kong
+cactus kong
+dread kong
+thunder kong
+mini peach
+mini toad
+mini donkey kong
+mini pauline
+circus kong
+cursa
+bedrock
+midnite
+axem red
+axem black
+axem pink
+axem yellow
+axem green
+factory chief
+dr topper
+gunyolk
+monstermama
+shyster
+red goomba
+blue goomba
+gourmet guy
+lakilulu
+fice t
+minh t
+anti guy
+general white
+lahla
+mayor dour
+goldbob
+pine t jr
+king croacus
+shadoo
+super dimentio
+brobot
+wracktail
+megasparkle goomba
+tower power pokey
+mizzter blizzard
+colored pencils
+rubber band
+hole punch
+legion of stationery
+boss sumo bro
+sombrero guy
+earthwake
+mammoshka
+broque madame
+toadiko
+junior shrooboid
+shroob
+pi illo
+chef soulffle
+king macfrights
+serpci
+dj phantasmagloria
+captain fishbones
+ug
+clem
+polterkitty
+greenie
+slammer
+hider
+sneaker
+creeper
+gobber
+possessor
+robobrood
+gushen
+mandibug
+undergrunt
+topman
+spiky topman
+octoguy
+gringill
+kleptoad
+sentry beam
+bombboo
+electrogoomba
+silver chomp
+topmini
+lil cinder
+snoodle
+rhomp
+comet luma
+fiery dino piranha
+king lakitu
+hop chop
+cat bullet bill
+cat banzai bill
+fizzlit
+bloomp
+spiny skipsqueak
+charvaargh
+blockstepper
+rrrumba
+yamamura
+mary o
+undodog
+red koopa kid
+green koopa kid
+ice mario
+bee mario
+boo mario
+spring mario
+rainbow mario
+flying mario
+cape mario
+frog mario
+hammer mario
+penguin mario
+propeller mario
+mega mario
+builder mario
+wing mario
+vanish mario
+ice luigi
+tanooki luigi
+bubble mario
+drill mario
+super acorn mario|flying squirrel mario
+gold peach
+cat toad
+cat rosalina
+fire peach
+ice peach
+hootie the blue fish
+chief chilly
+plungelo
+pondskater
+swoopin stu
+smolderin stu
+klamber
+chain chomplet
+sandbird
+bookend
+mad piano
+spindel
+chill bully
+big chill bully
+cluckboom
+digga leg
+rollodillo
+fiery gobblegut
+tail goomba
+tail bullet bill
+bonneter
+boohemoth
+hermie iii
+mom piranha
+dragohoho
+chuckleroot
+commander shroob
+sunnycide
+shrooboid
+blitty
+dark fawful
+chakron
+mechawful
+torkscrew
+eldream
+little massif
+paper bowser jr
+paper kamek
+paper yoshi
+konk
+sour bunch
+swordfighter peach
+detective peach
+cowgirl peach
+kung fu peach
+ninja peach
+patissiere peach
+figure skater peach
+mermaid peach
+dashing thief peach
+mighty peach
+blue dry bones
+red dry bones
+green dry bones
+blue kritter
+red kritter
+brown kritter
+rip cheato
+mayor penguin
+herringway
+madame merlar
+dryite
+koopa koot
+x naut
+chet rippo
+lumpy
+nurse peach
+dr peach
+dr bowser
+dr toad
+dr yoshi
+dr wario
+dr waluigi
+dr daisy
+dr rosalina
+dr bowser jr
+groove guy
+medi guy
+sky guy
+spy guy
+shy squad
+shy stack
+hyper goomba
+hyper paragoomba
+hyper spiky goomba
+kp koopa
+kp pete
+koopatrol
+shady koopa
+dark koopa
+dark paratroopa
+clubba
+bald clubba
+bombshell bill
+dark boo
+ice puff
+frost piranha
+putrid piranha
+pale piranha
+arantula
+amazy dayzee
+crazee dayzee
+dayzee
+ruff puff
+pokey mummy
+m bush
+jungle fuzzy
+ember
+phantom ember
+bzzap
+blooper baby
+super blooper
+spinia
+spunia
+spania
+pider
+dull bones
+red bones
+dark bones
+bob ulk
+bulky bob omb
+swampire
+wizzerd
+elite wizzerd
+moon cleft
+hyper cleft
+cleft
+iron cleft
+yux
+z yux
+x yux
+mini yux
+badge bandit
+dark puff
+poison puff
+dark craw
+spiky gloomba
+squiglet
+squig
+cherbil
+jawbus
+boomboxer
+growmeba
+tileoid
+choppa
+zoing oing
+muth
+floro sapien
+cragnon
+bleepboxer
+beepboxer
+megabite
+shlurp
+cursya
+back cursya
+chromp
+gawbus
+rawbus
+skellobit
+merlumina
+merloo
+saffron
+charold
+black bowser
+paper macho goomba
+paper macho shy guy
+big montgomery
 
 [drop]
 # Power-ups and labels, not characters.

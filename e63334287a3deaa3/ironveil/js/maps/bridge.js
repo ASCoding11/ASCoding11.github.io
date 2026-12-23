@@ -1,4 +1,4 @@
-/* Midnight Ops, mission 2: Bridge at Dawn. First light on 6 June, a few hours after Night Drop. A river in flood
+/* WWII: Frontline, mission 2: Bridge at Dawn. First light on 6 June, a few hours after Night Drop. A river in flood
    runs north to south through the middle of the map; one low stone bridge carries the road over it, wired to blow.
    East bank (yours): the field you come in from, hedgerows, a checkpoint at the bridge's east end and the mill with
    its wheel. West bank (theirs): sandbag nests, an inn, a walled orchard, a barn, and the road their counter-attacks

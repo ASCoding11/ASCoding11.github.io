@@ -68,6 +68,20 @@ saint kitts and nevis|saint kits and nevis|st kits and nevis|saint kits|st kits|
 saint vincent and the grenadines|saint vincent and grenadines|st vincent and grenadines|saint vincent grenadines|st vincent grenadines|saint vincent and the granadines|st vincent and the granadines|saint vincent and the grenedines|st vincent and the grenedines|saint vincent and the grenadins|st vincent and the grenadins|saint vincient|st vincient|st vincient and the grenadines
 dominica|dominca|domenica|dominika|domnica|domincia
 
+# Other names.
+bahamas|the bahamas|commonwealth of the bahamas
+saint lucia|st. lucia|santa lucia
+cuba|republic of cuba
+haiti|hayti|ayiti
+guatemala|guatamala|guatemela
+nicaragua|nicaraugua|nicaragua republic
+el salvador|el salvadore
+grenada|grenadia
+barbados|barbadoes|bajan
+jamaica|jamica
+panama|panamá|republic of panama
+costa rica|costarica republic
+
 [drop]
 
 [show]

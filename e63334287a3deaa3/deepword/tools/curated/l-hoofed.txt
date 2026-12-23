@@ -163,6 +163,1347 @@ Brontotherium|titanothere|megacerops|thunder beast
 Macrauchenia
 Toxodon
 Sivatherium
+Akhal-Teke|akhal teke
+Haflinger
+Hanoverian
+Trakehner
+Oldenburg horse|oldenburg
+Holsteiner
+Dutch Warmblood
+Selle Francais
+Irish Draught
+Irish Sport Horse
+Connemara
+Cleveland Bay
+Hackney horse|hackney
+Suffolk Punch
+Belgian horse|belgian draft|brabant
+Ardennes horse|ardennais
+Boulonnais
+Breton horse
+Comtois horse
+Noriker
+Shagya Arabian
+Barb horse|barb
+Lusitano
+Marwari horse|marwari
+Kathiawari
+Mongolian horse
+Yakutian horse
+Kabardin horse
+Orlov Trotter
+Standardbred
+Tennessee Walking Horse
+Missouri Fox Trotter
+American Saddlebred|saddlebred
+Rocky Mountain Horse
+Paso Fino
+Peruvian Paso
+Criollo horse|criollo
+Mangalarga Marchador
+Irish cob|vanner|vanner horse
+Welsh Cob
+Fell pony
+Dales pony
+Highland pony
+New Forest pony
+Eriskay pony
+Camargue horse|camargue
+Konik
+Hucul pony|hucul
+Sorraia
+Knabstrupper
+Frederiksborg horse
+Norwegian Fjord
+Gotland pony
+Caspian horse
+Banker horse
+Kiger mustang
+Spanish Mustang
+American Cream Draft
+Morab
+Pony of the Americas
+Australian Stock Horse
+Waler
+Kladruber
+Murgese
+Bashkir Curly|curly horse
+Marsh Tacky
+Nokota horse|nokota
+Chincoteague
+Assateague horse
+Dulmen pony
+Exmoor
+Poitou donkey|baudet du poitou
+Miniature donkey|miniature mediterranean donkey
+Mammoth jackstock|american mammoth jack
+Burro
+Andalusian donkey
+Catalan donkey
+Holstein Friesian|holstein friesian cattle
+Brown Swiss
+Ayrshire cattle|ayrshire
+Milking Shorthorn
+Shorthorn cattle|shorthorn
+Red Angus
+Simmental
+Limousin cattle|limousin
+Gelbvieh
+Galloway cattle|galloway|belted galloway
+Dexter cattle|dexter
+Wagyu
+Chianina
+Piedmontese cattle
+Belgian Blue
+Blonde d'Aquitaine|blonde daquitaine
+Salers cattle
+Normande cattle
+Montbeliarde
+Maine-Anjou
+Aubrac cattle
+Santa Gertrudis
+Brangus
+Beefmaster
+Charbray
+Senepol
+Corriente cattle
+Pineywoods cattle
+Florida Cracker cattle
+Red Poll
+Devon cattle
+Sussex cattle
+Lincoln Red
+White Park cattle
+Chillingham cattle
+Kerry cattle
+Vaynol cattle
+Murray Grey
+Droughtmaster
+Gir cattle|gyr
+Sahiwal
+Red Sindhi
+Tharparkar
+Ongole cattle|nellore
+Kankrej
+Boran cattle
+Nguni cattle
+Afrikaner cattle
+Heck cattle
+Mini Zebu|miniature zebu
+Speckle Park
+Randall Lineback
+Pinzgauer cattle
+Tux-Zillertal cattle
+Hungarian Grey cattle
+Podolian cattle
+Yakut cattle
+Rambouillet
+Corriedale
+Columbia sheep
+Targhee sheep
+Hampshire sheep
+Southdown
+Shropshire sheep
+Oxford Down
+Dorset sheep|dorset horn
+Cheviot sheep|cheviot
+Border Leicester
+Romney sheep|romney
+Lincoln sheep|lincoln longwool
+Cotswold sheep
+Wensleydale sheep
+Texel sheep|texel
+Blackface sheep|scottish blackface
+Swaledale sheep
+Herdwick
+Shetland sheep
+Icelandic sheep
+Finnsheep|finnish landrace
+Gotland sheep
+Karakul
+Awassi
+Katahdin sheep|katahdin
+St Croix sheep
+Barbados Blackbelly
+Navajo-Churro|navajo churro
+Jacob
+Babydoll Southdown
+Valais Blacknose
+East Friesian sheep
+Lacaune sheep
+Manx Loaghtan
+Hebridean sheep
+North Ronaldsay sheep
+Racka sheep|hortobagy racka
+Polypay
+Fat-tailed sheep|fat tailed sheep
+Leicester Longwool
+Alpine goat
+Saanen goat|saanen
+Toggenburg goat|toggenburg
+LaMancha goat|lamancha
+Oberhasli goat
+Nigerian Dwarf goat|nigerian dwarf
+Myotonic goat|fainting goat|tennessee fainting goat
+Spanish goat
+Kinder goat
+Golden Guernsey goat
+Damascus goat|shami goat
+Jamnapari goat
+Beetal goat
+Black Bengal goat
+Kalahari Red goat
+Savanna goat
+Pashmina goat|changthangi
+Girgentana goat
+Bagot goat
+San Clemente Island goat
+Arapawa goat
+Valais Blackneck goat
+Landrace pig|landrace
+Large White pig|large white
+Large Black pig
+Gloucestershire Old Spots|gloucester old spot
+Saddleback pig|british saddleback|wessex saddleback
+Hereford hog
+Chester White
+Poland China pig|poland china
+Spotted pig
+Pietrain
+Meishan pig|meishan
+Ossabaw Island hog|ossabaw
+Red Wattle hog
+Mulefoot pig|mulefoot
+American Guinea Hog
+Iberian pig|black iberian pig|pata negra
+Vietnamese Pot-bellied pig
+Juliana pig|miniature painted pig
+Gottingen minipig|gottingen
+Bisaro pig
+Middle White pig
+Lacombe pig
+Turopolje pig
+Sumatran bearded pig
+Eurasian wild boar
+Huacaya alpaca|huacaya
+Suri alpaca|suri
+Paco-vicuna|paco vicuna
+Huarizo
+Woodland caribou
+Mountain caribou
+Svalbard reindeer
+Forest reindeer|finnish forest reindeer
+Tule deer
+Coues deer
+Sitka black-tailed deer
+Florida key deer
+Eastern moose
+Shiras moose
+Chukotka moose|east siberian moose
+Barbary stag|barbary red deer
+Bukhara deer
+Wapiti|american elk
+Visayan warty hog
+Javan rusa|rusa deer|sunda sambar
+Chital stag|spotted deer|axis deer
+Hippocamelus
+Mazama
+Forest buffalo
+Lowland bongo
+Mountain bongo
+Western giant eland|lord derby eland
+Golden takin
+Tibetan takin
+Mishmi takin
+Bhutan takin
+Himalayan tahr
+Barbary sheep
+Kri-kri|cretan wild goat|agrimi
+Khulan|mongolian khulan
+Hartmann's mountain zebra|hartmanns mountain zebra
+Damara zebra
+Megaloceros giganteus
+Hipparion
+Merychippus
+Mesohippus
+Miohippus
+Pliohippus
+Equus scotti
+Yukon horse
+Coelodonta
+Chalicothere|chalicotherium
+Moropus
+Andrewsarchus
+Archaeotherium
+Synthetoceras
+Protoceras
+Cranioceras
+Stephanorhinus
+Teleoceras
+Aceratherium
+Hyracodon
+Metamynodon
+Arsinoitherium
+Uintatherium
+Embolotherium
+Bos primigenius
+Bison latifrons|long-horned bison|longhorn bison
+Bison antiquus|ancient bison
+Shrub-ox|shrub ox|euceratherium
+Helmeted muskox|bootherium
+Stag-moose|stag moose|cervalces
+Camelops
+Titanotylopus
+Aepycamelus|giraffe camel
+Procamelus
+Hemiauchenia
+Palaeolama
+Megatapirus
+Libralces|broad-fronted moose
+Eucladoceros
+Candiacervus
+Myotragus|balearic cave goat
+Bubalus murrensis|european water buffalo
+Pelorovis
+Syncerus antiquus|giant buffalo
+Megalotragus
+Rusingoryx
+Sardinian deer
+Schomburgk deer
+Mexican pronghorn
+Sonoran pronghorn
+Peninsular pronghorn
+Thinhorn sheep
+Fannin sheep
+Kerry bog pony
+Basotho pony
+Boerperd
+Nooitgedacht pony
+Arabian camel
+Feral horse
+Feral donkey
+Feral goat
+Feral camel
+Wild water buffalo|arni
+Carabao
+Murrah buffalo
+Nili-Ravi buffalo
+Mediterranean buffalo|italian buffalo
+Wild yak
+Dzomo
+Cattalo
+Geep|sheep goat hybrid
+Friesian horse
+Andalusian horse
+Cob
+Hackney pony
+Haflinger horse
+Holsteiner horse
+Hanoverian horse
+Westphalian horse
+Swedish Warmblood
+Danish Warmblood
+Belgian Warmblood
+Bavarian Warmblood
+Württemberger|Wurttemberger
+Rhinelander horse
+Zweibrücker|Zweibrucker
+Mecklenburger
+Brandenburger
+Lusitano horse
+Alter Real
+Sorraia horse
+Garrano
+Pottok
+Asturcón|Asturcon
+Galician pony
+Losino
+Merens horse|Mérens
+Landais pony
+Ariegeois
+Auxois horse
+Trait du Nord
+Mulassier
+Poitevin horse
+French Trotter
+Anglo-Arab|Anglo Arabian
+Corsican horse
+Sardinian anglo-arab
+Giara horse
+Maremmano
+Murgese horse
+Bardigiano
+Avelignese
+Italian heavy draft
+Salernitano
+Calabrese horse
+Sanfratellano
+Esperia pony
+Pentro horse
+Tolfetano
+Lipizzan
+Nonius
+Gidran
+Furioso-North Star|Furioso
+Hungarian Warmblood
+Kisber Felver
+Shagya
+Czech Warmblood
+Silesian horse
+Wielkopolski
+Malopolski
+Polish Konik
+Sokolsky horse
+Huzul
+Bosnian pony
+Posavac horse
+Croatian Coldblood
+Slovenian Coldblood
+Murinsulaner
+Pinzgauer horse
+Austrian Warmblood
+Freiberger|Franches-Montagnes
+Einsiedler
+Swiss Warmblood
+Black Forest Horse
+Rottaler
+Senner horse
+Arenberg-Nordkirchen
+Rhenish German Coldblood
+South German Coldblood
+Schleswig Coldblood
+Saxon-Thuringian Coldblood
+Gelderlander
+Groningen horse
+Dutch Draft
+Dutch Harness Horse
+Trait Breton
+Jutland horse
+Frederiksborger
+Danish Sport Pony
+Knabstrup
+Faroese pony
+Nordland horse|Lyngshest
+Dole Gudbrandsdal
+Norwegian Coldblood Trotter
+North Swedish Horse
+Swedish Ardennes
+Gotland Russ
+Finnhorse
+Estonian Native
+Tori horse
+Latvian horse
+Zemaitukas
+Lithuanian Heavy Draught
+Russian Heavy Draft
+Soviet Heavy Draft
+Vladimir Heavy Draft
+Budyonny
+Don horse
+Russian Trotter
+Orlov-Rostopchin
+Tersk horse
+Karachai horse
+Bashkir horse
+Vyatka horse
+Mezen horse
+Pechora horse
+Altai horse
+Buryat horse
+Tuva horse
+Kazakh horse
+Kyrgyz horse
+Lokai
+Karabair
+Turkoman horse
+Yomud horse
+Caspian pony
+Kurdish horse
+Persian Arabian
+Karabakh horse
+Deliboz
+Tchenaran horse
+Darashouri
+Jaf horse
+Kathiawari horse
+Manipuri pony
+Spiti pony
+Zanskari pony
+Bhutia pony
+Tibetan pony
+Chumbi horse
+Nangchen horse
+Guoxia
+Datong horse
+Lijiang pony
+Hequ horse
+Yili horse
+Sanhe horse
+Heilongjiang horse
+Ningqiang pony
+Debao pony
+Jeju horse
+Hokkaido pony|Dosanko
+Kiso horse
+Misaki horse
+Noma horse
+Taishu horse
+Tokara horse
+Yonaguni horse
+Miyako horse
+Batak pony
+Gayoe pony
+Sandalwood pony
+Sumba pony
+Bali pony
+Timor pony
+Java pony
+Sumbawa pony
+Kuda Padi
+Vietnamese Hmong horse
+Thai pony
+Burmese pony
+Australian pony
+Australian Draught
+Australian Riding Pony
+Coffin Bay pony
+Kaimanawa horse
+New Zealand Warmblood
+Basuto pony
+Boer horse
+Namib Desert horse
+Nooitgedachter
+Arab-Barb
+Dongola horse
+Fulani horse
+Bornu horse
+Djerma horse
+Hausa horse
+Kirdi pony
+Mbayar
+Abyssinian horse
+Somali pony
+Moroccan Barb
+Algerian Barb
+Sudan Country-Bred
+Nez Perce horse
+Choctaw horse
+Florida Cracker horse
+Colonial Spanish horse
+Cerbat horse
+Pryor Mountain mustang
+Sulphur mustang
+Kiger horse
+Wilbur-Cruce horse
+Galiceno
+Azteca horse
+Mangalarga
+Campolina
+Brazilian Sport Horse
+Crioulo
+Pantaneiro
+Marajoara
+Lavradeiro
+Argentine Polo Pony
+Petiso Argentino
+Chilean horse|Chilean Corralero
+Chola horse
+Puerto Rican Paso Fino
+Colombian Paso
+Trocha horse
+Chilote horse
+American Warmblood
+Canadian horse
+Newfoundland pony
+Sable Island horse
+Lac La Croix Indian pony
+Racking horse
+Spotted Saddle horse
+Kentucky Mountain Saddle Horse
+Mountain Pleasure horse
+Tiger horse
+Walkaloosa
+Single-footing horse
+National Show Horse
+Pintabian
+Quarab
+Appendix Quarter Horse
+American Cream Draft horse
+American Miniature Horse
+American Shetland pony
+Welara
+Highland
+Dales
+Fell
+New Forest
+Eriskay
+Dartmoor
+Welsh Mountain pony
+Welsh Section D
+Yorkshire Coach Horse
+Shire
+Clydesdale horse
+Irish Hobby
+Cob horse
+Hunter horse
+Polo pony
+Workhorse
+Warmblood
+Coldblood
+Hotblood
+Pack horse
+Carthorse
+Plough horse
+Warhorse|War horse
+Destrier
+Charger
+Courser
+Palfrey
+Jennet
+Rouncey
+Yearling
+Broodmare
+Nag
+Jenny donkey
+Molly mule
+John mule
+Zony
+Zebret
+Donkey hybrid
+Poitou
+Majorero donkey
+Zamorano-Leonés donkey
+Miranda donkey
+Provence donkey
+Pyrenean donkey
+Normand donkey
+Ragusano donkey
+Martina Franca donkey
+Amiata donkey
+Asinara donkey
+Sardinian donkey
+Irish donkey
+Cyprus donkey
+Balkan donkey
+Egyptian donkey
+Mammoth Jack
+American Mammoth Jackstock
+Sicilian donkey
+Standard donkey
+Spotted donkey
+Beef cattle
+English Longhorn
+Hereford cattle|Hereford
+Angus cattle|Aberdeen Angus|Black Angus
+Guernsey cow|Guernsey cattle
+Friesian cattle
+Brahman cattle|Brahma cattle
+Dutch Belted
+British White
+Welsh Black
+Gloucester cattle
+Irish Moiled
+Shetland cattle
+Beef Shorthorn
+Hereford Polled
+South Devon cattle
+North Devon cattle
+Red Devon
+Belgian Red
+Blanc Bleu Belge
+Bazadaise
+Parthenaise
+Gasconne
+Tarentaise cattle
+Abondance cattle
+Vosgienne
+Rouge Flamande
+Bretonne Pie Noire
+Armoricaine
+Camargue cattle
+Betizu
+Pajuna
+Retinta
+Morucha
+Avileña-Negra Ibérica
+Rubia Gallega
+Asturiana de los Valles
+Tudanca
+Pirenaica
+Toro bravo|Fighting bull|Spanish fighting bull
+Barrosã
+Maronesa
+Mirandesa
+Alentejana
+Mertolenga
+Marinhoa
+Arouquesa
+Cachena
+Romagnola
+Marchigiana
+Maremmana
+Modicana
+Reggiana
+Cabannina
+Valdostana
+Rendena
+Grigio Alpina
+Pustertaler
+Tyrolean Grey
+Evolèner|Evolene cattle
+Hérens|Herens cattle
+Swiss Fleckvieh
+Original Braunvieh
+Fleckvieh
+Murnau-Werdenfels
+Glan cattle
+Hinterwald
+Vorderwald
+Angeln cattle
+German Black Pied
+Red Holstein
+Meuse-Rhine-Issel
+Groningen Whiteheaded
+Blaarkop
+Lakenvelder
+Danish Red
+Jutland cattle
+Swedish Red
+Fjall cattle|Swedish Mountain cattle
+Swedish Red Polled
+Telemark cattle
+Norwegian Red
+Western Fjord cattle
+Icelandic cattle
+Finnish Ayrshire
+Western Finncattle
+Eastern Finncattle
+Northern Finncattle
+Estonian Red
+Lithuanian Red
+Latvian Brown
+Polish Red
+Hutsul cattle
+Slovak Pinzgau
+Busha cattle
+Boškarin|Boskarin
+Istrian cattle
+Grey Steppe cattle
+Kalmyk cattle
+Kazakh Whiteheaded
+Yaroslavl cattle
+Kholmogory
+Bestuzhev cattle
+Tagil cattle
+Ukrainian Whiteheaded
+Mongolian cattle
+Yanbian cattle
+Qinchuan cattle
+Luxi cattle
+Nanyang cattle
+Hanwoo
+Japanese Black
+Japanese Brown
+Japanese Shorthorn
+Japanese Polled
+Mishima cattle
+Kuchinoshima cattle
+Madura cattle
+Thai cattle
+Kedah-Kelantan
+Philippine native cattle
+Hariana
+Kangayam
+Hallikar
+Amrit Mahal
+Khillari
+Deoni
+Rathi cattle
+Vechur cattle
+Punganur cattle
+Malnad Gidda
+Bargur cattle
+Umblachery
+Pulikulam
+Krishna Valley cattle
+Nagori cattle
+Mewati cattle
+Ponwar cattle
+Siri cattle
+Lohani cattle
+Dhanni cattle
+Cholistani cattle
+Bhagnari
+Red Kandhari
+Guzerat|Guzerá
+Nelore
+Indubrasil
+Tabapuã|Tabapua
+Caracu
+Crioulo Lageano
+Curraleiro
+Romosinuano
+Blanco Orejinegro
+Costeño con Cuernos
+Hartón del Valle
+Criollo Limonero
+Carora cattle
+Texon
+American Milking Devon
+Ancient White Park
+American Brahman
+Africander
+Drakensberger
+Bonsmara
+Tuli cattle
+Mashona cattle
+Ankole cattle
+Kuri cattle
+N'Dama
+Muturu
+Baoulé cattle
+Somba cattle
+Lagune cattle
+Sanga cattle
+Red Fulani
+White Fulani
+Sokoto Gudali
+Wadara
+Azawak
+Kenana
+Butana
+Boran
+Arsi cattle
+Fogera
+Sheko cattle
+Horro cattle
+Ethiopian Highland zebu
+Madagascar zebu
+Small East African zebu
+Nkone
+Tswana cattle
+Barotse cattle
+Angoni cattle
+Mpwapwa
+Sanga
+Belmont Red
+Australian Lowline
+Australian Milking Zebu
+Australian Braford
+Australian Friesian Sahiwal
+Mandalong Special
+Illawarra cattle
+Australian Shorthorn
+Braford
+Simbrah
+Red Brangus
+Ultrablack
+Barzona
+Hays Converter
+Canadienne
+Lowline
+Square Meater
+Belgian Blue cattle
+Kobe cattle|Kobe beef cattle
+Miniature Hereford
+Miniature cattle
+Dwarf zebu
+Vietnamese zebu
+Wether
+Hogget
+Tup
+Dorset Down
+Poll Dorset
+Leicester sheep
+Bluefaced Leicester
+Wensleydale
+Teeswater
+Masham sheep
+Mule sheep
+North Country Cheviot
+Rough Fell
+Dalesbred
+Lonk
+Derbyshire Gritstone
+Whitefaced Woodland
+Boreray sheep
+Castlemilk Moorit
+Portland sheep
+Norfolk Horn
+Greyface Dartmoor
+Whiteface Dartmoor
+Devon Closewool
+Exmoor Horn
+Wiltshire Horn
+Llanwenog
+Balwen
+Badger Face Welsh Mountain
+Welsh Mountain sheep
+Kerry Hill sheep
+Clun Forest
+Lleyn sheep
+Beulah Speckled Face
+Hill Radnor
+Ryeland
+Charollais sheep
+Ile de France sheep
+Rouge de l'Ouest
+Bleu du Maine
+Vendéen sheep
+Berrichon du Cher
+Romanov sheep
+Zwartbles
+Swifter sheep
+Friesian Milk sheep
+Drenthe Heath sheep
+Schoonebeker
+Heidschnucke
+Skudde
+Rhön sheep
+Coburger Fuchsschaf
+Bentheimer Landschaf
+Merinolandschaf
+Spælsau|Spaelsau
+Norwegian White sheep
+Gute sheep
+Swedish Finewool
+Faroe sheep
+Ouessant sheep|Ushant sheep
+Manech
+Latxa
+Churra sheep
+Rasa Aragonesa
+Manchega sheep
+Assaf sheep
+Chios sheep
+Karagouniko
+Sardinian sheep
+Comisana
+Bergamasca sheep
+Biellese
+Lamon sheep
+Brogna sheep
+Zackel sheep
+Tsigai
+Pramenka
+Ruda sheep
+Kivircik
+Karayaka
+Akkaraman
+Morkaraman
+Hamdani
+Kurdi sheep
+Baluchi sheep
+Afshari
+Zandi
+Karakachan sheep
+Edilbaev
+Hissar sheep
+Tushin sheep
+Perendale
+Coopworth
+Drysdale sheep
+Borderdale
+Polwarth
+Booroola Merino
+Dohne Merino
+Afrino
+Dormer
+Damara sheep
+Namaqua Afrikaner
+Blackhead Persian
+Pelibuey
+Dorper sheep
+Red Maasai
+Djallonké sheep
+Uda sheep
+Balami
+Yankasa
+Sahel sheep
+Gulf Coast Native sheep
+Hog Island sheep
+Santa Cruz sheep
+Florida Cracker sheep
+Tunis sheep
+Montadale
+Cormo
+Debouillet
+Panama sheep
+California Red
+American Blackbelly
+Romeldale
+Clun Forest sheep
+Buck goat
+Doeling
+Wether goat
+Sable Saanen
+Nigora goat
+Pygora goat
+Mini Nubian
+Mini LaMancha
+Guernsey goat
+Golden Guernsey
+English goat
+British Alpine
+Bagot
+Old English goat
+Irish goat
+Scottish wild goat
+Dutch Landrace goat
+Dutch Toggenburger
+German Improved Fawn
+Thuringian goat
+Grisons Striped goat
+Peacock goat
+Verzasca goat
+Nera Verzasca
+Appenzell goat
+Booted goat
+Chamoisee goat
+Poitou goat
+Rove goat
+Pyrenean goat
+Murciano-Granadina
+Malagueña goat
+Florida goat
+Payoya goat
+Majorera goat
+Palmera goat
+Tinerfeña goat
+Serrana goat
+Garganica goat
+Maltese goat
+Sarda goat
+Orobica goat
+Valdostana goat
+Bionda dell'Adamello
+Cilentana goat
+Aspromontana goat
+Skopelos goat
+Greek goat
+Cyprus goat
+Damascus
+Baladi goat
+Zaraibi
+Barki goat
+Nubian
+Sudanese Nubian
+Somali goat
+Galla goat
+Small East African goat
+West African Dwarf goat
+Sahelian goat
+Red Sokoto
+Maradi goat
+Sahel goat
+Tswana goat
+Mashona goat
+Indigenous veld goat
+Swazi goat
+Kalahari Red
+Savanna
+Mubende goat
+Barbari goat
+Beetal
+Jamnapari
+Sirohi goat
+Osmanabadi
+Malabari goat
+Ganjam goat
+Black Bengal
+Assam Hill goat
+Changthangi goat
+Chegu goat
+Gaddi goat
+Teddy goat
+Kamori goat
+Nachi goat
+Kaghani goat
+Jining Grey goat
+Chengdu Brown
+Matou goat
+Liaoning Cashmere
+Inner Mongolia Cashmere
+Zalawadi
+Katjang goat
+Kacang goat
+Etawah goat
+Philippine goat
+Korean black goat
+Tokara goat
+Shiba goat
+Australian Rangeland goat
+Australian Cashmere goat
+Australian Miniature goat
+Arapawa
+San Clemente goat
+Myotonic
+Spanish meat goat
+Texmaster
+Tennessee Meat goat
+Boer
+Barrow
+Gilt
+Shoat
+Tamworth pig
+Large Black
+British Lop
+Welsh pig
+Oxford Sandy and Black
+Middle White
+Essex pig
+Cumberland pig
+Lincolnshire Curly Coat
+Danish Landrace
+Swedish Landrace
+Norwegian Landrace
+German Landrace
+Dutch Landrace pig
+Belgian Landrace
+American Landrace
+Bentheim Black Pied
+Schwäbisch-Hällisches|Swabian-Hall pig
+Angeln Saddleback
+Linderöd pig
+Basque pig|Pie Noir du Pays Basque
+Gascon pig
+Bayeux pig
+Limousin pig
+Corsican pig
+Cinta Senese
+Nero Siciliano
+Casertana
+Mora Romagnola
+Calabrese pig
+Apulo-Calabrese
+Sarda pig
+Alentejano pig
+Bísaro|Bisaro
+Celtic pig
+Chato Murciano
+Moravka
+Prestice Black-Pied
+Krškopolje pig
+Black Slavonian pig
+Mangulica
+Lithuanian White
+Estonian Bacon
+Latvian White
+Polish Large White
+Pulawska
+Zlotnicka
+Złotnicka Spotted
+Ukrainian Spotted Steppe
+Mirgorod pig
+Livny pig
+Breitov pig
+Urzhum pig
+Kemerovo pig
+Siberian Black Pied
+Taihu pig
+Jinhua pig
+Erhualian
+Wuzhishan pig
+Bama pig
+Tibetan pig
+Min pig
+Rongchang pig
+Neijiang pig
+Guangdong Small Ear Spotted
+Lantang pig
+Dahe pig
+Ningxiang pig
+Okinawan Agu pig|Agu pig
+Kagoshima Berkshire|Kurobuta
+Korean native pig
+Jeju black pig
+Moo Lath
+Mong Cai pig
+I pig
+Ba Xuyen pig
+Thai native pig
+Ghori pig
+Ankamali pig
+Niang Megha
+Doom pig
+Philippine native pig
+Bali pig
+Batak pig
+Hawaiian pig
+Auckland Island pig
+Kunekune pig
+Choctaw hog
+Red Wattle
+Hereford pig
+Chester White pig
+Spotted Poland China
+Spot pig
+Pietrain pig
+Hampshire hog
+Yucatan miniature pig
+Hanford miniature pig
+Sinclair miniature pig
+Teacup pig|Micro pig
+Mini pig
+Mainland Indian boar
+Racing camel
+Camel calf
+Llama cria|Cria
+Classic llama
+Woolly llama
+Argentine llama
+Chaku llama
+Ccara llama
+Paco-llama
+Domestic yak
+Yakow
+Water ox
+Swamp buffalo
+River buffalo
+Murrah
+Nili-Ravi
+Jaffarabadi buffalo
+Surti buffalo
+Mehsana buffalo
+Bhadawari
+Nagpuri buffalo
+Toda buffalo
+Pandharpuri buffalo
+Kundi buffalo
+Azi Kheli buffalo
+Egyptian buffalo
+Anatolian buffalo
+Bulgarian Murrah
+Romanian buffalo
+Philippine carabao
+Thai swamp buffalo
+Chinese swamp buffalo
+Sudan buffalo
+Nile buffalo
+Wood buffalo
+Mountain bison
+Caucasian wisent
+Gaur bull
+Seladang
+Banteng bull
+Javan banteng
+Bornean banteng
+Quarles anoa
+Sichuan takin
+Desert bighorn
+Rocky Mountain bighorn
+Stone's sheep
+Marco Polo argali
+Tibetan argali
+Gobi argali
+Karaganda argali
+Kara Tau argali
+Ladakh urial
+Punjab urial
+Afghan urial
+Bukhara urial
+Transcaspian urial
+Esfahan mouflon
+Dwarf bharal
+Astor markhor
+Straight-horned markhor
+Suleiman markhor
+Gredos ibex
+Beceite ibex
+Sierra Nevada ibex
+Kuban tur
+Dagestan tur
+Carpathian chamois
+Anatolian chamois
+Amur goral
+Prong-horned antelope
+Spiral-horned antelope
+Dwarf hippo
+Philippine sambar
+Mountain reindeer
+Coues white-tailed deer
+Brocket
+Odd-toed ungulate
+Even-toed ungulate
+Artiodactyl
+Perissodactyl
+Cloven-hoofed animal
+Dinohippus
+Hippidion
+Kaimanawa
+Banker
+Sable Island pony
+Namib horse
+Heck horse
+Steppe wisent
+Bison priscus
+Giant long-horned bison
+Samotherium
+Palaeotragus
+Climacoceras
+Bohlinia
+Giraffokeryx
+Shansitherium
+Entelodon
+Amynodon
+Thoatherium
+Diadiaphorus
+Astrapotherium
+Pyrotherium
+Homalodotherium
+Syndyoceras
+Kyptoceras
+Leptomeryx
+Hypertragulus
+Oreodont|Merycoidodon
+Agriochoerus
+Promerycochoerus
+Poebrotherium
+Megacamelus
+Gigantocamelus
+Paracamelus
+Ramoceros
+Merycodus
+Capromeryx
+Hayoceros
+Stockoceros
+Tetrameryx
+Ilingoceros
+Soergelia
+Bison occidentalis
+Platygonus
+Mylohyus
+Kubanochoerus
+Listriodon
+Hippopotamus antiquus
+Hippopotamus gorgops
+Cretan dwarf hippo
+Cyprus dwarf hippo
+Sardinian dwarf deer
+Hoplitomeryx
+Leptobos
+Bos acutifrons
+Eotragus
+Protragocerus
+Pachyportax
+Tragoportax
+Miotragocerus
+Gazella borbonica
+Antidorcas recki
+Hipparion mediterraneum
+Equus stenonis
+Equus ferus
+Equus ovodovi
+Equus lambei|Yukon wild horse
+Equus conversidens
+Haringtonhippus|Stilt-legged horse
+Hippidion saldiasi
+Notohippus
+Litopterna
+Notoungulata
+Condylarth
+Phenacodus
+Hyopsodus
 
 [drop]
 # Doubles of hand-written answers (their names are added above as spellings of cow, sheep and Pere David's deer).

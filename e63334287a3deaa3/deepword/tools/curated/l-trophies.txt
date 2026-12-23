@@ -236,6 +236,121 @@ cheese rolling
 [deep]
 
 [add]
+Webb Ellis Cup
+Lombardi Trophy|vince lombardi trophy
+Larry O'Brien Trophy
+Commissioner's Trophy
+Claret Jug|open championship
+Green Jacket
+Musketeers' Cup
+Daphne Akhurst Memorial Cup
+Suzanne Lenglen Cup
+Calder Memorial Trophy
+Jim Thorpe Award
+Bronko Nagurski Trophy
+Walter Camp Award
+Chuck Bednarik Award
+Lombardi Award
+Rimington Trophy
+Ray Guy Award
+John Mackey Award
+Broyles Award
+Wuerffel Trophy
+Lou Marsh Trophy|northern star award
+Lionel Conacher Award
+Bobbie Rosenfeld Award
+Bill Masterton Trophy|masterton trophy
+King Clancy Memorial Trophy
+Mark Messier Leadership Award
+Jennings Trophy|william m jennings trophy
+Jean Beliveau Trophy
+Larry Bird Trophy
+Magic Johnson Trophy
+Kareem Abdul-Jabbar Trophy
+Maurice Podoloff Trophy
+Red Auerbach Trophy
+Bob Cousy Award
+Wade Trophy
+Nancy Lieberman Award
+Reliever of the Year
+Comeback Player of the Year
+Manager of the Year
+Gerd Muller Trophy
+Johan Cruyff Trophy
+FIFA Fair Play Award
+Copa Rio
+Cup Winners' Cup|uefa cup winners cup
+Inter-Cities Fairs Cup|fairs cup
+Intertoto Cup
+UEFA Cup
+Mitropa Cup
+Latin Cup
+Copa Centenario
+Mundialito
+Kirin Cup
+Merdeka Tournament
+SAFF Championship
+CAFA Nations Cup
+Oceania Nations Cup|ofc nations cup
+COSAFA Cup
+CECAFA Cup
+Copa Merconorte
+Suruga Bank Championship
+Torneo de Verano
+Copa Argentina
+Copa Chile
+Taca de Portugal
+Turkish Cup
+Super Lig
+Russian Premier League
+Belgian Cup
+Austrian Cup
+Swiss Cup
+Greek Cup
+Danish Cup
+Svenska Cupen
+Norwegian Cup
+Irish Cup
+FAI Cup
+Welsh Cup
+Allsvenskan
+Eliteserien
+Ekstraklasa
+Ligue 2
+EFL Championship
+League One
+League Two
+National League
+2. Bundesliga
+Segunda Division
+Serie B
+Chinese Super League
+K League
+Indian Super League
+A-League Women
+Varsity Cup
+Gravity Games
+Red Bull Air Race
+Red Bull X-Alps
+Mongol Derby
+Tevis Cup
+Quarter Horse Congress
+Golden Slipper
+Grand Steeple-Chase de Paris
+Velka Pardubicka
+Queen Elizabeth Stakes
+Kings Stand Stakes
+Sussex Stakes
+Eclipse Stakes
+Coronation Cup
+Prix du Jockey Club
+Prix de Diane
+Hong Kong Cup
+Hong Kong Derby
+Arima Kinen
+Tenno Sho
+Kikuka Sho
+Tokyo Yushun|japanese derby
 # ---- more spellings for answers the list already has
 world cup|the world cup|mens world cup|fifa world cup trophy|world cup trophy|soccer world cup|football world cup
 super bowl|the super bowl|super bowl trophy|nfl championship|the big game
@@ -999,3 +1114,1019 @@ World Conker Championships|conkers
 Calcio Storico|calcio fiorentino
 Royal Shrovetide Football|shrovetide football
 Nathan's Hot Dog Eating Contest|nathans hot dog eating contest|hot dog eating contest
+Copa Mercosur
+Copa Aldao
+Copa Interamericana
+Copa CONMEBOL
+Supercopa Libertadores
+Copa Libertadores Femenina
+Campeonato Paulista
+Campeonato Carioca
+Copa do Nordeste
+Supercopa do Brasil
+Argentine Primera Division
+Superclasico|superclásico
+Derby della Madonnina|milan derby
+Derby d'Italia
+Derby della Capitale|rome derby
+North London Derby
+Merseyside Derby
+Manchester Derby
+Tyne-Wear Derby
+Revierderby
+Der Klassiker
+Le Classique
+De Klassieker
+Madrid Derby|derbi madrileno
+Intercontinental Derby
+Eternal Derby
+Belgian Pro League
+Danish Superliga
+Swiss Super League
+Austrian Bundesliga
+Czech First League
+Ukrainian Premier League
+Scottish Championship
+Serie C
+3. Liga|3 liga
+Cymru Premier|welsh premier league
+League of Ireland Premier Division
+NIFL Premiership
+Egyptian Premier League
+Botola Pro
+South African Premiership
+Nedbank Cup
+MTN 8
+Qatar Stars League
+UAE Pro League
+Persian Gulf Pro League
+Thai League 1
+USL Championship
+Canadian Championship
+Canadian Premier League
+Liga MX Femenil
+Campeon de Campeones
+Caribbean Cup
+Copa Centroamericana
+EAFF Championship|east asian cup
+WAFF Championship
+AFC Challenge Cup
+AFC Cup
+AFC Champions League Two
+CAF Confederation Cup
+CAF Super Cup
+African Nations Championship|chan
+OFC Champions League
+Arab Club Champions Cup
+Frauen-Bundesliga
+Liga F
+Division 1 Feminine|premiere ligue
+Damallsvenskan
+FA Women's League Cup|womens league cup
+Women's Championship
+Tournoi de France
+Arnold Clark Cup
+Pinatar Cup
+Cup of Nations
+Women's Club World Cup
+Ballon d'Or Feminin|womens ballon dor
+Golden Girl
+Bravo Award
+Onze d'Or
+World Soccer Player of the Year
+FWA Footballer of the Year
+PFA Young Player of the Year
+Premier League Player of the Season
+Pichichi Trophy
+Zamora Trophy
+Capocannoniere
+Torjagerkanone
+African Footballer of the Year
+Asian Footballer of the Year
+South American Footballer of the Year
+Golden Foot
+Socrates Award
+UEFA Player of the Year
+UEFA Coach of the Year
+Meisterschale
+ReliaQuest Bowl|outback bowl
+Pinstripe Bowl
+Military Bowl
+Armed Forces Bowl
+Texas Bowl
+Independence Bowl
+Birmingham Bowl
+Hawaii Bowl
+Boca Raton Bowl
+Cure Bowl
+New Mexico Bowl
+LA Bowl
+Frisco Bowl
+Myrtle Beach Bowl
+Camellia Bowl
+New Orleans Bowl
+Fenway Bowl
+First Responder Bowl
+Quick Lane Bowl
+Guaranteed Rate Bowl
+Arizona Bowl
+Gasparilla Bowl
+Bahamas Bowl
+Famous Idaho Potato Bowl
+68 Ventures Bowl
+Tangerine Bowl
+Bluebonnet Bowl
+East-West Shrine Bowl|shrine bowl
+Hula Bowl
+Jeweled Shillelagh
+Megaphone Trophy
+Victory Bell
+Governor's Cup
+Platypus Trophy
+Land Grant Trophy
+Paul Bunyan Trophy
+Holy War
+Backyard Brawl
+Bedlam Series|bedlam
+Border War
+Deep South's Oldest Rivalry
+Third Saturday in October
+Clean Old-Fashioned Hate
+World's Largest Outdoor Cocktail Party
+Lone Star Showdown
+Territorial Cup
+Bayou Bucket
+Keg of Nails
+Beehive Boot
+Golden Hat
+Cy-Hawk Trophy
+Heartland Trophy
+Commonwealth Cup
+Rocky Mountain Showdown
+Duel in the Desert
+Stanford Axe
+Battle of the Brazos
+Michigan vs Ohio State|ohio state michigan game
+NFL Offensive Player of the Year|offensive player of the year
+NFL Coach of the Year
+NFL Kickoff Game
+NFL International Series|nfl london game
+Bert Bell Award
+Ed Block Courage Award
+Deacon Jones Award
+Art Rooney Award
+Indoor Football League
+College Basketball Invitational|cbi
+Battle 4 Atlantis
+Champions Classic
+Jimmy V Classic
+Big 12 Tournament
+SEC Tournament
+Big Ten Tournament
+Pac-12 Tournament
+First Four
+Oscar Robertson Trophy
+Adolph Rupp Trophy
+Jerry West Award
+Karl Malone Award
+Julius Erving Award
+Dawn Staley Award
+Lisa Leslie Award
+Cheryl Miller Award
+Senior CLASS Award
+Larry O'Brien Championship Trophy
+Hakeem Olajuwon Trophy
+Jerry West Trophy
+Clutch Player of the Year
+Twyman-Stokes Teammate of the Year
+J. Walter Kennedy Citizenship Award
+NBA Executive of the Year
+NBA Coach of the Year
+Kobe Bryant Trophy
+Shooting Stars Challenge
+NBA Celebrity Game|celebrity game
+FIBA AmeriCup
+AfroBasket
+FIBA Asia Cup
+EuroCup
+Basketball Champions League
+NBL Grand Final
+Olympic basketball
+FIBA 3x3 World Cup
+Liga ACB
+WNBA MVP
+WNBA Draft
+Willie Mays World Series MVP Award|world series mvp
+Babe Ruth Award
+Edgar Martinez Award
+Mariano Rivera Award
+Trevor Hoffman Award
+Lou Gehrig Memorial Award
+Golden Spikes Award
+Platinum Glove
+Hutch Award
+Tony Conigliaro Award
+Jackie Robinson Award
+Sawamura Award
+Asia Series
+WBSC Premier12|premier 12
+Baseball World Cup
+Babe Ruth World Series
+Cal Ripken World Series
+PONY League World Series
+MLB London Series
+MLB Seoul Series
+MLB Tokyo Series
+MLB at Rickwood Field
+All-Star Futures Game|futures game
+Arizona Fall League
+Cape Cod League
+Lester Patrick Trophy
+Jim Gregory General Manager of the Year
+Hockey Hall of Fame
+Patty Kazmaier Award
+Isobel Cup
+Clarkson Cup
+IIHF Women's World Championship
+Olympic hockey
+Hlinka Gretzky Cup
+Champions Hockey League
+Le Mat Trophy
+Kanada-malja
+Turner Cup
+J. Ross Robertson Cup
+Ed Chynoweth Cup
+QMJHL President's Cup
+Robertson Cup
+Clark Cup
+Centennial Cup|royal bank cup
+Barcelona Open|trofeo conde de godo
+Rotterdam Open
+Dubai Tennis Championships
+Qatar Open
+Halle Open
+Eastbourne International
+Hamburg Open
+Citi Open|washington open
+Swiss Indoors
+Vienna Open
+Brisbane International
+Adelaide International
+ASB Classic
+Mexican Open|abierto mexicano
+Rio Open
+Argentina Open
+Stuttgart Open
+Wuhan Open
+China Open
+Japan Open
+Korea Open
+WTA Elite Trophy
+Junior Wimbledon
+Gentlemen's Singles Trophy
+ATP Cup
+World TeamTennis
+Hall of Fame Open
+BMW Championship
+FedEx St. Jude Championship
+Wells Fargo Championship
+RBC Heritage
+Travelers Championship
+Rocket Mortgage Classic
+John Deere Classic
+3M Open
+Wyndham Championship
+Sony Open
+The Sentry
+Farmers Insurance Open
+Valspar Championship
+Cognizant Classic|honda classic
+Valero Texas Open
+Zurich Classic
+Byron Nelson|cj cup byron nelson
+Charles Schwab Challenge|colonial
+Houston Open
+Mexico Open
+Puerto Rico Open
+Shriners Children's Open
+Zozo Championship
+Hero World Challenge
+Dubai Desert Classic
+Irish Open
+Dutch Open
+Australian PGA Championship
+Alfred Dunhill Championship
+Nedbank Golf Challenge
+Seve Trophy
+EurAsia Cup
+Hero Cup
+Eisenhower Trophy
+World Cup of Golf
+Olympic golf
+Junior Ryder Cup
+Arnold Palmer Cup|palmer cup
+Senior PGA Championship
+Senior Players Championship
+US Women's Amateur
+NCAA golf championship
+Vare Trophy
+Harry Vardon Trophy
+Jack Nicklaus Award
+Ben Hogan Award
+Bob Jones Award
+Payne Stewart Award
+CME Group Tour Championship
+LPGA Founders Cup
+International Crown
+Formula 2
+Formula 3
+Bahrain Grand Prix
+Saudi Arabian Grand Prix
+Chinese Grand Prix
+Spanish Grand Prix
+Austrian Grand Prix
+Hungarian Grand Prix
+Dutch Grand Prix
+Azerbaijan Grand Prix
+Mexico City Grand Prix|mexican grand prix
+Qatar Grand Prix
+Emilia Romagna Grand Prix
+San Marino Grand Prix
+French Grand Prix
+German Grand Prix
+Portuguese Grand Prix
+Turkish Grand Prix
+Russian Grand Prix
+Malaysian Grand Prix
+Korean Grand Prix
+Indian Grand Prix
+European Grand Prix
+Detroit Grand Prix
+South African Grand Prix
+Argentine Grand Prix
+Pau Grand Prix
+Bathurst 12 Hour
+Gold Coast 500
+Adelaide 500
+Sandown 500
+Coke Zero Sugar 400
+Go Bowling at The Glen
+Martinsville race
+NASCAR Xfinity Series
+NASCAR Truck Series
+Clash at the Coliseum
+Chicago Street Race
+IMSA SportsCar Championship
+World Endurance Championship
+DTM
+British Touring Car Championship|btcc
+World Touring Car Championship
+Super GT
+Super Formula
+Indy NXT|indy lights
+Formula Ford Festival
+Peking to Paris
+Gumball 3000
+Cannonball Run
+Carrera Panamericana
+Rally Sweden
+Rally de Portugal
+Acropolis Rally
+Wales Rally GB|rac rally
+Rally Argentina
+Rally Mexico
+Rally Japan
+Tour de Corse
+Rally Catalunya
+Baja 500
+King of the Hammers
+Mint 400
+Extreme E
+Formula Drift
+D1 Grand Prix
+NHRA Drag Racing Series
+NHRA Winternationals
+Ulster Grand Prix
+North West 200
+Dutch TT
+Suzuka 8 Hours
+Bol d'Or
+Monster Energy Cup
+Erzberg Rodeo
+Scottish Six Days Trial
+Speedway World Cup
+Karting World Championship
+Pinewood Derby
+Paris-Nice
+Tirreno-Adriatico
+Gent-Wevelgem
+Amstel Gold Race
+La Fleche Wallonne
+E3 Saxo Classic
+Omloop Het Nieuwsblad
+Paris-Tours
+Tour of California
+Tour de Romandie
+Tour de Pologne
+Volta a Catalunya
+Itzulia Basque Country
+UAE Tour
+Tour de Langkawi
+Deutschland Tour
+Giro d'Italia Women|giro donne
+Tour de l'Avenir
+Clasica San Sebastian
+Cyclocross World Championships
+UCI Track Cycling World Championships
+Six Days of Ghent
+Mountain Bike World Cup
+BMX World Championships
+Red Bull Hardline
+Crankworx
+Megavalanche
+Tour Divide
+Paris-Brest-Paris
+White Jersey
+Paris Marathon
+Rotterdam Marathon
+Valencia Marathon
+Honolulu Marathon
+Marine Corps Marathon
+Los Angeles Marathon
+Big Sur Marathon
+Twin Cities Marathon
+Dublin Marathon
+Amsterdam Marathon
+Athens Marathon
+Great Wall Marathon
+Antarctica Marathon
+Two Oceans Marathon
+Gold Coast Marathon
+Fukuoka Marathon
+Osaka Marathon
+Lake Biwa Marathon
+Cherry Blossom Ten Mile
+Bolder Boulder
+Falmouth Road Race
+Bix 7
+Manchester Road Race
+Great Manchester Run
+Hood to Coast
+Ragnar Relay
+Spartathlon
+Hardrock 100
+Lavaredo Ultra Trail
+Mount Washington Road Race
+Pikes Peak Marathon
+Sierre-Zinal
+Jungfrau Marathon
+Broken Arrow Skyrace
+Zegama Marathon
+Bislett Games
+Weltklasse Zurich
+Memorial Van Damme
+Golden Gala
+Herculis
+Anniversary Games|london athletics grand prix
+Golden Spike Ostrava
+Paavo Nurmi Games
+Drake Relays
+Texas Relays
+NCAA Track and Field Championships
+World Half Marathon Championships
+Grand Slam Track
+Dream Mile
+Emsley Carr Mile
+Bowerman Award
+Sullivan Award
+World Athlete of the Year
+Jesse Owens Award
+Olympic boxing
+World Boxing Super Series
+Muhammad Ali Trophy
+Long Count Fight
+The Ultimate Fighter
+Strikeforce
+Pride Grand Prix
+Glory Kickboxing
+Starrcade
+Halloween Havoc
+King of the Ring
+Elimination Chamber
+Hell in a Cell
+Wrestle Kingdom
+G1 Climax
+Double or Nothing
+Bash at the Beach
+Great American Bash
+Saturday Night's Main Event
+Crown Jewel
+Night of Champions
+Backlash
+TLC|tables ladders and chairs
+Extreme Rules
+NXT TakeOver
+WWE Championship
+Universal Championship
+IWGP Heavyweight Championship
+AEW World Championship
+Hatsu Basho|new year basho
+Haru Basho|spring basho
+Natsu Basho|summer basho
+Nagoya Basho
+Aki Basho
+Kyushu Basho
+Wisden Trophy
+Richards-Botham Trophy
+Basil D'Oliveira Trophy
+Trans-Tasman Trophy
+Warne-Muralitharan Trophy
+Freedom Trophy
+Benaud-Qadir Trophy
+Southern Cross Trophy
+Irani Cup
+Deodhar Trophy
+Cooch Behar Trophy
+Plunket Shield
+Ford Trophy
+Super Smash
+Quaid-e-Azam Trophy
+National T20 Cup
+Bangladesh Premier League
+Lanka Premier League
+Global T20 Canada
+International League T20|ilt20
+Bob Willis Trophy
+Marsh Cup
+Women's Big Bash League|wbbl
+Hong Kong Sixes
+World Series Cricket
+NatWest Trophy
+Gillette Cup
+Benson and Hedges Cup
+Champions League Twenty20
+Lord's Test
+Eton v Harrow
+Wisden Cricketers of the Year
+Sir Garfield Sobers Trophy
+Rachael Heyhoe Flint Trophy
+Allan Border Medal
+Belinda Clark Award
+Polly Umrigar Award
+Women's T20 World Cup
+European Rugby Challenge Cup
+Anglo-Welsh Cup
+Premiership Rugby Cup
+Pro D2
+Japan Rugby League One
+Major League Rugby
+National Provincial Championship|bunnings npc|mitre 10 cup
+Heartland Championship
+Cook Cup
+Hopetoun Cup
+Freedom Cup
+Mandela Challenge Plate
+Giuseppe Garibaldi Trophy
+Centenary Quaich
+Auld Alliance Trophy
+Doddie Weir Cup
+WXV
+Olympic rugby sevens
+Melrose Sevens
+Middlesex Sevens
+Singapore Sevens
+Las Vegas Sevens
+World Club Challenge
+Rugby League Four Nations
+Pacific Championships
+City vs Country Origin
+NRLW Premiership
+Women's State of Origin
+Harry Sunderland Medal
+Wally Lewis Medal
+AFLW Grand Final
+AFL Rising Star
+Leigh Matthews Trophy
+Anzac Day match
+Dreamtime at the G
+Showdown
+Western Derby
+SANFL Grand Final
+WAFL Grand Final
+Magarey Medal
+Sandover Medal
+VFL Grand Final
+Sam Maguire Cup
+Brendan Martin Cup
+O'Duffy Cup
+Munster Hurling Championship
+Ulster Football Championship
+Leinster Championship
+Connacht Championship
+Tailteann Cup
+Railway Cup
+Joe McDonagh Cup
+Christy Ring Cup
+Nicky Rackard Cup
+Sigerson Cup
+Fitzgibbon Cup
+International Rules Series
+Netball Superleague
+ANZ Championship
+Netball Nations Cup
+EHF Champions League
+EHF Final4
+EHF Euro|european handball championship
+CEV Champions League
+Olympic beach volleyball
+Beach Volleyball World Tour
+FIH Pro League
+Hockey India League
+Sultan Azlan Shah Cup
+NCAA lacrosse championship
+Mann Cup
+Minto Cup
+NLL Cup
+WFDF World Ultimate Championships
+AUDL Championship
+Women's Softball World Cup
+Holmenkollen Ski Festival
+Ski Jumping World Cup
+Ski Flying World Championships
+Nordic World Ski Championships
+Engadin Skimarathon
+Marcialonga
+Inferno race
+Arlberg-Kandahar
+Air and Style
+Bobsleigh World Cup
+Luge World Cup
+Skeleton World Cup
+Speed Skating World Cup
+World Allround Speed Skating Championships
+European Figure Skating Championships
+World Team Trophy
+Skate America
+Rostelecom Cup
+NHK Trophy
+Skate Canada
+Cup of China
+Internationaux de France
+US Figure Skating Championships
+Grand Slam of Curling
+Continental Cup
+Olympic curling
+Finnmarkslopet
+Olympic swimming
+US Olympic Swimming Trials
+European Aquatics Championships
+International Swimming League
+NCAA Swimming Championships
+Swimming World Cup
+Mare Nostrum
+English Channel swim
+Midmar Mile
+Rottnest Channel Swim
+Pier to Pub
+Escape from Alcatraz
+Ironman 70.3 World Championship
+Challenge Roth
+Norseman Xtreme Triathlon
+Super League Triathlon
+World Triathlon Championship Series
+Head of the River Race
+Diamond Challenge Sculls
+Grand Challenge Cup
+Wingfield Sculls
+Doggett's Coat and Badge
+Henley Women's Regatta
+Devizes to Westminster
+Yukon River Quest
+Liffey Descent
+Admiral's Cup
+Louis Vuitton Cup
+Whitbread Round the World Race
+Clipper Round the World Race
+Transpac
+Newport Bermuda Race
+Race to Mackinac
+Rolex Middle Sea Race
+Route du Rhum
+Jules Verne Trophy
+Mini Transat
+Solitaire du Figaro
+Barcolana
+Kiel Week
+Quiksilver Pro
+Billabong Pro
+Mavericks Challenge
+Triple Crown of Surfing
+Surf Ranch Pro
+J-Bay Open
+Tahiti Pro|teahupoo
+Olympic surfing
+FLW Cup
+Big Rock Blue Marlin Tournament
+White Marlin Open
+Irish Champion Stakes
+Juddmonte International
+St James's Palace Stakes
+Prince of Wales's Stakes
+Queen Anne Stakes
+Nunthorpe Stakes
+July Cup
+Haydock Sprint Cup
+Champion Stakes
+Futurity Trophy
+Dewhurst Stakes
+Middle Park Stakes
+1000 Guineas
+Ryanair Chase
+Stayers' Hurdle
+Queen Mother Champion Chase
+Champion Bumper
+Triumph Hurdle
+Supreme Novices' Hurdle
+Irish Gold Cup
+Punchestown Festival
+Galway Races
+Leopardstown Christmas Festival
+Ladbrokes Trophy|hennessy gold cup
+Tingle Creek Chase
+Becher Chase
+Topham Chase
+Santa Anita Derby
+Florida Derby
+Arkansas Derby
+Blue Grass Stakes
+Wood Memorial
+Haskell Stakes
+Whitney Stakes
+Jockey Club Gold Cup
+Woodward Stakes
+Arlington Million
+Hollywood Gold Cup
+Santa Anita Handicap
+Doncaster Mile
+Sydney Cup
+TJ Smith Stakes
+Golden Eagle
+Victoria Derby
+Magic Millions
+Blue Diamond Stakes
+Stradbroke Handicap
+Wellington Cup
+Auckland Cup
+New Zealand Derby
+Durban July
+Hong Kong Gold Cup
+Hong Kong Mile
+Hong Kong Vase
+Hong Kong Sprint
+Korea Cup
+Dubai Sheema Classic
+Dubai Golden Shaheen
+UAE Derby
+Gran Premio Nacional
+Gran Premio Carlos Pellegrini
+Takarazuka Kinen
+Satsuki Sho
+Oka Sho
+Yasuda Kinen
+Sprinters Stakes
+Mile Championship
+February Stakes
+Prix d'Amerique
+Elitloppet
+Kentucky Futurity
+Meadowlands Pace
+Inter Dominion
+Aga Khan Trophy
+King George V Gold Cup
+Spruce Meadows Masters
+CHIO Aachen
+Rolex Grand Slam of Show Jumping
+FEI World Cup Final
+Longines Global Champions Tour
+Olympia Horse Show
+Dublin Horse Show
+Washington International Horse Show
+Devon Horse Show
+Luhmuhlen Horse Trials
+British Open Polo|gold cup polo
+Queen's Cup polo
+US Open Polo Championship
+Westchester Cup
+Hurlingham Open
+Tortugas Open
+Snow Polo World Cup
+Pendleton Round-Up
+Houston Livestock Show and Rodeo
+Prescott Frontier Days
+Reno Rodeo
+Crufts
+World Dog Show
+AKC National Championship
+BLAST Premier
+ESL One
+ESL Pro League
+IEM Cologne
+PGL Major
+Six Invitational
+Halo World Championship
+Fortnite Champion Series
+LCS
+LEC
+LCK
+LPL
+Hearthstone World Championship
+GSL
+BlizzCon
+Clash Royale League
+Free Fire World Series
+PUBG Global Championship
+M World Championship
+Rainbow Six Major
+FIFAe World Cup
+Madden Championship Series
+NBA 2K League
+Valorant Masters
+Big House
+Combo Breaker
+CEO fighting game tournament
+Tekken World Tour
+DreamHack
+Games Done Quick|agdq|sgdq
+London Chess Classic
+US Chess Championship
+Grand Chess Tour
+Champions Chess Tour
+Freestyle Chess Grand Slam
+World Rapid and Blitz Championship
+Hastings Congress
+Linares chess tournament
+Gibraltar Masters
+Reykjavik Open
+Aeroflot Open
+World Series of Poker
+WSOP Main Event
+European Poker Tour
+World Poker Tour
+Aussie Millions
+Bermuda Bowl
+Venice Cup
+Spingold
+World Scrabble Championship
+WCA World Championship
+World Pea Shooting Championship
+World Toe Wrestling Championship
+World Gurning Championship
+World Poohsticks Championship
+Air Guitar World Championships
+World Stone Skimming Championships
+World Beard and Moustache Championships
+World Black Pudding Throwing Championship
+Tough Guy
+Man versus Horse Marathon
+World Coal Carrying Championship
+Eton Wall Game
+Haxey Hood
+Kirkwall Ba Game
+Atherstone Ball Game
+Olney Pancake Race
+World Grand Prix darts
+European Darts Championship
+Players Championship Finals
+World Cup of Darts
+World Series of Darts
+Winmau World Masters
+Champion of Champions
+German Masters
+Welsh Open
+Snooker Shoot Out
+USBC Masters
+WTT Finals
+Swaythling Cup
+Corbillon Cup
+Table Tennis World Cup
+Indonesia Open
+BWF World Tour Finals
+PSA World Tour Finals
+American Cup
+US Gymnastics Championships
+NCAA gymnastics championship
+Diving World Cup
+World Weightlifting Championships
+IPF World Championships
+Mr. Universe
+Ms. Olympia
+Mr. America
+Britain's Strongest Man
+Giants Live
+Rogue Invitational
+Summer Olympics
+Ancient Olympic Games
+Tailteann Games
+Inter-Allied Games
+Spartakiad
+Friendship Games
+Workers' Olympiad
+Women's World Games
+Far Eastern Championship Games
+Bolivarian Games
+South American Games
+South Asian Games
+Arab Games
+Islamic Solidarity Games
+Jeux de la Francophonie|francophone games
+Lusophony Games
+Commonwealth Youth Games
+European Youth Olympic Festival
+Indian Ocean Island Games
+Micronesian Games
+World Police and Fire Games
+World Transplant Games
+Nordic Games
+British Empire Games
+Parapan American Games
+Asian Para Games
+Asian Winter Games
+Asian Indoor Games
+Asian Beach Games
+World Beach Games
+World Combat Games
+World Mind Sports Games
+Winter Universiade
+BCS National Championship
+Bowl Championship Series
+Johnny Unitas Golden Arm Award
+Manning Award
+Earl Campbell Tyler Rose Award
+Paul Hornung Award
+Burlsworth Trophy
+William V. Campbell Trophy
+Ronnie Lott Trophy
+Eddie Robinson Coach of the Year
+Bear Bryant Award
+Buck Buchanan Award
+Harlon Hill Trophy
+Gagliardi Trophy
+Jerry Rice Award
+FCS Championship
+Stagg Bowl
+Celebration Bowl
+Bayou Classic
+Magic City Classic
+Florida Classic
+Turkey Day Classic
+NFLPA Collegiate Bowl
+All-American Bowl
+Polynesian Bowl
+Punt Pass and Kick
+Gold medal
+Borg-Warner Trophy
+Eclipse Award
+Ice Bowl
+Maracanazo
+Miracle of Bern
+Miracle of Istanbul
+Battle of Santiago
+Bodyline series
+Heidi Game
+Game of the Century
+Freezer Bowl
+Fog Bowl
+Epic in Miami
+Tuck Rule Game
+Hambletonian Stakes
+Inferno Downhill
+Ottawa Race Weekend
+Vancouver Sun Run
+Sun Run
+City2Surf
+Round the Bays
+Great Ethiopian Run
+Wings for Life World Run
+Color Run
+Pole Vault Summit
+Penn State Relays
+Ironman Coeur d'Alene
+Tour of the Alps
+Volta ao Algarve
+Tour of Flanders Women
+Women's Tour
+Ride London
+Etape du Tour
+Maratona dles Dolomites
+Fred Whitton Challenge
+Dragon Ride
+Trans Am Bike Race
+Race Across the West
+Cowes to Torquay powerboat race
+Harmsworth Trophy
+Gold Cup hydroplane race
+UIM F1 Powerboat World Championship
+Red Bull Air Race World Championship
+Schneider Trophy
+Gordon Bennett Cup
+Vanderbilt Cup

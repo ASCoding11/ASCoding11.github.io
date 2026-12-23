@@ -272,5 +272,639 @@ pip
 dodo
 the walrus
 bill the lizard
+bloats
+anchor
+chum
+fluke
+rudder
+sheldon
+tad
+aphie
+manny
+tuck and roll
+pt flea
+nangi
+priscilla
+jerry jumbeaux jr
+koslov
+mr manchas
+officer mchorn
+peter moosebridge
+bucky oryx antlerson
+pronk oryx antlerson
+major friedkin
+jake
+evinrude
+bartholomew
+dinky
+boomer
+chief
+penny
+pepper
+freckles
+captain the horse
+towser
+danny
+lucy goose
+scottie
+bull
+dachsie
+boris
+toughy
+pedro
+hathi junior
+buzzie
+flaps
+ziggy
+dizzy
+# (merged into si)
+tagalong
+toby turtle
+otto
+shun gon
+hit cat
+peppo
+billy boss
+heffalump
+lumpy the heffalump
+kessie
+great prince of the forest
+bambis mother
+mrs quail
+mrs jumbo
+mr stork
+flotsam
+jetsam
+tug
+junior the buffalo
+audrey the hen
+goosey loosey
+mayor turkey lurkey
+morkubine porcupine
+vinnie
+joey
+tiana
+naveen
+alpha
+beta
+gamma
+git
+poppa
+momma
+nash
+ramsey
+butch
+thunderclap
+forrest woodbush
+earl
+practical pig
+fiddler pig
+fifer pig
+big bad wolf
+three little pigs
+lambert the sheepish lion
+toby tortoise
+max hare
+willie the whale
+b dawg
+budderball
+mudbud
+rosebud
+buddha
+chloe the chihuahua
+papi
+delgado
+el diablo
+darwin
+blaster
+juarez
+hurley
+speckles
+mooch
+stan the dog
+underdog
+duckworth
+gus goose
+ludwig von drake
+gladstone gander
+gyro gearloose
+magica de spell
+flintheart glomgold
+beagle boys
+ma beagle
+bentina beakley
+della duck
+gosalyn mallard
+negaduck
+megavolt
+bushroot
+quackerjack
+monterey jack
+gadget hackwrench
+zipper
+fat cat
+baloo bear
+kit cloudkicker
+rebecca cunningham
+wildcat
+don karnage
+peg pete
+clarabelle cow
+horace horsecollar
+oswald the lucky rabbit
+mortimer mouse
+ortensia the cat
+timons ma
+uncle max
+fuli
+beshte
+ono
+janja
+cheezi
+chungu
+makini
+mzingo
+mwoga
+reirei
+goigoi
+kiburi
+ushari
+anga
+rani
+kopa
+gurgi
+pooh
+peanut otter
+opal otter
+jelly otter
+butter otter
+ernest otter
+munchy beaver
+flick duck
+pinch raccoon
+scootch raccoon
+mr whiskers
+brandy harrington
+lola boa
+gaspar le gecko
+mr toad
+mr mole
+ratty
+angus macbadger
+cyril proudbottom
+clara cluck
+grandma duck
+fethry duck
+matilda mcduck
+hortense mcduck
+fergus mcduck
+quackmore duck
+moby duck
+whitewater duck
+dickie duck
+emily quackfaster
+brigitta macbridge
+goldie ogilt
+emil eagle
+super goof
+arizona goof
+gilbert goof
+pete junior
+peter pig
+fenton crackshell
+garvey gull
+super daisy
+humperdink duck
+daphne duck
+goostave gander
+cuthbert coot
+donna duck
+blackheart beagle
+dugan duck
+fanny coot
+luke the goose
+howard rockerduck
+john d rockerduck
+gertrude gadwall
+bubba the caveduck
+honker muddlefoot
+doofus drake
+katie mallard
+gretchen grebe
+bootle beetle
+ferdie fieldmouse
+morty fieldmouse
+felicity fieldmouse
+lena sabrewing
+violet sabrewing
+mark beaks
+newton gearloose
+klara von drake
+roxanne
+bradley uppercrust iii
+powerline
+pistol pete
+molly cunningham
+gruffi
+zummi
+grammi
+sunni
+tummi
+cubbi
+gusto
+morgana macawber
+moliarty
+liquidator
+bonkers d bobcat
+geegaw hackwrench
+mepps
+fu dog
+big al
+liver lips mcgrowl
+teddi barra
+wendell
+gomer
+shaker
+clover
+minimus
+wormwood
+zuzo
+migs
+skully
+sprig plantar
+polly plantar
+hop pop plantar
+andrias
+thackery binx
+sox
+bloofy
+cadpig
+thunderbolt
+frank
+krebbs
+red
+baitmouse
+faloo
+mrs judson
+queen mousetoria
+olivia
+toby
+sheriff
+abigail
+beaver
+buster
+annette
+danielle
+collette
+francois
+flynt
+mungo
+samson
+benny
+bridget
+larry
+gary
+milton lynxley
+cattrick lynxley
+kitty lynxley
+brian winddancer
+paul moledebrandt
+dr fuzzby
+molly hopps
+robert furwin
+ed shearin
+fabienne growley
+doug
+woolter
+jesse
+tru tru
+brianca
+charisma
+christine
+jesus
+higgins
+russ
+loaf
+jenny
+charlie
+porcupine
+spot helperman
+multi bear
+poe de spell
+kiros
+obasi
+eshe
+afia
+masego
+bingo
+hissy
+spot
+mary
+chloe
+tank
+storkules
+black heron
+bradford buzzard
+zan owlson
+roxanne featherly
+toad liu hai
+toth ra
+jim starling
+phooey duck
+may duck
+june duck
+april duck
+baron von sheldgoose
+colonel spigot
+dumptruck
+trader moe
+mad dog
+foxglove
+tammy
+snout
+plato
+kirby
+drake mallard
+herb muddlefoot
+binkie muddlefoot
+steelbeak
+taurus bulba
+tuskernini
+jambalaya jake
+ammonia pine
+stegmutt
+j gander hooter
+agent gryzlikoff
+fall apart rabbit
+fawn deer
+bumblelion
+eleroo
+hoppopotamus
+rhinokey
+butterbear
+moosel
+wildwing
+nosedive
+duke lorange
+mallory mcmallard
+tanya vanderflock
+grin
+pretty boy
+mr jolly
+bea goldfishberg
+milo fishtooth
+oscar fishtooth
+albert glass
+clamantha
+jocktopus
+shellsea
+finberley
+mr baldwin
+captain grime
+lady olivia
+general yunan
+ivy sundew
+felicia sundew
+wally ribbiton
+leopold loggle
+albus duckweed
+sylvia sundew
+soggy joe
+tritonio espada
+mayor toadstool
+maddie flour
+mrs croaker
+kiff chatterley
+barry buns
+candle fox
+cuckoo loca
+captain beakman
+freddy the flamingo
+keia
+crackle
+skylar
+mikku
+chikku
+azizi
+taka
+akua
+amara
+chigaru
+ajarry
+zebros
+captain hoggbottom
+francine
+officer wolfard
+officer delgato
+officer fangmeyer
+officer grizzoli
+officer snarlov
+dharma armadillo
+doug ramses
+dr madge honey badger
+bubbha
+undertow
+tip
+xerxes
+speedy the snail
+boss beaver
+smolder the bear
+cheetata
+cheetato
+irwin
+toucan dan
+cash
+dixie
+granny rose
+papa heffalump
+mama heffalump
+stan woozle
+heff heffalump
+three little wolves
+sis rabbit
+tagalong rabbit
+mother rabbit
+mother church mouse
+si and am
+ellie mae
+deadeye
+deacon owl
+digger
+gramps
+luke
+aslan
+reepicheep
+trufflehunter
+maugrim
+mr beaver
+mrs beaver
+valiant
+bugsy
+frankie the frog
+king leonidas
+secretary bird
+fisherman bear
+mr codfish
+mr centipede
+miss spider
+mr grasshopper
+mrs ladybug
+earthworm
+glowworm
+brer rabbit
+brer fox
+brer bear
+mr bluebird
+elmer elephant
+tillie tiger
+wise little hen
+jenny wren
+grasshopper
+kazar
+ryan
+rockhopper
+aunt arctic
+cadence
+sensei
+rookie
+jet pack guy
+herbert p bear
+merry walrus
+tusk
+gary the gadget guy
+makuu
+mtoto
+muhimu
+mjomba
+mbuni
+mbeya
+madoa
+makucha
+mama binturong
+majinuni
+mwenzi
+ma tembo
+mwizi
+mwevi
+kwato
+swala
+twiga
+laini
+tiifu
+tamaa
+ogopa
+ajabu
+kenge
+njano
+tamka
+nduli
+imara
+sokwe
+domog
+surak
+varya
+tenuk
+kiril
+uroho
+gumba
+sasem
+buzzy
+mallymkun
+marlon
+elephant matriarch
+mr mittens
+porkchop
+giddy
+catty
+perla
+mert
+zugor
+dude
+stumpy
+braddock
+valeriana
+apothecary gary
+dr jan
+frodrick toadstool
+mother olm
+king aldrich
+leif
+chuck
+lysil
+angwin
+sheriff callie
+deputy peck
+mr dillo
+lollie
+cupcake
+dallie
+bulworth
+cagey
+hedgie
+bodhi
+mr woodbird
+ginny
+buddy
+bitsy
+mr puppypaws
+mayor gilmore
+murphy
+mama bear
+lt pug
+tripod
+two tone
+whizzer
+dipstick
+swamp rat
+cydne
+mayor ed pig
+dumpling
+maggie pesky
+aldrin pesky
+mr bugspit
+rayna cartflight
+mr bigdog
+elsie
+baggy beagle
+bebop beagle
+bugle beagle
+bankjob beagle
+babyface beagle
+bigtime beagle
+burger beagle
+bouncer beagle
+megabyte beagle
+mad dog mcgurk
+ursa
+buddi
+gritty
+chummi
+artie deco
+mammoth mammoth
+mr doodles
+martin chatterley
+beryl
+mingo
+mazzimo
+troyo
+moonfish
+mr johannsen
+clarice
+ollie
+cloak and dagger
+fergie
+mrs turtle
+pengu
+jagan
+mena
+Special Agent Oso|oso
+millionara vanderbucks
+major courage
+myra foxworthy
+mrs snarly
+moloculo macawber
+minima de spell
+mona
+mayor baba
 
 [drop]

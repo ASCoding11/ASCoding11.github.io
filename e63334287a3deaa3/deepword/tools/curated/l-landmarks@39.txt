@@ -437,6 +437,403 @@ bran castle
 meteora
 plitvice lakes national park
 wieliczka salt mine
+Musee de l Orangerie
+Musee Rodin
+Place Vendome
+Place de la Bastille
+Hotel de Ville Paris
+Pantheon Paris
+Saint Germain des Pres
+Pont de Bir Hakeim
+Trocadero
+Palais de Chaillot
+Musee du quai Branly
+Fondation Louis Vuitton
+Parc des Princes
+Moulin de la Galette
+Lapin Agile
+Place du Tertre
+La Samaritaine
+Le Bon Marche
+Canal Saint Martin
+Promenade plantee
+Petit Trianon
+Chateau de Chantilly
+Chateau de Pierrefonds
+Pointe du Hoc
+Bayeux Tapestry
+Strasbourg Petite France
+Haut Koenigsbourg|Chateau du Haut Koenigsbourg
+Lake Annecy
+Mer de Glace
+Fourviere|Basilica of Notre Dame de Fourviere
+Vieux Lyon
+Les Baux de Provence
+Senanque Abbey
+Vieux Port Marseille
+Chateau d If Marseille
+MuCEM
+Cannes Croisette
+La Croisette
+Nice Castle Hill
+Colline du Chateau
+Carcassonne
+Albi Cathedral
+Rocamadour
+Bordeaux Place de la Bourse
+Miroir d Eau|Water Mirror Bordeaux
+Cite du Vin
+Biarritz Rocher de la Vierge
+Pic du Midi de Bigorre
+Cirque de Gavarnie
+Grotto of Massabielle
+Toulouse Capitole
+Cite de l Espace
+Futuroscope
+Puy du Fou
+Chateau de Villandry
+Chateau de Cheverny
+Chateau d Azay le Rideau
+Chateau d Usse
+Fontevraud Abbey
+Le Mans circuit
+Circuit de la Sarthe
+Dijon Palace of the Dukes
+Hospices de Beaune
+Clos de Vougeot
+Moet et Chandon cellars
+Verdun Memorial
+Douaumont Ossuary
+Vimy Memorial
+Thiepval Memorial
+Lille Grand Place
+Bonifacio cliffs|Corsica Bonifacio
+Calvi Citadel
+Downing Street
+Horse Guards Parade
+St James s Park
+Green Park
+Regent s Park
+Primrose Hill
+Hampstead Heath
+Kensington Gardens
+Diana Memorial Fountain
+Albert Memorial
+Natural History Museum London
+Science Museum London
+Victoria and Albert Museum
+Tate Britain
+National Gallery London
+Sir John Soane s Museum
+Sherlock Holmes Museum
+221B Baker Street
+Leicester Square
+Carnaby Street
+Oxford Street
+Regent Street
+Camden Market
+Portobello Road
+Borough Market
+Shakespeare s Globe
+Southbank Centre
+Sky Garden
+Walkie Talkie
+Cheesegrater
+Lloyd s building
+Bank of England
+Royal Exchange
+Monument to the Great Fire of London
+Leadenhall Market
+Smithfield Market
+Barbican Centre
+Traitors Gate
+HMS Belfast
+Royal Naval College
+Queen s House
+Thames Barrier
+Emirates Stadium
+Stamford Bridge
+Tottenham Hotspur Stadium
+All England Club
+Twickenham Stadium
+Lord s Cricket Ground
+The Oval
+Abbey Road crossing
+Battersea Power Station
+Alexandra Palace
+Kew Palace
+Hampton Court maze
+Richmond Park
+Highgate Cemetery
+Postman s Park
+Kenwood House
+Eltham Palace
+Down House
+Chartwell
+Hever Castle
+Knole
+Sissinghurst
+Seven Sisters cliffs
+Beachy Head
+Brighton Royal Pavilion
+Brighton i360
+Arundel Castle
+Portsmouth Historic Dockyard
+HMS Victory
+Mary Rose
+Spinnaker Tower
+Needles|Isle of Wight Needles
+Stonehenge Visitor Centre
+Old Sarum
+Salisbury Cathedral spire
+Longleat
+Stourhead
+Bath Abbey
+Royal Crescent
+Pulteney Bridge
+Clifton Suspension Bridge
+SS Great Britain
+Lulworth Cove
+Old Harry Rocks
+Corfe Castle
+Minack Theatre
+Porthcurno
+Lizard Point
+Kynance Cove
+St Ives
+Lost Gardens of Heligan
+Christ Church Oxford
+Bridge of Sighs Oxford
+Mathematical Bridge
+Holkham Hall
+Norwich Cathedral
+Kenilworth Castle
+Anne Hathaway s Cottage
+Coventry Cathedral
+Cadbury World
+Bullring Birmingham
+Selfridges Birmingham
+Chester Rows
+Chester Zoo
+Royal Liver Building|Liverpool Royal Liver Building
+Albert Dock
+Cavern Club
+Penny Lane
+Goodison Park
+Etihad Stadium
+Manchester Town Hall
+John Rylands Library
+MediaCityUK
+Scafell Pike
+Hill Top
+Dove Cottage
+Castlerigg Stone Circle
+Sycamore Gap
+Housesteads
+Bamburgh Castle
+Alnwick Garden
+Tyne Bridge
+Gateshead Millennium Bridge
+Baltic Centre
+St James Park Newcastle
+Malham Cove
+Aysgarth Falls
+Ribblehead Viaduct
+Fountains Abbey
+Rievaulx Abbey
+Castle Howard
+The Shambles|York Shambles
+Clifford s Tower
+National Railway Museum
+Harewood House
+Bronte Parsonage|Haworth Parsonage
+Mam Tor
+Haddon Hall
+Major Oak
+Nottingham Castle
+Lincoln Castle
+Burghley House
+Belvoir Castle
+Silverstone
+Snowdon Mountain Railway
+Portmeirion
+Harlech Castle
+Pembroke Castle
+St Davids Cathedral
+Pen y Fan
+Swallow Falls
+Llandudno Pier
+Great Orme
+Castell Coch
+Cardiff Bay
+Millennium Centre
+Tintern Abbey
+Chepstow Castle
+Caerphilly Castle
+Big Pit
+Edinburgh Old Town
+Calton Hill
+Scottish Parliament
+Royal Yacht Britannia
+Greyfriars Bobby
+Dean Village
+Rosslyn Chapel
+Glasgow Cathedral
+Kelvingrove Art Gallery
+Riverside Museum
+Necropolis Glasgow
+Hampden Park
+Celtic Park
+Ibrox
+St Andrews Old Course
+Old Course
+Dunnottar Castle
+Urquhart Castle
+Culloden Battlefield
+Fairy Pools
+Quiraing
+Neist Point
+Kilt Rock
+Callanish Stones
+Maeshowe
+Italian Chapel
+Duart Castle
+Iona Abbey
+Inveraray Castle
+Blair Castle
+Glamis Castle
+Scone Palace
+Doune Castle
+Kilchurn Castle
+Castle Stalker
+Jacobite Steam Train
+Belfast City Hall
+Crumlin Road Gaol
+Peace Walls
+Dunluce Castle
+Mussenden Temple
+Derry Walls
+Marble Arch Caves
+Christ Church Cathedral Dublin
+St Patrick s Cathedral Dublin
+Phoenix Park
+Croke Park
+Aviva Stadium
+O Connell Street
+GPO Dublin
+EPIC The Irish Emigration Museum
+Jameson Distillery
+Hill of Tara
+Powerscourt
+Powerscourt Waterfall
+Kilkenny Castle
+Spike Island
+English Market Cork
+Muckross House
+Torc Waterfall
+Gap of Dunloe
+Slea Head
+Bunratty Castle
+Poulnabrone Dolmen
+Aran Islands
+Dun Aonghasa
+Galway Cathedral
+Spanish Arch
+Slieve League
+Benbulbin
+Glenveagh Castle
+Ashford Castle
+Westport House
+Downpatrick Head
+Casa Mila
+Casa Vicens
+Palau Guell
+Gothic Quarter Barcelona
+Arc de Triomf Barcelona
+Torre Agbar
+La Boqueria|Mercat de la Boqueria
+Gran Via Madrid
+Cibeles Fountain
+Palacio de Cibeles
+Temple of Debod
+Almudena Cathedral
+Mercado de San Miguel
+Thyssen Bornemisza Museum
+Kilometre Zero
+Bear and the Strawberry Tree
+Wanda Metropolitano
+Mestalla Stadium
+Torre del Oro
+Triana Bridge
+Roman Bridge of Cordoba
+Albayzin
+Setenil de las Bodegas
+Nerja Caves
+Alcazaba of Malaga|Malaga Alcazaba
+Cadiz Cathedral
+Toledo old city
+Hanging Houses of Cuenca|Cuenca Hanging Houses
+Walls of Avila
+Salamanca Plaza Mayor
+Salamanca Cathedral
+La Granja Palace
+Sigüenza|Siguenza
+Teruel Mudejar
+Aljaferia Palace
+Santo Domingo de Silos
+Atapuerca
+Covadonga
+Lakes of Covadonga
+Playa de las Catedrales|Cathedral Beach
+Cies Islands
+Lugo Walls|Roman walls of Lugo
+Cape Finisterre|Finisterre
+La Concha beach|San Sebastian La Concha
+Peine del Viento|Comb of the Wind
+Gaztelugatxe|San Juan de Gaztelugatxe
+Loarre Castle
+Girona Cathedral
+Peniscola Castle
+Valencia Cathedral
+Oceanografic
+Hemisferic
+Guadalest
+Cartagena Roman Theatre
+Palma Cathedral|Mallorca Cathedral|La Seu
+Caves of Drach
+Formentor
+Es Vedra
+Roque Nublo
+Maspalomas Dunes
+Timanfaya National Park
+Jameos del Agua
+Los Gigantes
+Mount Teide cable car
+Lisbon Cathedral
+Rossio Square
+Oceanario de Lisboa|Lisbon Oceanarium
+MAAT Lisbon
+Tram 28
+Quinta da Regaleira
+Initiation Well
+Moorish Castle
+Monserrate Palace
+Boca do Inferno
+Joanina Library|Coimbra University Library
+Aveiro canals
+Ribeira Porto|Porto Ribeira
+Clerigos Tower
+Sao Bento Station
+Bom Jesus do Monte
+Guimaraes Castle
+Braga Cathedral
+Chapel of Bones|Evora Chapel of Bones
+Roman Temple of Evora
+Ponta da Piedade
+Cape St Vincent
+Madeira Cabo Girao
+Pico do Arieiro
+Sete Cidades
 
 [drop]
 # Nothing can be dropped here yet. The data feed for this prompt lets in five answers that are not in Europe: the

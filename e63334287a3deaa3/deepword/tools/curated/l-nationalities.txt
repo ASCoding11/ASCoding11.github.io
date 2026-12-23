@@ -198,6 +198,68 @@ malian
 ivorian
 
 [add]
+# Batch 56: more real answers.
+hongkonger|hong konger|hong kongese
+Soviet
+Yugoslav|yugoslavian
+Czechoslovak|czechoslovakian
+East German
+West German
+Prussian
+Ottoman
+Rhodesian
+Siamese
+Ceylonese
+Zairean|zairian
+Bohemian
+Austro-Hungarian
+Bavarian
+Saxon
+Hanoverian
+Neapolitan
+Venetian
+Sardinian
+Sicilian
+Corsican
+Breton
+Flemish
+Walloon
+Frisian
+Galician
+Quebecois|québécois
+Newfoundlander
+Sahrawi
+Abkhaz|abkhazian
+South Ossetian|ossetian
+Transnistrian
+Reunionese
+Martinican|martiniquais
+Guadeloupean
+French Guianese|french guianan
+New Caledonian
+Anguillan
+Montserratian
+Turks and Caicos Islander
+Norfolk Islander
+Pitcairn Islander
+Saint Helenian|st helenian
+Wallisian|wallis and futunan
+Mahoran
+Channel Islander
+Jersey|jerseyman|jersey islander
+Guernsey|guernseyman|guernsey islander
+Christmas Islander
+Tokelauan
+Cocos Islander
+Northern Mariana Islander
+Bonairean
+Ålander|aland islander
+Zanzibari
+Tatar
+Chechen
+Uyghur
+Maori
+Okinawan|ryukyuan
 # The country names the data had as answers of their own now count as the nationality, as nearly every other
 # country name already does, with the other names that came with them (Aussie, Spaniard, Briton, Dane).
 australian|australia|aussies|aussie
@@ -287,9 +349,377 @@ Macanese
 Virgin Islander
 Tahitian|french polynesian
 # Left out on purpose: groups that are not a nationality (Hispanic, Latino, Arab, Asian, African, European, Jewish,
-# Native American, Scandinavian, Slavic), peoples inside a country (Maori, Inuit, Zulu, Navajo, Uyghur, Sami, Bengali,
-# Flemish, Bavarian, Sicilian), countries that no longer exist (Soviet, Yugoslavian, Prussian, Rhodesian), and
-# slang that can be rude (Yank, Pom, Gringo).
+# Native American, Scandinavian, Slavic), ethnic groups inside a country (Inuit, Zulu, Navajo, Sami, Bengali), and
+# slang that can be rude (Yank, Pom, Gringo). Batch 56 (owner asked for a broader list) added the nationalities of
+# states that no longer exist (Soviet, Yugoslav, Prussian, Rhodesian), regions with their own national identity
+# (Flemish, Bavarian, Sicilian, Quebecois), and the peoples of overseas territories.
+Vatican|Vatican citizen|Vatican City
+British Virgin Islander
+Saint Barthélemy Islander|St Barts|Saint Barth
+Saint Martiner|Saint-Martinois
+Saint-Pierrais|Saint Pierre and Miquelon
+Sint Eustatian|Statian
+Saban
+Azorean
+Madeiran
+Canarian|Canary Islander
+Majorcan|Mallorcan
+Shetlander
+Orcadian
+Hebridean
+Tristanian
+Ascension Islander
+Chagossian
+Rodriguan
+Easter Islander|Rapa Nui
+Rotuman
+Bougainvillean
+Kanak
+Chamorro
+Pohnpeian
+Chuukese
+Yapese
+Kosraean
+Karabakhi|Artsakhi
+Puntlander
+Andalusian
+Castilian
+Aragonese
+Asturian
+Valencian
+Navarrese
+Cantabrian
+Extremaduran
+Murcian
+Leonese
+Occitan
+Provençal
+Norman
+Alsatian
+Burgundian
+Gascon
+Savoyard
+Lombard
+Piedmontese
+Tuscan
+Genoese|Ligurian
+Florentine
+Roman
+Milanese
+Calabrian
+Apulian
+Umbrian
+Tyrolean|Tyrolese
+South Tyrolean
+Friulian
+Swabian
+Franconian
+Westphalian
+Rhinelander
+Hessian
+Thuringian
+Pomeranian
+Silesian
+Moravian
+Transylvanian
+Wallachian
+Dalmatian
+Istrian
+Thracian
+Cretan
+Epirote
+Sorbian
+Kashubian
+Sami
+Karelian
+Livonian
+Samogitian
+Gagauz
+Crimean
+Crimean Tatar
+Circassian
+Dagestani
+Ingush
+Bashkir
+Chuvash
+Kalmyk
+Buryat
+Yakut|Sakha
+Tuvan
+Udmurt
+Mari
+Komi
+Mordvin
+Karakalpak
+Siberian
+Scanian
+Hollander
+Brabantian
+Limburger
+Württemberger
+Badener
+Mecklenburger
+Brandenburger
+Holsteiner
+Oldenburger
+Acadian
+Cajun
+Byzantine
+Babylonian
+Assyrian
+Sumerian
+Akkadian
+Phoenician
+Carthaginian
+Etruscan
+Hittite
+Spartan
+Athenian
+Trojan
+Nubian
+Kushite
+Aksumite
+Abyssinian
+Numidian
+Parthian
+Lydian
+Phrygian
+Minoan
+Mycenaean
+Theban
+Corinthian
+Gaulish|Gaul
+Frankish|Frank
+Visigothic|Visigoth
+Ostrogothic|Ostrogoth
+Vandal
+Anglo-Saxon
+Norse|Viking
+Pictish|Pict
+Mercian
+Northumbrian
+Granadan
+Moorish|Moor
+Muscovite
+Novgorodian
+Ruthenian
+Khazar
+Bulgar
+Ragusan
+Courlander
+Mughal
+Maratha
+Mysorean
+Hyderabadi
+Bengali
+Punjabi
+Kashmiri
+Sikkimese
+Goan
+Annamese
+Tonkinese
+Cham
+Malayan
+Javanese
+Balinese
+Sumatran
+Bornean
+Acehnese
+Moluccan
+West Papuan
+Sarawakian
+Sabahan
+Formosan
+Manchu|Manchurian
+Ainu
+Scythian
+Hun
+Aztec
+Mayan|Maya
+Incan|Inca
+Navajo|Diné
+Cherokee
+Lakota|Sioux
+Apache
+Mohawk
+Iroquois|Haudenosaunee
+Choctaw
+Chickasaw
+Muscogee|Creek
+Seminole
+Hopi
+Cree
+Ojibwe|Anishinaabe
+Inuit
+Métis
+Mapuche
+Quechua
+Aymara
+Guarani
+Zulu
+Xhosa
+Ashanti|Asante
+Yoruba
+Igbo
+Hausa
+Maasai
+Tuareg
+Berber|Amazigh
+Kabyle
+Oromo
+Amhara
+Tigrayan
+Biafran
+Katangese
+Tanganyikan
+Dahomeyan
+Boer|Afrikaner
+Bugandan|Baganda
+Songhai
+Ambazonian
+Cabindan
+Darfuri
+Hejazi
+Najdi
+South Yemeni
+North Yemeni
+South Vietnamese
+North Vietnamese
+Inner Mongolian
+Cantonese
+Shanghainese
+Baloch|Balochi
+Pashtun
+Sindhi
+Tamil
+Sinhalese
+Assamese
+Naga
+Ladakhi
+Hazara
+Rohingya
+Karen
+Shan
+Kachin
+Hmong
+Moro|Bangsamoro
+Confederate
+Gran Colombian
+West Indian
+Antillean|Netherlands Antillean|Dutch Antillean
+Patagonian
+Yucatecan
+Ulster|Ulsterman
+Tswana
+Shona
+Ndebele
+Sotho
+Kikuyu
+Fulani
+Wolof
+Mandinka
+Akan
+Ewe
+Afar
+Sidama
+Nuer
+Dinka
+Lusitanian
+Iberian
+Gallic
+Hellenic
+Helvetian
+Batavian
+Caledonian
+Hibernian
+Cambrian
+Dacian
+Illyrian
+Pannonian
+Sarmatian
+Armorican
+Aquitanian
+Bearnese|Béarnais
+Picard
+Champenois
+Lorrainer|Lorrain
+Vendean
+Angevin
+Poitevin
+Auvergnat
+Riojan
+Algarvian
+Alentejan
+Minhoto
+Zeelander
+Groninger
+Gelderlander
+Jutlander
+Bornholmer
+Gotlander
+Smålander
+Dalecarlian
+Ostrobothnian
+Savonian
+Tavastian
+Ingrian
+Vepsian
+Latgalian
+Curonian
+Mazovian
+Masurian
+Podolian
+Volhynian
+Bukovinian
+Bessarabian
+Carinthian
+Styrian
+Salzburger
+Vorarlberger
+Ticinese
+Romansh
+Ladin
+Aostan|Valdostan
+Triestine
+Sienese
+Pisan
+Bolognese
+Ferrarese
+Mantuan
+Paduan
+Veronese
+Bergamasque
+Abruzzese
+Molisan
+Lucanian
+Salentine
+Peloponnesian
+Thessalian
+Ionian
+Rhodian
+Pontic|Pontic Greek
+Cappadocian
+Anatolian
+Laz
+Zaza
+Adjarian
+Svan
+Mingrelian
+Lezgin
+Avar
+Kabardian
+Balkar
+Karachay
+Nogai
+Altai
+Khakas
+Nenets
+Evenk
+Chukchi
+Koryak
+Khanty
+Mansi
+Gozitan
 
 [drop]
 # Country names from the data that duplicate a nationality the list has (their names move to it under [add]), and

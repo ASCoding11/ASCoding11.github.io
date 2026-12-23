@@ -68,6 +68,18 @@ tajikistan|tajikastan|tajakistan|tadzhikistan|tadzhikstan|tadjikstan|tazikistan|
 turkmenistan|turkmanistan|turkministan|turkemistan|turkmenastan|turkmenisten|turkmensitan|turkemenistan|turkmeinstan|turkminstan|turkmanstan|turkmenestan|turkmenitan|tukmenistan|turmenistan|turkeminstan
 montenegro|montenagro|montengro|montenegero|montinegro|montenigro|montnegro|monetnegro|montenegrow
 
+# Older and local names.
+georgia|sakartvelo|georgian ssr
+armenia|hayastan
+ukraine|the ukraine|ukrayina
+russia|rossiya|russian sfsr
+latvia|latvija
+uzbekistan|ozbekiston
+azerbaijan|azerbaycan
+slovenia|slovenija
+belarus|bielorussia|white russia
+kosovo|kosova
+
 [drop]
 
 [show]

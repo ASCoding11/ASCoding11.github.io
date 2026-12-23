@@ -153,6 +153,332 @@ amphisbaena
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+# ---- batch additions
+norn
+myling
+vittra
+dverg
+bodach
+urisk
+fachan
+fomor
+ellyll
+morgen
+bwbach
+trow
+vila|vily
+veela
+mavka
+navka
+upir|upyr
+vampire|vampir
+bies
+zmey
+zmaj
+likho|licho
+skrzat
+vodnik
+kaukas
+laume
+ragana
+baubas
+smok
+tonttu
+naki|nakki
+lempo
+kratt
+puuk
+lamina
+jentil
+mairu
+xana
+nuberu
+trasgu
+moura
+diañu
+orco
+strega
+janara
+salvan
+drude
+schrat|schratt
+bilwis
+ankou
+goule
+ondine
+sirene
+shedim
+reem
+estrie
+alukah
+rukh
+falak
+qutrub
+shiqq
+aralez
+nhang
+vishap
+vanara
+hamsa
+bhuta
+kun
+kunpeng
+suanni
+chiwen
+pulao
+qiuniu
+yazi
+jiaotu
+bian
+yurei
+onryo
+goryo
+ikiryo
+kudan
+hihi
+bunian
+abada
+mngwa
+jengu
+iktomi
+nessie
+bessie
+caddy
+issie
+agogwe
+drake
+ogress
+faerie
+shade
+spirit
+ghast
+fiend
+drakon
+# ---- batch additions
+bogey
+bogart
+djinn|djinni|jinn|jinni
+efreet|afreet|afrit
+nisse
+tomte
+huldra
+jotun
+alf
+alfar
+dokkalf
+sidhe
+sith
+fetch
+barguest
+pixy
+piskie
+pisky
+follet
+fadet
+gobelin
+drac
+vouivre
+guivre
+lou carcolh
+garou
+ulfhednar
+varg
+vargr
+garm
+fafner
+orthus
+kampe
+gello
+gelo
+# (merged into ker)
+ker|keres
+moirai
+graiae
+stheno
+euryale
+pegasos
+pan
+faun
+silen
+cyclopes
+arimaspi
+panotti
+pygmy
+griffon|gryphon|gryphen
+opinicus
+keythong
+bonacon
+leucrota
+leucrocotta
+parandrus
+mantichor
+abtu
+apep
+akhekh
+sirrush
+mushhushshu
+lahmu
+lilitu
+ardat lili
+utukku
+labbu
+kusarikku
+urmahlullu
+apkallu
+ugallu
+uridimmu
+kulullu
+simurg|simorgh
+senmurv
+huma
+dev
+nasnas
+camahueto
+pincoya
+imbunche
+pihuychen
+basilisco
+cuero
+nguruvilu
+ccoa
+supay
+lobisomem
+ipupiara
+tunda
+madremonte
+mohan
+sayona
+cipitio
+cegua
+xtabay
+huay chivo
+tlaloque
+tzitzimitl
+ocelotl
+cihuateotl
+zipacna
+vucub caquix
+memegwesi
+nunnehi
+yunwi tsunsdi
+tsul kalu
+stoneclad
+nunyunuwi
+tizheruk
+ircenrraat
+tornit
+taqriaqsuit
+mahaha
+ijiraq
+keelut
+qiqirn
+tarqeq
+bakwas
+dzunukwa
+sisiutl
+hokhokw
+sasquatch
+migoi
+meh teh
+tikoloshe
+mamlambo
+asanbosam
+ogbanje
+kishi
+eloko
+ichneumon
+bultungin
+nandi
+dingonek
+aigamuxa
+mbulu
+umdhlebi
+hai riyo
+ryu
+tatsu
+mizuchi
+orochi
+funayurei
+ikuchi
+bakekujira
+yamabiko
+kodama
+yamauba
+nopperabo
+futakuchi
+hitotsume
+mikoshi
+gaki
+jinmenju
+kamikiri
+zashiki
+hannya
+yamata
+okami
+kirin
+jiao
+kui
+bixie
+taowu
+qiongqi
+bashe
+gui
+yaoguai
+yao
+jingwei
+luduan
+bifang
+zhenniao
+jiufeng
+luan
+haetae|haechi
+bulgae
+imugi
+yong
+bulgasari
+inmyeonjo
+samjokgu
+kinnari
+yakshi
+daitya
+danava
+bhoot|bhut
+dakini
+nagin
+yali
+vyala
+sharabha
+gandaberunda
+navagunjara
+kamadhenu
+naga raja
+manusa
+minokawa
+nuno
+mangkukulam
+wakwak
+bungisngis
+amomongo
+berberoka
+siyokoy
+sirena
+penanggal
+langsuir
+hantu
+orang bunian
+jenglot
+genderuwo
+wewe
+leak
+ponaturi
+tipua
+moehau
+muldjewangk
+mimi
+wandjina
+quinkan
+min min
 # ---- more spellings for creatures the list already has
 dragon|dragons|wyrm|fire breathing dragon|fire dragon|ice dragon|draco
 unicorn|unicorns|unicorne
@@ -163,7 +489,7 @@ centaur|centaurs|centuar
 griffin|griffins|griffen|gryphons
 minotaur|minotaurs|minotor|minataur|the minotaur
 fairy|fairies|fairys|faeries|fay|fey
-vampire|vampires|nosferatu|dracula
+vampire|nosferatu|dracula
 werewolf|werewolves|wolfman|wolf man|were wolf|loup garou|lycan|warewolf|werwolf
 loch ness monster|lochness monster|loch ness|lock ness monster|the loch ness monster|loch nes monster
 yeti|yetti|the abominable snowman|abominable snow man|snowman yeti
@@ -459,6 +785,686 @@ Soucouyant|soucriant|soucouyan|ole higue|old hag soucouyant
 Duppy|duppies|duppie
 Douen|douens|dwen
 Chickcharney|chickcharnie|chickcharnies
+Amphithere
+Sea dragon
+Fire drake
+Cold drake
+Rasselbock
+Skvader
+Dahut
+Haggis
+Jenny Greenteeth
+Peg Powler
+Nelly Longarms
+Grindylow
+Hedley Kow
+Brag
+Shellycoat
+Blue cap
+Powrie
+Dunter
+Glaistig
+Ghillie
+Bean nighe
+Cait sidhe
+Boobrie
+Biasd Bheulach
+Fuath
+Hogboon
+Wulver
+Brollachan
+Padfoot
+Skriker
+Moddey Dhoo
+Phynnodderee
+Buggane
+Glashtyn
+Lhiannan Shee
+Bucca
+Coblynau
+Gwyllgi
+Gwyllion
+Ceffyl Dŵr|ceffyl dwr
+Tylwyth Teg
+Gwiber
+Y Ddraig Goch
+Cŵn Annwn|cwn annwn
+Cyhyraeth
+Gwrach y Rhibyn
+Fear Gorta
+Far Darrig
+Dearg Due
+Abhartach
+Each Uisce
+Oilliphéist|oilliphéist|oilliphest
+Caoránach
+Sluagh
+Gancanagh
+Fear Dearg
+Cat Sìth|cat sidhe
+Hinkypunk
+Rumpelstiltskin
+Tiddy Mun
+Laidly Worm
+Knucker
+Morgawr
+Mbielu-mbielu-mbielu
+Kasai rex
+Lukwata
+Obayifo
+Yumboes
+Aziza
+Biloko
+Tokolosh
+Chipekwe
+Olitiau
+Ahool
+Chuchuna
+Hibagon
+Honey Island Swamp monster
+Fouke monster
+Boggy Creek monster
+Lake Worth monster
+Beast of Bray Road
+Pope Lick monster
+Wakinyan
+Unktehi
+Gaasyendietha
+Dzoavits
+Pa-is-a
+Ikuutayuq
+Inupasugjuk
+Ishigaq
+Nanurluk
+Palraiyuk
+Tunnituaqruk
+Wechuge
+Windigo
+Witiko
+Chenoo
+Kiwakwe
+Mannegishi
+Nimerigar
+Si-Te-Cah
+Maero
+Hotu-puku
+Kawau-a-Toru
+Te Ngarara
+Pouakai
+Hokioi
+Tuhirangi
+Marakihau
+Ngārara
+Ikaroa
+Dakuwaqa
+Vui
+Namorrodor
+Wagyl
+Waugal
+Julunggul
+Yurlungur
+Kurdaitcha
+Whowie
+Gurangatch
+Mirreg
+Kadimakara
+Wulgaru
+Empousa
+Mormolyce
+Drakaina
+Dracaena
+Sybaris
+Teumessian vixen
+Marathonian Bull
+Hippalektryon
+Hippokampos
+Aigikampos
+Leokampos
+Taurokampos
+Pardalokampos
+Gegenees
+Hekatonkheires
+Arimaspians
+Cynocephali
+Astomi
+Panotii
+Stratim
+Ptitsa Mogol
+Simargl
+Semargl
+Tugarin Zmeyevich
+Chudo-Yudo
+Leshachikha
+Domovoi
+Ovinnik
+Dvorovoi
+Poludnitsa
+Polunochnitsa
+Samovila
+Vurdalak
+Volkolak
+Vukodlak
+Vlkodlak
+Wilkołak|wilkolak
+Kresnik
+Kudlak
+Psoglavci
+Bukavac
+Karakoncolos
+Karakondžula|karakondzula
+Bauk
+Mora
+Zmajevit
+Ala
+Lamja
+Hala
+Bolla
+Shtriga
+Lugat
+Moroaică|moroaica
+Pricolici
+Varcolac
+Zburător|zburator
+Muma Pădurii|muma padurii
+Iele
+Solomonar
+Căpcăun|capcaun
+Spiriduș|spiridus
+Sânziene|sanziene
+Ielele
+Joimarița
+Lidérc|liderc
+Sárkány|sarkany
+Turul
+Csodaszarvas
+Fehérlófia
+Lindwurm
+Elwetritsch
+Nachzehrer
+Mahr
+Klabauter
+Heinzelmännchen|heinzelmannchen
+Wichtel
+Strömkarlen|stromkarlen
+Bäckahäst|backahast
+Brook horse
+Nykur
+Skogsrå|skogsra
+Tomtenisse
+Julenisse
+Gardsvord
+Draugen
+Utburd
+Nattmara
+Lyngbakr
+Margygr
+Hafstrambr
+Marmennill
+Stallo
+Ulda
+Gufihtar
+Stállu
+Vetehinen
+Maahinen
+Menninkäinen|menninkainen
+Haltija
+Pisuhänd|pisuhand
+Vanapagan
+Näkk|nakk
+Libahunt
+Kaukai
+Barstukai
+Vilkatas
+Pūķis|pukis
+Vilkacis
+Haunt
+Ghula
+Si'lat
+Ifreet
+Jann
+Shaitan
+Daeva
+Shahrokh
+Kujata
+Azhi Dahaka
+Gandarewa
+Kar fish
+Hadhayosh
+Sarsaok
+Camros
+Chamrosh
+Senmurw
+Gopat Shah
+Martikhora
+Burak
+Al-mi'raj|almiraj
+Bakhtak
+Kyubi
+Tenko
+Zenko
+Yako
+Kuda-gitsune
+Okuri-inu
+Bake-danuki
+Raijū
+Shishi
+Sazae-oni
+Jinja Hime
+Hōōri
+Hō-ō|hoo
+Yatagarasu
+Karasu tengu
+Daitengu
+Konoha tengu
+Aka oni
+Ao oni
+Nukekubi
+Noppera-bō
+Teke Teke
+Hanako-san
+Hitotsume-kozō
+Mikoshi-nyūdō
+Ōnyūdō
+Chōchin-obake
+Bakezōri
+Jubokko
+Hitodama
+Onibi
+Ōmukade
+Maneki-neko
+Tenjōname
+Ashiarai yashiki
+Dorotabō
+Kurozuka
+Shōkera
+Hyakume
+Tenome
+Hyōsube
+Gataro
+Kawauso
+Sagari
+Tsurube-otoshi
+Yamawaro
+Kijimunā
+Kenmun
+Bunbuku Chagama
+Kerakera-onna
+Ohaguro-bettari
+Jikininki
+Ningyō
+Kuda-kitsune
+Osaki
+Tōbyō
+Kumiho
+Bonghwang
+Imoogi
+Gwisin
+Cheonyeo gwisin
+Mul gwisin
+Dalgyal gwisin
+Jangsan beom
+Samjoko
+Jeoseung saja
+Kkoktu
+Chollima
+Tiangou
+Tianlu
+Zhulong
+Panlong
+Qiulong
+Chilong
+Fucanglong
+Dilong
+Shenlong
+Tianlong
+Huanglong
+Longma
+Zhuque
+Shang-yang
+Jiuying
+Hanba
+Wangliang
+Chimei
+Shanxiao
+Black tortoise
+Qinglong
+Baihu
+Nagi
+Mucalinda
+Ananta
+Sesha
+Manasa
+Sampati
+Nandini
+Uchaihshravas
+Yakshini
+Rakshasi
+Chudail
+Daayan
+Brahmarakshas
+Brahmadaitya
+Nishi
+Hinn
+Kumbhanda
+Purushamriga
+Engkanto
+Manaul bird
+Bal-Bal
+Batibat
+Kuntilanak
+Langsuyar
+Babi ngepet
+Krahang
+Phi Pop
+Phi Tai Hong
+Nang Tani
+Nang Ta-khian
+Phaya Naga
+Himmapan creatures
+Ratchasi
+Kinnaree
+Hongsa bird
+Gajasimha
+Manussiha
+Tep Apsara
+Ma Lai
+Thuồng luồng|thuong luong
+Ma da
+Ma cà rồng|ma ca rong
+Kỳ lân|ky lan
+Hắc long
+Rồng|rong
+Phượng hoàng|phuong hoang
+Graoully
+Coquecigrue
+Feu follet
+Dame blanche
+White lady
+Lavandière
+Bugul Noz
+Teuz
+Blue men
+Roane
+Asrai
+Gwragedd Annwn
+Duergar
+Svartálfar
+Ljósálfar
+Dökkálfar
+Huldufólk
+Fylgjur
+Disir
+Einherjar
+Haugbui
+Aptrganga
+Gjenganger
+Mylingar
+Skoffin
+Skuggabaldur
+Finngálkn
+Bergrisi
+Margýgur
+Fjörulalli
+Hrosshvalur
+Rauðkembingur
+Merhorse
+Sea bishop
+Lusca
+Rahab
+Seraphim
+Cherubim
+Grigori
+Grimalkin
+Beast of Exmoor
+Shug Monkey
+Hairy Hands
+Wild Hunt
+Woodwose
+Wodewose
+Leshen
+Meliai
+Potamides
+Crinaeae
+Anthousai
+Aurae
+Lampads
+Hesperides nymphs
+Epimeliades
+Silenoi
+Centaurides
+Lamiai
+Jaculus
+Seps
+Dipsas
+Prester
+Haemorrhois
+Cerastes
+Ammodytes
+Chelydros
+Leucrotta
+Eale
+Tarandus
+Calopus
+Enfield
+Alphyn
+Hippogryph
+Aladlammu
+Imdugud
+Mušḫuššu|mushhushshu dragon
+Bašmu|basmu
+Ušumgallu|usumgallu
+Huwawa
+Mehen
+Androsphinx
+Criosphinx
+Lycanthrope
+Naagloshii
+Tlahuelpuchi
+Sombrerón
+El Sombrerón
+Mula sin cabeza
+Lobizón
+Kurupí
+Jasy Jatere
+Mbói Tu'i
+Moñái
+Teju Jagua
+Ao Ao
+Yasí Yateré
+Pora
+Corpo Seco
+Chibamba
+Cobra Grande
+Mãe d'água|mae dagua
+Matinta Perera
+Pisadeira
+Bradador
+Yacuruna
+Chullachaqui
+Tunche
+Pishtaco
+Muqui
+Ukuku
+Achachila
+Anchanchu
+Kharisiri
+Condenado
+Fiura
+Millalobo
+Sumpall
+Colo Colo
+Huallepén
+Ten Ten Vilu
+Cai Cai Vilu
+Trelquehuecuve
+Wekufe
+Patetarro
+Hojarasquín
+Bracamonte
+Candileja
+Siguanaba
+Ciguanaba
+Tulevieja
+Tzitzimime
+Ehuatl
+Cihuateteo
+Chaneque
+Ol' Higue
+Old Higue
+Massacooraman
+Bacoo
+Moongazer
+Jumbie
+Lagahoo
+La Diablesse
+Loogaroo
+Ligahoo
+Tailypo
+Dwayyo
+Agropelter
+Axehandle hound
+Splinter cat
+Gumberoo
+Snoligoster
+Goofus bird
+Gillygaloo
+Hugag
+Teakettler
+Tripodero
+Wapaloosie
+Cactus cat
+Fillyloo
+Rumtifusel
+Billdad
+Upland trout
+Whirling whimpus
+Slide-rock bolter
+Roperite
+Tote-road shagamaw
+Kickle snifter
+Dungavenhooter
+Hyampom hog bear
+Funeral mountain terrashot
+Central American Whintosser
+Lufferlang
+Leprocaun
+Ball-tailed cat
+Sheepsquatch
+Chessie
+Gloucester sea serpent
+Missouri monster
+Ohio Grassman
+Wood booger
+Thetis Lake monster
+Fifinella
+Pigsie
+Bugaboo
+Giantess
+Daoine sídhe
+Leannán sídhe
+Caointeach
+Washer at the ford
+Cyhiraeth
+Seelie court
+Unseelie court
+Ignis fatuus
+Corpse candle
+Night hag
+Old hag
+Bheur
+Cailleach
+Gyre-Carling
+Habetrot
+Kitty witch
+Boggart of the house
+Shag-foal
+Tatterfoal
+Hytersprite
+Lantern man
+Yeth hounds
+Wisht hounds
+Mauthe Doog
+Chimaera
+Tatzelworm
+Stollenwurm
+Bergstutz
+Daatzelwurm
+Midgard Serpent
+World Serpent
+Jörmungandr|jormungand
+Sköll
+Managarm
+Hrímfaxi
+Skinfaxi
+Árvakr
+Alsviðr
+Tanngrisnir
+Tanngnjóstr
+Níðhöggr
+Veðrfölnir
+Huginn
+Muninn
+Geri
+Freki
+Hræsvelgr
+Audumbla
+Sæhrímnir
+Hildisvíni
+Mökkurkálfi
+Þjazi|thiazi
+Járnviðja
+Blemmyae
+Gan Ceann
+Headless ghost
+Wild huntsman
+Kludde
+Oschaert
+Lange Wapper
+Ros Beiaard|ros beyaert
+Witte wieven
+Kabouter
+Bäckahästen
+Strömkarl
+Baobhan sìth
+Beithir
+Ceasg
+Llamhigyn y Dŵr|water leaper|llamhigyn y dwr
+Ellylldan
+Cath Palug
+White hart
+Aetos Kaukasios
+Fire giant
+Alecto
+Megaera
+Tisiphone
+Sea stag
+Sea unicorn
+Gabriel hounds
+Nuggle
+Tangie
+Trowie
+Hob
+Lob
+Ophan
+Tannin
+Thurs
+Manaul
+Galon
+Tornaq
+Boiuna
+Zhen
+Wila
+Wivre
+Faery
+Fae
+Selma
+Mussie
+Pepie
+Momo
+Iya
+Ga-oh
+Nat
+Pret
 
 [drop]
 # ---- wrong spellings: plain words that happened to sit on a real answer
@@ -650,8 +1656,6 @@ abzu
 nammu
 ran
 Njörðr
-Skaði
-Ægir
 veles
 svarog
 maui

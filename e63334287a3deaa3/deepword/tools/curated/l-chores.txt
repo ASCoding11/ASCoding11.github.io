@@ -121,6 +121,11 @@ blacking the stove
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+washing out the bin|washing out the bins
+cleaning the ceiling fan|cleaning the ceiling fans
+clearing the drain|clearing the drains
+draining the hose|draining the hoses
 # ---- more ways to type the answers the list already has
 dishes|do the dishes|doing dishes|do dishes|washing up|wash up|doing the washing up|the washing up|dishwashing|dish washing|washing the dishes|wash the dishes|wash dishes|washing up the dishes|hand washing dishes
 taking out the trash|take out the trash|taking the trash out|take the trash out|taking out the garbage|take out the garbage|taking out the rubbish|take out the rubbish|garbage duty|trash duty|emptying the trash|empty the trash|taking out trash|take out trash
@@ -339,7 +344,7 @@ Weeding the driveway|pulling weeds from the cracks|weeding the patio
 Sweeping the sidewalk|sweeping the path|sweeping the yard|sweeping the garden
 Hosing down the driveway|hosing the patio|washing the driveway|hosing down the deck
 Staining the deck|staining the fence|painting the deck|oiling the deck|treating the fence
-Filling the bird feeder|refilling the bird feeder|fill the bird feeder|feeding the birds|cleaning the bird bath|changing the birdbath water
+Filling the bird feeder|refilling the bird feeder|fill the bird feeder|cleaning the bird bath|changing the birdbath water
 Digging the garden|digging|turning the soil|tilling|tilling the garden|hoeing
 Picking up litter|picking up trash in the yard|litter picking
 Clearing the drains outside|clearing the drain outside
@@ -447,8 +452,1291 @@ Organizing the garage shelves|labeling boxes|organizing storage|organizing the s
 Cleaning the toilet brush|cleaning the mop|washing the mop|rinsing the mop|washing the mop head|cleaning the broom|cleaning the vacuum filter
 Washing the cushion covers|washing the throws|washing blankets|wash the blankets
 Cleaning the recycling bin|disinfecting the bins
-Cleaning the porch light|cleaning the outside lights
+Cleaning the porch light|cleaning the outside lights|cleaning the porch lights
 Cleaning the doormat|replacing the doormat|vacuuming the doormat
+Cleaning the toilet
+Vacuuming the rugs
+Vacuuming the curtains
+Dusting the lamps
+Dusting the skirting boards
+Dusting the windowsills
+Dusting the radiators
+Dusting the mantelpiece
+Cleaning the tiles
+Descaling the shower head
+Cleaning the taps|cleaning the faucets
+Cleaning the toilet seat
+Bleaching the toilet
+Sanitizing door handles
+Wiping the remote
+Cleaning the phone
+Cleaning the tv screen
+Washing the blinds
+Ironing the sheets
+Emptying the dryer
+Loading the washing machine
+Unloading the washing machine
+Sorting whites and colors
+Pre-treating stains|treating stains
+Bleaching whites
+Handwashing delicates
+Hemming trousers|hemming pants
+Replacing buttons
+Organizing shoes
+Folding sweaters
+Rotating the wardrobe
+Making the beds
+Washing the duvet
+Packing the kids lunches
+Washing the pots and pans|washing pots
+Unloading the dishwasher
+Rinsing the dishes
+Soaking the pans
+Scrubbing the grill pan
+Cleaning the backsplash
+Wiping the kitchen table
+Sweeping under the table
+Cleaning the high chair
+Cleaning the fridge shelves
+Cleaning the freezer
+Emptying the ice tray
+Cleaning the blender
+Cleaning the air fryer
+Cleaning the slow cooker
+Cleaning the rice cooker
+Cleaning the food processor
+Cleaning the can opener
+Cleaning the cutting board|oiling the cutting board
+Seasoning the cast iron
+Polishing the cutlery
+Washing the wine glasses
+Restocking the pantry
+Checking expiration dates
+Labeling food
+Wiping the microwave
+Making lunch for the kids
+Marinating the meat
+Defrosting meat
+Making soup
+Kneading dough
+Grating cheese
+Pitting cherries
+Pickling vegetables
+Freezing leftovers
+Washing lettuce
+Taking out the food waste
+Emptying the compost bin
+Emptying the recycling
+Crushing cans
+Taking out the glass
+Bagging the trash
+Bringing the bins in
+Taking the trash to the curb
+Emptying the shredder
+Organizing the desk
+Clearing the clutter
+Putting books away
+Organizing the toy box
+Tidying the kids room
+Organizing the craft cupboard
+Organizing the linen closet
+Folding the blankets
+Organizing the spice rack
+Organizing the fridge
+Organizing the under sink cabinet
+Organizing the medicine cabinet
+Organizing the bathroom cabinet
+Organizing the attic
+Organizing the shed
+Hosing down the garage
+Cleaning the laundry room
+Cleaning the hallway
+Cleaning the dining room
+Cleaning the guest room
+Cleaning the office
+Cleaning the porch
+Cleaning the patio
+Painting the shed
+Painting the front door
+Wallpapering
+Washing the walls
+Cleaning the radiators
+Splitting logs
+Laying the fire
+Lighting the fire
+Lighting the wood stove
+Feeding the rabbit
+Feeding the hamster
+Feeding the bird|feeding the parrot|feeding the birds
+Feeding the cows
+Changing the cat litter
+Walking the neighbors dog
+Cleaning the dog bowls
+Picking up the dog mess
+Cleaning the terrarium
+Mowing the yard
+Raking the yard
+Watering the flowers
+Watering the vegetables
+Planting trees
+Pruning the trees
+Pruning the bushes
+Trimming the trees
+Cutting back the roses
+Spreading compost
+Fertilizing the garden
+Spraying weeds
+Laying sod|laying turf
+Rolling the lawn
+Cleaning the pond
+Cleaning the windows outside
+Washing the siding
+Cleaning the roof
+Removing moss
+Snow blowing|using the snowblower
+Clearing the path
+Washing the truck
+Vacuuming the car seats
+Cleaning the car interior
+Detailing the car
+Topping up the windscreen washer|filling the washer fluid
+Rotating the tires
+Changing a tire
+Cleaning the motorbike
+Washing the boat
+Mowing the field
+Clearing brush
+Hauling junk
+Taking stuff to storage
+Taking stuff to goodwill
+Having a garage sale
+Listing stuff to sell
+Returning items
+Picking up groceries
+Buying milk
+Going to the store
+Shopping for clothes
+Restocking cleaning supplies
+Filling prescriptions
+Taking the dog to the vet
+Booking the vet
+Making phone calls
+Answering emails
+Paying the electric bill
+Renewing the car insurance
+Renewing licenses
+Organizing receipts
+Clipping coupons
+Updating the budget
+Checking bank statements
+Sorting the post
+Throwing out junk mail
+Recycling newspapers
+Organizing photos
+Backing up the computer
+Updating the computer
+Resetting the router
+Charging devices
+Replacing smoke detector batteries
+Testing smoke alarms
+Servicing the boiler
+Topping up the boiler
+Clearing a blocked sink
+Replacing a washer
+Regrouting the shower
+Replacing a lightbulb
+Putting up curtains
+Hanging curtains
+Putting up blinds
+Assembling flat pack furniture
+Patching holes in the wall
+Sanding
+Varnishing
+Repairing the roof
+Replacing shingles
+Fixing the gate
+Pressure washing the house
+Winterizing the house
+# (merged into draining the hose)
+Turning off the outside tap
+Taking down christmas lights
+Carving pumpkins
+Writing christmas cards
+Setting up for a party
+Cleaning up after a party
+Making the guest bed
+Preparing the guest room
+Clearing the dishes
+Serving dinner
+Carving the turkey
+Washing the tablecloth
+Ironing the tablecloth
+Ironing napkins
+Folding napkins
+Arranging flowers
+Changing the flower water
+Dusting the ornaments
+Polishing the mirrors
+Cleaning the glass table
+Polishing the wood
+Oiling the furniture
+Cleaning the leather couch
+Washing the couch cushions
+Vacuuming the cushions
+Cleaning the upholstery
+Cleaning the rugs
+Washing the rugs
+Washing the doormat
+Sweeping the front step
+Cleaning the doorstep
+Cleaning the window tracks
+Cleaning the patio doors
+Cleaning the light switches
+Cleaning the door knobs
+Cleaning the fan
+Cleaning the vacuum
+Washing the dish cloths
+Washing the sponges
+Bleaching the dishcloths
+Washing the oven gloves
+Washing the dog towels
+Washing the kids toys
+Disinfecting toys
+Cleaning the bathroom mirror
+Cleaning the toothbrush holder
+Restocking the towels
+Hanging up the towels
+Changing the hand towels
+Refilling the hand soap
+Refilling the shampoo
+Restocking the bathroom
+Restocking the toilet roll
+Buying toilet roll
+Deodorizing the fridge
+Deodorizing the carpet
+Freshening the room
+Turning off the heating
+Setting the thermostat
+Winding the clocks
+Changing the clocks
+Watering the garden plants
+Misting the plants
+Feeding the plants
+Taking care of plants
+Digging potatoes
+Collecting firewood
+Fetching water
+Hauling water
+Pumping water
+Grinding grain
+Churning butter
+Hanging the rugs out
+Beating the carpet
+Carrying the groceries
+Unpacking the groceries
+Moving house|moving boxes
+Packing boxes
+Unpacking boxes
+Babysitting siblings|watching my sister
+Looking after the kids
+Taking the kids to school|driving the kids to school
+Picking up from school
+Taking the kids to practice
+Ironing school uniforms
+Washing school uniforms
+Signing permission slips
+Reading bedtime stories
+Making baby bottles
+Folding baby clothes
+Taking care of grandparents
+Visiting grandma
+Checking on neighbors
+Cutting the dogs nails
+Trimming the cat claws
+Brushing the cats teeth
+Changing the hamster bedding
+Cleaning the pet bowls
+Filling the bird bath
+Sweeping cobwebs
+Swatting flies
+Cleaning the fly screen
+Emptying the dehumidifier
+Filling the humidifier
+Cleaning the air purifier
+Cleaning the air conditioner
+# (merged into cleaning the ceiling fan)
+Dusting the light fittings
+Dusting the cobwebs
+Cleaning the skylight
+Cleaning the porch screens
+Washing the patio cushions
+Cleaning the outdoor furniture
+Scrubbing the grill grates
+Cleaning the trampoline
+Putting away the garden tools
+Sharpening the tools
+Cleaning the tools
+Oiling the tools
+Organizing the tool shed
+Coiling the hose
+Fixing the hose
+Fixing the roof
+Hauling mulch
+Spreading gravel
+Shoveling dirt
+Digging holes
+Building a raised bed
+Weeding the flower beds
+Edging the flower beds
+Clearing leaves
+Picking up acorns
+Picking up pine cones
+Picking up apples
+Picking up toys in the yard
+Raking pine needles
+Brushing the paths
+Clearing the patio
+Cleaning the bike shed
+Weeding the vegetable patch
+Mowing the back garden
+Pruning fruit trees
+Picking berries
+Watering the hanging baskets
+Watering the window boxes
+Planting the vegetable garden
+Spraying the roses
+Staking tomatoes
+Thinning seedlings
+Cleaning the greenhouse
+Clearing the allotment
+Raking the beach|sweeping sand out
+Sweeping the balcony
+Cleaning the balcony
+Watering the balcony plants
+Cleaning the conservatory
+Cleaning the sunroom
+Cleaning the larder
+Cleaning the utility room
+Cleaning the mudroom
+Cleaning the entryway
+Cleaning the closet
+Cleaning the wardrobe
+Cleaning out the cupboards
+Cleaning the drawers
+Lining the drawers
+Cleaning the bookshelves
+Cleaning the stairs carpet
+Vacuuming the hallway
+Vacuuming the bedroom
+Vacuuming the living room
+Vacuuming the car mats
+Mopping the bathroom
+Mopping the hallway
+Mopping the tiles
+Steam mopping
+Sweeping the porch steps
+Scrubbing the patio
+Scrubbing the deck
+Scrubbing the grout
+Scrubbing the oven racks
+Cleaning the oven door
+Wiping the cupboards
+Wiping the handles
+Wiping down the fridge
+Wiping the windows
+Wiping the sink
+Wiping the toilet
+Wiping the walls
+Wiping the high chair
+Wiping the dining chairs
+Wiping the kitchen counters
+Wiping the baseboards
+Wiping the bathroom tiles
+Wiping the shower glass
+Cleaning the shower drain
+Cleaning the extractor
+Cleaning the bathroom fan
+Cleaning the toilet tank
+Descaling the toilet
+Descaling the taps
+Descaling the iron
+Cleaning the iron
+Cleaning the steam mop
+Cleaning the washing machine filter
+Cleaning the fridge coils
+Cleaning the freezer drawers
+Emptying the fridge
+Sorting the cupboards
+Wiping the pantry shelves
+Refilling the salt shaker
+Refilling the sugar bowl
+Refilling the coffee
+Refilling the dog food
+Refilling the printer paper
+Replacing the ink cartridge
+Taking out the pizza boxes
+Folding the cardboard
+Taking the recycling to the center
+Taking out the paper recycling
+Sorting the plastics
+Separating the rubbish
+# (merged into washing out the bin)
+Walking the dog twice a day
+Taking the dog to the park
+Playing with the dog
+Training the puppy
+Potty training the puppy
+Cleaning up puppy accidents
+Washing the puppy pads
+Feeding the tortoise
+Feeding the lizard
+Feeding the snake
+Feeding the ducks
+Feeding the sheep
+Feeding the livestock
+Letting the chickens out
+Shutting the chickens in
+Locking up the chickens
+Watering the animals
+Watering the horses
+Brushing the horse
+Picking out hooves
+Turning out the horses
+Bringing in the horses
+Filling the hay nets
+Stacking hay
+Herding the sheep
+Shearing sheep
+Ironing the uniforms
+Ironing trousers
+Steaming the curtains
+Washing the bedding
+Washing the cushions
+Washing the dog blankets
+Washing the cot sheets
+Washing the bibs
+Washing the sports kit|washing the football kit
+Washing the work clothes
+Doing a load of washing|doing a wash
+Putting the washing on
+Hanging the washing on the line
+Pegging out the washing
+Putting away the washing
+Sorting the socks
+Rolling socks
+Ironing handkerchiefs
+Folding the fitted sheet
+Organizing the sock drawer
+Clearing out old clothes
+Clearing out the toys
+Donating toys
+Selling old stuff
+Putting stuff on ebay
+Taking the old furniture to the tip
+Recycling electronics
+Disposing of batteries
+Changing the remote batteries
+Charging the batteries
+Plugging in the phones
+Dusting the electronics
+Cleaning the game console
+Cleaning the printer
+Defragging the computer
+Clearing the inbox
+Organizing the files
+Sorting the bills
+Paying the water bill
+Paying the phone bill
+Paying the credit card
+Paying the council tax
+Paying the gas bill
+Topping up the meter
+Submitting meter readings
+Renewing the tv license
+Booking the mot|booking a car service
+Getting the car washed
+Taking the car to the car wash
+Topping up the coolant
+Replacing the wiper blades
+Cleaning the headlights
+Taking out the car trash
+# (merged into cleaning the car seat)
+Cleaning the car seat|cleaning the baby car seat|cleaning the car seats
+Installing the car seat
+Pumping up the paddling pool
+Putting up the trampoline
+Putting up the tent
+Drying the tent
+Putting away the camping gear
+Cleaning the camping gear
+Packing the car
+Unpacking the car
+Loading the car
+Carrying the laundry basket
+Carrying out the trash
+Carrying the shopping
+Fetching the paper|getting the newspaper
+Bringing in the milk
+Answering the door
+Signing for packages
+Opening the post
+Shopping online
+Ordering supplies
+Comparing prices
+Planning the menu
+Writing the grocery list
+Planning birthday parties
+Booking holidays
+Arranging playdates
+Taking the kids to the dentist
+Taking the kids to the doctor
+Getting the kids dressed
+Brushing the kids teeth
+Cutting the kids nails
+Making the kids beds
+Checking the kids backpacks
+Packing gym bags
+Labeling school clothes
+Covering school books
+Helping with reading
+Feeding the toddler
+Tidying the toy room
+Sorting the lego
+Sorting the crayons
+Cleaning crayon off the walls
+Cleaning up spills
+Wiping up spills
+Mopping up spills
+Cleaning up after dinner
+Cleaning up after breakfast
+Washing the breakfast dishes
+Clearing up after the kids
+Picking up clothes off the floor
+Putting shoes away
+Hanging up bags
+Hanging up keys
+Organizing the hall closet
+Organizing the coat closet
+Clearing the shoe rack
+Polishing the boots
+Waterproofing boots
+Cleaning muddy boots
+Washing the wellies
+Cleaning the mud off the floor
+Cleaning the cat flap
+Cleaning the dog flap
+Cleaning the stair gate
+Cleaning the baby gate
+Cleaning the cot
+Cleaning the pram|cleaning the stroller
+Folding the stroller
+Washing the car seat covers
+Hanging pictures on the wall
+Straightening pictures
+Rearranging the bookshelves
+Rotating the rugs
+Folding the throw blankets
+Lighting candles
+Trimming the candle wicks
+Changing the air freshener
+Emptying the pencil sharpener
+Sharpening pencils
+Refilling the stapler
+Changing the light bulbs outside
+# (merged into cleaning the porch light)
+Clearing cobwebs from the porch
+Washing the garage door
+Painting the garage door
+Oiling the garage door
+Sweeping the shed
+Mopping the garage
+Cleaning the workbench
+Insulating the loft
+Lagging the pipes
+Defrosting the pipes
+Clearing snow from the gutters
+Breaking ice on the water trough
+# (merged into clearing the drain)
+Clearing leaves from the drains
+Unblocking the gutter
+Cleaning the downpipes
+Checking the roof
+Checking for leaks
+Fixing the dripping tap
+Fixing the doorbell
+Fixing the cupboard door
+Tightening the handles
+Fixing the drawer
+Fixing the window
+Replacing the light switch
+Replacing the shower head
+Replacing the toilet seat
+Replacing the filters
+Cleaning the extractor filter
+Changing the hoover bag
+Emptying the dustpan
+Washing the mop bucket
+Wringing out the mop
+Washing the cleaning cloths
+Washing the dusters
+Restocking the dishwasher tablets
+Refilling the dishwasher salt
+Refilling the rinse aid
+Refilling the washing powder
+Buying laundry detergent
+Buying bin bags
+Buying lightbulbs
+Buying batteries
+Buying dog food
+Buying cat food
+Buying bread
+Buying eggs
+Going to the butcher
+Going to the market
+Going to the supermarket
+Going to the farmers market
+Going to the bakery
+Going to the recycling center
+Going to the vet
+Going to the pet store
+Going to the garden center
+Collecting the kids
+Driving grandma to appointments
+cleaning the windows inside
+cleaning the window blinds
+cleaning the shutters
+cleaning the curtain rails
+cleaning the light shades
+cleaning the lampshades
+cleaning the picture rails
+cleaning the banister
+cleaning the stair rods
+cleaning the hearth
+cleaning the grate
+cleaning the log burner glass
+cleaning the wood burner
+cleaning the ashes
+cleaning the outdoor grill
+cleaning the patio table
+cleaning the garden chairs
+cleaning the garden furniture
+cleaning the gazebo
+cleaning the shed windows
+cleaning the greenhouse glass
+cleaning the conservatory roof
+cleaning the bird table
+cleaning the drains
+cleaning the gully
+cleaning the wheelie bin
+cleaning the compost heap
+cleaning the sauna
+cleaning the gym equipment
+cleaning the treadmill
+cleaning the exercise bike
+cleaning the yoga mat
+cleaning the fridge freezer
+cleaning the chest freezer
+cleaning the ice maker
+cleaning the water dispenser
+cleaning the gas rings
+cleaning the grill pan
+cleaning the baking trays
+cleaning the roasting tin
+cleaning the frying pan
+cleaning the wok
+cleaning the pressure cooker
+cleaning the instant pot
+cleaning the bread maker
+cleaning the juicer
+cleaning the stand mixer
+cleaning the waffle iron
+cleaning the sandwich maker
+cleaning the deep fryer
+cleaning the toaster oven
+cleaning the milk frother
+cleaning the teapot
+cleaning the thermos
+cleaning the water bottles
+cleaning the lunch boxes
+cleaning the baby bottles
+cleaning the sippy cups
+cleaning the cutlery drawer
+cleaning the utensil holder
+cleaning the dish rack
+cleaning the draining board
+cleaning the sink strainer
+cleaning the garbage disposal
+cleaning the waste disposal
+cleaning the plug hole
+cleaning the overflow
+cleaning the jacuzzi tub
+cleaning the shower tray
+cleaning the shower screen
+cleaning the shower walls
+cleaning the bath panel
+cleaning the toilet bowl
+cleaning the bidet
+cleaning the urinal
+cleaning the bathroom floor
+cleaning the bathroom tiles
+cleaning the soap dish
+cleaning the soap dispenser
+cleaning the toothbrushes
+cleaning the hairbrushes
+cleaning the combs
+cleaning the makeup brushes
+cleaning the bathroom bin
+cleaning the laundry basket
+cleaning the clothes horse
+cleaning the airing cupboard
+cleaning the ironing board
+cleaning the tumble dryer
+cleaning the dryer filter
+cleaning the washer door seal
+cleaning the detergent drawer
+cleaning the vacuum brush
+cleaning the carpet cleaner
+cleaning the steam cleaner
+cleaning the dehumidifier
+cleaning the humidifier
+cleaning the space heater
+cleaning the electric fan
+cleaning the radiator covers
+cleaning the thermostat
+cleaning the smoke detector
+cleaning the doorbell
+cleaning the letterbox
+cleaning the back door
+cleaning the garage floor
+cleaning the driveway
+cleaning the gutters out
+cleaning the roof tiles
+cleaning the chimney pot
+cleaning the windowsills outside
+cleaning the window frames
+cleaning the french doors
+cleaning the cat bowl
+cleaning the dog crate
+cleaning the stable
+cleaning the barn
+cleaning the pig pen
+cleaning the cowshed
+cleaning the aquarium filter
+cleaning the fish bowl
+cleaning the reptile tank
+cleaning the pet bed
+cleaning the pet carrier
+cleaning the kids toys
+cleaning the bath toys
+cleaning the high chair tray
+cleaning the changing mat
+cleaning the pushchair
+cleaning the play mat
+cleaning the sandpit
+cleaning the paddling pool
+cleaning the swing set
+cleaning the slide
+cleaning the playhouse
+cleaning the treehouse
+cleaning the mouse
+cleaning the laptop
+cleaning the monitor
+cleaning the tablet
+cleaning the phone screen
+cleaning the headphones
+cleaning the remote controls
+cleaning the speakers
+cleaning the game controllers
+cleaning the desk
+cleaning the office chair
+cleaning the filing cabinet
+cleaning the dresser
+cleaning the wardrobe doors
+cleaning the headboard
+cleaning the bed frame
+cleaning the mattress protector
+cleaning the pillows
+cleaning the duvet cover
+cleaning the bedside tables
+cleaning the nightstand
+cleaning the vanity
+cleaning the jewelry
+cleaning the shoes
+cleaning the trainers
+cleaning the sneakers
+cleaning the boots
+cleaning the handbags
+cleaning the backpacks
+cleaning the suitcases
+cleaning the umbrella stand
+cleaning the coat rack
+cleaning the hallway floor
+cleaning the landing
+cleaning the loft
+cleaning the cellar
+cleaning the crawl space
+cleaning the summer house
+cleaning the garden path
+cleaning the decking
+cleaning the fence panels
+cleaning the gate
+cleaning the walls outside
+cleaning the brickwork
+cleaning the windows on the car
+cleaning the car dashboard
+cleaning the car floor mats
+cleaning the car boot
+cleaning the trunk
+cleaning the car wheels
+cleaning the alloys
+cleaning the bike chain
+cleaning the strimmer
+cleaning the leaf blower
+cleaning the snow shovel
+cleaning the garden hose
+cleaning the pool filter
+cleaning the pool cover
+cleaning the skimmer basket
+Emptying the kitchen bin
+Emptying the bedroom bins
+Emptying the ashtrays
+Emptying the litter tray
+Emptying the dishwasher filter
+Emptying the washing machine
+Emptying the water tray
+Emptying the dehumidifier tank
+Emptying the rain gauge
+Emptying the pool skimmer
+Changing the bed linen
+Changing the fridge filter
+Changing the cooker hood filter
+Changing the doorbell battery
+Changing the guinea pig bedding
+Changing the rabbit bedding
+Changing the bird cage liner
+Changing the fish tank water
+Changing the dog's water
+Topping up the bird feeder
+Topping up the pond
+Topping up the pool chemicals
+Testing the pool water
+Brushing the pool walls
+Shocking the pool
+Backwashing the pool filter
+Checking the pond pump
+Netting the pond
+Feeding the pond fish
+Feeding the koi
+Feeding the goldfish
+Feeding the guinea pigs
+Feeding the calves
+Feeding the lambs
+Feeding the budgie
+Feeding the ferret
+Feeding the gerbils
+Feeding the turtle
+Feeding the frogs
+Feeding the stick insects
+Milking the goats
+Mucking out the horses
+Mucking out the pigs
+Bathing the cat
+Drying the dog
+Exercising the dog
+Exercising the horse
+Lunging the horse
+Riding out the horse
+Cleaning the tack
+Oiling the saddle
+Rugging up the horses
+Checking the fences
+Creosoting the fence
+Fixing the shed roof
+Felting the shed roof
+Painting the windows
+Painting the skirting boards
+Painting the ceiling
+Painting the bedroom
+Painting the kitchen
+Painting the bathroom
+Painting the hallway
+Painting the railings
+Painting the gate
+Painting the porch
+Sealing the deck
+Treating the decking
+Sealing the driveway
+Weeding between the paving
+Weeding the lawn
+Weeding the gravel
+Weeding the vegetable garden
+Weeding the borders
+Hoeing the vegetable patch
+Hoeing the beds
+Digging over the beds
+Making compost
+Spreading manure
+Spreading grass seed
+Sowing grass seed
+Planting seedlings
+Planting potatoes
+Planting tomatoes
+Potting plants
+Dividing plants
+Deadheading the roses
+Clipping the hedge
+Trimming the bushes
+Trimming the lawn edges
+Strimming the edges
+Raking the moss
+Collecting the grass clippings
+Emptying the grass box
+Sweeping the drive
+Sweeping the kitchen floor
+Sweeping the hallway
+Sweeping up leaves
+Sweeping up crumbs
+Sweeping up glass
+Clearing the table after dinner
+Clearing away the dishes
+Putting the plates away
+Putting away the cutlery
+Doing the hoovering
+Doing the food shopping
+Doing the weekly shop
+Doing the cooking
+Doing the gardening
+Doing the yard
+Doing the recycling
+Doing the bins
+Doing the paperwork
+Doing the filing
+Shredding documents
+Shredding old papers
+Shredding junk mail
+Opening the mail
+Wrapping gifts
+Buying birthday presents
+Writing letters
+Boiling the kettle
+Filling the kettle
+Setting out breakfast
+Setting the dinner table
+Serving the food
+Dishing up dinner
+Carving the roast
+Peeling the vegetables
+Slicing bread
+Baking cakes
+Making pasta
+Making the kids dinner
+Throwing out leftovers
+Throwing away expired food
+Tidying the kitchen
+Tidying the bedroom
+Tidying the bathroom
+Tidying the garage
+Tidying the garden
+Tidying the desk
+Tidying the hallway
+Tidying the drawers
+Tidying away toys
+Tidying the bookcase
+Folding the towels
+Folding the sheets
+Putting away clean clothes
+Ironing the bedding
+Ironing the curtains
+Starching shirts
+Repairing clothes
+Shortening trousers
+Taking up hems
+Polishing the shoes
+Washing trainers
+Hand washing
+Soaking stains
+Washing the whites
+Washing the darks
+Washing the colors
+Washing the blankets
+Washing the net curtains
+Washing the dog's bed
+Washing the cat bed
+Washing the pet blankets
+Washing the van
+Washing the motorbike
+Washing the caravan
+Washing the paintwork
+Washing the patio
+Washing the decking
+Washing the pots
+Washing the pans
+Washing the cups
+Washing the glasses
+Washing the cutlery
+Washing the baby bottles
+Sterilising the baby bottles
+Washing the lunchboxes
+Washing water bottles
+Cleaning the flat
+Cleaning the apartment
+Cleaning the kids rooms
+Cleaning the floors
+Cleaning the range
+Cleaning the extractor hood
+Cleaning the worktops
+Cleaning the chairs
+Cleaning the couch
+Cleaning the lamps
+Cleaning the light bulbs
+Cleaning the switches
+Cleaning the sockets
+Cleaning the plugs
+Cleaning the wires
+Cleaning the cables
+Cleaning the fridge door
+Cleaning the fridge seals
+Cleaning the oven racks
+Cleaning the oven hob
+Cleaning the pans
+Cleaning the silverware
+Cleaning the brass
+Cleaning the copper pans
+Cleaning the jewellery
+Cleaning the glasses
+Cleaning the spectacles
+Cleaning the contact lens case
+Cleaning out the gutters
+Cleaning out the shed
+Cleaning out the garage
+Cleaning out the attic
+Cleaning out the basement
+Cleaning out the drawers
+Cleaning out the chicken coop
+Cleaning out the rabbit hutch
+Cleaning out the hamster cage
+Cleaning out the bird cage
+Cleaning out the fish tank
+Cleaning out the litter box
+Cleaning out the stables
+Cleaning out the barn
+Clearing out the loft
+Clearing out the shed
+Clearing out the cellar
+Clearing out the spare room
+Clearing out the wardrobe
+Clearing out the cupboard under the stairs
+Clearing out the kitchen cupboards
+Clearing out the junk room
+Clearing out the gutters
+Clearing the drive
+Clearing the walkway
+Clearing the steps
+Clearing the snow
+Clearing the ice
+Gritting the drive
+Putting the car away
+Fueling the car
+Putting petrol in the car
+Topping up the screenwash
+Pumping up the tyres
+Changing the tyres
+Getting the car fixed
+Taking the car to the garage
+Booking the car service
+Renewing the car tax
+Paying the car insurance
+Paying the internet bill
+Paying the tv bill
+Paying the insurance
+Paying the school fees
+Checking the bank account
+Doing the tax return
+Organizing documents
+Organizing the paperwork
+Organizing the filing cabinet
+Organizing the kitchen
+Organizing the drawers
+Organizing the wardrobe
+Organizing the bedroom
+Organizing the toys
+Organizing the playroom
+Organizing the basement
+Organizing the cleaning cupboard
+Organizing the fridge shelves
+Organizing the tupperware
+Organizing the bathroom
+Organizing the makeup
+Organizing the cables
+Organizing the garden shed
+Organizing the car
+Organizing the backpack
+Moving the furniture
+Moving the sofa
+Carrying boxes
+Putting the trash out
+Putting out the recycling
+Bringing the trash cans in
+Rinsing out the bins
+Sorting the rubbish
+Sorting the clothes
+Sorting the toys
+Sorting the books
+Sorting the mail
+Sorting the cutlery
+Sorting the screws
+Sorting the photos
+Recycling bottles
+Recycling cans
+Recycling cardboard
+Recycling paper
+Recycling plastic
+Composting food scraps
+Taking the compost out
+Taking the recycling out
+Taking the glass out
+Taking the cardboard out
+Taking the old stuff to the dump
+Going to the recycling centre
+Dropping off the dry cleaning
+Picking up the prescriptions
+Picking up the parcel
+Collecting a parcel
+Returning parcels
+Returning a parcel
+Dropping off the kids
+Taking the kids to the park
+Taking the kids to swimming
+Taking the kids to football
+Taking the kids to ballet
+Walking the kids to school
+Minding the baby
+Rocking the baby
+Dressing the baby
+Changing the nappy
+Washing nappies
+Folding nappies
+Making up bottles
+Preparing baby food
+Pureeing baby food
+Feeding the kids
+Cooking for the kids
+Getting the kids up
+Getting the kids to bed
+Supervising homework
+Helping with the homework
+Reading to the kids
+Teaching the kids
+Ironing the school uniform
+Washing PE kit
+Looking after the pets
+Looking after the garden
+Looking after the house
+House sitting
+Pet sitting
+Dog sitting
+Cat sitting
+Plant sitting
+Watering the yard
+Watering the grass
+Watering the trees
+Watering the hedges
+Watering the pots
+Watering the tomatoes
+Watering the seedlings
+Watering the greenhouse
+Watering the herbs
+Watering the indoor plants
+Watering the cactus
+Turning on the sprinklers
+Fixing the sprinkler
+Draining the pipes
+Unblocking the toilet
+Unclogging the shower
+Clearing the plughole
+Removing hair from the drain
+Fixing the leak
+Fixing a leak
+Fixing the shower
+Fixing the boiler
+Fixing the heater
+Fixing the light
+Fixing the door
+Fixing the cabinet
+Fixing the chair
+Fixing the table
+Fixing the bed
+Fixing the window lock
+Fixing the lock
+Fixing the roof gutter
+Fixing the guttering
+Fixing the plumbing
+Fixing the wiring
+Fixing the washing machine
+Fixing the dishwasher
+Fixing the vacuum
+Fixing the bike
+Oiling squeaky doors
+Greasing the hinges
+Hammering nails
+Drilling holes
+Hanging a mirror
+Hanging the washing line
+Putting up a washing line
+Putting up wallpaper
+Stripping wallpaper
+Sanding the floors
+Varnishing the floors
+Scrubbing the bath
+Scrubbing the oven
+Scrubbing the pans
+Scrubbing the dishes
+Scrubbing the steps
+Scrubbing the kitchen floor
+Scrubbing the walls
+Scrubbing the windows
+Scrubbing the driveway
+Scrubbing the bins
+Scrubbing the barbecue grill
+Bleaching the sink
+Bleaching the bathroom
+Bleaching the grout
+Disinfecting the kitchen
+Disinfecting the bathroom
+Disinfecting the counters
+Disinfecting the doorknobs
+Sanitizing the kitchen
+Sanitizing the bathroom
+Sanitizing the toys
+Fumigating
+Getting rid of mice
+Getting rid of wasps
+Removing a wasps nest
+Catching spiders
+Swatting mosquitoes
+Flea treating the pets
+Worming the dog
+Worming the cat
+De-fleaing the cat
+Giving the cat a bath
+Trimming the dog's fur
+Clipping the cat's claws
+Cutting the dog's hair
+Brushing the dog's teeth
+Cleaning the dog's ears
+Cleaning the fish tank glass
+Scrubbing the fish tank
+Changing the aquarium water
+Testing the aquarium water
+Cleaning the pond filter
+Cleaning the bird feeders
+Putting out bird seed
+Putting out the cat food
+Refilling the cat food
+Refilling the water bowls
+Filling the dog bowl
+Filling the cat bowl
+Scooping the yard
 
 [drop]
 

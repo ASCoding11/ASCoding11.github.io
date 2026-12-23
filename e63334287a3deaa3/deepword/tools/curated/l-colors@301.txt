@@ -92,6 +92,162 @@ verdigris
 carolina blue
 
 [add]
+Navy blue
+Teal blue
+Turquoise blue
+Turquoise green
+Aqua green
+Cyan blue
+Lime green
+Olive green
+Mint green
+Emerald green
+Jade green
+Sapphire blue
+Cobalt blue
+Azure blue
+Cerulean blue
+Indigo blue
+Moss green
+Sage green
+Denim blue
+Bright teal
+Fluorescent green
+Acid green
+Electric green
+Electric teal
+Brunswick green
+Lincoln green
+Hooker's green|hookers green
+Terre verte
+Cobalt green
+Scheele's green|scheeles green
+Prussian green
+Bluebird
+Blue jay
+Kingfisher blue
+Blue lagoon
+Lagoon
+Tropical blue
+Tropical green
+Ice
+Horizon blue
+Twilight blue
+Bluebonnet
+Delphinium blue
+Gentian blue
+Forget me not blue
+Hydrangea blue
+Granny Smith green
+Key lime
+Khaki green
+Snooker green|pool table green
+Money green
+Mint julep
+Absinthe green
+Green tea
+Coke bottle green
+Tourmaline green
+Peridot
+Tsavorite
+Chrysoprase
+Amazonite
+Aventurine
+Moldavite
+Variscite
+Larimar
+Blue topaz
+Blue zircon
+Tanzanite
+Iolite
+Sodalite
+Azurite
+Celestite
+Kyanite
+Blue agate
+Indicolite
+Paraiba
+Ultramarine blue
+French ultramarine
+Indanthrone blue
+Berlin blue
+Bremen blue
+Woad
+Woad blue
+Eton blue
+Ucla blue
+Smurf blue
+Shrek green
+Hulk green
+Grinch green
+Alien green
+Traffic light green
+Blue black
+Green grey|green gray
+Grey green|gray green
+Grey blue|gray blue
+Misty blue
+Christmas green
+Holly green
+Verdant
+Viridescent
+Glaucous green
+Statue of Liberty green
+Blue raspberry
+Blue curacao
+Blue ink
+Blueprint blue
+Cyanotype blue
+Imperial blue
+Greek blue
+Santorini blue
+Chefchaouen blue
+Jodhpur blue
+Un blue|united nations blue
+Islamic green
+St Patrick's blue|st patricks blue
+Ocean green
+Pool blue
+Swimming pool blue
+Algae green
+Swamp green
+Lettuce green
+Cucumber green
+Broccoli green
+Spinach green
+Kale green
+Pickle green
+Jalapeno green
+Melon green
+Grape green
+Jade stone
+Cookie Monster blue
+Stitch blue
+Genie blue
+Ultramarine green
+Paris blue
+Chinese blue
+Antwerp blue
+Navy seal
+Oxford
+Cambridge
+Bamboo green
+Rainforest green
+Fir green
+Cypress green
+Mint leaf
+Herb green
+Pastel teal
+Pastel mint
+Pastel turquoise
+Dusty blue
+Dusty green
+Muted green
+Muted blue
+Royal green
+Turquoise teal
+Lime yellow
+Chartreuse yellow
 # Every blue and green on the list that the filter's short list of names leaves out.
 Light blue
 Light green
@@ -252,5 +408,947 @@ Picton blue
 Blue sapphire
 Dark teal
 Light teal
+Air superiority blue
+Argentinian blue|argentina blue
+Berkeley blue
+Bice blue|blue bice
+Green bice
+Bright navy blue
+Brandeis blue
+Bdazzled blue
+Byzantine blue
+Celtic blue
+Ceil
+Cerulean frost
+Cyan azure
+Dark cornflower blue
+Dark cerulean
+Dark imperial blue
+Dark midnight blue
+Dark powder blue
+Dark sky blue
+Duck blue
+Electric ultramarine
+Fluorescent blue
+French sky blue
+Han blue
+Honolulu blue
+Iceberg|iceberg blue
+Independence
+Indigo dye
+Jordy blue
+Light cornflower blue
+Little boy blue
+Maximum blue
+Medium persian blue
+Moonstone blue
+Non photo blue
+Ocean boat blue
+Palatinate blue
+Pale cerulean
+Pale cornflower blue
+Penn blue
+Polynesian blue
+Queen blue
+Resolution blue
+Rich electric blue
+Royal azure
+Ruddy blue
+Shadow blue
+Silver lake blue
+Spanish blue
+Star command blue
+Steel teal
+True blue
+Tufts blue
+Turkish blue
+Twitter blue
+Facebook blue
+UA blue
+Vivid sky blue
+Vista blue
+Violet blue
+Aero|aero blue
+Azure mist
+Blue yonder
+Copenhagen blue
+Dark electric blue
+Lake blue
+Marian blue
+Maximum blue green
+Midnight green|eagle green
+Morning blue
+Nile blue
+Pigeon blue
+Porcelain blue
+Riviera blue
+Sailor blue
+Storm blue
+Windsor blue|winsor blue
+Winsor green
+Winter blue
+Zenith blue
+Grabber blue
+Petty blue
+Gulf blue
+Miami blue
+World rally blue
+Laguna seca blue
+Estoril blue
+Yas marina blue
+Mexico blue
+Voodoo blue
+Le mans blue
+Nogaro blue
+Sepang blue
+Bayside blue
+B5 blue
+Sublime green
+Sassy grass green
+Isle of man green
+Java green
+Krypton green
+Synergy green
+Viper green
+Signal green
+Highland green
+Rallye green
+Fathom green
+Goodwood green
+Android green
+Bangladesh green
+Bright mint
+Castleton green
+Caribbean green
+Celadon blue
+Chlorophyll green
+Crocodile green
+Dark jungle green
+Dark moss green
+Dark pastel green
+Dark spring green
+Deep jungle green
+Dollar bill green|dollar bill
+French lime
+Go green
+Green cyan
+Guppie green
+India green
+Kombu green
+Light moss green
+Limerick
+Magic mint
+May green
+Medium jungle green
+Mughal green
+MSU green
+Napier green
+North texas green
+Office green
+Olivine
+Pakistan green
+Rifle green
+Russian green
+Sacramento state green
+Sheen green
+Slimy green
+Spanish green
+Spanish viridian
+Generic viridian
+Turtle green
+UP forest green
+Vivid malachite
+Zomp
+Skobeloff
+Verdun green
+Admiral blue
+Colonial blue
+Williamsburg blue
+Copen blue
+Country blue
+Hyacinth blue
+Iris blue
+Lobelia blue
+Larkspur blue
+Morning glory blue
+Chicory blue
+Speedwell blue
+Harebell blue
+Plumbago blue
+Borage blue
+Agapanthus blue
+Himalayan poppy blue
+Lupine blue
+Topaz blue
+Zircon blue
+Tanzanite blue
+Peridot green
+Beryl green
+Serpentine green
+Jadeite green|jadeite
+Nephrite green|nephrite
+Zucchini green
+Cabbage green
+Leek green
+Parsley green
+Thyme green
+Rosemary green
+Dill green
+Seaweed green|seaweed
+Guacamole green|guacamole
+Pesto green|pesto
+Green olive
+Green bean
+Lime sherbet
+Mint chocolate chip|mint chip
+Bubblegum blue
+Cotton candy blue
+Pandan green
+Edamame green
+Okra green
+Green pepper
+Chive green
+Watercress green
+Creme de menthe
+Mojito green
+Palm green
+Cedar green
+Balsam green
+Hemlock green
+Willow green|willow
+Aspen green
+Olive leaf
+Mistletoe green
+Meadow green
+Prairie green
+Pasture green
+Garden green
+Woodland green
+Conifer green
+Pine needle green|pine needle
+Succulent green
+Aloe green|aloe
+Agave green
+Lichen green|lichen
+Kelp green
+Seagrass green|seagrass
+Reed green
+Sprout green
+Lily pad green
+Pond green
+Sea glass green|sea glass
+Tree frog green
+Gecko green
+Iguana green
+Chameleon green
+Alligator green
+Dragon green
+Parakeet green
+Mallard green
+Hummingbird green
+Grasshopper green|grasshopper
+Caterpillar green
+Beetle green
+Dragonfly blue
+Indigo bunting blue
+Morpho blue
+Combat green
+Commando green
+Ranger green
+Foliage green
+Police blue
+Postal blue
+Scrub green|scrubs green
+Scrubs blue
+Surgical green
+Hospital green
+Jeans blue|blue jeans
+Chambray blue|chambray
+Ballpoint blue|biro blue
+Adriatic blue
+Baltic blue
+Atlantic blue
+Bahama blue
+Bermuda blue
+Cayman blue
+Maldives blue
+Tahitian blue|tahiti blue
+Bora bora blue
+Fiji blue
+Hawaiian blue
+Malibu blue
+Monaco blue
+Amalfi blue
+Venetian blue
+Mykonos blue
+Moroccan blue
+Danube blue
+Kentucky blue
+Celtics green
+Chelsea blue
+Azzurri blue|azzurro
+Flag blue
+Old glory blue
+Union blue
+Dresden blue
+Swedish blue
+Tekhelet
+Chromium oxide green|oxide green
+Permanent green
+Phthalo turquoise
+Blue verditer|verditer blue
+Green verditer
+Egyptian green
+Copper green
+Patina green|patina
+Schweinfurt green
+Vienna green
+Guignets green
+Rinmans green
+Green gold
+Green umber
+Process cyan
+Process blue
+Reflex blue
+Aqua sky
+Blue turquoise
+Blue iris
+Very peri
+Middle blue
+Middle green
+Middle blue green
+Maximum green
+Polished pine
+Wintergreen dream|wintergreen
+Shiny shamrock
+Illuminating emerald
+Metallic seaweed
+Aqua pearl
+Caribbean green pearl
+Key lime pearl
+Ocean blue pearl
+Ocean green pearl
+Turquoise pearl
+Sea serpent
+Green lizard
+Blue bolt
+Absolute zero
+Amazon green|amazon
+Ao
+Arctic lime
+Battery charged blue
+Beau blue
+Charleston green
+Cosmic cobalt
+English green
+Green sheen
+Italian sky blue
+Japanese indigo
+June bud
+Keppel
+Ming
+Misty moss
+Nyanza
+Pale spring bud
+Pewter blue
+Pine tree
+Rackley
+Spanish sky blue
+Spiro disco ball
+Xanadu
+Liberty
+Light periwinkle
+Purple navy
+Bubbles
+Mindaro
+Volt|volt green
+Tennis green
+Billiard green|pool table green
+Chalkboard green|blackboard green
+Astroturf green
+Golf green
+Augusta green|masters green
+Wimbledon green
+Starbucks green
+Spotify green
+Xbox green
+Playstation blue
+IBM blue|big blue
+Ford blue
+Tiffany green
+Cadillac green
+Surf green
+Surf blue
+Lake placid blue
+Daphne blue
+Sherwood green
+Pelham blue
+Ocean turquoise
+Mermaid green
+Mermaid blue
+Zombie green
+Yoda green
+Luigi green
+Avatar blue
+Tardis blue
+Mountain dew green
+Antifreeze green
+Radioactive green
+Toxic green
+Highlighter blue
+Matrix green
+Terminal green
+Hyperlink blue|link blue
+Ice green
+Glacier green
+Frosted mint
+Mint frost
+Sea mist
+Sea spray
+Ocean mist
+Ocean teal
+Deep ocean blue|deep ocean
+Deep sea blue
+Abyss blue
+Atlantis blue
+Reef blue
+Harbor blue|harbour blue
+Nautical blue
+Bay blue
+Fjord blue
+Spa blue
+Dusk blue
+Dawn blue
+Night blue
+Evening blue
+Moonlight blue
+Heavenly blue
+Powder green
+Baby green
+Loden green|loden
+Alpine green
+Duck green
+Budgie green
+Budgie blue
+Macaw blue
+Macaw green
+Quetzal green
+Luna moth green
+Scarab green
+Spirulina green|spirulina
+Wheatgrass green|wheatgrass
+Green tomato
+Tomatillo green
+Green chili|green chile
+Lima bean green
+Greengage
+Gooseberry green
+Green banana
+Mint ice cream
+Peppermint green
+Lemongrass green|lemongrass
+Fennel green
+Bay leaf green|bay leaf
+Hemp green
+Rice paddy green
+Monstera green
+Hedge green
+Boxwood green
+Yew green
+Cypress
+Blue spruce
+Fir
+Linden green
+Ginkgo green
+Everglade green
+Marsh green
+Watercress
+Sedge green
+Turf green
+Fairway green
+Putting green
+Bowling green
+Village green
+Tractor green
+PRU blue
+Faded denim
+Dark denim
+Light denim
+Aizome|aizome blue
+Ai iro
+Asagi|asagi iro
+Hanada|hanada iro
+Kon|kon iro
+Ruri|ruri iro
+Gunjo|gunjo iro
+Mizu iro|mizuiro
+Sora iro|sorairo
+Midori
+Moegi|moegi iro
+Wakakusa|wakakusa iro
+Wakatake|wakatake iro
+Tokiwa|tokiwa iro
+Matsuba|matsuba iro
+Byakuroku
+Rokusho
+Seiji|seiji iro
+Aotake|aotake iro
+Tetsu kon
+Nando|nando iro
+Kachi iro|kachi
+Hiwa|hiwa iro
+Uguisu|uguisu iro
+Hisoku
+Kamenozoki
+Shinbashi|shinbashi iro
+Chitose midori
+Verdigris green
+Tiffany box blue
+Jasperware blue
+Willow pattern blue
+Blue and white china blue
+Ming blue
+Qinghua blue
+Iznik blue
+Iznik turquoise
+Talavera blue
+Azulejo blue
+Delftware blue
+Chinoiserie blue
+Madonna blue|virgin mary blue
+Nattier blue
+Light aqua
+Light mint
+Light olive
+Light lime
+Light sage
+Light navy
+Light emerald
+Light indigo
+Light cobalt
+Light jade
+Light azure
+Dark aqua
+Dark mint
+Dark lime
+Dark sage
+Dark emerald
+Dark indigo
+Dark cobalt
+Dark jade
+Dark azure
+Pale teal
+Pale aqua
+Pale cyan
+Pale mint
+Pale olive
+Pale lime
+Pale sage
+Pale navy
+Pale emerald
+Pale indigo
+Pale cobalt
+Pale jade
+Pale azure
+Deep turquoise
+Deep aqua
+Deep cyan
+Deep mint
+Deep olive
+Deep lime
+Deep sage
+Deep navy
+Deep emerald
+Deep indigo
+Deep cobalt
+Deep jade
+Deep azure
+Bright turquoise
+Bright aqua
+Bright cyan
+Bright olive
+Bright sage
+Bright navy
+Bright emerald
+Bright indigo
+Bright cobalt
+Bright jade
+Bright azure
+Pastel aqua
+Pastel cyan
+Pastel olive
+Pastel lime
+Pastel sage
+Pastel jade
+Pastel azure
+Neon teal
+Neon turquoise
+Neon aqua
+Neon cyan
+Neon mint
+Dusty teal
+Dusty turquoise
+Dusty aqua
+Dusty cyan
+Dusty mint
+Dusty olive
+Dusty lime
+Dusty sage
+Dusty navy
+Dusty emerald
+Dusty indigo
+Dusty cobalt
+Dusty jade
+Dusty azure
+Muted teal
+Muted turquoise
+Muted aqua
+Muted cyan
+Muted mint
+Muted olive
+Muted lime
+Muted sage
+Muted navy
+Muted emerald
+Muted indigo
+Muted cobalt
+Muted jade
+Muted azure
+Soft teal
+Soft turquoise
+Soft aqua
+Soft cyan
+Soft mint
+Soft olive
+Soft lime
+Soft sage
+Soft navy
+Soft emerald
+Soft indigo
+Soft cobalt
+Soft jade
+Soft azure
+Vivid green
+Vivid teal
+Vivid turquoise
+Vivid aqua
+Vivid cyan
+Vivid mint
+Vivid olive
+Vivid lime
+Vivid sage
+Vivid navy
+Vivid emerald
+Vivid indigo
+Vivid cobalt
+Vivid jade
+Vivid azure
+electric indigo
+diamond blue
+Aquarius
+Atoll
+Bachelor button
+Baja blue
+Ballad blue
+Bijou blue
+Blithe
+Blue atoll
+Blue aster
+Blue blizzard
+Blue coral
+Blue danube
+Blue depths
+Blue fog
+Blue glow
+Blue grotto
+Blue haze
+Blue heaven
+Blue heron
+Blue horizon
+Blue indigo
+Blue jewel
+Blue mirage
+Blue mist
+Blue moon
+Blue nights
+Blue radiance
+Blue ribbon
+Blue shadow
+Blue stone
+Blue surf
+Blue tint
+Blue wing teal
+Bonnie blue
+Brilliant blue
+Brittany blue
+Campanula
+Caneel bay
+Capri breeze
+Captains blue
+Cashmere blue
+Cendre blue
+Citadel blue
+Clear sky
+Clearwater
+Cloisonne
+Coronet blue
+Crystal blue
+Dazzling blue
+Deep dive
+Deep water
+Della robbia blue
+Directoire blue
+Diva blue
+Dream blue
+Dress blues
+Dutch blue
+Estate blue
+Ethereal blue
+Faience
+Forever blue
+Gibraltar sea
+Glacier lake
+Granada sky
+Hawaiian ocean
+Hawaiian surf
+Heritage blue
+Hydro
+Ibiza blue
+Illusion blue
+Indian teal
+Insignia blue
+Island paradise
+Kashmir blue
+Legion blue
+Lichen blue
+Limoges
+Lyons blue
+Majolica blue
+Marlin
+Maritime blue
+Mazarine blue
+Medieval blue
+Methyl blue
+Mood indigo
+Moonlit ocean
+Mosaic blue
+Navy blazer
+Navy peony
+Nebulas blue
+Niagara
+Night sky
+Nightshadow blue
+Norse blue
+Ocean depths
+Olympian blue
+Orion blue
+Palace blue
+Parisian blue
+Parisian night
+Patriot blue
+Peacoat
+Placid blue
+Plein air
+Poseidon
+Princess blue
+Provence
+Provincial blue
+Quiet harbor
+Real teal
+Regatta
+Riverside
+Saxony blue
+Scuba blue
+Sea of belize
+Seaport
+Skydiver
+Skyway
+Snorkel blue
+Sodalite blue
+Stellar
+Strong blue
+Surf the web
+Tapestry
+Tradewinds
+True navy
+Turkish sea
+Turkish tile
+Vallarta blue
+Victoria blue
+Vintage indigo
+Wing teal
+Zen blue
+Alhambra
+Aloe wash
+Apple mint
+Aqua foam
+Aqua haze
+Arcadia
+Arcadian green
+Atlantis
+Bayberry
+Beach glass
+Bermuda
+Biscay green
+Bistro green
+Blarney
+Bosphorus
+Botanical garden
+Bright chartreuse
+Bronze green
+Brook green
+Burnt olive
+Calla green
+Calliste green
+Capulet olive
+Ceramic
+Cilantro
+Classic green
+Comfrey
+Cress green
+Daiquiri green
+Dark citron
+Dark ivy
+Deep lake
+Deep peacock blue
+Dusty jade green
+Eden
+Elm
+Epsom
+Feldspar
+Fluorite green
+Forest biome
+Formal garden
+Four leaf clover
+Frosty green
+Frosty spruce
+Galapagos green
+Garden topiary
+Grayed jade
+Green ash
+Green eyes
+Green flash
+Green gables
+Green glow
+Green haze
+Green jacket
+Green oasis
+Green spruce
+Green tint
+Greenbriar
+Greener pastures
+Greenlake
+Gumdrop green
+Herbal garden
+Island green
+Jade cream
+Jade lime
+Jolly green
+June bug
+Kashmir green
+Katydid
+Laurel wreath
+Leprechaun
+Lily green
+Lily pad
+Lima bean
+Loden frost
+Lucite green
+Lush meadow
+Margarita
+Marine green
+Meadow
+Meadow mist
+Mineral green
+Ming green
+Misty jade
+Mosstone
+Mountain view
+Mulled basil
+North sea
+Oasis
+Oil green
+Olivenite
+Online lime
+Opaline green
+Paradise green
+Parasailing
+Pea pod
+Pepper green
+Piquant green
+Pine grove
+Poison green
+Ponderosa pine
+Posy green
+Reseda
+Sea moss
+Sea pine
+Seacrest
+Shady glade
+Shale green
+Sharp green
+Silt green
+Simply green
+Smoke green
+Smoke pine
+Spectra green
+Spring bouquet
+Stone green
+Summer green
+Sylvan green
+Tendril
+Tidal foam
+Tidepool
+Treetop
+Trekking green
+Twist of lime
+Verdant green
+Vetiver
+Vibrant green
+Viridis
+Waterfall
+Willow bough
+Winter moss
+Woodbine
+Zephyr green
+Aquatic
+Lagoon blue
+French navy
+Midnight navy
+Royal navy
+Aqua mint
+Oxidised copper|oxidized copper
+Peacock feather
+Mallard blue
+Celestial blue
+Cosmic blue
+Space blue
+Starry night blue
+Glacial blue
+Icy mint
+Polar blue
+Winter green
+Spring meadow
+Fresh green
+Fresh mint
+Cut grass
+Irish moss
+Sea breeze
+Ocean breeze
+Ocean wave
+Deep sea
+Abyss
+Blue hour
+Midnight teal
+Swimming pool
+Poolside
+Mermaid tail
+Northern lights green
+Aurora green
+Lucky green
+Icy teal
+Icy aqua
+Glacial green
+Starry night
 
 [drop]

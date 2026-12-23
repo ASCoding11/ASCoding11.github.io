@@ -25,9 +25,11 @@
 <link rel="manifest" href="/manifest.webmanifest"> <!-- installable as an app (see install.js) -->
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened pages and games for no-internet play (see README) -->
 <meta name="theme-color" content="#08090B">
-<link rel="icon" href="/icons/app.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="ASCoding"> <!-- name under the icon on iPhone and iPad -->
+<meta name="application-name" content="ASCoding">
 </head>
 <body>
 <div class="wrap">
@@ -47,7 +49,7 @@
     <div class="stack">
     <article class="project">
       <a class="shot" href="../daedalus/" aria-label="Open Project Daedalus">
-        <img src="../daedalus/preview.jpg" alt="Blueprint drawing of a compact game controller seen from the front: one stick on the left, four round buttons in a diamond on the right, Select, Start and Home in the middle, and two shoulder buttons each side of a USB-C socket on the top edge." width="1920" height="1200" loading="lazy">
+        <img src="../daedalus/preview.jpg" srcset="../daedalus/preview-1920.webp" alt="Blueprint drawing of a compact game controller seen from the front: one stick on the left, four round buttons in a diamond on the right, Select, Start and Home in the middle, and two shoulder buttons each side of a USB-C socket on the top edge." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Project Daedalus</h3>
@@ -68,14 +70,14 @@
         <p class="note">Works on phones and computers. A design that has not been built yet; the plan starts with a prototype.</p>
       </div>
     </article>
-    <div class="how" aria-label="How the wheels become rotors">
-      <div class="step"><span class="n">01</span><h4>Drive</h4><p>Blades lock edge-on as wheel spokes and petal covers close over them; the hub motors drive the wheels.</p></div>
-      <div class="step"><span class="n">02</span><h4>Convert</h4><p>Legs lift the car, the petals open, and each wheel swings 90° up and out on its hinge.</p></div>
-      <div class="step"><span class="n">03</span><h4>Fly</h4><p>The rotors spin up and the car lifts off, then tilts its rotors forward to cruise.</p></div>
+    <div class="how" aria-label="How the controller gets built">
+      <div class="step"><span class="n">01</span><h4>Breadboard</h4><p>Wire a development board, a stick and a few buttons for about $50, and get it working as a gamepad.</p></div>
+      <div class="step"><span class="n">02</span><h4>Prototype</h4><p>Print the case, order five circuit boards with two assembled, and use those two every day for a few weeks.</p></div>
+      <div class="step"><span class="n">03</span><h4>Build the batch</h4><p>Fix what broke, then order boards for 30. Each one needs a single part soldered and about 25 minutes by hand.</p></div>
     </div>
     <article class="project">
       <a class="shot" href="https://ascoding11.github.io/Joukowsky-Dynamics/" aria-label="Open Joukowsky Dynamics">
-        <img src="../joukowsky-dynamics/preview.jpg" alt="Holographic blueprint of the Joukowsky Dynamics car mid-conversion: its four wheels have swung up and outward on their hinges, with petal covers open around each ducted rotor." width="1920" height="1200" loading="lazy">
+        <img src="../joukowsky-dynamics/preview.jpg" srcset="../joukowsky-dynamics/preview-1920.webp" alt="Holographic blueprint of the Joukowsky Dynamics car mid-conversion: its four wheels have swung up and outward on their hinges, with petal covers open around each ducted rotor." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Joukowsky Dynamics</h3>
@@ -105,7 +107,7 @@
     </div>
     <article class="project">
       <a class="shot" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/" aria-label="Open Tideline">
-        <img src="../tideline/preview.jpg" style="object-position:52% 50%" alt="Holographic view of the Tideline satellite in orbit, its radar beam reaching down to a port on the globe where detected ships are ringed in amber." width="1920" height="1200" loading="lazy">
+        <img src="../tideline/preview.jpg" srcset="../tideline/preview-1920.webp" style="object-position:52% 50%" alt="Holographic view of the Tideline satellite in orbit, its radar beam reaching down to a port on the globe where detected ships are ringed in amber." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Tideline</h3>
@@ -129,7 +131,7 @@
     </article>
     <article class="project">
       <a class="shot" href="../harvest-steps/" aria-label="Open Harvest Steps">
-        <img src="../harvest-steps/preview.jpg" style="object-position:58% 50%" alt="Holographic view of the Harvest Mat floor tile with a footprint pressing its plate down; four small generators at the corners glow amber as they fire." width="1920" height="1200" loading="lazy">
+        <img src="../harvest-steps/preview.jpg" srcset="../harvest-steps/preview-1920.webp" style="object-position:58% 50%" alt="Holographic view of the Harvest Mat floor tile with a footprint pressing its plate down; four small generators at the corners glow amber as they fire." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Harvest Steps</h3>
@@ -153,7 +155,7 @@
     </article>
     <article class="project">
       <a class="shot" href="https://ascoding11.github.io/applied-robotics/" aria-label="Open Applied Robotics Workbench">
-        <img src="../applied-robotics/preview.jpg" style="object-position:50% 62%" alt="Drawing sheet for the rover's power tree: a 2S LiPo battery feeds a fuse and switch, then a 7.4 V motor rail and a buck converter that makes the 5 V logic rail." width="1920" height="1200" loading="lazy">
+        <img src="../applied-robotics/preview.jpg" srcset="../applied-robotics/preview-1920.webp" style="object-position:50% 62%" alt="Drawing sheet for the rover's power tree: a 2S LiPo battery feeds a fuse and switch, then a 7.4 V motor rail and a buck converter that makes the 5 V logic rail." width="1920" height="1200" loading="lazy">
       </a>
       <div class="body">
         <h3>Applied Robotics Workbench</h3>
@@ -177,7 +179,7 @@
     </div>
   </section>
 
-  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
+  <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 </div>
 <script src="/analytics/tracker.js" data-site="engineering" defer></script>
 <script src="/account/account.js" defer></script>

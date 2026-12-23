@@ -226,6 +226,278 @@ Planula
 Ephyra
 Pluteus
 Bipinnaria
+poussin
+kitling
+teg
+gimmer
+theave
+ewe lamb
+tup lamb
+wether lamb
+porker
+farrow
+grilse
+peal
+finnock
+instar
+brocket
+knobber
+spitter
+spiker
+staggard
+spring chicken
+bullock
+steer
+fuzzy
+piggy
+tumbler
+stag calf
+hind calf
+buck kid
+doe kid
+doeling
+buckling
+wether kid
+ram lamb
+sprag
+sild
+brit
+sardine
+jack
+squealer
+cyprid
+glaucothoe
+cercaria
+miracidium
+redia
+actinotroch
+pilidium
+tornaria
+auricularia
+echinopluteus
+doliolaria
+brachiolaria
+amphiblastula
+parenchymella
+microfilaria
+oncosphere
+cysticercus
+triungulin
+planidium
+bagworm
+armyworm
+budworm
+webworm
+bollworm
+earworm
+tent caterpillar
+rat tailed maggot
+chigger
+seed tick
+caddisworm
+superworm
+white grub
+rootworm
+corn borer
+cydippid larva
+antlion larva
+antling
+gruntling
+grice
+bonham|bonniv|bonnive
+sock lamb|pet lamb|bummer lamb|bottle lamb
+chilver
+two tooth
+dinmont
+twinter
+vealer
+stot
+quey
+slink
+deacon calf
+leppy
+mickey
+bottle calf|bucket calf
+feeder calf
+nursling
+kidling
+button buck
+hearse
+sorel
+spayad|spayard
+whitecoat
+beater
+ragged jacket
+bluback
+bedlamer
+yellow eel
+snig
+grig
+bootlace eel
+samlet
+skegger
+brandling
+herling
+whitling
+sprod
+sillock
+piltock
+cuddy
+podley
+scrod
+schoolie
+snapper blue
+puppy drum
+rat red
+peanut bunker
+swim up fry
+postlarva|post larva
+spawn
+young of the year|yoy
+pikelet
+troutlet|troutling
+piper
+peeper
+biddy
+gorlin|gorling
+jake
+jenny
+sore hawk|soar hawk|red hawk
+passager|passage hawk
+broiler
+fryer
+green goose
+birdling
+dovelet
+pouch young
+subadult
+immature
+metamorph
+porwigle
+crawler
+mudeye
+cankerworm
+fruitworm
+cabbageworm
+witchetty grub
+bardi grub
+huhu grub
+sago grub|sago worm
+mopane worm
+screwworm
+bot|botfly larva
+warble
+gentle
+glassworm
+railroad worm
+buffalo worm
+butterworm
+phoenix worm|calci worm
+leafminer|leaf miner
+leafroller
+apple maggot
+cabbage maggot
+onion maggot
+pickleworm
+melonworm
+hickory horned devil
+parsley worm
+orange dog
+saddleback caterpillar
+puss caterpillar
+processionary caterpillar
+tussock caterpillar
+cabbage looper
+tobacco hornworm
+casebearer
+water penny
+water tiger
+aphid lion
+trash bug|junk bug
+chafer grub|curl grub|lawn grub
+cheese skipper
+caster
+squatt
+puparium
+mysis
+protozoea
+puerulus
+nisto
+copepodite
+metanauplius
+manca
+alima
+erichthus
+calyptopis
+furcilia
+pediveliger
+paralarva
+scyphistoma
+actinula
+mullers larva
+gottes larva
+ophiopluteus
+vitellaria
+pentacrinoid
+tadpole larva|ascidian tadpole
+cyphonautes
+coracidium
+procercoid
+plerocercoid
+cysticercoid
+hydatid
+metacercaria
+sporocyst
+oncomiracidium
+dauer larva|dauer
+acanthor
+acanthella
+cystacanth
+nectochaete
+mitraria
+pelagosphera
+higgins larva
+trilobite larva
+tholichthys
+acronurus
+vexillifer
+querimana
+crablet
+catling
+porkling
+porket
+hogling
+eanling
+steerling
+heiferette
+chulengo
+tui
+colt foal
+filly foal
+short yearling
+long yearling
+shearling ram
+shearling ewe
+ewe hogg|ewe hogget
+wether hogg|wether hogget
+tup hogg|ram hogget
+gimmer lamb
+store lamb
+spring lamb
+hothouse lamb
+milk lamb
+store calf
+suckler calf
+veal calf
+spring calf
+buck fawn
+doe fawn
+store pig
+grower pig|grower
+feeder pig
+day old chick
+started pullet
+point of lay pullet
 
 [drop]
 

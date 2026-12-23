@@ -222,6 +222,518 @@ quonset hut
 # above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
+chapel of rest
+oratory
+minster
+collegiate church
+parish hall
+church house
+hermitage
+lamasery
+vihara
+wat
+jinja
+dagoba
+chorten
+gompa
+fire temple
+agiary
+derasar
+jain temple
+sikh temple
+pagan temple
+kirk hall
+gospel hall
+chapel of ease
+synagogue hall
+prayer hall
+khanqah
+tekke
+cemevi
+dargah
+imambara
+musalla
+church school
+cathedral school
+signal box
+engine shed
+railway workshop
+station house
+goods shed
+freight terminal
+container terminal
+cruise terminal
+port authority building
+harbour master office
+boat shed
+dry dock building
+shipyard shed
+sail loft
+net loft
+fish market
+fish house
+fish processing plant
+ice plant
+cold store
+freezer warehouse
+packing house
+packing shed
+sorting office
+mail center
+parcel depot
+bus garage
+tram depot
+fire hall
+ambulance station
+lifeboat station
+coastguard station
+ranger station
+fire lookout tower
+toll house
+lock keepers cottage
+keepers cottage
+gatekeepers lodge
+porters lodge
+gate lodge
+lodge house
+cottage orne
+summerhouse
+garden room
+pool cabana
+cart shed
+wagon shed
+implement shed
+machine shed
+milking parlor
+dairy
+cheese factory
+butter factory
+sugar mill
+sugar refinery
+rice mill
+oil mill
+cider mill
+cider house
+malt house|maltings
+hop kiln
+tithe barn
+threshing barn
+bank barn
+round barn
+crib barn
+loafing shed
+farrowing house
+broiler house
+pig barn
+sheep shed
+shearing shed
+wool shed
+calving shed
+cattle shed
+goat house
+bee house
+apiary
+tobacco shed
+drying shed
+brick kiln
+lime kiln
+pottery
+glassworks
+ironworks
+steelworks
+gasworks
+waterworks
+sewage works
+paper factory
+textile factory
+cotton factory
+car factory
+aircraft factory
+shipworks
+munitions factory
+chemical plant
+pharmaceutical plant
+bottling plant
+brewhouse
+microbrewery
+meadery
+sake brewery
+tannery
+dye works
+printing works
+printing house
+publishing house
+newspaper office
+press building
+broadcast center
+transmitter building
+telephone exchange
+switch house
+substation
+transformer house
+generating station
+hydroelectric plant
+coal power station
+gas power station
+solar power plant
+nuclear reactor building
+boiler house
+pump room
+engine house
+winding house
+mine building
+pithead
+ore mill
+stamp mill
+assay office
+smelter
+cottage hospital
+maternity hospital
+teaching hospital
+field hospital
+rehab center|rehabilitation center
+mental health clinic
+blood bank
+medical school
+dental school
+law school
+business school
+art school
+music school
+dance school
+drama school
+cooking school
+driving school
+flight school
+language school
+night school
+trade school|vocational school
+technical college
+sixth form college
+grammar school
+charter school
+magnet school
+private school
+public school
+prep school
+madrasa|madrassa
+yeshiva
+seminary
+research institute
+think tank
+archive
+record office
+national archives
+bookshop
+newsagent
+tobacconist
+off licence|liquor store
+wine shop
+deli|delicatessen
+fishmonger
+greengrocer
+butchers
+patisserie
+chocolate shop
+ice cream parlor|ice cream shop
+donut shop
+coffee shop|coffeehouse
+tea house|teahouse
+tea room|tearoom
+juice bar
+pizzeria
+steakhouse
+noodle shop
+ramen shop
+taqueria
+trattoria
+bistro
+brasserie
+gastropub
+pub|public house
+inn tavern
+beer hall
+wine bar
+cocktail bar
+sports bar
+karaoke bar
+jazz club
+comedy club
+cabaret
+music venue
+ballet school
+bingo hall
+betting shop
+pawn shop
+hair salon
+nail salon
+beauty salon
+spa
+day spa
+tattoo parlor
+massage parlor
+dry cleaner
+tailor
+cobbler
+locksmith
+key cutter
+print shop
+copy shop
+photo lab
+camera shop
+electronics store
+phone shop
+computer store
+video store
+record store
+music store
+comic book shop
+hobby shop
+craft store
+fabric store
+sewing shop
+yarn shop
+antique shop
+junk shop
+charity shop
+consignment store
+pop up shop
+outlet store
+factory outlet
+warehouse store
+hypermarket
+superstore
+health food store
+organic store
+farm shop
+garden center
+nursery
+florist
+pet shop
+tack shop
+feed store
+hardware shop
+lumber yard
+home improvement store
+paint store
+tire shop
+auto parts store
+gas station shop
+truck stop diner
+roadhouse
+roadside diner
+drive in restaurant
+fast food joint
+food hall
+canteen
+cafeteria
+mess hall
+soup kitchen
+food bank
+community kitchen
+shelter house
+halfway house
+group home
+foster home
+care facility
+adult day center
+childcare center
+creche
+youth hostel
+youth club
+scout hut
+boys and girls club
+social club
+gentlemens club
+country club
+golf clubhouse
+yacht club
+tennis club
+sports club
+racquet club
+boxing gym
+climbing gym
+bouldering gym
+trampoline park
+indoor playground
+soft play center
+laser tag arena
+paintball arena
+go kart track building
+ice hockey arena
+basketball arena
+cricket pavilion
+grandstand
+racecourse grandstand
+bullring
+boxing arena
+wrestling arena
+equestrian center
+riding school
+lido
+spa resort
+resort
+hotel resort
+holiday resort
+ski resort lodge
+ski chalet
+safari lodge
+eco lodge
+glamping pod
+static caravan
+motor lodge
+roadside motel
+capsule hotel
+love hotel
+ryokan
+minshuku
+pension
+pousada
+parador
+riad
+agriturismo
+apartment hotel|aparthotel
+serviced apartment
+holiday cottage
+beach cabin
+fishing shack
+fishing hut
+hunting cabin
+lean to
+bothy hut
+shelter hut
+refuge
+weather station
+research station
+polar station
+launch control center
+rocket assembly building
+vehicle assembly building
+assembly hall
+county hall
+governors mansion
+official residence
+presidential palace
+royal residence
+summer palace
+winter palace
+fortified house
+tower house
+peel tower
+motte and bailey
+star fort
+martello tower
+military barracks
+air base hangar
+command center
+police academy
+fire academy
+military academy
+war college
+guard house
+sentry box
+border post
+customs office
+immigration office
+passport office
+dmv|department of motor vehicles
+tax office
+social security office
+unemployment office|job center
+employment agency
+council offices
+registry office
+marriage office
+wedding chapel
+wedding venue
+reception venue
+event venue
+conference hall
+trade center
+stock exchange
+bourse
+commodity exchange
+bank branch
+savings bank
+credit union
+counting house
+treasury
+central bank
+insurance office
+law office
+accounting firm
+real estate office
+estate agent
+travel agency
+call center
+startup office
+supertall
+megatall
+apartment tower
+residential tower
+condo tower
+mixed use building
+granny flat
+mews house
+cottage house
+farm cottage
+crofters cottage
+croft
+blackhouse
+longhouse barn
+cruck house
+timber framed house
+half timbered house
+thatched house
+mud house
+straw bale house
+cob house
+rammed earth house
+earth bermed house
+underground house
+cave house
+dugout
+pit dwelling
+trullo
+nuraghe
+broch
+crannog
+rondavel
+kraal
+boma
+banda
+manyatta
+tukul
+tata somba
+dogon house
+round hut
+beehive hut
+clochan
+palapa
+bahay kubo
+nipa hut
+rumah gadang
+tongkonan
+minka
+machiya
+gassho zukuri
+siheyuan
+tulou
+cave dwelling
+yaodong
+ger
+chum
+balagan
+kota
+lavvu
+goahti
+turf hut
+qarmaq
+quinzhee
+ice hotel
+pavilion building
+exhibition pavilion
+expo pavilion
 # Other names people type for answers the list has.
 house|home|detached house|single-family home|family home|residence|dwelling
 apartment|flat|block of flats|apartment block|apartment complex|apartment house
@@ -430,6 +942,852 @@ Market hall|market|covered market|indoor market
 # structures that are not buildings (bridge, dam, monument, obelisk, pergola, cell tower, radio tower), apartment
 # units (penthouse, bedsit, studio apartment), house styles (Victorian, colonial, Cape Cod), brand names, and
 # people (butcher, mechanic).
+office building
+commercial building
+industrial building
+residential building
+public building
+historic building
+heritage building
+skyscraper tower
+low rise building
+mid rise building
+walk up
+walkup apartment
+studio apartment
+penthouse
+accessory dwelling unit
+carriage barn
+back to back house
+starter home
+split level house
+bi level house
+cape cod house
+colonial house
+georgian house
+victorian house
+edwardian house
+tudor house
+craftsman house
+prairie house
+foursquare house
+american foursquare
+shotgun house
+dogtrot house
+saltbox house
+federal house
+greek revival house
+queen anne house
+italianate house
+second empire house
+gothic revival house
+spanish colonial house
+mission revival house
+pueblo revival house
+art deco building
+modernist house
+mid century modern house
+contemporary house
+passive house
+barndominium
+post frame building
+steel building
+metal building
+timber house
+stone house
+brick house
+glass house
+straw house
+thatched hut
+roundhouse hut
+dome home
+monolithic dome
+bubble house
+cliff house
+lake house
+river house
+city house
+mansion house
+great house
+plantation house
+hall
+manor hall
+bastion
+redoubt
+casemate
+battery
+fortification
+castle tower
+palace complex
+imperial palace
+bishops palace
+episcopal palace
+deanery
+presbytery
+clergy house
+cloister
+charterhouse
+chapter house
+refectory
+scriptorium
+almonry
+hospice building
+hospital wing
+cottage hospital building
+lazaretto
+quarantine station
+mental asylum
+lunatic asylum
+reformatory
+borstal
+lockup
+courthouse annex
+county courthouse
+assembly building
+government house
+governors residence
+executive mansion
+city chambers
+civic centre
+council chamber
+ministry building
+post office building
+general post office
+customhouse
+excise office
+treasury building
+mint building
+reserve bank
+investment bank
+bank building
+exchange building
+corn exchange
+wool exchange
+coal exchange
+cotton exchange
+royal exchange
+merchant house
+trading post
+country store
+corner shop
+grocery store
+supermarket building
+retail store
+shopping arcade
+strip center
+wet market
+night market building
+bazaar
+souk
+emporium
+store building
+pharmacy building
+apothecary
+bakery shop
+fish shop
+chip shop
+fish and chip shop
+takeaway
+burger joint
+pizza parlor
+pizza place
+cafe building
+snack bar
+milk bar
+soda fountain
+diner car
+dining car
+booth
+ticket booth
+ticket office
+box office
+car park
+garage building
+carport
+gas station building
+charging station
+rest stop
+motorway services
+travel center
+roadside inn
+coaching inn
+alehouse
+speakeasy
+brewpub
+taproom
+beer garden
+vineyard building
+winehouse
+cidery
+meadery building
+distillery building
+brewery building
+mill building
+woolen mill
+saw mill
+rolling mill
+tide mill
+post mill
+smock mill
+tower mill
+wind pump
+water wheel house
+well house
+springhouse
+milk house
+stable block
+livery stable
+carriage house barn
+hayloft
+barn loft
+corn barn
+granary building
+feed mill
+seed house
+lean to shed
+outbuilding
+annex
+annexe
+garden office
+she shed
+wendy house
+cubby house
+cattery
+piggery
+chicken house
+duck house
+butterfly house
+insectarium
+reptile house
+monkey house
+elephant house
+lion house
+farm building
+agricultural building
+pole shed
+equipment shed
+workshop building
+garage workshop
+auto body shop
+paint shop
+tire center
+motorcycle dealership
+boat showroom
+service garage
+coal fired power station
+hydro plant
+weir house
+lock house
+canal house
+marina building
+yacht club house
+harbour building
+harbor master building
+pier building
+pierhead building
+dock building
+dockyard
+shipyard
+warehouse building
+bonded warehouse
+depository
+repository
+sorting center
+logistics center
+cold storage
+oil depot
+fuel depot
+gas holder
+gasometer
+filtration plant
+desalination plant
+recycling center
+recycling plant
+waste transfer station
+morgue
+chapel of rest building
+cemetery chapel
+columbarium
+ossuary
+charnel house
+tomb building
+pyramid tomb
+step pyramid
+mastaba
+temple complex
+basilica church
+cathedral church
+abbey church
+priory church
+chapel royal
+private chapel
+memorial chapel
+wayside chapel
+roadside shrine
+grotto
+shrine building
+spirit house
+joss house
+chinese temple
+taoist temple
+confucian temple
+kovil
+koil
+jinja
+tera
+kyaung
+monastery building
+lamasery building
+ashram
+dharamshala
+gurdwara building
+jain temple building
+fire temple building
+jami masjid
+friday mosque
+grand mosque
+zawiya building
+sufi lodge
+synagogue building
+shul
+temple synagogue
+missionary church
+chapel of ease building
+tin tabernacle
+storefront church
+house church
+lecture hall
+lecture theatre
+classroom block
+school building
+schoolroom
+infant school
+junior school
+comprehensive school
+polytechnic
+institute
+conservatory school
+art college
+student union
+student center
+faculty building
+science building
+war museum
+open air museum
+heritage centre
+interpretive center
+nature center
+discovery center
+exhibition centre
+fairground building
+show hall
+event center
+events centre
+conference centre
+convention hall
+congress hall
+meeting hall
+town meeting hall
+union hall
+masonic lodge
+masonic temple
+lodge hall
+elks lodge
+moose lodge
+veterans hall
+legion hall
+american legion hall
+vfw hall
+drill hall
+grange hall
+village institute
+mechanics institute
+reading room
+library building
+city library
+university library
+national library
+law library
+book depository
+archive building
+record office building
+planetarium dome
+observatory dome
+laboratory building
+test facility
+wind tunnel
+launch tower
+mission control
+space center
+space station
+radar station
+listening post
+lighthouse tower
+light tower
+signal tower
+pharos
+observation tower
+viewing tower
+tv tower
+television tower
+radio tower
+transmission tower
+communications tower
+telecom tower
+broadcasting house
+radio studio
+television studio
+sound stage
+movie studio
+picture palace
+imax
+drive in theater
+drive in
+playhouse theater
+opera
+odeon
+amphitheatre
+open air theatre
+outdoor theater
+bandshell
+concert venue
+arena stadium
+swimming pool
+baths
+aquatics centre
+bowling green pavilion
+soccer stadium
+basketball court building
+racetrack
+speedway
+hippodrome
+circus
+big top
+marquee
+funhouse
+haunted house
+amusement arcade
+casino hotel
+resort hotel
+grand hotel
+boutique hotel
+budget hotel
+airport hotel
+hotel tower
+skyscraper hotel
+inn building
+roadhouse inn
+hostel building
+backpackers
+backpacker hostel
+flophouse
+dosshouse
+lean to hut
+croft house
+shieling
+cabin lodge
+fishing lodge
+mountain refuge
+refugio
+bivouac hut
+quinzee
+earth house
+wattle and daub house
+pueblo house
+troglodyte dwelling
+hobbit house
+hobbit hole
+underground bunker
+storm shelter
+tornado shelter
+safe house
+bullion depository
+army base
+military base
+naval base
+air base
+air force base
+barracks building
+garrison
+folly tower
+belvedere
+gazebo pavilion
+rotunda
+temple folly
+grotto folly
+arcade building
+station
+union station
+central station
+air terminal
+heliport
+seaplane base
+ferry building
+bus shelter
+signal cabin
+crossing keepers cottage
+station masters house
+engine house building
+roundhouse shed
+carriage shed
+tram shed
+trolley barn
+car barn
+airship hangar
+zeppelin hangar
+control tower building
+fire tower
+fire hall
+constabulary
+magistrates court
+crown court
+supreme court
+high court
+county court
+federal court
+inns of court
+city court
+justice center
+kindergarten building
+montessori school
+sunday school
+hebrew school
+religious school
+parochial school
+catholic school
+convent school
+military school
+reform school
+special school
+international school
+independent school
+state school
+free school
+village school
+country school
+academy building
+lyceum
+gymnasium school
+conservatoire
+music conservatory
+academy of music
+art academy
+cathedral school building
+choir school
+seminary building
+theological college
+divinity school
+bible college
+urgent care center
+walk in clinic
+outpatient clinic
+dental surgery
+gp surgery
+surgery
+doctors surgery
+veterinary hospital
+pet hospital
+general hospital
+district hospital
+regional hospital
+university hospital
+military hospital
+naval hospital
+veterans hospital
+psychiatric unit
+physio clinic
+convalescent home
+care home building
+sheltered housing
+retirement village
+charity house
+workhouse building
+orphan asylum
+childrens home
+boarding house building
+dormitory building
+hall of residence
+barracks block
+officers mess
+officers quarters
+married quarters
+army barracks
+naval academy
+air force academy
+ammunition depot
+powder magazine
+magazine
+gunpowder house
+munitions depot
+bunkhouse
+ranch house building
+cookhouse
+mess hut
+anderson shelter
+tin hut
+corrugated iron shed
+prefab hut
+portakabin
+portable building
+portable classroom
+site office
+construction trailer
+sales office
+leasing office
+ticket hall
+watch house
+sentry post
+guard post
+gatehouse lodge
+lodge house
+porters lodge building
+gate lodge
+toll gate house
+turnpike house
+mile house
+coaching house
+posting house
+post house
+relay station
+pony express station
+stagecoach station
+general merchandise store
+dry goods store
+five and dime
+dime store
+variety store
+discount store
+pound shop
+second hand shop
+secondhand store
+jewellery shop
+clock shop
+toy shop
+sweet shop
+candy shop
+stationery shop
+newsstand
+souvenir shop
+curio shop
+art shop
+gallery shop
+frame shop
+furniture showroom
+carpet shop
+mattress store
+bed shop
+appliance store
+department store building
+chain store
+flagship store
+concept store
+supercenter
+cash and carry
+wholesale store
+warehouse club
+megastore
+shopping complex
+retail park
+arcade shop
+mini mart
+deli shop
+cheese shop
+bottle shop
+bottle store
+package store
+beer store
+cigar shop
+smoke shop
+vape shop
+head shop
+beauty parlor
+beauty parlour
+nail bar
+tanning salon
+waxing salon
+pharmacy store
+dispensary
+health store
+gym building
+fitness studio
+yoga studio
+pilates studio
+martial arts studio
+karate dojo
+boxing club
+wrestling gym
+crossfit gym
+spin studio
+swimming centre
+leisure complex
+sports complex
+olympic stadium
+national stadium
+cricket stadium
+rugby stadium
+tennis stadium
+athletics stadium
+ice stadium
+domed stadium
+covered arena
+riding arena
+indoor riding school
+show jumping arena
+rodeo arena
+livestock pavilion
+cattle market
+sale barn
+auction house
+auction barn
+corn exchange building
+livery hall
+cloth hall
+hanse house
+merchants hall
+trade hall
+union building
+labor temple
+coop store
+credit union building
+building society
+savings and loan
+courier depot
+delivery depot
+freight depot
+freight station
+goods station
+engine shed building
+locomotive shed
+railway works
+carriage works
+light rail station
+monorail station
+cable car station
+funicular station
+gondola station
+ski lift station
+lift station
+pumping house
+pumphouse
+boiler room
+power house
+generating station
+electric substation
+switching station
+telephone building
+telephone exchange building
+data centre
+computer center
+call centre
+contact center
+business park
+office park
+tech park
+corporate headquarters
+corporate campus
+campus building
+regional office
+branch office
+satellite office
+coworking space
+coworking office
+shared office
+serviced office
+stock exchange building
+skyscraper office
+supertall skyscraper
+megatall skyscraper
+tower building
+residential skyscraper
+luxury apartments
+luxury condo
+condominium building
+co op building
+coop apartment
+loft building
+loft apartment
+converted barn
+barn conversion
+lighthouse cottage
+coastguard cottage
+fishermans cottage
+farm laborers cottage
+tied cottage
+estate cottage
+lodge cottage
+gate cottage
+almshouse cottage
+winter house
+summer cottage
+summer cabin
+lake cabin
+forest cabin
+hunting lodge building
+log lodge
+timber lodge
+lake lodge
+treetop lodge
+overwater bungalow
+beach bungalow
+surf shack
+grass shack
+bamboo hut
+stilt hut
+reed house
+mudhif
+mudbrick house
+earth house building
+stone cottage
+flint cottage
+cob cottage
+brick cottage
+clapboard house
+weatherboard house
+shingle house
+fieldstone house
+sandstone house
+limestone house
+granite house
+marble palace
+glass tower
+steel tower
+concrete tower
+brutalist building
+art nouveau building
+baroque church
+gothic cathedral
+romanesque church
+norman church
+saxon church
+round church
+wooden church
+stave church
+log church
+painted church
+rock cut church
+cave church
+cave temple
+rock cut temple
+hilltop temple
+water palace
+pleasure palace
+hunting palace
+garden pavilion
+tea pavilion
+music pavilion
+cricket pavilion building
+sports pavilion
+seaside pavilion
+pier pavilion
+winter garden
+palm house
+polytunnel
+hoop house
+grow house
+mushroom house
+nursery greenhouse
+plant nursery
+garden centre
 
 [drop]
 # Data answers that are not kinds of building: a manor's land, an entrance room, a tuna-fishing trap, a movement's

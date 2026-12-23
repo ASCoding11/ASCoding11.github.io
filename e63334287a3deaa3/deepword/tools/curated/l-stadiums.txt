@@ -351,7 +351,7 @@ Maksimir Stadium|maksimir
 Estádio José Alvalade|jose alvalade|alvalade
 bell centre|centre bell|molson centre
 Scotiabank Saddledome|saddledome
-olympiastadion|olympiastadion berlin|olympiastadion munchen|olympiastadion munich
+olympiastadion|olympiastadion berlin|olympiastadion munchen|olympiastadion munich|Munich Olympic Stadium
 nurburgring|nordschleife
 augusta national|augusta national golf club
 pebble beach|pebble beach golf links
@@ -545,7 +545,7 @@ Circuit Zandvoort|zandvoort
 Red Bull Ring|a1 ring|osterreichring
 Hungaroring
 Yas Marina Circuit|yas marina
-Marina Bay Street Circuit|marina bay circuit
+Marina Bay Street Circuit|marina bay circuit|Marina Bay Street Circuit Singapore
 Albert Park Circuit|albert park|melbourne grand prix circuit
 Circuit Gilles Villeneuve|gilles villeneuve circuit
 Las Vegas Strip Circuit|las vegas street circuit
@@ -567,7 +567,7 @@ Goodwood|goodwood racecourse|goodwood circuit
 Flemington Racecourse|flemington
 ParisLongchamp|longchamp|longchamp racecourse|hippodrome de longchamp
 Meydan Racecourse|meydan
-Happy Valley Racecourse
+Happy Valley Racecourse|Happy Valley
 The Curragh|curragh racecourse
 # Britain and Ireland
 Wembley Arena|ovo arena wembley|wembley ovo arena
@@ -597,17 +597,17 @@ Estadi Olímpic Lluís Companys|montjuic|estadi olimpic|montjuic stadium|olympic
 Vicente Calderón
 Riazor|estadio de riazor|abanca riazor
 BayArena|bay arena
-Deutsche Bank Park|waldstadion|commerzbank arena|frankfurt stadium
+Deutsche Bank Park|waldstadion|commerzbank arena|frankfurt stadium|Deutsche Bank Park Frankfurt
 RheinEnergieStadion|rhein energie stadion|mungersdorfer stadion|cologne stadium
 Weserstadion
 Borussia-Park
 Stadio Artemio Franchi|artemio franchi
 Gewiss Stadium|atleti azzurri ditalia|stadio atleti azzurri ditalia
 Philips Stadion|philips stadium|psv stadium
-Krestovsky Stadium|gazprom arena|saint petersburg stadium|st petersburg stadium|zenit arena
-Lukoil Arena|otkritie arena|otkritie bank arena|spartak stadium
+Krestovsky Stadium|gazprom arena|saint petersburg stadium|st petersburg stadium|zenit arena|Krestovsky
+Lukoil Arena|otkritie arena|otkritie bank arena|spartak stadium|Spartak Stadium Moscow
 Türk Telekom Stadium|turk telekom arena|rams park|rams global stadium|ali sami yen
-Şükrü Saracoğlu Stadium|sukru saracoglu|fenerbahce stadium|ulker stadium
+Şükrü Saracoğlu Stadium|sukru saracoglu|fenerbahce stadium|ulker stadium|sukru saracoglu stadium|Fenerbahce Sukru Saracoglu
 Atatürk Olympic Stadium|ataturk stadium
 Tüpraş Stadium|vodafone park|besiktas stadium|inonu stadium
 Karaiskakis Stadium|georgios karaiskakis stadium
@@ -629,15 +629,15 @@ Holmenkollen|holmenkollbakken|holmenkollen ski jump
 London Aquatics Centre
 # Latin America
 Morumbi|estadio do morumbi|morumbis|cicero pompeu de toledo|morumbi stadium
-Neo Química Arena|arena corinthians|corinthians arena|itaquerao
-Allianz Parque|palestra italia
+Neo Química Arena|arena corinthians|corinthians arena|itaquerao|neo quimica arena|Neo Quimica Arena Sao Paulo
+Allianz Parque|palestra italia|Allianz Parque Sao Paulo
 Julio Martínez Prádanos National Stadium|estadio nacional de chile
-Estadio Hernando Siles|hernando siles
-Estadio Akron|estadio guadalajara|guadalajara stadium|estadio chivas
-Estadio BBVA|estadio bbva bancomer|monterrey stadium|gigante de acero
-Estadio Jalisco
+Estadio Hernando Siles|hernando siles|Estadio Hernando Siles La Paz
+Estadio Akron|estadio guadalajara|guadalajara stadium|estadio chivas|Estadio Akron Guadalajara
+Estadio BBVA|estadio bbva bancomer|monterrey stadium|gigante de acero|Estadio BBVA Monterrey
+Estadio Jalisco|Estadio Jalisco Guadalajara
 Estadio Olímpico Universitario|cu stadium
-Estadio Universitario|el volcan
+Estadio Universitario|el volcan|Estadio Universitario Monterrey
 Estadio Metropolitano Roberto Meléndez|roberto melendez
 Estadio El Campín|el campin|nemesio camacho
 # Asia, Africa and Oceania
@@ -647,11 +647,11 @@ Bukit Jalil National Stadium|bukit jalil|bukit jalil stadium
 Rajamangala National Stadium|rajamangala stadium|rajamangala
 Workers' Stadium|beijing workers stadium
 Salt Lake Stadium|yuva bharati krirangan|yuba bharati krirangan|vivekananda yuba bharati krirangan
-Rizal Memorial Stadium
+Rizal Memorial Stadium|Rizal Memorial
 Araneta Coliseum|smart araneta coliseum|araneta
 King Fahd International Stadium|king fahd stadium
 Seoul Olympic Stadium|jamsil olympic stadium|jamsil stadium|jamsil
-Sapporo Dome
+Sapporo Dome|Sapporo Dome Hokkaido
 Meiji Jingu Stadium|jingu stadium
 Singapore National Stadium|national stadium singapore|singapore sports hub
 Kaohsiung National Stadium|world games stadium
@@ -663,7 +663,7 @@ Sawai Mansingh Stadium
 Dubai International Cricket Stadium
 Sharjah Cricket Stadium
 Sabina Park
-Queen's Park Oval|queens park oval
+Queen's Park Oval|queens park oval|Queen's Park Oval Trinidad
 WACA Ground|waca
 Bellerive Oval|blundstone arena
 Basin Reserve
@@ -689,7 +689,7 @@ Sky Stadium|wellington regional stadium|westpac stadium|the cake tin
 Forsyth Barr Stadium|forsyth barr|dunedin stadium
 Cbus Super Stadium|robina stadium|skilled park
 Estadio Monumental U|monumental u|estadio monumental de lima|estadio monumental u
-Estadio Nacional del Peru|estadio nacional de lima
+Estadio Nacional del Peru|estadio nacional de lima|Estadio Nacional Lima
 Aspire Dome
 Kingdom Arena
 Japoma Stadium
@@ -721,6 +721,824 @@ National Stadium Karachi|national bank stadium
 R. Premadasa Stadium|premadasa stadium
 Brabourne Stadium
 Sher-e-Bangla National Cricket Stadium|sher e bangla stadium|mirpur stadium
+Bet365 Stadium Stoke
+Rose Bowl Southampton
+Galle Cricket Stadium
+Semple Stadium Thurles
+Brabourne
+The Den
+Home Park
+Prenton Park
+Gigg Lane
+Boundary Park
+Spotland
+Edgeley Park
+Brunton Park
+Vale Park
+Sincil Bank
+Blundell Park
+Meadow Lane
+Field Mill
+Sixfields
+Abbey Stadium
+Priestfield Stadium
+Roots Hall
+Brisbane Road
+Griffin Park
+Plough Lane
+Kassam Stadium
+Memorial Stadium Bristol
+London Road
+Gay Meadow
+Saltergate
+Belle Vue
+Highfield Road
+Ayresome Park
+Roker Park
+Filbert Street
+The Dell
+Baseball Ground
+Goldstone Ground
+Burnden Park
+Springfield Park
+Plainmoor
+St James Park Exeter
+Dean Court
+County Ground
+Stadium MK
+Adams Park
+Broadhall Way
+The Hive
+Huish Park
+Gallagher Stadium
+Banks's Stadium
+Bescot Stadium
+New York Stadium
+Keepmoat Stadium|Eco-Power Stadium
+John Smith's Stadium|Kirklees Stadium|Galpharm Stadium
+Leigh Sports Village
+DW Stadium|JJB Stadium|Brick Community Stadium
+Reebok Stadium|University of Bolton Stadium|Toughsheet Community Stadium|Macron Stadium
+Deva Stadium
+Moss Rose
+Gresty Road|Alexandra Stadium
+Victoria Ground
+Pirelli Stadium
+Coventry Arena|coventry building society arena|Ricoh Arena|CBS Arena
+Liberty Stadium
+Vetch Field
+Ninian Park
+Hampden
+Tannadice Park
+Rugby Park
+Fir Park
+McDiarmid Park
+Firhill Stadium
+Almondvale
+Somerset Park
+East End Park
+Cappielow
+Starks Park
+Palmerston Park
+Victoria Park Dingwall
+Caledonian Stadium
+Recreation Park
+Broadwood Stadium
+Global Energy Stadium
+New Douglas Park
+Parkhead
+Lansdowne Road
+Dalymount Park
+Tolka Park
+Richmond Park Dublin
+Tallaght Stadium
+Turners Cross
+The Showgrounds
+Oriel Park
+Kingspan Stadium|Ravenhill
+Casement Park
+Fitzgerald Stadium
+Pairc Ui Chaoimh
+Gaelic Grounds
+Pearse Stadium
+MacHale Park
+Nowlan Park
+Wexford Park
+Parnell Park
+Cusack Park
+Rodney Parade
+Cardiff Arms Park
+Parc y Scarlets
+Stradey Park
+St Helen's Swansea
+The Gnoll
+Sardis Road
+Sixways Stadium
+The Rec|Recreation Ground Bath
+Franklin's Gardens
+Allianz Park|StoneX Stadium
+Sandy Park
+Salford Community Stadium|AJ Bell Stadium
+Kingston Park
+Odsal Stadium
+Belle Vue Wakefield
+The Jungle
+Craven Park
+MKM Stadium|KCOM Stadium
+Halliwell Jones Stadium
+Totally Wicked Stadium
+Knowsley Road
+Central Park Wigan
+Wilderspool
+Shay Stadium
+Post Office Road
+Mount Pleasant Batley
+Brewery Field
+Belle Vue Doncaster
+Grace Road
+New Road Worcester
+County Ground Taunton
+County Ground Hove
+County Ground Northampton
+County Ground Bristol
+County Ground Chelmsford
+Riverside Ground|Chester-le-Street|Emirates Riverside|Seat Unique Riverside
+St Lawrence Ground|Canterbury Cricket Ground
+Kia Oval
+Lord's Cricket Ground
+Pallekele International Cricket Stadium
+Sinhalese Sports Club Ground
+Rawalpindi Cricket Stadium
+Multan Cricket Stadium
+Arbab Niaz Stadium
+Iqbal Stadium
+Zahur Ahmed Chowdhury Stadium
+Green Park Kanpur
+Holkar Stadium
+Barabati Stadium
+JSCA International Stadium
+Punjab Cricket Association Stadium|IS Bindra Stadium|Mohali Stadium
+Ekana Stadium
+Motera Stadium
+HPCA Stadium Dharamsala
+Greenfield International Stadium
+Saurashtra Cricket Association Stadium
+ACA-VDCA Stadium
+Daren Sammy Cricket Ground|Beausejour Stadium
+Sir Vivian Richards Stadium
+Antigua Recreation Ground
+Providence Stadium
+Bourda
+Brian Lara Stadium
+Warner Park
+Arnos Vale
+Windsor Park Dominica
+Seddon Park
+Hagley Oval
+Lancaster Park|AMI Stadium
+Carisbrook
+University Oval
+McLean Park
+Bay Oval
+Saxton Oval
+Mount Smart Stadium|Go Media Stadium
+North Harbour Stadium
+FMG Stadium Waikato|Waikato Stadium
+Rugby League Park|Orangetheory Stadium
+Manuka Oval
+Canberra Stadium|GIO Stadium
+Brookvale Oval|4 Pines Park
+Leichhardt Oval
+Henson Park
+Shark Park|PointsBet Stadium|Ocean Protect Stadium
+WIN Stadium
+Campbelltown Stadium
+Penrith Stadium|BlueBet Stadium
+CommBank Stadium|Western Sydney Stadium|Parramatta Stadium
+Belmore Sports Ground
+Accor Stadium
+ANZ Stadium
+Homebush Stadium
+Sydney Showground|Engie Stadium|Giants Stadium Sydney
+McDonald Jones Stadium|Hunter Stadium
+Queensland Country Bank Stadium|North Queensland Stadium
+1300SMILES Stadium
+Barlow Park
+Metricon Stadium|Carrara Stadium|Heritage Bank Stadium|People First Stadium
+Ballymore Stadium
+Lang Park
+Brisbane Cricket Ground|Woolloongabba|Gabba
+AAMI Park
+Etihad Stadium Melbourne
+Princes Park|Ikon Park
+Victoria Park Melbourne
+Windy Hill
+Moorabbin Oval
+Arden Street Oval
+Junction Oval
+GMHBA
+Eureka Stadium|Mars Stadium
+Football Park|AAMI Stadium Adelaide
+Hindmarsh Stadium|Coopers Stadium
+Subiaco Oval
+HBF Park|Perth Rectangular Stadium
+York Park|UTAS Stadium|University of Tasmania Stadium
+Bellerive|Ninja Stadium
+Marrara Oval|TIO Stadium
+Traeger Park
+Sydney Olympic Park Aquatic Centre
+Dunc Gray Velodrome
+Melbourne Sports and Aquatic Centre
+Kia Arena|John Cain
+Ken Rosewall Arena
+Pat Rafter Arena
+Memorial Drive
+Qudos Bank Arena|Sydney SuperDome
+Rod Laver
+State Netball Centre
+Spark Arena|Vector Arena
+TSB Arena
+Optus
+Emirates Airline Park
+FNB Stadium
+Free State Stadium|Toyota Stadium Bloemfontein
+Kingsmead
+St George's Park
+Buffalo City Stadium
+Boland Park
+DHL Newlands
+Danie Craven Stadium
+Athlone Stadium
+Green Point Stadium
+DHL Stadium
+Dobsonville Stadium
+Bidvest Stadium
+Harry Gwala Stadium
+Princess Magogo Stadium
+National Heroes Stadium Lusaka
+Levy Mwanawasa Stadium
+Barthes Stadium
+Nyayo Stadium
+Mandela National Stadium Kampala
+Amahoro Stadium
+Benjamin Mkapa Stadium
+Uhuru Stadium
+Addis Ababa Stadium
+Stade Leopold Senghor
+Stade Abdoulaye Wade
+Stade du 26 Mars
+Stade Felix Houphouet-Boigny
+Baba Yara Stadium
+Cape Coast Stadium
+Godswill Akpabio International Stadium
+Teslim Balogun Stadium
+Lagos National Stadium
+Stade Ahmadou Ahidjo
+Stade de la Reunification
+Stade Omnisport
+Stade Olympique de Rades|Hammadi Agrebi Stadium|Stade Hammadi Agrebi
+Stade Mustapha Tchaker
+Stade Nelson Mandela Algiers
+Stade Ali La Pointe
+30 June Stadium
+Al Salam Stadium
+Petro Sport Stadium
+New Administrative Capital Stadium
+Grand Stade de Marrakech
+Grand Stade d'Agadir
+Stade Moulay Abdellah
+Hassan II Stadium
+Stade de Fes
+Tripoli Stadium
+11 June Stadium
+Benina Martyrs Stadium
+Jassim bin Hamad Stadium
+Al Sadd Stadium
+Thani bin Jassim Stadium
+Grand Hamad Stadium
+Al Rayyan Stadium
+Al Wakrah Stadium
+Lusail Iconic Stadium
+Ras Abu Aboud Stadium
+King Abdullah Sports City|Jeddah Superdome
+Prince Faisal bin Fahd Stadium
+Al-Awwal Park|Mrsool Park
+Prince Sultan bin Abdul Aziz Stadium
+Kingdom Arena Riyadh
+Al Maktoum Stadium
+Al Nahyan Stadium
+Sheikh Zayed Cricket Stadium|Abu Dhabi Cricket Stadium
+Coca-Cola Arena
+Etihad Arena
+Yas Island
+Sultan Qaboos Sports Complex
+Jaber Al-Ahmad International Stadium|Kuwait National Stadium
+Bahrain International Circuit Sakhir
+Isa Town Stadium
+Franso Hariri Stadium
+Al Shaab Stadium
+Baghdad International Stadium
+Karbala International Stadium
+Naghsh-e Jahan Stadium
+Takhti Stadium
+Imam Reza Stadium
+King Abdullah II Stadium
+Camille Chamoun Sports City Stadium
+Teddy Stadium
+Bloomfield Stadium
+Sammy Ofer Stadium
+Turner Stadium
+Menora Mivtachim Arena|Pais Arena
+GSP Stadium|Neo GSP Stadium
+AEK Arena
+Stelios Kyriakides Stadium
+Toumba Stadium
+Kleanthis Vikelidis Stadium
+Georgios Karaiskakis
+Spyros Louis
+Peace and Friendship Stadium
+OAKA Indoor Hall
+Leoforos Alexandras Stadium
+Apostolos Nikolaidis Stadium
+OPAP Arena
+Panthessaliko Stadium
+Pankritio Stadium
+Vasil Levski National Stadium
+Balgarska Armia Stadium
+Georgi Asparuhov Stadium
+Arena Burgas
+Lazur Stadium
+Arena Nationala|National Arena Bucharest
+Steaua Stadium|Ghencea
+Stadionul Dinamo
+Cluj Arena
+Stadionul Dr. Constantin Radulescu
+Ion Oblemenco Stadium
+Stadionul Ilie Oana
+Rajko Mitic Stadium
+Partizan Stadium|Stadion FK Partizan|JNA Stadium
+Stark Arena
+Kombank Arena
+Poljud|Stadion Poljud
+Stadion Maksimir
+Stadion Kantrida
+Stadion Rujevica
+Opus Arena
+Stadion Asim Ferhatovic Hase|Kosevo Stadium
+Stadion Grbavica
+Stadion Bilino Polje
+Stadion pod Goricom|Podgorica City Stadium
+Toshe Proeski Arena
+Philip II Arena
+Fadil Vokrri Stadium
+Air Albania Stadium
+Qemal Stafa Stadium
+Stozice Stadium
+Ljudski vrt
+Groupama Arena|Ferencvaros Stadium
+Nagyerdei Stadion
+Pancho Arena
+Papp Laszlo Arena|MVM Dome
+Ujpest Stadium|Szusza Ferenc Stadium
+Generali Arena Prague|Letna Stadium|Epet Arena
+Fortuna Arena|Eden Arena|Sinobo Stadium
+Andruv Stadion
+Doosan Arena
+Mestsky stadion Ostrava
+Vitkovice Arena
+National Football Stadium Bratislava
+Stadion Antona Malatinskeho
+Ondrej Nepela Arena
+Steel Arena
+Legia Warsaw Stadium|Stadion Wojska Polskiego|Polish Army Stadium
+PGE Narodowy
+Stadion Slaski|Silesian Stadium Chorzow
+Stadion Miejski Wroclaw|Tarczynski Arena
+Enea Stadion
+Polsat Plus Arena Gdansk|Energa Gdansk
+Stadion Wisly
+Stadion Cracovii
+Tauron Arena Krakow
+Atlas Arena
+Ergo Arena
+Lviv Arena
+NSC Olimpiyskiy Kyiv|Olimpiyskiy National Sports Complex
+Valeriy Lobanovskyi Dynamo Stadium
+Chornomorets Stadium
+Metalist Stadium
+Dnipro Arena
+Traktor Stadium
+Borisov Arena
+Arena Riga
+Skonto Stadium
+Daugava Stadium
+Le Coq Arena|A. Le Coq Arena
+Saku Suurhall
+Tallinn Song Festival Grounds
+Hartwall Arena|Helsinki Ice Hall
+Nokia Arena
+Ratina Stadium
+Bolt Arena|Telia 5G Arena
+Friends Arena
+Strawberry Arena
+Tele2 Arena
+3Arena Stockholm
+Gamla Ullevi
+Scandinavium
+Eleda Stadion
+Swedbank Stadion
+Studenternas IP
+Ullevaal Stadion|Ullevaal
+Lerkendal Stadion
+Brann Stadion
+Aspmyra Stadion
+Viking Stadion
+Telenor Arena|Unity Arena
+Telia Parken
+Brondby Stadium
+Aarhus Stadium|Ceres Park
+MCH Arena
+Royal Arena
+Jyske Bank Boxen
+Laugardalsvollur
+Laugardalshöll
+Torsvollur
+Johan Cruijff ArenA
+Amsterdam ArenA
+Feyenoord Stadium|Stadion Feijenoord
+Stadion Galgenwaard
+Abe Lenstra Stadion|Abe Lenstra
+De Grolsch Veste
+Euroborg
+AFAS Stadion
+Goffert Stadion
+Rat Verlegh Stadion
+Ziggo Dome
+Sportpaleis
+Lotto Arena
+Heysel Stadium
+Jan Breydel Stadium
+Lotto Park
+Jules Ottenstadion
+Ghelamco Arena|Planet Group Arena
+Stade Maurice Dufrasne|Sclessin
+Cegeka Arena|Luminus Arena
+Olympisch Stadion Antwerp
+Stade Josy Barthel
+Stade de Luxembourg
+Orange Velodrome
+Stade de Gerland
+Matmut Atlantique
+Stade Bollaert
+Stade Felix-Bollaert
+Stade Francis-Le Ble
+Stade du Moustoir
+Stade Raymond Kopa
+Stade de Reims
+Stade du Ray
+Stade Ernest-Wallon
+Stadium de Toulouse
+Stade Marcel-Michelin
+Stade Jean-Bouin
+Stade Charlety
+Stade Mayol|Stade Felix Mayol
+Stade Jean-Dauger
+Stade Aime Giral
+Paris La Defense Arena|U Arena
+Grand Stade Lille Metropole
+Stade de Roland Garros
+Court Philippe Chatrier
+Court Suzanne Lenglen
+Bercy|AccorHotels Arena
+Palais Omnisports de Paris-Bercy
+Circuit de Nevers Magny-Cours|Magny-Cours
+Circuit Bugatti
+Chantilly Racecourse
+Deauville
+Stade Olympique Yves-du-Manoir|Colombes
+Velodrome d'Hiver
+Stade de Colombes
+Hardturm
+Kybunpark|AFG Arena
+Stade de Tourbillon
+Hallenstadion
+Lenzerheide
+Allianz Stadium Vienna|Weststadion|Gerhard Hanappi Stadium
+Generali Arena Vienna
+Prater Stadium|Ernst-Happel-Stadion
+Red Bull Arena Salzburg|Wals-Siezenheim
+Tivoli Stadion Tirol
+Linzer Stadion|Raiffeisen Arena
+Bergisel
+Kitzbuhel Streif|Hahnenkamm
+Lauberhorn|Wengen
+Kulm
+Planica
+Herb Brooks Arena Lake Placid
+Palisades Tahoe
+Utah Olympic Park
+Whistler Blackcomb
+Canada Olympic Park
+Olympic Oval Calgary
+Richmond Olympic Oval
+GM Place
+Scotiabank Saddledome Calgary
+McMahon Stadium
+Rexall Place
+Bell MTS Place
+Winnipeg Arena
+IG Field|Princess Auto Stadium
+Mosaic Stadium
+Taylor Field
+TD Place Stadium|Lansdowne Park|Frank Clair Stadium
+Tim Hortons Field
+Ivor Wynne Stadium
+Percival Molson Stadium
+Big O
+Stade Olympique
+Jarry Park
+Stade Saputo
+Colisee de Quebec
+Videotron Centre
+Air Canada Centre
+SkyDome
+Exhibition Stadium
+Varsity Stadium
+Lamport Stadium
+Sobeys Arena
+Scotiabank Centre Halifax
+Avenir Centre
+Copps Coliseum|FirstOntario Centre|TD Coliseum
+Budweiser Gardens
+Margaret Court Arena
+Mazda Stadium
+Rakuten Mobile Park Miyagi
+Es Con Field Hokkaido
+Kashima Soccer Stadium
+Saitama Stadium 2002
+Ariake Arena
+Yoyogi National Gymnasium
+Osaka Prefectural Gymnasium
+Edion Arena Osaka
+Fuji Speedway
+Hanazono Rugby Stadium
+Kumagaya Rugby Stadium
+Noevir Stadium Kobe
+Panasonic Stadium Suita
+Kobe Misaki Stadium
+Jamsil Baseball Stadium
+Jamsil Arena
+Gocheok Sky Dome
+Sajik Baseball Stadium
+Gwangju World Cup Stadium
+Jeonju World Cup Stadium
+Ulsan Munsu Football Stadium
+Pyeongchang Olympic Stadium
+Gangneung Ice Arena
+Gangneung Oval
+Alpensia Ski Jumping Centre
+Taipei Dome
+Taipei Arena
+Taichung Intercontinental Baseball Stadium
+National Speed Skating Oval
+Ice Ribbon
+Big Air Shougang
+Mercedes-Benz Arena Shanghai
+Shanghai Indoor Stadium
+Hongkou Football Stadium
+Shanghai Pudong Football Stadium
+Qizhong Forest Sports City Arena
+Shanghai International Tennis Center
+Guangdong Olympic Stadium
+Guangzhou Evergrande Stadium
+Shenzhen Universiade Sports Centre
+Shenzhen Bay Sports Center
+Wuhan Sports Center
+Chengdu Phoenix Hill Sports Park
+Hangzhou Olympic Sports Center
+Big Lotus
+Nanjing Olympic Sports Centre
+Dalian Sports Centre
+Shandong Provincial Stadium
+Hong Kong Coliseum
+Mong Kok Stadium
+Sha Tin Racecourse
+Macau Stadium
+Galaxy Arena
+Singapore Indoor Stadium
+Kallang Stadium
+Jalan Besar Stadium
+Shah Alam Stadium
+Jakarta International Stadium
+Istora Senayan
+Indonesia Arena
+Kapten I Wayan Dipta Stadium
+Gelora Bung Tomo Stadium
+Jakabaring Stadium
+Thammasat Stadium
+Supachalasai Stadium
+Chang International Circuit
+Hua Mak Indoor Stadium
+Rajadamnern Stadium
+Hang Day Stadium
+New Clark City Athletics Stadium
+Panaad Stadium
+Dasarath Stadium
+Changlimithang Stadium
+Sugathadasa Stadium
+Colombo Racecourse
+Kabul Stadium
+Pakhtakor Stadium
+Bunyodkor Stadium
+Astana Arena
+Barys Arena
+Tofiq Bahramov Stadium
+Baku Olympic Stadium
+Baku City Circuit
+Sochi Autodrom
+Kirov Stadium
+Petrovsky Stadium
+Ice Palace Saint Petersburg
+Olimpiyskiy Moscow
+Palace of Sports Luzhniki
+Krylatskoye
+Rheinpark Stadion
+Ernst Abbe Sportfeld
+Olympiahalle
+SAP Arena
+WWK Arena
+Europa-Park Stadion
+Bruchwegstadion
+Benteler-Arena
+Holstein-Stadion
+Ali Sami Yen Stadium
+Istanbul Park
+Ulker Sports Arena
+Konya Metropolitan Municipality Stadium
+Bursa Ataturk Stadium
+Timsah Arena
+Eskisehir New Stadium
+Ankara 19 Mayis Stadium
+Eryaman Stadium
+Ankara Arena
+Arena MRV
+Independencia Stadium
+Estadio Olimpico Monumental Porto Alegre
+Barradao
+Ilha do Retiro
+Estadio dos Aflitos
+Serra Dourada
+Maracanazinho
+Ginasio do Ibirapuera
+Jacarepagua
+Autodromo Internacional Nelson Piquet
+Estadio Libertadores de America
+Estadio Gigante de Arroyito
+Estadio Jorge Luis Hirschi
+Estadio Juan Carmelo Zerillo
+Estadio Diego Maradona La Paternal
+Estadio Tomas Adolfo Duco
+Estadio Florencio Sola
+Termas de Rio Hondo
+Luna Park Buenos Aires
+Gran Parque Central
+Estadio Campeon del Siglo
+Estadio Luis Franzini
+Estadio La Nueva Olla
+Estadio General Pablo Rojas
+Estadio Monumental David Arellano
+Estadio San Carlos de Apoquindo
+Estadio Elias Figueroa Brander
+Estadio George Capwell
+Estadio Atanasio Girardot
+Estadio Pascual Guerrero
+Estadio Olimpico de la UCV
+Estadio Monumental de Maturin
+Estadio Universitario de Caracas
+Estadio Ricardo Saprissa
+Estadio Cuscatlan
+Estadio Olimpico Metropolitano
+Estadio Rommel Fernandez
+Estadio Ciudad de los Deportes
+Estadio Hidalgo
+Estadio Nemesio Diez
+Estadio La Corregidora
+Estadio Caliente
+Estadio Victoria
+Estadio Alfonso Lastras
+Autodromo Hermanos Rodriguez
+Arena Mexico
+Arena Ciudad de Mexico
+Palacio de los Deportes
+Plaza Mexico
+Estadio Latinoamericano
+Estadio Pedro Marrero
+Estadio Quisqueya
+Estadio Hiram Bithorn
+Coliseo de Puerto Rico
+Independence Park Kingston
+Hasely Crawford Stadium
+Estadio Olimpico Felix Sanchez
+koshien|Hanshin Koshien Stadium
+Nagoya Dome|Vantelin Dome Nagoya
+Kyocera Dome Osaka|Osaka Dome
+Fukuoka Dome|PayPay Dome|Mizuho PayPay Dome
+yokohama stadium|Yokohama Stadium Baseball
+Seibu Dome|Belluna Dome
+Zozo Marine Stadium|Chiba Marine Stadium
+International Stadium Yokohama|Nissan Stadium Yokohama
+ajinomoto stadium|Ajinomoto Stadium Tokyo
+Twin Ring Motegi|Mobility Resort Motegi
+incheon munhak stadium|Munhak Stadium
+birds nest|Beijing National Stadium|Bird's Nest Beijing
+water cube|National Aquatics Center|Water Cube Beijing|Ice Cube
+wukesong arena|Cadillac Arena|Wukesong
+tianhe stadium|Guangzhou Tianhe Stadium
+Kai Tak Stadium|Kai Tak Sports Park
+Sepang International Circuit|Sepang
+Merdeka Stadium|Stadium Merdeka
+Axiata Arena|Putra Stadium
+Mandalika International Street Circuit|Mandalika Circuit
+Chang Arena|Buriram United Stadium
+Lumpinee Boxing Stadium|Lumpinee Stadium
+my inh national stadium|My Dinh Stadium
+philippine arena|Philippine Arena Bocaue
+sm mall of asia arena|Mall of Asia Arena
+national stadium dhaka|Bangabandhu National Stadium
+milliy stadium|Milliy Stadioni
+almaty central stadium|Central Stadium Almaty
+markazii jumhuriyavii stadium|Republican Stadium Dushanbe
+dolen omurzakov stadium|Spartak Stadium Bishkek
+Vazgen Sargsyan Republican Stadium|Republican Stadium Yerevan
+Boris Paichadze Dinamo Arena|Dinamo Arena Tbilisi
+Kazan Arena|Ak Bars Arena
+Fisht Olympic Stadium|Fisht Stadium
+VTB Arena|Dynamo Stadium Moscow
+cska arena|Arena CSKA
+Ekaterinburg Arena|Central Stadium Yekaterinburg
+solidarnost samara arena|Cosmos Arena
+Krasnodar Stadium|Ozon Arena
+megasport sport palace|Megasport Arena
+Lokomotiv Stadium Moscow|RZD Arena
+Torpedo Stadium|Eduard Streltsov Stadium
+luzhniki stadium|Luzhniki Olympic Complex|Central Lenin Stadium|Grand Sports Arena Luzhniki
+allianz arena|Allianz Arena Munich|Fussball Arena Munchen
+signal iduna park|Westfalenstadion|Signal Iduna
+mhparena|Mercedes-Benz Arena Stuttgart|MHPArena Stuttgart|Neckarstadion|Gottlieb-Daimler-Stadion
+Volkswagen Arena|Wolfsburg Arena
+Red Bull Arena Leipzig|Zentralstadion
+PreZero Arena|Rhein-Neckar-Arena
+Dreisamstadion|Schwarzwald-Stadion
+Mewa Arena|Opel Arena
+Merkur Spiel-Arena|Esprit Arena|LTU Arena|Rheinstadion
+niedersachsenstadion|Heinz von Heiden Arena|AWD-Arena|HDI-Arena
+Vonovia Ruhrstadion|Ruhrstadion
+Stadion an der Alten Forsterei|An der Alten Forsterei
+Millerntor-Stadion|Millerntor
+volksparkstadion|Imtech Arena|AOL Arena
+Wildparkstadion|BBBank Wildpark
+Fritz-Walter-Stadion|Betzenberg
+msv arena|Schauinsland-Reisen-Arena|MSV-Arena Duisburg
+sinan erdem dome|Sinan Erdem
+Medical Park Arena|Papara Park|Senol Gunes Stadium
+Corendon Airlines Park|Antalya Stadium
+Vila Belmiro|Urbano Caldeira
+Estadio Sao Januario|Sao Januario
+Nilton Santos Stadium|Engenhao|Olympic Stadium Rio|Estadio Olimpico Nilton Santos
+estadio beira rio|Beira-Rio
+arena da baixada|Arena da Baixada Curitiba
+Couto Pereira|Estadio Couto Pereira
+castelao|Arena Castelao
+arena fonte nova|Arena Fonte Nova Salvador
+arena pernambuco|Arena Pernambuco Recife
+arena das dunas|Arena das Dunas Natal
+estadio nacional mane garrincha|Mane Garrincha
+arena pantanal|Arena Pantanal Cuiaba
+arena da amazonia|Arena da Amazonia Manaus
+el monumental|Estadio Monumental Buenos Aires|Monumental de Nunez|Estadio Mas Monumental
+la bombonera|La Bombonera Buenos Aires|Estadio Alberto J. Armando
+Cilindro de Avellaneda|Estadio Presidente Peron
+Estadio Pedro Bidegain|Nuevo Gasometro
+jose amalfitani stadium|Estadio Jose Amalfitani
+Estadio Marcelo Bielsa|Coloso del Parque
+estadio unico diego armando maradona|Estadio Ciudad de La Plata|Estadio Unico de La Plata
+estadio mario alberto kempes|Estadio Mario Kempes|Chateau Carreras
+estadio malvinas argentinas|Estadio Malvinas Argentinas Mendoza
+Autodromo Oscar Galvez|Autodromo de Buenos Aires
+estadio centenario|Estadio Centenario Montevideo
+estadio defensores del chaco|Estadio Defensores del Chaco Asuncion
+julio martinez pradanos national stadium|Estadio Nacional Julio Martinez
+sausalito stadium|Estadio Sausalito Vina del Mar
+Estadio Alejandro Villanueva|Matute
+atahualpa olympic stadium|Estadio Olimpico Atahualpa Quito
+Estadio Rodrigo Paz Delgado|Casa Blanca Quito
+Estadio Monumental Banco Pichincha|Estadio Banco Pichincha
+costa rica national stadium|Estadio Nacional de Costa Rica
+Estadio Mateo Flores|Estadio Doroteo Guamuch Flores
+estadio azteca|Estadio Azteca Mexico City|Estadio Banorte
+Estadio Corona|Estadio TSM Corona
+estadio cuauhtemoc|Estadio Cuauhtemoc Puebla
+Estadio Leon|Estadio Nou Camp Leon
 
 [drop]
 # Data answers that are not a famous stadium, arena or sports ground: a generic word or temporary venue name, a

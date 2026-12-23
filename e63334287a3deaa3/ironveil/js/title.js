@@ -1,4 +1,4 @@
-/* Midnight Ops: the loading screen and the title menu (December 2026, after Call of Duty: Ghosts). Both are dark, with
+/* WWII: Frontline: the loading screen and the title menu (December 2026, after Call of Duty: Ghosts). Both are dark, with
    a big masked soldier on the right and the menu on the left as a stack of thin bars, the chosen one lit, with a line
    under it saying what it does. Everything here is made in code as the page opens:
    - the soldier (paint): a close three-quarter bust of a special-forces operator in the soldiers' modern kit (gear.js),
@@ -364,31 +364,32 @@ void main(){
   }
 
   /* ---- what is loading (and a tip), and the title menu ---- */
-  const TIPS = ['Every wound heals a little less than the one before. Coming back in at a checkpoint puts you right.', 'A red dot on the radar is a man who has just fired, or one your squad can see.',
+  const TIPS = ['Pale blue bands on both arms: one of yours. No bands: one of theirs.', 'Every wound heals a little less than the one before. The next checkpoint puts you right.', 'A red dot on the radar is a man who has just fired, or one your squad can see.',
     'Stay low and out of the light: they take longer to see you.', 'A grenade gets men out from behind cover.', 'A charge needs a clear line: no wall between you and the target.',
     'Out of fire for a few seconds, your health starts to come back.', 'From behind, the rifle butt kills without a sound.'];
-  const DESC = { 'b-story': 'How the section got here: the campaign so far, and the film that opens this mission.', 'b-missions': 'Pick any mission you have opened. The ones you have finished show your best grade.', 'b-settings': 'Graphics, difficulty, look speed, sound, blood and the hints.',
+  const DESC = { 'b-cont': 'Carry on from your last checkpoint.', 'b-locker': 'Looks for your guns and sleeves: some you earn, and none change how you fight.', 'b-story': 'How the section got here: the campaign so far, and the film that opens this mission.', 'b-missions': 'Pick any mission you have opened. The ones you have finished show your best grade.', 'b-settings': 'Graphics, difficulty, look speed, sound, blood and the hints.',
     'b-controls': 'Every key, and how to play on a phone or tablet.', 'b-back': 'Leave for the Back Room.' };
   function bootInfo() {
     const MO = window.MO; if (!MO || !MO.missions || !MO.missions.pick) return; const d = MO.missions.pick(), t = $('boot-tag'), tip = $('boot-tip');
-    if (t && d) t.textContent = 'M' + d.num + '  ·  ' + MO.T(d.title) + '  ·  ' + MO.T(d.stamp || d.place || '');
+    if (t && d) t.textContent = (d.num ? 'M' + d.num + '  ·  ' + MO.T(d.title) + '  ·  ' : '') + MO.T(d.stamp || d.place || '');      // (Warzone's maps have no number, and the name is already above)
     if (tip) tip.textContent = MO.T(TIPS[Math.floor(Math.random() * TIPS.length)]);
   }
   /* a stack of bars (the title's menu, and the content note's two): up and down (or W and S) move the lit bar while its
      screen is shown, the mouse lights what it is over, focus follows; onPick(bar) for anything else a bar changes */
   function bars(box, screen, onPick) {
     const MO = window.MO; if (!box || !screen || !MO) return;
-    const items = [].slice.call(box.querySelectorAll('.btn'));
-    const pick = (b) => { if (!b) return; items.forEach((x) => x.classList.toggle('sel', x === b)); if (onPick) onPick(b); };
-    items.forEach((b) => { b.addEventListener('focus', () => pick(b)); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { pick(b); b.focus({ preventScroll: true }); } }); });
+    const list = () => [].slice.call(box.querySelectorAll('.btn')).filter((b) => !b.hidden);      // (asked for each time: the Locker's button may join the menu later)
+    const pick = (b) => { if (!b) return; list().forEach((x) => x.classList.toggle('sel', x === b)); if (onPick) onPick(b); };
+    const at = (e) => { const b = e.target.closest && e.target.closest('.btn'); return b && box.contains(b) ? b : null; };
+    box.addEventListener('focusin', (e) => pick(at(e))); box.addEventListener('pointerover', (e) => { const b = at(e); if (b && e.pointerType === 'mouse' && document.activeElement !== b) { pick(b); b.focus({ preventScroll: true }); } });
     document.addEventListener('keydown', (e) => { if (!screen.classList.contains('on')) return; const up = e.key === 'ArrowUp' || e.code === 'KeyW', dn = e.key === 'ArrowDown' || e.code === 'KeyS'; if (!up && !dn) return;
-      e.preventDefault(); let i = items.findIndex((x) => x.classList.contains('sel')); i = (i + (dn ? 1 : items.length - 1)) % items.length; items[i].focus({ preventScroll: true }); pick(items[i]);
+      e.preventDefault(); const items = list(); let i = items.findIndex((x) => x.classList.contains('sel')); i = (i + (dn ? 1 : items.length - 1)) % items.length; items[i].focus({ preventScroll: true }); pick(items[i]);
       if (MO.audio && MO.audio.ready) MO.audio.play('ui_hover', { vol: 0.4 }); });
-    pick(items[0]);
+    pick(list()[0]);
   }
   function menu() {
     const MO = window.MO, line = $('t-line'), desc = $('t-desc');
-    bars($('t-menu'), $('title'), (b) => { const t = DESC[b.id]; line.hidden = !!t; desc.hidden = !t; if (t) desc.textContent = MO.T(t); });
+    bars($('t-menu'), $('title'), (b) => { const t = DESC[b.id]; line.classList.toggle('off', !!t); desc.classList.toggle('off', !t); if (t) desc.textContent = MO.T(t); });
     bars($('n-menu'), $('note'));
   }
 

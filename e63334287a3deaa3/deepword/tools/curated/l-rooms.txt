@@ -121,6 +121,113 @@ jack and jill bathroom
 [deep]
 
 [add]
+Throne room
+Swimming pool room
+Bakehouse
+Brewhouse
+Treasury
+Audience chamber
+Drawing room formal|formal living room
+Open plan kitchen
+Kitchen diner
+Wine cave
+Loft bedroom
+Twin room
+Nursery room
+Summer house
+Atrium room
+Reception hall
+Grand hall
+Office space
+Den office
+Library room
+Writing room
+Cosy room
+Cubby
+Cubby hole|cubbyhole
+Fireplace room
+Family den
+Ping pong room
+Bowling room
+Sports room
+Hammam
+Bridal suite
+Junior suite
+Wardrobe room
+Gun safe room
+Food store
+Cool room
+Root cellar room
+Mangle room
+Side entrance
+Water tank room
+Pump room
+Workshop garage
+Double garage
+Single garage
+Hay loft
+Hayloft
+Tack room
+Feed room
+Fish room
+Reptile room
+Craft studio
+Model room
+Museum room
+Trophy cabinet room
+Memorabilia room
+Sports den
+Man cave garage
+Teen hangout
+Chill room
+Half landing
+Gallery landing
+Balcony room
+Attic storage
+Attic study
+Panic room bunker
+Basement den
+Cellar bar
+Receiving room
+Banqueting hall
+Banquet hall
+Serving room
+Butlers room
+Servants bedroom
+Nannys room
+Au pair suite
+Cook's room
+Chauffeurs flat
+Ladies maid room
+Boot hall
+Closet chamber
+Cabinet
+Study chamber
+Oratory
+Chapel room
+Butsuma
+Musalla
+Ondol room
+Sarang
+Anbang
+Diwan khana
+Dalan
+Vestibule entry
+Atrium hall
+Greenhouse room
+California room
+Box closet
+Bonus space
+Rec hall
+Music salon
+Smoking lounge
+Whisky room
+Tasting cellar
+Brewing room
+Cheese cave
+Meat locker
+Pastry room
+Summer kitchen room
 # ---- more spellings for answers the list already has
 kitchen|kitchens|the kitchen|kichen|kitchin|eat in kitchen|galley kitchen|galley|cookhouse
 bedroom|bedrooms|bed room|my room|my bedroom|bedchamber|bed chamber|chamber|sleeping room|sleeping quarters|bedrom|second bedroom|third bedroom|back bedroom|front bedroom|small bedroom|single bedroom|double bedroom
@@ -313,6 +420,340 @@ Gear room|ski room|drying room|bike room|equipment room
 Smoking room|cigar room|smoking parlor|smoking parlour
 Observatory|home observatory
 Cloffice|closet office
+Ice house
+State room
+Vanity room
+Coal shed
+Wood store|log store
+Dormer room
+Sub-basement
+Casino room
+Projection room
+Listening room
+Rehearsal room
+Romper room
+Kosher kitchen
+Wet kitchen
+Dry kitchen
+Coffee bar
+Porte cochere
+Cloister
+Zaguan
+Sarangbang
+Zenana
+Liwan
+Iwan
+Harem
+Selamlik
+Haremlik
+Sala
+Exedra
+Oecus
+Andron
+Gynaeceum
+Balneum
+Caldarium
+Tepidarium
+Frigidarium
+Presence chamber
+Bottlery
+Screens passage
+Oriel
+Cabinet of curiosities|wunderkammer|kunstkammer
+Studiolo
+Housemaids closet
+Knife room
+Day room
+Business room
+Fish larder
+Stewards room
+Footmens room
+Valets room
+Governess room
+Lying-in room
+Birthing room|borning room
+Hall chamber
+Parlor chamber
+Kitchen chamber
+Best room
+Best parlor
+Back parlor|back parlour
+Double parlor
+Summer parlor
+Winter parlor
+Dining parlor
+Drop zone
+Command center
+Pocket office
+Homework nook
+Scrapbook room
+Aviary
+Cabana
+Cedar closet
+Fur vault
+Hat closet
+Reach-in closet
+Toy closet
+Garage apartment
+Carriage house|coach house
+Stable
+Bedsit|bedsitting room
+Downstairs bathroom
+Quarter bath
+Pool bath
+Tub room
+Office nook
+VR room
+Server closet
+Sculpture studio
+Metal shop
+Machine shop
+Garage gym
+Editing suite
+Drum room
+Guitar room
+Instrument room
+Zendo
+Home chapel
+Tanning room
+Entrance foyer
+Guest cloakroom
+Three car garage
+Detached garage
+Beer cellar
+Canning room
+Apple store
+Caretakers flat
+Lodgers room
+Rental suite
+Lounge diner
+Living dining room
+Through lounge
+Middle room
+Informal dining room
+Coffee room
+Ladies parlor
+Hunting room
+Fishing room
+Surfboard room
+Boathouse|boat house
+Palm house
+Fernery
+Vinery
+Garden store
+Chimney corner
+Under eaves room
+Cockloft
+Sky parlor
+Widow's watch
+Porter's lodge
+Guard room|guardroom
+Royal apartment|state apartment
+State dining room
+State drawing room
+Council chamber
+Marble hall
+Entrance lobby
+Lift lobby|elevator lobby
+Garbage room|bin store|trash room
+Recycling room
+Mail room|post room
+Package room
+Parcel closet
+Bicycle storage
+Stroller room|pram store|buggy store
+Meter cupboard
+Fuse cupboard
+Ash pit
+Pellet room
+Oil tank room
+Cistern room
+Well room
+Spring house
+Smokehouse
+Bake oven room
+Refectory
+Glass pantry
+Pot wash
+Wash-up room
+Cold kitchen
+Family kitchen
+Country kitchen
+Farmhouse kitchen
+Open kitchen
+Kitchen nook
+Coffee station
+Juice bar
+Snack bar
+Cheese room
+Apple loft
+Grain loft
+Granary
+Studio loft
+Artist loft
+Garret studio
+Drawing studio
+Design studio
+Weaving room
+Loom room
+Spinning room
+Needlework room
+Embroidery room
+Jewelry studio
+Glass studio
+Ceramics studio
+Kiln room
+Forge
+Smithy
+Carpentry shop
+Paint room
+Finishing room
+Repair shop
+Bike workshop
+Car workshop
+Security room
+CCTV room
+Monitoring room
+Wiring closet
+AV closet
+Projection booth
+Home stage
+Karaoke room
+Disco room
+Entertaining room
+Entertainment room
+Pub room|home pub
+Speakeasy
+Tiki bar
+Whiskey room
+Bourbon room
+Champagne room
+Cocktail lounge
+Hookah lounge|shisha room
+Card parlor
+Chess room
+Board game room
+Puzzle room
+Model railway room
+Slot car room
+Darts room
+Table tennis room
+Foosball room
+Indoor putting green
+Batting cage
+Indoor playground
+Shooting range
+Archery range
+Fencing room
+Boxing gym
+Wrestling room
+Pilates studio
+Spin room
+Cardio room
+Stretching room
+Barre studio
+Physio room
+Therapy room
+Treatment room
+Salt room
+Float room
+Nap room
+Thinking room
+Contemplation room
+Library nook
+Archive room
+Records room
+File room
+Document room
+Print room
+Copy room
+Stationery cupboard
+Mail nook
+Planning room
+Project room
+War room
+Consulting room
+Client room
+Counting room
+Cash room
+Jewel room
+Treasure room
+Exhibition room
+Sculpture gallery
+Tapestry room
+Curio room
+Antique room
+Armor hall
+Weapons room
+Sword room
+Knights hall
+Hunting hall
+Taxidermy room
+Fly tying room
+Rod room
+Kennel room
+Whelping room
+Puppy room
+Litter box room
+Bird room
+Aquarium room
+Terrarium room
+Vivarium
+Butterfly room
+Honey house
+Brooder room
+Incubator room
+Loose box
+Harness room
+Saddle room
+Carriage room
+Coach room
+Wagon shed
+Tractor shed
+Machine shed
+Implement shed
+Boat shed
+Canoe shed
+Kayak store
+Dive room
+Outdoor shower
+Pool changing room
+Pool cabana
+Pool equipment room
+Pump house
+Filter room
+Sauna changing room
+Sun terrace
+Covered deck
+Enclosed patio
+Enclosed deck
+Enclosed balcony
+Glazed veranda
+Winter porch
+Summer porch
+Dining porch
+Kitchen porch
+Laundry porch
+Side porch
+Rear porch
+Entry porch
+Storm porch
+Screen room
+Lath house
+Shade house
+Tea house
+Garden pavilion
+Garden office
+Garden studio
+Garden gym
+Shed office|shoffice
+Man shed
+Bar shed
+Playhouse
+Tree house|treehouse
+Wendy house
+Cubby house
+Den under the stairs
 
 [drop]
 # Rooms, but not rooms in a house: school, hospital, hotel, office, court, ship and theatre rooms from the data.

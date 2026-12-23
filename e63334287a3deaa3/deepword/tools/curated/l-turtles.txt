@@ -117,6 +117,184 @@ bog turtle
 [deep]
 
 [add]
+proterochersis
+palaeochersis
+glyptops
+basilemys
+adocus
+naomichelys
+sinemys
+xinjiangchelys
+plesiochelys
+solnhofia
+santanachelys
+bothremys
+taphrosphys
+bouliachelys
+mesodermochelys
+eosphargis
+cratochelone
+gigantatypus
+atlantochelys
+aspideretoides
+axestemys
+hoplochelys
+echmatemys
+chisternon
+boremys
+plesiobaena
+palatobaena
+trinitichelys
+warkalania
+crossochelys
+otwayemys
+kallokibotion
+mongolochelys
+manchurochelys
+ordosemys
+sahonachelys
+bauruemys
+roxochelys
+yaminuechelys
+dinochelys
+uluops
+pleurosternon
+dorsetochelys
+eileanchelys
+condorchelys
+indochelys
+heckerochelys
+sichuanchelys
+eastern hermanns tortoise
+gulf coast spiny softshell
+texas spiny softshell
+eastern spiny softshell
+guadalupe spiny softshell
+pallid spiny softshell
+midland smooth softshell
+gulf coast smooth softshell
+western spiny softshell
+mexican box turtle
+yucatan box turtle
+western pond turtle|pacific pond turtle
+southwestern pond turtle
+northwestern pond turtle
+indian sawback turtle
+spotted pond turtle
+giant snake necked turtle|northern long necked turtle
+saddleback tortoise|saddleback galapagos tortoise
+domed tortoise
+mashona hinged terrapin
+pan hinged terrapin
+green turtle
+kleinmanns tortoise
+indian star tortoise
+madagascar spider tortoise
+angonoka
+bowsprit tortoise
+parrot beaked tortoise
+greater padloper
+karoo padloper
+nama padloper
+san cristobal giant tortoise
+espanola giant tortoise
+volcan darwin tortoise
+cerro azul tortoise
+agassizs desert tortoise
+morafkas desert tortoise
+mojave desert tortoise
+african spurred tortoise
+golden greek tortoise
+ibera tortoise
+armenian tortoise
+libyan tortoise
+algerian tortoise
+sri lankan star tortoise
+megalochelys|atlas tortoise
+hesperotestudo
+colossochelys
+ninjemys
+niolamia
+psephophorus
+pappochelys
+eunotosaurus
+kayentachelys
+australochelys
+chinlechelys
+desmatochelys
+allopleuron
+toxochelys
+ctenochelys
+puentemys
+titanochelon
+cylindraspis
+common musk turtle
+stinkpot|stinkpot turtle
+red eared terrapin
+pond slider
+common slider
+river cooter
+suwannee cooter
+eastern river cooter
+hieroglyphic river cooter
+florida cooter
+northern diamondback terrapin
+texas diamondback terrapin
+ornate diamondback terrapin
+mangrove terrapin
+carolina diamondback terrapin
+sabine map turtle
+yellow margined box turtle
+flowerback box turtle
+asian yellow pond turtle
+smiths roofed turtle
+crowned river turtle
+annam leaf turtle|annam pond turtle
+leyte pond turtle
+cantors giant softshell turtle
+nile softshell turtle
+northern chinese softshell turtle
+fly river turtle
+east african black mud turtle
+west african side necked turtle
+giant south american river turtle
+geoffroys side necked turtle|geoffroys toad headed turtle
+common toad headed turtle
+hilaires toad headed turtle
+gibba turtle
+broad shelled turtle|broad shelled snake necked turtle
+northern snapping turtle|northern australian snapping turtle
+white throated snapping turtle
+red faced turtle|victoria river red faced turtle
+jardine river turtle
+worrells turtle
+steindachners turtle|dinner plate turtle
+florida snapping turtle
+mississippi mud turtle
+key mud turtle
+big bend mud turtle
+stripe necked musk turtle
+intermediate musk turtle
+chiapas giant musk turtle
+north american wood turtle
+ornate wood turtle
+brazilian slider
+colombian slider
+venezuelan slider
+puerto rican slider
+spanish pond turtle
+stripe necked terrapin|mediterranean turtle
+western caspian turtle
+pink belly side neck turtle|pink bellied side necked turtle
+siebenrocks snake necked turtle
+slider
+pleurodire
+cryptodire
+marine turtle
+spiny hill turtle
+keeled hill turtle
+asian giant tortoise
+sulcata tortoise
 # ---- more spellings for answers the list already has
 sea turtle|sea turtles|ocean turtle|sea tortoise
 tortoise|tortoises|land turtle|land tortoise|tortus|tortuse|tortis|tortiose|tortuga
@@ -212,6 +390,664 @@ Proganochelys
 Odontochelys
 Carbonemys|coal turtle
 Protostega
+Cumberland turtle
+Eastern musk turtle
+Common map turtle
+Graptemys
+Red-bellied turtle
+Northern red-bellied turtle
+Plymouth red-bellied turtle
+Eastern chicken turtle
+Western chicken turtle
+Florida chicken turtle
+Mississippi diamondback terrapin
+Gulf diamondback
+Florida east coast terrapin
+Mangrove diamondback terrapin
+Western box turtle
+Gulf box turtle
+Spotted box turtle Mexican
+Southeast Asian box turtle
+Golden-headed box turtle
+Three-striped box turtle
+Chinese three-striped box turtle
+Keeled box turtle Chinese
+Chinese box turtle yellow margined
+Ryukyu yellow-margined box turtle
+Snail-eating turtle
+Black-breasted hill turtle
+Common box turtle
+Mud turtle Eastern
+Yellow mud turtle Illinois
+Sonoran mud turtle
+Common mud turtle
+Flattened musk turtle Alabama
+Florida snapper
+Sculptured turtle
+Black pond turtle Indian
+Spotted turtle Clemmys
+Clemmys
+Glyptemys
+Emys
+Emydoidea
+Chrysemys
+Pseudemys
+Trachemys
+Terrapene
+Kinosternon
+Sternotherus
+Chelydra
+Macrochelys
+Apalone
+Trionyx
+Pelodiscus
+Chelonia
+Caretta
+Eretmochelys
+Lepidochelys
+Natator
+Dermochelys
+Testudo
+Geochelone
+Chelonoidis
+Aldabrachelys
+Astrochelys
+Gopherus
+Kinixys
+Malacochersus
+Psammobates
+Homopus
+Chersina
+Pyxis
+Indotestudo
+Manouria
+Centrochelys
+Stigmochelys
+Chelus
+Chelodina
+Emydura
+Elseya
+Elusor
+Rheodytes
+Podocnemis
+Pelomedusa
+Pelusios
+Carettochelys
+Platysternon
+Mauremys
+Cuora
+Cyclemys
+Heosemys
+Geoemyda
+Batagur
+Kachuga
+Pangshura
+Orlitia
+Siebenrockiella
+Malayemys
+Rhinoclemmys
+Sacalia
+Chinemys
+Ocadia
+Notochelys
+Morenia
+Hardella
+Geoclemys
+Melanochelys
+Vijayachelys
+Leucocephalon
+Dogania
+Amyda
+Chitra
+Pelochelys
+Nilssonia
+Lissemys
+Cyclanorbis
+Cycloderma
+Cyclemys dentata
+Asian leaf turtle Cyclemys
+Black spotted pond turtle
+Crowned river turtle Hardella
+Malayan box turtle Cuora amboinensis
+Coin turtle
+Golden coin box turtle
+Indian tortoise
+Elongated tortoise Indotestudo
+Impressed tortoise Manouria
+Brown tortoise
+Burmese brown tortoise
+Black giant tortoise|Burmese black mountain tortoise
+Burmese mountain tortoise
+Mountain tortoise
+Moorish tortoise
+Iberian tortoise
+Anamur tortoise
+Golden Greek
+Mesopotamian tortoise
+Steppe tortoise
+Central Asian tortoise
+Afghan tortoise
+Four-toed tortoise
+Kazakh tortoise
+Hermann's tortoise eastern
+Dalmatian tortoise
+Leith's tortoise
+Marginated tortoise Sardinian
+Sardinian marginated tortoise
+Weissinger's tortoise
+South African leopard tortoise
+Mountain tortoise African
+Bell's hingeback
+Home's hingeback
+Serrated hingeback
+Speke's hingeback
+Natal hingeback
+Forest hingeback
+Lobatse hingeback
+Pancake tortoise Tanzanian
+Tent tortoise African
+Kalahari tent tortoise
+Speckled dwarf tortoise
+Parrot-beaked padloper
+Greater dwarf tortoise
+Karoo dwarf tortoise
+Namaqualand speckled tortoise
+Boulenger's padloper
+Angulated tortoise
+Geometric tortoise South African
+Serrated star tortoise
+Kalahari geometric tortoise
+Radiated tortoise Madagascar
+Angonoka tortoise
+Flat-tailed tortoise
+Flat-backed tortoise
+Madagascar flat-tailed tortoise
+Kapidolo
+Spider tortoise Madagascar
+Common spider tortoise
+Northern spider tortoise
+Española tortoise
+Hood Island tortoise
+Santa Cruz tortoise
+San Cristóbal tortoise
+Floreana tortoise
+Wolf Volcano tortoise
+Darwin Volcano tortoise
+Cerro Azul giant tortoise
+Sierra Negra tortoise
+Alcedo tortoise
+Volcán Alcedo tortoise
+Fernandina tortoise
+Fernandina giant tortoise
+Pinzón tortoise
+Santiago tortoise
+James Island tortoise
+Rábida tortoise
+Chatham Island tortoise
+Aldabra giant tortoise
+Seychelles tortoise
+Arnold's giant tortoise
+Hololissa
+Mauritius giant tortoise
+Rodrigues giant tortoise
+Réunion tortoise
+Malagasy giant tortoise
+Grandidier's giant tortoise
+Abingdon Island tortoise
+Brazilian giant tortoise
+Forest tortoise South American
+Argentine tortoise
+Chaco tortoise Argentine
+Patagonian tortoise
+Bolson tortoise Mexican
+Mexican giant tortoise
+Berlandier's tortoise
+Texas gopher tortoise
+Sonoran tortoise
+Goode's thornscrub tortoise
+Sinaloan thornscrub tortoise
+Thornscrub tortoise
+Florida gopher tortoise
+Cumberland slider turtle
+Yellow-bellied cooter
+Albino red-eared slider
+Pastel red-eared slider
+Caramel pink red-eared slider
+Ghost red-eared slider
+Pastel slider
+Hypomelanistic slider
+Albino painted turtle
+Albino snapping turtle
+Albino sulcata
+Ivory sulcata
+White sulcata
+Albino map turtle
+Albino softshell
+Albino box turtle
+Leucistic turtle
+Water turtle
+Swamp turtle
+Marsh turtle
+Bog terrapin
+Mud terrapin
+Brackish water terrapin
+Hard-shelled sea turtle
+Leatherback sea turtle
+Leathery turtle
+Lute turtle
+Luth
+Trunkback turtle
+Kemp's ridley sea turtle
+Atlantic ridley
+Pacific ridley
+Olive ridley sea turtle
+Hawksbill sea turtle
+Loggerhead sea turtle
+East Pacific green turtle
+Pacific green sea turtle
+Atlantic green sea turtle
+Galápagos green sea turtle
+Painted river terrapin
+Three-striped batagur
+Burmese roofed terrapin
+Red-crowned roof turtle
+Sundarban river terrapin
+Mangrove terrapin Asian
+Batagur baska
+Southern river terrapin Batagur affinis
+Royal turtle
+Tuntong laut
+Painted batagur
+Malayan giant turtle Orlitia
+Giant Asian pond terrapin
+Black marsh turtle Siebenrockiella
+Philippine pond turtle
+Spiny terrapin
+Spiny hill terrapin
+Hill turtle
+Keeled leaf turtle
+Asian keeled box turtle
+Thai leaf turtle
+Mountain leaf turtle
+Mekong snail-eater
+Rice paddy turtle
+Chinese pond turtle
+Reeves' turtle Chinese three-keeled
+Chinese three-keeled pond turtle
+Chinese striped turtle
+Japanese turtle
+Japanese stone turtle
+Ishigame
+Japanese pond terrapin
+Vietnamese leaf turtle
+Ryukyu leaf turtle
+Big-headed turtle Chinese
+Platysternon megacephalum
+Eagle-beaked turtle
+Asian big-headed turtle
+Pig-nosed softshell
+Pitted-shelled turtle
+Australian softshell
+Oblong snake-necked turtle
+Narrow-breasted snake-necked turtle
+Broad-shelled river turtle
+Giant snake-necked
+Murray turtle
+Murray River short-necked turtle
+Short-necked turtle
+Irwin's snapping turtle
+Bum-breathing turtle
+Fitzroy River bum-breathing turtle
+White-throated snapper
+Western swamp tortoise
+Western short-necked turtle
+Red-bellied short-necked
+Painted short-necked turtle
+Gulf snapper
+Brisbane River turtle
+Johnstone River turtle
+Victoria River snapping turtle
+New Guinea giant softshell
+New Guinea painted turtle
+Spotted-bellied side-necked turtle
+Big-headed side-necked turtle
+Amazon river turtle
+Arrau
+Terecay
+Six-tubercled river turtle
+Red-headed river turtle
+Magdalena river side-necked turtle
+Madagascar big-headed side-necked turtle
+Helmeted terrapin
+Marsh terrapin
+Cape terrapin
+Hinged terrapin
+Black terrapin
+Pan terrapin
+Serrated hinged terrapin African
+Yellow-bellied hinged terrapin
+Okavango hinged terrapin
+Turkana hinged terrapin
+Upemba terrapin
+West African side-neck
+Mud turtle African
+East African serrated mud turtle
+Lake Tanganyika turtle
+Nile soft-shelled turtle
+Trionyx triunguis
+African flapshell
+Senegal flapshell
+Zambezi soft-shelled turtle
+Aubry's softshell
+Leatherback softshell
+Chinese soft-shelled turtle
+Shanghai softshell
+Swinhoe's softshell
+Red River giant softshell
+Cantor's giant softshell
+Frog-faced softshell
+Asian giant soft-shelled turtle
+Indian narrow-headed softshell
+Peacock softshell
+Indian peacock soft-shelled
+Burmese peacock soft-shelled
+Leith's soft-shelled
+Ganges softshell
+Indian flap-shelled turtle
+Burmese flap-shelled turtle
+Malayan soft-shelled
+Wattle-necked softshell
+Southeast Asian softshell Amyda
+Northern Vietnamese softshell
+Black softshell Nilssonia nigricans
+Kachuga turtle
+Indian roof turtle
+Sind tent turtle
+Assam roofed
+Brown roofed
+Smith's roofed
+Three-striped roofed
+Crowned river terrapin
+Indian sawback
+Eyed turtle
+Indian eyed turtle Morenia
+Burmese eyed turtle Morenia
+Spiny-necked turtle
+Indian swamp turtle
+Black spotted turtle
+Ceylon terrapin
+Sri Lankan black turtle
+Cochin forest cane turtle
+Travancore forest turtle
+Cane turtle Vijayachelys
+Arakan forest turtle Heosemys depressa
+Giant Asian pond turtle Heosemys grandis
+Spiny turtle Heosemys spinosa
+Forsten's tortoise Sulawesi
+Philippine forest turtle Siebenrockiella leytensis
+Palawan forest turtle
+Palawan turtle
+Bornean river turtle
+Malaysian giant turtle Orlitia
+Asian brown giant tortoise
+Burmese star
+Indian star
+Sri Lankan star
+Leopard tortoise Ethiopian
+Giant leopard tortoise
+Babcock leopard tortoise
+Stigmochelys pardalis
+Eastern Hermann's
+Western Hermann's
+Testudo hermanni
+Testudo graeca
+Testudo marginata
+Testudo kleinmanni
+Testudo horsfieldii
+Spur-thigh
+Russian tortoise Kazakh
+Russian tortoise Afghan
+Ibera Greek tortoise
+Tunisian spur-thighed tortoise
+Moroccan spur-thighed
+Libyan Greek tortoise
+Algerian Greek tortoise
+Turkish tortoise
+Syrian tortoise
+Israeli tortoise
+Persian tortoise
+Iranian tortoise
+Zarudny's tortoise
+Middle Eastern tortoise
+Anatolian tortoise
+Pygmy marginated tortoise
+Egyptian tortoise Testudo kleinmanni
+Negev tortoise Werner's
+Werner's tortoise
+Brazilian red-footed
+Bolivian red-footed tortoise
+Paraguayan red-footed tortoise
+Colombian red-footed tortoise
+Venezuelan red-footed tortoise
+Northern red-footed tortoise
+Guyana red-footed tortoise
+Yellow-footed tortoise Brazilian
+South American yellow-footed tortoise
+Giant yellow-footed tortoise
+Common box tortoise
+Eastern box tortoise
+Florida box tortoise
+Three-toed box
+Ornate box
+Coahuila box turtle
+Aquatic box turtle
+Spotted box
+Mexican box
+Western ornate box turtle
+Mexican wood turtle
+Central American wood turtle
+Furrowed wood turtle Central American
+Painted wood turtle Central American
+Brown land turtle
+Black river turtle
+Colombian wood
+Rhinoclemmys pulcherrima
+Ornate wood
+Spot-legged wood
+Ecuadorian wood turtle
+Nicaraguan wood turtle
+Honduran wood turtle
+Costa Rican wood turtle
+Yucatan mud turtle
+Mexican rough-footed mud turtle
+Tabasco mud
+Jalisco mud
+Chiapas mud turtle
+Oaxaca mud
+Alamos mud
+Herrera's mud
+Durango mud
+Scorpion mud
+Red-cheeked mud turtle
+Pacific coast giant musk turtle
+Mexican giant musk turtle
+Narrow-bridged musk
+Chopontil
+Tres lomos
+Mexican musk
+Central American river turtle
+Dermatemys
+Tabasco turtle
+Hicatee
+Hickatee turtle
+River turtle Central American
+Cuban slider turtle
+Hispaniolan slider turtle
+Jamaican slider turtle
+Antillean slider
+Bahamas slider
+Cat Island slider
+Inagua slider
+West Indian slider
+Ornate slider Mexican
+Mexican slider
+Big Bend slider turtle
+Yaqui slider turtle
+Rio Grande slider
+Fuerte slider
+Nayarit slider
+Huastecan slider
+Nicaraguan slider turtle
+Colombian slider turtle
+Venezuelan slider turtle
+Black-bellied slider
+Argentine slider
+South American slider
+Trinidad slider
+Darién slider
+Panamanian slider
+Chiapas slider
+Belize slider
+Peninsula cooter Florida
+Florida red-bellied
+Alabama red-bellied
+Northern red-bellied
+Rio Grande river cooter
+Texas cooter
+Missouri River cooter
+Coastal plain cooter Florida
+Concinna cooter
+Hieroglyphic cooter
+Slider turtle
+Red-eared slider turtle
+Yellow-bellied slider turtle
+Map turtle Ouachita
+Northern map
+False map
+Mississippi map
+Black-knobbed sawback
+Yellow-blotched sawback
+Ringed sawback
+Alabama map
+Barbour's map
+Escambia map
+Pascagoula map
+Pearl River map
+Texas map
+Cagle's map
+Sabine map
+Ouachita map
+Wood turtle North American
+Bog turtle Muhlenberg's
+Blanding's turtle Emydoidea
+Pacific turtle
+European pond tortoise
+European terrapin
+European turtle
+Sicilian pond turtle Emys
+Balkan pond turtle
+Spanish terrapin
+Caspian terrapin
+Striped-necked terrapin
+Mediterranean pond turtle
+Mediterranean stripe-necked terrapin
+Moroccan pond turtle
+Tunisian pond turtle
+Iberian terrapin
+Pleurodira
+Cryptodira
+Testudines
+Chelonian
+Mud and musk turtles
+Asian river turtles
+Austro-American side-necked turtles
+Afro-American side-necked turtles
+Fossil turtle
+Prehistoric turtle
+Giant prehistoric turtle
+Stupendemys geographicus
+Meiolania platyceps
+Ninjemys oweni
+Carbonemys cofrinii
+Protostega gigas
+Odontochelys semitestacea
+Proganochelys quenstedti
+Pappochelys rosinae
+Eunotosaurus africanus
+Eorhynchochelys
+Peltocephalus
+Bothremydidae
+Podocnemididae
+Pelomedusidae
+Chelidae
+Chelydridae
+Kinosternidae
+Emydidae
+Geoemydidae
+Testudinidae
+Trionychidae
+Carettochelyidae
+Cheloniidae
+Dermochelyidae
+Dermatemydidae
+Platysternidae
+Protostegidae
+Meiolaniidae
+Sinochelyidae
+Xinjiangchelyidae
+Baenidae
+Pleurosternidae
+Macrobaenidae
+Solemydidae
+Helochelydra
+Galianemys
+Euclastes
+Ctenochelys acris
+Eochelone
+Argillochelys
+Puppigerus
+Erquelinnesia
+Itilochelys
+Corsochelys
+Cratochelone berneyi
+Psephophorus polygonus
+Natemys
+Lophochelys
+Mesochelys
+Rhinochelys
+Notochelone
+Chelosphargis
+Calcarichelys
+Peritresius
+Syllomus
+Procolpochelys
+Trachyaspis
+Pacifichelys
+Cardichelyon
+Hadrianus
+Stylemys
+Manouria oyamai
+Cheirogaster
+Titanochelon bolivari
+Centrochelys marocana
+Megalochelys atlas
+Chelonoidis hesterna
+Hesperotestudo crassiscutata
+Gopherus laticuneus
+Testudo kalksburgensis
+Geochelone burchardi
+Caudochelys
+Bauruemys elegans
+Peltocephalus maturin
+Caninemys
+Shweboemys
+Lapparentemys
+Hamadachelys
+Brasilemys
+Cearachelys
+Araripemys
+Euraxemys
+Sahonachelys mailakavava
 
 [drop]
 # Group headings and second copies of answers above (their names are spellings under [add]).

@@ -171,6 +171,120 @@ dripstone caves|dripstone cave
 savanna|savana
 taiga|tiaga
 
+# ---- added in batch 27: the igloo and End gateway, and biomes from older versions (renamed or merged since)
+Igloo|igloos
+End Gateway|end gateway portal|gateway portal
+Bastion Remnant|bastion remnants
+Desert Hills
+Taiga Hills
+Jungle Hills
+Birch Forest Hills
+Dark Forest Hills
+Snowy Mountains|ice mountains
+Snowy Taiga Hills
+Wooded Hills
+Swamp Hills
+Modified Jungle
+Badlands Plateau
+Mushroom Field Shore
+Giant Tree Taiga Hills
+Bamboo Jungle Hills
+Desert Lakes
+Mountain Edge
+Deep Warm Ocean
+# ---- second pass: legacy biomes, cave and terrain types, structure rooms and generated features
+Modified Jungle Edge
+Modified Badlands Plateau
+Modified Wooded Badlands Plateau
+Wooded Badlands Plateau
+Shattered Savanna Plateau
+Tall Birch Hills
+Snowy Taiga Mountains
+Taiga Mountains
+Giant Spruce Taiga Hills
+Modified Gravelly Mountains
+Legacy Frozen Ocean
+Rainforest
+Seasonal Forest
+Shrubland
+Ice Desert
+Far Lands|farlands
+Nether Reactor|nether spire
+Nether Portal
+Spaghetti Caves
+Noodle Caves
+Aquifer|flooded cave
+Underwater Ravine|ocean ravine|underwater canyon
+Lava Lake|lava pool
+Lava Sea|nether lava ocean|lava ocean
+Underground Lake|water lake
+Spring|water spring|lava spring
+Ore Vein
+Glowstone Blob|glowstone cluster
+Basalt Pillar
+Basalt Columns
+Huge Mushroom|giant mushroom
+Huge Fungus|huge fungi|giant fungus
+Chorus Tree|chorus plant
+Exit Portal|end fountain|end exit portal
+Bonus Chest
+Kelp Forest
+Dripstone Cluster
+Moss Patch
+Sculk Patch
+Fallen Tree|fallen log
+Azalea Tree
+Mega Jungle Tree|giant jungle tree
+Village House|villager house
+Blacksmith|village blacksmith|smithy
+Village Church|village temple
+Village Library
+Meeting Point|village center|village bell
+Village Farm
+Butcher Shop
+Armorer House
+Cartographer House
+Fletcher House
+Fisher Cottage
+Mason House
+Shepherd House
+Tannery
+Weaponsmith
+Toolsmith
+Animal Pen
+Lamp Post
+Stronghold Library
+Prison Cell|stronghold prison
+Fountain Room
+Storeroom
+Blaze Spawner Room|blaze spawner
+Nether Wart Room|nether wart farm
+Hoglin Stables
+Housing Units
+Treasure Room|bastion treasure room
+Sponge Room
+Elder Guardian Room
+Igloo Basement|igloo lab
+City Center|ancient city center
+Mob Spawner|spawner|monster spawner
+Skylands|sky lands
+Potato Dimension|poisonous potato dimension
+The Moon
+Brick Pyramid
+Monolith
+Indev House
+Savanna Village
+Taiga Village
+Snowy Village|snow village|igloo village
+Clay Disk|clay patch
+Woodland Mansion Secret Room|secret room
+Fake End Portal Room|fake portal room
+Flower Room|allium room
+Mesa Mineshaft|badlands mineshaft
+Spider Spawner|cave spider spawner
+Bedrock Ceiling|nether roof|nether ceiling
+Spawn Platform|obsidian platform|end spawn platform
+Outer Islands|outer end islands|outer end
 [drop]
 
 [show]

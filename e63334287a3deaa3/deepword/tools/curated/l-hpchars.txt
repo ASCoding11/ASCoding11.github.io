@@ -186,6 +186,151 @@ madam puddifoot
 # Nothing to write: every hand-written answer of weight 3 or more is on the said list.
 
 [add]
+# ---- batch 16: Quidditch World Cup players, minor book characters, the games, Fantastic Beasts, Chocolate Frog cards
+Poliakoff
+Dimitrov
+Ivanova
+Zograf
+Levski
+Vulchanov
+Volkov
+Connolly
+Troy
+Mullet
+Quigley
+Bozo
+Otto Bagman
+Willy Widdershins|willy
+Madam Edgecombe
+Mr Mason
+Mrs Mason
+Mrs Roberts
+Mr Payne
+Basil
+Archie
+Dot
+Martha (the orphanage helper)|martha
+Mark Evans
+Mr Prentice
+Doris Purkiss
+Leanne
+Tiberius McLaggen
+Ivor Dillonsby
+Gordon
+Malcolm
+Karkus
+Tenebrus
+Chinese Fireball
+Swedish Short-Snout|swedish short snout
+Common Welsh Green
+Langdon Shaw
+Mr Bingley
+Red (the goblin)|red the goblin
+Melusine
+Laurena Kama
+Gormlaith Gaunt
+Chadwick Boot
+Webster Boot
+James Steward
+Martha Steward
+Asha
+Altheda
+Amata
+Cassandra Vablatsky
+Inigo Imago
+Lucan Brattleby
+Arthur Plummer
+Nora Treadwell
+Samantha Dale
+Cressida Blume
+Adelaide Oakes
+Zenobia Noke
+Constance Dagworth
+Duncan Hobhouse
+Andrew Larson
+Grace Pinch-Smedley|grace pinch smedley
+Nerida Roberts
+Theophilus Harlow
+Miriam Fig
+Gerbold Ollivander
+Sacharissa Tugwood
+Richard Jackdaw
+Nellie Oggspire
+Diego Caplan
+Beatrice Haywood
+Erika Rath
+Cornelius Agrippa|agrippa
+Paracelsus
+Circe
+Ptolemy
+Cliodna
+Hengist of Woodcroft
+Alberic Grunnion
+Elfrida Clagg
+Glanmore Peakes
+Burdock Muldoon
+Andros the Invincible
+Merwyn the Malicious
+Godelot
+Elladora Ketteridge
+Glover Hipworth
+Leopoldina Smethwyck
+Musidora Barkwith
+Yardley Platt|yardley
+Xavier Rastrick
+Joscelind Wadcock
+Archibald Alderton
+Thaddeus Thurkell
+Dunbar Oglethorpe
+Fulbert the Fearful
+Oswald Beamish
+Gifford Ollerton
+Beatrix Bloxam
+Dymphna Furmage
+Mirabella Plunkett
+Edgar Stroulger
+Balfour Blane
+Crispin Cronk
+Cyprian Youdle
+Stoddard Withers
+Wilfred Elphick
+Quong Po
+Chauncey Oldridge
+Alberta Toothill
+Norvel Twonk
+Tilly Toke|tilly
+Gideon Crumb
+Felix Summerbee
+Bridget Wenlock
+Hesper Starkey
+Montague Knightley
+Laverne de Montmorency
+Gertie Keddle
+Zacharias Mumps
+Goodwin Kneen
+Roddy Pontner|roddy
+Gunhilda of Gorsemoor
+Mopsus
+Colonel Fubster
+Mr Paws
+Eric Whalley
+Dragomir Gorgovitch
+Galvin Gudgeon
+Josef Wronski
+Hassan Mostafa
+Ali Bashir
+Herbert Chorley
+Gaspard Shingleton
+Mnemone Radford
+Perpetua Fancourt
+Dorcas Wellbeloved
+Almerick Sawbridge
+Roland Kegg
+Glenda Chittock
+Elfric the Eager
+Sophronia Franklin
+Duncan Ashe
+Ukrainian Ironbelly
 # ---- more spellings and short names for answers the list already has
 harry potter|harry|the boy who lived|boy who lived|the chosen one|chosen one|harry poter|harry james potter|potter
 hermione granger|hermione|hermoine|hermione grainger|hermoine granger|hermione jean granger|hermione weasley|hermiony|granger
@@ -206,14 +351,14 @@ remus lupin|lupin|professor lupin|remus|moony|lupin the werewolf
 hedwig|hedwig the owl
 dolores umbridge|umbridge|professor umbridge|dolores|umbrage|delores umbridge
 cedric diggory|cedric|cedric digory
-buckbeak|witherwings|buckbeak the hippogriff
+buckbeak|witherwings|buckbeak the hippogriff|beaky
 arthur weasley|mr weasley|arthur
 viktor krum|krum|victor krum|viktor
 nymphadora tonks|tonks|nymphadora lupin|nymphadora|dora
 alastor moody|mad eye moody|moody|mad eye|professor moody|madeye moody|alastor
 peter pettigrew|wormtail|scabbers|pettigrew|peter|scabbers the rat
 james potter|james|prongs
-dudley dursley|dudley|big d|duddykins
+dudley dursley|dudley|big d|duddykins|duddy|diddy|dudders
 gilderoy lockhart|lockhart|professor lockhart|gilderoy
 quirinus quirrell|professor quirrell|quirrell|quirrel|professor quirrel
 argus filch|filch|mr filch
@@ -226,7 +371,7 @@ fluffy|fluffy the three headed dog|three headed dog
 aragog|aragog the spider
 gellert grindelwald|grindelwald|gellert|grindlewald
 ollivander|mr ollivander|garrick ollivander|olivander
-narcissa malfoy|narcissa|narcissa black|mrs malfoy
+narcissa malfoy|narcissa|narcissa black|mrs malfoy|cissy
 percy weasley|percy|weatherby
 horace slughorn|slughorn|professor slughorn|horace
 sybill trelawney|trelawney|professor trelawney|sybil trelawney|sybill
@@ -250,7 +395,7 @@ griphook|griphook the goblin
 norbert|norberta|norbert the dragon|norwegian ridgeback
 kingsley shacklebolt|kingsley|shacklebolt
 mundungus fletcher|mundungus|dung
-nicolas flamel|flamel|nicholas flamel
+nicolas flamel|flamel|nicholas flamel|mr flamel
 rita skeeter|rita|skeeter
 cornelius fudge|fudge|minister fudge
 rufus scrimgeour|scrimgeour
@@ -278,7 +423,7 @@ aurora sinistra|professor sinistra|sinistra
 septima vector|professor vector|vector
 wilhelmina grubbly-plank|professor grubbly plank|grubbly plank
 silvanus kettleburn|professor kettleburn|kettleburn
-charity burbage|professor burbage|burbage
+charity burbage|professor burbage|burbage|charity
 armando dippet|headmaster dippet|professor dippet|dippet
 phineas nigellus black|phineas nigellus
 galatea merrythought|professor merrythought|merrythought
@@ -307,16 +452,16 @@ astoria greengrass|astoria
 marcus flint|flint
 penelope clearwater|penelope
 alicia spinnet|alicia
-andromeda tonks|andromeda
-ted tonks|ted
+andromeda tonks|andromeda|mrs tonks
+ted tonks|ted|mr tonks
 alice longbottom|alice
-augusta longbottom|nevilles gran|nevilles grandmother|gran
+augusta longbottom|nevilles gran|nevilles grandmother|gran|mrs longbottom
 ariana dumbledore|ariana
-kendra dumbledore|kendra
+kendra dumbledore|kendra|mrs dumbledore
 elphias doge|doge
 dedalus diggle|diggle
 pius thicknesse|thicknesse
-florean fortescue|fortescue
+florean fortescue|fortescue|mr fortescue
 madam malkin|malkin|madame malkin
 gregorovitch|gregorovich
 leta lestrange|leta
@@ -331,7 +476,7 @@ blast-ended skrewt|skrewt|blast ended skrewts
 merope gaunt|merope
 morfin gaunt|morfin
 marvolo gaunt|marvolo
-hepzibah smith|hepzibah
+hepzibah smith|hepzibah|mrs smith
 bertha jorkins|bertha
 frank bryce|frank bryce the gardener
 sir cadogan|cadogan
@@ -378,7 +523,7 @@ Crabbe Sr|mr crabbe|crabbe senior
 The Prime Minister|muggle prime minister|prime minister
 The Weird Sisters|weird sisters
 Myron Wagtail
-Stubby Boardman
+Stubby Boardman|stubby
 Aidan Lynch
 Kenneth Towler
 Patricia Stimpson
@@ -390,15 +535,15 @@ Emma Dobbs
 Kevin Entwhistle
 Wayne Hopkins
 Megan Jones
-Geoffrey Hooper
+Geoffrey Hooper|geoffrey
 Flora Carrow
 Hestia Carrow
 Bertram Aubrey
-Davey Gudgeon
+Davey Gudgeon|davey
 Lorcan Scamander
 Lysander Scamander
 Molly Weasley II
-Lucy Weasley
+Lucy Weasley|lucy
 # ---- history, books and stories inside the stories
 Merlin
 Morgana|morgan le fay
@@ -418,7 +563,7 @@ Chastity Barebone|chastity
 modesty barebone|modesty
 Occamy|the occamy
 Doxy|doxies|doxie
-Audrey Weasley
+Audrey Weasley|audrey
 angelina johnson|angelina weasley
 Gnarlak
 Henry Shaw|henry shaw sr|senator shaw
@@ -459,7 +604,7 @@ Everett Clopton
 Leander Prewett
 Highwing
 Ben Copper
-Barnaby Lee
+Barnaby Lee|barnaby
 Patricia Rakepick|rakepick|professor rakepick
 Chiara Lobosca
 Talbott Winger
@@ -468,6 +613,335 @@ Andre Egwu
 Liz Tuttle
 Badeea Ali
 Ismelda Murk
+Eric Northcott
+Astoria Crickett
+Charlotte Morrison
+Hector Jenkins
+Lenora Everleigh
+Mahendra Pehlwaan
+Priya Treadwell
+Edgar Adley
+Anne Thisbe
+Arn the goblin|Arn
+Bardolph Beaumont
+Cassandra Mason
+Fatimah Lawang
+Fastidio
+Penny the house-elf
+Tobbs
+Scrope
+Pergit
+Belgruff
+Ailsa Travers
+Padraic Haggarty
+Indira Wolff
+Otto Dibble
+Thomas Brown
+Parry Pippin
+Timothy Teasdale
+Augustus Hill
+Albie Weekes
+Beatrice Green
+Ellie Peck
+Claire Beaumont
+Alfred Lawley
+Althea Twiddle
+Calliope Snelling
+Agabus Philbert
+Dorothy Sprottle
+George Osric
+Ruth Singer|Officer Singer
+Evangeline Bardsley
+Eddie Thistlewood
+Daisy Rabe
+Rowland Oakes
+Mary Portman
+Jalal Sehmi
+Dunstan Trinity
+Silvanus Selwyn
+Catrin Haggarty
+Iona Morgan
+Ackley Barnes
+Tempeste Thorne
+Ogbert
+Bernard Ndiaye
+Hyacinth Olivier
+Biscuit the mooncalf|Biscuit
+Garnuff
+Alexandra the troll
+Mustafa Kama
+Henrietta Fischer
+Bernadette
+Mrs Esposito
+Mildred
+Madam Ya Zhou|Ya Zhou
+Heinrich Eberstadt
+Momolu Wotorson
+Henry Shaw Jr
+Titus the bowtruckle|Titus
+Finn the bowtruckle|Finn
+Marlow the bowtruckle|Marlow
+Panju Weasley
+Agatha Timms
+Alguff the Awful
+Angus Fleet
+Arkie Philpott
+Arkie Alderton
+Barnabas Deverill
+Basil Horton
+Bertie Higgs
+Blodwyn Bludd
+Boris the Bewildered
+Rosalind Antigone Bungs
+Ciceron Harkiss
+Dai Llewellyn
+Derek
+Donaghan Tremlett
+Eargit the Ugly
+Edgar Cloggs
+Elfrida Cragg
+Emma Vanity
+Eunice Murray
+Fabius Watkins
+Fergus
+Fifi LaFolle
+Florence
+Flavius Belby
+Gladys Gudgeon
+Guthrie Lochrin
+Hambledon Quince
+Hamish MacFarlan
+Harold Dingle
+Havelock Sweeting
+Heathcote Barbary
+Hetty Bayliss
+Honoria Nutcombe
+Ingolfr the Iambic
+Jim McGuffin
+Joey Jenkins
+Justus Pilliwickle
+Karl Broadmoor
+Kevin Broadmoor
+Ladislaw Zamojski
+Laurentia Fletwock
+Leonard Jewkes
+Lisette de Lapin
+Madam Primpernelle
+Magenta Comstock
+Mary Dorkins
+Meaghan McCormack
+Catriona McCormack
+Merton Graves
+Modesty Rabnott
+Mordicus Egg
+Odo the Hero|Odo
+Orabella Nuttley
+Orsino Thruston
+Radolphus Pittiman
+Ragmar Dorkins
+Rudolf Brand
+Tarquin McTavish
+Tiberius Ogden
+Tilden Toots
+Urquhart Rackharrow
+Ug the Unreliable
+Veronica Smethley
+Wilda Griffiths
+Wilfred the Wistful
+Wilhelm Wigworthy
+Winkus Oddpick
+Zamira Gulch
+Daisy Hookum
+Dzou Yen
+Erica Stainwright
+Greta Catchlove
+Gunhilda Kneen
+Beaumont Marjoribanks
+Queen Maeve
+Devlin Whitehorn
+Herman Wintringham
+Falco Aesalon
+Grugwyn Rufford
+Gwendolyn Morgan
+Idris Oakby
+Lorcan d'Eath
+Hector Dagworth-Granger
+Tobias Misslethorpe
+Zygmunt Budge
+Betty Braithwaite
+Dempster Wiggleswade
+Grizel Hurtz
+Helbert Spleen
+Wakanda
+Lucinda Talkalot
+Glynnis Griffiths
+Darren O'Hare
+Aidan Kiely
+Royston Idlewind
+Gervaise Ollivander
+Geraint Ollivander
+Arturo Cephalopos
+Jimmy Kiddell
+Thiago Quintana
+Shikoba Wolfe
+Johannes Jonker
+Violetta Beauvais
+Agilbert Fontaine
+William the Pukwudgie
+Josefina Calderon
+Charity Wilkinson
+Thornton Harkaway
+Josiah Jackson
+Able Fleming
+Samuel G Quahog|Samuel Quahog
+Bertrand de Pensees-Profondes
+Wailing Widow
+Elizabeth Burke
+Lachlan the Lanky
+Giffard Abbott
+Damara Dodderidge
+Percival Pratt
+Temeritus Shanks
+Basil Fronsac
+Ambrose Swott
+Fytherley Undercliffe
+Heliotrope Wilkins
+Walter Aragon
+Limebert
+Brian Gagwilde
+Edessa Sakndenberg
+Vulpus
+Hankerton Humble
+Rancorous Carpe
+Bem
+Maisie Cattermole
+Ellie Cattermole
+Alfred Cattermole
+Dre Head
+Mrs Polkiss
+Oblansk|Mr Oblansk|Bulgarian Minister of Magic
+Summers
+Jeremy Stretton
+Montgomery sisters|Montgomery
+Great Aunt Tessie|Tessie
+Monster Book of Monsters
+Flying Ford Anglia|Ford Anglia|Weasleys' car
+Felix Rosier
+Jane Court
+Angelica Cole
+Chester Davies
+Ethan Parkin
+Victor Ketsueki
+Alanza Alves
+Corey Hayden
+Cecil Lee
+Verucca Buckthorn-Snyde
+Torvus
+Kazuhiro Shiratori
+Pitts
+Bilton Bilmes
+Sickleworth
+Alistair Fidgen
+Borf
+Colby Frey
+Dennis the toad
+Aurelie Dumont
+murphy mcnully|murphy
+ivy warrington|ivy
+jimmy peakes|jimmy
+harvey ridgebit|harvey
+terry boot|terry
+anthony goldstein|anthony
+gregory goyle|gregory
+grawp|grawpy
+tracey davis|tracey
+mandy brocklehurst|mandy
+petunia dursley|tuney
+sally smith|sally
+polly chapman|polly
+amy benson|amy
+billy stubbs|billy
+kirley|kirley duke|kirley mccormack
+Violet McDowell
+Isko Rabe
+Ferdinand Octavius Pratt
+Marianne Moffett
+Apollonia Black
+Amarillo Lestoat
+Carmilla Sanguina|Lady Carmilla Sanguina
+Herbert Varney|Sir Herbert Varney
+Babayaga|Baba Yaga
+Cordelia Misericordia
+Leticia Somnolens
+Malodora Grymm
+Old Mother Hubbard
+Gringott
+Bran the Bloodthirsty
+Hengist of Upper Barnton
+Morholt
+Valmai Morgan
+Angelus Peel
+Gunther the Violent
+Olaf
+Prudence Rabnott
+Elliot Smethwyck
+Agatha Chubb
+Walter Parkin
+Quintius Umfraville
+Brutus Scrimgeour
+Boris Vulchanov
+Goncalo Flores
+Alejandra Alonso
+Tony Silva
+Wizard Baruffio|Baruffio
+Bodrod the Bearded
+Bodrig the Boss-Eyed
+Vargot
+Nagnok
+Dr Ubbly
+Mrs Skower
+Nerida Vulchanova
+Harfang Munter
+Vincent Duc de Trefle-Picques
+Malecrit
+Joao Coelho
+Timothy Blenkinsop|Blenkinsop
+Argo Pyrites
+Catullus Spangle
+Edwardus Lima
+Angus Buchanan
+Martin Miggs
+Dodgy Dirk
+Bruno Schmidt
+Eldon Elsrickle
+Humphrey Belcher
+Golpalott
+Loxias
+Hereward
+Arcus
+Livius
+Mrs Diggory
+Mr Creevey
+Mrs Finnigan
+Mrs Abbott
+Mrs Zabini
+Mrs Finch-Fletchley
+Mr Krum
+Mrs Krum
+Mrs Pettigrew
+Mrs Scamander
+amelia bones|madam bones
+muriel|aunt muriel
+pandora lovegood|mrs lovegood
+perenelle flamel|mrs flamel
+eileen prince|mrs snape
+tobias snape|mr snape
+hope howell|mrs lupin
+lyall lupin|mr lupin
+caractacus burke|mr burke
+mary cattermole|mrs cattermole
+percival dumbledore|mr dumbledore
+Hodrod
 
 [drop]
 # The same character twice: the second name is now a spelling of the first (see [add]).

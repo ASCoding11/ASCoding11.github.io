@@ -96,6 +96,111 @@ fit to be tied
 [deep]
 
 [add]
+Wrathy
+Raging mad
+Fit to explode
+Ready to explode
+Ready to blow
+About to blow
+Blowing a fuse
+Blew a fuse
+Blowing a gasket
+Blew a gasket
+Flipping out
+Flipped out
+Losing your temper|lost your temper|lost his temper|lost her temper
+Out of temper
+Foul mood
+Evil tempered
+On a short fuse
+Flying off the handle
+Flew off the handle
+Hitting the roof
+Hit the roof
+Through the roof
+Hitting the ceiling
+Going through the roof
+Climbing the walls
+Going off on one
+Kicking off
+Going mental
+Going postal
+Gone postal
+Going nuclear
+Gone nuclear
+Losing the plot
+Having a meltdown
+Throwing a hissy fit|hissy fit
+Spitting fire
+Breathing fire
+Steam coming out of ears|steam coming out of your ears
+Blood boiling
+Seeing red mist|red mist
+All het up
+Sore as a boil
+Angry as a hornet
+Wild with rage
+Blind with rage
+Shaking with rage
+Trembling with rage
+Purple with rage
+Red faced
+Red in the face
+Purple in the face
+Livid with rage
+In a frenzy
+In a passion
+In a pet
+In a fume
+In a rage fit
+In a bate
+In a wax
+In a sulk
+In a fit of pique
+Ruffled
+Furibund
+Fuming mad
+Volcanic
+Explosive
+Tempestuous
+Rancorous
+Acrimonious
+Virulent
+Venomous
+Aggressive
+Truculent
+Resentful of
+Cross tempered
+Snitty
+Snarly
+Scandalised|scandalized
+Stung
+Rage
+Fury
+Wrath
+Ire
+Anger
+Outrage
+Indignation
+Choler
+Spleen
+Pique
+Umbrage
+Annoyance
+Irritation
+Vexation
+Exasperation
+Aggravation
+Displeasure
+Resentment
+Tilted off
+Hella mad
+So mad
+Super mad
+Really mad
+Very angry
+Extremely angry
+Bent out of joint|nose out of joint
 # ---- more spellings for answers the list already has
 mad|big mad|good and mad|maddened
 hopping mad|hopping|fighting mad|boiling mad|raving mad
@@ -240,3 +345,214 @@ Tilted
 Tight
 # ---- old and literary
 Wroth
+angry
+hot blooded|hot-blooded
+bad humoured|bad-humored
+out of sorts
+out of humour|out of humor
+in a black mood
+like thunder|face like thunder
+steaming mad
+mad as a cut snake
+mad as fire
+ready to snap
+at breaking point
+had it up to here
+had enough
+peed off
+torqued|torqued off
+burning mad
+heated up
+sorehead|soreheaded
+frosted
+chapped
+in a stew
+in a state
+in a towering rage|towering rage
+in a blind rage|blind rage
+in a tantrum
+having a cow
+blowing up
+blowing your top|blew my top|blowing my top
+blowing your stack|blew his stack
+going bananas
+going berserk
+going off the deep end
+going crook
+doing your nut
+doing your block
+doing your lolly
+losing it
+losing your cool
+losing your rag|lost my rag
+losing your head
+flipping your lid|flipped his lid
+popping off
+going off
+raging out
+rage quitting
+spitting blood
+bridling
+smouldering with rage
+stewing
+seething with anger
+burning with rage
+boiling with rage
+bursting with anger
+exploding
+erupting
+stark raving mad
+ranting
+fulminating
+ragey|ragy
+rage filled|rage-filled
+filled with fury
+wrothful
+iracund
+atrabilious
+spleenful
+nowty
+radgie
+fizzing
+scunnered
+dark on
+snaky
+maggoty
+humpy
+got the hump|having the hump
+got the needle
+rattled
+chafed
+goaded
+outdone
+hacked
+malding|mald
+aggro
+aggy
+lairy
+on tilt
+hangry
+fierce
+ferocious
+vehement
+glaring
+lowering|louring
+black browed
+ill natured|ill-natured
+bad natured
+mean tempered|mean-tempered
+fiery tempered
+vile tempered
+ugly mood
+snarky
+huffish
+huffed
+querulous
+quarrelsome
+pugnacious
+bellicose
+combative
+confrontational
+argumentative
+contentious
+disputatious
+cross grained|cross-grained
+crusty
+gruff
+churlish
+chippy
+temper
+tantrum
+dander up|got my dander up|dander
+hackles up|hackles raised
+bile
+dudgeon
+huff
+miff
+snit
+paddy
+strop
+conniption|conniption fit
+fit of rage
+fit of anger
+outburst
+blowup
+meltdown
+rampage|on the rampage
+furor|furore
+irascibility
+petulance
+peevishness
+crossness
+ill temper
+bad temper
+hostility
+animosity
+antagonism
+bitterness
+rancor|rancour
+acrimony
+vitriol
+venom
+frenzy
+tempest
+wrathfulness
+angriness
+road rage
+blind fury
+white heat
+boiling point
+black mood
+foul temper
+fit of temper
+hot temper
+short temper
+disgruntlement
+grievance
+irritability
+botheration
+needled
+baited
+bulling
+carnaptious
+cob on|got a cob on
+got a strop on
+got a face on
+having a benny|throwing a benny
+chucking a mental
+chucking a tanty|throwing a tanty
+spitting the dummy|spit the dummy
+throwing toys out of the pram
+doing your nana
+fit to spit
+like a raging bull
+foaming
+foaming with rage
+speechless with rage
+white with rage
+white with anger
+pale with fury
+quivering with rage
+consumed with rage
+shaking with anger
+red with anger
+flushed with anger
+ready to scream
+ready to fight
+spoiling for a fight
+looking for a fight
+itching for a fight
+out for blood
+on the boil
+at the end of my patience
+out of patience
+lost patience
+all riled up
+all fired up
+all steamed up
+going through the ceiling
+through the ceiling
+off the handle
+off the deep end
+cross as a frog in a sock
+fuming with anger

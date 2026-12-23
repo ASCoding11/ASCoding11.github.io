@@ -1,4 +1,4 @@
-# Midnight Ops (ironveil) environment kit: credits
+# WWII: Frontline (ironveil) environment kit: credits
 
 The environment kit (`env/*.js`) uses **no outside assets**. Every texture (brick, fieldstone, ashlar, plaster, planks,
 floorboards, painted boards, timber, roof tile, slate, cobbles, mud, turf, ploughed earth, gravel, leaf litter, two

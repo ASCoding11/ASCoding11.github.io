@@ -977,6 +977,635 @@ caribbean|caribbean sea
 niagara|niagara falls|niagra falls
 yosemite|yosemite national park
 yangtze|yangzi
+Housatonic
+Quinnipiac
+Wethersfield
+Willimantic
+Cutchogue
+Mattituck
+Peconic
+Shinnecock
+Amagansett
+Setauket
+Copiague
+Syosset
+Manhasset
+Kinderhook
+Rensselaer
+Schaghticoke
+Cazenovia
+Oneonta
+Chenango
+Owego
+Cayuga
+Onondaga
+Oswego
+Keuka
+Conesus
+Honeoye
+Canaseraga
+Cattaraugus
+Allegany
+Irondequoit
+Canajoharie
+Sacandaga
+Ausable
+Kittatinny
+Lackawaxen
+Wallenpaupack
+Wyalusing
+Tunkhannock
+Shickshinny
+Nanticoke
+Tamaqua
+Mauch Chunk
+Catasauqua
+Womelsdorf
+Ephrata
+Shamokin
+Selinsgrove
+Kittanning
+Aliquippa
+Sewickley
+McKeesport
+Loyalhanna
+Conemaugh
+Juniata
+Swatara
+Conestoga
+Pequea
+Octoraro
+Conodoguinet
+Tulpehocken
+Perkiomen
+Wissahickon
+Passyunk
+Moyamensing
+Wingohocking
+Neshaminy
+Bala Cynwyd
+Hockessin
+Assateague
+Pocomoke
+Choptank
+Patuxent
+Accokeek
+Gaithersburg
+Catoctin
+Monocacy
+Antietam
+Kanawha
+Spotsylvania
+Chancellorsville
+Occoquan
+Quantico
+Albemarle
+Accomack
+Onancock
+Nottoway
+Meherrin
+Chowan
+Pasquotank
+Perquimans
+Currituck
+Ocracoke
+Pamlico
+Cullowhee
+Tuckasegee
+Nantahala
+Kiawah
+Wadmalaw
+Edisto
+Congaree
+Wateree
+Ocmulgee
+Oconee
+Ogeechee
+Altamaha
+Satilla
+Dahlonega
+Toccoa
+Tallulah
+Chattooga
+Ellijay
+Kennesaw
+Chamblee
+Milledgeville
+Opelika
+Wetumpka
+Eufaula
+Escambia
+Choctawhatchee
+Wewahitchka
+Chipola
+Wakulla
+Ochlockonee
+Steinhatchee
+Withlacoochee
+Homosassa
+Weeki Wachee
+Chassahowitzka
+Micanopy
+Palatka
+Fernandina
+Apopka
+Tohopekaliga
+Wekiva
+Ocoee
+Wauchula
+Myakka
+Pinellas
+Loxahatchee
+Tequesta
+Hialeah
+Opa Locka
+Islamorada
+Matecumbe
+Immokalee
+Caloosahatchee
+Chokoloskee
+Ochopee
+Yazoo
+Tallahatchie
+Coahoma
+Itta Bena
+Okolona
+Iuka
+Tishomingo
+Tombigbee
+Noxubee
+Bogalusa
+Ponchatoula
+Tangipahoa
+Plaquemines
+Terrebonne
+Houma
+Lafourche
+Barataria
+Chalmette
+Metairie
+Faubourg Marigny
+Vieux Carre
+Melpomene
+Terpsichore
+Avoyelles
+Calcasieu
+Tensas
+Mexia
+Boerne
+Gruene
+Refugio
+Goliad
+Terlingua
+Pflugerville
+Quanah
+Muskogee
+Okemah
+Wewoka
+Chickasha
+Anadarko
+Sallisaw
+Pawhuska
+Coffeyville
+Chanute
+Hiawatha
+Niobrara
+Papillion
+Plattsmouth
+Okoboji
+Decorah
+Oelwein
+Maquoketa
+Anamosa
+Muscatine
+Owatonna
+Faribault
+Shakopee
+Chanhassen
+Minnetonka
+Mahnomen
+Wabasha
+Oshkosh
+Neenah
+Menasha
+Kaukauna
+Manitowoc
+Kewaunee
+Peshtigo
+Oconto
+Shawano
+Wausau
+Mosinee
+Necedah
+Mauston
+Baraboo
+Mazomanie
+Minocqua
+Rhinelander
+Muskegon
+Kalkaska
+Cheboygan
+Petoskey
+Charlevoix
+Manistee
+Manistique
+Escanaba
+Munising
+Negaunee
+Keweenaw
+Houghton
+Ontonagon
+Tahquamenon
+Pinconning
+Saginaw
+Shiawassee
+Owosso
+Dowagiac
+Hamtramck
+Grosse Pointe
+Wyandotte
+Muskingum
+Coshocton
+Tuscarawas
+Piqua
+Ashtabula
+Conneaut
+Geauga
+Olentangy
+Scioto
+Gallipolis
+Mahoning
+Shipshewana
+Nappanee
+Tippecanoe
+Kewanee
+Waukegan
+Winnetka
+Wilmette
+Algonquin
+Wauconda
+Mundelein
+Appanoose
+Wapello
+Pottawattamie
+Poweshiek
+Washtenaw
+Harrodsburg
+Tullahoma
+Ooltewah
+Sewanee
+Tellico
+Hiwassee
+Etowah
+Sevierville
+Hatchie
+Ste Genevieve|Sainte Genevieve
+Gasconade
+Meramec
+Neosho
+Bourbonnais
+Arkadelphia
+Siloam Springs
+Petit Jean
+Fourche
+Chauvin
+Saguache
+Huerfano
+Purgatoire
+Ouray
+Abiquiu
+Espanola
+Chimayo
+Pojoaque
+Tesuque
+Cochiti
+Jemez
+Canyon de Chelly
+Kayenta
+Chinle
+Hotevilla
+Shungopavi
+Moenkopi
+Kaibab
+Havasupai
+Sahuarita
+Tubac
+Ahwatukee
+Wikieup
+Pahrump
+Mokelumne
+Calaveras
+Chowchilla
+Kaweah
+Coalinga
+Atascadero
+Cayucos
+Nipomo
+Lompoc
+Carpinteria
+Montecito
+Topanga
+Calabasas
+Encinitas
+Calexico
+Calipatria
+Inyokern
+Hetch Hetchy
+Wawona
+Ahwahnee
+Tiburon
+Bolinas
+Guerneville
+Sebastopol
+Healdsburg
+Ukiah
+Gualala
+Dunsmuir
+Suisun
+Benicia
+Vallejo
+Moraga
+Orinda
+Pinole
+Milpitas
+Cupertino
+Pescadero
+Aptos
+Soquel
+Altadena
+La Canada Flintridge
+Tujunga
+Cahuenga
+Sepulveda
+Pacoima
+Azusa
+Murrieta
+Escondido
+Jamul
+Otay Mesa
+Tecate
+Chula Vista
+Guaymas
+Hermosillo
+Ciudad Juarez
+Nuevo Laredo
+Monterrey
+Saltillo
+Torreon
+Zacatecas
+Aguascalientes
+San Luis Potosi
+Tamaulipas
+Coahuila
+Michoacan
+Morelia
+Uruapan
+Patzcuaro
+Cuernavaca
+Tepoztlan
+Taxco
+Pachuca
+Huasteca
+Tampico
+Xalapa|Jalapa
+Coatepec
+Orizaba
+Citlaltepetl
+Tehuacan
+Tehuantepec
+Juchitan
+Huatulco
+Mazunte
+Zipolite
+Tuxtla Gutierrez
+San Cristobal de las Casas
+Palenque
+Villahermosa
+Campeche
+Uxmal
+Izamal
+Tulum
+Playa del Carmen
+Cozumel
+Bacalar
+Chetumal
+Xcaret
+Ek Balam
+Holbox
+Isla Mujeres
+Mazatlan
+Culiacan
+Los Mochis
+Ensenada
+Mexicali
+Tlaquepaque
+Tequila Jalisco
+Chapala
+Ajijic
+Zapopan
+Ecatepec
+Nezahualcoyotl
+Tlalnepantla
+Naucalpan
+Iztapalapa
+Coyoacan
+Azcapotzalco
+Cuauhtemoc
+Tlatelolco
+Chapultepec
+Huehuetenango
+Totonicapan
+Sacatepequez
+Chimaltenango
+Escuintla
+Retalhuleu
+Mazatenango
+Suchitepequez
+Atitlan
+Panajachel
+Antigua Guatemala
+Tikal
+Peten
+Izabal
+Quiche
+Comayagua
+Choluteca
+Juticalpa
+Siguatepeque
+Olancho
+Roatan
+Utila
+Copan
+San Pedro Sula
+Chalatenango
+Usulutan
+Ahuachapan
+Sonsonate
+Zacatecoluca
+Cojutepeque
+Suchitoto
+Matagalpa
+Jinotega
+Chinandega
+Juigalpa
+Masaya
+Bluefields
+Ometepe
+Puntarenas
+Guanacaste
+Heredia
+Alajuela
+Tortuguero
+Chiriqui
+Bocas del Toro
+Boquete
+Darien
+Guna Yala
+Portobelo
+Yaguaron
+Ciudad del Este
+Encarnacion
+Paysandu
+Tacuarembo
+Maldonado
+Punta del Este
+Colonia del Sacramento
+Neuquen
+Bariloche
+Esquel
+Comodoro Rivadavia
+Trelew
+Puerto Madryn
+Rio Gallegos
+El Calafate
+Perito Moreno
+Posadas
+Corrientes
+Resistencia
+Jujuy
+Tucuman
+Santiago del Estero
+Catamarca
+Bahia Blanca
+Mar del Plata
+Avellaneda
+Quilmes
+Ojos del Salado
+Llullaillaco
+Antofagasta
+Iquique
+Calama
+San Pedro de Atacama
+Coquimbo
+La Serena
+Rancagua
+Chillan
+Temuco
+Valdivia
+Puerto Montt
+Chiloe
+Coyhaique
+Punta Arenas
+Puerto Natales
+Torres del Paine
+Rapa Nui
+Arequipa
+Ayacucho
+Huancayo
+Huaraz
+Huascaran
+Cajamarca
+Chiclayo
+Piura
+Tumbes
+Iquitos
+Pucallpa
+Puerto Maldonado
+Nazca
+Paracas
+Huacachina
+Ollantaytambo
+Pisac
+Urubamba
+Sacsayhuaman
+Vilcabamba
+Choquequirao
+Juliaca
+Tiwanaku
+Potosi
+Sucre
+Oruro
+Uyuni
+Tarija
+Riberalta
+Guayaramerin
+Cuenca
+Riobamba
+Ambato
+Latacunga
+Otavalo
+Ibarra
+Esmeraldas
+Portoviejo
+Machala
+Puyo
+Cartagena
+Barranquilla
+Santa Marta
+Bucaramanga
+Cucuta
+Manizales
+Pereira
+Ibague
+Neiva
+Popayan
+Ipiales
+Leticia
+Villavicencio
+Tunja
+Zipaquira
+Guatape
+Maracaibo
+Barquisimeto
+Maracay
+Puerto Ayacucho
+Maiquetia
+Roraima
+Kaieteur Falls
+Kourou
+Belem
+Manaus
+Santarem
+Macapa
+Porto Velho
+Rio Branco
+Cuiaba
+Goiania
+Uberlandia
+Belo Horizonte
+Ouro Preto
+Petropolis
+Niteroi
+Paraty
+Ubatuba
+Guaruja
+Curitiba
+Foz do Iguacu
+Joinville
+Blumenau
+Pelotas
+Aracaju
+Maceio
+Recife
+Olinda
+Joao Pessoa
+Fortaleza
+Teresina
+Sao Luis
+Jericoacoara
+Fernando de Noronha
+Lencois Maranhenses
+Chapada Diamantina
 
 [drop]
 

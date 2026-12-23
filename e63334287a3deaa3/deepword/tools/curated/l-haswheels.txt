@@ -163,6 +163,389 @@ parade float
 # (every hand-written answer of weight 3 to 5 is on the said list or a lure)
 
 [add]
+Lorry
+Tanker truck|tanker
+Fuel tanker
+Car transporter|car carrier
+Cattle truck
+Livestock trailer
+Fifth wheel
+Pop up camper
+Teardrop trailer
+Campervan
+Camper van
+Conversion van
+Bread van
+Crew cab
+Roadster
+Grand tourer
+Crossover
+Compact car
+Microcar
+Bubble car
+Kei car
+Smart car
+Hybrid car
+Robotaxi
+Cybertruck
+Volkswagen Beetle|vw beetle|beetle
+Land Rover
+Range Rover
+Rolls Royce
+Bentley
+Aston Martin
+DeLorean
+Herbie
+Mater|tow mater
+KITT
+General Lee
+Ecto 1|ectomobile
+Chitty Chitty Bang Bang
+Knight Rider car
+Sojourner
+Landing gear
+Light aircraft
+Drift car
+Funny car
+Top fuel dragster
+Sprint car
+Banger|banger racing car
+Demolition derby car
+Land speed record car
+Solar car
+Soap box car
+Pedal go kart
+Sit on mower
+Garden trolley
+Hose cart
+Pressure washer
+Generator
+Air compressor
+Welder cart
+Concrete pump
+Telehandler
+Crane truck
+Mobile crane
+Dumper
+Site dumper
+Paver|asphalt paver
+Compactor
+Trencher
+Fire tender
+Water tender
+Crash tender
+Rescue truck
+Paramedic car
+Riot van
+Prison van
+Bank van
+Half track
+Armoured personnel carrier|apc
+Infantry fighting vehicle
+Troop carrier
+Artillery piece
+Limber
+Gatling gun
+Missile launcher
+Rocket launcher truck
+Buggy
+Gig
+Cart
+Hand cart
+Bullock cart
+Pony cart
+Goat cart
+Apple cart
+Flower cart
+Street food cart
+Fruit cart
+Market barrow
+Costermonger barrow
+Sack truck
+Platform trolley
+Warehouse trolley
+Cage trolley
+Roll cage
+Shopping basket on wheels
+Hospital trolley
+Medication cart
+Meal trolley
+Room service cart
+Housekeeping cart
+Janitor cart|cleaning cart
+Mop bucket
+Laptop cart
+Mail cart
+Mechanic's trolley
+Engine hoist
+Trolley jack|floor jack
+Wheeled suitcase
+Rolling duffel
+Dumpster
+Desk chair
+Swivel chair
+Tea cart
+Kitchen island cart
+Microwave cart
+Serving trolley
+Rolling kitchen cart
+Rolling shelf
+Plant caddy
+Plant stand on wheels
+Rolling stool
+Dentist chair
+Doctor stool
+Rolling whiteboard
+Rolling clothes rack|clothes rail
+Garment rack
+Laundry hamper
+Wheeled cooler
+Rolling bin
+Bed frame on castors
+Hospital crib
+Bassinet on wheels
+Pushchair
+Double stroller
+Twin pram
+Travel system
+Doll's pram|doll stroller
+Toy pram
+Toy bus
+Toy fire engine
+Pull back car
+Walker wagon
+Freeline skates
+Drift trike
+Recumbent trike
+Stunt scooter
+Gravel bike
+Cyclocross bike
+Hybrid bike
+Touring bike
+Cargo bike
+Bakfiets
+Delivery bike
+Ice cream bike
+Chopper bike
+Mountain unicycle
+Triplet bike
+Draisine
+Tag along bike|trailer bike
+Bike trailer
+Child bike seat trailer
+Training wheels|stabilisers
+Bajaj
+Becak
+Bicycle taxi
+Velomobile
+Handcycle
+Hand bike
+Racing wheelchair
+Walking frame on wheels
+Hospital bed on wheels
+Patient trolley
+Wheeled stretcher
+Incubator
+Portable x ray machine
+Patient lift
+Scooter for disabled
+Enduro bike
+Trials bike
+Sportbike
+Cruiser motorcycle
+Chopper motorcycle
+Lambretta
+Pocket bike
+Monkey bike
+Trike motorbike
+Can am spyder
+Sand rail
+Baja bug
+Swamp buggy
+Mud truck
+Rock crawler
+Off roader
+Four by four|4x4
+Land cruiser
+Safari truck
+Expedition vehicle
+Overlander
+Open top bus
+Sightseeing bus
+Night bus
+Electric bus
+Guided bus
+Rail replacement bus
+Airport bus
+Airport shuttle
+Hotel shuttle
+Jitney
+Marshrutka
+Tro tro
+Dala dala
+Songthaew
+Chiva bus
+Chicken bus
+Express train
+TGV
+Eurostar
+Maglev
+Goods wagon
+Flatcar
+Tank car
+Hopper car
+Gondola car
+Coal wagon
+Passenger car
+Dining car
+Sleeper car
+Observation car
+Guard's van
+Railbus
+Diesel locomotive
+Electric locomotive
+Shunter
+Switcher
+Narrow gauge train
+Miniature railway train
+Tourist train|road train
+Land train
+Dotto train
+Kiddie train
+Roller coaster car
+Rollercoaster train
+Cable car tram
+Tramcar
+Heritage tram
+Horse tram
+Inclined railway car
+Rack railway train
+Mine train
+Coal tub
+Ore cart
+Tipper truck
+Hay cart
+Muck spreader
+Seed drill
+Mower conditioner
+Forage harvester
+Potato harvester
+Grape harvester
+Cotton picker
+Crop sprayer
+Irrigation pivot
+Manure spreader
+Quad trailer
+Farm trailer
+Grain cart
+Tiller
+Rotavator
+Wheel cultivator
+Line marker|line painter
+Floor scrubber
+Floor polisher
+Upright vacuum
+Canister vacuum|cylinder vacuum
+Henry hoover
+Carpet cleaner
+Steam cleaner
+Ride on floor scrubber
+Golf buggy
+Caddie car
+Electric golf trolley
+Push trolley
+Tennis ball machine
+Ball cart
+Pitching machine
+Wheeled goal
+Portable basketball hoop
+Rolling ladder
+Library ladder
+Scaffold tower
+Mobile stairs|airstairs
+Jet bridge
+Pushback tractor
+Catering truck
+Fuel truck
+De icing truck
+Tug
+Follow me car
+Airport fire truck
+Hand dolly|furniture dolly
+Piano dolly
+Skateboard dolly
+Camera crane
+Jib crane
+Crab dolly
+Film camera cart
+Outside broadcast van
+Satellite truck
+TV truck
+Mobile stage
+Mobile library
+Bookmobile
+Mobile home
+Static caravan
+Tiny house on wheels
+Horse box lorry
+Coffee van
+Fish and chip van
+Mobile shop
+Ice cream van
+Mr Whippy van
+Rag and bone cart
+Vardo|romani wagon
+Showman's wagon
+Circus wagon
+Wagon train
+Pioneer wagon
+Mail coach
+Royal coach
+Gold State Coach
+Cinderella's carriage
+Pumpkin carriage
+Pastry wheel
+Tracing wheel
+Pattern wheel
+Measuring wheel|trundle wheel
+Ab wheel|ab roller
+Exercise wheel
+Spinning bike
+Rowing machine
+Office trolley
+Shredder bin
+Overbed table
+Rolling TV stand
+Flight case
+Road case
+Rolling backpack bag
+Wheeled school bag
+Kids suitcase|trunki
+Golf travel bag
+Wheeled duffel
+Rolling tote
+Shopping trolley bag|granny cart
+Folding trolley
+Beach cart
+Garden wagon
+Rocking horse on wheels
+Toy dump truck
+Toy digger
+Toy ambulance
+Toy police car
+Toy racecar
+Toy plane
+Model railway
+Hot Wheels car
+Rover robot
+Bomb disposal robot
+Delivery robot
+Warehouse robot
+Robotic lawn mower
+BB-8 droid
+Wheelie bin
+Minecart
+Kart
 # One more name for an answer the list has. A brand or a plain variety of a common answer is a spelling of it
 # ("Radio Flyer" and "covered wagon" score as wagon does, "Lamborghini" as sports car). A kind that players name on
 # its own (dirt bike, garbage truck, food truck) is its own answer on the said list, as prompts.js already does
@@ -298,6 +681,1094 @@ Sidecar|motorcycle sidecar
 Mechanic's creeper|mechanics creeper|car creeper|creeper board
 Baggage tug|airport tug|baggage tractor|pushback tug
 Roller skis|roller ski|rollerskis
+Ford Mustang
+Ford Fiesta
+Ford Focus
+Ford Model T
+Ford F-150|f150
+Ford Transit
+Ford Escort
+Ford Capri
+Ford Bronco
+Ford Explorer
+Ford Ranger
+Ford Mondeo
+Ford Puma
+Ford Thunderbird
+Ford GT
+Ford Galaxy
+Ford Ka
+Ford Sierra
+Ford Cortina
+Ford Anglia
+Ford Crown Victoria
+Ford Expedition
+Ford Maverick
+Ford Taurus
+Ford Kuga
+Toyota Corolla
+Toyota Camry
+Toyota Prius
+Toyota Hilux
+Toyota Yaris
+Toyota RAV4
+Toyota Supra
+Toyota Tacoma
+Toyota Tundra
+Toyota Highlander
+Toyota Sienna
+Toyota AE86
+Toyota GR86
+Toyota Celica
+Toyota MR2
+Toyota Aygo
+Toyota Avensis
+Toyota Auris
+Toyota 4Runner
+Toyota Sequoia
+Toyota HiAce
+Toyota Alphard
+Honda Civic
+Honda Accord
+Honda CR-V
+Honda Jazz|honda fit
+Honda NSX
+Honda S2000
+Honda Odyssey
+Honda Pilot
+Honda HR-V
+Honda Integra
+Honda Prelude
+Honda Gold Wing
+Honda Cub|super cub
+Honda Fireblade
+Nissan Micra
+Nissan Qashqai
+Nissan Leaf
+Nissan GT-R|godzilla
+Nissan Skyline
+Nissan 350Z
+Nissan 370Z
+Nissan Silvia
+Nissan Juke
+Nissan Altima
+Nissan Navara
+Nissan Patrol
+Nissan Sunny
+Nissan X-Trail
+Nissan Note
+Mazda MX-5|miata
+Mazda RX-7
+Mazda RX-8
+Mazda 3
+Mazda CX-5
+Subaru Impreza
+Subaru WRX
+Subaru Outback
+Subaru Forester
+Subaru BRZ
+Mitsubishi Lancer Evolution|lancer evo
+Mitsubishi Pajero|mitsubishi shogun
+Mitsubishi L200
+Mitsubishi Outlander
+Suzuki Swift
+Suzuki Jimny
+Suzuki Vitara
+Suzuki Alto
+Suzuki Hayabusa
+Lexus LFA
+Lexus RX
+Volkswagen Golf|vw golf
+Volkswagen Polo|vw polo
+Volkswagen Passat
+Volkswagen Camper|vw camper|vw bus|volkswagen type 2
+Volkswagen Transporter
+Volkswagen Tiguan
+Volkswagen Touareg
+Volkswagen Up
+Volkswagen ID.3
+Volkswagen ID. Buzz
+Volkswagen Scirocco
+Volkswagen Jetta
+Volkswagen Golf GTI|golf gti
+Audi A3
+Audi A4
+Audi A6
+Audi Q5
+Audi Q7
+Audi TT
+Audi R8
+Audi Quattro
+Audi e-tron
+BMW 3 Series
+BMW 5 Series
+BMW 7 Series
+BMW M3
+BMW M5
+BMW X5
+BMW X3
+BMW i3
+BMW i8
+BMW Z4
+BMW Isetta|isetta
+Mercedes-Benz S-Class|mercedes s class
+Mercedes-Benz C-Class|mercedes c class
+Mercedes-Benz E-Class|mercedes e class
+Mercedes-Benz G-Class|g wagon
+Mercedes-Benz Sprinter|mercedes sprinter
+Mercedes-Benz SL|mercedes sl
+Mercedes 300SL Gullwing|gullwing
+Mercedes-AMG GT
+Unimog
+Porsche 911
+Porsche Cayenne
+Porsche Boxster
+Porsche Cayman
+Porsche Taycan
+Porsche Macan
+Porsche Panamera
+Porsche 918 Spyder
+Porsche 356
+Porsche 959
+Porsche Carrera GT
+Ferrari F40
+Ferrari Testarossa
+Ferrari Enzo
+Ferrari LaFerrari
+Ferrari 458
+Ferrari 488
+Ferrari F8
+Ferrari SF90
+Ferrari 250 GTO
+Ferrari Roma
+Ferrari Purosangue
+Lamborghini Countach
+Lamborghini Aventador
+Lamborghini Huracan
+Lamborghini Diablo
+Lamborghini Murcielago
+Lamborghini Gallardo
+Lamborghini Urus
+Lamborghini Miura
+Lamborghini Revuelto
+Bugatti Veyron
+Bugatti Chiron
+Bugatti Divo
+Bugatti Type 35
+McLaren F1
+McLaren P1
+McLaren 720S
+McLaren Senna
+Pagani Zonda
+Pagani Huayra
+Koenigsegg Agera
+Koenigsegg Jesko
+Koenigsegg Regera
+Rimac Nevera
+Maserati MC20
+Maserati Quattroporte
+Maserati GranTurismo
+Alfa Romeo Giulia
+Alfa Romeo Spider
+Alfa Romeo Stelvio
+Fiat 500
+Fiat Panda
+Fiat Punto
+Fiat Uno
+Fiat Multipla
+Fiat 124 Spider
+Lancia Delta
+Lancia Stratos
+Abarth 595
+Aston Martin DB5
+Aston Martin DB9
+Aston Martin DB11
+Aston Martin Vantage
+Aston Martin Valkyrie
+Jaguar E-Type|e type
+Jaguar F-Type
+Jaguar XJ
+Jaguar XK
+Jaguar I-Pace
+Land Rover Defender|defender
+Land Rover Discovery
+Range Rover Evoque
+Range Rover Sport
+Rolls-Royce Phantom
+Rolls-Royce Ghost
+Rolls-Royce Cullinan
+Rolls-Royce Silver Ghost
+Bentley Continental GT
+Bentley Bentayga
+Lotus Elise
+Lotus Exige
+Lotus Esprit
+Lotus Evora
+Lotus Emira
+Lotus Seven
+Caterham Seven
+Morgan Plus Four
+Morris Minor
+Morris Mini
+Austin Healey
+Austin Seven
+Austin Allegro
+Austin Maxi
+MGB
+MG ZS
+Triumph Spitfire
+Triumph TR6
+Triumph Herald
+Triumph Bonneville
+Reliant Regal
+Rover 75
+Vauxhall Corsa
+Vauxhall Astra
+Vauxhall Vectra
+Vauxhall Nova
+Opel Corsa
+Opel Astra
+Opel Manta
+Peugeot 205
+Peugeot 206
+Peugeot 208
+Peugeot 306
+Peugeot 307
+Peugeot 3008
+Peugeot 405
+Renault Clio
+Renault Megane
+Renault 4
+Renault 5
+Renault Twingo
+Renault Zoe
+Renault Espace
+Renault Kangoo
+Renault Scenic
+Citroen 2CV|deux chevaux
+Citroen DS
+Citroen C3
+Citroen Picasso
+Citroen Berlingo
+Citroen H Van
+Citroen Ami
+Dacia Sandero
+Dacia Duster
+Skoda Octavia
+Skoda Fabia
+Skoda Superb
+Skoda Kodiaq
+SEAT Ibiza
+SEAT Leon
+Cupra Born
+Volvo XC90
+Volvo XC60
+Volvo 240
+Volvo V70
+Volvo P1800
+Saab 900
+Saab 9-3
+Trabant
+Wartburg
+Lada Riva
+Lada Niva
+Zastava Yugo|yugo
+Skoda Estelle
+Tatra 603
+Chevrolet Camaro|camaro
+Chevrolet Impala|impala
+Chevrolet Bel Air|bel air
+Chevrolet Silverado|silverado
+Chevrolet Tahoe|tahoe
+Chevrolet Suburban|suburban
+Chevrolet Malibu
+Chevrolet Bolt
+Chevrolet Volt
+Chevrolet El Camino|el camino
+Chevrolet Chevelle
+Chevrolet Nova
+Chevrolet Spark
+Chevrolet Cruze
+Chevrolet Express
+Pontiac Firebird
+Pontiac Trans Am|trans am
+Pontiac GTO
+Pontiac Aztek
+Pontiac Fiero
+Dodge Charger
+Dodge Challenger
+Dodge Viper
+Dodge Ram|ram pickup
+Dodge Durango
+Dodge Caravan
+Plymouth Barracuda
+Plymouth Road Runner
+Plymouth Fury
+AMC Gremlin
+AMC Pacer
+Buick Riviera
+Buick Skylark
+Cadillac Escalade|escalade
+Cadillac Eldorado
+Cadillac DeVille
+Cadillac CTS
+Lincoln Navigator
+Lincoln Continental
+Lincoln Town Car
+Chrysler PT Cruiser|pt cruiser
+Chrysler 300
+Chrysler Pacifica
+Jeep Cherokee
+Jeep Grand Cherokee
+Jeep Gladiator
+Jeep Renegade
+Willys Jeep
+Hummer H2
+GMC Sierra
+GMC Yukon
+Tesla Model S
+Tesla Model 3
+Tesla Model X
+Tesla Model Y
+Tesla Roadster
+Tesla Semi
+Rivian R1T
+Rivian R1S
+Lucid Air
+Polestar 2
+Fisker Karma
+DeLorean DMC-12
+Shelby Cobra|ac cobra
+Shelby GT500
+Studebaker
+Tucker 48
+Edsel
+Hyundai i10
+Hyundai i20
+Hyundai i30
+Hyundai Tucson
+Hyundai Santa Fe
+Hyundai Ioniq 5
+Hyundai Elantra
+Hyundai Sonata
+Hyundai Kona
+Kia Sportage
+Kia Picanto
+Kia Rio
+Kia Ceed
+Kia Sorento
+Kia Soul
+Kia EV6
+Kia Niro
+Tata Nano
+Tata Indica
+Maruti 800
+Maruti Swift
+Mahindra Thar
+Mahindra Scorpio
+Hindustan Ambassador
+BYD Seal
+BYD Dolphin
+BYD Atto 3
+MG4
+Holden Commodore
+Holden Monaro
+Ford Falcon
+Datsun 240Z
+Datsun Cherry
+Isuzu D-Max
+Isuzu Trooper
+Daihatsu Charade
+Daihatsu Copen
+Smart Fortwo
+Renault Alpine
+Alpine A110
+Ariel Atom
+Noble M600
+TVR Griffith
+TVR Chimaera
+Hillman Imp
+Sunbeam Alpine
+Ford Popular
+Messerschmitt bubble car|messerschmitt kr200
+Peel P50
+Sinclair C5
+Bond Bug
+Doc Hudson
+Sally Carrera
+Bumblebee
+Optimus Prime
+Greased Lightning
+Christine
+Eleanor
+Mach 5
+Percy the engine
+Gordon the engine
+James the red engine
+Flying Scotsman
+Mallard locomotive|mallard engine
+Rocket locomotive|stephensons rocket
+Puffing Billy
+Big Boy locomotive
+Hogwarts Express
+Polar Express
+Orient Express
+ICE train
+Thalys
+Acela
+Pendolino
+Intercity 125|hst
+Javelin train
+Trans-Siberian Railway train
+Glacier Express
+Ghan
+Indian Pacific
+Rocky Mountaineer
+Little Engine That Could
+Harley Fat Boy
+Harley Sportster
+Harley Electra Glide
+Ducati Monster
+Ducati Panigale
+Ducati Scrambler
+Kawasaki Ninja
+Kawasaki Z900
+Yamaha R1
+Yamaha R6
+Yamaha MT-07
+Yamaha V-Max
+Honda CBR
+Suzuki GSX-R
+BMW R1250GS|bmw gs
+Triumph Rocket 3
+Triumph Street Triple
+Royal Enfield Bullet
+Royal Enfield Classic
+Royal Enfield Himalayan
+Indian Scout
+Indian Chief
+Norton Commando
+Vincent Black Shadow
+Brough Superior
+BSA motorcycle
+KTM Duke
+Aprilia RSV4
+MV Agusta
+Moto Guzzi
+Piaggio Ape|ape
+Lambretta scooter
+Honda Monkey
+Honda Grom
+Yamaha Aerox
+Bajaj Pulsar
+Hero Splendor
+Zero motorcycle
+Brompton
+Raleigh Chopper
+Raleigh Grifter
+Boris bike|santander cycle
+Citi Bike
+Lime bike
+Single speed bike
+Time trial bike
+Track bike
+Downhill bike
+Enduro mountain bike
+Hardtail
+Full suspension bike
+Dirt jump bike
+Dutch bike|omafiets
+Step-through bike
+Lowrider bike
+Tall bike
+Clown bike
+Three-wheel scooter
+Mini micro scooter
+Hoverkart
+Surfskate
+Mountainboard
+Freebord
+Street luge
+Royal Mail van
+Bucket truck
+Skip lorry
+Hook loader
+Refrigerated truck
+Reefer truck
+Tipper lorry
+Grit spreader
+Water bowser
+Bowser
+Fuel bowser
+Septic truck
+Vacuum truck
+Gully sucker
+Hook and ladder
+Aerial platform
+Pumper truck
+Brush truck
+SWAT truck
+Paddy wagon
+Police motorcycle
+Unmarked car
+Sheriff car
+Ambulance bus
+Minicab
+Bicitaxi
+Tricycle taxi
+Bajaj RE
+Habal-habal
+Okada
+Boda boda
+Danfo
+Colectivo
+Dolmus
+Bemo
+Angkot
+Tap tap
+Camioneta
+Battle bus
+Single-decker bus
+Knight Bus
+Magic School Bus
+Partridge Family bus
+Prison bus
+Library bus
+Wheelchair accessible van
+Ambulette
+Tank destroyer
+Main battle tank
+Sherman tank
+Tiger tank
+Panzer
+Challenger tank
+Abrams tank|m1 abrams
+T-34
+Leopard tank
+Merkava
+Bradley fighting vehicle
+Stryker
+Land Rover Wolf
+MRAP
+Scout car
+Self-propelled gun
+Anti-tank gun
+Caisson
+War wagon
+Roman chariot
+Buggy carriage
+Surrey
+Hackney coach
+Cabriolet carriage
+Curricle
+Gig carriage
+Trap
+Governess cart
+Tonga
+Ekka
+Dray
+Brewers dray
+Bullock wagon
+Haywain
+Milk cart
+Coal cart
+Water cart
+Jinrikisha
+Trolley
+Library trolley
+Dessert trolley
+Dim sum cart
+Hot dog stand
+Churro cart
+Taco cart
+Crepe stand
+Kiosk on wheels
+Rolling tool cabinet
+Welding trolley
+Oxy acetylene trolley
+Creeper
+Wheel dolly
+Moving dolly
+Drum dolly
+Platform truck
+Order picker
+Tugger
+Stacker
+Pallet truck
+Boat dolly
+Kayak trolley
+Canoe cart
+Jet ski trailer
+Box trailer
+Tow dolly
+Lowboy trailer
+Gooseneck trailer
+Tipping trailer
+Pet stroller
+Umbrella stroller
+Silver Cross pram
+Bugaboo
+Activity walker
+Push along walker
+Sit and ride
+Electric ride-on car
+Pedal tractor
+Peg Perego
+Plasma car
+Wiggle car
+Scuttlebug
+Pull-along wagon
+Pull-along duck
+Pull-along dog
+Scalextric car
+Monster jam truck
+Grave Digger
+Bigfoot truck
+Toy tank
+Toy cart
+Toy wheelbarrow
+Toy pushchair
+Toy shopping trolley
+Toy lawn mower
+Toy vacuum
+Toy steam engine
+Wooden train set
+Hornby train
+Lego train
+K'Nex car
+Tamiya car
+Mouse trap car
+Balloon car
+Rubber band car
+Elastic band car
+CO2 car
+Derby car
+Shifter kart
+Superkart
+Formula E car
+Le Mans prototype
+GT car
+Touring car
+Sprint racer
+Dirt track car
+Late model
+Modified stock car
+Trophy truck
+Baja truck
+Pro stock car
+Street rod
+Rat rod
+Donk
+Pony car
+Grand tourer car
+Luxury car
+Executive car
+City car
+Supermini
+Shooting brake
+Fastback
+Liftback
+Notchback
+Targa
+Spider car|spyder
+Cabriolet
+Hardtop
+Two-door
+Four-door
+Saloon
+Limousine
+Hummer limo
+Town car
+Minibus taxi
+Pop-top camper
+Truck camper
+Class A motorhome
+Fifth-wheel trailer
+Toy hauler
+Horse float
+Livestock truck
+Road planer
+Scraper
+Articulated dump truck
+Haul truck
+Mining truck
+Belaz
+Liebherr T 282
+Rough terrain crane
+All terrain crane
+Tower crane base
+Straddle carrier
+Reach stacker
+Container handler
+Terminal tractor
+Yard truck
+Aircraft tug
+Belt loader
+Stairs truck
+Lavatory truck
+Water truck
+Ground power unit
+Airbus A380
+Concorde
+Light plane
+Bomber
+Spitfire
+Helicopter with wheels
+Opportunity rover
+Spirit rover
+Lunokhod
+Yutu rover
+Zhurong rover
+Pragyan rover
+Mars Pathfinder
+Crawler-transporter
+Dalek
+Starship delivery robot
+Rover toy
+Mecanum robot
+Line-following robot
+Robot arm cart
+Telepresence robot
+Hospital robot
+Spinning wheel
+Potter's wheel|potters wheel
+Water wheel
+Watermill
+Paddle steamer
+Ship's wheel
+Steering wheel
+Wheel of Fortune
+Roulette wheel
+Prize wheel
+Giant wheel
+Bench grinder
+Band saw
+Pottery wheel
+Sewing machine
+Spinning jenny
+Clock
+Watch
+Pocket watch
+Cuckoo clock
+Grandfather clock
+Bicycle wheel
+Wheel lock
+Computer mouse
+Scroll wheel
+Reel mower
+Cylinder mower
+Rotary mower
+Zero turn mower
+Strimmer on wheels
+Leaf blower on wheels
+Leaf vacuum
+Lawn spreader
+Fertiliser spreader
+Seed spreader
+Aerator
+Scarifier
+Watering cart
+Hose trolley
+Planter on wheels
+Wheeled planter
+Barbecue smoker
+Pizza oven trolley
+Patio heater
+Wheeled heater
+Oil heater
+Radiator on wheels
+Dehumidifier
+Portable air conditioner
+Wet vac
+Hoover
+Carpet shampooer
+Floor buffer
+Mop and bucket
+Cleaning trolley
+Hotel cart
+Linen cart
+Clothes airer
+Kitchen trolley
+Butcher block cart
+Bar trolley
+Rolling bar
+Coffee table on wheels
+Task chair
+Drafting chair
+Hairdressers trolley
+Beauty trolley
+Dental chair
+Anaesthesia machine
+Drip stand trolley
+Ventilator
+Dialysis machine
+Ultrasound machine
+X-ray machine
+Oxygen cylinder trolley
+Oxygen concentrator
+Commode chair
+Hoist
+Transport chair
+Manual wheelchair
+Basketball wheelchair
+Rugby wheelchair
+Beach wheelchair
+All-terrain wheelchair
+Stair climber
+Mobility scooter boot
+Walker
+Wheeled walker
+Gurney cart
+Morgue trolley
+Casket trolley
+Church truck
+Hearse carriage
+Funeral carriage
+Storage box on wheels
+Pedestal drawers
+Rolling file cart
+Rolling desk
+Bookcase on wheels
+Baker's rack
+Speed rack
+Catering trolley
+Banquet cart
+Cake trolley
+Tray trolley
+Plate trolley
+Glass rack trolley
+Dolly cart
+Keg trolley
+Bottle trolley
+Gas bottle trolley
+Hand pallet truck
+Cart dolly
+Shop trolley
+Flatbed cart
+Panel cart
+Glass trolley
+Door trolley
+Plasterboard trolley
+Builder's trolley
+Concrete buggy
+Power barrow
+Motorised wheelbarrow
+Brick trolley
+Mortar mixer
+Cement mixer drum
+Plate compactor
+Wacker plate
+Road saw
+Floor saw
+Pressure washer cart
+Generator set
+Light tower
+Mobile light tower
+Traffic light trailer
+Speed sign trailer
+Arrow board
+Mobile sign
+Barrier on wheels
+Bogie
+Wheelset
+Rail bogie
+Coach car
+Container wagon
+Well car
+Autorack
+Bulkhead flatcar
+Ballast wagon
+Diesel train
+Electric train
+Suburban train
+Regional train
+Intercity train
+Night train
+Sleeper train
+Goods train
+Mail train
+Ghost train
+Tram train
+Subway car
+DLR train
+People mover
+Skytrain
+Airport train
+Automated people mover
+Rack railway
+Cog railway
+Cliff railway
+Mountain railway
+Heritage railway train
+Tank engine
+Saddle tank
+Pacific locomotive
+Mallet locomotive
+Garratt
+Shay locomotive
+Fireless locomotive
+Battery locomotive
+Hydrogen train
+Railcar diesel
+Pacer train
+Sprinter train
+Class 47
+Deltic
+Duchess of Hamilton
+Evening Star
+Tornado locomotive
+City of Truro
+GG1
+Hiawatha
+Super Chief
+Twentieth Century Limited
+Zephyr train
+Amtrak train
+Via Rail train
+Brightline
+TGV Duplex
+Frecciarossa
+Italo
+Railjet
+Nightjet
+Sapsan
+KTX
+THSR
+CRH train
+Fuxing
+Vande Bharat Express
+Rajdhani Express
+Shatabdi Express
+Deccan Odyssey
+Palace on Wheels
+Maharajas Express
+Blue Train
+Rovos Rail
+Eastern and Oriental Express
+Venice Simplon-Orient-Express
+Belmond British Pullman
+Royal Scotsman
+Jacobite steam train
+Cable tram
+San Francisco cable car
+Blackpool tram
+Toastrack tram
+Horsecar
+Omnibus
+Horse bus
+Charabanc
+Stage wagon
+Wells Fargo coach
+Concord coach
+Bow top wagon
+Romany wagon
+Reading wagon
+Living van
+Showman's trailer
+Circus trailer
+Fairground ride
+Waltzer
+Ghost train ride
+Log flume car
+Teacups ride
+Go-kart track kart
+Ride car
+Dark ride car
+Trackless train
+Land train ride
+Road train tourist
+Golf caddy
+Push golf cart
+Baseball pitching machine
+Ball machine
+Hockey goal
+Football goal on wheels
+Basketball hoop
+Table tennis table
+Pastry crimper
+Ravioli cutter
+Pasta cutter
+Tracing wheel tool
+Map measurer
+Odometer wheel
+Surveyor's wheel
+Trundle wheel measurer
+Line marking machine
+Pitch marker
+Bowling green mower
+Rail cart
+Rail bike
+Velorail
+Speeder
+Hy-rail truck
+Track inspection car
+Ballast regulator
+Tamping machine
+Rail grinder
+Road-rail vehicle
+Fire engine trailer
+Water cannon truck
+Riot truck
+Prison transport
+Armoured van
+Cash in transit van
+Brinks truck
+Securicor van
+Money truck
+Popcorn wagon
+Hot dog truck
+Kebab van
+Pizza truck
+Coffee truck
+Crepe van
+Doughnut van
+Smoothie van
+Burrito truck
+Fish van
+Grocery van
+Tesco van
+Amazon van
+DHL van
+USPS truck
+Parcel van
+Courier van
+Milk float electric
+Pie cart
+Laundry van
+Plumber's van
+Builder's van
+Locksmith van
+Window cleaner van
+Ice cream lorry
+Library van
+Blood donation bus
+Mobile clinic
+Mobile x-ray unit
+Mammogram bus
+Vaccine van
+Mobile shower bus
+Soup kitchen van
+Command vehicle
+Mobile command center
+Incident command unit
+Bomb disposal vehicle
+Hazmat truck
+Decontamination unit
+Search and rescue truck
+Coastguard truck
+Mountain rescue Land Rover
+Lifeboat tractor
+Beach tractor
+Launch trolley
+Amphibious bus
+Floatplane dolly
+Microlight
+Paramotor trike
+Gyrocopter
+Autogyro
+Flying car
+Tailwheel aircraft
+Taildragger
 
 [drop]
 # (no data answers: every answer was written by hand)

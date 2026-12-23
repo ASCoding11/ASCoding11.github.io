@@ -35,7 +35,9 @@
  * totals this browser last saw committed (hw), so an older copy of this file still open somewhere can't lower them for good.
  *
  * Saved in this browser under localStorage 'lbs:v2': { un: { <folder>: seconds not sent yet }, ud: { YYYYMMDD: { <folder>:
- * seconds } } (the same, by day), d: day, ds: seconds counted that day, b: { <folder>: { <stat>: best } }, tc: { <folder>:
+ * seconds } } (the same, by day), d: day, ds: seconds counted that day, b: { <folder>: { <stat>: best } }, bu: the same
+ * for unranked play, hl: unranked results of a rated game waiting to hear how their match ended (see "Ranked or
+ * unranked" below), tc: { <folder>:
  * seconds this browser ever counted }, out: the batch being sent { u: uid, id, g, d }, qid: the last batch id, hw: [[uid, { <folder>: seconds }]...]
  * (the last committed totals, 4 accounts), v1: this browser's record from before (below), lk/lkd: anonymous accounts this
  * browser linked to a Google account, still to merge / merged }, 'lbs:dev' (this browser's device id), 'lbs:uid' (the account
@@ -50,6 +52,8 @@
  * a browser write its own node and require n, c, x, z, h and ts, so the node is:
  *   n name (14)  c colour  x, z, h 0  ts last publish (server time)  v 2  st seat tag (1A–40F, as in social.js)
  *   g { <folder>: { s: seconds, <stat>: best } } (s is the account's total, every device together)
+ *   gu { <folder>: { <stat>: best } } the same stats from unranked play (no seconds: play time is never split), for the
+ *      Leaderboards' Ranked | Unranked | Total filter; kept under GU_CAP characters
  *   d { YYYYMMDD: { <folder>: seconds, _: seconds } } the last 30 days, 8 games a day, pruned until the node fits in 7,000
  *      characters; _ is that day's time in any further games (a ninth game and on, all together), so the day's total is
  *      still all there for the Leaderboards' This week board, just not split by game past the first eight
@@ -121,14 +125,16 @@
   var MAX_GAMES = 80, MAX_STATS = 240;   // 80 games: the Back Room has 21, plus 21 daily puzzles and their hub (was 40)
   var DAYS = 30, DAY_GAMES = 8, NODE_CAP = 7000;    // per-day history: how many days and games a day are kept, and how big the node may get
   var DAY_REST = '_';                                 // a day's seconds in games past its first DAY_GAMES, all together
+  var GU_CAP = 1600;                                  // the most characters the unranked stats (gu) may take in the node
+  var HOLD_MS = 15 * 60000, MAX_HELD = 300, VERDICT_MS = 4000;           // unranked results of a rated game wait this long for their match's verdict
   var MAX_DEV = 12, MAX_AL = 8, MAX_HW = 4, MAX_LK = 8;
   var NAME_WAIT = 1500, NAME_GAP = 10000;            // a rename republishes after NAME_WAIT, at most once every NAME_GAP
   var LOWER = { tower: 1, summit: 1, obby: 1 };
   LOWER.summit2 = 1;   // Updraft's fastest climb to the Crown (3000 m); summit stays its time to the old summit (1000 m)
   LOWER.summit3 = 1;   // Updraft's fastest climb from the gate on the Crown to the Lodestar (6000 m)
   LOWER.total = 1;   // Escapade's fastest total of levels 1–8 (min('total', seconds)) is a time too
-  LOWER.place = 1;   // Driftfall's best placing (1 = won)
-  LOWER.card9 = 1;   // Putterby's fewest strokes for all nine holes in one round (min('card9', strokes))
+  LOWER.place = 1;   // Battle Royale's best placing (1 = won)
+  LOWER.card9 = 1;   // Putt Putt's fewest strokes for all nine holes in one round (min('card9', strokes))
   // Rampline's best time on each built-in track (min('t-<track id>', seconds))
   ['t-first-gear', 't-elbow-room', 't-brake-check', 't-hill-hop', 't-paperclip', 't-kicker', 't-banking-hours', 't-mind-the-gap', 't-two-storey', 't-pinch-point', 't-loop-the-loop', 't-sidewall', 't-big-air', 't-twin-loops', 't-high-wire', 't-needle', 't-corkscrew-hill', 't-gauntlet', 't-skyline', 't-grand-tour'].forEach(function (k) { LOWER[k] = 1; });
   // the same for the longer layouts from the handling pass (layout 2): min('r2-<track id>', seconds)
@@ -334,6 +340,14 @@
     (Array.isArray(a) ? a : []).slice(0, MAX_HW).forEach(function (e) { if (Array.isArray(e) && okUid(e[0])) out.push([e[0], cleanSecs(e[1])]); });
     return out;
   }
+  // Unranked results of a rated game, waiting to hear whether their match was ranked after all: [[folder, stat, value, how, ms]…].
+  function cleanHeld(a) {
+    var out = [];
+    (Array.isArray(a) ? a : []).slice(-MAX_HELD).forEach(function (e) {
+      if (Array.isArray(e) && okGame(e[0]) && okKey(e[1]) && num(e[2]) > 0 && num(e[2]) < 1e9 && (e[3] === 'add' || e[3] === 'min' || e[3] === 'max') && num(e[4]) > 0) out.push([e[0], e[1], num(e[2]), e[3], Math.round(num(e[4]))]);
+    });
+    return out;
+  }
   function cleanLinks(src) {
     var out = {};
     if (!obj(src)) return out;
@@ -355,7 +369,7 @@
     var v1 = obj(o.v1) ? { u: okUid(o.v1.u) ? o.v1.u : '', g: cleanSecs(o.v1.g) } : null;
     return {
       un: cleanSecs(o.un), ud: cleanDays(o.ud), d: typeof o.d === 'string' ? o.d.slice(0, 12) : '', ds: Math.max(0, Math.min(DAY_MAX, num(o.ds) || 0)),
-      b: cleanG(o.b, true), tc: cleanSecs(o.tc), out: cleanBatch(o.out), hw: cleanHw(o.hw),
+      b: cleanG(o.b, true), bu: cleanG(o.bu, true), hl: cleanHeld(o.hl), tc: cleanSecs(o.tc), out: cleanBatch(o.out), hw: cleanHw(o.hw),
       v1: v1 && Object.keys(v1.g).length ? v1 : null, lk: cleanLinks(o.lk), lkd: cleanLinks(o.lkd), qid: Math.max(0, Math.round(num(o.qid)) || 0)
     };
   }
@@ -527,7 +541,8 @@
   function googleUser(u, uid) { return u && u.uid === uid && u.isAnonymous === false ? u : null; }
 
   // Ranked ratings from elo.js ('elo:<folder>' in this browser) become the game's 'elo' stat, once a rated match has been played.
-  ['boostball', 'rumble-karts', 'backrooms-1v1', 'drop-zone', 'odd-one-out', 'puffer-party', 'turbo-trail', 'lunge-line', 'deepword', 'tumble-trials', 'slipstream', 'chromaflage', 'sky-duel', 'hush-pools'].forEach(function (g) {
+  var RATED = ['boostball', 'rumble-karts', 'backrooms-1v1', 'drop-zone', 'odd-one-out', 'puffer-party', 'turbo-trail', 'lunge-line', 'deepword', 'tumble-trials', 'slipstream', 'chromaflage', 'sky-duel', 'hush-pools'];
+  RATED.forEach(function (g) {
     var prev = READ[g];
     READ[g] = function () { var o = (prev && prev()) || {}, r = sj('elo:' + g); if (r && (r.g | 0) > 0) o.elo = Math.round(num(r.r)); return o; };
   });
@@ -536,15 +551,28 @@
   // Unranked play (see "Ranked or unranked" below) must not reach the boards through what the game saves either. While the
   // game is unranked, any value READ finds that is new (better than the board's) is noted in 'ranked:skip' instead of
   // kept; back in ranked play that exact value is still passed over, and only a value set after it (a new best) counts.
+  // The rating ('elo') is never passed over: elo.js only moves it in a rated match, and a match another player's choice
+  // made ranked moves it while this game's switch still says Unranked.
+  // What was found while unranked also goes to the unranked stats (bu): a best as it is, a running count the game keeps
+  // itself (READ_SUM) by how much it grew since it was last seen.
+  var READ_SUM = { summits: 1, towers: 1, crowns: 1, shows: 1, hands: 1 };
   function readGame(o) {
+    settleOld(o);
     var f = READ[GAME]; if (!f) return;
     var r = {}; try { r = f() || {}; } catch (e) {}
     var all = json(ls(SKIP_KEY)), sk = obj(all) && obj(all[GAME]) ? all[GAME] : {}, ranked = rankedOn(), noted = false;
     Object.keys(r).forEach(function (k) {
       var v = clean(k, r[k]); if (!(v > 0)) return;
       var had = o.b[GAME] && o.b[GAME][k];
-      if (!ranked) { if (better(k, had, v) !== had && sk[k] !== v) { sk[k] = v; noted = true; } return; }
-      if (sk[k] === v) return;
+      if (!ranked && k !== 'elo') {
+        if (better(k, had, v) !== had && sk[k] !== v) {
+          if (READ_SUM[k]) { var grew = v - Math.max(num(had) || 0, num(sk[k]) || 0); if (grew > 0) put(o.bu, GAME, k, Math.min(100, grew), 'add'); }
+          else put(o.bu, GAME, k, v, lower(k) ? 'min' : 'max');
+          sk[k] = v; noted = true;
+        }
+        return;
+      }
+      if (sk[k] === v && k !== 'elo') return;
       var g = o.b[GAME]; if (!g) { if (Object.keys(o.b).length >= MAX_GAMES) return; g = o.b[GAME] = {}; }
       if (g[k] != null || Object.keys(g).length < MAX_STATS) g[k] = better(k, g[k], v);
     });
@@ -617,6 +645,13 @@
       if (!g[gk]) { if (Object.keys(g).length >= MAX_GAMES) return; g[gk] = {}; }
       if (g[gk][k] != null || Object.keys(g[gk]).length < MAX_STATS) g[gk][k] = better(k, g[gk][k], v);
     }
+    // The same stats from unranked play (never seconds, never the rating): the better of the node's and this browser's.
+    var gu = cleanG(cur.gu, true);
+    function ubest(gk, k, v) {
+      if (k === 's' || k === 'elo') return;
+      if (!gu[gk]) { if (Object.keys(gu).length >= MAX_GAMES) return; gu[gk] = {}; }
+      if (gu[gk][k] != null || Object.keys(gu[gk]).length < MAX_STATS) gu[gk][k] = better(k, gu[gk][k], v);
+    }
     // Never below what this browser last saw committed (an older copy of this file may have written a smaller total).
     Object.keys(x.hw).forEach(function (gk) { if (S(gk) < x.hw[gk]) addS(gk, x.hw[gk] - S(gk)); });
     // A node from the older version (or none): everything in it so far is legacy time.
@@ -644,6 +679,8 @@
         if (xl > l) lg[gk] = xl;
         Object.keys(xg[gk]).forEach(function (k) { if (k !== 's') best(gk, k, xg[gk][k]); });
       });
+      var xu = cleanG(a.node.gu, true);
+      Object.keys(xu).forEach(function (gk) { Object.keys(xu[gk]).forEach(function (k) { ubest(gk, k, xu[gk][k]); }); });
       d = addDays(d, cleanDays(a.node.d), 'max');
       if (!absAv && okAv(a.node.av) && a.node.av !== 'a0') absAv = a.node.av;
       al[a.uid] = Math.round(x.now);
@@ -651,10 +688,18 @@
     x.keep.forEach(function (u) { if (!al[u]) al[u] = Math.round(x.now); });
     // Bests from this browser.
     Object.keys(x.b).forEach(function (gk) { Object.keys(x.b[gk]).forEach(function (k) { best(gk, k, x.b[gk][k]); }); });
+    Object.keys(x.bu || {}).forEach(function (gk) { Object.keys(x.bu[gk]).forEach(function (k) { ubest(gk, k, x.bu[gk][k]); }); });
+    Object.keys(gu).forEach(function (gk) { delete gu[gk].elo; if (!has(gu[gk])) delete gu[gk]; });
+    // Unranked stats never crowd out the rest: past GU_CAP characters, the game with the most to say goes first.
+    while (has(gu) && JSON.stringify(gu).length > GU_CAP) {
+      var big = Object.keys(gu).sort(function (a, b) { return JSON.stringify(gu[b]).length - JSON.stringify(gu[a]).length; })[0];
+      delete gu[big];
+    }
     Object.keys(lg).forEach(function (gk) { if (!g[gk]) delete lg[gk]; else lg[gk] = Math.min(lg[gk], S(gk)); });
     q = cleanStamps(q, MAX_DEV, okDev); al = cleanStamps(al, MAX_AL, okUid);
     var nd = { n: x.n, c: colorOf(x.uid), x: 0, z: 0, h: 0, ts: Math.round(x.now), v: 2, st: seatOf(x.uid), g: g, d: d, lg: lg, q: q };
     if (has(sx)) nd.sx = sx;                                    // miles kept from before a record reset (see keepRetired)
+    if (has(gu)) nd.gu = gu;                                    // stats from unranked play (the Leaderboards' filter)
     if (has(al)) nd.al = al;
     if (okUid(cur.to) && cur.to !== x.uid) nd.to = cur.to;     // this account was merged into another (its owner said so)
     if (obj(cur.w)) nd.w = cur.w;                               // the wallet's mirror (wallet.js), kept as it is
@@ -732,7 +777,7 @@
     var o = change(function (x) {
       if (!x.out && has(x.un)) { x.out = { u: uid, id: newId(x), g: x.un, d: x.ud }; x.un = {}; x.ud = {}; }
     });
-    var n = myName(u), sig = JSON.stringify([uid, n, o.b, !!u, u && u.displayName]);
+    var n = myName(u), sig = JSON.stringify([uid, n, o.b, !!u, u && u.displayName, o.bu]);
     var lk = Object.keys(o.lk).filter(function (k) { return o.lk[k] === uid; });
     if (!force && !o.out && !lk.length && !(o.v1 && (!o.v1.u || o.v1.u === uid)) && sig === lastSent && merged) return Promise.resolve(false);
     // A batch made while signed in as another account (a sign-in or sign-out since): give it to this one, unless it already
@@ -754,7 +799,7 @@
       var batch = bg[0], ge = bg[1];
       var keep = Object.keys(o.lkd).filter(function (k) { return o.lkd[k] === uid; });
       var v1 = o.v1 && (!o.v1.u || o.v1.u === uid) ? o.v1 : null;
-      var x = { uid: uid, batch: batch, b: o.b, hw: hwOf(o, uid), v1: v1, abs: abs, keep: keep, n: n, u: u, now: c.now(), av: localAv(uid), nt: localNt(uid), bp: localBp(uid), ge: ge };
+      var x = { uid: uid, batch: batch, b: o.b, bu: o.bu, hw: hwOf(o, uid), v1: v1, abs: abs, keep: keep, n: n, u: u, now: c.now(), av: localAv(uid), nt: localNt(uid), bp: localBp(uid), ge: ge };
       return c.db.ref(PATH + '/' + uid).transaction(function (cur) {
         x.now = c.now();
         return c.J.parse(JSON.stringify(apply(cur, x)));
@@ -776,11 +821,15 @@
   }
   // closing: the page is going away or out of sight: only if already connected (the batch is saved here either way, and
   // goes with the next publish of any game in this browser if this one doesn't finish).
+  // An automated browser (navigator.webdriver: a test script, here or on a developer's computer) counts play time in its own
+  // browser only and never writes it to the live Leaderboards, unless the test asks to (__lbs.publish or __lbs.setPub, below).
+  var testPub = false;
   function publish(closing, force) {
     flush();
+    if (navigator.webdriver && !testPub) return Promise.resolve(false);
     change(readGame);
     var o = load();
-    if (!has(o.un) && !o.out && !has(o.b) && !o.v1 && !has(o.lk)) return Promise.resolve(false);
+    if (!has(o.un) && !o.out && !has(o.b) && !has(o.bu) && !o.v1 && !has(o.lk)) return Promise.resolve(false);
     if (closing && !conn) return Promise.resolve(false);
     if (busy) return Promise.resolve(false);
     busy = true;
@@ -947,24 +996,47 @@
   // ---------------- Ranked or unranked ----------------
   // Every game with this file can be played ranked (the default) or unranked, chosen with the Ranked | Unranked switch
   // next to its Leaderboard button and remembered per game in this browser: localStorage 'ranked:v1' = { <folder>: 0 }
-  // for the games set to unranked (a game not listed is ranked). Unranked play still counts play time (time played, not
-  // how well), but nothing else: BackRoomStats.add/min/max do nothing, bests the game saves are passed over (readGame,
-  // 'ranked:skip'), elo.js leaves the rating alone, and Shell Crackers and Sky Duel check it for their own ratings.
-  // window.BackRoomRanked = { game, on(), set(true | false) }; a 'backroom:ranked' event on document carries { game, ranked }.
-  var RANK_KEY = 'ranked:v1', SKIP_KEY = 'ranked:skip';
-  function rankedOn() {
+  // for the games set to unranked (a game not listed is ranked). Unranked play counts play time as always (time played,
+  // not how well) and never the rating, and its scores are kept apart from the ranked ones: BackRoomStats.add/min/max
+  // write to the unranked stats (bu here, gu in the node) instead of the ranked ones, and a best the game saves itself
+  // is passed over for the ranked boards (readGame, 'ranked:skip') and kept for the unranked ones. The Leaderboards show
+  // either set, or both together, with their Ranked | Unranked | Total filter (leaderboard.js); miles, badges and titles
+  // only ever use the ranked set. elo.js leaves the rating alone, and Shell Crackers checks the switch for its own rating.
+  // Held results: in a rated game (RATED) an unranked result isn't written at once. elo.js only learns at the end of a
+  // match whether another player's choice made it ranked (Ranked wins there), so the results wait in hl and elo.js calls
+  // BackRoomRanked.settle(true | false): true moves the last HOLD_MS of them to the ranked stats, false to the unranked
+  // ones. With no verdict (practice, bots, the page closed) they go to the unranked stats once they are HOLD_MS old.
+  // window.BackRoomRanked = { game, on(), set(true | false), pref(), match(true | false), settle(true | false) }; a 'backroom:ranked' event on
+  // document carries { game, ranked }.
+  // Ranked wins: an online game can tell this file that someone else in the match chose Ranked (BackRoomRanked.match(true),
+  // and match(false) when that stops being so or the match is left). While it is set the match counts as ranked here
+  // too, whatever this player's switch says: on() is true, the switch shows Ranked, and stats and the rating count.
+  // It is never saved, and pref() still gives the player's own choice (what the game tells the other players).
+  // Boostball and Shell Crackers do that. In the other rated games (RATED) elo.js applies the same rule to the rating
+  // alone when the match is reported (see Ranked wins in elo.js), so there on() stays the player's own choice.
+  var RANK_KEY = 'ranked:v1', SKIP_KEY = 'ranked:skip', rankMatch = false;
+  function rankedPref() {
     if (!GAME) return true;
     var o = json(ls(RANK_KEY));
     return !(obj(o) && o[GAME] === 0);
   }
+  function rankedOn() { return rankMatch || rankedPref(); }
   var rankUi = [];
   function setRanked(on) {
-    on = !!on; if (!GAME || on === rankedOn()) return;
-    try { change(readGame); } catch (e) {}           // what was earned so far counts under the mode it was earned in
+    on = !!on; if (!GAME || on === rankedPref()) return;
+    var was = rankedOn();
+    if (was !== (rankMatch || on)) { try { change(readGame); } catch (e) {} }   // what was earned so far counts under the mode it was earned in
     var o = json(ls(RANK_KEY)); o = obj(o) ? o : {};
     if (on) delete o[GAME]; else o[GAME] = 0;
     ls(RANK_KEY, JSON.stringify(o));
     rankChanged(true);
+  }
+  function setMatch(on) {
+    on = !!on; if (!GAME || on === rankMatch) return;
+    var was = rankedOn();
+    if (was !== (on || rankedPref())) { try { change(readGame); } catch (e) {} }
+    rankMatch = on;
+    if (was !== rankedOn()) rankChanged(false);
   }
   function rankedT(s) { try { return window.BackRoomLang ? window.BackRoomLang.t(s) : s; } catch (e) { return s; } }
   function rankChanged(mine) {
@@ -979,9 +1051,11 @@
       if (window.BackRoomLang) window.BackRoomLang.add({
         'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Match type': 'Tipo de partida',
         'Ranked: your scores, records and rating count on the Leaderboards': 'Con ranking: tus puntajes, récords y puntaje de ranking cuentan en las Tablas de posiciones',
-        'Unranked: just for practice, nothing counts on the Leaderboards except play time': 'Sin ranking: solo para practicar, nada cuenta en las Tablas de posiciones salvo el tiempo de juego',
+        'Unranked: for practice. Your scores go on the Unranked boards only, and your rating stays put': 'Sin ranking: para practicar. Tus puntajes van solo a las tablas Sin ranking, y tu puntaje de ranking no cambia',
         'Ranked: counts on the Leaderboards': 'Con ranking: cuenta en las Tablas de posiciones',
-        'Unranked: practice, scores and rating are not saved to the Leaderboards': 'Sin ranking: práctica, ni puntajes ni ranking se guardan en las Tablas de posiciones'
+        'Unranked: practice. Scores go on the Unranked boards only': 'Sin ranking: práctica. Los puntajes van solo a las tablas Sin ranking',
+        'This match stays ranked: another player chose Ranked': 'Esta partida sigue con ranking: otro jugador eligió Con ranking',
+        'Unranked: practice. Scores go on the Unranked boards only. A match with a Ranked player still counts as ranked': 'Sin ranking: práctica. Los puntajes van solo a las tablas Sin ranking. Una partida con un jugador Con ranking cuenta como Con ranking'
       });
     } catch (e) {}
   }
@@ -998,7 +1072,9 @@
         (document.body || document.documentElement).appendChild(toastEl);
       }
       toastEl.style.borderColor = on ? 'rgba(255,214,107,.7)' : 'rgba(255,255,255,.16)';
-      toastEl.textContent = rankedT(on ? 'Ranked: counts on the Leaderboards' : 'Unranked: practice, scores and rating are not saved to the Leaderboards');
+      toastEl.textContent = rankedT(on ? (rankedPref() ? 'Ranked: counts on the Leaderboards' : 'This match stays ranked: another player chose Ranked') :
+        RATED.indexOf(GAME) >= 0 || GAME === 'shell-crackers' ? 'Unranked: practice. Scores go on the Unranked boards only. A match with a Ranked player still counts as ranked' :
+        'Unranked: practice. Scores go on the Unranked boards only');
       requestAnimationFrame(function () { toastEl.style.opacity = '1'; toastEl.style.transform = 'translate(-50%,0)'; });
       clearTimeout(toastT);
       toastT = setTimeout(function () { toastEl.style.opacity = '0'; toastEl.style.transform = 'translate(-50%,-12px)'; }, 3800);
@@ -1013,14 +1089,14 @@
     [['Ranked', true], ['Unranked', false]].forEach(function (d) {
       var x = document.createElement('button');
       x.type = 'button'; x.setAttribute('role', 'radio'); x.setAttribute('data-no-ad-refresh', ''); x.textContent = d[0];
-      x.title = d[1] ? 'Ranked: your scores, records and rating count on the Leaderboards' : 'Unranked: just for practice, nothing counts on the Leaderboards except play time';
+      x.title = d[1] ? 'Ranked: your scores, records and rating count on the Leaderboards' : 'Unranked: for practice. Your scores go on the Unranked boards only, and your rating stays put';
       x.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;margin:0;min-width:0;width:auto;height:auto;min-height:30px;padding:6px 12px;' +
         'border:0;border-radius:999px;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;' +
         'box-shadow:none;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease-out,color .15s ease-out';
       x.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); setRanked(d[1]); });
       x.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-          e.preventDefault(); e.stopPropagation(); setRanked(!rankedOn()); var t = btns[rankedOn() ? 0 : 1]; if (t) t.focus();
+          e.preventDefault(); e.stopPropagation(); setRanked(!rankedPref()); var t = btns[rankedOn() ? 0 : 1]; if (t) t.focus();
         }
       });
       btns.push(x); box.appendChild(x);
@@ -1037,20 +1113,49 @@
     return box;
   }
 
+  // One result into a set of stats (b or bu): a running count (at most 100 at a time), or a best.
+  function put(B, gk, k, v, how) {
+    var g = B[gk]; if (!g) { if (Object.keys(B).length >= MAX_GAMES) return; g = B[gk] = {}; }
+    if (!(k in g) && Object.keys(g).length >= MAX_STATS) return;
+    if (how === 'add') g[k] = clean(k, (num(g[k]) || 0) + Math.min(100, v)) || g[k];
+    else { var c = clean(k, v); if (!(c > 0)) return; g[k] = how === 'min' ? (g[k] > 0 ? Math.min(g[k], c) : c) : Math.max(num(g[k]) || 0, c); }
+  }
+  // Held results with no verdict after HOLD_MS (or the oldest `n`, when there are too many) are unranked.
+  function settleOld(o, n) {
+    if (!o.hl.length) return;
+    var t = Date.now(), keep = [];
+    o.hl.forEach(function (e, i) { if (i < (n || 0) || t - e[4] >= HOLD_MS || e[4] > t + 60000) put(o.bu, e[0], e[1], e[2], e[3]); else keep.push(e); });
+    o.hl = keep;
+  }
+  // elo.js, when an Unranked player's match has been reported: on = another player's choice made it ranked.
+  var verdict = null;   // the last verdict here, [ranked?, when]: results a game reports just after it belong to the same match
+  function settle(on) {
+    if (!GAME) return;
+    verdict = [!!on, Date.now()];
+    try {
+      change(function (o) {
+        settleOld(o);
+        var keep = [];
+        o.hl.forEach(function (e) { if (e[0] !== GAME) keep.push(e); else put(on ? o.b : o.bu, e[0], e[1], e[2], e[3]); });
+        o.hl = keep;
+      });
+    } catch (e) {}
+  }
+
   // ---------------- API ----------------
   if (LIB) {
     window.BackRoomStatsLib = { link: link, apply: apply, PATH: PATH, seasons: SEASON };
   } else {
     var bump = function (k, v, how) {
-      if (!okKey(k) || k === 's' || !rankedOn()) return;   // unranked play adds nothing to the boards
+      if (!okKey(k) || k === 's' || k === 'elo') return;
       k = seasonKey(GAME, k);                           // a record of a game with seasons: stored under this season's name
       if (!okKey(k) || retired(GAME, k)) return;
       v = num(v); if (!(v > 0)) return;
+      var ranked = rankedOn(), hold = !ranked && RATED.indexOf(GAME) >= 0;   // unranked play goes to the unranked stats
       change(function (o) {
-        var g = o.b[GAME]; if (!g) { if (Object.keys(o.b).length >= MAX_GAMES) return; g = o.b[GAME] = {}; }
-        if (!(k in g) && Object.keys(g).length >= MAX_STATS) return;
-        if (how === 'add') g[k] = clean(k, (num(g[k]) || 0) + Math.min(100, v)) || g[k];
-        else { var c = clean(k, v); if (!(c > 0)) return; g[k] = how === 'min' ? (g[k] > 0 ? Math.min(g[k], c) : c) : Math.max(num(g[k]) || 0, c); }
+        if (hold && verdict && Math.abs(Date.now() - verdict[1]) < VERDICT_MS) put(verdict[0] ? o.b : o.bu, GAME, k, v, how);
+        else if (hold) { o.hl.push([GAME, k, Math.min(v, 1e9 - 1), how, Date.now()]); if (o.hl.length > MAX_HELD) settleOld(o, o.hl.length - MAX_HELD); }
+        else put(ranked ? o.b : o.bu, GAME, k, v, how);
       });
     };
     window.BackRoomStats = {
@@ -1063,16 +1168,16 @@
       // The same signed-in connection this file publishes with ({ db, uid(), now() }), for the in-game leaderboard.
       conn: function () { return getConn(); }
     };
-    window.BackRoomRanked = { game: GAME, on: rankedOn, set: setRanked };
+    window.BackRoomRanked = { game: GAME, on: rankedOn, set: setRanked, pref: rankedPref, match: setMatch, settle: settle };
     boardButton();
   }
   // Test hook for the automated checks; harmless in normal play.
   if (navigator.webdriver) window[LIB ? '__lbsLib' : '__lbs'] = {
     get pending() { return pending; }, get held() { return held; }, get lastInput() { return lastInput; }, get merged() { return merged; },
     get uid() { return conn && conn.uid(); }, get dev() { return DEV; },
-    load: load, flush: flush, publish: function () { return publish(false); }, engaged: function () { return engaged(Date.now()); },
+    load: load, flush: flush, publish: function () { testPub = true; return publish(false); }, engaged: function () { return engaged(Date.now()); },
     local: function (gk) { flush(); var t = load().tc; return gk ? t[gk] || 0 : t; }, apply: apply, cleanDays: cleanDays,
-    setIdle: function (ms) { IDLE = ms; }, setGrace: function (ms) { GRACE = ms; }, setPub: function (ms) { PUB_MS = ms; }, setSave: function (ms) { SAVE_MS = ms; },
+    setIdle: function (ms) { IDLE = ms; }, setGrace: function (ms) { GRACE = ms; }, setPub: function (ms) { testPub = true; PUB_MS = ms; }, setSave: function (ms) { SAVE_MS = ms; },
     link: link, anyTarget: function () { anyTarget = true; }, localAv: localAv, localNt: localNt, localBp: localBp, seasonKey: seasonKey, retired: retired, PATH: PATH, sealGe: sealGe, okGe: okGe, cleanSx: cleanSx
   };
 })();

@@ -126,6 +126,10 @@ aleppo pepper
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+pandan leaf|pandan leaves
+violet|violets
+uziza leaf|uziza leaves
 # ---- more spellings for answers the list already has
 salt|himalayan salt|pink salt|himalayan pink salt|smoked salt|fleur de sel|maldon salt|flaky salt|iodized salt|namak
 pepper|tellicherry pepper|cracked pepper|cracked black pepper|kali mirch|black peper|peper
@@ -167,7 +171,7 @@ old bay|seafood seasoning
 cajun seasoning|tony chachere's|tony chacheres|cajun spice mix
 italian seasoning|italian herb mix|italian herb seasoning
 msg|aji no moto|umami seasoning
-fenugreek|kasuri methi|fenugreek leaves|fenugreek powder
+fenugreek|kasuri methi|fenugreek powder
 mace|javitri|blade mace
 juniper|juniper berry
 caraway|caraway seed powder
@@ -330,7 +334,7 @@ Spring onion|scallion|green onion|scallions
 Vietnamese mint|vietnamese coriander|rau ram|laksa leaf|hot mint
 Mitsuba|japanese parsley
 Mexican oregano
-Celery leaves|leaf celery|smallage|cutting celery
+leaf celery|smallage|cutting celery
 Nasturtium
 Elderflower|elder flower
 Rose|rose petals|rosebuds|dried rose
@@ -415,6 +419,1278 @@ Cleavers|goosegrass|sticky willy
 Self-heal|heal all|prunella|selfheal
 Ground ivy|creeping charlie
 Plantain leaf|ribwort|ribwort plantain|broadleaf plantain
+Black pepper
+Sea salt
+Kosher salt
+Garlic powder
+Garlic salt
+Onion salt
+Ground ginger
+Cinnamon stick
+Star anise
+Fennel seed
+Coriander|coriander seed|ground coriander
+Mustard seed
+Mustard powder
+Dried chili|dried chilli|chilli
+Chili flakes|chilli flakes
+Crushed red pepper
+Cayenne pepper
+Sweet paprika
+Pimenton
+Peppercorns
+Mixed peppercorns
+White cardamom
+Nutmeg (whole)
+Juniper berries
+Coriander leaves
+Flat leaf parsley
+Curly parsley
+Thai basil
+Sweet basil
+Purple basil
+Cinnamon basil
+Greek basil
+Lime basil
+African blue basil
+Spearmint
+Peppermint
+Apple mint
+Chocolate mint
+Pineapple mint
+Water mint
+Corsican mint
+Ginger mint
+Moroccan mint
+Horse mint
+Lemon thyme
+Caraway thyme
+Orange thyme
+Common sage
+Golden sage
+Tricolor sage
+Russian sage
+Syrian oregano
+Golden oregano
+Pot marjoram
+Summer savory
+Winter savory
+Russian tarragon
+Fennel fronds
+Bronze fennel
+Wild fennel
+Sea fennel|samphire
+Rock samphire
+Chinese chives
+Onion chives
+Shallot
+Three cornered leek
+Ground elder
+Alexanders
+Fat hen
+Good king henry
+Lambs quarters
+Sea beet
+Sea purslane
+Sea aster
+Scurvy grass
+Hairy bittercress
+Bittercress
+Land cress
+Garden cress
+Wild rocket
+Salad rocket
+Chicory
+Lemon thyme leaves
+Kaffir lime leaves|makrut lime leaves|lime leaves
+Lime zest
+Yuzu
+Yuzu kosho
+Sudachi
+Kalamansi
+Calamansi
+Galangal root
+Lesser galangal
+Fresh ginger
+Ginger root
+Black turmeric
+Mango ginger
+Torch ginger
+Ginger flower
+Bay leaves
+Turkish bay leaf
+California bay leaf
+Mexican bay leaf
+Indonesian bay leaf|salam leaf
+Daun salam
+Fenugreek seeds
+Mustard leaves
+Coriander root
+Dill pollen
+Safflower petals
+Orange blossom
+Lavender buds
+Chamomile flowers
+Elderberry
+Hawthorn
+Rosehip
+Schisandra
+Goji
+Sumac berries
+Brazilian pepper
+Peruvian pepper
+Guinea pepper
+Betel leaf
+Hoja santa leaves
+Kawakawa
+Horopito
+Dorrigo pepper
+Native pepper
+Lemon ironbark
+Strawberry gum
+River mint
+Native thyme
+Native basil
+Warrigal greens
+Sea parsley
+Bush tomato|akudjura
+Saltbush flakes
+Cinnamon myrtle
+Forest berry herb
+Aniseed
+Sweet anise
+Chinese anise
+Japanese star anise
+Ginseng root
+Astragalus
+Dong quai
+Maca
+Moringa
+Neem
+Shatavari
+Guduchi
+Triphala
+Amla
+Haritaki
+Bhringraj
+Gymnema
+Arjuna
+Shankhpushpi
+Jatamansi
+Frankincense
+Myrrh
+Mastic gum
+Amchoor powder|mango powder
+Anardana powder|pomegranate seed powder
+Kalonji|onion seed
+Nigella seed
+Sesame seeds
+Poppy seeds
+Celery seed powder
+Lovage seed
+Parsley seed
+Anise seed
+Cumin powder
+Black cumin seed
+Cumin and coriander|dhana jeera
+Mace blades
+Elaichi
+Haldi
+Jeera
+Dhaniya
+Hing
+Methi seeds
+Kalonji seeds
+Deggi mirch
+Red chilli powder
+Green chillies
+Serrano pepper
+Poblano
+Anaheim
+Chilaca
+New Mexico chile|hatch chile
+Pequin|chile pequin
+Chiltepin
+Tepin
+Costeno
+Onza
+Chilhuacle
+Puya
+Mirasol
+Aji limo
+Aji charapita
+Rocoto
+Aji mirasol
+Aji dulce
+Aji cachucha
+Ghost pepper powder
+Carolina reaper
+Trinidad scorpion
+Naga chili|naga pepper
+Datil pepper
+Fresno chili
+Cherry pepper
+Pepperoncini
+Piquillo
+Padron
+Guindilla
+Nora pepper|nyora
+Choricero
+Bell pepper powder
+Paprika powder
+Szeged paprika
+Noble sweet paprika
+Rose paprika
+Half sharp paprika
+Maras biber
+Turkish red pepper flakes
+Japanese chili|togarashi
+Ichimi togarashi
+Nanami togarashi
+Sichuan chili
+Facing heaven chili
+Erjingtiao
+Green sichuan pepper
+Mala seasoning
+Chinese five spice
+Shichimi togarashi
+Mustard flour
+Ginger powder
+Turmeric powder
+Curry powder mild
+Madras curry powder
+Jamaican curry powder
+Japanese curry powder
+Thai curry powder
+Malaysian curry powder
+Meat curry powder
+Fish curry powder
+Kitchen king masala
+Chana masala
+Chole masala
+Rajma masala
+Goda masala
+Kala masala
+Malvani masala
+Tikka masala spice
+Butter chicken masala
+Chicken masala
+Meat masala
+Fish masala
+Vindaloo spice
+Korma spice
+Balti masala
+Madras spice
+Jaljeera powder|jaljeera
+Dabeli masala
+Pani puri masala
+Bisi bele bath powder
+Podi|gunpowder|milagai podi
+Curry leaf powder
+Coconut powder
+Kokum rind
+Tamarind powder
+Dried mango
+Dried ginger powder|saunth
+Long pepper powder
+Ras el hanout blend
+Dukkah blend
+Zaatar blend
+Za'atar herb|syrian oregano leaves
+Baharat blend
+Kebab spice
+Kofta spice
+Falafel spice
+Tagine spice
+Chermoula
+Qalat daqqa
+Tabil
+Mitmita powder
+Pebe
+Ehuru|calabash nutmeg
+Uziza seeds
+# (merged into uziza leaf)
+Utazi
+Bitter leaf
+Ogiri
+Iru
+Dawadawa
+Locust beans
+Cameroon pepper
+Djansang
+Penja pepper
+Mbongo spice
+Piment
+Sel gris
+Truffle salt
+Garlic and herb seasoning
+Herbes de provence
+Herbes de la garrigue
+Persillade
+Gremolata
+Salsa verde herbs
+Chimichurri seasoning
+Sazon seasoning
+Recaito herbs
+Achiote seeds
+Epazote leaves
+Pipicha leaves
+Chepil
+Chipilin
+Quelite
+Mexican oregano leaves
+Allspice leaves
+Pimento leaves
+Jamaican thyme
+Shadow beni
+Chadon beni
+Bay rum leaf
+Welsh onion
+Tree onion
+Chinese celery
+Celery leaf|celery leaves
+Parsley root
+Horseradish root
+Wasabi root
+Ginger shoots
+Young ginger
+Lemongrass stalk
+Lemon verbena leaves
+Lemon catmint
+Lemon bergamot
+Wild bergamot
+Bee balm
+Monarda
+Oswego tea
+Anise hyssop leaves
+Giant hyssop
+Korean mint
+Mint marigold
+Sweet marigold
+French marigold
+Signet marigold
+Chrysanthemum
+Chrysanthemum greens|shungiku
+Butterbur
+Fuki
+Myoga
+Kinome leaves
+Japanese mint
+Japanese basil
+Red shiso
+Green shiso
+Korean perilla|kkaennip
+Cockscomb
+Sawtooth coriander
+Ngo gai
+Tia to
+Thai holy basil
+Kaprow
+Horapa
+Maenglak
+Pak chee farang
+# (merged into pandan leaf)
+Torch ginger bud
+Bunga kantan
+Wild pepper leaves
+Daun kesum
+Ulam raja
+Cosmos leaves
+Pegaga
+Asam gelugur
+Asam keping
+Tamarind slice
+Kluwak
+Keluak
+Andaliman pepper
+Kecombrang
+Temu kunci
+Kunyit
+Lengkuas
+Serai
+Daun jeruk
+Kencur root
+Galangal powder
+Lemongrass powder
+Lime leaf powder
+Furikake seasoning
+Chicken salt
+Garlic granules
+Onion granules
+Dried onion flakes
+Fried garlic
+Fried shallots
+Black garlic
+Garlic scapes
+Elephant garlic
+Chive blossoms
+Garlic chive flowers
+Nasturtium leaves
+Nasturtium seeds
+Borage flowers
+# (merged into violet)
+Pansies
+Cornflower
+Clover
+Dandelion root
+Burdock root
+Chicory root
+Marshmallow root
+Angelica root
+Valerian root
+Calamus
+Sweet flag
+Galingale
+Zedoary root
+Ginger leaf
+Grape leaves|vine leaves
+Shiso leaves
+Bay laurel leaves
+Hibiscus flowers
+Butterfly pea flower
+Blue lotus
+Lotus leaf
+Jasmine flowers
+Osmanthus
+Cherry blossom
+Plum blossom
+Saffron crocus
+Spanish saffron
+Persian saffron
+Kashmiri saffron
+Vanilla extract
+Mexican vanilla
+Tahitian vanilla
+Madagascar vanilla
+Hickory smoke powder
+Smoked chili
+Smoked garlic
+Smoked pepper
+Clove buds
+Cinnamon leaf
+Indian cassia
+Korintje cinnamon
+Allspice powder
+Mace powder
+Cardamom powder
+Black cardamom pods
+Fenugreek leaf|fenugreek leaves
+Dried sage
+Dried chives
+Dried tarragon
+Dried marjoram
+Sage leaves
+Rosemary sprigs
+Thyme sprigs
+Herb salt
+Lemon salt
+Celery flakes
+Parsley flakes
+Chili lime seasoning
+Cajun spice
+Creole seasoning
+Louisiana seasoning
+Crab boil
+Fish seasoning
+Chicken seasoning
+Pork rub
+Brisket rub
+Burger seasoning
+Pizza seasoning
+Pasta seasoning
+Garlic bread seasoning
+Popcorn seasoning
+Salad seasoning
+Vegetable seasoning
+Curry blend
+Chili seasoning
+Enchilada seasoning
+Burrito seasoning
+Mexican seasoning
+Southwest seasoning
+Tex mex seasoning
+Nashville hot seasoning
+Buffalo seasoning
+Old bay seasoning
+Za atar seasoning
+Everything seasoning
+Hot chili powder
+Mild chili powder
+Ancho chili powder
+Chipotle chili powder
+Pasilla powder
+Guajillo powder
+New mexico chili powder
+Aleppo chili flakes
+Urfa pepper flakes
+Kirmizi biber
+Sweet pepper flakes
+Sweet bay
+Lemon sage
+Mexican sage
+Cleveland sage
+Sagebrush
+Southernwood
+Lemon balm leaves
+Melissa
+Garden thyme
+Wild marjoram
+Za'atar plant
+Thymbra
+Savory leaves
+Rosemary flowers
+Lavender leaves
+Fennel seed powder
+Ground cumin
+Ground turmeric
+Ground mace
+Ground star anise
+Ground juniper
+Ground caraway
+Ground fenugreek
+Ground ancho
+Ground chipotle
+Ground cayenne
+Ground white pepper
+Malabar pepper
+Sarawak pepper
+Lampong pepper
+Phu quoc pepper
+Wynad pepper
+Red peppercorns
+Omani lime
+Dried lemon
+Preserved lemon
+Lemon peel
+Citrus peel
+Mandarin peel
+Grapefruit zest
+Licorice powder
+Fennel tea
+Dill flower
+Coriander flower
+Coriander microgreens
+Sorrel leaves
+French sorrel
+Red veined sorrel
+Sheep sorrel
+Buckler leaf sorrel
+Lemon grass leaves
+Lemon scented gum
+Peppermint gum
+Bay tree
+Laurel
+Myrtle berries
+Mastiha
+Mahleb cherry
+Nigella sativa
+Love in a mist
+Blessed thistle
+Holy thistle
+Saffron powder
+Smoked sea salt
+Black lava salt
+Hawaiian salt|alaea salt
+Rock salt
+Garlic pepper
+Onion pepper
+Salt and pepper
+Pepper blend
+Quatre epices blend
+Herbes salees
+Za'atar spice
+Shichimi spice
+Kashmiri garam masala
+Mustard oil seeds
+Sarson
+Kasoori methi
+Tulsi leaves
+Elachi
+Javitri powder
+Tirphal
+Teppal
+Marathi moggu pods
+Kebab chini
+Paan leaves
+Basil leaves
+Holy basil leaves
+Dark opal basil
+Purple ruffles basil
+Christmas basil
+Licorice basil
+Spicy globe basil
+Lettuce leaf basil
+Napoletano basil
+Mammoth basil
+Dwarf basil
+Bush basil
+Curly mint
+Banana mint
+Lavender mint
+Basil mint
+Grapefruit mint
+Strawberry mint
+Mountain mint
+Calamint leaves
+Common thyme
+English thyme
+French thyme
+Lime thyme
+Silver thyme
+Woolly thyme
+Za'atar thyme
+Hamburg parsley
+Mexican coriander
+Italian oregano
+Turkish oregano
+Sicilian oregano
+Hot and spicy oregano
+Wild oregano
+Spanish lavender
+Lavandin
+Tuscan blue rosemary
+Prostrate rosemary
+Upright rosemary
+Berggarten sage
+Pineapple sage leaves
+Fruit sage
+Common chives
+Bouquet dill
+Fernleaf dill
+Florence fennel
+Sweet fennel
+Sweet bay leaf
+Banana leaf
+Fig leaf
+Cherry leaf
+Blackcurrant leaf
+Lemon leaf
+Orange leaf
+Guava leaf
+Moringa leaves
+Drumstick leaves
+Mustard greens
+Dill fronds
+Chervil leaves
+Parsley leaves
+Tarragon leaves
+Oregano leaves
+Thyme leaves
+Rosemary leaves
+Marjoram leaves
+Lovage leaves
+Celery seed salt
+Black mustard
+White mustard seed
+English mustard powder
+Whole allspice
+White peppercorns
+Pepper medley
+Rainbow peppercorns
+Java pepper
+Ethiopian pepper
+Prickly ash
+Sancho pepper
+Nepal pepper
+Aleppo
+Korean red pepper powder
+Gochujang powder
+Chinese chili flakes
+Thai chili flakes
+Bird's eye chilli powder
+Dried red chillies
+Whole dried chilies
+Chile de arbol powder
+Pasilla chili
+Guajillo chili
+Chipotle morita
+Meco chipotle
+New Mexico red chile
+Hatch green chile
+Pueblo chile
+Chimayo chile
+Sandia chile
+Big Jim chile
+Cubanelle
+Banana pepper
+Hungarian wax pepper
+Shishito
+Thai pepper
+Bird pepper
+Malagueta pepper
+African bird's eye
+Tabasco pepper
+Cayenne chili
+Lemon drop pepper
+Aji lemon
+Aji habanero
+Biquinho pepper
+Cumari pepper
+Scotch bonnet powder
+Red savina
+Chocolate habanero
+Orange habanero
+Caribbean red pepper
+Naga viper
+Naga morich
+7 pot pepper
+Dorset naga
+Green jalapeno
+Red jalapeno
+Serrano chili
+Fresno pepper
+Hot cherry pepper
+Peppadew
+Peperoncino
+Byadgi chilli
+Guntur chilli
+Bhavnagri chilli
+Reshampatti chilli
+Gundu chilli
+Mundu chilli
+Kanthari mulaku
+Dalle khursani
+Raja mirchi
+Silk chilli
+Hari mirch
+Amchur powder
+Ajwain seeds
+Pathar ke phool
+Nagkesar
+Kachri
+Kebab chini pepper
+Kokam
+Garcinia
+Persian lime
+Sour orange
+Golpar powder
+Dried rose petals
+Rose buds
+Advieh blend
+Kabsa spice
+Bzar
+Syrian seven spice
+Kammoun
+Tabil spice
+Mitmita spice
+Niter kibbeh spice
+Koseret
+Besobela
+Ethiopian basil
+Ethiopian cardamom
+Korarima
+False cardamom
+Grains of paradise powder
+Prekese
+African nutmeg
+Ehuru seeds
+Uziza pepper
+Suya pepper
+Kankankan
+Pepper soup spice
+Dried coriander
+Dried cilantro
+Dried chervil
+Dried savory
+Dried lemongrass
+Dried galangal
+Dried turmeric
+Dried lemon peel
+Chen pi
+Licorice root powder
+Shisan xiang
+Spiced salt
+Jiaoyan
+Mala powder
+Yuzu peel
+Yukari
+Shiso salt
+Ichimi
+Toasted sesame seeds
+Perilla seeds
+Blue poppy seed
+White poppy seed
+Galangal slices
+Shajiang
+Fingerroot ginger
+Vietnamese cilantro
+Perilla leaves
+Mugwort leaves
+Ssuk
+Yomogi
+Korean angelica
+Garlic shoots
+Garlic greens
+Green garlic
+Spring garlic
+Chinese garlic
+Solo garlic
+Roasted garlic
+Shallot powder
+Leek powder
+Chive powder
+Porcini powder
+Shiitake powder
+Nori flakes
+Aonori
+Truffle powder
+Mahlab cherry
+Mastika
+Tonka
+Khus
+Kewra
+Pandanus
+Long peppercorns
+Pipli
+Kalijeeri
+Bunium
+Himalayan cumin
+Sweet cumin
+Star aniseed
+Wild fennel pollen
+Dill pollen spice
+Wild celery
+Celeriac leaf
+Angelica stem
+Sweet woodruff
+Verbena
+Lemon beebrush
+Aloysia
+Lippia
+Poleo
+Muña
+Paico
+Chincho
+Culantro leaves
+Sawtooth herb
+Long coriander
+Recao
+Bhandhania
+Shado beni
+Jamaican pimento
+Jamaican allspice
+Myrtle pepper
+Clove pepper
+Bay rum
+West indian bay
+Caribbean thyme
+Broad leaf thyme
+Spanish oregano
+Texas tarragon
+Hoja de aguacate
+Mexican avocado leaf
+Hierba santa
+Hoja de platano
+Sazon goya
+Provencal herbs
+Greek herbs
+Fines herbs
+Soup herbs
+Pot herbs
+Poultry herbs
+Herb blend
+Seasoning blend
+Spice blend
+Spice mix
+Masala
+Curry masala
+Biryani spice
+Chaat spice
+Rasam masala
+Panch puran
+Bhaja masala
+Goda masala powder
+Malvani masala powder
+Kolhapuri masala
+Chettinad masala
+Kerala garam masala
+Mutton masala
+Egg masala
+Paneer masala
+Chole masala powder
+Pav bhaji spice
+Kitchen king
+Sabzi masala
+Raita masala
+Garam masala whole
+Whole spices
+Khada masala
+Alkanet
+Angelica seed
+Anise seed powder
+Asafetida powder
+Basil seed
+Calendula petals
+California poppy
+Caraway leaf
+Catmint leaves
+Cayenne powder
+Chickweed leaves
+Clove powder
+Dong quai root
+Germander
+Ginger root powder
+Goldenrod
+Gotu kola leaves
+Hibiscus petals
+Hops flowers
+Juniper berry powder
+Lemongrass leaves
+Maca root
+Myrrh resin
+Neem leaves
+Nettle leaf
+Peppermint leaves
+Red raspberry leaf
+Rosemary powder
+Safflower seed
+Sarsaparilla root
+Shatavari root
+Spearmint leaves
+Stevia leaf
+Sweet annie
+Sweet violet leaves
+Watercress leaves
+Yerba santa
+Aji panca powder
+Rocoto powder
+Merken spice
+Chimichurri spice
+Provencal spice
+Mojo spice
+Jerk rub
+Cajun rub
+Memphis rub
+Kansas city rub
+Carolina rub
+Texas rub
+Mesquite seasoning
+Hickory seasoning
+Applewood seasoning
+Baking spice
+Wassail spice
+Lebkuchen spice
+Pain d'epices spice
+Ras el hanout spice
+Zaatar mix
+Chaat seasoning
+Tikka spice
+Garam masala blend
+Balti spice
+Jalfrezi spice
+Rogan josh spice
+Biryani masala powder
+Korma masala
+Chicken tikka seasoning
+Pilau spice
+Pilau masala
+Berbere powder
+Cape malay curry spice
+Durban masala
+Piri piri powder
+Braai spice
+Biltong spice
+Boerewors spice
+Suya powder
+Pepper soup seasoning
+Afang leaves
+Utazi leaves
+Ugu leaves
+Waterleaf
+Curry leaves powder
+Bay leaf whole
+Vietnamese cinnamon
+Indonesian cinnamon
+Mexican cinnamon|canela
+Cloves whole
+Penang nutmeg
+Grenada nutmeg
+Guatemalan cardamom
+Nepal cardamom
+Thai cardamom
+Chinese cardamom
+Cao guo
+Tsaoko
+Amomum
+Siamese cardamom
+Wild cardamom
+Lesser galangal root
+Kencur powder
+Temu lawak
+Javanese turmeric
+Curcuma
+Zedoary powder
+Ginger lily
+Kaempferia galanga
+Siamese ginger
+Chinese ginger
+Japanese ginger
+Mioga ginger
+Candied ginger
+Crystallized ginger
+Stem ginger
+Wild ginger
+Sweet gale
+Bog myrtle
+Sumac leaves
+Staghorn sumac
+Smooth sumac
+Spicebush
+Spicebush berries
+Bayberry
+Wax myrtle
+Mountain mint leaves
+Prairie sage
+Desert sage
+Black sage
+Hummingbird sage
+Purple prairie clover
+Chive flowers
+Coriander blossoms
+Fennel flowers
+Basil flowers
+Thyme flowers
+Sage flowers
+Rosemary blossoms
+Lavender flowers
+Borage blossoms
+Calendula flowers
+Nasturtium flowers
+Butterfly pea
+Elderflower heads
+Meadowsweet flowers
+German chamomile
+Roman chamomile
+Feverfew leaves
+Tansy leaves
+Costmary leaves
+Camphor basil
+Tree basil
+Lemon catnip
+Cat thyme
+Sweet woodruff leaves
+Wall germander
+Hyssop leaves
+Mexican bush sage
+Aztec sweet herb
+Jamaican mint bush
+Mexican giant hyssop
+Korean hyssop
+Anise mint
+Mint marigold leaves
+Yauhtli
+Tagetes
+Huacatay paste
+Bolivian quilquina
+Quillquiña
+Porophyllum
+Summer cilantro
+Killi
+Elecampane
+Motherwort
+Boneset
+Centaury
+Gentian
+Cowslip
+Heartsease
+Cramp bark
+Vitex|chaste tree
+Rhodiola
+Siberian ginseng
+American ginseng
+Korean ginseng
+Andrographis
+Jiaogulan
+Codonopsis
+Sea buckthorn
+Slippery elm
+Saw palmetto
+White willow bark
+Oregon grape
+Yellow dock
+Wild yam
+Uva ursi
+Rooibos
+Yerba mate
+Alfalfa
+Corn silk
+Olive leaf
+Mulberry leaf
+Oat straw
+Speedwell
+Lungwort
+Avens
+Bistort
+Cinquefoil
+Soapwort
+Figwort
+Teasel
+Santolina
+Herb robert
+Lady's bedstraw
+Bilberry leaf
+Blackberry leaf
+Birch leaf
+Artichoke leaf
+Rose hips
+Hawthorn berry
+Spruce tips
+Pine needles
+Juniper tips
+Fir tips
+Honeysuckle
+Mallow
+Amaranth
+Kudzu
+Rhubarb root
+Chinese rhubarb
+Turkey rhubarb
+Butcher's broom
+Pleurisy root
+Wild lettuce
+Wild cherry bark
+Prickly pear
+Kenyan pilau masala
+Sofrito seasoning
+Chakalaka spice
+Herb of grace
+Malotira
+Sage of jerusalem
+Jerusalem sage
+Arbol powder
+Aji charapita powder
+Aji pineapple
+Aji fantasy
+Aji crystal
+Aji omnicolor
+Bishop's crown pepper
+Brazilian starfish pepper
+Peter pepper
+Fish pepper
+Sugar rush peach
+Wiri wiri
+Madame jeanette
+Fatalii
+Devil's tongue pepper
+Habanada
+Trinidad perfume
+Trinidad moruga scorpion
+Bhut jolokia powder
+Pimenta de neyde
+Charleston hot
+Thai dragon pepper
+Prik kee noo
+Siling labuyo
+Siling haba
+Cabai rawit
+Cili padi
+Ot hiem
+Jinda chili
+Facing heaven
+Tianjin chili
+Chaotian pepper
+Er jing tiao
+Yunnan chili
+Chili threads
+Silgochu
+Korean pepper threads
+Cheongyang pepper
+Korean green chili
+Fushimi pepper
+Manganji pepper
+Takanotsume
+Santaka
+Yatsufusa
+Kashmiri chilli flakes
+Byadgi
+Guntur sannam
+Teja chilli
+Mathania chilli
+Bird's eye
+Kambuzi
+Malawi chili
+Mozambique pepper
+Hot paprika powder
+Pimenton dulce
+Pimenton picante
+Pimenton agridulce
+Bittersweet paprika
+Kalocsa paprika
+Paprika flakes
+Isot biber
+Antep pepper
+Gochugaru flakes
+Mexican chili powder
+Chili lime salt
+Tajin clasico
+Ginger flakes
+Kaffir lime peel
+Lime peel
+Lemon rind
+Tangerine zest
+Bergamot peel
+Yuzu zest
+Calamansi zest
+Pomelo peel
+Citron peel
+Green mango powder
+Dried pomegranate seeds
+Anardana seeds
+Schinus
+Baies roses
+Voatsiperifery pepper
+Madagascar pepper
+Tsiperifery
+Wild betel
+Cardinal basil
+Siam queen basil
+Boxwood basil
+Greek columnar basil
+Pesto perpetuo basil
+Amethyst basil
+Red rubin basil
+Kentucky colonel mint
+Eau de cologne mint
+Hillary's sweet lemon mint
+Swiss mint
+Egyptian mint
+Red raripila mint
+Doublemint
+Golden lemon thyme
+Orange balsam thyme
+Elfin thyme
+Mother of thyme
+Juniper thyme
+Coconut thyme
+Ginger thyme
+Hidcote lavender
+Munstead lavender
+Grosso lavender
+Provence lavender
+Arp rosemary
+Blue boy rosemary
+Gorizia rosemary
+Hill hardy rosemary
+Golden marjoram
+Variegated sage
+Dwarf sage
+Moss curled parsley
+Giant italian parsley
+Slow bolt cilantro
+Santo cilantro
+Mammoth dill
+Dukat dill
+Long island dill
+Garden chives
+Siberian chives
+Blue chives
+Giant siberian chives
+Moroccan spearmint
+Nana mint
+Kothamalli
+Karuveppilai
+Kariveppila
+Dhaniya patta
 
 [drop]
 # Wrong answers from the data: a restaurant, a burdock dish, a chili sauce, a paprika paste, a chili oil and a

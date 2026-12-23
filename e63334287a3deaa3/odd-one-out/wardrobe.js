@@ -1,12 +1,12 @@
 /*
- * Odd One Out Wardrobe: hunter outfits and tools, prop taunts and catch poofs. HIDDEN (captains only for now).
+ * Props vs Hunters Wardrobe: hunter outfits and tools, prop taunts and catch poofs. HIDDEN (captains only for now).
  *
  * index.html fetches this file only when something needs it: the Wardrobe is switched on in this browser (wardOn() there:
  * a captain's account, ODD_PUBLIC, or ?wardrobe=1 on localhost or in an automated browser), or another player arrives
  * wearing something (their node's cz). Everyone else never loads it. The page calls window.OddWardrobe(A) once, where A is
  * the short list of things it lends (WDAPI in index.html), and gets back the hooks it calls.
  *
- * What a player wears is four item numbers: outfit, tool, taunt and poof, the `no` of Odd One Out's items in
+ * What a player wears is four item numbers: outfit, tool, taunt and poof, the `no` of Props vs Hunters's items in
  * ../cosmetics.js (GAME_ITEMS), which also holds their names and rarity. What a number LOOKS or SOUNDS like is decided here:
  * OUTFITS, TOOLS, TAUNTS and POOFS below are in number order. A number this file doesn't know draws the usual hunter, the
  * usual rifle, no taunt and the usual burst, so an older copy of this file copes with newer items. Never reorder a list:
@@ -685,7 +685,8 @@ function hunter(w){
 const NS=[OUTFITS.length-1,TOOLS.length-1,TAUNTS.length-1,POOFS.length-1];
 function saved(){let a=null;try{a=A.store.get('wear',null)}catch(e){}a=Array.isArray(a)?a:[];return[0,1,2,3].map(i=>{const n=a[i]|0;return n>0&&n<=NS[i]?n:0})}
 let pick4=saved(),tauntN=0,tauntT=-99;
-function mine(){if(!A.wardOn())return null;return{o:pick4[0],t:pick4[1],s:pick4[2],f:pick4[3],k:tauntN}}
+const can=(slot,n)=>!window.GameShop||GameShop.has(slot,n);   // while the shop is open, only what this player has won (../gameshop.js)
+function mine(){if(!A.wardOn())return null;const [o,t,s,f]=['outfit','tool','taunt','poof'].map((k,i)=>can(k,pick4[i])?pick4[i]:0);return{o,t,s,f,k:tauntN}}
 function wire(){const w=mine();if(!w||!(w.o||w.t||w.s||w.f))return'';return[w.o,w.t,w.s,w.f,w.k%1000].join('.')}
 // another player's cz: four item numbers and a count, all checked; a number this file doesn't know is the default
 function parse(raw){
@@ -772,7 +773,7 @@ function build(){
   const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
   const sec=document.createElement('section');sec.id='wd';sec.className='overlay center';sec.hidden=true;
   sec.innerHTML='<div class="card" role="dialog" aria-modal="true" aria-labelledby="wdTitle"><div class="wd-head"><h2 id="wdTitle">Wardrobe</h2><button class="btn sm" id="wdDone" type="button">Done</button></div>'+
-    '<p class="wd-sub">Captains only for now. Everything is free to wear, and changes how you look and sound, nothing else.</p>'+
+    '<p class="wd-sub gs-cap">Captains only for now. Everything is free to wear, and changes how you look and sound, nothing else.</p>'+
     '<div class="wd-body"><div class="wd-prev"><div class="wd-pics"><img id="wdF" alt="Your hunter from the front"><img id="wdB" alt="Your hunter from behind"></div><small>Your hunter, as other players see it</small></div>'+
     '<div class="wd-pick"><div class="seg wd-tabs" id="wdTabs" role="group" aria-label="Wardrobe sections">'+TABS.map(t=>'<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'+
     '<p class="wd-note" id="wdNote"></p><div class="wd-grid" id="wdGrid"></div></div></div></div>';
@@ -805,8 +806,9 @@ function fill(){
   if(!built)return;
   for(const b of $('wdTabs').children)b.setAttribute('aria-pressed',String(b.dataset.t===tab));
   $('wdNote').textContent=TABS.find(t=>t[0]===tab)[2];
-  const L=LISTS[tab],cur=pick4[SLOT_I[tab]],g=$('wdGrid');g.innerHTML='';
+  const L=LISTS[tab],cur=can(tab,pick4[SLOT_I[tab]])?pick4[SLOT_I[tab]]:0,g=$('wdGrid');g.innerHTML='';
   for(let n=0;n<L.length;n++){
+    if(!can(tab,n))continue;
     const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(n===cur));
     const pic=thumb(tab,n);b.appendChild(pic);const sp=document.createElement('span');sp.textContent=nameOf(tab,n);b.appendChild(sp);
     b.onclick=()=>choose(tab,n);g.appendChild(b);
@@ -858,7 +860,7 @@ function thumb(slot,n){
   if(slot==='tool'){if(!S.cache[k])S.cache[k]=toolShot(n);return img(S.cache[k])}
   const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');(slot==='taunt'?drawTaunt:drawPoof)(x,n);return c;
 }
-function preview(){const w={o:pick4[0],t:pick4[1]};$('wdF').src=figShot(w,false);$('wdB').src=figShot(w,true)}
+function preview(){const w={o:can('outfit',pick4[0])?pick4[0]:0,t:can('tool',pick4[1])?pick4[1]:0};$('wdF').src=figShot(w,false);$('wdB').src=figShot(w,true)}
 // small pictures for taunts (a speaker and a sign of the sound) and poofs, drawn on a canvas
 function drawTaunt(x,n){
   x.fillStyle='#e8edf2';x.fillRect(0,0,96,96);

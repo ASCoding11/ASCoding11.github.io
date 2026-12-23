@@ -164,7 +164,6 @@
       else if (e.scare) e.scare(pos, 3);
     });
     if (RP.Cam) RP.Cam.shake(Math.max(0, 1 - pos.distanceTo(RP.R.camera.position) / (radius * 6)) * 1.4);
-    // glass and parked cars nearby react (cars get scorched in phase 2)
   };
 
   // ------------------------------------------------------------------ projectiles: frag, sticky, smoke, launcher grenade, rocket

@@ -91,6 +91,534 @@ arrowtown
 # Nothing: every hand-written answer of weight 3 or more is ranked above.
 
 [add]
+onetangi
+taradale
+greenmeadows
+meeanee
+tikokino
+ongaonga
+pongaroa
+akitio
+herbertville
+ormondville
+weber
+mangatainoka
+alfredton
+tinui
+riversdale beach
+ngawi
+lake ferry
+pirinoa
+kahutara
+gladstone
+mauriceville
+tokomaru
+linton
+longburn
+bunnythorpe
+cheltenham
+halcombe
+kimbolton
+apiti
+rangiwahia
+utiku
+mataroa
+moawhango
+ohingaiti
+koitiata
+turakina
+whangaehu
+fordell
+kai iwi
+maxwell
+waitotara
+kakaramea
+nukumaru
+manutahi
+alton
+mokoia
+ohawe
+okaiawa
+mangatoki
+midhirst
+toko
+douglas
+strathmore
+huiroa
+pembroke
+egmont village
+lepperton
+sentry hill
+onaero
+mimi
+tongaporutu
+ahititi
+awakino
+te mata
+ruapuke
+whatawhata
+te pahu
+ohaupo
+rukuhia
+tamahere
+matangi
+gordonton
+eureka
+tauwhare
+hautapu
+karapiro
+pukeatua
+wharepapa south
+arohena
+benneydale
+whakamaru
+atiamuri
+ngakuru
+waimangu
+waiotapu
+rerewhakaaitu
+minginui
+galatea
+waiohau
+ruatoki
+waimana
+nukuhou north
+ohope
+thornton
+pikowai
+otamarakau
+pongakawa
+paengaroa
+pukehina
+te ranga
+te matai
+welcome bay
+tauriko
+pyes pa
+judea
+matua
+brookfield
+aongatete
+athenree
+bowentown
+waimata
+karangahake
+mackaytown
+waikino
+netherton
+kerepehi
+turua
+pipiroa
+waitakaruru
+kaiaua
+miranda
+mangatangi
+mangatawhiri
+mercer
+meremere
+pukekawa
+onewhero
+port waikato
+glen murray
+naike
+glen afton
+pukemiro
+rotowaro
+waikokowai
+glen massey
+te kowhai
+horotiu
+hopuhopu
+orini
+waerenga
+kaihere
+mangateparu
+tahuna
+manawaru
+te poi
+okoroire
+tapapa
+lichfield
+kinleith
+kuratau
+omori
+pukawa
+waihi village
+motuoapa
+tokaanu
+rangipo
+hatepe
+waitahanui
+five mile bay
+whareroa
+broadlands
+mihi
+tarawera
+te haroto
+te pohue
+patoka
+puketapu
+rissington
+dartmoor
+eskdale
+tangoio
+whirinaki
+putorino
+kotemaori
+mohaka
+waihua
+morere
+opoutama
+whakaki
+tuai
+kokako
+ruakituri
+te karaka
+waerengaahika
+ormond
+patutahi
+manutuke
+muriwai
+makaraka
+wainui beach
+okitu
+whangara
+te puia springs
+waipiro bay
+hiruharama
+potaka
+whangaparaoa bay
+omaio
+torere
+hawai
+maraenui
+waihau bay
+kutarere
+waiotahe
+raumati south
+otaihanga
+te horo beach
+peka peka
+manakau
+ohau
+waitarere beach
+hokio beach
+waikawa beach
+tangimoana
+himatangi
+himatangi beach
+koputaroa
+whitby
+tawa
+newlands
+miramar
+island bay
+seatoun
+lyall bay
+days bay
+stokes valley
+taita
+naenae
+trentham
+totara park
+kaitoke
+te marua
+clarence
+ward
+blind river
+dashwood
+spring creek
+tuamarina
+grovetown
+woodbourne
+fairhall
+okaramio
+canvastown
+rai valley
+linkwater
+anakiwa
+portage
+okiwi bay
+french pass
+elaine bay
+rarangi
+hira
+annesbrook
+enner glynn
+hope
+appleby
+redwood valley
+mahana
+upper moutere
+lower moutere
+ngatimoti
+kina
+ruby bay
+motupiko
+kohatu
+tadmor
+glenhope
+kawatiri
+owen river
+mangles valley
+maruia
+springs junction
+ikamatua
+ngahere
+nelson creek
+dobson
+brunner
+stillwater
+cobden
+karoro
+paroa
+kaiata
+taylorville
+moana
+iveagh bay
+inchbonnie
+jacksons
+otira
+kumara junction
+awatuna
+arahura
+kaniere
+woodstock
+ruatapu
+pukekura
+okarito
+waiho
+bruce bay
+paringa
+jackson bay
+okuru
+neils beach
+charleston
+fox river
+barrytown
+seddonville
+mokihinui
+ngakawau
+hector
+waimangaroa
+denniston
+stockton
+millerton
+cape foulwind
+carters beach
+inangahua
+lyell
+berlins
+korere
+boyle village
+mason flat
+omihi
+motunau beach
+scargill
+greta valley
+domett
+spotswood
+parnassus
+hanmer
+rotherham
+balmoral
+oaro
+goose bay
+peketa
+hapuku
+mangamaunu
+waipapa bay
+amuri bluff
+kekerengu
+leithfield
+leithfield beach
+sefton
+balcairn
+ashley
+cust
+fernside
+ohoka
+mandeville north
+tuahiwi
+pines beach
+kairaki
+waikuku
+woodend beach
+pegasus town
+burnside
+papanui
+riccarton
+sockburn
+cashmere
+governors bay
+teddington
+charteris bay
+purau
+port levy
+pigeon bay
+little river
+okains bay
+le bons bay
+duvauchelle
+barrys bay
+french farm
+wainui banks peninsula
+tai tapu
+motukarara
+springston
+doyleston
+irwell
+dunsandel
+sheffield
+waddington
+springfield
+castle hill
+glentunnel
+coalgate
+whitecliffs
+hororata
+mayfield
+staveley
+mount somers
+alford forest
+lauriston
+chertsey
+allenton
+wakanui
+dorie
+rakaia huts
+lake clearwater
+peel forest
+woodbury
+cave
+albury
+kimbell
+burkes pass
+st andrews
+pareora
+makikihi
+morven
+glenavy
+waihao downs
+ikawai
+hakataramea
+duntroon
+georgetown
+enfield
+weston oamaru
+ngapara
+herbert
+maheno
+palmerston otago
+dunback
+macraes flat
+shag point
+karitane
+seacliff
+warrington
+evansdale
+waitati
+purakaunui
+long beach
+aramoana
+st leonards
+sawyers bay
+roseneath
+ravensbourne
+andersons bay
+saint kilda
+caversham
+green island
+abbotsford
+fairfield otago
+waldronville
+brighton otago
+taieri mouth
+allanton
+henley
+berwick
+momona
+north taieri
+hindon
+waipiata
+patearoa
+paerau
+hyde
+kokonga
+wedderburn
+oturehua
+becks
+lauder
+chatto creek
+earnscleugh
+fruitlands
+millers flat
+beaumont
+raes junction
+evans flat
+waitahuna
+glenore
+milburn
+lovells flat
+stirling
+inch clutha
+benhar
+romahapa
+paretai
+port molyneux
+tahakopa
+waikawa southland
+curio bay
+fortrose
+tokanui
+otara southland
+gorge road
+mokotua
+kennington
+woodlands
+dacre
+waimahaka
+glenham
+mataura island
+pukerau
+waikaka
+mandeville
+balfour
+waikaia
+athol
+garston
+te anau downs
+blackmount
+clifden
+orawia
+monowai
+thornbury
+waianiwa
+drummond
+dipton
+centre bush
+browns
+hedgehope
+makarewa
+lorneville
+wallacetown southland
+waverley invercargill
+colac bay
+orepuki
+waiau southland
+horseshoe bay
+pohara
+tata beach
+ligar bay
+puponga
+pakawau
+rockville
+onekaka
+parapara
+motupipi
+upper takaka
+uruwhenua
+matakitaki
 # Other names people type for answers the list has: the Maori names of the cities, old names, nicknames, short
 # forms, and the name with "city".
 auckland|akl|tamaki makaurau|auckland city|city of sails
@@ -253,6 +781,374 @@ Sanson
 Rongotea
 Te Horo
 Waverley
+Pukepoto
+Herekino
+Broadwood
+Panguru
+Mitimiti
+Pawarenga
+Rangiputa
+Karikari
+Tokerau Beach
+Whatuwhiwhi
+Taupo Bay
+Totara North
+Matauri Bay
+Tauranga Bay
+Okaihau
+Ngawha Springs
+Ohaeawai
+Pakaraka
+Kawiti
+Towai
+Whakapara
+Hukerenui
+Helena Bay
+Whananaki
+Waipu Cove
+Langs Beach
+Mangapai
+Waiotira
+Paparoa
+Matakohe
+Tinopai
+Pahi
+Te Kopuru
+Aratapu
+Tokatoka
+Kaihu
+Waimamaku
+Pakotai
+Titoki
+Maungakaramea
+Parua Bay
+Whangarei Heads
+Pataua
+Taiharuru
+McLeod Bay
+Reotahi
+Matapouri
+Kokopu
+Hakaru
+Topuni
+Te Hana
+Tomarata
+Pakiri
+Omaha
+Point Wells
+Ti Point
+Algies Bay
+Sandspit
+Puhoi
+Waiwera
+Wenderholm
+Ahuroa
+Kaipara Flats
+Tauhoa
+Kaipara Hills
+Woodhill
+Waitoki
+Coatesville
+Bethells Beach
+Te Henga
+Karekare
+Anawhata
+Huia
+Little Huia
+Cornwallis
+Surfdale
+Orapiu
+Tryphena
+Port Fitzroy
+Okiwi
+Claris
+Whangaparapara
+Kawakawa Bay
+Orere Point
+Hunua
+Paerata
+Karaka
+Mauku
+Aka Aka
+Otaua
+Awhitu
+Kariotahi
+Glenbrook
+Kingseat
+Te Kohanga
+Matakawau
+Grahams Beach
+Orua Bay
+Pollok
+Te Akau
+Whale Bay
+Ruapuke Beach
+Karioi
+Whaanga
+Ngaroma
+Arapuni
+Waotu
+Okauia
+Hinuera
+Te Miro
+Te Puru
+Waiomu
+Kennedy Bay
+Port Jackson
+Port Charles
+Kuaotunu
+Matarangi
+Opito Bay
+Whenuakite
+Cooks Beach
+Ferry Landing
+Hot Water Beach
+Coroglen
+Onemana
+Opoutere
+Whiritoa
+Tuateawa
+Te Rerenga
+Whangapoua
+Waikawau
+Kopu
+Puriri
+Matatoki
+Hikutaia
+Tanners Point
+Kauri Point
+Tahawai
+Te Puna
+Plummers Point
+Pahoia
+Whakamarama
+Omanawa
+Lower Kaimai
+Kairua
+Rangiuru
+Thornton Beach
+Awakaponga
+Te Mahoe
+Manawahe
+Rotoma
+Rotoiti
+Okere Falls
+Mourea
+Tikitere
+Waikite Valley
+Ngatira
+Mamaku
+Te Whaiti
+Maungapohatu
+Waikaremoana
+Matawai
+Motu
+Whatatutu
+Rere
+Pouawa
+Anaura Bay
+Waihau Beach
+Rangitukia
+Tuparoa
+Mangatuna
+Arakihi
+Esk Valley
+Tutira
+Puketitiri
+Kuripapango
+Waimarama
+Maraekakaho
+Bridge Pa
+Pakipaki
+Poukawa
+Te Hauke
+Elsthorpe
+Kairakau
+Wanstead
+Hatuma
+Ashley Clinton
+Makaretu
+Matamau
+Makotuku
+Mangamutu
+Nireaha
+Hukanui
+Opaki
+Waingawa
+Tuturumuri
+Ponatahi
+Te Wharau
+Mangaroa
+Akatarawa
+Reikorangi
+Waikanae Beach
+Makara
+Ohariu
+Makara Beach
+Opiki
+Moutoa
+Rangiotu
+Bainesse
+Pohangina
+Komako
+Kiwitea
+Pipiriki
+Ranana
+Koriniti
+Matahiwi
+Atene
+Parikino
+Upokongaro
+Okoia
+Kai Iwi Beach
+Mowhanau
+Hurleyville
+Whenuakura
+Ohangai
+Kapuni
+Pihama
+Oeo
+Pungarehu
+Warea
+Tataraimaka
+Omata
+Kaimata
+Tarata
+Motunui
+Uruti
+Mahoenui
+Hangatiki
+Kinohaku
+Marokopa
+Te Anga
+Pureora
+Mangapehi
+Ongarue
+Manunui
+Owhango
+Kakahi
+Raurimu
+Erua
+Waihi Bay
+Rangitaiki
+Ngataki
+Te Kao
+Te Hapua
+Waiharara
+Paparore
+Takahue
+Peria
+Mangamuka
+Mangamuka Bridge
+Umawera
+Rangiahua
+Horeke
+Motukaraka
+Pakanae
+Waiotemarama
+Taheke
+Ngawha
+Waipapa
+Te Tii
+Purerua
+Rawhiti
+Te Rawhiti
+Okiato
+Otiria
+Taumarere
+Waiomio
+Ruapekapeka
+Motatau
+Opouteke
+Tangowahine
+Mamaranui
+Donnellys Crossing
+Glinks Gully
+Baylys Beach
+Pouto
+Kellys Bay
+Whakahara
+Ararua
+Brynderwyn
+Marsden Point
+One Tree Point
+Takahiwai
+Waikiekie
+Oruaiti
+Hihi
+Matangirau
+Wainui Bay
+Te Ngaere
+Mahinepua
+Puketona
+Kapiro
+Utakura
+Matawaia
+Pipiwai
+Kaikou
+Purua
+Whatitiri
+Poroti
+Ruatangata
+Matarau
+Kiripaka
+Ngararatunua
+Whareora
+Wharekohe
+Opuawhanga
+Puhipuhi
+Waiotu
+Ngaiotonga
+Punaruku
+Bland Bay
+Whangaruru
+Oakura Bay
+Te Arai
+Wayby Valley
+Hoteo
+Mahurangi West
+Scotts Landing
+Martins Bay
+Pohuehue
+Makarau
+Glorit
+Upper Waiwera
+Okura
+Brookby
+Ness Valley
+Pukorokoro
+Whakatiwai
+Waharau
+Orere
+Ararimu
+Pukeoware
+Puni
+Kopuku
+Waiterimu
+Matahuru
+Ohinewai
+Puketaha
+Te Uku
+Waitetuna
+Waingaro
+Te Akatea
+Matira
+Ruawaro
+Waikare
+Kiwitahi
+Tatuanui
+Ngarua
+Mangaiti
+Wardville
+Pouakani
+Wharepuhunga
+Pokuru
+Harapepe
+Te Rore
+Ngahinapouri
+Ngaroto
+Paterangi
+Karamu
 
 [drop]
 # Suburbs, not towns: neighbourhoods inside Auckland, Wellington and the Hutt, Christchurch, Dunedin, Hamilton,

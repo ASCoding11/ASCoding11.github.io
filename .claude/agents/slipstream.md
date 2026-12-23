@@ -11,7 +11,7 @@ Slipstream (Back Room), a 3D open-wheel racer with a 22-car grid (Three.js, Fire
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/slipstream/`: `es.js`, `garage.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/slipstream/`: `es.js`, `garage.js`, `index.html`, `places.js` (each circuit's city, landmarks, hills and water), `preview.jpg`, `scenery.js` (the toolkit `places.js` is built with)
 - Docs: the bullet for `e63334287a3deaa3/slipstream/` in `README.md` (and the indented points under it). This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/slipstream/"` with `data-invite="ss"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/slipstream.jpg`.

@@ -5,15 +5,17 @@
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/ringout/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ringout</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Sumo Duel</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/ringout/">
+<meta name="description" content="Sumo Duel: a sumo wrestling duel. Push the other wrestler out of the ring or put them on the floor. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#16121f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Ringout: one canvas draws the ring, both wrestlers and every effect. The score bug along the top, the menus,
+/* Sumo Duel: one canvas draws the ring, both wrestlers and every effect. The score bug along the top, the menus,
    the touch controls and the results are HTML over it. */
 :root{
   --bg:#16121f;
@@ -57,7 +59,7 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 
 /* The score bug: names, bouts won (pips) and stamina */
 #hud{display:flex;align-items:stretch;border-radius:14px;overflow:hidden;background:rgba(14,12,24,.8);border:1px solid var(--line);box-shadow:0 6px 22px rgba(0,0,0,.35)}
-.tm{position:relative;display:flex;align-items:center;gap:9px;padding:5px 12px 10px;min-width:130px}
+.tm{position:relative;display:flex;align-items:center;gap:9px;padding:5px 12px 17px;min-width:150px}
 .tm.a{justify-content:flex-end;border-left:5px solid var(--p1)}
 .tm.b{justify-content:flex-start;border-right:5px solid var(--p2)}
 .tm .nm{font:400 16px/1 var(--f-d);letter-spacing:.04em;color:var(--ink);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
@@ -68,6 +70,18 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 .tm .stb i{display:block;height:100%;width:100%;border-radius:99px;background:#6ef0a0;transition:background .2s}
 .tm .stb i.mid{background:#ffd24a}
 .tm .stb i.low{background:#ff6f5a}
+/* balance, above the stamina: empty means down (not shown under the old online rules, which have no balance) */
+.tm .stb{height:5px}
+.tm .stb.bal{bottom:12px}
+.tm .stb.bal i{background:#e9f4ff}
+.tm .stb.bal i.mid{background:#ffd24a}
+.tm .stb.bal i.low{background:#ff6f5a}
+.tm .lb{position:absolute;left:12px;bottom:1.5px;font:900 9.5px/1 var(--f-u);letter-spacing:.03em;color:var(--ink-2)}
+.tm .lb.b{bottom:10.5px}
+.tm .stb{left:39px}
+body:not(.oldrules) .tm{padding-bottom:21px}
+body.oldrules .tm .stb.bal,body.oldrules .tm .lb{display:none}
+body.oldrules .tm .stb{left:12px}
 .tm.flash .pips{animation:pflash .7s ease-out}
 @keyframes pflash{0%{transform:scale(1.5)}100%{transform:scale(1)}}
 .md{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px 12px 5px;min-width:86px;background:rgba(255,255,255,.05)}
@@ -84,6 +98,7 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 .panel ul{margin:0 0 12px;padding:0 0 0 18px;text-align:left;color:var(--ink-2);font-size:14.5px;line-height:1.45}
 .panel li{margin:0 0 6px}
 .panel li b{color:var(--ink)}
+.panel li.in{margin-left:16px}
 .btns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta,.ghost{display:block;width:100%;border-radius:14px;padding:11px 14px;font:400 18px var(--f-d);letter-spacing:.03em;text-decoration:none;text-align:center}
@@ -91,7 +106,7 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 .cta:active{transform:translateY(2px);box-shadow:0 2px 0 #b45812}
 .ghost{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink)}
 .ghost:hover{background:rgba(255,255,255,.12)}
-.small{display:inline-flex;align-items:center;width:auto;padding:7px 14px;font-size:15px}
+.small{display:inline-flex;align-items:center;justify-content:center;width:auto;padding:7px 14px;font-size:15px}
 body.touch .kbonly{display:none!important}
 .touchonly{display:none!important}
 body.touch .touchonly{display:revert!important}
@@ -108,18 +123,20 @@ body.touch .touchonly{display:revert!important}
 .kb2 .keys{margin:0;font-size:13.5px}
 
 /* Menu */
-#menu .panel{width:min(760px,100%);padding:18px 20px 14px}
+#menu .panel{width:min(860px,100%);padding:18px 20px 14px}
 .logo{display:flex;align-items:center;justify-content:center;gap:2px;margin:0;font:400 58px/1 var(--f-d);letter-spacing:.03em;color:var(--ink);text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .logo svg{width:.8em;height:.8em;margin:0 .03em;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
 .tag{margin:6px 0 14px;color:var(--ink-2);font-size:15.5px;font-weight:700}
-.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.modes{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
 .mode{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px;border-radius:18px;border:1px solid var(--line);
   background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));text-align:left}
 .mode .go{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:none;padding:0;text-align:left;width:100%}
 .mode .t{font:400 25px/1.05 var(--f-d);letter-spacing:.02em}
 .mode .s{font-size:13.5px;color:var(--ink-2);font-weight:700;line-height:1.3}
 .mode .play{margin-top:auto}
+.mode .seg button{flex:1;padding:7px 4px}
 .mode.bot .t{color:var(--acc-2)}
+.mode.tour .t{color:#ff9fc4}
 .mode.two .t{color:var(--p2)}
 .mode.online .t{color:var(--good)}
 .mode.online{grid-column:1/-1;min-width:0;flex-direction:row;flex-wrap:wrap;align-items:center}
@@ -195,6 +212,70 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 .box td:first-child{text-align:left;color:var(--ink-3);font-weight:800}
 .box td.hi{color:var(--ink)}
 
+/* How each bout ended, on the results */
+.ends{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;margin:4px 0 6px;padding:0;list-style:none}
+.ends li{margin:0;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:12.5px;font-weight:800;color:var(--ink-2)}
+.ends li i{color:var(--ink-3);font-style:normal}
+.ends li.new{border-color:var(--good);color:var(--good)}
+
+/* the buttons under a long panel stay in view */
+#over .btns,#helpOv .btns,#techOv .btns{position:sticky;bottom:-18px;margin:6px -4px -18px;padding:10px 4px 18px;background:linear-gradient(180deg,rgba(28,23,44,0),#1c172c 12px)}
+#helpOv .panel{width:min(620px,100%)}
+
+/* The techniques you have won by */
+#techOv .panel{width:min(820px,100%)}
+.techs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 4px;padding:0!important;list-style:none}
+.techs li{margin:0;padding:7px 10px 8px;border-radius:13px;border:1px solid var(--line);background:rgba(0,0,0,.2);font-size:12.5px;line-height:1.3;color:var(--ink-3);font-weight:700}
+.techs li b{display:block;font:400 16.5px/1.1 var(--f-d);letter-spacing:.02em;color:var(--ink-2)}
+.techs li em{font:800 12px var(--f-u);letter-spacing:0;color:var(--ink-3)}
+.techs li u{float:right;text-decoration:none;font:400 15px var(--f-d);color:var(--good)}
+.techs li.got{border-color:rgba(110,240,160,.45);background:rgba(110,240,160,.08);color:var(--ink-2)}
+.techs li.got b{color:var(--ink)}
+
+/* The tournament */
+#tourOv .panel{width:min(620px,100%)}
+#tourOv h2{margin-bottom:2px}
+.trk{margin:0 0 8px;font-weight:800;font-size:14px;color:var(--ink-2)}
+.trk b{color:#ff9fc4}
+.days{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:0 auto 8px;max-width:520px}
+.days i{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font:900 11px var(--f-u);font-style:normal;color:var(--ink-3)}
+.days i.w{background:#fff;border-color:#fff;color:#211a30}
+.days i.l{background:#0b0914;border-color:rgba(255,255,255,.55);color:var(--ink-2)}
+.days i.now{border-color:var(--acc-2);color:var(--acc-2);box-shadow:0 0 0 3px rgba(255,193,94,.25)}
+.trec{font:400 38px/1 var(--f-d);margin:0 0 2px}
+.tmsg{min-height:1.4em}
+.topp{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 6px;padding:8px 12px;border-radius:15px;border:1px solid var(--line);background:rgba(0,0,0,.2);text-align:left}
+.topp canvas{width:64px;height:64px;flex:none}
+.topp .nm{font:400 22px/1.1 var(--f-d);letter-spacing:.02em}
+.topp small{display:block;font-weight:800;font-size:13px;color:var(--ink-3)}
+.ladder{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:8px 0 0;font-size:12px;font-weight:800;color:var(--ink-3)}
+.ladder span{padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
+.ladder span.on{background:#ff9fc4;border-color:#ff9fc4;color:#3a1024}
+.ladder span.past{color:var(--ink-2)}
+#tourOv details{margin:8px 0 0;font-size:13.5px;color:var(--ink-2);text-align:left;line-height:1.45}
+#tourOv summary{cursor:pointer;font-weight:800;text-align:center;color:var(--ink-3)}
+#tourOv details p{font-size:13.5px;margin:6px 0 0}
+
+/* In a grip: what each button does now, and the coach's one line at a time */
+kbd{display:inline-block;min-width:1.7em;padding:2px 7px 3px;border-radius:7px;background:#fff5ea;color:#211a30;font:900 13px/1.2 var(--f-u);text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.gp{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;gap:7px;pointer-events:none}
+.gp.g1{left:12px;transform:none}
+.gp.g2{left:auto;right:12px;transform:none}
+.gp span{display:flex;align-items:center;gap:8px;padding:6px 11px 7px;border-radius:13px;background:rgba(12,10,24,.84);border:2px solid var(--line);font:400 16px/1.1 var(--f-d);letter-spacing:.02em;white-space:nowrap}
+.gp span small{display:block;font:800 11.5px/1.2 var(--f-u);letter-spacing:0;color:var(--ink-3)}
+.gp span.hot{border-color:var(--acc-2);background:rgba(94,58,10,.94);box-shadow:0 0 0 4px rgba(255,193,94,.25)}
+.gp.g1,.gp.g2{flex-direction:column}
+.gp.g1 span{border-left:5px solid var(--p1)}
+.gp.g2 span{border-right:5px solid var(--p2)}
+.gp.g1 small,.gp.g2 small{display:none}
+body.touch .gp{display:none}
+.tb.hot{box-shadow:0 0 0 5px rgba(255,193,94,.55),0 3px 0 rgba(0,0,0,.35);border-color:var(--acc-2)}
+.tb.sm{font-size:12.5px}
+#coach{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;width:max-content;padding:9px 16px 10px;border-radius:15px;background:rgba(12,10,24,.88);border:2px solid var(--acc-2);font:800 17px/1.35 var(--f-u);text-align:center;pointer-events:none}
+@media (max-width:700px),(max-height:480px){#coach{font-size:14.5px;padding:6px 12px 7px}}
+@media (min-width:761px) and (max-width:900px){.gp span small{display:none}}
+@media (max-width:640px){.techs{grid-template-columns:1fr}.days{grid-template-columns:repeat(8,1fr);max-width:310px}}
+
 /* Big messages in the middle of the ring */
 #banner{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;text-align:center;white-space:nowrap}
 #banner .t{font:400 54px/1 var(--f-d);letter-spacing:.03em;text-shadow:0 5px 0 rgba(0,0,0,.4),0 0 30px rgba(0,0,0,.35)}
@@ -216,6 +297,7 @@ body.touch.playing #touch{display:block}
   background:rgba(14,12,26,.42);color:#fff;font:400 14px var(--f-d);letter-spacing:.04em;padding:0;-webkit-user-select:none;user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .tb.on{background:rgba(255,255,255,.32);transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 .tb.cd{opacity:.5}
+html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
 #tShove{width:92px;height:92px;right:calc(16px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));background:rgba(255,138,42,.62);font-size:17px}
 #tShove.on{background:rgba(255,170,80,.92)}
 #tBrace{width:72px;height:72px;right:calc(118px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));background:rgba(60,140,255,.42)}
@@ -247,12 +329,17 @@ body.touch.playing #touch{display:block}
   .mode .go{flex:1 1 200px}
   .mode .play{margin:0;flex:none;width:auto;padding:10px 18px}
   .mode .seg,.mode .rec{flex:1 1 100%}
+  .mode .rec:empty{display:none}
   .grid{grid-template-columns:repeat(3,1fr);gap:6px}
   .logo{font-size:46px}
   .kb2{grid-template-columns:1fr}
 }
 @media (max-width:520px){
-  .tm{min-width:0;padding:5px 8px 10px;gap:6px}
+  .tm{min-width:0;padding:5px 8px 16px;gap:6px}
+  .tm .lb{display:none}
+  body:not(.oldrules) .tm{padding-bottom:18px}
+  .tm .stb.bal{bottom:10px}
+  .tm .stb{left:8px;right:8px}
   .tm .nm{font-size:12px;max-width:62px}
   .pips i{width:10px;height:10px}
   .md{min-width:58px;padding:3px 6px 5px}
@@ -264,11 +351,15 @@ body.touch.playing #touch{display:block}
   .card .nm{font-size:15px}
   .card .bars{display:none}
   #banner .t{font-size:38px}
+  #banner .s{font-size:13px;letter-spacing:.04em}
+  #banner .vs{gap:9px}
+  #banner .vs .t{font-size:33px}
+  #banner .vs .x{font-size:22px}
 }
 @media (max-width:420px){
   body:not(.inmenu) #muteBtn{display:none}
   #bar{gap:6px}
-  .tm{padding:5px 6px 10px;gap:5px}
+  .tm{padding:5px 6px 16px;gap:5px}
   .tm .nm{max-width:none;font-size:12px}
   @media (max-width:370px){.tm .nm{font-size:11px;letter-spacing:.01em}}
   .tm .stb{left:6px;right:6px}
@@ -301,6 +392,8 @@ body.touch.playing #touch{display:block}
   .card{padding:3px 3px 5px}
   .card .tg,.card .bars{display:none}
   .card .nm{font-size:13px}
+  #over .btns{flex-direction:row}
+  #over .btns>*{flex:1}
   .win{font-size:30px}
   .final{font-size:40px}
   .box th,.box td{padding:2px 6px}
@@ -314,19 +407,20 @@ body.touch.playing #touch{display:block}
   --kb-backdrop:rgba(10,8,20,.62);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="ringout" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="ringout" data-name="Sumo Duel" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
 <div id="app">
-  <canvas id="cv" aria-label="Ringout: a round ring seen from above with two wrestlers"></canvas>
+  <canvas id="cv" aria-label="Sumo Duel: a round ring seen from above with two wrestlers"></canvas>
 
   <div id="bar">
     <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room">‹ <span class="lbl">Back</span></a>
     <div id="mid">
       <div id="hud" data-noi18n>
-        <div class="tm a" id="tmA"><span class="nm" id="nmA">P1</span><span class="pips" id="pipA"></span><span class="stb"><i id="stA"></i></span></div>
+        <div class="tm a" id="tmA"><span class="nm" id="nmA">P1</span><span class="pips" id="pipA"></span><span class="lb b" id="lbBa">BAL</span><span class="stb bal"><i id="blA"></i></span><span class="lb" id="lbSa">STA</span><span class="stb"><i id="stA"></i></span></div>
         <div class="md"><span id="boutN">1</span><span id="sub"></span></div>
-        <div class="tm b" id="tmB"><span class="pips" id="pipB"></span><span class="nm" id="nmB">P2</span><span class="stb"><i id="stB"></i></span></div>
+        <div class="tm b" id="tmB"><span class="pips" id="pipB"></span><span class="nm" id="nmB">P2</span><span class="lb b" id="lbBb">BAL</span><span class="stb bal"><i id="blB"></i></span><span class="lb" id="lbSb">STA</span><span class="stb"><i id="stB"></i></span></div>
       </div>
     </div>
     <button class="ib" id="pauseBtn" type="button" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
@@ -335,6 +429,9 @@ body.touch.playing #touch{display:block}
 
   <div id="banner" hidden></div>
   <div id="toast" hidden></div>
+  <div class="gp" id="grip1" hidden data-noi18n></div>
+  <div class="gp" id="grip2" hidden data-noi18n></div>
+  <div id="coach" role="status" hidden data-noi18n></div>
 
   <div id="touch" aria-hidden="true">
     <div id="tStick" data-no-ad-refresh><div id="tKnob"></div></div>
@@ -345,14 +442,20 @@ body.touch.playing #touch{display:block}
 
   <div class="ov" id="menu">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
-      <h1 class="logo" id="logoT" data-noi18n>RING<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="#c9764a" stroke="#fff5ea" stroke-width="3.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#a75a34" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="14" cy="20" r="4.2" fill="#ff6a3d" stroke="#2a1405" stroke-width="1.6"/><circle cx="27" cy="20" r="4.2" fill="#3cb4ff" stroke="#2a1405" stroke-width="1.6"/></svg>UT</h1>
-      <p class="tag">Two heavyweights, one round ring. Push the other one out. Play a bot, a friend on the same keyboard, or a friend online.</p>
+      <h1 class="logo" id="logoT" data-noi18n>SUM<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="#c9764a" stroke="#fff5ea" stroke-width="3.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#a75a34" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="14" cy="20" r="4.2" fill="#ff6a3d" stroke="#2a1405" stroke-width="1.6"/><circle cx="27" cy="20" r="4.2" fill="#3cb4ff" stroke="#2a1405" stroke-width="1.6"/></svg> DUEL</h1>
+      <p class="tag">Two heavyweights, one round ring. Push the other one out, or put them on the floor.</p>
       <div class="modes">
         <div class="mode bot">
           <button class="go" id="botGo" type="button"><span class="t">Vs Bot</span><span class="s">Four levels, from a pushover to a brick wall.</span></button>
           <div class="seg" id="lvlSeg" role="group" aria-label="Bot level"><button type="button" data-v="easy">Easy</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="hard">Hard</button><button type="button" data-v="expert">Expert</button></div>
           <p class="rec" id="botRec" data-noi18n></p>
           <button class="cta play" id="botPlay" type="button">Play</button>
+        </div>
+        <div class="mode tour">
+          <button class="go" id="tourGo" type="button"><span class="t">Tournament</span><span class="s">15 bouts, one a day. Win 8 and you move up a rank.</span></button>
+          <p class="rec" id="tourRec" data-noi18n></p>
+          <button class="ghost small" id="techBtn" type="button" data-noi18n>Techniques</button>
+          <button class="cta play" id="tourPlay" type="button">Play</button>
         </div>
         <div class="mode two">
           <button class="go" id="twoGo" type="button"><span class="t">2 Players</span><span class="s">Same keyboard (WASD against the arrows), or two controllers.</span></button>
@@ -413,18 +516,17 @@ body.touch.playing #touch{display:block}
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="helpT">
       <h2 id="helpT">How to play</h2>
       <ul>
-        <li>Push the other wrestler out of the ring: <b>a bout is lost when your middle crosses the edge</b>. Win 3 bouts (or 2 in a quick match).</li>
-        <li><b>Shove</b>: a short wind-up, then a big push. Watch for the other wrestler's wind-up: they lean back and pull their arms in.</li>
-        <li><b>Brace</b> (hold): plant your feet. A shove into your front bounces off and leaves the shover wobbling. You can't move, it drains stamina, and a shove from the side still moves you.</li>
-        <li><b>Sidestep</b>: a quick hop to one side. Time it on their wind-up and they rush past you toward the edge. Hop too early and they shove you as you land.</li>
-        <li><b>Shove</b> beats a sidestep that comes too early, <b>Brace</b> beats Shove, and a <b>Sidestep</b> gets you round to the side of a Brace.</li>
-        <li>Near the edge you <b>teeter</b>. Push back toward the middle, fast, to stay in.</li>
-        <li>Every move costs <b>stamina</b> (the bar under your name). Tired wrestlers push softer, hop shorter and brace weaker. It comes back while you walk.</li>
-        <li>A long bout makes the ring close in.</li>
+        <li><b>You win a bout</b> by pushing the other wrestler out of the ring, or by making them touch the floor with anything but their feet.</li>
+        <li><b>The start</b>: wait on your line for the ring in the middle to close, then press Shove to charge. The better the timing, the harder you hit. Too early is a false start, and you both go again.</li>
+        <li><b>Shove</b>: a short wind-up, then a big push. <b>Brace</b> (hold) stops it, and leaves the shover wobbling. <b>Sidestep</b> lets it rush past you, but hop too early and they shove you as you land.</li>
+        <li><b>Take a grip</b>: walk into them and keep pushing. A brace can't stop that. Then push at them to drive them out, and the buttons change:</li>
+        <li class="in"><b>Throw</b> (Shove) uses their own push against them. <b>Dig in</b> (Brace) stops a throw, and tips the thrower. <b>Break free</b> (Sidestep) lets go, and someone pushing too hard falls forward.</li>
+        <li><b>Balance</b> is the white bar: hits, misses and failed throws cost it, and at empty you go down. <b>Stamina</b> is the green bar: every move costs it, and walking brings it back.</li>
+        <li>Near the edge you <b>teeter</b>: push back toward the middle, fast. A long bout makes the ring close in.</li>
       </ul>
       <p class="kbonly">Against the bot, either player's keys work.</p>
       <ul class="touchonly"><li><b>Stick</b> to move, <b>SHOVE</b> to push, hold <b>BRACE</b>, and <b>STEP</b> to hop sideways (toward the side you push the stick, or toward the middle).</li></ul>
-      <div class="btns"><button class="cta" id="helpGo" type="button">Got it</button></div>
+      <div class="btns"><button class="cta" id="helpGo" type="button">Got it</button><button class="ghost" id="helpTips" type="button">Show me the tips again as I play</button></div>
     </div>
   </div>
 
@@ -447,11 +549,41 @@ body.touch.playing #touch{display:block}
       <div class="win" id="winT" data-noi18n></div>
       <div class="final" data-noi18n><span id="fA">0</span><span class="d">–</span><span id="fB">0</span></div>
       <div class="note" id="overNote" hidden data-noi18n></div>
+      <ul class="ends" id="overEnds" data-noi18n></ul>
       <table class="box" id="boxT" data-noi18n></table>
       <div class="btns">
-        <button class="cta" id="againBtn" type="button">Rematch</button>
+        <button class="cta" id="againBtn" type="button" data-noi18n>Rematch</button>
         <div class="row2"><button class="ghost" id="oPick" type="button">Change wrestlers</button><button class="ghost" id="oMenu" type="button">Menu</button></div>
       </div>
+    </div>
+  </div>
+
+  <div class="ov" id="tourOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tourT">
+      <h2 id="tourT">Tournament</h2>
+      <p class="trk" id="tourRank" data-noi18n></p>
+      <div class="days" id="tourDays" data-noi18n></div>
+      <div class="trec" id="tourScore" data-noi18n></div>
+      <p class="tmsg" id="tourMsg" data-noi18n></p>
+      <div class="topp" id="tourOpp" data-noi18n><canvas id="tourPic" width="128" height="128" aria-hidden="true"></canvas><span><span class="nm" id="tourON"></span><small id="tourOL"></small></span></div>
+      <div class="btns">
+        <button class="cta" id="tourFight" type="button" data-noi18n></button>
+        <div class="row2"><button class="ghost" id="tourPick" type="button" data-noi18n></button><button class="ghost" id="tourMenu" type="button">Menu</button></div>
+      </div>
+      <div class="ladder" id="tourLadder" data-noi18n></div>
+      <details><summary>How a real tournament works</summary>
+        <p>A grand sumo tournament lasts 15 days, with one bout a day for each top wrestler. Win 8 or more, called kachi-koshi, and you move up the rankings for the next one. Lose 8 or more, make-koshi, and you drop. Whoever wins the most takes the cup, usually with 12 to 15 wins.</p>
+        <p>Ours is a little kinder: 8 wins move you up, 5 to 7 keep your place, and only 4 or fewer cost you a rank. 13 wins take the cup. The bots get tougher as the days go by, and with every rank.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="ov" id="techOv" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="techT">
+      <h2 id="techT">Winning techniques</h2>
+      <p id="techN" data-noi18n></p>
+      <ul class="techs" id="techL" data-noi18n></ul>
+      <div class="btns"><button class="cta" id="techGo" type="button">Got it</button></div>
     </div>
   </div>
 </div>
@@ -475,10 +607,14 @@ body.touch.playing #touch{display:block}
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
 <script id="core">
-/* Ringout core: the whole match (ring, wrestlers, moves, the edge and the bots) as plain functions on plain objects,
+/* Sumo Duel core: the whole match (ring, wrestlers, moves, the edge and the bots) as plain functions on plain objects,
    with no DOM, no clocks and no Math.random, so the page draws it and node can run it headless for bot-vs-bot balance
    runs. Fixed 120 Hz step; one seeded random stream per match (S.seed). Units are metres and seconds, seen from
-   above: the ring's centre is (0, 0), x runs right and y runs down the screen. */
+   above: the ring's centre is (0, 0), x runs right and y runs down the screen.
+   Two rule sets share it. Rules 1 is the first version: only the edge ends a bout. It must keep playing exactly as it
+   does, because an online match against someone whose page is still the old one uses it. Rules 2 adds the sumo rules
+   (balance and touching the floor, the belt grip and throws, the opening charge, named techniques): everything guarded by
+   S.rules > 1, and the block marked "rules 2" below. */
 (function (root) {
   'use strict';
 
@@ -499,16 +635,21 @@ body.touch.playing #touch{display:block}
   var BAND = 0.32;                 // the teeter band just inside the edge
   var VOUT = 3.3;                  // reach the band faster than this (outward) and there is no teeter: straight out
   var READY_T = 1.25, POINT_T = 1.7, SHRINK_AT = 18, SHRINK_V = 0.1, RMIN = 2.1, CAP_T = 60;
+  // Rules 2. Balance (p.blc) runs from 1, steady, to 0: at 0 you touch the floor and lose.
+  var CHG_W = 0.5, CHG_T = 0.44, GO_EARLY = 0.07;   // the opening charge: how long after the start Shove still means charge, and how far it carries
+  var GRIP_T = 0.2, GRIP_CD = 0.8; // lean on them this long to take a grip; no new grip this soon after a break
+  var THROW_T = 0.36, BREAK_T = 0.26, BLOCK_T = 0.5, SWING_T = 0.24;
+  var HEEL = 0.5;                  // this close to the edge your heels dig in, and hold until your balance is gone
 
   // Six original wrestlers. st: weight, power (shove), speed, agility (turning and the sidestep), stamina, 1 to 5.
   // The numbers come from mkPlayer(); they were tuned with bot-vs-bot round robins (see README).
   var CHARS = [
-    { id: 'moss', n: 'Moss', tag: 'The Boulder', kind: 'tortoise', body: '#6f8f4e', dark: '#3f5a2e', belly: '#d9c27a', sash: '#d94f3a', st: { wgt: 5, pow: 2, spd: 2, agi: 1, sta: 4 } },
-    { id: 'rhubarb', n: 'Rhubarb', tag: 'Battering Ram', kind: 'rhino', body: '#9a8f9e', dark: '#625a68', belly: '#c9bfcc', sash: '#2f7fd6', st: { wgt: 4, pow: 5, spd: 2, agi: 1, sta: 2 } },
-    { id: 'bramble', n: 'Bramble', tag: 'Brawler', kind: 'boar', body: '#8a5a3c', dark: '#5a3824', belly: '#c79a74', sash: '#f2b134', st: { wgt: 3, pow: 4, spd: 3, agi: 3, sta: 2 } },
-    { id: 'tansy', n: 'Tansy', tag: 'Grinder', kind: 'badger', body: '#5d6068', dark: '#2c2e33', belly: '#f2efe8', sash: '#8e44d6', st: { wgt: 3, pow: 3, spd: 3, agi: 3, sta: 4 } },
-    { id: 'kip', n: 'Kip', tag: 'Slippery', kind: 'otter', body: '#a06a3a', dark: '#6b4322', belly: '#e9c79a', sash: '#1fb38a', st: { wgt: 2, pow: 3, spd: 4, agi: 4, sta: 2 } },
-    { id: 'juniper', n: 'Juniper', tag: 'Quickstep', kind: 'hare', body: '#d8cbb6', dark: '#a8977c', belly: '#fff6ea', sash: '#ff5d8a', st: { wgt: 1, pow: 3, spd: 5, agi: 5, sta: 4 } }
+    { id: 'moss', n: 'Moss', tag: 'The Boulder', kind: 'tortoise', body: '#6f8f4e', dark: '#3f5a2e', belly: '#d9c27a', sash: '#d94f3a', st: { wgt: 5, pow: 2, spd: 2, agi: 1, sta: 4 }, k2: 0.918 },
+    { id: 'rhubarb', n: 'Rhubarb', tag: 'Battering Ram', kind: 'rhino', body: '#9a8f9e', dark: '#625a68', belly: '#c9bfcc', sash: '#2f7fd6', st: { wgt: 4, pow: 5, spd: 2, agi: 1, sta: 2 }, k2: 0.945 },
+    { id: 'bramble', n: 'Bramble', tag: 'Brawler', kind: 'boar', body: '#8a5a3c', dark: '#5a3824', belly: '#c79a74', sash: '#f2b134', st: { wgt: 3, pow: 4, spd: 3, agi: 3, sta: 2 }, k2: 0.990 },
+    { id: 'tansy', n: 'Tansy', tag: 'Grinder', kind: 'badger', body: '#5d6068', dark: '#2c2e33', belly: '#f2efe8', sash: '#8e44d6', st: { wgt: 3, pow: 3, spd: 3, agi: 3, sta: 4 }, k2: 0.984 },
+    { id: 'kip', n: 'Kip', tag: 'Slippery', kind: 'otter', body: '#a06a3a', dark: '#6b4322', belly: '#e9c79a', sash: '#1fb38a', st: { wgt: 2, pow: 3, spd: 4, agi: 4, sta: 2 }, k2: 1.075 },
+    { id: 'juniper', n: 'Juniper', tag: 'Quickstep', kind: 'hare', body: '#d8cbb6', dark: '#a8977c', belly: '#fff6ea', sash: '#ff5d8a', st: { wgt: 1, pow: 3, spd: 5, agi: 5, sta: 4 }, k2: 1.103 }
   ];
 
   // Bots differ only in these numbers. react: seconds before they see what you started; read: chance they answer a
@@ -521,6 +662,35 @@ body.touch.playing #touch{display:block}
     hard:   { react: 0.2,  read: 0.7,  centre: 0.85, aggr: 0.65, think: 0.2,  care: 0.85, flank: 0.65, punish: 0.8,  jitter: 0.04, spd: 1,    save: 0.95, iq: 0.7,  edge: 0.7 },
     expert: { react: 0.14, read: 0.88, centre: 1,    aggr: 0.85, think: 0.12, care: 1,    flank: 0.9,  punish: 0.95, jitter: 0,    spd: 1.03, save: 1,    iq: 1,    edge: 0.9 }
   };
+
+  // The same bots under rules 2, with these numbers on top (a few replace the ones above, since every wrestler's wind-up is
+  // now about as long: 0.23 to 0.25 s). go: seconds after the start that they charge (give or take), chg: how often they do, fs:
+  // how often they go too early; grab: how keen they are on a grip; thr: how often they throw when it is there; dig: how
+  // often they dig in against a throw they have seen start; brk: how often they slip a losing grip; ease: how well they
+  // hold back a drive, so it can't be used against them.
+  var BOT2 = {
+    easy:   { go: 0.42, chg: 0.35, fs: 0.02,  grab: 0.4,  thr: 0.12, dig: 0.1,  brk: 0.05, ease: 0 },
+    normal: { react: 0.215, read: 0.4, go: 0.3,  chg: 0.55, fs: 0.02,  grab: 0.8,  thr: 0.3,  dig: 0.4,  brk: 0.2,  ease: 0.15 },
+    hard:   { go: 0.22, chg: 0.65, fs: 0.015, grab: 0.9,  thr: 0.45, dig: 0.65, brk: 0.28, ease: 0.25 },
+    expert: { go: 0.15, chg: 0.75, fs: 0.01,  grab: 0.9,  thr: 0.6,  dig: 0.85, brk: 0.35, ease: 0.35 }
+  };
+
+  for (var bk in BOT2) for (var bn in BOTS[bk]) if (BOT2[bk][bn] == null) BOT2[bk][bn] = BOTS[bk][bn];
+  // Some wrestlers suit slow bots and some suit quick ones, so each level plays some of them a touch sharper (above 0) or
+  // sleepier (below 0) to even the wins out. Only how well the bot plays changes; the wrestler is the same one you get.
+  var FORM = {
+    easy:   { moss: 1.6, rhubarb: -2, bramble: 0.5, tansy: 0.8, kip: -0.1, juniper: -1.3 },
+    normal: { moss: 0.6, rhubarb: 0, bramble: 0.15, tansy: -0.15, kip: -0.05, juniper: -0.6 },
+    hard:   { moss: -0.2, rhubarb: -0.5, bramble: 0.1, tansy: -0.7, kip: 0.85, juniper: 0.45 },
+    expert: { moss: -0.75, rhubarb: -1.3, bramble: -0.35, tansy: -0.2, kip: 0.85, juniper: 1.2 }
+  };
+  function botLvl(p) {
+    if (p.L2) return p.L2;
+    var B = BOT2[p.bot], f = FORM[p.bot][p.ch.id] || 0, L = {};
+    for (var k in B) L[k] = B[k];
+    L.react = B.react * (1 - 0.1 * f); L.read = clamp(B.read + 0.06 * f, 0, 0.98); L.dig = clamp(B.dig + 0.06 * f, 0, 0.98); L.thr = Math.max(0, B.thr * (1 + 0.15 * f));
+    return (p.L2 = L);
+  }
 
   // ---------- small helpers ----------
   function rnd(S) {                     // mulberry32
@@ -539,9 +709,8 @@ body.touch.playing #touch{display:block}
   function staF(p) { return 0.38 + 0.62 * Math.min(1, p.sta / 0.5); }
 
   // ---------- setup ----------
-  function mkPlayer(i, ch) {
-    var s = ch.st;
-    return {
+  function mkPlayer(i, ch, rules) {
+    var s = ch.st, p = {
       i: i, ch: ch, bot: null, spdMul: 1,
       m: 0.88 + 0.12 * s.wgt,                 // 1.0 .. 1.48 (×100 kg, roughly)
       r: 0.56 + 0.05 * s.wgt,                 // body radius, m
@@ -558,18 +727,34 @@ body.touch.playing #touch{display:block}
       x: 0, y: 0, vx: 0, vy: 0, a: 0, aim: 0,
       st: 'idle', pst: 'idle', t: 0, dur: 0, sid: 0,
       sta: 1, cd: 0, hcd: 0, hit: false, hopX: 0, hopY: 0, bal: 0, inw: 0, out: false, dodgeBy: -1, mvx: 0, mvy: 0,
-      bouts: 0, shoves: 0, landed: 0, bounced: 0, dodges: 0, saves: 0, outs: 0
+      bouts: 0, shoves: 0, landed: 0, bounced: 0, dodges: 0, saves: 0, outs: 0,
+      // rules 2: balance and how hard it is to upset, grip strength; then the state of a grip (g: '', 'thr' winding up a
+      // throw, 'brk' tugging free, 'blk' stuck after a throw that failed), the charge, and the last thing that hit them (to name the technique)
+      blc: 1, poise: 1, grp: 1, thW: THROW_T, thP: 1, g: '', gt: 0, gid: 0, gk: 1, drv: 0, dig: false, brk: false, chq: 0, noChg: false, pre: false, by: null, fell: '',
+      grips: 0, throws: 0, falls: 0
     };
+    if (rules > 1) {
+      var k = ch.k2;                             // evens the six out: lighter wrestlers shove harder for their size and are harder to upset
+      p.J *= 0.94 * Math.pow(k, 1.15);
+      p.wind = WIND_T * (1.06 - 0.02 * s.agi);
+      p.grp = (0.86 + 0.035 * s.wgt + 0.025 * s.pow) * Math.pow(k, 0.6);   // push in a grip: weight and power tell here
+      p.poise = (0.94 + 0.03 * s.wgt) * k;       // how much it takes to upset them
+      p.thW = THROW_T * (1.09 - 0.03 * s.agi);
+      p.thP = 0.9 + 0.025 * s.pow + 0.025 * s.agi;
+    }
+    return p;
   }
 
-  // o: { chars: [def, def], ring: 0..2, first: bouts to win (2 or 3), bots: [lvl|null, lvl|null], seed }
+  // o: { chars: [def, def], ring: 0..2, first: bouts to win (1 to 3), bots: [lvl|null, lvl|null], seed, rules: 1 or 2,
+  //      chg: false for no opening charge (online: the guest sees the start late) }
   function newMatch(o) {
     var rg = RINGS[o.ring | 0] || RINGS[0];
     var S = {
       seed: (o.seed >>> 0) || 1, t: 0, pt: 0, live: 0, ring: rg, R: rg.R, first: o.first || 3,
-      phase: 'ready', score: [0, 0], bout: 1, over: false, winner: -1, lastOut: -1, ev: [], P: [], bot: [{}, {}], flip: false, slow: 0
+      phase: 'ready', score: [0, 0], bout: 1, over: false, winner: -1, lastOut: -1, ev: [], P: [], bot: [{}, {}], flip: false, slow: 0,
+      rules: o.rules === 2 ? 2 : 1, chg: o.rules === 2 && o.chg !== false, readyT: READY_T, hold: 0, fs: [0, 0], cl: null, touch: 0, gcd: 0, tech: ''
     };
-    S.P = [mkPlayer(0, o.chars[0]), mkPlayer(1, o.chars[1] || o.chars[0])];
+    S.P = [mkPlayer(0, o.chars[0], S.rules), mkPlayer(1, o.chars[1] || o.chars[0], S.rules)];
     for (var i = 0; i < 2; i++) {
       var lv = o.bots && o.bots[i];
       if (lv && BOTS[lv]) { S.P[i].bot = lv; S.P[i].spdMul = BOTS[lv].spd; S.bot[i] = { next: 0, mvx: 0, mvy: 0, seen: -1, plan: '', planT: 0, side: 1 }; }
@@ -586,7 +771,11 @@ body.touch.playing #touch{display:block}
       p.sta = 1; p.cd = 0.3; p.hcd = 0; p.out = false; p.bal = 0; p.hit = false; p.dodgeBy = -1;
       setSt(p, 'idle');
       if (S.bot[i]) { S.bot[i].next = 0; S.bot[i].plan = ''; S.bot[i].seen = -1; }
+      p.blc = 1; p.g = ''; p.dig = p.brk = p.noChg = p.pre = p.wasH = false; p.by = null; p.fell = ''; p.dodged = p.pulled = -9;
+      S.bot[i].goT = null; S.bot[i].go = -1;
     }
+    S.cl = null; S.touch = S.gcd = 0; S.tech = ''; S.fs = [0, 0]; S.hold = 0.35;
+    if (S.chg) setLine(S, 1.15);
     ev(S, 'ready', { bout: S.bout });
   }
 
@@ -597,7 +786,8 @@ body.touch.playing #touch{display:block}
     S.t += DT; S.pt += DT;
     if (S.slow > 0) S.slow -= DT;
     var A = S.P[0], B = S.P[1];
-    if (S.phase === 'ready' && S.pt >= READY_T) { S.phase = 'live'; S.pt = 0; ev(S, 'go'); }
+    if (S.phase === 'ready' && S.chg) atLine(S, inA, inB);
+    if (S.phase === 'ready' && S.pt >= S.readyT) { S.phase = 'live'; S.pt = 0; ev(S, 'go'); }
     var live = S.phase === 'live' && !S.over;
     // both bots look at the same moment (before anyone moves)
     var in0 = live ? (A.bot ? botInput(S, A, B) : inA || NOIN) : NOIN;
@@ -605,8 +795,9 @@ body.touch.playing #touch{display:block}
     // the two wrestlers take turns to move first, step by step; contact is settled only after both have moved
     S.flip = !S.flip;
     if (S.flip) { stepP(S, B, in1, A); stepP(S, A, in0, B); } else { stepP(S, A, in0, B); stepP(S, B, in1, A); }
-    contact(S);
+    if (S.rules > 1) { if (S.cl) clinch(S); else contact2(S); } else contact(S);
     edges(S);
+    if (S.rules > 1) floor(S);
     if (live) {
       S.live += DT;
       if (S.live > SHRINK_AT) {
@@ -617,34 +808,38 @@ body.touch.playing #touch{display:block}
       }
       if (S.live >= CAP_T && S.phase === 'live') {   // never seen in bot tests, but a bout must end: nearer the edge loses
         var dA = Math.hypot(A.x, A.y) - A.r * 0, dB = Math.hypot(B.x, B.y);
-        lose(S, dA >= dB ? 0 : 1, 'time');
+        lose(S, dA >= dB ? 0 : 1, 'time', S.rules > 1 ? 'time' : '');
       }
-    } else if (S.phase === 'point' && S.pt >= POINT_T) {
+    } else if (S.phase === 'point' && S.pt >= (S.rules > 1 ? 2.1 : POINT_T)) {
       if (S.score[0] >= S.first || S.score[1] >= S.first) { S.over = true; S.phase = 'over'; S.winner = S.score[0] > S.score[1] ? 0 : 1; ev(S, 'over', { w: S.winner }); }
       else { S.bout++; resetBout(S); }
     }
   }
 
-  function lose(S, i, how) {
+  function lose(S, i, how, tech) {
     if (S.phase !== 'live') return;
     var w = 1 - i;
+    if (S.rules > 1) { S.tech = tech || outTech(S, i); if (S.cl) endGrip(S); if (how === 'down') S.P[i].falls++; }
     S.phase = 'point'; S.pt = 0; S.lastOut = i; S.score[w]++; S.P[w].bouts++; S.P[i].outs++;
     S.slow = 0.55;
-    ev(S, 'point', { w: w, i: i, how: how || 'out' });
+    var e = ev(S, 'point', { w: w, i: i, how: how || 'out' });
+    if (S.rules > 1) e.tech = S.tech;
   }
 
   function stepP(S, p, I, o) {
     var f = staF(p), rg = S.ring, k = rg.k, drive = 0, mx = 0, my = 0;
     p.t += DT; p.cd = Math.max(0, p.cd - DT); p.hcd = Math.max(0, p.hcd - DT);
     var toO = Math.atan2(o.y - p.y, o.x - p.x);
-    if (p.out || p.st === 'fall') { p.vx *= Math.exp(-k * 0.6 * DT); p.vy *= Math.exp(-k * 0.6 * DT); p.x += p.vx * DT; p.y += p.vy * DT; return; }
+    if (p.st === 'grip') { gripIn(S, p, I, o); return; }
+    if (p.out || p.st === 'fall' || p.st === 'down') { p.vx *= Math.exp(-k * 0.6 * DT); p.vy *= Math.exp(-k * 0.6 * DT); p.x += p.vx * DT; p.y += p.vy * DT; return; }
     // movement wish (a stick or keys); a length over 1 is trimmed
     var ix = I.mx || 0, iy = I.my || 0, il = Math.hypot(ix, iy);
     if (il > 1) { ix /= il; iy /= il; il = 1; }
     p.mvx = ix; p.mvy = iy;
     // what the wrestler can start this step
     if (free(p) && S.phase === 'live') {
-      if (I.shP && p.cd <= 0) { startShove(S, p, toO); }
+      if ((I.shP || p.pre) && S.chg && S.live < CHG_W && !p.noChg) { p.pre = false; startCharge(S, p, toO); }
+      else if (I.shP && p.cd <= 0) { startShove(S, p, toO); }
       else if (I.ssP && p.hcd <= 0) { startHop(S, p, ix, iy, o); }
       else if (I.br && p.st === 'idle' && p.sta > 0.06) { setSt(p, 'brace'); ev(S, 'brace', { i: p.i }); }
       else if (p.st === 'brace' && (!I.br || p.sta <= 0)) setSt(p, 'idle');
@@ -652,6 +847,7 @@ body.touch.playing #touch{display:block}
       setSt(p, 'brace'); ev(S, 'feint', { i: p.i });                 // a wind-up can be pulled back into a brace
     }
     var st = p.st;
+    if (S.rules > 1 && S.phase === 'live') p.blc = Math.min(1, p.blc + (st === 'idle' ? 0.17 : st === 'brace' ? 0.3 : st === 'rec' || st === 'land' || st === 'wind' ? 0.08 : 0) * DT);
     if (st === 'idle') {
       p.a = turnTo(p.a, toO, p.turn * DT);
       drive = 1; mx = ix; my = iy;
@@ -668,15 +864,18 @@ body.touch.playing #touch{display:block}
         p.vx = Math.cos(p.aim) * BURST_V * (0.75 + 0.25 * f); p.vy = Math.sin(p.aim) * BURST_V * (0.75 + 0.25 * f);
         ev(S, 'burst', { i: p.i });
       }
+    } else if (st === 'charge') {
+      p.aim = turnTo(p.aim, toO, 1.6 * DT); p.a = p.aim; k = 0;
+      if (p.t >= CHG_T) { setSt(p, 'whiff', WHIFF_T); ev(S, 'whiff', { i: p.i }); missed(S, p, 0.6); }
     } else if (st === 'burst') {
       k = 0;
       if (p.t >= BURST_T) {
         if (p.hit) setSt(p, 'rec', REC_T);
-        else { setSt(p, 'whiff', WHIFF_T); ev(S, 'whiff', { i: p.i }); if (p.dodgeBy >= 0) { S.P[p.dodgeBy].dodges++; ev(S, 'dodge', { i: p.dodgeBy }); } }
+        else { setSt(p, 'whiff', WHIFF_T); ev(S, 'whiff', { i: p.i }); if (p.dodgeBy >= 0) { S.P[p.dodgeBy].dodges++; ev(S, 'dodge', { i: p.dodgeBy }); } if (S.rules > 1) missed(S, p, 0.42); }
       }
     } else if (st === 'hop') {
       p.vx = p.hopX; p.vy = p.hopY; k = 0;
-      if (p.t >= HOP_T) { setSt(p, 'land', LAND_T); p.vx *= 0.45; p.vy *= 0.45; }
+      if (p.t >= HOP_T) { setSt(p, 'land', p.brk ? LAND_T * 1.5 : LAND_T); p.brk = false; p.vx *= 0.45; p.vy *= 0.45; }
     } else if (st === 'teeter') {
       p.a = turnTo(p.a, toO, 2 * DT);
       var d = Math.hypot(p.x, p.y) || 1, nx = -p.x / d, ny = -p.y / d;
@@ -716,6 +915,7 @@ body.touch.playing #touch{display:block}
     p.hopX = (rx * side * 0.94 - Math.cos(p.a) * 0.34) * v; p.hopY = (ry * side * 0.94 - Math.sin(p.a) * 0.34) * v;
     setSt(p, 'hop'); p.hcd = HOP_CD; p.sta = Math.max(0, p.sta - 0.12 * p.cost);
     ev(S, 'hop', { i: p.i, side: side });
+    if (S.rules > 1) slip(S, p, o);
   }
 
   // how heavy a wrestler is to move right now (from the direction nx, ny: the way they are being pushed)
@@ -726,6 +926,7 @@ body.touch.playing #touch{display:block}
       m *= fr > BRACE_FRONT ? p.braceK * (0.6 + 0.4 * staF(p)) : 1.35;
     } else if (p.st === 'land' || p.st === 'stag' || p.st === 'whiff') m *= 0.72;
     else if (p.st === 'teeter') m *= 0.85;
+    if (p.blc < 1) m *= 0.8 + 0.2 * p.blc;
     return m;
   }
 
@@ -753,7 +954,11 @@ body.touch.playing #touch{display:block}
     }
     if (hA) shoveHit(S, A, B, nx, ny);
     else if (hB) shoveHit(S, B, A, -nx, -ny);
-    // bodies: push apart, and trade momentum along the line between them
+    bodies(S, A, B, rr);
+  }
+  // bodies: push apart, and trade momentum along the line between them
+  function bodies(S, A, B, rr) {
+    var dx, dy, d, nx, ny;
     dx = B.x - A.x; dy = B.y - A.y; d = Math.hypot(dx, dy) || 1e-6; nx = dx / d; ny = dy / d;
     if (d >= rr) return;
     var mA = effMass(A, nx, ny), mB = effMass(B, -nx, -ny), iA = 1 / mA, iB = 1 / mB, pen = rr - d;
@@ -802,8 +1007,9 @@ body.touch.playing #touch{display:block}
     for (var i = 0; i < 2; i++) {
       var p = S.P[i]; if (p.out) continue;
       var d = Math.hypot(p.x, p.y) || 1e-6, nx = p.x / d, ny = p.y / d, vr = p.vx * nx + p.vy * ny, R = S.R;
-      if (d > R) { p.out = true; outs.push(i); if (p.st !== 'fall') setSt(p, 'fall'); continue; }
+      if (d > R) { p.out = true; outs.push(i); if (p.st !== 'fall' && p.st !== 'down') setSt(p, 'fall'); continue; }
       if (S.phase !== 'live' && S.phase !== 'point') { continue; }
+      if (p.st === 'grip' || p.st === 'down') continue;
       if (p.st === 'fall') continue;
       if (p.st === 'teeter') {
         var lim = R - 0.06;
@@ -817,9 +1023,10 @@ body.touch.playing #touch{display:block}
         continue;
       }
       if (d > R - BAND && vr > 0.02) {
-        if (vr > VOUT) { setSt(p, 'fall'); ev(S, 'fall', { i: i, hard: 1 }); }
+        if (vr > VOUT) { setSt(p, 'fall'); p.wasH = vr > VOUT + 1.9; ev(S, 'fall', { i: i, hard: 1 }); }
         else {
           setSt(p, 'teeter'); p.bal = 0.3 + 0.62 * vr / VOUT; p.inw = 0; p.tbr = false;
+          if (S.rules > 1) p.bal = Math.min(0.96, p.bal + 0.25 * (1 - p.blc));
           p.vx -= nx * vr; p.vy -= ny * vr;
           ev(S, 'teeter', { i: i });
         }
@@ -834,6 +1041,265 @@ body.touch.playing #touch{display:block}
     }
   }
 
+  // ---------- rules 2: the opening charge, balance, the grip, throws and named techniques ----------
+  // How a bout can end, with the Japanese name of the technique ours stands for. own: the loser's own mistake.
+  var TECHS = [
+    { id: 'pushout', n: 'Push out', jp: 'Oshidashi', d: 'Shove them over the edge.' },
+    { id: 'forceout', n: 'Force out', jp: 'Yorikiri', d: 'Take a grip and walk them out.' },
+    { id: 'thrustout', n: 'Thrust out', jp: 'Tsukidashi', d: 'One shove so hard they never stop at the edge.' },
+    { id: 'crushout', n: 'Crush out', jp: 'Yoritaoshi', d: 'Run them over the edge in a grip without slowing down.' },
+    { id: 'rearout', n: 'Rear push out', jp: 'Okuridashi', d: 'Get behind them and shove them out.' },
+    { id: 'pushdown', n: 'Push down', jp: 'Oshitaoshi', d: 'Shove them while their balance is nearly gone.' },
+    { id: 'thrustdown', n: 'Thrust down', jp: 'Tsukiotoshi', d: 'Knock them over with a shove from the side.' },
+    { id: 'slapdown', n: 'Slap down', jp: 'Hatakikomi', d: 'Sidestep a charge or a shove and let them fall past you.' },
+    { id: 'pulldown', n: 'Pull down', jp: 'Hikiotoshi', d: 'Break the grip while they are driving hard at you.' },
+    { id: 'overthrow', n: 'Overarm throw', jp: 'Uwatenage', d: 'Throw them from a grip.' },
+    { id: 'underthrow', n: 'Underarm throw', jp: 'Shitatenage', d: 'Throw a heavier wrestler, from under their arms.' },
+    { id: 'reversal', n: 'Edge reversal', jp: 'Utchari', d: 'With your own heels at the edge, swing them out instead.' },
+    { id: 'twistdown', n: 'Twist down', jp: 'Makiotoshi', d: 'Dig in, and their own throw brings them down.' },
+    { id: 'stepout', n: 'Stepped out', jp: 'Isamiashi', d: 'They went over the edge on their own.', own: 1 },
+    { id: 'handtouch', n: 'Fell over', jp: 'Koshikudake', d: 'They lost their balance on their own.', own: 1 }
+  ];
+
+  function setLine(S, t) { S.readyT = t + 0.75 * rnd(S); }
+  // waiting on the lines. Going before the start is a false start: both go back and the start is run again. The second
+  // time in a bout it isn't stopped, and whoever went early has lost their charge. A press a hair early (GO_EARLY) isn't
+  // called: it waits for the start and goes then
+  function atLine(S, inA, inB) {
+    if (S.pt < S.hold) return;
+    var early = [], i, p;
+    for (i = 0; i < 2; i++) {
+      p = S.P[i];
+      if (p.bot) { if (botGo(S, p, botLvl(p), S.bot[i])) early.push(i); } else if ((i ? inB : inA) && (i ? inB : inA).shP) { if (S.pt > S.readyT - GO_EARLY && !p.noChg) p.pre = true; else early.push(i); }
+    }
+    if (!early.length) return;
+    i = early[early.length > 1 && rnd(S) < 0.5 ? 1 : 0];
+    if (S.fs[i]) { if (!S.P[i].noChg) { S.P[i].noChg = true; ev(S, 'early', { i: i }); } return; }
+    S.P[0].pre = S.P[1].pre = false; S.fs[i] = 1; S.pt = 0; S.hold = 1.1; setLine(S, 2);
+    if (S.bot[0]) S.bot[0].goT = null; if (S.bot[1]) S.bot[1].goT = null;
+    ev(S, 'false', { i: i });
+  }
+  function startCharge(S, p, toO) {
+    if (p.st === 'brace') setSt(p, 'idle');
+    var q = p.chq = clamp(1 - (S.live - 0.08) / 0.34, 0, 1), v = (4.2 + 1.3 * q) * (0.85 + 0.15 * S.ring.grip);
+    setSt(p, 'charge'); p.aim = p.a = toO; p.hit = false; p.dodgeBy = -1; p.shoves++;
+    p.vx = Math.cos(toO) * v; p.vy = Math.sin(toO) * v; p.cd = p.scd; p.sta = Math.max(0, p.sta - 0.1 * p.cost);
+    ev(S, 'charge', { i: p.i, q: q });
+  }
+
+  // upset their balance by n; by: who did it (or -1), tech: what it is called if it puts them down
+  function upset(S, p, n, by, tech) {
+    if (S.phase !== 'live') return;
+    p.blc -= n / p.poise;
+    if (p.blc <= 0) { p.blc = Math.min(p.blc, 0); p.fell = tech; }
+  }
+  // hopping away from someone who is walking hard into you: they stumble into the space you left
+  function slip(S, p, o) {
+    if (o.st !== 'idle' || p.brk) return;
+    var dx = p.x - o.x, dy = p.y - o.y, d = Math.hypot(dx, dy) || 1e-6, v = (o.vx * dx + o.vy * dy) / d;
+    if (d > p.r + o.r + 0.3 || o.mvx * dx + o.mvy * dy < 0.6 * d) return;
+    setSt(o, 'whiff', 0.3); o.vx += dx / d * 1.3; o.vy += dy / d * 1.3; o.dodged = S.t; o.by = { k: 'dodge', t: S.t };
+    p.dodges++; upset(S, o, 0.24 + 0.06 * Math.max(0, v), p.i, 'slapdown');
+    ev(S, 'dodge', { i: p.i });
+  }
+  // a shove or a charge that hit nobody
+  function missed(S, p, n) {
+    if (p.dodgeBy >= 0) { p.by = { k: 'dodge', t: S.t }; p.dodged = S.t; upset(S, p, n, p.dodgeBy, 'slapdown'); } else upset(S, p, n * 0.5, -1, 'handtouch');
+  }
+  // anyone out of balance is on the floor, and has lost; both at once goes to the steadier one
+  function floor(S) {
+    var A = S.P[0], B = S.P[1], a = A.blc <= 0 && A.st !== 'down' && !A.out, b = B.blc <= 0 && B.st !== 'down' && !B.out;
+    if (!a && !b || S.phase !== 'live') return;
+    var p = a && b ? (A.blc < B.blc || (A.blc === B.blc && rnd(S) < 0.5) ? A : B) : a ? A : B, tech = p.fell || 'handtouch';
+    if (a && b) S.P[1 - p.i].blc = 0.05;
+    p.blc = 0; setSt(p, 'down');
+    ev(S, 'down', { i: p.i, tech: tech });
+    lose(S, p.i, 'down', tech);
+  }
+  // what the technique is called when wrestler i has gone over the edge
+  function outTech(S, i) {
+    var L = S.P[i], W = S.P[1 - i], c = S.cl, by = L.by;
+    if (c && c.sw > -0.5 && c.swBy === 1 - i) return c.swEdge ? 'reversal' : W.ch.st.wgt < L.ch.st.wgt ? 'underthrow' : 'overthrow';
+    if (c) return c.rush > 0.45 ? 'crushout' : 'forceout';
+    if (by && S.t - by.t < 2.4) {
+      if (by.k === 'dodge') return S.t - by.t < 1 ? 'stepout' : 'pushout';
+      if (by.k === 'grip') return 'forceout';
+      return by.rear ? 'rearout' : L.wasH ? 'thrustout' : 'pushout';
+    }
+    return Math.hypot(W.x - L.x, W.y - L.y) < W.r + L.r + 0.3 ? 'pushout' : 'stepout';
+  }
+
+  // contact between two wrestlers who aren't in a grip: as contact(), with charges, balance and taking a grip
+  function hot(p) { return (p.st === 'burst' || p.st === 'charge') && !p.hit; }
+  function contact2(S) {
+    var A = S.P[0], B = S.P[1];
+    S.gcd = Math.max(0, S.gcd - DT);
+    if (A.out || B.out || A.st === 'down' || B.st === 'down') return;
+    var dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1e-6, nx = dx / d, ny = dy / d, rr = A.r + B.r, i;
+    if (d > rr + 0.12) {
+      for (i = 0; i < 2; i++) if (hot(S.P[i]) && (S.P[1 - i].st === 'hop' || S.P[1 - i].st === 'land')) S.P[i].dodgeBy = 1 - i;
+      S.touch = 0; return;
+    }
+    var hA = hot(A) && (Math.cos(A.aim) * nx + Math.sin(A.aim) * ny) > HIT_CONE, hB = hot(B) && -(Math.cos(B.aim) * nx + Math.sin(B.aim) * ny) > HIT_CONE;
+    if (hot(A) && !hA && (B.st === 'hop' || B.st === 'land')) A.dodgeBy = 1;
+    if (hot(B) && !hB && (A.st === 'hop' || A.st === 'land')) B.dodgeBy = 0;
+    if (hA && hB) { if (A.st === 'charge' && B.st === 'charge') meet(S, A, B, nx, ny); else clash2(S, A, B, nx, ny); return; }
+    if (hA) hit2(S, A, B, nx, ny); else if (hB) hit2(S, B, A, -nx, -ny);
+    bodies(S, A, B, rr);
+    // leaning on them, with neither of you doing anything else, takes a grip (a brace doesn't stop it)
+    if (S.phase !== 'live') return;
+    var la = A.st === 'idle' ? A.mvx * nx + A.mvy * ny : 0, lb = B.st === 'idle' ? -(B.mvx * nx + B.mvy * ny) : 0;
+    var ok = function (p) { return p.st === 'idle' || p.st === 'brace' || p.st === 'rec'; };
+    if (ok(A) && ok(B) && (la > 0.4 || lb > 0.4) && S.gcd <= 0 && d < rr + 0.06) S.touch += DT; else S.touch = Math.max(0, S.touch - 3 * DT);
+    if (S.touch >= GRIP_T) startGrip(S, la > 0.4 && lb > 0.4 ? -1 : la > lb ? 0 : 1);
+  }
+  // two charges meet: the better timed and heavier one gets a small edge
+  function meet(S, A, B, nx, ny) {
+    var f = function (p) { return (0.7 + 0.5 * p.chq) * (0.75 + 0.25 * p.m) * (0.9 + 0.02 * p.ch.st.pow); };
+    var a = f(A), b = f(B), e = clamp((a - b) / (a + b) * 3.2, -1, 1);      // above 0: seat 1 wins it
+    A.hit = B.hit = true;
+    var v = 2 * e; A.vx = B.vx = nx * v; A.vy = B.vy = ny * v;
+    setSt(A, 'rec', 0.14 + 0.12 * Math.max(0, -e)); setSt(B, 'rec', 0.14 + 0.12 * Math.max(0, e));
+    if (e > 0) { upset(S, B, 0.04 + 0.17 * e, 0, 'pushdown'); B.by = { k: 'shove', t: S.t }; } else if (e < 0) { upset(S, A, 0.04 - 0.17 * e, 1, 'pushdown'); A.by = { k: 'shove', t: S.t }; }
+    if (A.hit) A.landed += e > 0.1 ? 1 : 0; B.landed += e < -0.1 ? 1 : 0;
+    S.touch = 0.05;
+    ev(S, 'meet', { w: Math.abs(e) < 0.12 ? -1 : e > 0 ? 0 : 1, e: e, x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 });
+  }
+  function clash2(S, A, B, nx, ny) {
+    var jA = A.J * staF(A), jB = B.J * staF(B);
+    A.hit = B.hit = true;
+    A.vx = -nx * jB * 0.55 / A.m; A.vy = -ny * jB * 0.55 / A.m;
+    B.vx = nx * jA * 0.55 / B.m; B.vy = ny * jA * 0.55 / B.m;
+    setSt(A, 'stag', STAG_T * 0.6); setSt(B, 'stag', STAG_T * 0.6);
+    A.by = { k: 'shove', t: S.t }; B.by = { k: 'shove', t: S.t };
+    upset(S, A, 0.12, 1, 'pushdown'); upset(S, B, 0.12, 0, 'pushdown');
+    ev(S, 'clash', { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 });
+  }
+  function hit2(S, p, o, nx, ny) {
+    var chg = p.st === 'charge', jm = chg ? 0.42 + 0.2 * p.chq : 1, fr = -(Math.cos(o.a) * nx + Math.sin(o.a) * ny), J0 = p.J, was = o.st;
+    p.J *= jm;
+    shoveHit(S, p, o, nx, ny);
+    p.J = J0;
+    if (chg && p.st === 'charge') setSt(p, 'rec', 0.18);
+    if (was === 'brace' && fr > BRACE_FRONT) { upset(S, p, chg ? 0.16 : 0.26, o.i, 'pushdown'); p.by = { k: 'shove', t: S.t }; return; }
+    var side = fr < 0.55, off = was === 'whiff' || was === 'stag';
+    o.by = { k: 'shove', t: S.t, rear: fr < -0.35 };
+    upset(S, o, (chg ? 0.13 : off ? 0.38 : side ? 0.3 : 0.21) * (0.55 + 0.45 * staF(p)) * (p.J / 7.8), p.i, o.dodged > S.t - 1.2 ? 'slapdown' : o.pulled > S.t - 1.2 ? 'pulldown' : side ? 'thrustdown' : 'pushdown');
+  }
+
+  // --- the grip: the two of them move as one, chest to chest, until someone is out, down, or has broken free
+  function startGrip(S, by) {
+    var A = S.P[0], B = S.P[1], m = A.m + B.m;
+    S.cl = { t: 0, th: Math.atan2(B.y - A.y, B.x - A.x), w: 0, vx: (A.vx * A.m + B.vx * B.m) / m, vy: (A.vy * A.m + B.vy * B.m) / m, d: Math.hypot(B.x - A.x, B.y - A.y), sw: -9, swBy: -1, swEdge: 0, swd: 0, rush: 0, mo: 0, by: by };
+    S.touch = 0;
+    for (var i = 0; i < 2; i++) { var p = S.P[i]; setSt(p, 'grip'); p.g = ''; p.gt = 0; p.drv = 0; p.dig = false; p.gk = by === i ? 1.12 : 1; p.grips++; p.cd = 0; p.hcd = 0.4; }
+    ev(S, 'grip', { i: by < 0 ? 0 : by, both: by < 0 ? 1 : 0, x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 });
+  }
+  function endGrip(S) {
+    S.cl = null; S.gcd = GRIP_CD; S.touch = 0;
+    for (var i = 0; i < 2; i++) { var p = S.P[i]; p.g = ''; p.dig = false; p.drv = 0; if (p.st === 'grip') setSt(p, 'idle'); }
+  }
+  // one wrestler's stick and buttons in a grip: Shove throws, Brace digs in, Sidestep breaks free
+  function gripIn(S, p, I, o) {
+    var ix = I.mx || 0, iy = I.my || 0, il = Math.hypot(ix, iy);
+    if (il > 1) { ix /= il; iy /= il; }
+    p.mvx = ix; p.mvy = iy; p.gt += DT;
+    if (S.phase !== 'live' || !S.cl) return;
+    if (p.g === 'blk' && p.gt >= BLOCK_T) p.g = '';
+    p.dig = !p.g && !!I.br && p.sta > 0.04;
+    if (p.g === 'brk') { if (p.gt >= BREAK_T) breakGrip(S, p, o, ix, iy); return; }
+    if (!p.g && I.shP && S.cl.t > 0.12) { p.g = 'thr'; p.gt = 0; p.gid++; p.throws++; p.dig = false; p.sta = Math.max(0, p.sta - 0.17 * p.cost); ev(S, 'thwind', { i: p.i }); }
+    else if (!p.g && I.ssP && p.hcd <= 0 && S.cl.t > 0.12) { p.g = 'brk'; p.gt = 0; p.gid++; p.dig = false; ev(S, 'tug', { i: p.i }); }
+  }
+  function breakGrip(S, p, o, ix, iy) {
+    var over = o.drv, thr = o.g === 'thr', push = p.drv;
+    endGrip(S);
+    p.a = Math.atan2(o.y - p.y, o.x - p.x);
+    p.brk = true; startHop(S, p, ix, iy, o); p.sta = Math.max(0, p.sta - 0.06 * p.cost);
+    var ux = Math.cos(p.a), uy = Math.sin(p.a);
+    o.by = { k: 'grip', t: S.t };
+    if (thr) { setSt(o, 'stag', STAG_T); upset(S, o, 0.24, p.i, 'pulldown'); }                       // slipped out of a throw
+    else if (over > 0.6) {                                                                           // they were driving at you: they fall forward
+      setSt(o, 'whiff', 0.3); o.vx = -ux * 2.2 * over; o.vy = -uy * 2.2 * over;
+      upset(S, o, 0.3 * over, p.i, 'pulldown');
+    } else setSt(o, 'rec', 0.06);
+    o.pulled = S.t; o.cd = 0;
+    ev(S, 'break', { i: p.i, over: thr || over > 0.6 ? 1 : 0 });
+  }
+  function clinch(S) {
+    var c = S.cl, A = S.P[0], B = S.P[1], nx = Math.cos(c.th), ny = Math.sin(c.th), f = [0, 0], l = [0, 0], res = [1, 1], i, p, o, rg = S.ring;
+    c.t += DT;
+    var late = clamp((c.t - 7) / 5, 0, 1);                                // a long grip wears everyone's footing down
+
+    for (i = 0; i < 2; i++) {
+      p = S.P[i]; var sg = i ? -1 : 1, fw = (p.mvx * nx + p.mvy * ny) * sg, la = -p.mvx * ny + p.mvy * nx;
+      var bk0 = Math.max(0, (c.vx * nx + c.vy * ny) * -sg);                 // going backwards, it is harder to push back
+      var str = p.grp * p.gk * (0.35 + 0.65 * staF(p)) * (0.6 + 0.4 * p.blc) * p.spdMul * rg.grip * (1 - 0.42 * Math.min(1, bk0)), hold = p.g === 'thr' ? 0.4 : p.g === 'blk' ? 0.15 : p.g === 'brk' ? 0.25 : 1;
+      f[i] = p.dig ? 0 : hold * str * (fw > 0 ? fw : fw * 0.45);
+      l[i] = hold * str * la * (p.dig ? 0.3 : 1);
+      p.drv += ((p.dig || p.g ? 0 : Math.max(0, fw)) - p.drv) * Math.min(1, DT * 7);
+      res[i] = (p.dig ? 0.34 : 1) * (S.R - Math.hypot(p.x, p.y) < HEEL && p.blc > 0.05 && c.sw <= 0 ? 0.6 + 0.4 * late : 1);
+      p.sta = Math.max(0, p.sta - (0.03 + 0.07 * Math.abs(p.dig ? 0 : fw) + (p.dig ? 0.17 : 0)) * p.cost * DT);
+    }
+    // the push along the line between them, turning round each other, and drifting sideways
+    // (whoever is winning the push gets rolling: c.mo builds up behind them, and goes when they are thrown, blocked or held)
+    var M = (A.m + B.m) * 0.5, F = f[0] * res[1] - f[1] * res[0], k = 2 + rg.k;
+    c.mo = clamp(c.mo + (F * 2.2 + c.mo * 0.35) * DT, -0.45, 0.45) * (A.dig || B.dig || A.g === 'blk' || B.g === 'blk' ? 1 - 1.2 * DT : 1);
+    F += c.mo * rg.grip * (c.mo > 0 ? res[1] * (A.g ? 0.3 : 1) : res[0] * (B.g ? 0.3 : 1));
+    var ax = nx * F * 13 / M - ny * (l[0] + l[1]) * 3 / M, ay = ny * F * 13 / M + nx * (l[0] + l[1]) * 3 / M, dk = Math.exp(-k * DT);
+    c.vx = (c.vx + ax * DT) * dk; c.vy = (c.vy + ay * DT) * dk;
+    c.w = (c.w + (l[1] - l[0]) * 8.5 * (1 - 0.7 * late) / M * DT) * Math.exp(-5 * DT);
+    var w = c.w; if (c.sw > 0) w = c.swd * 5.2;
+    c.sw -= DT; if (c.sw < -9) c.sw = -9;
+    c.th += w * DT; c.d += ((A.r + B.r) * 0.92 - c.d) * Math.min(1, DT * 8);
+    var cx = (A.x + B.x) / 2 + c.vx * DT, cy = (A.y + B.y) / 2 + c.vy * DT;
+    nx = Math.cos(c.th); ny = Math.sin(c.th);
+    A.x = cx - nx * c.d / 2; A.y = cy - ny * c.d / 2; B.x = cx + nx * c.d / 2; B.y = cy + ny * c.d / 2;
+    A.vx = c.vx + ny * w * c.d / 2; A.vy = c.vy - nx * w * c.d / 2; B.vx = c.vx - ny * w * c.d / 2; B.vy = c.vy + nx * w * c.d / 2;
+    A.a = A.aim = c.th; B.a = B.aim = c.th + Math.PI;
+    if (S.phase !== 'live') return;
+    for (i = 0; i < 2; i++) {
+      p = S.P[i]; o = S.P[1 - i];
+      var u = i ? 1 : -1, back = (c.vx * nx + c.vy * ny) * u, pd = Math.hypot(p.x, p.y) || 1e-6, pe = S.R - pd, vr = (p.vx * p.x + p.vy * p.y) / pd;
+      if (pe < HEEL && f[1 - i] * res[i] > f[i] * res[1 - i]) {
+        // heels at the edge: they hold until the balance is gone, quicker the harder you're driven
+        if (c.sw <= 0) { p.blc = Math.max(0.001, p.blc - (p.dig ? 0.34 : 0.72) * clamp((f[1 - i] - f[i] * 0.5) / rg.grip, 0.25 + 0.4 * late, 1.3) / p.poise * DT); if (back > 2.1) c.rush = 1; }
+      } else if (back > 0.25) p.blc = Math.max(0.02, p.blc - 0.09 * back / p.poise * DT);
+      else p.blc = Math.min(1, p.blc + (p.g === 'blk' ? 0 : p.dig ? 0.16 : 0.08) * DT);
+      if (c.rush > 0) c.rush -= DT * 0.4;
+      // (the heels stop them leaving the ring, unless they are being swung round or have nothing left)
+      if (pe < 0.05 && vr > 0 && c.sw <= 0 && p.blc > 0.05) {
+        var qx = p.x / pd, qy = p.y / pd, bk = pd - (S.R - 0.05);
+        A.x -= qx * bk; A.y -= qy * bk; B.x -= qx * bk; B.y -= qy * bk; c.vx -= qx * vr; c.vy -= qy * vr;
+      }
+    }
+    // throws whose wind-up has ended
+    var ta = A.g === 'thr' && A.gt >= A.thW, tb = B.g === 'thr' && B.gt >= B.thW;
+    if (ta && tb) { A.g = B.g = 'blk'; A.gt = B.gt = 0.15; upset(S, A, 0.12, 1, 'twistdown'); upset(S, B, 0.12, 0, 'twistdown'); ev(S, 'thblock', { i: 0, j: 1 }); }
+    else if (ta) throwIt(S, A, B, c); else if (tb) throwIt(S, B, A, c);
+  }
+  // their own drive is what throws them, and it works better the less balance they have left
+  function throwPow(S, p, o) {
+    return p.thP * (0.45 + 0.55 * staF(p)) * (0.14 + 0.38 * o.drv + 0.12 * (1 - o.blc) + (o.g === 'thr' ? 0.08 : o.g === 'brk' ? 0.16 : 0));
+  }
+  function throwIt(S, p, o, c) {
+    p.g = 'blk'; p.gt = 0.2;
+    if (o.dig) {                                                       // into someone dug in: it goes nowhere, and tips the thrower
+      p.gt = 0; upset(S, p, 0.3, o.i, 'twistdown'); ev(S, 'thblock', { i: p.i, j: o.i }); return;
+    }
+    var edge = S.R - Math.hypot(p.x, p.y) < HEEL + 0.25;
+    var pow = throwPow(S, p, o);
+    o.by = { k: 'grip', t: S.t };
+    // swing them the way the thrower points the stick, or else toward the nearer edge for them
+    var px = -Math.sin(c.th), py = Math.cos(c.th), la = p.mvx * px + p.mvy * py, rad = o.x * px + o.y * py, u = o.i ? 1 : -1;
+    c.swd = Math.abs(la) > 0.35 ? (la > 0 ? -u : u) : (rad >= 0 ? u : -u);
+    if (edge) c.swd = (-(p.x * px + p.y * py) >= 0 ? -u : u);          // back to the edge: turn so that you come inside
+    c.sw = SWING_T * (0.75 + pow); c.mo = 0; c.swBy = p.i; c.swEdge = edge ? 1 : 0;
+    upset(S, o, pow, p.i, edge && S.R - Math.hypot(o.x, o.y) < 1.5 ? 'reversal' : p.ch.st.wgt < o.ch.st.wgt ? 'underthrow' : 'overthrow');
+    if (o.blc > 0) { if (o.g !== 'thr') { o.g = 'blk'; o.gt = BLOCK_T - 0.22; } ev(S, 'swing', { i: p.i, j: o.i }); }
+    else { o.vx = Math.cos(c.th + u * 1.2) * 2.6; o.vy = Math.sin(c.th + u * 1.2) * 2.6; p.vx = p.vy = 0; ev(S, 'thrown', { i: p.i, j: o.i }); }
+  }
+
   // ---------- bots ----------
   // They press the same buttons a player can and see the other wrestler's moves `react` seconds late.
   // Easy has iq 0 and plays as it always has; the rest (iq above 0) also keep out of reach while you can shove and step
@@ -843,12 +1309,61 @@ body.touch.playing #touch{display:block}
   function seenSt(o, L) { return o.t >= L.react ? o.st : (o.pst || o.st); }
   // how far it is from (x, y) to the edge, going along (ux, uy)
   function rayEdge(S, x, y, ux, uy) { var b = x * ux + y * uy, c = x * x + y * y - S.R * S.R, q = b * b - c; return q > 0 ? -b + Math.sqrt(q) : 0; }
+  // Rules 2: when a bot goes at the start (true: it went too early)
+  function botGo(S, p, G, m) {
+    if (m.goT == null) { m.goT = rnd(S) < G.fs ? -0.12 - 0.3 * rnd(S) : 0; m.go = -1; }
+    return m.goT < 0 && S.pt > S.readyT + m.goT && !S.fs[p.i];
+  }
+  // Rules 2: a bot in a grip
+  function botGrip(S, p, o, L, m, I, ux, uy, pd, od) {
+    var G = L, pe = S.R - pd, oe = S.R - od;
+    m.od = (m.od == null || S.cl.t < DT * 2 ? 0 : m.od) + (o.drv - (m.od || 0)) * Math.min(1, DT / (L.react * 0.8));     // how hard they drive, noticed late
+    if (o.g === 'thr' && o.gt >= L.react && m.gs !== o.gid) {
+      m.gs = o.gid;
+      if (rnd(S) < G.dig) m.digT = S.t + (o.thW - o.gt) + 0.08;
+      else if (rnd(S) < G.brk * 0.6 && p.hcd <= 0) { I.ssP = 1; return I; }
+    }
+    if (m.digT > S.t) { I.br = 1; return I; }
+    if (S.t >= m.gn || S.cl.t < DT * 2) {
+      m.gn = S.t + Math.max(0.16, L.think * 0.8) * (0.7 + 0.6 * rnd(S));
+      var losing = p.drv > 0.4 && (S.cl.vx * ux + S.cl.vy * uy) < -0.1, odds = G.thr * (0.1 + 0.75 * Math.max(0, m.od - 0.35) + 0.6 * (1 - o.blc) + (pe < 0.9 ? 0.45 : 0) + (o.g === 'blk' ? 0.3 : 0));
+      if (L.iq) {                                                      // smarter bots wait for a throw that can finish it, or a hard drive to use
+        var est = throwPow(S, p, o) / o.poise;
+        odds = odds * (1 - 0.75 * L.iq) + G.thr * (est >= o.blc ? 0.95 : est > 0.6 * o.blc && o.blc < 0.75 ? 0.3 : 0.07) * L.iq;
+      }
+      if (o.dig) odds *= 1 - 0.95 * L.read;
+      m.ga = '';
+      if (p.sta > 0.22 && p.blc > 0.32 * L.care && S.t >= (m.thN || 0) && rnd(S) < odds) { m.ga = 'thr'; m.thN = S.t + 0.9 + 0.8 * rnd(S); }
+      else if (pe < 1.6 && losing && p.hcd <= 0 && rnd(S) < G.brk * (m.od > 0.6 ? 0.4 : 0.2)) m.ga = 'brk';
+      else if (pe < 0.8 && m.od > 0.4 && rnd(S) < G.dig * 0.35) m.digT = S.t + 0.3;
+      // go all out when it can finish, and hold a little back when it can't
+      m.dr = p.bot === 'easy' ? 0.55 + 0.35 * rnd(S) : oe < 1.3 || o.dig || o.blc < 0.35 ? 1 : 1 - G.ease * 0.3 * rnd(S);
+      if (L.jitter && rnd(S) < L.jitter * 0.8) m.dr = 0.2;
+      // walk round so that they are the one nearer the edge
+      var px = -uy, py = ux, in_ = -(p.x * px + p.y * py);
+      m.gl = pe < oe + 0.4 ? clamp(in_ * 1.4, -1, 1) * (0.25 + 0.55 * L.centre) : 0;
+    }
+    I.mx = ux * m.dr - uy * m.gl; I.my = uy * m.dr + ux * m.gl;
+    if (m.ga === 'thr') { I.shP = 1; m.ga = ''; } else if (m.ga === 'brk') { I.ssP = 1; m.ga = ''; }
+    return I;
+  }
+
   function botInput(S, p, o) {
-    var L = BOTS[p.bot], m = S.bot[p.i], I = { mx: 0, my: 0, shP: 0, br: 0, ssP: 0 }, iq = L.iq || 0;
+    var L = S.rules > 1 ? botLvl(p) : BOTS[p.bot], m = S.bot[p.i], I = { mx: 0, my: 0, shP: 0, br: 0, ssP: 0 }, iq = L.iq || 0;
     var os = seenSt(o, L), dx = o.x - p.x, dy = o.y - p.y, d = Math.hypot(dx, dy) || 1e-6, ux = dx / d, uy = dy / d;
     var gap = d - p.r - o.r;
     var pd = Math.hypot(p.x, p.y), od = Math.hypot(o.x, o.y), pe = S.R - pd, oe = S.R - od;   // distance to the edge
     var canShove = free(p) && p.cd <= 0, canHop = free(p) && p.hcd <= 0;
+    var G2 = S.rules > 1 ? L : null;
+    if (G2) {
+      if (p.st === 'grip') return S.cl ? botGrip(S, p, o, L, m, I, ux, uy, pd, od) : I;
+      if (S.chg && S.live < CHG_W) {                                 // the opening charge, or a sidestep or a brace against theirs
+        if (m.go === -1) { var gr = rnd(S); m.go = gr < G2.chg ? G2.go * (0.7 + 0.6 * rnd(S)) : 9; m.goAlt = gr >= G2.chg && rnd(S) < L.read * 0.8 ? (rnd(S) < 0.7 ? 'hop' : 'brace') : ''; m.goT = null; }
+        if (S.live >= m.go && free(p)) { m.go = 9; I.shP = 1; return I; }
+        if (os === 'charge' && m.goAlt && free(p)) { if (m.goAlt === 'hop') { m.goAlt = ''; if (canHop) I.ssP = 1; return I; } I.br = 1; return I; }
+        if (p.st === 'charge' || m.go < 9) return I;
+      }
+    }
     // teetering: push back toward the middle
     if (p.st === 'teeter') {
       var k = L.save * (m.saveR == null ? (m.saveR = 0.55 + 0.45 * iq + 0.45 * (1 - iq) * rnd(S)) : m.saveR);
@@ -915,6 +1430,17 @@ body.touch.playing #touch{display:block}
     }
     if (m.chase === o.sid && offB) { I.mx = ux; I.my = uy; return I; }
     var oBrace = os === 'brace' && (Math.cos(o.a) * -ux + Math.sin(o.a) * -uy) > BRACE_FRONT;
+    // rules 2: walk in and take a grip, more so if they are bracing or weaker in one
+    if (G2 && S.gcd <= 0 && gap < 1.9 && free(p)) {
+      if (S.t >= (m.grN || 0)) {
+        m.grN = S.t + 0.45 + 0.5 * rnd(S);
+        var pref = clamp(0.45 + 1.5 * (p.grp * p.spdMul - o.grp * o.spdMul) + (oBrace ? 0.4 : 0) + (p.sta < 0.45 ? 0.15 : 0) - (pe < 1 ? 0.2 : 0), 0.08, 1);
+        m.grab = rnd(S) < G2.grab * pref ? S.t + 1.1 : 0;
+      }
+      // they are walking in to take one: now and then step out of the way and let them fall past
+      if (gap < 0.25 && canHop && o.st === 'idle' && o.mvx * -ux + o.mvy * -uy > 0.6 && S.t >= (m.slN || 0)) { m.slN = S.t + 0.5; if (rnd(S) < L.read * 0.22) { I.ssP = 1; return I; } }
+      if (m.grab > S.t && !oWind && p.sta > 0.15) { I.mx = ux; I.my = uy; return I; }
+    }
     // the move plan is refreshed every `think` seconds
     if (S.t >= m.next) {
       m.next = S.t + L.think * (0.7 + 0.6 * rnd(S));
@@ -981,7 +1507,7 @@ body.touch.playing #touch{display:block}
     return I;
   }
 
-  var api = { DT: DT, RINGS: RINGS, CHARS: CHARS, BOTS: BOTS, newMatch: newMatch, step: step, staF: staF,
+  var api = { DT: DT, RINGS: RINGS, CHARS: CHARS, BOTS: BOTS, newMatch: newMatch, step: step, staF: staF, TECHS: TECHS, BOT2: BOT2, FORM: FORM, HEEL: HEEL, CHG_W: CHG_W, GRIP_T: GRIP_T,
     WIND_T: WIND_T, BURST_T: BURST_T, HOP_T: HOP_T, BAND: BAND, SHRINK_AT: SHRINK_AT, RMIN: RMIN, READY_T: READY_T, POINT_T: POINT_T, SHOVE_CD: SHOVE_CD };
   root.ROCore = api;
 })(window);
@@ -1027,6 +1553,24 @@ if (save.first !== 2 && save.first !== 3) save.first = 3;
 save.ring = clamp(save.ring | 0, 0, RINGS.length - 1); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
 LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; });
 function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+// The tournament, the techniques won by and which tips have been seen live under their own key, so the match record above
+// keeps its format. t: wins by technique id; coach: times each tip was shown (9: learned); rank: 0 to 7; tour: the
+// tournament under way ({ day: bouts done, res: a letter for each, w or l, opp: the 15 wrestlers, ch: yours })
+var CAR_KEY = 'ringout:career';
+var RANKS = ['Newcomer', 'Trainee', 'Contender', 'Challenger', 'Headliner', 'Ring Star', 'Champion', 'Legend'], DAYS = 15;
+var car = { v: 1, t: {}, coach: {}, rank: 0, best: 0, cups: 0, clean: 0, tours: 0, tour: null };
+try {
+  var rawC = JSON.parse(localStorage.getItem(CAR_KEY) || 'null');
+  if (rawC && rawC.v === 1) {
+    ['rank', 'best', 'cups', 'clean', 'tours'].forEach(function (k) { car[k] = Math.max(0, rawC[k] | 0); });
+    ['t', 'coach'].forEach(function (k) { if (rawC[k] && typeof rawC[k] === 'object') for (var q in rawC[k]) car[k][q] = Math.max(0, rawC[k][q] | 0); });
+    var rt = rawC.tour;
+    if (rt && typeof rt.res === 'string' && /^[wl]{0,14}$/.test(rt.res) && Array.isArray(rt.opp) && rt.opp.length === DAYS) car.tour = { res: rt.res, opp: rt.opp.map(function (o) { return clamp(o | 0, 0, CH.length - 1); }), ch: clamp(rt.ch | 0, 0, CH.length - 1) };
+  }
+} catch (e) {}
+car.rank = Math.min(car.rank, RANKS.length - 1); car.best = clamp(car.best, car.rank, RANKS.length - 1);
+function storeC() { try { localStorage.setItem(CAR_KEY, JSON.stringify(car)); } catch (e) {} }
+var TECH = {}; R.TECHS.forEach(function (t) { TECH[t.id] = t; });
 var muted = false; try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
 function stat(fn, k, v) { if (!TEST && window.BackRoomStats) try { BackRoomStats[fn](k, v); } catch (e) {} }
 
@@ -1102,6 +1646,10 @@ var SFX = {
   cheer: function (big) { var v = big ? 0.34 : 0.2, d = big ? 2.2 : 1.3; noise(d, v, 'bandpass', 1100, 850, 0.5, 0, 0.16); noise(d * 0.8, v * 0.55, 'bandpass', 2500, 2000, 0.6, 0.05, 0.2); },
   splash: function () { noise(0.7, 0.4, 'lowpass', 2600, 400, 0.6, 0, 0.01); noise(0.4, 0.18, 'highpass', 4000, 2500, 0.7, 0.05, 0.02); tone(120, 50, 0.3, 'sine', 0.4); },
   fall: function () { tone(140, 52, 0.3, 'sine', 0.6); noise(0.2, 0.26, 'lowpass', 700, 160, 0.8, 0.03); },
+  grab: function () { noise(0.1, 0.24, 'bandpass', 700, 420, 0.9); tone(130, 90, 0.14, 'triangle', 0.22); },
+  heave: function () { noise(0.32, 0.16, 'bandpass', 320, 900, 1.4, 0, 0.08); tone(120, 210, 0.28, 'triangle', 0.14); },
+  flop: function () { tone(80, 32, 0.4, 'sine', 0.9); noise(0.22, 0.4, 'lowpass', 800, 140, 0.8); noise(0.1, 0.2, 'bandpass', 1600, 800, 1, 0.01); },
+  whistle: function () { tone(1500, 1500, 0.12, 'square', 0.05); tone(1500, 1180, 0.3, 'square', 0.05, 0.16); },
   tick: function () { tone(880, 880, 0.07, 'square', 0.05); },
   go: function () { tone(1320, 1320, 0.12, 'square', 0.07); tone(1760, 1760, 0.26, 'square', 0.07, 0.12); },
   rumble: function () { noise(1.2, 0.22, 'lowpass', 220, 90, 0.7, 0, 0.2); },
@@ -1137,6 +1685,7 @@ function layout() {
   }
   var Rv = 4.4 + MARGIN, aw = V.W - left - right, ah = V.H - top - bot;
   V.s = Math.min(aw / (2 * Rv), ah / (2 * Rv * TILT + 0.6));
+  V.bot = bot; V.aw = aw;
   V.cx = left + aw / 2; V.cy = top + ah / 2 + 0.22 * V.s;          // a little low: heads stand up above the far edge
   BG.key = '';
 }
@@ -1330,13 +1879,19 @@ var POSE = {
   stag:  [104, 1.2, -0.12, 0.96],
   stun:  [100, 1.15, -0.1, 0.96],
   whiff: [22, 1.42, 0.3, 1.02],
+  charge: [24, 1.4, 0.3, 0.98],
+  grip:  [34, 1.3, 0.16, 0.95],
+  gthr:  [58, 1.42, -0.16, 1.03],
+  gdig:  [36, 1.24, 0.2, 0.8],
+  gblk:  [80, 1.2, -0.1, 0.96],
+  down:  [118, 1.4, 0, 0.92],
   teeter: [90, 1.25, 0, 1],
   fall:  [150, 1.2, 0, 1]
 };
 function animUpdate(dt) {
   var S = G.S;
   for (var i = 0; i < 2; i++) {
-    var p = S.P[i], an = AN[i], P = POSE[p.st] || POSE.idle, k = Math.min(1, dt * (p.st === 'burst' || p.st === 'wind' ? 22 : 12));
+    var p = S.P[i], an = AN[i], P = POSE[p.st === 'grip' ? (p.dig ? 'gdig' : p.g === 'thr' || p.g === 'brk' ? 'gthr' : p.g ? 'gblk' : 'grip') : p.st] || POSE.idle, k = Math.min(1, dt * (p.st === 'burst' || p.st === 'wind' ? 22 : 12));
     var ang = P[0] * Math.PI / 180, rch = P[1];
     if (p.st === 'teeter') ang = (90 + Math.sin(G.T * 17 + i) * 70) * Math.PI / 180;
     if (p.st === 'fall') ang = (130 + Math.sin(G.T * 22) * 30) * Math.PI / 180;
@@ -1348,13 +1903,14 @@ function animUpdate(dt) {
     var ln = P[2], lx = Math.cos(fa) * ln, ly = Math.sin(fa) * ln;
     if (p.st === 'teeter') { var d = Math.hypot(p.x, p.y) || 1; var w = Math.sin(G.T * 11 + i) * 0.12 + 0.1 + p.bal * 0.15; lx = p.x / d * w; ly = p.y / d * w; }
     if (p.st === 'hop') { var hv = Math.hypot(p.vx, p.vy) || 1; lx = p.vx / hv * 0.12; ly = p.vy / hv * 0.12; }
+    if (p.blc < 0.45 && p.st !== 'down' && p.st !== 'teeter' && !p.out) { var wb = (0.45 - p.blc) * 0.3 * Math.sin(G.T * 9 + i * 2); lx += -Math.sin(fa) * wb; ly += Math.cos(fa) * wb; }   // little balance left: they sway
     an.lean[0] += (lx - an.lean[0]) * k; an.lean[1] += (ly - an.lean[1]) * k;
     an.sq += (P[3] - an.sq) * k;
     var spd = Math.hypot(p.vx, p.vy); an.ph += spd * dt * 5.5;
     an.blink -= dt; if (an.blink < 0) { an.bl = 0.12; an.blink = 1.8 + Math.random() * 3; }
     if (an.bl > 0) an.bl -= dt;
     // dust from feet when moving fast, sweat when tired
-    if (spd > 3 && Math.random() < dt * 30 && p.st !== 'fall') fx('dust', p.x - p.vx * 0.05, p.y - p.vy * 0.05, 1);
+    if ((spd > 3 || (p.st === 'grip' && p.blc < 0.5 && spd > 0.4)) && Math.random() < dt * 30 && p.st !== 'fall') fx('dust', p.x - p.vx * 0.05, p.y - p.vy * 0.05, 1);
     if (p.sta < 0.3 && Math.random() < dt * 3 && !p.out) fx('sweat', p.x, p.y, 1, { h: p.r * 2.2 });
     if (p.st === 'teeter' && (an.wob -= dt) < 0) { an.wob = 0.32; sfx('wobble'); }
   }
@@ -1558,9 +2114,20 @@ function render(dt) {
   ell(g, X(0), Y(0), Rn * s, Rn * s * TILT); g.stroke(); g.shadowBlur = 0;
   if (pulse) { g.strokeStyle = 'rgba(255,90,60,' + (0.35 + 0.4 * pulse).toFixed(3) + ')'; g.lineWidth = 2; ell(g, X(0), Y(0), (Rn - 0.12) * s, (Rn - 0.12) * s * TILT); g.stroke(); }
   // teeter band: a soft warning just inside the edge, brighter while someone is teetering
-  var tee = S.P[0].st === 'teeter' || S.P[1].st === 'teeter';
+  var tee = S.P[0].st === 'teeter' || S.P[1].st === 'teeter' || heels(S.P[0]) || heels(S.P[1]);
   g.strokeStyle = tee ? 'rgba(255,80,60,.32)' : 'rgba(255,255,255,.07)'; g.lineWidth = R.BAND * s * 0.9;
   ell(g, X(0), Y(0), (Rn - R.BAND * 0.5) * s, (Rn - R.BAND * 0.5) * s * TILT); g.stroke();
+  if (S.rules > 1) {
+    // the two start lines, and the ring that closes on the start
+    g.strokeStyle = ri === 2 ? 'rgba(200,250,255,.5)' : 'rgba(255,255,255,.62)'; g.lineWidth = Math.max(3, 0.13 * s); g.lineCap = 'butt';
+    for (var sl = -1; sl <= 1; sl += 2) { g.beginPath(); g.moveTo(X(sl * 0.42), Y(-0.55)); g.lineTo(X(sl * 0.42), Y(0.55)); g.stroke(); }
+    if (S.phase === 'ready' && S.chg && !G.demo && S.pt > S.hold) {
+      var left = Math.max(0, S.readyT - S.pt), cu = Math.min(1, left / 1.3), cr = (0.5 + 2.1 * cu) * s;
+      g.strokeStyle = 'rgba(20,12,24,.55)'; g.lineWidth = Math.max(6, 0.2 * s); ell(g, X(0), Y(0), cr, cr * TILT); g.stroke();
+      g.strokeStyle = left < 0.25 ? '#6ef0a0' : '#ffc15e'; g.lineWidth = Math.max(3, 0.1 * s); ell(g, X(0), Y(0), cr, cr * TILT); g.stroke();
+      g.strokeStyle = 'rgba(110,240,160,.8)'; g.lineWidth = Math.max(2, 0.06 * s); ell(g, X(0), Y(0), 0.5 * s, 0.5 * s * TILT); g.stroke();
+    }
+  }
   // shove tells: a wedge on the floor in front of anyone winding up
   for (var i = 0; i < 2; i++) {
     var p = S.P[i];
@@ -1582,7 +2149,14 @@ function render(dt) {
   for (var k = 0; k < 2; k++) {
     var j = ord[k], pj = S.P[j], sxp = X(pj.x), syp = Y(pj.y), alpha = 1;
     if (ri === 1 && pj.out) { var dd = Math.hypot(pj.x, pj.y) - (rg.R + 0.75); if (dd > 0) { alpha = Math.max(0.15, 1 - dd * 1.6); syp += Math.min(0.8, dd) * s * 0.6; } }
-    drawWrestler(g, pj, j, sxp, syp, s, AN[j], { belt: seatCol(j), alpha: alpha });
+    if (pj.st === 'down') {                         // on the floor: the same drawing, tipped over onto its side
+      var ku = Math.min(1, pj.t / 0.24), side = Math.abs(pj.vx) > 0.05 ? (pj.vx > 0 ? 1 : -1) : (AN[j].side || (pj.x > 0 ? 1 : -1)); if (pj.t < 0.1) AN[j].side = side; else side = AN[j].side || side;
+      g.fillStyle = 'rgba(0,0,0,.28)'; ell(g, sxp + side * pj.r * s * 0.7 * ku, syp, pj.r * s * (1.05 + 0.35 * ku), pj.r * s * 0.66); g.fill();
+      g.save(); g.translate(sxp, syp - pj.r * s * 0.12 * ku); g.rotate(side * 1.35 * (ku < 1 ? ku * ku : 1)); g.translate(-sxp, -syp);
+      drawWrestler(g, pj, j, sxp, syp, s, AN[j], { belt: seatCol(j), alpha: alpha, noShadow: true });
+      g.restore();
+      if (pj.t < 0.05 && !G.frozen) fx('star', pj.x, pj.y, 1, { h: pj.r * 1.6 });
+    } else drawWrestler(g, pj, j, sxp, syp, s, AN[j], { belt: seatCol(j), alpha: alpha });
     // stars over a wobbling wrestler
     if ((pj.st === 'stag' || pj.st === 'whiff') && pj.t < 0.05 && !G.frozen) fx('star', pj.x, pj.y, 1, { h: pj.r * 2.5 });
   }
@@ -1591,14 +2165,21 @@ function render(dt) {
   for (var m = 0; m < 2; m++) {
     var P2 = S.P[m]; if (P2.out) continue;
     var tx = X(P2.x), ty = Y(P2.y) - P2.r * s * 2.45 - 6;
-    if (P2.st === 'wind') {                         // the tell: a "!" pops up over anyone winding up a shove
-      var u2 = Math.min(1, P2.t / 0.08), fz = Math.max(18, 0.6 * s) * (0.6 + 0.4 * u2);
+    if (P2.st === 'wind' || P2.g === 'thr') {       // the tell: a "!" pops up over anyone winding up a shove or a throw
+      var u2 = Math.min(1, (P2.g === 'thr' ? P2.gt : P2.t) / 0.08), fz = Math.max(18, 0.6 * s) * (0.6 + 0.4 * u2);
       g.font = '400 ' + fz.toFixed(1) + "px 'Lilita One','Arial Black',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'bottom';
-      g.lineWidth = Math.max(3, fz * 0.18); g.strokeStyle = 'rgba(20,12,24,.9)'; g.strokeText('!', tx, ty - 10); g.fillStyle = '#ffd24a'; g.fillText('!', tx, ty - 10);
+      var ey = ty - (P2.g ? 24 : 10); g.lineWidth = Math.max(3, fz * 0.18); g.strokeStyle = 'rgba(20,12,24,.9)'; g.strokeText('!', tx, ey); g.fillStyle = '#ffd24a'; g.fillText('!', tx, ey);
     }
-    if (!G.demo) {
+    if (!G.demo && P2.st !== 'down') {
       g.fillStyle = seatCol(m); g.beginPath(); g.moveTo(tx - 7, ty - 9); g.lineTo(tx + 7, ty - 9); g.lineTo(tx, ty); g.closePath(); g.fill();
       g.strokeStyle = 'rgba(20,12,24,.7)'; g.lineWidth = 1.5; g.stroke();
+    }
+    // balance over the head once some of it has gone (it's in the score bug all the time)
+    if (S.rules > 1 && P2.st !== 'teeter' && P2.st !== 'down' && S.phase === 'live' && (P2.blc < 0.7 || P2.st === 'grip') && !G.demo) {
+      var ww = Math.max(40, 1.15 * s), hx0 = tx - ww / 2, hy0 = ty - 20, hl = heels(P2) && P2.blc < 0.95;
+      g.fillStyle = 'rgba(14,10,24,.8)'; g.fillRect(hx0 - 2, hy0 - 2, ww + 4, 10);
+      g.fillStyle = P2.blc > 0.5 ? '#e9f4ff' : P2.blc > 0.25 ? '#ffd24a' : '#ff6f5a'; g.fillRect(hx0, hy0, ww * clamp(P2.blc, 0, 1), 6);
+      if (hl && human(m)) { g.font = '900 ' + Math.max(12, 0.32 * s).toFixed(0) + 'px Nunito,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.lineWidth = 3; g.strokeStyle = 'rgba(14,10,24,.85)'; g.strokeText(TX('HOLD ON!'), tx, hy0 - 4); g.fillStyle = '#fff'; g.fillText(TX('HOLD ON!'), tx, hy0 - 4); }
     }
     if (P2.st === 'teeter') {
       var bw = Math.max(46, 1.4 * s), bh = 9, bxx = tx - bw / 2, byy = ty - 26;
@@ -1617,6 +2198,7 @@ function render(dt) {
   }
   drawPops();
 }
+function heels(p) { return p.st === 'grip' && G.S.R - Math.hypot(p.x, p.y) < R.HEEL; }
 
 // ---------------------------------------------------------------- the score bug
 var HC = {};
@@ -1631,19 +2213,104 @@ function pips(id, n, of) {
 function hud() {
   var S = G.S; if (!S || G.demo) return;
   pips('pipA', S.score[0], S.first); pips('pipB', S.score[1], S.first);
-  setT('boutN', TX('Bout {n}', { n: S.bout }));
+  var tr = G.cfg.tour;
+  setT('boutN', tr ? TX('Day {n}', { n: tr.day }) : TX('Bout {n}', { n: S.bout }));
   var closing = S.live > R.SHRINK_AT && S.phase === 'live';
   setT('sub', closing ? TX('Closing in') : G.cfg.mode === 'bot' ? (V.W < 400 ? TX(LVN[G.cfg.lvl]) : TX('Bot: {l}', { l: TX(LVN[G.cfg.lvl]) })) : TX('First to {n}', { n: S.first }));
   setC('sub', 'warn', closing);
   for (var i = 0; i < 2; i++) {
     var p = S.P[i], id = i ? 'stB' : 'stA';
     setW(id, Math.round(p.sta * 100) + '%'); setC(id, 'mid', p.sta <= 0.5 && p.sta > 0.25); setC(id, 'low', p.sta <= 0.25);
+    if (S.rules > 1) { var ib = i ? 'blB' : 'blA'; setW(ib, Math.round(clamp(p.blc, 0, 1) * 100) + '%'); setC(ib, 'mid', p.blc <= 0.5 && p.blc > 0.25); setC(ib, 'low', p.blc <= 0.25); }
   }
   if (touchPlay()) {
     var P = S.P[G.me || 0];
-    setC('tShove', 'cd', P.cd > 0 || !(P.st === 'idle' || P.st === 'brace'));
-    setC('tStep', 'cd', P.hcd > 0 || !(P.st === 'idle' || P.st === 'brace'));
+    var gr = P.st === 'grip', lbl = gr ? ['THROW', 'DIG IN', 'BREAK'] : ['SHOVE', 'BRACE', 'STEP'];
+    setC('tShove', 'cd', gr ? !!P.g : S.phase !== 'ready' && (P.cd > 0 || !(P.st === 'idle' || P.st === 'brace')));
+    setC('tStep', 'cd', gr ? !!P.g || P.hcd > 0 : P.hcd > 0 || !(P.st === 'idle' || P.st === 'brace'));
+    setT('tShove', TX(lbl[0])); setT('tBrace', TX(lbl[1])); setT('tStep', TX(lbl[2]));
   }
+  setT('lbBa', TX('BAL')); setT('lbBb', TX('BAL')); setT('lbSa', TX('STA')); setT('lbSb', TX('STA'));
+  gripPanels();
+}
+// ---- what the three buttons do in a grip: a small panel naming your keys (on touch, the buttons change their words)
+var GACT = [['shove', 'Throw', 'beats a hard push', 'tShove'], ['brace', 'Dig in (hold)', 'stops a throw', 'tBrace'], ['step', 'Break free', 'let go and hop clear', 'tStep']], PADK = { shove: 'A', brace: 'X', step: 'B' };
+var LASTIN = { seat: 0, pad: [false, false] };
+function keyName(seat, act) {
+  if (LASTIN.pad[seat]) return PADK[act];
+  if (touchPlay()) { var gp = G.S && G.S.P[G.me || 0].st === 'grip'; return TX(act === 'shove' ? (gp ? 'THROW' : 'SHOVE') : act === 'brace' ? (gp ? 'DIG IN' : 'BRACE') : gp ? 'BREAK' : 'STEP'); }
+  return KB.label('p' + (seat + 1) + act, ' / ', ' ', 1);
+}
+// the button worth pressing now, pointed out while you are new to it (and always on Easy and Normal)
+function gripHint(p, o) {
+  if (p.g) return -1;
+  if (o.g === 'thr') return 1;
+  if (o.drv > 0.7 && p.sta > 0.2 && G.S.cl && G.S.cl.t > 0.5) return 0;
+  return -1;
+}
+function gripPanels() {
+  var S = G.S, two = G.cfg.mode === '2p', show = G.mode === 'play' && S.phase === 'live' && S.rules > 1;
+  for (var i = 0; i < 2; i++) {
+    var el = $('grip' + (i + 1)), seat = two ? i : G.me || 0, p = S.P[seat], on = show && p.st === 'grip' && (two || i === 0);
+    if (HC['gp' + i] !== on) { HC['gp' + i] = on; el.hidden = !on; }
+    if (i === 0 || two) {
+      var hint = on && G.cfg.mode === 'bot' && (G.cfg.lvl === 'easy' || G.cfg.lvl === 'normal') ? gripHint(p, S.P[1 - seat]) : -1;
+      for (var a = 0; a < 3; a++) { if (el.children[a]) { var hk = 'gh' + i + a, h = a === hint; if (HC[hk] !== h) { HC[hk] = h; el.children[a].classList.toggle('hot', h); if (touchPlay()) $(GACT[a][3]).classList.toggle('hot', h); } } }
+    }
+    if (!on) continue;
+    var ks = two ? i : LASTIN.seat, key = [two, ks, LASTIN.pad[ks], KB.label('p' + (ks + 1) + 'shove', '', '', 1), LANGK()].join();
+    if (HC['gk' + i] === key) continue; HC['gk' + i] = key;
+    el.className = 'gp' + (two ? ' g' + (i + 1) : '');
+    el.innerHTML = GACT.map(function (q) { return '<span><kbd>' + esc(keyName(ks, q[0])) + '</kbd><b style="font-weight:400">' + esc(TX(q[1])) + '<small>' + esc(TX(q[2])) + '</small></b></span>'; }).join('');
+    for (var c = 0; c < 3; c++) HC['gh' + i + c] = null;
+  }
+}
+
+// ---- the coach: one line at a time, naming the key for what is happening right now. Each tip goes away for good once you
+// have done it, or after it has come up a few times. Against the bot only. The first time a tip needs a quick answer, the
+// match slows down for a moment so there is time to read it.
+var TIPS = [
+  { id: 'dig', slow: 1, act: 'brace', t: 'They are about to throw you! Hold {k} to dig in', on: function (p, o) { return p.st === 'grip' && o.g === 'thr'; } },
+  { id: 'wind', slow: 1, act: 'brace', t: 'They are winding up! Hold {k} to stop the shove', on: function (p, o, g) { return o.st === 'wind' && g < 1.3 && p.st !== 'wind' && p.st !== 'burst'; } },
+  { id: 'step', slow: 1, act: 'step', need: 'wind', t: 'Another shove! Press {k} to step aside and let them fall past', on: function (p, o, g) { return o.st === 'wind' && g < 1.3 && (p.st === 'idle' || p.st === 'brace'); } },
+  { id: 'thr', slow: 1, act: 'shove', t: 'They are pushing hard: press {k} to throw them with it', on: function (p, o) { return p.st === 'grip' && !p.g && o.drv > 0.75 && p.sta > 0.2 && G.S.cl && G.S.cl.t > 0.6; } },
+  { id: 'low', t: 'Your balance is nearly gone. Back off a moment, or the next hit puts you down', on: function (p) { return p.blc < 0.34 && (p.st === 'idle' || p.st === 'brace'); } },
+  { id: 'brc', t: 'They are braced: walk into them and keep pushing to take a grip', on: function (p, o, g) { return o.st === 'brace' && o.t > 0.25 && g < 1.4 && p.st === 'idle'; } },
+  { id: 'grip', t: 'A grip! Now push at them to drive them out', on: function (p) { return p.st === 'grip'; } },
+  { id: 'shove', act: 'shove', t: 'In reach: press {k} to shove', on: function (p, o, g) { return g < 0.7 && p.st === 'idle' && p.cd <= 0 && o.st !== 'brace' && o.st !== 'wind'; } },
+  { id: 'lean', t: 'Keep walking into them to take a grip', on: function (p, o, g) { return g < 0.5 && p.st === 'idle' && G.S.live > 4; } },
+  { id: 'sta', t: 'Out of breath: walk without pressing anything to get it back', on: function (p) { return p.sta < 0.22 && p.st === 'idle'; } },
+  { id: 'go', act: 'shove', t: 'Wait for the ring to close on the green one, then press {k} to charge', on: function () { return G.S.phase === 'ready' && G.S.chg; } }
+];
+var LEARN = { bounce: ['wind', 1], hit: ['shove', 0], charge: ['go', 0], thblock: ['dig', 1], thrown: ['thr', 0], swing: ['thr', 0], grip: ['lean', -1], dodge: ['step', 0] };
+var CO = { id: '', t: 0, slow: 0 };
+function learned(id) { if ((car.coach[id] | 0) < 9) { car.coach[id] = 9; storeC(); } if (CO.id === id) CO.t = Math.max(CO.t, 1.1); }
+function coachEv(e) {                    // seat 1 did it (or, for 1, had it done to them and held)
+  if (!G.cfg || G.cfg.mode !== 'bot') return;
+  var q = LEARN[e.k]; if (!q) return;
+  if (q[1] === -1 || (q[1] ? e.j : e.i) === 0) learned(q[0]);
+}
+function coachStep(dt) {
+  var S = G.S, el = $('coach'), want = null, i;
+  var on = G.mode === 'play' && !G.demo && G.cfg && G.cfg.mode === 'bot' && S && S.rules > 1 && (S.phase === 'live' || S.phase === 'ready') && G.intro <= 0;
+  CO.t += dt; CO.slow = Math.max(0, CO.slow - dt);
+  if (on) {
+    var p = S.P[0], o = S.P[1], gap = Math.hypot(p.x - o.x, p.y - o.y) - p.r - o.r;
+    for (i = 0; i < TIPS.length && !want; i++) {
+      var T = TIPS[i], n = car.coach[T.id] | 0;
+      if (S.phase === 'ready' && T.id !== 'go') continue;
+      if ((n < 3 || CO.id === T.id) && (!T.need || (car.coach[T.need] | 0) >= 1) && T.on(p, o, gap)) want = T;
+    }
+  }
+  if (!on && CO.id) { CO.id = ''; el.hidden = true; CO.slow = 0; return; }
+  // a tip stays up long enough to read, unless something more pressing comes up
+  if (CO.id && (!want || want.id !== CO.id)) { if (CO.t > 1.5 || (want && want.slow)) { CO.id = ''; el.hidden = true; CO.slow = 0; } else return; }
+  if (!want || want.id === CO.id) return;
+  car.coach[want.id] = (car.coach[want.id] | 0) + 1; storeC();
+  if (want.slow && car.coach[want.id] <= 2) CO.slow = 1.5;
+  CO.id = want.id; CO.t = 0;
+  el.innerHTML = esc(TX(want.t, { k: '\u0001' })).replace('\u0001', '<kbd>' + esc(want.act ? keyName(LASTIN.seat, want.act) : '') + '</kbd>');
+  el.style.bottom = (touchPlay() && V.por ? V.bot + 2 : S.P[0].st === 'grip' && !touchPlay() ? 82 : 14) + 'px'; el.style.left = V.cx + 'px'; el.style.maxWidth = Math.min(660, V.aw - (V.W < 900 ? 8 : 40)) + 'px'; el.hidden = false;
 }
 function flash(i) { var el = $(i ? 'tmB' : 'tmA'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 function banner(html, ms) {
@@ -1662,6 +2329,7 @@ function onEvents(evs) {
   var S = G.S;
   for (var k = 0; k < evs.length; k++) {
     var e = evs[k], P = e.i != null ? S.P[e.i] : null, col = e.i != null ? seatCol(e.i) : '#fff';
+    if (!G.demo) coachEv(e);
     switch (e.k) {
       case 'ready':
         if (!G.demo && G.mode === 'play' && e.bout > 1) banner('<div class="t">' + esc(TX('Bout {n}', { n: e.bout })) + '</div>' + (S.score[0] === S.first - 1 && S.score[1] === S.first - 1 ? '<div class="s">' + esc(TX('Deciding bout')) + '</div>' : ''), 1300);
@@ -1684,6 +2352,20 @@ function onEvents(evs) {
       case 'teeter': sfx('wobble'); AN[e.i].wob = 0.3; if (human(e.i) && touchPlay() && !G.hintTee) { G.hintTee = 1; toast(TX('Push the stick toward the middle!'), 1600); } break;
       case 'save': sfx('phew'); pop(TX('SAVED!'), P.x, P.y, '#6ef0a0', 0.85, 1.1); fx('dust', P.x, P.y, 8); break;
       case 'fall': sfx('fall'); if (e.hard) shake(0.3); break;
+      // the opening charge
+      case 'false': sfx('whistle'); P.vx = Math.cos(P.a) * 1.5; if (!G.demo) banner('<div class="t">' + esc(TX('FALSE START')) + '</div><div class="s">' + esc(TX('Too early. Go when the ring closes')) + '</div>', 1500); break;
+      case 'early': if (!G.demo && human(e.i)) toast(TX('Too early again: no charge this time'), 1800); break;
+      case 'charge': sfx('whoosh', 1.3); fx('dust', P.x, P.y, 8); if (e.q > 0.72 && human(e.i)) pop(TX('GREAT START!'), P.x, P.y, col, 0.75, 0.9); break;
+      case 'meet': sfx('clash'); shake(0.55); fx('ring', e.x, e.y, 1, { s: 1.5 }); fx('puff', e.x, e.y, 10); fx('spark', e.x, e.y, 8, { h: 0.8 }); pop(TX(e.w < 0 ? 'EVEN CHARGE!' : 'CHARGE WON!'), e.x, e.y, e.w < 0 ? '#ffc15e' : seatCol(e.w), 0.85, 0.9); break;
+      // the grip
+      case 'grip': sfx('grab'); fx('puff', e.x, e.y, 4); pop(TX('GRIP!'), e.x, e.y, '#ffc15e', 0.7, 0.7); break;
+      case 'thwind': sfx('heave'); break;
+      case 'tug': sfx('skid'); break;
+      case 'thblock': sfx('stomp'); fx('dust', P.x, P.y, 6); pop(TX('BLOCKED!'), S.P[e.j].x, S.P[e.j].y, seatCol(e.j), 0.85, 0.9); break;
+      case 'swing': sfx('thud', 4); shake(0.2); fx('dust', S.P[e.j].x, S.P[e.j].y, 10); break;
+      case 'thrown': sfx('whoosh', 1.4); break;
+      case 'break': sfx('hop'); fx('dust', P.x, P.y, 6); pop(TX('BROKE FREE!'), P.x, P.y, col, 0.75, 0.9); break;
+      case 'down': sfx('flop'); shake(0.6); fx('puff', P.x, P.y, 12); fx('ring', P.x, P.y, 1, { s: 1.4 }); break;
       case 'point': onPoint(e); break;
       case 'shrink': sfx('rumble'); if (!G.demo) toast(TX('The ring is closing in!'), 1800); break;
       case 'over': onOver(e); break;
@@ -1692,13 +2374,19 @@ function onEvents(evs) {
 }
 function onPoint(e) {
   var S = G.S, L = S.P[e.i], W = S.P[e.w], ri = G.cfg ? G.cfg.ring : save.ring;
-  if (ri === 1) { sfx('splash'); fx('splash', L.x + L.vx * 0.3, L.y + L.vy * 0.3, 18); }
+  if (e.how === 'down') { /* on the floor, inside the ring: its own dust and thud */ }
+  else if (ri === 1) { sfx('splash'); fx('splash', L.x + L.vx * 0.3, L.y + L.vy * 0.3, 18); }
   else { fx('dust', L.x, L.y, 14); fx('puff', L.x, L.y, 8); }
   shake(0.6);
   if (G.demo) return;
   sfx('cheer', true); flash(e.w);
-  var big = S.score[e.w] >= S.first;
-  pop(e.how === 'time' ? TX('TIME!') : TX('RINGOUT!'), 0, -0.6, seatCol(e.w), 1.5, 1.6, (G.cfg.mode === 'bot' ? (e.w ? TX('Bot') : TX('You')) : G.cfg.mode === 'online' ? G.cfg.names[e.w] : 'P' + (e.w + 1)) + ' · ' + W.ch.n);
+  var big = S.score[e.w] >= S.first, T = TECH[e.tech], fresh = false;
+  if (T) {
+    G.ends.push({ w: e.w, id: T.id });
+    if (human(e.w) && G.cfg.mode !== '2p') { fresh = !car.t[T.id]; car.t[T.id] = (car.t[T.id] | 0) + 1; G.ends[G.ends.length - 1].fresh = fresh; storeC(); }
+  }
+  pop(e.how === 'time' ? TX('TIME!') : T ? TX(T.n).toUpperCase() + '!' : TX('RINGOUT!'), 0, -0.6, seatCol(e.w), T ? 1.3 : 1.5, T ? 2.1 : 1.6, (T ? T.jp + ' · ' : '') + (G.cfg.mode === 'bot' ? (e.w ? TX('Bot') : TX('You')) : G.cfg.mode === 'online' ? G.cfg.names[e.w] : 'P' + (e.w + 1)) + ' · ' + W.ch.n);
+  if (fresh) setTimeout(function () { if (G.S === S) toast(TX('New technique: {t} ({n} of {m})', { t: TX(T.n), n: techCount(), m: R.TECHS.length }), 2200); }, 500);
   if (big) fx('conf', W.x, W.y, 50);
   if (G.cfg.mode === 'bot' && e.w === 0) G.boutsWon = (G.boutsWon || 0) + 1;
 }
@@ -1706,6 +2394,7 @@ function onOver(e) {
   var S = G.S, cfg = G.cfg; G.overT = 0;
   if (G.demo || !cfg) return;
   G.res = null;
+  if (cfg.tour) { tourBout(e.w === 0); return; }
   if (cfg.mode === 'bot') {
     var won = e.w === 0, r = save.rec[cfg.lvl], first = won && r[0] === 0;
     r[won ? 0 : 1]++;
@@ -1735,7 +2424,7 @@ function press(s, act) {
 addEventListener('keydown', function (e) {
   if (KB.busy()) return;
   var code = e.code, game = false;
-  for (var s = 0; s < 2; s++) for (var a = 0; a < ACTS.length; a++) if (KB.is('p' + (s + 1) + ACTS[a], code)) { game = true; if (!e.repeat) press(s, ACTS[a]); }
+  for (var s = 0; s < 2; s++) for (var a = 0; a < ACTS.length; a++) if (KB.is('p' + (s + 1) + ACTS[a], code)) { game = true; if (!e.repeat) { LASTIN.pad[s] = false; if (!G.cfg || G.cfg.mode !== '2p') { LASTIN.seat = s; LASTIN.pad[0] = false; } press(s, ACTS[a]); } }
   if (game) {
     keys[code] = true;
     if (G.mode === 'play' || G.mode === 'sel') e.preventDefault();
@@ -1745,6 +2434,7 @@ addEventListener('keydown', function (e) {
   if (code === 'Escape') { onEsc(); e.preventDefault(); return; }
   if (KB.is('pause', code) && (G.mode === 'play' || G.mode === 'pause')) { togglePause(); return; }
   if (KB.is('mute', code)) { setMute(!muted); return; }
+  if (code === 'KeyR' && !(e.target && e.target.closest && e.target.closest('input')) && !e.ctrlKey && !e.metaKey) { if (G.mode === 'over') { $('againBtn').click(); return; } if (G.mode === 'tour') { $('tourFight').click(); return; } }
   if ((code === 'Enter' || code === 'NumpadEnter') && !(e.target && e.target.closest && e.target.closest('button,a,input'))) onEnter();
 });
 addEventListener('keyup', function (e) { delete keys[e.code]; });
@@ -1783,6 +2473,7 @@ function pollPads() {
     var st = { mx: mx, my: my, sh: pr(0), ss: pr(1) || pr(5), br: pr(2) || pr(4) || pr(6) || pr(7), start: pr(9), l: mx < -0.5, r: mx > 0.5 };
     var pv = PADP[n];
     PADS[n] = st;
+    if (st.sh || st.ss || st.br || mx || my) { LASTIN.pad[n] = true; if (n === 0) LASTIN.seat = 0; }
     if (st.sh && !pv.sh) { press(n, 'shove'); if (G.mode !== 'play' && G.mode !== 'sel') padA(); }
     if (st.ss && !pv.ss) press(n, 'step');
     if (G.mode === 'sel') { if (st.l && !pv.l) selPress(n, 'left'); if (st.r && !pv.r) selPress(n, 'right'); }
@@ -1793,7 +2484,9 @@ function pollPads() {
 }
 function padA() {
   if (G.mode === 'menu') openSel(save.lastMode || 'bot');
-  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'over') $('againBtn').click();
+  else if (G.mode === 'tour') $('tourFight').click();
+  else if (G.mode === 'techs') closeTechs();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
 }
@@ -1833,7 +2526,7 @@ $('muteBtn').addEventListener('click', function () { audio(); setMute(!muted); }
 
 // ---------------------------------------------------------------- screens
 var G = { mode: 'menu', S: null, cfg: null, demo: false, T: 0, acc: 0, overT: 0, intro: 0, frozen: false, menuView: true };
-var OVS = ['menu', 'sel', 'lobby', 'helpOv', 'pauseOv', 'over'];
+var OVS = ['menu', 'sel', 'lobby', 'helpOv', 'pauseOv', 'over', 'tourOv', 'techOv'];
 function showOnly(id) { OVS.forEach(function (k) { $(k).hidden = k !== id; }); }
 function bodyMode(menu, playing) {
   document.body.classList.toggle('inmenu', menu); document.body.classList.toggle('playing', playing);
@@ -1846,28 +2539,28 @@ function showMenu() {
 function newDemo() {
   var a = (Math.random() * CH.length) | 0, b = (a + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
   G.cfg = null; G.demo = true;
-  G.S = R.newMatch({ chars: [CH[a], CH[b]], ring: save.ring, first: 9, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0 });
+  G.S = R.newMatch({ chars: [CH[a], CH[b]], ring: save.ring, first: 9, bots: ['hard', 'normal'], seed: (Math.random() * 4294967296) >>> 0, rules: 2 });
   resetScene();
 }
-function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; G.acc = 0; G.overT = 0; V.shake = 0; HC = {}; G.boutsWon = 0; clearEdges(); }
+function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; G.acc = 0; G.overT = 0; V.shake = 0; HC = {}; G.boutsWon = 0; G.ends = []; CO.id = ''; CO.slow = 0; $('grip1').hidden = $('grip2').hidden = $('coach').hidden = true; document.body.classList.toggle('oldrules', !!(G.S && G.S.rules < 2)); clearEdges(); }
 function startMatch(cfg) {
-  if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
+  if (!save.help && cfg.mode === '2p') { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }   // alone, the coach explains as you go
   G.cfg = cfg; G.demo = false; G.me = 0; save.lastMode = cfg.mode; store();
   var c0 = CH[cfg.c[0]], c1 = CH[cfg.c[1]];
-  G.S = R.newMatch({ chars: [c0, c1], ring: cfg.ring, first: cfg.first, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
+  G.S = R.newMatch({ chars: [c0, c1], ring: cfg.ring, first: cfg.first, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0, rules: 2 });
   resetScene(); G.res = null;
   G.mode = 'play'; showOnly(null); bodyMode(false, cfg.mode !== '2p');
   setT('nmA', c0.n); setT('nmB', c1.n);
   G.intro = 1.5;
   var c1c = seatCol(1);
-  var sub = (cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) + ' · ' : '') + TX('First to {n}', { n: cfg.first }) + ' · ' + TX(RINGS[cfg.ring].n);
+  var sub = (cfg.mode === 'bot' ? TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) + ' · ' : '') + (cfg.tour ? TX('Day {n} of {m}', { n: cfg.tour.day, m: DAYS }) : TX('First to {n}', { n: cfg.first })) + ' · ' + TX(RINGS[cfg.ring].n);
   banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + c1c + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(sub) + '</div>', 1900);
 }
 function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
 function pause() {
   if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; touchOff();
   var onl = G.cfg && G.cfg.mode === 'online';
-  $('pRestart').hidden = onl; $('pMenu').textContent = TX(onl ? 'Leave room' : 'Menu'); $('pauseT').textContent = TX(onl ? 'Still playing' : 'Paused');
+  $('pRestart').hidden = onl || !!(G.cfg && G.cfg.tour); $('pMenu').textContent = TX(onl ? 'Leave room' : 'Menu'); $('pauseT').textContent = TX(onl ? 'Still playing' : 'Paused');
 }
 function resume() { if (G.mode !== 'pause') return; G.mode = 'play'; showOnly(null); clearEdges(); }
 var helpBack = null;
@@ -1882,11 +2575,14 @@ function onEsc() {
   if (G.mode === 'play') pause();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
-  else if (G.mode === 'sel' || G.mode === 'over') showMenu();
+  else if (G.mode === 'techs') closeTechs();
+  else if (G.mode === 'sel' || G.mode === 'over' || G.mode === 'tour') showMenu();
 }
 function onEnter() {
   if (G.mode === 'sel') selGo();
-  else if (G.mode === 'over') startMatch(G.cfg);
+  else if (G.mode === 'over') $('againBtn').click();
+  else if (G.mode === 'tour') $('tourFight').click();
+  else if (G.mode === 'techs') closeTechs();
   else if (G.mode === 'pause') resume();
   else if (G.mode === 'help') closeHelp();
   else if (G.mode === 'menu') openSel(save.lastMode || 'bot');
@@ -1896,6 +2592,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden 
 
 function showOver() {
   var S = G.S, cfg = G.cfg, w = S.winner, P = S.P;
+  if (cfg.tour) { sfx(w === 0 ? 'win' : 'lose'); touchOff(); showTour(true); return; }
   G.mode = 'over'; bodyMode(false, false); touchOff();
   var t = $('winT');
   if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
@@ -1911,6 +2608,13 @@ function showOver() {
   } else note.hidden = true;
   var rows = [['Bouts won', function (p) { return p.bouts; }], ['Shoves', function (p) { return p.shoves; }], ['Shoves that landed', function (p) { return p.landed; }],
     ['Bounced off a brace', function (p) { return p.bounced; }, function (p) { return -p.bounced; }], ['Dodges', function (p) { return p.dodges; }], ['Saved at the edge', function (p) { return p.saves; }]];
+  if (S.rules > 1) rows.splice(5, 0, ['Throws tried', function (p) { return p.throws; }]);
+  // how each bout ended
+  var ue = $('overEnds'); ue.textContent = ''; ue.hidden = !G.ends.length;
+  G.ends.forEach(function (q, n) {
+    var li = document.createElement('li'), T = TECH[q.id]; if (q.fresh) li.className = 'new';
+    li.textContent = (n + 1) + '. ' + TX(T.n) + ' '; var j = document.createElement('i'); j.textContent = T.jp; li.appendChild(j); li.style.borderLeft = '4px solid ' + seatCol(q.w); ue.appendChild(li);
+  });
   var tb = $('boxT'); tb.textContent = '';
   var hr = document.createElement('tr'); hr.appendChild(document.createElement('th'));
   for (var i = 0; i < 2; i++) { var th = document.createElement('th'); th.textContent = (cfg.mode === 'bot' ? (i ? TX('Bot') : TX('You')) : cfg.mode === 'online' ? cfg.names[i] : 'P' + (i + 1)) + ' · ' + P[i].ch.n; th.style.color = seatCol(i); hr.appendChild(th); }
@@ -1923,9 +2627,98 @@ function showOver() {
   });
   showOnly('over');
   if (cfg.mode === 'bot') sfx(w === 0 ? 'win' : 'lose'); else if (cfg.mode === 'online') sfx(w === G.me ? 'win' : 'lose'); else sfx('win');
-  $('againBtn').textContent = TX(cfg.mode === 'online' ? 'Rematch (ready)' : 'Rematch');
+  $('againBtn').textContent = TX(cfg.mode === 'online' ? 'Rematch (ready)' : 'Rematch') + (isTouch() ? '' : LASTIN.pad[0] ? ' · A' : ' · R');
   $('oMenu').textContent = TX(cfg.mode === 'online' ? 'Leave room' : 'Menu');
 }
+
+// ---------------------------------------------------------------- the tournament: 15 bouts, a majority of wins moves you up
+function techCount() { return R.TECHS.filter(function (t) { return car.t[t.id]; }).length; }
+function tally(res) { var w = 0; for (var i = 0; i < res.length; i++) if (res[i] === 'w') w++; return w; }
+// the bots get tougher through the 15 days, and start tougher at every rank
+function tourLvl(rank, day) { return LV[clamp(Math.floor(rank * 0.42 + day / (DAYS - 1) * 1.1), 0, 3)]; }
+function newTour() {
+  var opp = [], last = -1;                       // three rounds of the other five, never the same one twice running
+  while (opp.length < DAYS) {
+    var round = []; for (var i = 0; i < CH.length; i++) if (i !== save.c1) round.push(i);
+    for (var k = round.length - 1; k > 0; k--) { var j = (Math.random() * (k + 1)) | 0, t = round[k]; round[k] = round[j]; round[j] = t; }
+    if (round[0] === last) round.push(round.shift());
+    last = round[round.length - 1]; opp = opp.concat(round);
+  }
+  car.tour = { res: '', opp: opp, ch: save.c1 }; storeC();
+}
+function tourOpp(t, day) { var o = t.opp[day]; return o === t.ch ? (o + 1) % CH.length : o; }
+function openTour() { if (car.tour) showTour(false); else openSel('tour'); }
+function tourFight() {
+  var t = car.tour; if (!t) { openSel('tour'); return; }
+  var day = t.res.length;
+  startMatch({ mode: 'bot', lvl: tourLvl(car.rank, day), first: 1, ring: save.ring, c: [t.ch, tourOpp(t, day)], tour: { day: day + 1 } });
+}
+// a bout has ended: write it down, and after the 15th work out the rank
+function tourBout(won) {
+  var t = car.tour; if (!t) return;
+  t.res += won ? 'w' : 'l';
+  if (won) stat('add', 'bouts', 1);
+  G.res = { won: won, res: t.res, rank0: car.rank };
+  if (t.res.length >= DAYS) {
+    var w = tally(t.res);
+    G.res.done = true; car.tours++; car.tour = null;
+    if (w >= 13) car.cups++; if (w === DAYS) car.clean++;
+    if (w >= 8) car.rank = Math.min(RANKS.length - 1, car.rank + 1); else if (w <= 4) car.rank = Math.max(0, car.rank - 1);
+    car.best = Math.max(car.best, car.rank);
+  }
+  storeC();
+}
+function showTour(after) {
+  var r = after ? G.res : null, t = car.tour, done = !!(r && r.done), res = done ? r.res : t ? t.res : '', w = tally(res), l = res.length - w, day = res.length, k = done ? r.rank0 : car.rank;
+  G.mode = 'tour'; bodyMode(!after, false); showOnly('tourOv');
+  if (!after && !G.demo) newDemo();
+  $('tourRank').innerHTML = esc(TX('Rank')) + ': <b>' + esc(TX(RANKS[car.rank])) + '</b>' + (car.cups ? ' · ' + esc(TX('Cups: {n}', { n: car.cups })) : '');
+  $('tourDays').innerHTML = Array.apply(null, Array(DAYS)).map(function (_, i) { return '<i class="' + (res[i] || (i === day ? 'now' : '')) + '">' + (i + 1) + '</i>'; }).join('');
+  $('tourScore').textContent = w + '–' + l;
+  var m;
+  if (done) {
+    m = w >= 8 ? (car.rank > k ? TX('A winning record: you move up to {r}!', { r: TX(RANKS[car.rank]) }) : TX('A winning record at the top rank!')) : w >= 5 ? TX('Not a majority this time. You keep your rank.') : car.rank < k ? TX('A losing record: you drop to {r}.', { r: TX(RANKS[car.rank]) }) : TX('A losing record, but there is no rank below yours.');
+    if (w === DAYS) m = TX('Fifteen out of fifteen: a perfect record!') + ' ' + m; else if (w >= 13) m = TX('{n} wins: you take the cup!', { n: w }) + ' ' + m;
+  } else {
+    var need = 8 - w, T = after && G.ends[0] && TECH[G.ends[0].id];
+    m = after && T ? TX(r.won ? 'Won by {t} ({j}).' : 'Lost by {t} ({j}).', { t: TX(T.n).toLowerCase(), j: T.jp }) + ' ' : '';
+    var left = DAYS - day, keep = 5 - w;
+    if (need > left) m += !car.rank || keep <= 0 ? TX('A majority is out of reach now, but your rank is safe.') : keep > left ? TX('Too late to keep your rank this time. Finish strong.') : keep === 1 ? TX('One more win keeps your rank.') : TX('{n} more wins keep your rank.', { n: keep });
+    else m += need <= 0 ? (left === 1 ? TX('You have your winning record. One bout to go.') : TX('You have your winning record. {n} bouts to go.', { n: left })) : need === 1 ? TX('One more win for a winning record.') : TX('{n} more wins for a winning record.', { n: need });
+  }
+  $('tourMsg').textContent = m;
+  $('tourOpp').hidden = done;
+  if (!done && t) {
+    var o = CH[tourOpp(t, day)], lv = tourLvl(car.rank, day), c = $('tourPic').getContext('2d');
+    $('tourON').textContent = TX('Day {n}', { n: day + 1 }) + ': ' + o.n; $('tourOL').textContent = TX(o.tag) + ' · ' + TX('Bot: {l}', { l: TX(LVN[lv]) }) + ' · ' + TX('You are {p}', { p: CH[t.ch].n });
+    c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 64, 64); portrait(c, o, 64, 64, LVC[lv]);
+  }
+  $('tourFight').textContent = (done ? TX('New tournament') : day ? TX('Next bout') : TX('First bout')) + (isTouch() ? '' : LASTIN.pad[0] ? ' · A' : ' · Enter');
+  $('tourPick').textContent = done ? TX('Techniques') : TX('Change wrestler');
+  $('tourLadder').innerHTML = RANKS.map(function (n, i) { return '<span class="' + (i === car.rank ? 'on' : i < car.rank ? 'past' : '') + '">' + esc(TX(n)) + '</span>'; }).join('');
+  if (done && w >= 8) { sfx('cheer', true); }
+}
+$('tourGo').addEventListener('click', openTour);
+$('tourPlay').addEventListener('click', openTour);
+$('tourFight').addEventListener('click', function () { audio(); tourFight(); });
+$('tourPick').addEventListener('click', function () { if (car.tour) openSel('tour'); else openTechs(); });
+$('tourMenu').addEventListener('click', function () { showMenu(); });
+
+// ---- the techniques you have won by
+var techBack = 'menu';
+function openTechs() {
+  techBack = G.mode; G.mode = 'techs';
+  $('techN').textContent = TX('Real sumo has 82 named winning techniques, and a few more names for beating yourself. Here are ours, with the Japanese name for each. You have won by {n} of {m}.', { n: techCount(), m: R.TECHS.length });
+  var ul = $('techL'); ul.textContent = '';
+  R.TECHS.forEach(function (t) {
+    var li = document.createElement('li'), n = car.t[t.id] | 0; if (n) li.className = 'got';
+    li.innerHTML = (n ? '<u>×' + n + '</u>' : '') + '<b>' + esc(TX(t.n)) + ' <em>' + esc(t.jp) + '</em></b>' + esc(TX(t.d)); ul.appendChild(li);
+  });
+  showOnly('techOv');
+}
+function closeTechs() { if (techBack === 'tour' && !car.tour) { G.mode = 'menu'; showMenu(); return; } G.mode = techBack; showOnly({ over: 'over', tour: 'tourOv' }[techBack] || 'menu'); if (techBack !== 'over' && techBack !== 'tour') showMenu(); }
+$('techBtn').addEventListener('click', openTechs);
+$('techGo').addEventListener('click', closeTechs);
 
 // ---------------------------------------------------------------- menu
 function segInit(id, get, set) {
@@ -1940,6 +2733,10 @@ function refreshMenu() {
   var r = save.rec[save.lvl];
   $('botRec').textContent = (r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No matches against {l} yet', { l: TX(LVN[save.lvl]) })) +
     (save.best > 1 ? ' · ' + TX('Best run: {n} wins', { n: save.best }) : '');
+  var t = car.tour, tw = t ? tally(t.res) : 0;
+  $('tourRec').textContent = TX('Rank') + ': ' + TX(RANKS[car.rank]) + (t ? ' · ' + TX('Day {n}', { n: t.res.length + 1 }) + ' · ' + tw + '\u2060–\u2060' + (t.res.length - tw) : '');
+  $('tourPlay').textContent = TX(t && t.res ? 'Continue' : 'Play');
+  $('techBtn').textContent = TX('Techniques') + ' ' + techCount() + '/' + R.TECHS.length;
 }
 $('botGo').addEventListener('click', function () { openSel('bot'); });
 $('botPlay').addEventListener('click', function () { openSel('bot'); });
@@ -1947,6 +2744,7 @@ $('twoGo').addEventListener('click', function () { openSel('2p'); });
 $('twoPlay').addEventListener('click', function () { openSel('2p'); });
 $('helpBtn').addEventListener('click', function () { openHelp(); });
 $('helpGo').addEventListener('click', function () { closeHelp(); });
+$('helpTips').addEventListener('click', function () { car.coach = {}; storeC(); toast(TX('The tips will show again against the bot')); closeHelp(); });
 $('keysBtn').addEventListener('click', function () { KB.open(); });
 $('pKeys').addEventListener('click', function () { KB.open(); });
 $('resumeBtn').addEventListener('click', resume);
@@ -2000,6 +2798,7 @@ function portraits() {
   });
 }
 function openSel(mode) {
+  SEL.tour = mode === 'tour'; if (SEL.tour) mode = 'bot';
   SEL.mode = mode; SEL.pick = [save.c1, mode === '2p' ? save.c2 : -1]; SEL.ready = [false, false]; SEL.act = 0;
   if (mode === '2p' && SEL.pick[1] === SEL.pick[0]) SEL.pick[1] = (SEL.pick[0] + 1) % CH.length;
   G.mode = 'sel'; showOnly('sel'); bodyMode(true, false);
@@ -2007,7 +2806,7 @@ function openSel(mode) {
   selDraw();
 }
 function selClick(i) {
-  var s = SEL.act;
+  var s = SEL.tour ? 0 : SEL.act;
   SEL.pick[s] = i; SEL.ready[s] = true;
   SEL.act = s ? 0 : 1;
   selDraw();
@@ -2025,6 +2824,7 @@ function selPress(s, act) {
 }
 function selDraw() {
   var two = SEL.mode === '2p', bot = SEL.mode === 'bot';
+  $('slot2').hidden = !!SEL.tour;
   for (var s = 0; s < 2; s++) {
     var k = SEL.pick[s], ch = k >= 0 ? CH[k] : null, n = s + 1;
     $('who' + n).textContent = s && bot ? TX('BOT') : 'P' + n;
@@ -2036,22 +2836,24 @@ function selDraw() {
   cards.forEach(function (cd, i) { cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
   $('selKeys').textContent = two
     ? TX('P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.label('p1shove', ' / ', ' ', 1), b: KB.label(['p2left', 'p2right'], ' / ', ' ', 1), t: KB.label('p2shove', ' / ', ' ', 1) })
-    : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.label('p1shove', ' / ', ' ', 1) }) + (bot ? ' ' + TX('Click the BOT slot to choose who you face.') : '');
+    : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.label('p1shove', ' / ', ' ', 1) }) + (bot && !SEL.tour ? ' ' + TX('Click the BOT slot to choose who you face.') : '');
 }
 function selGo() {
   var c = SEL.pick.slice(); if (c[0] < 0) c[0] = 0;
+  if (SEL.tour) { save.c1 = c[0]; store(); if (car.tour) { car.tour.ch = c[0]; storeC(); } else newTour(); showTour(false); return; }
   if (SEL.mode === 'bot' && c[1] < 0) c[1] = (c[0] + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
   save.c1 = c[0]; if (SEL.mode === '2p') save.c2 = c[1]; store();
   startMatch({ mode: SEL.mode, lvl: save.lvl, first: save.first, ring: save.ring, c: c });
 }
 $('slot1').addEventListener('click', function () { SEL.act = 0; SEL.ready[0] = false; selDraw(); });
 $('slot2').addEventListener('click', function () { SEL.act = 1; SEL.ready[1] = false; selDraw(); });
-$('selBack').addEventListener('click', showMenu);
+$('selBack').addEventListener('click', function () { if (SEL.tour && car.tour) showTour(false); else showMenu(); });
 $('selGo').addEventListener('click', selGo);
 document.addEventListener('backroom:lang', function () {
   HC = {}; refreshMenu(); setMute(muted);
   cards.forEach(function (cd, i) { cd.tg.textContent = TX(CH[i].tag); var ls = cd.bars.children; for (var k = 0; k < 5; k++) ls[k * 2].textContent = TX(STATN[k][1]); });
   if (G.mode === 'sel') selDraw();
+  if (G.mode === 'techs') { var tb = techBack; openTechs(); techBack = tb; }
 });
 KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
 
@@ -2060,7 +2862,7 @@ KB.onChange(function () { if (G.mode === 'sel') selDraw(); });
 // fields the shared rules ask for (n, c, x, z, h, ts). The player who has been in the room longest is the host and seat 1
 // (P1); the other is the guest and seat 2. The host's browser runs the whole match with the same core as offline play
 // and sends what happened about 20 times a second; the guest only sends its stick and buttons, so a ring-out can never
-// come out differently on the two screens. See README (Ringout, Online) for the node's fields.
+// come out differently on the two screens. See README (Sumo Duel, Online) for the node's fields.
 var FIREBASE_CONFIG = {
   apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM',
   authDomain: 'rumblekarts.firebaseapp.com',
@@ -2073,7 +2875,11 @@ var FIREBASE_CONFIG = {
 var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 var NAME_KEY = 'ringout:name', FRESH = 8000, SEND_MS = 50;
 var NET_BLOCKED = 'Couldn’t reach the game server. A school or work network may be blocking it; try another network, or play the bot.';
-var STS = ['idle', 'brace', 'wind', 'burst', 'rec', 'whiff', 'stag', 'stun', 'hop', 'land', 'teeter', 'fall'], PHS = ['ready', 'live', 'point', 'over'];
+// Both browsers have to know the same rules. Each node says which it knows (rv); the host starts the match with the newest
+// both know (hs.rv), and a page from before rules 2 says nothing and gets rules 1, exactly as it always played. New
+// states go on the end of STS and new numbers on the end of the snapshot, so nothing an old page reads has moved.
+var RV = 2, GST = ['', 'thr', 'blk', 'brk'], EXTRA = 7;
+var STS = ['idle', 'brace', 'wind', 'burst', 'rec', 'whiff', 'stag', 'stun', 'hop', 'land', 'teeter', 'fall', 'charge', 'grip', 'down'], PHS = ['ready', 'live', 'point', 'over'];
 function cleanName(n) { n = String(n || '').replace(/[^\w \-.'!?]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(n) : n; }
 function cleanRoom(s) { return String(s || '').toLowerCase().replace(/^#?rg-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 17); }
 function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error('load')); }; document.head.appendChild(s); }); }
@@ -2108,7 +2914,7 @@ var NET = {
   },
   // what this browser writes: the six fields the rules ask for, then this game's own
   node: function () {
-    var o = { n: myName, c: SEAT[this.amHost ? 0 : 1], x: 0, z: 0, h: 0, ts: Math.round(this.now()), j: this.j, ch: save.c1, rd: this.rd, mid: this.mid };
+    var o = { n: myName, c: SEAT[this.amHost ? 0 : 1], x: 0, z: 0, h: 0, ts: Math.round(this.now()), j: this.j, ch: save.c1, rd: this.rd, mid: this.mid, rv: RV };
     var S = G.S, live = S && G.cfg && G.cfg.mode === 'online' && !G.demo;
     if (this.amHost) {
       if (this.hs) o.hs = this.hs;
@@ -2164,7 +2970,7 @@ function onNode(uid, v) {
   if (!v || typeof v !== 'object') return;
   var ts = +v.ts || 0, o = NET.opp && NET.opp.uid === uid ? NET.opp : { uid: uid, lag: NetSmooth.lag() };
   if (NET.opp && NET.opp.uid !== uid && NET.now() - NET.opp.ts < FRESH) return;   // a third browser: not part of this match
-  o.n = cleanName(v.n) || 'Guest'; o.ch = clamp(v.ch | 0, 0, CH.length - 1); o.j = +v.j || ts; o.ts = ts; o.rd = v.rd ? 1 : 0; o.mid = +v.mid || 0;
+  o.n = cleanName(v.n) || 'Guest'; o.ch = clamp(v.ch | 0, 0, CH.length - 1); o.j = +v.j || ts; o.ts = ts; o.rd = v.rd ? 1 : 0; o.mid = +v.mid || 0; o.rv = v.rv === 2 ? 2 : 1;
   o.hs = v.hs && typeof v.hs === 'object' ? v.hs : null;
   NET.opp = o;
   if (NET.amHost && Array.isArray(v.in)) {                  // the guest's stick and buttons
@@ -2193,6 +2999,7 @@ function snapOf(S) {
     a.push(r3(p.x), r3(p.y), r3(p.vx), r3(p.vy), r3(p.a), r3(p.aim), STS.indexOf(p.st), r3(p.t), r3(p.sta), r3(p.bal), r3(p.cd), r3(p.hcd), p.out ? 1 : 0,
       p.bouts, p.shoves, p.landed, p.bounced, p.dodges, p.saves);
   }
+  if (S.rules > 1) for (i = 0; i < 2; i++) { p = S.P[i]; a.push(r3(p.blc), GST.indexOf(p.g), r3(p.gt), p.dig ? 1 : 0, r3(p.drv), p.grips, p.throws); }
   return a;
 }
 var SAMP = {};
@@ -2210,6 +3017,7 @@ function guestFrame() {
     p.x = SAMP['x' + i]; p.y = SAMP['y' + i]; p.vx = s[b + 2]; p.vy = s[b + 3]; p.a = SAMP['a' + i]; p.aim = SAMP['m' + i];
     p.t = s[b + 7]; p.sta = s[b + 8]; p.bal = s[b + 9]; p.cd = s[b + 10]; p.hcd = s[b + 11]; p.out = !!s[b + 12];
     p.bouts = s[b + 13]; p.shoves = s[b + 14]; p.landed = s[b + 15]; p.bounced = s[b + 16]; p.dodges = s[b + 17]; p.saves = s[b + 18];
+    if (S.rules > 1 && s.length >= H + Q * 2 + EXTRA * 2) { b = H + Q * 2 + EXTRA * i; p.blc = s[b]; p.g = GST[s[b + 1]] || ''; p.gt = s[b + 2]; p.dig = !!s[b + 3]; p.drv = s[b + 4]; p.grips = s[b + 5]; p.throws = s[b + 6]; }
   }
   // what was heard and seen on the host, when the view reaches it
   var fire = [];
@@ -2245,7 +3053,7 @@ function netTick() {
       hs.ring = save.ring; hs.first = save.first;
       if (o && o.rd && NET.rd && o.mid === hs.mid && G.mode === 'lobby') {
         hs.ph = 'play'; hs.mid = Math.floor(NET.now() / 100) % 1e9; hs.seed = (Math.random() * 4294967296) >>> 0;
-        hs.ch = [save.c1, o.ch]; hs.n = [myName, o.n]; hs.g = o.uid;
+        hs.ch = [save.c1, o.ch]; hs.n = [myName, o.n]; hs.g = o.uid; hs.rv = Math.min(RV, o.rv || 1);
         beginOnline(hs);
       }
     } else if (hs.ph === 'play' && (!online || (G.S && G.S.over) || !o)) hs.ph = 'lobby';
@@ -2261,7 +3069,7 @@ function beginOnline(hs) {
   var c = [clamp(hs.ch[0] | 0, 0, CH.length - 1), clamp(hs.ch[1] | 0, 0, CH.length - 1)], names = [cleanName(hs.n && hs.n[0]) || 'P1', cleanName(hs.n && hs.n[1]) || 'P2'];
   var cfg = { mode: 'online', ring: clamp(hs.ring | 0, 0, RINGS.length - 1), first: hs.first === 2 ? 2 : 3, c: c, names: names };
   G.cfg = cfg; G.demo = false;
-  G.S = R.newMatch({ chars: [CH[c[0]], CH[c[1]]], ring: cfg.ring, first: cfg.first, bots: [null, null], seed: hs.seed >>> 0 || 1 });
+  G.S = R.newMatch({ chars: [CH[c[0]], CH[c[1]]], ring: cfg.ring, first: cfg.first, bots: [null, null], seed: hs.seed >>> 0 || 1, rules: hs.rv === 2 ? 2 : 1, chg: false });   // (no timed charge online: the guest sees the start late)
   resetScene(); G.res = null;
   G.mode = 'play'; showOnly(null); bodyMode(false, true);
   setT('nmA', CH[c[0]].n); setT('nmB', CH[c[1]].n);
@@ -2292,7 +3100,8 @@ function drawLobby(force) {
   var me = { n: myName, ch: save.c1, rd: NET.rd };
   var seats = host ? [me, o] : [o, me];
   var ring = hs ? hs.ring | 0 : save.ring, first = hs && hs.first === 2 ? 2 : 3;
-  var key = JSON.stringify([seats, ring, first, host, LANGK()]);
+  var old = o && o.rv !== 2;
+  var key = JSON.stringify([seats, ring, first, host, old, LANGK()]);
   if (!force && key === LOBK) return; LOBK = key;
   $('lobT').textContent = TX('Room {r}', { r: NET.room });
   for (var i = 0; i < 2; i++) {
@@ -2305,6 +3114,7 @@ function drawLobby(force) {
   var c = $('lobPic').getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 72, 72); portrait(c, ch, 72, 72, SEAT[host ? 0 : 1]);
   var m = TX('Ring: {r} · First to {n}', { r: TX(RINGS[ring].n), n: first }) + ' · ' + (host ? TX('you pick these on the menu, as the host') : TX('the host picks these'));
   if (!o) m = TX('Nobody else here yet. Send a friend the link, or the code {r}.', { r: NET.room.replace(/^rg-/, '') }) + ' ' + m;
+  else if (old) m = TX('{n} has an older copy of the game open, so this match uses the first rules: only the edge ends a bout. Reloading that page brings the new ones.', { n: o.n }) + ' ' + m;
   else if (me.rd && !o.rd) m = TX('Waiting for {n} to be ready…', { n: o.n }) + ' ' + m;
   $('lobMsg').textContent = m; $('lobMsg').classList.remove('err');
   $('lobReady').textContent = NET.rd ? TX('Not ready') : TX('Ready');
@@ -2352,12 +3162,15 @@ var lastNow = 0, slowT = 0, slowN = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 1 / 60; lastNow = now;
+  if (TEST && G.speed) dt *= G.speed;
   G.T += dt;
   pollPads();
   // online, the match goes on while the pause screen is up (the other player is still playing)
   var S = G.S, onl = !G.demo && G.cfg && G.cfg.mode === 'online', run = S && !G.frozen && (G.mode === 'play' || G.mode === 'over' || G.demo || (onl && G.mode === 'pause'));
   if (run && G.intro > 0) { G.intro -= dt; run = false; }
   var rate = S && S.slow > 0 ? 0.35 : 1;
+  if (run || CO.id) coachStep(dt);
+  if (CO.slow > 0 && rate === 1) rate = 0.3;                    // a new tip: time to read it
   if (onl && !NET.amHost && (G.mode === 'play' || G.mode === 'pause')) guestSendIn();
   if (run && onl && !NET.amHost) {
     guestFrame();                                             // the guest draws the host's match
@@ -2376,7 +3189,7 @@ function frame(now) {
   if (run && S.over) {
     G.overT += dt;
     if (G.demo && G.overT > 2) newDemo();
-    else if (!G.demo && (G.mode === 'play' || G.mode === 'pause') && G.overT > 1.4) showOver();
+    else if (!G.demo && (G.mode === 'play' || G.mode === 'pause') && G.overT > (G.cfg.tour ? 0.5 : 1.4)) showOver();
   }
   if (S && G.mode !== 'pause' && !G.frozen) stepFX(run ? dt * rate : dt);
   render(run ? dt * rate : (G.mode === 'pause' ? 0 : dt));
@@ -2391,7 +3204,7 @@ addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestA
 
 // a test hook for automated checks and screenshots (only under webdriver)
 if (TEST) window.__ro = { NET: NET, G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
-  ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; }, portrait: portrait };
+  ev: function (evs) { onEvents(evs); }, car: car, CO: CO, tour: openTour, tourFight: tourFight, newTour: newTour, showTour: showTour, techs: openTechs, LASTIN: LASTIN, PADS: PADS, snapOf: snapOf, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; }, portrait: portrait };
 
 layout();
 buildGrid();

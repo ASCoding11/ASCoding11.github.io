@@ -313,6 +313,601 @@ Cephalocarid|horseshoe shrimp
 Mystacocarid
 Branchiopod
 Tanaid
+Asian shore crab
+Horse crab
+Graceful crab
+Electric blue hermit crab
+Dwarf zebra hermit crab
+Zebra hermit crab
+Giant red hermit crab
+Anemone hermit crab
+Left-handed hermit crab
+Teardrop crab
+Elbow crab
+Sesarmid crab
+Wharf crab
+Mud fiddler crab
+Sand fiddler crab
+Red-jointed fiddler crab
+Light blue soldier crab
+Painted ghost crab
+Flame box crab
+Pacific sand crab
+Spotted porcelain crab
+Anemone porcelain crab
+Stone king crab
+Scarlet king crab
+Xanthid crab
+Henslow's swimming crab
+Harbour crab
+Flying crab
+Lesser blue crab
+Sentinel crab
+Orange mud crab
+Serrated mud crab
+Crucifix crab
+Three-spot swimming crab
+Gazami crab
+Oyster pea crab
+Mussel pea crab
+Italian freshwater crab
+European freshwater crab
+Rice-field crab
+Painted rock lobster
+Eastern rock lobster
+Blue lobster
+Calico lobster
+Thalassinid
+Spinycheek crayfish
+Madagascar crayfish
+Gulf shrimp
+Sidestripe shrimp
+Coonstripe shrimp
+Humpy shrimp
+Squat anemone shrimp
+Sponge shrimp
+Commensal shrimp
+Red rili shrimp
+Yellow shrimp
+Chocolate shrimp
+Green jade shrimp
+Snowball shrimp
+Taiwan bee shrimp
+Blue tiger shrimp
+Whisker shrimp
+Ninja shrimp
+Babaulti shrimp
+Blue leg poso shrimp
+Red nose shrimp
+Rhino shrimp
+Greasyback shrimp
+Akiami paste shrimp
+Jinga shrimp
+Bay prawn
+Eastern king prawn
+Brown tiger prawn
+Aesop shrimp
+Deepwater rose shrimp
+Giant red shrimp
+Blue and red shrimp
+Gamba
+Pink prawn
+Freshwater amphipod
+Gill louse
+Calanus
+Zebra mantis shrimp
+Spearing mantis shrimp
+Smashing mantis shrimp
+Squilla
+Turtle barnacle
+Pelagic gooseneck barnacle
+Coral barnacle
+Volcano barnacle
+Thatched barnacle
+Little gray barnacle
+Bay barnacle
+Bosmina
+Spiny water flea
+Fishhook water flea
+Tongue worm
+Tantulocarid
+Thermosbaenacean
+Bathynellacean
+Leptostracan
+Nebalia
+Malacostracan
+Branchiuran
+Cirripede
+Hyperiid amphipod
+Talitrid
+Corophium
+Giant amphipod
+Supergiant amphipod
+Lithodid crab
+Paguroid
+Anomuran
+Penaeid prawn
+Sergestid shrimp
+Pasiphaeid shrimp
+Glass prawn
+Orange sunkist shrimp
+Black rose shrimp
+Blue carbon rili shrimp
+Wine red shrimp
+King Kong shrimp
+Panda shrimp
+Shadow panda shrimp
+Pinto shrimp
+Tangerine tiger shrimp
+Golden bee shrimp
+Asian fan shrimp
+Gabon shrimp
+Malaya shrimp
+Chameleon shrimp
+Aesop prawn
+Spotted box crab
+Calappa
+Long-legged spider crab
+Toad crab
+Lyre crab
+Sponge spider crab
+Prideaux's hermit crab
+Diogenes hermit crab
+Cuban hermit crab
+Blueberry hermit crab
+Viola hermit crab
+Graceful kelp crab
+Hairy shore crab
+Lined shore crab
+Pacific rock crab
+Brown rock crab
+Cancer crab
+Golden crab
+Mosaic reef crab
+Splendid pebble crab
+Toxic reef crab
+Devil reef crab
+Sea cucumber shrimp
+Sea urchin shrimp
+Blue jelly shrimp
+Blue bolt shrimp
+Blue diamond shrimp
+Fire red shrimp
+Magic potion isopod
+Spanish orange isopod
+Dwarf purple isopod
+Giant canyon isopod
+Panda king isopod
+Cubaris
+Porcellio
+Armadillidium
+Oniscus
+Parasitic copepod
+Lernaeocera
+Pennella
+Balanus
+Semibalanus
+Chthamalus
+Pollicipes
+Lepas
+Ice krill
+Meganyctiphanes
+Hyalella
+Niphargus
+Talitrus
+Orchestia
+Sea flea
+Panulirus
+Jasus
+Scyllarides
+Thenus
+Callinectes
+Carcinus
+Paralithodes
+Chionoecetes
+Birgus
+Coenobita
+Pagurus
+Uca
+Ocypode
+Grapsus
+Eriocheir
+Scylla
+Portunus
+Penaeus
+Litopenaeus
+Palaemon
+Caridina
+Alpheus
+Lysmata
+Stenopus
+Procambarus
+Cherax
+Astacus
+Pacifastacus
+Faxonius|Orconectes
+Cambarus
+Euastacus
+Astacopsis
+Ligia
+Asellus
+Lepidurus
+Streptocephalus
+Branchinecta
+Emerita
+Hippa
+Lithodes
+Maja
+Hyas
+Inachus
+Macrocheira
+Liocarcinus
+Necora
+Pilumnus
+Xantho
+Menippe
+Gecarcinus
+Cardisoma
+Discoplax
+Sesarma
+Aratus
+Pachygrapsus
+Hemigrapsus
+Percnon
+Mictyris
+Dotilla
+Scopimera
+Dromia
+Lauridromia
+Dardanus
+Calcinus
+Clibanarius
+Petrochirus
+Paguristes
+Galathea
+Munidopsis
+Petrolisthes
+Neopetrolisthes
+Upogebia
+Callianassa
+Thalassina
+Axius
+Palinurus
+Linuparus
+Puerulus
+Ibacus
+Parribacus
+Scyllarus
+Enoplometopus
+Metanephrops
+Polycheles
+Glyphocrangon
+Acetes
+Sergestes
+Solenocera
+Aristeus
+Plesiopenaeus
+Atya
+Atyopsis
+Synalpheus
+Periclimenes
+Hymenocera
+Saron
+Rhynchocinetes
+Gnathophyllum
+Lebbeus
+Heptacarpus
+Hippolyte
+Mysis
+Neomysis
+Euphausia
+Nyctiphanes
+Thysanoessa
+Themisto
+Hyperia
+Cyamus
+Anilocra
+Gnathia
+Idotea
+Sphaeroma
+Limnoria
+Glyptonotus
+Serolis
+Tanais
+Diastylis
+Hutchinsoniella
+Speleonectes
+Gonodactylus
+Lysiosquilla
+Hemisquilla
+Harpiosquilla
+Ceriodaphnia
+Bythotrephes
+Leptodora
+Polyphemus
+Podon
+Evadne
+Cypris
+Vargula
+Gigantocypris
+Acartia
+Temora
+Oithona
+Tigriopus
+Caligus
+Lepeophtheirus
+Ergasilus
+Chelonibia
+Coronula
+Megabalanus
+Tetraclita
+Verruca
+Trypetesa
+Heterosaccus
+Loxothylacus
+Hubbs' crayfish
+Pacific pink shrimp
+Ocean shrimp
+Dock shrimp
+Northern pink shrimp
+Seabob shrimp
+Brown rock shrimp
+Botan shrimp
+Greentail prawn
+Gamba roja
+Monkey river prawn
+Ohio shrimp
+Bigclaw river shrimp
+Cinnamon river shrimp
+Mississippi grass shrimp
+Daggerblade grass shrimp
+Marsh grass shrimp
+Brackish grass shrimp
+Bay ghost shrimp
+Callianassid
+Bigclaw snapping shrimp
+Clown isopod
+Cubaris murina
+Orange dalmatian isopod
+Ember bee isopod
+Gill maggot
+Northern rock barnacle
+Little brown barnacle
+Star barnacle
+Spelaeogriphacean
+Brittany blue lobster
+Deep-sea lobster
+Coral lobster
+Hanasaki crab
+Matsuba crab
+Echizen crab
+Champagne crab
+Crystal crab
+Long-clawed porcelain crab
+Broad-clawed porcelain crab
+Furrowed crab
+Montagu's crab
+Risso's crab
+Pennant's swimming crab
+Marbled swimming crab
+Sandy swimming crab
+Angular crab
+Gibbs's spider crab
+Leach's spider crab
+Bristly crab
+Small hermit crab
+Japanese blue crab
+Red-clawed mangrove crab
+Purple mangrove crab
+Mangrove root crab
+Black-fingered mud crab
+Atlantic mud crab
+Harris mud crab
+Flatback mud crab
+Common mud crab
+Gulf stone crab
+Speckled crab
+Mottled shore crab
+Striped shore crab
+Yellow shore crab
+Long-wristed hermit crab
+Acadian hermit crab
+Grainy hermit crab
+Bering hermit crab
+Blackeye hermit crab
+Blue-band hermit crab
+White-spotted hermit crab
+Spotted hermit crab
+Dwarf hermit crab
+Orange-legged hermit crab
+Red-legged hermit crab
+Polka-dot hermit crab
+Mexican red-leg hermit crab
+Electric orange hermit crab
+Rainbow land crab
+Pacific land crab
+Giant land crab
+Black-backed land crab
+Matano crab
+Marble crab
+Tufted ghost crab
+Pallid ghost crab
+Red ghost crab
+Orange fiddler crab
+Calling fiddler crab
+Zebra crab
+Splendid squat lobster
+Chirostylid squat lobster
+Austropotamobius
+Pontastacus
+Cambaroides
+Engaeus
+Engaewa
+Parastacus
+Samastacus
+Astacoides
+Paranephrops
+Gramastacus
+Geocharax
+Tenuibranchiurus
+Barbicambarus
+Cambarellus
+Creaserinus
+Fallicambarus
+Hobbseus
+Lacunicambarus
+Troglocambarus
+Potamon
+Potamonautes
+Sudanonautes
+Geothelphusa
+Parathelphusa
+Sundathelphusa
+Geosesarma
+Pseudothelphusa
+Trichodactylus
+Aegla
+Gecarcoidea
+Ucides
+Neohelice
+Chasmagnathus
+Armases
+Metopograpsus
+Plagusia
+Leptograpsus
+Ocypode ceratophthalmus
+Gelasimus
+Austruca
+Tubuca
+Leptuca
+Minuca
+Afruca
+Macrophthalmus
+Heloecius
+Ilyoplax
+Hymenosoma
+Pinnotheres
+Zaops
+Calappa calappa
+Matuta
+Ashtoret
+Ranina
+Lyreidus
+Dorippe
+Ethusa
+Leucosia
+Persephona
+Ebalia
+Atelecyclus
+Corystes
+Thia
+Cancer pagurus
+Metacarcinus
+Glebocarcinus
+Romaleon
+Pseudocarcinus
+Chaceon
+Geryon
+Charybdis
+Thalamita
+Ovalipes
+Arenaeus
+Polybius
+Bathynectes
+Carupa
+Lissocarcinus
+Eriphia
+Pilumnoides
+Panopeus
+Eurypanopeus
+Rhithropanopeus
+Dyspanopeus
+Etisus
+Atergatis
+Zosimus
+Lophozozymus
+Daira
+Carpilius
+Trapezia
+Tetralia
+Domecia
+Cymo
+Hapalocarcinus
+Hyastenus
+Camposcia
+Achaeus
+Oregonia
+Pugettia
+Loxorhynchus
+Libinia
+Mithrax
+Mithraculus
+Stenorhynchus
+Podochela
+Macropodia
+Eurynome
+Parthenope
+Daldorfia
+Aethra
+Homola
+Paromola
+Latreillia
+Cyclodorippe
+Homolodromia
+Dynomene
+Lithodes maja
+Neolithodes
+Paralomis
+Lopholithodes
+Phyllolithodes
+Hapalogaster
+Placetron
+Cryptolithodes
+Pylopagurus
+Pagurus bernhardus
+Anapagurus
+Spiropagurus
+Aniculus
+Ciliopagurus
+Trizopagurus
+Calcinus elegans
+Coenobita clypeatus
+Lomis
+Porcellana
+Pisidia
+Polyonyx
+Allopetrolisthes
+Aliaporcellana
+Albunea
+Lepidopa
+Blepharipoda
+Munida rugosa
+Cervimunida
+Pleuroncodes
+Eumunida
+Uroptychus
+Shinkaia
+Neocallichirus
+Trypaea
+Pestarella
+Jaxea
+Calocaris
+Nephropsis
+Thymops
+Thaumastocheles
+Eryma
+Glypheus
+Neoglyphea
+Laurentaeglyphea
+Stereomastis
+Willemoesia
+Palinurellus
+Projasus
+Panulirus argus
+Evibacus
+Arctides
+Scyllarides latus
+Petrarctus
 
 [drop]
 # Science words for a branch of the family tree, and "stygofauna", which means everything that lives in

@@ -54,3 +54,1262 @@ Kansai
 Ninoy Aquino
 O.R. Tambo
 Ben Gurion
+
+[add]
+Newark|newark liberty|ewr
+JFK|john f kennedy|kennedy airport|new york jfk
+LAX|los angeles international|los angeles
+Miami|miami international|mia
+San Francisco|san francisco international|sfo
+Orlando|orlando international|mco
+Las Vegas|mccarran|harry reid|las vegas airport
+Phoenix Sky Harbor|phoenix|phx
+Tampa|tampa international
+Fort Lauderdale|fort lauderdale hollywood
+Nashville|nashville international|bna
+Austin|austin bergstrom|aus
+Portland|portland international|pdx
+Westchester|white plains
+Islip|long island macarthur
+Stewart International|Newburgh
+Harrisburg
+Syracuse|Syracuse Hancock
+Rochester|Greater Rochester
+Key West|Key West International
+Pensacola|Pensacola International
+Orlando Sanford
+St. Pete-Clearwater
+Asheville
+Greensboro|piedmont triad
+Huntsville|Huntsville International
+Mobile|Mobile Regional
+Baton Rouge|Baton Rouge Metropolitan
+Lexington|Lexington Blue Grass|blue grass airport
+Dayton
+Green Bay
+Sioux Falls|Sioux Falls Regional
+Rapid City
+Billings
+Bozeman|Bozeman Yellowstone
+Missoula|Missoula Montana
+Jackson Hole
+Colorado Springs
+Aspen
+Vail|eagle county
+Corpus Christi|Corpus Christi International
+McAllen
+Wichita|Wichita Eisenhower
+Fayetteville Arkansas|northwest arkansas|Northwest Arkansas National|xna
+Santa Barbara|Santa Barbara Municipal
+Fresno|Fresno Yosemite
+Juneau|Juneau International
+Saipan|Saipan International
+Pago Pago|Pago Pago International
+Majuro|Marshall Islands International|amata kabua
+Palau|Roman Tmetuchl|palau international
+Tarawa|Bonriki|tarawa bonriki
+Funafuti|Funafuti International
+Honiara|Honiara Henderson|henderson field
+Port Vila|Bauerfield|port vila bauerfield
+Suva|Nausori|suva airport
+Nuku'alofa
+Niue|Hanan|niue airport
+Townsville|Townsville Airport
+Sunshine Coast|Sunshine Coast Airport
+Broome
+Logan|boston logan|boston
+Dulles|washington dulles
+San Jose|mineta san jose
+Oakland|Oakland International|oak
+Sacramento|Sacramento International|smf
+Ontario International|ontario airport
+John Wayne|santa ana airport|orange county airport|John Wayne Orange County|sna
+Burbank|hollywood burbank
+Long Beach Airport
+Palm Springs|Palm Springs International
+Kansas City|Kansas City International|mci
+St. Louis Lambert|lambert|st louis airport|St Louis|stl
+Indianapolis|Indianapolis International|ind
+Columbus|john glenn columbus|Columbus John Glenn|john glenn
+Cincinnati|cvg
+Cleveland Hopkins|Cleveland|cle
+Pittsburgh|Pittsburgh International|pit
+Raleigh-Durham|rdu
+Richmond|Richmond International
+Norfolk|Norfolk International
+Jacksonville|Jacksonville International
+Palm Beach|Palm Beach International|pbi
+Southwest Florida|fort myers|Southwest Florida International|rsw
+Sarasota|Sarasota Bradenton
+Savannah|Savannah Hilton Head
+New Orleans|louis armstrong new orleans|msy
+Memphis|Memphis International
+Louisville|Louisville Muhammad Ali|muhammad ali international
+Birmingham-Shuttlesworth|Birmingham Alabama
+San Antonio|San Antonio International
+El Paso|El Paso International
+Albuquerque|Albuquerque Sunport
+Tucson|Tucson International
+Reno-Tahoe|reno|Reno Tahoe International
+Boise|Boise Airport
+Spokane|Spokane International
+Anchorage|ted stevens anchorage|Anchorage International
+Fairbanks|Fairbanks International
+Kahului|maui airport|Kahului Maui
+Kona|Kona International
+Lihue|Lihue Kauai
+Hilo|Hilo International
+Milwaukee|mitchell|Milwaukee Mitchell
+Buffalo Niagara|buffalo
+Albany|Albany International
+Hartford|bradley|Bradley International
+Providence|tf green
+Manchester-Boston Regional|Manchester Boston
+Portland International Jetport|portland jetport|Portland Maine
+Burlington|Burlington International
+Omaha|eppley|Omaha Eppley|eppley airfield
+Des Moines|Des Moines International
+Oklahoma City|will rogers|Will Rogers World
+Tulsa|Tulsa International
+Little Rock|Little Rock Clinton|clinton national
+Grand Rapids
+Madison
+Charleston|Charleston International
+Myrtle Beach|Myrtle Beach International
+Greenville-Spartanburg
+Knoxville|Knoxville McGhee Tyson|mcghee tyson
+Chattanooga|Chattanooga Metropolitan
+Dallas Love Field|love field|Dallas Love
+Houston Hobby|hobby|William P Hobby
+Houston|george bush intercontinental|bush intercontinental|iah
+Hartsfield-Jackson|atlanta|atl
+O'Hare|chicago ohare|chicago
+Denver|denver international|dia|den
+Seattle-Tacoma|seattle|seatac
+Detroit Metro|detroit metropolitan|dtw|detroit
+Minneapolis-Saint Paul|minneapolis|msp
+Charlotte Douglas|charlotte
+Calgary|Calgary International|yyc
+Edmonton|Edmonton International
+Ottawa|Ottawa Macdonald Cartier
+Winnipeg|Winnipeg Richardson
+Halifax|Halifax Stanfield
+Quebec City|Quebec Jean Lesage
+Victoria|Victoria International
+Kelowna|Kelowna International
+Saskatoon|Saskatoon John G Diefenbaker
+Regina|Regina International
+St. John's|St John's International
+Billy Bishop
+Montreal Mirabel|mirabel
+Guadalajara|Guadalajara International|miguel hidalgo
+Monterrey|Monterrey International|mariano escobedo
+Tijuana|Tijuana International|abelardo l rodriguez
+Puerto Vallarta|Puerto Vallarta International|licenciado gustavo diaz ordaz
+Los Cabos|cabo|Los Cabos International|San Jose del Cabo
+Merida|Merida International
+Felipe Angeles
+Oaxaca
+Puerto Escondido
+Huatulco
+Mazatlan|Mazatlan International
+Acapulco
+Cozumel
+Tulum
+Guatemala City|la aurora
+San Salvador|Comalapa|monsenor oscar arnulfo romero
+Tegucigalpa|Toncontin
+Roatan
+Managua|Augusto C Sandino
+San Jose Costa Rica|juan santamaria
+Liberia Costa Rica|Daniel Oduber|liberia guanacaste
+Panama City|tocumen
+Havana|jose marti
+Varadero|Juan Gualberto Gomez
+Nassau|lynden pindling
+Montego Bay|sangster|Sangster International|montego bay sangster
+Kingston|norman manley
+Punta Cana|Punta Cana International|puj
+Santo Domingo|las americas
+Puerto Plata|Gregorio Luperon
+San Juan|luis munoz marin
+Aruba|queen beatrix
+Curacao|Hato International|curacao hato
+Barbados|grantley adams
+Port of Spain|piarco
+St. Maarten|princess juliana
+Antigua|V C Bird|antigua vc bird
+St. Lucia|hewanorra
+Grand Cayman|owen roberts
+Providenciales
+Bermuda|L F Wade|bermuda lf wade
+El Dorado|bogota
+Medellin|jose maria cordova
+Cartagena|Rafael Nunez|cartagena rafael nunez
+Cali|Alfonso Bonilla Aragon|cali bonilla aragon
+Caracas|maiquetia
+Quito|mariscal sucre
+Guayaquil|Jose Joaquin de Olmedo|guayaquil olmedo
+Lima|jorge chavez
+Cusco|Alejandro Velasco Astete|cusco velasco astete
+La Paz|el alto
+Santa Cruz|viru viru
+Santiago|arturo merino benitez
+Buenos Aires Ezeiza|ezeiza
+Aeroparque|jorge newbery
+Cordoba|Ingeniero Taravella|cordoba argentina
+Mendoza|El Plumerillo|mendoza plumerillo
+Montevideo|carrasco
+Asuncion|Silvio Pettirossi|asuncion pettirossi
+Sao Paulo Congonhas|congonhas
+Viracopos|campinas|Viracopos Campinas
+Rio de Janeiro Galeao|galeao|rio
+Santos Dumont|Santos Dumont Rio
+Brasilia|Brasilia Juscelino Kubitschek
+Belo Horizonte|confins
+Salvador|Deputado Luis Eduardo Magalhaes|salvador bahia
+Recife|Guararapes|recife guararapes
+Fortaleza|Pinto Martins|fortaleza pinto martins
+Manaus|Eduardo Gomes|manaus eduardo gomes
+Porto Alegre|Salgado Filho|porto alegre salgado filho
+Curitiba|Afonso Pena|curitiba afonso pena
+Florianopolis|Hercilio Luz|florianopolis hercilio luz
+Belem|Val de Cans|belem val de cans
+Natal|Sao Goncalo do Amarante|natal sao goncalo
+London City
+Birmingham|Birmingham Airport|bhx
+Bristol|Bristol Airport
+Glasgow|Glasgow Airport|gla
+Aberdeen|Aberdeen International
+Belfast|Belfast International
+Newcastle|Newcastle International
+Liverpool John Lennon|Liverpool John Lennon Airport
+East Midlands|East Midlands Airport
+Leeds Bradford|Leeds Bradford Airport
+Cardiff|Cardiff Airport
+Southampton|Southampton Airport
+Cork|Cork Airport
+Shannon|Shannon Airport
+Paris Beauvais|beauvais|Paris Beauvais Tille
+Nice|Nice Cote d'Azur|nice cote d azur
+Lyon|Lyon Saint Exupery
+Marseille|Marseille Provence
+Toulouse|Toulouse Blagnac
+Bordeaux|Bordeaux Merignac
+Nantes|Nantes Atlantique
+Geneva|Geneva Cointrin|geneva airport
+Basel|Mulhouse|euroairport basel mulhouse freiburg|Basel Mulhouse
+Schiphol|amsterdam|amsterdam airport schiphol|ams
+Eindhoven|Eindhoven Airport
+Rotterdam|Rotterdam The Hague
+Brussels Charleroi|charleroi
+Luxembourg|Luxembourg Findel|findel
+Berlin Brandenburg|ber|berlin
+Berlin Tegel|tegel
+Dusseldorf|Dusseldorf Airport|dus
+Hamburg|Hamburg Fuhlsbuttel|hamburg airport
+Cologne Bonn|Cologne Bonn Konrad Adenauer
+Stuttgart|Stuttgart Manfred Rommel
+Hanover
+Nuremberg|Nuremberg Albrecht Durer
+Leipzig|Leipzig Halle
+Frankfurt Hahn
+Salzburg|Salzburg W A Mozart|salzburg mozart
+Innsbruck|Innsbruck Kranebitten
+Prague|vaclav havel|Vaclav Havel Prague|prague ruzyne
+Warsaw Chopin|warsaw|Warsaw Chopin Airport|okecie
+Krakow|Krakow John Paul II|balice
+Gdansk|Gdansk Lech Walesa
+Wroclaw|Wroclaw Copernicus
+Budapest|Budapest Ferenc Liszt|ferihegy
+Bratislava|Bratislava M R Stefanik
+Bucharest|henri coanda|otopeni
+Sofia|Sofia Airport
+Belgrade|Belgrade Nikola Tesla
+Zagreb|Zagreb Franjo Tudman
+Split|Split Airport
+Dubrovnik|Dubrovnik Airport
+Ljubljana|Ljubljana Joze Pucnik
+Sarajevo|Sarajevo International
+Skopje|Skopje Alexander the Great|skopje international
+Tirana|Tirana Mother Teresa|rinas
+Podgorica|Podgorica Airport
+Thessaloniki|Thessaloniki Makedonia
+Heraklion|Heraklion Nikos Kazantzakis
+Rhodes|Rhodes Diagoras
+Corfu|Corfu Ioannis Kapodistrias
+Santorini|Santorini Thira
+Mykonos|Mykonos Airport
+Larnaca|Larnaca International
+Paphos|Paphos International
+Malta|Malta International|luqa
+Milan Malpensa|malpensa|Milan Malpensa Airport|mxp
+Milan Linate|linate|Milan Linate Airport
+Bergamo|orio al serio
+Venice Marco Polo|venice|Venice Marco Polo Airport
+Rome Ciampino|ciampino|Rome Ciampino Airport
+Naples|Naples Capodichino
+Catania|Catania Fontanarossa
+Palermo|Palermo Falcone Borsellino
+Bologna|Bologna Guglielmo Marconi
+Florence|Florence Peretola|amerigo vespucci
+Pisa|Pisa Galileo Galilei
+Turin|Turin Caselle
+Cagliari|Cagliari Elmas
+Bari|Bari Karol Wojtyla
+Malaga|Malaga Costa del Sol
+Alicante|Alicante Elche
+Valencia|Valencia Airport
+Seville|Seville San Pablo
+Bilbao|Bilbao Airport
+Palma de Mallorca|palma|Palma de Mallorca Airport|son sant joan
+Ibiza|Ibiza Airport
+Tenerife South|Tenerife Sur|reina sofia
+Tenerife North
+Gran Canaria|Gran Canaria Airport|gando
+Lanzarote|Lanzarote Cesar Manrique
+Fuerteventura|Fuerteventura Airport
+Menorca|Menorca Mahon
+Porto|Porto Francisco Sa Carneiro
+Faro|Faro Airport
+Madeira|funchal
+Ponta Delgada|Ponta Delgada Joao Paulo II
+Bergen|Bergen Flesland
+Trondheim|Trondheim Vaernes
+Stavanger|Stavanger Sola
+Tromso|Tromso Langnes
+Gothenburg|landvetter|Gothenburg Landvetter
+Stockholm Bromma|bromma
+Malmo|Malmo Sturup
+Billund|Billund Airport
+Aarhus|Aarhus Airport
+Reykjavik|keflavik
+Riga|Riga International
+Tallinn|Tallinn Lennart Meri
+Vilnius|Vilnius International
+Kyiv Boryspil|boryspil
+Minsk|Minsk National
+Chisinau|Chisinau International
+Moscow Sheremetyevo|sheremetyevo
+Moscow Domodedovo|domodedovo
+Moscow Vnukovo|vnukovo
+St Petersburg Pulkovo|pulkovo|St Petersburg Airport
+Istanbul Sabiha Gokcen|sabiha gokcen
+Ataturk
+Antalya|Antalya Airport
+Ankara|esenboga|Ankara Esenboga
+Izmir|Izmir Adnan Menderes
+Dalaman|Dalaman Airport
+Bodrum|Milas Bodrum
+Tbilisi|Tbilisi International
+Yerevan|zvartnots
+Baku|heydar aliyev
+Tehran Imam Khomeini|imam khomeini
+Baghdad|Baghdad International
+Kuwait|Kuwait International
+Bahrain|Bahrain International
+Muscat|Muscat International
+Dubai World Central|al maktoum
+Sharjah|Sharjah International
+Riyadh|king khalid|King Khalid International|riyadh king khalid
+Dammam|king fahd|King Fahd International|dammam king fahd
+Medina|Prince Mohammad bin Abdulaziz|medina airport
+Amman|queen alia|Queen Alia International|amman queen alia
+Beirut|Beirut Rafic Hariri|rafic hariri
+Damascus|Damascus International
+Doha|hamad|hamad international
+Casablanca|mohammed v|Mohammed V International|casablanca mohammed v
+Marrakech|menara|Marrakech Menara
+Tangier|Tangier Ibn Battouta
+Agadir|Agadir Al Massira
+Algiers|Houari Boumediene|algiers houari boumediene
+Tunis Carthage|tunis|Tunis Carthage International
+Hurghada|Hurghada International
+Sharm el Sheikh|Sharm el Sheikh International
+Luxor|Luxor International
+Borg El Arab|Borg El Arab Airport
+Addis Ababa|bole|Bole International|addis ababa bole
+Nairobi|jomo kenyatta|Jomo Kenyatta International|nairobi jkia|jkia
+Mombasa|Moi International|mombasa moi
+Kilimanjaro|Kilimanjaro International
+Dar es Salaam|julius nyerere|Julius Nyerere International|dar es salaam julius nyerere
+Zanzibar|Abeid Amani Karume|zanzibar international
+Entebbe|Entebbe International
+Kigali|Kigali International
+Lagos|murtala muhammed|Murtala Muhammed International|lagos murtala muhammed
+Abuja|Nnamdi Azikiwe International|abuja nnamdi azikiwe
+Accra|kotoka|Kotoka International|accra kotoka
+Dakar|blaise diagne|Blaise Diagne International|dakar blaise diagne
+Abidjan|Felix Houphouet Boigny|abidjan felix houphouet boigny
+Cape Town|Cape Town International|cpt
+King Shaka|durban
+O.R. Tambo|johannesburg|joburg
+Lanseria|Lanseria International
+Windhoek|Hosea Kutako|windhoek hosea kutako
+Victoria Falls|Victoria Falls International
+Harare|Robert Gabriel Mugabe International|harare international
+Lusaka|Kenneth Kaunda International|lusaka kenneth kaunda
+Gaborone|Sir Seretse Khama|gaborone sir seretse khama
+Maputo|Maputo International
+Mauritius|sir seewoosagur ramgoolam
+Seychelles|Seychelles International|mahe
+Antananarivo|Ivato|antananarivo ivato
+Luanda|Quatro de Fevereiro|luanda quatro de fevereiro
+Kinshasa|N'djili|kinshasa ndjili
+Douala|Douala International
+Khartoum|Khartoum International
+Indira Gandhi|delhi|delhi airport
+Chhatrapati Shivaji|mumbai|bombay airport
+Bangalore|kempegowda|bengaluru
+Chennai|Chennai International|maa
+Kolkata|netaji subhas chandra bose
+Hyderabad|rajiv gandhi|Rajiv Gandhi International|hyderabad rgia
+Kochi|cochin|Cochin International|cok
+Goa|dabolim|mopa
+Ahmedabad|Sardar Vallabhbhai Patel|ahmedabad svpi
+Pune|Pune Airport
+Jaipur|Jaipur International
+Lucknow|Chaudhary Charan Singh|lucknow airport
+Amritsar|Sri Guru Ram Dass Jee|amritsar airport
+Thiruvananthapuram|trivandrum|Trivandrum International
+Navi Mumbai
+Noida|jewar
+Karachi|jinnah|Jinnah International|karachi jinnah
+Lahore|allama iqbal|Allama Iqbal International|lahore allama iqbal
+Islamabad|Islamabad International|new islamabad
+Dhaka|shahjalal|Hazrat Shahjalal International|dhaka shahjalal
+Kathmandu|tribhuvan|Tribhuvan International|kathmandu tribhuvan
+Colombo|bandaranaike|Bandaranaike International|colombo bandaranaike
+Male|velana|Velana International|male velana
+Kabul|Hamid Karzai International|kabul hamid karzai
+Tashkent|Tashkent Islam Karimov|tashkent international
+Almaty|Almaty International
+Astana|Nursultan Nazarbayev|astana international
+Bishkek|Manas International|bishkek manas
+Ulaanbaatar|Chinggis Khaan International|ulaanbaatar new
+Beijing Capital|beijing|pek
+Shanghai Hongqiao|hongqiao|Shanghai Hongqiao International
+Shanghai Pudong|pudong|pvg
+Shenzhen|bao an|Shenzhen Bao'an|shenzhen baoan
+Chengdu Tianfu|tianfu|Chengdu Tianfu International
+Chengdu Shuangliu|shuangliu|Chengdu Shuangliu International
+Chongqing|jiangbei|Chongqing Jiangbei
+Kunming|changshui|Kunming Changshui
+Xian|xianyang|Xi'an Xianyang|xian xianyang
+Hangzhou|xiaoshan|Hangzhou Xiaoshan
+Nanjing|lukou|Nanjing Lukou
+Wuhan|tianhe|Wuhan Tianhe
+Xiamen|Xiamen Gaoqi|Xiamen Xiang'an
+Qingdao|Qingdao Jiaodong
+Changsha|Changsha Huanghua
+Zhengzhou|Zhengzhou Xinzheng
+Shenyang|Shenyang Taoxian
+Dalian|Dalian Zhoushuizi
+Harbin|Harbin Taiping
+Tianjin|Tianjin Binhai
+Urumqi|Urumqi Diwopu|urumqi tianshan
+Haikou|Haikou Meilan
+Sanya|Sanya Phoenix
+Fuzhou|Fuzhou Changle
+Guiyang|Guiyang Longdongbao
+Nanning|Nanning Wuxu
+Lhasa|Lhasa Gonggar
+Macau|Macau International
+Taipei Songshan|songshan|Taipei Songshan Airport
+Kaohsiung|Kaohsiung International
+Seoul Gimpo|gimpo|Gimpo International
+Busan|gimhae|Gimhae International|busan gimhae
+Jeju|Jeju International
+Osaka Itami|itami|Osaka Itami Airport
+Chubu Centrair|centrair|nagoya|Chubu Centrair International|nagoya centrair
+New Chitose|sapporo
+Fukuoka|Fukuoka Airport
+Naha|okinawa|Naha Airport|okinawa naha
+Kobe|Kobe Airport
+Sendai|Sendai Airport
+Hiroshima|Hiroshima Airport
+Pyongyang|sunan|Sunan International|pyongyang sunan
+Vladivostok
+Bangkok Don Mueang|don mueang|Don Mueang International|dmk
+Phuket|Phuket International
+Chiang Mai|Chiang Mai International
+Krabi|Krabi International
+Koh Samui|samui|Samui Airport
+Hanoi|noi bai|Noi Bai International|hanoi noi bai
+Ho Chi Minh City|tan son nhat|saigon|Tan Son Nhat International|ho chi minh tan son nhat
+Da Nang|Da Nang International
+Long Thanh|Long Thanh International
+Phnom Penh|Techo International|phnom penh techo
+Siem Reap|Siem Reap Angkor
+Vientiane|Wattay International|vientiane wattay
+Yangon|Yangon International
+Penang|Penang International
+Kota Kinabalu|Kota Kinabalu International
+Kuching|Kuching International
+Langkawi|Langkawi International
+Changi|singapore|singapore changi
+Soekarno-Hatta|jakarta|cgk
+Bali|ngurah rai|denpasar
+Surabaya|Juanda International|surabaya juanda
+Yogyakarta|Yogyakarta International|kulon progo
+Medan|kualanamu|Kualanamu International|medan kualanamu
+Ninoy Aquino|manila|naia
+Clark|Clark International
+Cebu|mactan cebu|Mactan Cebu International
+Davao|Francisco Bangoy|davao international
+Brunei|Brunei International
+Dili|Presidente Nicolau Lobato|dili international
+Port Moresby|Jacksons International|port moresby jacksons
+Sydney|sydney kingsford smith|kingsford smith
+Brisbane|Brisbane Airport|bne
+Perth|Perth Airport|per
+Adelaide|Adelaide Airport
+Gold Coast|Gold Coast Airport|coolangatta
+Cairns|Cairns Airport
+Darwin|Darwin International
+Hobart|Hobart International
+Canberra|Canberra Airport
+Western Sydney|badgerys creek
+Christchurch|Christchurch International
+Wellington|Wellington International
+Queenstown|Queenstown Airport
+Nadi|Nadi International
+Papeete|faaa|tahiti
+Noumea|La Tontouta|noumea tontouta
+Apia|Faleolo|apia faleolo
+Guam|Guam International|antonio b won pat
+Tonga|Fua'amotu|tongatapu
+Rarotonga|Rarotonga International
+Easter Island|mataveri|Mataveri International
+Galapagos|Seymour Galapagos
+honolulu|Daniel K Inouye|daniel k inouye international
+ohare|O'Hare International|ord
+Chicago Rockford
+Gary Chicago
+Valley International|harlingen
+Laredo International
+Midland International
+Lubbock Preston Smith
+Amarillo Rick Husband
+Jackson Medgar Evers
+Gulfport Biloxi
+Montgomery Regional
+Tri-Cities
+Columbia Metropolitan
+Wilmington International
+Newport News
+reagan national|Ronald Reagan Washington|dca
+baltimore washington|BWI|baltimore
+philadelphia|Philadelphia International|phl
+Atlantic City International
+Trenton Mercer
+Lehigh Valley
+Wilkes Barre Scranton
+Republic Airport
+Teterboro
+Worcester Regional
+Bangor International
+Tallahassee International
+Gainesville Regional
+Daytona Beach International
+Melbourne Orlando
+Punta Gorda
+Northwest Florida Beaches|panama city beach
+Destin Fort Walton Beach
+Hilton Head
+Augusta Regional
+Shreveport Regional
+Lafayette Regional
+Springfield Branson
+Fargo Hector
+Bismarck Municipal
+Billings Logan
+Glacier Park International
+salt lake city|Salt Lake City International|slc
+las vegas|Las Vegas Harry Reid|las
+Phoenix Mesa Gateway
+san diego|San Diego International|lindbergh field|san
+Long Beach
+San Luis Obispo
+Monterey Regional
+Eugene
+Medford Rogue Valley
+Seattle Paine Field|paine field
+Boeing Field
+Ketchikan
+honolulu|Honolulu International|hnl
+Aguadilla
+Ponce
+Cyril E King|st thomas
+Henry E Rohlsen|st croix
+vancouver|Vancouver International|yvr
+Thunder Bay
+Fredericton
+Moncton
+Charlottetown
+Whitehorse
+Yellowknife
+Iqaluit
+Gander International
+Goose Bay
+Hamilton John C Munro
+London Ontario
+Windsor
+Kitchener Waterloo
+Abbotsford
+Prince George
+Kamloops
+Nanaimo
+Deer Lake
+mexico city|Mexico City International|benito juarez|mex
+cancun|Cancun International|cun
+Chihuahua International
+Hermosillo
+Culiacan
+La Paz Mexico
+Leon Bajio|del bajio
+Queretaro International
+Aguascalientes
+San Luis Potosi
+Morelia
+Veracruz
+Villahermosa
+Tuxtla Gutierrez
+Ciudad Juarez
+Mexicali
+Toluca
+Puebla
+Zihuatanejo|ixtapa zihuatanejo
+Manzanillo
+Chetumal
+Campeche
+Durango
+Torreon
+Mundo Maya
+Palmerola
+Ramon Villeda Morales|san pedro sula
+Panama Pacifico
+Belize Philip Goldson|belize city
+Frank Pais|holguin
+Antonio Maceo|santiago de cuba
+Abel Santamaria|santa clara cuba
+Cayo Coco
+Grand Bahama International|freeport
+Exuma International
+Ian Fleming International
+Toussaint Louverture|port au prince
+Cap Haitien
+La Romana
+Cibao International|santiago dominican
+Samana El Catey
+Flamingo International|bonaire
+Clayton J Lloyd|anguilla
+Robert L Bradshaw|st kitts
+Vance W Amory|nevis
+Douglas Charles|dominica
+Argyle International|st vincent
+Maurice Bishop|grenada
+George F L Charles
+A N R Robinson|tobago
+Cheddi Jagan|georgetown guyana
+Johan Adolf Pengel|paramaribo
+Felix Eboue|cayenne
+Charles Kirkconnell
+Terrance B Lettsome|tortola
+Martinique Aime Cesaire|aime cesaire
+Pointe a Pitre|guadeloupe
+Gustaf III|st barts
+el dorado|El Dorado International|bog
+Ernesto Cortissoz|barranquilla
+Simon Bolivar Santa Marta|santa marta
+Matecana|pereira
+San Andres Gustavo Rojas Pinilla|san andres
+Palonegro|bucaramanga
+La Chinita|maracaibo
+Arturo Michelena|valencia venezuela
+Santiago Marino|margarita island
+Rodriguez Ballon|arequipa
+Juliaca
+Iquitos
+Piura
+Trujillo Peru
+Jorge Wilstermann|cochabamba
+Punta Arenas
+Calama
+Antofagasta
+Iquique
+Puerto Montt
+Bariloche|san carlos de bariloche
+Ushuaia Malvinas Argentinas|ushuaia
+El Calafate
+Iguazu|cataratas del iguazu
+Rosario Islas Malvinas
+Salta
+Tucuman
+Mar del Plata
+Neuquen
+Comodoro Rivadavia
+Punta del Este|laguna del sauce
+Guarani International|ciudad del este
+sao paulo guarulhos|Guarulhos|gru
+Pampulha
+Augusto Severo
+Marechal Cunha Machado|sao luis
+Zumbi dos Palmares|maceio
+Santa Maria Aracaju
+Presidente Castro Pinto|joao pessoa
+Marechal Rondon|cuiaba
+Santa Genoveva|goiania
+Campo Grande
+Vitoria Eurico de Aguiar Salles|vitoria brazil
+Foz do Iguacu
+Porto Seguro
+Navegantes
+Londrina
+Ribeirao Preto
+Uberlandia
+Teresina
+Macapa
+Boa Vista
+Porto Velho
+Rio Branco
+Fernando de Noronha
+heathrow|London Heathrow|lhr
+gatwick|London Gatwick|lgw
+stansted|London Stansted|stn
+luton|London Luton|ltn
+London Southend
+manchester|Manchester Airport|man
+edinburgh|Edinburgh Airport|edi
+Glasgow Prestwick|prestwick
+Inverness
+George Best Belfast City|belfast city
+City of Derry
+Teesside International
+Doncaster Sheffield
+Humberside
+Exeter
+Newquay Cornwall
+Bournemouth
+Norwich
+Isle of Man|ronaldsway
+Jersey Airport
+Guernsey Airport
+Kirkwall
+Sumburgh
+Stornoway
+dublin|Dublin Airport|dub
+Ireland West Knock|knock
+Kerry Airport
+charles de gaulle|Charles de Gaulle Airport|cdg|roissy
+Strasbourg
+Lille Lesquin
+Montpellier
+Biarritz
+Bastia
+Ajaccio
+Figari
+Brest Bretagne
+Rennes
+Clermont Ferrand
+Grenoble Isere
+Chambery
+Pau
+Perpignan
+Tarbes Lourdes
+Carcassonne
+Bergerac
+Limoges
+La Rochelle
+Brive
+Rodez
+Nimes
+Avignon
+Toulon Hyeres
+Cannes Mandelieu
+Le Bourget
+zurich|Zurich Kloten|zrh
+Bern
+Lugano
+Sion
+Maastricht Aachen
+Groningen Eelde
+brussels|Brussels Zaventem|bru
+Antwerp
+Liege
+Ostend Bruges
+frankfurt|Frankfurt am Main|fra
+munich|Munich Franz Josef Strauss|muc
+Berlin Schonefeld|schonefeld
+Berlin Tempelhof|tempelhof
+Hannover Langenhagen
+Dresden
+Bremen
+Dortmund
+Munster Osnabruck
+Paderborn Lippstadt
+Karlsruhe Baden Baden
+Friedrichshafen
+Memmingen
+Weeze
+Saarbrucken
+Erfurt Weimar
+Rostock Laage
+Lubeck
+Sylt
+vienna|Vienna International|schwechat|vie
+Graz
+Linz
+Klagenfurt
+Brno
+Ostrava
+Kosice
+Warsaw Modlin
+Poznan Lawica
+Katowice
+Rzeszow
+Lodz
+Szczecin
+Bydgoszcz
+Lublin
+Debrecen
+Bucharest Baneasa
+Cluj Napoca
+Timisoara
+Iasi
+Sibiu
+Constanta
+Varna
+Burgas
+Plovdiv
+Nis
+Zadar
+Pula
+Rijeka
+Mostar
+Banja Luka
+Tivat
+Ohrid
+Pristina Adem Jashari|pristina
+athens|Athens Eleftherios Venizelos|ath
+Chania
+Kos
+Zakynthos
+Kefalonia
+Kalamata
+Preveza Aktion
+Skiathos
+Ercan
+rome fiumicino|Rome Fiumicino Leonardo da Vinci|fco|leonardo da vinci
+Venice Treviso
+Genoa Cristoforo Colombo
+Verona Villafranca
+Olbia Costa Smeralda
+Alghero
+Brindisi
+Lamezia Terme
+Reggio Calabria
+Pescara
+Ancona
+Trieste
+Trapani
+Comiso
+Lampedusa
+madrid barajas|Madrid Barajas Adolfo Suarez|mad
+barcelona el prat|Barcelona El Prat Josep Tarradellas|bcn
+Tenerife Norte|los rodeos
+La Palma
+Girona Costa Brava
+Reus
+Santiago de Compostela
+A Coruna
+Vigo
+Asturias
+Santander
+San Sebastian
+Zaragoza
+Murcia
+Almeria
+Granada
+Jerez
+Valladolid
+Pamplona
+lisbon|Lisbon Humberto Delgado|portela
+Lajes
+Gibraltar
+Andorra
+oslo gardermoen|Oslo Airport|gardermoen
+Oslo Torp|sandefjord torp
+Oslo Rygge
+Bodo
+Alesund
+Kristiansand
+Haugesund
+Harstad Narvik|evenes
+Kirkenes
+Longyearbyen|svalbard
+stockholm arlanda|Stockholm Arlanda Airport|arn
+Stockholm Skavsta
+Stockholm Vasteras
+Lulea
+Umea
+Kiruna
+Ostersund
+Visby
+copenhagen|Copenhagen Kastrup|cph
+Aalborg
+Bornholm
+Faroe Islands Vagar|vagar
+Nuuk
+Kangerlussuaq
+Ilulissat
+helsinki vantaa|Helsinki Airport|hel
+Oulu
+Rovaniemi
+Tampere
+Turku
+Kittila
+Ivalo
+Reykjavik Domestic
+Akureyri
+Kaunas
+Palanga
+Kyiv Zhuliany|zhuliany
+Lviv
+Odesa
+Kharkiv
+Dnipro
+Moscow Zhukovsky
+Kazan
+Sochi
+Yekaterinburg Koltsovo
+Novosibirsk Tolmachevo
+Krasnoyarsk
+Irkutsk
+Khabarovsk
+Kaliningrad Khrabrovo
+Murmansk
+Samara Kurumoch
+Rostov Platov
+Krasnodar
+Mineralnye Vody
+Ufa
+Perm
+Omsk
+Tyumen
+Yakutsk
+Magadan
+Petropavlovsk Kamchatsky
+Yuzhno Sakhalinsk
+Norilsk
+istanbul|Istanbul Airport|ist
+Trabzon
+Adana
+Gaziantep
+Kayseri
+Nevsehir Kapadokya|cappadocia
+Diyarbakir
+Erzurum
+Van
+Batumi
+Kutaisi
+Ganja
+Tehran Mehrabad|mehrabad
+Mashhad
+Isfahan
+Shiraz
+Tabriz
+Kish Island
+Erbil
+Basra
+Sulaymaniyah
+Najaf
+Doha International
+abu dhabi|Abu Dhabi International|zayed international
+dubai|Dubai International|dxb
+Ras Al Khaimah
+Fujairah
+Al Ain
+Salalah
+king abdulaziz|King Abdulaziz International|jeddah
+Abha
+Taif
+Tabuk
+Al Ula
+Neom Bay
+Sanaa
+Aden
+Aqaba King Hussein
+Aleppo
+ben gurion|Ben Gurion Airport|tlv
+Ramon Airport|eilat ramon
+cairo|Cairo International|cai
+Sphinx International
+New Administrative Capital
+Aswan
+Marsa Alam
+Fes Saiss
+Rabat Sale
+Oujda
+Essaouira
+Ouarzazate
+Oran Ahmed Ben Bella
+Constantine
+Monastir Habib Bourguiba
+Djerba Zarzis
+Enfidha Hammamet
+Tripoli Mitiga
+Benghazi Benina
+Port Sudan
+Asmara
+Djibouti Ambouli
+Mogadishu Aden Adde
+Hargeisa Egal
+Wilson Airport
+Kisumu
+Eldoret
+Malindi
+Bujumbura
+Arusha
+Mwanza
+Kamuzu International|lilongwe
+Chileka|blantyre
+Harry Mwanga Nkumbula|livingstone
+Simon Mwansa Kapwepwe|ndola
+Joshua Mqabuko Nkomo|bulawayo
+Maun
+Kasane
+Walvis Bay
+Port Elizabeth|chief dawid stuurman
+East London
+George Airport
+Bloemfontein Bram Fischer
+Kruger Mpumalanga
+Moshoeshoe I|maseru
+King Mswati III|sikhuphe
+Beira
+Vilankulo
+Nampula
+Pemba Mozambique
+Fascene|nosy be
+Roland Garros Reunion|reunion
+Prince Said Ibrahim|comoros
+Angola International|dr antonio agostinho neto
+Lubumbashi
+Goma
+Maya Maya|brazzaville
+Pointe Noire
+Leon M'ba|libreville
+Yaounde Nsimalen
+Malabo
+Sao Tome
+Mallam Aminu Kano|kano
+Port Harcourt International
+Enugu Akanu Ibiam
+Kumasi
+Lome Gnassingbe Eyadema|lome
+Cadjehoun|cotonou
+Ouagadougou
+Niamey Diori Hamani
+Bamako Senou|modibo keita
+Leopold Sedar Senghor
+Banjul
+Conakry Gbessia
+Freetown Lungi
+Roberts International|monrovia
+Nouakchott Oumtounsy
+Amilcar Cabral|sal cape verde
+Nelson Mandela International|praia
+Bissau
+N'Djamena
+Bangui
+Calicut International|kozhikode
+Mangalore International
+Coimbatore
+Madurai
+Tiruchirappalli
+Visakhapatnam
+Bhubaneswar Biju Patnaik
+Patna Jay Prakash Narayan
+Varanasi Lal Bahadur Shastri
+Guwahati Lokpriya Gopinath Bordoloi
+Bagdogra
+Srinagar
+Leh Kushok Bakula Rimpochee|leh
+Chandigarh
+Indore Devi Ahilya Bai Holkar
+Bhopal Raja Bhoj
+Nagpur Dr Babasaheb Ambedkar
+Raipur
+Ranchi
+Dehradun Jolly Grant
+Port Blair Veer Savarkar
+Udaipur
+Jodhpur
+Surat
+Vadodara
+Peshawar Bacha Khan
+Multan
+Faisalabad
+Quetta
+Sialkot
+Shah Amanat|chittagong
+Osmani|sylhet
+Pokhara International
+Gautam Buddha International|bhairahawa
+Paro International|paro
+Mattala Rajapaksa
+Gan International
+Kandahar
+Mazar i Sharif
+Herat
+Samarkand
+Bukhara
+Shymkent
+Osh
+Dushanbe
+Ashgabat
+beijing daxing|Beijing Daxing International|pkx
+guangzhou baiyun|Guangzhou Baiyun International|can
+Hefei Xinqiao
+Jinan Yaoqiang
+Taiyuan Wusu
+Shijiazhuang Zhengding
+Lanzhou Zhongchuan
+Xining Caojiabao
+Yinchuan Hedong
+Hohhot Baita
+Nanchang Changbei
+Wenzhou Longwan
+Ningbo Lishe
+Zhuhai Jinwan
+Guilin Liangjiang
+Lijiang Sanyi
+Zhangjiajie Hehua
+Huangshan Tunxi
+Wuxi Sunan Shuofang
+Changchun Longjia
+Yantai Penglai
+hong kong|Hong Kong International|chek lap kok|hkg
+Kai Tak
+taoyuan|Taiwan Taoyuan International|tpe
+Taichung
+haneda|Tokyo Haneda|hnd|haneda airport
+narita|Tokyo Narita|nrt|narita international
+kansai|Kansai International|kix
+Kagoshima
+Kumamoto
+Nagasaki
+Oita
+Miyazaki
+Matsuyama
+Takamatsu
+Kochi Ryoma
+Okayama
+Komatsu
+Niigata
+Hakodate
+Asahikawa
+Kushiro
+Memanbetsu
+Aomori
+Akita
+Yamagata
+Hanamaki
+Shizuoka
+Ibaraki
+Ishigaki
+Miyako Shimojishima
+incheon|Incheon International|icn
+Daegu
+Cheongju
+Yangyang
+Muan
+suvarnabhumi|Suvarnabhumi Airport|bkk
+Chiang Rai Mae Fah Luang
+Hat Yai
+U-Tapao|pattaya u tapao
+Udon Thani
+Khon Kaen
+Cam Ranh|nha trang cam ranh
+Phu Quoc International
+Cat Bi|hai phong
+Phu Bai|hue
+Lien Khuong|da lat
+Van Don
+Sihanoukville
+Luang Prabang
+Mandalay International
+Naypyidaw
+kuala lumpur|Kuala Lumpur International|klia
+Sultan Abdul Aziz Shah|subang
+Senai|johor bahru senai
+Miri
+Sandakan
+Tawau
+Kota Bharu
+Ipoh
+Malacca
+changi|Changi Airport|sin
+Seletar
+Halim Perdanakusuma
+Adisucipto
+Sultan Hasanuddin|makassar
+Lombok International|zainuddin abdul madjid
+Sam Ratulangi|manado
+Sultan Aji Muhammad Sulaiman|balikpapan
+Hang Nadim|batam
+Minangkabau International|padang
+Sultan Mahmud Badaruddin II|palembang
+Sultan Iskandar Muda|banda aceh
+Komodo Airport|labuan bajo
+Sentani|jayapura
+Ahmad Yani|semarang
+Husein Sastranegara|bandung
+Kertajati
+Iloilo International
+Bacolod Silay
+Puerto Princesa
+Kalibo International
+Godofredo P Ramos|caticlan|boracay
+Bohol Panglao
+Laguindingan
+Zamboanga
+Nadzab|lae
+Bora Bora
+Pohnpei
+Chuuk
+Kosrae
+Yap
+Nauru International
+Christmas Island
+Cocos Islands
+Norfolk Island
+Lord Howe Island
+melbourne|Melbourne Tullamarine|mel|tullamarine
+Melbourne Avalon|avalon
+Newcastle Williamtown
+Launceston
+Alice Springs
+Ayers Rock|uluru connellan
+Ballina Byron
+Mackay
+Rockhampton
+Hamilton Island
+Proserpine Whitsunday Coast
+Karratha
+Port Hedland
+Kalgoorlie
+Mildura
+Albury
+Wagga Wagga
+auckland|Auckland Airport|akl
+Dunedin
+Hamilton New Zealand
+Rotorua
+Napier Hawke's Bay
+Nelson
+Palmerston North
+Tauranga
+Invercargill
+New Plymouth

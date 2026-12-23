@@ -103,6 +103,180 @@ Hot Vimto|hot vimto
 Ponche navideño|ponche navideno|ponche de navidad|mexican christmas punch
 Cocoa tea|cocoa tea jamaica
 Bovril|bovril drink
+# More drinks served hot: coffee-bar and tea-house names without a filter word, and hot drinks from around the world
+Teh tarik
+Kopi
+Kopi tarik
+Kopi tubruk
+Tinto
+Cafezinho
+Cortado
+Galao
+Bica
+Red eye
+Long black
+Short black
+Piccolo
+Cafe bombon
+Cafe touba
+Marocchino
+Bicerin
+Sencha
+Gyokuro
+Bancha
+Kukicha
+Hojicha
+Genmaicha
+Sobacha
+Pu erh|puer
+Oolong
+Longjing|dragon well
+Da hong pao
+Lapsang souchong
+Assam
+Darjeeling
+Keemun
+Ceylon
+Irish breakfast
+Rooibos
+Guayusa
+Tisane
+Kadha
+Masala doodh
+Sekoteng
+Wedang ronde
+Wedang uwuh
+Caro
+Inka
+Pero
+Barleycup
+Mate cocido
+Emoliente
+Qishr
+Bunna|buna
+Kahwa|kahwah
+Gahwa
+Sulaimani
+Doodh patti
+Po cha
+Atay
+Karak
+Chocolate santafereno
+Tsokolate
+Submarino
+Avena caliente
+Yuja cha
+Saenggang cha
+Boricha
+Daechu cha
+Mint infusion
+Lemon and ginger
+Hot honey water
+Hot apple juice
+Ginger and honey
+Oxo drink
+Cafe con miel
+Cappuccino
+Cortadito
+Cuban colada|colada
+Turkish coffee
+Moka pot coffee
+Pour over
+Percolator coffee
+Breve
+Cafe breve
+Gibraltar
+Antoccino
+Hot buttered milk
+Milk and honey
+Beetroot latte
+Matcha latte
+London fog
+Chaga
+Mushroom coffee
+Dandelion coffee
+Acorn coffee
+Einspänner
+Franziskaner
+Kapuziner
+Verlängerter
+Kleiner Brauner
+Grosser Brauner
+Café solo
+Leche manchada|Cafe manchado
+Garoto
+Meia de leite
+Abatanado
+Carioca|Cafe carioca
+Lágrima
+Guayoyo
+Marrón|Cafe marron
+Perico
+Tetero
+Café lechero
+Café chorreado
+Café pasado
+Café noisette|Noisette
+Café allongé
+Café viennois
+Grand crème
+Caramel apple spice
+Xocolatl
+Pinole
+Atol shuco
+Atol de piña
+Atol de plátano
+Atole de maicena|Maizena
+Tojorí
+Mate de leche
+Amazake
+Shogayu
+Kuzuyu
+Soba-yu|Sobayu
+Kashaya|Kashayam
+Kesar doodh|Saffron milk|Kesar milk
+Ragi java|Ragi drink
+Sbiten
+Nyponsoppa|Rosehip soup
+Slemp
+Kwast
+Oralet
+Zhourat
+Ainar|Aynar|Caraway drink
+Moghat
+Halabessa|Hummus el sham
+Ataya
+Kinkeliba
+Uji
+Hausa koko
+Akamu|Ogi|Pap drink
+Atmit
+Sarabba
+STMJ|Susu telur madu jahe
+Wedang secang
+Bir pletok
+Susu jahe|Ginger milk
+Nam khing|Hot ginger drink
+Apfelpunsch
+Carioca de limão
+Cinnamon milk
+Cardamom milk|Elaichi milk
+Chukku vellam|Dry ginger water
+Chocolate de agua
+Hot Jell-O|Hot jello drink
+Hot Tang
+Honey milk|Hot honey milk
+Date milk|Hot date milk
+Hot barley water
+Ginger infusion|Ginger water
+Moon milk
+Hot Nesquik
+Morocho
+Bournvita
+Blåbärssoppa
+Anijsmelk
+Bajigur
+Jeera water
 
 [drop]
 # Served cold or iced, or bottled and canned cold drinks that only got in because they have "tea", "coffee",
@@ -151,3 +325,18 @@ Coconut coffee
 Winter melon tea
 Peach tea
 soda sua hot ga
+# Cold coffee-bar and tea-shop drinks the filter's words let in.
+Coffee milkshake
+Cold coffee
+Cold brew tonic
+Coconut cold brew
+Cold foam cold brew
+Cappuccino freddo
+Coffee jelly drink
+Coconut milk tea
+Chai smoothie
+# Cold malt sodas and shots that the words "malt" and "hot" (in "shot") let in.
+Malta Carib
+Malt og Appelsín
+Turmeric shot
+Cayenne shot

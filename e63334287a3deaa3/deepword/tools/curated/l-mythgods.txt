@@ -127,6 +127,7 @@ viracocha
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Æsir|Aesir
 # Egypt.
@@ -232,6 +233,1232 @@ Rhiannon
 Cerridwen
 Mithra|mithras
 Anahita
+hercules|heracles
+# Second pass: more real answers.
+Bor|borr
+Buri
+Dagr
+Nott
+Thrud
+Rind|rindr
+Gullveig
+Hnoss
+Gersemi
+Nehalennia
+Tuisto
+Mannus
+Saxnot
+Tamfana
+Sinthgunt
+Sunna
+Hretha
+Zisa
+Holda|frau holle
+Bil
+Irpa
+Thorgerdr Holgabrudr
+Beyla
+Byggvir
+Fjorgyn
+Baduhenna
+Irmin
+Shu
+Tefnut
+Mut
+Min
+Khepri
+Heka
+Hu
+Sia
+Seshat
+Nefertem
+Imhotep
+Anhur|onuris
+Anuket
+Satet|satis
+Heqet
+Meskhenet
+Renenutet
+Shai
+Wepwawet
+Nun
+Naunet
+Amunet
+Kek
+Kauket
+Heh
+Hauhet
+Ogdoad
+Ennead
+Sokar|seker
+Tatenen
+Aker
+Ammit
+Babi
+Bat
+Mafdet
+Pakhet
+Menhit
+Mehen
+Mehet-Weret
+Meretseger
+Nehebkau
+Nemty
+Nepri
+Qetesh
+Resheph
+Sopdet
+Sopdu
+Tayt
+Wosret
+Ihy
+Hatmehit
+Banebdjedet
+Apis
+Mnevis
+Buchis
+Khenti-Amentiu
+Andjety
+Ash
+Ha
+Hedetet
+Hemen
+Heryshaf
+Iah
+Iusaaset
+Kebechet
+Maahes
+Mandulis
+Dedun
+Apedemak
+Nebethetepet
+Renpet
+Shed
+Tutu
+Unut
+Wadj-wer
+Duamutef
+Imsety
+Qebehsenuef
+Four Sons of Horus
+Amun-Ra|amon ra|amen ra
+Ra-Horakhty
+Hermanubis
+Medjed
+Hesat
+Sebiumeker
+Arensnuphis
+Ninhursag
+Ninlil
+Ninurta
+Nergal
+Ereshkigal
+Nabu
+Ashur
+Dumuzid|tammuz|dumuzi
+Apsu|abzu
+Lahmu
+Kingu|qingu
+Ningal
+Ningishzida
+Ninazu
+Nusku
+Gibil
+Ishkur
+Ninmah
+Nintu
+Namtar
+Neti
+Pazuzu
+Erra
+Ishum
+Zababa
+Shara
+Lugalbanda
+Nammu
+Enbilulu
+Ennugi
+Enmesharra
+Papsukkal
+Bau
+Ninisina
+Ningirsu
+Lulal
+Shulpae
+Pabilsag
+Ninimma
+Lisin
+Amurru|martu
+Ishtaran
+Tishpak
+Sebitti
+Igigi
+Mamitu
+Belet-ili
+Aruru
+Bel
+Urash
+Belili
+Gatumdug
+Gugalanna
+Hendursaga
+Ilaba
+Inzak
+Meskilak
+Ninsianna
+Kittum
+Sherida
+Bunene
+Ninsikila
+Ninmug
+Asalluhi
+Emesh
+Enten
+Mot
+Eshmun
+Tanit
+Baal Hammon
+Yarikh
+Kotharat
+Attar
+Chemosh
+Milcom
+Qos
+Baal Zebub
+Baal Peor
+Sydyk
+Elagabal|elagabalus
+Wadd
+Almaqah
+Dhat-Badan
+Amm
+Orotalt
+Quzah
+Yaghuth
+Abgal
+Azizos
+Monimos
+Aglibol
+Atarsamain
+Teshub
+Tarhunt|tarhunz
+Kumarbi
+Telipinu
+Hannahanna
+Inara
+Arinniti
+Istanu
+Kaskuh
+Arma
+Shimige
+Alalu
+Lelwani
+Wurusemu
+Pirwa
+Rundas
+Sandas|santas
+Ishara
+Nupatik
+Astabi
+Haldi|khaldi
+Shivini
+Humban
+Napirisha
+Pinikir
+Nahhunte
+Vohu Manah
+Asha Vahishta
+Kshathra Vairya
+Haurvatat
+Amesha Spentas
+Atar
+Verethragna|bahram
+Sraosha
+Rashnu
+Zurvan
+Apam Napat
+Drvaspa
+Ashi
+Daena
+Aramazd
+Astghik
+Hayk
+Tsovinar
+Vanatur
+Armazi
+Ochopintre
+Tabiti
+Papaios
+Argimpasa
+Batraz
+Kurdalaegon
+Safa
+Donbettyr
+Barastyr
+Wacilla
+Aefsati
+Attis
+Zalmoxis
+Gebeleizis
+Derzelas
+Thracian Horseman
+Sita
+Radha
+Lakshmana
+Shakti
+Annapurna
+Chamunda
+Chandi
+Bhadrakali
+Chinnamasta
+Bagalamukhi
+Kamakhya
+Bhumi|bhudevi
+Prithvi
+Aditi
+Diti
+Ushas
+Ratri
+Soma
+Chandra
+Mangala
+Budha
+Brihaspati
+Shukra
+Shani
+Rahu
+Ketu
+Navagraha
+Kubera
+Kamadeva|kama
+Rati
+Vishvakarma|vishwakarma
+Tvashtar
+Ashvins|ashwini kumaras
+Maruts
+Rudra
+Pushan
+Savitr
+Mitra
+Aryaman
+Bhaga
+Adityas
+Vasus
+Dyaus Pita
+Parjanya
+Ishana
+Dhanvantari
+Garuda
+Nandi
+Shesha|ananta shesha|adishesha
+Vasuki
+Manasa
+Shashthi
+Santoshi Mata
+Vaishno Devi
+Ayyappan|ayyappa
+Ayyanar
+Mariamman
+Khandoba
+Vithoba|vitthal
+Venkateswara|balaji
+Jagannath
+Balarama
+Subhadra
+Narasimha
+Varaha
+Matsya
+Kurma
+Vamana
+Parashurama
+Kalki
+Mohini
+Hayagriva
+Dattatreya
+Harihara
+Ardhanarishvara
+Nataraja
+Bhairava
+Virabhadra
+Dakshinamurthy
+Pashupati
+Daksha
+Yamuna|yami
+Narmada
+Kaveri
+Gayatri
+Savitri
+Svaha
+Indrani|shachi
+Chhaya
+Revanta
+Tapati
+Chitragupta
+Mrityu
+Vach
+Alakshmi
+Jyestha
+Tulsi
+Lalita
+Kamakshi
+Renuka
+Yellamma
+Bahuchara Mata
+Karni Mata
+Shakambhari
+Shailaputri
+Chandraghanta
+Skandamata
+Katyayani
+Kalaratri
+Mahagauri
+Brahmani
+Vaishnavi
+Maheshvari
+Varahi
+Narasimhi
+Bhagavathi
+Kannagi
+Pattini
+Manjushri
+Maitreya
+Amitabha
+Vairocana
+Akshobhya
+Ksitigarbha|jizo
+Samantabhadra
+Vajrapani
+Mahakala
+Yamantaka
+Hevajra
+Chakrasamvara
+Kalachakra
+Marici|marishiten
+Prajnaparamita
+Vasudhara
+Kurukulla
+Ekajati
+Vajrasattva
+Acala|fudo myoo
+Bishamonten|vaisravana
+Daikokuten
+Kichijoten
+Fukurokuju
+Jurojin
+Hotei|budai
+Kangiten
+Idaten
+Avalokiteshvara
+Erlang Shen|yang jian
+Lei Gong
+Yanluo Wang|yan wang|yanluo
+Shennong
+Yellow Emperor|huangdi
+Gonggong
+Chiyou
+Xingtian
+Tudigong|tu di gong
+Chenghuang|city god
+Wenchang Wang|wenchang
+Kui Xing
+Fu Lu Shou|sanxing
+Shou Xing|shouxing
+Yue Lao
+Bixia Yuanjun
+Dongyue Dadi
+Xuanwu|zhenwu
+Three Pure Ones|sanqing
+Yuanshi Tianzun
+Lingbao Tianzun
+Taishang Laojun|daode tianzun
+Leizi
+Feng Bo
+Yu Shi
+Hebo
+Luoshen
+Xihe
+Changxi
+Niulang
+Wu Gang
+Jingwei
+Zhulong
+Baosheng Dadi
+Qingshui Zushi
+Wong Tai Sin
+Tam Kung
+Hung Shing
+Che Kung
+Lu Ban
+Taiyi Zhenren
+Taiyi Tianzun
+Four Heavenly Kings
+Dragon King|longwang
+Nanji Laoren
+Jiang Ziya
+Li Jing
+Muzha
+Jinzha
+Leizhenzi
+Shangdi
+Wufang Shangdi
+Heibai Wuchang
+Ox-Head and Horse-Face
+Linshui Furen|chen jinggu
+Zhusheng Niangniang
+Songzi Niangniang
+Sanguan Dadi
+Lu Dongbin
+Zhongli Quan
+Eight Immortals
+Hwanin
+Hwanung
+Dangun
+Haemosu
+Habaek
+Yuhwa
+Samsin Halmoni|samsin
+Jowangsin
+Seonangsin
+Sansin
+Dalnim
+Haenim
+Cheonjiwang
+Daebyeol
+Sobyeol
+Yeomra
+Jacheongbi
+Bari Gongju|princess bari
+Lac Long Quan
+Thanh Giong
+Son Tinh
+Thuy Tinh
+Lieu Hanh
+Okuninushi
+Ninigi|ninigi no mikoto
+Konohanasakuya-hime|konohanasakuya|sakuya hime
+Iwanaga-hime
+Hoori
+Hoderi
+Toyotama-hime
+Tamayori-hime
+Takemikazuchi
+Futsunushi
+Takeminakata
+Sarutahiko
+Ame-no-Uzume|uzume
+Ame-no-Tajikarao
+Ame-no-Koyane
+Futodama
+Ishikoridome
+Takamimusubi
+Kamimusubi
+Ame-no-Minakanushi
+Kagutsuchi
+Hiruko
+Watatsumi|ryujin|owatatsumi
+Sumiyoshi sanjin
+Oyamatsumi
+Kukunochi
+Kuraokami
+Mizuhanome
+Kanayamahiko
+Toyouke
+Ukemochi
+Ogetsuhime
+Wakahirume
+Suijin
+Kojin
+Tenjin
+Sukunabikona
+Kotoshironushi
+Ajisukitakahikone
+Amenowakahiko
+Amatsumikaboshi
+Shinatsuhiko
+Ichikishimahime
+Tagitsuhime
+Tagorihime
+Toshigami
+Oyamakui
+Ame-no-Hohi
+Ame-no-Oshihomimi
+Konpira
+Kuebiko
+Kamuy Fuchi
+Kim-un-kamuy
+Repun Kamuy
+Kotan-kar-kamuy
+Aynurakkur
+Chikap Kamuy
+Wakka-us Kamuy
+Hasinaw-uk Kamuy
+Kanna Kamuy
+Shiramba Kamuy
+Amamikyu
+Tonatiuh
+Xochipilli
+Centeotl
+Xiuhtecuhtli
+Huehueteotl
+Ometeotl
+Ometecuhtli
+Omecihuatl
+Tonacatecuhtli
+Ehecatl
+Tecciztecatl
+Metztli
+Tlaltecuhtli
+Mixcoatl
+Camaxtli
+Patecatl
+Tepoztecatl
+Centzon Totochtin
+Ometochtli
+Macuilxochitl
+Xilonen
+Huehuecoyotl
+Tepeyollotl
+Itztlacoliuhqui
+Tlahuizcalpantecuhtli
+Yacatecuhtli
+Opochtli
+Chalchiuhtotolin
+Cihuacoatl
+Ixtlilton
+Piltzintecuhtli
+Atlacoya
+Amimitl
+Atlaua
+Centzon Huitznahua
+Cihuateteo
+Tlaloque
+Citlaltonac
+Oxomoco
+Cipactonal
+Malinalxochitl
+Painal
+Ilamatecuhtli
+Hunab Ku
+Kinich Ahau
+Ah Puch
+Ixtab
+Ek Chuah
+Hun Hunahpu
+Hunahpu
+Xbalanque
+Hero Twins
+Huracan
+Gucumatz
+Tepeu
+Xmucane
+Xpiyacoc
+Camazotz
+Awilix
+Tohil
+Jacawitz
+Bacabs
+Pauahtun
+Ah Muzen Cab
+Acan
+Buluc Chabtan
+Kisin|cizin
+Kawiil|bolon dzacab
+Ix Chebel Yax
+Cabrakan
+Maya maize god|hun nal ye
+Kinich Kakmo
+Votan
+Pachacamac
+Supay
+Illapa
+Manco Capac
+Mama Sara
+Mama Allpa
+Axomamma
+Coyllur
+Chasca
+Kon
+Urcuchillay
+Catequil
+Apu
+Ekeko
+Pariacaca
+Mama Coca
+Kuychi
+Vichama
+Tunupa
+Ai Apaec
+Naylamp
+Chibchacum
+Chia
+Chiminigagua
+Sue
+Huitaca
+Cuchavira
+Nencatacoa
+Tupa
+Arasy
+Kurupi
+Ngenechen
+Pillan
+Yucahu
+Atabey
+Juracan
+Guabancex
+Boinayel
+Guaraci
+Jaci
+Anhanga
+Sedna
+Nanook
+Anguta
+Pinga
+Sila
+Torngarsuk
+Igaluk
+Malina
+Nuliajuk
+Tekkeitsertok
+Amaguq
+Agloolik
+Pukkeenegak
+Tulugaak
+Aipaloovik
+Arnakuagsak
+Nerrivik
+Kadlu
+Raven
+Wakan Tanka
+Gitche Manitou|kitchi manitou
+Nanabozho|manabozho|nanabush
+Glooscap|gluskap
+Iktomi
+Spider Grandmother
+Changing Woman|estsanatlehi|asdzaa nadleehe
+White Shell Woman
+Monster Slayer|nayenezgani
+Born for Water|tobadzistsini
+Begochidi
+Talking God
+Kokopelli
+Kachina
+Masauwu
+Tawa
+Sotuknang
+Awonawilona
+Unetlanvhi
+Selu
+Kanati
+Sky Woman|ataensic
+Ioskeha
+Tawiscara
+Hino
+Gaoh
+Onatah
+Tirawa
+Wi
+Hanwi
+Skan
+Inyan
+Maka
+Tate
+Whope
+Heyoka|haokah
+Napi
+Tsohanoai
+Kumugwe
+Qamaits
+Amotken
+Wisakedjak
+Malsumis
+Tabaldak
+Hi'iaka
+Namaka
+Poli'ahu
+Kamapua'a
+Laka
+Kamohoali'i
+Kapo
+Wakea
+Papahanaumoku
+Lilinoe
+Ku'ula
+Kanehekili
+Tumatauenga|tu
+Rongo
+Tawhirimatea
+Haumia-tiketike
+Ruaumoko
+Whiro
+Hine-nui-te-po
+Hine-ahu-one
+Hinetitama
+Tawhaki
+Uenuku
+Rehua
+Tama-nui-te-ra
+Ikatere
+Punga
+Io Matua Kore|io
+Mahuika
+Oro
+Hiro
+Nafanua
+Saveasi'uleo
+Hikule'o
+Makemake
+Tiki
+Atea
+Degei
+Dakuwaqa
+Nareau
+Olifat
+Qat
+Rainbow Serpent
+Baiame
+Daramulum
+Bunjil
+Wandjina
+Yhi
+Altjira
+Julunggul
+Wuriupranili
+Gnowee
+Djanggawul
+Eingana
+Ungud
+Karora
+Birrahgnooloo
+Mamaragan
+Namarrkon
+Anjea
+Kunapipi
+Yurlungur
+Wollunqua
+Bahloo
+Barnumbirr
+Oya
+Orunmila
+Olokun
+Osanyin
+Oshosi
+Babalu Aye|sopona|obaluaye
+Aganju
+Oba
+Yewa
+Ibeji
+Orisha Oko
+Erinle
+Olodumare
+Aje
+Mawu-Lisa|mawu
+Damballa|dan|damballah
+Ayida-Weddo
+Baron Samedi
+Maman Brigitte
+Erzulie|erzulie freda|ezili
+Erzulie Dantor
+Ogou
+Agwe
+La Sirene
+Papa Loko|loco
+Ayizan
+Azaka
+Simbi
+Marassa
+Gran Bwa
+Papa Ghede|ghede
+Baron Cimetiere
+Baron La Croix
+Bondye
+Sakpata
+Hevioso|xevioso
+Gu
+Gbadu
+Asase Yaa
+Tano
+Amadioha
+Ikenga
+Agwu
+Ekwensu
+Anyanwu
+Idemili
+Njoku Ji
+Bumba|mbombo
+Nzambi|nzambi mpungu
+Kalunga
+Nzame
+Leza
+Mulungu
+Mwari
+Nyambe
+Nyami Nyami
+Modimo
+Qamata
+uMvelinqangi
+Nomkhubulwane
+Mbaba Mwana Waresa
+Kaang|cagn
+Heitsi-eibib
+Gaunab
+Tsui-goab
+Huveane
+Ruhanga
+Kibuka
+Katonda
+Mukasa
+Wamara
+Imana
+Ryangombe
+Waaq
+Juok
+Nhialic
+Deng
+Abuk
+Kwoth
+Wele
+Nyasaye
+Ruwa
+Chiuta
+Mbona
+Faro
+Pemba
+Amma
+Nommo
+Roog
+Ngewo
+Abassi
+Osanobua
+Khonvoum
+Zanahary
+Achaman
+Magec
+Guayota
+Gurzil
+Taranis
+Toutatis|teutates
+Esus
+Belenus
+Sucellus
+Nantosuelta
+Rosmerta
+Sirona
+Grannus
+Borvo
+Damona
+Lenus
+Nodens
+Sulis
+Coventina
+Maponos
+Ogmios
+Artio
+Arduinna
+Abnoba
+Sequana
+Nemetona
+Nemain
+Fodla
+Boann
+Nechtan
+Bodb Derg
+Midir
+Etain
+Lir
+Goibniu
+Credne
+Luchta
+Miach
+Airmed
+Balor
+Bres
+Elatha
+Ethniu
+Tailtiu
+Donn
+Tethra
+Neit
+Fand
+Flidais
+Aibell
+Crom Cruach
+Bile
+Carman
+Caer Ibormeith
+Abarta
+Tuireann
+Cailleach|beira
+Arawn
+Pryderi
+Bran the Blessed|bendigeidfran
+Branwen
+Math fab Mathonwy
+Gwydion
+Arianrhod
+Lleu Llaw Gyffes
+Dylan ail Don
+Gofannon
+Amaethon
+Don
+Beli Mawr
+Llyr
+Modron
+Mabon
+Gwyn ap Nudd
+Nudd|lludd
+Blodeuwedd
+Creiddylad
+Belisama
+Cocidius
+Belatucadros
+Antenociticus
+Vitiris
+Ancasta
+Verbeia
+Arnemetia
+Senuna
+Latis
+Condatis
+Mogons
+Alaisiagae
+Ancamna
+Ritona
+Vosegus
+Luxovius
+Nemausus
+Cissonius
+Loucetios
+Rudianos
+Segomo
+Cicolluis
+Litavis
+Tarvos Trigaranus
+Moccus
+Bormana
+Aveta
+Endovelicus
+Nabia
+Bandua
+Trebaruna
+Stribog
+Simargl
+Khors
+Rod
+Lada
+Jarilo|yarilo
+Svetovid|svantevit|svetovit
+Triglav
+Chernobog
+Belobog
+Radegast
+Rugiaevit
+Porevit
+Porenut
+Zorya
+Dodola
+Kresnik
+Koliada
+Vesna
+Kostroma
+Svarozhits
+Rozhanitsy
+Dievas
+Saule
+Menuo|meness
+Velnias
+Patollo
+Potrimpo
+Bangputys
+Giltine
+Milda
+Austeja
+Bubilas
+Zvoruna
+Praamzius
+Usins
+Jumis
+Auseklis
+Vainamoinen
+Ahti
+Vellamo
+Tapio
+Tuoni
+Tuonetar
+Lempo
+Louhi
+Pekko
+Rauni
+Nyyrikki
+Tellervo
+Tuulikki
+Paivatar
+Kuutar
+Otso
+Pellervo|sampsa pellervoinen
+Loviatar
+Jumala
+Perkele
+Rongoteus
+Tursas
+Taara
+Vanemuine
+Maaema
+Beaivi
+Horagalles
+Madderakka
+Sarakka
+Juksakka
+Uksakka
+Bieggolmai
+Leibolmai
+Radien
+Hadur
+Boldogasszony
+Erlik
+Kayra
+Ay Ata
+Gun Ana
+Ak Ana
+Mergen
+Kyzaghan
+Od Iyesi
+Su Iyesi
+Koyash
+Qormusta Tengri
+Bai Baianai
+Ayyysyt|aisyt
+Tinia
+Aplu
+Fufluns
+Laran
+Turms
+Sethlans
+Nethuns
+Usil
+Thesan
+Aita
+Phersipnai
+Vanth
+Charun
+Culsans
+Voltumna
+Cel
+Thalna
+Tiur
+Hercle
+Selvans
+Mantus
+Alpan
+Lasa
+Cupid|amor
+Aesculapius
+Dis Pater
+Tellus|tellus mater
+Pomona
+Discordia
+Invidia
+Nox
+Latona
+Favonius
+Aquilo
+Auster
+Lares
+Penates
+Manes
+Genius
+Carna
+Dea Tacita|tacita
+Larunda|lara
+Mana Genita
+Orbona
+Edusa
+Potina
+Cunina
+Statulinus
+Fabulinus
+Partula
+Candelifera
+Porrima
+Hersilia
+Tiberinus
+Lympha
+Venilia
+Inuus
+Dius Fidius
+Sterquilinus
+Vervactor
+Imporcitor
+Obarator
+Occator
+Messor
+Convector
+Conditor
+Promitor
+Segetia
+Tutilina
+Runcina
+Volutina
+Nodutus
+Lactans
+Mellona
+Rusina
+Collatina
+Jugatinus
+Domiducus
+Subigus
+Prema
+Pertunda
+Viriplaca
+Cinxia
+Talassius
+Picumnus
+Intercidona
+Nundina
+Paventia
+Ossipago
+Vaticanus
+Agenoria
+Stimula
+Murcia
+Volupia
+Viduus
+Caeculus
+Forculus
+Limentinus
+Pavor
+Pallor
+Metus
+Fuga
+Fames
+Letum
+Luctus
+Egestas
+Senectus
+Fraus
+Miseria
+Amicitia
+Quies
+Iustitia|justitia
+Copia
+Hilaritas
+Laetitia
+Tranquillitas
+Valetudo
+Disciplina
+Nobilitas
+Patientia
+Humanitas
+Constantia
+Sors
+Occasio
+Necessitas
+Fama
+Nemestrinus
+Marica
+Stata Mater
+Tellumo
+Sol Indiges
+Antinous
 
 [drop]
 # The God of living faiths is not a god "from mythology", and category names are not gods.

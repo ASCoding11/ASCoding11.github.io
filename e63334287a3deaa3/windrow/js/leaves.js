@@ -26,27 +26,43 @@
   // nets that are full are blocked for the leaves (WR.block); the handles live here, shared by every Leaves
   var netH = [];
   var TILE = 4, TW = Math.ceil(GW * CELL / TILE), TH = Math.ceil(GH * CELL / TILE), TILES = TW * TH;
-  // half outlines (x across, z along), mirrored to make each shape
+  /* The four shapes, drawn on one picture: a beech leaf, a long willow leaf, a five-pointed maple and a lobed oak leaf.
+     half(t) is how wide each side is at t (0 the tip, 1 the stalk), as a share of the leaf's length; the maple is drawn
+     from its angles instead. `big` makes a shape larger on the ground. */
+  function bump(t, a, b) { return Math.max(0, 1 - Math.pow((t - a) / b, 2)); }
   var SHAPES = [
-    { pts: [[0, -.5], [.17, -.34], [.27, -.08], [.25, .18], [.13, .4], [0, .47]], big: 1 },                                           // oval
-    { pts: [[0, -.5], [.07, -.32], [.11, -.02], [.08, .28], [0, .47]], big: 1.05 },                                                   // long and narrow
-    { pts: [[0, -.5], [.09, -.3], [.3, -.38], [.22, -.14], [.44, -.06], [.27, .1], [.33, .3], [.1, .27], [0, .44]], big: 1.25 },      // five points
-    { pts: [[0, -.5], [.13, -.4], [.1, -.26], [.23, -.16], [.14, -.02], [.25, .1], [.14, .24], [.18, .36], [0, .47]], big: 1.15 }     // lobed
+    { big: 1, half: function (t) { return 0.285 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.82)), 0.8) * (0.965 + 0.035 * Math.abs(Math.sin(t * 40))); }, veins: 8 },
+    { big: 1.05, half: function (t) { return 0.125 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.9)), 0.75) * (0.96 + 0.04 * Math.abs(Math.sin(t * 60))); }, veins: 12 },
+    { big: 1.25, maple: true },
+    { big: 1.15, half: function (t) { return t < 0.02 ? 0 : 0.05 * Math.sqrt(Math.min(1, t * 6) * Math.max(0, Math.min(1, (1 - t) * 9))) + 0.115 * bump(t, 0.10, 0.10) + 0.185 * bump(t, 0.30, 0.105) + 0.215 * bump(t, 0.51, 0.105) + 0.165 * bump(t, 0.71, 0.095) + 0.08 * bump(t, 0.87, 0.075); }, veins: 5 }
   ];
+  // [x, z] all the way round shape k, both from -0.5 to 0.5
+  function outline(sh, r) {
+    var out = [], k, n = 60;
+    if (sh.maple) {   // five fingers with teeth on their edges, opening from a point near the stalk
+      var F = [[0, 0.60, 0.40], [0.86, 0.52, 0.36], [-0.86, 0.52, 0.36], [1.78, 0.36, 0.34], [-1.78, 0.36, 0.34]];
+      for (k = 0; k < 240; k++) { var a = k / 240 * 6.2832 - Math.PI, q = 0.17; F.forEach(function (f) { var d = Math.abs(a - f[0]) / f[2]; if (d < 1) q = Math.max(q, 0.17 + (f[1] - 0.17) * Math.pow(1 - d, 0.85) * (1 + 0.14 * Math.sin(d * 14 + 0.6) * (1 - d) * d * 4)); }); if (Math.abs(a) > 2.5) q *= 1 - 0.4 * (Math.abs(a) - 2.5) / 0.64; out.push([Math.sin(a) * q * 0.86, 0.12 - Math.cos(a) * q]); }
+      return out;
+    }
+    var w = r() * 9; for (k = 0; k <= n; k++) { var t = k / n; out.push([sh.half(t) * (1 + 0.04 * Math.sin(t * 9 + w)), -0.48 + t * 0.88]); } for (k = n; k >= 0; k--) { t = k / n; out.push([-sh.half(t) * (1 + 0.04 * Math.sin(t * 8 + w * 2)), -0.48 + t * 0.88]); } return out;
+  }
   var atlas = null;
   function leafAtlas() {
     if (atlas) return atlas;
-    var c = document.createElement('canvas'), n = 128; c.width = c.height = n * 2; var g = c.getContext('2d');
+    var c = document.createElement('canvas'), n = WR.fine ? 256 : 128, r = WR.rng(909); c.width = c.height = n * 2; var g = c.getContext('2d');
     SHAPES.forEach(function (sh, k) {
-      var ox = (k % 2) * n + n / 2, oz = ((k / 2) | 0) * n + n / 2, sc = n * 0.98, P = sh.pts, i;
-      g.save(); g.translate(ox, oz); g.beginPath(); g.moveTo(P[0][0] * sc, P[0][1] * sc);
-      for (i = 1; i < P.length; i++) g.lineTo(P[i][0] * sc, P[i][1] * sc);
-      for (i = P.length - 2; i >= 1; i--) g.lineTo(-P[i][0] * sc, P[i][1] * sc);
-      g.closePath();
-      var gr = g.createLinearGradient(-n / 2, 0, n / 2, 0); gr.addColorStop(0, '#d9d9d9'); gr.addColorStop(.5, '#ffffff'); gr.addColorStop(1, '#cfcfcf');
-      g.fillStyle = gr; g.fill(); g.lineJoin = 'round'; g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.stroke(); g.clip();
-      g.strokeStyle = 'rgba(70,50,30,.55)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, -n * .46); g.lineTo(0, n * .47); g.stroke();
-      g.lineWidth = 1.4; g.strokeStyle = 'rgba(70,50,30,.38)'; for (i = -3; i <= 3; i++) { if (!i) continue; var z0 = i * n * .11; g.beginPath(); g.moveTo(0, z0 + n * .08); g.lineTo(n * .3, z0 - n * .06); g.moveTo(0, z0 + n * .08); g.lineTo(-n * .3, z0 - n * .06); g.stroke(); }
+      var ox = (k % 2) * n + n / 2, oz = ((k / 2) | 0) * n + n / 2, sc = n * 0.98, P = outline(sh, r), i, u = n / 128;
+      g.save(); g.beginPath(); g.rect(ox - n / 2, oz - n / 2, n, n); g.clip(); g.translate(ox, oz); g.lineCap = 'round'; g.lineJoin = 'round';
+      g.strokeStyle = '#b9a486'; g.lineWidth = 3.2 * u; g.beginPath(); g.moveTo(0, n * 0.2); g.quadraticCurveTo(n * 0.01, n * 0.4, n * 0.035, n * 0.48); g.stroke();   // the stalk
+      g.beginPath(); P.forEach(function (q, j) { if (j) g.lineTo(q[0] * sc, q[1] * sc); else g.moveTo(q[0] * sc, q[1] * sc); }); g.closePath(); g.fillStyle = '#f4f4f4'; g.fill(); g.lineWidth = 2 * u; g.strokeStyle = '#d8cbb8'; g.stroke(); g.clip();
+      // uneven colour, dry brown patches towards the edge, and the fold: one half in a little shade
+      for (i = 0; i < 26; i++) { var bx = (r() - 0.5) * n, bz = (r() - 0.5) * n, br = (6 + r() * 20) * u, bg = g.createRadialGradient(bx, bz, 0, bx, bz, br), v = r() < 0.55 ? '255,255,255' : '196,176,150'; bg.addColorStop(0, 'rgba(' + v + ',.5)'); bg.addColorStop(1, 'rgba(' + v + ',0)'); g.fillStyle = bg; g.fillRect(-n / 2, -n / 2, n, n); }
+      for (i = 0; i < P.length; i += 3) if (r() < 0.45) { g.fillStyle = 'rgba(128,92,58,' + (0.12 + r() * 0.2).toFixed(2) + ')'; g.beginPath(); g.arc(P[i][0] * sc, P[i][1] * sc, (2 + r() * 6) * u, 0, 7); g.fill(); }
+      var sd = g.createLinearGradient(-n * 0.3, 0, n * 0.3, 0); sd.addColorStop(0, 'rgba(60,40,24,.02)'); sd.addColorStop(0.495, 'rgba(60,40,24,.22)'); sd.addColorStop(0.505, 'rgba(60,40,24,0)'); sd.addColorStop(1, 'rgba(60,40,24,.16)'); g.fillStyle = sd; g.fillRect(-n / 2, -n / 2, n, n);
+      for (i = 0; i < 260 * u; i++) { g.fillStyle = r() < 0.5 ? 'rgba(80,56,34,.16)' : 'rgba(255,255,255,.2)'; g.fillRect((r() - 0.5) * n, (r() - 0.5) * n, 1 + r(), 1 + r()); }
+      function vein(x0, z0, x1, z1, w) { [['rgba(76,50,28,.42)', 1, 0.8], ['rgba(255,246,224,.75)', 0, 0]].forEach(function (q) { g.strokeStyle = q[0]; g.lineWidth = w * u * (q[1] ? 1.7 : 0.8); g.beginPath(); g.moveTo(x0 * n + q[2] * u, z0 * n + q[2] * u); g.quadraticCurveTo((x0 + x1) / 2 * n + q[2] * u, (z0 * 0.42 + z1 * 0.58) * n + q[2] * u, x1 * n + q[2] * u, z1 * n + q[2] * u); g.stroke(); }); }
+      if (sh.maple) { [[0, -0.46], [0.36, -0.2], [-0.36, -0.2], [0.29, 0.18], [-0.29, 0.18]].forEach(function (q) { vein(0, 0.12, q[0], q[1], 1.9); for (i = 1; i < 5; i++) { var t = i / 5, mx = q[0] * t, mz = 0.12 + (q[1] - 0.12) * t, dx = q[0], dz = q[1] - 0.12, l = Math.hypot(dx, dz), e = 0.10 * (1 - t * 0.5); [1, -1].forEach(function (s2) { vein(mx, mz, mx + (dx / l * 0.8 - dz / l * s2 * 0.8) * e, mz + (dz / l * 0.8 + dx / l * s2 * 0.8) * e, 0.8); }); } }); }
+      else { vein(0, 0.42, 0, -0.46, 2); for (i = 1; i <= sh.veins; i++) { var tt = i / (sh.veins + 1), hw = Math.max(0.05, sh.half(Math.max(0.03, tt - 0.06))) * 0.95; vein(0, -0.48 + tt * 0.88 + 0.03, hw, -0.48 + (tt - 0.10) * 0.88, 0.95); vein(0, -0.48 + tt * 0.88 + 0.03, -hw, -0.48 + (tt - 0.10) * 0.88, 0.95); } }
       g.restore();
     });
     atlas = new THREE.CanvasTexture(c); atlas.anisotropy = 4; atlas.encoding = THREE.sRGBEncoding; return atlas;
@@ -59,7 +75,12 @@
     g.setAttribute('uv', new THREE.Float32BufferAttribute([u0, v0, u0, v0 - .5, u0 + .5, v0 - .5, u0, v0, u0 + .5, v0 - .5, u0 + .5, v0], 2));
     return g;
   }
-  function leafMaterial() { return new THREE.MeshLambertMaterial({ map: leafAtlas(), alphaTest: 0.45, side: THREE.DoubleSide }); }
+  // each leaf is one flat card, but its light is worked out as if it were folded along the middle and curled at the edge
+  WR.leafMaterial = leafMaterial;   // (the leaves in your sack use it too)
+  function leafMaterial() {
+    var m = new THREE.MeshLambertMaterial({ map: leafAtlas(), alphaTest: 0.45, side: THREE.DoubleSide }); m.color.setScalar(1.28); if (!WR.fine) return m;   // the picture's veins and shading darken it: the leaves must stay the brightest thing on the ground
+    return WR.surf.patch(m, 'fallen', function (sh) { sh.fragmentShader = WR.surf.swap(sh.fragmentShader, ['#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n{vec2 q_=fract(vMapUv*2.0)-0.5;vec3 e1_=dFdx(-vViewPosition),e2_=dFdy(-vViewPosition);vec2 a_=dFdx(vMapUv),b_=dFdy(vMapUv);float d_=a_.x*b_.y-a_.y*b_.x;vec3 t_=normalize((e1_*b_.y-e2_*a_.y)*(d_<0.0?-1.0:1.0)+1e-9);float f_=clamp(q_.x*9.0,-1.0,1.0)*0.30+q_.x*1.1;normal=normalize(normal-t_*f_);}']); });
+  }
 
   // carry: what the Leaves this one replaces held (heldTally()), so a change of quality keeps it held
   function Leaves(scene, state, mul, carry) {
@@ -187,10 +208,13 @@
        second after a cell is emptied, which is what shows the clean lawn, paving and decking coming back. */
     var litterDirty = true, litterT = 0, lit = new Uint8Array(GW * GH * 4), litTex = new THREE.DataTexture(lit, GW, GH, THREE.RGBAFormat);
     litTex.magFilter = litTex.minFilter = THREE.LinearFilter; litTex.needsUpdate = true;
-    var litC = document.createElement('canvas'); litC.width = litC.height = 256;
-    (function (g) { var q = WR.rng(5150), cols = ['#8a5a2a', '#a06a2e', '#6f4a26', '#b9822f', '#7a4a22', '#c08a3a', '#5e4126'];
-      for (var k = 0; k < 1500; k++) { g.fillStyle = cols[(q() * cols.length) | 0]; g.globalAlpha = 0.6 + q() * 0.4; g.beginPath(); g.ellipse(q() * 256, q() * 256, 1.5 + q() * 5, 1 + q() * 2.6, q() * 3.14, 0, 6.3); g.fill(); }
-      g.globalAlpha = 0.7; g.strokeStyle = '#5a4026'; g.lineWidth = 1; for (k = 0; k < 60; k++) { var x = q() * 256, y = q() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (q() - .5) * 16, y + (q() - .5) * 16); g.stroke(); } })(litC.getContext('2d'));
+    var litC = document.createElement('canvas'), litN = WR.fine ? 512 : 256; litC.width = litC.height = litN;
+    (function (g) { var q = WR.rng(5150), cols = ['#8a5a2a', '#a06a2e', '#6f4a26', '#b9822f', '#7a4a22', '#c08a3a', '#5e4126'], u = litN / 256;
+      function at(f) { var x = q() * litN, y = q() * litN, a = q() * 6.283; [0, -litN, litN].forEach(function (dx) { [0, -litN, litN].forEach(function (dy) { if (x + dx < -12 * u || y + dy < -12 * u || x + dx > litN + 12 * u || y + dy > litN + 12 * u) return; g.save(); g.translate(x + dx, y + dy); g.rotate(a); f(); g.restore(); }); }); }
+      for (var k = 0; k < 260; k++) { var gr = (3 + q() * 7) * u, al = 0.10 + q() * 0.16; g.globalAlpha = al; g.fillStyle = '#4e3520'; at(function () { g.beginPath(); g.ellipse(0, 0, gr, gr * 0.6, 0, 0, 6.3); g.fill(); }); }   // damp dust under them
+      for (k = 0; k < 1500; k++) { var l = (1.6 + q() * 4.6) * u, w = l * (0.3 + q() * 0.4), bite = q() < 0.5 ? q() * 0.8 : 0; g.fillStyle = cols[(q() * cols.length) | 0]; g.globalAlpha = 0.55 + q() * 0.45;
+        at(function () { g.beginPath(); g.moveTo(-l, 0); g.quadraticCurveTo(-l * 0.2, -w * 1.5, l * (1 - bite), -w * bite * 0.6); g.lineTo(l * (0.9 - bite), w * 0.3); g.quadraticCurveTo(-l * 0.2, w * 1.4, -l, 0); g.fill(); if (l > 4 * u) { g.strokeStyle = 'rgba(50,30,14,.5)'; g.lineWidth = 0.7 * u; g.beginPath(); g.moveTo(-l, 0); g.lineTo(l * 0.7, 0); g.stroke(); } }); }
+      g.globalAlpha = 0.6; g.strokeStyle = '#5a4026'; g.lineWidth = u; for (k = 0; k < 50; k++) { var sx = (q() - .5) * 16 * u, sy = (q() - .5) * 16 * u; at(function () { g.beginPath(); g.moveTo(0, 0); g.lineTo(sx, sy); g.stroke(); }); } })(litC.getContext('2d'));
     var litMap = new THREE.CanvasTexture(litC); litMap.encoding = THREE.sRGBEncoding; litMap.wrapS = litMap.wrapT = THREE.RepeatWrapping; litMap.repeat.set(GW * CELL / 1.7, GH * CELL / 1.7); litMap.anisotropy = 4;
     var litGeo = new THREE.PlaneGeometry(GW * CELL, GH * CELL); litGeo.rotateX(-Math.PI / 2);
     (function (uv) { for (var k = 0; k < uv.count; k++) uv.setY(k, 1 - uv.getY(k)); })(litGeo.attributes.uv);

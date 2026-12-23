@@ -1,7 +1,7 @@
 /* Slickwater: the player on foot and the third-person camera on foot.
    SW.player is made at load so every file can hold on to it. On foot this file moves the player (camera-relative,
-   fixed step, collides with the city and with cars), draws the figure (a blocky low-poly person with walk, run, idle
-   and tumble), moves SW.R.camera and gets into cars through SW.vehicles.enter. In a car (mode 'car') vehicle.js owns
+   fixed step, collides with the city and with cars), draws the figure (people.js; it walks, runs, stands, carries
+   and tumbles), moves SW.R.camera and gets into cars through SW.vehicles.enter. In a car (mode 'car') vehicle.js owns
    pos, yaw and the camera, and this file only hides the figure.
 
    Camera angles (shared with vehicle.js so the view does not jump at the handover): camYaw is the heading the camera
@@ -24,7 +24,7 @@
     wallGap: 0.45,        // m, the camera stays this far short of a wall
     camMinY: 0.35,        // m, lowest the camera goes
     useBlock: 0.4,        // s, 'use' is ignored after any mode change
-    hitSpeed: 4,          // m/s relative speed at which a car knocks the player down
+    hitSpeed: 4,          // m/s the car itself is moving at the player when it knocks them down (running into a still car is only a bump)
     hitDmg: 5.5,          // health points per m/s above hitSpeed - 1
     hitCool: 1.0,         // s between knock-downs
     throwK: 0.55,         // fraction of the closing speed the player is thrown at
@@ -33,6 +33,7 @@
     regenDelay: 6,        // s without damage before health comes back
     regen: 6,             // health points a second
     strideWalk: 0.72, strideRun: 1.25,   // m travelled per footfall
+    poseK: 18,            // 1/s, how fast the figure eases from one pose into the next (looks only)
     autoCam: 1.2          // 1/s, on touch screens the view swings slowly behind a moving player
   };
 
@@ -47,80 +48,27 @@
   let lastMode = 'foot', useBlock = 0, lastHurt = -99, hitCool = 0, prompt = null;
   let phase = 0, prevPhase = 0, turnRate = 0, idleT = 0;
   const tum = { on: false, t: 0, total: 0, lift: 0 };
+  let snapPose = true;
   // camera
   const piv = new THREE.Vector3(), look = new THREE.Vector3(), camP = { x: 0, z: 0 };
   let camDist = TC.footDist, snapCam = true, wasCar = false, lastLook = 0;
-  let fig = null; const J = {};     // the figure and its joints
+  let fig = null; const J = {}, Q = {};     // the figure and its joints; the pose it is in
 
-  // ---- the figure: chamfered prisms merged into a few vertex-coloured meshes
-  function Geo() { this.p = []; this.c = []; }
-  /* An eight-sided prism (a box with its four upright edges cut by ch), centred on cx, cz, from y0 to y1. The top
-     may be a different size (tw, td) to taper it. Colour is a palette key. */
-  Geo.prototype.box = function (cx, y0, cz, w, d, y1, ch, key, tw, td) {
-    const col = SW.lin(SW.PAL[key]), p = this.p, c = this.c;
-    tw = tw || w; td = td || d;
-    const ring = (W, D, C) => [[-W / 2 + C, -D / 2], [W / 2 - C, -D / 2], [W / 2, -D / 2 + C], [W / 2, D / 2 - C], [W / 2 - C, D / 2], [-W / 2 + C, D / 2], [-W / 2, D / 2 - C], [-W / 2, -D / 2 + C]];
-    const chT = ch * Math.min(tw / w, td / d);
-    const a = ring(w, d, ch), b = ring(tw, td, chT);
-    const v = (r, y) => { p.push(cx + r[0], y, cz + r[1]); c.push(col.r, col.g, col.b); };
-    for (let i = 0; i < 8; i++) {
-      const j = (i + 1) % 8;
-      v(a[i], y0); v(b[j], y1); v(a[j], y0);
-      v(a[i], y0); v(b[i], y1); v(b[j], y1);
-    }
-    for (let i = 1; i < 7; i++) { v(b[0], y1); v(b[i + 1], y1); v(b[i], y1); v(a[0], y0); v(a[i], y0); v(a[i + 1], y0); }
-    return this;
-  };
-  Geo.prototype.mesh = function () {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
-    g.computeVertexNormals(); g.computeBoundingSphere();
-    const m = new THREE.Mesh(g, SW.R.vc); m.castShadow = true; m.receiveShadow = false;
-    return m;
-  };
-  const grp = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
-
-  /* About 1.76 m tall, built facing +Z with the feet on y = 0. Joints: hips (bob), torso (lean), shoulders and
-     elbows, hips and knees. Nine meshes, one shared material. */
+  /* ---- the figure: people.js's person in one mesh and one draw call (the cheaper shape on Low). `root` stands at P.pos and
+     turns with it, `tilt` leans in turns and falls over, and modelkit's 17 joints do the rest. */
+  const LOOK = SW.PLAYER_LOOK = { skin: 'skinB', hair: 'ink', c: { top: 'accent', collar: 'clothE', cuff: 'clothE', legs: 'clothF', shoe: 'tyre', sole: 'clothE' },
+    draw(S) { S.band('top', 0.8, 0.905, '#d8563f'); S.shape('top', 1, [[-0.007, 1.6], [0.007, 1.6], [0.007, 0.8], [-0.007, 0.8]], '#d8563f'); } };       // the plain jacket's hem and zip; ../locker.js starts from this
   function buildFigure() {
-    const JK = 'accent', TR = 'clothF', SK = 'skinB', SH = 'tyre', HR = 'ink', SHIRT = 'clothE';
     const root = new THREE.Group(); root.name = 'player';
-    const tilt = grp(root, 0, 0, 0);                    // tumble rotation
-    const hips = J.hips = grp(tilt, 0, 0.93, 0);        // bobs
-    const torso = J.torso = grp(hips, 0, 0, 0);         // leans
-    torso.add(new Geo()
-      .box(0, -0.08, 0, 0.34, 0.21, 0.06, 0.05, TR)                          // pelvis
-      .box(0, 0.04, 0, 0.36, 0.22, 0.5, 0.06, JK, 0.46, 0.24)                // jacket body, wider at the shoulders
-      .box(0, 0.5, 0.005, 0.44, 0.22, 0.56, 0.08, JK, 0.34, 0.2)            // shoulder line
-      .box(0, 0.5, 0.06, 0.16, 0.1, 0.57, 0.03, SHIRT)                       // collar
-      .box(0, 0.55, 0, 0.1, 0.1, 0.62, 0.03, SK)                             // neck
-      .box(0, 0.6, 0.005, 0.2, 0.23, 0.84, 0.05, SK, 0.21, 0.23)             // head
-      .box(0, 0.76, -0.01, 0.22, 0.25, 0.85, 0.06, HR)                       // hair
-      .box(0, 0.64, -0.12, 0.2, 0.04, 0.82, 0.02, HR)                        // back of the hair
-      .box(0.05, 0.72, 0.114, 0.035, 0.02, 0.745, 0.008, HR).box(-0.05, 0.72, 0.114, 0.035, 0.02, 0.745, 0.008, HR)   // eyes
-      .box(0, 0.68, 0.12, 0.035, 0.03, 0.72, 0.008, SK)                      // nose
-      .mesh());
-    for (let s = -1; s <= 1; s += 2) {
-      const k = s < 0 ? 'R' : 'L';                      // +X is the figure's left (right-hand side of +Z is -X)
-      const sh = J['sh' + k] = grp(torso, s * 0.27, 0.47, 0);
-      sh.add(new Geo().box(0, -0.29, 0, 0.12, 0.13, 0.02, 0.035, JK, 0.14, 0.15).mesh());
-      const el = J['el' + k] = grp(sh, 0, -0.28, 0);
-      el.add(new Geo().box(0, -0.22, 0, 0.1, 0.11, 0.0, 0.03, JK).box(0, -0.235, 0, 0.11, 0.12, -0.2, 0.03, SHIRT)
-        .box(0, -0.33, 0.005, 0.08, 0.09, -0.235, 0.025, SK).mesh());
-      const hp = J['hp' + k] = grp(hips, s * 0.1, -0.04, 0);
-      hp.add(new Geo().box(0, -0.45, 0, 0.14, 0.16, 0.04, 0.04, TR, 0.16, 0.18).mesh());
-      const kn = J['kn' + k] = grp(hp, 0, -0.44, 0);
-      kn.add(new Geo().box(0, -0.37, 0, 0.12, 0.13, 0.02, 0.035, TR, 0.14, 0.15)
-        .box(0, -0.45, 0.05, 0.12, 0.27, -0.37, 0.04, SH).box(0, -0.45, 0.05, 0.125, 0.275, -0.435, 0.04, SHIRT).mesh());
-    }
-    J.tilt = tilt;
+    const tilt = new THREE.Group(); root.add(tilt);
+    const r = SW.people.rig(SW.people.model(LOOK)); tilt.add(r.g); Object.assign(J, r, { tilt: tilt });
     SW.R.scene.add(root);
     return root;
   }
 
   // ---- helpers
   const speedH = () => Math.sqrt(P.vel.x * P.vel.x + P.vel.z * P.vel.z);
+  const strideLen = (sp) => SW.lerp(TF.strideWalk, TF.strideRun, SW.sat((sp - TP.walk) / (TP.run - TP.walk)));      // m a footfall
   const canTake = (v) => v && v.driver !== 'player' && !(v.driver === 'patrol');
   const setPrompt = (t) => { if (t === prompt) return; prompt = t; if (SW.hud && SW.hud.prompt) SW.hud.prompt(t); };
   let promptDrive = null;     // the words, translated once at init (no string building in step)
@@ -133,6 +81,19 @@
     prevYaw = P.yaw;
     SW.emit('player:down', P.pos.x, P.pos.z);
   }
+  /* Put the player somewhere at once, on foot (jobs played again, being caught). The camera and the city go along. */
+  P.place = (x, z, yaw) => {
+    if (P.mode === 'car') { const v = P.vehicle; if (v) { v.vel.set(0, 0, 0); if (SW.vehicles && SW.vehicles.exit) { try { SW.vehicles.exit(); } catch (e) {} } if (v.driver === 'player') v.driver = null; } P.mode = 'foot'; P.vehicle = null; }
+    lastMode = 'foot'; clearTumble(); placeAt(x, z, yaw || 0); useBlock = TF.useBlock;
+    if (SW.stream && SW.stream.prime) SW.stream.prime(x, z);
+  };
+  /* Carry a mesh in both hands (null to stop). It is only looks: the job that asked keeps track of the thing itself. */
+  let held = null; const HOLD = { y: -0.16, z: 0.36 };               // m from the chest joint
+  P.hold = (mesh) => {
+    if (held && held.parent) held.parent.remove(held);
+    held = mesh || null; P.holding = !!held;
+    if (held && J.B) { held.position.set(0, HOLD.y, HOLD.z); held.rotation.set(0, 0, 0); J.B.chest.add(held); }
+  };
   /* Other systems hurt the player through this. A hard hit (20+) from a known point knocks the player down. */
   P.hurt = (amount, fromX, fromZ) => {
     if (!P.alive || !(amount > 0)) return;
@@ -147,7 +108,7 @@
     const L = SW.vehicles && SW.vehicles.list; if (!L) return;
     const r = TP.radius;
     for (let i = 0; i < L.length; i++) {
-      const v = L[i]; if (!v || !v.pos || v === P.vehicle) continue;
+      const v = L[i]; if (!v || !v.pos || v === P.vehicle || v.up > 1.8) continue;      // up: a car jumping over them (finds.js)
       const hl = (v.length || (v.radius || 2) * 2) / 2, hw = (v.width || (v.radius || 1) * 2) / 2;
       const dx = P.pos.x - v.pos.x, dz = P.pos.z - v.pos.z, reach = hl + hw + r;
       if (dx * dx + dz * dz > reach * reach) continue;
@@ -160,10 +121,10 @@
         if (ef < er) { nf = Math.sign(f) || 1; nr = 0; dep = ef + r; } else { nr = Math.sign(rt) || 1; nf = 0; dep = er + r; } }
       const nx = nf * s - nr * c, nz = nf * c + nr * s;          // back to world
       P.pos.x += nx * dep; P.pos.z += nz * dep;
-      // the car's velocity toward the player, against the player's own
+      // the car's own velocity toward the player
       let vx = v.vel ? v.vel.x : 0, vz = v.vel ? v.vel.z : 0;
       if (!v.vel || (vx === 0 && vz === 0 && v.speed)) { vx = s * (v.speed || 0); vz = c * (v.speed || 0); }
-      const rel = (vx - P.vel.x) * nx + (vz - P.vel.z) * nz;
+      const rel = vx * nx + vz * nz;
       if (rel > TF.hitSpeed && hitCool <= 0 && !tum.on && P.alive) {
         hitCool = TF.hitCool;
         const dmg = (rel - TF.hitSpeed + 1) * TF.hitDmg;
@@ -184,7 +145,7 @@
   function clearTumble() { tum.on = false; tum.t = 0; P.tumbling = false; hitCool = 0; }
 
   function init() {
-    fig = buildFigure();
+    fig = buildFigure(); P.rig = J;      // modelkit's rig, for locker.js
     promptDrive = SW.touch ? SW.T('Tap DRIVE') : SW.T('Press E to drive');
     SW.on('player:enter', () => { useBlock = TF.useBlock; });
     SW.on('player:exit', () => { useBlock = TF.useBlock; });
@@ -192,7 +153,7 @@
     SW.on('respawn', (why) => {
       P.health = TP.health; P.alive = true; clearTumble(); lastHurt = -99;
       if (why === 'down') {
-        if (P.mode === 'car' && SW.vehicles && SW.vehicles.exit) { try { SW.vehicles.exit(); } catch (e) {} }
+        const v = P.mode === 'car' && P.vehicle; if (v) { v.vel.set(0, 0, 0); try { SW.vehicles.exit(); } catch (e) {} if (v.driver === 'player') v.driver = null; }      // stopped first: nobody gets out of a moving car
         P.mode = 'foot'; P.vehicle = null; lastMode = 'foot';
         const s = SW.city.start; placeAt(s.x, s.z, s.yaw);
         if (SW.stream && SW.stream.prime) SW.stream.prime(s.x, s.z);
@@ -210,6 +171,7 @@
 
   function step(dt) {
     const startMode = P.mode;
+    if (SW.input.pressed('camera')) { SW.settings.farCam = !SW.settings.farCam; SW.store(); SW.emit('settings', 'farCam', SW.settings.farCam); }      // C: the near or the far camera, on foot and in cars
     if (startMode !== lastMode) { lastMode = startMode; useBlock = TF.useBlock; }
     if (useBlock > 0) useBlock -= dt;
     if (hitCool > 0) hitCool -= dt;
@@ -251,7 +213,7 @@
     turnRate = SW.damp(turnRate, SW.angDiff(y0, P.yaw) / dt, 10, dt);
     // stride and footfalls
     if (!tum.on && sp > 0.15) {
-      const rk = SW.sat((sp - TP.walk) / (TP.run - TP.walk)), stride = SW.lerp(TF.strideWalk, TF.strideRun, rk);
+      const rk = SW.sat((sp - TP.walk) / (TP.run - TP.walk)), stride = strideLen(sp);
       const before = Math.floor(phase / Math.PI);
       phase += sp * dt / stride * Math.PI;
       if (Math.floor(phase / Math.PI) !== before) SW.emit('step', P.pos.x, P.pos.z, rk > 0.5);
@@ -275,37 +237,29 @@
 
   // ---- drawing: pose the figure and move the camera
   function pose(dt, alpha) {
-    const ph = SW.lerp(prevPhase, phase, alpha), sp = speedH();
-    const wk = SW.sat(sp / TP.walk), rk = SW.sat((sp - TP.walk) / (TP.run - TP.walk));
+    const ph = SW.lerp(prevPhase, phase, alpha), sp = speedH(), wk = SW.sat(sp / TP.walk);
     idleT += dt;
-    const s = Math.sin(ph), c = Math.cos(ph);
-    const legA = wk * SW.lerp(0.45, 0.85, rk), armA = wk * SW.lerp(0.4, 0.95, rk);
-    J.hpL.rotation.set(-legA * s, 0, 0); J.hpR.rotation.set(legA * s, 0, 0);
-    const kA = wk * SW.lerp(0.55, 1.1, rk);
-    J.knL.rotation.x = 0.04 + kA * Math.max(0, -c) * 1 + rk * 0.2;
-    J.knR.rotation.x = 0.04 + kA * Math.max(0, c) * 1 + rk * 0.2;
-    const breathe = Math.sin(idleT * 1.9) * 0.012 * (1 - wk);
-    J.shL.rotation.set(armA * s, 0, 0.06 + breathe * 2); J.shR.rotation.set(-armA * s, 0, -0.06 - breathe * 2);
-    const elb = -(0.18 + wk * 0.15 + rk * 1.0);
-    J.elL.rotation.set(elb, 0, 0); J.elR.rotation.set(elb, 0, 0);
-    J.hips.position.y = 0.93 - wk * SW.lerp(0.035, 0.07, rk) * (1 - Math.abs(c)) + rk * -0.03 + breathe;
-    J.torso.rotation.set(wk * SW.lerp(0.05, 0.2, rk) + breathe, wk * 0.12 * s * SW.lerp(0.5, 1, rk), 0);
+    if (tum.on) { poseTumble(); return; }
+    SW.people.walk(Q, ph, sp, idleT);
+    if (held) { Q.la = Q.ra = 0.75; Q.le = Q.re = 0.75; Q.cy *= 0.3; Q.sx *= 0.5; Q.cx *= 0.5; }
     J.tilt.rotation.set(0, 0, SW.clamp(-turnRate * 0.04 * wk, -0.22, 0.22)); J.tilt.position.y = 0;
-    if (tum.on) poseTumble();
+    SW.people.stride(J, Q, ph, sp, 2 * strideLen(sp), snapPose ? 1 : 1 - Math.exp(-TF.poseK * dt), dt); snapPose = false;
+    if (held) SW.people.hands(J, held);
   }
   function poseTumble() {
     const t = tum.t, A = TF.tumbleAir, Lt = TF.tumbleLie, U = TF.tumbleUp;
-    let ang, lift, spread;
+    let ang, lift, spread, up = 0;
     if (t < A) { const u = t / A; ang = Math.PI / 2 * Math.min(1, u * 1.25); lift = 4 * u * (1 - u) * tum.lift + 0.14 * u; spread = u; }
     else if (t < A + Lt) { ang = Math.PI / 2; lift = 0.14; spread = 1; }
-    else { const u = SW.sat((t - A - Lt) / U), e = u * u * (3 - 2 * u); ang = Math.PI / 2 * (1 - e); lift = 0.14 * (1 - e); spread = 1 - e; }
+    else { const u = SW.sat((t - A - Lt) / U), e = u * u * (3 - 2 * u); ang = Math.PI / 2 * (1 - e); lift = 0.14 * (1 - e); spread = 1 - e; up = Math.sin(Math.PI * u); }
     J.tilt.rotation.set(-ang, 0, 0); J.tilt.position.y = lift;
-    J.tilt.position.z = 0;
-    J.shL.rotation.set(0.15 * spread, 0, 0.06 + 1.1 * spread); J.shR.rotation.set(0.15 * spread, 0, -0.06 - 1.1 * spread);
-    J.elL.rotation.x = J.elR.rotation.x = -0.2 - 0.25 * spread;
-    J.hpL.rotation.set(-0.25 * spread, 0, 0.18 * spread); J.hpR.rotation.set(0.1 * spread, 0, -0.18 * spread);
-    J.knL.rotation.x = 0.5 * spread; J.knR.rotation.x = 0.15 * spread;
-    J.torso.rotation.set(0, 0, 0); J.hips.position.y = 0.93;
+    for (const k in Q) Q[k] = 0;
+    // thrown: arms out, knees bent; lying: spread flat; getting up: curled forward over the knees
+    const air = t < A ? Math.sin(Math.PI * t / A) : 0;
+    Q.la = -0.12 * spread + 0.5 * air; Q.ra = -0.12 * spread + 0.3 * air; Q.lo = 0.1 + 1.05 * spread; Q.ro = 0.1 + 0.85 * spread; Q.le = 0.25 + 0.3 * spread; Q.re = 0.25 + 0.55 * spread;
+    Q.ll = 0.28 * spread + 0.5 * air + 1.0 * up; Q.lk = 0.55 * spread + 0.6 * air + 1.3 * up; Q.rl = 0.05 * spread + 0.3 * air + 0.7 * up; Q.rk = 0.12 * spread + 0.7 * air + 1.1 * up; Q.lz = Q.rz = 0.045 + 0.14 * spread;
+    Q.lf = Q.rf = -0.35 * spread; Q.sx = 0.35 * up; Q.cx = 0.3 * up + 0.15 * air; Q.nx = 0.12 * spread; Q.float = spread;
+    SW.people.show(J, Q, 1); snapPose = false;
   }
 
   /* The fraction 0..1 along the ground segment where it first enters a car (box grown by a small margin) that is
@@ -364,7 +318,7 @@
     wasCar = false;
     const cp = Math.cos(P.camPitch), spch = Math.sin(P.camPitch), fx = Math.sin(P.camYaw), fz = Math.cos(P.camYaw);
     // where the full distance would put the camera, and how much of that is clear of buildings (seen from the player)
-    let want = TC.footDist;
+    let want = TC.footDist * (SW.settings.farCam ? TC.far : 1);
     {
       const hd = want * cp, cx = piv.x - fx * hd, cz = piv.z - fz * hd, len = Math.sqrt((cx - ix) * (cx - ix) + (cz - iz) * (cz - iz));
       if (len > 1e-4) { const t = Math.min(SW.city.raycast(ix, iz, cx, cz), rayCars(ix, iz, cx, cz, TF.pivotY, TC.footHeight + want * spch));

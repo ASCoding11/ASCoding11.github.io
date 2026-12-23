@@ -41,5 +41,8 @@ shader edits through `IVEnv.patch` (`ironveil/env/core.js`). Midnight Ops (rebui
 its own tone mapping, and edits `MeshStandardMaterial` with `MO.patchStd` (`ironveil/js/tex.js`), which only inserts
 text after `#include` lines that r187 still has.
 
+Stringwatch (`e63334287a3deaa3/stringwatch/`) moved over in December 2026 with its graphics rebuild. Its close-up surface
+detail (`surfaces.js`) edits `MeshStandardMaterial` the same way.
+
 New games can use this file too, or load r187 as ES modules (`three.module.js`) without the layer and follow the
 three.js skills in `.claude/skills/`; with the layer, write code the r128 way so lighting and colour stay consistent.

@@ -163,6 +163,57 @@ clip clop
 stampede
 
 [add]
+# ---- batch additions
+hee haw|heehaw
+mew|mewing
+creak
+snicker
+rasp
+screak
+yawp
+keen
+grizzle
+kek
+chuck wills widow
+poorwill
+teacher teacher
+quick three beers
+sweet sweet sweet im so sweet
+old sam peabody
+oh sweet canada canada
+witchety witchety
+cheerily cheer up
+fitz bew
+pleased pleased to meetcha
+chebec
+konk la ree|conk la ree
+potato chip
+per chick o ree
+peter peter
+chewink
+towhee
+chachalaca
+brekekekex koax koax
+knee deep
+bruxing
+dooking|dook
+putt
+twit twoo
+grumble
+puff
+seet
+tseep
+pink
+hiccup
+yawn
+belch
+carol
+croon
+babble
+squall
+pule
+woo
+coo roo
 # ---- "-ing" forms, stretched spellings and other languages, for answers the list already has
 moo|mooing|mooo|moooo|muu|mu
 woof|woofing|wuff|boof|bork|borf|guau|guau guau|wan wan|ouaf|wau wau|woof woof woof
@@ -355,6 +406,234 @@ Rustle|rustling
 Plop
 Thud
 Hoofbeats|hoof beats|hooves|pounding hooves
+Kukuriku
+Gav gav
+Hau hau
+Vov vov|voff
+Bau bau
+Groin groin
+Cri cri
+Kvak|kwak
+Quork
+Kee kee
+Kleek
+Killy killy
+Kak kak
+Kuk kuk
+Wicka wicka
+Wuk wuk
+Tap tap
+Kwok|quok
+Skronk
+Gronk
+Fraaank|frank
+Oonk a lunk|pump er lunk
+Ha ha ha
+Kyow|keow
+Yeowl
+Yow|yeow
+Miaul
+Waul
+Whuff
+Harrumph
+Cutt
+Jug jug
+Gunk
+Plunk
+Quonk
+Wark
+Crick crick
+Zing
+Great call
+Boing
+Bio-duck|bio duck
+Upcall
+Gunshot
+Coda
+Signature whistle
+Burst pulse
+Chut
+Rumblestrut
+Tooth purr
+Rut roar
+Wow wow
+Yip howl
+Mmwonk
+Belch vocalization
+Kee-ow
+Long call
+Unison call
+Garoo
+Pik|peek
+Chook
+Tic
+Huit
+A little bit of bread and no cheese
+Take two cows taffy
+United united
+Kewick
+Kiew
+Crex crex
+Wet my lips
+Go back go back
+Bob o link
+Who's awake me too
+Here I am where are you
+Quick with the beer check
+Spring of the year
+Cheer cheer cheer
+Birdie birdie birdie
+Purty purty purty
+Thief thief
+Queedle
+Chi ca go
+Hey sweetie
+Cheeseburger
+Fire fire where where here here
+Pizza
+Free beer
+Pee a wee
+Oh dear me
+Zee zee zoo zee
+Trees trees murmuring trees
+I am so lazy
+Ker wee
+Kiddick
+Scaipe
+Kee wee
+More pork
+Mopoke
+Boo book
+Curra wong
+Whip crack
+Ching
+Koo koo koo kaa kaa
+Gecko
+Waaah
+Chumpf
+Umph
+Katy did katy didn't
+Yammer
+Holler
+Tootle
+Chuckle
+Chortle
+Gargle
+Murmur
+Whuffle
+Sniffle
+Splutter
+Squelch
+Smack
+Pitter patter
+Trot
+Wing whistle
+Wing snap
+Tail rattle
+Quill rattle
+Bill clatter|bill clapping
+Tooth click
+Foot drumming
+Foot stomp
+Tail thump
+Horn clash
+Tongue click
+Spout
+Lobtail
+Zzzz
+Hsss
+Squee
+Wheep
+Whit
+Zeep
+Chirr chirr
+Cheet
+Chew chew chew
+Tew tew tew
+Too too too
+Pew pew
+Pit pit
+Tink
+Chak chak
+Kek kek
+Kik kik
+Wheet
+Whee oo
+Hoo hoo hoooo
+Oom
+Yank yank
+Ank ank
+Ka ronk
+Kow kow
+Prrrt
+Brrr
+Dee dee dee
+Dee dee
+See see see
+Tseet
+Weet weet
+Tweedle dee
+Tweep
+Twit
+Fee bee o
+Sweet sweet sweet
+Whisper song
+Subsong
+Dawn song
+Flight call
+Contact call
+Begging call
+Distress call
+Territorial call
+Food call
+Rain call
+Roost call
+Advertisement call
+Release call
+Courtship song
+Rally call
+Assembly call
+Kee kee run
+Tree yelp
+Fly down cackle
+Lost yelp
+Fighting purr
+Estrous bleat
+Fawn bleat
+Doe bleat
+Buck grunt
+Tending grunt
+Snort wheeze
+Glunk
+Locate bugle
+Lip bawl
+Bull grunt
+Cow moan
+Lonesome howl
+Group howl
+Challenge howl
+Bark howl
+Contact rumble
+Greeting rumble
+Let's go rumble
+Musth rumble
+Trumpet blast
+Food grunt
+Alarm bark
+Pyow
+Boom boom
+Krak
+Hok
+Raspberry
+Kiss squeak
+Grumph
+Waa bark
+Pant grunt
+Pant bark
+Trill call
+Twitter call
+Phee call
+Tsik call
 
 [drop]
 

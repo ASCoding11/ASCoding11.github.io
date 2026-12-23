@@ -61,8 +61,8 @@
  * Miles = 100 per hour played (the hours leaderboard.js accepts: at most 24 a day since the boards began, across all games)
  * + points for success in each game, each kind capped so no single game can carry someone:
  *   running counts:  wins 40 each (Rumble Karts, Backrooms, Boostball; cap 4,000), kills 2 (Shell Crackers, Backrooms; 2,000),
- *                    wrecks 2 (2,000), goals 10 (2,000), Coil cut-offs 5 (2,000), Chromaflage hiders found 10 (2,000) and rounds
- *                    hidden 20 (2,000), Odd One Out props found 5 (2,000) and rounds won 20 (2,000), Tumble crowns 50 (4,000) and
+ *                    wrecks 2 (2,000), goals 10 (2,000), Slither Snake cut-offs 5 (2,000), Chromaflage hiders found 10 (2,000) and rounds
+ *                    hidden 20 (2,000), Props vs Hunters props found 5 (2,000) and rounds won 20 (2,000), Tumble crowns 50 (4,000) and
  *                    shows 5 (1,000), Spire towers 20 (2,000), Trivium streak 30 a day (1,500), Showdown hands 2 (1,000),
  *                    Gridpop lines 2 (1,000), Stackfall lines 5 (1,000), watermelons 50 (1,500),
  *                    Puffer Party online wins 20 (2,000) and answers 1 (1,000), daily puzzles finished 5 each (2,000) and
@@ -72,7 +72,7 @@
  *                    at 10 min); Updraft height ÷ 2 (500 at the summit); a Slipstream lap within 2.5× the track's quickest possible
  *                    lap: up to 200 a track (2,000 for all tracks), 100 a course record held (1,000); 2048 tile: 500 at 2048, 1,000
  *                    at 4096, 1,500 at 8192+ and best score ÷ 100 (500); Gridpop score ÷ 50 (1,000); Stackfall Classic and Sand
- *                    ÷ 200 (1,000 each); Melon Merge score ÷ 10 (1,500); Coil longest snake ÷ 10 (1,500); Trivium best Daily ÷ 10
+ *                    ÷ 200 (1,000 each); Melon Merge score ÷ 10 (1,500); Slither Snake longest snake ÷ 10 (1,500); Trivium best Daily ÷ 10
  *                    (1,500); Showdown biggest pot ÷ 200 (500)
  * Tiers: Economy under 2,000 · Business Class 2,000–9,999 · First Class 10,000–39,999 · Private Jet 40,000+.
  * Awards (AWARDS below) are honours the owners hand out by account uid, beside the tier and nothing to do with miles.
@@ -81,7 +81,7 @@
  * Captain isn't on the miles scale at all: it's the OWNERS list below, whatever their miles; Vice Captain is the
  * VICE_CAPTAINS list the same way.
  * So an hour a day for three weeks is Business; First takes about 100 hours, or 50 with a lot of winning; Private Jet is a year.
- * (Tuned against the live boards a week in: the score rules were halved or quartered after one good Stackfall or Coil
+ * (Tuned against the live boards a week in: the score rules were halved or quartered after one good Stackfall or Slither Snake
  * sitting alone was putting people in Business Class.)
  */
 (function () {
@@ -164,6 +164,7 @@
     'stackfall': { classic: { div: 200, cap: 1000 }, sand: { div: 200, cap: 1000 }, lines: [5, 1000] },
     'melon-merge': { score: { div: 10, cap: 1500 }, melons: [50, 1500] },
     'puffer-party': { wins: [20, 2000], answers: [1, 1000] },
+    'longhunt': { stars: [25, 1500], open: { div: 10, cap: 1500 } },
     'daily': { done: [5, 2000], streak: [10, 1000] }   // every daily puzzle at once, through the Daily Puzzles page's counts
   };
   // The site's two owners, by account uid (public ids: the key of each person's leaderboard node and Online node),
@@ -291,6 +292,7 @@
     'hush-pools': { c: '#106374', e: '<path d="M8 3.4c1.4 1.9 2 2.9 2 3.8a2 2 0 0 1-4 0c0-.9.6-1.9 2-3.8z" fill="#fff"/><ellipse cx="8" cy="10.6" rx="4" ry="1.4" fill="none" stroke="#9FE6F2" stroke-width="1"/>' },
     'lanternhold': { c: '#5A3A1C', e: '<path d="M6.4 5.4L8 3.6l1.6 1.8" fill="none" stroke="#fff" stroke-width="1"/><rect x="5.6" y="5.4" width="4.8" height="5.4" rx="1" fill="#FFC94A"/><rect x="5.1" y="10.8" width="5.8" height="1.1" fill="#fff"/>' },
     'blitzline': { c: '#1F5FBF', e: '<ellipse cx="8" cy="8" rx="5" ry="3.1" transform="rotate(-35 8 8)" fill="#A0522D" stroke="#fff" stroke-width=".9"/><path d="M6.4 9.6l3.2-3.2M6.7 7.6l.9.9M7.6 6.7l.9.9M8.5 5.8l.9.9" stroke="#fff" stroke-width=".7" stroke-linecap="round"/>' },
+    'pitchside': { c: '#2F8F3E', e: '<circle cx="8" cy="8" r="4.3" fill="#fff" stroke="#1B1D24" stroke-width=".7"/><path d="M8 6.2l1.7 1.2-.65 2h-2.1l-.65-2z" fill="#1B1D24"/><path d="M8 6.2V3.8M9.7 7.4l2.3-.8M9.05 9.4l1.4 1.9M6.95 9.4l-1.4 1.9M6.3 7.4l-2.3-.8" stroke="#1B1D24" stroke-width=".6"/>' },
     'fastbreak': { c: '#0E7C86', e: '<circle cx="8" cy="8" r="4.2" fill="#FF8A3D" stroke="#fff" stroke-width=".9"/><path d="M3.8 8h8.4M8 3.8v8.4M5.1 5c1.4 1.7 1.4 4.3 0 6M10.9 5c-1.4 1.7-1.4 4.3 0 6" fill="none" stroke="#5A2508" stroke-width=".7"/>' },
     'bunkfall': { c: '#3B2F7A', e: '<rect x="3.4" y="7.3" width="9.2" height="3" rx=".7" fill="#FF6F5E"/><rect x="3.4" y="5.5" width="2.7" height="2.3" rx=".8" fill="#fff"/><path d="M3.9 10.3v1.7M12.1 10.3v1.7" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><path d="M8 7.3h4.6" stroke="#fff" stroke-width=".7"/>' },
     'rimshot': { c: '#B04A18', e: '<circle cx="8" cy="7.9" r="3.7" fill="#FF9A4A" stroke="#fff" stroke-width=".9"/><path d="M4.3 7.9h7.4M8 4.2v7.4M5.5 5.1c1.3 1.5 1.3 4.1 0 5.6M10.5 5.1c-1.3 1.5-1.3 4.1 0 5.6" fill="none" stroke="#5A2508" stroke-width=".75"/>' },
@@ -300,6 +302,7 @@
     'sandspike': { c: '#1F7FA6', e: '<path d="M2.8 12.4h10.4" stroke="#FFE2A0" stroke-width="1.4" stroke-linecap="round"/><path d="M8 12.2V6.6" stroke="#fff" stroke-width=".8"/><circle cx="8" cy="5.6" r="2.9" fill="#fff"/><path d="M8 2.7c-1.4 1.3-1.4 4.4 0 5.8M5.2 4.9c1.8.4 3.9.3 5.6-.2" fill="none" stroke="#FFC94A" stroke-width=".8"/>' },
     'fairwild': { c: '#2F6B3E', e: '<path d="M2.8 12.2c2.6-1.6 7.8-1.6 10.4 0" fill="#7FC46A" stroke="#fff" stroke-width=".6"/><path d="M8.6 11.2V3.6" stroke="#fff" stroke-width=".8" stroke-linecap="round"/><path d="M8.9 3.7l3.4 1.3-3.4 1.3z" fill="#E8463A"/><circle cx="5.4" cy="10.6" r="1.05" fill="#fff"/>' },
     'stringwatch': { c: '#5A1622', e: '<path d="M4.2 4.4h7.6M8 3.4v3.2" stroke="#D9A441" stroke-width="1.2" stroke-linecap="round"/><path d="M5 4.6v3.6M11 4.6v3.6M8 6.6v1" stroke="#fff" stroke-width=".5"/><circle cx="8" cy="9.6" r="2.4" fill="#EFE3CF"/><circle cx="7.1" cy="9.4" r=".45" fill="#1A0D0D"/><circle cx="8.9" cy="9.4" r=".45" fill="#1A0D0D"/><path d="M7.2 10.8h1.6" stroke="#8A1220" stroke-width=".6"/>' },
+    'longhunt': { c: '#2B3A2C', e: '<circle cx="8" cy="8" r="4.3" fill="none" stroke="#fff" stroke-width=".9"/><path d="M8 2.4v3.4M8 10.2v3.4M2.4 8h3.4M10.2 8h3.4" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><circle cx="8" cy="8" r="1.1" fill="#FF7A3C"/>' },
     'daily': { c: '#3E525C', e: '<rect x="4" y="4.4" width="8" height="7.4" rx="1" fill="#fff"/><rect x="4" y="4.4" width="8" height="2.1" fill="#FF6B5B"/><path d="M5.9 9.1l1.4 1.3 2.8-2.6" fill="none" stroke="#3E525C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>' },
     'hunch': { c: '#5547C9', e: '<path d="M8 3.4a3 3 0 0 1 1.8 5.4v1.3H6.2V8.8A3 3 0 0 1 8 3.4z" fill="#FFE066"/><rect x="6.4" y="10.6" width="3.2" height="1.3" rx=".4" fill="#fff"/>' },
     'fourcast': { c: '#336396', e: '<path d="M5.3 9.6a2 2 0 0 1 .4-3.9 2.6 2.6 0 0 1 5 .6 1.7 1.7 0 0 1 .2 3.3z" fill="#fff"/><path d="M6.1 11l-.4 1M8.1 11l-.4 1M10.1 11l-.4 1" stroke="#9FD3FF" stroke-width="1" stroke-linecap="round"/>' },

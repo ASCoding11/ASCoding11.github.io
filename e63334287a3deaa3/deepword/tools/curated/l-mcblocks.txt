@@ -260,6 +260,98 @@ budding amethyst
 [deep]
 
 [add]
+# Batch 56: more real answers.
+light gray wool|silver wool
+light gray dye|silver dye
+light gray carpet|silver carpet
+light gray stained glass|silver stained glass
+light gray stained glass pane|silver stained glass pane
+light gray glazed terracotta|silver glazed terracotta
+light gray terracotta|silver terracotta
+light gray concrete|silver concrete
+light gray concrete powder|silver concrete powder
+light gray bed|silver bed
+light gray banner|silver banner
+infested stone|silverfish stone|stone monster egg
+infested stone bricks|stone brick monster egg
+infested cobblestone|cobblestone monster egg
+Spruce Log
+Spruce Chest Boat
+Stripped Bamboo Block
+Sculk Sensor
+Snow Layer
+Shrub
+Sign Post
+Stationary Water
+Stationary Lava
+Globe Banner Pattern
+Music Disc Stal|stal|stal disc|stal music disc
+Music Disc Strad|strad|strad disc|strad music disc
+Music Disc 13|13 disc
+Music Disc Cat|cat disc
+Music Disc Blocks|blocks disc
+Music Disc Chirp|chirp disc
+Music Disc Far|far disc
+Music Disc Mall|mall disc
+Music Disc Mellohi|mellohi
+Music Disc Ward|ward disc
+Music Disc 11|11 disc
+Music Disc Wait|wait disc
+Music Disc 5|disc 5
+Music Disc Relic|relic disc
+Music Disc Creator|creator disc
+Music Disc Precipice|precipice disc
+Music Disc Tears|tears disc
+Music Disc Lava Chicken|lava chicken disc
+Potion of Infestation|infestation potion
+Potion of Oozing|oozing potion
+Potion of Weaving|weaving potion
+Potion of Wind Charging|wind charging potion
+Potion of Luck|luck potion
+Mundane Potion
+Thick Potion
+Splash Potion of Healing|splash healing potion
+Splash Potion of Harming|splash harming potion|splash potion of harming
+Splash Potion of Strength|splash strength potion
+Splash Potion of Swiftness|splash swiftness potion|splash speed potion
+Splash Potion of Slowness|splash slowness potion
+Splash Potion of Slow Falling|splash slow falling potion
+Splash Potion of Regeneration|splash regeneration potion
+Splash Potion of Poison|splash poison potion
+Splash Potion of Weakness|splash weakness potion
+Splash Potion of Fire Resistance|splash fire resistance potion
+Splash Potion of Night Vision|splash night vision potion
+Splash Potion of Invisibility|splash invisibility potion
+Splash Potion of Water Breathing|splash water breathing potion
+Splash Potion of Leaping|splash leaping potion
+Splash Potion of the Turtle Master|splash turtle master potion
+Splash Potion of Infestation
+Splash Potion of Oozing
+Splash Potion of Weaving
+Splash Potion of Wind Charging
+Splash Potion of Luck
+Splash Water Bottle
+Splash Mundane Potion
+Splash Awkward Potion
+Salt
+Soap
+Sodium
+Silicon
+Silver
+Scandium
+Selenium
+Strontium
+Samarium
+Seaborgium
+Sodium Hydroxide
+Sodium Acetate
+Sodium Fluoride
+Sodium Hypochlorite
+Sodium Oxide
+Slate
+Stained Hardened Glass
+Stained Hardened Glass Pane
+Stained Terracotta|stained clay|stained hardened clay
 # ---- Deep Freeze (26.4, December 2026): the ice caves
 Brittle Ice
 Icicle|icicles
@@ -452,6 +544,18 @@ enchanting table|enchant table
 ender pearl|enderpearl|pearl
 nether star|netherstar
 elytra|elytras|wings
+Sodium hydride
+Sulfate
+Snowy grass block|Snowy grass
+Soul wall torch
+Spruce wall sign
+Spruce wall hanging sign
+Skeleton wall skull
+Sticky piston head
+Spawner minecart|Spawner cart
+Stripped log
+Stripped wood
+Shulker boxes colored|Colored shulker box
 
 [drop]
 # "Sulphur" was an old name for gunpowder. Since Chaos Cubed (June 2026) sulfur is a block of its own, so the

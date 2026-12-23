@@ -108,27 +108,27 @@ cheetah|hunting leopard
 leopard|leopardess|spotted leopard
 jaguar|onca|el tigre
 panther|black jaguar|black leopard|melanistic leopard|melanistic jaguar
-cougar|painter|mountain screamer|ghost cat
+cougar|painter|mountain screamer|ghost cat|mexican lion|american lion cat|silver lion|king cat|mountain devil|sneak cat|indian devil|purple feather
 lynx|lynx cat
-bobcat|bob cat
-snow leopard|ounce|irbis
-ocelot|painted leopard
+bobcat|bob cat|wildcat lynx
+snow leopard|ounce|irbis|ghost of the mountains
+ocelot|painted leopard|mcKenneys wildcat
 serval|serval cat|black serval|melanistic serval
-caracal|caracal cat|rooikat
-jaguarundi|otter cat|weasel cat|jaguarondi|yaguarundi
+caracal|caracal cat|rooikat|african lynx|egyptian lynx|red cat
+jaguarundi|otter cat|weasel cat|jaguarondi|yaguarundi|eyra
 sabertooth|saber tooth cat|sabre tooth cat|sabretooth cat|sabertooth cat
-bengal tiger|royal bengal tiger|indian tiger
+bengal tiger|royal bengal tiger|indian tiger|sundarbans tiger
 white tiger|bleached tiger
 pallas cat|pallas
 wildcat|felis silvestris
 asiatic lion|gir lion
-barbary lion|atlas lion|north african lion
+barbary lion|atlas lion|north african lion|berber lion|egyptian lion
 amur leopard|far eastern leopard|manchurian leopard|korean leopard
-persian leopard|anatolian leopard|caucasian leopard
+persian leopard|anatolian leopard|caucasian leopard|central asian leopard
 sri lankan leopard|ceylon leopard
 malayan tiger|malaysian tiger
 indochinese tiger|corbetts tiger
-caspian tiger|persian tiger
+caspian tiger|persian tiger|turanian tiger
 oncilla|tigrillo|tigrina
 jungle cat|swamp lynx|jungle lynx
 asiatic wildcat|indian desert cat|asian wildcat|asian steppe wildcat
@@ -187,6 +187,371 @@ Wanhsien tiger
 Issoire lynx
 Proailurus
 Pseudaelurus
+black panther
+snow tiger
+manul
+african golden cat
+asian golden cat|temmincks cat
+borneo bay cat
+colocolo
+guigna|kodkod cat
+tiger cat|northern tiger cat
+southern tiger cat
+little spotted cat
+margay cat
+ocelot cat
+servaline
+caracal lynx|desert lynx|persian lynx
+african caracal
+asiatic caracal
+african wildcat
+near eastern wildcat
+steppe cat
+chinese desert cat
+swamp cat|reed cat
+desert cat
+dune cat
+sand dune cat
+black footed wildcat
+amur tiger|manchurian tiger|korean tiger|ussuri tiger
+bengal white tiger
+snow white tiger
+blue tiger|maltese tiger
+stripeless white tiger
+masai lion
+transvaal lion
+katanga lion
+congo lion
+senegal lion
+angolan lion
+indian lion|persian lion
+cave lynx
+european cave lion
+eurasian cave lion
+american cave lion
+smilodon
+smilodon fatalis
+smilodon populator
+smilodon gracilis
+amphimachairodus
+paramachairodus
+promegantereon
+lokotunjailurus
+acinonyx pardinensis
+panthera gombaszoegensis
+panthera blytheae
+panthera zdanskyi
+panthera palaeosinensis
+panthera youngi
+panthera spelaea
+panthera atrox
+panthera shawi
+pratifelis
+puma pardoides
+owen panther
+lynx issiodorensis
+lynx rexroadi
+felis lunensis
+martelli cat
+sivapanthera
+viretailurus
+styriofelis
+miopanthera
+asilifelis
+leptailurus
+prionailurus
+pardofelis
+catopuma
+otocolobus
+profelis
+caracal aurata
+herpailurus
+leopardus
+neofelis
+panthera
+acinonyx
+puma concolor
+felis chaus
+felis margarita
+felis nigripes
+felis bieti
+lynx lynx
+lynx pardinus
+lynx rufus
+lynx canadensis
+panthera leo
+panthera tigris
+panthera pardus
+panthera onca
+panthera uncia
+neofelis nebulosa
+neofelis diardi
+acinonyx jubatus
+mainland clouded leopard
+borneo clouded leopard
+indian clouded leopard
+sunda tiger
+mainland tiger
+bengal leopard
+indian panther
+indian leopard cat
+saharan cheetah
+sudan cheetah
+transvaal cheetah
+iranian cheetah
+woolly cheetah
+african cheetah
+asian cheetah
+indian cheetah
+white cheetah
+northern jaguar
+arizona jaguar
+amazon jaguar
+pantanal jaguar
+mexican jaguar
+peruvian jaguar
+argentine jaguar
+golden leopard
+white leopard
+himalayan snow leopard
+mongolian snow leopard
+florida bobcat
+northern bobcat
+desert bobcat
+texas bobcat
+eastern bobcat
+california bobcat
+red lynx|bay lynx
+spanish lynx|pardel lynx
+european lynx
+baikal lynx
+altai lynx
+himalayan lynx
+tibetan lynx
+mexican cougar
+texas cougar
+california mountain lion
+rocky mountain cougar
+andean cougar
+patagonian puma
+argentine puma
+costa rican cougar
+olympic cougar
+vancouver island cougar
+white cougar
+desert lion
+Eastern tiger cat
+Palawan leopard cat
+Javan leopard cat
+Bornean leopard cat
+Sumatran leopard cat
+Mainland leopard cat
+Arctic lynx
+Amur lynx
+Scandinavian lynx
+Texas ocelot
+North African serval|barbary serval
+White serval
+Turkmenian caracal|turkmen caracal
+Somali lion
+Sri Lanka lion|ceylon lion|panthera leo sinhaleyus
+European lion
+Natodomeri lion
+Black maned lion|kalahari black maned lion
+Timbavati lion|timbavati white lion
+Giant jaguar|panthera onca augusta|pleistocene north american jaguar
+Patagonian panther|panthera onca mesembrina
+Central American jaguar
+Paraguayan jaguar
+Brazilian jaguar
+Yucatan jaguar
+West Mexican jaguar
+Anatolian leopard cat
+Cape leopard
+Somali leopard
+Congo leopard
+West African leopard
+East African leopard
+Balochistan leopard
+Ice age leopard|panthera pardus spelaea|late pleistocene european leopard
+Central Asian snow leopard
+Tibetan snow leopard
+Bornean tiger
+Palawan tiger
+Japanese tiger
+Yuma puma
+Wisconsin cougar
+Missoula cougar
+Baja California cougar
+Brazilian cougar
+Chilean puma
+Colorado cougar
+Lijagulep|congolese spotted lion
+Tigard
+Dogla
+Liard|lipard
+Marlot
+Leoliger
+Dinofelis barlowi
+Dinofelis piveteaui
+Miracinonyx inexpectatus
+Nimravides
+Rhizosmilodon
+Dinobastis
+Ischyrosmilus
+Adelphailurus
+Stenailurus
+Pontosmilus
+Yoshi
+Tchadailurus
+Taowu
+Hemimachairodus
+Longchuansmilus
+Adeilosmilus
+Diamantofelis
+Namafelis
+Sivaelurus
+Hyperailurictis
+Katifelis
+Leptofelis
+Pristifelis|felis attica
+Puma pumoides
+Lynx thomasi
+Felis rexroadensis
+Leopardus vorohuensis
+Machairodus aphanistus
+Amphimachairodus giganteus
+Megantereon cultridens
+Megantereon whitei
+Xenosmilus hodsonae
+Machairodus horribilis
+Amphimachairodus coloradensis
+Amphimachairodus kabir
+Homotherium venezuelensis
+Dinofelis cristata
+Dinofelis diastemata
+Panthera tigris soloensis
+Panthera tigris acutidens
+Panthera tigris trinilensis
+Panthera balamoides
+Panthera principialis
+Panthera crassidens
+Leopardus pardalis
+Leopardus wiedii
+Leopardus tigrinus
+Leopardus guigna
+Leopardus geoffroyi
+Leopardus colocola
+Leopardus jacobita
+Leopardus guttulus
+Leopardus pardinoides
+Leopardus emiliae
+Leopardus garleppi
+Leopardus braccatus
+Leopardus pajeros
+Leopardus munoai
+Leptailurus serval
+Caracal caracal
+Catopuma temminckii
+Catopuma badia
+Pardofelis marmorata
+Prionailurus bengalensis
+Prionailurus viverrinus
+Prionailurus planiceps
+Prionailurus rubiginosus
+Prionailurus javanensis
+Otocolobus manul
+Herpailurus yagouaroundi
+Felis
+Felidae
+Pantherinae
+Felinae
+Machairodontinae
+Panthera leo leo
+Panthera leo melanochaita
+Panthera leo persica
+Panthera tigris tigris
+Panthera tigris altaica
+Panthera tigris sumatrae
+Panthera tigris sondaica
+Panthera tigris amoyensis
+Panthera tigris corbetti
+Panthera tigris jacksoni
+Panthera tigris virgata
+Panthera tigris balica
+Panthera pardus orientalis
+Panthera pardus fusca
+Panthera pardus kotiya
+Panthera pardus nimr
+Panthera pardus melas
+Panthera pardus delacouri
+Panthera pardus tulliana
+Panthera pardus pardus
+Panthera pardus japonensis
+Panthera onca onca
+Acinonyx jubatus venaticus
+Acinonyx jubatus hecki
+Acinonyx jubatus soemmeringii
+Acinonyx jubatus jubatus
+Puma concolor coryi
+Puma concolor couguar
+Puma concolor concolor
+Lynx rufus escuinapae
+Lynx lynx isabellinus
+Lynx lynx wrangeli
+Lynx lynx carpathicus
+Lynx lynx balcanicus
+Lynx lynx dinniki
+Felis silvestris silvestris
+Felis silvestris caucasica
+Felis lybica lybica
+Felis lybica cafra
+Felis lybica ornata
+Felis margarita thinobia
+Felis chaus affinis
+Caracal caracal schmitzi
+Caracal caracal nubicus
+Leptailurus serval constantina
+Neofelis nebulosa brachyura
+Prionailurus bengalensis euptilurus
+Prionailurus bengalensis iriomotensis
+Pardofelis marmorata longicaudata
+Uncia uncia
+Felis concolor
+Felis pardalis
+Felis onca
+Felis leo
+Felis tigris
+Felis pardus
+Felis serval
+Felis caracal
+Felis manul
+Felis yagouaroundi
+Felis wiedii
+Felis temminckii
+Felis planiceps
+Felis viverrina
+Felis rubiginosa
+Felis bengalensis
+Felis marmorata
+Felis badia
+Felis aurata
+Felis jacobita
+Felis guigna
+Felis colocolo
+Felis geoffroyi
+Felis tigrina
+Felis uncia
+Felis nebulosa
+south china tiger|xiamen tiger
+margay|long tailed spotted cat
+formosan clouded leopard|taiwan clouded leopard
+asiatic cheetah|persian cheetah
+pampas cat|pampas colocolo
+fishing cat|fisher cat
+flat headed cat|flathead cat
+rusty spotted cat|rusty cat
+geoffroys cat|geoffroy cat
 
 [drop]
 # A legend, not an animal: the "spotted lion" of Kenya has never been shown to exist.

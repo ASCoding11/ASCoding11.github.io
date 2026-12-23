@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bunkfall</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Bed Battles</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/bunkfall/">
+<meta name="description" content="Bunkfall: Defend your team's bed on floating sky islands and break everyone else's. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1f2257">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
-/* Bunkfall. Layout: a full-screen WebGL view in first person. The HUD hugs the edges: the four teams' beds and the
+/* Bed Battles. Layout: a full-screen WebGL view in first person. The HUD hugs the edges: the four teams' beds and the
    clock top centre, the kill feed top right, resources bottom left, health and the hotbar bottom centre. On touch
    screens a stick sits bottom left and the Hit / Place / Jump buttons bottom right; the hotbar sits between them
    (sideways) or in a row above them (upright). Menus are cream cards over the dusk sky. */
@@ -41,7 +43,9 @@ button:disabled{cursor:default;opacity:.5}
 #tags .tag i{width:34px;height:5px;border-radius:3px;background:rgba(28,24,56,.6);overflow:hidden;display:block}
 #tags .tag i s{display:block;height:100%;background:#7be38f;text-decoration:none}
 #tags .tag svg{width:11px;height:11px}
-#tags .pile{font:900 14px/1 var(--f-d);color:#fff;text-shadow:0 1px 0 #1c1838,0 0 6px rgba(28,24,56,.8)}
+#tags .pile{flex-direction:row;gap:4px;padding:3px 7px;border-radius:8px;background:rgba(28,24,56,.72);font:900 13px/1 var(--f-d);color:#fff}
+#tags .pile span{display:flex;align-items:center;gap:3px}
+#tags .pile svg{width:15px;height:15px}
 
 /* ---------- HUD ---------- */
 .hud{position:fixed;inset:0;pointer-events:none}
@@ -121,6 +125,18 @@ body:not(.touch) #touch{display:none}
 #tPlace{right:92px;bottom:0;width:70px;height:70px}
 #tJump{right:6px;bottom:136px;width:62px;height:62px}
 #tShop{right:100px;bottom:96px;width:62px;height:62px;background:rgba(143,243,227,.35);border-color:var(--moon)}
+#tSneak{right:164px;bottom:4px;width:56px;height:56px;font-size:11px}
+#tSneak svg{width:22px;height:22px}
+#tSneak.on{background:rgba(143,243,227,.6);border-color:var(--moon)}
+#atk{position:absolute;left:50%;top:calc(50% + 20px);width:22px;height:4px;margin-left:-11px;border-radius:2px;background:rgba(28,24,56,.45);overflow:hidden;opacity:0;transition:opacity .15s}
+#atk i{display:block;height:100%;width:100%;background:#fff;transform-origin:0 50%}
+#atk.on{opacity:1}
+/* Controls panel (../keybinds.js) */
+:root{--kb-bg:var(--cream);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--t3);--kb-accent-ink:#fff;--kb-warn:#b3243f;
+  --kb-border:0;--kb-shadow:0 4px 0 rgba(28,24,56,.18),0 20px 50px rgba(10,6,30,.45);--kb-radius:20px;--kb-key-radius:9px;--kb-key-border:1px solid var(--line);--kb-key-bg:#fff;--kb-key-shadow:0 2px 0 rgba(28,24,56,.12);
+  --kb-font:var(--f-b);--kb-font-display:var(--f-d);--kb-key-weight:800;--kb-title-size:34px;--kb-title-weight:700;--kb-backdrop:rgba(31,34,87,.5);--kb-blur:2px;--kb-pad:20px;--kb-width:520px}
+.kb-panel .kb-label{font-weight:800}
+body.touch #bKeys,body.touch #bPKeys{display:none}
 body.touch #res{bottom:calc(168px + env(safe-area-inset-bottom))}
 body.touch #hint{display:none}
 body.touch .slot{width:46px;height:46px}
@@ -143,15 +159,17 @@ body.touch #hpBar{width:130px}
   body.touch .slot{width:40px;height:40px}
   body.touch .slot svg{width:26px;height:26px}
   body.touch #hp{padding:3px 8px}
-  body.touch #res{bottom:calc(10px + env(safe-area-inset-bottom));left:calc(170px + env(safe-area-inset-left))}
+  body.touch #res{top:calc(60px + env(safe-area-inset-top));bottom:auto;left:calc(8px + env(safe-area-inset-left))}
   body.touch #res .rp{height:26px;font-size:15px}
-  body.touch #bottom{left:calc(50% - 20px)}
+  /* the hotbar fills the gap between the stick and the buttons, wrapping upward when you carry a lot */
+  body.touch #bottom{left:calc(146px + env(safe-area-inset-left));right:calc(240px + env(safe-area-inset-right));transform:none}
+  body.touch #hotbar{flex-wrap:wrap;justify-content:center;gap:4px}
   body.touch #stick{width:118px;height:118px;bottom:calc(14px + env(safe-area-inset-bottom))}
   #feed{top:calc(54px + env(safe-area-inset-top))}
 }
 
 /* ---------- menus ---------- */
-.scr{position:fixed;inset:0;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(180deg,rgba(31,34,87,.25),rgba(31,34,87,.55))}
+.scr{position:fixed;inset:0;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow:auto;background:linear-gradient(180deg,rgba(24,60,110,.06),rgba(24,60,110,.28))}
 .card{width:min(480px,100%);background:var(--cream);border-radius:20px;box-shadow:0 4px 0 rgba(28,24,56,.18),0 20px 50px rgba(10,6,30,.45);padding:22px}
 .card.wide{width:min(760px,100%)}
 .logo{margin:0 0 2px;font:700 clamp(44px,9vw,68px)/.95 var(--f-d);letter-spacing:.01em;color:var(--ink)}
@@ -206,10 +224,11 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 @media (max-width:560px){.how{grid-template-columns:1fr}.card{padding:16px}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="bunkfall" data-board-in="#sMenu .card" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="bunkfall" data-name="Bed Battles" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Bunkfall game view"></canvas>
+<canvas id="view" tabindex="0" aria-label="Bed Battles game view"></canvas>
 <div id="tags"></div>
 <div id="hurt"></div>
 
@@ -219,6 +238,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div id="feed"></div>
   <div id="cross"><svg class="c" viewBox="0 0 26 26"><circle cx="13" cy="13" r="2.4" fill="#fff" stroke="#1c1838" stroke-width="1.2"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13 3v5M13 18v5M3 13h5M18 13h5" stroke="#1c1838" stroke-width=".8" stroke-linecap="round" opacity=".5"/></svg>
     <svg id="mineRing" viewBox="0 0 42 42" hidden><circle cx="21" cy="21" r="17" fill="none" stroke="rgba(28,24,56,.5)" stroke-width="5"/><circle id="mineArc" cx="21" cy="21" r="17" fill="none" stroke="#8ff3e3" stroke-width="5" stroke-linecap="round" stroke-dasharray="107" stroke-dashoffset="107" transform="rotate(-90 21 21)"/></svg></div>
+  <div id="atk" aria-hidden="true"><i></i></div>
   <div id="hint" class="plate" hidden></div>
   <div id="banner"></div>
   <div id="res">
@@ -238,6 +258,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
   <div id="tbtns">
     <button class="tb" id="tHit" aria-label="Hit or break"><span><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 19l9-9M14 4l6 6-3 3-6-6z" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Hit</span></button>
     <button class="tb" id="tPlace" aria-label="Place or use"><span><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>Place</span></button>
+    <button class="tb" id="tSneak" aria-label="Sneak (on or off)" aria-pressed="false"><span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Sneak</span></button>
     <button class="tb" id="tJump" aria-label="Jump"><span><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Jump</span></button>
     <button class="tb" id="tShop" aria-label="Open shop" hidden><span><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 10h-13zM8 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#fff" stroke-width="2.2"/></svg>Shop</span></button>
   </div>
@@ -246,7 +267,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <!-- title -->
 <div class="scr" id="sMenu">
   <div class="card">
-    <h1 class="logo">Bunk<span>fall</span></h1>
+    <h1 class="logo">Bed <span>Battles</span></h1>
     <p class="sub">Guard your bed. Break theirs. Don't fall.</p>
     <label class="lbl" for="iName">Your name</label>
     <input type="text" id="iName" maxlength="14" autocomplete="off" spellcheck="false">
@@ -302,12 +323,14 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <div class="how">
       <div><b>Your bed is your life</b>While your team's bed stands, you wake up on your island 5 seconds after falling or being knocked out. Once it's broken, the next knockout is final.</div>
       <div><b>Collect and shop</b>Stand on the forge at the back of your island to collect copper and silver. Moonstone grows on the middle islands. Spend it all at your team's stall.</div>
-      <div><b>Bridge across</b>Hold a block and look down past your feet to lay a path into the sky. Hit placed blocks to break them; the islands themselves can't be broken.</div>
-      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. At 9:00 the morning bell rings and every bed is gone.</div>
+      <div><b>Bridge across</b>Blocks go on the face you're looking at. Sneak to the edge (you won't fall off while sneaking), look down at the side of the block under you and place, then step back and repeat. Or just look down past your feet and hold Place.</div>
+      <div><b>Last team standing</b>Break the other beds and knock everyone into the clouds. At 9:00 the morning bell rings and every bed is gone; at sunrise (12:00) the team with the most sleepers left wins.</div>
+      <div style="grid-column:1/-1"><b>Fighting</b>Every click swings, but after a hit nobody can be hurt again for half a second, so time your clicks. Hits knock people up and back. Hit while falling for a critical hit. A sprinting hit knocks much harder: let go of forward and press it again between hits to keep doing it. Bows (hold Place to draw, let go to shoot) pick people off bridges, and the feather pillow barely hurts but sends them flying.</div>
+      <div style="grid-column:1/-1"><b>Right tool, right block</b>Shears snip felt, an axe chops planks and a pick cracks clay bricks and basalt. Hold the tool to use it. Islands themselves can't be broken.</div>
     </div>
     <div class="how">
-      <div><b>Keyboard and mouse</b><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Space</kbd> jump · left click hit / break · right click place / use · <kbd>1</kbd>–<kbd>9</kbd> or wheel pick an item · <kbd>E</kbd> shop · <kbd>Tab</kbd> scores · <kbd>V</kbd> camera</div>
-      <div><b>Touch</b>Stick to move, drag the right side to look. Hold <b style="display:inline;font:inherit;font-weight:900">Hit</b> to fight or break, hold <b style="display:inline;font:inherit;font-weight:900">Place</b> to build, tap an item to hold it. Shop appears when you're at your stall.</div>
+      <div><b>Keyboard and mouse</b><kbd data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-sep="">WASD</kbd> move · <kbd data-kb="jump" data-kb-short>Space</kbd> jump · <kbd data-kb="sneak" data-kb-short>Shift</kbd> sneak · <kbd data-kb="sprint" data-kb-short>R</kbd> or double-tap forward to sprint · left click hit / break · right click place / use · <kbd>1</kbd>–<kbd>9</kbd> or wheel pick an item · <kbd data-kb="shop" data-kb-short>E</kbd> shop · <kbd data-kb="scores" data-kb-short>Tab</kbd> scores · <kbd data-kb="camera" data-kb-short>V</kbd> camera. Change keys in Settings, Controls.</div>
+      <div><b>Touch</b>Stick to move (push it all the way forward to sprint), drag the right side to look. Hold <b style="display:inline;font:inherit;font-weight:900">Hit</b> to fight or break, hold <b style="display:inline;font:inherit;font-weight:900">Place</b> to build, tap <b style="display:inline;font:inherit;font-weight:900">Sneak</b> to crouch at edges, tap an item to hold it. Shop appears when you're at your stall.</div>
     </div>
     <div style="margin-top:12px"><button class="btn pri full" id="bHowBack">Got it</button></div>
   </div>
@@ -324,7 +347,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <div class="seg" id="segSnd"><button data-v="1">On</button><button data-v="0">Off</button></div>
     <label class="lbl">Screen shake</label>
     <div class="seg" id="segShake"><button data-v="1">On</button><button data-v="0">Off</button></div>
-    <div style="margin-top:16px"><button class="btn pri full" id="bSetBack">Done</button></div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="bKeys" style="flex:1">Controls</button><button class="btn pri" id="bSetBack" style="flex:2">Done</button></div>
   </div>
 </div>
 
@@ -333,7 +356,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
     <h2 class="logo" style="font-size:40px">Paused</h2>
     <p class="sub" id="pauseSub">Click Resume to jump back in.</p>
     <button class="btn pri full" id="bResume">Resume</button>
-    <div class="row" style="margin-top:8px"><button class="btn" id="bPSet" style="flex:1">Settings</button><button class="btn" id="bPHow" style="flex:1">How to play</button><button class="btn" id="bQuit" style="flex:1">Quit</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="bPSet" style="flex:1">Settings</button><button class="btn" id="bPKeys" style="flex:1">Controls</button><button class="btn" id="bPHow" style="flex:1">Help</button><button class="btn" id="bQuit" style="flex:1">Quit</button></div>
   </div>
 </div>
 
@@ -359,25 +382,32 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;backgr
 <script src="../netsmooth.js"></script>
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../modelkit.js"></script>
+<script src="pix.js"></script>
+<script src="sleepers.js"></script>
+<script src="isles.js"></script>
+<script src="gear.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
+<script src="../keybinds.js"></script>
 <script>
 /* =====================================================================================================================
- * Bunkfall: an original team bed-defence game on floating sky islands.
+ * Bed Battles: an original team bed-defence game on floating sky islands.
  *
  * STYLE BRIEF
- * 1. Mood: breezy, playful, dusky.
- * 2. Palette: PAL below. Background: dusk sky (indigo to peach) over a pink cloud sea. Dominant: sage-turf islands on
- *    lilac rock. Accent: moonstone mint (gems, forge glow, the selected thing). Danger: alarm red (low health, bed
- *    alarms, hurt). Neutrals: cream and ink. Teams pair a colour with a quilt pattern AND an icon shape
- *    (Coral stripes/circle, Lagoon dots/triangle, Marigold checks/square, Iris zigzag/diamond), so they never rely
- *    on hue alone.
- * 3. Shape language: soft-blocky. Bevelled toy cubes, round pajama characters with nightcaps, 12 px UI corners.
- * 4. Lighting: gradient-lit (hemisphere sky light plus a low warm sun), corner shading baked into the blocks, fog
- *    that fades distant islands into the horizon.
- * 5. Realism: polished-stylized.
+ * 1. Mood: breezy, playful, a bright morning above the clouds.
+ * 2. Palette: PAL and TEX below. Background: blue sky over a white cloud sea. Dominant: grassy islands on dirt and grey rock.
+ *    Accent: moonstone mint (gems, the selected thing). Danger: alarm red (low health, bed alarms, hurt). Neutrals: cream
+ *    and ink. Teams pair a colour with a pajama pattern AND an icon shape (Coral stripes/circle, Lagoon dots/triangle,
+ *    Marigold checks/square, Iris zigzag/diamond), so they never rely on hue alone.
+ * 3. Shape language: blocks. Everything in the world is cubes, plain boxes or cut-out pictures, all in pixel art at 16
+ *    pixels to a block (pix.js), clouds and players included; nothing round or smooth. UI: 12 px corners.
+ * 4. Lighting: plain Lambert everywhere. A strong sky light and a soft sun that casts shadows on Pretty, corner shading
+ *    baked into the blocks, pale blue haze far away. No environment maps, no glow sprites.
+ * 5. Realism: pixel-art block game.
  * 6. Type: Fredoka (display, numbers) and Nunito (body).
+ * The people are made in sleepers.js, the sky, clouds, plants and furniture in isles.js, the items in gear.js.
  * =================================================================================================================== */
 (function () {
 'use strict';
@@ -396,6 +426,7 @@ const store = {
 };
 const stat = (f, k, v) => { try { if (window.BackRoomStats) BackRoomStats[f](k, v); } catch (e) {} };
 const cleanName = s => { s = String(s || '').replace(/[^\p{L}\p{N} _.'-]/gu, '').trim().slice(0, 14); try { if (window.NameFilter && NameFilter.clean) s = NameFilter.clean(s); } catch (e) {} return s; };
+MK.linear = false;   // this page's colours go straight to the screen
 const IS_TOUCH = matchMedia('(pointer:coarse)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
 if (IS_TOUCH) document.body.classList.add('touch');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -406,7 +437,7 @@ const PAL = {
   turf: '#9ccf7c', turfHi: '#b9e08f', loam: '#b37e5a', rock: '#7c7699', rockDeep: '#4a4566', crystal: '#8ff3e3',
   plank: '#dba36a', brick: '#cc6a52', basalt: '#4b4563', leaf: '#f2a6c8', leaf2: '#e28bb7', trunk: '#7d5541',
   ink: '#1c1838', cream: '#fff6ea', accent: '#8ff3e3', danger: '#ff3b5c',
-  copper: '#e78a4b', silver: '#dfe3ee', moon: '#8ff3e3', skin: '#ffd9bf', sun: '#ffd6a8', hemiSky: '#cdbbff', hemiGround: '#6a4c6e'
+  copper: '#e78a4b', silver: '#dfe3ee', moon: '#8ff3e3', skin: '#ffd9bf', sun: '#fff0d2', hemiSky: '#e6eefc', hemiGround: '#bfb8b6'
 };
 const TEAMS = [
   { name: 'Coral', col: '#ff6f5e', dark: '#c4473a', pat: 'stripes', icon: 'circle', cx: 56, cz: 16, ox: 0, oz: -1 },
@@ -432,10 +463,29 @@ const teamIcon = (t, stroke) => `<svg viewBox="0 0 24 24" fill="${TEAMS[t].col}"
 const BED_SVG = (t, ok) => ok
   ? `<svg class="bed" viewBox="0 0 30 20"><rect x="2" y="7" width="26" height="9" rx="2" fill="${TEAMS[t].col}"/><rect x="2" y="4" width="8" height="6" rx="2" fill="#fff6ea"/><rect x="1" y="15" width="3" height="4" rx="1" fill="#fff6ea"/><rect x="26" y="15" width="3" height="4" rx="1" fill="#fff6ea"/></svg>`
   : `<svg class="bed" viewBox="0 0 30 20"><path d="M6 4l18 12M24 4L6 16" stroke="#ff3b5c" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+// the currencies as 16 x 16 pixel art (the same ingots and gem that drop out of the forges): rows of tones 0-4 (dark to light),
+// '.' empty; the outline is added round the shape
+const CUR_PIX = {
+  ingot: ['................', '................', '................', '................', '................', '....44433333....', '...4433333332...', '...3322222221...',
+    '..322222222221..', '..222222212221..', '..111111111110..', '................', '................', '................', '................', '................'],
+  gem: ['................', '................', '......4433......', '....44333322....', '...3333222211...', '...2222221111...', '....22211110....', '.....221110.....',
+    '......2110......', '.......10.......', '................', '................', '................', '................', '................', '................']
+};
+function pixSvg(rows, tones, ink) {
+  const on = (x, y) => y >= 0 && y < 16 && x >= 0 && x < 16 && rows[y][x] !== '.';
+  let r = '';
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    let c = on(x, y) ? tones[rows[y][x]] : (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1)) ? ink : null;
+    if (!c) continue;
+    let w = 1; while (x + w < 16) { const cx = x + w, n = on(cx, y) ? tones[rows[y][cx]] : (on(cx - 1, y) || on(cx + 1, y) || on(cx, y - 1) || on(cx, y + 1)) ? ink : null; if (n !== c) break; w++; }
+    r += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${c}"/>`; x += w - 1;
+  }
+  return `<svg viewBox="0 1 16 13" shape-rendering="crispEdges">${r}</svg>`;
+}
 const CUR_SVG = {
-  cu: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="${PAL.copper}" stroke="#8c4a22" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#ffc08f" stroke-width="2"/></svg>`,
-  ag: `<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="2.5" fill="${PAL.silver}" stroke="#6f7590" stroke-width="2"/><path d="M7 10h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`,
-  mo: `<svg viewBox="0 0 24 24"><path d="M12 2.5l7 6.5-7 12.5L5 9z" fill="${PAL.moon}" stroke="#2c8f86" stroke-width="2" stroke-linejoin="round"/><path d="M12 2.5v19M5 9h14" stroke="#e8fffb" stroke-width="1.2" opacity=".8"/></svg>`
+  cu: pixSvg(CUR_PIX.ingot, ['#7a3b1c', '#b2602e', '#e08a4c', '#f6ad6c', '#ffd8a6'], '#3a180e'),
+  ag: pixSvg(CUR_PIX.ingot, ['#4f535c', '#7b808a', '#a9aeb8', '#d4d8df', '#f7f9fc'], '#272a31'),
+  mo: pixSvg(CUR_PIX.gem, ['#17646b', '#2a9c9c', '#4fd6c6', '#9df3e6', '#f0fffc'], '#0d3438')
 };
 
 // ------------------------------------------------------------------ settings
@@ -450,9 +500,10 @@ const S = {
 const WX = 112, WY = 40, WZ = 112, GY = 18, BUILD_TOP = GY + 13;
 const B = { AIR: 0, TURF: 1, LOAM: 2, ROCK: 3, CRYSTAL: 4, FELT: 5 /* 5..8 by team */, PLANK: 9, BRICK: 10, BASALT: 11, BED: 12, LEAF: 13, TRUNK: 14 };
 const isFelt = t => t >= 5 && t <= 8;
-// seconds to break with bare hands; picks divide it
-const HARD = { 5: 0.4, 6: 0.4, 7: 0.4, 8: 0.4, 9: 1.5, 10: 2.4, 11: 7.5, 12: 1.4 };
-const PICK_MULT = [1, 1.8, 2.8, 4];
+// seconds to break with bare hands; the right tool in your hand divides it (breakTime in part 2):
+// felt: shears, planks: an axe, clay bricks and basalt: a pick; beds take the same time with anything
+const HARD = { 5: 0.75, 6: 0.75, 7: 0.75, 8: 0.75, 9: 2.2, 10: 3.4, 11: 14, 12: 1.4 };
+const PICK_MULT = [1, 2, 3.2, 5], AXE_MULT = [1, 2.2, 3.5, 5];
 const world = new Uint8Array(WX * WY * WZ);
 const placedM = new Uint8Array(WX * WY * WZ);
 const idx = (x, y, z) => x + z * WX + y * WX * WZ;
@@ -509,19 +560,23 @@ function buildWorld() {
 const canvas = $('view');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { document.body.innerHTML = '<p style="color:#fff;font:700 18px system-ui;padding:30px">Bunkfall needs WebGL, which this browser has turned off.</p>'; return; }
+catch (e) { document.body.innerHTML = '<p style="color:#fff;font:700 18px system-ui;padding:30px">Bed Battles needs WebGL, which this browser has turned off.</p>'; return; }
 renderer.autoClear = false;
+// the full look; phones and Fast get plainer shapes and materials, and no sun shadows. So does a computer that had to drop to
+// a blurry picture to keep up last time (../autores.js remembers), until Graphics is chosen again
+if (window.AutoRes && AutoRes.scale <= 0.6) store.set('light', 1);
+const HI = !IS_TOUCH && !!S.gfx && !store.get('light', 0);
 const scene = new THREE.Scene();
 const fpScene = new THREE.Scene();       // the first-person hand, drawn on top
 const camera = new THREE.PerspectiveCamera(74, 1, 0.06, 600);
 const fpCam = new THREE.PerspectiveCamera(60, 1, 0.01, 10);
 scene.fog = new THREE.Fog(new THREE.Color(PAL.fog), 46, 150);
-const hemi = new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.85);
+const hemi = new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.87);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.75);
+const sun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.27);
 sun.position.set(-0.6, 0.55, -0.45); scene.add(sun);
-fpScene.add(new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.95));
-const fpSun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.6); fpSun.position.set(-0.4, 1, 0.6); fpScene.add(fpSun);
+fpScene.add(new THREE.HemisphereLight(new THREE.Color(PAL.hemiSky), new THREE.Color(PAL.hemiGround), 0.88));
+const fpSun = new THREE.DirectionalLight(new THREE.Color(PAL.sun), 0.24); fpSun.position.set(-0.4, 1, 0.6); fpScene.add(fpSun);
 fpScene.add(fpCam);
 
 function resize() {
@@ -532,396 +587,360 @@ function resize() {
 }
 addEventListener('resize', resize);
 
-// sky dome: a painted gradient, a moon and a few stars
-(function sky() {
-  const g = new THREE.SphereGeometry(500, 32, 16), c = [], pos = g.attributes.position;
-  const top = new THREE.Color(PAL.skyTop), mid = new THREE.Color(PAL.skyMid), low = new THREE.Color(PAL.skyLow), sea = new THREE.Color(PAL.seaShade), tmp = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i) / 500;
-    if (y > 0.35) tmp.copy(mid).lerp(top, clamp((y - 0.35) / 0.5, 0, 1));
-    else if (y > 0.02) tmp.copy(low).lerp(mid, (y - 0.02) / 0.33);
-    else tmp.copy(low).lerp(sea, clamp(-y / 0.25, 0, 1));
-    c.push(tmp.r, tmp.g, tmp.b);
+// ------------------------------------------------------------------ block textures: hand-designed 16x16 pixel-art tiles
+// Painted once at load (no image files). Each material has a small hue-shifted ramp (shadows lean violet, lights lean
+// warm), light comes from the top-left, and detail is built from clusters rather than noise so the tiles repeat cleanly.
+// Each tile sits in a 32px atlas cell with an 8px wrapped border so mipmaps don't bleed neighbouring tiles.
+// ---- 16x16 pixel-art block tiles (painted once at load)
+const PX = 16, CELL = 32, PAD = 8, ACOLS = 8, AROWS = 2;
+function hexHsl(h) { const n = parseInt(h.slice(1), 16), r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let H = 0, S = 0; if (mx !== mn) { const d = mx - mn; S = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); H = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H /= 6; } return [H, S, l]; }
+function hslHex(H, S, L) { const f = n => { const k = (n + H * 12) % 12, a = S * Math.min(L, 1 - L); return Math.round(255 * (L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }; return '#' + [f(0), f(8), f(4)].map(v => v.toString(16).padStart(2, '0')).join(''); }
+// hue-shifted tone: darker leans violet and richer, lighter leans warm and softer
+function tone(h, k) { let [H, S, L] = hexHsl(h); const tg = k < 0 ? 0.72 : 0.14, d = ((tg - H + 1.5) % 1) - 0.5; H = (H + d * Math.abs(k) * 0.045 + 1) % 1; L = Math.max(0, Math.min(1, L + k * 0.085)); S = Math.max(0, Math.min(1, S * (k < 0 ? 1 - 0.04 * k : 1 - 0.1 * k))); return hslHex(H, S, L); }
+function ramp(h) { return [tone(h, -2.6), tone(h, -1.3), h, tone(h, 1), tone(h, 1.9)]; }   // 0 deep, 1 shadow, 2 base, 3 light, 4 highlight
+// natural tones for the block textures, darkest first (the islands and sky keep the pastel PAL)
+const TEX = {
+  grass: ['#4f7f2f', '#5e9137', '#6ba33f', '#7bb24a', '#8ec25a'], dirt: ['#5e3f2a', '#6f4b31', '#7f5838', '#8f6541', '#a07450'],
+  stone: ['#6a6a6e', '#77777b', '#828286', '#8f8f93', '#9c9ca0'], gem: ['#2f9f93', '#47bfb1', '#6fdccd', '#9aefe2', '#c9fbf3'],
+  plank: ['#7d5a33', '#a37a45', '#b98e56', '#c89d63', '#d6ae76'], brick: ['#7a3a2c', '#934533', '#a6503b', '#b45e47', '#c36f56'], mortar: ['#a8a29a', '#bfb9b0'],
+  basalt: ['#252131', '#302b40', '#3b354e', '#504668', '#75659a'], leaf: ['#335f26', '#3f7230', '#4b8439', '#5a9545', '#6ca753'],
+  bark: ['#4a3521', '#5c4329', '#6d5132', '#7d5f3b', '#8d6e47']
+};
+function paintTiles(PAL, TEAMS) {
+  const c = document.createElement('canvas'); c.width = ACOLS * CELL; c.height = AROWS * CELL; const x = c.getContext('2d');
+  let seed = 7; const R = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const W = (v) => ((v % PX) + PX) % PX;
+  function cells(n, minD) { const s = []; let tries = 0; while (s.length < n && tries++ < 4000) { const p = [R() * PX, R() * PX]; if (s.every(q => { const dx = Math.min(Math.abs(p[0] - q[0]), PX - Math.abs(p[0] - q[0])), dy = Math.min(Math.abs(p[1] - q[1]), PX - Math.abs(p[1] - q[1])); return dx * dx + dy * dy >= minD * minD; })) s.push(p); } return s; }
+  function owner(s, px, py, sx, sy) { let b = -1, bd = 1e9; for (let i = 0; i < s.length; i++) { let dx = Math.abs(px + 0.5 - s[i][0]), dy = Math.abs(py + 0.5 - s[i][1]); dx = Math.min(dx, PX - dx) * (sx || 1); dy = Math.min(dy, PX - dy) * (sy || 1); const d = dx * dx + dy * dy; if (d < bd) { bd = d; b = i; } } return b; }
+  function tile(i, fn) { const g = []; for (let y = 0; y < PX; y++) { g.push([]); for (let xx = 0; xx < PX; xx++) g[y].push(null); } fn(g); const X = (i % ACOLS) * CELL, Y = Math.floor(i / ACOLS) * CELL; for (let y = -PAD; y < PX + PAD; y++) for (let xx = -PAD; xx < PX + PAD; xx++) { x.fillStyle = g[W(y)][W(xx)]; x.fillRect(X + PAD + xx, Y + PAD + y, 1, 1); } }
+  // bevelled cells: each cell lit on its top-left rim and shaded on its bottom-right; cracks between cells
+  function cellTile(g, s, rp, o) {
+    o = o || {}; const id = [];
+    if (typeof s[0] === 'string') for (let y = 0; y < PX; y++) id.push([...s[y]].map(ch => ch.charCodeAt(0) - 65));   // hand-laid map
+    else for (let y = 0; y < PX; y++) { id.push([]); for (let xx = 0; xx < PX; xx++) id[y].push(owner(s, xx, y, o.sx, o.sy)); }
+    const shadeOf = []; for (let i = 0; i < 32; i++) shadeOf.push(R()); const corners = [];
+    for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) {
+      const k = id[y][xx], up = id[W(y - 1)][xx], lf = id[y][W(xx - 1)], dn = id[W(y + 1)][xx], rt = id[y][W(xx + 1)];
+      let v = shadeOf[k] < (o.dimShare || 0.3) ? 1.5 : 2;
+      if (dn !== k || rt !== k) v = o.crack !== undefined ? o.crack : 0;          // gap on the far side of each cell
+      else if (up !== k || lf !== k) v = 3;                                        // lit rim
+      else if (id[W(y + 2)][xx] !== k || id[y][W(xx + 2)] !== k) v = Math.min(v, 1); // soft inner shadow
+      g[y][xx] = v === 1.5 ? rp[1] : rp[Math.round(v)];
+      if (v === 3 && up !== k && lf !== k) { if (o.round) { g[y][xx] = rp[o.crack !== undefined ? o.crack : 0]; corners.push([W(y + 1), W(xx + 1), k]); } else g[y][xx] = rp[4]; }   // corner: rounded off, or a glint
+    }
+    for (const [y, xx, k] of corners) if (id[y][xx] === k) g[y][xx] = rp[4];   // the glint sits just inside a rounded corner
+    return id;
   }
-  g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
-  m.renderOrder = -10; scene.add(m); skyMesh = m;
-  // moon
-  const mc = document.createElement('canvas'); mc.width = mc.height = 128; const x = mc.getContext('2d');
-  const gr = x.createRadialGradient(64, 64, 10, 64, 64, 64); gr.addColorStop(0, 'rgba(255,248,230,1)'); gr.addColorStop(0.42, 'rgba(255,244,220,1)'); gr.addColorStop(0.5, 'rgba(255,230,210,.35)'); gr.addColorStop(1, 'rgba(255,220,200,0)');
-  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
-  x.fillStyle = 'rgba(220,200,210,.5)'; [[52, 54, 7], [74, 70, 5], [60, 78, 4]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); });
-  const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(mc), fog: false, depthWrite: false }));
-  moon.position.set(180, 210, 260); moon.scale.set(110, 110, 1); m.add(moon);
-  // stars
-  const sp = [];
-  for (let i = 0; i < 260; i++) { const th = Math.random() * Math.PI * 2, ph = Math.acos(rnd(0.35, 1)); sp.push(Math.sin(ph) * Math.cos(th) * 480, Math.cos(ph) * 480, Math.sin(ph) * Math.sin(th) * 480); }
-  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
-  m.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xfff4e0, size: 1.6, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.8, depthWrite: false })));
-})();
-var skyMesh;
-
-// the cloud sea below the islands: two scrolling layers
-const cloudLayers = [];
-(function clouds() {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
-  x.fillStyle = 'rgba(0,0,0,0)'; x.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 90; i++) {
-    const px = Math.random() * 256, py = Math.random() * 256, r = rnd(14, 40);
-    for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) {
-      const g = x.createRadialGradient(px + ox, py + oy, 0, px + ox, py + oy, r);
-      g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-      x.fillStyle = g; x.fillRect(px + ox - r, py + oy - r, r * 2, r * 2);
+  // Block-game style: every tile is a full field of mottled pixels in 4-6 natural tones (no flat areas, no outlines),
+  // with structure (stones, boards, bricks, grain) drawn on top. Colours come from TEX; nothing is copied from any game.
+  const P = TEX;
+  // mottled fill: per-pixel randomness mixed with 2x2 clumps so it reads as texture, not static; tones run dark -> light
+  function mottle(g, tones, w, clump) {
+    const blk = []; for (let i = 0; i < 64; i++) blk.push(R());
+    const cw = []; let t = 0; for (const v of w) cw.push(t += v);
+    for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) {
+      const v = (R() * (1 - clump) + blk[(y >> 1) * 8 + (xx >> 1)] * clump) * t;
+      let k = 0; while (k < cw.length - 1 && v > cw[k]) k++; g[y][xx] = tones[k];
     }
   }
-  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(6, 6);
-  [[-6, PAL.sea, 0.95], [-16, '#d9a3c4', 1]].forEach(([y, col, op], i) => {
-    const t = i ? tex.clone() : tex; t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(i ? 4 : 6, i ? 4 : 6);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(col), transparent: true, opacity: op, depthWrite: false, fog: true }));
-    m.rotation.x = -Math.PI / 2; m.position.set(56, y, 56); m.renderOrder = -5 + i * -1;
-    scene.add(m); cloudLayers.push(m);
+  const W5 = [1, 3, 5, 3, 1];
+  // 0 grass top
+  tile(0, g => mottle(g, P.grass, W5, 0.45));
+  // dirt: mottled brown with a few dark pebbles and light grit
+  function dirt(g) { mottle(g, P.dirt, W5, 0.5); for (let n = 0; n < 5; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX); g[y][x] = P.dirt[0]; g[y][W(x + 1)] = P.dirt[1]; g[W(y - 1)][x] = P.dirt[4]; } }
+  // 1 grass side: dirt with a ragged grass fringe hanging over the top
+  tile(1, g => { dirt(g); const hang = [3, 4, 3, 2, 3, 5, 4, 3, 2, 3, 4, 3, 3, 5, 3, 2]; for (let xx = 0; xx < PX; xx++) for (let y = 0; y < hang[xx]; y++) g[y][xx] = P.grass[y === hang[xx] - 1 ? 1 : 1 + Math.floor(R() * 4)]; });
+  // 2 dirt
+  tile(2, g => dirt(g));
+  // 3 stone: grey mottle with a few darker smears and lighter flecks
+  tile(3, g => { mottle(g, P.stone, [1, 4, 6, 4, 1], 0.6); for (let n = 0; n < 4; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX), l = 2 + Math.floor(R() * 3); for (let i = 0; i < l; i++) g[y][W(x + i)] = P.stone[1]; g[W(y - 1)][x] = P.stone[3]; } });
+  // 4 moonstone: a gem block, bevelled frame around faceted panels
+  tile(4, g => { const r = P.gem; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const qx = xx & 7, qy = y & 7, d = qx + qy; g[y][xx] = (qx === 7 || qy === 7) ? r[1] : d < 4 ? r[4] : d < 7 ? r[3] : d > 11 ? r[1] : r[2]; if (qx === 0 || qy === 0) g[y][xx] = r[3]; if (qx === 1 && qy === 1) g[y][xx] = '#ffffff'; } });
+  // 5-8 felt: soft wool in the team colour, nearly flat, with short curls of thread
+  TEAMS.forEach((tm, i) => tile(5 + i, g => {
+    const r = [tone(tm.col, -0.75), tone(tm.col, -0.35), tm.col, tone(tm.col, 0.22)]; mottle(g, r, [0, 2, 9, 2], 0.6);
+    for (let k = 0; k < 11; k++) { const x = (k * 7 + (k >> 2)) % PX, y = (k * 5 + 1) % PX; g[y][x] = g[y][W(x + 1)] = r[3]; g[W(y + 1)][W(x + 1)] = g[W(y + 1)][W(x + 2)] = r[0]; }
+  }));
+  // 9 planks: four long boards with a thin seam, one joint each with two nails, and streaks of grain
+  tile(9, g => {
+    const r = P.plank;
+    for (let bd = 0; bd < 4; bd++) {
+      const y0 = bd * 4, cut = [5, 13, 1, 9][bd], base = bd % 2 ? 2 : 3;
+      for (let dy = 0; dy < 4; dy++) for (let xx = 0; xx < PX; xx++) g[y0 + dy][xx] = dy === 3 ? r[0] : dy === 0 ? r[Math.min(4, base + 1)] : r[base];
+      for (let n = 0; n < 3; n++) { const gx = Math.floor(R() * PX), gy = y0 + 1 + (n & 1), l = 3 + Math.floor(R() * 5); for (let i = 0; i < l; i++) g[gy][W(gx + i)] = r[base - 1]; }
+      for (let dy = 0; dy < 3; dy++) g[y0 + dy][cut] = r[1]; g[y0 + 1][W(cut + 2)] = g[y0 + 1][W(cut - 2)] = r[0];
+    }
   });
-  // solid floor under it all so the void never shows the sky's underside
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshBasicMaterial({ color: new THREE.Color('#c48fb3'), fog: true, depthWrite: false }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(56, -24, 56); floor.renderOrder = -8; scene.add(floor);
-})();
-
-// ------------------------------------------------------------------ block texture atlas (soft bevelled tiles, tinted by vertex colour)
-const ATL = 4, TILE = 64;
-const TILE_OF = { 1: 0, 2: 1, 3: 1, 4: 7, 5: 2, 6: 2, 7: 2, 8: 2, 9: 3, 10: 4, 11: 5, 12: 0, 13: 6, 14: 3 };
+  // 10 bricks: red-brown bricks with grey mortar, each brick mottled
+  tile(10, g => { const r = P.brick, m = P.mortar; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const row = y >> 2, dy = y & 3, dx = (xx + (row % 2 ? 4 : 0)) & 7; g[y][xx] = dy === 3 || dx === 7 ? m[R() < 0.7 ? 1 : 0] : (dy === 0 ? r[R() < 0.6 ? 3 : 2] : dy === 2 ? r[R() < 0.6 ? 1 : 2] : r[1 + Math.floor(R() * 3)]); } });
+  // 11 basalt: near-black volcanic glass with violet streaks and glints
+  tile(11, g => { mottle(g, P.basalt, [2, 5, 4, 2, 1], 0.55); for (let n = 0; n < 5; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX); g[y][x] = P.basalt[4]; g[y][W(x + 1)] = P.basalt[3]; g[W(y + 1)][x] = P.basalt[3]; } });
+  // 12 leaves: dense clumps of leaves with deep shadow between them
+  tile(12, g => { mottle(g, P.leaf, [3, 3, 4, 3, 1], 0.55); for (let n = 0; n < 9; n++) { const x = Math.floor(R() * PX), y = Math.floor(R() * PX); g[y][x] = P.leaf[0]; g[y][W(x + 1)] = P.leaf[0]; g[W(y + 1)][x] = P.leaf[1]; } });
+  // 13 log side: bark in long vertical streaks
+  tile(13, g => { const r = P.bark; for (let xx = 0; xx < PX; xx++) { let k = [2, 1, 3, 2, 0, 2, 3, 1, 2, 2, 0, 3, 2, 1, 3, 2][xx]; for (let y = 0; y < PX; y++) { if (R() < 0.18) k = Math.max(0, Math.min(4, k + (R() < 0.5 ? -1 : 1))); g[y][xx] = r[k]; } } });
+  // 14 log end: bark rim around pale wood rings
+  tile(14, g => { const r = P.bark, p = P.plank; for (let y = 0; y < PX; y++) for (let xx = 0; xx < PX; xx++) { const d = Math.max(Math.abs(xx - 7.5), Math.abs(y - 7.5)); g[y][xx] = d > 6.5 ? r[1 + Math.floor(R() * 3)] : (Math.floor(d) % 2 ? p[1] : p[R() < 0.8 ? 3 : 2]); } });
+  return c;
+}
+const atlasCanvas = paintTiles(PAL, TEAMS);
 const atlas = (function () {
-  const c = document.createElement('canvas'); c.width = c.height = ATL * TILE; const x = c.getContext('2d');
-  function bevel(tx, ty, edge) {
-    const X = tx * TILE, Y = ty * TILE;
-    x.fillStyle = '#f4f4f4'; x.fillRect(X, Y, TILE, TILE);
-    const g = x.createLinearGradient(X, Y, X + TILE, Y + TILE); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(0,0,0,.06)');
-    x.fillStyle = g; x.fillRect(X, Y, TILE, TILE);
-    x.strokeStyle = 'rgba(40,30,60,' + edge + ')'; x.lineWidth = 4; x.strokeRect(X + 2, Y + 2, TILE - 4, TILE - 4);
-    x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.strokeRect(X + 5, Y + 5, TILE - 10, TILE - 10);
-  }
-  function speck(tx, ty, n, a) { const X = tx * TILE, Y = ty * TILE; for (let i = 0; i < n; i++) { x.fillStyle = Math.random() < 0.5 ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`; const r = rnd(1, 3); x.beginPath(); x.arc(X + rnd(6, TILE - 6), Y + rnd(6, TILE - 6), r, 0, 7); x.fill(); } }
-  // 0 turf / plain
-  bevel(0, 0, 0.12); speck(0, 0, 30, 0.05);
-  // 1 rock / loam: speckle
-  bevel(1, 0, 0.16); speck(1, 0, 70, 0.09);
-  // 2 felt: stitched weave
-  bevel(2, 0, 0.2); (function () { const X = 2 * TILE; x.strokeStyle = 'rgba(0,0,0,.09)'; x.lineWidth = 2; for (let i = 8; i < TILE; i += 8) { x.beginPath(); x.moveTo(X + i, 6); x.lineTo(X + i, TILE - 6); x.stroke(); x.beginPath(); x.moveTo(X + 6, i); x.lineTo(X + TILE - 6, i); x.stroke(); } x.setLineDash([4, 4]); x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2; x.strokeRect(X + 9, 9, TILE - 18, TILE - 18); x.setLineDash([]); })();
-  // 3 plank / trunk
-  bevel(3, 0, 0.22); (function () { const X = 3 * TILE; for (let i = 0; i < 4; i++) { x.fillStyle = 'rgba(0,0,0,.1)'; x.fillRect(X + 4, i * 16 + 15, TILE - 8, 2); x.strokeStyle = 'rgba(90,50,20,.12)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(X + 6, i * 16 + 7); x.bezierCurveTo(X + 20, i * 16 + 4, X + 40, i * 16 + 11, X + 58, i * 16 + 7); x.stroke(); } x.fillStyle = 'rgba(0,0,0,.25)'; [[12, 8], [50, 24], [16, 40], [48, 56]].forEach(([a, b]) => { x.beginPath(); x.arc(X + a, b, 1.6, 0, 7); x.fill(); }); })();
-  // 0,1 brick
-  bevel(0, 1, 0.2); (function () { const Y = TILE; x.fillStyle = 'rgba(255,240,230,.55)'; for (let r = 0; r < 4; r++) { x.fillRect(4, Y + r * 16 + 14, TILE - 8, 3); const off = r % 2 ? 16 : 0; for (let c = off; c < TILE; c += 32) x.fillRect(c + 4, Y + r * 16, 3, 16); } })();
-  // 1,1 basalt: hex cracks
-  bevel(1, 1, 0.3); (function () { const X = TILE, Y = TILE; x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 2; x.beginPath(); x.moveTo(X + 8, Y + 20); x.lineTo(X + 26, Y + 12); x.lineTo(X + 40, Y + 22); x.lineTo(X + 56, Y + 14); x.moveTo(X + 26, Y + 12); x.lineTo(X + 30, Y + 40); x.lineTo(X + 14, Y + 52); x.moveTo(X + 30, Y + 40); x.lineTo(X + 50, Y + 46); x.stroke(); speck(1, 1, 30, 0.08); })();
-  // 2,1 leaf: soft blossom puffs
-  (function () { const X = 2 * TILE, Y = TILE; x.fillStyle = '#ececec'; x.fillRect(X, Y, TILE, TILE); for (let i = 0; i < 22; i++) { const px = X + rnd(4, 60), py = Y + rnd(4, 60), r = rnd(5, 10); const g = x.createRadialGradient(px - 2, py - 2, 1, px, py, r); g.addColorStop(0, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(160,140,160,.25)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); } })();
-  // 3,1 crystal facets
-  (function () { const X = 3 * TILE, Y = TILE; x.fillStyle = '#e6fffb'; x.fillRect(X, Y, TILE, TILE); x.fillStyle = 'rgba(255,255,255,.8)'; x.beginPath(); x.moveTo(X + 32, Y + 4); x.lineTo(X + 60, Y + 32); x.lineTo(X + 32, Y + 60); x.lineTo(X + 4, Y + 32); x.fill(); x.strokeStyle = 'rgba(40,120,120,.3)'; x.lineWidth = 2; x.strokeRect(X + 2, Y + 2, TILE - 4, TILE - 4); })();
-  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.minFilter = THREE.LinearMipmapLinearFilter;
+  // the page renders without colour management (hex values are used as they are), and the tiles' natural tones are
+  // already mid-dark, so the atlas goes in as painted
+  const t = new THREE.CanvasTexture(atlasCanvas); t.anisotropy = 4;
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
   return t;
 })();
-const TILE_XY = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1]];
+// tile per block: [top, side, bottom]
+const TILE_FACE = { 1: [0, 1, 2], 2: [2, 2, 2], 3: [3, 3, 3], 4: [4, 4, 4], 5: [5, 5, 5], 6: [6, 6, 6], 7: [7, 7, 7], 8: [8, 8, 8], 9: [9, 9, 9], 10: [10, 10, 10], 11: [11, 11, 11], 12: [9, 9, 9], 13: [12, 12, 12], 14: [14, 13, 14] };
+// atlas UV of point (u, v) (0..1, v up) inside tile i
+const tileUV = (i, u, v) => [((i % ACOLS) * CELL + PAD + u * PX) / (ACOLS * CELL), 1 - ((Math.floor(i / ACOLS) * CELL + PAD + (1 - v) * PX) / (AROWS * CELL))];
+// a tile as its own little image, for HUD and shop icons
+const _tileURL = {};
+function tileURL(i) {
+  if (_tileURL[i]) return _tileURL[i];
+  const c = document.createElement('canvas'); c.width = c.height = PX;
+  c.getContext('2d').drawImage(atlasCanvas, (i % ACOLS) * CELL + PAD, Math.floor(i / ACOLS) * CELL + PAD, PX, PX, 0, 0, PX, PX);
+  return (_tileURL[i] = c.toDataURL());
+}
+// a little isometric block icon built from the real tiles
+function blockSvg(t) {
+  const f = TILE_FACE[t], top = tileURL(f[0]), side = tileURL(f[1]), im = 'image-rendering:pixelated';
+  return `<svg viewBox="0 0 40 40"><g style="${im}">` +
+    `<image href="${top}" width="16" height="16" transform="matrix(0.875 0.4375 -0.875 0.4375 20 5)" style="${im}"/>` +
+    `<image href="${side}" width="16" height="16" transform="matrix(0.875 0.4375 0 1 6 12)" style="${im}"/>` +
+    `<image href="${side}" width="16" height="16" transform="matrix(0.875 -0.4375 0 1 20 19)" style="${im}"/></g>` +
+    `<path d="M6 12l14 7v16l-14-7z" fill="rgba(30,20,50,.12)"/><path d="M20 19l14-7v16l-14 7z" fill="rgba(30,20,50,.28)"/>` +
+    `<path d="M20 5l14 7v16l-14 7-14-7V12z" fill="none" stroke="#241a38" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+}
 // colours per block (top, side) as linear RGB arrays
 const col3 = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 const BCOL = {};
 function initColors() {
-  BCOL[B.TURF] = { top: col3(PAL.turf), side: col3(PAL.loam), sideTop: col3(PAL.turf) };
-  BCOL[B.LOAM] = { top: col3(PAL.loam), side: col3(PAL.loam) };
-  BCOL[B.ROCK] = { top: col3(PAL.rock), side: col3(PAL.rock) };
+  BCOL[B.TURF] = { top: col3(TEX.grass[2]), side: col3(TEX.dirt[2]), sideTop: col3(TEX.grass[2]) };
+  BCOL[B.LOAM] = { top: col3(TEX.dirt[2]), side: col3(TEX.dirt[2]) };
+  BCOL[B.ROCK] = { top: col3(TEX.stone[2]), side: col3(TEX.stone[2]) };
   BCOL[B.CRYSTAL] = { top: col3(PAL.crystal), side: col3(PAL.crystal), glow: 1 };
   TEAMS.forEach((t, i) => { BCOL[B.FELT + i] = { top: col3(t.col), side: col3(t.col) }; });
-  BCOL[B.PLANK] = { top: col3(PAL.plank), side: col3(PAL.plank) };
-  BCOL[B.BRICK] = { top: col3(PAL.brick), side: col3(PAL.brick) };
-  BCOL[B.BASALT] = { top: col3(PAL.basalt), side: col3(PAL.basalt) };
-  BCOL[B.LEAF] = { top: col3(PAL.leaf), side: col3(PAL.leaf2) };
-  BCOL[B.TRUNK] = { top: col3(PAL.trunk), side: col3(PAL.trunk) };
+  BCOL[B.PLANK] = { top: col3(TEX.plank[2]), side: col3(TEX.plank[2]) };
+  BCOL[B.BRICK] = { top: col3(TEX.brick[2]), side: col3(TEX.brick[2]) };
+  BCOL[B.BASALT] = { top: col3(TEX.basalt[3]), side: col3(TEX.basalt[3]) };
+  BCOL[B.LEAF] = { top: col3(TEX.leaf[2]), side: col3(TEX.leaf[2]) };
+  BCOL[B.TRUNK] = { top: col3(TEX.bark[2]), side: col3(TEX.bark[2]) };
 }
 initColors();
-const blockMat = new THREE.MeshLambertMaterial({ map: atlas, vertexColors: true });
+// the pixels of each block's side tile, read once from the atlas: break and dig debris take their colours from these
+const BPIX = {};
+{
+  const W = atlasCanvas.width, D = atlasCanvas.getContext('2d').getImageData(0, 0, W, atlasCanvas.height).data;
+  for (const t in TILE_FACE) {
+    const i = TILE_FACE[t][1], x0 = (i % ACOLS) * CELL + PAD, y0 = Math.floor(i / ACOLS) * CELL + PAD, L = [];
+    for (let k = 0; k < 24; k++) { const px = x0 + ((k * 7) % 16), py = y0 + ((k * 5 + (k >> 2)) % 16), o = (py * W + px) * 4; L.push([D[o] / 255, D[o + 1] / 255, D[o + 2] / 255]); }
+    BPIX[t] = L;
+  }
+}
+// pix.js makes boxes in pixel art; with it sleepers.js makes the players, and isles.js the sky, the clouds, the look of the blocks,
+// the plants and the furniture
+const PK = BBPix({ THREE, MK });
+const SL = BBSleepers({ THREE, MK, PK, TEAMS });
+const IS = BBIsles({ THREE, MK, PK, PAL, TEAMS, SL, hi: HI, scene, renderer, sun, atlas, GY, B, get, WX, WZ, gemPix: CUR_PIX.gem });
 
 // ------------------------------------------------------------------ chunk meshing (hidden faces removed, corner shading baked)
 const CS = 16, NCX = Math.ceil(WX / CS), NCZ = Math.ceil(WZ / CS);
-const chunks = [];        // {mesh, dirty}
+const chunks = [];        // {mesh, det (grass and leaves), dirty}
 const opaque = t => t !== 0 && t !== B.BED;
 const FACES = [];
 for (let a = 0; a < 3; a++) for (const s of [1, -1]) FACES.push({ a, s, b: (a + 1) % 3, c: (a + 2) % 3 });
-function buildChunk(cx, cz) {
-  const P = [], N = [], C = [], U = [], I = [];
-  const x0 = cx * CS, z0 = cz * CS, p = [0, 0, 0], q = [0, 0, 0];
-  const solid = (x, y, z) => opaque(get(x, y, z)) ? 1 : 0;
-  for (let y = 0; y < WY; y++) for (let z = z0; z < Math.min(z0 + CS, WZ); z++) for (let x = x0; x < Math.min(x0 + CS, WX); x++) {
+const LIT = [0.5, 0.68, 0.84, 1], AX = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+const CORNERS = { 1: [[0, 0], [1, 0], [1, 1], [0, 1]], '-1': [[0, 0], [0, 1], [1, 1], [1, 0]] };
+const solidAt = (x, y, z) => { if (x < 0 || y < 0 || z < 0 || x >= WX || y >= WY || z >= WZ) return 0; const t = world[x + z * WX + y * WX * WZ]; return t !== 0 && t !== B.BED ? 1 : 0; };
+const _ao = [0, 0, 0, 0];
+function buildChunk(cx, cz, plants) {
+  const P = [], N = [], C = [], U = [], I = [], E = [], L = [], K = [];   // E: which sides of a face are open edges, L: where on the face, K: what kind of block (isles.js)
+  const x0 = cx * CS, z0 = cz * CS, x1 = Math.min(x0 + CS, WX), z1 = Math.min(z0 + CS, WZ);
+  for (let y = 0; y < WY; y++) for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
     const t = world[idx(x, y, z)];
     if (!opaque(t)) continue;
-    const cl = BCOL[t], tile = TILE_XY[TILE_OF[t]];
+    const cl = BCOL[t], tf = TILE_FACE[t], kd = IS.kindOf(t);
     for (const f of FACES) {
-      p[0] = x; p[1] = y; p[2] = z; p[f.a] += f.s;
-      if (opaque(get(p[0], p[1], p[2])) && !(t === B.LEAF && get(p[0], p[1], p[2]) !== B.LEAF && false)) continue;
-      const base = P.length / 3, ao = [];
-      const corners = f.s > 0 ? [[0, 0], [1, 0], [1, 1], [0, 1]] : [[0, 0], [0, 1], [1, 1], [1, 0]];
-      for (const [cb, cc] of corners) {
-        q[0] = x; q[1] = y; q[2] = z; q[f.a] += f.s > 0 ? 1 : 0; q[f.b] += cb; q[f.c] += cc;
-        P.push(q[0], q[1], q[2]);
-        N.push(f.a === 0 ? f.s : 0, f.a === 1 ? f.s : 0, f.a === 2 ? f.s : 0);
+      const n = AX[f.a], b = AX[f.b], c = AX[f.c], s = f.s, ox = x + n[0] * s, oy = y + n[1] * s, oz = z + n[2] * s;   // o: the cell in front of this face
+      if (solidAt(ox, oy, oz)) continue;
+      const base = P.length / 3, tile = f.a === 1 ? tf[s > 0 ? 0 : 2] : tf[1];
+      // solid cells beside the one in front (they shade the corners), and the edges: open (1), a step up (0), or running on flat
+      const b0 = solidAt(ox - b[0], oy - b[1], oz - b[2]), b1 = solidAt(ox + b[0], oy + b[1], oz + b[2]), c0 = solidAt(ox - c[0], oy - c[1], oz - c[2]), c1 = solidAt(ox + c[0], oy + c[1], oz + c[2]), seam = kd === 4 ? 0.45 : 0;
+      const e0 = b0 ? 0 : solidAt(x - b[0], y - b[1], z - b[2]) ? seam : 1, e1 = b1 ? 0 : solidAt(x + b[0], y + b[1], z + b[2]) ? seam : 1, e2 = c0 ? 0 : solidAt(x - c[0], y - c[1], z - c[2]) ? seam : 1, e3 = c1 ? 0 : solidAt(x + c[0], y + c[1], z + c[2]) ? seam : 1;
+      const jitter = 0.97 + hash2(x * 7 + y, z * 3 - y) * 0.05, side = f.a === 1 ? (s > 0 ? 1 : 0.7) : (f.a === 0 ? 0.96 : 0.88);   // face light, on top of the sun's: tops brightest, bottoms dim
+      const cs = CORNERS[s];
+      for (let k = 0; k < 4; k++) {
+        const cb = cs[k][0], cc = cs[k][1], up = s > 0 ? 1 : 0, qx = x + n[0] * up + b[0] * cb + c[0] * cc, qy = y + n[1] * up + b[1] * cb + c[1] * cc, qz = z + n[2] * up + b[2] * cb + c[2] * cc;
+        P.push(qx, qy, qz); N.push(n[0] * s, n[1] * s, n[2] * s);
         // corner shading from the three cells touching this corner on the open side
-        const db = cb ? 1 : -1, dc = cc ? 1 : -1;
-        const o = [x, y, z]; o[f.a] += f.s;
-        const s1 = (() => { const r = o.slice(); r[f.b] += db; return solid(r[0], r[1], r[2]); })();
-        const s2 = (() => { const r = o.slice(); r[f.c] += dc; return solid(r[0], r[1], r[2]); })();
-        const s3 = (() => { const r = o.slice(); r[f.b] += db; r[f.c] += dc; return solid(r[0], r[1], r[2]); })();
-        const a = s1 && s2 ? 0 : 3 - (s1 + s2 + s3); ao.push(a);
-        let shade = [0.5, 0.68, 0.84, 1][a];
-        // face light: tops brightest, bottoms dim
-        shade *= f.a === 1 ? (f.s > 0 ? 1 : 0.55) : (f.a === 0 ? 0.86 : 0.78);
+        const db = cb ? 1 : -1, dc = cc ? 1 : -1, s1 = cb ? b1 : b0, s2 = cc ? c1 : c0;
+        const a = s1 && s2 ? 0 : 3 - (s1 + s2 + solidAt(ox + b[0] * db + c[0] * dc, oy + b[1] * db + c[1] * dc, oz + b[2] * db + c[2] * dc)); _ao[k] = a;
+        let shade = LIT[a] * side;
+        if (t === B.LEAF) shade = Math.max(shade, 0.62);   // leaves let light through; no near-black undersides
         // island undersides darken with depth (depth cue)
-        const yy = q[1];
-        if (t === B.ROCK || t === B.LOAM) shade *= clamp(0.55 + (yy - (GY - 14)) / 22, 0.45, 1);
-        let rgb = f.a === 1 && f.s > 0 ? cl.top : (cl.sideTop && q[1] > y + 0.5 ? cl.sideTop : cl.side);
-        if (t === B.TURF && f.a !== 1) rgb = q[1] > y + 0.5 ? cl.sideTop : cl.side;
-        const jitter = 0.94 + hash2(x * 7 + y, z * 3 - y) * 0.1;
-        const g = cl.glow ? 1.25 : 1;
-        C.push(rgb[0] * shade * jitter * g, rgb[1] * shade * jitter * g, rgb[2] * shade * jitter * g);
-        U.push((tile[0] + 0.03 + cb * 0.94) / ATL, 1 - (tile[1] + 0.03 + (1 - cc) * 0.94) / ATL);
+        if (t === B.ROCK || t === B.LOAM) shade *= clamp(0.72 + (qy - (GY - 14)) / 32, 0.66, 1);
+        const g = (cl.glow ? 1.25 : 1) * shade * jitter;
+        C.push(g, g, g);
+        // side tiles stand upright (v follows world y); tops and bottoms run along x/z
+        const uv = f.a === 2 ? tileUV(tile, cb, cc) : tileUV(tile, cc, cb);
+        U.push(uv[0], uv[1]); E.push(e0, e1, e2, e3); L.push(cb, cc); K.push(kd);
       }
-      if (ao[0] + ao[2] < ao[1] + ao[3]) I.push(base + 1, base + 2, base + 3, base + 1, base + 3, base);
+      if (_ao[0] + _ao[2] < _ao[1] + _ao[3]) I.push(base + 1, base + 2, base + 3, base + 1, base + 3, base);
       else I.push(base, base + 1, base + 2, base, base + 2, base + 3);
     }
   }
   const ch = chunks[cx + cz * NCX];
-  if (ch.mesh) { scene.remove(ch.mesh); ch.mesh.geometry.dispose(); ch.mesh = null; }
+  for (const k of plants ? ['mesh', 'det'] : ['mesh']) if (ch[k]) { scene.remove(ch[k]); ch[k].geometry.dispose(); ch[k] = null; }
   if (!I.length) return;
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+  const g = new THREE.BufferGeometry(), put = (name, a, n) => g.setAttribute(name, new THREE.Float32BufferAttribute(a, n));
+  put('position', P, 3); put('normal', N, 3); put('color', C, 3); put('uv', U, 2); put('edge', E, 4); put('cell', L, 2); put('kind', K, 1);
   g.setIndex(I); g.computeBoundingSphere();
-  ch.mesh = new THREE.Mesh(g, blockMat); scene.add(ch.mesh);
+  ch.mesh = new THREE.Mesh(g, IS.blockMat); ch.mesh.castShadow = ch.mesh.receiveShadow = HI; scene.add(ch.mesh);
+  if (plants && (ch.det = IS.detail(x0, x1, z0, z1))) scene.add(ch.det);
 }
-for (let i = 0; i < NCX * NCZ; i++) chunks.push({ mesh: null, dirty: false });
-function markDirty(x, z) {
-  const cx = Math.floor(x / CS), cz = Math.floor(z / CS);
+for (let i = 0; i < NCX * NCZ; i++) chunks.push({ mesh: null, det: null, dirty: false, plants: false });
+// a block at x, z changed. y: where, if it was one block: plants are only drawn again when it touches something they grow on
+function markDirty(x, z, y) {
+  const wild = t => t > 0 && t <= B.CRYSTAL || t === B.LEAF;
+  const plants = y == null || wild(get(x, y, z)) || wild(get(x, y - 1, z)) || wild(get(x, y + 1, z)) || wild(get(x + 1, y, z)) || wild(get(x - 1, y, z)) || wild(get(x, y, z + 1)) || wild(get(x, y, z - 1))
+    || wild(get(x + 1, y - 1, z)) || wild(get(x - 1, y - 1, z)) || wild(get(x, y - 1, z + 1)) || wild(get(x, y - 1, z - 1));
   for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
     const ax = Math.floor((x + dx) / CS), az = Math.floor((z + dz) / CS);
-    if (ax >= 0 && az >= 0 && ax < NCX && az < NCZ) chunks[ax + az * NCX].dirty = true;
+    if (ax >= 0 && az >= 0 && ax < NCX && az < NCZ) { const ch = chunks[ax + az * NCX]; ch.dirty = true; if (plants) ch.plants = true; }
   }
-  void cx; void cz;
 }
 function rebuildDirty(all) {
   let n = 0;
-  for (let i = 0; i < chunks.length; i++) if (chunks[i].dirty || all) { chunks[i].dirty = false; buildChunk(i % NCX, (i / NCX) | 0); if (!all && ++n >= 3) break; }
-}
-
-// ------------------------------------------------------------------ canvas-painted textures for team quilts
-function quiltTex(t) {
-  const T = TEAMS[t], c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
-  x.fillStyle = T.col; x.fillRect(0, 0, 64, 64); x.fillStyle = 'rgba(255,246,234,.85)';
-  if (T.pat === 'stripes') for (let i = 0; i < 64; i += 16) x.fillRect(0, i, 64, 6);
-  else if (T.pat === 'dots') for (let i = 8; i < 64; i += 16) for (let j = 8; j < 64; j += 16) { x.beginPath(); x.arc(i + (j % 32 ? 8 : 0), j, 4, 0, 7); x.fill(); }
-  else if (T.pat === 'checks') for (let i = 0; i < 64; i += 16) for (let j = 0; j < 64; j += 16) if (((i + j) / 16) % 2) x.fillRect(i, j, 16, 16);
-  else { x.strokeStyle = 'rgba(255,246,234,.85)'; x.lineWidth = 5; for (let j = 8; j < 64; j += 20) { x.beginPath(); for (let i = -8; i <= 72; i += 16) { x.lineTo(i, j); x.lineTo(i + 8, j + 8); } x.stroke(); } }
-  const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; return tx;
-}
-const QUILT = TEAMS.map((_, i) => quiltTex(i));
-const lam = (c, o) => new THREE.MeshLambertMaterial(Object.assign({ color: new THREE.Color(c) }, o || {}));
-
-
-// merge every untextured mesh of a group into one vertex-coloured mesh (fewer draw calls); textured or kept ones stay
-const vcMat = new THREE.MeshLambertMaterial({ vertexColors: true });
-function bakeGroup(g) {
-  g.updateMatrixWorld(true);
-  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), m = new THREE.Matrix4(), list = [];
-  g.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.material.map && !o.material.transparent && !o.userData.keep) list.push(o); });
-  if (list.length < 2) return g;
-  let n = 0; const geos = [];
-  for (const o of list) {
-    let gg = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
-    m.multiplyMatrices(inv, o.matrixWorld); gg.applyMatrix4(m);
-    geos.push([gg, o.material.color]); n += gg.attributes.position.count;
-  }
-  const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3); let off = 0;
-  for (const [gg, c] of geos) {
-    const k = gg.attributes.position.count;
-    P.set(gg.attributes.position.array, off * 3); N.set(gg.attributes.normal.array, off * 3);
-    for (let i = 0; i < k; i++) { C[(off + i) * 3] = c.r; C[(off + i) * 3 + 1] = c.g; C[(off + i) * 3 + 2] = c.b; }
-    off += k; gg.dispose();
-  }
-  for (const o of list) o.parent.remove(o);
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.BufferAttribute(N, 3)); out.setAttribute('color', new THREE.BufferAttribute(C, 3));
-  out.computeBoundingSphere();
-  g.add(new THREE.Mesh(out, vcMat));
-  return g;
+  for (let i = 0; i < chunks.length; i++) if (chunks[i].dirty || all) { const c = chunks[i], pl = c.plants || !!all; c.dirty = c.plants = false; buildChunk(i % NCX, (i / NCX) | 0, pl); if (++n >= 3 && !all) break; }
+  if (n) IS.relight();
 }
 
 // ------------------------------------------------------------------ beds, stalls, forges (decor meshes)
 const decor = new THREE.Group(); scene.add(decor);
 const bedMeshes = [];
-function makeBed(t) {
-  const T = TEAMS[t], g = new THREE.Group();
-  const along = T.sx !== 0 ? 'x' : 'z';
-  const L = 2, Wd = 1;
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(along === 'x' ? L : Wd, 0.26, along === 'x' ? Wd : L), lam('#8a5a3c'));
-  frame.position.y = 0.22; g.add(frame);
-  const legs = new THREE.BoxGeometry(0.14, 0.2, 0.14);
-  for (const a of [-0.9, 0.9]) for (const b of [-0.42, 0.42]) { const l = new THREE.Mesh(legs, frame.material); l.position.set(along === 'x' ? a : b, 0.08, along === 'x' ? b : a); g.add(l); }
-  const mat = new THREE.Mesh(new THREE.BoxGeometry(along === 'x' ? 1.94 : 0.94, 0.16, along === 'x' ? 0.94 : 1.94), lam('#fff6ea'));
-  mat.position.y = 0.42; g.add(mat);
-  const quilt = new THREE.Mesh(new THREE.BoxGeometry(along === 'x' ? 1.3 : 0.98, 0.1, along === 'x' ? 0.98 : 1.3), new THREE.MeshLambertMaterial({ map: QUILT[t] }));
-  const hs = along === 'x' ? T.sx : T.sz;      // head toward +side
-  quilt.position.set(along === 'x' ? -hs * 0.32 : 0, 0.53, along === 'x' ? 0 : -hs * 0.32); g.add(quilt);
-  const pillow = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 8), lam('#fffdf8'));
-  pillow.scale.set(along === 'x' ? 0.42 : 0.8, 0.22, along === 'x' ? 0.8 : 0.42);
-  pillow.position.set(along === 'x' ? hs * 0.66 : 0, 0.56, along === 'x' ? 0 : hs * 0.66); g.add(pillow);
-  const head = new THREE.Mesh(new THREE.BoxGeometry(along === 'x' ? 0.14 : 1.04, 0.9, along === 'x' ? 1.04 : 0.14), lam(T.dark));
-  head.position.set(along === 'x' ? hs * 1.0 : 0, 0.5, along === 'x' ? 0 : hs * 1.0); g.add(head);
-  // team icon on the headboard (a flat disc in team colour + cream ring)
-  const ic = new THREE.Mesh(new THREE.CircleGeometry(0.22, 4 + (t === 0 ? 20 : t === 1 ? -1 : t === 2 ? 0 : 0)), lam('#fff6ea', { side: THREE.DoubleSide }));
-  ic.position.set(along === 'x' ? hs * 1.08 : 0, 0.62, along === 'x' ? 0 : hs * 1.08); ic.rotation.y = along === 'x' ? (hs > 0 ? Math.PI / 2 : -Math.PI / 2) : (hs > 0 ? 0 : Math.PI);
-  if (T.icon === 'diamond') ic.rotation.z = 0; else if (T.icon === 'square') ic.rotation.z = Math.PI / 4;
-  g.add(ic);
-  g.position.set((T.bed[0] + T.bed2[0]) / 2 + 0.5, GY, (T.bed[1] + T.bed2[1]) / 2 + 0.5);
-  // the alarm ring shown when an enemy is close to it
-  const ring = new THREE.Mesh(new THREE.RingGeometry(1.6, 1.85, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(PAL.danger), transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
-  ring.rotation.x = -Math.PI / 2; ring.position.y = 0.03; g.add(ring); g.userData.ring = ring;
-  const p = g.position.clone(); g.position.set(0, 0, 0); bakeGroup(g); g.position.copy(p);
-  return g;
-}
-function makeStall(t) {
-  const T = TEAMS[t], g = new THREE.Group();
-  const wood = lam('#9a6a44'), cream = lam('#fff6ea');
-  const counter = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 0.8), wood); counter.position.y = 0.45; g.add(counter);
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.08, 0.95), cream); top.position.y = 0.94; g.add(top);
-  for (const a of [-0.75, 0.75]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.1, 6), wood); p.position.set(a, 1.05, 0.38); g.add(p); }
-  // striped awning
-  const ac = document.createElement('canvas'); ac.width = 64; ac.height = 8; const x = ac.getContext('2d');
-  for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#fff6ea' : T.col; x.fillRect(i * 8, 0, 8, 8); }
-  const at = new THREE.CanvasTexture(ac); 
-  const aw = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.06, 1.1), new THREE.MeshLambertMaterial({ map: at }));
-  aw.position.set(0, 2.1, 0.1); aw.rotation.x = -0.22; g.add(aw);
-  // goods on the counter: a felt cube, a blade, a gem
-  const cube = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28), lam(T.col)); cube.position.set(-0.45, 1.12, 0); g.add(cube);
-  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.16), new THREE.MeshBasicMaterial({ color: new THREE.Color(PAL.moon) })); gem.position.set(0.45, 1.16, 0); g.add(gem); g.userData.gem = gem;
-  const lan = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffe3a3') })); lan.position.set(0.72, 1.85, 0.42); g.add(lan);
-  bakeGroup(g);
-  g.position.set(T.stall[0], GY, T.stall[1]);
-  g.rotation.y = Math.atan2(-T.sx, -T.sz);   // counter faces the island centre
-  return g;
-}
 const genViews = [];
-function makeForge(gn) {
-  const g = new THREE.Group();
-  const col = gn.kind === 'mo' ? PAL.moon : gn.team >= 0 ? TEAMS[gn.team].col : PAL.copper;
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.82, 0.14, 8), lam('#5b5478')); base.position.y = 0.07; g.add(base);
-  const glow = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.66, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(col), transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
-  glow.rotation.x = -Math.PI / 2; glow.position.y = 0.15; g.add(glow);
-  g.position.set(gn.x, gn.y, gn.z);
-  return g;
-}
-// coins/gems waiting on a forge for the local player: one instanced pile per currency
-const PILE_MAX = 10;
-const pileGeo = { cu: new THREE.CylinderGeometry(0.16, 0.16, 0.05, 10), ag: new THREE.BoxGeometry(0.3, 0.08, 0.16), mo: new THREE.OctahedronGeometry(0.15) };
-const pileMat0 = 0;
-const pileMat = { cu: lam(PAL.copper), ag: lam(PAL.silver), mo: new THREE.MeshBasicMaterial({ color: new THREE.Color(PAL.moon) }) };
+// what waits on a forge for you pops out of it as items lying on the pad: one instanced mesh per currency for every forge
+// (three draw calls), at most DROP_SHOW of each kind per forge; the rest is in the number over it
+const DROP_SHOW = { cu: 10, ag: 6, mo: 5 }, dropMesh = {};
 function buildDecor() {
   while (decor.children.length) decor.remove(decor.children[0]);
+  IS.clear();
   bedMeshes.length = 0; genViews.length = 0;
-  TEAMS.forEach((t, i) => { const b = makeBed(i); bedMeshes[i] = b; decor.add(b); decor.add(makeStall(i)); });
-  const seen = {};
-  GENS.forEach(gn => {
-    const key = gn.x + ',' + gn.z;
-    if (!seen[key]) { seen[key] = 1; decor.add(makeForge(gn)); }
-    const pile = new THREE.InstancedMesh(pileGeo[gn.kind], pileMat[gn.kind], PILE_MAX); pile.count = 0;
-    pile.position.set(gn.x + (gn.kind === 'ag' ? 0.25 : gn.kind === 'cu' ? -0.2 : 0), gn.y + 0.2, gn.z);
-    decor.add(pile); genViews.push({ gn, pile, shown: -1 });
-  });
+  TEAMS.forEach((t, i) => { const b = IS.bed(i); bedMeshes[i] = b; decor.add(b); });
+  decor.add(IS.furniture(GENS));
+  GENS.forEach((gn, i) => genViews.push({ gn, drops: [], popT: 0, k: i * 3 }));
+  for (const k of ['cu', 'ag', 'mo']) {
+    if (dropMesh[k]) dropMesh[k].dispose();
+    const n = GENS.reduce((a, gn) => a + (gn.kind === k ? DROP_SHOW[k] : 0), 0), m = new THREE.InstancedMesh(IS.coins[k], PK.mat, Math.max(1, n));
+    m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); dropMesh[k] = m; decor.add(m);
+  }
 }
 
-// ------------------------------------------------------------------ avatars: round pajama sleepers with nightcaps
-const AV_GEO = {
-  body: new THREE.SphereGeometry(0.36, 16, 12), head: new THREE.SphereGeometry(0.3, 16, 12), cap: new THREE.ConeGeometry(0.29, 0.55, 14, 1, true),
-  pom: new THREE.SphereGeometry(0.08, 8, 6), eye: new THREE.SphereGeometry(0.04, 6, 4), foot: new THREE.SphereGeometry(0.13, 10, 6), mitt: new THREE.SphereGeometry(0.11, 10, 6),
-  brim: new THREE.TorusGeometry(0.28, 0.05, 6, 18), blob: new THREE.CircleGeometry(0.45, 16)
-};
-const MAT = { skin: lam(PAL.skin), eye: new THREE.MeshBasicMaterial({ color: 0x1c1838 }), cream: lam('#fff6ea'), blob: new THREE.MeshBasicMaterial({ color: 0x1c1838, transparent: true, opacity: 0.28, depthWrite: false }) };
-const teamMat = TEAMS.map(t => { const q = QUILT[t.id].clone(); q.needsUpdate = true; q.repeat.set(2, 2); return { pj: new THREE.MeshLambertMaterial({ map: q, color: 0xffffff }), cap: lam(t.dark), solid: lam(t.col) }; });
+// ------------------------------------------------------------------ held items: the models are in gear.js
+const GR = BBGear({ MK, PK, TEAMS });
+// a held block: a small cube wearing the real block tiles
+const _cubeGeo = {};
+function cubeGeo(t) {
+  if (_cubeGeo[t]) return _cubeGeo[t];
+  const W = 0.26, g = new THREE.BoxGeometry(W, W, W), uv = g.attributes.uv, f = TILE_FACE[t], n = uv.count, C = [], E = [], L = [], K = [], ps = g.attributes.position, no = g.attributes.normal;
+  // BoxGeometry faces in order +x, -x, +y, -y, +z, -z, four corners each; every side is an open edge, so the block material softens them all
+  for (let i = 0; i < n; i++) {
+    const face = Math.floor(i / 4), tl = face === 2 ? f[0] : face === 3 ? f[2] : f[1], q = tileUV(tl, uv.getX(i), uv.getY(i)); uv.setXY(i, q[0], q[1]);
+    const a = Math.abs(no.getX(i)) > 0.5 ? 0 : Math.abs(no.getY(i)) > 0.5 ? 1 : 2, k = [1, 1, 1, 0.6, 0.86, 0.86][face];
+    C.push(k, k, k); E.push(1, 1, 1, 1); L.push(ps.getComponent(i, (a + 1) % 3) / W + 0.5, ps.getComponent(i, (a + 2) % 3) / W + 0.5); K.push(0);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('edge', new THREE.Float32BufferAttribute(E, 4)); g.setAttribute('cell', new THREE.Float32BufferAttribute(L, 2)); g.setAttribute('kind', new THREE.Float32BufferAttribute(K, 1));
+  return (_cubeGeo[t] = g);
+}
+const STRING = new THREE.BoxGeometry(0.014, 1, 0.014), STRING_MAT = new THREE.MeshBasicMaterial({ color: '#f4ecdf' });   // the bowstring
 function itemMesh(it, tier, team) {
   const g = new THREE.Group();
-  if (it === 'blade' || it === 'fist') {
-    const c = ['#c9b79a', '#b9b3c9', '#dfe6f2', PAL.moon][tier || 0];
-    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.62, 0.15), tier === 3 ? new THREE.MeshBasicMaterial({ color: new THREE.Color(c) }) : lam(c)); bl.position.y = 0.38; g.add(bl);
-    const gu = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 0.32), lam('#7d5541')); gu.position.y = 0.06; g.add(gu);
-    const hi = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.08), lam('#5a3b2a')); hi.position.y = -0.05; g.add(hi);
-  } else if (it === 'pick') {
-    const c = ['#c9b79a', '#b9b3c9', '#dfe6f2', PAL.moon][tier || 1];
-    const h = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.6, 0.07), lam('#7d5541')); h.position.y = 0.2; g.add(h);
-    const hd = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.09, 0.52), lam(c)); hd.position.y = 0.48; g.add(hd);
-  } else if (it === 'ember') {
-    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff8a3d })));
-  } else if (it === 'seed') {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), lam('#7fd18b')); s.scale.y = 1.3; g.add(s);
-  } else if (it === 'bun') {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), lam('#e9b15f')); s.scale.y = 0.7; g.add(s);
+  if (it === 'blade' || it === 'fist' || it === 'pick' || it === 'axe') {
+    const nm = it === 'fist' ? 'blade' : it, tr = tier == null ? (it === 'blade' || it === 'fist' ? 0 : 1) : tier;
+    g.add(new THREE.Mesh(GR.geo(nm, tr), PK.mat));
+  } else if (it === 'shears' || it === 'ember' || it === 'seed' || it === 'bun') {
+    g.add(new THREE.Mesh(GR.geo(it), it === 'ember' ? PK.glow : PK.mat));
+  } else if (it === 'bow') {
+    // a bow standing upright with the grip at the hand, bowing out to the left (-x); the string runs tip to tip on
+    // the right and is two pieces, so drawing pulls it into a V (pull, used by the first-person view)
+    const tipX = 0.24, tipY = 0.3, limb = new THREE.Mesh(GR.geo('bow'), PK.mat); g.add(limb);
+    const mk = () => { const m = new THREE.Mesh(STRING, STRING_MAT); g.add(m); return m; };
+    const top = mk(), bot = mk(), nock = new THREE.Object3D(); g.add(nock);
+    const pull = d => {
+      const nx = tipX + d; nock.position.set(nx, 0, 0);
+      for (const [m, sy] of [[top, 1], [bot, -1]]) { const dx = nx - tipX, len = Math.hypot(dx, tipY); m.scale.y = len; m.position.set((tipX + nx) / 2, sy * tipY / 2, 0); m.rotation.z = sy * Math.atan2(dx, tipY); }
+    };
+    pull(0);
+    g.userData.bow = { pull, nock };
+    g.rotation.y = Math.PI / 2;   // on an avatar: curve forward, string toward the body
+  } else if (it === 'pillow') {
+    // a cushion piped in the team colour, held upright
+    const s = new THREE.Mesh(GR.geo('pillow', 0, team), PK.mat); s.rotation.z = 0.2; g.add(s);
   } else {
     const t = it === 'felt' ? B.FELT + (team || 0) : it === 'plank' ? B.PLANK : it === 'brick' ? B.BRICK : B.BASALT;
-    const c = BCOL[t].top, m = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), new THREE.MeshLambertMaterial({ color: new THREE.Color(c[0], c[1], c[2]) }));
+    const m = new THREE.Mesh(cubeGeo(t), IS.blockMat);
     m.position.y = 0.1; g.add(m);
   }
   return g;
 }
-function makeAvatar(team) {
-  const g = new THREE.Group(), tm = teamMat[team];
-  const body = new THREE.Mesh(AV_GEO.body, tm.pj); body.scale.set(1, 1.15, 0.92); body.position.y = 0.62; g.add(body);
-  const head = new THREE.Group(); head.position.y = 1.22; g.add(head);
-  head.add(new THREE.Mesh(AV_GEO.head, MAT.skin));
-  for (const s of [-1, 1]) { const e = new THREE.Mesh(AV_GEO.eye, MAT.eye); e.position.set(s * 0.1, 0.03, -0.27); e.scale.y = 1.4; head.add(e); }
-  const cap = new THREE.Mesh(AV_GEO.cap, tm.cap); cap.position.set(0, 0.3, 0.04); cap.rotation.x = 0.5; head.add(cap);
-  const brim = new THREE.Mesh(AV_GEO.brim, MAT.cream); brim.rotation.x = Math.PI / 2 + 0.2; brim.position.y = 0.12; head.add(brim);
-  const pom = new THREE.Mesh(AV_GEO.pom, MAT.cream); pom.position.set(0, 0.5, 0.2); head.add(pom);
-  head.position.y = 0; bakeGroup(head); head.position.y = 1.22;
-  const feet = [], mitts = [];
-  for (const s of [-1, 1]) { const f = new THREE.Mesh(AV_GEO.foot, tm.solid); f.scale.set(1, 0.7, 1.3); f.position.set(s * 0.15, 0.09, -0.04); g.add(f); feet.push(f); }
-  for (const s of [-1, 1]) { const m = new THREE.Mesh(AV_GEO.mitt, MAT.skin); m.position.set(s * 0.4, 0.66, -0.12); g.add(m); mitts.push(m); }
-  const hand = new THREE.Group(); mitts[1].add(hand); hand.rotation.x = -1.2; hand.position.set(0, 0, -0.02);
-  const blob = new THREE.Mesh(AV_GEO.blob, MAT.blob); blob.rotation.x = -Math.PI / 2; blob.position.y = 0.02; g.add(blob);
-  g.userData = { body, head, feet, mitts, hand, blob, held: '', walk: 0 };
-  return g;
-}
+const makeAvatar = SL.avatar;
 function setHeld(av, it, tier, team) {
   const u = av.userData, key = it + tier;
   if (u.held === key) return; u.held = key;
   while (u.hand.children.length) u.hand.remove(u.hand.children[0]);
   const m = itemMesh(it, tier, team); m.scale.setScalar(0.85); u.hand.add(m);
+  if (it === 'pillow') m.rotation.x = 1.1;   // held up like a shield, not flat like a tray
 }
 
 // export to part 2
 window.__BF = { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, ICON_PATH, teamIcon, BED_SVG, CUR_SVG, S,
-  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
-  renderer, scene, fpScene, camera, fpCam, resize, cloudLayers, chunks, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, PILE_MAX,
-  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL, get skyMesh() { return skyMesh; } };
+  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, MOON_ISLES, GENS, buildWorld,
+  renderer, scene, fpScene, camera, fpCam, resize, IS, chunks, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, DROP_SHOW, dropMesh,
+  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg, tileURL };
 })();
 
 </script>
 <script>
-/* Bunkfall part 2: players, physics, items, shop, combat, bots, rounds, online rooms, input, HUD and the frame loop. */
+/* Bed Battles part 2: players, physics, items, shop, combat, bots, rounds, online rooms, input, HUD and the frame loop. */
 (function () {
 'use strict';
 const BF = window.__BF; if (!BF) return;
 const { $, clamp, lerp, rnd, pick, wrapA, r2, store, stat, cleanName, IS_TOUCH, REDUCED, PAL, TEAMS, teamIcon, BED_SVG, CUR_SVG, S,
-  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, GENS, buildWorld,
-  renderer, scene, fpScene, camera, fpCam, resize, cloudLayers, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, PILE_MAX,
-  makeAvatar, setHeld, itemMesh, teamMat, MAT, lam, BCOL } = BF;
+  WX, WY, WZ, GY, BUILD_TOP, B, isFelt, HARD, PICK_MULT, AXE_MULT, world, placedM, idx, inb, get, breakable, bedTeamAt, GENS, buildWorld,
+  renderer, scene, fpScene, camera, fpCam, resize, IS, markDirty, rebuildDirty, buildDecor, bedMeshes, genViews, DROP_SHOW, dropMesh,
+  makeAvatar, setHeld, itemMesh, PK, SL, GR, HI, BCOL, BPIX, blockSvg } = BF;
 
 // ------------------------------------------------------------------ rules
-const HP_MAX = 20, SPEED = 4.7, GRAV = 27, JUMP = 8.3, PR = 0.3, PH = 1.75, EYE = 1.55, REACH = 4.6, HIT_REACH = 3.3;
-const KB = 6.2, KBY = 4.6, RESPAWN_MS = 5000, BELL_S = 540;
-const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun'];
+// movement (blocks and seconds): walking, sprinting (R, or double-tap forward; full stick on touch) and sneaking
+// (Shift; the Sneak button on touch), which also stops you walking off an edge. Jump height = JUMP^2 / (2 GRAV), about 1.3
+// blocks. Bots move at BOT_SPEED. A short grace after leaving a ledge (COYOTE) and a buffered jump press (JUMP_BUF).
+const HP_MAX = 20, WALK = 4.6, SPRINT = 6.1, SNEAK = 1.6, BOT_SPEED = 4.9, GRAV = 31, JUMP = 9.1, PR = 0.3, PH = 1.75;
+const EYE = 1.55, EYE_SNEAK = 1.27, REACH = 4.5, HIT_REACH = 3.3, COYOTE = 0.08, JUMP_BUF = 0.12, SPRINT_JUMP = 1.3;
+const ACC_GROUND = 60, ACC_AIR = 15, DRAG_AIR = 2.5, VOID_Y = 2, FALL_SAFE = 3.5;
+// combat, click-speed style: every click swings the moment it happens, as fast as you can click (ATK_CD 0.02 s is only a
+// guard against stuck buttons; holding Hit swings every HOLD_CD), and after a hit
+// a player can't be hurt again for HURT_S, so timing the next click is what counts. A hit pops the target up and back
+// (KB, KBY); a hit while falling is a critical hit (CRIT x damage); a sprinting hit knocks KB_SPRINT x as far and slows
+// you, and you only get that bonus again after letting go of forward and pressing it again (a W-tap) or WTAP_S seconds.
+// The feather pillow barely hurts (PILLOW_D) but knocks PILLOW_KB x as far. Bow: hold Place to draw (full in BOW_FULL s),
+// let go to shoot; arrows fly at ARROW_V (by draw) under ARROW_G and do ARROW_D. SWING: how long one swing of the arm takes.
+// Held Place puts a block down every PLACE_CD s.
+const KB = 6.6, KBY = 6.6, KB_SPRINT = 1.45, CRIT = 1.5, HURT_S = 0.42, ATK_CD = 0.02, HOLD_CD = 0.1, WTAP_S = 0.75, SWING = 0.2, RESPAWN_MS = 5000, BELL_S = 540, SUN_S = 720;
+const PLACE_CD = 0.065, PILLOW_D = 1, PILLOW_KB = 1.5, BOW_FULL = 0.9, ARROW_V = [14, 42], ARROW_G = 16, ARROW_D = [1.5, 6.5];
+const ITEMS = ['blade', 'felt', 'plank', 'brick', 'basalt', 'pick', 'ember', 'seed', 'bun', 'axe', 'shears', 'bow', 'pillow'];   // index is sent as 'it': only add at the end
 const BLOCK_OF = { felt: -1, plank: B.PLANK, brick: B.BRICK, basalt: B.BASALT };
 const BLADE_D = [2.5, 4, 5.5, 7.5], ARMOR_R = [0, 0.2, 0.36, 0.5];
 const BLADE_N = ['Stick', 'Flint blade', 'Steel blade', 'Moon blade'], ARMOR_N = ['Pajamas', 'Quilted vest', 'Iron plate', 'Moon mail'], PICK_N = ['Bare hands', 'Pick', 'Steel pick', 'Moon pick'];
+const AXE_N = ['Bare hands', 'Hatchet', 'Steel axe', 'Moon axe'], SHEARS_N = ['Bare hands', 'Shears'];
 const BOT_NAMES = ['Doze', 'Pip', 'Mumble', 'Snooze', 'Biscuit', 'Wink', 'Nappa', 'Yawnie', 'Slumber', 'Drowsy', 'Pillow', 'Lull', 'Kip', 'Dreamy', 'Cosy', 'Tuck'];
+// bots: crit = how keen they are to jump for critical hits, wtap = chance to W-tap after a sprint hit, bow = whether they
+// buy and use a bow, baim = bow aim wobble (radians), volley = seconds between arrows
 const BOTD = [
-  { react: 0.6, cd: 0.8, aim: 0.55, place: 0.55, rushAt: 80, chase: 8, guard: 10 },
-  { react: 0.35, cd: 0.56, aim: 0.3, place: 0.34, rushAt: 48, chase: 11, guard: 13 },
-  { react: 0.18, cd: 0.44, aim: 0.14, place: 0.2, rushAt: 26, chase: 14, guard: 16 }
+  { react: 0.6, cd: 0.8, aim: 0.55, place: 0.55, rushAt: 75, chase: 9, guard: 11, crit: 0.15, wtap: 0, bow: 0, baim: 0.12, volley: 3 },
+  { react: 0.32, cd: 0.5, aim: 0.3, place: 0.34, rushAt: 40, chase: 14, guard: 15, crit: 0.5, wtap: 0.5, bow: 1, baim: 0.06, volley: 2.2 },
+  { react: 0.16, cd: 0.32, aim: 0.14, place: 0.2, rushAt: 22, chase: 18, guard: 18, crit: 0.85, wtap: 0.9, bow: 1, baim: 0.03, volley: 1.4 }
 ];
 const SHOP = [
   { g: 'Blocks' },
@@ -932,11 +951,17 @@ const SHOP = [
   { g: 'Gear (kept when knocked out)' },
   { id: 'blade', tiers: [null, ['cu', 12], ['ag', 6], ['mo', 3]], names: BLADE_N, cur: e => e.blade, set: (e, v) => { e.blade = v; } },
   { id: 'armor', tiers: [null, ['cu', 30], ['ag', 10], ['mo', 5]], names: ARMOR_N, cur: e => e.armor, set: (e, v) => { e.armor = v; } },
-  { id: 'pick', tiers: [null, ['cu', 10], ['ag', 3], ['mo', 2]], names: PICK_N, cur: e => e.pickT, set: (e, v) => { e.pickT = v; } },
+  { id: 'pick', tiers: [null, ['cu', 10], ['ag', 3], ['mo', 2]], names: PICK_N, tip: 'Breaks bricks and basalt faster', cur: e => e.pickT, set: (e, v) => { e.pickT = v; } },
+  { id: 'axe', tiers: [null, ['cu', 10], ['ag', 3], ['mo', 2]], names: AXE_N, tip: 'Breaks planks faster', cur: e => e.axeT, set: (e, v) => { e.axeT = v; } },
+  { id: 'shears', tiers: [null, ['cu', 20]], names: SHEARS_N, tip: 'Snips through felt', cur: e => e.shears, set: (e, v) => { e.shears = v; } },
   { g: 'Tools' },
   { id: 'ember', name: 'Ember', cost: ['cu', 36], tip: 'Thrown. Bursts and blasts people back', give: e => { e.inv.ember++; } },
   { id: 'seed', name: 'Bridge seed', cost: ['ag', 4], tip: 'Thrown. Grows a felt bridge', give: e => { e.inv.seed++; } },
   { id: 'bun', name: 'Honey bun', cost: ['ag', 2], tip: 'Heals 8', give: e => { e.inv.bun++; } },
+  { g: 'Fighting (lost when knocked out)' },
+  { id: 'bow', name: 'Bow + 8 arrows', cost: ['ag', 10], tip: 'Hold Place to draw, let go to shoot', owned: e => e.inv.bow > 0, give: e => { e.inv.bow = 1; e.inv.arrow += 8; } },
+  { id: 'arrow', name: 'Arrows ×8', cost: ['ag', 2], tip: 'For the bow', give: e => { e.inv.arrow += 8; } },
+  { id: 'pillow', name: 'Feather pillow', cost: ['ag', 6], tip: 'Barely hurts, knocks people far', owned: e => e.inv.pillow > 0, give: e => { e.inv.pillow = 1; } },
   { g: 'Team upgrades' },
   { id: 'up_f', up: 'f', name: 'Faster forge', cost: ['mo', 4], tip: 'Your forge gives double' },
   { id: 'up_s', up: 's', name: 'Sharp blades', cost: ['mo', 5], tip: '+1 damage for the team' },
@@ -945,8 +970,8 @@ const SHOP = [
 
 // ------------------------------------------------------------------ state
 const G = {
-  mode: 'menu', solo: true, host: true, R: null, beds: [1, 1, 1, 1], up: [{}, {}, {}, {}], third: false, paused: false,
-  bellRung: false, overShown: false, startShown: false, spect: { x: 56, y: 34, z: 20, yaw: 0, pitch: -0.5 }
+  mode: 'menu', solo: true, host: true, R: null, beds: [1, 1, 1, 1], up: [{}, {}, {}, {}], third: 0, camNear: false, paused: false,
+  bellRung: false, sunWarned: false, overShown: false, startShown: false, spect: { x: 56, y: 34, z: 20, yaw: 0, pitch: -0.5 }
 };
 const ents = new Map();
 let me = null;
@@ -961,15 +986,16 @@ class Ent {
     this.id = id; this.name = name; this.team = team; this.kind = kind;
     this.pos = new THREE.Vector3(); this.vel = new THREE.Vector3(); this.yaw = 0; this.pitch = 0; this.onGround = false;
     this.hp = HP_MAX; this.alive = true; this.out = false; this.respawnAt = 0; this.shield = 0;
-    this.blade = 0; this.armor = 0; this.pickT = 0;
-    this.inv = { felt: 0, plank: 0, brick: 0, basalt: 0, ember: 0, seed: 0, bun: 0 }; this.cur = { cu: 0, ag: 0, mo: 0 };
-    this.held = 'blade'; this.sw = 0; this.swingT = 0; this.atkCd = 0; this.lastHitBy = ''; this.lastHitT = 0; this.ctrlLock = 0; this.hurtT = 0; this.regenT = 0;
+    this.blade = 0; this.armor = 0; this.pickT = 0; this.axeT = 0; this.shears = 0;
+    this.sneak = false; this.sprint = false; this.eye = EYE; this.coyote = 0; this.jumpBuf = 0; this.fallTop = null; this.hurtUntil = 0;
+    this.inv = { felt: 0, plank: 0, brick: 0, basalt: 0, ember: 0, seed: 0, bun: 0, bow: 0, arrow: 0, pillow: 0 }; this.cur = { cu: 0, ag: 0, mo: 0 };
+    this.held = 'blade'; this.sw = 0; this.swingT = 0; this.atkCd = 0; this.lastHitBy = ''; this.lastHitT = 0; this.ctrlLock = 0; this.hurtT = 0; this.regenT = 0; this.wtapT = 0; this.drawT = 0; this.iframeT = 0; this.tiltT = 0; this.tiltS = 1;
     this.genLast = {}; this.kills = 0; this.finals = 0; this.bedsBroken = 0;
-    this.av = makeAvatar(team); scene.add(this.av); this.snaps = []; this.lag = null; this.lastSw = 0; this.ai = null; this.walk = 0; this.seenTs = 0;
+    this.av = makeAvatar(team, id === 'me' ? S.name : id); scene.add(this.av); this.snaps = []; this.lag = null; this.lastSw = 0; this.ai = null; this.walk = 0; this.seenTs = 0; this.dieT = 0; this.stepD = 0; this.eatT = 0;
   }
-  dispose() { scene.remove(this.av); }
+  dispose() { scene.remove(this.av); this.av.userData.free(); }
 }
-const eyeOf = (e, v) => v.set(e.pos.x, e.pos.y + EYE, e.pos.z);
+const eyeOf = (e, v) => v.set(e.pos.x, e.pos.y + e.eye, e.pos.z);
 const fwdOf = (e, v) => v.set(-Math.sin(e.yaw) * Math.cos(e.pitch), Math.sin(e.pitch), -Math.cos(e.yaw) * Math.cos(e.pitch));
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
 
@@ -994,17 +1020,80 @@ function moveAxis(e, a, d) {
     return;
   }
 }
-function physStep(e, dt, mx, mz, jump) {
-  const ctrl = e.ctrlLock > 0 ? 0.12 : 1, acc = (e.onGround ? 46 : 15) * ctrl;
-  let dx = mx * SPEED - e.vel.x, dz = mz * SPEED - e.vel.z;
-  const dl = Math.hypot(dx, dz), m = acc * dt;
+// is there a block under any part of the feet at (x, y, z)?
+function supported(px, py, pz) {
+  const y = Math.floor(py - 0.06), x0 = Math.floor(px - PR), x1 = Math.floor(px + PR - 1e-4), z0 = Math.floor(pz - PR), z1 = Math.floor(pz + PR - 1e-4);
+  for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) if (get(x, y, z) !== 0) return true;
+  return false;
+}
+// one fixed step for a player or bot: (mx, mz) is the wanted direction (length up to 1), speed in blocks/s
+function physStep(e, dt, mx, mz, jump, speed) {
+  const ground = e.onGround, ctrl = e.ctrlLock > 0 ? 0.12 : 1, inp = Math.hypot(mx, mz), hs = Math.hypot(e.vel.x, e.vel.z);
+  let tx = mx * speed, tz = mz * speed, acc = ACC_GROUND;
+  if (!ground) {
+    acc = inp > 0.1 ? ACC_AIR : DRAG_AIR;   // let go in the air and you keep flying the way you were going
+    // steering the way you're already moving faster than you could walk (a sprint jump): keep that speed, slowly fading
+    if (inp > 0.1 && hs > speed && (e.vel.x * mx + e.vel.z * mz) > 0.8 * hs * inp) { const k = Math.min(hs * (1 - 0.9 * dt), SPRINT + SPRINT_JUMP) / speed; tx *= k; tz *= k; }
+  }
+  let dx = tx - e.vel.x, dz = tz - e.vel.z;
+  const dl = Math.hypot(dx, dz), m = acc * ctrl * dt;
   if (dl > m) { dx *= m / dl; dz *= m / dl; }
   e.vel.x += dx; e.vel.z += dz;
-  if (jump && e.onGround) { e.vel.y = JUMP; e.onGround = false; }
+  // jump: pressed a moment before landing still counts, and so does a moment after walking off a ledge
+  e.coyote = ground ? COYOTE : e.coyote - dt;
+  e.jumpBuf = jump ? JUMP_BUF : e.jumpBuf - dt;
+  if (e.jumpBuf > 0 && e.coyote > 0 && e.vel.y <= 0.5) {
+    e.vel.y = JUMP; e.coyote = 0; e.jumpBuf = jump ? JUMP_BUF * 0.5 : 0; e.onGround = false;
+    if (e.sprint && inp > 0.1) { e.vel.x += mx / inp * SPRINT_JUMP; e.vel.z += mz / inp * SPRINT_JUMP; }
+  }
   e.vel.y = Math.max(e.vel.y - GRAV * dt, -40);
-  moveAxis(e, 0, e.vel.x * dt); moveAxis(e, 2, e.vel.z * dt);
+  let sx = e.vel.x * dt, sz = e.vel.z * dt;
+  // sneaking on the ground: you can lean out over an edge but never step off it (so bridging is safe)
+  if (e.sneak && ground && e.vel.y <= 0 && supported(e.pos.x, e.pos.y, e.pos.z)) {
+    const x = e.pos.x, y = e.pos.y, z = e.pos.z, cut = v => Math.abs(v) <= 0.02 ? 0 : v - Math.sign(v) * 0.02;
+    while (sx && !supported(x + sx, y, z)) sx = cut(sx);
+    while (sz && !supported(x, y, z + sz)) sz = cut(sz);
+    while (sx && sz && !supported(x + sx, y, z + sz)) { sx = cut(sx); sz = cut(sz); }
+    if (sx !== e.vel.x * dt) e.vel.x = sx / dt;
+    if (sz !== e.vel.z * dt) e.vel.z = sz / dt;
+  }
+  moveAxis(e, 0, sx); moveAxis(e, 2, sz);
   e.onGround = false; moveAxis(e, 1, e.vel.y * dt);
   e.ctrlLock -= dt;
+  // falling more than FALL_SAFE blocks hurts when you land
+  if (!e.onGround) { if (e.fallTop == null || e.pos.y > e.fallTop) e.fallTop = e.pos.y; }
+  else if (e.fallTop != null) { const d = e.fallTop - e.pos.y; e.fallTop = null; if (d > 1.6) landFx(e, d); if (d > FALL_SAFE) fallHurt(e, Math.floor(d - 2.5)); }
+}
+// feet: a step every STRIDE blocks, sounding like what is underfoot (silent while sneaking), a few chips of the ground when
+// running, and more of them for a real drop
+const STRIDE = 1.7, UP = { x: 0, y: -1, z: 0 };
+const footBlock = e => get(Math.floor(e.pos.x), Math.floor(e.pos.y - 0.1), Math.floor(e.pos.z));
+function stepFx(e, sp) {
+  const t = footBlock(e); if (!t) return;
+  sfx(t === B.PLANK || t === B.TRUNK || t === B.BED ? 'stepWood' : t === B.ROCK || t === B.BRICK || t === B.BASALT || t === B.CRYSTAL ? 'stepHard' : 'stepSoft', e.pos);
+  if (sp > 5.3) debris(t, Math.floor(e.pos.x), Math.floor(e.pos.y - 0.1), Math.floor(e.pos.z), 2, UP);
+}
+function landFx(e, d) { const t = footBlock(e); if (!t) return; debris(t, Math.floor(e.pos.x), Math.floor(e.pos.y - 0.1), Math.floor(e.pos.z), Math.min(12, 3 + d * 2 | 0), UP); if (e === me && d <= FALL_SAFE) sfx('stepSoft'); }
+function fallHurt(e, n) {
+  if (!simLocal(e) || !e.alive || e.out || e.shield > gms() || n <= 0) return;
+  e.hp -= n; e.regenT = 0; e.flashT = 0.12;
+  if (e === me) { $('hurt').style.opacity = 1; setTimeout(() => { $('hurt').style.opacity = 0; }, 160); shake(0.2); sfx('hurt'); }
+  sfx('thud', e.pos);
+  if (e.hp <= 0) killEnt(e, gms() - e.lastHitT < 10000 ? e.lastHitBy : '', 'fall');
+}
+// seconds for e to break block type b holding `held` (bots always use their best tool)
+function breakTime(e, b, held) {
+  const base = HARD[b] || 1;
+  if (isFelt(b)) return base / (held === 'shears' && e.shears ? 5 : held === 'blade' ? 1.5 : 1);
+  if (b === B.PLANK) return base / (held === 'axe' ? AXE_MULT[e.axeT] : 1);
+  if (b === B.BRICK || b === B.BASALT) return base / (held === 'pick' ? PICK_MULT[e.pickT] : 1);
+  return base;
+}
+function bestTool(e, b) {
+  if (isFelt(b)) return e.shears ? 'shears' : 'blade';
+  if (b === B.PLANK) return e.axeT ? 'axe' : 'blade';
+  if (b === B.BRICK || b === B.BASALT) return e.pickT ? 'pick' : 'blade';
+  return 'blade';
 }
 
 // ------------------------------------------------------------------ rays
@@ -1054,8 +1143,9 @@ function setBlock(x, y, z, t, fromNet) {
   if (world[i] === B.BED) return false;
   if (world[i] === t) return false;
   if (t === 0 && world[i] !== 0 && !placedM[i]) return false;     // islands can't be broken
+  if (fromNet && t === 0 && G.mode === 'play' && camera.position.distanceToSquared(_v1.set(x, y, z)) < 900) { debris(world[i], x, y, z, 18); sfx('break', { x, y, z }); }   // someone else broke it
   world[i] = t; placedM[i] = t ? 1 : 0;
-  markDirty(x, z);
+  markDirty(x, z, y);
   if (!fromNet) Net.writeBlock(x, y, z, t);
   return true;
 }
@@ -1073,7 +1163,8 @@ function breakBed(t, by, fromNet) {
   bedCells(t).forEach(([x, y, z]) => { world[idx(x, y, z)] = 0; markDirty(x, z); });
   bedMeshes[t].visible = false;
   const p = bedMeshes[t].position;
-  burst(p.x, p.y + 0.5, p.z, TEAMS[t].col, 40, 6); burst(p.x, p.y + 0.5, p.z, '#fff6ea', 24, 5);
+  bedCells(t).forEach(([x, y, z]) => { debris(B.FELT + t, x, y, z, 26); debris(B.PLANK, x, y, z, 14); });   // cloth and splinters
+  burst(p.x, p.y + 0.5, p.z, '#fff6ea', 26, 5);
   const ent = ents.get(by), who = by === 'bell' ? 'The morning bell' : ent ? ent.name : 'Someone';
   if (ent) { ent.bedsBroken++; if (ent === me) stat('add', 'beds'); }
   if (me && t === me.team) {
@@ -1088,23 +1179,32 @@ function breakBed(t, by, fromNet) {
 }
 
 // ------------------------------------------------------------------ combat
-function routeHit(tg, d, kx, kz, ky, by, how) {
+function routeHit(tg, d, kx, kz, ky, by, how, crit) {
+  tg.iframeT = gms() + HURT_S * 1000;   // what we think: don't show hits on someone who can't be hurt yet
   if (simLocal(tg)) applyHit(tg, d, kx, kz, ky, by, how);
-  else Net.ev({ k: 'h', to: tg.id, d: r2(d), kx: r2(kx), kz: r2(kz), ky: r2(ky), by, how });
-  if (by === myId()) { $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90); }
-  hitFx(tg);
+  else Net.ev(Object.assign({ k: 'h', to: tg.id, d: r2(d), kx: r2(kx), kz: r2(kz), ky: r2(ky), by, how }, crit ? { cr: 1 } : {}));
+  if (by === myId()) { $('cross').classList.add('hit'); setTimeout(() => $('cross').classList.remove('hit'), 90); if (how === 'arrow') sfx('ding'); }
+  hitFx(tg, crit);
 }
-function hitFx(tg) {
+function hitFx(tg, crit) {
   burst(tg.pos.x, tg.pos.y + 1, tg.pos.z, TEAMS[tg.team].col, 8, 3); sfx('hit', tg.pos);
-  tg.flashT = 0.12;
+  if (crit) { burst(tg.pos.x, tg.pos.y + 1.3, tg.pos.z, '#fff3b0', 10, 4, 0.5); sfx('crit', tg.pos); }
+  tg.flashT = 0.3;
 }
 function applyHit(e, d, kx, kz, ky, by, how) {
   if (!e.alive || e.out || e.shield > gms()) return;
+  if (how === 'hit' || how === 'arrow') { if (gms() < e.hurtUntil) return; e.hurtUntil = gms() + HURT_S * 1000; }   // half a second of safety after each hit
+  e.iframeT = e.hurtUntil;
   e.hp -= d * (1 - ARMOR_R[e.armor]);
-  e.vel.x = kx; e.vel.z = kz; e.vel.y = Math.max(e.vel.y, ky); e.ctrlLock = 0.3; e.onGround = false;
+  // knockback: half your own speed is kept, then you're popped up and away
+  e.vel.x = e.vel.x * 0.5 + kx; e.vel.z = e.vel.z * 0.5 + kz; e.vel.y = Math.max(e.vel.y * 0.5, ky); e.ctrlLock = 0.3; e.onGround = false; e.sprint = false; e.fallTop = null;
   if (by) { e.lastHitBy = by; e.lastHitT = gms(); }
-  e.regenT = 0; e.flashT = 0.12;
-  if (e === me) { $('hurt').style.opacity = 1; setTimeout(() => { $('hurt').style.opacity = 0; }, 160); shake(0.28); sfx('hurt'); }
+  e.regenT = 0; e.flashT = 0.3;
+  if (e === me) {
+    $('hurt').style.opacity = 1; setTimeout(() => { $('hurt').style.opacity = 0; }, 160); shake(0.28); sfx('hurt');
+    // the view tips away from the blow
+    me.tiltT = 0.35; me.tiltS = (kx * Math.cos(me.yaw) - kz * Math.sin(me.yaw)) >= 0 ? -1 : 1; me.drawT = 0;
+  }
   if (e.hp <= 0) killEnt(e, by, how || 'hit');
 }
 function killEnt(e, by, how) {
@@ -1120,11 +1220,11 @@ function killEnt(e, by, how) {
 function onKill(ev) {
   const v = ents.get(ev.v), k = ev.by ? ents.get(ev.by) : null;
   if (v && !simLocal(v)) { v.alive = false; if (ev.fin) v.out = true; }
-  if (v) { burst(v.pos.x, v.pos.y + 0.8, v.pos.z, TEAMS[v.team].col, 22, 4); burst(v.pos.x, v.pos.y + 1, v.pos.z, '#fff6ea', 12, 3); }
+  if (v) { if (ev.how === 'void') poof(v); else { v.dieT = DIE_S; burst(v.pos.x, v.pos.y + 1, v.pos.z, TEAMS[v.team].col, 10, 4); } }
   const vn = v ? nameTag(v) : 'Someone';
   let txt;
-  if (k && k !== v) txt = `${nameTag(k)} ${ev.how === 'void' ? 'knocked' : ev.how === 'ember' ? 'blasted' : 'bonked'} ${vn}${ev.how === 'void' ? ' into the clouds' : ''}`;
-  else txt = `${vn} ${ev.how === 'void' ? 'fell into the clouds' : 'was knocked out'}`;
+  if (k && k !== v) txt = ev.how === 'fall' ? `${nameTag(k)} sent ${vn} tumbling off a ledge` : `${nameTag(k)} ${ev.how === 'void' ? 'knocked' : ev.how === 'ember' ? 'blasted' : ev.how === 'arrow' ? 'shot' : 'bonked'} ${vn}${ev.how === 'void' ? ' into the clouds' : ''}`;
+  else txt = `${vn} ${ev.how === 'void' ? 'fell into the clouds' : ev.how === 'fall' ? 'fell too far' : 'was knocked out'}`;
   if (ev.fin) txt += ' · <span>FINAL</span>';
   feed(txt, v === me ? 'big' : k === me ? 'good' : '');
   if (k && k !== v) {
@@ -1135,22 +1235,40 @@ function onKill(ev) {
   if (v === me) { sfx('die'); shake(0.4); }
   updBeds();
 }
+// someone knocked out falls over backwards where they are (DIE_S, drawEnt), then goes up in a puff
+const DIE_S = 0.8;
+function poof(e) { burst(e.pos.x, e.pos.y + 0.4, e.pos.z, TEAMS[e.team].col, 16, 3.2); burst(e.pos.x, e.pos.y + 0.5, e.pos.z, '#fff6ea', 18, 2.6, 0.9); sfx('poof', e.pos); }
+function wakeFx(e, x, y, z) { e.dieT = 0; if (!G.startShown) return; burst(x, y + 0.9, z, TEAMS[e.team].col, 12, 2.4); burst(x, y + 0.6, z, '#fff6ea', 12, 2, 0.8); sfx('wake', { x, y, z }); }
+// a swing of the arm (SWING s long, a chop forward and across). A new one only restarts it once the last one is past halfway,
+// so clicking very fast doesn't make the arm twitch; every click still counts for hitting.
+function swingAnim(e) { if ((e.swingT || 0) < SWING * 0.5) e.swingT = SWING; }
+function swing(e) { e.sw++; swingAnim(e); }
+// how far through its swing e is: 0..1, and 0 when not swinging
+const swingF = e => e.swingT > 0 ? 1 - e.swingT / SWING : 0;
 function tryAttack(e, tg) {
   if (e.atkCd > 0) return false;
-  e.atkCd = e.kind === 'me' ? 0.42 : BOTD[G.R ? G.R.diff : 1].cd;
-  e.sw++; e.swingT = 0.25;
-  if (!tg) { if (e === me) sfx('swing'); return true; }
+  e.atkCd = e.kind === 'me' ? ATK_CD : BOTD[G.R ? G.R.diff : 1].cd;
+  swing(e);
+  if (!tg || gms() < (tg.iframeT || 0)) { if (e === me) sfx('swing'); return !!tg && 'early'; }   // a miss, or they're still reeling
   const dx = tg.pos.x - e.pos.x, dz = tg.pos.z - e.pos.z, l = Math.hypot(dx, dz) || 1;
-  const dmg = BLADE_D[e.blade] + (G.up[e.team].s ? 1 : 0);
-  const sprint = Math.hypot(e.vel.x, e.vel.z) > 3.5 ? 1.15 : 1;
-  routeHit(tg, dmg, dx / l * KB * sprint, dz / l * KB * sprint, KBY, e.id, 'hit');
-  return true;
+  const pillow = e.held === 'pillow' && e.inv.pillow > 0;
+  // falling onto someone is a critical hit; a sprinting hit knocks them further, slows you, and needs a W-tap to come back
+  const crit = !pillow && !e.onGround && e.vel.y < -1 && !e.sneak;
+  const dmg = pillow ? PILLOW_D : (BLADE_D[e.blade] + (G.up[e.team].s ? 1 : 0)) * (crit ? CRIT : 1);
+  const sprintHit = e.sprint && e.wtapT <= 0;
+  let kb = sprintHit ? KB_SPRINT : 1; if (pillow) kb *= PILLOW_KB;
+  if (sprintHit) { e.wtapT = WTAP_S; e.vel.x *= 0.6; e.vel.z *= 0.6; }
+  routeHit(tg, dmg, dx / l * KB * kb, dz / l * KB * kb, KBY * (sprintHit ? 1.1 : 1) * (pillow ? 1.15 : 1), e.id, 'hit', crit);
+  if (pillow) sfx('poof', tg.pos);
+  return sprintHit ? 'sprint' : 'hit';
 }
 function spawn(e) {
   const T = TEAMS[e.team];
   e.pos.set(T.spawn[0] + rnd(-0.6, 0.6), GY + 0.01, T.spawn[1] + rnd(-0.6, 0.6));
   e.vel.set(0, 0, 0); e.hp = HP_MAX; e.alive = true; e.out = false; e.shield = gms() + 1500; e.lastHitBy = ''; e.ctrlLock = 0;
-  e.yaw = Math.atan2(-(56 - e.pos.x), -(56 - e.pos.z)); e.pitch = -0.1;
+  e.fallTop = null; e.sprint = false; e.sneak = false; e.hurtUntil = 0; e.iframeT = 0; e.wtapT = 0; e.drawT = 0; e.eye = EYE;
+  if (e.kind === 'me' && sneakToggle) { sneakToggle = false; $('tSneak').classList.remove('on'); }
+  e.yaw = Math.atan2(-(56 - e.pos.x), -(56 - e.pos.z)); e.pitch = -0.1; e.eatT = 0; wakeFx(e, e.pos.x, e.pos.y, e.pos.z);
   if (e.ai) { e.ai.state = 'gather'; e.ai.until = 0; e.ai.path = null; e.ai.mineP = 0; e.ai.trail = []; e.ai.stuck = 0; }
 }
 
@@ -1172,8 +1290,9 @@ function pendingFor(e, gn) { const ms = matchSec(); if (ms < 0 || !e) return 0; 
 // ------------------------------------------------------------------ shop
 function nearStall(e) { const T = TEAMS[e.team]; return e.alive && Math.hypot(e.pos.x - T.stall[0], e.pos.z - T.stall[1]) < 3.3 && Math.abs(e.pos.y - GY) < 2; }
 function priceOf(it, e) {
-  if (it.tiers) { const c = it.cur(e); return c >= 3 ? null : it.tiers[c + 1]; }
+  if (it.tiers) { const c = it.cur(e); return c >= it.tiers.length - 1 ? null : it.tiers[c + 1]; }
   if (it.up) return G.up[e.team][it.up] ? null : it.cost;
+  if (it.owned && it.owned(e)) return null;
   return it.cost;
 }
 function buy(e, it) {
@@ -1188,26 +1307,37 @@ function buy(e, it) {
   return 'ok';
 }
 
-// ------------------------------------------------------------------ projectiles: embers and bridge seeds
+// ------------------------------------------------------------------ projectiles: embers, bridge seeds and arrows
 const projs = [];
-const emberGeo = new THREE.SphereGeometry(0.2, 10, 8), emberMat = new THREE.MeshBasicMaterial({ color: 0xff8a3d });
-const seedGeo = new THREE.SphereGeometry(0.16, 10, 8), seedMat = lam('#7fd18b');
-function throwProj(e, kind, fromNet, o) {
+function throwProj(e, kind, fromNet, o, charge, dir) {
   let p, v;
   if (o) { p = new THREE.Vector3(o.x, o.y, o.z); v = new THREE.Vector3(o.vx, o.vy, o.vz); }
   else {
     eyeOf(e, _v1); fwdOf(e, _v2); p = _v1.clone().addScaledVector(_v2, 0.6);
     if (kind === 'ember') v = _v2.clone().multiplyScalar(19);
+    else if (kind === 'arrow') { if (dir) _v2.copy(dir); v = _v2.clone().multiplyScalar(ARROW_V[0] + (ARROW_V[1] - ARROW_V[0]) * charge); p = _v1.clone().addScaledVector(_v2, 0.5); }
     else { const l = Math.hypot(_v2.x, _v2.z) || 1; v = new THREE.Vector3(_v2.x / l * 9, 0, _v2.z / l * 9); p.y = e.pos.y + 0.3; }
   }
-  const m = new THREE.Mesh(kind === 'ember' ? emberGeo : seedGeo, kind === 'ember' ? emberMat : seedMat); m.position.copy(p); scene.add(m);
-  const pr = { kind, p, v, by: e ? e.id : (o && o.by) || '', team: e ? e.team : (o && o.t) | 0, own: !fromNet, life: 0, m, fy: Math.floor((e ? e.pos.y : p.y) - 0.5), placed: 0 };
+  const m = new THREE.Mesh(IS[kind], kind === 'ember' ? PK.glow : PK.mat); m.position.copy(p); scene.add(m);
+  const pr = { kind, p, v, by: e ? e.id : (o && o.by) || '', team: e ? e.team : (o && o.t) | 0, own: !fromNet, life: 0, m, fy: Math.floor((e ? e.pos.y : p.y) - 0.5), placed: 0, k: o ? clamp(+o.c || 0, 0, 1) : charge || 0 };
   if (kind === 'seed') pr.fy = Math.floor(p.y - 0.3) - 1;
   projs.push(pr);
-  if (!fromNet) Net.ev({ k: 'p', kind, x: r2(p.x), y: r2(p.y), z: r2(p.z), vx: r2(v.x), vy: r2(v.y), vz: r2(v.z), by: pr.by, t: pr.team });
-  sfx('throw', p);
+  if (!fromNet) Net.ev(Object.assign({ k: 'p', kind, x: r2(p.x), y: r2(p.y), z: r2(p.z), vx: r2(v.x), vy: r2(v.y), vz: r2(v.z), by: pr.by, t: pr.team }, kind === 'arrow' ? { c: r2(pr.k) } : {}));
+  sfx(kind === 'arrow' ? 'bow' : 'throw', p);
 }
+// an arrow that hits a block stays in it for STICK_S, or until the block goes; the oldest go first past STICK_N
+const STICK_S = 12, STICK_N = 24, stuck = [];
+function stickArrow(pr, dt) {
+  const x = Math.floor(pr.p.x), y = Math.floor(pr.p.y), z = Math.floor(pr.p.z), t = get(x, y, z), l = pr.v.length() || 1;
+  pr.stuck = true; while (get(Math.floor(pr.p.x), Math.floor(pr.p.y), Math.floor(pr.p.z)) === t && pr.back !== 40) { pr.back = (pr.back || 0) + 1; pr.p.addScaledVector(pr.v, -0.05 / l); }   // back out to the surface
+  pr.p.addScaledVector(pr.v, -0.28 / l);
+  stuck.push({ m: pr.m, x, y, z, t, life: STICK_S }); if (stuck.length > STICK_N) scene.remove(stuck.shift().m);
+  burst(pr.p.x, pr.p.y, pr.p.z, '#e9dcc4', 4, 1.5, 0.3); sfx('stick', pr.p);
+}
+function stepStuck(dt) { for (let i = stuck.length - 1; i >= 0; i--) { const a = stuck[i]; if ((a.life -= dt) <= 0 || get(a.x, a.y, a.z) !== a.t) { scene.remove(a.m); stuck.splice(i, 1); } } }
+function clearProjs() { for (const a of [...projs, ...stuck]) scene.remove(a.m); projs.length = stuck.length = parts.length = 0; }
 function stepProjs(dt) {
+  stepStuck(dt);
   for (let i = projs.length - 1; i >= 0; i--) {
     const pr = projs[i]; pr.life += dt;
     let done = false;
@@ -1220,6 +1350,26 @@ function stepProjs(dt) {
         if (pr.own) explode(pr.p.x, pr.p.y, pr.p.z, pr.by, pr.team);
         done = true;
       }
+    } else if (pr.kind === 'arrow') {
+      // a few small steps a frame so a fast arrow can't skip through someone
+      pr.v.y -= ARROW_G * dt;
+      for (let s = 0; s < 3 && !done; s++) {
+        pr.p.addScaledVector(pr.v, dt / 3);
+        for (const e of ents.values()) {
+          if (!e.alive || e.out || e.team === pr.team || e.id === pr.by) continue;
+          if (Math.abs(e.pos.x - pr.p.x) > 0.45 || Math.abs(e.pos.z - pr.p.z) > 0.45 || pr.p.y < e.pos.y - 0.1 || pr.p.y > e.pos.y + 1.9) continue;
+          if (pr.own) {
+            const l = Math.hypot(pr.v.x, pr.v.z) || 1, full = pr.k > 0.95;
+            routeHit(e, (ARROW_D[0] + (ARROW_D[1] - ARROW_D[0]) * pr.k), pr.v.x / l * 3.2, pr.v.z / l * 3.2, 3.2, pr.by, 'arrow', full);
+          }
+          done = true; break;
+        }
+        if (!done && get(Math.floor(pr.p.x), Math.floor(pr.p.y), Math.floor(pr.p.z)) !== 0) { done = true; stickArrow(pr, dt); }
+      }
+      if (pr.life > 4 || pr.p.y < -8) done = true;
+      pr.m.position.copy(pr.p); _v3.copy(pr.p).add(pr.v); pr.m.lookAt(_v3);
+      if (done) { if (!pr.stuck) scene.remove(pr.m); projs.splice(i, 1); }
+      continue;
     } else {
       pr.p.addScaledVector(pr.v, dt); pr.m.rotation.y += dt * 8;
       const cx = Math.floor(pr.p.x), cz = Math.floor(pr.p.z);
@@ -1231,6 +1381,11 @@ function stepProjs(dt) {
     if (done) { scene.remove(pr.m); projs.splice(i, 1); }
   }
 }
+function shootArrow(e, charge, dir) {
+  if (!e.inv.bow || e.inv.arrow <= 0) return;
+  e.inv.arrow--; swing(e);
+  throwProj(e, 'arrow', false, null, charge, dir);
+}
 function explode(x, y, z, by, team, fromNet) {
   burst(x, y, z, '#ff8a3d', 26, 7); burst(x, y, z, '#ffe3a3', 14, 4); burst(x, y, z, '#5a5578', 10, 3);
   sfx('boom', { x, y, z });
@@ -1241,7 +1396,7 @@ function explode(x, y, z, by, team, fromNet) {
   for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (let dz = -2; dz <= 2; dz++) {
     if (dx * dx + dy * dy + dz * dz > 5) continue;
     const bx = Math.floor(x) + dx, byy = Math.floor(y) + dy, bz = Math.floor(z) + dz, t = get(bx, byy, bz);
-    if ((isFelt(t) || t === B.PLANK) && breakable(bx, byy, bz)) setBlock(bx, byy, bz, 0);
+    if ((isFelt(t) || t === B.PLANK) && breakable(bx, byy, bz)) { debris(t, bx, byy, bz, 5); setBlock(bx, byy, bz, 0); }
   }
   for (const e of ents.values()) {
     if (!e.alive || e.out) continue;
@@ -1265,7 +1420,21 @@ function burst(x, y, z, col, n, sp, life) {
   _c.set(col);
   for (let i = 0; i < n; i++) {
     if (parts.length >= PMAX) parts.shift();
-    parts.push({ x, y, z, vx: rnd(-1, 1) * sp, vy: rnd(0.2, 1.2) * sp, vz: rnd(-1, 1) * sp, t: 0, life: (life || 0.7) * rnd(0.6, 1.2), r: _c.r, g: _c.g, b: _c.b, s: rnd(0.6, 1.3) });
+    parts.push({ x, y, z, vx: rnd(-1, 1) * sp, vy: rnd(0.2, 1.2) * sp, vz: rnd(-1, 1) * sp, t: 0, life: (life || 0.7) * rnd(0.6, 1.2), r: _c.r, g: _c.g, b: _c.b, s: rnd(0.6, 1.3), chunk: false });
+  }
+}
+// little cubes of a block flying off it: n of them from the whole block (a break) or from the face you hit (digging,
+// with face = the direction you look); they fall, land on whatever is under them and fade
+function debris(t, x, y, z, n, face) {
+  const L = BPIX[t]; if (!L) return;
+  if (!S.gfx) n = Math.ceil(n / 2);
+  for (let i = 0; i < n; i++) {
+    if (parts.length >= PMAX) parts.shift();
+    const c = L[(Math.random() * L.length) | 0];
+    let px, py, pz, vx, vy, vz;
+    if (face) { px = x + 0.5 - face.x * 0.52 + rnd(-0.35, 0.35) * (1 - Math.abs(face.x)); py = y + 0.5 - face.y * 0.52 + rnd(-0.35, 0.35) * (1 - Math.abs(face.y)); pz = z + 0.5 - face.z * 0.52 + rnd(-0.35, 0.35) * (1 - Math.abs(face.z)); vx = -face.x * rnd(0.3, 0.9) + rnd(-0.6, 0.6); vy = rnd(0.8, 2); vz = -face.z * rnd(0.3, 0.9) + rnd(-0.6, 0.6); }
+    else { px = x + rnd(0.15, 0.85); py = y + rnd(0.15, 0.85); pz = z + rnd(0.15, 0.85); vx = (px - x - 0.5) * rnd(2.5, 5); vy = rnd(1.2, 4.2); vz = (pz - z - 0.5) * rnd(2.5, 5); }
+    parts.push({ x: px, y: py, z: pz, vx, vy, vz, t: 0, life: rnd(0.55, 1.1), r: c[0], g: c[1], b: c[2], s: face ? rnd(0.35, 0.55) : rnd(0.7, 1.15), chunk: true });
   }
 }
 function stepParts(dt) {
@@ -1273,15 +1442,58 @@ function stepParts(dt) {
   for (let i = parts.length - 1; i >= 0; i--) {
     const p = parts[i]; p.t += dt;
     if (p.t >= p.life) { parts.splice(i, 1); continue; }
-    p.vy -= 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+    p.vy -= (p.chunk ? 18 : 14) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+    if (p.chunk && p.vy < 0 && get(Math.floor(p.x), Math.floor(p.y - 0.06), Math.floor(p.z))) { p.y = Math.floor(p.y - 0.06) + 1.06; p.vy = 0; p.vx *= 0.5; p.vz *= 0.5; }   // lands
   }
   for (const p of parts) {
-    const k = (1 - p.t / p.life) * p.s;
-    _s.set(k, k, k); _q.setFromAxisAngle(_v3.set(0.3, 1, 0.2).normalize(), p.t * 6);
+    // debris keeps its size and only shrinks away at the end; sparks shrink all the way and tumble
+    const k = (p.chunk ? Math.min(1, (p.life - p.t) / (p.life * 0.3)) : 1 - p.t / p.life) * p.s;
+    _s.set(k, k, k); if (p.chunk) _q.identity(); else _q.setFromAxisAngle(_v3.set(0.3, 1, 0.2).normalize(), p.t * 6);
     _m4.compose(_v1.set(p.x, p.y, p.z), _q, _s); pMesh.setMatrixAt(n, _m4);
     pMesh.instanceColor.setXYZ(n, p.r, p.g, p.b); n++;
   }
   pMesh.count = n; pMesh.instanceMatrix.needsUpdate = true; pMesh.instanceColor.needsUpdate = true;
+}
+
+// ------------------------------------------------------------------ forge drops (yours only)
+// What waits on a forge for you (pendingFor) is shown as that many items, up to DROP_SHOW: each new one pops up out of the
+// forge, falls, bounces once and lies on the pad, bobbing and turning slowly; when you walk on and genTick hands them to you,
+// they fly into you. Only a picture of the count, so nothing here is sent or decides anything.
+const DROP_G = 18, _dq = new THREE.Quaternion(), _de = new THREE.Euler();
+function updDrops(dt, now) {
+  const on = G.mode === 'play' && me, n = { cu: 0, ag: 0, mo: 0 };
+  for (const gv of genViews) {
+    const gn = gv.gn, floor = gn.y + 0.1, ds = gv.drops;
+    const want = on ? Math.min(DROP_SHOW[gn.kind], pendingFor(me, gn)) : 0;
+    let live = 0; for (const d of ds) if (!d.take) live++;
+    if (!on) ds.length = 0;
+    else if (want > live) {   // one more pops out every few hundredths of a second until they match
+      if ((gv.popT -= dt) <= 0) {
+        // each lands in its own spot: round the pad by the golden angle, at a spread of distances
+        gv.popT = 0.07; gv.k = (gv.k || 0) + 1; const a = gv.k * 2.39996 + rnd(-0.2, 0.2), sp = (0.12 + 0.34 * ((gv.k * 0.618) % 1)) / 0.62;
+        ds.push({ x: gn.x, y: gn.y + 0.75, z: gn.z, vx: Math.cos(a) * sp, vy: rnd(3.6, 4.6), vz: Math.sin(a) * sp, ry: rnd(0, 6.3), tilt: rnd(-1, 1), rest: false, take: false, t: 0, ph: rnd(0, 6.3) });
+        if (camera.position.distanceToSquared(_v1.set(gn.x, gn.y, gn.z)) < 64) sfx('drop');
+      }
+    } else if (want < live) {   // picked up: the extra ones fly to you
+      let k = live - want; for (const d of ds) if (!d.take && k > 0) { d.take = true; d.t = 0; k--; }
+    }
+    for (let i = ds.length - 1; i >= 0; i--) {
+      const d = ds[i]; d.t += dt;
+      if (d.take) {
+        const k = Math.min(1, dt * 16); d.x += (me.pos.x - d.x) * k; d.y += (me.pos.y + 0.9 - d.y) * k; d.z += (me.pos.z - d.z) * k;
+        if (d.t > 0.16) { ds.splice(i, 1); continue; }
+      } else if (!d.rest) {
+        d.vy -= DROP_G * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt; d.ry += dt * 7;
+        const r = Math.hypot(d.x - gn.x, d.z - gn.z); if (r > 0.48) { d.x = gn.x + (d.x - gn.x) / r * 0.48; d.z = gn.z + (d.z - gn.z) / r * 0.48; d.vx *= -0.3; d.vz *= -0.3; }   // stays inside the pad's ring
+        if (d.y <= floor && d.vy < 0) { d.y = floor; if (d.vy < -2.5) { d.vy *= -0.32; d.vx *= 0.45; d.vz *= 0.45; } else d.rest = true; }
+      } else d.ry += dt * 1.2;
+      const settle = d.rest ? Math.min(1, d.t * 2) : 0, y = d.rest ? floor + 0.035 + 0.035 * Math.sin(now * 2.6 + d.ph) * settle : d.y;
+      const s = d.take ? 1 - d.t / 0.2 : 1, m = dropMesh[gn.kind];
+      _de.set(d.rest ? 0 : d.tilt * 0.6, d.ry, d.rest ? 0 : d.tilt * 0.4); _dq.setFromEuler(_de);
+      _m4.compose(_v1.set(d.x, y, d.z), _dq, _s.set(s, s, s)); m.setMatrixAt(n[gn.kind]++, _m4);
+    }
+  }
+  for (const k in n) { const m = dropMesh[k]; if (!m) continue; if (m.count || n[k]) m.instanceMatrix.needsUpdate = true; m.count = n[k]; }
 }
 
 // ------------------------------------------------------------------ sound (Web Audio, synthesised)
@@ -1305,7 +1517,7 @@ function noise(d, v, freq, q, delay) {
   s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + d + 0.02);
 }
 function sfx(k, at) {
-  if (!AC || !S.snd || G.mode !== 'play') return;
+  if (!AC || !S.snd || (G.mode !== 'play' && G.mode !== 'over')) return;
   let vol = 1;
   if (at && me) { const d = Math.hypot(at.x - camera.position.x, at.z - camera.position.z); vol = clamp(1.2 - d / 28, 0, 1); if (vol <= 0.02) return; }
   switch (k) {
@@ -1316,6 +1528,7 @@ function sfx(k, at) {
     case 'break': noise(0.16, 0.35 * vol, 600, 0.6); tone(200, 0.1, 'triangle', 0.18 * vol, 0.5); break;
     case 'dig': noise(0.05, 0.12 * vol, 1000, 1.5); break;
     case 'coin': tone(1180, 0.08, 'sine', 0.16); tone(1580, 0.12, 'sine', 0.12, 0, 0.05); break;
+    case 'drop': tone(2100 + Math.random() * 300, 0.04, 'sine', 0.035); break;
     case 'buy': tone(660, 0.08, 'triangle', 0.2); tone(990, 0.14, 'triangle', 0.2, 0, 0.07); break;
     case 'nope': tone(180, 0.14, 'square', 0.08); break;
     case 'throw': noise(0.14, 0.18 * vol, 1600, 0.6); break;
@@ -1328,7 +1541,18 @@ function sfx(k, at) {
     case 'tick': tone(880, 0.08, 'sine', 0.15); break;
     case 'go': tone(660, 0.1, 'triangle', 0.2); tone(1320, 0.25, 'triangle', 0.2, 0, 0.1); break;
     case 'win': [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.3, 'triangle', 0.2, 0, i * 0.12)); break;
-    case 'eat': tone(300, 0.08, 'sine', 0.2); tone(420, 0.12, 'sine', 0.2, 0, 0.08); break;
+    case 'lose': [440, 392, 330, 262].forEach((f, i) => tone(f, 0.34, 'triangle', 0.16, 0, i * 0.16)); break;
+    case 'eat': for (let i = 0; i < 3; i++) noise(0.07, 0.3, 1500 - i * 200, 1.4, i * 0.13); tone(420, 0.12, 'sine', 0.18, 0, 0.42); break;
+    case 'stepSoft': noise(0.07, 0.1 * vol, 420 + Math.random() * 120, 0.8); break;
+    case 'stepWood': noise(0.05, 0.12 * vol, 650, 1.6); tone(150 + Math.random() * 30, 0.05, 'triangle', 0.09 * vol, 0.7); break;
+    case 'stepHard': noise(0.045, 0.1 * vol, 1900 + Math.random() * 300, 1.6); break;
+    case 'stick': noise(0.04, 0.3 * vol, 1500, 1.5); tone(210, 0.09, 'triangle', 0.22 * vol, 0.8); break;
+    case 'wake': tone(392, 0.1, 'sine', 0.12 * vol); tone(587, 0.16, 'sine', 0.12 * vol, 0, 0.08); break;
+    case 'crit': tone(1250, 0.07, 'triangle', 0.18 * vol, 1.4); noise(0.08, 0.25 * vol, 3200, 1.2); break;
+    case 'bow': tone(240, 0.12, 'triangle', 0.22 * vol, 0.5); noise(0.1, 0.25 * vol, 2600, 0.8); break;
+    case 'ding': tone(1560, 0.12, 'sine', 0.2); tone(2080, 0.16, 'sine', 0.12, 0, 0.04); break;
+    case 'poof': noise(0.22, 0.4 * vol, 900, 0.4); tone(180, 0.18, 'sine', 0.2 * vol, 0.6); break;
+    case 'thud': noise(0.14, 0.4 * vol, 220, 0.7); tone(80, 0.12, 'sine', 0.3 * vol, 0.6); break;
   }
 }
 
@@ -1341,6 +1565,7 @@ function nearestFoe(e, r, around) {
   let best = null, bd = r; const c = around || e.pos;
   for (const o of ents.values()) {
     if (o.team === e.team || !o.alive || o.out || o.shield > gms()) continue;
+    if (e.ai && e.ai.ign === o.id && e.ai.ignUntil > matchSec()) continue;   // one it couldn't reach a moment ago
     const d = Math.hypot(o.pos.x - c.x, o.pos.z - c.z);
     if (d < bd && Math.abs(o.pos.y - e.pos.y) < 5) { bd = d; best = o; }
   }
@@ -1352,7 +1577,7 @@ function botBlock(e) { return e.inv.felt > 0 ? 'felt' : e.inv.plank > 0 ? 'plank
 function botBlocks(e) { return e.inv.felt + e.inv.plank + e.inv.brick; }
 function botPlace(e, x, y, z) {
   const it = botBlock(e); if (!it || !cellFree(x, y, z)) return false;
-  setBlock(x, y, z, it === 'felt' ? B.FELT + e.team : BLOCK_OF[it]); e.inv[it]--; e.held = it; e.sw++; e.swingT = 0.2;
+  setBlock(x, y, z, it === 'felt' ? B.FELT + e.team : BLOCK_OF[it]); e.inv[it]--; e.held = it; swing(e);
   sfx('place', e.pos); return true;
 }
 function botMine(e, x, y, z, dt) {
@@ -1360,14 +1585,16 @@ function botMine(e, x, y, z, dt) {
   if (!t) { ai.mineP = 0; return true; }
   e.yaw = Math.atan2(-(x + 0.5 - e.pos.x), -(z + 0.5 - e.pos.z));
   if (ai.mx !== x || ai.my !== y || ai.mz !== z) { ai.mx = x; ai.my = y; ai.mz = z; ai.mineP = 0; }
-  ai.mineP += dt; e.held = e.pickT ? 'pick' : 'blade';
-  if ((ai.digT = (ai.digT || 0) - dt) <= 0) { ai.digT = 0.28; e.sw++; e.swingT = 0.2; burst(x + 0.5, y + 0.5, z + 0.5, '#fff6ea', 2, 1.5, 0.3); }
-  if (ai.mineP >= (HARD[t] || 1) / PICK_MULT[e.pickT]) { ai.mineP = 0; doBreak(e, x, y, z); return true; }
+  ai.mineP += dt; e.held = bestTool(e, t);
+  if ((ai.digT = (ai.digT || 0) - dt) <= 0) { ai.digT = 0.22; swing(e); debris(get(x, y, z), x, y, z, 2); }
+  if (ai.mineP >= breakTime(e, t, e.held)) { ai.mineP = 0; doBreak(e, x, y, z); return true; }
   return false;
 }
 function botShop(e) {
   const want = [
-    () => e.blade < 1 && 'blade', () => e.inv.felt < 24 && 'felt', () => e.armor < 1 && 'armor', () => e.blade < 2 && 'blade', () => e.pickT < 1 && 'pick',
+    () => e.blade < 1 && 'blade', () => e.inv.felt < 24 && 'felt', () => e.armor < 1 && 'armor', () => e.blade < 2 && 'blade',
+    () => BOTD[G.R.diff].bow && !e.inv.bow && 'bow', () => e.inv.bow && e.inv.arrow < 8 && 'arrow', () => e.pickT < 1 && 'pick', () => e.shears < 1 && 'shears',
+    () => G.R.diff === 2 && !e.inv.pillow && e.armor >= 1 && 'pillow',
     () => e.armor < 2 && 'armor', () => e.inv.felt < 48 && 'felt', () => e.inv.bun < 2 && 'bun', () => e.blade < 3 && 'blade', () => e.armor < 3 && 'armor',
     () => G.R.diff > 0 && e.inv.ember < 1 && e.cur.cu > 60 && 'ember', () => !G.up[e.team].s && 'up_s', () => !G.up[e.team].f && 'up_f'
   ];
@@ -1384,6 +1611,16 @@ function planPath(e, tgt) {
   const bc = bedCentre(tgt); pts.push({ x: bc.x - Bt.ox * 2.2, z: bc.z - Bt.oz * 2.2, bed: tgt });
   return pts;
 }
+function huntTarget(e) {
+  let best = null, bd = 1e9;
+  for (const o of ents.values()) {
+    if (o.team === e.team || !o.alive || o.out) continue;
+    if (e.ai.ign === o.id && e.ai.ignUntil > matchSec()) continue;
+    const d = Math.hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z) + Math.abs(o.pos.y - e.pos.y) * 3;
+    if (d < bd) { bd = d; best = o; }
+  }
+  return best;
+}
 function pickRaidTarget(e) {
   const alive = G.R.act.filter(t => t !== e.team && (G.beds[t] || [...ents.values()].some(o => o.team === t && !o.out)));
   if (!alive.length) return -1;
@@ -1393,6 +1630,36 @@ function pickRaidTarget(e) {
   pool.sort((a, b) => (Math.min((a - e.team + 4) % 4, (e.team - a + 4) % 4) - Math.min((b - e.team + 4) % 4, (e.team - b + 4) % 4)) + rnd(-0.8, 0.8));
   return pool[0];
 }
+// someone to shoot: in range, in sight, and not one we'd sooner walk up to and hit
+function bowFoe(e) {
+  const ai = e.ai, D = BOTD[G.R.diff];
+  let best = null, bd = 27;
+  eyeOf(e, _v1);
+  for (const o of ents.values()) {
+    if (o.team === e.team || !o.alive || o.out || o.shield > gms()) continue;
+    const d = Math.hypot(o.pos.x - e.pos.x, o.pos.z - e.pos.z), dy = o.pos.y - e.pos.y;
+    if (d < 6 || d > bd) continue;
+    // worth an arrow: they're on a bridge or ledge, above or below us, or too far to chase
+    const exposed = !groundUnder(Math.floor(o.pos.x), Math.floor(o.pos.y + 0.01), Math.floor(o.pos.z), 3) || Math.abs(dy) > 1.5 || d > D.chase || (ai.ign === o.id && ai.ignUntil > matchSec());
+    if (!exposed) continue;
+    _v2.set(o.pos.x - _v1.x, o.pos.y + 1.1 - _v1.y, o.pos.z - _v1.z); const l = _v2.length(); _v2.divideScalar(l);
+    if (rayBlock(_v1, _v2, l - 0.6)) continue;
+    bd = d; best = o;
+  }
+  return best;
+}
+// aim with a little lead and drop, then wobble by the difficulty's baim
+function botAim(e, o, out) {
+  const D = BOTD[G.R.diff];
+  eyeOf(e, _v1);
+  const d = Math.hypot(o.pos.x - _v1.x, o.pos.z - _v1.z), t = d / ARROW_V[1];
+  const vx = simLocal(o) ? o.vel.x : 0, vz = simLocal(o) ? o.vel.z : 0;
+  out.set(o.pos.x + vx * t - _v1.x, o.pos.y + 1.1 + 0.5 * ARROW_G * t * t - _v1.y, o.pos.z + vz * t - _v1.z).normalize();
+  const yaw = Math.atan2(-out.x, -out.z) + (Math.random() - 0.5) * 2 * D.baim, pitch = Math.asin(clamp(out.y, -1, 1)) + (Math.random() - 0.5) * 2 * D.baim;
+  out.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
+  return out;
+}
+const _aim = new THREE.Vector3();
 function steer(e, goal, dt, bridge) {
   const ai = e.ai, D = BOTD[G.R.diff];
   let dx = goal.x - e.pos.x, dz = goal.z - e.pos.z; const dist = Math.hypot(dx, dz);
@@ -1441,27 +1708,60 @@ function botThink(e, dt) {
     if (ai.foe && Math.hypot(ai.foe.pos.x - e.pos.x, ai.foe.pos.z - e.pos.z) > D.chase + 6) ai.foe = null;
   }
   const foe = ai.foe && ai.foe.alive && !ai.foe.out ? ai.foe : null;
+  // the bow: stop, draw and loose at someone we can't (or won't) reach
+  ai.bowCd = (ai.bowCd || 0) - dt;
+  if (e.inv.bow && e.inv.arrow > 0 && ai.state !== 'cover' && e.onGround) {
+    if (!ai.shoot && ai.bowCd <= 0 && (!foe || Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) > 6)) { const b = bowFoe(e); if (b) { ai.shoot = b; e.drawT = 0; } else ai.bowCd = 0.6; }
+    if (ai.shoot) {
+      const o = ai.shoot;
+      if (!o.alive || o.out || (foe && Math.hypot(foe.pos.x - e.pos.x, foe.pos.z - e.pos.z) < 4)) { ai.shoot = null; e.drawT = 0; e.pitch = 0; }
+      else {
+        e.held = 'bow'; e.drawT += dt;
+        botAim(e, o, _aim); e.yaw = lerpAng(e.yaw, Math.atan2(-_aim.x, -_aim.z), Math.min(1, dt * 12)); e.pitch = Math.asin(clamp(_aim.y, -1, 1));
+        if (e.drawT >= BOW_FULL) { shootArrow(e, 1, botAim(e, o, _aim)); e.drawT = 0; ai.shoot = null; ai.bowCd = D.volley * rnd(0.8, 1.3); e.pitch = 0; }
+        return { mx: 0, mz: 0, jump: false };
+      }
+    }
+  } else { ai.shoot = null; e.drawT = 0; }
   if (e.hp < 9 && e.inv.bun > 0 && (ai.eatT = (ai.eatT || 0) - dt) <= 0) { ai.eatT = 2; e.inv.bun--; e.hp = Math.min(HP_MAX, e.hp + 8); burst(e.pos.x, e.pos.y + 1.2, e.pos.z, '#e9b15f', 6, 2); }
   if (foe) {
     const dx = foe.pos.x - e.pos.x, dz = foe.pos.z - e.pos.z, d = Math.hypot(dx, dz);
     const want = Math.atan2(-dx, -dz) + (Math.random() - 0.5) * D.aim;
-    e.held = 'blade';
-    if (d < 2.8 && Math.abs(foe.pos.y - e.pos.y) < 2.2) {
+    const l = d || 1, fx = dx / l, fz = dz / l;
+    // a drop behind them? the pillow sends them over it
+    const edge = !groundUnder(Math.floor(foe.pos.x + fx * 2.5), Math.floor(foe.pos.y + 0.01), Math.floor(foe.pos.z + fz * 2.5), 4);
+    e.held = e.inv.pillow && edge ? 'pillow' : 'blade';
+    if (d < 3.4 && Math.abs(foe.pos.y - e.pos.y) < 2.2) {
       e.yaw = lerpAng(e.yaw, want, Math.min(1, dt * 14));
-      if (Math.abs(wrapA(e.yaw - want)) < 0.5) tryAttack(e, foe);
-      ai.strafeT = (ai.strafeT || 0) - dt; if (ai.strafeT <= 0) { ai.strafeT = rnd(0.4, 1.1); ai.strafe = Math.random() < 0.5 ? -1 : 1; }
-      const l = d || 1, fx = dx / l, fz = dz / l;
-      const keep = d < 1.6 ? -0.3 : 0.6;
-      let mx = fx * keep + -fz * ai.strafe * 0.5, mz = fz * keep + fx * ai.strafe * 0.5;
+      ai.wtap = (ai.wtap || 0) - dt;
+      // jump for a critical hit and swing on the way down
+      let jump = false;
+      if (e.onGround && d < 3.2 && Math.random() < dt * 2.2 * D.crit) jump = true;
+      const falling = !e.onGround && e.vel.y < -1, rising = !e.onGround && !falling;
+      if (d < 2.9 && Math.abs(wrapA(e.yaw - want)) < 0.5 && !(rising && D.crit > 0.4 && d > 1.4) && gms() >= (foe.iframeT || 0) - 40 - 160 * (2 - G.R.diff) * Math.random()) {
+        const r = tryAttack(e, foe);
+        if (r === 'sprint' && Math.random() < D.wtap) ai.wtap = 0.14;   // W-tap: ease off a moment so the next hit knocks hard too
+      }
+      if (ai.wtap > 0) { if (ai.wtap < 0.03) e.wtapT = 0; return { mx: -fx * 0.2, mz: -fz * 0.2, jump: false, run: false }; }
+      ai.strafeT = (ai.strafeT || 0) - dt; if (ai.strafeT <= 0) { ai.strafeT = rnd(0.35, 0.9); ai.strafe = Math.random() < 0.5 ? -1 : 1; }
+      const keep = d < 1.3 ? -0.2 : d < 2.2 ? 0.5 : 1;
+      let mx = fx * keep + -fz * ai.strafe * 0.55, mz = fz * keep + fx * ai.strafe * 0.55;
       // never strafe off an edge
       if (!groundUnder(Math.floor(e.pos.x + mx), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z + mz), 4)) { mx = fx * 0.3; mz = fz * 0.3; }
-      return { mx, mz, jump: Math.random() < dt * 0.6 };
+      return { mx, mz, jump, run: keep > 0.4 && e.onGround };
     }
-    const r = steer(e, foe.pos, dt, true);
+    const s0 = ai.stuck || 0, r = steer(e, foe.pos, dt, true);
+    // across a gap with nothing to bridge it: give up on this one for a while instead of staring at it forever
+    ai.chaseStuck = (ai.stuck || 0) > s0 ? (ai.chaseStuck || 0) + dt : Math.max(0, (ai.chaseStuck || 0) - dt);
+    if (ai.chaseStuck > 2) { ai.ign = foe.id; ai.ignUntil = ms + 10; ai.foe = null; ai.chaseStuck = 0; ai.stuck = 0; if (ai.state === 'hunt' || botBlocks(e) <= 0) ai.state = 'home'; }
+    r.run = d > 2 && e.onGround && groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z), 3);
+    // closing in: a sprint jump so we come down on them for a critical hit (only with ground to land on)
+    if (r.run && d > 2.4 && d < 5 && Math.abs(foe.pos.y - e.pos.y) < 1 && Math.random() < dt * 4 * D.crit &&
+        groundUnder(Math.floor(e.pos.x + fx * 2.5), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z + fz * 2.5), 3)) r.jump = true;
     return r;
   }
   // remember the way back across the bridges
-  if (e.onGround && (ai.state === 'rush' || ai.state === 'raid')) {
+  if (e.onGround && (ai.state === 'rush' || ai.state === 'raid' || ai.state === 'hunt')) {
     ai.trail = ai.trail || [];
     const lt = ai.trail[ai.trail.length - 1];
     const cx = Math.floor(e.pos.x) + 0.5, cz = Math.floor(e.pos.z) + 0.5;
@@ -1497,7 +1797,7 @@ function botThink(e, dt) {
         botShop(e);
         const covered = bedCovered(e.team);
         if (G.beds[e.team] && !covered && botBlocks(e) >= 8 && (ai.role === 'guard' || ms < 120)) ai.state = 'cover';
-        else if (ai.role === 'guard') ai.state = 'guard';
+        else if (ai.role === 'guard' && G.beds[e.team]) ai.state = 'guard';
         else if (ms > D.rushAt * ai.lazy && botBlocks(e) >= 20) { ai.state = 'rush'; ai.path = null; }
         else ai.state = 'gather';
         ai.until = ms + rnd(14, 26);
@@ -1517,13 +1817,19 @@ function botThink(e, dt) {
       const bc = bedCentre(e.team); return goTo({ x: bc.x - T.ox * 2.5 + Math.sin(ms * 0.3) * 1.5, z: bc.z - T.oz * 2.5 + Math.cos(ms * 0.3) * 1.5 }, false);
     }
     case 'rush': {
-      if (!ai.path) { ai.tgt = pickRaidTarget(e); if (ai.tgt < 0) { ai.state = 'guard'; break; } ai.path = planPath(e, ai.tgt); ai.wp = 0; ai.stuck = 0; }
+      if (!ai.path) { ai.tgt = pickRaidTarget(e); if (ai.tgt < 0) { ai.state = 'guard'; break; } if (!G.beds[ai.tgt]) { ai.state = 'hunt'; ai.stuck = 0; break; } ai.path = planPath(e, ai.tgt); ai.wp = 0; ai.stuck = 0; }
       if (botBlocks(e) <= 0 && !groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01), Math.floor(e.pos.z), 2)) { /* on a bridge with nothing left: carry on */ }
       if ((ai.stuck || 0) > 4) { ai.stuck = 0; ai.state = 'home'; ai.path = null; break; }
       const wp = ai.path[ai.wp];
       if (!wp) { ai.state = 'raid'; break; }
       if (Math.hypot(wp.x - e.pos.x, wp.z - e.pos.z) < (wp.island ? 2.5 : 1.2)) { ai.wp++; break; }
       return goTo(wp, true);
+    }
+    case 'hunt': { // no beds left to break: go after the nearest sleeper still in, wherever they are
+      const f = huntTarget(e);
+      if (!f) { ai.state = 'guard'; ai.until = ms + 6; break; }
+      if ((ai.stuck || 0) > 4) { ai.stuck = 0; ai.state = 'home'; break; }
+      return goTo(f.pos, true);
     }
     case 'raid': {
       const t = ai.tgt;
@@ -1574,9 +1880,7 @@ function doBreak(e, x, y, z) {
     return true;
   }
   if (!breakable(x, y, z)) return false;
-  const c = BCOL[t] ? BCOL[t].top : [1, 1, 1];
-  _c.setRGB(c[0], c[1], c[2]);
-  burst(x + 0.5, y + 0.5, z + 0.5, '#' + _c.getHexString(), 10, 2.5);
+  debris(t, x, y, z, 26);
   setBlock(x, y, z, 0); sfx('break', { x, y, z });
   return true;
 }
@@ -1584,11 +1888,11 @@ function doBreak(e, x, y, z) {
 // ------------------------------------------------------------------ rounds
 function clearEnts() { for (const e of ents.values()) e.dispose(); ents.clear(); me = null; }
 function startRound(R) {
-  G.R = R; G.mode = 'play'; G.beds = [0, 0, 0, 0]; G.up = [{}, {}, {}, {}]; G.bellRung = false; G.overShown = false; G.startShown = false; G.paused = false;
+  G.R = R; G.mode = 'play'; G.beds = [0, 0, 0, 0]; G.up = [{}, {}, {}, {}]; G.bellRung = false; G.sunWarned = false; G.overShown = false; G.startShown = false; G.paused = false;
   R.act.forEach(t => { G.beds[t] = 1; });
   buildWorld(); buildDecor(); placeBeds(); rebuildDirty(true);
   TEAMS.forEach((_, t) => { bedMeshes[t].visible = !!G.beds[t]; });
-  projs.forEach(p => scene.remove(p.m)); projs.length = 0; parts.length = 0;
+  clearProjs();
   clearEnts();
   const mine = myId();
   for (const [id, t] of Object.entries(R.as)) {
@@ -1639,6 +1943,12 @@ function hostTick() {
     bellFx();
   }
   if (ms < 2) return;
+  if (ms >= SUN_S) {
+    const w = sunriseWinner();
+    if (G.solo) endRound(w, null, 'sun');
+    else Net.setRound(Object.assign({}, G.R, { ph: 'over', w, why: 'sun', sc: scoreList() }));
+    return;
+  }
   const alive = G.R.act.filter(teamAlive);
   const myOut = G.solo && me && !teamAlive(me.team);
   if (alive.length <= 1 || myOut) {
@@ -1647,20 +1957,34 @@ function hostTick() {
     else Net.setRound(Object.assign({}, G.R, { ph: 'over', w, sc: scoreList() }));
   }
 }
-function bellFx() { banner('The morning bell rings', 'Every bed is gone. Last team standing wins.'); sfx('bell'); }
+// sunrise: the team with the most sleepers still in wins; ties go to knockouts, then to nobody
+function sunriseWinner() {
+  const rank = G.R.act.filter(teamAlive).map(t => {
+    const mem = [...ents.values()].filter(e => e.team === t);
+    return { t, up: mem.filter(e => !e.out).length, ko: mem.reduce((n, e) => n + e.kills + e.finals * 2 + e.bedsBroken * 3, 0) };
+  }).sort((a, b) => b.up - a.up || b.ko - a.ko);
+  if (!rank.length) return -1;
+  if (rank[1] && rank[1].up === rank[0].up && rank[1].ko === rank[0].ko) return -1;
+  return rank[0].t;
+}
+function bellFx() { banner('The morning bell rings', 'Every bed is gone. Sunrise at 12:00: most sleepers left wins.'); sfx('bell'); }
 function scoreList() { return [...ents.values()].map(e => [e.name, e.team, e.kills, e.finals, e.bedsBroken]); }
-function endRound(w, sc) {
+function endRound(w, sc, why) {
   if (G.overShown) return; G.overShown = true;
   G.mode = 'over'; releasePointer();
   const won = me && w === me.team;
-  if (won) { stat('add', 'wins'); sfx('win'); }
+  if (won) { stat('add', 'wins'); sfx('win'); } else if (me) sfx('lose');
   $('oTitle').textContent = won ? 'Your team wins!' : w >= 0 ? TEAMS[w].name + ' wins' : me ? 'Knocked out' : 'Match over';
-  $('oSub').textContent = won ? 'Last bed standing. Sweet dreams.' : w >= 0 ? (me ? 'Your team was knocked out. Next time, cover that bed.' : '') : 'No team was left standing.';
+  const sun = why === 'sun';
+  $('oSub').textContent = sun
+    ? (won ? 'Most sleepers standing at sunrise.' : w >= 0 ? (me ? 'Sunrise came and ' + TEAMS[w].name + ' had more sleepers left.' : 'Most sleepers standing at sunrise.') : 'Sunrise, and nobody came out ahead. A draw.')
+    : won ? 'Last bed standing. Sweet dreams.' : w === -2 || (w >= 0 && me) ? 'Your team was knocked out. Next time, cover that bed.' : w >= 0 ? '' : 'No team was left standing.';
+  if (sun && w < 0) $('oTitle').textContent = 'Draw at sunrise';
   const rows = (sc || scoreList()).slice().sort((a, b) => (b[1] === w) - (a[1] === w) || b[2] + b[3] * 2 + b[4] * 3 - (a[2] + a[3] * 2 + a[4] * 3));
   $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2]} KO · ${r[3]} final · ${r[4]} bed${r[4] === 1 ? '' : 's'}</em></div>`).join('');
   $('bAgain').textContent = G.solo ? 'Play again' : G.host ? 'Back to lobby' : 'Back to lobby';
   $('hud').hidden = true;
-  setTimeout(() => showScreen('sOver'), 900);
+  setTimeout(() => { $('dead').hidden = true; $('banner').hidden = true; showScreen('sOver'); }, 900);
 }
 
 // ------------------------------------------------------------------ online rooms (Firebase compat API; the relay when configured)
@@ -1758,9 +2082,9 @@ function netBlock(x, y, z, t) {
 function onEv(v) {
   if (G.mode !== 'play') return;
   switch (v.k) {
-    case 'h': { const e = ents.get(v.to); if (e && simLocal(e)) applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -20, 20), clamp(+v.kz || 0, -20, 20), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); else if (e) hitFx(e); break; }
+    case 'h': { const e = ents.get(v.to); if (e && simLocal(e)) { applyHit(e, clamp(+v.d || 0, 0, 12), clamp(+v.kx || 0, -30, 30), clamp(+v.kz || 0, -30, 30), clamp(+v.ky || 0, 0, 12), String(v.by || ''), v.how); if (v.cr) hitFx(e, true); } else if (e) hitFx(e, !!v.cr); break; }
     case 'k': onKill({ v: String(v.v), by: String(v.by || ''), fin: v.fin ? 1 : 0, how: String(v.how || ''), cu: clamp(v.cu | 0, 0, 999), ag: clamp(v.ag | 0, 0, 999), mo: clamp(v.mo | 0, 0, 99) }); break;
-    case 'p': throwProj(null, v.kind === 'seed' ? 'seed' : 'ember', true, v); break;
+    case 'p': throwProj(null, v.kind === 'seed' ? 'seed' : v.kind === 'arrow' ? 'arrow' : 'ember', true, v); break;
     case 'x': explode(+v.x, +v.y, +v.z, '', -1, true); break;
     case 'bell': if (!G.bellRung) { G.bellRung = true; bellFx(); } break;
   }
@@ -1776,7 +2100,7 @@ function onNode(uid, v) {
     try { const arr = JSON.parse(v.bt); arr.forEach(a => applyEntState(ents.get(String(a[0])), a.slice(1), o.ts)); } catch (e) {}
   }
   const e = ents.get(uid);
-  if (e && e.kind === 'remote' && v.rid === G.R.id) applyEntState(e, [v.x, v.y, v.z, v.h, v.p, v.hp, v.a, v.o, v.it, v.bl, v.ar, v.sw, v.kl, v.fk, v.bd], o.ts);
+  if (e && e.kind === 'remote' && v.rid === G.R.id) applyEntState(e, [v.x, v.y, v.z, v.h, v.p, v.hp, v.a, v.o, v.it, v.bl, v.ar, v.sw, v.kl, v.fk, v.bd, v.sn], o.ts);
 }
 function applyEntState(e, a, ts) {
   if (!e || simLocal(e)) return;
@@ -1787,9 +2111,10 @@ function applyEntState(e, a, ts) {
     const wasAlive = e.alive;
     e.pitch = +a[4] || 0; e.hp = clamp(+a[5] || 0, 0, HP_MAX); e.alive = !!a[6]; e.out = !!a[7];
     e.held = ITEMS[a[8] | 0] || 'blade'; e.blade = clamp(a[9] | 0, 0, 3); e.armor = clamp(a[10] | 0, 0, 3);
-    if ((a[11] | 0) !== e.lastSw) { e.lastSw = a[11] | 0; e.swingT = 0.25; }
+    if ((a[11] | 0) !== e.lastSw) { e.lastSw = a[11] | 0; swingAnim(e); }
     if (a[12] != null) { e.kills = a[12] | 0; e.finals = a[13] | 0; e.bedsBroken = a[14] | 0; }
-    if (!wasAlive && e.alive) e.snaps.length = 0;   // respawned: don't glide from the death spot
+    e.sneak = !!(a[15] & 1); if (!(a[15] & 2)) e.drawT = 0; else if (!e.drawT) e.drawT = 0.01;   // 1 sneaking, 2 drawing a bow (drawEnt counts the draw up)
+    if (!wasAlive && e.alive) { e.snaps.length = 0; wakeFx(e, x, y, z); }   // respawned: don't glide from the death spot
     if (e.lag.note(ts, Net.now())) { e.snaps.push({ t: ts, x, y, z, h }); if (e.snaps.length > 30) e.snaps.shift(); }
   }
 }
@@ -1813,7 +2138,7 @@ function onRound(v) {
       startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as: v.as, bots: Array.isArray(v.bots) ? v.bots : [], act: v.act.map(Number) });
     }
   } else if (v.ph === 'over') {
-    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(v.w | 0 === v.w ? v.w : -1, Array.isArray(v.sc) ? v.sc : null);
+    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(v.w | 0 === v.w ? v.w : -1, Array.isArray(v.sc) ? v.sc : null, v.why);
   }
 }
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -1846,8 +2171,37 @@ function renderLobby() {
 }
 
 // ------------------------------------------------------------------ input
-const keys = {}; let hitHeld = false, placeHeld = false, placeCd = 0, lookDX = 0, lookDY = 0, locked = false;
+// Keys can be changed in the Controls panel (../keybinds.js); saved in this browser as keybinds:bunkfall.
+// The defaults are the keys the game always had, plus Shift to sneak and R (or a double tap forward) to sprint.
+const KBD = Keybinds.create({
+  game: 'bunkfall',
+  actions: [
+    { id: 'forward', label: 'Move forward', note: 'Double-tap to sprint', group: 'Move', keys: ['KeyW', 'ArrowUp'] },
+    { id: 'back', label: 'Move back', group: 'Move', keys: ['KeyS', 'ArrowDown'] },
+    { id: 'left', label: 'Move left', group: 'Move', keys: ['KeyA', 'ArrowLeft'] },
+    { id: 'right', label: 'Move right', group: 'Move', keys: ['KeyD', 'ArrowRight'] },
+    { id: 'jump', label: 'Jump', note: 'Hold to keep jumping', group: 'Move', keys: ['Space'] },
+    { id: 'sneak', label: 'Sneak', note: 'Hold: slow, and you can\'t walk off edges', group: 'Move', keys: ['ShiftLeft'] },
+    { id: 'sprint', label: 'Sprint', note: 'Hold or tap while moving forward', group: 'Move', keys: ['KeyR'] },
+    { id: 'hit', label: 'Hit, break blocks', group: 'Mouse', text: 'Left click' },
+    { id: 'place', label: 'Place blocks, use item', group: 'Mouse', text: 'Right click' },
+    { id: 'shop', label: 'Open the stall', note: 'At your team\'s stall', group: 'Items', keys: ['KeyE', 'KeyB'] },
+    { id: 'next', label: 'Next item', note: 'Or the mouse wheel', group: 'Items', keys: ['KeyQ'] },
+    { id: 'hot1', label: 'Hotbar slot 1', group: 'Items', keys: ['Digit1'] }, { id: 'hot2', label: 'Hotbar slot 2', group: 'Items', keys: ['Digit2'] },
+    { id: 'hot3', label: 'Hotbar slot 3', group: 'Items', keys: ['Digit3'] }, { id: 'hot4', label: 'Hotbar slot 4', group: 'Items', keys: ['Digit4'] },
+    { id: 'hot5', label: 'Hotbar slot 5', group: 'Items', keys: ['Digit5'] }, { id: 'hot6', label: 'Hotbar slot 6', group: 'Items', keys: ['Digit6'] },
+    { id: 'hot7', label: 'Hotbar slot 7', group: 'Items', keys: ['Digit7'] }, { id: 'hot8', label: 'Hotbar slot 8', group: 'Items', keys: ['Digit8'] },
+    { id: 'hot9', label: 'Hotbar slot 9', group: 'Items', keys: ['Digit9'] },
+    { id: 'scores', label: 'Scores', note: 'Hold', group: 'Other', keys: ['Tab'] },
+    { id: 'camera', label: 'Switch camera', group: 'Other', keys: ['KeyV'] },
+    { id: 'pause', label: 'Pause', group: 'Other', keys: ['Escape'], fixed: true }
+  ],
+  classes: { button: 'btn', primary: 'btn pri' }
+});
+const held = id => KBD.held(id, keys);
+const keys = {}; let hitHeld = false, clickQ = 0, holdT = 0, placeHeld = false, placeCd = 0, lookDX = 0, lookDY = 0, locked = false;
 const stick = { x: 0, y: 0, id: null };
+let sneakToggle = false, fwdTapT = -1, fwdWasDown = false, sprintLatch = false, fwdUpT = -1, wasSprint = false;
 function lockPointer() { if (IS_TOUCH || G.mode !== 'play') return; try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
 function releasePointer() { try { if (document.pointerLockElement) document.exitPointerLock(); } catch (e) {} }
 const canvas = $('view');
@@ -1859,7 +2213,7 @@ canvas.addEventListener('mousedown', ev => {
   audio();
   if (G.mode !== 'play' || IS_TOUCH) return;
   if (!locked) { lockPointer(); return; }
-  if (ev.button === 0) hitHeld = true;
+  if (ev.button === 0) { hitHeld = true; clickSwing(); }
   if (ev.button === 2) { placeHeld = true; placeCd = 0; }
 });
 addEventListener('mouseup', ev => { if (ev.button === 0) hitHeld = false; if (ev.button === 2) placeHeld = false; });
@@ -1868,18 +2222,24 @@ addEventListener('mousemove', ev => { if (locked) { lookDX += ev.movementX; look
 addEventListener('wheel', ev => { if (G.mode === 'play' && locked && me) cycleItem(ev.deltaY > 0 ? 1 : -1); }, { passive: true });
 addEventListener('keydown', ev => {
   if (ev.target && ev.target.tagName === 'INPUT') return;
+  if (KBD.busy()) return;
   audio();
   if (G.mode !== 'play') return;
-  if (ev.code === 'Tab') { ev.preventDefault(); showBoard(true); return; }
-  keys[ev.code] = true;
-  if (ev.code === 'KeyE' || ev.code === 'KeyB') { if (!$('shop').hidden) closeShop(); else openShop(); }
-  if (ev.code === 'KeyV') G.third = !G.third;
-  if (ev.code === 'Escape' && !$('shop').hidden) closeShop();
-  if (/^Digit[1-9]$/.test(ev.code) && me) { const n = +ev.code.slice(5) - 1; const vis = visibleItems(); if (vis[n]) { me.held = vis[n]; buildHotbar(); } }
-  if (ev.code === 'KeyQ' && me) cycleItem(1);
+  const c = ev.code;
+  if (KBD.is('scores', c)) { ev.preventDefault(); showBoard(true); return; }
+  if (KBD.is('jump', c) || c === 'Space' || /^Arrow/.test(c)) ev.preventDefault();
+  // double-tap forward to sprint; letting go of forward mid-sprint and pressing it again (a W-tap) keeps sprinting
+  if (!ev.repeat && KBD.is('forward', c)) { const n = performance.now(); if (n - fwdTapT < 280 || (wasSprint && n - fwdUpT < 450)) sprintLatch = true; fwdTapT = n; }
+  if (!ev.repeat && KBD.is('sprint', c)) sprintLatch = true;
+  keys[c] = true;
+  if (KBD.is('shop', c)) { if (!$('shop').hidden) closeShop(); else openShop(); }
+  if (KBD.is('camera', c)) { G.third = (G.third + 1) % 3; $('cross').style.visibility = G.third === 2 ? 'hidden' : ''; }   // your own eyes, from behind, from the front
+  if (c === 'Escape' && !$('shop').hidden) closeShop();
+  for (let n = 0; n < 9; n++) if (KBD.is('hot' + (n + 1), c) && me) { const vis = visibleItems(); if (vis[n]) { me.held = vis[n]; buildHotbar(); } }
+  if (KBD.is('next', c) && me) cycleItem(1);
 });
-addEventListener('keyup', ev => { keys[ev.code] = false; if (ev.code === 'Tab') showBoard(false); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; });
+addEventListener('keyup', ev => { keys[ev.code] = false; if (KBD.is('forward', ev.code)) { fwdUpT = performance.now(); wasSprint = !!(me && me.sprint); } if (KBD.is('scores', ev.code)) showBoard(false); });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld = placeHeld = false; clickQ = 0; sprintLatch = false; });
 // touch
 (function touch() {
   const st = $('stick'), kn = $('knob');
@@ -1898,14 +2258,18 @@ addEventListener('blur', () => { for (const k in keys) keys[k] = false; hitHeld 
   const lend = ev => { if (ev.pointerId === look.id) look.id = null; };
   canvas.addEventListener('pointerup', lend); canvas.addEventListener('pointercancel', lend);
   const hold = (id, on, off) => { const b = $(id); b.addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); b.classList.add('on'); on(); b.setPointerCapture(ev.pointerId); }); const u = () => { b.classList.remove('on'); off(); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); b.addEventListener('contextmenu', ev => ev.preventDefault()); };
-  hold('tHit', () => { hitHeld = true; }, () => { hitHeld = false; });
+  hold('tHit', () => { hitHeld = true; clickSwing(); }, () => { hitHeld = false; });
   hold('tPlace', () => { placeHeld = true; placeCd = 0; }, () => { placeHeld = false; });
-  hold('tJump', () => { keys.Space = true; }, () => { keys.Space = false; });
+  hold('tJump', () => { tJumpHeld = true; }, () => { tJumpHeld = false; });
+  // Sneak is a toggle on touch (both thumbs are busy with the stick and Place while bridging)
+  $('tSneak').addEventListener('pointerdown', ev => { ev.preventDefault(); audio(); sneakToggle = !sneakToggle; $('tSneak').classList.toggle('on', sneakToggle); $('tSneak').setAttribute('aria-pressed', sneakToggle); });
+  $('tSneak').addEventListener('contextmenu', ev => ev.preventDefault());
   $('tShop').addEventListener('click', () => openShop());
 })();
+let tJumpHeld = false;
 function visibleItems() {
   if (!me) return ['blade'];
-  return ITEMS.filter(it => it === 'blade' || (it === 'pick' ? me.pickT > 0 : (me.inv[it] || 0) > 0));
+  return ITEMS.filter(it => it === 'blade' || (it === 'pick' ? me.pickT > 0 : it === 'axe' ? me.axeT > 0 : it === 'shears' ? me.shears > 0 : (me.inv[it] || 0) > 0));
 }
 function cycleItem(d) { const vis = visibleItems(); let i = vis.indexOf(me.held); i = (i + d + vis.length) % vis.length; me.held = vis[i]; buildHotbar(); }
 
@@ -1919,65 +2283,103 @@ function myTarget() {
   if (he && (!hb || he.t < hb.t)) return { ent: he.e };
   return { block: hb };
 }
+// a click (or a tap on Hit) swings right away, between frames too, so every click counts at any click speed; someone in
+// reach gets hit, empty air gets a swing, and a block is left to the held-button digging in playerUpdate
+function clickSwing() {
+  if (!me || !me.alive || G.mode !== 'play' || G.paused || !$('shop').hidden) return;
+  const tg = myTarget();
+  if (tg.ent) { if (tryAttack(me, tg.ent) !== false) { holdT = HOLD_CD + 0.08; mine.on = false; } else clickQ = Math.min(4, clickQ + 1); }
+  else if (!tg.block || !breakable(tg.block.x, tg.block.y, tg.block.z)) { tryAttack(me, null); holdT = HOLD_CD + 0.08; }
+}
+const EAT_S = 0.5;   // how long the bun is shown being eaten (it heals at once)
 function playerUpdate(dt) {
   if (!me.alive) { mine.on = false; return; }
-  me.atkCd -= dt; placeCd -= dt;
+  me.atkCd -= dt; placeCd -= dt; holdT -= dt;
   const tg = myTarget();
   hl.visible = false;
-  if (tg.block) { hl.position.set(tg.block.x + 0.5, tg.block.y + 0.5, tg.block.z + 0.5); hl.visible = true; }
+  if (tg.block) { overBlock(hl, tg.block.x, tg.block.y, tg.block.z); hl.visible = true; }
   // hit / break
-  if (hitHeld) {
-    if (tg.ent) { tryAttack(me, tg.ent); mine.on = false; }
+  // a click swings straight away; holding Hit keeps swinging every HOLD_CD
+  const swingNow = () => { if (me.atkCd > 0) return false; if (clickQ > 0) { clickQ--; holdT = HOLD_CD + 0.08; return true; } if (hitHeld && holdT <= 0) { holdT = HOLD_CD; return true; } return false; };
+  if (hitHeld || clickQ > 0) {
+    if (tg.ent) { if (swingNow()) tryAttack(me, tg.ent); mine.on = false; }
     else if (tg.block && (breakable(tg.block.x, tg.block.y, tg.block.z))) {
       const b = tg.block;
       if (b.b === B.BED && bedTeamAt(b.x, b.z) === me.team) { hint('That\'s your own bed!'); mine.on = false; }
       else {
         if (!mine.on || mine.x !== b.x || mine.y !== b.y || mine.z !== b.z) { mine.on = true; mine.x = b.x; mine.y = b.y; mine.z = b.z; mine.p = 0; }
         mine.p += dt;
-        if ((mine.dig = (mine.dig || 0) - dt) <= 0) { mine.dig = 0.25; me.sw++; me.swingT = 0.22; sfx('dig'); const c = BCOL[b.b]; if (c) { _c.setRGB(c.top[0], c.top[1], c.top[2]); burst(b.x + 0.5 - _d.x * 0.5, b.y + 0.5 - _d.y * 0.5, b.z + 0.5 - _d.z * 0.5, '#' + _c.getHexString(), 2, 1.2, 0.3); } }
-        const need = (HARD[b.b] || 1) / PICK_MULT[me.pickT];
+        if ((mine.dig = (mine.dig || 0) - dt) <= 0) { mine.dig = 0.2; swing(me); sfx('dig'); debris(b.b, b.x, b.y, b.z, 3, _d); }
+        const need = breakTime(me, b.b, me.held);
+        if (mine.p > 0.6 && need > 1.2 * breakTime(me, b.b, bestTool(me, b.b))) hint(`Hold your ${bestTool(me, b.b)} to break this faster`);
+        else if (mine.p > 1.2 && need > 2.5 && bestTool(me, b.b) === 'blade') hint(isFelt(b.b) ? 'Shears snip felt in a blink' : b.b === B.PLANK ? 'An axe chops planks much faster' : 'A pick breaks this much faster');
         if (mine.p >= need) { doBreak(me, b.x, b.y, b.z); mine.on = false; }
       }
     } else {
       mine.on = false;
       if (tg.block && tg.block.b !== 0) hint('Only placed blocks and beds can be broken');
-      tryAttack(me, null);
+      if (swingNow()) tryAttack(me, null);
     }
+    if (!hitHeld && !tg.ent) clickQ = 0;
   } else mine.on = false;
+  // bow: hold Place to draw, let go to shoot
+  if (me.held === 'bow' && me.inv.bow > 0) {
+    if (placeHeld && me.inv.arrow > 0) me.drawT += dt;
+    else if (me.drawT > 0) { if (me.drawT > 0.12) shootArrow(me, Math.min(1, me.drawT / BOW_FULL)); me.drawT = 0; buildHotbar(); }
+    else if (placeHeld && placeCd <= 0) { hint('Out of arrows: buy more at the stall'); placeCd = 1; }
+    return;
+  }
+  me.drawT = 0;
   // place / use
   if (placeHeld && placeCd <= 0) {
     const it = me.held;
     if (BLOCK_OF[it] !== undefined && me.inv[it] > 0) {
-      let cell = null;
-      // looking down past your feet: bridge-building help first
-      const steep = me.pitch < -0.75;
-      if (steep) cell = assistCell();
-      if (!cell && !steep && tg.block) { const c = [tg.block.x + tg.block.nx, tg.block.y + tg.block.ny, tg.block.z + tg.block.nz]; if (cellFree(c[0], c[1], c[2])) cell = c; }
-      if (!cell && me.pitch < -0.4) cell = assistCell();
+      const cell = placeCell(tg);
       if (cell) {
         setBlock(cell[0], cell[1], cell[2], it === 'felt' ? B.FELT + me.team : BLOCK_OF[it]);
-        me.inv[it]--; me.sw++; me.swingT = 0.18; placeCd = 0.13; sfx('place');
+        me.inv[it]--; swing(me); placeCd = PLACE_CD; sfx('place');
         if (me.inv[it] <= 0) { const vis = visibleItems(); me.held = vis.find(v => BLOCK_OF[v] !== undefined) || 'blade'; }
         buildHotbar();
-      } else placeCd = 0.05;
+      } else placeCd = 0.02;   // nowhere to put it yet: try again almost at once, so bridging keeps up with your feet
     } else if ((it === 'ember' || it === 'seed') && me.inv[it] > 0) {
-      throwProj(me, it); me.inv[it]--; me.sw++; me.swingT = 0.25; placeCd = 0.5; placeHeld = IS_TOUCH ? placeHeld : false;
+      throwProj(me, it); me.inv[it]--; swing(me); placeCd = 0.5; placeHeld = IS_TOUCH ? placeHeld : false;
       if (me.inv[it] <= 0) me.held = 'blade'; buildHotbar();
     } else if (it === 'bun' && me.inv.bun > 0) {
-      if (me.hp < HP_MAX) { me.inv.bun--; me.hp = Math.min(HP_MAX, me.hp + 8); sfx('eat'); burst(me.pos.x, me.pos.y + 1.2, me.pos.z, '#e9b15f', 8, 2); if (!me.inv.bun) me.held = 'blade'; buildHotbar(); }
+      if (me.hp < HP_MAX) { me.inv.bun--; me.hp = Math.min(HP_MAX, me.hp + 8); sfx('eat'); me.eatT = EAT_S; if (!me.inv.bun) me.held = 'blade'; buildHotbar(); }
       else hint('You\'re already at full health');
       placeCd = 0.5;
     } else placeCd = 0.1;
   }
 }
+// where Place puts a block: against the face you're looking at (within REACH), as in any block game. Looking steeply
+// down, a block that would only make a step in front of your feet gives way to the bridging help below, and so does
+// a face you can't build on (such as the top of the block you stand on).
+function placeCell(tg) {
+  const steep = me.pitch < -0.75, fy = Math.floor(me.pos.y + 0.01);
+  if (tg.block) {
+    const c = [tg.block.x + tg.block.nx, tg.block.y + tg.block.ny, tg.block.z + tg.block.nz];
+    const step = steep && tg.block.ny === 1 && c[1] === fy;
+    if (!step && cellFree(c[0], c[1], c[2])) return c;
+  }
+  return me.pitch < -0.4 ? assistCell() : null;
+}
 function assistCell() {
-  // bridging help: the cell under your feet, else the next one along the way you face
+  // bridging help: the cell under your feet, else the cell you are leaning out over (the way you're moving), else the
+  // next one along the way you face, else the one behind you (bridging backwards)
   const fx = Math.floor(me.pos.x), fz = Math.floor(me.pos.z), fy = Math.floor(me.pos.y + 0.01) - 1;
   if (cellFree(fx, fy, fz) && hasNeighbour(fx, fy, fz)) return [fx, fy, fz];
-  const dx = -Math.sin(me.yaw), dz = -Math.cos(me.yaw);
-  const sx = Math.abs(dx) >= Math.abs(dz) ? Math.sign(dx) : 0, sz = sx ? 0 : Math.sign(dz);
-  // stand-on cell may be a neighbour (if standing near an edge, check the cell the body overhangs)
-  for (const [ox, oz] of [[sx, sz]]) {
+  const hs = Math.hypot(me.vel.x, me.vel.z), lx = -Math.sin(me.yaw), lz = -Math.cos(me.yaw);
+  const ax = (dx, dz) => Math.abs(dx) >= Math.abs(dz) ? [Math.sign(dx), 0] : [0, Math.sign(dz)];
+  const tries = [];
+  // the cells your feet overhang
+  for (const [ox, oz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    const x = fx + ox, z = fz + oz;
+    const over = ox ? (ox > 0 ? me.pos.x + PR > x : me.pos.x - PR < fx) : (oz > 0 ? me.pos.z + PR > z : me.pos.z - PR < fz);
+    if (over) tries.push([ox, oz]);
+  }
+  if (hs > 0.4) tries.push(ax(me.vel.x, me.vel.z));
+  tries.push(ax(lx, lz), ax(-lx, -lz));
+  for (const [ox, oz] of tries) {
     const x = fx + ox, z = fz + oz;
     if (cellFree(x, fy, z) && hasNeighbour(x, fy, z)) return [x, fy, z];
   }
@@ -1986,31 +2388,71 @@ function assistCell() {
 function hasNeighbour(x, y, z) { return get(x + 1, y, z) || get(x - 1, y, z) || get(x, y + 1, z) || get(x, y - 1, z) || get(x, y, z + 1) || get(x, y, z - 1); }
 function hint(t) { if (performance.now() < hintT) return; hintT = performance.now() + 1800; const h = $('hint'); h.textContent = t; h.hidden = false; clearTimeout(h._t); h._t = setTimeout(() => { h.hidden = true; }, 1600); }
 
-// highlight + crack overlay
+// highlight + crack overlay: round one block, or round the whole bed
+function overBlock(m, x, y, z) {
+  const t = get(x, y, z) === B.BED ? bedTeamAt(x, z) : -1;
+  if (t < 0) { m.position.set(x + 0.5, y + 0.5, z + 0.5); m.scale.set(1, 1, 1); return; }
+  const T = TEAMS[t], a = T.bed, b = T.bed2; m.position.set((a[0] + b[0]) / 2 + 0.5, y + 0.36, (a[1] + b[1]) / 2 + 0.5); m.scale.set(a[0] === b[0] ? 1.01 : 2.01, 0.73, a[1] === b[1] ? 1.01 : 2.01);
+}
 const hl = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.004, 1.004, 1.004)), new THREE.LineBasicMaterial({ color: 0x1c1838, transparent: true, opacity: 0.55 }));
 hl.visible = false; scene.add(hl);
+// breaking: ten stages of pixel cracks (16 x 16, like the tiles) that spread from the middle as the block gives way. One
+// canvas strip of all ten; the stage is a texture offset, so nothing is redrawn while you dig.
+const CRACK_N = 10;
 const crack = (function () {
-  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
-  x.strokeStyle = 'rgba(28,24,56,.85)'; x.lineWidth = 3; x.lineCap = 'round';
-  [[32, 32, 8, 6], [32, 32, 58, 12], [32, 32, 50, 58], [32, 32, 10, 50], [20, 18, 28, 4], [44, 40, 60, 36]].forEach(([a, b, c2, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo((a + c2) / 2 + rnd(-5, 5), (b + d) / 2 + rnd(-5, 5)); x.lineTo(c2, d); x.stroke(); });
-  const m = new THREE.Mesh(new THREE.BoxGeometry(1.01, 1.01, 1.01), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, depthWrite: false }));
-  m.visible = false; scene.add(m); return m;
+  const c = document.createElement('canvas'); c.width = 16 * CRACK_N; c.height = 16; const x = c.getContext('2d');
+  // grow the cracks once: a few wandering lines from near the middle, with side branches; every pixel remembers when it
+  // appeared (0..1), and stage k shows the pixels that appeared before (k + 1) / CRACK_N
+  let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const when = new Float32Array(256).fill(2);
+  const walk = (px, py, a, len, t0, t1) => {
+    for (let i = 0; i < len; i++) {
+      const xi = Math.round(px), yi = Math.round(py); if (xi < 0 || yi < 0 || xi > 15 || yi > 15) return;
+      const k = yi * 16 + xi, t = t0 + (t1 - t0) * i / len; if (t < when[k]) when[k] = t;
+      if (i > 1 && R() < 0.22 && len > 4) walk(px, py, a + (R() < 0.5 ? 1 : -1) * (0.9 + R() * 0.6), (len - i) * 0.55 | 0, t, t1);
+      a += (R() - 0.5) * 0.9; px += Math.cos(a); py += Math.sin(a);
+    }
+  };
+  for (let i = 0; i < 5; i++) walk(7.5 + R() - 0.5, 7.5 + R() - 0.5, i / 5 * Math.PI * 2 + R() * 0.8, 9 + R() * 4 | 0, i * 0.08, 1);
+  for (let st = 0; st < CRACK_N; st++) for (let k = 0; k < 256; k++) {
+    if (when[k] > (st + 1) / CRACK_N) continue;
+    const px = st * 16 + (k & 15), py = k >> 4;
+    x.fillStyle = 'rgba(18,12,20,.78)'; x.fillRect(px, py, 1, 1);
+    // a lighter chipped edge under the crack, as if the surface flaked
+    const b = k + 16; if (py < 15 && when[b] > (st + 1) / CRACK_N) { x.fillStyle = 'rgba(255,248,235,.16)'; x.fillRect(px, py + 1, 1, 1); }
+  }
+  const tex = new THREE.CanvasTexture(c); tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.repeat.set(1 / CRACK_N, 1);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(1.004, 1.004, 1.004), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  m.visible = false; m.renderOrder = 1; scene.add(m); m.userData.stage = -1; return m;
 })();
 
 // ------------------------------------------------------------------ first-person hand
 const fpHand = new THREE.Group(); fpCam.add(fpHand);
-const fpMitt = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), MAT.skin); fpHand.add(fpMitt);
+const fpMitt = new THREE.Mesh(SL.fist(0, S.name), PK.mat); fpHand.add(fpMitt);   // your own fist and sleeve
 const fpItem = new THREE.Group(); fpHand.add(fpItem);
+// the arrow on the string while drawing a bow: always points straight ahead
+const fpNock = new THREE.Group(); fpCam.add(fpNock); fpNock.visible = false;
+{ const a = new THREE.Mesh(IS.arrow, PK.mat); a.rotation.y = Math.PI; a.scale.set(0.45, 0.45, 0.55); fpNock.add(a); }
+const fpPull = new THREE.Mesh(SL.fist(0, S.name), PK.mat); fpPull.visible = false; fpPull.scale.setScalar(0.32); fpPull.rotation.set(0.25, -0.5, 0.35); fpScene.add(fpPull);   // the other hand, on the bowstring
+let fpUp = 0;   // 1 just after changing item, down to 0: the hand dips and brings the new one up
+const fpBowAt = new THREE.Vector3(0.24, -0.2, -0.72), _fpA = new THREE.Vector3(), _fpB = new THREE.Vector3(), _fpZ = new THREE.Vector3(0, 0, -1);
 let fpKey = '';
 function updFpItem() {
   if (!me) return;
-  const tier = me.held === 'blade' ? me.blade : me.held === 'pick' ? me.pickT : 0, key = me.held + tier + me.team;
-  if (key === fpKey) return; fpKey = key;
+  const tier = me.held === 'blade' ? me.blade : me.held === 'pick' ? me.pickT : me.held === 'axe' ? me.axeT : 0, key = me.held + tier + me.team;
+  if (key === fpKey || (me.eatT > 0 && fpKey.startsWith('bun'))) return; fpKey = key; fpUp = 1;
   while (fpItem.children.length) fpItem.remove(fpItem.children[0]);
   const m = itemMesh(me.held, tier, me.team); fpItem.add(m);
-  fpMitt.material = teamMat[me.team].solid;
+  fpMitt.geometry = SL.fist(me.team, me.id === 'me' ? S.name : me.id);
   fpItem.position.set(0, 0.02, -0.04); fpItem.rotation.set(-0.5, 0.25, 0.2);
-  if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.3, 0.6, 0); fpItem.scale.setScalar(0.34); } else fpItem.scale.setScalar(0.42);
+  if (BLOCK_OF[me.held] !== undefined) { fpItem.rotation.set(0.12, 0.7, 0); fpItem.scale.setScalar(0.62); fpItem.position.set(-0.05, 0.08, -0.06); } else { fpItem.scale.setScalar(0.5); fpItem.position.y = 0.09; }
+  const bowUp = me.held === 'bow'; fpMitt.rotation.set(bowUp ? 1 : 0, bowUp ? -0.5 : 0, bowUp ? 0.3 : 0); fpMitt.position.set(0, bowUp ? -0.02 : 0, bowUp ? 0.02 : 0);   // with the bow the forearm comes straight up from below, so the whole bow and string stay in view
+  // tools turn their flat side toward the camera, head leaning in toward the crosshair
+  if (['blade', 'pick', 'axe', 'shears', 'fist'].includes(me.held)) { m.rotation.y = Math.PI / 2 - 0.2; fpItem.position.y = 0.02; fpItem.rotation.set(-0.3, 0, 0.3); }
+  if (me.held === 'bow') { fpItem.children[0].rotation.y = 0; fpItem.rotation.set(0, -1.05, 0.22);   // turned so the string faces you and draws back toward your eye
+    fpItem.position.set(0, 0, 0); fpItem.scale.setScalar(0.6); }
+  if (me.held === 'pillow') { fpItem.rotation.set(-0.15, -0.55, 0.25); fpItem.position.set(-0.06, 0.09, -0.02); fpItem.scale.setScalar(0.42); }
+  fpItem.userData.rx = fpItem.rotation.x;   // the swing tips the item forward from here
 }
 
 // ------------------------------------------------------------------ HUD
@@ -2027,10 +2469,12 @@ function banner(h, p) {
   const b = $('banner'); b.innerHTML = `<h2>${esc(h)}</h2>${p ? `<p>${esc(p)}</p>` : ''}`; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); b.hidden = false;
   clearTimeout(bannerT); bannerT = setTimeout(() => { b.hidden = true; }, 2600);
 }
+const fmtS = s => { s = Math.max(0, s); return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`; };
 function updBeds() {
   if (!G.R) return;
   const ms = Math.max(0, matchSec()), left = BELL_S - ms;
-  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Bell ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>No beds</small>`;
+  const clock = left > 0 ? `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Bell ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}</small>` : `${Math.floor(ms / 60)}:${String(Math.floor(ms % 60)).padStart(2, '0')}<small>Sunrise ${fmtS(SUN_S - ms)}</small>`;
+  if (!G.sunWarned && ms >= SUN_S - 60 && ms < SUN_S - 50 && G.mode === 'play') { G.sunWarned = true; banner('Sunrise in 1 minute', 'Most sleepers still standing wins.'); sfx('alarm'); }
   let h = `<div class="clock tnum">${clock}</div>`;
   for (const t of G.R.act) {
     const mem = [...ents.values()].filter(e => e.team === t), up = mem.filter(e => !e.out).length;
@@ -2048,30 +2492,28 @@ function updRes(force) {
   }
 }
 function popRes(k) { for (const id of k ? ['r' + k[0].toUpperCase() + k[1]] : ['rCu', 'rAg', 'rMo']) { const el = $(id); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
+// HUD and shop icons: pictures of the held models (gear.js); blocks are drawn from their own tiles
 const ITEM_SVG = {
-  blade: t => `<svg viewBox="0 0 40 40"><path d="M27 6l7 1 1 7-16 16-8-8z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M9 25l6 6M6 34l5-5" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/></svg>`,
-  pick: t => `<svg viewBox="0 0 40 40"><path d="M10 33l17-17" stroke="#7d5541" stroke-width="4" stroke-linecap="round"/><path d="M14 9c8-3 15 0 19 6l-5 3c-3-4-7-6-12-5z" fill="${['#c9b79a', '#b9b3c9', '#dfe6f2', '#8ff3e3'][t]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`,
-  block: c => `<svg viewBox="0 0 40 40"><path d="M20 5l14 7v16l-14 7-14-7V12z" fill="${c}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/><path d="M6 12l14 7 14-7M20 19v16" fill="none" stroke="#1c1838" stroke-width="2" stroke-linejoin="round" opacity=".55"/><path d="M6 12l14 7v16l-14-7z" fill="rgba(0,0,0,.14)"/></svg>`,
-  ember: () => `<svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="11" fill="#ff8a3d" stroke="#1c1838" stroke-width="2"/><path d="M20 4c3 5 0 7 4 9" stroke="#ffb15c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="19" r="3" fill="#ffe3a3"/></svg>`,
-  seed: () => `<svg viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="9" ry="12" fill="#7fd18b" stroke="#1c1838" stroke-width="2"/><path d="M20 10c-2-4 1-6 5-7" stroke="#3f8f54" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-  bun: () => `<svg viewBox="0 0 40 40"><path d="M6 26c0-9 6-15 14-15s14 6 14 15z" fill="#e9b15f" stroke="#1c1838" stroke-width="2"/><rect x="5" y="25" width="30" height="6" rx="3" fill="#c98a3e" stroke="#1c1838" stroke-width="2"/><path d="M13 17c3 2 5 0 7 2s5 0 7 2" stroke="#fff6ea" stroke-width="2" fill="none"/></svg>`
+  blade: t => GR.icon('blade', t), pick: t => GR.icon('pick', t), axe: t => GR.icon('axe', t), vest: t => GR.icon('vest', t, me ? me.team : 0),
+  block: t => blockSvg(t), pillow: () => GR.icon('pillow', 0, me ? me.team : 0)
 };
+for (const k of ['shears', 'ember', 'seed', 'bun', 'bow', 'arrow']) ITEM_SVG[k] = () => GR.icon(k);
 function itemIcon(it) {
   if (it === 'blade') return ITEM_SVG.blade(me.blade);
   if (it === 'pick') return ITEM_SVG.pick(me.pickT);
-  if (it === 'felt') return ITEM_SVG.block(TEAMS[me.team].col);
-  if (it === 'plank') return ITEM_SVG.block(PAL.plank);
-  if (it === 'brick') return ITEM_SVG.block(PAL.brick);
-  if (it === 'basalt') return ITEM_SVG.block(PAL.basalt);
+  if (it === 'axe') return ITEM_SVG.axe(me.axeT);
+  if (it === 'felt') return ITEM_SVG.block(B.FELT + me.team);
+  if (BLOCK_OF[it] !== undefined) return ITEM_SVG.block(BLOCK_OF[it]);
   return ITEM_SVG[it]();
 }
 let hotKey = '';
 function buildHotbar() {
   if (!me) { $('hotbar').innerHTML = ''; return; }
   const vis = visibleItems(); if (!vis.includes(me.held)) me.held = vis[0];
-  const key = vis.map(v => v + (me.inv[v] || 0)).join() + me.held + me.blade + me.pickT;
+  const cnt = it => it === 'bow' ? me.inv.arrow : it === 'pillow' ? 0 : me.inv[it];   // the bow shows its arrows
+  const key = vis.map(v => v + (cnt(v) || 0)).join() + me.held + me.blade + me.pickT + me.axeT;
   if (key === hotKey) return; hotKey = key;
-  $('hotbar').innerHTML = vis.map((it, i) => `<button class="slot${it === me.held ? ' sel' : ''}" data-it="${it}" aria-label="${it}"><span class="k">${i + 1}</span>${itemIcon(it)}${me.inv[it] ? `<span class="n tnum">${me.inv[it]}</span>` : ''}</button>`).join('');
+  $('hotbar').innerHTML = vis.map((it, i) => `<button class="slot${it === me.held ? ' sel' : ''}" data-it="${it}" aria-label="${it}"><span class="k">${i + 1}</span>${itemIcon(it)}${cnt(it) ? `<span class="n tnum">${cnt(it)}</span>` : ''}</button>`).join('');
 }
 $('hotbar').addEventListener('click', ev => { const b = ev.target.closest('.slot'); if (b && me) { me.held = b.dataset.it; buildHotbar(); } });
 let hpShown = -1;
@@ -2080,6 +2522,10 @@ function updHud() {
   const hp = Math.ceil(me.hp);
   if (hp !== hpShown) { hpShown = hp; $('hpFill').style.width = (me.hp / HP_MAX * 100) + '%'; $('hpNum').textContent = Math.max(0, hp); $('hp').classList.toggle('low', me.alive && me.hp <= 6); }
   $('arm').textContent = me.armor ? ARMOR_N[me.armor] : '';
+  // bow draw under the crosshair
+  const ak = me.alive && me.drawT > 0 && me.held === 'bow';
+  $('atk').classList.toggle('on', ak);
+  if (ak) $('atk').firstChild.style.transform = `scaleX(${clamp(me.drawT / BOW_FULL, 0, 1).toFixed(3)})`;
   updRes(); buildHotbar();
   const near = nearStall(me);
   $('tShop').hidden = !near;
@@ -2104,13 +2550,15 @@ function showBoard(on) {
 }
 // name tags over other players, and the piles waiting on forges
 const tagEls = new Map();
+// is there a block between the camera and this spot?
+const behindBlock = v => { const d = _v2.copy(v).sub(camera.position).length(), h = rayBlock(camera.position, _v2.divideScalar(d || 1), d - 0.6); return !!h; };
 function updTags() {
   const box = $('tags'), W = innerWidth, H = innerHeight, seen = new Set();
   for (const e of ents.values()) {
     if (e === me || !e.alive || e.out) continue;
     _v1.set(e.pos.x, e.pos.y + 2.15, e.pos.z);
     const d = _v1.distanceTo(camera.position);
-    if (d > 38) continue;
+    if (d > 38 || (e.sneak && e.team !== (me && me.team) && behindBlock(_v1))) continue;   // a sneaking enemy's name doesn't show through walls
     _v1.project(camera); if (_v1.z > 1 || Math.abs(_v1.x) > 1.1 || Math.abs(_v1.y) > 1.1) continue;
     let el = tagEls.get(e.id);
     if (!el) { el = document.createElement('div'); el.className = 'tag'; el.innerHTML = '<b></b><i><s></s></i>'; box.appendChild(el); tagEls.set(e.id, el); el._n = ''; }
@@ -2123,19 +2571,19 @@ function updTags() {
     el.style.transform = `translate(${(_v1.x * 0.5 + 0.5) * W}px,${(-_v1.y * 0.5 + 0.5) * H}px) translate(-50%,-100%) scale(${sc})`;
     el.style.display = ''; seen.add(e.id);
   }
-  // forge piles (yours only)
+  // what waits on each forge for you: one label per forge (a team forge has copper and silver)
   if (me) for (const gv of genViews) {
-    const n = pendingFor(me, gv.gn), id = 'g' + gv.gn.id;
-    const show = n > 0 && camera.position.distanceTo(_v1.set(gv.gn.x, gv.gn.y + 1.1, gv.gn.z)) < 22;
-    if (show) {
-      _v1.project(camera);
-      if (_v1.z < 1 && Math.abs(_v1.x) < 1.1 && Math.abs(_v1.y) < 1.1) {
-        let el = tagEls.get(id);
-        if (!el) { el = document.createElement('div'); el.className = 'tag pile'; box.appendChild(el); tagEls.set(id, el); }
-        const yOff = gv.gn.kind === 'ag' ? 20 : 0;
-        el.textContent = '+' + n; el.style.color = gv.gn.kind === 'cu' ? '#ffc08f' : gv.gn.kind === 'ag' ? '#fff' : PAL.moon;
-        el.style.transform = `translate(${(_v1.x * 0.5 + 0.5) * W}px,${(-_v1.y * 0.5 + 0.5) * H - yOff}px) translate(-50%,-100%)`; el.style.display = ''; seen.add(id);
-      }
+    const gn = gv.gn, id = 'g' + gn.x + '_' + gn.z;
+    if (seen.has(id)) continue;
+    let txt = '';
+    for (const g2 of genViews) if (g2.gn.x === gn.x && g2.gn.z === gn.z) { const n = pendingFor(me, g2.gn); if (n > 0) txt += `<span>${CUR_SVG[g2.gn.kind]}${n}</span>`; }
+    if (!txt || camera.position.distanceTo(_v1.set(gn.x, gn.y + 1.25, gn.z)) > 22 || behindBlock(_v1)) continue;
+    _v1.project(camera);
+    if (_v1.z < 1 && Math.abs(_v1.x) < 1.1 && Math.abs(_v1.y) < 1.1) {
+      let el = tagEls.get(id);
+      if (!el) { el = document.createElement('div'); el.className = 'tag pile'; box.appendChild(el); tagEls.set(id, el); }
+      if (el._t !== txt) { el._t = txt; el.innerHTML = txt; }
+      el.style.transform = `translate(${(_v1.x * 0.5 + 0.5) * W}px,${(-_v1.y * 0.5 + 0.5) * H}px) translate(-50%,-100%)`; el.style.display = ''; seen.add(id);
     }
   }
   for (const [id, el] of tagEls) if (!seen.has(id)) el.style.display = 'none';
@@ -2154,9 +2602,9 @@ function renderShop() {
     if (it.g) { h += `<div class="sgrp">${it.g}</div>`; continue; }
     const p = priceOf(it, me); n++;
     let name = it.name, ic;
-    if (it.tiers) { const c = it.cur(me); name = c >= 3 ? it.names[3] : it.names[c + 1]; ic = it.id === 'blade' ? ITEM_SVG.blade(Math.min(3, c + 1)) : it.id === 'pick' ? ITEM_SVG.pick(Math.min(3, c + 1)) : `<svg viewBox="0 0 40 40"><path d="M8 10l12-5 12 5v9c0 8-6 13-12 16-6-3-12-8-12-16z" fill="${['#fff', '#e9c7a0', '#cfd4e2', PAL.moon][Math.min(3, c + 1)]}" stroke="#1c1838" stroke-width="2" stroke-linejoin="round"/></svg>`; }
+    if (it.tiers) { const top = it.tiers.length - 1, c = it.cur(me), nt = Math.min(top, c + 1); name = it.names[nt]; ic = it.id === 'blade' ? ITEM_SVG.blade(nt) : it.id === 'pick' ? ITEM_SVG.pick(nt) : it.id === 'axe' ? ITEM_SVG.axe(nt) : it.id === 'shears' ? ITEM_SVG.shears() : ITEM_SVG.vest(nt); }
     else if (it.up) ic = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="${TEAMS[me.team].col}" stroke="#1c1838" stroke-width="2"/><path d="M20 28V13M13 19l7-7 7 7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    else ic = it.id in BLOCK_OF ? ITEM_SVG.block(it.id === 'felt' ? TEAMS[me.team].col : it.id === 'plank' ? PAL.plank : it.id === 'brick' ? PAL.brick : PAL.basalt) : ITEM_SVG[it.id]();
+    else ic = it.id in BLOCK_OF ? ITEM_SVG.block(it.id === 'felt' ? B.FELT + me.team : BLOCK_OF[it.id]) : ITEM_SVG[it.id]();
     const cls = !p ? 'got' : me.cur[p[0]] < p[1] ? 'no' : '';
     h += `<button class="it ${cls}" data-id="${it.id}" title="${esc(it.tip || '')}">${ic.replace('<svg', '<svg class="ic"')}<span class="tx"><span class="nm">${esc(name)}</span>${p ? `<span class="pr">${CUR_SVG[p[0]]}${p[1]}</span>` : '<span class="pr" style="font-size:13px">Owned</span>'}</span>${n <= 9 && !IS_TOUCH ? `<span class="hk">${n}</span>` : ''}</button>`;
   }
@@ -2194,7 +2642,7 @@ function segs() {
 const bindSeg = (id, fn) => $(id).addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { fn(b.dataset.v); segs(); } });
 bindSeg('segSize', v => { S.size = +v; store.set('size', S.size); });
 bindSeg('segDiff', v => { S.diff = +v; store.set('diff', S.diff); });
-bindSeg('segGfx', v => { S.gfx = +v; store.set('gfx', S.gfx); resize(); });
+bindSeg('segGfx', v => { S.gfx = +v; store.set('gfx', S.gfx); store.set('light', 0); resize(); });   // the models follow the next time the page opens
 bindSeg('segSens', v => { S.sens = +v; store.set('sens', S.sens); });
 bindSeg('segSnd', v => { S.snd = +v; store.set('snd', S.snd); if (S.snd) audio(); });
 bindSeg('segShake', v => { S.shake = +v; store.set('shake', S.shake); });
@@ -2215,6 +2663,8 @@ $('bSetBack').onclick = () => showScreen(backTo);
 $('bResume').onclick = () => pause(false);
 $('bPSet').onclick = () => { backTo = 'sPause'; segs(); showScreen('sSet', true); };
 $('bPHow').onclick = () => { backTo = 'sPause'; showScreen('sHow', true); };
+$('bKeys').onclick = () => KBD.open();
+$('bPKeys').onclick = () => KBD.open();
 $('bPause').onclick = () => pause(true);
 $('bQuit').onclick = () => quitToMenu();
 $('bOverMenu').onclick = () => quitToMenu();
@@ -2225,7 +2675,7 @@ $('bAgain').onclick = () => {
 };
 function quitToMenu() {
   if (!G.solo) Net.leave();
-  G.mode = 'menu'; G.R = null; G.solo = true; clearEnts(); releasePointer(); $('hud').hidden = true; $('dead').hidden = true;
+  G.mode = 'menu'; G.R = null; G.solo = true; clearEnts(); clearProjs(); releasePointer(); $('hud').hidden = true; $('dead').hidden = true;
   for (const el of tagEls.values()) el.remove(); tagEls.clear();
   buildWorld(); buildDecor(); G.beds = [1, 1, 1, 1]; placeBeds(); rebuildDirty(true);
   showScreen('sMenu');
@@ -2253,17 +2703,28 @@ function simulate(dt) {
   // local player
   if (me) {
     if (me.alive) {
-      let mx = 0, mz = 0;
-      if (!G.paused && $('shop').hidden) {
-        const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y;
-        const s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + stick.x;
+      let mx = 0, mz = 0, f = 0;
+      const live = !G.paused && $('shop').hidden && !KBD.busy();
+      if (live) {
+        f = (held('forward') ? 1 : 0) - (held('back') ? 1 : 0) - stick.y;
+        const s = (held('right') ? 1 : 0) - (held('left') ? 1 : 0) + stick.x;
         const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw);
         mx = fx * f - fz * s; mz = fz * f + fx * s;
         const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
       }
-      physStep(me, dt, mx, mz, !G.paused && (keys.Space));
+      // sneak while the key is held (or the touch toggle is on); sprint once asked for, until you stop going forward
+      me.sneak = live && (held('sneak') || sneakToggle);
+      if (held('sprint') || (IS_TOUCH && stick.y < -0.9)) sprintLatch = true;
+      if (f <= 0.5 || me.sneak || !live || me.drawT > 0) sprintLatch = false;
+      if (f <= 0.5) me.wtapT = 0;   // let go of forward: your next sprint hit knocks hard again
+      me.wtapT -= dt;
+      me.sprintT = sprintLatch ? (me.sprintT || 0) + dt : 0;
+      if (me.sprintT > 0.3 && me.onGround && Math.hypot(me.vel.x, me.vel.z) < 1) sprintLatch = false;   // ran into a wall
+      me.sprint = sprintLatch;
+      physStep(me, dt, mx, mz, live && (held('jump') || tJumpHeld), (me.sneak ? SNEAK : me.sprint ? SPRINT : WALK) * (me.drawT > 0 ? 0.45 : 1));
+      me.eye += ((me.sneak ? EYE_SNEAK : EYE) - me.eye) * Math.min(1, dt * 14);   // duck down smoothly while sneaking
       genTick(me);
-      if (me.pos.y < -6) killEnt(me, gms() - me.lastHitT < 10000 ? me.lastHitBy : '', 'void');
+      if (me.pos.y < VOID_Y) killEnt(me, gms() - me.lastHitT < 10000 ? me.lastHitBy : '', 'void');
     } else if (!me.out && gms() >= me.respawnAt) { if (G.beds[me.team]) { spawn(me); sfx('go'); } else me.out = true; }
   }
   // bots
@@ -2271,10 +2732,12 @@ function simulate(dt) {
     if (e.kind !== 'bot') continue;
     e.atkCd -= dt;
     if (!e.alive) { if (!e.out && gms() >= e.respawnAt) { if (G.beds[e.team]) spawn(e); else e.out = true; } continue; }
+    e.wtapT -= dt;
     const inp = botThink(e, dt);
-    physStep(e, dt, inp.mx, inp.mz, inp.jump);
+    e.sprint = !!inp.run;
+    physStep(e, dt, inp.mx, inp.mz, inp.jump, BOT_SPEED * (inp.run ? 1.15 : 1) * (e.drawT > 0 ? 0.45 : 1));
     genTick(e);
-    if (e.pos.y < -6) killEnt(e, gms() - e.lastHitT < 10000 ? e.lastHitBy : '', 'void');
+    if (e.pos.y < VOID_Y) killEnt(e, gms() - e.lastHitT < 10000 ? e.lastHitBy : '', 'void');
   }
   // regen
   for (const e of ents.values()) {
@@ -2294,32 +2757,43 @@ function drawEnt(e, dt, t) {
       e.pos.set(o.x, o.y, o.z); e.yaw = o.h; e.spd = moved / Math.max(dt, 1e-3);
     }
   } else e.spd = Math.hypot(e.vel.x, e.vel.z);
-  av.visible = e.alive && !e.out && (e !== me || G.third);
+  const sp = Math.min(e.spd || 0, 6), local = simLocal(e);
+  if (e.alive && !e.out && G.mode === 'play') {
+    if (sp > 2 && !e.sneak && (local ? e.onGround : footBlock(e))) { if ((e.stepD += sp * dt) > STRIDE) { e.stepD = 0; stepFx(e, sp); } } else e.stepD = STRIDE * 0.6;
+    if (!local && e.drawT > 0) e.drawT += dt;
+  }
+  // knocked out: still thrown by the blow, over backwards, then a puff
+  const down = !e.alive && e.dieT > 0;
+  if (down) { if (local) physStep(e, Math.min(dt, 0.05), 0, 0, false, 0); if ((e.dieT -= dt) <= 0) poof(e); }
+  av.visible = down || (e.alive && !e.out && (e !== me || (G.third > 0 && !G.camNear)));
   if (!av.visible) return;
-  av.position.copy(e.pos); av.rotation.y = e.yaw;
-  const sp = Math.min(e.spd || 0, 6);
+  const fall = down ? Math.min(1, (DIE_S - e.dieT) / 0.4) : 0;
+  av.position.copy(e.pos); av.position.y += fall * fall * 0.16; av.rotation.order = 'YXZ'; av.rotation.x = fall * fall * Math.PI / 2; av.rotation.y = e.yaw;
   e.walk += dt * sp * 2.6;
   const w = Math.sin(e.walk), air = e.kind !== 'remote' && e.kind !== 'rbot' && !e.onGround;
-  u.feet[0].position.z = -0.04 + w * 0.16 * (sp > 0.3); u.feet[1].position.z = -0.04 - w * 0.16 * (sp > 0.3);
-  u.body.position.y = 0.62 + Math.abs(Math.cos(e.walk)) * 0.04 * (sp > 0.3) + (air ? 0.03 : 0);
-  u.head.position.y = u.body.position.y + 0.6;
-  u.head.rotation.x = clamp(e.pitch, -0.7, 0.7) * 0.6;
+  const wk = sp > 0.3 ? w * 0.7 : 0, L = u.legs, A = u.arms;
+  L[0].rotation.x = air ? 0.4 : -wk; L[1].rotation.x = air ? -0.35 : wk;
+  const cr = e.sneak ? 1 : 0;   // sneaking: leaning forward from the hips, knees bent
+  L[0].position.y = L[1].position.y = 0.5 - cr * 0.1; L[0].scale.y = L[1].scale.y = 1 - cr * 0.2;
+  u.body.position.y = 0.5 - cr * 0.1 + Math.abs(Math.cos(e.walk)) * 0.04 * (sp > 0.3) + (air ? 0.02 : 0);
+  // hurt: knocked back a little for a moment, tinted red
+  const lean = -cr * 0.45 + (e.flashT > 0 ? Math.min(1, e.flashT * 4) * 0.2 : 0);
+  u.body.rotation.x = lean; u.head.rotation.x = clamp(e.pitch, -0.9, 0.9) * 0.7 - lean;
   e.swingT = Math.max(0, (e.swingT || 0) - dt);
-  const sw = e.swingT > 0 ? Math.sin((1 - e.swingT / 0.25) * Math.PI) : 0;
-  u.mitts[1].position.set(0.4, 0.66 + sw * 0.25, -0.12 - sw * 0.35);
-  u.mitts[0].position.set(-0.4, 0.66, -0.12 + w * 0.08 * (sp > 0.3));
-  u.hand.rotation.x = -1.2 - sw * 1.2;
-  const tier = e.held === 'blade' ? e.blade : e.held === 'pick' ? Math.max(1, e.pickT) : 0;
-  setHeld(av, e.held, tier, e.team);
-  e.flashT = Math.max(0, (e.flashT || 0) - dt);
-  const fl = e.flashT > 0;
-  if (u.flashOn !== fl) { u.flashOn = fl; av.traverse(o => { if (!o.isMesh || o === u.blob) return; if (fl) { if (o.material !== flashMat) { o.userData.em = o.material; o.material = flashMat; } } else if (o.userData.em) { o.material = o.userData.em; o.userData.em = null; } }); }
+  // the swing: the arm comes up and forward, then chops down and across the body, which turns into it
+  const f = swingF(e), s1 = Math.sin(Math.sqrt(f) * Math.PI), s2 = Math.sin(f * f * Math.PI), aim = e.held === 'bow' && e.drawT > 0 && !down ? 1.45 + e.pitch : 0;
+  A[1].rotation.x = aim || (0.35 - lean + wk * 0.5 + s1 * 1.35 + s2 * 0.2); A[1].rotation.z = 0.04 - s2 * 0.55; A[1].rotation.y = s1 * 0.25;
+  A[0].rotation.x = aim ? aim - 0.1 : -lean - wk * 0.8 - s1 * 0.3; A[0].rotation.z = aim ? 0.5 : -0.05;
+  av.rotation.y = e.yaw + s1 * 0.2;   // the whole figure turns into the swing
+  const tier = e.held === 'blade' ? e.blade : e.held === 'pick' ? Math.max(1, e.pickT) : e.held === 'axe' ? Math.max(1, e.axeT) : 0;
+  setHeld(av, e.held, tier, e.team); u.armor(e.armor);
+  e.flashT = Math.max(0, (e.flashT || 0) - dt); { const red = e.flashT > 0 || down; if (u.red !== red) u.hurt(u.red = red); }
+  { const it = u.hand.children[0], bw = it && it.userData.bow, d = aim ? Math.min(1, e.drawT / BOW_FULL) * 0.2 : 0; if (bw && bw.at !== d) bw.pull(bw.at = d); }   // the string comes back as they draw
   // shield shimmer after waking up
-  u.body.scale.set(1, 1.15, 0.92);
+  u.body.scale.set(1, 1, 1);
   if (e.shield > gms()) { const s = 1 + Math.sin(t * 20) * 0.04; u.body.scale.multiplyScalar(s); }
-  u.blob.visible = groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01) + 1, Math.floor(e.pos.z), 3);
+  u.blob.visible = !down && groundUnder(Math.floor(e.pos.x), Math.floor(e.pos.y + 0.01) + 1, Math.floor(e.pos.z), 3);
 }
-const flashMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 let camBob = 0;
 function updCamera(dt, t) {
   if (me && me.alive) {
@@ -2329,15 +2803,20 @@ function updCamera(dt, t) {
     const sp = Math.hypot(me.vel.x, me.vel.z);
     camBob += dt * sp * 2.6 * (me.onGround ? 1 : 0);
     const bob = REDUCED ? 0 : Math.sin(camBob) * 0.035 * Math.min(1, sp / 4);
-    camera.position.set(me.pos.x, me.pos.y + EYE + bob, me.pos.z);
-    camera.rotation.set(me.pitch, me.yaw, 0, 'YXZ');
+    camera.position.set(me.pos.x, me.pos.y + me.eye + bob, me.pos.z);
+    me.tiltT = Math.max(0, (me.tiltT || 0) - dt);
+    const tilt = S.shake && !REDUCED && me.tiltT > 0 ? Math.sin(me.tiltT / 0.35 * Math.PI) * 0.09 * me.tiltS : 0;
+    camera.rotation.set(me.pitch, me.yaw, tilt, 'YXZ');
     if (G.third) {
-      fwdOf(me, _v2); const want = 4;
-      const hit = rayBlock(camera.position, _v3.copy(_v2).multiplyScalar(-1), want);
-      const d = hit ? Math.max(0.6, hit.t - 0.3) : want;
-      camera.position.addScaledVector(_v2, -d);
+      fwdOf(me, _v2); const want = 4, dir = G.third === 2 ? 1 : -1;
+      const hit = rayBlock(camera.position, _v3.copy(_v2).multiplyScalar(dir), want);
+      const d = hit ? Math.max(0, hit.t - 0.3) : want;
+      G.camNear = d < 1.1;   // squeezed against a wall: don't draw your own figure from the inside
+      camera.position.addScaledVector(_v2, d * dir);
+      if (dir > 0) camera.rotation.set(-me.pitch, me.yaw + Math.PI, tilt, 'YXZ');
     }
-    camera.fov = lerp(camera.fov, 74 + clamp(sp - 4.7, 0, 4) * 2, Math.min(1, dt * 6)); camera.updateProjectionMatrix();
+    const fov = 74 + (me.sprint && sp > WALK ? 6 : 0) + clamp(sp - SPRINT - 0.5, 0, 4) * 1.5;   // a little wider while sprinting
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = lerp(camera.fov, fov, Math.min(1, dt * 8)); camera.updateProjectionMatrix(); }
   } else if (G.mode === 'play' || G.mode === 'over') {
     // ghost camera: fly freely while out or waiting
     const sp = G.spect, sens = 0.0022 * S.sens;
@@ -2346,7 +2825,7 @@ function updCamera(dt, t) {
       const T = TEAMS[me.team]; sp.x = lerp(sp.x, T.cx + 0.5 + T.ox * 9, dt * 2); sp.y = lerp(sp.y, GY + 9, dt * 2); sp.z = lerp(sp.z, T.cz + 0.5 + T.oz * 9, dt * 2);
       sp.yaw = Math.atan2(T.ox, T.oz); sp.pitch = -0.55;
     } else {
-      const f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0) - stick.y, s = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0) + stick.x, u = (keys.Space ? 1 : 0) - (keys.ShiftLeft ? 1 : 0);
+      const f = (held('forward') ? 1 : 0) - (held('back') ? 1 : 0) - stick.y, s = (held('right') ? 1 : 0) - (held('left') ? 1 : 0) + stick.x, u = (held('jump') || tJumpHeld ? 1 : 0) - (held('sneak') || sneakToggle ? 1 : 0);
       const fx = -Math.sin(sp.yaw), fz = -Math.cos(sp.yaw);
       sp.x += (fx * f - fz * s) * dt * 12; sp.z += (fz * f + fx * s) * dt * 12; sp.y = clamp(sp.y + u * dt * 10, 2, 60);
     }
@@ -2371,7 +2850,7 @@ function frame(t) {
     if (!(G.solo && G.paused)) {
       acc += dt;
       while (acc >= STEP) { simulate(STEP); acc -= STEP; }
-      if (me && me.alive && !G.paused && $('shop').hidden) playerUpdate(dt);
+      if (me && me.alive && !G.paused && $('shop').hidden) playerUpdate(dt); else if (!me || !me.alive) { mine.on = false; hl.visible = false; }
       stepProjs(dt);
     }
     // countdown and banners
@@ -2386,38 +2865,56 @@ function frame(t) {
     G.R.act.forEach(tm => {
       const b = bedMeshes[tm]; if (!b.visible) return;
       const f = nearestFoeTeam(tm, b.position, 7); const ring = b.userData.ring;
-      ring.material.opacity = f ? 0.4 + Math.sin(t * 0.012) * 0.35 : 0;
+      ring.visible = !!f; if (f) ring.material.opacity = 0.4 + Math.sin(t * 0.012) * 0.35;
     });
   } else if (G.mode === 'lobby' && !G.solo) netTick(dt);
   for (const e of ents.values()) drawEnt(e, dt, t / 1000);
   stepParts(dt);
   // the camera
   if (G.mode === 'play' || G.mode === 'over') updCamera(dt, t); else menuCamera(t);
-  // forge piles (yours)
-  for (const gv of genViews) {
-    const n = me && G.mode === 'play' ? Math.ceil(pendingFor(me, gv.gn) / gv.gn.cap * PILE_MAX) : 0;
-    if (n !== gv.shown) {
-      gv.shown = n; gv.pile.count = n;
-      for (let i = 0; i < n; i++) { _m4.makeRotationY(i * 1.3); _m4.setPosition(Math.cos(i * 2.4) * 0.12, i * (gv.gn.kind === 'mo' ? 0.16 : 0.06), Math.sin(i * 2.4) * 0.12); gv.pile.setMatrixAt(i, _m4); }
-      gv.pile.instanceMatrix.needsUpdate = true;
-    }
-    if (gv.gn.kind === 'mo') gv.pile.rotation.y = t * 0.001;
-  }
+  updDrops(dt, t / 1000);
   // mining crack
-  if (G.mode === 'play' && mine.on && me) { crack.visible = true; crack.position.set(mine.x + 0.5, mine.y + 0.5, mine.z + 0.5); const need = (HARD[get(mine.x, mine.y, mine.z)] || 1) / PICK_MULT[me.pickT]; const k = clamp(mine.p / need, 0, 1); crack.material.opacity = 0.2 + k * 0.7; const r = $('mineRing'); r.hidden = false; $('mineArc').style.strokeDashoffset = 107 * (1 - k); }
+  if (G.mode === 'play' && mine.on && me) { crack.visible = true; overBlock(crack, mine.x, mine.y, mine.z); const need = breakTime(me, get(mine.x, mine.y, mine.z), me.held); const k = clamp(mine.p / need, 0, 1), st = Math.min(CRACK_N - 1, k * CRACK_N | 0); if (st !== crack.userData.stage) { crack.userData.stage = st; crack.material.map.offset.x = st / CRACK_N; } const r = $('mineRing'); r.hidden = false; $('mineArc').style.strokeDashoffset = 107 * (1 - k); }
   else { crack.visible = false; $('mineRing').hidden = true; }
   if (G.mode !== 'play') hl.visible = false;
-  cloudLayers[0].material.map.offset.x = t * 0.000004; cloudLayers[1].material.map.offset.y = t * 0.0000025;
+  IS.tick(t / 1000, camera);
   renderer.clear();
   renderer.render(scene, camera);
   // first-person hand
   if (G.mode === 'play' && me && me.alive && !G.third) {
     updFpItem();
     const sp = Math.hypot(me.vel.x, me.vel.z), bob = REDUCED ? 0 : Math.sin(camBob) * 0.012 * Math.min(1, sp / 4);
-    const swT = me.swingT > 0 ? Math.sin((1 - me.swingT / 0.25) * Math.PI) : 0;
+    // the swing: out and across to the middle, tipping forward into the chop, then back (the usual block-game arc)
+    const f = swingF(me), s1 = Math.sin(Math.sqrt(f) * Math.PI), s2 = Math.sin(f * f * Math.PI), s3 = Math.sin(Math.sqrt(f) * Math.PI * 2);
     me.swingT = Math.max(0, me.swingT - dt);
-    fpHand.position.set(0.52 + bob, -0.48 + Math.abs(bob) - swT * 0.08, -0.82 - swT * 0.16);
-    fpHand.rotation.set(swT * -0.9, swT * 0.3, swT * 0.4);
+    const dr = me.held === 'bow' ? clamp(me.drawT / BOW_FULL, 0, 1) : 0, sh = dr >= 1 ? Math.sin(t * 0.06) * 0.004 : 0;
+    if (me.held === 'bow') {   // held out in front, a little left; drawing brings it in toward the eye
+      fpHand.position.set(fpBowAt.x * Math.min(1, fpCam.aspect / 1.3) + 0.04 * (fpCam.aspect < 1) + bob - dr * 0.1, fpBowAt.y + Math.abs(bob) + dr * 0.05 + sh, fpBowAt.z + dr * 0.06);
+      fpHand.rotation.set(0, 0, 0);
+    } else {
+      // on a tall, narrow screen the hand comes in toward the middle and up a little, so the item stays in view
+      const nar = clamp((1.2 - fpCam.aspect) / 0.75, 0, 1);
+      // the hand sweeps in toward the crosshair and down while the item in it tips forward into the chop
+      fpHand.position.set(0.52 - nar * 0.32 + bob - s1 * 0.22, -0.48 + nar * 0.26 + Math.abs(bob) + s3 * 0.035 - s2 * 0.04, -0.82 - s2 * 0.12);
+      fpHand.rotation.set(-s1 * 0.18, s2 * 0.3, s1 * 0.32);
+      fpItem.rotation.x = (fpItem.userData.rx || 0) - s1 * 0.95;
+    }
+    if (me.eatT > 0) {   // eating: up to the mouth in three bites
+      me.eatT -= dt; const k = clamp(Math.min(EAT_S - me.eatT, me.eatT) * 9, 0, 1);
+      fpHand.position.x = lerp(fpHand.position.x, 0.12, k); fpHand.position.y += k * (0.1 + Math.abs(Math.sin(me.eatT * 24)) * 0.05); fpHand.rotation.z += k * 0.35;
+    }
+    fpUp = Math.max(0, fpUp - dt * 5.5); fpHand.position.y -= fpUp * fpUp * 0.5;
+    const bw = fpItem.children[0] && fpItem.children[0].userData.bow;
+    if (bw) bw.pull(dr * 0.22);
+    fpMitt.scale.setScalar(bw ? 0.42 : 1);
+    fpHand.scale.setScalar(fpCam.aspect < 1 ? (bw ? 0.72 : 0.64) : 1);
+    fpPull.visible = fpNock.visible = !!bw && dr > 0.02;
+    if (fpNock.visible) {   // the arrow's tail sits on the drawn string and the shaft runs forward through the grip
+      fpCam.updateMatrixWorld(true);
+      const ap = fpCam.worldToLocal(bw.nock.getWorldPosition(_fpA)), dir = _fpB.copy(fpHand.position).sub(ap).normalize();
+      fpPull.position.copy(ap); fpPull.geometry = fpMitt.geometry;
+      fpNock.position.copy(ap).addScaledVector(dir, 0.17); fpNock.quaternion.setFromUnitVectors(_fpZ, dir);
+    }
     renderer.clearDepth(); renderer.render(fpScene, fpCam);
   }
   if (G.mode === 'play') updTags(); else if (tagEls.size) for (const el of tagEls.values()) el.style.display = 'none';
@@ -2434,14 +2931,14 @@ function netTick(dt) {
   netT = 0;
   if (G.mode !== 'play' || !G.R) { if (performance.now() - Net.lastUp > 3000) { Net.lastUp = performance.now(); Net.upd({ n: S.name, j: Net.j, t: -1 }); } return; }
   const o = { n: S.name, j: Net.j, rid: G.R.id };
-  if (me) Object.assign(o, { t: me.team, x: r2(me.pos.x), y: r2(me.pos.y), z: r2(me.pos.z), h: r2(me.yaw), p: r2(me.pitch), hp: Math.ceil(me.hp), a: me.alive ? 1 : 0, o: me.out ? 1 : 0, it: ITEMS.indexOf(me.held), bl: me.blade, ar: me.armor, sw: me.sw, kl: me.kills, fk: me.finals, bd: me.bedsBroken });
+  if (me) Object.assign(o, { t: me.team, x: r2(me.pos.x), y: r2(me.pos.y), z: r2(me.pos.z), h: r2(me.yaw), p: r2(me.pitch), hp: Math.ceil(me.hp), a: me.alive ? 1 : 0, o: me.out ? 1 : 0, it: ITEMS.indexOf(me.held), bl: me.blade, ar: me.armor, sw: me.sw, kl: me.kills, fk: me.finals, bd: me.bedsBroken, sn: (me.sneak ? 1 : 0) | (me.drawT > 0 ? 2 : 0) });
   else o.t = -1;
   if (G.host) {
     const now = performance.now();
     if (now - Net.lastBt > 95) {
       Net.lastBt = now;
       const arr = [];
-      for (const e of ents.values()) if (e.kind === 'bot') arr.push([e.id, r2(e.pos.x), r2(e.pos.y), r2(e.pos.z), r2(e.yaw), r2(e.pitch), Math.ceil(e.hp), e.alive ? 1 : 0, e.out ? 1 : 0, ITEMS.indexOf(e.held), e.blade, e.armor, e.sw, e.kills, e.finals, e.bedsBroken]);
+      for (const e of ents.values()) if (e.kind === 'bot') arr.push([e.id, r2(e.pos.x), r2(e.pos.y), r2(e.pos.z), r2(e.yaw), r2(e.pitch), Math.ceil(e.hp), e.alive ? 1 : 0, e.out ? 1 : 0, ITEMS.indexOf(e.held), e.blade, e.armor, e.sw, e.kills, e.finals, e.bedsBroken, e.drawT > 0 ? 2 : 0]);
       o.bt = JSON.stringify(arr);
     }
   }
@@ -2473,7 +2970,7 @@ if (navigator.webdriver) window.__bunk = {
   give(k, n) { me.cur[k] += n; updRes(true); }, tp(x, y, z) { me.pos.set(x, y, z); me.vel.set(0, 0, 0); },
   skip(sec) { G.R.st -= sec * 1000; },
   run(sec) { for (let i = 0; i < sec * 60; i++) { simulate(STEP); stepProjs(STEP); G.R.st -= STEP * 1000; if (i % 30 === 0) hostTick(); } rebuildDirty(true); }, step(n) { for (let i = 0; i < n; i++) simulate(STEP); }, look(y, p) { me.yaw = y; me.pitch = p; },
-  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
+  hold(h, p) { hitHeld = !!h; placeHeld = !!p; }, click() { clickSwing(); }, shootArrow, projs, tryAttack, BOTD, key(code, on) { keys[code] = !!on; }, tick(n) { for (let i = 0; i < n; i++) { simulate(STEP); if (me && me.alive) playerUpdate(STEP); } }, openShop, closeShop, pause, assistCell, playerUpdate, myTarget, get held() { return [hitHeld, placeHeld, placeCd]; }
 };
 })();
 

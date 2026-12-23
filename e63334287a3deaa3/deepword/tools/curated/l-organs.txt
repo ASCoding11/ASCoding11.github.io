@@ -90,6 +90,8 @@ bone marrow
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+pulmonary vein|pulmonary veins
 # ---- more spellings for organs the list already has
 heart|the heart|hart|cardiac organ
 brain|brains|the brain|brian
@@ -198,6 +200,1032 @@ Sebaceous glands|sebaceous gland|oil glands|oil gland
 # ---- argued over
 # Fluid-filled spaces in the body's connective tissue, put forward as an organ in 2018.
 Interstitium
+# ---- batch 26: organ parts, glands, nerves, named bones and muscles (each bone and muscle is an organ)
+Left ventricle
+Right ventricle
+Left atrium
+Right atrium
+Mitral valve|bicuspid valve
+Tricuspid valve
+Aortic valve
+Pulmonary valve
+Septum
+Pericardium
+Myocardium
+Endocardium
+Sinoatrial node|SA node
+Atrioventricular node|AV node
+Femoral artery
+Portal vein|hepatic portal vein
+Saphenous vein
+Thoracic duct
+Pleura|pleural membrane
+Sinuses|sinus|paranasal sinuses
+Turbinates|nasal conchae
+Glottis
+Soft palate
+Hard palate
+Gums|gum|gingiva
+Lips|lip
+Salivary gland
+Stomach lining
+Pylorus|pyloric sphincter
+Esophageal sphincter|lower esophageal sphincter|cardiac sphincter
+Small intestine
+Large intestine
+Villi|intestinal villi
+Peyer's patches
+Gallbladder duct|cystic duct
+Hepatic duct
+Pancreatic duct
+Islets of Langerhans|pancreatic islets
+Omentum|greater omentum
+Peritoneum
+Kidney
+Renal pelvis
+Nephrons|nephron
+Glomerulus|glomeruli
+Renal cortex
+Renal medulla
+Adrenal cortex
+Adrenal medulla
+Pituitary
+Anterior pituitary
+Posterior pituitary
+Thyroid gland
+Hypothalamus gland
+Pancreas gland
+Ovary
+Endometrium
+Bulbourethral glands|Cowper's glands
+Bartholin's glands
+Skene's glands
+Spermatic cord
+Umbilical cord
+Amniotic sac
+Frontal lobe
+Parietal lobe
+Temporal lobe
+Occipital lobe
+Corpus callosum
+Basal ganglia
+Pons
+Midbrain
+Prefrontal cortex
+Motor cortex
+Visual cortex
+Broca's area
+Wernicke's area
+Limbic system
+Ventricles of the brain|brain ventricles
+Meninges
+Dura mater
+Arachnoid mater
+Pia mater
+Choroid plexus
+Spinal nerves
+Sciatic nerve
+Vagus nerve
+Facial nerve
+Trigeminal nerve
+Ulnar nerve|funny bone nerve
+Median nerve
+Radial nerve
+Femoral nerve
+Phrenic nerve
+Auditory nerve|vestibulocochlear nerve|cochlear nerve
+Olfactory nerve
+Ganglia|ganglion
+Sclera
+Pupil
+Choroid
+Ciliary body
+Vitreous humor|vitreous body
+Aqueous humor
+Macula
+Fovea
+Optic disc
+Conjunctiva
+Eyelids|eyelid
+Eyelashes|eyelash
+Eyebrows|eyebrow
+Ossicles|ear bones
+Eustachian tube|auditory tube
+Ear canal
+Vestibule
+Taste receptors
+Olfactory epithelium
+Subcutaneous fat
+Fat|adipose tissue
+Cartilage
+Ligaments|ligament
+Tendons|tendon
+Achilles tendon
+Fascia
+Joints|joint
+Synovial membrane
+Meniscus
+Spinal disc|intervertebral disc|discs
+Spine|backbone|spinal column|vertebral column
+Vertebrae|vertebra
+Jawbone|jaw|mandible
+Maxilla|upper jaw
+Cheekbone|zygomatic bone
+Nasal bone
+Frontal bone
+Parietal bone
+Temporal bone
+Occipital bone
+Sphenoid bone
+Ethmoid bone
+Hyoid bone
+Collarbone|clavicle
+Shoulder blade|scapula
+Sternum|breastbone
+Ribs|rib|rib cage
+Humerus
+Radius
+Ulna
+Carpals|wrist bones
+Metacarpals
+Phalanges|finger bones
+Pelvis|hip bone|hipbone
+Ilium
+Ischium
+Pubis
+Sacrum
+Coccyx|tailbone
+Femur|thighbone|thigh bone
+Kneecap|patella
+Tibia|shinbone|shin bone
+Fibula
+Tarsals|ankle bones
+Talus
+Calcaneus|heel bone
+Metatarsals
+Toe bones
+Atlas
+Axis
+Scaphoid
+Biceps
+Triceps
+Deltoid|deltoids
+Pectorals|pecs|pectoralis major
+Abdominals|abs|rectus abdominis
+Obliques
+Trapezius|traps
+Latissimus dorsi|lats
+Rhomboids
+Erector spinae
+Gluteus maximus|glutes
+Gluteus medius
+Quadriceps|quads
+Hamstrings|hamstring
+Calf muscle|calves|gastrocnemius
+Soleus
+Tibialis anterior
+Adductors
+Hip flexors|iliopsoas|psoas
+Sartorius
+Rotator cuff
+Forearm muscles
+Intercostal muscles|intercostals
+Masseter
+Temporalis
+Sternocleidomastoid
+Platysma
+Orbicularis oculi
+Orbicularis oris
+Buccinator
+Heart muscle|cardiac muscle
+Smooth muscle
+Pelvic floor
+Serratus anterior
+Teres major
+Tonsil
+Palatine tonsils
+Lingual tonsil
+Lymph node
+Lacteals
+Liver lobes
+Hepatic artery
+Renal artery
+Renal vein
+# (merged into pulmonary vein)
+Navel|belly button|umbilicus
+Areola
+Uterine lining
+Womb
+Eccrine glands
+Ceruminous glands|earwax glands
+Meibomian glands
+Thyroid cartilage|Adam's apple
+Cricoid cartilage
+Arytenoid cartilage
+Voice box
+Windpipe
+Gullet|food pipe
+Rectal sphincter
+Pacinian corpuscles
+Meissner's corpuscles
+Retinal rods|rods
+Cones|retinal cones
+Optic chiasm
+Lateral geniculate nucleus
+Circumventricular organs
+Area postrema
+Subfornical organ
+Vomeronasal organ|Jacobson's organ
+Superior colliculus
+Inferior colliculus
+Substantia nigra
+Nucleus accumbens
+Caudate nucleus
+Putamen
+Globus pallidus
+Striatum
+Insula|insular cortex
+Cingulate cortex|cingulate gyrus
+Fornix
+Mammillary bodies
+Septum pellucidum
+Cerebral aqueduct
+Fourth ventricle
+Spinal canal
+Cauda equina
+Brachial plexus
+Solar plexus|celiac plexus
+Enteric nervous system|gut brain
+Sphincter of Oddi
+Ampulla of Vater
+Ileocecal valve
+Haustra
+Rugae
+Gastric glands
+Crypts of Lieberkuhn
+Brunner's glands
+Bile canaliculi
+Carotid body
+Aortic body
+Juxtaglomerular apparatus
+Loop of Henle
+Bowman's capsule
+Collecting duct
+Urinary tract
+Prostatic urethra
+Corpus luteum
+Ovarian follicles|follicles
+Seminiferous tubules
+Fimbriae
+Broad ligament
+Round ligament
+Linea alba
+Inguinal canal
+Malleus
+Incus
+Stapes
+Lunate
+Trapezium
+Trapezoid bone
+Capitate
+Hamate
+Pisiform
+Triquetrum
+Cuboid
+Navicular
+Cuneiform bones
+Lacrimal bone
+Palatine bone
+Vomer
+Inferior nasal concha
+Sesamoid bones
+Thoracic vertebrae
+Lumbar vertebrae
+Cervical vertebrae
+Floating ribs
+Xiphoid process
+Manubrium
+Acetabulum
+Brachialis
+Brachioradialis
+Pronator teres
+Supinator
+Flexor carpi radialis
+Extensor carpi radialis
+Flexor digitorum
+Extensor digitorum
+Thenar muscles
+Hypothenar muscles
+Lumbricals
+Interossei
+Supraspinatus
+Infraspinatus
+Teres minor
+Subscapularis
+Levator scapulae
+Pectoralis minor
+Coracobrachialis
+Anconeus
+Splenius capitis
+Scalene muscles|scalenes
+Transversus abdominis
+Internal oblique
+External oblique
+Quadratus lumborum
+Multifidus
+Gluteus minimus
+Piriformis
+Tensor fasciae latae
+Iliotibial band|IT band
+Rectus femoris
+Vastus lateralis
+Vastus medialis
+Vastus intermedius
+Biceps femoris
+Semitendinosus
+Semimembranosus
+Gracilis
+Adductor magnus
+Adductor longus
+Pectineus
+Popliteus
+Plantaris
+Peroneus longus|fibularis longus
+Tibialis posterior
+Extensor hallucis longus
+Flexor hallucis longus
+Plantar fascia
+Frontalis
+Occipitalis
+Zygomaticus
+Risorius
+Levator labii
+Depressor anguli oris
+Mentalis
+Corrugator supercilii
+Procerus
+Nasalis
+Pterygoid muscles
+Digastric muscle
+Mylohyoid
+Genioglossus
+Stapedius
+Tensor tympani
+Levator palpebrae
+Extraocular muscles|eye muscles
+Superior rectus
+Lateral rectus
+Superior oblique
+Cremaster
+Detrusor muscle
+External urethral sphincter
+Papillary muscles
+Chordae tendineae
+Bundle of His
+Purkinje fibers
+Aortic arch
+Abdominal aorta
+Subclavian artery
+Brachial artery
+Radial artery
+Ulnar artery
+Iliac artery
+Popliteal artery
+Tibial artery
+Mesenteric artery
+Splenic artery
+Celiac trunk
+Circle of Willis
+Basilar artery
+Vertebral artery
+Cephalic vein
+Basilic vein
+Median cubital vein
+Femoral vein
+Great saphenous vein
+Hepatic vein
+Splenic vein
+Azygos vein
+Subclavian vein
+Cisterna chyli
+Tonsillar crypts
+Spleen pulp|red pulp|white pulp
+Bone marrow cavity
+Periosteum
+Growth plate|epiphyseal plate
+Hyaline cartilage
+Articular cartilage
+Rotator cuff tendons
+Patellar tendon
+Anterior cruciate ligament|ACL
+Posterior cruciate ligament|PCL
+Medial collateral ligament|MCL
+Lateral collateral ligament|LCL
+Ulnar collateral ligament|UCL
+Labrum
+Bursa|bursae
+Temporomandibular joint|TMJ
+Knee joint
+Hip joint
+Shoulder joint
+Elbow joint
+Ankle joint
+Wrist joint
+Sacroiliac joint
+Pubic symphysis
+Sutures of the skull
+Mastoid process
+Sella turcica
+Foramen magnum
+Nasal septum
+Philtrum
+Frenulum
+Taste papillae
+Tonsillar pillars
+Pharyngeal tonsil
+Nasopharynx
+Oropharynx
+Laryngopharynx
+Vestibular folds|false vocal cords
+Carina
+Lobes of the lung|lung lobes
+Hilum
+Mediastinum
+Thoracic cavity
+Abdominal cavity
+Pelvic cavity
+Retroperitoneum
+Falciform ligament
+Ligamentum teres
+Hepatic lobule
+Gastric fundus|fundus
+Cardia
+Antrum
+Appendix vermiformis
+Teniae coli
+Rectal ampulla
+Renal capsule
+Renal papilla
+Renal calyx|calyces
+Trigone
+Urethral sphincter
+Uterine wall
+Myometrium
+Fallopian fimbriae
+Ovarian ligament
+Epoophoron
+Graafian follicle
+Corpus albicans
+Rete testis
+Tunica vaginalis
+Pituitary stalk|infundibulum
+Median eminence
+Pars intermedia
+Thyroid isthmus
+Thyroid lobes
+Adrenal zona glomerulosa
+Paraganglia
+Organ of Zuckerkandl
+Third ventricle
+Lateral ventricles
+Claustrum
+Habenula
+Locus coeruleus
+Raphe nuclei
+Red nucleus
+Reticular formation
+Vermis
+Cerebellar hemispheres
+Dentate nucleus
+Olivary nucleus|olive
+Pyramids of the medulla
+Cerebral peduncles
+Tectum
+Tegmentum
+Subthalamus
+Epithalamus
+Suprachiasmatic nucleus
+Pituitary fossa
+Entorhinal cortex
+Parahippocampal gyrus
+Angular gyrus
+Precentral gyrus
+Postcentral gyrus
+Central sulcus
+Sylvian fissure|lateral sulcus
+Orbitofrontal cortex
+Auditory cortex
+Somatosensory cortex
+Olfactory cortex
+Gustatory cortex
+Spinal ganglia|dorsal root ganglia
+Sympathetic chain
+Cranial nerves
+Hypoglossal nerve
+Glossopharyngeal nerve
+Accessory nerve
+Oculomotor nerve
+Trochlear nerve
+Abducens nerve
+Pudendal nerve
+Tibial nerve
+Peroneal nerve|fibular nerve
+Obturator nerve
+Intercostal nerves
+Lens capsule
+Zonules
+Trabecular meshwork
+Canal of Schlemm|Schlemm's canal
+Retinal pigment epithelium
+Lacrimal sac
+Nasolacrimal duct
+Tympanic cavity
+Oval window
+Round window
+Utricle
+Saccule
+Basilar membrane
+Tectorial membrane
+Endolymphatic sac
+Mastoid air cells
+Internal carotid artery
+External carotid artery
+Common carotid artery
+Internal jugular vein
+External jugular vein
+Superior vena cava
+Inferior vena cava
+Pulmonary trunk
+Left coronary artery
+Right coronary artery
+Circumflex artery
+Left anterior descending artery
+Coronary sinus
+Axillary artery
+Axillary vein
+Brachiocephalic artery|brachiocephalic trunk
+Brachiocephalic vein
+Thoracic aorta
+Ascending aorta
+Descending aorta
+Internal thoracic artery
+Intercostal arteries
+Gonadal artery
+Testicular artery
+Ovarian artery
+Uterine artery
+Internal iliac artery
+External iliac artery
+Common iliac artery
+Iliac vein
+Superior mesenteric artery
+Inferior mesenteric artery
+Superior mesenteric vein
+Inferior mesenteric vein
+Gastric artery
+Left gastric artery
+Gastroduodenal artery
+Facial artery
+Maxillary artery
+Lingual artery
+Temporal artery
+Superficial temporal artery
+Occipital artery
+Ophthalmic artery
+Central retinal artery
+Middle cerebral artery
+Anterior cerebral artery
+Posterior cerebral artery
+Communicating arteries
+Dorsalis pedis artery
+Posterior tibial artery
+Anterior tibial artery
+Peroneal artery
+Deep femoral artery
+Profunda femoris
+Digital arteries
+Palmar arch
+Plantar arch
+Small saphenous vein
+Popliteal vein
+Tibial veins
+Cerebral veins
+Dural venous sinuses
+Superior sagittal sinus
+Transverse sinus
+Sigmoid sinus
+Cavernous sinus
+Umbilical artery
+Umbilical vein
+Ductus arteriosus
+Foramen ovale
+Ductus venosus
+Hemiazygos vein
+Gonadal vein
+Vertebral veins
+Lymphatic duct
+Right lymphatic duct
+Axillary lymph nodes
+Cervical lymph nodes
+Inguinal lymph nodes
+Mesenteric lymph nodes
+Tubal tonsil
+Waldeyers ring
+Appendix lymph tissue
+Thymic lobes
+Hassalls corpuscles
+Germinal centres|germinal centers
+Frontal sinus
+Maxillary sinus
+Ethmoid sinus
+Sphenoid sinus
+Superior nasal concha
+Middle nasal concha
+Olfactory nerve endings
+Salivary ducts
+Parotid duct
+Pharyngeal constrictors
+Upper esophageal sphincter
+Gastric body
+Greater curvature
+Lesser curvature
+Pyloric antrum
+Lesser omentum
+Duodenal bulb
+Duodenojejunal flexure
+Hepatic flexure
+Splenic flexure
+Caudate lobe
+Quadrate lobe
+Right lobe of the liver
+Left lobe of the liver
+Common hepatic duct
+Pancreatic head
+Pancreatic tail
+Pancreatic body
+Accessory pancreatic duct
+Terminal bronchioles
+Respiratory bronchioles
+Alveolar sacs
+Upper lobe
+Middle lobe
+Lower lobe
+Visceral pleura
+Parietal pleura
+Pleural cavity
+Lingula
+Cricothyroid membrane
+Hyoid
+Kidney cortex
+Nephron loop
+Proximal convoluted tubule
+Distal convoluted tubule
+Afferent arteriole
+Efferent arteriole
+Peritubular capillaries
+Vasa recta
+Renal pyramids
+Renal columns
+Major calyx
+Minor calyx
+Ureteric orifice
+Bladder neck
+Fundus of the uterus
+Cervical canal
+Endocervix
+Milk ducts
+Lactiferous ducts
+Mammary lobules
+Decidua
+Chorion
+Amnion
+Yolk sac
+Spinal cord segments
+Conus medullaris
+Filum terminale
+Dorsal root
+Ventral root
+Dorsal root ganglion
+Grey matter|gray matter
+White matter
+Neocortex
+Left hemisphere
+Right hemisphere
+Gyri
+Sulci
+Longitudinal fissure
+Diencephalon
+Mesencephalon
+Rhombencephalon
+Forebrain
+Hindbrain
+Hypophysis
+Optic tract
+Optic radiation
+Lateral geniculate body
+Medial geniculate nucleus
+Pulvinar
+Nucleus basalis
+Ventral tegmental area
+Periaqueductal grey|periaqueductal gray
+Inferior olive
+Cuneate nucleus
+Gracile nucleus
+Vestibular nuclei
+Cochlear nuclei
+Superior olivary complex
+Hypothalamic nuclei
+Paraventricular nucleus
+Supraoptic nucleus
+Arcuate nucleus
+Ventromedial nucleus
+Lateral hypothalamus
+Anterior cingulate cortex
+Posterior cingulate cortex
+Precuneus
+Cuneus
+Lingual gyrus
+Fusiform gyrus
+Superior temporal gyrus
+Inferior frontal gyrus
+Middle frontal gyrus
+Superior frontal gyrus
+Supramarginal gyrus
+Dentate gyrus
+Subiculum
+Septal nuclei
+Olfactory tract
+Anterior commissure
+Posterior commissure
+Internal capsule
+External capsule
+Corona radiata
+Arachnoid granulations
+Subarachnoid space
+Epidural space
+Choroid layer
+Ciliary muscle
+Suspensory ligaments
+Anterior chamber
+Posterior chamber
+Blind spot
+Lacrimal puncta
+Tarsal plates
+Caruncle
+Plica semilunaris
+Pinna|auricle
+Earlobe
+Auditory ossicles
+Hammer
+Anvil
+Stirrup
+Cochlear duct
+Spiral ganglion
+Vestibular nerve
+Labyrinth
+Bony labyrinth
+Membranous labyrinth
+Ampullae
+Scala tympani
+Scala vestibuli
+Reissners membrane
+Stria vascularis
+Uvula of the bladder
+Lingual frenulum
+Circumvallate papillae
+Fungiform papillae
+Foliate papillae
+Filiform papillae
+Enamel
+Dentin
+Dental pulp
+Root canal
+Periodontal ligament
+Premolars
+Canines
+Incisors
+Baby teeth
+Arrector pili muscles
+Hypodermis
+Nail bed
+Nail matrix
+Apocrine glands
+Cranium
+Nasal concha
+Occipital condyles
+Styloid process
+Coronoid process
+Spinous process
+Transverse process
+Vertebral body
+Nucleus pulposus
+Annulus fibrosus
+Acromion
+Glenoid cavity
+Coracoid process
+True ribs
+False ribs
+Costal cartilage
+Olecranon
+Funny bone
+Trochlea
+Capitulum
+Radial head
+Hand bones
+Foot bones
+Femoral head
+Femoral neck
+Greater trochanter
+Lesser trochanter
+Tibial plateau
+Medial malleolus
+Lateral malleolus
+Iliac crest
+Obturator foramen
+Pubic bone
+Upper arm bone
+Sacral vertebrae
+Atlas vertebra
+Hip muscles
+Delts
+Hamstring muscles
+Achilles
+Peroneus brevis
+Extensor digitorum longus
+Flexor digitorum longus
+Abductor hallucis
+Abductor pollicis longus
+Opponens pollicis
+Flexor pollicis longus
+Extensor pollicis longus
+Palmaris longus
+Flexor carpi ulnaris
+Extensor carpi ulnaris
+Pronator quadratus
+Teres
+Rhomboid major
+Rhomboid minor
+Serratus posterior
+Psoas major
+Iliacus
+Obturator internus
+Obturator externus
+Gemellus
+Quadratus femoris
+Adductor brevis
+Levator ani
+Coccygeus
+Pubococcygeus
+External intercostals
+Internal intercostals
+Longus colli
+Omohyoid
+Sternohyoid
+Thyrohyoid
+Stylohyoid
+Geniohyoid
+Hyoglossus
+Styloglossus
+Palatoglossus
+Uvular muscle
+Lateral pterygoid
+Medial pterygoid
+Levator labii superioris
+Depressor labii inferioris
+Levator anguli oris
+Inferior rectus
+Medial rectus
+Inferior oblique
+Iris sphincter
+Iris dilator
+Auricular muscles
+Erector muscles
+Sphincter muscles
+Heart valves
+Semilunar valves
+Interventricular septum
+Interatrial septum
+Apex of the heart
+Fossa ovalis
+Moderator band
+Trabeculae carneae
+Atrial appendage
+Left atrial appendage
+Epicardium
+Pericardial sac
+Ligamentum arteriosum
+Brachial plexus nerves
+Lumbar plexus
+Sacral plexus
+Cervical plexus
+Celiac ganglion
+Stellate ganglion
+Superior cervical ganglion
+Sympathetic trunk
+Parasympathetic nerves
+Musculocutaneous nerve
+Axillary nerve
+Long thoracic nerve
+Genitofemoral nerve
+Ilioinguinal nerve
+Iliohypogastric nerve
+Lateral femoral cutaneous nerve
+Saphenous nerve
+Sural nerve
+Common peroneal nerve
+Deep peroneal nerve
+Superficial peroneal nerve
+Plantar nerves
+Digital nerves
+Greater occipital nerve
+Lingual nerve
+Chorda tympani
+Mandibular nerve
+Maxillary nerve
+Ophthalmic nerve
+Infraorbital nerve
+Recurrent laryngeal nerve
+Splanchnic nerves
+Neuromuscular junction
+Nerve endings
+Spleen capsule
+Bone marrow red|red bone marrow
+Yellow bone marrow
+Haversian canals
+Compact bone
+Spongy bone
+Medullary cavity
+Endosteum
+Epiphysis
+Diaphysis
+Metaphysis
+Tendon sheaths
+Plantar plate
+Deltoid ligament
+Anterior talofibular ligament
+Sacrospinous ligament
+Sacrotuberous ligament
+Inguinal ligament
+Iliofemoral ligament
+Ligamentum flavum
+Nuchal ligament
+Patellar ligament
+Annular ligament
+Transverse carpal ligament
+Carpal tunnel
+Tarsal tunnel
+Glenohumeral joint
+Acromioclavicular joint
+Sternoclavicular joint
+Atlantoaxial joint
+Facet joints
+Knuckles
+Rotator interval
+Femoral triangle
+Popliteal fossa
+Cubital fossa
+Diaphragmatic crura
+Esophageal hiatus
+Hepatic portal system
+Gastric pits
+Mucosa
+Submucosa
+Muscularis
+Serosa
+Myenteric plexus
+Submucosal plexus
+Liver sinusoids
+Gallbladder fundus
+Hepatopancreatic ampulla
+Pancreatic acini
+Spleen hilum
+Adrenal zona fasciculata
+Adrenal zona reticularis
+Thyroid follicles
+Neurohypophysis
+Adenohypophysis
+Pars tuberalis
+Uterine cavity
+Ovarian cortex
+Ovarian medulla
+Lymphoid organs
+Nasal vestibule
+Septal cartilage
+Alar cartilage
+Epiglottic cartilage
+Corniculate cartilage
+Cuneiform cartilage
+Tracheal rings
+Main bronchus
+Lobar bronchi
+Segmental bronchi
+Pulmonary capillaries
+Bronchial arteries
+Pulmonary lobules
+Thoracic diaphragm
+Pelvic diaphragm
+Urogenital diaphragm
+Prostate lobes
 
 [drop]
 

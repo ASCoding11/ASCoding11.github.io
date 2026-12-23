@@ -16,6 +16,13 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Faster and faster:': 'Cada vez más rápido:', 'every answer makes the next turn a little shorter, until someone pops. Then a new round starts with a new category, and the category also changes after a few answers.': 'cada respuesta acorta un poco el turno siguiente, hasta que alguien explota. Entonces empieza otra ronda con otra categoría; la categoría también cambia después de algunas respuestas.',
   'Keys:': 'Teclas:', 'Enter sends, M mutes.': 'Enter envía, M silencia.', 'Advertisement': 'Publicidad',
   "Answers are checked against Deepword's answer lists, written for these games. ·": 'Las respuestas se comparan con las listas de Deepword (en inglés), escritas para estos juegos. ·', 'Privacy': 'Privacidad',
+  // Deepword: its questions, its answer engine and how rare each answer is
+  "A Deepword game: the categories and answers are Deepword's, with its spellings and its lists of what people say. ·": 'Un juego de Deepword: las categorías y las respuestas son las de Deepword (en inglés), con sus formas de escribir y sus listas de lo que dice la gente. ·',
+  '‹ Deepword': '‹ Deepword', 'How deep?': '¿Qué tan profundo?',
+  "Every answer is checked against Deepword's answer bank, and the tag beside it says how rare it is, from Shallows (what most people say) down to Abyss. Rare answers don't score more; they're for bragging.": 'Cada respuesta se compara con el banco de respuestas de Deepword, y la etiqueta de al lado dice qué tan rara es, desde Shallows (lo que dice casi todo el mundo) hasta Abyss. Las respuestas raras no dan más puntos: son para presumir.',
+  "Answers come from Deepword's bank. The tag on each one says how rare it is: Shallows, Reef, Drop-off, Deep water or Abyss. Your deepest answer shows on the results.": 'Las respuestas salen del banco de Deepword. La etiqueta de cada una dice qué tan rara es: Shallows, Reef, Drop-off, Deep water o Abyss. Tu respuesta más profunda aparece en los resultados.',
+  'Checking the deep answers…': 'Revisando las respuestas profundas…', 'Deepest:': 'La más profunda:',
+  'Shallows': 'Bajíos', 'Reef': 'Arrecife', 'Drop-off': 'Talud', 'Deep water': 'Aguas profundas', 'Abyss': 'Abismo', 'Seafloor': 'Lecho marino',
   // lobby
   'Lobby': 'Sala', 'Start': 'Empezar', 'Fill to 4 with bots': 'Completar hasta 4 con bots', 'Copy invite link': 'Copiar invitación', 'Leave': 'Salir',
   'Public room': 'Sala pública', 'Room {r}': 'Sala {r}', 'Finding a room…': 'Buscando una sala…', 'Joining pf-{r}…': 'Entrando a pf-{r}…',

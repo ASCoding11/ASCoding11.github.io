@@ -270,6 +270,259 @@ mousehole
 boars head
 
 [add]
+# plural spellings that belong to the singular answer
+wolf creek pass
+elkhorn slough
+bear butte
+bear paw mountains
+grizzly peak
+grizzly bay
+antelope hills
+caribou mountains
+goat haunt
+bighorn basin
+bighorn river
+bighorn canyon
+ram river
+panther beach
+lynx lake
+beaver meadows
+otter cliff
+coyote gulch
+fox theatre
+crowsnest pass
+hawk ridge
+falcon dam
+whale rock
+tuna canyon
+clam beach
+mussel rock
+abalone cove
+lizard head pass
+rattlesnake ledge
+lion monument
+lions mound
+barengraben|bear pit
+barenpark
+hasenheide
+adlershof
+hirschgarten
+gansemarkt
+ochsenzoll
+ile aux cygnes
+rue du chat qui peche
+toro
+capo d'orso
+roccia dell'elefante
+ravenscourt park
+oxford circus
+oxford street
+wolf lake
+fox river grove
+beaver bay
+buck hill falls
+grouse creek
+pheasant run
+swan island
+swan falls
+vulture peak
+jay peak
+oriole park
+dragons back
+wolfsberg
+buffalo national river
+bison range
+wombat state forest
+bearsville
+wolfeboro
+fox point
+foxfield
+fox chapel
+elkton
+elk point
+elk rapids
+elk neck
+mooseheart
+buffalo creek
+buffalo center
+antelope wells
+deer river
+deerwood
+deer trail
+doe run
+fawn grove
+fawnskin
+tiger mountain
+horse creek
+horse heaven hills
+mustang island
+stallion springs
+burro mountains
+mule mountains
+cow hollow
+bull island
+bulls gap
+calf island
+ram island
+pigeon key
+duck key
+mallard
+swan quarter
+swanton
+crane beach
+heron lake
+pelican lake
+eagle harbor
+eagle butte
+eagle point
+eagle cap
+eagleville
+hawk point
+hawk springs
+falcon lake
+owl creek
+raven
+crow creek
+sparrows point
+blackbird
+swallow falls
+rooster rock
+bass harbor
+trout run
+carp lake
+herring bay
+seal harbor
+clam gulch
+halibut cove
+whale pass
+turtle creek
+rattlesnake island
+alligator point
+grasshopper glacier
+locust grove
+locust valley
+mink creek
+possum trot
+dogtown
+frog level
+bucktown
+canaryville
+bird rock
+pelican hill
+camel rock
+elephant rock
+hummingbird highway
+isla iguana
+caimanera
+cayo coco
+punta gallinas
+zorritos
+culebra
+lagarto
+isla de aves
+elephant trunk hill
+camel hill
+turtle head isle
+inujima
+torishima
+ushiku
+crocodile bridge
+hvalfjordur|hvalfjord
+bass rock
+bass strait
+horse island|horse islands
+bullock harbour
+sheeps head
+beaverlodge
+buffalo narrows
+fox creek
+pelican narrows
+eagle plains
+duck lake
+pigeon lake
+rabbit lake
+cow head
+# (merged into horse island)
+herring neck
+salmon cove
+trout river
+bird cove
+black duck
+fox harbour
+robin hoods bay
+wapiti river
+eaglehawk
+seal rocks
+whale beach
+platypus bay
+pigeon house mountain
+lion island
+bullsbrook
+hawks nest
+eagle farm
+mosquito creek
+porpoise bay
+oxshott
+oxted
+cowbridge
+ducklington
+ravenglass
+ravenscar
+ravenstonedale
+hawkhurst
+hawkesbury
+eaglescliffe
+eaglesham
+wrenbury
+finchingfield
+finchampstead
+swallowcliffe
+hartfield
+hindhead
+deerhurst
+wolverton
+wolvercote
+foxton locks
+bearsted
+badgers mount
+otterton
+ottery st mary
+ramsbottom
+lambourn
+sheepwash
+sheepy magna
+goatacre
+hogsthorpe
+horsforth
+horsey
+horsell
+ratby
+adderbury
+swanage
+swanley
+swanscombe
+ravenscraig
+crowthorne
+crowland
+horse and jockey
+katzenelnbogen
+hirschhorn
+hirschberg
+wolfratshausen
+wolfenbuttel
+falkenstein
+falkensee
+hahnenkamm
+ochsenkopf
+katzenbuckel
+gatorland
+monkey jungle
+parrot jungle
+lion country safari
+butterfly world
+bear country usa
+flamingo las vegas
+serpents mouth
 # Countries and capitals with an animal in the name (in the language the name comes from).
 Singapore|singapura|lion city
 Sierra Leone
@@ -480,6 +733,436 @@ Coral Bay
 # Dinosaurs, as the list already has them.
 Dinosaur Provincial Park
 Dinosaur Valley|dinosaur valley state park
+Bear Mountain State Park
+Black Bear Pass
+Bear Glacier
+Bearskin Lake
+Big Bear City
+Polar Bear Provincial Park
+Bear Run
+Bearden
+Wolfforth
+Wolfe City
+Wolf Rock
+Wolfgangsee
+Wolfach
+Wolfhagen
+Wolfern
+Fox Valley
+Foxwoods
+Foxcroft
+Foxhall
+Foxdale
+Foxley
+Foxholes
+Fox Cities
+Foxford
+Foxrock
+Fox Bay
+Fox Point Wisconsin
+Deer Creek
+Deer Island
+Deer Harbor
+Deersville
+Harthill
+Hartley
+Hartshorne
+Hart Fell
+Hartington
+Hartwell
+Hartsfield
+Hartshill
+Harts Pass
+Buck Island
+Buckhorn
+Buckeye
+Bucks County
+Buckinghamshire
+Buckingham
+Buckfastleigh
+Buckley
+Buckland
+Bucksport
+Buck Creek
+Buckhannon
+Roebuck
+Doe River
+Stagsden
+Hinderwell
+Elk Grove Village
+Elk Lake
+Elkins
+Elko
+Elk Creek
+Elk Ridge
+Elkhorn City
+Elkmont
+Elkview
+Elk Valley
+Wapiti
+Moose River
+Moose Mountain
+Moose Creek
+Moose Jaw River
+Moosonee
+Moosomin
+Caribou Island
+Caribou Hills
+Reindeer Island
+Reindeer Station
+Antelope Creek
+Antelope Flats
+Antelope Springs
+Springbok Flats
+Giraffe Manor
+Elephant Pass
+Elephant Mountain
+Elephant Hill
+Elephant Butte Lake
+Elephant Point
+Elephant Falls
+Olifantsfontein
+Leeuwkop
+Lions Bay
+Leonberg
+Tigerton
+Leopard Rock
+Panther Mountain
+Panther Hollow
+Puma Punku
+Cougar Mountain
+Jaguariuna
+Jaguaribe
+Wildcat Mountain
+Wildcat Canyon
+Wildcat Creek
+Cat Ba Island
+Catford Bridge
+Katzenstein
+Katzenbach
+Dog Island Florida
+Dogpatch
+Dog Lake
+Dog Creek
+Dog River
+Hound Point
+Horseshoe Lake
+Horse Lake
+Horse Mesa
+Horse Prairie
+Horse Thief Canyon
+Horse Thief Lake
+Horsefly
+Horsefly Lake
+Horseshoe Beach
+Horsetail Falls
+Horseneck Beach
+White Horse Hill
+Uffington White Horse
+Westbury White Horse
+Kilburn White Horse
+Horsens
+Cheval Blanc
+Caballo
+Caballo Lake
+Pony Express Trail
+Burro Creek
+Oxbow
+Oxbridge
+Oxenhope
+Oxhey
+Oxley
+Oxwich
+Oxenholme
+Ox Mountains
+Oxfordshire
+Bull Creek
+Bull Bay
+Bull Mountain
+Bullhead
+Toro Muerto
+Stierstadt
+Cow Island
+Cowpasture River
+Cow Creek
+Cowley
+Cowfold
+Cowdenbeath
+Cowden
+Cowling
+Cowpen Bewley
+Calf Creek
+Calfkiller River
+Vaca Key
+Vacaville
+Cayo Vaca
+Bison Peak
+Buffalo Lake
+Buffalo Springs
+Buffalo Bill Dam
+Buffalo Pound
+Buffalo City
+Yak Peak
+Camelford
+Vicuna
+Sheep Island
+Sheep Rock
+Sheep Creek
+Sheep Haven
+Sheepscot River
+Ramsey
+Ramsey Island
+Ramsbury
+Ramsden
+Lamb Island
+Lambton
+Lambley
+Lamb Holm
+Goat Peak
+Ziegenhals
+Swinemunde
+Swindon
+Swinford
+Swineshead
+Boarhunt
+Sow River
+Rabbit Key
+Rabbit Mountain
+Conejos
+Hare Island
+Hare Street
+Harefield
+Harewood
+Harelaw
+Muizenberg
+Ratcliffe
+Rattlesnake Mountain
+Rattlesnake Point
+Raton Pass
+Squirrel Island
+Mole Valley
+Mole River
+Molesey
+Badger Creek
+Badger Mountain
+Otter Lake
+Otterburn Park
+Otterbourne
+Otterbein
+Ottershaw
+Ermine Street
+Marten River
+Raccoon Island
+Raccoon Mountain
+Raccoon Key
+Porcupine Hills
+Beaver Valley
+Beaver Hills
+Beaverhead
+Beaver Harbour
+Beaverbrook
+Muskrat Lake
+Batman
+Bracken Bat Cave
+Monkey Point
+Monkey Hill
+Monkey Beach
+Ape Hill
+Kangaroo Flat
+Kangaroo Ground
+Wombat Hill
+Dingo Beach
+Emu Bay
+Emu Point
+Emu Heights
+Eagle Bay
+Eagle Island
+Eagle Peak
+Eagle Falls
+Eagle Grove
+Eagle Valley
+Eagle Ridge
+Eagles Mere
+Eaglesfield
+Arnhem
+Arnhem Land
+Adlergebirge
+Hawk Inlet
+Hawk Hill
+Hawkesbury River
+Hawkinge
+Falcon Field
+Falcon Island
+Falconbridge
+Kite Hill
+Buzzard Point
+Vulture Mine
+Vulture Mountains
+Ravenna
+Ravenshead
+Ravensworth
+Ravensbourne
+Ravenstone
+Rabenau
+Crowborough
+Crowfield
+Crowhurst
+Crowle
+Rookwood
+Rooksbridge
+Magpie River
+Jay Em
+Blue Jay
+Bluebird Canyon
+Robins Island
+Sparrow Lake
+Sparrowbush
+Sparrowpit
+Finchley Road
+Larkhill
+Larkfield
+Swallowfield
+Martin Mere
+Swift Current
+Swift River
+Swiftwater
+Kingfisher Lake
+Kingfisher Bay
+Heron Bay
+Heronsgate
+Crane Lake
+Crane Creek
+Cranbrook
+Cranford
+Cranleigh
+Cranwell
+Kranichfeld
+Flamingo Beach
+Pelican Point
+Cormorant Island
+Albatross Bay
+Gull Island
+Swanbourne
+Swansea Bay
+Swanston
+Gander Lake
+Gander River
+Duck Creek
+Duck Island
+Duck Hill
+Duck Mountain
+Duck Bay
+Grebe Lake
+Henley
+Henfield
+Chicken Key
+Cockburn
+Cockermouth
+Cockfosters
+Capon Bridge
+Turkey Mountain
+Turkey Hill
+Turkey Island
+Turkeytown
+Partridge Island
+Pheasant Branch
+Quail Valley
+Quail Creek
+Pavo
+Dove Lake
+Dovedale
+Dove Holes
+Pigeon Island
+Pigeon Cove
+Moa Point
+Kea Point
+Weka Pass
+Snake Creek
+Snake Valley
+Snake Range
+Snake Alley
+Boa Vista
+Serpent Island
+Serpentine
+Lizard Peninsula
+Crocodile Lake
+Alligator Creek
+Alligator Reef
+Turtle River
+Terrapin Point
+Frog Lake
+Frog Pond
+Toad River
+Salamander Bay
+Fish River Canyon
+Fishers Island
+Fishbourne
+Fishponds
+Fishtown
+Salmon Bay
+Salmon Falls
+Troutville
+Pike Creek
+Pikes Peak
+Bass Islands
+Bass River
+Codfish Island
+Cape Cod Bay
+Herring Island
+Mackerel Cove
+Shark Island
+Shark Fin Cove
+Tiburon Island
+Stingray City
+Stingray Point
+Manta Point
+Sturgeon Lake
+Sturgeon River
+Sunfish Lake
+Whitefish Bay
+Whitefish Point
+Oyster Point
+Oysterhaven
+Cockle Bay
+Cockle Creek
+Mosquito Pass
+Mosquito Creek Lake
+Beeston
+Locust Point
+Butterfly Beach
+Whale Rock Reservoir
+Hvalba
+Seal Cove
+Selsey
+Sealand
+Sea Lion Island
+Beluga Point
+Dinosaur National Monument
+Dinosaur Ridge
+Mammoth Spring
+Drakensberg
+Drachenfels
+Phoenix Islands
+Pegasus Bay
+Cayman Trench
+Gran Canaria
+Bahia de los Cochinos
+Isla de la Tortuga
+Culebrita
+Isla de Patos
+Patos
+Gaviota
+Pato Branco
+Jacareacanga
+Capivari
+Pombal
+Cabra
+Eaglehawk Neck|eagle hawk neck
+Hawke's Bay|hawkes bay
+Horseshoe Falls
+Komodo Island|komodo
+Corvo Island|corvo
+Hogsmill River
 
 [drop]
 

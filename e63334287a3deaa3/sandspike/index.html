@@ -6,7 +6,9 @@
 <script src="/e63334287a3deaa3/sandspike/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sandspike</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/sandspike/">
+<meta name="description" content="Sandspike: beach volleyball in side view, two a side or one-on-one. Free to play in your browser.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0f2b3d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,8 +67,10 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 .tm .sv{position:absolute;top:5px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.25);opacity:0;transition:opacity .2s}
 .tm.a .sv{left:7px}.tm.b .sv{right:7px}
 .tm.srv .sv{opacity:1}
+.tm .st{display:none;font:900 13px/1 var(--f-u);min-width:20px;padding:3px 4px;border-radius:6px;background:rgba(255,255,255,.14);color:var(--ink);text-align:center}
+#hud.sets .st{display:inline-block}
 .tm .tc{position:absolute;left:0;right:0;bottom:3px;display:flex;gap:4px;justify-content:center}
-.tm .tc i{width:16px;height:4px;border-radius:99px;background:rgba(255,255,255,.14)}
+.tm .tc i{width:18px;height:6px;border-radius:99px;background:rgba(255,255,255,.18)}
 .tm .tc i.on{background:var(--sun)}
 .tm.flash .sc{animation:scflash .7s ease-out}
 @keyframes scflash{0%{transform:scale(1.6);color:var(--sun)}100%{transform:scale(1)}}
@@ -84,6 +88,7 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 .panel ul{margin:0 0 12px;padding:0 0 0 18px;text-align:left;color:var(--ink-2);font-size:14.5px;line-height:1.45}
 .panel li{margin:0 0 6px}
 .panel li b{color:var(--ink)}
+.hh{margin:4px 0 6px;font:400 18px var(--f-d);letter-spacing:.03em;color:var(--ink);text-align:left}
 .btns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta,.ghost{display:block;width:100%;border-radius:14px;padding:11px 14px;font:400 18px var(--f-d);letter-spacing:.03em;text-decoration:none;text-align:center}
@@ -113,6 +118,8 @@ body.touch .touchonly{display:revert!important}
 .kb2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0;text-align:left}
 .kb2 .kc{border:1px solid var(--line);border-radius:14px;padding:7px 10px 8px;background:rgba(0,0,0,.16)}
 .kb2 .kh{font:400 15px var(--f-d);letter-spacing:.05em;margin-bottom:3px}
+.kb2 .kc{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.kb2 .kh{grid-column:1/-1}
 .kb2 .kr{display:flex;gap:6px;font-size:13px;line-height:1.5;color:var(--ink-2)}
 .kb2 .kr b{color:var(--ink);font-weight:900;min-width:0;white-space:nowrap}
 
@@ -152,6 +159,10 @@ body.touch .touchonly{display:revert!important}
 .lpick{flex-wrap:wrap;justify-content:center}
 .lopts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:10px 0 2px}
 .rec{font-size:12.5px;color:var(--ink-3);font-weight:800;min-height:1.2em;margin:0}
+.mode .seg{display:flex}
+.mode .seg button{flex:1;padding:7px 4px}
+.typ button.on{background:var(--sun);color:#3d2100}
+.mode .rec{margin:0;font-size:12.5px;line-height:1.25}
 .opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin:12px 0 0}
 .opt{display:inline-flex;align-items:center;gap:7px;font:800 13.5px var(--f-u);color:var(--ink-2)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin-top:12px}
@@ -192,8 +203,14 @@ body.touch .touchonly{display:revert!important}
 .selfoot .cta{flex:1}
 .selhelp{margin:8px 0 0;font-size:12.5px;color:var(--ink-3);font-weight:700}
 
+/* four places to fill in doubles: your side, then theirs */
+.slots.four{grid-template-columns:1fr 1fr}
+.slots.four .slot{min-height:46px;padding:5px 10px}
+.slots.four .slot .nm{font-size:19px}
+
 /* Results */
-#over .panel{width:min(520px,100%)}
+#over .panel{width:min(560px,100%)}
+.setl{margin:0 0 6px;font:800 15px var(--f-u);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .win{font:400 40px/1 var(--f-d);letter-spacing:.02em;margin:2px 0 6px}
 .final{font:400 54px/1 var(--f-d);margin:0 0 4px;font-variant-numeric:tabular-nums}
 .final .d{color:var(--ink-3);margin:0 .2em}
@@ -213,8 +230,18 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
 #banner .vs{display:flex;align-items:center;gap:16px;justify-content:center}
 #banner .vs .x{font-size:30px;color:var(--ink-3)}
+#banner .vs.duo .t{font-size:clamp(20px,4.4vw,44px)}
+#banner .vs.duo .x{font-size:20px}
 #toast{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3;padding:6px 14px;border-radius:99px;
   background:rgba(8,22,34,.75);border:1px solid var(--line);font:800 14px var(--f-u);white-space:nowrap;pointer-events:none;transition:opacity .3s}
+
+/* The coach: the key for the moment, in a first match (or whenever it's switched on) */
+#coach{position:absolute;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px);
+  padding:7px 14px 7px 9px;border-radius:14px;background:rgba(8,22,34,.86);border:2px solid var(--line);font:800 17px/1.2 var(--f-u);pointer-events:none}
+#coach.go{border-color:var(--good);background:rgba(10,52,44,.92)}
+#coach.off{opacity:0}
+#coach kbd{font:400 17px/1 var(--f-d);letter-spacing:.02em;padding:6px 10px;border-radius:9px;background:var(--sun);color:#3d2100;box-shadow:0 3px 0 #b8680a;white-space:nowrap}
+#coach kbd:empty,#coach span:empty{display:none}
 
 /* Touch buttons (against the bot). They sit in the band of sand under the court. */
 #touch{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -245,7 +272,7 @@ body.touch.playing #touch{display:block}
   .modes{grid-template-columns:1fr}
   .mode{flex-direction:row;flex-wrap:wrap;align-items:center}
   .mode .go{flex:1 1 200px}
-  .mode .play{margin:0;flex:none;width:auto;padding:10px 18px}
+  .mode .play{margin:0;flex:1 1 100%;padding:10px 18px}
   .mode .seg,.mode .rec,.mode .txt,.mode .nrow{flex:1 1 100%}
   .grid{grid-template-columns:repeat(5,1fr);gap:6px}
   .card .bars{display:none}
@@ -263,6 +290,15 @@ body.touch.playing #touch{display:block}
   #back .lbl{display:none}
   .slots{grid-template-columns:1fr}
   .slot{min-height:0;padding:6px 10px}
+  .slots.four .slot{gap:6px;padding:5px 7px}
+  .slots.four .slot .who{font-size:11.5px;padding:2px 5px}
+  .slots.four .slot .nm{font-size:16px}
+  .slots.four .slot .tg,.slots.four .slot .rd,.slots.four .slot br{display:none}
+  .tm .sv{top:3px;width:7px;height:7px}
+  .tm.a .sv{left:3px}.tm.b .sv{right:3px}
+  #coach{font-size:15px;padding:6px 10px 6px 7px;width:max-content}
+  #coach kbd{font-size:15px;padding:5px 8px}
+  .box th,.box td{padding:4px 3px;font-size:13px}
   .card .nm{font-size:15px}
   .card .tg{display:none}
   #banner .t{font-size:38px}
@@ -305,7 +341,16 @@ body.touch.playing #touch{display:block}
   .win{font-size:30px}
   .final{font-size:40px}
   .box th,.box td{padding:2px 6px}
+  #over .panel{padding:8px 16px 10px}
+  #over .win{font-size:24px;margin:0}
+  #over .final{font-size:30px;margin:0 0 2px}
+  #over .note{margin:0}
+  #over .box{margin:2px 0;font-size:13px}
+  #over .btns{flex-direction:row;margin-top:6px}
+  #over .btns>*{flex:1}
+  #banner:not([hidden])~#coach{opacity:0}
 }
+#toast:not([hidden])~#coach{opacity:0}
 
 /* Controls panel (../keybinds.js) */
 :root{--kb-bg:var(--panel);--kb-fg:var(--ink);--kb-muted:var(--ink-2);--kb-line:var(--line);--kb-accent:var(--sun);--kb-accent-ink:#3d2100;--kb-warn:#ff8f7a;
@@ -314,19 +359,20 @@ body.touch.playing #touch{display:block}
   --kb-backdrop:rgba(6,18,28,.6);--kb-blur:5px;--kb-pad:20px 22px 18px;--kb-width:520px}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="sandspike" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="sandspike" data-name="Sandspike" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body class="inmenu">
 <div id="app">
-  <canvas id="cv" aria-label="Sandspike: a one-on-one beach volleyball court"></canvas>
+  <canvas id="cv" aria-label="Sandspike: a beach volleyball court"></canvas>
 
   <div id="bar">
     <a id="back" href="/e63334287a3deaa3/" title="Back to the Back Room">‹ <span class="lbl">Back</span></a>
     <div id="mid">
       <div id="hud" data-noi18n>
-        <div class="tm a" id="tmA"><i class="sv"></i><span class="nm" id="nmA">P1</span><span class="sc" id="scA">0</span><span class="tc" id="tcA"><i></i><i></i><i></i></span></div>
+        <div class="tm a" id="tmA"><i class="sv"></i><span class="nm" id="nmA">P1</span><span class="st" id="stA">0</span><span class="sc" id="scA">0</span><span class="tc" id="tcA"><i></i><i></i><i></i></span></div>
         <div class="md"><span id="goal">TO 7</span><span id="sub"></span></div>
-        <div class="tm b" id="tmB"><i class="sv"></i><span class="sc" id="scB">0</span><span class="nm" id="nmB">P2</span><span class="tc" id="tcB"><i></i><i></i><i></i></span></div>
+        <div class="tm b" id="tmB"><i class="sv"></i><span class="sc" id="scB">0</span><span class="st" id="stB">0</span><span class="nm" id="nmB">P2</span><span class="tc" id="tcB"><i></i><i></i><i></i></span></div>
       </div>
     </div>
     <button class="ib" id="pauseBtn" type="button" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
@@ -335,6 +381,7 @@ body.touch.playing #touch{display:block}
 
   <div id="banner" hidden></div>
   <div id="toast" hidden></div>
+  <div id="coach" data-noi18n hidden><kbd id="coK"></kbd><span id="coT"></span></div>
 
   <div id="touch" aria-hidden="true">
     <div id="tMove" data-no-ad-refresh><span id="tL"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7z"/></svg></span><span id="tR"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7z"/></svg></span></div>
@@ -345,21 +392,23 @@ body.touch.playing #touch{display:block}
   <div class="ov" id="menu">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="logoT">
       <h1 class="logo" id="logoT" data-noi18n><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fffaf0" stroke="#173246" stroke-width="2.5"/><path d="M20 2c-6 7-6 13 0 18s6 12 0 18" fill="none" stroke="#2f8fd6" stroke-width="3"/><path d="M3 15c8 2 13 0 17 5s10 6 17 3" fill="none" stroke="#ffc94a" stroke-width="3"/></svg>SAND<span class="s">SPIKE</span></h1>
-      <p class="tag">One-on-one beach volleyball. Bump, set, jump and spike it past a bot or a friend, on one keyboard or online.</p>
+      <p class="tag">Beach volleyball, two a side or one-on-one. Bump, set, jump at the net and spike it past them.</p>
       <div class="modes">
         <div class="mode bot">
-          <button class="go" id="botGo" type="button"><span class="t">Vs Bot</span><span class="s">Four levels, from a lazy lob to a wall at the net.</span></button>
+          <button class="go" id="botGo" type="button"><span class="t">Vs Bots</span><span class="s" id="botS"></span></button>
+          <div class="seg typ" id="typSeg" role="group" aria-label="Match type"><button type="button" data-v="duo">Doubles 2v2</button><button type="button" data-v="solo">One-on-one</button></div>
           <div class="seg" id="lvlSeg" role="group" aria-label="Bot level"><button type="button" data-v="easy">Easy</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="hard">Hard</button><button type="button" data-v="expert">Expert</button></div>
           <p class="rec" id="botRec" data-noi18n></p>
           <button class="cta play" id="botPlay" type="button">Play</button>
         </div>
         <div class="mode two">
-          <button class="go" id="twoGo" type="button"><span class="t">2 Players</span><span class="s">Same keyboard (WASD against the arrows), or two controllers.</span></button>
+          <button class="go" id="twoGo" type="button"><span class="t">2 Players</span><span class="s" id="twoS"></span></button>
+          <div class="seg typ" id="typ2Seg" role="group" aria-label="Match type"><button type="button" data-v="team">Partners</button><button type="button" data-v="rival">Rivals</button><button type="button" data-v="solo">1v1</button></div>
           <p class="rec touchonly" id="twoNote">Needs a keyboard or two controllers.</p>
           <button class="cta play" id="twoPlay" type="button">Play</button>
         </div>
         <div class="mode net">
-          <button class="go" id="netGo" type="button"><span class="t">Online 1v1</span><span class="s">Play a friend on another computer or phone.</span></button>
+          <button class="go" id="netGo" type="button"><span class="t">Online 1v1</span><span class="s">Play a friend on another computer or phone. Doubles isn't online.</span></button>
           <input class="txt" id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Your name" aria-label="Your name">
           <div class="nrow"><span class="pre" data-noi18n>vb-</span><input class="txt" id="room" maxlength="17" autocomplete="off" spellcheck="false" placeholder="code" aria-label="Room code"><button class="ghost small" id="joinRoom" type="button">Join</button></div>
           <p class="rec" id="netMsg" data-noi18n></p>
@@ -367,8 +416,14 @@ body.touch.playing #touch{display:block}
         </div>
       </div>
       <div class="opts">
-        <span class="opt"><span>Match</span><span class="seg" id="toSeg" role="group" aria-label="Match length"><button type="button" data-v="7">Quick · to 7</button><button type="button" data-v="15">Standard · to 15</button></span></span>
+        <span class="opt"><span>Match</span><span class="seg" id="toSeg" role="group" aria-label="Match length"><button type="button" data-v="7">Quick · to 7</button><button type="button" data-v="15">Standard · to 15</button><button type="button" data-v="3" title="Two sets to 21, and a third to 15 if it's one set all">Full match · best of 3</button></span></span>
         <span class="opt"><span>Beach</span><span class="seg" id="beachSeg" role="group" aria-label="Beach"><button type="button" data-v="0">Noon</button><button type="button" data-v="1">Sunset</button><button type="button" data-v="2">Night</button></span></span>
+      </div>
+      <div class="opts helps">
+        <label class="sw" title="Names the key for the moment. It switches itself off after your first full match."><input type="checkbox" id="coachSw"> Coach</label>
+        <label class="sw" title="A ring where the ball will land, closing as the moment to hit it comes"><input type="checkbox" id="aidSw"> Landing marks</label>
+        <label class="sw" title="Doubles: your player runs to the ball while you hold no direction"><input type="checkbox" id="autoSw"> Auto-run</label>
+        <label class="sw" title="Doubles: change ends every 7 points, or every 5 in a set to 15"><input type="checkbox" id="endsSw"> Switch ends</label>
       </div>
       <div class="kb2 kbonly" id="menuKeys"></div>
       <div class="foot">
@@ -386,6 +441,8 @@ body.touch.playing #touch{display:block}
       <div class="slots">
         <button class="slot s1" id="slot1" type="button"><span class="who" id="who1">P1</span><span><span class="nm" id="sn1" data-noi18n></span><br><span class="tg" id="st1"></span></span><span class="rd" id="rd1"></span></button>
         <button class="slot s2" id="slot2" type="button"><span class="who" id="who2">P2</span><span><span class="nm" id="sn2" data-noi18n></span><br><span class="tg" id="st2"></span></span><span class="rd" id="rd2"></span></button>
+        <button class="slot s2" id="slot3" type="button" hidden><span class="who" id="who3">P3</span><span><span class="nm" id="sn3" data-noi18n></span><br><span class="tg" id="st3"></span></span><span class="rd" id="rd3"></span></button>
+        <button class="slot s2" id="slot4" type="button" hidden><span class="who" id="who4">P4</span><span><span class="nm" id="sn4" data-noi18n></span><br><span class="tg" id="st4"></span></span><span class="rd" id="rd4"></span></button>
       </div>
       <div class="grid" id="grid"></div>
       <p class="selhelp kbonly" id="selKeys"></p>
@@ -396,9 +453,20 @@ body.touch.playing #touch{display:block}
   <div class="ov" id="helpOv" hidden>
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="helpT">
       <h2 id="helpT">How to play</h2>
+      <h3 class="hh">Doubles</h3>
+      <ul>
+        <li><b>Bump, set, spike.</b> Your side gets up to three touches, and <b>nobody touches it twice in a row</b>. When the ball comes to you, stand in the ring and press Hit: first it's a bump to your partner, then a set, then over the net.</li>
+        <li><b>Spike:</b> when your partner sets the ball, run in, jump and Hit at the top. Your player steps across the court to the ball by themselves; you run along it.</li>
+        <li><b>Pick the shot:</b> nothing held is hard across the court, <b>toward the net</b> is a short cut shot, <b>away</b> is a pokey just over the block. Hold <b>Down</b>, or press Jump again in the air, to go <b>down the line</b> (away and down the line is a high roll shot into the corner).</li>
+        <li><b>Block:</b> jump at the net as they swing. It counts as your side's first touch, and you may play the next one too. Hold toward the net to push it down, away to pop it up softly.</li>
+        <li><b>Dig and dive:</b> press Hit when a ball is dropping just out of reach.</li>
+        <li><b>Your partner</b> takes the job you leave: come up to the net and they drop back, stay back and they go up to block.</li>
+        <li><b>Serve</b> without jumping for a float that drifts, or jump first for a fast one. Partners take turns to serve, and you change ends every 7 points (every 5 in a set to 15).</li>
+      </ul>
+      <h3 class="hh">One-on-one</h3>
       <ul>
         <li>Make the ball land on the other side. If it lands on your side, or <b>your touch sends it out</b>, they score. Whoever wins the rally serves next.</li>
-        <li><b>Serve:</b> hold Hit to power up, let go to serve. Too little and it hits the net, too much and it flies long. Jump before you let go for a fast <b>jump serve</b>.</li>
+        <li><b>Serve:</b> hold Hit to power up, let go in the green to serve. Too little and it hits the net, too much and it flies long. Jump before you let go for a fast <b>jump serve</b>.</li>
         <li><b>Hit on the sand</b> is a bump: high and soft, to the front of your court. Hold toward the net to <b>bump it over</b>.</li>
         <li><b>Hold back and Hit</b> to set the ball up for yourself, then jump near the net and Hit to <b>spike</b>.</li>
         <li>Aim a spike with left and right: <b>toward the net</b> is short and sharp, <b>nothing</b> is deep, <b>back</b> is a soft tip over the net.</li>
@@ -410,16 +478,18 @@ body.touch.playing #touch{display:block}
         <dt><span data-kb="p1left p1right" data-kb-sep=" "></span></dt><dd>Move</dd>
         <dt><span data-kb="p1jump" data-kb-sep=" · "></span></dt><dd>Jump</dd>
         <dt><span data-kb="p1hit" data-kb-sep=" · "></span></dt><dd>Hit (hold to serve)</dd>
+        <dt><span data-kb="p1down" data-kb-sep=" · "></span></dt><dd>Down the line (doubles)</dd>
         <dt class="hd c2">Player 2</dt>
         <dt><span data-kb="p2left p2right" data-kb-sep=" "></span></dt><dd>Move</dd>
         <dt><span data-kb="p2jump" data-kb-sep=" · "></span></dt><dd>Jump</dd>
         <dt><span data-kb="p2hit" data-kb-sep=" · "></span></dt><dd>Hit (hold to serve)</dd>
+        <dt><span data-kb="p2down" data-kb-sep=" · "></span></dt><dd>Down the line (doubles)</dd>
         <dt class="hd">Both</dt>
         <dt>Esc · <span data-kb="mute" data-kb-short></span></dt><dd>Pause · sound</dd>
         <dt>Controller</dt><dd>Stick or d-pad to move, A to jump, X or B to hit</dd>
       </dl>
       <p class="kbonly">Against the bot, either player's keys work.</p>
-      <ul class="touchonly"><li><b>◀ ▶</b> move. <b>JUMP</b> jumps. <b>HIT</b> hits: hold it to power a serve, and hold the arrow away from the net as you tap it to set.</li></ul>
+      <ul class="touchonly"><li><b>◀ ▶</b> move. <b>JUMP</b> jumps. <b>HIT</b> hits: hold it to power a serve, and hold the arrow away from the net as you tap it to set.</li><li>In doubles, <b>JUMP</b> turns into <b>LINE</b> while you're in the air: tap it to hit down the line.</li></ul>
       <div class="btns"><button class="cta" id="helpGo" type="button">Got it</button></div>
     </div>
   </div>
@@ -467,6 +537,7 @@ body.touch.playing #touch{display:block}
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="winT">
       <div class="win" id="winT" data-noi18n></div>
       <div class="final" data-noi18n><span id="fA">0</span><span class="d">–</span><span id="fB">0</span></div>
+      <div class="setl" id="setL" hidden data-noi18n></div>
       <div class="note" id="overNote" hidden data-noi18n></div>
       <table class="box" id="boxT" data-noi18n></table>
       <div class="btns">
@@ -556,6 +627,7 @@ body.touch.playing #touch{display:block}
     var S = {
       seed: (o.seed >>> 0) || 1, t: 0, ev: [], flip: false,
       to: o.to || 7, score: [0, 0], over: false, winner: -1,
+      best: 1, setN: 1, sets: [0, 0], done: [], newSet: false, first: 0,
       P: [mkPlayer(0, o.chars[0]), mkPlayer(1, o.chars[1])],
       ball: { x: 0, y: 2, vx: 0, vy: 0, hid: 0, rest: false },
       phase: 'serve', server: 0, side: -1, touch: 0, lastHit: -1, lastKind: '', deadT: 0, rallyN: 0, rallyT: 0, rallyHits: 0,
@@ -567,9 +639,17 @@ body.touch.playing #touch{display:block}
       S.P[i].bot = { L: L, lvl: bots[i], hid: -1, seeAt: 0, e: 0, plan: null, nextThink: 0, srvFor: -1 };
       S.P[i].spdMul = L.spd;
     }
+    if (o.best === 3) { S.best = 3; S.to = 21; }        // a full match: two sets to 21, and a third to 15
     for (var k = 0; k < 5; k++) rnd(S);
-    setupServe(S, rnd(S) < 0.5 ? 0 : 1);
+    S.first = rnd(S) < 0.5 ? 0 : 1;
+    setupServe(S, S.first);
     return S;
+  }
+  // the next set of a full match: the other player serves first in the second, a coin toss decides the third
+  function nextSet(S) {
+    S.newSet = false; S.setN++; S.score = [0, 0]; S.to = S.setN === 3 ? 15 : 21;
+    ev(S, 'newset', { n: S.setN });
+    setupServe(S, S.setN === 2 ? 1 - S.first : rnd(S) < 0.5 ? 0 : 1);
   }
   function setupServe(S, s) {
     S.phase = 'serve'; S.server = s; S.side = -1; S.touch = 0; S.lastHit = -1; S.lastKind = ''; S.rallyN++; S.rallyT = 0; S.rallyHits = 0;
@@ -756,7 +836,10 @@ body.touch.playing #touch{display:block}
     S.longest = Math.max(S.longest, S.rallyHits);
     S.phase = 'dead'; S.deadT = 0; S.nextServer = w;
     var a = S.score[w], bb = S.score[l];
-    if (a >= S.to && a - bb >= 2) { S.over = true; S.winner = w; }
+    if (a >= S.to && a - bb >= 2) {
+      if (S.best === 3) { S.sets[w]++; S.done.push(S.score.slice()); }
+      if (S.best !== 3 || S.sets[w] > 1) { S.over = true; S.winner = w; } else S.newSet = true;
+    }
     ev(S, 'point', { w: w, why: why, kind: S.lastKind, by: S.lastHit, over: S.over, x: S.ball.x });
   }
 
@@ -787,6 +870,7 @@ body.touch.playing #touch{display:block}
         b.vy -= GB * DT; b.x += b.vx * DT; b.y += b.vy * DT;
         if (b.y <= BR) { b.y = BR; if (Math.abs(b.vy) > 1.2) { b.vy = -b.vy * 0.3; b.vx *= 0.5; } else { b.vy = 0; b.vx = 0; b.rest = true; } }
       }
+      if (S.newSet) { if (S.deadT > 3.2) nextSet(S); return; }
       if (S.deadT > 1.7 && !S.over && S.phase === 'dead') setupServe(S, S.nextServer);
       return;
     }
@@ -943,10 +1027,658 @@ body.touch.playing #touch{display:block}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script id="core2">
+/* Sandspike doubles core: two a side on a true-size court (16 x 8 m, a 2.43 m net), as plain functions on plain objects
+   like the one-on-one core above, which it leaves alone. Fixed 120 Hz step, one seeded random stream, no page. Units are
+   metres and seconds: x runs along the court (the net at 0), y is height, and z runs across it from -4 (near) to 4 (far).
+   Players 0 and 1 are team 0, players 2 and 3 team 1; which side of the net a team is on is S.sd[team], since they change
+   ends. A player steers along x and times jumps and hits; everyone, person or bot, steps across the court (z) by
+   themselves toward the ball or their place (p.zt), so the game keeps its two buttons. */
+(function (root) {
+  'use strict';
+  var R1 = root.SSCore, DT = R1.DT, rnd = R1.rnd;
+  var C = {
+    netH: 2.43, netLo: 1.43, netW: 0.06,   // the net's top and bottom edges
+    court: 8, wid: 4,                      // 8 m deep on each side, 4 m either way from the middle
+    pmin: 0.42, pmax: 11.4, zmax: 6.2,     // where players can stand
+    srv0: 8.3, srv1: 9.7                   // where the server stands: behind the end line
+  };
+  var BR = 0.21;                           // ball radius: still bigger than a real one (0.105 m), so it can be seen
+  var GB = 8.6, GP = 15;
+  var SWING = 0.26, SWING_CD = 0.16, DIVE_T = 0.36, GETUP = 0.62;
+  var BW = 0.31;                           // half the width a pair of blocking hands covers, with the ball
+
+  // Bot levels: as in BOTS above, plus scat (how much wider than a good player's their attacks spray), block (how often
+  // the net player goes up), bt (how far off, in seconds, the block's jump is) and fake (soft shots when the way is shut).
+  var BOTS = {
+    easy:   { react: 0.42, err: 0.75, spd: 0.76, whiff: 0.07, attack: 0.4,  aim: 0.05, judge: 0.2,  jump: 0.05, srv: 0.075, block: 0.2,  bt: 0.16, scat: 1.35, depth: [4.4, 6.2] },
+    normal: { react: 0.30, err: 0.42, spd: 0.87, whiff: 0.03, attack: 0.8,  aim: 0.35, judge: 0.55, jump: 0.2,  srv: 0.06,  block: 0.55, bt: 0.10, scat: 1.15, depth: [4.2, 6.6] },
+    hard:   { react: 0.22, err: 0.24, spd: 0.95, whiff: 0.01, attack: 0.96, aim: 0.7,  judge: 0.85, jump: 0.45, srv: 0.045, block: 0.85, bt: 0.06, scat: 1.0,  depth: [4.6, 7.0] },
+    expert: { react: 0.17, err: 0.15, spd: 1.0,  whiff: 0,    attack: 1,    aim: 0.95, judge: 1,    jump: 0.6,  srv: 0.03,  block: 0.95, bt: 0.035, scat: 1.0, depth: [4.8, 7.2] }
+  };
+
+  function gauss(S) { var u = rnd(S) || 1e-9, v = rnd(S); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function sgn(v) { return v < 0 ? -1 : 1; }
+  function hyp(a, b) { return Math.sqrt(a * a + b * b); }
+  function ev(S, k, o) { o = o || {}; o.k = k; o.t = S.t; S.ev.push(o); return o; }
+  function mate(S, p) { return S.P[p.i ^ 1]; }
+
+  // ---------- setup ----------
+  function mkPlayer(i, ch, sd) {
+    var s = ch.st, v = 4.1 + 0.36 * s.spd;
+    return {
+      i: i, tm: i >> 1, ch: ch, h: ch.h, sd: sd, hz: i & 1 ? 1 : -1, bot: null, spdMul: 1, auto: false,
+      x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, zt: 0, gr: true, st: 'ok', t: 0,
+      vmax: v, vzm: 0.8 * v, acc: 34, jv: 4.98 + 0.16 * s.jmp, spk: 13.8 + 0.6 * s.pow, ctl: s.ctl,
+      swT: 0, swCd: 0, jb: 0, hb: 0, dd: 0, dz: 0, chg: 0, charging: false, hold: false, up: false, ln: 0,
+      kills: 0, aces: 0, digs: 0, errs: 0, spikes: 0, blocks: 0, sets: 0, srvs: 0, airK: 0
+    };
+  }
+  // o: chars (4), to (or best: 3 for two sets to 21 and a third to 15), bots (4: a level, or null for a person),
+  // ends (change ends or not), auto (4: true walks a person's player to the ball when no direction is held), seed
+  function newMatch(o) {
+    var S = {
+      duo: true, seed: (o.seed >>> 0) || 1, t: 0, ev: [], flip: 0,
+      best: o.best === 3 ? 3 : 1, to: o.best === 3 ? 21 : o.to || 15, setN: 1, sets: [0, 0], done: [], ends: o.ends !== false,
+      score: [0, 0], over: false, winner: -1, sd: [-1, 1], P: [],
+      ball: { x: 0, y: 2, z: 0, vx: 0, vy: 0, vz: 0, top: 0, fl: 0, ft: 0, fp: 0, hid: 0, rest: false },
+      phase: 'serve', server: 0, srvIx: [1, 1], first: 0, side: -1, touch: 0, lastHit: -1, lastKind: '', lastT: 0, deadT: 0, netN: 0, netT: 0,
+      rallyN: 0, rallyT: 0, rallyHits: 0, longest: 0, recv: [[0, 0], [0, 0]], atk: null, blk: null, dig: null, ask: -1, brK: '', atkT: 0, atkX: 0, atkZ: 0,
+      call: [0, 0], why: '', pred: null, predT: -1, nextServer: -1, swap: false, newSet: false
+    };
+    for (var i = 0; i < 4; i++) {
+      var p = mkPlayer(i, o.chars[i], i < 2 ? -1 : 1), lv = o.bots && o.bots[i];
+      if (lv) { var L = BOTS[lv] || BOTS.normal; p.bot = { L: L, lvl: lv, hid: -1, nn: 0, seeAt: 0, ex: 0, ez: 0, plan: null, nextThink: 0, srvFor: -1 }; p.spdMul = L.spd; }
+      p.auto = !!(o.auto && o.auto[i]);
+      S.P.push(p);
+    }
+    for (var k = 0; k < 5; k++) rnd(S);
+    S.first = rnd(S) < 0.5 ? 0 : 1;
+    S.srvIx[S.first] = 0;
+    setupServe(S, S.first * 2);
+    return S;
+  }
+  // where everyone starts a rally: the server behind the end line with their partner at the net, the other two back
+  function servePos(S, p) {
+    var st = S.server >> 1;
+    if (p.i === S.server) return { x: 8.8, z: p.hz * 1.7 };
+    if (p.tm === st) return { x: 1.1, z: p.hz * 0.5 };
+    return { x: 5.5, z: p.hz * 2 };
+  }
+  function setupServe(S, s) {
+    S.phase = 'serve'; S.server = s; S.side = -1; S.touch = 0; S.lastHit = -1; S.lastKind = ''; S.rallyN++; S.rallyT = 0; S.rallyHits = 0;
+    S.atk = null; S.blk = null; S.dig = null; S.ask = -1; S.brK = ''; S.netN = 0; S.swap = false;
+    for (var t = 0; t < 2; t++) S.call[t] = rnd(S) < 0.6 ? 0 : 1;       // 0: the block takes the line, 1: the angle
+    for (var i = 0; i < 4; i++) {
+      var p = S.P[i], w = servePos(S, p);
+      p.sd = S.sd[p.tm]; p.x = p.sd * w.x; p.z = p.zt = w.z; p.y = 0; p.vx = 0; p.vy = 0; p.vz = 0; p.gr = true; p.st = 'ok'; p.t = 0;
+      p.swT = 0; p.swCd = 0.3; p.jb = 0; p.hb = 0; p.chg = 0; p.charging = false; p.hold = i === s; p.up = false; p.ln = 0;
+    }
+    var b = S.ball; b.vx = b.vy = b.vz = 0; b.top = 0; b.fl = 0; b.rest = false;
+    holdBall(S, S.P[s]);
+    ev(S, 'ready', { s: s });
+  }
+  function holdBall(S, p) {
+    var b = S.ball, f = -p.sd;
+    b.z = p.z;
+    if (p.gr && !p.charging) { b.x = p.x + f * 0.3; b.y = p.y + p.h * 0.56; }
+    else { b.x = p.x + f * 0.22; b.y = p.y + p.h + 0.22 + (p.gr ? 0.25 * p.chg : 0.2); }
+  }
+
+  // ---------- the ball ----------
+  // One step, shared with predict(). b.top is topspin (it falls faster), b.fl a float serve's drift, which predict() leaves
+  // out: that is what makes one hard to read. Returns 1 for the net, 2 for the sand, 3 for crossing outside the antennae,
+  // 4 for passing under the net.
+  function ballStep(b, still) {
+    var x0 = b.x, r = 0;
+    b.vy -= (GB + b.top) * DT;
+    if (b.fl && !still) { b.ft += DT; b.vz += b.fl * Math.cos(b.ft * 5.2 + b.fp) * DT; b.vx += 0.35 * b.fl * Math.sin(b.ft * 4.1 + b.fp) * DT; }
+    b.x += b.vx * DT; b.y += b.vy * DT; b.z += b.vz * DT;
+    var az = Math.abs(b.z);
+    if (az <= 4.5) {
+      var cy = clamp(b.y, C.netLo, C.netH), dx = b.x, dy = b.y - cy, rr = BR + C.netW / 2, d2 = dx * dx + dy * dy;
+      if (d2 < rr * rr) {
+        var d = Math.sqrt(d2), nx, ny;
+        if (d < 1e-6) { nx = b.vx > 0 ? -1 : 1; ny = 0; } else { nx = dx / d; ny = dy / d; }
+        b.x = nx * rr; b.y = cy + ny * rr;
+        var vn = b.vx * nx + b.vy * ny;
+        if (vn < 0) {
+          var e = ny > 0.5 ? 0.45 : 0.22;
+          b.vx -= (1 + e) * vn * nx; b.vy -= (1 + e) * vn * ny;
+          b.vx *= 0.8; b.vz *= 0.7; if (ny < 0.5) b.vy *= 0.85;
+        }
+        b.top = 0; b.fl = 0; r = 1;
+      }
+    }
+    if (x0 * b.x < 0) { if (b.y < C.netLo) r = 4; else if (az > C.wid) r = 3; }
+    if (b.y <= BR) { b.y = BR; r = 2; }
+    return r;
+  }
+  // where the ball goes from here: samples [t, x, y, vy, z] every other step until it reaches the sand (or a fault)
+  function predict(S) {
+    if (S.predT === S.t && S.pred) return S.pred;
+    var b = S.ball, q = { x: b.x, y: b.y, z: b.z, vx: b.vx, vy: b.vy, vz: b.vz, top: b.top, fl: 0, ft: 0, fp: 0 }, out = [], t = 0;
+    for (var n = 0; n < 720; n++) {
+      var r = ballStep(q, true); t += DT;
+      if (n & 1 || r > 1) out.push([t, q.x, q.y, q.vy, q.z]);
+      if (r > 1) break;
+    }
+    S.pred = out; S.predT = S.t;
+    return out;
+  }
+  function airTime(y, vy, ty, g) { var d = vy * vy + 2 * g * (y - ty); return d < 0 ? 0.3 : (vy + Math.sqrt(d)) / g; }
+  function solveVy(y, ty, T, g) { return T < 0.05 ? 3 : (ty - y + 0.5 * g * T * T) / T; }
+  // the least upward speed that still passes `need` high at the net
+  function overNet(b, vx, vy, g, need) {
+    if (!vx || sgn(vx) === sgn(b.x)) return vy;
+    var tn = Math.abs(b.x) / Math.abs(vx);
+    return Math.max(vy, (need - b.y + 0.5 * g * tn * tn) / tn);
+  }
+
+  // ---------- who plays the next ball ----------
+  function nextTouch(S, tm) { return S.side === tm ? S.touch + 1 : 1; }
+  // nobody touches it twice in a row, except after a block, which counts as the first touch but leaves both players free
+  function mayTouch(S, p) {
+    if (S.side !== p.tm) return true;
+    if (S.touch >= 3) return false;
+    return S.lastHit !== p.i || S.lastKind === 'block';
+  }
+  function reachT(S, p, x, z) {
+    var lag = p.gr ? 0 : Math.max(0, (p.vy + Math.sqrt(Math.max(0, p.vy * p.vy + 2 * GP * p.y))) / GP);
+    if (p.st === 'getup') lag += GETUP - p.t; else if (p.st === 'dive') lag += DIVE_T - p.t + GETUP;
+    return lag + Math.max(Math.max(0, Math.abs(x - p.x) - 0.5) / (p.vmax * p.spdMul), Math.max(0, Math.abs(z - p.z) - 0.5) / (p.vzm * p.spdMul));
+  }
+  function hitH(p) { return p.h + 0.42 + 0.9 * p.jv * p.jv / (2 * GP); }                                  // where a spike is hit
+  function upT(p) { return (p.jv - Math.sqrt(p.jv * p.jv * 0.1)) / GP; }                                 // from take-off to there
+  // Worked out once a touch, and again if the net turns the ball: the team the ball is coming down to, the player it
+  // belongs to (S.ask, the nearer one when either could), and when and where it could be attacked.
+  function brain(S) {
+    var key = S.ball.hid + ':' + S.netN; if (S.brK === key) return; S.brK = key;
+    var tr = predict(S); S.ask = -1; S.atkT = 0; if (!tr.length) return;
+    var end = tr[tr.length - 1], from = Math.abs(end[1]) < 0.12 && tr.length > 4 ? tr[tr.length - 4] : end, tm = from[1] * S.sd[0] > 0 ? 0 : 1, sd = S.sd[tm];
+    var n = nextTouch(S, tm); if (n > 3) return;
+    var a = S.P[tm * 2], b = S.P[tm * 2 + 1], okA = mayTouch(S, a), okB = mayTouch(S, b), q = end;
+    for (var k = 0; k < tr.length; k++) if (tr[k][3] < 0 && tr[k][2] <= 1.05 && tr[k][1] * sd > 0) { q = tr[k]; break; }
+    if (okA && okB) {
+      var ra = reachT(S, a, q[1], q[4]) - (a.bot ? 0 : 0.1), rb = reachT(S, b, q[1], q[4]) - (b.bot ? 0 : 0.1);
+      if (Math.abs(ra - rb) < 1e-6) { ra = hyp(q[1] - a.x, q[4] - a.z); rb = hyp(q[1] - b.x, q[4] - b.z); }
+      S.ask = ra <= rb ? a.i : b.i;
+      if (n === 1 && S.lastKind !== 'block') ev(S, 'call', { i: S.ask, n: n });
+    } else S.ask = okA ? a.i : okB ? b.i : -1;
+    if (S.ask < 0) return;
+    var h = S.P[S.ask], hy = hitH(h);
+    for (k = 1; k < tr.length; k++) if (tr[k][3] < 0 && tr[k][2] <= hy && tr[k - 1][2] > hy && tr[k][1] * sd > 0.25 && tr[k][1] * sd < 3.6) {
+      S.atkT = S.t + tr[k][0]; S.atkX = tr[k][1]; S.atkZ = tr[k][4]; break;
+    }
+  }
+  // a team's net player and back player. Bots: the taller jumper blocks. With a person on the team, the bot takes
+  // whichever job the person leaves: come up to the net and it drops back, stay back and it goes up to block.
+  function netter(S, tm) {
+    var a = S.P[tm * 2], b = S.P[tm * 2 + 1];
+    if (!a.bot || !b.bot) {
+      var me = a.bot ? b : a, ot = me === a ? b : a;
+      if (!ot.bot) return Math.abs(a.x) <= Math.abs(b.x) ? a.i : b.i;
+      return Math.abs(me.x) < 3.1 ? me.i : ot.i;
+    }
+    return a.h + 0.05 * a.ch.st.jmp >= b.h + 0.05 * b.ch.st.jmp ? a.i : b.i;
+  }
+  // where a player who isn't playing the ball belongs: { x: metres from the net, z }
+  function post(S, p) {
+    var tm = p.tm, m = mate(S, p), our = S.ask >= 0 && S.P[S.ask].tm === tm, n;
+    if (S.phase === 'serve' || S.phase === 'switch') { var w = servePos(S, p); if (S.phase === 'serve' && p.i !== S.server && tm === S.server >> 1 && !m.bot && p.bot) w.x = 0.9; return w; }
+    if (our) {
+      n = nextTouch(S, tm);
+      if (n === 1) return { x: 2.4, z: p.hz * 0.8 };                                       // ready to set
+      if (n === 2) return { x: 3.5, z: p.hz * 2 };                                         // ready to run in and spike
+      return { x: clamp(Math.abs(m.x) + 2.0, 2.6, 4.2), z: m.z * 0.6 + p.hz * 0.4 };       // cover the hitter
+    }
+    var net = netter(S, tm) === p.i, ot = 1 - tm, on = S.ask >= 0 ? nextTouch(S, ot) : 0;
+    var hit = on === 3 || S.lastKind === 'hi', az, off = false;
+    if (S.atkT && hit) { az = S.atkZ; off = Math.abs(S.atkX) > 2.7; }
+    else { var hp = S.ask >= 0 ? (on === 2 ? mate(S, S.P[S.ask]) : S.P[S.ask]) : S.P[ot * 2]; az = on === 2 ? hp.z * 0.8 : 0; off = hit; }
+    var zs = Math.abs(az) < 0.35 ? (S.ask >= 0 ? S.P[S.ask].hz : 1) : sgn(az), ln = !S.call[tm];
+    if (net) { if (off) return { x: 3.4, z: az * 0.5 }; return { x: 0.7, z: clamp(az - zs * (ln ? 0.1 : 0.55), -3.6, 3.6) }; }
+    if (!hit) return { x: 5.2, z: -zs * 0.3 };
+    return off ? { x: 5.6, z: 0 } : { x: 5.3, z: ln ? -zs * 1.5 : zs * 2.1 };
+  }
+
+  // ---------- players ----------
+  function onMySide(p, b) { return b.x * p.sd > (b.y > C.netH ? -0.12 : 0); }
+  function movePlayer(S, p, I) {
+    if (I.jP) { p.jb = 0.12; if (!p.gr) p.ln = 1; }                       // Jump again in the air: down the line
+    if (I.hP) p.hb = 0.12;
+    if (p.jb > 0) p.jb -= DT;
+    if (p.hb > 0) p.hb -= DT;
+    if (p.swT > 0) p.swT -= DT;
+    if (p.swCd > 0) p.swCd -= DT;
+    p.t += DT;
+    if (p.st === 'dive') {
+      p.x += p.vx * DT; p.z += p.vz * DT; p.vx *= 1 - 2.4 * DT; p.vz *= 1 - 2.4 * DT;
+      if (p.t > DIVE_T) { p.st = 'getup'; p.t = 0; p.vx = 0; p.vz = 0; p.swT = 0; }
+    } else if (p.st === 'getup') {
+      p.vx = 0; p.vz = 0;
+      if (p.t > GETUP) { p.st = 'ok'; p.t = 0; }
+    } else {
+      var dir = (I.r ? 1 : 0) - (I.l ? 1 : 0), serving = S.phase === 'serve' && S.server === p.i;
+      var slow = (p.swT > 0 && p.gr ? 0.4 : 1) * (serving && p.charging ? 0.4 : 1) * p.spdMul, a = p.acc * (p.gr ? 1 : 0.25) * DT;
+      p.vx += clamp(dir * p.vmax * slow - p.vx, -a, a);
+      p.vz += clamp(clamp((p.zt - p.z) * 7, -p.vzm * slow, p.vzm * slow) - p.vz, -a, a);
+      if (p.jb > 0 && p.gr && S.phase !== 'dead') { p.vy = p.jv; p.gr = false; p.jb = 0; p.ln = 0; ev(S, 'jump', { i: p.i }); }
+      if (p.hb > 0 && p.swCd <= 0 && p.swT <= 0 && !serving && S.phase === 'rally') {
+        p.hb = 0;
+        var q = p.gr ? diveSpot(S, p) : null;
+        if (q) {
+          var dx = q[1] - p.x, dz = q[4] - p.z, dl = hyp(dx, dz), sp = clamp(dl / Math.max(0.1, q[0]), 4.2, 6.4);
+          p.st = 'dive'; p.t = 0; p.dd = dx / dl; p.dz = dz / dl; p.vx = p.dd * sp; p.vz = p.dz * sp; p.swT = DIVE_T; p.swCd = 0;
+          ev(S, 'dive', { i: p.i, d: sgn(dx) });
+        } else { p.swT = SWING; ev(S, 'swing', { i: p.i, air: !p.gr }); }
+      }
+      p.x += p.vx * DT; p.z += p.vz * DT;
+    }
+    if (!p.gr) {
+      p.vy -= GP * DT; p.y += p.vy * DT;
+      if (p.y <= 0) { p.y = 0; p.vy = 0; p.gr = true; p.ln = 0; ev(S, 'land', { i: p.i, x: p.x, z: p.z }); }
+    }
+    if (S.phase === 'switch') return;
+    var lo = C.pmin, hi = C.pmax, ax = p.x * p.sd;
+    if (S.phase === 'serve' && S.server === p.i) { lo = C.srv0; hi = C.srv1; }
+    if (ax < lo) { p.x = p.sd * lo; if (p.vx * p.sd < 0) p.vx = 0; }
+    if (ax > hi) { p.x = p.sd * hi; if (p.vx * p.sd > 0) p.vx = 0; }
+    if (p.z < -C.zmax) p.z = -C.zmax; else if (p.z > C.zmax) p.z = C.zmax;
+    // hands up at the net while they have the ball: a block
+    p.up = !p.gr && ax < 1.35 && S.phase === 'rally' && S.side !== p.tm;
+  }
+  // Hit with the ball out of reach but dropping close by is a dive toward it: where it will be, or null for a plain swing
+  function diveSpot(S, p) {
+    var b = S.ball; if (!mayTouch(S, p) || !(b.x * p.sd > -1.5)) return null;
+    var tr = predict(S);
+    for (var k = 0; k < tr.length && tr[k][0] <= 0.42; k++) {
+      var q = tr[k], d = hyp(q[1] - p.x, q[4] - p.z);
+      if (d < 0.8 && q[2] < p.h + 0.3) return null;
+      if (q[2] <= 1.0 && q[3] < 0) return d < 2.5 && q[1] * p.sd > 0.2 ? q : null;
+    }
+    return null;
+  }
+  function canTouch(S, p) {
+    if (p.swT <= 0 || S.phase !== 'rally') return false;
+    var b = S.ball;
+    if (!onMySide(p, b) || !mayTouch(S, p)) return false;
+    if (S.lastHit >= 0 && S.t - S.lastT < (S.lastHit === p.i ? 0.2 : 0.1)) return false;
+    var dx = b.x - p.x, dz = b.z - p.z, dy = b.y - p.y;
+    if (p.st === 'dive') { var al = dx * p.dd + dz * p.dz, pe = Math.abs(dx * p.dz - dz * p.dd); return al > -0.4 && al < 0.95 && pe < 0.55 && dy > -0.1 && dy < 0.95; }
+    if (!p.gr) return Math.abs(dx) < 0.85 && Math.abs(dz) < 0.75 && dy > p.h * 0.62 && dy < p.h + 0.85;
+    return hyp(dx, dz) < 0.88 && dy > 0.05 && dy < p.h + 0.32;
+  }
+
+  // ---------- touches ----------
+  // What each way of hitting in the air is: hard across the court with nothing held, a cut shot (short and wide) toward
+  // the net, a pokey (just over the block) away from it; and down the line (Down, or Jump again) a hard line, a sharp
+  // short line, or a roll shot over everyone into the corner. tx, tz: where it is meant to land; vh: speed over the sand;
+  // up: the height it must pass the net at.
+  function shotOf(S, p, dir, ln) {
+    var b = S.ball, o = -p.sd, zs = Math.abs(b.z) < 0.35 ? p.hz : sgn(b.z), near = Math.abs(b.x) < 3.4, tape = C.netH + BR;
+    if (dir < 0) return ln ? { kind: 'roll', tx: o * 6.7, tz: zs * 3.0, vh: 7.0, up: 3.45, top: 0, sx: 0.5, sz: 0.4 }
+      : { kind: 'pokey', tx: o * 2.5, tz: clamp(b.z + zs * 0.2, -3.2, 3.2), vh: 5, up: 3.2, top: 0, sx: 0.35, sz: 0.35 };
+    if (!near) return { kind: 'drive', tx: o * 6.0, tz: ln ? zs * 2.7 : -zs * 1.8, vh: p.spk * 0.72, up: tape + 0.14, top: 2, sx: 0.7, sz: 0.6 };
+    if (dir > 0) return ln ? { kind: 'spike', tx: o * 3.9, tz: zs * 3.0, vh: p.spk * 0.88, up: tape + 0.1, top: 3, sx: 0.55, sz: 0.4 }
+      : { kind: 'cut', tx: o * 2.5, tz: -zs * 3.0, vh: 6.8, up: tape + 0.16, top: 0, sx: 0.5, sz: 0.85 };
+    return ln ? { kind: 'spike', tx: o * 6.5, tz: zs * 3.1, vh: p.spk, up: tape + 0.1, top: 3, sx: 0.9, sz: 0.75 }
+      : { kind: 'spike', tx: o * 6.2, tz: -zs * 2.4, vh: p.spk, up: tape + 0.1, top: 3, sx: 1.0, sz: 0.95 };
+  }
+  function launch(b, tx, tz, ty, T, g) { b.vx = (tx - b.x) / T; b.vz = (tz - b.z) / T; b.vy = solveVy(b.y, ty, T, g); }
+  function hit(S, p, I) {
+    var b = S.ball, f = -p.sd, o = f, m = mate(S, p);
+    var tw = f > 0 ? I.r : I.l, bk = f > 0 ? I.l : I.r, ln = I.d || p.ln ? 1 : 0, n = nextTouch(S, p.tm);
+    var inc = Math.sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz), off = clamp(hyp(b.x - p.x - f * 0.1, b.z - p.z) / 0.88, 0, 1);
+    var hard = S.side !== p.tm || S.lastKind === 'block', fl = b.fl, sc = p.bot ? p.bot.L.scat : 1;
+    if (S.side !== p.tm) { S.side = p.tm; S.touch = 0; }
+    S.touch = n;
+    S.lastHit = p.i; S.lastT = S.t; b.hid++; S.rallyHits++; b.top = 0; b.fl = 0;
+    p.swT = 0; p.swCd = SWING_CD;
+    if (S.dig && S.dig.i !== p.i) { S.P[S.dig.i].digs++; S.dig = null; }       // a dig counts once somebody plays the ball it kept up
+    if (n === 1 && S.atk && S.atk.k !== 'serve' && S.atk.k !== 'over' && S.rallyHits - S.atk.n <= 1 && p.gr) S.dig = { i: p.i };
+    var kind, T, tx, tz, e;
+    // how far off a touch goes: more for a hard ball, less with Control, more when reaching for it
+    e = (hard ? inc * (0.086 - 0.0085 * p.ctl) : 0.42 - 0.03 * p.ctl) * (0.55 + 0.85 * off) * (0.7 + 0.3 * sc) + fl * 0.09;
+    if (hard && rnd(S) < clamp((inc - 9) * 0.014, 0, 0.13) * (1.3 - 0.1 * p.ctl) * (0.5 + off)) e = e * 1.5 + 2.2;       // a shank
+    if (!p.gr && b.y - p.y > p.h * 0.62) {
+      var s = shotOf(S, p, tw ? 1 : bk ? -1 : 0, ln), w = sc * (0.8 + 0.7 * off);
+      kind = s.kind; tx = s.tx + gauss(S) * s.sx * w; tz = s.tz + gauss(S) * s.sz * w; b.top = s.top;
+      T = hyp(tx - b.x, tz - b.z) / s.vh;
+      launch(b, tx, tz, BR, T, GB + s.top);
+      var vy = overNet(b, b.vx, b.vy, GB + s.top, s.up + gauss(S) * 0.055 * w);
+      if (vy > b.vy) {                              // lifted over the net: slow it so it still comes down where it was aimed
+        if (s.top) b.vy = vy;
+        else for (var k = 0; k < 6; k++) { b.vy = overNet(b, b.vx, solveVy(b.y, BR, T, GB), GB, s.up); T = airTime(b.y, b.vy, BR, GB); b.vx = (tx - b.x) / T; b.vz = (tz - b.z) / T; }
+      }
+      p.spikes++;
+    } else if (tw || n === 3) {                     // over the net from the sand: high and deep
+      kind = 'over'; p.spikes++; T = 1.15 + 0.075 * (Math.abs(b.x) + 5.8);
+      var zs = Math.abs(b.z) < 0.35 ? p.hz : sgn(b.z);
+      tx = o * 5.8 + gauss(S) * (0.5 + e); tz = (ln ? zs : -zs) * 1.9 + gauss(S) * (0.5 + e);
+      launch(b, tx, tz, BR, T, GB); b.vy = overNet(b, b.vx, b.vy, GB, C.netH + BR + 0.25);
+    } else if (n === 1) {                           // a pass (a dig, off a dive or a hard ball) to the front of the court
+      kind = p.st === 'dive' ? 'dig' : bk ? 'hi' : 'bump';
+      if (kind === 'dig') e *= 1.25;
+      var vup = kind === 'dig' ? 6.5 : bk ? 7.6 : 7.0;
+      T = airTime(b.y, vup, bk ? 2.9 : 1.9, GB);
+      tx = p.sd * (bk ? 1.2 : 2.0) + gauss(S) * e; tz = (bk ? m.hz * 1.8 : m.hz * 0.6) + gauss(S) * e;
+      b.vy = vup + gauss(S) * e * 0.35; b.vx = clamp((tx - b.x) / T, -5.2, 5.2); b.vz = clamp((tz - b.z) / T, -4.5, 4.5);
+    } else {                                        // a set beside the net, high enough for your partner to get there
+      kind = 'set';
+      var sz = clamp(m.z * 0.45 + m.hz * 0.95, -2.9, 2.9);
+      T = clamp(reachT(S, m, p.sd * 1.6, sz) + 0.66, 1.2 + 0.06 * Math.max(0, Math.abs(b.x) - 3), 1.85) + (bk ? 0.3 : 0);
+      if (p.st === 'dive') { e *= 1.4; T = Math.min(T, 1.3); }
+      tx = p.sd * (1.25 + 0.12 * Math.max(0, Math.abs(b.x) - 3)) + gauss(S) * e * 0.8; tz = sz + gauss(S) * e; p.sets++;
+      launch(b, tx, tz, 3.0, T, GB);
+      b.vx = clamp(b.vx, -5.2, 5.2); b.vz = clamp(b.vz, -4.8, 4.8);
+    }
+    S.lastKind = kind;
+    if (kind !== 'bump' && kind !== 'dig' && kind !== 'set' && kind !== 'hi') { S.atk = { i: p.i, k: kind, n: S.rallyHits }; S.blk = null; }
+    ev(S, 'hit', { i: p.i, kind: kind, n: n, ln: ln, spd: Math.sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz), inc: inc, hard: hard, x: b.x, y: b.y, z: b.z });
+  }
+  // The ball reaching a pair of hands above the net. Square on and high, it goes back down the way it came; toward the
+  // edge it comes off up on the blocker's side (still in play, and the first of their three touches) or flies wide.
+  function block(S, p, x0, I) {
+    var b = S.ball, f = -p.sd;
+    if (!p.up || S.side === p.tm || b.vx * f > -0.8) return false;
+    var pl = p.sd * 0.14; if ((x0 - pl) * p.sd > 0 || (b.x - pl) * p.sd < 0) return false;
+    var dz = b.z - p.z, top = 0.82 * p.y + p.h * 1.29;     // a blocking jump, without a run-up, gets a little less high
+    if (Math.abs(dz) > BW + BR * 0.4 || b.y > top + BR * 0.5 || b.y < C.netH - 0.05) return false;
+    var tw = f > 0 ? I.r : I.l, bk = f > 0 ? I.l : I.r, sp = Math.abs(b.vx);
+    var q = 1 - Math.abs(dz) / (BW + BR * 0.4) * 0.8 - clamp((b.y - (top - 0.2)) / 0.3, 0, 1) * 0.75 + gauss(S) * 0.18 + (tw ? 0.08 : 0);
+    S.side = p.tm; S.touch = 1; S.lastHit = p.i; S.lastT = S.t; S.lastKind = 'block'; b.hid++; S.rallyHits++; b.top = 0; b.fl = 0;
+    var how;
+    if (bk || (q > 0.2 && q <= 0.74)) { how = 'touch'; b.vx = p.sd * (1.2 + 0.12 * sp + rnd(S) * 1.2); b.vy = 4.2 + rnd(S) * 1.6; b.vz = b.vz * 0.25 + dz * 2 + gauss(S) * 0.7; }
+    else if (q > 0.74) { how = 'stuff'; b.vx = f * (2 + rnd(S) * 3.2); b.vy = -(3 + rnd(S) * 3) - (tw ? 1 : 0); b.vz = b.vz * 0.3 + gauss(S) * 1.1; }
+    else { how = 'tool'; b.vx = p.sd * (0.35 + 0.3 * rnd(S)) * sp; b.vy = 0.8 + rnd(S) * 2.4; b.vz = b.vz * 0.5 + sgn(dz) * (2.5 + rnd(S) * 3.5); }
+    b.x = how === 'stuff' ? f * 0.26 : p.sd * 0.3;
+    S.blk = { i: p.i, n: S.rallyHits };
+    ev(S, 'block', { i: p.i, how: how, spd: sp, x: b.x, y: b.y, z: b.z });
+    return true;
+  }
+
+  function serve(S, p, I) {
+    var b = S.ball, o = -p.sd, jump = !p.gr, pw = p.chg, ch = p.ch.st, ln = (I && I.d) || (p.ln && jump) ? 1 : 0, sc = p.bot ? p.bot.L.scat : 1;
+    var zs = sgn(b.z || p.hz), tx = o * (2.2 + 6.6 * pw) + gauss(S) * (jump ? 0.55 : 0.35) * sc, tz = (ln ? zs : -zs) * 2.1 + gauss(S) * (jump ? 0.75 : 0.6) * sc;
+    var vh = jump ? 12 + 0.45 * ch.pow + 1.6 * pw : 8 + 0.2 * ch.pow + 3.2 * pw, T = hyp(tx - b.x, tz - b.z) / vh;
+    b.top = jump ? 3.5 : 0; launch(b, tx, tz, BR, T, GB + b.top);
+    if (jump) b.vy = overNet(b, b.vx, b.vy, GB + b.top, C.netH + BR + 0.05 + gauss(S) * 0.12);
+    else { b.fl = 1.1 + rnd(S) * 1.5; b.ft = 0; b.fp = rnd(S) * 6.28; }       // a float serve has no spin, so it drifts
+    p.hold = false; p.charging = false; p.chg = 0; p.swCd = 0.3; p.srvs++;
+    S.phase = 'rally'; S.side = p.tm; S.touch = 3; S.lastHit = p.i; S.lastT = S.t; S.lastKind = 'serve'; S.netN = 0; b.hid++;
+    S.atk = { i: p.i, k: 'serve', n: 0 };
+    ev(S, 'serve', { i: p.i, jump: jump, pw: pw, spd: Math.sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz) });
+  }
+
+  // how hard a serve from here may be hit: the least power that clears the net and the most that still lands in
+  function serveBand(S, p) {
+    var o = -p.sd, jump = !p.gr, ch = p.ch.st, lo = 1, hi = 0, x = p.x + o * 0.22;
+    for (var pw = 0; pw <= 1.0001; pw += 0.02) {
+      var tx = o * (2.2 + 6.6 * pw), vh = jump ? 12 + 0.45 * ch.pow + 1.6 * pw : 8 + 0.2 * ch.pow + 3.2 * pw;
+      var q = { x: x, y: p.y + p.h + 0.22 + (jump ? 0.2 : 0.25 * pw), z: 0, vx: 0, vy: 0, vz: 0, top: jump ? 3.5 : 0, fl: 0 };
+      launch(q, tx, 0, BR, Math.abs(tx - x) / vh, GB + q.top);
+      if (jump) q.vy = overNet(q, q.vx, q.vy, GB + q.top, C.netH + BR + 0.05);
+      for (var r = 0, n = 0; n < 720 && r !== 2 && r !== 1; n++) r = ballStep(q, true);
+      if (r === 2 && q.x * o > 0 && Math.abs(q.x) < C.court - 0.1) { lo = Math.min(lo, pw); hi = Math.max(hi, pw); }
+    }
+    return [lo, hi];
+  }
+
+  // ---------- points, sets and ends ----------
+  function point(S, w, why) {
+    var l = 1 - w, P = S.P, A = S.atk, B = S.blk, by = S.lastHit, kind = '', who = -1, st = S.server >> 1;
+    S.score[w]++; S.why = why;
+    if (S.recv) { S.recv[1 - st][1]++; if (w !== st) S.recv[1 - st][0]++; }
+    // who won it: a block that came straight down, or an attack or serve the other side could only touch once
+    if (B && P[B.i].tm === w && S.rallyHits - B.n <= 1) { who = B.i; kind = 'block'; P[who].blocks++; }
+    else if (A && P[A.i].tm === w && S.rallyHits - A.n <= 1 && !(P[by].tm === w && why !== 'in')) { who = A.i; kind = A.k; if (kind === 'serve') P[who].aces++; else { P[who].kills++; if (kind !== 'over') P[who].airK++; } }
+    else if (by >= 0 && P[by].tm === l) {
+      // a playable ball that dropped is the error of the player it was meant for, not of the one who set it up
+      who = by; kind = 'err'; if (why === 'own' && S.ask >= 0 && P[S.ask].tm === l && hyp(P[S.ask].x - S.ball.x, P[S.ask].z - S.ball.z) < 3) who = S.ask;
+      P[who].errs++;
+    }
+    S.dig = null;
+    S.longest = Math.max(S.longest, S.rallyHits);
+    S.phase = 'dead'; S.deadT = 0;
+    if (w !== st) S.srvIx[w] ^= 1;                                   // side out: that team's other player serves
+    S.nextServer = w * 2 + S.srvIx[w];
+    var a = S.score[w], bb = S.score[l], every = S.to === 15 ? 5 : 7;
+    if (a >= S.to && a - bb >= 2) {
+      S.sets[w]++; S.done.push(S.score.slice());
+      if (S.sets[w] * 2 > S.best) { S.over = true; S.winner = w; } else { S.newSet = true; S.swap = S.ends; }
+    } else S.swap = S.ends && (a + bb) % every === 0;
+    ev(S, 'point', { w: w, why: why, kind: kind, who: who, by: by, last: S.lastKind, over: S.over, set: S.newSet, x: S.ball.x, z: S.ball.z });
+  }
+  function nextRally(S) {
+    if (S.newSet) {
+      S.newSet = false; S.setN++; S.score = [0, 0]; S.to = S.setN === 3 ? 15 : 21;
+      var f = S.setN === 2 ? 1 - S.first : rnd(S) < 0.5 ? 0 : 1; S.srvIx = [1, 1]; S.srvIx[f] = 0; S.nextServer = f * 2;
+      ev(S, 'newset', { n: S.setN });
+    }
+    if (!S.swap) { setupServe(S, S.nextServer); return; }
+    S.phase = 'switch'; S.deadT = 0; S.server = S.nextServer; S.sd = [S.sd[1], S.sd[0]];
+    for (var i = 0; i < 4; i++) { var p = S.P[i]; p.sd = S.sd[p.tm]; p.hold = i === S.server; p.st = 'ok'; p.swT = 0; }
+    ev(S, 'switch', {});
+  }
+  // between rallies everyone walks to where the next one starts
+  function walk(S, p) {
+    var I = { l: 0, r: 0, h: 0, jP: 0, hP: 0, d: 0 }, sv = S.server, w;
+    if (S.phase === 'dead') S.server = S.nextServer;
+    w = servePos(S, p); S.server = sv;
+    p.zt = w.z; moveTo(I, p, p.sd * w.x, 0.12);
+    return I;
+  }
+  function settled(S) { for (var i = 0; i < 4; i++) { var p = S.P[i], w = servePos(S, p); if (Math.abs(p.x - p.sd * w.x) > 0.3 || Math.abs(p.z - w.z) > 0.4) return false; } return true; }
+
+  // ---------- one step ----------
+  // In: four inputs { l, r, h, d (held), jP, hP (pressed) }; a missing one is worked out by that player's bot.
+  var NOIN = { l: 0, r: 0, h: 0, jP: 0, hP: 0, d: 0 };
+  function step(S, In) {
+    if (S.over && S.phase !== 'dead') return;
+    S.t += DT;
+    var P = S.P, I = [], i, b = S.ball, auto = S.phase === 'switch' || (S.phase === 'dead' && S.deadT > 0.9 && !S.over && !S.swap);
+    if (S.phase === 'rally') brain(S);
+    for (i = 0; i < 4; i++) {
+      var p = P[i];
+      if (auto) I[i] = walk(S, p);
+      else if (p.bot) I[i] = botInput(S, i);
+      else { I[i] = (In && In[i]) || NOIN; I[i] = assist(S, p, I[i]); }
+    }
+    var fl = S.flip++ & 3, ord = [[0, 2, 1, 3], [3, 1, 2, 0], [1, 3, 0, 2], [2, 0, 3, 1]][fl];
+    for (i = 0; i < 4; i++) movePlayer(S, P[ord[i]], I[ord[i]]);
+    if (S.phase === 'serve') {
+      var s = P[S.server], J = I[S.server];
+      if (s.gr && J.h && !s.charging && s.swCd <= 0) { s.charging = true; s.chg = 0; ev(S, 'charge', { i: s.i }); }
+      if (s.charging) {
+        if (s.gr) s.chg = Math.min(1, s.chg + DT / 1.0);
+        if (!J.h) serve(S, s, J);
+      }
+      if (S.phase === 'serve') holdBall(S, s);
+      return;
+    }
+    if (S.phase === 'switch') {
+      S.deadT += DT; holdBall(S, P[S.server]);
+      if ((S.deadT > 1.2 && settled(S)) || S.deadT > 4.5) setupServe(S, S.server);
+      return;
+    }
+    if (S.phase === 'dead') {
+      S.deadT += DT;
+      if (!b.rest) {
+        b.vy -= GB * DT; b.x += b.vx * DT; b.y += b.vy * DT; b.z += b.vz * DT;
+        if (b.y <= BR) { b.y = BR; if (Math.abs(b.vy) > 1.2) { b.vy = -b.vy * 0.3; b.vx *= 0.5; b.vz *= 0.5; } else { b.vy = b.vx = b.vz = 0; b.rest = true; } }
+      }
+      if (S.over) return;
+      var pause = S.newSet ? 3.2 : S.swap ? 1.5 : 2.0;
+      if (S.deadT > pause) nextRally(S);
+      return;
+    }
+    S.rallyT += DT;
+    var x0 = b.x, r = ballStep(b), done = false;
+    for (i = 3; i >= 0 && !done; i--) if (block(S, P[ord[i]], x0, I[ord[i]])) { done = true; r = 0; }
+    if (r === 1 && S.t - S.netT > 0.2) { S.netT = S.t; S.netN++; ev(S, 'net', { x: b.x, y: b.y, z: b.z, spd: Math.abs(b.vx) }); }
+    if (!done && r !== 3 && r !== 4) {
+      // on a tie between partners the one whose ball it is takes it
+      var who = -1;
+      if (S.ask >= 0 && canTouch(S, P[S.ask])) who = S.ask;
+      else for (i = 3; i >= 0; i--) if (canTouch(S, P[ord[i]])) { who = ord[i]; break; }
+      if (who >= 0) { hit(S, P[who], I[who]); if (b.y < BR + 0.02) b.y = BR + 0.02; r = 0; }
+    }
+    if (r === 2) {
+      var inb = Math.abs(b.x) <= C.court + 0.03 && Math.abs(b.z) <= C.wid + 0.03, ls = b.x * S.sd[0] > 0 ? 0 : 1, lt = P[S.lastHit].tm;
+      ev(S, 'ground', { x: b.x, z: b.z, inb: inb, spd: Math.abs(b.vy) });
+      if (inb) point(S, 1 - ls, ls === lt ? 'own' : 'in'); else point(S, 1 - lt, 'out');
+      b.vy = Math.abs(b.vy) * 0.3; b.vx *= 0.4; b.vz *= 0.4;
+    } else if (r === 3) point(S, 1 - P[S.lastHit].tm, 'ant');
+    else if (r === 4) point(S, 1 - P[S.lastHit].tm, 'under');
+    else if (S.rallyT > 120) point(S, 1 - P[S.lastHit].tm, 'out');
+  }
+
+  // ---------- a person's player ----------
+  // Steps across the court for them a moment after each touch: in line with the ball when it's theirs, to their place
+  // when it isn't. With auto on it runs along the court too while no direction is held.
+  function assist(S, p, I) {
+    if (S.phase === 'serve') { p.zt = servePos(S, p).z; if (p.auto && p.i !== S.server && !I.l && !I.r) { I = copy(I); moveTo(I, p, p.sd * servePos(S, p).x, 0.15); } return I; }
+    if (S.phase !== 'rally' || S.t - S.lastT < 0.15) return I;
+    var a = aid(S, p.i), w = a || post(S, p);
+    p.zt = w.z;
+    if (p.auto && !I.l && !I.r && p.st === 'ok' && p.swT <= 0) {
+      I = copy(I);
+      if (a && a.kind === 'jump' && p.gr) moveTo(I, p, a.jumpIn < Math.abs(a.x - p.x) / p.vmax + 0.26 ? a.x : p.sd * Math.max(Math.abs(a.x), 2.6), 0.08);
+      else if (p.gr) moveTo(I, p, a ? a.x : p.sd * w.x, a ? 0.06 : 0.25);
+    }
+    return I;
+  }
+  function copy(I) { return { l: I.l, r: I.r, h: I.h, jP: I.jP, hP: I.hP, d: I.d }; }
+  // the landing and timing help: where a player should stand for the ball that is theirs, and how long they have.
+  // kind 'pass' or 'set' or 'over' (in = seconds until it is at hand height) or 'jump' (jumpIn = seconds until the jump)
+  function aid(S, i) {
+    if (S.phase !== 'rally') return null;
+    brain(S);
+    var p = S.P[i], n = nextTouch(S, p.tm); if (S.ask !== i) return null;
+    if (S.atkT && (n === 3 || S.lastKind === 'hi') && S.atkT - S.t > -0.1) {
+      var j = S.atkT - upT(p) - S.t;
+      if (!p.gr || j > -0.12) return { kind: 'jump', x: S.atkX + p.sd * 0.2, z: S.atkZ, in: S.atkT - S.t, jumpIn: j };
+    }
+    var tr = predict(S), hz = n > 1 ? p.h : 1.0, q = null;
+    for (var k = 0; k < tr.length; k++) if (tr[k][3] < 0 && tr[k][2] <= hz && tr[k][1] * p.sd > 0) { q = tr[k]; if (reachT(S, p, q[1], q[4]) <= q[0] || hz < 1.1) break; hz = 1.0; }
+    if (!q) return null;
+    return { kind: n === 1 ? 'pass' : n === 2 ? 'set' : 'over', x: q[1] + p.sd * 0.1, z: q[4], in: q[0], n: n };
+  }
+
+  // ---------- bots ----------
+  function moveTo(I, p, tx, tol) { var d = tx - p.x; if (d > tol) I.r = 1; else if (d < -tol) I.l = 1; }
+  function hold(I, p, dir) { I.l = 0; I.r = 0; if (!dir) return; if (dir * -p.sd > 0) I.r = 1; else I.l = 1; }
+  function botInput(S, i) {
+    var p = S.P[i], m = p.bot, L = m.L, I = { l: 0, r: 0, h: 0, jP: 0, hP: 0, d: 0 }, b = S.ball, w;
+    if (p.st !== 'ok') return I;
+    if (S.phase === 'serve') {
+      if (S.server !== i) { w = post(S, p); p.zt = w.z; moveTo(I, p, p.sd * w.x, 0.12); return I; }
+      if (m.srvFor !== S.rallyN) {
+        m.srvFor = S.rallyN; m.srvAt = S.t + 0.9 + 0.8 * rnd(S); m.jump = rnd(S) < L.jump; m.jumped = 0; m.d = rnd(S) < 0.45 ? 1 : 0;
+        m.srvP = clamp((L.depth[0] + (L.depth[1] - L.depth[0]) * rnd(S) - 2.2) / 6.6 + gauss(S) * L.srv, 0.12, 1); m.srvX = p.sd * (8.5 + 0.8 * rnd(S));
+      }
+      I.d = m.d;
+      if (S.t < m.srvAt) { moveTo(I, p, m.srvX, 0.1); return I; }
+      if (!p.charging) { I.h = 1; return I; }
+      if (p.gr && !m.jumped && p.chg < m.srvP) { I.h = 1; return I; }
+      if (m.jump) {
+        if (!m.jumped) { I.h = 1; I.jP = 1; m.jumped = 1; return I; }
+        if (!p.gr && p.vy > 0.4) { I.h = 1; return I; }
+      }
+      return I;
+    }
+    if (S.phase !== 'rally') { p.zt = p.z; return I; }
+    if (b.hid !== m.hid || S.netN !== m.nn) {        // a new touch: read late and a little wrong
+      m.hid = b.hid; m.nn = S.netN; m.seeAt = S.t + L.react * (0.75 + 0.5 * rnd(S)); m.ex = gauss(S) * L.err; m.ez = gauss(S) * L.err * 0.8;
+      m.plan = null; m.whiff = rnd(S) < L.whiff; m.roll = rnd(S); m.roll2 = rnd(S); m.jumped = 0; m.shot = null; m.late = gauss(S) * L.bt; m.leave = rnd(S) < L.judge;
+    }
+    if (S.t < m.seeAt) { if (p.up) hold(I, p, 1); else if (m.last != null) moveTo(I, p, m.last, 0.15); return I; }
+    if (S.ask !== i) {
+      w = post(S, p); m.last = p.sd * w.x; p.zt = w.z + m.ez * 0.4; moveTo(I, p, m.last, 0.15);
+      // the net player goes up with their hitter
+      if (S.atkT && S.ask >= 0 && S.P[S.ask].tm !== p.tm && netter(S, p.tm) === i && !m.jumped && m.roll < L.block && p.gr && Math.abs(p.x) < 1.2) {
+        var hp = S.P[S.ask], go = S.atkT + 0.07 - p.jv / GP + m.late;
+        if (S.t >= go && S.t < go + 0.2 && !hp.gr && Math.abs(S.atkX) < 2.6) { I.jP = 1; m.jumped = 1; }
+      }
+      if (p.up) hold(I, p, 1);
+      return I;
+    }
+    if (!m.plan || (S.t >= m.nextThink && (p.gr || m.plan.kind !== 'spike'))) { m.plan = plan(S, p, m, L); m.nextThink = S.t + 0.08; }
+    var pl = m.plan, tc = Math.max(0, pl.at - S.t), far = clamp(tc / 0.9, 0.12, 1);
+    if (pl.kind === 'leave') { w = post(S, p); p.zt = p.z; return I; }
+    m.last = pl.x + m.ex * far; p.zt = pl.z + m.ez * far;
+    if (pl.kind === 'spike') {
+      if (p.gr && !m.jumped) {                       // wait off the net, then run in
+        var tj = pl.jumpAt - S.t, sx = Math.abs(pl.x) > 2.4 ? m.last : p.sd * Math.max(2.7, Math.min(3.4, Math.abs(p.x)));
+        moveTo(I, p, tj < Math.abs(m.last - p.x) / (p.vmax * p.spdMul) + 0.24 ? m.last : sx, 0.06);
+        if (S.t >= pl.jumpAt - DT * 0.5) { if (Math.abs(p.x - m.last) < 0.75) { I.jP = 1; m.jumped = 1; } else m.plan = null; }
+      } else moveTo(I, p, b.x + p.sd * 0.2, 0.1);
+    } else moveTo(I, p, m.last, 0.06);
+    var nx = b.x + b.vx * 0.03, ny = b.y + b.vy * 0.03 - p.y, nz = b.z + b.vz * 0.03, dx = nx - p.x, dz = nz - p.z, inR;
+    if (!p.gr) inR = Math.abs(dx) < 0.72 && Math.abs(dz) < 0.66 && ny > p.h * 0.75 && ny < p.h + 0.72 && (b.vy < 0.5);
+    else inR = pl.kind !== 'spike' && hyp(dx, dz) < 0.82 && ny > 0.1 && ny < (nextTouch(S, p.tm) > 1 ? p.h + 0.2 : p.h + 0.05) && (b.vy < 1 || ny < 1.3) && (hyp(dx, dz) < 0.5 || ny < pl.y + 0.15);
+    if (p.gr && pl.kind === 'dive' && !inR && p.swCd <= 0 && p.swT <= 0 && !m.whiff && diveSpot(S, p)) { I.hP = 1; return I; }
+    if (inR && onMySide(p, b) && !m.whiff && p.swT <= 0 && p.swCd <= 0) { I.hP = 1; if (!p.gr) m.shot = pick(S, p, L); }
+    if (inR || p.swT > 0) {
+      if (!p.gr) { var k = m.shot || (m.shot = pick(S, p, L)); hold(I, p, k[0]); I.d = k[1]; }
+      else hold(I, p, pl.kind === 'over' && nextTouch(S, p.tm) < 3 ? 1 : 0);
+    }
+    return I;
+  }
+  // what to do with a ball that is ours: spike it, leave it, or get under it (or dive)
+  function plan(S, p, m, L) {
+    var tr = predict(S), end = tr[tr.length - 1], n = nextTouch(S, p.tm), sp = p.vmax * p.spdMul;
+    if (!end) return { kind: 'leave', x: p.x, z: p.z, at: S.t };
+    if (n === 1 && S.lastHit >= 0 && S.P[S.lastHit].tm !== p.tm && m.leave && (Math.abs(end[1]) > C.court + 0.3 || Math.abs(end[4]) > C.wid + 0.3)) return { kind: 'leave', x: p.x, z: p.z, at: S.t };
+    // attack: their third touch, a high pass, or an easy ball drifting over the net
+    var free = n === 1 && S.atkT && Math.abs(S.ball.vx) < 5 && Math.abs(S.atkX) < 2;
+    if (S.atkT && (n === 3 || (n === 2 && S.lastKind === 'hi') || free) && m.roll < L.attack) {
+      var jt = S.atkT - upT(p), sx = S.atkX + p.sd * 0.2;
+      if (jt > S.t - DT && Math.max(Math.abs(sx - p.x) / sp, Math.abs(S.atkZ - p.z) / (p.vzm * p.spdMul)) < jt - S.t + 0.12) return { kind: 'spike', x: sx, z: S.atkZ, at: S.atkT, jumpAt: jt };
+    }
+    var kind = n === 1 ? 'bump' : n === 2 ? 'set' : 'over', hs = n > 1 ? [p.h + 0.05, 1.0] : [1.0 + (p.h - 1.8) * 0.5];
+    for (var a = 0; a < hs.length; a++) for (var j = 0; j < tr.length; j++) {
+      var q = tr[j];
+      if (q[3] < 0 && q[2] <= hs[a] && q[1] * p.sd > 0.2) {
+        var cx = q[1] + p.sd * 0.1, need = Math.max(Math.abs(cx - p.x) / sp, Math.abs(q[4] - p.z) / (p.vzm * p.spdMul)) + 0.08;
+        if (need <= q[0] || q[2] < 0.45) { if (need > q[0] + 0.05) break; return { kind: kind, x: cx, z: q[4], y: q[2], at: S.t + q[0] }; }
+      }
+    }
+    return { kind: 'dive', x: end[1], z: end[4], y: 0.8, at: S.t + end[0] };
+  }
+  // choose a shot: how long the other side would need to get to where it lands, against how long it takes to get there,
+  // less a little for hands in the way. Lower levels often just hit it.
+  var SHOTS = [[0, 0], [0, 1], [1, 0], [1, 1], [-1, 0], [-1, 1]], PLAIN = [0.42, 0.24, 0.08, 0.06, 0.1, 0.1];
+  function pick(S, p, L) {
+    var b = S.ball, best = null, bv = -1e9, i, k;
+    if (rnd(S) >= L.aim) { var r = rnd(S); for (i = 0; i < 6; i++) { r -= PLAIN[i]; if (r <= 0) return SHOTS[i]; } return SHOTS[0]; }
+    for (i = 0; i < 6; i++) {
+      var s = shotOf(S, p, SHOTS[i][0], SHOTS[i][1]), T = hyp(s.tx - b.x, s.tz - b.z) / s.vh, open = 9, hard = s.kind === 'spike' || s.kind === 'drive';
+      if (!hard) T = Math.max(T, 0.85);
+      for (k = 0; k < 4; k++) {
+        var q = S.P[k]; if (q.tm === p.tm) continue;
+        var net = Math.abs(q.x) < 1.4 && (q.up || !q.gr), d = Math.max(0, hyp(s.tx - q.x, s.tz - q.z) - 1.2);
+        open = Math.min(open, (net ? 0.55 : 0.2) + d / 4.6 - T);
+        if (net && hard) { var zc = b.z + (s.tz - b.z) * Math.abs(b.x) / (Math.abs(b.x) + Math.abs(s.tx)); if (Math.abs(zc - q.z) < BW + 0.12) open -= 0.65; }
+      }
+      open = Math.min(open, 0.6) + (hard ? 0.12 : -0.04) - (s.kind === 'cut' ? 0.08 : 0) + gauss(S) * 0.24;
+      if (open > bv) { bv = open; best = SHOTS[i]; }
+    }
+    return best;
+  }
+
+  root.SSDuo = {
+    DT: DT, C: C, BR: BR, GB: GB, GP: GP, BOTS: BOTS, newMatch: newMatch, step: step, predict: predict, canTouch: canTouch, mayTouch: mayTouch,
+    ballStep: ballStep, aid: aid, netter: netter, nextTouch: nextTouch, post: post, shotOf: shotOf, serveBand: serveBand
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 <script>
 (function () {
 'use strict';
-var R = window.SSCore, C = R.C, DT = R.DT, BR = R.BR, CH = R.CHARS;
+var R = window.SSCore, D = window.SSDuo, C = R.C, DT = R.DT, BR = R.BR, CH = R.CHARS;
 var L10 = window.BackRoomLang;
 function TX(s, v) { return L10 ? L10.t(s, v) : String(s).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
 var $ = function (id) { return document.getElementById(id); };
@@ -956,6 +1688,7 @@ var LV = ['easy', 'normal', 'hard', 'expert'];
 var LVN = { easy: 'Easy', normal: 'Normal', hard: 'Hard', expert: 'Expert' };
 var LVC = { easy: '#7ef0b0', normal: '#9fe0ff', hard: '#ffd24a', expert: '#ff7aa2' };
 var SEAT = ['#ff6a4d', '#3cc7ff'];
+var MARK = ['#ffd35a', '#c9a2ff'];       // over the players people steer in doubles
 var OL = '#1a1420';
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function lerp(a, b, t) { return a + (b - a) * t; }
@@ -973,7 +1706,9 @@ function sh(hex, k) { var key = hex + k; return SHADE[key] || (SHADE[key] = shad
 
 // ---------------------------------------------------------------- saved data
 var SAVE_KEY = 'sandspike:save', MUTE_KEY = 'sandspike:mute';
-var save = { v: 1, lvl: 'normal', to: 7, beach: 1, amb: 1, c1: 0, c2: 1, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, streak: 0, help: 0, lastMode: 'bot' };
+var save = { v: 1, lvl: 'normal', to: 7, beach: 1, amb: 1, c1: 0, c2: 1, rec: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, streak: 0, help: 0, lastMode: 'bot',
+  // since doubles: the match type for each card, a full match, the partner picked (-1: any), doubles record, the help switches
+  typ: 'duo', typ2: 'solo', full: 0, c3: -1, rec2: { easy: [0, 0], normal: [0, 0], hard: [0, 0], expert: [0, 0] }, coach: 1, aid: 1, auto: 0, ends: 1 };
 try {
   var raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
   if (raw && raw.v === 1) for (var key in save) if (raw[key] != null && typeof raw[key] === typeof save[key]) save[key] = raw[key];
@@ -982,7 +1717,10 @@ if (LV.indexOf(save.lvl) < 0) save.lvl = 'normal';
 if (['bot', '2p'].indexOf(save.lastMode) < 0) save.lastMode = 'bot';
 if ([7, 15].indexOf(save.to) < 0) save.to = 7;
 save.beach = clamp(save.beach | 0, 0, 2); save.c1 = clamp(save.c1 | 0, 0, CH.length - 1); save.c2 = clamp(save.c2 | 0, 0, CH.length - 1);
-LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; });
+if (['duo', 'solo'].indexOf(save.typ) < 0) save.typ = 'duo';
+if (['team', 'rival', 'solo'].indexOf(save.typ2) < 0) save.typ2 = 'solo';
+save.c3 = clamp(save.c3 | 0, -1, CH.length - 1);
+LV.forEach(function (l) { var r = save.rec[l]; if (!r || r.length !== 2) save.rec[l] = [0, 0]; r = save.rec2[l]; if (!r || r.length !== 2) save.rec2[l] = [0, 0]; });
 function store() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 var muted = false; try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
 function stat(fn, k, v) { if (!TEST && window.BackRoomStats) try { BackRoomStats[fn](k, v); } catch (e) {} }
@@ -996,10 +1734,12 @@ var KB = Keybinds.create({
     { id: 'p1right', label: 'Right', group: G1, keys: ['KeyD'] },
     { id: 'p1jump', label: 'Jump', group: G1, keys: ['KeyW', 'KeyQ'] },
     { id: 'p1hit', label: 'Hit (hold to serve)', group: G1, keys: ['Space', 'KeyE'] },
+    { id: 'p1down', label: 'Down the line (doubles)', group: G1, keys: ['KeyS'] },
     { id: 'p2left', label: 'Left', group: G2, keys: ['ArrowLeft', 'KeyJ'] },
     { id: 'p2right', label: 'Right', group: G2, keys: ['ArrowRight', 'KeyL'] },
     { id: 'p2jump', label: 'Jump', group: G2, keys: ['ArrowUp', 'KeyI', 'KeyU'] },
     { id: 'p2hit', label: 'Hit (hold to serve)', group: G2, keys: ['Slash', 'Period', 'KeyO'] },
+    { id: 'p2down', label: 'Down the line (doubles)', group: G2, keys: ['ArrowDown', 'KeyK'] },
     { id: 'pause', label: 'Pause', keys: ['KeyP'] },
     { id: 'mute', label: 'Sound on / off', keys: ['KeyM'] }
   ],
@@ -1058,6 +1798,7 @@ var SFX = {
   set: function () { tone(330, 260, 0.08, 'triangle', 0.22); noise(0.04, 0.12, 'bandpass', 1800, 1200, 1); },
   spike: function (v) { v = clamp((v || 14) / 16, 0.5, 1.2); noise(0.05, 0.55 * v, 'highpass', 1800, 1800, 0.7); tone(150, 60, 0.16, 'sine', 0.7 * v); noise(0.22, 0.2 * v, 'bandpass', 900, 2600, 1.2, 0.02, 0.02); },
   tip: function () { tone(520, 420, 0.06, 'triangle', 0.16); },
+  block: function () { noise(0.07, 0.6, 'highpass', 1200, 900, 0.7); tone(210, 70, 0.2, 'sine', 0.75); tone(110, 55, 0.24, 'triangle', 0.3, 0.02); },
   serve: function (j) { noise(0.05, j ? 0.45 : 0.3, 'highpass', 1500, 1500, 0.7); tone(j ? 160 : 210, 80, 0.13, 'sine', j ? 0.6 : 0.4); },
   dig: function () { tone(150, 90, 0.14, 'sine', 0.55); noise(0.25, 0.3, 'lowpass', 900, 250, 0.8, 0.02); },
   sand: function (v) { v = Math.min(1, v || 0.6); noise(0.22, 0.32 * v, 'lowpass', 1100, 200, 0.7); tone(80, 45, 0.12, 'sine', 0.3 * v); },
@@ -1097,10 +1838,12 @@ var BEACHES = [
   { id: 'night', sky: ['#060b1f', '#122149', '#24366b'], sea: ['#0b1630', '#14254a', '#1d3360'], sand: ['#7d7591', '#6a6380', '#575170'], sun: '#eef3ff', sunY: 0.2, haze: 'rgba(140,170,255,.12)',
     line: '#ffffff', pole: '#c9cfe0', net: 'rgba(10,12,22,.82)', tape: '#ffffff', palm: '#0d1428', trunk: '#0d1428', cloud: 'rgba(120,140,200,.25)', crowd: 1, tint: 'rgba(40,60,140,.1)', lights: true }
 ];
+function duo() { return !!(G.S && G.S.duo); }
+function CT() { return duo() ? D.C : C; }          // the court being played on: true size in doubles
 var KX = 0.12, KY = 0.2;           // how depth (the width of the court) shows on screen
 var DEPTH = 4;                      // the court is 8 m wide: z from -4 (near) to 4 (far)
 var V = { W: 0, H: 0, dpr: 1, s: 60, fy: 400, x0: -9, vw: 18, cx: 0, follow: false, por: false, shake: 0, low: false, band: 0 };
-var BG = { c: null, w: null, beach: -1, wx0: -13, wx1: 13 };
+var BG = { c: null, w: null, beach: -1, wx0: -13, wx1: 13, duo: false };
 function X(x, z) { return (x - V.x0) * V.s + (z || 0) * KX * V.s + V.sx; }
 function Y(y, z) { return V.fy - y * V.s - (z || 0) * KY * V.s + V.sy; }
 function isTouch() { return document.body.classList.contains('touch'); }
@@ -1114,21 +1857,22 @@ function layout() {
   var touch = isTouch(), top = 58;
   V.band = touch ? (V.por ? 215 : 94) : 0;
   var below = DEPTH * KY + 0.45;                    // from the middle of the court to the bottom of the sand we show
+  var dd = duo(), wide = dd ? 20.6 : 18.2, high = dd ? 5.4 : 5.9;
   if (!V.por) {
     V.follow = false;
-    V.s = Math.min(V.W / 18.2, (V.H - top - V.band) / (5.9 + below));
+    V.s = Math.min(V.W / wide, (V.H - top - V.band) / (high + below));
     V.vw = V.W / V.s; V.cx = 0;
     V.fy = V.H - V.band - below * V.s;
   } else {
     V.follow = true;
-    V.s = Math.min(V.W / 9.4, (V.H - top - V.band - 40) / (6.2 + below));
+    V.s = Math.min(V.W / (dd ? 12.4 : 9.4), (V.H - top - V.band - 40) / (6.2 + below));
     V.vw = V.W / V.s;
     V.fy = V.H - V.band - below * V.s - Math.max(0, (V.H - V.band - top) - (6.4 + below) * V.s) * 0.12;
   }
   V.x0 = V.cx - V.vw / 2;
   BG.beach = -1;
 }
-function camLim() { return Math.max(0, 9.3 - V.vw / 2); }
+function camLim() { return Math.max(0, (duo() ? 10.4 : 9.3) - V.vw / 2); }
 
 function mkCanvas(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
 
@@ -1173,7 +1917,7 @@ function buildBG() {
   }
   // wet sand and foam at the shore
   b.fillStyle = shade(B.sand[2], 0.85); b.fillRect(0, shore, W, H - shore);
-  BG.c = c; BG.hor = hor; BG.shore = shore;
+  BG.c = c; BG.hor = hor; BG.shore = shore; BG.duo = duo();
   buildWorld();
   BG.beach = G.beach;
 }
@@ -1244,11 +1988,12 @@ function buildWorld() {
   courtPath(b, wx, wy, 0); b.stroke();
   // corner anchors
   b.fillStyle = shade(B.line, 0.7);
-  [[-C.court, cz], [C.court, cz], [-C.court, -cz], [C.court, -cz]].forEach(function (k) { b.beginPath(); b.arc(wx(k[0], k[1]), wy(0, k[1]), Math.max(2, s * 0.06), 0, 6.29); b.fill(); });
+  var cl = CT().court;
+  [[-cl, cz], [cl, cz], [-cl, -cz], [cl, -cz]].forEach(function (k) { b.beginPath(); b.arc(wx(k[0], k[1]), wy(0, k[1]), Math.max(2, s * 0.06), 0, 6.29); b.fill(); });
   BG.w = c; BG.wox = ox;
 }
 function courtPath(b, wx, wy, dy) {
-  var L = C.court, z = DEPTH, o = dy * V.s;
+  var L = CT().court, z = DEPTH, o = dy * V.s;
   b.beginPath();
   b.moveTo(wx(-L, z), wy(0, z) + o); b.lineTo(wx(L, z), wy(0, z) + o); b.lineTo(wx(L, -z), wy(0, -z) + o); b.lineTo(wx(-L, -z), wy(0, -z) + o); b.closePath();
   b.moveTo(wx(0, z), wy(0, z) + o); b.lineTo(wx(0, -z), wy(0, -z) + o);
@@ -1275,16 +2020,18 @@ function palm(b, x, y, s, dir, B, R0) {
 // ---------------------------------------------------------------- game state
 var G = { mode: 'menu', online: false, S: null, cfg: null, demo: false, T: 0, acc: 0, beach: save.beach, slow: 0, slowK: 1, intro: 0, overT: 0, frozen: false, flash: 0, lastPt: null };
 var AN = [], FX = [], POPS = [];
+function blank() { return { l: 0, r: 0, h: 0, jP: 0, hP: 0, d: 0 }; }
 function mkAnim() { return { ph: 0, act: null, actT: 0, spin: 0, blink: 2, bl: 0, wasGr: true, cheer: 0, sad: 0, stepT: 0, lastX: 0 }; }
 
 // ---------------------------------------------------------------- drawing
 function fx(k, x, y, n, o) {
   for (var i = 0; i < n; i++) {
-    var p = { k: k, x: x, y: y, z: 0, vx: 0, vy: 0, t: 0, life: 0.6, r: 0.06 };
+    var p = { k: k, x: x, y: y, z: 0, vx: 0, vy: 0, t: 0, life: 0.6, r: 0.06 }, z0 = o && o.z || 0;
     if (k === 'sand') { var a = Math.random() * Math.PI, sp = (o && o.sp || 1.6) * (0.4 + Math.random()); p.vx = Math.cos(a) * sp + (o && o.dx || 0); p.vy = Math.sin(a) * sp * 0.9 + 0.4; p.z = (Math.random() - 0.5) * 0.6; p.life = 0.45 + Math.random() * 0.4; p.r = 0.03 + Math.random() * 0.05; }
     else if (k === 'dust') { p.vx = (Math.random() - 0.5) * 0.8; p.vy = 0.2 + Math.random() * 0.3; p.life = 0.7 + Math.random() * 0.4; p.r = 0.12 + Math.random() * 0.12; p.z = (Math.random() - 0.5) * 0.4; }
     else if (k === 'ring') { p.life = 0.45; p.r = 0.2; p.big = o && o.big; }
     else if (k === 'spark') { var b2 = Math.random() * 6.28, s2 = 2 + Math.random() * 3; p.vx = Math.cos(b2) * s2; p.vy = Math.sin(b2) * s2; p.life = 0.3 + Math.random() * 0.2; p.r = 0.03; }
+    p.z += z0;
     FX.push(p);
   }
 }
@@ -1324,7 +2071,7 @@ function drawPops(c) {
 }
 
 function drawNet(c, T) {
-  var B = BEACHES[G.beach], s = V.s, top = C.netH, low = top - 1.0;
+  var B = BEACHES[G.beach], s = V.s, top = CT().netH, low = top - 1.0;
   var xf = X(0, DEPTH + 0.5), xn = X(0, -DEPTH - 0.5);
   // posts
   function post(z) {
@@ -1355,23 +2102,25 @@ function drawNet(c, T) {
 
 // ---- people: a stick skeleton fleshed out with thick rounded strokes and an outline
 // Local units are metres with y up and +x toward the way the player faces.
+var AIRACT = { spike: 1, drive: 1, cut: 1, tip: 2, pokey: 2, roll: 2 };      // hit in the air: 1 a full swing, 2 a soft touch
 function poseFor(p, an, S) {
   var P = { lean: 0.12, crouch: 0.05, tA: 0.3, sA: -0.2, tB: -0.2, sB: -0.45, uA: 0.55, fA: 1.1, uB: 0.45, fB: 1.0, rot: 0, look: 0, hold: false };
-  var sp = Math.abs(p.vx), run = p.gr && sp > 0.4 && p.st === 'ok';
+  var sp = p.vz ? Math.max(Math.abs(p.vx), Math.abs(p.vz)) : Math.abs(p.vx), run = p.gr && sp > 0.4 && p.st === 'ok';
   if (run) {
     var ph = an.ph, k = Math.min(1, sp / 4);
     P.tA = Math.sin(ph) * 0.75 * k + 0.1; P.tB = -Math.sin(ph) * 0.75 * k + 0.1;
     P.sA = P.tA - 0.3 - 0.9 * Math.max(0, -Math.cos(ph)) * k; P.sB = P.tB - 0.3 - 0.9 * Math.max(0, Math.cos(ph)) * k;
-    var mv = Math.sign(p.vx) * (p.i ? -1 : 1);          // +1 running toward the net
+    var mv = Math.sign(p.vx) * -p.sd;                   // +1 running toward the net
     P.uA = -Math.sin(ph) * 0.7 * k + 0.4; P.fA = P.uA + 1.3; P.uB = Math.sin(ph) * 0.7 * k + 0.4; P.fB = P.uB + 1.3;
     P.lean = 0.12 + 0.12 * k * mv; P.crouch = 0.04;
   }
   if (!p.gr) {
     P.tA = 0.55; P.sA = -0.15; P.tB = 0.05; P.sB = -0.55; P.crouch = 0; P.lean = 0.05;
     P.uA = 2.7; P.fA = 2.9; P.uB = 2.5; P.fB = 2.8;
-    if (p.swT > 0 || (an.act && (an.act === 'spike' || an.act === 'drive' || an.act === 'tip') && an.actT < 0.3)) {
+    if (p.up || an.act === 'block') { P.uA = 2.98; P.fA = 3.04; P.uB = 2.88; P.fB = 2.98; P.lean = 0.02; P.tA = 0.25; P.sA = -0.25; P.tB = 0.05; P.sB = -0.4; }
+    else if (p.swT > 0 || (an.act && AIRACT[an.act] && an.actT < 0.3)) {
       var aT = an.act ? an.actT : 0;
-      if (an.act === 'tip') { P.uA = 2.9; P.fA = 3.0; }
+      if (AIRACT[an.act] === 2) { P.uA = 2.9; P.fA = 3.0; }
       else if (an.act) { P.uA = 2.9 - Math.min(1, aT / 0.12) * 1.9; P.fA = P.uA + 0.1; P.lean = 0.35; }
       else { P.uA = 3.6; P.fA = 4.4; P.uB = 2.2; P.fB = 2.3; P.lean = -0.1; }
     }
@@ -1382,10 +2131,10 @@ function poseFor(p, an, S) {
     if (p.swT > 0 && !an.act) { P.uA = 0.95; P.fA = 0.95; P.uB = 0.85; P.fB = 0.85; P.crouch = 0.13; P.lean = 0.3; P.tA = 0.6; P.sA = -0.4; P.tB = -0.3; P.sB = -0.7; }
     if (an.act && an.actT < 0.35) {
       if (an.act === 'set') { P.uA = 2.7; P.fA = 3.0; P.uB = 2.6; P.fB = 2.9; P.crouch = 0.05; P.lean = -0.05; }
-      else if (an.act === 'bump' || an.act === 'over' || an.act === 'dig') { var lift = Math.min(1, an.actT / 0.15); P.uA = 0.95 + lift * 0.5; P.fA = P.uA; P.uB = P.uA - 0.1; P.fB = P.uB; P.crouch = 0.1 - lift * 0.05; P.lean = 0.2; }
+      else if (an.act === 'bump' || an.act === 'over' || an.act === 'dig' || an.act === 'hi') { var lift = Math.min(1, an.actT / 0.15); P.uA = 0.95 + lift * 0.5; P.fA = P.uA; P.uB = P.uA - 0.1; P.fB = P.uB; P.crouch = 0.1 - lift * 0.05; P.lean = 0.2; }
     }
   }
-  if (S && S.phase === 'serve' && S.server === p.i && p.st === 'ok') {
+  if (S && (S.phase === 'serve' || S.phase === 'switch') && S.server === p.i && p.st === 'ok') {
     P.hold = true;
     if (p.charging) { P.uB = 2.9; P.fB = 3.0; P.uA = 2.4 + 0.9 * p.chg; P.fA = P.uA + 1.4; P.lean = -0.08; }
     else if (p.gr) { P.uB = 0.9; P.fB = 1.6; }
@@ -1413,6 +2162,7 @@ function drawPlayer(c, p, an, S, sx, sy, sc, f, ch) {
   var AA = arm(P.uA, P.fA), AB = arm(P.uB, P.fB);
   c.save();
   c.translate(sx, sy); c.scale(sc * f, -sc);
+  if (P.rot && p.dz != null && p.st === 'dive' && p.dd * -p.sd < 0) c.scale(-1, 1);     // doubles: a dive can go away from the net
   if (P.rot) { c.translate(0, 0.32); c.rotate(P.rot); c.translate(-hx, -hy); }
   c.lineCap = 'round'; c.lineJoin = 'round';
   var lw = 1 / sc * 2.2;   // outline in screen pixels
@@ -1503,11 +2253,14 @@ function drawBall(c, x, y, r, spin, trail) {
 
 var TRAIL = [];
 function render(dt) {
-  var S = G.S, s = V.s, c = g, B = BEACHES[G.beach], T = G.T;
-  if (BG.beach !== G.beach) buildBG();
+  var S = G.S, c = g, B = BEACHES[G.beach], T = G.T;
+  if (BG.beach !== G.beach || BG.duo !== duo()) { if (BG.duo !== duo()) layout(); buildBG(); }
+  var s = V.s;
   // camera: upright screens follow the ball
   if (V.follow && S) {
-    var tx = clamp(S.ball.x * 0.85, -camLim(), camLim());
+    var tx = S.ball.x * 0.85, me = G.demo || !(S.duo || (G.cfg.mode === 'bot' && S.ball.vx * S.P[0].sd > 0)) ? null : S.P[0], hw = V.vw / 2 - 1.3;
+    if (me) tx = clamp(tx * 0.8, me.x - hw, me.x + hw);          // your own player stays in view: always in doubles, or once the ball is coming your way
+    tx = clamp(tx, -camLim(), camLim());
     V.cx += (tx - V.cx) * Math.min(1, dt * 3.5);
     V.x0 = V.cx - V.vw / 2;
   }
@@ -1543,14 +2296,15 @@ function render(dt) {
     c.fillStyle = lg; c.fillRect(0, hor, V.W, V.H - hor);
   }
   if (!S) return;
+  if (S.duo) { renderDuo(c, S, B, T); return; }
   var b = S.ball;
   // the ball's shadow: where it is going to land
   var lx = b.x, ly = Math.max(0, b.y - BR);
-  if (S.phase === 'rally') { var pr = R.predict(S); if (pr.length) lx = pr[pr.length - 1][1]; }
+  if (S.phase === 'rally' && save.aid) { var pr = R.predict(S); if (pr.length) lx = pr[pr.length - 1][1]; }
   var k2 = clamp(1 - ly / 6, 0.15, 1);
   c.fillStyle = 'rgba(40,20,10,' + (0.12 + 0.3 * k2).toFixed(3) + ')';
   c.beginPath(); c.ellipse(X(lx), Y(0), s * BR * (1.9 - 0.7 * k2), s * BR * (0.55 - 0.15 * k2), 0, 0, 6.29); c.fill();
-  if (S.phase === 'rally' && b.y > 1.2) {
+  if (S.phase === 'rally' && b.y > 1.2 && save.aid) {
     c.strokeStyle = 'rgba(255,255,255,' + (0.18 + 0.25 * k2).toFixed(3) + ')'; c.lineWidth = Math.max(1, s * 0.025);
     c.beginPath(); c.ellipse(X(lx), Y(0), s * BR * 2.2, s * BR * 0.62, 0, 0, 6.29); c.stroke();
   }
@@ -1562,6 +2316,7 @@ function render(dt) {
     c.strokeStyle = SEAT[i]; c.globalAlpha = 0.55; c.lineWidth = Math.max(1.5, s * 0.03);
     c.beginPath(); c.ellipse(X(p.x), Y(0), s * 0.46, s * 0.12, 0, 0, 6.29); c.stroke(); c.globalAlpha = 1;
   }
+  if (save.aid && !G.demo) for (i = 0; i < 2; i++) if (!S.P[i].bot && !(G.online && i !== N.seat)) { var sa = soloAid(S, i); if (sa) drawAid(c, sa, 0, G.cfg && G.cfg.mode === '2p' ? SEAT[i] : MARK[0]); }
   drawNet(c, T);
   // players
   var hands = [];
@@ -1585,32 +2340,117 @@ function render(dt) {
     }
   }
   drawBall(c, X(b.x + ox), Y(b.y + oy), BR * s, G.spin, false);
+  renderEnd(c, B);
+}
+function renderEnd(c, B) {
   drawFX(c);
   drawPops(c);
   if (B.tint) { c.fillStyle = B.tint; c.fillRect(0, 0, V.W, V.H); }
   if (G.slow > 0) { c.fillStyle = 'rgba(255,255,255,' + (0.08 * Math.min(1, G.slow * 4)).toFixed(3) + ')'; c.fillRect(0, 0, V.W, V.H); }
   if (G.flash > 0) { c.fillStyle = 'rgba(255,255,255,' + (G.flash * 0.5).toFixed(3) + ')'; c.fillRect(0, 0, V.W, V.H); }
 }
+// The ring a player should stand in for the ball that is theirs, and a second one closing on it: when they meet, hit it
+// (or, for a spike, jump).
+function drawAid(c, a, z, col) {
+  var s = V.s, t = a.kind === 'jump' ? a.jumpIn : a.in - 0.12, now = t < 0.06, x = X(a.x, z), y = Y(0, z), r = 0.62, k = clamp(t, 0, 1.3);
+  c.save();
+  c.fillStyle = now ? 'rgba(126,240,176,.35)' : 'rgba(255,211,90,.16)'; c.beginPath(); c.ellipse(x, y, r * s, r * s * 0.3, 0, 0, 6.29); c.fill();
+  c.strokeStyle = now ? '#7ef0b0' : col; c.lineWidth = Math.max(2, s * 0.05); c.stroke();
+  if (k > 0.02) { c.globalAlpha = 0.85; c.lineWidth = Math.max(1.5, s * 0.03); c.beginPath(); c.ellipse(x, y, (r + k * 1.1) * s, (r + k * 1.1) * s * 0.3, 0, 0, 6.29); c.stroke(); }
+  c.restore();
+}
+// one-on-one: where and when the ball coming down on this player's side can be hit
+function soloAid(S, i) {
+  if (S.phase !== 'rally') return null;
+  var p = S.P[i], tr = R.predict(S), n = (S.side === i ? S.touch : 0) + 1;
+  if (!tr.length || n > 3 || tr[tr.length - 1][1] * p.sd < 0) return null;
+  var k;
+  // your own set: be just behind it as it comes down past 3.1 m, at the top of a jump
+  if (n === 3 && S.lastHit === i && S.lastKind === 'set') for (k = 0; k < tr.length; k++) if (tr[k][4] < 0 && tr[k][2] <= 3.1) { if (tr[k][0] < 0.12 && p.gr) break; return { kind: 'jump', x: tr[k][1] + p.sd * 0.35, in: tr[k][0], jumpIn: tr[k][0] - 0.28, n: n }; }
+  for (k = 0; k < tr.length; k++) if (tr[k][4] < 0 && tr[k][2] <= 1.1) return { kind: 'pass', x: tr[k][1], in: tr[k][0], n: n };
+  return null;
+}
+// ---------------- doubles: the same beach with four players and a court that has width
+var ORDER = [0, 1, 2, 3];
+function renderDuo(c, S, B, T) {
+  var s = V.s, b = S.ball, i, p, br = D.BR, rally = S.phase === 'rally';
+  // the ball's shadow under it, and a mark where it will land
+  var k2 = clamp(1 - Math.max(0, b.y - br) / 6, 0.2, 1);
+  c.fillStyle = 'rgba(40,20,10,' + (0.12 + 0.28 * k2).toFixed(3) + ')';
+  c.beginPath(); c.ellipse(X(b.x, b.z), Y(0, b.z), s * br * (1.8 - 0.6 * k2), s * br * (0.55 - 0.15 * k2), 0, 0, 6.29); c.fill();
+  if (rally && save.aid) {
+    var pr = D.predict(S), e = pr.length ? pr[pr.length - 1] : null;
+    if (e && e[2] <= br + 0.01) {
+      c.strokeStyle = 'rgba(255,255,255,' + (0.35 + 0.35 * k2).toFixed(3) + ')'; c.lineWidth = Math.max(1.5, s * 0.03);
+      c.beginPath(); c.ellipse(X(e[1], e[4]), Y(0, e[4]), s * br * 1.5, s * br * 0.5, 0, 0, 6.29); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.3)'; c.fill();
+    }
+  }
+  ORDER.sort(function (m, n) { return S.P[n].z - S.P[m].z; });
+  for (i = 0; i < 4; i++) {
+    p = S.P[i]; var hk = clamp(1 - p.y / 1.6, 0.3, 1);
+    c.fillStyle = 'rgba(40,20,10,' + (0.25 * hk).toFixed(3) + ')';
+    c.beginPath(); c.ellipse(X(p.x + (p.st === 'dive' ? p.dd * 0.6 : 0), p.z), Y(0, p.z), s * (p.st === 'dive' ? 0.8 : 0.42) * (0.7 + 0.3 * hk), s * 0.1, 0, 0, 6.29); c.fill();
+    c.strokeStyle = SEAT[p.tm]; c.globalAlpha = 0.6; c.lineWidth = Math.max(1.5, s * 0.03);
+    c.beginPath(); c.ellipse(X(p.x, p.z), Y(0, p.z), s * 0.46, s * 0.12, 0, 0, 6.29); c.stroke(); c.globalAlpha = 1;
+  }
+  if (rally && save.aid && !G.demo) for (i = 0; i < 4; i++) if (!S.P[i].bot) { var a = D.aid(S, i); if (a) drawAid(c, a, a.z, MARK[seatOf(i)]); }
+  drawNet(c, T);
+  for (i = 0; i < 4; i++) { p = S.P[ORDER[i]]; drawPlayer(c, p, AN[p.i], S, X(p.x, p.z), Y(p.y, p.z), s, -p.sd, p.ch); }
+  if (!G.demo) for (i = 0; i < 4; i++) { p = S.P[i]; if (!p.bot) drawTag(c, p, T); }
+  if (S.phase === 'serve') { p = S.P[S.server]; if (p.charging || (!G.demo && !p.bot)) drawMeter(c, p); }
+  var spd = Math.sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz);
+  TRAIL.push([b.x, b.y, b.z]); if (TRAIL.length > 7) TRAIL.shift();
+  if (spd > 9 && rally) for (var t = 0; t < TRAIL.length - 1; t++) {
+    var a2 = (t + 1) / TRAIL.length, u = TRAIL[t], v = TRAIL[t + 1]; c.strokeStyle = 'rgba(255,255,255,' + (0.35 * a2).toFixed(2) + ')'; c.lineWidth = s * br * 1.6 * a2; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(X(u[0], u[2]), Y(u[1], u[2])); c.lineTo(X(v[0], v[2]), Y(v[1], v[2])); c.stroke();
+  }
+  drawBall(c, X(b.x, b.z), Y(b.y, b.z), br * s, G.spin, false);
+  renderEnd(c, B);
+}
+// a pointer over the players people steer: YOU, or P1 and P2
+function drawTag(c, p, T) {
+  var two = G.cfg && G.cfg.mode === '2p', k = seatOf(p.i), s = V.s, col = MARK[k], fs = Math.max(11, s * 0.24);
+  var x = X(p.x, p.z), y = Y(p.y + p.h + (S0serving(p) ? 1.25 : 0.42), p.z) + Math.sin(T * 4) * 2;
+  c.font = '400 ' + fs.toFixed(0) + "px 'Lilita One','Arial Black',sans-serif"; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  var txt = two ? 'P' + (k + 1) : TX('YOU');
+  c.fillStyle = col; c.strokeStyle = 'rgba(10,15,25,.8)'; c.lineWidth = Math.max(2.5, fs * 0.2); c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(x - fs * 0.42, y - fs * 0.1); c.lineTo(x + fs * 0.42, y - fs * 0.1); c.lineTo(x, y + fs * 0.42); c.closePath(); c.stroke(); c.fill();
+  c.strokeText(txt, x, y - fs * 0.3); c.fillText(txt, x, y - fs * 0.3);
+}
+function S0serving(p) { return G.S.phase === 'serve' && G.S.server === p.i; }
 function drawMeter(c, p) {
   var s = V.s, w = s * 1.3, h = Math.max(7, s * 0.13), x = X(p.x) - w / 2, y = Y(p.y + p.h + 0.85) - h;
-  var good = 0.896;                 // the most power that still lands in
+  var good = 0.896, low = 0.28;     // the most power that still lands in, and about the least that clears the net
+  if (G.S.duo) { var bd = band(G.S, p); low = bd[0]; good = bd[1]; w = s * 1.7; h = Math.max(9, s * 0.17); x = X(p.x, p.z) - w / 2; y = Y(p.y + p.h + 0.85, p.z) - h; }
   c.fillStyle = 'rgba(8,22,34,.7)'; c.fillRect(x - 2, y - 2, w + 4, h + 4);
-  c.fillStyle = 'rgba(126,240,176,.35)'; c.fillRect(x + w * 0.28, y, w * (good - 0.28), h);
+  c.fillStyle = 'rgba(126,240,176,.35)'; c.fillRect(x + w * low, y, w * (good - low), h);
   c.fillStyle = 'rgba(255,111,90,.45)'; c.fillRect(x + w * good, y, w * (1 - good), h);
   var k = p.chg;
-  c.fillStyle = k > good ? '#ff6f5a' : k > 0.28 ? '#7ef0b0' : '#ffd24a'; c.fillRect(x, y, w * k, h);
+  c.fillStyle = k > good ? '#ff6f5a' : k > low ? '#7ef0b0' : '#ffd24a'; c.fillRect(x, y, w * k, h);
   c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1; c.strokeRect(x - 0.5, y - 0.5, w + 1, h + 1);
   if (!p.charging) {
     c.font = '800 ' + Math.max(11, s * 0.2).toFixed(0) + 'px Nunito,sans-serif'; c.textAlign = 'center'; c.fillStyle = '#fff';
-    c.fillText(TX('Hold {k} to serve', { k: G.cfg && G.cfg.mode === '2p' ? KB.short('p' + (p.i + 1) + 'hit') : isTouch() ? TX('HIT') : KB.short('p1hit') }), X(p.x), y - 6);
+    if (!(save.coach && G.cfg && G.cfg.mode === 'bot')) c.fillText(TX('Hold {k} to serve', { k: keyOf('hit', p.i) }), x + w / 2, y - 6);
   }
+}
+// the safe part of the serve meter, worked out again when the server moves or jumps
+var BAND = { k: '', v: [0.4, 0.86] };
+function band(S, p) { var k = S.rallyN + ':' + p.gr + ':' + Math.round(p.x * 4); if (BAND.k !== k) { BAND.k = k; BAND.v = D.serveBand(S, p); } return BAND.v; }
+// the name of a key (or touch button) for the person playing seat i
+function keyOf(act, i) {
+  var two = G.cfg && G.cfg.mode === '2p';
+  if (!two && isTouch()) return act === 'hit' ? TX('HIT') : act === 'jump' ? TX('JUMP') : act === 'down' ? TX('LINE') : act === 'left' ? '◀' : '▶';
+  return KB.short('p' + ((two ? seatOf(i) : 0) + 1) + act);
 }
 
 // ---------------------------------------------------------------- what happened this step
 function onEvents(evs) {
   var S = G.S;
+  if (S.duo) { evs.forEach(evDuo); return; }
   for (var i = 0; i < evs.length; i++) {
     var e = evs[i];
+    if (e.k === 'newset') { onNewSet(S); continue; }
     if (e.k === 'hit') {
       var an = AN[e.i]; an.act = e.kind; an.actT = 0;
       fx('ring', e.x, e.y, 1, { big: e.kind === 'spike' });
@@ -1637,8 +2477,68 @@ function onEvents(evs) {
     else if (e.k === 'ready') { TRAIL.length = 0; }
   }
 }
+// doubles: x and y with the depth folded in, for the effects and words that are drawn flat
+function px2(e) { return e.x + (e.z || 0) * KX; }
+function py2(y, z) { return y + (z || 0) * KY; }
+function say(p, s, col) { pop(TX(s), p.x + p.z * KX, py2(p.y + p.h + 0.75, p.z), col || '#fffaf0'); }
+function evDuo(e) {
+  var S = G.S, P = S.P, p = e.i == null ? null : P[e.i], an = p ? AN[e.i] : null;
+  if (e.k === 'hit') {
+    an.act = e.kind; an.actT = 0;
+    fx('ring', px2(e), py2(e.y, e.z), 1, { big: e.kind === 'spike' });
+    if (e.kind === 'spike' || e.kind === 'drive') {
+      sfx('spike', e.spd); fx('spark', px2(e), py2(e.y, e.z), 10); V.shake = Math.max(V.shake, 0.3);
+      var pr = D.predict(S), L = pr[pr.length - 1], far = 9;
+      if (L) for (var i = 0; i < 4; i++) if (P[i].tm !== p.tm) far = Math.min(far, Math.hypot(P[i].x - L[1], P[i].z - L[4]));
+      if (L && e.spd > 14 && Math.abs(L[1]) < 8 && Math.abs(L[4]) < 4 && far > 2.2) G.slow = 0.25;
+    } else if (e.kind === 'set') sfx('set');
+    else if (AIRACT[e.kind]) sfx('tip');
+    else if (e.kind === 'dig') sfx('dig');
+    else sfx('bump');
+    if (e.n === 1 && e.hard && e.inc > 13 && S.atk && S.atk.k !== 'serve') pop(TX('DIG!'), px2(e), py2(e.y + 0.8, e.z), '#7ef0b0');
+  } else if (e.k === 'block') {
+    an.act = 'block'; an.actT = 0; sfx('block'); fx('spark', px2(e), py2(e.y, e.z), 14); fx('ring', px2(e), py2(e.y, e.z), 1, { big: true });
+    V.shake = Math.max(V.shake, e.how === 'stuff' ? 0.5 : 0.25);
+    if (e.how === 'touch') pop(TX('TOUCHED'), px2(e), py2(e.y + 0.7, e.z), '#fffaf0');
+  } else if (e.k === 'call') {
+    // on a team with one person, the partner calls it
+    var m = P[e.i ^ 1]; if (G.demo) return;
+    if (!p.bot && m.bot) say(m, 'Yours!', MARK[seatOf(p.i)]); else if (p.bot && !m.bot) say(p, 'Mine!');
+  } else if (e.k === 'serve') { sfx('serve', e.jump); an.act = 'serve'; an.actT = 0; fx('ring', px2(S.ball), py2(S.ball.y, S.ball.z), 1); }
+  else if (e.k === 'charge') sfx('charge');
+  else if (e.k === 'jump') { sfx('jump'); fx('sand', p.x, 0.02, 6, { sp: 1.2, z: p.z }); }
+  else if (e.k === 'land') { fx('sand', e.x, 0.02, 7, { sp: 1.4, z: e.z }); fx('dust', e.x, 0.05, 2, { z: e.z }); sfx('step'); }
+  else if (e.k === 'dive') { fx('sand', p.x, 0.05, 18, { sp: 2.6, dx: p.dd * 2, z: p.z }); fx('dust', p.x, 0.05, 5, { z: p.z }); sfx('sand', 0.8); }
+  else if (e.k === 'net') { sfx('net', e.spd); G.netShake = 1; }
+  else if (e.k === 'ground') {
+    fx('sand', e.x, 0.05, 22, { sp: 2.2 + e.spd * 0.15, z: e.z }); fx('dust', e.x, 0.05, 6, { z: e.z }); sfx('sand', Math.min(1, 0.4 + e.spd / 12));
+    if (e.spd > 7) V.shake = Math.max(V.shake, 0.45);
+  } else if (e.k === 'point') duoPoint(e);
+  else if (e.k === 'ready') { TRAIL.length = 0; G.coachN = (G.coachN || 0) + 1; }
+  else if (e.k === 'switch') { if (!G.demo) banner('<div class="t">' + esc(TX('SWITCH ENDS')) + '</div>'); }
+  else if (e.k === 'newset') onNewSet(S);
+}
+var PTXT = { serve: 'ACE!', spike: 'KILL!', drive: 'KILL!', over: '', cut: 'CUT SHOT!', pokey: 'POKEY!', roll: 'ROLL SHOT!', block: 'BLOCK!' };
+function duoPoint(e) {
+  var S = G.S, w = e.w, i, txt = PTXT[e.kind] || '', col = SEAT[w];
+  for (i = 0; i < 4; i++) { AN[i].cheer = S.P[i].tm === w ? 1 : 0; AN[i].sad = AN[i].cheer ? 0 : 1; }
+  if (e.kind === 'err') txt = e.why === 'out' ? 'OUT!' : e.why === 'ant' ? 'WIDE OF THE NET!' : e.why === 'under' || (S.netT && S.t - S.netT < 1.5) ? 'NET!' : '';
+  if (txt) pop(TX(txt), clamp(px2(e), -8.5, 8.5), 2.8, col, true);
+  setTimeout(function () { if (G.S === S) sfx('whistle'); }, 120);
+  sfx('cheer', e.over || e.set || (e.kind && e.kind !== 'err' && e.kind !== 'over'));
+  var el = $(w ? 'tmB' : 'tmA'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  if (e.over) gameBanner(S, w); else if (e.set) setBanner(S, w);
+}
+function gameBanner(S, w) { if (!G.demo) setTimeout(function () { if (G.S === S && G.mode === 'play') banner('<div class="t" style="color:' + SEAT[w] + '">' + esc(TX('GAME!')) + '</div>'); }, 400); }
+function setBanner(S, w) {
+  if (G.demo) return;
+  var d = S.done[S.done.length - 1];
+  setTimeout(function () { if (G.S === S && G.mode === 'play') banner('<div class="t" style="color:' + SEAT[w] + '">' + esc(TX('SET {n}', { n: S.done.length })) + ' · ' + d[0] + '–' + d[1] + '</div><div class="s">' + esc(TX('Sets {a}–{b}', { a: S.sets[0], b: S.sets[1] })) + '</div>', 2600); }, 500);
+}
+function onNewSet(S) { if (!G.demo) toast(TX('Set {n}: first to {p}, win by 2', { n: S.setN, p: S.to }), 2600); }
 function onPoint(e) {
   var S = G.S, w = e.w, l = 1 - w;
+  if (S.newSet) setBanner(S, w);
   AN[w].cheer = 1; AN[l].sad = 1; AN[w].sad = 0; AN[l].cheer = 0;
   var txt = null, col = SEAT[w];
   if (e.why === 'out') txt = TX('OUT!');
@@ -1653,18 +2553,18 @@ function onPoint(e) {
   sfx('cheer', big);
   if (G.cfg && G.cfg.mode === 'bot' && !G.demo) { if (w === 1 && big) setTimeout(function () { sfx('ooh'); }, 200); }
   var el = $(w ? 'tmB' : 'tmA'); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-  if (e.over && !G.demo) { setTimeout(function () { if (G.S === S && G.mode === 'play') banner('<div class="t" style="color:' + SEAT[w] + '">' + esc(TX('GAME!')) + '</div>'); }, 400); }
+  if (e.over) gameBanner(S, w);
 }
 function animUpdate(dt) {
   var S = G.S;
-  for (var i = 0; i < 2; i++) {
-    var p = S.P[i], an = AN[i], f = p.i ? -1 : 1;
-    if (p.gr) an.ph += p.vx * f * dt * 3.1;
+  for (var i = 0; i < S.P.length; i++) {
+    var p = S.P[i], an = AN[i], f = -p.sd;
+    if (p.gr) an.ph += (S.duo && Math.abs(p.vx) < Math.abs(p.vz) ? Math.abs(p.vz) : p.vx * f) * dt * 3.1;
     if (an.act) an.actT += dt;
     if (an.actT > 0.6) an.act = null;
     an.blink -= dt; if (an.blink < 0) { an.bl = 0.12; an.blink = 1.8 + Math.random() * 3; }
     if (an.bl > 0) an.bl -= dt;
-    if (p.gr && Math.abs(p.vx) > 2.5 && p.st === 'ok') { an.stepT -= dt * Math.abs(p.vx); if (an.stepT < 0) { an.stepT = 1.6; fx('sand', p.x - Math.sign(p.vx) * 0.15, 0.02, 2, { sp: 0.8, dx: -Math.sign(p.vx) * 0.8 }); } }
+    if (p.gr && Math.abs(p.vx) > 2.5 && p.st === 'ok') { an.stepT -= dt * Math.abs(p.vx); if (an.stepT < 0) { an.stepT = 1.6; fx('sand', p.x - Math.sign(p.vx) * 0.15, 0.02, 2, { sp: 0.8, dx: -Math.sign(p.vx) * 0.8, z: p.z || 0 }); } }
     if (S.phase !== 'dead') { an.cheer = 0; an.sad = 0; }
   }
   G.spin += S.ball.vx * dt * 2.2;
@@ -1677,28 +2577,84 @@ var HC = {};
 function setT(id, v) { if (HC[id] !== v) { HC[id] = v; $(id).textContent = v; } }
 function setC(id, cls, on) { var k = id + '.' + cls; if (HC[k] !== on) { HC[k] = on; $(id).classList.toggle(cls, on); } }
 function hud() {
-  var S = G.S; if (!S || G.demo) return;
+  var S = G.S; if (!S || G.demo) { if (CO.k !== null) coach({ over: true }); return; }
   var SC = G.online && N.pend ? shownScore() : S.score, ph = G.online && N.pend ? 'rally' : S.phase;
   setT('scA', String(SC[0])); setT('scB', String(SC[1]));
   setT('goal', TX('TO {n}', { n: S.to }));
-  var a = SC[0], b = SC[1], mx = Math.max(a, b), sub = '', mp = false;
-  if (!S.over && mx >= S.to - 1 && a !== b) { sub = TX('MATCH POINT'); mp = true; }
+  setC('hud', 'sets', S.best === 3); if (S.best === 3) { setT('stA', String(S.sets[0])); setT('stB', String(S.sets[1])); }
+  var a = SC[0], b = SC[1], mx = Math.max(a, b), sub = S.best === 3 ? TX('SET {n}', { n: S.setN }) : '', mp = false;
+  if (!S.over && mx >= S.to - 1 && a !== b) { sub = TX(S.best === 3 && !S.sets[a > b ? 0 : 1] ? 'SET POINT' : 'MATCH POINT'); mp = true; }
   else if (!S.over && a === b && a >= S.to - 1) sub = TX('WIN BY 2');
   setT('sub', sub); setC('sub', 'mp', mp);
-  var srv = ph === 'serve' ? S.server : ph === 'dead' ? S.nextServer : -1;
+  var srv = ph === 'serve' || ph === 'switch' ? S.server : ph === 'dead' ? S.nextServer : -1;
+  if (S.duo && srv >= 0) srv >>= 1;
   setC('tmA', 'srv', srv === 0); setC('tmB', 'srv', srv === 1);
   var tA = S.phase === 'rally' && S.side === 0 && S.lastKind !== 'serve' ? S.touch : 0, tB = S.phase === 'rally' && S.side === 1 && S.lastKind !== 'serve' ? S.touch : 0;
   dots('tcA', tA); dots('tcB', tB);
+  var ln = !!S.duo && isTouch() && !S.P[0].gr;      // in the air, Jump again is the line
+  if (HC.line !== ln) { HC.line = ln; $('tJump').textContent = TX(ln ? 'LINE' : 'JUMP'); }
+  coach(S);
+}
+// ---------------- the coach: names the key for the moment, for the person playing alone or as P1
+var CO = { k: null, t: null };
+function coach(S) {
+  var el = $('coach'), m = save.coach && G.mode === 'play' && G.cfg.mode === 'bot' && G.intro <= 0 && !S.over ? (S.duo ? coachDuo(S) : coachSolo(S)) : null;
+  if (!m) { if (CO.k !== null) { CO.k = CO.t = null; el.hidden = true; } return; }
+  var k = m[0] || '';
+  if (CO.k !== k || CO.t !== m[1]) { CO.k = k; CO.t = m[1]; $('coK').textContent = k; $('coT').textContent = m[1]; el.hidden = false; }
+  if (CO.go !== !!m[2]) { CO.go = !!m[2]; el.classList.toggle('go', CO.go); }
+}
+function inReach(S, p) { return Math.hypot(S.ball.x - p.x, S.ball.y - p.y - p.h - 0.1) < 0.75; }
+function dirKey(p, toward) { return keyOf((toward ? -p.sd : p.sd) > 0 ? 'right' : 'left', p.i); }
+function coachDuo(S) {
+  var p = S.P[0], m = S.P[1], hit = keyOf('hit', 0), jump = keyOf('jump', 0), nm = m.ch.n;
+  if (S.phase === 'serve') {
+    if (S.server === 0) return p.charging ? [hit, TX('Let go in the green'), p.chg > band(S, p)[0]] : [hit, TX('Hold to power your serve')];
+    return S.server >> 1 ? ['', TX('They serve. Get ready to bump it')] : ['', TX('{n} serves. Stay by the net to block', { n: nm })];
+  }
+  if (S.phase !== 'rally') return null;
+  var a = D.aid(S, 0);
+  if (a) {
+    if (a.kind === 'jump') {
+      if (!p.gr) return [hit, TX('Spike it!'), inReach(S, p)];
+      var dx = Math.abs(p.x - a.x), run = dx / p.vmax + 0.3;
+      if (a.jumpIn < 0.14 && dx < 1) return [jump, TX('Jump!'), true];
+      if (dx > 0.4 && a.jumpIn < run) return [dirKey(p, (a.x - p.x) * -p.sd > 0), TX('Run in for the spike')];
+      return ['', TX('Your spike is coming: wait, then run in')];
+    }
+    var near = Math.hypot(p.x - a.x, p.z - a.z) < 0.9, go = near && a.in < 0.45;
+    if (!near && a.in > 0.35) return [dirKey(p, (a.x - p.x) * -p.sd > 0), TX('Run into the ring')];
+    if (a.kind === 'pass') return [hit, TX('Bump it up to {n}', { n: nm }), go];
+    if (a.kind === 'set') return [hit, TX('Set it for {n}', { n: nm }), go];
+    return [hit, TX('Hit it over the net'), go];
+  }
+  var ask = S.ask >= 0 ? S.P[S.ask] : null; if (!ask) return null;
+  if (ask.tm === 0) return D.nextTouch(S, 0) === 1 ? ['', TX('{n} has it. Get by the net to set', { n: nm })] : D.nextTouch(S, 0) === 2 ? ['', TX('{n} sets. Step back, ready to spike', { n: nm })] : null;
+  if (S.atkT && D.nextTouch(S, 1) === 3 && D.netter(S, 0) === 0) return Math.abs(p.x) > 1.2 ? [dirKey(p, true), TX('Up to the net to block')] : [jump, TX('Jump as they swing to block'), !ask.gr];
+  return D.netter(S, 0) === 0 ? ['', TX('You block. {n} has the back', { n: nm })] : ['', TX('You have the back. {n} blocks', { n: nm })];
+}
+function coachSolo(S) {
+  var p = S.P[0], hit = keyOf('hit', 0);
+  if (S.phase === 'serve') return S.server === 0 ? (p.charging ? [hit, TX('Let go in the green'), p.chg > 0.3] : [hit, TX('Hold to power your serve')]) : ['', TX('They serve. Get ready to bump it')];
+  if (S.phase !== 'rally') return null;
+  var a = soloAid(S, 0); if (!a) return null;
+  if (!p.gr) return [hit, TX('Spike it!'), inReach(S, p)];
+  if (a.kind === 'jump') return Math.abs(p.x - a.x) > 0.35 ? [dirKey(p, (a.x - p.x) * -p.sd > 0), TX('Run in for the spike')] : [keyOf('jump', 0), TX('Jump!'), a.jumpIn < 0.06];
+  if (Math.abs(p.x - a.x) > 0.8 && a.in > 0.3) return [dirKey(p, (a.x - p.x) * -p.sd > 0), TX('Run into the ring')];
+  if (a.n === 1) return [hit, TX('Bump it up'), a.in < 0.4];
+  if (a.in > 0.35) return ['', TX('Wait in the ring for it')];                 // the next two need a direction held, which would walk them away
+  if (a.n === 2) return [dirKey(p, false) + ' + ' + hit, TX('Set it up for yourself'), a.in < 0.4];
+  return [dirKey(p, true) + ' + ' + hit, TX('Bump it over'), a.in < 0.4];
 }
 function dots(id, n) { if (HC[id] === n) return; HC[id] = n; var it = $(id).children; for (var i = 0; i < 3; i++) it[i].classList.toggle('on', i < n); }
 var bannerT = 0;
-function banner(html) { var el = $('banner'); el.innerHTML = html; el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(bannerT); bannerT = setTimeout(function () { el.hidden = true; }, 1900); }
+function banner(html, ms) { var el = $('banner'); el.innerHTML = html; el.hidden = false; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); clearTimeout(bannerT); el.style.animationDuration = (ms || 1900) + 'ms'; bannerT = setTimeout(function () { el.hidden = true; }, ms || 1900); }
 var toastT = 0;
 function toast(msg, ms) { var el = $('toast'); el.textContent = msg; el.hidden = false; el.style.opacity = 1; clearTimeout(toastT); toastT = setTimeout(function () { el.style.opacity = 0; setTimeout(function () { el.hidden = true; }, 320); }, ms || 1800); }
 
 // ---------------------------------------------------------------- input: keys, controllers, touch
 var keys = {}, EDGE = [edge0(), edge0()], TCH = { l: 0, r: 0, h: 0 };
-var ACTS = ['left', 'right', 'jump', 'hit'];
+var ACTS = ['left', 'right', 'jump', 'hit', 'down'];
 function edge0() { return { j: 0, h: 0 }; }
 function press(s, act) {
   audio();
@@ -1727,16 +2683,18 @@ addEventListener('keyup', function (e) { delete keys[e.code]; });
 addEventListener('blur', function () { keys = {}; TCH.l = TCH.r = TCH.h = 0; touchOff(); });
 function seatIn(s) {
   var pre = 'p' + (s + 1), E = EDGE[s], pd = PADS[s];
-  var I = { l: KB.held(pre + 'left', keys) ? 1 : 0, r: KB.held(pre + 'right', keys) ? 1 : 0, h: KB.held(pre + 'hit', keys) ? 1 : 0, jP: E.j, hP: E.h };
-  if (pd) { if (pd.l) I.l = 1; if (pd.r) I.r = 1; if (pd.h) I.h = 1; }
+  var I = { l: KB.held(pre + 'left', keys) ? 1 : 0, r: KB.held(pre + 'right', keys) ? 1 : 0, h: KB.held(pre + 'hit', keys) ? 1 : 0, jP: E.j, hP: E.h, d: KB.held(pre + 'down', keys) ? 1 : 0 };
+  if (pd) { if (pd.l) I.l = 1; if (pd.r) I.r = 1; if (pd.h) I.h = 1; if (pd.d) I.d = 1; }
   if (E.h) I.h = 1;
   return I;
 }
+// which keyboard half or controller steers player i: in doubles, partners are players 0 and 1, rivals 0 and 2
+function seatOf(i) { return G.cfg && G.cfg.typ === 'duo' && G.cfg.rival ? i >> 1 : i & 1; }
 function inputFor(pi) {
   var S = G.S, P = S.P[pi];
   if (P.bot) return null;
   var I;
-  if (G.cfg.mode === '2p') I = seatIn(pi);
+  if (G.cfg.mode === '2p') I = seatIn(seatOf(pi));
   else {
     I = seatIn(0); var J = seatIn(1);
     for (var k in J) if (J[k] && !I[k]) I[k] = J[k];
@@ -1756,7 +2714,7 @@ function pollPads() {
     var gp = list[i]; if (!gp || !gp.connected) continue;
     var bt = gp.buttons, ax = gp.axes[0] || 0;
     var pr = function (k) { return !!(bt[k] && (bt[k].pressed || bt[k].value > 0.5)); };
-    var st = { l: ax < -0.45 || pr(14), r: ax > 0.45 || pr(15), j: pr(0) || pr(12), h: pr(2) || pr(1) || pr(5), start: pr(9) };
+    var st = { l: ax < -0.45 || pr(14), r: ax > 0.45 || pr(15), j: pr(0) || pr(12), h: pr(2) || pr(1) || pr(5), d: (gp.axes[1] || 0) > 0.6 || pr(13), start: pr(9) };
     var pv = PADP[n];
     PADS[n] = st;
     if (st.l && !pv.l) press(n, 'left');
@@ -1816,29 +2774,61 @@ function showMenu() {
 function newDemo() {
   var a = (Math.random() * CH.length) | 0, b = (a + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
   G.cfg = null; G.demo = true;
-  G.S = R.newMatch({ chars: [CH[a], CH[b]], to: 99, bots: ['hard', 'hard'], seed: (Math.random() * 4294967296) >>> 0 });
+  var seed = (Math.random() * 4294967296) >>> 0;
+  if (save.typ === 'duo') G.S = D.newMatch({ chars: kits([a, b, (a + 2) % 5, (a + 3) % 5]), to: 99, ends: false, bots: ['hard', 'hard', 'hard', 'hard'], seed: seed });
+  else G.S = R.newMatch({ chars: [CH[a], CH[b]], to: 99, bots: ['hard', 'hard'], seed: seed });
   resetScene();
 }
-function resetScene() { AN = [mkAnim(), mkAnim()]; FX.length = 0; POPS.length = 0; TRAIL.length = 0; G.acc = 0; G.overT = 0; G.slow = 0; G.flash = 0; G.spin = 0; V.shake = 0; HC = {}; clearEdges(); }
+// doubles teams wear their team's colours; four different players when the picks allow it
+var KIT = [['#ff6a4d', '#fff2de', '#7c2437'], ['#3cc7ff', '#ffffff', '#143f6c']];
+function kits(ix) {
+  return ix.map(function (n, i) { var a = {}, k = KIT[i >> 1]; for (var q in CH[n]) a[q] = CH[n][q]; a.top = k[0]; a.trim = k[1]; a.bot = k[2]; return a; });
+}
+function fill4(c) {
+  var used = c.filter(function (n) { return n >= 0; });
+  return c.map(function (n) {
+    if (n >= 0) return n;
+    var free = CH.map(function (_, i) { return i; }).filter(function (i) { return used.indexOf(i) < 0; });
+    n = free.length ? free[(Math.random() * free.length) | 0] : (Math.random() * CH.length) | 0; used.push(n); return n;
+  });
+}
+function resetScene() { AN = G.S.P.map(mkAnim); if (BG.duo !== duo()) layout(); FX.length = 0; POPS.length = 0; TRAIL.length = 0; G.acc = 0; G.overT = 0; G.slow = 0; G.flash = 0; G.spin = 0; V.shake = 0; HC = {}; clearEdges(); }
 function away(ch) {
   var a = {}; for (var k in ch) a[k] = ch[k];
   a.top = '#f6f2ea'; a.trim = ch.top; a.bot = ch.top; return a;
 }
 function startMatch(cfg) {
   if (cfg && cfg.mode === 'online') { rematch(); return; }
-  if (!save.help) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
+  if (!save.help && !(save.coach && cfg.mode === 'bot')) { save.help = 1; store(); openHelp(function () { startMatch(cfg); }); return; }
   G.cfg = cfg; G.demo = false; save.lastMode = cfg.mode; store();
+  if (cfg.typ === 'duo') { startDuo(cfg); return; }
   var c0 = CH[cfg.c[0]], c1 = CH[cfg.c[1]];
   if (cfg.c[0] === cfg.c[1]) c1 = away(c1);
   G.beach = cfg.beach;
-  G.S = R.newMatch({ chars: [c0, c1], to: cfg.to, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
+  G.S = R.newMatch({ chars: [c0, c1], to: cfg.to, best: cfg.best, bots: cfg.mode === 'bot' ? [null, cfg.lvl] : [null, null], seed: (Math.random() * 4294967296) >>> 0 });
   resetScene(); G.res = null;
   G.mode = 'play'; showOnly(null); bodyMode(false, cfg.mode !== '2p');
   setT('nmA', c0.n); setT('nmB', c1.n);
   G.intro = 1.6;
   var c1c = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
-  var sub = cfg.mode === 'bot' ? TX('First to {n} · Bot: {l}', { n: cfg.to, l: TX(LVN[cfg.lvl]) }) : TX('First to {n}, win by 2', { n: cfg.to });
+  var sub = (cfg.best === 3 ? TX('Best of 3 sets') : TX('First to {n}, win by 2', { n: cfg.to })) + (cfg.mode === 'bot' ? ' · ' + TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) : '');
   banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + c1c + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(sub) + '</div>');
+  sfx('whistle');
+}
+// Doubles: you (player 0) and a bot partner against two bots; two people as partners (0 and 1) against two bots; or two
+// people as rivals (0 and 2), each with a bot. Your partner plays at the bots' level, but never below Normal.
+function startDuo(cfg) {
+  var L = cfg.lvl, pt = L === 'easy' ? 'normal' : L, two = cfg.mode === '2p';
+  var bots = !two ? [null, pt, L, L] : cfg.rival ? [null, L, null, L] : [null, null, L, L], ch = kits(cfg.c);
+  G.beach = cfg.beach;
+  G.S = D.newMatch({ chars: ch, to: cfg.to, best: cfg.best, bots: bots, ends: cfg.ends, auto: bots.map(function (b) { return !b && !!cfg.auto; }), seed: (Math.random() * 4294967296) >>> 0 });
+  resetScene(); G.res = null; G.coachN = 0;
+  G.mode = 'play'; showOnly(null); bodyMode(false, !two);
+  setT('nmA', two ? (cfg.rival ? 'P1' : 'P1 + P2') : TX('You')); setT('nmB', two && cfg.rival ? 'P2' : TX('Bots'));
+  G.intro = 1.6;
+  var nm = function (t) { return '<span class="t" style="color:' + SEAT[t] + '">' + esc((ch[t * 2].n + ' + ' + ch[t * 2 + 1].n).toUpperCase()) + '</span>'; };
+  var sub = (cfg.best === 3 ? TX('Best of 3 sets') : TX('First to {n}, win by 2', { n: cfg.to })) + (two && cfg.rival ? '' : ' · ' + TX('Bots: {l}', { l: TX(LVN[L]) }));
+  banner('<div class="vs duo">' + nm(0) + '<span class="t x">' + esc(TX('VS')) + '</span>' + nm(1) + '</div><div class="s">' + esc(sub) + '</div>');
   sfx('whistle');
 }
 function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
@@ -1880,7 +2870,7 @@ function keyBoxes() {
     for (var s = 1; s <= 2; s++) {
       var col = document.createElement('div'); col.className = 'kc';
       var hd = document.createElement('div'); hd.className = 'kh c' + s; hd.textContent = TX(s === 1 ? 'Player 1' : 'Player 2'); col.appendChild(hd);
-      [[TX('Move'), KB.label(['p' + s + 'left', 'p' + s + 'right'], ' / ', ' ', 1)], [TX('Jump'), KB.label('p' + s + 'jump', ' · ', ' ', 2)], [TX('Hit'), KB.label('p' + s + 'hit', ' · ', ' ', 2)]].forEach(function (r) {
+      [[TX('Move'), KB.label(['p' + s + 'left', 'p' + s + 'right'], ' / ', ' ', 1)], [TX('Jump'), KB.label('p' + s + 'jump', ' · ', ' ', 2)], [TX('Hit'), KB.label('p' + s + 'hit', ' · ', ' ', 2)], [TX('Line (2v2)'), KB.label('p' + s + 'down', ' · ', ' ', 1)]].forEach(function (r) {
         var row = document.createElement('div'); row.className = 'kr';
         var a = document.createElement('span'); a.textContent = r[0] + ':'; var b = document.createElement('b'); b.textContent = r[1];
         row.appendChild(a); row.appendChild(b); col.appendChild(row);
@@ -1892,13 +2882,17 @@ function keyBoxes() {
 
 function showOver() {
   var S = G.S, cfg = G.cfg, w = S.winner, P = S.P;
-  G.mode = 'over'; bodyMode(false, false); touchOff();
+  G.mode = 'over'; bodyMode(false, false); touchOff(); $('coach').hidden = true; CO.k = null;
+  $('setL').hidden = S.best !== 3;
+  if (S.best === 3) $('setL').textContent = S.done.map(function (d) { return d[0] + '–' + d[1]; }).join('   ·   ');
+  if (S.duo) { overDuo(S, cfg, w); return; }
   var t = $('winT');
   var on = cfg.mode === 'online';
   if (cfg.mode === 'bot') { t.textContent = w === 0 ? TX('You win!') : TX('The bot wins'); t.style.color = w === 0 ? SEAT[0] : LVC[cfg.lvl]; }
   else if (on) { t.textContent = w === N.seat ? TX('You win!') : TX('{p} wins!', { p: N.oppName || 'Guest' }); t.style.color = SEAT[w]; }
   else { t.textContent = TX('{p} wins!', { p: 'P' + (w + 1) + ' · ' + P[w].ch.n }); t.style.color = SEAT[w]; }
-  $('fA').textContent = S.score[0]; $('fB').textContent = S.score[1];
+  var fin = S.best === 3 ? S.sets : S.score;
+  $('fA').textContent = fin[0]; $('fB').textContent = fin[1];
   $('fA').style.color = SEAT[0]; $('fB').style.color = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
   var note = $('overNote');
   if (cfg.mode === 'bot') {
@@ -1924,15 +2918,46 @@ function showOver() {
   showOnly('over');
   if (cfg.mode === 'bot') sfx(w === 0 ? 'win' : 'lose'); else if (on) sfx(w === N.seat ? 'win' : 'lose'); else sfx('win');
 }
+// Doubles results: a column for each player, your side first
+function overDuo(S, cfg, w) {
+  var P = S.P, two = cfg.mode === '2p', t = $('winT'), fin = S.best === 3 ? S.sets : S.score, note = $('overNote');
+  t.textContent = two && cfg.rival ? TX('{p} wins!', { p: 'P' + (w + 1) }) : w === 0 ? TX('You win!') : TX('The bots win'); t.style.color = SEAT[w];
+  $('fA').textContent = fin[0]; $('fB').textContent = fin[1]; $('fA').style.color = SEAT[0]; $('fB').style.color = SEAT[1];
+  note.hidden = two;
+  if (!two) {
+    var rc = save.rec2[cfg.lvl], l = TX(LVN[cfg.lvl]);
+    note.textContent = (G.res && G.res.first ? TX('First win against {l}!', { l: l }) + ' ' : '') + TX('Doubles vs {l}: {w}–{o}', { l: l, w: rc[0], o: rc[1] }) + (save.streak > 1 ? ' · ' + TX('{n} wins in a row', { n: save.streak }) : '');
+  }
+  var tb = $('boxT'), tr = document.createElement('tr'); tb.textContent = '';
+  var add = function (tag, txt, cls, col, span) { var el = document.createElement(tag); el.textContent = txt; if (cls) el.className = cls; if (col) el.style.color = col; if (span) el.colSpan = span; tr.appendChild(el); };
+  add('th', '');
+  P.forEach(function (p) { add('th', !p.bot ? (two ? 'P' + (seatOf(p.i) + 1) : TX('You')) : p.ch.n, '', SEAT[p.tm]); });
+  tb.appendChild(tr);
+  [['Kills', 'kills'], ['Attacks', 'spikes'], ['Aces', 'aces'], ['Blocks', 'blocks'], ['Digs', 'digs'], ['Errors', 'errs', 1]].forEach(function (row) {
+    tr = document.createElement('tr'); add('td', TX(row[0]));
+    var v = P.map(function (p) { return p[row[1]]; }), best = row[2] ? Math.min.apply(null, v) : Math.max.apply(null, v);
+    v.forEach(function (n) { add('td', n, n === best && (row[2] || n) ? 'hi' : ''); });
+    tb.appendChild(tr);
+  });
+  tr = document.createElement('tr'); add('td', TX('Side-outs'));       // rallies won when the other side served
+  [0, 1].forEach(function (k) { var q = S.recv[k]; add('td', q[1] ? Math.round(100 * q[0] / q[1]) + '%' : '–', '', '', 2); });
+  tb.appendChild(tr);
+  tr = document.createElement('tr'); add('td', TX('Longest rally')); add('td', TX('{n} touches', { n: S.longest }), '', '', 4); tb.appendChild(tr);
+  $('againBtn').textContent = TX('Rematch'); $('oPick').textContent = TX('Change players'); $('oMenu').textContent = TX('Menu');
+  showOnly('over');
+  sfx(two || w === 0 ? 'win' : 'lose');
+}
 function matchDone() {
   var S = G.S, cfg = G.cfg;
   if (cfg.mode !== 'bot' || G.res) return;
-  var won = S.winner === 0, r = save.rec[cfg.lvl];
+  if (save.coach) { save.coach = 0; $('coachSw').checked = false; }      // the coach is for a first match
+  var won = S.winner === 0, r = (S.duo ? save.rec2 : save.rec)[cfg.lvl];
   G.res = { first: won && r[0] === 0 };
   if (won) { r[0]++; save.streak++; } else { r[1]++; save.streak = 0; }
   store();
   if (won) { stat('add', 'wins'); stat('max', 'beat', LV.indexOf(cfg.lvl) + 1); if (LV.indexOf(cfg.lvl) >= 1) stat('max', 'streak', save.streak); }
-  if (S.P[0].kills) stat('add', 'kills', S.P[0].kills);
+  var kl = S.duo ? S.P[0].airK : S.P[0].kills;            // doubles: your own spike winners, not a high ball that dropped in
+  if (kl) stat('add', 'kills', kl);
 }
 
 // ---------------------------------------------------------------- menu
@@ -1942,12 +2967,19 @@ function segInit(id, get, set) {
 }
 function segDraw(id, v) { $(id).querySelectorAll('button').forEach(function (bt) { bt.classList.toggle('on', bt.dataset.v === String(v)); }); }
 segInit('lvlSeg', function () { return save.lvl; }, function (v) { save.lvl = v; store(); refreshMenu(); });
-segInit('toSeg', function () { return save.to; }, function (v) { save.to = +v; store(); });
+segInit('typSeg', function () { return save.typ; }, function (v) { save.typ = v; store(); refreshMenu(); newDemo(); });
+segInit('typ2Seg', function () { return save.typ2; }, function (v) { save.typ2 = v; store(); refreshMenu(); });
+segInit('toSeg', function () { return save.full ? 3 : save.to; }, function (v) { save.full = v === '3' ? 1 : 0; if (!save.full) save.to = +v; store(); });
+[['coachSw', 'coach'], ['aidSw', 'aid'], ['autoSw', 'auto'], ['endsSw', 'ends']].forEach(function (q) {
+  var el = $(q[0]); el.checked = !!save[q[1]]; el.addEventListener('change', function () { save[q[1]] = el.checked ? 1 : 0; store(); });
+});
 segInit('beachSeg', function () { return save.beach; }, function (v) { save.beach = +v; store(); G.beach = save.beach; BG.beach = -1; });
 (function () { var el = $('crowdSw'); el.checked = !!save.amb; el.addEventListener('change', function () { save.amb = el.checked ? 1 : 0; store(); audio(); if (ambBus) ambBus.gain.value = save.amb ? 1 : 0; }); })();
 function refreshMenu() {
-  var r = save.rec[save.lvl];
-  $('botRec').textContent = r[0] + r[1] ? TX('Record vs {l}: {w}–{o}', { l: TX(LVN[save.lvl]), w: r[0], o: r[1] }) : TX('No games against {l} yet', { l: TX(LVN[save.lvl]) });
+  var d = save.typ === 'duo', r = (d ? save.rec2 : save.rec)[save.lvl], l = TX(LVN[save.lvl]);
+  $('botRec').textContent = r[0] + r[1] ? TX(d ? 'Doubles vs {l}: {w}–{o}' : 'Record vs {l}: {w}–{o}', { l: l, w: r[0], o: r[1] }) : TX(d ? 'No doubles against {l} yet' : 'No games against {l} yet', { l: l });
+  $('botS').textContent = TX(d ? 'You and a partner against two bots.' : 'One bot, one net, no help.');
+  $('twoS').textContent = save.typ2 === 'team' ? TX('Together against two {l} bots.', { l: l }) : TX(save.typ2 === 'rival' ? 'Against each other, each with a bot partner.' : 'One-on-one on the same keyboard, or two controllers.');
 }
 $('botGo').addEventListener('click', function () { openSel('bot'); });
 $('botPlay').addEventListener('click', function () { openSel('bot'); });
@@ -1967,7 +2999,10 @@ $('oPick').addEventListener('click', function () { if (G.online) toLobby(); else
 $('oMenu').addEventListener('click', showMenu);
 
 // ---------------------------------------------------------------- picking players
-var SEL = { mode: 'bot', pick: [0, -1], ready: [false, false], act: 0 }, cards = [];
+var SEL = { mode: 'bot', duo: false, rival: false, n: 2, pick: [0, -1], ready: [false, false], act: 0 }, cards = [];
+// the place each half of the keyboard fills in
+function selSlot(s) { return SEL.mode !== '2p' ? 0 : SEL.duo && SEL.rival ? s * 2 : s; }
+function selHuman(i) { return i === selSlot(0) || (SEL.mode === '2p' && i === selSlot(1)); }
 var STATN = [['spd', 'SPD'], ['jmp', 'JMP'], ['pow', 'POW'], ['ctl', 'CTL']];
 function buildGrid() {
   var grid = $('grid'); grid.textContent = ''; cards = [];
@@ -2007,52 +3042,68 @@ function portraits() {
   });
 }
 function openSel(mode) {
-  SEL.mode = mode; SEL.pick = [save.c1, mode === '2p' ? save.c2 : -1]; SEL.ready = [false, false]; SEL.act = 0;
+  SEL.mode = mode; SEL.duo = (mode === '2p' ? save.typ2 : save.typ) !== 'solo'; SEL.rival = mode === '2p' && save.typ2 === 'rival'; SEL.n = SEL.duo ? 4 : 2;
+  SEL.pick = [save.c1, mode === '2p' ? save.c2 : -1]; SEL.ready = [false, false, false, false]; SEL.act = 0;
   if (mode === '2p' && SEL.pick[1] === SEL.pick[0]) SEL.pick[1] = (SEL.pick[0] + 1) % CH.length;
+  if (SEL.duo) SEL.pick = mode !== '2p' ? [save.c1, save.c3 === save.c1 ? -1 : save.c3, -1, -1] : SEL.rival ? [SEL.pick[0], -1, SEL.pick[1], -1] : [SEL.pick[0], SEL.pick[1], -1, -1];
   G.mode = 'sel'; showOnly('sel'); bodyMode(true, false);
-  $('selT').textContent = TX(mode === '2p' ? 'Pick your players' : 'Pick your player');
+  $('selT').textContent = TX(mode === '2p' || SEL.duo ? 'Pick your players' : 'Pick your player');
+  $('slot1').parentNode.classList.toggle('four', SEL.duo); $('slot3').hidden = $('slot4').hidden = !SEL.duo;
+  $('slot2').classList.toggle('s1', SEL.duo); $('slot2').classList.toggle('s2', !SEL.duo);
   selDraw();
 }
 function selClick(i) {
   var s = SEL.act;
+  if (SEL.duo) for (var k = 0; k < 4; k++) if (k !== s && SEL.pick[k] === i) SEL.pick[k] = selHuman(k) ? SEL.pick[s] : -1;      // four different players
   SEL.pick[s] = i; SEL.ready[s] = true;
-  SEL.act = s ? 0 : 1;
+  SEL.act = (s + 1) % SEL.n;
   selDraw();
 }
 function selPress(s, act) {
-  if (SEL.mode !== '2p') s = 0;
+  s = selSlot(s);
   if (act === 'left' || act === 'right') {
     var cur = SEL.pick[s] < 0 ? 0 : SEL.pick[s];
-    SEL.pick[s] = (cur + (act === 'left' ? CH.length - 1 : 1)) % CH.length; SEL.ready[s] = false; SEL.act = s; selDraw();
+    var nx = (cur + (act === 'left' ? CH.length - 1 : 1)) % CH.length;
+    if (SEL.duo) for (var k = 0; k < 4; k++) if (k !== s && SEL.pick[k] === nx) { if (selHuman(k)) nx = (nx + (act === 'left' ? CH.length - 1 : 1)) % CH.length; else SEL.pick[k] = -1; }
+    SEL.pick[s] = nx; SEL.ready[s] = false; SEL.act = s; selDraw();
   } else if (act === 'hit' || act === 'jump') {
     if (SEL.pick[s] < 0) SEL.pick[s] = 0;
     SEL.ready[s] = !SEL.ready[s]; selDraw();
-    if (SEL.ready[0] && (SEL.mode !== '2p' || SEL.ready[1])) selGo();
+    if (SEL.ready[selSlot(0)] && (SEL.mode !== '2p' || SEL.ready[selSlot(1)])) selGo();
   }
 }
 function selDraw() {
-  var two = SEL.mode === '2p', bot = SEL.mode === 'bot';
-  for (var s = 0; s < 2; s++) {
-    var k = SEL.pick[s], ch = k >= 0 ? CH[k] : null, n = s + 1;
-    $('who' + n).textContent = s && bot ? TX('BOT') : 'P' + n;
+  var two = SEL.mode === '2p', bot = SEL.mode === 'bot', half = SEL.n / 2;
+  // who sits in place s: a person (You, P1, P2), their partner, or a bot on the other side
+  var tag = function (s) { return selHuman(s) ? (two ? (s === selSlot(0) ? 'P1' : 'P2') : SEL.duo ? TX('YOU') : 'P1') : SEL.duo && (s < 2 || SEL.rival) ? TX('PARTNER') : TX('BOT'); };
+  for (var s = 0; s < SEL.n; s++) {
+    var k = SEL.pick[s], ch = k >= 0 ? CH[k] : null, n = s + 1, hum = selHuman(s);
+    $('who' + n).textContent = tag(s);
     $('sn' + n).textContent = ch ? ch.n : TX('Random');
-    $('st' + n).textContent = s && bot ? TX('Bot: {l}', { l: TX(LVN[save.lvl]) }) + (ch ? ' · ' + TX(ch.tag) : '') : ch ? TX(ch.tag) : '';
-    var rd = $('rd' + n); rd.textContent = (s && bot) ? '' : SEL.ready[s] ? TX('Ready!') : TX('Picking…'); rd.classList.toggle('on', SEL.ready[s]);
+    $('st' + n).textContent = !hum && !SEL.duo ? TX('Bot: {l}', { l: TX(LVN[save.lvl]) }) + (ch ? ' · ' + TX(ch.tag) : '') : ch ? TX(ch.tag) : '';
+    var rd = $('rd' + n); rd.textContent = !hum ? '' : SEL.ready[s] ? TX('Ready!') : TX('Picking…'); rd.classList.toggle('on', !!SEL.ready[s]);
     $('slot' + n).classList.toggle('act', SEL.act === s);
   }
-  cards.forEach(function (cd, i) { cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
+  cards.forEach(function (cd, i) {
+    var at = SEL.pick.indexOf(i), a = at >= 0 && at < half, b = SEL.duo ? at >= half : SEL.pick[1] === i;
+    cd.bt.classList.toggle('k1', a); cd.bt.classList.toggle('k2', b);
+    cd.bt.querySelector('.b1').textContent = a ? tag(at) : 'P1'; cd.bt.querySelector('.b2').textContent = SEL.duo && b ? tag(at) : bot ? TX('BOT') : 'P2';
+  });
   $('selKeys').textContent = two
     ? TX('P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1hit'), b: KB.label(['p2left', 'p2right'], ' / ', ' ', 1), t: KB.short('p2hit') })
-    : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1hit') }) + (bot ? ' ' + TX('Click the BOT slot to choose who you play.') : '');
+    : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1hit') }) + (SEL.duo ? ' ' + TX('Click any place to choose who fills it.') : bot ? ' ' + TX('Click the BOT slot to choose who you play.') : '');
 }
 function selGo() {
   var c = SEL.pick.slice(); if (c[0] < 0) c[0] = 0;
   if (SEL.mode === 'bot' && c[1] < 0) c[1] = (c[0] + 1 + ((Math.random() * (CH.length - 1)) | 0)) % CH.length;
-  save.c1 = c[0]; if (SEL.mode === '2p') save.c2 = c[1]; store();
-  startMatch({ mode: SEL.mode, lvl: save.lvl, to: save.to, beach: save.beach, c: c });
+  save.c1 = c[0]; if (SEL.mode === '2p') save.c2 = c[selSlot(1)]; else if (SEL.duo) save.c3 = c[1]; store();
+  var cfg = { mode: SEL.mode, lvl: save.lvl, to: save.to, beach: save.beach, c: c, typ: SEL.duo ? 'duo' : 'solo', best: save.full ? 3 : 1 };
+  if (SEL.duo) { cfg.c = fill4(c); cfg.rival = SEL.rival; cfg.ends = !!save.ends; cfg.auto = !!save.auto; }
+  startMatch(cfg);
 }
 $('slot1').addEventListener('click', function () { SEL.act = 0; SEL.ready[0] = false; selDraw(); });
 $('slot2').addEventListener('click', function () { SEL.act = 1; SEL.ready[1] = false; selDraw(); });
+['slot3', 'slot4'].forEach(function (id, k) { $(id).addEventListener('click', function () { SEL.act = k + 2; selDraw(); }); });
 $('selBack').addEventListener('click', showMenu);
 $('selGo').addEventListener('click', selGo);
 document.addEventListener('backroom:lang', function () {
@@ -2252,7 +3303,7 @@ function startOnline(hs) {
   var c = [clamp(hs.c[0] | 0, 0, CH.length - 1), clamp(hs.c[1] | 0, 0, CH.length - 1)], c0 = CH[c[0]], c1 = CH[c[1]];
   if (c[0] === c[1]) c1 = away(c1);
   N.mid = hs.mid; N.seat = N.amHost ? 0 : 1;
-  G.cfg = { mode: 'online', to: hs.to === 15 ? 15 : 7, beach: clamp(hs.bch | 0, 0, 2), c: c, lvl: null }; G.demo = false; G.online = true;
+  G.cfg = { mode: 'online', typ: 'solo', to: hs.to === 15 ? 15 : 7, beach: clamp(hs.bch | 0, 0, 2), c: c, lvl: null }; G.demo = false; G.online = true;
   G.beach = G.cfg.beach;
   var S = R.newMatch({ chars: [c0, c1], to: G.cfg.to, bots: [null, null], seed: hs.seed >>> 0 });
   S.remote = N.seat ? 0 : 1; if (N.seat) S.mirror = true;
@@ -2313,7 +3364,7 @@ function drawLobby() {
     el.appendChild(bt); LOB_PICK.push(bt);
   });
 })();
-segInit('lobTo', function () { return save.to; }, function (v) { save.to = +v; store(); segDraw('toSeg', save.to); netTick(); });
+segInit('lobTo', function () { return save.to; }, function (v) { save.to = +v; store(); segDraw('toSeg', save.full ? 3 : save.to); netTick(); });
 segInit('lobBeach', function () { return save.beach; }, function (v) { save.beach = +v; store(); segDraw('beachSeg', save.beach); G.beach = save.beach; BG.beach = -1; netTick(); });
 function copyText(t, ok) {
   var done = function () { $('lobInv').textContent = ok; };
@@ -2544,6 +3595,8 @@ function tick(now) {
   if (G.online && S) { netPre(dt); if (N.seat === 1 && !N.got) run = false; }
   if (run && G.intro > 0) { G.intro -= dt; run = false; }
   var rate = G.slow > 0 ? 0.3 : 1;
+  // the coach slows the first few rallies a little while the ball is yours
+  if (save.coach && S && S.duo && G.mode === 'play' && G.cfg.mode === 'bot' && G.coachN < 5 && rate === 1 && S.phase === 'rally' && S.ask === 0) rate = 0.8;
   if (G.slow > 0) G.slow -= dt;
   G.flash = Math.max(0, G.flash - dt * 2);
   if (run) {
@@ -2552,8 +3605,9 @@ function tick(now) {
     while (G.acc >= DT && n < nMax) {
       if (G.online) netStep();
       else {
-        var i0 = G.demo ? null : inputFor(0), i1 = G.demo ? null : inputFor(1);
-        R.step(S, i0, i1); clearEdges();
+        if (S.duo) D.step(S, G.demo ? null : [inputFor(0), inputFor(1), inputFor(2), inputFor(3)]);
+        else R.step(S, G.demo ? null : inputFor(0), G.demo ? null : inputFor(1));
+        clearEdges();
         if (S.ev.length) { onEvents(S.ev); S.ev.length = 0; }
       }
       G.acc -= DT; n++;
@@ -2579,7 +3633,7 @@ var rz = 0;
 addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(layout); });
 
 // a test hook for automated checks and screenshots (only under webdriver)
-if (TEST) window.__ss = { N: N, G: G, R: R, V: V, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
+if (TEST) window.__ss = { N: N, G: G, R: R, D: D, V: V, tick: tick, SEL: SEL, save: save, start: startMatch, menu: showMenu, sel: openSel, over: showOver, layout: layout, keys: keys, EDGE: EDGE, TCH: TCH, FX: FX, POPS: POPS,
   ev: function (evs) { onEvents(evs); }, anim: function () { return AN; }, freeze: function (on) { G.frozen = on !== false; } };
 
 layout();

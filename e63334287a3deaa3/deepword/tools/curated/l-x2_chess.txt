@@ -39,3 +39,1355 @@ Zwischenzug
 Fianchetto
 Smothered mate
 Touch-move
+
+[add]
+# plural spellings that belong to the singular answer
+Chess
+draughts
+Chessboard|checkerboard
+Chessmen|chess pieces
+Checker|checkers
+King row
+Crown|crowned
+Kinged
+Man
+Men
+Double corner
+Single corner
+Forced capture
+Multiple jump
+Huff
+Bridge
+Dog hole
+Breeches
+Shot
+Two for one
+Three move restriction|three move ballot
+Go as you please
+Flying king
+International draughts
+Russian draughts
+Brazilian draughts
+Canadian checkers
+Pool checkers
+Turkish draughts
+Italian draughts
+Spanish draughts
+Giveaway checkers|losing checkers
+Chinook
+Mate
+Checkmated
+Castle|castling
+Castle kingside
+Castle queenside
+Long castle
+Short castle
+Underpromotion
+Queening
+Promote
+Check the king
+Stale
+Hanging piece|hanging
+Loose piece
+Attack
+Defense|defence
+Threat
+Development
+Develop
+Center control
+Open file
+Half open file
+Semi open file
+Seventh rank
+Back rank
+Eighth rank
+Long diagonal
+Light square|light squares
+Dark square|dark squares
+Color complex
+Outside passed pawn
+Protected passed pawn
+Isolated pawn|isolani
+Backward pawn
+Pawn chain
+Pawn structure
+Pawn majority
+Pawn storm
+Pawn break
+Pawn island
+Hanging pawns
+Tripled pawns
+Connected pawns
+Candidate move
+Combination
+Tactic|tactics
+Strategy
+Positional play
+Initiative
+Compensation
+Material
+Material advantage
+Exchange sacrifice
+Queen sacrifice
+Greek gift
+Deflection
+Decoy
+Overloading|overload
+Interference
+Clearance
+Desperado
+Windmill
+X ray
+Discovered attack
+Double attack
+Royal fork
+Family fork
+Knight fork
+Absolute pin
+Relative pin
+Trapped piece
+Zugzwang position
+Triangulation
+Opposition
+Key square
+Lucena position
+Philidor position
+Vancura position
+Fortress
+Shouldering
+Rule of the square
+Breakthrough
+Bishop pair
+Good bishop
+Bad bishop
+Opposite colored bishops
+Minor piece
+Major piece
+Heavy piece
+Light piece
+Royal piece
+Knight move
+L shape
+Mate in one
+Mate in two
+Checkmate pattern
+Anastasia's mate|anastasias mate
+Arabian mate
+Boden's mate|bodens mate
+Epaulette mate
+Legal's mate|legals mate
+Hook mate
+Corridor mate
+Damiano's mate
+Lolli's mate
+Opera mate
+Swallow's tail mate
+Dovetail mate
+Ladder mate|lawnmower mate
+Two rook mate
+Kiss of death
+Blackburne's mate
+Greco's mate
+Morphy's mate
+Pillsbury's mate
+Reti's mate
+Max Lange's mate
+Back rank weakness
+Luft
+Escape square
+Flight square
+Stalemate trap
+Repetition
+Draw by repetition
+Draw offer
+Draw by agreement
+Insufficient material
+Dead position
+Flag|flag fall
+Timeout|time out
+Time control
+Increment
+Delay
+Time trouble|zeitnot
+Bughouse
+Chess960|fischer random|chess 960
+Crazyhouse
+King of the hill
+Three check
+Atomic chess
+Horde
+Antichess
+Blindfold chess
+Simul|simultaneous exhibition
+Correspondence chess
+Puzzle|chess puzzle
+Problem|chess problem
+Study|endgame study
+Tablebase
+Engine|chess engine
+Stockfish
+Deep Blue
+AlphaZero
+Leela
+Opening book
+Theory|opening theory
+Novelty|theoretical novelty
+Prep|preparation
+Line
+Variation
+Mainline|main line
+Sideline
+Transposition
+Annotation
+Brilliant move|brilliancy
+Good move
+Inaccuracy
+Mistake
+Miss
+Best move
+Book move
+Algebraic notation
+Descriptive notation
+PGN
+FEN
+Scoresheet
+Rating
+Rating points
+FIDE
+USCF
+International master
+FIDE master
+Candidate master
+Woman grandmaster
+Super grandmaster
+World champion
+Candidates tournament
+Olympiad
+Swiss system
+Round robin
+Armageddon
+Tiebreak
+Match
+Game
+Bye
+Forfeit
+Patzer
+Fish
+Woodpusher
+Kibitzer|kibitz
+Chess club
+Chess clock|game clock
+Digital clock
+Analog clock
+Board vision
+Calculation
+Visualization
+Chess set
+Staunton
+Algebraic
+Coordinates
+A file
+H file
+Pawn push
+Pawn promotion
+Rook lift
+Rook endgame
+Queen endgame
+Pawn endgame|king and pawn endgame
+Knight endgame
+Bishop endgame
+Opening trap
+Elephant trap
+Noah's ark trap
+Fishing pole trap
+Lasker trap
+Blackburne shilling gambit
+Englund gambit
+Smith morra gambit
+Evans gambit
+Danish gambit
+Budapest gambit
+Benko gambit
+Halloween gambit
+Stafford gambit
+Fried liver attack|fried liver
+Vienna game
+Scotch game
+Four knights game
+Petrov defense|russian game|petroff
+Philidor defense
+Two knights defense
+Giuoco piano
+Berlin defense
+Marshall attack
+Najdorf
+Dragon|sicilian dragon
+Scheveningen
+Sveshnikov
+Alapin
+Grand prix attack
+Closed sicilian
+Accelerated dragon
+English opening
+Reti opening
+Kings indian defense
+Kings indian attack
+Queens indian defense
+Nimzo indian
+Bogo indian
+Grunfeld
+Slav defense
+Semi slav
+Queens gambit declined
+Queens gambit accepted
+Catalan
+Dutch defense
+Stonewall
+Leningrad dutch
+Pirc defense
+Modern defense
+Alekhine defense
+Scandinavian defense|center counter
+Owen's defense
+Nimzowitsch defense
+Benoni
+Old indian
+Trompowsky
+Torre attack
+Colle system
+Jobava london
+Bird's opening|birds opening
+Larsen's opening
+Polish opening|sokolsky
+Grob
+Kings fianchetto
+Hippopotamus
+Hedgehog
+Maroczy bind
+Exchange variation
+Advance variation
+Winawer
+Tarrasch
+Rubinstein
+Bongcloud
+Panov attack
+Fantasy variation
+Hyperaccelerated dragon
+Ponziani
+Latvian gambit
+Elephant gambit
+Albin countergambit
+From's gambit
+Center game
+Bishop's opening
+Kings knight
+Queens knight
+Kings rook
+Queens rook
+Kings bishop
+Queens bishop
+Kings pawn
+Queens pawn
+Gambit accepted
+Gambit declined
+Countergambit
+Counterattack
+Counterplay
+Prophylaxis
+Overprotection
+Blockade
+Restriction
+Space advantage
+Space
+Cramped position
+Weak square
+Hole
+Weak pawn
+Weakness
+Two weaknesses
+Minority attack
+Majority attack
+Kingside attack
+Queenside attack
+Central break
+Pawn lever
+Lever
+Ram
+Pawn duo
+Isolated queen pawn|iqp
+Undefended piece
+Zwischenschach
+Intermezzo
+In between move
+Quiet move
+Waiting move
+Spite check
+Check evasion
+Interpose
+Interposition
+Block
+Blocking
+Pinned piece
+Pinning
+Skewered
+Forking
+Unpin
+Self block
+Self pin
+Line opening
+Line closing
+Undermining
+Removing the defender
+Removal of the guard
+Attraction
+Discovery
+Double discovered check
+Cross check
+Cross pin
+Mill
+Seesaw
+Perpetual
+Perpetual attack
+Perpetual pursuit
+Stalemate combination
+Swindle
+Cheapo
+Trap
+Pawn grab
+Poisoned pawn
+Poisoned pawn variation
+Desperado piece
+Crushing move
+Winning move
+Only move
+Forced move
+Forced mate
+Forced line
+Mating net
+Mating attack
+Mating pattern
+Mate threat
+Mate in three
+Helpmate
+Selfmate
+Reflexmate
+Seriesmate
+Retrograde analysis
+Proof game
+Chess composition
+Composer
+Problemist
+Twin problem
+Cook
+Dual
+Key move
+Try
+Threat move
+Study composer
+Puzzle rush
+Puzzle storm
+Daily puzzle
+Tactics trainer
+Centipawn
+Evaluation
+Eval bar
+Depth
+Ply
+Half move
+Full move
+Move order
+Move number
+Annotator
+Exclamation mark
+Question mark
+Dubious move
+Interesting move
+Blunder check
+Hung
+En prise
+J adoube
+Adjust
+Touch move rule
+Illegal move
+Legal move
+Pseudo legal move
+Check rule
+Checkmating
+Mated
+Sudden death
+Fischer clock
+Bronstein delay
+Simple delay
+Classical
+Classical chess
+Rapid chess
+Blitz chess
+Bullet chess
+Hyperbullet
+Ultrabullet
+Lightning chess
+Speed chess
+Armageddon game
+Time scramble
+Flagging
+Time forfeit
+Time odds
+Odds game
+Knight odds
+Queen odds
+Rook odds
+Pawn and move
+Handicap
+Hand and brain
+Bughouse partner
+Four player chess
+Three player chess
+Duck chess
+Kriegspiel
+Losing chess
+Suicide chess
+Racing kings
+Checkless chess
+Monster chess
+Capablanca chess
+Grand chess
+Shogi
+Xiangqi
+Makruk
+Janggi
+Shatranj
+Chaturanga
+Sittuyin
+Courier chess
+Fairy chess
+Fairy piece
+Amazon
+Archbishop
+Chancellor
+Princess piece
+Empress
+Nightrider
+Grasshopper
+Camel
+Zebra
+Giraffe
+Ferz
+Wazir
+Alfil
+Dabbaba
+Mann
+Centaur
+Unicorn
+Cannon
+Elephant
+Advisor
+General
+Chariot
+Horse
+Soldier
+Tower
+Queen bee
+Damsel
+Counsellor
+Vizier
+Firzan
+Fers
+Farzin
+Rukh
+Shah
+Shah mat
+Kings bishop pawn
+Kings knight pawn
+Kings rook pawn
+Queens bishop pawn
+Queens knight pawn
+Queens rook pawn
+Center pawn
+Rook pawn
+Knight pawn
+Bishop pawn
+Wing pawn
+Flank
+Flank opening
+Wing gambit
+Closed game
+Open game
+Semi open game
+Semi closed game
+Indian defense
+Indian game
+Hypermodern
+Hypermodernism
+Romantic chess
+Romantic era
+Classical school
+Soviet school
+Positional sacrifice
+Speculative sacrifice
+Sound sacrifice
+Pseudo sacrifice
+Real sacrifice
+Pawn sacrifice
+Rook sacrifice
+Bishop sacrifice
+Knight sacrifice
+Double bishop sacrifice
+Greek gift sacrifice
+Exchange up
+Exchange down
+Piece up
+Pawn up
+Winning position
+Losing position
+Lost position
+Won position
+Drawn position
+Equal position
+Unclear position
+Dynamic equality
+Balance
+Imbalance
+Advantage
+Decisive advantage
+Slight advantage
+Clear advantage
+Edge
+Pressure
+Bind
+Squeeze
+Grind
+Fortress draw
+Wrong bishop
+Wrong rook pawn
+Rook and pawn endgame
+Queen and pawn endgame
+Minor piece endgame
+Opposite bishops endgame
+Same colored bishops
+Basic checkmate
+Queen mate
+Rook mate
+Two bishop mate
+Bishop and knight mate
+Ladder checkmate
+Box method
+Lucena
+Philidor
+Vancura
+Short side defense
+Long side
+Bridge building
+Building a bridge
+Cutting off the king
+Distant opposition
+Diagonal opposition
+Corresponding squares
+Outflanking
+Reti maneuver
+Saavedra position
+Troitzky line
+Sixth rank defense
+Second rank defense
+Active rook
+Passive rook
+Rook behind the passed pawn
+Tarrasch rule
+Rook on the seventh
+Pigs on the seventh
+Doubled rooks
+Alekhines gun
+Queen and rook battery
+Bishop and queen battery
+Connected rooks
+Swinging rook
+Knight on the rim
+Knight on the rim is dim
+Octopus knight
+Good knight
+Bad knight
+Monster knight
+Strong bishop
+Tall pawn
+Fianchettoed bishop
+Long castling
+Short castling
+Castling rights
+Castling queenside
+Castling kingside
+Artificial castling
+Uncastled king
+King hunt
+King walk
+King march
+Exposed king
+King safety
+Pawn shield
+Pawn cover
+Luft move
+Escape hatch
+First rank
+Second rank
+Third rank
+Fourth rank
+Fifth rank
+Sixth rank
+B file
+C file
+D file
+E file
+F file
+G file
+Rank and file
+Center
+Big center
+Small center
+Little center
+Pawn center
+Classical center
+Fluid center
+Fixed center
+Closed center
+Open center
+Dynamic center
+Extended center
+Central square
+D4 square
+E4 square
+Corner square
+Edge of the board
+Rim
+Promotion square
+Queening square
+Eighth square
+Zwischenzug square
+Knight tour
+Knights tour
+Eight queens puzzle
+Chess notation
+Chess player
+Chess master
+Chess coach
+Chess trainer
+Chess prodigy
+Chess federation
+Chess rating
+Elo rating
+Glicko
+Rating floor
+Rating performance
+Performance rating
+Norm
+Gm norm
+Im norm
+Title
+Titled player
+Titled tuesday
+Arena tournament
+Swiss tournament
+Knockout tournament
+Open tournament
+Closed tournament
+Invitational
+Grand chess tour
+World cup
+World championship
+World championship match
+Challenger
+Title match
+Defending champion
+Reigning champion
+Challengers match
+Interzonal
+Zonal
+Chess olympiad
+Board one
+Top board
+Team captain
+Pairings
+Standings
+Buchholz
+Sonneborn berger
+Rapid tiebreak
+Blitz tiebreak
+Playoff
+Half point
+Full point
+Point
+Score
+Plus score
+Win
+Loss
+Victory
+Defeat
+Resignation
+Concede
+Offer a draw
+Accept draw
+Decline draw
+Short draw
+Grandmaster draw
+Book draw
+Theoretical draw
+Dead draw
+Drawish
+Sharp
+Sharp position
+Quiet position
+Closed position
+Open position
+Tactical position
+Complications
+Messy position
+Wild game
+Miniature
+Brilliancy prize
+Immortal game
+Evergreen game
+Game of the century
+Opera game
+Masterpiece
+Chess classic
+Model game
+Annotated game
+Opening repertoire
+Repertoire
+Prep work
+Home prep
+Opening preparation
+Theory move
+Offbeat line
+Sideline opening
+Gambit line
+Refutation
+Bust
+Busted
+Book
+Out of book
+Opening explorer
+Database
+Opening tree
+Master game
+Chess database
+Chess server
+Lichess
+Chess com
+Chessbase
+Fritz
+Komodo
+Houdini
+Rybka
+Shredder
+Crafty
+Torch
+Lc0
+Leela chess zero
+Mephisto
+Belle
+Hitech
+Deep thought
+Battle chess
+Staunton set
+Staunton pattern
+Lewis chessmen
+Regency set
+Weighted pieces
+Tournament set
+Roll up board
+Vinyl board
+Wooden board
+Algebraic square
+Rank one
+Board orientation
+White on the right
+Light square on the right
+Queen on her color
+Queen on its color
+Initial position
+Starting position
+Setup
+Set up the board
+White moves first
+First move advantage
+First move
+Opening move
+King pawn opening|e4
+Queen pawn opening|d4
+English|c4
+Reti|nf3
+Bongcloud attack
+Double bongcloud
+Hippo
+Sodium attack
+Grob attack
+Orangutan
+Sokolsky opening
+Dunst opening
+Van geet opening
+Saragossa opening
+Mieses opening
+Anderssens opening
+Durkin opening
+Amar opening
+Clemenz opening
+Ware opening
+Barnes opening
+Kadas opening
+Venezolana
+Ruy lopez exchange
+Berlin wall
+Morphy defense
+Closed ruy lopez
+Open ruy lopez
+Breyer variation
+Chigorin variation
+Zaitsev variation
+Arkhangelsk
+Schliemann
+Cozio defense
+Classical defense
+Bird defense
+Steinitz defense
+Worrall attack
+Anti marshall
+Evans gambit accepted
+Two knights
+Traxler counterattack|wilkes barre
+Max lange attack
+Ulvestad
+Fritz variation
+Giuoco pianissimo
+Hungarian defense
+Rousseau gambit
+Jerome gambit
+Blackburne shilling
+Italian gambit
+Scotch gambit
+Goring gambit
+Scotch four knights
+Halloween attack
+Belgrade gambit
+Rubinstein variation
+Cochrane gambit
+Stafford
+Damiano defense
+Latvian
+Greco counter gambit
+Kings gambit accepted
+Kings gambit declined
+Falkbeer countergambit
+Muzio gambit
+Kieseritzky gambit
+Fischer defense
+Bishops gambit
+Vienna gambit
+Frankenstein dracula
+Copycat variation
+Icelandic gambit
+Portuguese gambit
+Modern scandinavian
+Mieses kotroc
+Alekhines defense
+Four pawns attack
+Exchange french
+Advance french
+Tarrasch french
+Winawer french
+Classical french
+Rubinstein french
+Mccutcheon
+Milner barry gambit
+Wing gambit french
+Caro kann advance
+Two knights caro kann
+Panov botvinnik
+Bronstein larsen
+Fantasy caro kann
+Pirc austrian attack
+Austrian attack
+150 attack
+Robatsch
+Rat defense
+St george defense
+Borg defense
+Owen defense
+Nimzowitsch
+Kings indian
+Samisch
+Averbakh
+Four pawns
+Mar del plata
+Bayonet attack
+Petrosian system
+Fianchetto variation
+Grunfeld exchange
+Russian system
+Benko
+Benoni defense
+Modern benoni
+Czech benoni
+Snake benoni
+Blumenfeld
+Volga gambit
+Nimzo
+Rubinstein nimzo
+Classical nimzo
+Leningrad nimzo
+Queens indian
+Bogo
+Catalan opening
+Open catalan
+Closed catalan
+Tarrasch defense
+Semi tarrasch
+Ragozin
+Vienna variation
+Cambridge springs
+Lasker defense
+Orthodox defense
+Tartakower
+Exchange slav
+Meran
+Anti meran
+Botvinnik variation
+Moscow variation
+Chebanenko slav
+Chigorin defense
+Albin
+Baltic defense
+Marshall defense
+Keres defense
+Dutch stonewall
+Classical dutch
+Staunton gambit
+Krejcik gambit
+English defense
+Polish defense
+Englund
+Budapest
+Fajarowicz
+Old benoni
+Blackmar diemer gambit|bdg
+Blackmar diemer
+Veresov
+Richter veresov
+Jobava
+Accelerated london
+Barry attack
+Colle zukertort
+Stonewall attack
+Torre
+Trompowsky attack
+Hodgson attack
+Pseudo trompowsky
+Zukertort opening
+Symmetrical english
+Reversed sicilian
+Botvinnik english
+Hedgehog english
+Mikenas attack
+Four knights english
+Kings english
+Najdorf sicilian
+English attack
+Poisoned pawn najdorf
+Yugoslav attack
+Dragon sicilian
+Levenfish
+Scheveningen sicilian
+Keres attack
+Taimanov
+Kan
+Paulsen
+Four knights sicilian
+Pelikan
+Kalashnikov
+Classical sicilian
+Richter rauzer
+Sozin attack
+Velimirovic attack
+Rossolimo
+Moscow sicilian
+Smith morra
+Wing gambit sicilian
+Alapin sicilian
+Grand prix
+Hyperaccelerated
+O kelly
+Nimzowitsch sicilian
+Lowenthal
+Kveinis
+Mongoose
+Polugaevsky
+Bowdler attack
+Snyder
+Katalimov
+Accelerated fianchetto
+Maroczy
+Hedgehog structure
+Carlsbad structure
+Stonewall structure
+Isolani structure
+Scheveningen structure
+Boleslavsky hole
+Dragon structure
+Benoni structure
+London setup
+Colle setup
+Kings indian setup
+Fianchetto setup
+Reversed
+Transposing
+Transpose
+Move order trick
+Checkers board
+Checker piece
+Crowning
+Crowned king
+Kinging
+Single man
+Single piece
+Double piece
+Draughtsman
+Draughtsboard
+Draughtboard
+Checker player
+Checkers champion
+Checkers tournament
+Huffing
+Huffed
+Blown
+Huff rule
+Mandatory capture
+Must jump
+Compulsory capture
+Jump rule
+Majority capture
+Maximum capture rule
+Quantity rule
+Quality rule
+Turkish strike
+Coup turc
+Long range king
+Short king
+Back rank defense
+Bridge position
+Triangle
+Exchange shot
+Two for two
+Three for two
+Three for one
+Cross
+Cross opening
+Single corner opening
+Double corner opening
+Old fourteenth
+Laird and lady
+Defiance
+Glasgow
+Bristol
+Denny
+Dundee
+Edinburgh
+Kelso
+Ayrshire lassie
+Souter
+Will o the wisp
+Whilter
+Black doctor
+White doctor
+Fife
+Alma
+Bristol cross
+Second double corner
+Switcher
+Pioneer
+Maid of the mill
+Paisley
+Kelso cross
+Ballot
+Two move ballot
+11 man ballot
+Ballot card
+Unbalanced opening
+First position
+Second position
+Third position
+Fourth position
+Payne position
+American position
+Endgame position
+Running position
+Move rule
+Opposition rule
+The move
+Having the move
+Counting the move
+System
+Runout
+Trunk
+Clearing
+Breakthrough sacrifice
+Two kings vs one
+Three kings vs two
+Spanish pool
+Frisian draughts
+Dameo
+Lasca
+Bashni
+Shashki
+Dama
+Damspel
+Dames
+Jeu de dames
+Dama italiana
+Alquerque
+Fanorona
+Kharbaga
+Zamma
+Dameh
+Pool
+Chess and checkers
+Board game
+Strategy game
+Two player
+Opponent
+Ponder
+Pondering
+Calculate
+Analysis
+Analyze
+Post mortem
+Skittles
+Skittles game
+Casual game
+Rated game
+Unrated
+Friendly game
+Practice game
+Training game
+Sparring
+Second
+Chess second
+Trainer
+Coach
+Student
+Tutor
+Club player
+Amateur
+Professional
+Grandmaster title
+Master
+Expert
+Class a
+Class b
+Beginner
+Novice
+Prodigy
+Wunderkind
+Chess genius
+Park chess
+Coffeehouse
+Coffeehouse chess
+Blindfold
+Blindfold simul
+Living chess
+Human chess
+Giant chess
+Lawn chess
+Chess boxing
+Pawn race
+Pawn ending
+Pawn grabbing
+Pawn hunter
+Breakthrough pawn
+Candidate pawn
+Passer
+Runner
+Protected passer
+Outside passer
+Connected passers
+Split passers
+Far advanced pawn
+Queen run
+New queen
+Second queen
+Underpromote
+Knight promotion
+Rook promotion
+Bishop promotion
+Promoted
+Promoted piece
+Queen up
+Queen trade
+Queen exchange
+Queenless middlegame
+Trade
+Trading
+Swap
+Simplify
+Simplification
+Liquidate
+Liquidation
+Recapture
+Take back
+Undo
+Retract
+Retraction
+Captured
+Capturing
+Exchange of pieces
+Exchanging
+Even trade
+Uneven trade
+Point count
+Piece value
+Material count
+Pawn unit
+Three points
+Nine points
+Five points
+Relative value
+Mobility
+Activity
+Active piece
+Passive piece
+Bad piece
+Worst piece
+Coordination
+Harmony
+Piece play
+Piece activity
+Development lead
+Lead in development
+Underdeveloped
+Overextended
+Overextension
+Overpush
+Overpressing
+Overloaded piece
+Deflect
+Decoying
+Lure
+Interference move
+Obstruction
+Blockader
+Blockading
+Restraint
+Fixed pawn
+Target
+Weak point
+F7 square
+F2 square
+H7 square
+Luft square
+Dark square bishop
+Light square bishop
+Dark squared bishop
+Light squared bishop
+Colour complex
+Weak color complex
+Opposite castling
+Same side castling
+Opposite side castling
+Hook
+Open lines

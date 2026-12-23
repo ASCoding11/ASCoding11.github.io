@@ -1,4 +1,4 @@
-/* Midnight Ops: the first-person view models. An M1A1 Thompson held by two gloved hands in olive wool sleeves, all
+/* WWII: Frontline: the first-person view models. An M1A1 Thompson held by two gloved hands in olive wool sleeves, all
    built from code; an M1 rifle and a scoped bolt-action rifle built round the same two hands (buildRifle and
    buildSniper, further down). Metres, real size (0.81 m long). Origin at the centre of the receiver above the pistol grip; the
    barrel points down -Z, up is +Y, the gun's right side is +X. Everything is on layer 1 (the weapon camera).
@@ -79,12 +79,12 @@
 
   // blued steel is nearly black at night, so lift it (and calm the walnut) with the vertex colour; finer leather and wool grain
   const GAIN = { gun_blue: 1.9, gun_dark: 1.6, gun_bright: 1.1, gun_wood: 0.8, glove: 0.8, wool_olive: 1, gun_leather: 1.3, gun_web: 1 };
-  const UVS = { glove: 2.6, wool_olive: 1.8, gun_wood: 1.4, gun_leather: 2.2, gun_web: 1.6, gun_blue: 1.25, gun_dark: 1.25, gun_bright: 1.25 };
+  const UVS = { glove: 1.6, wool_olive: 2.6, gun_wood: 1.4, gun_leather: 2.2, gun_web: 1.6, gun_blue: 1.25, gun_dark: 1.25, gun_bright: 1.25 };
   function newB() {
     const B = new MO.Builder(), add = B.add.bind(B);
     B.add = (g, mat, m, col, o) => { const k = (GAIN[mat] || 1) * (col === undefined ? 1 : col), uo = UVS[mat] ? Object.assign({ uv: UVS[mat] }, o || {}) : o, c = g.attributes.color;
       if (GUNMAT[mat]) { if (!c) g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).map((q, i) => (i % 3 ? 0 : 1)), 3)); return add(g, mat, m, [k, 1, 1], uo); }      // (r: brightness, g: wear, b: depth)
-      if (c) for (let i = 0; i < c.count; i++) { const s = c.getX(i) + c.getY(i); c.setXYZ(i, s, s, s); }      // the old single brightness
+      if (c && !g.userData.one) { for (let i = 0; i < c.count; i++) { const s = c.getX(i) + c.getY(i); c.setXYZ(i, s, s, s); } g.userData.one = true; }      // the old single brightness (once: a glove's skin is used for every gun)
       return add(g, mat, m, k, uo); };
     return B;
   }
@@ -153,7 +153,7 @@
       m.name = name;
       MO.patchStd(m, { wet: o.wet, macro: 0, key: 'gun', vpars: GUN_VP, vmain: GUN_VM, fpars: GUN_FP, fmap: GUN_FM, fnormal: GUN_FN, fend: GUN_FE,
         uniforms: { uBare: { value: MO.lin(o.bare) }, uBareR: { value: o.bareR }, uBareK: { value: o.bareK }, uGrimeC: { value: MO.lin(o.grime) }, uWearAll: { value: o.all } } });
-      MO.addMat(name, m, { gun: true, noCast: true }); };
+      MO.addMat(name, m, { gun: true, noCast: true, u0: o }); };      // (u0: its numbers, for a Locker camo's copy: skinMat)
     // name, family, colour (sRGB), and: roughness, bare (worn-through colour), its roughness, how much shows, grime, handling wear all over, rain
     mk('gun_blue', 'gunmetal', 0x1a1e26, { r: 1.25, env: 0.7, bare: 0x7d8086, bareR: 0.48, bareK: 1, grime: 0x15120e, all: 0.2, wet: 0.18 });      // (roughness 0.9, full reflections, bare edges 0.3 and rain 0.35 until the lead's review: the receiver's flat top caught the moonlit sky as one white bar)
     mk('gun_dark', 'gunmetal', 0x15171a, { r: 1.35, env: 0.7, bare: 0x6c6e70, bareR: 0.5, bareK: 0.85, grime: 0x120f0c, all: 0.1, wet: 0.18 });
@@ -161,6 +161,27 @@
     mk('gun_wood', 'gunwood', 0xffffff, { r: 1, bare: 0x6a4127, bareR: 0.28, bareK: 0.75, grime: 0x120b07, all: 0.28, wet: 0.25 });
     mk('gun_web', 'gunweb', 0x47462f, { r: 1, bare: 0x7a7656, bareR: 0.9, bareK: 0.5, grime: 0x1c1a12, all: 0.3, wet: 0.5 });
     mk('gun_leather', 'leather', 0x4a2c16, { r: 1, bare: 0x7a5434, bareR: 0.5, bareK: 0.7, grime: 0x140c07, all: 0.3, wet: 0.4 });
+  }
+
+  /* A Locker camo's own copy of one of those materials (js/looks.js; nothing calls this for a player who wears none). The
+     paint goes on under the wear and the dirt above, so a painted gun still rubs bare at its edges and holds oil in its
+     recesses. The sights are left alone (no paint over 32 mm above the bore, nor over 13 mm at the muzzle end, where the front post stands): a gold or white post is easier to
+     see than a black one, and no look may help you aim. o: tex (the pattern, sRGB, tiling, its alpha how much paint there is), span (metres across one tile), r and m (the paint's
+     roughness and metalness), lit (times the paint's own colour, linear: the greens came out bright and yellow under the gun's lights), wear (how much of the bare edges still shows, 0 to 1), bare (their colour), tint and over
+     (for a part left unpainted: its own colour, or a stain over wood's, and how much wear all over), env. */
+  const SKIN_FP = GUN_FP + ' uniform sampler2D uCam; uniform float uCamT, uCamR, uCamM, uCamF; uniform vec3 uCamW, uCamL; float gCam = 0.0;';
+  const SKIN_FM = GUN_FM.replace('  diffuseColor.rgb *= vGC.r;\n', `  vec4 cam = texture2D(uCam, vMapUv * uCamT); gCam = cam.a * (1.0 - smoothstep(0.0, 0.002, vGP.y - (vGP.z < uCamF ? 0.0125 : 0.0315))); cam.rgb *= cam.rgb; diffuseColor.rgb *= uCamW;
+  diffuseColor.rgb = mix(diffuseColor.rgb, cam.rgb * uCamL * (0.82 + 0.3 * gT) * (0.94 + 0.12 * gB), gCam);
+  diffuseColor.rgb *= vGC.r;
+`), SKIN_FN = '\n  roughnessFactor = mix(roughnessFactor, uCamR * (0.85 + 0.3 * gB), gCam); metalnessFactor = mix(metalnessFactor, uCamM, gCam);' + '\n  metalnessFactor = mix(metalnessFactor, uBareM, gWear);' + GUN_FN;
+  function skinMat(base, o) {
+    const b = MO.mat(base), u = b.userData.u0, us = UVS[base];
+    const m = new THREE.MeshStandardMaterial({ map: b.map, normalMap: b.normalMap, aoMap: b.aoMap, roughnessMap: b.roughnessMap, metalnessMap: b.metalnessMap, color: o.tint !== undefined && base !== 'gun_wood' ? MO.lin(o.tint, o.gain || 1) : b.color.clone(),
+      roughness: b.roughness * (o.rough || 1), metalness: 1, vertexColors: false, envMapIntensity: o.env || b.envMapIntensity }); m.name = base;
+    MO.patchStd(m, { wet: u.wet, macro: 0, key: 'gunskin', vpars: GUN_VP, vmain: GUN_VM, fpars: SKIN_FP + ' uniform float uBareM;', fmap: SKIN_FM, fnormal: SKIN_FN, fend: GUN_FE,
+      uniforms: { uBare: { value: MO.lin(o.bare === undefined ? u.bare : o.bare) }, uBareR: { value: u.bareR }, uBareK: { value: u.bareK * (o.wear === undefined ? 1 : o.wear) }, uGrimeC: { value: MO.lin(u.grime) }, uWearAll: { value: o.over === undefined ? u.all : o.over },
+        uBareM: { value: base === 'gun_wood' || base === 'gun_web' || base === 'gun_leather' ? 0 : 1 }, uCam: { value: o.tex }, uCamF: { value: base === 'gun_wood' ? -9 : -0.4 }, uCamT: { value: 1 / (us * o.span) }, uCamR: { value: o.r === undefined ? 0.7 : o.r }, uCamM: { value: o.m || 0 }, uCamL: { value: o.lit ? new THREE.Color().fromArray(o.lit) : new THREE.Color(1, 1, 1) }, uCamW: { value: o.tint !== undefined && base === 'gun_wood' ? MO.lin(o.tint, o.gain || 1) : new THREE.Color(1, 1, 1) } } });
+    m.userData.gun = true; return m;
   }
 
   /* ---- finish(root): the wear and depth of every vertex of the gun's own parts, worked out from the built shape (the
@@ -266,6 +287,7 @@
   const HEAD = [[1, 0], [1, 0.2], [0.82, 0.46], [0.45, 0.6], [0.0001, 0.63]], DOME = [[1, 0], [0.97, 0.22], [0.75, 0.45], [0.4, 0.56], [0, 0.58]];      // a screw's and a rivet's head, in radii
   const orient = (x, y, z, d, a) => new THREE.Matrix4().compose(v(x, y, z), new THREE.Quaternion().setFromUnitVectors(Y, v(d[0], d[1], d[2]).normalize()), v(1, 1, 1)).multiply(new THREE.Matrix4().makeRotationY(a));
   const done = (B, grp) => { B.build(grp, { layer: 1, cast: false, receive: false, ao: false }); return grp; };
+  const doneHand = (B, grp) => { done(B, grp); grp.traverse((o) => { if (o.isMesh && (o.material === MO.mat(GL) || o.material === MO.mat(WO))) MO.body.weld(o.geometry); }); return grp; };      // (its many small triangles share their corners)
 
   // =====================================================================================================  the gun
   const FEY = -0.0355, FEB = 0.0205;     // fore-end section: centre height and half height
@@ -592,55 +614,75 @@
   }
 
   // =====================================================================================================  hands
-  function finger(B, M, J, r, S0, col) {
-    const c = cr(J, 15), last = J.length - 1;
-    B.add(sweep(c.P, S0, (i) => {
-      const f = c.f[i], j = Math.round(f), kn = j > 0 && j < last ? Math.exp(-(f - j) * (f - j) * 40) : 0, rr = lerpA(r, f);
-      return [rr * (1 + 0.08 * kn), rr * (0.93 + 0.08 * kn), 1 - 0.2 * kn];
-    }, { n: 10, e: 2.2, domeB: true }), GL, M, col);
+  /* A hand is one glove grown over its bones (glove.js) with its seams, strap and buckle laid on it, and a sleeve. H says where
+     the bones go: palm (points from the knuckles round to the wrist, S0 the line across the knuckles, and the palm's half
+     widths and half thicknesses at those points), the fingers (joints and thicknesses), the balls of muscle, the wrist Wr and
+     the way the forearm goes from it, d; mid is the middle of what is held, so that away from it is the back of the hand. */
+  const KEPT = {};
+  function glove(B, M, key, H) {
+    const at = (s) => H.Wr.clone().addScaledVector(H.d, s), c = cr(H.pts.concat([at(0.034), at(0.074)]), 18), hw = H.hw.concat([0.031, 0.035]), ht = H.ht.concat([0.0225, 0.0275]);
+    const fr = c.P.map((p, i) => { const T = c.P[Math.min(i + 1, c.P.length - 1)].clone().sub(c.P[Math.max(i - 1, 0)]).normalize(), S = H.S0.clone().addScaledVector(T, -H.S0.dot(T)).normalize(), N = T.clone().cross(S);
+      if (N.dot(p.clone().sub(H.mid)) < 0) N.negate(); return { p: p, S: S, N: N, w: lerpA(hw, c.f[i]), t: lerpA(ht, c.f[i]) }; });
+    // the back's own frame: at the wrist "away from what is held" is no longer the back of the hand, so carry it on from the knuckles
+    for (let i = 1; i < fr.length; i++) if (fr[i].N.dot(fr[i - 1].N) < 0) fr[i].N.negate();
+    let K = KEPT[key]; const cell = MO.glove.cell();
+    if (!K || K.cell !== cell) {
+      const G = MO.glove.skin();
+      for (let i = 0; i < fr.length - 1; i++) for (let k = -1.5; k < 2; k++) { const q = (f) => f.p.clone().addScaledVector(f.S, k / 1.5 * Math.max(0, f.w - f.t * 0.95)).addScaledVector(f.N, -0.0012 * (Math.abs(k) - 0.5)); G.cap(0, q(fr[i]), q(fr[i + 1]), fr[i].t * 0.95, fr[i + 1].t * 0.95); }
+      H.balls.forEach((b) => G.cap(0, b[0], b[1], b[2], b[3] || b[2]));
+      H.fingers.forEach((F, q) => {
+        const J = F[0], r = F[1], P = cr(J, 18), last = J.length - 1, seg = J.map((p, j) => (j < last ? p.distanceTo(J[j + 1]) : 0));
+        G.ball(0, J[0].clone().addScaledVector(J[0].clone().sub(H.mid).normalize(), 0.0008), r[0] * 1.13);      // the knuckle
+        for (let i = 0; i < 18; i++) { const f0 = P.f[i], f1 = P.f[i + 1], rr = (f) => { const j = Math.round(f), kn = j > 0 && j < last ? Math.exp(-(f - j) * (f - j) * 30) : 0; return lerpA(r, f) * (1 + 0.07 * kn); };
+          const j = Math.round((f0 + f1) / 2), L = seg[Math.min(last - 1, Math.max(0, j - (f0 + f1 < 2 * j ? 1 : 0)))];      // leather creases round each joint
+          G.cap(q + 1, P.P[i], P.P[i + 1], rr(f0), rr(f1), j > 0 && j < last ? (t) => { const x = (f0 + (f1 - f0) * t - j) * L; return -0.0011 * Math.exp(-x * x / 5e-5) * (0.5 + 0.5 * Math.cos(x * 1300)); } : null); } });
+      G.grow(cell, 0.007);
+      K = KEPT[key] = { cell: cell, skin: G, g: G.mesh() };
+    }
+    B.add(K.g, GL, M, undefined, { keepUV: true });
+    // three seams down the back of the hand, one between each pair of knuckles, and a rolled edge down each side of the palm
+    const G = K.skin, seam = (k, i0, i1, r) => { const P = []; for (let i = i0; i <= i1; i += 0.5) { const f = fr[Math.floor(i)], g = fr[Math.min(fr.length - 1, Math.ceil(i))], m = (a, b) => a.clone().add(b).multiplyScalar(0.5), S = m(f.S, g.S), N = m(f.N, g.N).normalize(), q = m(f.p, g.p).addScaledVector(S, k * (f.w - f.t * 0.9)).addScaledVector(N, 0.032), h = G.on(q, N.clone().negate()); if (h) P.push(h.addScaledVector(N, 0.0001)); }
+      const Q = run(P); if (Q.length > 3) B.add(sweep(Q, H.S0, (i) => { const e = Math.min(i, Q.length - 1 - i) / 2; return [r * Math.min(1, 0.3 + e), r * Math.min(1, 0.3 + e), 0.78 + (i % 2) * 0.3]; }, { n: 6 }), GL, M); };
+    // (a seam stops where the skin jumps away under it: at the root of the thumb)
+    const run = (P) => { let best = [], cur = []; for (const p of P) { if (cur.length && p.distanceTo(cur[cur.length - 1]) > 0.0075) { if (cur.length > best.length) best = cur; cur = []; } cur.push(p); } return cur.length > best.length ? cur : best; };
+    const edge = (k, i0, i1, r) => { const P = []; for (let i = i0; i <= i1; i += 0.5) { const f = fr[Math.floor(i)], g = fr[Math.ceil(i)], S = f.S.clone().add(g.S).multiplyScalar(0.5 * k), q = f.p.clone().add(g.p).multiplyScalar(0.5), h = G.on(q.clone().addScaledVector(S, 0.07), S.clone().negate()); if (h) P.push(h.addScaledVector(S, 0.0001)); }
+      const Q = run(P); if (Q.length > 3) B.add(sweep(Q, H.S0.clone().cross(H.d), (i) => [r, r, 0.74 + (i % 2) * 0.34], { n: 6 }), GL, M); };
+    [-0.66, 0, 0.66].forEach((k) => seam(k, 1, 8, 0.0010));
+    [-1, 1].forEach((k) => edge(k, 2, fr.length - 5, 0.0011));
+    // the strap round the wrist: laid on the skin, with a buckle on the back of the hand
+    const wf = fr[fr.length - 3], wS = wf.S, wN = wf.N, ring = (s, up) => { const o = at(s), R = []; for (let j = 0; j < 32; j++) { const a = j / 32 * PI * 2, q = wS.clone().multiplyScalar(Math.cos(a)).addScaledVector(H.d.clone().cross(wS).normalize(), Math.sin(a)), h = G.on(o.clone().addScaledVector(q, 0.05), q.clone().negate()) || o.clone().addScaledVector(q, 0.028); R.push(h.addScaledVector(q, up)); } return R; };
+    B.add(MO.glove.tube([[0.0085, -0.001, 0.4], [0.0085, 0.0011, 0.45], [0.0095, 0.0018, 0.68], [0.0105, 0.0014, 0.5], [0.0195, 0.0014, 0.5], [0.0205, 0.0018, 0.68], [0.0215, 0.0011, 0.45], [0.0215, -0.001, 0.4]].map((q) => ring(q[0], q[1])), (i) => [0.4, 0.45, 0.68, 0.5, 0.5, 0.68, 0.45, 0.4][i]), GL, M, undefined, { keepUV: true });
+    const bs = G.on(at(0.015).addScaledVector(wN, 0.05), wN.clone().negate());
+    if (bs) { const y = H.d.clone().normalize(), z = wN.clone().addScaledVector(y, -wN.dot(y)).normalize(), x = y.clone().cross(z), Q = M.clone().multiply(new THREE.Matrix4().makeBasis(x, y, z).setPosition(bs.addScaledVector(z, 0.0028)));
+      const bar = (lx, ly, x0, y0) => B.add(MO.chamferBox(lx, ly, 0.0016, 0.0005), ST, Q.clone().multiply(MO.xf(x0, y0, 0)), 0.9);
+      bar(0.0165, 0.0018, 0, 0.0082); bar(0.0165, 0.0018, 0, -0.0082); bar(0.0018, 0.0165, -0.0074, 0); bar(0.0018, 0.0165, 0.0074, 0); bar(0.0125, 0.0014, -0.0012, 0);      // the frame and its prong
+      B.add(MO.chamferBox(0.0055, 0.0145, 0.0018, 0.0006), GL, Q.clone().multiply(MO.xf(0.0135, 0, -0.0006)), 0.62); }      // the keeper
+    // the sleeve, and its cuff turned back over the glove
+    const r = (u) => [0.0385 + 0.040 * u, 0.0335 + 0.038 * u], o = at(0.044), W0 = r(0), cuff = [[0, -0.0028, 0.45], [0.0002, 0.0022, 0.8], [0.0015, 0.0042, 1], [0.0045, 0.0047, 0.72], [0.0062, 0.0047, 1], [0.018, 0.0050, 1.02], [0.0315, 0.0052, 1], [0.0332, 0.0052, 0.72], [0.0352, 0.0050, 1.05], [0.0368, 0.0036, 0.85], [0.0370, 0.0004, 0.5]];
+    if (!K.sl) K.sl = MO.glove.sleeve(o, H.d, H.S0, 0.47, r);
+    B.add(K.sl, WO, M, undefined, { keepUV: true });
+    B.add(MO.glove.tube(cuff.map((q) => { const S = H.S0.clone().addScaledVector(H.d, -H.S0.dot(H.d)).normalize(), h = r(q[0] / 0.47); return ringPts(o.clone().addScaledVector(H.d, q[0]), S, H.d.clone().cross(S), h[0] + q[1], h[1] + q[1], 2.1, 36); }), (i) => cuff[i][2]), WO, M, undefined, { keepUV: true });
+    B.add(sweep([o.clone().addScaledVector(H.d, 0.004), o.clone().addScaledVector(H.d, 0.006)], H.S0, () => [W0[0], W0[1], 0.1], { n: 16, capColA: 0.08, capB: false }), WO, M);      // the dark inside it
+    const S = H.S0.clone().addScaledVector(H.d, -H.S0.dot(H.d)).normalize(), bq = (g, k, up, col, mat) => B.add(g, mat, M.clone().multiply(new THREE.Matrix4().makeBasis(H.d.clone().cross(S), S, H.d.clone().negate()).setPosition(o.clone().addScaledVector(H.d, 0.017).addScaledVector(S, k * (W0[0] + 0.0066 + up)))), col);
+    bq(MO.lathe([[0, -0.0012], [0.0058, -0.0012], [0.0064, 0], [0.0058, 0.0009], [0.0042, 0.0006], [0, 0.0005]], 14), 1, 0, 1.5, SD);      // the cuff button
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach((q) => bq(new THREE.SphereGeometry(0.0006, 5, 4).translate(q[0] * 0.0013, 0.0006, q[1] * 0.0013), 1, 0, 0.5, SD));      // (its four holes)
   }
-  // wrist to elbow: glove gauntlet, strap, then the wool sleeve with a cuff
-  function arm(B, M, Wp, d, S0) {
-    const at = (s) => Wp.clone().addScaledVector(d, s), P1 = [], P2 = [], P3 = [];
-    for (let i = 0; i <= 6; i++) P1.push(at(-0.006 + i * 0.0115));
-    B.add(sweep(P1, S0, (i) => [0.0295 + i * 0.0014 + (i === 6 ? 0.0022 : 0), 0.0225 + i * 0.0015 + (i === 6 ? 0.0022 : 0), i === 6 ? 1.15 : 0.92], { n: 14, e: 2.4 }), GL, M);
-    for (let i = 0; i <= 3; i++) P2.push(at(0.010 + i * 0.004));
-    B.add(sweep(P2, S0, (i) => { const k = i === 0 || i === 3 ? 0.0006 : 0.0022; return [0.0318 + k, 0.0252 + k, 0.5]; }, { n: 14, e: 2.4 }), GL, M);
-    const S = S0.clone().addScaledVector(d, -S0.dot(d)).normalize(), N = d.clone().cross(S);
-    [1, -1].forEach((s) => { B.add(new THREE.SphereGeometry(0.0034, 8, 6), ST, new THREE.Matrix4().makeTranslation(...at(0.016).addScaledVector(N, s * 0.0272).toArray()).premultiply(M), 0.9); });
-    const n3 = 22;
-    for (let i = 0; i <= n3; i++) P3.push(at(0.044 + (i / n3) * 0.47));
-    B.add(sweep(P3, S0, (i) => {
-      const u = i / n3, cuff = i < 3 ? 0.0036 - (i === 0 ? 0.0025 : 0) : 0, wr = 0.0022 * Math.sin(i * 2.3) + 0.0016 * Math.sin(i * 5.1 + 1);
-      return [0.0385 + 0.040 * u + cuff + wr, 0.0335 + 0.038 * u + cuff + wr * 0.8, i < 3 ? 0.82 : 1 - 0.1 * Math.max(0, Math.sin(i * 2.3 + 2.4))];
-    }, { n: 16, e: 2.2, capColA: 0.12 }), WO, M);
-    B.add(new THREE.SphereGeometry(0.0042, 8, 6), SD, new THREE.Matrix4().makeTranslation(...at(0.056).addScaledVector(S, 0.043).toArray()).premultiply(M), 1.6);   // cuff button
-  }
-  function palm(B, M, pts, S0, hw, ht) {
-    const c = cr(pts, 16);
-    B.add(sweep(c.P, S0, (i) => [lerpA(hw, c.f[i]), lerpA(ht, c.f[i]), 1], { n: 16, e: 3, domeA: 0.006 }), GL, M);
-  }
+  // the parts of a hand that every hold shares
+  const HW = [0.043, 0.042, 0.039, 0.034, 0.030], HT = [0.011, 0.0125, 0.014, 0.016, 0.021];
+  const FR = (k) => [0.0099 * k, 0.0095 * k, 0.0089 * k, 0.0079 * k], TH = [0.0138, 0.0124, 0.0110, 0.0094];
 
   function buildRightHand(grp) {
     const B = newB(), R = wrap(GT, GA, X, GF, 0.0165, 0.0245);
     const O = R(0.028, 140, 0.014), M = new THREE.Matrix4().makeTranslation(-O.x, -O.y, -O.z); grp.position.copy(O);
     const Wr = v(0.013, -0.094, 0.114), d = v(0.25, -0.42, 0.87).normalize();
-    palm(B, M, [R(0.022, 75, 0.012), R(0.024, 105, 0.013), R(0.028, 140, 0.014), R(0.034, 172, 0.015), Wr, Wr.clone().addScaledVector(d, 0.03)], GA,
-      [0.043, 0.042, 0.039, 0.034, 0.030, 0.030], [0.011, 0.0125, 0.014, 0.016, 0.021, 0.022]);
-    // middle, ring and little fingers wrap the front of the grip, tips on the left side
-    [0.012, 0.0335, 0.055].forEach((t, i) => {
-      const k = i === 2 ? 0.88 : 1, tip = i === 2 ? -92 : -106;
-      finger(B, M, [R(t, 80, 0.0105), R(t + 0.001, 16, 0.0102 * k), R(t + 0.002, -47, 0.0096 * k), R(t + 0.003, tip, 0.0088 * k)], [0.0098 * k, 0.0094 * k, 0.0088 * k, 0.0078 * k], GA);
-      B.add(new THREE.SphereGeometry(0.0112 * k, 10, 8), GL, new THREE.Matrix4().makeTranslation(...R(t, 80, 0.0125).toArray()).premultiply(M));
-    });
-    // index finger along the frame and onto the trigger
-    finger(B, M, [v(0.0295, -0.049, 0.013), v(0.0290, -0.0505, -0.025), v(0.0165, -0.052, -0.0435), v(-0.005, -0.0525, -0.0415)], [0.0098, 0.0093, 0.0086, 0.0077], Y);
-    B.add(new THREE.SphereGeometry(0.0112, 10, 8), GL, new THREE.Matrix4().makeTranslation(0.0305, -0.049, 0.014).premultiply(M));
-    // thumb round the back and forward along the left of the frame
-    finger(B, M, [v(-0.008, -0.062, 0.062), v(-0.022, -0.059, 0.042), v(-0.0290, -0.055, 0.019), v(-0.0288, -0.052, -0.004)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
-    B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.25, 1.1).setPosition(-0.002, -0.074, 0.070).premultiply(M));   // thenar pad
-    arm(B, M, Wr, d, GA);
-    return done(B, grp);
+    // middle, ring and little fingers wrap the front of the grip, tips on the left side; the index finger lies along the frame
+    // and onto the trigger; the thumb goes round the back and forward along the left of the frame
+    glove(B, M, 'right', { pts: [R(0.022, 75, 0.012), R(0.024, 105, 0.013), R(0.028, 140, 0.014), R(0.034, 172, 0.015), Wr], S0: GA, hw: HW, ht: HT, Wr: Wr, d: d, mid: R(0.03, 0, 0).add(R(0.03, 180, 0)).multiplyScalar(0.5),
+      fingers: [0.012, 0.0335, 0.055].map((t, i) => { const k = i === 2 ? 0.88 : 1, tip = i === 2 ? -92 : -106; return [[R(t, 80, 0.0108), R(t + 0.001, 16, 0.0102 * k), R(t + 0.002, -47, 0.0096 * k), R(t + 0.003, tip, 0.0088 * k)], FR(k)]; }).concat([
+        [[v(0.0295, -0.049, 0.013), v(0.0290, -0.0505, -0.025), v(0.0165, -0.052, -0.0435), v(-0.005, -0.0525, -0.0415)], FR(0.99)],
+        [[v(-0.008, -0.062, 0.062), v(-0.022, -0.059, 0.042), v(-0.0290, -0.055, 0.019), v(-0.0288, -0.052, -0.004)], TH]]),
+      balls: [[v(-0.002, -0.080, 0.072), v(-0.004, -0.066, 0.066), 0.0185, 0.0165]] });
+    return doneHand(B, grp);
   }
 
   // The right hand off the grip, working the bolt: a closed fist round the knob, built round its own origin (the knob's
@@ -650,17 +692,11 @@
   function buildBoltHand(grp) {
     const B = newB(), A = NY, F = v(0, 0, -1), P0 = v(0, 0.012, 0), K = wrap(P0, A, X, F, 0.0068, 0.0074), Kt = wrap(P0, A, X, F, 0.0035, 0.004), M = new THREE.Matrix4();
     const last = wrap(P0, A, X, F, 0.0068, 0.0074)(0.0375, 172, 0.015), Wr = last.clone().add(v(0.0086, -0.0344, 0.0332)), d = v(0.25, -0.703, 0.662).normalize();
-    palm(B, M, [K(0.0255, 75, 0.012), K(0.0275, 105, 0.013), K(0.0315, 140, 0.014), last, Wr, Wr.clone().addScaledVector(d, 0.03)], A,
-      [0.043, 0.042, 0.039, 0.034, 0.030, 0.030], [0.011, 0.0125, 0.014, 0.016, 0.021, 0.022]);
-    [0, 0.0195, 0.038, 0.055].forEach((t, i) => {
-      const W = i < 2 ? K : Kt, k = i === 3 ? 0.88 : 1, a = i < 2 ? [80, 8, -72, -150] : [80, 0, -85, -170];
-      finger(B, M, [W(t, a[0], 0.0105), W(t + 0.001, a[1], 0.0102 * k), W(t + 0.002, a[2], 0.0096 * k), W(t + 0.003, a[3], 0.0088 * k)], [0.0098 * k, 0.0094 * k, 0.0088 * k, 0.0078 * k], A);
-      B.add(new THREE.SphereGeometry(0.0112 * k, 10, 8), GL, new THREE.Matrix4().makeTranslation(...W(t, 80, 0.0125).toArray()));
-    });
-    finger(B, M, [v(-0.006, -0.008, 0.017), v(-0.0155, 0.002, 0.0084), v(-0.0185, 0.012, -0.0012), v(-0.016, 0.018, -0.011)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
-    B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.25, 1.1).setPosition(-0.002, -0.022, 0.0184));   // thenar pad
-    arm(B, M, Wr, d, A);
-    return done(B, grp);
+    glove(B, M, 'bolt', { pts: [K(0.0255, 75, 0.012), K(0.0275, 105, 0.013), K(0.0315, 140, 0.014), last, Wr], S0: A, hw: HW, ht: HT, Wr: Wr, d: d, mid: P0,
+      fingers: [0, 0.0195, 0.038, 0.055].map((t, i) => { const W = i < 2 ? K : Kt, k = i === 3 ? 0.88 : 1, a = i < 2 ? [80, 8, -72, -150] : [80, 0, -85, -170]; return [[W(t, a[0], 0.0108), W(t + 0.001, a[1], 0.0102 * k), W(t + 0.002, a[2], 0.0096 * k), W(t + 0.003, a[3], 0.0088 * k)], FR(k)]; }).concat([
+        [[v(-0.006, -0.008, 0.017), v(-0.0155, 0.002, 0.0084), v(-0.0185, 0.012, -0.0012), v(-0.016, 0.018, -0.011)], TH]]),
+      balls: [[v(-0.002, -0.029, 0.020), v(-0.003, -0.015, 0.0175), 0.0185, 0.0165]] });
+    return doneHand(B, grp);
   }
 
   /* A fist round something held upright at its own origin, for either hand (m: 1 the right, -1 the left, mirrored): the
@@ -670,44 +706,32 @@
     const B = newB(), A = NY, F = v(0, 0, -1), U = v(m, 0, 0), P0 = v(0, wide ? 0.022 : 0.012, 0), ra = wide ? 0.031 : 0.0068, rb = wide ? 0.032 : 0.0074;
     const K = wrap(P0, A, U, F, ra, rb), Kt = wide ? K : wrap(P0, A, U, F, 0.0035, 0.004), M = new THREE.Matrix4(), mx = (x, y, z) => v(x * m, y, z);
     const last = K(0.0375, 172, 0.015), Wr = last.clone().add(mx(0.0086, -0.0344, 0.0332)), d = mx(0.25, -0.703, 0.662).normalize();
-    palm(B, M, [K(0.0255, 75, 0.012), K(0.0275, 105, 0.013), K(0.0315, 140, 0.014), last, Wr, Wr.clone().addScaledVector(d, 0.03)], A,
-      [0.043, 0.042, 0.039, 0.034, 0.030, 0.030], [0.011, 0.0125, 0.014, 0.016, 0.021, 0.022]);
-    [0, 0.0195, 0.038, 0.055].forEach((t, i) => {
-      const W = i < 2 ? K : Kt, k = i === 3 ? 0.88 : 1, a = wide ? [80, 28, -30, -84 + i * 3] : i < 2 ? [80, 8, -72, -150] : [80, 0, -85, -170];
-      finger(B, M, [W(t, a[0], 0.0105), W(t + 0.001, a[1], 0.0102 * k), W(t + 0.002, a[2], 0.0096 * k), W(t + 0.003, a[3], 0.0088 * k)], [0.0098 * k, 0.0094 * k, 0.0088 * k, 0.0078 * k], A);
-      B.add(new THREE.SphereGeometry(0.0112 * k, 10, 8), GL, new THREE.Matrix4().makeTranslation(...W(t, 80, 0.0125).toArray()));
-    });
-    if (wide) { finger(B, M, [K(0.03, 186, 0.016), K(0.014, 222, 0.014), K(0.002, 256, 0.012), K(-0.006, 288, 0.0105)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
-      const tp = K(0.034, 184, 0.012); B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.25, 1.1).setPosition(tp.x, tp.y, tp.z)); }
-    else { finger(B, M, [mx(-0.006, -0.008, 0.017), mx(-0.0155, 0.002, 0.0084), mx(-0.0185, 0.012, -0.0012), mx(-0.016, 0.018, -0.011)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
-      B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.25, 1.1).setPosition(-0.002 * m, -0.022, 0.0184)); }
-    arm(B, M, Wr, d, A);
-    return done(B, grp);
+    const tp = K(0.034, 184, 0.012);
+    glove(B, M, 'fist' + m + (wide ? 'w' : ''), { pts: [K(0.0255, 75, 0.012), K(0.0275, 105, 0.013), K(0.0315, 140, 0.014), last, Wr], S0: A, hw: HW, ht: HT, Wr: Wr, d: d, mid: P0,
+      fingers: [0, 0.0195, 0.038, 0.055].map((t, i) => { const W = i < 2 ? K : Kt, k = i === 3 ? 0.88 : 1, a = wide ? [80, 28, -30, -84 + i * 3] : i < 2 ? [80, 8, -72, -150] : [80, 0, -85, -170]; return [[W(t, a[0], 0.0108), W(t + 0.001, a[1], 0.0102 * k), W(t + 0.002, a[2], 0.0096 * k), W(t + 0.003, a[3], 0.0088 * k)], FR(k)]; }).concat([
+        [wide ? [K(0.03, 186, 0.016), K(0.014, 222, 0.014), K(0.002, 256, 0.012), K(-0.006, 288, 0.0105)] : [mx(-0.006, -0.008, 0.017), mx(-0.0155, 0.002, 0.0084), mx(-0.0185, 0.012, -0.0012), mx(-0.016, 0.018, -0.011)], TH]]),
+      balls: [wide ? [tp, tp, 0.018] : [mx(-0.002, -0.029, 0.020), mx(-0.003, -0.015, 0.0175), 0.0185, 0.0165]] });
+    return doneHand(B, grp);
   }
 
   function buildLeftHand(grp) {
     const B = newB(), A = v(0, 0, -1), L = wrap(v(0, FEY, 0), A, X, NY, 0.0245, FEB);
     const O = L(0.2685, 0, 0.013), M = new THREE.Matrix4().makeTranslation(-O.x, -O.y, -O.z); grp.position.copy(O);
     const Wl = v(-0.062, -0.078, -0.243), d = v(-0.60, -0.50, 0.62).normalize();
-    palm(B, M, [L(0.2685, 28, 0.012), L(0.2685, 0, 0.013), L(0.267, -30, 0.014), L(0.263, -62, 0.016), Wl, Wl.clone().addScaledVector(d, 0.03)], A,
-      [0.043, 0.042, 0.040, 0.036, 0.030, 0.030], [0.011, 0.0125, 0.014, 0.016, 0.021, 0.022]);
-    // four fingers up the right side of the fore-end, tips over its top edge; the hand is turned a little, so they fan
-    for (let f = 0; f < 4; f++) {
-      const t = 0.300 - f * 0.0212, da = (f - 1.5) * 7, k = f === 3 ? 0.88 : 1;
-      finger(B, M, [L(t, 28 + da, 0.0115), L(t + 0.005, 82 + da * 0.6, 0.0108 * k), L(t + 0.009, 124 + da * 0.3, 0.0100 * k), L(t + 0.012, f === 3 ? 146 : 153, 0.0092 * k)],
-        [0.0098 * k, 0.0094 * k, 0.0088 * k, 0.0078 * k], A);
-      B.add(new THREE.SphereGeometry(0.0112 * k, 10, 8), GL, new THREE.Matrix4().makeTranslation(...L(t, 28 + da, 0.0125).toArray()).premultiply(M));
-    }
-    // thumb lies forward along the left side
-    finger(B, M, [v(-0.041, -0.052, -0.236), v(-0.0375, -0.040, -0.261), v(-0.0355, -0.031, -0.284), v(-0.0325, -0.024, -0.304)], [0.0135, 0.0122, 0.0108, 0.0092], Y);
-    B.add(new THREE.SphereGeometry(0.017, 12, 9), GL, new THREE.Matrix4().makeScale(1, 1.1, 1.25).setPosition(-0.043, -0.061, -0.238).premultiply(M));
-    arm(B, M, Wl, d, A);
-    return done(B, grp);
+    // four fingers up the right side of the fore-end, tips over its top edge (the hand is turned a little, so they fan); the thumb
+    // lies forward along the left side
+    glove(B, M, 'left', { pts: [L(0.2685, 28, 0.012), L(0.2685, 0, 0.013), L(0.267, -30, 0.014), L(0.263, -62, 0.016), Wl], S0: A, hw: [0.043, 0.042, 0.040, 0.036, 0.030], ht: HT, Wr: Wl, d: d, mid: v(0, FEY, -0.267),
+      fingers: [0, 1, 2, 3].map((f) => { const t = 0.300 - f * 0.0212, da = (f - 1.5) * 7, k = f === 3 ? 0.88 : 1;
+        return [[L(t, 28 + da, 0.0118), L(t + 0.005, 82 + da * 0.6, 0.0108 * k), L(t + 0.009, 124 + da * 0.3, 0.0100 * k), L(t + 0.012, f === 3 ? 146 : 153, 0.0092 * k)], FR(k)]; }).concat([
+        [[v(-0.041, -0.052, -0.236), v(-0.0375, -0.040, -0.261), v(-0.0355, -0.031, -0.284), v(-0.0325, -0.024, -0.304)], TH]]),
+      balls: [[v(-0.044, -0.064, -0.232), v(-0.042, -0.057, -0.243), 0.0185, 0.0165]] });
+    return doneHand(B, grp);
   }
 
   // the materials every model needs: the gun's own (gunMats) and the black behind openings
   function prep() { try { MO.mat(VO); } catch (e) { MO.addMat(VO, new THREE.MeshBasicMaterial({ color: 0x000000, fog: false }), { noCast: true }); } gunMats(); }
   MO.gunModel = {
+    skinMat: skinMat, UVS: UVS,
     /* the hands that throw a grenade (actions.js): the right closed round it, the left closed on the pin's ring; and the
        patch of jacket and webbing the grenades hang on, seen when you look down for one (a Builder to add its parts to) */
     buildNadeHands() { prep(); const r = new THREE.Group(), l = new THREE.Group(); buildFist(r, 1, true); buildFist(l, -1, false); return { rhand: r, lhand: l, builder: newB, done: done }; },

@@ -177,6 +177,113 @@ equuleus|little horse|foal|colt|pony|equulus|equuleus the foal|small horse
 scutum|shield|sobieski shield|scutem
 lupus|wolf|lupus the wolf
 canes venatici|hunting dogs|hounds|canes venatici the hunting dogs|canes venatichi|canis venatici|hunting hounds
+Argo Navis|argo|ship argo
+Quadrans Muralis
+Antinous
+Cerberus
+Felis
+Noctua
+Turdus Solitarius
+Rangifer
+Taurus Poniatovii
+Gallus
+Vespa
+Apis
+Musca Borealis
+Machina Electrica
+Officina Typographica
+Psalterium Georgii
+Globus Aerostaticus
+Lochium Funis
+Sceptrum Brandenburgicum
+Telescopium Herschelii
+Custos Messium
+Mons Maenalus
+Robur Carolinum
+Solarium
+Polophylax
+Frederici Honores
+Lilium
+Jordanus
+Tigris
+Cor Caroli Regis Martyris|cor caroli|charles heart
+Corona Firmiana|corona firmiana vulgo septentrionalis
+Triangulum Minus|the lesser triangle
+Triangulum Majus|the greater triangle
+Gladii Electorales Saxonici|crossed swords of saxony|the electoral swords
+Marmor Sculptile|bust of columbus
+Nilus|the nile constellation
+Norma Nilotica|the nilometer
+Nubecula Major|the large cloud
+Nubecula Minor|the small cloud
+Pomum Imperiale|the imperial orb|leopolds orb
+Quadratum|the square constellation
+Ramus Pomifer|the apple branch
+Sagitta Australis|the southern arrow
+Siren Ceneus and Lang|siren constellation|ceneus|lang constellation
+Tarabellum and Vexillum|tarabellum|vexillum
+Triangulus Antarcticus|the antarctic triangle
+Phaethon|phaeton constellation
+Sudarium Veronicae|veronicas veil
+Rosa|the rose constellation
+Linum Piscium|the fishing line
+Malus|the mast|mast of argo
+Battery of Volta|pila voltae
+Sceptrum et Manus Iustitiae|sceptre and hand of justice|sceptrum
+Tubus Herschelii Major|herschels large telescope|telescopium herschelii major
+Tubus Herschelii Minor|herschels small telescope|telescopium herschelii minor
+Quadrans|mural quadrant
+Octans Hadleianus|hadleys octant
+Deltoton|the delta constellation
+Erichthonius|the charioteer erichthonius
+Septentriones|the seven plough oxen
+Summer Triangle|the summer triangle
+Winter Triangle|the winter triangle|great southern triangle
+Winter Hexagon|winter circle|the winter hexagon
+Spring Triangle|the spring triangle
+Great Diamond|diamond of virgo|virgo's diamond|virgos diamond
+Great Square of Pegasus|square of pegasus|great square
+Orion's Sword|orions sword
+The Sickle|sickle of leo|the sickle of leo
+The Keystone|keystone|keystone of hercules
+The Pleiades|pleiades|seven sisters|subaru|matariki
+The Hyades|hyades
+False Cross|the false cross
+Diamond Cross|the diamond cross
+The Coathanger|coathanger|brocchis cluster|brocchi's cluster|coat hanger
+Kemble's Cascade|kembles cascade
+The Water Jar|water jar|the urn of aquarius
+Southern Pointers|the pointers|pointer stars
+The Kite|kite asterism
+The Milk Dipper|milk dipper
+The Butterfly of Hercules|the butterfly asterism
+Venus Mirror|venus's mirror
+The Northern Fly|northern fly
+Lozenge|the lozenge|head of draco
+The House|house of cepheus
+The W|w of cassiopeia|the w of cassiopeia
+The Saucepan|saucepan|the pot
+The Fish Hook|fish hook|maui's fishhook|mauis fishhook|manaiakalani
+Purple Forbidden Enclosure|ziwei enclosure|purple forbidden palace
+Supreme Palace Enclosure|taiwei enclosure
+Heavenly Market Enclosure|tianshi enclosure
+Northern Dipper|beidou
+Southern Dipper|nandou
+Weaving Girl|zhinu constellation
+Cowherd|niulang constellation|ox herder
+Tayamni|the buffalo constellation lakota
+The Hand|lakota hand constellation
+Te Waka o Tamarereti|tamarereti's canoe|the canoe of tamarereti
+Te Punga|the anchor
+Djulpan|the canoe
+The Great Celestial Emu|celestial emu
+Mesekhtiu|the bull's foreleg|the foreleg
+The Hired Man|hired man|lu hunga
+The Great Twins|great twins|mastabba galgal
+The Goatfish|goatfish|suhurmash
+The Furrow|absin
+The True Shepherd of Anu|sipa zi an na|true shepherd of anu
+The Bull of Heaven|gu an na|bull of heaven
 
 [drop]
 

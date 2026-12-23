@@ -48,5 +48,75 @@ amputee football
 calcio storico
 table football
 powerchair football
+beach handball
+gaelic handball
+underwater hockey
+canoe polo
+horseball
+sledge hockey
+Ball Hockey
+Dek Hockey
+Inline Hockey
+Pond Hockey
+Roller Soccer
+Unicycle Hockey
+Underwater Football
+Inner Tube Water Polo
+Snow Football
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Bandy Rink
+Drone Soccer
+Deaf Football
+Wheelchair Handball
+Electric Wheelchair Hockey
+Flippa ball
+Beach water polo
+Rink bandy
+Spongee
+Snow soccer
+Seven a side football
+Swamp football
+Three sided football
+Cerebral palsy football
+Minifootball
+Socca
+Showbol
+Ladies Gaelic football
+Composite rules shinty hurling
+Field handball
+Czech handball
+Mini handball
+Indoor hockey
+Hockey5s
+Floor hockey
+Knee hockey
+Sixes lacrosse
+Indoor lacrosse
+rinkball
+kayak polo
+international rules football
+indoor netball
+fast5 netball
+walking netball
+five a side football
+indoor soccer
+Women's football
+Women's ice hockey
+Robot soccer
+Powerchair hockey
+Speedball
+Kronum
+Roller polo
+Roll ball
+3 on 3 hockey
+underwater rugby
+subbuteo
+button football
+tipp-kick
+sectorball
+table hockey
+bubble hockey
 
 [drop]

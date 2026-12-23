@@ -157,6 +157,335 @@ stuffing
 cranberry sauce
 
 [add]
+# plural spellings that belong to the singular answer
+cheese slice|cheese slices
+pickled carrot|pickled carrots
+green chile|green chiles
+menchi katsu
+ebi katsu
+kiwi fruit
+mandarin oranges
+green chutney
+tamarind chutney
+paneer tikka
+picadillo
+carne mechada
+mojo pork
+caponata
+stracciatella
+squacquerone
+mett
+matjes
+bismarck herring
+lingonberry jam
+spam fritter
+potted shrimp
+olive loaf
+pickle loaf
+souse
+waldorf salad
+grapes
+nori|seaweed
+furikake
+umeboshi
+unagi
+tempura shrimp
+korean fried chicken
+lemongrass pork
+potato sticks
+shoestring fries
+onion straws
+custard
+clotted cream
+buttercream
+frosting
+toffee
+dates
+dried apricots
+blueberries
+raspberries
+rhubarb jam
+gooseberry jam
+cloudberry jam
+brick cheese
+teleme
+oka
+esrom
+danbo
+havarti dill
+mimolette
+beaufort
+abondance
+fontal
+montasio
+bel paese
+stracchino
+crescenza
+robiola
+caciocavallo
+pecorino romano
+ricotta salata
+bocconcini
+kasseri
+kefalotyri
+graviera
+manouri
+akawi
+nabulsi
+queso de bola
+kesong puti
+mahon
+idiazabal
+tetilla
+zamorano
+cabrales
+garrotxa
+drunken goat
+humboldt fog
+sheep cheese
+stinking bishop
+shropshire blue
+lincolnshire poacher
+applewood cheese
+cornish brie
+cashel blue
+dubliner
+sharp provolone
+nicoise salad
+virginia ham
+honey roast ham
+ham hock
+pulled ham
+chicken thigh
+chicken souvlaki
+chicken kebab
+chicken satay
+tandoori chicken
+butter chicken
+chicken korma
+chicken caesar
+chicken schnitzel
+popcorn chicken
+chicken wings
+hot chicken|nashville hot chicken
+fried chicken thigh
+duck confit
+peking duck
+smoked duck
+lamb kofta
+lamb shawarma
+pulled lamb
+veal cutlet
+veal
+venison
+bison
+elk
+turkey meatballs
+chicken meatballs
+philly steak
+flank steak
+burnt ends
+beef jerky
+biltong
+roast pork loin
+pork cutlet
+pork schnitzel
+pork floss
+cochinita pibil
+al pastor
+chorizo sausage
+lorne sausage|square sausage
+cumberland sausage
+lincolnshire sausage
+knackwurst
+weisswurst
+bockwurst
+boudin
+linguica
+loukaniko
+fennel salami
+finocchiona
+lardo
+culatello
+guanciale
+beef pastrami
+turkey pastrami
+corned beef hash
+roast beef and horseradish
+surimi
+salmon salad
+sprats
+tempura
+grilled fish
+mahi mahi
+swordfish
+seared tuna
+ahi tuna
+salmon patty
+deviled egg
+egg yolk
+tamagoyaki
+quail egg
+lambs lettuce
+endive
+frisee
+roma tomato
+leek
+yellow pepper
+padron peppers
+poblano
+roasted poblano
+# (merged into green chile)
+habanero
+serrano pepper
+scotch bonnet
+# (merged into pickled carrot)
+pickled ginger
+pickled eggs
+pickled mushrooms
+grilled portobello
+shiitake
+mushroom pate
+garlic butter
+herb butter
+unsalted butter
+cultured butter
+ghee
+vegan butter
+cream cheese and chives
+whipped cream cheese
+neufchatel
+# (merged into cheese slice)
+smoked cheese
+aged cheddar
+mild cheddar
+white cheddar
+red cheddar
+cheddar jack
+smoked mozzarella
+scamorza
+provolone piccante
+pecorino
+grana padano
+gorgonzola dolce
+roquefort
+dolcelatte
+cambozola
+port salut
+reblochon
+morbier
+tomme
+cantal
+caerphilly
+derby cheese
+sage derby
+cornish yarg
+leerdammer
+maasdam
+tilsit
+limburger
+butterkase
+halloumi fries
+queso panela|panela
+cotija
+chihuahua cheese
+asadero
+cheese curds
+queso dip
+beer cheese
+fondue
+welsh rarebit
+vegan cream cheese
+cashew cheese
+nutritional yeast
+avocado slices
+carrot salad
+celeriac remoulade
+napa cabbage
+bok choy
+kale chips
+swiss chard
+collard greens
+mustard greens
+beet greens
+sunflower sprouts
+radish sprouts
+mung bean sprouts
+snow peas
+sugar snap peas
+peas
+mushy peas
+edamame
+black beans
+pinto beans
+kidney beans
+white beans
+lentils
+dal
+chana masala
+aloo
+pringles
+pretzels
+crushed crackers
+croutons
+fried shallots
+pancetta crisps
+prosciutto crisps
+chicken slices
+beef slices
+ham slices
+charcuterie
+mustard seeds
+german mustard
+creole mustard
+beer mustard
+truffle mayo
+blue cheese dressing
+green goddess
+truffle oil
+sesame oil
+sesame seeds
+poppy seeds
+flax seeds
+sunflower seeds
+pumpkin seeds
+pine nuts
+pistachios
+almonds
+peanuts
+nut butter
+pistachio cream
+speculoos spread
+white chocolate spread
+grated chocolate
+cocoa powder
+pear slices
+peach slices
+mango
+blackberry jam
+blueberry jam
+cherry jam
+plum jam
+damson jam
+quince paste|membrillo
+guava paste
+redcurrant jelly
+onion jam
+tomato jam
+bacon onion jam
+apple chutney
+dill relish
+hot dog relish
+taco meat
+beef mince
+keema
+jerk pork
+oxtail
+braised beef
+pot roast
+yorkshire pudding
+bread stuffing
+chestnut stuffing
 # ---- more spellings for answers the list already has
 cheese|sliced cheese|grated cheese|slice of cheese|melted cheese|cheese slice|cheeze
 ham|sliced ham|deli ham|honey ham|smoked ham|boiled ham|wafer thin ham|black forest ham|country ham|cooked ham
@@ -620,3 +949,737 @@ Brie and cranberry
 Cheese savoury|cheese savory
 # ---- not food, but it goes in
 Toothpick|toothpicks|cocktail stick|cocktail sticks|sandwich pick|skewer
+romaine lettuce
+little gem lettuce
+red leaf lettuce
+oak leaf lettuce
+plum tomato
+vidalia onion
+sliced jalapenos
+garlic confit
+grilled asparagus
+roasted tomatoes
+roasted beetroot
+roasted carrots
+meatball marinara
+vodka sauce
+alfredo sauce
+pepperoni slices
+cotto salami
+milano salami
+spicy capicola
+baked ham
+maple ham
+oven roasted turkey
+honey turkey
+turkey ham
+smoked chicken
+chicken gyro
+chicken fajita
+chicken karaage
+fried chicken breast
+chicken tikka masala
+lemon chicken
+pesto chicken
+cajun chicken
+peri peri chicken
+chicken caesar wrap
+corned beef and cabbage
+ribeye steak
+sirloin steak
+smash burger
+cheeseburger
+italian beef and giardiniera
+french dip
+prime rib
+lengua
+beef cheek
+lamb chop
+lamb gyro
+leg of lamb
+mutton
+goat meat
+venison sausage
+wild boar
+rabbit
+pheasant
+quail
+ostrich
+kangaroo
+crocodile
+hot italian sausage
+sweet italian sausage
+pork sausage
+chicken sausage
+turkey sausage
+boerewors
+chistorra
+longaniza
+vienna sausage
+cocktail sausage
+red hot
+cheese kransky
+kransky
+cervelat
+landjaeger
+teewurst
+fleischwurst
+jagdwurst
+bierwurst
+lyoner
+bologna slices
+canned ham
+duck pate
+foie gras
+duck rillettes
+terrine
+thick cut bacon
+smoked bacon
+maple bacon
+candied bacon
+pork roll
+salt pork
+lardons
+tocino
+longganisa
+adobo
+banh mi pork
+pork meatballs
+bulgogi beef
+galbi
+spicy pork
+yakitori
+karaage
+ham salad
+chicken curry salad
+salmon fillet
+albacore tuna
+shrimp tempura
+lobster roll
+soft shell crab tempura
+anchovy fillets
+octopus
+fish roe
+caviar
+salmon roe
+cod roe
+smoked oysters
+mussels
+scallops
+halibut
+smoked haddock
+pollock
+soft boiled egg
+egg patty
+masala omelette
+egg bhurji
+baby corn
+creamed corn
+grilled corn
+waffle fries
+prawn cocktail crisps
+kettle chips
+crisp sandwich
+hula hoops
+monster munch
+quavers
+skips
+mini cheddars
+bombay mix
+sev
+chakna
+paneer bhurji
+shami kebab
+reshmi kebab
+chicken 65
+egg curry
+mutton keema
+chana
+rajma
+aloo gobi
+mint chutney
+coriander chutney
+sweet chutney
+garlic chutney
+coconut chutney
+achaar
+mixed pickle
+pickled garlic
+pickled carrots and daikon
+pickled chilies
+pickled okra
+pickled green beans
+pickled asparagus
+turnip
+parsnip
+fennel
+celeriac
+kohlrabi
+chicory
+dandelion greens
+mizuna
+tatsoi
+cress sprouts
+garden cress
+nasturtium leaves
+sorrel
+lovage
+tarragon
+thyme
+rosemary
+sage
+chervil
+shiso
+thai basil
+holy basil
+curry leaves
+lemongrass
+fresh herbs
+ramps
+wild garlic
+fried garlic
+lemon mayo
+herb mayo
+pesto mayo
+curry mayo
+kewpie mayo
+coarse grain mustard
+hot mustard
+chinese mustard
+sweet mustard
+bavarian mustard
+mustard mayo
+ketchup and mustard
+burger sauce
+mumbo sauce
+yum yum sauce
+alabama white sauce
+carolina gold sauce
+mustard bbq sauce
+kansas city bbq sauce
+honey bbq sauce
+smoky bbq sauce
+steak sauce
+a1 sauce
+brown gravy
+pan juices
+chicken gravy
+sausage gravy
+blue cheese sauce
+french dressing
+catalina dressing
+apple cider vinegar
+oil and vinegar
+italian sub dressing
+garlic oil
+herb oil
+basil oil
+avocado oil
+hot pepper oil
+valentina
+tapatio
+louisiana hot sauce
+habanero sauce
+jalapeno sauce
+green hot sauce
+adobo sauce
+mole
+enchilada sauce
+taco sauce
+salsa roja
+salsa verde cruda
+mexican crema
+greek yogurt
+cucumber yogurt
+garlic yogurt
+labneh balls
+tahini sauce
+amba sauce
+muhammara
+roasted pepper hummus
+garlic hummus
+beetroot hummus
+pea hummus
+bean dip
+white bean spread
+black bean spread
+refried pinto beans
+avocado spread
+avocado mash
+sun dried tomato pesto
+kale pesto
+walnut pesto
+arugula pesto
+pistachio pesto
+artichoke dip
+spinach dip
+onion dip
+french onion dip
+cheese dip
+crab dip
+buffalo chicken dip
+pimento spread
+herb cream cheese
+smoked salmon cream cheese
+salmon spread
+tuna spread
+liver spread
+chicken spread
+ham spread
+egg spread
+cheese and onion spread
+pickle spread
+olive spread
+nut spread
+peanut butter and banana
+fluffernutter
+peanut butter and honey
+peanut butter and pickle
+powdered peanut butter
+honeycomb
+creamed honey
+agave syrup
+molasses
+jam and cream
+peach jam
+mixed fruit jam
+lime marmalade
+lemon marmalade
+ginger marmalade
+seville orange marmalade
+hot pepper jelly
+quince jelly
+crab apple jelly
+apple jelly
+berry compote
+apple compote
+stewed apple
+granny smith apple
+honeycrisp apple
+strawberry slices
+fresh berries
+cherries
+apricots
+nectarine
+plum
+kiwi
+papaya
+coconut
+toasted coconut
+lemon slices
+lime
+orange slices
+grapefruit
+watermelon
+cantaloupe
+melon
+dried fruit
+prunes
+golden raisins
+currants
+candied ginger
+crystallized ginger
+pickled walnuts
+hazelnuts
+macadamia nuts
+cashews
+candied pecans
+candied walnuts
+toasted almonds
+sliced almonds
+cornflakes
+cumin
+curry powder
+garam masala
+chaat masala
+cayenne pepper
+chili powder
+taco seasoning
+cajun seasoning
+old bay
+celery salt
+onion powder
+dried basil
+lemon pepper
+white pepper
+flaky salt
+seasoning salt
+ranch seasoning
+fresh dill
+fresh parsley
+microherbs
+edible flowers
+hot fudge
+caramel sauce
+chocolate sauce
+white chocolate
+mars bar
+kit kat bar
+crunchie bar
+oreos
+biscoff biscuits
+digestive biscuits
+shortbread biscuits
+nutella and banana
+nutella and strawberries
+bananas foster
+caramelized banana
+fried banana
+pineapple chunks
+mandarin segments
+glace cherries
+maraschino cherries
+coleslaw mix
+green cabbage
+savoy cabbage
+shredded cheese
+cream cheese and jam
+cream cheese and cucumber
+ham and egg
+chicken and mayo
+tuna and cucumber
+seafood cocktail
+egg and tomato
+cheese and coleslaw
+cheese and beetroot
+ham and mustard
+ham and pickle
+beef and horseradish
+pork and apple
+pork and stuffing
+chicken and avocado
+bacon and avocado
+avocado and tomato
+tomato and mozzarella
+caprese salad
+mozzarella and tomato
+pesto and mozzarella
+butifarra
+jamon y queso
+tortilla de patatas
+calamari bocadillo
+hummus and falafel
+grilled cheese and tomato
+saganaki
+spanakopita
+dolmades
+tzatziki and lamb
+adana kebab
+iskender
+kibbeh
+zaatar and oil
+labneh and zaatar
+makdous
+foul
+ful medames
+tameya
+jerk sausage
+saltfish
+ackee
+callaloo
+plantain chips
+yuca fries
+lechon asado
+vaca frita
+cuban pork
+cuban ham
+swiss and ham
+pork roll egg and cheese
+breakfast potatoes
+home fries
+potato hash
+mashed sweet potato
+sweet potato mash
+pumpkin
+pumpkin butter
+pumpkin puree
+squash puree
+pea puree
+spinach and feta
+spinach and ricotta
+ricotta and honey
+ricotta and fig
+goat cheese and beet
+brie and apple
+brie and bacon
+cheddar and apple
+cheddar and chutney
+stilton and pear
+gouda and ham
+cheese and marmite
+marmite and butter
+vegemite and cheese
+butter and sugar
+butter and jam
+butter and honey
+butter and salt
+bacon fat
+sour cream and chives
+lentil patty
+mushroom burger
+portobello burger
+plant based chicken
+vegan turkey
+marinated tofu
+tofu scramble
+seitan steak
+mock duck
+soy chorizo
+textured vegetable protein
+jackfruit pulled pork
+cauliflower steak
+eggplant steak
+zucchini fritter
+corn fritter
+fritter
+bhaji fritter
+aged gouda
+young gouda
+smoked provolone
+vintage cheddar
+extra mature cheddar
+farmhouse cheddar
+cheddar slices
+swiss slices
+lacy swiss
+gruyere slices
+fontina cheese
+havarti cheese
+brie slices
+triple cream brie
+camembert slices
+goat cheese log
+herbed goat cheese
+feta crumbles
+gorgonzola crumbles
+parmesan shavings
+pecorino shavings
+mozzarella slices
+mozzarella di bufala
+provolone slices
+pepper jack slices
+american cheese slices
+processed cheese slice
+laughing cow cheese
+philadelphia cream cheese
+cheese string
+queso oaxaca
+queso chihuahua
+manchego slices
+halloumi slices
+paneer slices
+vegan cheese slices
+violife
+daiya
+smoked turkey breast
+sliced chicken breast
+chicken roll
+turkey roll
+ham off the bone
+gammon slices
+york ham
+wiltshire ham
+prague ham
+bayonne ham
+westphalian ham
+black forest bacon
+peppered turkey
+cajun turkey
+mesquite turkey
+hickory smoked turkey
+maple turkey
+buffalo turkey
+pastrami on rye
+smoked brisket slices
+sliced brisket
+sliced roast beef
+deli roast beef
+italian roast beef
+sliced meat
+cooked meat
+cured meat
+italian cold cuts
+salami slices
+pepperoni rolls
+chorizo slices
+soppressata slices
+mortadella slices
+prosciutto slices
+coppa slices
+bresaola slices
+speck slices
+cecina
+lomo embuchado
+salchichon
+fuet
+chorizo iberico
+morcilla de burgos
+butifarra sausage
+merguez sausage
+toulouse sausage
+andouillette
+cotechino
+zampone
+luganega
+salsiccia
+italian sausage and peppers
+sausage and peppers
+egg and peppers
+potato and egg
+steak and cheese
+steak and eggs
+chicken and cheese
+chicken and pesto
+chicken and bacon ranch
+buffalo chicken and ranch
+turkey and swiss
+ham and swiss
+roast beef and cheddar
+roast beef and swiss
+turkey and bacon
+turkey and avocado
+turkey club
+chicken club
+blt with avocado
+blat
+cheese and tomato and onion
+cheese and salad
+ham and salad
+egg and cheese
+egg and ham
+egg and spinach
+egg and avocado
+avocado and bacon
+avocado and cheese
+avocado and turkey
+avocado and chicken
+avocado and hummus
+hummus and veggies
+hummus and cucumber
+hummus and carrot
+cucumber and mint
+cucumber and dill
+cucumber and butter
+tomato and basil
+tomato and salt
+tomato and mayo
+tomato and cheese
+mozzarella and pesto
+pesto and tomato
+pesto chicken and mozzarella
+mozzarella tomato and basil
+spinach and artichoke
+mushroom and swiss
+mushroom and cheese
+onion and cheese
+pickle and cheese
+chutney and cheese
+cheese and ham and pickle
+ham and piccalilli
+pork and crackling
+pork and apple sauce
+beef and onion
+beef and mustard
+salmon and cream cheese
+salmon and cucumber
+tuna and onion
+tuna and egg
+tuna and tomato
+tuna and lettuce
+prawn and avocado
+crab and avocado
+egg and bacon and cheese
+bacon and cheese
+bacon and tomato
+bacon and banana
+peanut butter and bacon
+peanut butter and apple
+peanut butter and chocolate
+peanut butter and marshmallow
+peanut butter and nutella
+peanut butter and sriracha
+peanut butter and mayo
+banana and honey
+banana and nutella
+banana and peanut butter
+strawberry and nutella
+strawberries and cream
+strawberry and cream cheese
+jam and peanut butter
+jam and cheese
+apple and cheddar
+apple and brie
+pear and gorgonzola
+fig and goat cheese
+fig and prosciutto
+honey and goat cheese
+date and cream cheese
+cream cheese and olive
+cream cheese and jelly
+cream cheese and pepper jelly
+cream cheese and lox
+salmon mayo
+crab salad filling
+egg mayo and cress
+egg and cress mayo
+coronation egg
+curried chicken
+chicken tikka mayo
+chicken curry
+curry chicken
+jerk chicken mayo
+sweetcorn mayo
+cheese ploughmans
+pickled red cabbage slaw
+apple slaw
+asian slaw
+vinegar slaw
+creamy slaw
+pineapple slaw
+kimchi slaw
+red onion marmalade
+fig chutney
+plum chutney
+pear chutney
+cranberry chutney
+mango pickle chutney
+hot mango chutney
+lime chutney
+date chutney
+apricot chutney
+beetroot chutney
+red pepper chutney
+chilli chutney
+green tomato chutney
+sweet pickle relish
+cucumber relish
+onion relish
+cranberry orange relish
+beet relish
+zucchini relish
+pepper relish
+jalapeno relish
+mustard relish
+chicago relish
+neon green relish
+sport peppers
+celery salt seasoning
+mild giardiniera
+olive mix
+mixed olives
+stuffed olives
+green olive tapenade
+black olive tapenade
+roasted artichokes
+marinated peppers
+marinated mushrooms
+marinated eggplant
+marinated zucchini
+marinated tomatoes
+oven dried tomatoes
+semi dried tomatoes
+blistered tomatoes
+fried tomatoes
+sliced peppers
+sliced mushrooms
+sliced salami

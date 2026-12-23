@@ -11,12 +11,14 @@
  *    is in light mode (the phone page has always followed the device; the Back Room page, through pages.css, is dark
  *    unless Light is picked). The values are pages.css's: change them in both places.
  * 3. The bar of tabs (.gs-nav), like the home page's three tabs: one rounded bar, a bubble that slides to the open tab
- *    in its colour. The game types use their own colours (Cars and Party maroon, Shooters and Puzzles orange, Parkour
- *    and Arcade white, as the home page's tabs go maroon, orange, white); any other bar colours its tabs by data-tone
+ *    in its colour. The game types use their own colours (Cars, Party, Sports and Horror maroon, Shooters, Puzzles and
+ *    Fighting orange, Parkour and Arcade white, as the home page's tabs go maroon, orange, white); any other bar colours its tabs by data-tone
  *    on each tab (a maroon, b orange, i white), which tabs.js copies to the bar.
  * 4. A game cover (.cv-shot): the game's picture, graded and faded into a colour at the bottom (--gs-wash: the game
  *    type's, or a near-black), with its name set large across it (.cv-name, or .gc-cover on the Back Room's cards),
  *    sized to the picture with container units. .cv-badge is a small label on its top corner.
+ * 5. The Archive list (archive.js): the archived games as compact rows in a box that scrolls on its own, a small
+ *    heading per game type that stays at the top of the box while its rows scroll past.
  */
 
 /* ---------- 1. the accents ---------- */
@@ -62,8 +64,8 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 /* ---------- 3. the bar of tabs ---------- */
 /* each game type's colours: --gs-c fills (the tab bubble), --gs-ink is text on it, --gs-t is the type's colour as text
    (partygames, not party: layout.js names each section's block after its class, and "party" is the Party panel) */
-.gs-cars,.gs-partygames,.gs-horror,.gs-nav[data-on="cars"],.gs-nav[data-on="partygames"],.gs-nav[data-on="horror"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
-.gs-shooters,.gs-puzzles,.gs-nav[data-on="shooters"],.gs-nav[data-on="puzzles"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
+.gs-cars,.gs-partygames,.gs-sports,.gs-horror,.gs-nav[data-on="cars"],.gs-nav[data-on="partygames"],.gs-nav[data-on="sports"],.gs-nav[data-on="horror"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
+.gs-shooters,.gs-puzzles,.gs-fighting,.gs-nav[data-on="shooters"],.gs-nav[data-on="puzzles"],.gs-nav[data-on="fighting"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
 .gs-parkour,.gs-arcade,.gs-nav[data-on="parkour"],.gs-nav[data-on="arcade"]{--gs-c:var(--ink);--gs-ink:var(--ground);--gs-t:var(--ink)}
 .gs-nav[data-tone="a"]{--gs-c:var(--br-a);--gs-ink:var(--br-a-ink);--gs-t:var(--br-a-t)}
 .gs-nav[data-tone="b"]{--gs-c:var(--br-b);--gs-ink:var(--br-b-ink);--gs-t:var(--br-b-t)}
@@ -72,6 +74,22 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 .gs-nav{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(var(--gs-n,6),minmax(max-content,1fr));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;gap:2px;margin:0 0 30px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);--gs-c:var(--br-a);--gs-ink:var(--br-a-ink)}
 .gs-bub{position:absolute;z-index:0;left:0;top:0;width:var(--bw,0);height:var(--bh,0);transform:translate(var(--bx,0),var(--by,0));border-radius:999px;background:var(--gs-c);pointer-events:none}
 .gs-nav.ready .gs-bub{transition:transform .5s cubic-bezier(.3,1.22,.42,1),width .5s cubic-bezier(.3,1.22,.42,1),background-color .35s}
+/* The bar stays stuck to the top of the window while you scroll down a tab, so it's always there to see and use. While
+   you swipe between tabs (tabs.js) the bubble follows your finger exactly (.gs-drag: no easing). On pages that swipe
+   (html.gs-pager) the page clips what slides past the screen's sides, so the window never scrolls sideways, and the
+   browser's own sideways Back/Forward swipe is off. A tab opened by a swipe (html.gs-swiped) skips its CSS entrance
+   animation: tabs.js slides it in from the side instead. Where the game search (gamesearch.js) sits right above the
+   bar, it sticks too and the bar sticks just under it (--gs-above). Stuck to the top
+   (.gs-stuck), the bar drops the fades at its ends and gets a shadow. Edit layout
+   (html.lay-editing, layout.js) has its own sticky bar, so the tabs don't stick then. */
+.gs-nav{position:sticky;top:calc(8px + env(safe-area-inset-top,0px) + var(--gs-above,0px) + var(--gs-above-gap,0px));z-index:8;transition:box-shadow .2s}
+.gsearch + .gs-nav{--gs-above-gap:6px}   /* the game search (gamesearch.js) sticks above the bar: --gs-above is its height */
+html .gs-nav.gs-stuck{box-shadow:0 10px 28px -10px rgba(0,0,0,.6);-webkit-mask-image:none;mask-image:none}   /* stuck (tabs.js): solid ends, so no games show through the fades */
+html.lay-editing .gs-nav{position:relative;top:auto}
+.gs-nav.gs-drag .gs-bub{transition:background-color .35s}
+html.gs-pager{overscroll-behavior-x:none}
+html.gs-pager body{overflow-x:clip}
+html.gs-swiped .gs,html.gs-swiped [data-mode]{animation:none!important}
 .gs-nb{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;min-width:max-content;height:50px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:600 16px/1 var(--head);letter-spacing:-.012em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
 .gs-nb svg{flex:none;width:18px;height:18px}
 .gs-nb b{font-weight:600}
@@ -105,8 +123,8 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 
 /* ---------- 4. a game cover ---------- */
 /* the colour each game type's covers fade into at the bottom */
-.gs-cars,.gs-partygames{--gs-wash:var(--br-a)}
-.gs-shooters,.gs-puzzles{--gs-wash:var(--br-b)}
+.gs-cars,.gs-partygames,.gs-sports{--gs-wash:var(--br-a)}
+.gs-shooters,.gs-puzzles,.gs-fighting{--gs-wash:var(--br-b)}
 .gs-parkour,.gs-arcade,.gs-horror{--gs-wash:#0B0C0E}
 .cv-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--tape,#16191D);container-type:inline-size;isolation:isolate}
 .cv-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);filter:saturate(1.14) contrast(1.05);transition:transform .7s var(--ease,ease)}
@@ -121,3 +139,37 @@ html.br-look ::selection{background:color-mix(in srgb,var(--br-b) 34%,transparen
 .cv-badge.ok{background:color-mix(in srgb,var(--up,#2E9E62) 72%,#000);border-color:rgba(255,255,255,.22)}   /* done today: the theme's green, dark enough for white text */
 @media (hover: hover){a:hover > .cv-shot img,button:hover > .cv-shot img,.cv-hover:hover .cv-shot img{transform:scale(1.11)}}
 @media (prefers-reduced-motion: reduce){.cv-shot img{transition:none}a:hover > .cv-shot img,button:hover > .cv-shot img,.cv-hover:hover .cv-shot img{transform:scale(1.06)}}
+
+/* ---------- 5. the Archive list (archive.js) ---------- */
+/* one box with its own scroll (the page stays short), a sticky heading per game type, and rows: a small thumbnail, the
+   name, one line and Play. The "Archived" tag only shows while the game search has text in it. */
+.ga-box{max-height:min(64vh,560px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--ink-3) transparent;
+  border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:0 6px 6px}
+.ga-box:focus-visible{outline:2px solid var(--br-b-t);outline-offset:2px}
+.ga-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;margin:0 -6px;padding:12px 16px 8px;background:var(--panel);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);font:600 11.5px/1.2 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--gs-t,var(--ink))}   /* the game type's colour (the group carries its class, gs-cars and so on) */
+.ga-grp + .ga-grp .ga-h{border-top:1px solid var(--line)}
+.ga-hn{font-weight:500;color:var(--ink-3)}
+.ga-list{list-style:none;margin:0;padding:4px 0 0}
+.ga-a{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 8px;border-radius:12px;color:inherit;text-decoration:none;transition:background-color .15s}
+.ga-a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.ga-a:focus-visible{outline:2px solid var(--br-b-t);outline-offset:-2px}
+.ga-a img{flex:none;width:72px;height:45px;object-fit:cover;border-radius:8px;background:var(--tape,#16191D);border:1px solid var(--line)}
+.ga-t{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.ga-nm{font:600 15px/1.2 var(--head);letter-spacing:-.01em;color:var(--ink)}
+.ga-ln{flex:0 0 100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:1.35;color:var(--ink-2)}
+.ga-tag{display:none;font:500 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 7px}
+body:has(.gsearch input:not(:placeholder-shown)) .ga-tag{display:inline-block}
+.ga-go{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);font:600 13px/1 var(--body);color:var(--ink)}
+.ga-go::before{content:"\25B6";font-size:9px;margin-right:6px}
+.ga-a:hover .ga-go{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.ga-none{margin:0;padding:22px 12px;text-align:center;font-size:14px;color:var(--ink-2)}
+@media (max-width:560px){
+  .ga-box{max-height:min(68vh,520px);border-radius:16px;padding:0 4px 4px}
+  .ga-h{margin:0 -4px;padding:11px 12px 7px}
+  .ga-a{gap:10px;padding:6px 4px}
+  .ga-a img{width:64px;height:40px}
+  .ga-ln{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .ga-go{padding:0 10px}
+}
+@media (prefers-reduced-motion: reduce){.ga-a{transition:none}}

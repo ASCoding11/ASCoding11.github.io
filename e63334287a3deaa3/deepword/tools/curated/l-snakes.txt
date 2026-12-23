@@ -148,6 +148,190 @@ rinkhals
 [deep]
 
 [add]
+gumprechts green pit viper
+kanburi pit viper
+andaman pit viper
+nicobar bamboo pit viper
+cantors pit viper
+hagens pit viper
+flat nosed pit viper
+vogels pit viper
+medo pit viper
+arunachal pit viper
+siamese peninsula pit viper
+tibetan pit viper
+malcolms pit viper
+sabah bamboo pit viper
+bornean keeled green pit viper
+mountain pit viper
+okinawa pit viper
+strauchs pit viper
+short tailed pit viper
+merrems hump nosed viper
+sri lankan hump nosed viper
+philippine temple pit viper
+talamancan palm pit viper
+picados jumping pit viper
+olmec pit viper
+yucatan hog nosed pit viper
+barbours pit viper
+bosnian viper
+sakhalin island adder
+albizona viper
+milos viper
+western russells viper
+oman carpet viper
+pilbara olive python
+darwin carpet python
+southwestern carpet python
+large blotched python
+indian rock python
+sri lankan python
+malaysian blood python
+red blood python
+myanmar short tailed python
+boa imperator|common northern boa
+peruvian long tailed boa|long tailed boa
+clouded boa
+st lucia boa
+crawl cay boa
+black desert cobra
+canebrake rattlesnake
+southwestern speckled rattlesnake
+mottled rock rattlesnake
+arizona ridge nosed rattlesnake
+new mexico ridge nosed rattlesnake
+northern black tailed rattlesnake
+northern pacific rattlesnake
+neotropical rattlesnake|south american rattlesnake
+mexican pygmy rattlesnake
+carolina pygmy rattlesnake
+western pygmy rattlesnake
+desert massasauga rattlesnake
+western massasauga rattlesnake
+queretaran dusky rattlesnake
+cross banded mountain rattlesnake
+totonacan rattlesnake
+mexican dusky rattlesnake
+transvolcanic rattlesnake
+long nosed viper|nose horned viper
+orsinis viper
+dinniks viper
+raddes viper
+kurdistan viper
+false horned viper
+saharan horned viper|desert horned viper
+avicenna viper
+ocellated carpet viper
+white bellied carpet viper
+sochureks saw scaled viper
+burtons carpet viper
+arabian saw scaled viper
+mcmahons viper
+atlas mountain viper
+peringueys adder|sidewinding adder
+ethiopian mountain adder
+kenya horned viper
+somali puff adder
+snouted night adder
+green night adder
+velvety green night adder
+two striped night adder
+great lakes bush viper
+usambara bush viper
+mount kenya bush viper
+shaba bush viper
+ashes bush viper
+western bush viper
+horned bush viper
+acuminate bush viper
+matildas horned viper
+mangrove pit viper|shore pit viper
+sumatran pit viper
+chinese green tree viper|stejnegers pit viper
+brown spotted pit viper
+central asian pit viper
+beaked pit viper
+side striped palm pit viper
+black speckled palm pit viper
+guatemalan palm viper
+mexican palm pit viper
+two striped forest pit viper
+speckled forest pit viper
+mexican jumping pit viper
+rainforest hognosed pit viper
+slender hognosed pit viper
+amazonian palm viper
+speckled palm pit viper
+toad headed pit viper
+tree viper
+sand viper
+african rock python
+brown water python
+northern white lipped python
+southern white lipped python
+angolan python
+kimberley rock python
+savu python
+tanimbar python
+inland carpet python|murray darling python
+irian jaya carpet python
+banana ball python
+pastel ball python
+albino ball python
+piebald ball python
+spider ball python
+clown ball python
+mojave ball python
+lesser ball python
+fire ball python
+enchi ball python
+axanthic ball python
+blue eyed leucistic ball python
+super pastel ball python
+bumblebee ball python
+killer bee ball python
+pinstripe ball python
+yellow belly ball python
+cinnamon ball python
+black pastel ball python
+champagne ball python
+lavender albino ball python
+albino burmese python
+granite burmese python
+green burmese python
+labyrinth burmese python
+dwarf burmese python
+tiger reticulated python
+dwarf reticulated python
+super dwarf reticulated python
+platinum reticulated python
+albino python
+madagascar ground boa
+cooks tree boa
+rough scaled sand boa
+indian sand boa|red sand boa
+tartar sand boa
+russian sand boa
+saharan sand boa
+solomon island tree boa
+fiji boa|pacific tree boa
+new guinea tree boa
+virgin islands boa
+turks and caicos boa
+round island keel scaled boa
+giant anaconda
+beni anaconda
+spectacled cobra
+congo water cobra
+west african brown spitting cobra
+sumatran spitting cobra
+indochinese spitting cobra
+central asian cobra|oxus cobra
+banded egyptian cobra
+eastern green mamba
+papuan death adder
+barkly tableland death adder
 # ---- more spellings for answers the list already has
 python|pythons|python snake
 cobra|cobras|cobra snake|naja
@@ -284,6 +468,37 @@ Uracoan rattlesnake
 # ---- other snakes people name
 Cat-eyed snake|cat eyed snake
 Parrot snake
+Murray Darling carpet python
+Halmahera python
+Ramsay's python
+Royal python
+Sumatran blood python
+Brongersma's short tailed python
+Kyaiktiyo python
+Mexican boa
+Sonoran boa
+Nicaraguan boa
+Short tailed boa
+Suriname boa
+Annulated boa
+Baja rosy boa
+Desert rosy boa
+Coastal rosy boa
+Mexican rosy boa
+Northern rubber boa
+Calabar boa
+Greek meadow viper
+Balkan adder
+Kenya mountain viper
+Forest night adder
+Red tailed bamboo pit viper
+Kimberley death adder
+Eastern massasauga rattlesnake
+Durango rock rattlesnake
+Tamaulipan rock rattlesnake
+Oaxacan black tailed rattlesnake
+Green rock rattlesnake
+Sidewinder rattlesnake|horned rattlesnake
 
 [drop]
 # Not names of a kind of snake: a word for most of the snake family tree, and a science word for a group the

@@ -109,3 +109,155 @@ chamonix|chamonix mont blanc
 st moritz|sankt moritz
 garmisch-partenkirchen|partenkirchen
 palisades tahoe|olympic valley|lake tahoe|tahoe
+
+# ---- cities that held events of a Games (co-hosts and venue cities)
+Hong Kong|hongkong
+Qingdao|tsingtao
+Marseille|marseilles
+Teahupoo|tahiti|teahupo'o
+Whistler|whistler bc
+Zhangjiakou
+Yanqing
+Gangneung|gangneung city
+Sestriere
+Bormio
+Livigno
+Predazzo|val di fiemme
+Anterselva|antholz
+Park City|park city utah
+Nice|nice france
+# ---- Youth Olympic Games hosts
+Singapore
+Nanjing|nanking
+Buenos Aires
+Lausanne
+Dakar
+Lyon|lyon france
+Saint-Étienne|saint etienne|st etienne
+Bordeaux
+Nantes
+Lille|villeneuve d'ascq|villeneuve dascq
+Châteauroux|chateauroux
+Versailles
+Saint-Denis|saint denis|st denis
+Yokohama
+Saitama
+Chiba
+Fukushima
+Izu
+Fujisawa|enoshima
+Kashima
+São Paulo|sao paulo
+Belo Horizonte
+Brasília|brasilia
+Salvador|salvador bahia
+Manaus
+Manchester
+Cardiff
+Glasgow
+Newcastle|newcastle upon tyne
+Coventry
+Weymouth|weymouth and portland
+Shanghai
+Tianjin
+Shenyang
+Qinhuangdao
+Thessaloniki
+Patras
+Volos
+Heraklion
+Olympia|ancient olympia
+Canberra
+Adelaide
+Savannah|savannah georgia
+Birmingham|birmingham alabama
+Orlando
+Miami
+Washington|washington dc
+Zaragoza
+Valencia
+Sabadell
+Badalona
+Terrassa
+Busan|pusan
+Daegu|taegu
+Daejeon
+Gwangju
+Long Beach|long beach california
+Pasadena
+Anaheim
+Boston
+Annapolis
+Tallinn
+Saint Petersburg|leningrad|st petersburg
+Kyiv|kiev
+Minsk
+Kingston|kingston ontario
+Toronto
+Ottawa
+Sherbrooke
+Quebec City|quebec
+Bromont
+Kiel
+Augsburg
+Nuremberg|nurnberg
+Acapulco
+Guadalajara
+Puebla
+Karuizawa
+Naples|napoli
+Le Havre
+Ostend|oostende
+Torquay
+Henley-on-Thames|henley on thames|henley
+Hämeenlinna|hameenlinna
+Tampere
+Turku
+Lahti
+Kotka
+Ballarat
+Oklahoma City|okc
+Inglewood
+Carson|carson california
+Gold Coast
+Sunshine Coast
+Cairns
+Townsville
+Toowoomba
+Verona
+Tesero
+Chongli
+Jeongseon
+Krasnaya Polyana|rosa khutor
+Richmond|richmond bc
+West Vancouver
+Pinerolo
+Bardonecchia
+Sauze d'Oulx|sauze doulx
+Cesana|cesana torinese
+Pragelato
+Ogden|ogden utah
+Provo
+West Valley City
+Hakuba
+Nozawa Onsen|nozawaonsen
+Yamanouchi|shiga kogen
+Hamar
+Gjøvik|gjovik
+Courchevel
+Val d'Isère|val disere
+Méribel|meribel
+Tignes
+La Plagne
+Les Arcs
+Les Menuires
+Pralognan-la-Vanoise|pralognan
+Les Saisies
+Canmore
+Seefeld|seefeld in tirol
+Axams|axamer lizum
+Chamrousse
+Autrans
+Villard-de-Lans|villard de lans
+Alpe d'Huez|alpe dhuez
+Gangwon

@@ -44,3 +44,919 @@ Kaffeeklatsch
 Meerschaum
 Weltschmerz
 Carabiner
+
+[add]
+accordion
+alpenglow
+alpenhorn
+alpenstock
+aspirin
+auslese
+bauhaus
+beer stein
+biedermeier
+bismuth
+braunschweiger
+bundt
+bundt cake
+dirndl
+doberman|dobermann
+doppelbock
+dunkel
+eigenvalue
+eigenvector
+eigenstate
+eigenfunction
+glitz
+glitzy
+howitzer
+hock
+jaeger
+kaiser
+kaiser roll
+kirsch
+kirschwasser
+kobold
+kriegspiel|kriegsspiel
+kuchen
+langlauf
+lied
+lieder
+lumpen
+lumpenproletariat
+marzipan
+neanderthal
+panzer
+pils
+putsch
+quark
+reich
+riesling
+rinderpest
+sauerbraten
+schuss
+strafe
+streusel
+stollen
+swindle
+swindler
+zither
+zigzag
+plunder
+hex
+snorkel
+ablaut
+umlaut
+wanderjahr
+sitzfleisch
+fingerspitzengefuhl
+torschlusspanik
+ansatz
+gedankenexperiment
+bremsstrahlung
+zwitterion
+gegenschein
+aufbau
+ostpolitik
+machtpolitik
+weltpolitik
+kulturkampf
+stuka
+luftwaffe
+wehrmacht
+anschluss
+diktat
+karst
+graben
+horst
+wolfram
+wolframite
+gangue
+hornblende
+pitchblende
+blende
+zinc blende
+kieselguhr
+spiegeleisen
+mispickel
+schorl
+speiss
+kupfernickel
+hornfels
+flysch
+schlieren
+greywacke|graywacke
+wacke
+sinter
+firn
+riegel
+bergschrund
+knackwurst
+weisswurst
+liverwurst
+spaetzle
+lebkuchen
+pfeffernusse
+springerle
+torte
+linzer torte
+sachertorte
+rollmops
+rosti
+knodel
+wiener schnitzel
+jagerschnitzel
+currywurst
+gluhwein
+gewurztraminer
+spatlese
+eiswein
+sekt
+liebfraumilch
+schorle
+weissbier
+weizen
+helles
+marzen
+kolsch
+radler
+gose
+rauchbier
+maibock
+eisbock
+altbier
+berliner weisse
+kellerbier
+schwarzbier
+zwickelbier
+biergarten
+rathskeller|ratskeller
+seidel
+wienerwurst
+spritzer
+klatsch
+kindergartner
+wandervogel
+wunderkammer
+kunstkammer
+frau
+herr
+junker
+reichstag
+bundestag
+bundesrat
+bundesliga
+bundeswehr
+landtag
+gleichschaltung
+wirtschaftswunder
+ostalgie
+mittelstand
+lorelei
+krampus
+erlking
+wolpertinger
+tannenbaum
+kris kringle
+nix
+nixie
+ouch
+spieler
+patzer
+zeitnot
+zwischenzug
+kibitzer
+fresser
+smearcase
+dummkopf
+urtext
+festschrift
+leitmotiv
+singspiel
+kapellmeister
+konzertmeister
+meistersinger
+minnesinger
+heldentenor
+sprechstimme
+flugelhorn
+landler
+schottische
+weltgeist
+geist
+dasein
+lebenswelt
+bildung
+ubermensch
+verfremdungseffekt
+gemeinschaft
+gesellschaft
+verstehen
+sehnsucht
+heimat
+fernweh
+kummerspeck
+treppenwitz
+kunstlerroman
+gesamtkunstwerk
+sprachbund
+schwa
+eszett
+fraktur
+ganzfeld
+umwelt
+zeitgeber
+weimaraner
+leonberger
+affenpinscher
+doberman pinscher
+miniature pinscher
+hovawart
+munsterlander
+wolfspitz
+pudelpointer
+oktoberfest
+gabfest
+slugfest
+songfest
+aurochs
+heiligenschein
+loden
+foehn|fohn
+apfelstrudel
+kaffee
+kitschy
+alrightnik
+bialy
+borscht
+fress
+futz
+gonif|ganef|goniff
+haimish|heimish
+kugel
+kvell
+macher
+meshugana|meshuggener
+mishegas|mishegoss
+mishpocha
+nachas
+naches
+schlemiel|shlemiel
+schlimazel|shlimazel
+schlub|shlub
+zhlub
+schmo|shmo
+schnook
+schnorrer|shnorrer
+schnoz|schnozz
+schnozzle
+shamus
+shiva
+shmatte|schmatte
+shpilkes
+shtetl
+shul
+tsuris|tzuris
+yarmulke
+yutz
+zaftig
+kishke
+challah
+cholent
+babka
+hamantasch
+kasha
+gefilte fish
+knaidel
+klezmer
+bubbe|bubbie
+zayde|zaydie
+yontif
+kvetchy
+shmendrik|schmendrick
+shmegegge
+punim
+shvitz|schvitz
+gevalt
+oy gevalt
+feh
+nu
+mamaloshen
+shonda
+pareve|parve
+treyf|trayf
+fleishig
+milchig
+shabbos
+bris
+yahrzeit
+daven
+shmear
+kvetcher
+schlepper
+schlocky
+schmaltzy
+schmoozer
+noshing
+nosher
+nebbishy
+bubkes
+tchotchkes
+shmutz
+oy
+mazel
+shayna
+bissel
+klutzy
+gugelhupf|kugelhopf
+schnecken
+bienenstich
+flammkuchen
+kaiserschmarrn
+dampfnudel
+maultaschen
+leberkase
+obatzda
+mettwurst
+teewurst
+bockwurst
+bierwurst
+landjager
+thuringer
+blutwurst
+leberwurst
+kassler
+eisbein
+schweinshaxe
+rouladen
+apfelwein
+weinschorle
+federweisser
+kabinett
+trockenbeerenauslese
+beerenauslese
+spatburgunder
+muller thurgau
+silvaner|sylvaner
+dornfelder
+korn
+obstler
+himbeergeist
+kugelblitz
+waldsterben
+waldeinsamkeit
+tracht
+trachten
+kindertransport
+stolperstein
+berufsverbot
+ossi
+wessi
+gastarbeiter
+wende
+ampelmann
+zollverein
+kaiserreich
+landsknecht
+freikorps
+uhlan
+kamerad
+pickelhaube
+stahlhelm
+kriegsmarine
+liederkranz
+liedertafel
+mannerchor
+volkslied
+schlager
+volksmusik
+crumhorn|krummhorn
+rauschpfeife
+waldhorn
+weltbild
+kulturkreis
+volksgeist
+volk
+volkerwanderung
+gotterdammerung
+mitteleuropa
+zander
+wels
+steinbock
+lammergeier
+wisent
+haflinger
+trakehner
+holsteiner
+luftmensch
+shadchan
+yiddishkeit
+landsman
+shtarker
+hondel
+farblondjet
+fartootst
+kinehora|kenahora
+pupik
+mamele
+tateleh
+boychik
+nogoodnik
+noodge|nudzh
+chazerai
+mandelbrot
+teiglach|taiglach
+kichel
+gribenes
+flanken
+tzimmes|tsimmes
+farfel
+lokshen
+pastrami
+shammes|shamash
+gemutlich
+kindchenschema
+Angsty
+Flak jacket
+Loafer
+Bundt pan
+Zwiebelkuchen
+Bierock
+Apple strudel
+Black Forest cake|schwarzwalder kirschtorte
+Black Forest ham
+Berliner|berliner doughnut
+Spätzle
+Christstollen
+Dresden stollen
+Printen
+Spekulatius|speculaas
+Zimtstern|zimtsterne
+Vanillekipferl
+Baumkuchen
+Prinzregententorte
+Donauwelle
+Frankfurter Kranz
+Rote Grütze
+Kartoffelpuffer|reibekuchen
+Labskaus|lobscouse
+Nürnberger
+Königsberger Klopse
+Zigeunerschnitzel
+Germknödel
+Käsespätzle
+Eintopf
+Pilsener
+Dunkelweizen
+Weizenbock
+Kristallweizen
+Oktoberfestbier|festbier
+Dortmunder|dortmunder export
+Bockbier
+Maß|mass beer
+Prost|prosit
+Feuerzangenbowle
+Maibowle
+Apfelschorle
+Trocken
+Halbtrocken
+Grauburgunder
+Weissburgunder
+Lemberger|blaufrankisch
+Trollinger
+Scheurebe
+Kerner
+Hock wine
+Moselle
+Rieslingsekt
+Feierabend
+Christkind
+Christkindlmarkt|christkindlesmarkt
+Knecht Ruprecht
+Belsnickel
+Pelznickel
+Perchta
+Fasching
+Fastnacht
+Fasnacht
+Abitur
+Matura
+Hochschule
+Fachhochschule
+Doktorvater
+Privatdozent
+Habilitation
+Semester
+Meister
+Jugendstil
+Gründerzeit
+S-Bahn
+U-Bahn
+Volkswagen
+Panzerfaust
+Panzerschreck
+Flakpanzer
+Gestapo
+Stasi
+Kommandant
+Feldwebel
+Oberst
+Hauptmann
+Reichsmark
+Deutsche Mark|deutschmark
+Pfennig
+Groschen
+Thaler
+Gulden
+Heller
+Kreuzer
+Batzen
+Schilling
+Hanse|hanseatic
+Bund
+Bürgermeister|burgomaster
+Landgrave
+Margrave
+Burgrave
+Graf
+Jawohl
+Achtung
+Auf Wiedersehen
+Willkommen|wilkommen
+Lederhose
+Janker
+Loden coat|lodenmantel
+Tirolerhut|tyrolean hat
+Gamsbart
+Alpenrose
+Alp
+Gasthaus
+Gasthof
+Bierstube
+Weinstube
+Bierkeller
+Bierhalle
+Brauhaus
+Konditorei
+Delikatessen
+Schrebergarten
+Erlkönig
+Walpurgisnacht
+Rumpelstiltskin
+Märchen
+Liederabend
+Kunstlied
+Krautrock
+Neue Deutsche Welle
+Schuhplattler
+Wedeln
+Gelandesprung
+Klettersteig
+Graupel
+Inselberg
+Benzene|benzol
+Toluol
+Xylol
+Otto engine
+Urheimat
+Ursprache
+Zeitschrift
+Novelle
+Gestalt psychology
+Gestalt therapy
+Geistesgeschichte
+Kultur
+Heimatfilm
+Bergfilm
+Trümmerfilm
+Kammerspiel
+Werkbund
+Blaue Reiter
+Neue Sachlichkeit
+Sprechgesang
+Alphorn
+Bandoneon
+Hammerklavier
+Gummy bear|gummibär
+Hamburg steak
+Wienerli
+Vienna sausage
+Knockwurst
+Schmalz
+Thüringer bratwurst
+Nürnberger bratwurst
+Döner|doner kebab
+Jause
+Palatschinken
+Buchteln
+Rohrnudeln
+Rumtopf
+Rumkugel
+Mozartkugel
+Linzer cookie
+Kipferl
+Topfenstrudel
+Marillenknödel
+Salzburger Nockerl
+Powidl
+Kardinalschnitte
+Esterhazy torte
+Punschkrapfen
+Kreplach
+Varenikes
+Pirogen
+Kasha varnishkes
+Lukshen kugel
+Potato kugel
+Noodle kugel
+Rugelach
+Hamantaschen
+Mandel bread
+Onion board
+Pletzel
+Schmaltz herring
+Matjes
+Bismarck herring
+Gefilte
+Chopped liver
+Kishka
+Helzel
+P'tcha
+Borsht
+Schav
+Lekach
+Mandlen
+Matzo brei
+Shabbos goy
+Shtiebel
+Cheder
+Bocher
+Rebbe
+Rebbetzin
+Melamed
+Chazzan
+Mohel
+Shidduch|shiddach
+Simcha
+Tallis
+Shtreimel
+Payos|payot
+Sheitel
+Tichel
+Grogger
+Purimspiel|purim spiel
+Shalach manos|shalach mones
+Yortsayt
+Landsmanshaft
+Landsleit
+Yiddishe mama
+Bubbeleh
+Bubbe meise|bubbe mayse
+Megillah
+Whole megillah
+Ess ess
+Shpritz
+Gantse macher|ganze macher
+Alter kocker
+Shayna punim
+Shayna maidel
+Maidel|maydel
+Kinderlach
+Tateh
+Mameh
+Oy vey iz mir|vey iz mir
+Gottenyu
+Takeh
+Gornisht
+Bupkes|bubkis|bopkes
+Tsoris
+Meshuggah|meshugah
+Farshtunken
+Fartumelt
+Farblondzhet
+Ongepotchket
+Shlock
+Shlocky
+Chozzerai
+Tsatske|chachke|tchatchke
+Kibbitz|kibitzing
+Kvetching
+Schlepping
+Schmoozing
+Mavin|mayven
+Chutzpadik
+Zoftig
+Menschlich|mentsh
+Mitzvah|mitzva
+Shabbes
+Kashrut
+Glatt kosher
+Glatt
+Milchik
+Fleishik
+Hechsher
+Shochet
+Mashgiach
+Klezmer band
+Badchen
+Freylekhs
+Shtik|shtiklach
+Geld
+Groyser
+Yiddish
+Yinglish
+Yeshiva bocher
+Joe Schmo
+Shnook
+Shlump|schlump
+Schlumpy|shlumpy
+Hock a chainik|hok a chainik
+Chainik|tchainik
+Shpilkis|spilkes
+Keppie|keppe
+Tushie
+Bulbes
+Kneidlach|kneidel
+Mandelbroit|kamishbroit
+Bircher muesli
+Schwarzbrot
+Laugenbrezel
+Kristallnacht
+Stalag
+Oflag
+Volkssturm
+Wanderbuch
+Kurhaus
+Kursaal
+Zimmer
+Ausländer
+Wanderbursche
+Dopplereffekt|doppler effect
+Doppler
+Mach number
+Bunsen burner
+Erlenmeyer flask
+Petri dish
+Geiger counter
+Röntgen ray|roentgen
+Mauser
+Luger
+Wunderwaffe
+Feldgrau
+Jäger
+Klöße|kloesse
+Knöpfle
+Zwiebelrostbraten
+Tafelspitz
+Backhendl
+Brettljause
+Heuriger
+Schwärmerei
+Besserwisser
+Bildungsbürger
+Funktionslust
+Schwerpunkt
+Leitkultur
+Wissenschaft
+Geisteswissenschaft
+Naturphilosophie
+Lebensphilosophie
+Ding an sich
+Aufhebung
+Verfremdung
+Mitsein
+Zuhandenheit
+Gelassenheit
+Erlebnis
+Einfühlung
+Rechtsstaat
+Ordoliberalism
+Vergangenheitsbewältigung
+Wiedergutmachung
+Vaterland|fatherland
+Sitzkrieg
+Kesselschlacht
+Auftragstaktik
+Stosstruppen|stormtroopers
+Abwehr
+Deutsch Drahthaar
+Deutsch Kurzhaar
+Kleiner Münsterländer
+Großer Münsterländer
+Entlebucher|entlebucher sennenhund
+Appenzeller Sennenhund
+Sennenhund
+Berner Sennenhund
+Dachsbracke
+Hanoverian hound|hannoverscher schweisshund
+Bavarian mountain hound|bayerischer gebirgsschweisshund
+Jagdterrier
+Wachtelhund
+Kromfohrländer
+Eurasier
+Riesenschnauzer|giant schnauzer
+Zwergschnauzer
+Zwergpinscher
+Zwergspitz
+Kleinspitz
+Großspitz
+Schäferhund|deutscher schäferhund
+Lipizzaner|lipizzan
+Noriker
+Braunvieh
+Fleckvieh
+Gelbvieh
+Pinzgauer
+Bielefelder
+Vorwerk
+Kraienköppe
+Steinkern
+Lagerstätte|lagerstatten
+Plattenkalk
+Zechstein
+Keuper
+Muschelkalk
+Buntsandstein|bunter
+Rotliegend
+Ketone
+Ozone
+Ester
+Enzyme
+Gene
+Genome
+Chromosome
+Ecology
+Ontogeny
+Phylogeny
+Psychoanalysis
+Paraffin
+Morphine
+Gauss
+Weber
+Siemens
+Möbius strip|mobius strip
+Klein bottle
+Zitterbewegung
+Fife
+Landau
+Kegler
+Skat
+Pinochle
+Sitzmark
+Schatzkammer
+Konzertstück
+Gemshorn
+Schalmei
+Bum
+Bummer
+Hoodlum
+Phooey
+Holishkes
+Prakes
+Ingberlach
+Fonfer
+Trombenik
+Paskudnyak
+Kochleffel
+Kuchalein
+Tummler
+Borscht Belt
+Draykop
+Oysgemutshet
+Einstellung
+Aha-Erlebnis
+Prägnanz
+Geworfenheit
+Methodenstreit
+Westpolitik
+Sonderweg
+Historikerstreit
+Stunde Null
+Energiewende
+Ordnung
+Spritz cookie|spritzgebäck
+Schaumtorte
+Hasenpfeffer
+Himmel und Erde
+Leberknödel
+Speck
+Gelbwurst
+Jagdwurst
+Saumagen
+Schupfnudeln
+Handkäse
+Butterkäse
+Bergkäse
+Urbock
+Hefe
+Stange
+Ebbelwoi
+Fallschirmjäger
+Gebirgsjäger
+Panzergrenadier
+Nebelwerfer
+Kampfgruppe
+Fliegerabwehrkanone
+Stielhandgranate
+Gegenpressing
+Raumdeuter

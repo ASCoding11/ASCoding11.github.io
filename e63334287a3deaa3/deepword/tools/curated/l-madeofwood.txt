@@ -227,11 +227,500 @@ nutcracker
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+sawhorse|sawhorses
+napkin|napkins
+bobbin|bobbins
+wooden spoon set
+wooden blocks set
+wooden stool
+wooden bench
+wooden spoon rest
+spoon rest
+salt pig
+nut bowl
+mixing paddle
+butter knife
+spoon rack
+pan handle
+saucepan handle
+kettle handle
+teapot stand
+cake stand
+sushi board
+sushi tub|hangiri
+bento box
+masu
+sake cup
+quaich
+drinking cup
+toast rack
+egg rack
+pasta drying rack
+gnocchi board
+tortilla press
+lemon reamer
+citrus reamer
+cocktail muddler
+potato masher
+spoon carving
+love spoon
+welsh love spoon
+treen
+bowl turning
+salad spoon
+coffee scoop
+tea scoop
+chashaku
+whisk stand
+honey pot
+spice grinder
+nutmeg grater box
+cheese plane handle
+cheese dome base
+ottoman frame
+settee
+settle
+church bench
+chaise longue frame
+sofa frame
+bench seat
+window seat
+pew end
+dining set
+lowboy
+highboy
+commode
+washstand
+linen press
+dresser drawer
+filing cabinet
+plan chest
+corner cupboard
+curio cabinet
+gun cabinet
+medicine cabinet
+bathroom cabinet
+vanity unit
+cheval mirror
+room divider
+folding screen
+shoji screen
+umbrella stand
+plant stand
+pedestal
+plinth
+shoe bench
+hall table
+hall stand
+bench press frame
+kitchen island
+countertop
+chopping block
+draining board
+dish rack
+cutlery tray
+bread box
+tea caddy
+spice box
+recipe box
+memory box
+humidor
+cigar humidor
+desk organiser|desk organizer
+letter rack
+book stand
+cookbook stand
+tablet stand
+phone stand
+monitor stand
+laptop stand
+keyboard tray
+in tray
+noticeboard frame
+abacus frame
+slate frame
+school ruler
+protractor
+pencil sharpener
+toy kitchen
+play kitchen
+toy garage
+toy farm
+noahs ark toy
+stacking toy
+push along toy
+scooter
+peg puzzle
+lincoln logs
+tinker toys
+kapla
+marble run
+bean bag toss board
+shuffleboard
+shuffleboard table
+dartboard cabinet
+bowling lane
+basketball court floor
+boxing ring floor
+# (merged into sauna)
+bath
+wooden bath
+hot tub barrel
+ofuro
+bath mat
+duckboard|duckboards
+# (merged into duckboard)
+boardwalk path
+walkway
+stepping stones
+tree house ladder
+log bridge
+wood stack
+firewood rack
+log basket
+log cabin house
+a frame house
+stilt house
+longhouse
+roundhouse
+yurt frame
+tipi poles|teepee poles
+wigwam
+gallows pole
+totem post
+fence rail
+split rail fence
+wattle fence
+gate post
+five bar gate
+cattle grid frame
+barn beam
+hayloft
+feed trough
+horse stall
+horse jump
+show jumping pole
+saddle rack
+pigsty
+dovecote
+duck house
+nest box
+squirrel feeder
+bird bath stand
+sundial base
+garden obelisk
+garden arch
+rose arch
+hammock stand
+tree swing
+rope swing seat
+treehouse platform
+zip line platform
+log ride
+buggy
+hay wagon
+rickshaw
+barrow
+pushcart
+dolly
+sled dog sled
+dog sled
+sleigh
+dragon boat
+junk
+dhow
+sampan
+felucca
+clipper
+brig
+frigate
+trireme
+houseboat
+narrowboat
+barge
+lifeboat
+skiff
+dory
+coracle
+rum barrel
+beer barrel
+sake barrel
+vat
+wine vat
+fermentation vat
+cooperage
+stave
+barrel stave
+wine press
+cider press
+olive press
+mill
+treadmill wheel
+loom frame
+spinning wheel frame
+niddy noddy
+inkle loom
+tapestry frame
+quilting frame
+sewing box
+sewing basket
+button box
+thimble holder
+sock darner
+airer
+mangle
+ironing board
+trouser press
+shoe polish box
+boot scraper
+door mat frame
+letterbox flap
+door handle
+doorknob
+drawer knob
+drawer pull
+cabinet knob
+curtain rod
+curtain pole
+curtain rings
+blind slats
+venetian blinds
+picture rail
+cornice
+coving
+tongue and groove
+beadboard
+ceiling beams
+loft hatch
+loft ladder
+attic stairs
+spiral staircase
+step|steps
+riser
+tread
+stair rod
+cellar door
+shed door
+stable door
+dutch door
+french doors
+sliding door
+saloon doors
+trapdoor
+hatch
+louvres|louvers
+window box planter
+sash window
+casement window
+bay window seat
+conservatory frame
+greenhouse frame
+cold frame
+potting bench
+garden trug
+trug
+seed tray
+plant pot
+bonsai stand
+tool rack
+pegboard
+peg rail
+shaker peg
+key rack
+key holder
+spice shelf
+wall shelf
+ledge
+fire surround
+fireplace mantel
+bellows
+log holder
+wood fire
+torch
+fire stick
+fire drill
+bow drill
+spindle and hearth board
+tinder
+punk wood
+log seat
+log stool
+slab table
+live edge table
+river table
+burl bowl
+turned bowl
+lathe turning
+spindle leg
+table leg
+chair leg
+chair back
+chair seat
+armrest
+cabriole leg
+hope chest lid
+drawer front
+cabinet door
+plinth block
+corbel
+bracket
+shelf bracket
+card table
+drop leaf table
+console table
+windsor chair
+roll top desk
+secretary desk
+kitchen cabinet|kitchen cabinets
+chest of drawers
+drawers
+blanket chest
+cigar box
+tea chest
+wine box
+whiskey barrel|whisky barrel
+washtub
+bed frame
+futon frame
+cabin door
+post and rail fence
+decking
+log cabin
+treehouse
+timber frame house
+shanty
+window frame
+beam
+stud|studs
+lintel
+truss|trusses
+clapboard
+planks
+logs
+bark mulch
+# (merged into napkin)
+paper plate
+paper cup
+colored pencil|colouring pencil|colored pencils|colouring pencils
+picture frame
+match
+cotton bud stick
+coat hanger
+wooden spoon
+butter paddle
+salt box
+mug tree
+porridge stirrer
+dough bowl
+cooking utensils
+utensil holder
+napkin ring
+handle
+axe handle|axe haft
+pitchfork handle
+pogo stick
+wheelbarrow
+saddle tree
+building blocks
+chess pieces
+dice tower
+yacht
+ship
+deck of a ship
+power pole
+signpost
+post
+piling|pilings
+mine prop|mine props
+workhorse
+vice jaws
+clamp
+peg
+mortise
+tenon
+shingle|shingles
+baseball bat
+cricket bat
+bowling alley lane
+gymnastic bars
+vaulting box
+pan flute
+shamisen
+conductors baton
+grandfather clock
+cuckoo clock
+clock case
+radio cabinet
+speaker cabinet
+hi fi cabinet
+jukebox cabinet
+pencil case
+ruler stick
+globe stand
+rosary beads
+church door
+confessional
+gallows
+guillotine frame
+clogs
+shoe horn
+back scratcher
+blackboard frame
+abacus beads
+bead necklace
+button|buttons
+pipe
+smoking pipe
+tobacco pipe
+briar pipe
+cigar box guitar
+paintbrush handle
+paint stirrer
+frame loom
+# (merged into bobbin)
+spindle whorl
+yarn swift
+weaving shuttle
+tool chest
+# (merged into sawhorse)
+workbench top
+spokeshave handle
+file handle
+awl handle
+set square
+mitre box|miter box
+template
+jig
+pattern
+mould|mold
+butter mould
+cookie mould
+woodblock print
+stamp
+seal
+chop
+signet
+gavel block
+beer mat
+coat of arms plaque
+trophy base
+award plaque
+shield plaque
+street sign
+road sign
+fence board
+wood store
+obelisk
+tomato stake
+plant label
+dibber
+garden fork handle
 # ---- more spellings for answers the list already has
 table|tables|dining table|coffee table|kitchen table|wooden table|side table|bedside table|nightstand|end table
 chair|chairs|wooden chair|rocking chair|dining chair|armchair|high chair|highchair|deckchair|deck chair
 door|doors|front door|wooden door|door frame|doorframe|garage door|barn door
-pencil|pencils|coloured pencils|colored pencils|pencil crayon|colouring pencils
+pencil|pencils|coloured pencils|pencil crayon
 tree|trees|oak tree|pine tree|christmas tree|sapling
 floor|flooring|wooden floor|floors|hardwood floor|parquet|laminate|laminate flooring|parquet floor|floor boards
 fence|fences|wooden fence|fence post|fence posts|picket fence|fencing|fence panel|fence panels|garden fence
@@ -252,7 +741,7 @@ paper|sheet of paper|writing paper|newspaper|paper bag|envelope
 toy|toys|wooden toy|wooden toys|toy car|wooden car|toy train|toy boat|pull along toy|wooden animals|toy soldier|toy soldiers|shape sorter|stacking rings
 ladder|ladders|step ladder|stepladder|wooden ladder|rope ladder rungs
 bookcase|bookcases|book case
-cabinet|cabinets|kitchen cabinets|display cabinet|china cabinet
+cabinet|cabinets|display cabinet|china cabinet
 wardrobe|wardrobes|closet|armoire|the wardrobe|narnia wardrobe
 drawer|tallboy
 cabin|cabins|wooden cabin|lodge|chalet|log house
@@ -272,8 +761,8 @@ stool|stools|bar stool|footstool|milking stool|step stool
 bridge|bridges|wooden bridge|footbridge|rope bridge|covered bridge|drawbridge|trestle bridge
 gate|gates|garden gate|wooden gate|farm gate
 deck|decks|patio deck|veranda|porch|balcony
-stairs|steps|wooden stairs|stair|wooden steps|stair treads
-roof|roof truss|trusses|wooden roof
+stairs|wooden stairs|stair|wooden steps|stair treads
+roof|roof truss|wooden roof
 frame|frames|photo frame|wooden frame|mirror frame
 box|boxes|wooden box|jewellery box|jewelry box|music box|matchbox|keepsake box|trinket box|tool box
 toothpick|toothpicks|tooth pick|cocktail stick|cocktail sticks
@@ -327,7 +816,7 @@ xylophone|xylophones|wooden xylophone|balafon
 shield|wooden shield|shields|viking shield|round shield|buckler
 yo yo|yoyo|yo yos|wooden yo yo
 banister|bannister|banisters|handrail|hand rail|railing|railings|balustrade|spindles|newel post
-beams|wooden beams|joists|joist|oak beams|roof beams|timber beams|studs|timber frame
+beams|wooden beams|joists|joist|oak beams|roof beams|timber beams|timber frame
 crate|crates|wooden crate|apple crate|fruit crate|packing crate
 chest|wooden chest|toy chest|toy box|treasure chest|blanket box|ottoman|hope chest
 barrel|barrels|cask|casks|keg|wine barrel|oak barrel
@@ -395,7 +884,7 @@ Skirting board|baseboard|skirting|architrave|dado rail|moulding|molding|trim
 Panelling|paneling|wood panelling|wainscoting|cladding|weatherboard|shiplap|siding|wall panels
 Windowsill|window sill|window ledge
 Shutters|shutter|window shutters|wooden blinds|blinds
-Shingles|roof shingles|wood shingles|shakes|cedar shingles
+roof shingles|wood shingles|shakes|cedar shingles
 Veneer|wood veneer
 Dowel|dowels|dowel rod|wooden pin
 Wedge|doorstop|door stop|door wedge|wooden wedge|shim
@@ -436,7 +925,7 @@ Bread bin|breadbin|bread crock
 Coffee stirrer|stirrer|wooden stirrer|stir stick|tea stirrer
 Wooden cutlery|wooden fork|wooden knife|chip fork|wooden spork|ice cream spoon|disposable wooden cutlery
 Bucket|wooden bucket|pail|tub|wooden tub
-Sauna|hot tub|wooden hot tub|sauna bench
+Sauna|hot tub|wooden hot tub|sauna bench|saunas
 Butter churn|churn
 Nutcracker|nutcrackers|nutcracker doll|christmas nutcracker
 Pizza peel|pizza paddle|bread peel|peel|pizza board
@@ -453,7 +942,7 @@ Cotton reel|spool|thread spool|bobbin|wooden reel|wooden spool
 Darning mushroom|darning egg
 Washboard|wash board
 Shoe tree|shoe trees|shoe last|cobblers last|shoe stretcher|boot jack
-Buttons|toggle|toggles|wooden buttons|wooden button|duffle coat toggles
+toggle|toggles|wooden buttons|wooden button|duffle coat toggles
 Necklace|wooden necklace|pendant|wooden jewellery|wooden jewelry|wooden ring|wooden earrings
 Wooden watch|wooden sunglasses|wooden glasses|wood watch
 Wooden leg|peg leg|pegleg
@@ -463,7 +952,7 @@ Stocks|pillory|the stocks
 Yoke|ox yoke|milkmaids yoke
 Plough|plow|wooden plough|ard
 Tally stick|tally sticks|tally
-Pit props|pit prop|mine props|mine timbers
+Pit props|pit prop|mine timbers
 Palette|artists palette|paint palette|wooden palette
 Artists mannequin|wooden mannequin|drawing mannequin|lay figure|art mannequin|posable figure|mannequin
 Canvas frame|stretcher bars|canvas stretcher|drawing board
@@ -475,7 +964,7 @@ Noahs ark|ark|the ark
 Rudder|tiller|keel|hull|ships hull
 Figurehead|ships figurehead
 Gangplank|gangway
-Groyne|groynes|breakwater|pilings|piles|wharf|mooring post
+Groyne|groynes|breakwater|piles|wharf|mooring post
 Lobster pot|lobster trap|crab pot|creel
 Fishing rod|fishing pole|rod|cane rod
 # ---- wheels, wings and rides
@@ -556,6 +1045,277 @@ Bird table|bird feeder|bird feeders|feeding table|perch|bird perch
 Bug hotel|insect hotel|bee hotel|bat box|hedgehog house
 Beehive|bee hive|hive|beehives
 Manger|trough|feeding trough|hay rack
+pastry board
+wooden ladle
+porridge spurtle
+risotto spoon
+pasta fork
+spaghetti server
+rice paddle
+shamoji
+wooden steamer
+klompen
+pattens
+chopping block table
+dough scraper
+bench scraper handle
+pie crust roller
+springerle mold
+mooncake mould
+maamoul mould
+tamper
+coffee tamper handle
+pepper grinder
+salt cellar
+spice drawer
+wine crate
+orange crate
+shipping crate
+tea box
+footrest
+director's chair|directors chair
+kitchen chair
+sleigh bed
+footboard
+slatted bed base
+bassinet
+moses basket stand
+changing table
+chiffonier
+hutch dresser
+escritoire
+newspaper rack
+nest of tables
+farmhouse table
+refectory table
+gateleg table
+pembroke table
+butler's tray|butlers tray
+tv tray
+lap tray
+bed tray
+towel rail
+towel rack
+toilet seat
+bath caddy
+bath tray
+bath brush
+back brush
+shaving brush handle
+hair comb
+wide tooth comb
+beard comb
+paddle brush
+hair stick
+chopstick hairpin
+wooden beads necklace
+mala beads
+toggle button
+wooden phone case
+wooden bow tie
+wooden toothpick holder
+toothpick holder
+coffee stirrer stick
+wooden skewer
+satay stick
+corn dog stick
+candy apple stick
+chopstick rest
+chopstick holder
+paper towel holder
+kitchen roll holder
+toilet roll holder
+axe helve
+paint roller handle
+mallet head
+abc blocks
+toy truck
+wooden boat toy
+pull along duck
+rocking toy
+spinning top toy
+ball in a cup
+diabolo sticks
+devil sticks
+juggling clubs
+skipping rope handles
+jump rope handles
+tongue drum
+slit drum
+log drum
+taiko
+xylophone mallets
+woodblock instrument
+claves sticks
+shaker egg
+washboard instrument
+spoons instrument
+bones instrument
+hurdy gurdy
+clavichord
+spinet
+virginal
+recorder flute
+bansuri
+shakuhachi
+duduk
+zurna
+shawm
+crumhorn
+cor anglais
+english horn
+cornett
+sarod
+veena
+guzheng
+erhu
+pipa
+biwa
+ngoni
+charango
+cuatro
+tiple
+ukelele
+baritone ukulele
+mandola
+kantele
+gusli
+nyckelharpa
+viola da gamba
+baroque violin
+police baton
+shinai
+kendo sword
+atlatl
+bike shed
+bathing hut
+boathouse
+boat shed
+privy
+cat tree
+cat scratching post
+scratching post
+owl box
+beehive frame
+wormery
+raised garden bed
+lumber pile
+balcony railing
+baluster
+wedge doorstop
+longcase clock
+hourglass frame
+weather house
+ship in a bottle
+duck decoy
+decoy
+gondola boat
+galley
+ketch
+sloop
+cutter
+whaleboat
+canal boat
+flatboat
+keelboat
+pirogue
+outrigger canoe
+bark canoe
+helm
+rowlock
+crow's nest|crows nest
+mast and spar
+planking
+balsa model
+kite frame
+kite spars
+wooden kite
+model aircraft
+sopwith camel
+tiger moth
+horse and cart
+spoked wheel
+sled
+sledge runner
+luge
+bobsled
+skeleton sled
+ski poles
+snow sled
+soapbox racer
+penny board
+cruiser board
+scooter deck
+balance board
+wobble board
+treehouse fort
+seesaw plank
+log flume
+boardwalk pier
+pier pilings
+jetty posts
+lock gates
+canal lock gate
+cart shed
+granary
+grain silo
+corn crib
+manger feeder
+water trough
+pig trough
+horse collar
+plough handle
+harrow
+hay rake
+scythe handle
+sickle handle
+flail
+threshing board
+butter dish
+cheese press
+apple press
+barrel tap
+spigot
+tap handle
+bung
+firkin
+hogshead
+tun
+milk pail
+laundry tub
+clothesline prop
+clothes prop
+trouser hanger
+boot tree
+checkers board
+go board
+shogi board
+mahjong table
+puzzle box
+rainbow stacker
+pikler triangle
+learning tower
+wooden teether
+kokeshi doll
+pinewood derby car
+dolls furniture
+bow saw handle
+shinty stick
+archery target stand
+dartboard surround
+beach bat
+pickleball paddle
+arcade cabinet
+bowling alley
+altar rail
+reredos
+rood screen
+font cover
+lychgate
+belfry
+log church
+landing stage
+slipway
 
 [drop]
 

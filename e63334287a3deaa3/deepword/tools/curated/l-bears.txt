@@ -59,15 +59,50 @@ louisiana black bear
 [deep]
 
 [add]
+black bear|baribal|north american black bear
+cave bear|european cave bear
+atlas bear|crowthers bear
+tibetan blue bear|horse bear
+Asiatic black bear|asian black bear|asiatic bear
+Indochinese black bear
+Mexican black bear|east mexican black bear
+Olympic black bear
+Haida Gwaii black bear|queen charlotte black bear|queen charlotte islands black bear
+Vancouver Island black bear
+Kenai black bear
+California black bear
+New Mexico black bear
+Eastern black bear
+Dall Island brown bear
+Sitka brown bear
+Kenai brown bear
+Barren-ground grizzly|tundra grizzly|barren ground grizzly
+Scandinavian brown bear
+Carpathian brown bear
+Pyrenean brown bear
+Caucasian brown bear
+Dinaric brown bear
+Tian Shan brown bear|tien shan brown bear|tien shan bear
+Ungava brown bear
+Bergman's bear|bergmans bear
+Arctotherium|south american short faced bear
+Arctodus
+Deninger's bear|deningers bear
+Auvergne bear|ursus minimus
+Agriotherium
+Indarctos
+Ursavus|dawn bear
+Plionarctos
+Kretzoiarctos
 # Other names people type, and the short forms where the bare name is unmistakable.
-polar bear|polar|nanook
+polar bear|polar|nanook|sea bear
 grizzly bear|grizz|silvertip|silvertip bear
 spirit bear|kermode|ghost bear
 grolar bear|nanulak
-sloth bear|labiated bear|lip bear
-spectacled bear|andean spectacled bear
-moon bear|white chested bear|tibetan black bear
-sun bear|bornean sun bear
+sloth bear|labiated bear|lip bear|indian sloth bear
+spectacled bear|andean spectacled bear|jukumari
+moon bear|white chested bear|tibetan black bear|collared bear
+sun bear|bornean sun bear|dog bear
 peninsula brown bear|alaskan brown bear|alaska brown bear|coastal brown bear
 himalayan brown bear|himalayan bear|himalayan red bear|isabelline bear
 syrian brown bear|syrian bear
@@ -76,16 +111,43 @@ california grizzly|golden bear
 eurasian brown bear|european bear|russian bear
 east siberian brown bear|siberian brown bear|siberian bear
 kamchatka brown bear|kamchatka bear
-ussuri brown bear|ussuri bear|hokkaido bear|hokkaido brown bear
+ussuri brown bear|ussuri bear|hokkaido bear|hokkaido brown bear|yezo brown bear|black grizzly|amur brown bear|manchurian brown bear
 marsican brown bear|marsican bear
 Formosan black bear|taiwanese black bear|taiwan black bear
-Balochistan black bear|baluchistan black bear
+Balochistan black bear|baluchistan black bear|pakistan black bear
 Qinling panda|brown panda
 # The data had this as its own answer; it is the hand-written Mexican grizzly (see [drop]).
-mexican grizzly|mexican grizzly bear
+mexican grizzly|mexican grizzly bear|nelsons bear
 # Extinct bears the list was missing.
 Florida cave bear
 Etruscan bear
+Dall Island black bear
+West Mexican black bear
+Lesser short-faced bear|arctodus pristinus
+Small cave bear|ursus rossicus
+Gamssulzen cave bear|ursus ingressus
+Kudaro cave bear|ursus kudarensis
+Ursus abstrusus
+Tyrant polar bear|ursus maritimus tyrannus
+Gran Dolina bear|ursus dolinensis
+Pygmy giant panda|ailuropoda microta|dwarf giant panda
+Ailuropoda baconi|bacon's panda
+Ailurarctos
+Agriarctos
+Huracan
+Protarctos
+Protursus
+Ballusia
+Aurorarctos
+Parictis
+Miomaci
+Toklat grizzly
+Alpine brown bear
+Balkan brown bear
+Pamir brown bear
+Tremarctos
+Helarctos
+Melursus
 
 [drop]
 Mexican grizzly bear

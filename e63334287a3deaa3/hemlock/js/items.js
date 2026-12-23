@@ -1,5 +1,5 @@
 /*
- * Hemlock: things you can pick up. Their stats, their shapes (modelled in code), the loot placed on the map, and a small
+ * Hunger Trials: things you can pick up. Their stats, their shapes (modelled in code), the loot placed on the map, and a small
  * rigid-body simulation so nothing floats: a dropped or thrown item falls, bounces, tumbles and comes to rest on the
  * ground, and walking into a loose item knocks it along.
  *
@@ -49,60 +49,148 @@
   const P = (g, c) => G.paint(g, c);
   // a flat case or a fitting round one, from y0 to y1 up y (r0 and r1 across its corners at each end), pressed to s across x
   const kase = (y0, y1, r0, r1, s, c) => P(G.place(G.place(G.cyl(r1, r0, y1 - y0, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, (y0 + y1) / 2, 0, 0, 0, 0, s, 1, 1), c);
+  // Every shape is made twice: as it is close by, and plainer (rough on) for one lying further off than Items.nearDist,
+  // where its turns of cord and its seeds could not be told apart anyway.
+  let rough = false;
+  const ball = (rad, d) => G.ball(rad, rough ? Math.max(0, (d == null ? 1 : d) - (d > 2 ? 2 : 1)) : d);
+  // how much each part shines (Items.build's material): metal a lot, fruit and polished wood a little, cloth not at all
+  const shiny = (k, g) => { g.userData.gloss = k; return g; };
+  // a tube through points [x, y, z] with a radius at each
+  const tube = (pts, rad, n, c) => {
+    // (closed at both ends)
+    const v = pts.map(p => new THREE.Vector3(p[0], p[1], p[2])), m = v.length - 1, a = v[0].clone().lerp(v[1], -1e-3), b = v[m].clone().lerp(v[m - 1], -1e-3);
+    return P(G.tube([a, ...v, b], [1e-4, ...rad, 1e-4], rough ? Math.min(n, 4) : n), c);
+  };
+  // A blade up +Y with a ridge along each side and an edge front and back. Rows: [y, how far the edge is out in +z, and
+  // in -z, half the thickness at the ridge]. The faces are flat and the bevel by the edge is bright where it is ground.
+  function blade(rows, face, edge, bevel) {
+    const v = [], c = [], q = new THREE.Color(), k = bevel == null ? 0.62 : bevel;
+    const put = (p, t) => { v.push(p[0], p[1], p[2]); q.copy(face).lerp(edge, t); c.push(q.r, q.g, q.b); };
+    const quad = (a, b, d, e, t) => { put(a, t); put(b, t); put(d, t); put(a, t); put(d, t); put(e, t); };
+    for (let i = 0; i < rows.length - 1; i++) {
+      const [y0, a0, b0, t0] = rows[i], [y1, a1, b1, t1] = rows[i + 1];
+      for (const sx of [1, -1]) for (const sz of [1, -1]) {
+        const w0 = sz > 0 ? a0 : b0, w1 = sz > 0 ? a1 : b1;
+        const r0 = [sx * t0, y0, 0], r1 = [sx * t1, y1, 0], m0 = [sx * t0 * 0.62, y0, sz * w0 * k], m1 = [sx * t1 * 0.62, y1, sz * w1 * k], e0 = [0, y0, sz * w0], e1 = [0, y1, sz * w1];
+        const f = sx * sz > 0;
+        if (f) { quad(r0, r1, m1, m0, 0); quad(m0, m1, e1, e0, 1); } else { quad(r0, m0, m1, r1, 0); quad(m0, e0, e1, m1, 1); }
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+    g.computeVertexNormals();
+    return shiny(1, g);
+  }
+  // a grip bound with cord or a leather strip: turns of it, one beside another, from y0 to y1
+  function wrap(y0, y1, r, turns, c, n) {
+    if (rough) return P(G.place(G.cyl(r, r, y1 - y0, 5, true), 0, (y0 + y1) / 2, 0), c);
+    const pts = [], rad = [];
+    for (let i = 0; i <= turns * 2; i++) { pts.push([0, y0 + (y1 - y0) * i / (turns * 2), 0]); rad.push(r * (i % 2 ? 1.1 : 0.93)); }
+    return tube(pts, rad, n || 8, (x, y, z, nx, ny, nz, o) => { o.copy(c).multiplyScalar(Math.hypot(x, z) > r ? 1.12 : 0.62); });
+  }
+  // wood, its grain running along y
+  const grain = c => (x, y, z, nx, ny, nz, o) => { o.copy(c).multiplyScalar(0.8 + 0.4 * HK.vnoise(Math.atan2(z, x) * 1.6 + 7, y * 9, 5)); };
+  // a leaf: along +x from (x, y, z), turned by yaw, drooping
+  function leafG(x, y, z, yaw, len, wd, c) {
+    const g = new THREE.PlaneGeometry(1, 1, rough ? 2 : 4, rough ? 1 : 2), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const t = p.getX(i) + 0.5, w = p.getY(i) * 2, h = Math.sin(Math.PI * Math.pow(t, 0.8)) * wd; p.setXYZ(i, t * len, -0.35 * len * t * t + Math.abs(w) * h * 0.35 + 0.1 * len * t, w * h); }
+    g.computeVertexNormals();
+    const b = g.clone(), ix = b.index.array; for (let i = 0; i < ix.length; i += 3) { const k = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = k; }
+    const nb = b.attributes.normal; for (let i = 0; i < nb.count; i++) nb.setXYZ(i, -nb.getX(i), -nb.getY(i), -nb.getZ(i));
+    const f = (px, py, pz, nx, ny, nz, o) => o.copy(c).multiplyScalar(Math.abs(pz) < wd * 0.1 ? 1.25 : 0.95);
+    return [P(G.place(g, x, y, z, 0, yaw, 0), c), P(G.place(b, x, y, z, 0, yaw, 0), c)].map(q => shiny(0.12, q));
+  }
+  // a shape turned on its axis: rows [radius, y]
+  const turned = (rows, n, c) => P(new THREE.LatheGeometry(rows.map(r => new THREE.Vector2(Math.max(r[0], 1e-4), r[1])), rough ? Math.min(n, 7) : n), c);
   function arrowParts(dx, dz, rot) {
-    const p = [];
-    p.push(P(G.place(G.cyl(0.007, 0.007, 0.72, 5), dx, 0, dz), wood));
-    p.push(P(G.place(new THREE.ConeGeometry(0.018, 0.07, 4), dx, 0.395, dz), steelD));
-    for (let i = 0; i < 3; i++) p.push(P(G.place(G.box(0.002, 0.1, 0.028), dx + Math.cos(i * 2.094 + rot) * 0.014, -0.29, dz + Math.sin(i * 2.094 + rot) * 0.014, 0, -(i * 2.094 + rot), 0), white));
+    const p = [], a0 = [];
+    p.push(P(G.place(G.cyl(0.0055, 0.0065, 0.72, 6), dx, 0, dz), wood));
+    p.push(G.place(blade([[0.345, 0.004, 0.004, 0.005], [0.352, 0.021, 0.021, 0.005], [0.38, 0.012, 0.012, 0.004], [0.43, 0.0005, 0.0005, 0.0005]], steelD, steel), dx, 0, dz, 0, rot, 0));
+    p.push(P(G.place(G.cyl(0.0085, 0.0085, 0.02, 6), dx, 0.337, dz), cloth), P(G.place(G.cyl(0.0085, 0.007, 0.018, 6), dx, -0.352, dz), leather));
+    // three feathers, each cut long and low toward the front
+    for (let i = 0; i < 3; i++) {
+      const a = i * 2.094 + rot, s = Math.sin(a), c = Math.cos(a), g = new THREE.BufferGeometry(), v = [], F = [[-0.335, 0.005], [-0.34, 0.03], [-0.315, 0.034], [-0.245, 0.018], [-0.225, 0.005]];
+      const at = q => [dx + c * q[1], q[0], dz + s * q[1]];
+      for (let k = 1; k < F.length - 1; k++) { const A = at(F[0]), B = at(F[k]), C = at(F[k + 1]); v.push(...A, ...B, ...C, ...A, ...C, ...B); }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals();
+      p.push(P(g, i ? white : col(0xb5543c)));
+    }
     return p;
   }
   function berryGeo(c1, c2, leafC) {
-    const p = [], pos = [[0, 0.03, 0], [0.035, 0.035, 0.01], [-0.03, 0.04, 0.02], [0.01, 0.045, -0.035], [0, 0.075, 0], [-0.02, 0.07, -0.02]];
-    pos.forEach((q, i) => p.push(P(G.place(G.ball(0.03, 1), q[0], q[1], q[2]), i % 2 ? c2 : c1)));
-    p.push(P(G.place(G.ball(1, 0), 0.03, 0.1, 0.02, 0.3, 0.4, 0.2, 0.05, 0.008, 0.028), leafC));
-    p.push(P(G.place(G.ball(1, 0), -0.03, 0.1, -0.01, -0.2, 2.2, 0.1, 0.05, 0.008, 0.028), leafC));
-    return p;
+    const p = [], pos = [[0, 0.03, 0], [0.037, 0.034, 0.012], [-0.032, 0.036, 0.022], [0.012, 0.038, -0.036], [0.002, 0.075, 0.002], [-0.028, 0.066, -0.022], [0.03, 0.068, -0.012], [0.004, 0.064, 0.034]];
+    // (each lighter where the light comes through its top, with the dark dimple of the flower's end)
+    pos.forEach((q, i) => p.push(shiny(0.7, P(G.place(ball(0.026 + 0.003 * (i % 3), 2), q[0], q[1], q[2]), (x, y, z, nx, ny, nz, o) => { o.copy(c1).lerp(c2, clamp(0.5 - ny * 0.6 + (i % 2) * 0.2, 0, 1)); }))));
+    if (!rough) pos.slice(0, 4).forEach(q => p.push(P(G.place(ball(0.005, 0), q[0] * 1.6, q[1], q[2] * 1.6), woodD)));
+    p.push(tube([[0, 0.09, 0], [0.004, 0.118, 0.003], [-0.004, 0.14, 0.01]], [0.004, 0.0035, 0.003], 5, woodD));
+    return p.concat(leafG(0, 0.112, 0, 0.4, 0.085, 0.026, leafC), leafG(0, 0.112, 0, 2.6, 0.08, 0.025, leafC), leafG(0, 0.12, 0, 4.5, 0.06, 0.02, leafC));
   }
+  // a mushroom: a cap with its rim rolled under, gills beneath it, a swelling stem with a torn ring
   function capGeo(capC, stemC, capR, dots) {
-    const p = [];
-    p.push(P(G.place(G.cyl(0.018, 0.026, 0.09, 7), 0, 0.045, 0), stemC));
-    const cap = new THREE.SphereGeometry(capR, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.5);
-    p.push(P(G.place(cap, 0, 0.075, 0, 0, 0, 0, 1, 0.75, 1), capC));
-    p.push(P(G.place(G.cyl(capR, capR * 0.9, 0.006, 10), 0, 0.074, 0), stemC));
-    if (dots) for (let i = 0; i < 6; i++) { const a = i * 1.05 + 0.3, r = capR * (0.35 + (i % 2) * 0.35); p.push(P(G.place(G.ball(0.009, 0), Math.cos(a) * r, 0.075 + capR * 0.75 * Math.sqrt(Math.max(0, 1 - (r / capR) * (r / capR))), Math.sin(a) * r), white)); }
+    const p = [], h = capR * 0.72, g = turned([[0, 0.074 + h], [capR * 0.45, 0.074 + h * 0.93], [capR * 0.8, 0.074 + h * 0.62], [capR * 0.98, 0.074 + h * 0.22], [capR, 0.074], [capR * 0.95, 0.068]].reverse(), 18, (x, y, z, nx, ny, nz, o) => { o.copy(capC).multiplyScalar(0.72 + 0.4 * clamp((y - 0.07) / h, 0, 1)); });
+    p.push(shiny(0.4, g));
+    if (!rough) p.push(P(turned([[capR * 0.95, 0.069], [capR * 0.6, 0.076], [0.014, 0.079]].reverse(), 36, stemC), (x, y, z, nx, ny, nz, o) => { o.copy(stemC).multiplyScalar(0.62 + 0.3 * (Math.sin(Math.atan2(z, x) * 18) > 0 ? 1 : 0)); }));
+    p.push(tube([[0.004, -0.004, 0], [0.002, 0.012, 0.002], [0, 0.04, 0.001], [0, 0.082, 0]], [0.021, 0.026, 0.017, 0.016], 10, (x, y, z, nx, ny, nz, o) => { o.copy(stemC).multiplyScalar(0.78 + 0.25 * clamp(y / 0.06, 0, 1)); }));
+    if (!rough) p.push(P(turned([[0.031, 0.05], [0.018, 0.06]], 10, stemC), stemC));
+    if (dots) for (let i = 0; i < 11; i += rough ? 2 : 1) {
+      const a = i * 2.4 + 0.3, t = 0.16 + 0.76 * (i / 10), r = capR * t, y = 0.074 + h * Math.sqrt(Math.max(0, 1 - t * t)) * 0.985;
+      p.push(P(G.place(ball(1, 1), Math.cos(a) * r, y, Math.sin(a) * r, 0, 0, 0, 0.0085 - 0.003 * t, 0.0045, 0.0085 - 0.003 * t), white));
+    }
     return p;
   }
   const SHAPES = {
     knife() {
-      return [P(G.place(G.cyl(0.016, 0.018, 0.12, 7), 0, 0, 0), leather), P(G.place(G.box(0.02, 0.014, 0.06), 0, 0.065, 0), steelD),
-        P(G.place(G.box(0.006, 0.2, 0.034), 0, 0.17, 0), steel), P(G.place(new THREE.ConeGeometry(0.02, 0.06, 4), 0, 0.3, 0, 0, Math.PI / 4, 0, 0.32, 1, 1.2), steel)];
+      return [wrap(-0.058, 0.052, 0.0165, 6, leatherL), shiny(1, P(G.place(G.box(0.02, 0.013, 0.062, 1, 1, 1), 0, 0.062, 0), steelD)), P(G.place(ball(0.019, 1), 0, -0.064, 0, 0, 0, 0, 1, 0.7, 1), woodD),
+        blade([[0.066, 0.014, 0.013, 0.004], [0.09, 0.019, 0.015, 0.004], [0.2, 0.021, 0.015, 0.0036], [0.27, 0.017, 0.014, 0.0028], [0.3, 0.009, 0.011, 0.002], [0.33, 0.0005, 0.004, 0.0005]], steelD, steel)];
     },
     sword() {
-      return [P(G.place(G.ball(0.027, 1), 0, -0.145, 0), steelD), P(G.place(G.cyl(0.017, 0.019, 0.18, 7), 0, -0.04, 0), leather),
-        P(G.place(G.box(0.03, 0.028, 0.24), 0, 0.07, 0), steelD), P(G.place(G.box(0.009, 0.78, 0.052), 0, 0.475, 0), steel),
-        P(G.place(G.box(0.014, 0.76, 0.014), 0, 0.47, 0), steelD),
-        P(G.place(new THREE.ConeGeometry(0.037, 0.09, 4), 0, 0.905, 0, 0, Math.PI / 4, 0, 0.26, 1, 1), steel)];
+      // (its first three parts are the hilt: see hilt below)
+      const guard = G.tube([[0, 0.052, -0.125], [0, 0.066, -0.075], [0, 0.071, 0], [0, 0.066, 0.075], [0, 0.052, 0.125]].map(q => new THREE.Vector3(...q)), [0.0125, 0.0095, 0.0135, 0.0095, 0.0125], 7);
+      return [shiny(0.9, G.merge([turned([[0, -0.176], [0.017, -0.171], [0.028, -0.152], [0.026, -0.136], [0.015, -0.124]], 10, steelD), P(G.place(ball(0.008, 1), 0, -0.177, 0), brass)])),
+        wrap(-0.126, 0.056, 0.0175, 9, leatherL), shiny(0.9, G.merge([P(guard, steelD), P(G.place(ball(0.0145, 1), 0, 0.053, -0.13), brass), P(G.place(ball(0.0145, 1), 0, 0.053, 0.13), brass)])),
+        blade([[0.075, 0.027, 0.027, 0.0062], [0.12, 0.0285, 0.0285, 0.006], [0.5, 0.0262, 0.0262, 0.0053], [0.8, 0.023, 0.023, 0.0044], [0.885, 0.0165, 0.0165, 0.0034], [0.955, 0.0005, 0.0005, 0.0005]], steelD, steel, 0.56),
+        // the fuller: a dark groove down the middle of both faces
+        shiny(0.6, P(G.place(G.box(0.0128, 0.56, 0.008), 0, 0.37, 0), iron))];
     },
     axe() {
-      // the head: an iron socket round the haft, a cheek that flares out to the edge with a beard hanging below, and a
-      // bright ground edge along it
-      return [P(G.place(G.cyl(0.017, 0.02, 0.92, 7), 0, 0.15, 0), wood), P(G.place(G.box(0.04, 0.095, 0.07), 0, 0.53, 0.01), iron),
-        P(G.place(G.place(G.cyl(0.115, 0.06, 0.12, 4), 0, 0, 0, 0, Math.PI / 4, 0), 0, 0.511, 0.102, Math.PI / 2 + 0.33, 0, 0, 0.1, 1, 1), iron),
-        P(G.place(G.box(0.008, 0.165, 0.02), 0, 0.49, 0.166, 0.33, 0, 0), steel), P(G.place(G.cyl(0.022, 0.022, 0.05, 7), 0, -0.29, 0), leather)];
+      // a haft that swells at the foot, and a bearded head: an iron socket, a cheek that widens to the edge, and the
+      // edge itself ground bright, curving from its toe above the haft to its heel hanging below
+      const p = [tube([[0, -0.315, -0.004], [0, -0.29, -0.002], [0, -0.2, 0], [0, 0.1, 0.003], [0, 0.4, 0], [0, 0.6, 0], [0, 0.612, 0]], [0.018, 0.024, 0.0185, 0.0175, 0.018, 0.019, 0.013], 9, grain(wood))];
+      p.push(wrap(-0.27, -0.12, 0.0195, 7, leatherL), wrap(0.4, 0.45, 0.02, 3, cloth));
+      p.push(shiny(0.7, P(G.place(G.place(G.cyl(0.036, 0.036, 0.1, 8), 0, 0, 0, 0, Math.PI / 8, 0), 0, 0.53, -0.004, 0, 0, 0, 0.72, 1, 1), iron)), shiny(0.7, P(G.place(G.box(0.03, 0.055, 0.03), 0, 0.53, -0.04), iron)));
+      const N = rough ? 3 : 8, v = [], c = [], put = (a, k) => { v.push(...a); const q = k ? steel : iron; c.push(q.r, q.g, q.b); };
+      // (across: at the socket, half way, where the grinding starts, the edge)
+      const C = [[0.022, 0.044, -0.044, 0.018], [0.085, 0.036, -0.056, 0.0115], [0.148, 0.062, -0.112, 0.0062], [0.176, 0.076, -0.13, 0.0004]];
+      const at = (i, j, s) => { const [z, up, dn, t] = C[i], f = j / N, y = 0.53 + up + (dn - up) * f, bow = i < 2 ? 0 : 0.014 * Math.sin(Math.PI * f) * (i - 1) - 0.007 * (i - 1); return [s * t, y, z + bow]; };
+      for (let i = 0; i < 3; i++) for (let j = 0; j < N; j++) for (const s of [1, -1]) {
+        const A = at(i, j, s), B = at(i + 1, j, s), D = at(i + 1, j + 1, s), E = at(i, j + 1, s), k = i === 2;
+        for (const q of s > 0 ? [A, D, B, A, E, D] : [A, B, D, A, D, E]) put(q, k);
+      }
+      for (let i = 0; i < 3; i++) for (const j of [0, N]) {
+        const A = at(i, j, 1), B = at(i + 1, j, 1), D = at(i + 1, j, -1), E = at(i, j, -1);
+        for (const q of j ? [A, D, B, A, E, D] : [A, B, D, A, D, E]) put(q, false);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.computeVertexNormals();
+      p.push(shiny(0.9, g));
+      return p;
     },
     spear() {
-      return [P(G.place(G.cyl(0.015, 0.017, 2.04, 7), 0, 0.27, 0), wood), P(G.place(G.cyl(0.021, 0.021, 0.1, 7), 0, 1.27, 0), leather),
-        P(G.place(new THREE.ConeGeometry(0.045, 0.27, 4), 0, 1.42, 0, 0, Math.PI / 4, 0, 0.42, 1, 1), steel)];
+      return [tube([[0, -0.76, 0], [0, -0.74, 0], [0.002, -0.3, 0.003], [-0.002, 0.3, 0], [0.001, 0.8, 0.003], [0, 1.27, 0]], [0.012, 0.0165, 0.017, 0.0165, 0.016, 0.0145], 8, grain(wood)), wrap(-0.12, 0.12, 0.0185, 9, leatherL), wrap(1.17, 1.24, 0.0175, 5, cloth),
+        shiny(0.8, turned([[0.0205, 1.22], [0.018, 1.25], [0.012, 1.31]], 8, iron)),
+        // two cords' ends hanging from the binding
+        tube([[0.016, 1.18, 0], [0.026, 1.14, 0.006], [0.024, 1.09, 0.012]], [0.0035, 0.003, 0.0045], 4, cloth), tube([[0.014, 1.18, -0.006], [0.024, 1.15, -0.012], [0.028, 1.11, -0.012]], [0.0035, 0.003, 0.0045], 4, cloth),
+        blade([[1.27, 0.01, 0.01, 0.011], [1.31, 0.03, 0.03, 0.0095], [1.345, 0.0425, 0.0425, 0.0085], [1.4, 0.037, 0.037, 0.0075], [1.48, 0.0205, 0.0205, 0.005], [1.555, 0.0005, 0.0005, 0.0005]], steelD, steel)];
     },
     bow() {
-      const p = [], n = 8;
-      const pt = t => [0, t * 0.64, -0.15 * t * t];
-      for (let i = 0; i < n; i++) {
-        const a = pt(-1 + i * 2 / n), b = pt(-1 + (i + 1) * 2 / n), len = Math.hypot(b[1] - a[1], b[2] - a[2]), ang = Math.atan2(b[2] - a[2], b[1] - a[1]);
-        const r = 0.011 + 0.008 * (1 - Math.abs(-1 + (i + 0.5) * 2 / n));
-        p.push(P(G.place(G.cyl(r, r, len * 1.04, 6), 0, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, ang, 0, 0), woodD));
-      }
-      p.push(P(G.place(G.cyl(0.021, 0.021, 0.13, 7), 0, 0, 0), leather));
+      // one limb above the grip and one below, tapering, bent back and curling forward again at the tips (the string runs
+      // from the nocks, 0.15 behind the grip: see bowstring)
+      const p = [], n = 9, pts = [], rad = [];
+      for (let i = -n; i <= n; i++) { const t = i / n, a = Math.abs(t); pts.push([0, t * 0.655, -0.165 * t * t + 0.045 * Math.max(0, a - 0.8) / 0.2]); rad.push(0.0195 - 0.0125 * a); }
+      p.push(P(G.place(G.tube(pts.map(q => new THREE.Vector3(...q)), rad, 7), 0, 0, 0, 0, 0, 0, 1.15, 1, 0.9), (x, y, z, nx, ny, nz, o) => { o.copy(woodD).lerp(wood, clamp(0.35 - nz * 0.5, 0, 1)).multiplyScalar(0.85 + 0.3 * HK.vnoise(x * 60, y * 9, 3)); }));
+      p.push(wrap(-0.068, 0.068, 0.0225, 8, leatherL), wrap(0.2, 0.225, 0.0185, 3, cloth, 7), wrap(-0.225, -0.2, 0.0185, 3, cloth, 7));
+      G.place(p[2], 0, 0, -0.018); G.place(p[3], 0, 0, -0.018);
+      for (const s of [1, -1]) p.push(P(G.place(ball(0.0105, 1), 0, s * 0.64, -0.142), cloth));
       return p;
     },
     bowstring() { return [P(G.place(G.cyl(0.003, 0.003, 1.28, 4), 0, 0, -0.15), cloth)]; },
@@ -131,28 +219,90 @@
     arrows() {
       let p = [];
       [[0, 0], [0.016, 0.008], [-0.014, 0.01], [0.004, -0.016], [-0.008, -0.012]].forEach((o, i) => { p = p.concat(arrowParts(o[0], o[1], i)); });
-      p.push(P(G.place(G.cyl(0.03, 0.03, 0.04, 8), 0, -0.05, 0), leather));
+      p.push(G.place(wrap(-0.075, -0.03, 0.029, 4, leatherL), 0, 0, 0));
       return p;
     },
     backpack() {
-      return [P(G.place(G.ball(1, 1), 0, 0.2, 0, 0, 0, 0, 0.17, 0.21, 0.1), col(0x6b5335)), P(G.place(G.box(0.26, 0.1, 0.17), 0, 0.33, 0.005), col(0x574229)),
-        P(G.place(G.box(0.04, 0.3, 0.02), 0.09, 0.2, -0.09), leather), P(G.place(G.box(0.04, 0.3, 0.02), -0.09, 0.2, -0.09), leather),
-        P(G.place(G.box(0.1, 0.07, 0.03), 0, 0.14, 0.1), col(0x574229))];
+      const c = col(0x6b5335), cd = col(0x4f3c25), roll = col(0x7f8a5c);
+      // a stuffed canvas sack: square-shouldered, bulging toward the bottom, creased under the flap
+      const sack = ball(1, 3), sp = sack.attributes.position, e = v => Math.sign(v) * Math.pow(Math.abs(v), 0.62);
+      for (let i = 0; i < sp.count; i++) { let x = e(sp.getX(i)), y = e(sp.getY(i)), z = e(sp.getZ(i)); const k = 1 + 0.07 * (0.3 - y) + 0.035 * Math.sin(y * 9 + x * 2); sp.setXYZ(i, x * 0.148 * k, 0.185 + y * 0.175, z * 0.088 * k); }
+      G.smooth(sack);
+      const flap = ball(1, 2), fp = flap.attributes.position;
+      for (let i = 0; i < fp.count; i++) { const x = e(fp.getX(i)), y = fp.getY(i), z = e(fp.getZ(i)); fp.setXYZ(i, x * 0.155, 0.315 + (y > 0 ? y * 0.062 : y * 0.085 * clamp(0.2 + z, 0, 1)), z * 0.1); }
+      G.smooth(flap);
+      const p = [P(sack, (x, y, z, nx, ny, nz, o) => { o.copy(c).multiplyScalar(0.72 + 0.35 * clamp(y / 0.3, 0, 1) + 0.1 * HK.vnoise(x * 30, y * 30, 3)); }), P(flap, cd)];
+      // a pocket on the front, two straps over the flap with buckles, the shoulder straps, and a blanket rolled on top
+      const pk = ball(1, 2), pp = pk.attributes.position; for (let i = 0; i < pp.count; i++) pp.setXYZ(i, e(pp.getX(i)) * 0.075, 0.13 + e(pp.getY(i)) * 0.055, 0.088 + e(pp.getZ(i)) * 0.024);
+      G.smooth(pk); p.push(P(pk, cd));
+      for (const s of [1, -1]) {
+        p.push(P(G.tube([[s * 0.062, 0.39, -0.06], [s * 0.062, 0.392, 0.02], [s * 0.062, 0.345, 0.099], [s * 0.062, 0.24, 0.106], [s * 0.062, 0.2, 0.102]].map(q => new THREE.Vector3(...q)), [0.009, 0.009, 0.009, 0.009, 0.007], 5), leather), shiny(0.8, P(G.place(G.box(0.026, 0.02, 0.008), s * 0.062, 0.255, 0.113), brass)));
+        p.push(P(G.tube([[s * 0.075, 0.345, -0.075], [s * 0.092, 0.33, -0.118], [s * 0.098, 0.2, -0.128], [s * 0.1, 0.08, -0.108], [s * 0.105, 0.05, -0.075]].map(q => new THREE.Vector3(...q)), [0.013, 0.015, 0.015, 0.012, 0.01], 6), leatherL));
+      }
+      p.push(P(G.place(turned([[0, -0.165], [0.018, -0.165], [0.02, -0.158], [0.036, -0.158], [0.043, -0.15], [0.043, 0.15], [0.036, 0.158], [0.02, 0.158], [0.018, 0.165], [0, 0.165]], 12, roll), 0, 0.405, -0.018, 0, 0, Math.PI / 2), (x, y, z, nx, ny, nz, o) => { o.copy(roll).multiplyScalar(Math.abs(nx) > 0.6 ? 0.7 : 0.95); }));
+      for (const s of [1, -1]) p.push(P(G.place(new THREE.TorusGeometry(0.045, 0.006, rough ? 3 : 5, rough ? 8 : 14), s * 0.085, 0.405, -0.018, 0, Math.PI / 2, 0), leather));
+      return p;
     },
-    bandage() { return [P(G.place(G.cyl(0.04, 0.04, 0.07, 10), 0, 0.04, 0, Math.PI / 2, 0, 0), white), P(G.place(G.cyl(0.012, 0.012, 0.072, 6), 0, 0.04, 0, Math.PI / 2, 0, 0), col(0xb03a30))]; },
-    cure() { return [P(G.place(G.lump(G.cyl(0.02, 0.032, 0.16, 6), 0.3, 9, 2), 0, 0.03, 0, 0, 0, 1.3), col(0x2a2622)), P(G.place(G.cyl(0.012, 0.02, 0.09, 5), 0.05, 0.04, 0.03, 0.3, 0, 0.6), col(0x3a342e))]; },
-    ration() { return [P(G.place(G.box(0.13, 0.055, 0.09), 0, 0.03, 0), tan), P(G.place(G.box(0.135, 0.012, 0.02), 0, 0.045, 0), leather), P(G.place(G.box(0.02, 0.058, 0.094), 0, 0.03, 0), leather)]; },
-    apple() { return [P(G.place(G.ball(0.045, 1), 0, 0.045, 0, 0, 0, 0, 1, 0.92, 1), (x, y, z, nx, ny, nz, o) => { o.copy(col(0xb5372c)).lerp(col(0x9bb04a), clamp(0.5 + x * 14, 0, 1) * 0.8); }), P(G.place(G.cyl(0.004, 0.004, 0.03, 4), 0, 0.095, 0), woodD)]; },
-    meat() { return [P(G.place(G.lump(G.ball(1, 1), 0.2, 2, 6), 0, 0.045, 0, 0, 0, 0, 0.085, 0.045, 0.06), col(0xa8463f)), P(G.place(G.cyl(0.012, 0.012, 0.09, 5), 0.08, 0.045, 0, 0, 0, 1.57), white)]; },
+    bandage() {
+      // a roll lying on its side, its layers showing at the ends, the loose end trailing off it, tied with red thread
+      const rows = [[0, -0.034]]; for (let i = 1; i <= 5; i++) rows.push([i * 0.0078, -0.034 + (i % 2) * 0.0025]);
+      const ends = rows.concat([[0.0405, -0.032], [0.0415, 0], [0.0405, 0.032]], rows.slice().reverse().map(r => [r[0], -r[1]]));
+      const g = P(G.place(turned(ends, 18, white), 0, 0.041, 0, Math.PI / 2, 0, 0), (x, y, z, nx, ny, nz, o) => { const r = Math.hypot(x, y - 0.041); o.copy(white).multiplyScalar(Math.abs(nz) > 0.5 && r < 0.039 ? 0.72 + 0.28 * (Math.sin(r * 800) > 0 ? 1 : 0) : 1); });
+      const tail = new THREE.PlaneGeometry(0.075, 0.062, 5, 1), t = tail.attributes.position;
+      for (let i = 0; i < t.count; i++) { const x = t.getX(i) + 0.0375; t.setXYZ(i, 0.012 + x, 0.0035 + 0.006 * Math.sin(x * 60) * (x / 0.075), -t.getY(i)); }
+      tail.computeVertexNormals();
+      return [g, P(tail, cloth), P(G.place(new THREE.TorusGeometry(0.0418, 0.0028, rough ? 3 : 5, rough ? 8 : 18), 0, 0.041, 0.006), col(0xb03a30)), P(G.place(ball(0.0055, 1), 0, 0.084, 0.006), col(0xb03a30))];
+    },
+    cure() {
+      const k = (x, y, z, nx, ny, nz, o) => { o.copy(col(0x2a2622)).lerp(col(0x5b5046), clamp(HK.vnoise(x * 70, y * 70 + z * 50, 2) * 1.4 - 0.5, 0, 1)); };
+      return [tube([[-0.085, 0.02, 0.01], [-0.045, 0.03, 0], [0, 0.034, -0.006], [0.045, 0.03, 0.004], [0.08, 0.022, 0.012]], [0.012, 0.027, 0.031, 0.024, 0.013], 9, k), tube([[0.01, 0.03, 0.01], [0.035, 0.036, 0.05], [0.05, 0.02, 0.085], [0.052, 0.008, 0.112]], [0.018, 0.014, 0.008, 0.002], 7, k),
+        tube([[-0.03, 0.03, 0], [-0.05, 0.03, -0.04], [-0.052, 0.014, -0.075]], [0.014, 0.009, 0.002], 6, k), tube([[0.078, 0.022, 0.012], [0.105, 0.012, 0.02], [0.125, 0.006, 0.012]], [0.012, 0.006, 0.0015], 6, k), shiny(0.2, P(G.place(ball(0.012, 1), -0.09, 0.02, 0.01, 0, 0, 0, 0.35, 1, 1), tan))];
+    },
+    ration() {
+      // a parcel in waxed cloth, tied crosswise with cord in a bow, the folded ends tucked in
+      const g = ball(1, 3), p = g.attributes.position, e = v => Math.sign(v) * Math.pow(Math.abs(v), 0.42);
+      for (let i = 0; i < p.count; i++) { const x = e(p.getX(i)), y = e(p.getY(i)), z = e(p.getZ(i)); p.setXYZ(i, x * 0.068, 0.031 + y * 0.03 * (1 - 0.13 * Math.exp(-(x * x) * 30) - 0.1 * Math.exp(-(z * z) * 30)), z * 0.048); }
+      G.smooth(g);
+      const cord = (pts, c) => tube(pts, pts.map(() => 0.0036), 5, c || leather), y = 0.056;
+      return [shiny(0.1, P(g, (x, yy, z, nx, ny, nz, o) => { o.copy(tan).multiplyScalar(0.82 + 0.25 * HK.vnoise(x * 60, z * 60 + yy * 40, 4) - (Math.abs(nx) > 0.6 && Math.abs(yy - 0.031) < 0.006 ? 0.3 : 0)); })),
+        cord([[0, 0.003, 0.049], [0, y, 0.046], [0, y - 0.002, 0], [0, y, -0.046], [0, 0.003, -0.049]]), cord([[0.069, 0.003, 0], [0.066, y, 0], [0, y - 0.002, 0], [-0.066, y, 0], [-0.069, 0.003, 0]]),
+        cord([[0, y, 0], [0.018, y + 0.014, 0.012], [0.03, y + 0.008, 0.024], [0.016, y + 0.003, 0.018], [0, y + 0.002, 0]]), cord([[0, y, 0], [-0.018, y + 0.014, 0.01], [-0.03, y + 0.008, 0.02], [-0.018, y + 0.003, 0.018], [0, y + 0.002, 0]]), P(G.place(ball(0.0065, 1), 0, y + 0.003, 0), leather)];
+    },
+    apple() {
+      // (a dimple at the stalk and one at the foot; red on its sunny side, streaked into green)
+      const g = new THREE.SphereGeometry(1, rough ? 8 : 18, rough ? 6 : 14), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z), a = Math.atan2(z, x), w = 0.0465 * (1 + 0.02 * Math.cos(a * 5) * (y < 0 ? 1 : 0.4) + 0.05 * y); p.setXYZ(i, x * w, 0.042 + y * 0.041 - (y > 0 ? 0.018 : -0.012) * Math.exp(-r * r * 14), z * w); }
+      g.computeVertexNormals();
+      return [shiny(0.7, P(g, (x, y, z, nx, ny, nz, o) => { const a = Math.atan2(z, x); o.copy(col(0xb32a24)).lerp(col(0xa9b84c), clamp(0.35 + x * 13 + 0.5 * HK.vnoise(a * 5, y * 12, 4) - 0.25 + 0.5 * Math.exp(-(x * x + z * z) * 9000), 0, 1) * 0.85); })),
+        tube([[0, 0.062, 0], [0.002, 0.08, 0.001], [0.008, 0.098, 0.002]], [0.0028, 0.0025, 0.0035], 5, woodD)].concat(leafG(0.003, 0.084, 0, 0.6, 0.05, 0.015, green));
+    },
+    meat() {
+      // a joint: dark lean, a pale rim of fat, the bone through it with a knuckle at the end
+      const g = ball(1, 3), p = g.attributes.position;
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.12 * (HK.vnoise(x * 2 + 4, z * 2 + y * 2, 6) - 0.5); p.setXYZ(i, (x * 0.088 - 0.012) * k, 0.042 + y * 0.04 * k * (1 - 0.25 * x), z * 0.062 * k * (1 - 0.22 * x)); }
+      G.smooth(g);
+      return [shiny(0.45, P(g, (x, y, z, nx, ny, nz, o) => { const f = HK.vnoise(x * 34, z * 60 + y * 20, 3); o.copy(col(0x9a332e)).lerp(col(0xc2645a), clamp(f * 1.3 - 0.45, 0, 1)); if (ny > 0.62 && f > 0.3) o.lerp(col(0xe6cdb2), clamp((ny - 0.62) * 3, 0, 0.8)); })),
+        shiny(0.3, tube([[0.045, 0.042, 0], [0.09, 0.043, 0.001], [0.122, 0.044, 0.002]], [0.014, 0.0115, 0.0125], 8, white)), shiny(0.3, P(G.place(ball(0.0145, 1), 0.126, 0.049, 0.009), white)), shiny(0.3, P(G.place(ball(0.0145, 1), 0.126, 0.041, -0.007), white))];
+    },
     sunberry() { return berryGeo(col(0xf2b21c), col(0xe98a16), green); },
     duskberry() { return berryGeo(col(0x3b2f7a), col(0x241d52), greenD); },
     redcap() { return capGeo(col(0xc8382b), white, 0.055, true); },
     browncap() { return capGeo(col(0x8a5a34), col(0xd8c9a8), 0.06, false); },
-    marshbulb() { return [P(G.place(G.ball(0.045, 1), 0, 0.04, 0, 0, 0, 0, 1, 0.85, 1), col(0xe8e2c6)), P(G.place(G.cyl(0.004, 0.012, 0.13, 5), 0, 0.13, 0, 0.12, 0, 0.1), green), P(G.place(G.cyl(0.003, 0.01, 0.1, 5), 0.012, 0.12, 0.01, -0.2, 0, -0.3), greenD)]; },
-    thornfruit() {
-      const p = [P(G.place(G.ball(0.045, 1), 0, 0.05, 0), col(0x6f8f3a))];
-      for (let i = 0; i < 9; i++) { const a = i * 2.4, e = 0.5 + (i % 3) * 0.75; p.push(P(G.place(new THREE.ConeGeometry(0.009, 0.035, 4), Math.sin(e) * Math.cos(a) * 0.055, 0.05 + Math.cos(e) * 0.055, Math.sin(e) * Math.sin(a) * 0.055, Math.sin(a) * e, 0, -Math.cos(a) * e), col(0x44642a))); }
+    marshbulb() {
+      const skin = (x, y, z, nx, ny, nz, o) => { o.copy(col(0xe8e2c6)).multiplyScalar(0.84 + 0.2 * (Math.sin(Math.atan2(z, x) * 9 + y * 20) > 0.2 ? 1 : 0)); if (y > 0.066) o.lerp(col(0x9fb860), clamp((y - 0.066) * 40, 0, 1)); };
+      const p = [shiny(0.3, turned([[0.004, 0.002], [0.026, 0.004], [0.043, 0.02], [0.047, 0.036], [0.04, 0.055], [0.022, 0.072], [0.013, 0.088], [0.009, 0.1]], 14, skin))];
+      for (const [a, h, o] of [[0.3, 0.2, 0.05], [2.4, 0.17, 0.045], [4.3, 0.185, 0.04]]) { const c = Math.cos(a), s = Math.sin(a); p.push(tube([[c * 0.004, 0.09, s * 0.004], [c * 0.012, 0.14, s * 0.012], [c * o, h, s * o]], [0.0065, 0.0055, 0.0012], 5, a > 2 && a < 4 ? greenD : green)); }
+      if (!rough) for (let i = 0; i < 7; i++) { const a = i * 0.9, c = Math.cos(a), s = Math.sin(a); p.push(tube([[c * 0.006, 0.006, s * 0.006], [c * 0.024, -0.002, s * 0.024], [c * 0.04, 0.001, s * 0.04]], [0.0022, 0.0018, 0.0008], 4, tan)); }
       return p;
+    },
+    thornfruit() {
+      // a round green fruit, ribbed, a thorn on every knob, blushing where the sun was
+      const p = [shiny(0.4, P(G.place(G.smooth(G.lump(ball(0.045, 3), 0.05, 60, 2)), 0, 0.05, 0), (x, y, z, nx, ny, nz, o) => { o.copy(col(0x5f7f33)).lerp(col(0xa9803a), clamp(ny * 0.5 + 0.1, 0, 0.6)); }))], N = rough ? 12 : 26;
+      for (let i = 0; i < N; i++) {
+        const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996, d = [r * Math.cos(a), y, r * Math.sin(a)];
+        p.push(tube([[d[0] * 0.042, 0.05 + d[1] * 0.042, d[2] * 0.042], [d[0] * 0.05, 0.05 + d[1] * 0.05, d[2] * 0.05], [d[0] * 0.071, 0.05 + d[1] * 0.071, d[2] * 0.071]], [0.0075, 0.004, 0.0006], 5, (px, py, pz, nx, ny, nz, o) => { o.copy(col(0x6f8f3a)).lerp(col(0x7a3f28), clamp((Math.hypot(px, py - 0.05, pz) - 0.05) * 60, 0, 1)); }));
+      }
+      return p.concat(leafG(0, 0.095, 0, 1, 0.05, 0.018, greenD), leafG(0, 0.095, 0, 3.4, 0.045, 0.016, greenD));
     }
   };
   // where each shape touches the ground (local points) and how thick it is there; a long item needs more than one
@@ -173,17 +323,29 @@
   // small things are drawn a little larger than life so they can be spotted in the grass
   const DRAW_SCALE = { bandage: 1.5, cure: 1.6, ration: 1.4, apple: 1.6, meat: 1.5, sunberry: 1.7, duskberry: 1.7, redcap: 1.8, browncap: 1.8, marshbulb: 1.7, thornfruit: 1.6 };
 
-  const meshes = {};         // type -> InstancedMesh
+  const meshes = {}, FAR = '~';         // type -> InstancedMesh; type + FAR -> the plainer one
+  Items.nearDist = 11;                  // (Balanced; main.js sets it with the graphics setting)
   let mat = null;
   Items.build = function (scene) {
-    mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-    for (const k in SHAPES) {
-      const g = G.merge(SHAPES[k]()), cap = DEF[k] && (DEF[k].forage || k === 'arrow') ? 200 : 96;
-      const im = new THREE.InstancedMesh(g, mat, cap);
+    // (each part shines as much as it says: metal, fruit, a mushroom's wet cap)
+    mat = new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x6f6f6f, shininess: 38 });
+    mat.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float gloss; varying float vGloss;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGloss = gloss;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGloss;').replace('#include <specularmap_fragment>', 'float specularStrength = vGloss;');
+    };
+    const make = (k, far) => {
+      rough = far;
+      const parts = SHAPES[k]().map(g => g.index ? Object.assign(g.toNonIndexed(), { userData: g.userData }) : g), g = G.merge(parts), gl = new Float32Array(g.attributes.position.count);
+      rough = false;
+      let o = 0;
+      for (const q of parts) { const n = q.attributes.position.count; gl.fill(q.userData.gloss || 0, o, o + n); o += n; }
+      g.setAttribute('gloss', new THREE.BufferAttribute(gl, 1));
+      const cap = DEF[k] && (DEF[k].forage || k === 'arrow') ? 200 : 96, im = new THREE.InstancedMesh(G.weld(g), mat, cap);
       im.count = 0; im.frustumCulled = false; im.castShadow = true; im.matrixAutoUpdate = false;
       scene.add(im);
-      meshes[k] = im;
-    }
+      return im;
+    };
+    for (const k in SHAPES) { meshes[k] = make(k, false); if (DEF[k]) meshes[k + FAR] = make(k, true); }
   };
 
   // ------------------------------------------------------------------ loose items
@@ -216,6 +378,7 @@
     it.state = 0; it.vel.set(0, 0, 0); it.ang.set(0, 0, 0);
     void d;
   }
+  Items.known = type => typeof type === 'string' && Object.prototype.hasOwnProperty.call(DEF, type) && !!BODY[type];
   Items.spawn = function (o) {
     const it = {
       id: o.id || Items.newId(), type: o.type, n: o.n || (DEF[o.type].n || 1),
@@ -384,18 +547,19 @@
     im.setMatrixAt(counts[type]++, m);
   };
   // one lying loose (also something being picked up, until the hand gets to it: rig.js)
-  Items.drawLying = function (type, pos, quat) {
+  Items.drawLying = function (type, pos, quat, far) {
     const sc = DRAW_SCALE[type] || 1;
     _s.set(sc, sc, sc);
-    Items.drawAt(type, _m.compose(pos, quat, _s));
+    Items.drawAt(far ? type + FAR : type, _m.compose(pos, quat, _s));
     if (type === 'bow') Items.drawAt('bowstring', _m);
   };
   Items.drawLoose = function (cam, range) {
-    const r2 = range * range;
+    const r2 = range * range, n2 = Items.nearDist * Items.nearDist;
     for (const it of list.values()) {
       const dx = it.pos.x - cam.x, dz = it.pos.z - cam.z;
-      if (dx * dx + dz * dz > r2) continue;
-      Items.drawLying(it.type, it.pos, it.quat);
+      const d2 = dx * dx + dz * dz;
+      if (d2 > r2) continue;
+      Items.drawLying(it.type, it.pos, it.quat, d2 > n2);
     }
   };
   Items.endDraw = function () {

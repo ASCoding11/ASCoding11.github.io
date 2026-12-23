@@ -58,13 +58,6 @@
     }
     return b;
   };
-  // after changing a box's x, z, yaw or size: put it in the right broad-phase cells again (moving things)
-  W.moveBox = function (b) {
-    for (var i = 0; i < GRID.length; i++) { var l = GRID[i]; if (l) { var k = l.indexOf(b); if (k >= 0) l.splice(k, 1); } }
-    b.c = Math.cos(b.yaw || 0); b.s = Math.sin(b.yaw || 0); b.r = Math.sqrt(b.hx * b.hx + b.hz * b.hz);
-    var gx0 = Math.max(Math.floor((b.x - b.r) / CELL), GX0), gx1 = Math.min(Math.floor((b.x + b.r) / CELL), GX0 + GW - 1), gz0 = Math.max(Math.floor((b.z - b.r) / CELL), GZ0), gz1 = Math.min(Math.floor((b.z + b.r) / CELL), GZ0 + GH - 1);
-    for (var gx = gx0; gx <= gx1; gx++) for (var gz = gz0; gz <= gz1; gz++) { var q = (gz - GZ0) * GW + (gx - GX0); (GRID[q] = GRID[q] || []).push(b); }
-  };
   // local coordinates of a world point in box b
   function toLocal(b, x, z, out) { var dx = x - b.x, dz = z - b.z; out.x = dx * b.c - dz * b.s; out.z = dx * b.s + dz * b.c; return out; }
   function toWorldDir(b, lx, lz, out) { out.x = lx * b.c + lz * b.s; out.z = -lx * b.s + lz * b.c; return out; }
@@ -76,7 +69,7 @@
     return b.ramp[0] + (b.ramp[1] - b.ramp[0]) * t;
   }
   W.topAt = topAt;
-  var _seen = [], _stamp = 1;
+  var _stamp = 1;
   // The boxes near a point, written into `out`; W.nearN is how many. A list marked `_raw` (the scratch lists of the
   // hot queries below) is never shortened: setting an array's length to 0 makes the engine drop its storage, and the
   // next push allocates it again, which was thousands of allocations a frame. Read those with W.nearN, not .length.
@@ -214,7 +207,7 @@
   // ------------------------------------------------------------------ ray casts
   // W.ray(ox,oy,oz, dx,dy,dz (unit), maxT, opts) -> {t, x,y,z, nx,ny,nz, mat, box, terrain, water} or null
   // opts.skip(box) -> true to ignore a box; opts.noWater
-  var _rb = [], _hit = {};
+  var _hit = {};
   function rayBox(b, ox, oy, oz, dx, dy, dz, maxT) {
     // into the box's frame (rotation about Y only)
     var px = ox - b.x, pz = oz - b.z;
@@ -473,10 +466,6 @@
     }
     return true;
   }
-  W.walkable = function (ax, az, bx, bz) {
-    var a = W.navCell(ax, az), b = W.navCell(bx, bz);
-    if (a < 0 || b < 0) return false; return walkLine(a, b);
-  };
 
   // ------------------------------------------------------------------ cover points for the AI
   // Along every side of each cover box, every ~1.3 m: a point just outside the face, the direction it protects from
@@ -495,7 +484,7 @@
           var x = b.x + w.x, z = b.z + w.z;
           if (!W.navOk(x, z)) continue;
           var gy = W.nav.h[W.navCell(x, z)];
-          var hgt = b.y1 - gy;
+          var hgt = (b.ramp ? W.topAt(b, M.clamp(lz, -b.hz, b.hz)) : b.y1) - gy;
           if (hgt < 0.85) continue;
           if (W.blocked(x, gy + 0.1, z, TUN.radius, 1.5)) continue;   // a bollard, post or crate stands on the spot
           var p = { x: x, z: z, y: gy, dx: nd.x, dz: nd.z, low: hgt < 1.5, edge: i === 0 || i === n, box: b, taken: null };

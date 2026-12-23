@@ -790,6 +790,1132 @@ Kermit green|kermit
 Minion yellow
 Traffic yellow|caution yellow|warning yellow
 Tennis ball yellow|tennis ball green|optic yellow
+Plum crazy
+Go mango
+Hemi orange
+Top banana
+Panther pink
+Guards red
+Rosso scuderia
+Giallo modena
+Tornado red
+Soul red
+Arancio borealis
+Alpine white
+Championship white
+Nardo grey
+Sand dollar
+Honeysuckle
+Illuminating
+Fuchsia rose
+Bittersweet
+Burnt umber
+Raw umber
+Desert sand
+Hot magenta
+Indian red
+Outrageous orange
+Shocking pink
+Sunset orange
+Lemon yellow
+Big dip o ruby
+Bittersweet shimmer
+Blast off bronze
+Deep space sparkle
+Metallic sunburst
+Razzmic berry
+Shimmering blush
+Sonic silver
+Alloy orange
+Sugar plum
+Twilight lavender
+Black coral pearl
+Cultured pearl
+Mandarin pearl
+Midnight pearl
+Mystic pearl
+Orchid pearl
+Rose pearl
+Salmon pearl
+Sunny pearl
+Sunset pearl
+Mystic maroon
+Princess perfume
+Winter wizard
+Dingy dungeon
+Sizzling red
+Sizzling sunrise
+Sasquatch socks
+Smokey topaz|smoky topaz
+Spartan crimson
+Heat wave
+Lemon glacier
+Orange soda
+Pink pearl
+Sunburnt cyclops
+Middle red
+Middle yellow
+Middle purple
+Maximum red
+Maximum yellow
+Maximum purple
+Quick silver|quicksilver
+Sweet brown
+Tart orange
+Yellow sunshine
+Plump purple
+Eerie black
+Fiery rose
+Dark khaki
+Light goldenrod yellow|light goldenrod
+Antique ruby
+Apple blossom
+Arsenic
+Aureolin
+Bistre brown
+Bitter lemon
+Black coffee
+Black coral
+Blood orange
+Brilliant rose
+Brink pink
+Burnished brown
+Byzantine
+Cafe au lait
+Cafe noir
+Cameo pink
+Catawba
+Cedar chest
+Charm pink
+China pink
+China rose
+Chinese red
+Chinese violet
+Chinese yellow
+Chocolate cosmos
+Cinereous
+Cinnamon satin
+Congo pink
+Copper rose
+Cordovan
+Crimson glory
+Dark byzantium
+Dark lava
+Dark liver
+Dark sienna
+Davys grey|davys gray
+Deep carmine
+Deep cerise
+Deep peach
+Dogwood rose
+Drab
+Dutch white
+Earth yellow
+Electric crimson
+Electric lavender
+Eminence
+English red
+English vermillion
+English violet
+Fandango
+Fandango pink
+Field drab
+Flirt
+Folly
+French beige
+French bistre
+French lilac
+French mauve
+French pink
+French plum
+French puce
+French raspberry
+French violet
+French wine
+Golden brown
+Golden poppy
+Granite gray|granite
+Grullo
+Hansa yellow
+Harvest gold
+Hollywood cerise
+Irresistible
+Japanese carmine
+Japanese violet
+Kobe
+Kobi
+KSU purple
+Languid lavender
+Lavender gray
+Lavender indigo
+Lavender magenta
+Lavender mist
+Lavender pink
+Lavender rose
+Lemon curry
+Lemon lime
+Lemon meringue
+Lilac luster
+Liseran purple
+Livid
+Madder lake|madder
+Magenta haze
+Magic potion
+Mauve taupe
+Medium candy apple red
+Medium carmine
+Mellow apricot
+Mellow yellow
+Mode beige
+New york pink
+Old lavender
+Old mauve
+Old silver
+Opera mauve
+Orioles orange
+Otter brown
+OU crimson
+Pale silver
+Paradise pink
+Patriarch
+Pearly purple
+Persian orange
+Persian pink
+Persian plum
+Persian rose
+Pictorial carmine
+Pink lace
+Pink lavender
+Popstar
+Portland orange
+Psychedelic purple
+Pullman brown
+Purple plum
+Purpureus
+Queen pink
+Rajah
+Raspberry glace
+Raspberry rose
+Red devil
+Red purple
+Regalia
+Rhythm
+Rich lavender
+Rich lilac
+Rich maroon
+Roast coffee
+Rocket metallic
+Roman silver
+Rose bonbon
+Rose dust
+Rose ebony
+Rose madder
+Rose taupe
+Rose vale
+Royal yellow
+Ruber
+Rubine red
+Ruddy
+Ruddy brown
+Ruddy pink
+Russian violet
+Sand dune
+Sandy taupe
+Satin sheen gold
+Schauss pink
+Seance
+Shampoo
+Silver chalice
+Silver pink
+Smitten
+Smoky black
+Soap
+Solid pink
+Spanish bistre
+Spanish carmine
+Spanish crimson
+Spanish gray
+Spanish orange
+Spanish pink
+Spanish red
+Spanish violet
+Spicy mix
+Stil de grain yellow
+Stizza
+Sunray
+Super pink
+Tango pink
+Telemagenta
+Tenne|tawny orange
+Titanium yellow
+Toolbox
+Tractor red
+Trolley grey
+Tropical violet
+Turkish rose
+Tuscan
+Tuscan brown
+Tuscan tan
+Tuscany
+Ultra pink
+Ultra red
+Unbleached silk
+Upsdell red
+Urobilin
+Utah crimson
+Vegas gold
+Veronica
+Vivid cerise
+Windsor tan
+Wine dregs
+Xanthic
+Yellow rose
+Zinnwaldite brown
+Cheddar orange
+Cream cheese white
+Buttercream
+Clotted cream
+Whipped cream white
+Salted caramel
+Toffee apple red
+Candy corn orange
+Peppermint pink
+Cherry pink
+Cherry cola
+Black forest
+Raspberry ripple
+Strawberry red
+Strawberry milk
+Strawberry cream|strawberries and cream
+Loganberry
+Elderberry
+Huckleberry
+Lingonberry
+Gooseberry
+Bilberry
+Melon pink
+Honeydew melon
+Passion fruit purple
+Peaches and cream
+Nectarine orange
+Clementine orange
+Satsuma orange
+Kumquat orange
+Orange juice
+Orange sherbet
+Orange zest
+Lemon zest
+Lemon cream
+Lemon curd
+Lemon drop
+Lemon sorbet
+Lemonade
+Pink lemonade
+Limeade
+Banana cream
+Coconut cream
+Apple red
+Red apple
+Crabapple
+Pear yellow
+Paprika orange
+Cayenne orange
+Butternut orange
+Sweet potato orange
+Yam orange
+Mashed potato
+Almond cream
+Cashew cream
+Cinnamon stick
+Mustard brown
+English mustard
+Sea salt
+Bread crust
+Pie crust
+Croissant
+Golden syrup
+Honeycomb
+Honey mustard
+Manuka honey
+White chocolate
+Hot chocolate
+Chocolate fudge
+Chocolate truffle
+Coffee bean
+Coffee cream
+Iced coffee
+Flat white
+Rose tea
+Prosecco
+Rose wine
+White wine
+Port wine|port
+Burgundy wine
+Pinot noir
+Mulled wine
+Irish cream
+Apple cider
+Root beer
+Cream soda
+Barbecue brown
+Gravy brown
+Red lentil
+Tofu white
+Seaweed black|nori
+Salmon roe
+Smoked salmon
+Liver brown
+Rose petal|rose petal pink
+Rosebud
+Wild rose
+Briar rose
+English rose
+Damask rose
+Tiger lily orange
+Honeysuckle yellow
+Goldenrod yellow
+Sweet pea
+Sweet pea pink
+Plumeria
+Plum blossom
+Peach blossom
+Apple blossom pink
+Orange blossom
+Desert rose
+Fire opal orange
+Golden topaz
+Ruby pink
+Pigeon blood red|pigeon blood
+Pink sapphire
+Yellow sapphire
+Star ruby
+Watermelon tourmaline
+Carnelian orange
+Black pearl
+Pearl white
+Pearl pink
+Pearl grey
+Tahitian pearl
+Freshwater pearl
+Seed pearl
+Baltic amber
+Red coral
+Angel skin coral
+Pink coral
+Rose quartz pink
+Tigers eye brown
+Cats eye
+Amber glow
+Golden amber
+Gold dust
+Gold leaf
+Sterling silver|sterling
+Silver grey
+Silver white
+Silver blue
+Antique silver
+Burnished gold
+Brushed gold
+Brushed silver
+Pale gold
+Dark gold
+Rich gold
+Royal gold
+Sunflower gold
+California gold
+Aztec gold
+Inca gold
+Spanish gold
+Dutch gold
+Electrum
+Gilt
+Ormolu
+Brass yellow
+Bronze brown
+Wrought iron
+Cast iron
+Mercury
+Tungsten
+Slate grey
+Granite grey
+Marble white
+Marble
+Limestone
+Travertine
+Flint
+Asphalt
+Tarmac
+Cinder
+Coal
+Twilight
+Dusk
+Dawn
+Sunrise
+Sunrise orange
+Sunset pink
+Sunset red
+Sunset purple
+Golden hour
+Daybreak
+Moonlight
+Moonbeam
+Starlight
+Stardust
+Galaxy purple
+Nebula
+Aurora
+Cosmic purple
+Eclipse
+Thunder
+Thundercloud
+Rain cloud
+Cloud grey
+Haze
+Vapor
+Steam
+Dew
+Blizzard
+Snowflake
+Snowdrift
+Snow white
+Icicle
+Glacier
+Tundra
+Desert
+Dune
+Sahara
+Mojave
+Canyon
+Adobe
+Red clay
+Terracotta orange
+Loam
+Peat
+Dusty orange
+Dusty yellow
+Dusty red
+Dusty mauve
+Dusty coral
+Dusty peach
+Muted pink
+Muted purple
+Muted orange
+Muted yellow
+Muted red
+Burnt red
+Burnt yellow
+Burnt pink
+Burnt coral
+Burnt caramel
+Smoked paprika
+Rosy pink
+Rosy red
+Rose beige
+Rose brown
+Rose grey
+Rose white
+Rose mauve
+Rose violet
+Rose purple
+Tea rose pink
+Antique rose
+Vintage rose
+Dusky rose
+Dusky purple
+Blush rose
+Pinkish
+Reddish
+Bluish
+Greenish
+Yellowish
+Purplish
+Brownish
+Orangish|orangey
+Greyish|grayish
+Whitish
+Blackish
+Reddish brown
+Reddish purple
+Reddish pink
+Yellowish brown
+Purplish red
+Purplish pink
+Pinkish red
+Pinkish purple
+Pinkish orange
+Pinkish brown
+Brownish yellow
+Brownish orange
+Brownish grey
+Greyish brown
+Greyish pink
+Greyish purple
+Orange brown
+Orange pink
+Yellow brown
+Purple pink
+Purple red
+Purple brown
+Purple grey
+Pink purple
+Pink orange
+Pink red
+Pink beige
+Pink brown
+Pink grey
+Brown grey
+Brown black
+Red black
+Black brown
+Grey brown
+Grey white
+Grey black
+Marl grey
+Camouflage|camo
+Desert camo
+Rainbow
+Multicolor|multicolour|multicoloured|multicolored
+Iridescent
+Holographic
+Metallic
+Neon
+Fluorescent
+Day glo|dayglo
+Safety yellow green
+Hazard yellow
+Warning red
+Traffic orange
+Traffic white
+Traffic black
+Traffic grey
+Traffic purple
+Signal yellow
+Signal orange
+Signal white
+Signal black
+Signal grey
+Signal violet
+Pastel violet
+Pastel red
+Pastel lilac
+Pastel lavender
+Pastel peach
+Pastel coral
+Pastel brown
+Pastel grey
+Pastel magenta
+Deep violet
+Deep magenta
+Deep lilac
+Deep mauve
+Deep coral
+Deep rose
+Deep ruby
+Deep plum
+Deep maroon
+Deep scarlet
+Deep lavender
+Deep taupe
+Deep coffee
+Pale brown
+Pale violet
+Pale lilac
+Pale mauve
+Pale peach
+Pale coral
+Pale rose
+Pale cream
+Pale lemon
+Pale magenta
+Pale plum
+Pale taupe
+Pale carmine
+Pale copper
+Vivid red
+Vivid pink
+Vivid purple
+Vivid orange
+Vivid yellow
+Vivid magenta
+Vivid crimson
+Vivid amber
+Vivid vermilion
+Vivid raspberry
+Soft purple
+Soft yellow
+Soft orange
+Soft red
+Soft peach
+Soft lilac
+Soft lavender
+Soft coral
+Soft grey
+Soft gold
+Soft brown
+Bright red
+Bright purple
+Bright violet
+Bright magenta
+Bright coral
+Bright lavender
+Bright lilac
+Bright maroon
+Bright gold
+Bright crimson
+Bright cerise
+Dark orange red
+Dark violet red
+Dark coral
+Dark peach
+Dark lavender
+Dark lilac
+Dark mauve
+Dark maroon
+Dark crimson
+Dark scarlet
+Dark raspberry
+Dark tan
+Dark beige
+Dark taupe
+Dark cream
+Dark coffee
+Dark sepia
+Dark terra cotta
+Dark candy apple red
+Dark byzantine
+Light magenta
+Light lilac
+Light mauve
+Light peach
+Light apricot
+Light crimson
+Light taupe
+Light tan
+Light beige
+Light khaki
+Light gold
+Light cream
+Light maroon
+Light carmine
+Light mustard
+Light silver
+Dark silver
+Medium red
+Medium pink
+Medium brown
+Medium grey
+Medium orange
+Medium yellow
+Medium violet
+Medium taupe
+Medium tuscan red
+Medium vermilion
+Medium ruby
+Medium lavender magenta
+Neon magenta
+Neon violet
+Neon coral
+Neon peach
+Hot red
+Hot orange
+Hot purple
+Hot coral
+Electric red
+Electric magenta
+Royal red
+Royal pink
+Royal maroon
+Royal orange
+Imperial yellow
+Imperial purple red
+Regal purple
+Majestic purple
+Bishop purple
+Lucky red
+China red
+Lacquer red
+Pompeii red
+Etruscan red
+Roman purple
+Phoenician purple
+Ottoman red
+Moroccan red
+Spanish moss
+Tuscan yellow
+Tuscan sun
+Sienna brown
+Umber brown
+Red ochre
+Gold ochre
+Brown ochre
+Purple ochre
+Mars red
+Mars yellow
+Mars orange
+Mars violet
+Mars brown
+Caput mortuum
+Venetian pink
+Naples yellow light
+Lead white
+Flake white
+Cremnitz white
+Chinese white
+Zinc yellow
+Lemon chrome
+Chrome orange
+Chrome red
+Cobalt yellow
+Cadmium lemon
+Cadmium scarlet
+Cadmium vermilion
+Cadmium maroon
+Permanent rose
+Permanent red
+Permanent magenta
+Permanent yellow
+Permanent orange
+Quinacridone rose
+Quinacridone red
+Quinacridone gold
+Quinacridone violet
+Perylene maroon
+Perylene red
+Perylene black
+Pyrrole red
+Pyrrole orange
+Hansa yellow light
+Arylide yellow
+Benzimidazolone yellow
+Nickel azo yellow
+Indian yellow hue
+Dragons blood
+Cochineal|cochineal red
+Kermes
+Lac red
+Brazilwood red
+Logwood purple
+Orchil
+Tyrian red
+Royal tyrian
+Murex purple
+Bistre ink
+India ink
+Iron gall ink
+Oak gall
+Ivory cream
+Asphaltum
+Mummy brown
+Cassel earth
+Cologne earth
+Vine black
+Bone black
+Peach black
+Neutral tint
+Neutral grey
+Buff titanium
+Unbleached titanium
+Parchment white
+Vellum
+Newsprint
+Kraft brown|kraft
+Cardboard
+Manila yellow
+Sticky note yellow|post it yellow
+Legal pad yellow
+Pencil yellow
+Eraser pink
+Chalkboard black
+Lipstick pink
+Rouge red
+Nail polish red
+Mascara black
+Kohl
+Henna
+Henna red
+Platinum blonde
+Ash blonde
+Dirty blonde
+Honey blonde
+Golden blonde
+Sandy blonde
+Titian|titian red
+Raspberry sorbet
+Strawberry ice
+Peach nectar
+Peach bud
+Peach amber
+Peach echo
+Peach quartz
+Peach pearl
+Peach parfait
+Peach melba
+Peach cobbler
+Peach bloom
+Peach blush
+Peach whip
+Apricot brandy
+Apricot nectar
+Apricot cream
+Apricot ice
+Apricot wash
+Apricot illusion
+Apricot sherbet
+Apricot gelato
+Apricot tan
+Apricot buff
+Almond peach
+Almost apricot
+Mango mojito
+Banana crepe
+Pineapple slice
+Lemon verbena
+Lemon tonic
+Lemon icing
+Lime punch
+Lime cream
+Limelight
+Cherry tomato
+Tomato cream
+Orange popsicle
+Orange pepper
+Orange rust
+Orange ochre
+Muskmelon
+Coral reef
+Coral rose
+Coral cloud
+Coral almond
+Coral blush
+Coral haze
+Coral quartz
+Coral sands
+Coral gold
+Coral paradise
+Sugar coral
+Fusion coral
+Fiery coral
+Deep sea coral
+Shell coral
+Georgia peach
+Salmon rose
+Salmon buff
+Camellia rose
+Rose tan
+Rose dawn
+Rose cloud
+Rose smoke
+Rose shadow
+Rosewater
+Rose of sharon
+Rosebloom
+Orchid smoke
+Dewberry
+Raspberry radiance
+Raspberry wine
+Raspberry coulis
+Cherries jubilee
+Grape wine
+Grapeade
+Plum wine
+Plum kitten
+Plum perfect
+Plum caspia
+Blackberry wine
+Blackberry cordial
+Berry conserve
+Very berry
+Butterum
+Cornhusk
+Honey ginger
+Honey peach
+Coffee liqueur
+Chocolate fondant
+Chocolate chip
+Chocolate plum
+Chocolate torte
+Bitter chocolate
+Caramel cafe
+Caramel cream
+Spice route
+Spicy mustard
+Mustard gold
+Chutney
+Aurora red
+Poinciana
+Carmine rose
+Pink lady
+Pink yarrow
+Primrose pink
+Sea pink
+Sweet lilac
+Lilac sachet
+Lilac snow
+Lilac rose
+Lilac chiffon
+Lilac gray
+Lilac breeze
+Lilac marble
+Lilac hint
+Lilac ash
+Fragrant lilac
+Lavender frost
+Lavender fog
+Lavender herb
+Lavender violet
+Lavender lustre
+Lavender aura
+Lavender crystal
+Lavendula
+Sweet lavender
+Violet tulip
+Violet indigo
+Violet storm
+Violet ice
+Violet quartz
+Violet tulle
+Hyacinth violet
+Heather rose
+Amber green
+Amber brown
+Amberglow
+Amber light
+Golden beryl
+Jadesheen
+Pearl blue
+Pearl blush
+Pearled ivory
+Crystal rose
+Crystal seas
+Ruby wine
+Garnet rose
+Amaryllis
+Calendula
+Cosmos pink
+Poinsettia|poinsettia red
+Snowdrop|snowdrop white
+Bird of paradise
+Tuberose
+Yarrow
+Primula
+Viola
+Bellflower|bellflower blue
+Alyssum
+Bleeding heart
+Canna
+Daylily
+Gladiolus
+Impatiens
+Lantana
+Lisianthus
+Nigella
+Penstemon
+Salvia
+Scabiosa
+Statice
+Coreopsis
+Echinacea
+Gerbera|gerbera daisy
+Hellebore
+Marguerite
+Monkshood
+Black eyed susan
+Sweet william
+Trillium
+Wallflower
+Mayflower
+Heartsease
+Meadowsweet
+Tansy
+Safflower
+Citrus
+Citrus orange
+Citrus yellow
+Citrus green
+Cherry lacquer
+Cherry wine
+Cherry brandy
+Cherry mahogany
+Wild cherry
+Black raspberry
+Mixed berry
+Berry pink
+Berry red
+Berry purple
+Berry blue
+Berry wine
+Winter berry|winterberry
+Holly berry
+Juniper berry
+Candied orange
+Caramel apple
+Cinnamon sugar
+Cinnamon spice
+Cinnamon toast
+Spiced apple
+Spiced rum
+Spiced honey
+Mulled cider
+Hot toddy
+Chanterelle
+Morel
+Olive grove
+Olive branch
+Olive wood
+Kalamata
+Pimento
+Pimiento red
+Pepperoncini
+Jalapeno
+Habanero
+Sriracha
+Tabasco
+Harissa
+Wasabi pea
+Nori green
+Bok choy
+Romaine
+Arugula
+Caper
+Brussels sprout
+Scallion
+Cilantro lime
+Herb garden
+Rosemary
+Tarragon
+Oregano
+Mint tea
+Mint chocolate
+Peppermint
+Peppermint stick
+Gumball
+Jawbreaker
+Red velvet
+Red velvet cake
+Birthday cake
+Cake batter
+Cupcake pink
+Sprinkles
+Macaron pink
+Macaroon
+Tiramisu
+Cannoli cream
+Panna cotta
+Creme caramel
+Flan
+Churro
+Horchata
+Golden milk
+Caramel latte
+Caramel macchiato
+Dark roast
+Light roast
+Medium roast
+French roast
+Cold brew
+Java
+Arabica
+Kona
 
 [drop]
 # Not colour names: a heraldic beast, a word for "one colour", and a family of pigments (its members are answers).

@@ -91,6 +91,169 @@ gruntled
 [deep]
 
 [add]
+joyed
+glad hearted
+merry hearted
+cheerful hearted
+sunny side up
+pleased as can be
+delightful
+gleesome
+jolly good
+on a roll
+walking on sunshine
+on cloud seven
+starry eyed
+dreamy
+elevated
+inspired
+animated
+lively
+spirited
+zestful
+zippy
+bright eyed
+bright eyed and bushy tailed
+bushy tailed
+full of beans
+full of life
+in clover
+sitting pretty
+in the pink
+in good spirits
+in fine spirits
+high spirited
+good humored
+good humoured
+good natured
+sweet tempered
+even tempered
+at ease
+well content
+triumphal
+victorious
+celebratory
+celebrating
+partying
+whooping
+cheering
+laughing out loud
+chuckling
+giggling
+grinning from ear to ear
+smiling from ear to ear
+bouncing off the walls
+floating
+soaring
+high
+stoked out
+hyped up
+fired up
+revved up
+juiced
+wired
+charged up
+pumped up
+psyched up
+groovy
+peachy
+peachy keen
+hunky dory
+fine and dandy
+dandy
+swell
+grand
+great
+fab
+fabulous
+wonderful
+marvelous
+terrific
+super
+splendid
+brilliant
+ace
+awesome
+amazing
+stellar
+cracking
+like a kid at christmas
+like a kid on christmas morning
+pleased as pie
+pleased as a pig in muck
+gleeful as a child
+tickled to death
+tickled silly
+chuffed to bits
+over the rainbow
+in paradise
+in a good place
+in high feather
+in a merry mood
+in a good frame of mind
+feeling great
+feeling fine
+feeling groovy
+feeling blessed
+feeling lucky
+on top
+riding high
+flying
+lit up
+aglow
+glowy
+shining
+sparkling
+twinkly
+twinkling
+bright faced
+rosy cheeked
+heartwarmed
+warm hearted
+grateful hearted
+rewarded
+jammy
+energized
+energised
+invigorated
+refreshed
+revitalized
+rejuvenated
+hopeful
+enthusiastic
+amused
+playful
+frisky
+frolicsome
+sportive
+coltish
+kittenish
+skittish with joy
+waggish
+jokey
+jocular
+jocose
+gamesome
+larky
+light spirited
+lighthearted and gay
+insouciant
+nonchalant
+devil may care
+free and easy
+footloose
+fancy free
+footloose and fancy free
+free spirited
+unburdened
+unencumbered
+relieved
+reassured
+comforted
+consoled
+soothed
+blissed
+loved up
 # ---- more spellings for answers the list already has
 over the moon|over the moon with joy
 on cloud nine|cloud nine|on cloud 9|cloud 9|on a cloud|floating on a cloud|on cloud seven|sitting on cloud nine
@@ -139,7 +302,7 @@ On top of the world|top of the world|sitting on top of the world
 Exhilarated
 Enraptured
 Rhapsodic
-In raptures
+In raptures|in rapture
 Transported
 Enchanted
 Delirious|deliriously happy
@@ -216,3 +379,305 @@ Feeling good|feeling great|feeling fine|feeling groovy
 Heartened
 Vivacious
 Sparkly|sparkling
+happier
+happiest
+happily
+gladly
+joyfully
+cheerfully
+merrily
+blissfully
+cheerier
+good cheer
+glad of heart
+heart light
+gay hearted
+happy hearted
+joyful hearted
+sunny natured
+bright and cheerful
+bright spirited
+cheerful as a lark
+merry as a cricket
+merry as the day is long
+chirpy as a cricket
+happy as a dog with two tails
+happy as a kid in a candy store
+happy as can be
+glad as can be
+brimming with joy
+jumping up and down
+dancing with joy
+dancing in the streets
+sky high
+high as a kite
+on a natural high
+on an up
+up
+looking on the bright side
+glass half full
+good tempered
+in a sunny mood
+in a cheerful mood
+in a jolly mood
+in a festive mood
+in a party mood
+in excellent spirits
+in buoyant mood
+in fine fettle
+in fine form
+in good form
+on form|on good form
+on top form
+in the best of spirits
+light of spirit
+good spirited
+merrymaking|merry making|making merry
+reveling|revelling
+frolicking
+skipping
+whistling
+singing
+humming
+beaming from ear to ear
+all grins
+grinning like a cheshire cat|smiling like a cheshire cat
+purring
+glowing with happiness
+radiating joy
+lit up like a christmas tree
+delighted to bits
+thrilled to death
+thrilled beyond words
+pleased as anything
+ever so pleased
+chuffed to pieces
+super stoked
+buzzed
+buzzy
+exalted
+crowing
+rejoiceful
+triumphing
+glorying
+in bliss
+in transports of delight|in transports
+transported with joy
+carried away
+enthralled
+entranced
+captivated
+charmed
+delighting
+enthused
+lifted
+buoyed|buoyed up
+boosted
+encouraged
+perked up
+pepped up
+brightened
+lightened
+eased
+serene
+comfortable
+in ones element|in my element|in his element
+in my happy place|in a happy place
+living the dream
+living my best life
+having a ball
+having a blast
+having fun
+having a good time
+having a great time
+having a whale of a time
+having the time of my life
+enjoying oneself
+enjoying life
+loving life
+loving it
+laughing with joy
+full of laughter
+full of fun
+merrier
+merriest
+jollier
+jolliest
+holly jolly
+festal
+gala
+in holiday mood|in holiday spirit|in the holiday spirit
+in a celebratory mood
+glee filled
+bliss filled
+heavenly
+paradisiacal
+elysian
+idyllic
+halcyon
+golden
+rose colored|rose tinted
+light
+airy
+trouble free
+stress free
+easygoing|easy going
+mellow
+copacetic
+good
+feeling happy
+feeling joyful
+feeling cheerful
+feeling chipper
+feeling upbeat
+feeling on top of the world
+feeling wonderful
+feeling fantastic
+feeling terrific
+like a million dollars|feeling like a million dollars
+like a million bucks|feeling like a million bucks
+king of the world
+box of birds|happy as a box of birds
+box of fluffy ducks
+merry as a marriage bell
+blithe as a bird
+chirping
+chirrupy
+perked
+sparky
+sprightly
+vibrant
+bubbling|bubbling over
+fizzy|fizzing
+irrepressible
+bouncing
+zesty
+zingy
+full of pep
+full of vim
+full of zest
+shiny eyed
+sparkling eyed
+smiling faced
+smiley faced
+happy faced
+joysome
+appreciative
+favored|favoured
+auspicious
+propitious
+opportune
+timely
+providential
+serendipitous
+fortuitous
+apt
+fitting
+appropriate
+apposite
+well chosen
+befitting
+suitable
+willing
+glad to
+pleased to
+ready and willing
+game
+amenable
+tipsy
+tiddly
+squiffy
+thriving
+flourishing
+prospering
+blooming
+doing well
+eudaemonic|eudaimonic|eudemonic
+rhapsodical
+intoxicated with joy
+drunk with joy
+giddy with joy
+dizzy with joy
+delirious with joy
+mad with joy
+wild with joy
+crazy with joy
+beside myself|beside oneself
+overwhelmed with joy
+weeping with joy
+tears of joy
+happy tears|crying happy tears
+pleased with life
+content with life
+at one with the world
+at peace with the world
+nirvana|in nirvana
+pig heaven|in pig heaven
+heaven
+paradise
+in high glee
+in great glee
+in high good humor
+in fine humor
+fun loving
+fun
+sportful
+rollicking
+rollicksome
+roistering
+frolicky
+larking
+skylarking
+gamboling|gambolling
+capering
+prancing
+skipping with joy
+kicking up your heels
+whooping it up
+living it up
+painting the town red
+tail wagging|wagging its tail
+purring like a kitten
+happy bunny
+happy chappy
+happy soul
+joy|joyfulness
+glee
+bliss
+delight
+cheer
+happiness
+contentment
+elation
+euphoria
+jubilation
+mirth
+merriment
+gaiety
+felicity
+rapture
+exhilaration
+exultation
+high spirits
+good spirits
+jollity
+joviality
+cheerfulness
+gladness
+gleefulness
+lightheartedness
+buoyancy
+pleasure
+enjoyment
+satisfaction
+well being|wellbeing
+radiance
+happy as a pup
+pleased beyond measure
+more than happy
+more than pleased
+only too happy
+only too pleased
+only too glad
+delighted as can be
+pleased no end

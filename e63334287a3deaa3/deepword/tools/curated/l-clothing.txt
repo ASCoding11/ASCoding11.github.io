@@ -522,6 +522,2389 @@ vestment|alb|chasuble
 ushanka|trapper hat|russian hat|fur hat|earflap hat
 square academic cap|mortarboard
 
+# ---- added in batch 27: more everyday, sports, historic and world clothing
+Sweatshirt
+Ski socks
+Snowboard pants
+Snowboard jacket
+Snow gloves
+Sneakers
+Skate shoes
+Skater dress
+Skater skirt
+Slacks
+Sport shorts
+Soccer socks
+Slingbacks
+Slippers socks|slipper socks
+Smock dress
+Smock top
+Snood
+Socklets
+Sou'wester hat
+Spandex shorts
+Spaghetti strap top
+Spencer jacket
+Stays
+Stomacher
+Straitjacket
+Stovepipe hat
+String vest
+Strapless dress
+Studded belt
+Suede jacket
+Suede shoes
+Sun dress
+Sunbonnet
+Surcote
+Surf shorts|boardshorts|board shorts
+Suspender belt
+Sweater coat
+Sweatervest
+Swimdress
+Swim skirt
+Swim diaper
+Swing coat
+Swing dress
+Shirtdress|shirt dress
+Shoe covers
+Shooting jacket
+Shorts suit
+Shower cap
+Silk scarf
+Silk pajamas
+Silk robe
+Skeleton suit
+Skinny tie
+Sleeping gown
+Sleeveless dress
+Sleeveless top
+Sleeveless hoodie
+Slip skirt
+Slouch socks
+Slouchy beanie
+Smoking cap
+Soft shell jacket|softshell
+Sombrero cordobes
+Sport sandals
+Stocking cap
+Stretch pants
+Stirrup pants
+Student uniform
+Suit pants|suit trousers
+Summer dress
+Superhero costume
+Sweat jacket
+Sash belt
+Safari suit
+Sailor collar
+Sailor dress
+Sandshoes
+Sack dress
+Sack coat
+Saddle shoes
+Sampot
+Sarafan
+Scapular
+Schoolgirl uniform
+Scout uniform
+Scuba suit
+Seal-skin boots
+Sealskin coat
+Semi-formal dress
+Shako
+Shapewear
+Shooting gloves
+Shorty wetsuit
+Side cap
+Silk hat
+Ski cap
+Skimmer hat
+Skirt suit
+Slap sole shoes
+Sleeve garter
+Slip-on sneakers
+Slipper boots
+Slouch hat
+Smoking slippers
+Sneaker boots
+Snow bib
+Snow skirt
+Soccer shorts
+Split skirt
+Sporting kit
+Sports kit
+Spring coat
+Stadium jacket
+Stocking
+Stomacher bodice
+Straw sandals
+Stuff gown
+Sugegasa
+Suikan
+Sukajan
+Sumo belt|mawashi
+Swallowtail coat
+Sweatshirt dress
+Swimsuit cover-up
+# ---- everything else
+T-shirt|t shirt|tshirt
+Chambray shirt
+Denim shirt
+Western shirt
+Camp shirt
+Tuxedo shirt
+Ringer tee
+Raglan shirt
+Cowl neck sweater
+Fair Isle sweater
+Jumper
+Tracksuit top
+Joggers
+Daisy dukes
+Culotte shorts
+Compression shorts
+Compression shirt
+Cycling jersey
+Bib shorts
+Golf pants
+Riding jacket
+Hunting jacket
+Chore coat
+Work shirt
+Steel-toe boots
+Fishing vest
+Life jacket|life vest
+Waistcoat
+Sports top
+Crop hoodie
+Tunic dress
+Shift top
+Peasant blouse
+Wrap top
+Bodycon dress
+Bridesmaid dress
+Quinceanera dress
+Christening gown
+Baptismal gown
+Tea dress
+Flapper dress
+Prairie dress
+Babydoll dress
+Empire dress
+Fit and flare dress
+Mermaid dress
+Tulle skirt
+Tartan trousers|trews
+Trousers
+Slim-fit trousers
+Pleated trousers
+Flared jeans|flares
+Ripped jeans
+Distressed jeans
+Carpenter pants
+Painter pants
+Paperbag pants
+Loungewear
+Hiking pants
+Convertible pants|zip-off pants
+Moon boots
+Desert boots
+Chukka boots
+Go-go boots
+Biker boots
+Hightops|high-tops
+Trainers
+Air Jordans
+Derby shoes
+Monk shoes
+Platforms
+Peep-toe heels
+Mary Janes
+Driving shoes
+Water shoes
+Climbing shoes
+Bowling shoes
+Golf shoes
+Cycling shoes
+Ski boots
+Toe shoes
+Jazz shoes
+Wooden shoes
+Opanci
+Waraji
+Jika-tabi|tabi
+Tabi socks
+Garter belt
+Long johns
+Vest undershirt
+Boyshorts
+Bikini briefs
+Pasties
+Corselet
+Teddy
+Bed jacket
+Bathrobe
+Nightcap
+Baby romper
+Christening bonnet
+Hazmat suit
+Welding apron
+Butcher's apron
+Chef pants
+Nurse's uniform
+Dress uniform
+Battle dress
+Camouflage|camo
+Ghillie suit
+Bulletproof vest|body armor|stab vest
+Flak jacket
+Pilot jacket
+Aviator jacket
+Coach jacket
+Racing suit
+Fire suit
+Firefighter turnout gear|bunker gear
+Astronaut suit
+Diving suit
+Survival suit
+Car coat
+Chesterfield coat
+Crombie
+Ulster coat
+Inverness cape
+Opera cape
+Polo coat
+Covert coat
+Reefer jacket
+Wrap coat
+Cocoon coat
+Teddy coat
+Fur stole
+Sable coat
+Cape coat
+Mantilla
+Wrap shawl
+Ascot tie
+Necktie
+String tie
+Bolo
+Waist belt
+Cummerbund sash
+Obi belt
+Corset belt
+Money belt
+Utility belt
+Garter sleeve
+Arm sleeves
+Gardening gloves
+Rubber gloves
+Boxing gloves
+Batting gloves
+Goalkeeper gloves
+Baseball cap
+Five-panel cap
+Bucket hat|fishing hat
+Sun cap
+Baker boy cap
+Ivy cap
+Gatsby cap
+Peaked cap
+Kepi
+Garrison cap
+Forage cap
+Beret cap
+Bowler|derby hat
+Trilby hat
+Porkpie hat
+Fedora hat
+Akubra
+Gaucho hat
+Cloche
+Pillbox
+Fascinator hat
+Sinamay hat
+Church hat
+Aviator hat
+Chullo
+Balaclava hat
+Pith hat
+Conical hat|rice hat|non la
+Coolie hat
+Kasa
+Jingasa
+Cavalier hat
+Musketeer hat
+Capotain
+Pilgrim hat
+Coonskin cap
+Davy Crockett hat
+Beanie hat
+Propeller beanie
+Graduation cap|mortarboard
+Party hat
+Headdress
+War bonnet
+Feather headdress
+Bobby socks
+Agbada
+Kaftan dress
+Gele
+Iro and buba
+Kanga wrap
+Kikoi
+Kitenge
+Shweshwe dress
+Shuka cloth
+Gandoura
+Bisht
+Ghutra
+Agal
+Chapan
+Tubeteika|doppa
+Papakha
+Chokha
+Arkhalig
+Deel
+Kalpak
+Ao ba ba
+Baro't saya
+Sarong kebaya
+Batik shirt
+Songkok
+Peci
+Tengkolok
+Baju kurung
+Baju kebaya
+Longyi
+Pha sin
+Chut thai
+Sabai
+Gho
+Kira
+Chuba
+Tibetan chuba
+Phulkari
+Ghagra
+Ghagra choli
+Anarkali
+Churidar
+Patiala salwar
+Achkan
+Bandhgala
+Jodhpuri suit
+Angarkha
+Pheta
+Pagri|pagdi
+Safa
+Topi
+Gandhi cap
+Nehru cap
+Lungi wrap
+Mundu neriyathu
+Pattu pavadai
+Half sari
+Langa voni
+Saree
+Sherwani suit
+Kurta pajama
+Pathani suit
+Hanfu
+Tangzhuang
+Changshan
+Ruqun
+Shenyi
+Magua
+Zhongshan suit
+Mandarin jacket
+Cheongsam dress
+Kimono jacket
+Haori
+Happi coat
+Jinbei
+Furisode
+Uchikake
+Hakama pants
+Montsuki
+Hachimaki
+Fundoshi
+Durumagi
+Jeogori
+Chima
+Gat hat
+Hanbok dress
+Lederhosen shorts
+Tracht
+Loden coat
+Janker
+Trachtenhut
+Alpine hat
+Kilt hose
+Ghillie brogues
+Glengarry
+Balmoral bonnet
+Arisaid
+Gansey
+Guernsey
+Breton shirt|marinière
+Espadrilles
+Bourka
+Klompen
+Volendam costume
+Bunad
+Gakti
+Folkdräkt
+Lusekofte
+Sarafan dress
+Kokoshnik
+Valenki
+Lapti
+Telogreika
+Ushanka hat
+Vyshyvanka
+Sharovary
+Kontusz
+Żupan
+Delia
+Kozhukh
+Fustanella
+Tsarouhi
+Vraka
+Poturi
+Šajkača
+Entari
+Khimar
+Burkini
+Swim leggings
+Dance tights
+Ballet tights
+Leg wraps
+Unitard suit
+Catsuit
+Zentai
+Morphsuit
+Animal onesie
+Kigurumi
+Mascot costume
+Clown suit
+Santa suit
+Elf costume
+Pirate costume
+Ghost costume
+Witch costume
+Toga costume
+Peasant dress
+Medieval dress
+Gambeson
+Coif
+Codpiece
+Braies
+Chausses
+Houppelande
+Cotehardie
+Chaperon
+Hennin
+Partlet
+Jerkin vest
+Pourpoint
+Paned hose
+Trunk hose
+Slops
+Galligaskins
+Pantaloons
+Knee breeches
+Culottes breeches
+Justaucorps
+Banyan
+Robe a la francaise
+Sack-back gown
+Polonaise
+Mantua
+Pannier
+Bustle dress
+Walking dress
+Tea gown
+Riding habit
+Norfolk jacket
+Lounge suit
+Two-piece suit
+Pantsuit|pant suit
+Power suit
+Leisure suit
+Velour tracksuit
+Windbreaker pants
+Nylon pants
+Parachute jacket
+Anorak jacket
+Poncho liner
+Waterproofs
+Oilskin
+Drizabone
+Barbour jacket
+Quilted jacket
+Parka coat
+Fishtail parka
+Snorkel parka
+Blanket coat
+Hudson's Bay coat
+Capote
+Buckskin
+Buckskin jacket
+Fringe jacket
+Poncho sweater
+Twinset
+Shrug cardigan
+Bolero jacket
+Cropped jacket
+Boxy jacket
+Corduroy jacket
+Velvet blazer
+Linen suit
+Seersucker suit
+Sharkskin suit
+White tie
+Black tie
+Tailcoat suit
+Frock
+Smock frock
+Undershirt vest
+Racerback tank
+Tube dress
+Off-shoulder top
+Cold-shoulder top
+Bustier
+Basque top
+Lace top
+Mesh top
+Fishnet top
+Crochet top
+Knit top
+Hoodie dress
+Tee dress
+Polo dress
+Denim dress
+Overall dress
+Jumper skirt
+Kilt skirt
+Puffball skirt
+Bubble skirt
+Prairie skirt
+Broomstick skirt
+Peasant skirt
+Tiered skirt
+Ruffle skirt
+Mermaid skirt
+Hobble skirt
+Circle skirt
+Leather skirt
+Cargo skirt
+Micro mini
+Boy shorts
+Sleep shorts
+Pajama shorts
+Sackcloth
+Sagum
+Samfu
+Sandal boots
+Sari blouse
+Sarouel
+Satin dress
+Scrub cap
+Scrub top
+Scrub pants
+Selendang
+Serwal
+Shenti
+Shirtwaist
+Shooting socks
+Shuba
+Sideless surcoat
+Silk stockings
+Silk tie
+Siren suit
+Ski bib
+Skivvy
+Slipover
+Slouch boots
+Snow hat
+Snowmobile suit
+Sola topi
+Sombrero vueltiao
+Sontag
+Soutane
+Spandex
+Spanx
+Splash pants
+Stadium coat
+Stockinette cap
+Storm coat
+Stretch jeans
+String bikini
+Strides
+Stroller jacket
+Sunday best
+Superhero suit
+Surgical gown
+Surgical cap
+Suspender skirt
+Swagger coat
+Sweater jacket
+Sweater cape
+Swim jammers|jammers
+Swing skirt
+Saya
+Sindhi topi
+Sotana
+Sudra
+Surtout
+Sugarloaf hat
+Sock boots
+Sock sneakers
+Sailor top
+Satin pajamas
+Silk slip
+Shirred dress
+Spectator shoes
+Sperry
+Skechers
+Stan Smiths
+Adidas Superstars
+Sabot shoes
+Shepherd's cloak
+Shearling boots
+Sheer top
+Shell parka
+Shoulder cape
+Sleeved vest
+Slipper shoes
+Smocked dress
+Snow mittens
+Soccer kit
+Sun shirt
+Sun sleeves
+Surf suit
+Sweat top
+Sweater set
+Sheepskin boots
+Sheepskin slippers
+Silk kimono
+Skating dress
+Skating skirt
+Ski parka
+Spring jacket
+Sun bonnet
+Sunsuit
+Surf hat
+Sabaton
+Sallet
+Sack suit
+Safari shirt
+Safari shorts
+Safety boots
+Safety helmet
+Safety jacket
+Safety shoes
+Safety gloves
+Sailor pants
+Sailor shirt
+Sailor blouse
+Samue
+Santa hat
+Sarong skirt
+Sarong dress
+Satin gloves
+Satin robe
+Satin skirt
+Satin blouse
+Satin jacket
+Scally cap
+Scarf top
+School tie
+School shoes
+School skirt
+School jumper
+School shirt
+School shorts
+School hat
+School dress
+School socks
+Scoop neck top|scoop neck tee
+Scrum cap
+Scuffs
+Sea boots
+Seaboot socks
+Seamless leggings
+Seamless underwear
+Seersucker shirt
+Seersucker shorts
+Seersucker jacket
+Seersucker dress
+Sequin dress|sequined gown
+Sequin top
+Sequin skirt
+Sequin jacket
+Serge suit
+Service cap
+Service dress
+Service uniform
+Shade hat
+Shaggy coat
+Sharara
+Shawl collar cardigan
+Shawl collar sweater
+Sheepskin gloves
+Sheepskin hat
+Sheepskin mittens
+Sheepskin vest
+Shell top
+Shell pants
+Sherpa hoodie
+Sherpa vest
+Sherpa pullover
+Shetland sweater
+Shift
+Shin guards|shin pads
+Shirtfront
+Shirt stays
+Shoe boots|shooties
+Shooting vest
+Shooting coat
+Shooting breeks
+Shop coat
+Shop apron
+Short skirt
+Short dress
+Short coat
+Short jacket
+Short pants
+Short socks
+Short boots
+Short gloves
+Shoulder pads
+Shoulder wrap
+Shower shoes|shower sandals|shower slides
+Shroud
+Side zip boots
+Silk blouse
+Silk dress
+Silk shirt
+Silk gown
+Silk gloves
+Silk nightgown
+Silk skirt
+Silk top
+Silk camisole
+Silk boxers
+Silk cravat
+Silk shawl
+Silk sari
+Silk suit
+Silk vest
+Silk jacket
+Silk trousers|silk pants
+Silk underwear
+Silk socks
+Silk turban
+Silk headscarf
+Six panel cap
+Skate socks
+Skate hoodie
+Skating tights
+Skating boots
+Skeleton costume
+Ski mittens
+Ski helmet
+Ski sweater
+Ski vest
+Ski shell
+Ski salopettes
+Ski overalls
+Ski thermals
+Ski base layer
+Skimmers|skimmer shoes
+Skinny pants|skinny trousers
+Skinny chinos
+Skinny scarf
+Skinny belt
+Skirted swimsuit
+Skirted leggings
+Skirted bikini
+Slash neck top
+Sleep cap
+Sleep pants
+Sleep set
+Sleep socks
+Sleep romper
+Sleep sack
+Sleeper
+Sleeveless sweater
+Sleeveless jacket
+Sleeveless blouse
+Sleeveless vest
+Sleeveless turtleneck
+Sleeveless jumpsuit
+Sleeveless cardigan
+Sleeveless coat
+Sleeveless undershirt
+Slim jeans|slim fit jeans
+Slim fit shirt
+Slim fit suit
+Slim tie
+Slingback heels|slingback pumps
+Slingback sandals
+Slingback flats
+Slip on loafers
+Slip on boots
+Slit skirt
+Slit dress
+Slogan tee|slogan t shirt
+Sloppy joe
+Slouch pants
+Smart shoes
+Smart trousers
+Smart shirt
+Smock shirt
+Smocked top
+Smoking suit
+Snakeskin boots
+Snakeskin shoes
+Snakeskin jacket
+Snap pants
+Snap button shirt
+Sneaker socks
+Sneaker wedges
+Snow coat
+Snowshoes|snow shoes
+Snow cap
+Snow parka
+Snowboard boots
+Snowboard gloves
+Snowboard mittens
+Snowboard bib
+Snuggie
+Soccer shirt
+Soccer uniform
+Soccer shoes
+Sock liners
+Sock suspenders
+Sock shoes
+Sock slippers
+Soft cap
+Softball jersey
+Softball pants
+Softball uniform
+Softball cleats
+Softshell pants
+Softshell vest
+Space helmet
+Space boots
+Spaghetti strap dress
+Spaghetti top
+Spandex leggings
+Spandex suit
+Spandex pants
+Spandex bodysuit
+Sparkly dress
+Speedsuit|speed suit|speed skating suit
+Spiked heels|spike heels
+Spikes|track spikes
+Splash suit
+Splash jacket
+Split toe socks
+Split sole shoes
+Sport shirt|sports shirt
+Sports socks
+Sports vest
+Sports cap
+Sports leggings
+Sports tights
+Sports hijab
+Sports skirt
+Sports pants
+Sports hoodie
+Sporran
+Square neck top
+Square scarf
+Square toe boots
+Square toe shoes
+Squash shoes
+Stacked heels|stack heels
+Stage costume
+Starter jacket
+Stay ups
+Steel toe shoes
+Stiletto boots
+Stiletto pumps
+Stirrup leggings
+Stirrup socks
+Stirrup tights
+Stock tie
+Stock
+Stockman coat
+Stola
+Stonewashed jeans
+Storm jacket
+Storm hood
+Stovepipe pants|stovepipe jeans
+Straight jeans
+Straight leg pants|straight leg trousers
+Straight skirt
+Strapless top
+Strapless gown
+Strapless jumpsuit
+Strapless bikini
+Strapless swimsuit
+Strappy sandals
+Strappy heels
+Strappy top
+Strappy dress
+Straw bonnet
+Straw fedora
+Straw cowboy hat
+Straw visor
+Stretch leggings
+Stretch trousers
+Stretch top
+Striped sweater
+Striped tie
+Striped socks
+Striped scarf
+Striped dress
+Striped suit
+Striped pajamas
+Striped top|striped tee
+Striped blazer
+Striped pants
+String top
+Structured blazer
+Studded jacket
+Studded boots
+Suba
+Subfusc
+Suede boots
+Suede coat
+Suede skirt
+Suede vest
+Suede gloves
+Suede loafers
+Suede pants
+Suede dress
+Suede chaps
+Suede moccasins
+Suede sneakers
+Suit vest
+Suit of armor|suit of armour
+Suit skirt
+Suit shorts
+Summer hat
+Summer suit
+Summer shorts
+Summer top
+Summer shirt
+Summer skirt
+Summer jacket
+Summer scarf
+Summer uniform
+Summer pajamas
+Summer sandals
+Summer kimono
+Sun gloves
+Sun hoodie
+Sun top
+Sun romper
+Sun skirt
+Sunday dress
+Sunday suit
+Sunday hat
+Super skinny jeans
+Support hose|support stockings
+Support tights
+Support socks
+Surcingle belt
+Surf shirt
+Surf trunks
+Surf booties|surf boots
+Surf leggings
+Surf poncho
+Surf tee|surf top
+Surgical mask
+Surgical scrubs
+Surgical gloves
+Surgical boots
+Surplice top
+Suspender pants
+Suspender shorts
+Suspender tights
+Suspender dress
+Swaddle|swaddling clothes|swaddling bands
+Swallowtail
+Sweat socks
+Sweat vest
+Sweat skirt
+Sweat set
+Sweater skirt
+Sweater tights
+Sweater shawl
+Sweater poncho
+Sweater leggings
+Sweater pants
+Sweater shorts
+Sweater tank
+Sweater hoodie
+Sweater blazer
+Sweater tunic
+Sweater wrap
+Sweetheart top
+Swim bottoms
+Swim top
+Swim tights
+Swim socks
+Swim shoes
+Swim vest
+Swim romper
+Swim tank
+Swim tunic
+Swim capris
+Swim hijab
+Swim gloves
+Swing top
+Swing jacket
+Swing tee
+Swing tank
+Swing trousers
+Sword belt
+Sacque
+Schaube
+Shendyt
+Shirtwaist dress
+Slashed doublet
+Sleeveless jerkin
+Smallclothes
+Solitaire
+Spatterdashes
+Steinkirk
+Subligaculum
+Subucula
+Supertunic
+Supportasse
+Strophium
+Soccus
+Solea
+Sticharion|stikharion
+Skufia|skufiya
+Saturno
+Sheitel
+Sadri
+Suea pat
+Sbai
+Samloy
+Sablay
+Sokutai
+Susohiki
+Shiromuku
+Sarashi
+Setta
+Seifuku|sailor fuku
+Sashinuki
+Sokgot
+Satgat
+Samo
+Sagyusam
+Seuranchima
+Sokchima
+Shayla
+Shamma
+Sukman
+Svita
+Sorochka
+Shapka
+Skaut
+Selbu mittens
+Setesdal sweater
+Skotthufa
+Skautbuningur
+Sombrero de charro
+Sealskin parka
+Sealskin mittens
+Stubbies
+Sliding shorts|sliding pants
+Stirrups
+Sanitary socks
+Sailing jacket
+Sailing gloves
+Sailing boots
+Sailing smock
+Spray top|spray jacket
+Spray skirt
+Show jacket|show coat
+Show shirt
+Skydiving suit
+Sauna suit
+Scuba boots
+Scuba gloves
+Scuba hood
+Semi dry suit|semidry suit
+Shortie
+Spring suit
+Steamer wetsuit|steamer
+Stinger suit
+Soakers
+Scratch mittens
+Soft sole shoes
+Stretchie
+Santa costume
+Scarecrow costume
+Sailor costume
+Showgirl costume
+Samurai armor|samurai armour
+Sorcerer hat
+Spectators
+Sambas|adidas sambas
+Sauconys|saucony
+Sorel boots|sorels
+Sperry top siders|top siders
+Salomon boots
+Shox|nike shox
+Saltwater sandals
+Slanket
+Skins
+Step ins|stepins
+Shimmy
+Shawl collar tuxedo
+Shadbelly
+Sarong pants
+Sailor jacket
+Sailor trousers
+Sack jacket
+Sealskin jacket
+Sealskin cap
+Sealskin gloves
+Seamed stockings
+Seamless tights
+Sheer tights
+Sheer stockings
+Sheer blouse
+Sheer dress
+Sheer robe
+Shearling vest
+Shearling gloves
+Shearling slippers
+Shearling hat
+Shepherds smock
+Shrug sweater
+Side slit skirt
+Silk bonnet
+Silk durag
+Silk kurta
+Silk lehenga
+Silk tunic
+Silk waistcoat
+Skater shorts
+Skort romper
+Sleep hat
+Sleep gown
+Sleeved blanket
+Slip on sandals
+Slip on mules
+Slipper sandals
+Slouch cardigan
+Slub tee
+Snow overalls
+Snowboard hoodie
+Snowboard helmet
+Soccer pants
+Soccer jacket
+Soccer gloves
+Soft shell coat
+Spa robe
+Spa slippers
+Sparring gloves
+Sparring helmet
+Spider man costume|spiderman costume
+Sport hat
+Sport sneakers
+Sport suit
+Sport tank
+Sport tee
+Sport vest
+Spring dress
+Spring scarf
+Squall jacket
+Stand collar shirt
+Storm boots
+Storm trousers
+Straight dress
+Straw sun hat
+Stretch belt
+Stretch skirt
+Stretch shorts
+Stretch dress
+Sun protection shirt
+Surf jacket
+Surf rash vest
+Surfer shorts
+Swagger jacket
+Swim jacket
+Swim parka
+Swim poncho
+Swim robe
+Swimming gloves
+Swimming socks
+Peignoir
+Jockstrap
+Mid layer
+Raglan coat
+Pea jacket
+Donkey jacket
+Hold ups
+Engineer boots
+Thongs
+Tevas
+Blouson
+Kimono cardigan
+Baseball pants
+Rugby jersey
+Rugby shorts
+Booty shorts
+Clam diggers
+Plus fours
+Plus twos
+Breeks
+Long underwear
+Treggings
+Footless tights
+Opaque tights
+Bodystocking
+Trouser suit
+Double breasted suit
+Dinner suit
+Morning dress
+Underskirt
+Babydoll
+Bootees|booties
+Muff
+Tippet
+Jabot
+Dickey
+Detachable collar
+Pocket square
+Holoku
+Kamiks
+Atigi
+Watch cap
+Cork hat
+Opera hat
+Academic hood
+Clerical collar|dog collar
+Cope
+Zucchetto
+Biretta
+Kittel
+Tichel
+Tzitzit
+Gartel
+Kapote
+Bekishe
+Rekel
+Patka
+Ghoonghat
+Odhni
+Langot
+Jama
+Choga
+Pheran
+Pakol
+Perahan tunban
+Chadri
+Paranja
+Burnous
+Haik
+Tagelmust
+Litham
+Takchita
+Wrapper
+Fila
+Isiagu
+Gomesi
+Habesha kemis
+Netela
+Palla
+Tunica
+Chlamys
+Exomis
+Pileus
+Paenula
+Lacerna
+Caligae
+Calcei
+Cothurnus|buskin
+Braccae
+Kalasiris
+Nemes
+Cotte
+Bliaut
+Gipon
+Liripipe
+Barbette
+Crespine
+Caul
+Gorget
+Hauberk
+Chainmail|chain mail|mail shirt
+Cuirass
+Breastplate
+Greaves
+Vambrace
+Helmet
+Bum roll
+Mandilion
+Pelisse
+Redingote
+Paletot
+Havelock
+Pantalettes
+Poke bonnet
+Fichu
+Tucker
+Mantelet
+Dolman
+Oxford bags
+Drape suit
+Cigarette pants
+Hammer pants
+Acid wash jeans
+Fleece vest
+V neck sweater
+Argyle sweater
+Wool sweater
+Mohair sweater
+Angora sweater
+Tie neck blouse
+Wrap blouse
+Lumberjack shirt
+Band tee|band t shirt|concert tee
+Pocket tee
+Housedress
+Duster dress
+Opera coat
+Evening wrap
+Bed socks
+Dance belt
+Ballet wrap
+Wrap cardigan
+Character shoes
+Jazz pants
+Yoga top
+Yoga shorts
+Gym leggings
+Running tights
+Running vest
+Running jacket
+Cycling bib
+Cycling cap
+Cycling gloves
+Cycling jacket
+Triathlon suit|trisuit|tri suit
+Judogi
+Karategi
+Hakama skirt
+Fencing jacket
+Fencing mask
+Fencing breeches
+Plastron
+Jockey silks
+Riding helmet
+Riding gloves
+Hunt coat
+Hacking jacket
+Tweed cap
+Tweed suit
+Wax jacket
+Field coat
+Game vest
+Fishing shirt
+Golf shorts
+Golf glove
+Golf cap
+Golf visor
+Tennis shorts
+Tennis whites
+Cricket whites
+Cricket jumper
+Cricket cap
+Baggy green
+Rugby boots
+Hockey socks
+Hockey pants
+Hockey gloves
+Goalie mask
+Football pants
+Football pads
+Football helmet
+Batting helmet
+Catchers mask
+Umpire uniform
+Referee shirt|referee jersey
+Majorette uniform
+Band uniform
+Marching band uniform
+Letter sweater
+Lettermans sweater
+Gym uniform|pe kit|gym kit
+Lab apron
+Dentist coat
+Flight helmet
+G suit
+Pressure suit
+Bomb suit
+Bee suit|beekeeper suit
+Beekeeper veil
+Clean room suit|bunny suit
+Chef apron
+Waiter apron
+Bistro apron
+Barista apron
+Cobbler apron
+Kneepads|knee pads
+Elbow pads
+Raincoat poncho
+Rain suit
+Rain bonnet
+Saddle oxfords
+Safari dress
+Safari vest
+Sailcloth trousers
+Sailor suit dress
+Salwar pants
+Sandalfoot tights
+Sarong wrap
+Satin bomber
+Satin dressing gown
+Satin nightgown
+Satin shirt
+Satin shorts
+Satin slippers
+Satin trousers|satin pants
+Satin tie
+Satin waistcoat
+Scarf hood|hooded scarf
+Scarf shawl
+Scarf wrap
+School cap
+School cardigan
+School coat
+School trousers|school pants
+School pinafore
+School scarf
+School sweater
+School tights
+School tunic
+Scottish bonnet|scotch bonnet cap
+Scout hat
+Scout neckerchief
+Scout shirt
+Scout shorts
+Scrub jacket
+Scrub hat
+Scrub dress
+Seamans jersey
+Sequin leggings
+Sequin shorts
+Sequin blazer
+Sequin jumpsuit
+Sequin pants|sequin trousers
+Sequin vest
+Shalwar suit
+Sharkskin jacket
+Shearling collar jacket
+Shearling moccasins
+Shearling mittens
+Shell blouse
+Shell coat
+Shell gilet
+Shell trousers
+Shepherds hat
+Shepherds coat
+Sherpa coat
+Sherpa hat
+Sherpa pants
+Sherpa slippers
+Shirt vest
+Shirtwaist blouse
+Shoe gaiters
+Short robe
+Short sleeve blouse
+Short sleeve dress
+Short sleeve hoodie
+Short sleeve polo
+Short sleeve sweater
+Short sleeve button up
+Short suit
+Short trousers
+Short tunic
+Short veil
+Short wetsuit
+Short kilt
+Shoulder shawl
+Show costume
+Showerproof coat
+Side stripe pants|side stripe trousers
+Side tie top
+Silk bathrobe|silk dressing gown
+Silk bomber
+Silk cape
+Silk cheongsam
+Silk coat
+Silk kaftan
+Silk leggings
+Silk long johns
+Silk nightshirt
+Silk sarong
+Silk shorts
+Silk slippers
+Silk stole
+Silk thermals
+Silk veil
+Silk wrap
+Skate jacket
+Skate pants
+Skate tee
+Skating costume
+Skating leotard
+Skating pants
+Ski anorak
+Ski balaclava
+Ski coat
+Ski headband
+Ski jumper
+Ski leggings
+Ski shorts
+Ski tights
+Ski top
+Ski tuque|ski toque
+Skinny suit
+Skirt set
+Skirted suit
+Skiwear
+Skull beanie
+Skull mask
+Sleep dress
+Sleep jumpsuit
+Sleep leggings
+Sleep robe
+Sleep tank
+Sleep top
+Sleep vest
+Sleeved poncho
+Sleeveless bodysuit
+Sleeveless gown
+Sleeveless kimono
+Sleeveless kurta
+Sleeveless parka
+Sleeveless polo
+Sleeveless pullover
+Sleeveless romper
+Sleeveless tunic
+Sleeveless wetsuit
+Sleeveless blazer
+Sleeveless duster
+Slim blazer
+Slim chinos
+Slim joggers
+Slim suit
+Slinky dress
+Slip gown
+Slip on clogs
+Slip on flats
+Slip on trainers
+Slip top
+Slouch tee
+Slouchy cardigan
+Slouchy sweater
+Slouchy pants
+Slouchy boots
+Smart dress
+Smart skirt
+Smart suit
+Smock apron
+Smock coat
+Smoking gown
+Smoking robe
+Snake boots
+Snap shirt
+Snap front shirt
+Sneaker heels
+Sneaker mules
+Sneaker sandals
+Snorkel jacket
+Snorkel coat
+Snow gaiters
+Snow leggings
+Snow shell
+Snow shorts
+Snow socks
+Snow vest
+Snowboard coat
+Snowboard socks
+Snowboard suit
+Snowboard shell
+Soccer cap
+Soccer scarf
+Soccer top
+Soccer hoodie
+Soccer tracksuit
+Sock monkey hat
+Sock tights
+Soft collar shirt
+Softball cap
+Softball socks
+Softball shorts
+Softball visor
+Soldier cap
+Soldier hat
+Soldier jacket
+Spanish hat
+Spanish mantilla
+Spanish dress
+Spandex top
+Spandex tights
+Spandex unitard
+Spandex skirt
+Spandex dress
+Sparkly top
+Sparkly shoes
+Sparkly skirt
+Sparkly jacket
+Speedo briefs
+Speedo jammers
+Spiked boots
+Spiked jacket
+Spiked shoes
+Spin shoes
+Spinning shoes
+Splash top
+Splash trousers
+Split dress
+Split shorts
+Sporting cap
+Sporting jacket
+Sports blazer
+Sports dress
+Sports gloves
+Sports headband
+Sports kilt
+Sports sandals
+Sports sweater
+Sports tank
+Sports tee
+Sports trousers
+Sports tunic
+Sports visor
+Spotted tie
+Spring boots
+Spring cardigan
+Spring hat
+Spring shoes
+Spring sweater
+Spring top
+Squall parka
+Square dance dress
+Square dance skirt
+Stable jacket
+Staff uniform
+Stage dress
+Stage outfit
+Stage suit
+Steel cap boots
+Steel toe sneakers
+Steel helmet
+Stevedore cap
+Steward uniform|stewardess uniform
+Stiff collar
+Stocking hat
+Stocking mask
+Storm cap
+Storm hat
+Storm parka
+Storm shell
+Storm suit
+Storm vest
+Strapless romper
+Strapless bodysuit
+Strapless maxi dress
+Strappy bodysuit
+Strappy flats
+Strappy tank
+Strappy wedges
+Strappy pumps
+Straw cap
+Straw cloche
+Straw panama
+Straw trilby
+Straw slippers
+Straw cape|mino
+Straw raincoat
+Street shoes
+Stretch blazer
+Stretch chinos
+Stretch shirt
+Stretch suit
+Stretch tights
+Stretch vest
+Stretch boots
+String gloves
+String shirt
+Striped apron
+Striped cardigan
+Striped hoodie
+Striped jersey
+Striped jacket
+Striped jumper
+Striped leggings
+Striped polo
+Striped pullover
+Striped shorts
+Striped skirt
+Striped stockings
+Striped tights
+Striped trousers
+Striped waistcoat
+Striped vest
+Striped romper
+Striped bikini
+Striped swimsuit
+Striped onesie
+Striped beanie
+Student cap
+Studded gloves
+Studded heels
+Studded vest
+Studded sandals
+Studded sneakers
+Stunt suit
+Suede blazer
+Suede brogues
+Suede cap
+Suede heels
+Suede hat
+Suede mittens
+Suede oxfords
+Suede pumps
+Suede sandals
+Suede shirt
+Suede shorts
+Suede slippers
+Suede trousers
+Suede trainers
+Suede waistcoat
+Suede chukkas
+Suede desert boots
+Suit blazer
+Suit dress
+Suit shirt
+Suit top
+Suit waistcoat
+Summer blazer
+Summer blouse
+Summer cardigan
+Summer coat
+Summer frock
+Summer gloves
+Summer gown
+Summer robe
+Summer shoes
+Summer socks
+Summer sweater
+Summer tee
+Summer trousers|summer pants
+Summer vest
+Summer wrap
+Summer yukata
+Sumo loincloth
+Sun cape
+Sun jacket
+Sun pants
+Sun shorts
+Sun tee
+Sun veil
+Sunday bonnet
+Sunday shoes
+Surf cap
+Surf gloves
+Surf hood
+Surf hoodie
+Surf pants
+Surf sandals
+Surf shoes
+Surf socks
+Surf vest
+Surfwear
+Surgeons cap
+Surgeons gown
+Surgical hood
+Surgical jacket
+Surgical shoes
+Surgical stockings
+Survival jacket
+Survival vest
+Suspender jeans
+Suspender jumpsuit
+Suspender romper
+Suspender leggings
+Swallow tail jacket
+Swat uniform
+Swat vest
+Sweat dress
+Sweat leggings
+Sweat romper
+Sweat trousers
+Sweater cap
+Sweater gloves
+Sweater gown
+Sweater hat
+Sweater mittens
+Sweater robe
+Sweater romper
+Sweater scarf
+Sweater socks
+Sweater top
+Swim boardshorts
+Swim hat
+Swim hood
+Swim jumpsuit
+Swim nappy
+Swim pants
+Swim sandals
+Swim sarong
+Swim set
+Swim singlet
+Swim skort
+Swim wrap
+Swimming jammers
+Swimming leggings
+Swimming hat
+Swimming shoes
+Swimming vest
+Swimming dress
+Swimming skirt
+Swimming top
+Swing pants
+Swing shirt
+Swing blouse
+Swing cardigan
+Swing cape
+Safari boots
+Saffron robe
+Sandal heels
+Sandal wedges
+Santa boots
+Sari petticoat
+Sarong shorts
+Satin bow tie
+Satin cape
+Satin corset
+Satin gown
+Satin heels
+Satin pumps
+Satin scarf
+Satin top
+Sauna hat
+Sauna robe
+Scarf tie
+Scarf belt
+School kilt
+School boots
+School sandals
+School plimsolls
+School polo shirt
+School sweatshirt
+School fleece
+Scuba dress
+Scuba skirt
+Scuba leggings
+Scuba jacket
+Seal fur coat
+Security uniform
+Security vest
+Security jacket
+Sennit hat
+Sequin cap
+Sequin shoes
+Sequin scarf
+Sequin cardigan
+Sequin bodysuit
+Sequin leotard
+Sequin bolero
+Serge jacket
+Service shoes
+Service coat
+Service jacket
+Service hat
+Shaker sweater
+Shaker bonnet
+Shantung suit
+Sharkskin dress
+Shawl coat
+Shawl cardigan
+Shawl jacket
+Shawl vest
+Shearling aviator jacket
+Shearling bomber
+Shearling parka
+Shearling trapper hat
+Shearling clogs
+Sheath skirt
+Sheath gown
+Sheepskin earmuffs
+Sheepskin flying jacket
+Sheepskin moccasins
+Sheepskin waistcoat
+Sheer gloves
+Sheer shirt
+Sheer skirt
+Sheer socks
+Sheer cardigan
+Sheer kimono
+Sheer cover up
+Sheer bodysuit
+Sheer scarf
+Sheer shawl
+Sheer leggings
+Shell cordovan shoes
+Shell toe sneakers|shelltoes
+Sheriff hat
+Sheriff uniform
+Shirt apron
+Shirt bodysuit
+Shirt romper
+Shirt tunic
+Shoe liners
+Shooting hat|shooting cap
+Shooting jumper
+Shooting stockings
+Shooting suit
+Shooting trousers
+Short cape
+Short cardigan
+Short kimono
+Short kurta
+Short leggings
+Short overalls
+Short parka
+Short poncho
+Short pajamas|shortie pajamas|shorty pajamas
+Short sarong
+Short sleeve jumpsuit
+Short sleeve bodysuit
+Short sleeve cardigan
+Short sleeve henley
+Short sleeve tunic
+Short sleeve wetsuit
+Short tights
+Short trench coat
+Short wellies
+Shoulderless top
+Shower robe
+Shower wrap
+Shower slippers
+Shrug bolero
+Shrug jacket
+Side slit dress
+Side snap bodysuit
+Side snap pants
+Sikh turban
+Silk blazer
+Silk bow tie
+Silk caftan
+Silk dupatta
+Silk hanbok
+Silk hijab
+Silk jumpsuit
+Silk kerchief
+Silk longyi
+Silk neckerchief
+Silk obi
+Silk romper
+Silk sash
+Silk smoking jacket
+Silk suspenders
+Silk tank top
+Silk top hat
+Silk yukata
+Single breasted suit
+Single breasted jacket
+Single breasted coat
+Single breasted blazer
+Skate helmet
+Skate gloves
+Skater jeans
+Skater hoodie
+Skater pants
+Skater tee
+Ski beanie
+Ski bonnet
+Ski gaiter
+Ski gilet
+Ski glove liners
+Ski hoodie
+Ski jumpsuit
+Ski onesie
+Ski poncho
+Ski pullover
+Ski skirt
+Ski underwear
+Ski visor
+Skinny cargo pants
+Skinny cords
+Skinny dungarees
+Skinny joggers
+Skinny leggings
+Skinny overalls
+Skirt apron
+Skirt leggings
+Skirtall|skirt overalls
+Skirt pants
+Skirt shorts
+Skull scarf
+Skull bandana
+Sleep jacket
+Sleep kimono
+Sleep onesie
+Wearable sleeping bag|sleeping bag suit
+Sleeping cap
+Sleeping socks
+Sleeping suit
+Sleeping robe
+Sleeping shirt
+Sleeveless denim jacket
+Sleeveless flannel
+Sleeveless gilet
+Sleeveless henley
+Sleeveless jersey
+Sleeveless leotard
+Sleeveless mock neck
+Sleeveless puffer
+Sleeveless shell
+Sleeveless sweatshirt
+Sleeveless trench coat
+Sleeveless tuxedo shirt
+Sleeveless unitard
+Slide slippers
+Slim cargo pants
+Slim coat
+Slim dress
+Slim jacket
+Slim shorts
+Slim trousers
+Sling dress
+Slingback boots
+Slingback clogs
+Slingback espadrilles
+Slingback mules
+Slingback wedges
+Slingback kitten heels
+Slip on espadrilles
+Slip on moccasins
+Slip on oxfords
+Slip on wedges
+Slip on heels
+Slip on slippers
+Slip shorts
+Slipper clogs
+Slipper flats
+Slipper loafers
+Slipper mules
+Slipper moccasins
+Slouch jacket
+Slouch jeans
+Slouch top
+Slouch trousers
+Slouchy hat
+Slouchy hoodie
+Slouchy jeans
+Slouchy tee
+Slouchy jumper
+Smock blouse
+Smock skirt
+Smocked romper
+Smocked skirt
+Smocked blouse
+Smocked bishop dress
+Smoking tuxedo
+Snap cap
+Snap brim hat|snap brim fedora
+Sneaker clogs
+Sneaker flats
+Sneaker loafers
+Sneaker slippers
+Snood scarf
+Snorkel hood
+Snow beanie
+Snow cape
+Snow cloak
+Snow helmet
+Snow hood
+Snow onesie
+Snow poncho
+Snow sneakers
+Snow slippers
+Snow tuque|snow toque
+Snowboard beanie
+Snowboard mask
+Snowboard shorts
+Snowboard vest
+Snowboard onesie
+Snowmobile boots
+Snowmobile gloves
+Snowmobile helmet
+Snowmobile jacket
+Snowmobile bibs
+Snowshoe boots
+Soccer bib
+Soccer vest
+Soccer sweatshirt
+Sock booties
+Sock heels
+Sock loafers
+Sock sandals
+Sock trainers
+Soft boots
+Soft shell hoodie
+Soft shell trousers
+Soft shell gloves
+Softball jacket
+Softball hoodie
+Soldier boots
+Soldier helmet
+Space jacket
+Space gloves
+Spanish cape
+Spandex shirt
+Spandex jumpsuit
+Spandex catsuit
+Spandex leotard
+Sparkly leggings
+Sparkly heels
+Sparkly jumpsuit
+Sparkly gown
+Sparkly tights
+Spiked collar
+Split hem pants
+Split toe shoes
+Split toe boots
+Spongebag trousers|sponge bag trousers
+Spray pants
+Spring parka
+Spring raincoat
+Spring trench coat
+Spring vest
+Spring wetsuit
+Square neck dress
+Square neck bodysuit
+Square neck sweater
+Square neck tank
+Square cut trunks|square leg swimsuit
+Square toe heels
+Square toe loafers
+Square toe sandals
+Square toe mules
+Squash shorts
+Squash shirt
+Squash skirt
+Stable boots
+Stadium boots
+Stadium parka
+Stage shoes
+Stand collar coat
+Stand collar jacket
+Starched collar
+Starched shirt
+Starched apron
+Statement tee
+Stay up stockings
+Steampunk corset
+Steampunk hat
+Steel toe wellies
+Stewardess hat
+Stiletto sandals
+Stiletto mules
+Stiletto ankle boots
+Stocking boots
+Stocking suspenders
+Stockmans boots
+Storm gloves
+Storm mittens
+Storm pants
+Stovepipe trousers
+Straight cut jeans|straight fit jeans
+Straight leg chinos
+Straight leg cords
+Straight leg overalls
+Strap sandals
+Strap heels
+Strap top
+Strap dress
+Strapless mini dress
+Strapless midi dress
+Strapless tube top
+Strapless wedding dress
+Strapless prom dress
+Strapless leotard
+Strapless playsuit
+Strappy bikini
+Strappy bodycon dress
+Strappy camisole
+Strappy jumpsuit
+Strappy leotard
+Strappy maxi dress
+Strappy mules
+Strappy platforms
+Strappy stilettos
+Strappy sundress
+Strappy swimsuit
+Straw beach hat
+Straw bucket hat
+Straw gardening hat
+Straw lifeguard hat
+Straw pork pie hat
+Straw skirt
+Straw shoes
+Straw top hat
+Straw western hat
+Street dress
+Street jacket
+Street sneakers
+Stretch bodysuit
+Stretch cap
+Stretch corduroys
+Stretch gloves
+Stretch headband
+Stretch jacket
+Stretch joggers
+Stretch jumpsuit
+Stretch polo
+Stretch tee
+Stretch tunic
+Stretch velvet dress
+Structured coat
+Structured jacket
+Structured dress
+Structured cap
+Student gown
+Student blazer
+Studded cap
+Studded corset
+Studded cuffs
+Studded dress
+Studded flats
+Studded jeans
+Studded loafers
+Studded pumps
+Studded shirt
+Studded shorts
+Studded skirt
+Suede ankle boots
+Suede ballet flats
+Suede biker jacket
+Suede bomber jacket
+Suede booties
+Suede cowboy boots
+Suede fringe jacket
+Suede knee boots
+Suede leggings
+Suede mules
+Suede overshirt
+Suede platforms
+Suede shirt jacket
+Suede trench coat
+Suede trucker jacket
+Suede wedges
+Suit separates
+Summer cap
+Summer leggings
+Summer nightgown
+Summer overalls
+Summer poncho
+Summer romper
+Summer shawl
+Summer slippers
+Summer tunic
+Summer wetsuit
+Sumo suit
+Sun cover up
+Sun poncho
+Sun scarf
+Sun shawl
+Sun shield hat
+Sun wrap
+Sunburst pleated skirt|sunray pleated skirt
+Sunday gloves
+Sunday frock
+Superman costume
+Supergirl costume
+Surfer hoodie
+Surfer tee
+Surfer poncho
+Surgical clogs
+Surgical apron
+Surgical bonnet
+Surgical coat
+Surgical shoe covers
+Surgical smock
+Surgical uniform
+Surplice dress
+Surplice blouse
+Surplice bodysuit
+Suspender trousers
+Suspender overalls
+Swallowtail tuxedo
+Swashbuckler shirt
+Sweat hoodie
+Sweat pullover
+Sweater bolero
+Sweater capelet
+Sweater duster
+Sweater gilet
+Sweater jumpsuit
+Sweater knit dress
+Sweater knit pants
+Sweater onesie
+Sweater polo
+Sweater shrug
+Sweater stockings
+Sweater tee
+Sweatshirt blanket
+Sweatshirt cardigan
+Sweatshirt jacket
+Sweatshirt tunic
+Sweatshirt vest
+Swedish clogs
+Swedish folk costume
+Sweetheart gown
+Swim bodysuit
+Swim boyshorts
+Swim kaftan
+Swim leotard
+Swim onesie
+Swim one piece
+Swim rashguard
+Swim two piece
+Swim unitard
+Swim wetsuit
+Swimming robe
+Swimming poncho
+Swimming pants
+Swimming tights
+Swimming nappy
+Swimming wetsuit
+Swiss dot blouse
+Szur
+Sulu vakataga
+Sulu jaba
+Sombrero pintao
+Sombrero calanes
+Sombrero de catite
+Sirwal
 [drop]
 # Not a piece of clothing: kinds of clothing, styles and ideas about clothes, a cloth (songket), a bomb belt, and
 # ice skates (gear).
@@ -550,7 +2933,6 @@ Ready-made garment
 Skin-tight garment
 Chinese clothing
 Vietnamese clothing
-Songket
 Fig leaf
 Figure skate
 # "attire" is all your clothes, not a costume; "rain hat" is any rain hat, not the sou'wester gem (it comes back as

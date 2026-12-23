@@ -97,3 +97,54 @@ equuleus
 leo minor
 canes venatici
 piscis austrinus
+Cerberus
+Felis
+Noctua
+Turdus Solitarius
+Rangifer
+Taurus Poniatovii
+Gallus
+Vespa
+Apis
+Musca Borealis
+Anser|the goose
+Anguilla|the eel constellation
+Aranea|the spider constellation
+Bufo|the toad constellation
+Hippocampus|the sea horse constellation
+Hirudo|the leech constellation
+Limax|the slug constellation
+Lumbricus|the earthworm constellation
+Manis|the pangolin constellation
+Patella|the limpet constellation
+Pinna Marina|the mussel constellation
+Scarabaeus|the rhinoceros beetle constellation
+Testudo|the tortoise constellation
+Uranoscopus|the stargazer fish constellation
+Gryphites|the gryphaea constellation
+Dentalium|the tooth shell constellation
+Sciurus Volans|the flying squirrel
+Phoenicopterus|the flamingo constellation
+Leo Palatinus|the palatine lion
+Cancer Minor|the lesser crab
+Capra|capra and haedi|the goat and kids
+Vultur Cadens|the falling vulture
+Vultur Volans|the flying vulture
+Asterion and Chara|asterion|chara|the hunting dogs asterion and chara
+Emu in the Sky|the emu in the sky|emu constellation|gawarrgay|tchingal
+Yacana|the llama constellation|inca llama|the llama
+Mach'acuay|machacuay|the serpent dark constellation
+Hanp'atu|hanpatu|the toad dark constellation
+Yutu|the tinamou|the partridge dark constellation
+Atoq|the fox dark constellation
+Azure Dragon|azure dragon of the east|qinglong|blue dragon of the east
+Vermilion Bird|vermilion bird of the south|zhuque|red bird of the south
+White Tiger|white tiger of the west|baihu
+Black Tortoise|black tortoise of the north|xuanwu|black turtle of the north
+Apis Indica|apus indica|the indian bee
+Anser Americanus|the american goose
+Xiphias|the swordfish constellation
+Pica Indica|the indian magpie
+Gallina|the hen constellation
+Circlet of Pisces|the circlet|circlet
+Three Leaps of the Gazelle|three leaps

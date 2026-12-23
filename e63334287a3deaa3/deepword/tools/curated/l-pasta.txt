@@ -102,6 +102,7 @@ su filindeu
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 spaghetti|spagetty|sphagetti|spaghetty|spageti|pasghetti|pisghetti|spaghetti strands|spaghetto|spaghettis|sgetti|spaggetti
 penne|penna|penne noodles|quills|penne ziti|pennes|penny pasta|plumas
@@ -109,7 +110,7 @@ macaroni|maccheroni|macarroni|macroni|macaronie|mac|elbow noodles|macarrones|cod
 fettuccine|fettuchini|fetuchini|fetticini|fettuccine noodles|fettuccini noodles|fettuccine ribbons|fettucinni
 linguine|linguinni|lingini|linguni|lingueni|linguine fini
 lasagna|lasagna noodles|lasagna noodle|lasagne sheets|pasta sheets|lasagnia|lasagne ricce|lasagna sheet|lazanya
-ravioli|ravoli|raviolo|ravioles|raviloi
+ravioli|ravoli|raviolo|raviloi
 rigatoni|rigatonni|riggatoni|rigotoni|rigattoni
 farfalle|farfale|farfelle|farfalla|butterflies|bow tie noodles|bowtie pasta|bow pasta|bows|corbatas|butterfly
 fusilli|fussilli|fusilly|fuselli|spiral pasta|spiral|twisty pasta|fusilloni|giant fusilli|tornillos|spirelli|twirls|curly pasta|fusillo
@@ -267,6 +268,457 @@ Biang biang noodles|biangbiang noodles|biang biang|belt noodles
 Knife-cut noodles|knife cut noodles|dao xiao mian|knife shaved noodles|shaved noodles|daoxiaomian
 Hand-pulled noodles|hand pulled noodles|lamian|la mian|pulled noodles|lanzhou noodles
 Cat's ear noodles|cat ear noodles|mao er duo
+spirals
+radiators
+rotini tricolore
+jumbo shells|conchiglioni
+spaghetti rigati
+linguine piatte
+fettuccine rigate
+fettucce
+tagliatelle verdi
+pappardelle all uovo
+reginette
+reginelle
+mafalde
+lasagnette ricce
+tripolini ricci
+nastri
+nastrini
+pizzoccheri della valtellina
+vermicelloni
+vermicellini
+capellini fini
+spaghetti quadrati
+chitarrine
+ziti lunghi
+mezzi ziti
+maccheroni lisci
+maccheroncelli
+penne rigate
+penne mezzane
+pennoni rigati
+penne zita
+sedanini
+tortiglioni rigati
+rigatoni corti
+mezze rigatoni
+mezzemaniche rigate
+cannolicchi
+ditali
+ditali rigati
+ditalini rigati
+tubettini
+avemarie
+paternostri
+lancette
+anellini siciliani
+anelletti
+ricciolini
+risoni|risone
+puntine
+semi d'orzo|semi dorzo
+seme di cicoria
+orzetto
+pastina
+stelline piccole
+alfabeto|alfabetini
+lettere
+numeri
+ditalini lisci
+gnocchetti sardi
+gnocchetti
+gnocchi di patate
+gnocchi alla romana
+gnocchi di ricotta
+strangolapreti
+canederli
+spatzle
+knöpfle|knoepfle
+umbrichelli
+stringozzi
+ciriole ternane
+lombrichelli
+bucatini corti
+perciatellini
+fusilli corti
+fusilli napoletani
+fusilli avellinesi
+fusilli calabresi
+fileja calabresi
+maccheroni al ferretto
+maccaruni i casa
+busiate trapanesi
+cavatelli pugliesi
+orecchiette pugliesi
+strascinati pugliesi
+chiancarelle
+pociacche
+stacchiodde
+minchiareddhi
+tacconi
+tacconelle
+taccozzette
+maltagliati emiliani
+quadrettini all'uovo
+grattugiata
+grattini all'uovo
+pasta reale
+tagliatelle bolognesi
+tagliolini al tartufo
+tajarin
+ravioli del plin
+tortelli maremmani
+tortelli mugellani
+tortelli piacentini
+tortelli d'erbetta
+cappelletti romagnoli
+anolini parmigiani
+agnolini mantovani
+casoncelli bergamaschi
+ravioli genovesi
+ravioli di ricotta
+ravioli capresi
+ravioli nudi
+mezzelune ripiene
+sacchettini
+cannelloni ripieni
+lasagne verdi
+mafaldine corte
+farfalle tonde
+farfalle rigate
+farfalle tricolore
+farfalline piccole
+creste di gallo rigate
+lumaconi ripieni
+chiocciole
+chifferini
+gomiti rigati
+cornetti
+cavatappi rigati
+cellentani
+tortiglioni lisci
+torcetti
+torchietti
+radiatore
+ruote pazze
+rotelle piccole
+trottoline
+gigli toscani
+campanelle rigate
+fiori di sicilia
+orecchiette piccole
+gramigna emiliana
+garganelli all'uovo
+maccheroncini di campofilone
+strozzapreti romagnoli
+tagliatelle di castagne
+pappardelle di castagne
+testaroli della lunigiana
+panigacci
+mandilli de sea
+trofie liguri
+trofiette
+croxetti
+corzetti stampati
+picagge verdi
+lorighittas sarde
+malloreddus sardi
+su filindeu sardo
+andarinos
+maccarrones de busa
+maccheroni di busa
+filatelli
+maccaruni
+zitoni rigati
+paccheri lisci
+paccheri rigati
+calamarata rigata
+calamari pasta
+candele napoletane
+pasta mista
+pasta ammiscata
+spaghetti spezzati
+vermicelli spezzati
+fidelini
+fideus|fideuà|fideua
+nouilles
+pâtes|pates
+macaronis
+raviole|ravioles
+ravioles du dauphiné
+krautfleckerl
+fleckerl
+schinkenfleckerl
+nockerl
+nockerln
+spatzen
+kässpätzle|kasespatzle
+schlickkrapfen
+łazanki
+pierogi ruskie
+uszka
+kopytka
+farfel matzo
+pastitsio pasta
+trahana
+makarounes
+gogoşi pasta
+tăiţei|taitei
+vareniki|varenyky
+pelmeni
+manti
+khinkali
+chuchvara
+dushbara
+tushbera
+lapsha
+lagman
+beshbarmak noodles
+reshteh
+erişte|eriste
+berkoukes
+mhamsa
+rechta
+kesksou
+ptitim israeli couscous
+cellophane noodles
+naengmyeon
+jjolmyeon
+kalguksu
+sujebi
+japchae noodles
+ramyeon
+jajangmyeon
+champon
+udon noodles
+sanuki udon
+inaniwa udon
+hoto
+kishimen
+hiyamugi
+soba noodles
+cha soba
+zaru soba
+ramen noodles
+tsukemen
+hiyashi chuka
+kuzukiri
+konjac noodles
+daoxiao mian
+biangbiang mian
+dan dan noodles
+liangpi
+youmian
+mian pian
+ban mian
+yi mein|e fu noodles
+mee pok
+mee kia
+hokkien mee
+mee goreng
+laksa noodles
+banh canh
+banh hoi
+mi quang
+hu tieu
+cao lau
+khanom chin
+sen lek
+sen mee
+ba mee
+glass vermicelli
+idiyappam
+sevai
+rice stick noodles
+pancit canton
+pancit bihon
+pancit miki
+pancit sotanghon
+pancit malabon
+pancit palabok
+misua
+mee sua
+thukpa noodles
+thenthuk
+chow chow noodles
+hakka noodles
+cup noodles
+pot noodle
+top ramen
+ravioli squares
+mini ravioli
+tortellini rings
+gnocchi sardi
+sweet potato gnocchi
+pumpkin gnocchi
+spinach gnocchi
+ricotta gnocchi
+cauliflower gnocchi
+quinoa pasta
+spelt pasta
+whole wheat penne
+tri color rotini
+veggie rotini
+beet pasta
+tomato pasta
+pumpkin pasta
+chocolate pasta
+saffron pasta
+mini farfalle
+mini penne
+long fusilli
+corkscrew pasta|corkscrews
+twists
+tubes
+ribbons
+little tongues
+little worms
+little strings
+spaghetti noodles
+spaghettoni grossi
+vermicelli no 5
+noodle nests|nests
+nidi
+pasta nests
+cavatappi corti
+cartoon shapes
+pumpkin shapes
+christmas tree pasta
+heart shaped pasta|cuori
+hearts pasta
+pasta stars
+football pasta
+spaceships pasta
+spaghetti hoops
+alphabetti spaghetti
+Ciciones|cicciones
+Fregnacce
+Nocchette
+Orecchioni
+Pizzicotti
+Pencarelli
+Spaccatelle
+Stracci
+Straccetti
+Tortellacci
+Cecamariti
+Ciufulitti
+Cordelle
+Cappellacci dei briganti
+Funghini
+Occhi di pernice
+Ndunderi
+Sorprese
+Sorpresine
+Canneroni
+Spiralini
+Fiocchi
+Sagnette
+Taccozze
+Margheritine
+Pennine
+Fusilli giganti
+Lumachelle
+Chiocciole rigate
+Torsades
+Papillons
+Coquilles
+Hornchen|hornchennudeln
+Suppennudeln
+Buchstabennudeln
+Fadennudeln
+Eierspatzle
+Espirales
+Lazos
+Estrellitas
+Caracolas
+Monitos
+Municiones
+Conchitas
+Caracolitos
+Tirabuzones
+Mostachol
+Tallarines verdes
+Zacierka
+Lane kluski
+Csiga teszta|csiga
+Cernametelt
+Csusza
+Kocka teszta|square noodles
+Rozhki
+Vermishel
+Fleky
+Halushky
+Kreplach
+Arishta
+Shairiya|shaariya
+Rivels
+Kesme
+Tutmac
+Bakmi
+Kwetiau
+Bihun
+Soun
+Lai fun|silver needle noodles|lou shu fun|rat noodles
+Cheung fun|rice noodle roll
+Jook sing noodles|bamboo noodles
+Reganmian|hot dry noodles
+Mixian|yunnan rice noodles
+Guilin rice noodles
+Banh da
+Mien|vietnamese glass noodles
+Wun sen
+Shan noodles
+Pancit habhab
+Lomi|pancit lomi
+Saimin
+Okinawa soba|soki soba
+Milmyeon
+Memil guksu
+Guksu
+Ashak
+Mantu
+Teddy bear pasta
+Bunny pasta
+Shark pasta
+Unicorn pasta
+Snowflake pasta
+Shamrock pasta
+Halloween pasta
+Mini wheels
+Jumbo elbows
+Oven ready lasagna|no boil lasagna
+Lasagnoni
+Mezze ziti
+Mezzi tubetti
+Fusilli al ferretto
+Gnocchi di semolino
+Gnocchi di zucca
+Sagne a pezze
+Tagliatelline
+Pappardelline
+Tortelli di patate
+Ravioli di zucca
+Ravioli di magro
+Mezzi canneroni
+Ditaloni rigati
+Spighette
+Fettuccine verdi
+Scarpinocc di parre
+Tortelli cremaschi
+Ravioli di pesce
+Agnolotti dal plin
+Cappellotti
+Tortelli amari
+Casoncelli bresciani
+Bigoli mori
+Gargati
+Rascatelli
+Orecchiette di grano arso
+Tagghiarini
+Cavateddi
+Fusiddi
 
 [drop]
 # Dishes, brands, labels and whole categories that came in with the data, not shapes.

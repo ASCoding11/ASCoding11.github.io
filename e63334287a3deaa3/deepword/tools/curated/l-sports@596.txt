@@ -72,5 +72,187 @@ kambala
 elephant polo
 jousting
 spearfishing
+bass fishing
+Polocrosse
+Horse Polo
+Snow Polo
+Yak Polo
+Camel Polo
+Hunter Jumper
+Show Hunter
+Western Pleasure
+Working Equitation
+Pole Bending
+Trail Riding
+Cross Country Riding
+Point to Point
+Steeplechase Racing
+Flat Racing
+Thoroughbred Racing
+Quarter Horse Racing
+Endurance Horse Racing
+Chuckwagon Racing
+Trotting
+Bikejoring
+Weight Pulling
+Dog Dancing
+Obedience Trials
+Herding Trials
+Lure Coursing
+Ferret Racing
+Pig Racing
+Snail Racing
+Frog Jumping
+Ostrich Racing
+Rabbit Show Jumping
+Course Landaise
+Charreria
+Jineteada
+Coleo
+Sheep Shearing
+Racing Pigeons
+Big Game Fishing
+Surfcasting
+Bowfishing
+Mushing
+Para Dressage
+Coarse fishing
+Match fishing
+Sea fishing
+Trolling
+Noodling
+Tenkara
+Kayak fishing
+Surf fishing
+Tournament fishing
+Trout fishing
+Deer stalking
+Drag hunting
+Wildfowling
+Field trials
+Gundog trials
+Retriever trials
+Hawking
+Cutting
+Team penning
+Ranch sorting
+Breakaway roping
+Goat tying
+Mutton busting
+Steer riding
+Cowboy mounted shooting
+Pony racing
+Hunter trials
+Saddle seat
+Western riding
+English riding
+Hacking
+Cowboy polo
+Horse pulling
+Ox pulling
+Trick riding
+Roman riding
+TREC
+Steeplechasing
+National Hunt racing
+Arabian racing
+Mule racing
+Donkey racing
+Yak racing
+Reindeer racing
+Buffalo racing
+Bull racing
+Karapan sapi
+Bullock cart racing
+Camel wrestling
+Dog racing
+Whippet racing
+Dog surfing
+Heelwork to music
+Dog showing
+Schutzhund
+Earthdog trials
+Barn hunt
+Scent work
+Treibball
+Rally obedience
+Hound trailing
+Terrier racing
+Dachshund racing
+Cat agility
+Horse showing
+Goat racing
+Sheep racing
+Lizard racing
+Crab racing
+Turtle racing
+Indian relay
+Donkey basketball
+Man versus horse marathon
+Worm charming
+Wool handling
+Wild cow milking
+Ranch rodeo
+Jaripeo
+Escaramuza
+bull leaping
+recortes
+bowhunting
+saddle bronc riding
+horse riding
+rabbit hopping
+Arena polo
+Beach polo
+Chovgan
+Kyz kuu
+Er enish
+Tyiyn enmei
+At chabysh
+Salburun
+Eagle hunting
+Dzhigitovka
+O-Mok-See
+Camel jumping
+Cow fighting
+Mondioring
+French Ring
+Tracking trials
+Dog scootering
+Dog carting
+Fast CAT
+Hoopers
+Dog parkour
+Horse agility
+Horse boarding
+Horse surfing
+Ride and tie
+Competitive trail riding
+Showmanship
+Western dressage
+Doma vaquera
+Working cow horse
+Campdrafting
+Steer roping
+Chute dogging
+Freestyle bullfighting
+Chilean rodeo
+Palio
+Mongolian horse racing
+Hurdle racing
+Pony trekking
+Scurry driving
+Chariot racing
+Elephant racing
+Vinkensport
+Armadillo racing
+Llama racing
+Savika
+Jallikattu
+White Turf
+Puissance
+Sagol kangjei
+Tbourida
+Gugs
+Course camarguaise
 
 [drop]

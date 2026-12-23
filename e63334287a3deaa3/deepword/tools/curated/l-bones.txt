@@ -81,6 +81,26 @@ cuneiform
 [deep]
 
 [add]
+Coccyx
+Clavicle
+Patella
+Mandible
+Hip bone|os coxae|innominate bone|coxal bone
+Shin bone|shinbone
+Thigh bone
+Breastbone
+Shoulder blade
+Cheekbone
+Heel bone
+Ankle bone
+Funny bone
+Backbone
+Lower jaw
+Upper jaw
+Anvil
+Hammer
+Stirrup
+Sutural bones
 # ---- more spellings for bones the list already has
 skull|calvaria|skullcap|skull cap|crania|cranial bones|braincase|cranial bone|head bone
 femur|femer|femor|upper leg bone|thigh

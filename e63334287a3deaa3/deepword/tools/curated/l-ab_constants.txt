@@ -110,7 +110,7 @@ i|imaginary number|square root of minus one|square root of negative one|root min
 zero|nought|naught|nil|null
 one|unity|unit
 infinity|infinite|infinty
-square root of 2|sqrt 2|root two|square root of two|sqrt2|1.414|root of 2|square root 2
+square root of 2|pythagoras' constant|pythagoras constant|sqrt 2|root two|square root of two|sqrt2|1.414|root of 2|square root 2
 square root of 3|sqrt 3|root 3|root three|square root of three|theodorus constant|theodorus' constant|1.732
 square root of 5|sqrt 5|root 5|root five|square root of five
 tau|2 pi|two pi|2pi|6.28|tau circle constant
@@ -230,6 +230,185 @@ Omega ordinal|first infinite ordinal|little omega|omega number
 Epsilon nought|epsilon zero|epsilon naught|epsilon 0|epsilon nought ordinal
 Feferman-Schutte ordinal|feferman schutte|gamma zero|gamma nought
 Church-Kleene ordinal|church kleene|omega one ck
+Pentanacci constant
+Hexanacci constant
+Heptanacci constant
+Supersilver ratio
+Copper ratio
+Nickel ratio
+Metallic mean|metallic ratio
+Gamma of one quarter|gamma 1/4
+Gamma of one third
+Zeta 5|zeta of 5|zeta five
+Zeta 7|zeta of 7
+Square root of e
+Cube root of 3
+Pi squared
+E squared
+Pi to the e|pi to the power of e
+E to the e
+Pi over 2|half pi
+Pi over 4
+One over pi|reciprocal of pi
+Ln 3|natural log of 3
+Log e|common log of e
+Masser-Gramain constant
+Totient summatory constant
+Luroth constant
+Freiman's constant
+Calabi's triangle constant
+Steiner's number|e to the 1 over e
+Wilbraham-Gibbs constant|gibbs constant
+Renyi's parking constant|parking constant
+Dickman's constant
+Salem number
+Pisot number
+Levy's second constant
+Khinchin-Levy constant
+Brun's constant for prime quadruplets
+Infinite power tower of root 2
+Wallis product
+Ramanujan's nested radical
+Hardy-Ramanujan number
+SSCG 3|sscg(3)
+Golden ratio squared
+Hausdorff dimension of the Koch snowflake|koch snowflake dimension
+Sierpinski triangle dimension
+Minus one|negative one
+Lemniscate constant
+Euler's number
+Square root of 6
+Square root of 7
+Square root of 8
+Square root of 10
+Square root of 11
+Square root of 12
+Square root of 13
+Cube root of 4
+Cube root of 5
+Fourth root of 2
+Pi over 3
+Pi over 6
+Two pi squared
+Pi cubed
+Pi to the pi
+Pi plus e
+Pi minus e
+Pi times e
+E to the pi minus pi
+E to the pi over 2
+E to the one over e
+E to the minus e
+E cubed
+Square root of 2 to the square root of 2
+Infinite power tower of i
+Ln 5
+Ln pi
+Log base 2 of 3
+Log base 2 of e
+Log base 10 of 2
+Log base 2 of 10
+E to the gamma
+Square root of the golden ratio
+Zeta 4
+Zeta 6
+Zeta 9
+Zeta of one half
+First zero of the Riemann zeta function
+Gamma of one sixth
+Gamma of three quarters
+Gamma of one fifth
+One half
+Baxters four coloring constant
+Bloch Landau constant
+Brun constant for cousin primes
+Camerons sum free set constant
+Du Bois Reymond constant
+Erdos Lebensold constant
+Flajolet Martin constant
+Flajolet Odlyzko constant
+Goh Schmutz constant
+Hall Montgomery constant
+Lals constant
+Landau Kolmogorov constant
+Lengyels constant
+Magatas constant
+Otters constant|otters tree enumeration constant
+Polyas random walk constant
+Paris constant
+Shallits constant
+Shapiro Drinfeld constant
+Silvermans constant
+Stolarsky Harborth constant
+Takeuchi Prellberg constant
+Varga constant|one ninth constant
+Vallees constant
+Van der Corputs constant
+Young Fejer Jackson constant
+Zolotarev Schur constant
+Zagiers constant
+Odlyzko Wilf constant
+Kempner number
+Fredholm number
+Baum Sweet number
+Shanks constant
+Strongly carefree constant
+Prime triplet constant
+Wrights constant
+Lagrange number
+Markov constant
+Littlewood Salem Izumi constant
+Grossmans constant
+Koebe quarter constant|koebe constant
+Moving sofa constant|sofa constant
+Gervers sofa constant
+Mosers worm constant
+Lebesgue universal covering constant
+Kepler packing density|pi over root 18
+Hexagonal packing density
+Tetrahedral angle
+DeViccis tesseract constant
+Prince Ruperts cube constant
+Heilbronn triangle constant
+Rectilinear crossing constant
+Biggest little hexagon area|grahams hexagon constant
+Hausdorff dimension of the Cantor set|cantor set dimension
+Menger sponge dimension
+Sierpinski carpet dimension
+Apollonian gasket dimension
+Dragon curve boundary dimension
+Mandelbrot set area
+Lorenz attractor dimension
+Henon attractor dimension
+Feigenbaum attractor dimension
+Myrberg Feigenbaum point|feigenbaum point
+Steinhaus mega|mega
+Megiston
+Fish number 7
+Busy beaver number
+Big Foot
+Little Bigeddon
+Sasquatch|big bigeddon
+Small Veblen ordinal
+Large Veblen ordinal
+Bachmann Howard ordinal
+Takeuti Feferman Buchholz ordinal
+Omega one|first uncountable ordinal
+Aleph two
+Beth two
+Aleph omega
+Negative infinity
+Sine of one
+Cosine of one
+Degree|pi over 180
+Radian in degrees|180 over pi
+Beraha constant
+Thue constant
+Champernowne constant base 2|binary champernowne constant
+Square root of 3 over 2
+Root 2 over 2|one over root 2
+Four over pi
+Pi over 12
 
 [drop]
 # The data's bare "TREE" is the hand-written TREE(3) again: that one keeps the answer and takes the spelling.

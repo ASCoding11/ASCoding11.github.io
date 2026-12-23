@@ -119,6 +119,27 @@ huu
 [deep]
 
 [add]
+Yasuko
+Kanto
+Chit Sang
+Kei Lo
+Kori Morishita|kori
+Sneers
+Penga
+Ho Tun
+The Dark One
+Tagaka
+Chaejin
+Jinpa
+Mok
+Atuat
+Laghima|guru laghima
+Juicy
+Poki
+Mo Ce
+Dragon Bird Spirit
+Kemurikage
+Sun Warriors
 # ---- nicknames and spellings for answers the list has
 aang|twinkle toes|ang|aangy|the last airbender|kuzon the fire nation student|bonzu pippinpaddleopsicopolis
 katara|sugar queen|katarra|kitara|sapphire fire|master katara
@@ -383,6 +404,145 @@ hakoda|kataras dad|sokkas dad
 kya|kataras mom|sokkas mom
 tonraq|korras dad|korras father
 senna|korras mom|korras mother
+Butakha
+Officer Song
+Tarrlok's task force
+Fire Ferrets
+Wolfbats|white falls wolfbats
+Furry-Foot
+Pong
+Chou the Elder|chou
+Naoki
+Lola
+Blueberry Spicehead
+Baraz
+Ahnah
+Dr. Sheng|doctor sheng
+Ilah
+Rina
+Jinzuk
+Mayor Morishita
+Nutha
+Niyok
+Moo-Chee-Goo-Chee-La-Poo-Chee
+Kam
+Liling
+Ru
+Yaling
+Jiang
+Kunyo
+Auntie Mui
+Jesa
+Hark
+Te Sihung
+Lu Beifong
+Huazo
+Koulin
+Chaeryu
+Nyahitha
+Kalyaan
+Ayunerak|mama ayunerak
+Jujinta
+Tayagum
+Akuudan
+Henshe|zongdu henshe
+Chaisee|zongdu chaisee
+Iwashi
+Noehi
+Sidao
+Boma
+Nujian
+Pik and Pak|pik|pak
+Thapa
+Feishan
+Dooshim
+Gonryu|fire lord gonryu
+Oyaluk
+Malaya
+Ulo
+Yasu
+Monk Pasang|pasang
+Monk Tashi|tashi
+Afiko
+Sister Iio|iio
+Great Sage|great fire sage
+Kaja
+Avatar Salai|salai
+Lian the Maker|lian
+Malu
+Gecko
+Gopher
+Headhunter
+Fire Nation Man
+Canyon guide
+Jin Wei
+Wei Jin
+Gan Jin tribe|gan jin
+Zhang tribe|zhang
+Macmu-Ling|madame macmu ling
+Kenji
+General Mung|mung
+Old Man Ding|ding
+Lin Yee
+General Shu
+General Mak
+Admiral Chan
+Admiral Liang
+Ms. Kwan
+Headmaster
+Pirate captain
+Pirate barker|oh
+Cabbage Corp
+Koizilla
+Sandbenders
+Swampbenders|foggy swamp tribe
+Shirshu
+Platypus bear
+Canyon crawlers
+Buzzard wasps
+Turtle ducks|turtle duck
+Giant koi fish|elephant koi
+Fire Sages
+Southern Raiders
+Air Acolytes
+Air Nomads
+Metal Clan
+Triple Threat Triad|triple threats
+Agni Kai Triad
+Terra Triad
+Creeping Crystal Triad
+Red Monsoon Triad
+Fire Nation soldier
+Earth Kingdom soldier
+Dark spirits
+Meerkat prairie dog spirits
+Dragonfly bunny spirits
+Fire lion turtle
+Air lion turtle
+Earth lion turtle
+Water lion turtle
+Chou brothers
+Huntsmen
+Tigerdillos
+Rabbiroos|red sands rabbiroos
+Boar-q-pines
+Bau Ling Buzzard Wasps
+Harbor Town Hog Monkeys|hog monkeys
+Black Quarry Boar-q-pines
+Laogai Lion Vultures|lion vultures
+Ba Sing Se Badgermoles
+Capital City Catgators|catgators
+Golden Temple Tigerdillos
+Mongoose Lizards|orchid mongoose lizards
+Komodo Rhinos|xiao yao komodo rhinos
+Chi blockers
+Fisherman
+Fisherman's wife
+Imperial firebenders
+Royal Earthbender Guards
+Council of Five
+Terra Team
+New Team Avatar
 
 [drop]
 # The same person twice: "opal" is hand-written, so the data's second copy goes and its name becomes a spelling.

@@ -1,5 +1,5 @@
 /*
- * Hemlock: the arena itself turns on the contenders. Every minute or so something is let loose over part of the
+ * Hunger Trials: the arena itself turns on the contenders. Every minute or so something is let loose over part of the
  * forest: a stormfront whose lightning walks across the ground, scalding vents, a wildfire, a flock of crows, a
  * hunting pack, a gale that brings trees down, or a stampede. Each one is announced a few seconds ahead, marked on the
  * map, and can kill.
@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   const HK = window.HK, W = HK.World, clamp = HK.clamp, lerp = HK.lerp, smooth = HK.smooth, col = HK.col, hash = HK.hash;
-  const A = HK.Arena = { events: [], dark: 0, flash: 0 };
+  const A = HK.Arena = { events: [], dark: 0, flash: 0, eye: new THREE.Vector3() };      // (eye: where the camera is, A.draw)
   const events = A.events, KIND = {}, TAU = Math.PI * 2;
   const TAIL = 30;                // seconds an event lingers after it ends (smoke, embers, birds leaving)
   const BAND = 7.5;               // metres of ground alight behind the front of a wildfire
@@ -30,9 +30,9 @@
   const DEF = A.DEF = {
     storm: { name: 'Stormfront', warn: 14, dur: 46, r: 52, map: '#7fa8e6', said: 'A stormfront is gathering', tip: 'Lightning is coming. Keep away from trees and out of the water.' },
     vents: { name: 'Scalding vents', warn: 12, dur: 48, r: 44, map: '#f0f3f4', said: 'The ground is splitting open', tip: 'Vents hiss before they blow. Do not stand on one.' },
-    fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has been lit', tip: 'Outrun the flames, or get into water.' },
+    fire: { name: 'Wildfire', warn: 12, dur: 40, r: 52, map: '#ff8a3c', said: 'A wildfire has broken out', tip: 'Outrun the flames, or get into water.' },
     flock: { name: 'Carrion flock', warn: 12, dur: 40, r: 48, map: '#c7b6e6', said: 'Crows are massing', tip: 'Crows mob anyone out in the open. Get under a tree.' },
-    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack has been let loose', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
+    pack: { name: 'Hunting pack', warn: 10, dur: 60, r: 30, map: '#e0584a', said: 'A hunting pack is on the move', tip: 'Hounds cannot climb. Get up a tree, or stand and fight.' },
     gale: { name: 'Gale', warn: 12, dur: 44, r: 50, map: '#c3dc86', said: 'A gale is rising', tip: 'Trees are coming down. Get out from under them, into the open.' },
     herd: { name: 'Stampede', warn: 12, dur: 44, r: 50, map: '#d9a066', said: 'The ground is shaking', tip: 'A herd is stampeding through. Get out of its lane, up a tree, or right behind a big rock.' },
     flood: { name: 'Flash flood', warn: 14, dur: 52, r: 46, map: '#46b4d8', said: 'A pond is overflowing', tip: 'The water is rising and a whirlpool is opening. Get to high ground, or up a tree, and stay out of the water.' },
@@ -46,7 +46,7 @@
   function whereText(x, z) {
     if (Math.hypot(x, z) < 50) return HK.t('around the Stone Ring');
     for (const l of (W.landmarks || [])) if (Math.hypot(l.x - x, l.z - z) < 62) return HK.t('by the ' + l.name.replace(/^The /, ''));
-    return HK.t('in the {dir} of the arena', { dir: HK.t(A.dirName(Math.atan2(x, z))) });
+    return HK.t('in the {dir} of the forest', { dir: HK.t(A.dirName(Math.atan2(x, z))) });
   }
 
   // ------------------------------------------------------------------ the schedule
@@ -856,7 +856,7 @@
         c.mobT = 0.8;
         const a = Math.random() * TAU;
         c.hurt(3 * m, { kind: 'flock', w: 'crows', ax: c.pos.x + Math.sin(a) * 2, az: c.pos.z + Math.cos(a) * 2 });
-        HK.emit('fx', 'blood', c.pos.x, c.pos.y + 1.5, c.pos.z, 0, 0.3, 0);
+        HK.emit('fx', 'hit', c.pos.x, c.pos.y + 1.5, c.pos.z, 0, 0.3, 0);
         HK.emit('sfx', 'flutter', c.pos.x, c.pos.y + 1.6, c.pos.z);
         if (c.isLocal && !e.told) { e.told = true; HK.emit('msg', HK.t('The crows are on you. Get under a tree!'), 'bad'); }
       }
@@ -870,6 +870,10 @@
       for (let j = 0; j < n && nB < NB; j++) {
         bird(e, j, t, _b0);
         if (_b0.s < 0.03) continue;
+        // (one flying past the camera would be a black triangle over the whole picture: they shrink away from 2.6 m, gone at 1.3)
+        const cd = Math.hypot(_b0.x - A.eye.x, _b0.y - A.eye.y, _b0.z - A.eye.z);
+        if (cd < 1.3) continue;
+        const near = Math.min(1, (cd - 1.3) / 1.3);
         bird(e, j, t + 0.06, _b1);
         _f.set(_b1.x - _b0.x, _b1.y - _b0.y, _b1.z - _b0.z);
         if (_f.lengthSq() < 1e-8) _f.set(0, 0, 1);
@@ -878,7 +882,7 @@
         if (_r.lengthSq() < 1e-6) _r.set(1, 0, 0);
         _r.normalize(); _u.crossVectors(_f, _r);
         // wings: the tips sit above the body in the model, so squashing it up and down is a wing beat (with glides)
-        const hq = hash(j, 5, 1), gl = ((t * 0.4 + hq) % 1) < 0.22 ? 0.22 : 1, flap = Math.sin(t * (17 + 8 * hq) + j) * gl, sc = _b0.s * (1.25 + 0.6 * hq);
+        const hq = hash(j, 5, 1), gl = ((t * 0.4 + hq) % 1) < 0.22 ? 0.22 : 1, flap = Math.sin(t * (17 + 8 * hq) + j) * gl, sc = _b0.s * (1.25 + 0.6 * hq) * near;
         _m.makeBasis(_r.multiplyScalar(sc), _u.multiplyScalar(sc * flap), _f.multiplyScalar(sc)).setPosition(_b0.x, _b0.y, _b0.z);
         birdIM.setMatrixAt(nB++, _m);
       }
@@ -1919,8 +1923,12 @@
     '  #ifdef TONE_MAPPING',
     '    if (vAdd < 0.01) c = toneMapping(c);',
     '  #endif',
+    // (HK.Post: what glows is drawn brighter than white, so the last pass's curve keeps it bright and it blooms)
+    '  #ifdef HK_POST',
+    '    if (vAdd >= 0.01) c *= 2.2;',
+    '  #endif',
     '  #ifdef USE_FOG',
-    '    vec3 fc = fogColor;',
+    '    vec3 fc = hkPostFog.w > 0.5 ? hkPostFog.rgb : fogColor;',
     '    #ifdef TONE_MAPPING',
     '      fc = toneMapping(fc);',
     '    #endif',
@@ -1930,7 +1938,7 @@
     '  #include <encodings_fragment>',
     // (past the closing fog's wall: see HK.zoneFog in core.js)
     '  #ifdef USE_FOG',
-    '    gl_FragColor.rgb = mix(gl_FragColor.rgb, hkZoneCol * (1.0 - vAdd), vHkZone);',
+    '    gl_FragColor.rgb = mix(gl_FragColor.rgb, (hkPostZone.w > 0.5 ? hkPostZone.rgb : hkZoneCol) * (1.0 - vAdd), vHkZone);',
     '  #endif',
     // premultiplied, so one mesh can hold both the things that glow (flame, sparks) and the things that cover (smoke)
     '  gl_FragColor = vec4(gl_FragColor.rgb * a, a * (1.0 - vAdd));',
@@ -1962,6 +1970,7 @@
       uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { time: { value: 0 } }]), vertexShader: vs, fragmentShader: FRAG, fog: true, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor
     });
+    HK.Post.define(mat);
     if (flat) { mat.polygonOffset = true; mat.polygonOffsetFactor = -3; mat.polygonOffsetUnits = -3; }
     const m = new THREE.Mesh(g, mat);
     m.frustumCulled = false; m.visible = false; m.matrixAutoUpdate = false; m.renderOrder = flat ? 2 : 6;
@@ -2003,8 +2012,9 @@
         '  vA = alpha * smoothstep(13.0, 8.0, length(rel.xz)) * (0.35 + 0.65 * iOff.z);',
         '  gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);',
         '}'].join('\n'),
-      fragmentShader: 'uniform vec3 colr; varying float vA; void main(){ gl_FragColor = vec4(colr, vA); }'
+      fragmentShader: HK.Post.UNTONE_GLSL + '\nuniform vec3 colr; varying float vA; void main(){ gl_FragColor = vec4(colr, vA);\n#ifdef HK_POST\n gl_FragColor.rgb = hkUntone(gl_FragColor.rgb);\n#endif\n}'
     }));
+    HK.Post.define(rain.material);
     rain.frustumCulled = false; rain.visible = false; rain.matrixAutoUpdate = false; rain.renderOrder = 7;
     scene.add(rain);
     // the storm from outside: a curtain of rain under a slab of cloud
@@ -2036,29 +2046,35 @@
         '  #include <fog_vertex>',
         '}'].join('\n'),
       fragmentShader: [
+        HK.Post.UNTONE_GLSL,
         '#include <fog_pars_fragment>',
         'uniform float t; uniform float fl; uniform float L; uniform float R; uniform sampler2D uS;',
         'varying vec2 vUv; varying float vY; varying float vA;',
         'void main(){',
         '  float st = texture(uS, vec2(vUv.x * floor(6.2832 * R / 11.0 + 0.5), vY * 1.1 + t * 0.09)).r;',
         '  gl_FragColor = vec4(mix(vec3(0.2, 0.235, 0.29), vec3(0.07, 0.085, 0.115), vY) * L + vec3(0.5, 0.55, 0.7) * fl, vA * (0.8 + 0.4 * st));',
+        '  #ifdef HK_POST', '    gl_FragColor.rgb = hkUntone(gl_FragColor.rgb);', '  #endif',
         '  #include <fog_fragment>',
         '}'].join('\n')
     }));
+    HK.Post.define(curtain.material);
     const lg = new THREE.CircleGeometry(1, 40);
     lg.rotateX(-Math.PI / 2);
     lid = new THREE.Mesh(lg, new THREE.ShaderMaterial({
       transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false, uniforms: su(),
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: [
+        HK.Post.UNTONE_GLSL,
         'uniform float t; uniform float k; uniform float fl; uniform float L; varying vec2 vUv;',
         'void main(){',
         '  vec2 q = vUv - 0.5; float d = length(q) * 2.0;',
         '  float n = 0.5 + 0.25 * sin(q.x * 23.0 + t * 0.21) * sin(q.y * 19.0 - t * 0.17) + 0.25 * sin((q.x + q.y) * 41.0 + t * 0.13);',
         '  float a = smoothstep(1.0, 0.5 + 0.2 * n, d) * k * 0.96;',
         '  gl_FragColor = vec4(vec3(0.07, 0.085, 0.11) * (0.7 + 0.6 * n) * L + vec3(0.55, 0.6, 0.75) * fl, a);',
+        '  #ifdef HK_POST', '    gl_FragColor.rgb = hkUntone(gl_FragColor.rgb);', '  #endif',
         '}'].join('\n')
     }));
+    HK.Post.define(lid.material);
     for (const m of [curtain, lid]) { m.frustumCulled = false; m.visible = false; m.renderOrder = 5; scene.add(m); }
     // Bolts: one strip for each stretch (a row of addBolt's), turned to face the camera in the vertex shader and
     // grown past its ends so it can be rounded off. The fragment shader works out how far each pixel is from the
@@ -2115,8 +2131,11 @@
         '  #endif',
         '  vec3 c = (vec3(1.0, 0.97, 1.0) * 1.8 * core * (1.0 - 0.35 * fg) + (vec3(0.78, 0.78, 1.0) * 0.8 * halo + vec3(0.4, 0.42, 0.9) * 0.85 * glow) * (1.0 - 0.7 * fg)) * vW.z;',
         '  gl_FragColor = vec4(min(c, vec3(1.0)), 1.0);',
+        // (HK.Post: brighter than white, so it blooms)
+        '  #ifdef HK_POST', '    gl_FragColor.rgb = c * 3.0;', '  #endif',
         '}'].join('\n')
     }));
+    HK.Post.define(boltMesh.material);
     boltMesh.frustumCulled = false; boltMesh.visible = false; boltMesh.matrixAutoUpdate = false; boltMesh.renderOrder = 8;
     scene.add(boltMesh);
     // a flash flood's water: one disc over the whole flood, its rings closer together toward the middle (where the
@@ -2260,6 +2279,7 @@
   // every frame, straight after the sky is set (it changes the light, the fog and how far you can see)
   let drawDt = 0.016;
   A.draw = function (cam, dt) {
+    A.eye.copy(cam);
     if (!puffMesh) return;
     const M = HK.Match, live = M.phase !== 'menu' && events.length > 0, t = M.time();
     nP = 0; nD = 0; nB = 0; A.dark = 0; A.rainFar = 0; A.floodNear = 0; A.gale = 0; A.herd = 0; herdDraw.n = 0; W.galeU.uGale.value.w = 0; drawDt = dt > 0 ? dt : 0.016;

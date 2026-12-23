@@ -59,3 +59,4 @@ chad|tchad
 seychelles|seychells|seyshells|seychels|sychelles|seychelles islands
 kyrgyzstan|kirgizstan|kyrgistan|kyrgyztan|kirghizstan|kirgistan|kyrgizstan
 comoros|comores
+kazakhstan|qazaqstan

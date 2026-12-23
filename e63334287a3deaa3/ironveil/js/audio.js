@@ -1,4 +1,4 @@
-/* Midnight Ops: sound. Every sound in the game is synthesised here at start-up; there are no audio files.
+/* WWII: Frontline: sound. Every sound in the game is synthesised here at start-up; there are no audio files.
    Three parts:
    1. D: a small DSP library of pure functions on Float32Arrays (noise, RBJ biquads, envelopes, modal knocks, chirps, reverb).
    2. Recipes: each sound sums a few layers (a gunshot = crack + thump + body + bolt + outdoor tail). Seeds are fixed

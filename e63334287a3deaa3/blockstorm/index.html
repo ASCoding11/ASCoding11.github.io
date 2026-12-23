@@ -6,9 +6,11 @@
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while it is not public (see README) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="blockstorm" data-name="Blockstorm" data-items="bs-outfit bs-hat bs-gun" data-locker="#kitOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blockstorm</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/blockstorm/">
 <meta name="referrer" content="no-referrer">
 <!-- Blockstorm is by dessyc9 (dessyc9.github.io/blockstorm), ported to the Back Room with their permission. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +73,7 @@ h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute)
 .hero .row{display:flex;gap:12px;flex-wrap:wrap}
 .side{display:flex;flex-direction:column;gap:14px}
 .facecard{display:flex;gap:14px;align-items:center}
-#facePrev{width:72px;height:72px;image-rendering:pixelated;border:3px solid #fff;border-radius:6px;background:#000}
+#facePrev{width:96px;height:96px;border:3px solid #fff;border-radius:6px;background:radial-gradient(circle at 50% 30%,#3a478c,#10142c 78%)}
 .field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
 .field input,.field select{background:#0b1024;border:3px solid var(--line);color:var(--ink);border-radius:6px;padding:9px 10px;font-family:var(--f-body);font-size:16px}
 .daily-mini{display:flex;gap:8px;overflow:hidden}
@@ -195,10 +197,6 @@ h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute)
 #podium div.p2{padding-bottom:24px}
 #podium b{display:block;font-family:var(--f-display);font-size:18px;color:var(--sun);margin-bottom:6px}
 #podium span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#loading{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:var(--night);font-family:var(--f-display);font-size:12px;color:var(--sun)}
-#loading .bar{width:220px;height:14px;border:3px solid #fff}
-#loading .bar i{display:block;height:100%;width:30%;background:var(--sun);animation:load 1s infinite alternate}
-@keyframes load{to{width:100%}}
 .invite{display:flex;gap:8px;margin:10px 0}
 .invite input{flex:1;min-width:0;background:#0b1024;border:3px solid var(--line);color:var(--sun);border-radius:6px;padding:8px 10px;font-family:var(--f-body);font-size:15px}
 .lobby-list{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:6px;text-align:left}
@@ -312,10 +310,25 @@ body.touch #death p{font-size:15px;text-align:center;padding:0 16px}
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body>
+<script src="../loadscreen.js"></script> <!-- the loading screen (how to use it: at the top of that file) -->
+<script>
+LoadScreen.open({
+  game: 'blockstorm', name: 'Blockstorm', line: 'Sky tower brawl',
+  art: 'load.webp', spot: '76% 50%', spotUp: '80% 50%',
+  tiny: 'data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYAA8APxF0sVCsJqSisAgBgCIJZAABHrf6VCL7k8EEvpEQAP76XYCqwLMF3pZCF7Bu6mrV+ppcQzVVIsh6f1fd1F/qsFS4fRI0wUKNBK3NfoylImUXCVgejgAAAA==',
+  kb: 440, say: 'Riding the lift up', steps: 1,
+  keys: [['W A S D', 'Move'], ['Mouse', 'Look and fire'], ['Shift', 'Aim'], ['Space', 'Jump'], ['F', 'Shove'], ['R', 'Reload']],
+  touch: [['Left stick', 'Move'], ['Right thumb', 'Look around'], ['Fire', 'Shoot'], ['Shove', 'Push them off the edge']],
+  tips: ['Near an edge, a shove beats any gun.', 'The storm core on the middle tower gives a full shield and more damage.', 'Everyone starts with the same guns. Kills unlock better ones.'],
+  css: '#ls{--ls-bg:#0b1024;--ls-ink:#f4f7ff;--ls-dim:#c3ccf0;--ls-hot:#ffd21f;--ls-track:rgba(244,247,255,.22);--ls-big:"Press Start 2P","Courier New",monospace;--ls-text:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;--ls-size:clamp(26px,4.4vw,62px);--ls-r:0;--ls-bar-r:0;--ls-key:#1d2550;--ls-key-ink:#fff;--ls-key-line:#4a5bb0;--ls-btn-ink:#0b1024}#ls .ls-bar{height:12px}#ls .ls-name{line-height:1.25;letter-spacing:-.02em;text-shadow:0 5px 0 rgba(0,0,0,.45)}' +
+    '#ls .ls-shade{background:radial-gradient(70% 85% at 100% 100%,rgba(11,16,36,.82),rgba(11,16,36,.5) 55%,rgba(11,16,36,0)),linear-gradient(90deg,rgba(11,16,36,.9),rgba(11,16,36,.55) 34%,rgba(11,16,36,0) 58%),linear-gradient(0deg,rgba(11,16,36,.92),rgba(11,16,36,0) 58%)}',
+  es: { 'Sky tower brawl': 'Pelea en las torres', 'Riding the lift up': 'Subiendo en el ascensor', 'Building the city': 'Construyendo la ciudad', 'Mouse': 'Ratón', 'Look and fire': 'Mirar y disparar', 'Aim': 'Apuntar', 'Space': 'Espacio', 'Move': 'Moverse', 'Jump': 'Saltar', 'Shove': 'Empujar', 'Reload': 'Recargar',
+    'Left stick': 'Palanca izquierda', 'Right thumb': 'Pulgar derecho', 'Look around': 'Mirar alrededor', 'Fire': 'Fuego', 'Shoot': 'Disparar', 'Push them off the edge': 'Tíralos por el borde',
+    'Near an edge, a shove beats any gun.': 'Cerca del borde, un empujón gana a cualquier arma.', 'The storm core on the middle tower gives a full shield and more damage.': 'El núcleo de la torre central da escudo completo y más daño.', 'Everyone starts with the same guns. Kills unlock better ones.': 'Todos empiezan con las mismas armas. Las bajas desbloquean mejores.' }
+});
+</script>
 
 <canvas id="game"></canvas>
-
-<div id="loading"><div>BUILDING THE CITY…</div><div class="bar"><i></i></div></div>
 
 <div id="hud" hidden>
   <!-- touch screens only: a move stick, drag anywhere else to look, and a button for each key -->
@@ -447,6 +460,9 @@ import * as T from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/thre
 window.THREE = Object.assign({}, T);
 </script>
 <script src="../autores.js" defer></script>
+<script src="../modelkit.js" defer></script> <!-- the shared model maker: fighters.js and skyline.js are built with it -->
+<script src="fighters.js" defer></script>    <!-- fighters, guns, flags and the storm core -->
+<script src="skyline.js" defer></script>     <!-- the roofs, the bridges, the city and the storm -->
 <script src="../netsmooth.js" defer></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
@@ -692,233 +708,49 @@ function pxNoise(g, w, h, base, vari, rng, alpha = 1) {
 const TEX = {};
 function buildTextures() {
   const rng = mulberry32(42);
-  // concrete
-  let c = makeCanvas(32, 32), g = c.getContext('2d');
-  pxNoise(g, 32, 32, 178, 34, rng);
-  for (let i = 0; i < 14; i++) { const v = 140 + rng() * 30; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.floor(rng() * 31), Math.floor(rng() * 31), 2, 2); }
-  g.fillStyle = 'rgb(120,120,120)'; let x = 5, y = 0; for (let i = 0; i < 9; i++) { g.fillRect(x, y, 1, 1); x += rng() < 0.5 ? 1 : 0; y++; }
-  g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(0, 31, 32, 1); g.fillRect(31, 0, 1, 32);
-  TEX.concrete = texFrom(c);
-  // rooftop tiles
-  c = makeCanvas(32, 32); g = c.getContext('2d');
-  pxNoise(g, 32, 32, 160, 26, rng);
-  g.fillStyle = 'rgb(92,92,98)'; g.fillRect(0, 0, 32, 1); g.fillRect(0, 16, 32, 1); g.fillRect(0, 0, 1, 32); g.fillRect(16, 0, 1, 32);
-  TEX.tile = texFrom(c);
-  // vent metal
-  c = makeCanvas(16, 16); g = c.getContext('2d');
-  pxNoise(g, 16, 16, 170, 20, rng);
-  for (let i = 1; i < 16; i += 3) { g.fillStyle = 'rgb(70,72,80)'; g.fillRect(1, i, 14, 1); }
-  g.fillStyle = 'rgb(110,112,120)'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 15, 16, 1);
-  TEX.vent = texFrom(c);
-  // crate
-  c = makeCanvas(16, 16); g = c.getContext('2d');
-  pxNoise(g, 16, 16, 200, 30, rng);
-  g.fillStyle = 'rgb(120,120,120)'; g.fillRect(0, 0, 16, 2); g.fillRect(0, 14, 16, 2); g.fillRect(0, 0, 2, 16); g.fillRect(14, 0, 2, 16);
-  for (let i = 2; i < 14; i++) g.fillRect(i, i, 2, 1);
-  TEX.crate = texFrom(c);
-  // generic noise (guns, characters)
-  c = makeCanvas(8, 8); g = c.getContext('2d'); pxNoise(g, 8, 8, 225, 40, rng);
+  // a little noise, for shots in flight and the Locker's gun skins
+  let c = makeCanvas(8, 8), g = c.getContext('2d'); pxNoise(g, 8, 8, 225, 40, rng);
   TEX.noise = texFrom(c);
-  // glass panel
-  c = makeCanvas(32, 32); g = c.getContext('2d');
-  g.fillStyle = 'rgba(150,200,255,0.10)'; g.fillRect(0, 0, 32, 32);
-  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(200,230,255,${0.05 + rng() * 0.08})`; g.fillRect(Math.floor(rng() * 32), Math.floor(rng() * 32), 1, 1); }
-  g.fillStyle = 'rgba(210,235,255,0.22)'; for (let i = 0; i < 6; i++) g.fillRect(6 + i, 20 - i, 1, 1);
-  g.fillStyle = 'rgba(40,48,70,0.95)'; g.fillRect(0, 0, 32, 2); g.fillRect(0, 0, 2, 32);
-  g.fillStyle = 'rgba(120,150,200,0.6)'; g.fillRect(2, 2, 30, 1); g.fillRect(2, 2, 1, 30);
-  TEX.glass = texFrom(c);
-  // rain droplets / streaks on glass
-  c = makeCanvas(64, 128); g = c.getContext('2d');
-  for (let i = 0; i < 70; i++) { const a = 0.18 + rng() * 0.3; g.fillStyle = `rgba(210,235,255,${a})`; const px = Math.floor(rng() * 64), py = Math.floor(rng() * 128); g.fillRect(px, py, 1, 1); if (rng() < 0.35) g.fillRect(px, py + 1, 1, Math.floor(2 + rng() * 8)); }
-  TEX.rainGlass = texFrom(c);
-  // city facades (tall)
-  const facade = (pal, litChance) => {
-    const cc = makeCanvas(64, 512), gg = cc.getContext('2d');
-    gg.fillStyle = '#0d1020'; gg.fillRect(0, 0, 64, 512);
-    for (let yy = 0; yy < 512; yy += 8) for (let xx = 0; xx < 64; xx += 8) {
-      const lit = rng() < litChance;
-      gg.fillStyle = lit ? pick(pal, rng) : (rng() < 0.5 ? '#141a33' : '#1a2140');
-      gg.fillRect(xx + 2, yy + 2, 4, 5);
-    }
-    return texFrom(cc);
-  };
-  TEX.cityWarm = facade(['#ffd27a', '#ffe9a8', '#ffb347', '#fff3d1'], 0.36);
-  TEX.cityCool = facade(['#7fd8ff', '#bdefff', '#4da6ff', '#e6fbff'], 0.34);
-  TEX.cityNeon = facade(['#ff6bd6', '#ffd27a', '#7fd8ff', '#b47cff'], 0.30);
-  // city roof
-  c = makeCanvas(16, 16); g = c.getContext('2d'); pxNoise(g, 16, 16, 60, 18, rng);
-  g.fillStyle = '#2a2f45'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 0, 1, 16);
-  TEX.cityRoof = texFrom(c);
-  // main tower facade
-  c = makeCanvas(32, 32); g = c.getContext('2d');
-  g.fillStyle = '#2a2f48'; g.fillRect(0, 0, 32, 32); pxNoise(g, 32, 32, 60, 20, rng, 0.25);
-  for (let yy = 0; yy < 32; yy += 8) for (let xx = 0; xx < 32; xx += 8) {
-    g.fillStyle = rng() < 0.45 ? pick(['#ffd27a', '#7fd8ff', '#ff9be0', '#fff3d1'], rng) : '#151a30';
-    g.fillRect(xx + 2, yy + 2, 4, 5);
-  }
-  TEX.towerFacade = texFrom(c);
   // soft glow sprite
   c = makeCanvas(64, 64); g = c.getContext('2d');
   let grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.25, 'rgba(255,255,255,0.6)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
   TEX.glow = texFrom(c, false); TEX.glow.magFilter = THREE.LinearFilter;
-  // muzzle flash (blocky star)
-  c = makeCanvas(16, 16); g = c.getContext('2d');
-  g.fillStyle = '#fff'; g.fillRect(6, 0, 4, 16); g.fillRect(0, 6, 16, 4); g.fillRect(3, 3, 10, 10);
-  g.fillStyle = '#fff6'; g.fillRect(1, 1, 3, 3); g.fillRect(12, 1, 3, 3); g.fillRect(1, 12, 3, 3); g.fillRect(12, 12, 3, 3);
-  TEX.flash = texFrom(c, false);
-  // spawn ring
-  c = makeCanvas(64, 64); g = c.getContext('2d');
-  g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.arc(32, 32, 27, 0, Math.PI * 2); g.stroke();
-  g.lineWidth = 2; g.beginPath(); g.arc(32, 32, 18, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = '#fff'; g.fillRect(29, 10, 6, 6); g.fillRect(29, 48, 6, 6); g.fillRect(10, 29, 6, 6); g.fillRect(48, 29, 6, 6);
-  TEX.ring = texFrom(c, false);
-  // puddle
-  c = makeCanvas(32, 32); g = c.getContext('2d');
-  for (let yy = 0; yy < 32; yy++) for (let xx = 0; xx < 32; xx++) { const d = Math.hypot(xx - 16, (yy - 16) * 1.4) + (rng() - 0.5) * 4; if (d < 14) { g.fillStyle = `rgba(255,255,255,${d < 11 ? 1 : 0.5})`; g.fillRect(xx, yy, 1, 1); } }
-  TEX.puddle = texFrom(c, false);
-}
-
-function signTexture(text, color, bg = '#0a0c1a') {
-  const w = 256, h = 64; const c = makeCanvas(w, h), g = c.getContext('2d');
-  g.fillStyle = bg; g.fillRect(0, 0, w, h);
-  g.strokeStyle = color; g.lineWidth = 4; g.strokeRect(4, 4, w - 8, h - 8);
-  g.font = '22px "Press Start 2P", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.shadowColor = color; g.shadowBlur = 12; g.fillStyle = color; g.fillText(text, w / 2, h / 2 + 2);
-  g.shadowBlur = 0; g.fillStyle = '#ffffffcc'; g.fillText(text, w / 2, h / 2 + 2);
-  const t = texFrom(c, false); t.minFilter = THREE.LinearFilter; return t;
-}
-
-/* ================= box geometry with world-space UVs ================= */
-function boxGeo(w, h, d, x, y, z, rotY = 0, uvScale = 2, color = null) {
-  const g = new THREE.BoxGeometry(w, h, d);
-  const uv = g.attributes.uv;
-  const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
-  for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0] / uvScale, uv.getY(k) * dims[f][1] / uvScale); }
-  if (rotY) g.rotateY(rotY);
-  g.translate(x, y, z);
-  if (color) g.userData.color = new THREE.Color(color);
-  return g;
-}
-function mergeGeos(geos, withColor = false) {
-  let total = 0; const parts = [];
-  for (const g of geos) { const n = g.index ? g.toNonIndexed() : g; n.userData = g.userData; parts.push(n); total += n.attributes.position.count; }
-  const pos = new Float32Array(total * 3), nor = new Float32Array(total * 3), uv = new Float32Array(total * 2);
-  const col = withColor ? new Float32Array(total * 3) : null;
-  let o = 0;
-  for (const p of parts) {
-    const n = p.attributes.position.count;
-    pos.set(p.attributes.position.array, o * 3); nor.set(p.attributes.normal.array, o * 3);
-    if (p.attributes.uv) uv.set(p.attributes.uv.array, o * 2);
-    if (col) { const cc = p.userData.color || new THREE.Color(1, 1, 1); for (let i = 0; i < n; i++) { col[(o + i) * 3] = cc.r; col[(o + i) * 3 + 1] = cc.g; col[(o + i) * 3 + 2] = cc.b; } }
-    o += n; p.dispose();
+  // muzzle flash: a hot star with uneven points
+  c = makeCanvas(128, 128); g = c.getContext('2d'); g.translate(64, 64);
+  for (const [n, len, w, a] of [[5, 62, 9, 0.55], [7, 44, 7, 0.75]]) for (let i = 0; i < n; i++) {
+    g.save(); g.rotate(i / n * Math.PI * 2 + rng() * 0.5); const L = len * (0.7 + rng() * 0.3);
+    grd = g.createLinearGradient(0, 0, L, 0); grd.addColorStop(0, `rgba(255,255,255,${a})`); grd.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = grd;
+    g.beginPath(); g.moveTo(0, -w); g.quadraticCurveTo(L * 0.4, -w * 0.5, L, 0); g.quadraticCurveTo(L * 0.4, w * 0.5, 0, w); g.fill(); g.restore();
   }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-  if (col) g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.computeBoundingSphere();
-  return g;
+  grd = g.createRadialGradient(0, 0, 0, 0, 0, 34); grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.4, 'rgba(255,255,255,0.7)'); grd.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = grd; g.fillRect(-34, -34, 68, 68);
+  TEX.flash = texFrom(c, false); TEX.flash.magFilter = THREE.LinearFilter;
+  // the ring under a flag
+  c = makeCanvas(128, 128); g = c.getContext('2d');
+  g.strokeStyle = '#fff'; g.lineWidth = 7; g.beginPath(); g.arc(64, 64, 55, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.arc(64, 64, 40, 0, Math.PI * 2); g.stroke();
+  g.lineWidth = 12; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(64, 64, 47, i * Math.PI / 2 - 0.16, i * Math.PI / 2 + 0.16); g.stroke(); }
+  TEX.ring = texFrom(c, false); TEX.ring.magFilter = THREE.LinearFilter;
 }
 
-/* ================= gun models ================= */
+/* ================= models (fighters.js) and the arena (skyline.js) ================= */
+// Finer edges and shinier surfaces, except on phones and with Graphics on Fast. Read once: changing Graphics takes the rest
+// (resolution, rain) at once and this on the next visit.
+let HI = true, FIG = null, SKY = null;   // set in boot
 const _matCache = {};
-function stdMat(color, opts = {}) {
-  const key = 's' + color + JSON.stringify(opts);
-  if (!_matCache[key]) _matCache[key] = new THREE.MeshStandardMaterial(Object.assign({ color, map: TEX.noise, roughness: 0.45, metalness: 0.35 }, opts));
-  return _matCache[key];
-}
 function glowMat(color) {
   const key = 'g' + color;
   if (!_matCache[key]) _matCache[key] = new THREE.MeshBasicMaterial({ color, map: TEX.noise, fog: false });
   return _matCache[key];
 }
 const _unitBox = new THREE.BoxGeometry(1, 1, 1);
-function makeGunModel(def, skin) {
-  const grp = new THREE.Group();
-  const rc = RARITIES[def.r].color;
-  const pal = skin && KIT ? KIT.gunPal(skin) : null;   // a Locker gun skin (locker.js): body, grip and trim only
-  const body = pal ? pal.body : stdMat(def.c[0]), dark = pal ? pal.dark : stdMat(def.c[1], { roughness: 0.6 }), trim = pal ? pal.trim : stdMat(def.c[2]);
-  const glowing = def.r >= 2 || ['laser', 'plasma', 'rail', 'blaster'].includes(def.type);
-  const glow = glowing ? glowMat(def.r >= 3 ? def.c[2] : rc) : trim;
-  const accent = def.r >= 2 ? glowMat(rc) : stdMat(rc, { roughness: 0.3 });
-  const B = (m, w, h, d, x, y, z, rx = 0, parent = grp) => { const me = new THREE.Mesh(_unitBox, m); me.scale.set(w, h, d); me.position.set(x, y, z); me.rotation.x = rx; parent.add(me); return me; };
-  let muzzle = new THREE.Vector3(0, 0.1, -0.8);
-  const grip = () => B(dark, 0.08, 0.22, 0.11, 0, -0.07, 0.03, 0.3);
-  switch (def.type) {
-    case 'pistol':
-      B(body, 0.12, 0.14, 0.46, 0, 0.1, -0.12); B(dark, 0.1, 0.24, 0.13, 0, -0.04, 0.04, 0.25); B(trim, 0.125, 0.03, 0.3, 0, 0.18, -0.1);
-      B(dark, 0.05, 0.05, 0.06, 0, 0.1, -0.37); B(dark, 0.04, 0.06, 0.12, 0, -0.01, -0.07); B(accent, 0.13, 0.02, 0.1, 0, 0.13, 0.05);
-      muzzle.set(0, 0.1, -0.42); break;
-    case 'blaster':
-      B(body, 0.14, 0.17, 0.42, 0, 0.1, -0.1); B(dark, 0.1, 0.24, 0.13, 0, -0.04, 0.05, 0.25);
-      B(glow, 0.17, 0.17, 0.04, 0, 0.1, -0.25); B(glow, 0.17, 0.17, 0.04, 0, 0.1, -0.33); B(trim, 0.1, 0.1, 0.1, 0, 0.1, -0.38);
-      B(glow, 0.06, 0.06, 0.08, 0, 0.1, -0.46); B(trim, 0.02, 0.12, 0.18, 0.08, 0.14, -0.05); B(trim, 0.02, 0.12, 0.18, -0.08, 0.14, -0.05);
-      B(accent, 0.15, 0.03, 0.2, 0, 0.19, -0.05);
-      muzzle.set(0, 0.1, -0.5); break;
-    case 'ar':
-      B(body, 0.13, 0.17, 0.6, 0, 0.1, -0.2); B(dark, 0.06, 0.06, 0.36, 0, 0.12, -0.68); B(trim, 0.145, 0.12, 0.25, 0, 0.1, -0.45);
-      B(body, 0.1, 0.16, 0.3, 0, 0.07, 0.24); B(dark, 0.11, 0.2, 0.06, 0, 0.06, 0.4); B(dark, 0.08, 0.24, 0.12, 0, -0.1, -0.2, 0.2);
-      grip(); B(dark, 0.05, 0.07, 0.12, 0, 0.22, -0.12); B(glow, 0.04, 0.03, 0.02, 0, 0.24, -0.06); B(accent, 0.135, 0.03, 0.42, 0, 0.16, -0.2);
-      muzzle.set(0, 0.12, -0.88); break;
-    case 'smg':
-      B(body, 0.12, 0.16, 0.42, 0, 0.1, -0.12); B(dark, 0.05, 0.05, 0.16, 0, 0.11, -0.41); B(dark, 0.07, 0.32, 0.09, 0, -0.13, -0.16);
-      grip(); B(dark, 0.04, 0.04, 0.22, 0, 0.13, 0.2); B(dark, 0.04, 0.14, 0.04, 0, 0.07, 0.31); B(trim, 0.125, 0.06, 0.2, 0, 0.17, -0.2);
-      B(accent, 0.125, 0.025, 0.36, 0, 0.06, -0.12);
-      muzzle.set(0, 0.11, -0.5); break;
-    case 'shotgun':
-      B(body, 0.16, 0.18, 0.5, 0, 0.08, -0.05); B(dark, 0.07, 0.07, 0.62, 0.04, 0.13, -0.55); B(dark, 0.07, 0.07, 0.62, -0.04, 0.13, -0.55);
-      B(trim, 0.17, 0.1, 0.26, 0, 0.02, -0.46); B(body, 0.13, 0.19, 0.32, 0, 0.04, 0.32); grip(); B(accent, 0.165, 0.03, 0.4, 0, 0.18, -0.05);
-      muzzle.set(0, 0.13, -0.88); break;
-    case 'sniper':
-      B(body, 0.12, 0.16, 0.6, 0, 0.1, -0.1); B(dark, 0.06, 0.06, 0.72, 0, 0.12, -0.75); B(dark, 0.1, 0.1, 0.42, 0, 0.28, -0.12);
-      B(accent, 0.085, 0.085, 0.02, 0, 0.28, -0.34); B(dark, 0.04, 0.08, 0.04, 0, 0.2, -0.22); B(dark, 0.04, 0.08, 0.04, 0, 0.2, -0.02);
-      B(body, 0.11, 0.2, 0.36, 0, 0.06, 0.36); B(dark, 0.07, 0.14, 0.1, 0, -0.06, -0.12); grip(); B(trim, 0.125, 0.03, 0.5, 0, 0.17, -0.1);
-      muzzle.set(0, 0.12, -1.12); break;
-    case 'rail':
-      B(body, 0.13, 0.17, 0.6, 0, 0.1, -0.1); B(trim, 0.04, 0.05, 0.82, 0.055, 0.12, -0.78); B(trim, 0.04, 0.05, 0.82, -0.055, 0.12, -0.78);
-      B(glow, 0.03, 0.03, 0.8, 0, 0.12, -0.78);
-      for (let i = 0; i < 4; i++) B(dark, 0.17, 0.17, 0.04, 0, 0.12, -0.5 - i * 0.16);
-      B(dark, 0.1, 0.1, 0.4, 0, 0.29, -0.12); B(glow, 0.085, 0.085, 0.02, 0, 0.29, -0.33);
-      B(body, 0.11, 0.2, 0.34, 0, 0.06, 0.35); grip(); B(accent, 0.135, 0.03, 0.5, 0, 0.18, -0.1);
-      muzzle.set(0, 0.12, -1.2); break;
-    case 'heavy': {
-      B(body, 0.26, 0.26, 0.5, 0, 0.08, 0); B(dark, 0.06, 0.12, 0.24, 0, 0.28, 0); B(trim, 0.18, 0.2, 0.22, 0.21, -0.02, 0.05);
-      B(accent, 0.265, 0.04, 0.4, 0, 0.18, 0);
-      const sp = new THREE.Group(); sp.position.set(0, 0.08, -0.25); grp.add(sp);
-      for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; B(dark, 0.05, 0.05, 0.55, Math.cos(a) * 0.075, Math.sin(a) * 0.075, -0.27, 0, sp); }
-      B(trim, 0.22, 0.22, 0.05, 0, 0, -0.5, 0, sp); B(trim, 0.2, 0.2, 0.05, 0, 0, -0.1, 0, sp);
-      grp.userData.spinner = sp; grip();
-      muzzle.set(0, 0.08, -0.82); break;
-    }
-    case 'launcher':
-      B(body, 0.22, 0.22, 1.0, 0, 0.14, -0.15); B(trim, 0.27, 0.27, 0.08, 0, 0.14, -0.62); B(dark, 0.26, 0.26, 0.06, 0, 0.14, 0.33);
-      B(accent, 0.13, 0.13, 0.05, 0, 0.14, -0.67); grip(); B(dark, 0.07, 0.16, 0.08, 0, -0.02, -0.4);
-      B(dark, 0.04, 0.12, 0.1, 0.13, 0.3, -0.2); B(glow, 0.225, 0.04, 0.5, 0, 0.26, -0.15);
-      muzzle.set(0, 0.14, -0.72); break;
-    case 'laser':
-      B(body, 0.18, 0.2, 0.6, 0, 0.1, -0.1); B(glow, 0.06, 0.06, 0.5, 0, 0.23, -0.12);
-      B(trim, 0.02, 0.16, 0.24, 0.1, 0.1, -0.3); B(trim, 0.02, 0.16, 0.24, -0.1, 0.1, -0.3);
-      B(trim, 0.25, 0.25, 0.06, 0, 0.1, -0.44); B(glow, 0.09, 0.09, 0.14, 0, 0.1, -0.52); grip(); B(body, 0.12, 0.18, 0.28, 0, 0.07, 0.32);
-      B(accent, 0.185, 0.03, 0.4, 0, 0.02, -0.1);
-      muzzle.set(0, 0.1, -0.6); break;
-    case 'plasma':
-      B(body, 0.16, 0.2, 0.55, 0, 0.1, -0.1); B(glow, 0.21, 0.09, 0.15, 0, 0.06, 0.05); B(trim, 0.21, 0.21, 0.18, 0, 0.1, -0.45);
-      B(glow, 0.22, 0.06, 0.06, 0, 0.1, -0.5); B(dark, 0.08, 0.08, 0.12, 0, 0.1, -0.6); grip(); B(body, 0.12, 0.17, 0.26, 0, 0.07, 0.3);
-      B(accent, 0.165, 0.03, 0.3, 0, 0.21, -0.12);
-      muzzle.set(0, 0.1, -0.67); break;
-  }
-  if (def.r >= 4) { // mythic: extra glow fins
-    const gm = glowMat(rc);
-    B(gm, 0.02, 0.04, 0.5, 0.09, 0.05, -0.2); B(gm, 0.02, 0.04, 0.5, -0.09, 0.05, -0.2);
-  }
-  grp.userData.muzzle = muzzle;
-  return grp;
-}
+// skin: a Locker gun skin (locker.js), which colours the body, grip and trim only. show: for the shop's little pictures and
+// the gun in this player's own hands, which are lit by lamps of their own rather than by the arena
+function makeGunModel(def, skin, show) { return FIG.gun(def, RARITIES[def.r].color, { skin: skin && KIT ? KIT.gunPal(skin) : null, show }); }
+const GUN_SCALE = 0.85;   // in a fighter's hands
 
-/* ================= blocky characters ================= */
+/* ================= what a fighter looks like, from a number ================= */
 const SKINS = ['#f2c9a0', '#e0a878', '#c68642', '#8d5524', '#5c3a21', '#ffdbac', '#8fd16a', '#9fb4c9', '#7aa8ff', '#d9a0ff'];
 const HAIRS = ['#2b1b10', '#5a3a1a', '#d9b040', '#e8e8e8', '#c23a2b', '#1a1a1a', '#3a6bff', '#ff5ca8', '#3ddc5a'];
 function makeLook(seed) {
@@ -930,85 +762,6 @@ function makeLook(seed) {
     gear: Math.floor(r() * 6), gearColor: vivid(), shirtStyle: Math.floor(r() * 4)
   };
 }
-function faceCanvas(L, size = 8) {
-  const c = makeCanvas(8, 8), g = c.getContext('2d');
-  const P = (x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
-  g.fillStyle = L.skin; g.fillRect(0, 0, 8, 8);
-  for (let i = 0; i < 12; i++) { g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(Math.floor(Math.random() * 8), Math.floor(Math.random() * 8), 1, 1); }
-  if (L.gear !== 1) { g.fillStyle = L.hair; g.fillRect(0, 0, 8, 2); P(0, 2, L.hair); P(7, 2, L.hair); }
-  else { g.fillStyle = L.gearColor; g.fillRect(0, 0, 8, 2); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 2, 8, 1); }
-  // eyes
-  P(1, 4, '#ffffff'); P(2, 4, L.eyes); P(5, 4, L.eyes); P(6, 4, '#ffffff');
-  P(1, 3, 'rgba(0,0,0,0.25)'); P(2, 3, 'rgba(0,0,0,0.25)'); P(5, 3, 'rgba(0,0,0,0.25)'); P(6, 3, 'rgba(0,0,0,0.25)');
-  // mouth
-  P(3, 6, 'rgba(60,20,20,0.7)'); P(4, 6, 'rgba(60,20,20,0.7)');
-  if (L.gear === 3) { g.fillStyle = L.gearColor; g.fillRect(0, 5, 8, 3); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(1, 6, 6, 1); }
-  if (L.gear === 4) { g.fillStyle = L.gearColor; g.fillRect(0, 3, 8, 2); g.fillStyle = '#ffffffaa'; g.fillRect(1, 3, 2, 1); }
-  return c;
-}
-function shirtCanvas(L) {
-  const c = makeCanvas(8, 8), g = c.getContext('2d');
-  g.fillStyle = L.shirt; g.fillRect(0, 0, 8, 8);
-  g.fillStyle = L.shirt2;
-  if (L.shirtStyle === 0) { g.fillRect(0, 3, 8, 2); }
-  else if (L.shirtStyle === 1) { g.fillRect(3, 0, 2, 8); }
-  else if (L.shirtStyle === 2) { g.fillRect(2, 2, 4, 3); g.fillStyle = '#fff'; g.fillRect(3, 3, 2, 1); }
-  else { g.fillRect(0, 0, 2, 8); g.fillRect(6, 0, 2, 8); }
-  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 7, 8, 1);
-  return c;
-}
-function makeCharacter(L) {
-  const root = new THREE.Group();
-  const lam = (color, map = TEX.noise) => new THREE.MeshLambertMaterial({ color, map, emissive: new THREE.Color(color).multiplyScalar(0.12) });
-  const skinM = lam(L.skin), shirtM = lam(L.shirt), pantsM = lam(L.pants), shoeM = lam(L.shoes), hairM = lam(L.gear === 1 ? L.gearColor : L.hair);
-  const faceT = texFrom(faceCanvas(L), false); const shirtT = texFrom(shirtCanvas(L), false);
-  const faceM = new THREE.MeshLambertMaterial({ map: faceT, emissive: 0x222222 });
-  const chestM = new THREE.MeshLambertMaterial({ map: shirtT, emissive: new THREE.Color(L.shirt).multiplyScalar(0.12) });
-  const mk = (w, h, d, mat) => { const m = new THREE.Mesh(_unitBox, mat); m.scale.set(w, h, d); return m; };
-  // legs
-  const legs = [];
-  for (const s of [-1, 1]) {
-    const p = new THREE.Group(); p.position.set(0.16 * s, 0.8, 0); root.add(p);
-    const pant = mk(0.3, 0.64, 0.3, pantsM); pant.position.y = -0.32; p.add(pant);
-    const shoe = mk(0.32, 0.17, 0.34, shoeM); shoe.position.set(0, -0.715, -0.02); p.add(shoe);
-    legs.push(p);
-  }
-  const torso = new THREE.Group(); torso.position.y = 0.8; root.add(torso);
-  const body = new THREE.Mesh(_unitBox, [shirtM, shirtM, shirtM, shirtM, chestM, shirtM]);
-  body.scale.set(0.64, 0.8, 0.34); body.position.y = 0.4; body.rotation.y = Math.PI; torso.add(body);
-  // head
-  const head = new THREE.Group(); head.position.y = 0.8; torso.add(head);
-  const hm = [hairM, hairM, hairM, skinM, faceM, hairM]; // +x,-x,+y,-y,+z(face, rotated),-z
-  const headMesh = new THREE.Mesh(_unitBox, hm); headMesh.scale.set(0.62, 0.62, 0.62); headMesh.position.y = 0.31; headMesh.rotation.y = Math.PI; head.add(headMesh);
-  if (L.gear === 1) { const h2 = mk(0.7, 0.2, 0.7, lam(L.gearColor)); h2.position.y = 0.6; head.add(h2); }
-  if (L.gear === 2) { const cap = mk(0.66, 0.16, 0.66, lam(L.gearColor)); cap.position.y = 0.66; head.add(cap); const brim = mk(0.6, 0.06, 0.3, lam(L.gearColor)); brim.position.set(0, 0.6, -0.42); head.add(brim); }
-  if (L.gear === 5) { for (const s of [-1, 1]) { const ph = mk(0.12, 0.26, 0.26, lam(L.gearColor)); ph.position.set(0.36 * s, 0.32, 0); head.add(ph); } const band = mk(0.74, 0.08, 0.12, lam('#222')); band.position.y = 0.66; head.add(band); }
-  if (L.gear === 4) { const vis = mk(0.64, 0.12, 0.05, new THREE.MeshBasicMaterial({ color: L.gearColor })); vis.position.set(0, 0.33, -0.32); head.add(vis); }
-  // arms
-  const arms = [];
-  for (const s of [-1, 1]) {
-    const p = new THREE.Group(); p.position.set(0.45 * s, 0.72, 0); torso.add(p);
-    const sl = mk(0.26, 0.46, 0.26, shirtM); sl.position.y = -0.23; p.add(sl);
-    const hand = mk(0.25, 0.3, 0.25, skinM); hand.position.y = -0.61; p.add(hand);
-    arms.push(p);
-  }
-  arms[0].rotation.z = 0.35; arms[0].position.x = -0.38;
-  const gunHolder = new THREE.Group(); gunHolder.position.set(0, -0.72, -0.08); gunHolder.rotation.x = -Math.PI / 2; arms[1].add(gunHolder);
-  root.traverse(o => { if (o.isMesh) { o.userData.char = true; } });
-  return { root, legs, arms, head, torso, gunHolder, mats: [skinM, shirtM, pantsM, shoeM, hairM, faceM, chestM] };
-}
-
-/* capture-the-flag flag: pole + pixel cloth */
-function makeFlagMesh(color) {
-  const g = new THREE.Group();
-  const pole = new THREE.Mesh(_unitBox, new THREE.MeshLambertMaterial({ color: 0xdfe4f0 })); pole.scale.set(0.1, 2.6, 0.1); pole.position.y = 1.3; g.add(pole);
-  const cloth = new THREE.Mesh(_unitBox, new THREE.MeshBasicMaterial({ color, map: TEX.noise, fog: false })); cloth.scale.set(1.1, 0.7, 0.06); cloth.position.set(0.6, 2.2, 0); g.add(cloth);
-  const tip = new THREE.Mesh(_unitBox, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false })); tip.scale.setScalar(0.18); tip.position.y = 2.65; g.add(tip);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, color, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); glow.scale.set(3, 3, 1); glow.position.y = 2; g.add(glow);
-  g.userData.cloth = cloth;
-  return g;
-}
-
 /* overhead name + bars */
 function makeTag(name, isMe, owner, team = -1) {
   const c = makeCanvas(128, 40), g = c.getContext('2d');
@@ -1032,24 +785,34 @@ function makeTag(name, isMe, owner, team = -1) {
 /* gun thumbnails for the shop/loadout UI */
 let thumbR = null, thumbScene, thumbCam;
 const thumbCache = {};
+// what shines in the metal of the shop's and the Locker's little pictures
+const shopEnv = R => window.MK.env(R, { sky: '#8a96c8', horizon: '#dfe6ff', ground: '#2a2440', lights: [[-20, 30, -26, 14, '#fff4e0', 5], [34, 16, 6, 10, '#9fc4ff', 4]] });
+function thumbInit() {
+  if (!thumbR) {
+    const cv = makeCanvas(250, 150);
+    thumbR = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+    thumbR.outputColorSpace = THREE.SRGBColorSpace;
+    thumbScene = new THREE.Scene(); thumbScene.environment = shopEnv(thumbR);
+    thumbScene.add(new THREE.HemisphereLight(0xdde8ff, 0x445066, 1.1));
+    const dl = new THREE.DirectionalLight(0xffffff, 1.9); dl.position.set(3, 4, 2); thumbScene.add(dl);
+    thumbCam = new THREE.PerspectiveCamera(28, 250 / 150, 0.1, 50);
+  }
+}
 function gunThumb(def) {
   if (!def) return '';
   if (thumbCache[def.id]) return thumbCache[def.id];
-  if (!thumbR) {
-    const cv = makeCanvas(250, 150);
-    thumbR = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: false, preserveDrawingBuffer: true });
-    thumbR.outputColorSpace = THREE.SRGBColorSpace;
-    thumbScene = new THREE.Scene();
-    thumbScene.add(new THREE.HemisphereLight(0xdde8ff, 0x445066, 2.2));
-    const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(3, 4, 2); thumbScene.add(dl);
-    thumbCam = new THREE.PerspectiveCamera(28, 250 / 150, 0.1, 50);
-  }
-  const m = makeGunModel(def);
+  thumbInit(); thumbR.setSize(250, 150, false); thumbCam.fov = 28; thumbCam.aspect = 250 / 150; thumbCam.updateProjectionMatrix();
+  const m = makeGunModel(def, 0, true);
   const box = new THREE.Box3().setFromObject(m); const ctr = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3());
   m.position.sub(ctr);
   const holder = new THREE.Group(); holder.add(m); holder.rotation.y = 0.0; holder.rotation.z = 0.08; thumbScene.add(holder);
-  const dist = Math.max(sz.z, sz.y * 1.8) * 2.15 + 0.3;
-  thumbCam.position.set(dist, dist * 0.25, dist * 0.32); thumbCam.lookAt(0, 0, 0);
+  let dist = Math.max(sz.z, sz.y * 1.8) * 2.15 + 0.3;
+  for (let k = 0; k < 3; k++) {   // stand just close enough that the gun fills its picture
+    thumbCam.position.set(dist, dist * 0.25, dist * 0.32); thumbCam.lookAt(0, 0, 0); holder.updateMatrixWorld(); thumbCam.updateMatrixWorld();
+    let most = 0; const c = new THREE.Vector3();
+    for (let i = 0; i < 8; i++) { c.set(i & 1 ? sz.x : -sz.x, i & 2 ? sz.y : -sz.y, i & 4 ? sz.z : -sz.z).multiplyScalar(0.5).applyMatrix4(holder.matrixWorld).project(thumbCam); most = Math.max(most, Math.abs(c.x), Math.abs(c.y)); }
+    if (k < 2) dist = Math.max(0.6, dist * most / 0.86);
+  }
   thumbR.render(thumbScene, thumbCam);
   const url = thumbR.domElement.toDataURL();
   thumbScene.remove(holder);
@@ -1067,14 +830,13 @@ const TOWERS = [
 ];
 const BRIDGE_W = 8, BRIDGE_H = 4.2;
 const FLAG_SPOTS = [];   // capture-the-flag stands, one per corner tower
-const CORE = { x: 0, z: 0, mesh: null };   // storm core power-up on the middle tower
+const CORE = { x: 0, z: 0, mesh: null, cube: null, rings: null };   // storm core power-up on the middle tower
 const teamOfTower = ti => TOWERS[ti].x < 0 ? 0 : 1;   // west towers blue, east towers red
 const COL = [];      // oriented box colliders
 const BRIDGES = [];
 const NODES = [];
 const SPAWNS = [];
-let skyMat, rainObj, rainGlassTex, lightningGroup, beaconMat, hemi, moon, ambient;
-const towerLights = [];
+let rainObj, lightningGroup, beaconMat, hemi, moon, ambient;
 
 function colAdd(cx, cz, w, d, yaw, y0, y1, kind = 'wall') {
   const c = Math.cos(yaw), s = Math.sin(yaw);
@@ -1185,41 +947,18 @@ function genMaze(N, M, rng) {
 }
 
 /* ---------- build everything ---------- */
+// What stands where, and what blocks a person or a shot, is decided here and nowhere else; skyline.js (SKY) only draws it.
+// The random numbers must be drawn in this order, or everyone's map changes.
+const LIGHT = { hemi: 0.95, moon: 0.7 };
 function buildWorld(scene, renderer) {
   const rng = mulberry32(777);
-  scene.background = new THREE.Color(0x0b0e1f);
+  scene.background = new THREE.Color(0x05060f);
   scene.fog = new THREE.FogExp2(0x10142a, 0.0068);
 
-  // environment map for wet reflections
-  const envScene = new THREE.Scene();
-  const envBox = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x0a0c18, side: THREE.BackSide }));
-  envScene.add(envBox);
-  const panel = (col, x, y, z, w, h, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.y = ry; envScene.add(m); };
-  panel(0xff4fd8, -9.5, 2, 0, 6, 2, Math.PI / 2); panel(0x33e1ff, 9.5, 1, 3, 5, 3, -Math.PI / 2); panel(0xffd27a, 0, 3, -9.5, 8, 1.5, 0); panel(0x6dff4d, 2, 0, 9.5, 4, 1, Math.PI); panel(0x3a4a8a, 0, 9.5, 0, 14, 14, 0);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(envScene, 0.03).texture; pm.dispose();
-
-  // lights
-  hemi = new THREE.HemisphereLight(0x8a9cff, 0x3a2a4a, 1.7); scene.add(hemi);
-  ambient = new THREE.AmbientLight(0x4a5480, 0.7); scene.add(ambient);
-  moon = new THREE.DirectionalLight(0x9fb4ff, 1.0); moon.position.set(-60, 120, 40); scene.add(moon);
-
-  // shared materials
-  const concrete = new THREE.MeshStandardMaterial({ map: TEX.concrete, vertexColors: true, roughness: 0.55, metalness: 0.08 });
-  const roofMat = new THREE.MeshStandardMaterial({ map: TEX.tile, roughness: 0.22, metalness: 0.15, color: 0x8a90a8 });
-  const crateMat = new THREE.MeshStandardMaterial({ map: TEX.crate, vertexColors: true, roughness: 0.45, metalness: 0.1 });
-  const ventMat = new THREE.MeshStandardMaterial({ map: TEX.vent, vertexColors: true, roughness: 0.35, metalness: 0.6 });
-  const facadeMat = new THREE.MeshLambertMaterial({ map: TEX.towerFacade, emissive: 0xffffff, emissiveMap: TEX.towerFacade, emissiveIntensity: 0.85 });
-  const glassMat = new THREE.MeshStandardMaterial({ map: TEX.glass, transparent: true, roughness: 0.05, metalness: 0.2, depthWrite: false, envMapIntensity: 1.4 });
-  rainGlassTex = TEX.rainGlass;
-  const rainGlassMat = new THREE.MeshBasicMaterial({ map: rainGlassTex, transparent: true, opacity: 0.55, depthWrite: false });
-  const puddleMat = new THREE.MeshStandardMaterial({ color: 0x1a2040, alphaMap: TEX.puddle, transparent: true, roughness: 0.02, metalness: 0.9, envMapIntensity: 2.0, depthWrite: false });
-
-  const geoConcrete = [], geoCrate = [], geoVent = [], glowByColor = {};
-  const glowAdd = (color, g) => { (glowByColor[color] = glowByColor[color] || []).push(g); };
-  const solid = (list, w, h, d, x, y0, z, yaw, color, kind = 'wall', collide = true, uvs = 2) => {
-    list.push(boxGeo(w, h, d, x, y0 + h / 2, z, yaw, uvs, color));
-    if (collide) colAdd(x, z, w, d, yaw, y0, y0 + h, kind);
-  };
+  // the sky's light and the moon; the neon and the lamps are in skyline.js's light picture
+  hemi = new THREE.HemisphereLight(0x8a9cff, 0x3a2446, LIGHT.hemi); scene.add(hemi);
+  ambient = new THREE.AmbientLight(0x4a5480, 0.35); scene.add(ambient);
+  moon = new THREE.DirectionalLight(0x9fb4ff, LIGHT.moon); moon.position.set(-60, 120, 40); scene.add(moon);
 
   /* ----- bridges first (rooftops avoid them) ----- */
   const bridgeColors = ['#33e1ff', '#ff4fd8', '#6dff4d', '#ffa21f', '#ffe14d', '#9d6bff', '#ff4f6b', '#3dffc4'];
@@ -1247,66 +986,33 @@ function buildWorld(scene, renderer) {
   });
 
   for (const b of BRIDGES) {
-    const tint = new THREE.Color(b.color).lerp(new THREE.Color('#d8dce8'), 0.82);
-    const W = BRIDGE_W, L = b.L;
+    const W = BRIDGE_W, L = b.L, T = 0.4;
     const at = (lx, lz) => bridgeWorld(b, lx, lz);
-    // glass floor
-    const fg = new THREE.PlaneGeometry(W + 1, L); fg.rotateX(-Math.PI / 2);
-    const uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (W + 1) / b.csx, uv.getY(i) * L / b.csz);
-    const floor = new THREE.Mesh(fg, glassMat); const [fx, fz] = at(0, L / 2); floor.position.set(fx, 0.0, fz); floor.rotation.y = b.yaw; floor.renderOrder = 2; scene.add(floor);
-    const rg = fg.clone(); const rgm = new THREE.Mesh(rg, rainGlassMat); rgm.position.set(fx, 0.012, fz); rgm.rotation.y = b.yaw; rgm.renderOrder = 3; scene.add(rgm);
-    // frame under glass
-    const dark = '#23283a';
-    for (let i = 0; i <= b.N; i++) { const [x, z] = at(0, i * b.csz); geoConcrete.push(boxGeo(W + 1, 0.12, 0.14, x, -0.08, z, b.yaw, 2, dark)); }
-    for (let j = 0; j <= b.M; j++) { const [x, z] = at(-W / 2 + j * b.csx, L / 2); geoConcrete.push(boxGeo(0.14, 0.12, L, x, -0.08, z, b.yaw, 2, dark)); }
-    for (const s of [-1, 1]) { const [x, z] = at(s * (W / 2 + 0.2), L / 2); geoConcrete.push(boxGeo(0.5, 1.0, L, x, -0.7, z, b.yaw, 2, '#30364c')); }
+    SKY.bridge(b, W, BRIDGE_H, at);
     // side walls + roof
-    for (const s of [-1, 1]) {
-      const [x, z] = at(s * (W / 2 + 0.25), L / 2);
-      solid(geoConcrete, 0.5, 4.8, L, x, -0.2, z, b.yaw, '#9aa0b4');
-      const [gx, gz] = at(s * (W / 2 + 0.52), L / 2);
-      glowAdd(b.color, boxGeo(0.06, 0.14, L, gx, 4.3, gz, b.yaw)); glowAdd(b.color, boxGeo(0.06, 0.14, L, gx, -0.15, gz, b.yaw));
-      const [ix, iz] = at(s * (W / 2 - 0.02), L / 2);
-      glowAdd(b.color, boxGeo(0.05, 0.08, L, ix, 3.9, iz, b.yaw)); glowAdd(b.color, boxGeo(0.05, 0.06, L, ix, 0.06, iz, b.yaw));
-    }
-    { const [x, z] = at(0, L / 2); solid(geoConcrete, W + 1, 0.4, L, x, BRIDGE_H, z, b.yaw, '#8a90a6', 'roof'); }
-    for (let i = 1; i < b.N; i += 2) { const [x, z] = at(0, (i + 0.5) * b.csz); glowAdd('#e8f0ff', boxGeo(1.8, 0.05, 0.5, x, BRIDGE_H - 0.03, z, b.yaw)); }
+    for (const s of [-1, 1]) { const [x, z] = at(s * (W / 2 + 0.25), L / 2); colAdd(x, z, 0.5, L, b.yaw, -0.2, 4.6); }
+    { const [x, z] = at(0, L / 2); colAdd(x, z, W + 1, L, b.yaw, BRIDGE_H, BRIDGE_H + 0.4, 'roof'); }
     // maze walls
-    const T = 0.4, wc = '#' + tint.getHexString();
     const { wA, wB } = b.maze;
     for (let i = 0; i < b.N; i++) for (let j = 0; j < b.M; j++) {
       if (i < b.N - 1 && wA[i][j]) {
-        const [x, z] = at(-W / 2 + (j + 0.5) * b.csx, (i + 1) * b.csz);
-        solid(geoConcrete, b.csx + T, BRIDGE_H, T, x, 0, z, b.yaw, wc);
-        for (const s of [-1, 1]) { const [gx, gz] = at(-W / 2 + (j + 0.5) * b.csx, (i + 1) * b.csz + s * (T / 2 + 0.01)); glowAdd(b.color, boxGeo(b.csx, 0.06, 0.03, gx, 0.08, gz, b.yaw)); glowAdd(b.color, boxGeo(b.csx, 0.08, 0.03, gx, 3.85, gz, b.yaw)); }
+        const lx = -W / 2 + (j + 0.5) * b.csx, lz = (i + 1) * b.csz, [x, z] = at(lx, lz);
+        colAdd(x, z, b.csx + T, T, b.yaw, 0, BRIDGE_H); SKY.mazeWall(b, at, lx, lz, b.csx + T, true, BRIDGE_H, T);
       }
       if (j < b.M - 1 && wB[i][j]) {
-        const [x, z] = at(-W / 2 + (j + 1) * b.csx, (i + 0.5) * b.csz);
-        solid(geoConcrete, T, BRIDGE_H, b.csz + T, x, 0, z, b.yaw, wc);
-        for (const s of [-1, 1]) { const [gx, gz] = at(-W / 2 + (j + 1) * b.csx + s * (T / 2 + 0.01), (i + 0.5) * b.csz); glowAdd(b.color, boxGeo(0.03, 0.06, b.csz, gx, 0.08, gz, b.yaw)); glowAdd(b.color, boxGeo(0.03, 0.08, b.csz, gx, 3.85, gz, b.yaw)); }
+        const lx = -W / 2 + (j + 1) * b.csx, lz = (i + 0.5) * b.csz, [x, z] = at(lx, lz);
+        colAdd(x, z, T, b.csz + T, b.yaw, 0, BRIDGE_H); SKY.mazeWall(b, at, lx, lz, b.csz + T, false, BRIDGE_H, T);
       }
     }
   }
 
   /* ----- towers ----- */
   const signWords = ['ZAP COLA', 'SKY NOODLE', 'BLOCK BANK', 'NEON 88', 'CUBE TV', 'RAIN BAR', 'PIXEL PIZZA', 'VOLT GYM', 'STORM FM', 'BYTE CAFE'];
+  const FACES = [[0, -1, Math.PI], [0, 1, 0], [-1, 0, -Math.PI / 2], [1, 0, Math.PI / 2]];
   let signI = 0;
-  const signMeshes = [];
   for (const [ti, t] of TOWERS.entries()) {
     const h = t.h;
-    // shaft
-    const shaft = boxGeo(h * 2, 320, h * 2, t.x, -160.6, t.z, 0, 4);
-    scene.add(new THREE.Mesh(shaft, facadeMat));
-    // roof slab + cornice
-    solid(geoConcrete, h * 2 + 0.8, 0.6, h * 2 + 0.8, t.x, -0.6, t.z, 0, '#3a4060', 'slab', false);
-    const fl = new THREE.PlaneGeometry(h * 2, h * 2); fl.rotateX(-Math.PI / 2);
-    const fuv = fl.attributes.uv; for (let i = 0; i < fuv.count; i++) fuv.setXY(i, fuv.getX(i) * h, fuv.getY(i) * h);
-    const flm = new THREE.Mesh(fl, roofMat); flm.position.set(t.x, 0, t.z); scene.add(flm);
-    for (const s of [-1, 1]) {
-      glowAdd(t.color, boxGeo(h * 2 + 0.9, 0.12, 0.08, t.x, -0.3, t.z + s * (h + 0.42)));
-      glowAdd(t.color, boxGeo(0.08, 0.12, h * 2 + 0.9, t.x + s * (h + 0.42), -0.3, t.z));
-      for (const s2 of [-1, 1]) glowAdd(t.color, boxGeo(0.14, 60, 0.14, t.x + s * (h + 0.05), -31, t.z + s2 * (h + 0.05)));
-    }
+    SKY.tower(t, ti);
     // parapet with gaps for bridges
     const segs = [];
     for (const side of [0, 1, 2, 3]) {
@@ -1325,30 +1031,22 @@ function buildWorld(scene, renderer) {
       let x, z, w, d;
       if (side < 2) { x = t.x + mid; z = t.z + (side === 0 ? -h + 0.2 : h - 0.2); w = len; d = 0.4; }
       else { z = t.z + mid; x = t.x + (side === 2 ? -h + 0.2 : h - 0.2); w = 0.4; d = len; }
-      solid(geoConcrete, w, 0.6, d, x, 0, z, 0, '#7d849c', 'border');
-      glowAdd(t.color, boxGeo(w + 0.02, 0.06, d + 0.02, x, 0.62, z));
+      colAdd(x, z, w, d, 0, 0, 0.6, 'border'); SKY.parapet(x, z, w, d, t.color);
     }
     // lamps around the edge
     const lampSpots = [];
     for (let k = -h + 2; k <= h - 2; k += 7) { lampSpots.push([t.x + k, t.z - h + 0.9], [t.x + k, t.z + h - 0.9], [t.x - h + 0.9, t.z + k], [t.x + h - 0.9, t.z + k]); }
     for (const [lx, lz] of lampSpots) {
       if (inBridge(lx, lz, 2)) continue;
-      solid(geoConcrete, 0.18, 3.4, 0.18, lx, 0, lz, 0, '#3a3f55', 'post');
-      glowAdd('#fff2c4', boxGeo(0.5, 0.25, 0.5, lx, 3.45, lz));
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, color: 0xffe2a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.7 }));
-      sp.position.set(lx, 3.45, lz); sp.scale.set(3, 3, 1); scene.add(sp);
+      colAdd(lx, lz, 0.18, 0.18, 0, 0, 3.4, 'post'); SKY.lamp(lx, lz);
     }
-    // a real light per rooftop (center gets two)
-    const pl = new THREE.PointLight(new THREE.Color(t.color).lerp(new THREE.Color('#ffffff'), 0.5), 28, 48, 1.2); pl.position.set(t.x, 7, t.z); scene.add(pl); towerLights.push(pl);
-    if (t.center) { const p2 = new THREE.PointLight(0xff7ad6, 22, 40, 1.2); p2.position.set(t.x + 6, 5, t.z - 6); scene.add(p2); }
     // spawn pads on corner towers (outer side, away from the middle)
     const pads = [];
     if (!t.center) {
       const sx = Math.sign(t.x), sz = Math.sign(t.z);
       pads.push([t.x + sx * 8.5, t.z - sz * 1.5], [t.x - sx * 1.5, t.z + sz * 8.5], [t.x + sx * 3.5, t.z + sz * 3.5]);
-      const ringMat = new THREE.MeshBasicMaterial({ map: TEX.ring, color: t.color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
       for (const [px, pz] of pads) {
-        const ring = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), ringMat); ring.rotation.x = -Math.PI / 2; ring.position.set(px, 0.03, pz); scene.add(ring);
+        SKY.pad(px, pz, t.color);
         SPAWNS.push({ x: px, z: pz, yaw: Math.atan2(-(C.x - px), -(C.z - pz)), tower: ti, team: teamOfTower(ti) });
       }
     }
@@ -1357,27 +1055,19 @@ function buildWorld(scene, renderer) {
     if (!t.center) {
       const sx = Math.sign(t.x), sz = Math.sign(t.z), fx = t.x + sx * 8, fz = t.z + sz * 8;
       const team = teamOfTower(ti), tc = team ? '#ff3355' : '#2f8bff';
-      solid(geoConcrete, 4.2, 2.4, 0.5, fx + sx * 0.2, 0, fz - sz * 1.9, 0, '#8a90a8', 'cover');
-      solid(geoConcrete, 0.5, 2.4, 4.2, fx - sx * 1.9, 0, fz + sz * 0.2, 0, '#8a90a8', 'cover');
-      glowAdd(tc, boxGeo(4.22, 0.1, 0.52, fx + sx * 0.2, 2.42, fz - sz * 1.9)); glowAdd(tc, boxGeo(0.52, 0.1, 4.22, fx - sx * 1.9, 2.42, fz + sz * 0.2));
-      geoConcrete.push(boxGeo(1.4, 0.25, 1.4, fx, 0.125, fz, 0, 1, '#3a3f55'));
+      for (const [x, z, w, d] of [[fx + sx * 0.2, fz - sz * 1.9, 4.2, 0.5], [fx - sx * 1.9, fz + sz * 0.2, 0.5, 4.2]]) { colAdd(x, z, w, d, 0, 0, 2.4, 'cover'); SKY.fort(x, z, w, d, tc); }
+      SKY.plinth(fx, fz, tc);
       const ring = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.MeshBasicMaterial({ map: TEX.ring, color: tc, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-      ring.rotation.x = -Math.PI / 2; ring.position.set(fx, 0.27, fz); scene.add(ring);
-      const flag = makeFlagMesh(tc); flag.position.set(fx, 0.25, fz); flag.visible = false; scene.add(flag);
+      ring.rotation.x = -Math.PI / 2; ring.position.set(fx, 0.34, fz); ring.renderOrder = 3; scene.add(ring);
+      const flag = FIG.flag(tc); flag.position.set(fx, 0.25, fz); flag.visible = false; scene.add(flag);
       flagSpot = { team, x: fx, z: fz, tower: ti, mesh: flag, ring };
       FLAG_SPOTS.push(flagSpot);
     }
     // storm core pedestal on the middle tower
     if (t.center) {
-      geoConcrete.push(boxGeo(2, 0.6, 2, t.x, 0.3, t.z, 0, 1, '#3a3f55'));
-      glowAdd('#ffe14d', boxGeo(2.04, 0.08, 2.04, t.x, 0.62, t.z));
-      const core = new THREE.Group();
-      const cube = new THREE.Mesh(_unitBox, new THREE.MeshBasicMaterial({ color: 0xffe14d, fog: false })); cube.scale.setScalar(0.7); core.add(cube);
-      const inner = new THREE.Mesh(_unitBox, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false })); inner.scale.setScalar(0.4); core.add(inner);
-      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, color: 0xffd21f, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); halo.scale.set(4, 4, 1); core.add(halo);
-      const beam = new THREE.Mesh(_unitBox, new THREE.MeshBasicMaterial({ color: 0xffe14d, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); beam.scale.set(0.5, 40, 0.5); beam.position.y = 20; core.add(beam);
-      core.position.set(t.x, 1.7, t.z); scene.add(core);
-      CORE.x = t.x; CORE.z = t.z; CORE.mesh = core; CORE.cube = cube;
+      SKY.corePlinth(t.x, t.z);
+      const core = FIG.core(); core.group.position.set(t.x, 1.7, t.z); scene.add(core.group);
+      CORE.x = t.x; CORE.z = t.z; CORE.mesh = core.group; CORE.cube = core.cube; CORE.rings = core.rings;
     }
     // cover
     const trng = mulberry32(500 + ti * 31);
@@ -1385,6 +1075,7 @@ function buildWorld(scene, renderer) {
     const want = t.center ? 10 : 7;
     let tries = 0;
     const crateCols = ['#ff8a1f', '#2fd0c0', '#ff3d6e', '#ffd21f', '#4d8aff', '#8f5cff'];
+    const crate = (s, x, y0, z, yaw) => { SKY.crate(s, x, y0, z, yaw, pick(crateCols, trng)); colAdd(x, z, s, s, yaw, y0, y0 + s, 'cover'); };
     while (placed.length < want && tries++ < 400) {
       const px = t.x + (trng() * 2 - 1) * (h - 2.6), pz = t.z + (trng() * 2 - 1) * (h - 2.6);
       if (inBridge(px, pz, 3.2)) continue;
@@ -1396,27 +1087,21 @@ function buildWorld(scene, renderer) {
       const kind = trng();
       const rot = trng() < 0.5 ? 0 : Math.PI / 2;
       if (kind < 0.34) { // crates
-        const col = pick(crateCols, trng);
-        solid(geoCrate, 1.3, 1.3, 1.3, px, 0, pz, rot, col, 'cover', true, 1.3);
-        if (trng() < 0.45) solid(geoCrate, 1.0, 1.0, 1.0, px + 0.1, 1.3, pz - 0.1, rot + 0.3, pick(crateCols, trng), 'cover', true, 1.0);
-        if (trng() < 0.4) solid(geoCrate, 1.1, 1.1, 1.1, px + (rot ? 0 : 1.25), 0, pz + (rot ? 1.25 : 0), 0, pick(crateCols, trng), 'cover', true, 1.1);
+        crate(1.3, px, 0, pz, rot);
+        if (trng() < 0.45) crate(1.0, px + 0.1, 1.3, pz - 0.1, rot + 0.3);
+        if (trng() < 0.4) crate(1.1, px + (rot ? 0 : 1.25), 0, pz + (rot ? 1.25 : 0), 0);
       } else if (kind < 0.55) { // air vent
-        solid(geoVent, 1.8, 1.05, 1.3, px, 0, pz, rot, '#a8b4c8', 'cover', true, 1);
-        geoVent.push(boxGeo(0.7, 0.5, 0.7, px, 1.3, pz, rot, 0.7, '#7d8aa0'));
-        glowAdd(t.color, boxGeo(1.82, 0.06, 1.32, px, 1.06, pz, rot));
+        colAdd(px, pz, 1.8, 1.3, rot, 0, 1.05, 'cover'); SKY.vent(px, pz, rot, t.color);
       } else if (kind < 0.75) { // low wall
-        solid(geoConcrete, 3.6, 1.1, 0.5, px, 0, pz, rot, '#9298b0', 'cover');
-        glowAdd(t.color, boxGeo(3.62, 0.07, 0.52, px, 1.12, pz, rot));
+        colAdd(px, pz, 3.6, 0.5, rot, 0, 1.1, 'cover'); SKY.barrier(px, pz, rot, t.color);
       } else if (kind < 0.88) { // pillar
-        solid(geoConcrete, 1.0, 3.6, 1.0, px, 0, pz, 0, '#8a90a8', 'cover');
-        glowAdd(t.color, boxGeo(1.02, 0.1, 1.02, px, 3.0, pz)); glowAdd(t.color, boxGeo(1.02, 0.1, 1.02, px, 0.5, pz));
+        colAdd(px, pz, 1.0, 1.0, 0, 0, 3.6, 'cover'); SKY.pillar(px, pz, t.color);
       } else { // neon sign on posts
         const word = signWords[signI++ % signWords.length], col = pick(['#33e1ff', '#ff4fd8', '#ffe14d', '#6dff4d', '#ff7a2b'], trng);
         const ox = rot ? 0 : 1.3, oz = rot ? 1.3 : 0;
-        solid(geoConcrete, 0.2, 3.4, 0.2, px - ox, 0, pz - oz, 0, '#3a3f55', 'post');
-        solid(geoConcrete, 0.2, 3.4, 0.2, px + ox, 0, pz + oz, 0, '#3a3f55', 'post');
-        const sm = new THREE.MeshBasicMaterial({ map: signTexture(word, col), side: THREE.DoubleSide });
-        const sg = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.75), sm); sg.position.set(px, 2.75, pz); sg.rotation.y = rot; scene.add(sg); signMeshes.push(sg);
+        colAdd(px - ox, pz - oz, 0.2, 0.2, 0, 0, 3.4, 'post');
+        colAdd(px + ox, pz + oz, 0.2, 0.2, 0, 0, 3.4, 'post');
+        SKY.sign(px, pz, rot, word, col);
         colAdd(px, pz, rot ? 0.1 : 3, rot ? 3 : 0.1, 0, 2.35, 3.15, 'sign');
       }
     }
@@ -1424,48 +1109,28 @@ function buildWorld(scene, renderer) {
     for (let k = 0; k < (t.center ? 7 : 5); k++) {
       const px = t.x + (trng() * 2 - 1) * (h - 1.5), pz = t.z + (trng() * 2 - 1) * (h - 1.5);
       if (inBridge(px, pz, 0.5)) continue;
-      const pd = new THREE.Mesh(new THREE.PlaneGeometry(2 + trng() * 3, 1.5 + trng() * 2.5), puddleMat); pd.rotation.x = -Math.PI / 2; pd.rotation.z = trng() * 3; pd.position.set(px, 0.015, pz); pd.renderOrder = 1; scene.add(pd);
+      SKY.puddle(px, pz, 2 + trng() * 3, 1.5 + trng() * 2.5, trng() * 3);
     }
     // DC CODE sign on every face of every main tower
-    for (const [fx, fz, ry] of [[0, -1, Math.PI], [0, 1, 0], [-1, 0, -Math.PI / 2], [1, 0, Math.PI / 2]]) {
-      const dm = new THREE.Mesh(new THREE.PlaneGeometry(h * 1.3, h * 0.33), dcSignMat());
-      dm.position.set(t.x + fx * (h + 0.16), -17, t.z + fz * (h + 0.16)); dm.rotation.y = ry; scene.add(dm);
-    }
+    for (const [fx, fz, ry] of FACES) SKY.billboard(t.x + fx * h, -17, t.z + fz * h, h * 1.3, h * 0.33, ry, 'DC CODE', '#33e1ff', true);
     // giant billboards on the tower faces
-    for (const [fx, fz, ry] of [[0, -1, Math.PI], [0, 1, 0], [-1, 0, -Math.PI / 2], [1, 0, Math.PI / 2]]) {
+    for (const [fx, fz, ry] of FACES) {
       if (trng() < 0.35 && !t.center) continue;
       const word = signWords[signI++ % signWords.length], col = pick(['#33e1ff', '#ff4fd8', '#ffe14d', '#6dff4d', '#ff7a2b', '#b47cff'], trng);
-      const bm = new THREE.Mesh(new THREE.PlaneGeometry(h * 1.4, h * 0.35), new THREE.MeshBasicMaterial({ map: signTexture(word, col) }));
-      bm.position.set(t.x + fx * (h + 0.15), -5 - trng() * 6, t.z + fz * (h + 0.15)); bm.rotation.y = ry; scene.add(bm);
+      SKY.billboard(t.x + fx * h, -5 - trng() * 6, t.z + fz * h, h * 1.4, h * 0.35, ry, word, col, true);
     }
   }
 
-  // merge static geometry
-  const addMerged = (geos, mat) => { if (!geos.length) return; const m = new THREE.Mesh(mergeGeos(geos, true), mat); scene.add(m); return m; };
-  addMerged(geoConcrete, concrete); addMerged(geoCrate, crateMat); addMerged(geoVent, ventMat);
-  for (const col in glowByColor) { const m = new THREE.Mesh(mergeGeos(glowByColor[col]), new THREE.MeshBasicMaterial({ color: col, fog: false })); scene.add(m); }
-
   buildCity(scene, rng);
-  buildSky(scene);
+  lightningGroup = new THREE.Group(); lightningGroup.visible = false; scene.add(lightningGroup);
+  SKY.finish(scene);
   buildRain(scene);
   buildNav();
 }
 
-let _dcMat = null;
-function dcSignMat() {
-  if (!_dcMat) _dcMat = new THREE.MeshBasicMaterial({ map: signTexture('DC CODE', '#33e1ff'), side: THREE.DoubleSide });
-  return _dcMat;
-}
 /* ----- endless city below ----- */
 function buildCity(scene, rng) {
-  const mats = [TEX.cityWarm, TEX.cityCool, TEX.cityNeon].map(t => {
-    t.repeat.set(1, 3);
-    const side = new THREE.MeshLambertMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 1.0 });
-    const roof = new THREE.MeshLambertMaterial({ map: TEX.cityRoof, color: 0x9098b8 });
-    return [side, side, roof, roof, side, side];
-  });
-  const items = [[], [], []];
-  const beacons = [];
+  const list = [], beacons = [];
   for (let gx = -420; gx <= 420; gx += 24) for (let gz = -420; gz <= 420; gz += 24) {
     const x = gx + (rng() - 0.5) * 8, z = gz + (rng() - 0.5) * 8;
     const w = 9 + rng() * 9, d = 9 + rng() * 9;
@@ -1476,62 +1141,23 @@ function buildCity(scene, rng) {
     if (dist < 90) top = -22 - rng() * 40;
     else if (dist < 170) top = (rng() < 0.18 ? -8 - rng() * 10 : -25 - rng() * 50);
     else top = -30 - rng() * 90;
-    const bottom = -440, hgt = top - bottom;
-    items[Math.floor(rng() * 3)].push([x, bottom + hgt / 2, z, w, hgt, d]);
+    list.push([x, top, z, w, d, Math.floor(rng() * 3)]);
     // DC CODE signs on the sides of nearby city buildings, facing the arena
     if (dist > 60 && dist < 230 && rng() < 0.22) {
       const ax = Math.abs(x) > Math.abs(z);
       const fx = ax ? -Math.sign(x) : 0, fz = ax ? 0 : -Math.sign(z);
       const face = ax ? d : w;
-      const sm = new THREE.Mesh(new THREE.PlaneGeometry(face * 0.85, face * 0.22), dcSignMat());
-      sm.position.set(x + fx * (w / 2 + 0.2), top - 3 - rng() * 4, z + fz * (d / 2 + 0.2));
-      sm.rotation.y = Math.atan2(fx, fz); scene.add(sm);
+      SKY.billboard(x + fx * w / 2, top - 3 - rng() * 4, z + fz * d / 2, face * 0.85, face * 0.22, Math.atan2(fx, fz), 'DC CODE', '#33e1ff');
     }
     if (rng() < 0.4) beacons.push(x + (rng() - 0.5) * w * 0.6, top + 0.6, z + (rng() - 0.5) * d * 0.6);
-    // a few rooftop antennas
   }
-  const dummy = new THREE.Object3D();
-  items.forEach((list, k) => {
-    const im = new THREE.InstancedMesh(_unitBox, mats[k], list.length);
-    list.forEach((it, i) => { dummy.position.set(it[0], it[1], it[2]); dummy.scale.set(it[3], it[4], it[5]); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); });
-    im.instanceMatrix.needsUpdate = true; scene.add(im);
-  });
+  SKY.city(list);
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(beacons, 3));
   beaconMat = new THREE.PointsMaterial({ color: 0xff3040, size: 3.2, map: TEX.glow, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
   scene.add(new THREE.Points(bg, beaconMat));
-  // far street glow
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshBasicMaterial({ color: 0x3a2030 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -300; scene.add(ground);
 }
 
-/* ----- stormy sky ----- */
-function buildSky(scene) {
-  skyMat = new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { time: { value: 0 }, flash: { value: 0 } },
-    vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-    fragmentShader: `
-      varying vec3 vDir; uniform float time; uniform float flash;
-      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
-      float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-      float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<5;i++){ v+=a*n(p); p*=2.03; a*=0.5; } return v; }
-      void main(){
-        vec3 d = normalize(vDir); float y = d.y;
-        vec3 top = vec3(0.02,0.025,0.06), hor = vec3(0.063,0.078,0.165), bot = vec3(0.10,0.06,0.12);
-        vec3 col = y > 0.0 ? mix(hor, top, pow(clamp(y,0.0,1.0), 0.6)) : mix(hor, bot, pow(clamp(-y,0.0,1.0), 0.5));
-        if (y > -0.05) {
-          vec2 uv = d.xz / (y + 0.25) * 1.6 + vec2(time*0.02, time*0.008);
-          float c = fbm(uv) ; c = smoothstep(0.35, 0.85, c);
-          col = mix(col, vec3(0.10,0.11,0.19), c * smoothstep(-0.05, 0.25, y));
-          col += flash * (0.25 + c*0.9) * vec3(0.55,0.6,0.9) * smoothstep(-0.05, 0.3, y);
-        }
-        col += flash * 0.12 * vec3(0.5,0.55,0.8);
-        gl_FragColor = vec4(col, 1.0);
-      }`
-  });
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), skyMat); scene.add(sky);
-  lightningGroup = new THREE.Group(); lightningGroup.visible = false; scene.add(lightningGroup);
-}
+/* ----- stormy sky (skyline.js), and its lightning ----- */
 const _boltMat = new THREE.MeshBasicMaterial({ color: 0xe6eeff, fog: false });
 function makeBolt() {
   lightningGroup.clear();
@@ -2318,7 +1944,7 @@ function retag(ch) { ch.model.root.remove(ch.tag.sprite); const t = makeTag(ch.n
 
 
 /* ================= engine + match ================= */
-let renderer, scene, camera, vmScene, vmCam, vmFlash, vmFlashLight;
+let renderer, scene, camera, vmScene, vmCam, vmFlash, vmFlashLight, vmSky;
 const EYE = 1.95, RAD = 0.42, GRAV = 24, JUMP = 8.4, SPEED = 7.8;
 const G = {
   state: 'menu', paused: false, chars: [], player: null, time: 0, left: 0, proj: [], noise: [],
@@ -2343,15 +1969,16 @@ function wantedBots(humans) {
 }
 
 function initRenderer() {
-  renderer = new THREE.WebGLRenderer({ canvas: $('#game'), antialias: false, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas: $('#game'), antialias: HI, powerPreference: 'high-performance' });
   applyQuality();
   renderer.autoClear = false;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(80, innerWidth / innerHeight, 0.05, 2400); camera.rotation.order = 'YXZ';
   vmScene = new THREE.Scene(); vmCam = new THREE.PerspectiveCamera(54, innerWidth / innerHeight, 0.01, 10);
-  vmScene.add(new THREE.HemisphereLight(0xc8d4ff, 0x40304a, 2.4));
-  const vd = new THREE.DirectionalLight(0xffffff, 1.8); vd.position.set(1, 2, 1); vmScene.add(vd);
+  // the gun in hand: a moonlight and a sky light, tinted each frame by the neon where the player stands (updateViewmodel)
+  vmSky = new THREE.HemisphereLight(0xaab8ff, 0x2a2238, 1.6); vmScene.add(vmSky);
+  const vd = new THREE.DirectionalLight(0xdfe6ff, 1.5); vd.position.set(-1, 2.4, 1); vmScene.add(vd);
   vmFlashLight = new THREE.PointLight(0xffd080, 0, 4, 1); vmFlashLight.position.set(0.3, -0.1, -1); vmScene.add(vmFlashLight);
   vmFlash = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.flash, color: 0xffe08a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
   vmFlash.visible = false; vmScene.add(vmFlash);
@@ -2435,17 +2062,17 @@ class Char {
     this.cur = this.weapons.findIndex(w => w); this.switchT = 0; this.lastDmgT = -99; this.lastAttacker = null; this.lastAttackerT = -99;
     this.respawnT = 0; this.onGround = true; this.stepDist = 0; this.protT = 0; this.shoveCD = 0; this.knockT = 0; this.lastShotT = -99;
     this.walk = 0; this.shoveAnim = 0; this.beamT = 0; this.surface = 'concrete';
-    const m = makeCharacter(this.look); this.model = m; scene.add(m.root);
+    const m = FIG.fighter(this.look); this.model = m; scene.add(m.root);
     this.tag = makeTag(name, isPlayer); m.root.add(this.tag.sprite);
-    this.tpGuns = this.weapons.map(w => { if (!w) return null; const g = makeGunModel(w.def); g.scale.setScalar(0.85); return g; });
+    this.tpGuns = this.weapons.map(w => { if (!w) return null; const g = makeGunModel(w.def); g.scale.setScalar(GUN_SCALE); return g; });
     this.setGunModel();
     if (isPlayer) m.root.visible = false;
     if (KIT) KIT.dress(this);   // what this fighter wears from the Locker (locker.js)
   }
   get w() { return this.weapons[this.cur]; }
-  setGunModel() { const h = this.model.gunHolder; h.clear(); const g = this.tpGuns[this.cur]; if (g) h.add(g); }
+  setGunModel() { const h = this.model.gunHolder; h.clear(); const g = this.tpGuns[this.cur]; if (g) { h.add(g); this.model.hold(this.weapons[this.cur].def.type); } }
   eye(out = new THREE.Vector3()) { return out.set(this.pos.x, this.pos.y + EYE, this.pos.z); }
-  dispose() { scene.remove(this.model.root); if (this.beam) scene.remove(this.beam); }
+  dispose() { scene.remove(this.model.root); this.model.free(); if (this.beam) scene.remove(this.beam); }
 }
 
 /* ---------- collision & movement ---------- */
@@ -2969,11 +2596,8 @@ function buildViewmodels(p) {
   for (const w of p.weapons) {
     if (!w) continue;
     const grp = new THREE.Group();
-    const gun = makeGunModel(w.def, KIT ? KIT.mySkin() : 0); gun.scale.setScalar(0.5); grp.add(gun); grp.userData.gun = gun;
-    const sleeve = new THREE.Mesh(_unitBox, new THREE.MeshLambertMaterial({ color: p.look.shirt, map: TEX.noise }));
-    sleeve.scale.set(0.15, 0.15, 0.5); sleeve.position.set(0.04, -0.12, 0.3); sleeve.rotation.set(0.35, 0.1, 0); grp.add(sleeve);
-    const hand = new THREE.Mesh(_unitBox, new THREE.MeshLambertMaterial({ color: p.look.skin, map: TEX.noise }));
-    hand.scale.set(0.13, 0.13, 0.13); hand.position.set(0, -0.045, 0.03); grp.add(hand);
+    const gun = makeGunModel(w.def, KIT ? KIT.mySkin() : 0, true); gun.scale.setScalar(0.5); grp.add(gun); grp.userData.gun = gun;
+    grp.add(FIG.hands(p.look, w.def.type, KIT ? KIT.wearOf(p) : null));
     grp.visible = false; vmScene.add(grp); w.vm = grp;
   }
 }
@@ -2986,6 +2610,8 @@ function updateViewmodel(dt) {
   const w = p.w, vm = w.vm; const st = w.st;
   const scoped = st.scope && G.ads > 0.85;
   vm.visible = !scoped;
+  const at = SKY.lightAt(p.pos.x, p.pos.z), lit = (k, m) => k + at[m] * 2.2 + G.flash * 2;
+  vmSky.color.setRGB(lit(0.42, 0), lit(0.5, 1), lit(0.86, 2)); vmSky.groundColor.setRGB(lit(0.03, 0), lit(0.03, 1), lit(0.05, 2));
   G.vmKick = Math.max(0, (G.vmKick || 0) - dt * 9);
   const sp = Math.hypot(p.vel.x, p.vel.z) / SPEED;
   const bob = p.onGround ? Math.sin(p.walk * 2.2) * 0.018 * sp : 0, bobx = p.onGround ? Math.cos(p.walk * 1.1) * 0.014 * sp : 0;
@@ -3063,14 +2689,18 @@ function animChar(ch, dt) {
   const m = ch.model;
   if (!ch.alive) return;
   m.root.position.copy(ch.pos); m.root.rotation.y = ch.yaw;
+  const away = camera.position.distanceTo(ch.pos) * Math.tan(camera.fov * Math.PI / 360);   // how small they look, a scope counted
+  if (away > 13) m.distant(true); else if (away < 11.5) m.distant(false);
   const sp = Math.min(1, Math.hypot(ch.vel.x, ch.vel.z) / SPEED);
   const sw = Math.sin(ch.walk * 2.2) * 0.75 * sp;
   m.legs[0].rotation.x = ch.onGround ? sw : 0.5; m.legs[1].rotation.x = ch.onGround ? -sw : -0.3;
+  // the knee bends as the leg comes forward off the ground, and tucks in the air
+  const cw = Math.cos(ch.walk * 2.2); if (ch.onGround) m.bend(Math.max(0, cw) * sp, Math.max(0, -cw) * sp); else m.bend(0.55, 0.9);
   m.head.rotation.x = ch.pitch * 0.7;
   const push = ch.shoveAnim > 0 ? Math.sin((1 - ch.shoveAnim / 0.3) * Math.PI) : 0;
   if (ch.shoveAnim > 0 && !ch.isPlayer) ch.shoveAnim -= dt;
   m.arms[1].rotation.x = Math.PI / 2 + ch.pitch * 0.85 + push * 0.3;
-  m.arms[0].rotation.x = Math.PI / 2 + ch.pitch * 0.85 - 0.15 + push * 0.5;
+  m.arms[0].rotation.x = Math.PI / 2 + ch.pitch * 0.85 + push * 0.3;   // both hands are on the gun, so both arms turn as one
   m.torso.rotation.y = Math.sin(ch.walk * 2.2) * 0.05 * sp;
   // spawn shield shimmer
   m.root.visible = !ch.isPlayer && (ch.protT <= 0 || Math.floor(G.time * 12) % 2 === 0);
@@ -3216,10 +2846,9 @@ function updateWeather(dt) {
   while (G.flashQ.length && G.flashQ[0][0] <= G.time) { G.flash = Math.max(G.flash, G.flashQ.shift()[1]); lightningGroup.visible = true; }
   G.flash = Math.max(0, G.flash - dt * 4.5);
   if (G.flash < 0.05) lightningGroup.visible = false;
-  skyMat.uniforms.time.value = G.time; skyMat.uniforms.flash.value = G.flash;
-  hemi.intensity = 1.7 + G.flash * 5; moon.intensity = 1.0 + G.flash * 4;
-  scene.fog.color.setRGB(0.063 + G.flash * 0.25, 0.078 + G.flash * 0.27, 0.165 + G.flash * 0.35);
-  if (rainGlassTex) rainGlassTex.offset.y += dt * 0.35;
+  hemi.intensity = LIGHT.hemi + G.flash * 3.2; moon.intensity = LIGHT.moon + G.flash * 3;
+  scene.fog.color.setRGB(0.026 + G.flash * 0.12, 0.024 + G.flash * 0.13, 0.055 + G.flash * 0.2);
+  SKY.tick(G.time, G.flash, scene, camera); FIG.time.value = G.time;
   if (beaconMat) beaconMat.opacity = 0.5 + 0.5 * Math.sin(G.time * 3);
 }
 
@@ -3424,7 +3053,7 @@ const kitSeen = new Map();   // uid -> the last ck heard before locker.js was he
 function kitLoad() {
   if (kitAsked) return; kitAsked = true;
   (kitOn() && !window.BackRoomCosmetics ? loadScript('../cosmetics.js').catch(() => { }) : Promise.resolve()).then(() => loadScript('locker.js')).then(() => {
-    KIT = window.BlockKit({ THREE, store, $, TX, makeGunModel, makeCharacter, makeLook, faceCanvas, tierGuns, noise: TEX.noise, sUI,
+    KIT = window.BlockKit({ THREE, store, $, TX, makeGunModel, makeFighter: (look, wear) => FIG.fighter(look, wear, true), makeLook, tierGuns, env: shopEnv, sUI,
       get on() { return kitOn(); }, chars: () => G.chars, get player() { return G.player; }, get state() { return G.state; }, lookSeed: () => profile.look >>> 0,
       vmRefresh() { const p = G.player; if (!p) return; for (const w of p.weapons) if (w && w.vm) vmScene.remove(w.vm); buildViewmodels(p); } });
     for (const [uid, ck] of kitSeen) KIT.heard(uid, ck);
@@ -3561,7 +3190,7 @@ function applyTier(c, tier) {
   c.tier = tier;
   const old = c.weapons, cur = c.cur;
   c.weapons = tierGuns(tier).map(g => makeWeapon(g.def, g.level));
-  c.tpGuns = c.weapons.map(w => { const g = makeGunModel(w.def); g.scale.setScalar(0.85); return g; });
+  c.tpGuns = c.weapons.map(w => { const g = makeGunModel(w.def); g.scale.setScalar(GUN_SCALE); return g; });
   c.cur = c.weapons[cur] ? cur : 0; c.setGunModel();
   if (KIT) { c._gs = 0; KIT.dress(c); }   // a Locker gun skin on the new guns too
   if (c.isPlayer) {
@@ -3660,7 +3289,7 @@ function ctfVisual(dt) {
       const c = f.carrier; m.visible = c.alive && !(c.isPlayer);
       m.position.set(c.pos.x + Math.sin(c.yaw) * 0.35, c.pos.y + 0.6, c.pos.z + Math.cos(c.yaw) * 0.35); m.rotation.y = c.yaw;
     } else { m.visible = true; m.position.set(f.x, f.y, f.z); m.rotation.y += dt * 0.8; }
-    m.userData.cloth.rotation.y = Math.sin(G.time * 4 + f.i) * 0.25;
+    m.userData.cloth.rotation.y = Math.sin(G.time * 1.7 + f.i) * 0.2;   // the ripple is in the cloth itself (fighters.js)
   }
 }
 
@@ -3683,7 +3312,7 @@ function coreStep(dt) {
 function coreVisual(dt) {
   if (!CORE.mesh) return;
   CORE.mesh.visible = CORE_STATE.ready;
-  CORE.mesh.rotation.y += dt * 1.5; CORE.cube.rotation.x += dt * 1.1;
+  CORE.cube.rotation.y += dt * 1.5; CORE.cube.rotation.x += dt * 1.1; CORE.rings[0].rotation.y += dt * 0.9; CORE.rings[1].rotation.y -= dt * 1.3;
   CORE.mesh.position.y = 1.7 + Math.sin(G.time * 2) * 0.15;
 }
 
@@ -3780,7 +3409,7 @@ function renderMain() {
   <div class="side">
     <div class="panel">
       <h3>YOUR FIGHTER</h3>
-      <div class="facecard"><canvas id="facePrev" width="8" height="8"></canvas>
+      <div class="facecard"><canvas id="facePrev" width="192" height="192"></canvas>
         <div style="flex:1;min-width:0"><div id="faceName" style="font-size:22px;font-weight:700;overflow:hidden;text-overflow:ellipsis">${esc(cleanName(profile.name) || 'Player')}</div>
         <div class="muted" style="font-size:13px">Saved in this browser</div></div></div>
       <div class="row" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn gray small" id="btnLook">New look</button></div>
@@ -3825,7 +3454,16 @@ function bindPlayBox() {
   $('#btnCreate').onclick = () => { sUI(); joinRoomCode(randomRoom()); };
   $('#btnSolo').onclick = () => { sUI(); netClose(); setNetMsg(''); startMatch(); };
 }
-function drawFace() { const c = $('#facePrev'); if (!c) return; c.getContext('2d').drawImage(faceCanvas(makeLook(profile.look)), 0, 0); }
+// the fighter on the main menu: head and shoulders, drawn by the shop's little renderer
+let _pt = null;
+function drawFace() {
+  const c = $('#facePrev'); if (!c) return; thumbInit();
+  if (!_pt) { _pt = { rim: new THREE.DirectionalLight(0x6fa8ff, 2), key: new THREE.DirectionalLight(0xfff0dc, 1.4) }; _pt.rim.position.set(3, 3, 4); _pt.key.position.set(-2, 3, -4); }
+  const m = FIG.fighter(makeLook(profile.look), null, true); m.root.rotation.y = 0.42; m.root.position.y = -1.72; thumbScene.add(m.root, _pt.rim, _pt.key);
+  m.rest(); thumbR.setSize(192, 192, false); thumbCam.fov = 24; thumbCam.aspect = 1; thumbCam.position.set(0, 0.35, -3.6); thumbCam.lookAt(0, 0.12, 0); thumbCam.updateProjectionMatrix();
+  thumbR.render(thumbScene, thumbCam); const g = c.getContext('2d'); g.clearRect(0, 0, 192, 192); g.drawImage(thumbR.domElement, 0, 0);
+  thumbScene.remove(m.root, _pt.rim, _pt.key); m.free();
+}
 
 function renderLoadouts() {
   const lo = profile.loadouts[loTab];
@@ -3928,7 +3566,7 @@ function renderSettings() {
   bind('#sSens', 'sens', () => $('#vSens').textContent = S.sens.toFixed(2));
   bind('#sFov', 'fov', () => $('#vFov').textContent = S.fov);
   bind('#sVol', 'vol', () => { $('#vVol').textContent = Math.round(S.vol * 100); setVolume(S.vol); });
-  bind('#sDiff', 'botLevel'); bind('#sMin', 'minutes'); bind('#sBots', 'bots'); bind('#sQ', 'quality', applyQuality);
+  bind('#sDiff', 'botLevel'); bind('#sMin', 'minutes'); bind('#sBots', 'bots'); bind('#sQ', 'quality', () => { store.set('light', 0); applyQuality(); });
   let armed = false;
   $('#sReset').onclick = () => {
     if (!armed) { armed = true; $('#sReset').textContent = 'Click again to reset'; $('#resetNote').textContent = 'This removes every gun except the starters.'; return; }
@@ -3941,8 +3579,17 @@ function renderSettings() {
 /* ================= boot ================= */
 async function boot() {
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
+  LoadScreen.step('Building the city'); await LoadScreen.painted();   // on screen before the build holds the page
+  HI = !touchUI && profile.settings.quality > 0;
+  // a computer that had to drop to a blurry picture to keep up (../autores.js remembers) gets the plainer look from its next visit on,
+  // which it can draw sharply. Choosing Graphics in Settings tries the full look again
+  if (HI && window.AutoRes && AutoRes.scale <= 0.6) store.set('light', 1);
+  if (store.get('light', 0)) HI = false;
   buildTextures();
   initRenderer();
+  window.MK.linear = false;   // three.js r160 changes colours to linear light by itself
+  SKY = window.BSSkyline({ THREE, MK: window.MK, hi: HI, renderer });
+  FIG = window.BSFighters({ THREE, MK: window.MK, hi: HI, glow: TEX.glow, arena: SKY.arena });
   buildWorld(scene, renderer);
   initFX();
   bindInput();
@@ -3953,15 +3600,14 @@ async function boot() {
   // an invite (#bs-<code>, from the home page's invite link or party.js) fills in the room: press Play in room to join
   const inv = /^#bs-([a-z0-9-]{1,17})$/.exec(location.hash);
   if (inv) { invited = inv[1]; $('#room').value = inv[1]; }
-  $('#loading').remove();
   $('#menu').hidden = false; camera.fov = 70; camera.updateProjectionMatrix();
   showScreen('main'); updateBadge();
   addEventListener('pagehide', () => netLeave());
-  frame();
+  frame(); LoadScreen.done();
   kitSync(); if (CAPTAINS) CAPTAINS.onChange(kitSync);
-  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS };
+  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };
 }
-boot().catch(e => { console.error(e); const l = $('#loading'); if (l) l.innerHTML = '<div>COULD NOT START: ' + esc(e.message) + '</div>'; });
+boot().catch(e => { console.error(e); LoadScreen.fail(); });
 
 </script>
 <script src="/analytics/tracker.js" data-site="blockstorm" defer></script>

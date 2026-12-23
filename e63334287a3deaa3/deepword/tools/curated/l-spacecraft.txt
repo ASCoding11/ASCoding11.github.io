@@ -585,6 +585,469 @@ Tranquility|tranquility module|node 3
 Quest|quest airlock
 BEAM|bigelow expandable activity module
 Bigelow Genesis|genesis i|genesis ii|genesis 1 module
+Gemini 1
+Gemini 2
+Gemini 6
+Gemini 9
+Vostok 1K
+Soyuz 20
+Apollo 2
+Apollo 3
+Luna 26
+Luna 27
+Explorer 3
+Explorer 6
+Explorer 7
+Vanguard TV3
+Vanguard 2
+Vanguard 3
+Juno II
+Atlas V 401
+Titan I
+Titan 23G
+Delta IV Medium
+Saturn C-1
+Nova rocket
+SLS Block 1B
+Falcon 9 Block 5
+Falcon 9 v1.0
+Starship SN8
+Starship SN15
+Starship IFT-1
+Starship Flight 5
+Neutron|Rocket Lab Neutron
+Photon
+Haste
+Vega-E
+Callisto
+RFA One
+Miura 1
+Miura 5
+Skyrora XL
+Orbex Prime|Prime rocket
+Eris rocket|Gilmour Eris
+Kairos rocket|Space One Kairos
+H-I
+M-V
+Mu rocket
+Lambda 4S
+J-I
+Long March 2C
+Long March 4B
+Feng Bao 1
+Kaitouzhe
+Tianlong-2
+Hyperbola-1
+Ceres-2
+Gravity-2
+Kinetica-1
+Kinetica-2
+Jielong-1
+Kuaizhou-11
+Nebula-1
+Pallas-1
+Soyuz-2.1a
+Soyuz-2.1b
+Soyuz-2.1v
+Soyuz-U2
+Kosmos-3M
+Rokot
+Dnepr
+Shtil
+Volna
+Angara-1.2
+Amur rocket
+Energia-Buran
+Buran 1.01
+Ptichka
+Tsyklon-2
+Tsyklon-3
+Tsyklon-4
+Mayak rocket
+Hwasong
+Chollima-1
+Kwangmyongsong-3
+Kwangmyongsong-4
+Malligyong-1
+Safir-1
+Qased
+Noor satellite
+Rasad
+Navid
+Khayyam satellite
+Shavit 2
+Ofeq 16
+Amos
+Eros satellite
+TechSAR
+VENuS satellite
+KSLV-1
+Hanbit-TLV
+Arirang
+KOMPSAT
+GSAT
+INSAT
+IRNSS
+NavIC
+Cartosat
+RISAT
+Oceansat
+Resourcesat
+Bhaskara
+Apple satellite
+ASLV
+LVM3-M4
+SSLV-D1
+Gaganyaan G1
+Vyommitra
+RLV-TD
+Pushpak
+Agnibaan
+Shukrayaan
+Mangalyaan 2
+Mio
+Arase
+Astro-E
+ASCA
+Tansei
+EQUULEUS
+OMOTENASHI
+JEM
+Michibiki
+Shizuku
+Ibuki
+Daichi
+Chang'e 7
+Chang'e 8
+Tianwen-3
+Shenzhou 2
+Shenzhou 3
+Shenzhou 4
+Mengtian
+Tianzhou 2
+Tianzhou 3
+Tianzhou 4
+Tianzhou 5
+Tianzhou 6
+Tianzhou 7
+Tianzhou 8
+Lanyue
+Haoloong
+Shenlong spaceplane
+Huiyan
+Taiji-1
+Hongyan
+Guowang
+Qianfan
+Thousand Sails
+Fengyun
+Gaofen
+Yaogan
+Shijian
+Haiyang
+Rashid 2
+KhalifaSat
+DubaiSat
+MBZ-SAT
+Proba-1
+Proba-2
+Proba-V
+Rosalind Franklin rover
+Kazachok
+Comet Interceptor
+EnVision
+Athena X-ray observatory
+NewAthena
+LISA|Laser Interferometer Space Antenna
+SMOS
+Swarm
+Biomass satellite
+FLEX
+TRUTHS
+Sentinel-5P
+MetOp
+Meteosat Third Generation
+MSG
+EGNOS
+ATV Johannes Kepler
+ATV Edoardo Amaldi
+ATV Albert Einstein
+ATV Georges Lemaitre
+Leonardo module
+Raffaello
+Donatello
+Space Rider
+Hermes spaceplane
+Sanger spaceplane
+Skylon
+HOTOL
+Ariel 6
+Skynet satellite
+UoSAT
+TechDemoSat
+Echo 2
+Courier 1B
+Transit 1B
+Seasat
+CloudSat
+CALIPSO
+GRACE-FO
+SMAP
+OCO-2|Orbiting Carbon Observatory 2
+TEMPO
+TROPICS
+JPSS-1
+STEREO-A
+STEREO-B
+Polar spacecraft
+Geotail
+FAST satellite
+IMAGE satellite
+GOLD
+ICON|Ionospheric Connection Explorer
+Helios 1
+Helios 2
+Poisk
+Pirs
+Rassvet
+Prichal
+Unity node
+Bishop airlock
+Leonardo PMM
+Mobile Servicing System
+ROSS
+Russian Orbital Service Station
+Axiom Station
+Starlab
+Orbital Reef
+Haven-1
+Vast Haven-1
+Lunar Gateway HALO
+Power and Propulsion Element
+Human Landing System
+Starship HLS
+Blue Moon lander
+Intuitive Machines IM-1
+Griffin lander
+VIPER|Volatiles Investigating Polar Exploration Rover
+Lunar Flashlight
+LunaH-Map
+Lunar IceCube
+ArgoMoon
+BioSentinel
+NEA Scout
+CubeRover
+Moon Express
+Sample Retrieval Lander
+Mars Telecommunications Orbiter
+Dragonfly rotorcraft
+VERITAS
+NEO Surveyor
+HEAO-2
+UVEX
+Lynx X-ray Observatory
+SOFIA
+Kuiper Airborne Observatory
+eROSITA
+Mikhail Lomonosov satellite
+Luna-Resurs
+Kosmos 482
+Kosmos 1402
+Yantar
+Kometa
+Almaz-T
+Elektro-L
+Meteor-M
+Resurs-P
+Bion
+Foton
+Sputnik 4
+Marsokhod
+Prop-M
+TKS spacecraft
+Progress M1
+Soyuz TMA
+Soyuz TMA-M
+Orel spacecraft
+PTK NP
+Federatsiya
+Kliper
+Dream Chaser
+Tenacity
+CRS-1
+SpaceX COTS Demo Flight 1
+Calypso
+HTV Kounotori
+New Shepard NS-16
+VMS Eve
+WhiteKnightTwo
+WhiteKnightOne
+Virgin Galactic Unity 22
+Galactic 01
+Cosmic Girl
+Stargazer
+Terran R
+Astra Rocket 3
+ABL RS1
+Vector-R
+Kestrel
+Falcon 1 Flight 4
+OmegA
+Liberty rocket
+Saturn V SA-506
+Pathfinder orbiter
+Inspiration orbiter
+Bell X-1|X-1
+Dyna-Soar|X-20 Dyna-Soar|X-20
+X-33
+VentureStar
+X-34
+X-43A|X-43
+X-51
+Columbia command module
+Odyssey command module
+Aquarius lunar module
+Falcon lunar module
+Endeavour command module
+Orion lunar module
+Challenger lunar module
+America command module
+Casper command module
+Kitty Hawk command module
+Antares lunar module
+Intrepid lunar module
+Yankee Clipper command module
+Spider lunar module
+Gumdrop command module
+Snoopy lunar module
+Charlie Brown command module
+Apollo service module
+Little Joe II
+Jupiter rocket
+GIRD-09
+GIRD-X
+Congreve rocket
+Hale rocket
+Nike rocket
+Nike-Apache
+Terrier-Malemute
+Super Loki
+Loki rocket
+Rockoon
+Starship Flight 7
+Starship Flight 8
+Starship Flight 9
+Starship Flight 10
+Starship Flight 11
+Super Heavy Booster 12
+Bluebird
+Starshield
+Globalstar
+Orbcomm
+Planet Dove|Dove satellite
+SkySat
+WorldView
+GeoEye
+Ikonos
+QuickBird
+Pleiades
+SPOT satellite
+ICEYE
+Lemur satellite
+Mir-2
+Tiangong 3
+Bharatiya Antariksh Station|Indian space station
+ILRS|International Lunar Research Station
+LUPEX|Lunar Polar Exploration Mission
+Chandrayaan-4
+Chandrayaan-5
+Shukrayaan-1
+GRAIL Ebb
+GRAIL Flow
+Apollo 15 subsatellite
+Hagoromo
+Mars Ascent Vehicle
+Earth Return Orbiter
+Sample Fetch Rover
+Jade Rabbit 2
+Kamo'oalewa mission
+Zheng He probe
+Jilin-1
+Tianlian
+Beidou-3
+Interstellar Probe
+Trident Neptune
+Uranus Orbiter and Probe
+Uranus Flagship
+Neptune Odyssey
+Orbilander
+Enceladus Orbilander
+JIMO
+Prometheus project
+Project Orion nuclear
+Project Daedalus
+Project Longshot
+Project Icarus
+NanoSail-D2
+Solar Cruiser
+ACS3
+Sunjammer
+Znamya
+Gravity Probe B
+Gravity Probe A
+Pageos
+Explorer 9
+Hexagon|KH-9 Hexagon|KH-9
+Gambit
+KH-11 Kennen
+Lacrosse satellite
+Misty
+DSP satellite
+SBIRS
+Milstar
+AEHF
+WGS satellite
+MUOS
+GPS Block III
+GLONASS-K
+QZSS
+Tundra satellite
+Ekran
+Gorizont
+Raduga
+Luch satellite
+Yamal satellite
+Express satellite
+Arabsat
+Nilesat
+Turksat
+Thaicom
+Measat
+Palapa
+Optus
+Aussat
+Hermes satellite
+RADARSAT Constellation
+SCISAT
+Sapphire satellite
+Brasilsat
+SCD-1
+CBERS
+Amazonia-1
+SAOCOM
+ARSAT
+VLS-1
+Sonda rocket
+MPLM
+LDEF|Long Duration Exposure Facility
+MarCO-A
+MarCO-B
+Wall-E CubeSat
+EVE CubeSat
+PhoneSat
+Sputnik 40
+OSCAR 1
+SpaceX Transporter
 
 [drop]
 # Not spacecraft, space rockets or missions: two air-launched missiles, a small aircraft rocket of the 1940s, a

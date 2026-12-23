@@ -116,6 +116,502 @@ legionnaire
 [deep]
 
 [add]
+# ---- more answers (batch 62)
+Chicago Bear
+Golden Bear
+California bear
+Alaska Peninsula brown bear
+Kamchatka brown bear
+Formosan black bear
+Malayan sun bear
+Baluchistan bear
+Mexican grizzly bear
+Florida black bear
+Louisiana black bear
+California grizzly bear
+pizzly bear|grolar bear
+cave lion bear
+stuffed bear
+plush bear
+toy bear
+Grumpy Bear
+Funshine Bear
+Cheer Bear
+Tenderheart Bear
+Love a Lot Bear
+Bedtime Bear
+Good Luck Bear
+Share Bear
+Wish Bear
+Harmony Bear
+Friend Bear
+Champ Bear
+Birthday Bear
+Grams Bear
+Hugs Bear
+Tugs Bear
+Pudsey Bear
+Rupert the Bear
+Br'er Bear
+Snuggle bear
+Hamm's bear
+armoured bear
+pony hair
+human hair
+synthetic hair
+doll hair
+Barbie hair
+salt and pepper hair
+strawberry blonde hair
+dirty blonde hair
+platinum hair
+bleached hair
+rainbow hair
+bob hair
+pixie hair
+shaggy hair
+spiky hair
+slicked back hair
+braided hair
+cornrow hair
+dreadlocked hair
+afro hair
+coily hair
+silky hair
+shiny hair
+dull hair
+damaged hair
+dry hair
+oily hair
+goat hair
+alpaca hair
+yak hair
+badger hair
+squirrel hair
+sable hair
+kolinsky hair
+boar hair
+hog hair
+pig hair
+rabbit hair
+Angora hair
+cashmere hair
+vicuna hair
+llama hair
+guard hair
+# ---- more answers (batch 62)
+Asiatic black bear
+Andean bear
+Himalayan brown bear
+Syrian brown bear
+Eurasian brown bear
+Gobi bear
+Kermode bear
+spirit bear
+glacier bear
+cinnamon bear
+Atlas bear
+short faced bear
+Marsican brown bear
+Ussuri brown bear
+Tibetan blue bear
+American black bear
+ice bear
+white bear
+dancing bear
+drop bear
+Care Bear
+Yogi Bear
+Fozzie Bear
+Smokey Bear|Smokey the Bear
+Paddington Bear
+Rupert Bear
+Pooh Bear
+Build a Bear
+mama bear|momma bear
+papa bear
+baby bear
+sugar bear
+Little Bear
+Great Bear
+Big Bear
+Brother Bear
+Barney Bear
+Lotso Bear
+cub bear
+blonde hair|blond hair
+red hair
+black hair
+brown hair
+gray hair|grey hair
+white hair
+curly hair
+straight hair
+wavy hair
+body hair
+facial hair
+nose hair
+ear hair
+chest hair
+arm hair
+leg hair
+dog hair
+cat hair
+angel hair
+bad hair
+big hair
+frizzy hair
+thick hair
+thin hair
+fine hair
+dyed hair
+pink hair
+blue hair
+green hair
+purple hair
+auburn hair
+ginger hair
+silver hair
+golden hair
+messy hair
+root hair
+ingrown hair
+baby hair
+wild hair
+wet hair
+fluffy hair
+greasy hair
+natural hair
+dark hair
+light hair
+fair hair
+jet black hair
+British Shorthair
+American Shorthair
+Exotic Shorthair
+Oriental Shorthair
+Colorpoint Shorthair
+European Shorthair
+Domestic Shorthair
+Domestic Longhair
+British Longhair
+Oriental Longhair
+American Wirehair
+dining chair
+kitchen chair
+desk chair
+gaming chair
+swivel chair
+wing chair|wingback chair
+lounge chair
+barber chair
+dentist chair
+electric chair
+directors chair
+Adirondack chair
+egg chair
+papasan chair
+Windsor chair
+ghost chair
+beach chair
+camping chair
+massage chair
+bath chair
+sedan chair
+side chair
+club chair
+accent chair
+Eames chair
+tub chair
+stacking chair
+plastic chair
+garden chair
+patio chair
+lifeguard chair
+kneeling chair
+ball chair
+hanging chair
+swing chair
+bucket chair
+task chair
+porch chair
+vice chair
+camp chair
+shower chair
+potty chair
+Times Square
+Trafalgar Square
+Red Square
+Tiananmen Square
+Union Square
+Washington Square
+Madison Square
+Leicester Square
+Russell Square
+Harvard Square
+Federation Square
+Sloane Square
+Berkeley Square
+Grosvenor Square
+Parliament Square
+Saint Peters Square|St Peters Square
+Wenceslas Square
+Dam Square
+Taksim Square
+Tahrir Square
+Freedom Square
+Independence Square
+Pioneer Square
+Copley Square
+Rittenhouse Square
+Logan Square
+magic square
+perfect square
+Latin square
+T square
+try square
+set square
+carpenters square
+combination square
+speed square
+chi square
+public square
+market square
+village square
+city square
+all square
+worlds fair|world fair
+trade fair
+craft fair
+art fair
+street fair
+Vanity Fair
+Scarborough Fair
+Goose Fair
+Bartholomew Fair
+renaissance fair|ren fair
+careers fair|career fair
+college fair
+health fair
+school fair
+church fair
+Christmas fair
+food fair
+antique fair
+bridal fair
+Mayfair
+Bartlett pear
+Bosc pear
+Anjou pear
+Comice pear
+Asian pear
+Nashi pear
+Conference pear
+Seckel pear
+Forelle pear
+Williams pear
+Concorde pear
+avocado pear
+alligator pear
+cactus pear
+balsam pear
+Bradford pear
+Callery pear
+Packham pear
+Korean pear
+Chinese pear
+Ya pear
+perry pear
+Rocha pear
+Starkrimson pear
+Red Anjou pear
+on air
+in the air
+compressed air
+mountain air
+sea air
+night air
+country air
+salt air
+dead air
+cold air
+warm air
+stale air
+clean air
+MacBook Air
+Nike Air
+Bel Air
+on the air
+Blair
+Claire|Clare
+Cher
+Pierre
+Astaire|Fred Astaire
+Voltaire
+Baudelaire
+Moliere
+Robespierre
+Lumiere
+Flaubert
+Sinclair
+Tony Blair
+Kildare
+Ayr
+Eire
+Aire
+Bonaire
+Obamacare
+pet care
+lawn care
+foot care
+eye care
+dental care
+home care
+foster care
+respite care
+palliative care
+hospice care
+urgent care
+primary care
+nursing care
+wound care
+baby care
+nail care
+car care
+patient care
+customer care
+personal care
+critical care
+managed care
+social care
+KinderCare
+over there
+out there
+in there
+up there
+down there
+back there
+right there
+been there
+here and there
+neither here nor there
+bloatware
+scareware
+stalkerware
+trialware
+abandonware
+nagware
+donationware
+crippleware
+bakeware
+serveware
+drinkware
+labware
+homeware
+pewterware
+agateware
+pearlware
+basaltware
+leisurewear
+resortwear
+partywear
+bridalwear
+childrenswear
+kidswear
+babywear
+outdoor wear
+daywear
+officewear
+shapewear
+surfwear
+golfwear
+dancewear
+legwear
+innerwear
+maternity wear
+casualwear
+clubwear
+thermal underwear
+long underwear
+secretaire
+derriere
+Frigidaire
+chocolate eclair
+coffee eclair
+yare
+mayor
+whereer
+neer
+eer
+Nair
+health scare
+bomb scare
+jump scare
+red scare
+blank stare
+death stare
+market share
+profit share
+lions share
+fair share
+car share
+bike share
+cost share
+house share
+flat share
+job share
+overshare
+reshare
+love affair
+family affair
+current affair
+foreign affair
+dragons lair
+secret lair
+road flare
+emergency flare
+signal flare
+distress flare
+sun glare
+screen glare
+arctic hare
+brown hare
+mountain hare
+European hare
+Belgian hare
+Cape hare
+Patagonian hare
+Indian hare
+Ethiopian hare
+Irish hare
+hispid hare
+tolai hare
+sea hare
+tortoise and the hare
+Lords Prayer
+morning prayer
+evening prayer
+bedtime prayer
+silent prayer
+Serenity Prayer
+answered prayer
+bus fare
+train fare
+taxi fare
+cab fare
+pub fare
+bar fare
+comfort fare
+car repair
+home repair
+auto repair
+shoe repair
+tire repair|tyre repair
+grey mare|gray mare
+lunar mare
+old grey mare
+mere
+I swear
 # ---- more spellings for answers the list already has
 laissez faire|laissez-faire|laisser faire
 selfcare|self care
@@ -196,6 +692,777 @@ lens flare
 double dare
 intensive care
 Delaware
+staircase stair
+spiral stair
+top stair
+bottom stair
+recliner chair
+leather chair
+wooden chair
+wicker chair
+rattan chair
+metal chair
+throne chair
+captains chair
+rocking horse chair
+nursing chair
+reading chair
+oversized chair
+chaise chair
+morris chair
+bentwood chair
+ladderback chair
+spindle chair
+shaker chair
+tulip chair
+panton chair
+barcelona chair
+wassily chair
+womb chair
+butterfly chair
+peacock chair
+acapulco chair
+emmanuelle chair
+cesca chair
+chiavari chair
+tolix chair
+navy chair
+bistro chair
+cafe chair
+pub chair
+bar chair
+counter chair
+dining room chair
+conference chair
+boardroom chair
+executive chair
+ergonomic chair
+mesh chair
+saddle chair
+drafting chair
+lab chair
+salon chair
+pedicure chair
+tattoo chair
+recovery chair
+lift chair
+power chair
+motorized chair
+transport chair
+commode chair
+kids chair
+toddler chair
+booster chair
+feeding chair
+baby chair
+bouncer chair
+floor chair
+meditation chair
+yoga chair
+judges chair
+speakers chair
+chairmans chair
+plastic lawn chair
+resin chair
+outdoor chair
+pool chair
+sun chair
+zero gravity chair
+adirondack rocking chair
+glider chair
+porch rocking chair
+nursery chair
+time out chair
+red head hair
+straight black hair
+blue black hair
+honey blonde hair
+ash blonde hair
+sandy hair
+chestnut hair
+mousy hair
+copper hair
+mahogany hair
+burgundy hair
+balayage hair
+highlighted hair
+ombre hair
+permed hair
+crimped hair
+teased hair
+backcombed hair
+straightened hair
+relaxed hair
+textured hair
+coily black hair
+loose hair
+tied hair
+ponytail hair
+bun hair
+updo hair
+plaited hair
+twisted hair
+matted hair
+tangled hair
+knotted hair
+windswept hair
+bedhead hair
+unruly hair
+flyaway hair
+static hair
+limp hair
+flat hair
+voluminous hair
+lustrous hair
+glossy hair
+healthy hair
+soft hair
+coarse hair
+wiry hair
+bristly hair
+downy hair
+lanugo hair
+vellus hair
+terminal hair
+underarm hair
+armpit hair
+back hair
+neck hair
+knuckle hair
+toe hair
+finger hair
+eyebrow hair
+lash hair
+beard hair
+mustache hair
+moustache hair
+stray hair
+false hair
+fake hair
+wig hair
+remy hair
+virgin hair
+mink hair
+fox hair
+wolf hair
+bear hair
+cow hair
+calf hair
+deer hair
+moose hair
+elk hair
+spun hair
+crimson hair
+scarlet hair
+teal hair
+orange hair
+yellow hair
+neon hair
+pastel hair
+lavender hair
+lilac hair
+turquoise hair
+emerald hair
+rose gold hair
+two tone hair
+split dye hair
+mermaid hair
+unicorn hair
+rapunzel hair
+troll hair
+royal blue hair
+gold hair
+amber hair
+giant panda bear
+red panda bear
+mother bear
+father bear
+grandpa bear
+granny bear
+sister bear
+fuzzy bear
+furry bear
+cuddly bear
+cuddle bear
+pink bear
+blue bear
+purple bear
+white teddy bear
+brown teddy bear
+giant teddy bear
+stuffed teddy bear
+vermont teddy bear
+steiff bear
+boyds bear
+beanie bear
+beanie baby bear
+gund bear
+winnie the pooh bear
+ted bear
+boo boo bear
+baloo bear
+little john bear
+kenai bear
+koda bear
+iorek bear
+lots o huggin bear
+corduroy bear
+berenstain bear
+country bear
+big jim bear
+gentle ben bear
+grizzly adams bear
+bart the bear
+ted the bear
+bungle bear
+sooty bear
+tabaluga bear
+true heart bear
+noble heart bear
+secret bear
+surprise bear
+thanks a lot bear
+perfect panda bear
+polite panda bear
+amigo bear
+best friend bear
+daydream bear
+do your best bear
+playalot bear
+always there bear
+take care bear
+wonderheart bear
+oopsy bear
+hey hey bear
+care a lot bear
+bubba bear
+fozzie the bear
+grizzy bear
+haribo bear
+haribo gold bear
+gold bear
+golden crisp bear
+charmin bear
+memphis grizzlies bear
+poached pear
+spiced pear
+william pear
+bartlet pear
+red pear
+green pear
+yellow pear
+brown pear
+golden pear
+sugar pear
+european pear
+japanese pear
+taiwan pear
+tientsin pear
+duchess pear
+abate pear
+abate fetel pear
+santa maria pear
+coscia pear
+spadona pear
+passe crassane pear
+doyenne pear
+beurre pear
+beurre bosc pear
+beurre hardy pear
+beurre d anjou pear
+louise bonne pear
+glou morceau pear
+winter nelis pear
+clapps favorite pear
+clapp pear
+harrow sweet pear
+moonglow pear
+magness pear
+kieffer pear
+orient pear
+warren pear
+seckel sugar pear
+honey pear
+ussurian pear
+snow pear
+willow leaf pear
+weeping pear
+ornamental pear
+flowering pear
+cleveland pear
+chanticleer pear
+aristocrat pear
+wild pear
+pear shaped pear
+morning air
+evening air
+summer air
+winter air
+autumn air
+spring air
+spring in the air
+love is in the air
+crisp air
+frosty air
+damp air
+humid air
+dry air
+thick air
+heavy air
+still air
+moving air
+rushing air
+outside air
+indoor air
+outdoor air
+polluted air
+dirty air
+smoky air
+foggy air
+misty air
+salty air
+pine air
+forest air
+alpine air
+arctic air
+polar air
+tropical air
+desert air
+hot air balloon air
+liquid air
+canned air
+blue air
+in the open air
+up in the air
+off the air
+walking on air
+castles in the air
+head in the air
+hands in the air
+nose in the air
+feet in the air
+air jordan air
+royal air
+aer lingus air
+ipad air
+fairground fair
+village fair
+country fair
+agricultural fair
+harvest fair
+summer fair
+spring fair
+autumn fair
+winter fair
+easter fair
+halloween fair
+medieval fair
+victorian fair
+steampunk fair
+comic fair
+science and engineering fair
+maker fair
+tech fair
+motor fair
+car fair
+boat fair
+horse fair
+cattle fair
+livestock fair
+sheep fair
+pony fair
+appleby horse fair
+appleby fair
+widecombe fair
+barnet fair
+stourbridge fair
+st giles fair
+priddy fair
+nottingham goose fair
+hull fair
+mop fair
+hiring fair
+toy fair
+games fair
+game fair
+pet fair
+wedding fair
+baby fair
+home fair
+garden fair
+plant fair
+flower fair
+seed fair
+farm fair
+farmers fair
+beer fair
+wine fair
+cheese fair
+chocolate fair
+frankfurt book fair
+london book fair
+bologna book fair
+guadalajara book fair
+art basel fair
+frieze art fair
+armory art fair
+new york worlds fair
+st louis worlds fair
+paris worlds fair
+expo fair
+trade show fair
+recruitment fair
+graduate fair
+university fair
+uni fair
+freshers fair
+clubs fair
+volunteer fair
+charity fair
+jumble fair
+craft and gift fair
+christmas craft fair
+arts and crafts fair
+summer craft fair
+holiday fair
+yuletide fair
+village green fair
+travelling fair
+traveling fair
+amusement fair
+pleasure fair
+steam fair
+vintage fair
+retro fair
+record fair
+collectors fair
+coin fair
+stamp fair
+antiques fair
+flea fair
+model railway fair
+all is fair
+life is not fair
+thats not fair
+no fair
+fairfax fair
+bonfire fair
+time square
+town hall square
+main square
+central square
+old town square
+grand square
+royal square
+cathedral square
+church square
+palace square
+station square
+victory square
+liberty square
+republic square
+constitution square
+peace square
+unity square
+heroes square
+revolution square
+national square
+st marks square
+piazza square
+plaza square
+st mark square
+st peter square
+george square
+st andrew square
+st andrews square
+charlotte square
+fitzroy square
+bedford square
+soho square
+golden square
+hanover square
+cavendish square
+portman square
+manchester square
+belgrave square
+eaton square
+cadogan square
+lowndes square
+onslow square
+leicester fields square
+smith square
+finsbury square
+hoxton square
+canada square
+cabot square
+jubilee square
+merrion square
+mountjoy square
+fitzwilliam square
+parnell square
+eyre square
+ladies square
+place vendome square
+place de la concorde square
+concorde square
+vendome square
+dupont square
+farragut square
+lafayette square
+jackson square
+franklin square
+herald square
+greeley square
+sheridan square
+tompkins square
+stuyvesant square
+gramercy square
+duffy square
+columbus square
+foley square
+chatham square
+pershing square
+grand army plaza square
+kendall square
+inman square
+porter square
+davis square
+post office square
+dewey square
+scollay square
+haymarket square
+fountain square
+monument square
+market square square
+court square
+courthouse square
+tower square
+logan circle square
+dupont circle square
+pioneer courthouse square
+ghirardelli square
+jack london square
+portsmouth square
+alamo square
+hayes square
+black square
+white square
+chess square
+checker square
+grid square
+unit square
+bingo square
+sudoku square
+crossword square
+scrabble square
+double word square
+triple word square
+double letter square
+triple letter square
+tic tac toe square
+hollywood square
+square to square
+back to square
+hip to be square
+be there or be square
+shes square
+r square
+infant care
+elderly care
+aged care
+senior care
+memory care
+adult care
+mouth care
+oral care
+ear care
+animal care
+horse care
+dog care
+cat care
+plant care
+garden care
+tree care
+mental health care
+primary health care
+secondary care
+tertiary care
+emergency care
+acute care
+chronic care
+long term care
+residential care
+community care
+domiciliary care
+in home care
+home health care
+private care
+public care
+kinship care
+end of life care
+comfort care
+neonatal care
+newborn care
+postnatal care
+antenatal care
+prenatal care
+maternity care
+obstetric care
+pediatric care
+paediatric care
+geriatric care
+medical care
+clinical care
+person centered care
+holistic care
+quality care
+tender loving care
+loving care
+tlc care
+gentle care
+special care
+extra care
+proper care
+due care
+reasonable care
+duty of care
+standard of care
+continuity of care
+handle with care
+take good care
+client care
+member care
+guest care
+apple care
+medicaid care
+trumpcare
+tricare
+humana care
+kaiser care
+bright horizons care
+uncare
+recurring nightmare
+living nightmare
+logistical nightmare
+pr nightmare
+bad nightmare
+waking nightmare
+american nightmare
+kitchen nightmare
+everyday nightmare
+lead mare
+alpha mare
+white mare
+black mare
+bay mare
+chestnut mare
+roan mare
+dun mare
+dapple mare
+palomino mare
+pinto mare
+arabian mare
+thoroughbred mare
+quarter horse mare
+appaloosa mare
+mustang mare
+shire mare
+clydesdale mare
+welsh mare
+shetland mare
+dartmoor mare
+exmoor mare
+fell mare
+dales mare
+highland mare
+connemara mare
+new forest mare
+icelandic mare
+fjord mare
+haflinger mare
+lusitano mare
+andalusian mare
+friesian mare
+percheron mare
+belgian mare
+hanoverian mare
+trakehner mare
+holsteiner mare
+oldenburg mare
+warmblood mare
+cob mare
+draft mare
+draught mare
+racing mare
+show mare
+jean pierre
+saint pierre
+st pierre
+upton sinclair
+clive sinclair
+mary claire
+saint claire
+st claire
+lake st clair
+st clair
+lake saint clair
+violet baudelaire
+fresh prince of bel air
+bonair
+fashion flair
+dramatic flair
+artistic flair
+creative flair
+sense of flair
+bartender flair
+anyone there
+whos there
+nobody there
+somebody there
+someone there
+over here and there
+hello there
+hi there
+there there
+then and there
+now and there
+everywhere and anywhere
+where oh where
+here nor there
+anywhere and everywhere
+somewhere out there
+somewhere over there
+pere
+dumas pere
+grand pere
+commissionnaire
+vin ordinaire
+ordinaire
+pensionnaire
+actionnaire
+fonctionnaire
+mousquetaire
+saint hilaire
+hilaire
+douglas adair
+red adair
+adair
+o'hare
+chicago o'hare
+i dare
+how dare
+you wouldnt dare
+dont you dare
+double dog dare
+triple dog dare
+dont care
+couldnt care
+i dont care
+not a care
+without a care
+in your care
+under care
+in care
 
 [drop]
 # not real words

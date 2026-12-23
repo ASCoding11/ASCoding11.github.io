@@ -1,5 +1,5 @@
 /* player.js checks. Exit code 1 on any failure.
-   node tests/player-check.js [query]       query defaults to only=player; try only=player,stream,vehicle
+   node tests/player-check.js [query]       query defaults to only=player,actors; try only=player,stream,vehicle
    BASE defaults to http://localhost:8815 (serve the repo root: python3 -m http.server 8815).
    With ?only=player a fake SW.vehicles is installed; when the real vehicle.js is loaded its spawn() is used and its
    enter() is wrapped to count calls. Drawing is switched off during long runs (the software renderer is slow). */
@@ -10,9 +10,10 @@ const { chromium } = require('/opt/node-tools/node_modules/playwright');
   const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
   p.on('console', (m) => { if (m.type() === 'error' && !/fonts|ERR_|404/.test(m.text())) errs.push(m.text()); });
   await p.addInitScript(() => { try { localStorage.setItem('slickwater:preview', '1'); } catch (e) {} });
-  const q = process.argv[2] || 'only=player';
+  const q = process.argv[2] || 'only=player,actors';
   await p.goto((process.env.BASE || 'http://localhost:8815') + '/e63334287a3deaa3/slickwater/?test&manual&' + q);
   await p.waitForFunction('window.__ready', null, { timeout: 30000 });
+  await p.evaluate(require('./feet.js'));
   const res = await p.evaluate(() => {
     const SW = __sw.SW, P = SW.player, T = SW.TUNING.player, out = [], C = SW.city;
     const ok = (name, cond, info) => out.push({ name: name, pass: !!cond, info: info });
@@ -48,6 +49,25 @@ const { chromium } = require('/opt/node-tools/node_modules/playwright');
     __sw.tp(open.x, open.z); P.camYaw = Math.PI / 2; press('moveX', 1); step(60);
     ok('moveX goes to the camera\'s right', P.vel.z > 2 && Math.abs(P.vel.x) < 0.1, [P.vel.x, P.vel.z]);
     release(); step(20);
+
+    // ---- feet: a foot that is down stays where it is (tests/feet.js; the target is under 5 cm a step at a steady pace)
+    const FEET = 0.05, KNEE = 0.2, fig = SW.R.scene.getObjectByName('player');
+    const feet = (rig, root, go) => { const w = __feet(rig, root); go((n, count) => { for (let i = 0; i < n; i++) { step(1); w.see(count !== false); } }); return w; };
+    const gait = (name, mz, run, most, go) => {
+      __sw.tp(open.x, open.z - (run ? 45 : 18), 0); P.camYaw = 0; P.vel.set(0, 0, 0); release(); step(40); press('moveZ', mz); press('sprint', run);
+      const w = feet(P.rig, fig, go || ((f) => { f(40, false); f(300); })), s = w.sum(); release(); step(10);
+      ok(name + ': feet stay put (cm a step)', s.steps >= 10 && s.worst < most * 100, s);
+      ok(name + ': no locked or popping knee, no sole in the ground', s.kneeMin > KNEE && s.kneeRate < 0.6 && s.low > -1, [s.kneeMin, s.kneeRate, s.low]);
+    };
+    gait('walk', 1, 0, FEET); gait('jog', 0.65, 1, FEET); gait('run', 1, 1, FEET);
+    gait('walking in a circle', 1, 0, FEET, (f) => { f(40, false); for (let i = 0; i < 300; i++) { P.camYaw += 0.02; f(1); } });
+    gait('running in a circle, over kerbs', 1, 1, FEET, (f) => { f(40, false); for (let i = 0; i < 300; i++) { P.camYaw += 0.02; f(1); } });
+    gait('starting and stopping', 1, 1, FEET, (f) => { for (let i = 0; i < 10; i++) { press('moveZ', i % 2 ? 0 : 1); f(30 + i * 3); } });
+    P.hold(new THREE.Mesh()); gait('carrying', 1, 0, FEET); P.hold(null);
+    if (SW.actors) for (const look of ['guard', 'patrol']) {
+      const a = SW.actors.guard({ look: look, path: [[open.x, open.z - 20, 0], [open.x, open.z, 1], [open.x + 12, open.z, 0]] }); __sw.tp(open.x + 20, open.z + 20, 0); step(60);
+      const s = feet(a.fig, a.fig.g, (f) => f(500)).sum(); ok(look + ' on patrol: feet stay put (cm a step)', s.steps >= 10 && s.worst < FEET * 100 && s.kneeMin > KNEE, s); SW.actors.remove(a);
+    }
 
     // ---- walking into a building for 5 s
     let bld = null; for (let k = 0; k < C.chunks.length && !bld; k++) { const ch = C.chunks[k]; if (ch.i >= 2 && ch.j >= 2) bld = ch.boxes.find((bx) => bx.kind !== 'container' && bx.x1 - bx.x0 > 8); }

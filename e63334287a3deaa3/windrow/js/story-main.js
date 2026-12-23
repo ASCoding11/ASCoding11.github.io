@@ -89,10 +89,10 @@
     grid: { x0: -33, z0: -25, w: 248, h: 216 },
     // ground types, by gtype index: texture, texture repeats a metre, how fast a leaf stops on it, colour on the map
     grounds: [
-      { id: 'lawn', tex: 'lawn', scale: 0.5, friction: 7.5, map: '#86a85c' },
-      { id: 'pave', tex: 'pave', scale: 0.5, friction: 3.2, map: '#c9c2b0' },
-      { id: 'deck', tex: 'deck', scale: 0.8, friction: 4.2, map: '#c79a62', step: 'wood' },
-      { id: 'gravel', tex: 'gravel', scale: 0.6, friction: 6.0, map: '#d6c8a4' }
+      { id: 'lawn', friction: 7.5, map: '#86a85c' },
+      { id: 'pave', friction: 3.2, map: '#c9c2b0' },
+      { id: 'deck', friction: 4.2, map: '#c79a62', step: 'wood' },
+      { id: 'gravel', friction: 6.0, map: '#d6c8a4' }
     ],
     countGateCells: true,   // this garden's leaf counts include its gate gaps (kept so old saves load: see the notes)
     areas: AREAS, order: [5, 0, 1, 2, 3, 4], first: 5, reveal: 0,
@@ -136,41 +136,14 @@
     },
     // this garden's own scenery, drawn into the shared batches (ctx.B, ctx.glow) after the walls, trees and benches
     draw: function (ctx) {
-      var B = ctx.B, glowB = ctx.glow, scene = ctx.scene, lin = ctx.lin, Builder = ctx.Builder, r = ctx.rng(77), k;
-      // beyond the walls: a ring of trees and low hills so the horizon is not empty
-      for (k = 0; k < 40; k++) { var ang = k / 40 * 6.283 + r() * .1, rad = 56 + r() * 30, tx = -2 + Math.cos(ang) * rad * .95, tz = 2 + Math.sin(ang) * rad * .8, ss = 2 + r() * 1.5;
-        if (Math.abs(tx) < 12 && tz > 24 && tz < 44) continue;
-        B.cyl(tx, 2 * ss, tz, .25 * ss, .4 * ss, 4 * ss, '#5a4634', 5); B.ball(tx, 5.2 * ss, tz, 2.7 * ss, 2.3 * ss, 2.7 * ss, CANOPY[k % CANOPY.length], 8); B.ball(tx + 1.6 * ss, 4.3 * ss, tz + .6 * ss, 1.8 * ss, 1.5 * ss, 1.8 * ss, CANOPY[(k + 2) % CANOPY.length], 7); }
-      for (k = 0; k < 9; k++) { var ha = k / 9 * 6.283 + 0.3; B.ball(Math.cos(ha) * 190, -8, Math.sin(ha) * 170, 80 + r() * 40, 26 + r() * 14, 60 + r() * 30, k % 2 ? '#7f9552' : '#8a9a58', 10); }
+      var B = ctx.B, glowB = ctx.glow, scene = ctx.scene;
+      // beyond the walls: trees, fields and low hills, so the horizon is not empty
+      ctx.country(ctx, { x: -2, z: 2, rx: 54, rz: 46, n: 40, spread: 0.5, skip: function (x, z) { return Math.abs(x) < 12 && z > 24 && z < 48; } });
       ctx.house(B, glowB, HOUSE, POTS);
-      // fountain and pond
-      var F = FOUNTAIN, Pd = POND, stone = '#c2baa9';
-      B.cyl(F.x, .26, F.z, F.r, F.r + .08, .52, stone, 30); B.cyl(F.x, .55, F.z, F.r + .07, F.r + .07, .08, '#d2cabb', 30);
-      B.cyl(F.x, .85, F.z, .2, .36, 1.1, '#b3ab9b', 14); B.cyl(F.x, 1.48, F.z, .86, .26, .2, stone, 20); B.cyl(F.x, 1.6, F.z, .9, .9, .05, '#d2cabb', 20); B.ball(F.x, 1.78, F.z, .16, .2, .16, '#b3ab9b', 9);
-      B.cyl(Pd.x, .16, Pd.z, Pd.r, Pd.r + .12, .32, '#b0a898', 30); B.cyl(Pd.x, .34, Pd.z, Pd.r + .1, Pd.r + .1, .06, '#c7bfae', 30);
-      var water = new THREE.MeshLambertMaterial({ color: lin('#4d8e9c'), emissive: lin('#1c3d45') });
-      var w1 = new THREE.Mesh(new THREE.CircleGeometry(F.r - .12, 28), water); w1.rotation.x = -Math.PI / 2; w1.position.set(F.x, .46, F.z); scene.add(w1);
-      var w2 = new THREE.Mesh(new THREE.CircleGeometry(Pd.r - .1, 28), water); w2.rotation.x = -Math.PI / 2; w2.position.set(Pd.x, .27, Pd.z); scene.add(w2);
-      for (k = 0; k < 14; k++) { var pa = r() * 6.28, pr = r() * (Pd.r - .9); B.cyl(Pd.x + Math.cos(pa) * pr, .285, Pd.z + Math.sin(pa) * pr, .28 + r() * .2, .28, .02, '#4f8a3a', 9); if (k % 3 === 0) B.ball(Pd.x + Math.cos(pa) * pr, .36, Pd.z + Math.sin(pa) * pr, .12, .09, .12, '#f0a8c0', 7); }
-      // glasshouses: white frames, plants inside, glass as a second mesh
-      var glassB = new Builder();
-      GLASS.forEach(function (g) {
-        var cx = (g[0] + g[1]) / 2, cz = (g[2] + g[3]) / 2, w = g[1] - g[0], d = g[3] - g[2];
-        B.box(cx, .3, cz, w, .6, d, '#9a6a4a');
-        for (var zz = g[2], zi = 0; zi < 5; zi++, zz += d / 4) { B.box(g[0] + .06, 1.5, zz, .12, 1.9, .12, '#f1efe6'); B.box(g[1] - .06, 1.5, zz, .12, 1.9, .12, '#f1efe6'); B.box(cx, 3.35, zz, .1, .1, .1, '#f1efe6'); }
-        B.box(cx, 3.42, cz, .14, .14, d, '#f1efe6'); B.box(g[0] + .06, 2.45, cz, .12, .12, d, '#f1efe6'); B.box(g[1] - .06, 2.45, cz, .12, .12, d, '#f1efe6');
-        glassB.box(cx, 1.5, cz, w - .1, 1.9, d - .1, '#cfe9ee');
-        var rl = Math.sqrt(w * w / 4 + 1), ra = Math.atan2(1, w / 2), g1 = new THREE.BoxGeometry(rl, .04, d); g1.rotateZ(ra); glassB.add(g1, '#cfe9ee', cx - w / 4, 2.95, cz);
-        var g2 = new THREE.BoxGeometry(rl, .04, d); g2.rotateZ(-ra); glassB.add(g2, '#cfe9ee', cx + w / 4, 2.95, cz);
-        for (var q = 0; q < 9; q++) { var br = .5 + r() * .5; B.ball(g[0] + 1 + r() * (w - 2), .9 + r() * .5, g[2] + 1 + r() * (d - 2), br, br * 1.2, br, ['#3f7d3a', '#5a9a45', '#2f6a3a', '#7fae4a'][q % 4], 8); }
-      });
-      scene.add(glassB.mesh(new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .26, depthWrite: false })));
-      // potting shed in the court
-      var shx = (SHED[0] + SHED[1]) / 2, shz = (SHED[2] + SHED[3]) / 2; B.box(shx, 1.15, shz, 3, 2.3, 1.6, '#7c8f6a'); B.box(shx, 2.45, shz, 3.4, .22, 2.1, '#4b3a2c'); B.box(shx - .7, 1.0, SHED[2] - .02, .9, 1.9, .06, '#5a4532'); glowB.box(shx + .8, 1.5, SHED[2] - .02, .8, .7, .05, '#d9ecf0');
-      // lamp posts
-      [[-11, 1], [11, 1], [-2.6, -1.2], [2.6, -1.2], [13.2, 12.6], [13.2, -12.6], [-13.2, -12.4], [35, 19], [35, -29], [-39, -29], [-39, 19], [-11, -29], [11, -29]].forEach(function (l) {
-        B.cyl(l[0] * S, 1.5, l[1] * S, .05, .08, 3, '#2f2f33', 6); B.box(l[0] * S, 3.02, l[1] * S, .3, .04, .3, '#2f2f33'); glowB.ball(l[0] * S, 3.2, l[1] * S, .16, .2, .16, '#fff1c4', 8); B.box(l[0] * S, 3.42, l[1] * S, .34, .05, .34, '#2f2f33');
-      });
+      ctx.fountain(B, scene, FOUNTAIN.x, FOUNTAIN.z, FOUNTAIN.r - 0.06); ctx.pond(B, scene, POND.x, POND.z, POND.r);
+      var panes = new ctx.Builder(); GLASS.forEach(function (g, i) { ctx.glasshouse(B, panes, g[0], g[1], g[2], g[3], { seed: 40 + i }); }); scene.add(panes.mesh(ctx.surf.glass()));
+      ctx.shed(B, SHED[0] + 0.05, SHED[1] - 0.05, SHED[2] + 0.05, SHED[3], { h: 2.0, rise: 0.55, color: '#7c8f6a', roof: '#59534c', side: 0, door: (SHED[1] - SHED[0]) / 2 + 0.6, win: (SHED[1] - SHED[0]) / 2 - 0.75, doorColor: '#5a6a4a', over: 0.14 });
+      [[-11, 1], [11, 1], [-2.6, -1.2], [2.6, -1.2], [13.2, 12.6], [13.2, -12.6], [-13.2, -12.4], [35, 19], [35, -29], [-39, -29], [-39, 19], [-11, -29], [11, -29]].forEach(function (l) { ctx.lampPost(B, glowB, l[0] * S, l[1] * S, 3); });
     }
   };
 })();

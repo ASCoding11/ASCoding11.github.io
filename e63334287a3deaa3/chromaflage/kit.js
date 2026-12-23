@@ -27,10 +27,9 @@
  * own node as kt, the same string, only when something is worn.
  *
  * What it costs: every hat and every tool is ONE mesh (its pieces merged, with vertex colours; one geometry per item
- * shared by every body wearing it, one material for all). A seeker who wears anything gets the blaster drawn as one
- * merged mesh too (the chosen tool, or the plain blaster's look) in place of its three pieces, and a hat takes the
- * place of the Turkey Week pilgrim hat, so a dressed seeker is never more draw calls than a plain one (a hat and a tool:
- * 3 instead of 4, or 5 in Turkey Week). The effects are a handful of short-lived pieces, like the page's own confetti.
+ * shared by every body wearing it, one material for all). A tool takes the place of the blaster's two pieces and a hat
+ * the place of the Turkey Week pilgrim hat, so a dressed seeker is never more draw calls than a plain one plus its hat.
+ * The effects are a handful of short-lived pieces, like the page's own confetti.
  */
 window.ChromaKit=function(X){
 'use strict';
@@ -91,7 +90,8 @@ const valid=(slot,n)=>Number.isInteger(n)&&n>0&&n<=ITEMS[slot].length;
 // my own kit (only while this player may open the Seeker kit)
 let myKit=(()=>{const k=X.kitOf(X.store.get('kit',''));return k?k.map((n,i)=>valid(SLOTS[i],n)?n:0):[0,0,0,0]})();
 const wire=k=>k&&k.some(n=>n)?k.join('.'):'';
-const mine=()=>X.kitOn()?myKit:null;
+const can=(slot,n)=>!window.GameShop||GameShop.has(slot,n);   // while the shop is open, only what this player has won (../gameshop.js)
+const mine=()=>X.kitOn()?myKit.map((n,i)=>can(SLOTS[i],n)?n:0):null;
 // what a body wears: mine for me and the kit screen's model, what their node says for other players, nothing for bots
 function kitOfEnt(e){
   if(!e)return null;
@@ -295,10 +295,6 @@ function star5(b,col,p,R,tilt){for(let i=0;i<5;i++){const a=i/5*TAU;b.add(new TH
 // ---------- tools, drawn held upright in the hand (the hand at the origin, +y up, +z forward); toolGeo turns them to
 // the way the hand holds the blaster: the Doll aims with its arm out and the blaster standing up on its fist, the
 // Block holds it level at its side ----------
-const blasterBuild=kind=>()=>{const b=new Bake();   // the plain blaster's look, as one mesh
-  if(kind===0){b.add(Box(),'#ffc83d',[0,0,.09],[.09,.11,.28]);b.add(Cyl(1,1,10),'#1f1b33',[0,0,.28],[.032,.15,.032],[Math.PI/2,0,0]);b.add(Sph(10,8),'#ff6a9e',[0,.085,.04],[.065,.065,.065])}
-  else{b.add(Box(),'#ffc83d',[0,0,0],[.1,.12,.32]);b.add(Cyl(1,1,10),'#1f1b33',[0,0,.22],[.035,.16,.035],[Math.PI/2,0,0])}
-  return b.done()};
 const TOOL_BUILD=[
   // 1 Magnifying Glass: a wooden handle held upright, a brass ring and a pale lens facing forward
   ()=>{const b=new Bake();
@@ -382,7 +378,7 @@ const geoCache={};
 function geoOf(key,build){return geoCache[key]||(geoCache[key]=build())}
 const hatGeo=n=>geoOf('h'+n,HAT_BUILD[n-1]);
 const toolNat=n=>geoOf('n'+n,()=>TOOL_BUILD[n-1]().scale(1.2,1.2,1.2));   // a fifth bigger than drawn, to read at a distance
-const toolGeo=(n,kind)=>!n?geoOf('b'+kind,blasterBuild(kind)):kind?toolNat(n):geoOf('t'+n,()=>toolNat(n).clone().rotateX(Math.PI/2));
+const toolGeo=(n,kind)=>kind?toolNat(n):geoOf('t'+n,()=>toolNat(n).clone().rotateX(Math.PI/2));
 // where the head is in the gear's own space, per body shape: [x,y,z], scale [x,y,z] (head units to metres)
 const HEAD=[{p:[0,.97,0],s:[.205,.205,.205]},{p:[0,.9,.005],s:[.3,.22,.24]}];   // the Block's just wide enough to cover its top corners
 
@@ -405,7 +401,7 @@ function dress(av){
     const m=new THREE.Mesh(hatGeo(k[0]),KMAT);m.position.set(...H.p);m.scale.set(...H.s);m.castShadow=true;m.userData.kit=1;av.gear.add(m);ck.hat=m;
     for(const o of av.gear.children)if(o!==m&&X.tkHats.has(o)&&o.visible){o.visible=false;ck.hid.push(o)}   // the hat replaces the pilgrim hat
   }
-  if(av.gun){
+  if(av.gun&&k[1]){   // no tool chosen: the page's own blaster stays
     for(const o of av.gun.children)if(o.visible){o.visible=false;ck.hid.push(o)}
     const m=new THREE.Mesh(toolGeo(k[1],av.kind?1:0),KMAT);m.castShadow=true;m.userData.kit=1;av.gun.add(m);ck.tool=m;
   }
@@ -557,7 +553,7 @@ function buildUI(){
   if(note)note.after(row);else{const c=document.querySelectorAll('#menu .card')[1];if(c)c.appendChild(row)}
   $('kitOpen').onclick=()=>{X.sfx('ui');openKit()};
   const sec=el('section','overlay',`<div class="khint">Drag to turn</div><div class="card kcard" role="dialog" aria-labelledby="kitTitle">
-    <div class="khead"><h2 id="kitTitle">Seeker kit</h2><span class="kbadge">Captains</span><button class="btn sm" type="button" id="kitDone">Done</button></div>
+    <div class="khead"><h2 id="kitTitle">Seeker kit</h2><span class="kbadge gs-cap">Captains</span><button class="btn sm" type="button" id="kitDone">Done</button></div>
     <p class="note ksub">Worn only while you seek. Hiders never wear any of it, so it can't give anyone away.</p>
     <div class="seg ktabs" role="tablist">${TABS.map(([k,n])=>`<button type="button" role="tab" data-k="${k}">${n}</button>`).join('')}</div>
     <div class="kbody"><div class="kgrid" id="kitGrid"></div><p class="note kdesc" id="kitDesc"></p><button class="btn sm teal kplay" type="button" id="kitPlay" hidden>Play it</button></div>
@@ -611,13 +607,13 @@ function renderThumb(geo,slot){
 }
 function renderTab(){
   const sec=$('kit');for(const b of sec.querySelectorAll('.ktabs button'))b.setAttribute('aria-pressed',String(b.dataset.k===UI.tab));
-  const slot=UI.tab,si=SLOTS.indexOf(slot),grid=$('kitGrid');grid.textContent='';
-  const tile=(n,name)=>{const b=el('button','ktile');b.type='button';b.setAttribute('aria-pressed',String(myKit[si]===n));
+  const slot=UI.tab,si=SLOTS.indexOf(slot),grid=$('kitGrid'),cur=can(slot,myKit[si])?myKit[si]:0;grid.textContent='';
+  const tile=(n,name)=>{const b=el('button','ktile');b.type='button';b.setAttribute('aria-pressed',String(cur===n));
     if(n){const im=new Image();im.alt='';im.src=tileThumb(slot,n);b.appendChild(im)}else b.appendChild(el('span','knone','–'));
     b.appendChild(el('span','',X.esc(name)));b.onclick=()=>{wear(slot,n);X.sfx('pick')};grid.appendChild(b)};
   tile(0,slot==='hat'||slot==='tool'?'None':'Off');
-  ITEMS[slot].forEach((it,i)=>tile(i+1,it[0]));
-  const cur=myKit[si],it=cur?ITEMS[slot][cur-1]:null;
+  ITEMS[slot].forEach((it,i)=>{if(can(slot,i+1))tile(i+1,it[0])});
+  const it=cur?ITEMS[slot][cur-1]:null;
   $('kitDesc').innerHTML=it?'<b>'+X.esc(it[0])+'</b>'+X.esc(it[3]):'<b>'+(slot==='hat'?'No hat':slot==='tool'?'The plain blaster':'Nothing extra')+'</b>'+(slot==='hat'?'Just the visor, as usual.':slot==='tool'?'Tagging works the same with every tool: it is only the look.':'Catching someone looks the same as always.');
   $('kitPlay').hidden=!(slot==='splash'||slot==='caught')||!cur;
 }

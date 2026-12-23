@@ -1,4 +1,4 @@
-// Pulsebox's Spanish words (lang.js; the game was called Beatvault). Level and song names stay in English; everything else is here.
+// Geometry Run's Spanish words (lang.js; the game was called Beatvault). Level and song names stay in English; everything else is here.
 if (window.BackRoomLang) BackRoomLang.add({
   // menu
   'One button. Every jump on the beat.': 'Un botón. Cada salto, al ritmo.',
@@ -57,7 +57,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Copy this code and send it to a friend. They paste it under Made here → Paste a code.': 'Copia este código y mándaselo a alguien. Lo pega en Hechos acá → Pegar un código.',
   'Paste a level code someone shared with you.': 'Pega el código de un nivel que te compartieron.',
   'That code is damaged: part of it is missing or changed.': 'Ese código está dañado: le falta una parte o cambió.',
-  "That doesn't look like a Pulsebox level code.": 'Eso no parece un código de nivel de Pulsebox.',
+  "That doesn't look like a Geometry Run level code.": 'Eso no parece un código de nivel de Geometry Run.',
   // editor
   'My level': 'Mi nivel', '‹ Levels': '‹ Niveles', 'Level name': 'Nombre del nivel', 'Song': 'Canción', 'Starting form': 'Forma inicial',
   '▶ From here': '▶ Desde acá', '▶ From start': '▶ Desde el inicio', 'Verify': 'Verificar', 'Share code': 'Compartir código',

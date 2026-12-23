@@ -1,4 +1,4 @@
-/* Midnight Ops: the wet ground. One flat plane. A mask painted on the CPU (512 x 512 over the level) says, per
+/* WWII: Frontline: the wet ground. One flat plane. A mask painted on the CPU (512 x 512 over the level) says, per
    point: how low the ground is (hollows and wheel ruts fill with water), how much is mud instead of cobbles, how
    much is grass. The shader blends cobble, mud and grass by that mask and by the textures' own heights (mud sits in
    the gaps first), then derives every wet state from one water depth: damp, soaked, standing water. Standing water
@@ -121,7 +121,8 @@
             vec2 q = g * 0.5 - uFlow * uTime * 0.5, q2 = g * 1.6 - uFlow * uTime * 1.3 + 7.3; const float e = 0.35;
             float h0 = vn3(vec3(q, 2.0)), k0 = vn3(vec3(q2, 4.0));
             vec2 sl = vec2(h0 - vn3(vec3(q + vec2(e, 0.0), 2.0)), h0 - vn3(vec3(q + vec2(0.0, e), 2.0))) * 1.1 + vec2(k0 - vn3(vec3(q2 + vec2(e, 0.0), 4.0)), k0 - vn3(vec3(q2 + vec2(0.0, e), 4.0))) * 0.5;
-            nts = normalize(nts + vec3(sl * riv, 0.0)); alb = mix(alb, vec3(0.011, 0.015, 0.012), riv * 0.85); rgh = mix(rgh, 0.075, riv); } }
+            float farK = smoothstep(6.0, 45.0, dist);      // far off the waves are finer than a pixel is tall: calmer and rougher there, or they break into bright dashes (Low most of all)
+            nts = normalize(nts + vec3(sl * riv * (1.0 - 0.85 * farK), 0.0)); alb = mix(alb, vec3(0.011, 0.015, 0.012), riv * 0.85); rgh = mix(rgh, 0.075 + 0.1 * farK, riv); } }
         // the snow over it: the slope as worked out above (and the prints' own, from how their depth changes across the screen)
         if (uSnow > 0.0) { float hx = dFdx(sH), hy = dFdy(sH), det = gdx.x * gdy.y - gdx.y * gdy.x;
           vec2 gH = abs(det) > 1e-9 ? vec2(hx * gdy.y - hy * gdx.y, hy * gdx.x - hx * gdy.x) / det : vec2(0.0);

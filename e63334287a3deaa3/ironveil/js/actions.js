@@ -1,4 +1,4 @@
-/* Midnight Ops: grenades (G) and pings (V).
+/* WWII: Frontline: grenades (G) and pings (V).
    Throwing one is a sequence you watch your own hands do (December 2026; until then it left the middle of the screen
    the moment you pressed G, with nothing holding it): the gun drops on its sling, you look down at the webbing on your
    chest where the grenades hang, your right hand closes on one and pulls it off its strap, brings it up, your left
@@ -143,7 +143,8 @@
       if (!MO.phys.los(x, y + 0.3, z, s.x, 1.0, s.z)) continue; const F = MO.TUNE.enemy.fall.blast; s.hit(Math.round((260 * Math.pow(1 - d / 7, 1.2) + 10) * (n.foe ? 0.5 : 1)), false, s.x - x, s.z - z, false, { x: x, y: y, z: z, f: F[0] + F[1] * Math.pow(1 - d / 7, 1.2), kind: 'blast' }); }
     const dp = Math.hypot(P.pos.x - x, P.pos.z - z), mk = dp < 6 && MO.mp ? MO.mp.blast(n) : 1;      // (Versus, mp.js: your own and the other side's hurt you, your side's do not (0), and harder than the campaign's; it notes whose it was)
     if (dp < 6 && mk > 0 && MO.phys.los(x, y + 0.3, z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(Math.round(95 * (1 - dp / 6) * mk), x, z);
-    if (n.foe && MO.squad) MO.squad.blast(x, y, z, 6, 95);      // his grenades reach the squad too (yours never do)
+    if (MO.mp) MO.mp.boom(n, x, y, z);      // (Versus: the computer soldiers)
+    if (n.foe && MO.squad && !MO.mp) MO.squad.blast(x, y, z, 6, 95);      // his grenades reach the squad too (yours never do)
     MO.emit('shot', x, z); MO.enemies.shout(x, z, 35, P.pos.x, P.pos.z);
   }
   AC.update = (dt) => {

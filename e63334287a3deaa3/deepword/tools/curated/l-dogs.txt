@@ -182,6 +182,158 @@ kooikerhondje
 [deep]
 
 [add]
+Basset Griffon Vendeen
+Belgian Sheepdog
+Belgian Tervuren
+Belgian Laekenois
+Belgian Groenendael
+Berger Blanc Suisse
+Berger des Pyrenees|pyrenean shepherd
+Berger de Beauce
+Berger de Brie
+Bosnian Coarse-haired Hound
+Bosnian Tornjak
+British Bulldog
+Banter Bulldogge
+Bandog
+Bagel Hound
+Beabull
+Bocker
+Bugg
+Boglen Terrier
+Bassetoodle
+Boxerdoodle
+Bernese Golden Mountain Dog
+Boxweiler
+Bullypit
+Beagador
+Bassador
+Bichon Havanais
+Bichon Maltais
+Bichon Bolognese
+Bichon Tenerife
+Blue Heeler
+Bluetick
+Blue Gascony Basset
+Blue Gascony Griffon
+Bavarian Schweisshund
+Bracco Italiano
+Braque d'Ariege
+Braque Belge
+Brazilian Fila
+Brazilian Mastiff
+Brazilian Dogo
+Bulldog Campeiro
+Bull and Terrier
+Bully XL|xl bully
+Bully Pocket|pocket bully
+Bull Pei
+Bulloxer
+Basset Fauve
+Basset Bleu
+Brittany Spaniel
+Blenheim Spaniel
+Bea-tzu
+Beaski
+Bossi-Poo
+Boshih
+Bowzer
+Brat
+Boxachi
+Bullhuahua
+Bouvier
+Bullmatian
+Biewer Yorkshire Terrier
+Bolonka Zwetna
+Berner
+Bea-poo
+Bascottie
+Belgian Griffon
+Bluetick Hound
+Bull Daniff
+Saint Bernard Mastiff
+Sapsaree
+Sato
+Shepsky
+Shepadoodle
+Sheprador
+Shug
+Shichon
+Schnoxie
+Siberpoo
+Silky Poo
+Sharpull Terrier
+Shollie
+Shepkita
+Saint Dane
+Saint Weiler
+Shih Apso
+Springador
+Springerdoodle
+Sheltipoo
+Shiranian
+Siberian Retriever
+Snorkie
+Swedish Elkhound|jamthund
+Swedish White Elkhound
+Swiss Hound
+Swiss White Shepherd
+Swiss Shorthaired Pinscher
+Swiss Mountain Dog
+Swiss Laufhund
+Stafford
+Staffordshire Terrier
+Staffy|staffie
+Staffy Bull
+Standard Schnauzer
+Standard Dachshund
+Standard Manchester Terrier
+Standard Poodle
+Standard Pinscher
+Spanish Greyhound
+Spanish Hound
+Spanish Pointer
+Spanish Alano
+Spanish Bulldog
+Spanish Galgo
+Slovak Cuvac
+Slovakian Hound
+Slovakian Wirehaired Pointer
+Smaland Hound
+Smalandsstovare
+Small Swiss Hound
+Small Greek Domestic Dog
+Smooth Coated Collie
+Smooth Dachshund
+Scottish Collie
+Scottish Deerhound
+Scotch Collie
+Scottie
+Sealyham
+Sheltie
+Shetland Collie
+Siberian Laika
+Skye
+Soft Coated Wheaten
+South Russian Shepherd Dog
+Spinone Italiano
+Springer
+Schiller Hound
+Segugio
+Shikoku Inu
+Shiba
+Sussex
+St Bernard
+Swedish Vallhund
+Sabueso
+Shih-poo
+Spoodle
+Sproodle
+Sprocker Spaniel
+Schnauzer Poodle
+Scoodle
+Sharbo
+black mouth cur|blackmouth cur
 # ---- more spellings for answers the list already has
 labrador|black lab|yellow lab|chocolate lab|labrador retreiver|labradore|field labrador|english lab|american lab|silver lab|fox red labrador|labrador dog
 golden retriever|golden retreiver|golden retriver|golden retreaver
@@ -296,7 +448,6 @@ cardigan welsh corgi|cardigan corgi|cardigan|cardi
 american staffordshire terrier|american staffy|american stafford
 american bulldog|american bull dog
 fox terrier|foxie
-scottish deerhound|deerhound
 dandie dinmont terrier|dandie dinmont|dandie
 glen of imaal terrier|glen of imaal
 lagotto romagnolo|lagotto|truffle dog
@@ -347,7 +498,6 @@ Yorkipoo|yorkiepoo|yorkie poo
 Aussiedoodle|aussie doodle|aussiepoo
 Sheepadoodle|sheepdoodle|sheepapoo
 Chiweenie|chiweeny|choxie
-Shih-poo|shihpoo|shipoo|shoodle
 Cavachon
 Pomchi|chiranian|pomahuahua
 Goldador|golden lab|golden labrador
@@ -416,6 +566,430 @@ Alpine mastiff
 Russian tracker
 Chien-gris|gris de saint louis
 Old Spanish pointer
+Afador
+Affenpoo
+Akita Shepherd
+Akita Chow
+Alusky
+Aussiepom
+Auggie
+Aussiedor
+Ausky
+Australian Retriever
+Bassugg
+Ba-Shar
+Beago
+Beaglemation
+Bogle
+Bo-Jack
+Bostillon
+Bostinese
+Boston Lab
+Boston Huahua
+Boweimar
+Box Heeler
+Brottweiler
+Brug
+Bullador
+Bull Jack
+Bullmasador
+Bully Basset
+Bolonoodle
+Bolo-chi
+Border Aussie
+Border Jack
+Border Beagle
+Border Sheepdog
+Border Schnollie
+Bernefie
+Borkie
+Bospin
+Broodle Griffon
+Brusselranian
+Basset Shepherd
+Baskimo
+Basschshund
+Beagi
+Bichomo
+Bushland Terrier
+Bullwhip
+Bull-Aussie
+Bullboxer Staff
+Boxmatian
+Boxmas
+Boxane
+Bordernese
+Border Springer|sprollie
+Boston Boxer|miniature boxer
+Brittnepoo
+Cavapoochon
+Cavador
+Cav-A-Jack
+Cava-Tzu
+Cavanese
+Cav-A-Mo
+Cheeks
+Chi-Poo|chipoo
+Chipin
+Chion
+Chizer
+Chi Apso
+Chusky
+Chabrador
+Chow Shepherd
+Chipit
+Chin-wa
+Chestie
+Cockalier
+Cocker Pug
+Cockeranian
+Corgidor
+Corgi Inu
+Cosheltie
+Corman Shepherd
+Crustie
+Daniff
+Daug
+Doberdor
+Doodleman Pinscher|doberdoodle
+Docker
+Doxle
+Doxie Pin
+Dusky
+Doxie-Chon
+Doxiemo
+Eskipoo
+Eskifon
+Foodle
+Foxy Russell
+Fo-Tzu
+Fourche Terrier
+Faux Frenchbo Bulldog
+Frug|frenchie pug
+Froodle
+Giant Schnoodle
+Golden Shepherd
+Golden Cocker Retriever
+Golden Mountain Dog
+Golden Saint
+Golden Chi
+Golden Dox
+Golden Pyrenees
+Golden Newfie
+Golden Irish
+Golden Boxer
+Golden Sheltie
+Goldmaraner
+Great Danoodle
+Great Bernard
+Great Weimar
+Great Wolfhound
+Griffonshire
+Horgi
+Huskimo
+Husky Jack
+Hug
+Jack-A-Bee
+Jack Chi
+Jack-A-Ranian
+Jackshund
+Jack Tzu
+Jug
+Jatese
+Jack-Rat Terrier
+Kimola
+King Schnauzer
+Labbe
+Mastador
+Mastidoodle
+Meagle
+Muggin
+Min Pin Frise
+Miniature Schnaupin
+Papipoo
+Papichon
+Papitese
+Paperanian
+Peagle
+Pineranian
+Pit Heeler
+Pithuahua
+Plica
+Pointer Bay
+Poogle
+Poo-Shi
+Pootalian
+Poovanese
+Pugalier
+Pugapoo
+Pug-Zu
+Pugshire
+Pushon
+Puginese
+Pug-A-Mo
+Rattle
+Rat-Cha
+Raggle
+Rashon
+Ratese
+Schnug
+Schnocker
+Schnese
+Schnau-Tzu
+Schneagle
+Schweenie
+Scotchi
+Scottese
+Scorkie
+Sharmatian
+Shar-Poo
+Shar Tzu
+Shelchon
+Sheltidoodle
+Sheltie Tzu
+Sheltie Pin
+Shel-Aussie
+Shepherd Pit
+Shichi
+Shiffon
+Shih-Mo
+Shinese
+Shorgi
+Silkese
+Silkshund
+Silky Cocker
+Silkchon
+Ski-Collie
+Sniffon
+Soft Coated Wheatzer
+Spanador
+Spangold Retriever
+Springer Pit
+Schipese
+Schip-A-Pom
+Schipper-Poo
+Siberian Boston
+Siberian Pinscher
+Siberian Cocker
+Siberian Shepherd
+Saint Bernese
+Saint Pyrenees
+Saint Shepherd
+Saint Berxer
+Scolden Terrier
+Scobo Terrier
+Scotinese
+Sco-Shi
+Shockerd
+Silky Jack
+Silky Tzu
+Skypoo
+Smooth Poxer
+Snorgi|schnorgi
+Spreagle
+Swissneese
+Taco Terrier
+Torkie
+Toxirn
+Ttoodle
+Tibalier
+Tibepillon Terrier
+Vizmaraner
+Weimardoodle
+Weimador
+Weshi
+Wee-Chon
+Woodle
+Wauzer
+Westillon
+Wire-Poo
+Yorkillon
+Yorkie-Apso
+Yoranian
+Yorktese
+Yorkinese
+Yorkie Pin
+Yorkie Russell
+Labradane
+Labrabull
+Labernese
+Labrottie
+Labloodhound
+Labradinger
+Lab Pointer|pointerdor
+Labrakita
+Labmaraner
+Lab'Aire|labaire
+Lhasapoo
+Lhatese
+Lha-Cocker
+La-Chon
+Lhasanese
+Malchi
+Maltichon
+Maltipom
+Malteagle
+Mauzer
+Peke-A-Tese
+Pekehund
+Peke-A-Pin
+Pekalier
+Pomeagle
+Pom-A-Pug
+Pom-Shi
+Pomston
+Pom-A-Nauze
+Pyrador
+Pyredoodle
+Rottle
+Rotterman
+Rottie Shepherd
+Rottaf
+Havapoo|havadoodle
+Havachon
+Havamalt
+Havashu
+Hava-Apso
+Havashire
+Hava-Jack
+Dalmador
+Dalmadoodle
+Dameranian
+English Boodle
+English Speagle
+French Boodle
+French Bullhuahua
+Frengle
+Irish Troodle
+Irish Wolfoodle
+Irish Dane
+Italian Greyhuahua
+Italian Grey Min Pin
+Italian Doxie
+Italian Greagle
+American Eagle Dog
+American Rat Pinscher
+American Bull Dane
+American Bullador
+American Pit Corso
+Alaskan Goldenmute
+Alaskan Shepherd
+Rhodesian Labrador
+Rhodesian Boxer
+Rhodesian Bernard
+Rabbit Dachshund|kaninchen dachshund
+Laverack Setter
+Jones Terrier
+Barger Stock Feist
+Thornburg Feist
+Kemmer Feist
+Buckley Mountain Feist
+Mammut Bulldog
+Renascence Bulldogge
+Panda Shepherd
+Sinka
+Miniature Labradoodle|mini labradoodle
+Smooth Coat Chihuahua
+Long-haired German Shepherd
+Kangaroo Dog
+Camp Dog
+Redtick Coonhound
+Bhagyari Kutta
+Bjobchi|bjob khyi|bhutanese nomad dog
+Suliot Dog
+Sauerland Hound|sauerlander bracke
+Shenkottah Dog|shenkottai dog
+serbian hound|balkan hound
+afghan hound|baluchi hound|barukhzy hound
+airedale|bingley terrier
+beauceron|bas rouge|berger de beauce
+briard|berger de brie
+brussels griffon|brabancon|petit brabancon
+cesky terrier|bohemian terrier
+norwegian buhund|buhund
+ibizan hound|balearic hound|balearic dog
+patterdale terrier|black fell terrier
+yorkshire terrier|broken haired scotch terrier
+schipperke|belgian barge dog|barge dog
+austrian black and tan hound|brandlbracke
+aidi|berber dog
+canaan dog|bedouin sheepdog
+africanis|bantu dog
+gordon setter|black and tan setter
+great dane|boarhound|german boarhound
+borzoi|barzoi|borzaya
+finnish lapphund|suomenlapinkoira
+finnish spitz|suomenpystykorva
+finnish hound|suomenajokoira
+dutch smoushond|smoushond|smous
+pekingese|sleeve pekingese|sleeve dog
+colombian fino hound|sabueso fino colombiano
+xigou|shaanxi xigou
+chow chow|songshi quan
+estrela mountain dog|serra da estrela
+portuguese sheepdog|serra de aires
+black mouth cur|southern cur
+west country harrier|somerset harrier
+central asian shepherd dog|sredneasiatskaya ovcharka
+collie|scotch sheepdog
+Beagleman
+Bea Griffon
+Be-Apso
+Bichon-A-Ranian
+Boxapoint
+Boxspring
+Boxollie
+Box-a-Pug
+Boxita
+Bull Mastweiler
+Bodacion
+Bosapso
+Boston Spaniel
+Bossie
+Boxerman
+Boxsky
+Belusky
+Basston
+Beaglebull
+Beaglolo
+Border Heeler
+Border Newfie
+Bully-Tzu
+Bolosilk
+Bolo-Tzu
+Boxel
+Beacol
+Basset Heeler
+Boston Chin
+Box-a-Shar
+Boxer Chow
+Border Collie Britt
+Border Collie Cocker
+BullBoxer Pit
+Schnekingese
+Schapso
+Sharp Eagle
+Sheltie Inu
+Shethund
+Shibadox
+Shiba-Chi
+Silky Pin
+Silkzer
+Skip-Shzu
+Staffie Bullweiler
+Staffy Bull Bullmastiff
+Swissy Saint
+Swiss Newfie
+Schnottie
+Shepnees
+Sharberian Husky
+Saint Bernewfie
+Sheltie Pug
+Silky-Lhasa
+Siberian Indian Dog
+Scotti Apso
+Standard Schnoodle
+Spanierd
 
 [drop]
 # Not breeds: catch-all words and stray lines from the data.

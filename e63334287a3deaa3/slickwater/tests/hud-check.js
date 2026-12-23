@@ -114,8 +114,9 @@ async function fullHud(p, name, minFont) {
     const h1 = await hash(); ok(h1.w > 0 && h1.colours > 4, 'minimap non-blank (' + h1.colours + ' colours, ' + h1.w + ' px)');
     await p.evaluate(() => { SW.player.pos.x += 60; SW.player.pos.z += 25; __sw.step(8); });
     const h2 = await hash(); ok(h2.h !== h1.h, 'minimap changes when the player moves');
-    // heat levels 0..5
-    for (let l = 0; l <= 5; l++) {
+    // heat level 0 and every level that is built: one flag each, and no empty flags for levels that do not exist
+    const built = await p.evaluate(() => SW.TUNING.heat.built); ok(await p.evaluate((n) => document.querySelectorAll('.sw-heat .chev').length === n, built), built + ' heat flags for ' + built + ' levels');
+    for (let l = 0; l <= built; l++) {
       const r = await p.evaluate((l) => { SW.heat = { level: l, state: 'pursuit', zone: { x: 0, z: 0, r: 0 }, timer: 0, bust: 0, units: [] }; __sw.step(1);
         const h = document.querySelector('.sw-heat'); return { shown: !h.hidden, on: h.querySelectorAll('.chev.on').length }; }, l);
       ok(l === 0 ? !r.shown : (r.shown && r.on === l), 'heat level ' + l + ': ' + (r.shown ? r.on + ' chevrons filled' : 'hidden'));
@@ -210,17 +211,32 @@ async function fullHud(p, name, minFont) {
     ok(await p.evaluate(() => SW.input.axis('moveZ') === 1), 'GAS -> moveZ 1');
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     ok(await p.evaluate(() => SW.input.axis('moveZ') === 0), 'GAS release -> 0');
+    const hb = await p.evaluate(() => { const r = document.querySelector('.b-horn').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: hb.x, y: hb.y, id: 3 }] }); const hon = await p.evaluate(() => !!SW.input.held('horn'));
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    ok(hon && !(await p.evaluate(() => !!SW.input.held('horn'))) && hb.w >= 44 && hb.h >= 44, 'HORN button sounds while held (' + Math.round(hb.w) + ' x ' + Math.round(hb.h) + ')');
     await p.evaluate(() => { SW.hud.prompt('Press Exit to get out'); __sw.step(1); });
     await shot(p, 'phone-hud-car');
+    for (const [w, h] of [[667, 375], [640, 360]]) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => __sw.step(1)); await layoutCheck(p, 'phone car buttons ' + w + 'x' + h, 14); await shot(p, 'phone-car-' + w); }
+    await p.setViewportSize({ width: 844, height: 390 }); await p.evaluate(() => __sw.step(1));
     await p.click('.b-pause'); ok(await p.evaluate(() => SW.state === 'pause'), 'PAUSE button pauses'); await shot(p, 'pause-phone');
     await p.click('.scr-pause [data-act=resume]');
     await p.click('.b-map'); await p.evaluate(() => __sw.step(1)); ok(await vis(p, '.sw-bigmap'), 'MAP button opens the map'); await shot(p, 'bigmap-phone');
     await p.click('.sw-bigmap'); ok(!(await vis(p, '.sw-bigmap')), 'tap closes the map');
+    // the same with a finger: the lift that ends the opening tap must not close it
+    const mb = await p.evaluate(() => { const r = document.querySelector('.b-map').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    for (const hold of [0, 150, 600]) {
+      const tap = async (x, y, ms) => { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] }); await p.waitForTimeout(ms); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(700); };
+      await tap(mb.x, mb.y, hold); const open = await vis(p, '.sw-bigmap'); await tap(422, 200, 40); ok(open && !(await vis(p, '.sw-bigmap')), 'a finger on MAP for ' + hold + ' ms opens it, the next tap closes it');
+    }
+    // a job started while the last one's card is up
+    const left = await p.evaluate(() => { SW.emit('mission:fail', { id: 'x', title: 'Last one' }, 'Gone'); __sw.step(1); SW.hud.toast('old news', 9); const was = SW.hud.screen(); SW.emit('mission:start', { id: 'y', title: 'Next one' }); __sw.step(1); return [was, SW.hud.screen(), document.querySelectorAll('.sw-toast').length, document.querySelector('.sw-banner').textContent]; });
+    ok(left[0] === 'result' && left[1] === null && left[2] === 0 && /Next one/i.test(left[3]), 'a new job clears the last one\'s card and notes ' + JSON.stringify(left));
     await p.evaluate(() => { SW.game.end('caught'); __sw.step(1); }); await shot(p, 'caught-phone');
     ok(!errs.length, 'no console errors (phone) ' + errs.join(' | '));
     // portrait: rotate card
     await p.setViewportSize({ width: 390, height: 844 }); await p.evaluate(() => __sw.step(1));
-    ok(await vis(p, '.sw-rotate'), 'portrait phone shows the rotate card'); await shot(p, 'phone-portrait');
+    ok(await vis(p, '.sw-rotate'), 'portrait phone shows the rotate card'); ok(await p.evaluate(() => { const a = document.querySelector('.sw-rotate a[href="/e63334287a3deaa3/"]'), r = a && a.getBoundingClientRect(); return !!a && a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), 'with a way back to the Back Room'); await shot(p, 'phone-portrait');
     await ctx.close();
   }
   // ---------------------------------------------------------------- narrow portrait window without touch

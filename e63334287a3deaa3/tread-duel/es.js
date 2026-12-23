@@ -1,11 +1,11 @@
-// Tread Duel in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
+// Tank Duel in Spanish (see the comment at the top of ../lang.js). English → Spanish, in our own words.
 // The help text is split around its bold words, so each piece is translated to read right when the pieces are put
 // back together.
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
     // page and top bar
-    'Tread Duel: two tanks in a walled arena, seen from above': 'Tread Duel: dos tanques en una arena con muros, vista desde arriba',
+    'Tank Duel: two tanks in a walled arena, seen from above': 'Tank Duel: dos tanques en una arena con muros, vista desde arriba',
     'Back to the Back Room': 'Volver al Back Room', 'Back': 'Volver', 'Pause': 'Pausa', 'Pause (Esc)': 'Pausa (Esc)', 'Sound (M)': 'Sonido (M)', 'Sound on or off': 'Sonido sí o no',
     'FIRE': 'FUEGO', 'USE': 'USAR',
     // menu

@@ -1,10 +1,10 @@
-/* Ironwing art: every aircraft, ship, building and munition is made here in code (the series' "stand-in behind an
+/* WWII: Ironwing art: every aircraft, ship, building and munition is made here in code (the series' "stand-in behind an
    interface": a later Blender pipeline in tools/vehicles/ can return GLBs with the same named parts and nothing else
    changes). Gameplay never reads these meshes: hit spheres, decks and colliders live in units.js.
    Named parts (the series contract): aircraft `_body`, `_prop` (spin pivot), `_aileronL`/`_aileronR`, `_elevator`,
    `_rudder`, `_flaps`, `_gear`, `_gunL0..`/`_gunR0..`, `_cockpitEye`; ships `_hull`, `_turret0..`, `_aa0..`, `_funnel0..`,
    `_wakeStern`, `_bridgeEye`. Each body is one merged mesh with vertex colours (one draw call), plus glass and props.
-   No national symbols: the blue side wears a plain yellow band, the red side a plain white chevron, as in Midnight Ops. */
+   No national symbols: the blue side wears a plain yellow band, the red side a plain white chevron, as in WWII: Frontline. */
 (function () {
   'use strict';
   const A = IW.art = {}, lin = IW.lin, V3 = THREE.Vector3;
@@ -46,6 +46,34 @@
     return concTex;
   }
   const mats = {};
+  // the ships' and towers' wire work, drawn as a picture of holes: four rows (bottom to top) of railing, lattice, ladder and
+  // net. The models' flat strips repeat it sideways (tools/vehicles/kit.py). Far off, the wires fade instead of flickering
+  let railT = null;
+  function railTex() {
+    if (railT) return railT;
+    const c = document.createElement('canvas'), S = 256, R = S / 4; c.width = S; c.height = S; const g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, S, S); g.strokeStyle = g.fillStyle = '#fff';
+    const row = (i, draw) => { g.save(); g.beginPath(); g.rect(0, S - (i + 1) * R + 1, S, R - 2); g.clip(); g.translate(0, S - (i + 1) * R); draw(); g.restore(); };
+    row(0, () => { for (const y of [4, 24, 44]) g.fillRect(0, y, S, y === 4 ? 5 : 3.4); for (const x of [0, 128]) g.fillRect(x, 3, 6, R); });
+    row(1, () => { g.lineWidth = 5; for (let x = 0; x < S; x += 64) { g.beginPath(); g.moveTo(x, 2); g.lineTo(x + 64, R - 2); g.moveTo(x + 64, 2); g.lineTo(x, R - 2); g.stroke(); g.fillRect(x, 0, 4, R); } g.fillRect(0, 2, S, 5); g.fillRect(0, R - 7, S, 5); });
+    row(2, () => { g.fillRect(0, 3, S, 8); g.fillRect(0, R - 11, S, 8); for (let x = 16; x < S; x += 64) g.fillRect(x, 0, 9, R); });
+    row(3, () => { for (let x = 0; x < S; x += 16) g.fillRect(x, 0, 3, R); for (let y = 2; y < R; y += 15) g.fillRect(0, y, S, 3); });
+    const t = new THREE.CanvasTexture(c); t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.anisotropy = 4; return (railT = t);
+  }
+  // leaves for the trees' and palms' cards: two sprays of broad leaves, then one side of a palm frond with its spine along the
+  // bottom (the cards' places in it are set in tools/vehicles/ground.py). One picture has the shades, the other the holes
+  let leafT = null;
+  function leafTex() {
+    if (leafT) return leafT;
+    const cv = () => { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; return c; }, C = cv(), H = cv(), g = C.getContext('2d'), h = H.getContext('2d'), rnd = IW.rng(77);
+    g.fillStyle = '#b9b9b9'; g.fillRect(0, 0, 1024, 256); h.fillStyle = '#000'; h.fillRect(0, 0, 1024, 256); h.fillStyle = '#fff';
+    const leaf = (x, y, a, l, w, k) => { for (const q of [g, h]) { q.save(); q.translate(x, y); q.rotate(a); q.beginPath(); q.moveTo(0, 0); q.quadraticCurveTo(l * 0.45, -w, l, 0); q.quadraticCurveTo(l * 0.45, w, 0, 0); if (q === g) q.fillStyle = `rgb(${k},${k},${k * 0.94 | 0})`; q.fill(); if (q === g) { q.strokeStyle = `rgba(255,255,235,.35)`; q.lineWidth = 1.2; q.beginPath(); q.moveTo(0, 0); q.lineTo(l, 0); q.stroke(); } q.restore(); } };
+    for (let c = 0; c < 2; c++) for (let i = 0; i < 120; i++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * 88, o = a + (rnd() - 0.5) * 1.6; leaf(128 + c * 256 + Math.cos(a) * d, 128 + Math.sin(a) * d, o, 26 + rnd() * 14, 9 + rnd() * 4, 150 + i * 0.6 + rnd() * 34 | 0); }
+    for (let i = 0; i < 74; i++) { const u = i / 74, l = 236 * Math.pow(Math.sin(Math.PI * (0.16 + 0.76 * u)), 0.7); leaf(516 + u * 490, 252, -Math.PI / 2 + 0.28 + u * 0.55 + (rnd() - 0.5) * 0.14, l, 8.5, 170 + rnd() * 80 | 0); }
+    for (const q of [g, h]) { q.fillStyle = q === g ? '#d8d2a8' : '#fff'; q.fillRect(512, 247, 505, 9); }
+    const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.anisotropy = 4; if (srgb) t.encoding = THREE.sRGBEncoding; return t; };
+    return (leafT = { map: tex(C, true), alphaMap: tex(H) });
+  }
   function mat(name) {
     if (mats[name]) return mats[name];
     let m;
@@ -53,6 +81,9 @@
       case 'body': m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.3, map: panels(), bumpMap: panels(), bumpScale: 0.012, envMapIntensity: 0.8 }); break;
       case 'ship': m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68, metalness: 0.25, map: panels(), bumpMap: panels(), bumpScale: 0.02, envMapIntensity: 0.6 }); break;
       case 'glass': m = new THREE.MeshStandardMaterial({ color: lin('#1c2a36'), roughness: 0.06, metalness: 0.9, envMapIntensity: 1.4, transparent: true, opacity: 0.82 }); break;
+      case 'canopy': m = new THREE.MeshStandardMaterial({ color: lin('#5d7480'), roughness: 0.04, metalness: 0.55, envMapIntensity: 1.25, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false }); break;      // a cockpit's panes: you see the crew through them
+      case 'rail': m = new THREE.MeshStandardMaterial({ color: lin('#8f979e'), roughness: 0.6, metalness: 0.2, alphaMap: railTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }); m.name = 'rail'; break;
+      case 'net': m = mat('rail').clone(); m.color.copy(lin('#6f6f50')); m.roughness = 0.95; m.metalness = 0; m.name = 'net'; break;      // a camouflage net
       case 'dark': m = new THREE.MeshStandardMaterial({ color: lin('#26282a'), roughness: 0.5, metalness: 0.6 }); break;
       case 'prop': m = new THREE.MeshStandardMaterial({ color: lin('#1d1d1d'), roughness: 0.55, metalness: 0.4 }); break;
       case 'disc': m = new THREE.MeshBasicMaterial({ color: lin('#2a2a2a'), transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }); break;
@@ -166,6 +197,10 @@
       tail: { s0: 0.2, s1: 2.1, c0: 1.3, c1: 0.65, le0: -4.1, le1: -4.5, t: 0.1, y: 0.1 }, fin: { s0: 0.45, s1: 2.2, c0: 1.6, c1: 0.75, le0: -3.9, le1: -5.0, t: 0.1 },
       canopy: [0, 0.85, -0.4, 0.44, 0.44, 2.2], props: [[0, 0, 4.45, 1.65, 3]], guns: [[0, 0.95, -2.3]], gear: [[1.9, 1.3], [-1.9, 1.3]], spats: true, chevron: -3.0, gunners: [[0, 0.95, -2.3]] }
   };
+  // the later missions' types (their real models are in assets/campaign.glb): as stand-ins they borrow the nearest
+  // of the five above; the gunners' places are read from here whichever model is drawn
+  TYPES.jet = Object.assign({}, TYPES.fighter, { props: [] }); TYPES.ejet = Object.assign({}, TYPES.raider, { props: [] });
+  TYPES.heron = Object.assign({}, TYPES.bomber, { gunners: [[0, 1.3, -2.2], [0, 0.4, -8.2]] });
   A.TYPES = TYPES;
   const planeCache = {};
   function planeBody(kind, scheme) {
@@ -359,14 +394,19 @@
     return deckM;
   }
   A.deckMarks = function (ship) {
-    const c = document.createElement('canvas'); c.width = 256; c.height = 1024; const g = c.getContext('2d');
+    const c = document.createElement('canvas'), K = 2; c.width = 256 * K; c.height = 1024 * K; const g = c.getContext('2d'), rnd = IW.rng(31); g.scale(K, K);   // 1 unit = 13 cm across, 23 cm along
     g.clearRect(0, 0, 256, 1024);   // top of the image = stern
-    g.strokeStyle = 'rgba(240,240,230,.9)'; g.lineWidth = 5; g.strokeRect(30, 70, 196, 300);                     // landing zone (stern end at the bottom of the image: flipped below)
-    g.fillStyle = 'rgba(30,30,30,.9)'; for (let i = 0; i < 4; i++) g.fillRect(20, 120 + i * 50, 216, 4);       // arresting wires
-    g.fillStyle = 'rgba(232,190,60,.85)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(128 - 40, 820 + i * 22); g.lineTo(128, 840 + i * 22); g.lineTo(128 + 40, 820 + i * 22); g.lineTo(128 + 40, 828 + i * 22); g.lineTo(128, 848 + i * 22); g.lineTo(128 - 40, 828 + i * 22); g.fill(); }   // chevrons pointing to the bow
+    // rubber from a year of landings, then the painted box, the lifts' edges and the wires over it
+    for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(14,13,12,${0.05 + rnd() * 0.16})`; g.fillRect(128 + (rnd() < 0.5 ? -1 : 1) * (10 + rnd() * 5) + (rnd() - 0.5) * 34, 95 + rnd() * 150, 2.2 + rnd() * 1.6, 16 + rnd() * 90); }
+    g.strokeStyle = 'rgba(236,236,226,.82)'; g.lineWidth = 4; g.strokeRect(30, 70, 196, 300);                     // landing zone (stern end at the bottom of the image: flipped below)
+    for (const y of [430, 700]) { g.strokeStyle = 'rgba(18,18,18,.85)'; g.lineWidth = 1.6; g.strokeRect(76, y, 104, 64); g.strokeStyle = 'rgba(226,190,70,.55)'; g.lineWidth = 1.2; g.setLineDash([7, 5]); g.strokeRect(72, y - 3, 112, 70); g.setLineDash([]); }   // two aircraft lifts
+    for (let i = 0; i < 4; i++) { const y = 120 + i * 50; g.fillStyle = 'rgba(12,12,12,.5)'; g.fillRect(20, y - 1.5, 216, 5); g.fillStyle = 'rgba(150,152,150,.95)'; g.fillRect(20, y, 216, 0.7); for (const x of [20, 228]) { g.fillStyle = 'rgba(40,42,44,1)'; g.fillRect(x, y - 3, 8, 7); } }       // arresting wires
+    g.fillStyle = 'rgba(232,190,60,.85)'; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(128 - 40, 820 + i * 22); g.lineTo(128, 840 + i * 22); g.lineTo(128 + 40, 820 + i * 22); g.lineTo(128 + 40, 828 + i * 22); g.lineTo(128, 848 + i * 22); g.lineTo(128 - 40, 828 + i * 22); g.fill(); }   // bow chevrons
+    g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(0,0,0,${rnd() * 0.5})`; g.fillRect(rnd() * 256, rnd() * 1024, 0.6 + rnd() * 1.2, 3 + rnd() * 16); } g.globalCompositeOperation = 'source-over';   // paint worn off along the planks
     const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding;
     const m = new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false }); m.userData.linear = true;
     const p = new THREE.Mesh(new THREE.PlaneGeometry(34, 232), m); p.rotation.x = -Math.PI / 2; p.position.y = ship.deckY + 0.02; p.receiveShadow = true;
+    p.userData.dispose = () => { t.dispose(); m.dispose(); p.geometry.dispose(); };
     return p;
   };
 
@@ -448,9 +488,9 @@
   const SA = {}; ['plane', 'ship', 'structure', 'bombMesh', 'rocketMesh', 'torpedoMesh'].forEach(k => { SA[k] = A[k]; });
   A.standin = SA; A.T = {}; A.ready = false;
   const PROP_R = { fighter: 1.6, raider: 1.5, bomber: 1.85, torpedo: 1.75, dive: 1.65 };
-  const SHIP = { carrier: { deckY: 17.1, len: 232, beam: 34, island: { x: -15.5, z: 16, hx: 3.4, hz: 17, top: 41 } }, destroyer: { deckY: 7, len: 112, beam: 11.5 }, cruiser: { deckY: 9, len: 172, beam: 18 } };
+  const SHIP = { carrier: { deckY: 17.1, len: 232, beam: 34, island: { x: -15.5, z: 16, hx: 3.4, hz: 17, top: 41 } }, destroyer: { deckY: 7, len: 112, beam: 11.5 }, cruiser: { deckY: 9, len: 172, beam: 18 }, tanker: { deckY: 8.5, len: 150, beam: 20 } };
   const ratio = (a, b) => { const x = lin(a), y = lin(b); return new THREE.Color(x.r / y.r, x.g / y.g, x.b / y.b); };   // our side's and their side's grey, over the neutral grey the ships are painted in
-  const TINT = { blue: ratio('#8693a0', '#9aa2a9'), red: ratio('#6d7566', '#9aa2a9') };
+  const TINT = { blue: ratio('#909ba7', '#9aa2a9'), red: ratio('#92927e', '#9aa2a9') };
   const GROUND_TINT = { blue: new THREE.Color(0.95, 1.0, 1.05), red: new THREE.Color(1.03, 1.0, 0.92) };
   let lightTex = null;
   function light() {   // a near-white grime texture: detail for concrete, canvas, bark and wood without darkening their paint
@@ -468,47 +508,99 @@
       case 'paint': m = new THREE.MeshStandardMaterial(Object.assign({ map: rep(panels(), group === 'ship' ? 0.22 : group === 'air' ? 0.4 : 0.3), roughness: group === 'air' ? 0.5 : 0.66, metalness: group === 'air' ? 0.28 : 0.2, envMapIntensity: 0.75 }, V)); break;
       case 'dark': m = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.45, metalness: 0.55, envMapIntensity: 0.7 }, V)); break;
       case 'glass': return (GM[key] = mat('glass'));
+      case 'canopy': return (GM[key] = mat('canopy'));
+      case 'rail': case 'net': return (GM[key] = mat(name));
       case 'deck': return (GM[key] = deckMat());
       case 'corrugated': m = new THREE.MeshStandardMaterial(Object.assign({ map: corrugated(), roughness: 0.6, metalness: 0.4 }, V)); break;
-      case 'leaf': m = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.85, side: THREE.DoubleSide }, V)); break;
+      case 'leaf': m = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.8, side: THREE.DoubleSide, alphaTest: 0.38 }, leafTex(), V)); m.color.setRGB(1.25, 1.3, 1.1); break;      // (the picture of leaves is mid grey on average)
       default: m = new THREE.MeshStandardMaterial(Object.assign({ map: rep(light(), 0.5), roughness: name === 'wood' ? 0.8 : 0.93 }, V));
     }
     m.name = name; m.userData.linear = true; return (GM[key] = m);
   }
   function tinted(m, team, table) {
-    if (!team || !m.color || m.name === 'glass' || m.name === 'deck' || m.name === 'tex_deck') return m;
+    if (!team || !m.color || m.name === 'glass' || m.name === 'canopy' || m.name === 'deck' || m.name === 'tex_deck') return m;
     const key = m.uuid + team; if (GM[key]) return GM[key];
-    const c = m.clone(); c.color.copy(table[team] || table.blue); c.userData.linear = true; return (GM[key] = c);
+    const c = m.clone(); if (m.name === 'rail' || m.name === 'net') c.color.multiply(table[team] || table.blue); else c.color.copy(table[team] || table.blue); c.userData.linear = true; return (GM[key] = c);
   }
   // the hero models' baked sets (tools/vehicles/texbake.py): albedo (sRGB), normal and ORM maps come with the file;
   // only the environment strength is set here, once per set, so every clone shares one material
   const TEXM = {};
+  // Low draws the large colour maps at half size: a quarter of the graphics memory
+  const HALVED = new Map();
+  function halved(t) {
+    if (!t || !t.image || t.image.width <= 1024) return t; if (HALVED.has(t)) return HALVED.get(t);
+    const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(t.image, 0, 0, 1024, 1024);
+    const n = new THREE.CanvasTexture(c); n.colorSpace = t.colorSpace; n.flipY = t.flipY; n.wrapS = t.wrapS; n.wrapT = t.wrapT; n.channel = t.channel; HALVED.set(t, n); return n;
+  }
   function texMat(m, group) {
     const key = m.name; if (TEXM[key]) return TEXM[key];
     m.envMapIntensity = key === 'tex_deck' ? 0.35 : group === 'air' ? 0.8 : 0.6; m.vertexColors = false;
-    if (m.map) m.map.anisotropy = 4;
+    if (m.map) m.map.anisotropy = group === 'air' ? 4 : 8;      // a ship's side and deck are seen at a slant
     // Low keeps only the colour map: the normal and ORM lookups over a screen full of deck doubled the frame time in
     // the software renderer, and Low is for the slowest machines
-    if (IW.world.Q && IW.world.Q.name === 'low') { m.normalMap = m.roughnessMap = m.metalnessMap = m.aoMap = null; m.roughness = key === 'tex_deck' ? 0.85 : 0.55; m.metalness = key === 'tex_deck' ? 0.05 : 0.2; }
+    if (IW.world.Q && IW.world.Q.name === 'low') { m.map = halved(m.map); m.normalMap = m.roughnessMap = m.metalnessMap = m.aoMap = null; m.roughness = key === 'tex_deck' ? 0.85 : 0.55; m.metalness = key === 'tex_deck' ? 0.05 : 0.2; }
     m.userData.linear = true; return (TEXM[key] = m);
+  }
+  /* Low draws lighter copies of the models: other lists of triangles over the same points (assets/lite.gz, 0.2 MB, made by
+     tools/vehicles/lite.mjs; only Low fetches it). Each model has two or three levels, near to far, and changes over where the
+     difference is under a pixel or so. A list that does not fit its model any more is left out, and without the file (or in
+     a browser that cannot unpack it) Low draws the full models. */
+  let liteP = null, LITE = null; A.lite = { pieces: 0, used: 0, stale: [] };
+  const isLow = () => !!(IW.world.Q && IW.world.Q.name === 'low');
+  const loadLite = () => liteP || (liteP = !isLow() || !window.MeshoptDecoder || !window.DecompressionStream ? Promise.resolve() : fetch('assets/lite.gz')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(async z => { await window.MeshoptDecoder.ready; const u = new Uint8Array(z), b = u[0] === 31 && u[1] === 139 ? await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : z;      // (a server may have unpacked it already)
+      const n = new DataView(b).getUint32(0, true); LITE = { b, at: 4 + n, T: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) }; A.lite.pieces = Object.keys(LITE.T).length; })
+    .catch(e => console.warn('WWII: Ironwing: no lighter models for Low; using the full ones', e)));
+  function lighten(o, mat) {
+    let e = null, k = ''; for (let p = o; p && !e; p = p.parent) if (p.name) e = LITE.T[k = p.name + '|' + mat]; if (!e) return;
+    const g = o.geometry, pos = g.attributes.position; if (pos.count !== e.v || !g.index || g.index.count !== e.i) { A.lite.stale.push(k); return; }
+    let last = g; const L = e.lv.map(l => { if (!l) return last;
+      const ix = e.v > 65535 ? new Uint32Array(l[0]) : new Uint16Array(l[0]); if (l[0]) window.MeshoptDecoder.decodeIndexBuffer(new Uint8Array(ix.buffer), l[0], ix.BYTES_PER_ELEMENT, new Uint8Array(LITE.b, LITE.at + l[1], l[2]));
+      const h = new THREE.BufferGeometry(); h.attributes = g.attributes; h.setIndex(new THREE.BufferAttribute(ix, 1)); h.boundingBox = g.boundingBox; h.boundingSphere = g.boundingSphere; return (last = h); });
+    for (const h of L) { h.userData.shared = true; h.userData.lite = L; } o.geometry = L[0]; A.lite.used++;
+  }
+  // a model's pieces that have lighter copies, and the level they are at; far: how many of the distances in `at` (metres) it is past
+  const lites = root => { const l = []; root.traverse(o => { if (o.isMesh && o.geometry.userData.lite) l.push(o); }); return l.length ? { l, k: 0 } : null; };
+  const LITE_AT = { air: [90], ship: [120, 320], ground: [170] };      // (to a ship: metres to her nearest end)
+  function setLite(S, dist, at) {
+    if (!S) return; dist /= Math.max(1, (IW.R.h || 0) / 650); let k = 0; while (k < at.length && dist > at[k]) k++;      // (a taller picture shows more: 650 is a laptop's height on Low)
+    if (k !== S.k) { S.k = k; for (const o of S.l) { const L = o.geometry.userData.lite; o.geometry = L[Math.min(k, L.length - 1)]; } }
   }
   function prep(root, group) {
     root.traverse(o => {
       if (!o.isMesh) return;
-      const name = (o.material && o.material.name || 'paint').replace(/\.\d+$/, '');
-      o.material = /^tex_/.test(name) ? texMat(o.material, group) : gm(name, group); o.geometry.userData.shared = true;
-      o.castShadow = group !== 'ground' || !/_dead$/.test(o.name); o.receiveShadow = group !== 'air';
+      const name = (o.material && o.material.name || 'paint').replace(/\.\d+$/, ''); if (LITE) lighten(o, name);
+      o.userData.crew = /_crew$/.test(name); o.material = /^tex_/.test(name) ? texMat(o.material, group) : gm(name, group); o.geometry.userData.shared = true;
+      o.castShadow = name !== 'rail' && name !== 'net' && (group !== 'ground' || !/_dead$/.test(o.name)); o.receiveShadow = group !== 'air';      // (a railing's shadow would be a solid wall)
     });
   }
+  A.adopt = function (root, group) { prep(root, group); A.T[root.name] = root; };
+  // The menu needs two files, the aircraft and the ships. The ground (buildings, trees, bombs) and the later missions' aircraft
+  // and tanker follow, in that order, once it is up (A.loadRest, awaited by a mission's start and by the Locker).
+  // A.all: everything has been tried.
+  const read = (L, f, group) => new Promise((res, rej) => L.load('assets/' + f + '.glb', async g => {
+    await loadLite();
+    for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('WWII: Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); A.adopt(o, group === 'mixed' ? (SHIP[o.name] ? 'ship' : 'air') : group); }
+    res();
+  }, undefined, rej));
+  // The normal and ORM pictures are files of their own (assets/*-maps.bin, tools/vehicles/split.mjs), fetched when a material
+  // asks for them. Low draws neither (texMat), so there the asking is taken out before the materials are made
+  const plain = parser => { for (const m of parser.json.materials || []) { delete m.normalTexture; delete m.occlusionTexture; if (m.pbrMetallicRoughness) delete m.pbrMetallicRoughness.metallicRoughnessTexture; } return { name: 'IW_plain' }; };
+  const loader = () => { const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder); if (IW.world.Q && IW.world.Q.name === 'low') L.register(plain); return L; };
   A.load = function (onProgress) {
     if (IW.params.has('standin') || !THREE.GLTFLoader) return Promise.resolve(false);
-    const L = new THREE.GLTFLoader(); if (window.MeshoptDecoder) L.setMeshoptDecoder(window.MeshoptDecoder);
-    const files = [['aircraft', 'air'], ['ships', 'ship'], ['ground', 'ground']]; let done = 0;
-    return Promise.all(files.map(([f, group]) => new Promise((res, rej) => L.load('assets/' + f + '.glb', g => {
-      for (const o of g.scene.children.slice()) { if (A.T[o.name]) console.warn('Ironwing: two models are named ' + o.name + '; root names must be unique across the files'); prep(o, group); A.T[o.name] = o; }
-      if (onProgress) onProgress(++done / files.length); res();
-    }, undefined, rej)))).then(() => { A.ready = true; return true; }).catch(e => { console.warn('Ironwing models did not load; using the code-made stand-ins', e); A.T = {}; A.ready = false; return false; });
+    const L = loader(), files = [['aircraft', 'air'], ['ships', 'ship']]; let done = 0;
+    return Promise.all(files.map(([f, group]) => read(L, f, group).then(() => { if (onProgress) onProgress(++done / files.length); })))
+      .then(() => { A.ready = true; return true; }).catch(e => { console.warn('WWII: Ironwing models did not load; using the code-made stand-ins', e); A.T = {}; A.ready = false; return false; });
   };
+  let rest = null; A.all = false;
+  A.loadRest = () => rest || (rest = (async () => {
+    if (A.ready) for (const [f, group] of [['ground', 'ground'], ['campaign', 'mixed']]) await read(loader(), f, group).catch(e => console.warn('WWII: Ironwing: ' + f + ' did not load; using the code-made stand-ins', e));
+    A.all = true;
+  })());
+  // the people aboard: a part of the model of their own, hidden once their ship is sinking or their aircraft is lost
+  A.crew = (root, on) => root.traverse(o => { if (o.userData.crew) o.visible = on; });
   const clone = name => (A.ready && A.T[name] ? A.T[name].clone(true) : null);
 
   A.plane = function (kind, team, hero) {
@@ -524,6 +616,7 @@
     root.children.filter(o => /_gun[LR]\d+$/.test(o.name)).sort((a, b) => +a.name.match(/\d+$/)[0] - +b.name.match(/\d+$/)[0]).forEach(g => parts.guns.push(g));
     parts.cockpitEye = get('_cockpitEye');
     for (const side of ['L', 'R']) { const g = get('_gear' + side); if (g) parts.legs.push({ piv: g, side: Math.sign(g.position.x) || 1 }); }
+    parts.nose = get('_gearN');      // a jet's nose leg: it folds back
     // moving parts that only some types have: the sliding hood (the player's type) and the bomb-bay doors
     parts.canopy = get('_canopy'); parts.bays = [get('_bayL'), get('_bayR')].filter(Boolean);
     const cz0 = parts.canopy ? parts.canopy.position.z : 0, cy0 = parts.canopy ? parts.canopy.position.y : 0;
@@ -539,21 +632,32 @@
     const wo = parts.wingOut = get('_wingOut'); parts.hi = hi;
     const home = o => o && { o, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() };
     parts.home = [home(wo), home(parts.aileronL)].filter(Boolean);
-    let spin = 0, far = false, gearK = -1, hoodK = 0, bayK = 0;
+    // what hangs under the player's wings: hidden until stores() is told what is left
+    const load = { bomb: [], rocket: [] }; for (const k in load) for (let i = 0, o; (o = get('_' + k + i)); i++) { o.visible = false; load[k].push(o); if (hi.includes(o)) hi.splice(hi.indexOf(o), 1); }
+    const near = () => (isLow() ? 260 : 450);      // how near an aircraft must be for its full model
+    const light = hero ? null : lites(root), GONE = 9000;      // (on Low, past 9 km an aircraft is less than a pixel or two: nothing is drawn)
+    let spin = 0, far = false, gone = false, gearK = -1, hoodK = 0, bayK = 0;
     const ease = k => k * k * (3 - 2 * k);
     return {
       root, parts,
       // put back a torn-off wing (the player's aircraft is reused after a crash)
       reset() {
-        if (!parts.broken) return; parts.broken = false; root.scale.x = 1;
+        A.crew(root, true); if (!parts.broken) return; parts.broken = false; root.scale.x = 1;
         for (const h of parts.home) { IW.fx.release(h.o); root.add(h.o); h.o.position.copy(h.p); h.o.quaternion.copy(h.q); h.o.scale.copy(h.s); }
         if (wo && !hi.includes(wo)) hi.push(wo);
       },
+      // bombs and rockets left (of `racks` rockets carried): the first rocket leaves the right wing, the next the left, from the outside in
+      stores(bombs, rockets, racks) {
+        if (parts.broken) bombs = rockets = racks = 0;
+        load.bomb.forEach((o, i) => { o.visible = i < bombs; });
+        const gone = Math.max(0, racks - rockets), right = racks / 2 - Math.ceil(gone / 2), left = racks / 2 - Math.floor(gone / 2);
+        load.rocket.forEach((o, i) => { o.visible = (i >> 1) < (i % 2 ? right : left); });
+      },
       animate(dt, rpm, ctl) {
         // the reduced copy far away (never for your own aircraft)
-        const isFar = !!(!hero && lod && root.position.distanceToSquared(IW.world.camera.position) > 450 * 450);
-        if (isFar !== far) { far = isFar; lod.visible = far; for (const o of hi) o.visible = !far; }
-        if (far) return;
+        const dist = hero ? 0 : root.position.distanceTo(IW.world.camera.position), isFar = !!(!hero && lod && dist > near()), isGone = isFar && isLow() && dist > GONE;
+        if (isFar !== far || isGone !== gone) { far = isFar; gone = isGone; lod.visible = far && !gone; for (const o of hi) o.visible = !far; }
+        if (far) return; setLite(light, dist, LITE_AT.air);
         spin += dt * (4 + rpm * 70); const fast = rpm > 0.35;
         for (const p of parts.prop) { p.rotation.z = -spin; p.userData.blades.visible = !fast; p.userData.disc.visible = fast; }
         if (ctl && parts.aileronL) {
@@ -569,6 +673,7 @@
         gearK = ctl && ctl.ai ? IW.clamp(gearK + Math.sign(want - gearK) * dt / 2.4, 0, 1) : want;
         const e = ease(IW.clamp(gearK, 0, 1));
         for (const L of parts.legs) { L.piv.visible = e > 0.015; L.piv.rotation.z = -(1 - e) * L.side * Math.PI / 2 * 0.97; }
+        if (parts.nose) { parts.nose.visible = e > 0.015; parts.nose.rotation.x = (1 - e) * Math.PI / 2 * 0.97; }
         // the hood slides back on the deck and closes for flight; the bay doors swing open for a bombing run
         if (parts.canopy) { hoodK = IW.clamp(hoodK + Math.sign((ctl && ctl.canopy ? 1 : 0) - hoodK) * dt / 1.4, 0, 1); const h = ease(hoodK); parts.canopy.position.z = cz0 - h * 0.62; parts.canopy.position.y = cy0 + h * 0.03; }
         if (parts.bays.length) { bayK = IW.clamp(bayK + Math.sign((ctl && ctl.bay ? 1 : 0) - bayK) * dt / 1.6, 0, 1); const b = ease(bayK) * 1.45; parts.bays[0].rotation.z = b; if (parts.bays[1]) parts.bays[1].rotation.z = -b; }
@@ -579,7 +684,7 @@
   // mirrored first, so it is the right wing that goes. Returns { side: the roll direction toward the missing wing
   // (+1 rolls right), at: the break in the aircraft's own frame, for the smoke } or null.
   A.breakup = function (model, vel, doIt) {
-    const P = model.parts, wo = P && P.wingOut; if (!doIt || !wo || P.broken || !wo.parent) return null;
+    A.crew(model.root, false); const P = model.parts, wo = P && P.wingOut; if (!doIt || !wo || P.broken || !wo.parent) return null;
     P.broken = true; const mir = Math.random() < 0.5; if (mir) model.root.scale.x = -1;
     if (P.aileronL) wo.attach(P.aileronL);
     const i = P.hi.indexOf(wo); if (i >= 0) P.hi.splice(i, 1);
@@ -592,7 +697,7 @@
     return { side: mir ? 1 : -1, at };
   };
   A.ship = function (kind, team) {
-    const root = clone(kind); if (!root) return SA.ship(kind, team);
+    const root = clone(kind); if (!root) { const st = SA.ship(kind === 'tanker' ? 'cruiser' : kind, team); if (kind === 'tanker') { st.len = SHIP.tanker.len; st.beam = SHIP.tanker.beam; } return st; }
     root.traverse(o => { if (o.isMesh) o.material = tinted(o.material, team === 'blue' ? 'blue' : 'red', TINT); });
     const get = n => root.getObjectByName(kind + n), C = SHIP[kind];
     const out = { root, aa: [], funnels: [], deckY: C.deckY, len: C.len, beam: C.beam, stern: get('_wakeStern') };
@@ -602,12 +707,13 @@
       if (/_funnel\d+$/.test(o.name)) out.funnels.push(o.position.clone());
     }
     const lod = get('_lod1'), hi = root.children.filter(o => o !== lod && (o.isMesh || o.type === 'Group'));
-    if (lod) { lod.visible = false; root.onBeforeRender = null; out.lod = { lod, hi, far: false }; }
+    if (lod) { lod.visible = false; root.onBeforeRender = null; out.lod = { lod, hi, far: false, at: Math.max(1500, C.len * 12) }; }      // at: metres; a small ship goes over to her far copy sooner
+    out.lites = lites(root);
     out.radars = root.children.filter(o => /_radar\d+$/.test(o.name));   // turned by the ship (units.js)
     return out;
   };
   A.shipLod = function (art, dist) {   // called by the ship each frame
-    const L = art.lod; if (!L) return; const far = dist > 2600;
+    const L = art.lod; if (!L) return; const far = dist > L.at * (isLow() ? 0.55 : 1); if (!far) setLite(art.lites, dist - art.len / 2, LITE_AT.ship);
     if (far !== L.far) { L.far = far; L.lod.visible = far; for (const o of L.hi) o.visible = !far; }
   };
   A.structure = function (kind, team) {
@@ -625,23 +731,19 @@
     if (l1) root.remove(l1); if (d1) root.remove(d1);
     const far = { live: new THREE.Mesh(F.live, farMat()), dead: new THREE.Mesh(F.dead, farMat()), on: null };
     far.live.visible = far.dead.visible = false; far.live.receiveShadow = far.dead.receiveShadow = true; root.add(far.live, far.dead);
-    return { root, live, dead, gun, antenna, far, h: H[kind] || 6 };
+    return { root, live, dead, gun, antenna, far, lites: lites(root), h: H[kind] || 6 };
   };
   // called by the structure each step: picks near or far and live or wrecked
   A.structLod = function (art, dist, alive) {
-    const F = art.far; if (!F) return; const far = dist > 700, near = !far;
+    const F = art.far; if (!F) return; const far = dist > 700, near = !far; if (near) setLite(art.lites, dist, LITE_AT.ground);
     art.live.visible = alive && near; art.dead.visible = !alive && near;
     if (art.gun) art.gun.yaw.visible = alive && near; if (art.antenna) art.antenna.visible = alive && near;
     F.live.visible = alive && far; F.dead.visible = !alive && far;
   };
   const FAR = {}; let farM = null;
   const farMat = () => farM || (farM = (() => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 }); m.userData.linear = true; return m; })());
-  const DEN = { Int8Array: 127, Uint8Array: 255, Int16Array: 32767, Uint16Array: 65535 };
-  function rd(a, i, c) {   // one component, undoing meshopt's normalized quantisation (r128's getX doesn't)
-    const v = c === 0 ? a.getX(i) : c === 1 ? a.getY(i) : c === 2 ? a.getZ(i) : a.getW(i);
-    if (!a.normalized) return v; const arr = a.isInterleavedBufferAttribute ? a.data.array : a.array, d = DEN[arr.constructor.name];
-    return d ? Math.max(v / d, -1) : v;
-  }
+  // one component of a vertex. (three r187 unpacks the model files' whole numbers itself; doing it here a second time once shrank every far copy to a millimetre, so nothing on the ground was drawn past 700 m)
+  const rd = (a, i, c) => (c === 0 ? a.getX(i) : c === 1 ? a.getY(i) : a.getZ(i));
   function merged(root, parts) {
     root.updateMatrixWorld(true);
     const inv = new THREE.Matrix4().copy(root.matrixWorld).invert(), M = new THREE.Matrix4(), N = new THREE.Matrix3(), v = new THREE.Vector3();
@@ -666,13 +768,16 @@
   }
   const mun = (name, fb) => function () { const r = clone(name); if (!r) return SA[fb](); r.traverse(o => { if (o.isMesh) o.castShadow = true; }); return r; };
   A.bombMesh = mun('mun_bomb', 'bombMesh'); A.rocketMesh = mun('mun_rocket', 'rocketMesh'); A.torpedoMesh = mun('mun_torpedo', 'torpedoMesh');
-  // vegetation for the islands: [{ geometry, material, kind }] per variant, or null for the stand-ins
+  /* vegetation for the islands: [{ geometry, material, kind, name, matrix }] per variant, or null for the stand-ins.
+     matrix is the mesh's own place inside its model: the files store positions packed into whole numbers, and it is
+     this matrix that unpacks them into metres, so whoever draws the geometry directly has to apply it. */
   A.veg = function () {
     if (!A.ready) return null;
-    const out = [];
+    const out = [], inv = new THREE.Matrix4();
     for (const [name, kind] of [['palm0', 'palm'], ['palm1', 'palm'], ['tree0', 'tree'], ['tree1', 'tree'], ['tree2', 'tree'], ['bush0', 'bush']]) {
       const r = A.T[name]; if (!r) return null;
-      r.traverse(o => { if (o.isMesh) for (const m of (Array.isArray(o.material) ? o.material : [o.material])) out.push({ geometry: o.geometry, material: m, kind, name }); });
+      r.updateMatrixWorld(true); inv.copy(r.matrixWorld).invert();
+      r.traverse(o => { if (o.isMesh) { const matrix = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld); for (const m of (Array.isArray(o.material) ? o.material : [o.material])) out.push({ geometry: o.geometry, material: m, kind, name, matrix }); } });
     }
     return out;
   };

@@ -36,7 +36,9 @@
  * party name in the game's name box and the room in its room box, and presses its own "Play in room" button for
  * them (the game's menu ids are in GAMES). The game's own saved name is put back afterwards (nk in GAMES).
  * To add a game: add a row to GAMES. If its menu uses other ids than name / room / joinRoom, give them in ids,
- * and give the localStorage key it saves its name under in nk.
+ * and give the localStorage key it saves its name under in nk. A game with no rooms is a solo: 1 row (Play together
+ * just opens it for everyone); one whose room code comes from a host's screen is solo: 1, host: 1. Every Back Room
+ * game should have a row, so the leader can pick any of them; a search box over the list finds one by name.
  * Names: one name everywhere. The Online name (localStorage ol:name, social.js) is the player's name, then the signed-in
  * account's first name, then the party name (party:name), then any name a game saved: the same order social.js uses, so
  * both panels and the leaderboard say the same thing. Typing in the name box here saves ol:name and party:name and tells
@@ -115,7 +117,11 @@
       'Join them in {g}': 'Unirte en {g}', 'Type your name first, so your party knows who you are.': 'Primero escribe tu nombre, así tu grupo sabe quién eres.',
       'Type the party code your friend sent you.': 'Escribe el código de grupo que te mandó tu amigo.',
       'Invite link copied. Friends open it, enter the Back Room code, and join the party.': 'Enlace copiado. Tus amigos lo abren, ponen el código de The Back Room y se unen al grupo.',
-      'Invite link: {u}': 'Enlace de invitación: {u}', 'Couldn’t save that ({e}).': 'No se pudo guardar eso ({e}).',
+      'Invite link: {u}': 'Enlace de invitación: {u}',
+      'Search games': 'Buscar juegos', 'solo': 'individual', 'host': 'con anfitrión', 'No game matches “{q}”.': 'Ningún juego coincide con “{q}”.',
+      'Opening {g} for everyone…': 'Abriendo {g} para todos…', '{n} opened {g} for the party.': '{n} abrió {g} para el grupo.', 'Open {g}': 'Abrir {g}',
+      'Everyone opens {g} and plays their own game.': 'Todos abren {g} y cada uno juega su partida.',
+      'Everyone opens {g}. One of you hosts and shares the code in Party chat.': 'Todos abren {g}. Uno de ustedes es el anfitrión y comparte el código en el chat del grupo.', 'Couldn’t save that ({e}).': 'No se pudo guardar eso ({e}).',
       'Your party is public. Anyone in the Back Room can see it and join.': 'Tu grupo es público. Cualquiera en The Back Room puede verlo y unirse.',
       'Your party is private. Only people with your invite link or code can join, or people you let in.': 'Tu grupo es privado. Solo pueden unirse quienes tengan tu enlace o código, o a quienes dejes entrar.'
     });
@@ -142,7 +148,7 @@
       // Room size comes from whoever opens the room first, so everyone picks the size that fits the party.
       var b = doc.querySelector('#sizeSeg [data-s="' + Math.min(3, Math.max(1, Math.ceil(n / 2))) + '"]'); if (b) b.click();
     } },
-    { k: 'cl', n: 'Coil', d: 'coil', max: 8, nk: 'coil:name' },
+    { k: 'cl', n: 'Slither Snake', d: 'coil', max: 8, nk: 'coil:name' },
     { k: 'sd', n: 'Showdown', d: 'showdown', max: 8, nk: 'sd:name' },
     { k: 'br', n: 'Backrooms 1v1–4v4', d: 'backrooms-1v1', max: 8, nk: 'br1v1-name' },
     { k: 'cf', n: 'Chromaflage', d: 'chromaflage', max: 8, nk: 'chroma-name' },
@@ -150,25 +156,62 @@
     { k: 'sr', n: 'Turbo Trail', d: 'turbo-trail', max: 12, nk: 'turbotrail:name' },
     { k: 'er', n: 'Escapade', d: 'escapade', max: 12, nk: 'escapade:name' },
     { k: 'up', n: 'Updraft', d: 'updraft', max: 12, nk: 'updraft:name' },
-    { k: 'ph', n: 'Odd One Out', d: 'odd-one-out', max: 16, nk: 'oddone-name' },
+    { k: 'ph', n: 'Props vs Hunters', d: 'odd-one-out', max: 16, nk: 'oddone-name' },
     { k: 'ko', n: 'Tumble Trials', d: 'tumble-trials', max: 16, nk: 'tumble-name' },
-    { k: 'dz', n: 'Driftfall', d: 'drop-zone', max: 30, nk: 'driftfall:name' },
+    { k: 'dz', n: 'Battle Royale', d: 'drop-zone', max: 30, nk: 'driftfall:name' },
     { k: 'bs', n: 'Blockstorm', d: 'blockstorm', max: 12, nk: 'blockstorm:name' },
-    { k: 'lh', n: 'Lanternhold', d: 'lanternhold', max: 4, nk: 'lanternhold:name' },
-    { k: 'bf', n: 'Bunkfall', d: 'bunkfall', max: 8, nk: 'bunkfall:name', ids: { name: 'iName', room: 'iRoom', join: 'bJoin' } },
-    { k: 'hp', n: 'Blackwade', d: 'hush-pools', max: 4, nk: 'hushpools:name' },
+    { k: 'lh', n: 'Tower Defense', d: 'lanternhold', max: 4, nk: 'lanternhold:name' },
+    { k: 'bf', n: 'Bed Battles', d: 'bunkfall', max: 8, nk: 'bunkfall:name', ids: { name: 'iName', room: 'iRoom', join: 'bJoin' } },
+    { k: 'hp', n: 'Dark Splash', d: 'hush-pools', max: 4, nk: 'hushpools:name' },
     { k: 'vq', n: 'Sky Duel', d: 'sky-duel', max: 8, nk: 'skyduel-name' },
     { k: 'gd', n: 'Lokop', d: 'lunge-line', max: 8, nk: 'lungeline:name' },
     { k: 'dw', n: 'Deepword', d: 'deepword', max: 12, nk: 'deepword-name' },
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', max: 12, nk: 'pufferparty:name' },
-    { k: 'qg', n: 'Putterby', d: 'putterby', max: 8, nk: 'putterby:name' },
-    { k: 'kf', n: 'Kerfuffle', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' },
+    { k: 'qg', n: 'Putt Putt', d: 'putterby', max: 8, nk: 'putterby:name' },
+    { k: 'kf', n: 'Smash Dudes', d: 'kerfuffle', max: 4, nk: 'kerfuffle:name' },
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', max: 2, nk: 'glidepuck:name' },
-    { k: 'td', n: 'Tread Duel', d: 'tread-duel', max: 2, nk: 'tread-duel:name' },
-    { k: 'rg', n: 'Ringout', d: 'ringout', max: 2, nk: 'ringout:name' },
+    { k: 'td', n: 'Tank Duel', d: 'tread-duel', max: 2, nk: 'tread-duel:name' },
+    { k: 'rg', n: 'Sumo Duel', d: 'ringout', max: 2, nk: 'ringout:name' },
     { k: 'vb', n: 'Sandspike', d: 'sandspike', max: 2, nk: 'sandspike:name' },
-    { k: 'rs', n: 'Rimshot', d: 'rimshot', max: 2, nk: 'rimshot:name' }
+    { k: 'rs', n: 'Rimshot', d: 'rimshot', max: 2, nk: 'rimshot:name' },
+    { k: 'sk', n: 'Scribble Live', d: 'sketchy', max: 12, nk: 'sketchy:name' },
+    { k: 'gt', n: 'Golf Tour', d: 'fairwild', max: 8, nk: 'fairwild:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
+    // Games whose rooms get their code from the host's screen: everyone opens the game, one of you hosts and shares
+    // the code (Party chat). host: 1, so the panel says so.
+    { k: 'qz', n: 'Quizstream', d: 'quizstream', solo: 1, host: 1 },
+    { k: 'tv', n: 'Trivium', d: 'trivium', solo: 1, host: 1 },
+    // Games with no online rooms: Play together opens the game for everyone, each playing their own (solo: 1). Their
+    // keys only name them here (never a room prefix), so they stay clear of the two-letter prefixes above.
+    { k: 's-rampline', n: 'Rampline', d: 'rampline', solo: 1 },
+    { k: 's-flipline', n: 'Flip Rider', d: 'flipline', solo: 1 },
+    { k: 's-asteroid', n: 'Asteroid Run', d: 'asteroid-run', solo: 1 },
+    { k: 's-rollaway', n: 'Sloped', d: 'rollaway', solo: 1 },
+    { k: 's-stackfall', n: 'Stackfall', d: 'stackfall', solo: 1 },
+    { k: 's-melon', n: 'Melon Merge', d: 'melon-merge', solo: 1 },
+    { k: 's-2048', n: '2048', d: '2048', solo: 1 },
+    { k: 's-gridpop', n: 'Gridpop', d: 'gridpop', solo: 1 },
+    { k: 's-beatvault', n: 'Geometry Run', d: 'beatvault', solo: 1 },
+    { k: 's-halfsky', n: 'Halfsky', d: 'halfsky', solo: 1 },
+    { k: 's-windrow', n: 'Leaf Sweep', d: 'windrow', solo: 1 },
+    { k: 's-ebbwork', n: 'Flood Crew', d: 'ebbwork', solo: 1 },
+    { k: 's-blitzline', n: 'Blitzline', d: 'blitzline', solo: 1 },
+    { k: 's-pitchside', n: 'Pitchside', d: 'pitchside', solo: 1 },
+    { k: 's-fastbreak', n: 'Fastbreak', d: 'fastbreak', solo: 1 },
+    { k: 's-stringwatch', n: 'Stringwatch', d: 'stringwatch', solo: 1 },
+    { k: 's-brescape', n: 'Backrooms Escape', d: 'backrooms-escape', solo: 1 },
+    { k: 's-longhunt', n: 'Long Hunt', d: 'longhunt', solo: 1 },
+    { k: 's-nearword', n: 'Nearword', d: 'nearword', solo: 1 },
+    { k: 's-hotspot', n: 'Hotspot', d: 'hotspot', solo: 1 },
+    { k: 's-sudoku', n: 'Sudoku', d: 'ninefold', solo: 1 },
+    { k: 's-hunch', n: 'Hunch', d: 'hunch', solo: 1 },
+    { k: 's-poopdle', n: 'Poopdle', d: 'poopdle', solo: 1 },
+    { k: 's-forkful', n: 'Forkful', d: 'forkful', solo: 1 },
+    { k: 's-mainstream', n: 'Mainstream', d: 'mainstream', solo: 1 },
+    { k: 's-thereabouts', n: 'Thereabouts', d: 'thereabouts', solo: 1 },
+    { k: 's-yardstick', n: 'Yardstick', d: 'yardstick', solo: 1 }
   ];
+  // a solo game has no room limit beyond the party's own
+  GAMES.forEach(function (g) { if (g.solo) g.max = MAX; });
   var COLORS = ['#1D6A4B', '#C0562F', '#3E5BA9', '#9A3F8F', '#B07A12', '#2A8A8A', '#B42318', '#5B6B2E'];
 
   var me0 = document.currentScript && document.currentScript.src;
@@ -269,6 +312,13 @@
     '.pty-games button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}' +
     '.pty-games button[disabled]{opacity:.45;cursor:default;border-color:var(--line)}' +
     '.pty-games small{font-weight:400;opacity:.8}' +
+    '.pty-games button[hidden]{display:none}' +
+    '.pty-find{display:flex;align-items:center;gap:8px;max-width:420px;margin:0 0 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:0 14px;color:var(--ink-2)}' +
+    '.pty-find:focus-within{border-color:var(--accent)}' +
+    '.pty .pty-find input{border:0;background:none;padding:8px 0;min-height:40px;border-radius:0}' +
+    '.pty .pty-find input::-webkit-search-cancel-button{opacity:.6}' +
+    '.pty-none{margin:6px 0 0;color:var(--ink-2);font-size:14px}' +
+    '.pty-none[hidden]{display:none}' +
     '.pty-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}' +
     '.pty-pick[data-mode="member"] .pty-go{margin-top:8px}' +
     '.pty-wait{margin:0;color:var(--ink-2);font-size:15px}' +
@@ -538,7 +588,7 @@
       if (!handled[key] && (+L.go.t || 0) >= myJ - 2000 && now() - (+L.go.t || 0) < 120000) {
         handled[key] = 1;
         var g = byKey(L.go.g);
-        if (g) { say(L.n + ' started ' + g.n + '. Joining room ' + L.go.r + '…'); launch(g, L.go.r); }
+        if (g) { say(g.solo ? T('{n} opened {g} for the party.', { n: L.n, g: g.n }) : L.n + ' started ' + g.n + '. Joining room ' + L.go.r + '…'); launch(g, L.go.r); }
         else say(L.n + ' started a game this page doesn’t know yet. Reload to update.', true);
       }
     }
@@ -565,7 +615,7 @@
     goId += 1; lastGo = { id: goId, g: g.k, r: r, t: Math.round(now()) };
     handled[uid + ':' + goId + ':' + lastGo.t] = 1;
     refs.me.update({ go: lastGo, ts: Math.round(now()) }).catch(function (e) { say('Couldn’t tell the party (' + (e.code || e.message) + ').', true); });
-    say('Starting ' + g.n + ' in room ' + r + '…');
+    say(g.solo ? T('Opening {g} for everyone…', { g: g.n }) : 'Starting ' + g.n + ' in room ' + r + '…');
     launch(g, r);
   }
   // The leader removes a member: list them in our own node (we can't delete theirs); their browser leaves when it sees it.
@@ -583,11 +633,12 @@
   function hashFor(g, r) { return '#' + (g.pre != null ? g.pre : g.k + '-') + r; }
   var lastRoom = null;
   function launch(g, r) {
-    var path = BASE + g.d + '/' + hashFor(g, r);
-    lastRoom = { k: g.k, r: r };
+    // a solo (or host-run) game just opens, with no room to join
+    var path = BASE + g.d + '/' + (g.solo ? '' : hashFor(g, r));
+    lastRoom = g.solo ? null : { k: g.k, r: r };
     var go = function () {
       var fr = BR ? BR.openGame(path, g.n) : ownOverlay(path, g.n);
-      if (fr) autoJoin(fr, g, r);
+      if (fr && !g.solo) autoJoin(fr, g, r);
     };
     if (isOpen()) {
       // Already in a game: close it the usual way (Back), then open the new one.
@@ -694,6 +745,8 @@
   document.head.appendChild(vcss);
 
   function voteFit() { var n = members.length; return GAMES.filter(function (g) { return g.max >= n; }).map(function (g) { return g.k; }); }
+  // Random and the surprise mix only pick from the games you play together in one room (not the solo ones).
+  function voteMix() { return voteFit().filter(function (k) { return !byKey(k).solo; }); }
   function voteName(k) { return k === 'rnd' ? 'Random' : (byKey(k) || {}).n || k; }
   // Someone's vote fields, checked before use (live() calls this for every node).
   function voteRead(m, v, t) {
@@ -727,7 +780,7 @@
   function voteStart(list) {
     if (!refs || curVote()) return;
     var fit = voteFit(), o = (list || []).filter(function (k) { return fit.indexOf(k) >= 0; }).slice(0, 4);
-    if (o.length < 2) { o = fit.slice(); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = o[i]; o[i] = o[j]; o[j] = x; } o = o.slice(0, 4); }
+    if (o.length < 2) { o = voteMix(); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = o[i]; o[i] = o[j]; o[j] = x; } o = o.slice(0, 4); }
     o.push('rnd');
     var t = Math.round(now());
     vote.mine = { t: t, e: t + VOTE_MS, o: o }; vote.setup = null; vote.seen = uid + ':' + t;
@@ -754,7 +807,7 @@
     });
     if (!best.length) best = ['rnd'];
     var w = best[Math.floor(Math.random() * best.length)], r = w === 'rnd';
-    if (r) w = fit[Math.floor(Math.random() * fit.length)];
+    if (r) { var mix = voteMix(); w = mix[Math.floor(Math.random() * mix.length)]; }
     if (!w) return say('No game fits a party of ' + members.length + '.', true);
     vote.won = { v: V.key, w: w, n: Math.max(0, top), tie: best.length > 1 ? 1 : 0, r: r ? 1 : 0 };
     picked = w;
@@ -814,18 +867,24 @@
       html += '</span>' + (open && V.by === uid ? '<button type="button" class="btn sm" data-a="vote-cancel">Cancel vote</button>' : '') + '</div>';
     } else if (vote.setup) {
       var s = vote.setup, fit = voteFit();
-      html = '<p class="pty-h">Vote on next game</p><p class="pty-wait">Choose 2 to 4 games, or none for a surprise mix. Random is always an option too.</p>' +
+      html = '<p class="pty-h">Vote on next game</p><p class="pty-wait">Choose 2 to 4 games, or none for a surprise mix. Random is always an option too.</p>' + findBox('ptyVFind') +
         '<div class="pty-games" role="group" aria-label="Games to vote on">' + GAMES.filter(function (g) { return fit.indexOf(g.k) >= 0; }).map(function (g) {
           var on = s.indexOf(g.k) >= 0;
-          return '<button type="button" data-vg="' + g.k + '" aria-pressed="' + on + '"' + (!on && s.length >= 4 ? ' disabled' : '') + '>' + esc(g.n) + '</button>';
-        }).join('') + '</div><div class="pty-go"><button type="button" class="btn primary" data-a="vote-go"' + (s.length === 1 ? ' disabled' : '') + '>' +
+          return '<button type="button" data-vg="' + g.k + '" data-s="' + esc(findText(g)) + '" aria-pressed="' + on + '"' + (!on && s.length >= 4 ? ' disabled' : '') + '>' + esc(g.n) + '</button>';
+        }).join('') + '</div><p class="pty-none" hidden></p><div class="pty-go"><button type="button" class="btn primary" data-a="vote-go"' + (s.length === 1 ? ' disabled' : '') + '>' +
         (s.length >= 2 ? 'Start vote (' + s.length + ' games + Random)' : s.length ? 'Choose one more' : 'Start with a surprise mix') + '</button><button type="button" class="btn" data-a="vote-x">Cancel</button></div>';
     } else {
       html = '<div class="pty-go"><button type="button" class="btn sm" data-a="vote-new"' + (n < 2 ? ' disabled' : '') + '>Vote on next game</button><span class="pty-wait">' +
         (n < 2 ? 'Once someone joins, anyone in the party can start a vote on the next game.' : 'Anyone can start one: ' + Math.round(VOTE_MS / 1000) + ' seconds, most votes wins.') + '</span></div>';
     }
     // Only rebuild when something changed (keeps keyboard focus); the countdown is updated on its own.
-    if (vote.sig !== html) { vote.sig = html; box.innerHTML = html; }
+    if (vote.sig !== html) {
+      var vf = box.querySelector('#ptyVFind'), had = vf && document.activeElement === vf, txt = vf ? vf.value : '';
+      vote.sig = html; box.innerHTML = html;
+      vf = box.querySelector('#ptyVFind');
+      if (vf && txt) { vf.value = txt; if (had) vf.focus(); }
+      filterGames(box);
+    }
     var cd = box.querySelector('.pty-vt-s'); if (cd) cd.textContent = left + ' s';
   }
   function voteClick(b) {
@@ -842,6 +901,29 @@
     return true;
   }
   // ================ end of Vote on next game ================
+
+  // ---------------- Finding a game ----------------
+  // A search box over each list of games (Pick a game, and the games to vote on): every typed word has to be in the
+  // game's name, its folder or the word "solo" / "online"; accents and case don't matter. Nothing is saved.
+  function fold(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function findText(g) { return fold(g.n + ' ' + g.d + ' ' + (g.solo ? 'solo' : 'online multiplayer')); }
+  function gameNote(g) { return g.host ? ' <small>· ' + T('host') + '</small>' : g.solo ? ' <small>· ' + T('solo') + '</small>' : g.max < MAX ? ' <small>· up to ' + g.max + '</small>' : ''; }
+  function findBox(id) {
+    return '<div class="pty-find"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      '<input id="' + id + '" type="search" placeholder="' + esc(T('Search games')) + '" aria-label="' + esc(T('Search games')) + '" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>';
+  }
+  function filterGames(box) {
+    var inp = box && box.querySelector('.pty-find input'), list = box && box.querySelector('.pty-games'); if (!inp || !list) return;
+    var words = fold(inp.value).split(' ').filter(Boolean), shown = 0;
+    Array.prototype.forEach.call(list.children, function (b) {
+      var s = b.getAttribute('data-s') || '', ok = words.every(function (w) { return s.indexOf(w) >= 0; });
+      // the picked game always stays in view
+      if (b.getAttribute('aria-pressed') === 'true') ok = true;
+      b.hidden = !ok; if (ok) shown++;
+    });
+    var none = box.querySelector('.pty-none');
+    if (none) { none.hidden = !!shown || !words.length; none.textContent = shown ? '' : T('No game matches “{q}”.', { q: inp.value.trim() }); }
+  }
 
   // ---------------- Drawing ----------------
   var drawn = '';
@@ -919,9 +1001,9 @@
     if (lead) {
       if (box.getAttribute('data-mode') !== 'lead') {
         box.setAttribute('data-mode', 'lead');
-        box.innerHTML = '<p class="pty-h">Pick a game</p><div class="pty-games" role="group" aria-label="Game">' +
-          GAMES.map(function (g) { return '<button type="button" data-g="' + g.k + '" aria-pressed="false">' + esc(g.n) + (g.max < MAX ? ' <small>· up to ' + g.max + '</small>' : '') + '</button>'; }).join('') +
-          '</div><div class="pty-go"><button type="button" class="btn primary" data-a="play">▶ Play together</button><span class="pty-wait"></span></div>';
+        box.innerHTML = '<p class="pty-h">Pick a game</p>' + findBox('ptyFind') + '<div class="pty-games" role="group" aria-label="Game">' +
+          GAMES.map(function (g) { return '<button type="button" data-g="' + g.k + '" data-s="' + esc(findText(g)) + '" aria-pressed="false">' + esc(g.n) + gameNote(g) + '</button>'; }).join('') +
+          '</div><p class="pty-none" hidden></p><div class="pty-go"><button type="button" class="btn primary" data-a="play">▶ Play together</button><span class="pty-wait"></span></div>';
       }
       if (picked && byKey(picked) && byKey(picked).max < n) picked = '';
       box.querySelectorAll('[data-g]').forEach(function (b) {
@@ -930,14 +1012,19 @@
         b.setAttribute('aria-pressed', String(b.getAttribute('data-g') === picked));
       });
       box.querySelector('[data-a="play"]').disabled = !picked;
-      box.querySelector('.pty-wait').textContent = picked ? 'Everyone joins ' + byKey(picked).n + ' in a new room.' : 'Choose one of the games above.';
+      var pg = byKey(picked);
+      box.querySelector('.pty-wait').textContent = !pg ? 'Choose one of the games above.'
+        : pg.host ? T('Everyone opens {g}. One of you hosts and shares the code in Party chat.', { g: pg.n })
+        : pg.solo ? T('Everyone opens {g} and plays their own game.', { g: pg.n })
+        : 'Everyone joins ' + pg.n + ' in a new room.';
+      filterGames(box);
     } else {
       box.setAttribute('data-mode', 'member');
       var g = L && byKey(L.pk), go = L && L.go, gg = go && byKey(go.g);
       var html = '<p class="pty-wait">' + (L ? (g ? T('{n} has picked {g}.', { n: esc(L.n), g: '<b>' + esc(g.n) + '</b>' }) : T('{n} hasn’t picked a game yet.', { n: esc(L.n) })) : '') +
         (L ? T(L.pub ? ' This party is public: anyone in the Back Room can join it.' : ' This party is private: invite only.') : '') + '</p>';
       if (gg && okRoom(go.r) && now() - (+go.t || 0) < 3 * 3600000)
-        html += '<div class="pty-go"><button type="button" class="btn" data-a="rejoin">' + T('Join them in {g}', { g: esc(gg.n) }) + '</button><span class="pty-wait">' + T('Room {r}', { r: esc(go.r) }) + '</span></div>';
+        html += '<div class="pty-go"><button type="button" class="btn" data-a="rejoin">' + T(gg.solo ? 'Open {g}' : 'Join them in {g}', { g: esc(gg.n) }) + '</button><span class="pty-wait">' + (gg.solo ? '' : T('Room {r}', { r: esc(go.r) })) + '</span></div>';
       box.innerHTML = html;
     }
     drawVote();
@@ -984,12 +1071,13 @@
     }
   });
   sec.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' || !e.target.matches('input')) return;
+    if (e.key !== 'Enter' || !e.target.matches('input') || e.target.closest('.pty-find')) return;
     var b = $main.querySelector(e.target.id === 'ptyCode' ? '[data-a="join"]' : '[data-a="create"]');
     if (b) b.click();
   });
   var nameT = 0;
   sec.addEventListener('input', function (e) {
+    if (e.target.id === 'ptyFind' || e.target.id === 'ptyVFind') { filterGames(e.target.closest('.pty-pick,.pty-vote')); return; }
     if (e.target.id !== 'ptyName') return;
     clearTimeout(nameT); var v = cleanName(e.target.value);
     nameT = setTimeout(function () { setName(v); }, 400);
@@ -1051,7 +1139,7 @@
     get openParty() { var L = refs && leader(); return pubOn && L && L.uid === uid ? { pp: code, pn: members.length } : null; },
     // In a party its leader has set to Private: then nobody in it shows their game as joinable (social.js).
     get priv() { var L = refs && leader(); return !!(L && !(L.uid === uid ? pub : L.pub)); },
-    games: GAMES.map(function (g) { return { k: g.k, n: g.n, d: g.d, pre: g.pre != null ? g.pre : g.k + '-', max: g.max }; }),
+    games: GAMES.filter(function (g) { return !g.solo; }).map(function (g) { return { k: g.k, n: g.n, d: g.d, pre: g.pre != null ? g.pre : g.k + '-', max: g.max }; }),
     create: function () { return (refs || busy ? Promise.resolve() : create()).then(function () { return refs ? code : ''; }); },
     // pubOnly: joining a public party without an invite (the Online panel's Join party button); refused once it's Private.
     join: function (c, pubOnly) {

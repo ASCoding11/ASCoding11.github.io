@@ -37,3 +37,565 @@ Belmopan
 Basseterre
 Roseau
 Sucre
+
+[add]
+Charlotte Amalie
+Road Town
+The Valley
+Plymouth
+Brades
+George Town|georgetown cayman
+Cockburn Town
+Willemstad
+Oranjestad
+Kralendijk
+Philipsburg
+Marigot
+Gustavia
+Basse-Terre|basse terre
+Fort-de-France|fort de france
+Stanley|port stanley
+Saint-Pierre|saint pierre|st pierre
+Montgomery
+Juneau
+Phoenix
+Little Rock
+Sacramento
+Denver
+Hartford
+Dover
+Tallahassee
+Atlanta
+Honolulu
+Boise
+Springfield
+Indianapolis
+Des Moines
+Topeka
+Frankfort
+Baton Rouge
+Augusta
+Annapolis
+Boston
+Lansing
+Saint Paul|st paul
+Jackson
+Jefferson City
+Helena
+Lincoln
+Carson City
+Concord
+Trenton
+Santa Fe
+Albany
+Raleigh
+Bismarck
+Columbus
+Oklahoma City
+Salem
+Harrisburg
+Providence
+Columbia
+Pierre
+Nashville
+Austin
+Salt Lake City
+Montpelier
+Richmond
+Olympia
+Charleston
+Madison
+Cheyenne
+Victoria
+Edmonton
+Regina
+Winnipeg
+Toronto
+Quebec City|quebec
+Fredericton
+Halifax
+Charlottetown
+Whitehorse
+Yellowknife
+Iqaluit
+Aguascalientes
+Mexicali
+Campeche|san francisco de campeche
+Tuxtla Gutierrez
+Chihuahua
+Saltillo
+Colima
+Durango|victoria de durango
+Guanajuato
+Chilpancingo
+Pachuca
+Guadalajara
+Toluca
+Morelia
+Cuernavaca
+Tepic
+Monterrey
+Oaxaca|oaxaca de juarez
+Puebla
+Queretaro|santiago de queretaro
+Chetumal
+San Luis Potosi
+Culiacan
+Hermosillo
+Villahermosa
+Ciudad Victoria
+Tlaxcala
+Xalapa|jalapa
+Merida
+Zacatecas
+Rio Branco
+Maceio
+Macapa
+Manaus
+Salvador
+Fortaleza
+Vitoria
+Goiania
+Sao Luis
+Cuiaba
+Campo Grande
+Belo Horizonte
+Belem
+Joao Pessoa
+Curitiba
+Recife
+Teresina
+Rio de Janeiro
+Natal
+Porto Alegre
+Porto Velho
+Boa Vista
+Florianopolis
+Sao Paulo
+Aracaju
+Palmas
+La Plata
+San Fernando del Valle de Catamarca|catamarca
+Resistencia
+Rawson
+Cordoba
+Corrientes
+Parana
+Formosa
+San Salvador de Jujuy|jujuy
+Santa Rosa
+La Rioja
+Mendoza
+Posadas
+Neuquen
+Viedma
+Salta
+San Luis
+Rio Gallegos
+Santiago del Estero
+Ushuaia
+San Miguel de Tucuman|tucuman
+Leticia
+Medellin
+Arauca
+Barranquilla
+Cartagena|cartagena de indias
+Tunja
+Manizales
+Florencia
+Yopal
+Popayan
+Valledupar
+Quibdo
+Monteria
+Inirida|puerto inirida
+San Jose del Guaviare
+Neiva
+Riohacha
+Santa Marta
+Villavicencio
+Pasto|san juan de pasto
+Cucuta
+Mocoa
+Armenia
+Pereira
+San Andres
+Bucaramanga
+Sincelejo
+Ibague
+Cali
+Mitu
+Puerto Carreno
+Puerto Ayacucho
+Barcelona
+San Fernando de Apure
+Maracay
+Barinas
+Ciudad Bolivar
+Valencia
+San Carlos
+Tucupita
+Coro|santa ana de coro
+San Juan de los Morros
+Barquisimeto
+Los Teques
+Maturin
+La Asuncion
+Guanare
+Cumana
+San Cristobal
+Trujillo
+La Guaira
+San Felipe
+Maracaibo
+Chachapoyas
+Huaraz
+Abancay
+Arequipa
+Ayacucho
+Cajamarca
+Callao
+Cusco|cuzco
+Huancavelica
+Huanuco
+Ica
+Huancayo
+Chiclayo
+Iquitos
+Puerto Maldonado
+Moquegua
+Cerro de Pasco
+Piura
+Puno
+Moyobamba
+Tacna
+Tumbes
+Pucallpa
+Huacho
+Arica
+Iquique
+Antofagasta
+Copiapo
+La Serena
+Valparaiso
+Rancagua
+Talca
+Chillan
+Concepcion
+Temuco
+Valdivia
+Puerto Montt
+Coyhaique
+Punta Arenas
+Cuenca
+Guaranda
+Azogues
+Tulcan
+Riobamba
+Latacunga
+Machala
+Esmeraldas
+Puerto Baquerizo Moreno
+Guayaquil
+Ibarra
+Loja
+Babahoyo
+Portoviejo
+Macas
+Tena
+Puerto Francisco de Orellana|coca
+Puyo
+Santa Elena
+Nueva Loja|lago agrio
+Ambato
+Zamora
+Trinidad
+Cochabamba
+Oruro
+Cobija
+Potosi
+Santa Cruz de la Sierra|santa cruz
+Tarija
+San Pedro de Ycuamandiyu
+Caacupe
+Villarrica
+Coronel Oviedo
+Caazapa
+Encarnacion
+San Juan Bautista
+Paraguari
+Ciudad del Este
+Aregua
+Pilar
+Pedro Juan Caballero
+Salto del Guaira
+Villa Hayes
+Filadelfia
+Fuerte Olimpo
+Artigas
+Canelones
+Melo
+Colonia del Sacramento
+Durazno
+Florida
+Minas
+Maldonado
+Paysandu
+Fray Bentos
+Rivera
+Rocha
+Salto
+San Jose de Mayo
+Mercedes
+Tacuarembo
+Treinta y Tres
+Coban
+Salama
+Chimaltenango
+Chiquimula
+Guastatoya
+Escuintla
+Huehuetenango
+Puerto Barrios
+Jutiapa
+Flores
+Quetzaltenango|xela
+Santa Cruz del Quiche
+Retalhuleu
+Antigua Guatemala
+San Marcos
+Cuilapa
+Solola
+Mazatenango
+Totonicapan
+Zacapa
+La Ceiba
+Comayagua
+Santa Rosa de Copan
+San Pedro Sula
+Choluteca
+Yuscaran
+Puerto Lempira
+La Esperanza
+Roatan
+Gracias
+Nueva Ocotepeque
+Juticalpa
+Santa Barbara
+Nacaome
+Yoro
+Ahuachapan
+Sensuntepeque
+Chalatenango
+Cojutepeque
+Santa Tecla
+Zacatecoluca
+La Union
+San Francisco Gotera
+San Miguel
+Santa Ana
+San Vicente
+Sonsonate
+Usulutan
+Boaco
+Jinotepe
+Chinandega
+Juigalpa
+Esteli
+Granada
+Jinotega
+Leon
+Somoto
+Masaya
+Matagalpa
+Ocotal
+Rivas
+Bilwi|puerto cabezas
+Bluefields
+Alajuela
+Cartago
+Liberia
+Heredia
+Limon|puerto limon
+Puntarenas
+Bocas del Toro
+David
+Penonome
+Colon
+La Palma
+Chitre
+Las Tablas
+La Chorrera
+Belize City
+San Ignacio
+Corozal Town|corozal
+Orange Walk Town|orange walk
+Dangriga
+Punta Gorda
+Pinar del Rio
+Artemisa
+San Jose de las Lajas
+Matanzas
+Cienfuegos
+Santa Clara
+Sancti Spiritus
+Ciego de Avila
+Camaguey
+Las Tunas
+Holguin
+Bayamo
+Guantanamo
+Nueva Gerona
+Santiago de los Caballeros
+La Vega
+Puerto Plata
+San Pedro de Macoris
+La Romana
+Higuey
+Barahona
+Azua
+Bani
+Moca
+Bonao
+San Francisco de Macoris
+Nagua
+Samana
+Monte Cristi
+Dajabon
+Mao
+Cotui
+Hato Mayor
+El Seibo
+Neiba
+Jimani
+Pedernales
+San Juan de la Maguana
+Comendador
+Monte Plata
+Salcedo
+San Jose de Ocoa
+Sabaneta
+Cap-Haitien
+Gonaives
+Les Cayes
+Jacmel
+Jeremie
+Hinche
+Port-de-Paix
+Fort-Liberte
+Miragoane
+Spanish Town
+Montego Bay
+Mandeville
+May Pen
+Port Antonio
+Port Maria
+St Anns Bay|saint anns bay
+Falmouth
+Lucea
+Savanna-la-Mar
+Black River
+Morant Bay
+Half Way Tree
+Scarborough
+Codrington
+Charlestown
+The Bottom
+King Edward Point
+Nieuw Nickerie
+Albina
+Lelydorp
+Groningen
+Totness
+Brokopondo
+Nieuw Amsterdam
+Onverwacht
+Mabaruma
+Anna Regina
+Vreed en Hoop
+Fort Wellington
+New Amsterdam
+Bartica
+Mahdia
+Lethem
+Linden
+Philadelphia
+New York City|new york
+Montreal
+Niagara-on-the-Lake
+New Westminster
+Battleford
+Dawson City
+Fort Smith
+Annapolis Royal
+Tenochtitlan
+Ouro Preto
+Oeiras
+Niteroi
+Sao Cristovao
+Williamsburg
+Jamestown
+Monterey
+Sitka
+Kaskaskia
+Vandalia
+Corydon
+Iowa City
+Detroit
+Milledgeville
+Tuscaloosa
+Cahaba
+Huntsville
+Washington-on-the-Brazos
+Houston
+Guthrie
+Wheeling
+New Orleans
+Benicia
+Vallejo
+Prescott
+Tucson
+Virginia City
+Bannack
+Yankton
+Lewiston
+Oregon City
+Omaha
+Lecompton
+Golden
+Lancaster
+York
+Newport
+New Haven
+Portsmouth
+Exeter
+New Castle
+St Charles|saint charles
+Chillicothe
+Zanesville
+Knoxville
+Murfreesboro
+Savannah
+St Marys City|saint marys city
+Perth Amboy
+New Bern
+Lahaina
+Natchez
+Arkansas Post
+Fillmore
+Portland
+Window Rock
+Tahlequah
+Louisbourg
+Donaldsonville
+Kailua-Kona
+Burlington
+Belmont
+San Felipe de Austin
+Columbia Texas|west columbia
+Poughkeepsie
+Princeton
+Baltimore
+Saint Stephens|st stephens
+Goias Velho|cidade de goias
+Vila Bela da Santissima Trindade

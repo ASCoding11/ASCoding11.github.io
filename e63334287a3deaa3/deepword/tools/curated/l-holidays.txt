@@ -164,6 +164,69 @@ galentines day
 [deep]
 
 [add]
+eid al fitr|eid ul fitr
+bakri eid
+eid al ghadir
+arbaeen
+kuningan
+gita jayanti
+vivah panchami
+rann utsav
+rizal day
+international mountain day
+world soil day
+world computer literacy day
+international day of epidemic preparedness
+international day of neutrality
+national bacon day
+national cupcake day
+sinterklaas eve
+st barbaras day
+feast of st nicholas
+nochevieja
+dia de las velitas
+dia de los santos inocentes
+simbang gabi
+toji
+uae national day
+finnish independence day|independence day finland
+spanish constitution day
+pancha ganapati
+soyal
+modranicht
+zamenhof day
+wright brothers day
+bill of rights day
+nine lessons and carols
+christingle
+night of the radishes|noche de rabanos
+watch night
+first night
+day of goodwill
+victory day bangladesh
+bahrain national day
+qatar national day
+kazakhstan independence day
+mothers day indonesia
+fathers day thailand
+gaudete sunday
+st thomas day
+feast of the holy family
+twelve days of christmas
+childermas
+feast of st john the evangelist
+international human solidarity day
+international day of banks
+international cheetah day
+national brownie day
+national eggnog day
+national maple syrup day
+national hot cocoa day
+hornbill festival
+sunburn festival
+nobel day
+st nicholas eve
+new years eve
 # ---- more spellings for holidays the list already has
 christmas|christmas day|chrimbo|noel|crimbo|25th december|december 25|orthodox christmas|xmas day
 christmas eve|nochebuena|noche buena|night before christmas|december 24

@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Backrooms Escape</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/backrooms-escape/">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14110a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="backrooms-escape" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="backrooms-escape" data-name="Backrooms Escape" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Backrooms Escape. Layout: a full-screen WebGL view (#view) with the HUD hugging the edges: objective top left, clock
    top right, stamina / sanity / light bars bottom left, the chase warning and the Listen arrow top centre, tape notes
@@ -34,6 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(10,6,2,.92) 100%);opacity:.55}
 #red{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(255,59,47,.55) 100%);opacity:0}
 #flash{position:fixed;inset:0;pointer-events:none;background:#000;opacity:0}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:0;background-size:96px 96px}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none}
 .plate{background:var(--glass-2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px}
@@ -135,7 +138,7 @@ body.touch #note{bottom:auto;top:calc(150px + env(safe-area-inset-top));width:mi
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="Backrooms Escape game view"></canvas>
-<div id="vig"></div><div id="red"></div>
+<div id="vig"></div><div id="grain"></div><div id="red"></div>
 
 <div id="hud" hidden>
   <div id="obj" class="plate"><span class="k">Level 0</span><b id="objT">Tapes 0 / 5</b><small id="objS">Find the five tapes. Something else is down here.</small></div>
@@ -220,29 +223,30 @@ body.touch #note{bottom:auto;top:calc(150px + env(safe-area-inset-top));width:mi
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="rooms.js"></script>
+<script src="entity.js"></script>
+<script src="things.js"></script>
 <script>
 /* ===== STYLE BRIEF =====================================================================================
  1. Mood: humming, damp, wrong.
  2. Palette (PAL below and the CSS variables): background = sick mono-yellow wallpaper family (wall, carpet, ceiling,
     murky fog); dominant = wallpaper yellow #cbb96a; accent = pale cyan #9fe6ff for the tapes (the only cool colour in
     the world) and green #46f28a for the exit; danger = red #ff3b2f (chase warning, vignette); neutrals = fluorescent
-    off-white #f3ead0 and near-black #14110a. The entity is a black silhouette with pale eyes, so it reads in grayscale.
- 3. Shape language: blocky and rectilinear. Boxes, panels, square pillars, square UI corners (6 px), no circles but eyes.
- 4. Lighting model: fogged. Each ceiling panel's light is baked into vertex colours (dead panels leave dark patches),
-    plus two moving point lights at the nearest working panels and the player's flashlight. No shadows.
- 5. Realism: polished-stylized leaning realistic (code-drawn wallpaper, carpet and ceiling-tile textures).
+    off-white #f3ead0 and near-black #14110a. The entity is a black silhouette with pale eyes, so it reads in grayscale;
+    only up close (best in your flashlight) does its dead grey face show; its edges fade to black to keep the silhouette.
+ 3. Shape language: the building is square and straight (panels, pillars, door frames, square UI corners of 6 px); the only
+    thing in it with curves of its own is the entity, which is all bone, sinew and bends.
+ 4. Lighting model: fogged, worked out per pixel in rooms.js. Each ceiling panel lights its own cell and the ones round it,
+    through the doorways and past the pillars; light bounces off the walls; the flashlight throws real shadows.
+ 5. Realism: realistic, but worn out: an office in 1990 that nobody has cleaned since.
+ The pictures are made in rooms.js (the rooms and the light), entity.js (the entity) and things.js (what you find and carry).
  6. Type: Oswald (titles, numbers that matter) and IBM Plex Mono (everything else).
  Everything (textures, the entity, the sounds) is made in code. The Backrooms is a public internet legend; nothing here
  is taken from any particular Backrooms game.
 ========================================================================================================== */
 (function () {
 'use strict';
-const PAL = {
-  bg: 0x14110a, fog: 0x231d0d, wall: '#cbb96a', wallDark: '#a8944a', carpet: '#8f7d3e', ceil: '#d9d2b0', ceilLine: '#a89f78',
-  panel: 0xfff1cc, panelDead: 0x0d0c09, tape: 0x9fe6ff, exit: 0x46f28a, exitDim: 0x1d4a2c, danger: 0xff3b2f,
-  entity: 0x040302, eye: 0xf4f0e6, water: 0xe9e4cf, cap: 0x3d6fd6, base: '#5b4b22', stain: '#6b5a24',
-  ambient: 0xfff0c6, flash: 0xfff6e2
-};
+const PAL = { fog: 0x231d0d, exit: 0x46f28a, exitDim: 0x1d4a2c, eye: 0xf4f0e6 }; // the rest of the palette is where it is used: rooms.js (wall, wood, tiles), entity.js, things.js
 const N = 22, C = 4, H = 3, T = 0.24, DOOR = 1.5;           // grid cells, cell size (m), wall height, wall thickness, doorway
 const DIFFS = [
   { name: 'Easy', k: 0.84, hear: 0.7, grace: 22 },
@@ -292,18 +296,9 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
-const AMB = 0.56;
-const amb = new THREE.AmbientLight(PAL.ambient, AMB);
-scene.add(amb);
-const pl = [new THREE.PointLight(PAL.panel, 0.55, 9), new THREE.PointLight(PAL.panel, 0.55, 9)];
-pl.forEach((l) => scene.add(l));
-const torch = new THREE.SpotLight(PAL.flash, 0, 22, 0.46, 0.55, 1);
-torch.position.set(0.18, -0.2, 0.1);
-cam.add(torch);
-const torchT = new THREE.Object3D();
-torchT.position.set(0, -0.15, -4);
-cam.add(torchT);
-torch.target = torchT;
+// All the light is worked out in rooms.js (the ceiling panels, what bounces off the walls, and the flashlight), so there are
+// no three.js lights: `torch.intensity` is only how bright the flashlight is.
+const torch = { intensity: 0 };
 
 // ---------- textures (all drawn here) ----------
 function rngTex(seed) { let a = seed; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; }
@@ -316,72 +311,15 @@ function canvasTex(w, h, draw, rep) {
   t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   return t;
 }
-function speckle(g, w, h, n, r, alphaDark, alphaLight) {
-  for (let i = 0; i < n; i++) {
-    g.fillStyle = r() < 0.5 ? 'rgba(40,30,5,' + (r() * alphaDark) + ')' : 'rgba(255,248,215,' + (r() * alphaLight) + ')';
-    g.fillRect(r() * w | 0, r() * h | 0, 1 + (r() * 2 | 0), 1 + (r() * 2 | 0));
-  }
-}
-// wallpaper: 2 m wide x 3 m tall; stripes, a small repeating motif, age and water stains near the floor, a baseboard
-const texWall = canvasTex(512, 512, (g, w, h) => {
-  const r = rngTex(7);
-  g.fillStyle = PAL.wall; g.fillRect(0, 0, w, h);
-  for (let x = 0; x < w; x += 64) { g.fillStyle = 'rgba(255,246,200,.10)'; g.fillRect(x + 6, 0, 26, h); g.fillStyle = 'rgba(90,70,10,.08)'; g.fillRect(x + 40, 0, 3, h); }
-  g.fillStyle = 'rgba(110,88,20,.16)';
-  for (let x = 0; x < w; x += 64) for (let y = 8; y < h; y += 22) {
-    const cx = x + 19 + ((y / 22) % 2 ? 0 : 0), cy = y;
-    g.beginPath(); g.moveTo(cx, cy - 4); g.lineTo(cx + 3, cy); g.lineTo(cx, cy + 4); g.lineTo(cx - 3, cy); g.fill();
-  }
-  speckle(g, w, h, 9000, r, 0.12, 0.08);
-  const grad = g.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, 'rgba(80,62,10,.20)'); grad.addColorStop(0.12, 'rgba(80,62,10,0)');
-  grad.addColorStop(0.78, 'rgba(80,62,10,0)'); grad.addColorStop(0.97, 'rgba(70,52,8,.34)');
-  g.fillStyle = grad; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 7; i++) { // water stains and drips
-    const x = r() * w, y = h * (0.55 + r() * 0.35), rad = 20 + r() * 50;
-    const s = g.createRadialGradient(x, y, 2, x, y, rad);
-    s.addColorStop(0, 'rgba(100,78,20,.20)'); s.addColorStop(0.8, 'rgba(100,78,20,.08)'); s.addColorStop(1, 'rgba(100,78,20,0)');
-    g.fillStyle = s; g.beginPath(); g.ellipse(x, y, rad, rad * 1.4, 0, 0, 7); g.fill();
-  }
-  for (let i = 0; i < 10; i++) { const x = r() * w, y0 = r() * h * 0.3, len = 40 + r() * 160; g.fillStyle = 'rgba(110,85,25,' + (0.05 + r() * 0.08) + ')'; g.fillRect(x, y0, 1 + r() * 2, len); }
-  g.fillStyle = PAL.base; g.fillRect(0, h - 15, w, 15);
-  g.fillStyle = 'rgba(255,240,190,.18)'; g.fillRect(0, h - 15, w, 2);
-}, true);
-const texCarpet = canvasTex(256, 256, (g, w, h) => {
-  const r = rngTex(11);
-  g.fillStyle = PAL.carpet; g.fillRect(0, 0, w, h);
-  speckle(g, w, h, 14000, r, 0.22, 0.12);
-  for (let i = 0; i < 5; i++) { // damp blotches
-    const x = r() * w, y = r() * h, rad = 18 + r() * 40;
-    const s = g.createRadialGradient(x, y, 1, x, y, rad);
-    s.addColorStop(0, 'rgba(50,38,8,.22)'); s.addColorStop(1, 'rgba(50,38,8,0)');
-    g.fillStyle = s; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-  }
-}, true);
-const texCeil = canvasTex(256, 256, (g, w, h) => { // 2.4 m square: 4 x 4 tiles of 60 cm
-  const r = rngTex(23);
-  g.fillStyle = PAL.ceil; g.fillRect(0, 0, w, h);
-  for (let ty = 0; ty < 4; ty++) for (let tx = 0; tx < 4; tx++) {
-    if (r() < 0.25) { g.fillStyle = 'rgba(120,100,40,' + (0.05 + r() * 0.12) + ')'; g.fillRect(tx * 64, ty * 64, 64, 64); }
-  }
-  speckle(g, w, h, 2600, r, 0.18, 0.05);
-  g.fillStyle = PAL.ceilLine;
-  for (let i = 0; i <= 4; i++) { g.fillRect(i * 64 - 1, 0, 3, h); g.fillRect(0, i * 64 - 1, w, 3); }
-}, true);
 const texExit = canvasTex(256, 96, (g, w, h) => {
   g.fillStyle = '#0d1a12'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#fff'; g.font = '700 64px Oswald, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText('EXIT', w / 2, h / 2 + 3);
 }, false);
-const texLabel = canvasTex(64, 32, (g, w, h) => {
-  g.fillStyle = '#efe6cc'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#9fe6ff'; g.fillRect(0, 4, w, 5);
-  g.fillStyle = '#3a3426'; g.fillRect(8, 14, 34, 2); g.fillRect(8, 20, 24, 2);
-}, false);
 function glowTex(rgb) {
   return canvasTex(64, 64, (g, w, h) => {
     const s = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    s.addColorStop(0, 'rgba(' + rgb + ',1)'); s.addColorStop(0.3, 'rgba(' + rgb + ',.45)'); s.addColorStop(1, 'rgba(' + rgb + ',0)');
+    s.addColorStop(0, 'rgba(' + rgb + ',1)'); s.addColorStop(0.12, 'rgba(' + rgb + ',.74)'); s.addColorStop(0.32, 'rgba(' + rgb + ',.36)'); s.addColorStop(0.62, 'rgba(' + rgb + ',.09)'); s.addColorStop(1, 'rgba(' + rgb + ',0)');
     g.fillStyle = s; g.fillRect(0, 0, w, h);
   }, false);
 }
@@ -391,10 +329,6 @@ const texShadow = canvasTex(64, 64, (g) => {
   s.addColorStop(0, 'rgba(0,0,0,.75)'); s.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = s; g.fillRect(0, 0, 64, 64);
 }, false);
-
-const matWall = new THREE.MeshLambertMaterial({ map: texWall, vertexColors: true });
-const matFloor = new THREE.MeshLambertMaterial({ map: texCarpet, vertexColors: true });
-const matCeil = new THREE.MeshLambertMaterial({ map: texCeil, vertexColors: true });
 
 // ---------- level generation ----------
 function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -490,27 +424,9 @@ function pathTo(fx, fz, tx, tz) {
   return out.reverse();
 }
 
-// ---------- level geometry: one mesh each for walls, floor and ceiling; panels instanced ----------
-function GB() { this.p = []; this.n = []; this.u = []; this.c = []; this.i = []; }
-GB.prototype.quad = function (v, nrm, uv, col) { // v: 4 corners [x,y,z]; winding fixed to face nrm
-  const b = this.p.length / 3;
-  for (let k = 0; k < 4; k++) { this.p.push(v[k][0], v[k][1], v[k][2]); this.n.push(nrm[0], nrm[1], nrm[2]); this.u.push(uv[k][0], uv[k][1]); this.c.push(col[k], col[k] * 0.97, col[k] * 0.9); }
-  const ax = v[1][0] - v[0][0], ay = v[1][1] - v[0][1], az = v[1][2] - v[0][2], bx = v[2][0] - v[0][0], by = v[2][1] - v[0][1], bz = v[2][2] - v[0][2];
-  const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
-  if (cx * nrm[0] + cy * nrm[1] + cz * nrm[2] >= 0) this.i.push(b, b + 1, b + 2, b, b + 2, b + 3);
-  else this.i.push(b, b + 2, b + 1, b, b + 3, b + 2);
-};
-GB.prototype.geo = function () {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
-  g.setIndex(this.i);
-  g.computeBoundingSphere();
-  return g;
-};
-let BOX = [], BUCK = [], level = null, panels = null, panelLevel = null;
+// ---------- the level: what is solid is decided here; rooms.js builds what you see ----------
+const ROOMS = BE.rooms({ renderer, scene, N, C, H, TH: T, DOOR, small: TOUCH });
+let BOX = [], BUCK = [], level = null, panelLevel = null, roomLevel = null;
 function addSolid(x0, x1, z0, z1) {
   const b = { x0, x1, z0, z1 };
   BOX.push(b);
@@ -518,37 +434,20 @@ function addSolid(x0, x1, z0, z1) {
   const cz0 = Math.max(0, Math.floor((z0 - 0.6) / C)), cz1 = Math.min(N - 1, Math.floor((z1 + 0.6) / C));
   for (let z = cz0; z <= cz1; z++) for (let x = cx0; x <= cx1; x++) BUCK[idx(x, z)].push(b);
 }
-function boxFaces(g, x0, x1, z0, z1, y0, y1, bottom) {
-  const lo = 0.6, hi = 0.96, off = 0.5, sides = [
-    [[x1, z0], [x1, z1], [1, 0, 0], 'z'], [[x0, z1], [x0, z0], [-1, 0, 0], 'z'],
-    [[x1, z1], [x0, z1], [0, 0, 1], 'x'], [[x0, z0], [x1, z0], [0, 0, -1], 'x']
-  ];
-  for (const [a, b, n, ax] of sides) {
-    const ba = brightAt(a[0] + n[0] * off, a[1] + n[2] * off), bb = brightAt(b[0] + n[0] * off, b[1] + n[2] * off);
-    const ua = (ax === 'z' ? a[1] : a[0]) / 2, ub = (ax === 'z' ? b[1] : b[0]) / 2;
-    const fa = y0 / H, fb = y1 / H;
-    g.quad([[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]]], n,
-      [[ua, fa], [ub, fa], [ub, fb], [ua, fb]],
-      [ba * (lo + (hi - lo) * fa), bb * (lo + (hi - lo) * fa), bb * (lo + (hi - lo) * fb), ba * (lo + (hi - lo) * fb)]);
-  }
-  if (bottom) {
-    const bc = brightAt((x0 + x1) / 2, (z0 + z1) / 2) * 0.7;
-    g.quad([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0], [[0, 0], [0.1, 0], [0.1, 0.02], [0, 0.02]], [bc, bc, bc, bc]);
-  }
-}
-function wallSeg(g, alongX, fixed, a0, a1, type) {
+function wallSeg(alongX, fixed, a0, a1, type) {
   const h = T / 2;
   const seg = (s0, s1) => {
     if (s1 - s0 < 0.02) return;
-    if (alongX) { boxFaces(g, s0, s1, fixed - h, fixed + h, 0, H, false); addSolid(s0, s1, fixed - h, fixed + h); }
-    else { boxFaces(g, fixed - h, fixed + h, s0, s1, 0, H, false); addSolid(fixed - h, fixed + h, s0, s1); }
+    const b = alongX ? [s0, s1, fixed - h, fixed + h] : [fixed - h, fixed + h, s0, s1];
+    ROOMS.wall(...b); addSolid(...b);
   };
   if (type === 1) seg(a0 - h, a1 + h);
   else if (type === 2) {
     const m = (a0 + a1) / 2;
     seg(a0 - h, m - DOOR / 2); seg(m + DOOR / 2, a1 + h);
-    if (alongX) boxFaces(g, m - DOOR / 2, m + DOOR / 2, fixed - h, fixed + h, 2.25, H, true);
-    else boxFaces(g, fixed - h, fixed + h, m - DOOR / 2, m + DOOR / 2, 2.25, H, true);
+    if (alongX) ROOMS.wall(m - DOOR / 2, m + DOOR / 2, fixed - h, fixed + h, 2.25);
+    else ROOMS.wall(fixed - h, fixed + h, m - DOOR / 2, m + DOOR / 2, 2.25);
+    ROOMS.casing(alongX, fixed, m);
   }
 }
 function disposeLevel() {
@@ -558,58 +457,33 @@ function disposeLevel() {
 }
 function buildLevel() {
   disposeLevel();
-  level = new THREE.Group();
   BOX = []; BUCK = []; for (let i = 0; i < N * N; i++) BUCK.push([]);
-  const gw = new GB(), gf = new GB(), gc = new GB();
+  ROOMS.begin();
   for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
-    if (x < N - 1 && Ew[idx(x, z)]) wallSeg(gw, false, (x + 1) * C, z * C, (z + 1) * C, Ew[idx(x, z)]);
-    if (z < N - 1 && Sw[idx(x, z)]) wallSeg(gw, true, (z + 1) * C, x * C, (x + 1) * C, Sw[idx(x, z)]);
+    if (x < N - 1 && Ew[idx(x, z)]) wallSeg(false, (x + 1) * C, z * C, (z + 1) * C, Ew[idx(x, z)]);
+    if (z < N - 1 && Sw[idx(x, z)]) wallSeg(true, (z + 1) * C, x * C, (x + 1) * C, Sw[idx(x, z)]);
   }
   for (let k = 0; k < N; k++) {
-    wallSeg(gw, false, 0, k * C, (k + 1) * C, 1); wallSeg(gw, false, N * C, k * C, (k + 1) * C, 1);
-    wallSeg(gw, true, 0, k * C, (k + 1) * C, 1); wallSeg(gw, true, N * C, k * C, (k + 1) * C, 1);
+    wallSeg(false, 0, k * C, (k + 1) * C, 1); wallSeg(false, N * C, k * C, (k + 1) * C, 1);
+    wallSeg(true, 0, k * C, (k + 1) * C, 1); wallSeg(true, N * C, k * C, (k + 1) * C, 1);
   }
-  for (const [px, pz] of PILL) { boxFaces(gw, px - 0.4, px + 0.4, pz - 0.4, pz + 0.4, 0, H, false); addSolid(px - 0.4, px + 0.4, pz - 0.4, pz + 0.4); }
-  // floor and ceiling: each cell as 2 x 2 quads so the panel's light pools in the middle
-  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
-    const on = PAN[idx(x, z)] === 0;
-    for (let sz = 0; sz < 2; sz++) for (let sx = 0; sx < 2; sx++) {
-      const xa = x * C + sx * C / 2, xb = xa + C / 2, za = z * C + sz * C / 2, zb = za + C / 2;
-      const pts = [[xa, za], [xb, za], [xb, zb], [xa, zb]];
-      const col = pts.map(([px, pz]) => {
-        const centre = Math.abs(px - (x + 0.5) * C) < 0.01 && Math.abs(pz - (z + 0.5) * C) < 0.01;
-        return brightAt(px, pz) * (centre && on ? 1.12 : 1);
-      });
-      gf.quad(pts.map(([px, pz]) => [px, 0, pz]), [0, 1, 0], pts.map(([px, pz]) => [px / 2, pz / 2]), col);
-      gc.quad(pts.map(([px, pz]) => [px, H, pz]), [0, -1, 0], pts.map(([px, pz]) => [px / 2.4, pz / 2.4]), col.map((c) => c * 0.86));
-    }
-  }
-  const mw = new THREE.Mesh(gw.geo(), matWall), mf = new THREE.Mesh(gf.geo(), matFloor), mc = new THREE.Mesh(gc.geo(), matCeil);
-  level.add(mw, mf, mc);
-  // ceiling panels
-  if (!panels) {
-    panels = new THREE.InstancedMesh(new THREE.BoxGeometry(1.3, 0.05, 0.62), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: true }), N * N);
-    scene.add(panels);
-  }
-  const m4 = new THREE.Matrix4(), col = new THREE.Color();
-  panelLevel = new Float32Array(N * N).fill(-1);
-  for (let z = 0; z < N; z++) for (let x = 0; x < N; x++) {
-    const i = idx(x, z);
-    m4.makeTranslation((x + 0.5) * C, H - 0.02, (z + 0.5) * C);
-    panels.setMatrixAt(i, m4);
-    setPanel(i, PAN[i] === 1 ? 0 : 1, col);
-  }
-  panels.instanceMatrix.needsUpdate = true;
-  if (panels.instanceColor) panels.instanceColor.needsUpdate = true;
+  for (const [px, pz] of PILL) { ROOMS.wall(px - 0.4, px + 0.4, pz - 0.4, pz + 0.4); addSolid(px - 0.4, px + 0.4, pz - 0.4, pz + 0.4); }
+}
+// the rest of the level, once it is known where things lie: ceiling, light fittings, sockets, vents (looks only)
+function dressLevel(seed) {
+  level = ROOMS.finish({ seed, wt: wallType, pan: PAN, br: BR, pill: PILL, exit: EXIT.cell, keep: [...tapes, ...waters].map((g) => [g.position.x, g.position.z]) });
+  panelLevel = new Float32Array(N * N); roomLevel = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) { panelLevel[i] = PAN[i] === 1 ? 0 : 1; roomLevel[i] = PAN[i] === 1 ? 0 : PAN[i] === 2 ? 0.8 : 1; ROOMS.set(i, roomLevel[i], panelLevel[i]); }
+  ROOMS.flush();
   scene.add(level);
 }
-const _pc = new THREE.Color(), _pd = new THREE.Color(PAL.panelDead), _pon = new THREE.Color(PAL.panel);
-function setPanel(i, lv) {
+// face: how bright the panel looks (it may flicker hard); room: the light it gives. The room follows slowly and never
+// all the way, so a flickering panel makes its room breathe, not flash
+function setPanel(i, lv, room, dt) {
   lv = Math.round(lv * 8) / 8;
-  if (panelLevel[i] === lv) return false;
-  panelLevel[i] = lv;
-  _pc.copy(_pd).lerp(_pon, lv);
-  panels.setColorAt(i, _pc);
+  let r = roomLevel[i]; r += (room - r) * Math.min(1, dt * (room < 0.05 ? 9 : 5)); if (Math.abs(room - r) < 0.004) r = room;
+  if (panelLevel[i] === lv && Math.abs(r - roomLevel[i]) < 1e-4) return false;
+  panelLevel[i] = lv; roomLevel[i] = r; ROOMS.set(i, r, lv);
   return true;
 }
 
@@ -619,119 +493,103 @@ function sprite(tex, size, color) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: color || 0xffffff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: true }));
   s.scale.set(size, size, 1); return s;
 }
-const tapeGeo = new THREE.BoxGeometry(0.3, 0.06, 0.19), tapeMat = new THREE.MeshLambertMaterial({ color: 0x2a2620 });
-const labelGeo = new THREE.PlaneGeometry(0.22, 0.11), labelMat = new THREE.MeshBasicMaterial({ map: texLabel, fog: true });
-const tapes = [];
+// a soft patch lying on the floor (or a wall): light from something, or the dark under it
+function patch(tex, w, h, add) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); m.renderOrder = 1; return m; }
+const onFloor = (m, y) => { m.rotation.x = -Math.PI / 2; m.position.y = y; return m; };
+const tapes = [], tapePool = patch(texGlowTape, 2.4, 2.4, true).material; tapePool.opacity = 0.3; // the tapes light the carpet round them, all together
 for (let i = 0; i < TAPES; i++) {
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(tapeGeo, tapeMat); body.position.y = 0.03; g.add(body);
-  const lab = new THREE.Mesh(labelGeo, labelMat); lab.rotation.x = -Math.PI / 2; lab.position.y = 0.062; g.add(lab);
+  const g = BE.tape(i);
+  g.add(onFloor(patch(texShadow, 0.5, 0.38), 0.006));
+  const pool = onFloor(patch(texGlowTape, 2.4, 2.4, true), 0.008); pool.material.dispose(); pool.material = tapePool; g.add(pool);
   const gl = sprite(texGlowTape, 1.1); gl.position.y = 0.25; g.add(gl);
   g.userData = { glow: gl, taken: false, tick: Math.random() };
   props.add(g); tapes.push(g);
 }
-const bottleGeo = new THREE.CylinderGeometry(0.06, 0.07, 0.26, 10), capGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.04, 8);
-const bottleMat = new THREE.MeshLambertMaterial({ color: PAL.water, transparent: true, opacity: 0.85 }), capMat = new THREE.MeshLambertMaterial({ color: PAL.cap });
 const waters = [];
 for (let i = 0; i < WATERS; i++) {
-  const g = new THREE.Group();
-  const b = new THREE.Mesh(bottleGeo, bottleMat); b.position.y = 0.13; g.add(b);
-  const c = new THREE.Mesh(capGeo, capMat); c.position.y = 0.28; g.add(c);
+  const g = BE.bottle(); g.add(onFloor(patch(texShadow, 0.3, 0.3), 0.006));
   const gl = sprite(texGlowWater, 0.7, 0xbbb090); gl.position.y = 0.2; g.add(gl);
-  g.userData = { taken: false };
+  g.userData = { taken: false, glow: gl };
   props.add(g); waters.push(g);
 }
-const exitG = new THREE.Group(); props.add(exitG);
-const doorMat = new THREE.MeshLambertMaterial({ color: 0x4a4a40 });
-const door = new THREE.Mesh(new THREE.BoxGeometry(1.25, 2.15, 0.08), doorMat); door.position.set(0, 1.075, 0.04); exitG.add(door);
-const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.45, 2.3, 0.05), new THREE.MeshLambertMaterial({ color: 0x2b281f })); doorFrame.position.set(0, 1.15, 0.015); exitG.add(doorFrame);
-const handle = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.06), new THREE.MeshLambertMaterial({ color: 0x9a9888 })); handle.position.set(0.42, 1.0, 0.1); exitG.add(handle);
+const EXITDOOR = BE.exitDoor(), exitG = EXITDOOR.group; props.add(exitG);
 const signMat = new THREE.MeshBasicMaterial({ map: texExit, color: PAL.exitDim, fog: true });
-const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.27), signMat); sign.position.set(0, 2.55, 0.04); exitG.add(sign);
-const exitGlow = sprite(texGlowExit, 2.4); exitGlow.position.set(0, 2.5, 0.25); exitGlow.material.opacity = 0.25; exitG.add(exitGlow);
-const exitLight = sprite(texGlowExit, 2.6); exitLight.position.set(0, 1.1, 0.5); exitLight.material.opacity = 0; exitG.add(exitLight);
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.27), signMat); sign.position.set(0, 2.59, 0.1295); exitG.add(sign);
+const exitGlow = sprite(texGlowExit, 1.5); exitGlow.position.set(0, 2.59, 0.3); exitGlow.material.opacity = 0.25; exitG.add(exitGlow);
+const exitWash = patch(texGlowExit, 4.2, 3.0, true); exitWash.position.set(0, 2.2, 0.012); exitG.add(exitWash);
+const exitLight = onFloor(patch(texGlowExit, 5.4, 4.4, true), 0.012); exitLight.position.z = 0.7; exitLight.material.opacity = 0; exitG.add(exitLight);
+// what the door shows: locked (a dim sign, a red lamp on the bar) or open
+function lightExit(open) {
+  signMat.color.setHex(open ? PAL.exit : PAL.exitDim); EXITDOOR.open(open);
+  exitGlow.material.opacity = open ? 0.6 : 0.12; exitWash.material.opacity = open ? 0.55 : 0.10; exitLight.material.opacity = open ? 0.3 : 0;
+}
 
-// The entity: far too tall for the rooms (about 2.8 m stooped under a 3 m ceiling), a thin hunched body on a long neck,
-// arms that hang past its knees and end in long fingers, and two small pale eyes set unevenly. Built from boxes; faces
-// -z like the camera. Each arm is one merged mesh (arm and fingers), so it stays about a dozen draw calls.
-const ent = new THREE.Group(); scene.add(ent);
-const entMat = new THREE.MeshLambertMaterial({ color: PAL.entity });
-const eyeMat = new THREE.MeshBasicMaterial({ color: PAL.eye, fog: false });
-const _mm = new THREE.Matrix4(), _me = new THREE.Euler(), _mq = new THREE.Quaternion(), _mp = new THREE.Vector3(), _ms = new THREE.Vector3(1, 1, 1);
-function mergeBoxes(list) { // [w, h, d, x, y, z, rx, ry, rz] -> one geometry
-  const pos = [], nrm = [];
-  for (const b of list) {
-    const g = new THREE.BoxGeometry(b[0], b[1], b[2]).toNonIndexed();
-    _me.set(b[6] || 0, b[7] || 0, b[8] || 0); _mq.setFromEuler(_me); _mp.set(b[3], b[4], b[5]);
-    g.applyMatrix4(_mm.compose(_mp, _mq, _ms));
-    pos.push(...g.attributes.position.array); nrm.push(...g.attributes.normal.array); g.dispose();
-  }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  out.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
-  out.computeBoundingSphere();
-  return out;
-}
-function part(w, h, d, x, y, z, parent, pivotTop) {
-  const g = new THREE.BoxGeometry(w, h, d); if (pivotTop) g.translate(0, -h / 2, 0);
-  const m = new THREE.Mesh(g, entMat); m.position.set(x, y, z); (parent || ent).add(m); return m;
-}
-const ARM = 1.72, HIP = 1.38, LEAN = -0.3;
-const ARM_GEO = mergeBoxes([ // pivot at the shoulder; hand and three long fingers at the end
-  [0.05, ARM, 0.05, 0, -ARM / 2, 0],
-  [0.075, 0.12, 0.03, 0, -ARM - 0.05, 0],
-  [0.014, 0.26, 0.014, -0.026, -ARM - 0.22, -0.01, 0.1, 0, 0.12],
-  [0.014, 0.3, 0.014, 0, -ARM - 0.24, -0.02, 0.16, 0, 0],
-  [0.014, 0.25, 0.014, 0.026, -ARM - 0.21, -0.01, 0.1, 0, -0.12]
-]);
-// legs at the hip; everything above the hip leans forward as one group (upper), so it looms over you
-const legL = part(0.085, HIP, 0.09, -0.09, HIP, 0, null, true), legR = part(0.085, HIP, 0.09, 0.09, HIP, 0, null, true);
-const upper = new THREE.Group(); upper.position.set(0, HIP, 0); upper.rotation.x = LEAN; ent.add(upper);
-const torsoGeo = new THREE.BoxGeometry(0.28, 0.98, 0.16); torsoGeo.translate(0, 0.49, 0);
-const torso = new THREE.Mesh(torsoGeo, entMat); upper.add(torso);
-const armL = new THREE.Mesh(ARM_GEO, entMat), armR = new THREE.Mesh(ARM_GEO, entMat);
-armL.position.set(-0.2, 0.92, 0); armR.position.set(0.2, 0.92, 0); upper.add(armL, armR);
-const neckG = new THREE.Group(); neckG.position.set(0, 0.96, -0.02); neckG.rotation.x = -0.55; upper.add(neckG);
-const neckGeo = new THREE.BoxGeometry(0.065, 0.36, 0.065); neckGeo.translate(0, 0.18, 0);
-const neck = new THREE.Mesh(neckGeo, entMat); neckG.add(neck);
-const head = new THREE.Group(); neckG.add(head);
+// The entity: far too tall for the rooms (about 2.8 m stooped under a 3 m ceiling). entity.js grows it; here are its bones
+// (legs at the hip, `upper` leaning from the hip over you, arms, a long neck, a head at a wrong angle, a jaw that hangs)
+// and its eyes, which stay outside the light so you can see them in the dark. It faces -z like the camera.
+const HIP = 1.38, LEAN = -0.3, MOUTH = -0.075;          // MOUTH: the mouth line, in the head's space
 const HEAD_POS = new THREE.Vector3(0, 0.5, -0.02), HEAD_ROT = new THREE.Euler(0.85, 0, 0.32);
-head.position.copy(HEAD_POS); head.rotation.copy(HEAD_ROT);
-part(0.19, 0.42, 0.21, 0, 0, 0, head);
-const eyeGeo = new THREE.BoxGeometry(0.04, 0.016, 0.01);
-const eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.06, 0.06, -0.108); head.add(eyeL);
-const eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.05, 0.035, -0.108); eyeR.rotation.z = 0.18; head.add(eyeR);
+const ENT = BE.entity({ HIP, LEAN, MOUTH, headAt: HEAD_POS, coarse: TOUCH || SET.gfx === 'low' });
+const ent = ENT.root; scene.add(ent);
+const { legL, legR, kneeL, kneeR, footL, footR, upper, armL, armR, elbowL, elbowR, handL, handR, neck: neckG, head } = ENT.bones, jaw = ENT.jaw;
+upper.rotation.x = LEAN; neckG.rotation.x = -0.55; head.rotation.copy(HEAD_ROT);
+const JAW_SHUT = 0.08;                                  // it never quite closes
+// the eyes sit deep in the sockets: pale, yellowing and bloodshot at the edges, with a thin black pupil that is always on you
+const texEye = canvasTex(64, 32, (g, w, h) => {
+  const r = rngTex(61), s = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w * 0.55);
+  s.addColorStop(0, '#fbf8ee'); s.addColorStop(0.55, '#e8dcb4'); s.addColorStop(1, '#8a3a22');
+  g.fillStyle = s; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(150,20,14,.75)'; g.lineWidth = 1;
+  for (let i = 0; i < 14; i++) { const sx = r() < 0.5 ? 0 : w; let x = sx, y = r() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (sx ? -1 : 1) * (3 + r() * 5); y += (r() - 0.5) * 6; g.lineTo(x, y); } g.stroke(); }
+  g.fillStyle = '#000'; g.fillRect(w / 2 - 3, 3, 6, h - 6);
+}, false);
+const eyeTexMat = new THREE.MeshBasicMaterial({ map: texEye, fog: false });
+const eyeGeo = new THREE.SphereGeometry(0.0135, 16, 10); // the picture is laid on from the front
+{ const p = eyeGeo.attributes.position, u = eyeGeo.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, 0.5 - p.getX(i) / 0.029, 0.5 + p.getY(i) / 0.029); eyeGeo.scale(1, 0.66, 0.8); }
+const eyeL = new THREE.Mesh(eyeGeo, eyeTexMat); eyeL.position.set(ENT.EY[0][0], ENT.EY[0][1] - 0.004, -0.0735); eyeL.rotation.z = -0.2; head.add(eyeL);
+const eyeR = new THREE.Mesh(eyeGeo, eyeTexMat); eyeR.position.set(ENT.EY[1][0], ENT.EY[1][1] - 0.004, -0.0735); eyeR.rotation.z = 0.25; eyeR.scale.set(0.85, 0.85, 1); head.add(eyeR);
+const EYE_RS = 0.85;
 function resetEntPose() { // undoes the catch lunge, which lifts the head off the neck
   if (head.parent !== neckG) neckG.add(head);
   head.position.copy(HEAD_POS); head.rotation.copy(HEAD_ROT); head.scale.set(1, 1, 1);
-  eyeL.scale.set(1, 1, 1); eyeR.scale.set(1, 1, 1); neck.visible = true;
+  eyeL.scale.set(1, 1, 1); eyeR.scale.set(EYE_RS, EYE_RS, 1); ENT.face.value = 0;
+  jaw.rotation.set(-JAW_SHUT, 0, 0); jaw.position.set(0, MOUTH, 0.065);
   upper.rotation.x = LEAN; armL.rotation.set(-LEAN, 0, 0); armR.rotation.set(-LEAN, 0, 0);
+  legL.rotation.x = 0.1; legR.rotation.x = -0.04; kneeL.rotation.x = -0.22; kneeR.rotation.x = -0.1; elbowL.rotation.x = 0.16; elbowR.rotation.x = 0.1;
+  handL.rotation.x = handR.rotation.x = 0.1; plantFeet();
+}
+// its lower foot always stands on the carpet, however its legs are bent
+const THIGH = -kneeL.position.y, SHIN = -footL.position.y, SOLE = HIP - THIGH - SHIN;
+function plantFeet() {
+  const a = THIGH * Math.cos(legL.rotation.x) + SHIN * Math.cos(legL.rotation.x + kneeL.rotation.x), b = THIGH * Math.cos(legR.rotation.x) + SHIN * Math.cos(legR.rotation.x + kneeR.rotation.x);
+  ent.position.y = Math.max(a, b) + SOLE - HIP;
+  footL.rotation.x = -(legL.rotation.x + kneeL.rotation.x) * 0.8; footR.rotation.x = -(legR.rotation.x + kneeR.rotation.x) * 0.8;
 }
 const entShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), new THREE.MeshBasicMaterial({ map: texShadow, transparent: true, depthWrite: false, fog: true }));
 entShadow.rotation.x = -Math.PI / 2; entShadow.position.y = 0.01; scene.add(entShadow);
 ent.visible = false; entShadow.visible = false;
-// The glimpse: the same shape standing still at the far end of a corridor, as two merged meshes (body, eyes). It is not
-// the entity and can't hurt you; it is there to be seen, and gone when you look too long or come close.
+// The glimpse: the same shape standing still at the far end of a corridor, in one flat picture of itself. It is not the
+// entity and can't hurt you; it is there to be seen, and gone when you look too long or come close.
 const appG = new THREE.Group(); scene.add(appG); appG.visible = false;
-function bakeMerged(root, mat) { // the meshes of root that use mat, in root's space, as one geometry
-  root.updateMatrixWorld(true);
-  const pos = [], nrm = [];
-  root.traverse((o) => {
-    if (!o.isMesh || o.material !== mat) return;
-    const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
-    g.applyMatrix4(o.matrixWorld);
-    pos.push(...g.attributes.position.array); nrm.push(...g.attributes.normal.array); g.dispose();
-  });
-  const out = new THREE.BufferGeometry();
-  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  out.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
-  out.computeBoundingSphere();
-  return out;
+function glimpsePose() {
+  head.rotation.set(0.6, 0.25, 0.62); armL.rotation.set(-LEAN, 0, 0.05); armR.rotation.set(-LEAN, 0, -0.05); // a harder tilt for the glimpse
+  jaw.rotation.x = -0.5; ent.updateMatrixWorld(true);   // and its mouth hanging open
 }
-head.rotation.set(0.6, 0.25, 0.62); armL.rotation.set(-LEAN, 0, 0.05); armR.rotation.set(-LEAN, 0, -0.05); // a harder tilt for the glimpse
-// unlit and unfogged, so at the end of a hallway it is a flat black cut-out, blacker than anything around it
-appG.add(new THREE.Mesh(bakeMerged(ent, entMat), new THREE.MeshBasicMaterial({ color: 0x000000, fog: false })), new THREE.Mesh(bakeMerged(ent, eyeMat), eyeMat));
+glimpsePose();
+// unlit and unfogged, so at the end of a hallway it is a flat black cut-out, blacker than anything around it, with its
+// eyes and a faint grin
+for (const e of [eyeL, eyeR]) { const m = new THREE.Mesh(eyeGeo, new THREE.MeshBasicMaterial({ color: PAL.eye, fog: false })); e.matrixWorld.decompose(m.position, m.quaternion, m.scale); appG.add(m); }
 resetEntPose();
+// Its skin takes a moment to work out, so that is done a few milliseconds a frame while the menu is up, and whatever is
+// left when a run starts is finished then. The glimpse is copied from it once it is whole.
+let entWhole = false;
+const HELD = BE.held(); HELD.group.visible = false; cam.add(HELD.group);
+function growEnt(ms) {
+  if (entWhole || !ENT.grow(ms) || !HELD.grow(ms)) return; entWhole = true;
+  const p = ent.position.clone(), r = ent.rotation.y; ent.position.set(0, 0, 0); ent.rotation.y = 0; glimpsePose();
+  appG.add(new THREE.Mesh(ENT.ghost(), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }))); resetEntPose(); ent.position.copy(p); ent.rotation.y = r;
+  renderer.compile(scene, cam);
+}
 
 // ---------- audio (all synthesised) ----------
 const AU = { ctx: null };
@@ -792,6 +650,14 @@ function tone(freq, dur, vol, type, pan, freqEnd, delay) {
   const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
   o.connect(g); g.connect(panNode(pan)); o.start(t); o.stop(t + dur + 0.05);
 }
+function swell(dur, f0, f1, vol, pan, delay, q) { // filtered noise that fades in and out, its band sliding f0 -> f1
+  if (!AU.ctx || vol < 0.002) return;
+  const c = AU.ctx, t = c.currentTime + (delay || 0), s = c.createBufferSource(); s.buffer = AU.noise;
+  const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q || 1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.4); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+  s.connect(f); f.connect(g); g.connect(panNode(pan));
+  s.start(t, Math.random() * 0.8); s.stop(t + dur + 0.05);
+}
 const SFX = {
   step(kind) { noiseHit(0.09, 420 + Math.random() * 160, kind === 2 ? 0.2 : kind === 0 ? 0.035 : 0.1); },
   entStep(dist, pan, muffled) {
@@ -829,12 +695,25 @@ const SFX = {
     const from = Math.random() < 0.5 ? -1 : 1, n = 7 + (Math.random() * 5 | 0);
     for (let i = 0; i < n; i++) { const d = i * (0.1 + Math.random() * 0.07); noiseHit(0.09 + Math.random() * 0.08, 1500 + Math.random() * 2400, 0.06, from * (1 - 2 * i / n), 'bandpass', 7, d); }
   },
+  // its breathing: a slow wet pull in, then a ragged rattling breath out (muffled through walls, softer with Gentler scare)
+  breath(dist, pan, muffled, soft) {
+    if (!AU.ctx) return;
+    const v = Math.pow(Math.max(0, 1 - dist / 15), 2) * (muffled ? 0.35 : 1) * (soft ? 0.6 : 1) * 0.5, top = muffled ? 0.5 : 1;
+    swell(0.75, 500, 1300 * top, v * 0.8, pan, 0, 4);
+    swell(1.0, 1000 * top, 260, v, pan, 0.85, 2.5);
+    for (let i = 0; i < 9; i++) noiseHit(0.05, 240, v * (0.7 - i * 0.05), pan, 'lowpass', 0, 0.9 + i * 0.075 + Math.random() * 0.02);
+  },
+  // its jaw clicking, quick and dry
+  clicks(dist, pan, muffled) {
+    const v = Math.pow(Math.max(0, 1 - dist / 12), 2) * (muffled ? 0.3 : 1) * 0.2, n = 3 + (Math.random() * 6 | 0);
+    for (let i = 0; i < n; i++) { const d = i * (0.04 + Math.random() * 0.05); noiseHit(0.025, muffled ? 900 : 2600, v, pan, 'bandpass', 3, d); tone(muffled ? 300 : 900, 0.02, v * 0.4, 'square', pan, null, d); }
+  },
   win() { [262, 330, 392, 523].forEach((f, i) => tone(f, 1.2, 0.08, 'sine', 0, null, i * 0.12)); }
 };
 
 // ---------- game state ----------
 const G = { state: 'menu', t: 0, tapes: 0, unlocked: false, diff: DIFFS[SET.diff] || DIFFS[1], walked: 0, listenCd: 0, listenT: 0, catchT: 0, intro: 0, whisperT: 5, heartT: 0, chaseAmt: 0,
-  pulse: 0, near: 0, evT: 25, humCut: 0, ambK: 1, lunge: false };
+  pulse: 0, near: 0, evT: 25, humCut: 0, lunge: false };
 // lights forced off by events: panel i is dark while LSTART[i] <= clk < LOFF[i], then stutters back on (clk: play time)
 const LSTART = new Float32Array(N * N), LOFF = new Float32Array(N * N);
 let clk = 0;
@@ -842,7 +721,7 @@ let clk = 0;
 const AP = { on: false, t: 0, seen: 0, limit: 0.6, cell: -1, x: 0, z: 0, cd: 30 };
 const P = { x: 0, z: 0, yaw: 0, pitch: 0, eye: 1.6, crouch: false, run: false, light: false, sta: 1, tired: false, san: 100, bat: 100, stride: 0, bob: 0, speed: 0 };
 const EN = { x: 0, z: 0, yaw: 0, state: 'wander', path: [], pi: 0, tx: 0, tz: 0, repath: 0, seeT: 0, sees: false, lost: 0, stepT: 0, phase: 0, twitch: 0, searchT: 0, lastX: 0, lastZ: 0,
-  rx: 0, rz: 0, ryaw: 0, stut: 0, glint: 0, glintT: 4 };
+  rx: 0, rz: 0, ryaw: 0, stut: 0, glint: 0, glintT: 4, stare: 0, breathT: 2 };
 let EXIT = { x: 0, z: 0 };
 
 function cellCentre(c) { return [((c % N) + 0.5) * C, (((c / N) | 0) + 0.5) * C]; }
@@ -866,7 +745,7 @@ function newRun(seed) {
   EXIT = { x: (ex + 0.5) * C + ox * (C / 2 - T / 2 - 0.01), z: (ez + 0.5) * C + oz * (C / 2 - T / 2 - 0.01), cell: bc };
   exitG.position.set(EXIT.x, 0, EXIT.z);
   exitG.rotation.y = Math.atan2(-ox, -oz);
-  signMat.color.setHex(PAL.exitDim); exitGlow.material.opacity = 0.18; exitLight.material.opacity = 0;
+  lightExit(false);
   // tapes spread out: each as far as it can be from the start and the tapes before it
   const chosen = [[START[0], START[1]], [ex, ez]];
   for (let i = 0; i < TAPES; i++) {
@@ -896,11 +775,12 @@ function newRun(seed) {
   // entity: far away on foot
   let ec = 0, eb = -1;
   for (let i = 0; i < N * N; i++) { const s = dist[i] * (0.6 + r() * 0.4); if (dist[i] >= 12 && s > eb) { eb = s; ec = i; } }
-  [EN.x, EN.z] = cellCentre(ec); EN.rx = EN.x; EN.rz = EN.z; EN.state = 'wander'; EN.path = []; EN.pi = 0; EN.repath = 0; EN.sees = false; EN.lost = 0; EN.yaw = 0;
+  [EN.x, EN.z] = cellCentre(ec); EN.rx = EN.x; EN.rz = EN.z; EN.state = 'wander'; EN.path = []; EN.pi = 0; EN.repath = 0; EN.sees = false; EN.lost = 0; EN.yaw = 0; EN.stare = 0;
   ent.visible = true; entShadow.visible = true;
+  dressLevel(seed);
   G.t = 0; G.tapes = 0; G.unlocked = false; G.walked = 0; G.listenCd = 0; G.listenT = 0; G.catchT = 0; G.intro = RM ? 0 : 0.8; G.chaseAmt = 0;
   G.diff = DIFFS[SET.diff] || DIFFS[1];
-  G.pulse = 0; G.near = 0; G.evT = 22 + r() * 12; G.humCut = 0; G.ambK = 1; G.lunge = false;
+  G.pulse = 0; G.near = 0; G.evT = 22 + r() * 12; G.humCut = 0; G.lunge = false;
   LSTART.fill(0); LOFF.fill(0); clk = 0;
   AP.on = false; AP.cell = -1; AP.cd = 20 + r() * 15; appG.visible = false;
   resetEntPose();
@@ -1044,12 +924,12 @@ document.querySelectorAll('[data-diff]').forEach((b) => b.addEventListener('clic
 }));
 document.querySelectorAll('[data-diff]').forEach((o) => o.setAttribute('aria-pressed', String(+o.dataset.diff === SET.diff)));
 $('sens').value = SET.sens; $('sens').addEventListener('input', (e) => { SET.sens = +e.target.value; saveSet(); });
-$('gfx').value = SET.gfx; $('gfx').addEventListener('change', (e) => { SET.gfx = e.target.value; saveSet(); resize(); });
+$('gfx').value = SET.gfx; $('gfx').addEventListener('change', (e) => { SET.gfx = e.target.value; saveSet(); resize(); BE.setTier(SET.gfx !== 'low', SET.gfx !== 'low' && !TOUCH); });
 $('gentle').checked = !!SET.gentle; $('gentle').addEventListener('change', (e) => { SET.gentle = e.target.checked; saveSet(); });
 refreshBest();
 let menuSeeded = false;
 function startGame(fresh) {
-  auInit();
+  auInit(); growEnt();
   if (fresh || !menuSeeded) newRun((Math.random() * 2147483647) | 0);
   menuSeeded = false;
   newRunReset();
@@ -1184,7 +1064,8 @@ function entUpdate(dt) {
     [gx, gz] = cellCentre(EN.path[EN.pi]);
     if (Math.hypot(gx - EN.x, gz - EN.z) < 0.5) { EN.pi++; if (EN.pi < EN.path.length) [gx, gz] = cellCentre(EN.path[EN.pi]); else { gx = EN.tx; gz = EN.tz; } }
   } else { gx = EN.tx; gz = EN.tz; }
-  const sp = entSpeed(), mx = gx - EN.x, mz = gz - EN.z, md = Math.hypot(mx, mz);
+  if (EN.stare > 0) EN.stare -= dt;
+  const sp = EN.stare > 0 ? 0 : entSpeed(), mx = gx - EN.x, mz = gz - EN.z, md = Math.hypot(mx, mz);
   let moved = 0;
   if (md > 0.05) {
     const s = Math.min(md, sp * dt); EN.x += mx / md * s; EN.z += mz / md * s; moved = s;
@@ -1201,30 +1082,46 @@ function entUpdate(dt) {
   if (RM || EN.stut <= 0) {
     EN.stut = hunting ? 0.05 + Math.random() * 0.07 : (Math.random() < 0.12 ? 0.45 + Math.random() * 0.4 : 0.09 + Math.random() * 0.14);
     const sw = Math.sin(EN.phase), run = hunting ? 1 : 0.55, jit = RM ? 0 : 1, reach = EN.state === 'chase' ? -0.75 : 0;
-    legL.rotation.x = sw * 0.55 * run; legR.rotation.x = -sw * 0.55 * run;
+    const cw = Math.cos(EN.phase);
+    legL.rotation.x = sw * 0.55 * run + 0.06; legR.rotation.x = -sw * 0.55 * run + 0.06;
+    kneeL.rotation.x = -(0.12 + 0.85 * Math.max(0, cw)) * run; kneeR.rotation.x = -(0.12 + 0.85 * Math.max(0, -cw)) * run;
+    elbowL.rotation.x = 0.12 + 0.28 * run + Math.random() * 0.25 * jit; elbowR.rotation.x = 0.12 + 0.28 * run + Math.random() * 0.25 * jit;
+    handL.rotation.x = (Math.random() - 0.35) * 0.7 * jit; handR.rotation.x = (Math.random() - 0.35) * 0.7 * jit; handL.rotation.y = Math.random() * 0.5 * jit; handR.rotation.y = -Math.random() * 0.5 * jit;
+    plantFeet();
     armL.rotation.x = -LEAN - sw * 0.35 * run + reach + (Math.random() - 0.5) * 0.3 * jit;
     armR.rotation.x = -LEAN + sw * 0.35 * run + reach + (Math.random() - 0.5) * 0.3 * jit;
     armL.rotation.z = 0.04 + Math.random() * 0.12 * jit; armR.rotation.z = -0.04 - Math.random() * 0.12 * jit;
     upper.rotation.x = LEAN - (hunting ? 0.22 : 0) + (Math.random() - 0.5) * 0.1 * jit;
     // the head hangs at a wrong angle, snaps to new ones, and turns to watch you when you are near
     if (EN.twitch <= 0 && !RM) { EN.twitch = 0.6 + Math.random() * 2.2; head.rotation.z = HEAD_ROT.z + (Math.random() - 0.5) * 1.0; }
+    if (EN.stare > 0) head.rotation.z = RM ? HEAD_ROT.z : 0.05 + (Math.random() - 0.5) * 0.08;
+    // the jaw hangs and works on its own, gapes while it hunts you, and opens all the way while it stares at you
+    jaw.rotation.x = -(EN.stare > 0 ? 0.95 : RM ? (hunting ? 0.45 : JAW_SHUT) : hunting ? 0.42 + Math.random() * 0.4
+      : Math.random() < 0.22 ? 0.14 + Math.random() * 0.3 : JAW_SHUT + Math.random() * 0.05);
     let hy = 0;
-    if (d < 18) { hy = Math.atan2(-(P.x - EN.x), -(P.z - EN.z)) - EN.yaw; while (hy > Math.PI) hy -= 2 * Math.PI; while (hy < -Math.PI) hy += 2 * Math.PI; hy = Math.max(-1.2, Math.min(1.2, hy)); }
+    if (d < 18 || EN.stare > 0) { hy = Math.atan2(-(P.x - EN.x), -(P.z - EN.z)) - EN.yaw; while (hy > Math.PI) hy -= 2 * Math.PI; while (hy < -Math.PI) hy += 2 * Math.PI; hy = Math.max(-1.2, Math.min(1.2, hy)); }
     head.rotation.y = hy;
     EN.rx = EN.x; EN.rz = EN.z; EN.ryaw = EN.yaw;
   }
-  ent.position.set(EN.rx, 0, EN.rz); ent.rotation.y = EN.ryaw;
+  ent.position.x = EN.rx; ent.position.z = EN.rz; ent.rotation.y = EN.ryaw;
   entShadow.position.set(EN.rx, 0.012, EN.rz);
   // its eyes: always when it is close or chasing, otherwise only a glint now and then down the dark
   EN.glintT -= dt; EN.glint -= dt;
   if (EN.glintT <= 0) { EN.glintT = 3 + Math.random() * 7; EN.glint = 0.25 + Math.random() * 0.3; }
   eyeL.visible = eyeR.visible = d < 13 || EN.state === 'chase' || EN.glint > 0;
+  // its breath, wet and ragged, and the clicking of its jaw: only close by, faster while it hunts you
+  EN.breathT -= dt;
+  if (EN.breathT <= 0) {
+    EN.breathT = hunting ? 0.95 + Math.random() * 0.4 : 2.3 + Math.random() * 1.8;
+    if (d < 15) { const pan = Math.sin(relAngle(EN.x, EN.z)), muf = !los(EN.x, EN.z, P.x, P.z); SFX.breath(d, pan, muf, SET.gentle); if (d < 11 && Math.random() < (hunting ? 0.5 : 0.3)) SFX.clicks(d, pan, muf); }
+  }
   // footsteps you can hear through the walls (muffled)
   EN.stepT -= moved;
   if (EN.stepT <= 0) { EN.stepT = EN.state === 'chase' ? 1.3 : 0.95; SFX.entStep(d, Math.sin(relAngle(EN.x, EN.z)), !los(EN.x, EN.z, P.x, P.z)); }
   if (d < 0.95 && !grace) caught();
 }
 function chaseStart() {
+  EN.stare = 0.55; EN.stut = 0;                          // it stops dead, turns its face to you and opens its mouth, then comes
   toast('<span style="color:var(--danger)">Run</span>', 1.2);
   SFX.sting(SET.gentle);
   if (!RM) shake = 0.5;
@@ -1232,6 +1129,20 @@ function chaseStart() {
 
 // ---------- caught and won ----------
 let shake = 0;
+// static over the view: faint all the time, heavy as it nears and when it has you (faint and still with reduced motion)
+const grainEl = $('grain');
+(function () {
+  const c = document.createElement('canvas'); c.width = c.height = 96;
+  const g = c.getContext('2d'), im = g.createImageData(96, 96);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() < 0.5 ? 0 : 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = Math.random() * 200 | 0; }
+  g.putImageData(im, 0, 0); grainEl.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+})();
+let grainO = -1;
+function grainUpdate(o) {
+  o = Math.round(Math.min(RM ? 0.05 : 0.3, o) * 100) / 100;
+  if (o !== grainO) { grainO = o; grainEl.style.opacity = o; }
+  if (!RM && o > 0) grainEl.style.backgroundPosition = (Math.random() * 96 | 0) + 'px ' + (Math.random() * 96 | 0) + 'px';
+}
 const _hv = new THREE.Vector3(), _hf = new THREE.Vector3();
 function caught() {
   G.state = 'caught'; G.catchT = 0;
@@ -1243,12 +1154,12 @@ function caught() {
   const fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw), at = soft ? 0.75 : 1.15;
   EN.x = P.x + fx * at; EN.z = P.z + fz * at; EN.yaw = Math.atan2(fx, fz);
   EN.rx = EN.x; EN.rz = EN.z; EN.ryaw = EN.yaw;
-  ent.position.set(EN.x, 0, EN.z); ent.rotation.y = EN.yaw; entShadow.position.set(EN.x, 0.012, EN.z);
+  ent.position.x = EN.x; ent.position.z = EN.z; ent.rotation.y = EN.yaw; entShadow.position.set(EN.x, 0.012, EN.z);
   resetEntPose();
   armL.rotation.x = armR.rotation.x = -LEAN - 1.15; armL.rotation.z = 0.25; armR.rotation.z = -0.25;
   eyeL.visible = eyeR.visible = true;
   G.lunge = !soft;
-  if (G.lunge) { ent.updateMatrixWorld(true); scene.attach(head); _hf.copy(head.position); neck.visible = false; }
+  if (G.lunge) { ent.updateMatrixWorld(true); scene.attach(head); _hf.copy(head.position); } // (its neck is skinned to the head, so it stretches after it)
   else head.rotation.set(0, 0, 0);
   if (soft) SFX.thud(); else { SFX.scream(); shake = 1; }
 }
@@ -1257,21 +1168,25 @@ function caughtUpdate(dt) {
   const fl = $('flash');
   if (G.lunge) {
     const k = Math.min(1, Math.max(0, (G.catchT - 0.12) / 0.17)), e = k * k * (3 - 2 * k);
-    _hv.set(P.x - Math.sin(P.yaw) * 0.5, P.eye + 0.04, P.z - Math.cos(P.yaw) * 0.5);
+    _hv.set(P.x - Math.sin(P.yaw) * 0.35, P.eye + 0.02, P.z - Math.cos(P.yaw) * 0.35);
     head.position.lerpVectors(_hf, _hv, e);
     if (k > 0) { head.position.x += (Math.random() - 0.5) * 0.012; head.position.y += (Math.random() - 0.5) * 0.012; }
     head.lookAt(cam.position); head.rotateY(Math.PI); head.rotateZ(0.3 * (1 - e) + 0.12);
-    eyeL.scale.set(1 + e * 0.25, 1 + e * 0.6, 1); eyeR.scale.set(1 + e * 0.25, 1 + e * 0.6, 1);
+    eyeL.scale.set(1 + e * 0.25, 1 + e * 0.6, 1); eyeR.scale.set(EYE_RS * (1 + e * 0.25), EYE_RS * (1 + e * 0.6), 1);
+    ENT.face.value = e * 0.55;
+    jaw.rotation.x = -(JAW_SHUT + e * 1.05 + (k > 0 ? Math.random() * 0.12 : 0)); jaw.position.y = MOUTH - e * 0.035; // it unhinges
     const lookPitch = Math.atan2(head.position.y - P.eye, Math.max(0.2, Math.hypot(head.position.x - P.x, head.position.z - P.z)));
     P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 14);
     fl.style.opacity = G.catchT < 0.95 ? 0 : 1;
     $('red').style.opacity = Math.max(0, 0.9 - G.catchT * 0.6).toFixed(2);
   } else {
+    jaw.rotation.x = -(JAW_SHUT + Math.min(1, G.catchT / 1.2) * 0.3);   // its mouth falls slowly open
     const lookPitch = Math.atan2(2.55 - P.eye, 0.75);
     P.pitch += (lookPitch - P.pitch) * Math.min(1, dt * 9);
     fl.style.opacity = Math.min(1, G.catchT / 0.8);
     $('red').style.opacity = 0;
   }
+  grainUpdate(G.lunge ? 0.08 + G.catchT * 0.2 : 0.05);
   applyCamera(dt);
   if (G.catchT > 1.6) { endGame(false); fl.style.opacity = 0; }
 }
@@ -1392,7 +1307,7 @@ function update(dt) {
   for (let i = 0; i < TAPES; i++) {
     const t = tapes[i]; if (t.userData.taken) continue;
     const dd = Math.hypot(t.position.x - P.x, t.position.z - P.z);
-    t.userData.glow.material.opacity = 0.55 + Math.sin(G.t * 3 + i) * 0.25;
+    t.userData.glow.material.opacity = (0.55 + Math.sin(G.t * 3 + i) * 0.25) * Math.max(0.16, Math.min(1, (dd - 1) / 5)); // a beacon from far off, not a glare in your face
     t.userData.tick -= dt;
     if (t.userData.tick <= 0) { t.userData.tick = 1.4; if (dd < 24) SFX.tick(dd, Math.sin(relAngle(t.position.x, t.position.z))); }
     if (dd < 1.0) {
@@ -1404,7 +1319,7 @@ function update(dt) {
       if (EN.state !== 'chase' && G.t > G.diff.grace * 0.5) { EN.state = 'investigate'; EN.tx = P.x; EN.tz = P.z; EN.repath = 0; }
       if (G.tapes === TAPES) {
         G.unlocked = true; SFX.unlock();
-        signMat.color.setHex(PAL.exit); exitGlow.material.opacity = 0.9; exitLight.material.opacity = 0.22;
+        lightExit(true);
         toast('<span style="color:var(--exit)">Somewhere, a door unlocked</span><small>Find the green EXIT sign.</small>', 3.5);
       } else toast('Tape ' + G.tapes + ' of ' + TAPES + '<small>It heard that.</small>', 2.2);
       hudObjective();
@@ -1412,7 +1327,8 @@ function update(dt) {
   }
   for (const w of waters) {
     if (w.userData.taken) continue;
-    if (Math.hypot(w.position.x - P.x, w.position.z - P.z) < 0.9) {
+    const dw = Math.hypot(w.position.x - P.x, w.position.z - P.z); w.userData.glow.material.opacity = Math.max(0.12, Math.min(1, (dw - 1) / 5));
+    if (dw < 0.9) {
       w.userData.taken = true; w.visible = false; P.san = Math.min(100, P.san + 40); SFX.drink();
       toast('Almond water<small>Sanity +40</small>', 1.8);
     }
@@ -1460,6 +1376,7 @@ function update(dt) {
   // the edges close in with low sanity and as it nears, and throb with the heartbeat (steady with reduced motion)
   const v = Math.min(1, 0.45 + (1 - P.san / 100) * 0.4 + G.near * 0.2 + (RM ? 0 : G.pulse * 0.22));
   $('vig').style.opacity = v.toFixed(2);
+  grainUpdate(0.02 + G.near * G.near * 0.16 + (1 - P.san / 100) * 0.06);
   $('red').style.opacity = (G.chaseAmt * (RM ? 0.4 : 0.55 + Math.sin(G.t * 7) * 0.2)).toFixed(2);
   applyCamera(dt);
 }
@@ -1477,9 +1394,21 @@ function applyCamera(dt) {
   if (!RM && P.san < 20 && G.state === 'play') warp = Math.sin(G.t * 1.3) * (20 - P.san) / 20 * 0.06;
   cam.rotation.set(P.pitch + sy, P.yaw + sx, warp);
 }
-// lights: two point lights at the nearest working panels; panels flicker, worse near it
-let lightPick = 0;
-const _near = [];
+// the flashlight in your hand: it lags behind as you turn, rides your steps, sinks when it is off and drops when you are caught
+const HOLD = { yaw: 0, pitch: 0, x: 0, y: 0, down: 1 };
+function holdTorch(dt) {
+  const g = HELD.group, on = P.light && P.bat > 0, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), e = Math.min(1, dt * 9);
+  g.visible = G.state === 'play' || G.state === 'pause' || G.state === 'caught'; if (!g.visible) { HOLD.down = 1; return; }
+  HOLD.down += ((G.state === 'caught' || G.intro > 0 ? 1 : on ? 0 : 0.2) - HOLD.down) * Math.min(1, dt * (G.state === 'caught' ? 5 : 7));
+  if (!RM && dt > 0) { HOLD.x += (Math.max(-1, Math.min(1, wrap(P.yaw - HOLD.yaw) / dt * 0.25)) - HOLD.x) * e; HOLD.y += (Math.max(-1, Math.min(1, (P.pitch - HOLD.pitch) / dt * 0.25)) - HOLD.y) * e; }
+  HOLD.yaw = P.yaw; HOLD.pitch = P.pitch;
+  const s = RM ? 0 : Math.min(1, P.speed / 3), half = 0.44 * Math.tan(cam.fov * Math.PI / 360), side = half * cam.aspect, x = Math.min(0.2, side * 0.62);
+  g.position.set(x + HOLD.x * 0.016 + Math.cos(P.bob * 0.5) * 0.007 * s, -half * (cam.aspect < 1 ? 0.8 : 0.7) - HOLD.y * 0.012 - Math.abs(Math.sin(P.bob * 0.5)) * 0.009 * s - HOLD.down * 0.26, -0.44);
+  g.scale.setScalar(Math.min(1, 0.52 + cam.aspect * 0.36)); // smaller on a phone held upright
+  g.rotation.set(0.10 - HOLD.down * 0.5 - HOLD.y * 0.05, 0.16 + HOLD.x * 0.05, Math.cos(P.bob * 0.5) * 0.02 * s);
+  HELD.lit(torch.intensity / 1.9);
+}
+// lights: panels flicker, worse near it
 function updateLights(dt) {
   const t = performance.now() / 1000;
   const dE = ent.visible ? Math.hypot(EN.x - cam.position.x, EN.z - cam.position.z) : 99;
@@ -1488,12 +1417,11 @@ function updateLights(dt) {
     if (PAN[i] === 1) continue;
     const cx = ((i % N) + 0.5) * C, cz = (((i / N) | 0) + 0.5) * C;
     const de = ent.visible ? Math.hypot(EN.x - cx, EN.z - cz) : 99;
-    let lv = 1;
+    let lv = 1, room = 1;
     // forced off by an event, then stuttering back on; dead right around it (it drinks the light); flickering harder
     // the closer it is; steady and dim instead of flickering with reduced motion
-    if (clk >= LSTART[i] && clk < LOFF[i]) lv = 0;
-    else if (de < 4.5) lv = 0;
-    else if (LOFF[i] > 0 && clk >= LOFF[i] && clk < LOFF[i] + 0.5) lv = RM ? 0.5 : (Math.sin(t * 53 + i) > 0 ? 1 : 0.1);
+    if ((clk >= LSTART[i] && clk < LOFF[i]) || de < 4.5) lv = room = 0;
+    else if (LOFF[i] > 0 && clk >= LOFF[i] && clk < LOFF[i] + 0.5) { lv = RM ? 0.5 : (Math.sin(t * 53 + i) > 0 ? 1 : 0.1); room = 0.5; }
     else if (PAN[i] === 2 || de < 13 || i === AP.cell) {
       if (RM) lv = de < 13 ? 0.35 : 0.5;
       else {
@@ -1501,30 +1429,12 @@ function updateLights(dt) {
         const thr = de < 13 ? -0.6 + (13 - de) / 8.5 * 1.5 : i === AP.cell ? 0 : -0.6;
         lv = n > thr ? 1 : 0.12;
       }
+      room = RM ? lv : (de < 13 ? 0.42 : 0.62) + 0.36 * lv;
     }
-    if (setPanel(i, lv)) changed = true;
+    if (setPanel(i, lv, room, dt)) changed = true;
   }
-  if (changed && panels.instanceColor) panels.instanceColor.needsUpdate = true;
-  lightPick -= dt;
-  if (lightPick <= 0) {
-    lightPick = 0.2;
-    const px = Math.floor(cam.position.x / C), pz = Math.floor(cam.position.z / C);
-    _near.length = 0;
-    for (let z = pz - 3; z <= pz + 3; z++) for (let x = px - 3; x <= px + 3; x++) {
-      if (x < 0 || z < 0 || x >= N || z >= N || PAN[idx(x, z)] === 1) continue;
-      const cx = (x + 0.5) * C, cz = (z + 0.5) * C;
-      _near.push([Math.hypot(cx - cam.position.x, cz - cam.position.z), cx, cz, idx(x, z)]);
-    }
-    _near.sort((a, b) => a[0] - b[0]);
-    for (let k = 0; k < 2; k++) { const n = _near[k]; if (n) { pl[k].position.set(n[1], H - 0.35, n[2]); pl[k].userData.i = n[3]; } else pl[k].userData.i = -1; }
-  }
-  const lowG = SET.gfx === 'low';
-  for (let k = 0; k < 2; k++) { const i = pl[k].userData.i; pl[k].intensity = lowG || i == null || i < 0 ? 0 : 0.6 * (panelLevel[i] > 0.5 ? 1 : 0.15); }
-  const near = Math.max(0, 1 - dE / 12);
-  // the room goes darker when the panel over you is out
-  const pc = Math.max(0, Math.min(N - 1, Math.floor(cam.position.x / C))) + Math.max(0, Math.min(N - 1, Math.floor(cam.position.z / C))) * N;
-  G.ambK += ((G.state === 'play' && PAN[pc] !== 1 && panelLevel[pc] < 0.2 ? 0.5 : 1) - G.ambK) * Math.min(1, dt * 4);
-  amb.intensity = AMB * G.ambK * (1 - near * 0.4) * (near > 0.2 && !RM && Math.sin(t * 23) > 0.6 ? 0.8 : 1);
+  if (changed) ROOMS.flush();
+  BE.U.uDim.value = 1 - Math.max(0, 1 - dE / 12) * 0.3;   // everything sinks a little as it comes close
   if (P.light && P.bat < 12 && !RM) torch.intensity = Math.random() < 0.15 ? 0.3 : 1.9;
 }
 function updateAudio(dt) {
@@ -1552,6 +1462,19 @@ function attract(dt) {
   cam.position.set(P.x, 1.6, P.z); cam.rotation.set(P.pitch, P.yaw, 0);
 }
 
+// what the shared light needs to know this frame, the flashlight's shadows, then the picture
+const MOTES = RM ? null : BE.motes(TOUCH ? 140 : 260); if (MOTES) scene.add(MOTES);
+const TORCH = BE.torch(renderer, scene), _tp = new THREE.Vector3(), _td = new THREE.Vector3();
+BE.U.uFog.value.set((PAL.fog >> 16) / 255, (PAL.fog >> 8 & 255) / 255, (PAL.fog & 255) / 255);
+BE.setTier(SET.gfx !== 'low', SET.gfx !== 'low' && !TOUCH);
+function draw() {
+  cam.updateMatrixWorld(); BE.U.uEye.value.copy(cam.position); BE.U.uT.value = performance.now() / 1000 % 1000;
+  _tp.set(0.17, -0.17, -0.05).applyMatrix4(cam.matrixWorld); _td.set(0, -0.15, -4).applyMatrix4(cam.matrixWorld).sub(_tp).normalize();
+  TORCH.aim(_tp, _td); TORCH.power(torch.intensity * 2.2);
+  TORCH.shade();
+  if (MOTES) { MOTES.visible = SET.gfx !== 'low'; MOTES.userData.px.value = renderer.domElement.height; }
+  renderer.render(scene, cam);
+}
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
@@ -1561,10 +1484,13 @@ function frame(now) {
   if (noteTimer > 0) { noteTimer -= dt; if (noteTimer <= 0) $('note').classList.remove('on'); }
   if (G.state === 'play') update(dt);
   else if (G.state === 'caught') caughtUpdate(dt);
-  else if (G.state === 'menu') attract(dt);
+  else if (G.state === 'menu') { attract(dt); growEnt(5); }
+  if (G.state !== 'play' && G.state !== 'caught') grainUpdate(0);
   updateLights(dt);
   updateAudio(dt);
-  renderer.render(scene, cam);
+  holdTorch(dt);
+  BE.PULSE.value = RM ? 1 : 1 + Math.sin(now / 1000 * 3) * 0.3;
+  draw();
 }
 // first level for the title screen (played as it is when you press Enter)
 newRun((Math.random() * 2147483647) | 0);
@@ -1573,7 +1499,7 @@ ent.visible = false; entShadow.visible = false;
 show('menu');
 requestAnimationFrame(frame);
 // hooks for automated checks only
-if (navigator.webdriver) window.__bre = { info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show, AP, apTry, blackout, randomEvent, resetEntPose, ent, appG };
+if (navigator.webdriver) window.__bre = { renderer, scene, BE, info: () => renderer.info.render, G, P, EN, tapes, waters, get EXIT() { return EXIT; }, ENT, ROOMS, HELD, holdTorch, lightExit, growEnt, newRun, startGame, los, pathTo, BOX: () => BOX, PAN: () => PAN, Ew: () => Ew, Sw: () => Sw, N, C, caught, endGame, setState: (s) => { G.state = s; }, show, AP, apTry, blackout, randomEvent, resetEntPose, ent, appG, cam, head, jaw, setTorch, SFX, AU };
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="backrooms-escape" defer></script>

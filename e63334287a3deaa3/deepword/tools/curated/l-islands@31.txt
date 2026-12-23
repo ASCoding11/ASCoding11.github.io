@@ -97,6 +97,412 @@ mustique
 sint eustatius
 bequia
 isla de mona
+st martins
+saint kitts and nevis|st kitts and nevis
+antigua and barbuda
+trinidad and tobago
+saint vincent and the grenadines|st vincent and the grenadines
+st lucia
+the bahamas
+grand turk
+caicos
+cuba island
+isla de pinos|isle of youth
+hispaniola island
+jamaica island
+puerto rico island
+isla saona
+isla catalina
+isla beata
+cayo arena
+cayo levantado island
+isla cabra
+ile de la tortue
+great exuma
+little exuma
+little abaco
+north andros
+south andros
+long island bahamas
+rum cay
+san salvador
+mayaguana island
+inagua island
+grand bahama island
+new providence island
+eleuthera island
+spanish wells
+russell islands
+current island
+man o war cay
+great guana cay
+treasure cay
+bimini islands|north bimini|south bimini
+gun cay
+chub cay
+whale cay
+little whale cay
+compass cay
+big majors cay|big major cay
+warderick wells
+hawksbill cay
+shroud cay
+little farmers cay
+great harbour cay island
+cayo coco island
+cayo romano
+cayo largo
+cayo santa maria island
+cayo las brujas
+cayo ensenachos
+cayo jutias
+cayo blanco
+cayo iguana
+cayo piedra
+cayo granma
+jardines de la reina
+isla turiguano
+cayo cruz
+cayo largo del sur island
+providencia
+santa catalina colombia
+san andres island
+isla fuerte
+isla mucura
+isla tintipan
+isla grande colombia
+islas del rosario
+isla baru colombia
+cayo bolivar
+johnny cay
+haynes cay
+corn islands|big corn|little corn
+pearl cays nicaragua
+miskito cays
+bay islands
+utila island
+guanaja
+cayos cochinos islands
+swan islands
+caye caulker island
+ambergris caye island
+turneffe islands
+lighthouse reef atoll
+glovers reef atoll
+south water caye
+tobacco caye
+laughing bird caye island
+ranguana caye
+isla contoy
+isla holbox island
+banco chinchorro island
+cayo centro
+isla de cozumel
+bocas del toro
+isla colon
+isla bastimentos
+isla solarte
+isla carenero
+isla popa
+escudo de veraguas
+san blas
+guna yala islands
+isla coche
+isla cubagua
+los roques
+la tortuga venezuela
+la orchila
+la blanquilla
+los testigos
+los frailes
+isla de aves venezuela
+los monjes
+las aves
+gran roque island
+isla de patos
+aruba island
+curacao island
+klein curacao
+klein bonaire island
+trinidad island
+chacachacare island
+monos island
+gaspar grande island
+little tobago island
+goat island tobago
+grenada island
+carriacou island
+petite martinique island
+ronde island grenada
+isle de ronde
+mustique island
+canouan island
+mayreau island
+union island svg
+palm islands
+petit st vincent
+tobago cays islands
+young island
+balliceaux
+barbados island
+pigeon island st lucia
+martinique island
+rocher du diamant
+guadeloupe island
+grande terre
+basse terre
+marie galante island
+les saintes
+terre de haut
+terre de bas
+la desirade island
+petite terre
+dominica island
+antigua island
+sombrero island
+scrub island anguilla
+dog island anguilla
+prickly pear cays anguilla
+st barths
+saint barts island
+ile fourchue island
+anegada island
+norman island bvi
+peter island
+cooper island bvi
+salt island bvi
+ginger island bvi
+beef island bvi
+great camanoe island
+marina cay
+guana island bvi
+necker island bvi
+mosquito island bvi
+great tobago
+little thatch
+great thatch island
+sandy cay
+sandy spit
+saint croix island
+water island usvi
+hassel island usvi
+buck island usvi
+lovango cay
+thatch cay
+great saint james island
+little saint james island
+mona islands
+desecheo
+caja de muertos
+icacos island
+palomino island
+culebrita
+isla verde
+cayman brac island
+little cayman island
+pedro cays
+morant cays jamaica
+lime cay
+providenciales island
+north caicos island
+middle caicos island
+east caicos island
+south caicos island
+west caicos island
+pine cay island
+parrot cay island
+salt cay island
+grand turk island tci
+little water cay
+french cay
+Great Abaco
+Highbourne Cay
+Allens Cay
+Leaf Cay
+Sampson Cay
+Fowl Cay
+Over Yonder Cay
+Little Halls Pond Cay
+Bell Island
+Cave Cay
+Rudder Cut Cay
+Darby Island
+Stocking Island
+Lubbers Quarters
+Tilloo Cay
+Manjack Cay
+Great Sale Cay
+Sweetings Cay
+Deep Water Cay
+Athol Island
+Blue Lagoon Island
+Frazers Hog Cay
+Hoffmans Cay
+Royal Island
+Castle Island
+Little Ragged Island
+Great Isaac Cay
+Lynyard Cay
+Gorda Cay
+Fort George Cay
+Joe Grant Cay
+Gibbs Cay
+Little Ambergris Cay
+Cayo Rosario
+Cayo Cantiles
+Cayo Avalos
+Cayo Media Luna
+Cayo Frances
+Cayo Conuco
+Cayo Breton
+Isla Catalinita
+Isla Cabritos
+Navy Island
+Maiden Cay
+Little Goat Island
+Drunkenmans Cay
+Rackhams Cay
+Port Royal Cays
+Cayo Santiago|Monkey Island
+Isla Pineros
+Gilligans Island|Cayo Aurora
+Isla Magueyes
+Cayo Lobos
+Congo Cay
+Henley Cay
+Inner Brass
+Outer Brass
+Hans Lollik
+Little Hans Lollik
+Mingo Cay
+Grass Cay
+Green Cay
+Protestant Cay
+Little Camanoe
+Great Dog
+Eustatia Island
+Saba Rock
+Diamond Cay
+Ile Coco
+Maiden Island
+Ilet Caret
+Ilet Fajou
+Ilet Kahouanne
+Ilet Chancel
+Ilet Ramier
+Ilet Madame
+Petit Nevis
+Catholic Island
+Frigate Island
+Petit Bateau
+Petit Rameau
+Jamesby
+Baradal
+Petit Tabac
+Prune Island
+Hog Island
+Calivigny Island
+Glover Island
+White Island
+Mabouya Island
+Les Tantes
+Centipede Island|Gasparillo
+Five Islands
+Nelson Island
+Saut dEau Island
+Soldado Rock
+Renaissance Island
+De Palm Island
+Francisqui
+Madrisqui
+Crasqui
+Cayo de Agua
+Dos Mosquises
+Noronqui
+Isla Borracha
+Chimana Grande
+Cayo Sombrero
+Cayo Sal
+Cayo Borracho
+Cayo Muerto
+Cayo Peraza
+Isla Larga
+Isla Palma
+Quitasueno Bank
+Serranilla Bank
+Isla Tortuguilla
+Isla Perro
+Isla Tigre
+Cayos Holandeses
+Cayos Limones
+Chichime
+Isla Pelicano
+Isla Diablo
+Achutupu
+Isla Mamey
+Isla Linton
+Isla Zapatilla|Cayo Zapatilla
+Little Corn Island
+Barbareta
+Morat
+Cayo Menor
+Cayo Mayor
+Chachahuate
+Big Swan Island
+Little Swan Island
+Silk Caye
+Coco Plum Caye
+Carrie Bow Caye
+Hunting Caye
+English Caye
+Rendezvous Caye
+Spanish Lookout Caye
+Blackbird Caye
+Calabash Caye
+Tom Owens Caye
+Snake Cayes
+Wee Wee Caye
+Sandbore Caye
+Sergeants Caye
+Caye Bokel
+Isla Pasion
+Isla Cancun
+Owen Island
+Antilles
+West Indies
+US Virgin Islands
+Ship Channel Cay
+Lignumvitae Cay
+Little Harbour Cay
+Bird Cay
+Mopion
+Punaise
+Cayo Diablo
+Cayo Lobito
+Cayo Berberia
+Cas Cay
+Waterlemon Cay
+Whistling Cay
+Trunk Cay
+West Dog
+Great Goat Island
+Cayo Esquivel
+Cayo Megano Grande
+Cayo Rico
+Cayo Juan Garcia
+Cayo Paraiso
+Cayo Diego Perez
+Cayo Piedras del Norte
+Cayos Siete Hermanos
+Amiga Island
+Grande Cayemite
+Les Arcadins
+Crab Cay
+Rose Cay
+Cayo Agua
+Isla El Porvenir
+Pigeon Cays
+Rama Cay
 
 [drop]
 # Bermuda is out in the Atlantic, about 1,500 km north of the Caribbean.
@@ -105,6 +511,4 @@ bermuda
 # They come in through the data feed for this prompt; the lines at the end drop them.
 # (curate.js can now drop names a data feed adds to this prompt)
 isle of man
-new caledonia
-peter i island
 caribbean

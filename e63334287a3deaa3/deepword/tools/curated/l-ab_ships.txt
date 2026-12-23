@@ -214,6 +214,7 @@ HMS Ark Royal
 HMS Queen Elizabeth
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- the real prefixes for the hand-written ships
 Titanic|rms titanic|ss titanic
 Lusitania|rms lusitania
@@ -589,7 +590,7 @@ King George V|hms king george v
 Duke of York|hms duke of york
 Exeter|hms exeter
 Ajax|hms ajax
-Achilles|hms achilles
+hms achilles
 Cossack|hms cossack
 Amethyst|hms amethyst
 Conqueror|hms conqueror
@@ -769,3 +770,1353 @@ Tantive IV|tantive 4
 Executor
 King of Red Lions
 SS Anne|ss anne
+Royal Princess
+Majestic Princess
+Sun Princess
+Star Princess
+Coral Princess
+Island Princess
+Crown Princess
+Emerald Princess
+Regal Princess
+Sky Princess
+Enchanted Princess
+Discovery Princess
+Carnival Celebration
+Carnival Jubilee
+Carnival Panorama
+Carnival Vista
+Carnival Horizon
+Carnival Dream
+Carnival Magic
+Carnival Breeze
+Carnival Sunshine
+Carnival Splendor
+Carnival Triumph
+Carnival Destiny
+Carnival Venezia
+Carnival Firenze
+Norwegian Viva
+Norwegian Encore
+Norwegian Bliss
+Norwegian Joy
+Norwegian Escape
+Norwegian Breakaway
+Norwegian Getaway
+Norwegian Epic
+Norwegian Aqua
+Pride of America
+Freedom of the Seas
+Liberty of the Seas
+Independence of the Seas
+Voyager of the Seas
+Explorer of the Seas
+Adventure of the Seas
+Navigator of the Seas
+Mariner of the Seas
+Quantum of the Seas
+Anthem of the Seas
+Ovation of the Seas
+Spectrum of the Seas
+Odyssey of the Seas
+Song of Norway
+Celebrity Edge
+Celebrity Apex
+Celebrity Beyond
+Celebrity Ascent
+Celebrity Xcel
+MSC World Europa
+MSC World America
+MSC Meraviglia
+MSC Seashore
+MSC Euribia
+MSC Grandiosa
+Costa Smeralda
+Costa Toscana
+AIDAnova
+Queen Anne
+Queen Victoria
+Canberra
+Oriana
+Iona
+Arvia
+Arcadia
+aurora|cruiser aurora
+Ventura
+Azura
+Seabourn Ovation
+Silver Nova
+Viking Star
+Scenic Eclipse
+Kong Harald
+Nordstjernen
+Nieuw Amsterdam
+Statendam
+Volendam
+Zaandam
+Koningsdam
+Eurodam
+Westerdam
+Oosterdam
+Noordam
+SS Independence
+SS Manhattan
+SS Conte di Savoia
+Cristoforo Colombo
+Michelangelo
+Raffaello
+Empress of Britain
+Empress of Australia
+Duchess of York
+Carmania
+Caronia
+Campania
+Lucania
+Umbria
+Etruria
+Persia
+Scotia
+Servia
+City of Paris
+City of New York
+Teutonic
+Adriatic
+Baltic
+Cedric
+Celtic
+Laurentic
+Megantic
+Ceramic
+Arabic
+Persic
+Medic
+Suevic
+Runic
+Kungsholm
+Gripsholm
+Drottningholm
+Stavangerfjord
+Bergensfjord
+Oslofjord
+Batory
+Pilsudski
+Stefan Batory
+Alexander Pushkin
+Mikhail Lermontov
+Maxim Gorkiy
+Shota Rustaveli
+Ivan Franko
+Taras Shevchenko
+Robert Ley
+Monte Rosa
+Columbus
+Cap Trafalgar
+Cap Polonio
+Kaiser Wilhelm II
+Kronprinzessin Cecilie
+Amerika
+President Lincoln
+President Hoover
+President Coolidge
+Lurline
+Matsonia
+Mariposa
+Monterey
+Malolo
+Vestris
+Principessa Mafalda
+Sirio
+MV Wahine
+Princess Victoria
+Tuscania
+Leinster
+Hilda
+Stella
+Mohegan
+Drummond Castle
+Elbe
+Ville du Havre
+Pomona
+Austria
+Hungarian
+Anglo Saxon
+San Francisco
+Brother Jonathan
+Valencia
+Clallam
+Princess Sophia
+City of Rio de Janeiro
+Rio de Janeiro
+Larchmont
+Henry Clay
+Moselle
+Pulaski
+Evening Star
+Golden Gate
+Yankee Blade
+Christopher Columbus
+J M White
+Sprague
+Mississippi Queen
+American Queen
+Virginia V
+Sabino
+Milwaukee Clipper
+SS Keewatin
+Cedarville
+Henry B Smith
+Charles S Price
+Regina
+Hydrus
+Isaac M Scott
+James Carruthers
+John A McGean
+Wexford
+Plymouth
+Argus
+Leafield
+Alpena
+Chicora
+Kamloops
+Algoma
+Western Reserve
+Mataafa
+Samuel Mather
+William Clay Ford
+Paul R Tregurtha
+Stewart J Cort
+Edwin H Gott
+Edgar B Speer
+Indiana Harbor
+Burns Harbor
+Mesabi Miner
+James R Barker
+Roger Blough
+John G Munson
+Kaye E Barker
+Valley Camp
+Col James M Schoonmaker
+Willis B Boyer
+Meteor
+Catalpa
+Acushnet
+Jeroboam
+Town Ho
+Samuel Enderby
+Taeping
+Ariel
+Serica
+Fiery Cross
+Sir Lancelot
+James Baines
+Champion of the Seas
+Marco Polo
+Sea Witch
+Stag Hound
+Witch of the Wave
+Andrew Jackson
+Red Jacket
+Young America
+Glory of the Seas
+Herzogin Cecilie
+Pommern
+Viking
+Kruzenshtern
+Sedov
+Mir
+Dar Pomorza
+Dar Mlodziezy
+Christian Radich
+Statsraad Lehmkuhl
+Sorlandet
+Danmark
+Georg Stage
+Sagres
+Cuauhtemoc
+Simon Bolivar
+Gloria
+Guayas
+Libertad|ARA Libertad|Fragata Libertad
+Cisne Branco
+Mircea
+Alexander von Humboldt
+Oosterschelde
+Stad Amsterdam
+Eendracht
+Tenacious
+Lord Nelson
+Royal Clipper
+Star Flyer
+Star Clipper
+Wind Surf
+Club Med 2
+Rickmer Rickmers
+Polly Woodside
+James Craig
+Joseph Conrad
+Charles Cooper
+Edwin Fox
+Jylland
+HMS Gannet
+USS Cumberland
+USS Congress
+CSS Arkansas
+CSS Florida
+CSS Sumter
+USS Tecumseh
+USS Helena
+USS Hoel
+USS Gambier Bay
+USS St Lo
+USS Liscome Bay
+USS Princeton
+USS Stewart
+USS Edson
+USS Joseph P Kennedy Jr
+USS Maddox
+USS Turner Joy
+USS Greer
+USS Kearny
+USS Torsk
+USS Cobia
+USS Silversides
+USS Drum
+USS Razorback
+USS Requin
+USS Blueback
+USS Dolphin
+USS Michigan
+USS Georgia
+USS Connecticut
+USS Halibut
+USS Parche
+USS Arleigh Burke
+USS Freedom
+USS Sequoia
+USS Potomac
+USS Williamsburg
+USS Mayaguez
+USS Somers
+USS Bear
+USS Porpoise
+USS Relief
+USS Alliance
+USS Hancock
+USS Randolph
+USS Raleigh
+USS Boxer
+USS Tarawa
+USS Iwo Jima
+USS Bataan
+USS Ponce
+USS Lewis B Puller
+USCGC Healy
+USCGC Polar Star
+USCGC Bertholf
+USCGC Taney
+USCGC Mohawk
+HMS Inflexible
+HMS Indomitable
+HMS Tiger
+HMS Iron Duke
+HMS Valiant
+HMS Malaya
+HMS Royal Sovereign
+HMS Ramillies
+HMS Nelson
+HMS Anson
+HMS Howe
+HMS Courageous
+HMS Furious
+HMS Formidable
+HMS Victorious
+HMS Implacable
+HMS Bulwark
+HMS Albion
+HMS Ardent
+HMS Antelope
+HMS Glamorgan
+HMS Hardy
+HMS Rattlesnake
+HMS Fly
+HMS Herald
+HMS Alert
+HMS Providence
+HMS Euryalus
+HMS Eurydice
+HMS Atalanta
+HMS Captain
+HMS Camperdown
+HMS Natal
+HMS Princess Irene
+HMS Hampshire
+Iolaire|HMY Iolaire|HMS Iolaire
+HMS Ulysses
+Compass Rose|HMS Compass Rose
+HMS Torrin
+Thunder Child|HMS Thunder Child
+HMS M33
+HMS Holland 1
+HMS Affray
+HMS Truculent
+HMS Thetis
+HMS Upholder
+HMS Turbulent
+HMS Astute
+HMS Daring
+HMS Diamond
+HMS Dragon
+HMS Defender
+HMS Montrose
+HMS Richmond
+HMS Kent
+HMS Glasgow
+HMS Cardiff
+HMS Brilliant
+HMS Broadsword
+HMS Antrim
+HMS Fearless
+Admiral Hipper
+Konigsberg
+Dresden
+Karlsruhe
+Nurnberg
+Koln
+Leipzig
+Schlesien
+SMS Derfflinger
+SMS Moltke
+SMS Von der Tann
+SMS Breslau
+SMS Wolf
+SMS Moewe
+SMS Friedrich der Grosse
+SMS Konig
+SMS Bayern
+SMS Baden
+SMS Hindenburg
+SMS Grosser Kurfurst
+U 9
+U 21
+U 35
+U 39
+U 100
+U 99
+U 556
+U 552
+U 652
+U 853
+U 869
+U 864
+U 534
+U 995
+U 1
+U 156
+U 202
+U 203
+UC 97
+U Deutschland
+U 352
+U 85
+U 701
+U 166
+U 123
+U 175
+U 177
+Shinano
+Ise
+Hyuga
+Yamashiro
+Hiei
+Soryu
+Hiryu
+Shokaku
+Taiho
+Junyo
+Hiyo
+Ryujo
+Zuiho
+Shoho
+Hosho
+Unryu
+Chitose
+Chiyoda
+Atago
+Takao
+Maya
+Chokai
+Mogami
+Mikuma
+Suzuya
+Kumano
+Tone
+Chikuma
+Haguro
+Myoko
+Nachi
+Ashigara
+Aoba
+Kinugasa
+Furutaka
+Kako
+Jintsu
+Naka
+Sendai
+Yubari
+Oyodo
+Yukikaze
+Shimakaze
+Amagiri
+Hatsuzuki
+I 400
+I 401
+I 58
+I 19
+I 168
+I 26
+I 52
+Hokoku Maru
+Nisshin Maru
+Kanko Maru
+Kaiyo Maru
+Hikawa Maru
+Tsushima Maru
+Ukishima Maru
+Lisbon Maru
+Arisan Maru
+Montevideo Maru
+Shinyo Maru
+Rakuyo Maru
+Ryusei Maru
+Tango Maru
+Daigo Fukuryu Maru|Lucky Dragon 5
+Kaiwo Maru
+Nippon Maru
+Asuka II
+Shirase
+Soya
+Fuji
+Mogami FFM
+Taigei
+Potemkin|Battleship Potemkin
+Korietz
+Retvizan
+Tsesarevich
+Pobeda
+Peresvet
+Oslyabya
+Imperator Aleksandr III
+Borodino
+Orel
+Navarin
+Sissoi Veliky
+Rurik
+Gromoboi
+Novik
+Askold
+Imperatritsa Mariya
+Marat
+Oktyabrskaya Revolutsiya
+Parizhskaya Kommuna
+Admiral Kuznetsov
+Admiral Gorshkov
+Kiev
+Minsk
+Novorossiysk
+Baku
+Leningrad
+Slava
+Marshal Ustinov
+Admiral Lazarev
+Frunze
+Kalinin
+Sovremenny
+Admiral Chabanenko
+Admiral Kasatonov
+Neustrashimy
+Ladny
+Pytlivy
+Storozhevoy
+Krasnyi Kavkaz
+kursk|k 141 kursk
+K 8
+K 219
+K 27
+K 431
+TK 208
+Severodvinsk
+Yury Dolgoruky
+Belgorod
+Losharik
+Sibir
+Rossiya
+Sovetsky Soyuz
+Yamal
+50 Let Pobedy
+Taymyr
+Vaygach
+Yermak
+Sadko
+Gauss
+Antarctic
+Francais
+Southern Cross
+Polaris
+Vega
+Resolute
+North Star
+Breadalbane
+Karluk
+Roosevelt
+Windward
+St Roch
+Polar Sea
+Louis S St Laurent
+Amundsen
+Polarstern
+Oden
+Xue Long
+Xue Long 2
+Aurora Australis
+Nuyina
+Kapitan Khlebnikov
+Akademik Shokalskiy
+Akademik Ioffe
+Akademik Mstislav Keldysh
+Akademik Lomonosov
+Laurence M Gould
+Nathaniel B Palmer
+James Clark Ross
+Ernest Shackleton
+Agulhas
+SA Agulhas II
+Alcyone
+Alvin
+Deepsea Challenger
+Limiting Factor
+Titan
+Nautile
+Shinkai 6500
+Jiaolong
+Fendouzhe
+Ben Franklin
+Aluminaut
+Atlantis II
+Okeanos Explorer
+nautilus|nautilus e v
+Falkor too
+Alucia
+OceanXplorer
+Sonne
+Marion Dufresne
+Thalassa
+Celtic Explorer
+Hakuho Maru
+Chikyu
+Odyssey Explorer
+Sam Simon
+Farley Mowat
+Brigitte Bardot
+Ady Gil
+Rainbow Warrior II
+Rainbow Warrior III
+Beluga II
+Yushin Maru
+Sea Watch 3
+Geo Barents
+Aquarius Dignitus
+Open Arms
+Mare Liberum
+Iuventa
+Lifeline
+Alan Kurdi
+Louise Michel
+Mavi Marmara
+Handala
+Madleen
+Altalena
+Zuytdorp
+halve maen|half moon
+Mauritius
+Prins Willem
+Brederode
+Svardet
+Prinsessan Hedvig Sophia
+Gotheborg
+Peder Skram
+Niels Juel
+Dannebrog
+Christian VIII
+Gefion
+Esbern Snare
+Absalon
+Norge
+Eidsvold
+Fridtjof Nansen
+Helge Ingstad
+KNM Helge Ingstad
+Skibladner
+Hurtigruten Richard With
+Richard With
+Tahiti Nui
+Brendan
+Hikianalia
+Makali i
+Hawaiiloa
+Nga Toki Matawhaorua
+Mayflower Autonomous Ship
+Ark and Dove
+Little James
+Ship Hector
+La Belle|Belle
+Hermione|L Hermione
+Lafayette
+L Astrolabe
+La Recherche
+L Esperance
+Naturaliste
+Uranie
+La Coquille|Coquille
+Zelee
+L Etoile
+La Boudeuse|Boudeuse
+La Meduse|Medusa
+Le Redoutable|Redoutable
+Bucentaure
+L Orient|Orient
+Achille|achilles
+Santisima Trinidad|Santissima Trinidad
+Principe de Asturias
+San Juan Nepomuceno
+Neptuno
+Argonauta
+Montanes
+Bahama
+San Ildefonso
+atocha|nuestra senora de atocha
+Nuestra Senora de las Mercedes|Mercedes
+San Felipe
+Santa Margarita
+Madre de Deus
+Cinco Chagas
+Sao Joao
+Sao Bento
+Santa Catarina
+Sao Rafael
+Triumph
+White Bear
+Elizabeth Bonaventure
+Great Michael
+Prince Royal
+Royal Charles
+Naseby
+Gouden Leeuw
+Soleil Royal|Le Soleil Royal
+La Couronne
+Royal Louis
+Ville de Paris
+Bretagne
+Commerce de Marseille
+Dunkerque
+Strasbourg
+Richelieu
+Jean Bart
+Provence
+Courbet
+Lorraine
+Bearn
+Charles de Gaulle
+Clemenceau
+Foch
+Jeanne d Arc
+Le Terrible
+Le Triomphant
+Surcouf
+Mistral
+Tonnerre
+Dixmude
+Aquitaine
+Gloire
+Dupleix
+Algerie
+Colbert
+Montcalm
+Georges Leygues
+Le Fantasque
+Le Malin
+Mogador
+Volta
+Bouvet
+Suffren
+Gaulois
+Charlemagne
+Danton
+Liberte
+Iena
+Massena
+Jaureguiberry
+Gloire ironclad
+Couronne ironclad
+Solferino
+Le Napoleon|Napoleon
+Dandolo
+Duilio
+Lepanto
+Re d Italia
+Palestro
+Affondatore
+Dante Alighieri
+Giulio Cesare
+Conte di Cavour
+Leonardo da Vinci
+Caio Duilio
+Littorio
+Vittorio Veneto
+Roma
+Impero
+Zara
+Pola
+Fiume
+Gorizia
+Trento
+Bolzano
+Garibaldi
+Giuseppe Garibaldi
+Cavour
+Trieste LHD
+Palinuro
+Hannah Boden
+Seabrooke
+Brenna A
+Early Dawn
+Lisa Marie
+Aleutian Ballad
+Arctic Hunter
+Scandies Rose
+Katmai
+Alaska Ranger
+Lady Mary
+HMS Rose
+Lynx
+Pride of Baltimore
+Pride of Baltimore II
+Hawaiian Chieftain
+Friendship of Salem
+amistad|freedom schooner amistad
+Bowdoin
+Ernestina
+Effie M Morrissey
+Lettie G Howard
+Clearwater|Sloop Clearwater
+Wawona
+C A Thayer
+Eppleton Hall
+Jeremiah O Brien
+SS Red Oak Victory
+Lane Victory
+American Victory
+SS Keno
+SS Klondike
+SS Nenana
+SS Moyie
+SS Sicamous
+clermont|north river steamboat
+Otto Hahn
+Sevmorput
+Vladimir Ignatyuk
+British Queen
+Curacao
+Archimedes
+Rattler
+Alecto
+Demologos
+Fulton
+Stevens Battery
+Albemarle
+Manassas
+hunley|h l hunley
+Alligator
+Fenian Ram
+Holland|USS Holland
+Ictineo
+Ictineo II
+Peral
+Gymnote
+Resurgam
+Nordenfelt
+Brandtaucher
+Plongeur
+Argonaut
+Protector
+Squalus
+Sailfish
+Minerve
+Dakar|INS Dakar
+Ghazi|PNS Ghazi
+Khukri|INS Khukri
+INS Viraat
+INS Arihant
+INS Chakra
+INS Sindhurakshak
+INS Kolkata
+INS Delhi
+INS Mysore
+INS Tarangini
+INS Sudarshini
+Kalvari|INS Kalvari
+Hermes Viraat
+Cheonan|ROKS Cheonan
+Dokdo|ROKS Dokdo
+Sejong the Great|ROKS Sejong the Great
+Liaoning
+Nanchang
+Princess Taiping
+Hsu Fu
+Dingyuan
+Zhenyuan
+Zhiyuan
+Jingyuan
+Laiyuan
+Pingyuan
+Chaoyong
+Yangwei
+Kowshing
+Zhongshan
+Yongfeng
+Yongxing
+Esmeralda corvette
+Independencia
+Almirante Latorre
+Almirante Cochrane
+Capitan Prat
+O Higgins
+Blanco Encalada
+belgrano|ara general belgrano|general belgrano
+ARA San Juan
+ARA Santa Fe
+Veinticinco de Mayo|ARA Veinticinco de Mayo
+ARA Rivadavia
+ARA Moreno
+Almirante Irizar|ARA Almirante Irizar
+Minas Geraes
+Sao Paulo
+Riachuelo
+Aquidaban
+Atlantico
+Bahia
+Tamandare
+Almirante Barroso
+Juan Carlos I
+Dedalo
+Canarias
+Baleares
+Espana
+Jaime I
+Alfonso XIII
+Pelayo
+Numancia
+Reina Mercedes
+Vizcaya
+Infanta Maria Teresa
+Almirante Oquendo
+Cristobal Colon
+Reina Cristina
+Castilla
+Don Antonio de Ulloa
+Furor
+Pluton
+Villa de Madrid
+Blas de Lezo
+Alvaro de Bazan
+Mendez Nunez
+Isaac Peral
+Hesperides
+Sarmiento de Gamboa
+Galatea
+Santa Maria Manuela
+Creoula
+Dom Fernando II e Gloria|Dom Fernando II
+Vasco da Gama
+Afonso de Albuquerque
+Bartolomeu Dias
+Joao Belo
+Vera Cruz
+Boa Esperanca
+Nuno Tristao
+Gil Eanes
+Blyskawica|ORP Blyskawica
+Orzel|ORP Orzel
+Piorun|ORP Piorun
+Burza|ORP Burza
+ORP Grom
+ORP Wilk
+ORP Sokol
+ORP Dzik
+Jutlandia
+Hjejlen
+Elbe 3
+Seute Deern
+Schulschiff Deutschland
+Cap San Diego
+Thielbek
+Monte Cervantes
+Albert Ballin
+Reliance
+Milwaukee
+Potsdam
+Kaiserin Auguste Victoria
+President Grant
+Konig Albert
+Prinzessin Victoria Luise
+Altmark
+Westerwald
+Wilhelm Heidkamp
+Georg Thiele
+Bernd von Arnim
+Erich Koellner
+Leberecht Maass
+Karl Galster
+Hermann Schoemann
+Max Schultz
+Paul Jacobi
+Sachsen
+Hessen
+Baden Wurttemberg
+Nordrhein Westfalen
+Tovarishch
+Horst Wessel
+Albert Leo Schlageter
+Sagres II
+Padua
+Priwall
+Pinnas
+Parma
+Potosi
+Kobenhavn
+Admiral Karpfanger
+Lawhill
+Archibald Russell
+Olivebank
+Abraham Rydberg
+L Avenir
+Grace Harwar
+Sunbeam
+Vema
+Zaca
+Hussar
+Lulworth
+Shamrock
+Shamrock II
+Shamrock III
+Shamrock IV
+Shamrock V
+Endeavour II
+Velsheda
+Vigilant
+Volunteer
+Puritan
+Genesta
+Thistle
+Valkyrie
+Valkyrie II
+Valkyrie III
+Cambria
+Livonia
+Madeleine
+Countess of Dufferin
+Sappho
+Weatherly
+Australia II
+Stars and Stripes
+Kookaburra
+Kookaburra III
+KZ 7|Kiwi Magic
+KZ 1|New Zealand KZ 1
+America3
+NZL 32|Black Magic
+NZL 60
+Alinghi
+Alinghi 5
+USA 17|Oracle Team USA 17|BMW Oracle
+Emirates Team New Zealand
+Te Aihe
+Te Rehutai
+Taihoro
+Luna Rossa
+Il Moro di Venezia
+American Magic
+Ineos Britannia
+Comanche
+Wild Oats XI
+Rambler
+Rambler 88
+Black Jack
+Banque Populaire V
+Spindrift 2
+IDEC Sport
+Sodebo
+Maxi Edmond de Rothschild
+Groupama 3
+Orange II
+Club Med catamaran
+PlayStation
+ENZA New Zealand
+Steinlager 2
+Lion New Zealand
+Ceramco New Zealand
+Maiden
+Lionheart
+Morning Glory
+Ericsson 4
+Groupama 4
+Abu Dhabi Azzam
+Dongfeng
+Brunel
+Team Vestas Wind
+Mapfre
+SCA
+Il Mostro
+ABN Amro One
+Movistar
+Ericsson 3
+Puma
+Telefonica Blue
+Green Dragon
+Delta Lloyd
+B and Q
+Hugo Boss
+Charal
+Apivia
+Linked Out
+Maitre CoQ
+Team Malizia|Malizia
+PRB
+Banque Populaire
+Gitana
+Groupama
+Virbac Paprec
+Foncia
+Safran
+Macif
+Gitana 17
+Sodebo Ultim 3
+SVR Lazartigue
+Actual Ultim
+Pen Duick
+Pen Duick II
+Pen Duick III
+Pen Duick IV
+Pen Duick V
+Pen Duick VI
+Manureva
+Gipsy Moth III
+Teignmouth Electron
+Victress
+Galway Blazer
+British Steel
+British Oxygen
+Great Britain II
+Pink Lady|Ella s Pink Lady
+Guppy
+Varua
+Firecrest
+Wanderer III
+Tzu Hang
+Vertue XXXV
+Lehg II
+Igdrasil
+Kurun
+Kathena
+Trekka
+Sea Dragon
+Damien
+Snark
+Svaap
+Yankee
+Te Vega
+Fantome
+Wind Star
+Wind Spirit
+Flying Clipper
+Golden Horizon
+Queen Anne s Revenge
+Walrus
+Dutchman
+Edinburgh Trader
+Quedagh Merchant
+Whydah Gally
+La Concorde
+Good Fortune
+Bachelor s Delight
+Cinque Ports
+Centurion
+Wager
+Nuestra Senora de Covadonga
+Santo Cristo de Burgos
+Cacafuego|Cagafuego|Nuestra Senora de la Concepcion
+Santa Ana
+mary celeste|marie celeste
+Dei Gratia
+Octavius
+Jian Seng
+Lyubov Orlova
+Ourang Medan
+Zebrina
+Resolven
+Flying Enterprise
+USS Cyclops|SS Cyclops
+Marine Sulphur Queen|SS Marine Sulphur Queen
+Anglo Australian
+Milton Iatrides
+Witchcraft
+Ellen Austin
+Berge Istra
+Berge Vanga
+Kowloon Bridge
+Munchen|MS Munchen
+Lakonia
+Yarmouth Castle
+Viking Princess
+Fulvia
+Angelina Lauro
+Bianca C
+Seawise University
+Rasa Sayang
+Costa Allegra
+Ever Forward
+Ever Alot
+MSC Irina
+MSC Gulsun
+MSC Oscar
+MSC Zoe
+MSC Napoli
+MSC Flaminia
+MSC Elsa 3
+MSC Aries
+CMA CGM Jacques Saade
+CMA CGM Marco Polo
+CMA CGM Benjamin Franklin
+CMA CGM Antoine de Saint Exupery
+Maersk Mc Kinney Moller
+Madrid Maersk
+Majestic Maersk
+Mary Maersk
+Laura Maersk
+Ane Maersk
+Maersk Honam
+Maersk Kendal
+Maersk Hangzhou
+Estelle Maersk
+Eleonora Maersk
+Mumbai Maersk
+HMM Algeciras
+OOCL Hong Kong
+COSCO Shipping Universe
+MOL Comfort
+Fremantle Highway
+Hoegh Osaka
+Tricolor
+Cougar Ace
+Grande America
+Stellar Daisy
+Sanchi
+Atlantic Empress
+Castillo de Bellver
+ABT Summer
+Irenes Serenade
+Urquiola
+Jakob Maersk
+Nakhodka
+Hebei Spirit
+Tasman Spirit
+Volgoneft 139
+Ievoli Sun
+Riverdance
+Modern Express
+Flinterstar
+Baltic Ace
+Pierre Guillaumat
+Prairial
+Esso Atlantic
+Esso Pacific
+TI Europe
+TI Oceania
+Hellespont Fairfax
+Globtik Tokyo
+Globtik London
+Nissei Maru
+Universe Apollo
+Idemitsu Maru
+Universe Ireland
+Vale Brasil
+Ore Brasil
+Berge Stahl
+Stellar Banner
+Mighty Servant
+Mighty Servant 2
+Boka Vanguard|Dockwise Vanguard
+Thialf
+Sleipnir
+Saipem 7000
+Balder
+Hermod
+Aegir
+Solitaire|Allseas Solitaire
+Audacia
+Castoro Sei
+Seven Borealis
+Deepwater Horizon
+Ocean Ranger
+Alexander L Kielland
+Sea Gem
+Glomar Java Sea
+Bourbon Dolphin
+Rowan Gorilla
+Kulluk
+Noble Discoverer
+P 36|Petrobras 36
+Sea Launch Odyssey
+Sea Launch Commander
+Mr Steven
+Of Course I Still Love You
+Just Read the Instructions
+A Shortfall of Gravitas
+GO Searcher
+GO Quest
+GO Navigator
+GO Beyond
+Marmac 304
+Freedom Star
+Liberty Star
+Salem Express
+Spice Islander I|MV Spice Islander
+Princess of the Stars|MV Princess of the Stars
+Princess of the Orient
+Dona Marilyn
+Kiangya
+Taiping
+Armenia
+Mefkure
+Ancona
+Sussex
+Falaba
+Mendi|SS Mendi
+Galeka
+Gloucester Castle
+Llandovery Castle
+Glenart Castle
+Anglia
+Asturias
+Rewa
+Dover Castle
+Maheno
+Marama
+Oranje
+Tjitjalengka
+Wanganella
+SS Hope
+Global Mercy
+Anastasis
+Logos Hope
+Doulos|MV Doulos
+Logos

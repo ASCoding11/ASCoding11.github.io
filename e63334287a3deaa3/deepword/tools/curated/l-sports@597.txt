@@ -74,5 +74,219 @@ pitch and putt
 top golf
 gateball
 tent pegging
+road bowling
+wheelchair curling
+biathlon
+Ski Archery
+Laser Biathlon
+Laser Run
+Underwater Target Shooting
+Five Pin Bowling
+Candlestick Bowling
+Skee-Ball
+Pool
+English Billiards
+Three Cushion Billiards
+Bar Billiards
+Bagatelle
+Straight Pool
+One Pocket
+Trick Shot Pool
+Bowls
+Short Mat Bowls
+Crown Green Bowls
+Flat Green Bowls
+Boules
+Jeu Provencal
+Bolas Criollas
+Raffa
+Bocce Volo
+Stick Curling
+Curling Mixed Doubles
+Golf Putting
+Speed Golf
+Urban Golf
+Crazy Golf
+Adventure Golf
+Bat and Trap
+Ice Golf
+Snow Golf
+Bowfishing
+Air rifle
+Air pistol
+Double trap
+Five stand
+Benchrest shooting
+Practical shooting
+Cowboy action shooting
+Silhouette shooting
+Bullseye shooting
+Field target
+Long range shooting
+Muzzleloading
+Three gun
+Field archery
+Target archery
+3D archery
+Clout archery
+Crossbow shooting
+Popinjay
+Compound archery
+Recurve archery
+Barebow archery
+Slingshot shooting
+Blowgun
+Atlatl
+Fly casting
+Cowboy mounted shooting
+Control line flying
+Accuracy landing
+Crokicurl
+Bavarian curling
+Military patrol
+Para biathlon
+Chunkey
+Boule lyonnaise
+Aunt Sally
+Table skittles
+Hood skittles
+Bola canaria
+Bolo palma
+Bowling pin shooting
+Turkey bowling
+Lawn darts
+Soft tip darts
+Tomahawk throwing
+Deck quoits
+Hoopla
+Polish horseshoes
+KanJam
+Fricket
+Fling golf
+Snag golf
+Par 3 golf
+Park golf
+Ground golf
+Woodball
+Mallet golf
+Golf croquet
+Association croquet
+Roque
+Garden croquet
+Pall mall
+Trucco
+Kolf
+Beugelen
+Finska
+Gorodki
+Kyykka
+Varpa
+Deck shuffleboard
+Sjoelen
+Shove ha'penny
+Marbles
+Shurikenjutsu
+Gungdo
+Black pudding throwing
+Pea shooting
+Ten ball
+Six red snooker
+Balkline
+Straight rail
+Five pin billiards
+Kaisa
+Blackball
+Bumper pool
+Cutthroat pool
+Bank pool
+Speed pool
+Novuss
+Pichenotte
+Fowling
+Ulu maika
+Hoop and pole
+Malha
+Rana
+para archery
+airsoft
+artistic billiards
+russian pyramid
+casting sport
+biathlon summer
+tenpin bowling
+kegeln
+10m air rifle
+10m air pistol
+Rapid fire pistol
+Three position rifle
+Prone rifle
+Free pistol
+Olympic trap
+Olympic skeet
+Running target shooting
+Fullbore rifle
+Smallbore rifle
+F-class shooting
+Service rifle
+High power rifle
+Precision rifle
+Steel challenge
+IDPA
+USPSA
+Action shooting
+Hunter field target
+Bell target shooting
+Gallery rifle
+Helice shooting
+Down the line
+Universal trench
+American trap
+American skeet
+English sporting
+FITASC sporting
+Compak sporting
+Field crossbow
+Match crossbow
+Indoor archery
+Run archery
+Archery golf
+Roving archery
+Wand shooting
+Beursault
+Turkish archery
+Mongolian archery
+Datse
+Khuru
+Degor
+Steel tip darts
+Hickory golf
+Beach golf
+Disc accuracy
+Ringing the bull
+Toad in the hole
+Floor curling
+Woodsball
+Gelsoft
+Footpool
+Foot darts
+Target sprint
+Para shooting
+Mixed curling
+Tama-ire
+Tuho
+Chuiwan
+Thoda
+Tumbang preso
+Trugo
+Jukskei
+Platzgen
+Calva
+Quilles de huit
+Quilles de neuf
+Palet
+Boule de fort
+Boule bretonne
+Krulbol
+Skotthyll
 
 [drop]

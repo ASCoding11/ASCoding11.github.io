@@ -64,6 +64,9 @@ ant-man and the wasp quantumania
 [deep]
 
 [add]
+Avengers: Secret Wars|avengers secret wars|secret wars|avengers 6
+Werewolf by Night|werewolf by night special
+The Guardians of the Galaxy Holiday Special|guardians of the galaxy holiday special|holiday special
 # ---- the newest film
 Avengers: Doomsday|avengers doomsday|doomsday|avengers 5|the avengers doomsday
 # ---- Marvel One-Shots (short films)

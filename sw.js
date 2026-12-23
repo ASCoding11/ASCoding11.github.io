@@ -26,7 +26,7 @@ const VERSION = 2;
 const CACHE = 'site-v' + VERSION;
 // The app shell, saved on install so the installed app and the home page open offline straight away.
 const CORE = ['/', '/offline.html', '/manifest.webmanifest', '/site.css', '/theme.js', '/offline.js', '/install.js',
-  '/icons/app-192.png', '/icons/app-512.png', '/icons/app-maskable-512.png', '/icons/favicon-32.png', '/icons/apple-touch-icon.png'];
+  '/icons/app-192.png', '/icons/app-512.png', '/icons/app-maskable-512.png', '/icons/favicon-32.png', '/icons/favicon-96.png', '/icons/apple-touch-icon.png'];
 // Cross-origin files that are worth keeping (versioned libraries and fonts). Anything not listed is left alone.
 const CDN = [
   /^https:\/\/cdnjs\.cloudflare\.com\//,

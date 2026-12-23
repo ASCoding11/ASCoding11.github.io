@@ -126,6 +126,256 @@ ferrocerium
 # Nothing to write: every hand-written answer of weight 3 or more is ranked under [said].
 
 [add]
+stainless steel 304
+410 stainless steel
+430 stainless steel
+precipitation hardening stainless steel
+high carbon steel
+medium carbon steel
+ultra high strength steel
+advanced high strength steel
+bake hardening steel
+complex phase steel
+twip steel
+martensitic steel
+bainitic steel
+pearlitic steel
+chromoly|chromoly steel|chrome moly
+1018 steel
+1045 steel
+1080 steel
+5160 steel
+8620 steel
+9260 steel
+a2 tool steel
+s7 tool steel
+w1 tool steel
+m42 steel
+t1 steel
+cpm 3v
+cpm m4
+cpm 154
+cpm s90v
+cpm s110v
+cpm 20cv
+m390 steel
+elmax steel
+n690 steel
+vg 1 steel
+sg2 steel|r2 steel
+zdp 189
+aus 10
+aus 6
+8cr13mov
+9cr18mov
+14c28n
+12c27
+sandvik 12c27
+x50crmov15
+d3 steel
+h11 steel
+p20 steel
+aogami steel|blue paper steel
+shirogami steel|white paper steel
+san mai steel
+pattern welded steel
+corten steel
+galvannealed steel
+zincalume|galvalume
+aluminized steel
+rebar steel
+nitriding steel
+case hardened steel
+leaded steel
+rail steel
+armor steel|armour steel
+krupp steel
+ar500 steel
+hardox
+domex
+weldox
+strenx
+inox
+nodular iron|spheroidal graphite iron
+white iron
+mottled iron
+wrought iron
+ni hard
+ni resist
+high silicon iron|duriron
+chilled cast iron
+crucible cast steel
+aluminium 7075
+aluminium 6082|6082 aluminium alloy
+1100 aluminium alloy
+3003 aluminium alloy
+5754 aluminium alloy
+2014 aluminium alloy
+2219 aluminium alloy
+7050 aluminium alloy
+7068 aluminium alloy
+a356 aluminium alloy
+a380 aluminium alloy
+lm6 alloy
+silumin
+duralumin d16
+aluminium scandium alloy
+aluminium magnesium alloy
+aluminium zinc alloy
+aluminium copper alloy
+magnesium az31
+az91 magnesium alloy
+elektron alloy
+magnesium zinc alloy
+grade 2 titanium
+beta titanium
+titanium nickel
+titanium zirconium
+gum metal
+zircaloy
+zirlo
+uranium molybdenum alloy
+depleted uranium alloy
+tungsten copper|copper tungsten
+tungsten nickel iron
+silver tungsten
+silver copper alloy
+silver nickel
+silver cadmium oxide
+britannia silver 958
+mexican silver
+nickel silver
+paktong
+argentan
+electroplated nickel silver|epns
+sheffield plate
+rolled gold
+gold filled
+vermeil
+blue gold
+black gold
+grey gold|gray gold
+14 karat gold
+18 karat gold
+22 karat gold|22k gold
+9 karat gold|9k gold
+10 karat gold|10k gold
+spangold
+bidri
+tumbago
+gold amalgam
+dental amalgam
+potassium amalgam
+thallium amalgam
+zinc amalgam
+tin amalgam
+lead tin solder
+sac solder|sac305
+tin silver copper
+eutectic solder
+lipowitz alloy
+cerrobend
+cerrolow
+cerrotru
+field's alloy
+gallium indium
+sodium potassium|nak
+lithium aluminium
+ashberry metal
+tin lead alloy
+lead antimony alloy
+calcium lead alloy
+lead calcium
+babbitt
+white bearing metal
+leaded bronze
+gunmetal bronze
+aluminium nickel bronze
+beryllium bronze
+cadmium copper
+chromium copper
+zirconium copper
+copper nickel 90 10|90 10 cupronickel
+70 30 cupronickel
+copper silicon
+copper aluminium
+copper beryllium
+copper manganese
+copper chromium zirconium
+nickel brass
+red brass
+high brass
+low brass
+leaded brass
+free cutting brass
+dezincification resistant brass
+alpha brass
+beta brass
+dutch brass
+prince's metal|princes metal
+tombak
+cupronickel coin
+nordic gold alloy
+manganese brass
+nickel bronze
+copper gold alloy
+nickel copper
+nickel chromium
+nickel iron
+nickel molybdenum
+nickel titanium
+nickel cobalt
+hastelloy c 276|c276
+hastelloy x
+inconel 600
+inconel x 750
+incoloy 800
+monel k 500
+nimonic 80a
+udimet
+rene 80
+cmsx 4
+mar m 247
+haynes 25|l 605
+haynes 188
+stellite 6
+cobalt chromium molybdenum
+tribaloy
+ultimet
+supermendur
+hiperco
+radiometal
+fecralloy
+kanthal a1
+nichrome 80
+cupron
+evanohm
+isabellin
+karma alloy
+zeranin
+super invar
+nilo
+alloy 42
+dumet
+platinum rhodium
+platinum iridium
+platinum ruthenium
+palladium silver
+palladium gold
+iridium osmium
+platinum cobalt
+dental gold
+bloomery iron
+puddled iron
+meteoritic iron
+plessite
+josephinite
+awaruite
+wairauite
+native copper
+native silver
+native gold
+native platinum
 # ---- more spellings for answers the list already has: the elements first (the same spellings the elements list
 # ---- takes), then the alloys
 lithium|lithiam|litium|lithim
@@ -369,6 +619,294 @@ Platinum group metal|platinum group metals|platinum group|pgm
 Coinage metal|coinage metals
 Ferrous metal|ferrous metals
 Non-ferrous metal|nonferrous metal|non ferrous metals|nonferrous metals
+Stainless steel
+Chrome
+Mushet steel
+Open hearth steel
+Ultra high carbon steel
+Microalloyed steel
+Interstitial free steel
+Vanadium steel
+Cobalt steel
+Molybdenum steel
+Nickel chromium molybdenum steel
+Hot rolled steel
+Cold rolled steel
+1050 aluminium alloy
+1060 aluminium alloy
+2017 aluminium alloy
+2618 aluminium alloy
+3004 aluminium alloy
+3105 aluminium alloy
+4032 aluminium alloy
+4043 aluminium alloy
+5005 aluminium alloy
+5086 aluminium alloy
+5182 aluminium alloy
+5454 aluminium alloy
+5456 aluminium alloy
+6005 aluminium alloy
+6013 aluminium alloy
+6066 aluminium alloy
+6070 aluminium alloy
+6101 aluminium alloy
+6262 aluminium alloy
+6351 aluminium alloy
+7005 aluminium alloy
+7020 aluminium alloy
+7039 aluminium alloy
+7049 aluminium alloy
+7055 aluminium alloy
+7072 aluminium alloy
+7079 aluminium alloy
+7178 aluminium alloy
+8006 aluminium alloy
+8011 aluminium alloy
+8090 aluminium alloy
+1006 steel
+1008 steel
+1010 steel
+1015 steel
+1020 steel
+1025 steel
+1030 steel
+1035 steel
+1040 steel
+1050 steel
+1060 steel
+1065 steel
+1070 steel
+1075 steel
+1084 steel
+1090 steel
+1117 steel
+1137 steel
+1144 steel
+12L14 steel
+1215 steel
+4150 steel
+4320 steel
+4620 steel
+4820 steel
+5115 steel
+5120 steel
+5140 steel
+6150 steel
+8640 steel
+8740 steel
+9310 steel
+300M steel
+301 stainless steel
+302 stainless steel
+303 stainless steel
+309 stainless steel
+310 stainless steel
+317 stainless steel
+321 stainless steel
+347 stainless steel
+409 stainless steel
+416 stainless steel
+420 stainless steel
+431 stainless steel
+434 stainless steel
+439 stainless steel
+440A stainless steel
+440B stainless steel
+904L stainless steel
+2205 duplex stainless steel
+2507 super duplex stainless steel
+254 SMO
+17 7 PH stainless steel
+15 5 PH stainless steel
+A286 alloy
+Nitronic 50
+Nitronic 60
+A6 tool steel
+A8 tool steel
+D7 tool steel
+H10 tool steel
+H21 tool steel
+L6 tool steel
+M1 tool steel
+M7 tool steel
+M50 steel
+O2 tool steel
+O6 tool steel
+S1 tool steel
+S5 tool steel
+T15 steel
+CPM 10V
+CPM Rex 121
+MagnaCut|CPM MagnaCut
+Vanadis 4
+Vanadis 10
+Vanax
+Bohler K390
+Bohler K110
+Bohler M398
+N680 steel
+LC200N
+Cronidur 30
+N695 steel
+VG MAX
+HAP40
+ATS 34
+ATS 55
+BG 42
+CTS XHP
+CTS 204P
+S35VN
+S45VN
+S60V
+S125V
+3Cr13 steel
+4Cr13 steel
+5Cr15MoV
+7Cr17MoV
+X46Cr13
+Niolox
+Sleipner steel
+AEB L
+19C27
+13C26
+Nitro V steel
+CruForgeV
+80CrV2
+15N20 steel
+W2 tool steel
+26C3 steel
+Aogami Super steel
+Grade 1 titanium
+Grade 4 titanium
+Grade 9 titanium
+Grade 23 titanium
+Ti 6246
+Ti 5553
+Ti 10 2 3
+Beta C titanium
+Timetal
+Inconel 617
+Inconel 690
+Inconel 725
+Inconel 738
+Inconel 939
+Incoloy 825
+Incoloy 925
+Hastelloy B2
+Hastelloy B3
+Hastelloy C22
+Hastelloy C4
+Hastelloy G30
+Hastelloy N
+Haynes 230
+Haynes 282
+Haynes 214
+Rene 95
+Rene N5
+CMSX 10
+PWA 1484
+Udimet 720
+Astroloy
+Nimonic 90
+Nimonic 263
+Nimonic 75
+Oilite|oil impregnated bronze
+800 silver
+Platinum 950
+Platinum 900
+Palladium 950
+Sentoku
+Karakane
+Tutenag
+Similor
+Bath metal
+Ormolu
+Gilt bronze
+Avional
+Hindalium
+Lautal
+RR58 alloy
+Stereotype metal
+Monotype metal
+Finemet
+Vitroperm
+Nanoperm
+Cunico
+Remalloy
+SAC305 solder
+Indalloy
+Sil Fos
+Ticonium
+Copel
+Nikrothal
+Alkrothal
+Ferrozirconium
+AZ61 magnesium alloy
+AM60 magnesium alloy
+ZK60 magnesium alloy
+WE43 magnesium alloy
+WE54 magnesium alloy
+Elektron 21
+Zamak 3
+Zamak 5
+ZA 27 alloy
+ZA 8 alloy
+Metallic hydrogen
+Light metal
+Post transition metal
+Poor metal
+Native metal
+Alloy 52
+Zeron 100
+Ferralium
+Alloy 625
+Alloy 718
+Alloy 600
+Brazing alloy
+Babbitt tin
+Lead babbitt
+Tin babbitt
+Aluminium magnesium silicon alloy
+Copper tin alloy
+Copper zinc alloy
+Iron carbon alloy
+Silver gold alloy
+Gold silver copper alloy
+Tin zinc alloy
+Bismuth tin alloy
+Indium tin alloy
+Lead tin antimony alloy
+Nickel titanium alloy
+Cobalt nickel alloy
+Iron cobalt alloy
+Iron aluminium alloy
+Copper aluminium alloy
+Magnesium aluminium alloy
+Lithium magnesium alloy
+Uranium zirconium alloy
+Plutonium aluminium alloy
+Hafnium tantalum alloy
+Tantalum tungsten alloy
+Niobium titanium
+Niobium tin
+Vanadium gallium
+Tantalum alloy
+Molybdenum alloy
+Tungsten rhenium
+Molybdenum rhenium
+Platinum tungsten
+Gold nickel alloy
+Gold palladium alloy
+Silver palladium alloy
+Palladium copper alloy
+Copper nickel zinc alloy
+Copper tin zinc alloy
+Copper lead alloy
+Lead silver alloy
+Lead calcium tin alloy
+Gold germanium alloy
+Gold tin solder
+Silver tin solder
 
 [drop]
 # ---- not a material at all: a process, a factory, a set of coins, a shape, a product made of metal

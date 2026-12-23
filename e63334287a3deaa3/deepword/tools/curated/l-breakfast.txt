@@ -139,6 +139,8 @@ black pudding
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
+egg muffin|egg muffins
 # ---- more spellings for answers the list already has
 eggs|eggs and bacon|bacon and eggs|eggs and toast|eggs over medium|over medium|over hard|eggs over hard|basted eggs|ham and eggs|eggs and ham|green eggs and ham|eggs and sausage|sausage and eggs|eggs any style|huevos|eggz
 pancakes|blueberry pancakes|chocolate chip pancakes|buttermilk pancakes|silver dollar pancakes|banana pancakes|pancakes and syrup|pancakes with syrup|stack of pancakes|short stack|griddle cakes|griddlecakes|protein pancakes|pancaks|pankakes|mini pancakes|strawberry pancakes|pumpkin pancakes|panqueques|souffle pancakes|japanese pancakes|fluffy pancakes|pecan pancakes|sourdough pancakes|buckwheat pancakes|whole wheat pancakes|mickey mouse pancakes|pancakes and bacon|pancakes and sausage|pancakes and eggs|sausage and pancakes|bacon and pancakes
@@ -367,7 +369,7 @@ Potato waffles|potato waffle
 Sweet potato|sweet potatoes|boiled sweet potato|roasted sweet potato|camote|batata|kamote
 Boiled yam|yam and egg|yam and eggs|fried yam|dundun|yam porridge|asaro
 Cassava|boiled cassava|yuca|boiled yuca|yuca frita|yuca con mojo|mandioca|macaxeira|aipim
-Plantains|plantain|fried plantain|fried plantains|platanos fritos|platanos|maduros|platanos maduros|tajadas|tostones|dodo|plantain and eggs|boiled plantain
+Plantains|plantain|fried plantain|fried plantains|platanos fritos|platanos|maduros|platanos maduros|tajadas|tostones|dodo|boiled plantain
 Mangu|mangu con los tres golpes|los tres golpes|tres golpes|mangu con salami|mashed plantains|mangu dominicano
 Bolon de verde|bolon|bolones|bolon de queso|bolon mixto
 Tigrillo|tigrillo ecuatoriano
@@ -728,3 +730,362 @@ Bacon and egg pie|egg and bacon pie|bacon egg pie
 Spanakopita|spinach pie
 Tiropita|tyropita|cheese pie|greek cheese pie
 Bougatsa|bougatsa with cream
+# More breakfasts from around the world: Southern biscuits, Japanese and Chinese morning foods, Southeast Asian and South Asian breakfasts, the Middle East and Caucasus, Africa, the Balkans, Central and Northern Europe, Mexico and South America, spreads and drinks.
+egg muffin cups
+Breakfast nachos
+Huevos ahogados
+Eggs Sardou
+Eggs Hussarde
+Popovers
+Nasi dagang
+Roti jala
+Akki roti
+Kesari bath
+Gyeranppang|korean egg bread
+Scallion oil noodles
+Balaleet
+Chebab
+Khameer
+Regag
+Mutabbaq
+Jachnun
+Sabich
+Kaak
+Kalle pache
+Lavash
+Nimroo
+Sucuk|sujuk
+Acma
+Pisi
+Kacamak
+Popara
+Proja
+Ustipci
+Pirozhki
+Kolbasa
+Jajecznica
+Twarozek
+Parowki
+Havregrynsgrot
+Beschuit met muisjes
+Pindakaas
+Krentenbollen
+Pistolet
+Cramique
+Craquelin
+Kouign amann
+Zeppole
+Torrada
+Galao
+Bola de berlim
+Protein waffles
+Coffee roll
+Tacos de canasta
+Cuernitos
+Torta
+Quesadilla
+Sincronizadas
+Nopales con huevo
+Huevos tirados
+Chorizo con papas
+Pan sobao
+Pan de agua
+Bistec encebollado
+Tamal colombiano
+Cachito
+Terere
+Pan amasado
+Huevos a la copa
+Tucumanas
+Chapo
+Tacacho con cecina
+Hard dough bread
+Cocoa tea
+Agege bread
+Pap and akara
+Plantain and egg|plantain and eggs
+Kunu
+Katogo
+Eish baladi
+Foul sandwich
+Khobz
+Amlou
+Putu pap
+Sorghum porridge
+Kategna
+Ambasha
+Muufo
+Fatta
+Monte cristo
+Pork tenderloin biscuit
+Cronut
+Breakfast enchiladas
+Bacon jam
+Onsen tamago
+Shirasu
+Mentaiko
+Salmon flakes
+Pizza toast
+Curry bread|kare pan
+Melon pan
+Anpan
+Huajuan|flower rolls
+Guokui
+Laobing
+Fermented tofu
+Iron plate noodles|tie ban mian
+Chao ga
+Mi quang
+Banh canh
+Bot chien
+Vietnamese iced coffee|ca phe sua da
+Thai iced tea
+Martabak
+Nasi kerabu
+Roti john
+Roti tisu
+Chwee kueh
+Chai tow kway|carrot cake
+Goto
+Sabudana vada
+Thalipeeth
+Dhuska
+Bun maska
+Irani chai
+Mysore bonda
+Goli baje
+Pathiri
+Kozhukattai
+Paniyaram|kuzhi paniyaram
+Jolada rotti
+Handvo
+Sev usal
+Chura matar
+Chole kulche
+Bombay toast
+Kola kenda
+Khapse
+Tingmo
+Noon chai|kashmiri chai
+Girda
+Bolani
+Sheer chai
+Khagina
+Samsa
+Baursak
+Shir guruch
+Khachapuri
+Adjarian khachapuri
+Matsoni
+Chirbuli
+Qutab
+Kuku
+Eggah
+Kubaneh
+Israeli breakfast
+Vitumbua
+Mtori
+Kinche
+Cafe touba
+Beignets haricots
+Khlii
+Lablabi
+Bambalouni
+Feteer meshaltet
+Sfinz
+Rohlik
+Covrigi
+Boza
+Cicvara
+Somun
+Trahana
+Strapatsada|kagianas
+Viili
+Messmor
+Kanelsnegl
+Kama
+Zapekanka
+Nalysnyky
+Drozdzowka
+Bauernfruhstuck
+Franzbrotchen
+Butteries|rowies
+Plums
+Pomegranate
+Breakfast tostada
+Smoked mackerel
+Pastizzi
+Ftira
+Hobz biz zejt
+Fritule
+Krofne
+Placinta
+Tejbegriz
+Kakaos csiga
+Buchty
+Chlebicky
+Leberkasesemmel
+Bocadillo
+Sobrasada
+Leite com chocolate
+Broa
+Bolo de arroz
+Fromage blanc
+Petit suisse
+Cafe creme
+# Bakery buns, Korean juk and more.
+Carne guisada taco
+Fishball noodles
+Shrimp and eggs
+Crab omelette
+Spanish bread
+Ube pandesal
+Cheese roll
+Coconut bun
+Red bean bun
+Custard bun
+Lotus seed bun
+Sausage bun
+Green onion bun
+Fish porridge
+Sweet potato porridge
+Pumpkin porridge|hobakjuk
+Abalone porridge|jeonbokjuk
+Red bean porridge|patjuk
+Pine nut porridge|jatjuk
+multigrain cheerios
+rice bubbles
+cocoa krispies
+frosted shreddies
+fruit and fibre
+honey smacks
+sugar puffs
+honey monster puffs
+honey loops
+cheerios oat crunch
+crunchy nut|crunchy nut cornflakes
+cini minis
+chocapic
+nesquik cereal
+golden nuggets
+rice chex
+corn chex
+wheat chex
+franken berry
+boo berry
+oat clusters
+alpen
+ready brek
+oatibix
+baked oats
+oat pancakes
+american pancakes
+brussels waffle
+sous vide egg bites
+cheese omelette
+eggs over easy
+egg and soldiers|soldiers
+breakfast taquitos
+country breakfast
+fry up
+full irish
+sausage patty
+breakfast sausage
+bacon roll
+sausage roll
+egg sandwich
+bacon egg and cheese
+bagel with cream cheese
+buttered toast
+toast and jam
+marmalade
+banana toast
+egg toast
+eggy bread
+french toast sticks
+bread pudding
+greek yogurt
+smoothie bowl
+cheese and crackers
+date scones
+parsi eggs
+egg dosa
+egg appam
+podi idli
+upma kozhukattai
+semiya upma
+anda shami
+sheer khurma
+bread pakora
+bread upma
+masala toast
+cheese chilli toast
+bun omelette
+pesarattu upma
+sakkarai pongal
+kadala curry
+chicken porridge
+puto cheese
+banana cue
+hopia
+monay
+kesong puti
+bistek
+salted fish
+saimin
+acai
+pitaya
+pan de muerto
+telera
+memelas
+taco de huevo
+egg and potato burrito
+carne asada burrito
+tamal tolimense
+caldo de papa
+pericos
+tequenos
+choclo
+emoliente
+maca drink
+mate cocido
+sopa paraguaya
+mbeju
+cafe com leite
+bolo de milho
+kalakukko
+kardemummabulle
+vaffel
+gravlaks
+spegepolse
+franskbrod
+bauernbrot
+quarkbrotchen
+mohnschnecke
+nussschnecke
+buchteln
+topfenstrudel
+liptauer
+burek sa sirom
+djevrek
+krompirusa
+tarhana
+kachamak
+pekmez
+kasar
+khachapuri imeruli
+lobiani
+mchadi
+matnakash
+pampushky
+babka ziemniaczana
+twarozek z rzodkiewka
+racuchy
+bulka
+kolacz
+rogalik
+aberdeen rolls
+fruit pudding
+buck rarebit
+egg sarnie
+treacle

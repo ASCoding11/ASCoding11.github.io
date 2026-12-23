@@ -29,7 +29,7 @@
  *      opened); closing the tab removes the whole node. Not while hidden. People whose open game is in that room get
  *      a toast "Ben is queued for your game" (once per queue start, only within a minute of it, at most once per person
  *      per room every 3 minutes, several at once combined; not from blocked or muted people); everyone sees "Queued for
- *      Coil" on that person's row, and Playing now counts them on the room's row. Ignored after 31 minutes (the queue's
+ *      Slither Snake" on that person's row, and Playing now counts them on the room's row. Ignored after 31 minutes (the queue's
  *      own limit is 30) or on a node without a fresh heartbeat, and only for games playingnow.js offers a queue for.
  *   l  lounge: [{ i, t, x }], the last 20 messages, 200 characters each, dropped after 30 minutes
  *   d  { <recipient uid>: [{ i, t, b }] }  private messages, the last 6 to each of the last 6 people
@@ -228,7 +228,7 @@
     { k: 'rk', n: 'Rumble Karts', d: 'rumble-karts', room: /^[a-z0-9]{1,17}$/, pre: '' },
     { k: 'ss', n: 'Slipstream', d: 'slipstream', room: ROOM },
     { k: 'bb', n: 'Boostball', d: 'boostball', room: ROOM },
-    { k: 'cl', n: 'Coil', d: 'coil', room: ROOM },
+    { k: 'cl', n: 'Slither Snake', d: 'coil', room: ROOM },
     { k: 'sd', n: 'Showdown', d: 'showdown', room: ROOM },
     { k: 'br', n: 'Backrooms 1v1–4v4', d: 'backrooms-1v1', room: ROOM },
     { k: 'cf', n: 'Chromaflage', d: 'chromaflage', room: ROOM },
@@ -236,20 +236,20 @@
     { k: 'sr', n: 'Turbo Trail', d: 'turbo-trail', room: ROOM },
     { k: 'er', n: 'Escapade', d: 'escapade', room: ROOM },
     { k: 'up', n: 'Updraft', d: 'updraft', room: ROOM },
-    { k: 'ph', n: 'Odd One Out', d: 'odd-one-out', room: ROOM },
+    { k: 'ph', n: 'Props vs Hunters', d: 'odd-one-out', room: ROOM },
     { k: 'ko', n: 'Tumble Trials', d: 'tumble-trials', room: ROOM },
     { k: 'dw', n: 'Deepword', d: 'deepword', room: ROOM },
     { k: 'pf', n: 'Puffer Party', d: 'puffer-party', room: ROOM },
     { k: 'bs', n: 'Blockstorm', d: 'blockstorm', room: ROOM },
-    { k: 'lh', n: 'Lanternhold', d: 'lanternhold', room: ROOM },
-    { k: 'bf', n: 'Bunkfall', d: 'bunkfall', room: ROOM },
-    { k: 'hp', n: 'Blackwade', d: 'hush-pools', room: ROOM },
+    { k: 'lh', n: 'Tower Defense', d: 'lanternhold', room: ROOM },
+    { k: 'bf', n: 'Bed Battles', d: 'bunkfall', room: ROOM },
+    { k: 'hp', n: 'Dark Splash', d: 'hush-pools', room: ROOM },
     { k: 'vq', n: 'Sky Duel', d: 'sky-duel', room: ROOM },
-    { k: 'qg', n: 'Putterby', d: 'putterby', room: ROOM },
-    { k: 'kf', n: 'Kerfuffle', d: 'kerfuffle', room: ROOM },
+    { k: 'qg', n: 'Putt Putt', d: 'putterby', room: ROOM },
+    { k: 'kf', n: 'Smash Dudes', d: 'kerfuffle', room: ROOM },
     { k: 'gk', n: 'Glidepuck', d: 'glidepuck', room: ROOM },
-    { k: 'td', n: 'Tread Duel', d: 'tread-duel', room: ROOM },
-    { k: 'rg', n: 'Ringout', d: 'ringout', room: ROOM },
+    { k: 'td', n: 'Tank Duel', d: 'tread-duel', room: ROOM },
+    { k: 'rg', n: 'Sumo Duel', d: 'ringout', room: ROOM },
     { k: 'vb', n: 'Sandspike', d: 'sandspike', room: ROOM },
     { k: 'rs', n: 'Rimshot', d: 'rimshot', room: ROOM },
     { k: 'tv', n: 'Trivium', d: 'trivium', room: /^[a-z]{5}$/ },
@@ -592,7 +592,7 @@
   }, true);
   // Focus leaving the popover (Tab past its end) closes it too, like a menu.
   $you.addEventListener('focusout', function (e) { if (popOpen() && e.relatedTarget && !$you.contains(e.relatedTarget) && !(e.relatedTarget.closest && e.relatedTarget.closest('.bra-ed'))) setPop(false, false); });
-  // Find: filters the whole Online list (not just the part in view) by name, seat or what they're doing ("In Coil", "party").
+  // Find: filters the whole Online list (not just the part in view) by name, seat or what they're doing ("In Slither Snake", "party").
   var findRow = el('div', 'onl-find'), $find = el('input'); findRow.hidden = true;
   $find.type = 'search'; $find.placeholder = 'Find someone online: name, seat or game'; $find.autocomplete = 'off'; $find.spellcheck = false;
   $find.maxLength = 40; $find.setAttribute('aria-label', 'Find someone in the Online list'); $find.setAttribute('enterkeyhint', 'search');

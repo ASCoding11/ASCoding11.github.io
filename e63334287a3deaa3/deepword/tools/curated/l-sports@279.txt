@@ -177,5 +177,363 @@ roller hockey
 street hockey
 table football
 tchoukball
+rugby league
+hacky sack
+sand volleyball
+crossminton
+top golf
+peteca
+hornussen
+water polo
+field hockey
+Pool
+English Billiards
+Three Cushion Billiards
+Bar Billiards
+Bagatelle
+Trick Shot Pool
+Subbuteo
+Five Pin Bowling
+Skee-Ball
+Jeu Provencal
+Bolas Criollas
+Raffa
+Bocce Volo
+Crown Green Bowls
+Flat Green Bowls
+Short Mat Bowls
+Bat and Trap
+Knur and Spell
+Trap Ball
+Town Ball
+Vintage Base Ball
+Brannbal
+Baseball5
+Fastpitch Softball
+Slowpitch Softball
+Over the Line
+Corkball
+Cricket Sixes
+T20 Cricket
+Test Cricket
+Beach Cricket
+Tape Ball Cricket
+Gully Cricket
+Single Wicket
+Indoor Netball
+Fast5 Netball
+Rugby Tens
+Mini Rugby
+Wheelchair Rugby League
+Mob Football
+Royal Shrovetide Football
+Ba Game
+Cuju
+Kemari
+Marn Grook
+International Rules Football
+Irish Road Bowling
+Jeu de Paume
+Court Tennis
+Lawn Tennis
+Hardball Squash
+Eton Fives
+Rugby Fives
+Pelota Mixteca
+Valencian Pilota
+Xare
+Pala
+Paleta
+Horse Polo
+Snow Polo
+Yak Polo
+Segway Polo
+Camel Polo
+Cycle Polo
+Hardcourt Bike Polo
+Grass Volleyball
+Park Volleyball
+Field Lacrosse
+Women's Lacrosse
+Intercrosse
+Roller Soccer
+Unicycle Basketball
+Water Basketball
+Underwater Football
+Inner Tube Water Polo
+Snow Rugby
+Snow Football
+Ice Golf
+Snow Golf
+Speed Golf
+Urban Golf
+Adventure Golf
+Long Drive Golf
+Wheelchair Handball
+Wheelchair Softball
+Blind Cricket
+Deaf Football
+Water volleyball
+Flippa ball
+Beach water polo
+SUP polo
+Cowboy polo
+Treibball
+Roller basketball
+Rink bandy
+Ice cricket
+Snow soccer
+Seven a side football
+Street soccer
+Futnet
+Jorkyball
+Bubble football
+Swamp football
+Three sided football
+Cerebral palsy football
+Crab soccer
+Minifootball
+Socca
+Showbol
+Rugby X
+Rugby nines
+Oztag
+League tag
+Six man football
+Eight man football
+Indoor football
+Sprint football
+Powderpuff football
+Backyard football
+AFLX
+Austus
+Samoa rules
+Ladies Gaelic football
+Poc fada
+Composite rules shinty hurling
+Twenty one
+Horse
+Slamball
+Beach basketball
+Deaf basketball
+Ringball
+Beach korfball
+Biddy basketball
+Six on six basketball
+Donkey basketball
+Indoor volleyball
+Ecuavoley
+Biribol
+Nine man volleyball
+Hooverball
+Jokgu
+Field handball
+Czech handball
+Mini handball
+Frisian handball
+Pallone
+Pallapugno
+Tamburello
+Balle pelote
+Llargues
+Chinese handball
+Patball
+Ulama
+Mesoamerican ballgame
+Batey
+Choctaw stickball
+Knattleikr
+La soule
+Harpastum
+Episkyros
+Sepak raga
+Matball
+Danish longball
+British baseball
+Palant
+Schlagball
+Bete-ombro
+Plaquita
+French cricket
+Continuous cricket
+Backyard cricket
+One day cricket
+T10 cricket
+First class cricket
+Village cricket
+Wheelchair cricket
+Table cricket
+Deaf cricket
+Little League
+Vitilla
+Stoop ball
+Half rubber
+Fuzzball
+Indian ball
+Blitzball
+Home run derby
+16 inch softball
+Indoor hockey
+Hockey5s
+Knee hockey
+Beach hockey
+Bando
+Cammag
+Khong kangjei
+Beikou
+Palin
+Genna
+Sixes lacrosse
+Indoor lacrosse
+Touchtennis
+Mini tennis
+Road tennis
+Hardbat
+Sandpaper table tennis
+Headis
+Teqvoly
+Qianball
+Matkot
+Smashball
+Trinquet
+Frontball
+Remonte
+Pala corta
+Doubles squash
+Stické
+Swingball
+Spec tennis
+Padbol
+Squash tennis
+Boule lyonnaise
+Table skittles
+Bola canaria
+Bolo palma
+Fling golf
+Codeball
+Snag golf
+Par 3 golf
+Park golf
+Ground golf
+Woodball
+Mallet golf
+Golf croquet
+Association croquet
+Roque
+Garden croquet
+Pall mall
+Trucco
+Kolf
+Beugelen
+Klootschieten
+Bosseln
+Pärk
+Marbles
+Trampoline dodgeball
+Elle
+Hoop takraw
+Human foosball
+Pinball
+Ten ball
+Six red snooker
+Balkline
+Straight rail
+Five pin billiards
+Kaisa
+Blackball
+Bumper pool
+Cutthroat pool
+Bank pool
+Speed pool
+Fowling
+Cestoball
+Cornish hurling
+Uppies and Downies
+Atherstone Ball Game
+Lelo burti
+Ki-o-rahi
+Trobriand cricket
+Woggabaliri
+Buroinjin
+Rarajipari
+Pelota purepecha
+Chaza
+Tamboreu
+five a side football
+squash 57
+tenpin bowling
+kegeln
+Women's football
+Robot soccer
+Powerchair hockey
+Speedball
+Kronum
+Eton wall game
+Eton field game
+Harrow football
+Winchester College football
+Roller polo
+Auto polo
+Roll ball
+Wheelchair pickleball
+Wheelchair padel
+Blind tennis
+Sphairee
+Prisoner ball
+Captain ball
+Bench ball
+Tunnel ball
+Tennis ball cricket
+Hantis
+Crossnet
+Hickory golf
+Beach golf
+Footpool
+Foot darts
+Arena polo
+Beach polo
+Chovgan
+Ice polo
+Slam dunk contest
+Wheelchair football
+Wheelchair lacrosse
+Wheelchair Aussie rules
+Motorcycle polo
+Autoball
+Unicycle football
+Jacks
+Pelota mano
+Pasaka
+Joko garbi
+Rebote
+Laxoa
+Bote luzea
+Pala larga
+Raspall
+Escala i corda
+Galotxa
+Longue paume
+Ballon au poing
+Three wall handball
+Downball
+Two square
+Prellball
+Schleuderball
+Korbball
+Soft volleyball
+Tama-ire
+Chuiwan
+Rouliqiu
+Sagol kangjei
+Dhopkhel
+Dibeke
+Abula
+Kila
+Quilles de huit
+Quilles de neuf
+Boule de fort
+Boule bretonne
+Krulbol
+Cnapan
 
 [drop]

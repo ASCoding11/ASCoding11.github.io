@@ -69,6 +69,7 @@
   }
   var _v = new T.Vector3(), _fr = new T.Frustum(), _m = new T.Matrix4();
 
+  TR.visible = visible;
   // ------------------------------------------------------------------ cars in and out
   function spawnAt(s, dir) {
     var lp = lanePoint(s, dir, _p);
@@ -135,7 +136,10 @@
     // abandoned cars far behind are tidied away too
     for (i = TR.left.length - 1; i >= 0; i--) {
       var o = TR.left[i];
-      if (o.driver) continue;
+      if (o.driver) { o.mine = true; o.away = 0; continue; }
+      // one left standing in the road is gone after 10 s out of sight (one you have driven keeps until you are well away)
+      o.away = visible(o.pos.x, o.pos.y, o.pos.z) || o.pos.distanceTo(p.pos) < (o.mine ? 90 : 25) ? 0 : (o.away || 0) + dt;
+      if (o.away > 10) { RP.Vehicles.remove(o); TR.left.splice(i, 1); continue; }
       if (o.pos.distanceTo(p.pos) > 220 && !visible(o.pos.x, o.pos.y, o.pos.z)) { RP.Vehicles.remove(o); TR.left.splice(i, 1); }
     }
     // arrive: ahead of or behind the player along the road, out of sight
@@ -151,7 +155,6 @@
   };
 
   // ------------------------------------------------------------------ driving (called by RP.Vehicles.update)
-  var _f = { x: 0, z: 0 };
   function ahead(v, t, look) {
     // the nearest thing in this car's lane ahead: returns the gap in metres (Infinity when clear)
     var c = Math.cos(v.yaw), s = Math.sin(v.yaw), fx = Math.sin(v.yaw), fz = Math.cos(v.yaw), half = v.ty.len / 2, gap = Infinity, who = null;
@@ -176,6 +179,10 @@
     var t = v.traffic, V = RP.Vehicles, p = RP.G.player;
     t.s = sOf(v.pos.x, v.pos.z, segOf(t.s) - 2, segOf(t.s) + 2);
     if (v.dead) { TR.eject(v, v.pos); return; }   // a wreck: the driver climbs out and runs
+    // nudged in a timed job: the driver brakes, sounds the horn and goes on (a car left in the lane costs a run a minute)
+    if (t.bump > 0) {
+      t.bump -= dt; v.hit = 0; V.drive(v, dt, Math.abs(v.v) > 0.5 ? -1 : 0, 0, Math.abs(v.v) < 3); seat(v, t, dt); return;
+    }
     // trouble: shot at, rammed, or a fight close by: stop and get out
     if (t.panic > 0 || (RP.Alert.level >= 3 && p && !p.vehicle && p.pos.distanceTo(v.pos) < 45)) {
       t.panic = Math.max(t.panic, 0.01);
@@ -215,7 +222,7 @@
     V.drive(v, dt, thr, M.clamp(err * 2.4, -1, 1), want < 0.3 && sp < 0.6);
     V.hitPeople(v);
     // a hard knock (the player's car, a wall) or a long hold-up: an annoyed driver gives up and leaves the car
-    if (v.hit > 6) { t.panic = 1; t.from = v.pos.clone(); }
+    if (v.hit > 6) TR.hit(v, v.pos.clone(), true);
     v.hit = 0;
     t.stuck = sp < 0.5 && gap === Infinity ? t.stuck + dt : 0;
     if (t.stuck > 8 && !visible(v.pos.x, v.pos.y, v.pos.z)) { despawn(v); return; }
@@ -242,6 +249,10 @@
     a.root.position.set(v.rpos.x + se[0] * c + se[2] * s, v.rpos.y + se[1] - 0.63 * (a.height / 1.8) * 1.04, v.rpos.z - se[0] * s + se[2] * c);
     a.root.rotation.y = v.ryaw;
   };
-  // a bullet in the bodywork: the driver panics
-  TR.hit = function (v, from) { if (v.traffic) { v.traffic.panic = 1; v.traffic.from = from; } };
+  // a bullet in the bodywork, or a knock (`nudge`): the driver panics, except when nudged in a job
+  TR.hit = function (v, from, nudge) {
+    var t = v.traffic, m = RP.G.mission; if (!t) return;
+    if (nudge && m && m.def.job && !v.dead && !(t.panic > 0)) { if (!(t.bump > 0)) { t.bump = 1.2; RP.Audio.horn && RP.Audio.horn(v.pos, 0.5, true); } return; }
+    t.panic = 1; t.from = from;
+  };
 })();

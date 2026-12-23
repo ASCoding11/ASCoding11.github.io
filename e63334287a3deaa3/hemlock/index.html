@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <script>
 /* PREVIEW GATE. While HL_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
-   preview flag (sessionStorage or localStorage 'hemlock:preview' = '1', set by the "Hemlock (preview)" button on the
+   preview flag (sessionStorage or localStorage 'hemlock:preview' = '1', set by the "Hunger Trials (preview)" button on the
    admin page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script
    loads. Set it to false to open the game to everyone (then add its Back Room card, phone row, typed address and
-   What's new entry; see README). Page-only gating like Black Tie's: it is not security. */
+   What's new entry; see README). Page-only gating like Agent 00X's: it is not security. */
 window.HL_PREVIEW = true;
 (function () {
   if (!window.HL_PREVIEW) return;
@@ -20,9 +20,13 @@ window.HL_PREVIEW = true;
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<script src="/namefilter.js"></script> <!-- keeps rude words out of names: the box here, and everyone's in net.js -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español: the Back Room's shared switch (see README) -->
-<script src="js/es.js"></script> <!-- Hemlock's Spanish words -->
-<title>Hemlock</title>
+<script src="js/es.js"></script> <!-- the game's Spanish words -->
+<script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Locker while its shop is shut (locker.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="hemlock" data-name="Hunger Trials" data-after="#btnSite" data-at="before"></script> <!-- the shop in this game (gameshop.js) -->
+<!-- The game's display name, in one place: everything else on the page and in the scripts (HK.GAME_NAME) reads it from here -->
+<title>Hunger Trials</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#11160f">
@@ -32,6 +36,18 @@ window.HL_PREVIEW = true;
 </head>
 <body>
 <!--PAGE-->
+<script src="../loadscreen.js"></script> <!-- the loading screen (see README) -->
+<script>
+if (!window.HL_LOCKED) LoadScreen.open({
+  game: 'hemlock', name: document.title, line: 'Find a weapon. Find cover. Be the last one standing.',
+  art: 'load.webp', spot: '50% 50%', spotUp: '57% 50%',
+  tiny: 'data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoYAA8APxFwsFAsJiSisAgBgCIJQBWAAl1d8pv3rvTIAMsnTYKWR2pvM6FdU6RmvSO406IfoFhasGY05Y37dlu9mo9IQhX3liylH/irJWYoMWgA', kb: 770, say: 'Fetching the forest', steps: 3,
+  keys: [['W A S D', 'Walk'], ['W W', 'Sprint: tap twice, hold the second'], ['Click', 'Swing'], ['Shift', 'Block (hold). Bow: aim'], ['E', 'Pick up, climb a tree'], ['R', 'Eat']],
+  touch: [['Left stick', 'Walk'], ['Hit', 'Swing'], ['Block', 'Block (hold). Bow: aim'], ['Use', 'Pick up, climb a tree'], ['Eat', 'Eat'], ['Log', 'Logbook: what is safe to eat']],
+  tips: ['Raise your guard just as a swing comes in and you parry it.', 'Some food in the forest is poisonous, and it changes every match. The logbook knows which.', 'Hounds can\'t climb. A tree is a good place to wait.', 'Crouched steps are only heard close behind someone.'],
+  css: '#ls{--ls-bg:#11160f;--ls-ink:#f1ecdd;--ls-dim:rgba(241,236,221,.8);--ls-hot:#e0863a;--ls-big:Cinzel,"Trajan Pro",Georgia,serif;--ls-text:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--ls-size:clamp(46px,7.4vw,104px);--ls-key:rgba(10,14,9,.6);--ls-shade:linear-gradient(0deg,rgba(9,13,8,.93) 0,rgba(9,13,8,.62) 34%,rgba(9,13,8,0) 68%)}#ls .ls-name{letter-spacing:.05em}#ls .ls-in{font-size:19px}'
+});
+</script>
 <style>
 /* Layout: full-bleed WebGL forest. Top centre: compass, clock, fog-wall line. Top right: contenders left, kills, feed.
    Bottom left: health, stamina, hunger, rest. Bottom centre: the four belt slots, prompt and messages above them.
@@ -39,7 +55,7 @@ window.HL_PREVIEW = true;
    buttons, so the bars move to the top left and the belt sits above the controls. */
 :root{
   --ink:#f1ecdd; --ink-dim:rgba(241,236,221,.66); --bg:#11160f; --panel:rgba(16,21,14,.78); --line:rgba(241,236,221,.16);
-  --moss:#8fae5a; --ember:#e0863a; --blood:#c8392f; --hp:#c9443a; --st:#d8c04a; --hu:#d98a3a; --re:#7f95d8; --paper:#e9dfc3; --paper-ink:#3a2f22;
+  --moss:#8fae5a; --ember:#e0863a; --hp:#c9443a; --st:#d8c04a; --hu:#d98a3a; --re:#7f95d8; --paper:#e9dfc3; --paper-ink:#3a2f22;
   --f-big:'Cinzel','Trajan Pro',Georgia,serif; --f-hud:'Barlow Condensed','Arial Narrow',system-ui,sans-serif; --f-hand:'Caveat','Segoe Print',cursive;
   color-scheme:dark;
 }
@@ -52,14 +68,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;font-size:17px;letter-spacing:.02em}
 #hud .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(3px)}
+/* (a dark band behind the compass, the clock and the lines under it, fading out at the sides, so they read over sky and leaves) */
+#top:before{content:"";position:absolute;z-index:-1;inset:-6px -26px -8px;border-radius:14px;background:rgba(10,14,9,.62);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 #top{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(440px,56vw);text-align:center}
 #compass{position:relative;height:26px;overflow:hidden;border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-#compass span{position:absolute;top:2px;transform:translateX(-50%);font-weight:700;font-size:16px;color:var(--ink-dim);text-shadow:0 1px 2px #000}
+#compass span{position:absolute;top:2px;transform:translateX(-50%);font-weight:700;font-size:16px;color:rgba(241,236,221,.82);text-shadow:0 1px 2px #000}
 #compass span.cd{color:var(--ink);font-size:18px}
 #compass span.mk{color:var(--ember);font-size:13px;top:5px}
 #compass span.zn{color:#bfe0ee}
 #compass:after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:8px;background:var(--ink);transform:translateX(-50%)}
-#clock{margin-top:5px;font-weight:600;text-shadow:0 1px 3px #000;color:var(--ink-dim);text-transform:uppercase;font-size:15px;letter-spacing:.12em}
+#clock{margin-top:5px;font-weight:600;text-shadow:0 1px 3px #000;color:rgba(241,236,221,.9);text-transform:uppercase;font-size:15px;letter-spacing:.12em}
 #zoneLine{font-weight:700;text-shadow:0 1px 3px #000;font-size:17px}
 #zoneLine.bad{color:#ff8a78}
 #hazLine{font-weight:700;text-shadow:0 1px 3px #000;font-size:16px;color:#ffc98a;min-height:0}
@@ -97,8 +115,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #msgs{position:absolute;left:50%;bottom:calc(176px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column-reverse;gap:4px;align-items:center;width:min(560px,92vw)}
 #msgs div{background:rgba(10,13,9,.66);padding:3px 12px;border-radius:4px;font-size:17px;text-align:center;transition:opacity .5s}
 #msgs div.bad{color:#ffb0a2;border:1px solid rgba(200,57,47,.6)}#msgs div.good{color:#d7e8a8}
-#vitals{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:9px 11px;width:230px;display:grid;gap:6px}
-.bar{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-dim)}
+#vitals{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:9px 11px;width:250px;display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:82px 1fr;align-items:center;gap:8px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-dim)}
 .bar label b{display:none;font-weight:400}
 .bar u{display:block;height:9px;background:rgba(0,0,0,.5);border-radius:3px;overflow:hidden;text-decoration:none}
 .bar.hp u{height:13px}
@@ -117,8 +135,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slot small{position:absolute;left:0;right:0;bottom:-17px;text-align:center;font-size:12px;color:var(--ink-dim);white-space:nowrap}
 #ammo{padding:0 10px;height:40px;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
 #big{position:absolute;left:50%;top:24%;transform:translateX(-50%);text-align:center;font:800 64px/1.05 var(--f-big);text-shadow:0 4px 18px #000;letter-spacing:.06em;white-space:nowrap}
+body.paused #big{visibility:hidden}      /* it would show through the pause screen; still there underneath for when you go back */
 #big .az{font-size:.6em;color:#ffd9a0}#big .az.gift{color:#ffd36b}
-#big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px;white-space:normal}
+#big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px;white-space:normal;text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8)}      /* (dark close round the letters: they read over bright grass) */
 #tag{position:absolute;transform:translate(-50%,-100%);font-weight:700;font-size:15px;text-shadow:0 1px 3px #000;white-space:nowrap}
 #vig{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(140,10,8,.75) 100%)}
 #fogv{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(210,224,228,.25) 0%,rgba(210,224,228,.8) 100%);transition:opacity .6s}
@@ -127,6 +146,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #sleep div{font:600 22px var(--f-hud);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim)}
 #sleep b{display:block;font:800 40px var(--f-big);color:var(--ink);margin-bottom:6px;letter-spacing:.1em}
 
+a.btn{display:inline-block;color:inherit;text-decoration:none}
 /* ---------- logbook (slides up bottom right, like a phone) ---------- */
 #logbook{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:292px;padding:14px 16px 10px;background:var(--paper);color:var(--paper-ink);border-radius:6px 10px 10px 6px;
   box-shadow:-6px 0 0 #6b4a2c,0 14px 40px rgba(0,0,0,.6);font-family:var(--f-hand);font-size:21px;line-height:1.12;pointer-events:auto;transform:translateY(calc(100% + 60px));visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s;z-index:6}
@@ -138,16 +158,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 #logbook .v{font-size:19px}
 #logbook .v.ok{color:#2f6b2a}#logbook .v.no{color:#a3231c;font-weight:700}#logbook .v.ill{color:#9a5a12;font-weight:700}
 #logbook p{margin:5px 0}
-#logbook{display:flex;flex-direction:column;max-height:calc(100% - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#logbook{display:flex;flex-direction:column;max-height:calc(100% - 100px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #logbook .pg{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #logbook nav{flex:none}
+#logbook .how{flex:none;margin:6px 0 0;font:600 13px var(--f-hud);letter-spacing:.02em;opacity:.8;text-align:center}
 #logbook nav{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:600 13px var(--f-hud);letter-spacing:.1em;text-transform:uppercase}
 #logbook nav button{background:none;border:1px solid rgba(58,47,34,.4);border-radius:4px;padding:2px 12px;color:var(--paper-ink);min-height:30px}
 
 /* ---------- map ---------- */
 #map{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;text-align:center;pointer-events:auto}
 #map canvas{display:block;width:min(64vh,82vw,460px);height:min(64vh,82vw,460px);border-radius:4px}
-#map p{margin:8px 0 0;font-size:15px;color:var(--ink-dim)}
+#map p{margin:8px 0 0;width:0;min-width:100%;font-size:15px;color:var(--ink-dim)}      /* (no wider than the map) */
 /* ---------- backpack ---------- */
 #pack{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;width:min(420px,94vw)}
 #pack h3{margin:0 0 10px;font:800 16px var(--f-big);letter-spacing:.18em;text-transform:uppercase}
@@ -201,6 +222,7 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 .look .ar:hover{background:rgba(143,174,90,.3)}
 .look .sws{display:flex;flex-wrap:wrap;gap:6px}
 .look .sw{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+body.touch .look .sw{width:32px;height:32px}
 .look .sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .look button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 #lookBox{position:relative}
@@ -228,10 +250,18 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
   .look{gap:1px 12px;margin:2px 0 6px}
   .look .ar{height:25px}
   .look .sw{width:22px;height:22px}
+  body.touch .look .sw{width:30px;height:30px}
   #lookBox .note{display:none}
 }
 .set input[type=range]{width:150px}
 .set.diff{margin:-4px 0 14px}
+#rec{margin:0 0 12px;font-size:15px;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+#endSum .rec{margin:0 0 12px;text-align:center;font-size:15px;color:var(--ink-dim)} #endSum .rec b{color:var(--st)}
+#goals{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px}
+#goals li{display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:center;background:rgba(10,14,9,.72);border-left:3px solid var(--line);border-radius:4px;padding:6px 10px;font-size:16px;line-height:1.25}
+#goals li.done{border-left-color:var(--st)} #goals em{font-style:normal;color:var(--ink-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+#goals small{font-size:14px;color:var(--ink-dim)} #goals .btn{min-height:32px;padding:2px 10px;font-size:14px} body.touch #goals .btn{min-height:40px} #goals .btn[aria-pressed=true]{border-color:var(--st);color:var(--st)}
+#logbook .new{margin:2px 0 6px;font-weight:700}
 .set.diff label{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--ink-dim)}
 .set select{font:600 16px var(--f-hud);background:#1a2016;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
 #plist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:4px;max-height:38vh;overflow:auto}
@@ -239,8 +269,23 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 #plist i{width:12px;height:12px;border-radius:50%;flex:none}
 #plist em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.1em}
 #code{font:800 26px var(--f-big);letter-spacing:.16em}
-#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);font:800 22px var(--f-big);letter-spacing:.2em;text-align:center}
-#loading small{display:block;font:600 14px var(--f-hud);letter-spacing:.16em;color:var(--ink-dim);margin-top:10px;text-transform:uppercase}
+/* the controls, before every match (js/howto.js) */
+#howto{z-index:12;cursor:default}
+body.howto :is(#hud,#touch,#pause,#lobby){visibility:hidden}
+#howto.solo,#howto.count{background:linear-gradient(0deg,rgba(8,11,7,.86),rgba(8,11,7,.68))}
+#howto .card{width:min(980px,100%)}
+#howto h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+#howGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}
+#howGrid section{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;align-content:start;font-size:18px;line-height:1.2}
+#howGrid h3{grid-column:1/-1;margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line);font:700 22px/1.1 var(--f-hud);color:var(--st)}
+#howGrid p{margin:0;display:flex;gap:3px;justify-content:flex-start}
+#howGrid kbd{font:700 16px/1 var(--f-hud);min-width:30px;padding:7px 8px;text-align:center;white-space:nowrap;background:rgba(0,0,0,.45);border:1px solid rgba(241,236,221,.38);border-radius:5px;color:var(--ink)}
+#howto .foot{display:flex;align-items:center;gap:18px;margin-top:22px}
+#howto .foot .btn{min-width:200px;min-height:48px;font-size:18px}
+#howNote{margin:0;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:900px) and (orientation:portrait){#howGrid{grid-template-columns:minmax(0,1fr);gap:11px}#howGrid section{gap:4px 12px;font-size:16px}#howGrid h3{font-size:18px;padding-bottom:3px}#howGrid kbd{font-size:14px;padding:5px 8px}#howto{padding-top:12px;padding-bottom:12px}#howto h2{font-size:26px;margin-bottom:6px}#howNote{font-size:16px}
+  #howGrid section{grid-template-columns:132px minmax(0,1fr)}#howto .foot{flex-direction:column-reverse;align-items:stretch;gap:8px;margin-top:10px}}
+@media (max-height:500px){#howto{padding-top:10px;padding-bottom:10px}#howto h2{font-size:22px;margin-bottom:6px}#howGrid{gap:0 20px}#howGrid section{font-size:15px;gap:4px 8px}#howGrid h3{font-size:16px;padding-bottom:3px}#howGrid kbd{font-size:14px;padding:5px 7px;min-width:26px}#howto .foot{margin-top:10px}#howto .foot .btn{min-height:42px;min-width:160px}#howNote{font-size:15px}}
 
 /* ---------- touch ---------- */
 /* watching, once you are out: who is still standing (built by ui.js); your own bars, belt and controls step aside */
@@ -256,12 +301,13 @@ summary{cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:upper
 #watch li i u{display:block;height:100%;background:var(--hp)}
 #watch li.on{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
 #watch p{margin:5px 4px 0;font-size:13px;color:var(--ink-dim)}
-body.watching #vitals,body.watching #belt,body.watching #status,body.touch.watching #msgs,body.watching #stick,body.watching #touch .tb,body.watching #tMore{display:none}
+body.watching #vitals,body.watching #belt,body.watching #status,body.touch.watching #msgs,body.watching #stick,body.watching #touch .tb:not(#tMenu),body.watching #tMore{display:none}
 body.touch #watch{width:min(230px,60vw);font-size:15px;max-height:calc(100% - 28px);overflow:auto}
 body.touch.banner #watch{opacity:.2}      /* an arena banner in the middle reads through it */
 body.touch #watch li{padding:4px 6px 6px}
 @media (orientation:landscape){ body.touch #watch{width:196px} body.touch #watch li{padding:2px 6px 4px} }      /* clear of a banner in the middle */
 #touch{position:fixed;inset:0;z-index:5;pointer-events:none}
+body.touch #hud{z-index:6}      /* over the look-around area, or taps on the belt never reach it (nothing else in here takes a tap) */
 #stick{position:absolute;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(241,236,221,.08);border:1px solid var(--line);pointer-events:auto}
 #stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(241,236,221,.3)}
 #look{position:absolute;left:38%;right:0;top:0;bottom:0;pointer-events:auto}
@@ -274,6 +320,8 @@ body.touch #watch li{padding:4px 6px 6px}
 #tRun{left:calc(max(18px,env(safe-area-inset-left,0px)) + 142px);bottom:calc(24px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
 #tCr{left:calc(max(18px,env(safe-area-inset-left,0px)) + 142px);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:52px;height:52px}
 #tMore{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(124px + env(safe-area-inset-top,0px));display:grid;gap:6px;pointer-events:auto}
+/* Menu (pause, settings, leave): beside the bars, and the one button that stays while you are watching */
+#tMenu{left:calc(max(16px,env(safe-area-inset-left,0px)) + 140px);top:calc(10px + env(safe-area-inset-top,0px));width:46px;height:46px;font-size:11px}
 #tMore .tb{position:static;width:46px;height:46px;font-size:11px}
 body.touch #vitals{bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));width:132px;padding:6px 8px;gap:4px}
 body.touch .bar{grid-template-columns:14px 1fr;gap:5px}
@@ -298,12 +346,24 @@ body.touch #feed{display:none}
 @media (orientation:landscape){
   /* sideways: the extra buttons run along the top, under the counts, so the corners stay clear */
   #tMore{grid-auto-flow:column;top:calc(86px + env(safe-area-inset-top,0px))}
+  body.watching #tMenu{left:auto;right:max(16px,env(safe-area-inset-right,0px));top:calc(72px + env(safe-area-inset-top,0px))}      /* the list has the left corner */
   /* sideways phone: the button row owns the top right, so messages stack on the left under the status chips */
-  body.touch #msgs{top:calc(124px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));transform:none;align-items:flex-start;width:min(300px,34vw)}
+  body.touch #msgs{top:calc(124px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));transform:none;align-items:flex-start;width:min(330px,38vw)}
+  body.touch #msgs div:nth-child(n+3){display:none}      /* (two at a time: a third would lie over the move stick) */
   body.touch #msgs div{text-align:left;font-size:14px}
   body.touch #top{width:min(196px,24vw)}
   body.touch #hazLine{font-size:14px}
   body.touch #logbook{top:calc(8px + env(safe-area-inset-top,0px));font-size:18px;padding:8px 14px 6px;max-height:calc(100% - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+body.touch.tips #msgs div:nth-child(n+3){display:none}
+@media (orientation:landscape){ body.touch.tips #msgs{top:calc(88px + env(safe-area-inset-top,0px))} }      /* the first tips start higher, clear of the stick */
+@media (orientation:landscape) and (max-height:350px){
+  body.touch #msgs{width:min(240px,36vw)}      /* a very short screen: one message at a time, short of the button row */
+  body.touch #msgs div{font-size:13px;line-height:1.2}
+  body.touch #msgs div:nth-child(n+2){display:none}
+  #tMore{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px)}      /* a very short screen: Jump reaches up to this row, so it steps to the left of it */
+  body #big{top:42%}      /* (and the words across the middle start under it, small enough to stay between Duck and Use) */
+  body #big small{font-size:14px;letter-spacing:.03em;width:240px;margin-top:4px}
 }
 @media (orientation:portrait){
   /* upright: bars and counts across the top, compass under them; belt above the stick and buttons */
@@ -315,19 +375,22 @@ body.touch #feed{display:none}
   #tRun{left:max(18px,env(safe-area-inset-left,0px));bottom:calc(164px + env(safe-area-inset-bottom,0px))}
   #tCr{left:calc(max(18px,env(safe-area-inset-left,0px)) + 60px);bottom:calc(164px + env(safe-area-inset-bottom,0px))}
   #tMore{top:calc(176px + env(safe-area-inset-top,0px))}
+  #tMenu{left:max(14px,env(safe-area-inset-left,0px));top:calc(92px + env(safe-area-inset-top,0px))}
   /* upright and watching: the list sits on the right under the clock (the one you follow is drawn left of centre, low
      down), and with the controls gone the prompt drops to the bottom */
   body.touch #watch{top:calc(178px + env(safe-area-inset-top,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));width:min(200px,52vw);max-height:calc(100% - 200px)}
   body.touch.watching #prompt{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
-  #big{font-size:44px;top:32%}
+  body.touch.tips #big{top:46%}      /* (under the first tips) */
+  #big{font-size:44px;top:32%;width:64vw}      /* (up to the button column) */
+  #big small{font-size:18px;letter-spacing:.12em}
 }
 /* the end screen's account of the match */
 #endSum{text-align:left;margin:-8px 0 16px}
 #endSum:empty{display:none}
 #endSum .me{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px;margin:0 0 12px}
-#endSum .me div{background:rgba(0,0,0,.35);border-radius:4px;padding:6px 3px 5px;text-align:center}
+#endSum .me div{background:rgba(0,0,0,.35);border-radius:4px;padding:6px 1px 5px;text-align:center}
 #endSum .me b{display:block;font-size:19px;font-weight:700;line-height:1.1;white-space:nowrap}
-#endSum .me span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim);margin-top:2px}
+#endSum .me span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:0;color:var(--ink-dim);margin-top:2px}
 #endSum .h{display:flex;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-dim);margin:0 7px 4px}
 #endSum ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:min(34vh,290px);overflow:auto;overscroll-behavior:contain}
 #endSum li{display:grid;grid-template-columns:22px 10px 1fr auto 18px;align-items:center;gap:7px;padding:4px 7px;border-radius:4px;font-size:15px;background:rgba(0,0,0,.22)}
@@ -336,15 +399,16 @@ body.touch #feed{display:none}
 #endSum li span{line-height:1.25}
 #endSum li time{font-size:13px;color:var(--ink-dim)}
 #endSum li small{font-size:14px;font-weight:700;text-align:right}
+#plist .ttl,#endSum li .ttl{font-size:13px;font-weight:600;color:var(--st);white-space:nowrap}
 #endSum li.win em{color:var(--st)}
 #endSum li.you{background:rgba(143,174,90,.26);box-shadow:inset 0 0 0 1px rgba(143,174,90,.65)}
 @media (max-width:480px){ #endSum .me{grid-template-columns:repeat(4,1fr)} #endSum .me div:first-child{grid-column:span 2} }      /* 2+1+1 over 1+1+1+1 */
-@media (max-height:520px){ #big{top:34%;font-size:44px} h1{font-size:44px} .tagline{margin:4px 0 10px}
+@media (max-height:520px){ #big{top:34%;font-size:44px} #big small{font-size:17px;letter-spacing:.12em} h1{font-size:44px} .tagline{margin:4px 0 10px}
   #end h2{margin-bottom:4px} #endLine{margin:2px 0 10px;font-size:17px} #endSum{margin:0 0 10px} #endSum .me b{font-size:16px} #endSum ol{max-height:30vh} }
 @media (prefers-reduced-motion:reduce){ #logbook{transition:none} #sleep{transition:none} #hazLine.bad{animation:none} }
 </style>
 
-<canvas id="gl" tabindex="0" aria-label="Hemlock game view"></canvas>
+<canvas id="gl" tabindex="0" aria-label="Game view"></canvas>
 <div id="vig"></div><div id="fogv"></div>
 <div id="sleep"><div><b>Asleep</b><span id="sleepT" data-noi18n>Resting…</span></div></div>
 
@@ -381,7 +445,7 @@ body.touch #feed{display:none}
   <div class="acts"><button class="btn" id="packUse">Use</button><button class="btn" id="packDrop">Drop</button><button class="btn" id="packClose">Close</button></div>
 </div>
 
-<div id="map" hidden><canvas id="mapCv" width="460" height="460" aria-label="Map of the arena"></canvas><p id="mapNote">White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: what the arena has let loose.</p></div>
+<div id="map" hidden><canvas id="mapCv" width="460" height="460" aria-label="Map of the forest"></canvas><p id="mapNote">White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: dangers right now.</p></div>
 
 <div id="touch" hidden>
   <div id="look"></div>
@@ -392,6 +456,7 @@ body.touch #feed{display:none}
   <div class="tb" id="tBlk" data-no-ad-refresh>Block</div>
   <div class="tb" id="tJmp" data-no-ad-refresh>Jump</div>
   <div class="tb" id="tUse" data-no-ad-refresh>Use</div>
+  <div class="tb" id="tMenu" data-no-ad-refresh>Menu</div>
   <div id="tMore">
     <div class="tb" id="tPack" data-no-ad-refresh>Pack</div>
     <div class="tb" id="tLog" data-no-ad-refresh>Log</div>
@@ -404,14 +469,16 @@ body.touch #feed{display:none}
 
 <div id="menu" class="screen" hidden>
   <div class="card">
-    <h1>Hemlock</h1>
-    <p class="tagline">Twelve walk into the forest. One walks out.</p>
+    <h1 data-game data-noi18n></h1>
+    <p class="tagline">Find a weapon. Find cover. Be the last one standing.</p>
     <div class="field"><label for="name">Your name</label><input type="text" id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Contender"></div>
     <div class="rowb"><button class="btn go" id="btnSolo">Play solo against bots</button></div>
     <div class="set diff"><label for="sDiff">Bots</label><select id="sDiff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></div>
     <div class="field" id="onlineBox"><label for="room">Play online: room code</label>
       <div class="rowb" style="margin:0"><input type="text" id="room" maxlength="12" autocomplete="off" spellcheck="false" style="flex:1 1 130px;text-transform:uppercase"><button class="btn" id="btnJoin">Join or create</button></div></div>
     <p class="err" id="menuErr"></p>
+    <p id="rec" data-noi18n hidden></p>
+    <details id="goalBox"><summary data-noi18n id="goalSum">Goals</summary><ul id="goals" data-noi18n></ul><p class="note">Each goal gives a title to wear beside your name. Matches need six or more contenders.</p></details>
     <details id="lookBox"><summary>Your look</summary>
       <button class="btn go" id="btnLookDone">Done</button>
       <div class="look" id="lookRows"></div>
@@ -420,24 +487,26 @@ body.touch #feed{display:none}
     </details>
     <details><summary>How to play</summary>
       <p class="note">Everyone starts on a stone around the ring with nothing in their hands. Weapons and supplies lie in the middle and all over the forest. Last one standing wins. A blade only hurts what it actually passes through, so aim your cuts, raise your guard when a swing is coming (raise it at the last moment and you parry), and watch your stamina.</p>
-      <p class="note">The arena does not leave you alone. Storms, scalding vents, wildfire, crows, a hunting pack, a gale and a stampede are let loose as the match goes on, and if you stay put too long they come looking for you. Each is announced and shown on the map, and each can kill: the logbook says how to live through them.</p>
+      <p class="note">The forest is as dangerous as the others in it. Storms, scalding vents, wildfires, crows, a hunting pack, a gale, a stampede and a flash flood break out as the match goes on, more often near anyone who stays in one place for long. Each is announced and shown on the map, and each can put you out: the logbook says how to get through them.</p>
       <div class="keys" id="keysList"></div>
     </details>
-    <details><summary>Settings</summary>
+    <div id="setMenu">
+    <details id="setBox"><summary>Settings</summary>
       <div class="set">
         <label for="sSens">Look speed</label><input type="range" id="sSens" min="0.3" max="2.5" step="0.05">
         <label for="sVol">Sound</label><input type="range" id="sVol" min="0" max="1" step="0.05">
+        <label for="sMus">Music</label><input type="range" id="sMus" min="0" max="1" step="0.05">
         <label for="sShake">Screen shake</label><input type="range" id="sShake" min="0" max="1" step="0.05">
         <label for="sFlash">Flash when hit</label><input type="checkbox" id="sFlash">
         <label for="sAssist">Turn to face the nearest foe when you swing</label><input type="checkbox" id="sAssist">
-        <label for="sBlood">Blood</label><input type="checkbox" id="sBlood">
         <label for="sInv">Invert look up and down</label><input type="checkbox" id="sInv">
         <label for="sQual">Graphics</label><select id="sQual"><option value="auto">Auto</option><option value="low">Fast</option><option value="medium">Balanced</option><option value="high">Pretty</option></select>
       </div>
       <p class="note" id="sQualNote" hidden>Auto has put the graphics on Fast, because the game was running slowly here.</p>
     </details>
-    <p class="note" id="draftNote">Early version. Tell us what feels wrong.</p>
-    <div class="rowb lang"><div data-lang-toggle></div></div>
+    </div>
+    <p class="note" id="draftNote" hidden></p>
+    <div class="rowb lang"><div data-lang-toggle></div><a class="btn" id="btnSite" href="/e63334287a3deaa3/">Back to the Back Room</a></div>
   </div>
 </div>
 
@@ -448,7 +517,7 @@ body.touch #feed{display:none}
     <ul id="plist" data-noi18n></ul>
     <div class="set"><label for="sBots">Fill empty places with bots</label><input type="checkbox" id="sBots" checked>
       <label for="sDiff2">Bots</label><select id="sDiff2"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></div>
-    <div class="rowb"><button class="btn go" id="btnStart">Start the match</button><button class="btn" id="btnLeave">Leave</button></div>
+    <div class="rowb"><button class="btn go" id="btnStart">Start the match</button><button class="btn" id="btnHowLobby">Controls</button><button class="btn" id="btnLeave">Leave</button></div>
     <p class="err" id="lobbyErr"></p>
   </div>
 </div>
@@ -466,35 +535,53 @@ body.touch #feed{display:none}
   <div class="card" style="text-align:center">
     <h2>Paused</h2>
     <p class="note" id="pauseNote">The forest does not wait online: only solo matches pause.</p>
-    <div class="rowb" style="justify-content:center"><button class="btn go" id="btnResume">Back to the forest</button><button class="btn" id="btnQuit">Leave the match</button></div>
+    <div class="rowb" style="justify-content:center"><button class="btn go" id="btnResume">Back to the forest</button><button class="btn" id="btnHowPause">Controls</button><button class="btn" id="btnQuit">Leave the match</button></div>
+    <div id="setPause" style="text-align:left"></div>
     <div class="rowb lang" style="justify-content:center"><div data-lang-toggle></div></div>
   </div>
 </div>
 
-<div id="loading">Hemlock<small id="loadT">Growing the forest…</small></div>
+<div id="howto" class="screen dim" hidden>
+  <div class="card">
+    <h2>Controls</h2>
+    <div id="howGrid" data-noi18n></div>
+    <div class="foot"><button class="btn go" id="howGo" data-noi18n></button><p id="howNote" data-noi18n></p></div>
+  </div>
+</div>
+
+<script>document.querySelectorAll('[data-game]').forEach(function (e) { e.textContent = document.title; });</script>
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="js/core.js"></script>
+<script src="js/post.js"></script>
 <script src="js/geo.js"></script>
+<script src="js/flora.js"></script>
+<script src="js/stones.js"></script>
 <script src="js/world.js"></script>
 <script src="js/sky.js"></script>
 <script src="js/cover.js"></script>
 <script src="js/items.js"></script>
 <script src="js/body.js"></script>
+<script src="js/fur.js"></script>
 <script src="js/rig.js"></script>
 <script src="js/fauna.js"></script>
 <script src="js/entity.js"></script>
 <script src="js/combat.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/match.js"></script>
+<script src="js/goals.js"></script>
 <script src="js/arena.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/sfx.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/net.js"></script>
 <script src="js/main.js"></script>
+<script src="js/howto.js"></script>
+<script src="/e63334287a3deaa3/shop/catalog/hemlock.js"></script>
+<script src="/e63334287a3deaa3/lockerkit.js"></script>
+<script src="locker.js"></script>
 <!--/PAGE-->
 </body>
 </html>

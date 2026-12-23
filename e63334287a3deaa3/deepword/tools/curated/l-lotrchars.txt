@@ -349,6 +349,362 @@ saradoc brandybuck|saradoc
 esmeralda brandybuck|esmeralda
 paladin took ii|paladin|paladin took
 Sadoc Burrows|sadoc
+gandalf|Mithrandir|Olorin|Gandalf the Grey|Gandalf the White|Greyhame|Incanus|Tharkun
+sauron|Annatar|Gorthaur|Mairon|Dark Lord
+saruman|Curunir|Saruman the White
+morgoth|Melkor|Bauglir
+gollum|Smeagol|Trahald
+aragorn|Strider|Elessar|Thorongil|Telcontar
+arwen|Undomiel|Evenstar
+legolas|Legolas Greenleaf
+frodo|Frodo Baggins|Mr Underhill
+bilbo|Bilbo Baggins
+merry|Meriadoc Brandybuck|Meriadoc
+pippin|Peregrin Took
+samwise gamgee|Sam|Sam Gamgee
+galadriel|Altariel|Artanis|Nerwen|Lady of the Galadhrim
+treebeard|Fangorn
+witch king|Lord of the Nazgul|Witch-king of Angmar
+radagast|Radagast the Brown
+great goblin|Goblin King
+bandobras took|Bullroarer
+fatty bolger|Fredegar Bolger
+gil galad|Ereinion
+turin ii|Turin Turambar|Turin
+Berek
+Rian
+Shank
+Wrot
+Hilda Bianca
+Mrs Maggot
+Willie Banks
+Nahar
+Manwe
+Ulmo
+Aule
+Yavanna
+Mandos|Namo
+Nienna
+Tulkas
+Este
+Irmo|Lorien
+Vaire
+Vana
+Nessa
+Eonwe
+Osse
+Uinen
+Arien
+Tilion
+Ilmare
+Salmar
+Maedhros
+Maglor
+Celegorm
+Caranthir
+Curufin
+Amrod
+Amras
+Fingon
+Finarfin
+Angrod
+Aegnor
+Orodreth
+Gwindor
+Aredhel
+Eol
+Maeglin
+Ecthelion of the Fountain
+Olwe
+Ingwe
+Finwe
+Miriel Serinde
+Indis
+Nerdanel
+Mahtan
+Daeron
+Beleg Cuthalion
+Saeros
+Oropher
+Amdir
+Galdor
+Nellas
+Dior
+Elured
+Elurin
+Earendil
+Tuor
+Voronwe
+Annael
+Gelmir
+Arminas
+Lenwe
+Rog
+Penlod
+Duilin
+Salgant
+Egalmoth of Gondolin
+Erellont
+Aerandir
+Falathar
+Bregolas
+Beor
+Bregor
+Emeldir
+Hurin
+Morwen
+Nienor|Niniel
+Lalaith
+Hador Lorindol
+Galdor the Tall
+Gundor
+Rian of Dor-lomin
+Brandir
+Haldir of Brethil
+Hareth
+Mim
+Ibun
+Khim
+Glaurung
+Carcharoth
+Huan
+Draugluin
+Thuringwethil
+Lungorthin
+Ulfang
+Uldor
+Ulfast
+Ulwarth
+Bor
+Brodda
+Aerin
+Sador
+Androg
+Forweg
+Algund
+Orleg
+Ulrad
+Tar-Elendil
+Erendis
+Aratan
+Ciryon
+Durin VI
+Durin VII
+Nain I
+Thrain I
+Thorin III Stonehelm|Thorin Stonehelm
+Dain I
+Borin
+Gror
+Fror
+Farin
+Groin
+Floi
+Frar
+Loni
+Nali
+Telchar
+Gamil Zirak
+Azaghal
+Dis
+Huorns
+Entwives
+Mewlips
+Rose Cotton
+Uruk-hai
+Black Riders
+Woses
+Beornings
+Elfstone
+Grey Pilgrim
+Curumo
+Stinker
+Slinker
+Holdwine
+Thorin Oakenshield
+Bard the Bowman
+Ulairi
+Thu
+Eru Iluvatar|Iluvatar|Eru
+Aiwendil
+Lord of the Eagles
+Fatty Lumpkin
+Cave troll
+Olog hai
+Mumak|oliphaunt|mumakil
+Wargs|warg
+Stone giants
+Mountain troll
+Hill troll
+Orcs|orc
+Goblins|goblin
+Hobbits|hobbit
+Elves|elf
+Dwarves|dwarf
+Wizards|wizard
+Istari
+Easterlings
+Haradrim
+Southrons
+Corsairs of Umbar
+Rangers of the North
+Dunedain
+Rohirrim
+Dunlendings
+Stoors
+Harfoots
+Fallohides
+Black Numenoreans
+Variags
+Hillmen
+Elenwe
+Anaire
+Earwen
+Amarie
+Itarille
+Elros Tar Minyatur
+Hurin Thalion
+Morwen Eledhwen
+Finduilas
+Halmir
+Handir
+Hunthor
+Belegund
+Baragund
+Gorlim
+Urwen
+Amlach
+Marach
+Malach Aradan
+Belemir
+Andreth
+Adanel
+Haldad
+Gloredhel
+Gumlin
+Edrahil
+Guilin
+Galathil
+Imin
+Tata
+Enel
+Inzilbeth
+Gimilkhad
+Almarian
+Estelmo
+Elendur
+Atanatar I
+Romendacil I|tarostar
+Narmacil I
+Minalcar
+Hyarmendacil II|vinyarion
+Earnil II
+Umbardacil
+Artamir
+Argeleb I
+Arveleg I
+Aragorn I
+Arathorn I
+Arahad II
+Iorlas
+Derufin
+Elphir
+Erchirion
+Amrothos
+Lothiriel
+Herefara
+Herubrand
+Harding
+Adelard Took
+Reginard Took
+Everard Took
+Flambard Took
+Isengrim Took II
+Fortinbras Took II
+Berilac Brandybuck
+Merimac Brandybuck
+Merimas Brandybuck
+Mentha Brandybuck
+Melilot Brandybuck
+Filibert Bolger
+Nora Bolger
+Prisca Baggins
+Poppy Chubb Baggins
+Wilimar Bolger
+Porto Baggins
+Posco Baggins
+Peony Baggins
+Angelica Baggins
+Vigo Boffin
+Uffo Boffin
+Rose Gardner
+Andwise Roper
+Halfast Gamgee
+Hob Gammidge
+Wiseman Gamwich
+Mosco Burrows
+Moro Burrows
+Myrtle Burrows
+Minto Burrows
+Elendil the Tall
+Rhosgobel Rabbits
+Feren
+Ulmo Lord of Waters
+Manwe Sulimo
+Thorondor King of Eagles
+Elu Thingol
+Melian the Maia
+Beren Erchamion
+Luthien Tinuviel
+Turgon of Gondolin
+Fingolfin High King
+Mim the petty dwarf
+Gothmog lord of balrogs
+Goldwine of Rohan
+Grima son of Galmod
+Galmod
+Ioreth of Gondor
+Elfhelm the Marshal
+Erkenbrand of Westfold
+Forn
+Orald
+Lady Goldberry
+Lotho Pimple
+Fang
+Wolf
+Elrond Peredhel
+Arwen Evenstar
+Tinuviel
+Eluchil
+Nimloth of Doriath
+Eldarion son of Aragorn
+Faramir Prince of Ithilien
+Boromir of Gondor
+Denethor II
+Ecthelion
+Thengel King
+Eomer King
+Eowyn Shieldmaiden
+Shieldmaiden of Rohan
+King Theoden
+Queen Arwen
+Steward Denethor
+Master Elrond
+Orophin of Lorien
+Thranduil of Mirkwood
+Oropher of Mirkwood
+Bard of Esgaroth
+Brand
+Brand son of Bain
+Thorin III
+Fundin father of Balin
+Groin father of Oin
+Gloin father of Gimli
+Dwalin son of Fundin
+Durin's folk
+Narvi of Khazad dum
+Frar of Moria
+Oin son of Groin
 
 [drop]
 # The Two Trees of Valinor are trees, not characters.

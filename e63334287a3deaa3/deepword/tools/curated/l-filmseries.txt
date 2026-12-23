@@ -980,6 +980,834 @@ Angels in the Outfield|angels in the endzone|angels in the infield
 The Brady Bunch|the brady bunch movie|brady bunch movie|a very brady sequel
 Grumpy Old Men|grumpier old men
 Urban Legend|urban legends final cut|urban legends
+# ---- batch 50 additions
+Wrong Turn
+The Hills Have Eyes
+Hostel
+Cabin Fever
+Hatchet
+Terrifier
+Joy Ride
+The Collector
+Sleepaway Camp
+Silent Night Deadly Night
+Puppet Master
+Wishmaster
+Ghoulies
+Return of the Living Dead
+Re-Animator
+Pumpkinhead
+Mimic
+Ginger Snaps
+Tales from the Crypt
+Tales from the Hood
+Demons
+Basket Case
+Maniac Cop
+The Toxic Avenger
+Slumber Party Massacre
+The Stepfather
+Prom Night
+One Missed Call
+The Eye
+A Haunted House
+Ted
+American Pie
+Harold and Kumar|harold & kumar
+Friday|next friday
+Jackass
+House Party
+Road Trip
+Van Wilder
+Meatballs
+The Apple Dumpling Gang
+The Poseidon Adventure
+Blacula
+Super Fly
+Cleopatra Jones
+Willard
+Undisputed
+The Protector|tom yum goong
+12 Rounds
+The Condemned
+Hard Target
+Machete
+El Mariachi|mexico trilogy
+From Dusk Till Dawn
+The Boondock Saints
+Smokin Aces
+Doom
+Tekken
+Dragonheart
+Dungeons and Dragons|dungeons & dragons
+Sinbad
+Allan Quatermain
+The Librarian
+The Cutting Edge
+Stomp the Yard
+Honey
+Center Stage
+High Strung
+Through My Window
+My Fault|culpa mia
+Searching
+Thunderbirds
+The X-Files
+White Fang
+Bionicle
+Monster High
+Lupin III|lupin the third
+Mobile Suit Gundam|gundam
+Macross
+Patlabor
+Fullmetal Alchemist
+Attack on Titan
+Space Battleship Yamato
+Daimajin
+Bleach
+Haikyu
+Pretty Cure|precure
+Anpanman
+Yo-kai Watch
+Inuyasha
+Fairy Tail
+Sword Art Online
+Appleseed
+Vampire Hunter D
+Gintama
+Tokyo Revengers
+Gantz
+Parasyte
+Assassination Classroom
+Crows Zero
+Thermae Romae
+Nodame Cantabile
+Umizaru
+Bayside Shakedown
+Always Sunset on Third Street
+Female Prisoner Scorpion|female convict scorpion
+Battles Without Honor and Humanity|the yakuza papers
+Sleepy Eyes of Death
+Abashiri Prison
+Stray Cat Rock
+Jujutsu Kaisen
+The Roundup|crime city
+Veteran
+Tazza
+Detective K
+Confidential Assignment
+The Witch
+A Chinese Ghost Story
+Swordsman
+God of Gamblers
+Fong Sai-yuk
+Aces Go Places
+Lucky Stars
+Armour of God
+Project A
+Twins Effect
+The Storm Riders
+Tiger Cage
+In the Line of Duty
+Election
+Cold War
+Overheard
+Detective Dee
+Painted Skin
+The Monkey King
+Monster Hunt
+Pegasus
+Creation of the Gods
+Boonie Bears
+Pleasant Goat and Big Big Wolf|pleasant goat
+War
+Race
+Raaz
+Bhool Bhulaiyaa
+Stree
+Drishyam
+Fukrey
+Dhamaal
+Welcome
+No Entry
+Kanchana|muni
+Aranmanai
+Jailer
+Sarkar
+Gadar
+Baaghi
+Heropanti
+ABCD|any body can dance
+Student of the Year
+Tanu Weds Manu
+Jolly LLB
+Ek Villain
+Aashiqui
+Ponniyin Selvan
+Kantara
+Le Gendarme
+Les Bronzes
+Les Tuche
+Serial Bad Weddings
+District 13|banlieue 13
+Le Petit Nicolas
+Angelique
+Babysitting
+Belle and Sebastian
+Ernest and Celestine
+Kirikou
+Antoine Doinel
+Maigret
+The Wild Soccer Bunch|die wilden kerle
+Fack ju Gohte|suck me shakespeer
+Winnetou
+Der Schuh des Manitu
+Kokowaah
+The School of Magical Animals
+Jim Button
+Hanni and Nanni
+The Famous Five
+The Three Investigators
+TKKG
+Emil of Lonneberga
+Martin Beck
+Wallander
+Fantozzi
+Torrente
+Spanish Affair|ocho apellidos vascos
+Padre no hay mas que uno
+Mortadelo and Filemon
+Tad the Lost Explorer
+Zipi y Zape
+Legend Quest
+Huevos
+No Manches Frida
+Elite Squad|tropa de elite
+Minha Mae e uma Peca
+Se Eu Fosse Voce
+De Pernas pro Ar
+Turma da Monica|monica and friends
+Os Trapalhoes
+Shake Rattle and Roll
+Enteng Kabisote
+Panday
+Feng Shui
+Praybeyt Benjamin
+Hello Love Goodbye
+King Naresuan
+Satans Slaves|pengabdi setan
+Laskar Pelangi
+Dilan
+Warkop DKI Reborn
+Ada Apa dengan Cinta
+Ayat-Ayat Cinta
+Danur
+Habibie and Ainun
+Si Doel
+Kuntilanak
+Recep Ivedik
+GORA
+Hababam Sinifi
+Eyyvah Eyvah
+Valley of the Wolves|kurtlar vadisi
+Organize Isler
+Dugun Dernek
+Kolpacino
+The Wedding Party
+Merry Men
+Chief Daddy
+King of Boys
+Omo Ghetto
+Mr Bones
+Spud
+Kiler
+Sami swoi
+Psy
+Pitbull
+Listy do M
+Vabank
+Uvegtigris
+New Kids
+F.C. De Kampioenen
+Klown|klovn
+Far til fire
+Nightwatch|nattevagten
+Anja and Viktor
+Pusher
+Elling
+Madicken
+Arn
+Kalle Blomkvist
+Gota kanal
+Snabba Cash|easy money
+Uuno Turhapuro
+Moomins
+Pekka Puupaa
+Vares
+Brother|brat
+The Irony of Fate
+Yolki
+Three Bogatyrs
+Wolf Creek
+Barry McKenzie
+Sione's Wedding
+Trainspotting
+Quatermass
+Doctor in the House
+Bulldog Drummond
+The Saint
+Charlie Chan
+Mr Moto
+Mr Wong
+The Falcon
+Boston Blackie
+The Whistler
+Philo Vance
+Ellery Queen
+Torchy Blane
+Dr Kildare
+Andy Hardy
+Henry Aldrich
+Blondie
+Maisie
+Ma and Pa Kettle
+Francis the Talking Mule
+The Bowery Boys
+East Side Kids
+Jungle Jim
+Bomba
+The Cisco Kid
+Hopalong Cassidy
+The Durango Kid
+Red Ryder
+The Lone Ranger
+Flash Gordon
+Fu Manchu
+Gidget
+Beach Party
+Tammy
+Going My Way
+National Velvet
+Davy Crockett
+Dexter Riley|the computer wore tennis shoes
+Matt Helm
+Flint|our man flint
+Django
+Sartana
+Sabata
+Every Which Way But Loose
+Ringo
+Nancy Drew
+X trilogy
+An American Werewolf
+After
+Hunter x Hunter
+Slam Dunk
+Code Geass
+Psycho-Pass
+Initial D
+Love Live
+Super Sentai
+True Grit
+No Retreat No Surrender
+Singam
+Hindi Medium
+Jannat
+1920
+Gangs of Wasseypur
+Shootout
+Pyaar Ka Punchnama
+Lokesh Cinematic Universe
+Bibi Blocksberg
+Karlsson on the Roof
+The Children of Noisy Village
+Sherlock Holmes and Dr Watson
+Hammer Frankenstein
+The Man from UNCLE
+Cheech and Chong
+Dolemite
+Bloodrayne
+Final Fantasy
+Thomas and Friends
+Bob the Builder
+Fireman Sam
+The Wild Thornberrys
+Recess
+Futurama
+Ben 10
+Lego DC Super Heroes
+The Secret of NIMH
+The Brave Little Toaster
+FernGully
+Firefly trilogy
+Army of the Dead
+Mega Shark
+Timecop
+Stargate
+National Lampoon
+Arthur
+Jay and Silent Bob
+View Askewniverse
+Waiting
+Why Did I Get Married
+Boo! A Madea Halloween
+Godzilla Showa
+Heisei Godzilla
+Millennium Godzilla
+House
+The Prophecy
+The Dentist
+Darkman
+Subspecies
+Witchboard
+Feast
+See No Evil
+Laid to Rest
+The Gate
+Scanners
+Psycho Cop
+Night of the Demons
+Class of Nuke 'Em High
+Rob Zombie Halloween
+Pulse
+Tomie
+Sadako
+Death Bell
+Whispering Corridors
+Art of the Devil
+KKN di Desa Penari
+Suzzanna
+Mangkujiwo
+Asih
+Jailangkung
+Hungama
+Kya Kool Hain Hum
+Judwaa
+OMG Oh My God
+Ishqiya
+Shakespeare trilogy
+Kahaani
+Grave Encounters
+Hell House LLC
+Creep
+The Blob
+Dracula 2000
+Alligator
+Grizzly
+C.H.U.D.
+The Hidden
+Boogeyman
+976-EVIL
+Hobgoblins
+Gingerdead Man
+Killjoy
+Demonic Toys
+Cyborg
+Cannon Ninja trilogy
+Breakin'
+Bloodfist
+Ring of Fire
+Deathstalker
+The Sword and the Sorcerer
+Ator
+Barbarian Queen
+The Exterminator
+Class of 1984
+Cyborg Cop
+Nemesis
+The 36th Chamber of Shaolin
+One-Armed Swordsman
+Mr. Vampire
+Encounters of the Spooky Kind
+The Bride with White Hair
+Tai Chi Zero
+Mojin
+Lost in Thailand
+Tiny Times
+The White Snake
+A Chinese Odyssey
+All's Well Ends Well
+From Vegas to Macau
+Fight Back to School
+Royal Tramp
+Flirting Scholar
+Line Walker
+Shock Wave
+My Sassy Girl
+Marrying the Mafia
+Attack the Gas Station
+Two Cops
+Public Enemy
+The Accidental Detective
+The Admiral
+Steel Rain
+Vengeance trilogy
+Tsuribaka Nisshi
+Red Peony Gambler
+Shinobi no Mono
+Hanzo the Razor
+Yojimbo
+Lady Snowblood
+Sister Street Fighter
+Galileo
+Trick
+Liar Game
+Kaiji
+20th Century Boys
+Library Wars
+Galaxy Express 999
+Urusei Yatsura
+Ranma ½|Ranma 1/2
+Tenchi Muyo
+Saint Seiya
+Fist of the North Star
+City Hunter
+Captain Tsubasa
+Kinnikuman
+Dr. Slump
+Yu Yu Hakusho
+Mazinger Z
+Cyborg 009
+Hamtaro
+Aikatsu
+PriPara
+Inazuma Eleven
+Kuroko's Basketball
+Free!
+Puella Magi Madoka Magica
+Fate/stay night
+The Garden of Sinners|Kara no Kyoukai
+Berserk
+Tokyo Ghoul
+Rascal Does Not Dream
+Violet Evergarden
+Sound! Euphonium
+Girls und Panzer
+BanG Dream!
+The Rocky Horror Picture Show
+Pettson and Findus
+Niko
+Lotte from Gadgetville
+The Jungle Bunch
+Son of Bigfoot
+Rock Dog
+Norm of the North
+Alpha and Omega
+Arthur and the Invisibles
+Dragon Nest
+Kuiba
+Roco Kingdom
+GG Bond
+Big Head Son
+Santo
+Blue Demon
+Mil Máscaras
+La India María
+Nosotros los pobres
+Esperando la carroza
+Bañeros
+Los Superagentes
+Patoruzito
+Os Normais
+Até que a Sorte nos Separe
+Meu Passado Me Condena
+Muita Calma Nessa Hora
+O Auto da Compadecida
+Cine Holliúdy
+Xuxa
+Carrossel
+Detetives do Prédio Azul
+Vai que Cola
+S.O.S. Mulheres ao Mar
+O Candidato Honesto
+Os Farofeiros
+Tô Ryca
+Tres metros sobre el cielo
+Fuga de cerebros
+Isi & Disi
+El otro lado de la cama
+El Lute
+Amici miei
+Cinepanettone
+Pane, amore
+Febbre da cavallo
+Smetto quando voglio
+Benvenuti al Sud
+Maciste
+Ursus
+Three Mothers trilogy
+Animal trilogy
+Gates of Hell trilogy
+La Cage aux Folles
+Les Profs
+Les Ripoux
+Les Charlots
+Les Sous-doués
+Camping
+Brice de Nice
+Les Bodin's
+Alibi.com
+Les Trois Frères
+Ducobu
+La Septième Compagnie
+Le Grand Blond
+Yamakasi
+The Crimson Rivers
+Largo Winch
+Six Moral Tales
+Comedies and Proverbs
+Tales of the Four Seasons
+Boule et Bill
+Edgar Wallace
+Dr. Mabuse
+Die Lümmel von der ersten Bank
+Immenhof
+Otto
+Werner
+Manta Manta
+Keinohrhasen
+Die Wilden Hühner
+Vorstadtkrokodile
+Hui Buh
+Rico, Oskar
+Ostwind
+Das Sams
+Pumuckl
+Lauras Stern
+The Little Polar Bear
+Maya the Bee
+Die Häschenschule
+Eberhofer
+Jerry Cotton
+Seacrow Island
+Lotta
+Pelle Svanslös
+Sällskapsresan
+Jönssonligan
+Carl Hamilton
+Ture Sventon
+Anderssonskans Kalle
+Åsa-Nisse
+Krummerne
+Min søsters børn
+Solan og Ludvig
+Dead Snow
+The Wave
+Lapland Odyssey
+Kummeli
+Ricky Rapper|Risto Räppääjä
+Onneli and Anneli
+Shurik
+Peculiarities of the National Hunt
+Bumer
+Kukhnya
+Serf|Kholop
+Cheburashka
+The Last Warrior
+Fixiki
+Smeshariki
+The Snow Queen
+Ivan Tsarevich and the Grey Wolf
+Gardemarines
+D'Artagnan and Three Musketeers
+Kardeşim Benim
+Cumali Ceber
+Ölümlü Dünya
+Siccin
+Dabbe
+Musallat
+The Blue Elephant
+Welad Rizk
+El Kanz
+Aki na Ukwa
+Osuofia
+Keeping Up with the Kandasamys
+Tanging Ina
+Agimat
+Bagets
+Mano Po
+Pedro Penduko
+Kimmy Dora
+Bang Rajan
+4bia|Phobia
+Hor Taew Tak
+Hantu Kak Limah
+Polis Evo
+Upin & Ipin
+BoBoiBoy
+Ejen Ali
+Abang Long Fadil
+Munafik
+KL Gangster
+Comic 8
+Cek Toko Sebelah
+Keluarga Cemara
+Garuda di Dadaku
+Ketika Cinta Bertasbih
+Qodrat
+Waktu Maghrib
+Pamali
+Lat Mat
+Alien Nation
+Trancers
+The Philadelphia Experiment
+WarGames
+The Lawnmower Man
+Swamp Thing
+Red Scorpion
+The Whole Nine Yards
+Doctor Who
+Dad's Army
+On the Buses
+Steptoe and Son
+Dr. Phibes
+Harriet the Spy
+Flipper
+Billy the Kid
+The Three Mesquiteers
+Rough Riders
+Range Busters
+Rin Tin Tin
+Dead End Kids
+The Lone Wolf
+Crime Doctor
+Michael Shayne
+Joe Palooka
+Jones Family
+Scattergood Baines
+Dr. Christian
+Lum and Abner
+Hildegarde Withers
+Mexican Spitfire
+Road to... films|Road pictures
+Laurel and Hardy
+The Fairly OddParents
+The Craft
+House on Haunted Hill
+Mirrors
+The Hitcher
+The Last Exorcism
+Black Water
+The ABCs of Death
+Up series|Seven Up
+March of the Penguins
+Qatsi trilogy
+Paradise Lost
+Super Size Me
+Drumline
+Blue Crush
+Never Back Down
+Green Street Hooligans
+The Dirty Dozen
+The Guns of Navarone
+Jarhead
+Liberation
+Red Cliff
+The Battle at Lake Changjin
+Operation Mekong
+The Founding of a Republic
+My People My Country
+Enthiran
+Pizza
+Demonte Colony
+Chandramukhi
+Billa
+Vishwaroopam
+Saamy
+Kalakalappu
+CBI
+Aadu
+Lucifer
+Mungaru Male
+F2
+Arya
+Goodachari
+Karthikeya
+HIT
+Prasanth Varma Cinematic Universe
+Byomkesh Bakshi
+Feluda
+Goopy Bagha
+Zapatlela
+Mumbai-Pune-Mumbai
+Carry On Jatta
+Jatt & Juliet
+Sardaarji
+Manje Bistre
+Ardaas
+Chal Mera Putt
+Qismat
+Jawani Phir Nahi Ani
+Na Maloom Afraad
+Commando
+Force
+Satya
+Maddock Horror Comedy Universe
+Yamla Pagla Deewana
+Badhaai Ho
+Dream Girl
+Bunty Aur Babli
+Satyameva Jayate
+Ghayal
+Bhoot
+Phoonk
+Darna Mana Hai
+Kesari
+Rohit Shetty Cop Universe
+Get Smart
+Chibi Maruko-chan
+Ojamajo Doremi
+Tamagotchi
+Shinjuku Swan
+Kakegurui
+Hello Carbot
+Pororo the Little Penguin
+DC Animated Movie Universe
+Lego Marvel Super Heroes
+Lego Scooby-Doo
+Rudolph the Red-Nosed Reindeer
+Prancer
+The Benchwarmers
+MVP: Most Valuable Primate
+The Platform
+Cold Prey
+Hammer Mummy
+Behind Enemy Lines
+A Man Called Horse
+The Outlaw Josey Wales
+Karl May films
+DEFA Indianerfilme
+Dead or Alive
+House of the Dead
+Alone in the Dark
+Uta no Prince-sama
+Touken Ranbu
+Higurashi
+Fate/Grand Order
+Fate/kaleid
+Gurren Lagann
+Little Witch Academia
+Slayers
+Macross Frontier
+Macross Delta
+Buddha
+Unico
+American Psycho
+Cruel Intentions
+Wild Things
+The Skulls
+Hollow Man
+Vampires
+30 Days of Night
+The Vampire Chronicles
+The Robe
+Firestarter
+The Mangler
+Sometimes They Come Back
+Salem's Lot
+Good Burger
+Tooth Fairy
+Persona 3
 
 [drop]
 

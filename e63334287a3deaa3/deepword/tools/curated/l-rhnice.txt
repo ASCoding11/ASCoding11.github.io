@@ -83,6 +83,167 @@ pack ice
 [deep]
 
 [add]
+Syce
+Weiss
+Brice
+Bryce
+Glacier ice
+Glacial ice
+Frazil ice
+Pancake ice
+Brash ice
+Fast ice
+Drift ice
+Rime ice
+Clear ice
+Cubed ice
+Block ice
+Lake ice
+River ice
+Ground ice
+Hot ice
+Water ice
+Shelf ice
+Pond ice
+Slush ice
+Nugget ice
+Vanilla Ice
+Disney on Ice
+Break the ice
+Basmati rice
+Arborio rice
+Black rice
+Red rice
+Sushi rice
+Coconut rice
+Yellow rice
+Dirty rice
+Jollof rice
+Mexican rice
+Egg fried rice
+Long grain rice
+Short grain rice
+Sweet rice
+Glutinous rice
+Steamed rice
+Boiled rice
+Instant rice
+Minute rice
+Pilau rice
+Saffron rice
+Lemon rice
+Curd rice
+Ghee rice
+Jeera rice
+Forbidden rice
+Wehani rice
+Carolina rice
+Paddy rice
+Base price
+Unit price
+Share price
+Fair price
+High price
+Low price
+Best price
+Net price
+Street price
+Purchase price
+Selling price
+Opening price
+Closing price
+Reserve price
+Spot price
+Strike price
+Ticket price
+Gas price
+Fixed price
+Bargain price
+Discount price
+Special price
+Regular price
+Wholesale price
+Entry price
+Three blind mice
+Blind mice
+House mice
+White mice
+Computer mice
+Deer mice
+Harvest mice
+Spiny mice
+Fancy mice
+Wood mice
+Pet mice
+Lab mice
+Plant lice
+Bird lice
+Sea lice
+Fish lice
+Bark lice
+Whale lice
+Loaded dice
+Fuzzy dice
+Pair of dice
+Poker dice
+Lucky dice
+Mixed spice
+Sugar and spice
+Chai spice
+Apple pie spice
+Pickling spice
+Jerk spice
+Cajun spice
+Taco spice
+Old spice
+Cake slice
+Lemon slice
+Orange slice
+Apple slice
+Bacon slice
+Cheese slice
+Pie slice
+Vanilla slice
+Custard slice
+Bread slice
+Melon slice
+Lime slice
+Watermelon slice
+Miami Vice
+Bench vice
+Mobile device
+Smart device
+Plot device
+Literary device
+Medical device
+Storage device
+Input device
+Output device
+Rhetorical device
+Safety device
+Tracking device
+Listening device
+Handheld device
+Wearable device
+Legal advice
+Medical advice
+Good advice
+Bad advice
+Financial advice
+Sound advice
+Free advice
+Expert advice
+Tropical paradise
+Fools paradise|fool's paradise
+Bird of paradise
+Shoppers paradise
+Island paradise
+Self sacrifice
+Ultimate sacrifice
+Think twice
+Once or twice
+Gene splice
+Super precise
 # ---- more spellings
 de-ice|deice
 # ---- ice
@@ -118,6 +279,653 @@ body lice
 book lice|booklice
 # ---- longer words
 cockatrice
+grice
+tice
+speiss
+Zeiss|Carl Zeiss
+Pryce
+Dyce
+Tyce
+Reiss
+unprecise
+no dice
+roll the dice
+throw the dice
+roll of the dice
+throw of the dice
+slice and dice
+liars dice
+craps dice
+casino dice
+trick dice
+polyhedral dice
+gaming dice
+story dice
+weighted dice
+crooked dice
+shoot dice
+Yahtzee dice
+bunco dice
+cold as ice
+cut no ice
+put on ice
+blue ice
+white ice
+green ice
+new ice
+old ice
+young ice
+multiyear ice
+polar ice
+Arctic ice
+Antarctic ice
+land ice
+inland ice
+anchor ice
+candle ice
+grease ice
+needle ice
+glaze ice
+sheet ice
+packed ice
+melting ice
+thick ice
+solid ice
+bag of ice
+over ice
+no ice
+extra ice
+light ice
+pebble ice
+Sonic ice
+bullet ice
+gourmet ice
+flake ice
+tube ice
+party ice
+bagged ice
+wet ice
+lemon ice
+cherry ice
+fruit ice
+flavored ice
+choc ice
+raspberry ice
+orange ice
+Holiday on Ice
+Stars on Ice
+Dancing on Ice
+Champions on Ice
+Miracle on Ice
+fire and ice
+skating on thin ice
+artificial ice
+indoor ice
+outdoor ice
+home ice
+open ice
+center ice|centre ice
+fresh ice
+hard ice
+soft ice
+rotten ice
+anti ice
+bomba rice
+calrose rice
+koshihikari rice
+carnaroli rice
+sona masoori rice
+ponni rice
+matta rice
+parboiled rice
+converted rice
+broken rice
+pudding rice
+paella rice
+risotto rice
+Thai rice
+Japanese rice
+Chinese fried rice
+special fried rice
+pork fried rice
+chicken fried rice
+shrimp fried rice
+kimchi fried rice
+pineapple fried rice
+Yangzhou fried rice
+chicken and rice
+beans and rice
+red beans and rice
+Hainanese chicken rice
+chicken rice
+duck rice
+claypot rice
+tomato rice
+tamarind rice
+biryani rice
+turmeric rice
+cilantro lime rice
+lime rice
+garlic rice
+butter rice
+ginger rice
+mushroom rice
+herbed rice
+green rice
+purple rice
+golden rice
+bamboo rice
+sprouted rice
+germinated brown rice
+flattened rice
+beaten rice
+popped rice
+crispy rice
+scorched rice
+burnt rice
+leftover rice
+cooked rice
+plain rice
+fluffy rice
+seasoned rice
+vinegared rice
+mango sticky rice
+Cuban rice
+Puerto Rican rice
+Persian rice
+jeweled rice
+Lebanese rice
+vermicelli rice
+Greek rice
+Indian rice
+Charleston red rice
+Louisiana rice
+Texmati rice
+popcorn rice
+pecan rice
+medium grain rice
+whole grain rice
+enriched rice
+polished rice
+unpolished rice
+rough rice
+upland rice
+lowland rice
+wet rice
+deepwater rice
+floating rice
+African rice
+Asian rice
+ground rice
+cream of rice
+flaked rice
+Anne Rice
+Condoleezza Rice
+Jerry Rice
+Tim Rice
+Jim Rice
+Declan Rice
+Damien Rice
+Grantland Rice
+right price
+wrong price
+good price
+great price
+final price
+total price
+original price
+reduced price
+marked price
+listing price
+offer price
+bid price
+ask price
+trade price
+factory price
+catalogue price
+cover price
+issue price
+exercise price
+target price
+floor price
+ceiling price
+minimum price
+maximum price
+average price
+median price
+home price
+house price
+oil price
+gold price
+silver price
+fuel price
+petrol price
+food price
+admission price
+menu price
+shelf price
+tag price
+invoice price
+contract price
+transfer price
+consumer price
+producer price
+import price
+export price
+world price
+going price
+current price
+launch price
+introductory price
+premium price
+budget price
+knockdown price
+rock bottom price
+giveaway price
+clearance price
+promotional price
+member price
+student price
+child price
+adult price
+group price
+package price
+bundle price
+bottle price
+pump price
+farm gate price
+hammer price
+starting price
+upset price
+buy price
+sell price
+bond price
+option price
+futures price
+forward price
+settlement price
+shadow price
+equilibrium price
+monopoly price
+heavy price
+steep price
+hefty price
+terrible price
+ultimate price
+small price
+nominal price
+token price
+bride price
+blood price
+at any price
+pay the price
+name your price
+half the price
+at a price
+cheap at the price
+Vincent Price
+Katie Price
+Leontyne Price
+David Price
+Carey Price
+Alan Price
+Lloyd Price
+Fisher Price
+country mice
+city mice
+town mice
+pocket mice
+jumping mice
+kangaroo mice
+grasshopper mice
+marsupial mice
+hopping mice
+birch mice
+pygmy mice
+striped mice
+wireless mice
+optical mice
+gaming mice
+sugar mice
+chocolate mice
+toy mice
+baby mice
+white footed mice
+cotton mice
+feeder mice
+knockout mice
+transgenic mice
+wild mice
+barn mice
+pubic lice
+crab lice
+chewing lice
+sucking lice
+hog lice
+poultry lice
+feather lice
+nits and lice
+jumping plant lice
+Scary Spice
+Baby Spice
+Sporty Spice
+Ginger Spice
+Posh Spice
+Ice Spice
+curry spice
+BBQ spice
+steak spice
+chicken spice
+fish spice
+Montreal steak spice
+tikka spice
+tandoori spice
+seven spice
+berbere spice
+baharat spice
+peri peri spice
+mulling spice
+gingerbread spice
+speculaas spice
+Christmas spice
+winter spice
+cinnamon spice
+apple spice
+vanilla spice
+hot spice
+sweet spice
+ground spice
+whole spice
+herb and spice
+pumpkin pie spice
+sausage spice
+chili spice
+fajita spice
+Creole spice
+blackening spice
+thin slice
+thick slice
+extra slice
+plain slice
+pepperoni slice
+tomato slice
+cucumber slice
+onion slice
+potato slice
+pineapple slice
+peach slice
+pear slice
+banana slice
+kiwi slice
+mango slice
+grapefruit slice
+toast slice
+ham slice
+turkey slice
+meat slice
+carrot slice
+pickle slice
+fish slice
+egg slice
+caramel slice
+mint slice
+coconut slice
+raspberry slice
+apricot slice
+date slice
+jelly slice
+ginger slice
+chocolate slice
+hedgehog slice
+peppermint slice
+passionfruit slice
+cream slice
+cherry slice
+fruit slice
+almond slice
+Bakewell slice
+time slice
+tissue slice
+brain slice
+CT slice
+golf slice
+backhand slice
+forehand slice
+cheesecake slice
+eye splice
+short splice
+long splice
+back splice
+film splice
+tape splice
+rope splice
+cable splice
+fiber splice|fibre splice
+fusion splice
+unsplice
+in a trice
+dont think twice
+look twice
+strike twice
+lightning never strikes twice
+measure twice
+knock twice
+ring twice
+You Only Live Twice|live twice
+fool me twice
+checking it twice
+not twice
+inherent vice
+virtue and vice
+table vice
+pipe vice
+hand vice
+drill vice
+woodworking vice
+leg vice
+machine vice
+pin vice
+secret vice
+electronic device
+digital device
+hearing device
+explosive device
+incendiary device
+nuclear device
+thermonuclear device
+improvised explosive device
+flotation device
+personal flotation device
+homing device
+timing device
+locking device
+security device
+anti theft device
+measuring device
+recording device
+streaming device
+pointing device
+peripheral device
+network device
+USB device
+Bluetooth device
+Android device
+Apple device
+iOS device
+IoT device
+connected device
+portable device
+implantable device
+intrauterine device
+assistive device
+prosthetic device
+mnemonic device
+framing device
+narrative device
+poetic device
+stylistic device
+comic device
+heraldic device
+labor saving device|labour saving device
+doomsday device
+cloaking device
+infernal device
+mechanical device
+optical device
+semiconductor device
+solid state device
+display device
+mobility device
+restraint device
+contraceptive device
+warning device
+signaling device
+lifting device
+cooling device
+heating device
+charging device
+vaping device
+skimming device
+bugging device
+spy device
+microdevice
+nanodevice
+career advice
+dating advice
+relationship advice
+love advice
+marriage advice
+parenting advice
+health advice
+diet advice
+travel advice
+fashion advice
+style advice
+beauty advice
+tax advice
+investment advice
+business advice
+professional advice
+practical advice
+friendly advice
+fatherly advice
+motherly advice
+sage advice
+wise advice
+helpful advice
+useful advice
+terrible advice
+poor advice
+unsolicited advice
+unwanted advice
+conflicting advice
+impartial advice
+independent advice
+official advice
+government advice
+scientific advice
+technical advice
+pension advice
+debt advice
+mortgage advice
+citizens advice
+piece of advice
+word of advice
+bit of advice
+take my advice
+against advice
+seek advice
+life advice
+money advice
+writing advice
+cooking advice
+gardening advice
+pet advice
+remittance advice
+payment advice
+trouble in paradise
+another day in paradise
+Gangstas Paradise
+cheeseburger in paradise
+stranger than paradise
+this side of paradise
+almost paradise
+earthly paradise
+heavenly paradise
+lost paradise
+surfers paradise
+hunters paradise
+fishermans paradise
+skiers paradise
+golfers paradise
+walkers paradise
+hikers paradise
+divers paradise
+childrens paradise
+foodie paradise
+tax paradise
+winter paradise
+summer paradise
+holiday paradise
+vacation paradise
+beach paradise
+desert paradise
+garden paradise
+little paradise
+slice of paradise|little slice of paradise
+piece of paradise
+two tickets to paradise
+welcome to paradise
+pastime paradise
+grains of paradise
+general merchandise
+official merchandise
+band merchandise
+tour merchandise
+licensed merchandise
+branded merchandise
+sports merchandise
+team merchandise
+movie merchandise
+stolen merchandise
+damaged merchandise
+discount merchandise
+returned merchandise
+seasonal merchandise
+counterfeit merchandise
+fan merchandise
+promotional merchandise
+human sacrifice
+animal sacrifice
+blood sacrifice
+supreme sacrifice
+pawn sacrifice
+queen sacrifice
+exchange sacrifice
+living sacrifice
+burnt sacrifice
+ritual sacrifice
+child sacrifice
+personal sacrifice
+great sacrifice
+noble sacrifice
+heroic sacrifice
+final sacrifice
+salary sacrifice
+make a sacrifice
+to be precise
+more precise
+very precise
+less precise
+highly precise
+clear and concise
+short and concise
+augen gneiss
+banded gneiss
+granite gneiss
+Lewisian gneiss
+green bice
+blue bice
 
 [drop]
 # Not words anyone uses, or not said with the -ice sound.

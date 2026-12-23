@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Long Hunt's Spanish words -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Long Hunt</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/longhunt/">
+<meta name="description" content="Long Hunt: a 3D sniper game about hunting animals across four wild places. Read the wind, hold your breath and take the shot. Free to play in your browser.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b231b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<script src="/e63334287a3deaa3/stats.js" data-game="longhunt" data-board-in="#board" defer></script>
+<script src="/e63334287a3deaa3/gameshop.js" data-game="longhunt" data-name="Long Hunt" defer></script> <!-- the shop in this game (gameshop.js) -->
+<!--
+  LONG HUNT: style brief (see the game-art-direction skill)
+  1. Mood: patient, wild, crisp.
+  2. Palette: background pine (--pine, --pine2), dominant bone paper (--paper, --paper2) with ink (--ink), accent blaze
+     orange (--blaze: the one thing to press, and marks on the map), danger rust red (--rust), neutral brass (--brass).
+     The places have palettes of their own in js/world.js (PLACES, TIMES).
+  3. Shape language: a surveyor's field map: thin contour lines, square paper tags with a clipped corner, round lens.
+  4. Lighting: one sun or moon, sky light, haze that warms toward the sun, ACES tone mapping.
+  5. Realism: polished-stylized: real proportions, gaits and ballistics; soft painted land. No blood: animals fall in a puff of dust.
+  6. Type: Bitter for names and numbers; Barlow Semi Condensed for everything else.
+  Everything here is our own, made in code: animals (js/animals.js), land (js/world.js), rifle (js/rifle.js), sound (js/audio.js).
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Long Hunt game view"></canvas>
+<div id="scope" hidden><canvas id="ret"></canvas><b id="rng" data-noi18n></b><i id="zm" data-noi18n></i></div>
+<div id="fade"></div><div id="bars" hidden><i></i><i></i></div>
+
+<div id="hud" hidden data-noi18n>
+  <div id="obj" class="tag"><div id="goal"></div><div id="prog"></div></div>
+  <div id="clock" class="tag"></div>
+  <div id="wind" class="tag"><svg viewBox="0 0 40 40" aria-hidden="true"><g id="warr"><path d="M20 5l7 12h-4.6v17h-4.8V17H13z" fill="currentColor"/></g></svg><span id="wtx"></span></div>
+  <div id="ammo"></div>
+  <div id="breath"><i></i></div>
+  <div id="cross"></div><div id="hint-l" class="edge"></div><div id="hint-r" class="edge"></div>
+  <div id="marks"></div>
+  <div id="msg" aria-live="polite"></div>
+  <div id="tip" class="tag"></div>
+</div>
+<button id="pauseb" class="ib" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg></button>
+
+<div id="touch" hidden>
+  <button id="t-fire" aria-label="Fire"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></button>
+  <button id="t-scope" aria-label="Scope"><svg viewBox="0 0 48 48"><path d="M6 19h9l3-4h13l3 4h8v10h-8l-3 4H18l-3-4H6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  <button id="t-breath"><svg viewBox="0 0 48 48"><path d="M22 8v16c-3-5-8-7-11-2-3 6-4 12-2 16 2 3 11 1 13-3M26 8v16c3-5 8-7 11-2 3 6 4 12 2 16-2 3-11 1-13-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Breath</span></button>
+  <button id="t-whistle" aria-label="Whistle"><svg viewBox="0 0 48 48"><path d="M18 16h24v7h-9a11 11 0 1 1-15-7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="27" r="3" fill="currentColor"/><path d="M10 8l3 4M20 5v5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+  <button id="t-load" aria-label="Reload"><svg viewBox="0 0 48 48"><path d="M36 14a16 16 0 1 0 4 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M38 5v10H28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="t-heat" aria-label="Heat view" hidden><svg viewBox="0 0 48 48"><path d="M24 5c2 8 11 12 11 23a11 11 0 0 1-22 0c0-5 3-7 4-11 3 2 4 4 4 7 3-4 4-11 3-19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></button>
+  <div id="t-zoom"><button id="t-in" aria-label="Zoom in">+</button><button id="t-out" aria-label="Zoom out">&minus;</button></div>
+</div>
+
+<main id="ui"></main>
+<div id="load"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M40 4v24M40 52v24M4 40h24M52 40h24" stroke="currentColor" stroke-width="2"/></svg><p id="ltx">Walking to the hide</p></div>
+<div id="nogl" hidden><h1>Long Hunt</h1><p>This browser can't draw 3D. Try another browser, or turn on hardware acceleration in its settings.</p><p><a href="/e63334287a3deaa3/">Back to the Back Room</a></p></div>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="../modelkit.js"></script>
+<script src="../scenery.js"></script>
+<script src="js/hunts.js"></script>
+<script src="js/animals.js"></script>
+<script src="js/world.js"></script>
+<script src="js/rifle.js"></script>
+<script src="js/wild.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="/analytics/tracker.js" data-site="longhunt" defer></script>
+</body>
+</html>

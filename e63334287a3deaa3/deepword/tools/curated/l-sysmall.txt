@@ -87,6 +87,101 @@ knee high to a grasshopper
 [deep]
 
 [add]
+smallish
+littlish
+tinyish
+pint size
+pocket size
+pocketable
+handheld
+hand sized
+mini sized
+miniscule
+minuscular
+microscopical
+ultramicroscopic
+nanoscopic
+submicroscopic
+barely visible
+infinitesimally small
+teeny tiny
+teentsy
+teensy weensy
+itty bitty teeny weeny
+eensy
+eensy weensy
+ittle
+leetle
+tiddy
+dinky little
+pygmy
+pigmy
+dwarfish
+dwarfed
+gnomish
+fairy sized
+thumb sized
+finger sized
+fist sized
+coin sized
+button sized
+bean sized
+grain sized
+rice sized
+ant sized
+mouse sized
+kitten sized
+bug sized
+pin sized
+cut down
+scaled down
+downsized
+reduced
+shrunk
+abridged
+abbreviated
+truncated
+curtailed
+little bitty
+squat little
+runtish
+underdeveloped
+undergrown
+kiddie
+kiddy
+kid sized
+scanty
+thin on the ground
+few
+few and far between
+scarce
+in short supply
+meagre
+skimpy little
+stingy little
+tinpot little
+small time
+slight little
+pokey
+cramped little
+poky little
+sweet little
+dainty little
+delicate little
+puny little
+knee high
+toddler sized
+bite size
+mouth sized
+sample size
+micro mini
+ultra compact
+super compact
+compact sized
+space saving
+low profile
+slimline little
+slender little
 # ---- more spellings for answers the list already has
 little|lil
 teeny|teeny tiny|teeny little
@@ -227,3 +322,414 @@ Faint
 Mean
 Humiliated
 Ashamed
+Itty
+Tiny little
+Wee little
+Minikin
+Minified
+Minimized|minimised
+Pico
+Molecular
+Atom sized
+Speck sized
+Dot sized
+Crumb sized
+Particle sized
+Hardly visible|scarcely visible
+Barely there
+Inappreciable
+Indiscernible
+Vanishingly small|vanishing
+Portable
+Petit
+Small fry
+Small sized|small size
+Small bore
+Small town
+Small minded
+Short statured|small statured
+Shortish
+Snug
+Cozy|cosy
+Boxlike
+Matchbox sized|matchbox
+Thimble sized
+Thimbleful
+Peanut sized
+Walnut sized
+Marble sized
+Golf ball sized
+Flea sized
+Gnat sized
+Mite sized
+Hobbit sized
+Elf sized
+Elfish
+Pixie sized|pixie
+Fairylike
+Doll like|dolllike
+Toy sized
+Scale model|model
+Small format
+Bantamweight
+Featherweight
+Flyweight
+Small boned|fine boned
+Small framed
+Wispy
+Spare
+Skinny
+Thin
+Diminished
+Lessened
+Shrivelled|shriveled
+Wizened
+Atrophied
+Dwarflike
+Nanoid
+Pygmaean|pygmean
+Tom Thumb
+Microcosmic
+Minutest
+Boutique
+Niche
+Cottage
+Mom and pop
+Peanut|peanuts
+Chicken feed
+Small beer
+Small potatoes
+Small change
+Immaterial
+No account|of no account|of little account
+Tenuous
+Sparing
+Beggarly
+Pitiful
+Mere
+Bare
+Minimum
+Minimalist
+Littler
+Smaller
+Low level
+Low key
+Lowly
+Unassuming
+Unambitious
+Incommodious
+Pared down
+Stripped down
+Slimmed down
+Trimmed down
+Condensed
+Concise
+Brief
+Shortened
+Compressed
+Compacted
+Concentrated
+Capsule
+Potted
+Single serving
+Individual sized
+Baby sized
+Infant sized
+Newborn sized
+Pocket handkerchief|handkerchief sized
+Dime sized
+Quarter sized
+Penny sized
+Nickel sized
+Fingernail sized
+Handy
+Tabletop
+Benchtop
+Countertop
+Ultralight
+Ultra small|ultrasmall
+Extra small|XS
+Super small
+Very small
+Really small
+Pretty small
+Rather small
+Fairly small
+Quite small
+XXS
+Size zero
+Youth size
+Tich|titch
+Teenty
+Wee bit
+Wee small
+Slightest
+Fine grained
+Granular
+Atomlike
+Corpuscular
+Banty
+Runt sized
+Scrub
+Weedy
+Half grown
+Immature
+Undeveloped
+Embryonic
+Fledgling
+Diminutival
+Compendious
+Pinched
+Confining
+Boxed in
+Hemmed in
+Stinting
+Squab
+Squatty
+Stubbed
+Dumpy
+Nubby
+Trace|trace amount
+Homuncular
+Gnomelike
+Pipsqueak
+Shrimp
+Squirt
+Quarter size
+Three quarter size
+Reduced size
+Low rise
+Narrow gauge
+Small cap|smallcap
+Microcap
+Small batch
+Parochial
+Provincial
+Village sized
+Hamlet sized
+Jerkwater
+Nugatory
+Pettifogging
+Sma
+Bittie
+Tottie|toty
+Cutty
+Smol
+Tinsy
+Widdle
+Tiny tiny
+Eensy teensy
+Keychain sized
+Pequeno
+Piccolo
+Klein
+Chiquito
+Little bit|a little bit|a little
+Tad|a tad
+Smidgen|smidge|a smidge
+Iota
+Jot
+Whit
+Speck
+Dot
+Mote
+Crumb
+Scrap
+Sliver
+Morsel
+Pinch
+Dash
+Drop
+Hint
+Trifle
+Modicum
+Scintilla
+Mite
+Particle
+Atom
+Grain
+Fragment
+Shred
+Snippet
+Tidbit|titbit
+Dab
+Nip
+Sip
+Taste
+Soupcon
+Touch
+Trickle
+Pittance
+Fraction
+Sprinkling
+Smattering
+Tiddler
+Minnow
+Runt
+Nipper
+Tot
+Bite
+Nibble
+Tittle
+Skosh
+Tinge
+Wisp
+Glimmer
+Ounce
+Shaving
+Splinter
+Chip
+Flake
+Bead
+Droplet
+Pinprick
+Pinpoint
+Pinhead
+Pinhead sized
+Needle point
+Hairline
+Hair's breadth|hairsbreadth
+Paper thin
+Wafer thin
+Razor thin
+Petite sized
+Mini scale
+Micro scale
+Smaller scale
+Lesser scale
+Down to size
+Under average|below average
+Underweight
+Low end
+Lightly built
+Small of stature
+Short of stature
+Low slung
+Low lying
+Cut short
+Bonsai
+Miniature scale
+Dwarf sized
+Pygmy sized
+Bantam sized
+Toy breed|teacup
+Teacup sized
+Pocket pet
+Lap sized
+Handbag sized|purse sized
+Wallet sized
+Credit card sized
+Matchstick sized
+Toothpick sized
+Seed sized
+Pip sized
+Poppy seed sized
+Sesame seed sized
+Lentil sized
+Pebble sized
+Raindrop sized
+Dewdrop sized
+Snowflake sized
+Dust sized
+Sand sized
+Germ sized
+Bacteria sized
+Cell sized
+Virus sized
+Planck scale
+Fractionally small
+Marginally small
+Imperceptibly small
+Negligibly small
+Insignificantly small
+Unnoticeable
+Acorn sized
+Almond sized
+Apple seed sized
+Aspirin sized
+Bead sized
+Bee sized
+Berry sized
+Blueberry sized
+Bottle cap sized
+Breadcrumb sized
+Cashew sized
+Cherry sized
+Chickpea sized
+Cork sized
+Cricket sized
+Dice sized
+Earring sized
+Egg sized
+Eraser sized
+Eyelash sized
+Fingertip sized
+Fly sized
+Freckle sized
+Grape sized
+Gumball sized
+Gumdrop sized
+Hamster sized
+Hazelnut sized
+Jellybean sized
+Kernel sized
+Key sized
+Keyhole sized
+Ladybug sized
+Lego sized
+Lima bean sized
+Lipstick sized
+Matchbook sized
+Mosquito sized
+Needle sized
+Nut sized
+Olive sized
+Paperclip sized
+Pearl sized
+Peppercorn sized
+Pill sized
+Pinky sized
+Popcorn kernel sized
+Raisin sized
+Ring sized
+Sequin sized
+Shrimp sized
+Snail sized
+Sparrow sized
+Spider sized
+Sprinkle sized
+Stamp sized
+Staple sized
+Sugar cube sized
+Tack sized
+Tadpole sized
+Teaspoon sized
+Tic tac sized
+Tick sized
+Tooth sized
+Wren sized
+Chihuahua sized
+Gerbil sized
+Guppy sized
+Minnow sized
+Goldfish sized
+Hummingbird sized
+Bumblebee sized
+Beetle sized
+Caterpillar sized
+Worm sized
+Inchworm sized
+Midge sized
+Aphid sized
+Amoeba sized
+Plankton sized
+Pollen sized
+Spore sized
+Neutron sized
+Electron sized
+Proton sized
+Quark sized
+Molecule sized
+Nanometer sized
+Micron sized
+Millimeter sized

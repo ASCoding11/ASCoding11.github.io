@@ -1,6 +1,7 @@
-/* Midnight Ops: collision, ray casts and paths. The world is flat ground plus axis-aligned boxes written by hand
-   next to each prop. The same boxes stop the player and soldiers, stop bullets and sight lines, and mark the cells
-   of the path grid as blocked. */
+/* WWII: Frontline: collision, ray casts and paths. The world is flat ground plus boxes written by hand next to each
+   prop: axis-aligned, or turned with the prop (ob: an oriented box, see colR in geo.js, tested in its own frame). The
+   same boxes stop the player and soldiers, stop bullets and sight lines, and mark the cells of the path grid as
+   blocked. */
 (function () {
   'use strict';
   const MO = window.MO, P = MO.phys = {};
@@ -8,6 +9,14 @@
   let boxes = [], grid = [];
   P.reset = () => { boxes = P.boxes = []; grid = new Array(GN * GN); P.nav = null; P.via = null; };
   const ci = (v) => MO.clamp(Math.floor((v + HALF) / CELL), 0, GN - 1);
+  /* (x, z) in a turned box's own frame (LP.x across it, LP.z along it); to turn back: x = ox + oc * lx + os * lz,
+     z = oz - os * lx + oc * lz */
+  const LP = { x: 0, z: 0 };
+  const toL = (b, x, z) => { const dx = x - b.ox, dz = z - b.oz; LP.x = b.oc * dx - b.os * dz; LP.z = b.os * dx + b.oc * dz; return LP; };
+  /* is (x, z) within r of the box's footprint (r 0: inside it) */
+  const over = (b, x, z, r) => { if (!(x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r)) return false; if (!b.ob) return true;
+    toL(b, x, z); return LP.x > -b.hx - r && LP.x < b.hx + r && LP.z > -b.hz - r && LP.z < b.hz + r; };
+  P.over = over;
   P.add = (list) => { for (const b of list) { b.id = boxes.length; boxes.push(b);
     for (let j = ci(b.minZ); j <= ci(b.maxZ); j++) for (let i = ci(b.minX); i <= ci(b.maxX); i++) (grid[j * GN + i] = grid[j * GN + i] || []).push(b); } };
   P.remove = (b) => { b.dead = true; };
@@ -27,6 +36,13 @@
         const L = grid[j * GN + i]; if (!L) continue;
         for (let k = 0; k < L.length; k++) { const b = L[k];
           if (b.dead || b.maxY <= y + 0.42 || b.minY >= y + h) continue;        // can step over 0.42 m; passes under high things
+          if (b.ob) {      // a turned box: the same, in its own frame
+            const l = toL(b, x, z), lx = l.x, lz = l.z, cx = MO.clamp(lx, -b.hx, b.hx), cz = MO.clamp(lz, -b.hz, b.hz), dx = lx - cx, dz = lz - cz, d2 = dx * dx + dz * dz;
+            if (d2 >= r * r) continue; let nx = lx, nz = lz;
+            if (d2 > 1e-8) { const d = Math.sqrt(d2), p = (r - d) / d; nx += dx * p; nz += dz * p; }
+            else { const a = lx + b.hx, c = b.hx - lx, e = lz + b.hz, f = b.hz - lz, m = Math.min(a, c, e, f);
+              if (m === a) nx = -b.hx - r; else if (m === c) nx = b.hx + r; else if (m === e) nz = -b.hz - r; else nz = b.hz + r; }
+            x = b.ox + b.oc * nx + b.os * nz; z = b.oz - b.os * nx + b.oc * nz; hit = true; continue; }
           const cx = MO.clamp(x, b.minX, b.maxX), cz = MO.clamp(z, b.minZ, b.maxZ), dx = x - cx, dz = z - cz, d2 = dx * dx + dz * dz;
           if (d2 >= r * r) continue;
           if (d2 > 1e-8) { const d = Math.sqrt(d2), p = (r - d) / d; x += dx * p; z += dz * p; }
@@ -42,13 +58,13 @@
     let top = 0; r = r || 0.2;
     for (let j = ci(z - r); j <= ci(z + r); j++) for (let i = ci(x - r); i <= ci(x + r); i++) { const L = grid[j * GN + i]; if (!L) continue;
       for (let k = 0; k < L.length; k++) { const b = L[k]; if (b.dead) continue;
-        if (x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.maxY <= y + 0.45 && b.maxY > top) top = b.maxY; } }
+        if (b.maxY <= y + 0.45 && b.maxY > top && over(b, x, z, r)) top = b.maxY; } }
     return top;
   };
   /* is there headroom to stand (height h) at x, y, z */
   P.blocked = (x, y, z, r, h) => {
     for (let j = ci(z - r); j <= ci(z + r); j++) for (let i = ci(x - r); i <= ci(x + r); i++) { const L = grid[j * GN + i]; if (!L) continue;
-      for (let k = 0; k < L.length; k++) { const b = L[k]; if (!b.dead && x > b.minX - r && x < b.maxX + r && z > b.minZ - r && z < b.maxZ + r && b.minY < y + h && b.maxY > y + 0.45) return true; } }
+      for (let k = 0; k < L.length; k++) { const b = L[k]; if (!b.dead && b.minY < y + h && b.maxY > y + 0.45 && over(b, x, z, r)) return true; } }
     return false;
   };
 
@@ -69,6 +85,12 @@
         if (b.dead || stamp[b.id & 8191] === stampN && boxes.length < 8192) continue; stamp[b.id & 8191] = stampN;
         if (skipSoft && b.soft || b.thin) continue;
         let t0 = 0, t1 = best, n = 0, a, c;
+        if (b.ob) {      // a turned box: x and z in its own frame (n: 1 its local x, 3 its local z; the normal is turned back below)
+          const l = toL(b, ox, oz), lx = l.x, lz = l.z, ldx = b.oc * dx - b.os * dz, ldz = b.os * dx + b.oc * dz;
+          if (Math.abs(ldx) < 1e-9) { if (lx < -b.hx || lx > b.hx) continue; } else { a = (-b.hx - lx) / ldx; c = (b.hx - lx) / ldx; let s = ldx > 0 ? -1 : 1; if (a > c) { const q = a; a = c; c = q; } if (a > t0) { t0 = a; n = s; } if (c < t1) t1 = c; if (t0 > t1) continue; }
+          if (Math.abs(dy) < 1e-9) { if (oy < b.minY || oy > b.maxY) continue; } else { a = (b.minY - oy) / dy; c = (b.maxY - oy) / dy; let s = dy > 0 ? -2 : 2; if (a > c) { const q = a; a = c; c = q; } if (a > t0) { t0 = a; n = s; } if (c < t1) t1 = c; if (t0 > t1) continue; }
+          if (Math.abs(ldz) < 1e-9) { if (lz < -b.hz || lz > b.hz) continue; } else { a = (-b.hz - lz) / ldz; c = (b.hz - lz) / ldz; let s = ldz > 0 ? -3 : 3; if (a > c) { const q = a; a = c; c = q; } if (a > t0) { t0 = a; n = s; } if (c < t1) t1 = c; if (t0 > t1) continue; }
+          if (t0 < best && t0 >= 0) { best = t0; bn = n; bb = b; } continue; }
         if (Math.abs(dx) < 1e-9) { if (ox < b.minX || ox > b.maxX) continue; } else { a = (b.minX - ox) / dx; c = (b.maxX - ox) / dx; let s = dx > 0 ? -1 : 1; if (a > c) { const q = a; a = c; c = q; } if (a > t0) { t0 = a; n = s; } if (c < t1) t1 = c; if (t0 > t1) continue; }
         if (Math.abs(dy) < 1e-9) { if (oy < b.minY || oy > b.maxY) continue; } else { a = (b.minY - oy) / dy; c = (b.maxY - oy) / dy; let s = dy > 0 ? -2 : 2; if (a > c) { const q = a; a = c; c = q; } if (a > t0) { t0 = a; n = s; } if (c < t1) t1 = c; if (t0 > t1) continue; }
         if (Math.abs(dz) < 1e-9) { if (oz < b.minZ || oz > b.maxZ) continue; } else { a = (b.minZ - oz) / dz; c = (b.maxZ - oz) / dz; let s = dz > 0 ? -3 : 3; if (a > c) { const q = a; a = c; c = q; } if (a > t0) { t0 = a; n = s; } if (c < t1) t1 = c; if (t0 > t1) continue; }
@@ -80,6 +102,7 @@
     if (best >= max) return false;
     hit.t = best; hit.x = ox + dx * best; hit.y = oy + dy * best; hit.z = oz + dz * best; hit.box = bb;
     const a = Math.abs(bn); hit.nx = a === 1 ? Math.sign(bn) : 0; hit.ny = a === 2 ? Math.sign(bn) : 0; hit.nz = a === 3 ? Math.sign(bn) : 0;
+    if (bb && bb.ob && a !== 2) { const lx = hit.nx, lz = hit.nz; hit.nx = bb.oc * lx + bb.os * lz; hit.nz = -bb.os * lx + bb.oc * lz; }      // (a turned box's face, back to the world)
     return true;
   };
   const H = {};
@@ -92,6 +115,12 @@
     const nav = P.nav = new Uint8Array(NN * NN);
     for (const b of boxes) { if (b.maxY < 0.45 || b.minY > 1.7 || b.dead) continue; const r = 0.42;
       const i0 = Math.max(0, Math.floor((b.minX - r + NH) / NS)), i1 = Math.min(NN - 1, Math.floor((b.maxX + r + NH) / NS)), j0 = Math.max(0, Math.floor((b.minZ - r + NH) / NS)), j1 = Math.min(NN - 1, Math.floor((b.maxZ + r + NH) / NS));
+      if (b.ob) {      /* a turned box: the cells whose centres are within r of it in its own frame; a thin one counts at least
+         1.04 m across, so no row of cell centres can slip past it (as the whole-metre rule below does for straight ones) */
+        const ex = Math.max(r, 0.52 - b.hx), ez = Math.max(r, 0.52 - b.hz), gx = Math.max(0, ex - r), gz = Math.max(0, ez - r);
+        const k0 = Math.max(0, Math.floor((b.minX - r - gx - gz + NH) / NS)), k1 = Math.min(NN - 1, Math.floor((b.maxX + r + gx + gz + NH) / NS)), m0 = Math.max(0, Math.floor((b.minZ - r - gx - gz + NH) / NS)), m1 = Math.min(NN - 1, Math.floor((b.maxZ + r + gx + gz + NH) / NS));
+        for (let j = m0; j <= m1; j++) for (let i = k0; i <= k1; i++) { const l = toL(b, (i + 0.5) * NS - NH, (j + 0.5) * NS - NH); if (Math.abs(l.x) < b.hx + ex && Math.abs(l.z) < b.hz + ez) nav[j * NN + i] = 1; }
+        continue; }
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const cx = (i + 0.5) * NS - NH, cz = (j + 0.5) * NS - NH;
         if (cx > b.minX - r && cx < b.maxX + r && cz > b.minZ - r && cz < b.maxZ + r) nav[j * NN + i] = 1; }
       /* A long wall no thicker than 0.16 m that runs along a whole-metre line sits between two rows of cell centres and

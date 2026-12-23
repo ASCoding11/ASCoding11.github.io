@@ -405,6 +405,457 @@ Parrot green
 Battleship grey
 Putty
 Sunshine yellow
+Brown sugar
+Candy floss
+Marshmallow
+Meringue
+Custard
+Sherbet
+Lemonade
+Tea
+Tea rose
+Green tea
+Macchiato
+Toast
+Gingerbread
+Ginger snap
+Shortbread
+Fudge
+Truffle
+Praline
+Nougat
+Marzipan
+Hazelnut
+Pecan
+Acorn
+Coconut
+Nutmeg
+Cardamom
+Cayenne
+Curry
+Sesame
+Flax
+Oat
+Wicker
+Bamboo
+Cork
+Driftwood
+Oak
+Maple
+Cherry wood
+Teak
+Cedar
+Birch
+Rosewood
+Sandalwood
+Spruce
+Juniper
+Laurel
+Holly
+Ivy
+Eucalyptus
+Willow
+Cactus
+Aloe
+Basil
+Parsley
+Rosemary
+Spearmint
+Peppermint
+Wintergreen
+Celery
+Cucumber
+Spinach
+Kale
+Artichoke
+Edamame
+Seaweed
+Kelp
+Algae
+Lichen
+Clover
+Meadow
+Jungle
+Rainforest
+Bayou
+Lagoon
+Glacier
+Iceberg
+Frost
+Snowdrop
+Desert sand
+Dune
+Sahara
+Adobe
+Sandstone
+Limestone
+Granite
+Marble
+Quartz
+Flint
+Pebble
+Gravel
+Cement
+Concrete
+Asphalt
+Porcelain
+Opal
+Moonstone
+Mother of pearl
+Nacre
+Squid ink
+Abalone
+Eggplant
+Blackcurrant
+Guava
+Lychee
+Persimmon
+Nectarine
+Grapefruit
+Pink grapefruit
+White chocolate
+Whisky|whiskey
+Bourbon
+Cognac
+Sherry
+Port
+Merlot
+Blue curacao
+Pimento
+Radish
+Sweet potato
+Butternut
+Peanut butter
+Marmalade
+Molasses
+Treacle
+Maple syrup
+Golden syrup
+Beeswax
+Honeycomb
+Wax
+Parchment
+Manila
+Canvas
+Burlap
+Hessian
+Satin
+Velvet
+Suede
+Russet
+Tawny
+Beaver
+Roan
+Cashmere
+Scarlet ibis
+Barbie
+Majorelle
+Schiaparelli
+Highlighter
+Neon
+Fluorescent
+Day glo
+Sunset
+Twilight
+Mist
+Rosebud
+Peony
+Hibiscus
+Azalea
+Begonia
+Petunia
+Geranium
+Hydrangea
+Foxglove
+Sweet pea
+Pansy
+Crocus
+Hyacinth
+Bluebonnet
+Larkspur
+Delphinium
+Gardenia
+Jasmine
+Honeysuckle
+Freesia
+Dahlia
+Camellia
+Bougainvillea
+Frangipani
+Plumeria
+Protea
+Edelweiss
+Mimosa
+Lupin
+Swimming pool
+Admiral
+Harlequin
+Camouflage
+Aquamarine
+Beryl
+Tourmaline
+Tanzanite
+Zircon
+Spinel
+Agate
+Jasper
+Carnelian
+Bloodstone
+Tiger's eye
+Hematite
+Pyrite
+Nickel
+Tin
+Aluminium|aluminum
+Anthracite
+Carbon
+Soot
+Tar
+Oil
+Petrol
+Gasoline
+Diesel
+Engine oil
+Motor oil
+Taxi
+Hi vis
+Lipstick
+Kohl
+Henna
+Peach fuzz
+Cordovan
+Puce
+Cadmium
+Cerulean
+Ultramarine
+Azurite
+Verdigris
+Viridian
+Emerald city
+Celadon
+Jadeite
+Persian rose
+Byzantium
+Phthalo
+Prussian
+Oxford
+Cambridge
+Harvard crimson
+Japanese indigo
+Tuscan
+Tuscany
+Jonquil
+Lemon chiffon
+Chiffon
+Organza
+Tulle
+Lace
+Old lace
+Whitewash
+Plaster
+Gesso
+Stucco
+Grout
+Taupe
+Greige
+Jade stone
+Wasabi
+Redwood
+Cerise
+Woad
+Madder
+Cochineal
+Gamboge
+Bistre
+Solferino
+Isabelline
+Nankeen
+Bice
+Celeste
+Drab
+Coquelicot
+Amaranth
+Damson
+Sloe
+Bramble
+Rowan
+Eau de nil
+Nile
+Buckskin
+Chamois
+Bisque
+Seal
+Fox
+Tobacco
+Leather
+Silk
+Cotton
+Jute
+Wool
+Lava
+Ember
+Dusk
+Dawn
+Haze
+Dust
+Mud
+Bottle
+Patina
+Gold dust
+Thunder
+Moonlight
+Starlight
+Mars
+Harissa
+Sumac
+Thyme
+Watercress
+Pear
+Pineapple
+Satsuma
+Fig
+Prune
+Raisin
+Date
+Currant
+Gooseberry
+Elderberry
+Boysenberry
+Loganberry
+Brandy
+Rum
+Cola
+Root beer
+Stout
+Ale
+Cider
+Mead
+Malt
+Squash
+Yam
+Crumpet
+Biscotti
+Pretzel
+Brioche
+Croissant
+Waffle
+Pancake
+Syrup
+Clotted cream
+Buttermilk
+Yoghurt|yogurt
+Cheese
+Parmesan
+Cheddar
+Mozzarella
+Brie
+Feta
+Egg
+Eggnog
+Pea soup
+Gazpacho
+Ketchup
+Mayonnaise
+Pesto
+Guacamole
+Hummus
+Tahini
+Jam
+Jelly
+Gelato
+Sorbet
+Lollipop
+Gumdrop
+Jellybean
+Candy cane
+Clove
+Chai
+Rooibos
+Oolong
+Lotus
+Lily
+Tulip
+Maple leaf
+White gold
+Antique gold
+Vellum
+Watermelon
+Passion fruit
+Dragon fruit
+Quince
+Citron
+Kumquat
+Cinnabar
+Cabernet
+Sangria
+Marsala
+Cafe au lait
+Chamomile|camomile
+Lemongrass
+Shale
+Basalt
+Pumice
+Liver
+Sorrel
+Bay
+Palomino
+Cinder
+Chambray
+Azure
+Delft blue|delft
+Wedgwood|wedgwood blue
+Yale blue
+Eton blue
+Columbia blue
+Pillar box red|pillar box|postbox red
+Ballet slipper
+Tango
+Creamsicle
+Egg yolk|yolk
+Absinthe
+Saddle|saddle brown
+Green
+Lincoln green
+Air force blue
+Ecru
+Cyclamen
+Alice blue
+Navajo white
+Aztec gold
+Vegas gold
+Naples yellow
+Persian blue
+Egyptian blue
+Maya blue
+Pompeii red
+Indian yellow
+Capri
+Old gold
+Grenadine
+Moccasin
+Cornsilk|corn silk
+Gainsboro
+Peru
+Cadet blue|cadet
+Firebrick
+Papaya whip
+Peach puff
+Burlywood
+Macaroni and cheese
+Granny Smith apple|granny smith
+Jazzberry jam
+Timberwolf
+Outer space
+Manatee
+Tumbleweed
+Bittersweet
+Inchworm
+Wild watermelon
+Purple heart
+Mango tango
+Atomic tangerine
+Klein blue|international klein blue
+Kingfisher
 
 [drop]
 # Spellings written under the wrong answer in prompts.js; each is added back above as an answer of its own.

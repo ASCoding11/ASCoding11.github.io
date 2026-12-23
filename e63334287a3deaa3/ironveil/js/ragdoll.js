@@ -1,4 +1,4 @@
-/* Midnight Ops: how a soldier falls (rebuilt December 2026).
+/* WWII: Frontline: how a soldier falls (rebuilt December 2026).
    A death has two parts. First a short directed fall (a quarter to two thirds of a second), chosen from where the killing
    hit landed, the way it was travelling, what it was and what he was doing (plan()): a head shot drops him where he stands,
    knees first, the head knocked the way the round went; a round in the chest from the front knocks him back a step with
@@ -311,15 +311,26 @@
     const p = st.p, q = st.q, on = st.on, n = st.n, sc = st.sc, B = st.boxes, hx = st.cx, hy = st.cy, hz = st.cz;
     for (let i = 0, a = 0; i < n; i++, a += 3) { const r = (i < 5 ? PT[i][4] + (DEPTH[i] - PT[i][4]) * st.flat : PT[i][4]) * sc; let x = p[a], y = p[a + 1], z = p[a + 2];
       for (let k = 0; k < B.length; k++) { const b = B[k]; if (b.dead) continue;
-        const x0 = b.minX - r, x1 = b.maxX + r, y0 = b.minY - r, y1 = b.maxY + r, z0 = b.minZ - r, z1 = b.maxZ + r; if (x <= x0 || x >= x1 || y <= y0 || y >= y1 || z <= z0 || z >= z1) continue;
-        const ox = q[a], oy = q[a + 1], oz = q[a + 2]; let ax = -1, best = 1e9, to = 0, m;
-        if (ox <= x0 && (m = x - x0) < best) { best = m; ax = 0; to = x0; } if (ox >= x1 && (m = x1 - x) < best) { best = m; ax = 0; to = x1; }
+        /* a turned box (phys.js, ob): the same test in its own frame, with x and z (now, a step ago, the hips') turned into
+           it and the answer turned back; bx0..bz1 are the box's sides in that frame */
+        const T = b.ob, tc = T ? b.oc : 1, ts = T ? b.os : 0, cx0 = T ? b.ox : 0, cz0 = T ? b.oz : 0;
+        const lx = T ? tc * (x - cx0) - ts * (z - cz0) : x, lz = T ? ts * (x - cx0) + tc * (z - cz0) : z;
+        const bx0 = T ? -b.hx : b.minX, bx1 = T ? b.hx : b.maxX, bz0 = T ? -b.hz : b.minZ, bz1 = T ? b.hz : b.maxZ;
+        const x0 = bx0 - r, x1 = bx1 + r, y0 = b.minY - r, y1 = b.maxY + r, z0 = bz0 - r, z1 = bz1 + r; if (lx <= x0 || lx >= x1 || y <= y0 || y >= y1 || lz <= z0 || lz >= z1) continue;
+        const ox = T ? tc * (q[a] - cx0) - ts * (q[a + 2] - cz0) : q[a], oy = q[a + 1], oz = T ? ts * (q[a] - cx0) + tc * (q[a + 2] - cz0) : q[a + 2];
+        const hxl = T ? tc * (hx - cx0) - ts * (hz - cz0) : hx, hzl = T ? ts * (hx - cx0) + tc * (hz - cz0) : hz;
+        let ax = -1, best = 1e9, to = 0, m;
+        if (ox <= x0 && (m = lx - x0) < best) { best = m; ax = 0; to = x0; } if (ox >= x1 && (m = x1 - lx) < best) { best = m; ax = 0; to = x1; }
         if (oy >= y1 && (m = y1 - y) < best) { best = m; ax = 1; to = y1; } if (oy <= y0 && (m = y - y0) < best) { best = m; ax = 1; to = y0; }
-        if (oz <= z0 && (m = z - z0) < best) { best = m; ax = 2; to = z0; } if (oz >= z1 && (m = z1 - z) < best) { best = m; ax = 2; to = z1; }
-        if (ax < 0) { if (hx <= b.minX && (m = x - x0) < best) { best = m; ax = 0; to = x0; } if (hx >= b.maxX && (m = x1 - x) < best) { best = m; ax = 0; to = x1; }
-          if (hz <= b.minZ && (m = z - z0) < best) { best = m; ax = 2; to = z0; } if (hz >= b.maxZ && (m = z1 - z) < best) { best = m; ax = 2; to = z1; } if (hy >= b.maxY && (m = y1 - y) < best) { best = m; ax = 1; to = y1; } }
-        if (ax < 0) { best = x - x0; ax = 0; to = x0; if ((m = x1 - x) < best) { best = m; to = x1; } if ((m = y1 - y) < best) { best = m; ax = 1; to = y1; } if ((m = z - z0) < best) { best = m; ax = 2; to = z0; } if ((m = z1 - z) < best) { best = m; ax = 2; to = z1; } }
-        if (ax === 0) { x = to; q[a] = x; on[i] |= 2; } else if (ax === 2) { z = to; q[a + 2] = z; on[i] |= 2; } else { if (to === y1) { st.nr[i] += to - y; on[i] |= 1; } y = to; q[a + 1] = y; } }
+        if (oz <= z0 && (m = lz - z0) < best) { best = m; ax = 2; to = z0; } if (oz >= z1 && (m = z1 - lz) < best) { best = m; ax = 2; to = z1; }
+        if (ax < 0) { if (hxl <= bx0 && (m = lx - x0) < best) { best = m; ax = 0; to = x0; } if (hxl >= bx1 && (m = x1 - lx) < best) { best = m; ax = 0; to = x1; }
+          if (hzl <= bz0 && (m = lz - z0) < best) { best = m; ax = 2; to = z0; } if (hzl >= bz1 && (m = z1 - lz) < best) { best = m; ax = 2; to = z1; } if (hy >= b.maxY && (m = y1 - y) < best) { best = m; ax = 1; to = y1; } }
+        if (ax < 0) { best = lx - x0; ax = 0; to = x0; if ((m = x1 - lx) < best) { best = m; to = x1; } if ((m = y1 - y) < best) { best = m; ax = 1; to = y1; } if ((m = lz - z0) < best) { best = m; ax = 2; to = z0; } if ((m = z1 - lz) < best) { best = m; ax = 2; to = z1; } }
+        if (ax === 1) { if (to === y1) { st.nr[i] += to - y; on[i] |= 1; } y = to; q[a + 1] = y; continue; }
+        const nlx = ax === 0 ? to : lx, nlz = ax === 2 ? to : lz; on[i] |= 2;
+        if (!T) { x = nlx; z = nlz; if (ax === 0) q[a] = x; else q[a + 2] = z; continue; }
+        x = cx0 + tc * nlx + ts * nlz; z = cz0 - ts * nlx + tc * nlz;      // (back to the world; the step ago loses its speed across that face only)
+        const qx = ax === 0 ? to : ox, qz = ax === 2 ? to : oz; q[a] = cx0 + tc * qx + ts * qz; q[a + 2] = cz0 - ts * qx + tc * qz; }
       if (y < r) { st.nr[i] += r - y; y = r; q[a + 1] = y; on[i] |= 1; }
       p[a] = x; p[a + 1] = y; p[a + 2] = z; }
   }

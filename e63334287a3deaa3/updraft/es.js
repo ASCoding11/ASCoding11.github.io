@@ -73,7 +73,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Public room · the others keep climbing. Your run is saved where you stand.': 'Sala pública · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'Room {r} · the others keep climbing. Your run is saved where you stand.': 'Sala {r} · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'The clock is stopped. Your run is saved where you stand.': 'El reloj está detenido. Tu partida se guarda donde estás.',
-  'Look speed': 'Velocidad de la cámara', 'Quality': 'Calidad', 'Fast': 'Rápida', 'Pretty': 'Linda', 'Invert look': 'Invertir cámara', 'Off': 'No', 'On': 'Sí',
+  'Look speed': 'Velocidad de la cámara', 'Quality': 'Calidad', 'Fast': 'Rápida', 'Pretty': 'Linda', 'Invert look': 'Invertir cámara', 'Owner perks': 'Ventajas de dueño', 'Off': 'No', 'On': 'Sí',
   'Screen': 'Pantalla', 'Full screen': 'Pantalla completa', 'Leave full screen': 'Salir de pantalla completa', 'Language': 'Idioma',
   'Start over?': '¿Empezar de nuevo?', "You'll go back to the street with the clock at zero. Your best height and best time stay.": 'Vas a volver a la calle con el reloj en cero. Tu altura récord y tu mejor tiempo se mantienen.',
   'Yes, from the bottom': 'Sí, desde abajo',
@@ -103,7 +103,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   // Gear (gear.js)
   'Gear': 'Equipo', 'Drag to turn': 'Arrastra para girar', 'Captains only': 'Solo capitanes', 'Skins': 'Trajes', 'Packs': 'Mochilas', 'Height': 'Altura', 'Extras': 'Extras',
   'Classic': 'Clásico', 'Adventurers': 'Aventureros', 'Silly': 'Graciosos', 'Fall scream': 'Grito de caída', 'Plummet trail': 'Estela de caída',
-  'Earned by your best height: {h} m': 'Se ganan con tu altura récord: {h} m', 'Earned.': 'Ganado.',
+  'Earned by your best height: {h} m': 'Se ganan con tu altura récord: {h} m', 'Earned.': 'Ganado.', 'Yours as a captain. Players earn it at {a} m.': 'Tuyo por ser capitán. Los jugadores lo ganan a los {a} m.',
   'Reach {a} m ({w}) to earn it. Your best: {b} m.': 'Llega a {a} m ({w}) para ganarlo. Tu récord: {b} m.',
   'the old summit': 'la cima vieja', 'Orbit Yard, where space starts': 'el Patio Orbital, donde empieza el espacio', 'the Crown: finish the climb': 'la Corona: termina la subida',
   '{a} and {b}. They happen when you drop a long way. Tap one to try it.': '{a} y {b}. Suenan cuando caes desde muy alto. Toca uno para probarlo.',

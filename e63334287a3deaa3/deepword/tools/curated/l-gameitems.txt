@@ -131,6 +131,7 @@ heart piece
 [deep]
 
 [add]
+# plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
 mushroom|mushrooms|red mushroom|mario mushroom|shroom|super mushrooms|power mushroom
 star|stars|mario star|super stars|invincible star|rainbow star|star power|invincibility
@@ -276,7 +277,7 @@ Bomb|bombs|a bomb|cherry bomb|bomb bag|time bomb|remote bomb
 Grenade|grenades|hand grenade|frag grenade|frag|stun grenade|flashbang|smoke grenade|sticky grenade|impulse grenade|shockwave grenade|shockwave|boogie bomb|stink bomb|clinger
 Dynamite|tnt|stick of dynamite|c4|explosives|explosive
 Gold|gold bars|gold bar|gold ingot|gold ingots|gold nugget|gold nuggets|golden nugget|nugget|gold ore|bars of gold
-Money|cash|dollars|bucks|in game money|in game currency|currency|coins and cash|money bag|money bags|bag of money|dollar bills|credits|gil|munny|zenny|simoleons|septims|bottle caps|caps|mora|glimmer|hacksilver|gp|gold pieces|zeni|premium currency
+Money|cash|dollars|bucks|in game money|in game currency|currency|coins and cash|money bag|money bags|bag of money|dollar bills|credits|gil|munny|zenny|simoleons|septims|caps|mora|glimmer|hacksilver|gp|gold pieces|zeni|premium currency
 Emerald|emeralds|green gem|green gems
 Ruby|rubies|red gem|red gems
 Sapphire|sapphires|blue gem|blue gems
@@ -435,7 +436,7 @@ Cappy|cap throw|marios cap|marios hat
 FLUDD|f l u d d|water pack|water jetpack|fludd nozzle|hover nozzle|rocket nozzle|turbo nozzle
 Superball Flower|superball|super ball
 Bunny Ears|bunny mario|rabbit ears|carrot power up
-Blooper|squid|ink|blooper ink
+Blooper|squid|ink|blooper ink|bloopers
 Bob-omb|bobomb|bob omb|bob ombs|bobombs|walking bomb
 Piranha Plant|piranha plant item|potted piranha plant|pirahna plant
 Super Horn|horn item|blue shell horn
@@ -458,7 +459,7 @@ Hylian Shield|hylians shield|mirror shield|deku shield|wooden shield
 Bombchu|bombchus
 Slingshot|sling shot|fairy slingshot|catapult
 Lens of Truth|lens
-Deku Nut|deku nuts|deku stick|deku sticks|deku seeds
+Deku Nut|deku nuts|deku stick|deku sticks
 Korok Seed|korok seeds|korok|koroks|hestus gift
 Light of Blessing|lights of blessing|shrine orb|shrine orbs
 Sheikah Slate|purah pad|sheikah sensor
@@ -507,7 +508,7 @@ Animal Crate|rambi|rambi crate|animal buddy|animal buddies|enguarde
 Time Relic|time relics|crash gem|clear gem|colored gems|coloured gems|crash crystal
 Jiggy|jiggies|golden jiggy|jigsaw jiggy
 Jinjo|jinjos|honeycomb|honeycombs|empty honeycomb|mumbo token|mumbo tokens|mumbo skull|cheato page
-Lum|lums|yellow lums|electoon|electoons|teensies|teensy
+Lum|lums|electoon|electoons|teensy
 Precursor Orb|precursor orbs|eco|blue eco|dark eco|scout fly|scout flies
 Clue Bottle|clue bottles|thievius raccoonus page
 Golden Bolt|gold bolt|gold bolts|golden bolts|raritanium|titanium bolt|platinum bolt
@@ -521,7 +522,7 @@ Pikmin|red pikmin|blue pikmin|yellow pikmin|pikmin sprout
 Crystal Heart|crystal hearts|golden strawberry|b side|b sides
 # ---- role-playing and adventure games
 Estus Flask|estus|flask of crimson tears|crimson flask|flask of cerulean tears|healing flask|sacred tear|sacred tears|golden seed|golden seeds|estus shard
-Humanity|ember|embers|titanite|titanite shard|titanite shards|smithing stone|smithing stones|ashes of war|ash of war|larval tear|larval tears|spirit ashes
+Humanity|ember|embers|titanite|titanite shard|titanite shards|smithing stone|smithing stones|ashes of war|ash of war|larval tear|larval tears
 Geo|mask shard|mask shards|vessel fragment|vessel fragments|pale ore|grub|grubs|rosary|rosaries|shell shards|silk spool
 Materia|magicite|esper|summon|summons|summon materia|aeon|guardian force
 Hi-Potion|hi potion|x potion|mega potion|high potion
@@ -608,6 +609,1301 @@ Wall Jump|wall climb|wall run|ground pound
 Dash|air dash|dash ability|sprint|slide
 
 Launch Pad|launchpad|launch pads|rift to go|rift|crash pad|crash pads|bouncer|bouncers
+super star|starman
+invincibility star
+super mushroom
+super leaf tail
+raccoon suit
+statue leaf
+p balloon
+mega star
+lightning bolt
+spiny shell
+banana peel
+item box
+# (merged into blooper)
+star ring
+dash panel
+speed boost
+turbo
+mini turbo
+nitro boost
+extra life
+continue
+heart container
+fairy bottle
+green potion
+arrows quiver
+longshot
+titans mitt
+magic powder
+roc's feather
+spinner
+gale boomerang
+ball and chain
+dominion rod
+song of time
+bigoron sword
+biggoron sword
+kokiri sword
+gilded sword
+mask of truth
+stone of agony
+golden feather
+silver rupee
+purple rupee
+gold rupee
+poe soul
+golden bug
+dragon part
+rito feather
+hylian rice
+hearty durian
+ice cream cone
+gold block
+wing cap
+cloud suit
+rock suit
+boo suit
+spring suit
+fire suit
+golden leaf
+invincibility leaf
+white tanooki suit
+super crown peachette
+ice block
+silver star
+chaos emeralds
+invincibility monitor
+1up monitor
+ring monitor
+shield monitor
+electric shield
+super sonic
+super ring
+special stage ring
+star post
+continue star
+kong token
+golden banana coin
+enguarde crate
+squawks crate
+golden kong statue
+golden peach
+power pill
+green armor
+blue armor
+mega sphere|megasphere
+invulnerability sphere
+blur sphere|partial invisibility
+radiation suit
+computer map
+light amplification visor
+backpack ammo
+rocket launcher ammo
+invisibility
+battle suit
+flight
+medkit|med kit
+blue herb
+yellow herb
+mixed herbs
+attache case
+spinel
+rocket fuel
+gasoline can
+nuka cola quantum
+med x
+psycho
+jet
+mentats
+buffout
+stealth boy
+pre war money
+vault boy bobblehead
+mini nuke
+fat man
+deadshot daiquiri
+phd flopper
+double points
+zombie blood
+wunderwaffe
+thundergun
+monkey bomb
+counter uav
+predator missile
+attack helicopter
+chopper gunner
+ac 130
+emp
+ballistic vest
+scavenger pack
+loadout drop marker
+contract
+redeploy token
+kill confirmed tag
+jump pack
+grav lift
+plasma grenade
+spike grenade
+semtex
+tomahawk
+riot shield
+health kit
+bandages
+splint
+ultimate accelerant
+gold backpack
+knockdown shield
+body shield
+helmet attachment
+heat shield
+mobile respawn beacon
+epic weapon
+rare weapon
+uncommon weapon
+common weapon
+mini shield
+spicy fish
+vendetta flopper
+thermal fish
+zero point fish
+hop flopper
+chiller trap
+storm flip
+bush disguise
+flare gun
+golden llama
+supply drop
+battle royale crown
+bars
+challenge star
+potion of healing
+potion of strength
+potion of swiftness
+potion of invisibility
+splash potion
+lingering potion
+bottle o enchanting
+experience bottle
+dragon breath
+mending book
+golden horse armor
+diamond armor
+iron armor
+chainmail armor
+leather armor
+echo shard
+recovery compass
+goat horn
+glow ink sac
+ink sac
+feather
+torch
+chest
+hopper
+brewing stand
+cooked chicken
+melon slice
+sweet berries
+glow berries
+honey bottle
+nether wart
+ghast tear
+magma cream
+phantom membrane
+rabbit foot
+spider eye
+fermented spider eye
+glistering melon
+sugar
+prismarine shard
+sponge
+lead
+carrot on a stick
+brush
+armor stand
+firework star
+soul fragment
+blood echoes
+undead bone shard
+twinkling titanite
+titanite slab
+coiled sword
+homeward bone
+darksign
+fire keeper soul
+boss soul
+rune arc
+somber smithing stone
+spirit ash|spirit ashes
+spirit calling bell
+torrent whistle
+golden rune
+lord's rune
+crafting kit
+simple key
+rancid egg
+arcane egg
+dream nail
+monarch wings
+mantis claw
+isma's tear
+shade cloak
+lumafly lantern
+mothwing cloak
+plutonium
+metal bolts
+inferno armor
+green eco
+red eco
+yellow eco
+light eco
+spirit lights
+life cells
+scarab
+gold gem
+crystal gem
+gold relic
+platinum relic
+sapphire relic
+time trial relic
+checkpoint crate
+bounce crate
+aku aku mask
+uka uka mask
+gem crate
+spyro gem
+spirit particle
+yellow lum|yellow lums
+red lum
+blue lum
+purple lum
+silver lum
+electoon cage
+teensie|teensies
+cage
+skull coin
+golden fist
+heart quarter
+s tank
+beat
+eddie
+energy balancer
+heart tank
+sub tank
+armor part
+leg part
+helmet part
+buster part
+power bomb expansion
+morph ball bomb
+reserve tank
+energy part
+chozo artifact
+metroid dna
+aeion
+energy tank piece
+assist trophy
+super scope
+franklin badge
+dragoon parts
+cracker launcher
+killing edge
+boss galaga
+lip's stick
+superspicy curry
+x bomb
+pitfall
+gooey bomb
+team healer
+banana gun
+death's scythe
+black hole
+bomber
+healing field
+ore club
+rocket belt
+super launch star
+launch star
+pull star
+sling star
+star chip
+prankster comet
+multi moon
+gold power moon
+life up heart
+super heart
+assist block
+odyssey coin
+moon rock
+yoshi fruit
+egg block
+watermelon seed
+smiley flower
+special flower
+winged cloud
+mario power up
+koopa shell
+paratroopa shell
+gold kart
+bonus star
+coin star
+item bag
+double dice block
+triple dice block
+slow dice block
+warp block
+boo bell
+golden drink
+sport ball
+ice heal
+fresh water
+soda pop
+lemonade
+moomoo milk
+lum berry
+leppa berry
+nanab berry
+pp up
+pp max
+protein
+iron vitamin
+calcium
+zinc
+carbos
+x speed
+x accuracy
+dire hit
+guard spec
+fire stone
+water stone
+thunder stone
+oval stone
+kings rock
+metal coat
+up grade
+dubious disc
+everstone
+amulet coin
+exp all
+choice specs
+assault vest
+black sludge
+eviolite
+rocky helmet
+mint
+ability capsule
+ability patch
+bottle cap|bottle caps
+gold bottle cap
+star piece
+big nugget
+comet shard
+heart scale
+balm mushroom
+shoal salt
+itemfinder
+dowsing machine
+lift key
+tr
+rare bone
+dna splicers
+reveal glass
+gracidea
+rotom catalog
+red chain
+adamant orb
+lustrous orb
+griseous orb
+pokecoin
+incubator
+raid pass
+remote raid pass
+premium battle pass
+rocket radar
+mysterious component
+silver pinap berry
+candy xl
+poffin
+pokemon candy
+link cable
+master emerald piece
+emerald piece
+ring box
+high speed shoes
+blue sphere
+hyper ring
+cyan laser
+orange rocket
+yellow drill
+pink spikes
+green hover
+gold coin
+silver coin
+copper coin
+platinum coin
+moon coin
+treasure gem
+rupoor
+gratitude crystal
+poe
+big poe
+gold dust
+ice trap
+milk bottle
+lon lon milk
+chateau romani
+deku seed|deku seeds
+cucco
+pocket egg
+weird egg
+odd mushroom
+prescription
+claim check
+eyeball frog
+eye drops
+hero's shield
+magic armor
+kokiri tunic
+master cycle zero
+ancient core
+guardian parts
+star frag
+glimmering acorn
+shock arrow
+ancient arrow
+master key
+spirit key
+big key chest
+crystal skull
+toy
+gold toy
+star medal
+paw print
+token badge
+# (merged into super sticker)
+super sticker|super stickers
+bonus coin
+hammer bros suit
+super bell cat
+cherry power up
+balloon flower
+banana hat
+mushroom crown
+gold crown
+heart gem
+health potion
+mana potion
+greater healing potion
+superior healing potion
+elixir of life
+phoenix down
+mega elixir
+hi ether
+echo screen
+maiden's kiss
+soft
+gold needle
+cottage
+lyra
+white orbs
+gold orbs
+blue orb fragment
+purple orbs
+proud souls
+devil arms
+heart of ice
+fire ring
+dark material
+mythril shard
+mythril stone
+orichalcum
+orichalcum plus
+lucid shard
+power gem
+serenity crystal
+summon gem
+ability ring
+munny orb
+hp orb
+mp orb
+drive orb
+focus orb
+link orb
+skill orb
+golden cookie
+power cookie
+rainbow candy
+jelly fish booster
+# (merged into extra move)
+extra move|extra moves
+gold chest
+giant chest
+crown chest
+epic chest
+lightning chest
+gold card
+builder potion
+research potion
+clock tower potion
+book of everything
+hammer of building
+wall ring
+rune of gold
+training potion
+resource potion
+hero potion
+shovel of obstacles
+magic snack
+wishbone
+fortune cookie
+treasure key
+mystery egg
+exotic weapon
+exotic armor
+bright engram
+legendary shard
+enhancement core
+enhancement prism
+ascendant shard
+weapon ornament
+shader
+gjallarhorn
+gold box
+gummy
+jewel
+topaz
+opal
+onyx
+jade
+garnet
+crystal ball
+magic ring
+ring of power
+totem
+potion bottle
+antidote potion
+poison flask
+fire bomb
+ice bomb
+holy grenade
+flaming sword
+silver sword
+steel sword
+enchanted sword
+legendary blade
+war hammer
+rapier
+nunchucks
+blowgun
+boomerang weapon
+yo yo
+slingshot weapon
+crossbow bolts
+explosive arrow
+poison arrow
+black soul gem
+soul stone
+infinity stone
+power stone
+space stone
+reality stone
+mind stone
+Thunder rage
+Shooting star
+Ultra shroom
+Super shroom
+Power plus badge
+Frog coin
+Flower tab
+Syrup
+Pick me up
+Garlic
+Bull pot
+Jet pot
+Dragon pot
+Magic jar
+Cane of byrna
+Bombos medallion
+Ether medallion
+Quake medallion
+Bug catching net
+Golden gauntlets
+Silver gauntlets
+Goron bracelet
+Dins fire
+Farores wind
+Nayrus love
+Great fairy sword
+Wind waker
+Deku leaf
+Skull hammer
+Spoils bag
+Picto box
+Heros charm
+Gust bellows
+Spirit flute
+Dragons tear
+Crystallized charge
+Ancient shield
+Royal claymore
+Savage lynel sword
+Boko club
+Tree branch
+Pot lid
+Hylian mushroom
+Hearty radish
+Swift carrot
+Mighty bananas
+Silent princess
+Soothe bell
+Light ball
+Thick club
+Quick claw
+Rawst berry
+Chesto berry
+Cooked porkchop
+Pumpkin pie
+Suspicious stew
+Mushroom stew
+Rabbit stew
+Beetroot soup
+Chorus fruit
+Lodestone
+Bundle
+Heavy core
+Wind charge
+Trial key
+Ominous trial key
+Armadillo scute
+Wolf armor
+Smithing template
+Disc fragment
+Pottery sherd
+Sniffer egg
+Slap juice
+Flowberry fizz
+Bouncer pad
+Infinity blade
+Baller
+Quadcrasher
+Driftboard
+Shopping cart
+Kinetic blade
+Shockwave hammer
+Nitro fist
+Korblox
+Power drain
+Regenerator
+Trip mine
+Battle rifle
+Magnum
+Harrier
+Juggernaut
+Stealth bomber
+Electric cherry
+Widows wine
+Plate carrier
+Kraber
+Peacekeeper
+Wingman
+R 99
+Hop up
+Digital threat
+Defuse kit
+Molotov|molotov cocktail
+Incendiary grenade
+Zeus
+M4a4
+Desert eagle
+Dry ether
+Mega phoenix
+Ribbon
+Genji glove
+Masamune
+Ultima weapon
+Gunblade
+Lionheart
+Master materia
+Black materia
+Knights of the round
+Seed of strength
+Seed of life
+Yggdrasil leaf
+Chimaera wing
+Dragon bone
+Skooma
+Amulet of mara
+Dwarven metal ingot
+Ebony ingot
+Daedra heart
+Super stimpak
+Purified water
+Sugar bombs
+Fancy lads snack cakes
+Cram
+Microfusion cell
+Swallow potion
+Cat potion
+Thunderbolt potion
+Dimeritium bomb
+Northern wind
+Grapeshot
+Dancing star
+Mutagen
+Titanite chunk
+Ashen estus flask
+Prism stone
+Green blossom
+Black firebomb
+Lifegem
+Divine blessing
+Purging stone
+Moss clump
+Sunlight medal
+Cracked red eye orb
+Moonlight greatsword
+Zweihander
+Black knight sword
+Glovewort
+Wondrous physick
+Stonesword key
+Memory stone
+Rowa raisin
+Boiled crab
+Quicksilver bullets
+Insight
+Blood gem
+Caryll rune
+Chalice
+Gourd seed
+Prayer bead
+Healing gourd
+Spirit emblem
+Divine confetti
+Kings brand
+Wanderers journal
+Hallownest seal
+Kings idol
+Winged strawberry
+Ankh shield
+Demonite bar
+Hellstone bar
+Hallowed bar
+Chlorophyte bar
+Luminite bar
+Soul of light
+Soul of night
+Lesser healing potion
+Ironskin potion
+Swiftness potion
+Ancient fruit
+Starfruit
+Iridium bar
+Rusty key
+Skull key
+Magic rock candy
+Galaxy sword
+Return scepter
+Mermaids pendant
+Void egg
+Dinosaur egg
+Truffle
+Golden tools
+Money rock
+Message bottle
+Clay
+Weeds
+Pep brew
+Rainbow drop
+Red feather
+Gold feather
+Life capsule
+Stopwatch
+Rune of elixir
+Mega coin
+Save me
+Lawn mower
+Original resin
+Heros wit
+Crown of insight
+Starglitter
+Speed pad
+Bowling bomb
+Tracking missile
+Power shield
+Warp orb
+Super engine
+Plunder chest
+Fan
+Mr saturn
+Party ball
+Hothead
+Unira
+Bumper
+Healing sprout
+Companion cube|weighted companion cube
+Portal gun
+Gravity gun
+Hev suit
+Health station
+Suit battery
+Plasmid
+Eve hypo
+Adam
+Gene tonic
+Shotgun shells
+Handgun ammo
+Small medipack|medipack
+Large medipack
+Fiber wire
+Cardboard box
+Stealth camo
+Bandana
+Chaff grenade
+Shield generator
+Canned food
+Key fragment
+Dungeon key
+Red key
+Blue key
+Yellow key
+Tusk
+Coin pouch
+Max health up
+Damage upgrade
+Armor upgrade
+Overcharge
+Mystery egg box
+Gold skull
+Lucky charm
+Horseshoe
+Rage mode
+Fever mode
+Coin doubler
+Double xp token
+Loot crate
+Weapon crate
+Kevlar vest
+Thermal scope
+Laser sight
+Muzzle brake
+Holographic sight
+Hammer of thor|mjolnir
+Leviathan axe
+Blades of chaos
+Golden fleece
+Centaur bow
+Pomegranate seed
+Aphrodites blessing
+Zeus boon
+Chaos gate
+Silver nugget
+Diamond ore
+Adamantite
+Dragon glass
+Unicorn horn
+Dragon heart
+Troll blood
+Ogre tooth
+Goblin ear
+Wolf pelt
+Bear claw
+Bat wing
+Frog leg
+Mandrake root
+Nightshade
+Moonflower
+Sunflower seed
+Golden acorn
+Silver feather
+Phoenix egg
+Mana potion large
+Zonai rocket
+Big wheel
+Zonai cannon
+Flame emitter
+Hydrant
+Steering stick
+Construct horn
+Ancient gear
+Ancient screw
+Ancient spring
+Giant ancient core
+Hinox toenail
+Lynel hoof
+Moblin horn
+Bokoblin horn
+Keese wing
+Chuchu jelly
+Octorok tentacle
+Lizalfos tail
+Hyrule bass
+Hearty truffle
+Endura carrot
+Endura shroom
+Fairy tonic
+Dubious food
+Rock hard food
+Luminous stone
+Max elixir
+Lava cookie
+Old gateau
+Casteliacone
+Rage candy bar
+Big malasada
+Pewter crunchies
+Lumiose galette
+Shalour sable
+Berry juice
+Energy powder
+Energy root
+Heal powder
+Revival herb
+Destiny knot
+Power anklet
+Macho brace
+Lucky punch
+Leek
+Soul dew
+Deep sea tooth
+Deep sea scale
+Protector
+Electirizer
+Magmarizer
+Reaper cloth
+Razor claw
+Razor fang
+Prism scale
+Whipped dream
+Sachet
+Sweet apple
+Tart apple
+Cracked pot
+Galarica cuff
+Linking cord
+Black augurite
+Peat block
+Auspicious armor
+Malicious armor
+Scroll of darkness
+Scroll of waters
+Rusted sword
+Rusted shield
+Wishing star
+Wishing piece
+Max honey
+Armorite ore
+Dynite ore
+Ability shield
+Booster energy
+Clear amulet
+Covert cloak
+Loaded dice
+Mirror herb
+Punching glove
+Teal mask
+Expert belt
+Muscle band
+Wise glasses
+Shell bell
+Bright powder
+Lax incense
+White herb
+Mental herb
+Power herb
+Air balloon
+Red card
+Eject button
+Weakness policy
+Toxic orb
+Flame orb
+Iron ball
+Lagging tail
+Sticky barb
+Ring target
+Binding band
+Grip claw
+Big root
+Shed shell
+Heat rock
+Damp rock
+Smooth rock
+Icy rock
+Light clay
+Zoom lens
+Wide lens
+Metronome
+Safety goggles
+Protective pads
+Heavy duty boots
+Room service
+Throat spray
+Utility umbrella
+Blunder policy
+Adrenaline orb
+Terrain extender
+Electric seed
+Grassy seed
+Misty seed
+Psychic seed
+Parachute cap
+Grappling vine
+Spring feet
+Dolphin kick
+Defibrillator|defib
+Kar98k
+M416
+Awm
+Groza
+Ump
+Buy station
+Armor box
+Cluster strike
+Precision airstrike
+Juggernaut suit
+Thruster pack
+Repulsor
+Drop wall
+Threat sensor
+Covenant carbine
+Fuel rod gun
+Brute shot
+Crucible
+Unmaykr
+Praetor token
+Argent cell
+Sentinel battery
+Combat shotgun
+Heavy cannon
+Ballista
+Large health pack
+Ubercharge
+Kritzkrieg
+Bonk atomic punch
+Crit a cola
+Jarate
+Mad milk
+Golden frying pan
+Pipe bomb
+Bile jar|boomer bile
+Incendiary ammo
+Explosive ammo
+Propane tank
+Wooden pickaxe
+Stone pickaxe
+Golden helmet
+Netherite helmet
+Netherite chestplate
+Diamond chestplate
+Shears
+Pigstep disc
+Book and quill
+Rotten flesh
+Sea lantern
+Storm scout sniper
+Boom bow
+Burst assault rifle
+Guided missile
+Grenade launcher
+Dual pistols
+Drum gun
+Compact smg
+Kamehameha
+Mythic goldfish
+Fusion coil
+Paintball gun
+Legendary egg
+Frost dragon
+Shadow dragon
+Leopard fruit
+Titanic pet
+Seed of wisdom
+Seed of agility
+Seed of defence|seed of defense
+Seed of magic
+Seed of skill
+Elfin elixir
+Magic water
+Moonwort bulb
+Strong medicine
+Special medicine
+Magic truffle
+Psi caramel
+Bag of dragonite
+Pencil eraser
+Sound stone
+Monster candy
+Butterscotch pie
+Spider donut
+Legendary hero
+Instant noodles
+Real knife
+Toy knife
+Stick
+Glamburger
+Temmie flakes
+Nice cream
+Dark candy
+Tonic
+Mid tonic
+Power tab
+Magic tab
+Speed tab
+Rainbow shell
+Oathkeeper
+Oblivion
+Synthesis material
+Soma
+Chewing soul
+Snuff soul
+Revival bead
+Goho m
+Wabbajack
+Daedric armor
+Ebony blade
+Dawnbreaker
+Mehrunes razor
+Azuras star
+Black star
+Amulet of talos
+Grand soul gem
+Horadric cube
+Stone of jordan
+Harlequin crest|shako
+Wirts leg
+Town portal scroll
+Identify scroll
+Rejuvenation potion
+Hearthstone
+Epic mount
+Thunderfury
+Frostmourne
+Ashbringer
+Linen cloth
+Runecloth
+Peacebloom
+Silverleaf
+Copper bar
+Chaos orb
+Exalted orb
+Divine orb
+Mirror of kalandra
+Orb of alchemy
+Orb of fusing
+Chromatic orb
+Jewellers orb
+Portal scroll
+Scroll of wisdom
+Vaal orb
+Grenade mod
+Class mod
+Legendary gun
+Rathalos ruby
+Rathalos plate
+Lifepowder
+Dash juice
+Well done steak
+Demondrug
+Armorskin
+Mega nutrients
+Farcaster
+Ghillie mantle
+Flash pod
+Dung pod
+Trap tool
+Shock trap
+Power berry
+Blue feather
+Vulnerary
+Master seal
+Heart seal
+Second seal
+Seraph robe
+Energy drop
+Spirit dust
+Speedwing
+Goddess icon
+Dracoshield
+Angelic robe
+Bee larva
+Fish booster
+Lives
+Book of books
+Book of cards
+Trade token
+Wooden chest
+Glowing mushroom
+Golden statue
+Gold watch
+Pocket watch
+Map fragment
+Lockbox
+Pearl necklace
+Diamond ring
+Silver ring
+Magic amulet
+Cursed amulet
+Crystal key
+Ancient tablet
+Stone tablet
+Ancient coin
+Cannonball
+Skull of destiny
+Chest of legends
+Captains chest
+Merchant crate
+Ashen key
+Athenas fortune
+Seashell necklace
+Pearl of wisdom
+Dragon ball
+Senzu bean
+Kremcoin
+Bear coin
+Banana bird
+Hero coin
+Animal buddy token
+Golden hat
+Pie
+Apple pie
+Turkey leg
+Sushi
+Rice ball|onigiri
+Mushroom soup
+Health drink
+Golden potion
+Rainbow potion
+Love potion
+Luck potion
+Tiny potion
+Super jump potion
+Ice potion
+Lightning potion
+Ghost pepper
+Spicy pepper
+Hot sauce
+Chili pepper
+Dragon fruit
+Golden pear
+Silver apple
+Magic apple
+Poisoned apple
+Silver star coin
+Platinum medal
+Golden trophy
+Ribbon badge
+Hero badge
+Victory badge
+Boulder badge
+Cascade badge
+Thunder badge
+Rainbow badge
+Soul badge
+Marsh badge
+Volcano badge
+Earth badge
 
 [show]
 yoshi egg|Egg

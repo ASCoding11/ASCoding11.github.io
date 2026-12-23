@@ -73,5 +73,170 @@ ski ballet
 cheer
 kitesurfing
 wakeboarding
+trampoline
+synchronized skating
+high diving
+acrobatic gymnastics
+freestyle football
+flyboarding
+base jumping
+wingsuit flying
+indoor skydiving
+flyball
+eventing
+ballet
+double dutch
+jump rope
+pole vault
+sepak takraw
+bossaball
+slacklining
+Double Mini Trampoline
+Synchronised Trampoline
+Power Tumbling
+Tumbling Track
+Teamgym
+Artistic Gymnastics
+Synchronised Diving
+Acrobatics
+Acro Dance
+Trapeze
+Aerial Silks
+Aerial Hoop
+Circus Arts
+Dirt Jumping
+Flatland BMX
+Street BMX
+Vert BMX
+Vert Skating
+Park Skating
+Street Skateboarding
+Freestyle Skateboarding
+Aggressive Inline Skating
+Slopestyle Mountain Biking
+Wakeskating
+Cable Wakeboarding
+Kite Foiling
+Ski Flying
+Freestyle Skating
+Pairs Skating
+Singles Skating
+Highlining
+Tricklining
+Rabbit Show Jumping
+Hunter Jumper
+Show Hunter
+Frog Jumping
+Bridge Swinging
+Rope Jumping
+Freeflying
+Skysurfing
+Formation Skydiving
+Parachuting
+Canopy Piloting
+Ninja Warrior
+Trampoline gymnastics
+Vert skateboarding
+110 metres hurdles
+400 metres hurdles
+Standing long jump
+Standing high jump
+Trick skiing
+Water ski jumping
+Cliff jumping
+Tombstoning
+Hunter trials
+Trick riding
+Steeplechasing
+National Hunt racing
+Snocross
+Arenacross
+Stadium Super Trucks
+Freestyle skydiving
+Mountain bike trials
+BMX dirt
+Roller figure skating
+Roller freestyle
+Freestyle scootering
+Barrel jumping
+Freeskiing
+Ski halfpipe
+Ski big air
+Ski slopestyle
+Dual moguls
+Snowboard halfpipe
+Snowboard slopestyle
+Snowboard big air
+Freestyle snowboarding
+Slamball
+Hopscotch
+Chinese jump rope
+Pogo
+Powerbocking
+Kangoo jumps
+Trampoline dodgeball
+Tricking
+Acrobatic rock and roll
+Teeterboard
+Langdi
+Taido
+Knuckle hop
+One foot high kick
+Two foot high kick
+Alaskan high kick
+Blanket toss
+Kneel jump
+Scissor broad jump
+Sack race
+Land diving
+mens artistic gymnastics
+womens artistic gymnastics
+bull leaping
+freestyle kayaking
+rabbit hopping
+freerunning
+Bowl skating
+1 metre springboard
+3 metre springboard
+10 metre platform
+Dzhigitovka
+Camel jumping
+Hobby horsing
+Hurdle racing
+Normal hill ski jumping
+Large hill ski jumping
+Team ski jumping
+Sledge jump
+Standing triple jump
+Vault
+Floor exercise
+Balance beam
+Uneven bars
+Horizontal bar
+Parallel bars
+Still rings
+Stunt cheer
+Freestyle jump rope
+Puissance
+Leapfrog
+Wall trampoline
+Russian bar
+Russian swing
+Slam dunk contest
+WCMX
+Street unicycling
+Monster Jam
+Nitrocross
+Inline figure skating
+Jet ski freestyle
+steeplechase racing
+long jump
+Fahombo
+Luksong tinik
+Luksong baka
+Kgati
+Ampe
+Langa
+Salto del pastor
 
 [drop]

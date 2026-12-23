@@ -162,6 +162,21 @@ Little Fuzhou
 # became Stuyvesant Town.
 Ladies' Mile|ladies mile
 Gas House District|gashouse district|gas house|gashouse
+East Harlem
+Randall's Island|randalls island
+Wards Island|ward's island
+Governors Island|governor's island
+Bradhurst
+Astor Place
+Madison Square
+Billionaires' Row|billionaires row
+Silk Stocking District
+Cooper Square
+Bowling Green
+Corlears Hook
+Seward Park
+Kleindeutschland|little germany
+Meatpacking District|gansevoort market
 
 [drop]
 # (nothing: the six answers from data are all real parts of Manhattan)

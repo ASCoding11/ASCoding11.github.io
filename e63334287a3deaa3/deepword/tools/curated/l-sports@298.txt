@@ -95,5 +95,146 @@ snow volleyball
 snowkiting
 ice yachting
 wheelchair curling
+ice swimming
+Alpine Skiing
+Ski Orienteering
+Banked Slalom
+Splitboarding
+Freeride Skiing
+Heli Skiing
+Ski Flying
+Para Alpine Skiing
+Para Ice Hockey
+Pond Hockey
+Snowskating
+Fat Biking
+Ice Boating
+Iceboat Racing
+Natural Track Luge
+Skibobbing
+Snow Biking
+Snow Scooting
+Ice Racing
+Ice Driving
+Ice Golf
+Snow Golf
+Snow Rugby
+Snow Football
+Snowball Fighting
+Skating Marathon
+Elfstedentocht
+Long Distance Skating
+Nordic Skating
+Wild Ice Skating
+Freestyle Skating
+Ice Theatre
+Pairs Skating
+Singles Skating
+Precision Skating
+Speed Skating Mass Start
+Team Pursuit Skating
+Ski Archery
+Winter Triathlon
+Snow Polo
+Stick Curling
+Curling Mixed Doubles
+Bandy Rink
+Rinkball
+Underwater Ice Hockey
+Mushing
+Bikejoring
+Snowshoe running
+Alpine climbing
+Mixed climbing
+Kite skiing
+Reindeer racing
+Snowmobile racing
+Snocross
+Rink bandy
+Spongee
+Ice cricket
+Ice karting
+Ice diving
+Barrel jumping
+Long track speed skating
+Marathon skating
+Solo ice dance
+Theatre on ice
+Crokicurl
+Bavarian curling
+Monobob
+Two man bobsleigh
+Four man bobsleigh
+Airboarding
+Snow kayaking
+Snow snake
+Kicksledding
+Pulka
+Freeskiing
+Ski halfpipe
+Ski big air
+Ski slopestyle
+Dual moguls
+Alpine combined
+Parallel slalom
+Parallel giant slalom
+Snowboard halfpipe
+Snowboard slopestyle
+Snowboard big air
+Boardercross
+Snowboard racing
+Freeride snowboarding
+Freestyle snowboarding
+Alpine snowboarding
+Snow surfing
+Monoskiing
+Sit skiing
+Skiboarding
+Ski biking
+Winter pentathlon
+Military patrol
+Cross country sprint
+Skiathlon
+Ski marathon
+Skate skiing
+Classic skiing
+Ski sailing
+Para snowboard
+Para nordic skiing
+Para biathlon
+Snow soccer
+mogul skiing
+ice sledge racing
+nordic skiing
+Women's ice hockey
+Snurfing
+Snowboard slalom
+Snowboard giant slalom
+3 on 3 hockey
+Ice polo
+Mixed curling
+Tour skating
+Kortebaan
+White Turf
+Snowmobile hillclimb
+Snow rafting
+Cat skiing
+Glade skiing
+Powder skiing
+Extreme skiing
+Indoor skiing
+Normal hill ski jumping
+Large hill ski jumping
+Team ski jumping
+Doubles luge
+Team relay luge
+Cresta tobogganing
+Horn sledge racing
+Competition ice climbing
+Ice mile
+Ice surfing
+Kitewing
+Short track relay
+Compulsory figures
 
 [drop]
