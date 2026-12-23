@@ -50,5 +50,5 @@
   A.posy = (g, W, H) => { const R = Math.min(W, H) / 2; g.save(); g.translate(W / 2, H / 2); for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * PI / 2); scroll(g, R * 0.86, 0, R * 0.30, 0, i % 2 ? 1 : -1, 1.3, R * 0.03, INLAY, false); leaf(g, R * 0.2, R * 0.2, PI / 4, R * 0.7, R * 0.12, GRN); g.restore(); } flower(g, 0, 0, R * 0.34, 9, RED, PNK); g.restore(); };
   // eight-pointed stars of white marble let into red stone, for the borders of the mosque and the gate
   A.starband = (g, W, H) => { const n = Math.round(W / H), s = W / n; for (let i = 0; i < n; i++) { g.save(); g.translate((i + 0.5) * s, H / 2); g.fillStyle = '#ece6da'; for (let k = 0; k < 2; k++) { g.rotate(PI / 4); g.fillRect(-H * 0.27, -H * 0.27, H * 0.54, H * 0.54); } g.fillStyle = '#8f4a35'; g.beginPath(); for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, q = k % 2 ? H * 0.13 : H * 0.24; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.fill(); g.fillStyle = '#ece6da'; g.beginPath(); g.arc(0, 0, H * 0.07, 0, TAU); g.fill(); g.restore(); g.fillStyle = '#ece6da'; g.save(); g.translate(i * s, H / 2); g.rotate(PI / 4); g.fillRect(-H * 0.09, -H * 0.09, H * 0.18, H * 0.18); g.restore(); } };
-  G.TAJART = A;
+  G.TAJART = A; if (G.EX && G.EX.place) G.EX.place.art = A;
 })(window);

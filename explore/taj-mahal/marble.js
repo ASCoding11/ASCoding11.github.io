@@ -122,7 +122,7 @@
   // letters, flowers and borders let into the stone (art.js), in the builder's own frame: the middle at x, y, z
   J.art = (T, b, name, x, y, z, w, h, px, roll) => { b.push(); b.move(x, y, z); if (roll) b.roll(roll); P.label(T, b, 0, 0, 0, w, h, null, { art: name, px: px || 100 }); b.pop(); };
   // the two corners over an arch: a, and how far the frame above its point is
-  J.spandrels = (T, b, a, name, z, px) => { const A = K.Arch(a), hw = a.w / 2, h = (a.h - A.spring) * 1.14; for (const s of [1, -1]) { b.push(); b.move(a.x + s * hw / 2, a.y + A.spring + h / 2, z); if (s < 0) b.scale(-1, 1, 1); P.label(T, b, 0, 0, 0, hw, h, null, { art: name, px: px || 90 }); b.pop(); } };
+  J.spandrels = (T, b, a, name, z, px) => { const A = K.Arch(a), hw = a.w / 2, h = (a.h - A.spring) * 1.14; for (const s of [1, -1]) P.label(T, b, a.x + s * hw / 2, a.y + A.spring + h / 2, z, hw, h, null, { art: name, px: px || 100, mir: s < 0 }); };
 
   /* ---------- light worked out beforehand, for the rooms no daylight reaches ---------- */
   // cuts every triangle of a builder down to `step` metres and darkens each corner by lit(x, y, h, nx, ny, nz) (on the map); keep: surfaces left as they are
