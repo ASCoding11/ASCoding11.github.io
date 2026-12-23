@@ -1,0 +1,29 @@
+// The radio, changing over and boats: their keys, the touch button, the words, the map.   OUT=/tmp/w_ W=1366 H=768 node tests/play.js tests/screens/swap.js   (TOUCH=1, LANG=es; PART=1 changing over, PART=2 the rest)
+const PART = +new URLSearchParams(new URL(p.url()).search).get('part') || 0;
+const wait = ms => p.waitForTimeout(ms), is = (n, ok, x) => log((ok ? 'ok   ' : 'BAD  ') + n + (x == null ? '' : '  ' + JSON.stringify(x))), T = await ev(() => RP.touch), has = await ev(() => [!!RP.Switch, !!RP.Boats, !!RP.Radio]); log('switch, boats, radio: ' + has);
+const hit = async (a, n) => { await ev(([a, n]) => { __RP__.press(a, true); __RP__.step(2); __RP__.press(a, false); __RP__.step(n || 2); }, [a, n]); };
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); await __RP__.go(1010, 1700, 0); __RP__.sim(20); });
+if (has[0] && PART !== 2) {
+  await ev(() => { RP.Switch.join(); __RP__.sim(20); });
+  is('changing over is offered', await ev(() => RP.HUD.maySwap())); const a = await ev(() => RP.G.player.who);
+  if (T) { const r = await ev(() => { __RP__.step(2); const e = document.getElementById('tSwitch'), r = e.getBoundingClientRect(), hit = document.elementFromPoint(r.left + 22, r.top + 22); return { shown: r.width > 30, own: !!(hit && e.contains(hit)), clash: [...document.querySelectorAll('#touch .tb,#touch button')].filter(o => o !== e && o.offsetParent && getComputedStyle(o).visibility !== 'hidden').filter(o => { const q = o.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }).map(o => o.id) }; }); is('its button is there and clear of the others', r.shown && r.own && !r.clash.length, r); await shot('foot'); }
+  if (T) { const c = await ev(() => { const r = document.getElementById('tSwitch').getBoundingClientRect(); return [r.left + 22, r.top + 22]; }), cdp = await p.context().newCDPSession(p); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: c[0], y: c[1] }] }); await ev(() => __RP__.step(3)); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
+  else { await p.keyboard.down('KeyY'); await ev(() => __RP__.step(3)); await p.keyboard.up('KeyY'); }
+  for (let i = 0; i < 40 && await ev(() => RP.G.loading || RP.Switch.busy); i++) { await ev(() => { __RP__.sim(6); }); await wait(30); }
+  is('one press and you are the other', await ev(a => RP.G.player.who !== a, a), await ev(() => RP.G.player.who)); await shot('other');
+}
+if (PART !== 1) {
+await ev(async () => { await __RP__.go(1010, 1669, 0); __RP__.sim(10); const P = RP.G.player, v = RP.Vehicles.spawn('saloon', P.pos.x, P.pos.z, 1.57); window.mine = v; window.said = []; RP.on('enter', () => said.push('in')); RP.on('leave', () => said.push('out')); RP.Vehicles.enter(P, v); __RP__.sim(20); });
+const s0 = await ev(() => RP.Radio.station); if (!T) { await p.keyboard.down('KeyN'); await ev(() => __RP__.step(3)); await p.keyboard.up('KeyN'); await ev(() => __RP__.step(3)); } else await hit('radio'); const s1 = await ev(() => RP.Radio.station); is('N: the next station', s0 !== s1, [s0, s1]);
+if (!T) { await p.keyboard.down('ShiftLeft'); await p.keyboard.down('KeyN'); await ev(() => __RP__.step(3)); await p.keyboard.up('KeyN'); await p.keyboard.up('ShiftLeft'); await ev(() => __RP__.step(3)); is('Shift and N: back again', await ev(() => RP.Radio.station) === s0); }
+await ev(() => { RP.Vehicles.exit(RP.G.player); __RP__.sim(10); }); is('in and out are told once each, and the car stays yours', await ev(() => said.join() === 'in,out' && mine.used === true), await ev(() => said));
+is('streets are written one way', await ev(() => { __RP__.sim(40); return /(\d(st|nd|rd|th) (St|Ave))|Ave|Broadway|Pl/.test(RP.Gps.street) && !/\d (St|Av)\b/.test(RP.Gps.street); }), await ev(() => RP.Gps.street));
+if (has[1]) {
+  await ev(async () => { const b = RP.Boats.AT[0]; await __RP__.go(b[0] + 14, b[1], 0); __RP__.sim(40); let v = RP.Vehicles.list.find(q => q.ty.water && Math.hypot(q.pos.x - b[0], q.pos.z - b[1]) < 30); if (!v) v = RP.Vehicles.spawn('speedboat', b[0], b[1], b[2], b[3]); RP.Map.pin(601, 1805, 'Flatiron Building'); __RP__.sim(30); RP.Vehicles.enter(RP.G.player, v); __RP__.sim(40); RP.HUD.hereT = 0; __RP__.sim(20); });
+  is('in a boat: no turn card, no line along the streets', await ev(() => { __RP__.sim(10); return !!RP.G.player.vehicle && RP.G.player.vehicle.ty.water && !RP.Gps.way && !/ft|m\b/.test((document.querySelector('#way.on') || { innerText: '' }).innerText) }), await ev(() => (document.querySelector('#way') || { innerText: '' }).innerText)); await shot('boat');
+  if (T) is('at the wheel nothing lies over Get out', await ev(() => { const r = document.getElementById('tUse').getBoundingClientRect(); return r.width > 20 && ![...document.querySelectorAll('#touch .tb')].some(o => { const q = o.getBoundingClientRect(); return o.offsetParent && getComputedStyle(o).visibility !== 'hidden' && q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }); }));
+  await ev(async () => { await RP.Atlas.load(); __RP__.press('map', true); __RP__.step(1); __RP__.press('map', false); __RP__.step(2); const b = RP.Boats.AT[1]; RP.Map.go(b[0], b[1], 1.6); }); await wait(700); is('boats are on the map', await ev(() => RP.Atlas.signs.some(s => s.o.sort === 'z')), await ev(() => RP.Atlas.find('boat', 0, 0).map(q => RP.Atlas.words(q)[0]).slice(0, 4))); await shot('boatmap'); await ev(() => RP.Menu.back());
+}
+await ev(() => { RP.Game.pause(true); document.getElementById('pControls').click(); }); await wait(200); await shot('controls');
+if (!T) for (const k of ['keys', 'pad']) is('Controls names them: ' + k, await ev(k => { const e = document.querySelector('.ctl[data-c=' + k + ']'); return /radio/i.test(e.textContent) && /Mara/.test(e.textContent); }, k));
+}
