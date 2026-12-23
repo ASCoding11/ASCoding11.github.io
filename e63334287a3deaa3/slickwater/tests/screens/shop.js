@@ -12,6 +12,6 @@ await ev(() => GameShop.close()); is('and closes back to Pause', await ev(() => 
 is('Wear it puts it on', await ev(() => !document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id: 'sl-mask-knotted-bandana' }, cancelable: true })) && RP.G.player.actor.worn.mask === 'scarf' && RP.G.player.actor.worn.color === '#2f8f95'));
 await ev(() => { RP.Locker.open('pause'); }); is('it hangs in the wardrobe, worn', await ev(() => (document.querySelector('[data-r=mask] [data-v=bandana]') || { getAttribute() {} }).getAttribute('aria-pressed') === 'true'));
 await ev(() => new Promise(r => requestAnimationFrame(() => { __RP__.step(2); requestAnimationFrame(r); }))); await shot('worn');
-is('something not drawn here is left to the shop', await ev(() => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id: 'sl-horn-steel-drum' }, cancelable: true }))));
+is('something not drawn here is left to the shop', await ev(() => document.dispatchEvent(new CustomEvent('gameshop:wear', { detail: { id: 'sl-outfit-bike-courier' }, cancelable: true }))));
 await ev(() => { BackRoomCaptains.captain = () => false; document.querySelector('#wearDone').click(); RP.Locker.open('pause'); });
 is('who may not wear it has it neither hanging nor on', await ev(() => { RP.Locker.person(RP.G.player.actor); return !document.querySelector('[data-r=mask] [data-v=bandana]') && !RP.G.player.actor.worn.mask; }));

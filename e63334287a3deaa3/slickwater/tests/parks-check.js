@@ -6,7 +6,9 @@ const WAYS = {
   bow: [30.6, -2313.8, 1.05, 900, r => r.max > 1.7 && r.end < 0.6 && r.d > 40], gapstow: [371.2, -1344.7, Math.PI - 0.6, 520, r => r.max > 2.3 && r.d > 20],
   // (nobody gets into the memorial's pools)
   pool: [424, 5538, 0, 420, r => r.end > 0 && r.d < 10],
-  rock: [-30, -1452, 0, 900, r => r.max > 1.6 && r.d > 15], rink: [283, -1405, 1.57, 700, r => r.d < 32 && r.max < 0.5], bandshell: [262, -2026.5, 1.35, 300, r => r.d < 16]
+  rock: [-30, -1452, 0, 900, r => r.max > 1.6 && r.d > 15], rink: [283, -1405, 1.57, 700, r => r.d < 32 && r.max < 0.5], bandshell: [262, -2026.5, 1.35, 300, r => r.d < 16],
+  // up to the garden on the roof; out of a skate bowl; from the shore onto the barge; over the rocks' deck
+  acre: [1234.7, 6340.5, 2.81, 700, r => r.max > 10.2 && r.end > 10.2 && r.d > 30], bowl: [-1283, 1866, 1.57, 420, r => r.max > 1.0 && r.d > 15], barge: [-1366, 1516.5, -1.57, 1080, r => r.end > 0.3 && r.d > 60], tide: [-272, 4777.6, -0.73, 260, r => r.d > 12 && r.end > 0]
 };
 const only = process.env.ONLY ? process.env.ONLY.split(',') : Object.keys(WAYS).concat('line');
 await ev(async () => { await __RP__.start('new'); __RP__.sim(30); if (RP.Run.cur) RP.Run.quit(); });
@@ -22,6 +24,13 @@ if (only.includes('line')) {
     } return out;
   }, a));
   bad.slice(0, 20).forEach(b => log('  blocked', b)); ok('line ' + bad.length + ' of ' + n, !bad.length);
+}
+// places to sit (ONLY=seats): how many RP.Parks.seats has in each square, all of them with a floor under them
+if (process.env.ONLY && only.includes('seats')) {
+  const AT = { bryant: [370, 320], union: [810, 2340], madison: [660, 1650], washington: [600, 3230], circle: [-288, -1149], highline: [-876, 2000], stuy: [1760, 2095], penn: [-380, 1400], tompkins: [1870, 3000], greeley: [215, 910], father: [261, 3362], memorial: [430, 5630], bowling: [775, 6290] };
+  for (const n in AT) { const r = await ev(async ([x, z]) => {
+    await RP.Game.go({ x, y: 0, z, yaw: 0 }); for (let i = 0; i < 160 && (RP.Parks.busy || i < 16); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); } await new Promise(f => setTimeout(f, 250)); __RP__.sim(2);
+    const S = RP.Parks.seats; return [S.length, S.filter(s => s.length !== 4 || s.some(v => !isFinite(v)) || s[1] < 3 && Math.abs(RP.City.floor(s[0], s[2]) - s[1]) > 0.6).length]; }, AT[n]); log(n, r.join(' seats, no floor ')); ok('seats ' + n, r[0] > 0 && r[1] === 0); }
 }
 for (const n of only) {
   if (!WAYS[n]) continue;

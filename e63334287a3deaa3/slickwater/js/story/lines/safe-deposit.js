@@ -404,6 +404,26 @@ jonah: I can do both.
 mara: You can't. You drift.
   > No puedes. Te vas de lado.
 
+== gap1 chat
+stroud radio: You're now going the right way. That isn't permitted either.
+  > Ahora va en el sentido correcto. Eso tampoco está permitido.
+mara: Vans. Three. Across the road.
+  > Camionetas. Tres. Atravesadas.
+jonah: They've left a gap.
+  > Dejaron un hueco.
+mara: They've left a gap for a bicycle.
+  > Dejaron un hueco para una bicicleta.
+== gap2 chat
+mara: You breathed in.
+  > Metiste la panza.
+jonah: So did the car.
+  > El auto también.
+== gaphit chat
+mara: That was a van.
+  > Eso era una camioneta.
+jonah: That was only the edge of a van.
+  > Era nomás la orilla de una camioneta.
+
 == end story
 mara: You had the key and an empty road.
   > Tenías la llave y una autopista vacía.

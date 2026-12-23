@@ -54,7 +54,7 @@
         fail: function (mm) { return mm.cars.duchess && mm.cars.duchess.dead ? "Walter's car. With Walter in it" : null; } },
 
       // no goal but this, no meter, no police: the road, and him
-      { id: 'tape', text: 'Listen', at: null, checkpoint: true,
+      { id: 'tape', sights: false, text: 'Listen', at: null, checkpoint: true,
         enter: function (mm) {
           if (mm.retry) { K.put(duchess(mm), K.curb(START)); K.be('jonah'); K.sit(mm.cars.duchess); } var v = K.car0(); T.as.mara = v; if (v) v.car = v; ['truck', 'b0', 'b1'].forEach(function (k) { var c = mm.cars[k]; if (c && K.off(c) > 60) { K.halt(c); RP.Vehicles.remove(c); delete mm.cars[k]; } });
           K.wantedOff(); RP.emit('tape', true); mm.drove = 0; mm.long = 0;

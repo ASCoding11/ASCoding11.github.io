@@ -23,7 +23,7 @@ const round = (B, x, y, z, prof, m, near, yaw = -PI / 2) => B.turn(prof, near ? 
 // ------------------------------------------------------------------ the motorbike: Corvane Seven, a plain fast one with its engine on show
 const mR = 0.305, mz = 0.71;
 KINDS.motorbike = {
-  name: 'Corvane Seven', built: true, W: 0.80, H: 1.12, wb: 1.42, nose: 0.33, tail: 0.36, R: mR, wide: 0.15, track: 0.01, seat: [0, 0.86, -0.26], tris: [22000, 6000, 1700, 420],
+  name: 'Corvane Seven', built: true, small: rim({ R: 0.225, w: 0.11, r: 0.135, d: 0.016, n: 5, m: 'steel', hub: 0.05, disc: 0.09 }), W: 0.80, H: 1.12, wb: 1.42, nose: 0.33, tail: 0.36, R: mR, wide: 0.15, track: 0.01, seat: [0, 0.86, -0.26], tris: [22000, 6000, 1700, 420],
   wheelAt: [[0, mR, mz, 0.35], [0, mR, -mz]], rim: rim({ R: mR, w: 0.15, r: 0.217, d: 0.02, n: 5, m: 'iron', hub: 0.045, disc: 0.145 }), plates: { at: [0, 0.60, -0.965, 0.62] },
   boxes(b, H, B, near) {
     const t = near ? 10 : 5, n = near;
