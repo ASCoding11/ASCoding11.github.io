@@ -165,14 +165,44 @@ guard: Not the knee! That's my good knee!
 guard: Please be advised that that hurt!
   > ¡Se le informa que eso dolió!
 
+== empty story
+jonah: Fenn? Your chair's still warm.
+  > ¿Fenn? Tu silla todavía está tibia.
+fenn radio: I can see you. Look up.
+  > Yo sí te veo. Mira para arriba.
+[wait 0.7]
+fenn radio: Not that up. The other up.
+  > Ese arriba no. El otro arriba.
+jonah: Are you in the water tank?
+  > ¿Estás en el tanque de agua?
+fenn radio: It's been dry since 1987. It's the best reception in Chinatown.
+  > Está seco desde 1987. Tiene la mejor recepción de Chinatown.
+
 == roof story
+fenn wall: Who is it?
+  > ¿Quién es?
+jonah: Who do you think?
+  > ¿Tú quién crees?
+[do out]
+[wait 0.8]
 fenn: You're taller on the radio.
-  > En la radio eres más alto.
-jonah: You all right?
-  > ¿Todo bien?
-fenn: I had a chair against the door. I was very safe.
-  > Tenía una silla contra la puerta. Estaba muy a salvo.
+  > Eres más alto por radio.
 [wait 0.6]
+[do pete]
+pete: Found you! I followed you up the stairs. You didn't see me at all!
+  > ¡Te encontré! Te seguí por la escalera. ¡Ni cuenta te diste!
+jonah: Hi, Pete.
+  > Hola, Pete.
+pete: Subject is on a roof. I'm on a roof. This is where I call it in, I think.
+  > El sujeto está en una azotea. Yo estoy en una azotea. Creo que aquí es donde lo reporto.
+? 12
+- Sit down, Pete. Have some noodles. -> noodles
+  > Siéntate, Pete. Come unos fideos.
+- Want to see inside a water tank? -> intank
+  > ¿Quieres ver un tanque de agua por dentro?
+* There's a duck on the stairs. -> stairduck
+  > Hay un pato en la escalera.
+[wait 0.8]
 fenn: Their big van's at Pier 36. With the big radio in it. With that I'd hear them breathe.
   > Su camioneta grande está en el muelle 36. Con la radio grande adentro. Con esa los oiría respirar.
 jonah: Do you want to hear them breathe?
@@ -224,10 +254,58 @@ jonah: Big gate. Six of them. Van's at the back.
 fenn radio: You could ram it. You could climb it. Or you could be Pete.
   > Puedes embestirlo. Puedes treparlo. O puedes ser Pete.
 ? 0
+{?petefriend} - Ask Pete -> petedoes
+  > Pídeselo a Pete
 - Be Pete -> aspete
   > Ser Pete
 * Do it my way -> myway
   > Hacerlo a mi manera
+
+== noodles story
+[save petefriend]
+fenn: There's a spare fork.
+  > Hay un tenedor de más.
+pete: Nobody at work ever asks me to sit down. I've got a box.
+  > En el trabajo nadie me dice que me siente. Tengo una caja.
+[wait 0.8]
+pete: I'm going to tell them I lost you. I'm good at that part.
+  > Les voy a decir que te perdí. Esa parte me sale bien.
+
+== intank story
+pete: Is it nice in there?
+  > ¿Está bonito ahí adentro?
+fenn: Say hello to it.
+  > Dile hola.
+[do gone]
+[wait 0.8]
+pete loud: Hello? Hello! HELLO! It's me!
+  > ¿Hola? ¡Hola! ¡HOLA! ¡Soy yo!
+jonah: Do we lock it?
+  > ¿Le ponemos seguro?
+fenn: Give him ten minutes. He's making friends.
+  > Dale diez minutos. Está haciendo amigos.
+
+== stairduck story
+pete: WHERE?
+  > ¿DÓNDE?
+[do gone]
+[wait 1]
+fenn: There's no duck.
+  > No hay ningún pato.
+jonah: There's always a duck. He just has to look.
+  > Siempre hay un pato. Nada más tiene que buscarlo.
+
+== petedoes story
+pete radio: Hi! It's Pete! It really is Pete, this time. My friend's borrowing the van.
+  > ¡Hola! ¡Soy Pete! Esta vez sí soy Pete. Mi amigo se lleva la camioneta prestada.
+bastion radio: Which form is that?
+  > ¿Qué formulario es ese?
+pete radio: It's... the friend one.
+  > Es... el de amigos.
+[wait 0.8]
+bastion radio: I didn't know we had one. Open the gate for Pete's friend.
+  > No sabía que teníamos uno. Ábranle al amigo de Pete.
+[do gate]
 
 == myway
 jonah: I'll think of something. I usually do it first and think of it after.

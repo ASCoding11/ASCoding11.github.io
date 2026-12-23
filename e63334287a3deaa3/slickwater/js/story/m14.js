@@ -12,9 +12,9 @@
   function up(mm) { return K.up(mm, 'w'); }
   var drop = K.floor;
   function wave(mm, n) {
-    mm.wave = n; mm.waveT = 0; mm.slipped = false; var d = mm.done, many = n === 1 ? 5 - (d.doors ? 2 : 0) : n === 2 ? 4 - (d.window ? 1 : 0) : 4, at = n === 1 ? function (i) { return street(-4 + i * 2.4, 3); } : n === 2 ? function (i) { return sp('bed', -7 + i * 1.3, 9 + i % 2); } : function (i) { return sp('stash', 8 + i * 1.3, 9 + i % 2); };
+    mm.wave = n; mm.waveT = 0; mm.slipped = false; var d = mm.done, many = n === 1 ? 5 - (d.doors ? 2 : 0) : n === 2 ? 4 - (d.window ? 1 : 0) : T.flag('petefriend') ? 3 : 4, at = n === 1 ? function (i) { return street(-4 + i * 2.4, 3); } : n === 2 ? function (i) { return sp('bed', -7 + i * 1.3, 9 + i % 2); } : function (i) { return sp('stash', 8 + i * 1.3, 9 + i % 2); };
     K.say(mm, 'wave' + n); for (var i = 0; i < many; i++) { var a = at(i); K.rouse(K.guard(mm, 'w' + n + i, { x: a.x + (i % 2) * 0.9, y: a.y, z: a.z + (i >> 1) * 0.9, yaw: a.yaw }, { type: n > 1 && i === 1 ? 'enforcer' : 'sentry' })); }
-    if (n === 2 && d.window && T.flag('bearhome')) K.bark('beargot');
+    if (n === 2 && d.window && T.flag('bearhome')) K.bark('beargot'); if (n === 3 && T.flag('petefriend')) K.say(mm, 'petesent');
   }
   function pages(mm, dt) { mm.read += dt; var p = Math.min(4, 1 + Math.floor(mm.read / (READ / 4))); if (mm.read < READ) K.meter(RP.t('Page {n} of 4', { n: p }), (mm.read % (READ / 4)) / (READ / 4), p === 4); else K.meter(null); if (p > mm.page && !T.busy(2)) { mm.page = p; K.say(mm, 'page' + p); } }
   function first(mm, pre) { for (var k in mm.men) if (k[0] === pre && mm.men[k].alive && !mm.men[k].ko) return mm.men[k]; return null; }
