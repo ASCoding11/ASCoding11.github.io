@@ -59,3 +59,13 @@ What is ours: colours (the photographs have none), the plants, beds, benches, wi
 Looked at to see what stands there (material, colour, floors, windows, what the ground floor is): 27 street photographs of 6 June 2015 by the contributor `cquest` on Panoramax (panoramax.xyz), licence CC BY-SA 4.0. No photograph is in the game, none was traced and no texture was made from one; every wall is drawn again in our own shapes, on the City's outlines.
 
 What is ours: all shop names (the photographs' shops and brands are not in the game), the shops' goods, the pattern of the pierced tile and the shield on the bridge's piers, the exact number of window columns where a tree or a scaffold hid them, the ground floor of the white house at 54th (behind a scaffold in 2015), the whole ground floor of the grey house at 55th (boarded up in 2015), and the north side of the market hall, drawn like the south side. The road over First Avenue is lower in our map than the real one, so the great arch is flatter.
+
+## Lexington Avenue, five more (`mideast-lex2.js`)
+
+Outlines and heights: the City's 3D model; years and floors: PLUTO. Looks, from published descriptions only (no free photograph could be had):
+
+- **450 Lexington:** the post office of 1909 by the terminal's architects under a tower of 1992; "Sardinian gray granite" with "a repeating diamond motif" at the setbacks and the crown ([Wikipedia](https://en.wikipedia.org/wiki/450_Lexington_Avenue)); [Superstructures](https://www.superstructures.com/projects/450-lexington-avenue/). Ours: the number of bays, the tall windows' bars, the portal.
+- **501 Lexington:** brick, pairs of bronze figures at the door ([Wikipedia](https://en.wikipedia.org/wiki/Roger_Smith_Hotel)); the figures are a living artist's, so plain bronze posts stand there. The lantern on the roof is from memory, not from a source.
+- **560 Lexington:** 22 floors of red brick (1981), the foot in limestone and white granite since 2015 ([SOM](https://www.som.com/projects/560-lexington-avenue-public-spaces-renovation/)). The curved glass over the subway stairs is missing.
+- **750 Lexington:** granite base with blue-green glass and metal, bowed shop windows two floors high on the avenue ([Newyorkitecture](https://www.newyorkitecture.com/international-plaza/)); the round tower is the City's outline. The top's details are ours.
+- **541 Lexington:** only outline, year and floors are known; brick over stone is a guess from its neighbours of the same years.

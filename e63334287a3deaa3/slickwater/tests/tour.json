@@ -375,5 +375,11 @@
 {"area": "chelsea", "name": "The seminary's West Building", "at": [-705, 1.7, 1995, 330, 12]},
 {"area": "chelsea", "name": "The professors' houses on 20th Street", "at": [-668, 1.7, 1995, 40, 12]},
 {"area": "chelsea", "name": "The brick block on Sixth at 22nd", "at": [268, 1.7, 1775, 125, 14]},
+{"area": "midtown east", "name": "450 Lexington, the old post office from 45th", "at": [1056, 1.8, -20, 235, 18]},
+{"area": "midtown east", "name": "501 Lexington, the brick hotel at 47th", "at": [1048, 1.8, -160, 30, 24]},
+{"area": "midtown east", "name": "541 Lexington at 49th", "at": [1042, 1.8, -330, 30, 18]},
+{"area": "midtown east", "name": "560 Lexington at 50th", "at": [1056, 1.8, -395, 315, 14]},
+{"area": "midtown east", "name": "750 Lexington at 59th", "at": [1040, 1.8, -1135, 340, 10]},
+{"area": "midtown east", "name": "Lexington's round tower from the south", "at": [1052, 45, -1040, 340, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
