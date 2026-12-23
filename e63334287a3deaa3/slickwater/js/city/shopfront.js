@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 9;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 10;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -52,8 +52,8 @@
     'gourmet mlj 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
     'bank Gk 9-18,9-17 bbag 0 29 0',
-    'nails no 10-20,10-19.5 aaxa 15 - 5',
-    'hair no 10-20,9-19 apax 15 2 5',
+    'nails nt 10-20,10-19.5 aaxa 15 - 5',
+    'hair nt 10-20,9-19 apax 15 2 5',
     'barber dn 9-20,9-19 papa 15 2 5',
     'spa tD 10-22,10-21 apx 0 - 4',
     'laundry mk 7-22,6-23,0-24 axa 16 - 4',
@@ -64,17 +64,17 @@
     'liquor mk 10-23,11-24,9-22 axpa 21 8 6',
     'phone k 10-20,10-21 aaxx 22 - 7',
     'clothes nj 10-20,10-21,11-19 aaxi 23 31 6',
-    'boutique no 11-19,10-19,11-20 igmg 24 - 2',
+    'boutique nF 11-19,10-19,11-20 igmg 24 - 2',
     'shoes nk 10-20,11-19 aipa 25 4 5',
     'jewelry k 10-18,9.5-17.5,10-19 axsa 26 19 8',
     'optician k 10-19,10-20 apma 27 6 4',
-    'gym ot 6-23,5.5-22,0-24 agma 28 - 1',
+    'gym t 6-23,5.5-22,0-24 agma 28 - 1',
     'books jl 10-21,11-20,10-19 ppip 29 14 4',
     'toys jn 10-20,11-19 apx 30 - 4',
     'souvenir j 9-24,9-23,8-25 xoxa 31 30 5',
     'electronics k 10-20,9-21 aaxx 22 - 7',
     'furniture lvC 10-19,11-19 iaga 32 - 3',
-    'gallery qo 10-18,11-18 ggig 33 - 1',
+    'gallery qF 10-18,11-18 ggig 33 - 1',
     'hotel HIJ 0-24 slsm 0 - 0',
     'office Go 9-18,9-19,8-20 aaga 34 - 3',
     'school oG 8-17,8-18 ahha 34 - 1',
@@ -88,7 +88,7 @@
     'smoke km 10-26,9-24 aax 38 - 5',
     'pets jm 9-20,10-19 apa 30 17 4',
     'theatre IH 12-23.5,18-23 ttm 0 - 0',
-    'cosmetics ko 10-21,10-20 agim 39 - 3',
+    'cosmetics kF 10-21,10-20 agim 39 - 3',
     'leather j 10-19,10-18.5 xoxa 40 - 8',
     'music jd 11-21,12-20 ppxa 41 15 5',
     'antiques lh 11-18,12-18 ppi 42 - 5',
@@ -111,6 +111,7 @@
   for (var fk in FRONTS) { var q = FRONTS[fk].split(' | '); FRONTS[fk] = { p: q[0].split(' ').map(Number), frame: q[1].split(' '), own: q[2].split(' ') }; }
   S.FRONTS = FRONTS;
   var POSH = 'fifth mad soho nolita trib meat gram vil'.split(' '), FINE = { cafe: 'ipm', bakery: 'pip', rest: 'rirm', clothes: 'gigs', boutique: 'gsig', shoes: 'gisg', jewelry: 'ssps', cosmetics: 'gisg', furniture: 'igi', sweets: 'pim', bank: 'bs', optician: 'pim', gourmet: 'pip', bar: 'prpm', books: 'pip', office: 'gab', nails: 'ap', hair: 'pig' };   // (the same looks on dearer streets)
+  var SALON = { boutique: 1, clothes: 1, shoes: 1, jewelry: 1, cosmetics: 1, leather: 1 };   // on the dear streets: white rooms, a chandelier
   var ANY = [['red', 'white'], ['yellow', 'red'], ['blue', 'white'], ['green', 'white'], ['white', 'red'], ['darkgreen', 'yellow'], ['orange', 'white'], ['white', 'blue'], ['maroon', 'cream'], ['navy', 'yellow'], ['black', 'white'], ['teal', 'white']];   // a sign that only says what it is ("PIZZA") comes in all of these
   S.STYLE = { p: 0, b: 1, c: 2, h: 3, n: 4, g: 5, a: 0, v: 7 };
   function rnd(a, b) { var v = Math.imul(a | 0, 0x9E3779B1) ^ Math.imul((b | 0) + 0x7F4A, 0x85EBCA6B); v = Math.imul(v ^ v >>> 15, 0x2C1B3C6D); v = Math.imul(v ^ v >>> 12, 0x297A2D39); return ((v ^ v >>> 15) >>> 0) / 4294967296; }
@@ -132,7 +133,7 @@
   var NEON = { bar: 0.8, diner: 0.7, pizza: 0.6, smoke: 0.6, rest: 0.4, deli: 0.35, fast: 0.4, tattoo: 0.8, liquor: 0.6, theatre: 0.5, souvenir: 0.3, garage: 0.3 }, TUBES = [[255, 46, 60], [255, 70, 150], [60, 200, 255], [255, 170, 40], [90, 255, 140], [255, 240, 215]];   // Eighth Avenue at night
   function dress(f, s, j) {   // what a shop looks like: everything the shader and shops.js need, from its kind, its street and its dice
     var K = S.KINDS[s.k], sd = f.id * 31 + j * 7, r = function (i) { return rnd(sd, i); }, a = f.a.map(function (i) { return i ? head.areas[i - 1] : ''; }), posh = POSH.indexOf(a[0]) >= 0 || POSH.indexOf(a[1]) >= 0, q = posh && r(1) < 0.75 && FINE[K.name] || K.fronts, ch = q[Math.floor(r(2) * q.length)], F = S.FRONTS[ch], p = F.p, sg = s.s >= 0 ? head.signs[s.s] : null, pick = function (l, i) { return l[Math.floor(r(i) * l.length)]; };
-    s.r = r(3); s.K = K; s.ch = ch; s.F = F; s.hours = pick(K.hours, 4); s.posh = posh; s.room = pick(K.rooms, 5); s.gate = r(6) < K.gate * (posh ? 0.35 : 1.15) ? (r(7) < 0.72 && !posh ? 1 : 2) : 0;
+    s.r = r(3); s.K = K; s.ch = ch; s.F = F; s.hours = pick(K.hours, 4); s.posh = posh; s.room = posh && SALON[K.name] ? pick([35, 31, 34, 35, 34], 5) : pick(K.rooms, 5); s.gate = r(6) < K.gate * (posh ? 0.35 : 1.15) ? (r(7) < 0.72 && !posh ? 1 : 2) : 0;
     var own = pick(F.own, 8); s.front = own === '-' ? null : hex(own); var fr = pick(F.frame, 9); s.frame = hex(fr === 'own' ? (own === '-' ? 'dark' : own) : fr); s.style = 0; s.ground = s.front || [120, 116, 108]; s.ink = hex('black'); s.second = s.ink; s.small = 0; s.mode = p[5];
     if (sg) {
       var c = sg[2], cv = null; s.style = S.STYLE[sg[1]]; s.small = sg[4]; s.wide = sg[3];
@@ -212,7 +213,7 @@
       I[a] = Math.round((h.b[0] - ox) * 64); I[a + 1] = Math.round((h.b[1] - oz) * 64); I[a + 2] = Math.round((h.a[0] - ox) * 64); I[a + 3] = Math.round((h.a[1] - oz) * 64); U[a + 5] = U[a + 6] = U[a + 7] = g; U[a + 13] = Math.round(L * 64);
       B[e + 17] = BRICK[h.r[5]] || 0; B[e + 18] = sd; B[e + 19] = 128; B[e + 20] = 60; B[e + 21] = Math.round(V.G * 10); B[e + 22] = 1; B[e + 23] = 1 | 128; B[e + 29] = 3; B[e + 31] = sd ^ 85;   // (128 in 19: no scaffold)
       A[w * 2] = f.base; A[w * 2 + 1] = f.nc; W[w] = t.fronts.length;
-      t.fronts.push({ x: h.a[0] - ox, z: h.a[1] - oz, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: V.G, H: h.r[4], b: 0, si: 0, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: f.ups, id: f.id, wall: w, n: 1, house: true }); w++;
+      t.fronts.push({ x: h.a[0] - ox, z: h.a[1] - oz, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: V.G, H: h.r[4], b: 0, si: 0, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: f.ups, id: f.id, wall: w, n: 1, house: true, cellar: L >= 5 && h.r[11] & 1 && h.r[1] * 10 % 3 < 1.6 && h.front }); w++;
     });
   }
 
@@ -292,7 +293,7 @@
     '        float px = hS * ks / 64.0, d = in1 ? letter(sid, p, dA * k2, dB * k2) * px : -1.0, far1 = smoothstep(0.035, 0.10, w.y), ink = mix(clamp(d / max(w.y, w.x) + 0.5, 0.0, 1.0), in1 ? 0.30 * step(abs(p.x - 0.5), 0.36) * step(abs(p.y - 0.55), 0.32) : 0.0, far1), low2 = small ? step(p.y, 0.29) : 0.0; vec3 ci = mix(cI, c2, low2);',
     '        float board = mode == 0.0 || mode == 3.0 ? inB : mode == 1.0 ? inB * cov(abs(sx - mx), -1.0, min(inW * 0.5, hS * ks * 4.0), w.x) : mode == 4.0 ? cov(abs(sx - mx), -1.0, hS * ks * 3.4, w.x) * cov(abs(y - my), -1.0, hS * ks * 0.72, w.y) : 0.0; bw = max(board, mode == 2.0 ? inB : 0.0); vec3 gr = mode == 2.0 ? cS : cG; float wear = 0.80 + 0.26 * big * (sty == 0.0 ? 1.0 : 0.5);',
     '        if (sty == 1.0) { float rim = max(cov(abs(y - my), signH * 0.5 - 0.045, 9.0, w.y), 0.0) * step(0.5, board); sg = mix(gr, ci, ink); em = sg * (0.10 + 1.25 * lampK); sg = mix(sg, vec3(0.42), rim * 0.8); em *= 1.0 - rim; roughF = mix(roughF, 0.25, board); }',
-    '        else if (sty == 2.0) { vec2 po = v.xy / v.z * 0.075; float d2 = in1 ? letter(sid, p + po * k2, dA * k2, dB * k2) * px : -1.0, ret = clamp(d2 / max(w.y, w.x) + 0.5, 0.0, 1.0) * (1.0 - far1), sh = in1 ? smoothstep(-0.07, 0.01, letter(sid, p + vec2(0.0, 0.05) * k2, dA * k2, dB * k2) * px) : 0.0; sg = mix(gr * wear * (1.0 - 0.45 * sh * (1.0 - far1)), ci * 0.35, ret); sg = mix(sg, ci, ink); em = ci * ink * (0.06 + 1.9 * lampK) + ci * exp(min(d, 0.0) / 0.10) * 0.22 * lampK * float(in1); }',
+    '        else if (sty == 2.0) { vec2 po = v.xy / v.z * 0.075; po *= min(1.0, 0.028 / max(length(po), 1e-4)); float d2 = in1 ? letter(sid, p + po * k2, dA * k2, dB * k2) * px : -1.0, ret = clamp(d2 / max(w.y, w.x) + 0.5, 0.0, 1.0) * (1.0 - far1), sh = in1 ? smoothstep(-0.07, 0.01, letter(sid, p + vec2(0.0, 0.05) * k2, dA * k2, dB * k2) * px) : 0.0; sg = mix(gr * wear * (1.0 - 0.45 * sh * (1.0 - far1)), ci * 0.35, ret); sg = mix(sg, ci, ink); em = ci * ink * (0.06 + 1.9 * lampK) + ci * exp(min(d, 0.0) / 0.10) * 0.22 * lampK * float(in1); }',
     '        else if (sty == 3.0) { float ha = in1 ? exp(min(d, 0.0) / 0.055) : 0.0; sg = mix(gr * wear, ci, ink); em = mix(vec3(1.0, 0.86, 0.62), vec3(0.95, 0.97, 1.0), step(0.6, r2)) * ha * (1.0 - ink) * 0.85 * lampK; float m = max(ci.r, max(ci.g, ci.b)); if (m > 0.25) metalF = ink * 0.5; }',
     '        else if (sty == 4.0) { float tb = exp(-pow((d - 0.011) / max(0.0085, w.y * 0.5), 2.0)), gl = in1 ? exp(min(d, 0.0) / 0.07) : 0.0, on = mix(0.25, 1.0, open) * (0.30 + 0.70 * uHr.y); sg = mix(cG * 0.5, ci * 0.5, ink * 0.6); em = (ci * 2.6 + 0.25) * mix(tb, ink * 1.6, far1) * on + ci * gl * 0.30 * on; roughF = mix(roughF, 0.3, board); }',
     '        else if (sty == 5.0) { float ol = clamp((d + 0.012) / w.y + 0.5, 0.0, 1.0) * (1.0 - far1); sg = mix(cG * 0.8, vec3(0.02), ol); sg = mix(sg, vec3(0.80, 0.56, 0.20) * (0.72 + 0.4 * smoothstep(0.2, 0.9, p.y)), ink); metalF = ink * 0.85 * (1.0 - far1); roughF = mix(roughF, 0.22, board); em = sg * 0.16 * lampK; }',
