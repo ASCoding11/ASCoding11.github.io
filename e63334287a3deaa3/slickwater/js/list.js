@@ -261,6 +261,7 @@
       sets/landings
       sets/westpads
       sets/sights
+      sets/terminal
       sets/under
       sets/wedding
       city/yards
