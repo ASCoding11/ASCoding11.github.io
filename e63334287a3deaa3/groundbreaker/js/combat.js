@@ -1,104 +1,78 @@
 /*
- * Who hits what (GB.Combat): the aim, soft lock, every shot in the air, blasts, and the damage they do.
+ * Who hits what (GB.Combat): what the player is looking at, bodies going through the world at speed, blows and blasts, and what is thrown.
  *
- * Anything that can be hit is in GB.G.foes (or the player): { c: middle (Vector3, kept up to date), r: radius, alive, hurt(dmg, hit) }
- * and, for machines made of parts, trace(o, d, maxT) -> { t, part } or null. hit = { kind, from, dir (unit), at, force, part, foe }.
- * Kinds: bolt heavy sprat beam punch slam dive arc rivet ram boil hook · bullet flame blow blast (theirs).
+ * Anything that can be hit is in GB.G.foes (or the player): { c: middle (Vector3, kept up to date), r: radius, half: half its height, alive, vel,
+ * hurt(dmg, hit) }. hit = { kind, from, dir (unit), at, force (m/s it is sent off at), foe }.
+ * Kinds: jab end hay ram chase clap slam car debris rise · theirs: palm reckon levy mark
  */
 (function () {
   'use strict';
-  var T = THREE, M = GB.M, W = GB.W, F = GB.FX, G = GB.G, V3 = T.Vector3, C = GB.Combat = { shots: [], missiles: [], hits: 0 };
-  var NW = { noWater: true }, _d = new V3(), _v = new V3(), _w = new V3(), _o = new V3(), _r = { t: 0, foe: null, part: null, n: new V3() };
+  var T = THREE, M = GB.M, W = GB.W, F = GB.FX, G = GB.G, V3 = T.Vector3, C = GB.Combat = { shots: [], hits: 0 };
+  var NW = { noWater: true }, _d = new V3(), _v = new V3(), _w = new V3(), _o = new V3(), _r = { t: 0, foe: null };
 
   // the first of G.foes a ray meets before maxT (r: extra thickness)
   function rayFoes(o, d, maxT, extra, skip) {
     var best = maxT, out = null; for (var i = 0; i < G.foes.length; i++) {
-      var f = G.foes[i]; if (!f.alive || f === skip || f.ghost) continue; _v.subVectors(f.c, o); var R0 = (f.bound || f.r) + (extra || 0), b = _v.dot(d), q = _v.lengthSq() - b * b; if (b < -R0 || q > R0 * R0 || b - R0 > best) continue;
-      if (f.trace) { var h = f.trace(o, d, best, extra || 0); if (h && h.t < best) { best = h.t; out = f; _r.part = h.part; } }
-      else { // a person: an upright capsule round the middle
-        var hh = f.half || 0, cy = M.clamp(o.y + d.y * Math.max(0, b), f.c.y - hh, f.c.y + hh); _w.set(f.c.x - o.x, cy - o.y, f.c.z - o.z); b = _w.dot(d); q = _w.lengthSq() - b * b; if (q > R0 * R0) continue; var t = b - Math.sqrt(R0 * R0 - q); if (t < 0) t = Math.max(0, b) < R0 ? 0 : -1; if (t >= 0 && t < best) { best = t; out = f; _r.part = null; }
-      }
+      var f = G.foes[i]; if (!f.alive || f === skip || f.ghost) continue; _v.subVectors(f.c, o); var R0 = f.r + (extra || 0), hh = f.half || 0, b = _v.dot(d), q; if (b < -R0 || b - R0 > best) continue;
+      var cy = M.clamp(o.y + d.y * Math.max(0, b), f.c.y - hh, f.c.y + hh); _w.set(f.c.x - o.x, cy - o.y, f.c.z - o.z); b = _w.dot(d); q = _w.lengthSq() - b * b; if (q > R0 * R0) continue; var t = b - Math.sqrt(R0 * R0 - q); if (t < 0) t = Math.max(0, b) < R0 ? 0 : -1; if (t >= 0 && t < best) { best = t; out = f; }
     }
     if (!out) return null; _r.t = best; _r.foe = out; return _r;
   }
   C.rayFoes = rayFoes;
   // where the view's middle points: the first solid thing or foe. Starts past the player so nothing behind their back counts
-  C.aim = { p: new V3(), dir: new V3(0, 0, 1), foe: null, t: 0 };
+  C.aim = { p: new V3(), dir: new V3(0, 0, 1), foe: null, lock: null, t: 0 };
   C.sight = function (P, maxT) {
-    var Cm = GB.Cam, o = _o.copy(Cm.pos), d = Cm.fwd, st = Math.max(.4, _v.subVectors(P.cpos, o).dot(d) + .5), A = C.aim; maxT = maxT || 900; o.addScaledVector(d, st); var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, NW), t = h ? h.t : maxT; if (GB.Water && GB.Water.on && d.y < 0) { var tw = (o.y - GB.Water.level) / -d.y; if (tw > 0 && tw < t) t = tw; }
-    var f = rayFoes(o, d, t, .15); A.foe = f ? f.foe : null; A.part = f ? f.part : null; if (f) t = f.t; A.p.copy(o).addScaledVector(d, t); A.t = t; A.dir.copy(d);
-    // a little help: the nearest foe to the middle of the view within a few degrees takes the shot
-    A.lock = null; if (!A.foe) { var cone = GB.In.dev === 'kbm' ? (GB.In.assist() ? .035 : 0) : .085, bd = cone; if (cone) for (var i = 0; i < G.foes.length; i++) { var e = G.foes[i]; if (!e.alive || e.ghost || e.far === false) continue; _v.subVectors(e.aim || e.c, o); var L = _v.length(); if (L > 420 || L < 1) continue; var a = Math.acos(M.clamp(_v.dot(d) / L, -1, 1)) - (e.r * .6) / L; if (a < bd && !W.los(o.x, o.y, o.z, (e.aim || e.c).x, (e.aim || e.c).y, (e.aim || e.c).z) === false) { bd = a; A.lock = e; } } }
-    return A;
+    var Cm = GB.Cam, o = _o.copy(Cm.pos), d = Cm.fwd, st = Math.max(.4, _v.subVectors(P.cpos, o).dot(d) + .5), A = C.aim; maxT = maxT || 500; o.addScaledVector(d, st); var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, NW), t = h ? h.t : maxT;
+    var f = rayFoes(o, d, t, .4); A.foe = f ? f.foe : null; if (f) t = f.t; A.p.copy(o).addScaledVector(d, t); A.t = t; A.dir.copy(d); return A;
   };
-  // where to send a shot of this speed from a point so it meets the aim (leading a locked foe that moves)
-  C.lead = function (from, speed, out) { var A = C.aim, e = A.foe || A.lock; if (!e) return out.copy(A.p); out.copy(A.foe ? A.p : e.aim || e.c); if (e.vel) { var t = from.distanceTo(out) / speed; out.addScaledVector(e.vel, Math.min(t, 2)); } return out; };
-
-  C.hit = function (foe, dmg, h) { if (!foe.alive) return false; h.dir = h.dir || _d.set(0, 1, 0); foe.hurt(dmg, h); C.hits++; if (h.mine !== false) GB.emit('hit', foe, dmg, h); return true; };
-
-  // ------------------------------------------------------------------ bolts: fast light that crosses the air
-  // o: { p, d, speed, dmg, kind, r (thickness), life, col, w, len, blast, from, mine }
-  C.shoot = function (o) {
-    o.p = o.p.clone(); o.d = o.d.clone(); o.t = 0; o.life = o.life || 2.2; o.r = o.r || .16; o.o = o.p.clone(); C.shots.push(o); if (C.shots.length > 120) C.shots.shift(); return o;
+  // who a blow is meant for: near, and near the middle of the view. far: how far to look (m)
+  C.pick = function (P, far, wide, filter) {
+    var best = null, bs = 1e9; for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost || filter && !filter(f)) continue; _v.subVectors(f.c, P.cpos); var d = _v.length() - f.r; if (d > far) continue; _v.normalize(); var a = Math.acos(M.clamp(_v.dot(GB.Cam.fwd), -1, 1)); if (a > (wide || 1.1) && d > 3) continue; var s = d / far + a * .9; if (s < bs) { bs = s; best = f; } } return best;
   };
-  function stepShots(dt) {
-    for (var i = C.shots.length - 1; i >= 0; i--) {
-      var s = C.shots[i], len = s.speed * dt; s.t += dt; var dead = s.t > s.life;
-      if (s.home && s.home.alive) { _v.subVectors(s.home.aim || s.home.c, s.p); if (_v.dot(s.d) > 0) { _v.normalize(); s.d.lerp(_v, 1 - Math.exp(-(s.homeK || 5) * dt)).normalize(); } }
-      if (s.grav) { s.vy = (s.vy || 0) - s.grav * dt; _v.copy(s.d).multiplyScalar(s.speed); _v.y -= s.grav * dt; s.speed = _v.length(); s.d.copy(_v).divideScalar(s.speed); }
-      var h = W.ray(s.p.x, s.p.y, s.p.z, s.d.x, s.d.y, s.d.z, len, NW), t = h ? h.t : len, wet = false, foe = null, n = null; if (h) n = _w.set(h.nx, h.ny, h.nz).clone(); if (GB.Water && GB.Water.on && s.d.y < 0) { var tw = (s.p.y - GB.Water.height(s.p.x, s.p.z)) / -s.d.y; if (tw >= 0 && tw < t) { t = tw; wet = true; n = new V3(0, 1, 0); } }
-      if (s.mine === false) { var P = G.player; if (P && !P.dead && P.hittable !== false) { _v.subVectors(P.cpos, s.p); var b = _v.dot(s.d), q = _v.lengthSq() - b * b; if (b > 0 && b < t + P.hitR && q < P.hitR * P.hitR) { t = Math.max(0, b - P.hitR * .6); foe = P; } } }
-      else { var f = rayFoes(s.p, s.d, t, s.r); if (f) { t = f.t; foe = f.foe; s.part = f.part; } }
-      s.p.addScaledVector(s.d, t);
-      if (foe) { land(s, foe, null, null, wet); dead = true; } else if (h && !wet || wet) { land(s, null, n, h, wet); dead = true; }
-      else if (dead && s.fuse) land(s, null, null, null, false);   // a fused shell bursts where it was timed to
-      if (dead) C.shots.splice(i, 1);
+  C.hit = function (foe, dmg, h) { if (!foe.alive) return false; h.dir = h.dir || _d.set(0, 1, 0); if (foe.hurt(dmg, h) === false) return false; C.hits++; if (h.mine !== false) GB.emit('hit', foe, dmg, h); return true; };
+
+  // ------------------------------------------------------------------ a body through the world: walls give way to it when it is fast enough
+  // p: its middle (moved), v: its velocity (changed). o: { r, breakV, br: how wide a hole, cost: m/s a cell takes, bounce } -> { n: cells broken, into: how hard it met what did not break, x y z: that way out, box, sea }
+  var tc = { n: 0 }, R0 = { n: 0, into: 0, x: 0, y: 1, z: 0, box: null, sea: false }, _bp = new V3();
+  C.move = function (p, v, dt, o) {
+    var sp = v.length(), L = sp * dt, n = Math.max(1, Math.ceil(L / .45)), h = dt / n, R = R0; R.n = 0; R.into = 0; R.box = null; R.sea = false;
+    for (var i = 0; i < n; i++) {
+      sp = v.length(); if (o.breakV && sp > o.breakV) { _bp.copy(p).addScaledVector(v, h + (o.r * .5 + .3) / sp); var k = GB.City.breach(_bp, o.br || 1.3, v); if (k) { R.n += k; v.multiplyScalar(Math.max(.25, 1 - k * (o.cost || 2.2) / sp)); } }
+      p.addScaledVector(v, h); W.touch(p, o.r, tc); if (tc.n) { var into = -(v.x * tc.x + v.y * tc.y + v.z * tc.z); if (into > 0) { var b = 1 + (o.bounce || 0); v.x += tc.x * into * b; v.y += tc.y * into * b; v.z += tc.z * into * b; if (into > R.into) { R.into = into; R.x = tc.x; R.y = tc.y; R.z = tc.z; R.box = tc.box; } } }
     }
-  }
-  function land(s, foe, n, h, wet) {
-    var at = s.p, nn = n || _w.copy(s.d).negate(), mine = s.mine !== false; if (s.onHit) s.onHit(s, foe, at, n);
-    if (foe) { var hit = { kind: s.kind, from: s.o, dir: s.d.clone(), at: at.clone(), force: s.force || 3, part: s.part, mine: mine }; if (mine) C.hit(foe, s.dmg, hit); else foe.hurt(s.dmg, hit); }
-    if (h && h.box && h.box.hit) h.box.hit(s.dmg, s.kind, at, s.d);
-    if (s.blast) C.blast(at, s.blast, s.dmg, { kind: s.kind, mine: mine, skip: foe, spark: true });
-    if (s.kind === 'flare' || s.kind === 'shell') { F.boom(at, (s.blast || 1.5) * .8, { noMark: !n || wet }); return; }
-    if (wet) { F.splash(at.x, at.y, at.z, s.heavy ? 1.3 : .5); if (GB.Audio) GB.Audio.at('splashS', at, { vol: .5 }); return; }
-    if (s.kind === 'bolt' || s.kind === 'heavy') { var k = s.heavy ? 1.9 : 1; F.arcs(at.x + nn.x * .1, at.y + nn.y * .1, at.z + nn.z * .1, k, s.heavy ? 5 : 2); F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, s.heavy ? 22 : 7, { col: [2.4, 4.6, 9], speed: 8 * k }); F.light(at, 14 * k * k, .16, [.5, .75, 1], 9 * k); if (!foe && n) F.mark(at.x, at.y, at.z, n.x, n.y, n.z, .55 * k, .4, 9); if (GB.Audio) GB.Audio.at(s.heavy ? 'heavyHit' : foe ? 'zapFoe' : 'zapWall', at); if (!foe && n && s.heavy) F.chips(at.x, at.y, at.z, n.x, n.y, n.z, 9, [.2, .18, .16]); }
-    else { F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, 5, { speed: 6 }); if (!foe && n) { F.puff(at.x, at.y, at.z, 1, { s0: .08, s1: .6, a: .4, life: .6 }); } if (GB.Audio && Math.random() < .6) GB.Audio.at(foe ? 'clank' : 'ricochet', at, { vol: .5 }); }
-  }
+    if (GB.Water && GB.Water.on) { var s = GB.Water.height(p.x, p.z) + (o.float == null ? .6 : o.float); if (p.y < s) { var dn = -v.y; if (dn > 0) { v.y = dn > 20 ? dn * .25 : 0; v.x *= .985; v.z *= .985; } if (dn > R.into) { R.into = dn; R.x = 0; R.y = 1; R.z = 0; } R.sea = true; p.y = s; } }
+    return R;
+  };
+  // it meets the ground or a wall hard: the crater, the dust, the noise. k: 0..1
+  C.impact = function (p, nx, ny, nz, k, o) {
+    var y = p.y, B = GB.Bits, i; o = o || {}; if (o.sea) { F.splash(p.x, p.y - .5, p.z, 1.5 + 4 * k); if (GB.Audio) GB.Audio.at('splash', p, { vol: .5 + k, k: 3 }); GB.Cam.quake(p, 4 + 10 * k); return; }
+    if (ny > .6) { y = W.floor(p.x, p.y + .5, p.z).y; B.crater(p.x, y, p.z, 1.4 + 4.6 * k); for (i = 0; i < 5 + 13 * k; i++) { var a = Math.random() * 6.283, s = M.rnd(3, 6 + 12 * k); B.chunk(p.x + Math.cos(a) * (1 + 2 * k), y + .4, p.z + Math.sin(a) * (1 + 2 * k), Math.cos(a) * s, M.rnd(4, 7 + 11 * k), Math.sin(a) * s, i % 3 ? [.33, .32, .4] : GB.City.RAW[i % 3], M.rnd(.25, .5 + .8 * k)); } F.ring(p.x, y + .25, p.z, 1, 6 + 18 * k, .45, [1, .95, .85], { look: 1, a: .7 }); for (i = 0; i < 8 + 8 * k; i++) { a = i / (8 + 8 * k) * 6.283; F.puff(p.x + Math.cos(a) * 1.5, y + .5, p.z + Math.sin(a) * 1.5, 1, { s0: 1, s1: 3 + 6 * k, speed: 1.5, vx: Math.cos(a) * (5 + 14 * k), vy: .6, vz: Math.sin(a) * (5 + 14 * k), col: GB.City.DUST, a: .8, life: 1.1 + k }); } }
+    else { F.puff(p.x, p.y, p.z, 5 + 7 * k, { s0: .8, s1: 4 + 4 * k, speed: 5, col: GB.City.DUST, a: .8 }); F.chips(p.x, p.y, p.z, nx, ny, nz, 10 + 14 * k, [.8, .7, .6], { speed: 9 }); }
+    GB.Cam.quake(p, 5 + 16 * k); if (GB.Audio) GB.Audio.at(k > .5 ? 'crashL' : 'crash', p, { vol: .5 + .5 * k, k: 1 + 3 * k });
+  };
+  // a blow lands: what everyone sees and feels of it. k: 0 a jab .. 1 a haymaker
+  C.smack = function (at, dir, k) {
+    F.ring(at.x, at.y, at.z, .2, 1.8 + 6 * k, .16 + .16 * k, [1.6, 1.5, 1.3], { n: dir, a: .9 }); F.chips(at.x, at.y, at.z, dir.x, dir.y, dir.z, 6 + 14 * k, [1, .95, .8], { speed: 9 + 16 * k, size: .7 + k }); if (k > .5) { F.ring(at.x, at.y, at.z, .3, 13 * k, .34, [.95, .97, 1.05], { n: dir, a: .5, delay: .03 }); F.puff(at.x, at.y, at.z, 5, { s0: .5, s1: 3.5, speed: 6, col: [.95, .92, .88], a: .55, life: .5 }); }
+    GB.hitstop(.035 + .085 * k); GB.Cam.shake(.14 + .5 * k); GB.Cam.punch(-1.5 - 3 * k); GB.haptic(k > .5 ? 'boom' : 'hit', .8 + k * .5); if (GB.Audio) { GB.Audio.at(k > .72 ? 'hitHay' : k > .3 ? 'hitL' : 'hitS', at, { k: 2 + 3 * k, rate: M.rnd(.94, 1.06) }); }
+  };
 
-  // ------------------------------------------------------------------ a blast: everyone in a ball, less with distance
+  // ------------------------------------------------------------------ a blast: everyone in a ball, less with distance. o.cone: only ahead of o.dir (radians)
   C.blast = function (p, r, dmg, o) {
     o = o || {}; var n = 0, i;
-    if (o.mine !== false) for (i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f === o.skip || f.ghost) continue; var d = f.near ? f.near(p) : Math.max(0, _v.subVectors(f.c, p).length() - f.r); if (d > r) continue; if (o.los && !W.los(p.x, p.y + .5, p.z, f.c.x, f.c.y, f.c.z)) continue; _v.subVectors(f.c, p); _v.y += r * .25; _v.normalize(); C.hit(f, dmg * (1 - .6 * d / r), { kind: o.kind || 'blast', from: p.clone(), dir: _v.clone(), at: f.c.clone(), force: (o.force || 9) * (1 - .5 * d / r), blast: true }); n++; }
-    if (o.mine === false && G.player && G.player !== o.skip && !G.player.dead) { var P = G.player, pd = Math.max(0, _v.subVectors(P.cpos, p).length() - P.hitR); if (pd < r && W.los(p.x, p.y + .4, p.z, P.cpos.x, P.cpos.y, P.cpos.z)) { _v.normalize(); P.hurt(dmg * (1 - .7 * pd / r), { kind: 'blast', from: p.clone(), dir: _v.clone(), at: P.cpos.clone(), force: 10 }); } }
+    if (o.mine !== false) for (i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f === o.skip || f.ghost) continue; _v.subVectors(f.c, p); var d = Math.max(0, _v.length() - f.r); if (d > r) continue; if (o.cone && d > 2 && _v.angleTo(o.dir) > o.cone) continue; _v.y += r * .12; _v.normalize(); var k = 1 - .55 * d / r; C.hit(f, dmg * k, { kind: o.kind || 'blast', from: p.clone(), dir: _v.clone(), at: f.c.clone(), force: (o.force || 20) * k }); n++; }
+    if (o.mine === false && G.player && !G.player.dead) { var P = G.player, pd = Math.max(0, _v.subVectors(P.cpos, p).length() - P.hitR); if (pd < r) { _v.y += 1; _v.normalize(); P.hurt(dmg * (1 - .6 * pd / r), { kind: o.kind || 'blast', from: p.clone(), dir: _v.clone(), at: P.cpos.clone(), force: (o.force || 20) * (1 - .4 * pd / r) }); } }
     GB.emit('blast', p, r, dmg, o); return n;
   };
 
-  // ------------------------------------------------------------------ missiles: sprats (ours) and rockets (theirs)
-  // o: { p, v, foe or to, dmg, r, mine, turn, speed, col }
-  C.launch = function (o) {
-    var m = Object.assign({ t: 0, turn: 7, speed: 95, dmg: 34, r: 3.4, life: 6, mine: true, wob: Math.random() * 9, delay: .16 }, o); m.p = o.p.clone(); m.v = o.v.clone(); m.trail = F.trail({ col: m.mine ? [.85, .84, .82] : [.35, .33, .32], w: .17, life: .95, n: 20, look: 2, a: .62, gap: .045 }); m.glow = F.halo({ pos: m.p, s: 1.3, far: .012, col: m.mine ? [5, 2.6, .8] : [5, 1.1, .3], k: 1 }); C.missiles.push(m); return m;
-  };
-  function stepMissiles(dt) {
-    for (var i = C.missiles.length - 1; i >= 0; i--) {
-      var m = C.missiles[i]; m.t += dt; var boom = m.t > m.life, foe = null;
-      if (m.t > m.delay) {
-        var tg = m.foe && m.foe.alive !== false && !m.foe.dead ? m.foe.aim || m.foe.c || m.foe.cpos : m.to; if (m.foe && !m.mine) tg = m.foe.cpos;
-        if (tg) { _v.subVectors(tg, m.p); var L = _v.length(); if (m.foe && m.foe.vel && m.mine) _v.addScaledVector(m.foe.vel, Math.min(1, L / m.speed) * .8); _v.normalize(); if (!m.to2) m.to2 = tg.clone(); else m.to2.copy(tg); _w.copy(m.v).normalize(); var tk = m.turn * (1 + m.t * 1.6); _w.lerp(_v, 1 - Math.exp(-tk * dt)).normalize(); var sp = m.v.length(); sp = M.damp(sp, m.speed, 3.5, dt); m.v.copy(_w).multiplyScalar(sp); if (L < sp * dt + (m.mine ? .8 : 1.1) + (m.foe && m.foe.r ? m.foe.r * .5 : 0)) { boom = true; foe = m.foe; } } else { _w.copy(m.v).normalize(); m.v.copy(_w).multiplyScalar(M.damp(m.v.length(), m.speed, 3.5, dt)); }
-        // they weave like a shoal
-        m.wob += dt * 9; _w.copy(m.v).normalize(); _o.set(-_w.z, 0, _w.x); m.v.addScaledVector(_o, Math.cos(m.wob) * 34 * dt * (m.mine ? 1 : .25)); m.v.y += Math.sin(m.wob * 1.3) * 26 * dt * (m.mine ? 1 : .2);
-      } else m.v.y += (m.mine ? 9 : 2) * dt;
-      var len = m.v.length() * dt; _d.copy(m.v).normalize(); var h = W.ray(m.p.x, m.p.y, m.p.z, _d.x, _d.y, _d.z, len + .2); if (h && m.t > .06) { m.p.addScaledVector(_d, h.t); boom = true; } else { if (m.mine) { var f = rayFoes(m.p, _d, len, .3); if (f) { m.p.addScaledVector(_d, f.t); boom = true; foe = f.foe; } } if (!foe) m.p.addScaledVector(_d, len); } if (GB.Water && GB.Water.on && m.p.y < GB.Water.height(m.p.x, m.p.z)) boom = true;
-      m.trail.add(m.p.x, m.p.y, m.p.z, 1);
-      if (boom) { m.trail.end(); F.drop(m.glow); C.missiles.splice(i, 1); F.boom(m.p, m.r * .95, { noMark: false }); C.blast(m.p, m.r, m.dmg, { kind: m.mine ? 'sprat' : 'rocket', mine: m.mine, force: 8 }); }
+  // ------------------------------------------------------------------ what they send across the air: chalk marks. o: { p, v, dmg, r, life, home, force, col }
+  C.shoot = function (o) { o.t = 0; o.life = o.life || 4; o.r = o.r || .5; o.p = o.p.clone(); o.v = o.v.clone(); o.trail = F.trail({ col: o.col || [1.5, 1.45, 1.35], w: o.r * .8, life: .35, n: 12, look: 0, a: .9, gap: .02 }); C.shots.push(o); return o; };
+  C.step = function (dt) {
+    for (var i = C.shots.length - 1; i >= 0; i--) {
+      var s = C.shots[i], P = G.player, L; s.t += dt; var dead = s.t > s.life; if (s.home && P && s.t < s.home) { L = s.v.length(); _v.subVectors(P.cpos, s.p).normalize(); _w.copy(s.v).divideScalar(L).lerp(_v, 1 - Math.exp(-(s.homeK || 2.2) * dt)).normalize(); s.v.copy(_w).multiplyScalar(L); }
+      L = s.v.length(); _d.copy(s.v).divideScalar(L); var h = W.ray(s.p.x, s.p.y, s.p.z, _d.x, _d.y, _d.z, L * dt); if (h) { s.p.addScaledVector(_d, h.t); dead = true; F.puff(s.p.x, s.p.y, s.p.z, 3, { s0: .4, s1: 2.2, speed: 2, col: [.95, .93, .88], a: .8 }); if (h.box && h.box.bld && s.breaks) GB.City.hit(s.p, s.breaks, _d.clone(), { speed: 12 }); } else s.p.addScaledVector(s.v, dt);
+      if (P && !P.dead && s.p.distanceTo(P.cpos) < s.r + P.hitR + .2) { P.hurt(s.dmg, { kind: 'mark', from: s.p.clone(), dir: _d.clone(), at: s.p.clone(), force: s.force || 6 }); F.puff(s.p.x, s.p.y, s.p.z, 4, { s0: .4, s1: 2, speed: 3, col: [.95, .93, .88], a: .9 }); dead = true; }
+      s.trail.add(s.p.x, s.p.y, s.p.z, 1); if (dead) { s.trail.end(); C.shots.splice(i, 1); }
     }
-  }
-  // the Big Light and anything like it: what a thick ray meets, all of it (it goes through people, not through stone)
-  C.pierce = function (o, d, len, r, cb) { var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, len, NW), t = h ? h.t : len, wet = false; if (GB.Water && GB.Water.on && d.y < 0) { var tw = (o.y - GB.Water.level) / -d.y; if (tw > 0 && tw < t) { t = tw; wet = true; h = null; } } for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost) continue; var ft = -1, part = null; if (f.trace) { var q = f.trace(o, d, t, r); if (q) { ft = q.t; part = q.part; if (f.stops) t = q.t; } } else { _v.subVectors(f.c, o); var b = _v.dot(d); if (b > 0 && b < t + f.r && _v.lengthSq() - b * b < (f.r + r) * (f.r + r)) ft = b; } if (ft >= 0) cb(f, ft, part); } return { t: t, wall: h, wet: wet }; };
-
-  C.step = function (dt) { stepShots(dt); stepMissiles(dt); };
-  // drawn every frame: a bolt is a hot dart with a glow riding it
-  var tail = new V3(), DARTS = { bolt: { w: .16, len: 5, col: [1.5, 3.1, 8] }, heavy: { w: .42, len: 8, col: [1.8, 3.6, 9] }, rivet: { w: .035, len: 2.4, col: [8, 3.4, .9] }, bullet: { w: .03, len: 4.5, col: [7, 4.2, 1.5] }, shell: { w: .10, len: 7, col: [9, 3.6, 1] }, flare: { w: .17, len: 2.4, col: [9, 2.4, .7] }, spit: { w: .15, len: 2.6, col: [8, 3.4, .7] } };
-  GB.on('ribbons', function () { for (var i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.bullet, L = Math.min(k.len, s.o.distanceTo(s.p)); if (L < .2) continue; tail.copy(s.p).addScaledVector(s.d, -L); F.line(tail, s.p, k.w, k.col, 1, s.kind === 'bolt' || s.kind === 'heavy' ? 3 : 0); } });
-  C.clear = function () { C.shots.length = 0; C.missiles.forEach(function (m) { m.trail.end(); F.drop(m.glow); }); C.missiles.length = 0; C.aim.foe = C.aim.lock = null; };
+  };
+  C.clear = function () { C.shots.forEach(function (s) { s.trail.end(); }); C.shots.length = 0; C.aim.foe = C.aim.lock = null; };
 })();

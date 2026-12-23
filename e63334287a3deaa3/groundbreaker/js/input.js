@@ -6,23 +6,21 @@
  *   GB.In.down(a) held now · pressed(a) / released(a) since the last simulation step · take(a) once per press, for menus
  *   GB.In.held(a) seconds an action has been down
  *
- * Keyboard and mouse: W A S D move · Shift run, charge, cruise (with A, D or S in the air: dash) · Space jump, take off, rise
- *   C crouch, come down · left mouse fire (punch in the Kettle, throw on foot) · right mouse charged blast (rivets in the Kettle)
- *   Q sprats (hook in the Kettle) · F Big Light (Boil Over) · V punch, dive strike (slam) · R storm catch · E use · Tab objective
- *   Esc or P pause. (Ctrl is never used: Ctrl+W closes the tab.)
- * Gamepad: left stick, click to run or cruise · right stick look · RT fire · LT charged blast · A up · B down · X punch
- *   Y use, storm catch · LB sprats · RB Big Light · d-pad down objective · Start pause
- * Touch: a stick on the left (pushed past its ring: run, cruise), drag on the right to look, and buttons (#touch in index.html;
- *   data-act names the action, data-latch keeps it on until tapped again).
+ * Keyboard and mouse: W A S D move · Space jump (held and let go: a leap), rise · C come down, slam from height · Shift fly where you look
+ *   (W pushes harder, S brakes) · left mouse punch (held: haymaker; again after it lands: go after them) · right mouse pick up, throw
+ *   Q clap · V dodge · E use · Tab objective · Esc or P pause. (Ctrl is never used: Ctrl+W closes the tab.)
+ * Gamepad: left stick · right stick look · A jump, rise · B down, slam · X punch · RT pick up, throw · LT fly · LB clap · RB dodge · Y use
+ *   d-pad down objective · Start pause
+ * Touch: a stick on the left, drag on the right to look, and buttons (data-act names the action, data-latch keeps it on until tapped again).
  */
 (function () {
   'use strict';
   var I = GB.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, mouseDX: 0, mouseDY: 0, locked: false, pad: false, dev: 'kbm' };
   var KEYS = {
     KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
-    ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', KeyC: 'crouch', KeyX: 'crouch', KeyQ: 'sprat', KeyF: 'beam', KeyV: 'melee', KeyR: 'storm', KeyE: 'use', Tab: 'objective', Escape: 'pause', KeyP: 'pause', Enter: 'ok'
+    ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', KeyC: 'crouch', KeyX: 'crouch', KeyQ: 'clap', KeyV: 'dodge', KeyE: 'use', Tab: 'objective', Escape: 'pause', KeyP: 'pause', Enter: 'ok'
   };
-  var PAD = { 0: 'jump', 1: 'crouch', 2: 'melee', 3: 'use', 4: 'sprat', 5: 'beam', 6: 'aim', 7: 'fire', 9: 'pause', 13: 'objective' };
+  var PAD = { 0: 'jump', 1: 'crouch', 2: 'fire', 3: 'use', 4: 'clap', 5: 'dodge', 6: 'sprint', 7: 'aim', 9: 'pause', 13: 'objective' };
   var keys = {}, now = {}, prev = {}, edgeP = {}, edgeR = {}, since = {}, tapped = {}, padRun = false;
 
   I.down = function (a) { return !!now[a]; };
@@ -46,9 +44,9 @@
     window.addEventListener('blur', function () { keys = {}; });
     canvas.addEventListener('mousedown', function (e) {
       if (GB.touch && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return; if (!GB.G.paused && !I.locked) { I.lock(); if (!GB.test) return; }
-      I.dev = 'kbm'; if (e.button === 0) press('fire'); else if (e.button === 2) press('aim'); else if (e.button === 1) { press('beam'); e.preventDefault(); }
+      I.dev = 'kbm'; if (e.button === 0) press('fire'); else if (e.button === 2) press('aim'); else if (e.button === 1) { press('clap'); e.preventDefault(); }
     });
-    window.addEventListener('mouseup', function (e) { if (e.button === 0) keys.fire = false; else if (e.button === 2) keys.aim = false; else if (e.button === 1) keys.beam = false; });
+    window.addEventListener('mouseup', function (e) { if (e.button === 0) keys.fire = false; else if (e.button === 2) keys.aim = false; else if (e.button === 1) keys.clap = false; });
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     // (some mice and browsers now and then report one enormous jump: ignore it rather than spin the player round)
     window.addEventListener('mousemove', function (e) { if (I.locked || (GB.test && !GB.G.paused)) { var x = e.movementX || 0, y = e.movementY || 0; if (Math.abs(x) > 600 || Math.abs(y) > 600) return; I.mouseDX += x; I.mouseDY += y; } });
@@ -67,7 +65,7 @@
       I.dev = 'touch';
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i], b = t.target.closest && t.target.closest('[data-act]'), look = !b;
-        if (b) { var a = b.getAttribute('data-act'); if (b.hasAttribute('data-latch')) { setLatch(b, !touch.latch[a]); if (touch.latch[a]) tapped[a] = true; } else { touch.held[t.identifier] = { act: a, el: b }; tapped[a] = true; b.classList.add('on'); look = a === 'fire' || a === 'aim' || a === 'sprat'; } GB.haptic('tick'); }
+        if (b) { var a = b.getAttribute('data-act'); if (b.hasAttribute('data-latch')) { setLatch(b, !touch.latch[a]); if (touch.latch[a]) tapped[a] = true; } else { touch.held[t.identifier] = { act: a, el: b }; tapped[a] = true; b.classList.add('on'); look = a === 'fire' || a === 'aim' || a === 'jump'; } GB.haptic('tick'); }
         else if (t.clientX < window.innerWidth * 0.42 && !touch.stick) { touch.stick = { id: t.identifier, x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY }; look = false; tEl.stick.style.left = (t.clientX - 60) + 'px'; tEl.stick.style.top = (t.clientY - 60) + 'px'; tEl.stick.classList.add('on'); }
         if (look && !touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY };
       }
@@ -104,13 +102,12 @@
       var gm = dead(gp.axes[0] || 0, gp.axes[1] || 0); if (gm) { mx = _sx; my = -_sy; I.dev = 'pad'; } if (gp.buttons[10] && gp.buttons[10].pressed) padRun = true; else if (gm < 0.2) padRun = false; if (padRun) now.sprint = true;
       var rm = dead(gp.axes[2] || 0, gp.axes[3] || 0); if (rm) { lx += _sx * rm * 3.4 * dt * GB.settings.sens; ly += _sy * rm * 2.5 * dt * GB.settings.sens * inv; I.dev = 'pad'; }
       for (var b in PAD) { var btn = gp.buttons[b]; if (btn && (btn.pressed || btn.value > 0.35)) { now[PAD[b]] = true; I.dev = 'pad'; } }
-      if (now.use && I.dev === 'pad') now.storm = true;
     }
     I.pad = !!gp; I.move.x = mx; I.move.y = my; I.look.x = lx; I.look.y = ly;
     if (I.fake && I.fake.look) { I.look.x += I.fake.look[0]; I.look.y += I.fake.look[1]; } if (I.fake && I.fake.stick) { I.move.x = I.fake.stick[0]; I.move.y = I.fake.stick[1]; }
     for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) edgeP[k] = true; } for (k in prev) if (!now[k]) edgeR[k] = true;
   };
   // what to call a key on screen, for the device in the player's hands
-  var NAMES = { kbm: { use: 'E', jump: 'Space', crouch: 'C', sprint: 'Shift', fire: 'Left mouse', aim: 'Right mouse', sprat: 'Q', beam: 'F', melee: 'V', storm: 'R', objective: 'Tab', move: 'W A S D' }, pad: { use: 'Y', jump: 'A', crouch: 'B', sprint: 'L3', fire: 'RT', aim: 'LT', sprat: 'LB', beam: 'RB', melee: 'X', storm: 'Y', objective: 'D-pad down', move: 'Left stick' } };
+  var NAMES = { kbm: { use: 'E', jump: 'Space', crouch: 'C', sprint: 'Shift', fire: 'Left mouse', aim: 'Right mouse', clap: 'Q', dodge: 'V', objective: 'Tab', move: 'W A S D' }, pad: { use: 'Y', jump: 'A', crouch: 'B', sprint: 'LT', fire: 'X', aim: 'RT', clap: 'LB', dodge: 'RB', objective: 'D-pad down', move: 'Left stick' } };
   I.name = function (a) { return I.dev === 'touch' || (GB.touch && I.dev !== 'pad') ? null : (NAMES[I.dev] || NAMES.kbm)[a] || a; };
 })();

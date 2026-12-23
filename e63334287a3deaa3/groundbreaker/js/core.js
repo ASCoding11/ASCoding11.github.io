@@ -12,37 +12,32 @@
 
   // ------------------------------------------------------------------ tuning: every number that decides how it feels
   GB.TUNING = {
-    gravity: 22, stepUp: 0.45, radius: 0.32, sens: 0.0023,
-    camFov: 62,
-    foot: { sneak: 1.7, walk: 2.6, run: 4.9, accel: 11, decel: 14, turn: 10, jump: 5.4 },
-    // the Kettle: a tonne and a half of boiler. Slow to start, slower to stop, and nothing on two legs stops it
-    kettle: { walk: 2.4, run: 4.4, charge: 11.5, accel: 5.5, decel: 8, turn: 5.2, hp: 300, radius: 0.62, jump: 7.5,
-      punch: 60, slam: 80, slamR: 6.5, rivet: 14, rivetRate: 9, steamRegen: 7, boil: 45, boilR: 8, chargeCost: 14, hookLen: 26 },
-    // Kittiwake: flies
-    fly: { run: 6.6, sprint: 9.5, accel: 26, hover: 15, hoverAim: 9, rise: 11, sink: 13, hoverK: 3.4,
-      cruise: 46, boost: 88, dive: 118, ramp: 1.7,       // m/s, and the seconds from cruise to full boost
-      turn: 2.5, turnFast: 1.65,                         // rad/s the flight path can turn, slow and at full speed
-      strafe: 16, roll: 0.95, brake: 2.6,
-      dash: 34, dashT: 0.42, dashCool: 0.75, radius: 0.5, hp: 240, regenDelay: 4.5, regen: 22,
-      bolt: 13, boltSpeed: 210, boltRate: 6.6, heavy: 46, heavyT: 0.75,
-      sprat: 34, spratMax: 12, spratCool: 5.5, spratRange: 260,
-      beamDps: 190, beamT: 2.6, beamWind: 0.75, beamCost: 1, beamLen: 420,
-      punch: 55, lunge: 17, slam: 90, slamR: 9, charge: 3, chargeRegen: 0.045, stormT: 12 },
-    noise: { sneak: 1.4, walk: 5, run: 12 }
+    gravity: 22, stepUp: 0.45, radius: 0.32, sens: 0.0023, camFov: 62,
+    foot: { walk: 2.4, run: 5.6, sprint: 11, accel: 24, decel: 30 },
+    // Ines. m/s and seconds. Nothing here is instant: speed is built, and spent by turning, stopping and going through things
+    hero: { hp: 200, radius: 0.42, regenDelay: 5, regen: 16,
+      leap0: 13, leap: 58, leapT: 0.95,                     // a tap, a full wind-up, and how long that takes
+      hover: 12, rise: 10, sink: 13, hoverK: 2.4, stop: 1.55,   // stop: how hard she can stop. Not very
+      cruise: 48, boost: 138, brake: 20, push: 24, boom: 112,   // push: m/s gained a second with W held
+      turn: 2.3, turnFast: 0.72, slide: 5.2, slideFast: 2.1, turnCost: 0.42,   // slide: how fast her way follows her nose
+      skimY: 6.5, skimV: 44, breakV: 34, cellCost: 6.5,
+      jab: 15, end: 30, hay: 52, hayT: 0.8, ram: 46, chase: 34, clap: 34, clapR: 24, clapCool: 5, slam: 58, slamR: 12, reach: 9,
+      launch: 46, launchHay: 84, launchChase: 74, dodge: 25, dodgeT: 0.36, dodgeCool: 0.55, rise1: 1.35 },   // rise1: seconds of holding on to get up
+    noise: { walk: 5, run: 12 }
   };
 
   // ------------------------------------------------------------------ settings (this browser only)
   var SKEY = 'groundbreaker:settings', had = null;
-  GB.settings = { quality: null, sens: 1, invertY: false, volume: 0.85, music: 0.6, voice: 1, shake: true, flashes: true, subtitles: true, vibrate: true, difficulty: 'normal', assist: true };
+  GB.settings = { quality: null, sens: 1, invertY: false, volume: 0.85, music: 0.6, voice: 1, shake: true, flashes: true, subtitles: true, vibrate: true, difficulty: 'normal', assist: true, holdUp: true };
   try { had = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (had && typeof had === 'object') for (var k in had) if (k in GB.settings) GB.settings[k] = had[k]; } catch (e) {}
   if (!had && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { GB.settings.shake = false; GB.settings.flashes = false; }
   GB.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(GB.settings)); } catch (e) {} };
   GB.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   GB.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, livery, cpc + cp: the chapter in hand and its last save point }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, saved, lost, rises} }, cpc + cp: the chapter in hand and its last save point }
   var GKEY = 'groundbreaker:save';
-  GB.save = { v: 1, ch: 1, done: {}, best: {}, livery: 0, cpc: 0, cp: 0 };
+  GB.save = { v: 1, ch: 1, done: {}, cpc: 0, cp: 0 };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in GB.save) if (g[k] != null && typeof g[k] === typeof GB.save[k]) GB.save[k] = g[k]; } } catch (e) {}
   GB.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(GB.save)); } catch (e) {} };
 

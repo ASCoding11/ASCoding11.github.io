@@ -205,23 +205,7 @@
     for (i = 0; i < lamps.length; i++) { var l = lamps[i], q = _lc[i]; if (!q) { l.intensity = 0; continue; } l.position.copy(q.pos); l.color.setRGB(q.col[0], q.col[1], q.col[2]); l.intensity = q.now * Math.PI * 0.5; l.distance = q.r; }
   }
 
-  // ================================================================== rain
-  var RNM, rainU;
-  function buildRain() {
-    var n = R.q.rain, g = new T.InstancedBufferGeometry(), sd = new Float32Array(n * 3), rr = M.rng(3), i; for (i = 0; i < n * 3; i++) sd[i] = rr(); g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('sd', new T.InstancedBufferAttribute(sd, 3)); g.instanceCount = n;
-    rainU = { uT: F.time, uCam: { value: V() }, uOff: { value: V() }, uVel: { value: V(0, -20, 0) }, uK: { value: 0 }, uAmb: { value: new T.Color() }, uSkyFog: R.fogU };
-    var m = blend(new T.ShaderMaterial({ side: T.DoubleSide, uniforms: rainU, vertexShader: ['attribute vec3 sd; uniform vec3 uCam; uniform vec3 uOff; uniform vec3 uVel; uniform float uK; varying float vA; varying float vX;', 'void main(){ vec3 box = vec3(46.0, 34.0, 46.0); vec3 p = mod(sd * box + uOff, box) - box * 0.5; float r = length(p); vec3 w = uCam + p; vec3 a = w - uVel * (0.012 + 0.010 * sd.x); vec4 h = viewMatrix * vec4(w, 1.0), t = viewMatrix * vec4(a, 1.0); vec2 d = h.xy / max(0.1, -h.z) - t.xy / max(0.1, -t.z); vec2 q = normalize(vec2(-d.y, d.x) + 1e-6); vec4 mv = mix(t, h, position.y); mv.xy += q * position.x * (0.0035 + 0.00075 * -mv.z); vA = uK * step(sd.y, uK * 1.2) * smoothstep(23.0, 12.0, r) * smoothstep(0.7, 3.0, r) * (position.y * 0.8 + 0.2); vX = position.x; gl_Position = (h.z > -0.3 || t.z > -0.3) ? vec4(2.0) : projectionMatrix * mv; }'].join('\n'),
-      fragmentShader: ['uniform vec3 uAmb; uniform vec3 uSkyFog[5]; varying float vA; varying float vX;', 'void main(){ float a = vA * (1.0 - vX * vX); gl_FragColor = vec4((uAmb * 0.9 + vec3(0.5, 0.56, 0.7) * uSkyFog[4].x) * a * 0.5, a * 0.16);', OUT, '}'].join('\n') }));
-    RNM = new T.Mesh(g, m); RNM.frustumCulled = false; RNM.renderOrder = 22; RNM.visible = false; R.scene.add(RNM);
-  }
-  F.rain = 0; F.roof = 0; F.wind = V(6, 0, 3);     // F.rain 0..1, set by the level; F.roof 1 when the camera is indoors
-  var camV = V(), camP = V(), rainV = V();
-  function driveRain(dt, real) {
-    var c = R.camera.position; if (real > 0) { camV.lerp(_bp.subVectors(c, camP).divideScalar(real).clampLength(0, 130), 1 - Math.exp(-real * 10)); } camP.copy(c); var k = F.rain * (1 - F.roof); rainU.uK.value = M.damp(rainU.uK.value, k, 4, real || 0.016); RNM.visible = rainU.uK.value > 0.01; if (!RNM.visible) return;
-    rainV.set(F.wind.x * 0.8, -24, F.wind.z * 0.8); rainU.uOff.value.addScaledVector(rainV, dt).addScaledVector(camV, -real); rainU.uOff.value.set(rainU.uOff.value.x % 46, rainU.uOff.value.y % 34, rainU.uOff.value.z % 46); rainU.uCam.value.copy(c); rainU.uVel.value.copy(rainV).addScaledVector(camV, -0.75);
-    rainU.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.55);
-  }
-
+  F.wind = new T.Vector3(2.2, 0, 1.1);
   // ================================================================== recipes
   var amt = function (n) { n *= R.q.fx; return Math.floor(n) + (Math.random() < n % 1 ? 1 : 0); }, i;
   F.glow = function (x, y, z, size, col, life, grow) { p({ x: x, y: y, z: z, life: life || 0.12, s0: size, s1: size * (grow || 1.4), r: col[0], g: col[1], b: col[2], tile: GLOW }); };
@@ -263,13 +247,13 @@
     F.sheet = sheet; sheet.minFilter = T.LinearMipmapLinearFilter; sheet.generateMipmaps = true; sheet.needsUpdate = true;
     buildParticles(); buildRibbons(); buildCones(); buildHalos(); buildMarks(); buildBlobs(); buildLights();  pLo = 1e9; pHi = -1; F.on = true;
   };
-  F.clear = function () { for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; F.rain = 0; F.roof = 0; };
+  F.clear = function () { for (var i = 0; i < PN; i++) PD[i * S + 3] = -99; pLo = 0; pHi = (PN - 1) * S; for (i = 0; i < MN; i++) MPb[i * 12 + 7] = -1e4; MG.buf.needsUpdate = true; trails.length = bolts.length = darts.length = cones.length = halos.length = flashes.length = holds.length = 0; };
   F.lists = function () { return { trails: trails.length, bolts: bolts.length, cones: cones.length, halos: halos.length, holds: holds.length }; };
   // dt: the game's own seconds since the last frame (0 when held) · real: the player's
   F.update = function (dt, real) {
     time += dt; F.time.value = time; F.fogD.value = R.fog.density;
     rN = 0; rI = 0; GB.emit('ribbons', dt); drawTrails(); drawBolts(dt); drawDarts(dt); RSM.visible = rI > 0; if (rI) { RG.setDrawRange(0, rI); RB.clearUpdateRanges(); RB.addUpdateRange(0, rN * RS); RB.needsUpdate = true; RG.index.clearUpdateRanges(); RG.index.addUpdateRange(0, rI); RG.index.needsUpdate = true; }
-    drawCones(); drawHalos(); drawBlobs(); driveLights(dt); driveRain(dt, real == null ? dt : real);
+    drawCones(); drawHalos(); drawBlobs(); driveLights(dt);
     if (pHi >= 0) { PB.clearUpdateRanges(); if (!pWrap) PB.addUpdateRange(pLo, pHi - pLo + S); PB.needsUpdate = true; pLo = 1e9; pHi = -1; pWrap = false; }
     var u = PM.material.uniforms, a = R.atmos; if (a) {
       u.uSun.value.copy(R.sun.color).multiplyScalar(a.sunI * 0.42); u.uAmb.value.copy(R.hemi.color).multiplyScalar(R.hemi.intensity * 0.5); u.uAmb.value.r += R.hemi.groundColor.r * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.g += R.hemi.groundColor.g * R.hemi.intensity * 0.12 + 0.01; u.uAmb.value.b += R.hemi.groundColor.b * R.hemi.intensity * 0.12 + 0.01;

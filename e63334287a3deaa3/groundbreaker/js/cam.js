@@ -9,12 +9,10 @@
   var C = GB.Cam = { yaw: 0, pitch: 0, fwd: new V3(0, 0, 1), right: new V3(-1, 0, 0), up: new V3(0, 1, 0), pos: new V3(), piv: new V3(), trauma: 0, cine: null, free: true, dist: 4, look: 1, focus: null };
   // side: over the right shoulder · up · back · fov · lead: how far it looks along the way of travel
   var MODE = C.MODE = {
-    foot:   { side: .52, up: .30, back: 2.7, fov: 58, h: 1.42 }, sneak: { side: .56, up: .22, back: 2.35, fov: 56, h: 1.08 }, throw: { side: .60, up: .25, back: 1.7, fov: 50, h: 1.45 },
-    bench:  { side: .5, up: .35, back: 1.9, fov: 52, h: 1.45 },
-    kettle: { side: .85, up: .55, back: 4.3, fov: 62, h: 1.62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66 }, charge: { side: .25, up: .8, back: 5.2, fov: 76, h: 1.4 },
-    ground: { side: .72, up: .42, back: 4.0, fov: 62, h: 1.5 }, hover: { side: .80, up: .55, back: 4.9, fov: 64, h: 1.35 }, aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },
-    fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.12, back: 4.7, fov: 86, h: .95 },
-    beam:   { side: 1.5, up: 1.35, back: 5.6, fov: 70, h: 1.35 }, storm: { side: -.3, up: -.55, back: 6.4, fov: 72, h: 1.7 }, slam: { side: .2, up: 1.2, back: 6.4, fov: 78, h: .9 }
+    foot:   { side: .50, up: .30, back: 3.1, fov: 60, h: 1.45 }, close: { side: .55, up: .22, back: 2.0, fov: 50, h: 1.45 }, coil: { side: .35, up: .1, back: 3.9, fov: 56, h: 1.0 },
+    hover:  { side: .55, up: .55, back: 5.4, fov: 64, h: 1.25 }, fight: { side: .85, up: .75, back: 6.0, fov: 64, h: 1.25 }, carry: { side: .9, up: 1.5, back: 7.4, fov: 66, h: 1.5 },
+    fly:    { side: 0, up: 1.25, back: 5.6, fov: 70, h: .95 }, boost: { side: 0, up: 1.0, back: 5.0, fov: 92, h: .95 }, chase: { side: .3, up: .9, back: 6.5, fov: 84, h: .95 },
+    slam:   { side: .2, up: 1.4, back: 7.0, fov: 80, h: .9 }, down: { side: .7, up: -.15, back: 2.6, fov: 46, h: .55 }
   };
   C.mode = 'foot'; var cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
   C.kick = function (p, y, z) { var k = GB.settings.shake ? 1 : .35; kp.v += p * k * 14; ky.v += (y || 0) * k * 14; kz.v += (z || 0) * k * 10; };
@@ -30,7 +28,7 @@
   function clear(o, d, t) { for (var i = 0, L = GB.G.foes; i < L.length; i++) { var f = L[i]; if (!f.big) continue; var h = f.trace(o, d, t, .35, f.big); if (h && h.t < t) t = h.t; } return t; }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
-    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'aim' || C.mode === 'throw' ? 9 : 4.6)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; C.dirs();
+    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'chase' || C.mode === 'slam' ? 8 : 4.2)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; C.dirs();
     // the pivot trails the body by what the body's speed asks: ahead when it surges, close when it stops
     tmp.copy(P.v); if (hold) velS.copy(tmp); pv.subVectors(tmp, velS); velS.lerp(tmp, 1 - Math.exp(-dt * 3.2)); var L = P.lagK == null ? .022 : P.lagK;
     if (dt > 0) { M.spring(lag.x, -pv.x * L * 2.2, 9, .9, dt); M.spring(lag.y, -pv.y * L * 1.7, 9, .9, dt); M.spring(lag.z, -pv.z * L * 2.2, 9, .9, dt); M.spring(kp, 0, 15, .55, dt); M.spring(ky, 0, 15, .55, dt); M.spring(kf, 0, 8, .8, dt); M.spring(kz, 0, 11, .5, dt); }
