@@ -195,7 +195,7 @@ def f_outside(f):
 def rgbe(c):
     m = np.maximum(c.max(-1), 1e-6); e = np.ceil(np.log2(m)).clip(-12, 8); return np.concatenate([(c / 2 ** e[..., None] * 255).round().clip(0, 255), (e + 128)[..., None]], -1).astype(np.uint8)
 def pack(B):
-    R = B.R; surf = sorted({f.surf for f in R.F if f.print is None}); arr = {}; head = dict(v=1, id=R.id, name=R.name, at=list(map(float, R.at)), surf=[[n] + SURF[n] for n in surf], solids=R.solids, points=R.points, parts=[], lm=[B.W, B.H], hole=R.hole, info=R.info)
+    R = B.R; surf = sorted({f.surf for f in R.F if f.print is None}); arr = {}; head = dict(v=1, id=R.id, name=R.name, at=list(map(float, R.at)), surf=[[n] + SURF[n] for n in surf], solids=R.solids, points=R.points, parts=[], lm=[B.W, B.H], hole=R.hole, info=R.info, signs=R.signs)
     sheets = []
     for p in R.props:
         for l in np.unique(p['L']):
