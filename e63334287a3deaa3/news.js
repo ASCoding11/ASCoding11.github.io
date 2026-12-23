@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.162', title: 'Pitchside: offside, cards, set pieces and squads', kind: 'feature',
+     cover: 'Offside, cards, penalties', tags: ['Pitchside'], items: [
+      'Offside with a flag and a line on the grass, fouls, advantage, yellow and red cards, and stoppage time.',
+      'Bend free kicks over the wall, take penalties, and dive to save theirs.',
+      'Cup matches go to extra time and a penalty shoot-out.',
+      'Pick from five formations, set your approach, and make five changes from a bench of rated players.',
+      'New moves: curled and chipped shots, driven passes, one-twos, first-time shots, step-overs and jockeying.',
+      'Goal replays, match statistics and controller support. Offside, fouls and replays can be switched off.']},
     {date: '2026-12-22', version: '2.161', title: 'Fastbreak: five on five, with real rules', kind: 'feature',
      cover: 'Five on five is here', tags: ['Fastbreak'], items: [
       'Play five on five with a point guard, wings and big men, or keep it loose in three on three.',
