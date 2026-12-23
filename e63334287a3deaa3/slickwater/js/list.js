@@ -116,13 +116,15 @@
       city/landmarks/villageswest
       city/landmarks/villageseast
       city/landmarks/chelsearows
-      city/landmarks/chelsea-houses
       city/landmarks/chelsealofts
+      city/landmarks/chelsealeft
+      city/landmarks/chelsea-houses
       city/landmarks/villageblocksdata
       city/landmarks/chelsea-lofts
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
+      city/landmarks/chelsea-left
       city/landmarks/villageblocks
       city/landmarks/chelsea-street
       city/landmarks/chelsea-corners

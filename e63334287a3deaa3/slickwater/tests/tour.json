@@ -353,5 +353,9 @@
 {"area": "chelsea", "name": "West 27th Street under the college's bridge", "at": [-6, 1.7, 1436, 270, 4]},
 {"area": "villages", "name": "St Mark's Place, shops above and below", "at": [1350, 1.7, 2928, 20, 10]},
 {"area": "downtown", "name": "The ferry terminal on Pier 11", "at": [1430, 20, 6215, -20, -18]},
+{"area": "chelsea", "name": "The Friends' meeting house, Rutherford Place", "at": [1345, 1.7, 2306, 215, 10]},
+{"area": "chelsea", "name": "The seminary's West Building", "at": [-705, 1.7, 1995, 330, 12]},
+{"area": "chelsea", "name": "The professors' houses on 20th Street", "at": [-668, 1.7, 1995, 40, 12]},
+{"area": "chelsea", "name": "The brick block on Sixth at 22nd", "at": [268, 1.7, 1775, 125, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

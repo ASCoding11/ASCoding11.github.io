@@ -77,6 +77,7 @@
       var door = m > 1 ? (q.h + i) % m : -1; for (a = 0; a < m; a++) {
         var x0 = X(a) + 0.5, x1 = X(a + 1) - 0.5, mid = (x0 + x1) / 2, h = q.h + a * 7 + i * 3;
         if (a === door) { V.slab(k, mid - 1.5, mid - 1.1, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid + 1.1, mid + 1.5, 0.1, 3.5, 0.34, tr + 'P'); V.slab(k, mid - 1.75, mid + 1.75, 3.5, 4.0, 0.5, tr + 'P', { under: true }); k.quad([mid - 1.1, 0.15, 0.06], [mid + 1.1, 0.15, 0.06], [mid + 1.1, 3.5, 0.06], [mid - 1.1, 3.5, 0.06], 'vDoor'); var num = /^\d+/.exec(r[0]); if (num) V.text(k, num[0], mid, 3.6, 0.28, 0.52, 'vBlack', { w: 1 }); if (h % 2) { V.lantern(k, mid - 1.3, 2.5, 0.5, 0.42); V.lantern(k, mid + 1.3, 2.5, 0.5, 0.42); } continue; }
+        if (r[11]) continue;   // (a school or a parish house: windows, no shops)
         if (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) { k.quad([x0, 0.15, 0.05], [x1, 0.15, 0.05], [x1, 3.6, 0.05], [x0, 3.6, 0.05], 'lfGate'); continue; }
         var nm = q.meat ? MEAT : q.west ? ART : NAMES, name = nm[(q.h + no++ * 5) % nm.length]; var pc = q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length]; k.wall(x1, 0.05, x0, 0.05, 0, q.g - 0.45, 's' + pc + 'G', { n: Math.max(2, Math.round((x1 - x0) / 1.75)), fl: 1 }); V.shop(k, x0, x1, q.g - 0.45, { c: pc, name: name, d: h % 2, aw: null }, true); if (!q.west && h % 3 === 0) V.awning(k, x0 + 0.1, x1 - 0.1, q.g - 1.4, 1.15, 'aw' + AW[h % AW.length], { h: 0.6 });
       }
