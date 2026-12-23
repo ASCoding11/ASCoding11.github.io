@@ -90,7 +90,7 @@
   // room for one more? The least important, soonest over gives way
   function room(prio, until) {
     var t = ctx.currentTime, n = 0, w = null, i, v; for (i = 0; i < live.length; i++) { v = live[i]; if (v.end > t) { live[n++] = v; if (!w || v.prio < w.prio || (v.prio === w.prio && v.end < w.end)) w = v; } } live.length = n;
-    if (n >= MAX) { if (w.prio > prio) { A.dropped++; return null; } w.g.gain.cancelScheduledValues(t); w.g.gain.setTargetAtTime(0, t, 0.012); w.end = t; w.src && w.src.stop(t + 0.08); }
+    if (n >= MAX) { if (w.prio > prio) { A.dropped++; return null; } if (w.g) { w.g.gain.cancelScheduledValues(t); w.g.gain.setTargetAtTime(0, t, 0.012); } w.end = t; w.src && w.src.stop(t + 0.08); live.splice(live.indexOf(w), 1); }
     v = { prio: prio, end: until, g: null, src: null }; live.push(v); return v;
   }
   function place3(p, pos) { if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y; p.positionZ.value = pos.z; } else p.setPosition(pos.x, pos.y, pos.z); }
@@ -108,7 +108,7 @@
   }
   A.play = function (name, o) {
     if (!A.ok) return null; o = o || {}; var c = choose(name); if (!c) return null;
-    var pos = o.pos, d = pos ? dist(pos) : 0; if (pos && d > (o.far || 130)) return null;
+    var pos = o.pos, d = pos ? dist(pos) : 0; if (pos && !(d <= (o.far || 130))) return null;   // (also a place that is no number)
     var r = (o.rate || 1) * rnd(1 - (o.vary == null ? 0.03 : o.vary), 1 + (o.vary == null ? 0.03 : o.vary)), t = (o.when || ctx.currentTime) + (o.delay || 0) + (d > 12 ? d / 343 : 0), len = Math.min(o.len || 99, c.d / r), v = room(o.prio == null ? 1 : o.prio, t + len); if (!v) return null;
     var g = out(pos, (o.gain == null ? 1 : o.gain) * rnd(0.92, 1.06) * c.v, o.rev, o), s = ctx.createBufferSource(); s.buffer = c.b; s.playbackRate.value = r; s.connect(g); s.start(t, c.t, c.d); if (o.len) { g.gain.setValueAtTime(g.gain.value, t + len * 0.7); g.gain.linearRampToValueAtTime(0, t + len); s.stop(t + len + 0.02); }
     v.g = g; v.src = s; return v;

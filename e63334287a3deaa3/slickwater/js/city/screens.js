@@ -8,7 +8,7 @@
  *   o.kind    'ad'      adverts, one after another: o.ads: ids of tools/screens/ads.json (['fizz', 'kerb' ...]) or a list's name
  *                       below (LISTS), o.t: seconds for each
  *             'news' 'stocks'  a line of words that runs along (one row of lamps for each 1/20 of its height)
- *             'sign'    a printed sign lit from behind: o.s: 'SHUBERT', 't:SHUBERT' (upright), 'w:kerb' (words of an advert),
+ *             'sign'    a printed sign lit from behind: o.s: 'HUBBARD', 't:HUBBARD' (upright), 'w:kerb' (words of an advert),
  *                       'x:time', 'x:date' (the game's own clock) · o.cut: only the letters stand there, not their ground
  *             'bulbs'   o.c: the ground's colour, o.b: metres from bulb to bulb; they chase each other
  *             'glow'    a plain lit colour o.c (o.wave: it wanders to o.c2 and back)
@@ -219,12 +219,12 @@
     state = 1; SIZE = R.qname === 'high' ? 2048 : R.qname === 'low' ? 1024 : 1536; tex = new T.DataArrayTexture(null, SIZE, SIZE, TICK + 1); tex.format = T.RGBAFormat; tex.type = T.UnsignedByteType; tex.wrapS = tex.wrapT = T.ClampToEdgeWrapping; tex.minFilter = T.LinearMipmapLinearFilter; tex.magFilter = T.LinearFilter; tex.generateMipmaps = true; tex.anisotropy = R.aniso || 4; tex.encoding = T.sRGBEncoding; tex.source.dataReady = false; tex.needsUpdate = true; R.renderer.initTexture(tex);
     var mine = tex, B = 8, h = SIZE / B, opt = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, left = TICK + (M.more ? 1 : 0), base = 'assets/screens/', done = function () { if (--left) return; arrived(); queue.push(function () { if (tex !== mine) return; words(true); withTex(function (gl) { gl.generateMipmap(gl.TEXTURE_2D_ARRAY); }); Un.tSc.value = tex; Un.uHas.value = 1; state = 2; }); }, lost = function (e) { console.warn('screens', e); if (tex === mine) drop(); state = -1; arrived(); };
     for (var l = 0; l < TICK; l++) (function (l) {
-      fetch(base + l + '.webp?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
+      fetch(base + l + '.webp?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE, resizeQuality: 'high' }, opt)); }).then(function (im) {
         for (var i = 0; i < B; i++) (function (i) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); band(gl, im, l, i * h, h); }); if (i === B - 1) done(); }); })(i);
       }).catch(lost);
     })(l);
     // (more signs, in the foot of the words' layer)
-    if (M.more) fetch(base + 'more.webp?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }, opt)); }).then(function (im) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, SIZE * 1664 / 2048, TICK, SIZE, SIZE * 384 / 2048, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); }); done(); }); }).catch(lost);
+    if (M.more) fetch(base + 'more.webp?v=3').then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, Object.assign({ resizeWidth: SIZE, resizeHeight: SIZE * 384 / 2048, resizeQuality: 'high' }, opt)); }).then(function (im) { queue.push(function () { if (tex === mine) withTex(function (gl) { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, SIZE * 1664 / 2048, TICK, SIZE, SIZE * 384 / 2048, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); }); done(); }); }).catch(lost);
   }
   function band(gl, im, l, y, h) { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, y, l, SIZE, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); }
   function drop() { arrived(); queue.length = 0; if (tex) tex.dispose(); tex = null; Un.tSc.value = blank; Un.uHas.value = 0; state = 0; }

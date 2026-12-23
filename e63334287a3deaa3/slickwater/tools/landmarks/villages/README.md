@@ -17,3 +17,7 @@ Solid: a building that is left out of the tiles takes its walls with it. `V.hard
 the last file does it for every prism and big box of a landmark with a cut. `node tests/play.js tests/villages-solid.js` tries all of them from inside, in 16 directions.
 
 The Bowery from Houston to Grand Street isn't in the commission's data: `rows.py` takes our own outlines there (addresses `Bowery kitchens <z>` and `Bowery lamps <z>`), and `villagehouse.js` gives them lamp shops and kitchen suppliers. Shop rows of single corners: `V.CORNERS`; signs painted on party walls: `V.GHOSTS`. Ordinary fronts put right without a model: `tools/city/fixes/villages.json`.
+
+Everything of the City's register that is no row house (flats, apartment houses, stables, garages, shops, stores and lofts): `Q=low OUT=<file> node tests/play.js tools/landmarks/villages/missing.js`
+lists what nobody makes, `python3 -B blocks.py <file>` writes `js/city/landmarks/villageblocksdata.js`. `V.BLOCKS` is drawn by `villageblocks.js`; `V.BLOFTS` joins the lofts of `chelsea-lofts.js`, so it must load
+between `chelsealofts` and `chelsea-lofts`. `byhand.json`: the points it leaves for buildings of their own. A record of an old house on a tower's outline (before 1880, over 24 m) is taken as a post-war block.

@@ -154,7 +154,7 @@
     x: 783, z: -126, near: 200, high: 60, cut: [[785.1, -127.3, 3]],
     shell: function (k) {
       E.stack(k, D.madison383, function (a, b) { return a < 1 ? ['m383B', { b: 8.4 }] : a > 215 ? null : b < 63 ? 'm383B' : 'm383'; }, { par: 'm383P' });
-      var C = D.madison383[4][2], I = L.grow(D.madison383[6][2], 0.6); k.flood = ['#dff0ff', 1.6, 1.2, 214, 231]; k.prism(I, 217.8, 231, 'm383C'); k.prism(L.grow(I, -0.5).slice().reverse(), 226, 231, 'm383C'); k.cornice(I, 230.4, [[0, 0], [0.3, 0], [0.3, 0.7], [-0.8, 0.7]], 'chrome'); k.cap(I, 226, 'm383P'); k.flood = null; void C; E.solid(k, D.madison383, 70);
+      var C = D.madison383[4][2], I = L.grow(D.madison383[6][2], 0.6); k.flood = ['#dff0ff', 1.6, 1.2, 214, 231]; k.prism(I, 217.8, 231, 'm383C'); var In = L.grow(I, -0.5), Ir = []; for (var ii = In.length - 2; ii >= 0; ii -= 2) Ir.push(In[ii], In[ii + 1]); k.prism(Ir, 226, 231, 'm383C'); k.cornice(I, 230.4, [[0, 0], [0.3, 0], [0.3, 0.7], [-0.8, 0.7]], 'chrome'); k.cap(I, 226, 'm383P'); k.flood = null; void C; E.solid(k, D.madison383, 70);
     },
     detail: function (k) { [['w', 751.2, -126], ['s', 783, -96.1], ['n', 780, -156.4], ['e', 815.1, -124]].forEach(function (f, i) { E.front(k, f[0], f[1], f[2]); var a = i & 1 ? 28 : 27, x; for (x = -a; x < a; x += 9) { E.pane(k, x + 1, x + 8, 0.3, 7.4, 0.06, 'lobby'); k.box(x + 0.2, 0.3, 1.3, 0.8, 0, 8.4, 'm383P', { plain: true }); } E.canopy(k, 0, 9, 3, 5, 'chrome'); E.doors(k, 0, 6.4, 3.2, 'glassDoor', 0.12); }); }
   });
