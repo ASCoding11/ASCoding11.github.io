@@ -2552,5 +2552,38 @@
 70,
 6
 ]
+},
+{
+"area": "downtown",
+"name": "Franklin Street, Tribeca's warehouses",
+"at": [
+420,
+1.7,
+4676,
+60,
+14
+]
+},
+{
+"area": "downtown",
+"name": "White Street, marble and iron",
+"at": [
+700,
+1.7,
+4584,
+150,
+10
+]
+},
+{
+"area": "downtown",
+"name": "Front Street at the Seaport",
+"at": [
+1520,
+1.7,
+5509,
+28,
+8
+]
 }
 ]
