@@ -507,17 +507,18 @@
   "name": "Sandspike",
   "cat": "Sports",
   "players": "1 or 2, local or online",
-  "tag": "One-on-one beach volleyball in side view.",
-  "about": "Sandspike is one-on-one beach volleyball. Pick one of five players and play a bot (Easy to Expert) or a friend on the same computer. Matches are Quick (first to 7) or Standard (first to 15), both win by 2, on a beach at noon, at sunset or at night under floodlights.",
+  "tag": "Beach volleyball in side view, two a side or one-on-one.",
+  "about": "Sandspike is beach volleyball, two a side or one-on-one. Play doubles with a computer partner against two bots (Easy to Expert), team up with or play against a friend on the same computer, or go one-on-one with a bot or a friend online. Matches are Quick (first to 7), Standard (first to 15) or a full best of three, always win by 2, on a beach at noon, at sunset or at night under floodlights.",
   "how": [
-   "Move under the ball and hit it over the net.",
-   "Jump at the net to spike it down hard.",
-   "Serve by holding Hit."
+   "Move into the ring under the ball and press Hit: a bump to your partner, then a set, then over the net.",
+   "When your partner sets it, run in, jump and Hit to spike.",
+   "Jump at the net as the other side swings to block.",
+   "Serve by holding Hit and letting go in the green."
   ],
-  "controls": "Player 1: A and D to move, W or Q to jump, Space or E to hit. Player 2: arrows, Up or U to jump, O to hit. Keys can be changed; controllers work.",
+  "controls": "Player 1: A and D to move, W or Q to jump, Space or E to hit, S held to hit down the line in doubles. Player 2: arrows, Up or U to jump, O to hit, Down for the line. Keys can be changed; controllers work.",
   "tips": [
-   "A soft shot just over the net is hard to reach from the back.",
-   "Watch the ball's shadow to know where it will land."
+   "A short cut shot is hard to reach when the other side leaves only one player at the back.",
+   "Watch the mark on the sand to know where the ball will land."
   ]
  },
  {
