@@ -25,7 +25,7 @@ window.Bot = (function () {
     if (c.belt && P.belt >= 1 && best) f.belt = 1;
     if (TW.Hud.marks.bk) { var bk = TW.Hud.marks.bk.pos, db = Math.hypot(bk.x - P.pos.x, bk.z - P.pos.z); aimAt({ x: bk.x, y: P.cpos.y + .4, z: bk.z }, dt, 8); if (db > 6.6) walk(P, f, bk.x, bk.z, 6); else if (db < 4.6) f.stick = [0, -1]; else if (B.t % 3 < .1) f.whirl = 1; return; }
     if (!c.whirl && TW.Kit.netReady && TW.Kit.netReady() && best && bd > 3.5 && bd < 8) { aimAt(best.c, dt, 12); f.whirl = 1; return; }
-    if (best && bd < 60) {
+    if (best && bd < 60 && !P.rideArms) {
       var a = best.aim || best.c, off = aimAt(a, dt), reach = 2.6; B.cd = (B.cd || 0) - dt; if (f.whirl) { return; }
       if (B.hold > 0) { B.hold -= dt; f.aim = B.hold > 0 ? 1 : 0; return; }
       if (c.slam && P.home() && bd < 3.6 && (n > 1 || best.shield) && B.cd <= 0) { f.slam = 1; B.cd = 2.2; return; }
@@ -34,6 +34,7 @@ window.Bot = (function () {
       if (best.att && !best.att.done && bd < 4.5 && c.dodge && B.t % 1.7 < .2) { f.dodge = 1; f.stick = [.7, -.7]; return; }
       if (bd > reach) walk(P, f, best.c.x, best.c.z, reach); if (bd < reach + 1 && pulse) f.fire = 1; return;
     }
+    if (P.rideArms && G.level.pilot) { var pi = G.level.pilot(); f.stick = [M.clamp((pi.X - pi.x) * .16, -1, 1), M.clamp((pi.y - pi.Y) * .2, -1, 1)]; if (pi.fast) f.sprint = 1; if (TW.Hud.pressing === 'whirl') { f.whirl = 1; return; } if (B.hold > 0) { B.hold -= dt; f.aim = B.hold > 0 ? 1 : 0; if (best) aimAt(best.aim || best.c, dt, 14); return; } B.cd = (B.cd || 0) - dt; if (best && bd < 70) { var of2 = aimAt(best.aim || best.c, dt, 12); if (P.hammer.n >= 1 && of2 < .1 && B.cd <= 0 && best.kind === 'mast') { f.bolt = 1; B.cd = 1.4; } else if (P.home() && of2 < .08 && bd < 42 && B.cd <= 0) { B.hold = .4; f.aim = 1; B.cd = 1.2; } } return; }
     if (P.sneak && G.level.watchers) { // go while nobody would see the next step; wait, or back off, when somebody would
       var ws = G.level.watchers(), sees = function (x, z, more) { return ws.some(function (w) { if (w.gone || w.off) return false; var dx = x - w.pos.x, dz = z - w.pos.z, d = Math.hypot(dx, dz); return d < 2.4 || d < w.see + more && Math.abs(M.wrap(Math.atan2(dx, dz) - w.yaw)) < 1.2 && TW.W.los(w.pos.x, w.pos.y + 1.55 * w.big, w.pos.z, x, P.pos.y + .72, z); }); }, g2 = goalAt();
       if (g2) { aimAt({ x: g2.p.x, y: P.cpos.y, z: g2.p.z }, dt, 3); walk(P, f, g2.p.x, g2.p.z, 1); f.sprint = 0; var st = f.stick || [0, 0], y = TW.Cam.yaw, wx = Math.sin(y) * st[1] - Math.cos(y) * st[0], wz = Math.cos(y) * st[1] + Math.sin(y) * st[0]; f.stick = null; B.sk = 0; if (!sees(P.pos.x + wx * 1.2, P.pos.z + wz * 1.2, .6)) f.stick = st; else if (G.level.peek()[0] < .3) f.stick = st; else if (sees(P.pos.x, P.pos.z, .3)) { var bst = null, bv = 0; for (i = 0; i < 12; i++) { var an = i / 12 * 6.283, q = TW.W.los(P.pos.x, P.pos.y + .6, P.pos.z, P.pos.x + Math.sin(an) * 2.4, P.pos.y + .6, P.pos.z + Math.cos(an) * 2.4), sc = !q ? -9 : sees(P.pos.x + Math.sin(an) * 2, P.pos.z + Math.cos(an) * 2, .3) ? .5 : 2; ws.forEach(function (w) { sc += .05 * Math.min(9, Math.hypot(P.pos.x + Math.sin(an) * 2 - w.pos.x, P.pos.z + Math.cos(an) * 2 - w.pos.z)); }); if (sc > bv) { bv = sc; bst = an; } } if (bst != null) { var r2 = M.wrap(bst - y); f.stick = [-Math.sin(r2), Math.cos(r2)]; } } }
