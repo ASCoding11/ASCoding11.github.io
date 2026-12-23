@@ -697,7 +697,8 @@ body.mp .h-clock{top:calc(var(--gt) + 62px);color:var(--ink);opacity:1}
 #mp-dead b{display:block;font-family:var(--f-stencil);font-weight:400;font-size:clamp(22px,3.2vw,34px);letter-spacing:.08em;text-transform:uppercase;color:var(--danger)}
 #mp-dead span{display:block;margin-top:6px;font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
 #mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}
-@media (orientation:portrait){body.mp.touch #intro{align-items:flex-start;padding:calc(var(--gt) + 160px) var(--gr) 0 var(--gl)}}
+@media (orientation:portrait){body.mp.touch #intro{align-items:flex-start;padding:calc(var(--gt) + 192px) var(--gr) 0 var(--gl)}}
+@media (max-height:460px){body.mp.touch #intro div{max-width:46vw}}
 #hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}body.mp:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
