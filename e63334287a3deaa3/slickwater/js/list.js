@@ -168,6 +168,9 @@
       city/landmarks/mideast-tudor
       city/landmarks/mideast-first
       city/landmarks/mideast-lex2
+      city/landmarks/lowereastdata
+      city/landmarks/lowereast
+      city/landmarks/lowereastown
       city/landmarks/eastsidedata
       city/landmarks/eastside
       city/landmarks/eastsidetowers

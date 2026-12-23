@@ -478,5 +478,14 @@
 {"area": "midtown east", "name": "Madison at 55th, tan corner", "at": [745, 1.8, -790, 45, 30]},
 {"area": "villages", "name": "Varick Street, the printing lofts", "at": [173.5, 1.7, 3818.6, 158, 6]},
 {"area": "villages", "name": "Hudson Street at King", "at": [8.6, 1.7, 3797.3, 158, 6]},
+{"area": "lower east side", "name": "Mott Street, uptown", "at": [1362.3, 1.7, 4760, -36, 12]},
+{"area": "lower east side", "name": "Doyers Street, the bend", "at": [1404, 1.7, 4716, 160, 8]},
+{"area": "lower east side", "name": "Pell Street, balconies", "at": [1400, 1.7, 4692.9, -103, 14]},
+{"area": "lower east side", "name": "Bayard Street", "at": [1355, 1.7, 4632, 30, 18]},
+{"area": "lower east side", "name": "Mulberry Street, Little Italy", "at": [1229.8, 1.7, 4420, -4, 10]},
+{"area": "lower east side", "name": "East Broadway", "at": [1620, 1.7, 4730, 55, 8]},
+{"area": "lower east side", "name": "the shops in the bridge's vaults", "at": [1735, 1.7, 4590, -150, 6]},
+{"area": "lower east side", "name": "Delancey and Essex, the new blocks", "at": [1915, 1.7, 3925, 140, 18]},
+{"area": "lower east side", "name": "Mott and Canal, the merchants' hall", "at": [1322, 1.7, 4480, -150, 20]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
