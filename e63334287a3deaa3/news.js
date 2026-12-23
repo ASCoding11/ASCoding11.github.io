@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.168.7', title: 'A new picture when you share ASCoding', kind: 'fix',
+     items: [
+      'Send a friend the link and the preview now shows real gameplay, the Docket study planner and the ASCoding logo.']},
     {date: '2026-12-23', version: '2.168.6', title: 'Blitzline: quicker games with less waiting', kind: 'fix',
      tags: ['Blitzline'], items: [
       'A Standard game takes about half as long: less waiting between plays, and quarters of 2:30.',
