@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-22', version: '2.153.1', title: 'Leaf Sweep: friendlier garden gloves', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.']},
     {date: '2026-12-22', version: '2.153', title: 'Slipstream: a new view on every track', kind: 'feature',
      cover: 'New scenery everywhere!', tags: ['Slipstream'], items: [
       'Every track has its own place around it now: city skylines, snowy mountains or a red canyon, with landmarks to spot as you race.',

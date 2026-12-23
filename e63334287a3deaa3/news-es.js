@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: friendlier garden gloves": "Leaf Sweep: guantes de jardín más simpáticos",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your hands now wear padded cream gloves with green fingertips, red cuffs and a leaf sewn on the back, with every tool.": "Ahora llevas guantes acolchados de color crema con las puntas verdes, puños rojos y una hoja cosida en el dorso, con todas las herramientas.",
     "Slipstream: a new view on every track": "Slipstream: nuevas vistas en cada circuito",
     "New scenery everywhere!": "¡Paisajes nuevos en todos!",
     "Slipstream": "Slipstream",
