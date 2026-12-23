@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.170.2', title: 'Boostball: bots go up for high balls', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Bots now read a high ball dropping into their goal: they get back, line up, and jump or double-jump to knock it clear. Before, lobs almost always went in.',
+      'How well depends on the level: Rookies still let most lobs in, All-Stars stop most of them.',
+      'Your bot teammates do it for you too, in practice, in the season and online.']},
     {date: '2026-12-23', version: '2.170.1', title: 'Fastbreak: a fair fight on every level', kind: 'fix',
      tags: ['Fastbreak'], items: [
       'The computer\'s shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.',

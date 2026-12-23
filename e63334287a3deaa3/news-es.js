@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: bots go up for high balls": "Boostball: los bots suben por las pelotas altas",
+    "Boostball": "Boostball",
+    "Bots now read a high ball dropping into their goal: they get back, line up, and jump or double-jump to knock it clear. Before, lobs almost always went in.": "Ahora los bots leen una pelota alta que cae en su arco: vuelven, se acomodan y saltan, una o dos veces, para despejarla. Antes, los globos casi siempre entraban.",
+    "How well depends on the level: Rookies still let most lobs in, All-Stars stop most of them.": "Qué tan bien depende del nivel: los novatos todavía dejan entrar la mayoría de los globos y los Estrella paran la mayoría.",
+    "Your bot teammates do it for you too, in practice, in the season and online.": "Tus compañeros bots también lo hacen por ti, en la práctica, en la temporada y en línea.",
     "Fastbreak: a fair fight on every level": "Fastbreak: una pelea justa en todos los niveles",
     "Fastbreak": "Fastbreak",
     "The computer's shots no longer get a hidden boost, and both teams now run, jump, shoot and steal by the same rules. Harder levels just play smarter: tighter defense, quicker help and better shots.": "Los tiros del ordenador ya no tienen ninguna ventaja oculta, y los dos equipos corren, saltan, tiran y roban con las mismas reglas. Los niveles difíciles simplemente juegan mejor: defensa más pegada, ayudas más rápidas y mejores tiros.",
