@@ -85,7 +85,7 @@
 
   /* ---- settings and save. localStorage 'slickwater:save' =
        { v: 1, settings: {quality, sens, vol, invertY, reduceMotion, farCam, music, radio}, missions: {id: {done, best}}, cash,
-         hints: {id: 1},                       the first-run tips already shown
+         hints: {id: 1},                       the first-run tips already shown; hints.finds is finds.js's (see there why)
          left: {id, hot},                      only while a job is going on: the one to offer again if the page is closed in the middle (mission.js)
          orders: {n, best},                    car orders delivered, the most one has paid (orders.js)
          garage: {owned: {slot: [n]}, worn: {slot: n}} }       (garage.js)

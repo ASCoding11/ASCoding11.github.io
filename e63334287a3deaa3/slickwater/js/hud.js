@@ -575,6 +575,7 @@
     }
     const pl = SW.city.places; for (const n in pl) square(g, sx(pl[n].x, pl[n].z), sy(pl[n].x, pl[n].z), 3.5 * dp, MC.paper, MC.ink, 1.5 * dp);
     const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x, by.z), sy(by.x, by.z), 5 * dp, MC.teal, MC.paper, 2 * dp);
+    if (SW.finds) SW.finds.marks(g, sx, sy, dp);
     const mm = missionMarks(); for (let i = 0; i < mm.length; i++) diamond(g, sx(mm[i].x, mm[i].z), sy(mm[i].x, mm[i].z), 7 * dp, mm[i].done ? null : MC.accent, mm[i].done ? MC.accent : MC.ink, 2 * dp);
     if (lvl > 0 && Hh.units && Hh.units.length) {
       const all = Hh.state === 'pursuit';
@@ -653,6 +654,7 @@
       placed.push(r); use.forEach((t, i) => label(t, x, y + (i - (use.length - 1) / 2) * fs * 1.1, 'center', dFont, 4 * dp));
     });
     const by = SW.garage && SW.garage.bay(); if (by) square(g, sx(by.x), sy(by.z), 5.5 * dp, MC.teal, MC.paper, 2 * dp);
+    if (SW.finds) SW.finds.marks(g, sx, (x, z) => sy(z), dp, true);
     missionMarks().forEach((m) => diamond(g, sx(m.x), sy(m.z), 8 * dp, m.done ? null : MC.accent, m.done ? MC.accent : MC.ink, 2 * dp));
     const ob = SW.mission && SW.mission.objective;
     if (hasXZ(ob)) diamond(g, sx(ob.x), sy(ob.z), 10 * dp, MC.accent, MC.ink, 2.5 * dp);

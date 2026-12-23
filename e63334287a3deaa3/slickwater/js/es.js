@@ -118,6 +118,11 @@
     // ---------------- car orders ----------------
     'Car Order': 'Encargo de Auto', 'I have a buyer for a {car}. ${n} if you bring it whole.': 'Tengo comprador para un {car}. ${n} si lo traes entero.', 'Bring Odell a {car}: there is one near you': 'Tráele a Odell un {car}: hay uno cerca', 'Find a {car}. Try {d}': 'Busca un {car}. Prueba en {d}', 'Find a {car}': 'Busca un {car}',
     "Not your own one. Somebody else's.": 'El tuyo no. El de otra persona.', 'The buyer went elsewhere': 'El comprador se fue a otro lado', 'Look at that. Not a mark on it.': 'Mira eso. Ni una marca.', 'It will polish out.': 'Con un pulido sale.', 'I said a car. This is a kit.': 'Pedí un auto. Esto es un rompecabezas.',
+    // ---------------- things to find (finds.js) ----------------
+    'The Bent Light': 'El Faro Torcido', 'Three brothers built this lighthouse. None of them were speaking.': 'Tres hermanos construyeron este faro. Ninguno se hablaba.', 'Lost suitcases': 'Maletas perdidas', 'Jumps': 'Saltos', 'Landmarks': 'Monumentos', '{n} of {m}': '{n} de {m}', '{n} m': '{n} m',
+    'Lost suitcase: {d} {n} of {m}': 'Maleta perdida: {d} {n} de {m}', 'The ferry lost twenty of my cases. This is one! I have marked your map with where the others might be.': 'El ferry perdió veinte maletas mías. ¡Esta es una! Te marqué en el mapa dónde podrían estar las otras.', 'That is every case from this part of town. Take this, with my thanks.': 'Son todas las maletas de esta parte de la ciudad. Toma esto, y gracias.',
+    'Forty socks, all left feet.': 'Cuarenta calcetines, todos del pie izquierdo.', 'One brick, wrapped with great care.': 'Un ladrillo, envuelto con mucho cuidado.', 'A trombone, and a note that says sorry.': 'Un trombón, y una nota que pide perdón.', 'A smaller suitcase, holding a smaller suitcase.': 'Una maleta más chica, con otra maleta más chica adentro.',
+    'Kipper Hop': 'Salto del Arenque', 'Chimney Hop': 'Salto de la Chimenea', '{name}: {n} m!': '{name}: ¡{n} m!', '{name}: {n} m! New best': '{name}: ¡{n} m! Nuevo récord', '{name}: {n} m. Best {b} m': '{name}: {n} m. Récord: {b} m',
     // ---------------- the page before the game opens ----------------
     'Not available yet': 'Todavía no está disponible', 'This game is still being made.': 'Este juego todavía se está haciendo.', 'Back to the Back Room': 'Volver al Back Room'
   });
