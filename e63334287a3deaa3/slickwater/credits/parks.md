@@ -5,6 +5,7 @@
 | Outlines of lawns, beds, paths, steps, walls, fences, pools, rocks; where trees, benches and lamps stand (`assets/parks/`) | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL 1.0; those files are a derived database under the same licence |
 | The shore (`tools/parks/land.json`) | NYC Open Data, by way of the city's own tiles | free to use |
 | The High Line's course | NYC Open Data: Parks Properties (see `landmarks.md`) | free to use |
+| How high the lawns of Central Park south of 72nd Street rise (`assets/parks/hills.json`) | U.S. Geological Survey, 3D Elevation Program | public domain |
 | Aerial photographs, only looked at to check the layouts, none of them in the game | New York State orthoimagery | public |
 
 Everything you see is made in code for this game: fountains, statues, bridges, kiosks, chairs, plants. Statues put up before 1930 are our own
