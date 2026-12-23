@@ -2503,7 +2503,7 @@ function superTrail(c){
 // picture. All in one frame, that froze the menu for a second or more on a slow laptop. So while cold, nothing is shown and
 // warmUp() (once a frame) gets it ready a few materials at a time, the garage's car first, and the menu works meanwhile.
 // Where the browser can make programs in the background (KHR_parallel_shader_compile) they are all asked for first and
-// waited for. Pressing Play sooner, or COLD_MAX, ends it, and whatever is left is done by the first picture, as it always was.
+// waited for. Pressing Play sooner (busy), or COLD_MAX, ends it, and whatever is left is done by the first picture, as it always was.
 const COLD_MAX=6000,SLICE=20;   // ms: the longest wait for the picture, and about how long one frame may work on it
 let cold=true,garageCold=true,warm=null;
 // everything drawn in a scene, grouped by material. A mesh is kept out of the picture by its layers (its children, the lights
@@ -4164,7 +4164,7 @@ function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('e
 function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^bb-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['nitro','kickoff','turbo','aerial','flip','boost','bicycle','ceiling'])+'-'+Math.floor(100+Math.random()*900)}
-function busy(on){for(const id of ['quick','joinRoom','practice','freeplay','season','training','learn'])$(id).disabled=on}
+function busy(on){if(on&&cold)warmEnd();for(const id of ['quick','joinRoom','practice','freeplay','season','training','learn'])$(id).disabled=on}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName);if(myBody<PUBLIC_BODIES)store.set('body',myBody);if(garageOn())store.set('gbody',myBody<PUBLIC_BODIES?-1:myBody);store.set('accent',myAccent)}
 function makeMe(team){
   if(me)removeCar(me);
