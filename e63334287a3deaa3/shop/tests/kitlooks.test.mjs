@@ -1,11 +1,11 @@
 // The Lockers built on ../../lockerkit.js that ../../gameshop.js fetches (data-looks on a game's tag), in a real browser:
 //   python3 -m http.server 8962   (from the repo root, in another terminal; PORT=... for another port)
 //   node e63334287a3deaa3/shop/tests/kitlooks.test.mjs [game ...]      SHOTS=<folder> keeps a picture sheet of every look
-// For each game, three pages side by side:
+// For each game, four pages (PART="looks fits" for some of them):
 //   player  someone who may not see it: no Locker, none of its files fetched, no error
 //   looks   every look has a name, a rarity, a description and Spanish for all of it, and draws something of its own in the
 //           preview; wearing any of them changes no number the game plays by (SAME below, the game's own test hooks);
-//           the Locker and its button fit a computer, a phone and a phone held sideways
+//   fits    the Locker and its button fit a computer, a phone and a phone held sideways
 //   won     with the shop open: nothing can be worn that wasn't won, and the shop's "Wear it" puts on what was
 import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -16,6 +16,8 @@ const GAMES = fs.readdirSync(BR).filter(d => { try { return / data-looks="/.test
 const HOOK = {
   beatvault: { ready: () => !!window.__bv, title: () => __bv.menu('lv'),   // the bot's own presses through the real loop, drawn as it goes
     same: () => { const L = BV.compile(BV.LEVELS[0]), s = BV.solve(L, { cap: 400 }), r = __bv.runFake(0, s.inputs, 59, 14.01); __bv.render(performance.now(), 0.016); return JSON.stringify(r); } },
+  putterby: { ready: () => !!window.__qg, title: () => __qg.toMenu(),   // three putts on the first hole, which has nothing moving on it, drawn as they roll
+    same: () => { __qg.startSolo('front'); const o = []; for (const [a, p] of [[0.05, 0.5], [-0.3, 0.42], [0.12, 0.7]]) { __qg.shoot(Math.sin(a), Math.cos(a), p); for (let i = 0; i < 6; i++) { __qg.advance(0.7); __qg.frame(1); } o.push([__qg.ball.x, __qg.ball.y, __qg.ball.z, __qg.G.strokes, __qg.G.state].join()); } return o.join(' '); } },
   rollaway: { ready: () => !!window.__ra, title: () => { save.how = true; __ra.freeze(false); G.paused = false; showOverlay('menu'); renderMenu(); },
     same: () => { __ra.freeze(false); __ra.startRun(false, 77); __ra.bot(true); G.snapAt = 900; G.snap = null; __ra.run(9, 30, false); return G.snap + ' ' + P.R; } }
 };
@@ -49,7 +51,9 @@ const PART = {
       ok(r.near.length === n[s].length + 1, `${game} ${s}: a tile for every look`, [r.near.length, n[s].length]); r.near.forEach((x, i) => ok(x[0] > 60, `${game} ${s}: "${r.names[i]}" looks different from "${r.names[x[1]]}"`, x[0])); r.urls.forEach((u, i) => sheet.push([u, r.names[i], !i]));
     }
     if (process.env.SHOTS) { const q = await p.context().newPage(); await q.setViewportSize({ width: 1330, height: 300 }); await q.setContent('<body style="margin:8px;background:#1b1b26;font:12px sans-serif;color:#eee">' + sheet.map(x => (x[2] ? '<br clear=all><hr>' : '') + `<div style="float:left;width:164px;margin:2px"><img width=160 src="${x[0]}"><br>${x[1]}</div>`).join('')); await q.screenshot({ path: path.join(process.env.SHOTS, 'looks-' + game + '.png'), fullPage: true }); await q.close(); }
-    await p.evaluate(g => __lockers[g].close(), game);
+  },
+  async fits(b, game) {
+    const H = HOOK[game], p = await visit(b, game, { query: '?locker=1', locale: 'es-MX' }); await p.waitForFunction(g => window.__lockers && __lockers[g], game, { timeout: 20000 });
     for (const [w, h] of [[1366, 768], [390, 844], [844, 390], [360, 640]]) {
       await p.setViewportSize({ width: w, height: h }); await p.evaluate(H.title); await p.waitForTimeout(250); const at = `${game} ${w}x${h}`;
       const m = await p.evaluate(g => { const b = __lockers[g].button(); if (!b) return 'no button'; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { in: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, top: b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), tall: r.height }; }, game);
@@ -71,7 +75,7 @@ const PART = {
     ok(await K(g => __lockers[g].wire()) === tag, game + ': a look just won is put on from the shop', await K(g => __lockers[g].wire()));
   }
 };
-const parts = (process.env.PART || 'player looks won').split(' '), jobs = GAMES.flatMap(g => parts.map(n => [g, n])), t0 = Date.now();
+const parts = (process.env.PART || 'looks fits player won').split(' '), jobs = GAMES.flatMap(g => parts.map(n => [g, n])), t0 = Date.now();
 if (!GAMES.length) { console.log('no such game'); process.exit(1); }
 await Promise.all([0, 1, 2].map(async () => { let j; while ((j = jobs.shift())) { const [g, n] = j, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); if (!HOOK[g]) ok(false, g + ' has no HOOK here'); else try { await PART[n](b, g); } catch (e) { ok(false, g + ' ' + n + ' stopped', String(e.stack || e).slice(0, 500)); } await b.close(); console.log(`${g} ${n}: done, ${Math.round((Date.now() - t0) / 1000)} s`); } }));
 console.log(`${good} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

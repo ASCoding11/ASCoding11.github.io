@@ -6,10 +6,10 @@
  *      .add({ x,y,z, vx,vy,vz, g (gravity), drag, s0,s1 (size in metres at birth and end), life, c ([r,g,b] 0-1 as seen),
  *             a (alpha), glow (0 paint, 1 light), kind (KIND), spin, sway })     .step(dt)   .clear()
  *   LookFx.ribbon(scene, along, across)   a band through the last few metres of a path
- *      .push(x,y,z)  .step(dt, t, metres, right [x,z], shape)   shape(q 0-1 along, v -1..1 across, t, out) fills
+ *      .push(x,y,z)  .step(dt, t, metres, right [x,z] or null for square to the path, shape)   shape(q 0-1 along, v -1..1 across, t, out) fills
  *             out.x (to the right, metres), out.y (up), out.c [r,g,b], out.a, out.glow
  *   LookFx.pieces(scene, geometry, max, material)   solid bits that fly, turn and fall (instanced)
- *      .add({ x,y,z, vx,vy,vz, g, drag, s, life, c, spin, floor })   .step(dt)   .clear()
+ *      .add({ x,y,z, vx,vy,vz, g, drag, s, life, c, spin (0: stays upright), floor, end(p) (when it is over) })   .step(dt)   .clear()
  *   LookFx.ballMap(size, paint)   a picture for a sphere, painted by direction so it has no seam and no pinched poles:
  *             paint(x, y, z, out) fills out[0..2] (0-1). LookFx.noise(x,y,z), .fbm(x,y,z,n), .ridge(x,y,z,n)
  *   LookFx.room(renderer, colours)   light to reflect in a preview, which can't use the game's own
@@ -23,7 +23,7 @@
   'use strict';
   if (window.LookFx) return;
   var T = window.THREE, ZERO = { x: 0, y: 0, z: 0 };
-  var KIND = { puff: 0, dot: 1, bubble: 2, glint: 3, square: 4, petal: 5, heart: 6, leaf: 7, ring: 8 };
+  var KIND = { puff: 0, dot: 1, bubble: 2, glint: 3, square: 4, petal: 5, heart: 6, leaf: 7, ring: 8, butterfly: 9, star: 10 };
 
   // ---------- numbers and noise ----------
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
@@ -59,16 +59,19 @@
       vertexShader: 'attribute vec4 aC;attribute vec4 aS;uniform float uPx,uNear;varying vec4 vC;varying vec3 vS;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float d=max(.05,-mv.z);vC=aC;vS=aS.yzw;' +
         'if(uNear>0.)vC.a*=smoothstep(uNear*.35,uNear,d);gl_PointSize=vC.a<=.002?0.:min(400.,aS.x*uPx/d);gl_Position=projectionMatrix*mv;}',
       fragmentShader: 'varying vec4 vC;varying vec3 vS;float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}' +
-        'void main(){vec2 p=(gl_PointCoord-.5)*2.;p.y=-p.y;float s=sin(vS.y),c=cos(vS.y);p=mat2(c,-s,s,c)*p;float r=length(p),a=0.;vec3 col=vC.rgb;float k=vS.x;' +
+        'void main(){vec2 p=(gl_PointCoord-.5)*2.;p.y=-p.y;vec2 u=p;float s=sin(vS.y),c=cos(vS.y);p=mat2(c,-s,s,c)*p;float r=length(p),a=0.;vec3 col=vC.rgb;float k=vS.x;' +
         'if(k<.5){a=smoothstep(1.,.15,r+(ns(p*2.2+vS.y*9.)-.5)*.7);col*=.86+.28*smoothstep(-.8,.8,p.y);}' +
         'else if(k<1.5){a=smoothstep(1.,.78,r);col=mix(col,vec3(1.),.45*smoothstep(.6,0.,length(p-vec2(-.25,.3))));}' +
         'else if(k<2.5){a=smoothstep(1.,.93,r)*(.16+.75*smoothstep(.7,.97,r));float g=smoothstep(.26,.1,length(p-vec2(-.42,.45)));a=max(a,g*.95);col=mix(col,vec3(1.),g);col+=.25*vec3(p.x,p.y,-p.x)*smoothstep(.6,1.,r);}' +
         'else if(k<3.5){float q=max(0.,1.-r);a=min(1.,pow(q,3.)*1.1+q*.09/(abs(p.x)+.03)*smoothstep(1.,.2,abs(p.y))*.55+q*.09/(abs(p.y)+.03)*smoothstep(1.,.2,abs(p.x))*.55);col=mix(col,vec3(1.),smoothstep(.35,0.,r)*.85);}' +
         'else if(k<4.5){a=step(max(abs(p.x),abs(p.y)),.68);}' +
-        'else if(k<5.5){vec2 e=p*vec2(1.7,1.);e.y+=.12;float w=1.-abs(e.y);a=smoothstep(.0,.12,w*.95-abs(e.x)*.9)*step(-1.,e.y);a*=1.-smoothstep(.12,.0,length(p-vec2(0.,.93)))*1.;col*=.8+.35*smoothstep(-.9,.7,p.y);}' +
+        'else if(k<5.5){float w=.66*sqrt(max(0.,1.-p.y*p.y))*(.66+.34*p.y);a=smoothstep(w,w-.12,abs(p.x));a*=smoothstep(.10,.2,length(p-vec2(0.,1.02)));col*=.84+.26*smoothstep(-.9,.6,p.y);}' +
         'else if(k<6.5){vec2 e=p*1.18+vec2(0.,.18);e.x=abs(e.x);float d=e.x*e.x+pow(e.y-.62*sqrt(e.x),2.);a=smoothstep(.72,.62,d);col=mix(col,vec3(1.),.4*smoothstep(.3,.0,length(p-vec2(-.35,.35))));}' +
         'else if(k<7.5){float w=.34*sin(clamp((p.y+1.)*.5,0.,1.)*3.1416);a=smoothstep(w,w-.09,abs(p.x));col*=1.-.35*smoothstep(.07,.0,abs(p.x));}' +
-        'else{a=smoothstep(1.,.94,r)*smoothstep(.78,.86,r);}' +
+        'else if(k<8.5){a=smoothstep(1.,.94,r)*smoothstep(.78,.86,r);}' +
+        // (a butterfly stays upright: its turn is the beat of its wings)
+        'else if(k<9.5){float f=.3+.7*abs(sin(vS.y));vec2 w=vec2(abs(u.x)/f,u.y+.12*(1.-f));float d1=length((w-vec2(.46,.3))/vec2(.47,.42)),d2=length((w-vec2(.34,-.34))/vec2(.33,.36)),d=min(d1,d2);a=smoothstep(1.,.92,d);col*=mix(1.12,.34,smoothstep(.72,.9,d));col=mix(col,vec3(1.),.75*smoothstep(.3,.18,length(w-vec2(.55,.38))));float b=smoothstep(.09,.05,abs(u.x))*smoothstep(.62,.5,abs(u.y));col=mix(col,vec3(.16,.1,.14),b);a=max(a,b);}' +
+        'else{float g=atan(p.x,p.y),m=abs(mod(g+.62832,1.25664)-.62832),e=r*cos(m)*.86+r*sin(m)*.62;a=smoothstep(.52,.46,e);col=mix(col,vec3(1.),.5*smoothstep(.34,.0,e));}' +
         'a*=vC.a;if(a<.004)discard;gl_FragColor=vec4(col*a,a*(1.-vS.z));}'
     }, BLEND));
   }
@@ -108,17 +111,18 @@
     var o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 7; o.visible = false; scene.add(o);
     self = {
       mesh: o, origin: ZERO, near: 0,
-      push: function (x, y, z) { var p = H[0]; if (p && Math.hypot(x - p[0], y - p[1], z - p[2]) > 8) H.length = 0; else if (p && Math.hypot(x - p[0], y - p[1], z - p[2]) < 0.02) { p[0] = x; p[1] = y; p[2] = z; return; } H.unshift([x, y, z]); if (H.length > 90) H.pop(); },
+      push: function (x, y, z) { var p = H[0]; if (p && Math.hypot(x - p[0], y - p[1], z - p[2]) > 8) H.length = 0; else if (p && H[1] && Math.hypot(p[0] - H[1][0], p[1] - H[1][1], p[2] - H[1][2]) < 0.04) { p[0] = x; p[1] = y; p[2] = z; return; } H.unshift([x, y, z]); if (H.length > 90) H.pop(); },
       clear: function () { H.length = 0; o.visible = false; },
       step: function (dt, t, metres, right, shape) {
         if (H.length < 3) { o.visible = false; return; } o.visible = true; m.uniforms.uNear.value = self.near;
         var O = self.origin, seg = 0, done = 0, len = Math.hypot(H[0][0] - H[1][0], H[0][1] - H[1][1], H[0][2] - H[1][2]);
         for (var i = 0; i < N; i++) {
           var q = i / (N - 1), want = q * metres; while (want > done + len && seg < H.length - 2) { done += len; seg++; len = Math.hypot(H[seg][0] - H[seg + 1][0], H[seg][1] - H[seg + 1][1], H[seg][2] - H[seg + 1][2]); }
-          var A = H[seg], B = H[seg + 1], f = len > 1e-6 ? clamp((want - done) / len, 0, 1) : 0, x = mix(A[0], B[0], f), y = mix(A[1], B[1], f), z = mix(A[2], B[2], f), short = want > done + len + 0.01;
+          var A = H[seg], B = H[seg + 1], f = len > 1e-6 ? clamp((want - done) / len, 0, 1) : 0, x = mix(A[0], B[0], f), y = mix(A[1], B[1], f), z = mix(A[2], B[2], f), short = want > done + len + 0.01, rx, rz;
+          if (right) { rx = right[0]; rz = right[1]; } else { rx = A[2] - B[2]; rz = B[0] - A[0]; var rl = Math.hypot(rx, rz); if (rl > 1e-5) { rx /= rl; rz /= rl; self.rx = rx; self.rz = rz; } else { rx = self.rx || 0; rz = self.rz || 0; } }
           for (var j = 0; j < M; j++) {
             var k = i * M + j; out.y = 0; out.glow = 1; shape(q, j / (M - 1) * 2 - 1, t, out);
-            P.array[k * 3] = x + right[0] * out.x - O.x; P.array[k * 3 + 1] = y + out.y - O.y; P.array[k * 3 + 2] = z + right[1] * out.x - O.z;
+            P.array[k * 3] = x + rx * out.x - O.x; P.array[k * 3 + 1] = y + out.y - O.y; P.array[k * 3 + 2] = z + rz * out.x - O.z;
             C.array[k * 4] = out.c[0]; C.array[k * 4 + 1] = out.c[1]; C.array[k * 4 + 2] = out.c[2]; C.array[k * 4 + 3] = short ? 0 : Math.max(0, out.a); G.array[k] = out.glow;
           }
         }
@@ -134,11 +138,11 @@
     o.instanceColor = new T.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3); o.frustumCulled = false; o.count = 0; o.visible = false; scene.add(o);
     self = {
       mesh: o, origin: ZERO, count: function () { return L.length; }, clear: function () { L.length = 0; o.visible = false; },
-      add: function (p) { p.t = 0; p.rx = Math.random() * 6; p.ry = Math.random() * 6; p.rz = Math.random() * 6; if (L.length >= max) L.shift(); L.push(p); },
+      add: function (p) { p.t = 0; var w = p.spin === 0 ? 0 : 6; p.rx = Math.random() * w; p.ry = Math.random() * w; p.rz = Math.random() * w; if (L.length >= max) L.shift(); L.push(p); },
       step: function (dt) {
         var n = 0, O = self.origin;
         for (var i = 0; i < L.length; i++) {
-          var p = L[i]; p.t += dt; if (p.t >= p.life) continue; L[n] = p; var d = p.drag ? Math.exp(-p.drag * dt) : 1, q = p.t / p.life;
+          var p = L[i]; p.t += dt; if (p.t >= p.life) { if (p.end) p.end(p); continue; } L[n] = p; var d = p.drag ? Math.exp(-p.drag * dt) : 1, q = p.t / p.life;
           p.vx *= d; p.vy = p.vy * d - (p.g == null ? 9.8 : p.g) * dt; p.vz *= d; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.floor != null && p.y < p.floor) { p.y = p.floor; p.vy = Math.abs(p.vy) * 0.35; p.vx *= 0.7; p.vz *= 0.7; }
           var w = (p.spin == null ? 6 : p.spin); p.rx += w * dt; p.ry += w * 0.7 * dt; Q.setFromEuler(E.set(p.rx, p.ry, p.rz)); S.setScalar(p.s * Math.min(1, (1 - q) * 3)); if (p.flat) S.z *= p.flat;
           o.setMatrixAt(n, M4.compose(V.set(p.x - O.x, p.y - O.y, p.z - O.z), Q, S)); col.setRGB(p.c[0], p.c[1], p.c[2]); col.convertSRGBToLinear(); col.toArray(o.instanceColor.array, n * 3); n++;
