@@ -11,3 +11,5 @@ Signs that no longer fit on the numbered sheets go on `assets/screens/more.webp`
 
 What is on which screen, and what a new screen needs: the head of `js/city/screens.js`. The headlines that run round the buildings are there too (NEWS),
 their Spanish in `js/es/timessquare.js`.
+
+`assets/screens/small.webp` holds all the sheets at a quarter of their size (made by `small.js`, which make.js runs at its end). It loads before the title, so no board is ever grey; the real sheets take its place as they arrive. Raise `?v=` in screens.js when any sheet changes.

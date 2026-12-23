@@ -11,7 +11,7 @@
   'use strict';
   var D = RP.Dining = {}, by = {}, G = RP.Furniture.geo, S = RP.Shape, P = RP.Pool, hh, OUT = 2.3, LONG = 3, TILE = 256;
   D.load = function () {
-    return fetch('assets/streets/dining.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    return fetch('assets/streets/dining.json?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       for (var i = 0; i < d.P.length; i += 6) { var q = d.P.slice(i, i + 6), o = { x: q[0] / 10, z: q[1] / 10, yaw: q[2] * Math.PI / 180, road: q[3] === 1, w: q[4] / 10, n: q[5] / 10 }, k = Math.floor(o.x / TILE) + '_' + Math.floor(o.z / TILE); (by[k] = by[k] || []).push(o); }
     }).catch(function (e) { console.warn('Dining: no tables in the street (' + e.message + ')'); });
   };

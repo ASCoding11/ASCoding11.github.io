@@ -98,3 +98,18 @@ The fire escapes the city draws are now real: Space or E at the foot of the drop
 - There is no climbing clip: hands and feet are put on the rungs by arm and leg IK over the standing pose. A real clip (ladder up, ladder down, stepping over the rail, stepping off at the top) would add the weight in the hips.
 - `js/world.js`, one line (the lead's file): beside a higher roof the height picture starts before the wall does, and the player fell through the lower roof to the street.
 - Tests: `tests/escape-check.js` (street, roof and back; `AT=x,z;x,z PER=2 PICS=1`), `tests/street-check.js` (jumps at everything between knee and arm's reach at random corners).
+- The Village blocks draw theirs with `V.escape` (js/city/landmarks/villagekit.js). Those can't be climbed: their flights go back and forth in one strip and cut through each other, the floors have no holes, and no ladder leads to the roof. Drawn like `J.escape` and handed over with `RP.Escape.put`, they work.
+
+## Over the roofs
+
+- Sprint and Space at the edge of a roof: over the parapet and across to the next one, as far as a jump of 8.3 m/s goes (gaps of 3.5 m always, 5 m from close to the edge). `leap` in `js/player.js`.
+- Space at a parapet with a deep drop behind it: onto it. It used to vault off the house.
+- A shop's awning takes a fall and throws you off toward the street (`RP.Escape.cloth`). It doesn't sag yet.
+- Test: `tests/roof-check.js` (`N` places, `V=1`).
+
+## Cover in the street
+
+- Q with nothing in arm's reach runs you to the nearest spot, up to 15 m away (`runToCover` in `js/player.js`). Pushing the stick another way, aiming, or Q again lets go. With somebody after you it only takes spots that shield you from them.
+- With somebody after you, a wall between you and them beats the nearest wall.
+- Anything solid in the street that is big enough to crouch behind counts as cover for guards too (`js/inside.js`, `W.coverNear`).
+- Test: `tests/cover-check.js` (`SEED`, `IN`, `V=1`). At 20 random corners the nearest real cover is still further than four steps from about half the sides. That needs things at the corners (a mailbox, news boxes, a signal cabinet), which the streets place.

@@ -38,7 +38,7 @@
       { id: 'watch', text: 'Watch the cameras with Fenn', sub: 'Which van is Bastion? They do everything properly.', at: null, checkpoint: true,
         enter: function (mm) {
           K.lock(false); if (mm.retry) { K.be('mara', sp('booth', 0, 5)); mm.told = { odell: mem().odell }; } K.person(mm, 'jonah', sp('booth', 0, 5)); K.gone(mm, 'odell'); var o = mem().odell, others = ['A', 'B', 'C'].filter(function (k) { return k !== o; }), seq = [others[0], others[1], others[0], o];
-          K.lock(true); K.say(mm, 'watch', { then: function next() { var i = mm.cam = (mm.cam || 0) + 1; if (K.now !== mm) return; if (i > 4) { K.say(mm, 'known', { then: function () { mm.known = true; } }); return; } RP.emit('camera', WHERE[seq[i - 1]]); K.say(mm, 'place' + seq[i - 1], { prio: 2, then: function () { if (K.now === mm) K.say(mm, 'cam' + i, { do: DO, then: next }); } }); } });
+          K.lock(true); K.say(mm, 'watch', { then: function next() { var i = mm.cam = (mm.cam || 0) + 1; if (K.now !== mm) return; if (i > 4) { K.say(mm, 'known', { then: function () { mm.known = true; } }); return; } RP.emit('camera', { place: seq[i - 1], cam: i }); K.say(mm, 'place' + seq[i - 1], { prio: 2, then: function () { if (K.now === mm) K.say(mm, 'cam' + i, { do: DO, then: next }); } }); } });
         },
         check: function (mm) { if (!mm.known) return false; K.lock(false); RP.emit('camera', null); return true; } },
 
