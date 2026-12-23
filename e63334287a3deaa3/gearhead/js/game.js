@@ -455,7 +455,7 @@
         var p = PAD[act.id], st = core.padState(act.id), cost = core.padCost(act.id);
         short = st === 'open' && S.cash < cost;
         if (st === 'locked') txt = esc(tr(p.name)) + ' · ' + tr('needs reputation level {n}', { n: p.lvl });
-        else txt = key + '<b>' + esc(tr(p.name)) + '</b> ' + money(cost) + ' · ' + esc(tr(p.desc));
+        else txt = key + '<b>' + esc(tr(p.name)) + '</b> ' + money(cost) + ' · ' + esc(padDesc(p));
         var entered = padWas !== act.id; padWas = act.id;
         // you walked onto it (it did not appear under you, and you did not just climb out of a car): it may buy, now or
         // when the cash comes in while you wait on it. One go each time you step on.
@@ -509,7 +509,7 @@
     var p = PAD[id], cost = core.padCost(id);
     if (S.cash < cost) { Au.sfx('deny'); if (!offerFor('pad', id)) toast(tr('You need {m} more: {p}', { m: money(cost - S.cash), p: tr(p.name) })); return; }   // with Buy now under the prompt, no toast
     if (p.big) {
-      confirmDlg(tr('{p}?', { p: tr(p.name) }), esc(tr(p.desc)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
+      confirmDlg(tr('{p}?', { p: tr(p.name) }), esc(padDesc(p)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
       return;
     }
     buyNow(id);
@@ -541,12 +541,13 @@
 
   // ---------- the old barn: the wrecks you rebuild by hand (rules js/barn.js, the work js/barnview.js)
   var barnV = GH.BarnView({
-    renderer: renderer, core: core, el: $('barn'), tr: tr, sfx: function (n, x) { Au.sfx(n, x); }, buzz: buzz, done: save, engine: function (on, rpm, load) { Au.engine(on, rpm, load); },
+    renderer: renderer, core: core, el: $('barn'), tr: tr, money: money, sfx: function (n, x) { Au.sfx(n, x); }, buzz: buzz, done: save, engine: function (on, rpm, load) { Au.engine(on, rpm, load); },
     drive: function (id) {   // out through the doors in the car you just finished
       var c = S.cars.filter(function (x) { return x.id === id; })[0], d = world.barnDoor; if (!c) return;
       spawnCar(c.uid, d.x + 1.5, d.z, Math.PI / 2); P.x = d.x; P.z = d.z; enterCar(); save();
     }
   });
+  function padDesc(p) { return tr(p.desc) + (p.id === D.BARN.need && !core.barn.open() ? ' ' + tr('It also opens the old barn.') : ''); }
   function openBarn() { if (barnV.open()) { barnMute = 0; keys = {}; eHeld = false; $('prompt').hidden = true; freeMouse(); Au.sfx('door'); } }
 
   // ---------- races
@@ -712,13 +713,14 @@
   function secondLine() {
     if (race.run || objBusy) return '';
     var js = core.jobs.today().map(function (j) { return j.i + j.n; }).join('|'); if (js !== jobSeen) { if (jobSeen) jobAt = performance.now(); jobSeen = js; }
-    var job = !!core.jobs.line(), a = aim && aim.pad ? core.padCost(aim.pad) : 0, b = core.barn.now();
+    var job = !!core.jobs.line(), a = aim && aim.pad ? core.padCost(aim.pad) : 0;
     if (job && (performance.now() - jobAt < 60000 || (P.mode === 'drive' && core.jobs.drop()))) return 'job';
-    if (core.barn.crates() > 0 && b && !b.m && !b.job && !b.nth && barnMute <= 90) return 'barn';   // the barn has just opened and you have not been in: that first, for a minute and a half
+    if (barnNew()) return 'barn';   // the barn has just opened and you have not been in: that first, for a minute and a half
     if (core.barn.crates() > 0 && !(a && S.cash + core.income() * 60 >= a) && !(job && barnMute > 90)) return 'barn';   // crates wait: say so, for a minute and a half of a visit if one of today's jobs waits too
     if (aim && (!job || (a && S.cash + core.income() * 60 >= a))) return 'pad';
     return job ? 'job' : S.obj >= D.OBJECTIVES.length - 1 ? 'pad' : '';
   }
+  function barnNew() { var b = core.barn.now(); return core.barn.crates() > 0 && !!b && !b.m && !b.job && !b.nth && barnMute <= 90; }
   // how long, in words short enough for the box; '' when it is too long to be of any use
   function soon(s) { s = Math.ceil(s); return !(s < 100 * 3600) ? '' : s < 60 ? s + ' s' : s < 3600 ? Math.ceil(s / 60) + ' min' : Math.floor(s / 3600) + ' h' + (s % 3600 >= 60 ? ' ' + Math.floor(s % 3600 / 60) + ' min' : ''); }
   // the next building in words: what it costs and when you will have that much at what comes in now; and how far along you are, 0 to 1
@@ -799,6 +801,7 @@
     var dp = core.jobs.drop(), jb = dp && P.mode === 'drive';   // the next box of parts (js/jobs.js)
     if (race.run) t = race.target();
     else if (jb) { t = dp; guideFor = 'job'; }
+    else if (second === 'barn' && barnNew()) { t = world.barnDoor; guideFor = 'barn'; gb = null; }   // just opened: the arrow goes there first
     else if (o) {
       if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed && (o.id !== 'lucky' || b.cust.lucky); })[0]; if (bl) t = L.BAYS[bl.i]; }
       if (o.id === 'gift') t = core.gift && world.giftAt ? world.giftAt : null;
@@ -862,7 +865,7 @@
     if (later.length && !anyOverlay()) { ev = later.concat(ev); later = []; }
     ev.forEach(function (e) {
       if (e.t === 'barnOpen' || e.t === 'crate') {   // the old barn: said once there is nothing in front of the town
-        barnMute = 0; if (barnV.isOpen()) barnV.crate(); else if (anyOverlay()) later.push(e);
+        barnMute = 0; if (barnV.isOpen()) barnV.crate(); else if (anyOverlay() || (swoop && e.t === 'barnOpen')) later.push(e);
         else if (e.t === 'barnOpen') { banner(tr('The old barn is open!'), tr('Something rusty is waiting for you inside'), 'gold'); Au.sfx('fanfare'); }
         else toast(e.left > 1 ? tr('Old barn: {n} crates wait for you', { n: e.left }) : tr('A crate of parts came to the old barn'), 'gold');
       }
@@ -1290,7 +1293,7 @@
   function showDlg(html) { $('dlgBody').innerHTML = html; $('dlg').hidden = false; keys = {}; eHeld = false; }
   function closeDlg() { $('dlg').hidden = true; }
   function confirmDlg(title, body, yes, fn, cls) {
-    showDlg('<h2>' + esc(title) + '</h2><p>' + body + '</p><div class="acts"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
+    showDlg('<h2 data-noi18n>' + esc(title) + '</h2><p>' + body + '</p><div class="acts"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
     $('dNo').onclick = closeDlg; $('dYes').onclick = function () { closeDlg(); fn(); };
   }
   $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg') && !founding) closeDlg(); });
