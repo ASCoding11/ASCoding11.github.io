@@ -337,7 +337,8 @@
         if (i % 2) { k.solid(-14.5, za, 0.1, 1, 0, y + 1.05); k.solid(-25.95 - 3.4 * t, za, 0.1, 1.02, 0, y + 1.05, 0); } }
       k.solid(-22, -156, 7.5, 0.3, 0, 6);
       // white glass sides, the booth's windows under the high end, its name along the top
-      k.poly([[-14.55, 0.15, -139.6], [-14.55, 0.15, -156], [-14.55, 5.9, -156], [-14.55, 5.9, -155.6], [-14.55, 1.2, -139.6]], 'tsGlassS'); k.poly([[-25.95, 0.15, -139.6], [-25.95, 1.2, -139.6], [-29.4, 5.9, -155.6], [-29.5, 5.9, -156], [-29.5, 0.15, -156]].reverse(), 'tsGlassS');
+      k.poly([[-14.55, 0.15, -139.6], [-14.55, 0.15, -156], [-14.55, 5.9, -156], [-14.55, 5.9, -155.6], [-14.55, 1.2, -139.6]], 'tsGlassS'); k.poly([[-25.95, 0.15, -139.6], [-25.95, 1.2, -139.6], [-29.4, 5.9, -155.6], [-29.5, 5.9, -156], [-29.5, 0.15, -156]], 'tsGlassS');
+      [[-14.5, -14.5], [-25.98, -29.45]].forEach(function (e) { strut(k, [e[0], 1.2, -139.6], [e[1], 5.9, -155.6], 0.07, 'tsRed'); });
       k.wall(-29.5, -156, -14.5, -156, 0, 3.4, 'tsBooth'); k.box(-22, -155.9, 15, 0.7, 3.4, 5.9, 'tsWhite'); k.box(-22, -157.3, 15.4, 2.8, 3.2, 3.4, 'tsWarm', { under: true });
       scr([-15.4, -156.3, -28.6, -156.3], 3.7, 5.7, { kind: 'sign', s: 'TICKETS', off: 0.15, k: 1.2 }); scr([-28.6, -155.4, -15.4, -155.4], 5.0, 6.2, { kind: 'sign', s: 'TICKETS', off: 0.05, rim: 0 }); scr([-15.2, -158.7, -28.8, -158.7], 2.9, 3.25, { kind: 'stocks', off: 0.05, rim: 0.05 });
       // Father Duffy before his cross
@@ -346,6 +347,8 @@
       k.at(-13.6, -101.2, 0); k.box(0, 0, 3, 3, 0.15, 0.5, 'tsBench', { plain: true }); k.lathe(0, 0, [[0.95, 0.5], [0.95, 0.9], [0.75, 1.1], [0.75, 2.7], [0.95, 2.9], [0.95, 3.1]], 10, 'tsBench', { flat: true }); k.figure(0, 3.1, 0, 2.5, 'tsBronze', { arm: [0.5, 0.25] }); k.tube([[-0.95, 3.1, 0.75], [-0.75, 4.35, 0.5]], 0.03, 4, 'tsBronze'); k.at(); k.solid(-13.6, -101.2, 1, 1, 0, 5);
     },
     detail: function (k) { // rails up the steps
+      // the joints of the glass on both sides
+      for (var g = 1; g < 11; g++) { var t = g / 11, z = -139.6 - 16 * t, h = 1.2 + 4.7 * t; k.box(-14.53, z, 0.05, 0.05, 0.15, h, 'tsSteel', { plain: true }); k.box(-25.97 - 3.45 * t, z, 0.07, 0.05, 0.15, h, 'tsSteel', { plain: true }); }
       [-25.7, -21.5, -18, -14.8].forEach(function (x, j) { var top = j ? x : -29; k.tube([[x, 1.15, -139.7], [top, 5.9, -155.4]], 0.035, 5, 'tsSteel'); for (var i = 0; i < 5; i++) { var t = i / 4; k.tube([[x + (top - x) * t, 0.15 + 4.75 * t, -139.7 - 15.7 * t], [x + (top - x) * t, 1.15 + 4.75 * t, -139.7 - 15.7 * t]], 0.025, 4, 'tsSteel'); } }); }
   });
   S('tsGlassS', { kind: 4, tex: 'stucco', wall: '#e8dcd6', sp: '#c5c9cb', glow: 0.35, grit: 0, rough: 0.15 }); S('tsBooth', { kind: 1, bay: 1.35, fh: 3.4, w: 1.1, h: 1.3, sill: 1.0, n: 1, dep: 0.12, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#b3141e', mu: '#e8e4dc', bl: 0, lit: 12, e: 0.4 });
