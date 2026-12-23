@@ -57,7 +57,7 @@
   // the first thing the crosshair ray meets (world or a person), skipping the player and points behind the shoulder
   C.aimPoint = function (ray, maxT) {
     var p = RP.G.player, d = ray.dir, o = C.aimStart(ray, new T.Vector3());
-    var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT);
+    var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, maxT, { skip: RP.Combat.yours.skip });
     var e = RP.Combat.hitEnts(o, d, h ? h.t : maxT, p);
     if (e) return e.point;
     if (h) return new T.Vector3(h.x, h.y, h.z);
@@ -221,6 +221,7 @@
     return Math.min(f * 1.33, 2 * Math.atan(Math.tan(f * Math.PI / 360) * (4 / 3) / asp) * 180 / Math.PI);
   }
   C.narrowFov = narrowFov;
+  var KICK = 0.5 / (1 - Math.exp(-0.5));   // how far a kick climbs in all, times its size: as it always was at 60 frames a second
   C.update = function (dt, p) {
     var I = RP.In, d = RP.Player.def(p);
     // look
@@ -235,8 +236,8 @@
     // pulling down against the climb uses up what would have been given back
     if (C.recP > 0 && I.look.y > 0) C.recP = Math.max(0, C.recP - I.look.y * aimSlow * fr);
     // recoil kicks the view up; it recovers
-    C.pitch += C.kickP * Math.min(1, dt * 30); C.yaw += C.kickY * Math.min(1, dt * 30);
-    C.kickP *= Math.exp(-dt * 30); C.kickY *= Math.exp(-dt * 30);
+    // (what a frame adds is what it takes off the kick, so a gun climbs as far at 30 frames a second as at 60)
+    var kd = Math.exp(-dt * 30), ku = (1 - kd) * KICK; C.pitch += C.kickP * ku; C.yaw += C.kickY * ku; C.kickP *= kd; C.kickY *= kd;
     if (C.recHold > 0) C.recHold -= dt;
     else if (C.recP || C.recY) { var rk = 1 - Math.exp(-dt * 6.5), rp = (C.recP || 0) * rk, ry = (C.recY || 0) * rk; C.pitch -= rp; C.yaw -= ry; C.recP -= rp; C.recY -= ry; if (Math.abs(C.recP) < 1e-5) C.recP = 0; if (Math.abs(C.recY) < 1e-5) C.recY = 0; }
     C.pitch = M.clamp(C.pitch, -1.35, 1.2);

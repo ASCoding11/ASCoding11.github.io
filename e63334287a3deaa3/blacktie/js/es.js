@@ -109,7 +109,9 @@
     'Ease off near the rocks, the piers and the other boats.': 'Afloja cerca de las rocas, los muelles y los otros barcos.',
     'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
-    'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Checkpoint': 'Punto de control',
+    'Back on your feet': 'De nuevo en pie', 'Back on dry land': 'De vuelta en tierra', 'The guards you took down stay down.': 'Los guardias que derrotaste siguen fuera de combate.',
+    'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Restart mission': 'Reiniciar misión', 'Go back': 'Volver',
+    'Quit to the title? Your progress in this mission will be lost.': '¿Salir al inicio? Perderás tu progreso en esta misión.', 'Start again from the beginning? Your progress in this mission will be lost.': '¿Empezar otra vez desde el principio? Perderás tu progreso en esta misión.', 'Checkpoint': 'Punto de control',
 
     // ---------------- settings ----------------
     'Language': 'Idioma', 'Graphics': 'Gráficos', 'Low (Chromebooks, phones)': 'Bajos (Chromebook, móvil)', 'Medium': 'Medios', 'High': 'Altos', 'The new graphics setting is applied when you press Done: the page reloads.': 'Los gráficos nuevos se aplican al pulsar Listo: la página se recarga.',

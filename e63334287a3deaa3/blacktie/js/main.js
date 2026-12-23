@@ -25,7 +25,7 @@
   RP.after = function (sec, fn) { later.push({ t: G.time + sec, fn: fn }); };
   function runLater() { for (var i = 0; i < later.length; i++) if (later[i].t <= G.time) { var f = later[i].fn; later.splice(i--, 1); f(); } }
   function clearWorld() {
-    later.length = 0; RP.Audio.clear();
+    later.length = 0; Run.due = null; RP.Audio.clear();
     G.ents.forEach(function (e) { if (e.actor) e.actor.dispose(); });
     if (G.mission && G.mission.def.clear) G.mission.def.clear();
     $('clock').hidden = true;
@@ -34,24 +34,25 @@
     RP.Combat.projs.forEach(function (p) { R.scene.remove(p.m); }); RP.Combat.projs = []; RP.Combat.noises = [];
     RP.Rag.list = []; RP.FX.smokes = []; RP.AI.forget();
   }
-  Run.start = function (id, fromStep) {
+  // back: free roam's spot to get up at, with the run as it was (see again below)
+  Run.start = function (id, fromStep, back) {
     var m = RP.missions.list[id]; if (!m) return;
     clearWorld(); RP.HUD.reset(); RP.In.reset();
     G.mission = { def: m, id: id, step: fromStep || 0, reinforce: m.reinforce, spawns: m.spawns, from: fromStep || 0 };
     var mm = G.mission;
     for (var k in m) if (typeof m[k] !== 'function' && !(k in mm)) mm[k] = m[k];
     // a checkpoint belongs to one run of one mission: a fresh start forgets it, a retry takes back what was true there
-    if (!fromStep) { Run.cp = 0; Run.cpPos = null; Run.cpS = null; Run.cpKit = null; if (Run.falls.at !== id + ':0') Run.falls = { at: '', n: 0 }; }
-    var was = fromStep ? Run.cpS : null;
+    if (!fromStep && !back) { Run.cp = 0; Run.cpPos = null; Run.cpS = null; Run.cpKit = null; if (Run.falls.at !== id + ':0') Run.falls = { at: '', n: 0 }; }
+    var was = fromStep || back ? Run.cpS : null;
     G.time = was ? was.time : 0; G.scale = 1; G.night = !!m.night; G.hitstop = 0; G.over = false;
     R.setAtmos(m.atmos);
     Run.stats = { takedowns: was ? was.takedowns : 0 };
-    var st = m.start;
+    var st = back || m.start;
     if (fromStep && m.steps[fromStep] && m.steps[fromStep].at && m.checkpointSpot) st = m.checkpointSpot;
     var p = RP.Player.create(st, m.loadout);
     if (m.armour) p.armour = m.armour;
     if (was && Run.cpKit) { p.armour = Math.max(p.armour, Run.cpKit.armour); for (var w in Run.cpKit.mods) if (p.inv[w]) p.inv[w].mods = Object.assign({}, Run.cpKit.mods[w]); var cw = p.cur; if (p.inv[cw] && p.inv[cw].mods) { p.cur = 'fists'; RP.Player.equip(p, cw, true); } }   // the mods and armour you had there
-    p.graceT = fromStep ? G.time + 2.5 : 5;   // (nobody spots you from afar while the title is still up)
+    p.graceT = back ? G.time + 5 : fromStep ? G.time + 2.5 : 5;   // (nobody spots you from afar while the title is still up)
     RP.Cam.reset(p);
     RP.Alert.reset(m.alert);
     m.setup(mm);
@@ -69,11 +70,11 @@
       if (Run.cpPos) { p.pos.copy(Run.cpPos); p.yaw = Run.cpYaw; RP.Cam.reset(p); }
       // guards spawned by earlier waves are gone at a checkpoint
       if (mm.waveGuards) mm.waveGuards.forEach(function (list, wi) { if (wi < fromStep - 1) list.forEach(gone); });
-      // and so are the posted ones you had dealt with, and the groups that had come for you
-      if (was && was.down) { G.guards.forEach(function (g) { if (g.no != null && was.down.indexOf(g.no) >= 0) gone(g); }); RP.Alert.groups = was.groups || 0; }
     }
+    // and so are the posted ones you had dealt with, and the groups that had come for you
+    if (was && was.down) { G.guards.forEach(function (g) { if (g.no != null && was.down.indexOf(g.no) >= 0) gone(g); }); RP.Alert.groups = was.groups || 0; }
     enterStep(mm);
-    if (!fromStep) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
+    if (!fromStep && !back) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
     R.warm();
     RP.Music.start(); G.paused = false; G.running = true; sound(); keep();
@@ -93,11 +94,18 @@
     var m = RP.missions.list[id]; if (!m) return; if (RP.test) return Run.start(id, step);   // (the checks step the game by hand, at once)
     window.LoadScreen.again({ line: m.title, say: 'Setting the scene' }).then(function () { Run.start(id, step); window.LoadScreen.done(); });
   };
+  // what this run has done so far, and what is carried: for a checkpoint, and for getting up again in free roam
+  function mark(mm) {
+    var lost = losses();
+    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, eased: RP.Locker ? RP.Locker.eased() : true, goals: RP.Goals ? RP.Goals.keep() : null };
+    Run.cpKit = { armour: G.player.armour, mods: {} };
+    for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);
+  }
   function enterStep(mm) {
     var s = mm.def.steps[mm.step]; if (!s) return;
     RP.HUD.objective(s.text, s.sub);
     G.objPos = s.at ? new T.Vector3(s.at.x, s.at.y || 0, s.at.z) : null;
-    if (s.checkpoint) { var lost = losses(); Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, eased: RP.Locker ? RP.Locker.eased() : true, goals: RP.Goals ? RP.Goals.keep() : null }; Run.cpKit = { armour: G.player.armour, mods: {} }; for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods); if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
+    if (s.checkpoint) { Run.cp = mm.step; Run.cpPos = G.player.pos.clone(); Run.cpYaw = G.player.yaw; mark(mm); if (mm.step > 0) RP.emit('toast', 'Checkpoint'); if (G.running) keep(); }
     if (s.enter) s.enter(mm);
     if (mm.step > 0) RP.Audio.ui('objective');
   }
@@ -145,15 +153,28 @@
     if (Run.interact && p.pos.distanceTo(Run.interact.p) < Run.interact.r) { var f = Run.interact.fn; Run.interact = null; f(); }
   });
   RP.on('guardDown', function (g, info) { if (info && info.takedown) Run.stats.takedowns++; });
+  // Free roam has no failing: a fall, or a launch lost out at sea, and you are back at the nearest safe place (the mission's
+  // `safe`: no guard still standing within 35 m of it or in sight), the guards you took down still down, the clock running on
+  function again(title, why) {
+    var mm = G.mission, p = G.player, up = G.guards.filter(function (g) { return g.alive && g.no != null; }), best = null, bd = 1e9; if (G.over) return;
+    mm.def.safe.forEach(function (k) {
+      var s = RP.map.spots[k] || k, d = Math.hypot(s.x - p.pos.x, s.z - p.pos.z); if (d > bd) return;
+      if (up.some(function (g) { return [g.post].concat(g.patrol || []).some(function (q) { var y = q === g.post && g.ty.stay ? g.pos.y : W.terrainH(q.x, q.z), r = Math.hypot(q.x - s.x, q.z - s.z); return r < 35 || r < 70 && W.los(q.x, y + 1.6, q.z, s.x, s.y + 1.6, s.z); }); })) return;
+      bd = d; best = s;
+    });
+    mark(mm); Run.start(mm.id, 0, best || mm.def.start);
+    RP.HUD.card(title || 'Free roam', title ? 'Back on dry land' : 'Back on your feet', why || 'The guards you took down stay down.', 5.5);
+  }
+  function fell(title, why) { if (G.mission.def.safe) Run.due = function () { again(title, why); }; else finish(false, title, why); }   // (between two frames: it changes the whole world)
   // Quiet help on Easy and Normal: fall at the same checkpoint again and again, and their hits hurt a little less each
   // time. Not in a job, whose medals are the same for everyone
   Run.falls = { at: '', n: 0 };
   Run.mercy = function () { var m = G.mission; return !m || m.def.job || RP.settings.difficulty === 'hard' || Run.falls.at !== m.id + ':' + (Run.cp || 0) ? 1 : 1 - 0.12 * Math.min(4, Run.falls.n); };
-  RP.on('playerDead', function () { var at = G.mission.id + ':' + (Run.cp || 0); Run.falls = { at: at, n: Run.falls.at === at ? Run.falls.n + 1 : 1 }; RP.after(2.6, function () { finish(false); }); });
+  RP.on('playerDead', function () { var at = G.mission.id + ':' + (Run.cp || 0); Run.falls = { at: at, n: Run.falls.at === at ? Run.falls.n + 1 : 1 }; RP.after(2.6, function () { fell(); }); });
   // the end of a try for another reason than a fall: a moment to see it happen, then the results with what went wrong
   Run.lose = function (title, why) {
     var mm = G.mission; if (G.over || !mm || mm.losing) return;
-    mm.losing = true; RP.after(1.8, function () { finish(false, title, why); });
+    mm.losing = true; RP.after(1.8, function () { fell(title, why); });
   };
   // a launch finished out at sea has nowhere to let you off, whatever the mission; and a step that needs a launch
   // (`boat: true`) can't be done once the one waiting there is a wreck
@@ -221,7 +242,7 @@
     if (el.type === 'range') { if (d > 0) el.stepUp(); else el.stepDown(); el.dispatchEvent(new Event('change', { bubbles: true })); return true; }
     return false;
   }
-  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#lockerDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #resMenu, #noteOk'); if (b) b.click(); }
+  function goBack() { var scr = curScreen(), b = scr && scr.querySelector('#lockerDone, #missionsBack, #setBack, #ctlBack, #mapBack, #pResume, #resMenu, #noteOk'); if (asked && scr.id === 'pause') b = $('pNo'); if (b) b.click(); }
   var mp = { dir: '', t: 0, a: false, b: false };
   function menuPad(dt) {
     if (!curScreen() || !navigator.getGamepads) return;
@@ -264,7 +285,7 @@
     if (!G.running || G.over) return;
     G.paused = on; sound();
     if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
-    if (on) pauseText();
+    if (on) { ask(); pauseText(); }
     showScreen(on ? 'pause' : null);
     if (on) unlockPointer(); else lockPointer();
   }
@@ -275,10 +296,17 @@
     mapFrom = from; G.paused = true; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false);
     showScreen('map'); unlockPointer(); RP.Map.open();
   }
+  // the pause screen asks before it throws a run away: the question takes the menu's place, Go back (or Esc) is the safe answer
+  var asked = null;
+  function ask(q, yes, go, by) {
+    var b = $('pAsk'), m = b.previousElementSibling; b.hidden = !q; m.hidden = !!q; $('pRestart').hidden = !Run.cp;
+    if (q) { b.firstChild.textContent = RP.t(q); $('pYes').textContent = RP.t(yes); $('pYes').onclick = function () { asked = null; go(); }; asked = [q, yes, go, by]; $('pNo').focus({ preventScroll: true }); }
+    else { if (asked) asked[3].focus({ preventScroll: true }); asked = null; }
+  }
   function pauseText() { $('pObj').textContent = RP.again(RP.HUD.obj.text); $('pHint').textContent = RP.again(RP.HUD.obj.sub); if (RP.Goals) RP.Goals.paused(); }
   RP.on('wantPause', function () { pause(true); });
   // the EN | ES switch: lang.js turns the page's own text over; what was put together here is made again
-  document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) pauseText(); });
+  document.addEventListener('backroom:lang', function () { offer(); listMissions(); if (G.running) { pauseText(); if (asked) ask.apply(null, asked); } });
 
   // the missions, with what has been done in each (made again whenever the screen opens)
   function listMissions() {
@@ -306,10 +334,12 @@
     $('missionsBack').onclick = function () { showScreen('title'); };
     $('pResume').onclick = function () { pause(false); };
     $('pRestart').onclick = function () { Run.start(G.mission.id, Run.cp || 0); };
+    $('pAgain').onclick = function () { var go = function () { Run.start(G.mission.id, 0); }; if (G.mission.def.job) go(); else ask('Start again from the beginning? Your progress in this mission will be lost.', 'Restart mission', go, this); };
+    $('pNo').onclick = function () { ask(); };
     $('pSettings').onclick = function () { openSettings('pause'); };
     $('pMap').onclick = function () { openMap('pause'); }; $('mapBack').onclick = function () { pause(mapFrom === 'pause'); };
     $('pControls').onclick = function () { openControls('pause'); };
-    $('pQuit').onclick = function () { G.running = false; G.paused = true; toTitle(); };
+    $('pQuit').onclick = function () { ask('Quit to the title? Your progress in this mission will be lost.', 'Quit to title', function () { G.running = false; G.paused = true; toTitle(); }, this); };
     $('resMenu').onclick = function () { G.running = false; toTitle(); };
     $('noteOk').onclick = function () { try { localStorage.setItem('blacktie:note', '1'); } catch (e) {} showScreen('title'); };
     if (RP.touch) { $('tPause').addEventListener('click', function () { pause(true); }); $('tMap').addEventListener('click', function () { openMap(null); }); }
@@ -369,12 +399,13 @@
     tick(dt);
   }
   function tick(dt) {
+    if (Run.due) { var due = Run.due; Run.due = null; due(); }
     RP.In.update(dt);
     RP.In.edges();
     menuPad(dt);
     var p = G.player;
     if (G.running && p) {
-      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls' || sc.id === 'map')) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight)
+      if (RP.In.take('pause')) { var sc = curScreen(); if (G.paused && sc && (sc.id === 'settings' || sc.id === 'controls' || sc.id === 'map' || asked)) goBack(); else pause(!G.paused); }   // (Esc in Settings goes back to the pause menu, not into the fight; and from its question to its menu)
       if (RP.In.take('map')) { var on = curScreen(); if (!on) openMap(null); else if (on.id === 'map') goBack(); else if (on.id === 'pause') openMap('pause'); }
       if (!G.paused) {
         // V: first person on and off (taken here, once per press: by the time the camera updates, the presses of

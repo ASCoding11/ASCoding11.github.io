@@ -67,11 +67,18 @@
     return best;
   };
 
+  // Bullets go through balustrades and railings, as you can see through them, both ways; only the one the player has taken cover
+  // behind still keeps other people's out. (Feet, thrown and launched things and the camera meet them as before.) For W.ray's skip
+  C.through = function (b, shooter) {
+    var p = RP.G.player; return (b.kind === 'balustrade' || b.kind === 'railing') && !(p && p.cover && p.cover.box === b && shooter !== p);
+  };
+  C.theirs = { noWater: true, skip: function (b) { return C.through(b, null); } }; C.yours = { noWater: true, skip: function (b) { return C.through(b, RP.G.player); } };
+
   // ------------------------------------------------------------------ bullets
   // C.fire(shooter, origin, dir (unit), def, opts) -> {point, ent?} ; opts.muzzle: where the tracer starts, when not at origin
   C.fire = function (shooter, origin, dir, def, opts) {
     opts = opts || {};
-    var pellets = def.pellets || 1, last = null;
+    var pellets = def.pellets || 1, last = null, gaps = { skip: function (b) { return C.through(b, shooter); } };
     for (var p = 0; p < pellets; p++) {
       var d = dir.clone();
       if (pellets > 1 || opts.spread) {
@@ -81,7 +88,7 @@
         d.addScaledVector(u, Math.cos(a) * r).addScaledVector(v, Math.sin(a) * r).normalize();
       }
       var maxT = def.range ? def.range[1] * 2.2 : 300;
-      var wh = W.ray(origin.x, origin.y, origin.z, d.x, d.y, d.z, maxT);
+      var wh = W.ray(origin.x, origin.y, origin.z, d.x, d.y, d.z, maxT, gaps);
       var eh = C.hitEnts(origin, d, wh ? wh.t : maxT, shooter);
       var end;
       if (eh) {

@@ -109,7 +109,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 .card.tall>.row{margin-top:16px}
 @media (max-height:620px){ #title .menu{display:grid;grid-template-columns:1fr 1fr} #title .menu>*{grid-column:1/-1} #title .menu>:is(#btnSettings,#btnControls){grid-column:auto;padding-left:12px;padding-right:12px} }
 @media (max-height:620px) and (orientation:portrait){ #title p{display:none} #title h1{margin-bottom:22px} }
-#pause .card{max-width:380px;text-align:center} #pause h2{margin-bottom:4px} #pause .menu{align-items:stretch}
+#pause .card{max-width:380px;text-align:center} #pause h2{margin-bottom:4px} #pause .menu{display:grid;grid-template-columns:1fr 1fr;align-items:stretch} #pause .menu :is(.primary,p,#pYes,#pRestart,#pAgain){grid-column:1/-1} #pause .menu .btn{padding-left:12px;padding-right:12px} .menu[hidden]{display:none!important} #pAsk p{margin:0 0 8px;font-size:15px;line-height:1.45}
 #pObj{font-weight:600;font-size:15px} #pHint{font-size:13.5px;line-height:1.45;color:var(--ink-dim);margin:4px 0 16px}
 @media (max-width:1080px){ #missionList{grid-template-columns:1fr 1fr} #missions .wrap{width:min(820px,100%)} }
 @media (max-width:640px){ #missionList{grid-template-columns:1fr} #title{background:linear-gradient(0deg,rgba(10,15,28,.9),rgba(10,15,28,.72) 52%,rgba(10,15,28,0) 92%)} .card{padding:18px} .set{grid-template-columns:1fr} .set input[type=checkbox]{margin-bottom:4px} .title h1 b{font-size:92px} }
@@ -124,7 +124,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
   .title{inset:0;max-width:none;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:0 max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left));left:0}
   .title h1 b{font-size:92px} .title h1 span{font-size:26px} .title h1 em{font-size:13px;margin-bottom:10px} .title p{margin:12px 0 0;font-size:14px}
   .title .menu{align-items:stretch;gap:7px} .title .btn{min-height:42px;padding:8px 24px}
-  #pause .card{max-width:520px} #pause .menu{display:grid;grid-template-columns:1fr 1fr} #pause .menu :is(.primary,#pRestart){grid-column:1/-1} #pHint{margin-bottom:10px}
+  #pause .card{max-width:520px} #pause .menu :is(#pRestart,#pRestart:not([hidden])+#pAgain){grid-column:auto;font-size:13.5px;line-height:1.15} #pHint{margin-bottom:10px}
   #resName{font-size:32px;margin-bottom:8px} #resRows{margin-bottom:12px} #resRows div{padding:6px 2px}
 }
 
@@ -418,10 +418,11 @@ if (!window.BT_LOCKED) LoadScreen.open({
 <div class="screen" id="pause" hidden><div class="card">
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div><div id="pGoals" class="gbox" hidden></div>
   <div class="menu">
-    <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button>
+    <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pAgain">Restart mission</button>
     <button class="btn" id="pMap">Map</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
+  <div class="menu" id="pAsk" hidden><p></p><button class="btn primary" id="pNo">Go back</button><button class="btn" id="pYes"></button></div>
 </div></div>
 
 <div class="screen" id="results" hidden><div class="card" style="max-width:420px">
