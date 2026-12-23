@@ -9,7 +9,7 @@ if os.environ.get('NONE'): open(OUT, 'w').write(HEAD + '};\n'); sys.exit()
 from tile import bld
 from scipy.spatial import cKDTree
 # newer than the scan, rebuilt since, or their own tops are better than flat boxes
-NOT = set('boards156 east17_33 pennLot madison1 madison11 xi west18_515 penn2 greySteps14 redCorner14 garden iac dream zaha baruch pier57 chelseaPiers chelseaPiersNorth sixthLace east30_15 splinters spreadTower bronzeCrown toyTower bandHotel seminary seminaryWest mall33 farley market londonTerrace conEd zeckendorf appellate armory nyLife metLife flatiron empireState cubes14'.split())
+NOT = set('masons71 parkNorth60 maritimeHotel boards156 east17_33 pennLot madison1 madison11 xi west18_515 penn2 greySteps14 redCorner14 garden iac dream zaha baruch pier57 chelseaPiers chelseaPiersNorth sixthLace east30_15 splinters spreadTower bronzeCrown toyTower bandHotel seminary seminaryWest mall33 farley market londonTerrace conEd zeckendorf appellate armory nyLife metLife flatiron empireState cubes14'.split())
 X0, Z0, W, D = -1500, -1300, 4400, 8500; raw = np.frombuffer(gzip.open(sys.argv[1] + '.bin').read(), np.uint16); LT = raw[:W * D].reshape(D, W) / 50.; LN = json.load(open(sys.argv[1] + '.json'))
 mine = set(re.findall(r"'(\w+)'", ''.join(open(J + f).read() for f in os.listdir(J) if re.match(r'(chelsea|soho).*\.js$', f) and not re.match(r'chelsearoofs|sohofronts|sohorows|chelsea(rows|lofts|houses)\.js', f))))
 cuts = [(*c[:2], c[2] if len(c) > 2 else 2, i) for i, o in enumerate(LN) for c in o[3]]; CT = cKDTree([c[:2] for c in cuts]); out = collections.defaultdict(list); seen = 0
