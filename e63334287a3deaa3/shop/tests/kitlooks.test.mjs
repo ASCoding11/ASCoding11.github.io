@@ -14,6 +14,8 @@ const GAMES = fs.readdirSync(BR).filter(d => { try { return / data-looks="/.test
 
 // How to get a game ready and to its title screen, and what must come out the same whatever is worn. Each runs in the page.
 const HOOK = {
+  beatvault: { ready: () => !!window.__bv, title: () => __bv.menu('lv'),   // the bot's own presses through the real loop, drawn as it goes
+    same: () => { const L = BV.compile(BV.LEVELS[0]), s = BV.solve(L, { cap: 400 }), r = __bv.runFake(0, s.inputs, 59, 14.01); __bv.render(performance.now(), 0.016); return JSON.stringify(r); } },
   rollaway: { ready: () => !!window.__ra, title: () => { save.how = true; __ra.freeze(false); G.paused = false; showOverlay('menu'); renderMenu(); },
     same: () => { __ra.freeze(false); __ra.startRun(false, 77); __ra.bot(true); G.snapAt = 900; G.snap = null; __ra.run(9, 30, false); return G.snap + ' ' + P.R; } }
 };
@@ -50,7 +52,7 @@ const PART = {
     await p.evaluate(g => __lockers[g].close(), game);
     for (const [w, h] of [[1366, 768], [390, 844], [844, 390], [360, 640]]) {
       await p.setViewportSize({ width: w, height: h }); await p.evaluate(H.title); await p.waitForTimeout(250); const at = `${game} ${w}x${h}`;
-      const m = await p.evaluate(g => { const b = __lockers[g].button(); if (!b) return 'no button'; b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return { in: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, top: b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), tall: r.height }; }, game);
+      const m = await p.evaluate(g => { const b = __lockers[g].button(); if (!b) return 'no button'; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return { in: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, top: b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)), tall: r.height }; }, game);
       ok(m.in && m.top && m.tall >= 30, at + ': the Locker button is there to press', m); if (process.env.SHOTS) await p.screenshot({ path: path.join(process.env.SHOTS, `title-${game}-${w}.png`) });
       await p.evaluate(g => __lockers[g].button().click(), game); await p.waitForTimeout(350);
       const o = await p.evaluate(() => { const c = document.querySelector('.lk-card'); if (!c || !c.getClientRects().length) return 'not open'; const out = [...c.querySelectorAll('button')].filter(b => !b.closest('.lk-grid')).filter(b => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1; }).map(b => b.textContent), g = document.querySelector('.lk-grid').getBoundingClientRect(); return { out, wide: document.documentElement.scrollWidth > innerWidth + 1, tiles: g.height }; });

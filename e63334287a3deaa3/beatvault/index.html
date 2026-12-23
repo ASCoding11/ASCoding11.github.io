@@ -170,7 +170,7 @@ body.touch #cpBtns:not([hidden]){display:flex!important}
 body.touch.prac #hint{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 70px)}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="beatvault" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="beatvault" data-name="Geometry Run" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="beatvault" data-name="Geometry Run" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 </head>
 <body>
 <!-- Geometry Run (formerly Beatvault; the folder, storage keys and stats id keep that name): a one-button rhythm runner on
@@ -1976,6 +1976,10 @@ var BV = (function () {
     return (sprCache[key] = c);
   }
   var TRAIL = { pts: [] };   // afterimages: where the box was, every few rule steps
+  // What the Locker's looks change (locker.js, fetched only for someone who may see them): each a function while one is worn,
+  // null when plain. They only draw: trail(S, time) instead of the afterimages; body(S, form, colour, side, still, pulse)
+  // instead of the box (already moved, turned and squashed); crash(S) instead of its burst; after(dt) once a picture.
+  var LOOK = { trail: null, body: null, crash: null, after: null };
   function drawPlayer(L, S, time) {
     var k = S.k, hs = k.hs, X = sx(S.x), Y = sy(S.y), f = S.f, gs = S.gs, ang = 0, sqx = 1, sqy = 1, col = C.gate[f] || C.gate.hop, i;
     var still = SET.fx, pl = still ? 0 : FX.pulse;
@@ -1989,15 +1993,17 @@ var BV = (function () {
     }
     var side = hs * 2 * U, img = boxSprite(col, side), pad = (img.width - Math.round(side)) / 2;
     // afterimages
+    if (LOOK.trail) LOOK.trail(S, time);
     ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, U * 0.04);
-    var np = TRAIL.pts.length, show = still ? 2 : 5;
+    var np = LOOK.trail ? 0 : TRAIL.pts.length, show = still ? 2 : 5;
     for (i = 1; i <= show && i <= np; i++) { var tp = TRAIL.pts[np - i]; var a = (1 - i / (show + 1)) * 0.4; ctx.globalAlpha = a; var s2 = side * (1 - i * 0.06); ctx.strokeRect(sx(tp[0]) - s2 / 2, sy(tp[1]) - s2 / 2, s2, s2); }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     // the box, squashed from the side it stands on
     var oy = (f === 'hop' || f === 'spring' || f === 'flip') ? (1 - sqy) * hs * U * gs : 0, w = img.width * sqx, h = img.height * sqy;
     ctx.save(); ctx.translate(X, Y + oy); if (ang) ctx.rotate(ang);
-    ctx.drawImage(img, -w / 2, -h / 2, w, h);
-    if (pl > 0.02) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = pl * 0.45; ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    if (LOOK.body) { ctx.scale(sqx, sqy); LOOK.body(S, f, col, side, still, pl); }
+    else ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    if (pl > 0.02 && !LOOK.body) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = pl * 0.45; ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
     ctx.restore();
     void pad;
     if (GAME.showHit) {
@@ -2174,8 +2180,8 @@ var BV = (function () {
     GAME.deadAt = performance.now();
     musicStop(); sfx('die');
     var n = SET.fx ? 8 : 18;
-    emit(S.x, S.y, n, 7, 0.55, [0, 1, 2, 6], 16, 0.16);
-    ringFx(S.x, S.y, C.gate[S.f] || C.gate.hop, 0.3, 1.2);
+    if (LOOK.crash) LOOK.crash(S);
+    else { emit(S.x, S.y, n, 7, 0.55, [0, 1, 2, 6], 16, 0.16); ringFx(S.x, S.y, C.gate[S.f] || C.gate.hop, 0.3, 1.2); }
     if (!SET.fx) SHAKE.t = 0.22;
     var r = rec(GAME.meta.id), pct = BV.progress(GAME.L, S);
     if (GAME.mode === 'play') { r.a = (r.a || 0) + 1; if (pct > r.b) { r.b = pct; if (pct >= 10) toast(TX('New best: {p}%', { p: pct })); } saveAll(); }
@@ -2288,7 +2294,7 @@ var BV = (function () {
     ctx.setTransform(1, 0, 0, 1, shx, shy);
     drawLevel(L, S, time, beat, pulse, { won: GAME.won ? Math.min(1, (now - GAME.wonAt) / 700) : 0 });
     if (S && !S.dead && GAME.state !== 'menu') drawPlayer(L, S, time);
-    stepParticles(dt); drawParticles(); drawRingFx(dt);
+    stepParticles(dt); drawParticles(); drawRingFx(dt); if (LOOK.after) LOOK.after(dt);
     if (S && GAME.mode === 'practice') drawCheckpoints();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (DEBUG && S) { ctx.fillStyle = '#fff'; ctx.font = 14 * DPR + 'px monospace'; ctx.fillText('fps ' + FPS.toFixed(0) + ' x ' + S.x.toFixed(2) + ' y ' + S.y.toFixed(2) + ' vy ' + S.vy.toFixed(2) + ' ' + S.f + (S.grounded ? ' G' : '') + ' n ' + S.n, 10 * DPR, VH - 10 * DPR); }
@@ -2745,6 +2751,9 @@ var BV = (function () {
   requestAnimationFrame(frame);
 
   // Test hook for automated browsers only (never present for players): read state, drive inputs, step frames.
+  // for locker.js: how the game draws, never how it plays
+  window.GeoLooks = { LOOK: LOOK, ctx: ctx, C: C, sx: sx, sy: sy, unit: function () { return U; }, still: function () { return !!SET.fx; }, tabs: function () { return $('tabLv').parentNode; }, ui: function () { audioInit(); sfx('ui'); } };
+
   if (TEST) window.__bv = {
     BV: BV, GAME: GAME, SAVE: SAVE, SET: SET, EDIT: EDIT, ED: ED,
     start: function (i, mode) { startLevel(levelMeta(i), { mode: mode || 'play' }); },
