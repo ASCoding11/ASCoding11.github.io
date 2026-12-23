@@ -13,7 +13,7 @@ jonah: I know. I'm bringing his car.
   > Ya sé. Estoy llevando su auto.
 odell phone: His car's impounded.
   > Su auto está en el depósito.
-jonah: It's a bit impounded.
+jonah: It's kind of impounded.
   > Está un poquito en el depósito.
 [do start]
 jonah: Come on, old lady. Come on, come on—

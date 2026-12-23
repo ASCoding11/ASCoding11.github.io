@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, S = RP.Shopfront = {}, VERSION = 5;
+  var T = THREE, S = RP.Shopfront = {}, VERSION = 8;
   // look  rooms (tools/tex/rooms.py, a = 0)  opens-closes (24: midnight; several: some shops one, some another)  fronts (FRONTS; posh streets take the capitals' line)  display  picture on the glass (tools/signs/make.js ICONS, -: none)  gate at night, of ten
   S.KINDS = [
     'none a 0-24 d 0 - 0',
@@ -178,6 +178,19 @@
   S.data = function () { return bytes('assets/city/shops.bin?v=' + VERSION).then(read).catch(function (e) { console.warn('shops', e); }); };   // which shops there are: before the first tile
   S.load = function () { return sheets().catch(function (e) { console.warn('signs', e); }).then(goods).catch(function (e) { console.warn('windows', e); }); };   // the lettering: can come after the title (plain boards until then)
 
+  // SoHo's iron fronts are built by hand (V.IRON, villages.js) and their plain buildings left out of the tiles, but which shops they have is in shops.bin all the
+  // same. Each becomes a front of its tile again, without walls (wall: -1) and with `iron`: { n bays, e: the width of the end piers, d: which bays have doors, c: its paint }.
+  var irons = null;
+  function hand(t, D) {
+    var V = RP.Villages; if (!V || !V.IRON) return;
+    if (!irons) { irons = []; V.IRON.forEach(function (G, gi) { G.forEach(function (q) { q[8].forEach(function (v, i) { if (i % 2) return; var e = V.side(q[3], v), a = e[0], b = e[1]; irons.push({ x: a[0], z: a[1], x1: b[0], z1: b[1], H: q[4], n: q[8][i + 1], d: gi + i, c: q[7], g: 5, e: 0.42 }); }); }); }); (V.GRAND || []).forEach(function (o) { irons.push({ x: o.a[0], z: o.a[1], x1: o.b[0], z1: o.b[1], H: o.H, n: o.n, d: o.d || 0, c: o.c, g: o.g, e: o.e }); }); }
+    irons.forEach(function (h) {
+      var mx = (h.x + h.x1) / 2 - t.x0 - 128, mz = (h.z + h.z1) / 2 - t.z0 - 128, L = Math.hypot(h.x1 - h.x, h.z1 - h.z), f = null, best = 3; if (Math.abs(mx) > 150 || Math.abs(mz) > 150) return;
+      D.f.forEach(function (q) { var d = Math.hypot(q.x - mx, q.z - mz) + Math.abs(q.L - L) * 0.5; if (d < best) { best = d; f = q; } }); if (!f) return;
+      var dx = (h.x1 - h.x) / L, dz = (h.z1 - h.z) / L; t.fronts.push({ x: h.x - t.x0 - 128, z: h.z - t.z0 - 128, dx: dx, dz: dz, nx: -dz, nz: dx, L: L, gh: h.g, H: h.H, b: -1, si: 2, a: f.a, areas: f.a.map(function (c) { return c ? head.areas[c - 1] : ''; }), cw: L / f.nc, shops: f.shops, ups: [], id: f.id, wall: -1, n: 0, iron: { n: h.n, e: h.e, d: h.d, c: h.c } });
+    });
+  }
+
   // ------------------------------------------------------------------ a tile's walls and their fronts
   S.tile = function (t) {
     if (!t.walls) return; var g = t.walls.geometry, B = t.wallBuf, n = B.byteLength / 32, A = new Float32Array(n * 2), I = new Int16Array(B), U16 = new Uint16Array(B), U8 = new Uint8Array(B), D = tiles && tiles[t.k], i, j; t.shopWall = null; t.fronts = [];
@@ -190,6 +203,7 @@
         for (k = i; k < j; k++) { A[k * 2] = f.base; A[k * 2 + 1] = U8[k * 32 + 23] & 128 ? f.nc : 0; W[k] = t.fronts.length; } t.fronts.push(o);
       }
     }
+    if (D) hand(t, D);
     g.setAttribute('aShop', new T.InstancedBufferAttribute(A, 2));
   };
   S.init = function () { RP.City.on('tile', S.tile); };   // (before anything else that listens for tiles)

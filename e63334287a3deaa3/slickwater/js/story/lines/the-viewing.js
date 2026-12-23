@@ -235,7 +235,7 @@ jonah: What's the pepper?
 nell: The pepper's pepper. Put it back.
   > La pimienta es pimienta. Ponla en su lugar.
 [wait 0.6]
-{?seven} fenn: Seven things. That's everything there was. I'm a bit frightened of you.
+{?seven} fenn: Seven things. That's everything there was. I'm a little afraid of you.
   > Siete cosas. Es todo lo que había. Me das un poco de miedo.
 {?!seven} fenn: It's enough. It isn't everything, but it's enough.
   > Alcanza. No es todo, pero alcanza.
