@@ -24,7 +24,7 @@
 
   // ------------------------------------------------------------------ where to go, and getting there
   K.goal = function (s, n) { if (TL.Hud) TL.Hud.goal(s ? s : null, n); };
-  K.reach = function* (p, r, text, o) { o = o || {}; if (text) K.goal(text); beam = { p: p, o: o }; if (TL.Hud) TL.Hud.mark('go', p); var P; while (true) { P = G.player; v0.set(p.x, p.y, p.z); var d = v0.distanceTo(P.cpos); if (d < r && (!o.stand || P.b.mode === 'ground')) break; if (o.each) o.each(d); yield 1 / 60; } beam = null; if (TL.Hud) TL.Hud.unmark('go'); if (!o.quiet) { TL.emit('reached', p); if (TL.Audio) TL.Audio.play('reach', { vol: .5 }); } };
+  K.reach = function* (p, r, text, o) { o = o || {}; if (text) K.goal(text); beam = { p: p, o: o }; if (TL.Hud) TL.Hud.mark('go', p); var P; while (true) { P = G.player; v0.set(p.x, p.y, p.z); var d = o.stand ? v0.distanceTo(P.cpos) : Math.hypot(p.x - P.cpos.x, (p.y - P.cpos.y) * .5, p.z - P.cpos.z); if (d < r && (!o.stand || P.b.mode === 'ground')) break; if (o.each) o.each(d); yield 1 / 60; } beam = null; if (TL.Hud) TL.Hud.unmark('go'); if (!o.quiet) { TL.emit('reached', p); if (TL.Audio) TL.Audio.play('reach', { vol: .5 }); } };
   // hoops of cord hung in the air: through one, on to the next
   function hoop(p, R, col) { var g = TL.Geo(), n = 26, i, k, a, pts; for (k = 0; k < 2; k++) { pts = []; for (i = 0; i <= n; i++) { a = i / n * 6.2832; var w = .13 * Math.sin(a * 9 + k * Math.PI), q = R + .13 * Math.cos(a * 9 + k * Math.PI); pts.push([Math.sin(a) * q, Math.cos(a) * q, w]); } g.use('sign', col, { glow: k ? .6 : 1.7 }).tube(pts, .075, 4); } var m = g.mesh({ cast: false }); m.position.set(p.x, p.y, p.z); return m; }
   K.course = function* (pts, o) {

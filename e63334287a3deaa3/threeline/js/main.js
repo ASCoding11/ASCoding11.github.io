@@ -42,7 +42,7 @@
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
     var L = G.level, P = G.player, l = G.actors, i; if (TL.Rag) TL.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (TL.Kit) TL.Kit.frame(dt); if (L.draw) L.draw(dt, real);
-    if (P) { TL.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 9 ? 84 : 40); } if (TL.Water) TL.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); TL.FX.update(dt, real); if (TL.soundFrame) TL.soundFrame(dt); if (TL.storyFrame) TL.storyFrame(G.paused ? 0 : real); if (TL.Audio) TL.Audio.frame(real); if (TL.Hud) TL.Hud.frame(real, dt); R.draw(real);
+    if (P) { TL.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); if (P.actor) P.actor.root.visible = P.actor.visibleFlag && !(TL.Cam.near > .5); R.followSun(P.cpos); R.shadowSpan(P.height > 9 ? 84 : 40); } if (TL.Water) TL.Water.update(dt); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); TL.FX.update(dt, real); if (TL.soundFrame) TL.soundFrame(dt); if (TL.storyFrame) TL.storyFrame(G.paused ? 0 : real); if (TL.Audio) TL.Audio.frame(real); if (TL.Hud) TL.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { TL.In.update(1 / 60); tick(1 / 60); } };
   H.go = function () { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }; H.halt = function () { cancelAnimationFrame(raf); raf = 0; };

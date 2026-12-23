@@ -26,7 +26,7 @@
   var wordT = 0; H.word = function (s) { el.combo.querySelector('span').textContent = TL.T(s); wordT = 1.4; el.combo.classList.add('on'); };
   H.card = function (sm, big, sec) { el.card.querySelector('small').textContent = sm ? TL.T(sm) : ''; el.card.querySelector('b').textContent = TL.T(big); el.card.classList.add('on'); cardT = sec || 3; };
   H.bars = function (on) { root.classList.toggle('cine', !!on); }; H.boss = function (f, name) { boss = f; bossHp = 1; el.bossn.textContent = f ? TL.T(name) : ''; };
-  H.sub = function (s, who, col) { if (!s || !TL.settings.subtitles) { el.subs.classList.remove('on'); return; } el.subs.querySelector('b').textContent = who || ''; el.subs.querySelector('b').style.color = col || PAPER; el.subs.querySelector('span').textContent = s; el.subs.classList.add('on'); };
+  H.sub = function (s, who, col) { if (!s || !TL.settings.subtitles) { el.subs.classList.remove('on'); root.classList.remove('talk'); return; } el.subs.querySelector('b').textContent = who || ''; el.subs.querySelector('b').style.color = col || PAPER; el.subs.querySelector('span').textContent = s; el.subs.classList.add('on'); root.classList.add('talk'); };
 
   function line(x0, y0, x1, y1, w, c) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); } function dot(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
   // where a place in the world is on the screen; at the edge with an angle if it is not in view
