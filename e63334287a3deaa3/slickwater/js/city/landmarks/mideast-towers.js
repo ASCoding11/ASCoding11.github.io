@@ -160,5 +160,6 @@
     var lm = L.list.filter(function (o) { return o.id === id; })[0], q = MORE[id], key = id + '+'; if (!lm) return; E.shopRow(key, q[0], q[1]); var add = function (k) { k.at(); E.shopDraw(k, key, q[2]); };
     lm.detail = lm.detail instanceof Array ? lm.detail.concat([add]) : lm.detail ? [lm.detail, add] : add;
   });
-  RP.Villages.GRAND = (RP.Villages.GRAND || []).concat(E.ROWS);   // (all of Midtown East's: this file is the first of ours after the Villages')
+  // and the two street fronts of crown730 on the other side of Fifth (midwest3.js, which is read before the Villages')
+  RP.Villages.GRAND = (RP.Villages.GRAND || []).concat(E.ROWS, [{ a: [567.83, -920.9], b: [567.83, -951.1], H: 9, n: 5, d: 0, c: 'black', g: 7.2, e: 1.1 }, { a: [567.7, -951.33], b: [518.4, -951.33], H: 9, n: 8, d: 0, c: 'black', g: 7.2, e: 1.45 }]);   // (all of Midtown East's: this file is the first of ours after the Villages')
 })();
