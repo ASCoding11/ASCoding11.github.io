@@ -3,11 +3,11 @@
  *
  * Anything that can be hit is in TW.G.foes (or the player): { c: middle (Vector3, kept up to date), r: radius, alive, hurt(dmg, hit) }
  * and, for machines made of parts, trace(o, d, maxT) -> { t, part } or null. hit = { kind, from, dir (unit), at, force, part, foe }.
- * Kinds: bolt heavy sprat beam punch slam dive arc rivet ram boil hook · bullet flame blow blast (theirs).
+ * Kinds: strike heavy punch shove oar hammer back slam whirl bolt axe net (ours) · blow spear ice stone arrow (theirs).
  */
 (function () {
   'use strict';
-  var T = THREE, M = TW.M, W = TW.W, F = TW.FX, G = TW.G, V3 = T.Vector3, C = TW.Combat = { shots: [], missiles: [], hits: 0 };
+  var T = THREE, M = TW.M, R = TW.R, W = TW.W, F = TW.FX, G = TW.G, V3 = T.Vector3, C = TW.Combat = { shots: [], hits: 0 };
   var NW = { noWater: true }, _d = new V3(), _v = new V3(), _w = new V3(), _o = new V3(), _r = { t: 0, foe: null, part: null, n: new V3() };
 
   // the first of G.foes a ray meets before maxT (r: extra thickness)
@@ -52,7 +52,7 @@
       s.p.addScaledVector(s.d, t);
       if (foe) { land(s, foe, null, null, wet); dead = true; } else if (h && !wet || wet) { land(s, null, n, h, wet); dead = true; }
       else if (dead && s.fuse) land(s, null, null, null, false);   // a fused shell bursts where it was timed to
-      if (dead) C.shots.splice(i, 1);
+      if (dead) { shed(s); C.shots.splice(i, 1); }
     }
   }
   function land(s, foe, n, h, wet) {
@@ -60,10 +60,10 @@
     if (foe) { var hit = { kind: s.kind, from: s.o, dir: s.d.clone(), at: at.clone(), force: s.force || 3, part: s.part, mine: mine }; if (mine) C.hit(foe, s.dmg, hit); else foe.hurt(s.dmg, hit); }
     if (h && h.box && h.box.hit) h.box.hit(s.dmg, s.kind, at, s.d);
     if (s.blast) C.blast(at, s.blast, s.dmg, { kind: s.kind, mine: mine, skip: foe, spark: true });
-    if (s.kind === 'flare' || s.kind === 'shell') { F.boom(at, (s.blast || 1.5) * .8, { noMark: !n || wet }); return; }
-    if (wet) { F.splash(at.x, at.y, at.z, s.heavy ? 1.3 : .5); if (TW.Audio) TW.Audio.at('splashS', at, { vol: .5 }); return; }
-    if (s.kind === 'bolt' || s.kind === 'heavy') { var k = s.heavy ? 1.9 : 1; F.arcs(at.x + nn.x * .1, at.y + nn.y * .1, at.z + nn.z * .1, k, s.heavy ? 5 : 2); F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, s.heavy ? 22 : 7, { col: [2.4, 4.6, 9], speed: 8 * k }); F.light(at, 14 * k * k, .16, [.5, .75, 1], 9 * k); if (!foe && n) F.mark(at.x, at.y, at.z, n.x, n.y, n.z, .55 * k, .4, 9); if (TW.Audio) TW.Audio.at(s.heavy ? 'heavyHit' : foe ? 'zapFoe' : 'zapWall', at); if (!foe && n && s.heavy) F.chips(at.x, at.y, at.z, n.x, n.y, n.z, 9, [.2, .18, .16]); }
-    else { F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, 5, { speed: 6 }); if (!foe && n) { F.puff(at.x, at.y, at.z, 1, { s0: .08, s1: .6, a: .4, life: .6 }); } if (TW.Audio && Math.random() < .6) TW.Audio.at(foe ? 'clank' : 'ricochet', at, { vol: .5 }); }
+    if (wet) { F.splash(at.x, at.y, at.z, .7); if (TW.Audio) TW.Audio.at('splashS', at, { vol: .5 }); return; }
+    if (s.kind === 'ice' || s.kind === 'stone') { var ice = s.kind === 'ice'; F.chips(at.x, at.y, at.z, nn.x, nn.y + .3, nn.z, 14, ice ? [.55, .72, .84] : [.25, .24, .22], { speed: 6 }); F.puff(at.x, at.y, at.z, 4, { s0: .2, s1: 1.5, a: .4, col: ice ? [.8, .88, .95] : [.4, .38, .35] }); if (TW.Audio) TW.Audio.at(ice ? 'iceBreak' : 'hamStone', at); return; }
+    F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, 3, { speed: 4 }); if (TW.Audio) TW.Audio.at(foe ? 'thud' : 'hamWood', at, { vol: .5 });
+    if (!foe && s.m) { s.m.position.copy(at).addScaledVector(s.d, -.75); s.m.quaternion.setFromUnitVectors(FW, s.d); C.stay(s.m); s.m = null; F.puff(at.x, at.y, at.z, 1, { s0: .08, s1: .6, a: .4, life: .6 }); }
   }
 
   // ------------------------------------------------------------------ a blast: everyone in a ball, less with distance
@@ -74,31 +74,17 @@
     TW.emit('blast', p, r, dmg, o); return n;
   };
 
-  // ------------------------------------------------------------------ missiles: sprats (ours) and rockets (theirs)
-  // o: { p, v, foe or to, dmg, r, mine, turn, speed, col }
-  C.launch = function (o) {
-    var m = Object.assign({ t: 0, turn: 7, speed: 95, dmg: 34, r: 3.4, life: 6, mine: true, wob: Math.random() * 9, delay: .16 }, o); m.p = o.p.clone(); m.v = o.v.clone(); m.trail = F.trail({ col: m.mine ? [.85, .84, .82] : [.35, .33, .32], w: .17, life: .95, n: 20, look: 2, a: .62, gap: .045 }); m.glow = F.halo({ pos: m.p, s: 1.3, far: .012, col: m.mine ? [5, 2.6, .8] : [5, 1.1, .3], k: 1 }); C.missiles.push(m); return m;
-  };
-  function stepMissiles(dt) {
-    for (var i = C.missiles.length - 1; i >= 0; i--) {
-      var m = C.missiles[i]; m.t += dt; var boom = m.t > m.life, foe = null;
-      if (m.t > m.delay) {
-        var tg = m.foe && m.foe.alive !== false && !m.foe.dead ? m.foe.aim || m.foe.c || m.foe.cpos : m.to; if (m.foe && !m.mine) tg = m.foe.cpos;
-        if (tg) { _v.subVectors(tg, m.p); var L = _v.length(); if (m.foe && m.foe.vel && m.mine) _v.addScaledVector(m.foe.vel, Math.min(1, L / m.speed) * .8); _v.normalize(); if (!m.to2) m.to2 = tg.clone(); else m.to2.copy(tg); _w.copy(m.v).normalize(); var tk = m.turn * (1 + m.t * 1.6); _w.lerp(_v, 1 - Math.exp(-tk * dt)).normalize(); var sp = m.v.length(); sp = M.damp(sp, m.speed, 3.5, dt); m.v.copy(_w).multiplyScalar(sp); if (L < sp * dt + (m.mine ? .8 : 1.1) + (m.foe && m.foe.r ? m.foe.r * .5 : 0)) { boom = true; foe = m.foe; } } else { _w.copy(m.v).normalize(); m.v.copy(_w).multiplyScalar(M.damp(m.v.length(), m.speed, 3.5, dt)); }
-        // they weave like a shoal
-        m.wob += dt * 9; _w.copy(m.v).normalize(); _o.set(-_w.z, 0, _w.x); m.v.addScaledVector(_o, Math.cos(m.wob) * 34 * dt * (m.mine ? 1 : .25)); m.v.y += Math.sin(m.wob * 1.3) * 26 * dt * (m.mine ? 1 : .2);
-      } else m.v.y += (m.mine ? 9 : 2) * dt;
-      var len = m.v.length() * dt; _d.copy(m.v).normalize(); var h = W.ray(m.p.x, m.p.y, m.p.z, _d.x, _d.y, _d.z, len + .2); if (h && m.t > .06) { m.p.addScaledVector(_d, h.t); boom = true; } else { if (m.mine) { var f = rayFoes(m.p, _d, len, .3); if (f) { m.p.addScaledVector(_d, f.t); boom = true; foe = f.foe; } } if (!foe) m.p.addScaledVector(_d, len); } if (TW.Water && TW.Water.on && m.p.y < TW.Water.height(m.p.x, m.p.z)) boom = true;
-      m.trail.add(m.p.x, m.p.y, m.p.z, 1);
-      if (boom) { m.trail.end(); F.drop(m.glow); C.missiles.splice(i, 1); F.boom(m.p, m.r * .95, { noMark: false }); C.blast(m.p, m.r, m.dmg, { kind: m.mine ? 'sprat' : 'rocket', mine: m.mine, force: 8 }); }
-    }
-  }
-  // the Big Light and anything like it: what a thick ray meets, all of it (it goes through people, not through stone)
+  // what a thick ray meets, all of it (it goes through people, not through stone)
   C.pierce = function (o, d, len, r, cb) { var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, len, NW), t = h ? h.t : len, wet = false; if (TW.Water && TW.Water.on && d.y < 0) { var tw = (o.y - TW.Water.level) / -d.y; if (tw > 0 && tw < t) { t = tw; wet = true; h = null; } } for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost) continue; var ft = -1, part = null; if (f.trace) { var q = f.trace(o, d, t, r); if (q) { ft = q.t; part = q.part; if (f.stops) t = q.t; } } else { _v.subVectors(f.c, o); var b = _v.dot(d); if (b > 0 && b < t + f.r && _v.lengthSq() - b * b < (f.r + r) * (f.r + r)) ft = b; } if (ft >= 0) cb(f, ft, part); } return { t: t, wall: h, wet: wet }; };
 
-  C.step = function (dt) { stepShots(dt); stepMissiles(dt); };
-  // drawn every frame: a bolt is a hot dart with a glow riding it
-  var tail = new V3(), DARTS = { bolt: { w: .16, len: 5, col: [1.5, 3.1, 8] }, heavy: { w: .42, len: 8, col: [1.8, 3.6, 9] }, rivet: { w: .035, len: 2.4, col: [8, 3.4, .9] }, bullet: { w: .03, len: 4.5, col: [7, 4.2, 1.5] }, shell: { w: .10, len: 7, col: [9, 3.6, 1] }, flare: { w: .17, len: 2.4, col: [9, 2.4, .7] }, spit: { w: .15, len: 2.6, col: [8, 3.4, .7] } };
-  TW.on('ribbons', function () { for (var i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.bullet, L = Math.min(k.len, s.o.distanceTo(s.p)); if (L < .2) continue; tail.copy(s.p).addScaledVector(s.d, -L); F.line(tail, s.p, k.w, k.col, 1, s.kind === 'bolt' || s.kind === 'heavy' ? 3 : 0); } });
-  C.clear = function () { C.shots.length = 0; C.missiles.forEach(function (m) { m.trail.end(); F.drop(m.glow); }); C.missiles.length = 0; C.aim.foe = C.aim.lock = null; };
+  C.step = function (dt) { stepShots(dt); };
+  // a thrown thing is drawn as itself (s.prop), with a streak behind it; one that meets wood or earth stays there a while
+  var tail = new V3(), DARTS = { spear: { w: .05, len: 3.2, col: [.42, .44, .46] }, ice: { w: .16, len: 2.4, col: [.5, .66, .8] }, stone: { w: .16, len: 2, col: [.24, .23, .22] }, arrow: { w: .025, len: 2.6, col: [.5, .48, .42] } }, stuck = [], FW = new V3(0, 0, 1), sq = new T.Quaternion();
+  function shed(s) { if (s.m && s.m.parent) s.m.parent.remove(s.m); s.m = null; }
+  C.stay = function (m, t) { stuck.push({ m: m, t: t || 12 }); if (stuck.length > 24) { var e = stuck.shift(); if (e.m.parent) e.m.parent.remove(e.m); } };
+  TW.on('ribbons', function (dt) {
+    for (var i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.stone, L = Math.min(k.len, s.o.distanceTo(s.p)); if (s.prop && !s.m) { s.m = TW.Props.make(s.prop); s.m.scale.setScalar(s.size || 1); R.scene.add(s.m); } if (s.m) { s.m.position.copy(s.p); s.m.quaternion.setFromUnitVectors(FW, s.d); if (s.kind !== 'spear' && s.kind !== 'arrow') s.m.quaternion.premultiply(sq.setFromAxisAngle(tail.set(-s.d.z, 0, s.d.x).normalize(), -s.t * 9)); else s.m.position.addScaledVector(s.d, -.6); } if (L < .2) continue; tail.copy(s.p).addScaledVector(s.d, -L); F.line(tail, s.p, k.w, k.col, .5, 2); }
+    for (i = stuck.length - 1; i >= 0; i--) { stuck[i].t -= dt || .016; if (stuck[i].t < 0) { if (stuck[i].m.parent) stuck[i].m.parent.remove(stuck[i].m); stuck.splice(i, 1); } }
+  });
+  C.clear = function () { C.shots.forEach(shed); C.shots.length = 0; stuck.forEach(function (e) { if (e.m.parent) e.m.parent.remove(e.m); }); stuck.length = 0; C.aim.foe = C.aim.lock = null; };
 })();

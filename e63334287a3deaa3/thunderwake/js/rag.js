@@ -42,7 +42,7 @@
     if (actor.rag) { Rg.push(actor, impulse, at); return actor.rag; }
     actor.root.updateMatrixWorld(true);
     // p: joints now, o: joints a step ago as the Verlet step keeps them, pp / r: last step's joints and the in-between ones that are drawn
-    var b = actor.bones, rag = { actor: actor, p: {}, o: {}, pp: {}, r: {}, q0: {}, d0: {}, t: 0, still: 0, alive: !(opts && opts.dead), frozen: false, posed: false };
+    var b = actor.bones, rag = { actor: actor, s: actor.big || 1, p: {}, o: {}, pp: {}, r: {}, q0: {}, d0: {}, t: 0, still: 0, alive: !(opts && opts.dead), frozen: false, posed: false };
     J.forEach(function (j) {
       var bn = b[SRC[j]], p = bn.getWorldPosition(new T.Vector3());
       if (j === 'head') p.addScaledVector(new T.Vector3(0, 1, 0).applyQuaternion(actor.root.quaternion), 0.1);
@@ -68,7 +68,7 @@
     var rag = actor.rag; if (!rag || !imp) return;
     if (rag.frozen) { rag.frozen = false; rag.posed = false; rag.still = 0; rag.t = Math.min(rag.t, 9); }   // a body at rest moves again when shot or caught in a blast
     J.forEach(function (j) {
-      var k = at ? Math.max(0.25, 1 - rag.p[j].distanceTo(at) / 1.2) : 1;
+      var k = at ? Math.max(0.25, 1 - rag.p[j].distanceTo(at) / 1.2 / rag.s) : 1;
       rag.o[j].addScaledVector(imp, -k / 60);
     });
   };
@@ -123,9 +123,9 @@
       for (i = 0; i < MINL.length; i++) {
         a = rag.p[MINL[i][0]]; b = rag.p[MINL[i][1]];
         _v.subVectors(b, a); L = _v.length() || 1e-4;
-        if (L < MINL[i][2]) { diff = (L - MINL[i][2]) / L * 0.5; a.addScaledVector(_v, diff); b.addScaledVector(_v, -diff); }
+        if (L < MINL[i][2] * rag.s) { diff = (L - MINL[i][2] * rag.s) / L * 0.5; a.addScaledVector(_v, diff); b.addScaledVector(_v, -diff); }
       }
-      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
+      for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], rag.s * (k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k])); }
     }
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;
   }

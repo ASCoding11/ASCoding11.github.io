@@ -78,6 +78,12 @@ TEE = box(.29, 0, .68, .115, 1)
 # Only the head, the neck and the bare hands of these are ever seen: everything else is under clothes made by dress.py.
 def grey(k=.9, mid=(150, 148, 142)): return lambda a: _put(a, a[..., :3] * (1 - k) + _l(a)[..., None] / 128 * np.array(mid, np.float32) * k)
 def _put(a, c): a[..., :3] = np.clip(c, 0, 255); return a
+def bare(skin=(168, 128, 104)):
+    """a white shirt under the clothes: its collar and cuffs become skin"""
+    def f(a):
+        r = a[..., :3].astype(np.float32); mx, mn = r.max(-1), r.min(-1); k = np.clip((mx - 105) / 30, 0, 1) * np.clip((.24 - (mx - mn) / np.maximum(mx, 1)) / .08, 0, 1); k = k[..., None]
+        return _put(a, r * (1 - k) + np.array(skin, np.float32) * (.6 + .4 * mx[..., None] / 255) * k)
+    return f
 def frost(skin, k=.8, vein=(70, 92, 110)):
     """giants' skin: slate, with paler rime where the light catches and darker lines"""
     def f(a):
@@ -100,7 +106,7 @@ CAST = {
     'drengr':  who('Adults/Male_Adult_16', [WEATHER], [], []),
     'thrym':   who('Adults/Male_Adult_05', [frost((132, 150, 160))], [frost((120, 138, 150))], [grey(1, (196, 206, 212))]),
     'busla':   who('Adults/Female_Adult_12', [frost((138, 148, 162))], [frost((126, 138, 152))], [grey(1, (120, 132, 150))]),
-    'jotun':   who('Adults/Male_Adult_15', [frost((190, 206, 214), .95)], [frost((180, 198, 208), .97)], skip=['opacity'], scale=1.0),
+    'jotun':   who('Adults/Male_Adult_15', [frost((128, 142, 150), .92)], [bare(), frost((150, 166, 176), .95)], skip=['opacity'], scale=1.0),
     'jotunb':  who('Professions/Sports_Male_02', [frost((112, 122, 126), .9)], [frost((104, 114, 120), .95)], skip=['opacity'], scale=1.0),
     'draug':   who('Adults/Male_Adult_14', [frost((104, 122, 104), .85, (30, 44, 38)), grime(.6, 9, (26, 34, 26))], [frost((98, 116, 100), .9, (30, 44, 38)), grime(.6, 8, (26, 34, 26))], skip=['opacity']),
     'draugb':  who('Adults/Male_Adult_20', [frost((116, 126, 116), .85, (30, 44, 40)), grime(.6, 3, (24, 30, 26))], [frost((104, 116, 106), .9, (30, 44, 40)), grime(.6, 4, (24, 30, 26))], skip=['opacity']),

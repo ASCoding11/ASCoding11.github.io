@@ -4,9 +4,7 @@
  *   scene -> one half-float (HDR) target, multisampled on High -> bloom (a Karis-averaged bright pass, five halvings) ->
  *   one final pass: edge smoothing, sharpen, the pull of speed at the edges, bloom, exposure, the ACES curve, the grade
  *
- * Made from Agent 00X's (blacktie/js/render.js). New here: a cloud ceiling that slides past as you fly, lightning that lights
- * the clouds from inside (R.strike), rain, a baked light volume for the mine (R.setVolume, lights every material that
- * calls R.light), and shadows drawn from each rig's simpler model.
+ * Began as Stormrig's (and before that Agent 00X's). Ours: the looks, hour by hour through the five chapters.
  *
  * The page runs three.js r187 through the site's r128 layer: colour management off, so every authored colour goes through
  * TW.col() (sRGB -> linear). One place tone maps: the final pass, or on Low the renderer itself.
@@ -178,29 +176,57 @@
   // lit, dark (HDR) · ceil: height of the cloud, how much the horizon breaks through · rain 0..1 · wet 0..1 · sea: swell (m), deep, shallow, foam ·
   // look: exp exposure, lift, sat, cool (shadows), warm (highlights), con, vig, bloom, glow (how bright a thing must be to bloom)
   R.ATMOS = {
-    // the evening Kit comes home: the sun low under the edge of the cloud, everything gold on one side and slate on the other
-    home: { beams: .15, sun: [-0.66, 0.2, 0.5], sunCol: '#ffc07e', sunI: 3.3, zenith: '#3b5f8f', horizon: '#f2c795', ground: '#37424c', hemiSky: '#9db4d2', hemiGround: '#6d6a5a', hemiI: 0.95, fog: '#d8bfa4', fogD: 0.00034, fogH: 260, haze: 1.7,
-      cloud: { cov: 0.5, soft: 0.22, scale: 1, k: 0.95, lit: [1.7, 1.16, 0.72], dark: [0.26, 0.27, 0.36] }, ceil: [620, 0.95], rain: 0, wet: 0.25, sea: { swell: 0.75, deep: '#0d3040', shallow: '#2f7f7c', foam: 0.8 }, env: 1,
-      look: { exp: 1.02, lift: 1.3, sat: 1.1, cool: [-0.016, 0.003, 0.028], warm: [1.07, 1.0, 0.9], con: 1.08, vig: 0.3, bloom: 0.12, glow: 1.1 } },
-    // the raid: storm at dusk. Slate blue, a sulphur break low in the west, every lamp a warm hole in it
-    storm: { beams: .6, sun: [-0.7, 0.26, -0.3], sunCol: '#c3b08a', sunI: 1.25, zenith: '#1d2836', horizon: '#8a8a72', ground: '#141b22', hemiSky: '#7f95b0', hemiGround: '#39424a', hemiI: 0.95, fog: '#6d7476', fogD: 0.0011, fogH: 220, haze: 0.9,
-      cloud: { cov: 0.26, soft: 0.42, scale: 1.25, k: 1, lit: [0.5, 0.52, 0.52], dark: [0.055, 0.07, 0.1] }, ceil: [430, 0.8], rain: 0.85, wet: 1, sea: { swell: 1.9, deep: '#0a1d26', shallow: '#2a4f50', foam: 1.3 }, env: 0.9,
-      look: { exp: 1.42, lift: 1.35, sat: 1.06, cool: [-0.018, 0.004, 0.036], warm: [1.08, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.16, glow: 0.9 } },
-    // inside the storm: walls of cloud all round and one tall well of pale light down the middle
-    eye: { beams: .5, sun: [0.18, 0.93, 0.3], sunCol: '#e8e6c6', sunI: 1.9, zenith: '#56707a', horizon: '#3d4a50', ground: '#10171c', hemiSky: '#9fb6b8', hemiGround: '#2c3a40', hemiI: 0.9, fog: '#5f6f73', fogD: 0.00125, fogH: 300, haze: 0.7,
-      cloud: { cov: 0.18, soft: 0.45, scale: 1.1, k: 1, lit: [0.62, 0.66, 0.6], dark: [0.05, 0.065, 0.085] }, ceil: [520, 0.35], rain: 0.5, wet: 1, sea: { swell: 2.4, deep: '#08191f', shallow: '#305a58', foam: 1.5 }, env: 0.95,
-      look: { exp: 1.3, lift: 1.3, sat: 1.04, cool: [-0.016, 0.008, 0.03], warm: [1.05, 1.01, 0.9], con: 1.1, vig: 0.34, bloom: 0.16, glow: 0.95 } },
-    // the morning after
-    dawn: { beams: .15, sun: [0.72, 0.17, 0.5], sunCol: '#ffd3a6', sunI: 3.1, zenith: '#5a86b8', horizon: '#f7d9c0', ground: '#4b5660', hemiSky: '#b7c9de', hemiGround: '#8a8272', hemiI: 1.0, fog: '#ecd6c6', fogD: 0.0003, fogH: 260, haze: 1.6,
-      cloud: { cov: 0.62, soft: 0.2, scale: 0.8, k: 0.8, lit: [1.7, 1.3, 1.08], dark: [0.5, 0.46, 0.56] }, ceil: [900, 0.95], rain: 0, wet: 0.35, sea: { swell: 0.5, deep: '#0f3b4e', shallow: '#3d9a93', foam: 0.7 }, env: 1,
-      look: { exp: 0.98, lift: 1.25, sat: 1.1, cool: [-0.012, 0.003, 0.022], warm: [1.05, 1.0, 0.94], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.2 } },
-    // under the sea bed: no sky at all. The lamps are in the light volume; this is only what leaks
-    mine: { beams: 1, flashK: .3, sun: [0.2, 0.9, 0.3], sunCol: '#8fb0c8', sunI: 0, zenith: '#04070a', horizon: '#0a1114', ground: '#020304', hemiSky: '#3c5560', hemiGround: '#1c1712', hemiI: 0.16, fog: '#0b1316', fogD: 0.011, fogH: 60, haze: 0, inside: true,
-      cloud: { cov: 0.9, soft: 0.1, scale: 1, k: 0, lit: [0, 0, 0], dark: [0, 0, 0] }, ceil: [600, 1], rain: 0, wet: 0.35, sea: { swell: 0.02, deep: '#06181b', shallow: '#0e3a3a', foam: 0 }, env: 0.5,
-      look: { exp: 1.5, lift: 1.5, sat: 1.08, cool: [-0.012, 0.006, 0.026], warm: [1.08, 1.0, 0.86], con: 1.08, vig: 0.42, bloom: 0.17, glow: 0.85 } }
+    // a grey day, for trying things out
+    yard: { beams: .2, sun: [-0.5, 0.55, 0.4], sunCol: '#ffe9cc', sunI: 2.2, zenith: '#5a7488', horizon: '#c3c9c6', ground: '#454b47', hemiSky: '#b4c4d2', hemiGround: '#6e6a5a', hemiI: 0.95, fog: '#b9c0be', fogD: 0.0009, fogH: 160, haze: 0.8,
+      cloud: { cov: 0.34, soft: 0.3, scale: 1.1, k: 1, lit: [1.0, 0.98, 0.94], dark: [0.34, 0.37, 0.42] }, ceil: [520, 0.8], rain: 0, wet: 0.2, sea: { swell: 0.8, deep: '#12303a', shallow: '#3f7a76', foam: 0.8 }, env: 1,
+      look: { exp: 1.0, lift: 1.25, sat: 1.06, cool: [-0.014, 0.002, 0.022], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.28, bloom: 0.12, glow: 1.0 } },
+    // midsummer night: a green-gold band low in the north, stars, and every light a fire
+    feast: { beams: .5, sun: [0.55, 0.16, -0.72], sunCol: '#d8b98a', sunI: 0.75, zenith: '#152238', horizon: '#8a8f78', ground: '#12161a', hemiSky: '#6c86ac', hemiGround: '#2c2a26', hemiI: 0.62, fog: '#4d5a60', fogD: 0.0009, fogH: 150, haze: 0.7,
+      cloud: { cov: 0.62, soft: 0.3, scale: 0.9, k: 0.8, lit: [0.52, 0.44, 0.36], dark: [0.05, 0.07, 0.11] }, ceil: [620, 0.7], rain: 0, wet: 0.25, sea: { swell: 0.7, deep: '#071820', shallow: '#1f4a4c', foam: 0.8 }, env: 0.8,
+      look: { exp: 1.32, lift: 1.4, sat: 1.1, cool: [-0.018, 0.002, 0.034], warm: [1.1, 1.0, 0.84], con: 1.08, vig: 0.36, bloom: 0.17, glow: 1.0 } },
+    // the edge of the world, with thunder on the way to it
+    edge: { beams: .6, sun: [0.55, 0.2, -0.7], sunCol: '#b9b8a0', sunI: 0.9, zenith: '#131b2b', horizon: '#6f7a7c', ground: '#0e1318', hemiSky: '#7c93b4', hemiGround: '#2a2f36', hemiI: 0.72, fog: '#4c5a66', fogD: 0.0013, fogH: 190, haze: 0.7,
+      cloud: { cov: 0.24, soft: 0.42, scale: 1.2, k: 1, lit: [0.42, 0.45, 0.5], dark: [0.04, 0.055, 0.085] }, ceil: [380, 0.8], rain: 0.55, wet: 1, sea: { swell: 1.8, deep: '#07161d', shallow: '#26484a', foam: 1.3 }, env: 0.85,
+      look: { exp: 1.45, lift: 1.4, sat: 1.05, cool: [-0.02, 0.003, 0.038], warm: [1.07, 1.0, 0.88], con: 1.1, vig: 0.36, bloom: 0.17, glow: 0.95 } },
+    // Selvik, the morning after: no colour yet
+    pewter: { beams: .15, sun: [0.7, 0.3, 0.35], sunCol: '#f0e8dc', sunI: 1.7, zenith: '#7d8e9b', horizon: '#cdd2d1', ground: '#5a5f5e', hemiSky: '#c2ced8', hemiGround: '#7b776c', hemiI: 1.05, fog: '#c2c8c8', fogD: 0.0016, fogH: 130, haze: 0.5,
+      cloud: { cov: 0.2, soft: 0.35, scale: 1.0, k: 1, lit: [1.02, 1.02, 1.0], dark: [0.42, 0.45, 0.49] }, ceil: [420, 0.8], rain: 0, wet: 0.5, sea: { swell: 0.42, deep: '#1b3740', shallow: '#4f827e', foam: 0.7 }, env: 1,
+      look: { exp: 0.98, lift: 1.25, sat: 0.98, cool: [-0.012, 0.002, 0.018], warm: [1.03, 1.0, 0.95], con: 1.06, vig: 0.26, bloom: 0.1, glow: 1.1 } },
+    // Selvik in the evening: low sun down the fjord
+    honey: { beams: .2, sun: [-0.72, 0.2, 0.42], sunCol: '#ffc27c', sunI: 3.2, zenith: '#4d6f98', horizon: '#f0c896', ground: '#4b4a40', hemiSky: '#a4b8d0', hemiGround: '#77705c', hemiI: 0.9, fog: '#dcc2a2', fogD: 0.0007, fogH: 170, haze: 1.6,
+      cloud: { cov: 0.55, soft: 0.22, scale: 0.9, k: 0.9, lit: [1.6, 1.12, 0.72], dark: [0.3, 0.3, 0.38] }, ceil: [700, 0.9], rain: 0, wet: 0.3, sea: { swell: 0.4, deep: '#123640', shallow: '#3f7f78', foam: 0.7 }, env: 1,
+      look: { exp: 1.0, lift: 1.28, sat: 1.1, cool: [-0.014, 0.003, 0.026], warm: [1.07, 1.0, 0.9], con: 1.07, vig: 0.3, bloom: 0.13, glow: 1.1 } },
+    // fog off the sea after dark. You see as far as the fire does
+    drowned: { beams: 1, sun: [0.3, 0.7, -0.4], sunCol: '#9fb8a8', sunI: 0.35, zenith: '#131c1c', horizon: '#33453f', ground: '#0c1210', hemiSky: '#7d9a8c', hemiGround: '#26302a', hemiI: 0.5, fog: '#2b3b36', fogD: 0.021, fogH: 34, haze: 0.1,
+      cloud: { cov: 0.1, soft: 0.4, scale: 1.0, k: 1, lit: [0.12, 0.16, 0.14], dark: [0.04, 0.055, 0.05] }, ceil: [160, 0.6], rain: 0, wet: 0.8, sea: { swell: 0.3, deep: '#08161a', shallow: '#1f3d38', foam: 0.5 }, env: 0.6,
+      look: { exp: 1.5, lift: 1.45, sat: 1.02, cool: [-0.012, 0.012, 0.012], warm: [1.1, 1.0, 0.82], con: 1.06, vig: 0.4, bloom: 0.2, glow: 0.95 } },
+    // inside Thrym's hill: ember red low down, ice blue high up
+    mound: { beams: .9, flashK: .5, sun: [0.2, 0.9, 0.3], sunCol: '#9cc4e6', sunI: 0, zenith: '#04070c', horizon: '#0a1016', ground: '#050304', hemiSky: '#54718c', hemiGround: '#3a2418', hemiI: 0.30, fog: '#141a22', fogD: 0.008, fogH: 60, haze: 0, inside: true,
+      cloud: { cov: 0.9, soft: 0.1, scale: 1, k: 0, lit: [0, 0, 0], dark: [0, 0, 0] }, ceil: [600, 1], rain: 0, wet: 0.35, sea: { swell: 0.02, deep: '#06181b', shallow: '#0e3a3a', foam: 0 }, env: 0.6,
+      look: { exp: 1.5, lift: 1.5, sat: 1.1, cool: [-0.016, 0.003, 0.034], warm: [1.1, 1.0, 0.84], con: 1.08, vig: 0.4, bloom: 0.18, glow: 0.95 } },
+    // outside the mound: night, snow, a big cold moon
+    snow: { beams: .5, sun: [-0.4, 0.5, -0.5], sunCol: '#c8d8f4', sunI: 1.15, zenith: '#101a30', horizon: '#42546e', ground: '#39424e', hemiSky: '#7f98c4', hemiGround: '#5a6478', hemiI: 0.6, fog: '#3b4a60', fogD: 0.004, fogH: 100, haze: 0.4,
+      cloud: { cov: 0.55, soft: 0.3, scale: 0.9, k: 0.8, lit: [0.36, 0.42, 0.52], dark: [0.05, 0.07, 0.11] }, ceil: [520, 0.7], rain: 0, wet: 0, sea: { swell: 0.2, deep: '#0a1a26', shallow: '#2a4a5a', foam: 0.5 }, env: 0.8,
+      look: { exp: 1.3, lift: 1.4, sat: 1.05, cool: [-0.016, 0.002, 0.034], warm: [1.09, 1.0, 0.86], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.0 } },
+    // riding the storm
+    squall: { beams: .5, sun: [-0.6, 0.35, 0.4], sunCol: '#d6c7a4', sunI: 1.5, zenith: '#1e2a3a', horizon: '#93998c', ground: '#171e25', hemiSky: '#8ba2bf', hemiGround: '#39424c', hemiI: 0.95, fog: '#66737c', fogD: 0.0011, fogH: 420, haze: 0.9,
+      cloud: { cov: 0.26, soft: 0.42, scale: 1.25, k: 1, lit: [0.62, 0.62, 0.6], dark: [0.07, 0.09, 0.125] }, ceil: [420, 0.75], rain: 0.6, wet: 1, sea: { swell: 2.4, deep: '#0a1f29', shallow: '#2f5a5c', foam: 1.4 }, env: 0.9,
+      look: { exp: 1.32, lift: 1.35, sat: 1.05, cool: [-0.018, 0.004, 0.036], warm: [1.07, 1.0, 0.88], con: 1.1, vig: 0.32, bloom: 0.15, glow: 0.95 } },
+    // dawn on the ice
+    whiteout: { beams: .1, sun: [0.75, 0.16, 0.45], sunCol: '#ffd9b4', sunI: 2.5, zenith: '#7fa0c0', horizon: '#f2ddcc', ground: '#a8b4be', hemiSky: '#c4d6ea', hemiGround: '#a6b0ba', hemiI: 1.0, fog: '#dcd8d6', fogD: 0.0022, fogH: 120, haze: 1.3,
+      cloud: { cov: 0.45, soft: 0.3, scale: 0.8, k: 0.9, lit: [1.4, 1.2, 1.08], dark: [0.56, 0.58, 0.66] }, ceil: [700, 0.9], rain: 0, wet: 0.1, sea: { swell: 0.25, deep: '#12303f', shallow: '#6fa4ac', foam: 0.7 }, env: 1,
+      look: { exp: 0.84, lift: 1.2, sat: 1.04, cool: [-0.01, 0.002, 0.02], warm: [1.04, 1.0, 0.95], con: 1.08, vig: 0.26, bloom: 0.1, glow: 1.1 } },
+    // black noon: the sun put out, a copper ring round the edge of the sky
+    noon: { beams: .7, sun: [0.3, 0.32, 0.85], sunCol: '#e09a5c', sunI: 1.5, zenith: '#0c1118', horizon: '#a8643a', ground: '#0d0f12', hemiSky: '#6d7f98', hemiGround: '#3a2c24', hemiI: 0.8, fog: '#4a413e', fogD: 0.0013, fogH: 260, haze: 1.0,
+      cloud: { cov: 0.2, soft: 0.42, scale: 1.2, k: 1, lit: [0.62, 0.38, 0.24], dark: [0.035, 0.04, 0.055] }, ceil: [360, 0.6], rain: 0.5, wet: 1, sea: { swell: 1.7, deep: '#08141a', shallow: '#2d4a44', foam: 1.4 }, env: 0.85,
+      look: { exp: 1.45, lift: 1.4, sat: 1.06, cool: [-0.018, 0.002, 0.034], warm: [1.1, 0.99, 0.86], con: 1.1, vig: 0.36, bloom: 0.17, glow: 0.95 } },
+    // the first plain sunshine in the game
+    after: { beams: 0, sun: [0.45, 0.62, 0.35], sunCol: '#fff1d8', sunI: 3.0, zenith: '#4f86bd', horizon: '#cfe0e8', ground: '#5d6a58', hemiSky: '#bcd2ea', hemiGround: '#84806a', hemiI: 0.95, fog: '#c8d8de', fogD: 0.0005, fogH: 200, haze: 0.7,
+      cloud: { cov: 0.66, soft: 0.16, scale: 0.8, k: 0.8, lit: [1.5, 1.46, 1.4], dark: [0.6, 0.64, 0.7] }, ceil: [900, 0.95], rain: 0, wet: 0.1, sea: { swell: 0.35, deep: '#0f4358', shallow: '#4aa09a', foam: 0.7 }, env: 1,
+      look: { exp: 0.9, lift: 1.2, sat: 1.12, cool: [-0.01, 0.002, 0.018], warm: [1.04, 1.0, 0.95], con: 1.05, vig: 0.22, bloom: 0.09, glow: 1.2 } }
   };
   R.setAtmos = function (name, over) {
-    var a = Object.assign({}, R.ATMOS[name] || R.ATMOS.home, over); R.atmos = a; R.atmosName = name;
+    var a = Object.assign({}, R.ATMOS[name] || R.ATMOS.yard, over); R.atmos = a; R.atmosName = name;
     R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
     var u = R.skyU; u.uSunDir.value.copy(R.sunDir); u.uZenith.value.copy(TW.col(a.zenith)); u.uHorizon.value.copy(TW.col(a.horizon)); u.uSunCol.value.copy(TW.col(a.sunCol)); if (a.inside) u.uSunCol.value.setScalar(0); u.uGround.value.copy(TW.col(a.ground)); u.uHaze.value = a.haze;
     var cu = R.cloudU, cl = a.cloud; cu.uCloud.value.set(cl.cov, cl.soft, cl.scale, cl.k); cu.uCloudLit.value.fromArray(cl.lit); cu.uCloudDark.value.fromArray(cl.dark); cu.uCeil.value.set(a.ceil[0], a.ceil[1], 0, 0);

@@ -26,7 +26,7 @@
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
   var BODIES = {
     magni: {}, modi: {}, ragna: { fem: true }, bersi: {}, tove: { fem: true }, lad: {}, fisher: {}, netter: { fem: true }, weaver: { fem: true }, drengr: {},
-    thrym: { foe: true }, busla: { fem: true, foe: true }, jotun: { foe: true }, jotunb: { foe: true }, draug: { foe: true }, draugb: { foe: true }
+    thrym: { foe: true, big: 1.72 }, busla: { fem: true, foe: true, big: 1.5 }, jotun: { foe: true, big: 1.45 }, jotunb: { foe: true, big: 1.32 }, draug: { foe: true }, draugb: { foe: true }
   };
   var KINDS = {}; Object.keys(BODIES).forEach(function (k) { KINDS[k] = [k]; });
 
@@ -63,9 +63,11 @@
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
   function template(name, g) {
-    var root = g.scene, u = root.userData, low = TW.R.q && TW.R.q.small, jobs = [], done = [];
+    var root = g.scene, u = root.userData, low = TW.R.q && TW.R.q.small, jobs = [], done = [], big = BODIES[name].big || 1;
+    // giants are people made larger as a whole: every joint further from the next, and the skin with it
+    if (big !== 1) { var sk = null, sm = new T.Matrix4().makeScale(big, big, big); root.traverse(function (o) { if (o.isBone) o.position.multiplyScalar(big); if (o.isSkinnedMesh && sk !== o.skeleton) { if (!sk || sk.boneInverses !== o.skeleton.boneInverses) o.skeleton.boneInverses.forEach(function (m) { if (!m._big) { m._big = 1; m.premultiply(sm); } }); sk = o.skeleton; } }); }
     root.traverse(function (o) {
-      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; }
+      if (o.name === 'Armature') { u.h = o.userData.h * big; u.eyes = o.userData.eyes; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
@@ -73,7 +75,7 @@
       o.userData.lods = hair ? [1, 1, 0] : L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0];
       // three.js culls a skinned mesh by a sphere of its own, measured once from the first pose it is drawn in: a roll
       // then showed a bald head. One sphere that holds any pose does for every mesh.
-      o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone();
+      o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9 * big, 0), 1.5 * big); o.boundingSphere = o.geometry.boundingSphere.clone();
       var m = o.material; if (done.indexOf(m) >= 0) return; done.push(m);
       if (low) { m.normalMap = null; if (jobs.indexOf(m.map) < 0) jobs.push(m.map); }
       m.map.anisotropy = low ? 2 : 6; m.map.encoding = T.sRGBEncoding; if (m.normalMap) m.normalScale.set(1, 1);
@@ -362,7 +364,7 @@
   function Actor(kind, opts) {
     opts = opts || {};
     var list = KINDS[kind] || [kind], name = opts.body || list[Math.floor(Math.random() * list.length)], def = BODIES[name], tpl = TEMPLATES[name];
-    this.kind = kind; this.body = name; this.def = def;
+    this.kind = kind; this.body = name; this.def = def; this.big = def.big || 1;
     this.root = new T.Group();
     var model = this.model = T.SkeletonUtils.clone(tpl);
     this.root.add(model);
