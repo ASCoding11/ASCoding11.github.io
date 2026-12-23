@@ -231,6 +231,20 @@ def lay(f, i):
     if left > 0: out.append(('none', left, None))
     ups = [q[1] for q in up if K[q[1]][3] or q[4] == 'u'][:4]
     return out, ups, seed
+SQ = [((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, math.hypot(q[2] - q[0], q[3] - q[1])) for q in json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/square.json'))]
+def square(f): return any(math.hypot(f.x - x, f.z - z) + abs(f.L - L) * .5 < 2.4 for x, z, L in SQ)   # (as S.near of shopfront.js finds it)
+def grand(f, q, i):
+    """Times Square's street floors (square.py) are 5 to 9 m high, so their shops are few and wide: who is known to be there, the offices' doors, and no more invented ones than one in 13 m"""
+    l = [list(r) for r in q[0]]; nc = sum(r[1] for r in l); way = [r for r in l if r[0] in ('lobby', 'garage', 'hotel', 'theatre') and (r[0] == 'lobby' or r[2])][:3]
+    shop = [r for r in l if r not in way and r[2] and r[2][4] in 'rou' and r[0] not in ('none', 'door', 'empty')]; k = nc * CELL - sum(r[1] for r in way) * CELL
+    fill = [r for r in l if r not in way and r not in shop and r[0] not in ('door', 'none')]; most = max(1, int(k / 5.5)); shop = sorted(shop, key=lambda r: -r[2][0])[:most]; need = max(0, round(k / 13) - len(shop))
+    for j, r in enumerate(fill[:need]): r[0] = GRAND[int(h(q[2], j, 41) * len(GRAND))]; r[2] = (0, r[0], 0, '', 't', 0)
+    keep = [r for r in l if any(r is s for s in way + shop + fill[:need])]
+    if not keep: return q
+    grow = [r for r in keep if not (r[0] == 'lobby' or r[0] == 'garage')] or keep; left = nc - sum(r[1] for r in keep)
+    while left > 0: r = min(grow, key=lambda r: r[1] / min(WIDE.get(K[r[0]][0], 8), 14)); r[1] += 1; left -= 1
+    return [tuple(r) for r in keep], q[1], q[2]
+GRAND = 'souvenir clothes candy sneakers burger coffee cosmetics toys menswear electronics pharmacy bakery bank souvenir american'.split()
 def before(n):
     """the shops that are in the game now (assets/city/shops.bin), so that they keep their names and trades when the tiles are made again: {30 m square: [front, …]}, a front
     being [x, z, length, [(look, cells, sign), …] from its left end, trades upstairs, taken, (tile, its place in the tile)]. Empty with --new, or when the looks or the sheet of signs have changed."""
@@ -247,11 +261,11 @@ def before(n):
 def round_about(G, x, z, r=1): return [q for i in range(-r, r + 1) for j in range(-r, r + 1) for q in G.get((int(x // 30) + i, int(z // 30) + j), ())]
 def main():
     total = 0; order = sorted(range(len(FR)), key=lambda i: h(i, 77)); res = {}
-    WAS = before(0); lays = {i: q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
+    WAS = before(0); lays = {i: grand(FR[i], q, i) if square(FR[i]) else q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
     for i in lays:   # a front that stands where one stood (the tiles may be made again half a metre further on) keeps everything
         for o in round_about(WAS, FR[i].x, FR[i].z):
             d = math.hypot(o[0] - FR[i].x, o[1] - FR[i].z) + abs(o[2] - FR[i].L)
-            if d < 1.6: pairs.append((d, i, o))
+            if d < 1.6 and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
     for d, i, o in sorted(pairs, key=lambda q: q[:2]):
         if o[5] or i in res: continue
         f = FR[i]; o[5] = True; SLOT[i] = o[6]; res[i] = (o[3], o[4]); kept += 1; u = 0; n = sum(r[1] for r in o[3])
@@ -301,6 +315,7 @@ def main():
         OUT[k] = [(FR[row[j]],) + res[row[j]] for j in range(len(l))]
     J = dict(looks=LOOKS, areas=AREAS, cell=CELL, signs=[[s['words'], s['style'], s['col'], s['w'], 1 if s['small'] else 0, s.get('sq', -1)] for s in SF], tall=[[s['kinds'], s['areas'], s['style'], s['col'], s['w']] for s in ST], kinds=list(K), ups={k: [i for i in BYKIND[k] if '*' in SF[i]['areas']] for k in K if K[k][3]}, own={a: {k: l for k in K if K[k][3] for l in [[i for i in BYKIND[k] if a in SF[i]['areas']]] if l} for a in ('kt', 'ct', 'li', 'stm', 'curry', 'j47')})
     J['floors'] = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/floors.json'))   # (floors.py: hand-made buildings that get a street floor)
+    J['floors'] += json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/square.json'))   # (square.py: Times Square's)
     b = bytearray(); head = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); b += struct.pack('<I', len(head)) + head; b += b'\0' * (-len(b) % 4); keys = list(K)
     b += struct.pack('<I', len(OUT)); nf = 0
     # a tile: i8 x, i8 z, u16 fronts; a front: i16 x2 the middle (1/8 m from the tile's), u16 length (1/8 m), u8 x2 its areas, u8 shops, u8 trades upstairs; a shop: u8 look, u8 cells, u16 sign (0 none)
