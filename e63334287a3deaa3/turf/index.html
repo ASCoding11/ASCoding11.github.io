@@ -1138,7 +1138,7 @@ function paintTile(t){
   const N=TC+PAD*2,bi=t.i*TC-PAD,bj=t.j*TC-PAD,on=new Set();
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=bi+i,b=bj+j,o=a<0||b<0||a>=W||b>=W?255:V.grid[b*W+a];reg[j*N+i]=o;if(o&&o!==255)on.add(o)}
   if(on.size){
-    const L=[];for(const o of on){const p=trace(reg,N,N,o,V.org+bi*PACore.CELL,V.org+bj*PACore.CELL,bi,bj);if(p)L.push([COLS[colOf(o)],colOf(o),p])}
+    const L=[];for(const o of on){const p=trace(reg,N,N,o,V.org+bi*PACore.CELL,V.org+bj*PACore.CELL,bi,bj);if(p)L.push([COLS[colOf(o)]||COLS[0],COLS[colOf(o)]?colOf(o):0,p])}
     g.fillStyle='rgba(74,52,40,.17)';g.translate(0,13);for(const l of L)g.fill(l[2].path);g.translate(0,-3);for(const l of L)g.fill(l[2].path);g.translate(0,-10);
     g.translate(0,6);for(const l of L){g.fillStyle=l[0].d;g.fill(l[2].path)}g.translate(0,-6);
     for(const l of L){
@@ -1757,9 +1757,10 @@ const Net={
       if(s.r!==this.rid)this.newRound(s);this.fresh=false;this.loadMap(m);
     }
     this.roster(s);
-    let e=v.e||{};
-    if(m&&m.r===s.r&&m.q>this.seq&&!(e[this.seq+1]))this.loadMap(m);
-    for(let n=this.seq+1;e[n]!=null;n++){this.seq=n;let q;try{q=JSON.parse(e[n])}catch(_){continue}this.event(q)}
+    // Each event names its round (r), so one left over from the round before is never drawn on this one's map.
+    const e=v.e||{},next=()=>{let q=null;try{q=JSON.parse(e[this.seq+1]||'null')}catch(_){}return q&&q.r===s.r?q:null};
+    if(m&&m.r===s.r&&m.q>this.seq&&!next())this.loadMap(m);
+    for(let q;(q=next());){this.seq++;this.event(q)}
     if(typeof v.b==='string')this.rows(v.b);
     if(v.t&&v.t!==this.tTxt){this.tTxt=v.t;for(const part of String(v.t).split(';')){const f=part.split(':');for(const b of V.bodies.values())if(b!==me&&b.slot===+f[0]&&b.out&&(!b.hist||!b.hist.length||b.hist[0][0]>b.t0+350)){b.pre=unpackLine(f[1]);b.tr=b.pre.slice()}}}
   },
@@ -1888,7 +1889,7 @@ const Net={
     H.seq=this.seq;H.first=true;
   },
   newMatch(){
-    const H=this.H,c=this.cfg,now=this.now();this.rid=Math.round(now);H.S=P.newMatch({shape:c.h,mode:c.m,seed:(Math.random()*4e9)>>>0,time:180,respawn:3,level:.42});H.t0=now-H.D;H.over=0;H.seq=0;this.seq=0;H.first=true;H.minePt=0;
+    const H=this.H,c=this.cfg,now=this.now();this.rid=Math.round(now);for(const q of H.evs)H.out['e/'+q[0]]=null;H.evs=[];H.loc=[];H.S=P.newMatch({shape:c.h,mode:c.m,seed:(Math.random()*4e9)>>>0,time:180,respawn:3,level:.42});H.t0=now-H.D;H.over=0;H.seq=0;this.seq=0;H.first=true;H.minePt=0;
     this.newRound({r:this.rid,h:c.h,m:c.m});this.seq=0;this.people();
   },
   // Bodies follow who is really here: people in and out, bots making up the numbers.
@@ -1930,7 +1931,7 @@ const Net={
     if(now>H.trT){H.trT=now+1500;O.t=S1.bodies.filter(b=>b.alive&&b.out).map(b=>b.slot+':'+packLine(b.tr)).join(';')||null}
     if(H.loc.length){const l=H.loc;H.loc=[];for(const [n,q] of l){this.seq=n;this.event(q)}}
     this.rows(O.b);
-    if(S1.over){if(!H.over)H.over=now+NEXT*1000;else if(now>H.over){const j=H.evs;this.newMatch();for(const q of j)H.out['e/'+q[0]]=null;H.evs=H.evs.filter(q=>!j.includes(q));H.mapT=0}}
+    if(S1.over){if(!H.over)H.over=now+NEXT*1000;else if(now>H.over){this.newMatch();H.mapT=0}}
   },
   // Turn what the core did into numbered events for the room, and for this screen (the runner's own view takes the same road).
   emit(){
@@ -1941,7 +1942,7 @@ const Net={
       else if(e.k==='ko')q={k:'k',i:e.id,b:e.by==null?undefined:e.by,w:e.why,x:Math.round(e.x),y:Math.round(e.y),o:e.land};
       else if(e.k==='spawn'){const b=P.bodyOf(S1,e.id);q={k:'s',i:e.id,x:Math.round(e.x*4)/4,y:Math.round(e.y*4)/4,h:Math.round(b.h*100)/100,n:b.spawn}}
       else if(e.k==='over')q={k:'o'};else if(e.k==='all')q={k:'a',i:e.id};
-      if(q){const n=++H.seq;H.evs.push([n,now]);H.out['e/'+n]=JSON.stringify(q);H.loc.push([n,q])}}
+      if(q){const n=++H.seq;q.r=this.rid;H.evs.push([n,now]);H.out['e/'+n]=JSON.stringify(q);H.loc.push([n,q])}}
     S1.ev.length=0;
   },
   again(){this.rq=this.sp+1;state='join';this.sendT=0;$('end').hidden=true},
