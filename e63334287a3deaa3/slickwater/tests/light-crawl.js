@@ -6,6 +6,7 @@
  */
 const { chromium } = require('playwright'); const P = { ev: [1400, 1.7, 3314, 90, 4], vill: [-549, 1.7, 3164, -129, 4], dumbo: [2531, 1.7, 5451, 151, 4] };
 (async () => {
+  const w = process.argv[2] || 'ev'; if (!P[w] && !(w.split(',').length === 5 && w.split(',').every(n => n.trim() && isFinite(n)))) { console.log('no such place: ' + w + ' (' + Object.keys(P).join(', ') + ' or x,y,z,yaw,pitch)'); process.exit(1); }
   const a = P[process.argv[2] || 'ev'] || process.argv[2].split(',').map(Number), h = +(process.argv[3] || 18), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 400, height: 225 } }), errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 500)); });
   await p.goto(`http://127.0.0.1:${process.env.PORT || 8971}/e63334287a3deaa3/slickwater/tests/fly.html?test=1&q=${process.env.Q || 'medium'}&reach=160&h=${h}&x=${a[0]}&y=${a[1]}&z=${a[2]}&yaw=${a[3]}&pitch=${a[4]}`);

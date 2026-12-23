@@ -12,13 +12,30 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `curl -O https://maps.nyc.gov/download/3dmodel/DA_WISE_GML.zip`, `gml.py DA12` (and `DA13 DA10 DA19`) | the City's own 3D building model, split into walls and roofs per building |
 | `stage1.py`, `lev.py` | longitude and latitude to the game's metres (Times Square is 0, 0; +X is east along the streets, −Z is uptown); which road is above which |
 | `split.py` | work cells, so four can run at once |
-| `stage2c.py <cell>` | buildings: footprint + 3D model + tax lot joined into clean walls and roofs |
+| `stage2d.py [cell …]` (uses `wallrect.py`) | buildings: footprint + 3D model + tax lot joined into clean walls and roofs, each wall with what is in front of it (the neighbour's lot, a street, a yard) and whether it reaches the ground → `st3/` |
+| `gapsall.py st3` | the check for it: how much of every street front has no wall |
+| `roofcol.py` | what each roof is covered with (felt, white or silver paint, tiles, gravel, plants) and its colour, read from the State's 2024 aerial photos → `rk/` |
+| `../looks/looks.py <folder> <all.pkl>` | what each building is made of and which of the 44 forms it has (see below) → `looks.pkl` |
 | `net.py`, `decks.py`, `roadg.py` | the drivable street graph, the bridges and viaducts, and the paved areas |
 | `work3.py all` | each cell's ground (road, sidewalk, curb, park, lot, water) and its paint: lanes, crossings, stop bars |
-| `style.py` | what each building looks like, from its age, use, size and district |
+| `style.py` | everything on the front that is not in a table: storeys and their heights, shops, stoops, fire escapes, tanks, the dice for the rest → `bt/` |
+| `anchor.py` | once only: the point each building goes by (`bX`), so that the landmarks' `cut` lines keep finding theirs after the walls change → `anchor.pkl` |
 | `export.py` | writes `out/t/<x>_<z>.bin` and `out/tiles.json`: copy both into `assets/city/` |
 | `graph.py` | `out/roads.json`: the drivable streets with names, lanes, lights and bridge decks (read by `js/city/roads.js`): copy it into `assets/city/` |
 | `far.py` | `out/far.bin`, the skyline: every building again with a fifth of the walls, for everything further off than the tiles (read by `js/city/far.js`): copy it into `assets/city/` |
 | `node over.js`, `node doors.js` (here) | `assets/city/over.bin` (buildings that reach into the next tile) and the `door` of each place in `js/places.js` |
 
 `drawt.py` draws the finished tiles as a flat map, which is the quickest way to see a mistake.
+
+**After every new export** run `node over.js`, `python3 ../landmarks/villages/build.py` (if it is there) and `node tests/play.js tests/landmarks-each.js`, and commit the tiles only when everything is right: one export adds about 38 MB to the repo's history for good.
+
+## What a tile says about a building
+
+| Field | Meaning |
+|---|---|
+| `bI` ×8 | form (`F.STYLES` in `js/city/facade.js`), tint (0–7 the form's own colours, from 8 on the material `tint − 8` of `js/city/walls.js`), seed (bits 0–1 trim, 2–3 how dark, 4–6 plain brick behind, 7 dice), flags (1 shop, 2 portal, 4 balconies, 8 glass keeps the form's rhythm, 16–64 dice, 128 a raised door with a stoop), (storey height − 2) · 50, ground floor · 10, storeys, 0 |
+| `bH` ×2 | height of the main roof and of the highest point |
+| `bX` ×2 | the point the building goes by, in 1/64 m from the middle of the tile (`far.bin`: 1/32 m). `RP.City.cut` looks for this point, so it must stay where it is when the walls change |
+| `wX wY wF` | walls. The byte in `wF`: bits 0–1 what is in front (0 the neighbour's lot, 1 a street, 2 a street or park further off, 3 a yard), 4 avenue front, 8 side-street front (for a house: the front with the door), 16 shop, 32 fire escape, 64 cornice, 128 touches the ground |
+| `rY rC rX rI` | roofs, triangulated |
+| `rK` ×4 | what the roof is covered with (0 felt, 1 white or silver paint, 2 tiles or deck, 3 gravel, 4 plants) and its colour, `sqrt(albedo / 0.5) · 255` |

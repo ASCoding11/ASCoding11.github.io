@@ -19,7 +19,7 @@
   ];
   let G = null;
   IW.missions.register({
-    id: 'reefraid', num: 5, strike: true, title: 'Fire on Kalder Reef', kind: 'Base attack', mood: 'sunset',
+    id: 'reefraid', num: 5, strike: true, veteran: { aiAim: 0.9, aaAim: 0.78, dmgTaken: 0.82 }, title: 'Fire on Kalder Reef', kind: 'Base attack', mood: 'sunset',
     line: 'Burn the fuel, blind the radar, silence the flak. Then come home.',
     briefing: [
       'Kalder Reef is the airfield their raids fly from. Tonight we hit it before they can refuel for tomorrow.',
@@ -28,6 +28,7 @@
       'When the jobs are done, fly south to the Resolute and land. The sun will be down soon.'
     ],
     loadout: { bombs: 2, rockets: 8 },
+    par: 720,
     medals: [
       { text: 'Destroy all three hangars too', ok: (s, M) => M.isDone('hangars') },
       { text: 'Finish in under 12 minutes', ok: s => s.time < 720 },
@@ -39,7 +40,7 @@
       W.addIsland({ x: -2600, z: 8200, r: 600, h: 70, seed: 17 });
       U.airfield({ x: RW.x, z: RW.z, y: RW.y, heading: RW.heading, len: RW.len, width: 44, team: 'red', name: 'Kalder' });
       for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(RW.y, W.landAt(p.x, p.z)), yaw: RW.heading, tag, uid }); }
-      G = M.carrierGroup({ pos: new V3(0, 0, 10 * t), heading: 0, speed: 10 });
+      G = M.carrierGroup({ pos: new V3(0, 0, 2900 + 5 * t), heading: 0, speed: 5 });
       M.ship({ kind: 'destroyer', team: 'red', pos: new V3(ISL.x + 2200, 0, ISL.z - 1500), heading: 2.5, speed: 6, zigzag: 50, tag: 'picket', uid: 'p1' });
     },
     setup(M, cp) {
@@ -90,7 +91,7 @@
           wraiths();
         });
       };
-      if (cp) jobs(); else M.when(() => !P.grounded && P.pos.y > 50, () => { M.done('takeoff'); jobs(); M.say('Strike lead', 'Kalder Reef bears north, eleven kilometres. Stay low until the last minute.'); });
+      if (cp) jobs(); else M.when(() => !P.grounded && P.pos.y > 50, () => { M.done('takeoff'); jobs(); M.say('Strike lead', 'Kalder Reef bears north, eight kilometres. Stay low until the last minute.'); });
       M.when(() => P.pos.distanceTo(isl) < 5200, () => scramble(3));
       M.when(() => M.isDone('fuel') && !M.flags.second, () => { M.flags.second = 1; M.after(30, () => { M.say('Resolute', 'More fighters coming in from the north-east. They want revenge.'); for (let i = 0; i < 3; i++) U.spawnPlane({ kind: 'raider', team: 'red', role: 'fighter', pos: isl.clone().add(new V3(-6000, 1600 + i * 90, 3000 + i * 100)), dir: new V3(1, 0, -0.5).normalize(), tag: 'cap', skill: 1.1 }); }); });
       M.when(() => !G.carrier.alive, () => M.fail('The Resolute was sunk.'));

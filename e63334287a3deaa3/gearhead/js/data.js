@@ -36,6 +36,13 @@
     { id: 'vortexa', name: 'Vortexa', cat: 'Supercar', tier: 5, rar: 4, price: 2500000, rep: 7, body: 'super', top: 9, acc: 9, hand: 9, brake: 9, grip: 9, off: 1, col: '#ff7a1a' },
     { id: 'apex', name: 'Apex Nova', cat: 'Hypercar', tier: 6, rar: 5, price: 12000000, rep: 9, body: 'hyper', top: 10, acc: 10, hand: 9, brake: 10, grip: 10, off: 1, col: '#f0f6ff' },
     { id: 'aurora', name: 'Aurora Zero', cat: 'Experimental', tier: 7, rar: 6, price: 40000000, rep: 10, body: 'concept', top: 10, acc: 10, hand: 10, brake: 10, grip: 10, off: 2, col: '#7ff3ff', forSale: false, get: 'Own 12 different cars and found a company once' },
+    // The barn finds (js/barn.js): rebuilt by hand, never bought. They count as cars of the collection; skip: looks the Studio doesn't offer.
+    { id: 'wren', name: 'Wren', cat: 'Bubble car', tier: 2, rar: 1, price: 30000, rep: 1, body: 'wren', top: 4, acc: 5, hand: 9, brake: 6, grip: 6, off: 3, col: '#22c7b8', forSale: false, barn: 1, skip: ['stripe', 'spoiler'], get: 'Bring it back in the old barn' },
+    { id: 'magpie', name: 'Magpie', cat: 'Farm pickup', tier: 3, rar: 2, price: 110000, rep: 1, body: 'magpie', top: 5, acc: 6, hand: 5, brake: 5, grip: 7, off: 9, col: '#3f7fd0', forSale: false, barn: 1, skip: ['stripe', 'spoiler'], get: 'Bring it back in the old barn' },
+    { id: 'sandpiper', name: 'Sandpiper', cat: 'Beach buggy', tier: 3, rar: 2, price: 180000, rep: 1, body: 'sandpiper', top: 6, acc: 8, hand: 7, brake: 6, grip: 8, off: 10, col: '#ff8a1f', forSale: false, barn: 1, skip: ['tint', 'stripe', 'spoiler'], get: 'Bring it back in the old barn' },
+    { id: 'flamingo', name: 'Flamingo', cat: 'Open cruiser', tier: 4, rar: 3, price: 800000, rep: 1, body: 'flamingo', top: 8, acc: 7, hand: 6, brake: 7, grip: 7, off: 2, col: '#ff7fb0', forSale: false, barn: 1, skip: ['tint', 'stripe', 'spoiler'], get: 'Bring it back in the old barn' },
+    { id: 'firecrest', name: 'Firecrest', cat: 'Grand Prix veteran', tier: 5, rar: 4, price: 3000000, rep: 1, body: 'firecrest', top: 8, acc: 9, hand: 10, brake: 8, grip: 8, off: 2, col: '#e0322a', forSale: false, barn: 1, skip: ['tint', 'stripe', 'spoiler'], get: 'Bring it back in the old barn' },
+    { id: 'nightjar', name: 'Nightjar', cat: 'Record breaker', tier: 6, rar: 5, price: 15000000, rep: 1, body: 'nightjar', top: 10, acc: 9, hand: 8, brake: 9, grip: 9, off: 1, col: '#3a3f8f', forSale: false, barn: 1, skip: ['stripe', 'spoiler'], get: 'Bring it back in the old barn' },
     // The Founder's Car: only while the `car` perk is on (core.setPerks); never sold, never counted in the book.
     { id: 'founder', name: 'Founder 01', cat: 'Founder edition', tier: 6, rar: 6, price: 0, rep: 1, body: 'founder', top: 9, acc: 10, hand: 9, brake: 9, grip: 9, off: 4, col: '#ffc828', forSale: false, perk: true, get: 'Founder perk' }
   ];
@@ -187,7 +194,10 @@
   // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
   // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
   D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
-  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5] };
+  // The foreman buys the cheapest upgrade or training every `every` seconds, for at most a share of your cash (budgets). While you
+  // are away he spends at most `away` of what comes in and never touches what you left, and once you are back you have `first` seconds
+  // to spend before he goes on. (Nothing at all while you are away opened the Estate 57% and Motor Valley 44% sooner.)
+  D.FOREMAN = { every: 5, budgets: [0.1, 0.25, 0.5], first: 60, away: 0.8 };
 
   /* Upgrades with levels (bought with x1, x10, x25, x100, next milestone or max). Each level multiplies by
      (1 + per); every milestone doubles it. */
@@ -228,14 +238,36 @@
     tires: { name: 'Tires', kind: 'perf', cost: 0.08, min: 200, max: 3, desc: '+8% grip and handling per level' }
   };
 
-  /* Races: real checkpoint courses in world.js (RACES there has the points). medals in seconds, prize in dollars
-     (scaled by reputation level), rep points, gift: the car a gold medal wins (once). */
-  D.RACES = [
-    { id: 'sprint', name: 'Town Sprint', laps: 1, gold: 36, silver: 44, bronze: 55, prize: 400, rep: 15, gift: 'brawler' },
-    { id: 'ridge', name: 'Ridge Circuit', laps: 2, gold: 54, silver: 62, bronze: 75, prize: 60000, rep: 120, gift: 'halcyon', need: 'track' }
+  /* The old barn (js/barn.js): need: the pad that opens it, for good; first: crates of parts there on the day; every: until how many
+     have come, the hours to the next; per: income for good from every job done; seats: seat colors; at: where it stands (world.js).
+     WRECKS: the cars in the order they come, and their jobs: [kind, bits]. The bits of engine, bed and wheels are the parts
+     wrecks.js draws for that car (and one more to start the engine), those of clear its junk and then the six sides to hose down, those of rust,
+     paint (primer, then color) and shine the sides, those of dents the dents, and those of the seat its seams and then six buttons. */
+  D.BARN = { need: 'marina', first: 3, every: [[30, 3.5], [41, 10]], per: 0.01, seats: ['#8a3b22', '#f3e7cf', '#c22f3d', '#1f5f8f', '#2b2f3a', '#e8a63a'], at: [-87, -22] };
+  D.WRECKS = [
+    { id: 'wren', jobs: [['clear', 15], ['rust', 6], ['engine', 8], ['paint', 12], ['wheels', 8]] },
+    { id: 'magpie', jobs: [['clear', 16], ['dents', 8], ['rust', 6], ['engine', 9], ['paint', 12], ['bed', 7], ['wheels', 8]] },
+    { id: 'sandpiper', jobs: [['clear', 15], ['rust', 6], ['engine', 9], ['paint', 12], ['seat', 13], ['wheels', 8]] },
+    { id: 'flamingo', jobs: [['clear', 16], ['dents', 9], ['rust', 6], ['engine', 10], ['paint', 12], ['seat', 14], ['wheels', 9], ['shine', 6]] },
+    { id: 'firecrest', jobs: [['clear', 15], ['dents', 8], ['rust', 6], ['engine', 10], ['paint', 12], ['seat', 13], ['wheels', 8], ['shine', 6]] },
+    { id: 'nightjar', jobs: [['clear', 16], ['dents', 10], ['rust', 6], ['engine', 10], ['paint', 12], ['wheels', 9], ['shine', 6]] }
   ];
 
-  // Contracts: three are offered at a time, picked from these by progress. goal is counted from when accepted.
+  /* Races: real checkpoint courses in world.js (RACES there has the points). medals in seconds, prize in dollars
+     (scaled by reputation level) and never less than secs seconds of what the business makes now, the way gift boxes are sized,
+     so a race still pays when cash comes in by the billion; rep points, gift: the car a gold medal wins (once). */
+  D.RACES = [
+    { id: 'sprint', name: 'Town Sprint', laps: 1, gold: 36, silver: 44, bronze: 55, prize: 400, secs: 6, rep: 15, gift: 'brawler' },
+    { id: 'ridge', name: 'Ridge Circuit', laps: 2, gold: 54, silver: 62, bronze: 75, prize: 60000, secs: 12, rep: 120, gift: 'halcyon', need: 'track' }
+  ];
+
+  // Contracts: up to three at a time, one of each group (CON_GROUP): the garage, the dealership, and racing or the collection. So two
+  // of them get done while you run the business, whatever you do about the third. Picked by progress; the goal counts from when
+  // accepted. CON_PAY: the share of `mins` minutes of service income one is worth (half for the garage's own, which now always has one on
+  // the way). CON_REST: seconds until new offers come in after one is done; without it the first hour ran up to 29% faster.
+  D.CON_GROUP = { serve: 'garage', restore: 'trade', sell: 'trade', custom: 'trade', race: 'side', raceTime: 'side', own: 'side', display: 'side' };
+  D.CON_PAY = { garage: 0.15, trade: 0.3, side: 0.3 };
+  D.CON_REST = 300;
   D.CONTRACTS = [
     { id: 'serve5', kind: 'serve', goal: 5, text: 'Service {n} customer cars', mins: 2, rep: 8, lvl: 1 },
     { id: 'serve20', kind: 'serve', goal: 20, text: 'Service {n} customer cars', mins: 5, rep: 25, lvl: 2 },
@@ -300,15 +332,22 @@
     { id: 'sell1', text: 'Sell a car from the showroom', cash: 4000 },
     { id: 'foreman', text: 'Hire a foreman', cash: 5000 },
     { id: 'custom', text: 'Customize a car', cash: 6000 },
+    { id: 'cars3', cars: 3, text: 'Own 3 different cars: win the {c}' },
     { id: 'staff', text: 'Hire a third mechanic (Staff panel)', cash: 500 },
     { id: 'rep5', text: 'Reach reputation level 5', cash: 12000 },
     { id: 'prestige', text: 'Start a new company when the gold button shows: everything earns more, for good', cash: 0 },
     { id: 'glass', text: 'Build the glass luxury showroom', cash: 40000 },
+    { id: 'cars6', cars: 6, text: 'Own 6 different cars: win the {c}' },
     { id: 'coast', text: 'Open Harbor Row', cash: 100000 },
     { id: 'ridge', text: 'Finish the Ridge Circuit', cash: 150000 },
+    { id: 'cars9', cars: 9, text: 'Own 9 different cars: win the {c}' },
     { id: 'hypershow', text: 'Build the hypercar pavilion', cash: 1000000 },
     { id: 'aurora', text: 'Win the Aurora Zero: own 12 different cars', cash: 0 }
   ];
+
+  /* Your collection pays in cars: 3, 6 and 9 different ones each win another (12 wins the Aurora Zero, core.js stepGoals). The prize
+     is the car named here, or the next dearer one you don't have; it counts as one more of your own and can't be sold. */
+  D.CAR_STEPS = [{ n: 3, car: 'vela' }, { n: 6, car: 'sovereign' }, { n: 9, car: 'vortexa' }];
 
   /* The rush: what makes quick play pay more. COMBO: each car you finish yourself within COMBO.gap seconds of the
      last adds a step (up to max); pay x (1 + per x steps). The objective asks for something easier: row cars of your
@@ -319,6 +358,7 @@
   D.LUCKY = { min: 70, max: 130, mult: 4, tip: 20 };
   D.GIFT = { min: 45, max: 90, life: 40, secs: 25, least: 25, spots: 8, goal: 3, near: 2 };   // goal: seconds until one turns up when the next step asks for it, on one of the first `near` spots, in front of the bays
 
+  D.ACH_FP = 1;   // Founder Points to spend for each award, from the second company on
   D.ACHIEVEMENTS = [
     { id: 'first', name: 'First dollar', text: 'Get paid for a job' },
     { id: 'hire', name: 'Boss', text: 'Hire your first employee' },

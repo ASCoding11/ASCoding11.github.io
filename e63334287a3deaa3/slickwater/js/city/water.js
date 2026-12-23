@@ -2,7 +2,8 @@
  * The rivers and the harbour (RP.Sea; from Agent 00X's sea): a grid that follows the camera with a slow swell, and one shader. The water
  * mirrors the sky and the buildings that stand round it (cityMirror, js/city/light.js), so towers darken the river below them and the sun
  * leaves a path of glitter; it is New York's green-brown, not blue. Where a boat goes it leaves a wake.
- * Where there is land that hasn't been streamed in yet, the same sheet shows plain ground instead (assets/city/map.png says where).
+ * Where there is land that hasn't been streamed in yet, the same sheet shows its streets, blocks and parks instead, and the rows of street
+ * lamps at night (assets/city/map.png says where).
  *
  *   RP.Sea.height(x, z, t)  how far the swell lifts the surface there above RP.City.SEA · RP.Sea.t  its clock
  *   RP.Sea.ride(x, z, yaw, half length, half width, out)  how a hull lies on it: out.y, .pitch, .roll
@@ -97,11 +98,17 @@
   }
 
   // ------------------------------------------------------------------ where the map has land, 8 m a step (0 water, 1 land)
-  var X0 = -1792, Z0 = -5376, PX = 8, NX = 832, NZ = 1568, MASK = null;
+  var X0 = -1792, Z0 = -5376, PX = 8, NX = 832, NZ = 1568, MASK = null, PLAN = null, PN = 1;   // PLAN, for the shader: land; and 0 park, 128 block, 255 street, at 8 / PN m a step
   function mask() {
     return new Promise(function (ok) {
       var i = new Image(); i.onerror = function () { ok(); }; i.src = 'assets/city/map.png';
-      i.onload = function () { var c = document.createElement('canvas'); c.width = NX; c.height = NZ; var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, NX, NZ); var d = x.getImageData(0, 0, NX, NZ).data; MASK = new Uint8Array(NX * NZ); for (var j = 0; j < MASK.length; j++) MASK[j] = d[j * 4] === 0x14 && d[j * 4 + 1] === 0x30 ? 0 : 255; ok(); };
+      i.onload = function () { var c = document.createElement('canvas'); c.width = NX; c.height = NZ; var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(i, 0, 0, NX, NZ); var d = x.getImageData(0, 0, NX, NZ).data; MASK = new Uint8Array(NX * NZ); for (var j = 0; j < MASK.length; j++) MASK[j] = d[j * 4] === 0x14 && d[j * 4 + 1] === 0x30 ? 0 : 255;
+        PN = R.qname === 'high' ? 2 : 1; c.width = NX * 2; c.height = 512; x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; var W = NX * 2, w = NX * PN, sh = PN === 2 ? 0 : 1; PLAN = new Uint8Array(w * NZ * PN * 2);
+        for (var y0 = 0; y0 < NZ * 2; y0 += 512) {   // (a strip at a time: the whole picture is 20 MB)
+          var n = Math.min(512, NZ * 2 - y0); x.drawImage(i, 0, y0, W, n, 0, 0, W, n); var q = new Uint32Array(x.getImageData(0, 0, W, n).data.buffer);
+          for (j = 0; j < W * n; j++) { var v = q[j] & 0xffffff, o = (((y0 + (j / W | 0)) >> sh) * w + ((j % W) >> sh)) * 2, k = sh ? 0.25 : 1; if (v !== 0x4a3014) { PLAN[o] += 255 * k; PLAN[o + 1] += (v === 0xbab0aa ? 255 : v === 0x456b3f ? 0 : 128) * k; } else PLAN[o + 1] += 128 * k; }
+        }
+        ok(); };
     });
   }
   S.land = function (x, z) { var i = Math.floor((x - X0) / PX), j = Math.floor((z - Z0) / PX); return !!(MASK && i >= 0 && j >= 0 && i < NX && j < NZ && MASK[j * NX + i]); };
@@ -109,7 +116,7 @@
   S.build = function () {
     var q = R.q.sea, seg = q === 2 ? 200 : q === 1 ? 140 : 12, g = new T.PlaneGeometry(2, 2, seg, seg), INNER = 420, OUTER = 9000, gi; g.rotateX(-Math.PI / 2);   // fine under the camera, out past the horizon
     var gp = g.attributes.position; for (gi = 0; gi < gp.count; gi++) { var ux = gp.getX(gi), uz = gp.getZ(gi); gp.setX(gi, ux * INNER + Math.pow(Math.abs(ux), 4) * ux * (OUTER - INNER)); gp.setZ(gi, uz * INNER + Math.pow(Math.abs(uz), 4) * uz * (OUTER - INNER)); }
-    var tex = new T.DataTexture(MASK || new Uint8Array(1), MASK ? NX : 1, MASK ? NZ : 1, T.RedFormat, T.UnsignedByteType); tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.unpackAlignment = 1; tex.needsUpdate = true;
+    var tex = new T.DataTexture(PLAN || new Uint8Array(2), PLAN ? NX * PN : 1, PLAN ? NZ * PN : 1, T.RGFormat, T.UnsignedByteType); tex.anisotropy = 4; tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.unpackAlignment = 1; tex.needsUpdate = true;
     var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), { uTime: { value: 0 }, tLand: { value: tex }, tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) } }, RP.Sky.U, RP.CityLight.U, { uHazeRing: RP.Sky.fogU });
     if (RP.Sky.roomU) u.uRooms = RP.Sky.roomU;
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
@@ -126,10 +133,12 @@
         'float net(vec2 p){ vec2 i = floor(p), f = p - i; float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), c = mod(i + g, 289.0), d = g + fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - f; float l = dot(d, d); if (l < a) { b = a; a = l; } else if (l < b) b = l; } return sqrt(b) - sqrt(a); }',
         'void main(){',
         '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist; vec2 p = vW.xz; vec2 lu = (p - vec2(' + X0 + '.0, ' + Z0 + '.0)) / vec2(' + NX * PX + '.0, ' + NZ * PX + '.0), lo = step(vec2(0.0), lu) * step(lu, vec2(1.0));',
-        '  float land = texture2D(tLand, lu).r * lo.x * lo.y;',
+        '  vec2 plan = texture2D(tLand, lu).rg; float land = plan.r * lo.x * lo.y;',
         '  vec3 light = uSunC * 0.8 + uSkyC * 0.6;',
         // land that isn't in yet: flat ground in the haze
-        '  if (land > 0.75 && dist > 160.0) { gl_FragColor = vec4(vec3(0.115, 0.11, 0.105) * light, 1.0); }',
+        '  if (land > 0.75 && dist > 160.0) { float street = smoothstep(0.55, 0.95, plan.g), park = smoothstep(0.40, 0.10, plan.g); vec3 g = mix(mix(vec3(0.115, 0.11, 0.105), vec3(0.092, 0.090, 0.088), street), vec3(0.050, 0.070, 0.024), park); vec3 lt = light;',
+        '    if (uNK.x > 0.0) { float w = max(length(dFdx(p)), length(dFdy(p))); vec2 c = floor(p / 27.0), d = p - (c + 0.5) * 27.0 - (fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - 0.5) * 11.0; float k = mix(2.6 * exp(-dot(d, d) / 90.0) + 0.35, 1.0, smoothstep(5.0, 16.0, w)); lt += cityLamps(vec3(p.x, 0.0, p.y), vec3(0.0, 1.0, 0.0)) * mix(0.25, 1.0, street) * (1.0 - 0.85 * park) * k; }',
+        '    gl_FragColor = vec4(g * lt, 1.0); }',
         '  else {',
         '  float spread = 0.0012; vec2 sl = vec2(0.0); vec4 w;',
         '  w = texture2D(tWave, p * 0.0117 + uTime * vec2(-0.0031, -0.0062)); sl += w.xy * 0.034; spread += max(w.z - dot(w.xy, w.xy), 0.0) * 0.0012; float crest = w.a;',

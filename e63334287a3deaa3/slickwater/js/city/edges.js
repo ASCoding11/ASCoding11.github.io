@@ -32,7 +32,7 @@
     for (i = 0; i < n; i++) {
       var q = list[i], u = q[0], w = q[1], dp = q[2], h = q[3], d = D.donors[q[4]], seed = (Math.round(u * 7.3) + d[2]) & 255, par = RP.Facade.PAR[d[0]] || 0; top = Math.max(top, h / 4 + 3);
       wall(u, 0.05, u + w, 0.05, 0, 1, h, d, d[8], seed, par); wall(u, 0.05, u, -dp, -1, 0, h, d, 128, seed, par); wall(u + w, 0.05, u + w, -dp, 1, 0, h, d, 128, seed, par);
-      [[u, 0.05], [u + w, 0.05], [u + w, -dp], [u, -dp]].forEach(function (c, m) { var p = L.at(c[0], c[1]), v = i * 4 + m; RI[v * 6] = Math.round((p[0] - mid[0]) * 64); RI[v * 6 + 1] = h * 8; RI[v * 6 + 2] = Math.round((p[1] - mid[1]) * 64); RB[v * 12 + 8] = d[7]; RB[v * 12 + 9] = d[1]; RB[v * 12 + 10] = seed; RB[v * 12 + 11] = 1; });
+      [[u, 0.05], [u + w, 0.05], [u + w, -dp], [u, -dp]].forEach(function (c, m) { var p = L.at(c[0], c[1]), v = i * 4 + m; RI[v * 6] = Math.round((p[0] - mid[0]) * 64); RI[v * 6 + 1] = h * 8; RI[v * 6 + 2] = Math.round((p[1] - mid[1]) * 64); var g = [66, 92, 128, 176][seed & 3]; RB[v * 12 + 8] = g; RB[v * 12 + 9] = g - 2; RB[v * 12 + 10] = g - 6; RB[v * 12 + 11] = g > 150 ? 5 : 1; });
       [0, 1, 2, 0, 2, 3].forEach(function (m, t) { X[i * 6 + t] = i * 4 + m; });
     }
     for (j = 0; j < I.length; j += 16) { box.expandByPoint(new T.Vector3(I[j] / 64, 0, I[j + 1] / 64)); box.expandByPoint(new T.Vector3(I[j + 2] / 64, top, I[j + 3] / 64)); }

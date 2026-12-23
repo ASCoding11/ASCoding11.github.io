@@ -105,7 +105,7 @@
   function flip() { cam.self = !cam.self; cam.zoom = 1; RP.Cam.fp = !cam.self; finder(); }
   function finder() {
     var c = function (k) { return '<kbd>' + esc(k) + '</kbd>'; }, pad = RP.In.lastDevice === 'pad', L = pad ? [['A', 'Take it'], ['↑ ↓', 'Zoom'], ['← →', 'Turn round'], ['B', 'Back']] : [[t('Click'), 'Take it'], [t('Wheel'), 'Zoom'], ['←', 'Turn round'], [t('Right click'), 'Back']];
-    $('fWhere').textContent = RP.Gps && RP.Gps.street ? RP.Gps.street + (RP.Gps.district ? ', ' + t(RP.Gps.district) : '') : ''; $('fZoom').textContent = (Math.round(cam.zoom * 10) / 10).toFixed(1) + '×'; $('fRing').style.transform = 'rotate(' + -(cam.zoom - 1) * 60 + 'deg)';
+    $('fWhere').textContent = RP.Gps && RP.Gps.street ? RP.Gps.nice(RP.Gps.street) + (RP.Gps.district ? ', ' + t(RP.Gps.district) : '') : ''; $('fZoom').textContent = (Math.round(cam.zoom * 10) / 10).toFixed(1) + '×'; $('fRing').style.transform = 'rotate(' + -(cam.zoom - 1) * 60 + 'deg)';
     $('fHelp').innerHTML = RP.touch && !pad ? '' : L.map(function (q) { return c(q[0]) + '<span>' + esc(t(q[1])) + '</span>'; }).join('');
   }
   function zoom(d) { cam.zoom = M.clamp(Math.round((cam.zoom + d * (cam.zoom < 2 ? 0.2 : 0.5)) * 10) / 10, 1, cam.self ? 1.6 : 6); finder(); RP.Audio.ui('tick'); }
@@ -239,6 +239,7 @@
   var slow = 0;
   function frame(dt, sdt, on) {
     if (!on) { if (P.up) P.close(); return; } var p = G.player, I = RP.In, v = p.vehicle; if (I.take('phone') && !G.paused) P.toggle();
+    if (I.take('radio') && !G.paused && v && RP.Radio && !v.ty.water && !v.ty.two) RP.Radio.next(I.shift && I.lastDevice === 'kbm' ? -1 : 1);
     if (I.take('horn') && !G.paused && v && !v.ty.water && !RP.Vehicles.horn) { RP.Audio.horn(v.pos, 0.45); RP.emit('horn', v); }   // (until js/vehicles.js has its own)
     if (pingT > 0 && (pingT -= dt) <= 0) $('ping').classList.remove('on');
     if (!P.up) return; if (G.paused || G.over || G.loading || !p.alive || p.locked) return P.close();

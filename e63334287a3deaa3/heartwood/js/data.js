@@ -140,6 +140,18 @@
   // the small buildings of the ladders that have one: where each stands once its pad is level 1 (solid, core.js solids)
   D.SHEDS = { nursery: [-26, -23, 8.2, 10.6], kiln: [-14.6, -11.9, -15.7, -13.2], carve: [-23.6, -21.2, -32.4, -30.6], lodge: D.LODGE.body };
 
+  // THE TREEHOUSE, in the old maple in the south-west of the Autumn Hills, built by hand (house.js): bring logs to `drop`
+  // (any wood: the piece is made of whichever you brought most of), then knock in `nails` nails, one spot after another.
+  // `day` new pieces a day (until how many there have been: how many a day), waiting for you however long you stay away
+  // (`first` on the day the hills open for the first time); each is about `sec` seconds of felling and carrying at your own axe, stack and boots, and +`per` on every
+  // sale for good, in every new camp too. body: the trunk. With the zip line up, `ride` is where you step on: up to the
+  // lookout and down the wire to `land`, near the sawmill. A piece is only ever added at the end of `parts`.
+  D.HOUSE = { at: [-34.6, 5.0], body: [-35.2, -34.0, 4.4, 5.6], drop: [-29.4, 8.4], day: [[13, 3], [19, 2], [22, 1]], first: 1, sec: 110, min: 15, max: 400, per: 0.01,
+    nails: 5, blows: 3, spots: [[-32.1, 9.3], [-37.7, 8.4], [-31.4, 4.6], [-35.4, 9.6], [-38.2, 5.4]],
+    ride: [-31.6, 6.3], top: [-33.0, 5.0, 5.0], land: [-2.6, 3.3, 4.5],
+    parts: [['floor', 'Floor'], ['ladder', 'Ladder'], ['rail', 'Railing'], ['walls', 'Walls'], ['door', 'Front door'], ['roof', 'Roof'], ['swing', 'Swing'], ['lamps', 'Lanterns'], ['lookout', 'Lookout'], ['zip', 'Zip line'], ['slide', 'Slide'],
+      ['boxes', 'Flower boxes'], ['flag', 'Flag'], ['bridge', 'Rope bridge'], ['hut', 'Little hut'], ['hammock', 'Hammock'], ['bell', 'Bell'], ['scope', 'Telescope'], ['bird', 'Bird house'], ['net', 'Climbing net'], ['vane', 'Weather vane'], ['star', 'Star on top']] };
+
   D.PLAYER = { speed: 6, cap: 8, capPer: 2, dmg: 1, axeMult: 1.45, swing: 0.42, reach: 1.75, xfer: 0.07, bootsPer: 0.08, start: [0, 5.5] };
   D.HELPER = { speed: 3.8, cap: 5, chop: 2.2, crewSpeed: 0.12, bagsPer: 2, forkCap: 4, forkSpeed: 0.85, bossSpeed: 4.6 };
   // operators (sawyer, carpenter) stand at their machine: while they work it runs faster and what it makes is worth more
@@ -186,9 +198,16 @@
   D.SHOP = { woodFade: 0.4, serve: 1.0, cashServe: 1.4, crewServe: 0.5, tillPer: 0.9, every: 2.4, line: 4, lineMax: 8, signPer: 0.15, adsPer: 0.25, adsOrder: 0.3,
     areaPer: 0.25, areaOrder: 1.5, plank: [3, 7], furn: [2, 3], furnShare: 0.4, stock: 60, walk: 2.6, patience: 12, woodWait: 4, start: 2,
     spawn: [2.9, 15.5], road: [2.9, 4.0], counter: [6.3, 2.2], stockAt: [8.5, 4.3],
-    // one straight line, west from the counter; new customers come up the road from the bridge (spawn), then into line
-    slots: [[5.25, 2.6], [4.4, 2.6], [3.55, 2.6], [2.7, 2.6], [1.85, 2.6], [1.0, 2.6], [0.15, 2.6], [-0.7, 2.6]] };
-  D.SPOTS = { carrierIdle: [3.9, 0.9], cashier: [7.0, 1.1], forkIdle: [7.4, -4.4], bossIdle: [-1.6, 0.9], bench: [-8.75, 5.95], stand: [-11, 5.4] };
+    // one straight line, west from the counter, a step apart; new customers come up the road from the bridge (spawn), then
+    // into line. lanes: how far from the middle of the road they walk, coming and going, so the two never meet
+    lanes: [-0.4, 0.5],
+    slots: [[5.25, 2.6], [4.3, 2.6], [3.35, 2.6], [2.4, 2.6], [1.45, 2.6], [0.5, 2.6], [-0.45, 2.6], [-1.4, 2.6]] };
+  // Where helpers stand. shelf, dock: each carrier's and each forklift's own place behind the truck, where they hand over
+  // what they bring and wait for more, so the front of the stall is left to you and the customers (seven and five: as many
+  // as every Extra Hands pass can bring).
+  D.SPOTS = { cashier: [7.0, 1.1], bossIdle: [-1.6, 0.9], bench: [-8.75, 5.95], stand: [-11, 5.4],
+    shelf: [[9.9, 0.5], [10.65, 0.5], [11.4, 0.5], [12.15, 0.5], [10.25, -0.25], [11.0, -0.25], [11.75, -0.25]],
+    dock: [[13.3, 2.0], [13.3, 0.0], [11.2, -1.5], [13.3, -2.0], [11.2, -3.3]] };
   // the most a camp could hire past a pad's max with the old Extra Hands passes (it keeps them)
   D.EXTRA = 3;
   // what the shop's passes do past their name (core.js setPerks). grow: Faster Crews, trees back x1.5. gold, goldEvery:

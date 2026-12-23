@@ -133,7 +133,7 @@
     var L = RP.Vehicles.list, i, o, v, p = G.player; obN = 0; sirens.length = 0;
     for (i = 0; i < L.length && obN < 150; i++) {
       v = L[i]; if (v.ty.water || v.ty.air) continue; o = OB[obN++]; o.x = v.pos.x; o.z = v.pos.z; o.y = v.pos.y; o.s = Math.sin(v.yaw); o.c = Math.cos(v.yaw); var sp = v.traffic && v.traffic.v === v ? v.traffic.sp : v.v || 0; o.vx = v.vel && !v.traffic ? v.vel.x : o.s * sp; o.vz = v.vel && !v.traffic ? v.vel.z : o.c * sp;
-      o.hl = v.ty.len / 2; o.hw = v.ty.wid / 2; o.ref = v; o.car = v.traffic || null; o.man = false; o.free = !v.traffic || v.traffic.st === 1; if (v.siren && Math.abs(sp) > 3) sirens.push(o);
+      o.hl = v.ty.len / 2; o.hw = v.ty.wid / 2; o.ref = v; o.car = v.traffic || null; o.man = false; o.free = !v.traffic || v.traffic.st === 1; if (v.siren && (Math.abs(sp) > 3 || v.hurry)) sirens.push(o);
     }
     var E = G.ents; for (i = 0; i < E.length && obN < 250; i++) { v = E[i]; if (!v.pos || v.vehicle || v.inCar || v.alive === false && !v.down) continue; man(v, v.pos, v.yaw, v.speed || 0); }
     if (p && E.indexOf(p) < 0 && !p.vehicle) man(p, p.pos, p.yaw, p.speed || 0);
@@ -201,7 +201,7 @@
   function ask(c, i, dist) {
     var p = c.q[i], k = c.q[i + 1], got = [], j = i, m; if (!k) return 'exit';
     for (m = 0; m < p.cars.length; m++) { var f = p.cars[m]; if (f !== c && (i || f.s > c.s) && !f.holds.length) return 'queue'; }      // (first those in front)
-    if (p.ctl === 'lights' && !p.tight && c.fear <= 0 && !(c.v.siren)) { var s = R().signal(p.node, p.e, G.time); if (s === 'stop') return 'light'; if (s === 'amber' && dist > c.sp * c.sp / (2 * 3.4)) return 'light'; }
+    if (p.ctl === 'lights' && !p.tight && c.fear <= 0 && !c.v.siren && !(c.shoo > 0)) { var s = R().signal(p.node, p.e, G.time); if (s === 'stop') return 'light'; if (s === 'amber' && dist > c.sp * c.sp / (2 * 3.4)) return 'light'; }
     if (p.ctl === 'stop' && !p.tight && c.fear <= 0 && c.halted !== p) { if (dist < 1.6 && c.sp < 0.5) { c.halted = p; } return 'stop'; }
     // junctions that belong together are taken in one go
     for (;;) { if (!clear(c, p, k, dist)) return 'yield'; got.push(k); var t = k.to; if (!t.tight || !c.q[j + 3]) { if (!room(c, k)) return 'exit'; break; } j += 2; p = t; k = c.q[j + 1]; dist += 10; if (got.length > 3) break; }
@@ -217,15 +217,15 @@
     plan(c); var q = c.q, i, d, p = c.p, a = A.acc, why = '', v = c.sp; c.fear -= dt;
     var limit = 1.0 * c.pace; if (c.fear > 0) limit = 1.65;
     // sirens: over to the right, and slower
-    var give = 0; if (sirens.length && !c.v.siren) give = siren(c); if (give) { c.give = 2.4; } else c.give -= dt;
+    var give = 0; if (sirens.length && !c.v.siren) give = siren(c); else c.shoo = 0; if (give) { c.give = 2.4; } else c.give -= dt;
     // how fast here, and for the bends that come
     c.top = p.C[Math.min(p.m - 1, (c.s / p.h) | 0)] * limit; d = p.L - c.s; for (i = 1; i < q.length && d < 45; i++) { var w = Math.sqrt(Math.pow(q[i].C[0] * (c.fear > 0 ? 1.3 : c.pace), 2) + 2 * 1.9 * Math.max(0, d)); if (w < c.top) c.top = w; d += q[i].L; }
-    if (c.give > 0 && c.fear <= 0) c.top *= 0.35; a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
+    if (c.give > 0 && c.fear <= 0 && !(c.shoo > 0)) c.top *= 0.35; a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
     // the junctions ahead
     d = -c.s; for (i = 0; i < q.length && d < 55; i++) {
       var o = q[i]; if (o.kind === 1 || o.plain || !q[i + 1]) { d += o.L; continue; } var g = d + o.stop - c.hl; if (holds(c, q[i + 1])) {
         // the light changed and there is room to stop: not this time
-        if (i === 0 && o.ctl === 'lights' && !o.tight && c.fear <= 0 && g > 0.5) { var sg = R().signal(o.node, o.e, G.time); if (sg === 'stop' && g > v * v / 14 || sg === 'amber' && g > v * v / (2 * 3) + 1) { var kk = q[i + 1]; free(c, kk); for (var j = i + 3; j < q.length; j += 2) if (holds(c, q[j])) free(c, q[j]); } else { d += o.L; continue; } } else { d += o.L; continue; } }
+        if (i === 0 && o.ctl === 'lights' && !o.tight && c.fear <= 0 && !(c.shoo > 0) && g > 0.5) { var sg = R().signal(o.node, o.e, G.time); if (sg === 'stop' && g > v * v / 14 || sg === 'amber' && g > v * v / (2 * 3) + 1) { var kk = q[i + 1]; free(c, kk); for (var j = i + 3; j < q.length; j += 2) if (holds(c, q[j])) free(c, q[j]); } else { d += o.L; continue; } } else { d += o.L; continue; } }
       if (g < -2.5 && i === 0) { if (clear(c, o, q[1], 0) || c.wait > 3) { enter(c, q[1]); d += o.L; continue; } a = Math.min(a, -4); why = 'yield'; break; }
       var brake = v * v / (2 * A.brake) + 5; var red = o.ctl === 'lights' && !o.tight && c.fear <= 0 && R().signal(o.node, o.e, G.time) !== 'go' || o.ctl === 'stop' && !o.tight && c.fear <= 0;
       if (g > brake && !red) { d += o.L; continue; } if (g < 14 && c.lineT > 1e8) c.lineT = G.time;
@@ -281,7 +281,8 @@
   }
   function over(p, t) { var l = p.dir > 0 ? p.e.r : p.e.f; return t < 0 && l.length && p.off + t < 0.9; }
   function siren(c) {
-    for (var i = 0; i < sirens.length; i++) { var o = sirens[i], dx = c.x - o.x, dz = c.z - o.z, f = dx * o.s + dz * o.c, l = Math.abs(dx * o.c - dz * o.s); if (f > -3 && f < 70 && l < 15) return 1; } return 0;
+    if (c.shoo > 0) c.shoo -= 0.1;
+    for (var i = 0; i < sirens.length; i++) { var o = sirens[i], dx = c.x - o.x, dz = c.z - o.z, f = dx * o.s + dz * o.c, l = Math.abs(dx * o.c - dz * o.s); if (f > -3 && f < 70 && l < 15) { if (f > 3 && f < 30 && l < 3.2 && c.fx * o.s + c.fz * o.c > 0.6) c.shoo = 2.5; return 1; } } return 0;   // (shoo: right behind you: out of its way, through a red light too, once the corner is clear)
   }
   function honk(c, len) { c.v.honk = G.time; if (RP.Audio && RP.Audio.horn && c.near < 90) RP.Audio.horn(c.v.pos, len, Math.random() < 0.3); }
 
@@ -367,28 +368,39 @@
   // ------------------------------------------------------------------ coming and going
   // which kinds there are: by names the Cars part may bring, with what stands in until then. A share for each kind of place
   var KIND = {
-    cab: ['cab', 'berlina'], cabSuv: ['cabsuv', 'cab', 'berlina'], sedan: ['saloon', 'berlina'], hatch: ['hatch', 'city'], suv: ['crossover'], big: ['suv'], black: ['blackcar', 'berlina'], old: ['duchess'],
+    patrol: ['patrol'], cab: ['cab', 'berlina'], cabSuv: ['cabsuv', 'cab', 'berlina'], sedan: ['saloon', 'berlina'], hatch: ['hatch', 'city'], suv: ['crossover'], big: ['suv'], black: ['blackcar', 'berlina'], old: ['duchess'],
     pickup: ['pickup'], minivan: ['minivan'], sport: ['sports'], muscle: ['muscle'], van: ['van'], truck: ['boxtruck'], bus: ['bus'], trash: ['garbage'], food: ['foodtruck'], moto: ['motorbike']
   };
   var PAINT = { cab: ['#f0b01e', '#eeb127', '#f2b522'], cabSuv: ['#f0b01e', '#eeb127'], black: ['#0d0e10', '#121315'], van: ['#e9e9e6', '#dcdcd8', '#c9ccce', '#3f5a78'], truck: ['#e9e9e6', '#d8d3c8'], any: ['#17181b', '#1b1c1f', '#e8e8e6', '#dfe0e0', '#8d9298', '#a4a8ac', '#5b6067', '#5b6067', '#2a3345', '#6d1f22', '#33413a', '#8c7f6a'] };
   var has = {}; function kind(k) { if (has[k] !== undefined) return has[k]; var V = RP.Vehicles, l = KIND[k]; for (var i = 0; i < l.length; i++) if (V.type ? V.type(l[i]) : V.TYPES[l[i]]) return (has[k] = l[i]); return (has[k] = null); }
   X.MIX = {
-    midtown: { cab: 24, cabSuv: 10, sedan: 14, suv: 14, black: 12, big: 6, van: 7, truck: 5, hatch: 3, bus: 3, minivan: 2, pickup: 1, sport: 1, moto: 1 },
-    uptown: { cab: 15, cabSuv: 7, sedan: 20, suv: 20, black: 14, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2 },
-    village: { cab: 9, cabSuv: 4, sedan: 24, suv: 18, black: 6, big: 5, van: 8, truck: 5, hatch: 12, minivan: 4, pickup: 3, sport: 2, moto: 3 },
-    finance: { cab: 14, cabSuv: 7, sedan: 16, suv: 13, black: 22, big: 8, van: 8, truck: 6, hatch: 3, bus: 2 },
-    china: { cab: 7, cabSuv: 3, sedan: 20, suv: 15, black: 4, big: 4, van: 18, truck: 14, hatch: 8, minivan: 7, pickup: 3, moto: 3 },
-    brooklyn: { cab: 3, cabSuv: 1, sedan: 26, suv: 22, black: 5, big: 6, van: 8, truck: 6, hatch: 13, bus: 2, minivan: 5, pickup: 5, muscle: 2, moto: 2 },
-    fast: { cab: 7, cabSuv: 3, sedan: 30, suv: 26, black: 8, big: 10, van: 7, hatch: 6, minivan: 5, pickup: 4, sport: 3 }
+    midtown: { patrol: 1.6, cab: 24, cabSuv: 10, sedan: 14, suv: 14, black: 12, big: 6, van: 7, truck: 5, hatch: 3, bus: 3, minivan: 2, pickup: 1, sport: 1, moto: 1 },
+    uptown: { patrol: 1.6, cab: 15, cabSuv: 7, sedan: 20, suv: 20, black: 14, big: 9, van: 4, truck: 3, hatch: 4, bus: 3, minivan: 4, sport: 2 },
+    village: { patrol: 1.6, cab: 9, cabSuv: 4, sedan: 24, suv: 18, black: 6, big: 5, van: 8, truck: 5, hatch: 12, minivan: 4, pickup: 3, sport: 2, moto: 3 },
+    finance: { patrol: 1.6, cab: 14, cabSuv: 7, sedan: 16, suv: 13, black: 22, big: 8, van: 8, truck: 6, hatch: 3, bus: 2 },
+    china: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 20, suv: 15, black: 4, big: 4, van: 18, truck: 14, hatch: 8, minivan: 7, pickup: 3, moto: 3 },
+    brooklyn: { patrol: 1.6, cab: 3, cabSuv: 1, sedan: 26, suv: 22, black: 5, big: 6, van: 8, truck: 6, hatch: 13, bus: 2, minivan: 5, pickup: 5, muscle: 2, moto: 2 },
+    fast: { patrol: 1.6, cab: 7, cabSuv: 3, sedan: 30, suv: 26, black: 8, big: 10, van: 7, hatch: 6, minivan: 5, pickup: 4, sport: 3 }
   };
   X.district = function (x, z) { return x > 2300 && z > 3000 || x > 2400 ? 'brooklyn' : z > 5000 ? 'finance' : z > 4100 && x > 850 ? 'china' : z > 2250 ? 'village' : z < -1150 ? 'uptown' : 'midtown'; };
   // how full the streets are through the day: 3 in the morning a fifth
   var DAY = [0.42, 0.3, 0.22, 0.18, 0.22, 0.4, 0.66, 0.92, 1.12, 1.05, 0.95, 0.95, 1, 1, 1, 1.05, 1.12, 1.2, 1.2, 1.08, 0.95, 0.82, 0.7, 0.55], AREA = { midtown: 1.1, uptown: 0.85, village: 0.8, finance: 0.8, china: 0.9, brooklyn: 0.65, fast: 1 };
   function hour() { return RP.Clock && RP.Clock.h != null ? RP.Clock.h : 13; }
-  X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); return Math.round(n * d * AREA[X.district(f.x, f.z)] * X.density / 1.1); };
+  // the day of the week: 0 a working day, 1 Saturday, 2 Sunday
+  X.rest = function () { var d = RP.Clock ? RP.Clock.day % 7 : 1; return d === 6 ? 1 : d === 0 ? 2 : 0; };
+  // what an hour does to one kind of vehicle in one district: the garbage trucks before the city is up, deliveries in the morning, black cars
+  // waiting for the bankers, cabs when the theaters let out, food on motorbikes at dinner; on Sunday hardly a truck
+  function moment(k, d, h, r) {
+    if (k === 'cab' || k === 'cabSuv') return (h > 22 || h < 5 ? 1.7 : 1) * (d === 'midtown' && h > 21.5 && h < 24 ? 1.4 : 1);
+    if (k === 'truck' || k === 'van') return (h > 20 || h < 5 ? 0.4 : h > 5 && h < 11 ? 1.6 : 1) * (r === 2 ? 0.25 : r ? 0.6 : 1);
+    if (k === 'black') return d === 'finance' ? (r ? 0.35 : h > 17 && h < 22 || h > 6.5 && h < 9 ? 1.8 : 1) : d === 'uptown' && h > 7 && h < 9.5 && !r ? 1.5 : 1;
+    if (k === 'moto') return h > 17.5 && h < 22 && d !== 'finance' ? 3 : 1; if (k === 'sport' || k === 'muscle') return h > 20 || h < 3 ? 2.2 : 1; if (k === 'bus') return h < 5.5 ? 0.3 : r === 2 ? 0.6 : 1;
+    return 1;
+  }
+  X.want = function () { var f = G.focus, h = hour(), i = Math.floor(h) % 24, d = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * (h - Math.floor(h)), n = A.many[RP.R && RP.R.qname || 'medium'] || 36; if (RP.touch) n = Math.min(n, 18); var a = X.district(f.x, f.z), r = X.rest(); if (r) d *= h > 5 && h < 10 ? 0.6 : r === 2 ? 0.85 : 0.95; if (r && a === 'finance') d *= 0.55; return Math.round(n * d * AREA[a] * X.density / 1.1); };
   function choose(p) {
-    var m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : X.district(p.X[0], p.Z[0])], t = 0, k, h = hour(); var w = {};
-    for (k in m) if (kind(k)) { w[k] = m[k]; if (k === 'bus' && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; if ((k === 'truck' || k === 'van') && (h > 20 || h < 6)) w[k] *= 0.4; if ((k === 'cab' || k === 'cabSuv') && (h > 22 || h < 5)) w[k] *= 1.7; if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
+    var a = X.district(p.X[0], p.Z[0]), m = X.MIX[p.e.kind === 'highway' || p.e.kind === 'deck' ? 'fast' : a], t = 0, k, h = hour(), r = X.rest(); var w = {};
+    for (k in m) if (kind(k)) { w[k] = m[k]; if (k === 'bus' && (p.of < 2 || p.e.kind !== 'street')) w[k] = 0; w[k] *= moment(k, a, h, r); if (p.of < 2 && (k === 'cab' || k === 'cabSuv')) w[k] *= 0.6; t += w[k]; } if (r < 2 && p.e.kind === 'street' && (h > 4.5 && h < 9 || h > 22.5) && kind('trash')) t += w.trash = h < 9 ? 7 : 4; t *= Math.random(); for (k in w) if ((t -= w[k]) <= 0) return k; return 'sedan';
   }
   // is the spot on the screen? 0 not, 1 it is. Buildings hide what is behind them
   var cam = { x: 0, y: 1.7, z: 0, fx: 0, fz: -1, tan: 1.2, flat: false };

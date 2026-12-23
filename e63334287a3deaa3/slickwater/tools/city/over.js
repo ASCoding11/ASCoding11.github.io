@@ -10,9 +10,9 @@ const fs = require('fs'), zlib = require('zlib'), path = require('path'), R = pa
 global.self = global; global.importScripts = () => {}; global.onmessage = null; (0, eval)(fs.readFileSync(path.join(R, 'js/city/worker.js'), 'utf8').replace("'use strict';", ''));
 const out = new Map();
 for (const f of fs.readdirSync(dir)) {
-  const b = zlib.gunzipSync(fs.readFileSync(path.join(dir, f))), t = unpack(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), [tx, tz] = f.replace('.bin', '').split('_').map(Number); let rv = 0, ri = 0, r = 0, at = 0;
+  const b = zlib.gunzipSync(fs.readFileSync(path.join(dir, f))), t = unpack(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), [tx, tz] = f.replace('.bin', '').split('_').map(Number); let rv = 0, ri = 0, r = 0;
   for (let h = 0; h < t.n_bI; h++) {
-    const nw = t.bC[h * 2]; let mx = 0, mz = 0; for (let i = at; i < at + nw; i++) { mx += t.wX[i * 4]; mz += t.wX[i * 4 + 1]; } at += nw; mx = nw ? mx / nw * Q : 0; mz = nw ? mz / nw * Q : 0;
+    const mx = t.bX[h * 2] * Q, mz = t.bX[h * 2 + 1] * Q;
     for (let e = 0; e < t.bC[h * 2 + 1]; e++, r++) {
       const n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = t.rY[r]; let far = false; for (let j = 0; j < n; j++) if (Math.abs(t.rX[(rv + j) * 2]) > 8192 || Math.abs(t.rX[(rv + j) * 2 + 1]) > 8192) far = true;
       const cells = new Map();

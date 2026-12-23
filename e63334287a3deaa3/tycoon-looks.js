@@ -1,6 +1,7 @@
 /*
  * Tycoon looks: the clothes, pets and paint of Idle Woodshop Tycoon, Idle Mine Tycoon and Idle Garage Tycoon, and the
- * Looks part of the shop panel (tycoon-shop.js) where they are tried on, put on and bought. LOOKS ONLY: nothing here is
+ * Looks part of the shop panel (tycoon-shop.js) where they are tried on and put on. They are not bought one by one: each
+ * says its chance and opens the shop on the game's drops (gameshop.js). LOOKS ONLY: nothing here is
  * read by a game's economy, and a look never changes what anything earns.
  *
  * WHO SEES THEM. tycoon-shop.js fetches this file, and the game's own js/looks.js, only when its shop is open to this
@@ -10,8 +11,8 @@
  *
  * A LOOK is { id, slot, name, desc, c: [colour, colour], ... } in the game's js/looks.js, plus whatever that file needs to draw
  * it. Two kinds:
- *   for sale   its id is an item of shop/catalog/<game>.js ('hw-worker-green-overalls'), which gives its rarity and price
- *              (cosmetics.js itemPrice, live prices too); the account owns it (the wallet's `owned`).
+ *   for sale   its id is an item of shop/catalog/<game>.js ('hw-worker-green-overalls'), which gives its rarity and
+ *              the drops it is in (cosmetics.js odds); the account owns it (the wallet's `owned`).
  *   earned     it has `earn: { txt, v, done(core) }` and an id with no price ('hw-worker-camp-founder'): doing what txt says
  *              gives it, for good. It is never sold. About a quarter of each game's looks are these.
  * Captains own them all, unless they switched their free passes off for the game (captains.js perksOn).
@@ -31,7 +32,7 @@
   var KEY = 'tycoonlooks:v1', TRY = 60000;
   var H = null;                // the shop's side: see tycoon-shop.js looksHost()
   var R = null, BY = {};       // what the game registered, and its looks by id
-  var trying = '', tryT = 0, sure = false, askT = 0, bar = null, placeT = 0, last = '';
+  var trying = '', tryT = 0, bar = null, placeT = 0, last = '';
 
   function load() { var o = null; try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} o = o && typeof o === 'object' ? o : {}; ['worn', 'earned'].forEach(function (k) { if (!o[k] || typeof o[k] !== 'object') o[k] = {}; }); return o; }
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
@@ -54,14 +55,14 @@
   function takeOff(slot) { stopTry(true); put(slot, ''); }
 
   // ---------------------------------------------------------------- trying on: the shop closes, the look is on in the live game
-  // for a minute, and a small bar says what it is, with its price (tap twice to buy), the way back and a way out.
+  // for a minute, and a small bar says what it is, with the way to its drops, the way back and a way out.
   function tryOn(id) {
     if (!BY[id] || !H.on()) return false;
-    stopTry(true); trying = id; sure = false; H.close(); apply(); drawBar();
+    stopTry(true); trying = id; H.close(); apply(); drawBar();
     clearTimeout(tryT); tryT = setTimeout(function () { stopTry(); }, TRY);
     return true;
   }
-  function stopTry(quiet) { if (!trying) return; trying = ''; sure = false; clearTimeout(tryT); if (bar) { bar.remove(); bar = null; clearInterval(placeT); } if (!quiet) apply(); }
+  function stopTry(quiet) { if (!trying) return; trying = ''; clearTimeout(tryT); if (bar) { bar.remove(); bar = null; clearInterval(placeT); } if (!quiet) apply(); }
   function swatch(l, cls) { return '<i class="' + (cls || 'tl-sw') + '" style="background:linear-gradient(135deg,' + l.c[0] + ' 0 50%,' + l.c[1] + ' 50%)">' + H.svg(slotOf(l)[2], 'tl-ic') + '</i>'; }
   function slotOf(l) { return R.slots.filter(function (s) { return s[0] === l.slot; })[0]; }
   function earnTxt(l) { return H.L(l.earn.txt, l.earn.v); }
@@ -76,15 +77,15 @@
         if (a === 'x') return stopTry();
         if (a === 'shop') { stopTry(); H.open('look:' + id); return; }
         if (a === 'wear') { wear(id); return; }
-        if (a === 'buy') { if (!sure) { sure = true; drawBar(); clearTimeout(askT); askT = setTimeout(function () { if (sure) { sure = false; if (trying) drawBar(); } }, 4000); return; } sure = false; stopTry(); H.open('look:' + id); H.buy(id, price(l)); }
+        if (a === 'drop') { stopTry(); H.drops(); }
       });
     }
-    var p = price(l), mine = owns(l.id);
+    var o = odds(l), mine = owns(l.id);
     bar.innerHTML = swatch(l) + '<span><small>' + e(L(mine ? 'Wearing' : 'Trying on')) + '</small><b>' + e(L(l.name)) + '</b></span>' +
       (mine ? '<button type="button" class="tl-b" data-t="wear">' + e(L('Keep it on')) + '</button>'
         : l.earn ? '<em>' + e(earnTxt(l)) + '</em>'
-          : p ? '<button type="button" class="tl-b' + (sure ? ' sure' : '') + '" data-t="buy">' + e(sure ? H.sure(H.words(p)) : H.chip(p)) + '</button>' : '') +
-      (sure ? '' : '<button type="button" class="tl-b alt" data-t="shop">' + e(L('Shop')) + '</button>') + '<button type="button" class="tl-x" data-t="x" aria-label="' + e(L('Take it off')) + '">&times;</button>'; place(true);
+          : o ? '<button type="button" class="tl-b" data-t="drop">' + e(L('{p}% in drops', { p: o.pct })) + '</button>' : '') +
+      '<button type="button" class="tl-b alt" data-t="shop">' + e(L('Shop')) + '</button>' + '<button type="button" class="tl-x" data-t="x" aria-label="' + e(L('Take it off')) + '">&times;</button>'; place(true);
   }
   /* The bar goes where the game's own controls are not: a player has to be able to walk about in what they try on. It
      looks at where they are now (R.clear), takes the free spot nearest its usual place low in the middle, narrower if it
@@ -129,12 +130,11 @@
   window.addEventListener('resize', function () { place(true); });
 
   // ---------------------------------------------------------------- prices and names come from the catalogue
-  // A price in whole mangos (0 while cosmetics.js, which knows them, is still on its way).
+  // The drop it can come out of (null while cosmetics.js, which knows, is still on its way, or the looks aren't on sale).
   function item(l) { var C = window.BackRoomCosmetics; return !l.earn && C && C.catalogItems ? C.catalogItems(R.game, l.slot).filter(function (i) { return i.id === l.id; })[0] || null : null; }
-  function price(l) { var i = item(l); return i ? window.BackRoomCosmetics.itemPrice(i) : 0; }
+  function odds(l) { var C = window.BackRoomCosmetics; return !l.earn && C && C.odds ? C.odds(l.id) : null; }
 
   // ---------------------------------------------------------------- the Looks part of the shop panel
-  var sureId = '', sureT = 0, was = {};
   function html(busy) {
     if (!R || !H.on()) return '';
     css();
@@ -143,13 +143,12 @@
       h += '<div class="tl-h">' + e(L(s[1])) + '</div><div class="tl-grid">';
       R.looks.forEach(function (l) {
         if (l.slot !== s[0]) return;
-        var mine = owns(l.id), on = w[l.slot] === l, p = price(l), i = item(l), k = l.id;
-        was[k] = p;
+        var mine = owns(l.id), on = w[l.slot] === l, o = odds(l), i = item(l), k = l.id;
         h += '<div class="tl-it' + (on ? ' on' : '') + '" data-sec="look:' + k + '">' + swatch(l) + '<div><b>' + e(L(l.name)) + '</b><small class="tl-r ' + (i ? i.rarity : 'earned') + '">' + e(L(l.earn ? (mine ? 'Earned' : 'Earn it') : i ? i.rarity.charAt(0).toUpperCase() + i.rarity.slice(1) : '')) + '</small>' +
           '<small>' + e(l.earn && !mine ? earnTxt(l) : L(l.desc)) + '</small><div class="tl-row">' +
           (mine ? '<button type="button" class="ts-b' + (on ? ' own' : '') + '" data-a="look" data-v="' + (on ? 'off' : 'wear') + '" data-k="' + k + '">' + e(L(on ? 'Take off' : 'Wear')) + '</button>'
             : '<button type="button" class="ts-b alt" data-a="look" data-v="try" data-k="' + k + '">' + e(L('Try on')) + '</button>' +
-              (l.earn ? '' : p ? '<button type="button" class="ts-b' + (sureId === k ? ' sure' : '') + '" data-a="look" data-v="buy" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + e(sureId === k ? H.sure(H.words(p)) : H.chip(p)) + '</button>' : '')) +
+              (o ? '<button type="button" class="ts-b" data-a="look" data-v="drop" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + e(L('{p}% in drops', { p: o.pct })) + '</button>' : '')) +
           '</div></div></div>';
       });
       h += '</div>';
@@ -162,11 +161,7 @@
     if (a === 'try') return void tryOn(id);
     if (a === 'wear') { wear(id); H.render(); return; }
     if (a === 'off') { takeOff(l.slot); H.render(); return; }
-    if (a === 'buy') {
-      if (sureId !== id) { sureId = id; clearTimeout(sureT); sureT = setTimeout(function () { sureId = ''; H.render(); }, 4000); H.render(); return; }
-      sureId = ''; if (was[id] !== price(l)) { H.render(); return; }   // the price moved under the button: show the new one, charge nothing
-      H.buy(id, was[id]);
-    }
+    if (a === 'drop') H.drops();
   }
 
   // Earned looks: noted for good the moment they are done, and said once. (A camp or mine that starts over can't lose one.)
@@ -198,15 +193,14 @@
     register: function (r) { R = r; BY = {}; r.looks.forEach(function (l) { BY[l.id] = l; }); if (H) { apply(); watch(); } setInterval(watch, 4000); },
     // the wallet, the captain or the free passes changed: what may be worn may have too
     refresh: function () { if (R && H) { if (!H.on()) stopTry(true); apply(); if (trying) drawBar(); } },
-    bought: function (id) { if (BY[id]) wear(id); },
     html: html, click: click, wear: wear, takeOff: takeOff, tryOn: tryOn, stopTry: stopTry,
-    worn: function () { return R && H ? worn() : {}; }, owns: function (id) { return !!(R && H) && owns(id); }, looks: function () { return R ? R.looks : []; }, trying: function () { return trying; }, price: function (id) { return BY[id] ? price(BY[id]) : 0; }
+    worn: function () { return R && H ? worn() : {}; }, owns: function (id) { return !!(R && H) && owns(id); }, looks: function () { return R ? R.looks : []; }, trying: function () { return trying; }, odds: function (id) { return BY[id] ? odds(BY[id]) : null; }
   };
 
   // ---------------------------------------------------------------- Spanish
   if (window.BackRoomLang) BackRoomLang.add({
     'Looks: they change how things look and nothing else': 'Estilos: cambian cómo se ve todo y nada más', 'Looks': 'Estilos', 'Try on': 'Probar', 'Wear': 'Ponérselo', 'Take off': 'Quitar',
-    'Earned': 'Ganado', 'Earn it': 'Gánalo', 'Trying on': 'Probando', 'Wearing': 'Puesto', 'Keep it on': 'Dejarlo puesto', 'Take it off': 'Quitarlo', 'Shop': 'Tienda', 'Confirm: {p}': 'Confirmar: {p}',
+    'Earned': 'Ganado', 'Earn it': 'Gánalo', 'Trying on': 'Probando', 'Wearing': 'Puesto', 'Keep it on': 'Dejarlo puesto', 'Take it off': 'Quitarlo', 'Shop': 'Tienda', '{p}% in drops': '{p} % en cofres',
     'Common': 'Común', 'Uncommon': 'Poco común', 'Rare': 'Raro', 'Epic': 'Épico', 'Legendary': 'Legendario',
     'New look earned: {n}. Put it on in the shop.': 'Nuevo estilo ganado: {n}. Póntelo en la tienda.'
   });

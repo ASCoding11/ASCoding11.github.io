@@ -67,7 +67,7 @@
         on: function (mm, dt) { if (K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 16, mm.said.home1 ? 'home2' : 'home1'); } }),
 
       { id: 'end', text: '',
-        enter: function (mm) { K.fade(function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
+        enter: function (mm) { K.room('garage', function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
         check: function (mm) { return mm.over; } }
     ],
     medals: [

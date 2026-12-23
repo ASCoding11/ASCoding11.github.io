@@ -1,0 +1,22 @@
+// Small things that happen in the street, one after the other (LIST="purse,film" PLACE=times|village HOUR=13; OUT=… node tests/play.js tests/events-play.js)
+// Each is started, walked up to, listened to, used, and has to be gone again afterwards: nobody kept, no prop, no car.
+const env = process.env, AT = { times: [20, 40], village: [-100, 3070], ues: [980, -1700] }[env.PLACE || 'village'];
+await ev(async ([x, z, h]) => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Clock.set(h); const e = RP.Roads.near(x, z, 90).map(o => o.e).filter(e => e.kind === 'street' && e.ok && e.L > 60)[0], a = RP.Roads.at(e, 16, e.wr + 1.6); await __RP__.go(a.x, a.z, a.yaw); window.__say = []; const u = RP.Cam.update; RP.Cam.update = function () { const r = u.apply(this, arguments), c = RP.R.camera, y = window.__eye; if (y) { c.position.set(y[0], y[1], y[2]); c.lookAt(y[3], y[4], y[5]); c.fov = 50; c.updateProjectionMatrix(); c.updateMatrixWorld(true); RP.G.player.actor.root.visible = false; } return r; }; RP.on('sub', s => __say.push(s)); RP.on('callout', s => __say.push('[' + s + ']')); RP.save.cash = 100; }, [...AT, +(env.HOUR || 13)]);
+const run = (n, each) => ev(([n]) => { RP._noDraw = true; try { __RP__.step(n); } finally { RP._noDraw = false; } }, [n]);
+const all = (env.LIST || '').split(',').filter(Boolean), list = all.length ? all : await ev(() => RP.Events.list.map(e => e.id));
+await run(60);
+for (const id of list) {
+  let on = false; for (let i = 0; i < 8 && !on; i++) { on = await ev(id => RP.Events.start(id), id); if (!on) await run(20); } if (!on) { ok(id + ': found a place', false); continue; }
+  const far = await ev(() => { const e = RP.Events.now; return e.def.far ? 1 : 0; });
+  if (far) { let near = 999; for (let i = 0; i < 22; i++) { await run(60); const d = await ev(() => { const e = RP.Events.now; if (!e || !e.r || !e.r.v) return 999; const p = RP.G.player.pos; return Math.hypot(e.r.v.pos.x - p.x, e.r.v.pos.z - p.z); }); if (d < near) near = d; if (d < 26) { await ev(() => { const e = RP.Events.now, p = RP.G.player; window.__eye = [p.pos.x, p.pos.y + 1.9, p.pos.z, e.r.v.pos.x, e.r.v.pos.y + 0.6, e.r.v.pos.z]; __RP__.sim(1); }); await shot(id); await ev(() => { window.__eye = null; }); break; } } ok(`${id}: came by at ${Math.round(near)} m`, near < 60); }
+  else {
+    // stand in front of it, 4.5 m off, on its own sidewalk, and look at it
+    await ev(() => { const e = RP.Events.now, p = RP.G.player, b = e.spot(-4.6, 0.45), y = Math.atan2(e.x - b.x, e.z - b.z); p.pos.set(b.x, b.y, b.z); p.yaw = y; RP.Cam.reset(p); RP.Cam.reset(p); __say.length = 0; }); await run(+(env.SEE || 150)); await ev(() => { const p = RP.G.player, e = RP.Events.now; if (e) { let n = 0, x = 0, z = 0; [...e.men, ...e.cars].forEach(o => { x += o.pos.x; z += o.pos.z; n++; }); x /= n; z /= n; const o = { x: 0, y: 0, z: 0, yaw: 0 }; RP.Roads.at(e.at.e, e.at.s - 5.2, e.at.sd * (e.at.sd > 0 ? e.at.e.wr : e.at.e.wl) - e.at.sd * 0.4, o); window.__eye = [o.x, o.y + 2.9, o.z, x, o.y + 1, z]; } __RP__.sim(2); }); await shot(id); await ev(() => { window.__eye = null; RP.G.player.actor.root.visible = true; });
+    const s = await ev(() => { const e = RP.Events.now; if (!e) return null; const uses = e.uses.slice(); return { people: e.men.length, cars: e.cars.length, props: e.props.length, uses, st: e.st, over: e.over, d: Math.round(Math.hypot(e.x - RP.G.player.pos.x, e.z - RP.G.player.pos.z)) }; });
+    // use what there is
+    if (env.USE !== '0' && s && !s.over) { if (id === 'purse') await ev(() => { const e = RP.Events.now; if (e.thief && !e.thief.gone) e.thief.knock(2, 1); }); if (id === 'purse') await run(20);
+      for (let k = 0; k < 2; k++) { await ev(() => { const e = RP.Events.now; if (!e || !e.uses.length) return; const u = RP.Use.all[e.uses[0]]; if (u && u.when(RP.G.player)) u.fn(RP.G.player); }); await run(30); } await run(330); }
+    const w = await ev(() => { const o = { cash: RP.save.cash, say: __say.slice(0, 7) }; return o; }); await ev(() => RP.Events.stop()); log(id, JSON.stringify(s), '$' + w.cash, '\n     ' + w.say.join(' / ')); ok(id + ': people, and something was said', !!s && s.people + s.cars > 0 && (w.say.length > 0 || env.USE === '0'));
+  }
+  await ev(() => { RP.Events.wipe(); RP.save.cash = 100; if (RP.Police) RP.Police.clear(); }); const left = await ev(() => RP.Peds.list.filter(m => m.keep).length + RP.Vehicles.list.filter(v => v.scene && v.keep).length + Object.keys(RP.Use.all).filter(k => /^event/.test(k)).length); ok(id + ': nothing left over', left === 0);
+}

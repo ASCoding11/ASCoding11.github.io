@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var K = RP.Story, T = RP.Talk;
-  var SPOTS = [{ x: 1640, z: 4300, n: 'Noodle shop' }, { x: 1217, z: 4239, n: 'Phone box' }, { x: 1351, z: 4633, n: 'Rooftop' }], ROOF = { x: 1244, z: 4640 }, YARD = 'pier36', VAN = { x: 2712.2, z: 4620.7, yaw: -0.94 };
-  var EAR = 34, NEED = 12, LOST = 160;                                         // m from a place Fenn can hear him; s of it; m from you that he's lost you
+  var SPOTS = [{ x: 1640, z: 4300, n: 'Noodle shop' }, { x: 1456, z: 4399, n: 'Phone box' }, { x: 1351, z: 4633, n: 'Rooftop' }], ROOF = { x: 1244, z: 4640 }, YARD = 'pier36', VAN = { x: 2712.2, z: 4620.7, yaw: -0.94 };
+  var EAR = 34, NEED = 10, LOST = 160;                                         // m from a place Fenn can hear him; s of it; m from you that he's lost you
   function pete(mm) { var v = K.car(mm, 'tail', 'bastionVan', mm.petePos || K.curb({ x: 1985, z: 4440 }), '#8d9094'); K.person(mm, 'pete', { x: v.pos.x, z: v.pos.z }, 'guard'); mm.men.pete.car = v; return v; }
   function follow(mm) { return K.drive(mm, mm.cars.tail, mm.tail = { to: function () { return K.car0() || RP.G.player; }, near: 13, speed: 9.5, wild: 0.2, trail: true }); }
 
@@ -22,7 +22,7 @@
           SPOTS.forEach(function (s, i) { if (mm.heard[i] < NEED) K.mark(mm, 'ear' + i, K.curb(s), s.n, 'ear'); });
         },
         check: function (mm, dt) {
-          var v = mm.cars.tail, far = K.off(v), d; if (!mm.lost) mm.tail.speed = 9 + Math.max(0, Math.min(6, (far - 30) * 0.12));   // (he does try)
+          var v = mm.cars.tail, far = K.off(v), d; if (!mm.lost) mm.tail.speed = 9.5 + Math.max(0, Math.min(6, (far - 28) * 0.14));   // (he does try)
           mm.men.pete.pos.x = v.pos.x; mm.men.pete.pos.z = v.pos.z;
           if (!mm.lost) {
             if (far > LOST * 0.65) K.bark('losing'); mm.farT = far > LOST ? (mm.farT || 0) + dt : 0;
@@ -78,7 +78,7 @@
 
       { id: 'end', text: '',
         enter: function (mm) {
-          K.fade(function () { var v = mm.cars.big; if (v) K.halt(v); K.be('jonah', K.spot('diner.booth', 'diner', 0, 5)); K.person(mm, 'fenn', K.spot('diner.booth2', 'diner', 1.5, 5)); K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2.5, 4)); });
+          K.room('diner', function () { var v = mm.cars.big; if (v) K.halt(v); K.be('jonah', K.spot('diner.booth', 'diner', 0, 5)); K.person(mm, 'fenn', K.spot('diner.booth2', 'diner', 1.5, 5)); K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2.5, 4)); });
           K.say(mm, 'end', { then: function () { mm.over = true; } });
         },
         check: function (mm) { return mm.over; } }

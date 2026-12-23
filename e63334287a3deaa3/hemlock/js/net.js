@@ -137,7 +137,7 @@
     renew(node) { if (!this.bc) return; this.node = JSON.parse(JSON.stringify(node)); this.post({ t: 'gone' }); this.post({ t: 'set', v: this.node }); this.ackAt = Date.now(); },
     leave() { if (this.bc) { this.bye(); window.removeEventListener('pagehide', this.bye); this.bc.close(); this.bc = null; } }
   };
-  let A = null, noLook = false, myGear = '';           // the one in use; the database turned our look down (Net.join); what we wear from the Locker, as we joined
+  let A = null, noLook = false, myTitle = '', myGear = '';         // the one in use; the database turned our look down (Net.join); what we wear from the Locker, as we joined
   Net.now = () => A ? A.now() : Date.now();
   // how long the database has not heard from us (ms)
   Net.silence = () => A && A.ackAt ? Date.now() - A.ackAt : 0;
@@ -157,12 +157,12 @@
     Items.myTag = Net.uid.replace(/[^A-Za-z0-9]/g, '').slice(0, 7) + '_';
     // (lk: your look from the menu, so everyone draws you as you chose; should the database ever turn that field down,
     // join without it and you look as your seat in the room has you)
-    // (your gear from the Locker goes at the end of lk; turned down, first without that)
-    myGear = HK.Locker ? HK.gearOf(HK.Locker.wire()) : '';
+    // (your gear from the Locker and your title go at the end of lk; turned down, first without those)
+    myGear = HK.Locker ? HK.gearOf(HK.Locker.wire()) : ''; myTitle = HK.Goals.load().t;
     const node = newNode(); noLook = false;
     try {
       try { await A.join(room, node, onNode); }
-      catch (e) { if (!myGear || !/refused/.test(e.message)) throw e; myGear = ''; if (node.lk) node.lk = HK.lookStr(myLook()); await A.join(room, node, onNode); }
+      catch (e) { if (!(myGear || myTitle) || !/refused/.test(e.message)) throw e; myGear = myTitle = ''; if (node.lk) node.lk = HK.lookStr(myLook()); await A.join(room, node, onNode); }
     }
     catch (e) { if (!/refused/.test(e.message)) throw e; delete node.lk; noLook = true; await A.join(room, node, onNode); }
     try { history.replaceState(null, '', '#' + room); } catch (e) {}
@@ -173,7 +173,7 @@
   };
   const myLook = () => myGear ? Object.assign({}, HK.settings.look, { gear: myGear }) : HK.settings.look;
   function newNode() {
-    const node = { n: myName, c: hex(myColor), x: 0, z: 0, h: 0, ts: Net.j, j: Net.j, v: 1, lk: HK.lookStr(myLook()) };
+    const node = { n: myName, c: hex(myColor), x: 0, z: 0, h: 0, ts: Net.j, j: Net.j, v: 1, lk: HK.lookWire(myLook(), myTitle) };
     if (noLook) delete node.lk;
     return node;
   }
@@ -217,7 +217,7 @@
   }
   function roster() {
     const l = [{ uid: Net.uid, n: myName, j: Net.j }];
-    for (const [k, o] of Net.others) if (live(o)) l.push({ uid: k, n: o.n, j: o.j });
+    for (const [k, o] of Net.others) if (live(o)) l.push({ uid: k, n: o.n, j: o.j, title: o.lk && o.lk.title });
     l.sort((a, b) => a.j - b.j || (a.uid < b.uid ? -1 : 1));
     return l.slice(0, HK.MAX_PLAYERS);
   }
@@ -229,7 +229,7 @@
     l.forEach((p, i) => { if (p.uid === Net.uid) myColor = M.COLORS[i % M.COLORS.length]; });
     if (UI.screen === 'lobby') {
       const busy = !Net.isHost && Net.lastMS && (Net.lastMS.ph === 'count' || Net.lastMS.ph === 'play') && Net.matchId !== Net.lastMS.id;
-      UI.lobby(l.map((p, i) => ({ name: p.n, you: p.uid === Net.uid, color: M.COLORS[i % M.COLORS.length], host: p.uid === Net.hostUid })), Net.isHost, Net.code.toUpperCase(),
+      UI.lobby(l.map((p, i) => ({ name: p.n, title: p.uid === Net.uid ? myTitle : p.title, you: p.uid === Net.uid, color: M.COLORS[i % M.COLORS.length], host: p.uid === Net.hostUid })), Net.isHost, Net.code.toUpperCase(),
         busy ? 'A match is under way in this room. You will be in the next one.' : null);
     }
     if (Net.isHost && !was && M.net === Net && (M.phase === 'play' || M.phase === 'count')) becomeHost();
@@ -291,7 +291,7 @@
     outs.clear();
     for (const o of Net.others.values()) { o.stOld = o.stRaw; o.claims = {}; }
     const players = ms.ro.map((uid, i) => {
-      const o = uid === Net.uid ? { n: myName, lk: myLook() } : Net.others.get(uid);
+      const o = uid === Net.uid ? { n: myName, lk: myTitle ? Object.assign({}, myLook(), { title: myTitle }) : myLook() } : Net.others.get(uid);
       return { id: uid, name: o ? o.n : 'Contender', color: M.COLORS[i % M.COLORS.length], owned: uid === Net.uid, local: uid === Net.uid, look: o && o.lk };
     });
     const bots = ms.bots.map(b => ({ id: b[0], name: b[1], color: M.COLORS[b[2] % M.COLORS.length], bot: true, owned: Net.isHost, skill: b[3] }));
