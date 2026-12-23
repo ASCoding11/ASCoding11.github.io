@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.185', title: 'Explore: ivy on Princeton\'s walls', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to Princeton', href: '/explore/princeton/'}, items: [
+      'Nassau Hall, East Pyne and four more Princeton buildings now wear the ivy they have in real life.',
+      'Visit East Pyne in autumn: its ivy turns bright red. Switch the season and the leaves change with it.',
+      'East Pyne\'s west archway is open now, so you can walk through to the courtyard.']},
     {date: '2026-12-23', version: '2.184', title: 'Explore: walk into the Colosseum', kind: 'feature',
      tags: ['Explore'], link: {text: 'Go to the Colosseum', href: '/explore/colosseum/'}, items: [
       'Come in through one of the 80 gates and stand on the arena floor, where the gladiators stood.',
