@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Marketplace: nothing explicit",
+  "items": [
+    "Explicit listings and offer notes are now refused on the Marketplace, and any that were already up are taken down."
+  ],
+  "es": {
+    "Marketplace: nothing explicit": "Marketplace: nada explícito",
+    "Explicit listings and offer notes are now refused on the Marketplace, and any that were already up are taken down.": "El Marketplace ya no acepta anuncios ni notas de oferta explícitos, y los que ya estaban publicados se retiran."
+  }
+}
