@@ -67,8 +67,8 @@
   // the step's place on the maps, with the way there (no height given: whatever the ground is there, a porch or a raised lawn, once that street is in)
   function aim(mm, s) {
     var o = s.at ? R.place(s.at) : null; G.objPos = o ? (mm.objV || (mm.objV = new THREE.Vector3())).set(o.x, o.y != null ? o.y : Math.max(0, RP.W.ground(o.x, o.z, 3).y), o.z) : null;
-    if (!o) { RP.Marks.del('goal'); mm.goal = null; return; } if (mm.goal && RP.Marks.all.goal) { mm.goal.x = o.x; mm.goal.z = o.z; mm.goal.r = o.r; return; }
-    mm.goal = RP.Marks.add({ id: 'goal', x: o.x, z: o.z, r: o.r, icon: 'goal', name: s.text, goal: true, edge: true });
+    if (!o) { RP.Marks.del('goal'); mm.goal = null; return; } if (mm.goal && RP.Marks.all.goal) { mm.goal.x = o.x; mm.goal.y = o.y; mm.goal.in = !!o.room; mm.goal.z = o.z; mm.goal.r = o.r; return; }
+    mm.goal = RP.Marks.add({ id: 'goal', x: o.x, y: o.y, in: !!o.room, z: o.z, r: o.r, icon: 'goal', name: s.text, goal: true, edge: true });
   }
   function step(dt) {
     var mm = R.cur; if (!mm || G.over) { if ((offT -= dt) < 0) { offT = FRESH; if (!G.over) offer(); } return; }

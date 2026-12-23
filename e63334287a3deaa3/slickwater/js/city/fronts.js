@@ -209,7 +209,8 @@
     if (!foot || q.y0 > 1) return;
     var shed = q.y1 > 16 && q.wl > 7 && !(q.bf & 128) && B.shed(t, q.b, q.sd);
     if (shed) {   // scaffolding over the sidewalk, while the front is mended
-      n = Math.floor(q.wl / 3); var g0 = (q.wl - n * 3) / 2; for (k = 0; k < n; k++) { var ss = g0 + (k + 1) * 3; q.px = q.x0 + q.dx * (ss - 1.5); q.pz = q.z0 + q.dz * (ss - 1.5); if (!clear(2.7, 1.4)) continue; q.px = q.x0 + q.dx * ss; q.pz = q.z0 + q.dz * ss; S.add('shed', q.px, 0.15, q.pz, q.yaw); [0.25, 2.5].forEach(function (d) { solid(j, q.px + q.nx * d, q.pz + q.nz * d, 0.07, 0.07, 0.15, 3.1, q.yaw, 'metal'); }); }
+      n = Math.floor(q.wl / 3); var g0 = (q.wl - n * 3) / 2, bay = -1; function posts(s, kind) { q.px = q.x0 + q.dx * s; q.pz = q.z0 + q.dz * s; S.add(kind, q.px, 0.15, q.pz, q.yaw); if (kind !== 'shedend1') [0.25, 2.5].forEach(function (d) { solid(j, q.px + q.nx * d, q.pz + q.nz * d, 0.07, 0.07, 0.15, 3.1, q.yaw, 'metal'); }); }
+      for (k = 0; k < n; k++) { var ss = g0 + (k + 1) * 3; q.px = q.x0 + q.dx * (ss - 1.5); q.pz = q.z0 + q.dz * (ss - 1.5); if (!clear(2.7, 1.4)) { if (bay === k - 1 && k) posts(ss - 3, 'shedend1'); continue; } if (bay !== k - 1 || !k) posts(ss - 3, 'shedend0'); posts(ss, 'shed'); bay = k; if (k === n - 1) posts(ss, 'shedend1'); }
     }
     if (RP.Shopfront.at(t, i)) return;   // shops (their awnings and signs: shops.js)
     // the front door

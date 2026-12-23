@@ -24,9 +24,9 @@
   var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 224, near: 0, drawn: 0 }, W = 256, NB = 67;
   // (js/peds.js has actors of its own for those on their way: these are for the others, js/idlers.js)
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
-  var Q = { low: [2, 11, 13, 90], medium: [6, 18, 15, 150], high: [10, 28, 42, 200] };
+  var Q = { low: [2, 11, 13, 90, 26], medium: [6, 17, 12, 150, 38], high: [10, 28, 42, 200, 75] };   // (near ones, how near; the finer far shape up to; seen up to; the simplest shape from)
   var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
-  var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0;
+  var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0, packed = null, coming = {};
 
   // ------------------------------------------------------------------ poses: 67 bones by 3 numbers of 4 a row, one row a moment
   function record(sex, name, act, from) {
@@ -75,9 +75,21 @@
       }
       out.i.push(y);
     }
-    if (hair) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
+    var hat = RP.Chars.hatOf ? RP.Chars.hatOf(name) : null, hd = R.names.indexOf('Head'); if (hat) shell(out, hat, fix[hd].clone().multiply(new T.Matrix4().makeTranslation(hat.at.x, hat.at.y, hat.at.z)), hd, lod);
+    else if (hair) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
     var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2));
     o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.3); return o;
+  }
+  // The simplest shape, for people some forty pixels tall: the points of the one before it that share a cell of CELL metres become one. (Points far
+  // apart in the picture stay apart, at the same place, so that no sleeve takes on the colour of the trousers.)
+  var CELL = 0.085;
+  function simple(g) {
+    var P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, B = g.attributes.aB, I = g.index, cells = {}, pts = {}, of = [], cell = [], out = { p: [], n: [], u: [], b: [], i: [] }, i, k, c, v, no = 0;
+    for (i = 0; i < P.count; i++) { var fine = P.getY(i) > 1.4 ? 0.7 : 1, z = CELL * fine; k = Math.round(P.getX(i) / z) + ',' + Math.round(P.getY(i) / z) + ',' + Math.round(P.getZ(i) / z); c = cells[k] || (cells[k] = { p: [0, 0, 0], n: 0, id: k, b: B.getX(i) }); c.p[0] += P.getX(i); c.p[1] += P.getY(i); c.p[2] += P.getZ(i); c.n++; cell[i] = k; }
+    for (i = 0; i < P.count; i++) { k = cell[i] + '/' + Math.round(U.getX(i) * 6) + ',' + Math.round(U.getY(i) * 6); v = pts[k]; c = cells[cell[i]]; if (!v) { v = pts[k] = { i: no++, n: [0, 0, 0] }; v.at = v.i * 3; out.p.push(c.p[0] / c.n, c.p[1] / c.n, c.p[2] / c.n); out.u.push(U.getX(i), U.getY(i)); out.b.push(B.getX(i), B.getY(i), B.getZ(i), B.getW(i)); } v.n[0] += N.getX(i); v.n[1] += N.getY(i); v.n[2] += N.getZ(i); of[i] = v; }
+    for (k in pts) { v = pts[k]; var l = Math.hypot(v.n[0], v.n[1], v.n[2]) || 1; out.n[v.at] = v.n[0] / l; out.n[v.at + 1] = v.n[1] / l; out.n[v.at + 2] = v.n[2] / l; }
+    var had = {}; for (i = 0; i < I.count; i += 3) { var a = I.getX(i), b = I.getX(i + 1), d = I.getX(i + 2); if (cell[a] === cell[b] || cell[b] === cell[d] || cell[a] === cell[d]) continue; k = [cell[a], cell[b], cell[d]].sort().join('|'); if (had[k]) continue; had[k] = 1; out.i.push(of[a].i, of[b].i, of[d].i); }
+    var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2)); o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = g.boundingSphere.clone(); return o;
   }
   function shell(out, hair, fx, head, lod) {
     var P = hair.geometry.attributes.position, nu = lod === 1 ? 16 : 10, nv = lod === 1 ? 9 : 6, v = new T.Vector3(), c = new T.Vector3(), i, j, B = new T.Box3(), D = [];
@@ -112,14 +124,15 @@
     m.customProgramCacheKey = function () { return key; }; return m;
   }
   function build() {
-    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
+    var B = RP.Chars.BODIES, kinds = Object.keys(B).filter(function (n) { return B[n].ny || B[n].job || /^patrol/.test(n); }), low = !RP.R.q.shadow, nb = Math.min(kinds.length, 64), i;
     ['m', 'f'].forEach(function (s) { for (var a in ACTS) { ROW[s + a] = rows; rows += ACTS[a] + 1; } });
     bones = new T.DataTexture(new Float32Array(NB * 3 * rows * 4), NB * 3, rows, T.RGBAFormat, T.FloatType); bones.needsUpdate = true;
     info = new T.DataTexture(new Float32Array(C.MAX * 2 * 4), C.MAX, 2, T.RGBAFormat, T.FloatType); info.needsUpdate = true;
-    atlas = new T.DataArrayTexture(new Uint8Array(W * W * 4 * nb), W, W, nb); atlas.format = T.RGBAFormat; atlas.encoding = T.sRGBEncoding; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = low ? 1 : 4; atlas.needsUpdate = true; C.layers = nb;
+    C.layers = nb; packed = RP.Squeeze && RP.Squeeze.array(W, W, nb, 'c', { aniso: low ? 1 : 4 }); if (packed) atlas = packed.tex;   // (packed where the card can read it: squeeze.js)
+    else { atlas = new T.DataArrayTexture(new Uint8Array(W * W * 4 * nb), W, W, nb); atlas.format = T.RGBAFormat; atlas.encoding = T.sRGBEncoding; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = low ? 1 : 4; atlas.needsUpdate = true; }
     C.TINTS = [null].concat(RP.Chars.CLOTH || []); C.tints = []; for (i = 0; i < 8; i++) C.tints.push(C.TINTS[i] ? RP.col(C.TINTS[i]) : new T.Color(1, 1, 1));
     cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
-    var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 2600, nb * 11500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
+    var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 3200, nb * 13000, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
     brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
     var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false); }
@@ -131,24 +144,28 @@
       REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name; REF[sex].done = {};
     }
     var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
-    var id = [1, 2].map(function (l) { return mesh.addGeometry(shape(name, l, tpl, R)); });
-    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map.image; }); cx.clearRect(0, 0, W, W); cx.drawImage(col, 0, 0, W, W);
-    var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
-    atlas.image.data.set(cx.getImageData(0, 0, W, W).data, made * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(made); atlas.needsUpdate = true;
-    SHAPE[name] = { id: id, layer: made++, sex: sex, h: tpl.userData.h / R.h }; return true;
+    var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2)], id = gs.map(function (g) { return mesh.addGeometry(g); });
+    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map; }); cx.clearRect(0, 0, W, W); if (col.userData.small) { cx.putImageData(new ImageData(new Uint8ClampedArray(col.userData.small.buffer), W, W), 0, 0); col.userData.small = null; } else if (col.isCompressedTexture) { console.warn('crowd: no small picture of ' + name + ' (chars.js, small)'); cx.fillStyle = '#777'; cx.fillRect(0, 0, W, W); } else cx.drawImage(col.image, 0, 0, W, W);
+    var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); var ht = RP.Chars.hatOf && RP.Chars.hatOf(name); if (ht) hx = ht.color; if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
+    var px = cx.getImageData(0, 0, W, W).data, S = { id: id, tris: gs.map(function (g) { return g.index.count / 3; }), layer: made++, sex: sex, h: tpl.userData.h / R.h }; coming[name] = 1;
+    if (packed) packed.lay(S.layer, { px: new Uint8Array(px.buffer), w: W, h: W }).then(function () { SHAPE[name] = S; }, function (e) { console.warn('crowd', e); });
+    else { atlas.image.data.set(px, S.layer * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(S.layer); atlas.needsUpdate = true; SHAPE[name] = S; }
+    return true;
   }
 
   // ------------------------------------------------------------------ people
   function pick(kind, x, z) {
     var L = (RP.Chars.KINDS[kind || 'guest'] || []).filter(function (n) { return SHAPE[n]; }), best = null, b = 1e9; if (!L.length) return null;
     // the body used least, and least near here: nobody meets their own double
-    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * 2; C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
+    L.forEach(function (n) { var s = Math.random() * 0.5 + (count[n] || 0) * (RP.Chars.BODIES[n].job ? 9 : 2) + (RP.Chars.BODIES[n].job && kind !== 'doorman' ? 1 : 0);      // (one at work for four others)
+      C.list.forEach(function (h) { if (h.body === n) { var d = Math.hypot(h.pos.x - x, h.pos.z - z); if (d < 70) s += (70 - d) / 7; } }); if (s < b) { b = s; best = n; } }); return best;
   }
   // who has what in their hands: a coffee, shopping, a case with a suit
-  function load(n) { var r = Math.random(); return r < 0.12 ? 'coffee' : r < 0.3 ? 'bag' : r < 0.35 ? (/suit|office/.test(RP.Motion.styleOf(n) || '') ? 'case' : 'duffel') : null; }
+  function shops(o) { return o.x > -60 && o.x < 640 && o.z > 3720 && o.z < 4560 || o.x > 380 && o.x < 640 && o.z > -900 && o.z < 200; }     // (SoHo and Fifth Avenue)
+  function load(n, o) { var r = Math.random(); if (shops(o) && r > 0.35 && r < 0.6) return 'bag'; return r < 0.12 ? 'coffee' : r < 0.3 ? 'bag' : r < 0.35 ? (/suit|office/.test(RP.Motion.styleOf(n) || '') ? 'case' : 'duffel') : null; }
   C.add = function (o) {
     if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null; count[n] = (count[n] || 0) + 1;
-    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? load(n, o) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || RP.Motion.styleOf(n), hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
     h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h);
     // somebody who sat here a moment ago (js/idlers.js): the same clothes, whatever anybody picks for them
     var g = C.again; if (g) { C.again = null; h.size = g.size; Object.defineProperty(h, 'tint', { get: function () { return g.tint; }, set: function () {} }); }
@@ -156,7 +173,7 @@
   };
   C.remove = function (h) { var i = C.list.indexOf(h); if (i < 0) return; C.list.splice(i, 1); count[h.body]--; if (h.actor && !h.own) store(h); mesh.deleteInstance(h.id); };
   C.clear = function () { while (C.list.length) { C.list[0].own = false; C.remove(C.list[0]); } };
-  function store(h) { var a = h.actor, k = h.body + '/' + h.tint; h.actor = null; a.root.visible = false; a.root.removeFromParent(); if (a.act) { a.act(null, { fade: 0 }); a.carry(null, null, true); } if (h.onFar) h.onFar(h, a); (pool[k] = pool[k] || []).push(a); slots.push(k); while (slots.length > 12) { k = slots.shift(); a = pool[k].shift(); if (a && a.dispose) a.dispose(); } }
+  function store(h) { var a = h.actor, k = h.body + '/' + h.tint; h.actor = null; a.root.visible = false; a.root.removeFromParent(); if (a.act) { a.act(null, { fade: 0 }); a.carry(null, null, true); a._speak = a._spW = 0; a._to = null; if (a.lookAt) a.lookAt(null); } if (h.onFar) h.onFar(h, a); (pool[k] = pool[k] || []).push(a); slots.push(k); while (slots.length > 12) { k = slots.shift(); a = pool[k].shift(); if (a && a.dispose) a.dispose(); } }
   function fetchActor(h) {
     var k = h.body + '/' + h.tint, a = pool[k] && pool[k].pop(); if (a) slots.splice(slots.indexOf(k), 1); else a = RP.Chars.spawn('guest', { body: h.body, tint: C.TINTS[h.tint] || 'none', plain: true });
     a.root.scale.setScalar(h.size); a.root.position.copy(h.pos); a.root.rotation.y = h.yaw; a.phase = h.phase; a._fresh = 3; if (a.resetAnim) a.resetAnim(); a.root.visible = true; RP.R.scene.add(a.root); h.actor = a; pose(h, 0); if (h.onNear) h.onNear(h, a);
@@ -184,7 +201,7 @@
   C.update = function (dt) {
     if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0;
     // one new body at a time: it takes a few milliseconds
-    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
+    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
     for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
     C.list.sort(function (a, b) { return a.d - b.d; });
     for (i = 0; i < C.list.length; i++) {
@@ -197,7 +214,7 @@
       if (act === 'walk' || act === 'run') h.phase = (h.phase + h.speed * dt / (REF[S.sex][act] * h.size * S.h)) % 1; else h.off = (h.off + dt / SEC[act]) % 1;
       var f = r + Math.min(0.9999, act === 'walk' || act === 'run' ? h.phase : h.off) * N; if (h.was !== act) { if (h.was) { h.f1 = h.f0; h.w = 1; } h.was = act; } h.f0 = f; if (h.w > 0) h.w = Math.max(0, h.w - dt / 0.33);
       var o = h.id * 4; D[o] = f; D[o + 1] = h.f1; D[o + 2] = S.layer; D[o + 3] = h.w; D[C.MAX * 4 + o] = h.tint;
-      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
+      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : h.d > q[4] * (h.lod === 2 ? 0.93 : 1) ? 2 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
       _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
       var w = h.d < 110 ? holds(h) : null, F = w && h.d < (w === 'coffee' ? 40 : 75) && RP.Motion.FAR[w];
       if (w === 'stroller' && np < 24) { _s.set(0, 0, 0.4 * S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); prams.setMatrixAt(np, _m); prams.setColorAt(np++, _c.copy(RP.col(hue(h, w)))); }
@@ -208,7 +225,7 @@
     things.count = nt; things.visible = nt > 0; prams.count = np; prams.visible = np > 0; [[things, nt], [prams, np]].forEach(function (p) { if (p[1]) p[0].instanceMatrix.needsUpdate = p[0].instanceColor.needsUpdate = true; });
     info.needsUpdate = true; C.near = n; C.drawn = drawn;
   };
-  C.Q = Q;
+  C.Q = Q; C.shapes = SHAPE;
   // how many bodies there are to choose from. (js/peds.js waits for six: the four that come before the title count as those)
   C.ready = function () { var n = mesh ? Object.keys(SHAPE).length : 0; return n >= 4 ? n + 2 : n; };
   RP.sys.add('crowdview', { order: 42, init: build, clear: C.clear, frame: function (dt, sdt) { C.update(sdt == null ? dt : sdt); } });

@@ -13,6 +13,12 @@ const WAYS = {
   knoll: [346, -1238, Math.PI, 700, r => r.max > 1.8 && r.d > 30],
   // round Belvedere Castle's front door (its wall must stop you), and over the rock under its terrace
   castle: [44, -2769.5, 1.57, 200, r => r.d < 5 && r.max < 0.5], vista: [63.5, -2786, 0.35, 420, r => r.max > 1.2 && r.d > 8],
+  // the High Line's seats over Tenth Avenue: down the steps to the window, which must stop you
+  window10: [-815.6, 2236.8, Math.PI, 260, r => r.d > 8 && r.d < 14 && r.end > 6.5 && r.end < 7.4, 9],
+  // the zoo: along under the vines; from the court up the steps to the sea lions' pool, which stops you
+  zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
+  // the Reservoir's railing stops you before the water
+  reservoir: [225, -3388.5, Math.PI, 300, r => r.d > 1 && r.d < 6 && r.end > 0],
   // Pier 11: in at one end of the ferry hall and out at the other, on to the head of the pier
   ferry: [1398.7, 6147.7, 1.219, 1500, r => r.max < 0.4 && r.d > 60],
   // up to the garden on the roof; out of a skate bowl; from the shore onto the barge; over the rocks' deck
@@ -25,10 +31,10 @@ if (only.includes('line')) {
   const [part, of] = (process.env.PART || '0/1').split('/').map(Number), n = await ev(() => RP.Parks.lineWalk().length), bad = [];
   for (let a = Math.floor(n * part / of); a < Math.floor(n * (part + 1) / of) - 1; a += 60) bad.push(...await ev(async a => {
     const Q = RP.Parks.lineWalk(), m = Q[Math.min(Q.length - 1, a + 30)], out = []; await RP.Game.go({ x: m[0], y: 9, z: m[1], yaw: 0 }); for (let i = 0; i < 120 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); }
-    const p = { x: Q[a][0], y: 8.95, z: Q[a][1] };
+    const p = { x: Q[a][0], y: Q[a][2], z: Q[a][1] };
     for (let i = a + 1; i <= Math.min(Q.length - 1, a + 60); i++) {
       for (let k = 0; k < 12; k++) { const dx = Q[i][0] - p.x, dz = Q[i][1] - p.z, l = Math.hypot(dx, dz); if (l < 0.05) break; const s = Math.min(0.25, l); RP.W.move(p, dx / l * s, dz / l * s, 0.32, 1.8, 0.45); }
-      const g = RP.W.ground(p.x, p.z, p.y, 0.6), off = Math.hypot(Q[i][0] - p.x, Q[i][1] - p.z); if (off > 0.6 || Math.abs(g.y - 8.95) > 0.3) { out.push([i, Q[i][0].toFixed(1), Q[i][1].toFixed(1), 'off ' + off.toFixed(1), 'y ' + g.y.toFixed(2)].join(' ')); p.x = Q[i][0]; p.z = Q[i][1]; }
+      const g = RP.W.ground(p.x, p.z, p.y, 0.6), off = Math.hypot(Q[i][0] - p.x, Q[i][1] - p.z); p.y = g.y; if (off > 0.6 || Math.abs(g.y - Q[i][2]) > 0.3) { p.y = Q[i][2]; out.push([i, Q[i][0].toFixed(1), Q[i][1].toFixed(1), 'off ' + off.toFixed(1), 'y ' + g.y.toFixed(2)].join(' ')); p.x = Q[i][0]; p.z = Q[i][1]; }
     } return out;
   }, a));
   bad.slice(0, 20).forEach(b => log('  blocked', b)); ok('line ' + bad.length + ' of ' + n, !bad.length);
@@ -42,11 +48,11 @@ if (process.env.ONLY && only.includes('seats')) {
 }
 for (const n of only) {
   if (!WAYS[n]) continue;
-  const [x, z, yaw, steps, good] = WAYS[n];
-  const r = await ev(async ([x, z, yaw, steps]) => {
-    await __RP__.go(x, z, yaw); for (let i = 0; i < 90 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); }
+  const [x, z, yaw, steps, good, y0] = WAYS[n];   // (y0: from this height, where a deck hangs over a street)
+  const r = await ev(async ([x, z, yaw, steps, y0]) => {
+    if (y0) await RP.Game.go({ x, y: y0, z, yaw }); else await __RP__.go(x, z, yaw); for (let i = 0; i < 90 && (RP.Parks.busy || i < 12); i++) { __RP__.sim(2); await new Promise(f => setTimeout(f, 15)); } if (y0) { RP.G.player.pos.set(x, y0, z); __RP__.sim(6); }
     const p = RP.G.player, a = [p.pos.x, p.pos.z]; let max = -9; __RP__.move(0, 1); for (let i = 0; i < steps; i += 10) { __RP__.sim(10); max = Math.max(max, p.pos.y); } __RP__.move(0, 0);
     return { max: +max.toFixed(2), end: +p.pos.y.toFixed(2), d: +Math.hypot(p.pos.x - a[0], p.pos.z - a[1]).toFixed(1), at: [p.pos.x.toFixed(1), p.pos.z.toFixed(1)], state: p.state };
-  }, [x, z, yaw, steps]);
+  }, [x, z, yaw, steps, y0 || 0]);
   log(n, JSON.stringify(r)); ok(n, good(r)); if (process.env.OUT) await shot('p_' + n);
 }
