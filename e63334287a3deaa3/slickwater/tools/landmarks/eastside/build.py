@@ -4,8 +4,8 @@ one line for each: skin, colour, foot, top, balconies).
     python3 -B tools/landmarks/eastside/build.py <db.pkl> <edges.shops.json> [least height x area] [new]
 
 db.pkl: every building of the quarter: our tiles joined to the City's lots (MapPLUTO, 64uk-42ks) and footprints (5zhs-2jue) by place; edges.shops.json: what the game's
-own shops.bin has on each of its fronts. (Made from the tiles of d5e8e112. Wings those tiles lack though the scan has them were put back in db.pkl from the older outline,
-and ten towers with balconies had their body cut back to the old outline: the scan had taken the balconies for wall.) D.<id> = { c: the point to cut at, f: floors in the City's record, y: year, a: address, t: [[from, to, outline, holes] ...], s: [[side, x, z, metres,
+own shops.bin has on each of its fronts. (Made from the tiles of d5e8e112. Read with tile.py of 02e24269 or later: before, roofs with a hole lost a piece. And
+ten towers with balconies had their body cut back to the old outline: the scan had taken the balconies for wall.) D.<id> = { c: the point to cut at, f: floors in the City's record, y: year, a: address, t: [[from, to, outline, holes] ...], s: [[side, x, z, metres,
 the lobby's middle from the left end or -1, its width, 1 if it has shops] ...] }"""
 import collections, json, os, pickle, re, sys
 import numpy as np, shapely
@@ -38,6 +38,7 @@ for r, S in sorted(zip(db, sh), key=lambda a: (a[0]['H'] * a[0]['A'] < least, a[
     if i == 'es38e9': r['P'] = [(h, p.difference(shapely.box(660, 480, 690, 518))) for h, p in r['P']]   # (its wing on 39th Street gave way to the hotel of 2018)
     T = tiers(r['P'], 1.2, 30)
     if not T: continue
+    if i == 'es35e34': T = [[a * 64 / T[-1][1], b * 64 / T[-1][1], *o] for a, b, *o in T]; T = [[round(a, 1), round(b, 1), *o] for a, b, *o in T]   # the City measured it half built (27 m); it has 18 floors, 64 m is reckoned from them
     if i == 'es21e200':   # too new for the scan: published descriptions have it step back above the 14th and the 17th floor (how far: a guess)
         q = Polygon(np.array(T[0][2]).reshape(-1, 2)); y = T[0][1] / 21; T = [[a * y, b * y, [round(v, 1) for c in q.buffer(-d, join_style=2).exterior.coords[:-1] for v in c]] for a, b, d in ((0, 14, 0), (14, 17, 2), (17, 21, 4))]; T = [[round(a, 1), round(b, 1), o] for a, b, o in T]
     sides = []

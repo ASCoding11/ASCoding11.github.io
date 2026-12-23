@@ -9,8 +9,6 @@ import numpy as np, shapely
 from shapely.geometry import Polygon
 from tiers7 import tiers
 from tile import bld
-# arms of three crosses in Peter Cooper Village that the tiles of December 23, 2026 lack and the scan has
-ARMS = {"1704.6,1957":[[43.2,[1704.6,1951.4,1692.4,1943.4,1692.8,1942.6,1683.5,1937.4,1676.4,1949.5]]],"1965.1,1956.8":[[43.2,[1961.3,1953.3,1937.5,1949.2,1937.4,1949.5,1953.9,1958.0,1953.7,1958.5]]],"1831.4,1956.3":[[43.2,[1831.6,1951.4,1818.9,1942.9,1819.0,1942.3,1810.0,1937.4,1803.4,1949.5]]]}
 F = os.path.join(H, '..', '..', '..', 'js/city/landmarks/chelsea-east.js'); src = open(F).read(); i = src.index('  var STUY = {'); j = src.index('\n  };\n', i) + 6
 old = json.loads(re.sub(r"'(\d_\d)'", r'"\1"', src[i + 13:j - 2].strip().rstrip(';'))); B = bld(2000, 2050, 700); out = []; n = 0; r = lambda v: round(v * 2) / 2
 for q, L in old.items():
@@ -18,7 +16,7 @@ for q, L in old.items():
     for b in L:
         if len(b) > 5: continue
         t = min(B, key=lambda c: math.hypot(c[1][0] - b[0], c[1][1] - b[1])); assert math.hypot(t[1][0] - b[0], t[1][1] - b[1]) < 2, b[:3]
-        P = [(y, Polygon(p).buffer(0)) for y, p in t[4] if len(p) > 2]; P += [(y, Polygon(np.array(o).reshape(-1, 2))) for y, o in ARMS.get('%g,%g' % (b[0], b[1]), [])]; T = tiers(P, .9, 45, 4, 60, 0); lifts = []; main = max(T, key=lambda k: Polygon(np.array(k[2]).reshape(-1, 2)).area * (k[1] - k[0]))
+        P = [(y, Polygon(p).buffer(0)) for y, p in t[4] if len(p) > 2]; T = tiers(P, .9, 45, 4, 60, 0); lifts = []; main = max(T, key=lambda k: Polygon(np.array(k[2]).reshape(-1, 2)).area * (k[1] - k[0]))
         body = [k for k in T if k[0] < main[1] - .1 or Polygon(np.array(k[2]).reshape(-1, 2)).area > 170]
         for y, p in P:   # what stands on the roof: boxes
             m = p.minimum_rotated_rectangle

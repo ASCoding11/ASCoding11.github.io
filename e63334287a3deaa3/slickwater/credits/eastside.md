@@ -24,10 +24,10 @@
   I had put them; on 76 the scan shows none, and they are gone. 39 houses now have them where the scan has them (side, place, width, depth, height). A few by hand from the plan of the points: 157 E 32, 134 E 22, 34 E 47,
   319 E 24, 105 Lexington, 290 Third, 151 E 31. The finder misses about one in four, so some houses still lack a few. Low houses of the fifties and sixties: what stands out there is taken for a fire escape (judged by its depth).
   The kind of rail (glass, bars) is still a guess, and so is every balcony on what was built after 2017. Balconies set back INTO the wall don't show in this reading.
-- **Lost wings:** the tiles of December 23, 2026 (d5e8e112) lack 55 pieces of buildings here that the scan shows standing. In my own houses they are back: outline from the older City footprint, height from the scan.
-- **Stuyvesant Town and Peter Cooper Village** (`STUY` in `chelsea-east.js`, written by `tools/landmarks/eastside/stuy.py`): roofs, lower wings and lift houses from the tiles; three arms of Peter Cooper Village put back from the older
-  outline at the scan's height. One low piece of about 300 m2 at First Avenue (240 First) is still missing.
+- **Stuyvesant Town and Peter Cooper Village** (`STUY` in `chelsea-east.js`, written by `tools/landmarks/eastside/stuy.py`): roofs, lower wings and lift houses from the tiles.
 - **Bellevue** (same file): heights of the 1973 tower (95 m, was 103), the brick pavilions and the low yard buildings from the tiles; the plan of the pavilions is still simplified to rectangles.
+- **470 Park Avenue South** (`eastside-own.js`): two lofts, outlines and heights from the tiles; the white wall and the bronze clock after one street photograph on Panoramax (jmapb, March 2026, CC BY-SA 4.0), looked at only. The clock's
+  figures and relief are our own. That the white foot goes round both houses, the number of floors and the colour of the brick above are guesses.
 - **Con Edison's tower** (`chelsea-union.js`), **Baruch's vertical campus** (`chelsea-more.js`), **the two copper towers and St. George's** (`chelsea-east.js`), **145 East 39th** (`mideast-reg.js`): plan and heights corrected to the scan or the tiles
   made from it; their looks are by whoever made them. New on Con Edison: the colonnade 14 m high at the corner (its height and plan are measured, the columns are from memory) and the storey set back on the wings.
   Checked and left as they were, a few metres off: the Tudor City towers (3 m too high) and Washington Irving's school (3 m too low).
@@ -41,12 +41,15 @@
 (This is about character; for colour and balconies the two measurements above come first.)
 
 - **From memory of the real one (material and character meant to be right, details simplified):** 655 and 630 Third, 214 E 42, 222 E 41, 235 and 250 E 40, 300 E 40, 330 E 39, 260/261/270/285 Madison,
-  591 Third, 560 Third, 45, 64 and 77 Park, 630 First, 415 E 37, 155 E 34, 200 Madison, 10 Park, 604 Second, 400 E 35, 151 E 31, 200 E 32, the N.Y.U. hospital blocks, 516 and 520 First, 430 E 29,
+  560 Third, 45, 64 and 77 Park, 630 First, 415 E 37, 155 E 34, 200 Madison, 10 Park, 604 Second, 400 E 35, 151 E 31, 200 E 32, the N.Y.U. hospital blocks, 516 and 520 First, 430 E 29,
   Kips Bay Court, the Phipps houses, East Midtown Plaza, the V.A. hospital, 141 E 25, 149 E 23, 340 and 300 E 23, 381 Second, 205 E 20, 305 Second, Beth Israel, 38 Irving Place, 17 Lexington.
 - **A fair guess from age, use and height (white, red or beige brick for the houses of 1950 to 1975, brown for the seventies, stone and brick for the twenties):** all the others in `eastsidetowers.js`.
-- **Newest houses (538 Third, 729 Second, 34 E 35, 201 E 23, 34th at Second):** finished after anything I know; a plain modern front stands there.
+- **Newest houses (729 Second, 34th at Second, 350 E 18, 250 E 25, 397 Third, 150 E 23, 234 E 23, 16 and 23 E 39, 210 E 39):** no description found or looked for; a plain modern front stands there.
 - **From published descriptions, no picture used:** 200 E 20 (bronze-coloured front; its curved glass corner is NOT made, ours is square), 200 E 21 (grey masonry grid, steps back above the 14th and 17th floor; how far is a guess),
-  501 Third (all glass; its overhanging parts are not made), 368 Third (glass, pale metal grid, bronze accents). Read at cityrealty.com, newyorkyimby.com, bkskarch.com and fieldcondition.com.
+  591 Third (tan brick, big casement windows; it was dark metal here before, which was wrong), 201 E 23 (red brick; its arched windows, terraces and loggias are NOT made), 538 Third (grey glazed brick; its stacked balconies are
+  not made), 250 E 21 (limestone; the mansard roofs are not made), 766 Second (light stone, recessed windows), 511 Third (glass, white panels, upright fins; its balconies and eight-storey foot are not made), 165 Lexington (pale
+  cast masonry), 181 E 28 (pale limestone, narrow balconies: where they hang is a guess), 34-38 E 35 (bronze-coloured metal; the City measured it half built, so 64 m for its 18 floors is reckoned, and its setbacks are missing),
+  501 Third (all glass; its overhanging parts are not made), 368 Third (glass, pale metal grid, bronze accents). From search summaries of cityrealty.com, newyorkyimby.com, bkskarch.com, fieldcondition.com, profilenewyork.com and bldup.com; the pages themselves were not opened.
 - **The 150 middling houses and the ten small ones at the end of the table:** a fair guess, one and all, except the inn at 56 Irving Place (two plain fronts of 1834, steps, no sign) and 167 Third (the City's
   landmarks report gives 1890-91, late Romanesque, brick; the front here is simpler than that).
 - **Made by hand in `eastside-own.js`, from memory:** the tunnel's mouth at 36th/37th with its sign bridge, the ventilation building's louvres, the ferry landing, the heliport (its two pads stand where the river deck is on the

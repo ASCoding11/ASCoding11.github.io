@@ -570,5 +570,6 @@
 {"area": "midtown east", "name": "499 Park, dark glass", "at": [884, 1.7, -1075, 50, 30]},
 {"area": "midtown east", "name": "600 Lexington, stepped", "at": [1048, 1.7, -555, 325, 35]},
 {"area": "midtown east", "name": "Beekman Place, town houses", "at": [1776, 1.7, -420, 60, 18]},
+{"area": "eastside", "name": "The silk trade's clock, Park Avenue South", "at": [889, 1.7, 1058, 300, 25]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
