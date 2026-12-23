@@ -147,3 +147,5 @@ input[type=range]{width:100%;accent-color:var(--ink);height:32px}input[type=text
 @media (max-height:660px) and (orientation:landscape){#carsR .sw{flex-wrap:nowrap}#carsR .sw button{width:26px;height:26px}#carsR .hd p+p{display:none}#carsR .cta{font-size:17px;min-height:46px}}
 @media (max-width:480px){.top{gap:10px}.top h2{font-size:19px;min-width:0}.cash{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* laptops: the whole home menu fits above the fold */
+@media (max-height:820px) and (min-height:481px) and (orientation:landscape){#home{padding-top:20px;padding-bottom:14px}#home h1{font-size:clamp(40px,8.4vh,64px);margin-bottom:12px}#home .toc button{padding:clamp(4px,1vh,8px) 2px clamp(5px,1.1vh,9px)}#home .toc b{font-size:20px}#home .toc span{font-size:14px;line-height:1.3}#home .foot{padding-top:10px;margin-top:0}}

@@ -19,7 +19,7 @@ window.G2048Styles = function (X) {
 const { C, store, $ } = X;
 const GAME = '2048';
 const SLOTS = [['tiles', 't', 'Tiles'], ['board', 'b', 'Boards']];
-const LIST = {}; for (const [s] of SLOTS) LIST[s] = C.gameItems(GAME, s);
+const LIST = {}; for (const [s] of SLOTS) LIST[s] = window.GameShop ? GameShop.mine(C.gameItems(GAME, s)) : C.gameItems(GAME, s);   // while the shop is open, only what this player has won (../gameshop.js)
 const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
 
 // ================================================================ TILE SETS: (g, st, c, lip) draw art on a tile centred on 0, 0
@@ -110,10 +110,10 @@ function buildUI() {
   if (built) return; built = true;
   const st = document.createElement('style'); st.textContent = cssText; document.head.appendChild(st);
   const row = document.createElement('button'); row.id = 'stylesRow'; row.className = 'setrow'; row.type = 'button';
-  row.innerHTML = '<span class="t">Styles<small>Tile sets and boards (captains only for now).</small></span><span class="val">Edit ›</span>';
+  row.innerHTML = '<span class="t">Styles<small class="gs-cap">Tile sets and boards (captains only for now).</small></span><span class="val">Edit ›</span>';
   $('keysRow').insertAdjacentElement('afterend', row); row.addEventListener('click', open);
   const sec = document.createElement('div'); sec.id = 't48St'; sec.className = 'modal'; sec.hidden = true; sec.setAttribute('role', 'dialog'); sec.setAttribute('aria-modal', 'true'); sec.setAttribute('aria-labelledby', 't48StH');
-  sec.innerHTML = '<div class="panel"><div class="phead"><h2 id="t48StH">Styles<span class="cap">Captains</span></h2><button id="t48StX" class="icon" type="button" aria-label="Close">×</button></div>' +
+  sec.innerHTML = '<div class="panel"><div class="phead"><h2 id="t48StH">Styles<span class="cap gs-cap">Captains</span></h2><button id="t48StX" class="icon" type="button" aria-label="Close">×</button></div>' +
     '<div class="tabs" id="t48StTabs" role="group"></div><div class="grid" id="t48StGrid"></div><p class="desc" id="t48StDesc"></p></div>';
   document.body.appendChild(sec);
   for (const [s, , label] of SLOTS) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn'; bt.dataset.s = s; bt.textContent = label; bt.addEventListener('click', () => { tab = s; render(); }); $('t48StTabs').appendChild(bt); }
@@ -145,6 +145,7 @@ function render() {
   $('t48StDesc').textContent = cur ? cur.name + ': ' + (cur.desc || '') : NONE[tab] + ': ' + NONE_DESC[tab];
 }
 function access() {
+  worn = readLook();
   const show = on();
   if (show) buildUI();
   const el = $('stylesRow'); if (el) el.hidden = !show;

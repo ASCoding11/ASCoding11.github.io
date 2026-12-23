@@ -73,6 +73,7 @@ Back Room card:
                 <li>Six areas to open, from the Sunny Meadow to Frost Ridge and Ember Canyon</li>
                 <li>Hire lumberjacks, carriers, a cashier, a forklift driver and a foreman, each one bought on its own pad</li>
                 <li>Helpers who nap or play on their phones: walk over to wake them for a burst of speed</li>
+                <li>Build a treehouse with your own hands, piece by piece, in the woods you choose, and ride its zip line across the camp</li>
                 <li>Your helpers keep earning at half speed while you're away, for up to 3 hours</li>
                 <li>Start a new camp for Legacy points that raise all your income for good</li>
               </ul>
@@ -103,6 +104,7 @@ Spanish for the card and the phone row (`es.js`):
     "Six areas to open, from the Sunny Meadow to Frost Ridge and Ember Canyon": "Seis zonas para abrir, de la pradera a Cresta Helada y el Cañón de Brasas",
     "Hire lumberjacks, carriers, a cashier, a forklift driver and a foreman, each one bought on its own pad": "Contrata leñadores, cargadores, un cajero, un montacarguista y un capataz, cada uno en su propia placa",
     "Helpers who nap or play on their phones: walk over to wake them for a burst of speed": "Ayudantes que se duermen o miran el móvil: acércate a despertarlos y trabajarán más rápido un rato",
+    "Build a treehouse with your own hands, piece by piece, in the woods you choose, and ride its zip line across the camp": "Construye con tus manos una casa del árbol, pieza a pieza y de la madera que elijas, y cruza el campamento en su tirolina",
     "Your helpers keep earning at half speed while you're away, for up to 3 hours": "Tus ayudantes siguen ganando a media velocidad mientras no estás, hasta 3 horas",
     "Start a new camp for Legacy points that raise all your income for good": "Empieza un campamento nuevo y gana puntos de Legado que suben tus ingresos para siempre",
     "WASD or the arrow keys to walk, or hold the mouse button and point. On a phone, drag anywhere for a joystick. Works either way up. Pick Low, Medium or High graphics in Settings.": "WASD o las flechas para caminar, o mantén pulsado el botón del mouse y apunta. En el móvil, arrastra en cualquier parte para usar un joystick. Funciona en vertical y en horizontal. Elige gráficos bajos, medios o altos en Ajustes.",

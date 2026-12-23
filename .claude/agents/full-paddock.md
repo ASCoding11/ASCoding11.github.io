@@ -7,7 +7,7 @@ You are the specialist for **Full Paddock**, a game on Arjun's site (ascoding11.
 
 ## What it is
 
-Full Paddock (Back Room), an original circuit racing game: 27 cars of every kind (town cars to stock cars and single-seaters), eight circuits, a career with licences, a dealership and tuning, quick races, time trials against your own ghost, online rooms for eight (prefix `fp`), and a first drive that teaches the pedals. Cars are recognisable by type only: keep real makers, badges, liveries, series names and copied bodies out of it, and never sell anything for real money.
+Full Paddock (Back Room), an original circuit racing game: 27 cars of every kind (town cars to stock cars and single-seaters), eight circuits, a career with licences, a dealership and tuning, quick races, time trials against your own ghost, online rooms for eight (prefix `fp`), and a first drive that teaches the pedals. The cars carry real maker and model names (an owner decision, December 2026; don't undo it): names only, all in `js/cars.js`. Keep out logos, badges, real liveries, sponsors, drivers and series names, and never sell anything for real money.
 
 ## Where it lives
 

@@ -26,7 +26,7 @@
 
   /* ---------- home ---------- */
   function home() {
-    Menus.netOut && Menus.netOut(); Game.unload(); hideMenu(); const c = mine(); Game.shift = tall() ? [0, 0.17] : innerHeight < 480 ? [0.25, -0.02] : [0.17, -0.02]; Game.studio(c.id, c.paint); const first = !save.learned, wins = save.st.wins;
+    Menus.netOut && Menus.netOut(); Game.unload(); hideMenu(); const c = mine(); Game.room = room; Game.studio(c.id, c.paint); const first = !save.learned, wins = save.st.wins;
     const item = (t, d, e, f, go) => h('li', {}, h('button', { on: f, class: go ? 'go' : null, 'data-f': go }, h('b', {}, t), e != null && h('em', {}, e), h('span', {}, d)));
     show('home', h('section', {}, h('h1', { html: 'Full<br>Paddock', 'data-noi18n': '' }), h('ul', { class: 'toc' },
       first && item('First drive', 'Two minutes that teach you the pedals, the line and the brakes', null, learn, true),
@@ -65,7 +65,7 @@
   const keyTable = (dev) => h('table', { class: 'keys' }, h('tbody', {}, keyRows(dev).map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, b)))));
   let cfgNow = null, ready = false;
   async function pre(cfg) {
-    cfgNow = cfg; ready = false; Game.shift = [0, 0]; const bar = h('i', {}), note = h('span', { class: 'dim' }, 'Getting the circuit ready'), btn = h('button', { class: 'cta', disabled: true, 'data-f': true, on: () => begin() }, cfg.mode === 'race' ? 'To the grid' : 'Start'), cancel = () => { Game.unload(); (cfg.from || home)(); }, c = FP.carOf(cfg.car.id);
+    cfgNow = cfg; ready = false; Game.room = null; const bar = h('i', {}), note = h('span', { class: 'dim' }, 'Getting the circuit ready'), btn = h('button', { class: 'cta', disabled: true, 'data-f': true, on: () => begin() }, cfg.mode === 'race' ? 'To the grid' : 'Start'), cancel = () => { Game.unload(); (cfg.from || home)(); }, c = FP.carOf(cfg.car.id);
     const info = [noT(h('b', {}, FP.fullName(c))), ' · ', { FF: 'Front-wheel drive', FR: 'Rear-wheel drive', MR: 'Engine behind you, rear-wheel drive', RR: 'Engine at the back, rear-wheel drive', AW: 'Four-wheel drive' }[c.dt]];
     show('pre', h('section', { class: 'page' }, top(cfg.title, cancel), h('div', { class: 'preB' }, h('div', {}, mapOf(cfg.track), h('p', { class: 'goal', style: 'margin-top:14px' }, cfg.goal), h('p', { class: 'dim', style: 'margin:0' }, info), cfg.extra), h('div', {}, keyTable(Game.dev))), h('div', { class: 'preF' }, h('div', {}, h('div', { class: 'ldBar' }, bar), note), btn)), { back: cancel });
     let ok = false; try { ok = await Game.load(cfg, (p) => { bar.style.transform = `scaleX(${p})`; }); } catch (e) { console.error(e); note.textContent = X('Something went wrong loading this circuit. Go back and try again.'); return; } if (!ok || cfgNow !== cfg || cur !== 'pre') return; ready = true; btn.disabled = false; note.textContent = X('Ready when you are.'); if (Game.dev !== 'touch') btn.focus(FOC);
@@ -106,9 +106,9 @@
   function pauseMenu() { const m = Game.g.cfg.mode, leave = () => { hideMenu(); Game.unload(); (cfgNow.from || home)(); }; sheet(Game.g.cfg.net ? 'Menu' : 'Paused', h('div', { class: 'stack' }, h('button', { class: 'cta', on: resume }, 'Carry on'), !Game.g.cfg.net && h('button', { class: 'gh', on: again }, m === 'race' ? 'Restart race' : m === 'test' ? 'Restart test' : 'Start again'), h('button', { class: 'gh', on: () => settings(pauseMenu) }, 'Settings'), h('button', { class: 'gh', on: () => controls(pauseMenu) }, 'Controls'), h('button', { class: 'gh', on: leave }, 'Leave')), resume); }
   function settings(after) {
     const S = save.set, sv = () => { store(); }, tick = (k, t, d) => h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: !!S[k], onchange: (e) => { S[k] = e.target.checked; sv(); } }), h('span', {}, h('b', {}, t), d)), done = after || closeDlg; let q0 = S.q;
-    sheet('Settings', [h('h3', { style: 'font-size:18px;margin:4px 0' }, 'Driving help'), tick('steer', 'Steering help', 'Holds the front tyres where they grip best, and catches small slides'), tick('abrk', 'Brake helper', 'Brakes for you when it is nearly too late'), tick('abs', 'Anti-lock brakes', 'Off: brake too hard and the wheels lock'), tick('tc', 'Traction control', 'Off: too much gas spins the driven wheels'), tick('esc', 'Stability control', 'Off: the car can spin'), tick('auto', 'Automatic gears', X('Off: change gear with {a} and {b}', { a: KB.short('down'), b: KB.short('up') })), tick('agas', 'Automatic gas on touch', 'The car goes by itself; you steer and brake'),
+    sheet('Settings', [h('h3', { style: 'font-size:18px;margin:4px 0' }, 'Driving help'), tick('steer', 'Steering help', 'Holds the front tyres where they grip best, and catches small slides'), tick('abrk', 'Brake helper', 'Brakes in good time and helps you stay on the road. Turn it off to go quicker'), tick('abs', 'Anti-lock brakes', 'Off: brake too hard and the wheels lock'), tick('tc', 'Traction control', 'Off: too much gas spins the driven wheels'), tick('esc', 'Stability control', 'Off: the car can spin'), tick('auto', 'Automatic gears', X('Off: change gear with {a} and {b}', { a: KB.short('down'), b: KB.short('up') })), tick('agas', 'Automatic gas on touch', 'The car goes by itself; you steer and brake'),
       opt('Racing line', seg([[1, 'On'], [2, 'Braking only'], [0, 'Off']], () => S.line, (v) => { S.line = v; sv(); })), opt('Speed in', seg([[false, 'km/h'], [true, 'mph']], () => S.mph, (v) => { S.mph = v; sv(); })), opt('Graphics', seg([[0, 'Low'], [1, 'Medium'], [2, 'High']], () => S.q, (v) => { S.q = v; sv(); if (!Game.g) { Game.setTier(v); if (cur === 'home') { const c = mine(); Game.studio(c.id, c.paint); } } }), Game.g && h('div', { class: 'dim', style: 'font-size:14px;margin-top:6px' }, 'Changes from the next race.')),
-      opt('Sound', h('input', { type: 'range', min: '0', max: '1', step: '0.05', value: String(S.mute ? 0 : S.vol), 'aria-label': 'Sound', oninput: (e) => { S.vol = +e.target.value; S.mute = S.vol === 0; Snd.set(S.vol, S.mute); sv(); } })), h('div', { class: 'acts' }, h('button', { class: 'cta', on: () => { void q0; done(); } }, 'Done'))], done);
+      opt('Sound', h('input', { type: 'range', min: '0', max: '1', step: '0.05', value: String(S.mute ? 0 : S.vol), 'aria-label': 'Sound', oninput: (e) => { S.vol = +e.target.value; S.mute = S.vol === 0; Snd.set(S.vol, S.mute); sv(); } })), h('p', { class: 'dim', style: 'font-size:14px' }, 'Maker and model names belong to their owners. This game is not connected to them or endorsed by them.'), h('div', { class: 'acts' }, h('button', { class: 'cta', on: () => { void q0; done(); } }, 'Done'))], done);
   }
   function controls(after) { const done = after || closeDlg; sheet('Controls', [keyTable(Game.dev), h('p', { class: 'note' }, 'A gamepad works too: triggers for gas and brake, left stick to steer.'), h('div', { class: 'acts' }, h('button', { class: 'cta', on: done }, 'Done'), Game.dev !== 'touch' && h('button', { class: 'gh', on: () => KB.open() }, 'Change keys'))], done); }
   KB.onChange && KB.onChange(() => { if (dlg && dlg.getAttribute('aria-label') === 'Controls') controls(Game.g ? pauseMenu : null); });
@@ -123,7 +123,13 @@
   }
 
   // where the car stands beside a list
-  const stage = () => { Game.shift = tall() ? [0, 0.24] : [Math.min(430, innerWidth * 0.44) / innerWidth / 2, innerHeight < 480 ? 0.08 : innerHeight < 660 ? 0.13 : -0.03]; };
+  const stage = () => { Game.room = room; };
+  // the part of the screen the words leave free, for the car in the studio
+  function room() {
+    const at = (q) => { const e = M.querySelector(q), b = e && e.getBoundingClientRect(); return b && b.height ? b : null; }, W = innerWidth, H = innerHeight, list = at('#home .toc') || at('#carsL'), name = at('#homeCar'), hd = at('#carsR .hd'), sp = at('#carsR .spec'), h1 = at('#home h1'); if (!list) return null;
+    if (tall()) return name ? [8, h1 ? h1.bottom : 8, W - 8, name.top - 4] : [8, hd ? hd.bottom : 8, W - 8, (sp || list).top - 4];
+    return [list.right + 14, hd ? hd.bottom + 4 : 12, W - 14, (name || sp || { top: H - 12 }).top - 6];
+  }
   function tryOut(id) { ch.car = id; ch.mine = 1; keep(); setup('trial'); }
   Game.on.again = () => { if (cfgNow) again(); };
   Game.on.back = () => { if (dlg) { Snd.ui(); return dlg.back(); } if (back) { Snd.ui(); back(); } };

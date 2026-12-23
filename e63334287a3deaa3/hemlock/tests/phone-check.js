@@ -26,6 +26,7 @@
  *   boar    sword, axe, spear and knife all hit a boar at your feet while you look about where a player looks
  *   goals   each personal goal (js/goals.js) is reached by doing it and by nothing less, its title can be worn, and the list fits
  *   survive safe wild food and sleep mend you, and an empty stomach weakens you without killing
+ *   titles  online the others see your title in the room and on the end screen; only its goal's id is sent, and an unknown one is ignored
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  */
@@ -39,7 +40,7 @@ async function page(b, w, h, touch) {
   const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), p = await c.newPage();
   p.on('pageerror', e => ok(false, 'page error', e.message)); p.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) ok(false, 'console error', m.text().slice(0, 400)); });
   await p.route(u => !u.href.startsWith(base), r => r.abort());
-  await p.goto(base + G + '?test&solo&seed=3'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && document.getElementById("loading").hidden', null, { timeout: 120000 }); return p;
+  await p.goto(base + G + '?test&solo&seed=3'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && !LoadScreen.up', null, { timeout: 120000 }); return p;
 }
 const SIZES = { tRun: 52, tCr: 52, tAtk: 84, tBlk: 68, tJmp: 60, tUse: 60, tMenu: 46, tPack: 46, tLog: 46, tMap: 46, tEat: 46, tSleep: 46, tThrow: 46 };
 const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb')].map(e => {
@@ -129,6 +130,18 @@ const PARTS = {
       const good = HK.FORAGE.find(t => !M.toxic[t]), ill = HK.FORAGE.find(t => M.toxic[t] === 1), eat = t => { me.belt.fill(null); me.sel = 0; me.give(t, 1); me.hp = 50; me.poison = null; me.sickT = 0; me.hunger = 50; me.consume('food', t); K.step(110); return Math.round(me.hp); };
       out.good = eat(good); out.ill = eat(ill); me.sickT = 0; me.hp = 50; me.rest = 100; me.hunger = 50; me.sleep(); const slept = me.sleeping; K.step(600); out.sleep = [slept, me.sleeping, Math.round(me.hp)]; me.hunger = 0; me.hp = 50; K.step(300); out.empty = me.hp < 50; me.wake(); me.hp = 100; for (let i = 0; i < 20; i++) { me.hunger = 0; me.hp = Math.min(me.hp, 20); K.step(600); } out.starved = [me.alive, Math.round(me.hp)]; return out; });
     ok(r.good === 62 && r.ill === 50, 'safe wild food mends, bad food does not', r); ok(r.sleep[0] && r.sleep[1] && r.sleep[2] >= 58 && r.sleep[2] <= 61, 'ten seconds of sleep mend about ten, though not tired', r); ok(r.empty, 'but not on an empty stomach', r); ok(r.starved[0] && r.starved[1] >= 14 && r.starved[1] <= 16, 'and an empty stomach never kills by itself', r); await p.context().close();
+  },
+  async titles(b) {      // online, on a stand-in database: the others see your title, a page from before titles still sees you, and nobody can send words of their own
+    const DB = require('../../ironveil/tests/fakedb.js')(), open = async (uid, name, goal, w, h, lang) => { const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 500, isMobile: w < 500 }), p = await c.newPage(); p.on('pageerror', e => ok(false, 'page error', String(e.stack).slice(0, 300))); await DB.attach(p);
+      await p.addInitScript(([uid, name, goal, db, lang]) => { sessionStorage.setItem('hemlock:preview', '1'); localStorage.setItem('lang:v1', lang); localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name, quality: 'low' })); if (goal) localStorage.setItem('hemlock:goals', JSON.stringify({ v: 1, n: { [goal]: 10 }, t: goal })); const auth = { currentUser: { uid }, onAuthStateChanged: f => { setTimeout(f, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp() {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, name, goal, DB.script, lang]);
+      await p.route('**/netrelay-config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.goto(base + G + '?test'); await p.waitForFunction('window.__HK__ && document.getElementById("loading").hidden', null, { timeout: 120000 });
+      await p.evaluate(() => { document.getElementById('room').value = 'ttl1'; document.getElementById('btnJoin').click(); }); await p.waitForFunction('HK.UI.screen === "lobby"', null, { timeout: 60000 }); return p; };
+    const a = await open('ua', 'Alder', 'quiet', 960, 540, 'en'), p = await open('ub', 'Birch', '', 390, 844, 'es'), list = q => q.evaluate(() => [...document.querySelectorAll('#plist li')].map(e => e.textContent).join(' | ')); await wait(p, 1500);
+    const room = Object.values(DB.tree.rooms).find(r => r.players && r.players.ua).players, lk = room.ua.lk; ok(/,,quiet$/.test(lk) && lk.split(',').length === 14 && room.ub.lk.split(',').length === 12, 'only the goal\'s id goes online', [lk, room.ub.lk]);
+    ok(/Alder.*the Unseen/.test(await list(a)) && /Alder.*sombra del bosque/.test(await list(p)), 'both see it in the room, each in their own language', [await list(a), await list(p)]); await shot(p, 'titles-room');
+    const same = await p.evaluate(() => { const o = HK.lookOf('5,1,1,1,1,1,1,1,1,0,0,1'), t = s => { const l = HK.lookOf('5,1,1,1,1,1,1,1,1,0,0,1' + s); return [l.title || '', l.gear || '', HK.lookStr(Object.assign({}, l, { gear: '' })) === HK.lookStr(o)].join(':'); }; return [t(',,quiet'), t(',o11p5,night'), t(',,<b>hi</b>'), t(',,king'), t(',,toString'), t(',o11p5')].join(' '); }); ok(same === 'quiet::true night:o11p5:true ::true ::true ::true :o11p5:true', 'an unknown one is ignored', same);
+    await a.evaluate(() => document.getElementById('btnStart').click()); await p.waitForFunction('HK.Match.phase === "count" || HK.Match.phase === "play"', null, { timeout: 90000 }); await wait(p, 1500);
+    const e = await p.evaluate(() => { const M = HK.Match; M.phase = 'play'; HK.Game.endInfo = null; const c = M.byId('ua'); M.log.push({ id: 'ua', name: c.name, color: c.color, place: 3, t: 60, say: () => 'Alder x' }); HK.UI.end('Fin', 'x', false); const li = [...document.querySelectorAll('#endSum li')].filter(x => /sombra/.test(x.textContent)), card = document.querySelector('#end .card'); return [li.length, li.map(x => x.textContent).join(), card.scrollWidth <= card.clientWidth + 1]; }); ok(e[0] >= 1 && /Alder/.test(e[1]) && e[2], 'and on the end screen', e); await shot(p, 'titles-end'); await a.context().close(); await p.context().close();
   },
   async goals(b) {      // each goal is reached by doing it and by nothing less; titles are worn and kept; the list and the end screen fit
     const p = await page(b, 960, 540, false); await playing(p);
