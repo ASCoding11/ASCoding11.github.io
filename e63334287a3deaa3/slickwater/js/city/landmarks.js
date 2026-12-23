@@ -35,7 +35,7 @@
 (function () {
   'use strict';
   var T = THREE, R = RP.R, L = RP.Landmarks = { list: [], by: {}, S: {}, tris: 0 };
-  var MAXN = 512;          // how many with a detail can be here at once (a quarter as many vec4 in the vertex shader, where 256 are certain)
+  var MAXN = 2048;         // how many with a detail can be here at once: a bit each for the vertex shader (128 in a uvec4)
 
   // ------------------------------------------------------------------ styles
   // bay fh: metres from bay to bay and floor to floor (walls are stretched a little so whole ones fit) · w h sill: the opening, and how
@@ -57,7 +57,7 @@
     if (!f || !L.S[name] || L.S[name].file === f) L.S[name] = s; else { W[name] = s; if (kin(L.S[name].file) !== kin(f) && !Object.prototype.hasOwnProperty.call(KIN[kin(f)], name)) KIN[kin(f)][name] = s; }
     return name;
   };
-  var tS = { value: null }, uNear = { value: new Float32Array(MAXN) }, uFar = { value: 4000 };
+  var tS = { value: null }, uNear = { value: new Uint32Array(MAXN / 32) }, uFar = { value: 4000 };
   function table() {
     var W = 16, H = Math.max(256, rows.length), A = new Float32Array(W * H * 4), S = RP.Scans;
     rows.forEach(function (s, j) {
@@ -226,8 +226,11 @@
   L.Kit = Kit;
 
   // ------------------------------------------------------------------ the material
-  var VH = 'attribute vec4 aS; attribute vec4 aL; flat varying vec4 vS; varying vec4 vL; varying vec3 vNw; varying vec2 vUm; uniform vec4 uNear[' + (MAXN / 4) + ']; uniform float uFarP;';
-  var VP = 'if (mod(floor(aS.w * 0.5), 2.0) > 0.5 && uNear[int(aS.z + 0.5) / 4][int(aS.z + 0.5) % 4] > 0.5) transformed = vec3(0.0, -50.0, 0.0);\n vS = aS; vL = vec4(aL.rgb, aL.a * 4.0); vNw = normal; vUm = uv;';
+  // for a vertex shader that has aS (light.js too): L.NEARS declares, L.HIDE takes a shell's far-only part away while its detail stands there
+  function near(i, on) { if (i >= MAXN - 1) return; var w = i >> 5, b = 1 << (i & 31); uNear.value[w] = on ? uNear.value[w] | b : uNear.value[w] & ~b; }
+  L.NOBODY = MAXN - 1; L.NEARS = 'uniform uvec4 uNear[' + MAXN / 128 + '];'; L.HIDE = 'if (mod(floor(aS.w * 0.5), 2.0) > 0.5) { uint ni = uint(aS.z + 0.5); if (((uNear[ni >> 7u][(ni >> 5u) & 3u] >> (ni & 31u)) & 1u) == 1u) transformed = vec3(0.0, -50.0, 0.0); }';
+  var VH = 'attribute vec4 aS; attribute vec4 aL; flat varying vec4 vS; varying vec4 vL; varying vec3 vNw; varying vec2 vUm; uniform float uFarP; ' + L.NEARS;
+  var VP = L.HIDE + '\n vS = aS; vL = vec4(aL.rgb, aL.a * 4.0); vNw = normal; vUm = uv;';
   // (what lies beyond the camera's far plane is drawn all the same, squeezed into the last bit of depth)
   L.SQUEEZE = '{ float dz = gl_Position.w, d0 = uFarP * 0.8; if (dz > d0) { float a = (projectionMatrix[2][2] * -d0 + projectionMatrix[3][2]) / d0; gl_Position.z = dz * (a + (1.0 - a) * (1.0 - d0 / dz) * 0.998); } }';
   var FH = [
@@ -338,7 +341,7 @@
   var job = null;
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) job = null;
-    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { uNear.value[o.i] = 0; free.push(o.i); } o.i = null; o.on = false; o.boxes = null; });
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
   // true while a landmark near here is still to come
@@ -350,7 +353,7 @@
       if (k.n) { q.mesh = mesh(k); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; job = null; return;
     }
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
-    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true); else o.detail = null; if (o.i < MAXN - 1) uNear.value[o.i] = 1; o.dtris = k.X.length / 3; job = null;
+    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; job = null;
   }
   L.frame = function () {
     var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9;
@@ -360,7 +363,7 @@
     for (i in L.squares) { o = L.squares[i]; if (o.state === 1) { d = Math.hypot(o.x - f.x, o.z - f.z); if (d < sd) { sd = d; sq = o; } } }
     for (i = 0; i < L.list.length; i++) {
       o = L.list[i]; if (!o.on) continue; d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))); o.d = d;
-      if (d > o.near + 70 && o.mesh) { away(o); if (o.i < MAXN - 1) uNear.value[o.i] = 0; }
+      if (d > o.near + 70 && o.mesh) { away(o); near(o.i, false); }
       if (d < o.near && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
     if (!job && sq) job = { q: sq, k: new Kit(null, 0), n: 0 };

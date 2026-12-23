@@ -10,7 +10,7 @@ export const KINDS = {};
 const PI = Math.PI;
 const A = (B, w, h, d, r, m, x, y, z, near, yaw = 0, pitch = 0) => B.rbox(w, h, d, r, m, place(x, y, z, yaw, pitch), near ? 2 : 1);
 // writing on a flat side: sg 1 the left, -1 the right; k 'tail' looks backwards
-const say = (B, str, x, y, z, cw, ch, b, m) => { for (const sg of x ? [1, -1] : [1]) { const n0 = B.t.length; B.text(str, p => x ? [sg * x, y + p[1], z - sg * p[0]] : [-p[0], y + p[1], z], cw, ch, b, m); for (const t of B.t.slice(n0)) t.keep = 1; } };
+const say = (B, str, x, y, z, cw, ch, b, m) => { for (const sg of x ? [1, -1] : [1]) { const n0 = B.t.length; B.text(str, p => x ? [sg * x, y + p[1], z - sg * p[0]] : [-p[0], y + p[1], z], cw, ch, b, m); for (const t of B.t.slice(n0)) t.keep = ch > 0.3 ? 2 : 1; } };
 const band = (B, x, y, z0, z1, h, m, big) => { for (const sg of [1, -1]) { B.group(); const p = [[sg * x, y - h / 2, z0], [sg * x, y - h / 2, z1], [sg * x, y + h / 2, z1], [sg * x, y + h / 2, z0]]; sg > 0 ? B.quad(p[1], p[0], p[3], p[2], m) : B.quad(p[0], p[1], p[2], p[3], m); } };
 // flat lamps on a square back: [what, x, y, w, h]
 const tails = (H, z, L, near) => { H.w = 7; for (const [m, x, y, w, h] of L) { H.rbox(w + 0.02, h + 0.02, 0.02, 0.004, 'gloss', place(x, y, z), 1); H.rbox(w, h, 0.03, 0.006, m, place(x, y, z - 0.006), near ? 2 : 1); } H.w = 0; };
@@ -119,7 +119,7 @@ KINDS.foodtruck = Object.assign({ name: 'Drayman Stepside', color: '#d95f1e', W:
 });
 
 // ------------------------------------------------------------------ the city bus: Metro Crosstown
-KINDS.bus = Object.assign({ name: 'City Bus', color: '#e9ebec', plateM: 'platecity', W: 2.59, H: 3.05, wb: 6.20, nose: 2.55, tail: 3.40, R: 0.48, wide: 0.28, arch: 0.555, track: 2.24, twin: true, flare: 0.004, midZ: 2, yf: 1.0, yr: 1.0, cell: 1.55, tris: [26000, 8000, 2200, 420], k: { ws: 0.06, bl: 0.03, roof: 0.13, f: 0.07, r: 0.05 } }, shape({
+KINDS.bus = Object.assign({ name: 'City Bus', loose: 2.5, trim: 'cityblue', line: 'yellow', color: '#e9ebec', plateM: 'platecity', W: 2.59, H: 3.05, wb: 6.20, nose: 2.55, tail: 3.40, R: 0.48, wide: 0.28, arch: 0.555, track: 2.24, twin: true, flare: 0.004, midZ: 2, yf: 1.0, yr: 1.0, cell: 1.55, tris: [26000, 8000, 2200, 420], k: { ws: 0.06, bl: 0.03, roof: 0.13, f: 0.07, r: 0.05 } }, shape({
   w: 1.275, noseK: 0.55, tailK: 0.22, crown: 0.02, crest: 0, plan: [[-7, 1.275], [5.0, 1.275], [5.7, 1.24]], side: [[0.27, 0.04], [0.34, 0.012, 0.02], [1.0, 0], [1.6, 0]], nose: [[0.24, 5.48], [0.33, 5.62, 0.02], [0.70, 5.65, 0.04], [1.00, 5.625], [1.6, 5.40]], tail: [[0.3, 6.38], [0.4, 6.48, 0.02], [1.6, 6.50]],
   top: [[-7, 1.14], [6, 1.10]], bottom: [[-7, 0.42], [-5, 0.33], [5, 0.31], [5.7, 0.34]],
   cabin: { side: [[0.9, 1.275], [1.2, 1.275], [2.72, 1.245, 0.05], [3.04, 1.10]], z: [-7, 5.8], narrow: 0.004, front: [[0.80, 5.645], [1.10, 5.62, 0.03], [2.60, 5.42, 0.05], [3.1, 5.12]], frontK: 0.50, rear: [[1.2, 6.50], [2.8, 6.46, 0.05], [3.1, 6.2]], rearK: 0.16, roof: [[-7, 3.04], [5, 3.05], [5.7, 3.02]], crown: 0.022, y0: 0.92, midZ: 0 }
@@ -129,7 +129,7 @@ KINDS.bus = Object.assign({ name: 'City Bus', color: '#e9ebec', plateM: 'plateci
     flank(b, { P: [[5.18, 1.24, 0.05], [5.10, 2.44, 0.06], [-5.70, 2.44, 0.06], [-5.70, 1.24, 0.06]], at: [4.22, 2.75, 1.30, -0.15, -1.55, -2.95, -4.35], dark: 0, sill: 0.35, doors: [] });
     for (const [z0, z1] of [[5.20, 4.24], [-0.17, -1.53]]) { patch(b, 'side', [[z0, 0.40, 0.03], [z0, 2.46, 0.04], [z1, 2.46, 0.04], [z1, 0.40, 0.03]], 'gloss', -0.006, null, 0.01); const m = (z0 + z1) / 2; for (const [p, q] of [[z0 - 0.05, m + 0.035], [m - 0.035, z1 + 0.05]]) patch(b, 'side', [[p, 0.50, 0.03], [p, 2.38, 0.04], [q, 2.38, 0.04], [q, 0.50, 0.03]], 'privacy', -0.016, 'rubber', 0.01); }
     glass(b, [[-0.9, 1.16], [1.13, 1.16, 0.09], [1.10, 2.42, 0.12], [-0.9, 2.44]], 1, null, 0.045); b.region({ v: b.screen(O([[-0.9, 2.50], [0.98, 2.50, 0.05], [0.95, 2.80, 0.06], [-0.9, 2.80]], 0.03), 1), m: 'gloss', push: -0.006 });
-    patch(b, 'side', [[9, 0], [9, 0.62], [-9, 0.62], [-9, 0]], 'cityblue'); patch(b, 'side', [[9, 0.64], [9, 0.70], [-9, 0.70], [-9, 0.64]], 'yellow'); patch(b, 'front', [[-1, 0], [-1, 0.62], [3, 0.62], [3, 0]], 'cityblue'); patch(b, 'front', [[-1, 0.64], [-1, 0.70], [3, 0.70], [3, 0.64]], 'yellow'); patch(b, 'rear', [[-1, 0], [-1, 0.62], [3, 0.62], [3, 0]], 'cityblue');
+    patch(b, 'side', [[9, 0], [9, 0.62], [-9, 0.62], [-9, 0]], b.sp.trim); patch(b, 'side', [[9, 0.64], [9, 0.70], [-9, 0.70], [-9, 0.64]], b.sp.line); patch(b, 'front', [[-1, 0], [-1, 0.62], [3, 0.62], [3, 0]], b.sp.trim); patch(b, 'front', [[-1, 0.64], [-1, 0.70], [3, 0.70], [3, 0.64]], b.sp.line); patch(b, 'rear', [[-1, 0], [-1, 0.62], [3, 0.62], [3, 0]], b.sp.trim);
     lamp(b, [[0.84, 0.72, 0.03], [0.84, 0.92, 0.04], [1.18, 0.96, 0.05], [1.44, 0.94, 0.04], [1.42, 0.76, 0.05], [1.2, 0.72, 0.04]]); mouth(b, [[-1, 0.38], [0.86, 0.38, 0.03], [0.86, 0.50, 0.03], [-1, 0.50]], { bars: [[0.415, 0.014], [0.450, 0.014]], m: 'clad', wall: 'clad' });
     mouth(b, [[-1, 0.86], [0.78, 0.86, 0.03], [0.78, 1.46, 0.03], [-1, 1.46]], { view: 'rear', bars: [0.90, 0.98, 1.06, 1.14, 1.22, 1.30, 1.38].map(y => [y, 0.045, 0.004]), m: 'clad', deep: 0.03, wall: 'clad' }); lamp(b, [[1.00, 0.80, 0.03], [1.00, 1.62, 0.03], [1.17, 1.62, 0.03], [1.17, 0.80, 0.03]], { tail: true }); patch(b, 'rear', [[-1, 2.42], [0.70, 2.42, 0.03], [0.70, 2.70, 0.03], [-1, 2.70]], 'gloss', -0.006);
     patch(b, 'side', [[4.05, 2.52], [4.05, 2.74], [2.55, 2.74], [2.55, 2.52]], 'gloss', -0.004); for (const z of [-4.55, -5.35]) patch(b, 'side', [[z + 0.33, 0.78, 0.02], [z + 0.33, 1.10, 0.02], [z - 0.33, 1.10, 0.02], [z - 0.33, 0.78, 0.02]], 'clad', -0.008); b.seam(b.side(O([[-4.10, 0.36], [-4.10, 1.18], [-6.1, 1.18], [-6.1, 0.36]], 0.03)));
@@ -145,7 +145,7 @@ KINDS.bus = Object.assign({ name: 'City Bus', color: '#e9ebec', plateM: 'plateci
 
 // ------------------------------------------------------------------ the rubbish truck: Drayman Packer
 const gz = { w: 1.20, H: 2.72, zn: 3.95, back: 2.10, belt: 1.62, lean: 0.20, za: 3.68, zb: 2.34, df: 3.52, sill: 0.76 };
-KINDS.garbage = Object.assign({ name: 'Drayman Packer', color: '#eceeea', plateM: 'platecity', W: 2.52, H: 3.35, wb: 5.20, nose: 1.35, tail: 2.45, R: 0.52, wide: 0.29, arch: 0.60, arches: [2.60], axles: [2.60, -1.95, -3.28], track: 2.14, twin: true, flare: 0.010, midZ: 3.2, yf: 1.1, yr: 1.1, back: 2.10, cell: 1.1, k: { ws: 0.06, bl: 0.03, roof: 0.09, f: 0.06, r: 0.02 } }, cabover(Object.assign({ y0: 0.58 }, gz)), {
+KINDS.garbage = Object.assign({ loose: 2.5, name: 'Drayman Packer', color: '#eceeea', plateM: 'platecity', W: 2.52, H: 3.35, wb: 5.20, nose: 1.35, tail: 2.45, R: 0.52, wide: 0.29, arch: 0.60, arches: [2.60], axles: [2.60, -1.95, -3.28], track: 2.14, twin: true, flare: 0.010, midZ: 3.2, yf: 1.1, yr: 1.1, back: 2.10, cell: 1.1, k: { ws: 0.06, bl: 0.03, roof: 0.09, f: 0.06, r: 0.02 } }, cabover(Object.assign({ y0: 0.58 }, gz)), {
   draw(b) {
     cabGlass(b, gz); patch(b, 'front', [[-1, 0], [-1, 0.86], [2, 0.86], [2, 0]], 'clad', 0.03, 'clad'); mouth(b, [[-1, 1.02], [0.72, 1.02, 0.03], [0.72, 1.44, 0.03], [-1, 1.44]], { frame: 'clad', bars: [1.08, 1.15, 1.22, 1.29, 1.36].map(y => [y, 0.03, 0.006]), m: 'clad' }); lamp(b, [[0.80, 0.64, 0.02], [0.80, 0.80, 0.02], [1.18, 0.80, 0.02], [1.18, 0.64, 0.02]], { push: 0.05 });
     patch(b, 'side', [[9, 0.92], [9, 1.10], [-9, 1.10], [-9, 0.92]], 'green'); patch(b, 'front', [[-1, 0.92], [-1, 0.98], [3, 0.98], [3, 0.92]], 'green');
@@ -165,7 +165,7 @@ KINDS.garbage = Object.assign({ name: 'Drayman Packer', color: '#eceeea', plateM
 
 // ------------------------------------------------------------------ the fire engine: Marlow Pumper
 const fz = { w: 1.22, H: 2.88, zn: 4.55, back: 1.18, belt: 1.60, lean: 0.14, za: 4.26, zb: 2.95, df: 4.02, sill: 0.62 };
-KINDS.fire = Object.assign({ name: 'Marlow Pumper', color: '#a81518', plateM: 'platecity', W: 2.52, H: 3.10, wb: 5.00, nose: 2.05, tail: 2.55, R: 0.53, wide: 0.31, arch: 0.62, arches: [2.50], track: 2.10, twin: true, flare: 0.010, midZ: 3.6, yf: 1.1, yr: 1.1, back: 1.18, cell: 1.25, k: { ws: 0.05, bl: 0.03, roof: 0.08, f: 0.06, r: 0.02 } }, cabover(Object.assign({ y0: 0.50, noseK: 0.28 }, fz)), {
+KINDS.fire = Object.assign({ loose: 1.6, name: 'Marlow Pumper', color: '#a81518', plateM: 'platecity', W: 2.52, H: 3.10, wb: 5.00, nose: 2.05, tail: 2.55, R: 0.53, wide: 0.31, arch: 0.62, arches: [2.50], track: 2.10, twin: true, flare: 0.010, midZ: 3.6, yf: 1.1, yr: 1.1, back: 1.18, cell: 1.25, k: { ws: 0.05, bl: 0.03, roof: 0.08, f: 0.06, r: 0.02 } }, cabover(Object.assign({ y0: 0.50, noseK: 0.28 }, fz)), {
   draw(b) {
     // the front pair of doors stands ahead of the wheel, the crew's behind it
     flank(b, { P: [[4.26, 1.68, 0.04], [4.17, 2.52, 0.06], [3.02, 2.53, 0.05], [3.02, 1.68, 0.05]], at: [], sill: 0.62, doors: [] }); flank(b, { P: [[2.00, 1.68, 0.05], [2.00, 2.53, 0.05], [1.30, 2.53, 0.05], [1.30, 1.68, 0.05]], at: [], sill: 0.62, doors: [] }); b.seam(b.side(O([[4.16, 0.62, 0.05], [4.16, 2.62, 0.06], [2.96, 2.62, 0.05], [2.96, 1.34, 0.1], [3.20, 0.62, 0.1]], 0.03))); b.seam(b.side(O([[2.06, 1.34, 0.1], [2.06, 2.62, 0.05], [1.24, 2.62, 0.05], [1.24, 0.62, 0.05], [1.80, 0.62, 0.1]], 0.03)));
@@ -187,3 +187,6 @@ KINDS.fire = Object.assign({ name: 'Marlow Pumper', color: '#a81518', plateM: 'p
   },
   marks: [{ text: 'ENGINE 54', at: [3.58, 1.42], cw: 0.118, ch: 0.15, b: 0.026, m: 'cream' }, { text: 'CITY FIRE', at: [1.64, 1.44], cw: 0.075, ch: 0.10, b: 0.016, m: 'cream' }, { text: '54', on: 'nose', at: [0, 1.535], cw: 0.12, ch: 0.12, b: 0.022, m: 'cream' }]
 });
+
+// (for kinds/street.mjs, which builds on these)
+export { A, say, band, tails, inner, flaps, rails, vanFace, vanGlass };

@@ -157,10 +157,10 @@
     if (!first) {
       var own = { uniforms: {}, vertexShader: '', fragmentShader: '' }; M.mat.onBeforeCompile(own);   // (the list of who is seen from near is theirs)
       first = L.firstMat = new T.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, fog: false }); first.side = M.mat.side; first.customProgramCacheKey = function () { return 'gb-landmark-first'; };
-      var n = own.uniforms.uNear.value.length / 4; first.onBeforeCompile = function (s) {
+      first.onBeforeCompile = function (s) {
         s.uniforms.uNear = own.uniforms.uNear; s.uniforms.uFarP = own.uniforms.uFarP;
-        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; uniform vec4 uNear[' + n + ']; uniform float uFarP;')
-          .replace('#include <begin_vertex>', '#include <begin_vertex>\nif (mod(floor(aS.w * 0.5), 2.0) > 0.5 && uNear[int(aS.z + 0.5) / 4][int(aS.z + 0.5) % 4] > 0.5) transformed = vec3(0.0, -50.0, 0.0);').replace('#include <project_vertex>', '#include <project_vertex>\n' + M.SQUEEZE);
+        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aS; uniform float uFarP; ' + M.NEARS)
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + M.HIDE).replace('#include <project_vertex>', '#include <project_vertex>\n' + M.SQUEEZE);
       };
     }
     for (i = 0; i < M.root.children.length; i++) {
