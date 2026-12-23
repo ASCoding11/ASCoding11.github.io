@@ -208,6 +208,8 @@
 {"area": "villages", "name": "Eldridge Street Synagogue", "at": [1718, 1.7, 4517, 90, 24]},
 {"area": "villages", "name": "Seward Park, the newspaper tower", "at": [2055, 1.7, 4405, 130, 30]},
 {"area": "villages", "name": "Canal and Orchard, the banker's tower", "at": [1862, 1.7, 4435, -125, 34]},
+{"area": "central park", "name": "The sea lions at the zoo", "at": [478, 2.6, -1514, 20, -4]},
+{"area": "central park", "name": "The zoo's colonnade", "at": [470, 1.8, -1575.4, 90, 3]},
 {"area": "central park", "name": "Bethesda Terrace and the angel", "at": [212, 2.2, -2228, 170, 4]},
 {"area": "central park", "name": "Bow Bridge", "at": [20, 2.2, -2270, 45, 0]},
 {"area": "central park", "name": "The Mall under its elms", "at": [304, 1.9, -1745, -12, 3]},

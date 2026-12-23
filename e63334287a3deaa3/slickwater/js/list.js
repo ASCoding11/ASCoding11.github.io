@@ -68,6 +68,7 @@
       city/parks/highline
       city/parks/railyard
       city/parks/central
+      city/parks/zoo
       city/parks/memorial
       city/parks/through
       city/parks/piers
