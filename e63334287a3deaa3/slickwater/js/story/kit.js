@@ -115,6 +115,11 @@
   };
   // a story's car takes only part of every knock (v.tough: the share it shrugs off), so a mission is lost by wrecking it, not by city traffic.
   // tough 1: battered, never beaten
+  // the car the two of them sat in is a wreck and the mission goes on: say that any other will do, and whoever came along gets into that one
+  function wreck(mm, dt) {
+    var u = car(), k; if (u && !u.dead) { if (mm.wreck) { for (k in T.as) if (T.as[k] === mm.wreck) T.as[k] = u; mm.wreck = null; } mm.rode = u; mm.wreckT = 0; return; }
+    if (!mm.rode || !mm.rode.dead) return; mm.wreck = mm.rode; if (mm.wreckT < 0) return; if ((mm.wreckT = (mm.wreckT || 0) + dt) > 2.5) { mm.wreckT = -1; K.tip('That car is finished. Any other will do'); }
+  }
   function spare(mm) { for (var k in mm.cars) { var v = mm.cars[k], t = Math.max(v.tough == null ? 0.6 : v.tough, lost.n ? Math.min(0.92, 0.68 + lost.n * 0.08) : 0); if (v.dead) continue; if (v.hpWas != null && v.hp < v.hpWas) v.hp += (v.hpWas - v.hp) * t; if (t >= 1 && v.hp < 100) v.hp = Math.max(v.hp, 100); v.hpWas = v.hp; } }
   // parked cars nobody has touched make room for one of ours: otherwise it stands bumper to bumper and can't leave
   function room(at) { (RP.Vehicles.list || []).slice().forEach(function (u) { if (!u.keep && !u.mission && !u.used && !u.driver && !u.driven && !(u.traffic && Math.abs(u.v) > 1) && Math.hypot(u.pos.x - at.x, u.pos.z - at.z) < 11) RP.Vehicles.remove(u); }); }
@@ -321,7 +326,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); wreck(mm, dt); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();
