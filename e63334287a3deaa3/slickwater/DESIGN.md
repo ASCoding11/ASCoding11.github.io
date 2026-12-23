@@ -44,7 +44,7 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 
 - **Metres, seconds, radians.** +X is crosstown east, +Z is downtown, −Z is uptown, +Y is up. The avenues run exactly along Z and the numbered streets along X. The middle of Times Square is (0, 0). `yaw` 0 faces +Z, and grows toward +X; forward is `(sin yaw, 0, cos yaw)`.
 - **What is there:** Manhattan from the Battery (z ≈ 6,700) to 110th Street (z ≈ −5,300), Central Park (z −5,278 to −1,155), and the Brooklyn and Queens waterfront as far as x ≈ 4,600. The land is flat: road at 0, sidewalks and lots 0.15, lakes drawn at −0.35 (you wade: the floor is −0.85), pools drawn at 0.05, the rivers and harbour at `RP.City.SEA` (−1.9; `js/city/water.js`), sea walls down to −3. Tunnels are closed. The rest of the city is scenery. The data covers x −1,792 to 4,864 and z −5,376 to 7,168: to the west it ends in open river, to the north, east and south in land that is cut off.
-- **Named places:** see `js/places.js` (`RP.PLACES.<id>` = `{x, z, yaw, name}`). Add places there (one line each, keep it sorted), and use them instead of bare numbers.
+- **Named places:** see `js/places.js` (`RP.PLACES.<id>` = `{ x, z, door: [x, z, yaw], name }`; `door` is where you stand in the street in front of it). Add places there (one line each, keep it sorted), run `node tools/city/doors.js`, which finds the `door` of new ones, and use them instead of bare numbers.
 - **A day** lasts 48 minutes (2 minutes an hour); one block between streets is about 80 m, between avenues 150 to 280 m.
 
 ### The city (`RP.City`, lead)
@@ -131,6 +131,7 @@ The rivers and the harbour, with a low swell and the skyline in them. `RP.Sea.he
 |---|---|---|---|
 | City shell and ground | 90 | 150 k | streamed, 1 to 3 MB a minute |
 | Streets (trees, street things, near fronts) | 50 | 300 k | 8 MB |
+| Yards, piers, courts, sets | 25 | 100 k | 5 MB |
 | Landmarks, bridges, skyline, screens | 25 | 80 k | 15 MB |
 | People near / crowd | 90 / 6 | 250 k / 60 k | 45 MB |
 | Cars (yours, traffic, parked) | 45 | 250 k | 10 MB |
@@ -174,6 +175,7 @@ js/cars.js vehicles.js parked.js                  cars
 js/player.js camera.js weapons.js gunmodels.js combat.js ai.js items.js fx.js tex.js switch.js   action
 js/traffic.js peds.js police.js                   street life
 js/rooms.js rooms/                                rooms
+js/city/yards.js sets.js sets/                    yards
 js/story/ talk.js                                 story
 index.html game.css js/hud.js map.js phone.js input.js gps.js menu.js   screens
 js/audio.js music.js radio.js                     sound
@@ -300,6 +302,16 @@ Streaming, collisions, roads, the main loop, the mission runner, saves, places, 
 6. **Controls:** keyboard and mouse, gamepad with aim help and vibration, touch sideways and upright with nothing overlapping, all of them changeable; hints in the first ten minutes that go away once you've done it.
 7. **Spanish** for every word on the screens, and that it fits; readable colours, big text, subtitles with a background, no flashing.
 **Owns:** `index.html`, `game.css`, `js/{hud,map,phone,input,gps,menu}.js`, `assets/screens/`; the menus' code in `js/main.js` moves to `menu.js` (agree with the lead when). **Skills:** shooter-hud-and-menus, game-hud-and-feel, game-ui-graphic-design, game-ui-ux, input-systems, ascoding-art-direction.
+
+### 12. Yards (piers, lots, courts, building sites, mission sets, the edges of the map)
+**Now:** the ground says what every bit of land is (lot, parking, pier, court, playground, pool, dirt), but nothing stands on it: piers and lots are bare concrete, car parks have no lines or booths, courts no nets. The first mission starts in a car pound on Pier 36 that is an empty slab. And the map simply stops at its north, east and south edges.
+**Do, in order:**
+1. **The pound on Pier 36**, because it's the first thing anybody sees (`js/story/BIBLE.md`, section 4, and `js/story/m01.js`): a chain-link fence that a car goes through, a gate that closes, a booth, rows of towed cars, tyres, floodlights, a tow truck, a sign. Working parts: `RP.Sets.get('pound')`, events `broke`.
+2. **`yards.js`:** fills lots, car parks, piers and building sites near you, each kind by its own rules and never the same twice, from the tiles' ground classes, the buildings round it and a seed: fences and gates, painted bays and booths, dumpsters, pallets, containers, vans, generators, weeds, murals of our own, water-front railings, bollards, cranes, scaffolds, hoardings with peepholes. Things to drive through, jump on and hide behind, with their boxes (`near`, `far`).
+3. **Play:** basketball courts with hoops, handball walls, playgrounds, pools, running tracks, ball fields, dog runs, chess tables.
+4. **The edges:** where the land is cut off, a reason to turn round that a New Yorker would believe (a closed bridge ramp, road works, a police line, a tunnel mouth with a barrier) at every street that leaves the map, something behind it that looks like more city (agree with Landmarks), and in the river a current that brings you back.
+5. **Sets for the other missions** as the Story chat asks for them (each named in `js/story/*.js` by `K.spot` or by place): the yard on Pier 36 in Slow Tail, the Navy Yard, the car wash on Allen Street, the wedding under Washington Arch, the street outside the auction house, roofs with a way across.
+**Owns:** `js/city/yards.js`, `js/sets.js`, `js/sets/`, `assets/yards/`, `tools/yards/`. **Skills:** shooter-level-design, interiors-props-and-clutter, game-models, dusty-weathered-surfaces, destruction-and-bullet-damage.
 
 ## 9. Missions as data
 
