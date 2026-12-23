@@ -4,10 +4,10 @@
 import '../core.js';
 import assert from 'node:assert/strict';
 const R = globalThis.RHCore, N = +process.argv[2] || 600, FROM = +process.argv[3] || 1, ROWS = 230;
-const t0 = Date.now(); let worst = 0, rows = 0, fails = [], waits = 0, secs = 0, tight = 99, caught = 0;
+const t0 = Date.now(); let worst = 0, rows = 0, fails = [], waits = 0, secs = 0, tight = 99, caught = 0, back = 0;
 for (let s = FROM; s < FROM + N; s++) {
   const C = new R.Course(s * 7919, { world: s % 5 }); let p = R.newP(), t = (s * 0.37) % 11, start = t, sweep = -7, best = 0;
-  const tick = () => { t += R.STEP; R.stepP(C, p, t); best = Math.max(best, p.best); sweep = Math.max(sweep + R.PACE(best) * R.STEP, best - R.LAG); if (p.r - sweep < tight) tight = p.r - sweep; if (p.r < sweep) { caught++; sweep = p.r - 4; } };
+  const tick = () => { t += R.STEP; R.stepP(C, p, t); best = Math.max(best, p.best); if (!p.hop && best - p.r > back) back = best - p.r; sweep = Math.max(sweep + R.PACE(best) * R.STEP, best - R.LAG); if (p.r - sweep < tight) tight = p.r - sweep; if (p.r < sweep) { caught++; sweep = p.r - 4; } };
   while (p.r < ROWS) {
     let ahead = 4; while (C.lane(p.r + ahead).k !== 'grass' || C.lane(p.r + ahead).up) ahead++;   // from one safe row to another
     let res = R.plan(C, p, t, { ahead, cd: 0.12, mar: 0.12, max: 5000, back: 1 });
@@ -26,7 +26,19 @@ for (let s = FROM; s < FROM + N; s++) {
 }
 console.log(`${N} courses of ${ROWS} rows, ${rows} rows solved in ${((Date.now() - t0) / 1000).toFixed(1)} s; ${fails.length} unsolved; hardest search ${worst} positions; longest stretch between safe rows ${waits.toFixed(1)} s; average pace ${(rows / secs).toFixed(2)} rows/s`);
 if (fails.length) console.log(fails.slice(0, 20)); assert.equal(fails.length, 0);
-console.log(`the sweeper's closest call was ${tight.toFixed(1)} rows; it caught this slow, careful player ${caught} times`); assert.ok(caught <= rows / 20000 + 1);
+console.log(`the sweeper's closest call was ${tight.toFixed(1)} rows; it caught this slow, careful player ${caught} times`); assert.equal(caught, 0);
+
+console.log(`the furthest it ever had to go back was ${back} row${back === 1 ? '' : 's'}`); assert.ok(back <= 5);
+
+// No dead ends: from every place you can stand, the next row can be hopped on to without going back first.
+for (let s = 1; s <= 1500; s++) { const C = new R.Course(s * 104729, { world: s % 5 }); let at = Array(13).fill(1);
+  for (let r = 1; r < 230; r++) { const l = C.lane(r), still = l.p || l.b, open = still ? Array.from({ length: 13 }, (_, i) => l.p ? l.p[i] : l.b[i] ? 0 : 1) : Array(13).fill(1), next = Array(13).fill(0);
+    if (!still) { at = open; continue; }
+    for (let i = 0; i < 13; i++) if (at[i]) { let j = i, ok = 0; while (j < 13 && at[j]) { if (open[j]) ok = 1; j++; } assert.ok(ok, `dead end: course ${s}, row ${r - 1}, columns ${i} to ${j - 1}`); i = j; }
+    for (let i = 0; i < 13; i++) if (at[i] && open[i]) { for (let j = i; j < 13 && open[j]; j++) next[j] = 1; for (let j = i; j >= 0 && open[j]; j--) next[j] = 1; }
+    at = next; } }
+console.log('no dead ends in 1500 courses');
+for (let s = 1; s <= 500; s++) { const C = new R.Course(s * 919, { world: s % 5, finish: 60, one: true }); for (let r = 60; r < 70; r++) assert.equal(C.lane(r).k, 'grass'); assert.ok(C.lane(60).fin); }
 
 // The same seed always gives the same course, whatever order rows are asked for in.
 { const a = new R.Course(42, {}), b = new R.Course(42, {}); b.lane(300); for (let r = 0; r <= 300; r++) assert.deepEqual(a.lane(r), b.lane(r)); }

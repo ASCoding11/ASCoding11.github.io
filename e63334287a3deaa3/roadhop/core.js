@@ -12,7 +12,7 @@
  */
 (function (root) {
   'use strict';
-  var W = 6, COLS = 13, STEP = 1 / 120, HOP = 0.125, GLIDE = 0.085, FLY = 0.46, WLEN = 45;
+  var W = 6, COLS = 13, STEP = 1 / 120, HOP = 0.125, GLIDE = 0.085, FLY = 0.46, WLEN = 25;
   var PR = 0.25, CZ = 0.36;             // half the player's width, half a vehicle's depth, both a little less than drawn
   var EDGE = 7.1;                       // carried past this by a log or a walkway, you're gone
   var WORLDS = ['town', 'snow', 'desert', 'harbour', 'space'];
@@ -49,6 +49,17 @@
     for (i = 1; i < COLS; i++) if (a[i - 1] && open[i]) a[i] = 1;
     for (i = COLS - 2; i >= 0; i--) if (a[i + 1] && open[i]) a[i] = 1;
     return a;
+  }
+
+  // No dead ends: wherever you can stand on one row, the next row has a way on from there. For every stretch of `prev`
+  // with nothing open ahead of it, one column is opened. Without this a course could be passable on the left and a trap,
+  // rows long, on the right.
+  function exits(prev, open, rnd, fix) {
+    var i, a = -1, ok = 0, c;
+    for (i = 0; i <= COLS; i++) {
+      if (i < COLS && prev[i]) { if (a < 0) { a = i; ok = 0; } if (open[i]) ok = 1; }
+      else if (a >= 0) { if (!ok) { c = a + Math.floor(rnd() * (i - a)); open[c] = 1; fix(c); } a = -1; }
+    }
   }
 
   var BACK = { k: 'grass', w: 0, r: -1, b: full(), coins: [] };
@@ -102,12 +113,13 @@
   };
 
   Course.prototype.gen = function () {
+    if (this.finish && this.L.length === this.finish) this.todo.length = 0;     // the finish line is always on clear, dry ground
     if (!this.todo.length) this.plan();
     var s = this.todo.shift(), r = this.L.length, d = diff(r), rnd = this.rnd, i, c, n, v, x, g, a, tries;
     var l = { k: s.k, r: r, w: this.world(this.wi), coins: [], sd: Math.floor(rnd() * 1e9) };
     if (s.gate) l.gate = 1; if (s.fin) l.fin = 1;
     if (this.finish && r > this.finish + 14) { l.k = 'grass'; l.b = none(); this.L.push(l); return; }
-    var open = full(), need = 4;
+    var open = full(), need = 4, out = s.k !== 'ice' && this.way || []; if (s.k !== 'ice') this.way = null;
     if (s.k === 'grass') {
       l.b = none();
       if (!s.clear) {
@@ -120,6 +132,8 @@
           l.b[c] = 0; open[c] = 1;
         }
       }
+      out.forEach(function (q) { l.b[q] = 0; open[q] = 1; });
+      exits(this.reach, open, rnd, function (q) { l.b[q] = 0; });
       if (s.up) { l.up = none(); s.up.forEach(function (q) { l.up[q] = 1; }); }
       this.reach = flood(this.reach, open);
       if (r > 2 && rnd() < 0.34) this.coin(l, this.reach, rnd() < 0.06 ? 5 : 1);
@@ -140,9 +154,11 @@
       }
       l.S = x;
       if (rnd() < 0.2) this.coin(l, this.reach, 1);
+      this.reach = full();            // you can walk along a road, so anywhere past it can be reached
     } else if (s.k === 'rail') {
       l.dir = rnd() < 0.5 ? 1 : -1; l.v = 30; l.n = 12 + Math.floor(rnd() * 3) * 4; l.P = 9.4 - d * 3 + rnd() * 2.4; l.ph = rnd() * l.P; l.warn = 1.1;
       if (rnd() < 0.25) this.coin(l, this.reach, 1);
+      this.reach = full();
     } else if (s.k === 'water') {
       this.ld = -this.ld; l.dir = this.ld;
       l.v = 1 + rnd() * 0.9 + d * (0.5 + rnd() * 1.3);
@@ -158,29 +174,35 @@
       l.p = none();
       for (i = 0; i < COLS; i++) l.p[i] = rnd() < 0.55 - d * 0.16 ? 1 : 0;
       for (tries = 0; tries < 40 && count(flood(this.reach, l.p)) < 2; tries++) l.p[Math.floor(rnd() * COLS)] = 1;
+      out.forEach(function (q) { l.p[q] = 1; });
+      exits(this.reach, l.p, rnd, function () {});
       this.reach = flood(this.reach, l.p);
     } else if (s.k === 'float') {
       l.p = none();
       for (i = 0; i < COLS; i++) l.p[i] = rnd() < 0.78 - d * 0.18 ? 1 : 0;
       for (tries = 0; tries < 40 && count(flood(this.reach, l.p)) < 3; tries++) l.p[Math.floor(rnd() * COLS)] = 1;
+      out.forEach(function (q) { l.p[q] = 1; });
+      exits(this.reach, l.p, rnd, function () {});
       l.T = 3.8 - d * 0.9 + rnd() * 0.7; l.ph = rnd(); l.wv = (rnd() < 0.5 ? 1 : -1) * (0.05 + rnd() * 0.08); l.up = 0.64;
       this.reach = flood(this.reach, l.p);
     } else if (s.k === 'sand') {
       l.b = none(); l.q = none(); l.hold = 1.25 - 0.45 * d;
       for (i = 0; i < COLS; i++) { if (rnd() < 0.07 + d * 0.08) { l.b[i] = 1 + Math.floor(rnd() * 6); open[i] = 0; } else l.q[i] = rnd() < 0.86 ? 1 : 0; }
       for (tries = 0; tries < 30 && count(flood(this.reach, open)) < need; tries++) { c = Math.floor(rnd() * COLS); if (l.b[c]) { l.b[c] = 0; l.q[c] = 1; open[c] = 1; } }
+      exits(this.reach, open, rnd, function (q) { l.b[q] = 0; l.q[q] = 1; });
       this.reach = flood(this.reach, open);
       if (rnd() < 0.3) this.coin(l, this.reach, 1);
     } else if (s.k === 'ice') {
       // Rocks on the ice stop you, so they are what you steer by. A straight way through is always left open: the
-      // columns in `way` have no rock in any row of this pond.
-      if (s.i === 0) { this.way = []; for (i = 0; i < COLS; i++) if (this.reach[i]) this.way.push(i); while (this.way.length > 3) this.way.splice(Math.floor(rnd() * this.way.length), 1); }
+      // columns in `way`, one for every place you could come from, have no rock in any row of the pond or just past it.
+      if (s.i === 0) { this.way = []; for (i = 0; i <= COLS; i++) { if (i < COLS && this.reach[i]) { if (a == null) a = i; } else if (a != null) { this.way.push(a + Math.floor(rnd() * (i - a))); a = null; } } }
       l.b = none(); l.i = none();
       for (i = 0; i < COLS; i++) {
         if (rnd() < 0.13 + d * 0.12 && this.way.indexOf(i) < 0) { l.b[i] = 1 + Math.floor(rnd() * 6); open[i] = 0; }
         else l.i[i] = rnd() < 0.9 ? 1 : 0;
       }
-      this.reach = none(); this.way.forEach(function (q) { this.reach[q] = 1; }, this);
+      exits(this.reach, open, rnd, function (q) { l.b[q] = 0; l.i[q] = 1; });
+      this.reach = flood(this.reach, open);
       if (rnd() < 0.35) this.coin(l, this.reach, 1);
     } else if (s.k === 'belt') {
       this.ld = -this.ld; l.dir = this.ld; l.v = 1.1 + rnd() * 0.8 + d * 1.1;
@@ -471,8 +493,8 @@
     if (!b.mv.length || b.think <= 0) {
       if (Rn.busy >= 1) return;           // one bot thinks at a time, so a frame never does two searches
       Rn.busy = (Rn.busy || 0) + 1;
-      var ahead = 1; while (ahead < 9 && (Rn.C.lane(p.r + ahead).k !== 'grass' || Rn.C.lane(p.r + ahead).up)) ahead++;   // the next safe row
-      var res = plan(Rn.C, p, Rn.t, { ahead: ahead, cd: 0.05, mar: rnd() < 0.04 + (1 - sk) * 0.09 ? -0.2 : 0.05 + sk * 0.1, max: 420, sweep: Rn.mode === 'stand' ? sweepClock : null });
+      var rest = 0.05 + (1 - sk) * 0.17, ahead = 1; while (ahead < 9 && (Rn.C.lane(p.r + ahead).k !== 'grass' || Rn.C.lane(p.r + ahead).up)) ahead++;   // the next safe row
+      var res = plan(Rn.C, p, Rn.t, { ahead: ahead, cd: rest, mar: rnd() < 0.04 + (1 - sk) * 0.09 ? -0.2 : 0.05 + sk * 0.1, max: 420, sweep: Rn.mode === 'stand' ? sweepClock : null });
       b.mv = res.moves; b.think = 12; b.safe = res.ok;
       if (!b.mv.length) { b.next = Rn.t + 0.12; return; }
     }
@@ -480,7 +502,7 @@
     if (d < 0) { b.next = Rn.t + 0.1 - STEP; b.think++; return; }
     press(p, d); if (!Rn.go) Rn.go = 1;
     // plans were made for a steady rhythm; a longer pause means the rest of the plan is stale, so think again
-    var pause = 0.05, safe = Rn.C.lane(p.r + DR[d]).k === 'grass', extra = rnd() < (safe ? 0.7 - sk * 0.4 : 0.1 - sk * 0.08) ? 0.1 + rnd() * (0.7 - sk * 0.45) : 0;
+    var pause = 0.05 + (1 - sk) * 0.17, safe = Rn.C.lane(p.r + DR[d]).k === 'grass', extra = rnd() < (safe ? 0.7 - sk * 0.4 : 0.1 - sk * 0.08) ? 0.1 + rnd() * (0.7 - sk * 0.45) : 0;
     b.next = Rn.t + HOP + pause + extra; if (extra > 0) b.mv.length = 0;
   }
 

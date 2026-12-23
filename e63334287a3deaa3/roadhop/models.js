@@ -213,7 +213,8 @@
     flashA: [b(0.18, 0.18, 0.2, -0.2, 0.91, 0, C.stop, { g: 1 })], flashB: [b(0.18, 0.18, 0.2, 0.2, 0.91, 0, C.stop, { g: 1 })],
     flag: [b(0.06, 1.1, 0.06, 0, 0, 0, C.white), b(0.5, 0.32, 0.05, 0.27, 0.76, 0, P, t1)],
     line: [b(13, 0.02, 0.1, 0, 0, 0, P, { t: 1, r: 0.004 })],
-    gate: [b(0.5, 2.6, 0.5, -7, 0, 0, P, t1), b(0.5, 2.6, 0.5, 7, 0, 0, P, t1), b(14.6, 0.7, 0.4, 0, 2.6, 0, P, t1), b(14.9, 0.12, 0.5, 0, 3.3, 0, C.white)],
+    // the way into the next world: posts with short arms at the sides and a painted band to hop over, never a beam across, which would hide the rows behind it
+    gate: (function () { var l = [], i; SG.forEach(function (q) { l.push(b(0.5, 2.5, 0.5, q * 7, 0, 0, P, t1), b(1.7, 0.6, 0.3, q * 6.6, 2.5, 0, P, t1), b(1.9, 0.12, 0.42, q * 6.6, 3.1, 0, C.white), b(0.62, 0.16, 0.62, q * 7, 0, 0, C.white)); }); for (i = 0; i < 13; i++) l.push(b(0.5, 0.02, 0.34, i - 6.25, 0, 0.17, P, { t: 1, r: 0.004 }), b(0.5, 0.02, 0.34, i - 5.75, 0, 0.17, C.white, { r: 0.004 }), b(0.5, 0.02, 0.34, i - 6.25, 0, -0.17, C.white, { r: 0.004 }), b(0.5, 0.02, 0.34, i - 5.75, 0, -0.17, P, { t: 1, r: 0.004 })); return l; })(),
     finish: (function () { var l = [b(0.5, 2.6, 0.5, -7, 0, 0, C.ink), b(0.5, 2.6, 0.5, 7, 0, 0, C.ink), b(14.6, 0.9, 0.3, 0, 2.6, 0, C.white)], i, j; for (i = 0; i < 24; i++) for (j = 0; j < 2; j++) if ((i + j) % 2) l.push(b(0.6, 0.45, 0.34, -6.9 + i * 0.6, 2.6 + j * 0.45, 0, C.ink, { r: 0.01 })); for (i = 0; i < 26; i++) for (j = 0; j < 2; j++) l.push(b(0.5, 0.02, 0.5, -6.25 + i * 0.5, 0, j * 0.5 - 0.25, (i + j) % 2 ? C.ink : C.white, { r: 0.004 })); return l; })(),
     beam: null
   };
