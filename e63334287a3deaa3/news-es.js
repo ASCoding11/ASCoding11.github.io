@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: five more sites to open": "Página de inicio: cinco sitios más para abrir",
+    "Home page": "Página de inicio",
+    "The Experiments tab now opens Movi, GeoHistory, Where Have You Been?, The Pantry and Avenue & Me.": "La pestaña Experiments ahora abre Movi, GeoHistory, Where Have You Been?, The Pantry y Avenue & Me.",
+    "Avenue & Me is for students who were emailed a code.": "Avenue & Me es para estudiantes que recibieron un código por correo.",
     "Pitchside is lighter to draw": "Pitchside es más ligero de dibujar",
     "Pitchside": "Pitchside",
     "The match draws about half as many shapes on computers and a third fewer on phones, which helps slow laptops.": "El partido dibuja más o menos la mitad de formas en ordenadores y un tercio menos en móviles, lo que ayuda a los portátiles lentos.",

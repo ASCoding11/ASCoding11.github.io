@@ -360,28 +360,30 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   .bento .b-ar svg.sch{right:12px;top:14px;width:min(42%,250px)}
 }
 
-/* experiments: coming soon, a silhouette globe and a red LED countdown to the new year. A dark stage in both themes. */
-.soon{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:24px;min-height:clamp(430px,42vw,540px);padding:clamp(24px,4.4vw,60px);border-radius:24px;border:1px solid #1D2025;background:#050607;color:#F1F2F4;overflow:hidden}
-.soon-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A2A8B0}
-.soon-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:soon-blink 1.8s steps(1,end) infinite}
-@keyframes soon-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
-.soon h2{font-size:clamp(30px,3.8vw,50px);color:#F1F2F4;max-width:13ch}
-.soon-text{max-width:40ch;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
-.led{margin-top:clamp(24px,3.4vw,40px);max-width:500px}
-.led-head{margin-bottom:10px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7A8088}
-.led-board{padding:10px;border-radius:10px;border:1px solid #1D2025;background:#020202;box-shadow:inset 0 0 26px rgba(255,40,30,.07)}
-.led-board canvas{display:block;width:100%;aspect-ratio:69/11}
-.led-units{position:relative;height:16px;margin:8px 11px 0;font:500 10.5px/16px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7A8088}
-.led-units span{position:absolute;top:0;transform:translateX(-50%)}
-.soon-globe{position:relative;justify-self:end;width:min(100%,460px);aspect-ratio:1}
-.soon-globe::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(162,168,176,.13) 78%,transparent 100%)}
-.soon-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.soon-globe canvas.drag{cursor:grabbing}
+/* experiments: our other sites, each a link to its own address, beside a silhouette globe. A dark stage in both themes. */
+.sites{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center;gap:24px;min-height:clamp(430px,42vw,540px);padding:clamp(24px,4.4vw,60px);border-radius:24px;border:1px solid #1D2025;background:#050607;color:#F1F2F4;overflow:hidden}
+.sites-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#A2A8B0}
+.sites-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:sites-blink 1.8s steps(1,end) infinite}
+@keyframes sites-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
+.sites h2{font-size:clamp(30px,3.4vw,44px);color:#F1F2F4}
+.sites-text{max-width:40ch;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
+.sites-list{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid #1D2025}
+.sites-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:14px 2px;border-top:1px solid #1D2025;text-decoration:none;color:#A2A8B0;transition:padding .25s var(--ease)}
+.sites-list b{display:block;font:600 20px/1.15 var(--head);letter-spacing:-.02em;color:#F1F2F4}
+.sites-list .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
+.sites-list .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A2A8B0;border:1px solid #2A2E35;border-radius:999px;padding:6px 9px}
+.sites-list .arr{color:#A2A8B0;transition:transform .25s var(--ease),color .2s}
+.sites-list a:hover,.sites-list a:focus-visible{padding-left:8px}
+.sites-list a:hover .arr,.sites-list a:focus-visible .arr{color:#F1F2F4;transform:translate(2px,-2px)}
+.sites-globe{position:relative;justify-self:end;width:min(100%,460px);aspect-ratio:1}
+.sites-globe::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(162,168,176,.13) 78%,transparent 100%)}
+.sites-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.sites-globe canvas.drag{cursor:grabbing}
 @media (max-width:820px){
-  .soon{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
-  .soon-globe{order:-1;justify-self:center;width:min(76%,320px);margin:30px 0 14px}
-  .soon-copy{position:relative}
+  .sites{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:0}
+  .sites-globe{justify-self:center;width:min(76%,320px);margin:34px 0 30px}
 }
+@media (max-width:480px){.sites-list a{grid-template-columns:minmax(0,1fr) auto}.sites-list .k{display:none}}
 
 /* ---------- the games, at the bottom ---------- */
 .br-door{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(64px,9vw,112px);padding:clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 32px;
@@ -409,8 +411,8 @@ body:not(:has(.hero)) .hm-give{display:none}
 .js-in .rise{opacity:0;transform:translateY(16px);transition:opacity .7s ease-out,transform .7s var(--ease)}
 .js-in .rise.on{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
-  .hero-copy > *,.hero-logo,.soon-kicker i,.apps a.on.tick::before{animation:none}
-  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
+  .hero-copy > *,.hero-logo,.sites-kicker i,.apps a.on.tick::before{animation:none}
+  .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.sites-list a,.sites-list .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
   .js-in .rise{opacity:1;transform:none;transition:none}
 }
 /* The intro film's cover (the script in the <head> puts intro-on on <html> before the page is drawn, and takes it
@@ -482,7 +484,8 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
   </header>
 
   <!-- The three tabs. When you add a project, add it to the matching panel below and put its full card on projects/,
-       productivity/ or engineering/. reveal() swaps this whole <section> for the Back Room's, so keep its aria-label. -->
+       productivity/ or engineering/ (the sites in Experiments live elsewhere
+       and have no card). reveal() swaps this whole <section> for the Back Room's, so keep its aria-label. -->
   <section aria-label="Sections" id="work">
     <div class="tabs rise" role="tablist" aria-label="What we make" data-on="web">
       <span class="tabs-bubble" aria-hidden="true"></span>
@@ -541,20 +544,23 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
             <span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
         </div>
       </div>
-      <!-- Experiments: the other sites that aren't here yet. The globe and the countdown are drawn by the script at the bottom. -->
+      <!-- Experiments: our other sites. Each row is a plain link to the site's own address (they aren't hosted here), so
+           a change to a site needs nothing done here. To add one, copy a row. The globe is drawn by the script at the bottom. -->
       <div class="panel" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun">
-        <div class="soon">
-          <div class="soon-copy">
-            <p class="soon-kicker"><i></i>Experiments</p>
-            <h2>Other sites coming soon.</h2>
-            <p class="soon-text">They're still being built, so there's nothing to open yet.</p>
-            <div class="led">
-              <div class="led-head">Countdown to <span id="ledYear">the new year</span></div>
-              <div class="led-board"><canvas id="led" width="690" height="110" role="img" aria-label="Countdown to the new year"></canvas></div>
-              <div class="led-units" aria-hidden="true"><span style="left:15.2%">Days</span><span style="left:42.8%">Hrs</span><span style="left:65.9%">Min</span><span style="left:89.1%">Sec</span></div>
-            </div>
+        <div class="sites">
+          <div class="sites-copy">
+            <p class="sites-kicker"><i></i>Experiments</p>
+            <h2>Our other sites.</h2>
+            <p class="sites-text">Each one opens at its own address.</p>
+            <ul class="sites-list">
+              <li><a href="https://ngcoding10.github.io/movi/"><span class="t"><b>Movi</b><span>Rank every movie you’ve seen, one pick at a time</span></span><span class="k">Movies</span><span class="arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://ngcoding10.github.io/geohistory/"><span class="t"><b>GeoHistory</b><span>A world map you can scroll from 3000 BC to today</span></span><span class="k">History</span><span class="arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://ngcoding10.github.io/wherehaveyoubeen/"><span class="t"><b>Where Have You Been?</b><span>Color in every country, state and city you’ve visited</span></span><span class="k">Travel</span><span class="arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://ngcoding10.github.io/recipes/"><span class="t"><b>The Pantry</b><span>Paste a food label and get a score from 1 to 100</span></span><span class="k">Food</span><span class="arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://avenue-and-me.pages.dev/"><span class="t"><b>Avenue &amp; Me</b><span>Find out if a pick is mutual. Students only, by emailed code</span></span><span class="k">Students</span><span class="arr" aria-hidden="true">↗</span></a></li>
+            </ul>
           </div>
-          <div class="soon-globe"><canvas id="globe" width="2" height="2" aria-hidden="true"></canvas></div>
+          <div class="sites-globe"><canvas id="globe" width="2" height="2" aria-hidden="true"></canvas></div>
         </div>
       </div>
     </div>
@@ -1260,15 +1266,13 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
   window.addEventListener('home:gone',function(){clearTimeout(timer);vis=false});
 })();
 
-// ---------- Experiments: the globe and the countdown ----------
+// ---------- Experiments: the globe ----------
 // The globe: a dark ball with the land as grey silhouettes, turning slowly (drag it sideways to spin it). The land
 // comes from a small map packed into LAND below (720 x 360, half a degree a square, as run lengths starting with
 // sea; made from Natural Earth's public-domain country outlines). Each pixel of the ball knows which spot of the map
 // it looks at, so a frame is one lookup per pixel.
-// The countdown: the days, hours, minutes and seconds left until the next 1 January (this computer's clock), on a
-// red dot-matrix board. It moves on to the next year by itself.
 (function(){
-  var gcv=document.getElementById('globe'),lcv=document.getElementById('led');
+  var gcv=document.getElementById('globe');
   var still=matchMedia('(prefers-reduced-motion: reduce)'),gone=false;
   window.addEventListener('home:gone',function(){gone=true});
 
@@ -1374,51 +1378,6 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     document.addEventListener('visibilitychange',function(){if(on)play()});
     var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(on){play();if(still.matches)paint()}},200)});
   })();
-
-  /* ---------- the countdown ---------- */
-  (function(){
-    var ctx=lcv&&lcv.getContext&&lcv.getContext('2d');if(!ctx)return;
-    // 5 x 7 dots per digit, a row per number (bit 16 is the left dot)
-    var G={0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[30,1,1,14,1,1,30],4:[2,6,10,18,31,2,2],
-           5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12]};
-    var COLS=69,ROWS=11,DIG=[2,8,14,24,30,40,46,56,62],COLON=[21,37,53];   // where each digit and each colon starts, in dots
-    var on=false,timer=0,yearEl=document.getElementById('ledYear'),minute=-1;
-    function left(){
-      var now=new Date(),y=now.getFullYear()+1,ms=new Date(y,0,1).getTime()-now.getTime(),t=Math.max(0,Math.floor(ms/1000));
-      return{y:y,d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60};
-    }
-    function two(v){return(v<10?'0':'')+v}
-    function draw(){
-      var r=lcv.getBoundingClientRect();if(!r.width)return;
-      var w=Math.round(r.width*Math.min(window.devicePixelRatio||1,2)),p=w/COLS,h=Math.round(p*ROWS);
-      if(lcv.width!==w||lcv.height!==h){lcv.width=w;lcv.height=h}
-      var t=left(),txt=(t.d<10?'00':t.d<100?'0':'')+t.d+two(t.h)+two(t.m)+two(t.s),lit={},i,x,y,g,c,blink=still.matches||t.s%2===0;
-      for(i=0;i<DIG.length;i++){g=G[txt.charAt(i)];for(y=0;y<7;y++)for(x=0;x<5;x++)if(g[y]&(16>>x))lit[(DIG[i]+x)+','+(y+2)]=1}
-      if(blink)for(i=0;i<COLON.length;i++){lit[COLON[i]+',4']=1;lit[COLON[i]+',6']=1}
-      ctx.clearRect(0,0,w,h);
-      ctx.shadowBlur=0;ctx.fillStyle='#260B09';ctx.beginPath();
-      for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(!lit[x+','+y]){c=(x+0.5)*p;g=(y+0.5)*p;ctx.moveTo(c+p*0.34,g);ctx.arc(c,g,p*0.34,0,6.2832)}
-      ctx.fill();
-      ctx.shadowColor='rgba(255,44,26,.8)';ctx.shadowBlur=p*1.1;ctx.fillStyle='#FF3A28';ctx.beginPath();
-      for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(lit[x+','+y]){c=(x+0.5)*p;g=(y+0.5)*p;ctx.moveTo(c+p*0.37,g);ctx.arc(c,g,p*0.37,0,6.2832)}
-      ctx.fill();ctx.shadowBlur=0;
-      if(t.m!==minute){        // the words, for screen readers, once a minute
-        minute=t.m;
-        lcv.setAttribute('aria-label','Countdown to '+t.y+': '+t.d+' days, '+t.h+' hours and '+t.m+' minutes left');
-        if(yearEl)yearEl.textContent=t.y;
-      }
-    }
-    function tick(){
-      clearTimeout(timer);timer=0;
-      if(!on||gone||document.hidden)return;
-      draw();
-      timer=setTimeout(tick,1000-Date.now()%1000+8);
-    }
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){on=es[es.length-1].isIntersecting;tick()}).observe(lcv);
-    else{on=true;tick()}
-    document.addEventListener('visibilitychange',tick);
-    var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(on)draw()},200)});
-  })();
 })();
 </script>
 <script src="/analytics/tracker.js" data-site="home" defer></script>
@@ -1517,7 +1476,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     fr.style.cssText='display:block;width:100%;height:100%;border:0;background:var(--ground,#08090B)';
     box.appendChild(fr);document.body.appendChild(box);document.body.style.overflow='hidden';
     shown=true;base=dir;history.pushState({br:1},'',location.href);
-    try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe, the countdown)
+    try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
   }
 
   // Show the hidden page's games right here, without changing the address.
@@ -1530,7 +1489,7 @@ html.intro-on .hero-copy > *,html.intro-on .hero-logo{animation-play-state:pause
     sec.replaceWith(document.importNode(d.querySelector('section'),true));
     document.querySelectorAll('.nav a[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
-    try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe, the countdown)
+    try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
     var door=document.querySelector('.br-door');if(door)door.style.display='none';
     var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261223b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261223b';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)

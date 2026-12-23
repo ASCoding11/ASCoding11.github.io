@@ -128,10 +128,11 @@
   function chasers() { return RP.Vehicles.list.filter(function (v) { return v.ai && !v.dead && !v.ai.out; }).length; }
   RP.missions.stranded = stranded;   // (jobs.js too)
   function stranded(m, dt) {
-    // on foot with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
-    var P = RP.G.player; m.foot = P.vehicle || !P.alive ? 0 : (m.foot || 0) + dt;
+    // on foot, or sitting in a wreck, with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
+    var P = RP.G.player; m.foot = P.vehicle && !P.vehicle.dead || !P.alive ? 0 : (m.foot || 0) + dt;
+    if (P.vehicle && P.vehicle.dead && !P.vehicle.told && m.foot > 1.5) { P.vehicle.told = true; RP.emit('sub', 'Radio: That car is finished. Get out and take another.', 4); }
     if (m.foot > 8) { m.foot = 5; if (!RP.Vehicles.list.some(function (v) { return !v.ty.water && !v.dead && !v.driver && !v.ai && Math.abs(v.pos.y - P.pos.y) < 9 && v.pos.distanceTo(P.pos) < 40; }) && spareCar(P)) RP.emit('sub', 'Radio: We have left you another car on the road. The marker shows where.', 4.5); }
-    if (m.spare && (P.vehicle || m.spare.dead)) { m.spare = null; var st = m.def.steps[m.step]; RP.G.objPos = st.at ? new T.Vector3(st.at.x, st.at.y || 0, st.at.z) : null; }
+    if (m.spare && (P.vehicle && !P.vehicle.dead || m.spare.dead)) { m.spare = null; var st = m.def.steps[m.step]; RP.G.objPos = st.at ? new T.Vector3(st.at.x, st.at.y || 0, st.at.z) : null; }
   }
   function pursuit(m, dt, want, level) {
     stranded(m, dt);
@@ -173,7 +174,7 @@
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
         enter: function (m) { ensureCar(); m.chT = 3; },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },
-      { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true,
+      { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true, boat: true,
         enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); },
         check: function (m) { var p = RP.G.player; return !!(p.vehicle && p.vehicle.ty.water); } },
       { text: 'Head out to sea', sub: 'South, away from the coast', at: V(1360, 210, 0),
