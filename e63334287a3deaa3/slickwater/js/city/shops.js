@@ -174,7 +174,7 @@
     var R = { low: 90, medium: 170, high: 260 }[RP.R.qname] || 170, k, A = ibuf.array, n = 0, C = RP.City.tiles || {}; org.value.set(Math.round(e.x), 0, Math.round(e.z)); mesh.position.copy(org.value); mesh.updateMatrixWorld();
     for (k in sets) { var t = sets[k], a = t.signs, i; if (!a || Math.abs(t.x - e.x) > 128 + R || Math.abs(t.z - e.z) > 128 + R) continue; for (i = 0; i < a.length; i += N) { var dx = a[i] - e.x, dz = a[i + 2] - e.z, r = a[i + 5] * a[i + 4] < 0.7 ? R * 0.55 : R; if (dx * dx + dz * dz > r * r || n >= cap) continue; A.set(a.subarray(i, i + N), n * N); n++; } }
     if (!gmesh && RP.Landmarks && RP.Landmarks.mat) glazing();   // (its material is made after this file has started)
-    if (gmesh) { var G = gbuf.array, gn = 0, a2; for (k in sets) { a2 = sets[k].signs && sets[k].g; if (a2) for (i = 0; i < a2.length && gn < 700; i += GN) if (Math.hypot(a2[i] - e.x, a2[i + 2] - e.z) < R * 1.2) { for (var j = 0; j < GN; j++) G[gn * GN + j] = a2[i + j]; gn++; } } gmesh.position.copy(org.value); gmesh.updateMatrixWorld(); gmesh.geometry.instanceCount = gn; gmesh.visible = gn > 0; gbuf.needsUpdate = true; O.panes = gn; }
+    if (gmesh) { var G = gbuf.array, gn = 0, a2; for (k in sets) { a2 = sets[k].signs && sets[k].g; if (a2) for (i = 0; i < a2.length && gn < PANES; i += GN) if (Math.hypot(a2[i] - e.x, a2[i + 2] - e.z) < R * 1.2) { for (var j = 0; j < GN; j++) G[gn * GN + j] = a2[i + j]; gn++; } } gmesh.position.copy(org.value); gmesh.updateMatrixWorld(); gmesh.geometry.instanceCount = gn; gmesh.visible = gn > 0; gbuf.needsUpdate = true; gbuf.clearUpdateRanges && gbuf.clearUpdateRanges(); gbuf.addUpdateRange && gbuf.addUpdateRange(0, gn * GN); O.panes = gn; }
     shown = O.shown = n; mesh.geometry.instanceCount = n; ibuf.needsUpdate = true; ibuf.clearUpdateRanges && ibuf.clearUpdateRanges(); ibuf.addUpdateRange && ibuf.addUpdateRange(0, n * N); mesh.visible = n > 0;
   }
 
@@ -226,6 +226,7 @@
     function clear(u, d, w) { for (var a = -1; a <= 1; a++) for (var k = 0.7; k <= d + 0.01; k += 0.6) { var p = at(u + a * w, k), v = C.kind(p[0], p[1]); if (k < 1 && RP.Rooms && RP.Rooms.front(p[0], p[1]) || v !== 1 && v !== 6 && v !== 3 && !(v === 255 && k < 1) || k > 1.1 && C.height(p[0], p[1]) > 1) return false; } return true; }
     function line(s, h) { return [(s.s % 4) * 0.25, (Math.floor(s.s / 4) % 32) / 32, Math.floor(s.s / 128), s.style + (s.small ? 32 : 0), h * 8, h]; }   // a shop's own name, h metres to a line
     function upright(id, sty, h, sheet, small) { return [(id % 4) * 0.25, (Math.floor(id / 4) % 32) / 32, sheet, sty + 8, h * 8, h]; }
+    if (iron && iron.loft) board(f, sign, line);
     f.shops.forEach(function (s, k) {
       var K = s.K.name, w = WANT[K], u0 = s.at * f.cw, sw = s.c * f.cw, F0 = s.F.p, q = function (i) { return S.rnd(f.id * 53 + k * 19 + 5, i); }, cols = [s.ground, s.ink, s.second]; if (!s.k || K === 'door' || K === 'empty' || K === 'lobby') return;
       var lost = gaps.reduce(function (m, g) { return Math.max(m, Math.min(u0 + sw, g[1]) - Math.max(u0, g[0])); }, 0); if (lost > sw * 0.5) return;
@@ -233,16 +234,16 @@
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;
       }
-      if (!w) return; var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
-      if (iron) { pa *= 0.3; if (sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.38, 0.05, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on the iron beam over the columns
+      if (!w) return; var pa = w[0], awn = false; if (sg && sg[1] === 'a') pa = 0.95; if (fifth) pa = Math.max(pa, 0.3); if (mad) pa = Math.max(pa, 0.8); if (area === 'li' && EAT.test(K)) pa = Math.max(pa, 0.85); if (K === 'deli' && (area === 'les' || area === 'eastv' || area === 'har')) pa = 0.85; if (china) pa *= 0.5;
+      if (iron) { pa *= iron.meat ? 0 : 0.3; if (!iron.loft && sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.40, 0.30, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on a plate before the iron beam (which stands out up to 0.25 m)
       // SoHo's banners, and those of Fifth and Madison: cloth between two poles, over the sidewalk, the name running down it
-      if ((iron || fifth || mad && q(16) < 0.6) && !esc && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < 0.5) {
+      if ((iron || fifth || mad && q(16) < 0.6) && !esc && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < (iron ? 0.85 : 0.5)) {
         var fu = u0 + (q(15) < 0.5 ? 0.35 : sw - 0.35), fh2 = Math.min(0.5, 3.2 / (8 * wide + 0.5)), fl = fh2 * (8 * wide + 0.5), fy = f.gh + 0.45, pole = [[46, 47, 47], [46, 47, 47], [46, 47, 47]], bare = [0, 0, -1, 0, 1, 1];
         if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), cols, s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
       }
       // ---- an awning. With its name on the slope it hangs where the board was; a dear shop has plain canvas over the glass and keeps its letters
       if (q(2) < pa && sw > 2 && lost < 0.3 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
-        var plain = (s.posh || s.mode === 2 && q(3) < 0.6) && !(mad && sg && sy0 < 2.85) || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.95 : 1.05 + q(4) * 0.35; if (top - drop < 2.25) drop = top - 2.25;
+        var plain = (s.posh || s.mode === 2 && q(3) < 0.6) && !(mad && sg && sy0 < 2.85) || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.75 + q(4) * 0.45 : 0.85 + q(4) * q(4) * 0.95; if (top - drop < 2.25) drop = top - 2.25;
         if (drop > 0.6) {
           awn = true; var cv = plain ? s.front && q(5) < 0.6 ? s.front : CANVAS[Math.floor(q(6) * 8)] : s.ground, sl = Math.sqrt((drop - v) * (drop - v) + dep * dep), aw = sw - (plain ? 2 * pier : 0.12), lh = plain || !sg ? 0.2 : Math.min(sl * 0.78, aw * 0.92 / (8 * wide)), inkV = plain && sg, light = (cv[0] + cv[1] + cv[2]) / 3 > 120;
           var cell = sg ? line(s, inkV ? Math.min(0.17, aw * 0.8 / (8 * wide)) : lh) : [0, 0, -1, 0, 1, 1]; cell[3] = cell[3] - s.style + (plain ? 0 : sg[1] === 'a' || s.style === 1 ? 1 : 0); if (plain) cell[3] &= 31;
@@ -263,7 +264,7 @@
       var cafe = walk && walk[k];
       var door = u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1), zones = [[u0 + pier + 0.05, door - 0.65], [door + 0.65, u0 + sw - pier - 0.05]].sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });
       (cafe ? [[/cafe|bakery|pizza|juice|deli/.test(K) ? 'stable0' : 'stable1', 1, 1.7, 1.1, 1]].concat(w[2].filter(function (g) { return !/stable/.test(g[0]); })) : area === 'garment' && /^(fabric|wholesale|tailor)$/.test(K) ? [['srack' + Math.floor(q(18) * 3), 0.55, 1.7, 0.8]].concat(w[2]) : area === 'can' && STALLS[K] ? w[2].concat(CANAL) : (mad || fifth) && s.posh && !w[2].length && q(17) < 0.4 ? [['shedge', 1, 1.3, 0.5]] : w[2]).forEach(function (g, gi) {
-        var pr = g[1]; if (walk && /stable/.test(g[0]) && !cafe) pr = 0; if (K === 'clothes' && !CHEAP[area]) return; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'shedge' && (mad || fifth)) pr = 0.7; if (g[0] === 'stable1' && (area === 'li' || area === 'vil') && !walk) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
+        var pr = g[1]; if (walk && /stable/.test(g[0]) && !cafe) pr = 0; if (K === 'clothes' && !CHEAP[area] && (s.posh || iron || q(33) > 0.3)) return; if (!s.posh && /rack|box|ice|fruit|flow|plants/.test(g[0])) pr *= 1.45; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'shedge' && (mad || fifth)) pr = 0.7; if (g[0] === 'stable1' && (area === 'li' || area === 'vil') && !walk) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
         var got = false, ov = /stall/.test(g[0]) ? pier : cafe && /stable/.test(g[0]) ? pier + 0.35 : 0; zones.forEach(function (z, zi) {   // (a stall or a licensed table may stand in front of the piers too)
           while (z[1] - z[0] + ov >= g[2] && (g[4] || !got)) {
             var over = Math.max(0, g[2] - (z[1] - z[0])), u = z[0] + g[2] / 2 - (zi === 0 && z[0] < mid && z[1] < door ? over : 0); z[0] += g[2] + 0.06; if (held.some(function (e) { return Math.abs(e[0] - u) < (e[1] + g[2]) / 2; })) continue; if (!clear(u, g[3] + 1.0, g[2] / 2)) break; var p = at(u, 0.03), m = g[0], id = Math.floor(z[0] * 7) + zi * 3;
@@ -303,19 +304,31 @@
   }
 
   // ------------------------------------------------------------------ the glass between SoHo's iron columns: one pane a bay, with the shop's room and its goods behind it
-  var PAINT = { cream: 'c9bfa9', white: 'cbc9c1', grey: '9c9d9b', blue: 'a3a9ac', tan: 'a89a80', dark: '4a4d4e', black: '2c2d2e', olive: '63675a', red: '5f3329', sand: 'b9ac92' }, GN = 16, gmesh = null, gbuf = null;
+  var PAINT = { cream: 'c9bfa9', white: 'cbc9c1', grey: '9c9d9b', blue: 'a3a9ac', tan: 'a89a80', dark: '4a4d4e', black: '2c2d2e', olive: '63675a', red: '5f3329', sand: 'b9ac92' }, GN = 16, PANES = 2600, gmesh = null, gbuf = null;
   function ironCols(c) { var v = parseInt(PAINT[c] || PAINT.cream, 16), k = /dark|black|olive|red/.test(c) ? [239, 233, 218] : [28, 29, 30]; return [[v >> 16, v >> 8 & 255, v & 255], k, k]; }   // the iron's own paint, dark letters on it, or light ones on dark
+  var LOFT = { black: '1c1c1d', green: '1f3a2c', red: '6b231d', navy: '1b2740', wood: '5a3a22', cream: 'c9bfa9', teal: '1d4a4a', grey: '6f7374', white: 'cbc9c1' };
+  // The old lofts' shops (chelsea-lofts.js, `loft`): each stands between two piers, with a board of its own over the glass. A shop of several bays has its name on each
+  function board(f, sign, line) {
+    var I = f.iron, bw = (f.L - 2 * I.e) / I.n; I.loft.forEach(function (v, i) {
+      var u = I.e + (i + 0.5) * bw, s = shopAt(f, u), sg = s.s >= 0 ? S.head().signs[s.s] : null; if (v.k !== 'shop' || !sg || s.k < 3 || /^(door|lobby|garage)$/.test(s.K.name)) return;
+      var wide = sg[3] / 512, h = Math.min(0.5, (bw - 1.4) / (8 * wide + 0.4)); if (h > 0.12) sign(u, 0.03, I.top - 0.84, Math.min(bw - 1.1, h * 8 * wide + 0.5), 0.56, 0.16, 0, line(s, h), boards(v.c), s.hours);
+    });
+  }
+  function boards(c) { var v = parseInt(LOFT[c], 16), k = /cream|white/.test(c) ? [28, 29, 30] : [236, 230, 214]; return [[v >> 16, v >> 8 & 255, v & 255], k, k]; }
+  function shopAt(f, u) { return f.shops.filter(function (q) { return u >= q.at * f.cw && u < (q.at + q.c) * f.cw; })[0] || f.shops[f.shops.length - 1]; }
   function glass(f, X0, Z0, yaw, out, held) {
-    var I = f.iron, bw = (f.L - 2 * I.e) / I.n, w = bw * 0.84, i, c = parseInt(PAINT[I.c] || PAINT.cream, 16);
+    var I = f.iron, bw = (f.L - 2 * I.e) / I.n, w = bw * 0.84, i, c = parseInt(PAINT[I.c] || PAINT.cream, 16), y0 = 0.1 * f.gh, gh = 0.74 * f.gh, v; if (I.loft) { w = bw - 1.4; y0 = 0.5; gh = I.top - 1.4; }
     for (i = 0; i < I.n; i++) {
-      var u = I.e + (i + 0.5) * bw, s = f.shops.filter(function (q) { return u >= q.at * f.cw && u < (q.at + q.c) * f.cw; })[0] || f.shops[f.shops.length - 1], k = s.K.name, plain = !s.k || k === 'door' || k === 'lobby' || k === 'garage', o = 0.015;
-      if (I.gap && I.gap.some(function (g) { return u > g[0] && u < g[1]; })) continue; if ((i + I.d) % 3 === 1 || I.n < 3 && i === I.n - 1) held.push([u, 2.0]);   // (villagekit.js puts a door and an iron step there)
-      out.g.push(X0 + f.dx * u + f.nx * o, 0.1 * f.gh, Z0 + f.dz * u + f.nz * o, yaw, w, 0.74 * f.gh, plain ? 0.5 : u - w / 2 - s.at * f.cw, Math.max(bw, plain ? 4 : s.c * f.cw), plain ? 32 + Math.floor(S.rnd(f.id, 71) * 4) : s.room, plain ? 0 : s.posh && s.K.disp === 23 ? 24 : s.K.disp, s.r, k === 'empty' ? 1 : 0, plain ? 7 : s.hours[0], plain ? 23 : s.hours[1], c, S.rnd(f.id * 7 + i, 72));
+      var u = I.e + (i + 0.5) * bw, s = shopAt(f, u), k = s.K.name, plain = !s.k || k === 'door' || k === 'lobby' || k === 'garage', o = 0.015;
+      if (I.gap && I.gap.some(function (g) { return u > g[0] && u < g[1]; })) continue;
+      if (I.loft) { v = I.loft[i]; if (v.k === 'gate') continue; held.push([v.k === 'door' ? u : u - (bw - 1) / 2 + 0.1 + (v.d + 0.5) * (bw - 1.2) / Math.max(2, Math.round((bw - 1) / 1.75)), 1.8]); if (v.k === 'door') continue; c = parseInt(LOFT[v.c], 16); o = 0.05; }
+      else if ((i + I.d) % 3 === 1 || I.n < 3 && i === I.n - 1) held.push([u, 2.0]);   // (villagekit.js puts a door and an iron step there)
+      out.g.push(X0 + f.dx * u + f.nx * o, y0, Z0 + f.dz * u + f.nz * o, yaw, w, gh, plain ? 0.5 : u - w / 2 - s.at * f.cw, Math.max(bw, plain ? 4 : s.c * f.cw), plain ? 32 + Math.floor(S.rnd(f.id, 71) * 4) : s.room, plain ? 0 : s.posh && s.K.disp === 23 ? 24 : s.K.disp, s.r, k === 'empty' ? 1 : 0, plain ? 7 : s.hours[0], plain ? 23 : s.hours[1], c, S.rnd(f.id * 7 + i, 72));
     }
   }
   function glazing() {
     var g = new T.InstancedBufferGeometry(), m = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 }), base = RP.Landmarks.mat; g.setAttribute('position', new T.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0], 3)); g.setAttribute('normal', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
-    gbuf = new T.InstancedInterleavedBuffer(new Float32Array(700 * GN), GN); gbuf.setUsage(T.DynamicDrawUsage); ['aP', 'aD', 'aE', 'aC'].forEach(function (k, i) { g.setAttribute(k, new T.InterleavedBufferAttribute(gbuf, 4, i * 4)); }); g.instanceCount = 0;
+    gbuf = new T.InstancedInterleavedBuffer(new Float32Array(PANES * GN), GN); gbuf.setUsage(T.DynamicDrawUsage); ['aP', 'aD', 'aE', 'aC'].forEach(function (k, i) { g.setAttribute(k, new T.InterleavedBufferAttribute(gbuf, 4, i * 4)); }); g.instanceCount = 0;
     m.name = 'iron-glass'; m.defines = Object.assign({}, base.defines, { SUN_PART: '1.0', CITY_N: 'gN' }); m.customProgramCacheKey = function () { return 'gb-iron-glass'; };
     m.onBeforeCompile = function (sh) {
       Object.assign(sh.uniforms, RP.Facade.U, RP.Sky.U, { uOrg: org, uHr: RP.Night.U.uHr, tWin: S.U.tWin });
@@ -327,7 +340,7 @@
     };
     gmesh = O.glass = new T.Mesh(g, m); gmesh.name = 'iron glass'; gmesh.frustumCulled = false; gmesh.receiveShadow = true; RP.R.scene.add(gmesh);
   }
-  var GLASS = [[S.HOURS, 'uniform mediump sampler2DArray tWin; flat varying vec4 gD; flat varying vec4 gE; flat varying vec4 gC; flat varying vec3 gN; varying vec3 gW; vec3 gEm;',
+  var GLASS = [[S.HOURS, S.DYE, 'uniform mediump sampler2DArray tWin; flat varying vec4 gD; flat varying vec4 gE; flat varying vec4 gC; flat varying vec3 gN; varying vec3 gW; vec3 gEm;',
     'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }'].join('\n'),
     ['{ vec3 N = gN, Tn = vec3(N.z, 0.0, -N.x), P = cameraPosition + vFogDir, V = -vFogDir; V /= length(V); vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02));',
@@ -337,7 +350,7 @@
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
       '  if (gE.w > 0.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
       '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
-      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, gE.y - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, t.rgb * l2, t.a); } }',
+      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, gE.y - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), gE.y, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
       '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(ci * 0.5, vec3(0.035), pane) * (1.0 - pane * gl); }'].join('\n')];
 
   // ------------------------------------------------------------------ tile by tile, and by the hour

@@ -20,6 +20,7 @@ RT = shapely.STRtree(L)
 B = bld(*((850, 3980, 720) if SOHO else (850, 5400, 1500))); U = [shapely.union_all([sg.Polygon(p).buffer(.06) for y, p in q[4] if len(p) > 2]).buffer(-.05) for q in B]; T = shapely.STRtree(U)
 big = lambda g: max(getattr(g, 'geoms', [g]), key=lambda p: p.area)
 def street(m, n):
+    if 1360 < m[0] < 1480 and 5600 < m[1] < 5770 and not any(U[i].contains(sg.Point(m + n * d)) for d in (1, 3, 5, 6) for i in T.query(sg.Point(m + n * d))): return 'fulton' if n[1] > .7 or n[1] < -.7 else 'front'   # the Seaport's streets for walking are in no list of roads
     for d in (2, 4, 6, 8, 10, 12, 15, 18, 21):
         p = sg.Point(m + n * d)
         if d < 13 and any(U[i].contains(p) for i in T.query(p)): return None
@@ -65,6 +66,7 @@ for x, i, geo, addr in J:
         k = 'ten' if y > 1862 and 'Tene' in bt else 'ital' if y > 1845 and 'Greek' not in st else 'fed' if y < 1830 and 'Greek' not in st else 'greek'; c = 'brown' if m1 == 'Brownstone' else 'tan' if 'Yellow' in m1 else pick(['red', 'red', 'orange', 'deep', 'red', 'deep', 'orange', 'red', 'white' if old else 'grey'])
         g0 = 3.6; hc = .7; s = max(2, round((hm - hc - g0) / 2.95) + 1); roof = 1 if y < 1842 and w < 11 and hm < 18 else 0; nb = [max(2, min(12, round((f[3] - .5) / 2.2))) for f in F]
         kind = 'h'; look = k; fl = roof * 1 + (4 if re.search('Granite', m) or k == 'greek' else 0)
+        if 1395 < B[i][1][0] < 1475 and 5700 < B[i][1][1] < 5760 and 1811 <= y <= 1812: fl = 5   # Schermerhorn Row: one slate roof, posts and lintels of granite
     else:
         iron = m1 in ('Cast Iron', 'Iron') and (SOHO or not re.search('Brick|Stone|Marble|stone', m.split(' ', 2)[-1][:20])) and 1855 < y < (1899 if SOHO else 1895)
         ware = bool(re.search('Warehouse|Cold|Factory|Workshop|Stable', bt)) or 'Utilitarian' in st and 'Brick' in m or 'Rundbogen' in st; brick = ware or 'Brick' in m1 or re.search('^(Cast Iron|Iron|Steel Frame|Steel|Reinforced Concrete|Not determined) .*Brick', m) or y > 1885 and 'Stone' not in m1
