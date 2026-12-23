@@ -7,7 +7,7 @@ Room left: 33.4 MB of 35 is used. The 18 radio songs are 10 MB of that (72 kbit/
 
 `js/placesound.js` and `assets/sound/places.json` (made by `tools/sound/places.py`): fountains and falls, 17 church towers that strike the hour, boats tied up, the ferry, gulls, chess, courts, playgrounds, a drummer, carriage horses, steam, manhole covers, kneeling buses, cabs, shutters, crossings, trains on the Manhattan and Williamsburg Bridges, the subway under the 2,900 real gratings. Rooms named central, library, station, garage, church or vault get their echo and background by themselves (`KNOWN` in `js/citysound.js`).
 
-- **Nobody is drawn** at the drummer's pitch, the courts, the playgrounds, the chess tables or on the bridge tracks. The first four are heard from some way off only, until somebody sets `RP.PlaceSound.seen.buckets = true` (kids, ball, chess).
+- **Drawn or not:** the trains on the two bridges are the ones `js/transit.js` draws, each heard where it is. The drummer, courts, playgrounds and chess tables are heard from some way off only, until somebody who draws people there sets `RP.PlaceSound.seen.buckets = true` (kids, ball, chess); `js/idlers.js` does it for chess.
 - A new place: add it to `places.py`. A new fountain: the same. Church positions come from `tools/landmarks/known.json`.
 - Not there: Times Square's screens have no sound.
 - **Buses never stop at a stop**: traffic has none. They kneel when they stand in the lane by the kerb at a light, as at a stop before the crossing. A real stop would be better.

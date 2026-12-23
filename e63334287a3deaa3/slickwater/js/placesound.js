@@ -93,13 +93,18 @@
   }
   RP.on('hour', function (h) { h = Math.floor(h); if (S.on && P && h >= 8 && h <= 22) S.toll(h % 12 || 12, h === 12 || h === 18); });
 
-  // ------------------------------------------------------------------ trains over the two bridges that carry them. A train isn't drawn: it is heard going along the deck
-  var next = 25; function trains(x, y, z, dt) {
-    var T = S.train, R = RP.Roads; if (T) { T.s += T.v * dt; T.left -= dt; if (T.left < 0) { T.l.stop(0.8); S.train = null; next = rnd(55, 130); return; } R.at(T.e, Math.max(0, Math.min(T.e.L, T.s)), 0, _q); T.l.at(_q.x, _q.y + 1, _q.z); T.l.gain(T.g * inside, 0.4); return; }
-    next -= dt; if (!R || !R.decks || !R.near) return; for (var i = 1; i < 3; i++) {
-      var D = R.decks[i], e = D && R.E[D.e]; if (!e) continue; var q = S.deck[i], m = 1e9, ms = 0, s; if (!q) { q = S.deck[i] = []; for (s = 0; s <= e.L; s += 40) { R.at(e, s, 0, _q); q.push(_q.x, _q.z); } } for (s = 0; s < q.length; s += 2) { var d = dist(x, z, q[s], q[s + 1]); if (d < m) { m = d; ms = s * 20; } }
-      if (m > 330) continue; if (!ready('train.bridge') || next > 0) return; var dir = Math.random() < 0.5 ? 1 : -1, v = 11, from = ms - dir * v * 14; T = S.train = { e: e, s: from, v: v * dir, left: 31, g: 1.1, l: null }; R.at(e, Math.max(0, Math.min(e.L, from)), 0, _q);
-      _p.x = _q.x; _p.y = _q.y + 1; _p.z = _q.z; T.l = A.loop('train.bridge', { pos: _p, gain: T.g * inside, bus: 'amb', ref: 26, roll: 1.1, fade: 0.5, rev: 0.3, start: 0 }); if (!T.l) S.train = null; else { S.played++; S.last = 'train.bridge'; } return;
+  // ------------------------------------------------------------------ trains on the two bridges that carry them: the ones js/transit.js draws, each heard where it is
+  var OUT = { manhattan: [575, 1485], williamsburg: [305, 1690] };      // (metres along the deck between the mouths of the tunnels: LINES in js/transit.js)
+  function trains(x, y, z, dt) {
+    var T = S.train, X = RP.Transit, L = X && X.trains, i, o, b = null, bd, R = RP.Roads; if (!L || !R) return;
+    if (T) {
+      bd = 90; T.s += T.v * dt; T.left -= dt; for (i = 0; i < L.length; i++) { o = L[i]; if (o.e === T.e && o.v * T.v > 0 && Math.abs(o.s - T.s) < bd) { bd = Math.abs(o.s - T.s); b = o; } }
+      if (T.left < 0 || !b) { T.l.stop(0.8); S.train = null; return; } T.s = b.s; T.l.at(b.x, b.y, b.z); T.l.gain(T.g * inside, 0.4); return;
+    }
+    for (i = 0; i < L.length; i++) {
+      o = L[i]; if (dist(x, z, o.x, o.z) > 420) continue; var q = S.deck[o.id], m = 1e9, ms = 0, s, d; if (!q) { q = S.deck[o.id] = []; for (s = 0; s <= o.e.L; s += 10) { R.at(o.e, s, 0, _q); q.push(_q.x, _q.z); } } for (s = 0; s < q.length; s += 2) { d = dist(x, z, q[s], q[s + 1]); if (d < m) { m = d; ms = s * 5; } }
+      var W = OUT[o.id], to = ((W ? Math.max(W[0], Math.min(W[1], ms)) : ms) - o.s) / o.v; if (m > 330 || to < 2 || to > 14 || !ready('train.bridge')) continue;      // (the recording is a train that is here after fourteen seconds: one that comes out of its tunnel closer by starts further in)
+      _p.x = o.x; _p.y = o.y; _p.z = o.z; T = { e: o.e, s: o.s, v: o.v, left: 17 + to, g: 1.1, l: A.loop('train.bridge', { pos: _p, gain: 1.1 * inside, bus: 'amb', ref: 26, roll: 1.1, fade: 0.5, rev: 0.3, start: 14 - to }) }; if (T.l) { S.train = T; S.played++; S.last = 'train.bridge'; } return;
     }
   }
   S.deck = [];
@@ -113,7 +118,7 @@
   S.stop = function () { for (var j = 0; j < 2; j++) if (slots[j]) { slots[j].l.stop(0.2); slots[j] = null; } if (S.train) { S.train.l.stop(0.2); S.train = null; } if (S.post) { S.post.l && S.post.l.stop(0.2); S.post = null; } bells.length = 0; };
   S.places = function () { return P; }; S.fetch = function () { return S.got || (S.got = fetch(A.base + 'places.json').then(function (r) { return r.json(); }).then(function (j) { P = j; }).catch(function (e) { console.warn('sound: no places', e); })); };
   RP.sys.add('placesound', {
-    order: 92, clear: function () { S.stop(); next = 25; },
+    order: 92, clear: function () { S.stop(); },
     frame: function (dt, sdt, on) { if (!on || !S.on || !A.ok || !A.ready) return; S.acc = (S.acc || 0) + dt; if (S.acc < 0.33) return; var d = S.acc, p = RP.R.camera.position; S.acc = 0; if (!P) { if (A.has('horn')) S.fetch(); return; } S.tick(p.x, p.y, p.z, d); }
   });
 })();
