@@ -14,12 +14,14 @@
     tell: function (a) { var mm = K.now, w = a.split('-'); mm.told[w[0]] = w[1]; T.set('told' + w[1]); if (w[0] === 'odell') { mem().odell = w[1]; RP.writeSave(); } },
     sharp: function () { K.now.sharp++; }, wrong: function () { K.now.wrong++; }, blown: function () { blow(K.now); }, phone: function () { K.now.phone = 'asked'; }, sit: function () { K.now.sat = true; }, walk: function () { K.now.walked = true; }
   };
+  // is one of his men looking this way
+  function watched(mm) { var p = RP.G.player.pos; return ['man0', 'man1', 'man2'].some(function (k) { var m = mm.men[k]; if (!m || !m.alive || m.ko) return false; var x = p.x - m.pos.x, z = p.z - m.pos.z, d = Math.hypot(x, z); return d < 11 && (x * Math.sin(m.yaw) + z * Math.cos(m.yaw)) / (d || 1) > 0.6; }); }
   function blow(mm) { if (mm.blown) return; mm.blown = true; for (var k in mm.men) if (mm.men[k].foe && RP.AI.alertGuard && RP.G.player.pos.clone) RP.AI.alertGuard(mm.men[k], RP.G.player.pos, true); }
   function behind(e) { var p = RP.G.player.pos, dx = p.x - e.pos.x, dz = p.z - e.pos.z, r = Math.hypot(dx, dz) || 1; return (dx * Math.sin(e.yaw) + dz * Math.cos(e.yaw)) / r < -0.2; }
 
   K.mission({
     id: 'three-stories', num: 13, title: 'Three Stories', kind: 'story', who: 'mara', giver: 'fenn', at: 'diner', needs: ['safe-deposit'], pay: 2000,
-    blurb: 'Bastion were parked outside before anybody went in. Six people knew. So: three friends, three addresses, one lie.',
+    blurb: 'Bastion was parked outside before anybody went in. Six people knew. So: three friends, three addresses, one lie.',
     setup: function (mm) { K.be('mara'); mm.told = {}; mm.sharp = 0; mm.wrong = 0; ['A', 'B', 'C'].forEach(function (k) { T.set('told' + k, false); }); if (RP.Clock) RP.Clock.set(19.5); },
     steps: [
       { id: 'tell', text: 'Tell three friends three addresses', sub: 'A different one each. Be careful how.', at: null,
@@ -45,14 +47,14 @@
 
       { id: 'phone', text: "Get the captain's phone", sub: 'Take it, talk it out of him, or neither.', at: function () { return post(4, 5); }, checkpoint: true,
         enter: function (mm) {
-          mm.blown = false; mm.phone = null; if (mm.retry) { K.be('mara', post(-34, 5)); } var c = K.guard(mm, 'captain', post(4, 5), { type: 'enforcer', stay: true }); T.as.captain = c;
-          K.guard(mm, 'man0', post(10, 7), { stay: true }); K.guard(mm, 'man1', post(-2, 8), { stay: true }); K.guard(mm, 'man2', post(16, 5), { patrol: [post(16, 5), post(26, 5)] }); var v = K.car(mm, 'van', 'bastionVan', post(6, 1.2), '#8d9094'); K.put(v, Object.assign(post(6, 1.2), { yaw: trap().yaw }));
+          mm.blown = false; mm.phone = null; if (mm.retry) { K.be('mara', post(-34, 5)); } var c = K.guard(mm, 'captain', post(4, 5), { type: 'enforcer', stay: true, passive: true }); T.as.captain = c;   // (they're waiting for somebody, not for you: until there's a weapon out, or a hand in a pocket and somebody looking)
+          K.face(K.guard(mm, 'man0', post(10, 7), { stay: true, passive: true }), post(22, 7)); K.face(K.guard(mm, 'man1', post(-2, 8), { stay: true, passive: true }), post(-14, 8)); K.guard(mm, 'man2', post(9, 5), { passive: true, patrol: [post(8, 5), post(26, 5)] }); var v = K.car(mm, 'van', 'bastionVan', post(6, 1.2), '#8d9094'); K.put(v, Object.assign(post(6, 1.2), { yaw: trap().yaw }));
           function up() { return c.alive && !c.ko; }
-          K.use(mm, 'steal', function () { return c.pos; }, 'Take the phone from his pocket', 1.6, function () { mm.phone = 'stolen'; K.unuse(mm, 'ask'); K.unuse(mm, 'pick'); }, function () { return up() && c.state !== 'combat' && behind(c); });
+          K.use(mm, 'steal', function () { return c.pos; }, 'Take the phone from his pocket', 1.6, function () { if (watched(mm)) return blow(mm); mm.phone = 'stolen'; K.unuse(mm, 'ask'); K.unuse(mm, 'pick'); }, function () { return up() && c.state !== 'combat' && behind(c); });
           K.use(mm, 'ask', function () { return c.pos; }, 'Talk to the captain', 0, function () { K.unuse(mm, 'steal'); K.lock(true); K.face(c); T.hush(); K.say(mm, 'talk1', { do: DO, then: function () { K.lock(false); } }); }, function () { return up() && c.state !== 'combat' && !behind(c); });
           K.use(mm, 'pick', function () { return c.pos; }, 'Pick up the phone', 0.6, function () { mm.phone = 'fight'; K.unuse(mm, 'ask'); K.unuse(mm, 'steal'); }, function () { return !up(); });
         },
-        check: function (mm, dt) { var c = mm.men.captain; if (!mm.phone && K.near(post(4, 5), 30)) { K.once(mm, 'waiting'); if (c && c.alive && !c.ko && c.state !== 'combat' && mm.said.waiting) K.fill(mm, dt, 9, mm.said.wait2 ? 'wait3' : 'wait2'); } return !!mm.phone && !T.busy(2); } },
+        check: function (mm, dt) { var c = mm.men.captain, p = RP.G.player; if (!mm.blown && !mm.phone && c && p.cur !== 'fists' && RP.Weapons && K.near(c.pos, 22) && !p.vehicle) blow(mm); if (!mm.phone && K.near(post(4, 5), 30)) { K.once(mm, 'waiting'); if (c && c.alive && !c.ko && c.state !== 'combat' && mm.said.waiting) K.fill(mm, dt, 9, mm.said.wait2 ? 'wait3' : 'wait2'); } return !!mm.phone && !T.busy(2); } },
 
       { id: 'calls', text: 'Read the calls', sub: 'Away from here first.', at: null, checkpoint: true,
         enter: function (mm) { K.lock(false); ['steal', 'ask', 'pick'].forEach(function (u) { K.unuse(mm, u); }); if (mm.retry) K.be('mara', post(-60, 5)); },

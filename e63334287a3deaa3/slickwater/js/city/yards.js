@@ -31,7 +31,8 @@
   Q.wx = function (x, z) { return this.x + x * this.c + z * this.s; }; Q.wz = function (x, z) { return this.z + z * this.c - x * this.s; };
   // is there room: nothing of the city's there, nothing of ours, no place a mission needs, and open ground under it
   Q.free = function (x, z, r) {
-    var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; for (i = 0; i < this.O.length; i += 3) { o = this.O; if (Math.hypot(o[i] - X, o[i + 1] - Z) < o[i + 2] + r) return false; }
+    var X = this.wx(x, z), Z = this.wz(x, z), i, o, k; if (RP.Rooms && RP.Rooms.front && RP.Rooms.front(X, Z, 9)) return false;   // (nothing stands before a room's front: a car has to get in)
+    for (i = 0; i < this.O.length; i += 3) { o = this.O; if (Math.hypot(o[i] - X, o[i + 1] - Z) < o[i + 2] + r) return false; }
     for (i = 0; i < KEEP.length; i += 2) if (Math.abs(KEEP[i] - X) < 5 + r && Math.abs(KEEP[i + 1] - Z) < 5 + r) return false;
     for (i = 0; i < 5; i++) { k = kindAt(this.t, X + (i === 1 ? r : i === 2 ? -r : 0) * 0.7, Z + (i === 3 ? r : i === 4 ? -r : 0) * 0.7); if (k > 17 || k < 3 || !FLAT[k]) return false; } return true;
   };
@@ -233,10 +234,34 @@
     } return null;
   }
 
+  // ------------------------------------------------------------------ under the raised roads: bay by bay between their legs (js/sets/under.js). Cars, the city's own store behind wire, or tables
+  function inside(p, x, z, m) { var dx = x - p.x, dz = z - p.z; return Math.abs(dx * p.c - dz * p.s) < p.w / 2 + m && Math.abs(dx * p.s + dz * p.c) < p.d / 2 + m; }
+  function stilts(t, o) {
+    if (!RP.Under) return; RP.Under.bays(t).forEach(function (b) {
+      var f = new Plan(t, [7, b.x, b.z, b.yaw, b.hw, b.l / 2, 0]), i, j, B, k = kindAt(t, b.x, b.z); f.yaw = b.yaw; f.w = b.hw * 2; f.d = b.l; f.c = Math.cos(b.yaw); f.s = Math.sin(b.yaw); f.seed = hash(b.run, 7.7); f.bay = b; f.kind = 'under'; f.near = [];
+      for (i = 0; i < o.plans.length; i++) { var p = o.plans[i]; if (inside(p, b.x, b.z, 0)) return; if (Math.hypot(p.x - b.x, p.z - b.z) < Math.hypot(p.w, p.d) / 2 + 20) f.near.push(p); }
+      if (spoken(b.x, b.z, 8, /^viaduct/)) return; for (j in t.props) { if (+j > 16) continue; B = t.props[j]; for (i = 0; i < B.length; i += 6) if (Math.abs(B[i] - b.x) < 18 && Math.abs(B[i + 2] - b.z) < 18) f.O.push(B[i], B[i + 2], +j === 3 ? 2.2 : 0.7); }
+      USE.under(f, k === 5 || k === 6 || k === 17 || k === 4 ? 'sit' : f.seed < 0.55 ? 'cars' : 'store'); o.plans.push(f);
+    });
+  }
+  USE.under = function (f, what) {
+    var b = f.bay, w = b.hw, d = f.d / 2, i, s, x, z; function road(x, z, r) { return RP.Roads.near(f.wx(x, z), f.wz(x, z), r + 14).some(function (n) { return !n.e.deck && n.d < n.e.w / 2 + r + 0.2; }); } function ok(x, z, r) { if (!f.free(x, z, r)) return false; for (var i = 0; i < f.near.length; i++) if (inside(f.near[i], f.wx(x, z), f.wz(x, z), r + 0.3)) return false; return !road(x, z, r); }
+    f.under = what; (f.t.under = f.t.under || []).push(b.x, b.y - 2, b.z, 2); f.K.push(['add', 'underlamp', 0, 0, 0, { y: b.y - 1.75 - C.floor(b.x, b.z), solid: false }]); f.paint('oil', (f.rnd() - 0.5) * w, (f.rnd() - 0.5) * d, 2.4, 2.6, f.rnd() * 6, { p: 0.5 }); f.paint('cracks', 0, 0, w * 1.7, d * 1.8, 0, { p: 0.4 });
+    if (what === 'cars') {
+      var n = Math.floor((f.d - 3) / 2.75), z0 = -n * 2.75 / 2; for (s = -1; s < 2; s += 2) { var got = 0; for (i = 0; i < n; i++) { x = s * 2.75; z = z0 + (i + 0.5) * 2.75; if (!ok(x, z, 1.5) || !ok(x + s * 1.6, z, 1)) continue; got++; if (f.rnd() < 0.78) f.parked(x + (f.rnd() - 0.5) * 0.3, z, (f.rnd() < 0.6 ? HP : -HP) + (f.rnd() - 0.5) * 0.05); } if (got === n) f.paint('bays', x, 0, 5, n * 2.75, HP * 0, { p: 2.75, wear: 0.5, c: '#d8d3c2' }); }
+    } else if (what === 'store') {
+      var e = w - 1, g = { h: 2.44, top: 'barb' }, open = true; for (s = -1; s < 2 && open; s += 2) for (z = -d; z <= d && open; z += 1.5) if (!ok(s * e, z, 0.3) && Math.abs(z) < d - 1.2) open = false;
+      if (open) { for (s = -1; s < 2; s += 2) f.fence([[s * e, -d + 0.45], [s * e, d - 0.45]], s > 0 && b.first ? Object.assign({ gaps: [[4, 9]] }, g) : g); if (b.first) f.fence([[-e + 0.45, -d], [e - 0.45, -d]], g); if (b.last) f.fence([[-e + 0.45, d], [e - 0.45, d]], g); }
+      var J = [['jersey', 1.5], ['jersey', 1.5], ['block', 0.8], ['pallets', 0.9], ['drum', 0.4], ['drum', 0.4], ['genset', 1.4], ['heap', 1.9], ['tyreheap', 1.4], ['pipes', 1.7], ['barrel', 0.4], ['barrel', 0.4], ['skip', 2.2], ['cart', 0.8], ['crate', 0.7]]; if (open && f.rnd() < 0.6 && ok(-e + 1.8, 0, 1.3) && ok(-e + 1.8, 2, 1.3) && ok(-e + 1.8, -2, 1.3)) { [-2, 0, 2].forEach(function (q) { f.take(-e + 1.8, q, 1.4); }); f.K.push(['add', 'can20', -e + 1.8, 0, 0, { tint: f.pick(RUST) }]); }
+      for (i = 0; i < (open ? 16 : 6); i++) { var j = f.pick(J), a = f.rnd() < 0.5 ? -1 : 1; x = a * (e - j[1] - 0.3 - f.rnd() * 0.8); z = (f.rnd() * 2 - 1) * (d - j[1] - 1); if (Math.abs(x) < 0.9 || !ok(x, z, j[1])) continue; f.put(j[0], x, z, f.pick([0, HP, 0.08, HP - 0.1]), j[1], j[0] === 'skip' ? { tint: f.pick(RUST) } : j[0] === 'heap' ? { tint: f.pick(['#8d8171', '#7d7a74', '#a3957c']) } : j[0] === 'genset' ? { tint: f.pick(['#c79a2e', '#5b6f7c', '#b5532c']) } : j[0] === 'drum' ? { tint: f.pick(RUST) } : null); }
+      f.paint('tyres', 0, 0, 2.6, f.d * 0.9, 0, { p: 1.8 });
+    } else for (i = 0; i < 2; i++) { z = (i - 0.5) * d; x = (f.rnd() - 0.5) * 3; if (f.rnd() < 0.6) { if (ok(x, z, 1.5)) f.put(f.pick(['picnic', 'picnic', 'chess']), x, z, f.pick([0, HP]), 1.6); } else if (ok(x, z, 1)) f.bench(x, z, f.pick([HP, -HP])); if (ok(w - 1, z, 0.9)) f.put('planter', w - 1, z, HP, 0.9); }
+  };
+
   // ------------------------------------------------------------------ a tile: plan it at once
-  function spoken(x, z, r) {   // somebody else's ground: a mission's set, a landmark, a place with a name
+  function spoken(x, z, r, but) {   // somebody else's ground: a mission's set, a landmark, a place with a name
     if (Math.hypot(x - 458, z - 5628) < 120) return true;   // the World Trade Center memorial: the map's data calls its two pools playgrounds. Nothing of ours stands there
-    if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.LM && RP.LM.list || RP.Landmarks && RP.Landmarks.list || [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id)) return true; return false;
+    if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.LM && RP.LM.list || RP.Landmarks && RP.Landmarks.list || [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(but && but.test(L[i].id))) return true; return false;
   }
   function tileIn(t) {
     var A = DATA && DATA[t.k], t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
@@ -248,6 +273,7 @@
       var R = Math.hypot(f.w, f.d) / 2 + 2; for (j in t.props) { var B = t.props[j]; if (+j === 17 || +j > 17 && +j < 23) continue; if (+j === 3 && (k === 'parking')) { for (var q = 0, m = []; q < B.length; q += 6) { var dx = B[q] - f.x, dz = B[q + 2] - f.z, lx = dx * f.c - dz * f.s, lz = dx * f.s + dz * f.c; if (Math.abs(lx) < f.w / 2 + 0.5 && Math.abs(lz) < f.d / 2 + 0.5) continue; for (var e = 0; e < 6; e++) m.push(B[q + e]); } if (m.length < B.length) t.props[j] = B = new Float32Array(m); } for (q = 0; q < B.length; q += 6) if (Math.abs(B[q] - f.x) < R && Math.abs(B[q + 2] - f.z) < R) f.O.push(B[q], B[q + 2], +j === 3 ? 2.2 : 0.7); }
       try { USE[k](f); } catch (e2) { console.error('yard ' + k, e2); continue; } o.plans.push(f);
     }
+    try { stilts(t, o); } catch (e3) { console.error('yard under', e3); }
     for (k in t.more) { B = t.props[k]; var M = t.more[k], G = new Float32Array((B ? B.length : 0) + M.length); if (B) G.set(B); G.set(M, B ? B.length : 0); t.props[k] = G; } t.more = null; o.ms = performance.now() - t0; o.bms = o.dms = 0; if (!o.plans.length) delete U.tiles[t.k];
   }
   // where a wall stands in front of (x, z), looking along (dx, dz): its distance and how high it goes

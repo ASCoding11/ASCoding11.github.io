@@ -54,7 +54,7 @@
     shell: function (k) {
       k.at(OX, OZ, A); head(k, 115.7, 152.1, 13.6); head(k, 188.3, 236, 13.6); shed(k, 170.2, -243.6, 'PIER 61'); var N = [236, -66.8, 284, -60.5, 284, -29.7, 272.8, 0, 236, 0]; k.prism(N, 0, 15.4, 'cp', { fl: 3 }); k.cap(N, 15.4, 'cpR');
       // the tall blue corner at 23rd Street
-      var T = [262, -26, 283.4, -29.7, 273.2, 0.4, 262, 0.4]; k.prism(T, 0, 13.8, 'cpB', { fl: 3 }); k.prism(T, 13.8, 21, 'cpQ', { top: 'cpR' }); sol(k, 236, 278, -64, 0, 15); k.at(w(278.7, -14.6)[0], w(278.7, -14.6)[1], A + 1.24); D.text(k, 'CHELSIE', 0, 17.4, 0.16, 2.3, 'white', { t: 1.4, wide: 0.8 }); D.text(k, 'PIERS', 0, 14.4, 0.16, 2.3, 'white', { t: 1.4, wide: 0.8 });
+      var T = [262, -26, 283.4, -29.7, 273.2, 0.4, 262, 0.4]; k.prism(T, 0, 13.8, 'cpB', { fl: 3 }); k.prism(T, 13.8, 21, 'cpQ', { top: 'cpR' }); sol(k, 236, 278, -64, 0, 15); k.at(w(278.7, -14.6)[0], w(278.7, -14.6)[1], A + 1.24); D.text(k, 'SPLASH', 0, 17.4, 0.16, 2.3, 'white', { t: 1.4, wide: 0.8 }); D.text(k, 'PIERS', 0, 14.4, 0.16, 2.3, 'white', { t: 1.4, wide: 0.8 });
     }
   });
 
@@ -205,7 +205,7 @@
     x: 808, z: 2500, local: true, near: 220, high: 30, cut: [[810.9, 2514.2, 3]],
     shell: function (k) {
       var P = [788.3, 2471.8, 837.4, 2472.4, 836.6, 2534.8, 799.5, 2534.3, 799.6, 2518, 777.2, 2517.7, 777.3, 2502, 788.1, 2502]; k.prism(P, 0, 5.6, 'usG', { fl: 1 }); k.prism(P, 5.6, 26.4, 'us', { fl: 4 }); k.cap(P, 26.4, 'gravel'); k.parapet(P, 26.4, 1, 'usQ'); D.band(k, P, 5.3, 'steel', 0.25); D.band(k, P, 25.8, 'cvP', 0.4); var T = k.rect(804.7, 2481, 837, 2515.6); k.prism(T, 26.4, 35.4, 'usT', { fl: 2 }); k.cap(T, 35.4, 'gravel'); k.parapet(T, 35.4, 0.8, 'steel'); k.prism(k.rect(824, 2515.6, 836.7, 2534.7), 26.4, 35.4, 'usT', { fl: 2, top: 'gravel' });
-      k.at(812.8, 2472.1, PI); k.box(0, 0.9, 46, 1.8, 5, 5.4, 'steel', { plain: true, under: true }); k.box(4, 0.3, 21, 0.5, 6, 8.9, 'awnG', { plain: true, under: true }); D.text(k, 'HOLY FOODS', 4, 6.5, 0.58, 1.8, 'white', { t: 1.3 }); k.box(-17, 0.3, 11, 0.5, 6, 8.2, 'awnR', { plain: true, under: true }); D.text(k, 'SHOE HALL', -17, 6.5, 0.58, 1.2, 'white', { t: 1.2 }); k.at();
+      k.at(812.8, 2472.1, PI); k.box(0, 0.9, 46, 1.8, 5, 5.4, 'steel', { plain: true, under: true }); k.box(4, 0.3, 21, 0.5, 6, 8.9, 'awnG', { plain: true, under: true }); D.text(k, 'KALE & HEARTY', 4, 6.6, 0.58, 1.4, 'white', { t: 1.3 }); k.box(-17, 0.3, 11, 0.5, 6, 8.2, 'awnR', { plain: true, under: true }); D.text(k, 'SHOE HALL', -17, 6.5, 0.58, 1.2, 'white', { t: 1.2 }); k.at();
       k.solid(818.5, 2503.3, 18.7, 31.2, 0, 26.4); k.solid(794, 2487, 5.8, 15, 0, 26.4); k.solid(788.5, 2510, 11.2, 8, 0, 26.4);
     }
   });

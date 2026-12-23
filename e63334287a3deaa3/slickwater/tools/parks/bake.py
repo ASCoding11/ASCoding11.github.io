@@ -82,7 +82,7 @@ def main():
     Px = np.array([p[0] for p in P]); Pz = np.array([p[1] for p in P]); index = {}; rel = {i: (o, n, t) for o, n, t, i in R}
     f = os.path.join(out, 'index.json')
     if os.path.exists(f) and want: index = {k: v for k, v in json.load(open(f)).items() if k in PARKS}
-    LAND = None
+    LAND = None; SHORE = None
     for id, c in PARKS.items():
         if want and id not in want: continue
         # ---- its outline
@@ -99,7 +99,7 @@ def main():
             o += [ring(b) for b in BJ['blocks']]; TW = so.unary_union([ring(b) for b in BJ['towers']]).buffer(1.3, join_style='mitre')
         O = so.unary_union(o)
         if c.get('clip'): O = O.intersection(sg.box(*c['clip']))
-        for q in c.get('minus', []): O = O.difference(sg.box(*q))
+        for q in c.get('minus', []): O = O.difference(sg.box(*q) if len(q) == 4 else poly(np.array(q, float).reshape(-1, 2)))
         if c.get('river'):                     # by the water: only where the city has land (land.json), and the river itself isn't a pond
             LAND = LAND or so.unary_union([sg.Polygon(np.array(q[0]).reshape(-1, 2), [np.array(h).reshape(-1, 2) for h in q[1:]]).buffer(0) for q in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'land.json')))])
             if c.get('bike'):                  # the bicycle path beside it, with its dashes
@@ -107,10 +107,13 @@ def main():
                 bk = [sg.LineString(w).intersection(sg.box(*c['clip'])) for w, t, n in W if len(w) > 1 and t.get('highway') == 'cycleway' and not t.get('tunnel')]; bk = [q for q in bk if not q.is_empty and q.distance(O) < 26 and q.length > 25]
                 BIKE = so.unary_union([q.buffer(2.0, cap_style='flat') for q in bk] or [sg.Polygon()]).difference(rd.buffer(-2)); O = so.unary_union([O, BIKE]); DASH = [ln for q in bk for ln in lines(q)]
             else: BIKE = None
+            SHORE = SHORE if SHORE is not None else LAND.buffer(0.05).simplify(0.9).buffer(-0.95, join_style='mitre')      # (where the railing goes: the map's shore is ragged, a railing isn't)
             O = so.unary_union(polys(O.intersection(LAND.buffer(-0.35, join_style='mitre'))))
         else: BIKE = None
         if O.is_empty: print('no outline', id); continue
-        x0, z0, x1, z1 = O.bounds; x0 = math.floor(x0) - 2; z0 = math.floor(z0) - 2; x1 = math.ceil(x1) + 2; z1 = math.ceil(z1) + 2
+        # (sidewalk on the strips of grass the City has round a small square: rings.py)
+        rf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rings.json'); RING = json.load(open(rf)).get(id, []) if os.path.exists(rf) and not c.get('noring') else []; RING = [sg.Polygon(list(zip(q[0][::2], q[0][1::2])), [list(zip(h[::2], h[1::2])) for h in q[1:]]).buffer(0) for q in RING]
+        x0, z0, x1, z1 = so.unary_union([O, *RING]).bounds; x0 = math.floor(x0) - 2; z0 = math.floor(z0) - 2; x1 = math.ceil(x1) + 2; z1 = math.ceil(z1) + 2
         near = [i for i, b in enumerate(Wb) if b[0] < x1 and b[2] > x0 and b[1] < z1 and b[3] > z0]
         # ---- the ground, later ones on top
         L = []; walks = []; rocks = []
@@ -185,6 +188,8 @@ def main():
             return 0
         n = lambda v: int(round(v * 100)); flat = lambda q, close=False: [n(v) for k in (list(q.coords)[:-1] if not close else q.coords) for v in (k[0] - x0, k[1] - z0)]
         J = {'b': [x0, z0, x1, z1], 'g': [], 'l': [], 't': [], 'e': [], 'p': {}, 's': [], 'n': [], 'r': []}
+        if RING: J['ring'] = 0
+        for q in [p for r in RING for p in polys(r) if p.area > 0.5]: J['ring'] += 1; J['g'].append(['slab', 0, flat(q.exterior)] + [flat(h) for h in q.interiors])
         for m, y, q in H:
             q = shapely.simplify(q.buffer(0.012, join_style='mitre'), 0.012)
             for q in polys(q):
@@ -212,7 +217,7 @@ def main():
             F.append((kind, h, q))
         for k, h, g in c.get('lines', []): F.append((k, h, sg.LineString(np.array(g, float).reshape(-1, 2))))
         have = so.unary_union([q for k, h, q in F] or [sg.Polygon()]).buffer(0.9)
-        if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, LAND.buffer(-0.8, join_style='mitre').boundary.intersection(O.buffer(0.1)).difference(have.buffer(1)).difference(so.unary_union([sg.box(*q) for q in c.get('norail', [])]))))
+        if c.get('river') and c.get('shore', 'rail'): F.append((c.get('shore', 'rail'), 1.1, SHORE.boundary.intersection(O.buffer(1.6)).difference(have.buffer(1)).difference(so.unary_union([sg.box(*q) for q in c.get('norail', [])]))))
         if c.get('edge') and not green.is_empty:
             k, h = c['edge']; e = shapely.simplify(green, 0.08).buffer(-0.12).boundary; e = e.difference(have)
             if c.get('edgeAll') is None: e = e.intersection(O.buffer(-0.5))
@@ -244,7 +249,7 @@ def main():
             x, z, t, k = P[i]; pt = sg.Point(x, z)
             if k in c.get('drop', []) or not OB.contains(pt) or t.get('layer', '0').startswith('-') or t.get('level', '0').startswith('-'): continue
             if c.get('over'): pass               # (the city's own trees, lamps and benches stand there)
-            elif t.get('natural') == 'tree': tree(x, z)
+            elif t.get('natural') == 'tree': c.get('noTrees') or tree(x, z)
             elif t.get('amenity') == 'bench': bench(x, z, facing(x, z, t))
             elif t.get('highway') == 'street_lamp': LP.append((x, z)); thing('lamp', x, z)
             elif t.get('amenity') == 'waste_basket': thing('bin', x, z)

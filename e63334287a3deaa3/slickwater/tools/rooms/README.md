@@ -36,3 +36,9 @@ Look at it: `PAGE=rooms.html node tests/shot.js "room=garage&q=medium&reach=60" 
 **Upstairs.** `with R.frame(0, 3, 0):` builds a floor 3 m up; its planks need `R.solid` slabs, with a gap where the way down is. A part of kind `boards` over the gap comes up on a prompt (`js/rooms/jewel.js`).
 
 **Where things are.** `bake.py` writes `assets/rooms/spots.json` (`spots.py`): where each room stands and its points, known from the start, so a mission may name `jewel.counter` from the other end of the city. `RP.Game.go` waits, in the dark, for a room at or right beside the place it goes to.
+
+**Grand rooms.** `grand.py` has what banks and big old houses are made of: columns, coffers, chandeliers, a tellers' counter, balustrades, ropes, a round vault door. `art.py` has pictures in ten manners (`hang`), all painted from numbers, plinths under glass (`pedestal`), vases, a clock, a crown, the bear and Lot 47. `R.upright(z)` stands polygons, lathes and cylinders against a wall; `R.poly(cut=...)` takes a shape out of one.
+
+**Doors that aren't on hinges.** A part of kind `slide` moves `dx` metres along the room's x when its `want` is 1 (lift doors). Any part may have a `rate`: how much of its way it goes in a second (a vault door: .45).
+
+**Several openings in one wall.** A room may have a second front (`R.side`), in the same wall or another; rooms beside each other in one wall share its cut. `RP.Rooms.front(x, z)` says whether a stretch of wall belongs to a room: the city hangs no awning or canopy of its own there, and a shop front shouldn't be put there either.

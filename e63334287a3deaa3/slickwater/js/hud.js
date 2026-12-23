@@ -109,7 +109,7 @@
     RP.on('line', function (l) { H.lineNow = l; if (l) H.subs = []; renderSubs(); });
     RP.on('choice', choice);
     RP.on('toast', feed);
-    RP.on('callout', callout);
+    RP.on('callout', callout); H.el.count = document.getElementById('count');
     RP.on('hurt', function (p, info) {
       H.lastAction = RP.G.time; H.hurtK = Math.min(0.75, (H.hurtK || 0) + 0.4);
       if (info && info.from && info.from.pos) { var a = Math.atan2(info.from.pos.x - p.pos.x, info.from.pos.z - p.pos.z) - RP.Cam.yaw; H.dmgArc(a); }
@@ -137,7 +137,7 @@
   function fit(cv) { var w = parseFloat(getComputedStyle(cv).width) || 160, h = parseFloat(getComputedStyle(cv).height) || 120, k = (RP.uiScale || 1) * Math.min(2, window.devicePixelRatio || 1); w = Math.round(w * k); h = Math.round(h * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return k; }
   function measure() { H._rects = null; H.mmK = fit(H.el.minimap); H.spK = fit(H.el.speed); H._spd = null; patch.s = 0; }
   // a mission starts (or starts again): nothing of the last one stays on screen
-  H.reset = function () {
+  H.reset = function () { H.countT = 0; if (H.el.count) H.el.count.classList.remove('on');
     var e = H.el;
     H.subs = []; renderSubs(); e.feed.textContent = ''; e.dmgDir.textContent = '';
     H.obj = { text: '', sub: '', hintT: 0, swapT: 0, next: null }; H.lineNow = null; renderSubs(); H.meter(null); H.hereT = 0; H.cashT = 0; H.heatT = 0; choice(null); cls(e.dip, 'on', false);
@@ -196,6 +196,10 @@
   };
   H.fade = function (fn) {
     var d = H.el.dip; if (RP.test && !RP.live) { if (fn) fn(); return; } cls(d, 'on', true); clearTimeout(H._dip); H._dip = setTimeout(function () { try { if (fn) fn(); } finally { H._dip = setTimeout(function () { cls(d, 'on', false); }, 160); } }, 420);
+  };
+  // ---- the start of a race, big and in the middle: RP.HUD.count(3), (2), (1), then (0) for Go!
+  H.count = function (n) {
+    var e = H.el.count; if (!e) return; n = Math.max(0, Math.round(n)); e.textContent = n ? String(n) : RP.t('Go!'); e.classList.toggle('go', !n); e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); H.countT = n ? 1.05 : 0.9; RP.Audio.ui(n ? 'tick' : 'objective');
   };
   // ---- where you are, when it changes; money, when it changes
   var hereWas = '';
@@ -398,6 +402,7 @@
     if (H._dev !== RP.In.lastDevice) newDevice();
     if (o.swapT > 0) { o.swapT -= dt; if (o.swapT <= 0 && o.next) setObjective(o.next.text, o.next.sub); }
     else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5) cls(e.objective, 'new', false); if (o.hintT <= 0) cls(e.objective, 'calm', true); }
+    if (H.countT > 0 && (H.countT -= dt) <= 0) cls(e.count, 'on', false);
     if (H.cardT > 0) { H.cardT -= dt; if (H.cardT <= 0) cls(e.card, 'on', false); }
     if (H.callT > 0) H.callT -= dt;
     if (H.calls.length && !(H.callT > 0.7)) callout(H.calls.shift()); else if (H.callT <= 0) cls(e.callout, 'on', false);
