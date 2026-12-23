@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.175.1', title: 'Explore: Princeton\'s buildings now show on more phones', kind: 'fix',
+     tags: ['Explore', '3D'], items: [
+      'Some Android phones could leave the buildings out. They now draw the whole campus.']},
     {date: '2026-12-23', version: '2.175', title: 'Explore: walk around Princeton in 3D', kind: 'feature',
      tags: ['Explore', '3D'], link: {text: 'Walk around Princeton', href: '/explore/princeton/'}, items: [
       'Walk, run or fly around the real campus, with every building where it truly stands.',

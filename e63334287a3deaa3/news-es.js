@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Explore: Princeton's buildings now show on more phones": "Explore: los edificios de Princeton ya se ven en más teléfonos",
+    "Explore": "Explore",
+    "3D": "3D",
+    "Some Android phones could leave the buildings out. They now draw the whole campus.": "Algunos teléfonos Android podían dejar fuera los edificios. Ahora dibujan todo el campus.",
     "Explore: walk around Princeton in 3D": "Explore: recorre Princeton en 3D",
     "Explore": "Explore",
     "3D": "3D",
