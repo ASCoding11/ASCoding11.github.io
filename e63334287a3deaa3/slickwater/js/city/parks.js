@@ -1,4 +1,265 @@
-/* The squares and parks south of 59th Street. See MANHATTAN.md. */
+/*
+ * The squares, parks and plazas of Manhattan as they are (RP.Parks). See MANHATTAN.md.
+ *
+ * Where everything stands (paths, beds, lawns, walls, fences, every tree and bench) comes from OpenStreetMap, baked by
+ * tools/parks/bake.py into assets/parks/<id>.json. What makes a place itself (its fountain, statues, kiosks) is in js/city/parks/*.js:
+ *
+ *   RP.Parks.add('bryant', {
+ *     ground: [[material, height, [x, z, x, z ...]] ...]    more ground, on top of the map's (water in a basin)
+ *     cut: [[x, z, r] ...]        the City's plain buildings to leave out (tools/parks/blds.js lists them)
+ *     things: function (S, p)     more things out of the pools: S.add(model, x, y, z, yaw ...) (models: parks/things.js, props.js, trees.js)
+ *     build: [function (k, p) ...]   what is one of a kind, with the landmarks' kit (landmarks.js); a piece a frame, when you come near
+ *     near: 190   metres from its edge at which that is built
+ *     live: function (p, t, dt)    every frame while it is built (jets, a turning carousel) })
+ *
+ *   P.at(x, z)       the park there (its data are in), or null · p.y(x, z) how high the ground is there, in metres above the road
+ *   P.solid(p, box)  something to bump into, like RP.W.addBox; comes and goes with the park (k.solid in build does the same)
+ *   P.seats          [x, y, z, yaw] of every bench near you, for people who want to sit
+ *
+ * How it hangs together: the index of all boxes is there before the first tile, so that park.js plants nothing in them. A park's file
+ * is fetched when you are within REACH; then its classes are written into the tiles (t.kinds: what you hear and where grass grows), its
+ * heights are added to RP.City.floor, its ground becomes one mesh over the tiles' and its things one set of RP.Pool. Within `near` metres
+ * its walls, steps, statues are built with the landmarks' kit into one mesh.
+ */
 (function () {
   'use strict';
+  var T = THREE, C = RP.City, M = RP.M, K = RP.Parks = { by: {}, own: {}, seats: [], MS: 1.5 }, DIR = 'assets/parks/', VERSION = 1, REACH = { low: 380, medium: 700, high: 1000 }, list = [], TAU = Math.PI * 2;
+  K.add = function (id, o) { K.own[id] = Object.assign(K.own[id] || {}, o); };
+
+  // ------------------------------------------------------------------ what lies there
+  // material: [class of RP.Ground.KINDS, what the rest of the game takes it for (RP.City.GROUND)]
+  var G = RP.Ground, MAT = K.MAT = {}, row = function (n, base, k) { MAT[n] = [G.KINDS.length, base]; G.KINDS.push(k); };
+  MAT.lawn = [4, 4]; MAT.wood_ = [4, 4]; MAT.hexa = [5, 5]; MAT.asph = [7, 5]; MAT.conc = [1, 6]; MAT.court = [10, 10]; MAT.dirt = [11, 11]; MAT.turf = [12, 12]; MAT.play = [13, 13]; MAT.water = [14, 14]; MAT.track = [16, 16]; MAT.wood = [17, 17]; MAT.slab = [6, 6];
+  row('bed', 11, ['meadow', '#39422a', 0.97, 3, 1.5]);          // earth and low leaves; the plants stand on it
+  row('gravel', 5, ['dirt', '#a3967f', 0.97, 0, 0.7]);          // crushed stone, buff
+  row('blue', 6, ['walk', '#777876', 0.72, 1, 0.6]);            // bluestone flags
+  row('setts', 6, ['setts', '#77746e', 0.85, 0, 1.2]);
+  row('brick', 6, ['herring', '#8a5442', 0.88, 0, 1]);
+  row('sand', 11, ['dirt', '#c4b08a', 0.98, 0, 0.6]);
+  row('pale', 6, ['pavers', '#b3ada1', 0.7, 0, 0.7]);           // granite, light
+  row('dark', 6, ['pavers', '#6b6a67', 0.7, 0, 0.8]);           // granite, dark
+
+  // ------------------------------------------------------------------ a park's data
+  function Park(id, b) { this.id = id; this.b = b; this.off = b[4]; this.own = K.own[id] || {}; this.state = 0; this.boxes = []; this.live = false; this.near = this.own.near || 190; }
+  // its floor, on a grid of half a metre: R the material's class for the game (255 none), Y centimetres, I which piece of ground + 1
+  function raster(p) {
+    var J = p.J, b = J.b, w = p.w = (b[2] - b[0]) * 2, h = p.h = (b[3] - b[1]) * 2, R = p.R = new Uint8Array(w * h).fill(255), Y = p.Y = new Int16Array(w * h), I = p.I = new Uint16Array(w * h); p.hilly = false;
+    J.g.forEach(function (g, n) { var c = (MAT[g[0]] || MAT.conc)[1], y = g[1]; if (y) p.hilly = true; fill(g.slice(2), w, h, function (i) { R[i] = c; Y[i] = y; I[i] = n + 1; }); });
+    J.s.forEach(function (s) {   // (steps: a slope)
+      var dx = s[2] - s[0], dz = s[3] - s[1], l = Math.hypot(dx, dz), nx = -dz / l, nz = dx / l, r = s[4]; p.hilly = true;
+      fill([[s[0], s[1], s[2], s[3], s[2] + nx * r, s[3] + nz * r, s[0] + nx * r, s[1] + nz * r]], w, h, function (i) { var x = (i % w + 0.5) * 50, z = (Math.floor(i / w) + 0.5) * 50, t = ((x - s[0]) * nx + (z - s[1]) * nz) / r; R[i] = 6; Y[i] = s[6] + (s[5] - s[6]) * Math.max(0, Math.min(1, t)); I[i] = 0; });
+    });
+    (p.own.ground || []).forEach(function (g) { if (g[3]) return; var c = MAT[g[0]][1]; fill([g[2].map(function (v, i) { return (v - b[i & 1]) * 100; })], w, h, function (i) { R[i] = c; Y[i] = g[1] * 100; if (g[1]) p.hilly = true; }); });
+  }
+  // every cell whose middle lies inside the rings (even-odd), a line at a time
+  function fill(rings, w, h, fn) {
+    var z0 = 1e9, z1 = -1e9, r, i, j; rings[0].forEach(function (v, i) { if (i & 1) { z0 = Math.min(z0, v); z1 = Math.max(z1, v); } });
+    for (j = Math.max(0, Math.floor(z0 / 50)); j < h && j * 50 < z1; j++) {
+      var z = j * 50 + 25, X = []; for (r = 0; r < rings.length; r++) { var q = rings[r], n = q.length; for (i = 0; i < n; i += 2) { var k = (i + 2) % n, a = q[i + 1], b = q[k + 1]; if (a > z !== b > z) X.push(q[i] + (z - a) / (b - a) * (q[k] - q[i])); } }
+      X.sort(function (a, b) { return a - b; }); for (i = 0; i + 1 < X.length; i += 2) for (var x = Math.max(0, Math.ceil(X[i] / 50 - 0.5)); x < w && x * 50 + 25 < X[i + 1]; x++) fn(j * w + x);
+    }
+  }
+  Park.prototype.cell = function (x, z) { var i = Math.floor((x - this.b[0]) * 2), j = Math.floor((z - this.b[1]) * 2); return i < 0 || j < 0 || i >= this.w || j >= this.h ? -1 : j * this.w + i; };
+  Park.prototype.y = function (x, z) { var i = this.Y ? this.cell(x, z) : -1; return 0.15 + (i < 0 ? 0 : this.Y[i] / 100); };
+  Park.prototype.mat = function (x, z) { var i = this.I ? this.cell(x, z) : -1, g = i < 0 ? 0 : this.I[i]; return g ? this.J.g[g - 1][0] : null; };
+  K.at = function (x, z) { for (var i = 0; i < list.length; i++) { var p = list[i], b = p.b; if (p.J && x >= b[0] && z >= b[1] && x < b[2] && z < b[3] && p.R[p.cell(x, z)] !== 255) return p; } return null; };
+  // a tile learns what it is made of
+  function patch(t, p) {
+    var b = p.b, x0 = Math.max(b[0], t.x0), x1 = Math.min(b[2], t.x0 + 256), z0 = Math.max(b[1], t.z0), z1 = Math.min(b[3], t.z0 + 256); if (x0 >= x1 || z0 >= z1) return;
+    for (var z = z0 * 2; z < z1 * 2; z++) for (var x = x0 * 2; x < x1 * 2; x++) { var c = p.R[(z - b[1] * 2) * p.w + x - b[0] * 2], o = (z - t.z0 * 2) * 512 + x - t.x0 * 2; if (c !== 255 && t.kinds[o] !== 254) t.kinds[o] = c; }
+    if (p.hilly) (t.gbHills = t.gbHills || []).push(p);
+  }
+  var floor0 = C.floor;
+  C.floor = function (x, z) {
+    var t = C.at(x, z), H = t && t.gbHills; if (H) for (var i = 0; i < H.length; i++) { var p = H[i], c = p.cell(x, z); if (c >= 0 && p.R[c] !== 255 && p.Y[c]) return 0.15 + p.Y[c] / 100; } return floor0(x, z);
+  };
+  C.on('tile', function (t) { list.forEach(function (p) { if (p.J) patch(t, p); }); });
+
+  // ------------------------------------------------------------------ the ground
+  function ground(p) {
+    var b = p.J.b, cx = Math.round((b[0] + b[2]) / 2), cz = Math.round((b[1] + b[3]) / 2), V = [], X = [], n = 0, ang = p.J.ang || 0;
+    function vert(x, y, z, k, nx, ny, nz) { V.push(x, y, z, k, nx, ny, nz); return n++; }
+    function piece(m, y, rings, raw) {
+      var c = MAT[m] || MAT.conc, k = c[0] * 256 + Math.round(ang / 90 * 252), outer = [], holes = [], all = [], base = n, Y = 0.15 + y + (raw ? 0 : 0.016);
+      rings.forEach(function (r, j) { var q = []; for (var i = 0; i < r.length; i += 2) { var v = new T.Vector2(raw ? r[i] - cx : r[i] / 100 + b[0] - cx, raw ? r[i + 1] - cz : r[i + 1] / 100 + b[1] - cz); q.push(v); all.push(v); } if (j) holes.push(q); else outer = q; });
+      all.forEach(function (v) { vert(v.x, Y, v.y, k, 0, 1, 0); });
+      T.ShapeUtils.triangulateShape(outer, holes).forEach(function (f) { var A = all[f[0]], B = all[f[1]], D = all[f[2]], s = (B.x - A.x) * (D.y - A.y) - (B.y - A.y) * (D.x - A.x); X.push(base + f[0], base + (s > 0 ? f[2] : f[1]), base + (s > 0 ? f[1] : f[2])); });
+      // where it ends in a drop, its side
+      if (y > 0.02 && !raw) rings.forEach(function (r) { var l = r.length; for (var i = 0; i < l; i += 2) { var j = (i + 2) % l, x0 = r[i] / 100, z0 = r[i + 1] / 100, x1 = r[j] / 100, z1 = r[j + 1] / 100, L = Math.hypot(x1 - x0, z1 - z0); if (L < 0.05) continue; var ux = (x1 - x0) / L, uz = (z1 - z0) / L, mx = (x0 + x1) / 2 + b[0], mz = (z0 + z1) / 2 + b[1], lo = 1e9;
+        [1, -1].forEach(function (s) { for (var a = -0.4; a <= 0.4; a += 0.4) lo = Math.min(lo, p.y(mx + uz * s * 0.6 + ux * L * a, mz - ux * s * 0.6 + uz * L * a)); }); if (lo > Y - 0.05) continue;
+        var kk = MAT.conc[0] * 256, q = [vert(x0 + b[0] - cx, Y, z0 + b[1] - cz, kk, uz, 0, -ux), vert(x1 + b[0] - cx, Y, z1 + b[1] - cz, kk, uz, 0, -ux), vert(x1 + b[0] - cx, lo - 0.1, z1 + b[1] - cz, kk, uz, 0, -ux), vert(x0 + b[0] - cx, lo - 0.1, z0 + b[1] - cz, kk, uz, 0, -ux)]; X.push(q[0], q[1], q[2], q[0], q[2], q[3]); } });
+    }
+    p.J.g.forEach(function (g) { if (g[0] !== 'none') piece(g[0], g[1] / 100, g.slice(2)); }); (p.own.ground || []).forEach(function (g) { piece(g[0], g[1], [g[2]], true); });
+    if (!n) return; var buf = new ArrayBuffer(n * 12), S = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf); for (var i = 0; i < n; i++) { for (var j = 0; j < 3; j++) { S[i * 6 + j] = Math.round(V[i * 7 + j] * 64); N[i * 12 + 8 + j] = Math.round(V[i * 7 + 4 + j] * 127); } U[i * 6 + 3] = V[i * 7 + 3]; }
+    var r = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 4, m = G.ground({ v: buf, i: n > 65535 ? new Uint32Array(X) : new Uint16Array(X), n: n }, new T.Box3(new T.Vector3(-r, -4, -r), new T.Vector3(r, 12, r)));
+    m.material = groundMat(); m.name = 'park ' + p.id; m.position.set(cx, 0, cz); m.updateMatrix(); C.root.add(m); m.updateMatrixWorld(true); p.ground = m; p.tris = X.length / 3;
+  }
+  // (the tiles' own material, drawn a hair nearer, so that it lies on their ground at any distance)
+  var gm = null; function groundMat() { if (gm) return gm; var a = G.mat; gm = a.clone(); gm.onBeforeCompile = a.onBeforeCompile; gm.customProgramCacheKey = a.customProgramCacheKey; gm.defines = a.defines; gm.polygonOffset = true; gm.polygonOffsetFactor = -1.5; gm.polygonOffsetUnits = -6; return gm; }
+
+  // ------------------------------------------------------------------ its things
+  function h(x, z, k) { return RP.Flora.hash(x, z, k); }
+  // what grows in a bed: [how close (m), [model, share, scale, how much it varies, height] ...]. 'any': each bed takes one of the first few
+  var BEDS = K.BEDS = {
+    ivy: [0.85, ['ivybed', 0.86, 1.15, 0.4], ['fern', 0.08, 0.9, 0.3], ['pkhosta', 0.06, 1, 0.3]],
+    shrub: [1.15, ['bush', 0.3, 0.62, 0.35], ['pklow', 0.35, 1, 0.4], ['ivybed', 0.2, 1.2, 0.3], ['fern', 0.15, 1, 0.3]],
+    hosta: [0.8, ['pkhosta', 0.6, 1.05, 0.4], ['fern', 0.15, 0.9, 0.3], ['ivybed', 0.2, 1.1, 0.3], ['pkhydrangea', 0.05, 1, 0.2]],
+    flower: [0.75, ['bedWhite', 0.2, 1.1, 0.3], ['bedPink', 0.2, 1.1, 0.3], ['pklow', 0.2, 0.9, 0.3], ['pkhosta', 0.2, 0.9, 0.3], ['pkhydrangea', 0.2, 0.95, 0.3]],
+    hydrangea: [1.0, ['pkhydrangea', 0.55, 1.1, 0.3], ['pkhosta', 0.25, 1, 0.3], ['pklow', 0.2, 0.9, 0.3]],
+    grasses: [0.8, ['pkgrass', 0.6, 1.1, 0.5], ['tall', 0.15, 1, 0.4], ['weed', 0.15, 1.2, 0.4], ['pkcone', 0.1, 1, 0.3]],
+    clipped: [0.75, ['box', 0.9, 0.95, 0.15], ['ivybed', 0.1, 1, 0.2]], none: [9]
+  }, ANY = ['ivy', 'shrub', 'hosta', 'ivy', 'hydrangea', 'shrub', 'flower'];
+  function plant(p, S, ms) {
+    var J = p.J, b = J.b, low = RP.R.qname === 'low', k = low ? 1.7 : RP.R.qname === 'high' ? 0.9 : 1.05, end = performance.now() + ms, one = typeof J.bed === 'string' ? J.bed : null, some = J.bed instanceof Array ? J.bed : ANY;
+    for (; p.job < J.g.length; p.job++) {
+      if (performance.now() > end) return false; var g = J.g[p.job]; if (g[0] !== 'bed') continue; var q = g[2], x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, i, B = BEDS[one || some[Math.floor(h(q[0] + b[0], q[1] + b[1], 31) * 0.999 * some.length)]], st = B[0] * k * 100, y = 0.15 + g[1] / 100;
+      for (i = 0; i < q.length; i += 2) { x0 = Math.min(x0, q[i]); x1 = Math.max(x1, q[i]); z0 = Math.min(z0, q[i + 1]); z1 = Math.max(z1, q[i + 1]); }
+      for (var z = z0 + st * 0.4; z < z1; z += st) for (var x = x0 + st * 0.4; x < x1; x += st) {
+        var a = b[0] + (x + (h(x, z, 1) - 0.5) * st * 0.8) / 100, c = b[1] + (z + (h(z, x, 2) - 0.5) * st * 0.8) / 100, o = p.cell(a, c); if (o < 0 || p.I[o] !== p.job + 1 || p.I[p.cell(a + 0.35, c)] !== p.job + 1 || p.I[p.cell(a - 0.35, c)] !== p.job + 1 || p.I[p.cell(a, c + 0.35)] !== p.job + 1 || p.I[p.cell(a, c - 0.35)] !== p.job + 1) continue;
+        var u = h(a, c, 3), n = 1; while (n < B.length - 1 && u > B[n][1]) { u -= B[n][1]; n++; } var e = B[n]; if (!e) continue; var s = e[2] * (1 - e[3] / 2 + e[3] * h(a, c, 4)), v = 0.85 + 0.3 * h(a, c, 5); S.add(e[0], a, y, c, h(a, c, 6) * TAU, s, s, P.tint(v * (0.94 + 0.12 * h(a, c, 7)), v, v * 0.95));
+      }
+    }
+    return true;
+  }
+  var P = RP.Pool, SEG = { fence: ['pkfence', 2.2, 1.2], low: ['pklowrail', 2.0, 0.45], iron: ['pkiron', 2.4, 2.2], link: ['pklink', 3.0, 3.0], chain: ['pkchain', 2.0, 0.7], post: ['pkpost', 2.0, 0.9], bal: ['pkbal', 1.5, 0.9], hoop: ['pkhoop', 1.2, 0.35], rail: ['pkrail', 2.0, 1.1] };
+  K.SEG = SEG;
+  // a line of railing between two points
+  K.run = function (p, S, kind, x0, z0, x1, z1, y, hh) {
+    var s = SEG[kind], L = Math.hypot(x1 - x0, z1 - z0); if (L < 0.35) return; var n = Math.max(1, Math.round(L / s[1])), l = L / n, yaw = Math.atan2(-(z1 - z0), x1 - x0); for (var i = 0; i < n; i++) { var t = (i + 0.5) / n; S.add(s[0], x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t, yaw, l / s[1], (hh || s[2]) / s[2]); }
+    if ((hh || s[2]) > 0.3) K.solid(p, { x: (x0 + x1) / 2, z: (z0 + z1) / 2, hx: L / 2, hz: kind === 'bal' ? 0.17 : 0.04, y0: y - 0.4, y1: y + (hh || s[2]), yaw: yaw, mat: kind === 'bal' ? 'stone' : 'metal', see: kind !== 'bal' });
+  };
+  K.solid = function (p, b) { b.kind = b.kind || 'street'; p.boxes.push(b); return b; };
+  function things(p, S) {
+    var J = p.J, b = J.b, i, own = p.own, near = {}, F = RP.Flora, X = function (v) { return b[0] + v / 100; }, Z = function (v) { return b[1] + v / 100; };
+    // street trees the City counted too stand there already
+    for (var k in C.tiles) { var t = C.tiles[k], A = t.props[0]; if (A && t.x0 < b[2] && t.x0 + 256 > b[0] && t.z0 < b[3] && t.z0 + 256 > b[1]) for (i = 0; i < A.length; i += 6) near[Math.floor(A[i] / 3) + '_' + Math.floor(A[i + 2] / 3)] = 1; }
+    J.t.forEach(function (a) {
+      var x = X(a[1]), z = Z(a[2]), i = Math.floor(x / 3), j = Math.floor(z / 3), u, v; for (u = -1; u < 2; u++) for (v = -1; v < 2; v++) if (near[(i + u) + '_' + (j + v)]) return; if (own.noTree && own.noTree(x, z)) return;
+      var H = a[3] / 10, y = p.y(x, z); F.addTree(S, a[0], x, y - 0.02, z, h(x, z, 8) * TAU, H, 1, J.t.length > 90 ? 'w' : ''); K.solid(p, { x: x, z: z, hx: 0.013 * H, hz: 0.013 * H, y0: y - 0.5, y1: y + 3.2, yaw: 0.4, mat: 'wood', cover: true });
+    });
+    J.e.forEach(function (a) { var x = X(a[0]), z = Z(a[1]), y = p.y(x, z), w = a[2] / 57.2958; S.add(own.bench || 'parkbench', x, y, z, w, 0.9); p.seats.push([x, y, z, w]); K.solid(p, { x: x, z: z, hx: 1.02, hz: 0.27, y0: y, y1: y + 0.6, yaw: w, mat: 'wood' }); });
+    J.l.forEach(function (l) {
+      var q = l[4], hh = l[1] / 100, y = 0.15 + l[2] / 100, i, j; if (l[0] === 'wall' || l[0] === 'kerb') { p.walls.push(l); return; }
+      if (l[0] === 'hedge') { for (i = 0; i + 3 < q.length; i += 2) { var dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1], L = Math.hypot(dx, dz) / 100, n = Math.max(1, Math.round(L / 0.62)); for (j = 0; j < n; j++) { var x = X(q[i] + dx * (j + 0.5) / n), z = Z(q[i + 1] + dz * (j + 0.5) / n); S.add('box', x, y, z, j * 2.1, 0.95, hh / 0.86); } K.solid(p, { x: X(q[i] + dx / 2), z: Z(q[i + 1] + dz / 2), hx: L / 2, hz: 0.3, y0: y, y1: y + hh, yaw: Math.atan2(-dz, dx), mat: 'dirt' }); } return; }
+      for (i = 0; i + 3 < q.length; i += 2) K.run(p, S, l[0] === 'fence' && hh > 1.7 ? 'iron' : l[0], X(q[i]), Z(q[i + 1]), X(q[i + 2]), Z(q[i + 3]), y, hh);
+    });
+    var L = [], U = J.p; function each(n, f) { var a = U[n]; if (a) for (var i = 0; i < a.length; i += 3) { var x = X(a[i]), z = Z(a[i + 1]); f(x, p.y(x, z), z, a[i + 2] / 57.2958); } }
+    each('lamp', function (x, y, z) { S.add(own.lamp || 'parklamp', x, y, z, h(x, z, 9) * TAU); L.push(x, y + 3.1, z, 2); K.solid(p, { x: x, z: z, hx: 0.12, hz: 0.12, y0: y, y1: y + 2.9, mat: 'metal' }); });
+    each('bin', function (x, y, z) { S.add('basket', x, y, z, 0); K.solid(p, { x: x, z: z, hx: 0.28, hz: 0.28, y0: y, y1: y + 0.86, mat: 'metal' }); });
+    each('drink', function (x, y, z, w) { S.add('pkdrink', x, y, z, w); K.solid(p, { x: x, z: z, hx: 0.2, hz: 0.2, y0: y, y1: y + 0.95, mat: 'stone' }); });
+    each('picnic', function (x, y, z) { S.add('pkchess', x, y, z, h(x, z, 5) * TAU); K.solid(p, { x: x, z: z, hx: 0.38, hz: 0.38, y0: y, y1: y + 0.76, mat: 'stone' }); });
+    each('flag', function (x, y, z) { S.add('pkflag', x, y, z, 0.5); K.solid(p, { x: x, z: z, hx: 0.12, hz: 0.12, y0: y, y1: y + 12, mat: 'metal' }); });
+    each('bollard', function (x, y, z) { S.add('pkbollard', x, y, z, 0); K.solid(p, { x: x, z: z, hx: 0.11, hz: 0.11, y0: y, y1: y + 0.95, mat: 'metal' }); });
+    each('block', function (x, y, z) { S.add('granite', x, y, z, h(x, z, 5) * 0.2); K.solid(p, { x: x, z: z, hx: 0.6, hz: 0.3, y0: y, y1: y + 0.5, mat: 'stone' }); });
+    if (own.things) own.things(S, p, L); p.lamps = L;
+  }
+  K.lampAt = function (S, p, L, x, z, yaw) { var y = p.y(x, z); S.add(p.own.lamp || 'parklamp', x, y, z, yaw || 0); L.push(x, y + 3.1, z, 2); K.solid(p, { x: x, z: z, hx: 0.12, hz: 0.12, y0: y, y1: y + 2.9, mat: 'metal' }); };
+  // spread models over a box, on some materials only, jittered but always the same: step apart, share of the places taken; keep: [[x, z, r] ...] stays free
+  K.scatter = function (p, S, models, x0, z0, x1, z1, step, share, mats, keep, o) {
+    o = o || {}; for (var x = x0; x < x1; x += step) for (var z = z0; z < z1; z += step) { var u = x + (h(x, z, 11) - 0.5) * step * 0.7, v = z + (h(x, z, 12) - 0.5) * step * 0.7, q = h(x, z, 13), r = o.r || 0.6; if (q > share) continue; if (mats && [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].some(function (e) { return mats.indexOf(p.mat(u + e[0], v + e[1])) < 0; })) continue; if (keep && keep.some(function (c) { return c.length === 4 ? u > c[0] && v > c[1] && u < c[2] && v < c[3] : Math.hypot(c[0] - u, c[1] - v) < c[2]; })) continue;
+      var m = models[Math.floor(q / share * 0.999 * models.length)], y = p.y(u, v), w = o.yaw != null ? o.yaw + (h(x, z, 14) - 0.5) * (o.turn == null ? 0.6 : o.turn) : h(x, z, 14) * TAU; S.add(m, u, y, v, w); if (/set|chess|stall/.test(m)) K.solid(p, { x: u, z: v, hx: 0.3, hz: 0.3, y0: y, y1: y + 0.72, yaw: w, mat: 'metal' }); }
+  };
+  // the lamps join the tile's own in what the night lights (night.js: x, z, dx, dz, reach, height, radius, foot, colour, seed)
+  function light(p, t) {
+    var q = [], i, L = p.lamps, o = t.night.lamps; for (i = 0; i < L.length; i += 4) if (L[i] >= t.x0 && L[i] < t.x0 + 256 && L[i + 2] >= t.z0 && L[i + 2] < t.z0 + 256) { var s = h(L[i], L[i + 2], 9); q.push(L[i], L[i + 2], 0, 1, 0, 3.2, 13, L[i + 1] - 3.1, 0.62, 0.45, 0.27, s * 0.98); }
+    if (!q.length) return; var A = new Float32Array(o.length + q.length); A.set(o); A.set(q, o.length); t.night.lamps = A;
+  }
+
+  // ------------------------------------------------------------------ walls and steps, with the kit
+  function walls(k, p) {
+    var J = p.J, b = J.b, own = p.own, st = own.stone || 'pkGranite';
+    p.walls.forEach(function (l) {
+      var q = l[4].map(function (v, i) { return b[i & 1] + v / 100; }), hh = l[1] / 100, y = 0.15 + l[2] / 100, kerb = l[0] === 'kerb', w = kerb ? 0.075 : hh > 1.4 ? 0.22 : 0.2; K.wall(k, q, y - 0.3, y + hh, w, kerb ? 'pkKerb' : st, !!l[3], kerb ? 0 : 0.05);
+      if (hh > 0.32) for (var i = 0; i + 3 < q.length; i += 2) { var dx = q[i + 2] - q[i], dz = q[i + 3] - q[i + 1]; k.solid(q[i] + dx / 2, q[i + 1] + dz / 2, Math.hypot(dx, dz) / 2 + w * 0.7, w, y - 0.3, y + hh, Math.atan2(-dz, dx)); }
+    });
+    J.s.forEach(function (s) { K.stairs(k, b[0] + s[0] / 100, b[1] + s[1] / 100, b[0] + s[2] / 100, b[1] + s[3] / 100, s[4] / 100, 0.15 + s[5] / 100, 0.15 + s[6] / 100, s[7], st); });
+  }
+  // a wall along a line of points, w to each side, with a coping that stands out by c
+  K.wall = function (k, q, y0, y1, w, s, closed, c) {
+    var n = q.length / 2, i, A = [[], []], cp = c ? Math.min(0.16, (y1 - y0) * 0.3) : 0; if (closed && Math.hypot(q[0] - q[n * 2 - 2], q[1] - q[n * 2 - 1]) < 0.02) n--;
+    for (i = 0; i < n; i++) {
+      var a = closed ? (i + n - 1) % n : Math.max(0, i - 1), e = closed ? (i + 1) % n : Math.min(n - 1, i + 1), d1 = dir(q, a, i), d2 = dir(q, i, e); if (!closed && i === 0) d1 = d2; if (!closed && i === n - 1) d2 = d1;
+      var nx = -(d1[1] + d2[1]), nz = d1[0] + d2[0], l = 1 / Math.max(0.5, 1 + d1[0] * d2[0] + d1[1] * d2[1]); A[0].push([q[i * 2] + nx * l * w, q[i * 2 + 1] + nz * l * w, nx * l, nz * l]); A[1].push([q[i * 2] - nx * l * w, q[i * 2 + 1] - nz * l * w, -nx * l, -nz * l]);
+    }
+    for (i = 0; i < (closed ? n : n - 1); i++) {
+      var j = (i + 1) % n, L0 = A[0][i], L1 = A[0][j], R0 = A[1][i], R1 = A[1][j]; side(k, L0, L1, y0, y1, cp, c, s); side(k, R1, R0, y0, y1, cp, c, s);
+      var o = c || 0; quad(k, [L0[0] + L0[2] * o, y1, L0[1] + L0[3] * o], [L1[0] + L1[2] * o, y1, L1[1] + L1[3] * o], [R1[0] + R1[2] * o, y1, R1[1] + R1[3] * o], [R0[0] + R0[2] * o, y1, R0[1] + R0[3] * o], s, { n: [0, 1, 0], plain: true });
+    }
+    if (!closed && n > 1) { endcap(k, A[1][0], A[0][0], y0, y1, s); endcap(k, A[0][n - 1], A[1][n - 1], y0, y1, s); }
+  };
+  // (four corners in any order round, facing n)
+  function quad(k, a, b, c, d, s, o) { var u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = o.n; if ((u[1] * v[2] - u[2] * v[1]) * n[0] + (u[2] * v[0] - u[0] * v[2]) * n[1] + (u[0] * v[1] - u[1] * v[0]) * n[2] < 0) k.quad(b, a, d, c, s, o); else k.quad(a, b, c, d, s, o); }
+  K.quad = quad;
+  function dir(q, a, b) { var x = q[b * 2] - q[a * 2], z = q[b * 2 + 1] - q[a * 2 + 1], l = Math.hypot(x, z) || 1; return [x / l, z / l]; }
+  function out(a, b, m) { var x = b[0] - a[0], z = b[1] - a[1], l = Math.hypot(x, z) || 1, n = [-z / l, 0, x / l]; return n[0] * m[2] + n[2] * m[3] < 0 ? [-n[0], 0, -n[2]] : n; }
+  function side(k, a, b, y0, y1, cp, c, s) {
+    var n = out(a, b, a), f = function (p, o, y) { return [p[0] + p[2] * o, y, p[1] + p[3] * o]; }; if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01) return; quad(k, f(a, 0, y0), f(b, 0, y0), f(b, 0, y1 - cp), f(a, 0, y1 - cp), s, { n: n, plain: true });
+    if (cp) { quad(k, f(a, c, y1 - cp), f(b, c, y1 - cp), f(b, c, y1), f(a, c, y1), s, { n: n, plain: true }); quad(k, f(a, 0, y1 - cp), f(b, 0, y1 - cp), f(b, c, y1 - cp), f(a, c, y1 - cp), s, { n: [0, -1, 0], plain: true }); }
+  }
+  function endcap(k, a, b, y0, y1, s) { var x = b[0] - a[0], z = b[1] - a[1], l = Math.hypot(x, z) || 1; quad(k, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], s, { n: [-z / l, 0, x / l], plain: true }); }
+  // a flight: its top edge from x0, z0 to x1, z1, going down over `run` metres on the right-hand side as you walk along it with +z toward you
+  K.stairs = function (k, x0, z0, x1, z1, run, y0, y1, n, s) {
+    var dx = x1 - x0, dz = z1 - z0, l = Math.hypot(dx, dz), nx = -dz / l, nz = dx / l, r = run / n, h = (y1 - y0) / n, i; for (i = 0; i < n; i++) { var a = r * i, b = r * (i + 1), y = y1 - h * i;
+quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x1 + nx * a, y, z1 + nz * a], [x0 + nx * a, y, z0 + nz * a], 'pkRiser', { n: [nx, 0, nz], plain: true });   // (a riser stands in its nosing's shade)
+      quad(k, [x0 + nx * b, y - h, z0 + nz * b], [x1 + nx * b, y - h, z1 + nz * b], [x1 + nx * a, y - h, z1 + nz * a], [x0 + nx * a, y - h, z0 + nz * a], s, { n: [0, 1, 0], plain: true }); }
+  };
+  K.styles = function () {
+    var S = RP.Landmarks.style, D = function (n, o) { S(n, Object.assign({ kind: 0 }, o)); };
+    D('pkGranite', { tex: 'stone', wall: '#9a948a', rough: 0.75, jw: 1.5, jh: 0 }); D('pkRiser', { tex: 'stone', wall: '#5e5a54', rough: 0.9 }); D('pkKerb', { tex: 'stone', wall: '#8d8983', rough: 0.8, jw: 1.2 }); D('pkBrown', { tex: 'stone', wall: '#8f7355', rough: 0.85, jw: 1.2, jh: 0.45 }); D('pkPink', { tex: 'stone', wall: '#a88577', rough: 0.55, jw: 1.4 }); D('pkSchist', { tex: 'rock', wall: '#6f6a60', rough: 0.95, jw: 0.7, jh: 0.35 });
+    D('pkGraniteP', { tex: 'stone', wall: '#9a948a', rough: 0.7 }); D('pkMarble', { tex: 'stucco', wall: '#d6d0c2', rough: 0.55, grit: 0.7 }); D('pkBronze', { tex: 'stucco', wall: '#3d4a40', rough: 0.45, metal: 0.55, grit: 0.7 }); D('pkBronzeD', { tex: 'stucco', wall: '#3a3128', rough: 0.38, metal: 0.7, grit: 0.5 }); D('pkGold', { tex: 'stucco', wall: '#e0b04c', rough: 0.32, metal: 1, grit: 0.25 });
+    D('pkGreen', { tex: 'stucco', wall: '#22412f', rough: 0.45, grit: 0.4 }); D('pkIron', { tex: 'stucco', wall: '#1c1f1e', rough: 0.5, metal: 0.3, grit: 0.4 }); D('pkWhite', { tex: 'stucco', wall: '#e6e3da', rough: 0.6, grit: 0.5 }); D('pkWood', { tex: 'planks', wall: '#8a6b4a', rough: 0.85 }); D('pkTeak', { tex: 'planks', wall: '#a08a6c', rough: 0.85 }); D('pkSlate', { tex: 'tar', wall: '#4b5054', rough: 0.8 }); D('pkCopper', { tex: 'stucco', wall: '#6f9484', rough: 0.7, grit: 0.8 }); D('pkRed', { tex: 'stucco', wall: '#8c2f27', rough: 0.5, grit: 0.4 }); D('pkCream', { tex: 'stucco', wall: '#dccfae', rough: 0.55, grit: 0.4 }); D('pkBlue', { tex: 'stucco', wall: '#3f5f7a', rough: 0.5, grit: 0.4 }); D('pkSteel', { tex: 'stucco', wall: '#a9adae', rough: 0.35, metal: 0.9, grit: 0.35 }); D('pkConc', { tex: 'concrete', wall: '#a8a49a', rough: 0.85 }); D('pkBrick', { tex: 'brick', wall: '#8a4d3b', rough: 0.9 }); D('pkRock', { tex: 'rock', wall: '#75706a', rough: 0.95 });
+    S('pkGlow', { kind: 4, sp: '#e9dcc0', tex: 'stucco', wall: '#ffe2b0', glow: 2.2, grit: 0 }); S('pkGlass', { kind: 1, bay: 1.4, fh: 3, w: 1.34, h: 2.9, sill: 0.05, n: 1, mw: 0.05, dep: 0.03, px: 1, py: 1, fr: 0.03, wall: '#2b2e2c', mu: '#2b2e2c', tex: 'stucco', e: 0, bl: 0, lit: 2.5, f0: 0.1, grit: 0.3 }); S('pkWin', { kind: 1, bay: 2.2, fh: 3.2, w: 1.2, h: 2.1, sill: 0.8, px: 2, py: 2, wall: '#cfc5b1', mu: '#26332b', tex: 'stone', jw: 1.2, jh: 0.45, e: 0.4, bl: 0.1 });
+  };
+
+  // ------------------------------------------------------------------ coming and going
+  function dist(p, f) { var b = p.b; return Math.hypot(Math.max(0, b[0] - f.x, f.x - b[2]), Math.max(0, b[1] - f.z, f.z - b[3])); }
+  function tilesIn(p) { for (var x = Math.floor(p.b[0] / 256); x * 256 < p.b[2]; x++) for (var z = Math.floor(p.b[1] / 256); z * 256 < p.b[3]; z++) if (C.listed(x * 256 + 1, z * 256 + 1) && !C.at(x * 256 + 1, z * 256 + 1)) return false; return true; }
+  function fetchIt(p) { p.state = 1; fetch(DIR + p.id + '.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (J) { p.J = J; p.own = K.own[p.id] || {}; raster(p); for (var k in C.tiles) patch(C.tiles[k], p); if (RP.Park && RP.Park.stale) RP.Park.stale(); p.state = 2; }, function (e) { p.state = 9; console.error('park ' + p.id, e); }); }
+  function away(p) {   // its drawn part; the data stay
+    if (p.ground) { C.root.remove(p.ground); p.ground.geometry.dispose(); p.ground = null; } P.drop('pk ' + p.id); P.farDrop('pk ' + p.id); undo(p); for (var i = 0; i < p.cells.length; i++) if (p.cells[i].on) RP.W.drop(p.cells[i].on); p.cells = []; p.boxes = []; p.seats = []; p.state = 2;
+    for (var k in C.tiles) if (C.tiles[k].gbLit) delete C.tiles[k].gbLit[p.id];
+  }
+  function undo(p) { if (p.mesh) { RP.Landmarks.root.remove(p.mesh); p.mesh.geometry.dispose(); p.mesh = null; } if (p.kit) { p.cells = p.cells.filter(function (c) { if (c.kit && c.on) RP.W.drop(c.on); return !c.kit; }); p.kit = null; } if (p.live && p.own.gone) p.own.gone(p); p.live = false; p.step = 0; }
+  // solid things by squares of 64 m
+  function cells(p, l, kit) { var Q = {}; l.forEach(function (b) { var a = Math.floor(b.x / 64), c = Math.floor(b.z / 64), q = Q[a + '_' + c] || (Q[a + '_' + c] = { x: a * 64 + 32, z: c * 64 + 32, b: [], on: null, kit: kit }); q.b.push(b); }); for (var k in Q) p.cells.push(Q[k]); }
+  function work(p, ms) {   // one step of the way there; true when there is more
+    var L = RP.Landmarks;
+    if (p.state === 2) { p.set = P.set(); p.boxes = []; p.seats = []; p.cells = []; p.walls = []; p.job = 0; things(p, p.set); p.state = 3; return true; }
+    if (p.state === 3) { if (plant(p, p.set, ms)) p.state = 4; return true; }
+    if (p.state === 4) { ground(p); p.state = 5; return true; }
+    if (p.state === 5) { P.put('pk ' + p.id, p.set); P.farPut('pk ' + p.id, p.set); cells(p, p.boxes, false); p.set = null; p.boxes = []; p.state = 6; return true; }
+    if (p.state === 6 && p.want && L && L.root) {
+      if (!p.kit) { p.kit = new L.Kit(null, 511); p.kit.i = L.uFar ? 511 : 255;   /* (nobody's number: never hidden) */ p.kit.lm = { i: 0 }; p.kit.solids = []; p.steps = [walls].concat(p.own.build || []); p.step = 0; }
+      if (p.step < p.steps.length) { try { p.kit.at(); p.kit.flood = null; p.kit.far(false); p.steps[p.step](p.kit, p); } catch (e) { console.error('park ' + p.id, e); } p.step++; return true; }
+      if (!p.live) { if (p.kit.n) { var m = p.mesh = new T.Mesh(p.kit.geometry(), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = true; m.name = 'park ' + p.id; L.root.add(m); } p.ktris = p.kit.X.length / 3; cells(p, p.kit.solids, true); p.kit = { done: 1, n: 0 }; p.live = true; if (p.own.here) p.own.here(p); return true; }
+    }
+    return false;
+  }
+  var last = 0;
+  function frame(dt) {
+    var f = RP.G.focus; if (!f || !P.ready) return; var now = performance.now(), i, p, d, all = RP.CityLight && RP.CityLight.now, R = Math.min(C.reach[0], REACH[RP.R.qname] || 700), best = null, k; K.busy = 0;
+    if (now - last > 200 || all) {
+      last = now; K.seats = [];
+      for (i = 0; i < list.length; i++) {
+        p = list[i]; d = p.d = dist(p, f); if (d < R + 60 && !p.state) fetchIt(p); if (p.state > 2 && d > R + 160) away(p); if (p.live && d > p.near + 70) undo(p); p.want = d < p.near + (p.live ? 70 : 0); if (p.state > 5) for (k in C.tiles) { var t = C.tiles[k]; if (t.night && t.night.lamps && !(t.gbLit && t.gbLit[p.id]) && t.x0 < p.b[2] && t.x0 + 256 > p.b[0] && t.z0 < p.b[3] && t.z0 + 256 > p.b[1]) { (t.gbLit = t.gbLit || {})[p.id] = 1; light(p, t); } }
+        if (d < 60 && p.seats) K.seats = K.seats.concat(p.seats);
+        if (RP.W && RP.W.boxes && p.cells) p.cells.forEach(function (c) { var e = Math.hypot(Math.max(0, Math.abs(c.x - f.x) - 32), Math.max(0, Math.abs(c.z - f.z) - 32)); if (e < 90 && !c.on) c.on = c.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (e > 150 && c.on) { RP.W.drop(c.on); c.on = null; } });
+      }
+    }
+    for (i = 0; i < list.length; i++) { p = list[i]; if (p.state === 1 && p.d < 300) K.busy++; if (p.state > 1 && p.state < 7 && (p.state < 6 || p.want && !p.live) && p.d < R && (p.state > 2 || tilesIn(p)) && (!best || p.d < best.d)) best = p; }
+    if (best) { K.busy++; var end = now + (all ? 60 : K.MS); do { if (!work(best, all ? 1000 : K.MS)) break; } while (performance.now() < end); }
+    for (i = 0; i < list.length; i++) { p = list[i]; if (p.live && p.own.live) p.own.live(p, RP.windU.value, dt); }
+    if (K.time) K.time(RP.windU.value); C.missing += K.busy;   // (whoever waits for the city to be complete waits for this too)
+    // blades of grass stand on the ground where you are, if the lawn is raised
+    var g = RP.Park && RP.Park.grass && RP.Park.grass.mesh; if (g && g.visible) { p = K.at(f.x, f.z); var y = p && p.hilly && p.own.grass != null ? p.own.grass : 0; if (y) { g.position.y = y; g.updateMatrix(); g.updateMatrixWorld(true); } }
+  }
+
+  // ------------------------------------------------------------------ into the game
+  // (the models go into the Streets' pools, which are filled once, so they are made with theirs)
+  if (RP.Park && RP.Park.jobs) { var jobs0 = RP.Park.jobs; RP.Park.jobs = function () { return jobs0().concat(K.models ? K.models() : []); }; }
+  RP.sys.add('parks', {
+    order: 13,
+    load: function () { if (RP.Landmarks) K.styles(); return fetch(DIR + 'index.json?v=' + VERSION).then(function (r) { return r.json(); }).then(function (I) { for (var id in I) { var p = new Park(id, I[id]); p.cells = []; p.seats = []; list.push(p); K.by[id] = p; (p.own.cut || []).forEach(function (c, i) { C.cut('pk-' + id + i, c[0], c[1], c[2] || 3); }); if (RP.Park && RP.Park.OFF) p.off.forEach(function (o) { RP.Park.OFF.push(o); }); } }); },
+    frame: frame
+  });
 })();
