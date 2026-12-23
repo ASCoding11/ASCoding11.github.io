@@ -154,7 +154,7 @@ kbd{font:600 15px/1.2 var(--f);background:rgba(238,240,236,.13);border-radius:3p
 #card small{font:500 19px/1 var(--f);color:var(--lamp-2)} #card b{font:600 54px/1 var(--f-head);letter-spacing:-.035em;margin:8px 0 8px -3px} #card span{font-size:19px;font-weight:500}
 /* the map and what stands beside it */
 #bl{position:absolute;left:var(--l);bottom:var(--b)} #minimap{display:block;width:216px;height:216px}
-#by{position:absolute;left:0;bottom:100%;margin-bottom:12px;width:max-content;max-width:300px;display:flex;flex-direction:column;gap:8px} #by>*{opacity:0;transition:opacity .35s} #by>:not(.on){position:absolute;bottom:0} #by>.on{opacity:1}
+#by{position:absolute;left:0;bottom:100%;margin-bottom:12px;width:max-content;max-width:300px;display:flex;flex-direction:column;gap:8px} #by>*{opacity:0;transition:opacity .35s} #by>:not(.on){position:absolute;bottom:0} #by>.on{opacity:1} #way.on~#here:not(.on),#here.on~#way:not(.on){transition-duration:.06s}   /* (the one that goes lies on the one that stays) */
 #way{display:grid;grid-template-columns:44px auto;gap:0 12px;align-items:center;background:var(--plate);border-radius:3px;padding:9px 16px 10px 9px;text-shadow:none} #way i{grid-row:1/3;width:44px;height:44px;color:var(--lamp)} #way svg{display:block;width:44px;height:44px;stroke-width:2.3} #way b{font:600 24px/1.05 var(--f-head);font-variant-numeric:tabular-nums} #way span{font-size:16px;line-height:1.2} #way:has(span:empty) b{grid-row:1/3} #way.near b{color:var(--lamp-2)}
 #here{width:max-content;max-width:min(420px,40vw)} #here b{display:block;font:600 24px/1.1 var(--f-head)} #here span{font-size:16px;font-weight:500;color:rgba(238,240,236,.9)} #way.on~#here{order:-1}
 #stealthTag{font:600 16px/1 var(--f)}
@@ -321,7 +321,7 @@ body.touch #tel{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px +
 #tel .lr:not(:has(>span))>b{grid-row:1/3} #tel .lr:not(:has(>span))>em{grid-row:1/3}
 body.touch #touch .tb{scale:var(--ts,1)} @media (max-width:760px){ .binds.binds{columns:1} }
 #hint{position:fixed;z-index:10;right:max(24px,env(safe-area-inset-right));bottom:calc(176px*var(--ui,1));max-width:min(400px,60vw);display:flex;align-items:center;gap:6px;padding:11px 16px 11px 12px;background:rgba(12,17,22,.8);border-radius:3px;font:500 calc(17px*var(--ui,1))/1.3 var(--f);color:var(--chalk);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility 0s .25s;pointer-events:none} #hint.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s} #hint kbd{background:var(--chalk);color:var(--night)} #hint span{margin-left:6px} body:is(.inmenu,.phone,.shooting) #hint,[data-hud=off] #hint{display:none}
-body.touch #hint{bottom:auto;right:auto;left:50%;translate:-50% 0;top:calc(256px + env(safe-area-inset-top));width:max-content;max-width:min(320px,84vw);font-size:16px;padding:9px 14px} body.touch #hint span{margin:0} @media (orientation:landscape){ body.touch #hint{left:max(66vw,calc(var(--l) + 124px + min(280px,33vw) + 12px + 14vw));top:calc(66px + env(safe-area-inset-top));max-width:25vw} }
+body.touch #hint{bottom:auto;right:auto;left:50%;translate:-50% 0;top:calc(272px + env(safe-area-inset-top));width:max-content;max-width:min(320px,84vw);font-size:16px;padding:9px 14px} body.touch #hint span{margin:0} @media (orientation:landscape){ body.touch #hint{left:max(66vw,calc(var(--l) + 124px + min(280px,33vw) + 12px + 14vw));top:calc(66px + env(safe-area-inset-top));max-width:25vw} }
 
 /* the radio's own strip (js/radio.js): never over a menu, and under the round map where the screen is narrow */
 body.inmenu #radioTag,body.inmenu #radioBtn{display:none!important}
@@ -351,7 +351,7 @@ body.touch [data-lang-toggle] button{min-height:44px;min-width:48px}
 [data-hud=off] #place,#card.on~#place{opacity:0!important}
 body.touch #place{top:calc(var(--t) + 130px);max-width:44vw} body.touch #place b{font-size:22px} body.touch #place span{font-size:14.5px}
 @media (orientation:landscape) and (max-height:520px){ body.touch #place{top:calc(var(--t) + 212px)} } @media (orientation:landscape){ body.touch.driving #place{margin-left:84px} body.touch:has(#place.on) #radioTag{opacity:0!important} }   /* (under the speed: beside it lie the turn sign and the radio) */
-@media (orientation:portrait){ body.touch #place{top:calc(var(--t) + 244px);max-width:80vw} }
+@media (orientation:portrait){ body.touch #hud:has(#card.on) #callout{opacity:0!important} body.touch #place{top:calc(var(--t) + 244px);max-width:80vw} }
 
 /* the map's card stands on the right: a small picture of the famous ones, and the turns when you are going there */
 #mpPic{grid-row:1;grid-column:1/-1!important;width:calc(100% + 36px);margin:-16px -16px 8px -20px;height:auto;max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:3px 3px 0 0;background:#1a232b} #mpPic[hidden],#mpTurns[hidden]{display:none}
