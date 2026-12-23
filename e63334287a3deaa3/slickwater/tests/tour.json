@@ -507,5 +507,6 @@
 {"area": "villages", "name": "Second Avenue and St Mark's Place, the corner newsstand", "at": [1416, 1.8, 2943, 235, 8]},
 {"area": "villages", "name": "Second Avenue and 9th Street, the diner", "at": [1430, 1.8, 2856, 150, 6]},
 {"area": "villages", "name": "Avenue A and 7th Street, the painted wall", "at": [1880, 1.8, 3009, 165, 8]},
+{"area": "villages", "name": "Washington Square Village, the garden between the slabs", "at": [738, 3.9, 3408, 2, 4]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
