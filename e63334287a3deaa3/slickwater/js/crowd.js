@@ -6,7 +6,11 @@
  *
  *   var h = RP.Crowd.add({ x, y, z, yaw, act: 'walk', speed: 1.3, kind: 'guest', body: 'nym02', tint })   somebody (all but x, z may be left out)
  *       body: left out, the one seen least near there. Move them yourself: h.pos (feet), h.yaw, h.speed (m/s), h.act:
- *       'walk' (stands still at speed 0; runs above 2.8), 'stand', 'chat', 'phone', 'text', 'cower'
+ *       'walk' (stands still at speed 0; runs above 2.8), 'stand', 'chat', 'phone', 'text', 'cower', and any act of
+ *                  js/motion.js: 'lean', 'leanText', 'sit', 'film', 'handsUp' (the others are only seen near you: far away they stand)
+ *       h.carry    what they carry (js/motion.js), null for nothing; left out of add(), some have a coffee or a bag
+ *       h.brolly   has an umbrella, and puts it up when it rains (left out: six in ten)
+ *       h.style    how they walk (actor.gait)
  *       h.actor    the full actor while they are near, else null. h.onNear(h, actor), h.onFar(h, actor): told when that changes
  *       h.own      set it while something else moves the actor (RP.AI.spawnCiv(spot, { actor: h.actor })): this file then leaves it
  *                  alone, and keeps it. Set it back to false, with h.pos and h.yaw right, to give it back
@@ -20,7 +24,7 @@
   var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 160, near: 0, drawn: 0 }, W = 256, NB = 67;
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
   var Q = { low: [5, 13, 16, 90], medium: [14, 21, 30, 150], high: [22, 30, 42, 200] };
-  var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3 };
+  var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 }, STYLES = ['own', 'own', 'cool', 'brisk', 'stroll'];
   var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0;
 
   // ------------------------------------------------------------------ poses: 67 bones by 3 numbers of 4 a row, one row a moment
@@ -28,7 +32,7 @@
     var a = new RP.Chars.Actor(name, { body: name }), n = ACTS[act], gait = act === 'walk' || act === 'run', v = act === 'run' ? 4.6 : 1.35, D = bones.image.data, inv = new T.Matrix4(), m = new T.Matrix4(), i, b, R = REF[sex];
     a.lodLevel = 2; a.root.position.set(0, 0, 0); a.noFootIK = true; var was = RP.Faces; var cam = RP.R.camera; RP.R.camera = null; RP.Faces = null;
     try {
-      if (!gait) a.setIdle(act === 'stand' ? null : act === 'chat' ? (sex === 'f' ? 'talkF' : 'talk') : act === 'text' ? (sex === 'f' ? 'textF' : 'text') : act, 0);
+      if (!gait) a.act(act, { fade: 0, start: 0 });
       a.drive({ speed: gait ? v : 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: act === 'run' ? 1 : 0, turnRate: 0 });
       for (i = 0; i < 90; i++) a.update(1 / 60);
       var take = function (row, k) {      // k: how much of it (the end of a long clip runs over into its beginning)
@@ -115,15 +119,16 @@
     C.TINTS = [null].concat(RP.Chars.CLOTH || []); C.tints = []; for (i = 0; i < 8; i++) C.tints.push(C.TINTS[i] ? RP.col(C.TINTS[i]) : new T.Color(1, 1, 1));
     cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
     var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 2600, nb * 11500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
+    brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false); }
   }
   // one more body: its shapes, its small picture; the first of each sex also gives the poses
   function take(name) {
     var tpl = RP.Chars.template(name), B = RP.Chars.BODIES[name], sex = B.fem ? 'f' : 'm', col = null; if (!tpl || made >= C.layers) return false;
     if (!REF[sex]) {
-      REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name;
+      REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name; REF[sex].done = {};
     }
-    var R = REF[sex]; if (R.todo.length) { record(sex, R.body, R.todo[0], ROW[sex + R.todo[0]]); R.todo.shift(); bones.needsUpdate = true; return true; }
+    var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
     var id = [1, 2].map(function (l) { return mesh.addGeometry(shape(name, l, tpl, R)); });
     tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map.image; }); cx.clearRect(0, 0, W, W); cx.drawImage(col, 0, 0, W, W);
     var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); if (hx) { cx.fillStyle = hx; cx.fillRect(W - 4, W - 4, 4, 4); }
@@ -139,24 +144,28 @@
   }
   C.add = function (o) {
     if (!mesh || C.list.length >= C.MAX) return null; var n = o.body && SHAPE[o.body] ? o.body : pick(o.kind, o.x, o.z); if (!n) return null; count[n] = (count[n] || 0) + 1;
-    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
+    var h = { body: n, pos: new T.Vector3(o.x, o.y || 0, o.z), yaw: o.yaw || 0, speed: o.speed || 0, act: o.act || 'walk', tint: o.tint != null ? o.tint : count[n] > 1 ? 1 + Math.floor(Math.random() * (C.TINTS.length - 1)) : 0, phase: Math.random(), carry: o.carry === undefined ? (Math.random() < 0.13 ? 'coffee' : Math.random() < 0.17 ? 'bag' : null) : o.carry, brolly: o.brolly == null ? Math.random() < 0.6 : o.brolly, style: o.style || STYLES[Math.floor(Math.random() * STYLES.length)], hue: Math.floor(Math.random() * 5), actor: null, own: false, f0: 0, f1: 0, w: 0, was: '', off: Math.random(), size: 0.97 + Math.random() * 0.06, d: 1e9 };
     h.id = mesh.addInstance(SHAPE[n].id[1]); h.lod = 1; mesh.setVisibleAt(h.id, false); h.seen = false; C.list.push(h); return h;
   };
   C.remove = function (h) { var i = C.list.indexOf(h); if (i < 0) return; C.list.splice(i, 1); count[h.body]--; if (h.actor && !h.own) store(h); mesh.deleteInstance(h.id); };
   C.clear = function () { while (C.list.length) { C.list[0].own = false; C.remove(C.list[0]); } };
-  function store(h) { var a = h.actor, k = h.body + '/' + h.tint; h.actor = null; a.root.visible = false; a.root.removeFromParent(); if (h.onFar) h.onFar(h, a); (pool[k] = pool[k] || []).push(a); slots.push(k); while (slots.length > 12) { k = slots.shift(); a = pool[k].shift(); if (a && a.dispose) a.dispose(); } }
+  function store(h) { var a = h.actor, k = h.body + '/' + h.tint; h.actor = null; a.root.visible = false; a.root.removeFromParent(); if (a.act) { a.act(null, { fade: 0 }); a.carry(null, null, true); } if (h.onFar) h.onFar(h, a); (pool[k] = pool[k] || []).push(a); slots.push(k); while (slots.length > 12) { k = slots.shift(); a = pool[k].shift(); if (a && a.dispose) a.dispose(); } }
   function fetchActor(h) {
     var k = h.body + '/' + h.tint, a = pool[k] && pool[k].pop(); if (a) slots.splice(slots.indexOf(k), 1); else a = RP.Chars.spawn('guest', { body: h.body, tint: C.TINTS[h.tint] || 'none', plain: true });
     a.root.scale.setScalar(h.size); a.root.position.copy(h.pos); a.root.rotation.y = h.yaw; a.phase = h.phase; a._fresh = 3; if (a.resetAnim) a.resetAnim(); a.root.visible = true; RP.R.scene.add(a.root); h.actor = a; pose(h, 0); if (h.onNear) h.onNear(h, a);
   }
+  // what they have in the hand: an umbrella when it rains, if they have one
+  function wet(h) { return h.brolly && RP.Weather && RP.Weather.rain > 0.08 && h.act !== 'sit'; }
+  function hold(h, a) { var w = wet(h) ? 'umbrella' : h.carry || null; if ((a._holds || null) !== w) a.carry(w, w === 'umbrella' ? HUES[h.hue] : null); if ((a._style || 'own') !== h.style) a.gait(h.style); }
+  var HUES = ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'], brollies = null, _c = new T.Color();
   function pose(h, dt) {
     var a = h.actor, go = h.act === 'walk' ? h.speed : 0; a.root.position.copy(h.pos); a.root.rotation.y = h.yaw;
-    a.setIdle(h.act === 'walk' || h.act === 'stand' ? null : h.act === 'chat' ? (a.sex === 'f' ? 'talkF' : 'talk') : h.act === 'text' ? (a.sex === 'f' ? 'textF' : 'text') : h.act, dt ? 0.3 : 0);
+    a.act(h.act === 'walk' || h.act === 'stand' ? null : h.act, { fade: dt ? 0.35 : 0 }); hold(h, a);
     a.drive({ speed: go, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: go > 4 ? 1 : 0, turnRate: 0 }); a.update(dt); h.phase = a.phase;
   }
-  var _m = new T.Matrix4(), _q = new T.Quaternion(), _s = new T.Vector3(), UP = new T.Vector3(0, 1, 0), wait = 0;
+  var _m = new T.Matrix4(), _q = new T.Quaternion(), _s = new T.Vector3(), _t = new T.Vector3(), UP = new T.Vector3(0, 1, 0), wait = 0;
   C.update = function (dt) {
-    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0;
+    if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0;
     // one new body at a time: it takes a few milliseconds
     if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
     for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
@@ -167,13 +176,15 @@
       if (h.actor && !h.own) pose(h, dt);
       var see = !full && h.d < q[3]; if (see !== h.seen) { h.seen = see; mesh.setVisibleAt(h.id, see); } if (!see) continue; drawn++;
       // which rows of the table: where in the step, or in the long clip, they are; a change of what they do is blended over a third of a second
-      var act = h.act === 'walk' ? h.speed > 2.8 ? 'run' : h.speed > 0.15 ? 'walk' : 'stand' : h.act, N = ACTS[act] || ACTS.stand, r = ROW[S.sex + (ACTS[act] ? act : 'stand')];
+      var act = h.act === 'walk' ? h.speed > 2.8 ? 'run' : h.speed > 0.15 ? 'walk' : 'stand' : h.act, N = ACTS[act] || ACTS.stand, r = 0; if (!ACTS[act] || !REF[S.sex].done[act]) act = 'stand'; r = ROW[S.sex + act]; N = ACTS[act];
       if (act === 'walk' || act === 'run') h.phase = (h.phase + h.speed * dt / (REF[S.sex][act] * h.size * S.h)) % 1; else h.off = (h.off + dt / SEC[act]) % 1;
       var f = r + Math.min(0.9999, act === 'walk' || act === 'run' ? h.phase : h.off) * N; if (h.was !== act) { if (h.was) { h.f1 = h.f0; h.w = 1; } h.was = act; } h.f0 = f; if (h.w > 0) h.w = Math.max(0, h.w - dt / 0.33);
       var o = h.id * 4; D[o] = f; D[o + 1] = h.f1; D[o + 2] = S.layer; D[o + 3] = h.w; D[C.MAX * 4 + o] = h.tint;
       var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
       _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
+      if (h.d < 110 && wet(h)) { _s.set(0.17, 1.13, 0.2).applyQuaternion(_q).multiplyScalar(S.h * h.size).add(h.pos); _m.compose(_s, _q, _t.setScalar(1)); brollies.setMatrixAt(nb, _m); brollies.setColorAt(nb++, _c.copy(RP.col(HUES[h.hue]))); }
     }
+    brollies.count = nb; brollies.visible = nb > 0; if (nb) { brollies.instanceMatrix.needsUpdate = true; brollies.instanceColor.needsUpdate = true; }
     info.needsUpdate = true; C.near = n; C.drawn = drawn;
   };
   C.Q = Q;

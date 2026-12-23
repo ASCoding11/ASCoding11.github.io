@@ -31,6 +31,7 @@
  *   a.update(dt)                     advance (once per rendered frame, after drive)
  *   a.say(seconds|text, mood), a.setMood(name, k) or a.mood(...), a.lookAt(point|null) or a.look(...)   the face (js/faces.js)
  *   a.wear({ outfit, mask, hat, glasses }) clothes, masks and disguises (js/wear.js)
+ *   a.act(name), a.carry(what), a.gait(style), a.startle()   what they do, hold, how they walk (js/motion.js)
  *   a.bone(name), a.head(), a.chest(), a.pelvis(): world positions for aiming, hit boxes and sight lines
  *
  * How a pose is made each frame (layered the way shipped third-person games do it):
@@ -60,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2', MOVES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -131,7 +132,7 @@
       for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
       ny.length = Math.min(ny.length, Math.max(0, (ROOM[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
       var q = all.filter(function (n) { return !BODIES[n].ny; }).concat(ny), next = function () { var n = q.shift(); return n ? loadGLB(n, function () {}).then(function (g) { return template(n, g); }).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }).then(next) : null; };
-      return Promise.all([next(), next(), next(), next()]);
+      return Promise.all([A.more(OWN + 'moves', MOVES_VERSION).catch(function (e) { C.info.errors.push(String(e)); }), next(), next(), next(), next()]);
     }).catch(function () {}));
   };
 
@@ -831,12 +832,14 @@
     // a new actor's first few frames go straight to their pose (every weight at its target), so nobody fades in from
     // the bind pose at a mission start
     var fresh = this._fresh > 0 && !this._snap; if (fresh) { this._fresh--; this._snap = true; }
+    if (RP.Motion) RP.Motion.step(this, dt);
     this._step(dt);
-    this._apply(this._pose());
+    var P = this._pose(); if (RP.Motion) RP.Motion.pose(this, P, this.T1); this._apply(P);
     this.model.position.set(0, 0, 0); this.model.quaternion.set(0, 0, 0, 1);
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
     this._post(dt);
+    if (this._carry || this._act || this._film) RP.Motion.post(this, dt);
     if (this.lodLevel === 0 && RP.Faces) RP.Faces.update(this, dt);
     if (this.dead) this._deadFit(dt);
     if (this._back && this.lodLevel < 2) this._placeBack();
@@ -1661,10 +1664,11 @@
   }
   // ------------------------------------------------------------------ a phone in the hand (calls and texting)
   // flat on the palm along the fingers, the screen away from it; there while the clip that wants it shows
-  var PHONES = { phone: 'r', text: 'r', textF: 'r' }, phoneGeo = null, phoneMat = null;
+  var PHONES = { phone: 'r', text: 'r', textF: 'r', leanText: 'r', leanTextF: 'r' }, phoneGeo = null, phoneMat = null;
   AP._phone = function () {
     var want = null, i, o;
     if (this.lodLevel < 2 && !this.held && !this.dead && this._mW < 0.4) for (i = 0; i < this._ovs.length; i++) { o = this._ovs[i]; if (PHONES[o.c.name] && o.w > 0.55) want = PHONES[o.c.name]; }
+    if (this.lodLevel < 2 && !this.held && !this.dead) for (i = 0; i < this.fulls.length; i++) { o = this.fulls[i]; if (PHONES[o.c.name] && o.w > 0.55) want = PHONES[o.c.name]; }
     if (!want) { if (this.phone) this.phone.visible = false; return; }
     var hand = this.bones['hand_' + want]; if (!hand) return;
     if (!this.phone) {
@@ -1708,6 +1712,6 @@
     if (a.def.wear && a.wear) a.wear(a.def.wear);
     return a;
   };
-  C.KINDS = KINDS; C.BODIES = BODIES; C.template = function (n) { return TEMPLATES[n] || null; };
+  C.KINDS = KINDS; C.BODIES = BODIES; C.palmOf = palmOf; C.template = function (n) { return TEMPLATES[n] || null; };
   C.CLOTH = ['#c4d2e6', '#e8d3b8', '#a9a6a2', '#9db0a4', '#c9a9a4', '#8f98ad', '#b09a82'];       // washes for the clothes, for people of whom there are two (js/crowd.js)
 })();

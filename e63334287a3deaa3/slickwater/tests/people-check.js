@@ -5,3 +5,22 @@ const r = await ev(async () => { const a = RP.G.player.actor; await a.wear({ out
 const q = await ev(async () => { const a = RP.G.player.actor; await a.wear({ outfit: 'own', hat: null, mask: 'ski' }); __RP__.press('aim', true); __RP__.sim(40); const h = a.head(new THREE.Vector3()), p = RP.G.player.pos; return [a.body, h.y - p.y, a._worn.length, a.root.children.length]; }); log(q); ok('mask on, own clothes back', q[0] === 'mara' && q[1] > 1.2 && q[2] === 3); await shot('w2');
 const s = await ev(async () => { const a = RP.G.player.actor; __RP__.press('aim', false); await a.wear({ mask: null }); return [a._worn.length, a.meshes.length, a.meshes.some(m => m._hair)]; }); log(s); ok('all off again', s[0] === 0 && !s[2]);
 const c = await ev(async () => { const h = RP.Crowd.add({ x: RP.G.player.pos.x + 4, z: RP.G.player.pos.z, y: RP.G.player.pos.y, act: 'stand' }); __RP__.sim(20); if (!h || !h.actor) return ['none', !!h]; h.own = true; const k = RP.AI.spawnCiv({ x: h.pos.x, z: h.pos.z, y: h.pos.y }, { actor: h.actor }); __RP__.sim(30); k.scare(RP.G.player.pos, 4); __RP__.sim(90); return [k.state, Math.hypot(k.pos.x - h.pos.x, k.pos.z - h.pos.z)]; }); log(c); ok('a walker from the crowd handed to the AI runs away', c[0] === 'flee' && c[1] > 1);
+// ---- acts, things carried, reactions (js/motion.js)
+const m = await ev(async () => {
+  const p = RP.G.player.pos, a = RP.Chars.spawn('guest', { body: 'nym02', plain: true }), v = new THREE.Vector3(), out = {}; a.root.position.set(p.x + 3, p.y, p.z); RP.R.scene.add(a.root); a.drive({ speed: 0 });
+  // the largest step any of these joints takes between two frames: a pose that jumps shows here
+  const J = ['Head', 'hand_l', 'hand_r', 'pelvis', 'foot_l'], was = {}; let jump = 0, where = '', name = '';
+  const run = (s) => { for (let i = 0; i < s * 60; i++) { a.update(1 / 60); J.forEach(j => { a.bones[j].getWorldPosition(v); if (was[j]) { const d = v.distanceTo(was[j]); if (d > jump) { jump = d; where = name + ' ' + j; } } (was[j] = was[j] || new THREE.Vector3()).copy(v); }); } };
+  const head = () => { a.head(v); return +(v.y - p.y).toFixed(2); }; run(1); jump = 0; out.stand = head();
+  name = 'sit'; a.act('sit'); run(6); out.sat = head(); a.act(null); run(5); out.up = head(); name = 'film'; a.act('film'); run(4); out.film = [a._film.visible, +(a._film.getWorldPosition(v).y - p.y).toFixed(2)]; a.act(null); run(3); out.filmOff = a._film.visible;
+  for (const n of ['lean', 'leanText', 'leanSide', 'handsUp', 'hail', 'shrug', 'laugh', 'knock', 'tryDoor', 'stretch', 'yawn', 'angry', 'excited', 'clap', 'nervous', 'cower']) { name = n; a.act(n); run(2.5); a.act(null); run(1); }
+  name = 'startle'; a.startle(); run(1.5);
+  name = 'carry'; for (const n of ['umbrella', 'coffee', 'bag', 'case', 'duffel']) { a.carry(n); a.drive({ speed: 1.4 }); run(1.5); out[n] = a._carry.mesh.visible; a.drive({ speed: 0 }); run(0.5); } a.carry(null); run(1); out.empty = a._carry == null;
+  name = 'walk off'; a.act('sit'); run(5); a.drive({ speed: 1.4 }); run(1); out.left = [a._act == null, head()];
+  name = 'styles'; for (const n of ['cool', 'brisk', 'stroll', 'slow', 'hurt', 'own']) { a.gait(n); run(1); } out.jump = +jump.toFixed(3); out.where = where; a.root.removeFromParent(); return out;
+}); log(m);
+ok('sits down and gets up again', m.sat < m.stand - 0.3 && Math.abs(m.up - m.stand) < 0.05);
+ok('films with a phone in front of the face, and puts it away', m.film[0] && Math.abs(m.film[1] - m.stand) < 0.35 && !m.filmOff);
+ok('carries things while walking', ['umbrella', 'coffee', 'bag', 'case', 'duffel'].every(k => m[k]) && m.empty);
+ok('walking off ends an act', m.left[0] && m.left[1] > m.stand - 0.1);
+ok('no pose jumps', m.jump < 0.16);

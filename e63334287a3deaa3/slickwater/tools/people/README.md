@@ -27,3 +27,9 @@ so nothing more has to be made for it. See them: `tests/people.html?street=les&c
 `outfit()` in `who.py` puts Mara's or Jonah's head on another Rocketbox body (`mara_suit`, `mara_guard`, `mara_works`, the same three for
 Jonah). The game fetches one only when it is first worn. Masks, hats and glasses are made in the browser by `js/wear.js` from each
 person's own head, so they need no files. See them: `tests/people.html?who=mara,jonah&wear=outfit:guard;mask:ski`.
+
+## Motion
+
+`moves.py` lists the clips `js/motion.js` plays and bakes them into `assets/people/moves.*` with Agent 00X's build scripts, for the same
+skeleton. Bump `MOVES_VERSION` in `js/chars.js` after a rebuild. See them: `tests/people.html?who=nym02,nyf07&act=sit,film&carry=bag,`,
+`&gait=cool,slow`, or any one clip held at a second with `&clip=wave@1.2`. In a street in the rain: `?street=les&crowd=100&sky=rain`.

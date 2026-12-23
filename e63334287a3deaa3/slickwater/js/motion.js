@@ -1,0 +1,161 @@
+/*
+ * What people do besides walking, running and fighting (RP.Motion): acts, things carried in a hand, ways of walking.
+ *
+ *   actor.act(name)            until told otherwise; act(null) ends it. Walking off ends it by itself. Gives back about how long one round takes (s)
+ *       'lean'       the back against a wall: the actor stands facing away from it, its root 0.33 m from it
+ *       'leanText'   the same, reading a phone.   'leanSide'  a shoulder against something on their left
+ *       'sit'        sits down, sits, shifts about; act(null) stands up. The root stays at the feet, facing away from the seat: the
+ *                    middle of the seat is 0.45 m behind the root and 0.46 m above it (a chair, a bench, the third step of a stoop)
+ *       'film'       holds a phone up and films.   'text', 'phone', 'chat', 'cower', 'nervous', 'angry', 'excited', 'clap'
+ *       'handsUp'    both hands up
+ *       once each, then back:  'hail' (a cab), 'wave', 'shrug', 'laugh', 'knock', 'tryDoor', 'around', 'stretch', 'face', 'yawn'
+ *   actor.startle()            a flinch, on the move or not, and a frightened face for a while
+ *   actor.carry(what, color)   (or null) 'umbrella', 'coffee' (with a sip now and then), 'bag' (paper), 'case', 'duffel' (loot); null: nothing. Stays while
+ *                              they walk, run and sit. The umbrella is in the left hand and the coffee in the right, the bags in the left
+ *   actor.gait(style)          'own' (men's or women's plain walk), 'cool', 'brisk', 'stroll', 'slow' (old, tired), 'hurt', 'flee' (runs for dear
+ *                              life). Everyone in the crowd gets one of the first four
+ * The clips are assets/people/moves.* (tools/people/moves.py), which arrive after the start: until then an act does nothing.
+ */
+(function () {
+  'use strict';
+  var T = THREE, M = RP.M, A = RP.Anim, C = RP.Chars, AP = C.Actor.prototype, K = RP.Motion = {};
+  var ACT = {
+    lean: { c: 'lean' }, leanText: { c: 'leanText' }, leanSide: { c: 'leanL' }, sit: { c: 'seat', into: 'sitDown', out: 'standUp', alt: ['seatWait', 'seatThink', 'seat'] },
+    film: { c: 'photo', into: 'photoUp', out: 'photoDown', slow: 0.6, busy: 1 }, text: { c: 'text' }, phone: { c: 'phone', any: 1 }, chat: { c: 'talk' }, cower: { c: 'cower', any: 1, busy: 1 }, nervous: { c: 'nervous' }, angry: { c: 'angry' }, excited: { c: 'excited' }, clap: { c: 'clap', busy: 1 }, handsUp: { c: 'handsUp', busy: 1 },
+    hail: { c: 'wave', once: 1 }, wave: { c: 'wave', once: 1 }, shrug: { c: 'shrug', once: 1, busy: 1 }, laugh: { c: 'laugh', once: 1 }, knock: { c: 'knock', once: 1 }, tryDoor: { c: 'tryDoor', once: 1, busy: 1 }, around: { c: 'around', once: 1 }, stretch: { c: 'stretch', once: 1, busy: 1 }, face: { c: 'face', once: 1 }, yawn: { c: 'yawn', once: 1 }
+  };
+  K.ACTS = ACT;
+  function clipOf(a, n) { return a.sex === 'f' && A.clips[n + 'F'] ? n + 'F' : A.clips[n] ? n : null; }
+  K.has = function (sex, act) { var d = ACT[act]; return !!(d && A.clips[d.c]); };
+
+  // ------------------------------------------------------------------ acts
+  AP.act = function (name, o) {
+    var now = this._act; o = o || {}; if (name === 'stand') name = null; if ((now && !now.over ? now.name : null) === name && !(name && ACT[name] && ACT[name].once)) return 0;
+    var d = name && ACT[name], f = o.fade == null ? 0.35 : o.fade;
+    if (now && now.def.out && !now.over && f > 0 && !(this.st.speed > 0.3)) { var c0 = clipOf(this, now.def.out); this.playFull(c0, { fade: 0.25, outFade: 0.35 }); this._act = { name: now.name, def: now.def, over: true, t: 0, till: A.clips[c0].dur - 0.35, then: name }; return A.clips[c0].dur; }
+    if (!d) { if (now) this.stopFull(f || 0.01); this._act = null; if (f === 0) this.fulls = []; return 0; }
+    var c = clipOf(this, d.c); if (!c) return 0; var a = this._act = { name: name, def: d, t: 0, over: false, till: 1e9 }, into = d.into && f > 0 && clipOf(this, d.into);
+    if (into) { this.playFull(into, { fade: 0.25, hold: true }); a.till = A.clips[into].dur - 0.3; a.next = c; return A.clips[into].dur; }
+    this.playFull(c, { fade: f, speed: d.slow, loop: !d.once, hold: !d.once, outFade: 0.4, start: d.once || o.start != null ? o.start : Math.random() * A.clips[c].dur }); if (d.once) a.till = A.clips[c].dur - 0.05;
+    return A.clips[c].dur;
+  };
+  function step(a, dt) {
+    var s = a._act; if (!s) return; s.t += dt;
+    if (a.dead || a.rag) { a._act = null; return; }
+    if (a.st.speed > 0.3 && !(s.over && s.then)) { a.stopFull(0.3); a._act = null; return; }
+    if (s.t < s.till) return;
+    if (s.over) { a._act = null; if (s.then) a.act(s.then); return; }
+    if (s.def.once) { a._act = null; return; }
+    if (s.next) { a.playFull(s.next, { speed: s.def.slow, fade: s.sat ? 0.8 : 0.3, loop: true, hold: true }); s.sat = true; s.next = null; }
+    else if (s.def.alt) { a.playFull(clipOf(a, s.def.alt[Math.floor(Math.random() * s.def.alt.length)]), { fade: 0.9, loop: true, hold: true }); }
+    s.t = 0; s.till = s.def.alt ? 9 + Math.random() * 14 : 1e9;
+  }
+  AP.startle = function () { this._startle = 1; this._fear = 6; if (this.mood) this.mood('afraid'); };
+
+  // ------------------------------------------------------------------ ways of walking
+  var STYLE = { m: { own: ['walk', 'jog', 'sprint'], cool: ['cool', 'brisk', 'jog', 'sprint'], brisk: ['brisk', 'jog', 'sprint'], stroll: ['stroll', 'walk', 'jog', 'sprint'], slow: ['slow', 'walk', 'jog'], hurt: ['hurt', 'hurtRun'], flee: ['walk', 'jog', 'flee'] },
+    f: { own: ['walkF', 'runF', 'sprint'], cool: ['coolF', 'briskF', 'runF', 'sprint'], brisk: ['briskF', 'runF', 'sprint'], stroll: ['strollF', 'walkF', 'runF', 'sprint'], slow: ['slowF', 'walkF', 'runF'], hurt: ['hurtF', 'hurtRun'], flee: ['walkF', 'runF', 'fleeF'] } };
+  AP.gait = function (style) {
+    this._style = style || 'own'; var L = STYLE[this.sex][this._style] || STYLE[this.sex].own; if (!L.every(function (n) { return A.clips[n]; })) { this._wantGait = this._style; return; }
+    if (this._gait[0].F === L) return; if (this._mW > 0.2) { this._from = A.copy(this._from || A.pose(), this.P); this._fromW = 1; }      // (changed in the middle of a step: out of the pose they are in)
+    this._wantGait = null; this._gait = [Object.assign({}, this._gait[0], { F: L })].concat(this._gait.slice(1));
+  };
+
+  // ------------------------------------------------------------------ things in the hand
+  function tint(g, hex, k) { g = g.index ? g.toNonIndexed() : g; var n = g.attributes.position.count, c = new Float32Array(n * 3), q = RP.col(hex), m = k || 1; for (var i = 0; i < n; i++) { c[i * 3] = q.r * m; c[i * 3 + 1] = q.g * m; c[i * 3 + 2] = q.b * m; } g.setAttribute('color', new T.BufferAttribute(c, 3)); return g; }
+  function join(L) { var n = 0, o = new T.BufferGeometry(); L.forEach(function (g) { n += g.attributes.position.count; }); ['position', 'normal', 'color'].forEach(function (k) { var a = new Float32Array(n * 3), i = 0; L.forEach(function (g) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; }); o.setAttribute(k, new T.BufferAttribute(a, 3)); }); return o; }
+  function at(g, x, y, z) { g.translate(x, y, z); return g; }
+  function tube(pts, r, n) { return new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); })), n || 12, r, 5); }
+  // y up from the middle of the grip; z the way they face
+  var MAKE = {
+    umbrella: function (hex) {
+      var L = [], N = 8, R = 0.54, y0 = 0.6, H = 0.2, i, j, k, m = 4, pos = [], V = function (a, u) { var in_ = a / (Math.PI * 2 / N), w = in_ - Math.floor(in_), s = Math.sin(w * Math.PI), r = R * u * (1 - 0.075 * s * u), y = y0 + H * (1 - Math.pow(u, 1.9)) + 0.022 * s * u * u; return [Math.sin(a) * r, y, Math.cos(a) * r]; };
+      for (i = 0; i < N; i++) for (j = 0; j < m; j++) for (k = 0; k < 5; k++) { var a0 = (i + j / m) * Math.PI * 2 / N, a1 = (i + (j + 0.999) / m) * Math.PI * 2 / N, u0 = k / 5, u1 = (k + 1) / 5, p = V(a0, u0), q = V(a1, u0), r = V(a0, u1), s = V(a1, u1); pos.push.apply(pos, [].concat(p, r, s, p, s, q)); }
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3)); g.computeVertexNormals(); L.push(tint(g, hex));
+      L.push(tint(at(new T.CylinderGeometry(0.0055, 0.0055, 0.8, 6), 0, 0.42, 0), '#8c9096')); L.push(tint(at(new T.CylinderGeometry(0.004, 0.006, 0.05, 6), 0, y0 + H + 0.02, 0), '#22242a'));
+      for (i = 0; i < N; i++) { var a = i * Math.PI * 2 / N; L.push(tint(tube([[0, y0 - 0.12, 0], [Math.sin(a) * R * 0.5, y0 + H * 0.68, Math.cos(a) * R * 0.5]], 0.0022, 2), '#70747a')); }
+      L.push(tint(tube([[0, 0.06, 0], [0, -0.07, 0], [0, -0.115, 0.018], [0, -0.125, 0.045], [0, -0.1, 0.066]], 0.0125, 10), '#2a1d15')); return join(L);
+    },
+    coffee: function (hex) {
+      var L = [tint(at(new T.CylinderGeometry(0.041, 0.030, 0.118, 18, 1), 0, 0.012, 0), '#f1ede6'), tint(at(new T.CylinderGeometry(0.0405, 0.0345, 0.055, 18, 1, true), 0, 0.012, 0), hex), tint(at(new T.CylinderGeometry(0.039, 0.0435, 0.014, 18), 0, 0.077, 0), '#2b2a2a'), tint(at(new T.CylinderGeometry(0.0435, 0.0435, 0.005, 18), 0, 0.069, 0), '#2b2a2a')]; L[1].scale(1.02, 1, 1.02); return join(L);
+    },
+    bag: function (hex) {
+      var g = new T.BoxGeometry(0.12, 0.32, 0.27, 2, 5, 3), p = g.attributes.position; for (var i = 0; i < p.count; i++) { var y = p.getY(i) / 0.32 + 0.5; p.setX(i, p.getX(i) * (1 - 0.35 * y) + 0.006 * Math.sin(p.getZ(i) * 40 + y * 9)); p.setZ(i, p.getZ(i) * (1 + 0.02 * Math.sin(y * 11))); } g.computeVertexNormals();
+      var L = [tint(at(g, 0, -0.29, 0), hex)]; [-1, 1].forEach(function (s) { L.push(tint(tube([[s * 0.035, -0.14, 0.06], [s * 0.012, -0.02, 0.035], [s * 0.004, 0, 0], [s * 0.012, -0.02, -0.035], [s * 0.035, -0.14, -0.06]], 0.0032, 12), hex, 0.55)); }); return join(L);
+    },
+    'case': function (hex) {
+      var L = [tint(at(new T.BoxGeometry(0.09, 0.29, 0.41), 0, -0.2, 0), hex), tint(at(new T.BoxGeometry(0.094, 0.012, 0.414), 0, -0.1, 0), '#17120e'), tint(tube([[0, -0.055, 0.075], [0, -0.012, 0.06], [0, 0, 0], [0, -0.012, -0.06], [0, -0.055, -0.075]], 0.009, 12), '#17120e')]; [-0.11, 0.11].forEach(function (z) { L.push(tint(at(new T.BoxGeometry(0.098, 0.028, 0.03), 0, -0.1, z), '#b59a5b')); }); return join(L);
+    },
+    duffel: function (hex) {
+      var g = new T.CapsuleGeometry(0.155, 0.34, 6, 16, 6), p = g.attributes.position, i; for (i = 0; i < p.count; i++) { var x = p.getX(i), y = p.getY(i), z = p.getZ(i); p.setXYZ(i, x * (1 + 0.05 * Math.sin(y * 21)) , z * 0.86 - 0.02 * Math.cos(y * 7) + (z < 0 ? 0.012 * Math.sin(y * 33) : 0), y); }
+      g.computeVertexNormals(); var ix = g.index.array; for (i = 0; i < ix.length; i += 3) { var t = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = t; } g.computeVertexNormals();
+      var L = [tint(at(g, 0, -0.27, 0), hex), tint(at(new T.BoxGeometry(0.014, 0.008, 0.44), 0, -0.135, 0), '#0d0d0f')]; [-1, 1].forEach(function (s) { L.push(tint(tube([[s * 0.15, -0.28, 0.1], [s * 0.11, -0.13, 0.095], [s * 0.006, 0, 0.03], [s * 0.006, 0, -0.03], [s * 0.11, -0.13, -0.095], [s * 0.15, -0.28, -0.1]], 0.009, 16), '#0d0d0f')); }); return join(L);
+    }
+  };
+  var HOLD = {   // side: which hand; c: the clip the arm is taken from; up: how far it keeps upright by itself rather than going with the hand; swing: hangs
+    umbrella: { side: 'l', c: 'umbrella', up: 0.82, colors: ['#15171c', '#15171c', '#1c2740', '#5a1a20', '#20382c'] }, coffee: { side: 'r', c: 'cup', up: 0.7, colors: ['#8a5a34', '#2f5a45', '#3a3a42'] },
+    bag: { side: 'l', c: 'bag', swing: 1, colors: ['#a98558', '#e6e2da', '#2a2c33'] }, 'case': { side: 'l', c: 'bag', swing: 0.5, colors: ['#2b1b12', '#17171a', '#4a2d1b'] }, duffel: { side: 'l', c: 'bag', swing: 0.7, colors: ['#23262b', '#2c3324'] }
+  };
+  var GEO = {}, mat = null, MASK = {}, GRIP = {};
+  function geo(what, hex) { var k = what + hex; return GEO[k] || (GEO[k] = MAKE[what](hex)); }
+  K.geo = geo; K.HOLD = HOLD;
+  // an umbrella seen from far away: the canopy and its stick, for many at once (js/crowd.js); white, to be given each one's colour
+  K.farUmbrella = function () { var g = new T.ConeGeometry(0.54, 0.2, 8, 1, true), s = new T.CylinderGeometry(0.008, 0.008, 0.62, 3, 1, true); return join([tint(at(g, 0, 0.7, 0), '#ffffff'), tint(at(s, 0, 0.3, 0), '#ffffff')]); };
+  function masks() { ['l', 'r'].forEach(function (s) { var re = new RegExp('^(clavicle|upperarm|lowerarm|hand|thumb|index|middle|ring|pinky)_.*' + s + '$'); MASK[s] = A.mask(function (n) { return re.test(n) ? 1 : 0; }); }); }
+  AP.carry = function (what, hex, now) {
+    what = what || null; if ((this._holds || null) === what && !hex && !now) return; this._holds = what;
+    // (the arm first comes back from what it held)
+    var h = what && HOLD[what], c = this._carry; if (c && c.w > 0.02 && !now) { c.next = [what, hex]; return; } if (c && c.mesh.parent) c.mesh.parent.remove(c.mesh); this._carry = null; if (!h) return;
+    mat = mat || new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0, side: T.DoubleSide });
+    var m = new T.Mesh(geo(what, hex || h.colors[Math.floor(Math.random() * h.colors.length)]), mat); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.visible = false; this.root.add(m);
+    this._carry = { what: what, def: h, mesh: m, w: this._fresh > 0 ? 1 : 0, t: Math.random() * 5, sip: 8 + Math.random() * 16, sw: 0, sv: 0 };
+  };
+
+  // ------------------------------------------------------------------ called by chars.js: before the pose, on the finished pose, on the finished skeleton
+  K.step = function (a, dt) {
+    if (a._wantGait && A.clips.cool) a.gait(a._wantGait);
+    if (a._fromW > 0) a._fromW = Math.max(0, a._fromW - dt / 0.4);
+    step(a, dt); var c = a._carry, k;
+    if (a._startle > 0) a._startle = Math.max(0, a._startle - dt / 0.75);
+    if (a._fear > 0 && (a._fear -= dt) <= 0 && a.mood) a.mood('calm');
+    if (c) { k = c.next || a.dead || a._act && a._act.def.busy || c.def.swing && a._act && a._act.name === 'sit' && !a._act.over || a._MF > 0.5 || a.held && (c.def.side === 'l' ? !a.held.userData.oneHand : true) ? 0 : 1; c.w = a._snap ? k : M.approach(c.w, k, 4, dt); c.t += dt; c.sip -= dt; if (c.sip < -5.8) c.sip = 10 + Math.random() * 18; if (c.next && c.w <= 0.02) a.carry(c.next[0], c.next[1], true); }
+  };
+  K.pose = function (a, P, T1) {
+    var c = a._carry, s = a._startle; if (a._fromW > 0) A.mix(P, a._from, M.smooth(a._fromW)); if (!MASK.l && A.NB) masks();
+    if (c && c.w > 0.001) {
+      var n = clipOf(a, c.def.c), w = M.smooth(c.w); if (n) A.mix(P, A.sample(A.clips[c.def.side === 'l' && c.def.c === 'bag' ? 'bag' : n], c.t, T1), w, MASK[c.def.side]);
+      if (c.what === 'coffee' && c.sip < 0 && (n = clipOf(a, 'sip'))) A.mix(P, A.sample(A.clips[n], -c.sip, T1), w * M.smooth(-c.sip / 0.6) * M.smooth((5.8 + c.sip) / 0.6), MASK.r);
+    }
+    if (s > 0) { var e = s > 0.85 ? (1 - s) / 0.15 : M.smooth(s / 0.85); A.mix(P, A.sample(A.clips.cower, 0.3, T1), 0.5 * e); }
+  };
+  // a hand's own directions and the middle of its grip, in its bone's frame
+  function grip(a, side) { var k = a.body + side; return GRIP[k] || (GRIP[k] = C.palmOf(a.body, side)); }
+  var _p = new T.Vector3(), _q = new T.Quaternion(), _u = new T.Vector3(), _f = new T.Vector3(), _x = new T.Vector3(), _m = new T.Matrix4(), UP = new T.Vector3(0, 1, 0);
+  // the phone somebody films with: held across, between their two hands, its lens the way they face
+  var phone = null, _l = new T.Vector3();
+  function film(a) {
+    var on = a._act && a._act.name === 'film' && !a.dead && (a._act.over ? a._act.t < 0.9 : a._act.sat || a._act.t > 0.7 || a._act.till > 1e8) && a.lodLevel < 2; if (!on) { if (a._film) a._film.visible = false; return; }
+    if (!phone) phone = new T.Mesh(join([tint(new T.BoxGeometry(0.158, 0.076, 0.009), '#15161a'), tint(at(new T.BoxGeometry(0.148, 0.069, 0.001), 0, 0, -0.005), '#8fb0cc', 1.3), tint(at(new T.BoxGeometry(0.03, 0.03, 0.003), 0.055, 0.017, 0.006), '#2a2c33')]), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.2 }));
+    var m = a._film; if (!m) { m = a._film = phone.clone(); m.castShadow = true; m.frustumCulled = false; a.root.add(m); } m.visible = true; _p.set(0, 0, 0);
+    ['l', 'r'].forEach(function (s) { var g = grip(a, s); a.bones['hand_' + s].getWorldQuaternion(_q); a.bones['hand_' + s].getWorldPosition(_l); _l.addScaledVector(_f.copy(g.fd).applyQuaternion(_q), g.len * 1.15).addScaledVector(_f.copy(g.palm).applyQuaternion(_q), 0.02); _p.addScaledVector(_l, 0.5); if (s === 'l') _x.copy(_l); else _x.sub(_l); });
+    _x.normalize(); _f.set(0, 0, 1).applyQuaternion(a.root.quaternion); _f.addScaledVector(_x, -_f.dot(_x)).normalize(); _u.crossVectors(_f, _x); _q.setFromRotationMatrix(_m.makeBasis(_x, _u, _f)); a.root.worldToLocal(_p); m.position.copy(_p); m.quaternion.copy(a.root.quaternion).invert().multiply(_q); m.updateMatrixWorld(true);
+  }
+  K.post = function (a, dt) {
+    if (a._act && a._act.name === 'film' || a._film && a._film.visible) film(a);
+    var c = a._carry; if (!c) return;
+    // sitting, a bag stands on the ground beside them
+    if (c.def.swing && a._act && a._act.name === 'sit' && c.w < 0.5) { c.mesh.visible = true; c.mesh.position.set(0.36, c.what === 'case' ? 0.35 : c.what === 'bag' ? 0.45 : 0.43, -0.12); c.mesh.quaternion.identity(); return; }
+    var show = c.w > 0.45; c.mesh.visible = show; if (!show) return;
+    var d = c.def, g = grip(a, d.side), hand = a.bones['hand_' + d.side]; hand.getWorldQuaternion(_q); hand.getWorldPosition(_p);
+    _p.addScaledVector(_f.copy(g.fd).applyQuaternion(_q), g.len * 0.98).addScaledVector(_f.copy(g.palm).applyQuaternion(_q), 0.036);
+    _u.copy(g.kn).applyQuaternion(_q); if (d.up) { if (c.what === 'coffee' && c.sip < 0) _u.lerp(UP, 0.45); else _u.lerp(UP, d.up); } else _u.copy(UP); _u.normalize();
+    _f.set(0, 0, 1).applyQuaternion(a.root.quaternion);
+    if (d.swing) {   // hangs, and swings a little with the step
+      var want = Math.sin(a.phase * Math.PI * 2 + 0.6) * 0.16 * d.swing * Math.min(1.6, a.st.speed || 0) * a._mW; c.sv += ((want - c.sw) * 60 - c.sv * 9) * Math.min(dt, 0.04); c.sw += c.sv * Math.min(dt, 0.04);
+      _u.addScaledVector(_f, c.sw); _u.normalize();
+    }
+    _x.crossVectors(_u, _f).normalize(); _f.crossVectors(_x, _u); _q.setFromRotationMatrix(_m.makeBasis(_x, _u, _f));
+    // (the root carries the actor's size and place)
+    var r = a.root; r.worldToLocal(_p); c.mesh.position.copy(_p); c.mesh.quaternion.copy(r.quaternion).invert().multiply(_q); c.mesh.updateMatrixWorld(true);
+  };
+})();
