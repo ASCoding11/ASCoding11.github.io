@@ -2,11 +2,11 @@
  * The settings the screens add to core.js's own (RP.settings), read back here because core.js keeps only what it knows itself.
  *   hudScale 0.8 to 1.5 · hud 'full' | 'quiet' (only what just changed) | 'off' · subSize 'm' | 'l' | 'xl' · subBack: a dark plate behind talk
  *   mapTurn: the small map turns with you · units 'auto' (miles in English, kilometres in Spanish) | 'mi' | 'km' · wayMarks 'turns' | 'all' | 'off'
- *   keys, pad: what you changed in Controls, { action: ['KeyW'] } (js/input.js) · holdSneak, stickCurve, deadZone · hints: ones you have seen
+ *   keys, pad: what you changed in Controls, { action: ['KeyW'] } (js/input.js) · holdSneak, aimMode 'hold' | 'toggle', padDrive 'triggers' | 'stick', stickCurve, deadZone, touchSize · hints: ones you have seen
  */
 (function () {
   'use strict';
-  var D = { hudScale: 1, hud: 'full', subSize: 'm', subBack: true, mapTurn: true, units: 'auto', wayMarks: 'turns', keys: null, pad: null, touchSize: 1, deadZone: 0.15, stickCurve: 1.6, holdSneak: false, hints: true }, s = null, k;
+  var D = { hudScale: 1, hud: 'full', subSize: 'm', subBack: true, mapTurn: true, units: 'auto', wayMarks: 'turns', keys: null, pad: null, touchSize: 1, deadZone: 0.15, stickCurve: 2, padDrive: 'triggers', aimMode: 'hold', holdSneak: false, hints: true }, s = null, k;
   try { s = JSON.parse(localStorage.getItem('slickwater:settings') || 'null'); } catch (e) {}
   for (k in D) if (!(k in RP.settings)) RP.settings[k] = s && s[k] !== undefined && (D[k] === null || typeof s[k] === typeof D[k]) ? s[k] : D[k];
   RP.prefs = D;

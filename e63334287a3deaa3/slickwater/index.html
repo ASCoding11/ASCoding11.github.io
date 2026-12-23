@@ -127,23 +127,46 @@ window.SW_PREVIEW = true;
 
 <div class="screen" id="settings" hidden><div class="sheet tall">
   <h2>Settings</h2>
-  <div class="body"><form id="setForm" class="set" onsubmit="return false">
+  <div class="tabs" id="setTabs"><button class="btn" data-s="game">Game</button><button class="btn" data-s="sound">Sound</button><button class="btn" data-s="screen">Screen</button><button class="btn" data-s="controls">Controls</button></div>
+  <div class="body"><form id="setForm" onsubmit="return false">
+  <div class="set" data-s="game">
     <label>Language</label><div data-lang-toggle></div>
     <label for="sQ">Graphics</label><select id="sQ" name="quality"><option value="low">Low (Chromebooks, phones)</option><option value="medium">Medium</option><option value="high">High</option></select>
     <div class="note" id="qNote" hidden>The new graphics setting is applied when you press Done: the page reloads.</div>
     <label for="sD">Difficulty</label><select id="sD" name="difficulty"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select>
-    <label for="sT">Aim assist</label><select id="sT" name="targeting"><option value="assistFull">Full: locks on and follows</option><option value="assistPartial">Partial: snaps on, then lets go</option><option value="freeAssist">Light: slows over a target</option><option value="free">Off</option></select>
-    <div class="note">All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.</div>
-    <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
-    <label for="sA">Look speed while aiming</label><input id="sA" type="range" name="aimSens" min="0.3" max="2" step="0.05">
-    <label for="sI">Invert look up and down</label><input id="sI" type="checkbox" name="invertY">
     <label for="sF">Field of view</label><input id="sF" type="range" name="fov" min="-8" max="14" step="1">
+    <label for="sC">Camera shake</label><input id="sC" type="checkbox" name="camShake">
+    <label for="sB">Blood effects</label><input id="sB" type="checkbox" name="blood">
+  </div>
+  <div class="set" data-s="sound" hidden>
     <label for="sV">Volume</label><input id="sV" type="range" name="volume" min="0" max="1" step="0.05">
     <label for="sM">Music</label><input id="sM" type="range" name="music" min="0" max="1" step="0.05">
     <label for="sU">Subtitles</label><input id="sU" type="checkbox" name="subtitles">
-    <label for="sC">Camera shake</label><input id="sC" type="checkbox" name="camShake">
+    <label for="sSs">Subtitle size</label><select id="sSs" name="subSize"><option value="m">Normal</option><option value="l">Large</option><option value="xl">Largest</option></select>
+    <label for="sSb">Dark behind the subtitles</label><input id="sSb" type="checkbox" name="subBack">
+  </div>
+  <div class="set" data-s="screen" hidden>
+    <label for="sHd">On the screen</label><select id="sHd" name="hud"><option value="full">Everything</option><option value="quiet">Only what matters</option><option value="off">Nothing</option></select>
+    <label class="kb" for="sHs">Size of words and signs</label><input class="kb" id="sHs" type="range" name="hudScale" min="0.8" max="1.5" step="0.05">
+    <label for="sMt">The small map turns with you</label><input id="sMt" type="checkbox" name="mapTurn">
+    <label for="sWm">Arrows on the road</label><select id="sWm" name="wayMarks"><option value="turns">At turns</option><option value="all">All the way</option><option value="off">Off</option></select>
+    <label for="sUn">Distances</label><select id="sUn" name="units"><option value="auto">Automatic</option><option value="mi">Miles</option><option value="km">Kilometres</option></select>
+  </div>
+  <div class="set" data-s="controls" hidden>
+    <label for="sS">Look speed</label><input id="sS" type="range" name="sens" min="0.3" max="2.5" step="0.05">
+    <label for="sA">Look speed while aiming</label><input id="sA" type="range" name="aimSens" min="0.3" max="2" step="0.05">
+    <label for="sI">Invert look up and down</label><input id="sI" type="checkbox" name="invertY">
+    <label for="sT">Aim assist</label><select id="sT" name="targeting"><option value="assistFull">Full: locks on and follows</option><option value="assistPartial">Partial: snaps on, then lets go</option><option value="freeAssist">Light: slows over a target</option><option value="free">Off</option></select>
+    <div class="note">All but Off also help when you fire without aiming: shots near a guard go to them and the view drifts onto them. Flick the view while locked on to switch target.</div>
+    <label for="sAm">Aiming</label><select id="sAm" name="aimMode"><option value="hold">While held</option><option value="toggle">Press once, press again</option></select>
+    <label for="sHn">Sneak only while held</label><input id="sHn" type="checkbox" name="holdSneak">
     <label for="sH">Vibration</label><input id="sH" type="checkbox" name="vibrate">
-    <label for="sB">Blood effects</label><input id="sB" type="checkbox" name="blood">
+    <label for="sPd">Driving with a controller</label><select id="sPd" name="padDrive"><option value="triggers">Triggers</option><option value="stick">Left stick</option></select>
+    <label for="sDz">Rest zone of the sticks</label><input id="sDz" type="range" name="deadZone" min="0.05" max="0.4" step="0.01">
+    <div class="note">If the view drifts with nobody touching the stick, make it larger.</div>
+    <label for="sCv">Fine aim near the middle of the stick</label><input id="sCv" type="range" name="stickCurve" min="1" max="3" step="0.1">
+    <label class="tc" for="sTs">Size of the touch buttons</label><input class="tc" id="sTs" type="range" name="touchSize" min="0.85" max="1.2" step="0.05">
+  </div>
   </form></div>
   <div class="row"><button class="btn primary" id="setBack">Done</button></div>
 </div></div>
@@ -152,42 +175,8 @@ window.SW_PREVIEW = true;
   <h2>Controls</h2>
   <div class="tabs" id="ctlTabs"><button class="btn" data-c="keys">Keyboard and mouse</button><button class="btn" data-c="pad">Controller</button><button class="btn" data-c="touch">Touch</button></div>
   <div class="body">
-  <div class="ctl" data-c="keys">
-    <kbd>W A S D</kbd><span>Move. Tap W twice and hold it to sprint; hold Alt to walk</span>
-    <kbd>Mouse</kbd><span>Look. Aiming turns you the way you look</span>
-    <kbd>Right mouse or Shift</kbd><span>Aim while held. A quick tap of the right button keeps you aiming until the next one, so a trackpad works too</span>
-    <kbd>Left mouse</kbd><span>Fire. With fists or a melee weapon, strike</span>
-    <kbd>Space</kbd><span>Jump, vault, climb a ledge. Dodge in a fist fight, roll while aiming and moving</span>
-    <kbd>Ctrl or C</kbd><span>Sneak: slower and quieter. Come up behind a guard who hasn't seen you to take them down</span>
-    <kbd>Q</kbd><span>Take cover, leave cover. In cover, aim to lean out or fire blind without aiming</span>
-    <kbd>R</kbd><span>Reload. With a full magazine, hit with the gun</span>
-    <kbd>T</kbd><span>Phone: messages, people to ring, jobs, camera, bank. The wheel turns it, click opens, right click goes back</span>
-    <kbd>Z</kbd><span>Hit with whatever is in your hands</span>
-    <kbd>G</kbd><span>Throw. With a sticky charge, G again sets it off</span>
-    <kbd>Tab</kbd><span>Hold for the weapon wheel: point at a slice, scroll for others in it, let go to take it. Time slows. A quick tap: the weapon before</span>
-    <kbd>X</kbd><span>Last weapon</span>
-    <kbd>B</kbd><span>Drop the weapon in your hands</span>
-    <kbd>E</kbd><span>Use, pick up, or swap for the gun on the ground</span>
-    <kbd>F</kbd><span>Get in or out of a car or boat. W and S drive, A and D steer, Space is the handbrake. Pistols and SMGs fire from the wheel</span>
-    <kbd>H</kbd><span>Horn</span>
-    <kbd>V</kbd><span>First person on or off</span>
-    <kbd>M</kbd><span>Map: streets, rooms, your goal and the guards you have seen</span>
-    <kbd>Esc</kbd><span>Pause</span>
-  </div>
-  <div class="ctl" data-c="pad" hidden>
-    <kbd>Left stick</kbd><span>Move. Click it to sprint</span>
-    <kbd>Right stick</kbd><span>Look. Click it to sneak</span>
-    <kbd>LT</kbd><span>Aim</span>
-    <kbd>RT</kbd><span>Fire, or strike</span>
-    <kbd>A</kbd><span>Jump, vault, climb. Dodge in a fist fight, roll while aiming and moving. Handbrake in a car</span>
-    <kbd>B</kbd><span>Hit with whatever is in your hands</span>
-    <kbd>X</kbd><span>Reload</span>
-    <kbd>Y</kbd><span>Use, pick up, get in or out</span>
-    <kbd>RB</kbd><span>Take cover, leave cover</span>
-    <kbd>LB</kbd><span>Hold for the weapon wheel</span>
-    <kbd>D-pad</kbd><span>Up: phone. Down: throw. Left: drop. Right: first person</span>
-    <kbd>Start</kbd><span>Pause. In menus, the d-pad moves, A chooses, B goes back</span>
-  </div>
+  <div class="ctl binds" data-c="keys" data-noi18n></div>
+  <div class="ctl binds" data-c="pad" data-noi18n hidden></div>
   <div class="ctl" data-c="touch" hidden>
     <kbd>Left thumb</kbd><span>Move: the stick appears where you touch. Push past its ring to sprint</span>
     <kbd>Right thumb</kbd><span>Drag to look. A drag that starts on Fire or Aim looks as well</span>
@@ -204,8 +193,9 @@ window.SW_PREVIEW = true;
     <kbd>In a car</kbd><span>The left thumb steers; Go, Brake and Slide are on the right</span>
   </div>
   </div>
-  <div class="row"><button class="btn primary" id="ctlBack">Back</button></div>
+  <div class="row"><button class="btn primary" id="ctlBack">Back</button><button class="btn" id="ctlUsual" hidden>Undo all changes</button><p id="ctlNote" data-noi18n role="status"></p></div>
 </div></div>
+<div id="ask" data-noi18n role="dialog" aria-live="assertive" hidden><p id="askHow"></p><b id="askWhat"></b><p id="askOut"></p></div>
 
 <script>
 /* js/list.js names the game's scripts, js/main.js starts it (DESIGN.md) */

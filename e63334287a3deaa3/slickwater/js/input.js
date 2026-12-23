@@ -16,11 +16,12 @@
  * Keyboard and mouse (December 2026 layout):
  *   W A S D move · double-tap W to sprint (it lasts while W is held) · Alt walk
  *   Shift or the right mouse button aim (the right button also latches on a quick tap, so a trackpad can aim and click)
- *   Left mouse fire · Space jump/vault/roll · Ctrl or C stealth · Q cover · R reload · Z melee · G throw · Tab wheel
+ *   Left mouse fire · Space jump/vault/roll · C or Ctrl stealth · Q cover · R reload · Z melee · G throw · Tab wheel
  *   E use/swap · F vehicle · B drop · X previous weapon · V camera · M map · T phone · H horn · Esc or P pause
- * Gamepad (standard layout): left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
+ *   Every key and button can be changed in Controls: I.bind, I.unbind, I.binds, and I.label(action, pad) for what to print in a prompt.
+ * Gamepad (standard layout), before any change: left stick move, click it to sprint; right stick look, click it for stealth; LT aim,
  *   RT fire, A jump, B melee, X reload, Y use, LB wheel (a quick tap: the weapon before), RB cover, d-pad up phone / down throw / left drop /
- *   right camera, Start pause.
+ *   right camera, View map, Start pause. In a car: RT go, LT brake, RB handbrake, LB aim and fire, B weapons, left stick click horn.
  * Touch: a move stick on the left (push past its ring to sprint), drag on the right to look, and buttons; in a car the
  *   stick steers and Go and Brake are buttons (actions go and stop).
  */
@@ -28,13 +29,43 @@
   'use strict';
   var I = RP.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, wheel: 0, mouseDX: 0, mouseDY: 0, locked: false, pad: false, lastDevice: 'kbm', screen: false, nav: [], lookK: 1 };
 
-  var KEYS = {
-    KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
-    ShiftLeft: 'aim', ShiftRight: 'aim', Space: 'jump', ControlLeft: 'stealth', ControlRight: 'stealth', KeyC: 'stealth',
-    KeyQ: 'cover', KeyR: 'reload', Tab: 'wheel', KeyV: 'camera', KeyG: 'throw', KeyE: 'interact', KeyX: 'prev',
-    Escape: 'pause', KeyP: 'pause', KeyM: 'map', KeyF: 'enter', KeyB: 'drop', KeyT: 'phone', KeyZ: 'melee', KeyH: 'horn', AltLeft: 'walk', AltRight: 'walk'
+  // what each action is on, before anyone changes it (Controls, js/menu.js, writes the changes to RP.settings.keys and .pad)
+  var BASE = {
+    keys: { up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], sprint: [], walk: ['AltLeft'], jump: ['Space'], stealth: ['KeyC', 'ControlLeft'], cover: ['KeyQ'], interact: ['KeyE'],
+      aim: ['Mouse2', 'ShiftLeft'], fire: ['Mouse0'], reload: ['KeyR'], melee: ['KeyZ'], throw: ['KeyG'], wheel: ['Tab'], prev: ['KeyX'], drop: ['KeyB'], enter: ['KeyF'], horn: ['KeyH'], phone: ['KeyT'], map: ['KeyM'], camera: ['KeyV', 'Mouse1'], pause: ['KeyP'] },
+    pad: { jump: [0], melee: [1], reload: [2], interact: [3], wheel: [4], cover: [5], aim: [6], fire: [7], map: [8], sprint: [10], stealth: [11], phone: [12], throw: [13], drop: [14], camera: [15] }
   };
-  var PAD = { 0: 'jump', 1: 'melee', 2: 'reload', 3: 'interact', 4: 'wheel', 5: 'cover', 6: 'aim', 7: 'fire', 9: 'pause', 11: 'stealth', 12: 'phone', 13: 'throw', 14: 'drop', 15: 'camera' };
+  var KEYS = {}, PAD = {}, binds = { keys: {}, pad: {} };   // code -> action, button -> action, action -> [codes]
+  function twin(c) { return String(c).replace(/^(Shift|Control|Alt)Right$/, '$1Left'); }   // left and right of a pair are one key
+  function readBinds() {
+    ['keys', 'pad'].forEach(function (d) {
+      var ch = RP.settings[d], out = binds[d] = {}, by = {}, a, B = BASE[d];
+      for (a in B) out[a] = (ch && Array.isArray(ch[a]) ? ch[a].filter(function (c) { return d === 'pad' ? c >= 0 && c < 16 && c !== 9 : typeof c === 'string'; }) : B[a]).slice(0, 2);
+      for (a in out) out[a].forEach(function (c) { if (!(c in by)) by[c] = a; });
+      if (d === 'pad') PAD = by; else { by.Escape = 'pause'; KEYS = by; }
+    });
+  }
+  function keepBinds(d) { var ch = {}, n = 0, a; for (a in BASE[d]) if (binds[d][a].join() !== BASE[d][a].join()) { ch[a] = binds[d][a]; n++; } RP.settings[d] = n ? ch : null; RP.saveSettings(); readBinds(); RP.emit('setting', d); }
+  I.binds = function (d, a) { return binds[d][a] || []; };
+  // puts an action on a key: whatever was there gets the key this one had. -> the action that had to move, or ''
+  I.bind = function (d, a, slot, code) {
+    var L = binds[d], old = L[a][slot], had = '', k, i; if (d === 'keys' && code != null) code = twin(code);
+    if (code != null) for (k in L) { i = L[k].indexOf(code); if (i < 0) continue; if (k === a && i === slot) return ''; if (old !== undefined) L[k][i] = old; else L[k].splice(i, 1); if (k !== a) had = k; }
+    if (code == null) L[a].splice(slot, 1); else L[a][Math.min(slot, L[a].length)] = code;
+    keepBinds(d); I.reset(); return had;
+  };
+  I.unbind = function (d) { RP.settings[d] = null; RP.saveSettings(); readBinds(); I.reset(); RP.emit('setting', d); };
+  I.canBind = function (code) { return !/^(Escape|F\d+|Meta.*|OS.*|ContextMenu|PrintScreen|Pause|ScrollLock|NumLock|Unidentified|)$/.test(code); };
+  // ---- what is printed on them. Letters follow the player's own keyboard where the browser tells us
+  var layout = null, NAMES = { Mouse0: 'Click', Mouse1: 'Middle mouse', Mouse2: 'Right mouse', Mouse3: 'Mouse 4', Mouse4: 'Mouse 5', Space: 'Space', ShiftLeft: 'Shift', ControlLeft: 'Ctrl', AltLeft: 'Alt', ArrowUp: '\u2191', ArrowDown: '\u2193', ArrowLeft: '\u2190', ArrowRight: '\u2192', CapsLock: 'Caps', Escape: 'Esc', Delete: 'Del', Insert: 'Ins', PageUp: 'PgUp', PageDown: 'PgDn',
+    Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Backslash: '\\', Backquote: '`', IntlBackslash: '<', NumpadAdd: 'Num +', NumpadSubtract: 'Num -', NumpadMultiply: 'Num *', NumpadDivide: 'Num /', NumpadDecimal: 'Num .', NumpadEnter: 'Num Enter' };
+  try { if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(function (m) { layout = m; }, function () {}); } catch (e) {}
+  var XB = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'L3', 'R3', '\u2191', '\u2193', '\u2190', '\u2192'], PS = ['\u2715', '\u25CB', '\u25A1', '\u25B3', 'L1', 'R1', 'L2', 'R2', 'Create', 'Options'].concat(XB.slice(10));
+  I.padId = '';
+  I.padName = function (n) { return (/sony|playstation|dualsense|dualshock|054c/i.test(I.padId) ? PS : XB)[n] || ''; };
+  I.keyName = function (c) { if (NAMES[c]) return NAMES[c]; var l = layout && layout.get(c); if (l && l.trim()) return l.toUpperCase(); return c.replace(/^(Key|Digit)/, '').replace(/^Numpad/, 'Num '); };
+  I.label = function (a, pad) { if (pad && a === 'enter') a = 'interact'; var c = binds[pad ? 'pad' : 'keys'][a]; return !c || c[0] == null ? '' : pad ? I.padName(c[0]) : I.keyName(c[0]); };
+
   var TAP = 0.3;             // s: double-tap W = a press of W shorter than this, then another press within this of letting go
 
   var keys = {};             // actions held on the keyboard and mouse
@@ -45,9 +76,10 @@
   // ---- aim from the mouse: hold the right button, or tap it to keep aiming until the next tap (trackpads can't hold
   // a right click while clicking to fire). Shift is hold only.
   var mouseAim = false, latched = false, aimT0 = 0;
-  function rmbDown() { if (latched) { latched = false; mouseAim = false; } else { aimT0 = performance.now(); mouseAim = true; } }
-  function rmbUp() { if (aimT0 && performance.now() - aimT0 < 280) latched = true; else if (!latched) mouseAim = false; aimT0 = 0; }
-  function letGoOfAim() { latched = false; mouseAim = false; aimT0 = 0; }
+  function rmbDown() { if (RP.settings.aimMode === 'toggle') { mouseAim = true; return; } if (latched) { latched = false; mouseAim = false; } else { aimT0 = performance.now(); mouseAim = true; } }
+  function rmbUp() { if (RP.settings.aimMode === 'toggle') { mouseAim = false; return; } if (aimT0 && performance.now() - aimT0 < 280) latched = true; else if (!latched) mouseAim = false; aimT0 = 0; }
+  var aimOn = false, aimRaw = false;   // (Aim set to press once, press again)
+  function letGoOfAim() { aimOn = false; latched = false; mouseAim = false; aimT0 = 0; }
 
   // ---- sprint from the keyboard: tap W, then press it again at once, and you sprint until W is let go
   var wDownT = -9, wUpT = -9, kbSprint = false;
@@ -68,37 +100,33 @@
   I.edges = function () {
     for (var k in now) if (now[k] && !prev[k]) { edgeP[k] = true; if (k in ONCE) ONCE[k] = true; }
     for (k in prev) if (prev[k] && !now[k]) edgeR[k] = true;
+    if (RP.settings.holdSneak && prev.stealth && !now.stealth && RP.G.player && RP.G.player.stealth) edgeP.stealth = true;   // sneak only while held
   };
   I.assist = function () { return I.lastDevice !== 'kbm' || RP.settings.targeting !== 'free'; };
 
-  function gameKey(e) {
-    if (e.code === 'Tab' || e.code === 'Space' || e.code === 'AltLeft' || e.code === 'AltRight' || /Arrow|Control/.test(e.code)) e.preventDefault();
-  }
+  // keys and mouse buttons by the code of the key itself, so two keys on one action don't let go of each other
+  var heldC = {};
+  function press(code) { var a = KEYS[code]; if (!a) return; heldC[code] = a; if (a === 'aim' && /^Mouse/.test(code)) rmbDown(); else keys[a] = true; }
+  function letGo(code) { var a = heldC[code], c; if (!a) return; delete heldC[code]; if (a === 'aim' && /^Mouse/.test(code)) { rmbUp(); return; } for (c in heldC) if (heldC[c] === a && !(a === 'aim' && /^Mouse/.test(c))) return; keys[a] = false; }
   I.init = function (canvas) {
-    I.canvas = canvas;
+    I.canvas = canvas; readBinds();
     window.addEventListener('keydown', function (e) {
-      var a = KEYS[e.code]; if (!a) return;
-      gameKey(e); I.lastDevice = 'kbm';
+      var code = twin(e.code), a = KEYS[code]; if (!a || I.capture) return;
+      if (/^(Tab|Space|Alt|Arrow|Control|Quote|Slash|Backspace)/.test(code) && !(RP.G.paused && /^(Tab|Space|Backspace)/.test(code)) || e.ctrlKey && RP.G.running && !RP.G.paused) e.preventDefault();
+      I.lastDevice = 'kbm';
       if (RP.G.paused && a !== 'pause' && a !== 'map') return;
       if (e.repeat) return;
-      if (e.code === 'KeyW' || e.code === 'ArrowUp') wDown();
-      keys[a] = true;
+      if (a === 'up' && !keys.up) wDown();
+      press(code);
     });
-    window.addEventListener('keyup', function (e) {
-      var a = KEYS[e.code]; if (!a) return;
-      keys[a] = false;
-      if (e.code === 'KeyW' || e.code === 'ArrowUp') wUp();
-    });
-    window.addEventListener('blur', function () { keys = {}; kbSprint = false; letGoOfAim(); });
+    window.addEventListener('keyup', function (e) { var code = twin(e.code), was = keys.up; letGo(code); if (was && !keys.up) wUp(); });
+    window.addEventListener('blur', function () { keys = {}; heldC = {}; kbSprint = false; letGoOfAim(); });
     canvas.addEventListener('mousedown', function (e) {
       if (RP.touch && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
       if (!I.locked && !RP.G.paused && !RP.test && canvas.requestPointerLock) canvas.requestPointerLock();
-      if (e.button === 0) keys.fire = true;
-      else if (e.button === 2) rmbDown();
-      else if (e.button === 1) keys.camera = true;
-      I.lastDevice = 'kbm';
+      if (e.button) e.preventDefault(); press('Mouse' + e.button); I.lastDevice = 'kbm';
     });
-    window.addEventListener('mouseup', function (e) { if (e.button === 0) keys.fire = false; else if (e.button === 2) rmbUp(); else if (e.button === 1) keys.camera = false; });
+    window.addEventListener('mouseup', function (e) { if (e.button > 2 && RP.G.running) e.preventDefault(); letGo('Mouse' + e.button); });
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     window.addEventListener('mousemove', function (e) { if (I.locked || RP.test) { I.mouseDX += e.movementX || 0; I.mouseDY += e.movementY || 0; } });
     window.addEventListener('wheel', function (e) { wheelAcc += Math.sign(e.deltaY); }, { passive: true });
@@ -169,7 +197,7 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) dropTouches(); });
   }
   // a mission starts: nothing is still held from the last one
-  I.reset = function () { keys = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); ONCE.phone = ONCE.horn = false; };
+  I.reset = function () { keys = {}; heldC = {}; kbSprint = padSprint = false; letGoOfAim(); dropTouches(); I.clearEdges(); ONCE.phone = ONCE.horn = false; };
 
   // the pad as a menu sees it, while a screen of the game's own (the phone) is up: held directions repeat
   var pn = { d: '', t: 0, a: true, b: true };
@@ -182,11 +210,16 @@
   // ------------------------------------------------------------------ once a frame
   var _sx = 0, _sy = 0;
   function deadZone(x, y) {   // a round dead zone on a stick as a whole: -> its push past the zone (0..1), direction in _sx, _sy
-    var m = Math.hypot(x, y); if (m < 0.15) { _sx = _sy = 0; return 0; }
-    var k = Math.min(1, (m - 0.15) / 0.85); _sx = x / m * k; _sy = y / m * k; return k;
+    var z = RP.settings.deadZone, m = Math.hypot(x, y); if (!(z >= 0.02 && z <= 0.6)) z = 0.15; if (m < z) { _sx = _sy = 0; return 0; }
+    var k = Math.min(1, (m - z) / (1 - z)); _sx = x / m * k; _sy = y / m * k; return k;
   }
+  function firstPad() { var L = navigator.getGamepads ? navigator.getGamepads() : [], i; for (i = 0; i < L.length; i++) if (L[i] && L[i].connected) return L[i]; return null; }
+  I.firstPad = firstPad;
+  function val(gp, n) { var b = gp.buttons[n]; return b ? b.pressed ? Math.max(b.value || 0, 0.5) : b.value || 0 : 0; }
+  // in a car these are the same for everyone: LB aims and fires, RB the handbrake, B the weapons, a click of the left stick the horn; the triggers drive
+  var CAR = { 1: ['wheel'], 4: ['aim', 'fire'], 5: ['jump'], 6: [], 7: [], 10: ['horn'] };
   I.update = function (dt) {
-    prev = now; now = I.now = {};
+    prev = now; now = I.now = {}; if (I.capture) { I.mouseDX = I.mouseDY = wheelAcc = 0; I.move.x = I.move.y = I.look.x = I.look.y = I.wheel = 0; return; }
     var k;
     for (k in keys) if (keys[k]) now[k] = true;
     for (k in touch.held) now[touch.held[k].act] = true;
@@ -208,20 +241,28 @@
     // driving by touch: the stick only steers, the pedals are buttons
     if (I.lastDevice === 'touch' && RP.G.player && RP.G.player.vehicle) { my = (now.go ? 1 : 0) - (now.stop ? 1 : 0); now.sprint = false; }
 
-    var pads = navigator.getGamepads ? navigator.getGamepads() : [], gp = null;
-    for (var i = 0; i < pads.length; i++) if (pads[i] && pads[i].connected) { gp = pads[i]; break; }
+    var gp = firstPad();
     if (gp) {
-      var gm = deadZone(gp.axes[0] || 0, gp.axes[1] || 0);
+      if (gp.id !== I.padId) I.padId = gp.id;
+      var gm = deadZone(gp.axes[0] || 0, gp.axes[1] || 0), pl = RP.G.player, car = pl && pl.vehicle && RP.settings.padDrive !== 'stick', b, a, n;
       if (gm) { mx = _sx; my = -_sy; I.lastDevice = 'pad'; }
-      var b10 = gp.buttons[10] && gp.buttons[10].pressed;
-      if (b10) padSprint = true; else if (gm < 0.2) padSprint = false;
-      if (padSprint && gm) now.sprint = true;
-      var rm = deadZone(gp.axes[2] || 0, gp.axes[3] || 0);
-      if (rm) { lx += _sx * rm * 3.2 * dt * RP.settings.sens; ly += _sy * rm * 2.4 * dt * RP.settings.sens * inv; I.lastDevice = 'pad'; }
+      if (car && I.lastDevice === 'pad' || car && val(gp, 7) + val(gp, 6) > 0.1) {   // at the wheel: triggers for the pedals, like a pedal, all the way or a little
+        var go = val(gp, 7), br = val(gp, 6); my = (go > 0.08 ? go : 0) - (br > 0.08 ? br : 0); if (go + br > 0.1) I.lastDevice = 'pad';
+      }
+      var rm = deadZone(gp.axes[2] || 0, gp.axes[3] || 0), cv = Math.pow(rm, (RP.settings.stickCurve || 2) - 1);
+      if (rm) { lx += _sx * cv * 3.2 * dt * RP.settings.sens; ly += _sy * cv * 2.4 * dt * RP.settings.sens * inv; I.lastDevice = 'pad'; }
       var answers = RP.Talk && RP.Talk.choice;   // the d-pad picks an answer then (js/talk.js)
       if (I.screen && !answers) padNav(gp, dt); else { pn.d = 'x'; pn.a = pn.b = true; }
-      for (var b in PAD) { var btn = gp.buttons[b]; if (b > 11 && (answers || I.screen) || b < 2 && I.screen) { if (btn && btn.pressed) I.lastDevice = 'pad'; continue; } if (btn && (btn.pressed || btn.value > 0.4)) { now[PAD[b]] = true; I.lastDevice = 'pad'; } }
+      var run = false;
+      for (b in PAD) {
+        n = +b; if (val(gp, n) < 0.4) continue; I.lastDevice = 'pad'; if (n > 11 && (answers || I.screen) || n < 2 && I.screen) continue;
+        a = PAD[b]; if (car && CAR[n]) CAR[n].forEach(function (x) { now[x] = true; }); else if (a === 'sprint') run = true; else now[a] = true;
+      }
+      if (val(gp, 9) > 0.4) { now.pause = true; I.lastDevice = 'pad'; }
+      if (run) padSprint = true; else if (gm < 0.2) padSprint = false;
+      if (padSprint && gm && !car) now.sprint = true;
     }
+    if (RP.settings.aimMode === 'toggle' && I.lastDevice !== 'touch') { var raw = !!now.aim; if (raw && !aimRaw) aimOn = !aimOn; aimRaw = raw; now.aim = aimOn; }
     I.pad = !!gp; if (I.screen) now.fire = now.aim = false;
     I.move.x = mx; I.move.y = my; I.look.x = lx * I.lookK; I.look.y = ly * I.lookK;
     I.wheel = wheelAcc; wheelAcc = 0;
