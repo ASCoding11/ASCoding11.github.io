@@ -141,7 +141,7 @@
   }
   // boom(): how far behind the head the camera can be, looking the way it looks now. A wall, floor or ceiling between it and
   // the player stops it; tall furniture only matters where the camera itself would stand (the player's outline shows through the rest)
-  var GAP = 0.2, MIDDLE = 0.86;                                       // MIDDLE: halfway between belly and head, the part of the player that should always show
+  var GAP = 0.2, MIDDLE = 1.0;                                        // MIDDLE: halfway between belly and head, the part of the player that should always show
   function solid(x, z) { var c = MAP.cj(z) * MAP.W + MAP.ci(x); return MAP.kind[c] === 1 && !MAP.screen[c]; }                       // the free-standing screens fade out instead (behind, below)
   // behind(x, y, z): which screen is between the player and a camera there, or -1
   function behind(x, y, z) {
@@ -272,9 +272,9 @@
   var tread = { x: 0, z: 0, d: 0 };
   function feet(dt) {
     if (dt <= 0) return; var d = Math.sqrt((pos.x - tread.x) * (pos.x - tread.x) + (pos.z - tread.z) * (pos.z - tread.z)), R = MAP.at(pos.x, pos.z), run = d / dt > 2.2; tread.x = pos.x; tread.z = pos.z;
-    if (d < 0.5) { tread.d += d; if (tread.d > (run ? 1 : 0.62)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
+    if (d < 0.5) { tread.d += d; if (tread.d > (run ? 0.97 : 0.52)) { tread.d = 0; WP.sound.step(R && R.floor, run ? 0.8 : 0.36); } }
     crowd.people.forEach(function (p) {
-      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 1 : 0.64)) return;
+      if (!p.guard || p.gone || !(p.go > 0.3)) return; var dx = p.x - pos.x, dz = p.z - pos.z, far = Math.sqrt(dx * dx + dz * dz), q; if (far > 9) return; p.tread = (p.tread || 0) + p.go * dt; if (p.tread < (p.go > 2 ? 0.95 : 0.55)) return;
       p.tread = 0; q = MAP.at(p.x, p.z); WP.sound.step(q && q.floor, (p.go > 2 ? 1 : 0.6) * (1 - far / 9), far > 0.5 ? -(dx * Math.cos(aimYaw) - dz * Math.sin(aimYaw)) / far * 0.8 : 0);
     });
   }
@@ -295,8 +295,8 @@
     if (pose && pose.anim === 'caught') { aimYaw = wrap(aimYaw + wrap(pose.yaw + (wrap(aimYaw - pose.yaw) > 0 ? 1.35 : -1.35) - aimYaw) * (1 - Math.exp(-dt * 4))); }        // round to the side, to see you both
     if (pose) { me.play(pose.anim, 0.2); me.rate = 1; }
     else if (moving < 0.2) { me.play('idle', 0.25); me.rate = 1; }
-    else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.6, 2.6); }
-    else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.7, 2); }
+    else if (moving < (WALK + RUN) / 2) { me.play('walk', 0.2); me.rate = clamp(moving / me.walkSpeed, 0.3, 2.6); }
+    else { me.play('run', 0.2); me.rate = clamp(moving / me.runSpeed, 0.6, 2); }
     me.root.position.set(pos.x, 0, pos.z); me.root.rotation.y = yaw; me.update(dt);
     if (job) { WP.gear.put(me, 'tube', job.gear.tube); WP.gear.put(me, 'pad', job.gear.pad); WP.gear.put(me, 'easel', job.gear.easel); WP.gear.follow(me); }
     blob.position.set(pos.x, 0.042, pos.z);
