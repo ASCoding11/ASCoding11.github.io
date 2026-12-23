@@ -53,6 +53,7 @@ def make():
         x = x0
         while x < x1 - .1:
             k = kind if r.random() < .8 else int(r.integers(5)); c = G[int(r.integers(8))]
+            if x + (.2, .34, .28, .36, .3)[k] > x1: break   # (nothing past the end panel)
             if k == 0: tin(R, x + .1, y, z, c); w = .2; (r.random() < .6 and hh > .42) and tin(R, x + .1, y + .2, z, G[int(r.integers(8))])
             elif k == 1: w = .22 + .12 * r.random(); cardbox(R, x + w / 2, y, z, w - .02, min(hh - .04, .16 + .16 * r.random()), .3, (r.random() - .5) * .08, (c, '#a8845a', '#e2dccb')[int(r.integers(3))], tape=False)
             elif k == 2: [bottle(R, x + .05 + q * .085, y, z + .05 * (q % 2) - .02, c, .2 + .03 * (q % 2), .034, '#222222') for q in range(3)]; w = .28
