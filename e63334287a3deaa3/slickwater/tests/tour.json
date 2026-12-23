@@ -309,5 +309,10 @@
 {"area": "villages", "name": "The old savings bank at Cooper Square", "at": [1204, 1.7, 3014, 55, 14]},
 {"area": "villages", "name": "St Nicholas, Avenue A", "at": [1868, 1.7, 2776, -125, 18]},
 {"area": "villages", "name": "First Houses, Avenue A", "at": [1868, 1.7, 3336, -120, 6]},
-{"area": "villages", "name": "St Mary's, Grand Street", "at": [2326, 1.7, 4110, -35, 16]}
+{"area": "villages", "name": "St Mary's, Grand Street", "at": [2326, 1.7, 4110, -35, 16]},
+{"area": "soho", "name": "Greene Street from Spring Street", "at": [743, 1.7, 3900, 184, 8]},
+{"area": "soho", "name": "Wooster Street from Broome Street", "at": [657, 1.7, 4060, 4, 10]},
+{"area": "soho", "name": "Broadway at Prince Street", "at": [912, 1.7, 3765, 184, 10]},
+{"area": "soho", "name": "Crosby Street", "at": [985, 1.7, 3870, 184, 14]},
+{"area": "soho", "name": "SoHo's roofs and water tanks", "at": [720, 60, 4120, 20, -14]}
 ]
