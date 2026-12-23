@@ -60,7 +60,7 @@ def build(kind, spec, root, outdir):
     # ---- the pictures
     td = os.path.join(folder, 'Textures'); files = {f.lower(): os.path.join(td, f) for f in os.listdir(td)}
     def find(m, what):
-        m = m.lower(); q = m.split('_'); c = sorted((f for f in files if f.startswith(m + '_' + what)), key=len) or (sorted(f for f in files if f.startswith('%s_%s_%s_%s' % (q[0], q[2], what, q[1]))) if len(q) == 3 else [])       # (f110_A_head: f110_head_color_a)
+        m = m.lower().replace('equpiment', 'equipment'); q = m.split('_'); c = sorted((f for f in files if f.startswith(m + '_' + what)), key=len) or (sorted(f for f in files if f.startswith('%s_%s_%s_%s' % (q[0], q[2], what, q[1]))) if len(q) == 3 else [])       # (f110_A_head: f110_head_color_a)
         return files[c[0]] if c else None
     BS = spec.get('bs', 1024); EX = 256 * BS // 1024; full = {}
     mats = [t for t in mats if find(t[1], 'color') or print('no picture for', t[1])]

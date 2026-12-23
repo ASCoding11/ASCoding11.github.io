@@ -1,9 +1,10 @@
 /*
  * Characters (RP.Chars): loads the rigged people and moves them with the motion library (RP.Anim, js/anim.js).
  *
- * Assets (assets/; licences in CREDITS.md): twelve people made from Microsoft Rocketbox avatars by tools/chars (the
- * agent, five guards, six guests), one GLB each, all on one 67-joint skeleton, and the motion library made by
- * tools/anims (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have.
+ * Assets (assets/people; licences in credits/people.md): the cast, the Bastion's guards, City Patrol, robbers and 44 New
+ * Yorkers, one GLB each, made by tools/people, all on one 67-joint skeleton; and the motion library from Agent 00X
+ * (anim.json + anim.bin). BODIES says who there is, KINDS which bodies a kind of person may have. Only some are there at
+ * the start; the rest come while the game runs (C.loadLate), and a kind that is not there yet gives a New Yorker.
  *
  * Actor (1 unit = 1 m, feet at the origin, facing +Z, +X is the character's left):
  *   a.root                           Group to place in the world (position = feet, rotation.y = yaw)
@@ -28,6 +29,7 @@
  *   a.flinch(dirX, dirZ, k)          a quick hit reaction (world direction the hit came FROM)
  *   a.die({...})                     falls: the clip that suits the way he was hit and moving, bent to the room there is
  *   a.update(dt)                     advance (once per rendered frame, after drive)
+ *   a.say(seconds|text, mood), a.setMood(name, k) or a.mood(...), a.lookAt(point|null) or a.look(...)   the face (js/faces.js)
  *   a.bone(name), a.head(), a.chest(), a.pelvis(): world positions for aiming, hit boxes and sight lines
  *
  * How a pose is made each frame (layered the way shipped third-person games do it):
@@ -57,7 +59,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '2', ANIM_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '3', ANIM_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -68,11 +70,13 @@
     // Grand Burglary's own people (tools/people): a body, a head made from an invented face, and the shapes that move it
     mara: { own: 1, fem: true }, jonah: { own: 1 },
     odell: { own: 1, late: true }, nell: { own: 1, fem: true, late: true }, dov: { own: 1, late: true }, fenn: { own: 1, fem: true, late: true }, hale: { own: 1, late: true }, marlow: { own: 1, fem: true, late: true },
-    sentry: {}, sentry2: {}, enforcer: {}, marksman: {}, elite: { shades: 1 }
+    // the Bastion's guards; City Patrol; robbers
+    sentry: { own: 1 }, sentry2: { own: 1, fem: true }, enforcer: { own: 1 }, marksman: { own: 1 }, elite: { own: 1, shades: 1 },
+    patrol1: { own: 1, late: true }, patrol2: { own: 1, late: true }, patrolf: { own: 1, fem: true, late: true }, rob1: { own: 1, late: true }, rob2: { own: 1, fem: true, late: true }
   };
   var KINDS = {
     mara: ['mara'], jonah: ['jonah'], odell: ['odell'], nell: ['nell'], dov: ['dov'], fenn: ['fenn'], hale: ['hale'], marlow: ['marlow'],
-    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'],
+    agent: ['mara'], sentry: ['sentry', 'sentry2'], enforcer: ['enforcer'], elite: ['elite'], marksman: ['marksman'], patrol: ['patrol1', 'patrol2', 'patrolf'], robber: ['rob1', 'rob2'],
     guest: [], party: [], waiter: []                                         // New Yorkers: filled below, and as they arrive
   };
   // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Six come with the game; the rest arrive while it runs, a different
