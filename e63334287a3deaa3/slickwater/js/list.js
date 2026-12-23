@@ -130,6 +130,7 @@
       city/landmarks/sohorows
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
+      city/landmarks/fultonstreet
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks

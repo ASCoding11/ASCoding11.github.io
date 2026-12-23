@@ -322,5 +322,8 @@
 {"area": "midtown east", "name": "Shops under the office towers, Third Avenue at 52nd", "at": [1196, 1.8, -575, 315, 4]},
 {"area": "midtown east", "name": "Shops under the office towers, Third Avenue at 42nd", "at": [1198, 1.8, 180, 240, 4]},
 {"area": "midtown east", "name": "The Chanin corner, 42nd and Lexington: shops, bronze band, leaves", "at": [1048, 1.8, 235, 215, 14]},
-{"end": "add your views above this line, one a line, each with a comma"}
+{"end": "add your views above this line, one a line, each with a comma"},
+{"area": "seaport", "name": "Fulton Street in the Seaport", "at": [1395, 1.7, 5690, 122, 8]},
+{"area": "seaport", "name": "Schermerhorn Row from the river", "at": [1476, 1.7, 5740, 297, 8]},
+{"area": "seaport", "name": "Front Street, Seaport", "at": [1450, 1.7, 5642, 207, 6]}
 ]
