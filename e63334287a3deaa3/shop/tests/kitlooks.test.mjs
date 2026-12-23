@@ -17,6 +17,8 @@ const HOOK = {
   beatvault: { ready: () => !!window.__bv, title: () => __bv.menu('lv'),   // the bot's own presses through the real loop, drawn as it goes
     same: () => { const L = BV.compile(BV.LEVELS[0]), s = BV.solve(L, { cap: 400 }), r = __bv.runFake(0, s.inputs, 59, 14.01); __bv.render(performance.now(), 0.016); return JSON.stringify(r); } },
   glidepuck: { ready: () => !!window.__gp, title: () => __gp.menu(), same: () => __gp.run(20261223, 40, 20) },   // two bots, one seed, drawn as they play
+  'tread-duel': { ready: () => !!window.__td, title: () => __td.menu(),   // two bots, one seed: where both tanks, the shells and the score end up
+    same: () => { const { R, G } = __td, S = R.newMatch({ arena: -1, target: 5, picks: true, bots: ['hard', 'expert'], seed: 20261223 }), o = []; __td.freeze(); G.S = S; for (let i = 0; i < 7200; i++) { R.step(S, null, null); if (S.ev.length) { __td.ev(S.ev); S.ev.length = 0; } if (i % 600 === 0) o.push([S.P[0].x, S.P[0].y, S.P[1].x, S.P[1].y, S.shells.length, S.score, S.round].join()); } __td.freeze(false); __td.menu(); return o.join(' '); } },
   halfsky: { ready: () => !!window.__hs, title: () => __hs.menu(),   // the same presses on the first level, drawn as it goes, through a few attempts
     same: () => { const q = []; for (let i = 0; i < 40; i++) q.push([0.4 + i * 0.83, i % 2, 1], [0.5 + i * 0.83, i % 2, 0]); return __hs.run(0, q, 9, 30); } },
   putterby: { ready: () => !!window.__qg, title: () => __qg.toMenu(),   // three putts on the first hole, which has nothing moving on it, drawn as they roll
