@@ -11,6 +11,7 @@
  *       .tex   its texture                              (kinds: 'c' colour, 'a' colour with a cut-out, 'd' four numbers, 'n' two, 'r' one)
  *       .lay(i, what, o)   packs a picture, all its smaller sizes with it, and lays it in at i: a Promise; what: as above, or { url }
  *       .strip(i, y, what) the same for a strip of a picture from row y down (y and its height a multiple of 32): what changes while you look, like words on a screen
+ *   .canvas(cv, kind, { aniso })            what is drawn on a canvas as a packed texture: a Promise; the canvas shrinks to a dot
  *   .model({ low, small })                  for GLTFLoader.register: a model's pictures come packed (userData.packed); userData.small: its colours, small x small
  *   .info                  { n: pictures, ms: the helper's time, mb: on the card, was: unpacked }
  */
@@ -46,6 +47,9 @@
     if (r.bmp) { t = new T.Texture(r.bmp); t.minFilter = T.LinearMipmapLinearFilter; t.onUpdate = function () { this.image.close(); }; S.info.mb += r.w * r.h * 5.33 / 1048576; }
     else { t = new T.CompressedTexture(r.mips.map(function (m) { return { width: m[0], height: m[1], data: r.data.subarray(m[2], m[2] + m[3]) }; }), r.w, r.h, kind === 'n' ? T.RED_GREEN_RGTC2_Format : T.RGBA_BPTC_Format, T.UnsignedByteType); t.minFilter = T.LinearMipmapLinearFilter; t.onUpdate = function () { this.mipmaps.forEach(function (m) { m.data = null; }); }; S.info.mb += r.data.length / 1048576; }
     t.magFilter = T.LinearFilter; t.flipY = false; t.userData.packed = true; if (r.small) t.userData.small = r.small; t.needsUpdate = true; return t;
+  };
+  S.canvas = function (cv, kind, o) {
+    return createImageBitmap(cv, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).then(function (m) { cv.width = cv.height = 1; return S.ask({ bmp: m }, kind); }).then(function (r) { var t = S.texture(r, kind); if (kind === 'c' || kind === 'a') t.encoding = THREE.sRGBEncoding; t.anisotropy = o && o.aniso || 1; return t; });
   };
   S.model = function (o) {
     return function (parser) {

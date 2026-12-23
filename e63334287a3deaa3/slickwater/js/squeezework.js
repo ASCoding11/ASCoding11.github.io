@@ -128,6 +128,7 @@ function pack(p, w, h, kind, levels) {
 }
 
 if (typeof module !== 'undefined') { module.exports = pack; return; }   // (a test in node)
+function four(a) { var n = a.length / 2, o = new Uint8Array(n * 4), i; for (i = 0; i < n; i++) { o[i * 4] = a[i * 2]; o[i * 4 + 1] = a[i * 2 + 1]; } return o; }   // (two numbers a pixel)
 // the numbers of a bitmap. Where the fourth one counts a 2D canvas won't do (it multiplies the others by it and rounds): a graphics card reads them as they are
 var gl = null, no3 = false;
 function pixels(m, exact) {
@@ -140,7 +141,7 @@ function pixels(m, exact) {
 }
 self.onmessage = function (e) {
   var d = e.data, how = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }, t0 = performance.now(), blob = d.buf && new Blob([d.buf], { type: d.type });
-  if (d.px) { var z = pack(d.px, d.w, d.h, d.kind, d.levels); postMessage({ id: d.id, w: d.w, h: d.h, data: z.data, mips: z.mips, ms: performance.now() - t0 }, [z.data.buffer]); return; }
+  if (d.px) { if (d.px.length === d.w * d.h * 2) d.px = four(d.px); var z = pack(d.px, d.w, d.h, d.kind, d.levels); postMessage({ id: d.id, w: d.w, h: d.h, data: z.data, mips: z.mips, ms: performance.now() - t0 }, [z.data.buffer]); return; }
   if (d.flip) how.imageOrientation = 'flipY'; if (d.size) { how.resizeWidth = d.size[0]; how.resizeHeight = d.size[1]; how.resizeQuality = 'high'; }
   Promise.resolve(d.bmp || (d.cut ? createImageBitmap(blob, d.cut[0], d.cut[1], d.cut[2], d.cut[3], how) : createImageBitmap(blob, how))).then(function (m) { if (!(d.div > 1)) return m; how.resizeWidth = m.width / d.div; how.resizeHeight = m.height / d.div; how.resizeQuality = 'medium'; return createImageBitmap(m, how).then(function (s) { m.close(); return s; }); }).then(function (m) {
     var w = m.width, h = m.height, r = { id: d.id, w: w, h: h }, give = [], x;

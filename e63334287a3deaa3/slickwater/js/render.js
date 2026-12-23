@@ -123,6 +123,7 @@
   function shadowPicture(light) {
     var n = light.shadow.mapSize.x, m = light.shadow.map = new T.WebGLRenderTarget(n, n, { format: T.RedFormat, generateMipmaps: false }), d = m.depthTexture = new T.DepthTexture(n, n, T.UnsignedIntType);
     d.format = T.DepthFormat; d.compareFunction = T.LessEqualCompare; d.minFilter = d.magFilter = T.LinearFilter; d.name = 'shadows'; light.shadow.camera.updateProjectionMatrix();
+    R.renderer.initRenderTarget(m);   // (on the card from the start: the leaves are tried out before the first shadow is drawn)
   }
   function patchSun() {
     var SC = T.ShaderChunk, lf = SC.lights_fragment_begin, a = lf.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), b = lf.indexOf('#endif', lf.indexOf('#pragma unroll_loop_end', a)) + 6;

@@ -101,7 +101,9 @@
       c.save(); c.translate(x, y); c.beginPath(); c.rect(0, 0, p.w, p.h); c.clip(); p.fn(c, p.w, p.h); c.restore(); Y.picId[p.name] = i; Y.picShape[p.name] = p.w / p.h; SHEET.rect[i] = new T.Vector4(x / N, 1 - (y + p.h) / H, p.w / N, p.h / H);
     });
     while (SHEET.rect.length < 96) SHEET.rect.push(new T.Vector4()); for (var i = 0; i < 96; i++) if (!SHEET.rect[i]) SHEET.rect[i] = new T.Vector4();
-    var t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(8, RP.R.aniso || 1); Y.sheetUsed = used / H; return RP.picOnce(t);
+    Y.sheetUsed = used / H; var t, an = Math.min(8, RP.R.aniso || 1);
+    if (RP.Squeeze && RP.Squeeze.can()) { RP.Squeeze.canvas(cv, 'a', { aniso: an }).then(function (p) { Y.sheetU.value = p; }, function (e) { console.warn('yard sheet', e); }); t = new T.DataTexture(new Uint8Array(4), 1, 1); t.needsUpdate = true; return t; }   // (packed: until it is there, nothing is painted)
+    t = new T.CanvasTexture(cv); t.encoding = T.sRGBEncoding; t.generateMipmaps = true; t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = an; return RP.picOnce(t);
   }
   function paintMat() {
     var SL = RP.Scans.L;
