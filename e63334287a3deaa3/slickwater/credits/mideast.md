@@ -110,3 +110,11 @@ Fourth round, the same photographs, now also the 2022 flight, in which the front
 - Not seen well, so the least sure: 507 and 485 Madison, 828 and 884 Second, 340 East 57th.
 - Missing: ornament (cornices, arches, carved panels, balconies) on all of them.
 - 600 Lexington is still the ordinary building: the photographs show a pale narrow tower with cut corners, and no more.
+
+Fifth round, same photographs: the forty largest ordinary buildings left on the side streets and Park Avenue. **Park Avenue** 250, 400, 410, 450, 460; **42nd-45th** 205 East 42nd, 147, 150, 219, 222, 245, 323 and 338 East 44th, 235, 304, 305 and 325 East 45th; **46th-49th** 211 and 320 East 46th, 135 and 232 East 47th, 145 and 309 East 48th, 309 East 49th; **51st-58th** 41 East 51st, 154, 410 and 415 (two) East 52nd, 43 East 53rd, 400 East 54th (two more parts), 60 and 237 East 55th, 109 and 126 East 56th, 150 and 225 East 57th, 243 East 58th; **1 Beekman Place**. Some of these addresses are only the nearest lot's in the City's list.
+
+- Seen: colour, steps, stripes or bands, the green roof on 109 East 56th. Ours: windows, floor heights, street floors.
+- 135 East 47th was still being built in the photographs; its dark glass and piers are partly a guess.
+- 450 Park is dark in the photographs; ours has not been judged from close by.
+- Missing: the rounded glass bays on 222 East 44th, all balconies, all ornament.
+- 499 Park Avenue is still ordinary: only its roof can be seen.
