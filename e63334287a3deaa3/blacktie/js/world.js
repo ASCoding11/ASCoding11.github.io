@@ -189,6 +189,12 @@
     return hits;
   };
 
+  // the last w metres before the map ends: out.k = how far into them a point is (0 none, 1 at the very edge), (out.x, out.z) = the way back
+  W.edge = function (x, z, w, out) {
+    var B = W.bounds, ex = Math.max(0, B.x0 + w - x) - Math.max(0, x - B.x1 + w), ez = Math.max(0, B.z0 + w - z) - Math.max(0, z - B.z1 + w), l = Math.hypot(ex, ez);
+    out.k = Math.min(1, l / w); out.x = l ? ex / l : 0; out.z = l ? ez / l : 0; return out;
+  };
+
   // is a body of radius r overlapping any wall at feet y (used for vault/climb landing checks)
   W.blocked = function (x, y, z, r, height) {
     var l = W.near(x, z, r + 0.2, _mb), ln = W.nearN;

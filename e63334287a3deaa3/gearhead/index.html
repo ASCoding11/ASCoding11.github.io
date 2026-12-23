@@ -95,7 +95,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:900;letter-spacing:-.01em}
 #prompt kbd{font:900 13px var(--f-b);background:var(--ink);color:#fff;border-radius:7px;padding:2px 8px}
 #pBar{width:230px;height:9px}
 #pBar i{background:linear-gradient(90deg,var(--green-2),#9be07a)}
-#speedo{position:absolute;right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+#speedo{position:absolute;right:calc(16px + var(--sr));bottom:calc(18px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:2px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45);background:rgba(20,26,48,.66);border-radius:16px;padding:6px 14px 8px}
 #speedo b{font:900 44px/1 var(--f-d)}
 #speedo span{font-size:13px;letter-spacing:.06em}
 #raceHud{position:absolute;left:50%;top:calc(var(--boxb,90px) + 8px);transform:translateX(-50%);display:flex;gap:8px}
@@ -181,6 +181,7 @@ body.studio :is(#till,#found,#boosts,#hObj,#guide,#prompt,#mAd,#mBoost,#touch,#m
 #title .hero{background:linear-gradient(135deg,#1d2b44,#2d4a76 60%,#d8b04a);color:#fff;padding:22px 20px 18px}
 #title .hero h1{font-size:46px;line-height:1}
 #title .hero p{margin:6px 0 0;color:#dfe8f5}
+#tLang{margin-right:auto;align-self:center}
 #title .keys{font-size:13px;color:var(--ink-2);line-height:1.6}
 #title kbd,.help kbd{font:900 11.5px var(--f-b);background:var(--card-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
 .medal{font:900 15px var(--f-d);padding:4px 12px;border-radius:99px;color:#fff;display:inline-block}
@@ -392,7 +393,7 @@ b.red,.ds b.red{color:#e8455b}
 /* ---- the Founder chip, income shares, the Founder card and the founding ceremony */
 #found{pointer-events:auto;cursor:pointer;border:2px solid #fff;background:linear-gradient(180deg,#ffd84a,#ff9a1f);color:#5a2a00;font:900 13.5px var(--f-b);gap:6px;padding:5px 12px;animation:fpulse 1.6s ease-in-out infinite}
 #found i{font-style:normal;font-size:15px;color:#fff;text-shadow:0 1px 0 rgba(150,70,0,.6)}
-#found.hot{background:linear-gradient(180deg,#ff8ae0,#9a4dff);color:#fff}
+#found.hot{background:linear-gradient(180deg,#ffe86a,#ff8a14);box-shadow:0 0 0 4px rgba(255,190,40,.45),0 6px 18px rgba(255,140,20,.45)}   /* (still gold: the goal calls it the gold button) */
 @keyframes fpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 body.racing #hObj #obj{width:auto;min-width:0;padding:5px 8px}
 body.racing #toasts{top:calc(var(--boxb,90px) + 56px)}   /* under the race clock */
@@ -470,6 +471,23 @@ body.barn #hud,body.barn #touch{visibility:hidden}
 @media (max-height:500px){#brTop{width:min(400px,calc(100vw - 300px));top:calc(6px + var(--st));padding:4px 12px 6px}#brJob,#brMain{font-size:17px}#brTip{font-size:12.5px}#brDots{margin-top:3px}#brDots i{width:10px;height:10px}#brBarB{height:6px;margin-top:4px}#brHd{font-size:12px}
   #brLow{bottom:calc(6px + var(--sb));padding:6px 10px}.brend{gap:5px;width:min(560px,calc(100vw - 180px))}.brend .btn{min-height:40px;padding:7px 16px;font-size:15px}.brsw{gap:6px;flex-wrap:nowrap}.brsw .swatch{width:34px;height:34px}.brs{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){#brDots i.on{animation:none}}
+/* the next building, small, while the second line is about something else */
+#gNext{font-size:12px;line-height:1.25;font-weight:800;color:var(--ink-2);padding:0 2px}
+#objRow[hidden]~#gNext[hidden]~#jRow{border-top:0;padding-top:0}
+/* the button the goal is about (light() in game.js), and the row it wants in the panel */
+.here{animation:here 1s ease-in-out infinite!important;box-shadow:0 0 0 4px #2fd384!important}
+@keyframes here{50%{box-shadow:0 0 0 9px rgba(47,211,132,.45);transform:scale(1.05)}}
+.row.here{animation-name:hereR!important}
+@keyframes hereR{50%{box-shadow:0 0 0 7px rgba(47,211,132,.35)}}
+@media (prefers-reduced-motion:reduce){.here{animation:none!important}}
+/* two cars of the same kind: each with its own color */
+.dotc{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(29,43,68,.35)}
+/* the choice at the end of a restoration stays in sight on a short screen */
+.acts.stick{position:sticky;bottom:-18px;background:var(--card-2);padding:8px 0;z-index:1}
+/* the menu's tabs: all of them in sight on a phone too (two rows); where they stay on one row, a sign that there are more */
+@media (max-width:700px),(max-height:500px){#panel:not(.look) #tabs{flex-wrap:wrap;overflow:visible;padding:7px 7px 0;gap:2px 3px}#tabs button{padding:7px 8px;font-size:13px}}
+@media (max-width:700px) and (orientation:portrait){#panel.look #tabs{flex-wrap:wrap!important;overflow:visible}}
+#tabs.more #pClose::before{content:'›';position:absolute;right:100%;top:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;font:900 26px/1 var(--f-d);color:var(--ink);background:linear-gradient(90deg,transparent,#fff 45%);pointer-events:none}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="gearhead" data-board-in="#title .mini" defer></script>
 </head>
@@ -494,6 +512,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
       <div class="chip" id="obj" data-noi18n>
         <div id="objRow"><div id="objList"></div><div id="guide" hidden><span id="gTxt"></span><svg viewBox="0 0 24 24" id="gArr"><path d="M12 2l7 18-7-4-7 4z" fill="#1d2b44"/></svg></div></div>
         <div id="goal" hidden><div id="gRow"><span id="goalX"></span><b id="goalP">0%</b></div><div class="bar"><i id="goalBar"></i></div></div>
+        <div id="gNext" hidden></div>
         <div id="jRow" hidden><button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh hidden></button></div>
       </div>
     </div>
@@ -565,7 +584,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
       <div class="mini">
         <div class="keys kbonly"><kbd>W A S D</kbd> walk or drive · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump / drift · <kbd>E</kbd> use, hold to work · <kbd>F</kbd> leave a car · <kbd>R</kbd> reset car · move the mouse to look · <kbd>Tab</kbd> hold for the cursor · <kbd>B</kbd> business · <kbd>C</kbd> cars</div>
         <p>Fix customers' cars, step on the glowing pads to build, hire staff so the shop runs without you, then collect, customize and race your cars.</p>
-        <div class="acts"><button class="btn gold" id="play" type="button" style="font-size:17px;padding:12px 26px">Play</button></div>
+        <div class="acts"><div id="tLang"><div data-lang-toggle></div></div><button class="btn gold" id="play" type="button" style="font-size:17px;padding:12px 26px">Play</button></div>
       </div>
     </div>
   </div>
@@ -587,6 +606,7 @@ body.barn #hud,body.barn #touch{visibility:hidden}
 <script src="js/wrecks.js"></script>
 <script src="js/models.js"></script>
 <script src="js/world.js"></script>
+<script src="js/way.js"></script>
 <script src="js/cars.js"></script>
 <script src="js/race.js"></script>
 <script src="js/audio.js"></script>

@@ -76,7 +76,7 @@ const ROUTES = {
   radiomast: [[-40, 40], [-36, 14], [-34, -12], [-28, -12], [-20, -10.5], [-10, -9], [-6.5, -9.5], [-6.5, -25.5], [-9.5, -27], [-13, -27], ['use', 'R'], ['wait', -12, -24, 7.5], [-6.5, -27], [0, -22], ['use', 'M'], ['wait', -2, -26, 7.5],
     [-6.5, -26], [-6.5, -9.5], [-20, -10.5], [-28, -12], [-34, -12], [-40, -30], [-46, -50], ['exit']],
   bridge: [[45, 45], [28, 34], [22, 22], [16, 8], [12.5, 1.5], [6, 0.3], ['use', 'A'], [-6, 0], ['use', 'B'], [-4, 0], ['hold', 11.6, 1.2]],
-  railyard: [[-35, 50], [-35, 33], [-31, 27], [-31, 21.5], ['use', 'A'], ['use', 'B'], ['use', 'C'], ['exit']],
+  railyard: [[-35, 50], [-35, 33], [-31, 27], [-31, 21.5], ['use', 'A'], ['use', 'B'], ['use', 'C'], [50.3, -43.3], ['straight', 50.3, -43.3], ['straight', 58.4, -43.3], ['straight', 58.2, -40.4], ['until', 'out'], ['phase', 'out'], ['straight', 58.4, -43.3], ['straight', 50.3, -43.3], [50.3, -43.3], ['exit']],
   // up the tower's stair a flight at a time (round the walls: south, east, north, west), the watch from the arches, down
   // again before the belfry is hit, and out through the bakery
   clocktower: [[-40, -47], [-40, -31], [-2, -30], [0, -23], [0, -16.6], ['straight', 0, -14.7], ['straight', -2.6, -14.4], ['phase', 'climb'],

@@ -141,7 +141,7 @@
     ['on', 'new', 'done', 'calm'].forEach(function (c) { cls(e.objective, c, false); });
     cls(e.card, 'on', false); cls(e.callout, 'on', false); cls(e.alert, 'on', false);
     H.cardT = H.callT = H.lostT = 0; H.calls = []; H._al = 0; H.interact = null; H.hurtK = 0; H._wKey = null; H.lastAction = 0; H.hpLag = null; H.span = null; H.awT = -9;
-    H.wheelPick = {}; if (H.wheelOn) H.closeWheel(false);
+    H.wheelPick = {}; H.quick = null; if (H.wheelOn) H.closeWheel(false);
   };
 
   // ------------------------------------------------------------------ words
@@ -209,7 +209,7 @@
     WP.CATS.forEach(function (c, i) {
       var a = (i * 45 - 90) / DEG, p0 = polar(97, a - h), p1 = polar(97, a + h), p2 = polar(47, a + h * 0.97), p3 = polar(47, a - h * 0.97), m = polar(37.5, a);
       svg += '<path data-cat="' + c + '" d="M' + p0 + ' A97 97 0 0 1 ' + p1 + ' L' + p2 + ' A47 47 0 0 0 ' + p3 + ' Z"/>';
-      html += '<div class="ws" data-cat="' + c + '" style="left:' + (50 + +m[0]) + '%;top:' + (50 + +m[1]) + '%"><img alt=""><span></span><u></u></div>';
+      html += '<div class="ws" data-cat="' + c + '" style="left:' + (50 + +m[0]) + '%;top:' + (50 + +m[1]) + '%"><img alt=""><span></span><u></u><b>' + (i + 1) + '</b></div>';
     });
     w.innerHTML = '<div class="wring"><svg viewBox="-100 -100 200 200"><circle r="46.2" fill="rgba(10,15,28,.62)"/>' + svg + '</svg>' + html + '<div class="wmid"></div></div>';
     H.wPaths = w.querySelectorAll('path'); H.wSlots = w.querySelectorAll('.ws'); H.wMid = w.querySelector('.wmid');
@@ -233,6 +233,7 @@
   };
   function take(p, id) {
     if (!id || !p.inv[id]) return;
+    if (p.vehicle && WP.DEFS[id].cat !== 'throw' && !RP.Vehicles.fits(id)) { RP.emit('callout', 'You need both hands for that one'); return; }
     if (WP.DEFS[id].cat === 'throw') { p.throwId = id; feed(t('{w} ready', { w: t(WP.DEFS[id].name) })); } else RP.Player.equip(p, id);
   }
   // phones: everything you carry, one tap each
@@ -248,8 +249,29 @@
     g.querySelectorAll('.wcard').forEach(function (b) { b.onclick = function () { var q = RP.G.player; H.closeWheel(false); if (q) take(q, b.getAttribute('data-id')); }; });
     var dr = $('wDrop'); dr.hidden = p.cur === 'fists'; dr.textContent = t('Drop the {w}', { w: t(WP.DEFS[p.cur].name) });
   }
-  H.stepWheel = function (p) {
+  // Without the wheel: the mouse wheel goes through what you carry (bare hands only when that is a single weapon), and the
+  // number keys are the wheel's slices, 1 at the top and on clockwise; the same number again is the next thing in that slice.
+  // The hands follow a moment after the last notch, so going past a gun doesn't draw it. H.quick: what is chosen, {id, t}
+  function carried(p) {
+    var L = []; WP.CATS.forEach(function (c) { if (c !== 'throw') owned(p, c).forEach(function (id) { if (id !== 'fists' && (!p.vehicle || RP.Vehicles.fits(id))) L.push(id); }); });
+    if (L.length < 2) L.push('fists'); return L;
+  }
+  function quick(p, dt) {
+    var I = RP.In, q = H.quick, from = q ? q.id : p.swap && !p.swap.drawn ? p.swap.to : p.cur, id = null, wait = 0, L, n;
+    for (n = 1; n <= 8; n++) if (I.take('slot' + n)) {
+      L = owned(p, WP.CATS[n - 1]).filter(function (k) { return WP.DEFS[k].cat !== 'throw' || p.inv[k].reserve > 0; });
+      if (n === 1) L.push(L.shift());   // (a blade or a bat first, then bare hands)
+      if (WP.CATS[n - 1] === 'throw') from = L.length > 1 ? p.throwId : ''; id = L[(L.indexOf(from) + 1) % L.length];
+      if (H.wheelOn) { H.wheelSel = WP.CATS[n - 1]; if (id && from === H.wheelPick[H.wheelSel]) H.wheelPick[H.wheelSel] = id; id = null; }
+    }
+    if (I.wheel && !H.wheelOn) { L = carried(p); n = L.indexOf(from); id = L[I.wheel > 0 ? (n + 1) % L.length : (Math.max(n, 0) + L.length - 1) % L.length]; wait = 0.18; }
+    if (id) q = H.quick = { id: id, t: wait };
+    if (!q) return;
+    if (!p.alive || H.wheelOn) H.quick = null; else if ((q.t -= dt) <= 0) { H.quick = null; take(p, q.id); }
+  }
+  H.stepWheel = function (p, dt) {
     var I = RP.In;
+    if (!RP.touch) quick(p, dt || 0);
     // (taken, not just read: a press stays on the list until the next simulation step, several frames away in slow motion)
     if (I.take('wheel')) { if (H.wheelOn && RP.touch) H.closeWheel(false); else H.openWheel(p); }
     if (!H.wheelOn) return;
@@ -279,7 +301,7 @@
       if (!H.wheelPick[cat] || list.indexOf(H.wheelPick[cat]) < 0) H.wheelPick[cat] = list[0];
       var id = H.wheelPick[cat], src = id ? H.gunIcon(id, p.inv[id].mods) : '';
       if (s._src !== src) { s._src = src; s.firstChild.style.visibility = src ? '' : 'hidden'; if (src) s.firstChild.src = src; }
-      txt(s.children[1], id ? rounds(p, id) : WP.CAT_NAMES[cat]); txt(s.lastChild, list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
+      txt(s.children[1], id ? rounds(p, id) : WP.CAT_NAMES[cat]); txt(s.children[2], list.length > 1 ? list.map(function (q) { return q === id ? '\u25cf' : '\u25cb'; }).join('') : '');
       cls(s, 'empty', !id); cls(s, 'sel', sel); cls(H.wPaths[i], 'sel', sel); cls(H.wPaths[i], 'empty', !id);
     }
     var pick = H.wheelPick[H.wheelSel], d = pick && (p.inv[pick].mods ? WP.eff(pick, p.inv[pick].mods) : WP.DEFS[pick]), html;
@@ -302,8 +324,14 @@
       var t = ev.changedTouches[0], r = e.objective.getBoundingClientRect();
       if (t.clientX > r.left && t.clientX < r.right && t.clientY > r.top - 8 && t.clientY < r.bottom + 8) { H.obj.hintT = 6; cls(e.objective, 'calm', false); }
     }, { passive: true });
-    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire'].forEach(function (id) { H.tb[id] = $(id); });
+    H.tb = {}; ['tReload', 'tCover', 'tStealth', 'tThrow', 'tFire', 'tJump'].forEach(function (id) { H.tb[id] = $(id); });
   };
+  // the big button shows a fist while nothing in the hands shoots, and in a fist fight Jump is the way to dodge
+  function fightButtons(melee, brawl) {
+    var f = H.tb.tFire, j = H.tb.tJump;
+    if (f && H._tm !== melee) { H._tm = melee; f.innerHTML = H.icon(melee ? 'melee' : 'fire'); f.setAttribute('aria-label', melee ? 'Strike' : 'Fire'); }
+    if (j && H._tj !== brawl) { H._tj = brawl; j.lastChild.textContent = brawl ? 'Dodge' : 'Jump'; j.setAttribute('aria-label', brawl ? 'Dodge' : 'Jump'); }
+  }
   // the one contextual button: what it would do is written on it
   function useButton(act, text) {
     var b = H.el.tUse, on = !!text; if (!b) return;
@@ -322,18 +350,21 @@
     // after Midnight Ops); on Low it is this page's red ring
     if (RP.R.post) { RP.R.hurt = H.hurtK; RP.R.low = low; } else css(e.hurt, 'opacity', Math.max(H.hurtK, low).toFixed(2));
     // ---- crosshair: shown when aiming or firing; the gap is the real cone of fire
-    var showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !RP.Cam.scoped && p.alive;
+    // (about to throw: only its dot)
+    var lob = RP.Player.lobbing(p), showX = (p.aiming || p.hipT > 0.6 || (p.cover && p.cover.blind)) && !d.melee && !lob && !RP.Cam.scoped && p.alive;
     var spread = d.spread ? RP.Player.spreadOf(p, d) : 1;
     var gap = Math.max(3, (Math.tan(spread * Math.PI / 180) / Math.tan(RP.R.camera.fov * Math.PI / 360) * window.innerHeight * 0.5 + 3) / (RP.uiScale || 1));   // CSS px inside the scaled HUD
     css(e.cross, '--gap', gap.toFixed(1) + 'px');
-    cls(e.cross, 'on', showX); cls(e.cross, 'enemy', H.overEnemy); cls(e.cross, 'lock', RP.Cam.lock); cls(e.cross, 'blocked', H.blocked && showX);
+    cls(e.cross, 'on', showX || lob); cls(e.cross, 'dot', lob); cls(e.cross, 'enemy', H.overEnemy && !lob); cls(e.cross, 'lock', RP.Cam.lock); cls(e.cross, 'blocked', H.blocked && showX);
     if (H._sc !== !!RP.Cam.scoped) { H._sc = !!RP.Cam.scoped; document.body.classList.toggle('scoped', H._sc); }
     // ---- weapon: its outline and rounds; gone after a few quiet seconds (phones keep it, it is a button)
-    var key = p.cur + (inv.mods ? JSON.stringify(inv.mods) : '');
-    if (key !== H._wKey) { H._wKey = key; e.wIcon.src = H.gunIcon(p.cur, inv.mods); txt(e.wName, t(d.name)); H.nameT = 3; H.lastAction = RP.G.time; }
+    // (while you change over, the one you are changing to)
+    var sid = H.quick && WP.DEFS[H.quick.id].cat !== 'throw' ? H.quick.id : p.swap ? p.swap.to : p.cur; if (!p.inv[sid]) sid = p.cur;
+    var si = p.inv[sid], sd = sid === p.cur ? d : si.mods ? WP.eff(sid, si.mods) : WP.DEFS[sid], key = sid + (si.mods ? JSON.stringify(si.mods) : '');
+    if (key !== H._wKey) { H._wKey = key; e.wIcon.src = H.gunIcon(sid, si.mods); txt(e.wName, t(sd.name)); H.nameT = 3; H.lastAction = RP.G.time; }
     if (H.nameT > 0) H.nameT -= dt; cls(e.wName, 'on', H.nameT > 0 || p.aiming);
-    cls(e.wAmmo, 'none', d.melee);
-    if (!d.melee) { txt(e.wMag, inv.mag); txt(e.wRes, inv.reserve); cls(e.wAmmo, 'low', inv.mag <= Math.ceil(d.mag * 0.25)); cls(e.wAmmo, 'out', inv.mag === 0); }
+    cls(e.wAmmo, 'none', sd.melee);
+    if (!sd.melee) { txt(e.wMag, si.mag); txt(e.wRes, si.reserve); cls(e.wAmmo, 'low', si.mag <= Math.ceil(sd.mag * 0.25)); cls(e.wAmmo, 'out', si.mag === 0); }
     var rl = p.reload && !d.melee ? (p.reload.type === 'shell' ? (inv.mag + p.reload.t / (p.reload.per || 0.5)) / d.mag : p.reload.t / p.reload.dur) : 0;
     css(e.wLoad, 'transform', 'scaleX(' + M.clamp(rl, 0, 1).toFixed(3) + ')');
     var tw = p.inv[p.throwId], tn = tw ? tw.reserve : 0;
@@ -341,6 +372,8 @@
     txt(e.wThrowN, tn); cls(e.wThrow, 'none', !tn);
     var active = RP.G.time - H.lastAction < 6 || p.aiming || A.level > 0 || H.nameT > 0 || p.reload;
     H.fade = M.approach(H.fade, active ? 1 : 0, active ? 6 : 1.2, dt); css(e.br, 'opacity', H.fade.toFixed(2));
+    var brawl = !!(d.melee && RP.AI.squad.brawl); if (H._bw !== brawl) { H._bw = brawl; document.body.classList.toggle('brawl', brawl); }
+    if (RP.touch) fightButtons(!!d.melee, brawl);
     // ---- map and ring; faint while aiming, when your back is over that corner
     if (!RP.touch) css(e.bl, 'opacity', (1 - 0.62 * p.aimW).toFixed(2));
     drawMap(p, dt); cls(e.stealthTag, 'on', p.stealth);
@@ -348,13 +381,14 @@
     speed(p.vehicle);
     // ---- prompts
     if (RP.touch) {
-      if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
+      if (lob) useButton('reload', t('Put it away')); else if (p.tdTarget) useButton('fire', t('Takedown')); else if (H.interact) useButton('interact', H.interact); else if (p.vehicle) useButton('enter', t('Get out')); else useButton('', '');
       cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover');
     } else {
       var pr = '';
-      if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
+      if (lob) pr = t(p.lob.me ? 'Too close to you' : 'Let go to throw') + keyCap('reload') + t('Put it away');
+      else if (p.tdTarget) pr = keyCap('fire') + t('Takedown');
       else if (H.interact) pr = keyCap('interact') + esc(H.interact);
-      else if (d.melee && RP.AI.squad.brawl) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
+      else if (brawl && RP.G.time - RP.AI.squad.brawl < 5) pr = keyCap('fire') + t('Strike') + keyCap('jump') + t('Dodge');
       else if (p.state === 'cover' && p.st < 3.5) pr = keyCap('cover') + t('Leave cover') + (p.cover && p.cover.low ? keyCap('jump') + t('Vault') : '');
       else if (!d.melee && !p.reload && inv.mag === 0 && inv.reserve > 0) pr = keyCap('reload') + t('Reload');
       if (pr && H._pr !== pr) { H._pr = pr; e.prompt.innerHTML = pr; }
@@ -365,7 +399,7 @@
     if (H._dev !== RP.In.lastDevice) newDevice();
     if (o.swapT > 0) { o.swapT -= dt; if (o.swapT <= 0 && o.next) setObjective(o.next.text, o.next.sub); }
     else if (o.hintT > 0) { o.hintT -= dt; if (o.hintT <= 4.5) cls(e.objective, 'new', false); if (o.hintT <= 0) cls(e.objective, 'calm', true); }
-    if (H.cardT > 0.01 && (p.aiming || p.hipT > 0)) H.cardT = 0.01;   // the mission's title gets out of the way of a fight
+    if (H.cardT > 0.01 && (p.aiming || p.hipT > 0 || RP.AI.squad.brawl)) H.cardT = 0.01;   // the mission's title gets out of the way of a fight
     if (H.cardT > 0) { H.cardT -= dt; if (H.cardT <= 0) cls(e.card, 'on', false); }
     if (H.callT > 0) H.callT -= dt;
     if (H.calls.length && !(H.callT > 0.7)) callout(H.calls.shift()); else if (H.callT <= 0) cls(e.callout, 'on', false);
@@ -383,7 +417,7 @@
       H.blocked = false;
       if (p.model && p.model.userData.muzzle && !d.proj) {
         var ap = RP.Cam.aimPoint(r, 300), mz = p.model.userData.muzzle.getWorldPosition(_mz), L = ap.distanceTo(mz);
-        if (L > 1.5) { var dv = _md.subVectors(ap, mz).divideScalar(L), wh = RP.W.ray(mz.x, mz.y, mz.z, dv.x, dv.y, dv.z, L - 0.6, { noWater: true }); H.blocked = !!(wh && wh.t < 40); }
+        if (L > 1.5) { var dv = _md.subVectors(ap, mz).divideScalar(L), wh = RP.W.ray(mz.x, mz.y, mz.z, dv.x, dv.y, dv.z, L - 0.6, RP.Combat.yours); H.blocked = !!(wh && wh.t < 40); }
       }
     }
   };
@@ -462,10 +496,11 @@
     var box = H.el.heads, n = 0, cam = RP.R.camera, ui = RP.uiScale || 1, L = RP.G.guards;
     if (p.alive && !RP.G.over && !RP.Cam.scoped) for (var i = 0; i < L.length && n < 5; i++) {
       var g = L[i]; if (!g.alive || g.down || g.ghost) continue;
-      var blow = g.blow && !g.blow.done ? M.clamp(g.blow.t / g.blow.h, 0, 1) : -1, call = g.callT > 0, ask = g.state === 'suspicious';
+      var blow = g.blow && !g.blow.done ? g.blow.k : -1, call = g.callT > 0, ask = g.state === 'suspicious';
       if ((blow < 0 && !call && !ask) || g.pos.distanceTo(p.pos) > 45) continue;
-      g.actor.head(_om); _om.y += blow < 0 ? 0.3 : 0.05; _om.applyMatrix4(cam.matrixWorldInverse); if (_om.z > -0.3) continue;
-      _om.applyMatrix4(cam.projectionMatrix); if (Math.abs(_om.x) > 1 || Math.abs(_om.y) > 0.96) continue;
+      g.actor.head(_om); _om.y += blow < 0 ? 0.3 : 0.05; _om.applyMatrix4(cam.matrixWorldInverse); var vx = _om.x, out = _om.z > -0.3;
+      if (!out) { _om.applyMatrix4(cam.projectionMatrix); out = Math.abs(_om.x) > (blow < 0 ? 1 : 0.94) || Math.abs(_om.y) > 0.96; }
+      if (out) { if (blow < 0) continue; _om.x = vx < 0 ? -0.86 : 0.86; _om.y = 0; }   // a blow coming from outside the view: at the edge, on his side
       var d = box.children[n]; if (!d) { d = document.createElement('div'); d.innerHTML = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18"/></svg><b></b>'; box.appendChild(d); }
       n++; css(d, 'transform', 'translate(' + ((_om.x * 0.5 + 0.5) * window.innerWidth / ui).toFixed(1) + 'px,' + ((0.5 - _om.y * 0.5) * window.innerHeight / ui).toFixed(1) + 'px)');
       cls(d, 'blow', blow >= 0); cls(d, 'call', blow < 0 && call); css(d, 'opacity', '1');
