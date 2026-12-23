@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.173', title: 'Leaderboards: a new Schools board', kind: 'feature',
+     items: [
+      'A new Schools tab on the Leaderboards ranks every school by its players\' miles, this week or all time.',
+      'Sort by total miles or by the average per player, so small schools can compete too.',
+      'Pick your school to count for it. Other players can see your pick; one you made before this board opened stays private until you press Show my school.']},
     {date: '2026-12-23', version: '2.172', title: 'Sumo Duel: all six wrestlers redrawn', kind: 'feature',
      cover: 'Redrawn wrestlers', tags: ['Sumo Duel'], items: [
       'Both feet on the floor, real arms, and belts that wrap all the way round.',
