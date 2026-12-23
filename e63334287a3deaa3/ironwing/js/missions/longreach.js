@@ -24,7 +24,7 @@
   IW.missions.register({
     id: 'longreach', num: 3, title: 'Long Reach', kind: 'Bomber escort', mood: 'noon',
     sky: { sun: [36, 128, '#fff2dc', 2.8], clouds: { cover: 0.5, type: 0.92, base: 1200, top: 3900, seed: 19, cirrus: 0.4 } },   // an afternoon of towering cloud
-    line: 'Four Herons are going for the stores on Tern Rock. Get them there and back.',
+    line: 'Four Herons are going for the stores on Tern Rock. Get them there, and get them clear.',
     briefing: [
       'The raids on Kestrel Field were fed from Tern Rock: fuel, bombs and spares, stacked on a terrace on the south side of the volcano. Now that the field is ours, four Heron bombers can reach it.',
       'The Herons will circle the field until you are up. Join them and they set course: fifteen kilometres north, just under the cloud.',

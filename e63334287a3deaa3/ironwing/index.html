@@ -74,7 +74,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #obj .o i{flex:0 0 12px;height:12px;margin-top:3px;border:1.5px solid var(--ink);transform:rotate(45deg) scale(.8)}
 #obj .o.done{opacity:.55;text-decoration:line-through}
 #obj .o.done i{background:var(--ink)}
-#obj .o.failed{opacity:.55;color:var(--danger)}
+#obj .o.failed{color:#ffa48f}
+#obj .o.failed i{background:var(--danger);border-color:#ffa48f}
 #obj .o.opt{color:var(--khaki)}
 #obj .o.opt i{border-style:dashed}
 #obj .o.new{animation:objin .9s ease-out}
@@ -82,7 +83,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #sub{position:absolute;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:min(560px,46vw);text-align:left;
   font-family:var(--f-type);font-size:18px;line-height:1.35;background:rgba(8,12,16,.66);padding:8px 16px;border-left:3px solid var(--brass);color:#f1ecdc}
 #sub .who{color:var(--brass);margin-right:.5em}
-#prompt{position:absolute;left:50%;bottom:calc(140px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:.04em;text-shadow:0 1px 3px #000;white-space:nowrap}
+/* what to press now: along the bottom edge, between the two panels (--pn: how far they reach in, js/hud.js) and under your aircraft, never on it */
+#prompt{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:4px 14px;background:rgba(8,12,16,.42);transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:.04em;line-height:1.2;text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.75);width:max-content;max-width:calc(100vw - 2*var(--pn,220px) - 24px)}
+#prompt kbd{flex:none}
 #prompt kbd{font:600 15px var(--f-ui);border:1.5px solid var(--ink);padding:2px 8px;border-radius:3px;background:rgba(0,0,0,.35);min-width:28px;text-align:center;text-transform:uppercase}
 #prompt .bar{width:120px;height:4px;background:rgba(228,224,210,.25)}
 #prompt .bar i{display:block;height:100%;width:0;background:var(--brass)}
@@ -285,8 +288,8 @@ body.touch #obj{max-width:min(300px,calc(28vw - 26px))}
 body.touch #obj .o{font-size:14px}
 body.touch #sub{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;max-width:44vw}
 body.touch #toast{font-size:16px;letter-spacing:.12em}
-body.touch #prompt{bottom:auto;top:30%;font-size:16px}
-body.touch #toast,body.touch #prompt{white-space:normal;text-align:center;line-height:1.15;width:max-content;max-width:min(44vw,calc(100vw - 484px))}   /* (clear of the throttle, whichever line they end up on) */
+body.touch #prompt{bottom:calc(2px + env(safe-area-inset-bottom,0px));padding:0 10px;font-size:15px;letter-spacing:.02em;line-height:18px;gap:8px;white-space:nowrap;max-width:none}   /* (the strip under the controls, which end 20 px and more above the edge) */
+body.touch #toast{white-space:normal;text-align:center;line-height:1.15;width:max-content;max-width:min(44vw,calc(100vw - 484px))}   /* (clear of the throttle, whichever line they end up on) */
 body.touch #feed{top:118px;font-size:12px;letter-spacing:.02em}
 body.touch #feed div{max-width:calc(28vw - 24px)}   /* (it stops short of the radio line) */
 body.touch #feed div:nth-child(n+3){display:none}
@@ -303,16 +306,16 @@ body.touch #feed div:nth-child(n+3){display:none}
   #tGear,#tLand{right:auto;bottom:calc(196px + env(safe-area-inset-bottom,0px))}
   #tLand{left:calc(10px + env(safe-area-inset-left,0px))}#tGear{left:calc(68px + env(safe-area-inset-left,0px))}
   body.touch #obj{top:30px;max-width:min(300px,calc(100vw - 142px))}
-  body.touch #sub,body.touch #toast,body.touch #prompt{max-width:calc(100vw - 36px)}
+  body.touch #sub,body.touch #toast{max-width:calc(100vw - 36px)}body.touch #prompt{font-size:13.5px;letter-spacing:0}
   body.touch #sub{width:max-content}
   body.touch #feed{top:auto}
   body.touch #feed div{max-width:calc(100vw - 130px)}
 }
 @media (orientation:portrait) and (max-height:790px){body.touch #sub{font-size:13px;line-height:1.25;padding:5px 12px}}   /* a short phone: the words stay above the gun sight */
 @media (orientation:portrait) and (max-height:700px){      /* shorter still: smaller controls lower down, so that the aircraft is seen above the panels, and one message at a time */
-  #tStick{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:126px;height:126px}#tThr{left:calc(152px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));height:116px}
-  #tFire{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:86px;height:86px}#tBomb,#tRkt{width:54px;height:54px;bottom:calc(106px + env(safe-area-inset-bottom,0px))}
-  #tGear,#tLand{bottom:calc(166px + env(safe-area-inset-bottom,0px))}#tBomb{right:calc(76px + env(safe-area-inset-right,0px))}
+  #tStick{bottom:calc(20px + env(safe-area-inset-bottom,0px));width:126px;height:126px}#tThr{left:calc(152px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));height:114px}
+  #tFire{bottom:calc(20px + env(safe-area-inset-bottom,0px));width:84px;height:84px}#tBomb,#tRkt{width:54px;height:54px;bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+  #tGear,#tLand{bottom:calc(168px + env(safe-area-inset-bottom,0px))}#tBomb{right:calc(76px + env(safe-area-inset-right,0px))}
   body.touch #feed div:nth-child(n+2){display:none}body.touch #sub{font-size:12px;padding:4px 10px}
 }
 #portrait{flex-direction:column;gap:14px;background:rgba(6,10,14,.94);text-align:center;z-index:40}
@@ -412,7 +415,7 @@ if (!window.IW_LOCKED) {
       <p class="sub">One story, ten missions: each one opens the next. Medals: meet all three goals for gold, two for silver, one for bronze.</p>
       <div class="missions scroll" id="missionList"></div>
       <div class="diffs" role="group" aria-label="Difficulty"><span class="k">Difficulty</span>
-        <button class="btn" data-diff="0"><b>Recruit</b><small>One fighter at a time. Hits hurt least.</small></button><button class="btn" data-diff="1"><b>Regular</b><small>Two at a time, and better shots.</small></button><button class="btn" data-diff="2"><b>Veteran</b><small>Three at a time. Nobody covers you.</small></button>
+        <button class="btn" data-diff="0"><b>Recruit</b><small>One fighter at a time. Hits hurt least.</small></button><button class="btn" data-diff="1"><b>Regular</b><small>Two at a time, and better shots.</small></button><button class="btn" data-diff="2"><b>Veteran</b><small>Three at a time. Your wingmen pick their own targets.</small></button>
         <button class="btn ghost" data-go="title">Back</button></div>
     </div>
   </div>

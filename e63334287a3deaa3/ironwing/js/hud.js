@@ -11,6 +11,7 @@
   H.resize = function () {
     if (!cv) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = innerWidth; Ht = innerHeight;
     cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25); band = null; keepClear();
+    document.documentElement.style.setProperty('--pn', Math.ceil(214 * k) + 'px');      // (the instruments panel's far side, for the prompt between the two)
   };
   H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
   H.reset = function () { target = null; hitT = killT = hurtK = toastT = 0; $('feed').innerHTML = ''; $('sub').hidden = true; $('prompt').hidden = true; $('toast').className = ''; keepClear(); };
@@ -19,8 +20,7 @@
   const radio = () => { $('subWho').textContent = T(said[0]); return $('subTx').textContent = T(IW.words(said[1])); };
   H.retell = function () { if (said && !$('sub').hidden) { radio(); keepClear(); } };
   H.say = function (who, text, dur) { said = [who, text]; text = radio(); $('sub').hidden = false; subT = dur || Math.max(3.5, text.length * 0.065); IW.audio.radio(); keepClear(); };
-  /* the radio line, the toast, (on a touch screen, where it sits up there too) the prompt and the flashing warnings
-     never lie over each other: each stays at its own place unless the one above reaches down into it, and then it sits
+  /* the radio line, the toast and the flashing warnings never lie over each other: each stays at its own place unless the one above reaches down into it, and then it sits
      just under that one. Worked out when one of them appears, changes or goes, never once a frame; clearY is where the
      lowest of them ends, for the warnings drawn on the canvas. */
   let clearY = 0;
@@ -31,12 +31,12 @@
     const s = $('sub'); let b = 0; s.style.top = '';
     if (upright()) { b = Math.max($('objList').getBoundingClientRect().bottom, radarAt().low) + 8; s.style.top = Math.round(b) + 'px'; }
     if (!s.hidden) b = s.getBoundingClientRect().bottom + 6;
-    for (const id of IW.touch ? ['toast', 'prompt'] : ['toast']) {
-      const e = $(id); if (id === 'toast' ? e.className !== 'on' : e.hidden) continue;   // (a toast that is fading out stays where it is)
+    const e = $('toast');
+    if (e.className === 'on') {      // (a toast that is fading out stays where it is)
       e.style.top = ''; const r = e.getBoundingClientRect(), at = past(Math.max(b, r.top), r.height);
       if (r.top < at) { b = at; e.style.top = Math.round(b - (e.offsetParent ? e.offsetParent.getBoundingClientRect().top : 0)) + 'px'; b += r.height + 4; } else b = r.bottom + 4;
     }
-    clearY = b; words = ['sub', 'toast', 'prompt'].map(id => [$(id), $(id).getBoundingClientRect()]); if (IW.touch) faint();
+    clearY = b; words = ['sub', 'toast'].map(id => [$(id), $(id).getBoundingClientRect()]); if (IW.touch) faint();
   }
   // pulled up hard, the sight climbs over whatever is written there: by touch those words go faint until it has passed
   let words = [], sight = null;
@@ -45,8 +45,10 @@
   H.hitMarker = function (big) { hitT = big ? 0.35 : 0.14; hitBig = !!big; };
   H.killMark = function () { killT = 0.6; };
   H.hurt = function (a) { hurtK = Math.min(1, hurtK + a); };
+  // on its way home for good: its raid is over, or it has been called off. Nothing on the screen sends you after it any more (it stays on the radar)
+  const fled = e => !!(e.quit || e.raid && e.raid.over && (e.st === 'egress' || e.lame));
   H.nextTarget = function () {
-    const P = IW.player, L = IW.units.planes.filter(e => e.alive && e.team !== 'blue').sort((a, b) => a.pos.distanceTo(P.pos) - b.pos.distanceTo(P.pos));
+    const P = IW.player, L = IW.units.planes.filter(e => e.alive && e.team !== 'blue' && !fled(e)).sort((a, b) => a.pos.distanceTo(P.pos) - b.pos.distanceTo(P.pos));
     if (!L.length) { target = null; return; }
     const i = L.indexOf(target); target = L[(i + 1) % L.length]; tgtLock = 4;
   };
@@ -117,9 +119,10 @@
     }
     // the target: auto-pick the enemy aircraft nearest the nose (T cycles)
     tgtLock -= 1 / 60;
+    if (target && fled(target)) target = null;
     if (!target || !target.alive || (tgtLock <= 0 && Math.random() < 0.1)) {
       let best = target && target.alive ? target : null, bs = best ? best.pos.clone().sub(P.pos).normalize().angleTo(f) + 0.05 : 0.6;
-      for (const e of IW.units.planes) { if (!e.alive || e.team === 'blue' || e.isPlayer) continue; const d = e.pos.distanceTo(P.pos); if (d > 3000) continue; const a = e.pos.clone().sub(P.pos).normalize().angleTo(f); if (a < bs) { bs = a; best = e; } }
+      for (const e of IW.units.planes) { if (!e.alive || e.team === 'blue' || e.isPlayer || fled(e)) continue; const d = e.pos.distanceTo(P.pos); if (d > 3000) continue; const a = e.pos.clone().sub(P.pos).normalize().angleTo(f); if (a < bs) { bs = a; best = e; } }
       target = best;
     }
     if (target && target.alive) {
@@ -188,7 +191,7 @@
     for (const e of IW.units.planes) {
       if (e.isPlayer || !e.alive) continue;
       const d = e.pos.distanceTo(cam); const foe = e.team !== 'blue';
-      if (d > (foe ? 7000 : 3500)) continue;
+      if (d > (foe ? 7000 : 3500) || fled(e)) continue;
       const p = proj(e.pos); if (!p.on) { if (foe && d < 1200 && e.tgt === P) arrow(edge(e.pos, 30 * k), COL.foe, ''); continue; }
       if (foe) { const s = IW.clamp(2600 / d, 6, 18) * k; bracket(p.x, p.y, s, e.lame ? COL.brass : e === target ? COL.foe : 'rgba(255,138,92,.75)', d < 2500 || e === target ? LETTER[e.jet ? 'jet' : e.role === 'fighter' ? 'raider' : e.role] || '' : '', e === target ? 2.2 : 1.4); if (e === target) txt(fmtD(e.pos.distanceTo(P.pos)), p.x, p.y + 26 * k, 12, COL.foe, 'center'); }
       else { g.fillStyle = COL.ally; g.beginPath(); g.arc(p.x, p.y, 3 * k, 0, 7); g.fill(); if (d < 1500 && e.name) txt(T(e.name), p.x, p.y - 8 * k, 11, COL.ally, 'center'); }
@@ -232,7 +235,7 @@
   function dash() {
     const tall = upright(), h = 112 * k;
     if (!band) {
-      const at = id => $(id).getBoundingClientRect(), a = at('tThr'), b = at('tBomb'); if (a.width && b.width) band = tall ? [at('tGear').right + 6, Wd - 10, Math.min(b.top, a.top - 20) - 6 - h] : [a.right + 4, b.left - 4, Ht - h - 10 * k];
+      const at = id => $(id).getBoundingClientRect(), a = at('tThr'), b = at('tBomb'); if (a.width && b.width) band = tall ? [at('tGear').right + 6, Wd - 10, Math.min(b.top, a.top - 20) - 6 - h] : [a.right + 4, b.left - 4, a.bottom - h];      // (level with the foot of the throttle: the strip under them is the prompt's)
       if (band) $('feed').style.bottom = tall ? Math.round($('feed').offsetParent.getBoundingClientRect().bottom - band[2] + 8) + 'px' : '';
     }
     const L = band ? band[0] : 0, R = band ? band[1] : Wd, gap = 8 * k; let wi = 190 * k, ww = 170 * k;
@@ -353,10 +356,8 @@
   let rearmBar = false;
   function prompt(key, text, bar) {
     const e = $('prompt');
-    if (!text) { if (!e.hidden) { e.hidden = true; if (IW.touch) keepClear(); } return; }
-    const fresh = e.hidden || e._text !== text; e._text = text;
+    if (!text) { e.hidden = true; return; }
     e.hidden = false; $('promptKey').hidden = !key; $('promptKey').textContent = key || ''; $('promptTx').textContent = T(text);
-    if (fresh && IW.touch) keepClear();
     $('promptBar').hidden = bar == null; if (bar != null) $('promptBar').firstChild.style.width = Math.round(bar * 100) + '%';
   }
   function prompts(P) {
