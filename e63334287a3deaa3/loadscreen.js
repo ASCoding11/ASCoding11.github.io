@@ -20,7 +20,7 @@
        look: 'poster',                     // where things sit: 'poster' (words low on the left) or 'card' (a card of its own)
        // (the page's own words and marks are all named ls-..., #ls .ls-name and so on, so a game's styles never meet them)
        css: '#ls{--ls-hot:#e0863a;--ls-big:Cinzel,serif}',   // the game's own colours and type (every --ls- name is below)
-       es: { 'Last one standing': 'El último en pie' }       // Spanish for the words above
+       es: { 'Last one standing': 'El último en pie' }       // Spanish for the words above (kept apart from the game's own; without one, the game's is used)
      });</script>
 
    keys: [what is on the keys, what it does, keybinds.js action ids in the same order (optional)]. Keys are split at spaces,
@@ -48,15 +48,18 @@
   var L = window.BackRoomLang, base = null, C = null, el = null, at = -1, frac = 0, idle = 0, broke = '', timer = 0, bytes = 0, from = 0, waiting = null, up = false;
   // files a game can do without: one of these failing never stops anyone playing
   var SPARE = /(stats|elo|gamechat|tracker|adrefresh|replay|cosmetics|wallet|captains|events|colyseus|netrelay|netrelay-config|locker|lockerkit|es)\.js|\/shop\/|fonts\.g/;
-  function T(s, v) { return L ? L.t(s, v) : String(s).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
-  if (L) L.add({
+  // its Spanish is kept apart from the game's: the same English word may need another, shorter one on a button
+  var ES = {
     'Loading': 'Cargando', 'Controls': 'Controles', 'Play': 'Jugar', 'Try again': 'Reintentar', 'Step {a} of {b}': 'Paso {a} de {b}', 'Ready': 'Listo',
     'Part of the game did not arrive. Check your connection, then try again.': 'Una parte del juego no llegó. Revisa tu conexión y vuelve a intentarlo.',
     'You are offline. Connect to the internet, then try again.': 'No tienes conexión. Conéctate a internet y vuelve a intentarlo.',
     'The game stopped while it was starting.': 'El juego se detuvo mientras arrancaba.',
     'Nothing has arrived for a while. It will carry on by itself if the connection comes back.': 'Hace rato que no llega nada. Seguirá solo si vuelve la conexión.',
-    'Space': 'Espacio', 'Mouse': 'Mouse', 'Click': 'Clic', 'Left click': 'Clic izquierdo', 'Right click': 'Clic derecho', 'Left stick': 'Palanca izquierda', 'Drag': 'Arrastrar'
-  });
+    'Space': 'Espacio', 'Mouse': 'Mouse', 'Click': 'Clic', 'Left click': 'Clic izquierdo', 'Right click': 'Clic derecho', 'Left stick': 'Palanca izquierda', 'Drag': 'Arrastrar',
+    'Ctrl': 'Ctrl', 'Shift': 'Shift', 'Tab': 'Tab', 'Esc': 'Esc', 'Alt': 'Alt'
+  };
+  function put(d) { for (var k in d) ES[k] = d[k]; }
+  function T(s, v) { var es = L && L.lang === 'es' && ES[s]; if (!es && L) return L.t(s, v); return String(es || s).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; }); }
 
   var CSS = '#ls{--ls-bg:#101216;--ls-ink:#f4f1ea;--ls-dim:rgba(244,241,234,.78);--ls-hot:#ffd166;--ls-track:rgba(255,255,255,.22);--ls-big:Georgia,serif;--ls-text:system-ui,sans-serif;--ls-size:clamp(40px,6.4vw,92px);' +
     '--ls-key:rgba(12,14,18,.55);--ls-key-ink:var(--ls-ink);--ls-key-line:rgba(255,255,255,.34);--ls-r:6px;--ls-shade:linear-gradient(90deg,rgba(8,10,14,.86) 0,rgba(8,10,14,.5) 42%,rgba(8,10,14,.12) 72%),linear-gradient(0deg,rgba(8,10,14,.82),rgba(8,10,14,0) 46%);' +
@@ -165,8 +168,8 @@
   }
 
   window.LoadScreen = {
-    open: function (cfg) { base = cfg; cfg.steps = cfg.steps || 0; if (L && cfg.es) L.add(cfg.es); show(Object.assign({}, cfg)); return painted(); },
-    again: function (o) { o = o || {}; if (L && o.es) L.add(o.es); bytes = 0; from = performance.now(); show(Object.assign({}, base, { kb: 0, say: '', steps: 1 }, o)); return painted(); },
+    open: function (cfg) { base = cfg; cfg.steps = cfg.steps || 0; put(cfg.es); show(Object.assign({}, cfg)); return painted(); },
+    again: function (o) { o = o || {}; put(o.es); bytes = 0; from = performance.now(); show(Object.assign({}, base, { kb: 0, say: '', steps: 1 }, o)); return painted(); },
     part: part, step: step, painted: painted, fail: function (t) { fail(t); },
     done: function (o) {
       if (!up) return Promise.resolve(); at = 99; broke = ''; draw(); clearInterval(timer); var mine = el;
