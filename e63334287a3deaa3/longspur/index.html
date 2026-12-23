@@ -43,7 +43,7 @@ else {
   /* Load order matters: core and the land first, then the picture, then each system, then main.js, which boots.
      ?only=terrain,flora keeps just those systems (land, render, sky, show and main always run), so one can be tested
      alone: every system copes with the others missing. */
-  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', 'js/core.js', 'js/land.js', 'js/gfx.js', 'js/sky.js', 'js/terrain.js', 'js/flora.js', 'js/trees.js', 'js/build.js', 'js/main.js'];
+  var files = ['/lib/three/r187/three.min.js', '../autores.js', '../modelkit.js', '../scenery.js', 'js/core.js', 'js/land.js', 'js/gfx.js', 'js/sky.js', 'js/terrain.js', 'js/flora.js', 'js/trees.js', 'js/build.js', 'js/animals.js', 'js/folk.js', 'js/player.js', 'js/guns.js', 'js/life.js', 'js/story.js', 'js/main.js'];
   for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '"><\/script>');
 }
 </script>
