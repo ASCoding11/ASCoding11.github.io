@@ -164,6 +164,8 @@
     'melon-merge:best', 'melon-merge:mute', 'melon-merge:faces',
     // Long Hunt's stars, money, rifle parts, bests and settings
     'longhunt:v1',
+    // Curb Club's goals and bests, skater and board, settings and name
+    'skate:prog', 'skate:look', 'skate:set', 'skate:name',
     // Rampline's garage (car, paint, pattern, rims, trail, name)
     'rampline:garage'
   ];

@@ -254,6 +254,7 @@
     { k: 'cr', n: 'Road Rascals', d: 'roadhop', room: ROOM },
     { k: 'vb', n: 'Sandspike', d: 'sandspike', room: ROOM },
     { k: 'rs', n: 'Rimshot', d: 'rimshot', room: ROOM },
+    { k: 'gr', n: 'Curb Club', d: 'skate', room: ROOM },
     { k: 'tv', n: 'Trivium', d: 'trivium', room: /^[a-z]{5}$/ },
     { k: 'hm', n: 'Hail Mary', d: 'hail-mary' },
     { k: 'qy', n: 'Quarry', d: 'quarry' },

@@ -401,6 +401,28 @@
   ]
  },
  {
+  "slug": "curb-club",
+  "folder": "skate",
+  "name": "Curb Club",
+  "cat": "Sports",
+  "players": "1 to 8, online or against bots",
+  "tag": "Arcade skateboarding: two-minute runs and very long combos.",
+  "about": "Curb Club is an original arcade skateboarding game. You get two minutes in one of four spots: a school yard after the last bell, a downtown plaza with a drained fountain, a warehouse full of plywood, and a park with two bowls above the bay. Flips, grabs, grinds and lip tricks all join into one combo if you link them with manuals and reverts, and every trick raises the multiplier. Fall, and the whole combo is gone. Each spot has ten goals, and goals open new spots, skaters, boards and outfits.",
+  "how": [
+   "Hold the ollie button to crouch and let go to jump. A longer hold is a higher jump.",
+   "Flip or grab in the air, and hold grind near a rail or ledge to snap onto it.",
+   "Hold manual as you land to keep the combo alive, then do another trick.",
+   "Put the board down flat to bank the points before you lose your balance."
+  ],
+  "controls": "WASD or arrow keys to steer, Space to ollie, J flip, K grab, L grind, I manual, O signature trick. All of them can be changed. Gamepads and touch work too.",
+  "tips": [
+   "Repeating a trick is worth less each time, so use the direction keys to vary it.",
+   "On a ramp, let go of the ollie right at the top for the most height, and hold manual as you come down to revert.",
+   "Short on balance? Bank early: a small combo you keep beats a big one you drop.",
+   "Turn on Help balancing in Settings while you learn."
+  ]
+ },
+ {
   "slug": "blitzline",
   "folder": "blitzline",
   "name": "Blitzline",

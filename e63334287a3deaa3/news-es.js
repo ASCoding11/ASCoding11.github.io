@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Curb Club: skate for two minutes, link everything": "Curb Club: patina dos minutos y únelo todo",
+    "Curb Club": "Curb Club",
+    "Skateboarding with flips, grabs, grinds and lip tricks, linked into one long combo.": "Skate con flips, grabs, grinds y trucos de borde, unidos en un solo combo largo.",
+    "Four spots with ten goals each, named gaps and a hidden golden wheel.": "Cuatro lugares con diez objetivos cada uno, saltos con nombre y una rueda dorada escondida.",
+    "Score battles and trick duels for up to 8 online, or against bots.": "Batallas de puntos y duelos de trucos para hasta 8 en línea, o contra bots.",
+    "Ten skaters, ten boards and eight outfits, all earned by playing.": "Diez patinadores, diez tablas y ocho conjuntos, y todo se gana jugando.",
     "Patch Attack": "Patch Attack",
     "Arena": "Arena",
     "Multiplayer": "Multijugador",
