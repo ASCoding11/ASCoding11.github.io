@@ -292,6 +292,7 @@
       story/lines/orders
       story/lines/races
       story/lines/sights
+      story/lines/road
       story/lines/bounties
       story/lines/favours
       story/lines/strangers

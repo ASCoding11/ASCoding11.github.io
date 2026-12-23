@@ -583,13 +583,13 @@ Every main mission should have one such moment. Honest state:
 | 1 Borrowed Time | The first drive, down the avenue to the river | A drive; nothing unusual yet |
 | 2 Lunch Rush | The lunch bike through Chinatown; the law office upstairs | No |
 | 3 The Wedding Cake | The bridge with the cake in the back | Halfway |
-| 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. Proposal: the High Line at night, looking down on the van |
+| 4 Slow Tail | A noodle shop's roof at night | A roof, but nobody knows it. The High Line would be the place, but it is 4.5 km away: five minutes of empty driving for one view. Not done, on purpose |
 | 5 The Golden Gull | The crew unscrews the gull in the tram over the East River | **Built** (`tram.js`) |
 | 6 Shopping List | None. Proposal: one item on the list hangs behind a clock face of Grand Central, and you fetch it from inside | Needs a room |
 | 7 Keep It Running | Hidden among the benches at the Seaport | Halfway |
 | 8 Evidence | In through the roof of the precinct | Built |
 | 9 Forty-Seven | Bryant Park, across from the library. Proposal: Dov does his check in the stacks underneath | Needs a room |
-| 10 Dust to Dust | The tape while driving | A moment, no place |
+| 10 Dust to Dust | The tape while driving | A moment, no place. The bridge would be it, but the bridges are shut until the last mission |
 | 11 Last Stop | The closed station | Waits for the room |
 | 12 Safe Deposit | A bank on Wall Street, and the river road | Built |
 | 13 Three Stories | Three streets through a camera | Built (`cctv.js`), small |
