@@ -109,6 +109,7 @@
     'Ease off near the rocks, the piers and the other boats.': 'Afloja cerca de las rocas, los muelles y los otros barcos.',
     'Yes': 'Sí', 'No': 'No',
     'Play again': 'Jugar otra vez', 'Retry': 'Reintentar', 'Retry from checkpoint': 'Reintentar desde el punto de control', 'Next mission': 'Siguiente misión', 'Title': 'Inicio',
+    'Back on your feet': 'De nuevo en pie', 'Back on dry land': 'De vuelta en tierra', 'The guards you took down stay down.': 'Los guardias que derrotaste siguen fuera de combate.',
     'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart from checkpoint': 'Volver al punto de control', 'Quit to title': 'Salir al inicio', 'Checkpoint': 'Punto de control',
 
     // ---------------- settings ----------------
