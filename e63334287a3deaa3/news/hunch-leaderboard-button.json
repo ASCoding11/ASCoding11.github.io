@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Hunch: the leaderboard is back in reach",
+  "tags": [
+    "Hunch"
+  ],
+  "items": [
+    "Hunch's Leaderboard button was hidden behind the puzzle. It's now in your Statistics, which also open when you finish."
+  ],
+  "es": {
+    "Hunch: the leaderboard is back in reach": "Hunch: la clasificación vuelve a estar a mano",
+    "Hunch": "Hunch",
+    "Hunch's Leaderboard button was hidden behind the puzzle. It's now in your Statistics, which also open when you finish.": "El botón de la clasificación de Hunch estaba escondido detrás del puzle. Ahora está en tus Estadísticas, que también se abren al terminar."
+  }
+}
