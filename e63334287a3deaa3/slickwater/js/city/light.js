@@ -63,6 +63,7 @@
     '  float lit = citySun(q - vec3(r.x, 0.0, r.z) * 6.0, vec3(0.0)) * max(0.0, -dot(normalize(r.xz + 1e-4), uSunDir.xz));',
     '  vec3 alb = mix(vec3(0.30, 0.245, 0.20), vec3(0.36, 0.34, 0.31), fract(sin(dot(floor(q.xz / 34.0), vec2(12.9, 78.2))) * 437.5));',
     '  vec3 b = alb * (uSkyC * 0.42 * citySky(q, vec3(0.0)) + uSunC * lit * 0.30); b *= 0.80 + 0.2 * smoothstep(0.35, 0.6, abs(fract(q.y / 3.6) - 0.5) * 2.0);',
+    '  if (uHr.y > 0.03) { vec2 wc = floor(vec2((abs(r.x) > abs(r.z) ? q.z : q.x) / 2.3, q.y / 3.5)); float on = q.y < 4.4 ? 0.85 : mix(step(fract(sin(dot(wc, vec2(41.3, 17.7)) + floor(q.x / 60.0)) * 4375.85), uHr.z), uHr.z, smoothstep(40.0, 160.0, length(q - p))) * 0.4; b += (vec3(1.0, 0.74, 0.45) * on * 0.34 + cityLamps(q, vec3(0.0)) * alb * 0.25) * uHr.y; }',
     '  if (r.y < 0.0) { vec3 g = vec3(0.09) * (uSkyC * 0.6 * citySky(vec3(p.x, 0.0, p.z) + vec3(r.x, 0.0, r.z) * 8.0, vec3(0.0)) + uSunC * 0.3 * citySun(vec3(p.x + r.x / -r.y * p.y, 0.2, p.z + r.z / -r.y * p.y), vec3(0.0)));',
     '    float gd = p.y / max(-r.y, 0.001); float seen = hit > 0.5 ? step(gd, length(q - p)) : 1.0; b = mix(b, g, seen); hit = max(hit, 1.0 - exp(r.y * 60.0)); }',
     '  return mix(sky, b, hit);',
