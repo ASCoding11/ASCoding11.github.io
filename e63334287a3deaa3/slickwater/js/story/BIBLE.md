@@ -588,9 +588,9 @@ Every main mission should have one such moment. Honest state:
 | 6 Shopping List | None. Proposal: one item on the list hangs behind a clock face of Grand Central, and you fetch it from inside | Needs a room |
 | 7 Keep It Running | Hidden among the benches at the Seaport | Halfway |
 | 8 Evidence | In through the roof of the precinct | Built |
-| 9 Forty-Seven | Bryant Park, across from the library. Proposal: Dov does his check in the stacks underneath | Needs a room |
+| 9 Forty-Seven | Lunch on the Public Library's steps, beside the stone lion, with the loot in a sandwich bag: you tell the glass from the diamonds, and the officer from mission 8 asks what is in the bag | Built |
 | 10 Dust to Dust | The tape while driving | A moment, no place. The bridge would be it, but the bridges are shut until the last mission |
-| 11 Last Stop | The closed station | Waits for the room |
+| 11 Last Stop | The closed station | Built |
 | 12 Safe Deposit | A bank on Wall Street, and the river road | Built |
 | 13 Three Stories | Three streets through a camera | Built (`cctv.js`), small |
 | 14 Closing Time | The garage | On purpose: it is home |

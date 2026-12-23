@@ -103,6 +103,23 @@ def read(t):
     o['new'] = bool(re.search(r'non-?contributing|not contrib|new construction|not contrtb', low)) and not re.search('lacking|integrity', low); o['sty'] = re.sub('.*(18|19)\\d\\d', '', d)[-60:].lower()
     return o
 
+# Checked against the nominations that name the brick (Dec 2026): readings in general were right for 28 of 72 houses in these narrow streets, those in the sun and more
+# than 60% likely for 7 of 10; so only those repaint a house, and never one whose nomination says what it is.
+# ---- what was measured: the walls' colour in the aerial photos (tools/looks/seen.txt)
+sys.path.insert(0, G + 'tools/looks'); import seen, numpy as np
+SR = list(seen.rows()); ST = shapely.STRtree([sg.Point(r[1]) for r in SR])
+TINT = dict(red='red', phil='red', barn='red', orange='red', deep='red', brown='brown', brownstone='brown', buff='tan', tan='tan', ochre='tan', yellow='tan', cream='pale', lime='pale', white='white', grey='grey', greybrick='grey', dark='dark')
+GROUP = ('red', 'brown', 'tan', 'pale', 'white', 'grey', 'dark'); USUAL = dict(red=.5, brown=.1, tan=.17, pale=.07, white=.08, grey=.06, dark=.02)      # (how common each is among the houses the nominations describe, roughly)
+def tint(g):
+    """[colour group, how likely] of the wall as photographed, or None"""
+    k = [i for i in ST.query(g) if g.contains(sg.Point(SR[i][1]))]
+    if not k or not (SR[k[0]][2] or SR[k[0]][3]): return None
+    l = seen.loglik(SR[k[0]][2], SR[k[0]][3]); v = {}
+    for i, m in enumerate(seen.NAMES):
+        if m in seen.KIND and seen.KIND[m] < 7: v.setdefault(GROUP[seen.KIND[m]], []).append(l[i])
+    q = {a: math.exp(np.mean(sorted(b)[-3:]) - l.max()) * USUAL[a] for a, b in v.items()}; t = sum(q.values()); a = max(q, key=q.get); return a, q[a] / t, bool(SR[k[0]][2]), q
+seenC = collections.Counter()
+CHURCH = {'206 1', '470 13', '164 37', '292 8', '344 60'}      # real ones: Baxter, Broome, Mott, Forsyth and Pitt Street (lowereastchurch.js has four of them)
 out = []; why = collections.Counter(); used = set()
 for i, q in enumerate(B):
     if U[i].is_empty or U[i].area < 22: why['tiny'] += 1; continue
@@ -111,8 +128,11 @@ for i, q in enumerate(B):
     lot = FB[max(hit, key=lambda k: FG[k].intersection(U[i]).area)] if hit else None; p = LOT.get(lot) or {}; I = q[5]; form = FORMS[int(I[0])]; mat = MATS[int(I[1]) - 8] if I[1] >= 8 else ''
     f = read(TXT[lot]) if lot in TXT else None; hm = float(q[6][0]); year = int(p.get('yearbuilt') or 0)
     if f and f['new']: why['new, by the nomination'] += 1; continue
+    # a tenement with a temple or a synagogue in it is a church to the City's list, and would be drawn as one tall blind window
+    pray = form == 'church' and float(p.get('numfloors') or 0) >= 3 and U[i].area < 420 and hm > 12 and lot not in CHURCH
+    if pray: form = 'tenement'
     if form not in OLD and not (f and form not in ('church', 'school', 'theatre', 'civic', 'firehouse')) or re.search('glass|metal|panel', mat): why['form ' + form] += 1; continue
-    if not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; continue
+    if not pray and not f and (year > 1945 or p.get('bldgclass', 'C')[0] in 'MWYPQEGU'): why['late or public'] += 1; continue
     if not 6.5 < hm < 34: why['height'] += 1; continue
     addr = (p.get('address') or 'house %d' % c.x).title().replace(' Street', '').replace(' Avenue', ' Av'); sk = key(re.sub(r'^[\d\- /]+', '', p.get('address') or ''))
     full = big(U[i]); P = ring(full.simplify(.5)); F = fronts(P, sk)
@@ -127,6 +147,7 @@ for i, q in enumerate(B):
     fl = int(f['st']) if f and f['st'] else int(I[6]) if 1 <= I[6] < 12 else int(float(p.get('numfloors') or 0)) or 5
     fhs = (hm - 1.0 - g) / max(1, fl - 1)
     if not 2.55 < fhs < 4.6: fl = max(1, round((hm - 1.0 - g) / 3.15) + 1)
+    # (the storeys the laser scan counts, tools/photos/scan.py, were right for 6 in 10 of the houses whose nomination says how many; the City's lots for 9 in 10. So: the lots.)
     if not f:       # by its year, its floors and its width: which family it belongs to. (1900 and 1910 stand for 'we don't know' in the City's list)
         vague = year in (0, 1900, 1910, 1915, 1920); y = year if not vague and year > 1790 else 0
         if not y: y = 1905 if fl >= 6 and w > 10 else D(1885, 1890, 1895, 1899) if fl >= 6 else D(1869, 1875, 1882, 1888, 1873, 1893) if fl == 5 else D(1845, 1855, 1865) if fl == 4 else D(1832, 1845, 1925)
@@ -141,6 +162,11 @@ for i, q in enumerate(B):
     cc = f.get('c'); cm = shade(mat)
     if cc == 'stucco': cc = D('grey', 'cream', 'white', 'pink', 'tan')
     if not cc: cc = cm if cm and not (cm in ('cream', 'grey') and fam in ('pre', 'old', 'town') and h % 3) else {'town': D('red', 'phil', 'orange', 'white', 'barn', 'red'), 'pre': D('red', 'phil', 'deep', 'red', 'orange', 'barn', 'white', 'cream', 'red'), 'old': D('red', 'orange', 'buff', 'deep', 'tan', 'phil', 'red', 'ochre'), 'law': D('buff', 'red', 'tan', 'white', 'deep', 'orange'), 'loft': D('red', 'deep', 'buff', 'grey'), 'mod': D('buff', 'tan', 'ochre', 'greybrick')}[fam]
+    t = tint(U[i])
+    if t and not f.get('c'):
+        mine = TINT.get(cc, 'red'); seenC['colour seen'] += 1
+        if t[0] != mine and t[2] and t[1] > .6: cc = {'red': D('red', 'phil', 'red', 'deep', 'orange'), 'brown': 'brown', 'tan': D('buff', 'tan', 'buff', 'ochre'), 'pale': D('cream', 'lime'), 'white': 'white', 'grey': 'grey', 'dark': 'brown'}[t[0]]; seenC['colour changed'] += 1; seenC[mine + ' -> ' + t[0]] += 1
+    elif t: seenC['said and seen alike' if t[0] == TINT.get(cc) else 'said, seen otherwise'] += 1
     hd = f['hd'] or {'town': D('flat', 'flat', 'cap'), 'pre': D('cap', 'flat', 'ped', 'hood', 'flat', 'cap'), 'old': D('seg', 'round', 'flat', 'jack', 'band', 'cap'), 'law': D('jack', 'jack', 'flat', 'band', 'seg'), 'loft': D('flat', 'seg', 'band'), 'mod': D('none', 'flat', 'none')}[fam]
     cn = f['cn'] or {'town': D('simp', 'dent', 'simp'), 'pre': D('brac', 'brac', 'arch', 'gone', 'brac', 'simp', 'ped'), 'old': D('trip', 'ped', 'gone', 'trip', 'sun', 'brac', 'deep', 'arch'), 'law': D('deep', 'gone', 'trip', 'deep', 'gone', 'step'), 'loft': D('brac', 'simp', 'corb'), 'mod': D('step', 'peak', 'gone')}[fam]
     fx = f['f']
@@ -179,4 +205,4 @@ for g in GR.values():
 f = open(G + 'js/city/landmarks/lowereastdata.js', 'w')
 f.write("/* Made by tools/landmarks/lowereast.py from the City's lots and 3D model and the National Register's nominations. Don't edit: hand corrections stand in lowereast.js (LE.FIX). */\n(function () {\n  'use strict';\n  // [address, x, z of its cut, outline, height, wall, family, windows, storeys, 0, 0, 1, [front side, another side, its windows ..], window heads, cornice, extras, trim, year, sides on the yard, { nm: name in the cornice, yr: year in it }]\n  RP.LowerEast = { ROWS: [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ] };\n})();\n'); f.close()
 for k in (5, 6, 13, 14, 16): print(collections.Counter(o['r'][k] for o in out).most_common())
-print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/lowereastdata.js') // 1024, 'KB'); print([o['r'][19] for o in out if o['r'][19]])
+print(dict(seenC)); print(len(Q), 'groups', os.path.getsize(G + 'js/city/landmarks/lowereastdata.js') // 1024, 'KB'); print([o['r'][19] for o in out if o['r'][19]])

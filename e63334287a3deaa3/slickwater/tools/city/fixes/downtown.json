@@ -2,5 +2,14 @@
  {"name":"44 Wall St (a bank tower of 1927 faced in pale stone, not a red walk-up)","at":[990.1875, 5937.421875],"form":"limestone","mat":"limestone","trim":0},
  {"name":"Stuyvesant High School, 345 Chambers St (tan brick, as in open photos of May 2024; was dark brown)","at":[70.90625,5034.09375],"mat":"ochre","trim":1},
  {"name":"376 Broadway (pink-tan brick, not concrete: aerial photos of 2019 and 2023)","at":[886.5,4611.8],"mat":"pinkbeige","trim":1},
- {"name":"395 Broadway (tan brick, not red: aerial photos of 2019 and 2023)","at":[814.7,4603.8],"mat":"tan","trim":1}
+ {"name":"395 Broadway (tan brick, not red: aerial photos of 2019 and 2023)","at":[814.7,4603.8],"mat":"tan","trim":1},
+ {"name":"Hubert St at Collister St (cream stone with steps back, not a one-storey row of shops: aerial photos of 2019 to 2023)","at":[241.9,4528.9],"form":"three-part","mat":"terracream"},
+ {"name":"Hudson St at Beach St (warm tan stone with steps back, not a painted row of shops: aerial photos of 2019 to 2023)","at":[354.3,4575.7],"form":"three-part","mat":"terratan"},
+ {"name":"Sixth Avenue at White St, west side (red-brown brick loft: aerial photo of 2023)","at":[637.5,4603.6],"form":"loft","mat":"red"},
+ {"name":"Sixth Avenue at Franklin St, west side (red-brown brick loft: aerial photo of 2023)","at":[649.8,4633.1],"form":"loft","mat":"red"},
+ {"name":"Greenwich St at Vestry St (tan brick loft: aerial photo of 2023)","at":[193.4,4387.1],"form":"loft","mat":"tan"},
+ {"name":"Church St at Leonard St (a pale grid of windows, not red: aerial photo of 2023)","at":[646.8,4693.9],"form":"grid","mat":"limegrey"},
+ {"name":"Varick St at Laight St (tan brick, not red: aerial photos of 2019 and 2023)","at":[467,4424],"mat":"tan"},
+ {"name":"West Broadway at Leonard St (tan, not red: aerial photo of 2023)","at":[522.3,4756.7],"mat":"tan"},
+ {"name":"West Broadway below Beach St (tan brick, not grey stone: aerial photo of 2023)","at":[526.2,4513.8],"mat":"tan"}
 ]

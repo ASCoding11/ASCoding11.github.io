@@ -97,6 +97,7 @@ class Around:
 
 # ---- blocks -> walls and roofs
 snap = lambda g: shapely.set_precision(g, 1 / 64)
+tidy = lambda g: shapely.set_precision(g, 0).buffer(-.03, join_style=2).buffer(.03, join_style=2)     # no slivers (on its grid a buffer this small may lose the whole block)
 def solid(tiers):
     """[(from, to, polygon)] -> walls [x0 z0 x1 z1 y0 y1], roofs [(height, polygon)], undersides [(height, polygon)]"""
     Y = sorted({q[0] for q in tiers} | {q[1] for q in tiers}); W = []; open_ = {}; S = [snap(unary_union([p for a, b, p in tiers if a <= y + 1e-6 and b >= z - 1e-6])) if any(a <= y + 1e-6 and b >= z - 1e-6 for a, b, _ in tiers) else Polygon() for y, z in zip(Y[:-1], Y[1:])]
@@ -115,8 +116,8 @@ def solid(tiers):
     R = []; U = []; E = Polygon()
     for i, y in enumerate(Y):
         lo = S[i - 1] if i else E; hi = S[i] if i < len(S) else E
-        R += [(y, p) for p in polys(lo.difference(hi).buffer(-.03, join_style=2).buffer(.03, join_style=2)) if p.area > .6]
-        if y > 0 and i: U += [(y, p) for p in polys(hi.difference(lo).buffer(-.03, join_style=2).buffer(.03, join_style=2)) if p.area > .6]
+        R += [(y, p) for p in polys(tidy(lo.difference(hi))) if p.area > .6]
+        if y > 0 and i: U += [(y, p) for p in polys(tidy(hi.difference(lo))) if p.area > .6]
     return W, R, U
 
 def main():

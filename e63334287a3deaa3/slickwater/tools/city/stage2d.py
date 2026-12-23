@@ -1,18 +1,25 @@
 # buildings: footprints + the 3D model + land-use records -> per-building walls and roofs, st3/<cell>.pkl.   python3 -B stage2d.py [cell ...]
 # A wall: (x0, z0, x1, z1, foot, top, face, touches the ground); its outside is on the left when going from 0 to 1 with +z towards you, as the shader has it.
 # face: 0 on the line to the neighbour's lot, 1 a street in front of it, 2 a street or park further off, 3 a yard
+# shape.pkl, if it is there (tools/photos/shape/choose.py): {number of the building: [[height, outline, holes], ...]}, the blocks a laser scan of 2017 found on the footprints where the 3D model is wrong
 import sys, time, collections, os
 from multiprocessing import Pool
 from common import *
 from shapely import STRtree
 from PIL import Image, ImageDraw
 from wallrect import rects
+from fixes import solid
 M = 60.0; RES = 0.5
 SKIP = {'1003', '1005', '1000', '1002'}
 # what the records have wrong, seen on the State's 2024 aerial photo: a height for the whole building; not there at all; one roof of the 3D model that has grown since
 HEIGHT = {1281325: 27.0, 408411: 56.0, 292289: 19.5, 524444: 24.0, 735606: 16.0, 1284627: 24.0, 1306883: 12.0}
 GONE = {1115385}      # the bridge over East 24th Street, made by hand
 GROWN = {1119374: (250.0, 426.0)}
+SHAPE = pickle.load(open('shape.pkl', 'rb')) if os.path.exists('shape.pkl') else {}
+def blocks(B):
+    """every block stands on the ground and reaches its own height"""
+    W, R, _ = solid([(0.0, h, sg.Polygon(o, i).buffer(0)) for h, o, i in B])
+    return [(y, [np.array(r.coords)[:-1] for r in [p.exterior, *p.interiors]]) for y, p in R], [list(w) for w in W]
 def w3(a): x, z = w2263(a[:, 0] / FT, a[:, 1] / FT); return np.column_stack([x, z])
 def merge(ws):
     """join walls that carry on in the same plane: stacked ones first, then side by side"""
@@ -69,11 +76,13 @@ def run(CELL):
         if fc in SKIP or int(did or 0) in GONE: continue
         g = G.get(did); src = 'x'; fix = HEIGHT.get(int(did or 0)); up = GROWN.get(int(did or 0))
         if fix: g = None; h = fix
+        new = None if fix or up else SHAPE.get(did)
         if g and g['g']:
             base = min(r[0][:, 2].min() for r in g['g']); top = max((r[0][:, 2].max() for r in g['r']), default=base) - base
             ga = sum(sg.Polygon(w3(r[0])).area for r in g['g'] if len(r[0]) >= 3)
             if .6 < ga / max(1, p.area) < 1.7 and (h < 3 or .7 < top / h < 1.6 or abs(top - h) < 8 or top > 150): src = 'm'
-        if src == 'm':
+        if new: roofs, walls = blocks(new); src = 's'
+        elif src == 'm':
             grow = (lambda y: up[1] if up and y > up[0] else y); roofs = []; walls = []
             for r in g['r']: roofs.append((grow(float(r[0][:, 2].mean() - base)), [w3(q) for q in r]))
             for q in g['w']:

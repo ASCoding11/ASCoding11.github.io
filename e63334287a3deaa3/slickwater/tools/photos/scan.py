@@ -94,12 +94,12 @@ def tiers(x0, z0, x1, z1, r=.4, least=5.):
 
 def profile(P, W, street=None, inside=4., outside=.4):
     """how many points lie at which height (5 cm steps) just behind the walls W [[x0, z0, x1, z1] ...], and how much wall that is"""
-    n = np.zeros(4000); m0 = 0.
+    n = np.zeros(11000); m0 = 0.
     for w in W:
         L = math.hypot(w[2] - w[0], w[3] - w[1])
         if L < 1.5: continue
         ux, uz = (w[2] - w[0]) / L, (w[3] - w[1]) / L; nx, nz = uz, -ux; u = (P[:, 0] - w[0]) * ux + (P[:, 2] - w[1]) * uz; v = (P[:, 0] - w[0]) * nx + (P[:, 2] - w[1]) * nz
-        m = (u > .3) & (u < L - .3) & (v > -inside) & (v < outside) & (P[:, 1] > 0) & (P[:, 1] < 199); n += np.bincount((P[m, 1] * 20).astype(int), minlength=4000)[:4000]; m0 += L
+        m = (u > .3) & (u < L - .3) & (v > -inside) & (v < outside) & (P[:, 1] > 0) & (P[:, 1] < 549); n += np.bincount((P[m, 1] * 20).astype(int), minlength=11000)[:11000]; m0 += L
     return n, m0
 
 

@@ -266,6 +266,107 @@ mara: Since when?
 jonah: Since "how lovely".
   > Desde el «qué lindo».
 
+# --- lunch on the library steps, beside the lion: the stones, and the officer of mission 8
+== steps story
+[wait 0.6]
+jonah: The whole city's looking for us.
+  > Toda la ciudad nos está buscando.
+mara: Nobody's looking for two people having lunch.
+  > Nadie busca a dos personas almorzando.
+jonah: That isn't lunch. That's a robbery in a sandwich bag.
+  > Eso no es un almuerzo. Es un robo en una bolsa de sándwich.
+mara: So chew.
+  > Pues mastica.
+[wait 0.8]
+mara: Three big ones. Dad's test. Breathe on it: a diamond clears right away. Glass stays foggy.
+  > Tres grandes. La prueba de papá: échale el aliento. El diamante se aclara enseguida. El vidrio, no.
+jonah: One. Haah. ... Gone already.
+  > Uno. Jaah. ... Ya se fue.
+jonah: Two. Haah. ... It's thinking about it.
+  > Dos. Jaah. ... Lo está pensando.
+jonah: Three. Haah. ... Gone. I think. There was a pigeon.
+  > Tres. Jaah. ... Se fue. Creo. Había una paloma.
+mara: So which one's glass?
+  > Entonces, ¿cuál es de vidrio?
+? 12
+- The first one -> wrong
+  > El primero
+- The second one -> right
+  > El segundo
+* The third one -> wrong
+  > El tercero
+
+== right
+[do stone 1]
+jonah: Two. Two's glass.
+  > El dos. El dos es de vidrio.
+mara: Good. Lose it.
+  > Bien. Deshazte de él.
+jonah: I could've been a jeweler.
+  > Yo podría haber sido joyero.
+mara: You're sitting on number three.
+  > Estás sentado sobre el tres.
+
+== wrong
+[do stone 0]
+jonah: That one. ... There. The pigeon can have it.
+  > Ese. ... Ya. Que se lo quede la paloma.
+mara: That was a diamond.
+  > Ese era un diamante.
+jonah: ... How fast is a pigeon?
+  > ... ¿Qué tan rápida es una paloma?
+mara: Four thousand dollars faster than you.
+  > Cuatro mil dólares más rápida que tú.
+
+== officer story
+[do officer]
+[wait 2.8]
+officer: Sir. I know you. You leaned on my car.
+  > Señor. Yo lo conozco. Usted se recargó en mi patrulla.
+jonah: It's a very good car.
+  > Es una patrulla muy buena.
+officer: What's in the bag?
+  > ¿Qué trae en la bolsa?
+? 9
+- Lunch -> lunch
+  > El almuerzo
+- Diamonds -> truth
+  > Diamantes
+* Offer him a sandwich -> share
+  > Ofrecerle un sándwich
+officer: Eight minutes left on my shift. Eat up. And stay off the lion.
+  > Me quedan ocho minutos de turno. Coman. Y no se suban al león.
+[wait 0.8]
+mara: Now we go pay the loan.
+  > Ahora sí, vamos a pagar el préstamo.
+
+== lunch
+jonah: Lunch.
+  > El almuerzo.
+officer: It sparkles.
+  > Brilla.
+mara: It's rock candy. He's never grown out of it.
+  > Es azúcar cristalizada. Nunca se le quitó el gusto.
+
+== truth
+jonah: Diamonds.
+  > Diamantes.
+[wait 1.4]
+officer: Ha! Diamonds. I'm telling my wife that one.
+  > ¡Ja! Diamantes. Esa se la cuento a mi esposa.
+mara (whisper): Never do that again.
+  > No vuelvas a hacer eso.
+
+== share
+jonah: Sandwich?
+  > ¿Un sándwich?
+officer: What kind?
+  > ¿De qué?
+mara (whisper): The other bag, Jonah. The other bag.
+  > La otra bolsa, Jonah. La otra bolsa.
+jonah: ... Ham.
+  > ... De jamón.
+
 == end story
 [wait 0.5]
 odell: "Dear Mr. Odell. Thank you for your kind payment, which I am returning."

@@ -76,7 +76,7 @@
     RP.Audio.init(); var y = you(), first = RP.missions.order[0], go; if (how === 'new') { if (saved()) RP.save.cash = 0; ['x', 'z'].forEach(function (k) { y[k] = null; }); y.kit = null; y.hp = 100; y.armour = 0; y.who = 'jonah'; RP.save.story = null; RP.part('story', { done: {}, cur: null }); y.h = 12.5; }
     var at = y.x == null ? RP.PLACES[first && RP.missions.list[first].at] || RP.PLACES.garage : { x: y.x, y: y.y, z: y.z, yaw: y.yaw }, cur = (RP.save.story || {}).cur; if (cur && !RP.missions.list[cur.id]) cur = null; go = cur || y.x == null && first && { id: first, step: 0 };
     RP.Clock.set(y.h); showScreen(null); $('hud').hidden = false; G.running = true; G.paused = false; if (!RP.test) lockPointer(); RP.Run.fresh();
-    return Game.go(at, { fresh: true, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); if (!warmed) { warmed = true; R.warm(); } sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
+    try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} return Game.go(at, { fresh: true, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); if (!warmed) { warmed = true; R.warm(); } sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
   };
   var warmed = false;
   Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer(); };
@@ -216,8 +216,10 @@
     // lower if that happened a moment ago as well
     canvas.addEventListener('webglcontextlost', function () {
       var k = 'slickwater:lost', was = 0, now = Date.now(), low = { high: 'medium', medium: 'low' }[R.qname]; if (RP.test) return; try { was = +sessionStorage.getItem(k) || 0; sessionStorage.setItem(k, now); } catch (e) {}
-      if (now - was > 180000) return location.reload(); if (low) return R.setQuality(low);
-      if (G.running && !RP.Run.cur) Game.keep(); G.running = false; var d = document.createElement('div'); d.className = 'screen'; d.style.zIndex = 99; d.innerHTML = '<div class="wrap"><h2></h2><button class="btn primary"></button></div>'; d.querySelector('h2').textContent = RP.t('The graphics card has no room left. Close other tabs, then go on.'); var b = d.querySelector('button'); b.textContent = RP.t('Go on'); b.onclick = function () { location.reload(); }; document.body.appendChild(d); unlockPointer();
+      if (G.running && !RP.Run.cur) Game.keep();
+      function why(s) { try { sessionStorage.setItem('slickwater:why', s); } catch (e) {} }   // (the title says it: js/menu.js offer)
+      if (now - was > 180000) { why('stop'); return location.reload(); } if (low) { why('low'); return R.setQuality(low); }
+      G.running = false; G.paused = true; sound(); canvas.style.visibility = 'hidden'; showScreen('lost'); $('lostOk').onclick = function () { why('stop'); location.reload(); }; unlockPointer();
     });
     if (RP.Stand) RP.Stand.add(); adapt(); RP.buildTextures(); RP.In.init(canvas); if (/[?&]fps\b/.test(location.search)) $('fps').hidden = false; G.focus = null;
     S.load(null, !!RP.test).then(function () {

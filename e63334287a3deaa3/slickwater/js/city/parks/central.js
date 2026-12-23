@@ -26,6 +26,7 @@
     for (i = 0; i < n; i++) { var c = a0 + (i + 0.5) * w, r = (w - pier) / 2; for (j = 0; j < m; j++) { var t0 = Math.PI * j / m, t1 = Math.PI * (j + 1) / m, xa = c - Math.cos(t0) * r, xb = c - Math.cos(t1) * r, ya = ys + Math.sin(t0) * r, yb = ys + Math.sin(t1) * r; [-1, 1].forEach(function (e) { K.face(k, [[xa, ya, z + e * d / 2], [xb, yb, z + e * d / 2], [xb, y1, z + e * d / 2], [xa, y1, z + e * d / 2]], s, [0, 0, e]); }); K.face(k, [[xa, ya, z - d / 2], [xb, yb, z - d / 2], [xb, yb, z + d / 2], [xa, ya, z + d / 2]], s, [c - (xa + xb) / 2, -1, 0]); } }
     for (i = 0; i <= n; i++) { px = a0 + i * w; [-1, 1].forEach(function (e) { K.face(k, [[px - pier / 2, ys, z + e * d / 2], [px + pier / 2, ys, z + e * d / 2], [px + pier / 2, y1, z + e * d / 2], [px - pier / 2, y1, z + e * d / 2]], s, [0, 0, e]); }); }
   }
+  K.arches = arches;
   // ------------------------------------------------------------------ Bethesda Terrace. The fountain's middle is the frame's
   var FX = 203.4, FZ = -2197, B = fr(FX, FZ), HT = 4.9, st = 'pkSand';
   put('bethesda', [150, -2235, 262, -2105], { near: 240, cut: [[214.5, -2145.5, 5], [223, -2107, 5]], stone: st,
@@ -126,9 +127,9 @@
   function hs(a, b) { var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }
   function noise(x, z) { var i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (hs(i, j) * (1 - u) + hs(i + 1, j) * u) * (1 - v) + (hs(i, j + 1) * (1 - u) + hs(i + 1, j + 1) * u) * v; }
   // q: its outline in the world (x, z, x, z ...) → { x0, z0, n, m, e, H (heights at the corners of squares of e metres) }
-  K.rock = function (q) {
+  K.rock = function (q, tall) {
     var x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, i, j, A = 0, n = q.length; for (i = 0; i < n; i += 2) { x0 = Math.min(x0, q[i]); x1 = Math.max(x1, q[i]); z0 = Math.min(z0, q[i + 1]); z1 = Math.max(z1, q[i + 1]); j = (i + 2) % n; A += q[i] * q[j + 1] - q[j] * q[i + 1]; } A = Math.abs(A) / 2;
-    var e = A > 900 ? 1.7 : 1.15; x0 -= e * 2; z0 -= e * 2; x1 += e * 2; z1 += e * 2; var top = Math.min(5.6, 0.45 + Math.sqrt(A) * 0.1), nx = Math.ceil((x1 - x0) / e) + 1, nz = Math.ceil((z1 - z0) / e) + 1, H = new Float32Array(nx * nz), a = hs(x0, z0) * TAU, r; for (r = 0; r < nz; r++) for (i = 0; i < nx; i++) {
+    var e = A > 900 ? 1.7 : 1.15; x0 -= e * 2; z0 -= e * 2; x1 += e * 2; z1 += e * 2; var top = tall || Math.min(5.6, 0.45 + Math.sqrt(A) * 0.1), nx = Math.ceil((x1 - x0) / e) + 1, nz = Math.ceil((z1 - z0) / e) + 1, H = new Float32Array(nx * nz), a = hs(x0, z0) * TAU, r; for (r = 0; r < nz; r++) for (i = 0; i < nx; i++) {
       var x = x0 + i * e, z = z0 + r * e, d = 1e9, on = false, s; for (j = 0; j < n; j += 2) { var k = (j + 2) % n, ax = q[j], az = q[j + 1], bx = q[k], bz = q[k + 1], t; if (az > z !== bz > z && x < ax + (z - az) / (bz - az) * (bx - ax)) on = !on; t = ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / ((bx - ax) * (bx - ax) + (bz - az) * (bz - az) || 1); t = Math.max(0, Math.min(1, t)); d = Math.min(d, Math.hypot(x - ax - (bx - ax) * t, z - az - (bz - az) * t)); }
       if (!on) { H[r * nx + i] = d < e * 2.3 ? -0.06 - 0.32 * d : -9;   /* (it goes on under the lawn, so that its foot is a line and not steps) */ continue; } s = 1 - Math.exp(-d / (top * 0.95)); var big = noise(x / 7.5 + 9, z / 7.5), led = noise((x * Math.cos(a) + z * Math.sin(a)) / 1.9, (z * Math.cos(a) - x * Math.sin(a)) / 6.5); H[r * nx + i] = Math.max(0.05, top * s * (0.45 + 0.75 * big) + (led - 0.4) * 0.55 * Math.min(1, d / 1.5)); }
     return { x0: x0, z0: z0, n: nx, m: nz, e: e, H: H };
