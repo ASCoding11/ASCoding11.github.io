@@ -32,12 +32,12 @@
     'garage m 0-24 c 0 - 0',
     'empty o 0-0 aap 0 - 1',
     'deli mj 0-24,6-24,6-25,7-23 aaxxo 1 28 3',
-    'pizza ad 10-26,11-24,11-23 axap 2 0 4',
-    'cafe af 7-19,7-20,6.5-21 pmai 3 1 2',
+    'pizza ad 10-26,11-24,11-23 axapf 2 0 4',
+    'cafe af 7-19,7-20,6.5-21 pmaif 3 1 2',
     'diner bcd 0-24,6-25,7-23 aapx 3 28 1',
     'bakery al 7-20,7-19,8-21 apax 4 25 4',
-    'bar bd 12-28,16-28,15-26 pppmr 5 7 3',
-    'rest cdab 11-24,12-23,17-24 rrpmia 5 8 2',
+    'bar bd 12-28,16-28,15-26 ppfmrf 5 7 3',
+    'rest cdab 11-24,12-23,17-24 rfpmiaf 5 8 2',
     'chinese cia 10-23,11-24,10-22 axxa 6 23 4',
     'korean cif 11-27,11-24,0-24 axma 6 23 2',
     'sushi afc 12-23,12-24,17-23 pmrp 5 23 3',
@@ -47,7 +47,7 @@
     'fish m 8-19,8-18 oxo 9 12 9',
     'butcher mi 8-19,7-18 axo 10 - 7',
     'sweets faj 11-23,12-24,11-22 aapm 11 11 3',
-    'juice fj 8-20,8-21 aam 8 - 3',
+    'juice fj 8-20,8-21 aamf 8 - 3',
     'super m 7-24,0-24,7-23 aaxa 12 28 3',
     'gourmet mlj 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
@@ -100,7 +100,9 @@
   S.K = {}; S.KINDS.forEach(function (k, i) { S.K[k.name] = i; k.i = i; });
   // pier signH kick pane transom mode what · the frames' colours · the front's own colours (-: the building's trim)
   // mode: 0 a board from end to end, 1 a board as long as the words, 2 letters on the front itself, 3 words on the glass · what: 1 no glass (a market's open front), 2 panels under the windows, 4 a door cell, 8 a lobby, 16 a car entrance, 32 columns, 64 a theatre
+  // f: folding glass doors from end to end, as bars and restaurants have
   var FRONTS = {
+    f: '.12 .60 .10 .80 0 0 2 | black dark own | black brown darkgreen cream dark',
     a: '.10 .78 .42 1.65 2.55 0 0 | alu alu dark bronze | dark grey alu', x: '.13 .95 .58 1.45 0 0 0 | alu alu dark | dark brown grey', p: '.24 .62 .74 1.15 2.45 0 2 | own own black | darkgreen maroon navy black teal red cream brown darkgreen black',
     i: '.44 .72 .36 2.30 2.95 1 34 | own black | cream white grey black sage navy', g: '.34 .80 .04 2.90 0 2 0 | dark alu | -', s: '.72 .62 .50 2.40 0 2 0 | brass bronze | -', m: '.14 .58 .42 .98 2.40 0 0 | black black | black black dark',
     o: '.12 .82 .00 9 0 0 1 | alu alu | dark grey', b: '.80 .80 .46 2.30 2.60 2 0 | bronze alu brass | -', r: '.22 .58 .40 .92 2.35 0 2 | own black brass | maroon black navy darkgreen brown red cream', l: '.50 .55 .00 1.30 2.60 2 8 | brass alu bronze black | -',
@@ -110,7 +112,7 @@
   function hex(n) { var v = parseInt(COL[n] || n, 16); return [v >> 16, v >> 8 & 255, v & 255]; }
   for (var fk in FRONTS) { var q = FRONTS[fk].split(' | '); FRONTS[fk] = { p: q[0].split(' ').map(Number), frame: q[1].split(' '), own: q[2].split(' ') }; }
   S.FRONTS = FRONTS;
-  var POSH = 'fifth mad soho nolita trib meat gram vil'.split(' '), FINE = { cafe: 'ipm', bakery: 'pip', rest: 'rirm', clothes: 'gigs', boutique: 'gsig', shoes: 'gisg', jewelry: 'ssps', cosmetics: 'gisg', furniture: 'igi', sweets: 'pim', bank: 'bs', optician: 'pim', gourmet: 'pip', bar: 'prpm', books: 'pip', office: 'gab', nails: 'ap', hair: 'pig' };   // (the same looks on dearer streets)
+  var POSH = 'fifth mad soho nolita trib meat gram vil'.split(' '), FINE = { cafe: 'ipmf', bakery: 'pip', rest: 'rirmf', clothes: 'gigs', boutique: 'gsig', shoes: 'gisg', jewelry: 'ssps', cosmetics: 'gisg', furniture: 'igi', sweets: 'pim', bank: 'bs', optician: 'pim', gourmet: 'pip', bar: 'prpmf', books: 'pip', office: 'gab', nails: 'ap', hair: 'pig' };   // (the same looks on dearer streets)
   var SALON = { boutique: 1, clothes: 1, shoes: 1, jewelry: 1, cosmetics: 1, leather: 1 };   // on the dear streets: white rooms, a chandelier
   var ANY = [['red', 'white'], ['yellow', 'red'], ['blue', 'white'], ['green', 'white'], ['white', 'red'], ['darkgreen', 'yellow'], ['orange', 'white'], ['white', 'blue'], ['maroon', 'cream'], ['navy', 'yellow'], ['black', 'white'], ['teal', 'white']];   // a sign that only says what it is ("PIZZA") comes in all of these
   S.STYLE = { p: 0, b: 1, c: 2, h: 3, n: 4, g: 5, a: 0, v: 7 };
@@ -267,13 +269,18 @@
       for (var i = 0; i < 44; i += 4) p = p.then(function (i) { return Promise.all([0, 1, 2, 3].map(function (k) { return one(i + k); })); }.bind(null, i)); return p.then(function () { all.close(); bind(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); U.tWin.value = t; });
     });
   }
+  // the same few figures in other clothes: c a point of window picture `disp`, p where in it (up), h the window's dice. 24: gown, coat and bag, each dyed by itself; 23: only what has a strong colour
+  S.DYE = ['vec3 dyeOf(float h){ h = fract(h * 7.13); return h < 0.16 ? vec3(0.03) : h < 0.30 ? vec3(0.55, 0.50, 0.42) : h < 0.42 ? vec3(0.40, 0.03, 0.04) : h < 0.55 ? vec3(0.03, 0.06, 0.20) : h < 0.67 ? vec3(0.05, 0.16, 0.09) : h < 0.78 ? vec3(0.42, 0.20, 0.06) : h < 0.89 ? vec3(0.62, 0.30, 0.34) : vec3(0.28, 0.33, 0.38); }',
+    'vec3 dye(vec3 c, vec2 p, float disp, float h){ float l = dot(c, vec3(0.3, 0.6, 0.1));',
+    '  if (disp == 24.0) { if (p.x < 0.32) return mix(c, dyeOf(h) * clamp(l / 0.035, 0.35, 2.2), smoothstep(0.14, 0.07, l) * step(0.09, p.y) * step(p.y, 0.80)); if (p.x < 0.58) return mix(c, dyeOf(h + 0.37) * clamp(l / 0.62, 0.0, 1.3), smoothstep(0.92, 0.80, c.b / max(c.r, 0.01)) * smoothstep(0.12, 0.25, l) * step(0.33, p.y)); return mix(c, dyeOf(h + 0.71) * clamp(c.r / 0.32, 0.0, 1.8), smoothstep(2.0, 3.5, c.r / max(c.g, 0.005)) * step(0.05, c.r)); }',
+    '  if (disp == 23.0) { float a = max(c.r, max(c.g, c.b)), s = (a - min(c.r, min(c.g, c.b))) / max(a, 0.01), k = fract(h * 5.77); return k < 0.34 ? c : mix(c, k < 0.67 ? c.gbr : c.brg, smoothstep(0.55, 0.75, s)); } return c; }'].join('\n');
   // what stands in the windows: a picture (3 m by 1.5) for each `display` of KINDS, on a plane WIN metres behind the glass, so it slides behind the frames as you walk by.
   // A window narrower than the picture shows a part of it, a wide one shows it again and again; either side of the door is a window of its own.
   S.WINDOW = [
     '        if (sB.w > 0.5 && !lob && !papered && shut * step(gate, 1.5) < 0.5) { float wd = openF ? 0.10 : 0.42; vec2 g2 = q - v.xy / v.z * wd, seg = isDoor || openF ? vec2(pier, sw - pier) : g2.x < doorX ? vec2(pier, doorX - dw - 0.10) : vec2(doorX + dw + 0.10, sw - pier); float W = seg.y - seg.x, wn = max(1.0, floor(W / 3.0 + 0.4)), base = max(kick + 0.02, openF ? 0.12 : 0.34);',
     '          vec2 wp = vec2(W < 3.0 ? (g2.x - seg.x + (3.0 - W) * floor(r2 * 2.99) * 0.5) / 3.0 : fract((g2.x - seg.x) / W * wn), (g2.y - base) / 1.5); if (wn > 2.5 && h11(floor((g2.x - seg.x) / W * wn) * 3.7 + a1.w) < 0.38) wp.y = 2.0; vec2 wk = vec2(W < 3.0 ? 0.33333 : wn / W, 0.66667); float inW2 = cov(g2.x, seg.x, seg.y, w.x) * step(0.55, W) * (1.0 - isD * (openF ? 0.0 : 1.0));',
     '          vec3 day = uSkyC * 0.42 + 0.02, lit = day + lc * mix(0.05, mix(0.34, 1.05, uHr.y), open) * (0.75 + 0.35 * clamp(wp.y, 0.0, 1.0)); if (g2.y < base) cGlass = mix(cGlass, mix(vec3(0.62, 0.60, 0.55), mix(cS, vec3(0.30, 0.20, 0.12), 0.6), step(0.5, r1)) * lit * (0.55 + 0.45 * smoothstep(0.0, base, g2.y)), inW2);',
-    '          else if (wp.y < 1.0 && inW2 > 0.0 && !(sB.w == 26.0 && open < 0.5)) { vec3 wq = vec3(clamp(wp.x, 0.002, 0.998), 1.0 - wp.y, sB.w - 1.0); vec2 da = dX * wk * vec2(1.0, -1.0), db = dY * wk * vec2(1.0, -1.0); vec4 gd = textureGrad(tWin, wq, da, db); float sh = near > 0.0 ? textureGrad(tWin, wq + vec3(-0.012, -0.02, 0.0), da * 5.0, db * 5.0).a : gd.a; cGlass *= 1.0 - 0.45 * sh * inW2; cGlass = mix(cGlass, gd.rgb * lit, gd.a * inW2); } }'].join('\n');
+    '          else if (wp.y < 1.0 && inW2 > 0.0 && !(sB.w == 26.0 && open < 0.5)) { vec3 wq = vec3(clamp(wp.x, 0.002, 0.998), 1.0 - wp.y, sB.w - 1.0); vec2 da = dX * wk * vec2(1.0, -1.0), db = dY * wk * vec2(1.0, -1.0); vec4 gd = textureGrad(tWin, wq, da, db); float sh = near > 0.0 ? textureGrad(tWin, wq + vec3(-0.012, -0.02, 0.0), da * 5.0, db * 5.0).a : gd.a; cGlass *= 1.0 - 0.45 * sh * inW2; cGlass = mix(cGlass, dye(gd.rgb, wp, sB.w, r2 + 0.31 * floor((g2.x - seg.x) / W * wn)) * lit, gd.a * inW2); } }'].join('\n');
 
   S.HEAD = [
     'uniform highp sampler2D tShop; uniform mediump sampler2DArray tSigns, tWin; flat varying vec2 vE;',
@@ -281,7 +288,7 @@
     // how far a point is inside a letter, in sheet points (64 to a sign's height); id: the sign, p: 0 to 1 across its cell and up
     'float letter(float id, vec2 p, vec2 dx, vec2 dy){ vec2 c = vec2(mod(id, 4.0), mod(floor(id * 0.25), 32.0)), k = vec2(0.25, -0.03125); p = clamp(p, vec2(0.004, 0.02), vec2(0.996, 0.98)); return (textureGrad(tSigns, vec3((c.x + p.x) * 0.25, (c.y + 1.0 - p.y) * 0.03125, floor(id / 128.0)), dx * k, dy * k).r - 0.5) * 18.0; }',
     'float icon(float id, vec2 p, vec2 dx, vec2 dy){ if (p.x < 0.0 || p.y < 0.0 || p.x > 1.0 || p.y > 1.0) return -9.0; vec2 k = vec2(0.0625, -0.0625); return (textureGrad(tSigns, vec3((mod(id, 16.0) + p.x) * 0.0625, 0.875 + (floor(id / 16.0) + 1.0 - p.y) * 0.0625, 5.0), dx * k, dy * k).r - 0.5) * 18.0; }',
-    'HOURS'].join('\n').replace('HOURS', S.HOURS);
+    'DYES', 'HOURS'].join('\n').replace('DYES', S.DYE).replace('HOURS', S.HOURS);
   // at the top of the walls' main, once `ground` and `foot` are known
   S.FIND = 'bool shop = false; vec4 sA = vec4(0.0), sB = vec4(0.0); if (vE.y > 0.5 && foot && ground) { float ci = clamp(floor(u / L * vE.y), 0.0, vE.y - 1.0); sA = shopT(vE.x + ci); sB = shopT(SHOPROW * 1024.0 + (sA.x + sA.y * 256.0) * 8.0); shop = sB.x > 0.5; sA.z = ci - sA.z; }';
 

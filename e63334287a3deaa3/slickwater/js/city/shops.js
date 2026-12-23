@@ -243,7 +243,7 @@
       }
       // ---- an awning. With its name on the slope it hangs where the board was; a dear shop has plain canvas over the glass and keeps its letters
       if (q(2) < pa && sw > 2 && lost < 0.3 && f.gh > 3 && clear(mid, 1.3, sw * 0.4)) {
-        var plain = (s.posh || s.mode === 2 && q(3) < 0.6) && !(mad && sg && sy0 < 2.85) || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.95 : 1.05 + q(4) * 0.35; if (top - drop < 2.25) drop = top - 2.25;
+        var plain = (s.posh || s.mode === 2 && q(3) < 0.6) && !(mad && sg && sy0 < 2.85) || !sg, top = plain ? sy0 + 0.04 : sy1 + 0.04, drop = plain ? 0.85 : Math.max(sH + 0.28, 1.0), v = 0.22, dep = plain ? 0.75 + q(4) * 0.45 : 0.85 + q(4) * q(4) * 0.95; if (top - drop < 2.25) drop = top - 2.25;
         if (drop > 0.6) {
           awn = true; var cv = plain ? s.front && q(5) < 0.6 ? s.front : CANVAS[Math.floor(q(6) * 8)] : s.ground, sl = Math.sqrt((drop - v) * (drop - v) + dep * dep), aw = sw - (plain ? 2 * pier : 0.12), lh = plain || !sg ? 0.2 : Math.min(sl * 0.78, aw * 0.92 / (8 * wide)), inkV = plain && sg, light = (cv[0] + cv[1] + cv[2]) / 3 > 120;
           var cell = sg ? line(s, inkV ? Math.min(0.17, aw * 0.8 / (8 * wide)) : lh) : [0, 0, -1, 0, 1, 1]; cell[3] = cell[3] - s.style + (plain ? 0 : sg[1] === 'a' || s.style === 1 ? 1 : 0); if (plain) cell[3] &= 31;
@@ -264,7 +264,7 @@
       var cafe = walk && walk[k];
       var door = u0 + pier + 0.55 + s.door * Math.max(0, sw - 2 * pier - 1.1), zones = [[u0 + pier + 0.05, door - 0.65], [door + 0.65, u0 + sw - pier - 0.05]].sort(function (a, b) { return (b[1] - b[0]) - (a[1] - a[0]); });
       (cafe ? [[/cafe|bakery|pizza|juice|deli/.test(K) ? 'stable0' : 'stable1', 1, 1.7, 1.1, 1]].concat(w[2].filter(function (g) { return !/stable/.test(g[0]); })) : area === 'garment' && /^(fabric|wholesale|tailor)$/.test(K) ? [['srack' + Math.floor(q(18) * 3), 0.55, 1.7, 0.8]].concat(w[2]) : area === 'can' && STALLS[K] ? w[2].concat(CANAL) : (mad || fifth) && s.posh && !w[2].length && q(17) < 0.4 ? [['shedge', 1, 1.3, 0.5]] : w[2]).forEach(function (g, gi) {
-        var pr = g[1]; if (walk && /stable/.test(g[0]) && !cafe) pr = 0; if (K === 'clothes' && !CHEAP[area]) return; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'shedge' && (mad || fifth)) pr = 0.7; if (g[0] === 'stable1' && (area === 'li' || area === 'vil') && !walk) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
+        var pr = g[1]; if (walk && /stable/.test(g[0]) && !cafe) pr = 0; if (K === 'clothes' && !CHEAP[area] && (s.posh || iron || q(33) > 0.3)) return; if (!s.posh && /rack|box|ice|fruit|flow|plants/.test(g[0])) pr *= 1.45; if (s.posh && /rack|box|ice|fruit/.test(g[0])) pr *= 0.2; if (g[0] === 'shedge' && (mad || fifth)) pr = 0.7; if (g[0] === 'stable1' && (area === 'li' || area === 'vil') && !walk) pr = 0.85; if (mk && g[0] !== 'bike' && !/easel/.test(g[0])) return; if (q(20 + gi) > pr) return;
         var got = false, ov = /stall/.test(g[0]) ? pier : cafe && /stable/.test(g[0]) ? pier + 0.35 : 0; zones.forEach(function (z, zi) {   // (a stall or a licensed table may stand in front of the piers too)
           while (z[1] - z[0] + ov >= g[2] && (g[4] || !got)) {
             var over = Math.max(0, g[2] - (z[1] - z[0])), u = z[0] + g[2] / 2 - (zi === 0 && z[0] < mid && z[1] < door ? over : 0); z[0] += g[2] + 0.06; if (held.some(function (e) { return Math.abs(e[0] - u) < (e[1] + g[2]) / 2; })) continue; if (!clear(u, g[3] + 1.0, g[2] / 2)) break; var p = at(u, 0.03), m = g[0], id = Math.floor(z[0] * 7) + zi * 3;
@@ -340,7 +340,7 @@
     };
     gmesh = O.glass = new T.Mesh(g, m); gmesh.name = 'iron glass'; gmesh.frustumCulled = false; gmesh.receiveShadow = true; RP.R.scene.add(gmesh);
   }
-  var GLASS = [[S.HOURS, 'uniform mediump sampler2DArray tWin; flat varying vec4 gD; flat varying vec4 gE; flat varying vec4 gC; flat varying vec3 gN; varying vec3 gW; vec3 gEm;',
+  var GLASS = [[S.HOURS, S.DYE, 'uniform mediump sampler2DArray tWin; flat varying vec4 gD; flat varying vec4 gE; flat varying vec4 gC; flat varying vec3 gN; varying vec3 gW; vec3 gEm;',
     'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }',
     'float cov(float x, float a, float b, float w){ return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }'].join('\n'),
     ['{ vec3 N = gN, Tn = vec3(N.z, 0.0, -N.x), P = cameraPosition + vFogDir, V = -vFogDir; V /= length(V); vec3 v = vec3(dot(V, Tn), V.y, max(dot(V, N), 0.02));',
@@ -350,7 +350,7 @@
       '  vec3 c = photo(vec2(clamp(q.x + hw + gD.z, 0.02, sz.x - 0.02), clamp(q.y + 0.5, 0.02, 4.8)), vec3(-v.x, -v.y, v.z), sz, gE.x, gE.z < 0.5 ? 1.0 : -1.0, lit);',
       '  if (gE.w > 0.5) c = mix(vec3(0.40, 0.27, 0.15), vec3(0.62, 0.62, 0.58), step(0.5, gE.z)) * (uSkyC * 0.30 + 0.02);',
       '  else if (gE.y > 0.5) { vec2 g2 = q - v.xy / v.z * 0.42; float s = (g2.x + hw + gD.z) / 3.0 + floor(gC.w * 7.0) * 0.37, fl = gC.w < 0.5 ? 1.0 : -1.0, y = (g2.y - 0.14) / 1.5; vec2 k = vec2(0.33333, -0.66667), dx = dFdx(gW.xy) * k, dy = dFdy(gW.xy) * k; vec3 l2 = uSkyC * 0.42 + 0.02 + lc * mix(0.05, mix(0.30, 1.05, uHr.y), open);',
-      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, gE.y - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, t.rgb * l2, t.a); } }',
+      '    if (y < 0.0) c = vec3(0.60, 0.58, 0.54) * l2 * 0.8; else if (y < 1.0 && h11(floor(s) * 3.7 + gE.z * 91.0) > 0.25 && !(gE.y == 26.0 && open < 0.5)) { vec4 t = textureGrad(tWin, vec3(clamp(fract(s * fl), 0.002, 0.998), 1.0 - y, gE.y - 1.0), dx * vec2(fl, 1.0), dy * vec2(fl, 1.0)); c = mix(c, dye(t.rgb, vec2(clamp(fract(s * fl), 0.0, 1.0), y), gE.y, gE.z + 0.31 * floor(s)) * l2, t.a); } }',
       '  float Fr = 0.05 + 0.95 * pow(1.0 - clamp(v.z, 0.0, 1.0), 5.0); vec3 m = cityMirror(P, reflect(-V, N), 0.0); gEm = pane * gl * mix(c, m, Fr); diffuseColor.rgb = mix(ci * 0.5, vec3(0.035), pane) * (1.0 - pane * gl); }'].join('\n')];
 
   // ------------------------------------------------------------------ tile by tile, and by the hour
