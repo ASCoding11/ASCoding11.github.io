@@ -305,5 +305,13 @@
 {"area": "villages", "name": "St Nicholas, Avenue A", "at": [1868, 1.7, 2776, -125, 18]},
 {"area": "villages", "name": "First Houses, Avenue A", "at": [1868, 1.7, 3336, -120, 6]},
 {"area": "villages", "name": "St Mary's, Grand Street", "at": [2326, 1.7, 4110, -35, 16]},
+{"area": "chelsea", "name": "Greene Street from Grand Street", "at": [722, 1.7, 4240, 4, 10]},
+{"area": "chelsea", "name": "Greene Street and Prince Street", "at": [757, 1.7, 3745, 186, 8]},
+{"area": "chelsea", "name": "Mercer Street from Broome Street", "at": [807, 1.7, 4100, 184, 10]},
+{"area": "chelsea", "name": "Wooster Street above Spring Street", "at": [668, 1.7, 3890, 4, 10]},
+{"area": "chelsea", "name": "West Broadway above Spring Street", "at": [590, 1.7, 3850, 4, 10]},
+{"area": "chelsea", "name": "Broadway in SoHo, looking downtown", "at": [888, 1.7, 4100, 184, 12]},
+{"area": "chelsea", "name": "Canal Street at Greene Street", "at": [700, 1.7, 4378, 70, 10]},
+{"area": "chelsea", "name": "A loading platform on Greene Street", "at": [738, 2, 3962, 300, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
