@@ -428,7 +428,8 @@
     const hk = heroK * heroK * (3 - 2 * heroK);
     const vy = hk > 0.001 ? HK.wrap(camYaw + HK.angDiff(s.yaw + Math.PI - 0.6 + 0.05 * heroT, camYaw) * hk) : camYaw, vp = camPitch + (0.05 - camPitch) * hk;
     viewYaw = vy;
-    const wantDist = lerp(s.sleeping ? 5.2 : bow ? 1.6 : s.climb ? 3.6 : !s.alive ? 4.2 : 3.3 - 0.7 * s.swimK, 2.7, hk);      // (a swimmer is only a head and arms above the water: closer in)
+    const tall = camera.aspect < 0.8;      // (a phone held upright: further back and less to the side, or you stand under the stick and the belt)
+    const wantDist = lerp(s.sleeping ? 5.2 : bow ? 1.6 : s.climb ? 3.6 : !s.alive ? 4.2 : (tall ? 4 : 3.3) - 0.7 * s.swimK, 2.7, hk);      // (a swimmer is only a head and arms above the water: closer in)
     const fov = bow ? 46 : s.sprintK > 0.5 ? 67 : 62;
     if (Math.abs(camera.fov - fov) > 0.05) { camera.fov = damp(camera.fov, fov, 8, dt); camera.updateProjectionMatrix(); }
     const cp = Math.cos(vp);
@@ -442,7 +443,7 @@
     // (climbing out at the top of a tree, rising with the body as it is drawn: rig.js's CLIMB.out)
     if (s.outT < HK.Rig.CLIMB.out) pivot.addScaledVector(s.outO, 1 - HK.smooth(0, HK.Rig.CLIMB.out, s.outT));
     // over the right shoulder, pulled in when something is on that side
-    const side = (s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52) * (1 - hk);
+    const side = (s.sleeping || !s.alive ? 0 : bow ? 0.42 : 0.52) * (tall ? 0.62 : 1) * (1 - hk);
     if (side > 0) {
       const ts = W.ray(pivot.x, pivot.y, pivot.z, right.x, 0, right.z, side + 0.3, 0.12, 0.1, true);
       pivot.addScaledVector(right, Math.max(0, Math.min(side, ts - 0.3)));
