@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Patch Attack": "Patch Attack",
+    "Arena": "Arena",
+    "Multiplayer": "Multijugador",
+    "Bots": "Bots",
+    "Pull a ribbon out of your patch, loop it home, and everything inside is yours.": "Saca una cinta de tu parche, da la vuelta a casa y todo lo que quede adentro es tuyo.",
+    "Cross a rival's ribbon while they're out and they're snipped. Watch your own.": "Cruza la cinta de un rival que esté afuera y queda cortado. Cuida la tuya.",
+    "Play Endless, a 3-minute match or 4 against 4 teams, in three arenas.": "Juega Sin fin, un partido de 3 minutos o equipos de 4 contra 4, en tres arenas.",
+    "Online with up to 8 people, or against bots that play harder as you grow.": "Online con hasta 8 personas, o contra bots que juegan mejor a medida que creces.",
+    "Earn 12 creatures and 6 ribbons by playing.": "Gana 12 criaturas y 6 cintas jugando.",
+    "Open it by typing ascoding11.com/patch-attack.": "Ábrelo escribiendo ascoding11.com/patch-attack.",
     "Find any game faster: new tabs and a smarter search": "Encuentra juegos más rápido: pestañas nuevas y un buscador más listo",
     "Three new tabs: All, Sports and Fighting.": "Tres pestañas nuevas: Todos, Deportes y Peleas.",
     "All has every game A to Z. Pick online with friends, solo, co-op, daily or two on one computer.": "En Todos están todos los juegos de la A a la Z. Elige en línea con amigos, solo, cooperativo, diario o dos en una computadora.",
