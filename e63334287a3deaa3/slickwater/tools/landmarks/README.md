@@ -64,3 +64,5 @@ Mistakes already made:
 - **Flat bands on a wall** must lie clear of it (0.1 to 0.3 m), or they flicker from afar or vanish on a curve.
 - **`k.box` with `plain: true`** unless you want windows in a pillar.
 - **Beauty in the wrong place.** The outline, the colour, the rhythm of the windows and the one odd thing decide whether a New Yorker knows it. The door handles don't.
+
+`chelsea-rows.py <folder>` writes `js/city/landmarks/chelsearows.js`, the old houses between 14th and 34th Streets, the way `villages/rows.py` does for the Villages (`chelsea-cuts.js` tells it which buildings the chelsea landmarks already take). Run it again whenever the tiles are made anew.

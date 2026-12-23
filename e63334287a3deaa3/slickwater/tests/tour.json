@@ -1809,11 +1809,11 @@
 "area": "chelsea",
 "name": "The Asser Levy baths",
 "at": [
-1858,
+1869,
 1.7,
-1707,
-90,
-10
+1715,
+95,
+8
 ]
 },
 {
@@ -1825,6 +1825,105 @@
 2284,
 225,
 28
+]
+},
+{
+"area": "chelsea",
+"name": "Cushman Row, West 20th Street",
+"at": [
+-590,
+1.7,
+1989,
+235,
+8
+]
+},
+{
+"area": "chelsea",
+"name": "West 20th Street's old houses",
+"at": [
+-400,
+1.7,
+1996,
+315,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Gramercy Park West, the iron porches",
+"at": [
+978,
+1.7,
+1946,
+265,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "East 19th Street",
+"at": [
+1165,
+1.7,
+2066,
+300,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Rutherford Place",
+"at": [
+1350,
+1.7,
+2250,
+310,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "The Fashion Institute, 27th Street",
+"at": [
+-170,
+1.7,
+1440,
+70,
+14
+]
+},
+{
+"area": "chelsea",
+"name": "The bridge over 27th Street",
+"at": [
+-70,
+1.7,
+1431,
+100,
+10
+]
+},
+{
+"area": "chelsea",
+"name": "Calvary Church, Park Avenue South",
+"at": [
+880,
+1.7,
+1915,
+60,
+12
+]
+},
+{
+"area": "chelsea",
+"name": "Union Square's south side",
+"at": [
+800,
+1.7,
+2446,
+165,
+14
 ]
 },
 {
