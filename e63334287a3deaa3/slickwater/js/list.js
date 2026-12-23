@@ -127,6 +127,7 @@
       city/landmarks/mideast-towers
       city/landmarks/mideast-small
       city/landmarks/mideast-reg
+      city/landmarks/mideast-tudor
       city/landmarks/walls`,
 
     sound: `
