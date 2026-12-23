@@ -13,7 +13,7 @@
 
     light: 'render city/light sky scans weather clock city/facade city/ground',
 
-    city: 'world city/city city/roads city/collide city/water',
+    city: 'world city/city city/roads city/collide city/water city/far',
 
     streets: 'city/pool city/shapes city/trees city/streets',
 
