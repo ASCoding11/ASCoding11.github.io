@@ -7,7 +7,7 @@
   const SW = window.SW;
   if (!SW.missions) return;
   const C = SW.city, CH = C.CH, RD = SW.TUNING.world.road;
-  const T = SW.TUNING.orders = { base: 150, step: 40, cap: 600, worst: 0.5, quick: 0.25, quickT: 150, r: 8, giveUp: 420, scan: 0.7, seeR: 220 };
+  const T = SW.TUNING.orders = { base: 300, step: 40, cap: 600, worst: 0.5, quick: 0.25, quickT: 150, r: 8, giveUp: 420, scan: 0.7, seeR: 220 };
   // $ for the first, $ more for each done, $ at most; share of the pay for a wreck; share on top when under quickT s; m of
   // the garage it counts as delivered in; s until Odell stops waiting; s between looks for a matching car; m it is marked from
   const S = SW.save.orders, TYPES = ['hatch', 'van', 'sedan', 'pickup', 'coupe'], WHERE = { hatch: 'oldtown', van: 'docks', sedan: 'downtown', pickup: 'docks', coupe: 'downtown' };
