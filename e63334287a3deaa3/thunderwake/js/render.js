@@ -178,7 +178,7 @@
   R.ATMOS = {
     // a grey day, for trying things out
     yard: { beams: .2, sun: [-0.5, 0.55, 0.4], sunCol: '#ffe9cc', sunI: 2.2, zenith: '#5a7488', horizon: '#c3c9c6', ground: '#454b47', hemiSky: '#b4c4d2', hemiGround: '#6e6a5a', hemiI: 0.95, fog: '#b9c0be', fogD: 0.0009, fogH: 160, haze: 0.8,
-      cloud: { cov: 0.34, soft: 0.3, scale: 1.1, k: 1, lit: [1.0, 0.98, 0.94], dark: [0.34, 0.37, 0.42] }, ceil: [520, 0.8], rain: 0, wet: 0.2, sea: { swell: 0.8, deep: '#12303a', shallow: '#3f7a76', foam: 0.8 }, env: 1,
+      cloud: { cov: 0.34, soft: 0.3, scale: 1.1, k: 1, lit: [1.0, 0.98, 0.94], dark: [0.34, 0.37, 0.42] }, ceil: [520, 0.8], rain: 0, wet: 0, sea: { swell: 0.8, deep: '#12303a', shallow: '#3f7a76', foam: 0.8 }, env: 1,
       look: { exp: 1.0, lift: 1.25, sat: 1.06, cool: [-0.014, 0.002, 0.022], warm: [1.05, 1.0, 0.93], con: 1.08, vig: 0.28, bloom: 0.12, glow: 1.0 } },
     // midsummer night: a green-gold band low in the north, stars, and every light a fire
     feast: { beams: .5, sun: [0.55, 0.16, -0.72], sunCol: '#d8b98a', sunI: 0.75, zenith: '#152238', horizon: '#8a8f78', ground: '#12161a', hemiSky: '#6c86ac', hemiGround: '#2c2a26', hemiI: 0.62, fog: '#4d5a60', fogD: 0.0009, fogH: 150, haze: 0.7,

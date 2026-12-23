@@ -72,7 +72,7 @@ class Land(World):
             for m, f, sd in s.parts:
                 if f != fine: continue
                 q = (m.v.min(0) + m.v.max(0)) / 2; cells.setdefault((int((q[0] - s.box[0]) // ch), int((q[2] - s.box[1]) // ch), sd), []).append(wrapuv(m))
-            for (i, j, sd), l in cells.items(): m = join(l); s.rec(('fine' if fine else 'prop') + '%d_%d%s' % (i, j, '' if sd else 'n'), m, openness(RAY, m.v, m.n, 10 if quick else 28, 1.6, .012, t=m.t), 'fine' if fine else 'prop', fine=fine, shadow=sd)
+            for (i, j, sd), l in cells.items(): m = join(l); s.rec(('fine' if fine else 'prop') + '%d_%d%s' % (i, j, '' if sd else 'n'), m, openness(RAY, m.v, m.n, 10 if quick else 28, 1.6, .012, t=m.t), 'fine' if fine else 'prop', fine=fine, shadow=sd, simp=dict(k=.42, e=.012, n=.35))
         for k, d in s.dyn.items(): m = wrapuv(join(d['ms'])); w = m.rot(rotY(d['yaw'])).at(*d['p']); s.rec('dyn_' + k, m, np.maximum(.3, openness(RAY, w.v, w.n, 20, 1.2, .015, t=w.t)), 'dyn', piv=[float(v) for v in d['p']], yaw=d['yaw'])
         for k, (m, _) in s.protos.items():
             if s.insts[k]: m = wrapuv(m); G_ = box(6, .1, 6).at(0, -.06, 0); q = join([m, G_]); s.rec('inst_' + k, m, np.maximum(.25, openness(Rays(q.v, q.t), m.v, m.n, 28, 1.2, .012, t=m.t)), 'inst')

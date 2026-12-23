@@ -241,6 +241,7 @@ def shield(r=.44, a=MADDER, b=UNDYED, k=0):
 
 
 # ---------------------------------------------------------------- houses
+GAP = {}   # a door wider than most: GAP[its z] = half its width
 def bow(l, w, t, k=.16): return w / 2 * (1 - k * t * t)      # half the width at t (-1..1) along a house: walls curve in to the ends
 def longhouse(l=12., w=5.4, wall=1.9, ridge=4.6, door=(.0, 1), roof='thatch', walls='plank', tint=OAK, inside=True, posts=True, gable=True, over=.55, k=.18, doors=None, open_=(), smoke=True, stations=9, sagk=.03):
     """Along Z, ends at +-l/2. doors: [(z along the wall, side +1 or -1), ...] gaps 1.1 m wide in the long walls. Returns (outside, roof): the
@@ -249,13 +250,13 @@ def longhouse(l=12., w=5.4, wall=1.9, ridge=4.6, door=(.0, 1), roof='thatch', wa
     ry = lambda t: ridge + l * sagk * t * t
     for s in (-1, 1):
         for a, b in zip(ts[:-1], ts[1:]):
-            za, zb = a * l / 2, b * l / 2; cut = [d for d, sd in doors if sd == s and za - .56 < d < zb + .56]; segs = [(za, zb)]
-            for d in cut: segs = [q for z0, z1 in segs for q in ((z0, min(z1, d - .55)), (max(z0, d + .55), z1)) if q[1] - q[0] > .02]
+            za, zb = a * l / 2, b * l / 2; cut = [d for d, sd in doors if sd == s and za - GAP.get(d, .55) - .01 < d < zb + GAP.get(d, .55) + .01]; segs = [(za, zb)]
+            for d in cut: segs = [q for z0, z1 in segs for q in ((z0, min(z1, d - GAP.get(d, .55))), (max(z0, d + GAP.get(d, .55)), z1)) if q[1] - q[0] > .02]
             for z0, z1 in segs:
                 x0, x1 = s * bow(l, w, z0 * 2 / l, k), s * bow(l, w, z1 * 2 / l, k); q = [(x0, z0), (x1, z1), (x1 + s * th, z1), (x0 + s * th, z0)]; o.append(prism([(x, z) for x, z in (q if s < 0 else q[::-1])], 0, wall, WL[0], WL[1], caps=2))
         for d, sd in doors:
             if sd != s: continue
-            x = s * (bow(l, w, d * 2 / l, k) + th / 2); o += [box(th + .12, wall, .16, CARVE, tint, bev=.02, grain=1).at(x, wall / 2, d + e * .60) for e in (-1, 1)] + [box(th + .14, .16, 1.5, TIMBER, tint, bev=.02).at(x, wall + .02, d)]
+            x = s * (bow(l, w, d * 2 / l, k) + th / 2); o += [box(th + .12, wall, .16, CARVE, tint, bev=.02, grain=1).at(x, wall / 2, d + e * (GAP.get(d, .55) + .05)) for e in (-1, 1)] + [box(th + .14, .16, 2 * GAP.get(d, .55) + .4, TIMBER, tint, bev=.02).at(x, wall + .02, d)]
         eave = [(s * (bow(l, w, t, k) + th + over), wall - .12 - over * .28, z) for t, z in zip(ts, Z)]
         E0 = [np.array(eave[i]) for i in range(len(ts))]; ends = [0, len(ts) - 1]
         secs = []
@@ -285,7 +286,7 @@ def housewalls(W, x, z, yaw, l, w, wall, doors, th=.12, k=.18, y=0., n=8, h=None
         for a, b in zip(ts[:-1], ts[1:]):
             segs = [(a * l / 2, b * l / 2)]
             for d, sd in doors:
-                if sd == s: segs = [q for z0, z1 in segs for q in ((z0, min(z1, d - .55)), (max(z0, d + .55), z1)) if q[1] - q[0] > .05]
+                if sd == s: segs = [q for z0, z1 in segs for q in ((z0, min(z1, d - GAP.get(d, .55))), (max(z0, d + GAP.get(d, .55)), z1)) if q[1] - q[0] > .05]
             for z0, z1 in segs: xa, xb = s * (bow(l, w, z0 * 2 / l, k) + th / 2), s * (bow(l, w, z1 * 2 / l, k) + th / 2); mx, mz = (xa + xb) / 2, (z0 + z1) / 2; px, pz = pt(mx, mz); W.solid(px, pz, y, y + h, max(.12, th / 2 + .04), math.hypot(xb - xa, z1 - z0) / 2 + .02, yaw + math.atan2(xb - xa, z1 - z0), mat='wood', kind='wall')
     for e in (-1, 1):
         we = bow(l, w, 1, k) + th; gd = any(sd == 2 * e for _, sd in doors)
