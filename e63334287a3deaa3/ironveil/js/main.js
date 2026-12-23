@@ -30,7 +30,7 @@
         $('x-line').textContent = MO.T(!MO.mp && M.hasCp && M.hasCp() ? 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.' : 'Your device took back the graphics memory the game was using. Reload the page to carry on.'); $('glost').classList.add('on'); $('b-reload').focus(); });
       $('b-reload').addEventListener('click', () => location.reload());
       const def = MO.missions.pick(); if (!MO.mp) { MO.save.last = def.id; MO.store(); } titleText(def);
-      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, 'Raising the storm'); });
+      await later(() => { MO.R.init(canvas); MO.emit('boot'); MO.sky.init(def.mood); bootStep(0.15, !def.mood || /^(night|snow)/.test(def.mood) ? 'Raising the storm' : 'Building the map'); });
       await later(() => { MO.level.build(def); bootStep(0.7, 'Building the map'); });
       await later(() => { MO.fx.init(); MO.fx.setDry(MO.props.dry); MO.weapon.init(); MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.95, 'Checking the weapon'); });
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui();
@@ -146,6 +146,7 @@
     on('b-resume', () => pause(false)); on('b-dquit', toTitle); on('b-gquit', toTitle);
     const open = (which) => () => { back = MO.screen; show(which); };
     on('b-settings', open('settings')); on('b-psettings', open('settings')); on('b-controls', open('controls')); on('b-pcontrols', open('controls'));
+    addEventListener('keydown', (e) => { const b = e.key === 'Escape' && (MO.screen === 'settings' ? 'b-sclose' : MO.screen === 'controls' ? 'b-cclose' : ''); if (b) { e.preventDefault(); e.stopPropagation(); $(b).click(); } }, true);      // (Escape is Done here; it goes no further, or it would also close the pause menu behind)
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
     $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
     $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); });
