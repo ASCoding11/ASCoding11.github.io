@@ -885,5 +885,16 @@
 {"area": "chelsea", "name": "The Masonic Hall and its door, 23rd and Sixth", "at": [345, 2, 1766, 315, 14]},
 {"area": "chelsea", "name": "The general mail building, Ninth Avenue and 30th", "at": [-535, 2, 1190, 235, 16]},
 {"area": "chelsea", "name": "The mail building from the High Line's spur", "at": [-835, 11, 1190, 110, 6]},
+{"area": "eastside", "name": "Bellevue and Waterside from the FDR footbridge", "at": [1928, 8, 1500, 0, 4, 80]},
+{"area": "eastside", "name": "Waterside Plaza's car decks", "at": [1935, 6, 1545, 20, 8, 75]},
+{"area": "eastside", "name": "The public baths from the drive", "at": [1925, 5, 1650, 215, 4, 75]},
+{"area": "eastside", "name": "The round garage at East 23rd Street", "at": [2005, 8, 1700, 110, 5, 85]},
+{"area": "eastside", "name": "The gas station under the drive", "at": [2030, 1.8, 1772, 20, 6, 80]},
+{"area": "eastside", "name": "Amster Yard's gate", "at": [1269.3, 1.7, -331, 0, 4, 80]},
+{"area": "eastside", "name": "The carved windows of 118 East 40th", "at": [1004, 1.7, 396, 180, 10, 85]},
+{"area": "eastside", "name": "211 East 46th, the slate school", "at": [1262, 1.7, -88, 25, 8, 80]},
+{"area": "eastside", "name": "305 East 47th, the brown lofts", "at": [1481, 1.7, -157, 0, 14, 85]},
+{"area": "eastside", "name": "The Turkish House's foot", "at": [1658, 1.7, -105, 255, 20, 85]},
+{"area": "eastside", "name": "The Turkish House's cut top", "at": [1760, 130, 40, 308, 10, 40]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
