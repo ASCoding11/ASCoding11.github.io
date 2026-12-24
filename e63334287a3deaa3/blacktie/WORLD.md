@@ -7,8 +7,9 @@ note on its own part; this page is the map of them, the rules that are easy to b
 
 | File | What it makes |
 |---|---|
-| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
+| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sharp shadows round the player, contact shading, the final grade |
 | `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
+| `js/sunmap.js` | the shadows the town, the land and the plants throw, on all three qualities |
 | `js/lamplight.js` | the light of every lamp, chandelier and candle at the villa after sunset, on all three qualities |
 | `js/scans.js` | loads the scanned surfaces (`assets/tex/`) |
 | `js/maptex.js` | the town's one material: every wall, floor, sign and cloth is a line in its table (`def`) |
@@ -119,12 +120,26 @@ the ground by other means will have blades coming through it. People press them 
 ## Light
 
 Afternoon, `late`, `golden` and `dusk` (the villa, the only mission with `night: true`) are entries of `R.ATMOS`; `late` borrows the golden
-sky and stands the sun higher, so the square isn't all in shade. One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
-gone 45 m or the time of day changes (layer 1 is what goes into it; layer 2 holds simple stand-ins that only throw shadows). The shade is lit
-by the sky's own picture. Inside rooms and tunnels (`K.room` notes them) that light is cut down, the shadows lose the sky's blue, and lamps take over. Haze takes the
-sky's colour in the direction looked along, from sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
-Contact shading (Medium and High) darkens corners and the ground under things. Low has none of this: no shadows, no contact shading,
-no final pass. So on Low the sun is simply switched off inside rooms and tunnels, but for the first steps behind a door (`roomSun` in `sky.js`).
+sky and stands the sun higher, so the square isn't all in shade. The shade is lit by the sky's own picture. Inside rooms and tunnels (`K.room` notes
+them) that light is cut down, the shadows lose the sky's blue, and lamps take over. Haze takes the sky's colour in the direction looked along, from
+sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
+
+**The sun's shadows** come from two places:
+
+- What stands still (`js/sunmap.js`; all three qualities). Neither the sun nor the town moves, so these shadows are drawn once and kept: two sheets,
+  a fine one for about 100 m round the player and a coarse one out to 400 m or more, that say how high the highest thing on each ray of the sun
+  stands. As the player goes along, one small square a picture is drawn at the edge; a mission's start, a jump or another time of day draws them all
+  at once. Walls, roofs and furniture (the classes 'shell' and 'detail'), tunnels, land, rocks and plants are in it by themselves (`B.casters`,
+  `F.casters`). Nothing that moves is, so something that is there in one step of a mission and gone in the next must not be built into the map.
+- A sharp map round the player (Medium and High, 34 m each way), drawn for every picture, with people and cars in it as well. It goes over into the
+  kept one across its last fifth. On Low, people and cars stand in the town's shade but throw none: they have a soft dark patch under them.
+
+**Low has Medium's colours.** It has no final pass, but the exposure, the curve and the tints of that pass run inside every material instead
+(`R.gradeU` and `lowToneMapping` in `render.js`; a material of one's own takes them as `uGrade`). What it lacks is contact shading, which on Medium and
+High darkens corners and the ground under things, and bloom. Where that made a place far too bright, its corners are painted darker for Low (`B.lite` in
+`K.steps` and `K.greatStair`; lawns in `landmat.js` and `grass.js`). Compare the two when you build something with deep corners.
+
+The sun is switched off inside rooms and tunnels, but for the first steps behind a door (`roomSun` in `sky.js`; Low only, the others have the sharp map).
 
 **Lamps after sunset** (`js/lamplight.js`; only `night: true` missions, only inside `RP.map.lit`). Each lamp is lit at every pixel from where it
 hangs; what stands in its way, and the light that comes back off walls and ceilings, is worked out once, behind the loading screen, on a grid of
@@ -133,7 +148,7 @@ its builder (`LP.KINDS` lists the kinds). What to know:
 
 - Walls keep their lamplight in because they run along the grid's own lines (whole and half metres); a wall that crosses a cell leaks into it.
 - At most 36 lamps get a light of their own, and four at any one place; the rest (the candles on the party's tables) only add to the soft light.
-- Shadows are drawn from the faces turned away from the sun, so a hollow building needs faces inside its walls (`core` in `maps/amalfi.js`), or the
+- The sharp map is drawn from the faces turned away from the sun, so a hollow building needs faces inside its walls (`core` in `maps/amalfi.js`), or the
   low sun shines in along the ceiling and down the corners. A wall's hidden ends are left out (`noEnds` in `B.box`): seen exactly edge-on they
   showed through the plaster in front of them as a thin line. Two linings that meet at an outside corner need something over the joint.
 - `tests/dusk-check.js lamps` checks that the rooms are lit, that the garden is dark and that nothing shines through a wall.
@@ -168,7 +183,9 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 The first start of the villa also works out its lamplight, once a page: about 0.7 s in that browser.
 
 Low has a budget, about 115 draw calls and 285,000 triangles for most views, and `tests/draw-check.js` holds it to that. Run it after adding
-anything to the map.
+anything to the map. The squares of the sun's shadows come on top: at most one a picture, 24 calls and 60,000 triangles at the worst on Low along
+the coast road (34 and 156,000 on Medium), and most pictures need none. `tests/sun-check.js` holds them to that, and checks that whatever something
+solid stands in front of is in the shade.
 
 ## Making the assets again
 
