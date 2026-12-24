@@ -15,9 +15,10 @@ on computer screens up to 1.75x, and `preview.jpg` on sharper computer screens (
 about 720 CSS pixels across), and fall back to `preview.jpg`, then the phone thumbnail, as before. **Copies of
 cards** (the New and Favorites tabs, `copyOf()` in `newest.js` and `favorites.js`) are made by reading the card's
 HTML in a `<template>`, never with `cloneNode`: a cloned picture gets its `src` before its `loading="lazy"`, so the
-browser fetched the 1280 copy of every card at once, with the tab still closed (about 1.2 MB on each visit). The Games, Productivity and Engineering pages show the projects'
-`preview-1920.webp` (the same size as their `preview.jpg`, about half the bytes; the home page already used these
-copies).
+browser fetched the 1280 copy of every card at once, with the tab still closed (about 1.2 MB on each visit). The Projects, Productivity and Engineering pages'
+cards list each project's `preview-1280.webp` and `preview-1920.webp` in `srcset` (a phone takes the 1280 one), and
+the first picture on those pages and on Explore loads at once (`fetchpriority="high"`, no `loading="lazy"`): it's on
+the first screen. If a project moves to the top of its page, move those along with it.
 
 **When a game's `preview.jpg` changes, or a new game gets one, run
 `python3 .github/scripts/previews.py e63334287a3deaa3/<game>`** and commit the two `.webp` files with it, or the
