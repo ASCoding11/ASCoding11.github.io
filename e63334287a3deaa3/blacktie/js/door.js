@@ -41,7 +41,7 @@
   // the harbour's men, ordinary guards: [id, type, x, z, y or null, yaw]
   var HARBOUR = [['h1', 'sentry', -6, 13, null, 1.2], ['h2', 'sentry', 7.5, 15.5, null, -1.4], ['h4', 'sentry', 21, 25.5, null, -1.8], ['h5', 'sentry', 30, 26, null, -1.8]];
   var LATE = [['sentry', 32, 40], ['sentry', 33, 53]];   // (they come along the mole as you set out for it)
-  var LOCK = 84, COMERS = [4, 16, 28, 44, 62], LAMPS = [30, 56], SIGNAL = { easy: 16, normal: 11, hard: 8 }, LANDED = [5, 9], LATE = { easy: 34, normal: 24, hard: 18 };   // s she needs for the lock on the launch's chain; when somebody comes for her meanwhile, when one comes to signal, how long his lamp has to burn, and when those he has called come
+  var LOCK = 84, COMERS = [4, 16, 28, 44, 62], LAMPS = [30, 56], SIGNAL = { easy: 16, normal: 11, hard: 8 }, LANDED = [3, 6], SHORT = { easy: 34, normal: 24, hard: 18 };   // s she needs for the lock on the launch's chain; when somebody comes for her meanwhile, when one comes to signal, how long his lamp has to burn, and when those he has called come
   var OUTS = [V(-27, 12), V(-5, -66), V(62, -12, 13), V(8, -10), V(33, 30), V(18, -40), V(-36, -26)];   // where she would be led to: a car, a lane, a side door
   var SEA = { high: [V(-37, 54, 0), V(-36, 84, 0), V(-34, 230, 0)], harbour: [V(10, 74, 0), V(-15, 103, 0), V(-34, 230, 0)] };   // round the rocks off the beach, or round the end of the breakwater
   var _v = new T.Vector3(), _s = new T.Vector3();
@@ -273,7 +273,7 @@
   }
   function grab(m, g) {
     var tl = m.tl, c = tl.nora; tl.after = null; tl.captor = g; g.mode = 'hold'; g.t = 0; g.path = null; c.mode = 'held'; c.alive = false; c.spot = c.lift = null; g.lift = null;   // (not alive: for as long as he has her no blow or bullet meant for him stops at her)
-    m.own.caught++; tl.total = tl.clock = tl.called ? LATE[RP.settings.difficulty] || LATE.normal : RP.settings.difficulty === 'hard' ? HARD : CLOCK; if (RP.Goals.lose) RP.Goals.lose('safe');
+    m.own.caught++; tl.total = tl.clock = tl.called ? SHORT[RP.settings.difficulty] || SHORT.normal : RP.settings.difficulty === 'hard' ? HARD : CLOCK; if (RP.Goals.lose) RP.Goals.lose('safe');
     var P = G.player.pos, best = null, bs = -1e9; OUTS.forEach(function (o) { var d = flat(o, g.pos); if (d < 14 || d > 75) return; var s = flat(o, P) - d * 0.4; if (s > bs) { bs = s; best = o; } }); g.to = best;
     RP.Audio.ui('alert'); RP.HUD.objective('Free Nora', 'Stop the man who has her: from behind, with your fists, or any way you like.'); say('Nora: Let go! I have not finished the wages!', 3); once(m, 'held', function () { radio(m, 2.6, 'Radio: They have her. He is walking her to a car. Stop him.', 4, true); });
     g.sent = g.deaf = false;
@@ -350,11 +350,13 @@
     once(m, 'lamp1', function () { RP.emit('sub', 'Radio: One of them has a lamp. If he signals to their boat, more of them will come. Leave Nora at the lock and stop him.', 5.5, true); }); return true;
   }
   function lamp(m, dt) {
-    var tl = m.tl, g = tl.lampMan; if (tl.ashore && tl.ashore.length && G.time > tl.ashore[0] && m.step === 5 && send(m)) tl.ashore.shift(); if (!g) return; var on = g.alive && !g.down && g.brain && g.mode === 'lamp' && !(g.stagger > 0);
+    var tl = m.tl, g = tl.lampMan; if (tl.ashore && tl.ashore.length && G.time > tl.ashore[0] && m.step === 5 && (tl.ashore.length % 2 ? send(m) : gunman(m))) tl.ashore.shift(); if (!g) return; var on = g.alive && !g.down && g.brain && g.mode === 'lamp' && !(g.stagger > 0);
     if (!on) { tl.lampMan = null; tl.lamp.visible = false; unmark(g); if (!m.losing) RP.emit('callout', 'No signal: well done'); return; }
     var s = Math.sin(g.yaw), k = Math.cos(g.yaw); tl.lamp.visible = !!g.lit && (G.time * 1.6) % 1 < 0.6; tl.lamp.position.set(g.pos.x + s * 0.42, g.pos.y + 1.45, g.pos.z + k * 0.42);
-    if (g.lit && (tl.sig -= dt) <= 0) { tl.sig = 0; tl.called = true; g.mode = 'post'; g.lit = false; tl.lampMan = null; tl.lamp.visible = false; unmark(g); tl.ashore = LANDED.map(function (t) { return G.time + t; }); RP.Audio.ui('alert'); RP.emit('callout', 'He has signalled: two more are coming'); RP.emit('sub', tl.did.lamp2 ? 'Radio: Another signal, and two more of them.' : 'Radio: Their boat has seen the lamp and put two men ashore. They will go for Nora. Next time, stop him before he is done.', 5.5, true); tl.did.lamp2 = 1; }
+    if (g.lit && (tl.sig -= dt) <= 0) { tl.sig = 0; tl.called = true; g.mode = 'post'; g.lit = false; tl.lampMan = null; tl.lamp.visible = false; unmark(g); tl.ashore = (tl.ashore || []).slice(tl.ashore && tl.ashore.length % 2).concat(LANDED.map(function (t) { return G.time + t; })); RP.Audio.ui('alert'); RP.emit('callout', 'He has signalled: two more are coming'); RP.emit('sub', tl.did.lamp2 ? 'Radio: Another signal, and two more of them.' : 'Radio: Their boat has seen the lamp and put two men ashore. They will go for Nora. Next time, stop him before he is done.', 5.5, true); tl.did.lamp2 = 1; }
   }
+  // the first of the two from the boat has no eyes for her: he comes for you, shooting, so that the other can take her
+  function gunman(m) { var c = m.tl.nora, g = RP.AI.arrive({ easy: 'sentry', hard: 'elite' }[RP.settings.difficulty] || 'enforcer', { x: c.pos.x, z: c.pos.z, y: c.pos.y }); g.no = null; if (RP.Warm) RP.Warm(g); return true; }
   // somebody comes straight for her, from out of sight
   function send(m) {
     var c = m.tl.nora, at = RP.AI.wayIn({ x: c.pos.x, z: c.pos.z, y: c.pos.y }, G.player) || nook(c.pos.x, c.pos.z, c.pos.y, 20, 40, { unseen: true, near: -0.05, rise: 4 }); if (!at) return false;

@@ -7,6 +7,8 @@
  *   room           waiting or coming, she is never in your way: stairs, an arch, a lane
  *   press          one press of Use: keyboard, gamepad and finger, and she says which she heard
  *   caught         seen coming, a clock of 30 s or more, freed by a blow; out of time once, and twice; nothing hurts her
+ *   lamp           the man with the lamp in the last stand: stopped, nobody comes; let him finish, and one comes for you, one for her, with less time to
+ *                  free her, but the mission is not over. Who has given up on her does not call her out again at once, nor over and over in a gunfight
  *   keep           what a checkpoint, a retry and a reload remember; damaged ones; and the mission can be finished from every one
  *   end            the same last scene for both ways; nothing of the mission is left in the next
  *   wreck          the launch she is already in, wrecked with you still ashore: lost at once, not minutes later
@@ -136,6 +138,24 @@ run({
     ok(r.again[0] && r.again[1] > 2 && r.again[1] < 25, 'one who had lost her can see her again, and comes', r.again);
     ok(r.first >= 30 && r.hides[0] === 1 && !r.hides[1] && r.hides[2], 'out of time once: she gets away and hides', [r.first, r.hides]); ok(r.found === 'come', 'found again, she comes', r.found); ok(/taken Nora/i.test(r.over), 'the second time it is over', [r.second, r.over]);
     ok(r.blast[0] && r.blast[1] === 'come' && r.blast[2] && r.fall[0] && Math.abs(r.fall[2]) < 1.5 && r.car[1] && r.car[3], 'no shot, blast, fall or car does anything to her', [r.blast, r.fall, r.car]);
+  },
+  async lamp(b) {
+    const p = await open(b), r = await p.evaluate(() => {
+      const t = __RP__, G = RP.G, o = {}, V3 = THREE.Vector3; let calls = []; RP.on('callout', s => calls.push(s)); const n = s => calls.filter(c => c.includes(s)).length, till = (f, max) => { let i = 0; for (; i < max * 60 && !f(); i++) t.step(1); return i / 60; };
+      // Nora at the lock, everybody else sent off, and the lamp due
+      const stand = diff => { RP.settings.difficulty = diff || 'normal'; const m = fresh(5, { way: 'high', caught: 0, lost: 0, book: true, down: [] }), c = m.tl.nora; m.reinforce = []; alone(); G.player.godT = 1e9; m.tl.safe = 1e9; put(G.player, -14.5, 33, 0.4); put(c, -14.5, 31.5, 0.6); m.tl.trail.length = 0; calls = []; o.at = (o.at || []).concat(till(() => c.mode === 'lock', 20)); m.tl.sent = 99; return m; };
+      const lit = m => { m.tl.lock = 31; till(() => m.tl.lampMan && m.tl.lampMan.lit, 40); return m.tl.lampMan; };
+      let m = stand(), g = lit(m); o.lit = [!!g, n('signalling')]; g.takeDamage(12, { from: G.player, melee: true, dir: new V3(0, 0, 1), point: g.pos.clone().setY(g.pos.y + 1.2) }); m.tl.lamps = 9; t.step(60 * 14); o.stopped = [n('No signal'), n('He has signalled'), G.guards.filter(e => e.alive).length, !!m.tl.called, G.over];
+      o.left = {}; for (const d of ['easy', 'normal', 'hard']) { m = stand(d); g = lit(m); m.tl.lamps = 9; const took = till(() => !m.tl.lampMan, 30); const you = [], her = []; till(() => { G.guards.forEach(e => { if (e === g || !e.alive) return; if (!e.seeks && e.state === 'combat' && you.indexOf(e) < 0) you.push(e); if (e.seeks && her.indexOf(e) < 0) her.push(e); }); return her.length && you.length; }, 14); const over = G.over || !!m.losing; if (!m.tl.captor) { if (m.tl.after) m.tl.after = null; RP.Door.grab(m, her[0] || g); } o.left[d] = [Math.round(took), you.length, her.length, n('He has signalled'), over, m.tl.total]; }
+      m = stand(); RP.Door.grab(m, lit(m)); o.clock = m.tl.total; RP.settings.difficulty = 'normal';
+      // somebody who lost her: quiet for a while, then as sharp as before
+      const see = () => { const m = fresh(3, { way: 'high', caught: 0, lost: 0, book: true, down: [] }), c = m.tl.nora; m.reinforce = []; alone(); m.tl.safe = 0; put(G.player, 57, -43, 13); G.player.godT = 1e9; put(c, 50, -43, 13); m.tl.trail.length = 0; c.mode = 'wait'; const g = RP.AI.spawnGuard('sentry', { x: 40, z: -44, y: 13, yaw: 1.6 }, { weapon: 'corsa' }); g.no = null; calls = []; return { m, c, g }; };
+      let q = see(); RP.Door.spotted(q.m, q.g); till(() => q.g.mode === 'chase', 5); q.c.mode = 'hide'; q.c.hide = q.c.pos.clone(); t.step(2); q.c.mode = 'come'; q.c.spot = null; o.gave = q.m.tl.after === null; put(q.g, 40, -44, 13); q.g.home = q.g.pos.clone(); q.g.looks = [1.6]; calls = []; G.player.graceT = 1e9; t.step(60 * 14); o.quiet = n('He has seen Nora'); o.again = till(() => n('He has seen Nora') > 0, 25);
+      // shots all the time beside him: he has those to think about
+      q = see(); q.g.looks = [1.6]; for (let i = 0; i < 60 * 15; i++) { if (i % 12 === 0) RP.Combat.noise(q.g.pos, 40, 'shot', G.player); t.step(1); } o.loud = n('He has seen Nora'); return o; });
+    console.log('lamp', JSON.stringify(r)); ok(r.lit[0] && r.lit[1] === 1, 'he comes, and you are told when he lights it', r.lit); ok(r.stopped[0] === 1 && !r.stopped[1] && !r.stopped[2] && !r.stopped[3] && !r.stopped[4], 'stopped: nobody comes for it', r.stopped);
+    for (const [d, s, k] of [['easy', 16, 34], ['normal', 11, 24], ['hard', 8, 18]]) { const v = r.left[d]; ok(Math.abs(v[0] - s) <= 1 && v[1] >= 1 && v[2] >= 1 && v[3] === 1 && !v[4] && v[5] === k, d + ': let him finish, and one comes for you and one for her, with ' + k + ' s to free her; nothing is lost yet', v); } ok(r.clock > 40, 'no signal, no hurry', r.clock);
+    ok(r.gave && !r.quiet && r.again < 25, 'who gave up on her does not call her out again at once', [r.gave, r.quiet, r.again]); ok(r.loud <= 1, 'nor over and over in a gunfight', r.loud);
   },
   async keep(b) {
     const p = await open(b); let r = await p.evaluate(() => {

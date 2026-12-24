@@ -279,8 +279,8 @@ whoever comes between the camera and you dissolves, as leaves, awnings and lamp 
 setting is turned on (off by default; hits show dust). A content note shows on first open (`blacktie:note`).
 
 **Saving:** `localStorage` `blacktie:save` =
-`{v: 1, done: {missionId: {done, best (s), ghost}}, goals: {missionId: [goal ids]}}` (`goals` is optional; bump `v`
-and migrate in `js/core.js` if the shape changes) and `blacktie:settings` (quality, targeting mode, difficulty, look
+`{v: 1, done: {missionId: {done, best (s), ghost}}, goals: {missionId: [goal ids]}}` (`goals` is optional, and so is
+`day: {last: 'YYYY-MM-DD', row, n}`, the assignment of the day; bump `v` and migrate in `js/core.js` if the shape changes) and `blacktie:settings` (quality, targeting mode, difficulty, look
 speed (`sens`, and `aimSens` while aiming), FOV, volume, invert, subtitles, camera shake, vibration, blood). Nothing
 goes to Firebase except the Back Room's shared play-time counter (`stats.js`, `data-game="blacktie"`). Multiplayer
 is not in: each person sits behind one entity interface (`RP.G.ents`), so later co-op can add a remote player drawn
@@ -568,6 +568,13 @@ silences everything while paused, on the title and in a hidden tab.
 
 The title and the missions page show one total, goals and medals (`RP.Goals.total()`: every extra goal, and one to three
 for each job's medal). It is only read from the save, nothing new is kept.
+
+**The assignment of the day** (`js/day.js`, `PLAN`): the first card on the missions page, one mission or job and one way
+to do it (an extra goal, or silver or better in a job), the same for everybody that day by the player's own clock.
+Nothing is fetched and nothing is chance: the ten places take turns, each time round with another of their ways. It is
+done when a run of that mission begun that day is finished with the thing done in that same run, however long ago the
+goal itself was earned (`RP.Goals.did`; a checkpoint remembers it as `goals.did`). The card and the results show it with
+the days in a row. It gives no look and does not count in the total. `tests/day-check.js`.
 
 The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
 gate (`gateman()` in `js/missions.js`) walks a short beat, turns his back on the steps for about 25 s and does not
