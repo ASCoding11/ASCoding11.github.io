@@ -1001,7 +1001,7 @@
   // ---------------------------------------------------------------- toasts
   // One toast at a time, each for D.TOAST.sec; a few wait their turn and old ones are dropped, so the screen stays calm. While
   // the dig is open they wait until the player is back.
-  var toasts = q('#toasts'), tq = [], tBusy = false;
+  var toasts = q('#toasts'), tq = [], tBusy = false, tCur = null;
   function toast(title, text, cls, sec) {                  // sec: longer than the usual D.TOAST.sec, for something to read
     if (tq.some(function (t) { return t.title === title && t.text === text; })) return;
     tq.push({ title: title, text: text, cls: cls, sec: sec, at: Date.now() });
@@ -1009,17 +1009,17 @@
     if (!tBusy) nextToast();
   }
   function nextToast() {
-    if (dv.isOpen()) { tBusy = false; return; }
+    if (dv.isOpen() || welcoming) { tBusy = false; return; }   // nor under the welcome-back card
     var now = Date.now();
     while (tq.length && now - tq[0].at > D.TOAST.stale * 1000) tq.shift();
     var t = tq.shift(); if (!t) { tBusy = false; return; }
-    tBusy = true;
+    tBusy = true; tCur = t;
     var d = document.createElement('div'); d.className = 'toast ' + (t.cls || '');
     d.innerHTML = (t.title ? '<b>' + esc(t.title) + '</b>' : '') + (t.text ? '<span>' + esc(t.text) + '</span>' : '');
     toasts.innerHTML = ''; toasts.appendChild(d); placeToasts();
     var ms = (t.sec || D.TOAST.sec * (tq.length ? 0.75 : 1)) * 1000;
     setTimeout(function () { d.classList.add('out'); }, ms);
-    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); nextToast(); }, ms + 230);
+    setTimeout(function () { if (!d.parentNode) return; d.parentNode.removeChild(d); nextToast(); }, ms + 230);
   }
   // Where a toast goes: in the top bar on a wide screen, under the goal box on a narrow one. It
   // keeps clear of the panel, of the lift's button (sideways) and of a job's crystal, when one is at that height.
@@ -1526,9 +1526,10 @@
       '<button class="cb y shine" id="wGo">' + esc(L('Collect!')) + '</button>' +
       '<button class="cb adw" id="wAd" type="button" data-no-ad-refresh hidden><span class="tv" aria-hidden="true">📺</span>' + esc(L('Watch ad: +25%')) + '<small class="adt">' + esc(L('AD')) + '</small></button></div>';
     openModal(L('Welcome back'), html, true); welcoming = true;
+    if (tBusy && toasts.firstChild) { toasts.innerHTML = ''; tq.unshift(tCur); tBusy = false; }   // a message already up is said again when the card is gone
     hold = res.cash;                                        // the counter waits, then counts up as the coins land
     roll(q('#wAmt'), 0, res.cash, 900, function (v) { return '+' + money(v); });
-    function collect() { welcoming = false; welcomeAd = null; core.youFirst(); hold = 0; flyCoins(WW / 2, camY + VH / SC / 2, 24); party(110); kick(0.4); AU.play('welcome'); }
+    function collect() { welcoming = false; tq.forEach(function (x) { x.at = Date.now(); }); if (!tBusy) nextToast(); welcomeAd = null; core.youFirst(); hold = 0; flyCoins(WW / 2, camY + VH / SC / 2, 24); party(110); kick(0.4); AU.play('welcome'); }
     onModalClose = collect;
     q('#wGo').addEventListener('click', closeModal);
     // the ad can be ready later than this card: at the start of the page it always is (attach comes after), and Google takes seconds
@@ -1763,5 +1764,6 @@
   document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'motherlode', core: core } }));
   if (window.TycoonShop && TycoonShop.attach) TycoonShop.attach({ game: 'motherlode', core: shopCore, looks: 'js/looks.js', toast: function (txt) { toast(txt, '', 'pink'); } });
   if (window.TycoonAds && TycoonAds.attach) TycoonAds.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });
+  T.labels();
   requestAnimationFrame(function (t) { lastT = t; frame(t); });
 })();

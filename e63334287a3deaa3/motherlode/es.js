@@ -182,8 +182,8 @@
     'Every shaft and every level': 'Todos los pozos y todos los niveles', 'All other managers, the hired hands and the break rooms': 'Los demás gerentes, los peones y las salas de descanso',
     'Two of your crew came along!': '¡Dos de tu equipo vinieron contigo!', 'Shaft 1 and the lift run by themselves from now on.': 'Desde ahora, el pozo 1 y el ascensor funcionan solos.',
     // the letters after T
-    '1aa = 1,000T': '1aa = 1.000T', 'After T come aa, ab, ac... Each one is 1,000 times the one before.': 'Después de T vienen aa, ab, ac... Cada una es 1.000 veces la anterior.',
-    '1aa is 1,000T, 1ab is 1,000aa, 1ac is 1,000ab, and so on.': '1aa son 1.000T, 1ab son 1.000aa, 1ac son 1.000ab, y así sigue.',
+    '1aa = 1,000T': '1aa = 1000T', 'After T come aa, ab, ac... Each one is 1,000 times the one before.': 'Después de T vienen aa, ab, ac... Cada una es 1000 veces la anterior.',
+    '1aa is 1,000T, 1ab is 1,000aa, 1ac is 1,000ab, and so on.': '1aa son 1000T, 1ab son 1000aa, 1ac son 1000ab, y así sigue.',
     'Every Star is +{p}% income, for good. Stars come from everything your mines have ever earned, so each run has to go further than the last.': 'Cada Estrella es +{p}% de ingresos, para siempre. Las Estrellas salen de todo lo que tus minas han ganado en total, así que cada vuelta tiene que llegar más lejos que la anterior.',
     'Star Powers': 'Poderes Estelares', '⭐ {n} to spend': '⭐ {n} para gastar',
     'Powers are kept for good. Spending Stars on them never lowers your income.': 'Los poderes son para siempre. Gastar Estrellas en ellos nunca baja tus ingresos.',
@@ -207,7 +207,7 @@
     'Hot rocks': 'Rocas calientes', 'Crater maker': 'Creador de cráteres', 'All that glitters': 'Todo lo que brilla', 'Double century': 'Doble centena', 'Bedrock': 'Roca madre',
     'Any shaft to level 400': 'Cualquier pozo al nivel 400', 'Old pro': 'Gran veterano', 'Cash in for Stars 3 times': 'Canjea por Estrellas 3 veces',
     'Serial starter': 'Siempre de nuevo', 'Cash in for Stars 10 times': 'Canjea por Estrellas 10 veces', 'Star power': 'Poder estelar', 'Constellation': 'Constelación',
-    'Many hands': 'Muchas manos', 'Hire 10 hired hands': 'Contrata a 10 peones', 'Stargazer': 'Mirando las estrellas', 'Earn 1,000 Stars': 'Gana 1.000 Estrellas',
+    'Many hands': 'Muchas manos', 'Hire 10 hired hands': 'Contrata a 10 peones', 'Stargazer': 'Mirando las estrellas', 'Earn 1,000 Stars': 'Gana 1000 Estrellas',
     'Off the charts': 'Fuera de escala', 'Earn $1aa': 'Gana $1aa',
     // what is special about each mine
     'Soft rock: every tap chips off 3 times as much.': 'Roca blanda: cada toque arranca 3 veces más.', 'Icy rails: the minecart runs 40% faster.': 'Rieles helados: la vagoneta va un 40% más rápido.',

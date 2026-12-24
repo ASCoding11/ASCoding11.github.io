@@ -297,4 +297,4 @@ Profits, the Star curve and old-save migration, every Star Power, the deep mines
 rules, each pass's own part, the Golden Headframe, a save from before the longer game, and a "long game" bot that
 makes three 12-minute visits a day, free and with every pass, and checks how many days everything takes, that there
 is always something to press and that the newest mine carries the income; it prints the pacing of a bot player:
-first sale, each manager, each shaft, each helper bought, slacks woken, and the long game).
+first sale, each manager, each shaft, each helper bought, slacks woken, and the long game). Messages (`toast`) wait while the welcome-back card or the dig is open. On a small phone held sideways the goal box takes the whole top row between the money and the Stars.

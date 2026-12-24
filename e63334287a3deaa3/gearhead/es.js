@@ -17,10 +17,10 @@
     'walk or drive ·': 'caminar o manejar ·', 'run ·': 'correr ·', 'jump / drift ·': 'saltar / derrapar ·', 'use, hold to work ·': 'usar, mantener para trabajar ·',
     'leave a car ·': 'bajar del auto ·', 'reset car · drag the mouse to look ·': 'reubicar el auto · arrastra el mouse para mirar ·', 'reset car · move the mouse to look ·': 'reubicar el auto · mueve el mouse para mirar ·', 'hold for the cursor ·': 'mantén para usar el cursor ·', 'Click to look around · hold': 'Haz clic para mirar · mantén', 'for the cursor': 'para usar el cursor', 'business ·': 'negocio ·', 'business': 'negocio', 'hold for the cursor': 'mantén para usar el cursor', 'cars': 'autos',
     'Objective': 'Objetivo', 'Register': 'Caja', 'Menu': 'Menú',
-    'Business': 'Negocio', 'Cars': 'Autos', 'Dealer': 'Concesionaria', 'Dealership': 'Concesionaria', 'Restore': 'Restaurar', 'Customize': 'Personalizar',
+    'Business': 'Negocio', 'Cars': 'Autos', 'Dealer': 'Ventas', 'Dealership': 'Concesionaria', 'Restore': 'Restaurar', 'Customize': 'Personalizar',
     'Contracts': 'Contratos', 'Founder': 'Fundador', 'Awards': 'Logros', 'Settings': 'Ajustes', 'Shop': 'Tienda',
     'Business (B)': 'Negocio (B)', 'Cars (C)': 'Autos (C)', 'Close (Esc)': 'Cerrar (Esc)',
-    'Use': 'Usar', 'Jump': 'Saltar', 'Gas': 'Gas', 'Brake': 'Freno', 'Drift': 'Patina', 'Exit': 'Bajar', 'Reset': 'Volver',
+    'Staff (H)': 'Personal (H)', "Today's jobs (J)": 'Tareas de hoy (J)', 'Use': 'Usar', 'Jump': 'Saltar', 'Gas': 'Gas', 'Brake': 'Freno', 'Drift': 'Patina', 'Exit': 'Bajar', 'Reset': 'Reiniciar',
     'KM/H': 'KM/H', 'GO!': '¡YA!', 'Lap {n}': 'Vuelta {n}', 'lap {a}/{b}': 'vuelta {a}/{b}', 'Lv {n}': 'Nv {n}',
 
     // reputation levels and districts
@@ -131,13 +131,13 @@
 
     // achievements
     'First dollar': 'Primer dólar', 'Get paid for a job': 'Cobra por un trabajo', 'Boss': 'Jefe', 'Hire your first employee': 'Contrata a tu primer empleado',
-    'Four figures': 'Cuatro cifras', 'Earn $1,000 in total': 'Gana $1.000 en total', 'Runs itself': 'Funciona solo', 'Have a mechanic in every bay': 'Ten un mecánico en cada puesto',
+    'Four figures': 'Cuatro cifras', 'Earn $1,000 in total': 'Gana $1K en total', 'Runs itself': 'Funciona solo', 'Have a mechanic in every bay': 'Ten un mecánico en cada puesto',
     'Lights out': 'Luces fuera', 'Gold standard': 'Nivel oro', 'Win a gold medal': 'Gana una medalla de oro', 'Good as new': 'Como nuevo', 'Restore a car': 'Restaura un auto',
-    'Sold!': '¡Vendido!', 'Sell a car': 'Vende un auto', 'Make it yours': 'Hazlo tuyo', 'Millionaire': 'Millonario', 'Earn $1,000,000 in total': 'Gana $1.000.000 en total',
+    'Sold!': '¡Vendido!', 'Sell a car': 'Vende un auto', 'Make it yours': 'Hazlo tuyo', 'Millionaire': 'Millonario', 'Earn $1,000,000 in total': 'Gana $1M en total',
     'Sea view': 'Vista al mar', 'Collector': 'Coleccionista', 'Own 5 different cars': 'Ten 5 autos distintos',
     'Rare find': 'Hallazgo raro', 'Own a Rare car or better': 'Ten un auto Raro o mejor', 'Own a Legendary car': 'Ten un auto Legendario',
-    'Busy shop': 'Taller con trabajo', 'Service 100 cars': 'Atiende 100 autos', 'Factory line': 'Línea de montaje', 'Service 1,000 cars': 'Atiende 1.000 autos',
-    'Deal maker': 'Negociador', 'Complete 10 contracts': 'Completa 10 contratos', 'Billionaire': 'Multimillonario', 'Earn $1,000,000,000 in total': 'Gana $1.000.000.000 en total',
+    'Busy shop': 'Taller con trabajo', 'Service 100 cars': 'Atiende 100 autos', 'Factory line': 'Línea de montaje', 'Service 1,000 cars': 'Atiende 1000 autos',
+    'Deal maker': 'Negociador', 'Complete 10 contracts': 'Completa 10 contratos', 'Billionaire': 'Multimillonario', 'Earn $1,000,000,000 in total': 'Gana $1B en total',
     'From the future': 'Del futuro', 'Own the Aurora Zero': 'Ten el Aurora Zero',
 
     // messages, prompts and panels
@@ -152,7 +152,7 @@
     'Build the showroom to sell': 'Construye el salón para vender',
     'Build the small showroom to start selling cars. Until then, your cars stay in your collection.': 'Construye el salón de ventas chico para empezar a vender autos. Hasta entonces, tus autos quedan en tu colección.',
     'Build the staff room to hire a mechanic for every bay.': 'Construye la sala del personal para contratar un mecánico por puesto.',
-    '{p}?': '¿{p}?', 'Hired: {r}': 'Contratado: {r}', 'New district!': '¡Nuevo distrito!', 'Built: {p}': 'Construido: {p}', 'Buy': 'Comprar', 'Buy a wreck': 'Comprar una chatarra', 'Buy a wreck to restore': 'Compra una chatarra para restaurar',
+    'Hired: {r}': 'Contratado: {r}', 'New district!': '¡Nuevo distrito!', 'Built: {p}': 'Construido: {p}', 'Buy': 'Comprar', 'Buy a wreck': 'Comprar una chatarra', 'Buy a wreck to restore': 'Compra una chatarra para restaurar',
     'Buy by stepping on pads': 'Comprar al pisar las placas', 'Buy stock': 'Comprar stock',
     'Buy the "Hire a mechanic" pad first. Build the staff room to hire more.': 'Primero compra la placa "Contratar un mecánico". Construye la sala del personal para contratar más.',
     'Cancel': 'Cancelar', 'Car': 'Auto', 'Car reset': 'Auto reubicado', 'Cars serviced': 'Autos atendidos',

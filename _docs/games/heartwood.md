@@ -33,7 +33,7 @@ three.js (the site's r187 build, `/lib/three/r187/three.min.js` with its r128 la
 for bright colours), then `../autores.js`, `../tycoon.js`, `../wallet.js`, `../tycoon-shop.js` and
 `../tycoon-ads.js`. There is no Firebase and no rooms; `stats.js` (`data-game="heartwood"`) tracks play time, with
 its board in the Settings card (`data-board-in="#boardHost"`). The title card is for the first visit; a player who
-is back goes straight to the camp (`startGame(true)`), and the sound starts with their first tap or key.
+is back goes straight to the camp (`startGame(true)`), and the sound starts with their first tap or key. On a low screen (landscape, 520 px and less) the order choice hides the goal box (`body.pks`) and messages show one at a time at the top, so you always see your character.
 
 - **Files.** `index.html` holds the markup, styles, HUD and the title, welcome-back, Crew, Legacy, Makers' House and
   settings cards. Scripts, all from `js/`: `data.js` (everything tunable in `HW.DATA`: woods, areas, trees,
@@ -156,7 +156,7 @@ is back goes straight to the camp (`startGame(true)`), and the sound starts with
   - The 24 presents stand in the camp for good, in every new camp too, and each is +1% on every sale (`per`). Each
     does something when you come near (`near`, 1.7 m unless it says otherwise): the drum drums, the jumping sheet
     throws you up, the hens run. Add new ones only at the end of `gifts`, away from pads and paths (`test.js`
-    checks). Events: `boatNew`, `boatWish`, `load`, `boatNo` (the wrong goods, said once a visit), `boatOff`,
+    checks). `Tycoon.labels()` puts the screen-reader names and hints of buttons inside `data-noi18n` into the player's language; call it once at the end of a game's start. In Spanish text for these games write thousands without a point (1000T), because the money is drawn with a point for tenths. Events: `boatNew`, `boatWish`, `load`, `boatNo` (the wrong goods, said once a visit), `boatOff`,
     `boatIn`, `gift`.
   - In a scripted fortnight all 24 are there after about eight days (30 minutes of loading in all).
 - **Over the river** (`js/river.js`, `js/bank.js`, `D.FAR`, `core.river`, saved as `far`). Two things for your own

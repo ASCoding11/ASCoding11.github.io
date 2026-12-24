@@ -1012,7 +1012,7 @@ function longGame(perks, seed, days) {
     ok(!bad.length, 'toasts: never over the box or a crystal, on a phone either way, a tablet or a computer' + (bad.length ? ': ' + bad.slice(0, 3).join(' | ') : ''));
     const home = new Function('VH', 'SC', 'boxB', 'minCam', 'maxCam', 'BOTPAD', 'LIFTB', g.match(/  function homeCam\(\) \{.*\}\n/)[0] + 'return homeCam();'), LY = +g.match(/LIFTB = \{ x: 8, y: (-\d+)/)[1];
     ok([[390, 0.65, 48], [390, 0.65, 66], [360, 0.592, 48], [360, 0.592, 66], [320, 0.515, 66]].every(([VH, SC, b]) => (LY - home(VH, SC, b, () => -390 - 52 / SC + 6, () => 1e4, 10, { y: LY })) * SC >= b), 'box: with the phone sideways the mine starts low enough for the lift\'s button');
-    ok(!/^[^\n]*#toasts\{[^}]*top:calc\(1/m.test(h) && (g.match(/placeToasts\(\)/g) || []).length >= 4 && /if \(dv\.isOpen\(\)\) \{ tBusy = false; return; \}/.test(g), 'toasts: placed when they come and while they stay; none while you dig'); }
+    ok(!/^[^\n]*#toasts\{[^}]*top:calc\(1/m.test(h) && (g.match(/placeToasts\(\)/g) || []).length >= 4 && /if \(dv\.isOpen\(\) \|\| welcoming\) \{ tBusy = false; return; \}/.test(g), 'toasts: placed when they come and while they stay; none while you dig'); }
 
   // music: six mines, six keys, six speeds
   { const t = D.MINES.map(M => M.tune), a = rd('js/audio.js'); ok(t.every(x => x && x.key >= -7 && x.key <= 7 && x.beat >= 0.22 && x.beat <= 0.45) && new Set(t.map(x => x.key)).size === 6 && new Set(t.map(x => x.beat)).size === 6 && t[0].key === 0 && t[0].beat === 0.3, 'music: every mine has its own key and speed, and Sunny Hollow keeps the old one');
@@ -1056,6 +1056,14 @@ function longGame(perks, seed, days) {
   const r = c.idleRate(); let n = 0, got = 0; for (let i = 0; i < 600; i++) { c.step(0.1); if (i % 5 < 2) { got += c.tapShaft(0, 0); n++; } }
   ok(r > 0 && got / 60 / r > 0.3 && got / 60 / r < 0.5, 'four taps a second on the top shaft add 30 to 50% (' + (got / 60 / r).toFixed(2) + ')');
   got = 0; for (let i = 0; i < 600; i++) { c.step(0.1); for (let k = 0; k < 5; k++) got += c.tapShaft(0, 0); } ok(got / 60 / r < 0.6, 'and fifty a second not much more (' + (got / 60 / r).toFixed(2) + ')');
+}
+
+// ---- a small phone held sideways, and the words
+{
+  const rd = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), h = rd('index.html'), g = rd('js/game.js'), es = rd('es.js');
+  ok(/max-width:700px\) and \(max-height:500px\)\{[^@]*#sub\{left:calc\(140px/.test(h), 'sideways on a small phone the goal takes the whole top row, one line a thing');
+  ok(!/\d\.000/.test(es), 'Spanish: a point is never a thousand here, as the money is drawn with points for tenths');
+  ok(/tq\.unshift\(tCur\)/.test(g) && /T\.labels\(\)/.test(g) && ["'Close'", "'Back'", "'Next'", "'Stars'"].every(k => es.includes(k + ':')), 'messages wait for the welcome-back card; buttons with no words have Spanish names');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

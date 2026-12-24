@@ -900,7 +900,7 @@ test('staff panel: it says what every helper does, locked or not, and what the n
 
 test('words: people are hired and districts opened, not built; a phone is never told to press E; all of it in Spanish', () => {
   const js = src('js/game.js'), says = k => { assert.ok(js.includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); };
-  ['Hired: {r}', 'New district!', '{p}?', 'You need {m} more: {p}', '1 helper', '{a} working, {b} waiting for a car'].forEach(says);
+  ['Hired: {r}', 'New district!', 'You need {m} more: {p}', '1 helper', '{a} working, {b} waiting for a car'].forEach(says);
   // "Build the Open Harbor Row?", "$40 more for the Hire a mechanic": a pad's name does not go after "the"
   Object.keys(spanish).forEach(k => assert.ok(!/\bthe \{p\}/.test(k), k));
   for (const m of js.matchAll(/'[^'\n]*[Pp]ress E[^'\n]*'/g)) assert.ok(/touchUI\(\) \?[^;]*$/.test(js.slice(m.index - 160, m.index)), 'said on a phone too: ' + m[0]);
@@ -940,7 +940,7 @@ test('phones: at the wheel the arrow, the race clock and the goal card keep clea
 });
 
 test('the box up top: one card, two lines and at most the next build small between them, and everything that floats keeps clear of it', () => {
-  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'gNext', 'gnX', 'gnArr', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.ok(js.includes("var nx = !race.run && !objBusy && aim && (bn || !pad) ? nextWords().tx : ''"), 'the next build is always in the box, once'); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
+  const css = src('index.html'), js = src('js/game.js'), box = css.slice(css.indexOf('<div id="hObj">'), css.indexOf('<div id="hTR">')); ['objList', 'guide', 'goalX', 'gNext', 'gnX', 'gnArr', 'jobLn'].forEach(id => assert.ok(box.includes('id="' + id + '"'), id)); assert.ok(js.includes("nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null"), 'the next build is always in the box, once'); assert.strictEqual((box.match(/class="chip"/g) || []).length, 1, 'one card');
   ['#toasts', '#raceHud'].forEach(q => assert.ok(new RegExp('\\n' + q + '\\{[^}]*top:calc\\(var\\(--boxb').test(css), q)); assert.ok(/body\.touch #prompt\{bottom:calc\(var\(--boxt/.test(css)); assert.ok(/setProperty\('--boxb'/.test(js) && /setProperty\('--boxt'/.test(js));
   // which line comes second
   const f = js.slice(js.indexOf('function secondLine() {'), js.indexOf('function goalBox(')), say = o => new Function('o', 'D', `var race = { run: o.race }, objBusy = false, jobSeen = 'x', jobAt = o.at == null ? -1e9 : o.at, performance = { now: function () { return 1e6; } }, P = { mode: o.mode || 'walk' }, aim = o.aim, S = { cash: o.cash || 0, obj: o.obj || 0 }, barnMute = o.mute || 0, core = { barn: { crates: function () { return o.crates || 0; }, now: function () { return { nth: 0, job: o.fresh ? 0 : 1, m: 0 }; } }, jobs: { today: function () { return [{ i: 'x', n: '' }]; }, line: function () { return o.job; }, drop: function () { return o.drop; } }, padCost: function () { return 100; }, income: function () { return 1; } }; ${f} return secondLine();`)(o, D);
@@ -1421,6 +1421,13 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     });
     assert.ok(n > 30000, n + ' looks'); assert.ok(close.length < n * 0.002, close.length + ' of ' + n + ' too close: ' + close.slice(0, 5).join(' | '));
   });
+  test('camera: never in the leaves of a tree, nor right behind them, in the street, the planters and beside the buildings', () => {
+    const t = town(), { W, L } = t, c = mk(); D.PADS.forEach(p => next(c, p.id)); W.sync(c); W.update(0.1, c, null); const all = W.leaves(); assert.ok(all.length > 60, all.length + ' trees'); let n = 0;
+    all.forEach(q => { for (let k = 0; k < 8; k++) { const yaw = k * Math.PI / 4, x = q[0] - Math.sin(yaw) * 8, z = q[2] - Math.cos(yaw) * 8; if (W.collide(x, z, L.BODY).hit) continue;
+      const r = W.camPlace(x, 1.7, z, yaw, 0.3, 8), cx = x + Math.sin(yaw) * Math.cos(r.pitch) * r.d, cy = 1.7 + Math.sin(r.pitch) * r.d, cz = z + Math.cos(yaw) * Math.cos(r.pitch) * r.d; n++;
+      all.forEach(p => { const far = Math.hypot(x - p[0], 1.7 - p[1], z - p[2]); if (far > p[3] + 2.3) assert.ok(Math.hypot(cx - p[0], cy - p[1], cz - p[2]) >= p[3] - 0.02, [x, z, k, p, r.d].join(' ')); }); } });
+    assert.ok(n > 200, n + ' looks');
+  });
   test('low walls: a jump takes you over the fence and the hedges, and over nothing else', () => {
     const { W, L } = T0, low = W.solids().boxes.filter(b => b.low); assert.strictEqual(low.length, 4); low.forEach(b => { assert.ok(b.h <= 0.9); const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2; assert.ok(W.collide(x, z, L.BODY).hit && !W.collide(x, z, L.BODY, null, true).hit); });
     W.solids().boxes.filter(b => !b.low).forEach(b => assert.ok(!(b.h < 0.9) || b.h > 0.6)); const g = read('js/game.js'); assert.ok(/world\.collide\(P\.x, P\.z, L\.BODY, [^\n]*P\.y > 0\.5\)/.test(g));
@@ -1512,6 +1519,13 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
   });
   test('founding: worth it from x2, and it says how many minutes of play it takes to earn as much again', () => {
     const c = mk(); c.S.life = 1e6 * 1.0001; let f = c.foundInfo(); assert.ok(f.ok && !f.worth); c.S.life = 32e11; f = c.foundInfo(); assert.ok(f.worth && f.gain >= D.WORTH); assert.strictEqual(f.mins, D.BACK[0]); c.prestige(); c.S.cycleN = 40; assert.strictEqual(c.foundInfo().mins, D.BACK[D.BACK.length - 1]);
+  });
+  test('ready in: one big sale does not halve the time, and it does not jump back a minute later', () => {
+    const c = mk(); buildAll(c, 'hypershow'); run(c, 900); const cost = c.S.cash + c.S.till + c.income() * 3000, a = []; for (let i = 0; i < 40; i++) { a.push(c.timeTo(cost)); run(c, 5); }
+    let up = 0; for (let i = 1; i < a.length; i++) up = Math.max(up, a[i] / a[i - 1]); assert.ok(up < 1.06, 'up by x' + up.toFixed(2) + ' in five seconds');
+  });
+  test('Spanish: one question mark at each end, the reset is not a second "Volver", and a point is never a thousand', () => {
+    const es = src('es.js'), g = src('js/game.js'); assert.ok(!/'\{p\}\?'/.test(es + g)); assert.ok(/'Reset': 'Reiniciar'/.test(es)); assert.ok(!/\d\.000/.test(es));
   });
   test('the time a building is ready in counts what lies in the register', () => {
     const c = mk(); buildAll(c, 'hypershow'); c.S.staff.cashier = 0; run(c, 60); c.S.cash = 0; const t = c.timeTo(1e9); c.S.till += 5e8; assert.ok(c.timeTo(1e9) < t); c.S.till = 1e9; assert.strictEqual(c.timeTo(1e9), 0);

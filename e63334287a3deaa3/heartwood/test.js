@@ -1448,5 +1448,10 @@ test('your own work: walking and felling brings a share of what the camp earns o
   assert.ok(S.inc < 1e6, 'not part of the average it is taken from'); const l = S.life; S.p.x = 0; S.p.z = 6; for (let k = 0; k < 600; k++) { c.step(0.1, { mx: 0, mz: 0 }); assert.ok(!c.ev.some(e => e.e === 'hand')); c.ev.length = 0; }
 });
 
+test('a low screen: the order choice is up on its own, without the goal box, and one message at a time', () => {
+  const fs = require('fs'), h = fs.readFileSync(__dirname + '/index.html', 'utf8'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), b = h.split('@media (orientation:landscape) and (max-height:520px)')[1] || '';
+  assert.ok(/body\.pks #goal\{[^}]*(visibility:hidden|display:none)/.test(b.slice(0, 1800)) && /classList\.toggle\('pks', !!pickFor\)/.test(g));
+});
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

@@ -755,7 +755,7 @@
       list = [o.a, o.b].map(function (q, k) { return [D.ORDER.ico[q.w] + ' ' + cap1(t(D.ORDER.who[q.w])), asks(q), '+' + money(core.orderPay(q)) + (q.secs ? ' (' + t('late: {m}', { m: money(core.orderPay({ w: q.w, pay: q.late })) }) + ')' : ''), function () { pickedAt = performance.now(); core.orderChoose(k === 1); }]; });
     } else pickFor = '';
     var key = pickFor ? lang() + head + list.map(function (q) { return q.slice(0, 3).join(); }).join('|') : '', box = $('picks');
-    if (box.hidden !== !pickFor) { box.hidden = !pickFor; hudN = 0; $('keys').classList.toggle('off', !!pickFor || !$('padBtn').hidden || !$('buyNow').hidden || !$('getCash').hidden); }
+    if (box.hidden !== !pickFor) { box.hidden = !pickFor; document.body.classList.toggle('pks', !!pickFor); hudN = 0; $('keys').classList.toggle('off', !!pickFor || !$('padBtn').hidden || !$('buyNow').hidden || !$('getCash').hidden); }
     $('pkI').style.transform = 'scaleX(' + left.toFixed(3) + ')'; pickFn = list.map(function (q) { return q[3]; });
     if (key !== pickKey) {
       pickKey = key; if (key) { $('pkT').textContent = head; [0, 1, 2].forEach(function (n) { var b = $('pk' + n), q = list[n]; b.hidden = !q; if (q) { b.children[1].textContent = q[0]; b.children[2].textContent = q[1]; b.children[3].textContent = q[2]; } }); hudN = 0; }
@@ -771,7 +771,7 @@
     var b = $('padBtn').hidden && $('smallBtn').hidden && $('buyNow').hidden && $('getCash').hidden && $('picks').hidden && $('runBox').hidden ? null : $('act');
     if (!b) return;
     var g = $('goal').getBoundingClientRect(), r = b.getBoundingClientRect(), up = '';
-    if (!$('goal').hidden && g.height && g.left < r.right && g.right > r.left && g.top > innerHeight / 2) up = Math.round(innerHeight - g.top + 10) + 'px';
+    if (!$('goal').hidden && getComputedStyle($('goal')).visibility !== 'hidden' && g.height && g.left < r.right && g.right > r.left && g.top > innerHeight / 2) up = Math.round(innerHeight - g.top + 10) + 'px';
     if (b.style.bottom !== up) b.style.bottom = up;
   }
   document.addEventListener('tycoon:shopstate', function () { shopKey = ''; crewKey = ''; });
@@ -1232,5 +1232,6 @@
     if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
   }
   if (!firstVisit && S().tut > 0) startGame(true);
+  T.labels();
   requestAnimationFrame(frame);
 })();

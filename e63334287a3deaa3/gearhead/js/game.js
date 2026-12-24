@@ -509,7 +509,7 @@
     var p = PAD[id], cost = core.padCost(id);
     if (S.cash < cost) { Au.sfx('deny'); if (!offerFor('pad', id)) toast(tr('You need {m} more: {p}', { m: money(cost - S.cash), p: tr(p.name) })); return; }   // with Buy now under the prompt, no toast
     if (p.big) {
-      confirmDlg(tr('{p}?', { p: tr(p.name) }), esc(padDesc(p)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
+      confirmDlg((window.BackRoomLang && BackRoomLang.get() === 'es' ? '¿' : '') + tr(p.name) + '?', esc(padDesc(p)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
       return;
     }
     buyNow(id);
@@ -754,7 +754,7 @@
       $('goal').classList.toggle('full', !!nw.can);
     }
     // the second line is about something else (or there is none): the next building stays in sight, small
-    var nx = !race.run && !objBusy && aim && (bn || !pad) ? nextWords().tx : ''; $('gNext').hidden = !nx; if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
+    var nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null, nx = nw2 ? nw2.tx : ''; $('gNext').hidden = !nx; $('gNext').classList.toggle('can', !!(nw2 && nw2.can)); if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
     // the arrow goes to the line it is about: the pad's, the job's, or else the goal's (a gift box brings its own sign)
     var gEl = $('guide'), home = race.run ? $('objRow') : (guideFor === 'pad' || guideFor === 'barn') && pad ? $('gRow') : guideFor === 'job' && job ? $('jRow') : $('objList').hidden && pad ? $('gRow') : $('objRow');
     if (gEl.parentNode !== home) home.appendChild(gEl);
@@ -1559,5 +1559,6 @@
     renderer.render(scene, camera);
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }
+  T.labels();
   requestAnimationFrame(frame);
 })();

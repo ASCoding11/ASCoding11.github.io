@@ -996,8 +996,9 @@
       var open = D.PADS.filter(function (p) { return core.padState(p.id) === 'open'; }), p = open.filter(function (q) { return S.cash >= core.padCost(q.id); })[0] || open.sort(function (a, b) { return core.padCost(a.id) - core.padCost(b.id); })[0];
       return p ? { id: p.id, name: p.name, open: true, lvl: 0 } : core.nextGoal();
     };
-    // seconds until you have this much at what the business makes now (0: you have it, Infinity: it makes nothing yet)
-    core.timeTo = function (cost) { var l = cost - S.cash - S.till, r = core.income() * (1 - (earnSum > 0 && cnt('foreman') > 0 && S.auto.foreman ? cutSum / earnSum : 0)); return l <= 0 ? 0 : r > 0 ? l / r : Infinity; };
+    // seconds until you have this much (0: you have it, Infinity: it makes nothing yet). By the long average of the business:
+    // one car sold must not halve the time and take it back a minute later
+    core.timeTo = function (cost) { var l = cost - S.cash - S.till, r = (S.flow[2] > 0.5 ? core.steadyRate() * core.boostMult(tnow()) : core.income()) * (1 - (earnSum > 0 && cnt('foreman') > 0 && S.auto.foreman ? cutSum / earnSum : 0)); return l <= 0 ? 0 : r > 0 ? l / r : Infinity; };
     var ACH = {
       first: function () { return S.life > 0; }, hire: function () { return core.crewCount() > 0; },
       crew: function () { return S.staff.cashier > 0 && S.staff.valet > 0 && S.staff.detailer > 0 && S.staff.foreman > 0; }, wake10: function () { return (S.stats.woke || 0) >= 10; },

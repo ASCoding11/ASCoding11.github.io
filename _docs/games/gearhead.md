@@ -21,7 +21,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Files.**
   - `index.html`: markup, styles, HUD, panels and touch controls.
   - `es.js`: its Spanish, through `BackRoomLang.add`.
-  - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 205 tests of the economy and saving with no browser (about
+  - `test.js`: `node e63334287a3deaa3/gearhead/test.js`, 208 tests of the economy and saving with no browser (about
     a minute), including the town itself (the real `world.js`: every place can be reached as it opens, the arrow's
     ways, the camera, the low walls), the old barn (its rules, and that every shape, part and word of its cars is
     there), today's jobs, the next step (`core.aim`), the box up top, contracts, the music's note lists, the words
@@ -72,7 +72,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       ground you can reach. `test.js` builds the whole town pad by pad and walks to every pad, helper, wreck, job
       and gift at each step, so a place nobody can reach fails there. It also draws the neon pads with bouncing
       price cards, beams and arrows, bunting, balloons, the coin pile and price tag on the register, gift boxes, the
-      chevron trail, sparkles, confetti, and the bouncy pop-in of new buildings.
+      chevron trail, sparkles, confetti, and the bouncy pop-in of new buildings. `W.leaves()` lists every tree's round top (make trees with `potted()`, not `M.tree`), which `W.camPlace` keeps the camera out of and away from.
     - `way.js` (`GH.Way`): the way the arrow and the chevrons follow. A 1 m map of what `W.collide` says (one for
       walking, one for a car, which prefers roads and in a race hardly leaves them) and A* over it, a few
       milliseconds a frame at most, again only when the place moves, the town changes or you leave the way;
@@ -112,7 +112,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       behind you, over the wall if that is enough, and pulls in only as far as it must; fast in, slow out; where a
       building is still in front of you, a flat blue outline of you shows through it, `M.ghost` on the player and
       `M.solid` on every building) and the player eases into a run and squashes on landing; screen shake is
-      trauma-based (the amount squared, summed sines) and Settings can turn it off.
+      trauma-based (the amount squared, summed sines) and Settings can turn it off. On a phone held sideways (landscape, 500 px and less) the goal box, race clock, messages and speedometer all keep to the edges, clear of you and the car in the middle; the next building (`#gNext`) then shows only when you can pay for it.
 - **Look.**
   - The renderer has no sRGB output and no tone mapping, so the colours in the code reach the screen as written.
     Both had washed the palette out to pastel.
