@@ -183,7 +183,7 @@
 {"area": "chelsea", "name": "Broadway's wholesalers", "at": [460, 1.7, 1400, 330, 10]},
 {"area": "chelsea", "name": "Taxi garage, West 27th Street", "at": [-990, 1.7, 1520, 330, 8]},
 {"area": "chelsea", "name": "The hospital on First Avenue", "at": [1640, 1.7, 900, 120, 18]},
-{"area": "chelsea", "name": "The cinema on 23rd Street", "at": [-262, 1.7, 1747, 150, 12]},
+{"area": "chelsea", "name": "The cinema on 23rd Street", "at": [-150, 3, 1745, 235, 8]},
 {"area": "villages", "name": "Washington Square North and the arch", "at": [640, 1.7, 3052, -20, 8]},
 {"area": "villages", "name": "Jefferson Market", "at": [285.8, 1.7, 2917.2, 346, 16]},
 {"area": "villages", "name": "Astor Place and Cooper Union", "at": [1195, 1.7, 3035, -25, 18]},
@@ -576,5 +576,6 @@
 {"area": "lower east side", "name": "Eldridge Street, a temple in an old house", "at": [1718.5, 1.7, 4497.9, 83, 8]},
 {"area": "lower east side", "name": "Riis Houses from the air", "at": [2540, 60, 2880, 80, -20]},
 {"area": "villages", "name": "Seventh Avenue South and Christopher Street, the red cigar shop", "at": [28, 1.8, 3079, 232, 8]},
+{"area": "chelsea", "name": "The church and school on West 25th Street", "at": [-420, 12, 1612, 0, 5]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
