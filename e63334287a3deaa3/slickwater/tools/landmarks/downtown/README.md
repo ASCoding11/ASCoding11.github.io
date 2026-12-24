@@ -20,3 +20,5 @@ the Villages' (`V.IRON`), buildings after 1930 stay the City's. New there: `gran
 and painted advertisements on side walls that stand clear of a lower neighbour.
 
 `side.py`, then `SIDE=1 rows.py`: the old buildings that stand in no historic district -> `js/city/landmarks/downtownside.js`. Its cuts.json is the list `tests/cuts.js` writes, with every landmark there is; run it last, after `rows.py` and `SOHO=1 rows.py`. In both scripts' heads: what they read.
+
+`rest.py`: the rows at the end of `downtownoffice.js` (163 ordinary buildings): front by year, use and height, colour where a flight saw it. Everything it marks as a guess should give way to an open photo.
