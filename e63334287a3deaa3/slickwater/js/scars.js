@@ -114,7 +114,7 @@
   }
 
   // ------------------------------------------------------------------ which pane of glass
-  var panes = {}, lost = 0, SY = {}, w = {}, q = { u: 0, y: 0 };
+  var panes = {}, SY = {}, w = {}, q = { u: 0, y: 0 };
   function wallAt(x, y, z) {     // the wall whose face is here
     var i, tx = Math.floor(x / 256), tz = Math.floor(z / 256), C = RP.City; if (!C || !C.tiles) return null;
     for (var n = 0; n < 5; n++) {
@@ -156,16 +156,17 @@
     if (p && p !== 'metal') p.shop = /^s/.test(p.id) && beside(p); if (p && p.shop === null) return null;
     if (p && p !== 'metal') p.key = w.t.k + '.' + w.b + '.' + w.si + '.' + Math.round(w.x0 + w.z0 * 3) + '.' + p.id; return p;
   };
-  // the wall's own shader (js/city/shopfront.js, goneAt) draws nothing on the last twelve panes that went
+  // the wall's own shader (js/city/shopfront.js, goneAt) draws nothing on twelve of the panes that went: those nearest the camera
+  var tellAt = new T.Vector3(), shops = 0;
   function tell() {
-    var U = RP.Shopfront.U, G = [], k; for (k in panes) if (panes[k].gone && panes[k].at) G.push(panes[k].at); G.sort(function (a, b) { return b.n - a.n; });
+    var U = RP.Shopfront.U, G = [], k; for (k in panes) if (panes[k].gone && panes[k].at) G.push(panes[k].at); var c = tellAt.copy(R.camera.position); shops = G.length; G.sort(function (a, b) { return (a.x - c.x) * (a.x - c.x) + (a.z - c.z) * (a.z - c.z) + (a.y - c.y) * (a.y - c.y) - (b.x - c.x) * (b.x - c.x) - (b.z - c.z) * (b.z - c.z) - (b.y - c.y) * (b.y - c.y); });
     for (var i = 0; i < Math.min(12, G.length); i++) { var g = G[i], a = U.uGone.value, j = i * 4; a[j] = g.x; a[j + 1] = g.y; a[j + 2] = g.z; a[j + 3] = Math.round(g.h * 100) + Math.min(0.99, g.w / 10); } U.uGoneN.value = Math.min(12, G.length);
   }
   function ptOf(u, y, dep, v) { var s = w.L - w.off - u; return v.set(w.x0 + w.dx * s - w.nx * dep, y, w.z0 + w.dz * s - w.nz * dep); }
   function onPane(p, heavy, dx, dy, dz) {
     var pw = p.u1 - p.u0, ph = p.y1 - p.y0, st2 = panes[p.key]; if (st2 && st2.gone) return 'air'; st2 = st2 || (panes[p.key] = { n: 0, gone: false, L: [] }); st2.n += heavy ? 2 : 1; ptOf(p.u, p.y, p.dep, _p); K.last = _p;
     if (st2.n < 3 && !(pw * ph < 0.4 && (heavy || st2.n > 1))) { var sz = Math.min((pw * ph > 1.5 ? 0.75 : 0.5) + Math.random() * 0.35, 2.2 * Math.min(p.u - p.u0, p.u1 - p.u, p.y - p.y0, p.y1 - p.y) + 0.16), o = put(9 + Math.random() * 3 | 0, 1, 0.8, p.dep, sz, sz, 0); lay(o, _p.x, _p.y, _p.z, w.nx, 0, w.nz, sz, sz, Math.random() * 6.283); st2.L.push(o); K.shards(_p.x, _p.y, _p.z, w.nx * 1.2, 0.3, w.nz * 1.2, 3); return 'glass'; }
-    st2.gone = true; st2.L.forEach(function (m) { mesh.setMatrixAt(m.i, OFF); m.on = false; }); st2.L = []; dirty = true; ptOf((p.u0 + p.u1) / 2, (p.y0 + p.y1) / 2, p.dep, _p); st2.at = p.shop ? { x: _p.x, y: _p.y, z: _p.z, w: pw / 2 + 0.05, h: ph / 2 + 0.05, n: ++lost } : null; var x = _p.x, y = _p.y, z = _p.z, g = put(p.shop ? -2 : -1, 1, 0.9, p.dep, pw, ph, Math.random() * 50); g.key = p.key; if (st2.at) tell();
+    st2.gone = true; st2.L.forEach(function (m) { mesh.setMatrixAt(m.i, OFF); m.on = false; }); st2.L = []; dirty = true; ptOf((p.u0 + p.u1) / 2, (p.y0 + p.y1) / 2, p.dep, _p); st2.at = p.shop ? { x: _p.x, y: _p.y, z: _p.z, w: pw / 2 + 0.05, h: ph / 2 + 0.05 } : null; var x = _p.x, y = _p.y, z = _p.z, g = put(p.shop ? -2 : -1, 1, 0.9, p.dep, pw, ph, Math.random() * 50); g.key = p.key; if (st2.at) tell();
     g.m.makeBasis(_x.set(-w.dx * pw, 0, -w.dz * pw), _y.set(0, ph, 0), _z.set(w.nx, 0, w.nz)).setPosition(x + w.nx * 0.004, y, z + w.nz * 0.004); mesh.setMatrixAt(g.i, g.m);
     K.shards(x + w.nx * (p.dep + 0.05), y, z + w.nz * (p.dep + 0.05), w.nx * 0.7, -0.2, w.nz * 0.7, Math.round(9 + pw * ph * 8), pw, ph, w.dx, w.dz); if (RP.Audio) RP.Audio.impact('glass', _p, 1.6); RP.emit('broke', { kind: 'glass', pos: new T.Vector3(x, y, z), by: K.by || null }); return 'glass';
   }
@@ -191,12 +192,41 @@
   K.open = function (h, d) { var p = h.box && h.box.room ? roomPane(h, d.x, d.y, d.z) : null; return !!p && p.st.gone; };
   // marks on a room's glass go when the room does
   function keep(o, p) { o.rm = p.r; o.rs = p.r.meshes; }
+  // What hangs on a room's pane goes with it: papers and letters lie within 3 cm of the glass, neon (what glows) within 10; the bars of a frame do neither.
+  // Looking for it is spread over a few pictures: a room has up to 60,000 triangles. (A lamp strip along a case is longer than any stroke of neon, the plate of a lock smaller than any paper)
+  var strips = [];
+  function strip(p) {
+    var gm = p.m, o = p.j * 12, P = gm.geometry.attributes.position.array, q = { r: p.r, rs: p.r.meshes, w: p.w, h: p.h, x: P[o], y: P[o + 1], z: P[o + 2], L: [] }, seen = {};
+    q.ux = (P[o + 3] - q.x) / p.w; q.uy = (P[o + 4] - q.y) / p.w; q.uz = (P[o + 5] - q.z) / p.w; q.vx = (P[o + 9] - q.x) / p.h; q.vy = (P[o + 10] - q.y) / p.h; q.vz = (P[o + 11] - q.z) / p.h; q.nx = q.uy * q.vz - q.uz * q.vy; q.ny = q.uz * q.vx - q.ux * q.vz; q.nz = q.ux * q.vy - q.uy * q.vx;
+    p.r.meshes.forEach(function (m) {
+      var g = m.geometry, d = g.drawRange; if (m.parent !== gm.parent || !g.attributes.aP || !/[SOPK]/.test(m.kind)) return;
+      (m.rg || [[d.start, d.count]]).forEach(function (a) { if (!seen[m.kind + a[0]]) { seen[m.kind + a[0]] = 1; q.L.push({ X: g.attributes.aP.array, ix: g.index, t: a[0], e: a[0] + a[1], S: m.kind === 'S' }); } });
+    });
+    q.L.sort(function (a, b) { return a.S - b.S; }); strips.push(q);
+  }
+  function look(q, g, e) {
+    var X = g.X, I = g.ix.array, far = g.S ? 0.1 : 0.03, t, k;
+    for (t = g.t; t < e; t += 3) {
+      if (g.S && (X[I[t] * 4 + 3] >> 8 & 255) <= 30) continue; var a0 = 1e3, a1 = -1e3, b0 = 1e3, b1 = -1e3;
+      for (k = 0; k < 3; k++) {
+        var i = I[t + k] * 4, x = X[i] / 512 - q.x, y = X[i + 1] / 512 - q.y, z = X[i + 2] / 512 - q.z, d = x * q.nx + y * q.ny + z * q.nz; if (d > far || d < -far) break; var a = x * q.ux + y * q.uy + z * q.uz, b = x * q.vx + y * q.vy + z * q.vz; if (a < -0.01 || a > q.w + 0.01 || b < -0.01 || b > q.h + 0.01) break;
+        a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b);
+      }
+      if (k < 3 || I[t] === I[t + 1]) continue; var big = Math.max(a1 - a0, b1 - b0); if (g.S ? big > 0.6 : big < 0.06) continue;
+      I[t + 1] = I[t + 2] = I[t]; g.ix.addUpdateRange(t, 3); g.ix.needsUpdate = true;
+    }
+    g.t = e;
+  }
+  function strike() {
+    var t0 = performance.now(); while (strips.length) { var q = strips[0], g = q.L[0]; if (!g || q.r.meshes !== q.rs) { strips.shift(); continue; } look(q, g, Math.min(g.e, g.t + 3000)); if (g.t >= g.e) q.L.shift(); if (performance.now() - t0 > 1) return; }
+  }
   function onRoomPane(p, heavy, dx, dy, dz) {
     var st = p.st, m = p.m, o = p.j * 12, P = m.geometry.attributes.position.array, k; if (st.gone) return 'air'; st.n += heavy ? 2 : 1; K.last = _p.set(p.x, p.y, p.z);
     _ra.set(P[o], P[o + 1], P[o + 2]); _ru.set(P[o + 3], P[o + 4], P[o + 5]).sub(_ra).transformDirection(m.matrixWorld); _rv.set(P[o + 9], P[o + 10], P[o + 11]).sub(_ra).transformDirection(m.matrixWorld); _rn.crossVectors(_ru, _rv).normalize(); if (_rn.x * dx + _rn.y * dy + _rn.z * dz > 0) _rn.negate();
     if (st.n < 3 && !(p.w * p.h < 0.4 && (heavy || st.n > 1))) { var sz = Math.min(rnd(0.5, 0.85), 2.2 * Math.min(p.s, p.w - p.s, p.t, p.h - p.t) + 0.16), c = K.add('glass', p.x, p.y, p.z, _rn.x, _rn.y, _rn.z, sz); if (c) { st.L.push(c); keep(c, p); } K.shards(p.x, p.y, p.z, _rn.x * 1.2, 0.3, _rn.z * 1.2, 3); return 'glass'; }
     st.gone = true; st.L.forEach(function (c) { if (c.rm !== p.r) return; mesh.setMatrixAt(c.i, OFF); c.on = false; c.rm = c.rs = null; }); st.L = []; dirty = true;
     var I = m.geometry.index; for (k = 0; k < 6; k++) I.array[p.j * 6 + k] = p.j * 4; I.needsUpdate = true;
+    strip(p);
     _ra.addScaledVector(_rd.set(P[o + 6] - P[o], P[o + 7] - P[o + 1], P[o + 8] - P[o + 2]), 0.5).applyMatrix4(m.matrixWorld); K.shards(_ra.x, _ra.y, _ra.z, dx * 0.9, -0.2, dz * 0.9, Math.round(9 + p.w * p.h * 8), p.w, p.h, _ru.x, _ru.z);
     var g = put(-2, 1, 0.9, 0.002, p.w, p.h, Math.random() * 50); g.m.makeBasis(_x.copy(_ru).multiplyScalar(p.w), _y.copy(_rv).multiplyScalar(p.h), _z.copy(_rn)).setPosition(_ra.x + _rn.x * 0.004, _ra.y + _rn.y * 0.004, _ra.z + _rn.z * 0.004); mesh.setMatrixAt(g.i, g.m); keep(g, p); if (p.m.parent !== p.r.root) { mesh.setMatrixAt(g.i, OFF); g.on = false; }   // (not on a door: it swings)
     if (RP.Audio) RP.Audio.impact('glass', _p, 1.6); RP.emit('broke', { kind: 'pane', room: true, pos: new T.Vector3(_ra.x, _ra.y, _ra.z), by: K.by || null }); return 'glass';
@@ -238,12 +268,12 @@
   RP.sys.add('scars', { order: 59,
     init: build, step: function () { budget = 3; },
     frame: function (dt, sdt, on) {
-      if (!mesh || !on) return; if (sdt) fall(sdt);
+      if (strips.length) strike(); if (!mesh || !on) return; if (shops > 12 && tellAt.distanceToSquared(R.camera.position) > 9) tell(); if (sdt) fall(sdt);
       for (var i = 0; i < L.length; i++) {
         var o = L[i], h = o.h; if (o.rm && o.rm.meshes !== o.rs) { mesh.setMatrixAt(i, OFF); o.on = false; o.rm = o.rs = null; dirty = true; } if (!h) continue; if (h.i !== o.hi) { o.h = null; mesh.setMatrixAt(i, OFF); dirty = true; continue; } if (o.was.equals(h.m)) continue; o.was.copy(h.m); _m.multiplyMatrices(h.m, o.at); mesh.setMatrixAt(i, _m); dirty = true;
       }
       if (dirty) { dirty = false; mesh.instanceMatrix.needsUpdate = true; A.needsUpdate = B.needsUpdate = true; }
     },
-    clear: function () { L = []; S = []; next = ns = 0; panes = {}; tell(); if (mesh) mesh.count = bits.count = 0; }
+    clear: function () { L = []; S = []; next = ns = 0; panes = {}; strips = []; tell(); if (mesh) mesh.count = bits.count = 0; }
   });
 })();

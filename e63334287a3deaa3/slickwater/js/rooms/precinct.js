@@ -8,6 +8,7 @@
   function room() { var r = RP.Rooms.all[P]; return r.st === 'in' ? r : null; }
   function story() { return RP.G.mission && RP.G.mission.id === M8 ? RP.G.mission : null; }
   RP.Rooms.add({ id: P, at: { x: -475.68, z: 783.555, yaw: Math.PI }, stairs: [[8.13, 0.9], [8.13, 9.6], [6.4, 9.6]],
+    flights: [{ line: [[8.1, 10.2], [8.1, 17.2]], y: [4.1, 7.9] }],   // (and on up to the roof door: without it nobody but the player finds the way there)
     use: function (r) {
       var roll = r.parts.roll0; RP.Use.add({ id: 'precinct.shutter', at: r.points.shutter, r: 1.6, get label() { return roll.want ? RP.t('Lower the shutter') : RP.t('Raise the shutter'); }, fn: function () { roll.open(roll.want ? 0 : 1); } });
     },
