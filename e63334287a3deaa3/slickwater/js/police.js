@@ -349,7 +349,7 @@
     var p = P(), any = false, i, best = 1e9; if (!p || !p.alive) { X.seen = false; return; }
     for (i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp <= 0 || c.state === 'down' || c.state === 'leave') { c.sees = false; continue; } if ((c.think -= dt) < 0) { c.think = 0.2; look(c, c.pos.x, c.pos.y + 1.62, c.pos.z, c.yaw + (c.sees ? 0 : Math.sin(c.t * 1.2 + c.id) * 0.9), A.sight, 0.35, 0.2); } if (c.sees) { any = true; best = Math.min(best, c.dNow); } }
     for (i = 0; i < X.units.length; i++) { var u = X.units[i]; if (u.out || u.role === 'leave') { u.sees = false; continue; } if ((u.think -= dt) < 0) { u.think = 0.2; look(u, u.v.pos.x, u.v.pos.y + u.v.ty.h + 0.15, u.v.pos.z, u.v.yaw, A.carSight * (P().vehicle ? X.seen ? 1.7 : K.car && X.level > 2 ? 1.4 : 1 : 1), 0.25, 0.2); } if (u.sees) { any = true; best = Math.min(best, u.dNow); } }
-    for (i = 0; i < craft.length; i++) { var b = craft[i]; if (b.leave) { b.sees = false; continue; } if ((b.think -= dt) < 0) { b.think = 0.2; look(b, b.v.pos.x, b.v.pos.y + 2, b.v.pos.z, b.v.yaw, afloat(p.vehicle) ? 120 : 70, -0.3, 0.2); } if (b.sees) { any = true; best = Math.min(best, b.dNow); } }
+    for (i = 0; i < craft.length; i++) { var b = craft[i]; if (b.leave) { b.sees = false; continue; } if ((b.think -= dt) < 0) { b.think = 0.2; look(b, b.v.pos.x, b.v.pos.y + 2, b.v.pos.z, b.v.yaw, afloat(p.vehicle) ? 230 : 70, -0.7, 0.2); } if (b.sees) { any = true; best = Math.min(best, b.dNow); } }
     if (heli && G.time - (X.air || -9) < 0.3 && X.level) any = true; var was = X.seen; X.seen = any && X.level > 0; if (X.seen) { at(p.pos.x, p.pos.z); if (best < 1e8 && (seenT += dt) > 0.6) { seenT = 0; learn(best, true); } if (!was && G.time - toldT > 12) { toldT = G.time; say('I see them. {p}.', { p: place(p.pos) }); } }
   }
   var seenT = 0, toldT = -99;
@@ -374,16 +374,22 @@
     for (i = craft.length - 1; i >= 0; i--) {
       var b = craft[i], v = b.v, c = v.ctl, x = v.pos.x, z = v.pos.z, d = dist(v.pos, p.pos), a, want, k, sp = v.v; b.t += dt; if (v.dead || v.driver !== b.man || !c) { sunk(b, true); continue; } var seen = RP.Traffic.sees(x, 2, z); if (d > 270 && (!seen || d > 420) || b.leave && d > 150 && !seen) { sunk(b); continue; }
       b.bar.material.color.set(G.time * 2.4 % 1 < 0.5 ? '#ff2020' : '#2050ff'); b.bar.visible = !b.leave; b.off = on ? 0 : b.off + dt; if (!on && b.off > 40 && !b.leave) { b.leave = true; v.siren = 0; }
-      if (b.leave) { a = Math.atan2(x - p.pos.x, z - p.pos.z); want = 11; }
+      if (b.leave) {   // the longest open water, rather away from you
+        if (b.exit == null || (b.exitT -= dt) < 0) { b.exitT = 3; var away = Math.atan2(x - p.pos.x, z - p.pos.z), top = -1e9; for (k = 0; k < 16; k++) { var h = k * PI / 8, sc = reach(x, z, h, 420) + Math.cos(h - away) * 130 + (b.exit != null ? Math.cos(h - b.exit) * 60 : 0); if (sc > top) { top = sc; var ex = h; } } b.exit = ex; }
+        a = b.exit; want = 21;
+      }
       else {
         var w = X.seen || !X.where ? p.pos : X.where, vx = on && X.seen ? q.vx : 0, vz = on && X.seen ? q.vz : 0, ps = Math.hypot(vx, vz), ld = Math.min(3, d / 24), tx = w.x + vx * ld, tz = w.z + vz * ld; b.mood -= dt; if (b.mood < -1.6) b.mood = rnd(4, 7);
         if (on && d < 38) { var s = Math.sin(q.yaw), e = Math.cos(q.yaw), l = (b.mood < 0 && ps > 5 ? 2.2 : 4.6) * b.side, f = ps > 5 ? 9 : 0; tx = q.pos.x + e * l + s * f; tz = q.pos.z - s * l + e * f; want = M.clamp(ps + ((tx - x) * Math.sin(v.yaw) + (tz - z) * Math.cos(v.yaw)) * 0.45, 0, 24); if (ps < 3.5) { tx = q.pos.x; tz = q.pos.z; want = d < 7.5 ? 0 : M.clamp((d - 5) * 0.35, 1.8, 9); } }
-        else want = on ? 24 : dist(v.pos, w) > 60 ? 15 : 4; a = Math.atan2(tx - x, tz - z);
+        else want = on ? (d > 60 ? 28 : 24) : dist(v.pos, w) > 60 ? 15 : 4;
+        // you come towards it: it goes about in good time and lets you draw level, instead of tearing past
+        var fw = ps > 8 ? ((x - p.pos.x) * vx + (z - p.pos.z) * vz) / ps : 0; if (fw > 22 && d < 190) { tx = p.pos.x + vx / ps * (fw + 30) + vz / ps * 5 * b.side; tz = p.pos.z + vz / ps * (fw + 30) - vx / ps * 5 * b.side; want = fw > 70 ? 10 : ps * 0.8; }
+        a = Math.atan2(tx - x, tz - z);
       }
       if ((b.eye = (b.eye || 0) - dt) < 0) { b.eye = 0.2; b.dev = 0; var far = Math.max(16, Math.abs(sp) * 2.2), got = -1; if (d > 14 || b.leave) for (k = 0; k < LOOK.length; k++) { var n = reach(x, z, a + LOOK[k], Math.min(far, Math.max(14, b.leave ? far : d - 4))); if (n > got + 0.5) { got = n; b.dev = LOOK[k]; } if (n >= Math.min(far, Math.max(14, b.leave ? far : d - 4))) break; } if (got >= 0 && got < 12) b.slow = true; else b.slow = false; }
       a = M.wrap(a + (b.dev || 0) - v.yaw); if (b.slow) want = Math.min(want, 5); if (Math.abs(a) > 1.2) want = Math.min(want, 9); b.stuck = want > 3 && Math.abs(sp) < 0.8 ? b.stuck + dt : Math.max(0, b.stuck - dt); if (b.stuck > 2.5) { b.stuck = 0; b.back = 2.4; } b.back -= dt;
       c.steer = M.clamp(a * 1.7 - v.w * 0.5, -1, 1) * (b.back > 0 ? -1 : 1); c.throttle = b.back > 0 ? 0 : M.clamp((want - sp) * 0.45, 0, 1); c.brake = b.back > 0 ? 1 : M.clamp((sp - want - 1) * 0.35, 0, 1); c.hand = 0;
-      if (want > 20 && d > 24 && sp > 12 && sp < 27 && !b.slow && Math.abs(a) < 0.5) { v.vx += Math.sin(v.yaw) * 2.6 * dt; v.vz += Math.cos(v.yaw) * 2.6 * dt; }   // (a bigger engine than yours)
+      if (want > 20 && d > 24 && sp > 12 && sp < 29 && !b.slow && Math.abs(a) < 0.5) { v.vx += Math.sin(v.yaw) * 2.6 * dt; v.vz += Math.cos(v.yaw) * 2.6 * dt; }   // (a bigger engine than yours)
     }
   }
 
