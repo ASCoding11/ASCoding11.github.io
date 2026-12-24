@@ -150,6 +150,22 @@
   var LEDGES = [[40, -48, 48, -48, 12.9], [42, -52, 48, -50, 12.9], [50, -50, 66, -48, 18.3], [50, -52, 50, -50, 18.3], [68, -48, 68, -6, 12.7], [68, -4, 68, 2, 18.3]];
   var COURT = [[26.4, -47, 70, -5.8], [50.5, -6, 70, 3], [28, -60, 42, -46], [41, -54, 70, -46]];
   function inCourt(x, z, r) { r = r || 0; return COURT.some(function (q) { return x + r > q[0] && x - r < q[2] && z + r > q[1] && z - r < q[3]; }); }
+  // Below the villa: between its lemon terraces, its garden and the road the hill used to be left standing as a needle of bare rock
+  // sixty metres high, and a second, pointed one leant on the garden wall by the service gate. Now a spur comes down from the ridge,
+  // and a stone wall holds up the garden (K.gardenWall, court.js). SPUR, along its crest: x; the crest's z and height; where the
+  // road's bank starts on the south side, and how high that is. FOOT: [x0, z0, x1, z1, height] at the wall's foot, and behind it.
+  // Both only take away, once everything stands that asks the old land (see build)
+  var SPUR = [[-144, 3.8, 24.2, 6.4, 23.9], [-140, 3.0, 25.8, 6.6, 23.9], [-136, 2.2, 28.4, 7.0, 23.9], [-132, 1.6, 31.0, 8.4, 23.7], [-128, 2.0, 33.8, 15, 22.4], [-124, 3.4, 36.8, 23, 20.8], [-120, 5.0, 39.8, 26, 19.4], [-116, 6.2, 43.2, 27.5, 18.6], [-112, 6.8, 47, 28.5, 17.8], [-106, 7, 53, 29.5, 17.2], [-100, 7, 62, 30, 17]];
+  var FOOT = [[-162, 4, -162, 4, 19.3], [-160, 4, -160, 4, 18.6], [-158, 4, -158, 4, 17.8], [-156, 4, -156, 4, 17.1], [-154, 4, -146, 4, 16.6], [-162, 2, -162, 2, 19], [-160, 2, -160, 2, 18.3], [-158, 2, -158, 2, 17.6], [-156, 2, -156, 2, 17], [-154, 2, -148, 2, 16.6], [-146, 2, -146, 2, 17.2], [-160, 0, -160, 0, 18.2], [-158, 0, -158, 0, 17.5], [-156, 0, -156, 0, 16.8]];
+  function spur(x, z) {
+    for (var i = 0; i < SPUR.length - 2 && x > SPUR[i + 1][0]; i++);
+    var a = SPUR[i], b = SPUR[i + 1], t = M.clamp((x - a[0]) / (b[0] - a[0]), 0, 1), q = a.map(function (v, k) { return v + (b[k] - v) * t; }), d = z - q[1], w = M.smooth((x + 143) / 8), top = q[2] + (M.fbm(x * 0.11 + 4, z * 0.11, 3) - 0.5) * 7 * w, h, f, fl;
+    if (d < 0) h = Math.max(M.lerp(16.4, 14.6, M.clamp((x + 128) / 24, 0, 1)), top - 1.6 * Math.max(0, -d - 1));
+    else h = q[4] + (top - q[4]) * Math.pow(1 - M.clamp((d - 1) / (q[3] - q[1] - 1), 0, 1), 0.75);
+    f = h / 3.3 + M.noise2(x * 0.05 + 3, z * 0.05) * 1.3; fl = Math.floor(f); return M.lerp(h, (fl + M.smooth((f - fl - 0.3) / 0.36) - (f - h / 3.3)) * 3.3, 0.5 * w);   // (in ledges, like the rest of the coast)
+  }
+  // how far the land has come down there since the plants of the whole map were given their places (was: the land then)
+  function lowered(was, x, z) { if (x < -164 || x > -98 || z < -14 || z > 32) return 0; var now = W.hf, y; W.hf = was; y = W.terrainH(x, z); W.hf = LAND.hf; y -= W.terrainH(x, z); W.hf = now; return y; }
   var ROADS = [
     // 0 coast road west, up to the villa gate
     { w: 7, mat: 'asphalt', pts: [[-28, 16, 2.6], [-48, 22, 3.2], [-72, 30, 6], [-98, 37, 11.5], [-118, 35, 16.5], [-129, 27, 20.5], [-134.5, 18, 23], [-140, 13.2, 23.9], [-150, 12.6, 23.9]] },
@@ -261,6 +277,11 @@
     LEDGES.forEach(function (q) { for (var z = q[1]; z <= q[3]; z += 2) for (var x = q[0]; x <= q[2]; x += 2) { var k = (z - hf.z0) / 2 * hf.nx + (x - hf.x0) / 2; hf.h[k] = Math.min(hf.h[k], q[4]); } });
     buildNature();
     K.holdRoads(); K.raiseHouses([[62, 8, 20], [41.8, -55.1, 57]]); K.raiseWalls();   // (the two that came down to the court behind the cathedral)
+    (function () {
+      function cut(x, z, y) { var k = (z - hf.z0) / 2 * hf.nx + (x - hf.x0) / 2; hf.h[k] = Math.min(hf.h[k], y); }
+      for (var z = -12; z <= 30; z += 2) for (var x = -144; x <= -100; x += 2) cut(x, z, spur(x, z));
+      FOOT.forEach(function (q) { for (var z = q[1]; z <= q[3]; z += 2) for (var x = q[0]; x <= q[2]; x += 2) cut(x, z, q[4]); });
+    })();
     // the lemon terraces' walls: as far up as anybody sees them from the road
     K.keepDraws(0, function () {
       K.terraces(LAND, { x0: 556, z0: -76, x1: 836, z1: 16, step: 3.4, where: function (x, z) { return z > coast0(x) - OFF - 74 ? terrAt(x, z) : 0; },
@@ -280,8 +301,9 @@
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
       clear: function (x, z, r) { return x + r > -196 && x - r < -138.2 && z + r > 5.75 && z - r < 60; },   // (the villa's garden: they came through its wall)
-      onStone: function (x, z, s, top) { reef.push(x, z, s, top); }, anew: inCourt, ground: function (x, z) { W.hf = hf; var y = W.terrainH(x, z); W.hf = before; return y; } };
-    W.hf = before; RP.Flora.keepOff = inCourt; K.WILD = K.WILD.filter(function (w) { return !inCourt(w[1], w[2]); });
+      onStone: function (x, z, s, top) { reef.push(x, z, s, top); }, anew: function (x, z, r) { return inCourt(x, z, r) || (r ? x + r > -164 && x - r < -98 && z + r > -14 && z - r < 32 : lowered(before, x, z) > 0.04); }, ground: function (x, z) { W.hf = hf; var y = W.terrainH(x, z); W.hf = before; return y; } };
+    function moved(x, z) { return inCourt(x, z) || lowered(before, x, z) > 0.04; }
+    W.hf = before; RP.Flora.keepOff = moved; K.WILD = K.WILD.filter(function (w) { return !moved(w[1], w[2]); });
     RP.Rocks.clothe(stone); var beside = RP.Rocks.placed.beside;
     RP.Far.dress(reef);
     buildGreen(4207, BOUNDS);
@@ -291,6 +313,12 @@
     K.keepDraws(0, function () { K.court(13); }, 0.53);
     RP.Rocks.clothe(stone);
     buildGreen(1332, { x0: 22, z0: -66, x1: 76, z1: 8 }, inCourt);
+    // and the hillside below the villa, likewise
+    K.keepDraws(0, function () { K.gardenWall(24); }, 0.37);
+    var fell = function (x, z) { return lowered(before, x, z) > 0.04; }, wall = function (x, z) { return x > -163.5 && x < -144 && z > -0.5 && z < 7; };
+    Object.assign(stone, { bounds: { x0: -152, z0: -20, x1: -92, z1: 38 }, seed: 1441, close: 0.8, bare: false, skip: function (x, z) { return !fell(x, z) || wall(x, z); } });
+    RP.Rocks.clothe(stone);
+    buildGreen(1442, { x0: -152, z0: -17, x1: -96, z1: 35 }, function (x, z) { return fell(x, z) && !wall(x, z); });
     K.growClimbers(); B.finish(); RP.Flora.finish(); RP.Grass.build();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
     RP.map.lit = { x: -194, y: 19, z: 2, nx: 136, ny: 24, nz: 136 };   // where lamps light things after sunset: the villa and its grounds, in cells of half a metre (lamplight.js)
