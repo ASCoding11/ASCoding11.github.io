@@ -109,7 +109,7 @@
 
   // ------------------------------------------------------------------ the raised highways (the FDR Drive has its own file, fdrdrive.js), the ramps round Grand Central, the Pulaski Bridge
   function viaduct(W, i) {
-    var st = W.d.style, park = st === 'park', id = 'viaduct' + i + '_'; if (park && RP.Villages) (RP.Villages.BLOCKS || []).forEach(function (G) { G.forEach(function (r) { if (r[0] === '90 East 42nd') r[4] = 3.5; }); }); var m = W.at(W.len / 2);
+    var st = W.d.style, park = st === 'park', id = 'viaduct' + i + '_'; if (park && RP.Villages) (RP.Villages.BLOCKS || []).forEach(function (G) { G.forEach(function (r) { if (r[0] === '90 East 42nd') r[4] = 3.5; }); }); var m = W.at(W.len / 2); if (i === 10 || i === 11) free(W, 0, W.len, W.hw + 1, 12);   // (Twelfth Avenue's raised road: no tree grows up through it)
     L.add(id, { x: m.x, z: m.z, near: 0, group: 'v' + i, seen: 1300, cut: i === 11 || i === 10 ? [[-1388.1, -2001, 2]] : [], shell: function (k) { road(k, W, { deep: park ? 1 : 1.5, edge: park ? 'pvStone' : 'conc', under: park ? 'pvSteel' : 'girder', wall: park ? 1.05 : 0.95 }); if (park) parkUnder(k, W); else legs(k, W, 0, W.len, 22, W.at(W.len / 2).y > 9 ? 'conc' : 'girder', W.hw - 1); } });
     pieces(id, W, 0, W.len, function (k, a, b) { paint(k, W, a, b, { lamps: park ? null : 'girder' }); if (park) parkNear(k, W, a, b); }, null);
   }

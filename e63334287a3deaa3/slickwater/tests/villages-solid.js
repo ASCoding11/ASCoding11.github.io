@@ -11,7 +11,7 @@ const r = await ev(async () => {
     (o.lids || []).forEach(t => { let out = 0, all = 0; for (let x = t.a; x < t.b; x += 1.5) for (let z = t.c; z < t.d; z += 1.5) if (V.inside(t.W, x, z)) { all++; if (!o.hit.concat(w.solids || []).some(b => { const c = Math.cos(b.yaw), s = Math.sin(b.yaw), px = (x - b.x) * c - (z - b.z) * s, pz = (x - b.x) * s + (z - b.z) * c; return Math.abs(px) <= b.hx + 0.02 && Math.abs(pz) <= b.hz + 0.02 && b.y1 > t.y - 0.05; })) out++; } feet += all; if (out > all * 0.01) holes.push(o.id + ' ' + t.W.slice(0, 2).map(v => v.toFixed(0)) + ' ' + out + '/' + all); });
     // (the middle of a bent building can lie outside it: any point within 3 m that is shut in on all 16 sides will do)
     const shut = (x, z) => { for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; if (!B.some(b => hit(b, x, z, Math.cos(a), Math.sin(a)))) return false; } return true; };
-    if (/^function \(\) \{\s*\}$/.test(String(o.shell))) return;   // (taken away on purpose: something else stands there now, a switchyard, a tunnel's mouth)
+    if (o.taken) return;   // (taken away on purpose: something else stands there now, a switchyard, a tunnel's mouth)
     if (o.id === 'standard') { n += o.cut.length; return; }   // (stands on legs over the High Line: you walk under it)
     if (o.id === 'pennLot') { n++; let f = 0; for (let i = 0; i < 16; i++) if (B.some(b => hit(b, 69.6, 1002.5, Math.cos(i * Math.PI / 8), Math.sin(i * Math.PI / 8)))) f++; if (f < 13 || f > 15) bad.push('pennLot: its fence stops you on ' + f + ' of 16 sides, not 13 to 15'); return; }   // (an empty lot: a fence all round, the gate on the avenue open)
     // (a house round a court has its middle in the open: then the place inside it that is furthest from its walls)

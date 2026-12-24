@@ -309,6 +309,7 @@
   var MODELS = P.models = []; P.id = {};
   P.model = function (name, o) {
     var m = { name: name, lv: o.levels.map(function (l) { return (Array.isArray(l) ? l : [[P.hard, l]]).map(function (e) { return e[0].add(e[1]); }); }), lines: o.lines.slice(), rad: o.rad || 1, cy: o.cy || 0, cast: o.cast == null ? Math.min(1, o.levels.length - 1) : o.cast, wide: o.wide == null ? -1 : o.wide, far: -1, H: o.H, w: o.w, r: o.r };
+    if (m.cast >= m.lv.length || m.wide >= m.lv.length) { console.warn('model ' + name + ' has ' + m.lv.length + ' levels, its shadow asks for number ' + Math.max(m.cast, m.wide)); m.cast = Math.min(m.cast, m.lv.length - 1); m.wide = Math.min(m.wide, m.lv.length - 1); }   // (a level that isn't there stopped the whole street once)
     if (P.low && !/^sighead/.test(name)) { var nl = m.lines.length, most = m.rad * 110; if (m.lines[nl - 1] > most) m.lines[nl - 1] = Math.max(most, nl > 1 ? m.lines[nl - 2] * 1.2 : 0); }   // (on Low nothing is drawn that is under some ten pixels high; the lights stay)
     m.max = m.lines[m.lines.length - 1]; m.tris = m.lv.map(function (l) { return l.reduce(function (a, e) { return a + e.tris; }, 0); }); P.id[name] = MODELS.length; MODELS.push(m); return m;
   };

@@ -22,7 +22,7 @@
     var len = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / len, dz = (z1 - z0) / len, sum = 0, at = 0, self = this; parts.forEach(function (p) { sum += p[0]; });
     parts.forEach(function (p) { var w = p[0] || len - sum, a = len - at, b = len - at - w; self.wall(x0 + dx * b, z0 + dz * b, x0 + dx * a, z0 + dz * a, y0, y1, p[1], p[2]); at += w; }); return this;
   };
-  L.Kit.prototype.parapet = function (P, y, h, s, t) { t = t || 0.35; return this.cornice(P, y, [[0.06, 0], [0.06, h], [-t, h], [-t, 0]], s); };
+  L.Kit.prototype.parapet = function (P, y, h, s, t) { t = t || 0.35; return this.cornice(P, y, [[0, 0], [0, h], [-t, h], [-t, 0]], s); };   // (flush with the wall below: standing out, a line of sky showed under it)
 
   // ------------------------------------------------------------------ Empire State Building (1931), 381 m to the roof, 443 m to the tip
   var LS = '#c9beaa', AL = '#85888a';
