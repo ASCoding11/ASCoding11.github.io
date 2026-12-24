@@ -749,5 +749,9 @@
 {"area": "villages", "name": "Brisas del Caribe, the white fence and the casita, E 3rd St", "at": [2221, 1.7, 3296, 5, 2]},
 {"area": "villages", "name": "Orchard Alley, E 4th St", "at": [2492, 1.7, 3240, 185, 3]},
 {"area": "villages", "name": "Judson Memorial Church and its tower", "at": [512, 1.7, 3170, 165, 22]},
+{"area": "lowereast", "name": "The association's hall at 62 Mott Street", "at": [1312, 2, 4590, 65, 20]},
+{"area": "lowereast", "name": "Canal Street at Mulberry, the white and red corner", "at": [1205, 2.5, 4500, 10, 10]},
+{"area": "lowereast", "name": "The Bowery below Hester Street, red fronts of 1890", "at": [1462, 2.5, 4385, 115, 14]},
+{"area": "lowereast", "name": "East Broadway from the Manhattan Bridge", "at": [1705, 2.5, 4662, 200, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

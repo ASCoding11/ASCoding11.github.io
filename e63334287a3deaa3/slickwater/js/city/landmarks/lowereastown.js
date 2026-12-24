@@ -61,6 +61,30 @@
     });
   })();
 
+  // ------------------------------------------------------------------ the benevolent association's hall, 62 Mott (1959): three tall dark panels behind Chinese lattice between piers of red brick and white fins, a white wall beside them, octagon windows and flags on top
+  S('lehG', { kind: 1, bay: 1.2, fh: 1.5, w: 1.1, h: 1.38, sill: 0.06, px: 1, py: 1, dep: 0.05, fr: 0.03, tex: 'stucco', wall: '#33383a', mu: '#33383a', bl: 0.2, lit: 0.8, e: 0.2 }); S('lehR', { kind: 0, tex: 'brick', wall: '#74443a' }); S('lehL', { kind: 0, tex: 'stucco', wall: '#4c5553', rough: 0.4, metal: 0.3 });
+  (function () {
+    var P = [1324.7, 4574.5, 1350.7, 4572.8, 1350.6, 4571.2, 1354.5, 4570.9, 1355, 4578, 1350.8, 4578.2, 1351.5, 4589.4, 1341.9, 4590, 1342.2, 4594.7, 1326.1, 4595.7], H = 18.2, G = V.G, a = [1326.1, 4595.7], b = [1324.7, 4574.5], f = sideOf(P, 1315, 4585), r = listed('62 Mott', 1338, 4583, P, H, [f]), Y0 = G + 0.9, Y1 = H - 3.1, N = 3, W = 0;
+    var was = V.realShops; V.realShops = function () { var l = was(); if ((r.real || {})[f]) r.real[f].ups = []; return l; };   // (no signs of tenants upstairs before the panels)
+    function panels(l, fn) { var w = (l - 4.4) / N; for (var i = 0; i < N; i++) fn(0.5 + i * w + 0.55, 0.5 + (i + 1) * w - 0.55, i); }
+    function front(k) { var e = V.side(P, f); return V.front(k, e[0], e[1]); }
+    add('leAssoc', 1338, 4583, 130, [[1338, 4583, 1]], function (k) {
+      V.realShops(); V.body(k, P, H, { fronts: [f], par: 0.3, s: 'vParty' }); var l = front(k), q = 0; if (!(r.real || {})[f]) k.wall(l, 0, 0, 0, 0, G, 'le_whiteP');
+      k.quad([0, G, 0], [l, G, 0], [l, Y0, 0], [0, Y0, 0], 'le_whiteP', P0); k.quad([0, Y1, 0], [l, Y1, 0], [l, H, 0], [0, H, 0], 'le_whiteP', P0);
+      panels(l, function (x0, x1, i) { k.quad([q, Y0, 0], [x0, Y0, 0], [x0, Y1, 0], [q, Y1, 0], 'lehR', P0); q = x1; k.wall(x1, 0.02, x0, 0.02, Y0, Y1, 'lehG'); [x0, x1].forEach(function (x) { V.slab(k, x - 0.09, x + 0.09, Y0, Y1 + 0.15, 0.4, 'vWhite', { under: true }); }); });
+      k.quad([q, Y0, 0], [q + 0.55, Y0, 0], [q + 0.55, Y1, 0], [q, Y1, 0], 'lehR', P0); k.quad([q + 0.55, Y0, 0], [l, Y0, 0], [l, Y1, 0], [q + 0.55, Y1, 0], 'le_whiteP', P0); V.slab(k, 0, l, H - 0.18, H + 0.3, 0.16, 'leStone', { z0: -0.3, under: true });
+    }, [function (k) {
+      var l = front(k), i;
+      panels(l, function (x0, x1) {   // the lattice: uprights, and short bars that turn from field to field
+        var n = 4, m = Math.round((Y1 - Y0) / 1.25), w = (x1 - x0) / n, h = (Y1 - Y0) / m, i, j; for (i = 0; i <= n; i++) V.stroke(k, x0 + i * w, Y0, x0 + i * w, Y1, 0.05, 0.2, 'lehL');
+        for (j = 0; j <= m; j++) for (i = 0; i < n; i++) { var x = x0 + i * w, y = Y0 + j * h, t = (i + j) % 2; if (j === m) { V.stroke(k, x, y, x + w, y, 0.05, 0.2, 'lehL'); continue; } V.stroke(k, x, y + (t ? 0 : h * 0.3), x + w, y + (t ? 0 : h * 0.3), 0.05, 0.2, 'lehL'); if (t) { V.stroke(k, x + w * 0.3, y, x + w * 0.3, y + h * 0.62, 0.05, 0.2, 'lehL'); V.stroke(k, x + w * 0.3, y + h * 0.62, x + w, y + h * 0.62, 0.05, 0.2, 'lehL'); } else V.stroke(k, x + w * 0.65, y + h * 0.3, x + w * 0.65, y + h, 0.05, 0.2, 'lehL'); }
+      });
+      for (i = 0; i < 4; i++) { var x = l * (i + 0.5) / 4; V.disc(k, x, H - 1.6, 0.72, 0.03, 'leStone', 8); V.disc(k, x, H - 1.6, 0.58, 0.045, 'awBlack', 8); V.stroke(k, x - 0.5, H - 1.6, x + 0.5, H - 1.6, 0.06, 0.06, 'leStone'); V.stroke(k, x, H - 2.1, x, H - 1.1, 0.06, 0.06, 'leStone'); }
+      for (i = 0; i < 6; i++) { var X = 1 + i * (l - 2) / 5; k.tube([[X, H + 0.2, -0.1], [X, H + 2.5, 0.25]], 0.03, 5, 'vIron'); k.quad([X + 0.04, H + 1.7, 0.17], [X + 1.0, H + 1.55, 0.3], [X + 1.0, H + 2.2, 0.36], [X + 0.04, H + 2.4, 0.24], ['awRed', 'awYellow'][i % 2], P0); k.quad([X + 1.0, H + 1.55, 0.3], [X + 0.04, H + 1.7, 0.17], [X + 0.04, H + 2.4, 0.24], [X + 1.0, H + 2.2, 0.36], ['awRed', 'awYellow'][i % 2], P0); }
+      for (i = 0; i < 4; i++) { var q = 2 + i * 3.6; k.lathe(q, 0.75, [[0.08, G + 0.35], [0.26, G + 0.46], [0.3, G + 0.62], [0.26, G + 0.78], [0.08, G + 0.88]], 10, 'awRed'); k.tube([[q, G + 0.88, 0.75], [q, G + 1.2, 0.1]], 0.012, 4, 'vIron'); }
+    }]);
+  })();
+
   // ------------------------------------------------------------------ Chinatown's telephone booths, put up in the 1960s: red posts, a green roof with its corners up, a gilt knob. Each stands before a house of the list, at the curb
   ['41 Mott', '66 Mott', '30 Pell', '55 Bayard', '24 Mott'].forEach(function (at, i) {
     var r = null; E.ROWS.forEach(function (G) { G.forEach(function (q) { if (q[0] === at) r = q; }); }); if (!r) return; var e = V.side(r[3], r[12][0]), l = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]), x = l * (i % 2 ? 0.18 : 0.8), z = 2.75, mx = e[0][0] + (e[1][0] - e[0][0]) * x / l, mz = e[0][1] + (e[1][1] - e[0][1]) * x / l;

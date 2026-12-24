@@ -253,6 +253,7 @@
       city/landmarks/lowereastdata
       city/landmarks/lowereastwest
       city/landmarks/lowereast
+      city/landmarks/lowereastphotos
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
