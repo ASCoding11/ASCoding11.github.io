@@ -420,8 +420,9 @@
     });
   }
   function build(o, end) {
-    if (!o.wall) o.wall = walled(o.t); if (!o.laid) { var g = o.lay || (o.lay = fronts(o)); while (!g.next().done) if (performance.now() > end) return false; pave(o); o.laid = true; o.lay = null; if (performance.now() > end) return false; }
-    while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
+    var dk;    if (!o.wall) o.wall = walled(o.t); if (!o.laid) { var g = o.lay || (o.lay = fronts(o)); while (!g.next().done) if (performance.now() > end) return false; pave(o); o.laid = true; o.lay = null; if (performance.now() > end) return false; }
+    while (o.at < o.plans.length) { var f = o.plans[o.at], K = f.K; if (!o.cmd) o.L.frame(f.x, f.z, f.yaw); while (o.cmd < K.length) { var c = K[o.cmd++]; if (c[0] === 'mural') mural(o.L, f, c); else if (o.wall.length && (c[0] === 'add' && stuck(o.wall, f, c) || c[0] === 'solid' && within(o.wall, f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 0))) continue; else if (c[0] === 'solid' && c[1].y1 > 3 && (dk = RP.Roads.deck(f.wx(c[1].x, c[1].z), f.wz(c[1].x, c[1].z), 9)) != null && c[1].y1 > dk - 0.3) continue;   // (what is solid under a raised road doesn't come up through its lanes)
+      else o.L[c[0]](c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]); if ((o.cmd & 7) === 0 && performance.now() > end) return false; } f.K = null; f.O = null; o.cmd = 0; o.at++; } return true;
   }
   U.busy = 0;
   function frame() {

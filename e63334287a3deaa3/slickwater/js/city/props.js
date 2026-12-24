@@ -76,19 +76,26 @@
     var C = RP.City, k = C.kind(x, z), i, d; if (k !== 1 && k !== 3 && k !== 5 && k !== 6) return false;
     for (i = 0; i < 12; i++) for (d = 1; d < 10; d++) { var X = x + Math.sin(i * TAU / 12) * d, Z = z + Math.cos(i * TAU / 12) * d; k = C.kind(X, Z); if (k === 0) break; if (k === 3 || k === 255 || C.height(X, Z) > 2) return true; } return false;
   }
+  // A lane whose cars would run into something here: 1.15 m either side of its middle, on the ground. The City's list puts lamps by the kerbs of its own map; where lanes were laid anew (the FDR Drive and its
+  // ramps) some stood right in one. B.beside moves a place to the nearest free spot up to 4 m to the side, or gives null (tests/cars-posts.js looks for what is left)
+  function lane(x, z) { var L = RP.Roads.near(x, z, 16), i, j; for (i = 0; i < L.length; i++) { var h = L[i], e = h.e; if (!e.ok || h.d > Math.abs(h.side) + 0.4 || e.Y && RP.Roads.at(e, h.s, 0, _at).y > 2.5) continue; for (j = 0; j < e.f.length + e.r.length; j++) if (Math.abs(h.side - (j < e.f.length ? e.f[j] : e.r[j - e.f.length])) < 1.15) return h; } return null; }
+  var _at = {}; B.lane = lane; B.beside = function (x, z) {
+    var h = lane(x, z), d, s; if (!h) return [x, z]; var a = RP.Roads.at(h.e, h.s, 0, {}).yaw, nx = Math.cos(a), nz = -Math.sin(a); for (d = 0.3; d < 4.1; d += 0.3) for (s = -1; s < 2; s += 2) { var X = x + nx * d * s, Z = z + nz * d * s; if (!lane(X, Z) && RP.City.height(X, Z) < 1) return [X, Z]; } return null;
+  };
   B.clear = [];   // places a landmark keeps free of street things: [x, z, half the side]
   B.more = [];    // what a landmark adds of its own: function (tile, set), called while the tile's things are put together
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); if (RP.Records) { RP.Records.tile(t, free); RP.Paint.free(t); } t.stLamps = []; var lamps = [], busy = [];
     function each(k, fn) { var A = T[k]; if (A) for (var i = 0; i < A.length; i += 6) { if (k > 16 && A[i + 1] > 3 && C.height(A[i], A[i + 2]) < A[i + 1] - 3) continue; if (k > 4 && k < 16 && k !== 7 && k !== 13 && C.kind(A[i], A[i + 2]) === 4 && !taken(A[i], A[i + 2])) continue; if (k > 3 && k < 11 && k !== 7 && RP.Rooms && RP.Rooms.front && RP.Rooms.front(A[i], A[i + 2], 6)) continue; fn(A[i], A[i + 1], A[i + 2], A[i + 3], A[i + 4], A[i + 5]); } }   // (17 and up stand on roofs: gone with a building that a landmark took out)
     var no = B.clear.filter(function (c) { return c[0] > t.x0 - 9 && c[0] < t.x0 + 265 && c[1] > t.z0 - 9 && c[1] < t.z0 + 265; });
-    function add(m, x, y, z, yaw, s, sy, tint, slot, way) { for (var i = 0; i < no.length; i++) if (Math.abs(no[i][0] - x) < no[i][2] && Math.abs(no[i][1] - z) < no[i][2]) return -1; return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
+    function add(m, x, y, z, yaw, s, sy, tint, slot, way) { if (y < 1 && SOLID[m] && m.indexOf('sigpost') !== 0 && m !== 'lamp' && m !== 'crook' && lane(x, z)) return -1; for (var i = 0; i < no.length; i++) if (Math.abs(no[i][0] - x) < no[i][2] && Math.abs(no[i][1] - z) < no[i][2]) return -1; return S.add(m, x, y, z, yaw, s, sy, tint, slot, way); }
     // the junctions first: their posts carry the lamps that would stand next to them
     var near = RP.Roads.N.length ? junctions(t) : [], posts = [];
     near.forEach(function (n) { posts = posts.concat(corner(n, add)); });
     each(2, function (x, y, z, yaw, v) {
+      var dk = RP.Roads.deck(x, z, 9); if (dk != null && dk > 2.5) { t.stLamps.push(x, dk - 1.2, z, v > 0.5 ? 3 : 0); return; }   // (under a raised road the light hangs from it: a post would come up through its lanes, as it did on the FDR Drive at 23rd Street)
       for (var i = 0; i < posts.length; i++) { var p = posts[i], d = Math.hypot(p.x - x, p.z - z); if (d < 7) { if (p.big && !p.lamp) { p.lamp = true; add('lampTop', p.x, 0.15, p.z, yaw); t.stLamps.push(p.x + Math.sin(yaw) * 2.28, 9.2, p.z + Math.cos(yaw) * 2.28, v > 0.5 ? 3 : 0); } if (d < 4.5 || p.big) return; } }
-      var old = !v && B.old(x, z); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
+      var at = B.beside(x, z); if (!at) { t.stLamps.push(x, 9.2, z, v > 0.5 ? 3 : 0); return; } x = at[0]; z = at[1]; var old = !v && B.old(x, z); add(old ? 'crook' : 'lamp', x, y, z, yaw); t.stLamps.push(x + Math.sin(yaw) * (old ? 1.05 : 2.28), old ? 6.55 : 9.2, z + Math.cos(yaw) * (old ? 1.05 : 2.28), old ? 1 : v > 0.5 ? 3 : 0); busy.push([x, z]);
     });
     each(1, function (x, y, z, yaw) { for (var A = T[1], n = 0; n < A.length && (A[n] !== x || A[n + 2] !== z); n += 6) if (Math.hypot(A[n] - x, A[n + 2] - z) < 6) return; add('hydrant', x, y, z, yaw); if (hh(x, z, 3) < 0.45) { var s = Math.sin(yaw), c = Math.cos(yaw); [-0.75, 0.75].forEach(function (o) { add('guardpipe', x + c * o + s * 0.1, y, z - s * o + c * 0.1, 0); }); } });
     each(4, function (x, y, z, yaw) { add('basket', x, y, z, yaw + hh(x, z, 1) * 6, 1, 1, P.tint.apply(null, hh(x, z, 2) < 0.7 ? [1, 1, 1] : [0.8, 0.85, 0.9])); });
