@@ -32,7 +32,7 @@
   function wheels(mm) { if (!K.car0() && !(mm.cars.ride && !mm.cars.ride.dead && K.off(mm.cars.ride) < 120)) { var c = K.curb(STREET); if (mm.cars.ride) K.put(mm.cars.ride, c); else K.car(mm, 'ride', 'saloon', c, '#5a4a3f'); } }
   var SAY = { edith: function () { K.now.end = 'edith'; }, hale: function () { K.now.end = 'hale'; }, lobby: function () { K.now.end = 'lobby'; } };
 
-  K.mission({ id: 'lost-property', num: 0, kind: 'side', giver: 'fenn', people: ['sentry', 'nyf18', 'nyf17', 'nym09', 'nyf06'], title: 'Lost Property', at: STREET, needs: ['dust-to-dust'], pay: 1200,
+  K.mission({ id: 'lost-property', num: 0, kind: 'side', giver: 'fenn', people: ['sentry', 'nyf18', 'nyf10', 'nym09', 'nyf06'], title: 'Lost Property', at: STREET, needs: ['dust-to-dust'], pay: 1200,
     blurb: 'Two of Hale\'s guards tell each other secrets in a corner of Grand Central, because nobody is near enough to hear. It is the wrong corner for that.',
     medals: [{ id: 'right', text: 'Described it right the first time', test: function (mm) { return mm.got && !mm.wrong; } }, { id: 'quiet', text: 'Out of the station, and nobody saw', test: function (mm) { return !mm.seen; } }],
     setup: function (mm) { mm.wrong = 0; mm.got = mm.seen = mm.heard = mm.ear = false; T.set('her', K.who() === 'mara'); T.set('wrong', false); },
@@ -66,8 +66,8 @@
         check: function (mm, dt) {
           if (!mm.men.marisol && K.to(K.curb(HOME)) < 60) {
             var c = K.curb(HOME), at = function (f, r) { return { x: c.x + Math.sin(c.yaw) * f - Math.cos(c.yaw) * r, y: c.y, z: c.z + Math.cos(c.yaw) * f + Math.sin(c.yaw) * r, yaw: c.yaw + Math.PI / 2 }; };
-            K.person(mm, 'marisol', at(3, 6.4)); K.person(mm, 'tenant0', at(5.2, 7), 'nym09'); K.person(mm, 'tenant1', at(0.8, 7.2), 'nyf06');
-            K.use(mm, 'give', function () { return mm.men.marisol && mm.men.marisol.pos; }, 'Hand over the letters', 0, function () { K.lock(true); K.face(mm.men.marisol); K.say(mm, 'end', { do: SAY, then: function () { mm.over = true; } }); }, function () { return !G.player.vehicle; });
+            K.person(mm, 'marisol', at(4.3, 9)); K.person(mm, 'tenant0', at(6, 9.8), 'nym09'); K.person(mm, 'tenant1', at(1.2, 9.9), 'nyf06');
+            K.use(mm, 'give', function () { return mm.men.marisol && mm.men.marisol.pos; }, 'Hand over the letters', 0, function () { var p = G.player, m = mm.men.marisol.pos; K.lock(true); p.yaw = Math.atan2(m.x - p.pos.x, m.z - p.pos.z); if (RP.Cam && RP.Cam.reset) { RP.Cam.reset(p); RP.Cam.yaw = p.yaw + 0.5; } K.face(mm.men.marisol); K.say(mm, 'end', { do: SAY, then: function () { mm.over = true; } }); }, function () { return !G.player.vehicle; });
           }
           if (!mm.men.marisol && !T.busy()) { K.fill(mm, dt, mm.n ? 26 : 6, 'ride' + Math.min(3, mm.n + 1)); if (mm.said['ride' + (mm.n + 1)]) mm.n++; }
           if (!mm.over) return false; K.lock(false); return true;
