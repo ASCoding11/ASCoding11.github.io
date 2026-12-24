@@ -108,10 +108,10 @@
       long.forEach(function (q) { var l = V.front(k, q[0], q[1]), n = Math.round((l - 1.4) / 4.3), i; if (blank(l)) return; for (i = 0; i <= n; i++) { var x = Math.max(0.45, Math.min(l - 0.45, 0.7 + i * (l - 1.4) / n)); V.slab(k, x - 0.42, x + 0.42, G + FH, H + (i % 4 ? 0.8 : 1.6), 0.22, 'lesP'); } });
     }, long.map(function (q) { return function (k) {
       var l = V.front(k, q[0], q[1]), bl = blank(l), n = bl ? 3 : Math.round((l - 1.4) / 4.3), w = (l - 1.4) / n, i, j, x, y = H - 0.4 - FH, z = bl ? 0.05 : 0.04;
-      function teeth(x) { for (var t = 0; t < 13; t++) { var u = 0.36 * Math.min(1, (t + 1) / 4); V.slab(k, x - u, x + u, H - 7.4 + t * 0.6, H - 7.1 + t * 0.6, (bl ? 0.08 : 0.3), 'lesT', { under: true }); } }
+      function teeth(x) { for (var t = 0; t < 13; t++) { var u = 0.36 * Math.min(1, (t + 1) / 4); var tz = bl ? 0.03 : 0.235; k.quad([x - u, H - 7.4 + t * 0.6, tz], [x + u, H - 7.4 + t * 0.6, tz], [x + u, H - 7.1 + t * 0.6, tz], [x - u, H - 7.1 + t * 0.6, tz], 'lesT', P0); } }
       if (bl) [0.5, 1.6, l * 0.36, l * 0.64, l - 1.6, l - 0.5].forEach(teeth); else for (i = 0; i <= n; i++) teeth(Math.max(0.45, Math.min(l - 0.45, 0.7 + i * w)));
       for (i = 0; i < n; i++) {
-        x = 0.7 + (i + 0.5) * w; if (bl) x = [l * 0.2, l / 2, l * 0.8][i]; V.slab(k, x - 1.6, x + 1.6, y + 0.62, y + 0.8, 0.16, 'lesT', { under: true }); for (j = -5; j < 6; j++) V.slab(k, x + j * 0.29 - 0.08, x + j * 0.29 + 0.08, y + 0.46, y + 0.62, 0.14, 'lesT', { under: true });
+        x = 0.7 + (i + 0.5) * w; if (bl) x = [l * 0.2, l / 2, l * 0.8][i]; V.slab(k, x - 1.6, x + 1.6, y + 0.62, y + 0.8, 0.16, 'lesT', { under: true }); for (j = -5; j < 6; j++) k.quad([x + j * 0.29 - 0.08, y + 0.46, 0.06], [x + j * 0.29 + 0.08, y + 0.46, 0.06], [x + j * 0.29 + 0.08, y + 0.62, 0.06], [x + j * 0.29 - 0.08, y + 0.62, 0.06], 'lesT', P0);
         if (!bl || i === 1) { V.slab(k, x - 1.35, x + 1.35, y - 0.42, y - 0.36, 0.07, 'lesT'); V.slab(k, x - 1.35, x + 1.35, y + 0.34, y + 0.4, 0.07, 'lesT'); for (j = -1; j < 2; j++) k.poly([[x + j * 0.75, y - 0.32, z], [x + j * 0.75 + 0.2, y, z], [x + j * 0.75, y + 0.32, z], [x + j * 0.75 - 0.2, y, z]], 'lesD', { n: [0, 0, 1] });
           for (j = 1; j < 5; j++) V.slab(k, x - 1.5, x + 1.5, G + j * FH + 0.75, G + j * FH + 0.92, 0.1, 'lesS', { under: true }); if ((i * 7 + Math.round(l)) % 3 === 0) k.box(x - 0.6, 0.25, 0.75, 0.6, G + (2 + i % 3) * FH + 0.95, G + (2 + i % 3) * FH + 1.45, 'lesC', { plain: true, under: true }); }
       }

@@ -907,5 +907,10 @@
 {"area": "chelsea", "name": "The Masonic Hall and its door, 23rd and Sixth", "at": [345, 2, 1766, 315, 14]},
 {"area": "chelsea", "name": "The general mail building, Ninth Avenue and 30th", "at": [-535, 2, 1190, 235, 16]},
 {"area": "chelsea", "name": "The mail building from the High Line's spur", "at": [-835, 11, 1190, 110, 6]},
+{"area": "lowereast", "name": "The painted corner of Division and Allen Street", "at": [1800, 2.5, 4522, 270, 18, 80]},
+{"area": "lowereast", "name": "East Broadway 43 to 59: mirror glass, the bank with two columns", "at": [1648, 2.5, 4706, 145, 18, 85]},
+{"area": "lowereast", "name": "Canal Street: the old cinema and its neighbours", "at": [1935, 2, 4435, 20, 14, 85]},
+{"area": "lowereast", "name": "Orchard Street: the draper's painted loft", "at": [1770, 3, 3880, 75, 22, 95]},
+{"area": "lowereast", "name": "Orchard Street: the hotel with the mint cornice", "at": [1787, 2, 3992, 90, 30, 90]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
