@@ -1012,5 +1012,14 @@
 {"area": "villages", "name": "The tavern on Minetta Lane, MacDougal Street", "at": [404, 2, 3318, 220, 14]},
 {"area": "villages", "name": "116-120 MacDougal Street", "at": [396, 2, 3358, 60, 16]},
 {"area": "villages", "name": "The banded corner, Avenue C and 7th Street", "at": [2322, 2, 3012, 300, 14]},
+{"area": "villages", "name": "40 Tenth Avenue, the cut glass corner", "at": [-845.8, 1.7, 2460.8, 131, 28]},
+{"area": "villages", "name": "Jackson Square, the glass waves of Greenwich Avenue", "at": [-262, 2, 2560, 18, 18]},
+{"area": "villages", "name": "The chemist's of 1902, Sixth Avenue at 8th Street", "at": [264.7, 1.7, 2894.0, 71, 20]},
+{"area": "villages", "name": "The farmhouse on Charles Street", "at": [-303, 1.7, 3164, 350, 8]},
+{"area": "villages", "name": "The white wooden house, Grove and Bedford", "at": [-99.7, 1.7, 3293.0, 352, 12]},
+{"area": "villages", "name": "40 Fifth Avenue's belfry", "at": [600, 45, 2690, 235, 14]},
+{"area": "villages", "name": "Folded glass on Perry Street", "at": [-528, 1.7, 3272, 60, 20]},
+{"area": "villages", "name": "Bowed windows on West 12th Street", "at": [440, 1.7, 2634, 0, 16]},
+{"area": "villages", "name": "The yellow wooden house on Charles Street", "at": [-356.0, 1.7, 3202.6, 173, 16]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

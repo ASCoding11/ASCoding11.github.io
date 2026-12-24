@@ -1,0 +1,144 @@
+870	40 10 AVENUE	built by hand after the photograph
+871	837 WASHINGTON STREET	built by hand after the photograph
+873	410 WEST 14 STREET	made darker
+874	57 GANSEVOORT STREET	already like the photograph
+875	19 9 AVENUE	photograph is 29-35 Ninth Avenue, which stands as it shows
+876	3 9 AVENUE	photograph shows another house or only a detail: nothing to go by
+877	52 GANSEVOORT STREET	photograph shows another house or only a detail: nothing to go by
+878	675 HUDSON STREET	look put right (fixes/villages.json)
+880	350 WEST 14 STREET	look put right (fixes/villages.json)
+881	345 WEST 13 STREET	look put right (fixes/villages.json)
+882	322 WEST 14 STREET	look put right (fixes/villages.json)
+883	317 WEST 13 STREET	built by hand after the photograph
+885	48 8 AVENUE	already like the photograph
+886	54 8 AVENUE	wall colour put right after the photograph
+888	122 GREENWICH AVENUE	built by hand after the photograph
+889	2 HORATIO STREET	wall colour put right after the photograph
+891	251 WEST 13 STREET	front built anew after the photograph
+892	242 WEST 14 STREET	photograph is the Labor Temple on East 14th Street, not this house
+894	245 WEST 13 STREET	already like the photograph
+897	239 WEST 13 STREET	already like the photograph
+898	228 WEST 13 STREET	already like the photograph
+899	226 WEST 13 STREET	already like the photograph
+900	208 WEST 13 STREET	front built anew after the photograph
+901	205 WEST 13 STREET	photograph shows another house or only a detail: nothing to go by
+903	202 WEST 14 STREET	wall colour put right after the photograph
+904	20 7 AVENUE	already like the photograph
+905	154 WEST 14 STREET	colours muted to the pale stone of the photograph
+906	161 WEST 13 STREET	already like the photograph
+907	158 WEST 13 STREET	already like the photograph
+908	169 WEST 12 STREET	wall colour put right after the photograph
+910	127 WEST 11 STREET	wall colour put right after the photograph
+911	112 WEST 14 STREET	already like the photograph
+912	110 WEST 14 STREET	already like the photograph
+913	108 WEST 14 STREET	already like the photograph
+915	525 AVENUE OF THE AMERICAS	photograph shows the corner that has been pulled down
+918	65 WEST 13 STREET	photograph greyer than ours: colour toned down, corner bays still missing
+919	58 WEST 14 STREET	already like the photograph
+920	78 WEST 12 STREET	already like the photograph
+921	56 WEST 14 STREET	already like the photograph
+922	55 WEST 13 STREET	wall colour put right after the photograph
+923	66 WEST 12 STREET	already like the photograph
+924	50 WEST 13 STREET	already like the photograph
+925	59 WEST 12 STREET	already like the photograph
+926	55 WEST 11 STREET	wall colour put right after the photograph
+928	34 WEST 14 STREET	photograph is Union Square, not this house
+929	45 WEST 12 STREET	already like the photograph
+930	48 WEST 12 STREET	already like the photograph
+931	41 WEST 12 STREET	wall colour put right after the photograph
+932	42 WEST 12 STREET	light front: left
+933	22 WEST 14 STREET	photograph shows another corner of 14th Street
+934	35 WEST 12 STREET	already like the photograph
+936	31 WEST 12 STREET	built by hand after the photograph
+937	37 WEST 12 STREET	built by hand after the photograph
+938	18 WEST 14 STREET	old photograph, built over since
+939	14 WEST 14 STREET	old photograph, built over since
+940	21 WEST 11 STREET	already like the photograph
+942	3 WEST 13 STREET	built by hand after the photograph
+943	6 WEST 14 STREET	photograph shows another corner of 14th Street
+944	12 WEST 12 STREET	old photograph, built over since
+945	60 5 AVENUE	built by hand after the photograph
+946	72 5 AVENUE	built by hand after the photograph
+947	68 5 AVENUE	photograph is the long loft beside it: not this house
+1007	81 HORATIO STREET	only its door: left
+1008	607 HUDSON STREET	brick made red like the photograph, white corner stones still missing
+1009	613 HUDSON STREET	white corner: left
+1010	299 WEST 12 STREET	brown-buff like the photograph
+1011	755 GREENWICH STREET	left as it is, red
+1012	11 8 AVENUE	photograph shows another house or only a detail: nothing to go by
+1013	15 8 AVENUE	photograph shows another house or only a detail: nothing to go by
+1014	17 8 AVENUE	photograph shows another house or only a detail: nothing to go by
+1015	19 8 AVENUE	photograph shows another house or only a detail: nothing to go by
+1016	21 8 AVENUE	photograph shows another house or only a detail: nothing to go by
+1017	23 8 AVENUE	photograph shows the pavement, the subway stair or a shop long gone
+1018	4 8 AVENUE	photograph is the tall flats at 1 Eighth Avenue, not this house
+1019	8 8 AVENUE	photograph shows the pavement, the subway stair or a shop long gone
+1020	22 8 AVENUE	photograph shows the pavement, the subway stair or a shop long gone
+1021	302 WEST 12 STREET	brick browner, like the photograph
+1022	413 BLEECKER STREET	photograph shows the pavement, the subway stair or a shop long gone
+1023	266 WEST 11 STREET	already like the photograph
+1024	29 BANK STREET	photograph shows the pavement, the subway stair or a shop long gone
+1025	66 PERRY STREET	already like the photograph
+1026	73 CHARLES STREET	wall colour put right: our painted reds were too brown
+1027	29 CHARLES STREET	grey-brown brick with its gable and white stone
+1028	150 WEST 11 STREET	wall colour put right: our painted reds were too brown
+1029	45 CHRISTOPHER STREET	brick browner, like the photograph
+1030	148 WEST 11 STREET	wall colour put right: our painted reds were too brown
+1031	180 WAVERLY PLACE	wall colour put right: our painted reds were too brown
+1032	141 WEST 10 STREET	wall colour put right
+1033	172 WAVERLY PLACE	wall colour put right: our painted reds were too brown
+1034	20 CHRISTOPHER STREET	wall colour put right: our painted reds were too brown
+1035	143 WAVERLY PLACE	wall colour put right: our painted reds were too brown
+1036	14 CHRISTOPHER STREET	built by hand after the photograph
+1037	14 GAY STREET	wall colour put right
+1038	1 CHRISTOPHER STREET	brick browner, like the photograph
+1039	113 WEST 10 STREET	already like the photograph
+1040	453 AVENUE OF THE AMERICAS	already like the photograph
+1041	101 WEST 10 STREET	wall colour put right: our painted reds were too brown
+1042	412 AVENUE OF THE AMERICAS	built by hand after the photograph
+1043	406 AVENUE OF THE AMERICAS	already like the photograph
+1044	450 AVENUE OF THE AMERICAS	already like the photograph
+1045	123 WAVERLY PLACE	photograph is a page of a census
+1046	62 WEST 9 STREET	wall colour put right: our painted reds were too brown
+1047	58 WEST 10 STREET	wall colour put right: our painted reds were too brown
+1048	52 WEST 9 STREET	wall colour put right: our painted reds were too brown
+1049	56 WEST 10 STREET	wall colour put right: our painted reds were too brown
+1050	38 WEST 9 STREET	already like the photograph
+1051	52 WEST 10 STREET	wall colour put right: our painted reds were too brown
+1052	50 WEST 10 STREET	already like the photograph
+1053	48 WEST 10 STREET	already like the photograph
+1054	49 WEST 9 STREET	stone street floor and door after the photograph
+1055	181 MACDOUGAL STREET	photograph shows a small theatre a few doors on
+1056	40 WEST 10 STREET	already like the photograph
+1057	30 WEST 9 STREET	already like the photograph
+1058	40 WEST 11 STREET	already like the photograph
+1059	24 WEST 10 STREET	already like the photograph
+1060	20 WEST 10 STREET	already like the photograph
+1061	18 WEST 10 STREET	wall colour put right: our painted reds were too brown
+1062	17 WEST 9 STREET	wall colour put right: our painted reds were too brown
+1063	16 WEST 9 STREET	wall colour put right: our painted reds were too brown
+1064	14 WEST 10 STREET	wall colour put right: our painted reds were too brown
+1065	11 WEST 10 STREET	front put right after the photograph
+1066	10 WEST 9 STREET	front put right after the photograph
+1067	24 5 AVENUE	already like it, or the photograph is of another house
+1068	36 5 AVENUE	photograph is of a house that stood here before
+1069	2 5 AVENUE	already like it, or the photograph is of another house
+1070	40 5 AVENUE	built by hand after the photograph
+1071	10 5 AVENUE	already like it, or the photograph is of another house
+1138	173 PERRY STREET	already like it, or the photograph is of another house
+1139	354 WEST 11 STREET	front put right after the photograph
+1140	166 PERRY STREET	built by hand after the photograph
+1141	159 CHARLES STREET	front put right after the photograph
+1142	133 CHARLES STREET	already like it, or the photograph is of another house
+1143	131 CHARLES STREET	front put right after the photograph
+1144	132 CHARLES STREET	white or yellow boards and shutters after the photograph
+1145	121 CHARLES STREET	built by hand after the photograph
+1146	137 CHRISTOPHER STREET	already like it, or the photograph is of another house
+1147	102 BEDFORD STREET	already like it, or the photograph is of another house
+1148	17 GROVE STREET	white or yellow boards and shutters after the photograph
+1149	335 BLEECKER STREET	already like it, or the photograph is of another house
+1150	90 BEDFORD STREET	street front red with blue awnings after the photograph
+1151	84 CHRISTOPHER STREET	already like it, or the photograph is of another house
+1152	74 GROVE STREET	already like it, or the photograph is of another house
+1153	25 BARROW STREET	already like it, or the photograph is of another house
+1154	281 BLEECKER STREET	already like it, or the photograph is of another house
