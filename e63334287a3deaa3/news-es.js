@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Start Canvas Wrapped from your phone": "Empieza Canvas Wrapped desde tu teléfono",
+    "Found Canvas Wrapped on your phone? A new button sends the link to your computer, where you make your story.": "¿Encontraste Canvas Wrapped en tu teléfono? Un botón nuevo envía el enlace a tu computadora, donde haces tu historia.",
+    "Open Canvas Wrapped": "Abrir Canvas Wrapped",
     "Easier taps on the main pages": "Toques más fáciles en las páginas principales",
     "The logo, the home page's See all links and the close button on tips are now easy to hit with a thumb.": "El logo, los enlaces para ver todo de la página de inicio y el botón para cerrar los consejos ahora son fáciles de tocar con el pulgar.",
     "The small grey words on the home page are darker in Light, so they're easier to read.": "Las palabras grises pequeñas de la página de inicio son más oscuras en el modo claro, así se leen mejor.",
