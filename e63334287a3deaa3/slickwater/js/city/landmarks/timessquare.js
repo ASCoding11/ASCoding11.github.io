@@ -30,7 +30,8 @@
   S('tsLouvre', { kind: 2, bay: 3, fh: 0.5, h: 0.24, w: 1, mw: 0.12, tex: 'stucco', wall: '#8f9498', sp: '#4b5054', mu: '#a5aaad', metal: 0.5, rough: 0.5 });
   S('tsBall', { kind: 1, bay: 0.55, fh: 0.55, w: 0.5, h: 0.5, sill: 0.02, n: 1, dep: 0.02, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#dfe8f0', mu: '#dfe8f0', gl: '#e8f2ff', f0: 0.5, bl: 0, lit: 12, e: 0, metal: 0.8, rough: 0.2, grit: 0 });
 
-  var scr = function (P, y0, y1, o) { return RP.Screens ? RP.Screens.add(P, y0, y1, o) : null; };
+  // (hush: a building that comes and goes with its square is being built; its signs are in the list since the start, see lateSigns)
+  var hush = false, scr = function (P, y0, y1, o) { return RP.Screens && !hush ? RP.Screens.add(P, y0, y1, o) : null; };
   // the light of the screens on a wall
   var LIT = ['#c9a8d8', 0.55, 0.0, 6, 62, 1], WARM = ['#ffc888', 0.5, 0.05, 4, 40, 1];
   // points along an arc: middle, radius, from and to (degrees; 0 looks uptown, 90 east), how many pieces
@@ -521,7 +522,7 @@
     var sh = m1 - m0 - 0.52; sg([l, F + d, r2, F + d], m0 + 0.26, m1 - 0.26, { kind: 'glow', c: typeof t.c === 'string' ? t.c : '#7a1420', off: 0.03, rim: 0, k: 0.7 }); var sw = Math.min(mw, sh * 8.2) / 2; sg([mid - sw, F + d, mid + sw, F + d], m0 + 0.26, m1 - 0.26, { kind: 'sign', s: t.show, off: 0.06, rim: 0, k: 1.15 });
     [[l, F + 0.1, l, F + d - 0.05], [r2, F + d - 0.05, r2, F + 0.1]].forEach(function (q) { sg(q, m0 + 0.26, m1 - 0.26, { kind: 'poster', ads: [t.ad], off: 0.05, rim: 0 }); });
     var nh = Math.min(1.15, mw / 9), nw = nh * 4; sg([mid - nw, F + d - 0.5, mid + nw, F + d - 0.5], m1 + 0.05, m1 + 0.05 + nh, { kind: 'sign', s: t.s, cut: true, off: 0.05, rim: 0, k: 1.4 });
-    var pc = function (u, y, q) { return [xc + ca * u + sa * q, y, zc - sa * u + ca * q]; }; if (RP.Screens) RP.Screens.piece(pc(l + 0.1, m0 - 0.03, F), pc(r2 - 0.1, m0 - 0.03, F), pc(r2 - 0.1, m0 - 0.03, F + d - 0.1), pc(l + 0.1, m0 - 0.03, F + d - 0.1), { kind: 'bulbs', c: '#c08a40', b: 0.55, off: 0, rim: 0, k: 1.1 });
+    var pc = function (u, y, q) { return [xc + ca * u + sa * q, y, zc - sa * u + ca * q]; }; if (RP.Screens && !hush) RP.Screens.piece(pc(l + 0.1, m0 - 0.03, F), pc(r2 - 0.1, m0 - 0.03, F), pc(r2 - 0.1, m0 - 0.03, F + d - 0.1), pc(l + 0.1, m0 - 0.03, F + d - 0.1), { kind: 'bulbs', c: '#c08a40', b: 0.55, off: 0, rim: 0, k: 1.1 });
     // the sign over the street
     if (t.bl) { var q = a + W * (t.bu == null ? 0.5 : t.bu), by = m1 + 1.7, bh = Math.min(10, H - by - 0.4), bw = bh / 8 < 1.1 ? 1.1 : bh / 7; k.box(q, F + 0.5 + bw / 2, 0.42, bw + 0.3, by - 0.15, by + bh + 0.15, 'tsDark', { under: true }); [[q - 0.21, F + 0.5, q - 0.21, F + 0.5 + bw], [q + 0.21, F + 0.5 + bw, q + 0.21, F + 0.5]].forEach(function (e) { sg(e, by, by + bh, { kind: 'sign', s: 't:' + t.bl, off: 0.05, rim: 0, k: 1.3 }); }); sg([q - 0.16, F + 0.65 + bw, q + 0.16, F + 0.65 + bw], by, by + bh, { kind: 'bulbs', c: '#5a3208', b: 0.3, off: 0.03, rim: 0 }); k.box(q, F + 0.25, 0.12, 0.6, by + bh * 0.2, by + bh * 0.2 + 0.12, 'tsSteel', { plain: true }); k.box(q, F + 0.25, 0.12, 0.6, by + bh * 0.8, by + bh * 0.8 + 0.12, 'tsSteel', { plain: true }); }
     k.at();
@@ -634,7 +635,12 @@
     k.lathe(x, z, [[0.03, h - 0.05], [0.13, h + 0.2], [0.09, h + 0.45], [0, h + 0.75]], 7, 'flame'); k.solid(x, z, 0.5, 0.5, 0, h);
   }
   // the block of 42nd Street itself stands in fortysecond.js, which builds with these
-  L.ts = { scr: scr, shops: shops, solid: solid, box: box, doors: doors, bladeZ: bladeZ, wayIn: wayIn, candle: candle, strut: strut, ring: ring, WARM: WARM, LIT: LIT };
+  // Signs of what comes and goes with its square (local: true). RP.Screens wants every sign before the first picture, long before those buildings are there, or their marquees stay black: so all of them are
+  // gone through once at the start, with hands that build nothing, for their signs alone. o.signs = true says that a local landmark has some
+  var NOTHING = function () { return []; }, hands = window.Proxy && new Proxy({}, { get: function (t, n) { return n === 'n' || n === 'flood' || n === 'm' ? null : NOTHING; }, set: function () { return true; } });
+  function late(list) { list.forEach(function (o) { if (!o || !o.local || o.signs) return; var shell = o.shell; o.signs = shell; o.shell = function (k) { hush = true; try { shell(k); } finally { hush = false; } }; }); }
+  L.add('lateSigns', { x: -160, z: -20, near: 10, high: 3, cut: [], shell: function (k) { k.box(-131, 55, 0.2, 0.2, -0.3, -0.1, 'tsDark', { plain: true }); L.list.forEach(function (o) { if (o.signs) o.signs(hands); }); } });
+  L.ts = { late: late, scr: scr, shops: shops, solid: solid, box: box, doors: doors, bladeZ: bladeZ, wayIn: wayIn, candle: candle, strut: strut, ring: ring, WARM: WARM, LIT: LIT };
   S('tsGold', { kind: 0, tex: 'stucco', wall: '#c99a3a', metal: 0.7, rough: 0.35, grit: 0.15 });
   // a great golden hand, palm up over the sidewalk, that holds the sign
   function hand(k, x, z, y) { k.flood = WARM; k.at(x, z, 0); k.lathe(0, 0, [[0.95, y], [0.9, y + 2], [1.15, y + 3.4], [1.5, y + 4.6], [1.45, y + 5.6], [0.9, y + 6.1], [0, y + 6.2]], 10, 'tsGold'); [[-1.35, 3.1, 0.28], [-0.5, 3.8, 0.3], [0.4, 3.6, 0.3], [1.2, 2.9, 0.26]].forEach(function (f) { k.tube([[f[0], y + 5.3, 0], [f[0] * 1.15, y + 5.6 + f[1] * 0.5, -0.1], [f[0] * 1.2, y + 5.6 + f[1], -0.7]], f[2] * 1.25, 7, 'tsGold'); }); k.tube([[1.2, y + 3.6, 0], [2.2, y + 4.9, -0.2], [2.5, y + 6.3, -0.4]], 0.4, 7, 'tsGold'); k.at(); k.flood = null; }
@@ -899,7 +905,7 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
       // one board as wide as the house over a black sign with its name; south of it the brick front with yellow awnings, a hoarding on the roof
       k.prism([-66.9, -460.9, -64.5, -428.5, -63.4, -428.5, -65.8, -460.9], 8.4, 20.4, 'tsDark', { top: 'tsDark' }); scr([-67.1, -460.7, -64.7, -428.7], 8.7, 20.1, { ads: ['chowder', 'automat'], t: 14 }); for (var w = 0; w < 9; w++) { var wx = -67.6 + w * 0.27, wz = -459 + w * 3.6; k.box(wx - 0.6, wz, 1.4, 0.08, 20.6, 20.7, 'tsDark', { plain: true, under: true }); k.box(wx - 1.3, wz, 0.4, 0.7, 20.45, 20.7, 'tsSteel', { plain: true, under: true }); }
       k.prism([-70.2, -460, -68.6, -438, -65, -438, -66.6, -460], 4.6, 8.2, 'tsDark', { top: 'tsDark' }); var l = [-66.6, -460, -70.2, -460, -68.6, -438, -65, -438]; scr(l, 4.6, 4.9, { kind: 'bulbs', c: '#5a3208', b: 0.26, off: 0.06, rim: 0 }); scr([-70.1, -458.6, -68.7, -439.4], 5, 8, { kind: 'sign', s: 'AUTUMN GARDEN', off: 0.08, rim: 0, k: 1.4 }); scr([-67, -460, -70, -460], 5, 8, { kind: 'poster', ads: ['chowder'], off: 0.08, rim: 0 }); scr([-68.4, -438, -65.4, -438], 5, 8, { kind: 'poster', ads: ['chowder'], off: 0.08, rim: 0 }); scr([-68.4, -437.9, -65.4, -437.9], 8.3, 9.1, { kind: 'sign', s: 'AUTUMN GARDEN', off: 0.05, rim: 0, k: 1.3 });
-      if (RP.Screens) RP.Screens.piece([-70.1, 4.57, -459.9], [-68.5, 4.57, -438.1], [-64.6, 4.57, -438.1], [-66.4, 4.57, -459.9], { kind: 'bulbs', c: '#c08a40', b: 0.55, off: 0, rim: 0, k: 1.1 });
+      if (RP.Screens && !hush) RP.Screens.piece([-70.1, 4.57, -459.9], [-68.5, 4.57, -438.1], [-64.6, 4.57, -438.1], [-66.4, 4.57, -459.9], { kind: 'bulbs', c: '#c08a40', b: 0.55, off: 0, rim: 0, k: 1.1 });
       k.quad([-64.75, 5, -427.8], [-63.5, 5, -413.5], [-63.5, 13, -413.5], [-64.75, 13, -427.8], 'wgWin'); [6.6, 10.6].forEach(function (y) { [-424.2, -417.2].forEach(function (z) { var x = -64.1 + (z + 420) * 0.08; k.quad([x - 0.1, y + 2.1, z - 2.7], [x - 0.1, y + 2.1, z + 2.7], [x - 1.3, y + 1.2, z + 2.7], [x - 1.3, y + 1.2, z - 2.7], 'tsFlY', { plain: true }); k.quad([x - 1.3, y + 1.2, z - 2.7], [x - 1.3, y + 1.2, z + 2.7], [x - 1.3, y + 0.95, z + 2.7], [x - 1.3, y + 0.95, z - 2.7], 'tsFlY', { plain: true }); }); });
       k.prism([-63.6, -426.4, -62.9, -415, -62, -415, -62.7, -426.4], 13.6, 22.4, 'tsDark', { top: 'tsDark' }); scr([-63.7, -426.2, -63, -415.2], 14, 22.2, { ads: 'calm', t: 12 }); k.box(-64.2, -414.2, 1.7, 0.42, 5, 13, 'tsDark'); [[-65.1, -413.98, -63.5, -413.98], [-63.5, -414.42, -65.1, -414.42]].forEach(function (e) { scr(e, 5.2, 12.8, { kind: 'sign', s: 't:DINER', off: 0.05, rim: 0, k: 1.3 }); });
       // its back on Seventh: the plain brick wall of the stage house, with piers, posters in frames and iron stairs from the fly floor (how it is shared out is a guess)
@@ -1143,7 +1149,7 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
       k.prism([19.9, -598, 21.6, -586.3, 20.95, -579.1, 28, -580.5, 28, -582, 23, -581.5, 23.5, -586.5, 21.5, -597.5], 15.6, 138.7, 'h811P', { top: 'tsRoof' });
       k.flood = ['#ffe2b8', 0.45, 0.1, 5, 70, 1]; k.prism(A, 5.4, 15.2, 'h811P', { top: 'tsRoof' }); k.prism(G, 15.2, 60, 'h811', { top: 'tsRoof' }); k.prism(W, 60, 138.7, 'h811', { top: 'tsRoof' }); k.flood = null; k.prism([33.7, -600, 36.4, -584.8, 56.3, -589.8, 93.8, -590, 93.5, -602.4, 55.9, -602.3], 138.7, 151.3, 'h811P', { top: 'tsRoof' });
       // the way in from the avenue: a long canopy full of bulbs, the name over it and on edge
-      k.box(11.4, -612, 7.4, 26, 5.2, 6.3, 'tsDark', { top: 'tsRoof', under: true }); scr([7.7, -625, 7.7, -599], 5.3, 6.2, { kind: 'glow', c: '#ffd9a0', off: 0.04, rim: 0, k: 0.9 }); if (RP.Screens) RP.Screens.piece([8, 5.17, -624.6], [8, 5.17, -599.4], [14.8, 5.17, -599.4], [14.8, 5.17, -624.6], { kind: 'bulbs', c: '#c08a40', b: 0.6, off: 0, rim: 0, k: 1.1 });
+      k.box(11.4, -612, 7.4, 26, 5.2, 6.3, 'tsDark', { top: 'tsRoof', under: true }); scr([7.7, -625, 7.7, -599], 5.3, 6.2, { kind: 'glow', c: '#ffd9a0', off: 0.04, rim: 0, k: 0.9 }); if (RP.Screens && !hush) RP.Screens.piece([8, 5.17, -624.6], [8, 5.17, -599.4], [14.8, 5.17, -599.4], [14.8, 5.17, -624.6], { kind: 'bulbs', c: '#c08a40', b: 0.6, off: 0, rim: 0, k: 1.1 });
       [-624, -612, -600].forEach(function (z) { k.box(8.4, z, 0.3, 0.3, 0, 5.2, 'tsSteel', { plain: true }); }); scr([14.8, -620, 14.8, -604], 8, 12, { kind: 'sign', s: 'HOTEL', off: 0.25, k: 1.3 }); scr([24, -578.6, 21.4, -579.8, 20.6, -590], 128, 131, { kind: 'glow', c: '#ffd9a0', off: 0.2, rim: 0, k: 0.8 });
     }
   });
@@ -1276,4 +1282,5 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
   });
   // Close work of a few hundred triangles is not worth a mesh of its own (two or three draw calls each, all at once round the square): it belongs to the building
   ['paramount', 'oneTimes', 'shubertAlley', 'passage41', 'hotelsEighth'].forEach(function (id) { var o = L.by[id], F = o && [].concat(o.detail || []), shell = o && o.shell; if (!o || !F.length || !shell) return; o.detail = null; o.shell = function (k) { shell(k); k.at(); F.forEach(function (f) { f(k); k.at(); }); }; });
+  late(L.list.filter(function (o) { return /^(theatre(s|Row)|lyceum|restaurantRow)/.test(o.id); }));
 })();
