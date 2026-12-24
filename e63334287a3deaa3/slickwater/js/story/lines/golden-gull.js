@@ -565,6 +565,7 @@ odell phone: I'm not scared of HEIGHTS. Heights stay where they are.
 [wait 1.5]
 odell: All my life in this city, and I've never been on it.
   > Toda la vida en esta ciudad y nunca me había subido.
+[do inside]
 nell: You said it was for tourists.
   > Decías que era para turistas.
 odell: It IS for tourists. Look at it.
@@ -572,6 +573,7 @@ odell: It IS for tourists. Look at it.
 [wait 1.6]
 odell: ... It's pretty good.
   > ... Está bastante bien.
+[do inside]
 nell: I brought Walter. He always said he'd ride it the day the car broke down.
   > Traje a Walter. Siempre dijo que se subiría el día que se descompusiera el auto.
 odell: The car never broke down.
@@ -579,8 +581,10 @@ odell: The car never broke down.
 [wait 1.8]
 jonah: Is it supposed to swing like that?
   > ¿Es normal que se columpie así?
+[do mara]
 mara: Don't ask it questions.
   > No le hagas preguntas.
+[do odell]
 odell: All right. Hand her over. Hello, you ugly thing.
   > Bueno. Pásamela. Hola, fea.
 nell: He means the gull, Jonah.
@@ -588,11 +592,13 @@ nell: He means the gull, Jonah.
 [wait 0.8]
 odell: Base unscrews. I never knew that. All that time I had the wrong end of it.
   > La base se desatornilla. Nunca lo supe. Siempre la agarré por el lado equivocado.
+[do mara]
 mara: It's a key. Flat. Number 219. No name on it.
   > Es una llave. Plana. Número 219. Sin nombre.
 jonah: What does it open?
   > ¿Qué abre?
 [wait 1.2]
+[do inside]
 nell: Why's everyone looking at the tin?
   > ¿Por qué todos miran la lata?
 jonah: Force of habit.
@@ -602,6 +608,7 @@ jonah: Force of habit.
 {?bear} mara: He had exact change.
   > Traía cambio exacto.
 [wait 1]
+[do away]
 jonah: What do we do when we get there?
   > ¿Qué hacemos cuando lleguemos?
 odell: Ride back.

@@ -159,11 +159,11 @@
   S.build = function () {
     var mat = S.mat = new T.ShaderMaterial({
       uniforms: S.U, side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
-      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
+      vertexShader: 'varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p.xyww; }',
       fragmentShader: S.GLSL + '\n' + S.HAZE_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec3 c = skyAt(d, 0.0);\n c = mix(c, hazeAt(d), (1.0 - uSky.w) * (1.0 - exp(-uHazeRing[32].z * uHazeRing[32].x / (uHazeRing[32].y * max(d.y, 0.004)))));\n c = mix(c, uGround, uSky.w * smoothstep(0.03, -0.09, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
     S.dome = new T.Mesh(new T.SphereGeometry(1, 32, 16), mat);
-    S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = -10;
+    S.dome.scale.setScalar(1000); S.dome.frustumCulled = false; S.dome.renderOrder = 0.5;   // (after all that is solid: it fills what is left)
     R.scene.add(S.dome);
     S.pmrem = new T.PMREMGenerator(R.renderer);
   };

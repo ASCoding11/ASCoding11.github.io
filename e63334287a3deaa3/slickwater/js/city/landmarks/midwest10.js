@@ -12,9 +12,13 @@
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   S('wtRoll', { kind: 2, bay: 0, fh: 0.3, h: 0.1, mw: 0, wall: '#7b7e7e', sp: '#4b4d4d', tex: 'stucco', e: 0 }); S('wtRail', { kind: 0, tex: 'stucco', wall: '#aebcc0', metal: 0.2, rough: 0.2, grit: 0.1 }); S('wtSlab', { kind: 0, tex: 'stucco', wall: '#b9b7b0', rough: 0.8 }); S('wtFoot', { kind: 1, bay: 4.4, fh: 4.8, w: 4, h: 3.6, sill: 0.3, n: 2, mw: 0.08, dep: 0.2, fr: 0.06, tex: 'stone', wall: '#8f8d87', mu: '#3a3d40', bl: 0.3, lit: 1.6, e: 0.4 });
   // the walls: one style for each material, use and look (0 plain rows, 1 dark panels between the windows of a bay, 2 long bands)
+  // before the war: single sashes with many panes, a foot of limestone, stone lines and edges
+  function old(c) { return c[4] > 1850 && c[4] < 1946 && !c[6]; }
+  S('wtLime', { kind: 0, tex: 'stone', wall: '#c3b79f', jw: 1.4, jh: 0.7 });
   function style(c, use, look) {
-    var n = 'wt' + c[5] + use + look, w = c[8], sp = c[9], stone = c[7]; if (HAVE[n]) return n; HAVE[n] = 1; stone = /brick|stone|stucco/.exec(stone); stone = stone ? stone[0] : 'stone';
-    if (c[6]) S(n, { kind: 1, bay: look === 1 ? 3 : 1.55, fh: 3.2, w: look === 1 ? 2.86 : 1.46, h: look === 2 ? 2.2 : 2.55, sill: look === 2 ? 0.7 : 0.4, n: look === 1 ? 2 : 1, mw: 0.06, dep: 0.08, px: 1, py: look === 1 ? 2 : 1, fr: 0.045, tex: 'stucco', wall: w, sp: w, mu: w, metal: 0.12, rough: 0.45, grit: 0.35, bl: use === 'o' ? 0.2 : 0.34, f0: 0.11, e: 0.05 });
+    var n = 'wt' + c[5] + use + look + (old(c) ? 'V' : ''), w = c[8], sp = c[9], stone = c[7]; if (HAVE[n]) return n; HAVE[n] = 1; stone = /brick|stone|stucco/.exec(stone); stone = stone ? stone[0] : 'stone';
+    if (old(c)) { S(n, { kind: 1, bay: use === 'o' ? 2.4 : 2.7, fh: 3.1, w: 1.15, h: 1.8, sill: 0.8, n: 1, mw: 0, dep: 0.2, px: 2, py: 4, fr: 0.05, tex: stone, wall: w, sp: sp, mu: look === 1 ? '#3d423d' : '#cfc9ba', bl: 0.5, e: 0.8 }); S(n + 'F', { tex: 'stone', wall: '#c3b79f', jw: 1.4, jh: 0.7 }, n); }
+    else if (c[6]) S(n, { kind: 1, bay: look === 1 ? 3 : 1.55, fh: 3.2, w: look === 1 ? 2.86 : 1.46, h: look === 2 ? 2.2 : 2.55, sill: look === 2 ? 0.7 : 0.4, n: look === 1 ? 2 : 1, mw: 0.06, dep: 0.08, px: 1, py: look === 1 ? 2 : 1, fr: 0.045, tex: 'stucco', wall: w, sp: w, mu: w, metal: 0.12, rough: 0.45, grit: 0.35, bl: use === 'o' ? 0.2 : 0.34, f0: 0.11, e: 0.05 });
     else if (use === 'o') S(n, { kind: 1, bay: 5.6, fh: 3.8, w: 5.2, h: 1.9, sill: 0.95, n: 4, mw: 0.09, dep: 0.2, px: 1, py: 1, fr: 0.05, tex: stone, wall: w, sp: sp, mu: '#4a4c4c', bl: 0.45, e: 0.7 });
     else S(n, { kind: 1, bay: look === 2 ? 4.6 : use === 'h' ? 3.3 : 3.6, fh: 3, w: look === 2 ? 3.4 : use === 'h' ? 1.75 : 2.15, h: 1.65, sill: 0.8, n: look === 2 ? 3 : 2, mw: 0.08, dep: 0.16, px: 1, py: 1, fr: 0.05, span: look === 1 ? 1 : 0, tex: stone, wall: w, sp: look === 1 ? '#77736b' : sp, mu: '#55585a', bl: 0.5, e: 0.8 });
     S(n + 'P', { kind: 0 }, n); return n;
@@ -39,16 +43,16 @@
       shell: function (k) {
         T.forEach(function (t, i) {
           var P = t[2], y0 = t[0], y1 = t[1], A = size(P), cap = i && (A < 130 || y1 - y0 < 5) && y1 > top - 14; V.hard(k, P, y0, y1); V.rim(k, P, y1);
-          if (!y0) { k.prism(P, 0, g, F.length ? w + 'P' : 'wtFoot', { fl: 1 }); y0 = g; if (y1 - y0 < 1) { k.cap(P, y1, 'gravel'); return; } }
-          if (cap) k.prism(P, y0, y1, h % 2 ? 'wtRoll' : w + 'P', { fl: h % 2 ? Math.max(1, Math.round((y1 - y0) / 0.3)) : 1 }); else k.prism(P, y0, y1, w, { fl: Math.max(1, Math.round((y1 - y0) / fh)) });
-          k.cap(P, y1, 'gravel'); if (A > 60) k.parapet(P, y1, cap ? 0.4 : 1.1, w + 'P', 0.25);
+          if (!y0) { k.prism(P, 0, g, !F.length ? 'wtFoot' : old(c) ? 'wtLime' : w + 'P', { fl: 1 }); y0 = g; if (y1 - y0 < 1) { k.cap(P, y1, 'gravel'); return; } }
+          if (cap) k.prism(P, y0, y1, h % 2 ? 'wtRoll' : w + 'P', { fl: h % 2 ? Math.max(1, Math.round((y1 - y0) / 0.3)) : 1 }); else if (old(c) && y0 === g && y1 > 24) { var b = 2 * fh; k.prism(P, g, g + b, w + 'F', { fl: 2 }); k.prism(P, g + b, y1, w, { fl: Math.max(1, Math.round((y1 - g - b) / fh)) }); k.cornice(P, g + b - 0.3, [[0, 0], [0.35, 0.3], [0.35, 0.7], [0, 0.9]], 'wtLime'); if (y1 > 34) k.cornice(P, y1 - 2 * fh - 0.2, [[0, 0], [0.22, 0.1], [0.22, 0.45], [0, 0.5]], 'wtLime'); } else k.prism(P, y0, y1, w, { fl: Math.max(1, Math.round((y1 - y0) / fh)) });
+          k.cap(P, y1, 'gravel'); if (A > 60) { k.parapet(P, y1, cap ? 0.4 : 1.1, w + 'P', 0.25); if (old(c) && !cap) k.cornice(P, y1 + 0.7, [[0, 0], [0.25, 0.1], [0.25, 0.45], [0, 0.45]], 'wtLime'); }
         });
         // what stands on the highest roof when the City's model has nothing there
         var t = T[T.length - 1], A = size(t[2]), m = mid(t[2]), a = Math.sqrt(A) * 0.17; if (A > 170 && V.inside(t[2], m[0], m[1])) { k.box(m[0], m[1], a * 2, a * 1.5, t[1], t[1] + 4.2, h % 3 ? w + 'P' : 'wtRoll', { plain: h % 3 > 0, top: 'gravel' }); if (h % 5 < 2 && !c[6]) D.tank(k, m[0], m[1], t[1] + 4.2, 1.8); }
       },
       detail: [function (k) {
-        if (F.length) E.shopDraw(k, id, w + 'P', c[6]); F.forEach(function (f, i) {
-          k.at(f[1], f[2], FACE[f[0]], 0); var l = f[3], x; V.slab(k, -l / 2, l / 2, g, g + 0.35, 0.3, w + 'P', { under: true });
+        if (F.length) E.shopDraw(k, id, old(c) ? 'wtLime' : w + 'P', c[6]); F.forEach(function (f, i) {
+          k.at(f[1], f[2], FACE[f[0]], 0); var l = f[3], x; V.slab(k, -l / 2, l / 2, g, g + 0.35, 0.3, old(c) ? 'wtLime' : w + 'P', { under: true });
           if (i !== way) return; x = l * (0.34 + h % 4 * 0.1) - l / 2; var n = use === 'h' ? INNS[h % INNS.length] : use === 'r' ? NAMES[h % NAMES.length] : c[0].split(' ')[0], s = use === 'o' ? 0.7 : Math.min(0.46, 5.4 / V.width(n, 1)); V.text(k, n, x, g + 0.55, s, 0.12, c[6] ? 'vWhite' : 'vBlack', { w: 1.2 });
           // a hotel hangs its name out over the sidewalk
           if (use === 'h') { var u = x + (x > 0 ? -1 : 1) * Math.min(5, l * 0.3); V.slab(k, u - 0.14, u + 0.14, 8, 17, 1.7, 'vBlack', { z0: 0.35, under: true }); 'HOTEL'.split('').forEach(function (q, j) { [[-1, -0.16], [1, 0.16]].forEach(function (d) { var X = f[1] + Math.cos(FACE[f[0]]) * (u + d[1]) + Math.sin(FACE[f[0]]) * 1.02, Z = f[2] - Math.sin(FACE[f[0]]) * (u + d[1]) + Math.cos(FACE[f[0]]) * 1.02; k.at(X, Z, FACE[f[0]] + d[0] * Math.PI / 2, 0); V.text(k, q, 0, 15.2 - j * 1.7, 1.15, 0.02, 'neonWarm', { neon: 0.05 }); }); k.at(f[1], f[2], FACE[f[0]], 0); }); }

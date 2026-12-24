@@ -24,10 +24,13 @@
   function only(x, z, q) { for (var i = 0; i < ONLY.length; i++) { var o = ONLY[i]; if (x > o[0] && x < o[1] && z > o[2] && z < o[3]) return o[4][Math.floor(q * o[4].length)]; } return null; }
   function hash(x, z) { var n = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return n - Math.floor(n); }
   function choose(r) { r *= sum; for (var i = 0; i < kinds.length; i++) { r -= MIX[kinds[i]]; if (r < 0) return kinds[i]; } return kinds[0]; }
+  // (on a drive or a ramp nobody parks in a lane: ten stood along the ramp by East 16th Street)
+  function driven(x, z, yaw) { var B = RP.Props, s = Math.sin(yaw) * 1.8, c = Math.cos(yaw) * 1.8, i, h; if (!B || !B.lane) return false; for (i = -1; i < 2; i++) { h = B.lane(x + s * i, z + c * i, 1.65); if (h && (h.e.kind !== 'street' || h.e.name === 'FDR Drive')) return true; } return false; }
   function tileIn(t) {
     var A = t.props && t.props[3]; if (!A || !kinds.length || all[t.k]) return; var n = A.length / 6, L = [];
     for (var i = 0; i < n; i++) { var x = A[i * 6], z = A[i * 6 + 2], id = Math.round(x * 4) + '_' + Math.round(z * 4); if (taken[id] || t.kinds && t.kinds[Math.floor((z - t.z0) * 2) * 512 + Math.floor((x - t.x0) * 2)] === 15) continue;   // (15: water; six stood in the Lake)
        var r = hash(x, z), q = hash(z, x), k = only(x, z, q) || choose(r), yaw = A[i * 6 + 3] + (q - 0.5) * 0.045 + (k === 'scooter' ? 0.95 : 0);   // (a scooter stands at a slant to the kerb)
+      if (driven(x, z, yaw)) continue;
       L.push({ x: x + (q - 0.5) * 0.16, y: A[i * 6 + 1], z: z + (r - 0.5) * 0.16, yaw: yaw, k: k, r: r, q: q, id: id, h: null, box: null, t: t.k, gone: false }); }
     L.forEach(function (c) { if (!C.has(c.k)) { c.want = c.k; c.lean = c.k === 'scooter' ? 0.95 : 0; c.k = first(c.q); c.yaw -= c.lean; } });
     all[t.k] = { t: t, L: L, at: 0 }; tiles.push(all[t.k]); P.n += L.length;

@@ -179,9 +179,9 @@
 
   // ------------------------------------------------------------------ the meter
   function feel(m, dt) {
-    var tl = m.tl, p = G.player, k = tl.mark, talking = m.step === 4, rise = 0, top = 0, why = '', d = far(p.pos, k.pos), run = p.speed > 2.6 || !!p.vehicle, gun = !RP.Weapons.DEFS[p.cur].melee || p.aiming, she = her(m);
+    var tl = m.tl, p = G.player, k = tl.mark, talking = m.step === 4, rise = 0, top = 0, why = '', wary = tl.w > 1 && m.step < 4 && tl.mark === tl.him, near = wary ? BT.WARY : 6, d = far(p.pos, k.pos), run = p.speed > 2.6 || !!p.vehicle, gun = !RP.Weapons.DEFS[p.cur].melee || p.aiming, she = her(m);
     function add(v, text) { rise += v; if (v > top) { top = v; why = text; } }
-    thin(tl); tl.bump = Math.max(0, (tl.bump || 0) - dt);
+    thin(tl); tl.bump = Math.max(0, (tl.bump || 0) - dt); tl.noteT = Math.max(0, (tl.noteT || 0) - dt);
     if ((tl.lk -= dt) <= 0) {
       tl.lk = 0.1; tl.eyes = [];
       (m.step === 3 || m.step === 4 || m.step === 5 ? [tl.him, tl.aud] : [tl.him]).forEach(function (e) { e.spy = !e.gone && e.mode !== 'bolt' ? sees(e, p) : 0; if (e.spy) tl.eyes.push(e); });
@@ -197,11 +197,11 @@
     });
     // ---- right behind them, or running up
     if (!k.gone && !tl.eyes.length && !tl.blend && k.mode !== 'bolt') {
-      if (d < 6 && p.speed > 0.4 && !p.stealth) add(0.2 * (1 - (d - 1.5) / 5), she ? 'Too close behind her' : 'Too close behind him');
+      if (d < near && p.speed > 0.4 && !p.stealth && !tl.join) add(0.2 * (1 - (d - 1.5) / (near - 1)), she ? 'Too close behind her' : 'Too close behind him');
       if (run && d < 15) add(0.2, 'Running turns heads');
     }
     m.looks.forEach(function (g) { if (g.alive && !g.down && g.spy && !tl.blend && (!g.told || gun || run)) add((gun || run ? 0.9 : 0.42) * (tl.hot ? 1.4 : 1) * g.spy, gun ? 'Put the gun away' : 'A lookout can see you'); });
-    if (G.time < tl.safe) rise = 0;
+    if (G.time < tl.safe || G.time < tl.fair && !gun && !run) rise = 0;
     tl.meter = M.clamp(tl.meter + (rise > 0 ? rise : tl.blend ? -0.11 : -0.055) * dt, 0, 1);
     // ---- out of sight. Up the stair that goes nowhere he is not lost to anyone waiting at its foot: he has to come back down it
     tl.due = !she && !tl.cold && !tl.clear && k.i > AT.stair && k.i < AT.stair + 7 && Math.hypot(p.pos.x + 7, p.pos.z + 80) < 26;
@@ -216,10 +216,12 @@
     if (tl.out > LOSE && !tl.cold) { chill(m, k); if (m.losing) return; }
     if (tl.meter >= 1) noticed(m, tl.eyes.length ? 'saw' : 'felt');
     // ---- what is said under it
+    if (m.losing && tl.w >= BT.full()) return;   // ('He knows he is followed' stays)
     var t = '', good = false;
     if (rise > 0 && top > 0.008) t = why;
     else if (tl.bump > 0 && !tl.cold) t = tl.why2;
     else if (tl.cold) t = tl.cold.asked ? (she ? 'Go to the marker: she is near it' : 'Go to the marker: he is near it') : 'The trail is cold: ask the person at the marker';
+    else if (tl.noteT > 0) t = tl.note;
     else if (tl.tip) t = tl.tip;
     else if (tl.nook) { t = 'Out of sight in the doorway'; good = true; }
     else if (tl.due) t = tl.bt && tl.bt.door === 0 ? 'He is coming back: use a doorway, or stand with people' : 'He has to come back this way: wait with people';
@@ -230,6 +232,8 @@
     else if (talking && tl.talk) t = 'Too far away to hear';
     else if (tl.blend) { t = 'Nobody looks twice at you here'; good = true; }
     else if (k.mode === 'stop' && !k.looking) t = she ? 'She has stopped' : 'He has stopped';
+    else if (wary) t = 'He is wary: stay ten metres back';
+    else if (tl.w && !tl.n) t = RP.t('All calm · mistakes {n} of {m}', { n: tl.w, m: BT.full() });
     else { t = tl.n ? RP.t('All calm · noticed {n} of 3 times', { n: tl.n }) : 'Nobody has noticed you'; good = true; }
     tl.line = t; tl.good = good; tl.rise = rise > 0 && top > 0.008 || tl.bump > 0 && !tl.cold; tl.eye = tl.eyes.length || rise > 0 ? 2 : k.looking || k.mode === 'stop' || k.warn || talking && tl.aud.warn ? 1 : 0;
   }
@@ -237,16 +241,17 @@
   function noticed(m, how) {
     var tl = m.tl, k = tl.mark; if (!tl || G.time < tl.safe || G.over || m.losing || m.step < 1) return;
     var lk = false; if (!tl.eyes.length) m.looks.forEach(function (g) { if (g.alive && g.spy) lk = g.told = true; });   // (a lookout has one report to make: after that only a run or a gun makes them look again)
-    tl.n++; m.unseen = false; tl.meter = 0.3; tl.safe = G.time + 6; RP.Audio.ui('alert');
+    var slip = (how === 'saw' || how === 'felt') && BT.slip(m); if (!slip) tl.n++;   // (one slip, one price: tailbeats.js)
+    m.unseen = false; tl.meter = 0.3; tl.safe = G.time + 6; RP.Audio.ui('alert'); if (m.losing) return;
     if (how === 'shot') tl.n = Math.max(tl.n, 2);
     if (tl.n >= FULL) { tl.meter = 1; tl.line = 'They are sure of you now'; tl.good = false; return RP.Run.lose('Cover blown', how === 'shot' ? 'A shot in a crowded street, and everybody knew your face. Keep the gun out of it.' : 'You were noticed three times. Stand among people when they turn round, and never run up behind them.'); }
     if (m.step === 4) { tl.hush = 6; tl.him.turn = tl.aud.turn = Math.atan2(G.player.pos.x - tl.him.pos.x, G.player.pos.z - tl.him.pos.z); radio(m, 0.2, 'Radio: They have stopped talking. Get back round the corner and give them a minute.', 4.5); }
     else if (m.step === 5 && !her(m)) { bolt(m, tl.him); radio(m, 0.2, 'Radio: He has gone, and the case with him. She has not looked round yet: follow her.', 5); }
     else {
       bolt(m, k); var h = k === tl.aud;
-      radio(m, 0.2, tl.n === 1 ? (lk && !h ? 'Radio: A lookout has passed the word. He will hurry now: keep him in sight, and he will settle.' : h ? 'Radio: She has felt you. Let her run, keep her in sight, and she will settle.' : 'Radio: He has felt you. Let him run, keep him in sight, and he will settle.') : 'Radio: That is twice. The lookouts are coming to see for themselves. A third time and we are done.', 5.5);
+      radio(m, 0.2, tl.n === 1 || slip ? (lk && !h ? 'Radio: A lookout has passed the word. He will hurry now: keep him in sight, and he will settle.' : h ? 'Radio: She has felt you. Let her run, keep her in sight, and she will settle.' : 'Radio: He has felt you. Let him run, keep him in sight, and he will settle.') : 'Radio: That is twice. The lookouts are coming to see for themselves. A third time and we are done.', 5.5);
     }
-    if (tl.n > 1) m.looks.forEach(function (g) { if (g.alive && far(g.pos, G.player.pos) < 60) { g.hunt = 16; g.to = { x: G.player.pos.x, z: G.player.pos.z }; g.path = null; } });
+    if (tl.n > 1 && !slip) m.looks.forEach(function (g) { if (g.alive && far(g.pos, G.player.pos) < 60) { g.hunt = 16; g.to = { x: G.player.pos.x, z: G.player.pos.z }; g.path = null; } });
   }
   function bolt(m, c) {
     if (c === m.tl.him && m.step === 5) { c.way = HIS; c.i = 0; c.done = function () { hide(c); }; if (!m.tl.has) { m.tl.bag.parent.remove(m.tl.bag); c.actor.root.add(m.tl.bag); RP.Run.interact = null; m.tl.took = true; } follow(m); }
@@ -346,8 +351,8 @@
 
   // ------------------------------------------------------------------ the mission
   var TU = RP.TUNING, JOG = null;
-  function keep(m) { var c = m.tl.him; return { i: c.i || 0, x: +c.pos.x.toFixed(2), y: +c.pos.y.toFixed(2), z: +c.pos.z.toFixed(2), n: m.tl.n, wrong: m.tl.wrong, lost: m.tl.lost, b: BT.keep(m) }; }
-  function good(k) { return k && typeof k === 'object' && ['i', 'x', 'y', 'z', 'n', 'wrong', 'lost'].every(function (f) { return typeof k[f] === 'number' && isFinite(k[f]); }) && k.i >= 0 && k.i < ROUTE.length ? k : null; }
+  function keep(m) { var c = m.tl.him; return { i: c.i || 0, x: +c.pos.x.toFixed(2), y: +c.pos.y.toFixed(2), z: +c.pos.z.toFixed(2), n: m.tl.n, wrong: m.tl.wrong, lost: m.tl.lost, w: m.tl.w, b: BT.keep(m) }; }
+  function good(k) { return k && typeof k === 'object' && ['i', 'x', 'y', 'z', 'n', 'wrong', 'lost'].every(function (f) { return typeof k[f] === 'number' && isFinite(k[f]); }) && k.i >= 0 && k.i <= ROUTE.length ? k : null; }   // (ROUTE.length: he is standing at the meeting)
   function folk(at, look, o) { var c = RP.AI.spawnCiv(at, Object.assign({ kind: 'guest', wander: 0 }, look, o)); c.body = look.body; return c; }
   // a town full of people is a lot to draw, most of them behind houses: those right across it are not there
   function thin(tl) { var p = G.player.pos; tl.extras.forEach(function (c) { c.away = far(c.pos, p) > 58; }); }
@@ -363,7 +368,7 @@
     CROWD.forEach(function (q, j) { for (n = 0; n < q[2]; n++) { var w = n / q[2] * 6.283 + (q[3] || j * 1.7); c = folk({ x: q[0] + Math.cos(w) * 0.75, z: q[1] + Math.sin(w) * 0.75, yaw: Math.atan2(-Math.cos(w), -Math.sin(w)) }, { body: BODY[(j * 2 + n) % 6], tint: SHIRTS[(j + n * 2) % 6] }, { talk: true }); tl.extras.push(c); } });
     thin(tl);
     m.looks = LOOKOUTS.map(function (l, q) { return lookout(m, l); });
-    BT.setup(m, { AT: AT, RED: RED, folk: folk, brain: brain, start: start, hat: hat, carry: carry, caseMesh: caseMesh, lookout: lookout }, S, k);
+    BT.setup(m, { AT: AT, RED: RED, folk: folk, brain: brain, start: start, hat: hat, carry: carry, caseMesh: caseMesh, lookout: lookout, bolt: bolt }, S, k);
     m.unseen = true; m.own = keep(m);
     if (S && !RP.Run.cpPos) { var q = [0, [28, 31], [2, -20], [-4, -68], [50, -42.6], [61.4, -32.2]][S], P = G.player; P.pos.set(q[0], W.ground(q[0], q[1], W.terrainH(q[0], q[1]) + 1.4).y, q[1]); P.yaw = Math.PI; RP.Cam.reset(P); }   // (a step asked for by name, no checkpoint behind it: ?test)
   }
