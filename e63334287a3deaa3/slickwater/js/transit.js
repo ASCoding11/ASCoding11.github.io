@@ -126,11 +126,15 @@
     }); A.length = n; if (!draw) return; if (cars.count || k) cars.instanceMatrix.needsUpdate = true; cars.count = k; cars.visible = heads.visible = tails.visible = k > 0 && near < 4000; heads.instanceMatrix.needsUpdate = tails.instanceMatrix.needsUpdate = true; cars.geometry = near < 260 ? shapeCar.near : shapeCar.far;
   }
 
-  // ------------------------------------------------------------------ the tramway: the tower moved out of the bridge's lane, a second one on the island, and cabins that go
+  // ------------------------------------------------------------------ the tramway: three towers, four track ropes, and cabins that go
   // (this stands in for the shell of 'tram' in landmarks/mideast-lex.js: the same station and stairs, the cabins no longer part of it)
-  var TX = 1581.8, TZ = -1203.9, UX = 2262, UZ = -1217, EX = 2312, H = 72, HU = 44;   // the island's tower is lower, so that the cables come down to the station at a slope a cabin can hang on. The first stands on its real foot, beside the bridge's upper road (laser scan of 2017)
-  function lineZ(m, x) { var c = x < TX ? M.lerp(-1195.85, TZ, (x - 1404) / (TX - 1404)) : x < UX ? M.lerp(TZ, UZ, (x - TX) / (UX - TX)) : UZ; return c + m * 7.7; }
-  function lineY(x) { var u; if (x < 1404) return 19; if (x < TX) { u = (x - 1404) / (TX - 1404); return 19 + (H + 1 - 19) * u - Math.sin(PI * u) * 5; } if (x < UX) { u = (x - TX) / (UX - TX); return H + 1 + (HU - H) * u - 4 * u * (1 - u) * 21; } u = Math.min(1, (x - UX) / (EX - 6 - UX)); return HU + 1 + (17 - HU) * u - Math.sin(PI * u) * 3; }
+  // Measured in the laser scan of 2017 (tools/photos/scan.py): one straight line from Second Avenue to the island; each cabin rolls on two ropes 4.4 m apart, the haul rope
+  // between them. S: where the ropes lie on each tower's saddles and how high above the street, G: how far they sag between them.
+  var TX = 1581.8, TZ = -1203.9, MX = 1900, UX = 2260, EX = 2341, EZ = -1231.2, RIDE = 4.4, ROPE = 2.2,   // the first stands on its real foot, beside the bridge's upper road; the second over the end of East 60th Street
+    S = [[1404, 19], [1573.5, 44.6], [1590, 45.4], [1891.5, 76], [1908.5, 76], [2251, 49], [2262, 47.6], [EX - 6, 17]], G = [1.1, 0, 3, 0, 4.9, 0, 1.2];
+  function mid(x) { return -1196.1 - (x - 1404) * 0.03728; }
+  function lineZ(m, x) { return mid(M.clamp(x, 1404, EX)) + m * RIDE; }
+  function lineY(x) { if (x <= S[0][0]) return S[0][1]; for (var i = 1; i < S.length; i++) if (x < S[i][0]) { var a = S[i - 1], u = (x - a[0]) / (S[i][0] - a[0]); return a[1] + (S[i][1] - a[1]) * u - 4 * u * (1 - u) * G[i - 1]; } return S[S.length - 1][1]; }
   L.style('tramceil', { kind: 4, sp: '#9aa0a4', tex: 'stucco', wall: '#fff1d8', glow: 0.55, grit: 0 });   // a lit ceiling you can look at
   function tramway() {
     var o = L.by.tram; if (!o) return; o.x = 1470;
@@ -138,27 +142,30 @@
       function R(x0, z0, x1, z1) { return [x0, z0, x1, z0, x1, z1, x0, z1]; } var A = R(1378, -1206.3, 1407.5, -1185.4), i;
       [[1380, -1204], [1380, -1187.6], [1393, -1204], [1393, -1187.6], [1405.4, -1204], [1405.4, -1187.6]].forEach(function (c) { k.box(c[0], c[1], 1.5, 1.5, 0, 9, 'trC', { plain: true }); k.solid(c[0], c[1], 0.8, 0.8, 0, 9); }); k.prism(A, 9, 10.4, 'trC'); k.cap(A, 10.4, 'pave'); k.cap(A, 9, 'trC', { down: true }); k.solid(1392.7, -1196, 14.7, 10.4, 9, 10.4); k.prism(R(1378, -1206.3, 1391, -1185.4), 10.4, 17.2, 'trG', { fl: 2 }); k.prism(A, 17.2, 19.4, 'trR'); k.cap(A, 19.4, 'gravel'); k.cap(A, 17.2, 'tramceil', { down: true }); [-1206, -1196, -1185.8].forEach(function (z) { k.box(1406.6, z, 0.9, 0.7, 10.4, 17.2, 'trB', { plain: true }); });
       for (i = 0; i < 28; i++) { k.box(1405 - i * 0.44, -1183.6, 0.44, 3.4, 0, (i + 1) * 0.3714, 'trC', { plain: true }); k.solid(1405 - i * 0.44, -1183.6, 0.22, 1.75, 0, (i + 1) * 0.3714); }
-      tower(TX, TZ, 0, 2.8, H, 3.1); tower(UX, UZ, -1.5, 6, HU, 6.5);
-      function tower(x, z, y0, fz, H, fx) {   // four legs that close to a waist, and arms that hold the cables clear of them
-        var q = H / 72, at = function (y) { y /= q; return y < 40 ? [fx - (fx - 2.4) * y / 40, fz - (fz - 2.6) * y / 40] : [2.4 - 0.7 * (y - 40) / 32, 2.6 + 1.2 * (y - 40) / 32]; }; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (s) { k.tube([0, 40 * q, H].map(function (y) { var a = at(y); return [x + s[0] * a[0], y || y0, z + s[1] * a[1]]; }), [0.85, 0.7, 0.6], 4, 'trB', { turn: PI / 4 }); if (!y0) k.solid(x + s[0] * (fx - 0.2), z + s[1] * (fz - 0.1), 0.9, 0.9, 0, 12); });
-        for (var i = 0; i < 7; i++) { var y = H - 64 * q + i * 10 * q, a = at(y), b = at(Math.min(H, y + 10 * q)); [-1, 1].forEach(function (s) { k.tube([[x - a[0], y, z + s * a[1]], [x + a[0], y, z + s * a[1]]], 0.3, 4, 'trB'); k.tube([[x + s * a[0], y, z - a[1]], [x + s * a[0], y, z + a[1]]], 0.3, 4, 'trB'); k.tube([[x - a[0], y, z + s * a[1]], [x + b[0], Math.min(H, y + 10 * q), z + s * b[1]]], 0.18, 4, 'trB'); }); }
-        k.box(x, z, 4.4, 19, H - 0.6, H + 0.8, 'trR', { plain: true, under: true }); [-1, 1].forEach(function (s) { k.tube([[x, H - 9, z + s * 3.4], [x, H - 0.6, z + s * 8.6]], 0.35, 4, 'trB'); k.box(x, z + s * 7.7, 9, 1.4, H + 0.6, H + 1.1, 'darkmetal', { plain: true }); });
+      tower(TX, TZ, 0, 45.4, [[0, 3.1, 2.8], [30, 2.6, 1.5], [51, 2.6, 1.2]]); tower(MX, mid(MX), 0, 76, [[0, 4.4, 9], [38, 3, 3.3], [52, 2.6, 2.3], [70, 2.2, 1.3], [82, 2.2, 1.2]]); tower(UX, mid(UX), -1.5, 47.6, [[0, 5.2, 5.6], [20, 4.2, 3.2], [36, 2.6, 1.6], [53, 2.4, 1.3]]);
+      // P: half its width along the line and across it, at each height. The ropes (at height H) lie in long saddles hung from a frame above them, so that a cabin passes between shaft and saddles
+      function tower(x, z, y0, H, P) {
+        var top = P[P.length - 1][0], zz = function (y) { return M.lerp(z, mid(x), Math.min(1, Math.max(0, y) / H)); }, at = function (y) { for (var i = 1; i < P.length - 1 && P[i][0] < y; i++); var a = P[i - 1], b = P[i], u = M.clamp((y - a[0]) / (b[0] - a[0]), 0, 1); return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]; };
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (s) { k.tube(P.map(function (q) { return [x + s[0] * q[1], q[0] || y0, zz(q[0]) + s[1] * q[2]]; }), P.map(function (q) { return 0.8 - 0.35 * q[0] / top; }), 4, 'trB', { turn: PI / 4 }); if (!y0) { var a = at(3); k.solid(x + s[0] * a[0], zz(3) + s[1] * a[1], 0.8, 0.8, 0, 9); } });
+        for (var y = 9.5, n = Math.round((H - 12) / 8), d = (H - 3 - y) / n, i = 0; i <= n; i++, y += d) { var a = at(y), b = at(y + d), c = zz(y), e = zz(y + d); [-1, 1].forEach(function (s) { k.tube([[x - a[0], y, c + s * a[1]], [x + a[0], y, c + s * a[1]]], 0.26, 4, 'trB'); k.tube([[x + s * a[0], y, c - a[1]], [x + s * a[0], y, c + a[1]]], 0.26, 4, 'trB'); if (i < n) { k.tube([[x - s * a[0], y, c + s * a[1]], [x + s * b[0], y + d, e + s * b[1]]], 0.17, 4, 'trB'); k.tube([[x + s * a[0], y, c + s * a[1]], [x + s * b[0], y + d, e - s * b[1]]], 0.17, 4, 'trB'); } }); }
+        z = mid(x); [-1, 1].forEach(function (s) { k.box(x + s * 2.9, z, 0.6, 14.8, H + 2.5, H + 3.2, 'trR', { plain: true, under: true }); k.box(x + s * 2.4, z, 0.45, 9.4, top - 0.5, top, 'trB', { plain: true, under: true }); [-1, 1].forEach(function (t) { k.tube([[x + s * 2.6, top - 0.3, z + t * 4.5], [x + s * 2.9, H + 3, z + t * 7.2]], 0.2, 4, 'trB'); k.tube([[x + s * 2.4, top - 0.3, z + t * 4.5], [x + s * 2.4, H + 2.8, z + t * 1.2]], 0.16, 4, 'trB'); }); });
+        [-1, 1].forEach(function (m) { [-1, 1].forEach(function (t) { var g = z + m * RIDE + t * ROPE, o = g + t * 0.5, p = [], q; for (q = -8.4; q <= 8.41; q += 2.8) p.push([x + q, lineY(x + q) - 0.3, lineZ(m, x + q) + t * ROPE]); k.tube(p, 0.24, 4, 'darkmetal'); [-2.9, 2.9].forEach(function (v) { k.tube([[x + v, H + 2.6, o], [x + v, lineY(x + v) - 0.35, o]], 0.17, 4, 'trB'); k.tube([[x + v, H + 2.6, o], [x + v * 2.6, lineY(x + v * 2.6) - 0.35, o + (lineZ(0, x + v * 2.6) - z)]], 0.12, 4, 'trB'); }); }); });
       }
-      [-1, 1].forEach(function (m) { [-0.55, 0.55].forEach(function (d) { var P = [], x; [[1404, TX, 12], [TX, UX, 26], [UX, EX - 6, 8]].forEach(function (s) { for (i = s[0] === 1404 ? 0 : 1; i <= s[2]; i++) { x = s[0] + (s[1] - s[0]) * i / s[2]; P.push([x, lineY(x), lineZ(m, x) + d]); } }); k.tube(P, 0.07, 3, 'darkmetal'); }); });
+      [-1, 1].forEach(function (m) { [-ROPE, 0, ROPE].forEach(function (d) { var P = [], x, j; for (j = 1; j < S.length; j++) { var n = G[j - 1] ? Math.max(6, Math.round((S[j][0] - S[j - 1][0]) / 16)) : 2; for (i = j === 1 ? 0 : 1; i <= n; i++) { x = S[j - 1][0] + (S[j][0] - S[j - 1][0]) * i / n; P.push([x, lineY(x) - (d ? 0 : 0.5), lineZ(m, x) + d]); } } k.tube(P, d ? 0.07 : 0.04, 3, 'darkmetal'); }); });
       // the station on the island
-      A = R(EX - 6, UZ - 10.5, EX + 16, UZ + 10.5); k.prism(A, -1, 8.4, 'trC');  k.solid(EX + 5, UZ, 11, 10.5, 0, 8.4); k.solid(EX + 9, UZ, 7, 10.5, 8.4, 17.8); k.cap(A, 8.4, 'pave'); k.prism(R(EX + 2, UZ - 10.5, EX + 16, UZ + 10.5), 8.4, 15.6, 'trG', { fl: 2 }); [-10, 0, 10].forEach(function (z) { k.box(EX - 5.4, UZ + z, 0.9, 0.7, 8.4, 15.6, 'trB', { plain: true }); }); k.prism(A, 15.6, 17.8, 'trR'); k.cap(A, 17.8, 'gravel'); k.cap(A, 15.6, 'tramceil', { down: true });
+      A = R(EX - 6, EZ - 10.5, EX + 16, EZ + 10.5); k.prism(A, -1, 8.4, 'trC');  k.solid(EX + 5, EZ, 11, 10.5, 0, 8.4); k.solid(EX + 9, EZ, 7, 10.5, 8.4, 17.8); k.cap(A, 8.4, 'pave'); k.prism(R(EX + 2, EZ - 10.5, EX + 16, EZ + 10.5), 8.4, 15.6, 'trG', { fl: 2 }); [-10, 0, 10].forEach(function (z) { k.box(EX - 5.4, EZ + z, 0.9, 0.7, 8.4, 15.6, 'trB', { plain: true }); }); k.prism(A, 15.6, 17.8, 'trR'); k.cap(A, 17.8, 'gravel'); k.cap(A, 15.6, 'tramceil', { down: true });
     };
   }
   function cabin() {
     var s = new Shape(), RED = ['#b5241f', 0.32, 0], c = function (w, l) { var k = 0.7; return [[-w / 2 + k, -l / 2], [w / 2 - k, -l / 2], [w / 2, -l / 2 + k], [w / 2, l / 2 - k], [w / 2 - k, l / 2], [-w / 2 + k, l / 2], [-w / 2, l / 2 - k], [-w / 2, -l / 2 + k]]; }, o = c(4, 6.6);
     s.prism(c(3.4, 6), -0.95, -0.55, DARK, { foot: DARK, top: false }); s.prism(o, -0.55, 0.35, RED, { top: false }); s.prism(o, 0.35, 2.3, GLASS, { top: false }); s.prism(o, 2.3, 2.75, RED, { top: false }); s.prism(o, 2.75, 3.0, RED, { to: c(3, 5.4) }); s.panes(o, 0.42, 2.24, 1.28, 1.16, PANE);
-    s.box(0, 0, 0.7, 2.6, 3.0, 3.35, DARK); s.bar([0, 3.3, 0.9], [0, 7.2, 0], 0.13, STEEL); s.bar([0, 3.3, -0.9], [0, 7.2, 0], 0.13, STEEL); s.box(0, 0, 1.5, 5.6, 7.2, 7.55, DARK); s.only(1); [-2.4, -1.4, 1.4, 2.4].forEach(function (z) { [-0.55, 0.55].forEach(function (x) { s.box(x, z, 0.16, 0.6, 7.3, 7.85, RIB); }); });
+    s.box(0, 0, 0.7, 2.6, 3.0, 3.35, DARK); s.bar([0, 3.3, 0.9], [0, 7.2, 0], 0.13, STEEL); s.bar([0, 3.3, -0.9], [0, 7.2, 0], 0.13, STEEL); s.box(0, 0, 0.5, 3, 7.05, 7.4, DARK); [-2.2, 2.2].forEach(function (x) { s.box(x, 0, 0.3, 6.2, 7.3, 7.6, DARK); }); [-1.3, 1.3].forEach(function (z) { s.box(0, z, 4.6, 0.34, 7.1, 7.4, DARK); }); s.only(1); [-2.8, -1.9, -0.9, 0.9, 1.9, 2.8].forEach(function (z) { [-2.2, 2.2].forEach(function (x) { s.box(x, z, 0.16, 0.6, 7.45, 7.95, RIB); }); });
     // the people in it, as you see them through the glass: heads and shoulders against the light
     s.only(3); [-1, 1].forEach(function (e) { s.poly([[-0.35, -0.3, e * 3.32], [0.35, -0.3, e * 3.32], [0.35, -0.12, e * 3.32], [-0.35, -0.12, e * 3.32]], HEAD, [0, -0.2, 0]); }); return s.done();
   }
   var A0 = 1402, A1 = EX - 3.5, V = 8;
   function hang(c, dt) {   // c.x runs between the stations: it waits, gathers way, slows down
-    if (c.wait > 0) { c.wait -= dt; c.v = 0; } else { var left = c.dir > 0 ? A1 - c.x : c.x - A0; c.v = Math.min(c.v + 0.35 * dt, V * (Math.abs(c.x - TX) < 26 || Math.abs(c.x - UX) < 26 ? 0.55 : 1), Math.sqrt(2 * 0.3 * Math.max(0, left)) + 0.05); c.x += c.dir * c.v * dt; if (left < 0.06) { c.x = c.dir > 0 ? A1 : A0; c.dir = -c.dir; c.wait = 45; } }
+    if (c.wait > 0) { c.wait -= dt; c.v = 0; } else { var left = c.dir > 0 ? A1 - c.x : c.x - A0; c.v = Math.min(c.v + 0.35 * dt, V * (Math.abs(c.x - TX) < 26 || Math.abs(c.x - MX) < 26 || Math.abs(c.x - UX) < 26 ? 0.55 : 1), Math.sqrt(2 * 0.3 * Math.max(0, left)) + 0.05); c.x += c.dir * c.v * dt; if (left < 0.06) { c.x = c.dir > 0 ? A1 : A0; c.dir = -c.dir; c.wait = 45; } }
     c.y = c.x <= 1404 ? 10.95 : c.x >= EX - 6 ? 9.35 : M.lerp(c.x < 1430 ? 10.95 : lineY(c.x) - 7.6, lineY(c.x) - 7.6, M.clamp((c.x - 1404) / 26, 0, 1)); if (c.x > EX - 40) c.y = Math.max(9.35, c.y); c.z = lineZ(c.m, c.x); c.yaw = PI / 2;
     c.sway += ((c.want || 0) - c.sway) * 0.4 * dt; c.want = -(c.v - c.was) / dt * 0.05 * c.dir; c.was = c.v;
   }
@@ -244,6 +251,7 @@
   function move(dt) {
     X.t += dt; var i, o, f = RP.G.focus; for (i = 0; i < X.ships.length; i++) { o = X.ships[i]; sail(o, dt); box(o, o.f.len, o.f.wid, o.f.h, f && Math.hypot(o.x - f.x, o.z - f.z) < 260); } for (i = 0; i < X.cabins.length; i++) { hang(o = X.cabins[i], dt); box(o, 6.4, 3.8, 3, f && Math.hypot(o.x - f.x, o.z - f.z) < 120); } run(false);
   }
+  X.at = function (i, x) { return { x: x, y: lineY(x) - 7.6, z: lineZ(i ? 1 : -1, x) }; };   // where cabin i hangs when it is at x
   X.skip = function (s) { for (; s > 0; s -= 0.5) move(0.5); };
   function put(o, far) { var c = RP.R.camera.position, d = Math.hypot(o.x - c.x, o.z - c.z), m = o.m; m.visible = d < 6500; m.geometry = d < far ? o.g.near : o.g.far; m.position.set(o.x, o.y, o.z); return d; }
   function init() {

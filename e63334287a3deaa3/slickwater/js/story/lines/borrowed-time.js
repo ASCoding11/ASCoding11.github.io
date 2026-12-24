@@ -328,6 +328,7 @@ odell phone: Not with a siren behind you. This is a funeral.
 
 # --- the garage
 == arrive story
+[wait 0.8]
 odell: You brought her back in one piece.
   > La trajiste en una pieza.
 {?dented} odell: Two pieces. We'll say one.

@@ -60,8 +60,10 @@
 
   // ------------------------------------------------------------------ helicopters: the nearest one, yours or not
   A.not.heli = true; var fly = null; M.fly = null;
+  var unit = { ty: { air: true }, spool: 1, pos: { x: 0, y: 0, z: 0 }, vy: 0 }; function own_(v) { return v && v.ty && v.ty.air && v.spool > 0.03; }
   function rotor(ear, dt, own) {
     var L = RP.Vehicles && RP.Vehicles.list, b = null, bd = 1400, i, v, d; if (L) for (i = 0; i < L.length; i++) { v = L[i]; if (!v.ty || !v.ty.air || !(v.spool > 0.03)) continue; d = v === own ? 0 : Math.hypot(v.pos.x - ear.x, v.pos.y - ear.y, v.pos.z - ear.z); if (d < bd) { bd = d; b = v; } }
+    var u = RP.Police && RP.Police.heli; if (u && !own_(own) && (d = Math.hypot(u.x - ear.x, u.y - ear.y, u.z - ear.z)) < bd) { unit.pos.x = u.x; unit.pos.y = u.y; unit.pos.z = u.z; unit.vx = u.vx || 0; unit.vz = u.vz || 0; unit.w = 0; b = unit; }      // (the patrol's is no vehicle of js/vehicles.js, and was silent)
     if (fly && fly.v !== b) { [fly.near, fly.far, fly.seat, fly.wind].forEach(function (l) { l && l.stop(0.3); }); fly = M.fly = null; } if (!b || !rotorPack()) return; v = b; var P = v.rpos || v.pos;
     if (!fly) fly = M.fly = { v: v, load: 0.5, far: A.loop('rotor.far', { pos: P, gain: 0, bus: 'cars', ref: 55, roll: 0.9, lp: 900, rev: 0.25 }), near: A.loop('rotor.near', { pos: P, gain: 0, bus: 'cars', ref: 13, roll: 1.15, lp: 9000, rev: 0.15 }), seat: A.loop('rotor.in', { gain: 0, bus: 'cars', lp: 6000 }), wind: A.loop('air', { gain: 0, bus: 'cars', lp: 2500 }) }; if (!fly.near || !fly.far || !fly.seat) { fly = null; return; }
     var q = v.ctl || {}, s = Math.min(1, v.spool), on = v === own, sp = Math.hypot(v.vx || 0, v.vz || 0), vy = v.vy || 0, bite = Math.max(0, Math.min(1, 0.45 + (q.lift || 0) * 0.35 + Math.abs(q.throttle || 0) * 0.12 + Math.min(0.2, sp / 200))), slap = v.high > 3 && vy < -2.5 && sp < 22 ? Math.min(1, (-vy - 2.5) / 5) : Math.min(0.5, Math.abs(v.w || 0) * 0.4);

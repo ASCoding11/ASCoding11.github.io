@@ -20,7 +20,11 @@ def coarse(path):
     if full > GOAL:
         kinds = [k for k in 'SOKV' if len(A[k + 'i']) > 3000]; rest = sum(len(A[k + 'i']) // 12 for k in 'SOPKVD' if k not in kinds)
         V = {k: np.frombuffer(A[k], '<i2').reshape(-1, STR[k] // 2)[:, :3].astype(np.float32) / 512 for k in kinds}; I = {k: np.frombuffer(A[k + 'i'], '<u4') for k in kinds}
-        cut = {(k, i): pieces(I[k][p[k][0]:p[k][0] + p[k][1]].reshape(-1, 3), V[k]) for k in kinds for i, p in enumerate(h['parts']) if k in p}
+        G = {k: np.frombuffer(A[k], '<u1').reshape(-1, STR[k])[:, 7] > 30 for k in kinds}; cut = {}   # what glows (neon, lamps, screens) is seen from across the street: it keeps its shape
+        for k in kinds:
+            for i, p in enumerate(h['parts']):
+                if k not in p: continue
+                t = I[k][p[k][0]:p[k][0] + p[k][1]].reshape(-1, 3); g = G[k][t].all(1); cut[k, i] = [(z, q, on) for on in (False, True) if (g == on).any() for z, q in pieces(t[g == on], V[k])]
         for drop, e, share in ERR:
             new = {}; rng = []; tot = rest
             for k in kinds:
@@ -28,9 +32,11 @@ def coarse(path):
                 for i, p in enumerate(h['parts']):
                     if k not in p: continue
                     keep = p.get('kind') in ('loot', 'thing', 'dial'); f = min(e, .006) if keep else e; g = []
-                    for z, t in cut[k, i]:   # a thing may lose no more of its shape than a share of its size; one as small as that isn't drawn at all
-                        if z < (min(drop, .006) if keep else drop) * 1.1: continue
-                        u, inv = np.unique(t.ravel(), return_inverse=True); dst = np.zeros(t.size, np.uint32); m = mo.simplify(dst, inv.astype(np.uint32), V[k][u].copy(), target_index_count=0, target_error=float(min(f, z * (min(share, .08) if .19 < z < .6 else share))), options=ABS); g.append(u[dst[:m]].astype(np.uint32))
+                    for z, t, on in cut[k, i]:
+                        on = on and z > .06
+                        # a thing may lose no more of its shape than a share of its size; one as small as that isn't drawn at all
+                        if not on and z < (min(drop, .006) if keep else drop) * 1.1: continue
+                        u, inv = np.unique(t.ravel(), return_inverse=True); dst = np.zeros(t.size, np.uint32); m = mo.simplify(dst, inv.astype(np.uint32), V[k][u].copy(), target_index_count=0, target_error=float(min(f, .002) if on else min(f, z * (min(share, .08) if .19 < z < .6 else share))), options=ABS); g.append(u[dst[:m]].astype(np.uint32))
                     g = np.concatenate(g) if g else np.zeros(0, np.uint32); rng.append((i, k, at, len(g))); at += len(g); L.append(g)
                 new[k] = np.concatenate(L); tot += len(new[k]) // 3
             if tot <= GOAL: break
