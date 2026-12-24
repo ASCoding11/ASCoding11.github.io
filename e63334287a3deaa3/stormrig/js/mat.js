@@ -19,8 +19,8 @@
   'use strict';
   var T = THREE, M = SR.M, Mt = SR.Mat = {}, R = SR.R, COLS = 4, S = 512;
   Mt.N = ['ROCK', 'CLIFF', 'MUD', 'GRAVEL', 'GRASS', 'TURF', 'PLANKS', 'TIMBER', 'PAINTWOOD', 'BRICK', 'STONE', 'ASHLAR', 'PLASTER', 'SLATE', 'COBBLES', 'CONCRETE', 'RUST', 'PLATE', 'CORRUG', 'PAINT']; Mt.L = {}; Mt.N.forEach(function (n, i) { Mt.L[n] = i; });
-  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 }, uLit: { value: .55 }, uRock: { value: new THREE.Vector2(1, 1) } }, url = 'assets/world/', got = null;
-  function bitmap(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }); }
+  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 }, uLit: { value: .55 }, uRock: { value: new THREE.Vector2(1, 1) } }, url = 'assets/world/', VER = '?v=' + SR.ASSET_V, got = null;
+  function bitmap(u) { return fetch(u + VER).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }); }
   Mt.pixels = function (u, w, h) { return bitmap(u).then(function (im) { var c = document.createElement('canvas'); c.width = w || im.width; c.height = h || im.height; var g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(im, 0, 0, c.width, c.height); if (im.close) im.close(); return g.getImageData(0, 0, c.width, c.height); }); };
   Mt.load = function (prog) {
     if (got) return got; var s = R.q.small ? 256 : S, n = Mt.N.length, rows = Math.ceil(n / COLS); function arr(f) { return Mt.pixels(url + f, COLS * s, rows * s).then(function (d) {
@@ -134,13 +134,13 @@
   };
 
   // a world that will be wanted soon: its files are fetched now and wait in the browser's own store
-  Mt.warm = function (name) { (name === 'mine' ? ['.json', '.glb', '.la.webp', '.lb.webp', '.map.webp'] : ['.json', '.glb.gz', '.hf.webp', '.sea.webp', '.vol.webp']).forEach(function (e) { fetch(url + name + e).then(function (r) { return r.arrayBuffer(); }).catch(function () {}); }); };
+  Mt.warm = function (name) { (name === 'mine' ? ['.json', '.glb', '.la.webp', '.lb.webp', '.map.webp'] : ['.json', '.glb.gz', '.hf.webp', '.sea.webp', '.vol.webp']).forEach(function (e) { fetch(url + name + e + VER).then(function (r) { return r.arrayBuffer(); }).catch(function () {}); }); };
 
   // ---------------------------------------------------------------- a world file: <name>.glb (still pieces, moving pieces), .json (collision, places, lamps)
   Mt.level = function (name, prog) {
     prog = prog || function () {}; var out = { root: new T.Group(), dyn: {}, fine: [], still: [], rock: [], data: null }, u = url + name;
     if (name === 'coast') return Mt.coast(name, prog, out);
-    return Promise.all([Mt.load(), fetch(u + '.json').then(function (r) { return r.json(); }), SR.Chars.decoder().then(function (d) { return new Promise(function (ok, no) { var l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(u + '.glb', ok, undefined, no); }); })]).then(function (a) {
+    return Promise.all([Mt.load(), fetch(u + '.json' + VER).then(function (r) { return r.json(); }), SR.Chars.decoder().then(function (d) { return new Promise(function (ok, no) { var l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(u + '.glb' + VER, ok, undefined, no); }); })]).then(function (a) {
       prog(.6); out.data = a[1]; var world = out.world = Mt.world(), rock = out.rockMat = Mt.rock({ cave: !!a[1].cave }), sh = R.q.shadow > 0;
       a[2].scene.updateMatrixWorld(true); a[2].scene.children.slice().forEach(function (o) {
         var e = o.userData, m = o; if (!m.isMesh) return; m.material = e.kind === 'rock' ? rock : world; m.receiveShadow = true; m.castShadow = sh && !!(a[1].cave || e.shadow) && !e.fine; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
@@ -183,7 +183,7 @@
   function shade(b, map) { b.onBeforeShadow = function (r, o, c, sc, g, m) { var I = b._instanceInfo, i, k, n = I.length; for (i = 0; i < n; i++) { k = I[i].geometryIndex; if (map[k] != null) { I[i].was = k; I[i].geometryIndex = map[k]; } } T.BatchedMesh.prototype.onBeforeShadow.call(b, r, o, c, sc, g, m); for (i = 0; i < n; i++) if (I[i].was != null) { I[i].geometryIndex = I[i].was; I[i].was = null; } }; }
   function entry(b, p, at, n) { var c = p.max, r = new T.Box3(new T.Vector3(0, 0, 0), new T.Vector3(c[0], c[1], c[2])), s = r.getBoundingSphere(new T.Sphere()); b._geometryInfo.push({ vertexStart: p.v0, vertexCount: p.n, reservedVertexCount: p.n, indexStart: at, indexCount: n, reservedIndexCount: n, start: at, count: n, boundingBox: r, boundingSphere: s, active: true }); return b._geometryCount++; }
   Mt.coast = function (name, prog, out) {
-    var u = url + name, t0; return Promise.all([Mt.load(), fetch(u + '.json').then(function (r) { return r.json(); }), fetch(u + '.glb.gz').then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { return unzip(new Uint8Array(b)); }), SR.Chars.decoder(), Mt.pixels(u + '.hf.webp'), Mt.pixels(u + '.sea.webp'), Mt.pixels(u + '.vol.webp')]).then(function (a) {
+    var u = url + name, t0; return Promise.all([Mt.load(), fetch(u + '.json' + VER).then(function (r) { return r.json(); }), fetch(u + '.glb.gz' + VER).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { return unzip(new Uint8Array(b)); }), SR.Chars.decoder(), Mt.pixels(u + '.hf.webp'), Mt.pixels(u + '.sea.webp'), Mt.pixels(u + '.vol.webp')]).then(function (a) {
       prog(.6); t0 = performance.now(); var d = out.data = a[1], b = a[2], dv = new DataView(b.buffer, b.byteOffset), jl = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(b.subarray(20, 20 + jl))), bin = b.subarray(28 + jl), D = window.MeshoptDecoder, sh = R.q.shadow > 0;
       out.world = Mt.world({ coast: 1 }); out.rockMat = Mt.rock({}); out.sets = []; out.moving = []; out.tpl = {};
       // what is in the file

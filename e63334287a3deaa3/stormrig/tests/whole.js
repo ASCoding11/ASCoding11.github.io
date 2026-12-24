@@ -6,6 +6,8 @@
 //   HOOK=file.js loads a script of your own into the page first (to count or to log something)
 //   OPEN=1 with the flight that opens a new game, before chapter 1
 //   LATE=4 skips every scene after four seconds of it instead of at once, LATE=any1 each at a moment of its own (any2, any3 ... others): does what a scene set going get to its end?
+//   SEED=7 the same dice and the same clock every time, and a line every five seconds of play with the place, the hull and the boss. One chapter at a time (3 3, not 1 5).
+//     Two versions with the same rules print the same lines: that shows whether a change meant only for the eye has touched the play. Run it with both and compare the SAME lines (diff)
 //   DIFF=easy|hard, FLASH=0 (no flashes) and, with 'patrol' for the chapters, NIGHT=3 (every third night the Breakwater is out again)
 // 1 to 5 takes two or three minutes for about half an hour of play. It prints a line whenever the goal or the save point changes, STUCK
 // (and stops) when nothing has changed for a few minutes of play, SHOWS when something that is meant to be hidden can be seen, and at each end card its text and what is held in memory: the texture
@@ -30,6 +32,19 @@ const clock = () => {
     return i / 60;
   };
   window.__look = () => { R.draw = draw; SR.Main.tick(1 / 600); };
+};
+// SEED: from the first line of the page on every throw of the dice comes from one row of numbers …
+const dice = seed => {
+  let s = 1; Math.random = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; window.__again = () => { s = seed; };
+};
+// … which begins again when play begins. Sounds, and whatever happens between two steps, throw their own (when that is hangs on what has been downloaded); the clock follows the steps
+const twin = () => {
+  let q = 99, ms = 0, last = -1, on = 0; const one = Math.random, other = () => (q = q * 16807 % 2147483647) / 2147483647, t0 = performance.now(), tick = SR.Main.tick, play = window.__play; __again();
+  Math.random = () => on ? one() : other(); window.__play = t => { on = 1; try { return play(t); } finally { on = 0; } };
+  for (const k in SR.Audio) if (typeof SR.Audio[k] === 'function') { const f = SR.Audio[k]; SR.Audio[k] = function () { const was = on; on = 0; try { return f.apply(this, arguments); } finally { on = was; } }; }
+  const voice = SR.Audio.voice; SR.Audio.voice = function () { const h = voice.apply(this, arguments); if (h) h.time = () => null; return h; };   // the faces go by the line's own seconds then
+  SR.Main.tick = dt => { ms += dt * 1000; return tick.call(SR.Main, dt); }; performance.now = () => t0 + ms;
+  SR.on('drawn', () => { const G = SR.G, P = G.player, b = G.foes.find(f => f.kind === 'breakwater' || f.kind === 'hermit'), k = Math.floor(G.time / 5); if (P && k !== last) { last = k; console.info('SAME ' + SR.Menu.id + ' ' + G.time.toFixed(2) + ' s at ' + P.pos.toArray().map(v => v.toFixed(2)).join() + ' hull ' + (P.hp || 0).toFixed(1) + (b ? ' boss ' + b.hp.toFixed(1) + ' ' + b.mode : '')); } });
 };
 // one player for each chapter; on foot and in the Kettle the walker, in the bird the flyers
 const player = () => {
@@ -61,13 +76,14 @@ const state = () => {
   const save = { v: 1, ch: +A || 5, done: {}, best: process.env.OPEN ? {} : { open: 1 }, livery: 0, cpc: 0, cp: 0 }; for (let i = 1; i < (+A || 6); i++) save.done[i] = { t: 600 };   // best.open: without the opening
   if (process.env.NIGHT) save.best.patrol = { nights: process.env.NIGHT - 1, lamps: 0, most: 0, runs: {} }; const set = { difficulty: process.env.DIFF || 'normal', flashes: process.env.FLASH !== '0' };
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: !!PHONE, isMobile: !!PHONE, storageState: { cookies: [], origins: [{ origin: ORIGIN, localStorage: [{ name: 'stormrig:save', value: JSON.stringify(save) }, { name: 'stormrig:settings', value: JSON.stringify(set) }] }] } }), page = await ctx.newPage(); let said = 0;
-  page.on('console', m => { if (m.type() !== 'log' && !/GL Driver Message|experimental SIMD|Failed to load resource/.test(m.text()) && said++ < (process.env.HOOK ? 900 : 60)) say('  ', m.text().slice(0, 500)); });
+  page.on('console', m => { if (m.type() !== 'log' && !/GL Driver Message|experimental SIMD|Failed to load resource/.test(m.text()) && said++ < (process.env.HOOK || process.env.SEED ? 9000 : 60)) say('  ', m.text().slice(0, 500)); });
   page.on('pageerror', e => { if (said++ < (process.env.HOOK ? 900 : 60)) say('ERROR', (e.stack || e.message).slice(0, 900)); });
   page.on('response', r => { if (r.status() >= 400) say('MISSING', r.status(), r.url().slice(-90)); });
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  if (process.env.SEED) await page.addInitScript(dice, +process.env.SEED);
   await page.goto(ORIGIN + '/e63334287a3deaa3/stormrig/?test&q=' + Q + '&ch=' + A + (PHONE ? '&touch' : ''), { waitUntil: 'load' });
   const running = () => page.waitForFunction('window.SR && SR.G && SR.G.running && !SR.Menu.at || window.__sr && __sr.err', null, { timeout: 180000, polling: 100 }); await running();
-  await page.evaluate(clock); if (process.env.LATE) await page.evaluate(`window.__late = '${process.env.LATE}'; 1`); if (process.env.KILL) await page.evaluate(killer);
+  await page.evaluate(clock); if (process.env.SEED) await page.evaluate(twin); if (process.env.LATE) await page.evaluate(`window.__late = '${process.env.LATE}'; 1`); if (process.env.KILL) await page.evaluate(killer);
   for (const f of ['bot.js', 'war.js']) await page.evaluate(src(f)); await page.evaluate('Bot.skip = ' + SKIP + '; window.__p = {}; window.__b = { foot: window.__bot }; 1'); await page.evaluate(src('pilots/ace.js'));
   for (const k of ['ch3', 'ch4', 'ch5', 'patrol']) { await page.evaluate(src('pilots/' + k + '.js')); await page.evaluate(`Pil.skip = ${SKIP}; __p.${k} = window.Pil; __b.${k} = window.__bot; 1`); }
   await page.evaluate(player); if (process.env.HOOK) await page.evaluate(fs.readFileSync(process.env.HOOK, 'utf8')); say('running');
