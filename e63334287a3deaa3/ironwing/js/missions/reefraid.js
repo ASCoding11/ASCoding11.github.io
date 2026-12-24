@@ -40,7 +40,7 @@
       W.addIsland({ x: ISL.x, z: ISL.z, r: 1700, h: 140, seed: 11, grass: '#5a7a3a', jungle: '#2c4a26', flats: [{ x: RW.x, z: RW.z, hx: 280, hz: 700, rot: RW.heading, y: RW.y, blend: 100 }] });
       W.addIsland({ x: -2600, z: 8200, r: 600, h: 70, seed: 17 });
       U.airfield({ x: RW.x, z: RW.z, y: RW.y, heading: RW.heading, len: RW.len, width: 44, team: 'red', name: 'Kalder' });
-      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(RW.y, W.landAt(p.x, p.z)), yaw: RW.heading, tag, uid, wide: M.diff < 1 && (k === 'radar' || k === 'flak') ? 8 : 0 }); }      // (thin things: on Recruit a near shot counts)
+      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(RW.y, W.landAt(p.x, p.z)), yaw: RW.heading, tag, uid, wide: M.diff < 2 && (k === 'radar' || k === 'flak') ? 8 : 0 }); }      // (thin things: below Veteran a near shot counts)
       G = M.carrierGroup({ pos: new V3(0, 0, 2900 + 5 * t), heading: 0, speed: 5 });
       M.ship({ kind: 'destroyer', team: 'red', pos: new V3(ISL.x + 2200, 0, ISL.z - 1500), heading: 2.5, speed: 6, zigzag: 50, tag: 'picket', uid: 'p1' });
     },

@@ -427,9 +427,10 @@ before your wingmen (`seek`) and break away sooner with you on their tail (`reac
 numbers there (`regular`): Flight School, Dawn Strike, The Narrows and Last Light keep the gentler `IW.GENTLE` (Dawn
 Strike and Last Light with a little more damage taken), Thunderhead and Black Water have rows of their own, and Long
 Reach's Herons and Thunderhead's jets stand more below Veteran, and the masts of The Narrows fall sooner there, with
-shots close beside them counting (`hp`, `wide`; so do the mast and the heavy flak of Kalder Reef on Recruit).
+shots close beside them counting (`hp`, `wide`; so do the mast and the heavy flak of Kalder Reef
+below Veteran: without it on Regular he was still flying after 25 minutes in 14 tries of 16).
 Measured with `tests/pilot.js`, first tries won on Regular of 16: Dawn Strike 13, Hold the Atoll 12, Long Reach 13,
-Fleet Shield 12, Kalder Reef 13, Black Water 11 (22 of 32), Thunderhead 11, The Narrows 11 (22 of 32), Last Light
+Fleet Shield 12, Kalder Reef 14 (in 15 minutes, the middle of them), Black Water 11 (22 of 32), Thunderhead 11, The Narrows 11 (22 of 32), Last Light
 10. On Recruit he wins 7 or 8 of 8 in each (Fleet Shield 21 of 24). Sixteen tries still swing by two or three either
 way. On Recruit and Regular the guns of all their fighters together take no more than a third of your full health in
 any four seconds (`ai.burst`, `ai.burstT`), so there is always time to turn away; flak, ships and tail gunners are
