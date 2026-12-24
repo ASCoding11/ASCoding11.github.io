@@ -32,7 +32,8 @@
   S('esbBase', { bay: 5.0, fh: 4.55, w: 3.6, h: 2.7, sill: 1.1, n: 2, dep: 0.4 }, 'esb');
   S('esbShop', { bay: 5.0, fh: 6.4, w: 4.1, h: 4.9, sill: 0.45, n: 2, mw: 0.16, px: 1, py: 2, fr: 0.1, dep: 0.45, span: 0, wall: '#b7ab95', mu: '#a7a9a8', bl: 0.05, lit: 3 }, 'esb');
   S('esbStone', { kind: 0, jw: 1.5 }, 'esb');
-  S('esbMast', { kind: 1, bay: 2.1, fh: 3.4, w: 1.0, h: 2.9, sill: 0.25, n: 1, mw: 0.1, dep: 0.15, px: 1, py: 1, span: 1, tex: 'stucco', wall: '#9da1a3', sp: '#777d80', mu: '#b9bdbd', metal: 0.75, rough: 0.38, grit: 0.4, bl: 0, lit: 6, e: 0 });
+  S('esbMast', { kind: 1, bay: 2.1, fh: 3.4, w: 1.0, h: 2.9, sill: 0.25, n: 1, mw: 0.1, dep: 0.15, px: 1, py: 1, span: 1, tex: 'stucco', wall: '#9da1a3', sp: '#777d80', mu: '#b9bdbd', metal: 0.4, rough: 0.42, grit: 0.4, bl: 0, lit: 6, e: 0 });
+  S('esbMetal', { kind: 0, tex: 'stucco', wall: '#a7a9a9', metal: 0.4, rough: 0.45, grit: 0.3, e: 0 });
   var A = [438.9, 893.9, 567.25, 893.9, 567.25, 952.1, 438.9, 952.1], CX = 502.85, CZ = 922.95;
   L.add('empireState', {
     x: 503, z: 923, near: 240, high: 60, cut: [[504, 924.3, 3]],
@@ -48,21 +49,21 @@
       tier([468.1, 908.5, 474.5, 908.5, 474.5, 902.5, 494.4, 902.5, 494.4, 908.4, 511.4, 908.4, 511.4, 902.5, 531, 902.5, 531, 908.5, 537.9, 908.5, 537.9, 937.4, 531, 937.4, 531, 943.5, 511.4, 943.5, 511.4, 937.4, 494.4, 937.4, 494.4, 943.5, 474.5, 943.5, 474.5, 937.4, 468.1, 937.4], 92.2, 111.2, cr);
       k.prism(core, 111.2, 263, 'esb', Object.assign({ t: 2.2 }, cr)); k.cap(core, 263, 'gravel'); k.parapet(core, 263, 1, 'esbStone');
       // from the 72nd floor up it stands in light at night
-      var W = '#fff1da';
-      k.flood = [W, 1.5, 0.75, 266, 300]; var E = [476.6, 904.7, 492.3, 904.7, 492.3, 908.8, 513.1, 908.8, 513.1, 904.7, 529, 904.7, 529, 941.4, 513.1, 941.4, 513.1, 936.9, 492.3, 936.9, 492.3, 941.4, 476.6, 941.4]; tier(E, 263, 295.7, cr);
-      k.flood = [W, 1.7, 0.9, 299, 323]; var F = [483.2, 908.7, 522.8, 908.7, 525.1, 911, 525.1, 934.7, 522.8, 937, 483.2, 937, 480.9, 934.7, 480.9, 911];
+      var W = '#ebe8ee', M = '#fff8ee';   // (white lamps on warm stone: measured on night photographs, brightest at the foot of every setback)
+      k.flood = [W, 3, 0.7, 263, 296]; var E = [476.6, 904.7, 492.3, 904.7, 492.3, 908.8, 513.1, 908.8, 513.1, 904.7, 529, 904.7, 529, 941.4, 513.1, 941.4, 513.1, 936.9, 492.3, 936.9, 492.3, 941.4, 476.6, 941.4]; tier(E, 263, 295.7, cr);
+      k.flood = [W, 3.2, 1.1, 295.7, 321]; var F = [483.2, 908.7, 522.8, 908.7, 525.1, 911, 525.1, 934.7, 522.8, 937, 483.2, 937, 480.9, 934.7, 480.9, 911];
       k.prism(F, 295.7, 315.4, 'esb', { t: 1.2 }); k.cap(F, 315.4, 'gravel'); var G = L.grow(F, -1.25); k.prism(G, 315.4, 320.2, 'esb1', { t: 0.4, fl: 1 }); k.cap(G, 320.2, 'gravel'); k.cornice(G, 320.2, [[0.1, -0.5], [0.4, 0], [0.4, 1.2], [0, 1.2], [0, 0]], 'esbStone');
-      k.flood = [W, 1.8, 1.0, 320, 337];
+      k.flood = [M, 3.4, 1.9, 320, 337];
       var H = [488.5, 912.9, 517.5, 912.9, 519.6, 915, 519.6, 931, 517.5, 933.3, 488.5, 933.3, 486.4, 931, 486.4, 915]; k.prism(H, 320.2, 327.7, 'esb1', { t: 0.8 }); k.cap(H, 327.7, 'gravel'); k.parapet(H, 327.7, 0.7, 'esbStone');
-      var J = [492.4, 914.3, 513.3, 914.3, 513.3, 931.7, 492.4, 931.7]; k.prism(J, 327.7, 336.2, 'esbMast', { t: 1.2, e: 0.6 }); k.cap(J, 336.2, 'gravel'); k.cornice(J, 335.4, [[0, 0], [0.3, 0.3], [0.3, 0.9], [0, 0.9]], 'steel');
+      var J = [492.4, 914.3, 513.3, 914.3, 513.3, 931.7, 492.4, 931.7]; k.prism(J, 327.7, 336.2, 'esbMast', { t: 1.2, e: 0.6 }); k.cap(J, 336.2, 'gravel'); k.cornice(J, 335.4, [[0, 0], [0.3, 0.3], [0.3, 0.9], [0, 0.9]], 'esbMetal');
       // the mooring mast: a round tower of glass and metal with four winged buttresses at its corners, and the dome of the 102nd floor
-      k.flood = [W, 1.5, 0.9, 336, 372]; k.lathe(CX, CZ, [[5.3, 336.2], [5.15, 369]], 20, 'esbMast', { win: 2.1 * 16 });
+      k.flood = [M, 3.9, 2.4, 336, 372]; k.lathe(CX, CZ, [[5.3, 336.2], [5.15, 369]], 20, 'esbMast', { win: 2.1 * 16 });
       for (var a = 0; a < 4; a++) {
         k.at(CX, CZ, Math.PI / 4 + a * Math.PI / 2); var pr = [[0.9, 336.2, 9.6], [0.9, 341.5, 9.4], [0.8, 347.5, 8.2], [0.7, 354, 6.7], [0.6, 361, 5.7], [0.5, 368, 5.2]];
-        for (var j = 0; j + 1 < pr.length; j++) { var p = pr[j], q = pr[j + 1]; k.quad([-p[0], p[1], p[2]], [p[0], p[1], p[2]], [q[0], q[1], q[2]], [-q[0], q[1], q[2]], 'steel'); k.quad([p[0], p[1], p[2]], [p[0], p[1], 3], [q[0], q[1], 3], [q[0], q[1], q[2]], 'steel'); k.quad([-p[0], p[1], 3], [-p[0], p[1], p[2]], [-q[0], q[1], q[2]], [-q[0], q[1], 3], 'steel'); }
+        for (var j = 0; j + 1 < pr.length; j++) { var p = pr[j], q = pr[j + 1]; k.quad([-p[0], p[1], p[2]], [p[0], p[1], p[2]], [q[0], q[1], q[2]], [-q[0], q[1], q[2]], 'esbMetal'); k.quad([p[0], p[1], p[2]], [p[0], p[1], 3], [q[0], q[1], 3], [q[0], q[1], q[2]], 'esbMetal'); k.quad([-p[0], p[1], 3], [-p[0], p[1], p[2]], [-q[0], q[1], q[2]], [-q[0], q[1], 3], 'esbMetal'); }
       } k.at();
-      k.lathe(CX, CZ, [[5.15, 369], [5.9, 369.4], [5.9, 370.6], [5.5, 370.6]], 20, 'steel'); k.lathe(CX, CZ, [[5.0, 370.6], [5.0, 373.4]], 20, 'glowwhite'); k.lathe(CX, CZ, [[5.4, 373.4], [5.4, 374.2], [4.6, 374.6], [4.5, 376.8], [4.7, 377], [4.7, 377.5], [3.9, 379], [2.9, 380.6], [1.9, 381.6], [1.6, 383]], 20, 'steel');
-      k.flood = [W, 0.7, 0.5, 383, 443]; k.lathe(CX, CZ, [[1.55, 383], [1.5, 396], [1.75, 396], [1.75, 397], [1.3, 397], [1.25, 409], [1.5, 409], [1.5, 410], [0.95, 410], [0.9, 421], [1.1, 421], [1.1, 421.8], [0.5, 421.8], [0.42, 434], [0.2, 434], [0.16, 443.2], [0, 443.4]], 8, 'steel');
+      k.lathe(CX, CZ, [[5.15, 369], [5.9, 369.4], [5.9, 370.6], [5.5, 370.6]], 20, 'esbMetal'); k.lathe(CX, CZ, [[5.0, 370.6], [5.0, 373.4]], 20, 'glowwhite'); k.lathe(CX, CZ, [[5.4, 373.4], [5.4, 374.2], [4.6, 374.6], [4.5, 376.8], [4.7, 377], [4.7, 377.5], [3.9, 379], [2.9, 380.6], [1.9, 381.6], [1.6, 383]], 20, 'esbMetal');
+      k.flood = [M, 1.6, 0.25, 383, 425]; k.lathe(CX, CZ, [[1.55, 383], [1.5, 396], [1.75, 396], [1.75, 397], [1.3, 397], [1.25, 409], [1.5, 409], [1.5, 410], [0.95, 410], [0.9, 421], [1.1, 421], [1.1, 421.8], [0.5, 421.8], [0.42, 434], [0.2, 434], [0.16, 443.2], [0, 443.4]], 8, 'esbMetal');
       [386, 390, 394, 400, 404, 408, 413, 417].forEach(function (y) { k.lathe(CX, CZ, [[1.3, y], [2.1, y + 0.1], [2.1, y + 0.6], [1.3, y + 0.7]], 8, 'darkmetal'); }); k.flood = null; k.lathe(CX, CZ, [[0, 443.2], [0.35, 443.6], [0, 444]], 6, 'red');
       k.solid(503.1, 923, 64.2, 29.1, 0, 22.6); k.solid(428.4, 938, 10.5, 11, 0, 16.1);
     },
@@ -104,6 +105,7 @@
   S('chrPlain', { kind: 0, bn: 0 }, 'chr');
   S('chrDark', { kind: 0, wall: '#54534f', bn: 0 }, 'chr');
   S('nirosta', { kind: 0, tex: 'stucco', wall: '#c9cccd', rough: 0.24, metal: 1, grit: 0.25 });
+  S('chrCrown', { metal: 0.5, rough: 0.42, wall: '#cdd0d1' }, 'nirosta');   // (seen from far its steel is silver, not a mirror of the sky)
   S('crownwin', { kind: 4, sp: '#23282d', rough: 0.15, tex: 'stucco', wall: '#fff3d6', glow: 3.2, grit: 0 });
   var X = 1092.75, Z = 191.6;
   L.add('chrysler', {
@@ -122,11 +124,11 @@
       k.prism([x0, Z - 18.8, x1, Z - 18.8, x1, Z + 18.9, x0, Z + 18.9], 100.6, 113.2, 'chrSide', { t: 1 }); k.cap([x0, Z - 18.8, x1, Z - 18.8, x1, Z + 18.9, x0, Z + 18.9], 113.2, 'gravel');
       shaft(113.2, 204.2, { t: 1.2 }); k.cap(R0, 204.2, 'gravel'); k.cornice(R0, 112.2, [[0, 0], [0.12, 0.05], [0.12, 1.6], [0, 1.65]], 'chrDark'); k.cornice(R0, 202.6, [[0, 0], [0.2, 0.2], [0.2, 1.9], [-0.3, 1.9]], 'nirosta');
       // the shoulders, then the crown: seven arches of stainless steel on each side, one behind and above the other
-      k.flood = ['#fff4e2', 0.3, 0.45, 204, 280];
-      k.prism([X - 9, z0, X + 9, z0, X + 9, z1, X - 9, z1], 204.2, 214.5, 'chr', { t: 0.6 }); k.cap([X - 9, z0, X + 9, z0, X + 9, z1, X - 9, z1], 214.5, 'nirosta'); k.prism([x0, Z - 9.4, x1, Z - 9.4, x1, Z + 9.4, x0, Z + 9.4], 204.2, 214.5, 'chr', { t: 0.4, sides: [1, 3] });
+      k.flood = ['#f4f1ea', 3, 1.3, 204, 230];   // (the lamps stand on the shoulders and light the drum; the steel above stays dark round its windows)
+      k.prism([X - 9, z0, X + 9, z0, X + 9, z1, X - 9, z1], 204.2, 214.5, 'chr', { t: 0.6 }); k.cap([X - 9, z0, X + 9, z0, X + 9, z1, X - 9, z1], 214.5, 'chrCrown'); k.prism([x0, Z - 9.4, x1, Z - 9.4, x1, Z + 9.4, x0, Z + 9.4], 204.2, 214.5, 'chr', { t: 0.4, sides: [1, 3] });
       k.prism([X - 11.3, Z - 11.3, X + 11.3, Z - 11.3, X + 11.3, Z + 11.3, X - 11.3, Z + 11.3], 204.2, 226, 'chrSide', { t: 0.5 }); k.cap([X - 11.3, Z - 11.3, X + 11.3, Z - 11.3, X + 11.3, Z + 11.3, X - 11.3, Z + 11.3], 226, 'nirosta');
-      TIERS.forEach(function (t, i) { crown(k, t, i); });
-      k.flood = ['#fff4e2', 0.6, 0.3, 270, 319]; k.lathe(X, Z, [[3.4, 271], [2.75, 277], [2.05, 283], [1.35, 290], [0.75, 299], [0.36, 309], [0.12, 317.5], [0, 318.9]], 4, 'nirosta', { flat: true, turn: Math.PI / 4 });
+      k.flood = ['#f4f1ea', 0.6, 0.12, 214, 236]; TIERS.forEach(function (t, i) { crown(k, t, i); });
+      k.flood = ['#f4f1ea', 0.16, 0.05, 270, 319]; k.lathe(X, Z, [[3.4, 271], [2.75, 277], [2.05, 283], [1.35, 290], [0.75, 299], [0.36, 309], [0.12, 317.5], [0, 318.9]], 4, 'chrCrown', { flat: true, turn: Math.PI / 4 });
       k.flood = null; k.solid(1089, 191.6, 27, 30.3, 0, 66); k.solid(1112, 178, 8, 14, 0, 66);
     },
     detail: [function (k) {
@@ -148,12 +150,12 @@
     for (j = 0; j <= n; j++) O.push(at(Math.PI * j / n, 1));
     for (s = 0; s < 4; s++) {
       k.at(X, Z, s * Math.PI / 2);
-      k.poly(O.map(function (p) { return [p[0], p[1], d]; }), 'nirosta', { n: [0, 0, 1] });
+      k.poly(O.map(function (p) { return [p[0], p[1], d]; }), 'chrCrown', { n: [0, 0, 1] });
       // a rolled edge that catches the light, and the vault going back to the next arch
       for (j = 0; j < n; j++) {
         var a = O[j], b = O[j + 1], m = L.norm([b[1] - a[1], a[0] - b[0], 0]), i0; var e = 0.35;
         var pa = [a[0] - Math.cos(Math.PI * j / n) * e, a[1] - Math.sin(Math.PI * j / n) * e], pb = [b[0] - Math.cos(Math.PI * (j + 1) / n) * e, b[1] - Math.sin(Math.PI * (j + 1) / n) * e];
-        k.quad([a[0], a[1], d + 0.28], [a[0], a[1], back], [b[0], b[1], back], [b[0], b[1], d + 0.28], 'nirosta', { n: m }); k.quad([a[0], a[1], d + 0.28], [b[0], b[1], d + 0.28], [pb[0], pb[1], d + 0.28], [pa[0], pa[1], d + 0.28], 'nirosta', { n: [0, 0, 1] });
+        k.quad([a[0], a[1], d + 0.28], [a[0], a[1], back], [b[0], b[1], back], [b[0], b[1], d + 0.28], 'chrCrown', { n: m }); k.quad([a[0], a[1], d + 0.28], [b[0], b[1], d + 0.28], [pb[0], pb[1], d + 0.28], [pa[0], pa[1], d + 0.28], 'chrCrown', { n: [0, 0, 1] });
       }
       // the sunburst: three-cornered windows round the arch, their points outward
       var c = i === 6 ? 3 : i > 3 ? 5 : 7, r0 = 0.66 + i * 0.004, r1 = 0.9;
