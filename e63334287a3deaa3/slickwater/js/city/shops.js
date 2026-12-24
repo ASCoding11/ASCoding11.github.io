@@ -258,7 +258,7 @@
       if (office && sg && s.k > 2) { var oh = Math.min(0.66, (sw - 0.9) / (8 * wide + 0.6)), own = s.style === 7 ? 0 : 1; if (oh > 0.14) sign(mid, 0.03, f.gh - 0.98, own && !s.posh ? sw - 0.5 : oh * 8 * wide + 0.6, 0.84, 0.32, 0, line(s, oh), cols, s.hours); }
       if (iron) { pa *= iron.meat ? 0 : 0.3; if (!iron.loft && !office && sg && s.k > 2) { var ih = Math.min(0.36, (sw - 0.7) / (8 * wide + 0.4)); if (ih > 0.12) sign(mid, 0.03, f.gh - 0.70, ih * 8 * wide + 0.4, 0.40, 0.30, 0, line(s, ih), ironCols(iron.c), s.hours); } }   // its name on a plate before the iron beam (which stands out up to 0.25 m)
       // SoHo's banners, and those of Fifth and Madison: cloth between two poles, over the sidewalk, the name running down it
-      if ((iron || fifth || mad && q(16) < 0.6) && !esc && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < (iron ? 0.85 : 0.5)) {
+      if ((iron || fifth || mad && q(16) < 0.6) && !(f.house && f.H > 130) && !esc && sg && wide < 0.9 && f.H > 12 && /clothes|boutique|shoes|gallery|furniture|cosmetics|leather|optician/.test(K) && q(14) < (iron ? 0.85 : 0.5)) {
         var fu = u0 + (q(15) < 0.5 ? 0.35 : sw - 0.35), fh2 = Math.min(0.5, 3.2 / (8 * wide + 0.5)), fl = fh2 * (8 * wide + 0.5), fy = f.gh + 0.45, pole = [[46, 47, 47], [46, 47, 47], [46, 47, 47]], bare = [0, 0, -1, 0, 1, 1];
         if (fh2 > 0.2 && Math.abs(fu - f.L / 2) > 2.3 && used.every(function (e) { return Math.abs(e - fu) > 3; }) && clear(fu, 1.3, 0.2)) { used.push(fu); sign(fu, 0.62, fy, 0.72, fl, 0.03, 1, upright(s.s, s.style === 7 ? 0 : s.style & 7, fh2, Math.floor(s.s / 128)), plainInk(cols), s.hours, PI / 2); [fy - 0.03, fy + fl].forEach(function (y) { sign(fu, 0.52, y, 1.04, 0.035, 0.035, 1, bare, pole, s.hours, PI / 2); }); }
       }
@@ -272,7 +272,7 @@
         }
       }
       // ---- a sign over the sidewalk, at the shop's edge: its square sign, its trade's picture, or its name from the top down
-      var pb = area === 'j47' && K === 'jewelry' ? 0.9 : w[1] * (s.posh ? 0.5 : 1) * (NIGHT[area] && LIT[K] ? 1.7 : area === 'mid' ? 1.1 : 1), edge = q(8) < 0.5 ? u0 + 0.25 : u0 + sw - 0.25;
+      var pb = f.house && f.H > 130 ? 0 : area === 'j47' && K === 'jewelry' ? 0.9 : w[1] * (s.posh ? 0.5 : 1) * (NIGHT[area] && LIT[K] ? 1.7 : area === 'mid' ? 1.1 : 1), edge = q(8) < 0.5 ? u0 + 0.25 : u0 + sw - 0.25;
       if (sg && q(9) < pb && !(awn && !plain) && sw > 2.6 && used.every(function (e) { return Math.abs(e - edge) > 2.4; }) && clear(edge, 1.3, 0.2)) {
         var y0 = Math.max(2.65, sy0 - 0.1), vert = (K === 'bar' || K === 'hotel' || K === 'garage' || K === 'theatre' || K === 'diner' || NIGHT[area] && LIT[K] && q(10) < 0.6 || q(10) < 0.25) && wide < 0.62 && !esc && !mk && f.H > 9, sq = sg[5]; used.push(edge);
         if (vert) { var bh = Math.min(0.62, (f.H - up - 1) / (8 * wide + 0.4)); sign(edge, 0.12 + bh * 0.55, up, bh * 1.05, bh * (8 * wide + 0.5), 0.2, 1, upright(s.s, s.style === 7 ? 0 : s.style, bh, Math.floor(s.s / 128)), cols, s.hours, PI / 2); }
@@ -331,7 +331,7 @@
       s3 = upstairs(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic', 'nails', 'korean'][Math.floor(r(kq + 100) * 8)], area, r(kq + 200)); if (!s3) continue;
       var w3 = S.head().signs[s3.s][3] / 512, h4 = Math.min(0.66, (kw - 0.7) / (8 * w3 + 0.6)); if (h4 > 0.2) sign(ku, 0.02, f.gh + kf * fh + 0.02, h4 * 8 * w3 + 0.4, h4 * 1.12, 0.3, 0, line(s3, h4), [s3.ground, s3.ink, s3.second], s3.hours);
     }
-    var word = !china && WORDS[area];   // elsewhere in the loud streets one word, a trade that is really there: BAR, PIZZA, DIAMONDS
+    var word = !china && !(f.house && f.H > 130) && WORDS[area];   // elsewhere in the loud streets one word, a trade that is really there: BAR, PIZZA, DIAMONDS
     if ((china || kt || area === 'can' || area === 'bow' || word) && f.L > 4 && fl > 1) {
       var tl = TALL.filter(function (t) { return t.areas.indexOf(china ? 'ct' : word ? '*' : area) >= 0; }); [0.32, f.L - 0.32].concat(kc > 2 ? Array.apply(null, { length: kc - 1 }).map(function (z, j) { return (j + 1) * f.L / kc; }) : []).forEach(function (u, side) {
         if (!tl.length || r(80 + side) > (word ? word : kt ? 0.6 : china ? 0.5 : 0.3) || used.some(function (e) { return Math.abs(e - u) < 1.6; }) || !clear(Math.max(0.4, Math.min(f.L - 0.4, u)), 1.3, 0.2)) return;
@@ -392,6 +392,8 @@
     [598.8, 802.45, 598.8, 822.25, 3, 0, 0.636, 0.52, 4.36, 0.1, 0, [], 'gallery books'], [598.8, 842.05, 598.8, 861.85, 3, 0, 0.636, 0.52, 4.36, 0.1, 0, [], 'books'],
     // the hotel at 59th and Fifth, under its green awnings (mideast-5th.js)
     [598.2, -1154.9, 598.2, -1142.4, 2, 0, 0.84, 0.52, 4.3, 0.1, 0, [], 'boutique leather'],
+    // One Vanderbilt: the corner of its set-back lobby at Madison and 42nd (mideast-42.js, C)
+    [753.4, 213.95, 764.5, 212.45, 4, 0.2, 0.92, 0.3, 3.7, 0.1, 0, [], 'bank', 5], [753, 197, 753, 213.6, 6, 0.2, 0.92, 0.3, 3.7, 0.1, 0, [], 'bank cafe', 5],
     // the Empire State Building, to both sides of its doors on Fifth (towers.js, esbShop)
     [567.25, 952.1, 567.25, 893.9, 11, 1.6, 0.82, 0.46, 5.05, 0.03, 0, [3, 4, 5, 6, 7], 'cafe souvenir'],
     // Broadway below Canal Street and round City Hall (downtownbway.js: 401, One Walker, 100 Church, 39, 45, 55, 52, 50, 42, 32, and 88 Greenwich); the bays by the doors stay as they are
