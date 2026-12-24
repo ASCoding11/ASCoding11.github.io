@@ -151,7 +151,7 @@
   L.eye = function (c, fx, fz, dt) {
     var n = L.now ? 3 : 1, k, d; if (!L.on || !L.passes) return L.open = 1;
     for (; n > 0; n--) { look = (look + 1) % 3; d = look * 14; amt[look] = light1(c.x + fx * d, Math.max(1, Math.min(c.y, 60)), c.z + fz * d); }
-    k = Math.pow(Math.max(0.08, (amt[0] + amt[1] + amt[2]) / 3), -L.EYE); k = 1 + (Math.min(k, 2.4) - 1) * Math.max(0, 1 - 1.5 * (RP.Sky.lampK || 0));
+    k = Math.pow(Math.max(0.08, (amt[0] + amt[1] + amt[2]) / 3), -L.EYE); k = 1 + (Math.min(k, 2.4) - 1) * Math.max(0, 1 - 1.5 * (RP.Sky.lampK || 0)) * Math.max(0, Math.min(1, (90 - c.y) / 55));   // (from a roof or a tower one looks over the sunny city, not into the street below)
     return L.open = L.now || !seen++ ? k : L.open + (k - L.open) * (1 - Math.exp(-(dt || 0.016) * 1.6));
   };
   L.EYE = 0.58;

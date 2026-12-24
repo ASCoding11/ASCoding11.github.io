@@ -28,14 +28,15 @@ def wanted(r):
     v = r['H'] * r['A']; c = r['cls'][:1]
     return v >= least or any(abs(r['x'] - x) < .2 and abs(r['z'] - z) < .2 for x, z in PICK) or v >= 8000 and c not in ('M', 'Y', 'P', 'J') and (r['yr'] >= 1918 or c and c in 'OHIWDR' and r['H'] > 24)
 db = pickle.load(open(sys.argv[1], 'rb')); sh = json.load(open(sys.argv[2])); least = float(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] != 'new' else 22000
-if 'west' in sys.argv: least = 0   # the second list, eastsidelofts: what was still ordinary in December 2026 between Fifth Avenue and the river, 14th to 34th; pick.json says which
-WANT = {tuple(p) for p in json.load(open(sys.argv[4]))} if 'west' in sys.argv else None
-used = collections.Counter(); out = []; names = {}
-F = os.path.join(H, '..', '..', '..', 'js/city/landmarks/eastsidedata%s.js' % ('2' if WANT else '')); HAS = {tuple(json.loads(m[2])): m[1] for m in re.finditer(r'^  D\.(\w+) = \{"c":(\[[^]]*\])', open(F).read(), re.M)} if os.path.exists(F) and 'new' not in sys.argv and not WANT else {}   # a house keeps its name, and no others come in (unless 'new')
+TURTLE = 'turtle' in sys.argv; NORTH = 'north' in sys.argv; WEST = 'west' in sys.argv or NORTH or TURTLE   # (turtle: the fourth, eastsideturtle: 42nd to 49th Street, Lexington Avenue to the river; north: the third list, eastsidefifth: Fifth Avenue 34th to 42nd, 14th Street and what the second left)
+if WEST: least = 0   # the second list, eastsidelofts: what was still ordinary in December 2026 between Fifth Avenue and the river, 14th to 34th; pick.json says which
+WANT = {tuple(p) for p in json.load(open(sys.argv[4]))} if WEST else None
+PRE = 'et' if TURTLE else 'en' if NORTH else 'ew'; used = collections.Counter(); out = []; names = {}
+F = os.path.join(H, '..', '..', '..', 'js/city/landmarks/eastsidedata%s.js' % ('4' if TURTLE else '3' if NORTH else '2' if WANT else '')); HAS = {tuple(json.loads(m[2])): m[1] for m in re.finditer(r'^  D\.(\w+) = \{"c":(\[[^]]*\])', open(F).read(), re.M)} if os.path.exists(F) and 'new' not in sys.argv and not WANT else {}   # a house keeps its name, and no others come in (unless 'new')
 for r, S in sorted(zip(db, sh), key=lambda a: (a[0]['H'] * a[0]['A'] < least, a[0]['z'], a[0]['x'])):
     if WANT is not None and (r['x'], r['z']) not in WANT: continue
     if WANT is None and (HAS and (r['x'], r['z']) not in HAS or not HAS and (r['by'] and not r['by'].startswith('es') or not wanted(r))): continue
-    i = name(r['addr'] or 'x %d' % r['x']) if WANT is None else 'ew' + name(r['addr'])[2:] if r['addr'] else 'ew%dz%d' % (r['x'], r['z']); used[i] += 1; i += '' if used[i] == 1 else 'abcdefghij'[used[i] - 1]
+    i = name(r['addr'] or 'x %d' % r['x']) if WANT is None else PRE + name(r['addr'])[2:] if r['addr'] else PRE + ('%dz%d' % (r['x'], r['z'])).replace('-', 'n'); used[i] += 1; i += '' if used[i] == 1 else 'abcdefghij'[used[i] - 1]
     i = HAS.get((r['x'], r['z']), i)
     if i in SKIP: continue
     if i == 'es38e9': r['P'] = [(h, p.difference(shapely.box(660, 480, 690, 518))) for h, p in r['P']]   # (its wing on 39th Street gave way to the hotel of 2018)

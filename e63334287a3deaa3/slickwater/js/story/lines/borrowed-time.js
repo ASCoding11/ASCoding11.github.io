@@ -328,7 +328,7 @@ odell phone: Not with a siren behind you. This is a funeral.
 
 # --- the garage
 == arrive story
-[do people]
+[wait 0.8]
 odell: You brought her back in one piece.
   > La trajiste en una pieza.
 {?dented} odell: Two pieces. We'll say one.
@@ -342,6 +342,7 @@ jonah: Traffic.
   > El tráfico.
 [do honk]
 [wait 2.6]
+[do her]
 mara: Six years of it?
   > ¿Seis años de tráfico?
 ? 9
@@ -372,6 +373,7 @@ mara: I've seen you drive.
   > Ya te he visto manejar.
 [do pop]
 [wait 2.4]
+[do odell]
 odell: ... Thirty years. It's never finished before.
   > ... Treinta años. Nunca había llegado al final.
 [do end]

@@ -49,6 +49,18 @@
 
   // all of them at once, outside the garage
   function honk(mm) { ['cab', 'fish', 'cab'].forEach(function (id, i) { RP.after(0.15 + i * 0.4, function () { var v = mm.cars[id]; if (v && RP.Audio) RP.Audio.horn(v.pos, 0.6, i === 1); }); }); if (mm.cars.ice) tune(mm.cars.ice.pos, false); mm.tuneT = 1e9; }
+  // the end: everybody outside the garage, on the sidewalk by the Duchess, the others in a row behind her, and Jonah out of the car. f: metres along the curb, r: to the right of it
+  function stage(mm) {
+    var g = K.curb('garage'), s = Math.sin(g.yaw), c = Math.cos(g.yaw), d = mm.cars.duchess, i, at = function (f, r, h) { return { x: g.x + s * f - c * r, y: g.y + (h || 0), z: g.z + c * f + s * r, yaw: g.yaw + Math.PI }; };
+    if (RP.Parked && RP.Parked.clearAt) { RP.Parked.clearAt(g.x, g.z, 9); for (i = 1; i < 5; i++) { var q = at(-i * 8, 0); RP.Parked.clearAt(q.x, q.z, 7); } }
+    ['cab', 'ice', 'fish'].forEach(function (id, n) { join(mm, id); var v = mm.cars[id], w; if (!v || v.dead) return; w = at(-9 - n * 8.5, 0); w.yaw = g.yaw; v.waits = 0; K.put(v, w); K.halt(v); K.unmark(mm, id); });
+    K.put(d, g); K.halt(d); K.person(mm, 'mara', at(5.4, 2.7)); K.person(mm, 'nell', at(6.6, 3.7)); K.person(mm, 'odell', at(6.9, 2.2));
+    for (i = 0; i < 8; i++) K.person(mm, 'mourner' + i, at(8.6 + (i >> 2) * 1.4 + (i % 3) * 0.3, 2 + (i % 4) * 0.8), 'guest');
+    var me = at(3, 2.6); me.yaw = g.yaw; K.be('jonah', me);
+    if (typeof THREE !== 'undefined' && THREE.CylinderGeometry && RP.R && RP.R.scene) { var t = mm.tin = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.17, 20), new THREE.MeshStandardMaterial({ color: '#9c2f25', roughness: 0.45, metalness: 0.5 })); t.castShadow = true; RP.R.scene.add(t); }
+    var her = function () { return at(5.4, 2.7, 1.28); }, wide = function () { K.shot(at(-1.4, 2.1, 1.95), at(5.2, 2.6, 1.15), 42, 0.12); }, close = function () { K.shot(at(2.3, 3.35, 1.62), her, 37, 0.05); }, row = function () { K.shot(at(7.2, 0.4, 1.75), at(-8, 0.6, 1.0), 44, 0.1); };
+    wide(); K.say(mm, 'arrive', { do: { mara: close, honk: function () { row(); honk(mm); }, her: close, tin: function () { if (mm.tin) mm.tin.visible = false; wide(); }, pop: function () { row(); if (mm.cars.ice) tune(mm.cars.ice.pos, true); }, odell: function () { K.shot(at(5, 1.5, 1.6), at(6.9, 2.2, 1.5), 30, 0.04); } }, then: function () { K.shot(null); K.lock(false); mm.over = true; } });
+  }
   // Pete has to go: somebody has stolen a car
   function bye(mm) { var v = mm.cars.pete; if (!v || mm.bye) return; mm.bye = true; if (!v.dead) { K.once(mm, 'bye'); K.drive(mm, v, { to: 'pier36', speed: 13, wild: 0.2 }); } }
 
@@ -56,6 +68,7 @@
     id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400,
     people: ['nell', 'nym22', 'odell'],
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
+    clear: function (mm) { if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },
     steps: [
       { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
@@ -63,9 +76,9 @@
           K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; K.lock(false); K.bark('gate'); }; mm.go = go;
           K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
         },
-        check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && K.to(CAR) > 60; } },
+        check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && (K.to(CAR) > 60 || K.near(GATE, 8)); } },
 
-      { id: 'truck', text: 'Lose the Bastion truck', sub: 'It is heavy and slow. Any sharp corner beats it.', checkpoint: true,
+      { id: 'truck', text: 'Lose the Bastion truck', sub: 'It is heavy and slow. Any sharp corner beats it.', at: function () { return K.at(WASH); }, checkpoint: true,   // (the way to the wash from here on: outside the gate a new player sees only pavement)
         enter: function (mm) {
           back(mm, GATE); mm.truckT = 0; var t = K.car(mm, 'truck', 'bastionTruck', { x: 2685.6, z: 4591.8, yaw: -2.509 }, '#8d9094'); K.drive(mm, t, { to: function () { return RP.G.player; }, near: 9, speed: 17, wild: 0.35 }); K.say(mm, 'truck');
         },
@@ -105,13 +118,10 @@
         done: function (mm) { if (!K.near(K.curb('garage'), 11)) return false; if (K.heat() > 0) { K.bark('heat'); return false; } return K.in(mm.cars.duchess) && K.speed() < 3; } }),
 
       { id: 'arrive', text: '', checkpoint: true,
-        enter: function (mm) {
-          if (mm.retry) mm.washed = true; back(mm, 'garage'); ['cab', 'ice', 'fish'].forEach(function (id) { join(mm, id); }); mm.tuneT = 1e9; K.lock(true); T.hush(); var g = K.curb('garage'), s = Math.sin(g.yaw), c = Math.cos(g.yaw), at = function (f, r) { return { x: g.x + s * f - c * r, y: g.y, z: g.z + c * f + s * r, yaw: g.yaw + Math.PI }; };
-          var d = mm.cars.duchess; if (d.hp < 75) T.set('dented'); mm.hp = d.hp; K.person(mm, 'odell', at(4, 3)); K.person(mm, 'nell', at(6, 4.5)); K.person(mm, 'mara', at(8, 2.2));
-          for (var i = 0; i < 8; i++) K.person(mm, 'mourner' + i, at(9 + (i >> 2) * 1.3, 3.5 + (i % 4) * 0.9), 'guest');
-          K.say(mm, 'arrive', { do: { people: function () { RP.emit('scene', 'arrive'); }, mara: function () { K.face(mm.men.mara); }, tin: function () { RP.emit('scene', 'tin'); }, honk: function () { honk(mm); }, pop: function () { if (mm.cars.ice) tune(mm.cars.ice.pos, true); } }, then: function () { K.lock(false); mm.over = true; } });
-        },
-        check: function (mm, dt) { along(mm, dt); return mm.over; } }
+        enter: function (mm) { if (mm.retry) mm.washed = true; back(mm, 'garage'); mm.hp = mm.cars.duchess.hp; if (mm.hp < 75) T.set('dented'); mm.tuneT = 1e9; K.lock(true); T.hush(); K.fade(function () { if (K.now === mm) stage(mm); }); },
+        check: function (mm, dt) {
+          var t = mm.tin, b = mm.men.mara && mm.men.mara.actor && mm.men.mara.actor.bones; if (t && b && b.hand_r) { b.hand_r.getWorldPosition(t.position); t.position.y -= 0.12; }
+          return mm.over; } }
     ],
     medals: [
       { id: 'presentable', text: 'Presentable: the Duchess hardly dented', test: function (mm) { return mm.hp >= 85; } },

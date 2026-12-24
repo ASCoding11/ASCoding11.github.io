@@ -42,10 +42,15 @@
   };
   function yawAt(q, end) { var e = q[0], d = q[1], l = Math.min(9, e.L / 2), s = end === (d > 0) ? e.L - l : l, a = RP.Roads.at(e, s, 0, _a); return d > 0 ? a.yaw : a.yaw + Math.PI; }
   var _a = { x: 0, y: 0, z: 0, yaw: 0 };
+  // the street itself bends here and nothing goes on straighter: following it is no turn
+  function bend(p, q, w) {
+    if (!p[0].name || p[0].name !== q[0].name || !clean(p[0].name) || Math.abs(w) > 1.75) return false; var y = yawAt(p, true);
+    return !RP.Roads.next(p[0], p[1]).some(function (o) { return !o.back && o.e !== q[0] && Math.abs(M.wrap(yawAt([o.e, o.dir], false) - y)) < Math.abs(w) + 0.25; });
+  }
   function turns(a, P, Sm) {
     var out = [], E = a.E, i, j, from = 0;
     for (i = 1; i < E.length; i++) {
-      var w = M.wrap(yawAt(E[i], false) - yawAt(E[i - 1], true)), n = RP.Roads.N[E[i - 1][1] > 0 ? E[i - 1][0].b : E[i - 1][0].a], b = 1e9, at = from; if (Math.abs(w) < 0.62) continue;
+      var w = M.wrap(yawAt(E[i], false) - yawAt(E[i - 1], true)), n = RP.Roads.N[E[i - 1][1] > 0 ? E[i - 1][0].b : E[i - 1][0].a], b = 1e9, at = from; if (Math.abs(w) < 0.62 || bend(E[i - 1], E[i], w)) continue;
       for (j = from; j < Sm.length; j++) { var d = Math.hypot(P[j * 2] - n.x, P[j * 2 + 1] - n.z); if (d < b) { b = d; at = j; } else if (d > b + 200) break; } from = at;
       var nm = '', k; for (k = i; k < Math.min(i + 3, E.length) && !nm; k++) nm = S.nice(clean(E[k][0].name)); var last = out[out.length - 1], dir = w > 0 ? 'left' : 'right';
       if (last && Sm[at] - last.s < 22 && last.dir === dir) { last.dir = 'uturn'; last.name = nm; continue; }                       // (two lefts across a median are a turn back)
