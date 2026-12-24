@@ -125,3 +125,7 @@ Ten weak spots were built anew or put right:
 - **1407 Broadway**: bands of green brick and ribbons of windows, streamlined shopfronts, after the [Historic Districts Council](https://hdc.org/ely-jacques-kahn-skyscraper-throwing-out-its-windows). The windows of 1950 were being replaced in 2007; what the new ones look like, the shade of the green and the steel hood over the shops are guesses.
 - **790 Seventh Avenue** and **230 W 55th Street**: outlines and steps are the City's, the brick's colour comes from the government's aerial photos (`tools/photos/air.py`, public domain); how the windows are grouped is a guess.
 - **The Winter Garden's back on Seventh Avenue**: piers, posters and the iron balcony are guesses; no open photo was found.
+
+## The walk at 21:00, and two houses of Automobile Row (December 2026)
+
+All 132 pictures along Seventh Avenue and Broadway (34th to 59th, every 60 m, both ways) looked at again at 21:00. Made anew from them, `js/city/landmarks/motorrow.js`: **1760 Broadway** and **1790 Broadway**, which had shown a wall with small holes and no shops to Broadway. From the City's own landmark reports, LP-2082 (Jay Shockley, 2000) and LP-2078 (Virginia Kurshan, 2000), New York City Landmarks Preservation Commission: only the facts, no text or picture. Our guesses: the heights of the single floors, the shades, how far the piers and the oriel stand out; the carved shields, lions and gargoyles are left out.

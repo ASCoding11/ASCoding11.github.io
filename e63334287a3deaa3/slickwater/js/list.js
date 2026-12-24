@@ -207,6 +207,7 @@
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
+      city/landmarks/motorrow
       city/landmarks/sixthavenue
       city/landmarks/sidestreets
       city/landmarks/garment
