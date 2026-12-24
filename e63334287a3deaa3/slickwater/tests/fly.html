@@ -41,7 +41,7 @@
       var last = performance.now(), info = document.getElementById('i'), t = 0; if (P.get('bare')) info.style.opacity = 0;
       (function frame() {
         requestAnimationFrame(frame); var now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now; var v = (keys.ShiftLeft ? 90 : 18) * dt, f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
-        cam.x += (Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * r) * v; cam.z += (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * r) * v; cam.y = Math.max(0.3, cam.y + ((keys.KeyE ? 1 : 0) - (keys.KeyQ ? 1 : 0)) * v);
+        cam.x += (Math.sin(cam.yaw) * f + Math.cos(cam.yaw) * r) * v; cam.z += (-Math.cos(cam.yaw) * f + Math.sin(cam.yaw) * r) * v; cam.y = Math.max(window.RP && RP.Cuts && RP.Cuts.at(cam.x, cam.z) ? RP.City.floor(cam.x, cam.z) + 0.3 : 0.3, cam.y + ((keys.KeyE ? 1 : 0) - (keys.KeyQ ? 1 : 0)) * v);
         R.camera.position.set(cam.x, cam.y, cam.z); R.camera.rotation.set(cam.pitch, -cam.yaw, 0, 'YXZ'); R.camera.updateMatrixWorld();
         RP.sys.run('frame', dt, dt, false);
         if (P.get('test') && RP.City.missing) { window.__miss = RP.City.missing; return; }
