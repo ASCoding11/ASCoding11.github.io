@@ -10,7 +10,7 @@
 #   name     for whoever reads the list · at: the point it goes by (that of the building it replaces, if any) · gone: other old buildings that go
 #   form     one of FORMS below, js/city/facade.js draws them · mat: a material of js/city/walls.js · trim, dark: which of its colours, 0 to 3
 #   floors, ground (height of the ground floor), storey (of the others; left out: worked out) · shop: a its avenue fronts, s its side streets
-#   escape: 0 takes the fire escape off (only without tiers) · bal: balconies · keep: glass keeps the form's rhythm · roof: [kind, r, g, b] as in a tile · gear: [tank, x, z] or [cool, x, z, width, length]
+#   escape: 0 takes the fire escape off (only without tiers) · bal: balconies (dice 0 to 15 picks their pattern and railing, see balconies() in js/city/fronts.js) · keep: glass keeps the form's rhythm · roof: [kind, r, g, b] as in a tile · gear: [tank, x, z] or [cool, x, z, width, length]
 #   no tiers: the walls stay as they are, only what the entry names (form, mat, trim, dark, floors, ground, storey, shop, bal, keep) is put right
 #   tiers    [from, to, outline]: blocks that together are the building, metres above the street, outline in world metres (x east, z downtown)
 # Heights of the towers: Buildings Department permits, checked against press reports; outlines: the State's aerial photos of 2024, tax lots and

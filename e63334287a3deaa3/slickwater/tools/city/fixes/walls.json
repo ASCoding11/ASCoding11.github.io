@@ -21,5 +21,18 @@
 {"name":"132 W 28: glass and grey panels", "at":[136.4,1377.0], "mat":"panelgrey", "form":"new loft"},
 {"name":"105 W 28: glass", "at":[217.3,1332.4], "mat":"greyglass", "form":"glass"},
 {"name":"100 Greenwich St: white, an air conditioner under every window", "at":[586.3,5970.4], "mat":"panelwhite", "form":"hotel"},
-{"name":"1050 Sixth: warm tan panels", "at":[295.8,431.3], "mat":"tan", "form":"new loft"}
+{"name":"1050 Sixth: warm tan panels", "at":[295.8,431.3], "mat":"tan", "form":"new loft"},
+{"name":"East River Houses 1 of 4: brown-red brick, aluminium windows (as photographed)", "at":[2830.4,3972.0], "mat":"estatered", "trim":3, "dark":1, "dice":4},
+{"name":"East River Houses 2 of 4", "at":[2960.4,4075.3], "mat":"estatered", "trim":3, "dark":0, "dice":15},
+{"name":"East River Houses 3 of 4", "at":[2940.3,3955.5], "mat":"estatered", "trim":3, "dark":1, "dice":1},
+{"name":"East River Houses 4 of 4", "at":[2871.3,4089.4], "mat":"estatered", "trim":3, "dark":1, "dice":8},
+{"name":"Hillman Houses 1 of 3: brown-red brick (as photographed)", "at":[2659.1,3997.8], "mat":"estatered", "trim":3, "dark":1, "form":"project"},
+{"name":"Hillman Houses 2 of 3", "at":[2736.4,3987.5], "mat":"estatered", "trim":3, "dark":1, "form":"project"},
+{"name":"Hillman Houses 3 of 3", "at":[2505.8,4012.7], "mat":"estatered", "trim":3, "dark":1, "form":"project"},
+{"name":"Seward Park co-op, 357 Grand St: brown-red brick (as photographed)", "at":[2071.7,4219.1], "mat":"estatered", "trim":3, "dark":1, "dice":4, "bal":1},
+{"name":"Seward Park co-op, 409 Grand St", "at":[2237.0,4173.6], "mat":"estatered", "trim":3, "dark":1, "dice":10, "bal":1},
+{"name":"Elliott Houses 1 of 4: dark brown brick (as photographed)", "at":[-791.0,1552.2], "mat":"brown", "trim":1, "dark":1},
+{"name":"Elliott Houses 2 of 4", "at":[-736.9,1551.3], "mat":"brown", "trim":1, "dark":1},
+{"name":"Elliott Houses 3 of 4", "at":[-678.7,1472.3], "mat":"brown", "trim":1, "dark":1},
+{"name":"Elliott Houses 4 of 4", "at":[-727.8,1460.1], "mat":"brown", "trim":1, "dark":1}
 ]
