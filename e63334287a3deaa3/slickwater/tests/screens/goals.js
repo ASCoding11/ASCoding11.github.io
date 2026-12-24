@@ -6,7 +6,7 @@ const r = await ev(() => {
   let long = 0; for (const [id, t, s] of all) {
     const j = RP.HUD.obj; j.text = ''; j.next = null; RP.HUD.objective(t, s); __RP__.sim(2); const L = [lines(o.children[1]), lines(o.children[2])], b = o.getBoundingClientRect(), n = L[1]; long = Math.max(long, b.height);
     const hit = [...document.querySelectorAll('#touch button, #minimap')].filter(e => { const q = e.getBoundingClientRect(); return q.width && getComputedStyle(e).visibility !== 'hidden' && q.left < b.right - 1 && q.right > b.left + 1 && q.top < b.bottom - 1 && q.bottom > b.top + 1; }).map(e => e.id || e.className);
-    if (L[0] > 2 || n > 3 || b.right > W || b.bottom > H * 0.42 || hit.length) bad.push([id, L.join('/'), Math.round(b.height), hit.join(), o.innerText.replace(/\n+/g, ' | ')]);
+    if (L[0] > 2 || n > 3 || L[0] + n > 5 || b.right > W || b.bottom > H * 0.42 || hit.length) bad.push([id, L.join('/'), Math.round(b.height), hit.join(), o.innerText.replace(/\n+/g, ' | ')]);
   } return { n: all.length, long, bad };
 });
 log(JSON.stringify([r.n, r.long])); r.bad.forEach(b => log(b.join('  '))); ok('every goal fits', !r.bad.length && r.n > 60, r.bad.length);
