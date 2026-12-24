@@ -1,0 +1,13 @@
+diff --git a/e63334287a3deaa3/slickwater/js/city/landmarks.js b/e63334287a3deaa3/slickwater/js/city/landmarks.js
+index 134e96df6..677dfda58 100644
+--- a/e63334287a3deaa3/slickwater/js/city/landmarks.js
++++ b/e63334287a3deaa3/slickwater/js/city/landmarks.js
+@@ -427,6 +427,8 @@
+     '    }',
+     '  }',
+     '  if (kind == 7.0) { float hg; wall = roofTop(floor(vL.rgb * 255.0 + 0.5) / 255.0, int(vL.a * 63.75 + 0.5), P.xz, true, fRough, hg); wall *= mix(1.0, 0.68, uWet); fRough = mix(fRough, 0.30, uWet * 0.6); nt = vec2(0.0); }',   // (a flat roof, like the City's: ground.js)
++    '  if (uWet > 0.0 && kind != 7.0 && kind != 4.0) { float top = smoothstep(0.80, 0.97, N.y), out1 = N.y < -0.3 ? 0.0 : 1.0; wall *= 1.0 - uWet * out1 * mix(0.24, 0.52, top) * (1.0 - fMetal); fRough = mix(fRough, mix(0.42, 0.28, top), uWet * out1 * mix(0.6, 0.9, top) * (1.0 - fMetal));',
++    '#if MIRROR_N > 0', '    if (top > 0.0) { vec3 r = reflect(-V, N); r.y = max(r.y, 0.01); fEmi += cityMirror(P, normalize(r), 2.5) * (0.03 + 0.97 * pow(1.0 - max(dot(V, N), 0.12), 5.0)) * 0.6 * top * uWet; }', '#endif', '  }',
+     '  fN = normalize(fN + (Tn * nt.x + Bn * nt.y)); fCol = wall * (1.0 - wGlass);',
+     '  if (kind != 7.0) fEmi += fCol * vL.rgb * vL.a * uNight * 0.5;',
+     '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = A4.x + (1.0 - A4.x) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gT, 0.5); vec3 m = paneMirror(cityMirror(P, reflect(-V, nG), 0.0), c * c); fEmi += wGlass * (Fr * m * gT + (1.0 - Fr) * cGlass * mix(vec3(1.0), gT, 0.5));',
