@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "Slipstream: a clear view of your car on phones",
+  "tags": [
+    "Slipstream"
+  ],
+  "items": [
+    "The speed panel no longer sits on top of your car when you play upright.",
+    "The start lights, ghost time and steering tip each have their own spot.",
+    "Start race stays in reach, and the controls list shows your touch buttons."
+  ],
+  "es": {
+    "Slipstream: a clear view of your car on phones": "Slipstream: ve bien tu auto en el móvil",
+    "Slipstream": "Slipstream",
+    "The speed panel no longer sits on top of your car when you play upright.": "El panel de velocidad ya no tapa tu auto en vertical.",
+    "The start lights, ghost time and steering tip each have their own spot.": "El semáforo, el tiempo del fantasma y el consejo de manejo tienen cada uno su lugar.",
+    "Start race stays in reach, and the controls list shows your touch buttons.": "Empezar carrera siempre queda a mano y la lista de controles muestra tus botones táctiles."
+  }
+}
