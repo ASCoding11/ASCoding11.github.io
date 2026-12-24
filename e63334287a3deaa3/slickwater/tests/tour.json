@@ -600,5 +600,13 @@
 {"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
 {"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
 {"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
+{"area": "villages", "name": "Avenue B at 8th Street: St Brigid's", "at": [2070, 3, 2932, 115, 14]},
+{"area": "villages", "name": "East 3rd Street: Most Holy Redeemer", "at": [1936, 34, 3385, 0, 2]},
+{"area": "villages", "name": "Spring Street: the fire museum", "at": [150, 1.7, 3981, 170, 12]},
+{"area": "villages", "name": "First Avenue at 9th Street: Public School 122", "at": [1646, 1.7, 2866, 55, 16]},
+{"area": "villages", "name": "Second Avenue: the Orpheum", "at": [1412, 1.7, 2962, 95, 14]},
+{"area": "villages", "name": "East 11th Street: the high school", "at": [1755, 1.7, 2711, 18, 14]},
+{"area": "villages", "name": "West Street: the Sanitation garage", "at": [-194, 1.7, 4041, 92, 14]},
+{"area": "villages", "name": "East 14th Street: Engine 5", "at": [1584, 1.7, 2456, 187, 12]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
