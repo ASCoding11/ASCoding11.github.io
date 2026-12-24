@@ -226,3 +226,7 @@ Outlines and heights are the City's. Ours: every back and side, the size and ord
 
 Above the river drive (`mideast-river.js`, River House in `mideast-42.js`, the Campanile in `mideast-hand.js`): the terrace behind Beekman Place and the lawns of River House and the Campanile were measured in the States' aerial photographs (New York 2022, New Jersey
 2022); colours, belts, metal bays and both crowns after "River House Manhattan.jpg" on Wikimedia Commons. Ours: the stone of the terrace's wall, its benches and tubs, the garden house, and how far the balconies of 60 Sutton Place South go round.
+
+Tower skins put right after photographs on Wikimedia Commons (looked at only): "666 3rd Avenue.jpg" and "666 3rd Avenue Base (5962340343).jpg" (ours had been a white banded block: it is dark green glass with copper-coloured fins), "919 Third Avenue (55273671443).jpg",
+"56th St 3rd Av td 02 - 919 Third Avenue.jpg", "51st St 3rd Av td 05 - 845 Third Avenue.jpg", "277parkave.jpg", "299 Park Avenue (55284017955).jpg", "399 Park Avenue (55282695042).jpg", "52nd St Lex Av td 05 - 599 Lexington Avenue.jpg". The heights of the louvre bands
+on 919 Third Avenue are read off the photographs, not measured.

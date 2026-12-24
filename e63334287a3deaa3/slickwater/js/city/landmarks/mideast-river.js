@@ -40,5 +40,19 @@
   L.add('sutton60balconies', { x: 1853, z: -682, near: 260, local: true, cut: [], shell: function (k) {
     [[1852, -652, -662], [1853.3, -692.6, -703]].forEach(function (q) { var l = V.front(k, [q[0], q[1]], [q[0], q[2]]), f; for (f = 1; f < 17; f++) { var y = 1.9 + f * 2.95; V.slab(k, 0.3, l, y - 0.2, y, 1.5, 'rvE', { under: true }); k.quad([0.3, y, 1.46], [l, y, 1.46], [l, y + 1, 1.46], [0.3, y + 1, 1.46], 'vIron', P0); E.pane(k, 1.2, l - 1.2, y + 0.05, y + 2.2, 0.05, 'glassDoor'); } k.at(); });
   } });
+  // Third Avenue: copper-coloured fins up the dark glass tower at 42nd Street with its dark louvred head, and the two bands of louvres round the grey tower at 55th (the towers themselves are `third666` and `third919` in mideast-towers.js)
+  S('tvF', { kind: 0, tex: 'stucco', wall: '#94806d', metal: 0.1, rough: 0.5 }); S('tvL', { kind: 0, tex: 'stucco', wall: '#2b2825', rough: 0.8 }); S('tvM', { kind: 0, tex: 'stucco', wall: '#57554f', metal: 0.05, rough: 0.5 });
+  L.add('third666fins', { x: 1172, z: 191, near: 320, local: true, cut: [], shell: function (k) {
+    [[1189.9, 222, 1189.9, 161.3, 5.6, 40], [1159.5, 222, 1189.9, 222, 5.6, 40], [1189.9, 161.3, 1159.5, 161.3, 5.6, 40], [1184.5, 214.3, 1184.5, 168.9, 40, 131.6], [1159.5, 214.3, 1184.5, 214.3, 40, 131.6], [1184.5, 168.9, 1159.5, 168.9, 40, 131.6], [1153.2, 175.1, 1153.2, 208.1, 52.3, 131.6]].forEach(function (q) {
+      var l = V.front(k, [q[0], q[1]], [q[2], q[3]]), n = Math.round(l / 3.1), i; if (q[5] > 100) V.slab(k, 0, l, 125.4, 130.4, 0.12, 'tvL', { under: true });
+      for (i = 0; i <= n; i++) V.slab(k, Math.max(0, l * i / n - 0.05), Math.min(l, l * i / n + 0.05), q[4], q[5] + 0.9, 0.3, 'tvF'); k.at();
+    });
+  } });
+  L.add('third919bands', { x: 1262, z: -842, near: 420, local: true, cut: [], shell: function (k) {
+    [[1228, -859, 1228, -824.4], [1228, -824.4, 1296.4, -824.4], [1296.4, -824.4, 1296.4, -859], [1296.4, -859, 1228, -859]].forEach(function (q) {
+      var l = V.front(k, [q[0], q[1]], [q[2], q[3]]), n = Math.round(l / 5.25), i; [[46.5, 52.5], [162, 166]].forEach(function (y) { V.slab(k, 0, l, y[0], y[1], 0.13, 'tvL', { under: true }); });
+      for (i = 0; i <= n; i++) V.slab(k, Math.max(0, l * i / n - 0.12), Math.min(l, l * i / n + 0.12), 8, 178, 0.18, 'tvM'); k.at();
+    });
+  } });
   if (RP.Park) [['plane', 1866, -584, 15], ['plane', 1872, -577, 14], ['plane', 1866.5, -571, 15], ['oak', 1860.5, -578, 13], ['plane', 1866.5, -639, 13], ['oak', 1872, -637, 12], ['plane', 1844, -521, 13], ['oak', 1853, -523, 14], ['plane', 1862, -521, 15], ['plane', 1867, -512, 14], ['oak', 1858, -509, 15], ['plane', 1849, -508, 14], ['plane', 1864, -498, 15], ['oak', 1855, -495, 14]].forEach(function (p, i) { RP.Park.PLANT.push([p[0], p[1], p[2], p[3] + i % 3 * 0.7, 0.1]); });
 })();

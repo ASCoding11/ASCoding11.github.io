@@ -895,5 +895,8 @@
 {"area": "midtown east", "name": "The paved terrace behind Beekman Place", "at": [1822, 9.3, -470, 170, -3]},
 {"area": "midtown east", "name": "River House's lawn above the drive", "at": [1866, 1.7, -604, 320, 8]},
 {"area": "midtown east", "name": "57th Street east of First, the glass sliver between brown houses", "at": [1782, 1.7, -957, 5, 34]},
+{"area": "midtown east", "name": "The dark green glass tower with copper fins, Third Avenue at 42nd", "at": [1222, 1.7, 240, 312, 26]},
+{"area": "midtown east", "name": "The grey metal tower round the old brick bar, Third Avenue at 55th", "at": [1192, 1.7, -790, 60, 22]},
+{"area": "midtown east", "name": "Park Avenue's east side from 45th Street", "at": [880, 1.7, -150, 60, 24]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
