@@ -361,5 +361,29 @@ Hiyang tannaba
 Pacu jalur
 Vela latina canaria
 Skûtsjesilen
+bodyboard racing
+model boat racing
+stone skimming
+Pike fishing
+Salmon fishing
+Shark fishing
+Feeder fishing
+Float fishing
+Lure fishing
+Rock fishing
+Pier fishing
+Bonefishing
+Tarpon fishing
+Muskie fishing
+Walleye fishing
+Kite fishing
+Boat fishing
+Freshwater fishing
+Saltwater fishing
+Predator fishing
+Specimen fishing
+Halibut fishing
+Tuna fishing
+Marlin fishing
 
 [drop]

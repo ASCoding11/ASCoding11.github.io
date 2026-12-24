@@ -45,3 +45,621 @@ liege
 blintz
 blini
 aebleskiver
+
+
+[add]
+# Batch 44: flavors of pancakes, waffles, french toast and crepes, pancakes from around the world, and brands
+apple cinnamon pancakes
+apple cinnamon waffles
+apple cinnamon french toast
+apple cinnamon crepes
+banana nut pancakes
+banana nut waffles
+banana nut french toast
+banana nut crepes
+banana bread pancakes
+banana bread waffles
+banana bread french toast
+blueberry lemon pancakes
+blueberry lemon waffles
+blueberry lemon french toast
+blueberry lemon crepes
+carrot cake pancakes
+carrot cake waffles
+carrot cake french toast
+carrot cake crepes
+chocolate banana pancakes
+chocolate banana waffles
+chocolate banana french toast
+chocolate banana crepes
+chocolate strawberry pancakes
+chocolate strawberry waffles
+chocolate strawberry french toast
+chocolate strawberry crepes
+cinnamon roll pancakes
+cinnamon roll waffles
+cinnamon roll french toast
+cinnamon sugar pancakes
+cinnamon sugar waffles
+cinnamon sugar french toast
+cinnamon sugar crepes
+cookie dough pancakes
+cookie dough waffles
+cookie dough french toast
+funfetti pancakes
+funfetti waffles
+funfetti french toast
+funfetti crepes
+honey pancakes
+honey waffles
+honey french toast
+honey crepes
+key lime pancakes
+key lime waffles
+key lime crepes
+lemon ricotta pancakes
+lemon ricotta waffles
+lemon ricotta french toast
+lemon ricotta crepes
+maple pecan pancakes
+maple pecan waffles
+maple pecan french toast
+maple pecan crepes
+mocha pancakes
+mocha waffles
+mocha french toast
+mocha crepes
+oatmeal raisin pancakes
+orange pancakes
+orange waffles
+orange french toast
+orange crepes
+peach cobbler pancakes
+peach cobbler waffles
+peach cobbler french toast
+peanut butter banana pancakes
+peanut butter banana waffles
+peanut butter banana french toast
+peanut butter banana crepes
+pina colada pancakes
+pina colada waffles
+pina colada french toast
+pina colada crepes
+pumpkin spice pancakes
+pumpkin spice waffles
+pumpkin spice french toast
+pumpkin spice crepes
+raspberry white chocolate pancakes
+raspberry white chocolate waffles
+raspberry white chocolate french toast
+raspberry white chocolate crepes
+snickerdoodle pancakes
+snickerdoodle waffles
+snickerdoodle french toast
+snickerdoodle crepes
+strawberry shortcake pancakes
+strawberry shortcake waffles
+strawberry shortcake french toast
+strawberry shortcake crepes
+tiramisu french toast
+tiramisu crepes
+vanilla pancakes
+vanilla waffles
+vanilla french toast
+vanilla crepes
+white chocolate pancakes
+white chocolate waffles
+white chocolate french toast
+white chocolate crepes
+walnut pancakes
+walnut waffles
+walnut french toast
+walnut crepes
+almond pancakes
+almond waffles
+almond french toast
+almond crepes
+pistachio pancakes
+pistachio waffles
+pistachio french toast
+pistachio crepes
+hazelnut pancakes
+hazelnut waffles
+hazelnut french toast
+hazelnut crepes
+cherry pancakes
+cherry waffles
+cherry french toast
+cherry crepes
+apple pie pancakes
+apple pie waffles
+apple pie french toast
+apple pie crepes
+bananas foster pancakes
+bananas foster waffles
+bananas foster french toast
+bananas foster crepes
+caramel apple pancakes
+caramel apple waffles
+caramel apple french toast
+caramel apple crepes
+blackberry pancakes
+blackberry waffles
+blackberry french toast
+blackberry crepes
+cranberry orange pancakes
+cranberry orange waffles
+cranberry orange french toast
+cranberry orange crepes
+lemon blueberry pancakes
+lemon blueberry waffles
+lemon blueberry french toast
+lemon blueberry crepes
+mango waffles
+mango french toast
+mango crepes
+cheddar waffles
+cheddar crepes
+bacon cheddar pancakes
+bacon cheddar waffles
+sausage pancakes
+sausage waffles
+sausage crepes
+spinach crepes
+savory pancakes
+savory waffles
+savory french toast
+double chocolate pancakes
+double chocolate waffles
+double chocolate french toast
+double chocolate crepes
+chocolate chip banana pancakes
+chocolate chip banana waffles
+chocolate chip banana french toast
+chocolate chip banana crepes
+strawberry banana pancakes
+strawberry banana waffles
+strawberry banana french toast
+strawberry banana crepes
+strawberry nutella pancakes
+strawberry nutella waffles
+strawberry nutella french toast
+strawberry nutella crepes
+banana nutella pancakes
+banana nutella waffles
+banana nutella french toast
+banana nutella crepes
+peanut butter and jelly pancakes
+peanut butter and jelly waffles
+peanut butter and jelly french toast
+peanut butter and jelly crepes
+cinnamon apple pancakes
+cinnamon apple waffles
+cinnamon apple french toast
+cinnamon apple crepes
+lemon meringue crepes
+coconut lime pancakes
+coconut lime waffles
+coconut lime french toast
+coconut lime crepes
+pineapple pancakes
+pineapple waffles
+pineapple french toast
+pineapple crepes
+raspberry pancakes
+raspberry waffles
+raspberry french toast
+raspberry crepes
+matcha pancakes
+matcha waffles
+matcha french toast
+matcha crepes
+ube pancakes
+ube waffles
+ube french toast
+ube crepes
+blueberry pancakes
+blueberry waffles
+blueberry french toast
+blueberry crepes
+chocolate pancakes
+chocolate french toast
+pumpkin pancakes
+pumpkin waffles
+pumpkin french toast
+pumpkin crepes
+gingerbread pancakes
+gingerbread waffles
+gingerbread french toast
+gingerbread crepes
+red velvet pancakes
+red velvet waffles
+red velvet french toast
+red velvet crepes
+cookies and cream pancakes
+cookies and cream waffles
+cookies and cream french toast
+cookies and cream crepes
+s'mores pancakes
+s'mores waffles
+s'mores french toast
+s'mores crepes
+birthday cake pancakes
+birthday cake waffles
+birthday cake french toast
+birthday cake crepes
+churro pancakes
+churro french toast
+churro crepes
+creme brulee pancakes
+creme brulee waffles
+creme brulee french toast
+creme brulee crepes
+caramel pancakes
+caramel french toast
+caramel crepes
+salted caramel pancakes
+salted caramel waffles
+salted caramel french toast
+salted caramel crepes
+dulce de leche pancakes
+dulce de leche waffles
+dulce de leche french toast
+eggnog pancakes
+eggnog waffles
+eggnog french toast
+eggnog crepes
+sweet potato pancakes
+sweet potato waffles
+sweet potato french toast
+sweet potato crepes
+zucchini pancakes
+zucchini waffles
+carrot pancakes
+carrot waffles
+oatmeal pancakes
+oatmeal waffles
+oatmeal crepes
+buckwheat waffles
+buckwheat crepes
+whole wheat pancakes
+whole wheat waffles
+whole wheat crepes
+cornmeal pancakes
+cornmeal waffles
+sourdough pancakes
+sourdough waffles
+sourdough crepes
+buttermilk pancakes
+buttermilk waffles
+buttermilk french toast
+buttermilk crepes
+protein pancakes
+protein waffles
+protein french toast
+keto pancakes
+keto waffles
+keto french toast
+vegan pancakes
+vegan waffles
+vegan french toast
+vegan crepes
+gluten free pancakes
+gluten free waffles
+gluten free french toast
+gluten free crepes
+nutella pancakes
+nutella waffles
+nutella french toast
+peanut butter pancakes
+peanut butter waffles
+peanut butter french toast
+peanut butter crepes
+lemon pancakes
+lemon waffles
+lemon french toast
+lemon crepes
+strawberry pancakes
+strawberry waffles
+strawberry french toast
+banana pancakes
+banana waffles
+banana french toast
+cinnamon pancakes
+cinnamon waffles
+cinnamon french toast
+cinnamon crepes
+maple waffles
+maple french toast
+maple crepes
+apple pancakes
+apple waffles
+apple french toast
+apple crepes
+peach pancakes
+peach waffles
+peach french toast
+peach crepes
+pecan pancakes
+pecan french toast
+pecan crepes
+coconut pancakes
+coconut waffles
+coconut french toast
+coconut crepes
+ricotta pancakes
+ricotta waffles
+ricotta french toast
+ricotta crepes
+Kaiserschmarrn
+palacinka
+plattar|swedish pancakes
+pannukakku|finnish oven pancake
+ploye
+crempog|welsh pancake
+scotch pancake
+oladyi
+draniki
+deruny
+racuchy
+placki ziemniaczane
+banh xeo
+banh khot
+appam|hoppers
+pesarattu
+chilla|cheela
+malpua
+pitha
+murtabak
+martabak manis
+serabi
+kue cubit
+lempeng
+jeon
+haemul pajeon
+buchimgae
+tiganites|greek tiganites
+panqueque
+panqueques con dulce de leche
+qatayef|atayef
+lahoh|canjeero|laxoox
+chatamari
+bara
+Staffordshire oatcake
+latke
+kartoffelpuffer
+reibekuchen
+bramborak
+tocsni
+lokse
+nalysnyky
+blinchiki
+Pfannkuchen
+Eierkuchen
+Flädle|flaedle
+ebelskiver
+plain dosa
+masala dosa
+cheese dosa
+onion dosa
+Kanom Tokyo
+khanom krok
+roti gluay|banana roti
+bibingka
+salukara
+farinata
+cecina
+krumkake
+gofri
+gaufre
+Bergische waffle
+Norwegian waffle|heart waffle
+Swedish waffle
+croffle
+chaffle
+waffle on a stick
+pandan waffle
+Hong Kong pancake
+egg waffle
+Belgian waffle sundae
+waffle sandwich
+waffle taco
+waffle ice cream sandwich
+dosa waffle
+okonomiyaki waffle|wafflenomiyaki
+cornflake crusted french toast
+Cap'n Crunch french toast
+cereal crusted french toast
+French toast casserole
+French toast bake
+French toast roll ups
+panettone french toast
+King's Hawaiian french toast
+Monte Cristo
+torrijas
+rabanadas
+arme Ritter
+poor knights of Windsor
+wentelteefjes
+eggy bread
+Bombay toast
+fattiga riddare
+pofesen
+French toast crunch
+French toast sandwich
+French toast bites
+French toast muffins
+mini pancakes
+pancake bites
+pancake puffs
+pancake balls
+pancake tacos
+pancake sandwich
+pancake pops
+pancake skewers
+pancake sausage dogs
+cloud pancakes
+souffle pancakes|Japanese souffle pancakes
+fluffy pancakes
+thin pancakes
+thick pancakes
+giant pancake
+mini waffles
+waffle bites
+Eggo Homestyle
+Eggo Buttermilk
+Eggo Blueberry
+Eggo Chocolate Chip
+Eggo Thick and Fluffy
+Eggo Nutri-Grain
+Eggo Cinnamon Toast
+Kodiak Cakes
+Birch Benders
+Van's waffles
+Kashi waffles
+Nature's Path waffles
+Pearl Milling Company
+Mrs. Butterworth's
+Log Cabin
+Jiffy pancakes
+Betty Crocker pancakes
+Pillsbury pancakes
+Stonewall Kitchen
+Snoqualmie
+Trader Joe's pancakes
+Shake 'n Pour
+Jimmy Dean pancakes and sausage on a stick
+McDonald's Hotcakes
+Denny's Grand Slam
+Perkins pancakes
+Original Pancake House
+Village Inn pancakes
+Cracker Barrel pancakes
+Bob Evans hotcakes
+Rooty Tooty Fresh 'N Fruity
+Waffle House pecan waffle
+Eggo Minis
+toaster waffles
+frozen waffles
+frozen pancakes
+microwave pancakes
+short stack
+tall stack
+lumberjack stack
+lemon poppy seed waffles
+lemon poppy seed crepes
+cheese crepes
+ham crepes
+mushroom crepes
+spinach and feta crepes
+chicken crepes
+smoked salmon crepes
+seafood crepes
+egg crepes
+breakfast crepes
+crepe cake
+crepe roll
+crepe wrap
+gelato crepe
+ice cream crepe
+fruit crepe
+crepes with jam
+crepes with sugar and lemon
+lemon and sugar pancakes
+Shrove Tuesday pancake
+Pancake Day pancake
+pancake race pancake
+blueberry ricotta pancakes
+apple fritter pancakes
+corn pancakes
+corn fritter pancakes
+pea pancakes
+cottage cheese pancakes
+quinoa pancakes
+spelt pancakes
+almond flour pancakes
+coconut flour pancakes
+banana oat pancakes
+two ingredient pancakes|banana egg pancakes
+chickpea pancakes
+lentil pancakes
+yogurt pancakes
+Greek yogurt pancakes
+sour cream pancakes
+cream cheese pancakes
+mascarpone pancakes
+malted pancakes
+malted waffles
+yeasted waffles|raised waffles
+oat waffles
+almond flour waffles
+bacon waffles
+ham and cheese waffles
+cheese waffles
+pizza waffles
+waffle pizza
+waffle burger
+waffle grilled cheese
+chicken waffle sandwich
+fried chicken waffles
+cornbread waffles
+stuffing waffles
+leftover stuffing waffles
+falafel waffles
+tater tot waffles
+brownie waffles
+cake mix waffles
+Belgian sugar waffle
+pearl sugar waffle
+Dutch waffle
+Flemish waffle
+Bruges waffle
+American waffle
+round waffle
+square waffle
+Mickey waffle|Mickey Mouse waffle
+waffle with whipped cream
+strawberry waffle with whipped cream
+banana split waffle
+waffle sundae
+cream cheese stuffed french toast
+strawberry cream cheese french toast
+blueberry cream cheese french toast
+apple pie stuffed french toast
+French toast with powdered sugar
+cinnamon bread french toast
+Texas toast
+brioche french toast
+sourdough bread french toast
+whole grain french toast
+air fryer french toast
+sheet pan french toast
+slow cooker french toast
+French toast in a mug
+French toast waffles
+French toast pancakes
+okonomiyaki pancake roll
+crepe Suzette flambe
+banana foster crepes
+Black Forest crepes
+cannoli crepes
+pandan crepes|kuih dadar
+kuih ketayap
+lumpia wrapper crepe
+Breton crepe
+crepe complete|galette complete
+mushroom and gruyere galette
+Swedish lingonberry pancakes
+Finnish blood pancakes|veriohukainen
+Norwegian lapper
+Danish pandekager
+Icelandic pönnukökur|ponnukokur
+Dutch spekpannenkoek|spekpannenkoek
+appeltaart pancake|apple pannenkoek
+poffertjes with powdered sugar
+Hungarian palacsinta|palacsinta
+Croatian palacinke
+Czech palacinky
+Romanian clatite|clatite
+Russian blini with caviar
+Ukrainian mlyntsi

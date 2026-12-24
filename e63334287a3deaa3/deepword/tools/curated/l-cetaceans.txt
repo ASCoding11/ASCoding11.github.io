@@ -548,6 +548,17 @@ Notiocetus
 Cetotheriopsis
 Plesiobalaenoptera
 Basilotritus
+# Third pass: more famous individual whales and dolphins, orca ecotypes and a few more fossil whales.
+Namu
+Kandu
+Takara
+Katina
+Ulises
+Keet
+Nakai
+Hope the blue whale|hope
+Pinky the pink dolphin|pinky
+Benny the beluga|benny
 
 [drop]
 # Doubles of hand-written answers (porpoise, baiji, Ganges river dolphin), and a word-for-word translation of

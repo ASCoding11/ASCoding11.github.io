@@ -45,3 +45,453 @@ Arnold Ziffel
 Gub Gub
 Benjamin
 Milka cow
+
+[add]
+Minimus
+Pinkeye
+Pedro Pony
+Plopper
+Peter Porker
+Pinky and Perky
+Uncle Pig
+Aunty Pig
+Chloe Pig|chloé pig
+Alexander Pig
+Baby Evie|evie pig
+King Pig
+Foreman Pig
+Chef Pig
+Corporal Pig
+Porco Rosso
+Okkoto
+Nago
+Link Hogthrob
+Runt of the Litter|runt
+Gunter
+Rosita
+Eddie Noodleman
+Nana Noodleman
+Bellwether|dawn bellwether
+Sharla
+Lupe
+Valiente
+Guapo
+Mr. Ping|mr ping
+Japeth
+Tina the llama|tina
+Kuzco
+Carl the llama
+Paul the llama
+Llama Llama
+Maximus
+Khan
+Bullseye
+Spirit
+Chica Linda
+Boomerang
+Rain
+Angus
+Pegasus
+Samson
+Major
+Frou-Frou|frou frou
+Abigail Gabble|abigail
+Amelia Gabble|amelia
+Uncle Waldo
+Lady Kluck
+Alan-a-Dale|alan a dale
+Horace Horsecollar
+Plucky Duck
+Ferdinand the duck
+Maa
+Megan the sheep|megan
+Morag
+Polly the sheep|polly
+Bonnie the lamb|bonnie
+The Lamb|cult of the lamb
+Jeb sheep|jeb_
+Shrek the sheep
+Chris the sheep
+Montauciel
+Lambert
+Woolly
+Blossom the cow|blossom
+Knickers the steer|knickers
+Cincinnati Freedom
+Yvonne the cow|yvonne
+Bevo
+Elmer the bull|elmer
+Ermintrude
+Kamadhenu
+Nandi
+Apis
+Cretan Bull
+Bull of Heaven
+Cattle of Helios|cattle of the sun
+Golden Calf
+Fatted Calf
+Io
+Gullinbursti
+Saehrimnir|sæhrímnir
+Calydonian Boar
+Erymanthian Boar
+Tanngrisnir
+Tanngnjostr|tanngnjóstr
+Gavle Goat|gävle goat
+Yule Goat|julbock
+Murphy the goat|billy goat murphy
+Pilgor
+Blanquette
+Little Swan|schwänli|schwanli
+Little Bear the goat|bärli
+Sleipnir
+Arion
+Bucephalus
+Xanthus
+Balius
+Gullfaxi
+Hrimfaxi|hrímfaxi
+Skinfaxi
+Uchchaihshravas
+Kanthaka
+Buraq|al buraq
+Marengo
+Copenhagen
+Traveller
+Comanche
+Sergeant Reckless|reckless
+Incitatus
+Black Beauty
+Merrylegs
+Seabiscuit
+Secretariat
+Man o' War|man o war
+Seattle Slew
+War Admiral
+American Pharoah
+Justify
+Citation
+Affirmed
+Smarty Jones
+Barbaro
+Ruffian
+Zenyatta
+Rachel Alexandra
+Funny Cide
+Native Dancer
+Kelso
+Northern Dancer
+Nijinsky
+Sea the Stars
+Galileo
+Frankel
+Black Caviar
+Winx
+Phar Lap
+Red Rum
+Arkle
+Desert Orchid
+Kauto Star
+Tiger Roll
+Shergar
+Eclipse
+Hambletonian
+Clever Hans
+Beautiful Jim Key
+Big Jake
+Brooklyn Supreme
+Sampson the horse
+Thumbelina
+Mister Ed|mr ed
+Trigger
+Silver
+Champion the Wonder Horse|champion
+Scout
+Topper
+Tornado
+Diablo
+Buttermilk
+Fury
+Flicka|my friend flicka
+Black Stallion
+Misty|misty of chincoteague
+Stormy
+Hidalgo
+Joey|war horse
+Artax
+Shadowfax
+Bill the Pony
+Brego
+Hasufel
+Arod
+Snowmane
+Asfaloth
+Rocinante
+Black Bess
+Silver Blaze
+The Pie
+Epona
+Agro
+Roach
+Torrent
+Pokey
+Pinkie Pie
+Twilight Sparkle
+Rainbow Dash
+Applejack
+Rarity
+Fluttershy
+Big McIntosh|big mac
+Apple Bloom
+Ponyta
+Rapidash
+Mudbray
+Mudsdale
+Oinkologne
+Spoink
+Grumpig
+Swinub
+Piloswine
+Mamoswine
+Pignite
+Emboar
+Flaaffy
+Ampharos
+Dubwool
+Combusken
+Blaziken
+Farfetch'd|farfetchd
+Sirfetch'd|sirfetchd
+Ducklett
+Cucco
+Platero
+Balaam's donkey|balaams donkey
+Brighty|brighty of the grand canyon
+Dapple
+Nestor
+Sylvester the donkey
+Lampwick
+Sally the mule
+Miles the mule
+Benjamin the donkey
+Fowler
+Molly
+Rosie the hen|rosie
+Minerva Louise
+Hattie
+Pertelote
+Chicken Joe
+Chickaletta
+Bettina
+Roy the rooster
+Wade
+Booker
+Sheldon
+Bo the sheep
+Lanolin
+Chicken Licken
+Cocky Locky
+Ducky Lucky
+Jemima Puddle-Duck|jemima puddleduck
+Rebeccah Puddle-Duck
+Mr. Drake Puddle-Duck
+Pig-wig|pig wig
+Aunt Pettitoes
+Pig Robinson
+Sally Henny-Penny|sally henny penny
+Mother Goose
+Golden Goose|goose that laid the golden eggs
+Petunia the goose
+Ping the duck|ping
+Ugly Duckling
+Untitled Goose|untitled goose game goose
+Gussy
+Golly
+Samuel
+Bitsy
+Betsy
+Ike
+Maggie
+Grace
+Jeb the goat
+Ben
+Bessy
+Etta
+Pig the Pig
+Abby
+Kidd
+Chevre
+Nan
+Pashmina
+Sherb
+Velma
+Naomi
+Norma
+Patty
+Tipper
+Coach
+Rodeo
+Stu
+T-Bone|t bone
+Vic
+Baabara
+Cashmere
+Curlos
+Dom
+Eunice
+Frita
+Muffy
+Pietro
+Stella
+Timbra
+Vesta
+Wendy
+Willow
+Etoile|étoile
+Agnes
+Boris
+Chops
+Cobb
+Curly
+Gala
+Hugh
+Lucy
+Pancetti
+Peggy
+Spork
+Truffles
+Joan
+Annalise
+Clyde
+Colton
+Papi
+Reneigh
+Roscoe
+Savannah
+Victoria
+Winnie
+Cleo
+Ava
+Becky
+Benedict
+Broffina
+Egbert
+Knox
+Plucky
+Deena
+Derwin
+Freckles
+Gloria
+Maelle
+Mallary
+Miranda
+Pate
+Pompom
+Quillson
+Scoot
+Weber
+Big Bill
+Learned Pig|toby the sapient pig
+Pig Will and Pig Won't
+Purple Cow
+Mr. Pig
+Pigoons
+Sefton
+Foxhunter
+Milton
+Valegro
+Totilas
+Big Ben
+Snowman
+Stroller
+Hickstead
+Best Mate
+Golden Miller
+Denman
+Dawn Run
+Istabraq
+Sea-Bird|sea bird
+Mill Reef
+Brigadier Gerard
+Dancing Brave
+Nashwan
+Enable
+Ribot
+Dubai Millennium
+Cigar
+Curlin
+Arrogate
+Flightline
+California Chrome
+Whirlaway
+Count Fleet
+Gallant Fox
+Omaha
+Sir Barton
+Assault
+Alydar
+Spectacular Bid
+John Henry
+Forego
+Personal Ensign
+Genuine Risk
+Winning Colors
+Rich Strike
+Mine That Bird
+Stymie
+Exterminator
+Makybe Diva
+Carbine
+Kingston Town
+Sunline
+Might and Power
+Northerly
+So You Think
+Lonhro
+Octagonal
+Tulloch
+Bernborough
+Old Bob
+Cincinnati
+Little Sorrel
+Rienzi|winchester
+Nelson
+Blueskin
+Black Jack
+Warrior
+Bodacious
+Bushwacker
+Little Yellow Jacket
+Red Rock
+Big Bertha
+Max the pig
+Chris P. Bacon|chris p bacon
+Bree
+Hwin
+Fledge
+Fatty Lumpkin
+Pushmi-pullyu|pushmi pullyu
+Dab-Dab|dab dab
+Horse of a Different Color
+Jim the Cab-Horse|jim the cab horse
+Lilla Gubben|little old man
+Gabilan
+Sham
+The Black
+Thowra
+Altivo
+Koko
+Tony the horse
+Aflac Duck
+Popcorn the turkey
+Courage the turkey
+Liberty and Bell
+Corn and Cob
+Chocolate and Chip
+Peach and Blossom
+Drumstick and Wishbone
+Tater and Tot
+Honest and Abe
+Miss Prissy|prissy
+Charlie Horse
+Lambie

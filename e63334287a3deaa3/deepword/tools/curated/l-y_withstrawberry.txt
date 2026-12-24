@@ -37,3 +37,410 @@ fraisier
 strawberry pretzel salad
 ichigo daifuku
 strawberry rhubarb pie
+
+[add]
+strawberry daiquiri
+strawberry margarita
+strawberry mojito
+strawberry mimosa
+strawberry sangria
+strawberry wine
+strawberry champagne
+strawberry beer
+strawberry cider
+strawberry vodka
+strawberry gin
+strawberry liqueur
+strawberry kombucha
+strawberry milk tea
+strawberry horchata
+strawberry agua fresca
+strawberry atole
+strawberry paleta
+strawberry raspado
+strawberry tres leches
+strawberry concha
+strawberry flan
+strawberry mousse
+strawberry panna cotta
+strawberry semifreddo
+strawberry granita
+strawberry bingsu
+strawberry kakigori
+strawberry mochi
+strawberry dango
+strawberry Swiss roll
+strawberry roll cake
+strawberry chiffon cake
+strawberry tiramisu
+strawberry galette
+strawberry crumble
+strawberry buckle
+strawberry slab pie
+strawberry icebox pie
+strawberry chiffon pie
+strawberry cream pie
+strawberry turnover
+strawberry danish
+strawberry strudel
+strawberry cannoli
+strawberry charlotte
+strawberry bavarois
+strawberry souffle
+strawberry clafoutis
+strawberry blondies
+strawberry brownies
+strawberry thumbprint cookies
+strawberry linzer cookies
+strawberry jam tarts
+strawberry fudge
+strawberry truffles
+strawberry bark
+strawberry marshmallows
+strawberry meringues
+strawberry cream puffs
+strawberry profiteroles
+strawberry mille-feuille
+strawberry napoleon
+strawberry ice cream sandwich
+strawberry ice pop
+strawberry frozen yogurt
+strawberry soft serve
+strawberry float
+strawberry malt
+strawberry poke cake
+strawberry dump cake
+strawberry pie filling
+strawberry compote
+strawberry coulis
+strawberry puree
+strawberry jelly
+strawberry curd
+strawberry glaze
+strawberry whipped cream
+strawberry buttercream
+strawberry protein shake
+strawberry protein bar
+strawberry granola bar
+strawberry yogurt bark
+strawberry kefir
+strawberry skyr
+strawberry Greek yogurt
+strawberry cottage cheese
+strawberry crostini
+strawberry crumb bars
+strawberry oatmeal bars
+strawberry lemon bars
+strawberry rice pudding
+strawberry bread pudding
+strawberry babka
+strawberry cinnamon rolls
+strawberry sweet rolls
+strawberry oatmeal
+strawberry overnight oats
+strawberry smoothie bowl
+strawberry granola
+strawberry Dutch baby
+strawberry blintzes
+strawberry stuffed French toast
+strawberry Belgian waffles
+strawberry BBQ sauce
+strawberry chutney
+strawberry jalapeno jam
+strawberry pizza
+strawberry bruschetta
+strawberry gazpacho
+strawberry spinach salad
+strawberry balsamic glaze
+strawberry habanero sauce
+strawberry pavlova
+strawberry Victoria sponge
+strawberry angel cake
+strawberry jelly roll
+strawberry shortcake trifle
+strawberry icebox cake
+strawberry cake pops
+strawberry cookie dough
+strawberry sugar cookies
+strawberry cream soda
+strawberry Italian soda
+strawberry spritzer
+strawberry slushie
+strawberry slush
+strawberry frozen daiquiri
+strawberry frosted lemonade
+strawberry iced tea
+strawberry sweet tea
+strawberry infused water
+strawberry punch
+strawberry martini
+strawberry bellini
+strawberry colada
+strawberry lemon drop
+strawberry mule
+strawberry fizz
+strawberry cosmopolitan
+strawberry spritz
+strawberry mocktail
+strawberry sherbet
+strawberry sorbetto
+strawberry ice cream cake
+strawberry ice cream cone
+strawberry hard seltzer
+strawberry seltzer
+strawberry energy drink
+strawberry gummies
+strawberry lollipop
+strawberry taffy
+strawberry marshmallow fluff
+strawberry cotton candy
+strawberry candy floss
+strawberry rock candy
+strawberry bubble gum
+strawberry cereal bar
+strawberry toaster pastry
+strawberry fruit snacks
+strawberry fruit leather roll
+strawberry fruit bar
+strawberry pastry cream
+strawberry tartlets
+strawberry yogurt parfait
+strawberry custard
+strawberry pudding
+strawberry jam roll
+strawberry jam roly-poly
+strawberry sandwich cookies
+strawberry wafer cookies
+strawberry rolled wafers
+strawberry cheesecake bars
+strawberry cheesecake bites
+strawberry brownie bites
+strawberry cake roll
+strawberry upside down cake
+strawberry coffee cake
+strawberry cupcake frosting
+strawberry mug cake
+strawberry tres leches cake
+strawberry milk bread
+strawberry jam buns
+strawberry melon pan
+strawberry yogurt drink
+strawberry milk pudding
+strawberry jelly drink
+strawberry konjac jelly
+strawberry Pocky sticks
+strawberry shortcake sandwich
+strawberry fruit sandwich
+strawberry crepe cake
+strawberry mille crepe cake
+strawberry cream bun
+strawberry cream roll
+strawberry tanghulu skewers
+strawberry fruit skewers
+strawberry chocolate fondue
+strawberry fondue
+strawberry s'mores
+strawberry jam on toast
+strawberry peanut butter sandwich
+strawberry salsa fresca
+strawberry lemonade slushie
+strawberry cheesecake ice cream
+Fresas con crema
+Rossini cocktail
+Fruli strawberry beer
+Lindemans Fraise
+Fragoli liqueur
+Strawberry Hill wine
+Neapolitan ice cream
+Neapolitan cake
+banana split
+Pink Drink
+Strawberry Frosty
+Strawberries Wild smoothie
+Strawberry Surf Rider
+McDonald's strawberry sundae
+Jarritos strawberry|Jarritos fresa
+Ramune strawberry
+Calpico strawberry
+Kool-Aid strawberry
+Snapple Kiwi Strawberry
+Franken Berry
+Little Debbie Strawberry Shortcake Rolls
+Strawberry Newtons
+Nutri-Grain strawberry bar
+Fruit by the Foot strawberry
+Welch's strawberry fruit snacks
+Go-Gurt strawberry
+Hi-Chew strawberry
+Mentos strawberry
+Chupa Chups strawberry
+Hubba Bubba strawberry
+Pop Rocks strawberry
+Ring Pop strawberry
+Push Pop strawberry
+Dum Dums strawberry
+Haribo strawberries
+Pez strawberry
+Yan Yan strawberry
+Hello Panda strawberry
+Koala's March strawberry
+Meiji Apollo
+Smucker's strawberry jam
+Bonne Maman strawberry preserves
+Yoplait strawberry
+Danimals strawberry
+Japanese strawberry shortcake
+Erdbeerkuchen
+Erdbeertorte
+Wimbledon strawberries and cream
+Tarte aux fraises
+Fraises des bois
+Fragole al limone
+Fragole con aceto balsamico
+Ichigo milk
+Ichigo sando
+Ichigo shortcake
+Strawberry Daifuku mochi
+Strawberry mochi ice cream
+Strawberry Quik
+Strawberry Yoo-hoo
+Strawberry Shortcake Blizzard
+Strawberry Blizzard
+Dairy Queen strawberry sundae
+Strawberry Cool Whip pie
+Strawberry Jell-O pie
+Strawberry Pretzel Pie
+Strawberry Crunch cheesecake
+Strawberry Shortcake ice cream
+Strawberry pancake syrup
+Strawberry Rice Krispies Treats
+Strawberry Margarita on the rocks
+Frozen strawberry margarita
+Strawberry lemonade slush
+Strawberry Crush soda
+strawberry kiwi smoothie
+strawberry mango smoothie
+strawberry pineapple smoothie
+strawberry blueberry smoothie
+strawberry peach smoothie
+strawberry banana smoothie
+strawberry orange smoothie
+strawberry banana oat smoothie
+strawberry spinach smoothie
+strawberry peanut butter smoothie
+strawberry yogurt smoothie
+strawberry protein smoothie
+strawberry vanilla smoothie
+strawberry cheesecake smoothie
+strawberry acai smoothie
+strawberry coconut smoothie
+strawberry watermelon smoothie
+strawberry raspberry smoothie
+strawberry cherry smoothie
+strawberry orange juice
+strawberry apple juice
+strawberry cranberry juice
+strawberry watermelon juice
+strawberry kiwi juice
+strawberry pineapple juice
+strawberry basil lemonade
+strawberry mint lemonade
+strawberry cucumber water
+strawberry blueberry jam
+strawberry fig jam
+strawberry balsamic jam
+strawberry chia pudding
+strawberry chia jam
+strawberry almond milk
+strawberry oat milk
+strawberry soy milk
+strawberry cheesecake milkshake
+strawberry Oreo milkshake
+strawberry crunch ice cream
+strawberry rhubarb crumble
+strawberry rhubarb crisp
+strawberry rhubarb compote
+strawberry rhubarb galette
+strawberry rhubarb muffins
+strawberry rhubarb sauce
+strawberry rhubarb bars
+strawberry banana bread
+strawberry banana pudding
+strawberry banana pancakes
+strawberry banana split
+strawberry banana muffins
+strawberry banana popsicle
+strawberry lemon cake
+strawberry lemon tart
+strawberry lemon muffins
+strawberry lemon bread
+strawberry lemon cookies
+strawberry lemon cheesecake
+strawberry lemon sorbet
+strawberry chocolate cake
+strawberry chocolate tart
+strawberry chocolate mousse
+strawberry chocolate chip cookies
+strawberry chocolate cupcakes
+strawberry chocolate milkshake
+strawberry vanilla cake
+strawberry vanilla cupcakes
+strawberry vanilla milkshake
+strawberry vanilla ice cream sundae
+strawberry white chocolate cookies
+strawberry white chocolate blondies
+strawberry matcha roll
+strawberry matcha cake
+strawberry mochi cake
+strawberry jam thumbprints
+strawberry shortcake cupcakes
+strawberry shortcake cheesecake
+strawberry shortcake trifle cups
+strawberry pretzel bars
+strawberry jello salad
+strawberry jello shots
+strawberry margarita popsicles
+strawberry ice cream pie
+strawberry yogurt pops
+strawberry yogurt bites
+strawberry yogurt muffins
+strawberry oatmeal cookies
+strawberry oat bars
+strawberry cream pie bars
+strawberry cheesecake brownies
+strawberry cheesecake cookies
+strawberry cheesecake dip
+strawberry fruit dip
+strawberry cream cheese dip
+strawberry salsa chips
+strawberry quesadilla
+strawberry grilled cheese
+strawberry brie bites
+strawberry goat cheese crostini
+strawberry prosciutto skewers
+strawberry glazed salmon
+strawberry vinaigrette salad
+strawberry poppy seed dressing
+strawberry poppy seed salad
+strawberry pecan salad
+strawberry walnut salad
+strawberry almond salad
+strawberry avocado toast
+strawberry ricotta pancakes
+strawberry Dutch baby pancake
+strawberry crepes with Nutella
+strawberry french toast bake
+strawberry overnight French toast
+strawberry breakfast parfait
+strawberry rice pudding cups
+strawberry halo halo
+strawberry bubble waffle
+strawberry egg waffle
+strawberry Taiyaki
+strawberry dorayaki
+strawberry mochi donut
+strawberry falooda
+strawberry kulfi
+strawberry shrikhand
+strawberry phirni
+strawberry kheer

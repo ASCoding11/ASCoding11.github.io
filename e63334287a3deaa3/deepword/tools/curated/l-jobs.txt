@@ -2813,6 +2813,150 @@ Drama critic
 Drawing teacher
 Drum technician
 Dry dock worker
+# More jobs that start with P (each is a real job title).
+Palmist|palm reader
+Parson
+Pedorthist
+Personal assistant
+Pet trainer
+Physical therapy assistant
+Podcast host
+Presenter|tv presenter
+Press officer
+Pricing analyst
+Principal engineer
+Prison guard
+Private equity analyst
+Private banker
+Private tutor
+Product analyst
+Product specialist
+Professional footballer
+Professional basketball player
+Professional tennis player
+Professional hockey player
+Professional baseball player
+Professional skier
+Profiler
+Project coordinator
+Project analyst
+Protocol officer
+Public speaker
+Public servant
+Python developer
+PHP developer
+Prompt engineer
+Pin striper|pinstriper
+Pipe organ builder
+Piper|bagpiper
+Placekicker
+Punter
+Power forward
+Prop forward
+Pacemaker|pacer
+Paratrooper
+Petty officer
+Private first class
+Provost marshal
+Patriarch
+Prior
+Prioress
+Preceptor
+Precentor
+Pardoner
+Pargeter
+Pavior
+Pewterer
+Plater
+Platelayer
+Puddler
+Pitman
+Pieman
+Pinmaker
+Postilion
+Postboy
+Potboy
+Pursuivant
+Pew opener
+Photo stylist
+Prop stylist
+Parcel delivery driver
+Package handler
+Picker packer
+Peer tutor
+Peer counselor
+Paraprofessional
+Paraeducator
+Pediatric occupational therapist
+Pediatric physical therapist
+Perioperative nurse
+Proctologist
+Pain specialist
+Physician scientist
+Pedodontist
+Planetary scientist
+Plasma physicist
+Particle physicist
+Polymer chemist
+Population geneticist
+Pipeline inspector
+Power systems engineer
+Pastel artist
+Plein air painter
+Piccolo player
+Principal violinist
+Principal cellist
+Political cartoonist
+Political strategist
+Political organizer
+Public notary
+Procurement manager
+Procurement specialist
+Product marketing manager
+Performance marketer
+PPC specialist
+Page designer
+Paste-up artist
+Pre-press technician|prepress technician
+Patissier
+Poissonnier
+Pub landlord
+Pub manager
+Pilot car driver
+Pumper
+Pipeliner
+Pressure washing technician
+Parquet floor layer
+Pharaoh
+Pharmacy director
+Physician recruiter
+Physical therapist assistant
+Pilates teacher
+Planning consultant
+Playground attendant
+Police sketch artist
+Police chaplain
+Pool supervisor
+Postdoc
+Pottery painter
+Power plant engineer
+Prenatal nurse
+Preschool director
+Pricing manager
+Probate clerk
+Process improvement manager
+Production carpenter
+Production sound mixer
+Professional speaker
+Professional storyteller
+Program analyst
+Programme assistant
+Project scheduler
+Promotional model
+Property caretaker
+Prosthetic makeup artist
+Psychiatric pharmacist
+Public health nutritionist
 
 [drop]
 # Not jobs: what someone is, does or believes, rather than what they are paid to do.

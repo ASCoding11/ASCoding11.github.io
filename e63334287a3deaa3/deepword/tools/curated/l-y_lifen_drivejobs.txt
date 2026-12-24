@@ -51,3 +51,401 @@ Pit crew test driver
 Tugboat captain
 Snowplow driver
 Crop duster
+
+[add]
+Locomotive engineer|train engineer|train driver
+Tram driver|streetcar operator
+Cable car operator|cable car gripman
+Light rail operator
+Freight train engineer
+Yard engineer|switchman
+Brakeman
+Railway shunter
+Metro operator
+Bus captain
+City bus driver
+School bus driver
+Transit bus operator
+Coach captain
+Airport shuttle driver
+Paratransit driver
+Hotel shuttle driver
+Jitney driver
+Matatu driver
+Tuk tuk driver|auto rickshaw driver
+Boda boda rider
+Motorcycle taxi driver
+Cab driver|cabbie
+Black cab driver
+Hackney driver
+Minicab driver
+Grab driver
+Bolt driver
+Didi driver
+Ola driver
+Instacart shopper
+Grubhub driver
+Uber eats driver
+Postmates driver
+Deliveroo rider
+Just eat courier
+Ups driver
+Dhl driver
+Usps carrier|mail carrier|postal carrier
+Rural mail carrier
+Parcel delivery driver
+Furniture delivery driver
+Appliance delivery driver
+Beer delivery driver
+Propane delivery driver
+Oil delivery driver
+Water delivery driver
+Bread delivery driver
+Laundry delivery driver
+Florist delivery driver
+Pharmacy delivery driver
+Lab courier
+Blood courier
+Organ transport pilot
+Hotshot driver
+Owner operator trucker
+Team driver
+Car hauler
+Auto transporter
+Heavy haul driver
+Oversize load driver
+Pilot car driver|escort vehicle driver
+Lowboy driver
+Reefer driver
+Livestock hauler
+Cattle truck driver
+Grain truck driver
+Garbage truck driver|refuse collector|bin man
+Recycling truck driver
+Septic truck driver
+Vacuum truck operator
+Water truck driver
+Sewer truck operator
+Fire truck driver|fire apparatus operator
+Tiller driver|tillerman
+Rescue boat operator
+Ems driver|emt driver
+Police driver
+Mounted police officer
+Traffic cop
+Border patrol agent
+Getaway driver
+Bodyguard driver
+Security driver
+Presidential limo driver
+Embassy driver
+Funeral driver
+Wedding car driver
+Taxi boat driver|water taxi driver
+Vaporetto driver
+Ferry pilot
+Ferry operator
+Boatswain|bosun
+First mate
+Second mate
+Ship pilot|marine pilot
+Bar pilot
+River pilot
+Riverboat pilot
+Steamboat captain
+Barge operator
+Towboat pilot
+Sea captain
+Skipper
+Coxswain
+Quartermaster
+Helmsman of a ship|wheelman
+Ship navigator
+Navigation officer
+Officer of the watch
+Master mariner
+Merchant mariner
+Tanker captain
+Oil tanker pilot
+Icebreaker captain
+Fishing trawler captain
+Lobsterman
+Crab boat captain
+Shrimper
+Charter boat captain
+Sport fishing guide
+Fly fishing guide
+River guide
+Whitewater guide
+Canoe guide
+Gondola operator
+Punt chauffeur
+Dragon boat steerer
+Rowing coxswain
+Sailing instructor
+Sailboat racer
+America's cup sailor
+Yachtsman
+Powerboat racer
+Hydroplane racer
+Jet ski racer
+Water ski boat driver
+Wakeboard boat driver
+Parasail boat operator
+Glass bottom boat captain
+Duck boat driver|duck tour driver
+Swamp tour guide
+Submarine pilot
+Submersible pilot
+Rov pilot
+Rov operator
+Navy helmsman
+Destroyer captain
+Aircraft carrier captain
+Naval aviator
+Marine pilot officer
+Army aviator
+Coast guard pilot
+Air force fighter pilot
+Bomber pilot
+Transport pilot
+Tanker pilot|air refueling pilot
+Reconnaissance pilot
+Attack helicopter pilot
+Apache pilot
+Black hawk pilot
+Chinook pilot
+Osprey pilot
+Drone operator
+Uav operator
+Fpv drone racer
+Drone racer
+Aerial photographer
+Aerial firefighter
+Smokejumper pilot
+Water bomber pilot
+Firefighting helicopter pilot
+Medevac pilot
+Life flight pilot
+Rescue helicopter pilot
+Traffic helicopter pilot
+Tour helicopter pilot
+Sightseeing pilot
+Air taxi pilot
+Corporate pilot
+Private jet pilot
+Regional airline pilot
+Airline captain
+First officer
+Second officer
+Relief pilot
+Flight engineer
+Ferry pilot aircraft
+Freight pilot
+Mail pilot
+Airmail pilot
+Banner tow pilot
+Aerial applicator|ag pilot
+Air show pilot
+Aerobatic pilot
+Air racer
+Red bull air race pilot
+Blue angels pilot
+Thunderbirds pilot
+Red arrows pilot
+Skywriter
+Hang glider pilot
+Paraglider pilot
+Paramotor pilot
+Ultralight pilot
+Gyrocopter pilot
+Airship pilot
+Balloonist
+Skydiving pilot
+Jump pilot
+Tandem skydiving instructor
+Wingsuit pilot
+Spacecraft pilot
+Space shuttle commander
+Mission commander
+Cosmonaut
+Taikonaut
+Rocket pilot
+Lunar rover driver
+Remote vehicle operator
+Pushback tractor driver|tug driver
+Fuel truck driver
+Catering truck driver
+De icing truck operator
+Jet bridge operator
+Airport bus driver
+Forklift operator
+Reach truck operator
+Pallet jack operator
+Order picker operator
+Telehandler operator
+Scissor lift operator
+Boom lift operator
+Cherry picker operator
+Bucket truck operator
+Concrete pump operator
+Paver operator
+Grader operator|motor grader operator
+Scraper operator
+Loader operator|front loader operator
+Skid steer operator
+Trencher operator
+Dredge operator
+Drill rig operator
+Oil rig driller
+Mining truck driver|haul truck driver
+Dragline operator
+Shovel operator
+Continuous miner operator
+Shuttle car operator
+Locomotive driver mine
+Gantry crane operator
+Container crane operator
+Straddle carrier driver
+Port truck driver|drayage driver
+Mobile crane operator
+Overhead crane operator
+Logging equipment operator
+Skidder operator
+Feller buncher operator
+Harvester operator
+Tractor driver
+Cowboy
+Cowgirl
+Wrangler
+Cattle driver|drover
+Horse breaker
+Exercise rider
+Racehorse jockey
+Steeplechase jockey
+Polo player
+Show jumper
+Dressage rider
+Eventing rider
+Rodeo rider
+Bull rider
+Bronc rider
+Barrel racer
+Trail ride guide
+Pony ride leader
+Carriage horse driver
+Coachman
+Wagon master
+Teamster
+Mule driver|muleteer
+Ox driver
+Elephant driver|mahout
+Camel jockey
+Musher|dog musher
+Iditarod musher
+Reindeer herder
+Sled driver
+Snowmobile racer
+Snow groomer
+Snowcat operator
+Zamboni operator|ice resurfacer driver
+Ice cream man
+Food truck operator
+Taco truck driver
+Lunch truck driver
+Mobile library driver
+Bloodmobile driver
+Roadside assistance driver
+Aaa driver
+Repo man|repossession agent
+Tow operator
+Wrecker driver
+Car jockey
+Parking valet
+Test driver
+Automotive journalist
+Car reviewer
+Stunt double driver
+Precision driver
+Camera car driver
+Picture car driver
+Movie stunt pilot
+Formula e driver
+Indycar driver
+Le mans driver
+Endurance racer
+Sports car racer
+Touring car driver
+Stock car driver
+Dirt track racer
+Sprint car driver
+Late model driver
+Truck series driver
+Drifter|drift driver
+Rallycross driver
+Dakar rally driver
+Off road racer
+Baja racer
+Trophy truck driver
+Hill climb driver
+Land speed record driver
+Top fuel driver
+Funny car driver
+Bracket racer
+Kart racer
+Motocross racer
+Supercross racer
+Motogp rider
+Superbike racer
+Speedway rider
+Enduro rider
+Trials rider
+Freestyle motocross rider
+Stunt rider
+Motorcycle courier
+Motorcycle escort
+Bike courier|bicycle courier
+Pedicab operator
+Velotaxi driver
+Cyclist pro|pro cyclist
+Tour de france rider
+Track cyclist
+Bmx racer
+Mountain biker
+Bobsledder|bobsled pilot
+Bobsleigh driver
+Luger
+Skeleton racer
+Ice sailor
+Land sailor
+Kite surfer
+Windsurfer
+Surfer
+Canoeist
+Kayaker
+Rower
+Rafter
+Gondolier venice
+Rickshaw puller
+Subway operator
+Monorail operator
+People mover operator
+Roller coaster operator|ride operator
+Tractor pull driver
+Lawn mowing crew
+Street cleaner|road sweeper
+Salt truck driver|gritter driver
+Plow truck driver
+Utility truck driver
+Remote truck operator
+Self driving car safety driver|safety driver
+Driving examiner
+Truck driving instructor
+Flight training instructor
+Boat captain
+Mariner
+Ship captain
+Charioteer
+Pony express rider
+Wagon train driver
+Rickshaw wallah

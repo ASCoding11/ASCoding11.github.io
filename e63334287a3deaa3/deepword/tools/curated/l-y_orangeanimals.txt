@@ -45,3 +45,502 @@ Tarantula hawk
 Painted lady
 Gulf fritillary
 Julia butterfly
+
+[add]
+Monarch butterfly|monarch
+Baltimore oriole
+Hooded oriole
+Orchard oriole
+Northern cardinal female
+American robin|robin
+European robin
+Western tanager
+Summer tanager
+Vermilion flycatcher
+Golden pheasant
+Sun conure|sun parakeet
+Jandaya parakeet
+Orange-bellied parrot
+Orange-winged amazon
+Puffin beak|atlantic puffin
+Toucan
+Keel-billed toucan
+Toco toucan
+Barn swallow
+Rufous-tailed hummingbird
+Allen's hummingbird
+Varied thrush
+Spotted towhee
+Eastern towhee
+American redstart
+Orange-crowned warbler
+Black-headed grosbeak
+Red fox
+Bengal cat
+Orange tabby|orange tabby cat|ginger tabby
+Red tabby
+Somali cat
+Toyger
+Chow chow
+Cocker spaniel
+Nova Scotia duck tolling retriever|toller
+Rhodesian ridgeback
+Basenji
+Finnish spitz
+Redbone coonhound
+Irish terrier
+Welsh corgi|pembroke welsh corgi
+Cardigan welsh corgi
+Hungarian vizsla
+Lion cub
+Tiger cub
+Amur tiger
+Malayan tiger
+Indochinese tiger
+South China tiger
+Cougar|mountain lion|puma
+Caracal kitten
+Asian golden cat
+African golden cat
+Ocelot
+Leopard
+Jaguar
+Cheetah
+Serval
+Red wolf
+Dingo
+Red kangaroo
+Red-necked wallaby
+Bornean orangutan
+Tapanuli orangutan
+Golden snub-nosed monkey
+Red howler monkey
+Red uakari
+Golden langur
+Golden monkey
+Patas monkey
+Red colobus
+Red ruffed lemur
+Red-bellied lemur
+Golden bamboo lemur
+Golden-crowned sifaka
+Golden hamster|syrian hamster
+Guinea pig
+Red squirrel
+Douglas squirrel
+Golden-mantled ground squirrel
+Chipmunk
+Agouti
+Red deer
+White-tailed deer fawn
+Roe deer
+Muntjac
+Sika deer
+Impala
+Bongo
+Red duiker
+Highland cattle
+Red Angus|red angus cow
+Hereford cattle|hereford
+Limousin cattle
+Jersey cow
+Guernsey cow
+Tamworth pig
+Red wattle pig
+Mangalica|mangalitsa
+Rhode Island Red|rhode island red chicken
+Buff Orpington
+New Hampshire red
+Golden comet
+Golden Sebright
+Ryukin goldfish
+Oranda goldfish
+Comet goldfish
+Fantail goldfish
+Lionhead goldfish
+Shubunkin
+Swordtail fish
+Cherry barb
+Ember tetra
+Rasbora|harlequin rasbora
+Red devil cichlid
+Midas cichlid
+Flowerhorn
+Oscar fish|oscar
+Blood parrot cichlid|blood parrot
+Firemouth cichlid
+Clown loach fish
+Orange chromis
+Garibaldi damselfish
+Flame angel
+Coral beauty
+Copperband butterflyfish
+Orange-lined triggerfish
+Orange spotted filefish
+Lionfish
+Red lionfish
+Scorpion fish
+Frogfish
+Orange roughy fish
+Red snapper fish
+Mutton snapper
+Vermilion rockfish
+Canary rockfish
+Rockfish
+Red drum|redfish
+Orange sea fan
+Orange sea star|orange starfish
+Cushion star
+Bat star
+Spanish dancer
+Christmas tree worm
+Giant Pacific octopus
+Common octopus
+Peppermint shrimp
+Orange crayfish|orange crawfish
+Red swamp crayfish
+Spiny lobster
+King crab
+Snow crab
+Red king crab
+Fiddler crab
+Hermit crab
+Coconut crab
+Mandarin fish|mandarinfish
+Eastern newt|red eft
+Red salamander
+Spring salamander
+Mud salamander
+Fire-bellied toad
+Oriental fire-bellied toad
+Golden frog
+Panamanian golden frog
+Golden poison frog
+Strawberry poison frog
+Corn snake
+Red rat snake
+Honduran milk snake
+Sinaloan milk snake
+Scarlet kingsnake
+Ring-necked snake
+Red-bellied snake
+Copperhead
+Orange-bellied snake
+Bearded dragon
+Tangerine leopard gecko
+Fat-tailed gecko
+Gargoyle gecko
+Red iguana
+Collared lizard
+Gila monster
+Orange-throated whiptail
+Agama lizard
+Rainbow agama
+Panther chameleon male
+Box turtle
+Eastern box turtle
+Gulf fritillary butterfly
+Great spangled fritillary
+Pearl crescent
+Red admiral
+Painted lady butterfly
+Viceroy butterfly
+Queen butterfly
+Orange tip butterfly
+Small tortoiseshell
+Peacock butterfly
+Comma
+Question mark
+Julia heliconian
+Large copper
+Ruddy daggerwing
+Orange barred sulphur
+Garden tiger moth
+Isabella tiger moth
+Io moth
+Polyphemus moth
+Cecropia moth
+Asian lady beetle|harlequin ladybird
+Soldier beetle
+Firefly
+Milkweed beetle
+Red milkweed beetle
+Boxelder bug
+Large milkweed bug
+Wheel bug
+Red ant
+Velvet ant|cow killer
+Paper wasp
+Hornet
+Asian giant hornet|murder hornet
+European hornet
+Tarantula hawk wasp
+Carder bee
+Flame skimmer dragonfly
+Scarlet skimmer
+Ruby meadowhawk
+Autumn meadowhawk
+Orange baboon spider
+Brazilian black and orange tarantula
+Mexican redknee tarantula
+Mexican red-rump tarantula
+Peacock spider
+Spiny orb weaver
+Desert hairy scorpion
+Arizona bark scorpion
+Centipede
+Giant desert centipede
+Bumblebee millipede
+Sea nettle
+Fire coral
+Orange crab spider
+Golden doodle|goldendoodle
+Cavapoo
+Pekingese
+Brittany spaniel|brittany
+Field spaniel
+Australian shepherd red merle
+Red heeler
+Kelpie
+Red border collie
+Red husky|copper husky
+New Zealand red rabbit
+Belgian hare
+Chestnut horse|sorrel horse|sorrel
+Palomino
+Suffolk Punch
+Belgian draft horse
+Haflinger horse
+Red roan
+Red Poll cattle
+Devon cattle
+Ruddy duck
+Ruddy shelduck
+American flamingo|caribbean flamingo
+Squacco heron
+Black-tailed godwit
+Bar-tailed godwit
+Red knot
+Ruddy turnstone
+American kestrel
+Kestrel
+Ferruginous hawk
+Orange-breasted bunting
+Painted bunting
+Orange-breasted trogon
+Rufous motmot bird
+Kingfisher
+Common kingfisher
+Ruddy kingfisher
+Orange-headed thrush
+Fire-tufted barbet
+Bullock's oriole bird
+Spot-breasted oriole
+Streak-backed oriole
+Orange-bellied leafbird
+Orange-breasted green pigeon
+Orange fruit dove
+Flame-throated warbler
+Blackburnian warbler bird
+Orange bishop
+Red bishop
+Orange-cheeked waxbill
+Redstart
+Black redstart
+Common redstart
+Bullfinch
+Brambling
+Red factor canary
+Orange-fronted parakeet
+Orange-chinned parakeet
+Orange-footed scrubfowl
+Cherry shrimp
+Orange Sakura shrimp|orange sakura
+Dwarf orange crayfish|cpo crayfish
+Orange-spotted grouper
+Coral trout|leopard coral grouper
+Coney fish|coney
+Hogfish
+Spanish hogfish
+Squirrelfish fish
+Lyretail anthias
+Bartlett's anthias
+Orange-back fairy wrasse
+Flame hawkfish fish
+Longnose hawkfish
+Orange-striped emperor
+Orange shoulder tang
+Achilles tang
+Clark's anemonefish|clarks clownfish
+Tomato clownfish
+Maroon clownfish
+Percula clownfish
+Ocellaris clownfish
+Pink skunk clownfish
+Orange-banded coral shrimp
+Banded coral shrimp
+Harlequin shrimp
+Painted frogfish
+Orange-spotted goby
+Yellow-headed jawfish
+Orange-throat darter
+Rainbow darter
+Orangethroat darter
+Fantail darter
+Brook trout
+Arctic char
+Sockeye salmon
+Chinook salmon
+Coho salmon
+Golden trout
+Golden mahseer
+Golden orfe
+Golden tench
+Golden rudd
+Rosy red minnow
+Sunfish
+Pumpkinseed sunfish
+Longear sunfish
+Redbreast sunfish
+Bluegill breast
+Orange cichlid fish
+Golden apple snail|mystery snail
+Apple snail
+Orange ramshorn snail
+Golden silk orb weaver
+Spiny backed orb weaver
+Halloween moon crab
+Sally lightfoot
+Red rock crab
+Florida stone crab
+Jonah crab
+Coconut crab adult
+Orange mud crab
+Spanner crab
+Scarlet cleaner shrimp
+Slipper lobster
+Squat lobster
+Orange-legged hermit crab
+Golden-bellied mangabey
+Red-shanked douc
+Red leaf monkey
+Javan langur
+Golden-headed lion tamarin
+Bald uakari
+Red titi monkey
+Golden-backed uakari
+Golden jackal
+Ethiopian wolf
+Bush dog
+Red fox cub
+Golden mole rat
+Fat-tailed gerbil
+Golden spiny mouse
+Harvest mouse
+Red-backed vole
+Dormouse
+Hazel dormouse
+Orange-rumped agouti
+Red-rumped agouti
+Paca
+Mara
+Red viscacha rat
+Red-legged pademelon
+Rufous bettong
+Red-necked pademelon
+Numbat
+Bilby
+Golden bandicoot
+Tasmanian tiger|thylacine
+Red-shouldered wallaby
+Golden possum
+Golden takin
+Red goral
+Bontebok
+Red lechwe
+Puku
+Red-fronted gazelle
+Red hartebeest
+Bushbuck
+Bay duiker
+Natal red duiker
+Ogilby's duiker
+Golden-rumped elephant shrew
+Four-toed elephant shrew
+Red forest duiker
+Orange tree squirrel
+Prevost's squirrel
+Pallas's squirrel
+Indian giant squirrel
+Red giant flying squirrel
+Golden-mantled flying fox
+Straw-coloured fruit bat
+Hammer-headed bat
+Orange leaf-nosed bat
+Eastern red bat|red bat
+Golden-tipped bat
+Painted bat
+Ruddy ground dove
+Orange-bellied fruit dove
+Flame-breasted fruit dove
+Golden-headed manakin
+Crimson-hooded manakin
+Andean flicker
+Rufous-collared sparrow
+Orange-billed sparrow
+Orange-headed tanager
+Flame-faced tanager
+Orange-eared tanager
+Hepatic tanager
+Orange-fronted yellow finch
+Orange-breasted falcon
+Bat falcon
+Aplomado falcon
+Rufous-thighed kite
+Orange-breasted sunbird bird
+Golden-winged sunbird
+Scarlet minivet
+Orange-flanked bush robin|red-flanked bluetail
+Siberian rubythroat
+Daurian redstart
+Plumbeous water redstart
+White-capped redstart
+Rufous-bellied niltava
+Mugimaki flycatcher
+Narcissus flycatcher
+Red-breasted flycatcher
+Ruddy-capped nightingale thrush
+Orange-billed nightingale thrush
+Rufous-backed robin
+Orange-headed ground thrush
+Orange-throated longclaw
+Orange-breasted bushshrike
+Sulphur-breasted bushshrike
+Golden-breasted starling
+Superb starling
+Red-winged starling
+Hildebrand's starling
+Orange-bellied flowerpecker
+Orange-winged pytilia
+Orange-cheeked honeyeater
+Orange chat bird
+Flame robin bird
+Rufous fantail
+Rufous whistler bird
+Rufous treecreeper bird
+Orange-footed megapode
+Australian brush turkey
+Red junglefowl
+Golden pheasant hen
+Lady Amherst's pheasant
+Reeves's pheasant
+Copper pheasant bird
+Temminck's tragopan
+Himalayan monal
+Ruddy quail-dove
+Orange-breasted waxbill
+Southern red bishop
+Northern red bishop bird
+Zanzibar red bishop
+Orange-billed babbler
+Rufous-throated partridge

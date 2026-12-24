@@ -43,3 +43,161 @@ nougat
 coconut cream
 whitman's sampler
 raspberry cream
+
+[add]
+Coffee cream
+Strawberry cream
+Lemon cream
+Champagne truffle
+Rum truffle
+Hazelnut whirl
+Caramel cup
+Brazil nut
+Cherry liqueur
+Marzipan
+Turkish delight
+Praline heart
+Coconut ice
+Rose cream
+Violet cream
+Montelimar nougat
+Mint fondant
+Salted caramel truffle
+Raspberry truffle
+Orange truffle
+Coffee truffle
+Irish cream truffle
+Liqueur chocolates
+Dipped apricot
+Chocolate covered ginger
+Candied ginger
+Butter creams
+Jordan almonds|sugared almonds
+Sweethearts
+Valentine M&M's
+Cinnamon imperials
+Red licorice
+Heart lollipops
+Cupid corn
+Chocolate lips
+Chocolate kisses
+Parma violets
+Rhubarb and custard
+Fruit jellies
+Pate de fruit
+Marzipan hearts
+Marzipan fruits
+Calissons
+Marrons glaces
+Florentines
+Rocky road
+Honeycomb
+Caramel hearts
+Hotel Chocolat
+Thorntons
+Guylian
+Jeff de Bruges
+Pierre Marcolini
+Valrhona
+La Maison du Chocolat
+Patchi
+Laderach
+Sprungli
+Teuscher
+Vosges Haut-Chocolat
+Recchiuti
+Compartes
+Jacques Torres
+Norman Love
+Moonstruck chocolate
+Rocky Mountain Chocolate Factory
+Venchi
+Baci Perugina|baci
+Caffarel
+Gianduiotto
+Amedei
+Domori
+Michel Cluizel
+Debauve and Gallais
+Patrick Roger
+Pierre Herme
+Marquise de Sevigne
+Galler
+Merci
+Toffifee
+Celebrations
+Quality Street
+All Gold
+Lily O'Brien's
+Anthon Berg
+Bendicks
+Charbonnel et Walker
+Prestat
+Montezuma's
+Green and Black's
+Divine chocolate
+Tony's Chocolonely
+Hershey's Bliss
+Frango mints
+Brach's
+Esther Price
+Abdallah
+Mrs. Cavanaugh's
+Harry and David truffles
+Moser Roth
+Mozartkugel|mozart kugeln
+Milka
+Milka hearts
+Bounty
+Maltesers
+Munchies
+Minstrels
+Revels
+Yorkie
+Lion bar
+Topic
+Tirol choco
+Koala's March
+Alfort
+Kinoko no Yama
+Takenoko no Sato
+Black Thunder
+Morinaga Dars
+Pepero
+Jelly Belly
+Gummy lips
+Sour strawberries
+Strawberry belts
+Reese's hearts
+Cherry cordials
+Chocolate covered Oreos
+Chocolate covered marshmallows
+Chocolate covered caramels
+Sea salt caramels
+Chocolate covered cookies
+Divinity
+Peppermint bark
+Chocolate covered blueberries
+Chocolate covered cranberries
+Nonpareils
+Chocolate lollipops
+Cake pops
+Cinnamon hearts
+Rice Krispie treats
+Chocolate covered pecans
+Pecan pralines
+Peanut butter hearts
+Cherry hearts
+Champagne bears
+Rose gummies
+Love bugs gummies
+Heart-shaped marshmallows
+Strawberry bonbons
+Chocolate dipped pretzel rods
+Dark chocolate sea salt
+Chocolate hazelnut truffle
+Caramel truffle
+Coconut truffle
+Pistachio truffle
+White chocolate truffle
+Chocolate fudge hearts

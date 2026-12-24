@@ -37,3 +37,597 @@ nopales
 lengua
 huitlacoche
 pickled red onions
+
+[add]
+Ground turkey
+Ground chicken
+Ground pork
+Ground lamb
+Taco meat
+Seasoned beef
+Chicken fajita
+Steak fajita
+Shrimp fajita
+Pollo asado tacos
+Chicken mole
+Lechon
+Pernil
+Picanha
+Tri tip
+Rib eye steak
+Beef cheek
+Oxtail
+Goat
+Cabrito
+Mutton
+Lamb barbacoa
+Chivo
+Pork shoulder
+Pork chop
+Smoked pork
+Smoked brisket
+Smoked chicken
+Rotisserie chicken
+Buffalo chicken
+Chicken tenders
+Popcorn chicken
+Korean fried chicken
+Orange chicken
+General Tso's chicken|general tsos chicken
+Jerk chicken
+Tandoori chicken
+Butter chicken
+Chicken tikka
+Shawarma
+Gyro meat
+Doner kebab
+Falafel
+Kofta
+Chicken adobo
+Pork adobo
+Char siu
+Peking duck
+Duck confit
+Bulgogi beef
+Korean beef
+Galbi
+Spicy pork
+Mongolian beef
+Beef and broccoli
+Philly cheesesteak
+Cheesesteak
+Salami
+Pepperoni
+Smoked sausage
+Longaniza
+Chistorra
+Chorizo verde
+Bacon and eggs
+Scrambled eggs
+Fried egg
+Egg whites
+Hard boiled egg
+Migas
+Huevos rancheros
+Huevos a la mexicana
+Potatoes and eggs
+Papas
+Home fries
+Roasted potatoes
+Mashed potatoes
+Potato wedges
+Sweet potato fries
+Curly fries
+Waffle fries
+Cheese fries
+Onion rings
+Fried onions
+Caramelized onions
+Grilled onions
+White onion
+Sweet onion
+Pickled onions
+Pickled jalapenos
+Escabeche
+Pickled carrots
+Pickled vegetables
+Pickled cabbage
+Curtido
+Sauerkraut
+Pickled radish
+Sliced radishes
+Cucumber slices
+Sliced avocado
+Avocado crema
+Smashed avocado
+Chunky guacamole
+Mashed beans
+Charro beans
+Borracho beans
+Kidney beans
+White beans
+Cannellini beans
+Chickpeas
+Garbanzo beans
+Fava beans
+Cilantro lime rice
+Mexican rice
+Spanish rice
+Red rice
+Green rice
+White rice
+Brown rice
+Yellow rice
+Fried rice
+Cauliflower rice
+Jasmine rice
+Cilantro rice
+Lime rice
+Grilled corn
+Roasted corn
+Street corn
+Elote
+Esquites
+Corn salsa
+Black bean and corn salsa
+Roasted peppers
+Roasted red peppers
+Green chiles
+Hatch chiles
+Anaheim peppers
+Chipotle peppers
+Chipotles in adobo
+Ghost pepper
+Chile de arbol
+Guajillo
+Pasilla
+Cascabel
+Morita
+Fresno pepper
+Thai chili
+Scotch bonnet
+Shishito peppers
+Padron peppers
+Sweet peppers
+Mini peppers
+Red bell pepper
+Green bell pepper
+Pepperoncini
+Cherry peppers
+Roasted jalapenos
+Jalapeno slices
+Candied jalapenos
+Cowboy candy
+Salsa roja
+Red salsa
+Salsa verde cruda
+Roasted tomato salsa
+Mild salsa
+Hot salsa
+Fire roasted salsa
+Pineapple salsa
+Peach salsa
+Strawberry salsa
+Watermelon salsa
+Corn pico
+Fruit salsa
+Chipotle salsa
+Avocado verde salsa
+Salsa ranchera
+Ranchero sauce
+Chile sauce
+Red chile sauce
+Green chile sauce
+Taco Bell sauce
+Fire sauce
+Diablo sauce
+Mild sauce
+Baja sauce
+Chipotle crema
+Lime crema
+Cilantro crema
+Crema fresca
+Cilantro lime sauce
+Jalapeno ranch
+Spicy ranch
+Creamy jalapeno sauce
+Garlic sauce
+Toum
+Yogurt sauce
+White sauce
+Queso Chihuahua|chihuahua cheese
+Asadero
+Panela
+Requeson
+Queso anejo
+Cheese blend
+Mexican cheese blend
+Four cheese blend
+Colby
+Melted cheese
+Cheese crust
+Shredded lettuce
+Spring mix
+Mixed greens
+Butter lettuce
+Green leaf lettuce
+Cabbage slaw
+Shredded cabbage
+Asian slaw
+Mango slaw
+Jicama slaw
+Carrot slaw
+Shredded carrots
+Corn tortilla
+Flour tortilla
+Soft shell
+Crunchy shell
+Fried tortilla
+Tostada shell
+Doritos Locos shell
+Lettuce wrap
+Chips
+Tortilla chips
+Crushed chips
+Corn chips
+Takis
+Potato chips
+Crispy onions
+Crushed peanuts
+Peanuts
+Pepitas
+Pumpkin seeds
+Sunflower seeds
+Sesame seeds
+Toasted sesame
+Pine nuts
+Cashews
+Walnuts
+Almonds
+Pistachios
+Raisins
+Dried cranberries
+Apple slices
+Pear
+Peach
+Strawberries
+Watermelon
+Papaya
+Orange segments
+Pomegranate seeds
+Grapes
+Banana
+Fried plantains
+Sweet plantains
+Tostones
+Maduros
+Yuca
+Cassava
+Fried yuca
+Taro
+Squash blossoms
+Flor de calabaza
+Zucchini blossoms
+Calabacitas
+Summer squash
+Yellow squash
+Acorn squash
+Pumpkin
+Roasted sweet potato
+Roasted cauliflower
+Buffalo cauliflower
+Roasted broccoli
+Roasted carrots
+Roasted beets
+Roasted vegetables
+Grilled vegetables
+Sauteed vegetables
+Stir fry vegetables
+Peppers and onions
+Mushrooms and onions
+Sauteed mushrooms
+Grilled mushrooms
+Oyster mushrooms
+Enoki mushrooms
+Cremini mushrooms
+Button mushrooms
+Chanterelles
+Morels
+Truffle
+Spinach and mushroom
+Sauteed spinach
+Kale chips
+Roasted kale
+Brussels sprouts slaw
+Asparagus tips
+Green peas
+Corn kernels
+Hominy
+Pozole
+Tamale filling
+Masa
+Sopes
+Capers
+Sun dried tomatoes
+Diced tomatoes
+Fire roasted tomatoes
+Heirloom tomatoes
+Tomatillos
+Green tomatoes
+Fried green tomatoes
+Pickled red cabbage
+Fresh herbs
+Parsley
+Mint
+Basil
+Thai basil
+Dill
+Oregano
+Mexican oregano
+Epazote
+Culantro
+Thyme
+Rosemary
+Cumin
+Chili powder
+Paprika
+Smoked paprika
+Cayenne
+Red pepper flakes
+Chili flakes
+Garlic powder
+Onion powder
+Black pepper
+Salt
+Lime zest
+Orange juice
+Sour orange
+Lime wedges
+Pineapple chunks
+Grilled pineapple
+Mango chunks
+Mango habanero
+Pineapple habanero
+Honey
+Hot honey
+Maple syrup
+Agave
+Chamoy
+Valentina
+Tapatio
+Cholula hot sauce
+El Yucateco
+Huy Fong
+Texas Pete
+Crystal hot sauce
+Louisiana hot sauce
+Secret Aardvark
+Truff hot sauce
+Ghost pepper sauce
+Green hot sauce
+Chipotle hot sauce
+Salsa Lizano
+Salsa picante
+Garlic parmesan
+Sweet chili
+Korean BBQ sauce
+Kimchi mayo
+Gochujang mayo
+Sriracha mayo
+Chili garlic sauce
+Sambal
+Peri peri sauce
+Piri piri
+Tikka masala sauce
+Curry
+Mint chutney
+Raita
+Labneh
+Greek yogurt
+Plain yogurt
+Cottage cheese
+Ricotta
+Cream sauce
+Alfredo sauce
+Gravy
+Brown gravy
+Country gravy
+Sausage gravy
+Chili
+Chili beans
+Texas chili
+Beef chili
+Turkey chili
+Vegetarian chili
+White chicken chili
+Beyond Meat
+Impossible meat|impossible burger
+Plant based meat
+Veggie crumbles
+Textured vegetable protein|tvp
+Black bean patty
+Veggie burger
+Crispy tofu
+Scrambled tofu
+Lentil taco meat
+Walnut meat
+Mushroom meat
+Cauliflower walnut meat
+Jackfruit carnitas
+Hearts of palm fish
+Banana blossom
+Vegan chorizo
+Vegan sour cream
+Nutritional yeast
+Fried fish
+Battered fish
+Beer battered fish
+Baja fish
+Blackened fish
+Grilled fish
+Bang bang shrimp
+Coconut shrimp
+Spicy shrimp
+Shrimp ceviche
+Ceviche
+Fish ceviche
+Tuna poke
+Ahi tuna
+Seared tuna
+Grilled salmon
+Swordfish
+Snapper
+Red snapper
+Sea bass
+Grouper
+Wahoo
+Yellowtail
+Rockfish
+Pollock
+Haddock
+Barramundi
+Soft shell crab
+Lobster tail
+Langostino
+Smoked trout
+Marlin
+Smoked marlin
+Octopus a la gallega|grilled octopus
+Fish roe
+Caviar
+Crispy pork
+Bacon crumbles
+Candied bacon
+Pancetta crumbles
+Fried chicken skin
+Chicken skin
+Chicken hearts
+Chicken livers
+Beef heart
+Liver
+Kidney
+Sweetbreads
+Brains
+Sesos
+Ojo
+Buche
+Trompa
+Oreja
+Pig ear
+Pig feet
+Cueritos
+Mollejas
+Tripe tacos
+Menudo
+Pozole meat
+Rabbit
+Quail
+Elk
+Wild boar
+Alligator
+Kangaroo
+Ostrich
+Bison burger
+Buffalo meat
+Hamburger meat
+Meatloaf
+Leftover turkey
+Thanksgiving leftovers
+Ham and cheese
+Deli turkey
+Lunch meat
+Bologna
+Vienna sausage
+Pork and beans
+Baked beans
+Mac n cheese
+Spaghetti
+Ramen noodles
+Noodles
+Pad thai
+Fried egg noodles
+Rice noodles
+Quinoa salad
+Couscous
+Farro
+Bulgur
+Barley
+Wild rice
+Lentil salad
+Taco salad
+Potato salad
+Pasta salad
+Egg salad
+Chicken salad
+Cucumber salad
+Tomato salad
+Corn salad
+Bean salad
+Three bean salad
+Mango salad
+Kimchi fried rice
+Bibimbap
+Japchae
+Sushi rice
+Spicy tuna
+California roll filling
+Imitation crab salad
+Seaweed salad
+Pickled ginger
+Tempura
+Shrimp tempura
+Vegetable tempura
+Katsu
+Chicken katsu
+Pork katsu
+Tonkatsu sauce
+Unagi sauce
+Furikake
+Bonito flakes
+Togarashi
+Everything bagel seasoning
+Dukkah
+Za'atar|zaatar
+Sumac
+Berbere
+Garam masala
+Curry powder
+Turmeric
+Five spice
+Old Bay
+Cajun spice
+Jerk seasoning
+Adobo seasoning
+Sazon
+Sofrito
+Recaito
+Mojo
+Mojo sauce
+Garlic mojo
+Cuban mojo pork
+Mofongo
+Plantain chips
+Banana peppers rings
+Mustard greens slaw
+Hot pickles
+Bread and butter pickles
+Dill pickles
+Corn relish
+Chow chow
+Giardiniera
+Olive tapenade
+Bruschetta topping
+Tabbouleh
+Hummus spread
+Baba ganoush
+Muhammara
+Pesto sauce
+Salsa criolla
+Aji verde
+Aji amarillo
+Huancaina sauce
+Rocoto
+Pico de gallo fresco
+Cream
+Butter
+Lard

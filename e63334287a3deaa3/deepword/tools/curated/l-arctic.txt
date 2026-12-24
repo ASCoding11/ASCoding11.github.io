@@ -795,6 +795,61 @@ Antarctic ostracod
 Antarctic foraminifera
 Antarctic sea slug
 
+Kamchatka brown bear
+Siberian brown lemming
+Kerguelen fur seal
+Baird's beaked whale
+Stejneger's beaked whale
+Northern sea otter
+Labrador husky
+Mackenzie River husky
+Seppala Siberian sleddog
+Buff-bellied pipit
+Pallas's bunting
+Bald eagle
+Muksun
+Peled
+Nelma
+Vendace
+Siberian sturgeon
+Boreoatlantic armhook squid
+Greenland collared lemming
+Arctic ringed seal
+Saimaa ringed seal
+Ladoga ringed seal
+Willow grouse
+Arctic lemming
+Arctic wolf
+Northern elephant seal
+Whale louse
+Walrus louse
+Belgica antarctica
+Wingless midge
+Cryptopygus antarcticus
+Grey-sided vole
+Field vole
+Northern bat
+Common minke whale
+North Pacific right whale
+Salmon shark
+Thorny skate
+American plaice
+Haddock
+Saithe
+Tusk
+Blue whiting
+Norway pout
+Antarctic horsefish
+Fork-tailed storm petrel
+Thin-billed prion
+Indian yellow-nosed albatross
+Reed bunting
+Common crane
+Lesser black-backed gull
+Red-faced cormorant
+Great cormorant
+European shag
+Antarctic heart urchin
 [drop]
 
 [show]

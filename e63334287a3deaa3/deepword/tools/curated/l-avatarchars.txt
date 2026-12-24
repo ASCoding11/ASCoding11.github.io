@@ -164,7 +164,7 @@ avatar roku|roku the avatar
 avatar kyoshi|kyoshi the avatar
 jinora|jinora the airbender
 lin beifong|chief lin beifong|lin bei fong
-amon|amon the equalist
+amon|amon the equalist|noatak
 zaheer|zahir
 kuvira|the great uniter|great uniter
 naga|naga the polar bear dog
@@ -172,13 +172,13 @@ pabu|pabu the fire ferret
 varrick|varick|verrick
 monk gyatso|giatso
 hakoda|chief hakoda
-gran gran|grangran|gran-gran
+gran gran|grangran|gran-gran|kanna
 master pakku|paku
 princess yue|the moon spirit|moon spirit|princess yue the moon
 long feng|longfeng
 combustion man|sparky sparky boom man|sparky sparky boom|sparky boom boom man
 jeong jeong|jeong jeong the deserter|the deserter
-ursa|zukos mom|zukos mother
+ursa|zukos mom|zukos mother|noriko
 the duke|the duke of the freedom fighters
 smellerbee|smeller bee
 joo dee|judy
@@ -282,7 +282,7 @@ Michi
 Warden Poon|poon
 The Warden|warden of the boiling rock
 Ming
-Yagoda
+Yagoda|yugoda
 Sangok
 Bujing|general bujing
 Vachir
@@ -543,6 +543,8 @@ Royal Earthbender Guards
 Council of Five
 Terra Team
 New Team Avatar
+Pengpeng
+New Ozai Society|ozai society
 
 [drop]
 # The same person twice: "opal" is hand-written, so the data's second copy goes and its name becomes a spelling.

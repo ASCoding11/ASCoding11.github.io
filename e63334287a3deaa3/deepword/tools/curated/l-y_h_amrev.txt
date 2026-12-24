@@ -40,3 +40,458 @@ Crispus Attucks
 Deborah Sampson
 Old North Church
 Baron von Steuben
+
+[add]
+Robert Treat Paine
+Elbridge Gerry
+Josiah Bartlett
+William Whipple
+Matthew Thornton
+Stephen Hopkins
+William Ellery
+Samuel Huntington
+William Williams
+Oliver Wolcott
+William Floyd
+Philip Livingston
+Francis Lewis
+Lewis Morris
+Richard Stockton
+John Witherspoon
+Francis Hopkinson
+John Hart
+Abraham Clark
+Robert Morris
+Benjamin Rush
+John Morton
+George Clymer
+James Smith
+George Taylor
+James Wilson
+George Ross
+Caesar Rodney
+George Read
+Thomas McKean
+Samuel Chase
+William Paca
+Thomas Stone
+Charles Carroll of Carrollton|charles carroll
+George Wythe
+Richard Henry Lee
+Benjamin Harrison V|benjamin harrison
+Thomas Nelson Jr.|thomas nelson
+Francis Lightfoot Lee
+Carter Braxton
+William Hooper
+Joseph Hewes
+John Penn
+Edward Rutledge
+Thomas Heyward Jr.|thomas heyward
+Thomas Lynch Jr.|thomas lynch
+Arthur Middleton
+Button Gwinnett
+Lyman Hall
+George Walton
+Peyton Randolph
+Edmund Randolph
+Henry Laurens
+John Rutledge
+Silas Deane
+Arthur Lee
+Charles Thomson
+Charles Pinckney
+Charles Cotesworth Pinckney
+Thomas Pinckney
+Light-Horse Harry Lee|henry lee iii|light horse harry
+William Washington
+Andrew Pickens
+Thomas Sumter
+Elijah Clarke
+Isaac Shelby
+John Sevier
+William Campbell
+Seth Warner
+Timothy Pickering
+Alexander Scammell
+Mordecai Gist
+Otho Holland Williams
+John Glover
+Marinus Willett
+Nicholas Herkimer
+Peter Gansevoort
+Daniel Shays
+Seth Pomeroy
+William Prescott
+Thomas Knowlton
+Return Jonathan Meigs
+Henry Dearborn
+Silas Talbot
+Abraham Whipple
+Gustavus Conyngham
+Lambert Wickes
+John Manley
+Jonathan Haraden
+Robert Townsend
+Abraham Woodhull
+Anna Strong
+Caleb Brewster
+Austin Roe
+Enoch Crosby
+Lydia Darragh
+James Rivington
+Hercules Mulligan
+Nancy Hart
+Agent 355
+Patience Wright
+Margaret Corbin
+Catharine Greene|caty greene
+Esther de Berdt Reed|esther reed
+Sarah Franklin Bache
+Mary Katherine Goddard
+Peggy Shippen
+Lucy Knox
+Eliza Hamilton|elizabeth schuyler hamilton
+Angelica Schuyler
+Peggy Schuyler
+Prudence Wright
+Anna Maria Lane
+Dicey Langston
+Emily Geiger
+Rebecca Motte
+Elizabeth Freeman|mum bett
+Martha Bratton
+Peter Salem
+Salem Poor
+Prince Hall
+Lord Dunmore|earl of dunmore
+Dunmore's Proclamation
+Ethiopian Regiment
+Colonel Tye
+Black Pioneers
+Agrippa Hull
+Prince Whipple
+James Forten
+1st Rhode Island Regiment|first rhode island regiment
+Cornplanter
+Red Jacket
+Dragging Canoe
+Guyasuta
+Han Yerry
+Oneida
+Mohawk
+Iroquois Confederacy|haudenosaunee
+Cherokee
+Stockbridge militia
+Lord North|frederick north
+Lord George Germain|george germain
+Earl of Sandwich
+William Pitt the Elder
+Edmund Burke
+Charles James Fox
+Thomas Hutchinson
+Francis Bernard
+William Franklin
+Joseph Galloway
+Lord Rawdon|francis rawdon
+Richard Howe|admiral howe
+George Rodney
+John Pitcairn
+Baron Riedesel|friedrich adolf riedesel
+Carl von Donop
+Robert Rogers
+Butler's Rangers
+John Butler
+Walter Butler
+Queen's Rangers
+British Legion
+Black Watch
+Royal Navy
+Royal Marines
+Lobsterbacks
+Grenadiers
+Light infantry
+Jaegers
+Dragoons
+Comte de Grasse|admiral de grasse
+Comte d'Estaing|d'estaing
+Pierre Beaumarchais|beaumarchais
+Louis XVI
+Marie Antoinette
+Comte de Vergennes|vergennes
+Duc de Lauzun|lauzun
+Pierre L'Enfant
+Charles III of Spain
+Siege of Pensacola
+Sint Eustatius
+First Salute
+Battle of Brandywine|brandywine
+Battle of Germantown|germantown
+Battle of Bennington|bennington
+Battle of Oriskany|oriskany
+Siege of Fort Stanwix|fort stanwix
+Battle of Freeman's Farm|freeman's farm
+Battle of Bemis Heights|bemis heights
+Battle of Harlem Heights|harlem heights
+Battle of White Plains|white plains
+Battle of Fort Washington|fort washington
+Battle of Kip's Bay|kip's bay
+Battle of Valcour Island|valcour island
+Invasion of Quebec|battle of quebec
+Battle of Moore's Creek Bridge|moore's creek bridge
+Battle of Sullivan's Island|sullivan's island
+Siege of Charleston
+Battle of Kings Mountain|kings mountain
+Battle of Guilford Courthouse|guilford courthouse
+Battle of Eutaw Springs|eutaw springs
+Battle of Hobkirk's Hill
+Siege of Ninety Six|ninety six
+Battle of Waxhaws|waxhaws
+Battle of Stony Point|stony point
+Battle of Paulus Hook
+Battle of Springfield
+Battle of Rhode Island
+Siege of Savannah
+Battle of Brooklyn
+Siege of Boston
+Dorchester Heights
+Battle of the Chesapeake|battle of the capes
+Battle of Blue Licks
+Battle of Groton Heights|fort griswold
+Burning of Falmouth
+Burning of Norfolk
+Gaspee Affair|gaspee
+Battle of Great Bridge
+Siege of Fort Mifflin|fort mifflin
+Battle of Red Bank
+Paoli Massacre
+Cherry Valley Massacre
+Wyoming Massacre
+Sullivan Expedition
+Newburgh Conspiracy
+Pennsylvania Line Mutiny
+Conway Cabal
+Shot heard round the world
+Powder Alarm
+Penobscot Expedition
+Battle of Flamborough Head
+Battle of the Saintes
+Great Siege of Gibraltar
+Battle of Baton Rouge
+Morristown
+Surrender at Yorktown
+Surrender of Burgoyne
+Evacuation Day
+Treaty of Alliance|franco-american alliance
+Model Treaty
+Lee Resolution
+Suffolk Resolves
+Committees of Correspondence
+Committee of Safety
+Committee of Five
+Non-importation agreements
+Declaratory Act
+Currency Act
+Boston Port Act
+Massachusetts Government Act
+Quebec Act
+Administration of Justice Act
+Prohibitory Act
+Battle of Golden Hill
+Hutchinson Letters
+Edenton Tea Party
+Peggy Stewart
+Writs of assistance
+James Otis
+No taxation without representation
+Letters from a Farmer in Pennsylvania
+These are the times that try men's souls
+Don't fire until you see the whites of their eyes
+I have not yet begun to fight
+I only regret that I have but one life to lose for my country
+One if by land, two if by sea|one if by land
+Paul Revere's Ride
+Spirit of '76
+Washington Crossing the Delaware
+Virginia Declaration of Rights
+Virginia Resolves
+Fairfax Resolves
+Mecklenburg Declaration
+Halifax Resolves
+Brown Bess
+Kentucky rifle|long rifle
+Pennsylvania rifle
+Flintlock
+Musket balls
+Cartridge box
+Canteen
+Knapsack
+Hunting shirt
+Continental uniform
+Bluecoats
+Cockade
+Epaulettes
+Saber
+Sword
+Pike
+Tomahawk
+Grapeshot
+Cannonballs
+Mortar
+Artillery
+Gunpowder
+Powder magazine
+Earthworks
+Redoubts
+Redoubt 10
+Abatis
+Fort
+Chevaux de frise
+Great Chain|hudson river chain
+West Point
+Noble train of artillery|knox expedition
+Privateers
+Letters of marque
+Frigates
+Continental Navy
+Continental Marines
+Continental currency|continentals
+Not worth a Continental
+Liberty pole
+Liberty cap
+Grand Union flag
+Continental Colors
+Pine Tree flag|appeal to heaven flag
+Bunker Hill flag
+Bennington flag
+Culpeper flag
+Don't Tread on Me
+Union Jack
+Stars and Stripes
+Flag Resolution
+Faneuil Hall
+Old State House
+Green Dragon Tavern
+Fraunces Tavern
+City Tavern
+Carpenters' Hall
+Raleigh Tavern
+St. John's Church
+Old South Meeting House
+Buckman Tavern
+North Bridge
+Lexington Green
+Breed's Hill
+Charlestown
+Cambridge
+Trenton
+Princeton
+Yorktown
+Saratoga
+Camden
+Cowpens
+Charleston
+Savannah
+Williamsburg
+Monticello
+Quebec
+Montreal
+Halifax
+Hudson River
+Delaware River
+Chesapeake Bay
+Lake Champlain
+Long Island
+Staten Island
+Newport
+Albany
+Annapolis
+Baltimore
+York, Pennsylvania
+Lancaster
+Fort Moultrie
+Fort Lee
+Fort Sackville
+Kaskaskia
+Vincennes
+New Jersey
+Pennsylvania
+Connecticut
+Rhode Island
+New Hampshire
+Maryland
+Delaware
+North Carolina
+South Carolina
+Georgia
+Vermont Republic
+Overmountain Men
+Morgan's Riflemen
+Commander-in-Chief's Guard|life guard
+Marblehead Regiment
+Delaware Blues
+Maryland 400
+Knowlton's Rangers
+Founding Fathers
+Whigs
+Parliament
+East India Company
+House of Burgesses
+Board of War
+Spain
+Netherlands
+Prussia
+Hesse-Kassel
+Native Americans
+Enslaved people
+Camp followers
+Drummer boys
+Riflemen
+Sharpshooters
+Spies
+Couriers
+Surgeons
+Smallpox
+Smallpox inoculation
+Winter quarters
+Huts
+Frostbite
+Firecake
+Hardtack
+Salt pork
+Rum
+Grog
+Tea chests
+Mohawk disguises
+Griffin's Wharf
+Dartmouth
+Eleanor
+Beaver
+Printing press
+Broadsides
+Pamphlets
+Newspapers
+Boston Gazette
+Pennsylvania Evening Post
+Dunlap broadside
+Engraving of the Boston Massacre
+Paul Revere's engraving
+Silversmith
+Old North Church lanterns
+Independence Day
+July 4, 1776
+July 2, 1776
+April 19, 1775
+1776
+1775
+1783
+Thanksgiving proclamation
+Oath of allegiance
+Loyalty oaths
+Prison ships
+HMS Jersey
+Sugar House prison
+Prisoners of war
+Exchange of prisoners
+Court-martial
+West Point plot
+Vulture

@@ -613,6 +613,88 @@ supraclavicularis
 cleido-occipitalis
 psoas tertius
 pectoralis intermedius
+Masseter
+Sternocleidomastoid|scm
+Trapezius
+Latissimus dorsi
+Pectoralis major
+Gluteus maximus
+Rectus abdominis|six pack
+External oblique
+Internal oblique
+Iliopsoas
+Psoas
+Gastrocnemius
+Fibularis longus|peroneus longus
+Peroneus brevis
+Triceps surae
+Triceps brachii
+Cardiac muscle|myocardium
+Dilator pupillae
+Sphincter pupillae
+External urethral sphincter|urethral sphincter
+Internal urethral sphincter
+Bulbospongiosus
+Ischiocavernosus
+Deep transverse perineal muscle
+Superficial transverse perineal muscle
+Compressor urethrae
+Dartos
+Ileocecal sphincter
+Cardiac sphincter
+Axial muscles
+Appendicular muscles
+Hypaxial muscles
+Epaxial muscles
+Abdominal muscles
+Chest muscles
+Shoulder muscles
+Buttock muscles
+Muller's muscle|mullers muscle
+Rectus muscles of the eye
+Oblique muscles of the eye
+Serratus posterior muscles
+Shin muscle
+Bicep curl muscle
+Pelvic diaphragm
+Urogenital diaphragm
+Perineal muscles
+Anterior compartment muscles
+Posterior compartment muscles
+Lateral compartment muscles
+Flexor retinaculum muscle
+Tensor
+Sphincter urethrae
+Constrictor
+Lateral rotators of the hip
+Knee extensors
+Knee flexors
+Elbow flexors
+Elbow extensors
+Toe flexors
+Toe extensors
+Shoulder abductors
+Scapular retractors
+Trunk flexors
+Trunk extensors
+Prime mover|agonist muscle
+Antagonist muscle
+Synergist muscle
+Fixator muscle
+Multiunit smooth muscle
+Single unit smooth muscle
+Red muscle
+White muscle
+Type I muscle fiber|type 1 fibers
+Type II muscle fiber|type 2 fibers
+Muscle spindle
+Intrafusal muscle fibers
+Extrafusal muscle fibers
+Myoepithelial cells
+Pericardial muscle
+Gut muscles
+Uterus muscle
+Intestinal muscles
 
 [drop]
 # The same muscle the hand-written list already has, under its "X muscle" name (now a spelling, see [add]).
@@ -689,3 +771,4 @@ sphincter ani internus muscle
 calf|Calf (gastrocnemius)
 jaw muscle|Jaw muscle (masseter)
 neck muscle|Neck muscle (sternocleidomastoid)
+

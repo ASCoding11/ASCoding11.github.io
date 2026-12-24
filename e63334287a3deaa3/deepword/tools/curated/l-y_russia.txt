@@ -36,3 +36,554 @@ syrniki
 pastila
 herring under a fur coat
 pryaniki
+
+[add]
+Shchi|shchee|schi
+Sour shchi|kislye shchi
+Sutochnye shchi
+Botvinya
+Svekolnik|cold beet soup
+Kholodnik|kholodnyk|cold borscht|kholodnyi borshch
+Lapsha|chicken noodle soup|kurinaya lapsha
+Kalya
+Gribnoy sup|mushroom soup
+Kharcho
+Shurpa|shorpo|sorpa
+Mastava
+Chikhirtma
+Bozbash
+Piti
+Dovga
+Khash|khashi
+Kulesh
+Yushka
+Sup s frikadelkami|meatball soup
+Poltava borscht|poltavskyi borshch
+Kyiv borscht
+Moscow borscht
+Siberian borscht
+Pelmeni
+Vareniki|varenyky
+Khinkali
+Chuchvara
+Posikunchiki
+Buuz|pozy|buuza
+Khuushuur
+Kalitki|karelian pasties|karjalanpiirakka
+Shangi
+Rybnik|fish pie
+Pirog
+Korovai
+Babka
+Makovnik|makivnyk|poppy seed roll
+Krendel
+Knyshi
+Khvorost|verhuny|chrust
+Khrustyky
+Mlyntsi
+Blinchiki|crepes
+Blinchiki s myasom
+Kartoplianyky
+Zrazy
+Bitochki
+Tefteli
+Holubtsi|golubtsy
+Lenivye golubtsy|lazy cabbage rolls
+Stuffed peppers|farshirovanny perets
+Shnitsel
+Otbivnye|otbivnaya
+Myaso po-frantsuzski|french style meat|meat french style
+Zharkoe|zharkoye
+Kasha
+Perlovka|pearl barley porridge
+Pshonka|millet porridge|pshennaya kasha
+Pumpkin porridge|kasha s tykvoy
+Rice porridge|risovaya kasha
+Mamalyga|mamaliga
+Kruchenyky
+Sichenyky
+Kovbasa|kielbasa
+Domashnya kovbasa
+Shynka
+Buzhenina
+Studen|studenets
+Zalivnoe|aspic
+Zalivnaya ryba|fish in aspic
+Forshmak
+Seledka|herring
+Seledka s lukom|herring with onions
+Kilka|sprats in tomato
+Shproty|sprats|smoked sprats
+Taranka
+Sudak|zander|pike perch
+Beluga
+Sterlet
+Black caviar
+Pike caviar
+Ryba pod marinadom|fish under marinade
+Stolichny salad|stolichny
+Obzhorka salad
+Tashkent salad
+Gribnaya polyana|mushroom glade salad
+Granatovy braslet|pomegranate bracelet salad
+Sunflower salad|podsolnukh salad
+Gnezdo glukharya|capercaillie nest salad
+Red Sea salad|krasnoe more salad
+Beet salad with garlic
+Chafan salad
+Olivier salad|olivier
+Zakuski|zakuska
+Buterbrod|buterbrody
+Kanapki
+Mochenye yabloki|pickled apples|soaked apples
+Pickled watermelon
+Pickled garlic
+Pickled cucumbers|solenye ogurtsy|malosolnye ogurtsy
+Eggplant caviar|baklazhannaya ikra
+Squash caviar|kabachkovaya ikra
+Mushroom caviar|gribnaya ikra
+Lecho
+Khrenovina|khrenoder
+Gruzdi|salted milk mushrooms
+Ryzhiki|saffron milk caps
+Cranberries in sugar
+Lingonberries|brusnika
+Cloudberries|moroshka
+Cloudberry jam
+Sea buckthorn|oblepikha
+Klyukva|cranberry
+Cedar nuts|pine nuts|kedrovye oreshki
+Smetana
+Prostokvasha
+Snezhok
+Tan|ayran
+Toplyonoe maslo|baked butter
+Suluguni
+Poshekhonsky cheese
+Kostromskoy cheese
+Rossiysky cheese
+Druzhba processed cheese|druzhba cheese
+Yantar cheese
+Adyghe cheese|adygeysky cheese
+Tula pryanik|tula gingerbread
+Belevskaya pastila
+Muraveynik|anthill cake
+Ryzhik cake|ryzhik
+Drunken cherry cake|pyana vyshnia
+Smetannik
+Ptichye moloko cake|bird's milk cake
+Sochnik
+Trubochki|cream horns
+Oreshki|walnut cookies
+Kurabye
+Korzhik
+Kovrizhka
+Plyushka|plushka
+Sloyka
+Kozinaki|gozinaki
+Iris toffee|iriska
+Kis-kis toffee|kis kis
+Mishka Kosolapy|clumsy bear chocolate
+Mishka na severe|bear in the north
+Krasnaya Shapochka|little red riding hood candy
+Belochka
+Barbariski|barberry candy
+Duchesse candy|dyushes
+Rakovye sheyki
+Zolotoy klyuchik
+Petushok lollipop|cockerel lollipop
+Vzletnaya
+Krasny Oktyabr chocolate
+Rot Front
+Babaevsky chocolate
+Eskimo ice cream|eskimo
+Lakomka
+Morozhenoe|russian ice cream
+Buratino soda
+Baikal soda
+Duchesse lemonade
+Sayany
+Medovukha|mead
+Ivan-chai|fireweed tea|koporye tea
+Chai|russian tea
+Lviv syrnyk|lvivskyi syrnyk
+Lviv chocolate
+Kremzlyky
+Tovchenyky
+Vurda
+Budz
+Kyslyak
+Ryazhanka
+Varenukha
+Kyiv cutlet|kotleta po-kyivsky
+Odessa forshmak
+Bychky|gobies
+Tiulka|tulka
+Yantyk
+Sarma
+Kobete
+Katlama
+Chir-chir
+Sagudai
+Muksun
+Omul|smoked omul
+Nelma
+Salamat
+Kuyrdak|kuurdak
+Indigirka salad
+Belish
+Gubadiya
+Peremech
+Kazylyk
+Tokmach
+Bal-may
+Baursak|bauyrsak|boortsog
+Kurt|qurut
+Talkan
+Lobio
+Satsivi
+Chakhokhbili
+Pkhali
+Badrijani
+Chakapuli
+Ostri
+Tkemali
+Churchkhela
+Mtsvadi
+Lavash
+Matnakash
+Dolma
+Lyulya kebab|lula kebab
+Kutab|qutab
+Ossetian pie|fydjin|ossetian pies
+Zhizhig galnash
+Chudu
+Kurze
+Lepyoshka|non|uzbek bread
+Tandyr non|tandoor bread
+Parvarda
+Navat
+Sumalak|sumalyak
+Chalop
+Dimlama
+Kuksi|kuksu
+Hye|he
+Pyanse|pyan-se
+Sardelki
+Sosiski|sosiska
+Vermishel
+Kartofelnoye pyure|mashed potatoes
+Fried potatoes with mushrooms|kartoshka s gribami|zharenaya kartoshka
+Pirozhki s myasom|meat pirozhki
+Pirozhki s yablokami|apple pirozhki
+Pirozhki s yaitsom i lukom|egg and onion pirozhki
+Pirozhki s povidlom|jam pirozhki
+Ryba v klyare|fish in batter
+Ryba po-grecheski|greek style fish
+Kotlety s pyureshkoy|cutlets with mashed potatoes
+Grechka s myasom|buckwheat with meat
+Grechka po-kupecheski|merchant style buckwheat
+Kasha s molokom|milk porridge
+Kasha Druzhba
+Darnitsky bread
+Rizhsky bread|riga bread
+Baton
+Bulka
+Sdoba
+Lenten pies
+Vatrushka with jam
+Ponchiki with sugar
+Russian doughnuts
+Pashtet|liver pate
+Kurinaya pechen|chicken livers
+Liver with onions
+Kurinye serdechki|chicken hearts
+Shashlyk iz baraniny|lamb shashlik
+Tabaka chicken|chicken tabaka|tsyplyonok tabaka
+Okorok
+Rulet|meatloaf roll
+Myasnoy rulet
+Kapusta tushenaya|stewed cabbage
+Solyanka iz kapusty|cabbage solyanka
+Pirog s kapustoy|cabbage pie
+Pirog s ryboy
+Pirog s yablokami|apple pie russian
+Sharlotka
+Kissel with cranberries
+Klyukvennyi mors|cranberry mors
+Brusnichnyi mors
+Kompot iz suhofruktov|dried fruit compote
+Medovik
+Ptichye moloko candy
+Kartoshka pirozhnoe
+Korzinochka|basket cakes
+Bulochka s makom|poppy seed bun
+Bulochka s izyumom|raisin bun
+Krendel with sugar
+Pryaniki s glazuryu|glazed gingerbread
+Arkhangelsk kozuli|kozuli
+Gorodets gingerbread
+Vyazemsky pryanik
+Pechatny pryanik|printed gingerbread
+Chocolate sausage|kolbaska iz pechenya
+Zhzhenka
+Sugar cockerel
+Varenye iz shishek|pine cone jam
+Rose petal jam
+Walnut jam|green walnut jam
+Dandelion jam|dandelion honey
+Black currant jam
+Gooseberry jam|tsarskoe varenye
+Raspberry jam
+Strawberry jam
+Apricot jam
+Cherry varenye|cherry jam
+Plum jam
+Honey|myod
+Buckwheat honey
+Bashkir honey
+Lime honey|linden honey
+Tvorozhnik|tvorog pancakes
+Tvorozhnaya massa|sweet farmer cheese
+Glazirovanny syrok|glazed curd snack
+Sour cream sauce
+Mushroom sauce
+Smetana sauce
+Horseradish sauce
+Gorchitsa|russian mustard sauce
+Chesnochny sous|garlic sauce
+Mayonez|russian mayonnaise
+Provansal mayonnaise
+Russian pickled cabbage
+Kvashenaya kapusta
+Marinated mushrooms|marinovannye griby
+Pickled herring
+Salted herring
+Smoked mackerel
+Smoked sturgeon
+Smoked eel
+Kopchenaya ryba
+Vyalenaya ryba|dried fish
+Dried roach
+Kambala|flounder
+Mintai|pollock
+Treska|cod
+Shchuka|pike
+Karp|carp
+Karas|crucian carp
+Fried carp
+Ryba v smetane|fish in sour cream
+Karasi v smetane
+Ukha iz ershey
+Tri ukhi
+Rybnaya solyanka
+Myasnaya solyanka
+Gribnaya solyanka
+Borsch s pampushkami|borscht with pampushky
+Borsch with salo
+Shchi s grybami
+Sup kharcho
+Gorokhovy sup|split pea soup
+Sup s kletskami|dumpling soup
+Molochny sup|milk soup
+Sup s vermishelyu
+Rassolnik leningradsky
+Kurnik with chicken
+Pelmeni with butter
+Pelmeni in broth
+Lazy pelmeni
+Varenyky with cherries|cherry varenyky
+Varenyky with potatoes|potato varenyky
+Varenyky with cabbage
+Varenyky with cottage cheese|cheese varenyky
+Varenyky with blueberries
+Varenyky with mushrooms
+Blini with sour cream
+Blini with jam
+Blini with honey
+Blini with condensed milk
+Blini with mushrooms
+Blini with salmon
+Maslenitsa pancakes
+Ponchiki with jam
+Syrniki with raisins
+Oladi with apples
+Kabachkovye oladi|zucchini fritters
+Draniki with sour cream
+Kartoplyanka
+Babka kartofelnaya|potato babka
+Tsimes|tzimmes
+Chopped liver
+Kreplach
+Kasha varnishkes
+Holodets with horseradish
+Salo with garlic
+Salo with black bread
+Kovbasa with garlic
+Krakivska sausage|krakowska
+Moskovskaya sausage
+Servelat
+Salami russian|salyami
+Lyubitelskaya sausage
+Molochnaya sausage
+Kurinaya kolbasa
+Konskaya kolbasa|horse sausage
+Shpikachki
+Kupaty|kupaty sausage
+Myasnye ezhiki|hedgehog meatballs|ezhiki
+Kotleta po-pozharsky
+Kotleta po-domashnemu
+Rubleny bifshteks
+Beef stroganoff with buckwheat
+Azu|tatar azu
+Zharkoe po-domashnemu
+Govyadina v gorshochke|beef in a pot
+Kartoshka v gorshochke|potatoes in a pot
+Griby v smetane|mushrooms in sour cream
+Zhulien|julienne|mushroom julienne
+Kurica zapechennaya|roast chicken russian
+Utka s yablokami|duck with apples
+Gus s yablokami|goose with apples
+Porosenok|suckling pig
+Zayats v smetane|hare in sour cream
+Telyatina|veal
+Baranina|lamb russian
+Tushenaya kartoshka|stewed potatoes
+Kartoshka v mundire|potatoes in their jackets
+Molodaya kartoshka s ukropom|new potatoes with dill
+Belye griby|porcini
+Opyata|honey mushrooms
+Lisichki|chanterelles
+Podberyozoviki|birch boletes
+Maslyata|slippery jacks
+Smorchki|morels
+Chernika|bilberries
+Golubika|bog bilberries
+Smorodina|currants
+Kryzhovnik|gooseberries
+Zemlyanika|wild strawberries
+Antonovka apples|antonovka
+Tolokno|oat flour drink
+Kvas from bread|bread kvass
+Beet kvass
+Okroshka on kefir
+Okroshka on kvass
+Sbiten with honey
+Tea with jam
+Varenye with tea
+Adjarian khachapuri|adjaruli
+Imeretian khachapuri|imeruli
+Megrelian khachapuri|megruli
+Shkmeruli
+Kuchmachi
+Mchadi
+Elarji
+Ghomi
+Gebzhalia
+Jonjoli
+Chanakhi
+Chashushuli
+Ojakhuri
+Lobiani
+Kubdari
+Tolma
+Chvishtari
+Pelamushi
+Tklapi
+Chirbuli
+Matsoni|matsun
+Khorovats
+Ghapama
+Harissa porridge|keshkek
+Gata
+Jingalov hats
+Basturma
+Sujuk
+Dushbara
+Shah plov
+Pakhlava
+Shekerbura
+Gogal
+Shuzhuk
+Karta
+Zhent
+Irimshik
+Ashlyan-fu|ashlan fu
+Tuhum barak
+Shivit oshi
+Khanum
+Kurutob
+Fatir
+Nisholda
+Halvaitar
+Zur balesh
+Kosh tele
+Talkysh kaleve
+Elesh
+Tutyrma
+Salamata
+Kamchatka crab|king crab
+Keta|chum salmon
+Chekhon
+Lesch|dried bream
+Hrybna yushka|mushroom yushka
+Krashanky|dyed easter eggs|pysanky eggs
+Sochivo
+Bird cherry cake|cheryomukha cake
+Ryabina jam|rowan jam
+Kalina|viburnum berries
+Kedrovoye moloko|cedar milk
+Tryufeli|russian truffles
+Salat Vesenniy|spring salad
+Tefteli s podlivkoy
+Podliva|gravy
+Pechen po-stroganovski|liver stroganoff
+Kartofelnaya zapekanka|potato bake
+Makaronnik|pasta bake
+Kasha s tushonkoy
+Rybnye kotlety|fish cutlets
+Lapshevnik|noodle bake
+Omlet|baked omelette
+Yaichnitsa|fried eggs
+Grenki|fried bread
+Sukhari|rusks
+Kirieshki
+Bifidok
+Zefir v shokolade|chocolate covered zefir
+Pirog s cheryomukhoy
+Myod s orekhami|honey with nuts
+Kurinye kotlety|chicken cutlets
+Kotleta s makaronami
+Ikra mintaya
+Kalmar salad|squid salad
+Gorbusha|pink salmon
+Rybny pirog|fish pirog
+Ural pelmeni
+Lenten borscht
+Borsch with beans
+Borsch with mushrooms
+Cherry kompot
+Apple kompot
+Kissel from oats|oat kissel
+Kalach with poppy seeds|makovy kalach
+Kartofelniki|potato cutlets
+Morkovnye kotlety|carrot cutlets
+Kapustnye kotlety|cabbage cutlets
+Svekolnye kotlety|beet cutlets
+Grechaniki
+Pshennik|millet bake
+Pampushky with garlic
+Halushky with salo
+Kruchenyky with mushrooms
+Ponchyky
+Pyrohy
+Medivnyk cake
+Smetannyk
+Bezé|meringue cake|kyiv meringue
+Kartoplyani deruny
+Lviv strudel
+Banosh with bryndza
+Hutsul kulesh
+Shpundra
+Kapusta z kvasolyou|cabbage with beans
+Zrazy with mushrooms

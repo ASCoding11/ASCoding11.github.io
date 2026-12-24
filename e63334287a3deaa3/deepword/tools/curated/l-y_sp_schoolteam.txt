@@ -45,3 +45,508 @@ Zips
 Horned Frogs
 Terrapins
 Nanooks
+
+[add]
+Aggies
+Bengals
+Braves
+Chiefs
+Cubs
+Bearcubs
+Beacons
+Blue Streaks
+Blue Tide
+Blue Demons
+Blue Hose
+Blue Bears
+Blue Jays|Blue Jay
+Bluefish
+Bluegills
+Blackbirds
+Black Hawks
+Black Panthers
+Bobwhites
+Boomers
+Bucks
+Bulldawgs
+Bullets
+Cannoneers
+Captains
+Catamounts
+Centaurs
+Cheetahs
+Chieftains
+Clippers
+Condors
+Crimson
+Crimson Hawks
+Crimson Storm
+Crimson Wave
+Dawgs
+Deacons
+Defenders
+Diplomats
+Dons
+Dragonflies
+Dust Devils
+Elks
+Elephants
+Express
+Fighting Camels
+Fighting Hawks
+Fighting Scots
+Fighting Tigers
+Fighting Saints
+Fighting Eagles
+Fighting Bears
+Fighting Bees
+Fighting Quakers
+Fighting Pickles
+Fighting Artichokes
+Flying Dutchmen
+Flying Eagles
+Flying Tigers
+Flying Squirrels
+Foresters
+Freedom
+Frontiersmen
+Gaels
+Gauchos
+Geckos
+Gentlemen
+Golden Bulls
+Golden Rams
+Golden Tigers
+Golden Panthers
+Golden Hawks
+Golden Griffins
+Golden Wolves
+Golden Rockets
+Golden Tornado
+Golden Wave
+Golden Bobcats
+Golden Seals
+Golden Suns
+Golden Grizzlies
+Grays
+Green Hornets
+Green Knights
+Green Devils
+Green Dragons
+Green Terror
+Grenadiers
+Griffons
+Guardians
+Gulls
+Hawkeyes
+Heat
+Hens
+Heroes
+Hillcats
+Hillers
+Hogs
+Hounds
+Ice Dogs
+Ichabods
+Islanders
+Jackets
+Jays
+Jesters
+Kats
+Kingsmen
+Kiwis
+Lady Bears
+Lady Eagles
+Lady Panthers
+Lady Wildcats
+Lasers
+Loggers
+Lords
+Lutes
+Magic
+Majors
+Mallards
+Mammoths
+Marlins
+Mavs
+Meteors
+Militia
+Mighty Ducks
+Mighty Macs
+Moccasins
+Mockingbirds
+Mounties
+Muskies
+Navigators
+Nighthawks
+Nomads
+Oaks
+Oracles
+Orange Crush
+Packers
+Pacers
+Pilgrims
+Plainsmen
+Pointers
+Prairie Wolves
+Prospectors
+Quails
+Raccoons
+Rangers
+Rattlesnakes
+Red Hawks
+Red Wings
+Red Wolves
+Red Dragons
+Red Knights
+Red Flash
+Red Hurricanes
+Red Lions
+Red Pandas
+Red Rams
+Red Tide
+Red Tornadoes
+Redbirds
+Reivers
+Riverhawks
+Road Warriors
+Rockies
+Royal Knights
+Sabercats
+Sabres
+Sachems
+Sages
+Salmon
+Sandpipers
+Scarlet Knights
+Scots
+Scotties
+Sea Dogs
+Sea Gulls
+Sea Lions
+Sea Hawks
+Seahorses
+Sentinels
+Settlers
+Shamrocks
+Sheiks
+Shorthorns
+Skippers
+Skyliners
+Slammers
+Smokies
+Southerners
+Stags
+Stampede
+Steamers
+Steelers
+Stingers
+Streaks
+Suns
+Super Eagles
+Surfers
+Swamp Cats
+Tech
+Tide
+Toppers
+Tomahawks
+Toros
+Travelers
+Troopers
+Tuskers
+Twisters
+Valiants
+Vanguards
+Victors
+Vols
+Voyagers
+Wanderers
+Warhawks
+Watchmen
+Whippets
+Whirlwinds
+Woodchucks
+Wranglers
+Yellowjackets
+Yeomen
+Zephyrs
+Bearkats
+Argonauts
+Archers
+Astros
+Atoms
+Avalanche
+Aztecs
+Bald Eagles
+Bandits
+Barons
+Battlers
+Bengal Tigers
+Big Green
+Big Red
+Big Blue
+Blizzard
+Blue Angels
+Blue Comets
+Blue Dragons
+Blue Flames
+Blue Jackets
+Blue Lions
+Blue Pride
+Blue Ribbons
+Blue Wave
+Boxers
+Bravehearts
+Brahmas
+Brigade
+Bronchos
+Brown Bears
+Buckaroos
+Bullpups
+Caballeros
+Cascades
+Centurions
+Chaparrals
+Cherokees
+Chipmunks
+Choctaws
+Clansmen
+Cobblers
+Collegians
+Colonials
+Commanders
+Continentals
+Cowgirls
+Crimson Tigers
+Daredevils
+Delta Devils
+Desert Dogs
+Destroyers
+Diablos
+Dodgers
+Drillers
+Dynamos
+Earthquakes
+Emeralds
+Fireflies
+Fishermen
+Flying Hawks
+Foxhounds
+Gobblers
+Golden Avalanche
+Golden Buffaloes
+Golden Cougars
+Golden Falcons
+Golden Flyers
+Golden Jaguars
+Golden Mustangs
+Golden Owls
+Golden Spiders
+Golden Warriors
+Goldbugs
+Gorillas
+Grizzly Bears
+Gremlins
+Hammers
+Harriers
+Hatchets
+Horsemen
+Hunters
+Huskers
+Hustlers
+Ice Hawks
+Inferno
+Irish
+Ironmen
+Jackals
+Jaybirds
+Jumbos
+Kestrels
+Kingfishers
+Kittens
+Lady Bulldogs
+Lady Hawks
+Lady Knights
+Lady Lions
+Lady Rams
+Lady Raiders
+Lady Rebels
+Lady Spartans
+Lady Trojans
+Lady Vikings
+Lady Warriors
+Lady Cougars
+Lady Mustangs
+Lady Falcons
+Lady Cardinals
+Lady Hornets
+Lady Bobcats
+Lady Pirates
+Lakehawks
+Legends
+Lionhearts
+Lobsters
+Macs
+Matadors
+Mermaids
+Monsters
+Mountain Cats
+Mountain Hawks
+Mountain Lions
+Mudcats
+Mystics
+Ninjas
+Norsemen
+Northmen
+Orcas
+Outlaws
+Pacemakers
+Parrots
+Pheasants
+Phantoms
+Pintos
+Ponies
+Preps
+Presidents
+Prowlers
+Pups
+Purple Knights
+Purple Panthers
+Purple Raiders
+Purple Riders
+Purple Tigers
+Purple Hurricanes
+Purple Cobras
+Rainbows
+Red Bulls
+Red Eagles
+Red Imps
+Red Raven
+Redwoods
+Revolution
+Riders
+Rivermen
+Robins
+Rockhounds
+Roughnecks
+Rustlers
+Sabertooths
+Sandhawks
+Saxons
+Scarlet Hawks
+Screaming Eagles
+Sea Devils
+Sea Kings
+Sea Wolves
+Seagulls
+Silver Bullets
+Silverhawks
+Skeeters
+Skylarks
+Snappers
+Snow Leopards
+Squires
+Stampeders
+Steelmen
+Sun Dogs
+Sundevils
+Swifts
+Tartans
+Thoroughbreds
+Thunderbolts
+Thunderhawks
+Tigerettes
+Timber Rattlers
+Trappers
+Typhoons
+Valkyries
+Volcanoes
+Vulcans
+Warhorses
+White Eagles
+Wolfhounds
+Wood Ducks
+Yellow Hornets
+Lady Bulls
+Lady Lynx
+Lady Jaguars
+Lady Titans
+Lady Patriots
+Lady Wolves
+Lady Huskies
+Lady Broncos
+Lady Chargers
+Lady Cats
+Lady Rockets
+Lady Comets
+Lady Saints
+Lady Devils
+Lady Gators
+Lady Bucs
+Lady Buccaneers
+Lady Owls
+Lady Blazers
+Lady Dragons
+Lady Crusaders
+Lady Generals
+Lady Royals
+Lady Monarchs
+Lady Statesmen
+Lady Jackets
+Lady Wolfpack
+Lady Toppers
+Lady Techsters
+Lady Flames
+Lady Govs
+Lady Mavs
+Lady Raptors
+Raptors
+Velociraptors
+Thunder Chickens
+Ironclads
+Blue Hawks
+Bluehawks
+Grey Wolves
+Silver Eagles
+Silver Foxes
+Silver Knights
+White Tigers
+White Knights
+Black Cats
+Black Widows
+Black Eagles
+Orange Tigers
+Orange Hawks
+Maroon Tigers
+Maroon Raiders
+Maroon Wave
+Scarlet Raiders
+Scarlet Dragons
+Gold Miners
+Golden Gales
+Mountain Eagles
+Mountain Men
+Prairie Stars
+River Rats
+Bay Hawks
+Beachcombers
+Mudhawks
+Desert Hawks
+Desert Foxes
+Cotton Kings
+Fighting Farmers
+Farmers
+Ploughboys
+Admirals
+Mates
+Thundercats
+Tomcats
+Bobkittens
+Hellcats
+Alley Cats
+Kougars
+Wolf Pack
+Jackalopes
+Wild Horses
+Fillies
+Broncs

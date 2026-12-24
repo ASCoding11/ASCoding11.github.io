@@ -2174,6 +2174,119 @@ Cnapan
 Skotthyll
 spikeball|roundnet
 underwater hockey|octopush
+Wing tsun
+Walking rugby
+Walking basketball
+Walking hockey
+Walking tennis
+Walking cricket
+Wheelchair badminton
+Wheelchair table tennis
+Wheelchair archery
+Wheelchair bowls
+Wheelchair skiing
+Wheelchair netball
+Whip cracking
+Whitewater canoeing
+Wildwater racing
+Windsurf racing
+Wing foil racing
+Women's rugby
+Women's basketball
+Women's boxing
+Women's golf
+Women's tennis
+Women's wrestling
+Whippet coursing
+Woodsman competition
+Ballroom latin
+Barefoot running
+Beach netball
+Beach kabaddi
+Beer pong
+Blind golf
+Blind bowls
+Blind judo
+Blind skiing
+Blind archery
+Blind sailing
+Board sailing
+Bouldering competition
+Bull fighting
+Bush running
+Canoe racing
+Cart racing
+Celtic wrestling
+Chinese chess
+Parahawking
+Penny farthing
+Pickup basketball
+Pigeon shooting
+Powerboating
+Pumptrack
+Sidecar motocross
+Skibob racing
+Slow cycling
+Snowball throwing
+Snowboard freestyle
+Snowmobile freestyle
+Sport parachuting
+Sprint kayak
+Standup paddling
+Stunt flying
+Surf boat rowing
+Table soccer
+Tag football
+Team sailing
+Tennis doubles
+Thai boxing
+Tightrope walking
+Toboggan racing
+Trail biking
+Trick shooting
+Tumbling gymnastics
+Tyre flipping
+Tabletop shuffleboard
+Tandem kayaking
+Triathlon relay
+Pike fishing
+Salmon fishing
+Shark fishing
+Feeder fishing
+Float fishing
+Lure fishing
+Rock fishing
+Pier fishing
+Bonefishing
+Tarpon fishing
+Muskie fishing
+Walleye fishing
+Kite fishing
+Boat fishing
+Freshwater fishing
+Saltwater fishing
+Predator fishing
+Specimen fishing
+Halibut fishing
+Tuna fishing
+Marlin fishing
+Fox hunting
+Duck hunting
+Deer hunting
+Turkey hunting
+Elk hunting
+Boar hunting|wild boar hunting
+Stag hunting
+Beagling
+Hare coursing
+Ferreting
+Pheasant shooting
+Grouse shooting
+Game shooting
+Urban mushing
+Equitation
+Side saddle riding|sidesaddle
+Hunter pace
 
 [drop]
 skateboarding|skating

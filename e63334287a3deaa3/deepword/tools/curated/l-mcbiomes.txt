@@ -285,6 +285,8 @@ Spider Spawner|cave spider spawner
 Bedrock Ceiling|nether roof|nether ceiling
 Spawn Platform|obsidian platform|end spawn platform
 Outer Islands|outer end islands|outer end
+Mossy Boulder|mossy rock
+Pumpkin Patch
 [drop]
 
 [show]

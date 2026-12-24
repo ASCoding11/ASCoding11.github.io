@@ -37,3 +37,601 @@ prawn cocktail
 old bay
 loaded baked potato
 roast chicken
+
+[add]
+Lightly salted sea salt
+Sea salt and vinegar
+Sea salt and cracked pepper
+Sea salt and black pepper
+Black pepper
+Pink salt
+White truffle
+Truffle and sea salt
+Parmesan truffle
+Truffle parmesan
+Rosemary and garlic
+Garlic and herb
+Roasted garlic
+Garlic butter
+Butter
+Salted butter
+Honey dijon
+Dijon mustard
+Spicy mustard
+Mustard pickle
+Sweet pickle
+Bread and butter pickle
+Spicy dill pickle
+Hot pickle
+Spicy pickle
+Buttermilk ranch
+Spicy ranch
+Jalapeno ranch
+Avocado ranch
+Bacon ranch
+Chicken ranch
+Buffalo ranch
+Hot wings
+Buffalo blue cheese
+Hot sauce
+Frank's RedHot
+Cholula
+Valentina
+Sriracha lime
+Chili and lime
+Lime and sea salt
+Tangy lime
+Chile lime
+Lime chili
+Mango habanero
+Mango chili
+Pineapple habanero
+Spicy pineapple
+Hawaiian barbecue
+Hawaiian sweet onion
+Sweet onion vidalia
+Vidalia onion
+Red onion
+Chive
+Sour cream and chive
+Cheddar jalapeno
+Jalapeno popper
+Cream cheese and chive
+Cream cheese
+Cheese and chive
+Smoked cheddar
+Aged white cheddar
+Sharp cheddar
+Vermont white cheddar
+Mild cheddar
+Gouda
+Smoked gouda
+Swiss cheese
+Mozzarella
+Mac and cheese
+Cheese pizza
+Pepperoni pizza
+Supreme pizza
+Margherita
+Lasagna
+Spaghetti
+Garlic bread
+Cheesy garlic
+Queso blanco
+Spicy queso
+Cheese dip
+Bean dip
+Seven layer dip
+French onion dip
+Ranch dip
+Spinach dip
+Spinach artichoke
+Artichoke
+Tzatziki
+Hummus
+Greek yogurt
+Feta
+Mediterranean
+Italian
+Pesto
+Basil
+Oregano
+Herb
+Fine herbs
+Thyme
+Sage
+Dill and sour cream
+Lemon dill
+Lemon pepper
+Lemon herb
+Lemon and thyme
+Lemon chicken
+Chicken and herb
+Chicken noodle soup
+Chicken tikka masala
+Butter chicken
+Tikka masala
+Tandoori
+Tandoori chicken
+Chaat masala
+India's magic masala
+Spanish tangy tomato
+Tangy tomato
+Tomato ketchup
+Sweet ketchup
+Spicy ketchup
+Ketchup and fries
+BBQ ketchup
+Smoky barbecue
+Sweet barbecue
+Sweet and smoky
+Tangy barbecue
+Texas barbecue
+Memphis barbecue
+St. Louis barbecue
+Southern barbecue
+Mesquite barbecue
+Hickory smoked
+Applewood smoked
+Smoked
+Smokehouse
+Smoked bacon
+Bacon and cheddar
+Bacon cheddar
+Maple bacon
+Maple
+Bacon mac and cheese
+Loaded potato skins
+Baked potato
+Twice baked potato
+Steakhouse onion
+Steak and chips
+Steak and peppercorn
+Peppercorn
+Peppered steak
+Philly cheesesteak
+Cheesesteak
+Burger
+Bacon cheeseburger
+Double cheeseburger
+Big Mac
+Chili dog
+Corn dog
+Chicken nugget
+Fried chicken
+Hot chicken
+Nashville hot chicken
+Nashville hot
+Chicken wings
+Teriyaki chicken
+Sweet and sour
+Sweet and sour pork
+Orange chicken
+General Tso's chicken
+Kung pao
+Szechuan
+Sichuan peppercorn
+Mala
+Hot and sour
+Five spice
+Hoisin
+Peking duck
+Roast duck
+Duck
+Crispy duck
+Lobster
+Lobster bisque
+Crab boil
+Shrimp scampi
+Shrimp cocktail
+Fish and chips
+Clam chowder
+New England clam chowder
+Seafood
+Salmon
+Smoked salmon
+Tuna
+Squid
+Grilled squid
+Cuttlefish
+Octopus
+Hot octopus
+Seaweed salt
+Nori
+Ginger
+Sesame
+Soy and sesame
+Soy sauce and wasabi
+Ponzu
+Miso
+Yuzu
+Yuzu kosho
+Matcha
+Green tea
+Sakura
+Shrimp mayo
+Mayonnaise
+Mayo
+Garlic mayo
+Aioli
+Kewpie mayo
+Teriyaki burger
+Bulgogi
+Kimchi fried rice
+Gochujang
+Korean barbecue
+Spicy Korean
+Honey butter almond
+Honey
+Sweet honey
+Honey and mustard
+Honey garlic
+Hot honey
+Spicy honey
+Churro
+Pumpkin spice
+Cinnamon toast
+Chocolate
+Chocolate covered
+Salted caramel
+Caramel
+Blueberry
+Mango
+Coconut
+Lychee
+Peanut butter
+Chicken and maple
+Sausage
+Sausage and egg
+Full English breakfast
+Fry up
+Beans on toast
+Baked beans
+Sausage roll
+Scampi
+Turkey and stuffing
+Stuffing
+Gravy
+Turkey and gravy
+Roast dinner
+Sunday roast
+Yorkshire pudding
+Roast lamb
+Lamb and mint
+Mint
+Mint sauce
+Spicy lamb
+Lamb kebab
+Kebab
+Doner kebab
+Chicken shawarma
+Shawarma
+Falafel
+Tabbouleh
+Za'atar
+Sumac
+Harissa
+Peri peri
+Piri piri
+Nando's peri peri
+Jerk
+Jerk chicken
+Caribbean jerk
+Jamaican jerk
+Island jerk
+Cuban mojo
+Mojo
+Chimichurri
+Argentinian steak
+Brazilian churrasco
+Churrasco
+Pao de queijo
+Elote
+Street corn
+Mexican street corn
+Corn
+Sweet corn
+Butter corn
+Corn on the cob
+Pozole
+Mole
+Birria
+Al pastor
+Tacos al pastor
+Carnitas
+Enchilada
+Burrito
+Quesadilla
+Chimichanga
+Tamale
+Spicy fajita
+Salsa roja
+Pico
+Hot salsa
+Mild salsa
+Chunky salsa
+Chipotle lime
+Chipotle ranch
+Chipotle barbecue
+Smoky chipotle
+Ancho chili
+Guajillo
+Poblano
+Serrano
+Hatch chile
+Green chile
+Red chile
+Chili
+Chili pepper
+Sweet chili pepper
+Thai sweet chili
+Thai chili
+Tom yum
+Tom yum goong
+Larb
+Pad thai
+Green curry
+Red curry
+Thai curry
+Massaman
+Laksa
+Nasi lemak
+Rendang
+Satay
+Sate
+Sambal
+Salted egg yolk
+Salted egg
+Chicken rice
+Hainanese chicken
+Chili crab
+Pepper crab
+Black pepper crab
+Sweet and spicy chili
+Spicy salt
+Salt and chili
+Salt and pepper squid
+Spicy squid
+Prawn cocktail flavour
+Smoky bacon flavour
+Roast chicken flavour
+Beef and onion
+Pickled onion
+Monster Munch pickled onion
+Cheese and onion flavour
+Ready salted
+Salt and malt vinegar
+Chip shop vinegar
+Chip shop curry
+Curry sauce
+Chicken curry
+Beef curry
+Lamb curry
+Vindaloo
+Korma
+Balti
+Madras
+Jalfrezi
+Bhuna
+Rogan josh
+Biryani
+Chilli con carne
+Chilli beef
+Spicy beef
+Beef stew
+Beef taco
+Taco supreme
+Spicy taco
+Nacho cheese taco
+Doritos Locos
+Cheese pizza flavour
+Steak sauce
+A1 steak sauce
+Brown sauce
+HP sauce
+Branston pickle
+Cheese and Branston
+Ploughman's
+Ploughman's cheese and pickle
+Stilton
+Stilton and port
+Red Leicester
+Wensleydale
+Wensleydale and cranberry
+Cheddar and red onion chutney
+Caramelised onion chutney
+Onion chutney
+Sweet chilli and sour cream
+Sour cream and sweet chilli
+Sour cream and black pepper
+Sour cream and onion and chive
+Sea salt and balsamic
+Balsamic and onion
+Balsamic
+Cider vinegar
+Apple cider vinegar
+Rice vinegar
+Sherry vinegar
+Chili vinegar
+Spicy vinegar
+Hot vinegar
+Malt vinegar and sea salt
+Vinegar and salt
+Sweet heat
+Fiery
+Flaming hot
+Flamin' hot limon
+Flamin' hot dill pickle
+Flamin' hot cheddar
+Flamin' hot nacho
+Flamin' hot ranch
+Flamin' hot sour cream and onion
+Flamin' hot barbecue
+Hot cheese
+Inferno
+Blazin'
+Scorchin'
+Ghost pepper cheddar
+Habanero lime
+Scotch bonnet
+Carolina reaper cheddar
+Trinidad scorpion
+Pepper jack cheese
+Spicy cheese
+Sweet and salty
+Salt
+Kosher salt
+Smoked salt
+Truffle salt
+Celery salt
+Garlic salt
+Onion salt
+Seasoned salt
+Lawry's
+Tajin
+Everything
+Everything seasoning
+Bagel
+Rye
+Pretzel
+Sourdough
+Sourdough and cheddar
+Cheese and pretzel
+Crab chip seasoning
+Chesapeake crab
+Cajun spice
+Creole
+Gumbo
+Jambalaya
+Crawfish boil
+Shrimp boil
+Spicy crab
+Lobster and butter
+Grilled cheese
+Cheese toastie
+Toastie
+Tuna melt
+Reuben sandwich
+BLT
+Club sandwich
+Pastrami
+Corned beef
+Pastrami on rye
+Hot dog and mustard
+Pickle relish
+Relish
+Chili cheese dog
+Coney
+Bratwurst
+Beer cheese
+Michelada
+Spicy michelada
+Cranberry
+Turkey dinner
+Brussels sprouts
+Pigs in blankets flavour
+Roast potato
+Mashed potato
+Potato
+Sweet potato fries
+Curly fries
+Waffle fries
+Poutine
+Gravy and cheese curds
+Cheese curds
+Sweet and spicy pepper
+Roasted red pepper
+Red pepper
+Bell pepper
+Green pepper
+Sun-dried tomato
+Tomato and basil
+Tomato and herb
+Tomato and onion
+Bruschetta
+Caprese
+Olive
+Olive and oregano
+Black olive
+Feta and olive
+Greek
+Gyro sauce
+Souvlaki
+Moussaka
+Spanakopita
+Paella
+Chorizo
+Jamon
+Iberian ham
+Serrano ham
+Manchego
+Patatas bravas
+Bravas
+Gazpacho
+Aioli garlic
+Mojo picon
+Paprika and chorizo
+Smoked paprika chorizo
+Paprika flavour
+Hungarian paprika
+Goulash
+Schnitzel
+Sauerkraut
+Bratwurst and mustard
+Currywurst
+Pretzel and mustard
+Horseradish
+Horseradish and beef
+Wasabi horseradish
+Beef and horseradish
+Roast beef
+Prime rib
+Ribeye
+Sirloin
+Filet mignon
+Wagyu
+Kobe beef
+Steak frites
+Steak and blue cheese
+Blue cheese and onion
+Gorgonzola
+Brie
+Brie and cranberry
+Camembert
+Goat cheese
+Halloumi
+Paneer
+Paneer tikka
+Mint chutney
+Mango chutney
+Tamarind
+Imli
+Chaat
+Pani puri
+Pav bhaji
+Vada pav
+Samosa
+Achari
+Pudina
+Masala tadka
+Chatpata
+Classic salted
+Cream and onion
+American cream and onion
+Sizzlin' hot
+Hot and sweet chilli
+Spanish tomato tango
+Magic masala flavour
+Pizza flavour
+Herb and onion
+Onion and garlic
+Garlic and onion
+Garlic chili
+Chili garlic
+Chili cheese flavour
+Cheese and jalapeno
+Jalapeno and cheddar
+Jalapeno lime
+Lime jalapeno
+Jalapeno salt
+Salsa con queso

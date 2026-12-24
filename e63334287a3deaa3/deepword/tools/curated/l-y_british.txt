@@ -36,3 +36,461 @@ eton mess
 parkin
 jellied eels
 bubble and squeak
+
+[add]
+Full Scottish breakfast
+Full Welsh breakfast
+Ulster fry
+Fried egg sandwich
+Egg banjo
+Bacon roll
+Bacon sandwich
+Steak bake
+Greggs vegan sausage roll
+Pasty
+Cheese and onion pasty
+Steak slice
+Corned beef sandwich
+Cucumber sandwiches|cucumber sandwich
+Egg and cress sandwich|egg and cress
+Prawn mayonnaise sandwich|prawn mayo
+Ham and mustard sandwich
+Cheese and pickle sandwich|cheese and pickle
+Branston pickle
+Pickled onions
+Pickled eggs
+Pickled walnuts
+Sandwich spread
+Bovril
+Lemon barley water
+Vimto
+Tizer
+Lucozade
+Shandy
+Pimm's|pimms
+Wassail
+Mead
+Cider
+Scrumpy
+Perry
+Ale
+Bitter
+Real ale
+Earl Grey
+English breakfast tea
+Assam tea
+PG Tips
+Tetley
+Cuppa
+Milky tea
+Fish cakes|fishcakes
+Fish finger butty
+Chip shop curry sauce|curry sauce
+Battered fish
+Haddock and chips
+Cod and chips
+Plaice
+Rock salmon
+Mushy pea fritter
+Pea fritter
+Battered Mars bar|deep fried mars bar
+Chip barm
+Chips and gravy
+Cheesy chips
+Salt and vinegar crisps
+Cheese and onion crisps
+Quavers
+Wotsits
+Hula Hoops
+Skips
+Frazzles
+Space Raiders
+Discos
+Pickled Onion Monster Munch
+Pork scratchings
+Scampi fries
+Scampi
+Scampi and chips
+Whelks
+Cockles
+Winkles
+Potted meat
+Potted beef
+Brawn
+Pease pottage
+Pottage
+Gruel
+Roast lamb
+Mint jelly
+Horseradish sauce
+Apple sauce
+Redcurrant jelly
+Stuffing
+Sage and onion stuffing
+Paxo
+Roast parsnips
+Mashed swede|swede
+Neeps and tatties|neeps|tatties
+Carrot and swede mash
+Brussels sprouts
+Roast turkey
+Christmas dinner
+Turkey sandwich
+Bread and dripping
+Dripping
+Suet
+Atora
+Dumplings
+Beef stew and dumplings
+Hotpot
+Steak and ale pie
+Chicken pie
+Melton Mowbray pork pie
+Gala pie
+Corned beef
+Pilchards
+Sardines on toast
+Mushrooms on toast
+Spaghetti on toast
+Buck rarebit
+Egg in a cup
+Haggis neeps and tatties
+Vegetarian haggis
+Haggis bon bons
+Scotch pie
+Scotch broth
+Cock-a-leekie|cock a leekie
+Lentil soup
+Tattie scones
+Oatcakes and cheese
+Smoked haddock
+Tunnock's teacakes|tunnocks teacakes
+Tunnock's caramel wafer|tunnocks caramel wafer
+Millionaire's shortbread|millionaires shortbread
+Petticoat tails
+Dundee marmalade
+Macaroni pie
+Fish supper
+Pukka pie
+Fray Bentos pie
+Pot Noodle
+Super Noodles
+Heinz baked beans|heinz beans
+Heinz tomato soup
+Cream of tomato soup
+Oxtail soup
+Pea and ham soup
+Leek and potato soup
+Mulligatawny soup
+Brown Windsor
+HP sauce
+Daddies sauce
+Salad cream sandwich
+Ploughman's|ploughmans
+Bloomer
+Tin loaf
+Split tin
+Farmhouse loaf
+Granary bread
+Hovis
+Warburtons
+Crumpet with butter
+Pikelets
+English breakfast muffin
+Teacakes
+Hot buttered toast
+Toast and marmalade
+Jam sandwich
+Jam tarts
+Bramble jelly
+Damson jam
+Lemon curd tart
+Egg custard tart
+Jam sponge
+Syrup sponge
+Black treacle
+Treacle toffee
+Toffee apple
+Butterscotch
+Fudge
+Clotted cream fudge
+Clotted cream ice cream
+Mr Whippy
+Ninety-nine|99
+Screwball
+Feast ice cream
+Fab lolly
+Zoom lolly
+Rocket lolly
+Wall's ice cream|walls ice cream
+Viennetta
+Sherry trifle
+Jelly and ice cream
+Jelly
+Blancmange
+Instant whip
+Semolina
+Sago pudding
+Ambrosia custard|ambrosia rice pudding
+Birds custard|bird's custard
+Apple crumble
+Blackberry and apple crumble
+Gooseberry fool
+Rhubarb and custard
+Strawberries and cream
+Brandy sauce
+Plum pudding
+Yule log
+Mincemeat
+Tottenham cake
+Fondant fancy|fondant fancies
+Mr Kipling cakes|mr kipling
+Iced buns
+Cream horn
+Cream slice
+Cream cake
+Fairy cakes
+Cheese scones
+Fruit scones
+Drop scones
+Griddle scones
+Bara brith bread
+Pontefract cakes
+Liquorice
+Wine gums
+Jelly Tots
+Fruit Pastilles
+Fruit Gums
+Sherbet lemons
+Sherbet Fountain
+Flying saucers sweets
+Black Jacks
+Fruit Salad sweets|fruit salads
+Drumstick lollies|drumsticks
+Refreshers
+Love Hearts
+Parma Violets
+Cola cubes
+Kola kubes
+Mint imperials
+Polo mints|polos
+Murray Mints
+Werther's Original|werthers original
+Everton mints
+Mint humbugs
+Fox's Glacier Mints|glacier mints
+Kendal mint cake bar
+Edinburgh rock sweets
+Highland toffee
+Swizzels
+Sherbet Dib Dab|dib dab
+Candy floss
+Rock candy
+Blackpool rock
+Brighton rock
+Seaside rock
+Chocolate buttons
+Cadbury buttons
+Cadbury Creme Egg|creme egg
+Cadbury Flake|flake
+Cadbury Fudge
+Curly Wurly
+Freddo
+Wispa
+Boost
+Picnic
+Lion bar
+Kit Kat
+Aero
+Smarties
+Rolo
+Toffee Crisp
+Munchies
+Milky Bar
+Galaxy
+Mars bar|mars
+Marathon
+Drifter
+Breakaway
+Penguin biscuit|penguin
+Club biscuit
+Blue Riband
+Tunnock's snowballs
+Wagon Wheels
+Party Rings
+Pink wafers
+Ginger nuts
+Garibaldi
+Malted milk
+Nice biscuits
+Lincoln biscuits
+Morning Coffee
+Shortcake biscuits
+Chocolate digestives
+Caramel digestives
+McVitie's|mcvities
+Viscount
+Gingerbread biscuits
+Jammie Dodger
+Bourbon
+Tea biscuits
+Cheese straws
+Twiglets snack
+Water biscuits
+Cream crackers
+Cheese and biscuits
+Stilton and port
+Caerphilly
+Lancashire cheese
+Cheshire cheese
+Red Leicester cheese
+Wensleydale with cranberries
+Stinking Bishop
+Cornish Yarg cheese
+Shropshire Blue cheese
+Blue Stilton
+White Stilton
+Cheddar cheese and pickle
+Lincolnshire Poacher
+Single Gloucester
+Sage Derby cheese
+Dorset Blue Vinny
+Swaledale cheese
+Wigmore cheese
+Lanark Blue cheese
+Isle of Mull
+Caboc cheese
+Crowdie cheese
+Teviotdale
+Hereford Hop cheese
+Coastal cheddar
+Pork sausages
+Bangers
+Sausage and mash
+Sausage casserole
+Sausage hotpot
+Sausage and onion gravy
+Liver and bacon
+Kidneys
+Steak and kidney
+Lamb chops
+Lamb shank
+Rack of lamb
+Roast chicken dinner
+Chicken in a basket
+Chicken balti
+Chicken korma
+Vindaloo
+Madras
+Jalfrezi
+Bhuna
+Dopiansa
+Pasanda
+Onion bhaji
+Poppadoms
+Pilau rice
+Bombay potatoes
+Chicken tikka sandwich
+Coronation chicken sandwich
+Prawn cocktail crisps
+Doner meat and chips
+Chips cheese and gravy
+Chips with curry sauce
+Chips and mushy peas
+Chips and beans
+Jacket potato|jacket potatoes
+Jacket potato with beans and cheese
+Tuna mayo jacket
+Roast beef and Yorkshire pudding
+Roast pork
+Gammon egg and chips
+Ham egg and chips
+Pie and peas
+Crab sandwich
+Dressed crab salad
+Smoked mackerel
+Mackerel pâté|mackerel pate
+Kipper pâté
+Potted crab
+Fish paste
+Meat paste
+Gentleman's Relish|gentlemans relish
+Patum Peperium
+Marmite on toast
+Dripping on toast
+Beef tea
+Back bacon
+Streaky bacon
+Fried slice
+Potato farls
+Soda farls
+Champ
+Wheaten bread
+Dulse
+Laver bread with cockles
+Welsh lamb
+Anglesey eggs
+Teisen lap
+Snowdon pudding
+Cornish cream tea
+Devon cream tea
+Saffron cake
+Thunder and lightning
+Cornish under roast
+Kiddley broth
+Hog's pudding|hogs pudding slice
+Dorset apple cake
+Somerset cider brandy
+Goosnargh cakes
+Uncle Joe's Mint Balls|uncle joes mint balls
+Manchester egg
+Pickled red cabbage
+Stottie
+Pan haggerty|panhaggerty
+Pease pudding and ham
+Ham and pease pudding stottie
+Craster kippers
+Lindisfarne mead
+Wet nelly
+Everton toffee
+Balti pie
+Grey peas and bacon
+Grey peas
+Lardy cake slice
+Oxford marmalade
+Apple charlotte
+Wilfra tart
+Easter biscuits
+Pancake Day pancakes|shrove tuesday pancakes|pancakes with lemon and sugar
+Salt beef bagel
+Sunday lunch
+Roast dinner
+Carvery
+Meal deal sandwich
+Tiffin
+High tea
+Butty
+Sarnie
+Bap
+Cob
+Barm
+lorne sausage|square sausage
+scouse|liverpool scouse|scouse stew
+parmo|chicken parmo|teesside parmo
+finnan haddie|finnan haddock
+tablet|scottish tablet
+egg and soldiers|dippy egg|boiled egg and soldiers|dippy eggs and soldiers
+Crackling|pork crackling
+pie and mash|pie mash and liquor
+sally lunn bun|sally lunn
+heavy cake|hevva cake|cornish heavy cake
+welsh rarebit|welsh rabbit
+Brandy butter
+Golden syrup|lyles golden syrup
+christmas pudding|christmas pud
+Vanilla slice|custard slice
+walnut and coffee cake|coffee and walnut cake
+battenberg|battenberg cake
+victoria sponge|victoria sandwich|victoria sponge cake
+butterfly cakes|butterfly buns
+rock cakes|rock buns

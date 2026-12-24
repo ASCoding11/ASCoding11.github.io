@@ -38,3 +38,107 @@ Zulu Time
 Chatham Time
 Lord Howe Time
 Azores Time
+
+[add]
+Alpha Time
+Bravo Time
+Charlie Time
+Delta Time
+Echo Time
+Foxtrot Time
+Golf Time
+Hotel Time
+Kilo Time
+Lima Time
+Mike Time
+November Time
+Oscar Time
+Papa Time
+Quebec Time
+Romeo Time
+Sierra Time
+Tango Time
+Uniform Time
+Victor Time
+Whiskey Time
+X-ray Time
+Yankee Time
+Anadyr Time
+Volgograd Time
+Alma-Ata Time|Almaty Time
+Aqtobe Time
+Oral Time
+Qyzylorda Time
+Choibalsan Time
+Xinjiang Time|Urumqi Time
+Pyongyang Time
+Macau Standard Time|Macau Time
+Bougainville Standard Time|Bougainville Time
+Wallis and Futuna Time
+Yap Time
+Baker Island Time
+Anywhere on Earth|AoE
+Mexican Pacific Time
+Southeast Zone Time
+Saint Pierre and Miquelon Time|St. Pierre and Miquelon Time
+South Georgia Time
+Heard and McDonald Islands Time
+French Southern and Antarctic Time|Kerguelen Time
+Indian Ocean Time|British Indian Ocean Time
+Macquarie Island Time
+Mawson Time
+Davis Time
+Vostok Time
+Casey Time
+Syowa Time
+Rothera Time
+Dumont d'Urville Time
+Troll Time
+Morocco Standard Time
+Egypt Standard Time
+Ghana Mean Time
+Dublin Mean Time
+Amsterdam Time
+Paris Mean Time
+Bombay Time
+Calcutta Time
+Madras Time
+Railway Time
+Kunlun Time
+Changbai Time
+Chungyuan Time
+Eastern War Time
+Central War Time
+Mountain War Time
+Pacific War Time
+Double British Summer Time
+Yukon Time|Yukon Standard Time
+Bering Time|Bering Standard Time
+Alaska-Hawaii Time
+Central Alaska Time
+Further-eastern European Time|FET
+Malaya Time
+Hawaii-Aleutian Daylight Time
+Irish Summer Time
+Central African Time
+Mid-European Time|Middle European Time
+Middle European Summer Time
+Atlantic Daylight Time|ADT
+Newfoundland Daylight Time|NDT
+Alaska Daylight Time|AKDT
+Israel Daylight Time|IDT
+Chatham Daylight Time
+Eastern Greenland Summer Time
+Western Greenland Summer Time
+Cuba Daylight Time
+Chile Summer Time
+Paraguay Summer Time
+Azores Summer Time
+Lord Howe Daylight Time
+Norfolk Island Daylight Time
+Fiji Summer Time
+West Africa Summer Time
+Easter Island Summer Time
+Brasilia Summer Time
+Uruguay Summer Time
+Australian Western Daylight Time

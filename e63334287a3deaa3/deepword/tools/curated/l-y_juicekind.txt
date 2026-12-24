@@ -44,3 +44,174 @@ sauerkraut
 aloe vera
 acerola
 tart cherry
+
+[add]
+Innocent
+Del Monte
+Libby's|libbys
+Pago
+Granini
+Hohes C
+Rauch
+Looza
+Ribena
+Rubicon
+Appy Fizz
+Real fruit juice|dabur real
+Paper Boat
+Frooti
+Jumex
+Del Valle
+Kern's|kerns
+Goya
+Langers
+Lakewood
+Santa Cruz Organic
+Old Orchard
+Florida's Natural|floridas natural
+Uncle Matt's|uncle matts
+Evolution Fresh
+Pressed Juicery
+Jamba Juice|jamba
+Sunsweet
+Biotta
+Cawston Press
+Don Simón|don simon
+Zumosol
+Valio
+God Morgon
+Bravo
+Tang
+Squeezit
+Tum-E Yummies
+Ssips
+Fruitopia
+Little Hug
+Kool-Aid Bursts
+Mixed fruit|multifruit
+Tutti frutti
+ACE juice|ace
+Apple mango
+Apple cherry
+Apple raspberry
+Apple grape
+Apple pear
+Apple kiwi
+Apple banana
+Pink grapefruit
+Ruby red grapefruit
+Cara cara orange
+Valencia orange
+Navel orange
+Seville orange
+Satsuma
+Pomelo
+Bergamot
+Ugli fruit
+Key lime
+Meyer lemon
+Finger lime
+Citron
+Sudachi
+Kabosu
+Amla
+Jamun
+Phalsa
+Wood apple
+Sapodilla|chikoo
+Custard apple
+Mangosteen
+Rambutan
+Durian
+Salak
+Jabuticaba
+Pitanga
+Cajá|caja
+Maracuja
+Graviola
+Naranjilla
+Tamarillo|tomate de arbol
+Mora
+Feijoa
+Kiwano|horned melon
+Pepino melon
+Prickly pear|tuna fruit
+Rose apple
+Wax apple
+Loquat
+Concord grape
+Niagara grape
+Muscat grape
+Red grape
+Cloudberry
+Bilberry
+Chokecherry
+Saskatoon berry|serviceberry
+Rowan berry
+Rose hip
+Hawthorn
+Barberry
+Morello cherry
+Black cherry
+Damson
+Mirabelle
+Greengage
+Sloe
+Casaba melon
+Barley grass
+Parsley
+Cilantro
+Mint
+Lettuce
+Romaine
+Swiss chard
+Collard greens
+Broccoli
+Red bell pepper|bell pepper
+Fennel
+Jicama
+Radish
+Turnip
+Daikon
+Sweet potato
+Butternut squash
+Zucchini
+Bitter melon|karela
+Bottle gourd|lauki
+Moringa
+Lemongrass
+Black carrot
+Purple carrot
+Nectar
+Fresh juice
+Juice box
+Juice pouch
+Frozen concentrate
+Not from concentrate
+Juice spritzer|spritzer
+Sparkling juice
+Ginger shot|wellness shot
+Detox juice
+Immunity juice
+Orange carrot ginger
+Apple ginger
+Beet ginger
+Kale apple
+Pineapple mint
+Watermelon mint
+Lemon ginger
+Strawberry watermelon
+Mango passion fruit
+Peach mango
+Pineapple coconut
+Cherry pomegranate
+Blueberry pomegranate
+Grape cranberry
+Pineapple banana
+Mango pineapple
+Guava pineapple
+Kiwi strawberry
+Orange tangerine
+Orange pineapple banana
+Banana strawberry orange
+Passion orange guava|pog

@@ -365,6 +365,662 @@ Poi
 Dim sim|dim sims|dimmy
 Chiko roll
 Potato scallop|potato cake|potato scallops|potato fritter
+Kiwi
+Mangosteen
+Persimmon
+Passion fruit
+Starfruit
+Dragon fruit
+Pineapple chunks
+Grapefruit segments
+Coconut chunks
+Tamarind
+Loquat
+Feijoa
+Gooseberries
+Physalis
+Cherimoya
+Custard apple
+Sapodilla
+Jujube
+Mulberries
+Bell pepper strips
+Bagel chips
+Veggie straws
+Ritz crackers
+Wheat Thins
+Triscuits
+Kale chips
+Brioche bun
+Blondie
+Energy ball
+Fairy cake
+Whoopie pie
+Moon pie
+Twinkie
+Ding Dong
+Madeleine
+Digestive biscuit
+Custard cream
+Bourbon biscuit
+Jammie Dodger
+Hobnob
+Chips Ahoy
+Fig roll
+Snickerdoodle
+Oatmeal cookie
+Sugar cookie
+Ginger snap
+Wafer
+Milky Way
+Bounty
+Reese's Peanut Butter Cup
+Toblerone
+Ferrero Rocher
+Truffle
+Smarties
+Maltesers
+Marshmallow Peeps
+Nougat
+Turkish delight
+Halva
+Peanut brittle
+Praline
+Fudge brownie
+Rock candy
+Jawbreaker
+Sherbet
+Gobstopper
+Bon bon
+Meringue
+Rum ball
+Chocolate truffle
+Petit four
+Profiterole
+Cream puff
+Mille feuille
+Kouign amann
+Fruit tart
+Bakewell tart
+Doughnut hole
+Cruller
+Apple fritter
+Long john
+Kolache
+Rugelach
+Hamantaschen
+Sufganiyah
+Loukoumades
+Gulab jamun
+Koeksister
+Sopaipilla
+Bunuelo
+Empanadilla
+Pastizz
+Gozleme
+Simit
+Sfiha
+Fatayer
+Samsa
+Chebureki
+Belyashi
+Xiaolongbao
+Shumai
+Mantou
+Har gow
+Siopao
+Banh xeo
+Rice paper rolls
+Takoyaki
+Kushiage
+Karaage
+Sate lilit
+Pita pocket
+Kofta
+Churrasco
+Tlayuda
+Huarache
+Gordita crunch
+Crunchwrap
+Quesabirria taco
+Birria taco
+Carnitas taco
+Al pastor taco
+Fish burger
+Bacon cheeseburger
+Smash burger
+Reuben sandwich
+Monte Cristo
+Crab cake
+Fish sandwich
+Egg mayo sandwich
+Fluffernutter
+Sausage sandwich
+Fish finger sandwich
+Hero sandwich
+Open sandwich
+Smorrebrod
+Tramezzino
+Pan con tomate
+Blini
+Devilled eggs
+Quail eggs
+Tea egg
+Pickled egg
+Chipolata
+Currywurst
+Pepperoni stick
+Chicken lollipop
+Chicken skewer
+Rack of lamb
+Coconut shrimp
+Popcorn shrimp
+Whitebait
+Fish cake
+Salt and pepper squid
+Sardines
+Anchovies
+Smoked salmon blini
+Pinsa
+Flatbread pizza
+French bread pizza
+Pepperoni roll
+Welsh rarebit
+Bridie
+Empanada de pino
+Pastel
+Pastelillo
+Coco bread
+Aloo pie
+Pholourie
+Fried bake
+Bammy
+Festival dumpling
+Nsima
+Chapo
+Rolex
+Sambusa
+Kitfo
+Gatsby sandwich
+Bonda
+Appam
+Kachori
+Dhokla
+Bhel puri
+Sev puri
+Dabeli
+Paratha roll
+Shami kebab
+Chapli kebab
+Paneer tikka
+Fish pakora
+Chicken pakora
+Aloo tikki
+Chakli
+Murukku
+Mathri
+Namak para
+Bombay mix
+Chevda
+Roasted chickpeas
+Wasabi peas
+Corn nuts
+Pecan pie bar
+Lemon bar
+Date square
+Millionaire shortbread
+Rocky road
+Tiffin
+Fridge cake
+Caramel slice
+Hedgehog slice
+Vanilla slice
+Neenish tart
+Chocolate covered strawberries
+Chocolate frog
+Freddo
+Cadbury Creme Egg
+Chocolate coin
+Advent chocolate
+Kinder Bueno
+Kinder Surprise
+Crunchie
+Flake
+Twirl
+Wispa
+Double Decker
+Curly Wurly
+Fudge bar
+Aero
+Galaxy bar
+Dairy Milk
+Hershey bar
+Hershey's Kisses
+Butterfinger
+Baby Ruth
+3 Musketeers
+Almond Joy
+Mounds
+PayDay
+Heath bar
+Whatchamacallit
+Zagnut
+Clark bar
+Tootsie Roll
+Laffy Taffy
+Airheads
+Nerds rope
+Red Vines
+Swedish Fish
+Wine gums
+Fruit pastilles
+Fruit gums
+Dolly mixture
+Love hearts
+Parma Violets
+Refreshers
+Drumstick lolly
+Fizzy cola bottles
+Rhubarb and custard
+Pear drops
+Humbugs
+Mint imperials
+Polo mints
+Tic Tacs
+Mentos
+Werther's Original
+Rolo
+Milky Bar
+Buttons
+Smarties tube
+Jelly Tots
+Sherbet Dip Dab
+Flying saucers
+Fruit salad chews
+Black Jacks
+Push Pop
+Blow Pop
+Dum Dums
+Chupa Chups
+Pez
+Saltwater taffy
+Peppermint patty
+Junior Mints
+Milk Duds
+Raisinets
+Goobers
+Malt balls
+Jordan almonds
+Candied pecans
+Candied ginger
+Crystallized ginger
+Marzipan
+Mochi ice cream
+Magnum
+Cornetto
+Klondike bar
+Drumstick ice cream
+Fudgsicle
+Push up pop
+Frozen banana
+Kulfi stick
+Gelato cone
+Waffle cone
+Snow cone
+Totino's pizza rolls
+Pita and dip
+Marmite on toast
+Vegemite toast
+Jam on toast
+Dripping on toast
+Cheese fries
+Shoestring fries
+Cassava chips
+Yuca fries
+Plantain fritters
+Alcapurria
+Bacalaitos
+Empanadas de queso
+Papa rellena
+Salchipapa
+Choclo con queso
+Butifarra sandwich
+Chivito
+Milanesa sandwich
+Lomito
+Cachapa
+Pan de bono|pandebono
+Pan de yuca
+Chipa
+Pastel de feira
+Empada
+Pamonha
+Pao de mel
+Beijinho
+Cocada
+Quindim
+Polvoron
+Mantecado
+Ensaimada
+Porra
+Patatas bravas
+Pimientos de padron
+Jamon
+Chorizo
+Fuet
+Saucisson
+Pickles|cornichons
+Pickled onion
+Halloumi fries
+Bocconcini
+Pizzetta
+Sfincione
+Panelle
+Crocche
+Pane cunzatu
+Piadina romagnola
+Tigella
+Gnocco fritto
+Cuoppo
+Fritto misto
+Olive ascolane
+Cannoncini
+Sfogliatella
+Maritozzo
+Brioche col gelato
+Ricciarelli
+Amaretti
+Baci di dama
+Cantucci
+Pizzelle
+Florentine biscuit
+Tuile
+Langue de chat
+Financier
+Canele
+Choux bun
+Chouquette
+Pain aux raisins
+Chausson aux pommes
+Jambon beurre
+Croque madame
+Galette
+Socca bread
+Pissaladiere
+Fougasse
+Gougere
+Pretzel roll
+Laugenbrezel
+Fischbrotchen
+Berliner pfannkuchen
+Lebkuchen
+Pfeffernusse
+Spekulatius
+Krapfen
+Kipferl
+Vanillekipferl
+Linzer cookie
+Pogacsa
+Placinta
+Covrigi
+Mici
+Pljeskavica
+Gibanica
+Banitsa
+Kifli
+Lokum
+Tulumba
+Midye dolma
+Kokorec
+Tantuni
+Durum
+Islak burger
+Sigara boregi
+Kaak
+Zaatar bread
+Halloumi sandwich
+Sabich
+Bourekas
+Jachnun
+Malawach
+Bagel and lox
+Bialy
+Black and white cookie
+Babka
+Corned beef sandwich
+Chicken salad sandwich
+Egg salad sandwich
+Ham and cheese sandwich
+Watercress sandwich
+Coronation chicken sandwich
+Greggs vegan sausage roll
+Crisp sandwich
+Bap
+Barm cake
+Stottie cake
+Tattie scone
+Lorne sausage roll
+Tablet
+Empire biscuit
+Tunnock's teacake
+Snowball
+Bath bun
+Rock cake
+Bara brith
+Fat rascal
+Parkin
+Lardy cake
+Cream horn
+Custard slice
+Viennese whirl
+Malt loaf
+Clif Bar
+Nature Valley bar
+Kind bar
+Larabar
+Arare
+Hello Panda
+Koala's March
+Yan Yan
+Lotus Biscoff|biscoff
+Wagon Wheel
+Penguin biscuit
+Club biscuit
+Rich tea
+Nice biscuit
+Pink wafer
+Iced gem
+Malted milk
+Garibaldi
+Shrewsbury biscuit
+Melting moment
+Kitchener bun
+Iced VoVo
+Arnott's Shapes
+Twisties
+Cheezels
+Burger Rings
+Smith's crisps
+Walkers crisps
+Skips
+Frazzles
+Mini Cheddars
+Twiglets
+Scampi fries
+Bacon fries
+Nik Naks
+Discos
+Tayto
+Hunky Dorys
+Pom-Bears
+Sun Chips
+Popchips
+Combos
+Chex Mix
+Gardetto's
+Cheese Nips
+Teddy Grahams
+Nilla wafers
+Fig Newton
+Nutter Butter
+Oreo Thins
+Pepperidge Farm Milano
+Keebler Fudge Stripes
+Girl Scout cookies
+Thin Mints
+Samoas
+Tagalongs
+Do-si-dos
+Little Debbie snack cake
+Swiss roll
+Zebra cakes
+Oatmeal creme pie
+Hostess cupcake
+Snoball
+Ho Ho
+Zinger
+Tastykake
+Krispy Kreme doughnut
+Boston cream doughnut
+Glazed doughnut
+Jelly doughnut
+Cake doughnut
+Old fashioned doughnut
+Maple bar
+Cronut
+Klobasnek
+Goo goo cluster
+Divinity candy
+Buckeye candy
+Fruitcake slice
+Peanut butter cookie
+Peanut butter ball
+Cracker Jack
+Popcorn ball
+Funnel cake fries
+Deep fried Twinkie
+Fried green tomatoes
+Fried okra
+Hoecake
+Chicken biscuit
+Sausage biscuit
+Chicken McNuggets
+Filet-O-Fish
+McChicken
+Quarter Pounder
+Baconator
+Crunchy taco
+Doritos Locos Taco
+Gordita supreme
+Mexican pizza
+Cinnamon twists
+Chick-fil-A sandwich
+Chick-fil-A nuggets
+Popeyes chicken sandwich
+KFC bucket
+Zinger burger
+Hot chicken
+Nashville hot chicken
+Chicken and waffles
+Dakgangjeong
+Tteokbokki skewer
+Mandu
+Gyeranppang
+Odeng
+Eomuk skewer
+Twigim
+Kushikatsu
+Imagawayaki
+Dango
+Sakura mochi
+Melonpan
+Anpan
+Curry pan
+Korokke
+Menchi katsu
+Katsu sando
+Tamago sando
+Fruit sando
+Yakisoba pan
+Onigirazu
+Inari sushi
+Maki roll
+Gunkan maki
+Ikayaki
+Yaki imo
+Cha siu sou
+Pineapple bun
+Cocktail bun
+Wife cake
+Sesame ball
+Jian dui
+Zongzi
+Shaobing
+Jianbing guozi
+Guotie
+Shengjian bao
+Lamb skewers
+Stinky tofu
+Fish balls|fishball
+Curry fish balls
+Tea leaf egg
+Dragon beard candy
+White Rabbit candy
+Haw flakes
+Wife biscuit
+Pineapple cake
+Sun cake
+Bakkwa
+Roti john
+Apam balik
+Kuih
+Kuih lapis
+Onde onde
+Keropok
+Otak otak
+Gorengan
+Tahu isi
+Bakwan
+Lemper
+Risoles
+Pastel goreng
+Klepon
+Banh bao
+Banh pate so
+Banh cam
+Banh trang nuong
+Goi cuon
+Cha gio
+Nem chua
+Moo ping
+Sai krok
+Kanom krok
+Roti sai mai
+Kluay tod
+Tod mun pla
+Look chin
+Pork skewers
+Gai yang
+Ensaymada
+Turon
+Banana cue
+Kwek kwek
+Isaw
+Betamax
+Puto
+Bibingka
+Kakanin
+Lumpiang shanghai
+Chicharon bulaklak
+Siomai
+Hopia
+Pastillas
+Otap
+Piaya
+Empanada ilocos
+Sisig taco
+Balut
+Stollen
 
 [drop]
 

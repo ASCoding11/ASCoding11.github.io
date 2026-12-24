@@ -44,3 +44,852 @@ chicken in a biskit
 oatcakes
 hardtack
 papadum
+
+[add]
+Wasa
+Ryvita
+Finn Crisp
+Kavli
+Leksands
+Pagen
+Ry-King
+Ideal Flatbrod
+Knekkebrod
+Hapankorppu
+Hapankorput
+Ruiskorppu
+Ruisnapit
+Wasa Light Rye
+Wasa Sourdough
+Ryvita Multigrain
+Ryvita Dark Rye
+Ryvita Thins
+Jacob's cream crackers|Jacobs crackers
+Jacob's Cracker Selection
+Jacob's Mini Cheddars
+Mini Cheddars
+Cheddars
+TUC
+Tuc Original
+Hovis
+Krackawheat
+Bath Oliver
+Cornish wafer
+Hi-Bake
+Digestive crackers
+Zwieback
+Paximadi
+Dakos
+Friselle
+Frisella
+Crackerbread
+Rakusen's
+Matzah
+Matzo ball crackers
+Egg matzo
+Whole wheat matzo
+Tam Tams
+Tam Tam crackers
+Streit's
+Manischewitz
+Kedem
+Yehuda
+Arnott's
+Jatz
+Salada
+Sao
+SAO crackers
+Savoy
+Cruskits
+Vita-Weat
+Clix
+Cheds
+Shapes
+Barbecue Shapes
+Pizza Shapes
+Chicken Crimpy Shapes
+Cheese and Bacon Shapes
+Arnott's Shapes
+Rice Wheels
+Huntley and Palmers
+Huntley and Palmers crackers
+Meal Mates
+Captain's Wafers
+Cheese Nips Thins
+Cheez-It Grooves
+Cheez-It Snap'd
+Cheez-It Extra Toasty
+Cheez-It Duoz
+Cheez-It Hot and Spicy
+Cheez-It Reduced Fat
+Cheez-It White Cheddar
+Ritz Toasted Chips
+Ritz Crisp and Thins
+Ritz Sandwiches
+Ritz Hint of Salt
+Ritz Whole Wheat
+Ritz Fresh Stacks
+Ritz Roasted Vegetable
+Ritz Cheese Sandwiches
+Ritz Peanut Butter Sandwiches
+Triscuit Thin Crisps
+Triscuit Rosemary and Olive Oil
+Triscuit Cracked Pepper
+Triscuit Fire Roasted Tomato
+Triscuit Minis
+Triscuit Reduced Fat
+Triscuit Dill Sea Salt
+Wheat Thins Ranch
+Wheat Thins Hint of Salt
+Wheat Thins Big
+Wheat Thins Reduced Fat
+Wheat Thins Spicy Buffalo
+Wheat Thins Sundried Tomato
+Wheat Thins Sweet Chili
+Wheat Thins Zesty Salsa
+Wheat Thins Garden Vegetable
+Wheat Thins Toasted Pita
+Garden Vegetable crackers
+Chicken in a Biskit|Chicken Biskit
+Nabisco Premium Saltines
+Premium Saltines
+Nabisco
+Sunshine
+Sunshine Krispy
+Krispy crackers
+Krispy saltines
+Zesta saltines
+Unsalted saltines
+Unsalted tops
+Saltine minis
+Mini saltines
+Oyster crackers
+Westminster oyster crackers
+OTC crackers
+Trenton crackers
+Common crackers
+Vermont common crackers
+Pilot crackers
+Ship's biscuit|Ships biscuit
+Sea biscuit
+Sailor Boy pilot bread
+Sailor boy crackers
+Pilot bread crackers
+Cabin bread
+Hardtack crackers
+Sea bread
+Molasses crackers
+Swedish thins
+Graham crackers
+Honey Maid Grahams
+Honey graham
+Annie's Bunnies|Bunny crackers
+Annie's Cheddar Bunnies
+Bunny grahams
+Goldfish Colors
+Goldfish Pretzel
+Goldfish Cheddar
+Goldfish Parmesan
+Goldfish Mega Bites
+Goldfish Grahams
+Goldfish Xtra Cheddar
+Goldfish Flavor Blasted Sour Cream and Onion
+Goldfish Frank's Red Hot
+Cheddar goldfish
+Club Minis
+Club Multigrain
+Club Crisps
+Club Original
+Townhouse Flipsides
+Town House Pita
+Town House Toppers
+Town House Flatbread Crisps
+Pepperidge Farm Distinctive Crackers
+Pepperidge Farm Cracker Trio
+Toasteds
+Keebler Toasteds
+Keebler Club
+Keebler Zesta
+Keebler Wheatables
+Wheatables
+Munch'ems
+Harvest Crisps
+Ritz Crackerfuls
+Crackerfuls
+Snack Crackers
+Sandwich crackers
+Cheese and peanut butter crackers
+Lance Toasty
+Lance Toast Chee
+Lance Captain's Wafers
+Lance Nekot|Nekot
+Lance Malt
+Lance Whole Grain
+Austin crackers
+Austin Zoo animal crackers
+Austin cheese crackers
+Planters crackers
+Ritz Bits Sandwiches
+Barnum's Animals|Barnums animal crackers
+Animal crackers
+Frosted animal crackers
+Circus animal cookies
+Mother's animal crackers
+Teddy Grahams Honey
+Teddy Grahams Cinnamon
+Teddy Grahams Chocolate
+Mary's Gone Crackers Original
+Mary's Gone Crackers Super Seed
+Flackers
+Flax crackers
+Chia crackers
+Seed crackers
+Seedy crackers
+Sunflower seed crackers
+Pumpkin seed crackers
+Almond Nut-Thins|Nut-Thins
+Brown rice crackers
+Brown rice thin crackers
+Sesame rice crackers
+Rice snaps
+Edward and Sons Brown Rice Snaps
+Thai rice crackers
+Rice crisps
+Want Want rice crackers|Want Want
+Want Want Senbei
+Kameda Kaki no Tane|Kaki no tane
+Arare
+Kakimochi
+Okaki
+Hina arare
+Norimaki arare
+Kaki pi
+Rice crackers with peanuts
+Japanese rice crackers
+Korean rice crackers
+Ppeongtwigi
+Nurungji
+Scorched rice cracker
+Rice cake chips
+Popped rice chips
+Quaker Rice Crisps
+Quaker Rice Cakes
+Lundberg rice cakes
+Corn cakes
+Corn thins
+Corn crackers
+Papad|Pappadum|Poppadom|Pappadam
+Khichiya papad
+Rice papad
+Urad papad
+Moong papad
+Sabudana papad
+Jeera papad
+Khakhra
+Methi khakhra
+Mathri
+Mathiya
+Nimki
+Namak pare
+Thattai
+Chakli
+Murukku
+Kerupuk
+Krupuk udang
+Kerupuk ikan
+Kerupuk kulit
+Emping
+Emping melinjo
+Rempeyek
+Peyek
+Kropek
+Keropok
+Keropok lekor
+Bánh phồng tôm|Banh phong tom
+Banh trang nuong
+Banh da vung
+Sesame rice paper
+Khao kriap
+Khao kriap kung
+Shrimp chips
+Shrimp crackers
+Prawn crisps
+Krupuk crackers
+Ebisen
+Calbee shrimp chips
+Nongshim shrimp crackers|Saeukkang
+Kkokkalcorn
+Seaweed crisps
+Seaweed snacks
+Nori crackers
+Hawaiian Saloon Pilot crackers|Saloon pilot crackers
+Diamond Bakery Royal Creem crackers
+Royal creem crackers
+Soda bread crackers
+Skyflakes
+Fita
+M.Y. San Grahams
+Hi-Ro
+Rebisco crackers
+Rebisco
+Nissin crackers
+Nissin Wafer
+Khong Guan
+Khong Guan crackers
+Hup Seng cream crackers|Hup Seng
+Julie's crackers|Julies
+Julie's Peanut Butter Sandwich
+Jacob's Hi Fibre
+Malkist
+Roma Malkist
+Saladitas
+Habaneras
+Club social
+Express crackers
+Criollitas
+Traviata
+Galletitas de agua
+Bizcochitos de grasa
+Galleta de soda
+Galletas saladas
+Ducales
+Saltin Noel
+Picos
+Picos de pan
+Regañás|Reganas
+Rosquilletas
+Colines
+Grissini torinesi
+Taralli pugliesi
+Taralli al finocchio
+Fennel taralli
+Crostini toscani
+Schiacciatine
+Crackers Pavesi
+Gran Pavesi
+Pavesi
+Tuc Mondelez
+Carre Gourmand
+Heudebert
+Pain grillé|Pain grille
+Pain des fleurs
+Krisprolls
+Pagen Krisprolls
+Crispbread rolls
+Toast crackers
+Melba rounds
+Melba crackers
+Old London Melba Toast
+Old London
+Holland rusk
+Beschuit
+Bolletje
+Swedish rusks
+Skorpor
+Kanelskorpor
+Finnish rye crisps
+Rye crispbread
+Wholegrain crispbread
+Thin crisp bread
+Flatbrød|Flatbrod
+Knäcke|Knacke
+Dr Karg's
+Leicht und Cross
+Wasa Delicate Thins
+Wasa Crisp'n Light
+Wasa Fibre
+Wasa Sesame
+Ryvita Crackerbread
+Ryvita Rye and Oat
+Peter's Yard|Peters Yard
+Fine English crackers
+Artisan crackers
+Rustic Bakery crackers
+Rustic bakery flatbread
+Lesley Stowe Raincoast Crisps|Raincoast Crisps
+Raincoast crisps fig and olive
+Firehook crackers
+34 Degrees crisps|34 Degrees
+Effie's Oatcakes
+Nairn's oatcakes|Nairns
+Walkers oatcakes
+Scottish oatcakes
+Rough oatcakes
+Fine oatcakes
+Cheese oatcakes
+Oatmeal crackers
+Oat crackers
+Oatcake crackers
+Bran crackers
+Bran crispbread
+Gluten free crackers
+Grain free crackers
+Keto crackers
+Cheese crisps
+Cheddar crisps
+Whisps
+Cheese wafers
+Cheese pennies
+Cheese biscuits
+Cheddar crackers
+Pepper jack crackers
+Swiss cheese crackers
+Blue cheese crackers
+Gouda crackers
+Smoked cheddar crackers
+Cheese Nips Four Cheese
+Cheese Nips Original
+Cheez-It Puff'd
+Rye chips
+Pumpernickel chips
+Pumpernickel crackers
+Rye crackers
+Dark rye crackers
+Caraway rye crackers
+Onion crackers
+Onion rye crackers
+Dill crackers
+Herb crackers
+Italian herb crackers
+Basil crackers
+Thyme crackers
+Tomato crackers
+Sundried tomato crackers
+Olive crackers
+Olive oil crackers
+Kalamata olive crackers
+Cracked pepper crackers
+Sea salt and pepper crackers
+Sea salt crackers
+Salted crackers
+Lightly salted crackers
+Low sodium crackers
+Fat free crackers
+Wholemeal crackers
+Wholegrain crackers
+Spelt crackers
+Einkorn crackers
+Kamut crackers
+Buckwheat crackers
+Millet crackers
+Sorghum crackers
+Teff crackers
+Amaranth crackers
+Chickpea crackers
+Lentil crackers
+Pea crackers
+Black bean crackers
+Bean crackers
+Hummus crackers
+Cassava crackers
+Tapioca crackers
+Coconut crackers
+Carrot crackers
+Pumpkin crackers
+Seaweed rice crackers
+Nori rice crackers
+Ginger crackers
+Honey crackers
+Maple crackers
+Cinnamon crackers
+Cinnamon sugar crackers
+Arrowroot crackers
+Arrowroot biscuits
+Water crackers with cracked pepper
+Table water crackers
+Carr's Table Water
+Carr's Whole Wheat
+Carr's Rosemary
+Carr's Croissant crackers
+Croissant crackers
+Butter crackers
+Butter crisps
+Butter thins
+Breton Original
+Breton Wheat
+Dare crackers
+Dare Breton
+Dare Vinta|Vinta
+Dare Bits and Bites
+Bits and Bites
+Premium Plus
+Christie crackers
+Christie Premium Plus
+Triscuit Original
+Ritz Bacon
+Ritz Garlic Butter
+Ritz Everything
+Ritz Sour Cream and Onion
+Everything bagel crackers
+Bagel crackers
+Pita chips
+Stacy's Pita Chips|Stacys
+Naan chips
+Lavash chips
+Flatbread crisps
+Crispbread crackers
+Seeded crispbread
+Sourdough crispbread
+Sourdough crackers
+Sourdough discard crackers
+Discard crackers
+Ritz Crackers
+Zwieback toast
+Teething rusks
+Baby Mum-Mum|Mum-Mum
+Mum Mum rice rusks
+Baby crackers
+Ritz cracker sandwiches
+Crostini rounds
+Hard biscuits
+Saloon pilot
+Alabama firecrackers
+Fire crackers saltines
+Ranch crackers
+Ranch oyster crackers
+Seasoned oyster crackers
+Dill oyster crackers
+Seasoned saltines
+Club House crackers
+Dutch crispbakes
+Crispbakes
+Salada crispbread
+Arnott's Thins
+Arnott's Cracker Chips
+Cracker Chips
+Rice Snacks Sakata|Sakata
+Sakata rice crackers
+Peckish rice crackers
+Fantastic Rice Crackers|Fantastic crackers
+Ceres Organics crackers
+Jacob's Hovis
+Ritz Original
+Mcvities crackers
+Mcvitie's Cheddars
+Mcvities Krackawheat
+Hovis wholemeal crackers
+Cracker squares
+Pretzel thins
+Pretzel crisps
+Snack Factory Pretzel Crisps
+Pretzel chips
+Ritz Crisps
+Toasted chips
+Triscuit Thins
+Thins
+Good Thins Rice
+Good Thins Corn
+Good Thins Potato
+Cauliflower thins
+Simple Mills Fine Ground Sea Salt
+Simple Mills Rosemary and Sea Salt
+Hu crackers
+Hu Grain Free crackers
+Absolutely Gluten Free crackers
+Schar crackers
+Glutino crackers
+Crunchmaster Multi-Seed
+Crunchmaster Rice Crackers
+Late July Organic crackers
+Back to Nature Stoneground Wheat
+Stoneground wheat crackers
+Stoned wheat thins
+Red Oval Farms Stoned Wheat Thins
+Paris Toast
+Kavli Crispy Thin
+Ryvita Fruit Crunch
+Fruit crackers
+Date crackers
+Cranberry crackers
+Fig crackers
+Apricot crackers
+Raisin crackers
+Rosemary raisin crisps
+Pecan crackers
+Walnut crackers
+Hazelnut crackers
+Pistachio crackers
+Cashew crackers
+Brazil nut crackers
+Peanut crackers
+Nut crisps
+Nut-Thins Hint of Sea Salt
+Blue Diamond Almond Nut-Thins
+Almond crackers
+Cheez-It Snack Mix
+Cheez-It Italian Four Cheese
+Cheez-It Sharp White Cheddar
+Cheez-It Pepper Jack
+Cheez-It Cheddar Jack
+Cheez-It Smoked Cheddar
+Cheez-It Parmesan Garlic
+Cheez-It Colby
+Cheez-It Asiago
+Goldfish Baked with Whole Grain
+Goldfish Mix
+Goldfish Cheddar Jack
+Goldfish Pizza
+Goldfish Ranch
+Goldfish Old Bay
+Triscuit Original Hint of Salt
+Triscuit Roasted Garlic
+Triscuit Balsamic Vinegar and Basil
+Triscuit Cheddar
+Triscuit Smoked Gouda
+Triscuit Everything
+Triscuit Sweet Potato
+Ritz Toasted Chips Sour Cream and Onion
+Ritz Toasted Chips Original
+Ritz Pita crackers
+Ritz Bits Cheese
+Ritz Bits Peanut Butter
+Wheat Thins Original
+Wheat Thins Multigrain
+Wheat Thins Honey Wheat
+Wheat Thins Fiber Selects
+Wheat Thins Sea Salt and Cracked Pepper
+Club Garlic and Herb
+Town House Original
+Town House Light Buttery
+Town House Sea Salt Flatbread
+Pepperidge Farm Butter Crackers
+Pepperidge Farm Golden Butter
+Pepperidge Farm English Water Biscuit
+English water biscuits
+Pepperidge Farm Hearty Wheat
+Sociables Original
+Keebler Town House|Keebler Townhouse
+Keebler Sandwich crackers
+Keebler Cheese and Peanut Butter
+Keebler Club and Cheddar
+Keebler Toasteds Onion
+Keebler Toasteds Sesame
+Keebler Toasteds Wheat
+Keebler Toasteds Buttercrisp
+Zesta Original
+Lance Cheddar Cheese crackers
+Lance ToastChee Peanut Butter
+Lance Captain's Wafers Cream Cheese and Chives
+Lance Rye crackers
+Lance Gold-N-Chees|Gold-N-Chees
+Lance Nip-Chee|Nip-Chee
+Lance Cream Cheese and Chive
+Austin Peanut Butter Toasty Crackers
+Hi Ho Deluxe
+Sunshine Hi Ho
+Kellogg's Krispy
+Nabisco Premium Plus
+Nabisco Uneeda Biscuit|Uneeda Biscuit
+Royal Lunch milk crackers|Royal Lunch
+Milk crackers
+Crown Pilot crackers|Crown Pilot
+Bent's water crackers|Bent's Water Crackers
+Bremner wafers
+Bremner
+Carr's Entertainment crackers
+Carr's Cheese melts
+Carr's Poppy and Sesame
+Carr's Black Pepper
+Carr's Rosemary and Sea Salt
+Jacob's Mini Cheddars BBQ
+Jacob's Crinklys
+Jacob's Flatbreads
+Jacob's Thins
+Jacob's Choice Grain
+Ritz Mini
+Tuc Paprika
+Tuc Sour Cream and Onion
+Tuc Cheese
+Belin crackers|Belin
+Belin Monaco
+Monaco crackers
+Bahlsen Tuc
+Kavli Crispbread
+Kavli Original
+Wasa Husman
+Husman
+Wasa Frukost
+Wasa Sport
+Wasa Original
+Wasa Multigrain
+Wasa Whole Grain
+Wasa Hearty Rye
+Leksands knäcke
+Fazer crispbread
+Vaasan crispbread
+Vaasan Ruispalat
+Ruispalat
+Finn Crisp Original
+Finn Crisp Caraway
+Finn Crisp Hi Fibre
+Finn Crisp Multigrain
+Finncrisp Thins
+Peter's Yard Sourdough Crispbread
+Peter's Yard Pink Peppercorn
+Scandinavian crispbread
+Swedish crispbread
+Norwegian crispbread
+Danish crispbread
+Finnish crispbread
+German crispbread
+Russian sukhari|Sukhari
+Suhariki
+Kirieshki
+Baranki
+Sushki
+Bubliki
+Grissini rubata
+Grissini stirati
+Taralli napoletani
+Taralli al peperoncino
+Taralli all'olio
+Tarallucci
+Friselle pugliesi
+Pane carasau
+Carasau
+Pane guttiau
+Carta da musica
+Pistoccu
+Crostini di pane
+Galletas de agua
+Habaneras Integrales
+Biscoito cream cracker
+Cream cracker Vitarella
+Marilan cream cracker
+Senbei Kameda
+Happy Turn
+Bakauke
+Calbee Kappa Ebisen
+Kappa Ebisen
+Kameda Tsumami Dane
+Mame arare
+Black bean senbei
+Soy sauce rice crackers
+Sugar rice crackers
+Honey rice crackers
+Sweet rice crackers
+Seaweed senbei
+Wasabi rice crackers
+Spicy rice crackers
+Garlic rice crackers
+Curry rice crackers
+Shrimp senbei
+Crab crackers
+Squid crackers
+Octopus crackers
+Fish crisps
+Kerupuk bawang
+Kerupuk aci
+Kerupuk jengkol
+Kerupuk mlarat
+Kerupuk gendar
+Gendar
+Karak
+Kerupuk sanjai|Kerupuk balado
+Opak
+Rengginang
+Rangginang
+Tumpi
+Kemplang
+Amplang
+Keropok ikan
+Keropok udang
+Keropok Lekor Terengganu
+Kropek Philippines
+Kropeck
+Shrimp chips Philippines
+Sky Flakes Condensada
+Sky Flakes Fit
+Rebisco Sandwich
+Hansel crackers
+Fita Spread
+Bread Pan
+Bread Pan Toasted Bread
+Hup Seng Special Cream Crackers
+Jacob's Hi-Calcium
+Munchy's crackers
+Munchy's Lexus
+Lexus crackers
+Hwa Tai crackers
+Britannia 50-50
+50-50 crackers
+Britannia Nutrichoice
+Monaco Parle|Parle Monaco
+Krackjack
+Parle Krackjack
+Parle 20-20
+Sunfeast Snacky
+Jeera crackers
+Ajwain crackers
+Masala crackers
+Rusk toast
+Suji rusk
+Elaichi rusk
+Cake rusk
+Bake rusk
+Britannia Toastea
+Parle Rusk
+Sooji toast
+Khari
+Khari biscuit
+Puff khari
+Butter khari
+Zeera khari
+Bakarkhani
+Papdi
+Papdi chaat crackers
+Chaat papdi
+Sago papad
+Vadam
+Vathal
+Kurdai
+Sandige
+Appalam
+Pappadam Kerala
+Mini papad
+Lijjat papad
+Punjabi papad
+Masala appalam
+Roasted papad
+Fried papad
+Chana papad
+Bikaneri papad
+Kachri papad
+Garlic papad
+Pepper papad
+Lavash armenian crackers
+Paximadia
+Kritsinia
+Greek rusk
+Paksimat
+Hungarian pogácsa crackers|Pogacsa
+Sós stangli
+Paluszki
+Danish rugbrød crackers
+Rugbrød chips|Rugbrod chips
+Osem crackers
+Beigale
+Beigele
+Tam Tam Everything
+Tam Tam Onion
+Matzo crackers
+Matzo crackers everything
+Spelt matzo
+Gluten free matzo
+Oat matzo
+Chocolate covered matzo
+Egg matzo crackers
+Yehuda Matzo
+Square matzo
+Round matzo
+Hand made matzo
+Hawaiian Soda Crackers
+Diamond Bakery Soda Crackers
+Diamond Bakery Graham
+Sailor Boy
+Alaskan pilot bread
+Wasabi crackers
+Chinese prawn crackers
+Korean shrimp crackers
+
+Agua e sal crackers|Bolacha de agua e sal|Biscoito agua e sal

@@ -52,3 +52,528 @@ Wrap dress
 Hanbok
 Pinafore
 Flapper dress
+
+[add]
+Qipao
+Kebaya
+Baju kurung
+Salwar kameez
+Anarkali
+Ghagra
+Lehenga choli
+Chaniya choli
+Half saree
+Pavadai
+Mekhela chador
+Kurta dress
+Kurti
+Sharara
+Gharara
+Lungi
+Mundu
+Longyi
+Pha sin|sinh
+Sampot
+Barong
+Baro't saya
+Maria clara gown
+Terno
+Malong
+Ulos
+Batik dress
+Sarong kebaya
+Hanfu
+Ruqun
+Aodai skirt
+Chima
+Jeogori
+Furisode
+Tomesode
+Uchikake
+Shiromuku
+Hakama
+Deel
+Chuba
+Kira
+Gho
+Kaftan
+Jalabiya|jellabiya
+Djellaba
+Takchita
+Kandura
+Thobe dress
+Jilbab
+Dirac
+Habesha kemis
+Kitenge dress
+Ankara dress
+Kente dress
+Iro and buba
+Kanga
+Kikoy
+Shuka
+Herero dress
+Xhosa dress
+Pollera
+Huipil dress
+China poblana
+Tehuana dress
+Quechquemitl
+Jingle dress
+Ribbon skirt
+Ribbon dress
+Hawaiian dress
+Holoku
+Puletasi
+Lavalava
+Grass skirt
+Tapa skirt
+Kofta
+Dirndl skirt
+Trachten dress
+Bunad
+Folkdrakt
+Gakti
+Sarafan skirt
+Vyshyvanka dress
+Ukrainian dress
+Polish folk dress
+Hungarian folk dress
+Fustanella
+Kilt dress
+Arisaid
+Flamenca
+Traje de flamenca
+Sevillana dress
+Mantilla dress
+Fado dress
+Peasant blouse dress
+Boho dress
+Boho skirt
+Hippie dress
+Festival dress
+Crochet dress
+Crochet skirt
+Knit skirt
+Ribbed dress
+Ribbed skirt
+Jersey dress
+Cotton dress
+Linen dress
+Linen skirt
+Chiffon dress
+Chiffon skirt
+Organza dress
+Taffeta dress
+Taffeta skirt
+Brocade dress
+Jacquard dress
+Tweed skirt
+Tweed dress
+Wool skirt
+Corduroy skirt
+Corduroy dress
+Denim skirt
+Denim mini skirt
+Denim maxi skirt
+Chambray dress
+Gingham dress
+Gingham skirt
+Plaid dress
+Houndstooth skirt
+Leopard print dress
+Animal print skirt
+Zebra print dress
+Snakeskin skirt
+Faux leather skirt
+Vinyl skirt
+Pvc skirt
+Latex dress
+Metallic skirt
+Metallic dress
+Lame dress
+Glitter dress
+Beaded dress
+Embroidered dress
+Embroidered skirt
+Eyelet dress
+Broderie anglaise dress
+Mesh dress
+Mesh skirt
+Fishnet dress
+Feather dress
+Feather skirt
+Fringe dress
+Fringe skirt
+Tassel skirt
+Tiered dress
+Ruffled dress
+Ruffle dress
+Frill dress
+Flounce skirt
+Peplum dress
+Peplum skirt
+Bustier dress
+Corset dress
+Corset skirt
+Lace up dress
+Bandage dress
+Bandeau dress
+Sweetheart dress
+V neck dress
+Plunge dress
+Deep v dress
+Cowl neck dress
+Boat neck dress
+Bardot dress
+Halterneck dress
+Keyhole dress
+Cold shoulder dress
+Bishop sleeve dress
+Bell sleeve dress
+Cap sleeve dress
+Flutter sleeve dress
+Ruched dress
+Draped dress
+Wrap maxi dress
+Wrap midi dress
+Wrap mini skirt
+Sarong wrap
+Pareo
+Beach sarong
+Cover up dress
+Swimsuit cover up
+Kaftan cover up
+Tunic
+Smock
+Shift
+Sheath
+Empire line dress
+Drop waist dress
+Low waist dress
+Basque waist dress
+Princess line dress
+Princess seam dress
+A line dress
+Ballerina dress
+Ballerina skirt
+Ballet skirt
+Romantic tutu
+Pancake tutu
+Leotard skirt
+Dance skirt
+Wrap dance skirt
+Ballroom dress
+Ballroom gown
+Latin dress
+Rumba dress
+Cha cha dress
+Samba dress
+Swing dance dress
+Charleston dress
+Ballgown skirt
+Gown skirt
+Bridal gown
+Wedding gown
+Bridal dress
+Bridal skirt
+Reception dress
+Second wedding dress
+Elopement dress
+Courthouse dress
+Engagement dress
+Bridal shower dress
+Mother of the bride dress
+Maid of honor dress
+Junior bridesmaid dress
+Flower girl gown
+Debutante gown
+Debutante dress
+Cotillion dress
+Sweet sixteen dress
+Bat mitzvah dress
+Confirmation dress
+First communion dress
+Christening dress
+Baptism dress
+Funeral dress
+Black tie gown
+White tie gown
+Red carpet gown
+Met gala gown
+Oscar gown
+Couture gown
+Haute couture dress
+Designer dress
+Vintage dress
+Retro dress
+Rockabilly dress
+Pin up dress
+Fifties dress
+Sixties dress
+Seventies dress
+Eighties dress
+Nineties slip dress
+Y2k skirt
+Mod dress
+Go go dress
+Shift mini dress
+Twiggy dress
+Mondrian dress
+Space age dress
+Paper dress
+Disco dress
+Prom gown
+Formal dress
+Formal gown
+Semi formal gown
+Informal dress
+Casual dress
+Day dress
+Work dress
+Office dress
+Business dress
+Career dress
+Interview dress
+Date dress
+Date night dress
+Club dress
+Going out dress
+Night out dress
+Party skirt
+New years eve dress
+Valentines dress
+Halloween dress
+Costume dress
+Witch dress
+Fairy dress
+Angel dress
+Pirate dress
+Princess gown
+Disney princess dress
+Snow white dress
+Ariel dress
+Rapunzel dress
+Aurora dress
+Jasmine dress
+Mulan dress
+Moana skirt
+Anna dress
+Tinkerbell dress
+Wonder woman skirt
+Barbie dress
+Doll dress
+Babydoll
+Lolita dress
+Gothic dress
+Goth skirt
+Punk skirt
+Grunge dress
+Emo skirt
+Preppy skirt
+Schoolgirl skirt
+Uniform skirt
+School uniform dress
+Gym skirt
+Netball skirt
+Lacrosse skirt
+Hockey skirt
+Ice skating dress
+Ice skating skirt
+Running skirt
+Athletic skirt
+Pickleball skirt
+Padel skirt
+Badminton skirt
+Cheer skirt
+Majorette dress
+Drill team skirt
+Pom skirt
+Tutu dress
+Tulle dress
+Fairy skirt
+Puffy dress
+Puff dress
+Bubble dress
+Balloon dress
+Cupcake dress
+Lampshade dress
+Pouf dress
+Pickup skirt
+Pick up dress
+Ruffled mini skirt
+Micro mini skirt
+Micro skirt
+Mini kilt
+Utility skirt
+Parachute skirt
+Track skirt
+Fleece skirt
+Puffer skirt
+Quilted skirt
+Down skirt
+Rain skirt
+Ski dress
+Aprons dress
+Pinafore dress
+Jumper dress
+Overall skirt
+Dungaree dress
+Dungaree skirt
+Skirt suit
+Dress suit
+Skirt set
+Two piece dress
+Co ord skirt
+Matching set
+Prairie maxi
+Western dress
+Cowgirl skirt
+Cowgirl dress
+Square dance petticoat
+Fiesta dress
+Fiesta skirt
+Mexican dress
+Puebla dress
+Quince gown
+Charro dress
+Escaramuza dress
+Easter skirt
+Christmas skirt
+Thanksgiving dress
+Fourth of july dress
+St patricks dress
+Ugly christmas sweater dress
+Santa dress
+Elf dress
+Gingerbread dress
+Plus size dress
+Petite dress
+Tall dress
+Maternity gown
+Nursing dress
+Bump dress
+Baby dress
+Toddler dress
+Girls dress
+Kids skirt
+Christening robe
+Bloomers dress
+Smocked bubble
+Peasant top dress
+Bolero dress
+Cape dress
+Capelet dress
+Cloak dress
+Robe dress
+Kimono dress
+Chemise
+Shift slip
+Half slip
+Full slip
+Crinoline skirt
+Hoop petticoat
+Pannier skirt
+Farthingale
+Mantua
+Robe a la francaise
+Robe a l'anglaise
+Polonaise dress
+Chemise a la reine
+Gibson girl skirt
+Edwardian dress
+Edwardian skirt
+Victorian skirt
+Tudor dress
+Elizabethan dress
+Georgian dress
+Rococo dress
+Baroque gown
+Empire gown
+Kirtle
+Surcoat
+Cotehardie
+Houppelande
+Bliaut
+Stola
+Tunica
+Himation
+Kalasiris
+Flapper skirt
+Twenties dress
+Drop waist flapper
+Thirties gown
+Forties dress
+Tea length dress
+Tea length skirt
+Ankle length dress
+Ankle length skirt
+Floor length dress
+Floor length skirt
+Knee length dress
+Knee length skirt
+Calf length skirt
+Mid length skirt
+Midaxi dress
+Midaxi skirt
+Long sleeve maxi
+Short sleeve maxi
+Sleeveless maxi
+Column dress
+Column gown
+Sheath column
+Grecian dress
+Grecian gown
+Goddess dress
+Toga dress
+Mermaid gown
+Trumpet dress
+Trumpet gown
+Fishtail skirt
+Fishtail dress
+Godet dress
+Handkerchief dress
+Hanky hem skirt
+Asymmetric skirt
+Wrap front skirt
+Sarong style skirt
+Pleated dress
+Pleated maxi skirt
+Pleated midi skirt
+Pleated mini skirt
+Box pleat skirt
+Inverted pleat skirt
+Sunray pleat skirt
+Micro pleat skirt
+Crystal pleat skirt
+Plisse skirt
+Fortuny dress
+Delphos gown
+Crinkle skirt
+Gauze skirt
+Gauze dress
+Cheesecloth dress
+Muslin dress
+Calico dress
+Patchwork skirt
+Patchwork dress
+Quilt skirt
+Upcycled skirt
+Ruffle tier skirt
+Ra ra skirt|rara skirt
+Bodycon skirt
+Tube skirt
+Bandage skirt
+Hip skirt
+Belly dance skirt
+Belly dancing skirt
+Harem skirt
+Divided skirt
+Culotte skirt
+Skirt shorts
+Scooter skirt
+Riding skirt
+Equestrian skirt
+Hiking skirt
+Travel dress
+Packable dress

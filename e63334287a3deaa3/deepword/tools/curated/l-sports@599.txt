@@ -238,5 +238,10 @@ Kgati
 Ampe
 Langa
 Salto del pastor
+trials
+trials unicycling
+trials riding
+chinese pole
+freestyle bullfighting
 
 [drop]

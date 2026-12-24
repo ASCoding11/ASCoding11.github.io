@@ -41,3 +41,899 @@ Carolina Reaper
 geyser
 welding torch
 Mercury
+
+[add]
+Hot coals
+Burning coal
+Charcoal grill
+Barbecue
+Smoker
+Tandoor
+Wood-fired oven
+Brick oven
+Dutch oven
+Clay oven
+Stovetop
+Burner
+Gas burner
+Electric burner
+Induction cooktop
+Hot iron
+Clothes iron
+Steam iron
+Flat iron
+Crimping iron
+Hot rollers
+Hot comb
+Blow dryer
+Heated blanket
+Heated seat
+Heated steering wheel
+Heated floor
+Underfloor heating
+Radiant heater
+Oil heater
+Kerosene heater
+Patio heater
+Wood stove
+Pot belly stove
+Aga cooker
+Range
+Hob
+Boiling pot
+Pot of boiling water
+Steaming kettle
+Boiling oil
+Hot oil
+Frying oil
+Deep fat fryer
+Melted butter
+Melted cheese
+Melted chocolate
+Hot caramel
+Molten lava cake
+Hot fudge
+Hot cross bun
+Hot pocket
+Hot dog bun fresh
+Hot wings|buffalo wings
+Nashville hot chicken
+Hot pot
+Sichuan hot pot
+Mapo tofu
+Kung pao chicken
+Vindaloo
+Phaal
+Jalfrezi
+Tikka masala
+Madras curry
+Thai green curry
+Thai red curry
+Tom yum
+Som tam
+Laab
+Jerk chicken
+Pepper pot
+Peri peri chicken
+Piri piri
+Harissa
+Sambal
+Gochujang
+Buldak|fire noodles
+Spicy ramen
+Shin ramyun
+Tteokbokki
+Kimchi stew
+Jjigae
+Pho
+Miso soup
+Chicken noodle soup
+Tomato soup
+French onion soup
+Clam chowder
+Gumbo
+Jambalaya
+Chili con carne
+Pozole
+Menudo
+Tortilla soup
+Enchiladas
+Tamales
+Fajitas
+Sizzling fajitas
+Sizzling platter
+Sizzling steak
+Hot stone bibimbap|dolsot bibimbap
+Hot plate steak
+Teppanyaki
+Fondue pot
+Raclette
+Mulled cider
+Hot apple cider
+Hot milk
+Warm milk
+Hot water
+Hot lemon water
+Chai
+Masala chai
+Green tea
+Black tea
+Herbal tea
+Matcha latte
+Chai latte
+Pumpkin spice latte
+Mocha
+Americano
+Flat white
+Macchiato
+Turkish coffee
+Drip coffee
+Black coffee
+French press coffee
+Cocoa
+Atole
+Champurrado
+Horchata caliente
+Bone broth
+Broth
+Stock
+Consomme
+Porridge
+Grits
+Congee
+Cream of wheat
+Hot cereal
+Hot oatmeal
+Fresh-baked bread
+Bread from the oven
+Toasted bagel
+English muffin
+Croissant fresh
+Fresh cookies
+Fresh donuts
+Krispy Kreme hot doughnut
+Cinnamon rolls
+Churros
+Beignets
+Funnel cake
+Fried dough
+Fried chicken
+Fish and chips
+Onion rings
+Tater tots
+Hash browns
+Baked beans
+Pot roast
+Roast chicken
+Roast turkey
+Thanksgiving turkey
+Roast beef
+Meatloaf
+Shepherd's pie
+Pot pie
+Chicken pot pie
+Apple pie
+Pizza rolls
+Bagel bites
+Pizza bagel
+Calzone
+Stromboli
+Quesadilla
+Grilled sandwich
+Panini
+Melted marshmallow
+S'mores
+Roasted marshmallow
+Roasted chestnuts
+Baked sweet potato
+Corn on the cob
+Dumplings
+Steamed buns|bao
+Soup dumplings|xiaolongbao
+Gyoza
+Samosas
+Empanadas
+Egg rolls
+Spring rolls
+Fried rice
+Stir fry
+Noodle soup
+Udon
+Instant noodles
+Cup noodles
+Ramen broth
+Spicy food
+Spicy salsa
+Salsa verde
+Pico de gallo with jalapeno
+Jalapeño
+Serrano pepper
+Thai chili|bird's eye chili
+Scotch bonnet
+Trinidad scorpion
+Dragon's Breath pepper
+Pepper X
+7 Pot pepper
+Naga Viper
+Bhut jolokia
+Infinity chili
+Red savina
+Chocolate habanero
+Datil pepper
+Tabasco pepper
+Pequin pepper
+Chiltepin
+Arbol chili|chile de arbol
+Guajillo
+Ancho
+Chipotle
+Poblano
+Anaheim pepper
+Hatch chile
+Fresno chili
+Cherry pepper
+Banana pepper
+Pepperoncini
+Aleppo pepper
+Gochugaru
+Sichuan pepper|szechuan pepper
+Black pepper
+White pepper
+Red pepper flakes|crushed red pepper
+Paprika
+Chili powder
+Chili oil
+Chili crisp
+Lao Gan Ma
+Cholula
+Frank's RedHot
+Valentina
+Tapatio
+El Yucateco
+Huy Fong sriracha
+Da Bomb
+Mad Dog 357
+The Last Dab
+Hot Ones sauce
+Hot mustard
+Dijon mustard
+English mustard
+Spicy brown mustard
+Hot curry
+Hot chips
+Takis
+Hot Cheetos
+Paqui One Chip Challenge|one chip challenge
+Fire Doritos
+Spicy Doritos
+Hot Fries
+Atomic Fireball|fireballs
+Red Hots
+Hot Tamales
+Big Red gum
+Cinnamon gum
+Cinnamon candy
+Ginger beer
+Ginger shot
+Raw garlic
+Raw onion
+Radish
+Arugula
+Watercress
+Mustard greens
+Sunlight
+Sunshine
+Sunbeam
+Solar panel in summer
+Midday sun
+Desert sun
+Tropical sun
+Summer day
+Summer afternoon
+Heat
+Hot day
+Hot weather
+Hot summer night
+Dog days of summer
+Indian summer
+Heat index
+Hot wind
+Sirocco
+Harmattan
+Santa Ana winds
+Chinook wind
+Foehn
+Khamsin
+Simoom
+Haboob
+Dust storm
+Drought
+Forest fire
+Bushfire
+Brush fire
+House fire
+Grease fire
+Inferno
+Blaze
+Fire pit
+Torch flame
+Tiki torch
+Olympic torch
+Olympic flame
+Eternal flame
+Pilot light
+Gas flame
+Blue flame
+Bunsen burner
+Alcohol burner
+Spirit lamp
+Oil lamp
+Kerosene lamp
+Gas lamp
+Lantern
+Tea light
+Birthday candle
+Match
+Matchstick
+Zippo
+Bic lighter
+Cigarette lighter
+Car lighter
+Firecracker
+Roman candle
+Flare
+Road flare
+Thermite
+Napalm
+Molten steel
+Molten iron
+Molten gold
+Molten lava
+Pahoehoe
+Lava flow
+Lava lake
+Pyroclastic flow
+Volcanic ash
+Volcanic bomb
+Eruption
+Kilauea
+Mount Etna
+Mount Vesuvius
+Mount St. Helens
+Krakatoa
+Erta Ale
+Nyiragongo
+Mauna Loa
+Popocatepetl
+Fuego volcano
+Eyjafjallajokull
+Hydrothermal vent
+Black smoker
+Fumarole
+Boiling mud pot|mud pot
+Old Faithful
+Strokkur
+Grand Prismatic Spring
+Yellowstone
+Blue Lagoon
+Pamukkale
+Onsen
+Thermal bath
+Thermal spring
+Turkish bath|hammam
+Banya
+Sweat lodge
+Infrared sauna
+Bikram yoga
+Hot yoga
+Steam bath
+Hot bath
+Hot shower
+Bubble bath
+Foot bath
+Hot compress
+Warm compress
+Hot towel
+Heat pack
+Heat wrap
+Hot pad
+Foot warmers
+Rice sock|rice bag
+Wheat bag
+Bed warmer
+Warming pan
+Hot brick
+Tea cozy
+Thermos of tea
+Thermos
+Fever of 104
+High fever
+Hot flash
+Sunburned skin
+Blister
+Burn
+Heat stroke
+Body heat
+Forehead
+Cheeks when blushing
+Blushing
+Chili eating contest
+Hot sauce challenge
+Desert sand
+Black sand beach
+Asphalt
+Blacktop
+Pavement
+Tarmac
+Concrete in summer
+Metal bench
+Car door handle
+Seatbelt buckle
+Leather car seat
+Black car
+Dashboard
+Car interior
+Parked car
+Hot car
+Tin roof
+Metal roof
+Hot tin roof
+Shingles
+Chimney flue
+Smokestack
+Exhaust
+Muffler
+Tailpipe
+Motorcycle exhaust
+Engine block
+Radiator in a car
+Brake disc|brake rotor
+Brakes
+Tires after a race
+Drag racing tires
+Rocket engine
+Rocket nozzle
+Thrusters
+Afterburner
+Space shuttle reentry
+Heat shield
+Meteor
+Shooting star
+Comet near the sun
+Sun's corona
+Corona
+Photosphere
+Sunspot
+Solar wind
+Red giant
+Blue giant
+White dwarf
+Neutron star
+Pulsar
+Quasar
+Magnetar
+Wolf-Rayet star
+Blue star
+Sirius
+Rigel
+Betelgeuse
+Vega
+Alpha Centauri
+Proxima Centauri
+Polaris
+Big Bang
+Black hole accretion disk
+Accretion disk
+Gamma ray burst
+Hypernova
+Nova
+Hot Jupiter
+Venus surface
+Io
+Mercury daytime
+Earth's mantle
+Mantle
+Outer core
+Inner core
+Center of the Earth
+Fault line
+Geothermal plant
+Geothermal energy
+Nuclear fusion
+Fusion reactor
+Tokamak
+Nuclear bomb
+Atomic bomb
+Hydrogen bomb
+Reactor core
+Meltdown
+Chernobyl reactor
+Lightning bolt
+Lightning strike
+Electric arc
+Arc welder
+Welding
+Welding arc
+Plasma cutter
+Oxyacetylene torch
+Cutting torch
+Propane torch
+Butane torch
+Kitchen torch|creme brulee torch
+Heat gun
+Soldering gun
+Wood burning tool|pyrography pen
+Glue gun
+Hot glue gun
+Hot wire cutter
+Laser cutter
+3D printer nozzle
+Extruder
+Printer fuser
+Laser printer
+Projector bulb
+Halogen bulb
+Incandescent bulb
+Filament
+Tungsten filament
+Heating element
+Toaster coils
+Electric stove coil
+Hot plate burner
+Element
+Glowing metal
+Red hot metal
+White hot metal
+Forge fire
+Anvil after forging
+Horseshoe being forged
+Branding
+Smelter
+Blast furnace
+Foundry
+Glass furnace
+Glassblowing furnace
+Pottery kiln
+Brick kiln
+Lime kiln
+Cement kiln
+Incinerator
+Crematorium
+Boiler room
+Engine room
+Furnace room
+Kitchen
+Restaurant kitchen
+Bakery
+Pizzeria
+Laundry room
+Laundromat
+Greenhouse in summer
+Sunroom
+Conservatory
+Car with windows up
+Tent in the sun
+Phone battery
+Overheating phone
+Laptop battery
+Power bank
+Charger
+Power supply
+Graphics card|gpu
+CPU|processor
+Gaming PC
+PlayStation
+Xbox
+Server room
+Data center
+Bitcoin miner
+Crypto mining rig
+Amplifier
+Tube amp
+Vacuum tube
+Transformer
+Power line
+Electric motor
+Hair straightener plates
+Curling wand
+Hot wax
+Candle wax
+Wax melt
+Sealing wax
+Hot tar
+Tarmac in summer
+Hot asphalt
+Wax warmer
+Paraffin bath
+Hot stones
+Sauna stones
+Bath water
+Dishwater
+Washing machine hot cycle
+Steam cleaner
+Steamer
+Garment steamer
+Clothes steamer
+Steam engine
+Steam locomotive
+Steam train
+Pressure washer hot water
+Espresso machine
+Moka pot
+Percolator
+Samovar
+Electric kettle
+Hot water dispenser
+Coffee urn
+Instant Pot
+Crock-Pot
+Bread machine
+Bread maker
+Panini press
+Sandwich maker
+George Foreman grill
+Electric griddle
+Crepe maker
+Pancake griddle
+Egg cooker
+Popcorn popper
+Kettle corn kettle
+Cotton candy machine
+Rotisserie
+Spit roast
+Grill grates
+Grill pan
+Barbecue coals
+Charcoal briquettes
+Pizza oven stone
+Bricks in an oven
+Oven rack
+Oven door
+Pan handle
+Pot handle
+Hot spoon
+Hot cup
+Hot mug
+Hot plate of food
+Plate from the microwave
+Microwaved food
+Leftovers reheated
+Hot lunch
+Hot meal
+Hot food
+Pizza box
+Pizza cheese
+Melted cheese on pizza
+First bite of pizza
+Mozzarella sticks
+Jalapeno poppers
+Cheese fondue
+Lava cake
+Baked Alaska
+Flambé
+Crepes Suzette
+Bananas Foster
+Cherries jubilee
+Creme brulee top
+Saganaki
+Hot chili oil
+Wasabi peas
+Pepper spray
+Bear spray
+Capsaicin
+Horseradish sauce
+Hot pepper
+Spicy curry
+Indian food
+Thai food
+Mexican food
+Szechuan food
+Korean food
+Ethiopian food
+Berbere
+Mitmita
+Doro wat
+Jamaican food
+Cajun food
+Cajun spice
+Creole seasoning
+Old Bay
+Tajín
+Chamoy
+Mango with chili
+Spicy pickles
+Spicy mayo
+Spicy tuna roll
+Volcano roll
+Dynamite roll
+Buffalo sauce
+Nashville hot sauce
+Carolina Reaper sauce
+Ghost pepper sauce
+Scorpion pepper
+Hot pepper jelly
+Pepper jelly
+Hot honey
+Fire cider
+Hot chocolate with marshmallows
+Hot cocoa
+Mexican hot chocolate
+Warm cookies
+Warm bread
+Warm pie
+Hot apple pie
+Apple turnover
+Hot biscuit
+Biscuits and gravy
+Breakfast burrito
+Burrito
+Taco
+Hot sauce packet
+Hot dog roller
+Heat lamp food
+Fast food fries
+McDonald's fries
+McDonald's apple pie
+Microwave popcorn
+Popcorn kernels popping
+Burnt toast
+Cinder
+Ember glow
+Fireplace poker
+Hot poker
+Branding iron mark
+Brand iron
+Hot potato
+Firefighter suit
+Firewalking coals
+Fire walk
+Fire breather
+Fire dancer
+Fire juggler
+Fire poi
+Fire eater
+Dragon
+Phoenix
+Fire elemental
+Charizard
+Ifrit
+Balrog
+Smaug
+Underworld
+Inferno of Dante
+Mount Doom
+Mustafar
+Tatooine
+Arrakis|dune planet
+Sahara Desert
+Arabian Desert
+Gobi Desert
+Kalahari Desert
+Namib Desert
+Thar Desert
+Sonoran Desert
+Chihuahuan Desert
+Great Victoria Desert
+Simpson Desert
+Danakil Depression
+Dallol
+Lut Desert
+Dasht-e Lut
+Furnace Creek
+Badwater Basin
+Tucson
+Yuma
+Palm Springs
+Lake Havasu City
+Bullhead City
+El Paso
+Houston
+Miami
+Key West
+New Orleans
+Austin
+San Antonio
+Dallas
+Orlando
+Tampa
+Sacramento
+Fresno
+Bakersfield
+Riyadh
+Doha
+Abu Dhabi
+Muscat
+Baghdad
+Basra
+Ahvaz
+Kuwait City
+Mecca
+Medina
+Jeddah
+Cairo
+Luxor
+Aswan
+Khartoum
+Timbuktu
+Niamey
+Ouagadougou
+N'Djamena
+Djibouti City
+Dakar
+Lagos
+Mumbai
+Delhi
+Chennai
+Kolkata
+Jaipur
+Jacobabad
+Karachi
+Bangkok
+Manila
+Ho Chi Minh City
+Singapore
+Kuala Lumpur
+Jakarta
+Darwin
+Alice Springs
+Marble Bar
+Oodnadatta
+Coober Pedy
+Rio de Janeiro
+Salvador
+Manaus
+Panama City
+Cartagena
+Maracaibo
+Cancun
+Havana
+Bahamas
+Caribbean
+Jamaica
+Puerto Rico
+Fiji
+Equator
+Amazon rainforest
+Rainforest
+Savanna
+Outback
+Badlands
+Bahrain
+Qatar
+Saudi Arabia
+Oman
+Yemen
+Sudan
+Chad
+Niger
+Mali
+Libya
+Algeria
+Mauritania
+Senegal
+Somalia
+Ethiopia
+Iraq
+Iran
+Pakistan
+Thailand
+Vietnam
+Philippines
+Indonesia
+Malaysia
+Brazil
+Colombia
+Venezuela
+Nevada
+Louisiana
+Mississippi
+Alabama
+Georgia
+New Mexico
+California
+Southern California
+South Florida
+Middle East
+Australia
+Tropic of Cancer
+Tropic of Capricorn

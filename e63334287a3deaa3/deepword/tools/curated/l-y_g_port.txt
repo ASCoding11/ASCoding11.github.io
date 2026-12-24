@@ -36,3 +36,193 @@ Portofino
 Port Louis
 Logansport
 Devonport
+
+[add]
+Porto-Vecchio
+Port-Vendres
+Port Saint-Louis-du-Rhone
+Port-la-Nouvelle
+Port Grimaud
+Port Camargue
+Port Leucate
+Port-Louis (Brittany)
+Port-Navalo
+Port-en-Bessin
+Portbail
+Le Port-Marly
+Porticcio
+Portbou
+Portocolom
+Port de Pollenca|Puerto Pollensa
+Port d'Andratx
+Port de Soller
+Portals Nous
+Porto Cristo
+Port Vell
+PortAventura|PortAventura World
+Porto Cervo
+Porto Rotondo
+Porto Torres
+Portoferraio
+Porto Azzurro
+Porto Ercole
+Porto Santo Stefano
+Portovenere|Porto Venere
+Porto Recanati
+Porto San Giorgio
+Portogruaro
+Portomaggiore
+Porto Empedocle
+Portopalo di Capo Passero
+Portoscuso
+Porto Tolle
+Portoroz|Portorož
+Porto Heli
+Porto Rafti
+Porto Katsiki
+Portaria
+Port Klang
+Port Swettenham
+Port Weld
+Port Canning
+Port Qasim
+Port Okha
+Port Hamilton
+Port Resolution
+Port Olry
+Port Sandwich
+Port Fuad
+Port Tewfik
+Port-Bouet
+Port St Johns
+Port Mathurin
+Port Bell
+Port-Salut
+Port-Margot
+Port-a-Piment
+Port Kaituma
+Port Mourant
+Porto de Galinhas
+Porto Belo
+Porto Murtinho
+Porto Calvo
+Porto Franco
+Porto Grande
+Porto Real
+Porto Walter
+Porto Acre
+Portachuelo
+Portezuelo
+Port Kells
+Port Mellon
+Port Simpson
+Port Edward (BC)
+Port-Daniel
+Port Davey
+Port Keats
+Port Darwin
+Port Phillip
+Port Nicholson
+Port Underwood
+Port Pegasus
+Port Ross
+Port Charles
+Port Tobacco
+Port Matilda
+Port Royal (Pennsylvania)
+Portland (Oregon)|Portland Oregon
+Portland Bill
+Portland Place
+Portman Square
+Portsoken
+Portchester
+Porthaethwy
+Port Dinorwic
+Port Meadow
+Port Lympne
+Portsmouth Square
+Portal (Arizona)
+Portsmouth (Dominica)
+Portsmouth (Virginia)
+Portsmouth (Ohio)
+Portsmouth (Rhode Island)
+Portsmouth (New Hampshire)
+Newport (Wales)
+Newport (Rhode Island)
+Newport (Oregon)
+Newport (Kentucky)
+Newport (Arkansas)
+Newport (Tennessee)
+Newport (Vermont)
+Newport (Isle of Wight)
+Portland (Texas)
+Portland (Connecticut)
+Portland (Tennessee)
+Portland (Victoria)
+Port Arthur (Tasmania)
+Port Arthur (Texas)
+Port Arthur (China)
+Portnoo
+Portacloy
+Port Mor (Scotland)
+Seaport District
+Seaport Village
+Old Port of Montreal|Vieux-Port de Montreal
+Old Port (Portland Maine)|Old Port Portland
+Port of Rotterdam
+Port of Singapore
+Port of Los Angeles
+Port of Long Beach
+Port of Hamburg
+Port of Antwerp
+Port of Shanghai
+Port of Felixstowe
+Port of Dover
+Port of Tyne
+Port of Seattle
+Port of Oakland
+Port of Miami|PortMiami
+Port Everglades
+Port Newark
+Port Jersey
+Port Imperial
+Port Authority of New York
+Spaceport America
+Heathrow Airport
+Gatwick Airport
+Stansted Airport
+Luton Airport
+Manchester Airport
+Dublin Airport
+O'Hare Airport
+Midway Airport
+Logan Airport
+Dulles Airport
+Reagan National Airport
+Newark Airport
+Hartsfield-Jackson Airport|Atlanta airport
+Denver Airport
+Dallas Fort Worth Airport|DFW airport
+Sea-Tac Airport
+San Francisco Airport|SFO airport
+LAX Airport
+Changi Airport
+Narita Airport
+Haneda Airport
+Incheon Airport
+Dubai Airport
+Schiphol Airport
+Charles de Gaulle Airport
+Frankfurt Airport
+Sydney Airport
+Pearson Airport
+Hong Kong Airport
+Istanbul Airport
+Orlando Airport
+Miami Airport
+Sky Harbor Airport
+Harry Reid Airport
+Kai Tak Airport
+Tempelhof Airport
+Portsmouth Harbour
+Portland Harbor

@@ -45,3 +45,519 @@ daytime nap
 jet lag
 Christmas Eve
 full moon
+
+[add]
+# ---- sounds
+Barking|barking dog
+Howling|howling wolf
+Cicadas
+Katydids
+Hooting owl
+Cat fight|cats fighting
+Mooing cows
+Bleating goats
+Squeaky door
+Creaky bed
+Rattling window
+Banging pipes
+Buzzing light
+Humming|humming noise
+Beeping|beeping noise
+Low battery chirp
+Microwave beep
+Washing machine
+Dishwasher
+Dryer
+Vacuum cleaner
+Leaf blower
+Lawn mower
+Snowplow
+Ice cream truck
+Ambulance
+Police car
+Fire truck
+Traffic
+Honking|car horn
+Loud muffler
+Bass from a car|car stereo
+Loud neighbors upstairs|footsteps upstairs
+Stomping
+Slamming doors|door slamming
+Shouting|yelling
+Arguing neighbors
+Laughing
+Crying baby
+Whispering
+Giggling
+Teeth grinding
+Heavy breathing
+Coughing
+Sneezing
+Wheezing
+Sniffling
+Burping
+Chewing
+Lip smacking
+Clock chime
+Grandfather clock
+Church bells
+Wind chimes
+Rain on the roof
+Thunder
+Sleet
+Branches scraping the window
+Buzzing mosquito
+Buzzing fly
+Wasp
+Moth
+Cockroach
+Ants
+Termites
+Rat|rats
+Squirrels in the attic
+Bats
+Skunk
+Possum|opossum
+Bear in the trash
+Deer
+Woodpecker
+Mockingbird
+Seagulls
+Peacock
+Geese
+Ducks
+Crows
+Loud TV next door
+Karaoke
+Band practice
+Concert
+Drum practice
+Piano practice
+Radio
+Alarm clock going off
+Text notification|notifications
+Group chat
+Phone vibrating
+Email alerts
+Ringtone
+Video call
+Smart speaker
+Gaming headset
+Keyboard clicking
+Computer fan
+Fish tank pump|fish tank
+Humidifier
+Dehumidifier
+Space heater
+Ceiling fan
+Radiator
+Boiler
+Furnace
+Water heater
+Sump pump
+Ice maker
+Generator
+Pool pump
+Hot tub
+Garage door
+Doorbell camera
+Security alarm
+Motion sensor light
+Floodlight
+Porch light
+Neon sign
+Billboard
+Phone screen
+Blue light
+Charger light
+TV standby light
+Router lights
+Christmas lights
+Lava lamp
+Glow in the dark stars
+Bathroom light
+Hallway light
+Sunrise
+Midnight sun
+Northern lights
+# ---- body and health
+Full bladder
+Upset stomach
+Indigestion
+Acid reflux
+Nausea
+Gas
+Constipation
+Diarrhea
+Bloating
+Period cramps|cramps
+Hot flashes
+Night sweats
+Chills
+Shivering
+Sweating
+Itchy skin
+Eczema
+Rash
+Hives
+Poison ivy
+Chicken pox
+Flu
+Covid
+Bronchitis
+Pneumonia
+Sinus infection
+Ear infection
+Strep throat
+Runny nose
+Congestion
+Postnasal drip
+Dry mouth
+Dry eyes
+Sore muscles
+Muscle spasm
+Charley horse
+Neck pain
+Shoulder pain
+Hip pain
+Knee pain
+Arthritis
+Sprained ankle
+Stubbed toe
+Splinter
+Paper cut
+Blister
+Bruise
+Stitches
+Cast
+Surgery
+Wisdom teeth
+Loose tooth
+Teething
+Canker sore
+Migraine
+Tinnitus
+Ringing in your ears
+Vertigo
+Dizziness
+Heart palpitations
+High blood pressure
+Restless body
+Twitching
+Sleep paralysis
+Night terrors
+Sleepwalking
+Bad dream
+Weird dream
+Being too tired|overtired
+Being too full
+Being hungry
+Low blood sugar
+Dehydration
+Pregnancy
+Kicking baby|baby kicking
+Breastfeeding
+Newborn feeding
+Pet sick
+Sick child
+Sick parent
+Hospital stay
+Hospital noises
+Nurse checking on you
+Pain medicine wearing off
+Steroids
+Decongestant
+Diet pills
+Antidepressants
+Caffeine pills
+Cold medicine
+Nicotine
+Vaping
+Smoking
+Withdrawal
+Sugar rush
+Candy
+Cookies
+Cake
+Dark chocolate
+Espresso
+Latte
+Cold brew
+Frappuccino
+Green tea
+Black tea
+Matcha
+Yerba mate
+Cola|coke
+Pepsi
+Dr Pepper
+Monster energy
+Rockstar energy
+Celsius
+Bang energy
+Guarana
+Hot cocoa
+Pizza late at night|late night pizza
+Midnight snack
+Garlic
+Curry
+Hot sauce
+Chili
+Tacos
+Fried food
+Greasy food
+Heavy meal
+Eating too late
+Workout too late|late workout
+Running
+Too much screen time
+# ---- mind and feelings
+Worry|worrying
+Anxiety
+Panic attack
+Fear
+Nerves|nervousness
+Dread
+Overthinking
+Racing thoughts
+Regret
+Shame
+Embarrassment
+Loneliness
+Heartbreak
+Missing someone
+Homesickness
+Jealousy
+Anger
+Frustration
+Revenge
+Betrayal
+Love
+Being in love
+First date
+Wedding tomorrow
+Proposal
+Big decision
+Job interview
+Presentation
+Speech
+Recital
+Performance
+Audition
+Tryouts
+Championship game
+Final exam
+Exam
+Driving test
+Report card
+College applications
+Deadline
+Essay due
+Science fair
+Book report
+Overdue bills|bills
+Debt
+Taxes
+Rent
+Mortgage
+Losing your job
+Work stress
+Boss
+Emails
+Unfinished work
+To do list
+Plans for tomorrow
+Moving house|moving
+New house
+New school
+New job
+New city
+Trip tomorrow|early flight
+Packing
+Holiday excitement
+Santa Claus
+Tooth fairy
+Easter morning
+Surprise party
+Good news
+Bad news
+Phone call
+Waiting for a text
+Unanswered message
+Breaking news
+Election results
+War
+Climate change
+World problems
+Life choices
+Meaning of life
+Death
+Fear of the dark
+Fear of dying
+Getting older
+Health worries
+Family problems
+Divorce
+Fighting parents
+New sibling
+Teenager out late|kids out late
+Curfew
+Waiting up for someone
+Missing pet
+Lost phone
+Lost keys
+Forgetting something
+Did I lock the door|unlocked door
+Did I leave the stove on
+Burglars
+Intruder
+Strange noise downstairs
+Footsteps
+Shadows
+Haunted house
+Ghost stories
+Aliens
+Zombies
+Vampires
+Werewolves
+Boogeyman
+Monster under the bed
+Thing in the closet
+Creepy doll
+Horror movie
+True crime
+Scary video
+Scary game
+Creepypasta
+Spooky podcast
+Thriller
+Cliffhanger ending
+Good book
+Page turner
+Binge watching
+Series finale
+New episode
+Video game marathon|gaming
+Online gaming
+Minecraft
+Fortnite
+Roblox
+Scrolling
+Instagram
+Snapchat
+Reddit
+Discord
+Twitch
+
+Memes
+Late night TV
+Talk shows
+Sports game on late
+World Cup
+Olympics
+Super Bowl
+New Year's Eve
+Fourth of July
+Bonfire Night
+Diwali
+Sleepover
+Slumber party
+Camping
+Tent
+Hotel
+Hostel
+Bunk bed
+Top bunk
+Couch
+Air mattress
+Floor
+Hard mattress
+Soft mattress
+Lumpy pillow
+No pillow
+Too many pillows
+Hot room|hot bedroom
+Cold room
+Humidity
+Drafty window
+Sticky sheets
+Wet bed
+Bed wetting
+Itchy blanket
+Heavy blanket
+No blanket
+Pet on the bed
+Cat walking on you
+Dog licking
+Kids in your bed
+Partner snoring
+Partner tossing and turning
+Twin
+Little brother
+Little sister
+Older brother
+Baby brother
+Grandparents
+Guests
+Party next door
+Wedding next door
+Bar nearby
+Club nearby
+Highway
+Railway
+Airport
+Hospital nearby
+Factory
+Farm animals
+Zoo
+Ocean waves
+Waterfall
+River
+Fountain
+Seaside
+Ship horn
+Foghorn
+Lighthouse
+City lights
+Times Square
+Las Vegas
+Daylight saving time
+Summer nights
+Long days
+Short nights
+Heat wave
+Blizzard
+Snowstorm
+Ice storm
+Flood
+Wildfire
+Smoke
+Bad smell
+Smelly socks
+Perfume
+Candles
+Paint fumes
+Gas leak
+Carbon monoxide alarm
+Fire alarm
+Fire drill
+Tsunami warning
+Emergency alert
+Wake up call
+Shift work
+Graveyard shift
+On call
+Overtime
+Homework at midnight|all nighter|all-nighter
+Cramming
+Studying
+Reading
+Writing
+Drawing
+Daydreaming
+Counting sheep
+Nap|napping
+Sleeping in
+Late bedtime
+Oversleeping
+Caffeine

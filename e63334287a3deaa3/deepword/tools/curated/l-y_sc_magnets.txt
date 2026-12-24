@@ -42,3 +42,732 @@ can opener
 cow magnet
 electric guitar pickup
 hotel key card
+
+[add]
+loudspeaker
+car speaker
+smart speaker
+soundbar
+earphones
+in-ear monitor
+electric motor
+DC motor
+stepper motor
+servo motor
+brushless motor
+alternator
+dynamo
+transformer
+relay
+solenoid
+electromagnet
+loudspeaker driver
+woofer
+tweeter
+dynamic microphone
+guitar amp
+amplifier
+record player
+turntable cartridge
+phono cartridge
+tape deck
+cassette player
+VCR
+camcorder
+reel to reel tape
+magnetic stripe card|magstripe card
+debit card
+gift card
+subway card
+metro card
+transit card
+ID badge
+key card
+hotel door lock
+ATM card
+bank card
+library card
+airline boarding pass
+cash register
+security gate
+anti-theft tag
+store security sensor
+door sensor
+window sensor
+alarm system
+magnetic door catch|magnetic catch
+cabinet door
+kitchen cabinet
+magnetic knife strip|magnetic knife holder
+magnetic tool holder
+magnetic parts tray
+magnetic pickup tool
+magnetic sweeper
+tool box
+magnetic tape measure
+tape measure
+magnetic level
+spirit level
+magnetic drill
+magnetic base drill
+magnetic bit holder
+screwdriver bit holder
+nail magnet
+welding magnet
+magnetic clamp
+crane magnet
+scrapyard crane|lifting magnet
+magnetic separator
+cyclotron
+synchrotron
+Large Hadron Collider
+fusion reactor|tokamak
+nuclear magnetic resonance machine|NMR machine
+mass spectrometer
+electron microscope
+cathode ray tube|CRT TV
+old TV
+computer monitor
+CRT monitor
+oscilloscope
+galvanometer
+voltmeter
+multimeter
+electricity meter
+speedometer
+odometer
+car starter motor
+starter motor
+car alternator
+wiper motor
+power window motor
+seat motor
+ABS sensor
+wheel speed sensor
+crankshaft sensor
+camshaft sensor
+hybrid car
+Tesla
+electric bike|e-bike
+electric scooter
+hoverboard
+electric skateboard
+electric motorcycle
+train motor
+electric train
+tram
+subway train
+maglev
+Hyperloop pod
+elevator
+escalator
+garage door opener
+automatic door
+ceiling fan
+desk fan
+hair dryer
+electric shaver|razor
+electric razor
+food processor
+stand mixer
+hand mixer
+juicer
+coffee grinder
+induction cooktop|induction stove
+dishwasher
+dryer
+clothes dryer
+air conditioner
+refrigerator compressor
+water pump
+sump pump
+aquarium pump
+aquarium filter
+magnetic aquarium cleaner|aquarium glass cleaner
+fish tank cleaner
+pool pump
+hot tub pump
+robot vacuum|Roomba
+cordless drill
+circular saw
+angle grinder
+power tool
+electric lawn mower
+leaf blower
+chainsaw
+wind generator
+hydroelectric generator
+power station generator
+power plant
+hand crank flashlight
+shake flashlight
+bike dynamo
+bike computer
+bike speed sensor
+cadence sensor
+heart rate monitor
+fitness tracker|Fitbit
+smart ring
+Apple Watch
+AirPods
+AirPods case
+earbud case
+MagSafe wallet
+MagSafe case
+iPhone
+smartphone
+Android phone
+Pixel phone
+Samsung phone
+flip phone
+iPad
+Apple Pencil
+stylus
+Surface Pen
+smart keyboard
+Magic Keyboard
+iPad keyboard
+tablet stand
+laptop sleeve
+MacBook
+MacBook charger|MagSafe connector
+power adapter
+charging cable
+magnetic charging cable
+magnetic USB cable
+car phone holder|car phone mount
+dashboard mount
+bike phone mount
+magnetic phone grip
+phone ring holder
+vibration motor
+game controller
+Xbox controller
+PlayStation controller
+Nintendo Switch|Switch
+Joy-Con
+Wii remote
+VR headset
+smart glasses
+pager
+cordless phone
+landline phone
+telephone receiver
+intercom
+two-way radio
+CB radio
+radio speaker
+alarm clock
+analog clock
+quartz watch
+mechanical watch
+wristwatch
+smartwatch band
+magnetic watch band
+Apple Watch band
+magnetic clasp
+magnetic necklace clasp
+jewelry clasp
+magnetic jewelry
+magnetic earrings
+magnetic nose ring
+magnetic septum ring
+magnetic eyelashes
+magnetic eyeliner
+magnetic nail polish
+makeup palette
+eyeshadow palette
+compact mirror
+lipstick case
+handbag clasp
+purse clasp
+money clip
+magnetic money clip
+magnetic key holder
+hide-a-key box|magnetic key box
+spare key box
+glasses case
+clip-on sunglasses
+magnetic glasses
+hat clip
+golf ball marker
+golf hat clip
+golf cart
+golf rangefinder
+fishing toy
+magnetic fishing game|fishing pole toy
+magnetic fishing rod
+toy train|wooden train
+Brio train
+Thomas the Tank Engine
+train set
+toy car
+Hot Wheels
+magnetic building blocks|magnetic blocks
+Magformers
+PicassoTiles
+Connetix
+magnetic tiles
+Tegu blocks
+magnetic sticks
+magnetic balls
+Zen Magnets
+Neoballs
+Speks
+ferrofluid toy
+magnetic putty
+magnetic slime
+Etch A Sketch
+magnetic drawing board
+Doodle Pro
+magnetic dress-up doll
+magnetic puzzle
+travel chess|magnetic chess
+travel checkers
+travel game
+travel Scrabble
+magnetic Scrabble
+magnetic dartboard
+magnetic darts board|magnetic target
+magnetic poetry|Magnetic Poetry
+word magnets
+alphabet magnets
+number magnets
+magnetic numbers
+fridge letters
+LeapFrog Fridge Phonics
+toy fridge phonics
+magnetic calendar
+magnetic chore chart
+chore chart
+reward chart
+magnetic whiteboard
+dry erase board
+magnetic chalkboard
+chalkboard
+bulletin board
+magnetic notepad
+grocery list pad
+shopping list magnet
+magnetic clip|magnet clip
+chip clip
+magnetic hook
+hooks
+magnetic photo frame
+picture frame
+magnetic picture frame
+photo magnet
+souvenir magnet
+travel magnet
+save the date magnet
+pizza magnet
+real estate magnet
+business card
+car magnet
+magnetic car sign
+car decal magnet
+student driver sign
+bumper sticker magnet
+ribbon magnet|car ribbon
+magnetic license plate frame
+magnetic sunshade
+car sunshade
+magnetic window shade
+car roof light|police light
+emergency light
+magnetic siren light
+dome light
+magnetic work light
+flashlight with magnet
+headlamp
+camping lantern
+magnetic lamp
+LED puck light
+under cabinet light
+magnetic curtain
+screen door magnet|magnetic screen door
+magnetic fly screen
+pet door
+dog door
+cat flap
+microchip cat flap
+magnetic collar key
+magnetic shower door
+shower door seal
+fridge door seal|fridge gasket
+freezer door seal
+magnetic door stop
+door stopper
+door holder
+fire door holder
+magnetic lock
+maglock|electromagnetic lock
+door latch
+gate latch
+pool gate latch
+child safety lock|magnetic child lock
+baby proof cabinet lock
+magnetic towel hook
+magnetic soap dish
+magnetic toothbrush holder
+magnetic spice jars
+magnetic paper towel holder
+paper towel holder
+magnetic bottle opener
+magnetic measuring spoons
+magnetic timer
+kitchen timer
+magnetic thermometer
+grill thermometer
+magnetic grill light
+magnetic stirrer|stir plate
+stir bar
+lab stirrer
+centrifuge
+MRI scanner
+MRI|magnetic resonance imaging
+NMR spectrometer
+pacemaker
+cochlear implant
+bone conduction headphones
+magnetic therapy bracelet|magnet therapy bracelet
+magnetic insoles
+magnetic mattress pad
+magnetic pillow
+magnetic knee brace
+magnetic back brace
+magnetic posture corrector
+magnetic acupressure
+dental implant magnet|magnetic dentures
+magnetic prosthetic
+magnetic pin
+name badge
+magnetic name badge
+magnetic badge holder
+magnetic button
+magnetic snap
+magnetic coat closure
+adaptive clothing
+magnetic shoes|magnetic shoe closure
+Nike FlyEase
+magnetic shoelaces
+shoe lace clip
+magnetic belt
+Apple Watch charger puck
+Galaxy Watch charger
+Fitbit charger
+magnetic charger
+Qi2 charger
+wireless charging pad
+power bank
+MagSafe battery pack
+magnetic power bank
+phone wallet
+car vent mount
+bike computer mount
+action camera mount
+GoPro mount
+camera mount
+magnetic camera mount
+magnetic lens filter
+DJI gimbal
+gimbal motor
+drone
+quadcopter
+RC car
+remote control car
+remote control helicopter
+model train
+slot car
+slot car track
+robot
+robot kit
+LEGO motor
+LEGO Technic motor
+LEGO Mindstorms
+Arduino kit
+science kit
+magnet kit
+compass kit
+electricity kit
+snap circuits
+crystal radio
+toy motor
+magnetic fidget
+magnetic rings fidget
+magnetic sliders
+levitating top
+levitating globe|floating globe
+levitating speaker
+levitating plant pot
+levitating lamp
+levitating bonsai
+floating bed
+perpetual motion toy
+magnetic sculpture
+magnetic desk toy
+kinetic desk sculpture
+magnetic pendulum
+magnetic clock
+magnetic hourglass
+magnetic sand timer
+speed cube|magnetic speed cube
+GAN cube
+smart cube
+magnetic chess pieces
+magnetic backgammon
+travel board game
+magnetic card game
+magnetic bookmark
+magnetic book cover
+magnetic notebook
+magnetic folder
+pencil box
+locker shelf
+locker mirror
+locker magnet
+locker organizer
+magnetic eraser
+dry erase marker
+magnetic marker holder
+marker tray
+magnetic pointer
+magnetic map
+magnetic globe
+world map board
+magnetic letters board
+flannel board
+magnetic storyboard
+magnetic poster hanger
+poster hanger
+magnetic hanger
+magnetic sign
+office sign
+price tag holder
+shelf label
+magnetic signage
+trade show display
+fridge freezer
+mini fridge
+wine fridge
+beverage cooler
+vending machine
+magnetic fridge thermometer
+magnetic oven mitt
+magnetic pot holder
+range hood
+microwave turntable motor
+air fryer
+rice cooker
+espresso machine
+milk frother
+electric wine opener
+electric pepper grinder
+magnetic salt and pepper shakers
+magnetic coasters
+magnetic trivet
+magnetic cutting board
+magnetic knife block
+magnetic utensil holder
+magnetic sponge holder
+magnetic dish rack
+magnetic shelf
+magnetic storage rack
+magnetic organizer
+magnetic basket
+magnetic bin
+magnetic wristband
+magnetic tool belt
+roofer's magnet|magnetic nail sweeper
+roofing nail sweeper
+magnetic compass
+hiking compass
+car compass
+ship's compass
+marine compass
+boat compass
+aircraft compass
+aircraft engine magneto|magneto
+lawn mower engine
+small engine
+chainsaw engine
+motorcycle engine
+motorcycle
+dirt bike
+outboard motor
+trolling motor
+boat motor
+electric boat
+submarine
+satellite
+Mars rover
+magnetic levitation train
+Shanghai Maglev
+roller coaster
+launched roller coaster|launch coaster
+drop tower
+free fall ride
+bumper cars
+electric go-kart
+Mario Kart Live
+pinball flipper
+arcade machine
+claw machine
+jukebox
+coin acceptor
+coin sorter
+parking gate
+train track switch
+eddy current brake|magnetic brake
+exercise bike
+spin bike
+Peloton
+rowing machine
+elliptical
+elliptical trainer
+treadmill
+indoor bike trainer|bike trainer
+smart trainer
+magnetic resistance bike
+magnetic putter
+pool table
+cue ball
+air hockey table
+magnetic hockey game
+magnetic soccer game
+magnetic table game
+magnetic football game
+magnetic racing game
+Hungry Hungry Hippos
+Simon game
+Bop It
+Furby
+talking doll
+interactive doll
+magnetic dolls
+Littlest Pet Shop
+toy kitchen
+magnetic toy tool
+toy drill
+crib mobile
+baby monitor
+baby swing
+bouncer
+magnetic car seat buckle
+breast pump
+sound machine
+white noise machine
+smart plug
+smart home sensor
+smart lock
+video doorbell|Ring doorbell
+doorbell chime
+smart thermostat
+circuit breaker
+electrical panel
+fuse box
+GFCI outlet
+UPS battery backup
+inverter
+solar inverter
+wind turbine generator
+solar generator
+portable generator
+backup generator
+car battery charger
+battery charger
+EV charger
+water flosser
+hair clippers
+beard trimmer
+nail drill
+tattoo machine
+tattoo gun
+massage gun
+massager
+foot massager
+massage chair
+humidifier
+dehumidifier
+air purifier
+space heater
+radiator fan
+computer fan
+CPU cooler
+graphics card fan
+cooling fan
+hard disk drive|HDD
+floppy drive
+tape drive
+backup tape
+magnetic tape
+LTO tape
+data tape
+zip disk
+MiniDisc
+cassette
+8-track tape
+audio cassette
+video cassette
+VHS
+Betamax
+reel tape
+DAT tape
+answering machine
+dictaphone
+voice recorder
+tape player
+Walkman
+boombox
+stereo system
+home theater
+surround sound
+car stereo
+car radio
+car horn
+doorbell buzzer
+buzzer
+electric bell
+school bell
+fire alarm bell
+alarm buzzer
+telegraph
+telegraph sounder
+old telephone
+rotary phone
+headset
+gaming headset
+Bluetooth headset
+noise-cancelling headphones
+over-ear headphones
+studio monitors
+Beats headphones
+Bose headphones
+Sonos speaker
+Amazon Echo|Echo Dot
+Google Home|Google Nest
+HomePod
+JBL speaker
+portable speaker
+PA system
+megaphone
+bullhorn
+guitar pickup
+bass pickup
+pickup
+humbucker
+single-coil pickup
+electric violin
+electric banjo
+lap steel guitar
+pedal steel guitar
+electric piano
+Rhodes piano|Fender Rhodes
+Wurlitzer electric piano
+Hammond organ
+metronome
+amplifier speaker
+car subwoofer
+speaker cabinet
+stomach of a cow|cow stomach
+magnetotactic bacteria

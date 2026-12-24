@@ -521,6 +521,13 @@ Zombie Flanders
 Krusty doll
 Linguo
 Jamshed
+Homer's brain
+Booberella
+Tiffany Spuckler
+Dubya Spuckler
+Cooder
+Shelbyville Milhouse
+Shelbyville Bart
 
 [drop]
 # Real people who only appear as themselves, and a religious figure.

@@ -37,3 +37,163 @@ Chinchilla
 Lilac point
 Van
 Ticked tabby
+
+[add]
+Ginger|ginger cat
+Ginger tabby
+Marmalade
+Gray and white|grey and white
+Orange and white
+Red and white
+Cream and white
+Blue and white
+Brown and white
+Tabby and white
+Calico tabby|caliby|tabico
+Torbie and white
+Tortico
+Calimanco
+Blue tortie|blue tortoiseshell
+Chocolate tortie
+Cinnamon tortie
+Fawn tortie
+Lilac tortie
+Chocolate tabby
+Cinnamon tabby
+Lilac tabby
+Fawn tabby
+Cameo tabby
+Golden tabby
+Chocolate silver tabby
+Silver spotted tabby
+Silver mackerel tabby
+Brown spotted tabby
+Brown mackerel tabby
+Silver classic tabby
+Blue patched tabby
+Dilute torbie
+Blue smoke
+Cream smoke
+Chocolate smoke
+Smoke tortie
+Cameo smoke
+Shell cameo
+Shaded cameo
+Red shaded
+Shaded golden
+Golden chinchilla
+Silver chinchilla
+Shell tortoiseshell
+Shaded tortoiseshell
+Blue silver
+Blue golden
+Frost|frost point
+Fawn point
+Cinnamon point
+Caramel point
+Apricot point
+Seal lynx point
+Blue lynx point
+Red lynx point
+Cream lynx point
+Tortie lynx point|torbie point
+Seal tortie point
+Blue cream point
+Lilac cream point
+Seal mink
+Natural mink
+Platinum mink
+Champagne mink
+Blue mink
+Snow mink
+Seal sepia
+Snow sepia
+Sable burmese|burmese sable
+Havana
+Amber
+Sunshine
+Seal|seal brown
+Pointed|colorpoint pattern
+Himalayan pattern
+Burmese pattern
+Tonkinese pattern
+Bicolor van
+Seychellois
+Particolor|parti color
+Chimera
+Odd-eyed white
+Blue-eyed white
+Jet black
+Midnight black
+Coal black
+Raven black
+Snow white
+Ivory
+Slate
+Silver gray|silver grey
+Smoky gray|smoky grey
+Ash gray|ash grey
+Pewter
+Blue gray|blue grey
+Russian blue color
+Rust
+Russet
+Honey
+Butterscotch
+Biscuit
+Toasted marshmallow
+Glitter
+Rosetted
+Clouded
+Ghost markings|ghost stripes
+Swirl pattern
+Bullseye pattern
+Mascara lines
+Tabby M
+Necklace stripes
+White bib|bib
+Blaze|white blaze
+Socks|white socks
+Boots
+White chest
+White tail tip
+White muzzle
+Cap and saddle
+Mask and saddle
+Bandit mask
+Mustache cat
+Dilute
+Shaded smoke
+Golden shaded
+Black golden
+Silver shaded tabby
+Red silver tabby
+Cream silver
+Blue cream and white|dilute calico and white
+Lilac cream
+Fawn cream
+Cinnamon cream
+Black tortie|black tortoiseshell
+Brown torbie
+Silver torbie
+Classic
+Spotted silver
+Bronze spotted
+Snow leopard pattern
+Charcoal lynx
+Sorrel silver
+Blue ticked
+Fawn ticked
+Usual
+Wild color
+Black silver
+Cream cameo
+Dark gray|dark grey
+Light gray|light grey
+Pale cream
+Off white
+Chestnut
+Mahogany
+Cinnamon silver
+Mocha point
+Cocoa

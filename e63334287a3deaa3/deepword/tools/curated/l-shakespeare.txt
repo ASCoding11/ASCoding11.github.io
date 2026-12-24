@@ -98,5 +98,7 @@ the two noble kinsmen|noble kinsmen|2 noble kinsmen|two noble kinsman|the two no
 edward iii|edward 3|edward the third|king edward iii|the reign of king edward iii|king edward the third
 # ---- the two lost plays, and the one he wrote a part of
 Cardenio|the history of cardenio|cardenio play
+Arden of Faversham|arden of feversham|the tragedy of master arden of faversham
+Double Falsehood|double falshood|the distrest lovers
 Love's Labour's Won|loves labors won|loves labour won|loves labor won
 Sir Thomas More|thomas more|the book of sir thomas more

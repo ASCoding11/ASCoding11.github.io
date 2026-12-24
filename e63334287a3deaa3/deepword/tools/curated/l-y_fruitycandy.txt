@@ -45,3 +45,463 @@ jujyfruits
 lemonheads
 chuckles
 spree
+
+[add]
+# Third pass: more flavors and versions of the big brands, gummy shapes, fruit snacks, sour candy, and fruity sweets from the UK, Australia, Canada, Mexico and Japan
+Sour Patch Kids Tropical
+Sour Patch Kids Extreme
+Sour Patch Kids Blue Raspberry
+Sour Patch Kids Berries
+Sour Patch Kids Strawberry
+Sour Patch Kids Lemonade Fest
+Sour Patch Kids Big Kids
+Swedish Fish Tropical
+Swedish Fish Mini Tropical
+Swedish Fish Assorted
+Swedish Fish Red
+Swedish Fish Sour
+Starburst Tropical
+Starburst Sour
+Starburst Gummies
+Starburst All Pink
+Starburst Swirlers
+Starburst Duos
+Starburst Original
+Starburst Very Berry
+Skittles Sweet Heat
+Skittles Smoothies
+Skittles Darkside
+Skittles Brightside
+Skittles Shriekers
+Skittles Littles
+Skittles Pop'd|skittles popd
+Skittles Dips
+Skittles Orchards
+Skittles Desserts
+Skittles Fruity Mix|skittles original
+Skittles Gummies Wild Berry
+Skittles Riddles
+Skittles Chewies
+Skittles Squishy Cloudz
+Airheads Xtremes|airheads xtreme belts
+Airheads Bites
+Airheads Gummies
+Airheads Mystery Flavor|white mystery airhead
+Airheads Paradise Blends
+Airheads Minis
+Airheads Xtremes Bites
+Airheads Pops
+Warheads Sour Chewy Cubes|warheads cubes
+Warheads Sour Twists
+Warheads Super Sour Spray
+Warheads Sour Jelly Beans
+Warheads Lil Worms
+Warheads Extreme Sour
+Warheads Smileys
+Warheads Ooze Chewz
+Toxic Waste Slime Licker
+Toxic Waste Nuclear Fizz
+Juicy Drop Gummies
+Juicy Drop Taffy
+Push Pop Jewel
+Ring Pop Gummies
+Ring Pop Puffs
+Mega Warheads
+Cry Baby Extra Sour Gumballs
+Cry Baby Tears
+Lemonheads and Friends
+Lemonhead Fruits|lemonheads fruits
+Cherry Lemonheads|cherry heads
+Grape Heads
+Appleheads
+Tropical Lemonheads
+Ju Ju Coins|jujucoins
+Hot Tamales Fierce
+Peeps Jelly Beans
+Sweethearts|conversation hearts
+Brach's Jelly Nougats
+Brach's Fruit Slices
+Brach's Mellowcreme Pumpkins|mellowcreme pumpkins
+Spice drops
+Lemon drops
+Cherry sours
+Sour lemon drops
+Sour apple rings
+Sour blue raspberry rings
+Watermelon rings
+Apple rings
+Sour peach rings
+Sour peach hearts
+Peach hearts
+Sour strawberry belts
+Rainbow belts
+Sour rainbow belts
+Sour gummy bears
+Sour gummy worms
+Sour gummy frogs
+Sour neon worms
+Neon worms
+Gummy snakes
+Giant gummy bear
+Giant gummy worm
+Gummy pizza
+Gummy burger
+Gummy hot dog
+Gummy sushi
+Gummy eyeballs
+Gummy brains
+Gummy fangs
+Gummy spiders
+Gummy bugs
+Gummy dinosaurs
+Gummy rings
+Gummy cherries
+Gummy strawberries
+Gummy watermelon slices
+Gummy bananas
+Gummy butterflies
+Gummy octopus
+Gummy fried eggs
+Gummy soda bottles
+Gummy sour cola bottles
+Gummy lips
+Gummy hearts
+Gummy rattlesnakes
+Gummy alligators
+Gummy dolphins
+Gummy penguins
+Gummy turtles
+Gummy unicorns
+Gummy army men
+Gummy cars
+Gummy rainbows
+Gummy trolls
+Gummy feet
+Gummy teddy bears
+Gummy mummies
+Gummy pumpkins
+Gummy candy canes
+Gummy bunnies
+Gummy chicks
+Gummy rings sour
+Gummy pineapples
+Gummy lemons
+Gummy oranges
+Gummy grapes
+Gummy blackberries
+Gummy raspberries
+Gummy peaches
+Gummy mangoes
+Gummy apples
+Gummy cubes
+Gummy cherry cola
+Fruit leather
+Fruit strips
+Fruit chews
+Fruit tape
+Fruit rolls
+Fruit snacks
+Annie's Bunny Fruit Snacks|bunny fruit snacks
+Mott's Medleys
+Gushers Tropical
+Fruit Roll-Ups Tropical Tie Dye
+Fruit by the Foot Berry Tie Dye
+Fruit String Thing
+Fruit Shapes
+Betty Crocker Fruit Snacks
+Scooby Doo Fruit Snacks
+Pokemon fruit snacks
+Mario fruit snacks
+Paw Patrol fruit snacks
+Shark Bites
+Kellogg's Fruit Snacks
+Tree Top fruit snacks
+Stretch Island fruit leather
+Bear Real Fruit Yoyos|bear yoyos
+Welch's Fruit Rolls
+Sour Punch Straws
+Sour Punch Bites
+Sour Punch Twists
+Sour Punch Rounds
+Sour Punch Blue Raspberry
+Sour Punch Strawberry
+Twizzlers Pull n Peel|pull n peel
+Twizzlers Nibs|nibs
+Twizzlers Rainbow
+Twizzlers Sweet and Sour Filled
+Twizzlers Gummies
+Twizzlers Cherry Bites
+Twizzlers Strawberry Twists
+Twizzlers Filled Twists
+Red licorice
+Strawberry licorice
+Cherry licorice
+Watermelon licorice
+Blue raspberry licorice
+Raspberry licorice
+Green apple licorice
+Licorice laces
+Licorice bites
+Australian licorice
+Kookaburra licorice
+Panda licorice
+Wiley Wallaby licorice
+Sour licorice
+Sour spray
+Sour powder
+Sour sticks
+Sour gummy rings
+Sour cherry gummies
+Sour watermelon gummies
+Sour peach gummies
+Sour fruit chews
+Sour hard candy
+Sour lollipop
+Sour sanded gummies
+Super sour candy
+Sour Strips
+Sweet Tarts Gummies
+SweeTarts Mini Chewy
+SweeTarts Hearts
+SweeTarts Rope Bites
+Pixy Stix Giant|giant pixy stix
+Bubble Yum
+Bazooka
+Hubba Bubba
+Trident Tropical Twist
+Extra Watermelon gum
+Bubblicious
+Bubblicious Watermelon Wave
+Dubble Bubble
+Gumballs
+Chiclets
+Freshen Up gum
+Carefree gum
+Ring Pop Watermelon
+Charms Sweet Pops
+Charms Fluffy Stuff
+Charms Squares
+Dum Dums Swirl
+Saf-T-Pops|saf t pops
+Chupa Chups Sour Infernals
+Melody Pops
+Lollipop rings
+Rainbow lollipops
+Sucker
+Jolly Pops
+Yum Earth Lollipops
+Zollipops
+Zolli drops
+Torie and Howard
+Kasugai Lychee
+Kasugai Muscat
+Kasugai Peach
+Kasugai Strawberry
+Hi Chew Bites
+Hi Chew Sours
+Hi Chew Dragonfruit
+Hi Chew Mango
+Hi Chew Strawberry
+Hi Chew Green Apple
+puccho|puchao
+Meiji Gummies
+Kajuu Gummy
+Kororo
+Pure Gummy|pure gummies
+Tsubu Gummy
+Fettuccine Gummy
+Meiji Fruit Gummy
+UHA Mikakuto
+Ramune candy
+Botan Rice Candy
+Sakuma Drops
+Konpeito
+Yuja candy
+Chinese haw flakes|haw flakes
+Hawthorn candy
+Tamarind candy
+Pulparindo Extra Picante
+Lucas Muecas
+Lucas Gusano
+Lucas Salsaghetti
+Lucas Skwinkles
+Skwinkles
+Rellerindos
+Pica Gomas
+Panditas
+Vero Rebanaditas
+Vero Pica Fresa
+Rockaleta
+Bubu Lubu
+Picafresa
+Winis
+Chaca Chaca
+Tarugos
+Banderillas
+Pulparindots
+Chamoy rings
+Chamoy peach rings
+Chamoy gummy bears
+Chamoy watermelon
+Chamoy mango
+Tajin candy
+Tamarindo
+Mango con chile
+Chili gummies
+Fruit jelly cups
+Konjac jelly
+Coconut jelly
+Lychee jelly
+Fruit gummies
+Fruittella Duo Stix
+Jelly Tots
+Randoms
+Fizzy cola bottles
+Fizzy dummies
+Fizzy belts
+Fizzy snakes
+Fizzy worms
+Fizzy fangs
+Fizzy blue bottles
+Fizzy peaches
+Fizzy strawberries
+Fizzy jelly beans
+Fizzy cherries
+Cherry lips
+Flying saucers
+Sherbet fountain
+Sherbet dip
+Sherbet lollies
+Rainbow drops
+Rhubarb and custard
+Pear drops
+Cola cubes|kola kubes
+Apple bonbon
+Rosy apples
+Pineapple chunks
+Drumstick lollies
+Chewits
+Starburst UK|opal fruits
+Tooty Frooties
+Spangles
+Polo Fruits
+Swizzels
+Squashies
+Double Lolly
+Maynards Sours
+Maynards Fizzy Wine Gums
+Sports Mixture
+Dolly Mixtures
+Jelly Bears
+Jelly Snakes
+Jelly worms
+Jelly rings
+Jelly sweets
+Jelly fruits
+Jelly slices
+Jelly crocodiles
+Natural Confectionery Company|ncc snakes
+Allens Snakes Alive
+Allens Red Frogs
+Allens Killer Pythons
+Allens Strawberries and Cream
+Allens Party Mix
+Sherbies
+Wizz Fizz
+Pascall Fruit Bursts
+Maynards Swedish Berries|swedish berries
+Sour Watermelon Slices
+Dare Real Fruit
+Dare Bear
+Big Foot gummies
+Haribo Sour S'ghetti|sour sghetti
+Haribo Peaches Sour
+Haribo Roulette|haribo mega roulette
+Katjes Grun Ohr Hase
+Katjes Yoghurt Gums
+Katjes Wunderland
+Trolli Sour Brite Eggs
+Trolli Sour Brite Octopus
+Trolli Peachie O's|peachie os
+Trolli Strawberry Puffs
+Trolli Gummi Burger
+Trolli Pizza
+Trolli Glowworms
+Trolli Playmobil
+Trolli Apple O's
+Trolli Squiggles
+Trolli Sour Crawlers Very Berry
+Albanese 12 Flavor Gummi Bears|albanese worlds best gummi bears
+Albanese Sour Gummi Worms
+Albanese Gummi Butterflies
+Albanese Sour Gummi Bears
+Black Forest Juicy Bursts
+Black Forest Organic Gummy Bears
+Black Forest Fruit Snacks
+Kervan gummies
+Vidal candies
+Vidal Jelly Watermelon
+Sugarfina
+Sugarfina Champagne Bears
+Kim's Magic Pop
+SmartSweets Sweet Fish
+SmartSweets Sour Blast Buddies
+SmartSweets Peach Rings
+Behave gummies
+Joyride candy
+Old fashioned stick candy
+Lifesavers Five Flavor|five flavor lifesavers
+Lifesavers Wild Berry
+Lifesavers Gummies Collisions
+Lifesavers Big Ring Gummies|big ring gummies
+Lifesavers Sours
+Pez
+Smarties Mega
+Smarties Double Lollies
+Smarties Pops
+Necco Wafers
+Laffy Taffy Stretchy and Tangy|stretchy and tangy laffy taffy
+Laffy Taffy Mini Bars
+Laffy Taffy Strawberry
+Laffy Taffy Grape
+Laffy Taffy Cherry
+Laffy Taffy Sour Apple
+Laffy Taffy Blue Raspberry
+Laffy Taffy Watermelon
+Laffy Taffy Mystery Swirl
+Taffy Town
+Sweet's taffy
+Pulled taffy
+Fruit taffy
+Johnny Apple Treats
+Peeps Sour Watermelon
+Strawberry Peeps
+Froot Loops gummies
+Nerds Clusters Very Berry
+Nerds Big Chewy
+Nerds Gummy Clusters Frosty
+Nerds Rainbow
+Nerds Grape and Strawberry|grape strawberry nerds
+Nerds Watermelon and Wild Cherry
+Nerds Surf n Turf
+Nerds Sour Big Chewy
+Wonka Gobstopper Chewy
+Wonka Everlasting Gobstopper|everlasting gobstopper
+Wonka Kazoozles
+Wonka Fruit Marvels
+Wonka Wacky Wafers
+Wonka Tart n Tinys|tart n tinys
+Wonka Runts Banana
+Wonka Shockers|shockers
+Bonkers candy
+Fruit Wrinkles
+Fruit Corners
+Jolly Rancher Jelly Beans
+Jolly Rancher Hard Candy Blue Raspberry
+Starburst Gummibursts
+Big League Chew Sour Apple|sour apple big league chew
+Big League Chew Grape
+Big League Chew Watermelon
+Gushers Strawberry Splash
+Gushers Mouth Mixers
+fun dip|lik m aid
