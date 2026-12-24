@@ -624,5 +624,7 @@
 {"area": "lowereast", "name": "East Broadway under the bridge", "at": [1674, 2, 4692, 93, 9]},
 {"area": "lowereast", "name": "Grand Street at the high school", "at": [1910, 2, 4151, 45, 9]},
 {"area": "lowereast", "name": "Engine 15 and Ladder 18, Broome and Pitt", "at": [2365, 1.8, 3990, -25, 17]},
+{"area": "villages", "name": "The old freight terminal over Houston Street, cut open where the tracks came in", "at": [-212, 2, 3782, 195, 16]},
+{"area": "villages", "name": "West 4th Street: stoops that turn along the wall", "at": [-78, 2, 2936, 320, 2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
