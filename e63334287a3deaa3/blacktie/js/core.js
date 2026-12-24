@@ -62,7 +62,8 @@
   // ------------------------------------------------------------------ settings (local to this browser)
   var SKEY = 'blacktie:settings';
   RP.settings = {
-    quality: null,             // 'low' | 'medium' | 'high' (null: picked on first run)
+    quality: null,             // 'low' | 'medium' | 'high' (null: never chosen, so render.js picks)
+    autoLow: false,            // Medium, picked by the game, was too slow in this browser (RP.R.watch): pick Low
     targeting: null,           // 'assistFull' | 'assistPartial' | 'freeAssist' | 'free'
     sens: 1, aimSens: 1, invertY: false, fov: 0, volume: 0.8, music: 0.4,
     blood: false,              // content toggle: off by default (hits show dust instead)

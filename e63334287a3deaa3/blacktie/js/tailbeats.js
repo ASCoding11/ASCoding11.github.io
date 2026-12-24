@@ -11,7 +11,11 @@
  *   walk    nothing to stand behind on the terrace but two people out walking: keep beside them
  *
  * tl.bt[id] is null (to come), 0 (now), 1 (well done), -1 (not), 2 (passed over: a start from a later step). A wrong one costs suspicion or
- * time (sus, tl.hot), never the mission. A checkpoint keeps the ones that are over (keep). All clocks are in seconds.
+ * time (sus, tl.hot), and counts: tl.w is the mistakes in hand, shown as crosses beside the meter. A right one takes one off. At one he looks
+ * round; at two he is wary, and you may not walk within WARY metres of him; at three (four on Easy) he is gone, and it is a retry. One slip is
+ * paid for once: a beat that fails because somebody noticed you is a mistake and not a notice as well (slip), what a mistake adds to the meter
+ * can't turn into a notice for a few seconds (tl.fair), and a shot or a fall that counts as a notice is not a mistake too. A checkpoint keeps
+ * the beats that are over (keep) and the count (m.own.w), which comes back as one at most. All clocks are in seconds.
  */
 (function () {
   'use strict';
@@ -21,9 +25,26 @@
   function flat(a, b) { return Math.hypot(a.x - b.x, a.z - b.z); }
   function own(m, id) { return m.tl.bt[id] === 0; }
   function begin(m, id, text, sub, say, d) { var tl = m.tl; tl.bt[id] = 0; tl.bT = 0; tl.bN = tl.n; tl.saw = 0; tl.live = [id, text, sub, m.step]; RP.HUD.objective(text, sub); if (say) RP.emit('sub', say, d || 4.5, true); }
-  function end(m, id, good, call, say) {
+  // ---- mistakes
+  var WHY = { paper: 'You left what he dropped', twin: 'You went after the wrong man', shade: 'He has told the others about you', door: 'You were not out of sight in time', cut: 'You fell behind at the corner', hail: 'Everybody turned to look', walk: 'Nobody else on the terrace but you' };
+  B.WARY = 10; B.full = function () { return RP.settings.difficulty === 'easy' ? 4 : 3; };
+  function count(m, id, good) {
+    var tl = m.tl, a = tl.him, full = B.full(); if (good) { if (tl.w > 0) { tl.w--; tl.note = RP.t('Well done: mistakes {n} of {m}', { n: tl.w, m: full }); tl.noteT = 4; } return; }
+    if (!(tl.bump > 0)) { tl.why2 = WHY[id]; tl.bump = 2.5; } tl.w++; tl.fair = G.time + 5; if (id === 'twin') tl.out = 0;
+    if (tl.w >= full) {
+      if (RP.Run.cpS && RP.Run.cpS.own) RP.Run.cpS.own.w = 1;
+      tl.line = 'He knows he is followed'; tl.good = false; tl.rise = true; if (a.mode !== 'wait') X.bolt(m, a); RP.Audio.ui('alert');
+      return RP.Run.lose('He knows he is followed', full === 4 ? 'That was the fourth mistake, and he is gone. Read the line under the goal: each choice you get right takes a mistake away.' : 'That was the third mistake, and he is gone. Read the line under the goal: each choice you get right takes a mistake away.');
+    }
+    tl.note = RP.t(tl.w > 1 ? 'Mistake {n} of {m}: he is wary, stay ten metres back' : 'Mistake {n} of {m}: he has sensed something', { n: tl.w, m: full }); tl.noteT = 6.5;
+    if (a.mode === 'walk') { a.mode = 'stop'; a.t = 0; a.stop = { stop: 1.5, look: 'back' }; a.from = a.yaw + Math.PI; a.glance = 12; }   // (stands a moment, then looks round: that look costs nothing)
+  }
+  // being noticed is what fails these two: then it is the mistake, and not one of the three notices as well
+  B.slip = function (m) { var tl = m.tl, id = own(m, 'door') ? 'door' : own(m, 'cut') && tl.garden ? 'cut' : ''; if (!id || tl.cold) return false; tl.why2 = id === 'door' ? WHY.door : 'You were seen in the garden'; tl.bump = 2.5; end(m, id, false); return true; };
+  function end(m, id, good, call, say, free) {
     var tl = m.tl; tl.bt[id] = good ? 1 : -1; tl.tip = ''; tl.gap = 0; if (!tl.mk) G.objPos = null; if (tl.ask && RP.Run.interact === tl.ask) RP.Run.interact = null; tl.ask = null;
     if (call) RP.emit('callout', call); if (say) RP.emit('sub', say, 4.2, true);
+    if (!free) count(m, id, good);
     if (!tl.cold && !m.losing) { var s = m.def.steps[m.step]; RP.HUD.objective(s.text, s.sub); }
   }
   // costs suspicion, said on the line under the meter; never enough by itself to be noticed
@@ -37,8 +58,8 @@
   B.setup = function (m, x, step, was) {
     X = x; var tl = m.tl, c; tl.bt = {}; tl.tip = ''; tl.bump = 0; tl.hot = false; tl.ask = null;
     IDS.forEach(function (id, i) { var k = was && was.b && was.b[id]; tl.bt[id] = i < LAST[step] ? k === 1 || k === -1 ? k : 2 : null; });
-    tl.list = tl.bt.paper === 1; tl.hot = tl.bt.shade === -1;
-    c = tl.twin = x.folk({ x: 3.5, z: -34.3, yaw: Math.PI }, { body: 'civm2', tint: x.RED }); c.brain = function (o, dt) { x.brain(m, c, dt); }; c.mode = 'wait'; tl.extras.push(c);
+    tl.list = tl.bt.paper === 1; tl.hot = tl.bt.shade === -1; tl.w = was && typeof was.w === 'number' && was.w > 0 ? 1 : 0; tl.note = ''; tl.noteT = 0; tl.fair = 0;
+    c = tl.twin = x.folk({ x: 3.5, z: -34.3, yaw: Math.PI }, { body: 'civm2', tint: x.RED }); c.brain = function (o, dt) { x.brain(m, tl.twin, dt); }; c.mode = 'wait'; tl.extras.push(c);
     c = tl.sitter = x.folk({ x: TAKEN.x - 0.35, z: TAKEN.z, yaw: Math.PI / 2 }, { body: 'civf2', tint: '#ead9c4' }); tl.extras.push(c);
     var L = [-12.4, -37.6, null, -1.57, -1.57], g = tl.shade = x.lookout(m, L), idle = g.brain; g.brain = function (o, dt) { shade(m, g, idle, dt); };
     if (step === 2 && tl.bt.twin === null) dress(m);
@@ -87,8 +108,9 @@
       var c = tl.twin;
       if (i > AT.stall && walking && !c.off) { c.off = true; tl.bT = 0; X.start(c, [{ x: -7, z: -39.6 }, { x: -16, z: -39.6 }, { x: -23, z: -40 }], 0, 1.55); c.glance = 99; }
       if (c.off) {
-        var q = flat(p.pos, c.pos), d = flat(p.pos, a.pos); if (p.pos.x < -11 && p.pos.z < -33 && q < 17 && c.pos.x < -13) end(m, 'twin', false, '', 'Radio: Right hand. That is the stand-in, and he is enjoying it. Ours went up the main street.');
-        else if (tl.bT > 9 && (p.pos.z < -38 && p.pos.x > -11 || d < 25 && d < q)) end(m, 'twin', true, 'Left hand. That is him'); else if (tl.bT > 40) end(m, 'twin', false);
+        var q = flat(p.pos, c.pos); if (p.pos.x < -11 && p.pos.z < -33 && q < 17 && c.pos.x < -13) end(m, 'twin', false, '', 'Radio: Right hand. That is the stand-in, and he is enjoying it. Ours went up the main street.');
+        else if (p.pos.z < -42.5 && p.pos.x > -9 || tl.bT > 26 && tl.clear && p.pos.x > -9) end(m, 'twin', true, 'Left hand. That is him');   // (up the main street after ours, or hanging back with him in sight)
+        else if (tl.bT > 40) { end(m, 'twin', false, '', '', true); bt.twin = 2; }   // (after neither: passed over)
       }
     }
 
@@ -107,16 +129,16 @@
     if (own(m, 'door')) {
       if ((tl.nook || tl.blend) && a.pos.x < 4 && flat(p.pos, a.pos) < 26) tl.saw += dt;
       if (flat(p.pos, TAKEN) < 1.5 && !(tl.scold > 0) && !tl.cross) { tl.cross = true; tl.scold = 4; tl.sitter.yaw = Math.atan2(p.pos.x - tl.sitter.pos.x, p.pos.z - tl.sitter.pos.z); RP.emit('sub', 'Townsperson: Do you mind? I live here!', 3.5, true); sus(m, 0.3, 'That doorway was taken'); }
-      if (i > AT.back) end(m, 'door', !tl.cross && tl.saw > 0.6 && tl.n === tl.bN, !tl.cross && tl.saw > 0.6 && tl.n === tl.bN ? 'He walked right past you' : '');
+      if (i > AT.back) { var hid = !tl.cross && tl.saw > 0.6; end(m, 'door', hid && tl.n === tl.bN, hid && tl.n === tl.bN ? 'He walked right past you' : '', '', hid && tl.n !== tl.bN); }
     }
 
     // ---- the lane, or the garden
     if (next && bt.cut === null && bt.door !== 0 && i >= AT.lane) { begin(m, 'cut', 'The lane, or the garden?', 'He has taken the lane. The garden on the right is shorter, but a lookout stands over it.', 'Radio: The lane, or the short way through the garden. The garden has a lookout. The lane has him.'); tl.told0 = m.looks[3].told; }
     if (own(m, 'cut')) {
       if (!tl.mk) G.objPos = tl.garden || p.pos.x > 7 || p.pos.z > -58 ? null : tl.mouth || (tl.mouth = new T.Vector3(8, W.ground(8, -62.8, W.terrainH(8, -62.8) + 1.4).y, -62.8));   // (where the lane begins)
-      if (p.pos.x > 5 && p.pos.x < 27 && p.pos.z > -57 && p.pos.z < -47) tl.garden = true;
+      if (p.pos.x > 5 && p.pos.x < 27 && p.pos.z > -57 && p.pos.z < -47 && !tl.garden) { tl.garden = true; tl.bN = tl.n; tl.told0 = m.looks[3].told; }
       var here = flat(p.pos, CAFE) < 9;
-      if (tl.garden && (m.looks[3].told && !tl.told0 || tl.n > tl.bN)) end(m, 'cut', false);
+      if (tl.garden && (m.looks[3].told && !tl.told0 || tl.n > tl.bN)) end(m, 'cut', false, '', '', tl.n > tl.bN);
       else if (tl.garden && here && i <= AT.crest) { tl.ahead = true; a.glance = 30; end(m, 'cut', true, 'You are ahead of him', 'Radio: Ahead of him. He only ever looks behind.'); }
       else if (!tl.garden && p.pos.x > 14) end(m, 'cut', true, 'Right behind him'); else if (i > AT.crest + 1 || here && i > AT.crest) end(m, 'cut', false);
     }
@@ -130,7 +152,7 @@
     if (own(m, 'hail')) {
       w = tl.crier; w.yaw = RP.M.approachAngle(w.yaw, Math.atan2(p.pos.x - w.pos.x, p.pos.z - w.pos.z), 4, dt); if (!tl.mk) G.objPos = w.pos;
       ask(m, 'Answer quietly', w.pos, 2.6, function () { end(m, 'hail', true, '', 'Townsperson: The man from the lemon stall! Of course. Forgive me.'); });
-      if (bt.hail === 0 && tl.bT > 10) { sus(m, 0.35, 'Everybody turned to look'); end(m, 'hail', false, '', 'Townsperson: YOU! IN THE SUIT! Now he is deaf as well.'); }
+      if (bt.hail === 0 && tl.bT > 14) { sus(m, 0.35, 'Everybody turned to look'); end(m, 'hail', false, '', 'Townsperson: YOU! IN THE SUIT! Now he is deaf as well.'); }
     }
 
     // ---- open stone, and two people out for a walk
@@ -138,14 +160,18 @@
       tl.pair = G.civilians.filter(function (e) { return e.talk && e.state === 'idle' && Math.hypot(e.pos.x - 44, e.pos.z + 39.6) < 2; });
       if (tl.pair.length < 2) bt.walk = 2; else begin(m, 'walk', 'Keep beside the two walking', 'There is nothing else to hide behind up here, and he will look round.', 'Radio: Bare stone from here on. Those two are out for a walk. So are you.');
     }
+    // (he stands about at the terrace, his back to you, until you have had time to get there: a caller ignored is not the walkers missed as well)
+    if (i === AT.terrace && a.pos.x > 40 && a.mode === 'stop' && a.t < 0.9 && (tl.hold || 0) < 36 && (own(m, 'hail') || own(m, 'walk') && tl.saw < 2.5 && tl.bT < 22 || bt.walk === null && bt.hail !== null && bt.hail !== 2)) { tl.hold = (tl.hold || 0) + dt; a.t = Math.min(a.t, 0.6); }
     // (they set off when you join them, or without you; only those two will do, and only walking)
     var by = tl.pair && bt.walk !== 2 ? Math.min(flat(p.pos, tl.pair[0].pos), flat(p.pos, tl.pair[1].pos)) : 99;
-    if (bt.walk !== null && tl.pair && bt.walk !== 2 && !tl.strolling && (by < 2.6 || tl.bT > 9 || bt.walk !== 0)) {
+    if (bt.walk !== null && tl.pair && bt.walk !== 2 && !tl.strolling && (by < 2.6 || tl.bT > 17 || bt.walk !== 0)) {
       tl.strolling = true; tl.pair.forEach(function (e, n) { e.talk = false; e.brain = function (o, s) { X.brain(m, e, s); }; X.start(e, [{ x: 50.5, z: -39.8 + n * 1.5 }], 0, 1.2); e.glance = 99; });
     }
+    tl.join = own(m, 'walk') && by < 9;   // (sent to the two walking, who stand a few metres from him: going up to them is not walking up behind him, tail.js)
     if (own(m, 'walk')) {
       if (tl.strolling && tl.blend && by < 2.8) tl.saw += dt;
       if (tl.saw > 2.5) end(m, 'walk', true, 'Three friends out walking');
+      else if (tl.n > tl.bN) end(m, 'walk', false, '', '', true);   // (noticed on the way to them: that is paid for already)
       else if (i > AT.terrace + 1 || tl.bT > 24) { if (tl.clear && flat(p.pos, a.pos) < 34) sus(m, 0.25, 'Nobody else on the terrace but you'); end(m, 'walk', false, '', 'Radio: One man alone on an empty terrace. He will remember that.'); }
     }
   };
