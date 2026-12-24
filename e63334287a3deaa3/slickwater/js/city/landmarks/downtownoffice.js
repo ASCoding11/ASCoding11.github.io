@@ -303,7 +303,7 @@
   }
   // the ordinary ones: a kind of front, a wall colour, the height (a low house gets its shops from the streets' part, a tall one a street floor of its own)
   var MADE = {}; function rest(kind, wall, h) {
-    var b = h > 55, key = kind + wall + b; if (MADE[key]) return MADE[key]; var f = kind === 'glass' ? c(wall, '#b9c6cb', { fh: 3.1, h: 2.5, sill: 0.35 }) : kind === 'stone' ? old(wall) : kind === 'brick' ? old(wall, { tex: 'brickbuff', bay: 2.3, w: 1.15, fh: 3.8, h: 2.15 }) :
+    var b = h > 55; if (kind === 'glass') wall = { '#8b9aa0': '#84898c', '#9aa7a9': '#a3a5a3', '#6f7d84': '#6a6f73', '#9aa6a0': '#9ca09c' }[wall] || wall; var key = kind + wall + b + (kind === 'glass' ? Math.round(h) % 3 : ''); if (MADE[key]) return MADE[key]; var gq = Math.round(h) % 3, f = kind === 'glass' ? (gq === 0 ? c(wall, '#b9c6cb', { fh: 3.1, h: 2.5, sill: 0.35, mu: '#5b6164' }) : gq === 1 ? v(wall, '#8f9496', 3.6, 2.6, { fh: 3.05, h: 2.05, sill: 0.55, n: 2, px: 2, dep: 0.2, jw: 1.8, jh: 1.5 }) : g(wall, 3, 2.1, 3.05, 1.95, { tex: 'stucco', px: 2, jw: 1.5, jh: 3.05, mu: '#3a3e41' })) : kind === 'stone' ? old(wall) : kind === 'brick' ? old(wall, { tex: 'brickbuff', bay: 2.3, w: 1.15, fh: 3.8, h: 2.15 }) :
       kind === 'flats' ? g(wall, 3.1, 1.9, 2.95, 1.65, { tex: 'brickbuff' }) : kind === 'slit' ? g(wall, 3.4, 0.6, 4.2, 2.6, { tex: 'brickbuff', px: 2 }) : kind === 'deck' ? g(wall, 6.2, 5.6, 3.05, 1.75, { tex: 'stucco', gl: '#2c2e2e', n: 1, dep: 0.9, bl: 0, fr: 0, lit: 1 }) : r(wall, 1.6, 3.7, 1.8);
     return MADE[key] = [f, p(kind === 'stone' || kind === 'glass' || kind === 'deck' ? wall : '#bcb29e', 'stone'), kind === 'deck' ? f : lob(kind === 'glass' || kind === 'white' || kind === 'stone' ? wall : '#a9a08e', b ? 4.6 : 3.8), kind === 'deck' ? 3.05 : b ? 7 : 4.6, kind === 'stone' || kind === 'brick' ? { cor: 1 } : {}];
   }
@@ -334,13 +334,13 @@
     bway250: [v('#b9bab3', '#5e6669', 1.6, 1.1), p('#b9bab3'), lob('#7a7f7f'), 7],                                               // guess
     broad55: [v('#c0bbae', '#5a5a55', 1.6, 1.05), p('#c0bbae'), lob('#8b867b'), 7],                                              // guess
     water175: [r('#9c8f80', 1.55, 3.9, 1.9), p('#9c8f80', 'stone'), lob('#6d6459'), 9, { west: c('#6d8494', '#a9c0cf') }],        // air: ribbons east, glass west
-    west85: [g('#8f7966', 3.4, 2, 3, 1.7, { tex: 'brickbuff' }), p('#a8957f', 'stone'), lob('#a8957f'), 8],                      // air (dark brown), the rest guess
+    west85: [r('#675347', 1.9, 3, 1.75, { mu: '#7f8587' }), p('#675347', 'stone'), lob('#6d584b'), 8],                      // photo: brown panels, silver strips of windows
     pine88: [g('#deded8', 8.5, 7.8, 4.1, 2.35, { tex: 'stucco', n: 5, dep: 0.5, gl: '#b4c6cc' }), p('#deded8'), lob('#deded8', 8.5), 9],   // air: white, seven bays of ribbon windows a side
     maiden33: [g('#a59788', 2.7, 1.25, 3.85, 2, { tex: 'brickbuff' }), p('#bba68a', 'brickbuff'), lob('#9d8268', 5.4), 9, { teeth: 1 }], // air; the battlements from its record
     water130: [r('#878983', 1.6, 3.75, 1.9), p('#878983'), lob('#5d605b'), 7],                                     // air
     whitehall33: [c('#33474f', '#7f9aa4'), p('#3b4d55'), lob('#6e5b56', 4), 9],                                                  // air: dark blue-green mirrors
     water77: [r('#303436', 1.6, 3.9, 2.1, { mu: '#1d2022' }), p('#303436'), lob('#303436', 8), 7, { plane: 1 }],                  // air
-    liberty10: [g('#bfae93', 3.2, 2, 2.95, 1.75, { tex: 'brickbuff' }), p('#cbbda5', 'stone'), lob('#cbbda5'), 7],              // air (colour)
+    liberty10: [g('#8d6d60', 3.2, 2.1, 2.95, 1.9, { tex: 'brick', mu: '#2c2f31', px: 2 }), p('#b9ad98', 'stone'), lob('#b9ad98'), 7],              // air, and a street photo of 2025: pinkish red brick, pale stone bands, dark windows
     wall100: [v('#d2cfc4', DK, 6.2, 5.2, { n: 4, dep: 0.8 }), p('#d2cfc4'), lob('#d2cfc4', 6.2), 9],                              // air: white piers, black glass
     water180: [c('#454d4f', '#8a979b'), p('#d6d6d0'), lob('#6d7373', 4), 8, { crown: 4 }],                                      // air: dark glass under a white band
     wall110: [v('#c4c0b4', '#515a5e', 3.1, 2.3, { n: 2 }), p('#c4c0b4'), lob('#9b978c'), 7],                                     // guess
@@ -363,7 +363,7 @@
     fulton114: [c('#5c6e7a', '#9fb2bf', { fh: 3.2, h: 2.9 }), p('#66767f'), lob('#66767f', 3.1), 8], william15: [c('#4a5358', '#93a3ab', { fh: 3.1, h: 2.8 }), p('#4a5358'), lob('#4a5358', 3.1), 8],
     parkrow25: [v('#b9bab8', '#4b5257', 2.3, 1.55, { fh: 3.4, h: 2.7, sill: 0.35, gl: '#aebcc4' }), p('#8f9292', 'stone'), lob('#b9bab8'), 9],   // an open street photo (pairs.json 20): thin light strips, dark glass
     river2: [g('#b8a78f', 3.1, 2.2, 3, 1.9, { tex: 'brickbuff' }), p('#c5b69f', 'stone'), lob('#c5b69f'), 7],                    // air (colour)
-    john99: [g('#a9a698', 3, 1.9, 3.7, 2.1), p('#a9a698', 'stone'), lob('#8f8c80'), 7],                                          // air (colour)
+    john99: [v('#9d978a', '#3d3d3e', 2.95, 1.75, { tex: 'stone', fh: 3.75, h: 2.1, sill: 0.8, px: 2, dep: 0.35, mu: '#3d3d3e' }), p('#9d978a', 'stone'), lob('#8f897c', 3.6), 7],   // photos: limestone piers, dark ribbed metal between the windows
     // the older towers, and the houses of Battery Park City
     greenwich125: [c('#8fa2ac', '#c3d2da', { fh: 3.3, h: 3.1 }), p('#c3c4bf'), lob('#8b9aa2', 3.1), 9, { fins: 1 }],   // rounded corners and two white walls over its roof: the State's air photo of 2024; the glass is a guess
     washington111: [c('#66727a', '#a5b3bb', { fh: 3.2, h: 2.9 }), p('#66727a'), lob('#66727a', 3.1), 8],   // guess
@@ -422,7 +422,7 @@
     bridge1: [g('#938273', 3.3, 2.1, 2.8, 1.5, { tex: 'brickbuff' }), p('#9b7a5e', 'brickbuff'), lob('#87694f'), 4],   // guess: Southbridge Towers, all four
     fulton1941: [g('#957e70', 3.1, 1.9, 2.9, 1.6, { tex: 'brickbuff' }), p('#a0755a', 'brickbuff'), lob('#8d654c'), 5],   // guess
     // the rest, by year and use (tools/landmarks/downtown/rest.py)
-    pine18: rest('stone', '#b3a78f', 86),   // 18 Pine Street, 1928: guess
+    pine18: [g('#b0a49d', 2.7, 1.2, 3.6, 2, { tex: 'brickbuff', px: 2 }), p('#b8afa6', 'stone'), lob('#b8afa6', 4.4), 9],   // photo: pinkish white brick, small single windows
     broadway343: rest('flats', '#b9ab95', 70),   // 343 Broadway, 2005: guess
     west71: rest('brick', '#a98f74', 78),   // 71 West Street, 1926: guess
     dutch9: rest('stone', '#bdb29c', 124),   // 9 Dutch Street, 1930: guess
@@ -432,24 +432,24 @@
     beekman52: rest('white', '#b7a58d', 46),   // 52 Beekman Street, 1968: guess
     lafayette76: rest('stone', '#bdb29c', 78),   // 76 Lafayette Street, 1920: guess
     broad102: rest('stone', '#9aa6a0', 85),   // 102 Broad Street, year unknown: colour seen
-    washington99: rest('glass', '#8b9aa0', 138),   // 99 Washington Street, 2012: guess
-    hanoversqu3: rest('stone', '#bdb29c', 90),   // 3 Hanover Square, 1926: guess
+    washington99: [v('#54575b', '#74787b', 3.5, 2.1, { fh: 3, h: 1.75, sill: 0.7, dep: 0.25, jw: 1.75, jh: 1.5, mu: '#2b2d30' }), p('#54575b'), lob('#4b4e52', 5.2), 8],   // photos: dark grey metal, the windows in upright strips
+    hanoversqu3: [g('#aaa69b', 3.1, 1.5, 3.7, 2.15, { px: 2, py: 2, dep: 0.4, jw: 1.55, jh: 0.9 }), p('#aaa69b', 'stone'), lob('#a29e93', 4.4), 6.5, { cor: 1, belt: [6.4] }],   // photo of its front door: pale limestone, a carved band over the shops; higher up a guess
     exchange40: rest('stone', '#bdb29c', 81),   // 40 Exchange Place, 1902: guess
     wall37: rest('stone', '#c5bfb0', 100),   // 37 Wall Street, 1904: guess
     william161: rest('white', '#c4c1b6', 84),   // 161 William, 1951: guess
-    broad50: rest('stone', '#c6baa1', 75),   // 50 Broad Street, 1913: colour seen
-    leonard91: rest('flats', '#b5a58f', 64),   // 91 Leonard Street, 2018: guess
+    broad50: [g('#b0a48f', 3.1, 2.1, 3.75, 1.95, { n: 2, py: 2, dep: 0.35, jw: 1.4, jh: 0.75 }), p('#b0a48f', 'stone'), lob('#a89c87', 5.6), 14, { cor: 1, belt: [7.4, 14.2], arches: 1 }],   // photos: limestone, windows in pairs, two carved belts, arched top floors
+    leonard91: [g('#444347', 3.3, 2.3, 2.95, 1.85, { tex: 'brick', px: 3, mu: '#9b9fa1' }), p('#4a494d', 'brick'), lob('#444347', 5), 5, { wings: [0.3, c('#8f9496', '#bcc8cd', { fh: 2.95, h: 2.35, sill: 0.45, bay: 1.7, w: 1.6 })] }],   // photo: charcoal brick between two wings of glass
     ann26: rest('glass', '#9aa6a0', 110),   // 26 Ann Street, 2016: colour seen
     duane117: rest('white', '#bab6a8', 57),   // 117 Duane Street, 1954: colour seen
     fulton56: rest('flats', '#9aa6a0', 87),   // 56 Fulton Street, 2015: colour seen
-    stone8: rest('glass', '#6f7d84', 126),   // 8 Stone Street, 2007: guess
+    stone8: [g('#aeaca5', 2.9, 1.25, 3, 1.8, { jw: 1.45, jh: 3, px: 2 }), p('#aeaca5', 'stone'), lob('#9b9992', 5.4), 9],   // photo: pale stone, one narrow window a room
     maidenlane15: rest('stone', '#bdb29c', 80),   // 15 Maiden Lane, 1908: guess
     water6: rest('glass', '#9aa6a0', 107),   // 6 Water Street, 2015: colour seen
     maidenlane151: rest('glass', '#6b7376', 91),   // 151 Maiden Lane, 2016: colour seen
     washington140: rest('stone', '#cdcac0', 70),   // 140 Washington Street, 1931: colour seen
     cparkrow33: [c('#4a4a45', '#a7b1ad', { bay: 2.2, w: 2.05, fh: 3.5, h: 3.1 }), p('#3f423f'), lob('#4a4a45', 4.4), 8],   // the same photo: bronze glass, big crosses in the top floors
     cliff15: rest('glass', '#b39a78', 100),   // 15 Cliff Street, 2000: colour seen
-    william169: rest('glass', '#8d7763', 104),   // 169 William Street, 2013: colour seen
+    william169: [v('#74503f', '#46525a', 3.4, 2.75, { tex: 'brick', fh: 3, h: 2.2, sill: 0.5, n: 2, px: 2, py: 2, mu: '#46525a', dep: 0.25 }), p('#74503f', 'brick'), lob('#5f6468', 5.1), 7],   // photos: brown-red brick piers, slate-blue metal round pairs of windows
     broadway170: rest('stone', '#bab6a8', 79),   // 170 Broadway, 1903: colour seen
     battery70: rest('flats', '#a68c78', 41),   // 70 Battery Place, 2006: guess
     whitehall39: rest('flats', '#6b7376', 69),   // 39 Whitehall Street, 1985: colour seen
@@ -476,7 +476,7 @@
     beaver76: rest('stone', '#92695a', 92),   // 76 Beaver Street, 1931: colour seen
     northend455: rest('flats', '#bab6a8', 42),   // 455 North End Avenue, 1998: colour seen
     lot: rest('brick', '#92695a', 27),   // no lot, year unknown: colour seen
-    front161: rest('glass', '#8b9aa0', 99),   // 161 Front Street, 2012: guess
+    front161: [v('#50545b', '#b4b7b6', 4.1, 2.9, { fh: 2.95, h: 2.2, sill: 0.4, n: 2, px: 2, jw: 2, jh: 1.5, mu: '#b4b7b6', dep: 0.2 }), p('#50545b'), lob('#50545b', 4.6), 5],   // photo: dark panels, strips of windows with pale slabs
     park19: rest('flats', '#a68c78', 89),   // 19 Park Place, 2013: guess
     lotn2: rest('stone', '#c0b299', 59),   // no lot, year unknown: colour seen
     john24: rest('white', '#6b7376', 82),   // 24 John Street, 1952: colour seen
@@ -484,7 +484,7 @@
     lafayette38: rest('white', '#c4c1b6', 33),   // 38 Lafayette Street, 1968: guess
     maidenlane83: rest('white', '#8d7763', 48),   // 83 Maiden Lane, 1958: colour seen
     william90: rest('flats', '#8d7763', 50),   // 90 William Street, 1967: colour seen
-    broad41: rest('brick', '#a08672', 51),   // 41 Broad Street, 1929: guess
+    broad41: [g('#928a7a', 3.6, 1.6, 3.85, 2, { px: 2, py: 2, jw: 1.5, jh: 0.7 }), p('#928a7a', 'stone'), g('#928a7a', 7.4, 2.4, 14, 8.6, { sill: 1.2, px: 3, py: 5, dep: 0.6, jw: 1.5, jh: 0.7, lit: 2.5 }), 14, { cor: 1, belt: [21.9], row: [22.9, 33.6] }],   // photos: limestone, a plain high foot, a row of columns over three floors
     trinity96: rest('white', '#6b7376', 47),   // 96 Trinity Place, 1958: colour seen
     leonard40: rest('white', '#b8b1a2', 31),   // 40 Leonard Street, 2006: guess
     trinity90: rest('white', '#9aa6a0', 63),   // 90 Trinity Place, 1973: colour seen
@@ -603,12 +603,17 @@
         if (o.cor && !small && Math.abs(L.area(P)) > 0.4 * A0 && y1 > 24) k.cornice(P, y1 - 1, [[0, 0], [0.3, 0.2], [0.8, 0.7], [0.8, 1.1], [0, 1.2]], t[1]);
         if (o.teeth && Math.abs(y1 - main) < 0.1) { var w = L.wound(P), n2 = w.length, j; for (j = 0; j < n2; j += 2) { var a = [w[j], w[j + 1]], b = [w[(j + 2) % n2], w[(j + 3) % n2]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.round(l / 3.4)), h; for (h = 0; h < m; h++) { var f = (h + 0.5) / m; k.at(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(-(b[1] - a[1]), b[0] - a[0])); k.box(0, 0, Math.min(1.8, l * 0.6), 0.7, y1, y1 + 2.4, t[1], { plain: true }); } } k.at(); }
       });
+      var LP = L.wound(d.l[Math.min(1, d.l.length - 1)][2]), LN = LP.length; if (o.wings) for (var wi = 0; wi < LN; wi += 2) { var wa = [LP[wi], LP[wi + 1]], wb = [LP[(wi + 2) % LN], LP[(wi + 3) % LN]], wl = Math.hypot(wb[0] - wa[0], wb[1] - wa[1]); if (wl < 24) continue; k.at((wa[0] + wb[0]) / 2, (wa[1] + wb[1]) / 2, Math.atan2(wb[1] - wa[1], wa[0] - wb[0])); [-1, 1].forEach(function (e) { var ww = wl * o.wings[0]; k.box(e * (wl - ww) / 2, 0.35, ww, 0.9, 5, d.l[0][1] - 1, o.wings[1]); }); k.at(); }   // wings of glass standing out of the longer fronts
       if (o.fins) { k.at(); [-4.6, 4.2].forEach(function (x) { k.box(d.c[0] + x, d.c[1], 0.8, 18, d.l[1][1] - 0.5, d.l[1][1] + 4, t[1], { plain: true }); }); }
       k.flood = null;
     }, detail: function (k) {
       var P = L.wound(d.l[0][2]), F = [], q, m; for (q = 0; q < P.length; q += 2) { m = (q + 2) % P.length; F.push({ a: [P[q], P[q + 1]], b: [P[m], P[m + 1]], w: Math.hypot(P[m] - P[q], P[m + 1] - P[q + 1]) }); }   // doors in the middle of the longest walls, one a side
       F.sort(function (a, b) { return b.w - a.w; }); F = F.filter(function (f, n) { return !F.slice(0, n).some(function (g) { return ((g.b[0] - g.a[0]) * (f.b[0] - f.a[0]) + (g.b[1] - g.a[1]) * (f.b[1] - f.a[1])) / g.w / f.w > 0.8; }); });
       F.slice(0, 3).forEach(function (f) { if (f.w < 9) return; var i, dx = (f.b[0] - f.a[0]) / f.w, dz = (f.b[1] - f.a[1]) / f.w; k.at((f.a[0] + f.b[0]) / 2, (f.a[1] + f.b[1]) / 2, Math.atan2(dz, -dx)); k.box(0, 1.1, 7, 2.2, 3.7, 4.05, t[1], PU); for (i = -1; i < 2; i++) { k.box(i * 1.9, 0.1, 1.75, 0.2, 0, 3.6, 'fwIr', PU); [-0.42, 0.42].forEach(function (u) { k.quad([i * 1.9 + u - 0.37, 0.12, 0.22], [i * 1.9 + u + 0.37, 0.12, 0.22], [i * 1.9 + u + 0.37, 2.6, 0.22], [i * 1.9 + u - 0.37, 2.6, 0.22], 'winBig'); }); k.quad([i * 1.9 - 0.79, 2.75, 0.22], [i * 1.9 + 0.79, 2.75, 0.22], [i * 1.9 + 0.79, 3.5, 0.22], [i * 1.9 - 0.79, 3.5, 0.22], 'winBig'); } });
+      if (o.belt || o.row || o.arches) { k.at(); (o.belt || []).forEach(function (y) { k.cornice(P, y, [[0, 0], [0.25, 0.1], [0.25, 0.7], [0.6, 0.9], [0.6, 1.15], [0, 1.25]], t[1]); });
+        for (q = 0; q < P.length; q += 2) { m = (q + 2) % P.length; var fl = Math.hypot(P[m] - P[q], P[m + 1] - P[q + 1]), fd = Math.atan2(P[m + 1] - P[q + 1], P[q] - P[m]), fi; if (fl < 9) continue; k.at((P[q] + P[m]) / 2, (P[q + 1] + P[m + 1]) / 2, fd);
+          if (o.row && fl > 26 && Math.sin(fd) < -0.6) { var rn = Math.floor((fl - 5) / 3.6); for (fi = 0; fi <= rn; fi++) k.column((fi - rn / 2) * 3.6, 0.15, 0.62, o.row[0], o.row[1], t[1], { n: 10 }); k.box(0, 0.25, rn * 3.6 + 2, 1.5, o.row[1], o.row[1] + 1.1, t[1], PU); k.box(0, 0.25, rn * 3.6 + 2, 1.5, o.row[0] - 0.5, o.row[0], t[1], PU); }
+          if (o.arches) { var an = Math.floor(fl / 3.1), at = d.l[2][1] - 1.4; for (fi = 0; fi < an; fi++) { var ax = (fi - (an - 1) / 2) * 3.1, R = [], ai; for (ai = 0; ai <= 8; ai++) R.push([ax + Math.cos(ai * Math.PI / 8) * 1.1, at - 1.4 + Math.sin(ai * Math.PI / 8) * 1.1, 0.1]); k.poly([[ax - 1.1, at - 4.6, 0.06], [ax + 1.1, at - 4.6, 0.06]].concat(R.map(function (v2) { return [v2[0], v2[1], 0.06]; })), 'fwIr'); k.tube(R, 0.16, 4, t[1]); k.box(ax, 0.3, 2.5, 0.7, at - 4.9, at - 4.6, t[1], PU); } } } k.at(); }
       k.at(); if (o.plane) plane(k, d.c[0] - 20, d.c[1] + 8, d.l[0][1]);
     } });
   });

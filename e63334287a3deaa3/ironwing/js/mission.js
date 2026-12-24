@@ -1,6 +1,6 @@
 /* WWII: Ironwing mission runner. A mission is data plus a few functions, registered with IW.missions.register({ id, num,
    title, kind, line, mood, briefing: [...], strike (true: the way back out after rearming is cut, flight.js), teach ('rockets': hud.js says how to fire them), loadout: { bombs, rockets }, build(M), setup(M, cp, data), step?(M, dt),
-   par (seconds the time still earns points for, debrief.js; none: no points for time), medals: [{ text, ok(stats, M) }] x3 }). `build` lays out the world (islands, airfields, ships, targets); `setup`
+   par (seconds the time still earns points for, debrief.js; none: no points for time), medals: [{ text, ok(stats, M) }] x3, plus: the same, one more way to a bronze }). `build` lays out the world (islands, airfields, ships, targets); `setup`
    places the player for a checkpoint and starts the script. The script uses M.obj(id, text, { optional, marker,
    count }), M.done(id), M.lose(id), M.when(cond, fn), M.after(sec, fn), M.say(who, text), M.checkpoint(n, data),
    M.fail(reason) and M.complete(). again(): where a flight begins that follows a failure without a checkpoint; verdict(): what the results say beside the medal, { held: nothing was stopped, say, vars }. Three medal goals: all for gold, two silver, one bronze. Copy a file in missions/
@@ -84,7 +84,8 @@
     M.finished = true;
     const s = M.stats, shut = !IW.unlocked('scramble'); s.time = M.time;
     const crit = M.def.medals.map(m => ({ text: m.text, ok: !!m.ok(s, M) })), n = crit.filter(c => c.ok).length;
-    const medal = n === 3 ? 'gold' : n === 2 ? 'silver' : n === 1 ? 'bronze' : '';
+    const plus = !n && M.def.plus && { text: M.def.plus.text, ok: !!M.def.plus.ok(s, M) }; if (plus) crit.push(plus);      // another way to the bronze: only for somebody who met none of the three
+    const medal = n === 3 ? 'gold' : n === 2 ? 'silver' : n === 1 || plus && plus.ok ? 'bronze' : '';
     if (M.def.daily) { const score = M.score = IW.debrief.score(M.def, s, n), was = IW.daily.keep(score.total, medal); IW.persist(); IW.emit('missionComplete', { crit, medal, stats: s, score, was, verdict: null, opened: false }); return; }      // (kept by day, js/missions/daily.js)
     const rec = IW.save.missions[M.def.id] = IW.save.missions[M.def.id] || {};
     const rank = { '': 0, bronze: 1, silver: 2, gold: 3 };
@@ -122,6 +123,7 @@
       if (P.grounded) { start.addScaledVector(f, 900 + i * 60); start.y = 380 + i * 20; }
       start.addScaledVector(side, sl[0]);
       const w = IW.units.spawnPlane({ kind: P.jet ? 'jet' : 'fighter', team: 'blue', role: 'fighter', pos: start, dir: f, leader: P, slot: sl, tag: 'wing', name: o && o.name || ['Hale', 'Okoro', 'Brandt', 'Ruiz'][i], skill: 1.1, hpK: 1.6, tough: 0.45 });      // tough: they hold enemies off you, so they must last
+      if (w.name === 'Hale') M.flags.haleDown = 0;      // (story.js asks)
       w.speed = P.grounded ? 120 : Math.max(120, P.vel.length()); out.push(w);
     }
     return out;
@@ -174,7 +176,7 @@
     if (v.uid) M.killed.add(v.uid);
     const what = IW.t(NAMES[NAMES[v.role] && v.role !== 'fighter' ? v.role : v.kind] || (v.isPlane ? 'aircraft' : v.kind)), say = (s, ally, who) => IW.hud.feed(IW.t(s, { what, who: IW.t(who || '') }), ally);
     if (v.team === 'blue') {
-      if (v.tag === 'wing') { M.stats.wingLost++; say('{who} is down', true, v.name); M.say(v.name, 'I\'m hit, I\'m going in!'); }
+      if (v.tag === 'wing') { M.stats.wingLost++; if (v.name === 'Hale') M.flags.haleDown = 1; say('{who} is down', true, v.name); M.say(v.name, 'I\'m hit, I\'m going in!'); }
       else if (v.isShip) say('We lost a {what}', true);
       else if (v.isGround) say('Base hit: {what}', true);
       else if (v.isPlane && v.name) say('{who} is down', true, v.name);      // one of the aircraft you are escorting

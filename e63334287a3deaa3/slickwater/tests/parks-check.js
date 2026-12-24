@@ -31,6 +31,8 @@ const WAYS = {
   theater: [34.1, -2856.2, -2.702, 420, r => r.max > 7.6 && r.d > 14 && r.d < 20], drum: [5, -2880, 0.81, 420, r => r.max < 0.6 && r.d < 22],
   // the tilted field: in from the river side, under it and into the cottage; over that passage on the grass
   tunnel: [-14, 5421, 1.5708, 460, r => r.max < 1.1 && r.d > 27], overtunnel: [4, 5425.5, 3.1416, 220, r => r.max > 4 && r.end > 4 && r.d > 5],
+  // Greenacre: in under the gateway from the street and on toward the falls
+  greenacre: [1290.6, -488, 3.1416, 240, r => r.max < 0.8 && r.d > 7],
   // the zoo: along under the vines; from the court up the steps to the sea lions' pool, which stops you
   zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
   // the Arsenal: up the front steps to the door, which stops you

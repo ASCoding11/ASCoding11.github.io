@@ -1247,13 +1247,14 @@
     h += '<div class="row"><div class="grow"><div class="nm">' + tr('Buy by stepping on pads') + '</div><div class="ds">' + tr(touchUI() ? 'Off: tap USE on a pad to buy. Big buildings always ask first.' : 'Off: press E on a pad to buy. Big buildings always ask first.') + '</div></div>' + seg('walk', [[true, 'On'], [false, 'Off']]) + '</div>';
     h += '<div class="row"><div class="grow nm">' + tr('Language') + '</div><div data-lang-toggle></div></div>';
     h += '</div><div class="sec"><h3>' + tr('Your save') + '</h3><p class="note">' + tr('Saved in this browser. Copy the code to move it to another one.') + '</p>';
-    h += '<textarea id="sCode" spellcheck="false" placeholder="' + tr('Paste a save code here') + '"></textarea><div class="acts" style="margin-top:6px">' + btn(tr('Copy save code'), 'exp', null, null, 'ghost') + btn(tr('Load code'), 'imp', null, null, 'ghost') + btn(tr('Reset everything'), 'reset', null, null, 'red') + '</div></div>';
+    h += '<textarea id="sCode" spellcheck="false" placeholder="' + tr('Paste a save code here') + '"></textarea><div class="acts" style="margin-top:6px">' + btn(tr('Copy save code'), 'exp', null, null, 'ghost') + btn(tr('Load code'), 'imp', null, null, 'ghost') + btn(tr('Reset everything'), 'reset', null, null, 'red') + '</div>' + T.oldGames(store, 'btn ghost') + '</div>';
     h += '<div class="sec help kbonly"><h3>' + tr('Controls') + '</h3><p class="note"><kbd>W A S D</kbd> ' + tr('walk or drive') + ' · <kbd>Shift</kbd> ' + tr('run') + ' · <kbd>Space</kbd> ' + tr('jump, or drift in a car') + ' · <kbd>E</kbd> ' + tr('use, hold to work') + ' · <kbd>F</kbd> ' + tr('leave a car') + ' · <kbd>R</kbd> ' + tr('reset car') + ' · <kbd>M</kbd> ' + tr('sound') + ' · ' + tr('move the mouse to look, scroll to zoom') + '</p></div>';
     return h;
   }
   function wireSettings() {
     $('sSfx').oninput = function () { SET.sfx = +this.value; applyVol(); };
     $('sMus').oninput = function () { SET.music = +this.value; applyVol(); };
+    [].forEach.call($('pBody').querySelectorAll('[data-old]'), function (b) { b.onclick = function () { if (saver.back(b.getAttribute('data-old'))) location.reload(); else toast(T.say('Your old game could not be loaded')); }; });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply($('pBody'));
   }
   function applyVol() { var q = SET.mute || adPlaying; Au.setVol(q ? 0 : SET.sfx, q ? 0 : SET.music); }
@@ -1284,7 +1285,7 @@
     if (a === 'set') { SET[x] = y === 'true' ? true : y === 'false' ? false : y; if (x === 'sci') T.sci = SET.sci; if (x === 'q') applyQuality(); }
     if (a === 'exp') { var code = store.exportText(S); $('sCode').value = code; try { navigator.clipboard.writeText(code); toast(tr('Save code copied')); } catch (e) {} return; }
     if (a === 'imp') { var o = store.importText($('sCode').value); if (!o) { toast(tr('That code did not work')); return; } confirmDlg(tr('Load this save?'), tr('It replaces the game in this browser.'), tr('Load it'), function () { if (saver.replace($('sCode').value)) location.reload(); else toast(tr('That code did not work')); }); return; }
-    if (a === 'reset') { confirmDlg(tr('Reset everything?'), tr('Your garage, cars, Founder Points and records are deleted from this browser. This cannot be undone.'), tr('Delete my save'), function () { saver.wipe(); location.reload(); }, 'red'); return; }
+    if (a === 'reset') { confirmDlg(T.say('Start over from nothing?'), T.startOver(tr('Your garage, cars, Founder Points and records are deleted.')), T.say('Delete my save'), function () { saver.wipe(); location.reload(); }, 'red'); return; }
     if (r && !r.ok && r.why) {
       Au.sfx('deny');
       if (r.why === 'Not enough cash' && (a === 'hire' || a === 'train' || a === 'up') && offerFor(a, x)) qFocus = { kind: a, id: x };   // offer Buy now on this one
@@ -1311,13 +1312,15 @@
     }, 'gold');
   }
   // ---------- small dialogs
-  function showDlg(html) { $('dlgBody').innerHTML = html; $('dlg').hidden = false; keys = {}; eHeld = false; }
+  var dlgAt = 0;
+  function showDlg(html) { dlgAt = performance.now(); $('dlgBody').innerHTML = html; $('dlg').hidden = false; keys = {}; eHeld = false; }
   function closeDlg() { $('dlg').hidden = true; }
   function confirmDlg(title, body, yes, fn, cls) {
-    showDlg('<h2 data-noi18n>' + esc(title) + '</h2><p>' + body + '</p><div class="acts"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
-    $('dNo').onclick = closeDlg; $('dYes').onclick = function () { closeDlg(); fn(); };
+    showDlg('<h2 data-noi18n>' + esc(title) + '</h2>' + (/^<p/.test(body) ? body : '<p>' + body + '</p>') + '<div class="acts"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
+    var at = performance.now();
+    $('dNo').onclick = closeDlg; $('dYes').onclick = function (e) { if (e.timeStamp - at < 500) return; closeDlg(); fn(); };   // (the second half of a double tap does not answer)
   }
-  $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg') && !founding) closeDlg(); });
+  $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg') && !founding && e.timeStamp - dlgAt > 500) closeDlg(); });
 
   // what the staff did with the away pay: the foreman's upgrades (at most D.FOREMAN.away of it), and the restorers' wrecks and parts
   function awayNote(a) {

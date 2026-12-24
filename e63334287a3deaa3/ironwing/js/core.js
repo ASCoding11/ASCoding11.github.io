@@ -71,6 +71,7 @@
       fireRange: 650, fireCone: 4,                          // m, degrees
       lame: 0.3, lameFor: 45, queue: 2, cover: 3000,                  // the finish is yours (Recruit, Regular): the share of its health an enemy aircraft has left when your side has done with it; s before it goes in by itself; how many wait for you at once; m from you that your wingmen fight in
       raidGun: [0.35, 0.35, 0.6], raidCost: 0.21, turn: 0.5,                             // a round from a raid's gunners, by difficulty (1.4 from anybody else's: four bombers in a row shot down whoever sat behind them in 25 s); the share of the field or the ship that a raid you went up for costs if every bomber drops; the share of its health at which a bomber you hit turns back
+      burst: [0.33, 0.33, 0], burstT: 4,                    // the most of your full health that enemy fighters' guns take in burstT seconds, by difficulty (0: no limit): two of them behind you once took 64 of 100 in four seconds on Regular
       shot: 1800,                                           // m: firing this near to one of theirs counts as fighting (units.js, U.newRaid)
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
@@ -87,7 +88,8 @@
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7,  // m behind, m above, degrees, degrees at top speed, 1/s
       clear: 1800, faint: 0.42 },                              // m from a bomb or rocket target at which your own aircraft goes see-through, and how much of it is left
-    autoland: { range: 9000, clear: 2200, speed: 52, cut: 900, again: 550 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back (and after the first one of a mission)
+    touch: { bank: 1.3, climb: 45 * Math.PI / 180, dive: 60 * Math.PI / 180, deep: 0.8 },      // the thumb's stick (flight.js, askTurn): rad of bank just before the tightest turn, the steepest climb and dive, and from where down is a dive held on purpose
+    autoland: { range: 9000, clear: 2200, home: 1500, tail: 800, drive: [1.5, 3, 6], speed: 52, cut: 900, again: 550 },   // m; m (no fighter that is after you nearer); m from the deck inside which only one behind you, nearer than tail and pointing at you, stops it (on Recruit nobody); s before the deck's guns drive him off there, by difficulty; m/s on finals; m from touchdown where the picture comes back (and after the first one of a mission)
     // the way back out after rearming on a strike mission (flight.js, wayBack): m short of the target, m from any enemy aircraft, m from heavy guns; and the height
     // and speed (the jet's too) you would have there after launching from the deck: higher and faster, the ships' guns hurt you more
     rejoin: { from: 4500, clear: 2500, flak: 4300, alt: 370, speed: 100, jetAlt: 460, jetSpeed: 180 },
@@ -151,7 +153,7 @@
   //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started),
   //   daily: { days: { 'yyyy-mm-dd': { won, medal, score: { 0: n, 1: n, 2: n } } } } (missions/daily.js; not there until a daily sortie has been flown, and optional for ever) }
   const KEY = 'ironwing:save';
-  const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, music: 0.5, motion: false, mute: false };
+  const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, music: 0.5, motion: false, mute: false, fullStick: false };
   // a setting of the wrong type or out of its range (a save edited by hand, or half written) goes back to where it starts:
   // a volume that is not a number would stop the sound engine altogether
   const RANGE = { quality: [0, 2], sens: [0.3, 2.5], assist: [0, 1], bright: [0.7, 1.4], vol: [0, 1], music: [0, 1] };

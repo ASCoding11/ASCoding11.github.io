@@ -66,8 +66,9 @@
   // you are out, in this place, or have won it (place 1)
   G.over = function (place) {
     if (!counts() || !M.me) return;
-    if (place <= 5 && !M.me.kills) add('quiet', 1);
-    if (place <= 5 && !f.middle) add('edge', 1);
+    const did = M.tookPart();      // (as for "best place yet": sitting the match out earns nothing)
+    if (place <= 5 && did && !M.me.kills) add('quiet', 1);
+    if (place <= 5 && did && !f.middle) add('edge', 1);
     if (place === 1) { if (!f.bow) add('nobow', 1); if (f.level) add('levels', f.level); }
     f = null;
   };

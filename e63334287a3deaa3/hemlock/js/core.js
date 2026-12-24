@@ -215,17 +215,22 @@
   // how quickly it reacts and swings, how well it aims) is drawn from [lowest, lowest + spread]. Below Normal's lowest
   // (EASY_BELOW), so only on Easy, a bot also goes gently in other ways, the more so the lower its skill (AI.gentle)
   HK.EASY_BELOW = 0.22;
-  HK.BOT_SKILL = { easy: [0.02, 0.16], normal: [0.22, 0.68], hard: [0.58, 0.4] };
+  HK.BOT_SKILL = { easy: [0.02, 0.16], normal: [0.22, 0.42], hard: [0.58, 0.4] };
   HK.botSkill = r => { const k = HK.BOT_SKILL[HK.settings.bots] || HK.BOT_SKILL.normal; return k[0] + k[1] * r; };
   // What each level does for the people in a match (never for bots against each other or the animals, but for brawl):
   //   hit    how hard a bot's blow lands on a person
   //   again  seconds after a bot's blow has landed on a person before the same bot's next one can
   //   leave  seconds from the start that bots leave a person alone, unless that person strikes them first
   //   brawl  how far off bots start fights with each other in the first 40 seconds [most of them, the few who rush in]
+  //   fair   (Normal) until so many seconds in, a bot lets a person be unless they come within a few steps, and after that
+  //          still while they are in a fight with someone else or have just had one. On Easy the gentle ones do this anyway
+  //          (ai.js: letBe), and hold back in other ways besides; on Hard nobody does
+  // (Normal's blows are no harder than Easy's: its bots block, parry, aim and swing better, and that is the step up. How long
+  // a clumsy player lasts there turns on small changes to these: measure 80 matches, not 20: tests/play-measure.js match)
   // The page that runs the bots (the host's) decides all of it, so an older page in the room sees nothing out of the way.
   HK.LEVELS = {
     easy: { hit: 0.5, again: 1.6, leave: 35, brawl: [0, 3.5] },
-    normal: { hit: 0.7, again: 1.1, leave: 20, brawl: [5.5, 14] },
+    normal: { hit: 0.45, again: 1.8, leave: 45, brawl: [0, 4], fair: 130 },
     hard: { hit: 1, again: 0.3, leave: 0, brawl: [5.5, 20] }
   };
   // the level a set of bots was drawn from, by their skill (for a page that takes the bots over: net.js)
