@@ -93,6 +93,10 @@
     pick: fronts([N, SO], 'fsQ'), crowns: [[0, 13.6, 'fsP', 0.55], [3, 14.2, 'fsP', 0.6]],
     more: function (k) { V.bigShops(k, [-191.7, 1768.6], [-199.9, 1768.6], ['CORN IN THE USA'], 4.1, 'fsP'); V.bigShops(k, [-177.6, 1768.6], [-191.7, 1768.6], ['KEYS TO THE CITY', '*', 'PLANT PARENTHOOD'], 4.1, 'fsP'); dentils(k, [-191.7, 1768.6], [-199.9, 1768.6], 13.6, 0.4, 'fsP'); dentils(k, [-177.6, 1768.6], [-191.7, 1768.6], 14.2, 0.4, 'fsP'); } });
 
+  // ------------------------------------------------------------------ 23rd Street, north side, between the French church and the big apartment house: a house of one narrow front and thirty metres of depth
+  V.bigStack('west23_131', { near: 120, x: 162, z: 1724, high: 18, T: [[0, 17.6, box(158.6, 1720.4, 165.8, 1738.5), [[0, 4.4, 'ffG', 1], [4.4, 17.6, 'fsC', 4]]], [0, 17.2, box(158.6, 1707.6, 164.6, 1720.4), [[0, 17.2, 'fsC', 5]]], [17.6, 20, box(161.4, 1723, 164.6, 1727), [[17.6, 20, 'fsQ']]]],
+    pick: fronts([N, SO], 'fsQ'), crowns: [[0, 16.8, 'fsP', 0.6]], more: function (k) { V.bigShops(k, [158.6, 1738.5], [165.8, 1738.5], ['SHOE HORN OF PLENTY'], 4.1, 'fsP'); dentils(k, [158.6, 1738.5], [165.8, 1738.5], 16.8, 0.4, 'fsP'); } });
+
   // ------------------------------------------------------------------ 29th Street by the High Line: two brick workshops and the low garage beside them
   S('fgG', { kind: 2, bay: 0, fh: 0.3, h: 0.04, mw: 0, tex: 'stucco', wall: '#6f757a', sp: '#565c60', e: 0, rough: 0.6 });
   V.bigStack('shops29', { near: 120, x: -1012, z: 1300, high: 13, T: [[0, 12.2, box(-1015.2, 1286, -1007.6, 1315.4), [[0, 12.2, 'fsB', 3]]], [0, 11.6, box(-1007.6, 1286, -1000.1, 1315), [[0, 4, 'fsP'], [4, 11.6, 'fsC', 2]]], [0, 6.4, box(-1029, 1286, -1015.2, 1315), [[0, 6.4, 'fsQ']]]],
