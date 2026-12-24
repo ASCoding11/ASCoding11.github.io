@@ -206,8 +206,9 @@ function marks(t) {
 // ------------------------------------------------------------------ the height picture: 256 x 256, a metre a step, in half floats and in 1/64 m
 // (D.over: the roofs of the neighbours' buildings that reach into this tile, tools/city/over.js. cut: where a left-out building stood.
 // own: whose roof it is, the building's number + 1; from 32768 on it is a neighbour's: from[(own - 32768) * 3] is its tile, from this one, and its number)
+// The light's half floats keep the left-out buildings too: a hand-made one stands there, about as high, and it must shade its street
 function heights(t, D) {
-  var H = new Uint16Array(65536), own = new Uint16Array(65536), from = [], cut = null, rv = 0, ri = 0, r = 0, h, e, j, x, z;
+  var L = null, H = new Uint16Array(65536), own = new Uint16Array(65536), from = [], cut = null, rv = 0, ri = 0, r = 0, h, e, j, x, z;
   for (h = 0; h < t.n_bI; h++) for (e = 0; e < t.bC[h * 2 + 1]; e++, r++) {
     var n = t.rC[r * 2], m = t.rC[r * 2 + 1], y = t.rY[r], out = D.skip && D.skip[h]; if (out && !cut) cut = new Uint8Array(65536);
     for (j = 0; j < m; j += 3) {
@@ -220,7 +221,7 @@ function heights(t, D) {
           p = s === 0 ? ax : s === 1 ? bx : cx; y0 = s === 0 ? az : s === 1 ? bz : cz; q = s === 0 ? bx : s === 1 ? cx : ax; y1 = s === 0 ? bz : s === 1 ? cz : az;
           if ((y0 <= z && y1 >= z) || (y1 <= z && y0 >= z)) { if (Math.abs(y1 - y0) < 1e-6) { lo = Math.min(lo, p, q); hi = Math.max(hi, p, q); } else { var w = p + (q - p) * (z - y0) / (y1 - y0); lo = Math.min(lo, w); hi = Math.max(hi, w); } }
         }
-        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) cut[z * 256 + x] = 1; else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
+        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
       }
     }
     rv += n; ri += m;
@@ -230,10 +231,10 @@ function heights(t, D) {
     for (r = V.getUint16(0, true); r > 0; r--) {
       out = D.cut && D.cut.length && gone(D, V.getInt8(o), V.getInt8(o + 1), V.getUint16(o + 2, true), V.getInt16(o + 4, true) / 8, V.getInt16(o + 6, true) / 8); y = V.getUint16(o + 8, true); n = V.getUint16(o + 10, true); o += 12;
       if (out && !cut) cut = new Uint8Array(65536); h = 32768 + from.length / 3; from.push(V.getInt8(o - 12), V.getInt8(o - 11), V.getUint16(o - 10, true));
-      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) cut[j] = 1; else if (H[j] < y) { H[j] = y; own[j] = h; } }
+      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
     }
   }
-  var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) if (H[j]) F[j] = half(H[j] * Q);
+  var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) { y = L && L[j] > H[j] ? L[j] : H[j]; if (y) F[j] = half(y * Q); }
   return { h: H, f: F, cut: cut, own: own, from: from };
 }
 
