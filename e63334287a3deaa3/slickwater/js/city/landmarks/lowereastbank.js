@@ -6,8 +6,8 @@
   'use strict';
   var L = RP.Landmarks, S = L.style, V = RP.Villages, P0 = { plain: true }, UP = { n: [0, 0, 1] };
   L.list.some(function (o, i) { if (o.id !== 'industrialBank') return false; L.list.splice(i, 1); delete L.by[o.id]; return true; });   // (villagesleft.js drew it red, with a door hanging in the arch)
-  S('lebW', { kind: 1, bay: 1.9, fh: 2.8, w: 1.0, h: 1.75, sill: 0.7, px: 1, py: 2, fr: 0.055, dep: 0.16, tex: 'brickbuff', wall: '#a18a6a', mu: '#3f4a42', bl: 0.5, lit: 0.95, e: 0.28, rough: 0.9 }); S('lebP', { kind: 0 }, 'lebW');
-  S('lebT', { bay: 1.5, w: 1.2, h: 1.85, sill: 0.65 }, 'lebW'); S('lebRed', { kind: 0, tex: 'stucco', wall: '#8d4a35', rough: 0.7 }); S('lebGreen', { wall: '#5f7a5e' }, 'lebRed');
+  S('lzbW', { kind: 1, bay: 1.9, fh: 2.8, w: 1.0, h: 1.75, sill: 0.7, px: 1, py: 2, fr: 0.055, dep: 0.16, tex: 'brickbuff', wall: '#a18a6a', mu: '#3f4a42', bl: 0.5, lit: 0.95, e: 0.28, rough: 0.9 }); S('lebP', { kind: 0 }, 'lzbW');
+  S('lebT', { bay: 1.5, w: 1.2, h: 1.85, sill: 0.65 }, 'lzbW'); S('lebRed', { kind: 0, tex: 'stucco', wall: '#8d4a35', rough: 0.7 }); S('lebGreen', { wall: '#5f7a5e' }, 'lebRed');
   var P = [1468.6, 3228.7, 1438.3, 3228.8, 1438.3, 3221.6, 1468.5, 3221.5], G = 6.9, F = 2.8, T = G + 5 * F, H = T + 2.9, W = V.facing(P, 1430, 3225), U = V.facing(P, 1453, 3236);
   function arch(k, x, y, r, n, z, s) { var Q = [], i; for (i = 0; i <= n; i++) Q.push([x + r * Math.cos(Math.PI * i / n), y + r * Math.sin(Math.PI * i / n), z]); k.poly(Q, s, UP); }
   function front(k, i) { var e = V.side(P, i); return V.front(k, e[0], e[1]); }
@@ -35,7 +35,7 @@
       var l = front(k, W), x0 = 1.25, x1 = l - 1.25, w = (x1 - x0) / 3, j; base(k, l, [[l / 2, 1.75, 1]]);
       [[0, x0], [x1, l]].forEach(function (s) { k.quad([s[0], G, 0], [s[1], G, 0], [s[1], H, 0], [s[0], H, 0], 'lebP', P0); }); k.wall(x1, 0, x0, 0, G, T, 'lebT', { n: 3, fl: 5, e: 0 }); k.quad([x0, T, 0], [x1, T, 0], [x1, H, 0], [x0, H, 0], 'lebP', P0);
       for (j = 0; j < 3; j++) { var x = x0 + (j + 0.5) * w, r = w / 2 - 0.2; k.quad([x - r, T + 0.45, 0.03], [x + r, T + 0.45, 0.03], [x + r, T + 1.6, 0.03], [x - r, T + 1.6, 0.03], 'vSashK', P0); arch(k, x, T + 1.6, r, 6, 0.03, 'vSashK'); } crown(k, l);
-      l = front(k, U); base(k, l, [[3.6, 1.6], [8.6, 1.6], [13.6, 1.6], [18.6, 1.6]]); k.wall(l, 0, 0, 0, G, H, 'lebW', { n: 13, fl: 6 }); crown(k, l);
+      l = front(k, U); base(k, l, [[3.6, 1.6], [8.6, 1.6], [13.6, 1.6], [18.6, 1.6]]); k.wall(l, 0, 0, 0, G, H, 'lzbW', { n: 13, fl: 6 }); crown(k, l);
       k.at(); k.box(1456, 3224.6, 6, 5, H, H + 4.6, 'lebP', P0);
     },
     detail: [function (k) {

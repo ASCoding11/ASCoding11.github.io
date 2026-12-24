@@ -310,6 +310,16 @@
       city/landmarks/lowereasteighteenth
       city/landmarks/lowereastseward
       city/landmarks/lowereastorchard
+      city/landmarks/lowereastdivision
+      city/landmarks/lowereasthenry
+      city/landmarks/lowereastshul
+      city/landmarks/lowereasttowers
+      city/landmarks/lowereastfronts
+      city/landmarks/lowereastbowery
+      city/landmarks/lowereastcorners
+      city/landmarks/lowereastbeside
+      city/landmarks/lowereastchina
+      city/landmarks/lowereastmore
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch

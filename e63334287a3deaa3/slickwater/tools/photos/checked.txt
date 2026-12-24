@@ -831,3 +831,84 @@
 1152	74 GROVE STREET	already like it, or the photograph is of another house
 1153	25 BARROW STREET	already like it, or the photograph is of another house
 1154	281 BLEECKER STREET	already like it, or the photograph is of another house
+1323	141 EAST HOUSTON STREET	fixed: the photograph shows the old cinema that was here; the dark glass office built in its place stands now
+1328	223 EAST HOUSTON STREET	fixed: built by hand
+1402	222 BOWERY	fixed: built by hand
+1405	227 BOWERY	fixed: red, green bay with coloured glass
+1406	199 CHRYSTIE STREET	fixed: concrete frame and bronze balconies
+1408	143 ALLEN STREET	fixed: built by hand
+1503	11 SPRING STREET	fixed: built by hand
+1504	218 GRAND STREET	fixed: built by hand
+1505	190 BOWERY	fixed: built by hand
+1507	124 BOWERY	fixed: built by hand
+1508	153 BOWERY	fixed: built by hand
+1517	345 GRAND STREET	fixed: blue iron, built by hand
+1400	264 BOWERY	photograph shows something else, nothing to compare
+1401	232 BOWERY	photograph shows another house
+1409	164 ORCHARD STREET	photograph shows something else
+1510	103 ALLEN STREET	photograph shows something else
+1509	135 BOWERY	photograph of a house that is gone; its successor is not checked
+1518	500 GRAND STREET	photograph is of the church across the street
+1566	141 MOTT STREET	old photograph, nothing to compare
+1567	103 BOWERY	old photograph (1935), nothing to compare
+1511	101 ORCHARD STREET	ok, roughly
+1412	100 NORFOLK STREET	ok, roughly
+1413	140 DELANCEY STREET	ok, roughly
+1514	339 GRAND STREET	ok, roughly
+1516	56 LUDLOW STREET	ok, roughly
+1577	83 HESTER STREET	old photograph of people
+1578	55 HESTER STREET	old photograph of a shop window
+1584	621 WATER STREET	old photograph, house gone
+1615	81 MOTT STREET	photograph of a shop window only
+1616	61 MOTT STREET	drawing of 1893
+1621	16 MOTT STREET	drawing of 1893
+1623	46 BOWERY	drawing of a theatre that is gone
+1625	12 BOWERY	old painting
+1627	125 MADISON STREET	photograph is a view down the street
+1628	113 DIVISION STREET	old photograph of a shop
+1658	47 MONROE STREET	photograph shows roofs seen from the bridge
+1324	190 ALLEN STREET	fixed: built by hand after the photograph
+1329	178 NORFOLK STREET	fixed: built by hand after the photograph
+1403	255 BOWERY	fixed: built by hand after the photograph
+1404	245 BOWERY	fixed: built by hand after the photograph
+1407	172 ELDRIDGE STREET	fixed: built by hand after the photograph
+1512	97 ORCHARD STREET	fixed: built by hand after the photograph
+1513	96 ORCHARD STREET	fixed: built by hand after the photograph
+1519	299 HENRY STREET	fixed: built by hand after the photograph
+1520	305 HENRY STREET	fixed: built by hand after the photograph
+1521	511 GRAND STREET	fixed: built by hand after the photograph
+1522	513 GRAND STREET	fixed: built by hand after the photograph
+1568	101 BOWERY	fixed: built by hand after the photograph
+1570	85 BOWERY	fixed: built by hand after the photograph
+1571	81 BOWERY	fixed: built by hand after the photograph
+1572	149 CANAL STREET	fixed: built by hand after the photograph
+1574	22 ELDRIDGE STREET	fixed: built by hand after the photograph
+1575	20 ELDRIDGE STREET	fixed: built by hand after the photograph
+1617	65 MOTT STREET	fixed: built by hand after the photograph
+1619	62 BAYARD STREET	fixed: built by hand after the photograph
+1620	21 PELL STREET	fixed: built by hand after the photograph
+1624	18 BOWERY	fixed: built by hand after the photograph
+1630	209 MADISON STREET	fixed: built by hand after the photograph
+1657	51 MARKET STREET	fixed: built by hand after the photograph
+1415	93 PITT STREET	fixed: 89 to 93 Pitt built by hand as one front
+1511	101 ORCHARD STREET	fixed: the photograph is 103 Orchard at the corner of Delancey, built by hand
+1618	33 MOTT STREET	fixed: the photograph is the school at 29 Mott, built by hand
+1579	33 CANAL STREET	ok: the photograph is the old cinema next door, which stands
+1626	98 DIVISION STREET	ok
+1583	269 HENRY STREET	ok
+1582	263 HENRY STREET	ok
+1580	39 ESSEX STREET	ok
+1569	97 BOWERY	ok, roughly
+1410	90 RIVINGTON STREET	fixed: built or painted after the photograph
+1506	130 BOWERY	fixed: built or painted after the photograph
+1614	70 MULBERRY STREET	fixed: built or painted after the photograph
+1622	4 DOYERS STREET	fixed: built or painted after the photograph
+1629	13 PIKE STREET	fixed: built or painted after the photograph
+1660	82 RUTGERS SLIP	fixed: built or painted after the photograph
+1414	106 RIDGE STREET	fixed: colours
+1515	242 BROOME STREET	fixed: bronze metal
+1576	59 ORCHARD STREET	fixed: colour
+1581	13 ESSEX STREET	fixed: colour
+1573	38 ELDRIDGE STREET	fixed: colour
+1411	121 LUDLOW STREET	ok, roughly
+1315	306 BOWERY	ok, roughly: the photograph shows a red row house

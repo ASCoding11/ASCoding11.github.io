@@ -5,8 +5,8 @@
  */
 (function () {
   'use strict';
-  // the City's list has two houses as 23 Canal Street: the red one is 29 (its sign says so); a curtain of mirror glass hangs before 59 East Broadway (lowereastnew.js)
-  RP.LowerEast.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === '23 Canal' && r[1] < 1960) r[0] = '29 Canal'; }); }); RP.LowerEast.OUT['59 East Broadway'] = 1;
+  // the City's list has two houses as 23 Canal Street: the red one is 29 (its sign says so), and 51 Division Street as a second 64 East Broadway; a curtain of mirror glass hangs before 59 East Broadway (lowereastnew.js)
+  RP.LowerEast.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === '23 Canal' && r[1] < 1960) r[0] = '29 Canal'; if (r[0] === '64 East Broadway' && r[1] < 1660) r[0] = '51 Division'; }); }); RP.LowerEast.OUT['59 East Broadway'] = 1;
   var E = RP.LowerEast, F = E.FIX;
   [
     // Bayard Street, north side from the Bowery, and south
@@ -25,7 +25,7 @@
     // Canal Street beside the old cinema
     ['33 Canal', 'phil', 'cap', 'ped', 'e', 'brown', { tin: 'green', es: 'green' }], ['35 Canal', 'red', 'flat', 'gone', '', 'brown'], ['37 Canal', 'brown', 'flat', 'gone', 'e', 'brown', { es: 'red' }], ['29 Canal', 'phil', 'cap', 'ped', 'e', 'brown', { tin: 'black', es: 'black', st: 5 }], ['23 Canal', 'tan', 'cap', 'gone', '', 'brown'],
     // East Broadway: the south side by Straus Square, the south side before the bridge, the north side from Catherine Street
-    ['165 East Broadway', 'buff', 'flat', 'peak', '', 'stone'], ['167 East Broadway', 'phil', 'flat', 'ped', 'e', 'red', { tin: 'red', es: 'black' }], ['169 East Broadway', 'barn', 'cap', 'brac', 'e', 'brown', { tin: 'black', es: 'black' }], ['171 East Broadway', 'grey', 'seg', 'gone', '', 'stone'],
+    ['165 East Broadway', 'buff', 'flat', 'peak', '', 'stone'], ['167 East Broadway', 'phil', 'flat', 'ped', 'e', 'red', { tin: 'red', es: 'black' }], ['169 East Broadway', 'barn', 'cap', 'brac', 'e', 'brown', { tin: 'black', es: 'black' }], ['171 East Broadway', 'cream', 'seg', 'gone', '', 'stone'],
     ['57 East Broadway', 'barn', 'flat', 'simp', '', 'red', { tin: 'red', n: 3, t: 'pre' }], ['53 East Broadway', 'greybrick', 'flat', 'arch', 'e', 'stone', { es: 'green', n: 3, t: 'pre' }], ['51 East Broadway', 'barn', 'flat', 'brac', 'e', 'green', { tin: 'green' }], ['49 East Broadway', 'white', 'flat', 'ped', '', 'stone', { tin: 'white' }],
     ['47 East Broadway', 'brown', 'cap', 'brac', '', 'green', { tin: 'green', n: 3, t: 'pre' }], ['45 East Broadway', 'grey', 'flat', 'brac', '', 'stone', { tin: 'grey', side: 'le_philP' }], ['43 East Broadway', 'grey', 'cap', 'brac', 'e', 'green', { tin: 'green' }],
     ['22 East Broadway', 'barn', 'cap', 'simp', 'e', 'brown', { tin: 'brown', es: 'red', n: 3, t: 'pre' }], ['24 East Broadway', 'red', 'cap', 'brac', 'e', 'green', { tin: 'green', es: 'green' }], ['26 East Broadway', 'greybrick', 'seg', 'brac', 'b', 'stone', { tin: 'grey' }], ['30 East Broadway', 'white', 'flat', 'ped', 'e', 'stone', { tin: 'white', es: 'cream', n: 3 }],
@@ -35,12 +35,17 @@
     ['86 Rivington', 'phil', 'round', 'brac', 'qe', 'brown', { tin: 'black', es: 'black' }], ['78 Rivington', 'buff', 'hood', 'dent', 'e', 'cream', { tin: 'cream', es: 'black' }], ['52 Rivington', 'phil', 'seg', 'gone', '', 'red'], ['46 Rivington', 'pink', 'flat', 'gone', 'e', 'none', { es: 'black' }],
     ['56 Ludlow', 'orange', 'ped', 'brac', 'be', 'cream', { tin: 'red', es: 'black' }], ['106 Ridge', 'red', 'jack', 'gone', 'qe', 'cream', { es: 'black' }],
     ['148 Orchard', 'orange', 'cap', 'brac', 'e', 'black', { tin: 'black', es: 'black' }], ['150 Orchard', 'orange', 'cap', 'arch', 'e', 'black', { tin: 'black', es: 'black' }],
+    // Division Street, south side, from the bridge and from its east end; Rutgers and Madison Street; Delancey Street east of Clinton
+    ['57 Division', 'brown', 'none', 'gone', '', 'brown'], ['53 Division', 'red', 'none', 'gone', '', 'red'], ['51 Division', 'barn', 'cap', 'simp', '', 'red', { tin: 'red' }], ['49 Division', 'white', 'round', 'dent', '', 'stone', { tin: 'white' }], ['47 Division', 'white', 'flat', 'simp', '', 'stone', { tin: 'white' }],
+    ['45 Division', 'dark', 'flat', 'simp', 'e', 'brown', { tin: 'black', es: 'black' }], ['41 Division', 'grey', 'flat', 'brac', 'e', 'stone', { tin: 'grey', es: 'black' }], ['39 Division', 'pink', 'flat', 'simp', 'e', 'brown', { tin: 'cream', es: 'sky' }], ['31 Division', 'phil', 'round', 'gone', '', 'cream', { side: 'le_tanP' }], ['25 Division', 'tan', 'flat', 'ped', '', 'cream', { tin: 'red' }],
+    ['20 East Broadway', 'barn', 'none', 'gone', '', 'red'], ['29 Rutgers', 'phil', 'hood', 'brac', 'qe', 'cream', { tin: 'grey', es: 'black' }], ['27 Rutgers', 'orange', 'flat', 'ped', 'e', 'brown', { tin: 'green', es: 'black' }], ['27 Madison', 'white', 'flat', 'brac', 'e', 'stone', { tin: 'grey', es: 'cream' }],
+    ['166 Delancey', 'dark', 'flat', 'gone', '', 'stone'], ['170 Delancey', 'orange', 'cap', 'ped', 'e', 'cream', { tin: 'red', es: 'black' }], ['172 Delancey', 'phil', 'cap', 'ped', 'e', 'cream', { tin: 'red', es: 'black' }],
     // Tenth Avenue at 18th Street
     ['136 10 Av', 'phil', 'flat', 'simp', 'e', 'stone', { tin: 'black', es: 'black' }],
     // Grand Street
     ['186 Grand', 'red', 'band', 'corb', 'be', 'lime'], ['218 Grand', 'slate', 'round', 'gone', 'be', 'red', { es: 'red' }], ['339 Grand', 'phil', 'flat', 'simp', 'd', 'brown', { tin: 'white', H: 11.6, st: 3, n: 3, sides: [0], side: 'le_slateP', bare: 1 }], ['343 Grand', 'slate'], ['345 Grand', 'iron', 'round', 'ped', '', '', { tin: 'blue', t: 'loft', n: 6 }],
     // Essex, Ludlow
-    ['13 Essex', 'red', 'round', 'deep', 'bpe', 'cream', { tin: 'black', es: 'brown' }], ['17 Essex', 'red', 'jack', 'brac', 'qe', 'white', { tin: 'black', es: 'black' }], ['19 Essex', 'brown', 'flat', 'brac', 'e', 'stone', { tin: 'white', es: 'black' }], ['21 Essex', 'red', 'jack', 'step', 'e', 'brown', { es: 'black' }],
+    ['13 Essex', 'rust', 'round', 'deep', 'bpe', 'cream', { tin: 'black', es: 'brown' }], ['17 Essex', 'red', 'jack', 'brac', 'qe', 'white', { tin: 'black', es: 'black' }], ['19 Essex', 'brown', 'flat', 'brac', 'e', 'stone', { tin: 'white', es: 'black' }], ['21 Essex', 'red', 'jack', 'step', 'e', 'brown', { es: 'black' }],
     ['39 Essex', 'orange', 'band', 'deep', 'be', 'sky', { tin: 'sky', es: 'sky' }], ['41 Essex', 'red', 'hood', 'brac', 'e', 'brown', { tin: 'green', es: 'black' }], ['43 Essex', 'barn', 'flat', 'gone', 'e', 'brown', { es: 'black' }], ['45 Essex', 'pink', 'flat', 'brac', 'e', 'cream', { tin: 'cream', es: 'sky' }],
     ['47 Essex', 'deep', 'jack', 'deep', 'qe', 'green', { tin: 'black', es: 'black' }], ['49 Essex', 'barn', 'flat', 'deep', 'pe', 'brown', { tin: 'brown', es: 'black' }], ['56 Ludlow', 'red', 'band', 'sun', 'pbe', 'cream', { tin: 'red' }], ['121 Ludlow', 'tan'],
     // East Broadway by the Manhattan Bridge
@@ -51,13 +56,14 @@
     ['101 Bowery', 'slate', 'seg', 'simp', 'q', 'cream', { tin: 'cream', t: 'pre' }], ['103 Bowery', 'barn', 'cap', 'brac', 'e', 'red', { tin: 'black', es: 'black' }], ['85 Bowery', 'barn', 'round', 'ped', 'be', 'red', { tin: 'brown', es: 'black' }], ['83 Bowery', 'barn', 'flat', 'brac', 'e', 'red', { tin: 'brown', es: 'black' }], ['81 Bowery', 'barn', 'band', 'step', 'e', 'cream', { tin: 'cream', es: 'black' }],
     ['167 Orchard', 'phil', 'none', 'gone', '', 'brown', { n: 7, sides: [1, 0, 2] }], ['121 Ludlow', 'yellow', 'round', 'step', '', 'stone', { t: 'loft', n: 1 }],
     ['48 Eldridge', 'buff', 'round', 'brac', 'be', 'brown', { n: 4, t: 'old', tin: 'red', es: 'green' }], ['46 Eldridge', 'buff', 'round', 'brac', 'be', 'brown', { n: 4, t: 'old', tin: 'red', es: 'green' }], ['44 Eldridge', 'buff', 'round', 'brac', 'be', 'brown', { n: 4, t: 'old', tin: 'red', es: 'green' }],
-    ['42 Eldridge', 'buff', 'round', 'brac', 'be', 'brown', { n: 4, t: 'old', tin: 'red', es: 'green' }], ['38 Eldridge', 'barn', 'cap', 'deep', 'e', 'red', { n: 4, t: 'old', tin: 'black', es: 'green' }], ['20 Eldridge', 'white', 'none', 'gone', '', 'lime', {}], ['22 Eldridge', 'phil', 'cap', 'gone', '', 'brown', { n: 4, t: 'pre', tin: 'black' }],
+    ['42 Eldridge', 'buff', 'round', 'brac', 'be', 'brown', { n: 4, t: 'old', tin: 'red', es: 'green' }], ['38 Eldridge', 'rust', 'cap', 'deep', 'e', 'red', { n: 4, t: 'old', tin: 'black', es: 'green' }], ['20 Eldridge', 'white', 'none', 'gone', '', 'lime', {}], ['22 Eldridge', 'phil', 'cap', 'gone', '', 'brown', { n: 4, t: 'pre', tin: 'black' }],
     ['288 Grand', 'cream', 'cap', 'brac', 'e', 'cream', { tin: 'cream', es: 'black' }],
     ['22 Mott', 'red', 'seg', 'step', 'ce', 'white', { es: 'green' }], ['24 Mott', 'brown', 'flat', 'brac', 'qe', 'cream', { tin: 'black', es: 'green' }], ['26 Mott', 'yellow', 'none', 'gone', 'e', 'stone', { es: 'cream' }], ['28 Mott', 'red', 'flat', 'ped', 'e', 'brown', { tin: 'green', es: 'green' }],
     ['30 Mott', 'white', 'cap', 'dent', 'e', 'red', { es: 'red' }], ['32 Mott', 'tan', 'cap', 'brac', 'te', 'brown', { tin: 'black', es: 'green', side: 'le_yellowP' }], ['121 Mott', 'phil', 'jack', 'gone', 'te', 'lime', { es: 'green' }], ['123 Mott', 'red', 'cap', 'brac', 'e', 'gold', { tin: 'green', es: 'green' }],
     ['109 Mott', 'red', 'flat', 'gone', 'e', 'brown', { es: 'cream' }], ['46 Mulberry', '', '', '', null, '', { es: 'cream' }], ['54 Mulberry', 'buff', 'cap', 'gone', 'te', 'cream', { es: 'green' }], ['214 Centre', 'yellow', 'seg', 'gone', '', 'red'],
     ['173 Hester', 'tan', 'round', 'deep', 'be', 'cream', { tin: 'black', es: 'green' }], ['34 Eldridge', 'brown', 'band', 'step', 'b', 'cream', { t: 'loft', n: 4 }], ['203 Canal', 'barn', 'flat', 'brac', 'e', 'red', { tin: 'black' }], ['207 Canal', 'white', 'flat', 'brac', 'e', 'stone', { tin: 'black' }], ['209 Canal', 'white', 'flat', 'brac', '', 'stone', { tin: 'cream' }], ['219 Canal', 'red', 'flat', 'simp', '', 'brown', { tin: 'black' }], ['102 Canal', 'barn'],
     ['9 Delancey', 'barn', 'flat', 'brac', 'ne', 'cream', { tin: 'green', es: 'green' }], ['47 Delancey', 'deep', 'cap', 'deep', 'qe', 'white', { tin: 'cream' }], ['55 Delancey', 'phil', 'cap', 'deep', 'te', 'cream', { tin: 'brown' }], ['61 Delancey', 'red', 'cap', 'brac', 'qe', 'brown', { tin: 'black' }],
+    ['59 Orchard', 'rust', 'flat', 'gone', 'e', 'stone', { es: 'black' }], ['106 Ridge', 'orange', 'jack', 'simp', 'bqe', 'cream', { t: 'pre', tin: 'black', es: 'black' }],
     ['80 Delancey', 'yellow', 'cap', 'deep', 'e', 'cream', { tin: 'cream', es: 'cream' }],
   ].forEach(function (q) {
     var o = F[q[0]] || (F[q[0]] = {}), k, X = q[6]; if (q[1]) o.c = q[1]; if (q[2]) o.hd = q[2]; if (q[3]) o.cn = q[3]; if (q[4] != null) o.fx = q[4]; if (q[5]) o.tr = q[5]; for (k in X) o[k] = X[k];
