@@ -1028,6 +1028,14 @@
       serve100: function () { return S.stats.serve >= 100; }, serve1000: function () { return S.stats.serve >= 1000; }, contracts10: function () { return S.stats.contracts >= 10; },
       b1: function () { return S.life >= 1e9; }, prestige: function () { return S.stats.prestige >= 1; }, mythic: function () { return S.cars.some(function (c) { return c.id === 'aurora'; }); }
     };
+    // Somebody who never drives, trains or paints a car would have that as their goal for good, and the whole list waits behind it: such a
+    // goal goes by once D.OBJ_GONE pads from further down the list stand. Not the ones about a pad, a level, a new company or cars to own.
+    var TRY = { upgrade: 1, combo: 1, drive: 1, wake: 1, gift: 1, train: 1, lucky: 1, restore1: 1, sell1: 1, custom: 1 };
+    function outgrown(at) {
+      if (!TRY[D.OBJECTIVES[at].id]) return false;
+      for (var i = at + 1, n = 0; i < D.OBJECTIVES.length; i++) if (PAD[D.OBJECTIVES[i].id] && S.built[D.OBJECTIVES[i].id] && ++n >= D.OBJ_GONE) return true;
+      return false;
+    }
     function stepGoals() {
       var lvl = core.repLevel();
       if (core._lvl && lvl > core._lvl) emit({ t: 'level', lvl: lvl });
@@ -1039,7 +1047,7 @@
       var guard = 0;
       while (S.obj < D.OBJECTIVES.length && guard++ < 60) {
         var o = D.OBJECTIVES[S.obj], after = D.OBJECTIVES[S.obj + 1];
-        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]()) { S.obj++; continue; } objSeen = S.obj; break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
+        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]() || outgrown(S.obj)) { S.obj++; continue; } objSeen = S.obj; break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
         if (S.obj > LATE && objSeen !== S.obj) { S.obj++; continue; }   // done before you got to it
         S.obj++;
         var oc = core.objCash(o); if (oc) { S.cash += oc; if (offAcc) offAcc.goals += oc; }
