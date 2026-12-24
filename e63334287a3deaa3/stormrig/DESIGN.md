@@ -111,6 +111,10 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   game's own clock and exposes `window.__sr`, for the checks in `tests/`.
 * The waits use the site's `../loadscreen.js`: the first one is set up at the top of `<body>` in index.html, the ones before chapters in `wait.js` (picture,
   keys, tips). A chapter that is in memory already starts from black, and that screen only comes if it takes long.
+* **The menu's pictures are photographs of the game**: the title's film and its first frame (`assets/ui/title.mp4`, `title.webp`), a poster for each chapter (`load1`…`load5`, `loadp`), the paint
+  tiles (`paint0`…`paint4`) and the admin card's `preview.jpg`. Each poster is one moment of its chapter, with the hero between the title (lower left) and the keys (lower right). A new look for a
+  suit or the giant means taking them again. After a new poster its tiny copy and its `spot` in `wait.js` change too (an upright phone shows a quarter of the picture's width, a sideways one
+  loses a strip above and below), and the title's tiny copy stands in index.html as well.
 * Low draws straight to the canvas: no bloom, no HDR chain. Every effect shader ends in a step that maps its colour by itself there
   (`OUT` in fx.js), so a new effect has to be looked at on Low too.
 * **The ferry has rooms behind her windows.** `SR.Rooms` (rooms.js) takes the lit panes out of the *Marigold* and hangs one mesh in their place that
@@ -156,7 +160,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   make them bigger or stronger only after looking at what is behind them. `F.glow` splits every big strong glow into the two by itself, except what is lit anew in every picture (life
   under .05). A shock front (look 4) is thin, torn and uneven: an even ring looks like a wire hoop.
 * **A spark is a needle, not a match** (tile STREAK in fx.js): the shader draws it, with a small hot head and a tail that runs out to nothing. It is never thinner than 1.7 dots of the
-  picture, only fainter (`uPx`), or a hail of sparks flickers.
+  picture, only fainter (`uPx`), or a hail of sparks flickers. Which tile a particle uses is handed to the fragment shader as a number: worked out from the place in the sheet it fails in
+  the outermost dots, where edge smoothing puts that place outside the tile, and every spark had a row of dots on either side.
 * **Trim a few millimetres wide crawls** when the suit moves: dots and dashes along every edge. So the rims round a plate have a paint zone of their own (`RIM` in tools/rigs/hs.py, 16 in
   rig.js). In the vertex shader their outer edge moves out until the rim is a good dot of the picture wide (`Rig.px`, at most 11 mm): the coloured lines are the suit's face, and they stay
   at every distance. Every other edge narrower than a dot runs into the dark of the under-plates (`opts.fine`). A suit's own lamp stands inside the suit and lit those edges from

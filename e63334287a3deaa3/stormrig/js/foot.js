@@ -70,7 +70,7 @@
     // about to throw: the arm goes back past the ear with the bolt in it
     var inHand = null;
     function cock(dt) {
-      var on = S.aim > .02 && S.bench < .02; if (!on) { if (inHand) inHand.visible = false; actor.fists.l = M.damp(actor.fists.l, 0, 12, dt); return; }
+      var on = S.aim > .02 && S.bench < .02; if (!on) { if (inHand) inHand.visible = false; if (S.bench < .02) actor.fists.l = M.damp(actor.fists.l, 0, 12, dt); return; }   // (at the bench the job in hand says how far it closes)
       actor.bones.spine_03.getWorldPosition(chestP); var y = actor.root.rotation.y, k = M.smooth(S.aim); cz.set(Math.sin(y), 0, Math.cos(y)); cx.set(cz.z, 0, -cz.x); v1.copy(chestP).addScaledVector(cz, .10 - .26 * k).addScaledVector(cx, .30 + .06 * k); v1.y += -.05 + .30 * k; hands.l.p.copy(v1); hands.l.q = null; hands.l.w = M.damp(hands.l.w, k, 16, dt); actor.fists.l = k * .7;
       if (!inHand) { inHand = SR.Props.make('bolt'); SR.R.scene.add(inHand); } inHand.visible = true; actor.bones.hand_l.getWorldPosition(v2); actor.bones.middle_01_l.getWorldPosition(v0); inHand.position.lerpVectors(v2, v0, 1.15);
     }

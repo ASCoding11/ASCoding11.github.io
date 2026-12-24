@@ -101,7 +101,8 @@
     hands: function (g, P, dt) {
       var s = g.sw, up = s < .15 ? 0 : M.smooth((s - .15) / .35) + (s > .5 ? .05 * Math.sin(g.t * 3) : 0), a = M.lerp(-.10, 1.35, up), z = v1.copy(g.F).multiplyScalar(Math.cos(a)).setY(Math.sin(a)), y = v2.copy(g.F).multiplyScalar(Math.sin(a)).setY(-Math.cos(a)), q = aim(z, y);
       g.p(-g.hit.x, .135 + .10 * g.bend, g.hit.z, v0).addScaledVector(z, -.20).addScaledVector(y, -.076); v0.y += .36 * up; v0.addScaledVector(g.F, -.10 * up); hand(P, 'r', v0, s < .15 ? 55 : 13, dt, q);
-      g.p(-.47, .20, -.19, v0); hand(P, 'l', v0, 9, dt); if (P && P.hands) { g.tongs.position.copy(P.hands.l.p); g.p(-.235, .125 + .05 * g.bend, -.06, v1); g.tongs.lookAt(v1); }
+      // the left holds the plate still: a fist round the tongs, its thumb towards the iron
+      g.p(-.47, .20, -.19, v0); v1.copy(g.F).multiplyScalar(.95).addScaledVector(g.L, .30).normalize(); v2.copy(g.F).multiplyScalar(-.15).setY(-1).normalize(); grip(g, P, 'l', v0, v1, v2, 9, dt, .92); if (P && P.hands) { g.tongs.position.copy(P.hands.l.p).addScaledVector(v1, .086).addScaledVector(v2, .030); g.p(-.235, .125 + .05 * g.bend, -.06, v1); g.tongs.lookAt(v1); }
     },
     land: function (g) {
       var q = g.q, x = g.hit.x, z = g.hit.z; g.p(-x, .15 + .08 * g.bend, z, v1); if (!q) { snd('clank', { vol: .55, rate: .8 }); g.miss = .5; F.sparks(v1.x, v1.y, v1.z, 0, 1, 0, 4, { speed: 2 }); g.c = -.35; return; }
@@ -168,7 +169,7 @@
     // the wire comes off the spool over Kit's left hand, which leads it along; the right hand keeps the tail wheel going, stroke after stroke
     hands: function (g, dt) {
       var n = Math.min(g.wire.count, g.turns * 3 - 1), l = Math.floor(n / g.turns), j = n % g.turns, P = G.player; if (l & 1) j = g.turns - 1 - j; g.hx = M.damp(g.hx, .165 - j * .0100, 12, dt); v0.set(-.10 + (g.hx) * .45, .40, -.19); v1.set(g.hx, .205 + .082 * (1 + l * .15), .042); v2.subVectors(v1, v0); g.feed.position.lerpVectors(v0, v1, .5); g.feed.scale.y = v2.length(); g.feed.quaternion.setFromUnitVectors(UP, v2.normalize()); g.feed.visible = !g.win;
-      g.p(-(v0.x + v1.x) * .5 - .012, .372, -.175, v0); grip(g, P, 'l', v0, v1.copy(g.F).multiplyScalar(.82).addScaledVector(g.L, -.42).setY(-.18), v2.copy(g.L).multiplyScalar(-.55).setY(-.8), 12, dt, .52);
+      g.p(-(v0.x + v1.x) * .5 - .012, .372, -.175, v0); grip(g, P, 'l', v0, v1.copy(g.F).multiplyScalar(.82).addScaledVector(g.L, -.42).setY(-.18), v2.copy(g.L).multiplyScalar(-.55).setY(-.8), 12, dt, .26);
       g.ph = (g.ph + dt * (g.sp > .04 ? .5 + 1.35 * Math.min(1, g.sp) : 0)) % 1; var on = g.ph < .56, k = on ? M.smooth(g.ph / .56) : 1 - M.smooth((g.ph - .56) / .44), a = M.lerp(-.72, .42, k), up = .175 + (on ? 0 : .055 * Math.sin((g.ph - .56) / .44 * Math.PI)), c = Math.cos(a), s = Math.sin(a);
       g.p(.468, .205 + up * c + .085 * s, up * s - .085 * c, v0); grip(g, P, 'r', v0, v1.copy(g.F).multiplyScalar(c).setY(-s), v2.copy(g.F).multiplyScalar(-s).setY(-c), 26, dt, .22);
     },
