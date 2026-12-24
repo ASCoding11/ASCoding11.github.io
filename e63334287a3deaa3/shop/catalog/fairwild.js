@@ -1,7 +1,8 @@
-// Golf Tour: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Golf Tour: every look here is drawn by ../../fairwild/locker.js, so they are on sale (once payments open): never
+// rename, move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Golf Clash (80 gems $0.99; balls sold in gem bundles); the price rows are in Gems (Golf Clash).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'fairwild', name: 'Golf Tour', prefix: 'gt', like: 'Golf Clash', bench: 'golfgems',
+  game: 'fairwild', name: 'Golf Tour', prefix: 'gt', like: 'Golf Clash', bench: 'golfgems', live: true,
   prices: {
     ball: [50, 100, 200, 400, 800],
     outfit: [100, 200, 400, 800, 1200],

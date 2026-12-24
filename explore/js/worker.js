@@ -12,7 +12,7 @@ self.onmessage = e => {
     need([d.three, at('kit.js')]); self.EX = self.EX || {}; self.EX.kit = self.ASKit;
     if (d.job === 'trees') { need([at('flora.js')]); if (d.kinds) self.EX.flora.use(d.kinds); const r = self.EX.flora.grow(self.ASKit, d.detail); self.postMessage({ trees: r.trees }, r.transfer); return; }
     need([at('surfaces.js')]); d.names.forEach((n, i) => { self.EX.surf.layer[n] = i; });
-    need([at('build.js'), at('parts.js'), ...d.sets]);
+    need([at('build.js'), at('parts.js'), ...(d.place.vines ? [at('vines.js')] : []), ...d.sets]);
     if (d.statues) self.EX.meshes = self.EX.readMeshes(d.statues, d.detail); d.place.far = d.far; const r = self.EX.buildPlace(d.place, d.ground, d.detail, f => self.postMessage({ step: f })), t = r.transfer; delete r.transfer;
     self.postMessage({ built: r }, t);
   } catch (err) { self.postMessage({ error: String((err && err.stack) || err) }); }

@@ -1,7 +1,7 @@
-// Deepword: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Deepword: every look here is drawn by ../../deepword/locker.js, so they are on sale (once payments open): never rename, move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like word apps and .io brawlers (themes and skins $0.49-$4.99); the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'deepword', name: 'Deepword', prefix: 'dw', like: 'word apps and .io brawlers', bench: 'usd',
+  game: 'deepword', name: 'Deepword', prefix: 'dw', like: 'word apps and .io brawlers', bench: 'usd', live: true,
   prices: {
     fish: [0.99, 1.49, 1.99, 2.99, 4.99],
     tile: [0.49, 0.99, 1.49, 1.99, 2.99],
@@ -11,7 +11,7 @@
   },
   slots: [
     ['fish', 'Blowfish skins',
-      'c: Plain Puffer, Sandy Blowfish, Coral Puff, Sea Green Puffer, Pebble Puff' + ' | u: Striped Puffer, Spotted Puffer, Sunset Puff, Moss Puffer' +
+      'c: Classic Puffer, Sandy Blowfish, Coral Puff, Sea Green Puffer, Pebble Puff' + ' | u: Striped Puffer, Spotted Puffer, Sunset Puff, Moss Puffer' +
       ' | r: Glass Puffer, Jelly Puff, Lantern Puffer' + ' | e: Aurora Puffer, Galaxy Puffer' + ' | l: Golden Emperor Puffer'],
     ['tile', 'Letter tiles',
       'c: Paper Tile, Wood Tile, Slate Tile, Cream Tile' + ' | u: Brass Tile, Mint Tile, Cloud Tile' + ' | r: Pearl Tile, Amber Tile' +

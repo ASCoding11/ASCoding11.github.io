@@ -7,7 +7,7 @@
    too, draws them from those rows as it draws players (mp.js take: entries in its `bots`, kept apart from the players), so they move, fire and fall by the same
    code. When the judge goes, the next one takes them on from the last rows it had.
    A bot is a fair match for a new player: it sees what a man there could see, in front of it, takes a moment before it fires, and misses more
-   with distance and at someone moving or low. The numbers are in MO.TUNE.bots. Its name begins with "Bot": nobody should take it for a person. */
+   with distance and at someone moving or low. How hard each side fights, and why a player's own bots are the weaker ones: `level` and `mate` below. The numbers are in MO.TUNE.bots. Its name begins with "Bot": nobody should take it for a person. */
 (function () {
   'use strict';
   const MO = window.MO, MP = MO && MO.mp; if (!MP || !MP.forBots) return;
@@ -20,7 +20,12 @@
     turn: 5.5,                      // how fast they come round to an aim (radians a second, at most)
     smg: { d: 22, gap: 0.13, burst: [3, 6], rest: [0.45, 1.0], hit: 0.62, fall: 42 },      // damage; seconds between rounds, rounds in a burst, between bursts; the chance to hit up close, and the distance at which it is about a third of that
     rifle: { d: 52, gap: 0.9, burst: [1, 2], rest: [0.8, 1.5], hit: 0.7, fall: 80 },
-    level: [{ hit: 0.6, react: 1.6 }, { hit: 1, react: 1 }, { hit: 1.3, react: 0.65 }],      // easy, regular, hard (round.lv): for the side with no player on it, and only while there is one
+    /* WHILE ALL THE PEOPLE ARE ON ONE SIDE (with people on both, every bot fights as the numbers above say). `level`: easy, regular, hard (round.lv),
+       how the other side fights. `mate`: the people's own bots, the same on every level: they move, shoot and fall like the rest but hit much less, so a
+       match is won or lost by the people in it. `worth`: what such a bot counts for beside a person; the other side's aim comes down by as much as
+       the people's side is short of people (lvOf), so four friends meet the full level and one with three bots beside him has as fair a fight. Close up (from `close[1]` metres,
+       wholly at `close[0]`) that is given back against a person, not against his bots: a man a few steps away is always dangerous. */
+    level: [{ hit: 0.51, react: 1.5 }, { hit: 0.583, react: 1.4 }, { hit: 0.63, react: 1.3 }], mate: { hit: 0.225, react: 1.6 }, worth: 0.195, close: [5, 12], away: 25,
     far: [35, 8],                   // from this many metres their aim falls off faster (to about a third every so many metres more), and they come closer instead of shooting it out
     regen: [6, 14]                  // seconds unhurt before health comes back, and how much a second
   };
@@ -28,14 +33,21 @@
   const NAMES = ['Reed', 'Walsh', 'Novak', 'Hayes', 'Doyle', 'Brandt', 'Quinn', 'Marsh'];      // 0 to 3 are side 0's, 4 to 7 side 1's
   const B = MP.bots = { list: [], on: () => { const r = X.round(); return !!(r && r.bt); }, name: (i) => 'Bot ' + NAMES[i] };
   const range = (a) => a[0] + R() * (a[1] - a[0]), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-  let mans = [0, 0]; const lvOf = (b) => { const r = X.round(); return TB.level[r && !mans[b.tm] && mans[1 - b.tm] ? r.lv : 1] || TB.level[1]; };      // mans: the players on each side
+  let mans = [0, 0]; const EVEN = { hit: 1, react: 1 }, hard = { hit: 1, react: 1 };      // mans: the players on each side
+  /* somebody who neither moves nor looks round for TB.away seconds is not playing. While nobody on the people's side is, the others are not made weaker for
+     facing few people: a match nobody plays is lost, on every level */
+  const act = new Map(); let play = [true, true];
+  function awake(L) { play = [false, false]; for (const m of L) { if (m.bot) continue; const a = act.get(m.uid), d = a ? Math.hypot(m.x - a.x, m.z - a.z) : 0, h = m.h || 0; if (!a || a.r !== roundId) act.set(m.uid, { r: roundId, x: m.x, z: m.z, h: h, t: MO.time });
+    else if (d > 0.7 || Math.abs(wrap(h - a.h)) > 0.05) { if (d < 8) a.t = MO.time; a.x = m.x; a.z = m.z; a.h = h; } if (MO.time - act.get(m.uid).t < TB.away) play[m.tm] = true; } }
+  const lvOf = (b) => { const r = X.round(), n = mans[1 - b.tm]; if (!r || !mans[0] === !mans[1]) return EVEN; if (mans[b.tm]) return TB.mate;
+    const L = TB.level[r.lv] || TB.level[1], S = Math.max(1, r.bt); hard.hit = L.hit * (play[1 - b.tm] ? (Math.min(n, S) + Math.max(0, S - n) * TB.worth) / S : 1); hard.full = L.hit; hard.react = L.react; return hard; };
   let sentAt = 0, mineT = -1e9, roundId = '';
 
   /* everybody a bot could fight, where he is now: the players from the room, you, and the other bots */
   function men() {
-    const L = [], P = MO.player; if (MP.state === 'match') L.push({ uid: Net.uid, tm: MP.me.tm, x: P.pos.x, y: P.pos.y, z: P.pos.z, up: P.alive && !X.safe(), low: P.crouchK > 0.5 || P.proneK > 0.5, sp: Math.hypot(P.vel.x, P.vel.z) });
+    const L = [], P = MO.player; if (MP.state === 'match') L.push({ uid: Net.uid, tm: MP.me.tm, x: P.pos.x, y: P.pos.y, z: P.pos.z, h: P.yaw, up: P.alive && !X.safe(), low: P.crouchK > 0.5 || P.proneK > 0.5, sp: Math.hypot(P.vel.x, P.vel.z) });
     for (const [uid, o] of Net.others) { if (!X.inMatch(o) || !Net.live(o)) continue; const s = o.snaps[o.snaps.length - 1], q = o.snaps[o.snaps.length - 2]; if (!s) continue;
-      L.push({ uid: uid, tm: o.tm, x: s.x, y: s.y, z: s.z, up: !!(o.f & 16), low: !!(o.f & 3), sp: q && s.t > q.t ? Math.hypot(s.x - q.x, s.z - q.z) / (s.t - q.t) * 1000 : 0 }); }
+      L.push({ uid: uid, tm: o.tm, x: s.x, y: s.y, z: s.z, h: s.h, up: !!(o.f & 16), low: !!(o.f & 3), sp: q && s.t > q.t ? Math.hypot(s.x - q.x, s.z - q.z) / (s.t - q.t) * 1000 : 0 }); }
     for (const b of B.list) L.push({ uid: b.uid, tm: b.tm, x: b.x, y: b.y, z: b.z, up: b.up && b.safeT <= 0, low: b.low, sp: b.sp, bot: b });
     return L;
   }
@@ -71,9 +83,9 @@
     if (W(x, z) || !W(b.x, b.z)) { b.x = x; b.z = z; } else if (W(x, b.z)) b.x = x; else if (W(b.x, z)) b.z = z; else return false; return true;
   }
   function turn(b, yaw, dt, k) { const a = wrap(yaw - b.yaw), m = TB.turn * (k || 1) * dt; b.yaw = wrap(b.yaw + clamp(a, -m, m)); return Math.abs(a); }
-  const sure = B.shot = (b, d) => { const G = b.gun ? TB.rifle : TB.smg; return Math.min(0.95, G.hit * lvOf(b).hit) * Math.exp(-d / G.fall) * (d > TB.far[0] ? Math.exp(-(d - TB.far[0]) / TB.far[1]) : 1); };      // his chance to hit a man standing still
+  const sure = B.shot = (b, d, m) => { const G = b.gun ? TB.rifle : TB.smg, q = lvOf(b), up = m && !m.bot && q.full > q.hit ? clamp((TB.close[1] - d) / (TB.close[1] - TB.close[0]), 0, 1) : 0; return Math.min(0.95, G.hit * (q.hit + (up ? (q.full - q.hit) * up : 0))) * Math.exp(-d / G.fall) * (d > TB.far[0] ? Math.exp(-(d - TB.far[0]) / TB.far[1]) : 1); };      // his chance to hit a man standing still
   function shoot(b, m, d) {
-    const G = b.gun ? TB.rifle : TB.smg; let p = sure(b, d); if (m.sp > 3) p *= 0.65; if (m.low) p *= 0.75; if (b.sp > 1.5) p *= 0.7;
+    const G = b.gun ? TB.rifle : TB.smg; let p = sure(b, d, m); if (m.sp > 3) p *= 0.65; if (m.low) p *= 0.75; if (b.sp > 1.5) p *= 0.7;
     const hit = R() < p, y0 = eye(b) - 0.15, ty = m.y + (m.low ? 0.7 : 1.2), w = hit ? 0.12 : 0.35 + d * 0.022; let x = m.x + (R() - 0.5) * 2 * w, y = ty + (R() - 0.35) * 2 * w, z = m.z + (R() - 0.5) * 2 * w;
     if (!hit) { const k = 1 + 14 / Math.max(3, d); x = b.x + (x - b.x) * k; y = y0 + (y - y0) * k; z = b.z + (z - b.z) * k; if (Math.hypot(x - m.x, z - m.z) < 0.4) x += 0.6; }
     const l = Math.hypot(x - b.x, y - y0, z - b.z) || 1, H = {}; if (!hit && MO.phys.ray(b.x, y0, b.z, (x - b.x) / l, (y - y0) / l, (z - b.z) / l, l, H, true)) { x = H.x; y = H.y; z = H.z; }
@@ -110,7 +122,7 @@
   B.update = (dt) => {      // (B.hold: the tests stop their thinking with it)
     const r = X.round(); if (!B.on() || r.st !== 'play') { if (B.list.length) B.clear(); return; } if (r.id !== roundId) { B.list = []; roundId = r.id; }
     if (!Net.judge()) { if (B.list.length) { B.list = []; Net.upd({ b: null, bc: null }); } mineT = -1e9; return; } const now = performance.now(); if (now - mineT > 1000) { mineT = now; roster(); }
-    dt = Math.min(dt, 0.3); searched = false; const L = men(); mans = [0, 0]; for (const m of L) if (!m.bot) mans[m.tm]++; const n = Math.max(1, Math.ceil(dt / 0.05)); if (!B.hold) for (const b of B.list) for (let i = 0; i < n; i++) think(b, L, dt / n); publish(false);
+    dt = Math.min(dt, 0.3); searched = false; const L = men(); mans = [0, 0]; for (const m of L) if (!m.bot) mans[m.tm]++; awake(L); const n = Math.max(1, Math.ceil(dt / 0.05)); if (!B.hold) for (const b of B.list) for (let i = 0; i < n; i++) think(b, L, dt / n); publish(false);
   };
   B.clear = () => { const had = B.list.length; B.list = []; roundId = ''; mineT = -1e9; if (had) Net.upd({ b: null, bc: null }); };
 })();

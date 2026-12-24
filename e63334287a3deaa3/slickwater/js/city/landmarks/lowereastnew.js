@@ -119,6 +119,7 @@
       if (o.k === 'pre' && !r[13] && r[11] < 1929 && fl > 2 && fl < 7 && l > 6 && /brick/.test(E.WALLS[r[5]][0])) for (i = 0; i < (l > 26 && !low ? 3 : l > 14 ? 2 : 1); i++) { var ys = []; for (y = 0; y < fl; y++) ys.push(g + y * fh + 0.45); n = l > 26 && !low ? 3 : l > 14 ? 2 : 1; V.escape(k, (i + 0.5) * l / n, 3.9, ys, { bars: low ? 0.8 : 0.42, cor: H }); }
     }); k.at();
   }
+  E.NEW = E.NEW.filter(function (r) { return r[0] !== '128 Park Row'; });   // (stands in downtownoffice.js, with its setbacks; tools/landmarks/lowereast.py leaves it out by itself the next time it runs)
   V.BLOCKS.push(E.NEW.filter(function (r) { return !/school|fire|pray/.test(r[6]) && !/PRECINCT|HEALTH/.test(r[13]); }));      // (so that V.realShops looks for the City's shops at them; villageblocks.js has made its own by now)
   var G = {}; E.NEW.forEach(function (r) { var c = Math.floor(r[1] / 128) + '_' + Math.floor(r[2] / 128); (G[c] = G[c] || []).push(r); });
   Object.keys(G).forEach(function (c) { G[c].forEach(function (r, i) {

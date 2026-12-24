@@ -127,6 +127,7 @@
     if (cam.want) { cam.want = false; Promise.resolve().then(grab); }
   }
   function grab() {
+    if (RP.R.renderer.getContext().isContextLost()) return;   // (the graphics card is away: the picture would be black)
     var v = $('view'), W = v.width, H = v.height, tall = H > W * 1.05, r = tall ? 3 / 4 : 16 / 9, w = Math.min(W, H * r), h = w / r, k = Math.min(1, (tall ? 960 : 1280) / w), c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
     var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(v, (W - w) / 2, (H - h) / 2, w, h, 0, 0, c.width, c.height);
     c.toBlob(function (b) {

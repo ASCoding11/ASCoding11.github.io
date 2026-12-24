@@ -1,7 +1,8 @@
-// Scribble Live: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Scribble Live: every look here is drawn by ../../sketchy/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like drawing party games ($0.49-$2.99 a look); the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'sketchy', name: 'Scribble Live', prefix: 'sk', like: 'drawing party games', bench: 'usd',
+  game: 'sketchy', name: 'Scribble Live', prefix: 'sk', like: 'drawing party games', bench: 'usd', live: true,
   prices: {
     avatar: [0.49, 0.99, 1.49, 1.99, 2.99],
     brush: [0.49, 0.99, 1.49, 1.99, 2.99],
