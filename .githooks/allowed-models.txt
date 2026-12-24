@@ -1,0 +1,1 @@
+# 3D model files an owner has approved, one path per line from the repo's root. Claude adds one only when an owner says so.
