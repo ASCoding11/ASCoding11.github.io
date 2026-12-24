@@ -88,7 +88,7 @@
   RP.Rooms.add({
     id: 'concourse', at: { x: 894, z: 205.4, yaw: PI }, lift: 270, noWall: true, sun: false, a: 1, b: 1, flights: [stair(1, 35.6), stair(1, 21.6), stair(-1, 35.6), stair(-1, 21.6)],
     rob: {
-      clerk: { kind: 'guest', name: 'Ticket clerk' }, till: { cash: [480, 860] }, bell: 6, hey: 'The line starts back there!', plea: 'Take it! Everybody wants a refund today!',
+      not: ['lost-property'], clerk: { kind: 'guest', name: 'Ticket clerk' }, till: { cash: [480, 860] }, bell: 6, hey: 'The line starts back there!', plea: 'Take it! Everybody wants a refund today!',
       things: { 'case': { part: 'loot.case', cash: [900, 1300], sec: 6, label: 'Try the locks of the locksmith\'s case' } }
     },
     use: function (r) {
@@ -100,7 +100,7 @@
       use('van', { at: p.van, r: 1.7, rank: 1, get label() { return RP.t('Out to Vanderbilt Avenue'); }, fn: function () { away(VAN, -PI / 2); } });
       use('lex', { at: p.lex, r: 1.7, rank: 1, get label() { return RP.t('Out to De Pew Place'); }, fn: function () { away(LEX, PI / 2); } });
       use('info', { at: p.info, r: 1.6, get label() { return RP.t('Ask at the booth'); }, when: function () { return calm() && !!man; }, fn: function () { var h = RP.Clock.h, m = Math.floor(h % 1 * 60); sub(RP.t('It is') + ' ' + Math.floor(h) + ':' + (m < 10 ? '0' : '') + m + '. ' + RP.t(SAYS[said++ % SAYS.length])); } });
-      use('whisper', { at: p.whisper, r: 1.4, hold: 0.7, get label() { return RP.t('Whisper into the corner'); }, when: function () { return calm(); }, fn: function () { told = 1; crack(); RP.emit('sub', RP.t('From the far corner, as if in your ear: "Lost Property. The locksmith\'s case. Nineteen thirteen."'), 5); } });
+      use('whisper', { at: p.whisper, r: 1.4, hold: 0.7, get label() { return RP.t('Whisper into the corner'); }, when: function () { return calm() && !(RP.Story && RP.Story.now && RP.Story.now.ear); }, fn: function () { told = 1; crack(); RP.emit('sub', RP.t('From the far corner, as if in your ear: "Lost Property. The locksmith\'s case. Nineteen thirteen."'), 5); } });
       if (told) crack();
     },
     leave: function () { ids.forEach(RP.Use.del); home(); if (hands) { hands.g.removeFromParent(); hands.L.forEach(function (I) { I.geometry.dispose(); I.dispose(); }); hands.m.dispose(); hands = null; } },

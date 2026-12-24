@@ -11,6 +11,7 @@
   var DO = { 'true': function () { K.now.trues++; }, lie: function () { K.now.lies++; }, lift: function () { K.now.named = true; } };
   function chain(mm, L, o, then) { var i = 0; (function next() { if (K.now !== mm) return; var n = L[i++]; if (!n) return then(); K.say(mm, n, { do: o, then: next }); })(); }
 
+  K.more.precinct = { night4: [6.4, 4.1, 8.7, 3.14] };   // just inside the doorway you come through from the roof, with their back to it: the first one to be quiet around
   K.mission({
     id: 'evidence', num: 8, title: 'Evidence', kind: 'story', who: 'jonah', giver: 'fenn', at: 'garden', needs: ['keep-it-running'], pay: 1500,
     people: ['marlow', 'patrol', 'patrolf', 'sentry'],
@@ -48,7 +49,7 @@
       { id: 'inside', text: 'Get the notebook', sub: 'Quietly. They are only at work.', at: function () { return sp('cage', 16, 7); }, checkpoint: true,
         enter: function (mm) {
           mm.noise = 0; mm.book = mm.open = false; T.hush(); K.lock(false);
-          K.fade(function () { out(mm); K.be('mara', sp('roof', -8, 7)); K.vest(); for (var i = 0, n = Math.max(2, 4 - K.tries()); i < n; i++) K.guard(mm, 'desk' + i, sp('night' + i, -2 + i * 5, 5.5 + (i % 2) * 3), { calm: true, passive: i > 1, asleep: i > 1, officer: true }); K.say(mm, K.tries() === 1 ? 'insidetip' : 'inside'); });
+          K.fade(function () { out(mm); K.be('mara', sp('roof', -8, 7)); K.vest(); for (var i = 0, n = Math.max(2, 5 - K.tries()); i < n; i++) K.guard(mm, 'desk' + i, sp('night' + i, -2 + i * 5, 5.5 + (i % 2) * 3), { calm: true, passive: i > 1, asleep: i === 2 || i === 3, officer: true }); K.say(mm, K.tries() === 1 ? 'insidetip' : 'inside'); });
           K.use(mm, 'cage', sp('cage', 16, 7), 'Pick the cage', 3.5, function () { mm.open = true; RP.emit('door', 'precinct.cage', true); K.use(mm, 'book', sp('notebook', 17.5, 7), 'Take the notebook', 0.6, function () { K.say(mm, 'cage', { then: function () { mm.book = true; } }); }); });
         },
         check: function (mm, dt) {
@@ -75,7 +76,7 @@
           if (!mm.blown && far < 60) for (var k in mm.men) if (/^officer/.test(k) && !mm.men[k].waved && Math.hypot(mm.men[k].pos.x - v.pos.x, mm.men[k].pos.z - v.pos.z) < 9) { mm.men[k].waved = true; RP.emit('wave', mm.men[k]); K.bark('wave'); }
           if (!mm.blown && far < 450 && K.speed() > POLITE) { mm.fast = (mm.fast || 0) + dt; if (mm.fast > 1.5) blow(mm); } else mm.fast = 0;
           if (far > 90) K.once(mm, 'radio', { do: { blown: function () { blow(mm); } } }); if (mm.said.radio && K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 10, mm.said.out1 ? 'out2' : 'out1');
-          return K.near(K.curb(HK), 13) && K.speed() < 3 && K.heat() === 0 && !!mm.said.radio && !T.busy(1);
+          return K.near(K.curb(HK), 13) && K.speed() < 3 && !!mm.said.radio && !T.busy(1) && K.calm();
         },
         fail: function (mm) { return mm.cars.patrol.dead ? "Ed's going to be asked about that" : null; } },
 

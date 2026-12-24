@@ -550,6 +550,7 @@
       story/lines/bounties
       story/lines/favours
       story/lines/paste
+      story/lines/lost
       story/lines/strangers
       story/lines/papers
       story/kit
@@ -584,6 +585,7 @@
       story/bounties
       story/favours
       story/paste
+      story/lost
       story/strangers
       story/papers
       story/street

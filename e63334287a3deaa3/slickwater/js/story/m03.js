@@ -57,7 +57,7 @@
         check: function (mm, dt) {
           var v = mm.cars.van; feel(mm, dt); if (K.in(v)) { mm.drove += K.speed() * dt; if (mm.drove > 60) K.once(mm, 'ride'); }
           if (!mm.called && mm.drove > 1100) { mm.called = true; if (T.flag('decoyvan')) { K.wantedOff(); K.patrol(false); K.say(mm, 'decoy'); } else { K.say(mm, 'van'); K.wanted({ level: 1, easy: true, car: { kind: 'van', color: '#e9e6dc' } }); } }
-          return K.in(v) && K.near({ x: K.at(TABLE).x, z: K.at(TABLE).z - 22 }, 18) && K.speed() < 3 && K.heat() === 0;
+          return K.in(v) && K.near({ x: K.at(TABLE).x, z: K.at(TABLE).z - 22 }, 18) && K.speed() < 3 && K.calm();
         },
         fail: function (mm) { var v = mm.cars.van; return v && v.dead ? 'The cake went down with the van' : null; } },
 

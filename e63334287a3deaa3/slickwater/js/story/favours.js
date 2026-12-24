@@ -72,7 +72,7 @@
         enter: function (mm) { if (mm.retry) K.sit(grey(mm)); },
         check: function (mm, dt) {
           if (!K.in(mm.cars.grey)) return false; if (K.heat() === 0) { if (!mm.said.seat) K.fill(mm, dt, 5, 'seat'); else K.fill(mm, dt, 16, mm.said.tail1 ? 'tail2' : 'tail1'); }
-          return !!mm.said.seat && K.near(on('littleItaly', 2), 18) && K.speed() < 1.5 && K.heat() === 0 && !T.busy(1);
+          return !!mm.said.seat && K.near(on('littleItaly', 2), 18) && K.speed() < 1.5 && !T.busy(1) && K.calm();
         }, fail: function (mm) { return mm.cars.grey && mm.cars.grey.dead ? 'She only had the one car' : null; } },
       bench('littleItaly')
     ] });
