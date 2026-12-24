@@ -106,6 +106,7 @@
     look(dx, dy, held ? 0.0024 : 0.005);
   });
   window.addEventListener('mouseup', function () { drag = null; });
+  window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') document.body.classList.remove('touch'); }, true);          // a laptop with a touch screen: the mouse takes over again wherever it clicks, on a card or the map too
   canvas.addEventListener('wheel', function (e) { if (mapOpen) return; reach = clamp(reach * (e.deltaY > 0 ? 1.1 : 0.91), 1.7, 5.2); e.preventDefault(); }, { passive: false });
   // on a phone: a thumb-stick wherever a finger lands on the left half, looking round on the right half
   var STICK = 56, eye = { id: null, x: 0, y: 0 };
