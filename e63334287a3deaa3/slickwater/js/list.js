@@ -276,6 +276,7 @@
       city/landmarks/lowereastbank
       city/landmarks/lowereastdispensary
       city/landmarks/lowereastfield
+      city/landmarks/lowereaststorage
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch

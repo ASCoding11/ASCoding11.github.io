@@ -34,6 +34,7 @@
 
   function lookOf(r) { return r[6] === 'pray' ? { house: 'pre', shul: 'pre', mod: 'mid' }[holy(r)[0]] || 'pray' : r[6] === 'school' ? (r[11] < 1936 ? 'old' : 'mid') : /hotel|new|bay|post/.test(r[6]) && /glass$|mirror$/.test(r[5]) ? 'glass' : r[6]; }
   var MEND = { '46 Mulberry': ['blueglass', 'glass'] };      // photographs know better than the City's list: the hotel is blue-green glass, stepped back above
+  E.NEW = E.NEW.filter(function (r) { return !(E.OUT && E.OUT[r[0]]); });
   E.NEW.forEach(function (r) { var m = MEND[r[0]]; if (m) { r[5] = m[0]; r[6] = m[1]; } });
   E.NEW.forEach(function (r) { if (r[6] === 'pray' && holy(r)[0] === 'bath') r[5] = 'limestone'; style(r, lookOf(r)); });      // (now: the table of styles is made once)
   // how high the wall over a street side goes on in the same plane (many houses have a low wing at the back, so that their first level is only a floor high)

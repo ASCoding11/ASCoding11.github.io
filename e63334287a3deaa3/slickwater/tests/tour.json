@@ -802,6 +802,8 @@
 {"area": "lowereast", "name": "On the track, towards the bridge", "at": [1954, 2, 4975, 62, 2]},
 {"area": "lowereast", "name": "The field from the south, its stands and its board", "at": [2024, 2.4, 4984, 300, 1]},
 {"area": "lowereast", "name": "339 Grand Street at Ludlow", "at": [1884, 2.2, 4152, 197, 10]},
+{"area": "lowereast", "name": "The storage house and its boards, from the bridge", "at": [2012, 38, 4930, 222, -6, 30]},
+{"area": "lowereast", "name": "220 South Street from under the drive", "at": [1976, 3, 5060, 280, 20, 85]},
 {"area": "villages", "name": "tavern Hudson and West 11th", "at": [-303, 1.7, 2985, 240, 10]},
 {"area": "villages", "name": "111 Perry at Hudson", "at": [-289, 1.7, 3062, 295, 18]},
 {"area": "villages", "name": "Washington Sq E and W 4th", "at": [704, 1.7, 3208, 60, 14]},
