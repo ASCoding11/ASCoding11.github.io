@@ -73,7 +73,7 @@
     R.scene.add(R.hemi);
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };   // the sky's sheen on cloth and hair (chars.js)
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);   // (turns the haze on in every material; what it looks like is sky.js's)
-    RP.SunMap.init();
+    RP.SunMap.init(); if (!R.q.shadow) RP.Shades.init();
     RP.Sky.patchFog();
     patchSun();
     RP.Sky.build();
@@ -171,6 +171,7 @@
       '\tif ( k < 1.0 ) s = getShadow( directionalShadowMap[ 0 ], directionalLightShadows[ 0 ].shadowMapSize, 1.0, directionalLightShadows[ 0 ].shadowBias, directionalLightShadows[ 0 ].shadowRadius, vDirectionalShadowCoord[ 0 ] );',
       '\t#endif',
       '\tif ( k > 0.0 ) s = mix( s, sunMap( cameraPosition + vFogDir, ny, nd ), k );',
+      R.q.shadow ? '' : '\t#ifndef NO_BODIES\n\tif ( s > 0.02 && nd > 0.0 ) s *= bodyShade( cameraPosition + vFogDir );\n\t#endif',   // (Low: whoever stands in its way, shades.js)
       '\treturn s;',
       '}',
       '#endif'].join('\n');
@@ -396,7 +397,7 @@
   var _bs = new T.Vector2();
   R.draw = function (dt) {
     var r = R.renderer, P = R.post;
-    RP.SunMap.draw(dt);
+    RP.SunMap.draw(dt); if (!R.q.shadow) RP.Shades.frame();
     r.info.reset();
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));

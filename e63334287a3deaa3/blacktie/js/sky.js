@@ -84,7 +84,7 @@
     var SC = T.ShaderChunk;
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
-    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.SunMap.GLSL + '\n' + RP.Searchlight.GLSL + '\n' + RP.Lamps.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
+    SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.SunMap.GLSL + '\n' + (R.q.shadow ? '' : RP.Shades.GLSL) + '\n' + RP.Searchlight.GLSL + '\n' + RP.Lamps.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
     SC.lights_fragment_begin = '#ifdef USE_FOG\n\tfloat roomK = roomLight( cameraPosition + vFogDir );\n#endif\n' + SC.lights_fragment_begin;   // (1 outdoors; the sun on Low asks for it too, see patchSun)
     SC.lights_fragment_maps += [
       '', '#ifdef USE_FOG', R.q.post ? '' : '\t#if defined( TONE_MAPPING )\n\t\ttoneCool = mix( 0.25, 1.0, roomSun( roomK ) );\n\t#endif',
@@ -93,7 +93,7 @@
     SC.tonemapping_fragment = '#ifdef USE_FOG\n\tgl_FragColor.rgb = mix( gl_FragColor.rgb, hazeAt( normalize( vFogDir ) ), hazeOver( vFogDir ) );\n#endif\n' + SC.tonemapping_fragment; SC.fog_fragment = '';
     for (var k in T.ShaderLib) if (T.ShaderLib[k].uniforms && T.ShaderLib[k].uniforms.fogColor) { T.ShaderLib[k].uniforms.uHazeRing = S.fogU; T.ShaderLib[k].uniforms.uRooms = S.roomU; T.ShaderLib[k].uniforms.uBeam = RP.Searchlight.U; T.ShaderLib[k].uniforms.uLamps = RP.Lamps.U; T.ShaderLib[k].uniforms.tLamps = { value: RP.Lamps.tex() }; sun(T.ShaderLib[k].uniforms); }
     T.UniformsLib.fog.uHazeRing = S.fogU; T.UniformsLib.fog.uRooms = S.roomU; T.UniformsLib.fog.uBeam = RP.Searchlight.U; T.UniformsLib.fog.uLamps = RP.Lamps.U; T.UniformsLib.fog.tLamps = { value: RP.Lamps.tex() }; sun(T.UniformsLib.fog);
-    function sun(u) { u.uSunMap = RP.SunMap.U; u.tSunNear = RP.SunMap.near; u.tSunFar = RP.SunMap.far; u.uGrade = R.gradeU; }
+    function sun(u) { u.uSunMap = RP.SunMap.U; u.tSunNear = RP.SunMap.near; u.tSunFar = RP.SunMap.far; u.uGrade = R.gradeU; if (!R.q.shadow) { u.uShade = RP.Shades.U; u.tShade = RP.Shades.tex; } }
     // a material lit by the reflection map takes all its shade light from there: the hemisphere light is for the rest
     var lf = SC.lights_fragment_begin, key = '#if ( NUM_HEMI_LIGHTS > 0 )';
     if (lf.indexOf(key) >= 0) SC.lights_fragment_begin = lf.replace(key, '#if ( NUM_HEMI_LIGHTS > 0 ) && ! ( defined( STANDARD ) && defined( USE_ENVMAP ) )');

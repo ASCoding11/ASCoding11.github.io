@@ -54,7 +54,7 @@
   function ready() {
     if (cast) return true; if (!RP.B.casters || !RP.map || !RP.Flora.casters || !RP.B.range) return false;
     cast = SM.casters = RP.B.casters(scene, material(T.DoubleSide), material(T.FrontSide)); if (!cast) return false;
-    RP.Flora.casters(scene, material(T.FrontSide)); return true;
+    RP.Flora.casters(scene, material(T.FrontSide)); RP.Cars.casters(scene, material(T.DoubleSide)); return true;
   }
 
   // ------------------------------------------------------------------ which squares
@@ -80,7 +80,7 @@
     var h = s.w / 2, x = i * s.w + h, z = j * s.w + h, e = s.m * 2, r = RP.R.renderer, c = (i % N + N) % N, d = (j % N + N) % N, l, q, m;
     cam.projectionMatrix.set(1 / h, -kx / h, 0, -x / h, 0, -kz / h, 1 / h, -z / h, 0, -2 / LEN, 0, 1 + 2 * Y0 / LEN, 0, 0, 0, 1);
     for (l = 0; l < cast.length; l++) { m = cast[l]; m.m.none(); if (!m.fine || s === SH[0]) for (q = 0; q < m.L.length; q++) if (meets(m.L[q].box, x - h - e, z - h - e, x + h + e, z + h + e)) m.m.take(m.L[q]); m.m.done(); }
-    RP.Flora.cast(x - h - e, z - h - e, x + h + e, z + h + e, kx, kz, s.m);
+    RP.Flora.cast(x - h - e, z - h - e, x + h + e, z + h + e, kx, kz, s.m); RP.Cars.cast(x - h - e, z - h - e, x + h + e, z + h + e, kx, kz, s.m);
     s.rt.viewport.set(c * s.side, d * s.side, s.side, s.side); s.rt.scissor.copy(s.rt.viewport); r.setRenderTarget(s.rt); r.render(scene, cam); s.have[slot(i, j)] = code(i, j); SM.stats.squares++;
   }
   // the largest part of the window with nothing missing in it: at every gap the side gives way that loses the fewest good squares by it
