@@ -40,6 +40,7 @@
   var WALK0 = 226, FACE = 488;                            // miners walk between here and the rock face
   var UPB = { x: 292, y: 22, w: 140, h: 52 };             // a shaft's level button, with its output under the level (relative to the row)
   var CRYS = FACE + 30;                                   // the middle of a crystal job's crystal, in the rock face
+  var VEIN = [[FACE + 32, 52], [FACE + 4, 88], [FACE + 40, 128], [FACE + 54, 90]];   // where a gold vein's bright spot can be (in the shaft)
   var MGR = { x: 162, y: 52, r: 27 };                     // a shaft's manager slot
   var LIFTB = { x: 8, y: -330, w: 124, h: 52 }, LIFTM = { x: 168, y: -306 };
   var YARDB = { x: 274, y: -258, w: 134, h: 52 }, YARDM = { x: 440, y: -232 };
@@ -195,7 +196,7 @@
   // ---------------------------------------------------------------- core events → juice
   var cashPop = 0;
   // while the dig fills the screen the mine keeps working, but quietly
-  var QUIET = /^(sale|nugget|dump|load|cart|unload|up|foreman|slack|slackEnd|wake|ability|chip|crystal)$/;
+  var QUIET = /^(sale|nugget|dump|load|cart|unload|up|foreman|slack|slackEnd|wake|ability|chip|crystal|veinNew|veinHit|vein)$/;
   // what the Foreman did by himself, at most once in a while: after a cash-in he may build ten shafts in a row
   var foreSaid = -99;
   function foreSays(tx, m) { if (tNow - foreSaid < 12) return; foreSaid = tNow; toast('📋 ' + tx, L(D.MINES[m].name), 'gold'); }
@@ -212,7 +213,7 @@
         AU.play('cash', Math.random());
         break;
       case 'nugget':
-        if (e.m !== m) return;
+        if (e.m !== m || inVein) return;
         var sx = minerX(m, e.i, 0) + 20, sy = e.i * ROW + 96;
         floatText(sx, sy - 40, '+' + money(e.cash), '#ffe14a', 22);
         flyCoins(sx, sy - 20, 1);
@@ -315,6 +316,20 @@
         ring(CRYS, e.i * ROW + 86, '#7df0ff'); burst(CRYS, e.i * ROW + 86, 26, ['#fff', '#7df0ff', '#c79bff', '#ff9ad5'], 340);
         var cj = core.jobs.wants('crystal'); floatText(CRYS - 70, e.i * ROW + 60, cj ? core.jobs.count(cj) : L('Finished'), '#c8fbff', 30);
         break;
+      // a gold vein (js/vein.js): a new one, a tap on it, wide open
+      case 'veinNew': AU.play('power'); toast(L('Shaft {n} hit gold!', { n: e.i + 1 }), !veinSaid++ ? L('Tap the gold to crack it open. The bright spot counts three times.') : L('Crack it open: it pays {n} minutes of income.', { n: D.VEIN.sec / 60 }), 'gold'); break;
+      case 'veinHit':
+        if (e.m !== m) return;
+        var vv = V('vein'), vp = VEIN[vv.spot || 0]; vv.hit = 1; vv.run = e.on ? Math.min(12, (vv.run || 0) + 1) : 0;
+        AU.play(e.on ? 'bit' : 'pick', e.on ? vv.run / 12 : Math.random()); buzz(e.on ? 14 : 8);
+        burst(vp[0], e.i * ROW + vp[1], e.on ? 12 : 4, ['#ffe14a', '#fff', '#ffb21f'], e.on ? 300 : 170);
+        if (e.cash) { floatText(FACE - 60, e.i * ROW + 100, '+' + money(e.cash), '#ffe14a', 30); flyCoins(FACE + 20, e.i * ROW + 80, 5); kick(0.25); }
+        break;
+      case 'vein':
+        AU.play('big'); AU.play('milestone'); buzz(60); flyCoins(FACE + 20, e.i * ROW + 86, 16);
+        if (e.m !== m) return;
+        kick(0.55); party(70); ring(FACE + 20, e.i * ROW + 86, '#ffe14a'); burst(FACE + 20, e.i * ROW + 86, 34, ['#ffe14a', '#fff', '#ffb21f', '#ff8a1f'], 420);
+        floatText(FACE - 130, e.i * ROW + 112, '+' + money(e.cash), '#ffe14a', 46); dirty = true; break;
       case 'daily':
         if (e.first) { toast(L("Today's jobs"), TycoonJobs.says(e, core.jobs)[0], 'gold'); break; }
         AU.play('trophy'); party(e.all ? 110 : 45); buzz(30);
@@ -324,7 +339,7 @@
     }
   }
   core.on(juice);
-  var buyRun = 0, buyAt = 0;
+  var buyRun = 0, buyAt = 0, veinSaid = 0, inVein = false;
   // Cashing in, the biggest moment in the game: a flash covers the reset, gold stars rain, the banner counts the
   // income multiplier up from what it was to what it is now, and then the Stars card opens to spend them.
   function prestigeShow(e) {
@@ -539,6 +554,7 @@
     if (slk) { var v2 = V('slk' + 'shaft' + i); v2.pop = Math.max(0, (v2.pop || 0) - dt * 3); A.bubble(g, WALK0 + 30, y0 + 78, s.sk, tNow + i, 1 + (v2.pop || 0) * 0.4); }
     wakeGlow('shaft', i, tx + 3, y0 + 23, tw - 6, 126, dt);
     if (cry) drawCrystal(cry, y0, dt);
+    var vn = core.vein.now; vn = vn && vn.m === m && vn.i === i ? vn : null; if (vn) drawVein(vn, y0, dt);
     // tap hint for a shaft with no manager
     var auto = core.isAuto(m, i);
     if (!auto && !slk && s.ph === 'idle' && s.q === 0) {
@@ -549,6 +565,7 @@
     // whole tunnel is a tap area
     addHit(tx, y0 + 20, tw, 132, function () { tapShaft(m, i); }, 0);
     if (cry) addHit(CRYS - 62, y0 + 20, WW - CRYS + 62, 132, tapCrystal, 1);
+    if (vn) addHit(FACE - 46, y0 + 20, WW - FACE + 46, 132, tapVein, 1);
     // level button
     var inf = core.upInfo(m, 'shaft', i, 1), can = inf && inf.can;
     var bx = UPB.x, by = y0 + UPB.y;
@@ -592,6 +609,34 @@
     if (cr > 4) { g.moveTo(-4, -24); g.lineTo(6, -12); g.lineTo(0, 0); }
     g.stroke(); g.restore();
     if (!quiet) for (var j = 0; j < 3; j++) { var a = (tNow * 0.7 + j / 3) % 1; A.star4(g, CRYS - 34 + j * 32, y - 30 - a * 70, 7 * Math.sin(a * Math.PI), '#fff'); }
+  }
+  // A gold vein (js/vein.js): gold runs through the rock face in a jagged seam, wider the more of it is open, with a bright ring on the spot
+  // that counts three times. It holds still for people who ask for less motion.
+  function drawVein(v, y0, dt) {
+    var u = V('vein'), quiet = calm(), done = 1 - v.hp / v.max, p = VEIN[v.spot]; if (u.id !== v.id) { u.id = v.id; u.hit = 0; u.run = 0; u.in = quiet ? 1 : 0; }
+    if (u.spot !== v.spot) { u.spot = v.spot; u.sp = quiet ? 1 : 0; }
+    u.in = Math.min(1, (u.in || 0) + dt * 3); u.sp = Math.min(1, (u.sp || 0) + dt * 7); u.hit = Math.max(0, (u.hit || 0) - dt * 7);
+    var pul = quiet ? 0.85 : 0.75 + 0.25 * Math.sin(tNow * 4), sh = quiet ? 0 : Math.sin(tNow * 80) * 3.5 * u.hit, cx = FACE + 26, cy = y0 + 88;
+    var tx = LX + LW + 4; g.save(); A.rr(g, tx, y0 + 20, WW - tx - 4, 132, 18); g.clip();
+    var gl = g.createRadialGradient(cx, cy, 8, cx, cy, 130); gl.addColorStop(0, 'rgba(255,236,120,' + (0.8 * pul * u.in) + ')'); gl.addColorStop(0.5, 'rgba(255,170,40,' + (0.36 * pul * u.in) + ')'); gl.addColorStop(1, 'rgba(255,170,40,0)');
+    g.fillStyle = gl; g.fillRect(cx - 130, y0 + 20, 200, 132);
+    g.translate(sh, 0); g.lineJoin = g.lineCap = 'round';
+    // the seam and its branches: ink, gold, a light edge
+    var w = (9 + 13 * done) * backOut(u.in), seam = function () {
+      g.beginPath(); g.moveTo(FACE + 40, y0 + 16); g.lineTo(FACE + 22, y0 + 44); g.lineTo(FACE + 38, y0 + 66); g.lineTo(FACE + 12, y0 + 92); g.lineTo(FACE + 34, y0 + 118); g.lineTo(FACE + 26, y0 + 156);
+      g.moveTo(FACE + 38, y0 + 66); g.lineTo(FACE + 58, y0 + 84); g.lineTo(WW + 4, y0 + 78); g.moveTo(FACE + 34, y0 + 118); g.lineTo(FACE + 54, y0 + 130);
+    };
+    seam(); g.lineWidth = w + 7; g.strokeStyle = A.INK; g.stroke(); seam(); g.lineWidth = w; g.strokeStyle = '#ffb21f'; g.stroke();
+    g.save(); g.translate(-w * 0.16, -w * 0.12); seam(); g.lineWidth = Math.max(2, w * 0.36); g.strokeStyle = '#fff0a0'; g.stroke(); g.restore();
+    // nuggets work loose as it opens
+    var R = A.rnd(v.id * 13 + 3); for (var k = 0, n = 3 + Math.floor(done * 7); k < n; k++) A.coin(g, FACE - 12 + R() * 66, y0 + 146 - R() * 12 - k * 1.5, 7 + R() * 3, R() * 6);
+    // cracks that glow
+    if (done > 0.2) { g.strokeStyle = '#fff'; g.globalAlpha = 0.5 + 0.5 * done; g.lineWidth = 2.5; g.beginPath(); for (k = 0; k < Math.floor(done * 9); k++) { var a = R() * 6.28, r0 = 12 + R() * 10; g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a + 0.2) * (r0 + 14), cy + Math.sin(a + 0.2) * (r0 + 14)); g.lineTo(cx + Math.cos(a) * (r0 + 26), cy + Math.sin(a) * (r0 + 26)); } g.stroke(); g.globalAlpha = 1; }
+    g.restore();
+    // the bright spot
+    var s = backOut(u.sp) * (quiet ? 1 : 1 + 0.08 * Math.sin(tNow * 9)); g.save(); g.translate(p[0] + sh, y0 + p[1]); g.scale(s, s);
+    A.circ(g, 0, 0, 21); g.fillStyle = 'rgba(255,255,255,.92)'; g.fill(); g.lineWidth = 4; g.strokeStyle = A.INK; g.stroke(); A.circ(g, 0, 0, 13); g.fillStyle = '#ffd21f'; g.fill(); g.lineWidth = 3; g.stroke(); A.star4(g, 0, 0, 10, '#fff'); g.restore();
+    if (!quiet) for (k = 0; k < 4; k++) { var b = (tNow * 0.6 + k / 4) % 1; A.star4(g, FACE - 6 + k * 20, y0 + 120 - b * 84, 8 * Math.sin(b * Math.PI), '#fff'); }
   }
   // Every level button in the mine looks the same: the level on top, a short line under it, an arrow when affordable.
   // share (shafts only, 0..1): a slim strip along the bottom, filled by how much of the mine's ore this shaft digs.
@@ -846,16 +891,21 @@
       gb.restore();
       edgeHits.push({ x: ex, y: a[2], wy: o.wy });
     });
-    // the crystal of a crystal job, when it is off the screen: which way to scroll
-    var c = core.crystal; if (!c || c.m !== m) return;
-    var cy = c.i * ROW + 86, sy = toScreen(0, cy).y, d = sy < topY ? -1 : sy > botY + 10 ? 1 : 0; if (!d) return;
-    var cx = Math.max(44, Math.min(VW - 44, OX + CRYS * SC)), y1 = d < 0 ? topY + 28 : botY - 28;
-    gb.save(); gb.translate(cx, y1);
-    gb.beginPath(); gb.moveTo(-11, d * 20); gb.lineTo(0, d * 34); gb.lineTo(11, d * 20); gb.closePath(); gb.fillStyle = '#5fe3ff'; gb.fill(); gb.lineWidth = 3; gb.strokeStyle = A.INK; gb.stroke();
-    gb.beginPath(); gb.arc(0, 0, 23, 0, Math.PI * 2); gb.fillStyle = '#fff'; gb.fill(); gb.stroke();
-    gb.beginPath(); gb.moveTo(-7, 11); gb.lineTo(-9, -5); gb.lineTo(0, -14); gb.lineTo(9, -5); gb.lineTo(7, 11); gb.closePath(); gb.fillStyle = '#5fe3ff'; gb.fill(); gb.lineWidth = 2.5; gb.stroke();
-    gb.restore();
-    edgeHits.push({ x: cx, y: y1, wy: cy });
+    // the crystal of a crystal job and a gold vein, when they are off the screen: which way to scroll
+    var used = 0; pointTo(core.crystal, '#5fe3ff', function () { gb.beginPath(); gb.moveTo(-7, 11); gb.lineTo(-9, -5); gb.lineTo(0, -14); gb.lineTo(9, -5); gb.lineTo(7, 11); gb.closePath(); });
+    pointTo(core.vein.now, '#ffc21f', function () { gb.beginPath(); gb.moveTo(-11, 7); gb.lineTo(-13, -3); gb.lineTo(-4, -11); gb.lineTo(8, -9); gb.lineTo(13, 1); gb.lineTo(6, 10); gb.closePath(); });
+    function pointTo(c, col, shape) {
+      if (!c || c.m !== m) return;
+      var cy = c.i * ROW + 86, sy = toScreen(0, cy).y, d = sy < topY ? -1 : sy > botY + 10 ? 1 : 0; if (!d) return;
+      var cx = Math.max(44, Math.min(VW - 44, OX + CRYS * SC)) - (used === d ? 52 : 0), y1 = d < 0 ? topY + 28 : botY - 28; used = d;
+      var vn = core.vein.now, vy0 = vn && vn.m === m && vn !== c ? toScreen(0, vn.i * ROW).y : 1e9; if (y1 > vy0 - 20 && y1 < vy0 + ROW * SC + 20) cx = OX + 408 * SC;   // never on top of a vein
+      gb.save(); gb.translate(cx, y1);
+      gb.beginPath(); gb.moveTo(-11, d * 20); gb.lineTo(0, d * 34); gb.lineTo(11, d * 20); gb.closePath(); gb.fillStyle = col; gb.fill(); gb.lineWidth = 3; gb.strokeStyle = A.INK; gb.stroke();
+      gb.beginPath(); gb.arc(0, 0, 23, 0, Math.PI * 2); gb.fillStyle = '#fff'; gb.fill(); gb.stroke();
+      shape(); gb.fillStyle = col; gb.fill(); gb.lineWidth = 2.5; gb.stroke();
+      gb.restore();
+      edgeHits.push({ x: cx, y: y1, wy: cy });
+    }
   }
   var fxDirty = { t: true, b: true };
   function drawFx(dt) {
@@ -896,6 +946,27 @@
     var x = core.crystal; if (!x) return;
     var was = S().mines[x.m].shafts[x.i].slk > 0;
     core.tapCrystal(); if (!was) { AU.play('pick', Math.random()); buzz(8); }
+  }
+  // w: where the tap was in the mine; it is on the spot when no other place for the spot is nearer, so a thumb needn't aim. The keyboard is always on it
+  function tapVein(w) {
+    var v = core.vein.now; if (!v) return;
+    var far = VEIN.map(function (p) { return w ? Math.hypot(w.x - p[0], w.y - v.i * ROW - p[1]) : 0; }), was = S().mines[v.m].shafts[v.i].slk > 0;
+    var on = far[v.spot] < 60 && far[v.spot] <= Math.min.apply(null, far);
+    inVein = true; core.vein.hit(on); inVein = false; if (was) AU.play('pick', 0.5);
+  }
+  // A new vein shows in a shaft on the screen, away from a crystal; one nobody has opened comes along to the mine the player goes to.
+  // Not while a card, the dig or a banner has the screen.
+  function veinTick() {
+    var v = core.vein.now, m = S().cur; if (v ? v.m === m : !core.vein.due()) return;
+    if (dv.isOpen() || !modalEl.hidden || !cineEl.hidden) return;
+    // the shafts well inside the screen; when none is, the one nearest its middle
+    var n = S().mines[m].shafts.length, a = [], near = -1, best = 1e9;
+    for (var i = 0; i < n; i++) {
+      if (core.crystal && core.crystal.m === m && core.crystal.i === i) continue;
+      var y = toScreen(0, i * ROW + 86).y, d = Math.abs(y - VH / 2); if (d < best) { best = d; near = i; }
+      if (y > (LAND ? 100 : 130) && y < VH - (LAND ? 40 : 90)) a.push(i);
+    }
+    if (near >= 0) core.vein.show(m, a.length ? a[Math.floor(Math.random() * a.length)] : near);
   }
   function tapLift(m) {
     var r = core.tapLift(m), l = S().mines[m].lift;
@@ -988,7 +1059,7 @@
     for (var a = 0; a < edgeHits.length; a++) { var eh = edgeHits[a]; if (Math.abs(e.clientX - eh.x) < 34 && Math.abs(e.clientY - eh.y) < 34) { scrollTo(eh.wy); AU.play('click'); return; } }
     var w = toWorld(e.clientX, e.clientY), best = null;
     for (var i = 0; i < hits.length; i++) { var h = hits[i]; if (w.x >= h.x && w.x <= h.x + h.w && w.y >= h.y && w.y <= h.y + h.h && (!best || h.pri >= best.pri)) best = h; }
-    if (best) { ring(w.x, w.y, best.pri >= 2 ? '#ffe14a' : '#fff'); best.fn(); }
+    if (best) { ring(w.x, w.y, best.pri >= 2 ? '#ffe14a' : '#fff'); best.fn(w); }
   }
   view.addEventListener('pointerup', up);
   view.addEventListener('pointercancel', function (e) { if (fingers[e.pointerId] === down) down = null; delete fingers[e.pointerId]; });
@@ -1010,6 +1081,7 @@
     else if ((e.key === 'c' || e.key === 'C') && !e.repeat) { openCrew(); }
     else if ((e.key === 'm' || e.key === 'M') && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
     else if (e.key === ' ' && core.crystal && onScreen(core.crystal.i * ROW + 86)) { if (!e.repeat) tapCrystal(); e.preventDefault(); }
+    else if (e.key === ' ' && core.vein.now && core.vein.now.m === S().cur && onScreen(core.vein.now.i * ROW + 86)) { if (!e.repeat) tapVein(); e.preventDefault(); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
   });
 
@@ -1047,7 +1119,7 @@
     if (wide) { lo = Math.max(q('#money').getBoundingClientRect().right, q('#goal').getBoundingClientRect().right) + 8; hi = q('#topR').getBoundingClientRect().left - 8; }
     else if (panel && !panel.hidden && !(VW < 700 && !land)) hi = panel.getBoundingClientRect().left - 8;
     if (land) { r = toScreen(LIFTB.x + LIFTB.w, 0).x + 6; if (hi - r > 200) lo = r; mid = lo + 170; }
-    var x = core.crystal; if (x && x.m === S().cur) { r = toScreen(CRYS - 46, x.i * ROW + 34); if (r.y < y + 62 && toScreen(0, x.i * ROW + 136).y > y && r.x - 6 - lo > 150) hi = Math.min(hi, r.x - 6); }
+    [core.crystal, core.vein.now].forEach(function (x) { if (x && x.m === S().cur) { r = toScreen(CRYS - 46, x.i * ROW + 34); if (r.y < y + 62 && toScreen(0, x.i * ROW + 136).y > y && r.x - 6 - lo > 150) hi = Math.min(hi, r.x - 6); } });
     var w = Math.min(land ? 340 : 400, hi - lo); toasts.style.width = w + 'px'; toasts.style.left = Math.max(lo, Math.min(hi - w, mid - w / 2)) + 'px'; toasts.style.top = y + 'px';
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1700,7 +1772,7 @@
     if (T.stale) return;                                  // a newer tab has the save: this one stops for good
     var dt = Math.min(0.25, Math.max(0, (now - lastT) / 1000)); lastT = now;
     tNow += dt;
-    if (!adPlaying) core.tick(dt);
+    if (!adPlaying) { core.tick(dt); veinTick(); }
     // camera glide
     OX += (oxTarget() - OX) * Math.min(1, dt * 8);
     if (!down) {
@@ -1757,6 +1829,7 @@
       ['+$1K', function () { core.S.cash += 1e3; }], ['+$1M', function () { core.S.cash += 1e6; }], ['x1000 $', function () { core.S.cash = core.S.cash * 1000 + 1e3; }],
       ['Skip 1h', function () { core.skipTime(3600); }], ['Away 2h', function () { core.S.lastSeen = Date.now() - 7200e3; var r = core.offline(Date.now()); if (r.cash) welcome(r); }],
       ['2x 60s', function () { core.addBoost('paid2x', 2, 60); }],
+      ['Gold vein', function () { core.vein.skip(); }],
       ['Mid game', function () { var M = core.S.mines[0]; core.S.cash = 1e9; while (M.shafts.length < 6) core.build(0); M.shafts.forEach(function (s, i) { s.L = 60 - i * 8; s.mgr = true; }); M.lift.L = 70; M.yard.L = 60; M.lift.boss = M.yard.boss = true; core.S.cash = 4.2e7; core.S.stars = 12; core.S.goal = D.GOALS.map(function (x) { return x.id; }).indexOf('e5k'); }],
       ['Slack!', function () { var m = core.S.cur, M = core.S.mines[m]; M.shafts.forEach(function (s, i) { core.forceSlack(m, 'shaft', i); }); core.forceSlack(m, 'lift'); core.forceSlack(m, 'yard'); }],
       ['Helpers', function () { core.S.cash += 1e9; ['fore', 'sup', 'plan', 'brk'].forEach(function (t) { core.buyHelp(t, core.S.cur); }); }],

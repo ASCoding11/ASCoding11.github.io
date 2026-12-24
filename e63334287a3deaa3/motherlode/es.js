@@ -252,6 +252,7 @@
     'Build floor {n} for {c}': 'Construir el piso {n} por {c}', 'Open every mine first': 'Primero abre todas las minas', 'Now: income x{x}': 'Ahora: ingresos x{x}',
     'Every floor is +{p}% on all income, for good. It never runs out, and it stays when you cash in.': 'Cada piso suma +{p}% a todos los ingresos, para siempre. Nunca se acaba y se queda cuando canjeas.',
     // today's jobs (js/jobs.js; the words every tycoon game shares are in ../tycoon-jobs.js)
+    'Shaft {n} hit gold!': '¡Oro en el pozo {n}!', 'Tap the gold to crack it open. The bright spot counts three times.': 'Toca el oro para abrirlo. El punto brillante vale por tres.', 'Crack it open: it pays {n} minutes of income.': 'Ábrelo: paga {n} minutos de ingresos.',
     'Crack {n} crystals': 'Rompe {n} cristales', 'A crystal glows in the rock of one of your shafts. Tap it until it breaks, then find the next one.': 'Un cristal brilla en la roca de uno de tus pozos. Tócalo hasta que se rompa y busca el siguiente.',
     'Crack {n} crystals in {m}': 'Rompe {n} cristales en {m}', 'Go to that mine and look for the crystal glowing in the rock. Tap it until it breaks.': 'Ve a esa mina y busca el cristal que brilla en la roca. Tócalo hasta que se rompa.',
     'Crack {n} crystals in a row': 'Rompe {n} cristales seguidos', 'Break each one within {s} seconds of the last. Too slow and the count starts again.': 'Rompe cada uno antes de {s} segundos desde el anterior. Si tardas más, la cuenta vuelve a empezar.',
