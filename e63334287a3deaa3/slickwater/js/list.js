@@ -54,6 +54,7 @@
       city/props
       city/dining
       city/busstops
+      city/highway
       city/posts
       city/curbside
       city/fronts
@@ -89,7 +90,8 @@
       city/parks/riverpark
       city/parks/hills
       city/parks/upper
-      city/greenway`,
+      city/greenway
+      city/bikeway`,
 
     landmarks: `
       city/landmarks
