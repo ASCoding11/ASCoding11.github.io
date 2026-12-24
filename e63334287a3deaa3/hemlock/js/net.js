@@ -378,20 +378,6 @@
       else if (ms.ph === 'lobby' && (!prev || prev.ph !== 'lobby')) toLobby();
     }
   }
-  // Somebody else is running this very match as well, and it is still being played there: two halves that each took the other
-  // for gone. The one with more people in it stays (pn: how many the host has with it); of two alike the one who took over
-  // last (tk); the other goes to the lobby. Both read the same numbers, so they come to the same answer. A page from before
-  // this sends none and never gives way: whoever took over from it stays all the same, whoever called the match goes.
-  function twoHosts(uid, raw) {
-    const me = Net.lastMS;
-    if (!Net.isHost || M.net !== Net || !raw || raw.ph !== 'play' || +raw.id !== Net.matchId || !me || me.ro.indexOf(uid) < 0) return false;
-    const it = cleanMS(raw);
-    if (!it) return false;
-    const more = it.pn ? (me.pn || 1) - it.pn : 0, later = (me.tk || 0) - (it.tk || 0);
-    if (more > 0 || (!more && (later > 0 || (!later && it.pn && Net.uid < uid)))) return false;
-    Net.dropped(true); return true;
-  }
-  const people = () => { let n = 1; for (const [k, o] of Net.others) if (inMatch(k) && live(o)) n++; return n; };
   // the host left: this browser takes over the bots and animals where they stand
   // (as good as they were, and with the weapons they were seen carrying: rig.js's GEAR. What food they had only the old
   // host knew)
@@ -416,6 +402,20 @@
     if (Net.lastMS) { Net.lastMS = Object.assign({}, Net.lastMS, { tk: Math.round(Net.now()), pn: people() }); send({ ms: Net.lastMS }); }
     HK.emit('feed', HK.t('The host left. You now run the bots.'), M.aliveCount());
   }
+  // Somebody else is running this very match as well, and it is still being played there: two halves that each took the other
+  // for gone. The one with more people in it stays (pn: how many the host has with it); of two alike the one who took over
+  // last (tk); the other goes to the lobby. Both read the same numbers, so they come to the same answer. A page from before
+  // this sends none and never gives way: whoever took over from it stays all the same, whoever called the match goes.
+  function twoHosts(uid, raw) {
+    const me = Net.lastMS;
+    if (!Net.isHost || M.net !== Net || !raw || raw.ph !== 'play' || +raw.id !== Net.matchId || !me || me.ro.indexOf(uid) < 0) return false;
+    const it = cleanMS(raw);
+    if (!it) return false;
+    const more = it.pn ? (me.pn || 1) - it.pn : 0, later = (me.tk || 0) - (it.tk || 0);
+    if (more > 0 || (!more && (later > 0 || (!later && it.pn && Net.uid < uid)))) return false;
+    Net.dropped(true); return true;
+  }
+  const people = () => { let n = 1; for (const [k, o] of Net.others) if (inMatch(k) && live(o)) n++; return n; };
   function gone(uid) {
     const o = Net.others.get(uid);
     if (!o) return;

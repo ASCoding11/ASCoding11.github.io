@@ -96,20 +96,23 @@ one that is not in `HK.TITLES` is ignored (`phone-check.js titles`). Kept in `lo
 much faster than real time (`GAME=<folder>` measures another copy of the site, for before and after; `HZ=30` plays
 at 30 steps a second). Change the numbers in `HK.LEVELS` with it, not by feel.
 
-**Sitting it out isn't the best plan:** whoever has not moved ten metres for a minute (Easy 80 seconds, Hard 45;
-asleep it counts half) has crows over them, which call the nearest bots that can come, and is told twenty seconds
-before (`crows` in `js/match.js`, `call` in `HK.LEVELS`; `phone-check.js crows` and `called`); moving from place to
-place keeps hiding fair, and any fight starts the count again. Online only the host counts, for everybody, since it
-alone knows what the bots are at: every page tells of blows (`C.fought`), the host warns a guest with the event `cw`,
-and it only sends bots to a guest whose page has said it can show that warning (the second `1` after the match's id in
-`st`; `phone-check.js stay`). Bots look up into the trees now and then and go up after whoever sleeps there, sleep
-heals less the longer nobody has come within sight of you (`aloneT`), a place reached without doing anything is never
-your best (`M.tookPart`), and once three or fewer are left the fog hurries (`M.hurry` in `js/match.js`: the host picks
-the moment, online as `hu` in the match state, and only when every page in the match has sent the `1` after the
-match's id in `st` that says it knows how; pages from before it are never shown a different fog). Second and third
-place have their own title on the end screen, and your place stays beside the winner's name. What is said about a
-danger (the title, the line at the top, the compass) all comes from `HK.Arena.where`, and the compass's "no fog" mark
-goes round fires and floods (`HK.Arena.wayRound`); `phone-check.js fair` and `warn`.
+**Sitting it out isn't the best plan:** bots look up into the trees now and then and go up after whoever sleeps
+there, sleep heals less the longer nobody has come within sight of you (`aloneT`), a place reached without doing
+anything is never your best (`M.tookPart`), and once three or fewer are left the fog hurries (`M.hurry` in
+`js/match.js`: the host picks the moment, online as `hu` in the match state, and only when every page in the match
+has sent the `1` after the match's id in `st` that says it knows how; pages from before it are never shown a
+different fog). Second and third place have their own title on the end screen, and your place stays beside the
+winner's name. What is said about a danger (the title, the line at the top, the compass) all comes from
+`HK.Arena.where`, and the compass's "no fog" mark goes round fires and floods (`HK.Arena.wayRound`);
+`phone-check.js fair` and `warn`.
+
+**Crows over whoever stays put:** whoever has not moved ten metres for a minute (Easy 80 seconds, Hard 45; asleep it
+counts half) has crows over them, which call the nearest bots that can come, and is told twenty seconds before
+(`crows` in `js/match.js`, `call` in `HK.LEVELS`; `phone-check.js crows` and `called`); moving from place to place
+keeps hiding fair, and any fight starts the count again. Online only the host counts, for everybody, since it alone
+knows what the bots are at: every page tells of blows (`C.fought`), the host warns a guest with the event `cw`, and
+it only sends bots to a guest whose page has said it can show that warning (the second `1` after the match's id in
+`st`; `phone-check.js stay`).
 
 **A page that stands still** (a slow laptop, a lid shut) must not leave a match with two hosts. `js/net.js` goes by
 its own doings, not only by the database's answers, which can queue up and make the line look fine: nothing sent for
