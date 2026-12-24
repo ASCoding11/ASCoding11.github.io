@@ -45,8 +45,8 @@
   row('ballast', 11, ['dirt', '#5f5a53', 0.98, 0, 0.6]);        // crushed stone of a railway, brown with rust
   row('ice', 13, ['walk', '#c3d3da', 0.12, 0, 3]);
   row('basin', 14, ['stucco', '#46594f', 0.07, 4, 0]);          // a fountain's or pond's water, shallow over stone: not a swimming pool's blue
-  // the shader's table (ground.js) has room for 32 kinds, 19 of them the Ground's own: what comes after is drawn black. So these share one
-  MAT.line = [MAT.wline[0], 13]; MAT.bike = [0, 5]; MAT.cinder = [11, 11]; MAT.pit = MAT.basin; if (G.KINDS.length > 32) console.error('parks: more kinds of ground than the table holds: ' + G.KINDS.length);
+  // the shader's table (ground.js) has room for 40 kinds, 20 of them the Ground's own: what comes after is drawn black. So these share one
+  MAT.line = [MAT.wline[0], 13]; MAT.bike = [0, 5]; MAT.cinder = [11, 11]; MAT.pit = MAT.basin; if (G.KINDS.length > 40) console.error('parks: more kinds of ground than the table holds: ' + G.KINDS.length);
 
   // ------------------------------------------------------------------ a park's data
   function Park(id, b) { this.id = id; this.b = b; this.off = b[4]; this.cut = b[5] || []; this.own = K.own[id] || {}; this.state = 0; this.boxes = []; this.live = false; this.near = this.own.near || 190; }

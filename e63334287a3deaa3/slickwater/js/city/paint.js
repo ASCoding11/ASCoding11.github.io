@@ -166,12 +166,15 @@
     // what is under an avenue has been dug up again and again: long trenches along a lane, short ones across, square holes, now and then a steel plate, and covers in a line along the main
     L.forEach(function (e) {
       var wide = e.f.length + e.r.length, s0 = (e.sa || e.da) + 5, s1 = e.L - (e.sb || e.db) - 5; if (e.kind !== 'street' && e.kind !== 'highway' || s1 - s0 < 15) return; var M = R.at(e, e.L / 2, 0, _a), g = hash(M.x, M.z), l = e.f.concat(e.r), main = l[Math.floor(g * 97) % l.length] + (g - 0.5) * 0.8, s, j = 0;
-      if (l.length) for (s = s0 + g * 14; s < s1; s += 17 + 21 * hash(M.x + s, M.z), j++) {
+      if (l.length) for (s = s0 + g * 14; s < s1; s += 12 + 16 * hash(M.x + s, M.z), j++) {
         var a = hash(M.x + j, M.z + 1), b = hash(M.x + j, M.z + 7), o = l[Math.floor(b * 61) % l.length] + (a - 0.5) * 1.1, n = Math.round(M.x + M.z) + j * 7;
         if (a < 0.34) strip(low, 19, e, s, Math.min(s1, s + 7 + 24 * b), o, 0.7 + 0.8 * hash(M.x, M.z + j), 1); else if (a < 0.52) quad(low, 19, e, s, s + 0.8 + 0.7 * b, (e.wr - e.wl) / 2, (e.wl + e.wr) * (0.45 + 0.5 * b), 1); else if (a < 0.86) quad(low, 19, e, s, s + 1.4 + 2.6 * b, o, 1.3 + 1.2 * a, 1);
         else if (a > 0.955 && wide > 2) quad(top, 34, e, s, s + 2.4, o, 1.5, 1);
       }
       if (wide > 2 && l.length) for (s = s0 + 8 + g * 20; s < s1; s += 31) { var q = R.at(e, s, main, _a), h = hash(q.x, q.z); if (h < 0.5) quad(low, h < 0.2 ? 29 : 19, e, s - 0.7, s + 0.7, main, 1.5, 1); quad(top, h * 7 % 1 < 0.6 ? 16 : 18, e, s - 0.36, s + 0.36, main, 0.72, 1); }
+      // and the small iron caps over the valves of water, gas and steam, often two or three beside each other; a second line of covers under a wide avenue
+      if (l.length) for (s = s0 + 3 + 9 * g; s < s1; s += 9 + 13 * hash(M.x, M.z + s)) { var y = hash(M.z + s, M.x), c0 = l[Math.floor(y * 83) % l.length] + (hash(s, M.x) - 0.5) * 2.6, m = y < 0.55 ? 1 : y < 0.85 ? 2 : 3; for (var v = 0; v < m; v++) { var f = c0 + v * 0.42, w = 0.2 + 0.1 * hash(s + v, M.z), z = s + 0.7 * (hash(v, M.x + s) - 0.5); if (v === 0 && y * 7 % 1 < 0.4) quad(low, 19, e, z - 0.45, z + 0.45, f + (m - 1) * 0.2, 0.8 + 0.4 * m, 1); quad(top, 18, e, z - w / 2, z + w / 2, f, w, 1); } }
+      if (wide > 3) { var second = l[(Math.floor(g * 97) + 2) % l.length] - 0.9; for (s = s0 + 21 + g * 11; s < s1; s += 43) { q = R.at(e, s, second, _a); h = hash(q.x, q.z); if (h < 0.4) quad(low, 19, e, s - 0.8, s + 0.8, second, 1.7, 1); quad(top, h * 7 % 1 < 0.5 ? 16 : 18, e, s - 0.36, s + 0.36, second, 0.72, 1); } }
     });
     // the big junctions have more covers than the City's list, on and beside the crossings
     laid.forEach(function (o, i) {
