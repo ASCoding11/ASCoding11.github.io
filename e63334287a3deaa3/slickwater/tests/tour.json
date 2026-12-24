@@ -597,5 +597,10 @@
 {"area": "downtown", "name": "John Street, the old stores", "at": [880, 2, 5622, 100, 10]},
 {"area": "downtown", "name": "Maiden Lane toward Broadway", "at": [845, 2, 5677, 290, 8]},
 {"area": "downtown", "name": "Warren Street", "at": [470, 2, 5160, 275, 8]},
+{"area": "eastside", "name": "Lexington Avenue, Curry Hill from 28th Street", "at": [1058, 1.7, 1350, 200, 10]},
+{"area": "eastside", "name": "The folded glass corner, 23rd and Lexington", "at": [1062, 1.7, 1748, 235, 22]},
+{"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
+{"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
+{"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
