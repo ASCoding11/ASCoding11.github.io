@@ -682,7 +682,13 @@
   }
 
   // Direct visits to the Back Room page have no home-page layer, so games open in this one.
-  var own = null;
+  // Like the home page's layer, the address bar shows the game's own address while it's open (ascoding11.com/<its name in
+  // lower case with dashes>, see 404.html) and the tab its name; Back brings this page's own back.
+  var own = null, ownTitle = '';
+  function ownAddress(path) {
+    var p = path.split(/[?#]/)[0], g = GAMES.filter(function (x) { return p === BASE + x.d + '/' || p === BASE + x.d + '/index.html'; })[0];
+    return g ? '/' + g.n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + location.search : location.href;
+  }
   function ownOverlay(path, name) {
     if (own) return null;
     own = document.createElement('div');
@@ -700,10 +706,15 @@
     fr.addEventListener('load', function () { try { fr.contentWindow.focus(); } catch (e) {} });
     own.append(bar, fr); document.body.appendChild(own); document.body.style.overflow = 'hidden';
     document.documentElement.classList.add('game-open');   // the page underneath stops moving while the game is open (games.css)
-    history.pushState({ pty: 1 }, '', location.href);
+    ownTitle = document.title;
+    history.pushState({ pty: 1 }, '', ownAddress(path));
+    if (name) document.title = name + ' – ASCoding';
     return fr;
   }
-  if (!BR) addEventListener('popstate', function () { if (own) { own.remove(); own = null; document.body.style.overflow = ''; document.documentElement.classList.remove('game-open'); } });
+  if (!BR) addEventListener('popstate', function (e) {
+    if (own) { own.remove(); own = null; document.title = ownTitle; document.body.style.overflow = ''; document.documentElement.classList.remove('game-open'); }
+    else if (e.state && e.state.pty) location.reload();   // Forward to a closed game: its address opens it again
+  });
   // On the Back Room page itself, the Play links of the games above open in this layer too (not in place of the page), so
   // the Online and Playing now panels keep running: you stay online, and people can join the game you're in (social.js).
   // A click with a modifier key (new tab or window) still follows the link.

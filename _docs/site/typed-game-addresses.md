@@ -1,24 +1,40 @@
-# Typed game addresses
+# Game addresses
 
 [All notes](../../README.md)
 
-**Typed game addresses** (`404.html`, `index.html`, `e63334287a3deaa3/m/index.html`): every game on the Back Room
-page can be opened by typing ascoding11.com/ (or ascoding11.github.io/) and its name in lower case with dashes
-(`/slipstream`, `/driftfall`, `/backrooms-1v1-4v4`) or its folder name (`/drop-zone`, `/backrooms-1v1`); `/daily`
-opens Daily Puzzles, and `/backroom` or `/backrooms` opens the whole Back Room. Nothing on the site links to these
-addresses, and clicking around still never changes the address bar: they're only for typing in or pasting. They
-aren't files, so the host serves `404.html`, whose first script checks the word against its `GO` list and sends the
-browser to `/#play=<word>` (an invite code after it, like `/trivium#tv-1234`, is passed on as the usual invite
-instead). The home page reads `#play=`, opens the Back Room (`reveal()`), finds the card or tile whose folder or
-name matches, and opens it in the game layer (`openGame()`) as if it had been clicked; on a phone it passes
-`#play=<folder>` to the phone page, which opens the game there. While that game (or the Back Room, for `/backroom`)
-is open, the typed address is put back in the address bar, so a reload opens it again; ← Back returns to the home
-page's address.
+**Every game has its own address** (`404.html`, `index.html`, `e63334287a3deaa3/m/index.html`,
+`e63334287a3deaa3/party.js`): ascoding11.com/ (or ascoding11.github.io/) and its name in lower case with dashes
+(`/slipstream`, `/battle-royale`, `/backrooms-1v1-4v4`). While a game is open, the address bar shows its address and
+the tab its name ("Slipstream – ASCoding"), however it was opened: a card, a party, an invite, Hot right now, the
+phone page. Closing it (← Back, ‹ Games or the browser's Back) puts the page's own address and title back, and on a
+computer Forward opens it again. (Until 24 December 2026 the addresses were only for typing in and clicking around
+never showed them; Arjun asked for every game to have its own.) `/daily` is Daily Puzzles, and a puzzle opened from
+it shows its own address. `/backroom` or `/backrooms` opens the whole Back Room. Pages that aren't games (the shop, My
+replays) leave the address alone, and admin-only previews have only their folder's.
+
+**Which address a game gets:** the name on its card (its `GROUPS` name on the phone page, its `GAMES` name in
+`party.js`; all three are the same) in lower case with dashes. Daily Puzzles and the archived games (`ARCHIVED` in
+`feedback.js`) use their folder's name. Nothing has to be listed for that, but **the address must be in `GO` in
+`404.html`, or reloading or sharing it shows "Page not found".** `node .claude/scripts/address_check.mjs` checks every
+game at once; run it when a game is added, renamed or archived.
+
+**Opening one:** the addresses aren't files, so the host serves `404.html`, whose first script checks the word against
+`GO` and sends the browser to `/#play=<word>` (an invite code after it, like `/trivium#tv-1234`, is passed on as the
+usual invite instead). The home page reads `#play=`, opens the Back Room (`reveal()`), finds the card whose folder or
+name matches (or, for an archived game, its folder) and opens it in the game layer (`openGame()`) as if it had been
+clicked; on a phone it passes `#play=<folder>` to the phone page, which opens the game there. A folder's name works
+too (`/drop-zone`) and turns into the game's address. `rumble-karts/`, `starhop/` and `abyssal/` at the site root are
+small pages that do the same as `404.html`, and keep old invite links.
+
+**On a phone** the phone page runs in a frame inside the home page, so it changes the home page's address and title
+(`bar` in `m/index.html`), with `replaceState` before its own history entry is added: then Back only has the frame to
+change and never reloads the home page. Opened by itself, it changes its own. Because the address changes while a page
+stays open, links and pictures on the Back Room page and the phone page must be written from the site's root (`/…`).
+
+**Offline:** `sw.js` keeps `404.html` and answers a game's address with it when the network fails, so reloading in a
+saved game works with no internet.
 
 **When a game is added or renamed, add its name (lower case, dashes) and folder to `GO` in `404.html`.** A renamed
 game's old names keep working: an old name that is the folder (`/kerfuffle`, `/coil`) is in `GO` already, and one
 that isn't (`/driftfall`, `/chromeline`, `/pulsebox`, `/overdrop`, `/blackwade`) is in `OLD` there, which sends it
-to the folder; keep it in step with `OLD_NAMES` in `gamesearch.js`. Admin-only previews and archived games aren't in
-`GO`. `rumble-karts/` at the site root (the old address) now sends a bare visit to `/#play=rumble-karts`, keeping
-old invite links; `_redirects` no longer sends `/rumble-karts` and `/trivium` to the home page (it still does for
-the archived Starhop and Abyssal).
+to the folder; keep it in step with `OLD_NAMES` in `gamesearch.js`. When a game is archived, leave its folder in `GO`.
