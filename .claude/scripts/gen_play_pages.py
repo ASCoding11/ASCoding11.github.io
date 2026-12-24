@@ -68,7 +68,7 @@ HEAD = '''<!doctype html>
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="/">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/"{cur}>Games</a><a href="/projects/">Web Development Projects</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a></nav>
+    <nav class="nav" aria-label="Site"><a href="/">Home</a><a href="/play/"{cur}>Games</a><a href="/projects/">Web Development Projects</a><a href="/productivity/">Productivity</a><a href="/engineering/">Engineering Projects</a><a href="/marketplace/">Marketplace</a></nav>
   </div>
 '''
 
