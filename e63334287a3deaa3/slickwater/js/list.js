@@ -402,6 +402,7 @@
       story/lines/bounties
       story/lines/favours
       story/lines/strangers
+      story/lines/papers
       story/kit
       story/points
       story/tower
@@ -434,6 +435,7 @@
       story/bounties
       story/favours
       story/strangers
+      story/papers
       story/street
       story/recap
       es/story`,
