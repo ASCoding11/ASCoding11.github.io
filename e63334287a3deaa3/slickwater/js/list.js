@@ -404,6 +404,7 @@
       transit
       stops
       couriers
+      parcels
       lines
       es/cars`,
 
