@@ -176,7 +176,7 @@
   } };
 
   // ------------------------------------------------------------------ houses that aren't in the City's outlines (eastsideshapes.js), and the cleared corners of 2026: tax lots without a building, behind the green fence
-  O.towers({ esGramercy38: 'k #8d8377 DS | Lime 11 | old flats noshops crown=1 belt=1,-2 trim=Stone', esThird585: 'k red S | Iron 4 | old flats crown=.7' });
+  O.towers({ esGramercy38: 'l #8d8377 S | Lime 11 | round fresh flats noshops trim=lime', esThird585: 'k red S | Iron 4 | old flats crown=.7' });
   // each: middle, the fence from corner to corner (street on its right hand seen from inside: runs so that the plot lies to the left), the plot
   [['esLot22', 1571, 1813, [[1560.2, 1828.4, 1582.4, 1828.4]], [1560.2, 1798.4, 1560.2, 1828.4, 1582.4, 1828.4, 1582.4, 1798.4]],
     ['esLot38', 1251, 541, [[1220.4, 532.6, 1220.4, 549.3], [1220.4, 549.3, 1282.6, 549.3]], [1220.4, 532.6, 1220.4, 549.3, 1282.6, 549.3, 1282.6, 527, 1241.6, 527, 1241.6, 532.6]],

@@ -58,6 +58,13 @@ What was still ordinary there: 244 bigger buildings (`eastsidelofts.js`, outline
 - **585 Third** (`esThird585`): outline and height from the scan; the face is a guess.
 - 45 E 33, 160 Madison and 10 E 15 had feet too high or a front too far back in the City's model; corrected to the scan.
 
+## Towers corrected in December 2026
+
+- **501 and 511 Third** follow the aerial photo of 2024 (NAIP, USDA, public domain): the white walls, the strips of windows, the terrace at about 25 m and the east wing's steps. The hanging glass rooms of 501 on Third Avenue show in the photo and eastlight.com describes them; how high each starts and ends is estimated. The avenue fronts can't be seen in any flight and are judged.
+- **34 E 35:** 191 feet, fieldcondition.com. **201 E 23** (brick, loggias: fieldcondition.com, profilenewyork.com), **350 E 18** (pale brick, bronze, curved glass corner, balconies above: nyrej.com, commercialobserver.com), **38 Gramercy Park East** (two parts, stepped toward the park: 6sqft.com): which floors and where is judged. No description was found of 538 Third.
+- **Tudor City, Washington Irving school, 332 E 20, 242 E 25, 152 E 34, 299 Madison:** heights and steps from the laser scan of 2017.
+- **512 low houses** in `mideast-rows.js` and `eastsiderows.js` got their measured back wings and steps from `tools/landmarks/eastside/shapes.py`.
+
 ## How sure the looks are
 
 (This is about character; for colour and balconies the two measurements above come first.)
