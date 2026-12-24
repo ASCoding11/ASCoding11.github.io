@@ -48,6 +48,8 @@
       city/furniture
       city/subway
       city/records
+      city/drivedata
+      city/drive
       city/paint
       city/props
       city/dining
@@ -101,6 +103,7 @@
       city/eastriver
       city/fdrdrive
       city/fdrramps
+      city/drivewalls
       city/landmarks/midwest
       city/landmarks/midwest2
       city/landmarks/midwest3

@@ -13,13 +13,15 @@
   RP.Villages.BIG = RP.Villages.BIG.filter(function (r) { return r[0] !== 'E 14 St 2527' && r[0] !== 'Av D 2477'; });
   var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, G0 = { plain: true }, LOOK = {};
   S('vbGlass', { kind: 1, bay: 1.7, fh: 4.4, w: 1.6, h: 3.7, sill: 0.25, px: 1, py: 1, fr: 0.045, dep: 0.1, tex: 'stucco', wall: '#33383a', mu: '#23282a', bl: 0, lit: 2.4, f0: 0.14, e: 0.12, rough: 0.5 });
-  S('vbMetal', { kind: 0, tex: 'stucco', wall: '#71777a', rough: 0.45, metal: 0.3, grit: 0.3 }); S('vbDark', { wall: '#2b2f31' }, 'vbMetal'); S('vbConc', { kind: 0, tex: 'concrete', wall: '#96928a', rough: 0.9 }); S('vbStone', { kind: 0, tex: 'stone', wall: '#aba18c', rough: 0.85, jw: 1.3, jh: 0.62 });
+  S('vbMetal', { kind: 0, tex: 'stucco', wall: '#71777a', rough: 0.45, metal: 0.3, grit: 0.3 }); S('vbDark', { wall: '#2b2f31' }, 'vbMetal'); S('vbConc', { kind: 0, tex: 'concrete', wall: '#96928a', rough: 0.9 }); S('vbPipe', { wall: '#b4b8b9', rough: 0.4, metal: 0.5 }, 'vbMetal'); S('vbStone', { kind: 0, tex: 'stone', wall: '#aba18c', rough: 0.85, jw: 1.3, jh: 0.62 });
   S('vbDoorB', { kind: 0, tex: 'stucco', wall: '#24425a', rough: 0.5, grit: 0.3 }); S('vbDoorR', { wall: '#7a2620' }, 'vbDoorB'); S('vbHedge', { kind: 0, tex: 'lawn', wall: '#3f5a30', rough: 1 }); S('vbRoll', { kind: 2, bay: 0, fh: 0.13, h: 0.03, mw: 0, wall: '#5b605d', sp: '#363b39', tex: 'stucco', grit: 0.8, e: 0, rough: 0.6 });
   S('vbCar', { kind: 2, bay: 0, fh: 3.1, h: 1.5, mw: 0, wall: '#a7a49b', sp: '#1b1e1f', tex: 'concrete', grit: 0.8, e: 0 }); S('vbFinG', { kind: 1, bay: 3.2, fh: 5, w: 3, h: 4.2, sill: 0.4, n: 2, px: 1, py: 2, dep: 0.1, fr: 0.05, tex: 'stucco', wall: '#6c6f70', mu: '#44484a', bl: 0, lit: 1.4, e: 0.1 });
   S('vbFin', { kind: 0, tex: 'stucco', wall: '#9a9da0', rough: 0.5, grit: 0.4 }); S('vbStain', { kind: 1, bay: 0.8, fh: 1, w: 0.74, h: 0.94, sill: 0.03, px: 1, py: 1, fr: 0.03, dep: 0.02, tex: 'stucco', wall: '#33302b', mu: '#2a2723', gl: '#8d86a0', bl: 0, lit: 0.5, e: 0 });
   function mix(c, d, t) { var a = parseInt(c.slice(1), 16), b = parseInt(d.slice(1), 16), o = '#', i; for (i = 16; i >= 0; i -= 8) o += ('0' + Math.round((a >> i & 255) * (1 - t) + (b >> i & 255) * t).toString(16)).slice(-2); return o; }
   // the City's colours are lighter than what our light makes of brick: as in villageblocks.js, a little darker and greyer
   function paint(c, by) { return mix(mix(c, '#7d7a76', 0.12), '#000000', by == null ? 0.14 : by); }
+  // the two housing estates along Avenue D as photographed: the Riis Houses' brown-red brick with white window frames, the Wald Houses' orange-brown with dark ones; pipe railings round their roofs, no tanks of wood
+  var ESTATE = { '#98756a': ['#ab8371', '#dcddd8'], '#a87763': ['#bd9078', '#3a3e40'] };
   var FRAME = ['#2f3436', '#4a4f50', '#7f8587', '#a9adac'], SP = ['#5d6b70', '#48555a', '#6d7470', '#3b4447'];
   // the looks of one wall: W its windows, P bare, B the street floor
   function look(r) {
@@ -29,7 +31,7 @@
       post: { bay: [3.9, 3.5, 4.3][v], fh: 2.85, w: [2.6, 2.1, 2.9][v], h: 1.5, sill: 0.85, n: v === 1 ? 1 : 2, mw: 0.08, px: v === 1 ? 3 : 1, py: 1, fr: 0.05, dep: 0.1, mu: '#8d9294' }, proj: { bay: [3.1, 2.8, 3.4][v], fh: 2.75, w: 1.55, h: 1.4, sill: 0.85, n: 2, mw: 0.06, px: 1, py: 2, fr: 0.05, dep: 0.09, mu: '#8a8f90', bl: 0.65, lit: 1.1 },
       schl: { bay: [5, 4.6, 5.6][v], fh: 4.1, w: [4.1, 3.7, 4.7][v], h: 2.75, sill: 0.85, n: 3, mw: 0.24, px: 2, py: 4, fr: 0.05, dep: 0.26, mu: h % 2 ? '#d2cfc4' : '#7d8482', bl: 0.6, lit: 0.4 }, schn: { bay: 3.4, fh: 3.7, w: 3.15, h: 1.9, sill: 1.0, n: 2, mw: 0.08, px: 1, py: 2, fr: 0.05, dep: 0.12, mu: '#7d8486', bl: 0.55, lit: 0.5 },
       civ: { bay: [2.7, 3.1, 2.5][v], fh: 3.9, w: 1.35, h: 2.4, sill: 0.85, px: 1, py: 2, fr: 0.06, dep: 0.24, mu: '#393f3f' }, loft: { bay: [4.8, 4.2, 5.4][v], fh: 4, w: [4, 3.4, 4.6][v], h: 2.6, sill: 0.8, n: [3, 2, 3][v], mw: 0.15, px: v === 1 ? 2 : 1, py: 3, fr: 0.045, dep: 0.26, mu: '#3a4040', bl: 0.35, lit: 0.6 },
-      chap: { kind: 5, bay: 3.6, fh: 6.5, w: 1.5, h: 4.1, sill: 1.5, px: 2, py: 4, dep: 0.3, mu: '#4a4640', bl: 0, lit: 0.6 }, park: { kind: 2, bay: 0, fh: 3.1, h: 1.6, mw: 0, sp: '#1b1e1f', e: 0 }, fins: {} }[/fire|ten/.test(t) ? 'civ' : t], a; for (a in A) w[a] = A[a];
+      chap: { kind: 5, bay: 3.6, fh: 6.5, w: 1.5, h: 4.1, sill: 1.5, px: 2, py: 4, dep: 0.3, mu: '#4a4640', bl: 0, lit: 0.6 }, park: { kind: 2, bay: 0, fh: 3.1, h: 1.6, mw: 0, sp: '#1b1e1f', e: 0 }, fins: {} }[/fire|ten/.test(t) ? 'civ' : t], a; for (a in A) w[a] = A[a]; if (t === 'proj' && ESTATE[r[5]]) { w.wall = ESTATE[r[5]][0]; w.mu = ESTATE[r[5]][1]; }
     S(o.W, w); S(o.P, { kind: 0 }, o.W); S(o.B, /schl|civ|fire|loft/.test(t) ? { kind: 1, bay: t === 'civ' || t === 'fire' ? w.bay : 2.7, fh: 4, w: t === 'civ' || t === 'fire' ? 1.35 : 1.6, h: 1.9, sill: 1.35, n: 1, px: 2, py: 2, tex: 'stone', wall: h % 4 ? '#a2977f' : '#8b8478', jw: 1.2, jh: 0.6, span: 0, dep: 0.28 } : { h: Math.min(w.h, 1.9), sill: 1.1, span: 0, kind: 1, w: Math.min(w.w || 1.4, 1.6), bay: Math.max(2.6, w.bay || 0), px: 1 }, o.W);
     S(o.B + 'P', { kind: 0 }, o.B); S(o.P + 'T', /schl|civ|fire|loft|chap|ten/.test(t) ? { kind: 0, tex: 'stone', wall: '#aba088', rough: 0.85 } : { wall: t === 'curt' ? FRAME[(h >> 2) % 4] : mix(paint(r[5]), '#c9c5ba', 0.35) }, o.P); return o;
   }
@@ -75,7 +77,7 @@
         if (c === 'b') { w(y0, y1, s.P); continue; } if (y0 < 1 && r.real && r.real[l + '|' + i]) w(V.G, g, s.P + 'T'); else if (y0 < 1) w(0, g, t === 'fins' ? 'vbFinG' : c === 'w' || /proj|post|schn/.test(t) ? s.B : /schl|civ|loft/.test(t) ? s.B : s.B + 'P', { fl: 1 });
         if (t === 'fins') w(g, y1, 'vbFinG'); else if (t === 'chap') w(g, y1, s.P); else { w(g, top, W, { fl: Math.max(1, Math.round((top - g) / q.f)) }); w(top, y1, s.P); }
       }
-      k.cap(P, y1, 'vTar'); if (A > 40 && t !== 'chap') k.parapet(P, y1, /curt|grid|pier/.test(t) ? 1.0 : 0.7, /curt|pier/.test(t) ? s.P + 'T' : s.P, 0.3);
+      k.cap(P, y1, 'vTar'); if (A > 40 && t !== 'chap') k.parapet(P, y1, /curt|grid|pier/.test(t) ? 1.0 : 0.7, /curt|pier/.test(t) ? s.P + 'T' : s.P, 0.3); if (t === 'proj' && y1 > 15 && A > 90) piperail(k, P, y1 + 0.7, 1);
     });
     sides(k, r, 'fsu', function (len, c, y, i, l) {
       if (y[0] < 1) ground(r, q, len, c, l, i).forEach(function (b) { if (b[2] === 'lobby') k.wall(b[1], 0.04, b[0], 0.04, 0.15, Math.min(q.g, y[1]) - 0.45, 'vbGlass', { n: Math.max(1, Math.round((b[1] - b[0]) / 1.7)), fl: 1 }); else if (b[2] === 'shop') k.wall(b[1], 0.05, b[0], 0.05, 0.1, Math.min(4.1, y[1]) - 0.35, 's' + pick(q.H > 28 ? QUIET : PAINT, q.h + Math.round(b[0] / 3)) + 'G', { n: Math.max(2, Math.round((b[1] - b[0]) / 1.75)), fl: 1 }); });
@@ -85,7 +87,15 @@
     });
     // the Sanitation garage: metal blinds on edge, one beside the other round the whole block
     if (t === 'fins') sides(k, r, 'fsu', function (len, c, y) { var g = Math.max(y[0], q.g); if (y[1] < g + 4) return; for (var a = 0, n = Math.round(len / 1.25), x; a <= n; a++) { x = 0.1 + a * (len - 0.4) / n; for (var f = 0, F = Math.max(1, Math.round((y[1] - g) / 7)); f < F; f++) { var u = g + 0.5 + f * (y[1] - g - 0.5) / F, v = u + (y[1] - g - 0.5) / F - 0.25; k.quad([x, u, 0.12], [x + 0.16, u, 0.9], [x + 0.16, v, 0.9], [x, v, 0.12], 'vbFin', { n: [-0.98, 0, 0.2], plain: true }); k.quad([x + 0.17, u, 0.9], [x + 0.01, u, 0.12], [x + 0.01, v, 0.12], [x + 0.17, v, 0.9], 'vbFin', { n: [0.98, 0, -0.2], plain: true }); } } });
-    if (t === 'chap') gable(k, r, q); if (/schl|loft|post|proj/.test(t) && q.H > 20 && q.h % 2) { var P = r[10][0][2], x = 0, z = 0, i; for (i = 0; i < P.length; i += 2) { x += P[i] * 2 / P.length; z += P[i + 1] * 2 / P.length; } if (V.inside(P, x, z)) D.tank(k, x, z, r[10].reduce(function (m, y) { return V.inside(y[2], x, z) ? Math.max(m, y[1]) : m; }, 0) + 0.1, 1.7); }
+    if (t === 'chap') gable(k, r, q); if (/schl|loft|post|proj/.test(t) && q.H > 20 && q.h % 2 && !(t === 'proj' && ESTATE[r[5]])) { var P = r[10][0][2], x = 0, z = 0, i; for (i = 0; i < P.length; i += 2) { x += P[i] * 2 / P.length; z += P[i + 1] * 2 / P.length; } if (V.inside(P, x, z)) D.tank(k, x, z, r[10].reduce(function (m, y) { return V.inside(y[2], x, z) ? Math.max(m, y[1]) : m; }, 0) + 0.1, 1.7); }
+  }
+  // the railing of three pipes that runs round an estate's roofs, on the parapet
+  function piperail(k, P, y, far) {   // (far: only two lines, for the part that is always there)
+    for (var n = P.length / 2, i = 0; i < n; i++) {
+      var j = (i + 1) % n, l = V.front(k, [P[j * 2], P[j * 2 + 1]], [P[i * 2], P[i * 2 + 1]]), m = Math.max(1, Math.round(l / 1.5)), a; if (l < 0.6) continue;
+      if (far) { [0.66, 1.12].forEach(function (h) { k.quad([0, y + h - 0.028, -0.2], [l, y + h - 0.028, -0.2], [l, y + h + 0.028, -0.2], [0, y + h + 0.028, -0.2], 'vbPipe', G0); k.quad([l, y + h - 0.028, -0.21], [0, y + h - 0.028, -0.21], [0, y + h + 0.028, -0.21], [l, y + h + 0.028, -0.21], 'vbPipe', G0); }); continue; }
+      [0.2, 0.66, 1.12].forEach(function (h) { k.box(l / 2, -0.205, l, 0.06, y + h - 0.03, y + h + 0.03, 'vbPipe', { plain: true }); }); for (a = 0; a <= m; a++) k.box(a * l / m, -0.205, 0.05, 0.05, y, y + 1.14, 'vbPipe', { plain: true, top: null });
+    } k.at();
   }
   function gable(k, r, q) {   // the front runs up to a point, with a cross on it
     var m = main(r), y = r[10][m[0]], P = y[2], n = P.length / 2, i = m[1], j = (i + 1) % n, l = V.front(k, [P[j * 2], P[j * 2 + 1]], [P[i * 2], P[i * 2 + 1]]), H = y[1], p = Math.min(3.6, l * 0.28), s = q.s.P, c = l / 2; [[0.06, [0, 0, 1]], [-0.3, [0, 0, -1]]].forEach(function (e, b) { var a = [[0, H - 0.05, e[0]], [l, H - 0.05, e[0]], [l, H + 0.5, e[0]], [c, H + p, e[0]], [0, H + 0.5, e[0]]]; k.poly(b ? a.reverse() : a, s, { n: e[1] }); });
@@ -111,6 +121,7 @@
   function hedge(k, x0, x1, z0, z1) { V.slab(k, x0, x1, 0.12, 0.42, z1, 'vbConc', { z0: z0 }); V.slab(k, x0 + 0.08, x1 - 0.08, 0.42, 0.95, z1 - 0.07, 'vbHedge', { z0: z0 + 0.05 }); }
   function detail(k, r) {
     var q = parts(r), s = q.s, t = q.t, T = s.P + 'T', seq = 0, spent = 0;
+    if (t === 'proj') r[10].forEach(function (y) { if (y[1] > 15 && Math.abs(L.area(y[2])) > 90) piperail(k, y[2], y[1] + 0.7); });
     sides(k, r, 'fsu', function (len, c, y, i, l) {
       ground.len = len; var g = Math.max(y[0], q.g), B = y[0] < 1 ? ground(r, q, len, c, l, i) : [], top = y[1], x, a, f, n, u, e; if (spent > 5200 || y[0] > 45) return; var at = k.X ? k.X.length : 0;
       B.forEach(function (b) {
