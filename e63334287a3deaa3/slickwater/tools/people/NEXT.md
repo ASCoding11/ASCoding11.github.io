@@ -69,7 +69,7 @@ takes pictures. Not good yet:
 
 - nyf03: faint straight lines across the chest, in her picture itself. Long hair on the lighter shape: a ragged edge at the hairline up close. Some noses look too pointed from the side.
 
-- Who belongs where: `RP.Crowd.fit(body, x, z)` in js/crowd.js knows it, and those who sit and lean (js/idlers.js) go by it, as do backpacks, bags and ways of walking. The passers-by are chosen in js/peds.js (`wears`), which would have to multiply by it. Not looked at yet: the High Line and the hall of Grand Central.
+- Who belongs where: `RP.Crowd.fit(body, x, z)` in js/crowd.js knows it, and those who sit and lean (js/idlers.js) go by it, as do backpacks, bags and ways of walking. The passers-by are chosen in js/peds.js (`wears`), which would have to multiply by it. Nobody walks on the High Line yet (js/spots.js), and Grand Central has no hall to go into.
 
 ## Speed
 
