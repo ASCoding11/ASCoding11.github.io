@@ -139,3 +139,17 @@ def lift(R, xc, z, ups, w=2.0, d=1.8, dw=1.1, metal=BRONZE, sign=None, dead=()):
                 with R.part(f'lift{n}{"a" if s < 0 else "b"}', (xc + s * dw / 4, 0, z + .09), kind='slide', dx=s * (dw / 2 - .02)): R.box(xc + s * dw / 4, .01, z + .09, dw / 2 - .005, 2.18, .035, 'brass', metal, bevel=.004); R.box(xc + s * dw / 4, .3, z + .07, dw / 2 - .16, 1.6, .012, 'brass', '#c9a050', bevel=.004); R.solid(xc + s * dw / 4, 0, z + .09, dw / 2, 2.18, .05, 0, 'metal')
             [R.box(xc + s * (dw / 2 + .07), 0, z - .02, .14, 2.3, .06, 'marble', '#3a3a34', bevel=.008) for s in (-1, 1)]; R.box(xc, 2.2, z - .02, dw + .28, .2, .07, 'marble', '#3a3a34', bevel=.008); R.cyl(xc + dw / 2 + .32, 1.1, z - .012, .03, .012, 'brass', metal, n=12)
             for i in range(7): R.box(xc - .42 + i * .14, 2.26, z - .06, .1, .07, .01, 'paint', '#ffd890' if i == 6 * n else '#4a4438', glow=1.2 if i == 6 * n else 0, bevel=0)
+def namepic(s): im = Image.new('RGB', (1260, 120), '#2a2420'); text(ImageDraw.Draw(im), (630, 58), s, font('PlayfairDisplay', 74), '#e8c878'); return im
+def entrance(R, z, yaw, name, street, N, C, ST='#d9cdb2'):   # three pairs of doors in a bronze screen; daylight in the frosted glass, a dark street in it at night. N: half the wall's width, C: its height; js: parts day<name>0..2 and dark<name>0..2
+    with R.frame(0, 0, z, yaw):
+        R.box(0, C - .5, .1, 2 * N, .5, .2, 'marble', '#3a332c', bevel=.01); im = namepic(street); R.decal(im, (-1.6, C - .4, .203), (1.6, C - .4, .203), (1.6, C - .1, .203), (-1.6, C - .1, .203), size=(420, 40), glow=.5)
+        for i, x in enumerate((-3.3, 0, 3.3)):
+            [(R.box(x + s * 1.24, 0, .12, .1, C - .5, .24, 'brass', BRONZE, bevel=.01), R.box(x + s * 1.65, 0, .1, .82, C - .5, .2, 'marble', '#8f7d62', bevel=.012)) for s in (-1, 1)]; R.box(x, 2.45, .1, 2.4, .1, .16, 'brass', BRONZE, bevel=.01)
+            for day in (1, 0):
+                q = (lambda *a, **k: R.quad(*a, 'paint', '#dfeaf2', glow=1.5, **k)) if day else (lambda *a, **k: R.quad(*a, 'paint', '#16243a', glow=.35, **k))
+                with R.part(f'{"day" if day else "dark"}{name}{i}', (x, 0, .05), kind='thing'): q((x - 1.2, .05, .05 + .004 * day), (x + 1.2, .05, .05 + .004 * day), (x + 1.2, C - .5, .05 + .004 * day), (x - 1.2, C - .5, .05 + .004 * day))
+            [R.box(x + u, 2.55, .1, .03, C - 3.05, .05, 'brass', BRONZE, bevel=0) for u in (-.8, -.4, 0, .4, .8)]
+            for s in (-1, 1):
+                u = x + s * .6; [R.box(u + e * .52, .02, .1, .11, 2.42, .05, 'brass', BRONZE, bevel=.006) for e in (-1, 1)]; [R.box(u, y, .1, 1.0, hh, .05, 'brass', BRONZE, bevel=.006) for y, hh in ((.02, .3), (2.32, .12))]; R.tube([(x + s * .14, .95, .125), (x + s * .14, .95, .18), (x + s * .14, 1.4, .18), (x + s * .14, 1.4, .125)], .014, 'brass', GILT, n=7); [R.box(u, y, .1, .94, .015, .03, 'brass', BRONZE, bevel=0) for y in (.95, 1.6)]
+        [(R.box(s * (N + 4.7) / 2, 0, .06, N - 4.7 + .3, C, .12, 'marble', ST, bevel=0)) for s in (-1, 1)]; R.solid(0, 0, .05, 2 * N, C, .24, 0, 'metal'); R.box(0, .002, 1.15, 5.2, .012, 1.9, 'rubber', '#2b2723', bevel=0)
+        R.lamp((-4, 2.6, .3), (4, 2.6, .3), (4, 1.0, .3), (-4, 1.0, .3), 1.0, '#cfe0f2', 'B', show=False)

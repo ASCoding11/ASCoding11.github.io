@@ -78,7 +78,8 @@
     var crash = false, route = { k: '', at: null }, clock = 0, since = 0, was = '';   // since: when you last came to this spot, or a job last counted
     function tick(dt) {
       clock += dt; var k = core.mine; jobs.today().forEach(function (j) { k += '|' + j.n; });
-      if (k !== was) { was = k; since = clock; }
+      // no buyer beside a car: there is nothing to do yet, so that is not idling (the salespeople came back after 45 quiet seconds and took every buyer)
+      if (k !== was || (core.mine === 'show' && !core.S.buyers.length)) { was = k; since = clock; }
     }
     var jobs = Daily.make({
       core: core, list: LIST, state: function () { return core.S; }, run: function () { return core.S.stats.prestige; }, tick: tick, sec: 180,   // measured: see THE PRIZES above

@@ -20,7 +20,7 @@
     et45e321: 'k red WS | Black 4.6 |', et45e336: 'p conc W | Gran 4.8 | office', et45e216: 'l ash N | Lime 5.4 | gothic', et45e150: 'b #a8a294 #4b5053 | Black 4.6 |', et45e132: 'k deep SDDS | Lime 5.6 | crown=1 belt=2,-2',
     et45e228: 'l cream W | Lime 5.4 | beaux', et44e227: 'd #8b8a86 #3d4245 | Glass 5 | flats', et44e307: 'g #aeb8bb #c6d0d2 #d8e4e8 | Glass 6 | flats f=35', et44e137: 'k tan S | Lime 5 | crown=.8 belt=1',
     et44e319: 'p lime W | Gran 4.8 | office', etFirst777: 'd #b9b4a8 #5d666a | Glass 5 | office noshops', et44e230: 'k tan WS | Gran 4.6 |', et44e144: 'b #6d5f4e #40392f | Black 4.6 |',
-    et43e211: 'l ash V | Iron 5.4 | beaux', et43e225: 'k brown WS | Black 4.6 | noshops', et43e235: 'k red NWN | Gran 4.8 |', et43e231: 'd #55595b #34383a | Glass 5 | flats', et43e315: 'k rust DS | Lime 5.6 | crown=1 belt=2,-2',
+    et43e211: 'l ash V | Iron 5.4 | beaux', et43e225: 'k brown WS | Black 4.6 | noshops', et43e231: 'd #55595b #34383a | Glass 5 | flats', et43e315: 'k rust DS | Lime 5.6 | crown=1 belt=2,-2',
     etFirst763: 'k buff S | Rust 4.6 | crown=.8 belt=1', et42e219: 'b #8f9a97 #56625f | Glass 5 | office f=9'
   });
   [['Blue', '#2f3f5e'], ['Ruby', '#5f3133'], ['Amber', '#87683c'], ['Sea', '#3f5f5e'], ['Clear', '#7f8782']].forEach(function (c) { S('et' + c[0], { kind: 0, tex: 'stucco', wall: c[1], rough: 0.2, grit: 0.05 }); });

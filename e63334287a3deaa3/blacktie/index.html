@@ -64,6 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .title h1 em{display:block;font:600 15px/1 var(--f-cond);letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:0 0 14px 3px}
 .title h1 span{display:block;font-weight:600;font-size:clamp(30px,5.4vh,50px);line-height:1;letter-spacing:.3em;text-transform:uppercase;margin-left:2px}
 .title h1 b{display:block;font-weight:700;font-size:clamp(84px,17vh,164px);line-height:.86;letter-spacing:-.01em}
+.title:has(#swapNote:not([hidden])) h1+p{display:none} #swapNote{margin:0 0 14px!important}
 .title p{color:rgba(246,241,231,.86);margin:18px 0 24px;font-size:16px;line-height:1.5;max-width:400px;text-shadow:0 1px 8px rgba(10,15,28,.7)}
 .menu{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .btn{background:rgba(12,18,32,.5);border:1px solid var(--line);border-radius:999px;padding:11px 22px;font:600 15px var(--f-ui);letter-spacing:.02em;min-height:44px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -225,6 +226,8 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #tail>i{display:block;height:9px;border-radius:5px;background:rgba(8,12,22,.62);box-shadow:0 0 0 1px rgba(246,241,231,.5);overflow:hidden} #tail u{display:block;height:100%;background:var(--warn);transform-origin:left;transform:scaleX(0)} #tail.hot u{background:var(--danger)}
 #tail>i{position:relative} #tail>i::after{content:'';position:absolute;left:66%;top:0;bottom:0;width:2px;background:rgba(246,241,231,.75)} #tail.up span::before{content:'\25B2 ';font-size:.8em}
 #tail span{grid-column:1/-1;text-align:center;font:600 16px/1.25 var(--f-ui);text-wrap:balance} #tail.good span{color:#b9e6c2} #tail.up span{color:#ffd98a} #tail.hot.up span{color:#ffb3a8} #tail.open svg{stroke:var(--warn)} #tail.open circle{fill:var(--warn)} #tail.hot.open svg{stroke:#ff8a7a} #tail.hot.open circle{fill:#ff8a7a}
+#tail>i{grid-area:1/2} #tail>span{grid-row:2} #tail em{grid-area:1/2;justify-self:end;display:none;gap:4px} #tail.marks em{display:flex} #tail.marks>i{margin-right:64px} #tail em b{box-sizing:border-box;width:13px;height:13px;border:1.5px solid rgba(246,241,231,.75);border-radius:2px} #tail em b.no{display:none}
+#tail em b.x{border-color:#f6f1e7;background:linear-gradient(45deg,transparent 42%,#f6f1e7 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#f6f1e7 42% 58%,transparent 58%)}
 /* the mission's name and place, for its first seconds */
 #card{position:absolute;left:var(--l);bottom:calc(var(--b) + 196px);max-width:min(640px,72vw);opacity:0;transition:opacity .6s} #card.on{opacity:1}
 #card>*{display:block;transform:translateY(10px);opacity:0;transition:opacity .5s,transform .5s} #card.on>*{opacity:1;transform:none} #card.on b{transition-delay:.12s} #card.on span{transition-delay:.26s}
@@ -283,8 +286,8 @@ body{--k:1} #touch{position:fixed;inset:0;z-index:12;touch-action:none}
 #tFire{--s:80px;--x:58px;--y:58px} #tAim{--x:146px;--y:52px} #tCover{--x:123px;--y:120px} #tJump{--x:56px;--y:146px}
 #tReload{--x:208px;--y:52px} #tMelee{--x:189px;--y:117px} #tThrow{--x:131px;--y:184px} #tStealth{--x:56px;--y:209px}
 #tGo{--s:84px;--x:60px;--y:62px} #tStop{--s:68px;--x:150px;--y:54px} #tHand{--x:56px;--y:152px} #tGo,#tStop,#tHand{display:none}
-body.driving #tGo,body.driving #tStop,body.driving #tHand{display:flex} body.driving :is(#tJump,#tCover,#tReload,#tMelee,#tThrow,#tStealth){display:none}
-body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;--y:126px}
+body.driving #tGo,body.driving #tStop,body.driving #tHand{display:flex} body.driving :is(#tJump,#tCover,#tMelee,#tStealth){display:none}
+body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;--y:126px} body.driving #tReload{--x:56px;--y:209px} body.driving #tThrow{--x:117px;--y:192px}
 #tThrow span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#1d1a10;font:700 12px/18px var(--f-cond);text-align:center;text-shadow:none}
 #tPause{--s:44px;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));bottom:auto}
 /* over the small map: tap it for the whole one */
@@ -324,7 +327,6 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
   body.touch #aware div{transform:translate(var(--x,0),-88px)}
   body.touch #subs{grid-area:2/1/auto/-1} body.touch #speed{grid-area:3/1/auto/-1;display:none} body.driving #speed{display:block} body.touch #callout{grid-area:4/1/auto/-1} body.touch #callout:not(.on){display:none} body.touch #card{grid-area:5/1/auto/-1}
   #tWheel{right:calc(14px + env(safe-area-inset-right));top:auto;bottom:calc(250px*var(--k) + env(safe-area-inset-bottom))} #tUse{right:14px;bottom:calc(250px*var(--k) + 54px + env(safe-area-inset-bottom));max-width:calc(50vw - 34px);padding:8px 14px}
-  body.driving #tWheel{bottom:calc(196px*var(--k) + env(safe-area-inset-bottom))} body.driving #tUse{bottom:calc(196px*var(--k) + 54px + env(safe-area-inset-bottom))}
 }
 @media (orientation:portrait) and (max-height:620px){ body{--k:.84} }
 @media (max-height:345px){ body.touch #hud{gap:5px} body.touch #subs{font-size:13px} body.touch #callout{font-size:14.5px} }
@@ -365,7 +367,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <div id="objMark"><b></b><i></i><span></span></div>
   <div id="card" class="shade"><small></small><b></b><span></span></div>
   <div id="bl"><canvas id="minimap" width="172" height="172"></canvas><div id="stealthTag">Sneaking</div></div>
-  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="tail"><svg viewBox="0 0 44 28" width="34" height="22" aria-hidden="true"><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z"/><circle cx="22" cy="14" r="5"/><path class="lid" d="M3 14 Q22 24 41 14"/></svg><i><u></u></i><span></span></div></div>
+  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="tail"><svg viewBox="0 0 44 28" width="34" height="22" aria-hidden="true"><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z"/><circle cx="22" cy="14" r="5"/><path class="lid" d="M3 14 Q22 24 41 14"/></svg><i><u></u></i><span></span><em aria-hidden="true"><b></b><b></b><b></b><b></b></em></div></div>
   <div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div>
   <div id="speed"><b></b><span></span><i><u></u></i></div>
   <div id="feed"></div>
@@ -406,6 +408,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <div><h1><em>A Lantern Bureau file</em><span>Agent</span><b>00X</b></h1>
   <p>Amalfi, late summer. A fixer for the Halcyon Group is laundering money through a villa above the sea. Get in, get the ledger, get out.</p></div>
   <div class="menu">
+    <p id="swapNote" hidden>The graphics are now on Low, because the game was slow on this computer. You can change that in Settings.</p>
     <button class="btn primary" id="btnGoOn" hidden></button>
     <button class="btn primary" id="btnPlay">Story missions</button>
     <button class="btn" id="btnFree">Free roam</button>

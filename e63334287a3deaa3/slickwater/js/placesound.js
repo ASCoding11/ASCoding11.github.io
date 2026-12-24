@@ -82,7 +82,8 @@
     [170, function (x, y, z, f) { var v = vehicle(x, z, 60, isBus); if (!v) return 0; v.knelt = RP.G.time; return once('kneel', v.pos.x, 0.6, v.pos.z, { gain: 0.3, ref: 8, wall: null }); }],
     [25, function (x, y, z, f) { var v = vehicle(x, z, 110, isCab); if (!v || !A.horn) return 0; _p.x = v.pos.x; _p.y = 1; _p.z = v.pos.z; A.horn(_p, 0.12, true); return 1; }],
     [120, function (x, y, z, f) { var v = vehicle(x, z, 30, rolls); return v && once('manhole', v.pos.x, 0, v.pos.z, { gain: 0.34, ref: 7, vary: 0.08, wall: null }); }],
-    [22, function (x, y, z, f) { if (!(f.h > 6.5 && f.h < 10 || f.h > 18.5 && f.h < 22.5) || f.green > 0.3 || f.water > 0.5) return 0; var a = rnd(0, 6.28), d = rnd(22, 50); return once('rolldown', x + Math.cos(a) * d, y, z + Math.sin(a) * d, { gain: 0.45, ref: 12, rev: 0.7 }); }],
+    [260, function (x, y, z, f) { var o = f.rest === 2 ? 10.5 : 8, p = Math.max(1 - Math.pow((f.h - o) / 1.1, 2), f.h > 18.5 && f.h < 22.5 ? 0.12 : 0); if (f.green > 0.3 || f.water > 0.5 || y > 30 || Math.random() > p) return 0;      // (an hour of the day is two minutes: up they go round eight, one after the other, on Sundays later; and down in the evening)
+      var a = rnd(0, 6.28), d = rnd(22, 50); return once('rolldown', x + Math.cos(a) * d, y, z + Math.sin(a) * d, { gain: 0.45, ref: 12, rev: 0.7 }); }],
     [900, function (x, y, z, f) {   // the ticking post for people who can't see the lights: at one junction in five
       var R = RP.Roads, b = null, m = 16; if (!R || !R.near) return 0; var L = R.near(x, z, 16); for (var i = 0; i < L.length; i++) for (var k = 0; k < 2; k++) { var n = R.N[k ? L[i].e.b : L[i].e.a]; if (!n || !n.sig || n.i * 7 % 5) continue; var d = dist(x, z, n.x, n.z); if (d < m) { m = d; b = n; } }
       if (!b || S.post && S.post.n === b.i) return 0; if (!ready('walk.tick')) return 0; if (S.post) S.post.l.stop(0.2); _p.x = b.x + 7; _p.y = y - 0.4; _p.z = b.z + 7; S.post = { n: b.i, x: b.x, z: b.z, l: A.loop('walk.tick', { pos: _p, gain: 0.36 * inside, bus: 'amb', ref: 3, roll: 1.5, fade: 0.2 }) }; return 0;
@@ -104,7 +105,7 @@
   RP.on('hour', function (h) { h = Math.floor(h); if (S.on && P && h >= 8 && h <= 22) S.toll(h % 12 || 12, h === 12 || h === 18); });
 
   // ------------------------------------------------------------------ trains on the two bridges that carry them: the ones js/transit.js draws, each heard where it is
-  var OUT = { manhattan: [430, 1756], williamsburg: [240, 2203] };      // (metres along the deck between the mouths of the tunnels: LINES in js/transit.js)
+  var OUT = { manhattan: [440, 1746], williamsburg: [250, 2192] };      // (metres along the deck between the mouths of the tunnels: LINES in js/transit.js)
   function trains(x, y, z, dt) {
     var T = S.train, X = RP.Transit, L = X && X.trains, i, o, b = null, bd, R = RP.Roads; if (!L || !R) return;
     if (T) {

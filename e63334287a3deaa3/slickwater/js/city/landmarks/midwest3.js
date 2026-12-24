@@ -166,7 +166,7 @@
   L.add('algonquin', {   // (LP-1547: limestone below, light red brick banded with stone, four stacks of metal bay windows from the third floor to the eleventh, three windows between the inner two; the cornice is gone)
     x: 343, z: 54, near: 130, local: true, cut: [[344.1, 57.6, 2], [342.2, 45.5, 2]],
     shell: function (k) {
-      var A = rect(331.8, 35.5, 353.7, 63.1); k.prism(A, 0, 7.4, 'algoP', { plain: true }); k.prism(A, 7.4, 44, 'algo', { t: 0.6, fl: 10 }); k.cornice(A, 7, [[0, 0], [0.5, 0.4], [0.9, 0.8], [0.9, 1.2], [0, 1.3]], 'algoP'); k.cornice(A, 36.6, [[0, 0], [0.4, 0.4], [0.9, 0.8], [0.9, 1.2], [0, 1.3]], 'algoP'); k.cornice(A, 43.6, [[0, 0], [0.12, 0], [0.12, 1], [-0.4, 1], [-0.4, 0]], 'algoP'); k.cap(A, 44, 'gravel'); k.prism(rect(336.4, 45, 348.6, 59.4), 44, 48, 'algo', { fl: 1, top: 'gravel' });
+      var A = rect(331.8, 35.5, 353.7, 63.1); k.prism(A, 0, 7.4, 'algoP', { plain: true }); k.prism(A, 7.4, 44, 'algo', { t: 0.6, fl: 10 }); k.cornice(A, 7, [[0, 0], [0.5, 0.4], [0.9, 0.8], [0.9, 1.2], [0, 1.3]], 'algoP'); k.cornice(A, 36.6, [[0, 0], [0.4, 0.4], [0.9, 0.8], [0.9, 1.2], [0, 1.3]], 'algoP'); k.cornice(A, 43.6, [[0, 0], [0.12, 0], [0.12, 1], [-0.4, 1], [-0.4, 0]], 'algoP'); k.cap(A, 44, 'gravel'); k.prism(rect(331.8, 37, 353.7, 46), 44, 47.8, 'algo', { fl: 1, top: 'gravel' }); k.prism(rect(336.4, 46, 348.6, 59.4), 44, 48.4, 'algo', { fl: 1, top: 'gravel' }); k.prism(rect(338.6, 41, 350, 52.6), 47.8, 53, 'algoP', { plain: true, top: 'gravel' });
       [334.1, 338.2, 347.3, 351.4].forEach(function (x) { var P = [x - 1.7, 63.1, x + 1.7, 63.1, x + 1, 64.1, x - 1, 64.1]; k.prism(P, 8.3, 40.4, 'algoB', { fl: 9, top: 'algoP' }); k.cap(P, 8.3, 'algoP', { down: true }); }); ground(k, A, 44);
     },
     detail: function (k) {
