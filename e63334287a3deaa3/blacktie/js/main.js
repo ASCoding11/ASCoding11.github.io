@@ -80,7 +80,7 @@
     enterStep(mm);
     if (!fromStep && !back) RP.HUD.card(m.free ? 'Free roam' : m.job ? 'Job' : RP.t('Mission {n}', { n: m.num }), m.title, m.where, 5.5);
     RP.emit('alert', RP.Alert.level);
-    R.warm();
+    R.followSun(G.player.pos); R.warm();
     RP.Music.start(); G.paused = false; G.running = true; sound(); keep(null, null, back);
     showScreen(null);
     lockPointer();

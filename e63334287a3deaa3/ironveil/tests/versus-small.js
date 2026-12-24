@@ -38,7 +38,10 @@ let failed = 0; const check = (ok, s, x) => { if (!ok) failed++; console.log((ok
   check(await a.evaluate(() => MO.T('Swap') !== 'Swap' && !/SNIPER/.test(MO.T('M1903 SNIPER'))), 'and Swap and SNIPER have Spanish');
   // --- a player nobody meets: he stands in a far corner, and they come
   const far = await a.evaluate(() => { const P = MO.player, _ = MO.mp._; _.protect(0); MO.mp.bots.hold = false; const s = _.SP[_.endOf(MO.mp.me.tm)].slice().sort((p, q) => Math.abs(q.x) - Math.abs(p.x))[0]; P.pos.x = s.x; P.pos.z = s.z; P.vel.set(0, 0, 0); window.__t0 = MO.time; return [s.x, s.z]; });
-  check(await until(a, () => MO.mp.bots.list.some((b) => b.tm !== MO.mp.me.tm && b.up && Math.hypot(b.x - MO.player.pos.x, b.z - MO.player.pos.z) < 26), 300000) && await a.evaluate(() => MO.time - window.__t0 < 75), 'somebody nobody has met for 30 s is looked for', [far, await a.evaluate(() => Math.round(MO.time - window.__t0))]);
+  // (how long they take is luck, 27 to 183 s in eight tries: they stop to fight, and some fall on the way. So: does one of them set out for where he stands once the 30 s are over, and does somebody get there at all?)
+  const off = await a.waitForFunction(() => { const P = MO.player.pos, t = MO.time - window.__t0; if (t < MO.TUNE.bots.lonely + 1) return 0; const n = MO.mp.bots.list.filter((b) => { const e = b.path && b.path.length && b.path[b.path.length - 1]; return b.tm !== MO.mp.me.tm && b.up && e && Math.hypot(e.x - P.x, e.z - P.z) < 9; }).length; return n || t > 90 ? { n: n, t: Math.round(t) } : 0; }, null, { timeout: 400000, polling: 100 }).then((h) => h.jsonValue(), () => null);
+  check(off && off.n >= 1, 'somebody nobody has met for 30 s is looked for: one of them sets out for him', off);
+  check(await until(a, () => MO.mp.bots.list.some((b) => b.tm !== MO.mp.me.tm && b.up && Math.hypot(b.x - MO.player.pos.x, b.z - MO.player.pos.z) < 26), 600000), 'and somebody gets there', [far, await a.evaluate(() => Math.round(MO.time - window.__t0))]);
   // --- the last screen, for somebody who did nothing
   const fin = async (p, k) => { await p.evaluate((k) => { MO.mp.me.k = k; MO.mp._.TV.time = (MO.mp.net.now() - MO.mp._.round().t0) / 1000 + 1; }, k); return until(p, () => MO.mp.state === 'over', 20000); };
   await a.evaluate(() => { MO.mp.me.name = 'Wwwilhelmina W'; });
