@@ -105,14 +105,14 @@
     if (p) { V.exit(p, false); if (p.vehicle) { p.vehicle = null; v.driver = null; } if (p.alive) RP.Player.tumble(p, new T.Vector3(c * 4, 4, d * 4), v.box); }
     if (v.men) RP.Pursuit.burnt(v);
     v.box.off = true; RP.Combat.explode(at, 5.5, 105, v.by || null, v); v.box.off = !!v.fly;
-    char(v); if (!v.fly) { v.vy = 4.4; v.air = true; v.pos.y += 0.27; v.kx += (Math.random() - 0.5) * 2.4; v.kz += (Math.random() - 0.5) * 2.4; v.kw += s * 0.9; }
+    char(v); RP.Marks.burst(v); if (!v.fly) { v.vy = 4.4; v.air = true; v.pos.y += 0.27; v.kx += (Math.random() - 0.5) * 2.4; v.kz += (Math.random() - 0.5) * 2.4; v.kw += s * 0.9; }
     v.ash = 26;
   };
   // no paint left and no glass: everything the same burnt black (one material, shared by every wreck)
   var _burnt = null;
   function char(v) {
     if (!_burnt) { _burnt = new T.MeshStandardMaterial({ color: RP.col('#1b1613'), roughness: 0.95, metalness: 0.1, side: T.DoubleSide }); _burnt.name = 'burnt'; }
-    var u = v.g.userData; if (u.glass) v.g.remove(u.glass);
+    var u = v.g.userData; if (u.glass) { RP.Marks.free(u.glass); v.g.remove(u.glass); }
     v.g.traverse(function (o) { if (o.isMesh && o !== u.shade) o.material = _burnt; });
     u.tail = null;   // (no lamps to switch any more)
   }
@@ -124,7 +124,7 @@
     if (Math.floor(f.a / Math.PI + 0.5) !== was) bang(v, 1.1);
   }
   function bang(v, k) {
-    var x = v.pos.x, y = v.pos.y, z = v.pos.z; RP.Audio.crash(v.pos, k); RP.FX.sparks(x, y + 0.25, z, 0, 0.8, 0, 16);
+    var x = v.pos.x, y = v.pos.y, z = v.pos.z; RP.Audio.crash(v.pos, k); RP.Marks.crush(v); RP.FX.sparks(x, y + 0.25, z, 0, 0.8, 0, 16);
     if (!v.burnt) RP.FX.glassBurst(x, y + 0.8, z, 0, 0); RP.FX.dust(x, y + 0.3, z, 0, 1, 0, '#a89e8d', 7, 0.9, 3);
   }
   // a car lying over is drawn turned about the middle of its body, not about the road under it (after its place and turn are set)
@@ -175,15 +175,15 @@
   function weight(v, o) { return (v.ty.mass || 1) * (o.ai && v.driver && v.driver === RP.G.player ? 1.7 : 1) * (v.dead ? 0.8 : 1); }
   function knock(v, o, nx, nz, at) {
     var hv = v.yaw - v.slip, ho = o.yaw - o.slip, rx = Math.sin(hv) * v.v + v.kx - Math.sin(ho) * o.v - o.kx, rz = Math.cos(hv) * v.v + v.kz - Math.cos(ho) * o.v - o.kz, rel = -(rx * nx + rz * nz);
-    var pl = RP.G.player, mine = v.driver && v.driver === pl ? v : o.driver && o.driver === pl ? o : null, foe = mine === v ? o : v, x = (v.pos.x + o.pos.x) / 2, y = (v.pos.y + o.pos.y) / 2 + 0.5, z = (v.pos.z + o.pos.z) / 2;
+    var pl = RP.G.player, mine = v.driver && v.driver === pl ? v : o.driver && o.driver === pl ? o : null, foe = mine === v ? o : v, x = (v.pos.x + o.pos.x) / 2, z = (v.pos.z + o.pos.z) / 2;
     // side against side: metal on metal for as long as they rub
-    var slide = Math.abs(rx * nz - rz * nx); if (slide > 3 || rel > 2) { v.rub = 0.14; if (Math.random() < 0.3) RP.FX.sparks(x, y, z, nx * 0.3, 0.3, nz * 0.3, 3); }
+    var slide = Math.abs(rx * nz - rz * nx); if (slide > 3 || rel > 2) { v.rub = 0.14; if (slide > 3 && rel < 1.5 && Math.random() < 0.3) RP.Marks.knock(v, o, nx, nz, Math.max(0, rel), slide); }
     if (!(rel > 0.05)) return 0;
     var ma = weight(v, o), mb = weight(o, v), j = 1.3 * rel / (1 / ma + 1 / mb), f = (x - o.pos.x) * Math.sin(o.yaw) + (z - o.pos.z) * Math.cos(o.yaw);
     shove(v, nx * j / ma, nz * j / ma, at); shove(o, -nx * j / mb, -nz * j / mb, M.clamp(f / (o.ty.wb || 2.5) * 2, -1, 1));
     if (rel < 1.5) return rel;
     if (mine) mine.hit = Math.max(mine.hit || 0, rel); else if (rel > 3) RP.Audio.crash(v.pos, rel * 0.11);
-    if (rel > 3) RP.FX.crash(x, y, z, (Math.sin(hv) * v.v + Math.sin(ho) * o.v) * 0.6, (Math.cos(hv) * v.v + Math.cos(ho) * o.v) * 0.6, rel);
+    RP.Marks.knock(v, o, nx, nz, rel, slide);
     if (mine && rel > 9) RP.G.hitstop = 0.05;
     [v, o].forEach(function (q) { harm(q, Math.max(0, rel - 3) * (q === mine ? 0.34 : q.ai && mine ? 2.2 : 0.7), mine && q !== mine ? pl : null); });
     if (mine && foe.crew) RP.Pursuit.rammed(foe, mine, rel, nx, nz);
@@ -194,12 +194,12 @@
   V.chaser = function (behind) { return RP.Pursuit.send(behind); };
   // take one vehicle out of the world (traffic leaving)
   V.remove = function (v) {
-    if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true;
+    RP.Marks.free(v.g); if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true;
     (v.box._cells || []).forEach(function (k) { var l = W.grid[k]; if (l) { var i = l.indexOf(v.box); if (i >= 0) l.splice(i, 1); } });
     var i = V.list.indexOf(v); if (i >= 0) V.list.splice(i, 1);
   };
   V.clear = function () {
-    V.list.forEach(function (v) { if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true; });
+    V.list.forEach(function (v) { RP.Marks.free(v.g); if (v.g.parent) v.g.parent.remove(v.g); v.box.off = true; });
     V.list = []; _one = null; RP.Sea.calm(); RP.Pursuit.clear();
   };
   function cellsOf(b) {
@@ -311,6 +311,8 @@
     if (hb && sp > 4) yawRate *= 1.35;
     if (Math.abs(v.slip) > 0.05) v.v -= Math.sign(v.v) * Math.abs(v.slip) * 9 * dt;
     v.yaw += (yawRate + v.kw) * dt;
+    // how hard the tyres slide, for the marks they leave (marks.js): sideways, on the handbrake, pushed, spinning from a standstill; locked by the brakes
+    v.tyre = ty.water || sp < 1.5 ? 0 : M.clamp(Math.max((Math.abs(v.slip) - 0.1) * 4.5, hb && sp > 3 ? 0.85 : 0, (Math.hypot(v.kx, v.kz) - 1.8) * 0.3, thr > 0.6 && v.v > 0 && v.v < 5 && acc > 9 ? 0.5 : 0), 0, 1); v.lock = thr < -0.6 && v.v > 5 && !ty.water ? 0.6 : 0;
     v.screech = (Math.abs(v.slip) > 0.14 || v.kx * v.kx + v.kz * v.kz > 6) && sp > 6 && !ty.water && !v.flip;
     // the sea has no wall round it: out at the map's edge a current turns the bow for home and carries the boat back
     var ed = ty.water ? W.edge(v.pos.x, v.pos.z, 30, _edge) : null, ek = ed ? ed.k : 0;
@@ -363,8 +365,8 @@
         if (hitK > 0.35 && mv * hitK > 3) {
           // the player's car is tougher than the rest (it has to last a chase)
           v.hit = Math.max(v.hit || 0, mv * hitK); harm(v, (mv * hitK - 3) * (v.driver === RP.G.player ? 0.4 : 0.8), v.by);
-          if (!ty.water) { var hw = _w.x || _w.z ? 1 : -1; RP.FX.crash(v.pos.x - _w.x * ty.wid * 0.5 + (hw < 0 ? dx / dt * 0.06 : 0), v.pos.y + 0.45, v.pos.z - _w.z * ty.wid * 0.5 + (hw < 0 ? dz / dt * 0.06 : 0), dx / dt * 0.5, dz / dt * 0.5, mv * hitK); }
-        }
+          if (!ty.water) RP.Marks.wall(v, _w.x, _w.z, mv * hitK, dx / dt, dz / dt);
+        } else if (sp > 5) RP.Marks.rub(v, _w.x, _w.z, dx / dt, dz / dt, dt);
         v.v *= 1 - 0.7 * hitK * hitK; if (v.wall || _w.x || _w.z) { var kn = v.kx * _w.x + v.kz * _w.z; if (kn < 0) { v.kx -= 1.2 * kn * _w.x; v.kz -= 1.2 * kn * _w.z; } }   // (squarely: stopped in a few frames; at a slant: a scrape, and the wall turns you along it)
       }
     }

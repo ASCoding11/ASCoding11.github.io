@@ -351,12 +351,27 @@
     for (var i = 0; i < n; i++) emit(F.alpha, { x: x, y: y, z: z, vx: nx * rnd(1, 4) + rnd(-1.5, 1.5), vy: ny * rnd(1, 3) + rnd(0.5, 3), vz: nz * rnd(1, 4) + rnd(-1.5, 1.5),
       max: rnd(0.5, 1), size0: rnd(0.035, 0.075), size1: 0.03, r: c.r, g: c.g, b: c.b, a0: 1, a1: 1, grav: 9.8, drag: 0.5, spin: rnd(-10, 10), floor: RP.W.terrainH(x, z), tile: 3 });
   };
-  // bodywork meeting something hard at k metres a second: sparks, glass, lamps and paint thrown on the way it was going (vx, vz), a puff of dust
-  F.crash = function (x, y, z, vx, vz, k) {
-    var q = R.q.particles, n = Math.ceil(M.clamp(4 + k * 1.7, 6, 30) * q), i, c, g = RP.W.terrainH(x, z), col = ['#c9ced2', '#16181b', '#9fb0b5', '#b9371f'].map(RP.col);
-    for (i = 0; i < n; i++) { c = rnd(0.35, 1.1); emit(F.add, { x: x + rnd(-0.3, 0.3), y: y + rnd(-0.2, 0.2), z: z + rnd(-0.3, 0.3), vx: vx * c + rnd(-4, 4), vy: rnd(0, 4.5), vz: vz * c + rnd(-4, 4), max: rnd(0.12, 0.45), size0: 0.015, size1: 0.004, r: 10, g: 5.6, b: 2, a0: rnd(0.5, 1), a1: 0.1, grav: 9.8, drag: 0.7, stretch: rnd(4, 9), align: true }); }
-    for (i = 0; i < n * 0.9; i++) { c = rnd(0.3, 1); var h = col[i % 4], s = rnd(0.03, 0.08); emit(F.alpha, { x: x + rnd(-0.4, 0.4), y: y + rnd(-0.1, 0.4), z: z + rnd(-0.4, 0.4), vx: vx * c + rnd(-2.6, 2.6), vy: rnd(0.8, 4.6), vz: vz * c + rnd(-2.6, 2.6), max: rnd(0.7, 1.3), size0: s, size1: s * 0.8, r: h.r, g: h.g, b: h.b, a0: 1, a1: 0.8, grav: 9.8, drag: 0.4, spin: rnd(-14, 14), floor: g, tile: 3 }); }
-    if (k > 6) F.dust(x, y - 0.2, z, 0, 0.8, 0, '#a89e8d', 4, 0.5, 1.6);
+  // bodywork meeting something hard at k metres a second, going (vx, vz): a flash, sparks and bits of glass, chrome and paint (its colour)
+  // thrown on ahead and left lying on the road, a cloud of dust. stone: against a wall, which gives way a little too
+  var _cv = new T.Vector3();
+  F.crash = function (x, y, z, vx, vz, k, paint, stone) {
+    var q = R.q.particles, h = M.clamp((k - 2) / 11, 0.1, 1), g = RP.W.ground(x, z, y + 0.3, 0.3).y, i, c, s, p, lit = sunny(x, y + 0.6, z), d = RP.col(stone ? '#bdb09a' : '#a39d94');
+    emit(F.add, { x: x, y: y, z: z, vx: vx * 0.5, vy: 0, vz: vz * 0.5, max: 0.075, size0: 0.45 + h * 0.8, size1: 0.8 + h * 1.5, r: 8, g: 5, b: 2.2, a0: 1, a1: 0.15, tile: 1 }); F.light(_cv.set(x, y + 0.2, z), 1 + h * 2.4, 0.09, '#ffc186');
+    for (i = (10 + 46 * h) * q; i > 0; i--) { c = rnd(0.4, 1.35); emit(F.add, { x: x + rnd(-0.25, 0.25), y: y + rnd(-0.2, 0.25), z: z + rnd(-0.25, 0.25), vx: vx * c + rnd(-5, 5), vy: rnd(-0.5, 5.5), vz: vz * c + rnd(-5, 5), max: rnd(0.16, 0.62), size0: rnd(0.02, 0.034), size1: 0.006, r: 10, g: 5.6, b: 2, a0: 1, a1: 0.1, grav: 9.8, drag: 0.7, stretch: rnd(8, 17), align: true, floor: g }); }
+    p = [RP.col('#c9d2d6'), RP.col('#17191b'), paint || RP.col('#9aa0a4'), RP.col(stone ? '#a89b86' : '#8f979b')];
+    for (i = Math.round((9 + 26 * h) * q); i > 0; i--) { c = rnd(0.25, 1.1); s = rnd(0.04, 0.085 + 0.05 * h); emit(F.alpha, { x: x + rnd(-0.4, 0.4), y: y + rnd(-0.1, 0.4), z: z + rnd(-0.4, 0.4), vx: vx * c + rnd(-3, 3), vy: rnd(0.8, 5), vz: vz * c + rnd(-3, 3), max: rnd(1.3, 3.4), size0: s, size1: s, r: p[i % 4].r, g: p[i % 4].g, b: p[i % 4].b, a0: 1, a1: 0, hold: 0.8, grav: 9.8, drag: 0.4, spin: rnd(-12, 12), floor: g + 0.03, tile: 3 }); }
+    for (i = Math.round(12 * h * q); i > 0; i--) { c = rnd(0.3, 1.1); emit(F.add, { x: x, y: y + 0.2, z: z, vx: vx * c + rnd(-3, 3), vy: rnd(0.5, 4), vz: vz * c + rnd(-3, 3), max: rnd(0.5, 1.1), size0: rnd(0.025, 0.05), size1: 0.015, r: 1.2, g: 1.4, b: 1.5, a0: 0.9, a1: 0, grav: 9.8, drag: 0.5, floor: g, tile: 3, spin: rnd(-9, 9) }); }
+    for (i = Math.round((2 + 7 * h) * q); i > 0; i--) emit(F.alpha, { x: x + rnd(-0.4, 0.4), y: y + rnd(-0.3, 0.2), z: z + rnd(-0.4, 0.4), vx: vx * rnd(0.1, 0.5) + rnd(-1.6, 1.6), vy: rnd(0.3, 1.7), vz: vz * rnd(0.1, 0.5) + rnd(-1.6, 1.6), max: rnd(0.8, 1.8), size0: 0.45 + 0.4 * h, size1: rnd(1.6, 2.7) * (0.65 + 0.5 * h), r: d.r, g: d.g, b: d.b, a0: 0.3 + 0.2 * h, a1: 0, drag: 2.4, grow: 0.4, tile: 2, spin: rnd(-1, 1), soft: g, lit: lit });
+  };
+  // bodywork dragged along stone or metal at (vx, vz), which faces (nx, nz), for dt seconds: a stream of sparks behind it
+  F.scrape = function (x, y, z, vx, vz, nx, nz, dt) {
+    var sp = Math.hypot(vx, vz), n = Math.floor(sp * 6 * dt * R.q.particles + Math.random()), c; for (; n > 0; n--) { c = rnd(0.2, 0.75);
+      emit(F.add, { x: x + rnd(-0.1, 0.1), y: y, z: z + rnd(-0.1, 0.1), vx: vx * c + nx * rnd(0.5, 3) + rnd(-1, 1), vy: rnd(-0.5, 2.8), vz: vz * c + nz * rnd(0.5, 3) + rnd(-1, 1), max: rnd(0.14, 0.45), size0: rnd(0.016, 0.028), size1: 0.005, r: 10, g: 6, b: 2.3, a0: 1, a1: 0.1, grav: 9.8, drag: 0.8, stretch: rnd(7, 15), align: true }); }
+    if (Math.random() < 9 * dt * R.q.particles) F.dust(x, y - 0.1, z, nx, 0.3, nz, '#b8ac98', 1, 0.5, 1.4);
+  };
+  // rubber burnt off on the road, k 0..1: pale smoke that stays behind the car
+  F.tyre = function (x, y, z, vx, vz, k) {
+    emit(F.alpha, { x: x + rnd(-0.12, 0.12), y: y + 0.16, z: z + rnd(-0.12, 0.12), vx: vx * 0.14 + rnd(-0.5, 0.5) + WIND.x, vy: rnd(0.3, 0.9), vz: vz * 0.14 + rnd(-0.5, 0.5) + WIND.z, max: rnd(0.7, 1.5), size0: 0.32, size1: rnd(1.3, 2.4), r: 0.8, g: 0.79, b: 0.77, a0: 0.3 * k, a1: 0, grow: 0.5, drag: 1.4, tile: 2, spin: rnd(-1.2, 1.2), soft: y, lit: sunny(x, y + 0.6, z) });
   };
   // the drops a boat's bow throws out to both sides (its wake is part of the water: sea.js)
   F.spray = function (v, k) {

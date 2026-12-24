@@ -62,14 +62,14 @@
     var o = OUT[v.type], g = v.g, u = g.userData, D = u.doors || (u.doors = { l: null, r: null, of: {} }), key = side > 0 ? 'l' : 'r', piv = D[key]; if (!o) return;
     if (k > 0.001 && !piv) {
       piv = D[key] = new T.Group(); piv.name = 'door'; piv.visible = !v.lod; piv.position.set(side * (v.ty.wid / 2 - 0.02), 0, o.z1); g.add(piv);
-      KIND.forEach(function (s) { var m = u[s], two; if (!m) return; two = split(D.of[s] || (D.of[s] = m.geometry), o, side); if (!two.door) return; var q = new T.Mesh(two.door, m.material); q.receiveShadow = true; q.position.copy(piv.position).negate(); piv.add(q); });
-      shell(u, D, o);
+      KIND.forEach(function (s) { var m = u[s], two; if (!m) return; two = split(D.of[s] || (D.of[s] = RP.Marks.shape(m)), o, side); if (!two.door) return; var q = new T.Mesh(two.door, m.material); q.receiveShadow = true; q.position.copy(piv.position).negate(); piv.add(q); RP.Marks.wear(v, q, two.door); });
+      shell(v, D, o);
     }
-    if (piv && k <= 0.001) { g.remove(piv); D[key] = null; shell(u, D, o); } else if (piv) piv.rotation.y = -side * o.wide * k;
+    if (piv && k <= 0.001) { RP.Marks.free(piv); g.remove(piv); D[key] = null; shell(v, D, o); } else if (piv) piv.rotation.y = -side * o.wide * k;
   };
   // the rest of the car, less the doors that stand open
-  function shell(u, D, o) {
-    KIND.forEach(function (s) { var m = u[s], q = D.of[s]; if (!q) return; if (D.l) q = split(q, o, 1).rest; if (D.r) q = split(q, o, -1).rest; m.geometry = q; });
+  function shell(v, D, o) {
+    KIND.forEach(function (s) { var m = v.g.userData[s], q = D.of[s]; if (!q) return; if (D.l) q = split(q, o, 1).rest; if (D.r) q = split(q, o, -1).rest; RP.Marks.wear(v, m, q); });
   }
   // doors on the move
   var MOVE = [];

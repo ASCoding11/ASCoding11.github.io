@@ -4,6 +4,7 @@
  *   crews   from the start: a saloon comes in time, somebody is at every wheel, none turns up before your eyes, and they stay with you
  *   hurt    every round that strikes a car counts; a grenade harms one; with its driver shot nobody steers it; shoved hard it goes over the parapet
  *   gone    you are suddenly out of your car, on foot, thrown, dead or started over, whatever a pursuer is doing just then
+ *   marks   dents, scratches and tyre marks: a hit car gets its own bent shapes and gives them back, whatever happens to it
  *   blocks  both road blocks: through the barrier or into the two cars, and out on the other side; a round in the bottles clears the way
  *   heli    it waits beyond the tunnel and fires down the road; its gunner can be shot out of the door; it comes down in the end
  *   aboard  in and out of every kind of car from both doors and from behind, and of a launch from a pier and out of the water: nobody
@@ -57,6 +58,34 @@ run({
       ok(r.first != null && r.first < 14, 'the first saloon comes within 14 s', r.first); ok(!r.empty, 'somebody alive at every wheel', r.empty); ok(!r.seen.length, 'none turns up before your eyes', r.seen); ok(r.cars < 9, 'and not one after another', r.cars); all.near += r.near; all.n += r.n;
     }
     console.log('a pursuer within 45 m ' + Math.round(100 * all.near / all.n) + '% of the time'); ok(all.near > all.n * 0.45, 'they stay with you', [all.near, all.n]);
+  },
+
+  async marks(b) {
+    const p = await chase(b);
+    const r = await p.evaluate(() => {
+      const t = __RP__, V = RP.Vehicles, MK = RP.Marks, o = {}, own = g => { let n = 0; g.traverse(m => { if (m.isMesh && m.geometry.userData.of) n++; }); return n; };
+      const sound = g => { let bad = 0, far = 0; g.traverse(m => { const u = m.isMesh && m.geometry.userData; if (!u || !u.of) return; const P = m.geometry.attributes.position.array, N = m.geometry.attributes.normal.array, B = u.of.attributes.position.array; for (let i = 0; i < P.length; i += 3) { const l = Math.hypot(N[i], N[i + 1], N[i + 2]), d = Math.hypot(P[i] - B[i], P[i + 1] - B[i + 1], P[i + 2] - B[i + 2]); if (!(l > 0.8 && l < 1.02) || !(d < 9)) bad++;   // (a point where a door was cut out has a normal a little short of 1)
+        far = Math.max(far, d); } }); return { bad, far: +far.toFixed(3) }; };
+      const draw = n => { for (let i = 0; i < n; i++) { t.step(1); RP._noDraw = false; RP.R.draw(0.016); RP._noDraw = true; } }, mem = () => RP.R.renderer.info.memory.geometries;
+      fresh(3); calm(); RP.Traffic.clear(); RP.Traffic.on = false; const v = getIn(), P = RP.G.player; P.godT = 1e9; put(v, 500, 1.5, 16); t.step(2); o.clean = own(v.g);
+      // into an oncoming car
+      const c = V.spawn('berlina', 0, 0, 0, '#15171a', 30); put(c, 524, 1.2, 0); for (let i = 0; i < 160 && !c.dents; i++) { steer(16, 1.2); t.step(1); } t.step(3);
+      o.met = { you: (v.dents || []).length, it: (c.dents || []).length, own: [own(v.g), own(c.g)], shape: [sound(v.g), sound(c.g)], seat: !v.g.userData.seat.geometry.userData.of && !v.g.userData.wheel.geometry.userData.of }; draw(3); const m0 = MK.live;
+      // its doors, dented, open and shut; forty more blows
+      c.v = c.kx = c.kz = 0; RP.Aboard.swing(c, 1, true); RP.Aboard.swing(c, -1, true); draw(30); o.open = { own: own(c.g), shape: sound(c.g), up: MK.live - m0 }; RP.Aboard.swing(c, 1, false); RP.Aboard.swing(c, -1, false); draw(30); o.shut = MK.live - m0;
+      for (let i = 0; i < 40; i++) { MK.hit(c, (i % 3 - 1) * 0.8, 0.5, (i % 7 - 3) * 0.6, i % 3 === 0 ? 1 : i % 3 === 2 ? -1 : 0, 0, i % 3 === 1 ? 1 : 0, { deep: 0.2, wide: 0.8, hurt: 0.8, long: 1 }); t.step(1); } draw(2); o.many = { n: c.dents.length, shape: sound(c.g), up: MK.live - m0 };
+      // blown up, then taken away
+      V.blow(c); draw(20); o.burnt = { shape: sound(c.g) }; const m1 = mem(); V.remove(c); draw(2); o.gone = { own: own(c.g), less: m1 - mem() };
+      // a skid: marks on the road, never more than there is room for, gone with the next start
+      put(v, 480, 0, 24); t.press('jump', true); for (let i = 0; i < 90; i++) { t.move(i % 60 < 30 ? 1 : -1, 1); t.step(1); } t.press('jump', false); const sk = RP.R.scene.children.find(m => m.name === 'tyres'), q = sk && sk.geometry; o.skid = q ? q.drawRange.count / 6 : 0;
+      if (q) { const A = q.attributes.position.array; let off = 0; for (let i = 0; i < o.skid * 12; i += 3) off = Math.max(off, Math.abs(A[i + 1] - RP.W.ground(A[i], A[i + 2], A[i + 1] + 0.4, 0.4).y)); o.lie = +off.toFixed(3); for (let i = 0; i < 1500; i++) { t.move(i % 60 < 30 ? 1 : -1, 1); t.press('jump', i % 90 < 60); t.step(1); if (i % 120 === 0) put(v, 440 + i % 200, 0, 22); } o.room = q.drawRange.count <= q.index.count; }
+      o.before = MK.live; fresh(4); draw(2); o.after = { marks: sk ? sk.visible : null, live: MK.live }; return o; });
+    ok(!r.clean && r.met.you && r.met.it && r.met.own[0] >= 2 && r.met.own[1] >= 2 && r.met.seat, 'two cars that meet are both dented, the seats and the wheel are not', r.met);
+    ok(r.met.shape.concat(r.open.shape, r.many.shape, r.burnt.shape).every(s => !s.bad && s.far < 0.55), 'no bent shape is broken, or bent too far', r);
+    ok(r.open.own > r.met.own[1] && r.shut <= 0 && r.many.n <= 7 && r.many.up <= 0, 'a dented car still opens its doors, and no copies are left over from them or from more blows', r);
+    ok(!r.gone.own && r.gone.less >= 2, 'a car that is taken away gives its own shapes back', r.gone);
+    ok(r.skid > 12 && r.lie < 0.12 && r.room, 'a skid leaves marks, flat on the road, and never more than there is room for', { skid: r.skid, lie: r.lie, room: r.room });
+    ok(r.after.marks === false && r.before > 0 && !r.after.live, 'starting over clears the road and gives every copy back', { before: r.before, after: r.after });
   },
 
   async gone(b) {
