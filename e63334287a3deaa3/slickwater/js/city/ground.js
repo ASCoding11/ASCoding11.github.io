@@ -32,7 +32,7 @@
     'vec2 ring(vec2 p, float t){ vec2 i = floor(p), f = p - i - 0.5; float r = h21(i), k = fract(t + r * 7.0); vec2 d = f - (vec2(h21(i + floor(t + r * 7.0)), h21(i + 9.0 + floor(t + r * 7.0))) - 0.5) * 0.5; float l = length(d), q = abs(l - k * 0.42); return d / (l + 1e-4) * sin((l - k * 0.42) * 45.0) * smoothstep(0.08, 0.0, q) * (1.0 - k); }',
     'void wetDown(inout vec3 c, inout float rough, inout vec3 n, float hgt, vec3 P, float flatness){',
     '  if (uWet <= 0.0) return; vec2 px = fwidth(P.xz); float pw = max(px.x, px.y), pud = mix(puddle(P, hgt), 0.16, smoothstep(0.03, 0.30, pw)) * flatness * smoothstep(0.35, 1.0, uWet);',   // (far off, one even sheen: a puddle smaller than the pixels is only a ragged edge)
-    '  pud = max(pud, gGut * smoothstep(0.25, 0.8, uWet));', '  c *= mix(1.0, 0.50, uWet * 0.85); rough = mix(mix(rough, 0.30, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
+    '  pud = max(pud, gGut * smoothstep(0.25, 0.8, uWet));', '  c *= mix(1.0, 0.50 - 0.16 * min(1.0, uNK.x), uWet * 0.85); rough = mix(mix(rough, 0.30, uWet), 0.035, pud); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), pud));',
     '  float w = length(fwidth(P.xz)); if (uRain > 0.0 && pud > 0.05 && w < 0.05) { vec2 r = ring(P.xz * 3.1, uTime * 1.3) + ring(P.xz * 5.3 + 11.0, uTime * 1.7) * 0.7; n = normalize(n + vec3(r.x, 0.0, r.y) * 0.16 * pud * uRain * smoothstep(0.05, 0.01, w)); }',
     '}'].join('\n');
 

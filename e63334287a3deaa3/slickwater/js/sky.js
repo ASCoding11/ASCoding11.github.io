@@ -348,8 +348,10 @@
   // sunlit walls and hold the sky back, most of all near the horizon. So what one SEES of a clear sky by day (the dome, its mirror in glass and water, the haze) is darker and bluer than what lights
   // the streets. Not under clouds and not while the sun is low
   S.FILM = [0.47, 0.80, 1.65, 1.35];   // [light left low down, high up, colour, blue low down]
+  // (the blue hour: from a quarter of an hour after sunset photographs show a deep even blue, #3273ab from the Empire State Building on 21 May 2024, where ours stayed pale violet with a pink edge)
   function film(o, el) {
-    var C = S.cloud, k = ss(S.elev, 5, 16) * (1 - ss(C.cover, 0.55, 0.95)) * (1 - Math.min(1, 1.5 * (C.gloom || 0))); if (k <= 0) return o; el /= RAD;
+    var C = S.cloud, dusk = ss(-S.elev, 2.5, 6.5) * (1 - 0.8 * ss(C.cover, 0.55, 0.95)); if (dusk > 0) { var y = lum(o), low = 1 - 0.35 * (1 - ss(el / RAD, 0, 9)), D = 0.68 * dusk * low; for (var i = 0; i < 3; i++) o[i] = M.lerp(o[i], y * (i === 0 ? 0.40 : i === 1 ? 1.02 : 1.95), D) * (1 - 0.24 * dusk); return o; }
+    var k = ss(S.elev, 5, 16) * (1 - ss(C.cover, 0.55, 0.95)) * (1 - Math.min(1, 1.5 * (C.gloom || 0))); if (k <= 0) return o; el /= RAD;
     var F = S.FILM, g = 1 + (M.lerp(F[0], F[1], ss(el, 6, 50)) - 1) * k, q = 1 + (F[2] - 1) * (1 - 0.4 * ss(el, 20, 60)) * k, b = 1 + (F[3] - 1) * (1 - 0.8 * ss(el, 15, 45)) * k, l = lum(o);
     for (var c = 0; c < 3; c++) o[c] = Math.max(0, l + (o[c] - l) * q) * g; o[0] *= 1 - 0.04 * k; o[2] *= b; return o;
   }
@@ -374,7 +376,7 @@
     // the eye gets used to the colour of the light as well, but only half way: an evening stays warm without everything turning red
     var wl = lum(airUp) * X + lum(sunT) * sk * 0.35 + 1e-6; for (c = 0; c < 3; c++) WB[c] = Math.min(1.6, Math.pow(wl / (airUp[c] * X + sunT[c] * sk * 0.35 + 1e-6), 0.36)); k = 1 / Math.max(1e-3, lum(WB)); for (c = 0; c < 3; c++) { WB[c] *= k; sunT[c] *= WB[c]; clT[c] *= WB[c]; }
     var moonK = ss(-el, 6, 10) * (1 - thick) * ss(S.moon.y, 0.05, 0.25) * 0.065, useMoon = el < -2.5;
-    var glow = S.lampK; S.glow = [0.060 * glow * (1 + 0.35 * thick), 0.045 * glow * (1 + 0.35 * thick), 0.036 * glow * (1 + 0.35 * thick)]; var dark = S.dark = [0.0045 * glow, 0.0065 * glow, 0.0135 * glow];   // (warm over the roofs, deep blue higher up)
+    var glow = S.lampK; S.glow = [0.022 * glow * (1 + 0.45 * thick), 0.019 * glow * (1 + 0.4 * thick), 0.018 * glow * (1 + 0.3 * thick)]; var dark = S.dark = [0.0030 * glow, 0.0046 * glow, 0.0095 * glow];   // (a clear night over the city is nearly black in photographs; clouds hang there lit from below)
     // the directional light moves in steps too small to see: shadows keep still between them (and the trees need not be sorted again)
     var D = useMoon ? S.moon : S.true, held = R.sunDir;
     if (first || held.dot(D) < 0.9999985 || S.wasMoon !== useMoon) { held.copy(D); if (held.y < 0.035) { held.y = 0.035; held.normalize(); } R.sunMoved = true; } S.wasMoon = useMoon;
