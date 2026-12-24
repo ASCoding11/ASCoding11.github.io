@@ -22,7 +22,7 @@
     ['bethesda', 212, -2138, 3.14, 0.05],   // under the arcade
     ['bowBridge', 70, -2275, -2.85, 0.01],   // the south shore
     ['guggenheim', 575, -3480, 2.467, 0.16],   // across Fifth Avenue
-    ['brooklynBridge', 1502.1, 5323.2, 1.195, 0.087],   // nearly under it, on the Manhattan side (the bridges are shut: nobody can get to Brooklyn)
+    ['brooklynBridge', 1595, 5327, 1.23, 0.16],   // by the parked cars on Robert F Wagner Place, both arches of the tower in view (the bridges are shut: nobody can get to Brooklyn)
     ['diner', 1985, 4425, -2.38, 0.05]   // the other side of Canal Street
   ];
   function S() { var s = RP.part('story', { flags: {} }); return s.cards || (s.cards = { i: 0 }); }

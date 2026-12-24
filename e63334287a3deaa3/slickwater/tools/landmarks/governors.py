@@ -51,7 +51,7 @@ ph = air.bright(air.picture(f, X0, Z0, X1, Z1).astype(np.float32)); ph = np.arra
 KIND = ['lawn', 'dry grass', 'meadow', 'asphalt', 'light paving', 'earth', 'under trees', 'sand']; cls = np.where(green > 7, np.where(lum > 152, 1, np.where(lum > 112, 0, 2)), np.where(r - b > 34, 5, np.where(lum > 168, 4, 3)))
 under = (tree > 3) & ~np.isnan(tree); cls[under] = 0; built = raster(unary_union(HOUSES), 2.5); cls = nd.median_filter(cls, 5); q = nd.distance_transform_edt(built | under, return_distances=False, return_indices=True); cls = np.where(built, cls[tuple(q)], cls)
 # (six metres of open grass keep their shade only as patches: what a lawn is, a photo's noise decides otherwise)
-cls = nd.median_filter(cls, 3); cls[~shapely.contains_xy(SHORE.buffer(6), *[q + o_ for q, o_ in zip(np.meshgrid(np.arange(W), np.arange(D)), (X0, Z0))])] = 3; cls = cls[::2, ::2]; COL = [(74, 92, 46), (118, 118, 66), (62, 80, 40), (98, 98, 98), (168, 163, 152), (138, 120, 92), (58, 72, 40), (186, 174, 146)]
+cls = nd.median_filter(cls, 3); cls[~shapely.contains_xy(SHORE.buffer(6), *[q + o_ for q, o_ in zip(np.meshgrid(np.arange(W), np.arange(D)), (X0, Z0))])] = 3; cls = cls[::2, ::2]; COL = [(74, 92, 46), (88, 99, 52), (62, 80, 40), (98, 98, 98), (168, 163, 152), (138, 120, 92), (58, 72, 40), (186, 174, 146)]
 im = Image.fromarray(cls.astype(np.uint8), 'P'); im.putpalette([v for t in COL for v in t]); im.save(os.path.join(H, '..', '..', 'assets', 'landmarks', 'governors.png'), optimize=True, bits=3)
 # ---- the houses: outline without small jogs, foot, eaves, ridge, colour of the roof
 O = []

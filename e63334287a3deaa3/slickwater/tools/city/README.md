@@ -54,6 +54,10 @@ Run these inside an **empty working folder** (they read and write the current fo
 
 It can also stand for a building that isn't there at all (`tiers`). Tiles are binary and don't merge, so a part commits only its list, not `assets/city`; the lead runs the script when the part comes in. Buildings everybody knows are made by hand instead (`js/city/landmarks/`).
 
+## Exits of the raised FDR Drive (`climb.js`)
+
+`node tools/city/climb.js write`, after `middle.js`: a raised piece begins to climb only where its exit has left the roadway, its parapet has a gap there (`decks[i].gap`, drawn by `js/city/bridges.js`, solid in `js/city/collide.js`), and the lanes in its list LANES move away from walls, lawns and islands (in `roads.json` and `paint.json`). A second run changes nothing. Raise VERSION in `js/city/roads.js` and `?v=` of `paint.json` in `js/city/paint.js` after it.
+
 ## Lanes put right (`middle.js`)
 
 `node tools/city/middle.js write` moves, narrows, shuts and joins lanes in `assets/city/roads.json` and writes `assets/streets/paint.json` to match, from the lists NARROW, SHUT and JOIN at its top (piece numbers); HOUSTON and NORTH further down take lights away and open the drive as far as E 111th Street, where traffic leaves the map (`c.out` in `js/traffic.js`). It must start from

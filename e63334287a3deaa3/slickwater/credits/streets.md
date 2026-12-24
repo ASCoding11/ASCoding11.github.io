@@ -9,6 +9,8 @@ Trees, plants, street furniture and the parks are our own work, built in code. T
 Where the subway comes up (`assets/streets/subway.json`, made by `tools/streets/subway.py`):
 
 - **State of New York open data**, https://data.ny.gov/d/i9wp-a4ja : "MTA Subway Entrances and Exits: 2024", the Metropolitan Transportation Authority's list of every entrance, its kind, station and lines.
+- **State of New York open data**, https://data.ny.gov/d/39hk-dx4f : "MTA Subway Stations", which stations make up a complex, so an entrance carries the name and lines of its own.
+- How an entrance looks (rail, lamps, signs, poster) was studied on Wikimedia Commons, looked at only, nothing copied: "14th St 7th Av td (2019-07-11) 02 - IRT", "... 03 - IRT", "... 06 - 154 West 14th Street IRT", "14th St 8th Av td (2019-01-03) 09 - 77 8th Avenue IND", "... 12 - 77 8th Avenue IND", "14th St Union Sq E td (2018-03-22) 07 - Subway".
 - **NYC Open Data**, https://data.cityofnewyork.us/d/dwer-xbgx : "Planimetric Database: Railroad Structure", the City's outlines of stairs, ventilation grates and emergency exits; and the borough's outline (gthc-hcne).
 
 The kiosk at Astor Place was modelled after a photograph of 1905 in the Library of Congress, https://www.loc.gov/ (Detroit Publishing Co., det 4a12443, no known restrictions). The photograph itself is not in the game.
@@ -41,3 +43,4 @@ Bus lanes of 42nd Street and Madison Avenue, how deep crossings are painted and 
 Islands that are only paint: "NYC Planimetric Database: Median" (City of New York, NYC Open Data, public domain), checked against "2017 NYC Topobathy Lidar" (NOAA, public domain).
 
 The deck over the FDR Drive at Sutton Place (`js/city/landmarks/fdr.js`): its outline, that it is level, and where the houses stand on it were measured on "2017 NYC Topobathy Lidar" (NOAA, public domain). Columns, wall, stair and planting are our own.
+- Where cars stand on 50 blocks of side street (`G` in `assets/streets/paint.json`, made by `tools/streets/curbs.py`): City of New York, Department of Transportation, "Parking Regulation Locations and Signs", NYC Open Data, https://data.cityofnewyork.us/d/nfid-uabd . The aerial photo of 2023 of West 35th Street was looked at only.
