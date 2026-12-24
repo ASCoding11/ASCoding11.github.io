@@ -550,8 +550,12 @@
     var bx0 = hx0 - t / 2, bx1 = hx1 + t / 2, bz0 = hz0 - t / 2, bz1 = hz1 + t / 2;
     B.box('stucco', cx, y + fh * 2, cz, hx1 - hx0 + 0.9, 0.3, hz1 - hz0 + 0.9, 0, { col: trimC, ao: 0, cls: 'shell', uvs: 3, topMat: 'paving', topCol: C('#c98d6a'), topUvs: 1.2, collide: 'stone', kind: 'floor' });
     // the insides of the upper floor. Nobody sees them, but shadows are drawn from the faces turned away from the sun: without these
-    // it shone through that floor, and in along the ceiling of the rooms below
-    [[hx0, hz1, hx0, hz0], [hx1, hz0, hx1, hz1], [hx0, hz0, hx1, hz0], [hx1, hz1, hx0, hz1]].forEach(function (q) { B.quad(B.bucket('lime', cx, cz, 'shell'), V3(q[0], y + fh, q[1]), V3(q[2], y + fh, q[3]), V3(q[2], y + fh * 2, q[3]), V3(q[0], y + fh * 2, q[1]), [0, 0, 1, 0, 1, 1, 0, 1], C('#ffffff')); });
+    // it shone through that floor, and in along the ceiling of the rooms below. And down the middle of the three outer walls it
+    // ever shines on: their inner faces alone stand too close to the plaster beside them, and a strip of sun ran down the rooms' corners
+    function core(x0, z0, x1, z1, y0, y1) { B.quad(B.bucket('lime', cx, cz, 'shell'), V3(x0, y0, z0), V3(x1, y0, z1), V3(x1, y1, z1), V3(x0, y1, z0), [0, 0, 1, 0, 1, 1, 0, 1], C('#ffffff')); }   // (it looks to the left as you go from the first end to the second)
+    [[hx0, hz1, hx0, hz0], [hx1, hz0, hx1, hz1], [hx0, hz0, hx1, hz0], [hx1, hz1, hx0, hz1]].forEach(function (q) { core(q[0], q[1], q[2], q[3], y + fh, y + fh * 2); });
+    core(hx0, hz1, hx0, hz0, y, y + fh); [[hz0, 25.8, 0], [25.8, 28.2, 2.4], [28.2, hz1, 0]].forEach(function (q) { core(hx1, q[0], hx1, q[1], y + q[2], y + fh); });
+    for (i = 0; i < xs.length - 1; i++) core(xs[i + 1], hz1, xs[i], hz1, y + (i % 2 ? 2.6 : 0), y + fh);
     B.quad(B.bucket('lime', cx, cz, 'shell'), V3(hx0, y + fh * 2, hz0), V3(hx1, y + fh * 2, hz0), V3(hx1, y + fh * 2, hz1), V3(hx0, y + fh * 2, hz1), [0, 0, 1, 0, 1, 1, 0, 1], C('#ffffff'));
     K.balustrade(bx0, bz1, bx1, bz1, top, { h: 0.9, noCol: true }); K.balustrade(bx0, bz0, bx1, bz0, top, { h: 0.9, noCol: true });
     K.balustrade(bx0, bz0, bx0, bz1, top, { h: 0.9, noCol: true, noEnds: true }); K.balustrade(bx1, bz0, bx1, bz1, top, { h: 0.9, noCol: true, noEnds: true });

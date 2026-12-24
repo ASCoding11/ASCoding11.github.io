@@ -57,6 +57,8 @@
       '\t\t\tlK = mix( 1.0, lK, 0.9 * min( 1.0, lL / lZ * 1.25 ) ); }',
       '\t\tfloat lM = PI * uLamps[ 0 ].w * lK;',
       '\t\tirradiance += ' + v(LP.colour2) + ' * ( lM * lA * ( 0.25 * ( 1.0 - min( 1.0, length( lV ) ) ) + max( 0.0, dot( lN, lV ) ) ) );',
+      // what shines (tiles, lacquer, brass) mirrors the lit room: the soft light out of the direction it reflects, blurred
+      !full ? '' : '#if defined( RE_IndirectSpecular )\n\t\t{ vec3 r = inverseTransformDirection( normalize( mix( reflect( - geometryViewDir, geometryNormal ), geometryNormal, material.roughness * material.roughness ) ), viewMatrix ); radiance += ' + v(LP.colour2) + ' * ( uLamps[ 0 ].w * lK * lA * ( 0.25 * ( 1.0 - min( 1.0, length( lV ) ) ) + max( 0.0, dot( r, lV ) ) ) ); }\n#endif',
       full ?
         '\t\tdirectLight.visible = true; for ( int i = 0; i < 4; i ++ ) if ( lE[ i ] > 0.0008 ) { directLight.color = ' + v(LP.colour) + ' * ( lE[ i ] * lM ); directLight.direction = normalize( mat3( viewMatrix ) * lD[ i ] ); RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); }' :
         '\t\tirradiance += ' + v(LP.colour) + ' * ( lM * dot( lE, max( vec4( dot( lN, lD[ 0 ] ), dot( lN, lD[ 1 ] ), dot( lN, lD[ 2 ] ), dot( lN, lD[ 3 ] ) ), 0.0 ) ) );',

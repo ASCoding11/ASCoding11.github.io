@@ -103,7 +103,7 @@
   // material as three's custom tone mapping: a few sums a pixel, no extra pass
   function lowToneMapping() {
     var tm = [
-      'float toneCool = 1.0;',   // (how much of the evening's blue the shadows get: sky.js takes most of it away in a room lit by lamps)
+      'float toneCool = 1.0;',   // (how much blue the shadows get: that is the sky's, so sky.js takes most of it away in rooms)
       'vec3 CustomToneMapping( vec3 color ) {',
       '\tvec3 x = color * toneMappingExposure;',
       '\tfloat l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
@@ -402,7 +402,7 @@
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) { P.fin.uniforms.uExp.value = eye; if (R.atmos) P.fin.uniforms.uCool.value.fromArray(R.atmos.look.cool).multiplyScalar(1 - 0.75 * RP.Sky.lamplit); } else r.toneMappingExposure = eye * 0.8;
+    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) { P.fin.uniforms.uExp.value = eye; if (R.atmos) P.fin.uniforms.uCool.value.fromArray(R.atmos.look.cool).multiplyScalar(1 - 0.75 * RP.Sky.within); } else r.toneMappingExposure = eye * 0.8;
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it

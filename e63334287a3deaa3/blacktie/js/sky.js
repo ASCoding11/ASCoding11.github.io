@@ -87,7 +87,7 @@
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.Searchlight.GLSL + '\n' + RP.Lamps.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
     SC.lights_fragment_begin = '#ifdef USE_FOG\n\tfloat roomK = roomLight( cameraPosition + vFogDir );\n#endif\n' + SC.lights_fragment_begin;   // (1 outdoors; the sun on Low asks for it too, see patchSun)
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', R.q.post ? '' : '\t#if defined( TONE_MAPPING )\n\t\ttoneCool = uLamps[ 0 ].w > 0.0 ? mix( 0.25, 1.0, roomSun( roomK ) ) : 1.0;\n\t#endif',
+      '', '#ifdef USE_FOG', R.q.post ? '' : '\t#if defined( TONE_MAPPING )\n\t\ttoneCool = mix( 0.25, 1.0, roomSun( roomK ) );\n\t#endif',
       '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif', RP.Lamps.lit(R.q.post), RP.Searchlight.LIT].join('\n');
     SC.fog_fragment = [
       '#ifdef USE_FOG',
@@ -112,7 +112,7 @@
   // [0..7] four rooms as (x, z, cos, sin), (half width, half depth, bottom, top); [8..13] doors as (x, y, z, how far
   // their light reaches); [14] (1: any at all, how much light there is away from the doors, 1: any with lamps); [15] how
   // far apart the lamps are in each of the four (0: none)
-  S.roomU = { value: new Float32Array(64) }; S.inside = S.lamplit = 0;
+  S.roomU = { value: new Float32Array(64) }; S.inside = S.within = 0;
   S.ROOM_GLSL = [
     'uniform vec4 uRooms[16];',
     // the light of the lamp before and the lamp behind, on a face that looks along n (they shine mostly down; the vault round them gets a sixth)
@@ -152,7 +152,7 @@
       for (i = 0; i < 6; i++) { var D = doors[i]; o = 32 + i * 4; if (D) { U[o] = D[0]; U[o + 1] = D[1]; U[o + 2] = D[2]; U[o + 3] = D[3]; } else { U[o + 1] = -1e4; U[o + 3] = 1; } }
     }
     var in_ = 1 - roomLight(cam), lamps = S.lit && U[58] < 0.5, k = dt > 0.2 ? 1 : 1 - Math.exp(-dt * 2.2);   // the eye takes a moment to get used to it
-    S.inside += (in_ * (lamps ? 0.45 : 1) - S.inside) * k; S.lamplit += ((lamps ? in_ : 0) - S.lamplit) * k;
+    S.inside += (in_ * (lamps ? 0.45 : 1) - S.inside) * k; S.within += (in_ - S.within) * k;
   };
 
   // ------------------------------------------------------------------ the dome and the reflection map
