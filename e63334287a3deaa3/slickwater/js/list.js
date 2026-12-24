@@ -230,6 +230,7 @@
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
       city/landmarks/eastside-own
+      city/landmarks/eastsidedoors
       city/landmarks/mideast-corners
       city/landmarks/mideast-faith
       city/landmarks/walls`,

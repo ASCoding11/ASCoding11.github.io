@@ -65,6 +65,10 @@ What was still ordinary there: 244 bigger buildings (`eastsidelofts.js`, outline
 - **Tudor City, Washington Irving school, 332 E 20, 242 E 25, 152 E 34, 299 Madison:** heights and steps from the laser scan of 2017.
 - **512 low houses** in `mideast-rows.js` and `eastsiderows.js` got their measured back wings and steps from `tools/landmarks/eastside/shapes.py`.
 
+## Hospitals and the cinema (`eastsidedoors.js`)
+
+The names of Bellevue and the veterans' hospital are the real ones; the private hospital and the cinema on Kips Bay Plaza have names of ours. The canopies, the lettering, the ambulances and exactly where each door is are judged, not taken from photos: none with an open licence was found.
+
 ## How sure the looks are
 
 (This is about character; for colour and balconies the two measurements above come first.)
