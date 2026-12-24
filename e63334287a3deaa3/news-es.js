@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Prompted and Docket are easier to use on a phone": "Prompted y Docket son más fáciles de usar en el teléfono",
+    "Prompted: adding schools works with your phone sideways. The search box used to cover the whole list.": "Prompted: ya puedes agregar universidades con el teléfono en horizontal. Antes, el buscador tapaba toda la lista.",
+    "Tapping into a box to type no longer zooms the page in on iPhones, in Prompted, Docket, Your school and the Online list.": "En el iPhone, la página ya no hace zoom al tocar un cuadro para escribir en Prompted, Docket, Tu escuela y la lista En línea.",
+    "Open Prompted": "Abrir Prompted",
     "Canvas Wrapped fits your phone, both ways up": "Canvas Wrapped cabe en tu teléfono, vertical u horizontal",
     "Every slide fits on the screen, upright or sideways, and Back and Next no longer sit on top of your numbers.": "Cada diapositiva cabe en la pantalla, vertical u horizontal, y los botones ya no tapan tus números.",
     "Turn your phone sideways and each slide puts the words on the left and the chart on the right.": "Gira el teléfono y cada diapositiva pone el texto a la izquierda y el gráfico a la derecha.",

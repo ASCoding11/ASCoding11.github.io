@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.4', title: 'Prompted and Docket are easier to use on a phone', kind: 'fix',
+     link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Prompted: adding schools works with your phone sideways. The search box used to cover the whole list.',
+      'Tapping into a box to type no longer zooms the page in on iPhones, in Prompted, Docket, Your school and the Online list.']},
     {date: '2026-12-24', version: '2.188.3', title: 'Canvas Wrapped fits your phone, both ways up', kind: 'fix',
      link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
       'Every slide fits on the screen, upright or sideways, and Back and Next no longer sit on top of your numbers.',
