@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '5', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '6', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -88,8 +88,8 @@
     guest: [], party: [], waiter: []                                         // New Yorkers: filled below, and as they arrive
   };
   // New Yorkers (tools/people/who.py, NY): 25 men and 19 women. Four small ones come with the game; the rest arrive while it runs, a different
-  // handful each time, as many as the machine has room for (each is some 12 MB of pictures on the graphics card).
-  var FIRST = ['nym06', 'nyf13', 'nym09', 'nyf04'], ROOM = { low: 6, medium: 22, high: 44 };
+  // handful each time, as many as the machine has room for (each is some 3 MB of pictures on the graphics card where they can be packed, js/squeeze.js, and 12 where not).
+  var FIRST = ['nym06', 'nyf13', 'nym09', 'nyf04'], ROOM = { low: 6, medium: 22, high: 44 }, ROOMY = { low: 14, medium: 40, high: 44 };
   (function () { for (var i = 1; i <= 44; i++) { var f = i > 25, n = (f ? 'nyf' : 'nym') + ('0' + (f ? i - 25 : i)).slice(-2); BODIES[n] = { own: 1, civ: true, fem: f, ny: 1, late: FIRST.indexOf(n) < 0, tints: [null] }; } })();
   KINDS.guest = KINDS.party = KINDS.waiter = FIRST.slice();
   var TINTS = [null, '#c9d6e8', '#ead9c4', '#b9b4ae', '#d8c0bd'];
@@ -173,7 +173,7 @@
   function lateOnes() {
     var all = Object.keys(BODIES).filter(function (n) { return BODIES[n].late && n !== C.first(); }), ny = all.filter(function (n) { return BODIES[n].ny; }), i, j, x, P = [];
     for (i = ny.length - 1; i > 0; i--) { j = Math.random() * (i + 1) | 0; x = ny[i]; ny[i] = ny[j]; ny[j] = x; }
-    ny.length = Math.min(ny.length, Math.max(0, (ROOM[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
+    ny.length = Math.min(ny.length, Math.max(0, ((RP.Squeeze && RP.Squeeze.can() ? ROOMY : ROOM)[RP.R.qname] || 22) - FIRST.length)); if (C.only) ny = C.only.filter(function (n) { return BODIES[n] && BODIES[n].ny && BODIES[n].late; });
     function put(n, rank) { P.push(RP.sys.later('people:' + n, function () { return C.fetch(n).catch(function (e) { C.info.errors.push(n); console.error('[people] ' + n, e); }); }, rank)); }
     P.push(RP.sys.later('moves', function () { return A.more(OWN + 'moves', MOVES_VERSION, true).catch(function (e) { C.info.errors.push(String(e)); }); }, 4));
     ny.forEach(function (n, i) { put(n, i < 6 ? 5 : 20); });
@@ -187,7 +187,7 @@
   function template(name, g) {
     var root = g.scene, u = root.userData, low = RP.R.q && !RP.R.q.shadow, jobs = [], done = [];
     root.traverse(function (o) {
-      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; }
+      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.coat = o.userData.coat; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = /^Hair/.test(o.name), L = /^LOD(\d)/.exec(o.name);
@@ -235,6 +235,8 @@
   // Our own people. `_mat` is skin, gloss, wet (an eyeball), and the last number means `thin` on skin (ears, nostrils) and
   // `takes a tint` on cloth. Skin: light goes in and comes out a little further on, the red furthest, so the edge between
   // light and shade is soft and warm rather than a hard grey line, and an ear with the sun behind it glows.
+  // dyes what has the colour of the jacket (tools/people/coat.py), light and dark in it as they were; the shirt in it, a print and the trousers stay. White: nothing
+  C.DYE = 'vec3 dye(vec3 c, vec3 to, vec4 coat, float k, float y) { if (k < 0.01 || min(to.r, min(to.g, to.b)) > 0.99) return c; float wide = step(9.0, coat.w), low = coat.w - 10.0 * wide, l = dot(c, vec3(0.3333)) + 0.012, l0 = dot(coat.rgb, vec3(0.3333)) + 0.012; float d = distance((c + 0.004) / l, (coat.rgb + 0.004) / l0) * 0.55 + 0.55 * abs(sqrt(l) - sqrt(l0)); return mix(c, to * clamp(l / l0, 0.25, 1.9), k * (1.0 - smoothstep(0.24, 0.31, d * (1.0 - 0.55 * wide))) * smoothstep(low - 0.006, low + 0.006, y + 0.01)); }\n';
   var OWNLIT = T.ShaderChunk.lights_physical_pars_fragment.replace('directSpecular += irradiance * specularBRDF', 'directSpecular += dotNL * directLight.color * min(specularBRDF, vec3(2.5))').replace(/vec3 irradiance = dotNL \* directLight\.color;/, [
     'vec3 irradiance = dotNL * directLight.color;',
     '#ifdef OWN_SKIN',
@@ -258,10 +260,10 @@
     m.metalness = 0; m.roughness = 1; m.defines = Object.assign(m.defines || {}, { OWN_SKIN: 1 }); if (!m.userData.tint || !m.userData.tint.value.isColor) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uPore = { value: pores() };
-      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform sampler2D uPore; varying vec4 vMat;\n' + sh.fragmentShader
+      sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat; varying float vRestY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat; vRestY = position.y;');
+      sh.uniforms.uCoat = { value: u.coatV || (u.coatV = new T.Vector4().fromArray(u.coat || [0.5, 0.5, 0.5, 0])) }; sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec4 uCoat; uniform sampler2D uPore; varying vec4 vMat; varying float vRestY;\n' + C.DYE + sh.fragmentShader
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
-        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w * clothK) * (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK);')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); roughnessFactor = mix(roughnessFactor, 0.07, eyeK);')
         // (the photographs' relief, taken as it is, turns cheeks to leather in a low light: on skin only its broader forms count, and steep ones less)
         .replace('#include <normal_fragment_maps>', T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale; if (skinK > 0.0) { vec2 sn = texture2D(normalMap, vNormalMapUv, 1.6).xy * 2.0 - 1.0; sn = mix(sn, mapN.xy, 0.22); mapN.xy = mix(mapN.xy, sn * 0.62 / (1.0 + 1.1 * length(sn)), skinK); }') + '\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')
@@ -297,7 +299,7 @@
           '  float solid = smoothstep(0.0022, 0.0050, px); /* a hair thinner than a pixel is no hair but part of a mass: gaps, locks and single light hairs would only be specks */ float cell = 0.0008 * exp2(max(0.0, floor(0.5 + log2(max(px, 1e-6) * 1.55 / 0.0008)))); vec2 p = q / cell, sd = vec2(-furD.y, furD.x); float S = min(length(run) / cell * 0.62, 5.0), best = -1.0; furR = 0.5; float inside = 1.02 * smoothstep(-0.0035, mix(0.0085, 0.0, solid), (vMat.y - 0.5) * 0.04 + (h3(floor(q / 0.005) + 31.0).x - 0.5) * 0.004); if (inside <= 0.0) discard;',
           '  for (int i = -3; i <= 3; i++) for (int j = 0; j < 2; j++) { vec2 id = floor(p - furD * float(i) * 0.333 * (S + 0.3) + sd * (float(j) - 0.5) * 0.6); vec3 r = h3(id + 200.0); vec2 d = p - id - 0.2 - 0.6 * r.xy;',
           '    float len = (mix(LEN0, 0.92, solid * 0.75) + (1.05 - mix(LEN0, 0.92, solid * 0.75)) * fract(r.z * 7.31)) * (1.0 - LOCKS * (1.0 - 0.6 * solid) * h3(floor(id * cell / 0.0065 + r.xy * 0.5) + 77.0).x), th = 0.42 * (1.0 - 0.65 * pow(f / len, 2.0)) + solid * 0.6; if (r.z < inside && f <= len && abs(dot(d, furD)) < S + 0.45 && abs(dot(d, sd)) < th && len > best) { best = len; furR = fract(r.z * 31.7); } }',
-          '  if (solid > 0.0) { vec2 lq = q - run * f * 3.0; float lk = lock(lq / 0.0075) * 0.65 + lock(lq / 0.0034 + 7.0) * 0.35; if (f > 1.05 - 0.75 * solid * (1.0 - smoothstep(0.25, 0.6, lk))) discard; furR = mix(furR, clamp(0.5 + (lk - 0.5) * 2.2, 0.0, 1.0), 0.85 * solid); } furS = solid;',
+          '  if (solid > 0.0) { vec2 lq = q - run * f * 3.0; float lk = lock(lq / 0.0075) * 0.65 + lock(lq / 0.0034 + 7.0) * 0.35; if (f > 1.05 - 0.48 * solid * (1.0 - smoothstep(0.25, 0.6, lk))) discard; furR = mix(furR, clamp(0.5 + (lk - 0.5) * 2.2, 0.0, 1.0), 0.85 * solid); } furS = solid;',
           '  if (best < 0.0) discard;',
           '  float pale = smoothstep(0.12, 0.45, dot(diffuseColor.rgb, vec3(0.333))); diffuseColor.rgb *= mix((0.30 + 0.75 * f) * (0.70 + 0.75 * furR), (0.46 + 0.34 * f) * (0.72 + 0.50 * furR), pale); hairC = diffuseColor.rgb; }'].join('\n'))
         .replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal; { vec3 vd = normalize(vViewPosition); float nv0 = dot(normal, vd); if (nv0 < 0.2) normal = normalize(normal + vd * (0.2 - nv0)); vec3 px = -dFdx(vViewPosition), py = -dFdy(vViewPosition); vec2 ux = dFdx(vUv), uy = dFdy(vUv); float dt = ux.x * uy.y - ux.y * uy.x; dt = abs(dt) < 1e-14 ? 1e-14 : dt; vec3 pu = (px * uy.y - py * ux.y) / dt, pv = (py * ux.x - px * uy.x) / dt; hairT = normalize(pu * furD.x + pv * furD.y + vec3(1e-7)); vec3 dn = (viewMatrix * vec4(0.0, -1.0, 0.0, 0.0)).xyz; dn -= normal * dot(dn, normal); hairT = normalize(mix(hairT, dn / max(length(dn), 0.2), 0.85 * furS)); hairT = normalize(hairT + normal * (0.35 + (furR - 0.5) * 0.4)); normal = normalize(normal + hairT * (furR - 0.5) * 0.5); }')
@@ -342,7 +344,7 @@
   var TINTED = {};
   function tinted(name, m, hex) {
     var k = name + hex; if (TINTED[k]) return TINTED[k];
-    var c = m.clone(); c.userData = { tint: { value: RP.col(hex) } }; if (BODIES[name].own) shadeOwn(c, false, TEMPLATES[name].userData); else shade(c); return (TINTED[k] = c);
+    var c = m.clone(); c.userData = { tint: { value: RP.col(C.dyeOf(name, hex)) } }; if (BODIES[name].own) shadeOwn(c, false, TEMPLATES[name].userData); else shade(c); return (TINTED[k] = c);
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -630,6 +632,7 @@
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
       if (tint && tint !== 'none' && !/^Hair|^Face/.test(o.name)) o.material = tinted(name, o.material, tint);
+      else if (tint && def.ny && /^Hair/.test(o.name)) { var hx = C.hairOf(name, tint); if (hx) o.material = strandsOf(hx, /^HairT/.test(o.name) ? null : rootHair(tpl, 'fur')); }
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
     this.lodLevel = 0;
@@ -1841,5 +1844,13 @@
     return a;
   };
   C.KINDS = KINDS; C.BODIES = BODIES; C.palmOf = palmOf; C.template = function (n) { return TEMPLATES[n] || null; };
-  C.CLOTH = ['#c4d2e6', '#e8d3b8', '#a9a6a2', '#9db0a4', '#c9a9a4', '#8f98ad', '#b09a82'];       // washes for the clothes, for people of whom there are two (js/crowd.js)
+  // People of whom there are two (js/crowd.js): the jacket or shirt of the second in another of these colours, and the hair too, dark for dark and fair for fair
+  C.CLOTH = ['#2b3242', '#56343a', '#50543f', '#8a7659', '#7e8084', '#232427', '#bdb6a8'];
+  var SUIT = ['#2a3144', '#3c3e43', '#58595d', '#3a312b', '#1c1d20', '#3a4350', '#6d6d70'];      // (a suit is blue, grey, brown or black)
+  C.dyeOf = function (name, hex) { var i = C.CLOTH.indexOf(hex); return i >= 0 && RP.Motion && RP.Motion.suited(name) ? SUIT[i] : hex; };
+  var DARK = ['#33231a', '#15110f', '#46301f', '#38241a', '#15110f', '#4a3527', '#2a201c'], FAIR = ['#4a3021', '#8f7248', '#33231a', '#5e4230', '#6b5138', '#a08a66', '#5b4630'], GREY = ['#8d8a86', '#55504c', '#a9a59e', '#6d6a67', '#3a3532', '#96928c', '#b5b1aa'];
+  C.hairOf = function (name, hex) {
+    var i = C.CLOTH.indexOf(hex), own = TEMPLATES[name] && rootHair(TEMPLATES[name]), c, L, m; if (i < 0 || !own || !BODIES[name].ny || BODIES[name].job) return null;
+    c = new T.Color(own); m = (c.r + c.g + c.b) / 3; L = m < 0.25 ? DARK : Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) < 0.06 ? GREY : FAIR; return L[i] === own ? L[(i + 1) % L.length] : L[i];
+  };
 })();
