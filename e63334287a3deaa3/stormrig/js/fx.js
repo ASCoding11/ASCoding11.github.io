@@ -320,6 +320,14 @@
   };
   F.spray = function (x, y, z, vx, vy, vz, k, n) { n = amt(n || 2); for (i = 0; i < n; i++) p({ x: x + rnd(-0.5, 0.5) * k, y: y, z: z + rnd(-0.5, 0.5) * k, vx: vx + rnd(-2, 2), vy: vy * rnd(0.5, 1.2), vz: vz + rnd(-2, 2), life: rnd(0.4, 0.95), s0: 0.4 * k, s1: rnd(1.6, 3) * k, r: 0.8, g: 0.87, b: 0.9, a: 0.42, drag: 1.5, grav: 8, tile: Math.random() < 0.5 ? SMOKE : SPLASH, look: 1, wind: 0.4 }); };
   F.foam = function (x, y, z, s, life) { p({ x: x, y: y + 0.07, z: z, life: life || 2.2, s0: s * 0.6, s1: s * 1.9, r: 0.75, g: 0.82, b: 0.84, a: 0.6, tile: FOAM, mode: 2, look: 1 }); };
+  // the drops and the mist off the water somebody fast tears up (js/wake.js makes the sheets and the trail). By the metre, not by the second, so there is
+  // as much of it at any speed. s: anything that remembers (one a flier), k: how near the water
+  F.skim = function (s, x, y, z, vx, vz, k, dt) {
+    var v = Math.hypot(vx, vz), st = 1.3 / (0.4 + 0.6 * R.q.fx); if (!(dt > 0) || v < 1 || k < 0.03) return; var ux = vx / v, uz = vz / v; s.d = Math.min((s.d || 0) + v * dt, st * 5);
+    while (s.d >= st) { s.d -= st; s.n = (s.n || 0) + 1; var g = s.n % 2 ? 1 : -1, px = x - ux * s.d + uz * g * 0.6, pz = z - uz * s.d - ux * g * 0.6;
+      for (i = 0; i < 2; i++) { var o = rnd(4, 11) * (0.5 + 0.5 * k), c = rnd(0.35, 0.7); p({ x: px, y: y + rnd(0.05, 0.7) * k, z: pz, vx: vx * c + uz * g * o, vy: rnd(3, 7.5) * (0.4 + 0.6 * k), vz: vz * c - ux * g * o, life: rnd(0.4, 0.9), s0: rnd(0.045, 0.10), s1: 0.03, r: 0.95, g: 1, b: 1.02, a: 0.9 * M.sat(k * 1.6), drag: 0.9, grav: 10, tile: GLOW, mode: 1, look: 1, stretch: 0.012, floor: y - 0.4 }); }
+      if (s.n % 3 === 0) p({ x: px, y: y + 0.4, z: pz, vx: vx * 0.42 + uz * g * rnd(2, 5), vy: rnd(1, 2.4), vz: vz * 0.42 - ux * g * rnd(2, 5), life: rnd(0.7, 1.4), s0: 0.6, s1: rnd(2.4, 4.2), r: 0.84, g: 0.90, b: 0.92, a: 0.22 * k, drag: 1.5, tile: SMOKE + (s.n & 1), look: 1, fade: 0.06, wind: 0.8 }); }
+  };
   // the sea thrown up by something the size of a house: a crown R metres across and H high, a column in it, mist after, and white water left behind
   F.surge = function (x, y, z, R0, H) {
     var up = Math.sqrt(2 * 13 * H), n = amt(16), a, s, w = function (q) { return { r: 0.86 * q, g: 0.92 * q, b: 0.95 * q }; }, put = function (o, c) { o.r = c.r; o.g = c.g; o.b = c.b; o.look = 1; p(o); };

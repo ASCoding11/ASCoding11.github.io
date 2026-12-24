@@ -105,7 +105,7 @@
     function* escort() {
       var dx = LANE.z[0] - LANE.a[0], dz = LANE.z[1] - LANE.a[1], len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len, hits = 0, n = 0, i, j, geo = spiked(), mat = K.made([[new T.BoxGeometry(.01, .01, .01), 9, 0, 0, 0]]).material, off = SR.on('levelClear', function () { off(); geo.dispose(); }); say('x_p8', { soft: 1 }); SR.after(6.5, function () { say('x_p9', { soft: 1 }); }); light(); lamp.on = true;
       if (ferry) ferry.end(); ferry = K.Hull(L, 'marigold', LANE.a[0], LANE.a[1], Math.atan2(ux, uz), 48, 4.6); ferry.s = 0; ferry.v = 9.5; ferry.lit = [-15, -9, -3, 3, 9].map(function (z) { return F.halo({ pos: vec(0, 0, 0), s: .9, far: .006, col: [3.2, 2.0, .8], k: .6, max: 3, z: z }); }); var e0 = ferry.end; ferry.end = function () { e0(); ferry.lit.forEach(function (h) { F.drop(h); }); };
-      ferry.move = function (dt) { ferry.s += ferry.v * dt; if (ferry.s > len - 30) ferry.v = Math.max(0, ferry.v - dt * 1.2); ferry.p.x = LANE.a[0] + ux * ferry.s; ferry.p.z = LANE.a[1] + uz * ferry.s; ferry.heel = M.damp(ferry.heel, 0, 1.2, dt); ferry.wk = (ferry.wk || 0) - dt; if (ferry.v > 1 && ferry.wk < 0) { ferry.wk = .2; ferry.at(0, 0, -23, P0); F.foam(P0.x, P0.y, P0.z, 5, 5); [1, -1].forEach(function (s) { ferry.at(s * 3.4, 0, 20, P0); F.spray(P0.x, P0.y + .3, P0.z, uz * s * 5, 3.4, -ux * s * 5, .9, 1); }); } ferry.step(dt); };
+      ferry.move = function (dt) { ferry.s += ferry.v * dt; if (ferry.s > len - 30) ferry.v = Math.max(0, ferry.v - dt * 1.2); ferry.p.x = LANE.a[0] + ux * ferry.s; ferry.p.z = LANE.a[1] + uz * ferry.s; ferry.heel = M.damp(ferry.heel, 0, 1.2, dt); ferry.step(dt); };
       // five patches of them across her way, close enough together that one sets off the next
       for (i = 0; i < 5; i++) for (j = 0; j < 5; j++) { var s = 165 + i * 118 + M.rnd(-14, 14) + (j % 2) * 13, o = (j - 2) * 12.5 + M.rnd(-3, 3); mine(LANE.a[0] + ux * s - uz * o, LANE.a[1] + uz * s + ux * o, geo, mat); }
       n = mines.length; var left = function () { return mines.filter(function (m) { return m.alive; }); }, last = n, bar = { alive: true, hpK: function () { return 1 - hits / 4; } }, half = false; SR.Hud.boss(bar, 'The Marigold', true); goal('Clear the mines', function () { var l = left(), m = null, d = 1e9; l.forEach(function (x) { if (x.d < d) { d = x.d; m = x; } }); return m ? P3.copy(m.c).setY(6) : null; }, { n: { n: 0, of: n }, near: 60 }); SR.Hud.tip('Hold {sprat} and sweep it across the mines, then let go', 9, function () { return left().length < n - 5; });
@@ -191,6 +191,6 @@
     }
     function draw(L_, dt, real, al) { al = al == null ? 1 : al; if (gates) gates.draw(dt); if (ferry) { ferry.draw(al); ferry.lit.forEach(function (h) { ferry.g.localToWorld(h.pos.set(0, 5.4, h.z)); }); } lampK = lamp ? M.damp(lampK, lamp.k, 9, real) : 1; }
     L.peek = function () { return { night: night, now: now, lamp: lamp, kept: kept, list: list, boats: boats, ferry: ferry, mines: mines, tower: tower, b: b, gates: gates, stat: stat }; };   // for the test pilots
-    L.scenes = { start: start, home: home }; return L;
+    L.scenes = { start: start, home: home, escort: escort }; return L;
   };
 })();

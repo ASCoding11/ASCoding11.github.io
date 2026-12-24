@@ -36,12 +36,12 @@
     draw(acc / STEP, dt, real);
   }
   function step(dt) {
-    var L = G.level, i, l; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
+    var L = G.level, i, l; G.drawing = false; G.time += dt; if (G.player) G.player.step(dt); for (l = G.actors, i = 0; i < l.length; i++) if (l[i].step && !l[i].gone) l[i].step(dt); if (l.some(gone)) { G.actors = l.filter(kept); G.foes = G.foes.filter(kept); }
     SR.Combat.step(dt); if (SR.Foes) SR.Foes.stepLoose(dt); if (SR.Rag) { SR.Rag.keep(); SR.Rag.update(dt); } stepScripts(dt); if (L.step) L.step(dt); if (SR.Way) SR.Way.step(dt);
   }
   function gone(a) { return a.gone; } function kept(a) { return !a.gone; }
   function draw(al, dt, real) {
-    var L = G.level, P = G.player, l = G.actors, i; if (SR.Rag) SR.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real, al);
+    var L = G.level, P = G.player, l = G.actors, i; G.drawing = true; G.al = al; if (SR.Rag) SR.Rag.blend(al); if (P) P.draw(al, dt, real); for (i = 0; i < l.length; i++) if (l[i].draw) l[i].draw(al, dt); if (L.draw) L.draw(dt, real, al);
     if (P) { SR.Cam.frame(real * (G.scale < .1 ? .25 : 1), P); R.followSun(P.cpos); R.shadowSpan(P.height > 60 ? 104 : P.height > 14 ? 52 : 26); } if (SR.Water) SR.Water.update(dt); if (SR.W.nav) SR.W.navWarm(1); R.hurt = Math.max(0, R.hurt - real * 1.6); R.low = M.damp(R.low, P && !P.dead ? M.sat(1 - P.hp / P.hpMax / .35) * .8 : P && P.dead ? 1 : 0, 3, real); SR.FX.update(dt, real); if (SR.storyFrame) SR.storyFrame(G.paused ? 0 : real); if (SR.Audio) SR.Audio.frame(real); if (SR.Hud) SR.Hud.frame(real, dt); R.draw(real);
   }
   H.step = step; H.tick = tick; H.advance = function (s) { for (var t = 0; t < s - 1e-6; t += 1 / 60) { SR.In.update(1 / 60); tick(1 / 60); } };
@@ -49,7 +49,7 @@
 
   // ------------------------------------------------------------------ levels
   H.clear = function () {
-    var L = G.level; G.running = false; SR.emit('levelClear'); SR.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); L.root.traverse(function (o) { if (o.isBatchedMesh) ['_matricesTexture', '_indirectTexture', '_colorsTexture'].forEach(function (k) { if (o[k]) o[k].dispose(); }); if (o.isLight) o.dispose(); if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }); }
+    var L = G.level; G.running = false; SR.emit('levelClear'); SR.stopScripts(); scripts = []; if (L && L.end) L.end(); G.actors.forEach(function (a) { if (a.dispose) a.dispose(); }); if (G.player) G.player.dispose(); G.player = null; G.actors = []; G.foes = []; G.allies = []; if (L && L.root) { R.scene.remove(L.root); var free = function (o) { if (o.isBatchedMesh) ['_matricesTexture', '_indirectTexture', '_colorsTexture'].forEach(function (k) { if (o[k]) o[k].dispose(); }); if (o.isLight) o.dispose(); if (o.isMesh || o.isPoints) { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); var m = o.material; if (m && !m.userData.keep) (Array.isArray(m) ? m : [m]).forEach(function (x) { x.dispose(); }); } }; L.root.traverse(free); for (var t in L.lv && L.lv.tpl) L.lv.tpl[t].traverse(free); }
     G.level = null; SR.Combat.clear(); if (SR.Foes) SR.Foes.clearLoose(); SR.FX.clear(); if (SR.Water) SR.Water.clear(); R.setVolume(null); SR.Cam.cine = null; SR.Cam.camMode = null; SR.Cam.trauma = 0; SR.Cam.sideK = null; SR.Cam.distK = 1; R.speed = R.charge = R.low = R.hurt = 0; if (SR.Audio) SR.Audio.clear(); if (R.post) R.post.fin.uniforms.uFade.value = 0; if (SR.Use) SR.Use.clear();
   };
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins

@@ -13,21 +13,24 @@
   function follow(p0, p1, a, sec, fov) { var t0 = G.time, p = vec(0, 0, 0); shot(function () { return p.lerpVectors(p0, p1, M.smooth((G.time - t0) / sec)); }, a, fov); }
   var sea = function (x, z) { return SR.Water.height(x, z); }, music = function (n, f) { if (SR.Audio) SR.Audio.music(n, f); }, heat = function (k) { if (SR.Audio) SR.Audio.heat(k); };
 
+  var CHIP = {};   // a piece of the broken lens: made once, whatever happens
+
   // ================================================================== things afloat that a script steers
-  // h.p, h.yaw: set by whoever steers it. It rides the swell by itself, and is drawn between one step and the next
+  // h.p, h.yaw: set by whoever steers it. It rides the swell by itself, and is drawn between one step and the next. h.at(x, y, z, out): a place on her, as
+  // she is in this step, or, while a picture is being drawn, as she is in that picture
   function Hull(L, name, x, z, yaw, len, wide) {
-    var g = SR.Mat.make(L.lv, name), h = { g: g, p: vec(x, 0, z), pp: vec(x, 0, z), yaw: yaw, q: new T.Quaternion(), pq: new T.Quaternion(), M: new T.Matrix4(), rl: 0, pt: 0, heel: 0, trim: 0, on: true }; L.root.add(g);
+    var g = SR.Mat.make(L.lv, name), h = { g: g, p: vec(x, 0, z), pp: vec(x, 0, z), last: vec(x, 0, z), yaw: yaw, q: new T.Quaternion(), pq: new T.Quaternion(), M: new T.Matrix4(), D: new T.Matrix4(), crew: [], n: 0, rl: 0, pt: 0, heel: 0, trim: 0, on: true }; L.root.add(g);
     h.step = function (dt) {
-      h.pp.copy(h.p); h.pq.copy(h.q); var s = Math.sin(h.yaw), c = Math.cos(h.yaw), l = len * .35, a = sea(h.p.x + s * l, h.p.z + c * l), b = sea(h.p.x - s * l, h.p.z - c * l), e = sea(h.p.x + c * wide, h.p.z - s * wide), f = sea(h.p.x - c * wide, h.p.z + s * wide), k = 1 - Math.exp(-dt * 34 / len);
-      h.p.y += ((a + b) / 2 - h.p.y) * k; h.pt += (Math.atan2(b - a, 2 * l) * .8 + h.trim - h.pt) * k; h.rl += (Math.atan2(e - f, 2 * wide) * .55 + h.heel - h.rl) * k; h.q.setFromEuler(eu.set(h.pt, h.yaw, h.rl)); h.M.compose(h.p, h.q, ONE);
+      h.pp.copy(Math.abs(h.p.x - h.last.x) + Math.abs(h.p.z - h.last.z) > 6 ? h.p : h.last); h.pq.copy(h.q); h.n++; var s = Math.sin(h.yaw), c = Math.cos(h.yaw), l = len * .35, a = sea(h.p.x + s * l, h.p.z + c * l), b = sea(h.p.x - s * l, h.p.z - c * l), e = sea(h.p.x + c * wide, h.p.z - s * wide), f = sea(h.p.x - c * wide, h.p.z + s * wide), k = 1 - Math.exp(-dt * 34 / len);
+      h.p.y += ((a + b) / 2 - h.p.y) * k; h.pt += (Math.atan2(b - a, 2 * l) * .8 + h.trim - h.pt) * k; h.rl += (Math.atan2(e - f, 2 * wide) * .55 + h.heel - h.rl) * k; h.q.setFromEuler(eu.set(h.pt, h.yaw, h.rl)); h.M.compose(h.p, h.q, ONE); h.last.copy(h.p); h.crew.forEach(function (f) { f(); });
     };
-    h.draw = function (al) { g.position.lerpVectors(h.pp, h.p, al); g.quaternion.slerpQuaternions(h.pq, h.q, al); };
-    h.at = function (x, y, z, out) { return out.set(x, y, z).applyMatrix4(h.M); };
-    h.put = function (x, z, w) { h.p.set(x, sea(x, z), z); if (w != null) h.yaw = w; h.step(1); h.pp.copy(h.p); h.pq.copy(h.q); };
-    h.end = function () { g.removeFromParent(); }; h.put(x, z); return h;
+    h.draw = function (al) { g.position.lerpVectors(h.pp, h.p, al); g.quaternion.slerpQuaternions(h.pq, h.q, al); h.D.compose(g.position, g.quaternion, ONE); var v = Math.hypot(h.p.x - h.pp.x, h.p.z - h.pp.z) * 60; if (h.wake || v > 1) { h.wake = h.wake || SR.Wake.boat(len, wide); h.wake.at(g.position.x, g.position.z, h.yaw, g.visible && v < 200 ? v : 0); } };
+    h.at = function (x, y, z, out) { return out.set(x, y, z).applyMatrix4(G.drawing ? h.D : h.M); };
+    h.put = function (x, z, w) { h.p.set(x, sea(x, z), z); if (w != null) h.yaw = w; h.step(1); h.pp.copy(h.p); h.pq.copy(h.q); h.D.copy(h.M); h.crew.forEach(function (f) { f(); }); };
+    h.end = function () { g.removeFromParent(); if (h.wake) h.wake.end(); }; h.put(x, z); return h;
   }
-  // somebody standing on a deck: carried by it, still able to look about and talk
-  function aboard(m, h, x, y, z, yaw) { m.step = function (dt) { m.t += dt; m.pp.copy(m.pos); h.at(x, y, z, m.pos); m.brain(m, dt); m.path = null; m.yaw = m.want = h.yaw + yaw; m.speed = 0; m.vel.set(0, 0, 0); m.c.copy(m.pos).setY(m.pos.y + .95); m.aim.copy(m.pos).setY(m.pos.y + 1.3); }; m.step(1 / 60); m.pp.copy(m.pos); m.a._fresh = 3; return m; }
+  // somebody standing on a deck: carried by it, in the same step as it, still able to look about and talk
+  function aboard(m, h, x, y, z, yaw) { var n = -1; h.crew.push(function () { m.pp.copy(m.pos); h.at(x, y, z, m.pos); }); m.step = function (dt) { m.t += dt; if (n === h.n) m.pp.copy(m.pos); n = h.n; m.brain(m, dt); m.path = null; m.yaw = m.want = h.yaw + yaw; m.speed = 0; m.vel.set(0, 0, 0); m.c.copy(m.pos).setY(m.pos.y + .95); m.aim.copy(m.pos).setY(m.pos.y + 1.3); }; h.at(x, y, z, m.pos); m.step(1 / 60); m.pp.copy(m.pos); m.a._fresh = 3; return m; }
 
   // ================================================================== made here, in the machines' own paint
   var WOOD = { 0: { c: 0x6e4c2d, r: .82, k: 0, w: .7, u: 0x94744c }, 1: { c: 0x8d7852, r: .96, k: 0, w: .2, u: 0xa8946c, p: 2 }, 9: { c: 0x33373b, r: .6 }, 10: { c: 0x74382a, r: .7, k: 0 } }, bar = SR.Rig.bar, box = function (w, h, d, z, x, y, l, a, b, c) { return [new T.BoxGeometry(w, h, d), z, x, y, l, a, b, c, .5]; };
@@ -71,7 +74,7 @@
   function Launch(L) {
     var s = L.spots.falseLight, h = Hull(L, 'launch', s[0], s[2], s[3], 13, 1.4), pts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return L.spots['chase' + i]; }).concat([L.spots.launchStop]).map(function (q) { return vec(q[0], 0, q[2]); }), line = new T.CatmullRomCurve3(pts, false, 'centripetal'); line.arcLengthDivisions = 500;
     h.len = line.getLength(); h.d = 0; h.spd = 0; h.run = false; h.hit = 0; h.t = 0; h.light = K.light(L, vec(s[0], 10, s[2])); h.light.end0 = h.light.end;
-    var f = h.foe = { kind: 'launch', c: vec(0, 0, 0), aim: vec(0, 0, 0), pos: h.p, vel: vec(0, 0, 0), r: 3.4, half: .6, bound: 8, hp: 1800 * SR.diff().hp, lockMax: 3, alive: true, ghost: true, team: 'wreckers' }; f.hpMax = f.hp; G.foes.push(f);
+    var f = h.foe = { kind: 'launch', c: vec(0, 0, 0), aim: vec(0, 0, 0), pos: h.p, pp: h.pp, vel: vec(0, 0, 0), r: 3.4, half: .6, bound: 8, hp: 1800 * SR.diff().hp, lockMax: 3, alive: true, ghost: true, team: 'wreckers' }; f.hpMax = f.hp; G.foes.push(f);
     // her mast eats every shot. It slows her down, and all of it goes into the boiler, which will only take so much (h.broke)
     f.hurt = function (d, q) { h.hit = Math.min(2.4, h.hit + .25 + d * .012); if (h.run && !f.ghost) { f.hp = Math.max(0, f.hp - d); if (!f.hp) h.blow(); } if (h.zap > 0) return; h.zap = .09; var a = q.at || f.c; h.at(0, 9.3, 3.7, P4); F.bolt(P4, a, { w: .14, life: .16, k: 1.2, fork: 1 }); F.arcs(a.x, a.y, a.z, 1.6, 4); F.arcs(f.c.x, f.c.y + 1, f.c.z, 2.4, 4); at('zapWall', a, { vol: .8 }); };
     h.move = function (dt) {
@@ -79,12 +82,12 @@
       if (h.run) { var gap = P ? P.cpos.distanceTo(h.p) : 100, want = M.clamp(45 + (135 - gap) * .24, SR.settings.difficulty === 'easy' ? 30 : 38, 70) + (gap < 32 ? 22 : 0) - Math.min(16, h.hit * 11), left = h.len - h.d; want = Math.min(want, Math.max(2, left * .55)); h.spd = M.damp(h.spd, want, want > h.spd ? .9 : 1.5, dt); h.d = Math.min(h.len, h.d + h.spd * dt); var u = h.d / h.len; line.getPointAt(u, P0); line.getTangentAt(u, P1); h.p.x = P0.x; h.p.z = P0.z; var y = Math.atan2(P1.x, P1.z), r = M.clamp(M.wrap(y - h.yaw), -.05, .05) / dt; h.yaw = M.dampAngle(h.yaw, y, 3.4, dt); h.heel = M.damp(h.heel, M.clamp(-r * .12, -.32, .32), 3, dt); if (left < 3) { h.run = false; h.stopped = true; } }
       else { h.spd = M.damp(h.spd, 0, 1, dt); h.heel = M.damp(h.heel, 0, 2, dt); }
       h.trim = -Math.min(.10, h.spd * .0022); h.step(dt); f.vel.set(Math.sin(h.yaw) * h.spd, 0, Math.cos(h.yaw) * h.spd); h.at(0, 1.5, 0, f.c); f.aim.copy(f.c);
-      if (h.spd > 5) { h.wk = (h.wk || 0) - dt; if (h.wk <= 0) { h.wk = .05; h.at(0, .2, -7, P0); F.foam(P0.x, h.p.y, P0.z, 2.4 + h.spd * .07, 5); var sg = Math.random() < .5 ? 1 : -1, c = Math.cos(h.yaw), q = Math.sin(h.yaw); h.at(sg * .8, .3, 4.5, P0); F.spray(P0.x, P0.y, P0.z, c * sg * 7 - q * h.spd * .1, 3.4 + h.spd * .06, -q * sg * 7 - c * h.spd * .1, .7 + h.spd * .02, 1); h.at(0, .5, -7.4, P0); F.spray(P0.x, P0.y, P0.z, -q * h.spd * .3, 5.5, -c * h.spd * .3, 1.3, 1); } }
+      if (h.spd > 5) { h.at(0, .2, 4.6, P0); F.skim(h.sk = h.sk || {}, P0.x, P0.y, P0.z, f.vel.x, f.vel.z, M.sat(h.spd / 40) * .8, dt); }
     };
     // too much, and up it goes: steam out of every seam, and no way on her
     h.blow = function () { h.run = false; h.broke = true; f.ghost = true; h.at(0, 1.6, -3.4, P0); F.boom(P0, 6, { noMark: true }); at('boomL', P0, { k: 5 }); at('boilOver', P0, { k: 5 }); for (var i = 0; i < 40; i++) F.steam(P0.x, P0.y, P0.z, P1.set(M.rnd(-7, 7), M.rnd(5, 17), M.rnd(-7, 7)), 1, M.rnd(1.6, 3.4)); Cam.quake(P0, 40); SR.hitstop(.1); };
     h.lamp = function (dt) { h.g.localToWorld(P0.set(0, 9.85, 3.7)); var l = h.light; l.p.copy(P0); l.w.p[0] = P0.x; l.w.p[1] = P0.y; l.w.p[2] = P0.z; if (h.spd > 6) l.a += dt * 1.5; l.draw(dt); };
-    h.end = function () { h.g.removeFromParent(); h.light.end(); f.alive = false; f.team = 'gone'; }; return h;
+    var e0 = h.end; h.end = function () { e0(); h.light.end(); f.alive = false; f.team = 'gone'; }; return h;
   }
 
   Lv[4] = function () {
@@ -393,7 +396,7 @@
       SR.fade(1, .01); if (bw) { bw.dispose(); bw = null; } F.drop(sweep); F.drop(fill); P.adrift = 0; power(false); if (hold1) F.drop(hold1); hold1 = null; dropLens(); fleet.forEach(function (b) { b.end(); }); fleet = []; whole(false); music(null, .5); P.actor.root.visible = true; if (SR.talking) yield function () { return !SR.talking; };
     }
     // the great lens was an inch thick. It comes down in lumps
-    function lump() { if (!shard.g) { var g = new T.TetrahedronGeometry(1, 0); g.userData.keep = true; shard.g = SR.Rig.bake([[g, 7, 0, 0, 0, 0, 0, 0, 0]]); shard.g.userData.keep = true; shard.m = SR.Rig.material({ key: 'g', dirt: 0, zones: { 7: { c: 0x9fc0b2, r: .05, k: 1, m: .1 } } }); shard.m.userData.keep = true; shard.m.userData.u.uGlow.value[0].set(1, .8, .5, .5); } return new T.Mesh(shard.g, shard.m); }
+    function lump() { if (!CHIP.g) { var g = new T.TetrahedronGeometry(1, 0); g.userData.keep = true; CHIP.g = SR.Rig.bake([[g, 7, 0, 0, 0, 0, 0, 0, 0]]); CHIP.g.userData.keep = true; CHIP.m = SR.Rig.material({ key: 'g', dirt: 0, zones: { 7: { c: 0x9fc0b2, r: .05, k: 1, m: .1 } } }); CHIP.m.userData.keep = true; CHIP.m.userData.u.uGlow.value[0].set(1, .8, .5, .5); } return new T.Mesh(CHIP.g, CHIP.m); }
     function shard() { var m = lump(), k = M.rnd(.05, .26), an = Math.random() * 6.28; m.scale.set(k, k * M.rnd(.3, .7), k * M.rnd(.8, 1.6)); m.position.set(C0.x + Math.sin(an) * 1.6, C0.y + M.rnd(-1, 1), C0.z + Math.cos(an) * 1.6); L.root.add(m); SR.Foes.toss(m, vec(Math.sin(an) * M.rnd(3, 13) + 4, M.rnd(1, 9), Math.cos(an) * M.rnd(3, 13) - 4), 6, { r: k * .5, ws: M.rnd(3, 9) }); }
 
     // ================================================================ 6  the boathouse

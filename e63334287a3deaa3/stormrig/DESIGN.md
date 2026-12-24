@@ -86,6 +86,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   part in most of a boat's or a hover's up and down. `over(a, b)` looks over a's shoulder at b. `pair(a, b)` has both from the side. Keep one side of the line
   between two people through a whole conversation (`side` + for one means − for the other). The speaker's face is in the picture while they speak: `tests` cannot
   see that, so after changing a scene take a picture in the middle of every line and look at them all.
+* **A `tween` begun in a scene ends with it**: when the scene is skipped every one of them jumps to its end first, so nothing it moves may be thrown away before that.
+* **Between two steps**: the game moves sixty times a second, the picture as often as the screen likes, and in slow motion several pictures fall into one step. Whatever moves is drawn between
+  its last two places (`G.al` is how far), or it stutters. `G.drawing` is true while a picture is made; `h.at` of a boat answers for the picture then, and for the step otherwise.
 * **A scene's camera never goes under water** (cam.js): on a low shot it rides up over a passing wave. On a boat, place people by its real deck: the lifeboat's
   raised foredeck is at 2.1 m, its bow at 1.5 m, its side decks at 1.1 m.
 * **Kit's body in scenes** has poses of its own: `P.pose = 'ease'` (standing easy, feet apart), `'fall'` and `'jolt'`; `P.back` with `P.adrift` lays the body on its back in the
@@ -146,6 +149,13 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Thin things are clamped.** On Medium and High the edge of a triangle is looked at in places just outside it, so what runs from -1 to 1 across a raindrop or a ribbon is far more than
   that at its rim: `1 - x * x` was hugely negative there, and the rain was full of black dashes. Always `max(0.0, ...)`.
 * **Speed pulls only the rim of the picture** (the last pass in render.js), and no single bright spot more than a little, so the hero and what is ahead stay sharp.
+* **Water running off something big** is `SR.Pour(edges, place)` (pour.js): sheets that fall from the edges you name, soaked while an edge is under and then running dry by
+  themselves. One draw for all of them. An effect with a file of its own takes its light, blending and depth test from `F.kit` (`F.HAZE` for the haze), so it sits in the picture like the rest.
+* **Whoever is fast on the water leaves a wake** (`SR.Wake`, wake.js): two torn sheets thrown up beside them, and a white trail that is not laid on the sea but read by it, from a small
+  picture seen from above (`tWake` in water.js). So it rides the waves and never cuts through a crest. `SR.Wake.boat(long, half)` is the same for a boat, whose bow throws more when it meets a wave.
+* **The Penny Light's glass** is `SR.Fresnel` (fresnel.js): rings and bull's-eyes worked out in the shader, one mesh. Its flare swells when the beam comes round to the eye (`air` in coast.js).
+  A light cone looked into from beside its lamp runs out softly; it never ends in a ball.
+* **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands.
 * **Lamps in the mine throw shadows** on Medium and High (`R.lampShadow`), one lamp at a time, because each means drawing the rock in its beam once more. In
   chapter 2 it is the Kettle's own. In chapter 1 it is the lamp of whichever guard is nearest (`SR.Guard.lamp`), so when he looks at Kit, Kit is lit and
