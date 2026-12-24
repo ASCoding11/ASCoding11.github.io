@@ -176,8 +176,8 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 
 | | Low | Medium | High |
 |---|---|---|---|
-| draw calls | 140 | 320 | 355 |
-| triangles | 307,000 | 2.1 million | 2.7 million |
+| draw calls | 140 | 310 | 370 |
+| triangles | 307,000 | 2.0 million | 3.0 million |
 | scenery downloaded | 1.6 MB | 5.0 MB | 11.5 MB |
 
 The first start of the villa also works out its lamplight, once a page: about 0.7 s in that browser.
