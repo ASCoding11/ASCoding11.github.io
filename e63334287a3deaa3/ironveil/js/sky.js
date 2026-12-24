@@ -48,9 +48,11 @@
   const like = (k, o) => Object.assign({}, MOODS[k], o);
   // mission 1: the storm, with more of the sky's own light in the shadows
   MOODS.storm = like('night', { hemiSky: [0.13, 0.18, 0.3], hemiGnd: [0.04, 0.038, 0.036], hemiI: 1.0, fig: [0.21, 0.225, 0.265] });
-  // mission 3: a town on fire behind the yard. The low cloud is lit orange from below, smoke hangs in it, and no rain
-  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.56, 0.28], lightI: 1.05, hemiSky: [0.26, 0.15, 0.11], hemiGnd: [0.07, 0.045, 0.032], hemiI: 1.0, fog: [0.105, 0.056, 0.036], fogD: 0.0125, env: 1.35,
-    zen: [0.03, 0.02, 0.022], hor: [0.2, 0.095, 0.05], cloudA: [0.034, 0.022, 0.02], cloudB: [0.42, 0.19, 0.09], rim: [0.9, 0.4, 0.16], halo: [0.7, 0.3, 0.1], disc: 0, fire: 2.6, band: [0.9, 0.34, 0.1], below: [0.012, 0.007, 0.005], fig: [0.4, 0.29, 0.2], cover: 0.16, ash: 1, dust: 0.75, wet: 0.2 });
+  // mission 3: 01:20, a town on fire behind the yard. A black night, the glow low on the horizon and on the underside of the smoke,
+  // no moon and no disc of any kind (until 23 December 2026 the whole sky was orange with a pale round glow in it, and it read as a
+  // sunset). What you play by is the ground's own light: enough of it, cold from above and warm from the fire's side, to see a man
+  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.58, 0.32], lightI: 0.7, hemiSky: [0.15, 0.17, 0.26], hemiGnd: [0.07, 0.05, 0.038], hemiI: 1.05, fog: [0.024, 0.020, 0.024], fogD: 0.0115, env: 1.35,
+    zen: [0.006, 0.008, 0.016], hor: [0.020, 0.017, 0.022], cloudA: [0.007, 0.008, 0.013], cloudB: [0.030, 0.017, 0.016], rim: [0.015, 0.006, 0.003], halo: [0, 0, 0], disc: 0, fire: 0.6, band: [0.035, 0.011, 0.003], below: [0.008, 0.006, 0.006], fig: [0.4, 0.29, 0.2], cover: 0.1, ash: 1, dust: 0.75, wet: 0.2 });
   // mission 5: the hour before sunrise over the sea. No moon and no hard shadows: a pale green east, mist off the water
   MOODS.sea = like('clear', { sun: [0.8, 0.3, -0.5], light: [0.62, 0.86, 0.9], lightI: 0.85, hemiSky: [0.17, 0.27, 0.32], hemiGnd: [0.055, 0.065, 0.062], hemiI: 1.05, fog: [0.07, 0.104, 0.114], fogD: 0.0115, env: 1.3,
     zen: [0.022, 0.045, 0.07], hor: [0.13, 0.19, 0.2], cloudA: [0.026, 0.042, 0.052], cloudB: [0.16, 0.23, 0.25], rim: [0.45, 0.7, 0.66], halo: [0.35, 0.55, 0.5], disc: 0, fire: 0.2, band: [0.36, 0.62, 0.5], below: [0.012, 0.018, 0.02], fig: [0.66, 0.76, 0.78], cover: 0.02, ash: 0.2 });
