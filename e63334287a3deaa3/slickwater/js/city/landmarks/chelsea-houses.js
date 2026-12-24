@@ -29,7 +29,7 @@
   }
   L.style('chTile', { kind: 0, tex: 'brickold', wall: '#7f4a36', jw: 0.28, jh: 0.4 });
   R.forEach(function (G, gi) {
-    var c = G[0], all = null, list = function () { return all || (all = G.map(function (r) { var F = fronts(r); F[0].addr = r[0]; return F; })); };
+    var c = G[0], all = null, own = function (r) { if (!r.F) { r.F = fronts(r); r.F[0].addr = r[0]; } return r.F; }, list = function () { return all || (all = G.map(own)); };
     L.add('oldRows' + gi, {
       local: true, rows: G, x: c[1], z: c[2], near: 62, high: 14, cut: G.map(function (r) { return [r[1], r[2], 0.8]; }),
       shell: function (k) {
@@ -39,7 +39,7 @@
           if (!f.dorm && !f.mans && i % 2) { k.at(); k.box((f.a[0] + f.b[0]) * 0.2 + r[1] * 0.6, (f.a[1] + f.b[1]) * 0.2 + r[2] * 0.6, 0.6, 1.2, f.H, f.H + 1.4, 'vParty', P0); }
         });
       },
-      detail: G.map(function (r, i) { return function (k) { list()[i].forEach(function (f) { V.house(k, f, true); more(k, f, true); }); }; })
+      detail: G.map(function (r) { return function (k) { own(r).forEach(function (f) { V.house(k, f, true); more(k, f, true); }); }; })
     });
   });
 })();

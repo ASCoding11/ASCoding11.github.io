@@ -631,5 +631,12 @@
 {"area": "downtown", "name": "Gateway Plaza", "at": [120, 2, 5700, 140, 30]},
 {"area": "downtown", "name": "The high school on Chambers Street", "at": [130, 2, 5075, 320, 15]},
 {"area": "downtown", "name": "The biplane on the roof at 77 Water Street", "at": [1190, 122, 6150, 95, -35]},
+{"area": "chelsea", "name": "Fifth Avenue's west side at 31st", "at": [593.7, 1.7, 1098.5, 300, 18]},
+{"area": "chelsea", "name": "Sixth Avenue at 27th", "at": [272, 1.7, 1430, 0, 12]},
+{"area": "chelsea", "name": "Seventh Avenue at 30th", "at": [-2, 1.7, 1240, 0, 14]},
+{"area": "chelsea", "name": "Eighth Avenue at 28th", "at": [-275, 1.7, 1390, 0, 12]},
+{"area": "chelsea", "name": "Tenth Avenue at 27th", "at": [-825, 1.7, 1430, 0, 10]},
+{"area": "chelsea", "name": "The galleries on 25th Street", "at": [-900, 1.7, 1593, 270, 10]},
+{"area": "chelsea", "name": "Tammany Hall's glass roof", "at": [895, 14, 2205, 125, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
