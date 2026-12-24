@@ -43,3 +43,415 @@ DVI
 USB-A
 EV charger plug
 SD card slot
+
+[add]
+# Plugs and sockets around the world.
+Euro plug|europlug
+Type A plug
+Type C plug
+Australian plug|type i plug
+Schuko
+NEMA 5-15
+NEMA 14-50
+Twist lock plug
+Figure 8 cord
+Cloverleaf plug|mickey mouse plug
+Kettle lead|kettle plug
+Shaver plug
+Shaver socket
+Cheater plug|grounding adapter
+Multi plug|outlet splitter
+Cube tap
+Surge protector
+Power conditioner
+UPS|uninterruptible power supply
+Cord reel
+Pigtail
+Romex
+Zip cord|lamp cord
+Range cord|stove plug
+Welder plug
+Shore power cord
+RV plug|30 amp rv plug
+Generator cord
+USB wall outlet
+Pop-up outlet
+Outdoor outlet
+Duplex receptacle|receptacle
+Power point
+Wall socket
+Voltage converter
+Step-down transformer
+Wall wart
+Power inverter|inverter
+# Cars and EVs.
+OBD-II port|obd port|obd2
+J1772
+CCS
+CHAdeMO
+NACS|tesla plug
+Type 2|mennekes
+GB/T
+7-pin connector
+4-pin flat connector
+Battery tender
+# Hobby and workshop connectors.
+Anderson connector
+XT60
+Deans connector|t plug
+JST connector
+Banana plug
+Spade connector
+Ring terminal
+Wire nut
+Wago connector
+Terminal block
+Jumper wire|dupont connector
+Ribbon cable
+Pin header
+GPIO
+Barrel jack|dc barrel connector
+Breadboard
+# Audio, video and stage.
+XLR
+TRS
+Speakon
+Binding post
+Patch cable
+Patch panel
+Y cable|y splitter
+Audio snake|multicore
+DMX cable
+SDI cable
+F connector
+SMA connector
+N connector
+TNC connector
+MCX connector
+Twin lead
+Balun
+RF modulator
+Coax splitter
+HDMI ARC|earc
+HDMI extender
+HDMI dummy plug
+Mini DisplayPort
+ADC|apple display connector
+Mini VGA
+Mini DVI
+Headphone jack adapter|lightning to headphone adapter
+2.5mm jack
+Line in|line out
+Airline adapter
+Cassette adapter
+FM transmitter
+Bluetooth receiver
+DI box
+# Networking.
+LC connector
+SC connector
+ST connector
+MPO connector
+DAC cable|direct attach copper
+Twinax
+InfiniBand
+PoE injector
+Powerline adapter
+MoCA adapter
+Wi-Fi adapter|wifi adapter
+Bluetooth adapter
+Network adapter|nic
+WAN port
+Console cable|rollover cable
+Uplink port
+SFP+
+Cat 3
+Cat 7
+Cat 8
+Twisted pair
+Ethernet coupler
+Gender changer
+RJ12
+RJ9
+Keystone jack
+Wall jack|phone jack
+Handset cord|curly cord
+Headset cord
+DSL filter
+LocalTalk
+Centronics
+DB-25
+DE-9|db9
+RS-232
+RS-485
+CAN bus
+# Inside the computer and the console.
+MicroSD slot
+CompactFlash slot
+PC Card|pcmcia
+ExpressCard
+AGP
+ISA slot
+PCIe slot
+M.2 slot
+RAM slot|dimm slot
+CPU socket
+Cartridge slot
+Controller port
+Link cable|game link cable
+Surface Connect
+KVM switch
+USB charger|usb wall charger
+GaN charger
+Fast charger
+Charging dock
+Charging station
+Nokia charger
+# Cameras and other adapters.
+Lens adapter
+Hot shoe
+Sync cord|pc sync cord
+Cable release|shutter release cable
+Faucet adapter
+Hose adapter
+Pipe adapter
+Propane adapter
+Quick coupler
+Presta adapter
+Socket adapter
+Light socket adapter
+# Steel and mechanical cables.
+Zip line
+Guy wire
+Shift cable|derailleur cable
+Throttle cable
+Clutch cable
+Choke cable
+Speedometer cable
+Hood release cable
+Parking brake cable
+Bowden cable
+Wire rope
+Aircraft cable
+Arresting cable
+Winch cable
+Cable car
+Transatlantic telegraph cable|telegraph cable
+Catenary|overhead line
+Transmission line
+Heating cable|heat tape
+Cable machine|cable crossover
+Cable railing
+Armored cable
+Triax
+Coiled cable
+Retractable cable
+Braided cable
+Magnetic cable
+Cable clip
+Cable tray
+Conduit
+Raceway
+Cable box|set top box
+# Medicine and space.
+Chemo port|port a cath
+IV port
+Pacemaker lead
+Umbilical cable
+Docking port
+# Other plugs.
+Bath plug|sink plug
+Drain plug|oil drain plug
+Tire plug
+Glow plug
+Freeze plug
+Hair plugs
+Ear gauge
+Bung
+Stopper|rubber stopper
+Wall anchor|rawlplug
+Wood plug
+Fireplug|fire plug
+Nose plug|noseplug
+Plugboard
+# More cables, plugs, ports and adapters.
+Lightning to USB cable
+USB-C to USB-C cable|usb c to usb c
+USB-C to Lightning cable|usb c to lightning
+USB-A to USB-C cable|usb a to usb c
+USB-C hub
+USB-C dock
+Thunderbolt dock
+Thunderbolt to Ethernet adapter
+HDMI to DVI adapter
+HDMI to VGA adapter
+DisplayPort to HDMI adapter
+USB-C to HDMI adapter
+USB-C to headphone jack adapter
+USB-C to USB-A adapter
+Lightning to SD card reader
+Lightning to HDMI adapter|lightning digital av adapter
+30-pin to Lightning adapter
+Micro USB to USB-C adapter
+3.5mm to RCA cable
+RCA to HDMI converter
+Composite to HDMI converter
+Scart adapter
+Coaxial digital cable
+Banana plug speaker wire
+Turntable ground wire
+Phono cable
+MIDI to USB cable
+XLR to quarter inch cable
+Lavalier cable
+Mini HDMI cable
+Micro HDMI cable
+Dummy battery
+Ethernet extension cable
+Flat ethernet cable
+Ethernet splitter
+Coax to HDMI
+Antenna splitter
+Fiber optic patch cord
+Drop cable
+USB power adapter
+Dual USB charger
+Multi port charger
+Charging hub
+Car inverter
+Cigarette lighter adapter
+Car Bluetooth adapter
+Trickle charger
+Trailer wiring harness
+Wiring harness
+Engine harness
+Spark plug wire
+Battery cable
+Ground strap
+Alternator cable
+Starter cable
+Brake light connector
+Headlight connector
+OBD cable
+EV charging cable
+Level 1 charger
+Level 2 charger
+Tesla adapter
+J1772 adapter
+CCS adapter
+Plug-in timer
+Smart outlet
+Outlet extender
+Outlet adapter
+Three-to-two adapter|3 to 2 adapter
+Polarized plug
+Grounded plug
+Locking plug
+Industrial plug
+Commando plug
+Caravan hook-up|caravan hook up lead
+Pin and sleeve plug
+Dryer cord
+Washer cord
+Foot switch cable
+Meter socket
+Service drop
+Underground cable
+Submarine communications cable
+Elevator rope
+Hoist cable
+# Plugs of the world.
+Type B plug
+Type D plug|indian plug
+Type E plug|french plug
+Type H plug|israeli plug
+Type J plug|swiss plug
+Type K plug|danish plug
+Type L plug|italian plug
+Type M plug|south african plug
+Type N plug|brazilian plug
+BS 546|round pin plug
+NEMA 6-50
+NEMA 10-30
+NEMA 14-30
+L5-30
+L6-30
+L14-30
+TT-30
+Edison plug
+Stage pin connector
+Socapex
+Camlok
+PowerCON
+C19 connector
+C7 connector
+C5 connector
+AC inlet
+Power jack
+# Ports and headers.
+HDMI port
+USB-A port
+AUX port
+Antenna port
+Headphone port
+Fan header
+RGB header
+Front audio header
+TPM header
+COM port
+LPT port
+Smart Connector
+Pogo pins
+DVI-I
+DVI-D
+Dual-link DVI
+HDBaseT
+MHL adapter
+SlimPort
+RF cable|antenna lead
+Chromecast
+Fire TV Stick
+Roku Streaming Stick
+Miracast adapter
+Wireless HDMI
+Fibre Channel
+NVMe connector
+USB 3.0 Micro-B
+USB-PD charger
+MagSafe charger
+Garmin charging cable
+Joy-Con charging grip
+Switch dock
+Xbox Play and Charge Kit
+AV Multi Out
+RF switch
+Apple Pencil adapter
+# Audio and electronics connectors.
+Bantam plug
+Mono jack
+Stereo jack
+Mini Toslink
+DIN speaker plug
+5-pin DIN
+Phoenix connector|euroblock
+Barrier strip
+Crimp terminal
+Bullet connector
+Faston connector
+Mini-Fit Jr
+Deutsch connector
+MIL-spec connector
+M12 connector
+D-sub
+IDC connector
+Edge connector
+Test lead|multimeter leads
+Oscilloscope probe
+Banana jack
+Antistatic wrist strap|grounding strap
+# Mechanical cables and rigging.
+Steering cable
+Control cable
+Push-pull cable
+Forestay
+Backstay

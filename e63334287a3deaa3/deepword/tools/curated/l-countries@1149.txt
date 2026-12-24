@@ -41,3 +41,21 @@ Cape Verde
 Eritrea
 Comoros
 Tonga
+
+[add]
+Netherlands
+Scotland
+United Kingdom
+Northern Ireland
+Hungary
+Czech Republic
+Slovakia
+Romania
+Thailand
+Jordan
+Pakistan
+Morocco
+Ukraine
+Poland
+Austria
+Senegal

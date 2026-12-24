@@ -44,3 +44,310 @@ butter
 condensed milk
 cayenne
 salt
+
+[add]
+Vanilla syrup
+Hazelnut syrup
+Caramel syrup
+Almond syrup
+Irish cream syrup
+Coconut syrup
+Raspberry syrup
+Cherry syrup
+Peach syrup
+Mango syrup
+Salted caramel
+Salted caramel sauce
+Toffee nut syrup
+White chocolate sauce|white mocha sauce
+Pumpkin spice syrup
+Cinnamon dolce syrup|cinnamon dolce
+Brown sugar cinnamon syrup
+Lavender syrup
+Honey syrup
+Simple syrup
+Sugar free vanilla syrup
+Cookie butter syrup
+Creme brulee syrup
+Amaretto syrup
+Macadamia nut syrup
+Pistachio syrup
+Chai syrup
+Ginger syrup
+Blackberry syrup
+Passion fruit syrup
+Mocha sauce
+Peppermint mocha syrup
+Gingerbread
+Monin syrup|monin
+Da vinci syrup
+Starbucks syrup
+French vanilla creamer
+Hazelnut creamer
+Sweet cream creamer
+Peppermint mocha creamer
+Pumpkin spice creamer
+Caramel macchiato creamer
+Italian sweet creme creamer
+Irish creme creamer
+Cinnabon creamer
+Silk creamer
+Chobani creamer
+Califia farms creamer
+Starbucks creamer
+Nutpods
+Laird superfood creamer
+Natural bliss
+Oatly
+Planet oat
+Dunkin creamer
+Coffee mate peppermint mocha
+Oat milk creamer
+Almond milk creamer
+Coconut creamer
+Powdered creamer
+Liquid creamer
+Stevia
+Monk fruit|monk fruit sweetener
+Sucralose
+Aspartame
+Saccharin
+Xylitol
+Erythritol
+Allulose
+Sweet leaf
+Pure via
+Sugar in the raw
+Turbinado sugar|turbinado
+Jaggery
+Panela
+Piloncillo
+Rock candy
+Rock candy stick
+Honey stick
+Honeycomb
+Molasses
+Blackstrap molasses
+Treacle
+Coconut nectar
+Lemon syrup
+Sugar syrup
+Caster sugar|superfine sugar
+White sugar|granulated sugar
+Cane sugar
+Sugar packet
+Mace
+Chili powder
+Pink peppercorns
+Ground ginger
+Fresh ginger
+Vanilla bean
+Vanilla extract
+Almond extract
+Peppermint extract
+Orange zest
+Lemon zest
+Lemon wedge
+Mint leaves|fresh mint
+Spearmint
+Holy basil|tulsi
+Hibiscus
+Chamomile flowers
+Jasmine flowers
+Lavender buds
+Pandan
+Licorice root
+Cinnamon sugar
+Cacao nibs|cocoa nibs
+Chocolate curls
+Chocolate drizzle
+Caramel drizzle
+Cinnamon powder|ground cinnamon
+Mini marshmallows
+Giant marshmallows|jumbo marshmallows
+Peeps|marshmallow peeps
+Candy cane
+Peppermint stick
+Andes mints
+Crushed oreos
+Graham cracker crumbs
+Cinnamon toast crunch
+Cocoa puffs
+Lucky charms marshmallows
+Cool whip|whipped topping
+Reddi wip
+Coconut whipped cream
+Rainbow sprinkles
+Chocolate sprinkles|jimmies
+Nonpareils
+Sugar pearls
+Crushed peppermint
+Caramel sauce
+Dulce de leche
+Cajeta
+Rolled wafer|wafer roll
+Chocolate spoon
+Licorice stick
+Gingersnaps
+Shortbread
+Digestive biscuit|digestives
+Rich tea biscuit|rich tea
+Hobnobs|hobnob
+Ginger nut
+Tim tam
+Jaffa cake
+Madeleine
+Speculoos
+Donut|doughnut
+Churro
+Grass jelly
+Coconut jelly
+Aloe vera jelly
+Egg pudding
+Red bean
+Popping boba
+Cheese foam
+Sea salt cream
+Taro
+Brown sugar boba
+Ghee
+Yak butter
+Mct oil
+Grass fed butter|bulletproof butter
+Egg yolk
+Whipped egg
+Coffee cheese|kaffeost|leipajuusto
+Rose water
+Orange blossom water
+Chicory
+Lemon balm
+Lions mane|mushroom powder
+Maca powder
+Cacao powder
+Carob powder
+Ovaltine|malt powder
+Milo
+Horlicks
+Bournvita
+Instant coffee
+Espresso shot
+Peppermint oil
+Mint chocolate chips
+Snickers
+Twix
+Rolo
+Caramello
+Hersheys kisses|hershey kiss
+Hershey bar
+Toblerone
+Ferrero rocher
+Galaxy chocolate
+Milky way
+Mars bar
+Maltesers
+Aero
+Crunchie
+Cadbury flake|flake
+After eight
+Terrys chocolate orange|chocolate orange
+Ghirardelli
+Godiva
+Swiss miss
+Abuelita
+Ibarra
+Mexican chocolate
+Goat milk
+Sheep milk
+Camel milk
+Buffalo milk
+Lactaid
+Macadamia milk
+Pea milk
+Flax milk
+Pistachio milk
+Hazelnut milk
+Walnut milk
+Pecan milk
+Peanut milk
+Barista milk
+Chocolate milk
+Eggnog
+Creme fraiche
+Ice cream scoop
+Vanilla ice cream
+Coffee ice cubes
+Cinnamon roll syrup
+Caramel apple syrup
+Maple pecan syrup
+Pecan praline
+Praline
+Crushed pecans
+Crushed almonds|sliced almonds
+Crushed hazelnuts
+Chopped peanuts
+Crushed pistachios
+Shredded coconut|coconut flakes
+Toasted coconut
+Orange syrup
+Blood orange
+Grapefruit
+Pineapple
+Strawberry
+Raspberry
+Blueberries
+Cranberry
+Pomegranate seeds
+Dried orange slice
+Apple slices
+Apple cider
+Pear slices
+Lemonade
+Orange juice
+Fresh lemon juice
+Lime juice
+Yuzu
+Calamansi
+Kumquat
+Sugar cookie
+Gingerbread man
+Candy corn
+Gummy bears
+Caramel chips
+Butterscotch chips
+White chocolate chips
+Milk chocolate chips
+Dark chocolate chips
+Chocolate truffle
+Chocolate bar
+Chocolate chunk
+Raw honey
+Local honey
+Honey granules
+Agave nectar
+Malt syrup
+Sorghum
+Tapioca
+Chia seeds
+Hemp seeds
+Flax seeds|ground flax
+Collagen powder|collagen peptides
+Whey protein
+Vitamin c powder
+Elderberry syrup
+Echinacea
+Lemon ginger
+Turmeric paste
+Golden paste
+Cinnamon whipped cream
+Vanilla whipped cream
+Chocolate whipped cream
+Pumpkin cold foam
+Vanilla sweet cream cold foam
+Salted caramel cold foam
+Chocolate cream cold foam
+Brown sugar foam
+Milk foam
+Microfoam
+Cocoa dusting
+Cinnamon dusting
+Nutmeg dusting

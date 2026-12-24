@@ -36,3 +36,153 @@ Polish chicken
 Himalayan monal
 Kagu
 Crested pigeon
+
+
+[add]
+Whiskered auklet
+Rhinoceros auklet
+Eared grebe|black necked grebe
+Hooded grebe
+Wood duck|carolina duck
+Smew
+Common merganser|goosander
+Red breasted merganser
+Scaly sided merganser
+Bufflehead
+Stellers eider
+King eider
+Spectacled eider
+Great egret
+Little egret
+Cattle egret
+Grey heron|gray heron
+Great blue heron
+Black crowned night heron
+Yellow crowned night heron
+Nankeen night heron
+Boat billed heron
+Agami heron
+Squacco heron
+Purple heron
+Capped heron
+Tricolored heron
+Reddish egret
+Chinese egret
+Northern bald ibis|waldrapp
+Eurasian spoonbill
+Grey crowned crane|gray crowned crane
+Demoiselle crane
+African crowned eagle|crowned eagle
+Philippine eagle
+Long eared owl
+Eurasian eagle owl|eagle owl
+Eastern screech owl
+Western screech owl
+Scops owl|eurasian scops owl
+Collared scops owl
+Spotted eagle owl
+Magellanic horned owl
+Stygian owl
+Striped owl
+Blakistons fish owl
+Black baza
+Jerdons baza
+Pacific baza|crested baza
+Martial eagle
+Northern crested caracara
+Southern crested caracara
+Crowned solitary eagle
+California quail
+Helmeted guineafowl
+Silver pheasant
+Lady Amhersts pheasant
+Koklass pheasant
+Blood pheasant
+White eared pheasant
+Brown eared pheasant
+Blue eared pheasant
+Temmincks tragopan
+Cabots tragopan
+Blyths tragopan
+Swinhoes pheasant
+Ring necked pheasant
+Red junglefowl
+Grey junglefowl
+Sri Lanka junglefowl
+Houdan chicken
+Crevecoeur chicken
+Appenzeller Spitzhauben
+Sultan chicken
+Padovana chicken
+Brabanter chicken
+Araucana
+Crested Cream Legbar
+Jacobin pigeon
+Ocellated turkey
+Hawk headed parrot|red fan parrot
+Umbrella cockatoo
+Bali myna
+Jungle myna
+Bohemian waxwing
+Grey silky flycatcher|gray silky flycatcher
+Tufted titmouse
+Thekla lark
+Elegant bunting
+Greater racket tailed drongo
+Northern lapwing
+Chestnut winged cuckoo
+Great spotted cuckoo
+Guira cuckoo
+Lesser roadrunner
+Hoatzin
+White crested turaco
+Grey go away bird|gray go away bird
+Bare faced go away bird
+White bellied go away bird
+Speckled mousebird
+Blue naped mousebird
+Red faced mousebird
+White backed mousebird
+White crested hornbill
+Giant kingfisher
+Pied kingfisher
+Ringed kingfisher
+Malachite kingfisher
+Pileated woodpecker
+Ivory billed woodpecker
+Imperial woodpecker
+Lineated woodpecker
+Cream colored woodpecker
+Greater flameback
+Common flameback
+Bearded helmetcrest
+Plovercrest
+Royal tern
+Elegant tern
+Sandwich tern
+Inca tern
+European shag
+Spotted shag
+Houbara bustard
+Kori bustard
+Lesser florican
+Bengal florican
+Red legged seriema|seriema
+Black legged seriema
+King of Saxony bird of paradise
+Western parotia
+Lawes parotia
+Carolas parotia
+Wahnes parotia
+Bird of paradise
+Eurasian jay
+White throated magpie jay|magpie jay
+Black throated magpie jay
+Goldcrest
+Firecrest
+Ruby crowned kinglet
+Golden crowned kinglet
+Whiskered yuhina
+Stripe throated yuhina
+White naped yuhina
+White crested helmetshrike|white helmetshrike

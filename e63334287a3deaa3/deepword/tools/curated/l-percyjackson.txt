@@ -490,7 +490,6 @@ Iapetus
 Bob
 Small Bob the cat
 Koios
-Coeus
 Phoebe the titan
 Leto
 Epimetheus
@@ -843,6 +842,84 @@ Jid
 Bibi
 Uncle Frederick
 Meliai
+Mrs. Kerr
+Jacob
+Heloise
+Abelard
+Karpoi|karpos
+Centaurs
+Satyrs
+Fauns
+Harpies
+Drakon|lydian drakon
+Eidolons|eidolon
+Kerkopes
+Akmon
+Passalos
+Troglodytes
+Thrynga
+Hapi
+Mrs. Faust|grandma faust
+Mr. Faust|grandpa faust
+Liz
+Emma
+Benthesikyme
+Muses
+Calliope
+Clio
+Erato
+Euterpe
+Melpomene
+Polyhymnia
+Terpsichore
+Urania
+Chaos
+Erebus
+Hemera
+Aether
+Harmonia
+Cadmus
+Pentheus
+Meleager
+Calydonian boar
+Thetis
+Odysseus|ulysses
+Helen of Troy
+Paris
+Oedipus
+Iolaus
+Eurystheus
+Deianira
+Nessus
+Augeas
+Hippolyte
+Cretan bull
+Mares of Diomedes
+Diomedes
+Ceryneian hind
+Alcmene
+Amphitryon
+Dictys
+Cassiopeia
+Cepheus
+Aethra
+Pittheus
+Sinis
+Periphetes
+Cercyon
+Sthenoboea
+Proetus
+Iobates
+Aristaeus
+Athamas
+Ino
+Lyssa
+Eris
+Blodughadda
+Caroline Chase
+Aubrey Chase
+Frigg
+Phillip McCaffrey|mr mccaffrey
 
 [drop]
 

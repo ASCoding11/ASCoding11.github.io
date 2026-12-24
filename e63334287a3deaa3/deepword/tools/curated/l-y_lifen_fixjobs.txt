@@ -52,3 +52,749 @@ Art restorer
 Glazier
 Upholsterer
 Elevator mechanic
+
+[add]
+Auto mechanic
+Car mechanic
+Aircraft maintenance engineer
+Aviation mechanic
+Helicopter mechanic
+Marine mechanic
+Outboard motor mechanic
+Small engine mechanic
+Forklift mechanic
+Heavy equipment mechanic
+Farm equipment mechanic
+Race car mechanic
+F1 mechanic|formula 1 mechanic
+NASCAR mechanic
+Chainsaw mechanic
+Snowmobile mechanic
+ATV mechanic
+Golf cart mechanic
+RV technician
+Scooter mechanic
+E-bike technician
+Wheelchair technician
+Mobility scooter repairer
+Transmission specialist
+Brake specialist
+Muffler shop worker
+Exhaust fitter
+Tire technician
+Wheel alignment technician
+Auto glass technician
+Collision repair technician
+Panel beater
+Auto body technician
+Spray painter
+Smash repairer
+Auto upholsterer
+HVAC technician|hvac tech
+Heating engineer
+Gas engineer
+Boiler engineer
+Boiler repairman
+Oil burner technician
+Air conditioning technician
+Refrigeration mechanic
+Ice machine technician
+Appliance technician
+Oven repairman
+Stove repairman
+Microwave repairman
+Dryer repairman
+Water heater technician
+Vacuum repairman
+Sewing machine repairman
+Small appliance repairman
+Electronics technician
+Electronics repairer
+TV technician
+Computer repairman
+Phone repair technician
+Screen repair technician
+Apple Genius|genius bar
+Geek Squad agent|geek squad
+Help desk technician|help desk
+IT support
+Tech support
+Systems administrator|sysadmin
+Network engineer
+Field service engineer
+Field technician
+Service technician
+Maintenance technician
+Maintenance engineer
+Building maintenance worker
+Facilities manager
+Caretaker
+Custodian
+Odd job man
+Property maintenance worker
+Fix-it man|mr fix it
+Jack of all trades
+Tinker
+Tinkerer
+Cobbler
+Clockmaker
+Horologist
+Goldsmith
+Silversmith
+Saddler
+Saddle maker
+Harness maker
+Cooper
+Wheelwright
+Wainwright
+Shipwright
+Boatbuilder|boat builder
+Sailmaker
+Rigger
+Thatcher
+Slater
+Window fitter
+Door fitter
+Joiner
+Cabinetmaker
+Furniture repairer
+Chair caner|caner
+French polisher
+Wood finisher
+Furniture refinisher
+Floor refinisher
+Carpet repairer
+Carpet fitter
+Rug restorer
+Tapestry restorer
+Textile conservator
+Invisible mender
+Alterations tailor
+Dressmaker
+Luggage repairer
+Piano technician
+Piano restorer
+Organ builder
+Brass instrument repairer
+Woodwind repairer
+Drum technician|drum tech
+Guitar tech
+Amp technician
+Audio technician
+Industrial electrician
+Marine electrician
+Aircraft electrician
+Avionics technician
+Electrical engineer
+Electrical technician
+Electrical fitter
+Fitter
+Fitter and turner
+Mechanical fitter
+Maintenance fitter
+Gas fitter
+Drain technician
+Drain unblocker
+Rooter man|roto rooter
+Sewer technician
+Plumbing contractor
+Leak detection specialist
+Fire restoration technician
+Flood restoration technician
+Mold remediation specialist
+Stonemason
+Brickie
+Tuckpointer
+Repointer
+Chimney sweep
+Drywall finisher
+Taper
+Painter and decorator
+Decorator
+Wallpaper hanger
+Framer
+Finish carpenter
+Trim carpenter
+Deck repairman
+Fence installer
+Gate repairman
+Safe technician
+Security system technician
+Alarm technician
+CCTV installer
+Satellite installer
+Antenna installer
+Cable installer
+Fiber optic technician
+Telecom technician
+Line technician
+Linesman
+Lineworker
+Cable splicer
+Jointer
+Wireman
+Utility worker
+Water utility worker
+Gas utility worker
+Road repair crew
+Highway maintenance worker
+Bridge inspector
+Track worker
+Track maintainer
+Signal technician
+Signal maintainer
+Carriage repairer
+Wagon repairer
+Aircraft technician
+Aircraft maintenance technician
+A&P mechanic|a and p mechanic
+Airframe mechanic
+Powerplant mechanic
+Jet engine mechanic
+Ground crew
+Helicopter technician
+Drone repair technician
+Spacecraft technician
+Rocket technician
+Satellite engineer
+Marine engineer
+Ship's engineer|ships engineer
+Chief engineer
+Engine room crew
+Boatyard worker
+Dry dock worker
+Hull repairer
+Commercial diver
+Underwater welder
+Oil rig mechanic
+Elevator technician
+Lift engineer
+Crane technician
+Forklift technician
+Conveyor technician
+Industrial mechanic
+CNC technician
+Toolmaker
+Tool repairer
+Saw sharpener
+Knife sharpener
+Scissor grinder
+Tinsmith
+Coppersmith
+Fabricator
+Metal fabricator
+Sheet metal worker
+Armorer|armourer
+Gunsmith
+Dental technician
+Orthotist
+Hearing aid technician
+Optician
+Cardiac surgeon|heart surgeon
+Plastic surgeon
+Reconstructive surgeon
+Neurosurgeon
+Eye surgeon
+Ophthalmologist
+Orthopedist
+Bonesetter
+Osteopath
+Physiotherapist
+Endodontist
+Periodontist
+Oral surgeon
+Cosmetic dentist
+ER doctor|emergency doctor
+Trauma surgeon
+Vet tech
+Wildlife rehabilitator
+Tree surgeon
+Arborist
+Plant doctor
+Psychologist
+Psychiatrist
+Marriage counselor
+Programmer
+Coder
+Software developer
+Bug fixer
+Web developer
+Cybersecurity analyst
+Turnaround consultant
+Fixer
+Troubleshooter
+Problem solver
+Editor
+Proofreader
+Copy editor
+Mediator
+Art conservator
+Antique restorer
+Clock restorer
+Photo retoucher
+Film restorer
+Doll repairer|doll doctor
+Teddy bear repairer
+Stained glass restorer
+Sculpture conservator
+Fresco restorer
+Museum conservator
+Paper conservator
+Book doctor
+Map restorer
+Vintage car restorer
+Classic car restorer
+Motorcycle restorer
+Pinball repairman
+Jukebox repairman
+Slot machine technician
+ATM technician
+Cash register repairman
+POS technician
+Record player repairman
+Turntable technician
+Vintage radio restorer
+Tube amp repairman
+Hi-fi repairman
+Speaker repairman
+Headphone repairman
+Lens repairman
+Telescope repairman
+Microscope technician
+Instrument technician
+Calibration technician
+Metrologist
+Medical equipment technician
+MRI service engineer
+Plant maintenance technician
+Reliability engineer
+Controls technician
+PLC technician
+Automation technician
+Mechatronics technician
+Hydraulics technician
+Compressor technician
+Pump mechanic
+Valve technician
+Boilermaker
+Steeplejack
+Rope access technician
+Screen repairman
+Glass repairman
+Countertop repairman
+Bathtub refinisher|tub reglazer
+Grout repairman
+Tile repairman
+Kitchen fitter
+Bathroom fitter
+Shower repairman
+Faucet repairman
+Pool technician|pool tech
+Hot tub repairman
+Spa technician
+Irrigation technician
+Chainsaw repairman
+Snowboard technician
+Wetsuit repairer
+Tent repairer
+Canvas repairer
+Awning repairer
+Trampoline repairman
+Playground repairman
+Ride mechanic
+Amusement park mechanic
+Theme park technician
+Animatronics technician
+Stage technician
+Lighting technician
+Controller repairman
+PC builder
+PC technician
+Server technician
+Data center technician
+Scanner technician
+Office equipment technician
+Fax repairman
+General practitioner|gp
+Family doctor
+Pediatrician
+Emergency physician
+EMT
+Medic
+Combat medic
+Nurse practitioner
+Physician assistant
+Repair person|repairperson|repairwoman
+Repair shop owner
+Body shop owner
+Service manager
+Maintenance supervisor
+Building engineer
+Stationary engineer
+Pothole repairman
+Paver
+Asphalt worker
+Concrete finisher
+Concrete repairman
+Waterproofer
+Basement waterproofer
+Insulation installer
+Siding installer
+Gutter installer
+Skylight repairman
+Roof repairman
+Shingle repairman
+Window glazier
+Mirror installer
+Shutter repairman
+Blind repairman
+Mattress repairman
+Bed repairman
+Couch repairman
+Recliner repairman
+Office chair repairman
+Desk repairman
+Cabinet repairman
+Drawer repairman
+Hinge repairman
+Lock repairman
+Key cutter
+Door lock technician
+Car locksmith
+Auto locksmith
+Key fob programmer
+Tire fitter
+Tire repairman
+Flat tire fixer
+Puncture repairer
+Roadside assistance technician|roadside assistance
+AAA technician
+Breakdown mechanic
+Mobile mechanic
+Fleet mechanic
+Bus technician
+Truck technician
+Trailer repairman
+Forklift repairman
+Bulldozer mechanic
+Excavator mechanic
+Mining mechanic
+Mining electrician
+Locomotive mechanic
+Tram mechanic
+Subway mechanic
+Escalator mechanic
+Moving walkway technician
+Wind farm technician
+Hydro technician
+Power plant technician
+Nuclear technician
+Substation technician
+Transformer technician
+Generator mechanic
+Battery technician
+EV technician|electric vehicle technician
+Charging station technician
+Solar installer
+Smart home installer
+Home automation technician
+Thermostat installer
+Appliance installer
+Dishwasher installer
+Water softener technician
+Water filter technician
+Well driller
+Pump installer
+Septic technician
+Plumber's helper
+Electrician's helper|electricians helper
+Mechanic's apprentice|mechanics apprentice
+Welder's helper|welders helper
+Repair apprentice
+Accordion repairer
+Banjo repairer
+Bow rehairer
+Cello repairer
+Clarinet repairer
+Flute repairer
+Harp technician
+Saxophone repairer
+Trumpet repairer
+Ukulele repairer
+Music box restorer
+Antique clock repairer
+Cuckoo clock repairer
+Grandfather clock repairer
+Pocket watch repairer
+Smartwatch repairer
+Tablet repairman
+iPad repairman
+Laptop screen repairer
+Motherboard repairer
+Microsoldering technician
+Hard drive recovery technician
+Console modder
+Retro game restorer
+Game Boy repairer
+Drone mechanic
+RC car mechanic
+Model train repairer
+Toy train repairer
+Kite repairer
+Bicycle mechanic
+Wheel builder
+Frame builder
+Unicycle repairer
+Stroller repairer
+Pram repairer
+Crib repairer
+Rocking horse restorer
+Carousel restorer
+Organ tuner
+Bell repairer
+Church restorer
+Cathedral stonemason
+Heritage builder
+Restoration carpenter
+Timber framer
+Log home restorer
+Barn restorer
+Historic preservationist
+Lime plasterer
+Dry stone waller
+Hedge layer
+Fence repairer
+Wall repairer
+Gate fixer
+Driveway repairer
+Sealcoater
+Crack sealer
+Mudjacker
+Slab jacker
+Underpinner
+Structural engineer
+Damp proofer
+Rot specialist
+Woodworm treatment specialist
+Termite damage repairer
+Storm damage repairer
+Hail damage repairer
+Paintless dent repairer|pdr technician
+Bumper repairer
+Rust repairer
+Car painter
+Auto refinisher
+Wheel repairer
+Rim repairer
+Curb rash repairer
+Alloy wheel refurbisher
+Headlight restorer
+Windscreen fitter
+Sunroof repairer
+Convertible top repairer
+Car audio installer
+Car electrician
+Diagnostic technician
+Smog technician
+Emissions technician
+Lube technician
+Quick lube technician
+Radiator repairer
+Alternator repairer
+Starter repairer
+Engine rebuilder
+Machinist apprentice
+Cylinder head machinist
+Crankshaft grinder
+Rebuild technician
+Turbo technician
+Fuel injection technician
+Carburetor repairer
+Clutch fitter
+Suspension specialist
+Steering specialist
+Shock absorber fitter
+Hydraulic hose repairer
+Tractor repairer
+Combine mechanic
+Harvester mechanic
+Irrigation pivot technician
+Windmill repairer
+Water pump repairer
+Lawn mower mechanic
+Outdoor power equipment technician
+Leaf blower repairer
+Snowblower repairer
+Generator repairer
+Pressure washer repairer
+Power tool repairer
+Drill repairer
+Air tool repairer
+Sewing machine mechanic
+Loom fixer
+Textile mechanic
+Weaving technician
+Knitting machine mechanic
+Printing press mechanic
+Press technician
+Bindery mechanic
+Packaging machine technician
+Bottling line mechanic
+Food equipment technician
+Restaurant equipment technician
+Fryer repairer
+Espresso machine technician
+Coffee machine repairer
+Soda fountain technician
+Keg repairer
+Brewery maintenance technician
+Gym equipment technician
+Treadmill repairer
+Exercise bike repairer
+Pool table repairer
+Bowling alley mechanic|pinsetter mechanic
+Billiard table mechanic
+Scoreboard technician
+Stadium maintenance worker
+Turf technician
+Ice resurfacer technician
+Zamboni mechanic
+Ski lift technician
+Gondola technician
+Chairlift mechanic
+Cable car technician
+Snow machine technician
+Boat repairer
+Boat mechanic apprentice
+Fiberglass repairer
+Gelcoat repairer
+Yacht technician
+Sail repairer apprentice
+Rigging technician
+Marine upholsterer
+Kayak repairer
+Paddleboard repairer
+Inflatable boat repairer
+Life raft technician
+Parachute rigger
+Hot air balloon repairer
+Glider repairer
+Aircraft painter
+Aircraft upholsterer
+Propeller technician
+Landing gear technician
+Aircraft inspector
+Space station engineer
+Robot repairer
+Prosthetic limb technician
+Wheelchair repairer
+Hearing aid repairer
+Glasses repair technician
+Contact lens technician
+Denture repairer
+Denturist
+Dental lab technician
+Orthodontic technician
+Medical device repairer
+Defibrillator technician
+X-ray machine repairer
+Hospital engineer
+Lab equipment technician
+Scale repairer
+Weighing machine technician
+Meter technician
+Gas meter fitter
+Water meter technician
+Electric meter technician
+Traffic signal technician
+Parking meter repairer
+Street lamp repairer
+Sign repairer
+Neon sign repairer
+Billboard repairer
+Fountain repairer
+Clock tower restorer
+Monument restorer
+Statue restorer
+Mural restorer
+Gilder
+Frame restorer
+Ceramics restorer
+Porcelain restorer
+China repairer
+Kintsugi artist
+Glass restorer
+Chandelier restorer
+Lamp repairer
+Lighting repairer
+Pottery restorer
+Bronze restorer
+Silver restorer
+Pewter repairer
+Brass restorer
+Armor restorer
+Sword restorer
+Knife repairer
+Ax restorer|axe restorer
+Shoe cobbler
+Boot repairer
+Heel bar worker
+Belt repairer
+Wallet repairer
+Handbag restorer
+Hat repairer
+Glove repairer
+Darning specialist
+Clothing repairer
+Jeans repairer
+Visible mender
+Embroidery restorer
+Lace restorer
+Quilt restorer
+Carpet restorer
+Curtain repairer
+Upholstery repairer
+Re-caner
+Furniture doctor
+Wood repairer
+Veneer repairer
+Antique furniture restorer
+Piano refinisher
+Floor sander
+Floor fitter
+Laminate fitter
+Vinyl fitter
+Stair fitter
+Stair repairer
+Banister repairer
+Handrail installer
+Railing repairer
+Balcony repairer
+Porch repairer
+Chimney mason
+Fireplace repairer
+Stove fitter
+Wood stove technician
+Furnace technician
+Ductwork installer
+Vent repairer
+Dryer vent technician
+Heat pump technician
+Geothermal technician
+Radiant floor technician
+Boiler mechanic
+Oil tank technician
+Propane technician
+Gas appliance technician
+Fire alarm technician
+Sprinkler fitter
+Fire extinguisher technician
+Fire protection technician
+Hydrant repairer
+Water main repairer
+Sewer repairer
+Manhole repairer
+Pipeline technician
+Pipeline welder
+Leak repairer
+Roof leak specialist

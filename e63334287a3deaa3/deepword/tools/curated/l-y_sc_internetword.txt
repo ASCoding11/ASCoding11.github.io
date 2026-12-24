@@ -45,3 +45,688 @@ dial-up
 troll
 phishing
 the cloud
+
+[add]
+# ---- networking
+TCP|tcp ip
+UDP
+DNS|domain name system
+DHCP
+HTTPS
+FTP
+SSH
+SMTP
+IMAP
+POP3
+SSL|tls
+IPv4
+IPv6
+MAC address
+Subnet
+Gateway
+Switch
+Hub
+Access point
+Mesh network
+Repeater|wifi extender
+Latency
+Lag
+Jitter
+Packet loss
+Upload speed
+Download speed
+Speed test
+Megabits|mbps
+Gigabit
+Throughput
+Data cap
+Data plan
+Mobile data
+4G
+LTE
+3G
+Cellular
+Wireless
+Bluetooth
+NFC
+Starlink
+DSL
+Coaxial cable
+Fiber optic|fibre
+Undersea cable
+Backbone
+ISP|internet service provider
+Hosting|web hosting
+Data center
+CDN|content delivery network
+Load balancer
+Proxy
+Port
+Port forwarding
+Localhost
+Ping test
+Traceroute
+Handshake
+Timeout
+Uptime
+Downtime
+Outage
+DDoS
+Botnet
+Throttling
+Net neutrality
+Dark web
+Deep web
+Tor
+Onion
+Surface web
+World Wide Web|world wide web
+Information superhighway
+Cyberspace
+Web 2.0
+Web3
+Metaverse
+Blockchain
+Crypto|cryptocurrency
+Bitcoin
+NFT
+# ---- web pages and coding
+Web page|webpage
+Web address
+Web browser
+Web app
+Web server
+Subdomain
+Top-level domain|tld
+Domain name
+Redirect
+Error message
+Error 500|500 error
+403 forbidden
+Broken link
+Anchor text
+Iframe
+Favicon
+Footer
+Header
+Navigation bar|navbar
+Menu
+Sidebar
+Scroll
+Infinite scroll
+Pagination
+Search results
+SEO|search engine optimization
+Keyword
+Metadata
+Sitemap
+Crawler|web crawler
+Spider
+Robots.txt
+Index
+PageRank
+Analytics
+Traffic
+Page views
+Bounce rate
+Conversion
+Pixel
+Tracking
+Third-party cookies
+Session
+Token
+JSON
+XML
+PHP
+Python
+SQL
+Script
+Frontend|front end
+Backend|back end
+Full stack
+Responsive design
+Mobile site
+Dark mode
+Plugin
+Extension|browser extension
+Add-on
+Widget
+Embed
+Source code
+View source
+Inspect element
+Developer tools
+Open source
+GitHub
+Stack Overflow
+Website builder
+WordPress
+Squarespace
+Wix
+Shopify
+Domain registrar
+GoDaddy
+Cloudflare
+Hyperlink text
+QR code
+Short link|url shortener
+Bitly
+Permalink
+Breadcrumb
+Hosting plan
+Webmail
+Inbox
+Outbox
+Spam folder
+Junk mail
+Newsletter
+Mailing list
+Unsubscribe
+Reply all
+CC
+BCC
+Forward
+Draft
+Sent
+Subject line
+Signature
+Email address
+# ---- social and culture
+Social network
+Social platform
+Feed
+Timeline
+News feed
+For You page|fyp
+Story|stories
+Reel|reels
+Shorts
+Live stream|livestream
+Going live
+Selfie
+Filter
+Caption
+Tag|tagging
+Mention
+Retweet|repost
+Quote tweet
+Thread
+Upvote
+Downvote
+Karma
+Subreddit
+Moderator|mod
+Admin
+Ban
+Mute
+Report
+Follower
+Following
+Friend request
+Unfriend
+Unfollow
+Block|blocking
+Bio
+Status update
+Check in
+Reaction
+Heart
+Thumbs up
+Emoticon
+Sticker
+Bitmoji
+Memoji
+Reaction gif
+Copypasta
+Lurker
+Noob|newbie|n00b
+Spammer
+Bot account
+Sock puppet
+Flame war
+Flaming
+Doxxing
+Swatting
+Cancel culture
+Ratio
+Stan
+Fandom
+Fan fiction|fanfic
+Creator
+Content creator
+Content
+Vlogger
+Blogger
+Podcaster
+TikToker
+Instagrammer
+Unboxing
+Haul
+Reaction video
+Let's play
+Tutorial
+How to video
+Livestreamer
+Monetize|monetization
+Sponsorship
+Ad revenue
+Patreon
+Super chat
+Donation
+Tip
+Emote
+Sub
+Raid
+Clip
+Highlight
+Lurk
+Chat log
+IRC
+Usenet
+Bulletin board|bbs
+Message board
+Guestbook
+Webring
+GeoCities
+Angelfire
+Netscape
+Mosaic
+Napster
+LimeWire
+Kazaa
+BitTorrent|torrent
+Seeding
+Piracy
+Streaming service
+Binge
+Autoplay
+Playlist
+Shuffle
+Algorithmic feed
+Recommendation
+Like button
+Share button
+Comment section
+Reply
+Pin
+Pinned post
+Archive
+Wayback Machine
+Screenshot
+Screen recording
+Meme page
+Viral video
+Challenge
+Trend
+Hashtag challenge
+Going viral
+Internet famous
+Internet slang
+Acronym
+OMG
+LMAO
+ROFL
+TTYL
+IDK
+IMO
+IRL
+AFK
+GG
+FOMO
+TLDR|tl dr
+NSFW
+AMA
+TIL
+ELI5
+SMH
+FTW
+BTW
+DM me
+Slide into DMs
+Ghosting
+Rickroll
+Nyan Cat
+Grumpy Cat
+Doge
+Pepe
+Distracted boyfriend
+Harlem Shake
+Ice bucket challenge
+Planking
+Vine
+Google+
+Friendster
+Orkut
+Bebo
+Xanga
+LiveJournal
+Tumblr
+Flickr
+Vimeo
+Dailymotion
+Quora
+Yelp
+Craigslist
+Etsy
+Alibaba
+AliExpress
+Temu
+Shein
+Wish
+Walmart.com
+Target.com
+Zillow
+Airbnb
+Uber
+LinkedIn
+Facebook Messenger|messenger
+WhatsApp
+Telegram
+Signal
+WeChat
+Line
+Kik
+Skype
+FaceTime
+Google Meet
+Microsoft Teams|teams
+Slack
+Duolingo
+Khan Academy
+Coursera
+Google Classroom
+Canvas
+Kahoot
+Quizlet
+Google Docs
+Google Drive
+Dropbox
+OneDrive
+iCloud
+Google Photos
+Outlook
+Hotmail
+Yahoo Mail
+Proton Mail
+Gemini
+Claude
+Copilot
+Perplexity
+DuckDuckGo
+Baidu
+Yandex
+Brave
+Opera
+Ask Jeeves
+AltaVista
+Lycos
+Excite
+MSN
+AIM|aol instant messenger
+ICQ
+Away message
+Buddy list
+Chatbot
+Voice assistant
+Smart speaker
+Smart TV
+Smartwatch
+Smartphone
+Webcam
+Headset
+Microphone
+Gaming online
+Multiplayer
+MMO
+Lobby
+Server lag
+Patch
+Update
+Downloadable content|dlc
+Cloud gaming
+Cloud storage
+Backup
+Sync
+Streaming
+Bitrate
+Resolution
+HD
+4K
+Codec
+MP3
+MP4
+JPEG
+PNG
+Zip file
+Download folder
+File sharing
+Upload limit
+Storage
+Gigabyte
+Megabyte
+Terabyte
+Kilobyte
+Byte
+Bit
+Data
+Big data
+Data breach
+Leak
+Identity theft
+Ransomware
+Spyware
+Adware
+Trojan horse|trojan
+Worm
+Keylogger
+Zero day
+Exploit
+Patch Tuesday
+Security update
+Strong password
+Password manager
+Passkey
+Face ID
+Fingerprint
+Verification code
+Authentication
+Authenticator app
+Recovery email
+Security question
+Captcha test
+I'm not a robot
+Privacy policy
+Cookie banner
+Accept cookies
+Terms of service
+GDPR
+Digital footprint
+Screen time
+Digital detox
+Internet addiction
+Online safety
+Stranger danger
+Cyber security|cybersecurity
+Cybercrime
+Cyberattack
+White hat
+Black hat
+Ethical hacker
+Penetration testing
+E-commerce|ecommerce
+Online store
+Shopping cart
+Add to cart
+Wishlist
+Free shipping
+Online order
+Tracking number
+Review|reviews
+Star rating
+Coupon code|promo code
+Online auction
+Bid
+Buy now
+Crowdfunding
+Kickstarter
+GoFundMe
+Online payment
+Venmo
+Cash App
+Zelle
+Apple Pay
+Google Pay
+Stripe
+E-book|ebook
+Kindle
+Audiobook
+Online course
+E-learning
+Webinar
+Virtual meeting
+Remote work|working from home
+Telecommute
+Hybrid
+Digital nomad
+Online dating
+Dating app
+Swipe
+Match
+Profile picture|pfp
+Cover photo
+Banner
+Thumbnail
+Watermark
+Copyright
+Fair use
+Creative Commons
+Public domain
+DMCA
+Takedown
+Demonetized
+Shadowban
+Strike
+Community guidelines
+Algorithm change
+Fact check
+Misinformation
+Deepfake
+AI generated
+Prompt
+Large language model|llm
+Machine learning
+Neural network
+Smart assistant
+Digital
+Virtual
+Cyber
+Net
+E-mail address
+Online friend
+Internet friend
+Pen pal
+Keyboard warrior
+Troll farm
+Bandwagon
+Internet meme
+Emoji reaction
+Read receipt
+Typing bubble
+Last seen
+Online status
+Offline
+Away
+Busy
+Do not disturb
+Push notification
+Notification
+Badge
+Banner ad
+Ad blocker
+Sponsored post
+Affiliate link
+Influencer marketing
+Paywall
+Subscription
+Free trial
+Premium
+Freemium
+Login page
+Sign in
+Forgot password
+Reset password
+Two-step verification
+Single sign-on
+Guest account
+Private browsing
+Browsing history
+Clear cache
+Cookies and cache
+Hard refresh
+Address bar
+Omnibox
+Back button
+Forward button
+Home button
+New tab
+Close tab
+Window
+Full screen
+Zoom in
+Copy and paste
+Right click
+Double click
+Drag and drop
+Scroll wheel
+Touchscreen
+Swipe up
+Pull to refresh
+Spinning wheel|loading wheel
+Progress bar
+Hourglass
+Blue screen
+Crash
+Freeze
+Glitch
+Bug
+Reboot
+Restart router
+Unplug and plug back in
+Tech support
+Help desk
+IT
+Geek
+Nerd
+Techie
+Silicon Valley
+Big Tech
+Startup
+Unicorn
+Tech giant
+Server farm
+Cloud computing
+SaaS
+Online backup
+Email client
+Webmaster tools
+Google Search Console
+Google Analytics
+AdSense
+Google Ads
+Sponsored
+Search ad
+Pay per click
+Impressions
+Engagement
+Reach
+Followers count
+Verified|blue check|blue tick
+Checkmark
+Parody account
+Fan account
+Burner account
+Finsta
+Alt account
+Main account
+Private account
+Public account

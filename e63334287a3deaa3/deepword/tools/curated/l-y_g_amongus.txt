@@ -43,3 +43,172 @@ Shapeshifter
 swipe card
 Lower Engine
 Specimen Room
+
+[add]
+Water plants
+Sort samples
+Measure weather
+Buy beverage
+Process data
+Run diagnostics
+Assemble artifact
+Record temperature
+Replace water jug
+Reboot Wi Fi
+Monitor tree
+Store artifact
+Fill canisters
+Open waterways
+Insert keys
+Repair drill
+Fix weather node|weather node
+Align telescope
+Unlock safe
+Polish ruby
+Rewind tapes
+Make burger
+Pick up towels
+Sort records
+Clean toilet
+Dress mannequin
+Develop photos
+Put away pistols
+Put away rifles
+Reset breakers
+Start fans
+Fix shower
+Clean vent
+Enter ID code
+Fix lights
+Restore oxygen
+Reset reactor
+Fix communications|fix comms
+Avert crash course|crash course
+Mushroom mixup
+Catch fish
+Collect vegetables
+Collect shells
+Crank generator
+Extract fuel
+Fix antenna
+Help critter
+Hoist supplies
+Lift weights
+Mine ores
+Monitor mushroom
+Play video game
+Polish gem
+Roast marshmallow
+Replace parts
+Collect samples
+Main hall
+Dock
+Mining pit
+Sleeping quarters
+Campfire
+Kill button
+Kill cooldown
+Dead body|body
+Self report
+Use button
+Map button
+Double kill
+Visual tasks
+Common tasks
+Long tasks
+Short tasks
+Fake tasks
+Confirm ejects
+Anonymous votes
+Kill distance
+Crewmate vision
+Impostor vision
+Player speed
+Discussion time
+Voting time
+Emergency cooldown
+Freeplay|free play
+Public lobby
+Private lobby
+Find game
+Friend code
+Cosmicubes
+Cosmetics
+Shop
+Bedcrab
+Henry Stickmin|henry
+Ellie
+Squig
+Stickmin pet
+Top hat
+Beanie
+Fez
+Halo
+Devil horns
+Santa hat
+Pumpkin
+Hard hat
+Military hat
+Police hat
+Paper hat
+Headphones
+Flower hat|flower
+Pirate hat
+Plague doctor mask
+Wizard hat
+Doctor coat
+Military uniform
+Police uniform
+Hazmat suit
+Knife
+Gun
+Neck snap
+Tongue kill
+Innersloth
+Among Us VR
+Classic mode
+Haunting
+Protect|guardian angel shield
+Crewmate win|crewmates win
+Impostor win|impostors win
+Laptop
+Ladder
+Moving platform
+Toilet
+Wiring panel
+Security monitor
+Emergency meetings left
+Impostor ghost
+Crewmate ghost
+Turret
+Lava
+Snow
+Speech bubble
+I voted sticker|i voted
+Dead crewmate
+Kill animation
+Shapeshift
+Vanish
+Track
+Evidence
+Report body
+Ghost chat
+Sabotage map
+Lights sabotage
+Comms sabotage
+Critical sabotage
+Door sabotage
+Vent network|vent system
+Timer
+Countdown
+Shhh screen|shhh
+Role reveal
+Win screen
+Crew
+Space station
+Mira headquarters
+Hot dog hat
+Astronaut helmet
+Captain hat
+Sunglasses
+Mustache

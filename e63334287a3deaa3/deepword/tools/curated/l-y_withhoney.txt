@@ -37,3 +37,231 @@ medovik
 halva
 torrone
 lekach
+
+[add]
+Mead
+Tej
+Honey beer
+Braggot
+Cyser
+Melomel
+Metheglin
+Pyment
+Hydromel
+Hippocras
+Oxymel
+Switchel
+Fire cider
+Golden milk
+Hot toddy
+Honey whiskey
+Jack daniels tennessee honey
+Wild turkey american honey
+Jim beam honey
+Barenjager
+Krupnik
+Medovukha
+Drambuie
+Glayva
+Irish mist
+Benedictine
+Bees knees
+Gold rush cocktail
+Penicillin cocktail
+Brown derby cocktail
+Airmail cocktail
+Canchanchara
+Honeysuckle cocktail
+Navy grog
+Honey moon ale|honey moon
+Honey brown lager
+Honey wheat beer
+Jun|jun kombucha
+Sbiten
+Honey iced tea
+Honeybaked ham
+Honey glazed chicken
+Honey garlic chicken
+Honey lemon chicken
+Honey orange chicken
+Honey mustard pork chops
+Honey glazed pork chops
+Honey glazed brussels sprouts
+Honey roasted sweet potatoes
+Honey roasted vegetables
+Honey roasted parsnips
+Honey glazed turkey
+Honey garlic meatballs
+Honey bbq meatballs
+Honey chipotle chicken
+Honey bourbon chicken
+Honey teriyaki
+Honey hoisin
+Char siu
+Honey glazed duck
+Honey lime chicken
+Honey balsamic chicken
+Honey pecan chicken
+Honey butter chicken biscuit
+Honey butter chicken
+Honey butter fried chicken
+Hot honey pizza
+Hot honey chicken sandwich
+Mikes hot honey
+Honey wheat pretzels
+Honey mustard pretzels
+Honey roasted cashews
+Honey roasted pecans
+Honey roasted sunflower seeds
+Honeycomb cereal
+Teddy grahams|honey teddy grahams
+Nature valley oats n honey|nature valley bar
+Kind bar
+Lebkuchen
+Pfeffernusse
+Aachener printen
+Medivnyk
+Piernik|torun gingerbread
+Pryanik|pryaniki
+Tula pryanik
+Licitar
+Mezeskalacs
+Basler lackerli
+Dominosteine
+Melomakarona
+Diples
+Pignolata
+Cicerchiata
+Mustacciuoli
+Panforte
+Pan pepato
+Pestinos
+Torrijas
+Miel sobre hojuelas|hojuelas
+Bienenstich|bee sting cake
+Luqaimat
+Sfenj
+Baghrir
+Briouats
+Makrout
+Griwech
+Sesame bar
+Honey nut bar
+Dasik
+Gangjeong
+Yugwa
+Kkultarae|dragons beard candy
+Honey butter almonds
+Dorayaki
+Sohan
+Pakhlava
+Baursak
+Challah
+Honey brioche
+Honey wheat rolls
+Honey butter rolls
+Texas roadhouse butter
+Fry bread
+Honey butter biscuit
+Bee sting pizza
+Prosciutto and honey
+Whipped feta with honey
+Halloumi with honey
+Saganaki with honey
+Feta me meli
+Honey porridge
+Atholl brose
+Cranachan
+Honey lavender ice cream
+Honey semifreddo
+Honey panna cotta
+Honey financiers
+Salted honey pie
+Honey flan
+Honey creme brulee
+Honey mousse
+Honey toffee
+Honey fudge
+Honey taffy
+Baked apples with honey
+Baked pears with honey
+Grilled peaches with honey
+Honey glazed figs
+Honey roasted nuts
+Honey lime fruit salad
+Honey chipotle sauce
+Honey soy glaze
+Honey balsamic glaze
+Honey glaze
+Chick fil a sauce
+Honey bbq wings
+Honey garlic wings
+Honey hot wings
+Honey lemon pepper wings
+Honey chipotle wings
+Honey old bay wings
+Honey mustard salmon
+Honey garlic salmon
+Honey glazed shrimp
+Honey roasted beets
+Honey roasted squash
+Honey glazed sweet potatoes
+Honey roasted brussels sprouts
+Tzimmes
+Mrouzia
+Tfaya
+Tagine with honey
+Honey roasted lamb
+Kyochon honey chicken
+Kkul tteok
+Yaksik
+Jeonggwa
+Honey ginseng
+Honey ginseng tea
+Panchamrit
+Chyawanprash
+Honey chilli chicken
+Honey chilli cauliflower
+Elderberry syrup
+Zarbees cough syrup|zarbees
+Ricola honey herb
+Halls honey lemon
+Honey cough syrup
+Honey onion syrup
+Honey and apple cider vinegar
+Honey shampoo
+Honey conditioner
+Honey body wash
+Honey lotion
+Honey hair mask
+Honey sugar scrub|honey scrub
+Medihoney|honey wound dressing
+Honey baked brie
+Honey roasted figs
+Honey chicken salad
+Honey dijon salmon
+Honey mustard dressing
+Honey pork tenderloin
+Honey glazed pork belly
+Honey garlic pork chops
+Honey garlic shrimp
+Honey walnut chicken
+Honey ginger chicken
+Honey sesame tofu
+Honey glazed tofu
+Honey roasted chickpeas
+Honey jam
+Honey peanut butter
+Honey almond butter
+Honey cinnamon spread
+Honey whipped cream
+Honey frosting
+Honey buttercream
+Honey muffins
+Honey scones
+Honey oatmeal cookies
+Honey peanut butter cookies
+Honey shortbread
+Honey crackers
+Honey pretzels
+Honey nut crunch

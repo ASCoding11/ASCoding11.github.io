@@ -42,3 +42,861 @@ spyglass
 octopus eye
 kaleidoscope
 View-Master
+
+[add]
+DSLR|dslr camera|digital slr
+Mirrorless camera
+Point and shoot camera|point-and-shoot
+Bridge camera
+Compact camera
+Rangefinder camera
+Twin lens reflex camera|tlr camera
+View camera
+Large format camera
+Medium format camera
+Box camera
+Instant camera
+Action camera
+360 camera|360 degree camera
+Cinema camera
+IMAX camera
+Camcorder
+Handycam
+Super 8 camera|super 8
+16mm camera
+35mm camera
+Spy camera
+Hidden camera
+Nanny cam
+Pet camera
+Ring doorbell
+Nest cam
+Blink camera
+Wyze cam
+Arlo camera
+Thermal camera|thermal imaging camera
+Infrared camera
+Night vision goggles
+Night vision scope
+Traffic camera
+License plate camera
+IP camera
+PTZ camera
+Bird feeder camera
+Wildlife camera
+Underwater camera
+Borescope
+Otoscope
+Ophthalmoscope
+Slit lamp
+Fundus camera
+Retinoscope
+Phoropter
+Lensometer
+Colposcope
+Laryngoscope
+Arthroscope
+Laparoscope
+Cystoscope
+Colonoscope
+Bronchoscope
+Gastroscope
+Dermatoscope
+Smartphone
+iPhone
+iPad
+Samsung Galaxy
+Google Pixel
+Flip phone
+Camera phone
+Tablet computer
+MacBook
+Chromebook
+iMac
+Smart glasses
+Ray-Ban Meta glasses|ray ban meta
+Google Glass
+Snapchat Spectacles|spectacles camera
+Apple Vision Pro|vision pro
+Meta Quest|oculus quest
+Oculus Rift
+HTC Vive
+PlayStation VR|psvr
+Google Cardboard
+Virtual Boy
+Stereoscope
+Field glasses
+Theodolite
+Laser rangefinder
+Golf rangefinder
+Rangefinder
+Red dot sight
+Holographic sight
+Spotting scope
+Finderscope|finder scope
+Refracting telescope|refractor
+Galileo's telescope|galileo telescope
+Yerkes telescope
+Compound microscope
+Stereo microscope
+Dissecting microscope
+USB microscope
+Light microscope
+Fluorescence microscope
+Confocal microscope
+Phase contrast microscope
+Electron microscope
+Pocket microscope
+Jeweler's loupe|jewelers loupe
+Magnifying lamp
+Hand lens
+Bifocals
+Trifocals
+Progressive glasses|progressives
+Pince-nez|pince nez
+Lorgnette
+Aviator sunglasses|aviators
+Ray-Bans|ray ban
+Oakleys|oakley sunglasses
+Wayfarers
+Cat eye glasses
+Safety glasses
+Welding helmet
+Welding goggles
+Blue light glasses
+Computer glasses
+Prescription glasses
+Snorkel mask
+Gas mask
+Spectacles|specs
+Eyeglasses
+Readers
+Colored contacts|coloured contacts
+Intraocular lens|lens implant
+Fresnel lens
+Headlamp
+Torch
+Maglite
+Fog light|fog lamp
+Tail light
+Brake light
+Bike light|bicycle light
+Follow spot
+Searchlight
+Movie projector
+Film projector
+Cinema projector
+LCD projector
+DLP projector
+Pico projector
+Mini projector
+Magic lantern
+Opaque projector
+IMAX projector
+Photo enlarger|enlarger
+Microfiche reader
+Microfilm reader
+Slide viewer
+Rear projection TV
+CD player
+Blu-ray player
+PlayStation 2|ps2
+PlayStation 3|ps3
+PlayStation 4|ps4
+PlayStation 5|ps5
+Xbox 360
+Xbox One
+Discman
+CD-ROM drive|cd drive
+DVD drive
+GameCube
+Wii
+Dreamcast
+LaserDisc player
+MiniDisc player
+QR code scanner
+Lidar
+Fingerprint scanner
+Face ID
+Iris scanner
+Retina scanner
+Motion sensor
+Motion sensor light
+Automatic door sensor
+Laser level
+Laser engraver
+Laser cutter
+Flatbed scanner
+Document camera
+Rearview camera
+Tesla
+Waymo car
+James Webb Space Telescope|james webb telescope
+Kepler telescope
+Curiosity rover
+Perseverance rover
+Spirit rover
+Opportunity rover
+Voyager
+Cassini
+New Horizons
+Landsat
+International Space Station|iss
+Raindrop
+Ice lens
+Glass of water
+Fishbowl
+Snow globe
+Burning glass
+Galaxy cluster
+Door viewer
+Teleidoscope
+Toy camera
+Toy binoculars
+Submarine
+Tank
+Sniper rifle
+Hunting rifle
+Crossbow
+Wii remote
+PlayStation Eye
+PlayStation Camera
+EyeToy
+Game Boy Camera
+Leap Motion
+Robot vacuum
+Robot
+Boston Dynamics Spot
+DJI Mavic
+DJI Mini
+DJI Phantom
+Human eye
+Cat eye
+Eagle eye
+Hawk eye
+Falcon eye
+Horse eye
+Cow eye
+Shark eye
+Whale eye
+Dolphin eye
+Frog eye
+Snake eye
+Lizard eye
+Chameleon eye
+Crocodile eye
+Goat eye
+Sheep eye
+Pig eye
+Rabbit eye
+Mouse eye
+Deer eye
+Lion eye
+Tiger eye
+Wolf eye
+Monkey eye
+Elephant eye
+Giraffe eye
+Penguin eye
+Parrot eye
+Chicken eye
+Cuttlefish
+Jumping spider
+Trilobite
+Fly eye|compound eye
+Bee eye
+Dragonfly eye
+Mantis shrimp
+Box jellyfish
+Canon AE-1
+Canon EOS Rebel
+Canon EOS 5D
+Canon PowerShot
+Canon G7 X
+Nikon D3500
+Nikon D850
+Nikon F
+Nikon FM2
+Nikon Coolpix
+Nikon Z6
+Sony A7
+Sony RX100
+Sony Alpha
+Sony Cyber-shot|cybershot
+Leica M3
+Leica M6
+Leica Q
+Fujifilm X100
+Fujifilm X-T3
+Instax Mini
+Instax Wide
+Polaroid SX-70
+Polaroid OneStep
+Polaroid Now
+Kodak Brownie
+Kodak Instamatic
+Kodak FunSaver
+Kodak EasyShare
+Pentax K1000
+Pentax Spotmatic
+Olympus OM-1
+Olympus Pen
+Olympus Stylus
+Minolta X-700
+Hasselblad
+Rolleiflex
+Mamiya RB67
+Yashica Mat
+Contax T2
+Ricoh GR
+Panasonic Lumix
+GoPro Hero
+DJI Osmo Pocket
+Insta360
+Holga
+Diana camera
+Lomo LC-A|lomography camera
+Zenit camera
+Speed Graphic
+Bolex
+Arri Alexa
+RED camera
+Panavision camera
+Blackmagic camera
+Flip camera|flip video
+Sigma fp
+Leica
+Nikon
+Canon camera
+iPhone 3G
+iPhone 4
+iPhone 5
+iPhone 5C
+iPhone 6
+iPhone 6 Plus
+iPhone 7
+iPhone 7 Plus
+iPhone 8
+iPhone 8 Plus
+iPhone X
+iPhone XR
+iPhone 11
+iPhone 11 Pro
+iPhone 12
+iPhone 12 Mini
+iPhone 12 Pro
+iPhone 13
+iPhone 13 Mini
+iPhone 13 Pro
+iPhone 14
+iPhone 14 Plus
+iPhone 14 Pro
+iPhone 15
+iPhone 15 Pro
+iPhone 16
+iPhone 16 Pro
+iPhone 16e
+iPhone 17
+iPhone Air
+iPhone SE
+Galaxy S2
+Galaxy S3
+Galaxy S4
+Galaxy S5
+Galaxy S6
+Galaxy S7
+Galaxy S8
+Galaxy S9
+Galaxy S10
+Galaxy S20
+Galaxy S21
+Galaxy S22
+Galaxy S23
+Galaxy S24
+Galaxy S25
+Galaxy Note
+Galaxy Z Flip
+Galaxy Z Fold
+Galaxy A
+Pixel 2
+Pixel 3
+Pixel 4
+Pixel 5
+Pixel 6
+Pixel 7
+Pixel 8
+Pixel 9
+Pixel 10
+Motorola Razr
+OnePlus
+Huawei P30
+Xiaomi phone
+BlackBerry
+Nokia phone
+Sony Xperia
+iPod Touch
+Nintendo DS
+Microsoft Surface|surface pro
+Kindle Fire
+Amazon Echo Show|echo show
+Facebook Portal
+Zoom camera
+Conference camera
+Body cam|bodycam
+Helmet camera|helmet cam
+Car dashboard camera
+Parking camera
+Smart doorbell
+Video phone
+FaceTime camera
+Selfie camera
+Front camera
+Ring Stick Up Cam
+Baby camera
+Bird cam
+Nest box camera
+Trail cam
+Game camera
+Ice fishing camera
+Fish finder camera
+Sewer camera
+Pipe inspection camera
+Pill camera|capsule camera
+Dental camera|intraoral camera
+X-ray microscope
+Optical microscope
+Bookmark magnifier
+Sheet magnifier
+Page magnifier
+Reading magnifier
+Stamp magnifier
+Coin magnifier
+Watchmaker's loupe
+Thread counter
+Linen tester
+Head magnifier|headband magnifier
+Surgical loupes
+Ship's telescope
+Pirate telescope
+Coin operated binoculars|tower viewer
+Observatory
+Planetarium
+Astrograph
+Star tracker
+Solar telescope
+Coronagraph
+Heliostat
+Lighthouse lamp
+Ship's lantern
+Car headlamp
+Projector headlight
+Stage lantern
+Theater light|theatre light
+Gobo projector
+Laser pointer pen
+Laser sight
+Gun sight
+Telescopic sight
+Night sight
+Thermal scope
+Bow sight
+Binocular microscope
+Spectrometer
+Spectroscope
+Refractometer
+Polarimeter
+Photometer
+Light meter
+Optical comparator
+Interferometer
+Collimator
+Autocollimator
+Inkjet printer
+3D scanner
+Barcode reader
+Handheld scanner
+Price scanner
+Self checkout
+Ticket scanner
+Passport scanner
+Optical character reader
+Solar oven
+Solar concentrator
+Solar furnace
+Magnifying sheet
+Toy microscope
+Toy telescope
+Camera drone toy
+Night vision camera
+Sports camera
+Backup sensor camera
+Lane assist camera
+Self parking car
+Autonomous car
+Delivery robot
+Mars helicopter
+Lunar rover
+Moon lander
+Space probe
+Weather satellite
+Hubble
+Spy plane
+Reconnaissance drone
+Military drone
+Predator drone
+Missile seeker
+Smart bomb
+Fighter jet
+Tank periscope
+Gun camera
+Photo kiosk
+Instant photo printer
+Overhead camera
+Ceiling camera
+Streaming camera
+Vlogging camera
+Elgato Facecam
+Logitech webcam
+Microsoft LifeCam
+Kinect sensor
+Bear eye
+Fox eye
+Gorilla eye
+Chimpanzee eye
+Zebra eye
+Camel eye
+Duck eye
+Goose eye
+Swan eye
+Seal eye
+Sea lion eye
+Turtle eye
+Tortoise eye
+Salamander eye
+Gecko eye
+Iguana eye
+Alligator eye
+Bat eye
+Squirrel eye
+Hamster eye
+Guinea pig eye
+Ferret eye
+Raccoon eye
+Kangaroo eye
+Koala eye
+Panda eye
+Sloth eye
+Otter eye
+Beaver eye
+Moose eye
+Bison eye
+Hippo eye
+Rhino eye
+Crow eye
+Pigeon eye
+Ostrich eye
+Flamingo eye
+Vulture eye
+Hummingbird eye
+Salmon eye
+Tuna eye
+Goldfish eye
+Trout eye
+Eel eye
+Ray eye
+Lobster eye
+Crab eye
+Shrimp eye
+Ant eye
+Butterfly eye
+Moth eye
+Beetle eye
+Grasshopper eye
+Wasp eye
+Mosquito eye
+Praying mantis eye
+Wolf spider eye
+Horseshoe crab eye
+Giant squid eye
+Snail eye
+Canon EOS R5
+Canon EOS R6
+Canon EOS 7D
+Canon EOS 80D
+Canon EOS M50
+Canon EOS 1D
+Canon Canonet
+Canon IXUS|canon elph
+Canon Sure Shot
+Canon Vixia
+Nikon D750
+Nikon D90
+Nikon D5100
+Nikon D7500
+Nikon Z8
+Nikon Z9
+Nikon F2
+Nikon FE
+Nikon F100
+Nikon EM
+Nikon P1000
+Nikonos
+Sony A7 III
+Sony A6000
+Sony A9
+Sony ZV-1
+Sony FX3
+Sony Mavica
+Fujifilm X-T5
+Fujifilm GFX
+Fujifilm X-Pro
+Fujifilm FinePix
+Fujifilm QuickSnap
+Leica M10
+Leica M11
+Leica III
+Leica CL
+Leica SL
+Olympus Trip 35
+Olympus XA
+Olympus mju
+OM System OM-5
+Pentax 67
+Pentax ME Super
+Pentax MX
+Pentax KX
+Pentax K-3
+Minolta SRT 101
+Minolta Maxxum
+Hasselblad X2D
+Hasselblad 500CM
+Mamiya 7
+Mamiya C330
+Bronica
+Linhof
+Sinar camera
+Deardorff camera
+Voigtlander Bessa
+Argus C3
+Kodak Retina
+Kodak Pony
+Kodak Ektar camera
+Agfa Optima
+Praktica
+Kiev 88
+FED camera
+Lubitel
+Zorki
+Konica Hexar
+Rollei 35
+Polaroid Land Camera
+Polaroid 600
+Polaroid Spectra
+Polaroid Swinger
+Instax Square
+Lomo Instant
+Kodak Printomatic
+Kodak Ektar H35
+Nikon Coolpix P900
+Panasonic GH5
+Panasonic S5
+Sigma DP
+Phase One camera
+Pentax 645
+GoPro Max
+GoPro Hero 12
+DJI Action
+DJI Pocket 3
+DJI Air
+DJI Avata
+DJI Ronin 4D
+Skydio drone
+Parrot drone
+Autel drone
+Ryze Tello
+Galaxy Tab
+iPad Pro
+iPad Mini
+iPad Air
+Fire HD tablet
+Nexus phone
+HTC One
+LG G4
+Motorola Moto G
+Nokia Lumia
+Nokia N95
+Sony Ericsson camera phone
+Huawei Mate
+Oppo phone
+Vivo phone
+Realme phone
+Xiaomi Redmi
+Nothing Phone
+Fairphone
+Galaxy S Ultra
+Pixel Pro
+Pixel Fold
+Nintendo 3DS XL
+Nintendo Switch 2 camera
+PlayStation Vita
+Xbox Kinect
+Wii U
+Nintendo Labo
+Lego camera
+Fisher-Price camera
+VTech KidiZoom|kidizoom
+Hello Kitty camera
+Tamagotchi camera
+Sony Aibo|aibo
+Pepper robot
+Atlas robot
+Optimus robot
+Roomba
+Agricultural drone
+Satellite camera
+Weather camera
+Ski resort camera
+Beach cam
+Zoo cam
+Eagle cam
+Nest camera for birds
+Fishing camera
+Doorbell peephole camera
+Peephole camera
+Smart lock camera
+Car camera
+Tesla dashcam
+Truck camera
+Bus camera
+Train camera
+Subway camera
+Airplane camera
+Cockpit camera
+Rocket camera
+Space camera
+Moon camera
+Apollo camera
+Hasselblad moon camera
+Viking lander
+Pathfinder
+Mars Global Surveyor
+Mars Reconnaissance Orbiter
+Galileo probe
+Pioneer probe
+Rosetta probe
+Hayabusa
+Chandrayaan
+Chang'e lander|change lander
+Gaia telescope
+Spitzer telescope
+TESS telescope
+Euclid telescope
+Hale telescope
+Keck telescope
+Lick refractor
+Lowell telescope
+Dobsonian telescope|dobsonian
+Schmidt camera
+Maksutov telescope
+Celestron telescope
+Meade telescope
+Achromatic refractor
+Apochromatic refractor
+Binocular telescope
+Image stabilized binoculars
+Marine binoculars
+Bird watching binoculars
+Compact binoculars
+Theater binoculars
+Military binoculars
+Range finding binoculars
+Monocular
+Night vision monocular
+Thermal monocular
+Hunting scope
+Rifle sight
+Scope on a gun
+Air rifle scope
+Paintball scope
+Sniper scope
+Tank sight
+Periscope on a submarine
+Ship's periscope
+Bomb sight
+Norden bombsight
+Sextant telescope
+Surveyor's level
+Dumpy level
+Total station
+Alidade
+Plane table
+Transit telescope
+Optical level
+Laser distance meter
+Laser tape measure
+Lidar gun
+Concentrated solar panel
+Solar tracker
+Solar lighter
+Fire starter lens
+Survival magnifier
+Credit card magnifier
+Ruler magnifier
+Pen magnifier
+Keychain magnifier
+Magnifying glasses for crafts
+Dental magnifier
+Ophthalmic microscope
+Operating microscope
+Slit lamp microscope
+Surgical headlight
+Scuba mask
+Freediving mask
+Full face snorkel mask
+Swim mask
+Motocross goggles
+Aviator goggles
+Steampunk goggles
+Chemistry goggles
+Lab goggles
+Shop goggles
+Prescription goggles
+Prescription sunglasses
+Polarized sunglasses
+Mirrored sunglasses
+Clip-on sunglasses|clip ons
+Flip-up sunglasses
+Shield sunglasses
+Sports sunglasses
+Cycling glasses
+Shooting glasses
+Driving glasses
+Night driving glasses
+Photochromic glasses|transitions
+Rimless glasses
+Half-moon glasses|half moon glasses
+Horn-rimmed glasses
+Round glasses
+Granny glasses
+Harry Potter glasses
+Nerd glasses
+Costume glasses
+Toy glasses
+Kids' glasses|kids glasses
+Baby glasses
+Dog goggles|doggles
+Bike helmet visor
+Fighter pilot helmet
+Astronaut helmet camera
+Diving helmet
+Welding mask
+Face shield
+Hard contact lenses|rgp lenses
+Soft contact lenses
+Daily contacts
+Toric lenses
+Scleral lenses
+Ortho-k lenses
+Bifocal contacts
+Sclera contacts|special effects contacts
+Cosmetic contacts

@@ -39,3 +39,342 @@ mochi
 snake's jaw
 tendon
 cat
+
+[add]
+Scrunchie
+Hair elastic|ponytail holder
+Compression socks
+Compression shorts
+Compression sleeve
+Support stockings|support hose
+Pantyhose
+Stockings
+Bodysuit
+Unitard
+Bike shorts|cycling shorts
+Joggers
+Sweatpants
+Swim trunks
+Bikini
+Onesie
+Elastane
+Neoprene
+Latex
+Silicone
+Polyurethane
+Stretch denim
+Stretch fabric
+Elastic thread
+Elastic cord|shock cord
+Bungee strap
+Exercise band
+Resistance tube
+Loop band|mini band
+Pull up band
+Slingshot band
+Rubber band ball
+Kinesiology tape|kt tape
+Knee brace
+Ankle brace
+Wrist brace
+Tubigrip
+Waist trainer
+Shapewear
+Girdle
+Maternity pants
+Belly band
+Cling film|cling wrap
+Stretch wrap|pallet wrap
+Shower cap
+Inner tube
+Bicycle inner tube
+Garter
+Arm band
+Wristband
+Silicone bracelet|rubber bracelet
+Loom bands|rainbow loom
+Silly bandz
+Chinese jump rope|french skipping
+Bungee jumping cord
+Bungee trampoline
+Slackline
+Mozzarella
+Melted cheese
+Oaxaca cheese
+Cheese curds
+Fondue
+Provolone
+Hand pulled noodles|lamian
+Noodles
+Bread dough
+Gluten
+Strudel dough
+Bubble gum
+Hubba bubba
+Big league chew
+Bazooka gum
+Dondurma|turkish ice cream
+Tteok
+Tteokbokki
+Daifuku
+Warabi mochi
+Saltwater taffy
+Starburst
+Tootsie roll
+Mamba candy
+Hi chew
+Gummy bears
+Twizzlers
+Licorice
+Fruit by the foot
+Sour belts
+Marshmallow fluff
+Pulled sugar
+Gummies
+Melted marshmallow
+Fluffy slime
+Butter slime
+Glue slime
+Flubber
+Gak
+Thinking putty
+Stress ball
+Squishy
+Stretchkins
+Stretch monster
+Water wiggler
+Monkey noodle|stretchy string toy
+Pop tube
+Sticky ball
+Stretchy frog toy
+Stretchy lizard toy
+Rubber chicken
+Elastigirl
+Monkey D Luffy|luffy
+Plastic man
+Elongated man
+Ms Marvel|kamala khan
+Inspector gadget
+Dhalsim
+Gumby
+Squishmallow
+Rubber balloon|party balloon|latex balloon
+Punch balloon
+Helium balloon
+Squid
+Sea cucumber
+Slug
+Jellyfish
+Pelican pouch
+Python jaw
+Snake skin
+Bat wing
+Frog throat
+Elastin
+Collagen
+Fascia
+Cartilage
+Veins
+Blood vessels
+Diaphragm
+Uterus
+Eardrum
+Belly skin
+Calf muscle
+Hamstrings
+Achilles tendon
+Rubber tree sap
+Kelp
+Spider web|cobweb
+Snot
+Drool|spit
+Diaper|diapers
+Pull ups diaper
+Curly cord|coiled cord
+Coil keychain|spiral keychain
+Spiral hair tie
+Telephone cord
+Hair band
+Elastic headband
+Swim goggles strap
+Swimming costume
+Rash guard
+Dancewear
+Ballet tights
+Jazz pants
+Yoga shorts
+Running tights
+Thermal underwear
+Long johns
+Boxer briefs
+Underwear
+Cuff
+Turtleneck sweater
+Knit hat
+Stretchy gloves|magic gloves
+Fingerless gloves
+Arm sleeves
+Leg warmers
+Snood|neck gaiter
+Balaclava
+Tube top
+Crop top
+Tank top
+Camisole
+Stretch pants
+Pajama pants
+Elastic waist pants
+Stretch belt
+Elastic belt
+Suspender straps
+Bungee shoelaces|elastic laces
+Elastic straps
+Sling
+Tension band
+Rubber tubing
+Surgical tubing
+Medical gloves
+Nitrile gloves
+Dish gloves
+Oven mitt cover
+Mattress protector
+Stretch couch cover|sofa cover
+Chair cover
+Bowl cover
+Silicone lid|stretch lid
+Ear loops
+Self adhesive bandage
+Wrap bandage
+Tourniquet
+Dough ball
+Cheese stick
+Pizza pull
+Quesadilla cheese
+Grilled cheese
+Cheese pull
+Kashar
+Burrata
+Stracciatella
+Caramel candy
+Dulce de leche
+Honey taffy
+Molasses taffy
+Laffy taffy rope
+Airheads extremes
+Chewy candy
+Gummy rope
+Sour straws
+Mochi ice cream
+Rice dough
+Pasta sheet
+Fruit leather
+Octopus tentacle
+Mozzarella sticks
+String cheese sticks
+Trampoline springs
+Exercise ball
+Yoga ball|swiss ball
+Bounce house
+Water balloon launcher
+Bungee run
+Reverse bungee
+Hot dog casing|sausage casing
+Gelatin
+Bicycle tube
+Expandable hose
+Accordion folder
+Spring toy
+Rubber ball
+Stretchy bracelet|stretch bracelet
+Beaded bracelet
+Hair tie bracelet
+Elastic necklace
+Watch band
+Guitar string
+Violin string
+Rubber string
+Fishing line
+Bow string
+Trampoline net
+Soccer net
+Basketball net
+Hammock net
+Fishnet
+Mesh shirt
+Net bag
+String bag
+Produce bag
+Plastic bag
+Grocery bag
+Trash bag
+Balloon dog
+Balloon sword
+Water bladder
+Wet suit
+Dry suit
+Leotard straps
+Gymnastics leotard
+Figure skating dress
+Speed skating suit
+Cycling jersey
+Triathlon suit
+Wrestling singlet
+Football pants
+Baseball pants
+Soccer socks
+Shin guard sleeve
+Body glove
+Rubber suit
+Superhero costume
+Spider man suit
+Morphsuit
+Elastic sleeve
+Ribbed sleeve
+Pregnancy belly band
+Sweater cuffs
+Hoodie cuffs
+Waistband of shorts
+Boxers waistband
+Spanx
+Cheek skin
+Baby cheeks
+Gum bubble
+Pizza crust
+Naan dough
+Croissant dough
+Phyllo dough
+Puff pastry
+Mochi dough
+Bao dough
+Dumpling wrapper
+Rice paper
+Spring roll wrapper
+Wonton wrapper
+Tortilla dough
+Mozzarella balls
+Cheese strings
+Toffee
+Nougat bar
+Milky way
+Caramello
+Charleston chew
+Bit o honey
+Mary jane candy
+Sugar daddy
+Turkish delight
+Jelly babies
+Wine gums
+Fruit pastilles
+Haribo
+Sour patch kids
+Swedish fish
+Gummy worms
+Nerds rope
+Push pop
+Bubble tape
+Bubblicious
+Trident
+Juicy fruit
+Extra gum
+Dubble bubble
+Chiclets

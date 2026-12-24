@@ -44,3 +44,50 @@ Emilio Butragueño
 Clarence Seedorf
 Míchel Salgado
 Samuel Eto'o
+
+[add]
+# ---- men's first team
+Achraf Hakimi|hakimi
+Robinho
+Fabio Cannavaro|cannavaro
+Christoph Metzelder|metzelder
+Rubén de la Red|ruben de la red
+Sergio Arribas
+Antonio Blanco
+Marvin Park
+Hugo Duro
+Juanmi Latasa
+Javi Sánchez
+Mario Martín
+Álvaro Carreras|alvaro carreras
+Carlos Guerini
+Joseíto|joseito
+# ---- Real Madrid women
+Olga Carmona
+Misa Rodríguez|misa rodriguez
+Athenea del Castillo
+Caroline Weir
+Linda Caicedo
+Signe Bruun
+Esther González|esther gonzalez
+Kosovare Asllani
+Marta Cardona
+Teresa Abelleira|tere abelleira
+Ivana Andrés|ivana andres
+Kenti Robles
+Maite Oroz
+Claudia Zornoza
+Sandie Toletti
+Melanie Leupolz
+Naomie Feller
+Alba Redondo
+María Méndez|maria mendez
+Filippa Angeldahl
+Rocío Gálvez|rocio galvez
+Oihane Hernández|oihane hernandez
+Lucía Rodríguez|lucia rodriguez
+Sofie Svava
+Thaisa Moreno|thaisa
+Lorena Navarro
+Caroline Møller|caroline moller
+Kathellen Sousa|kathellen

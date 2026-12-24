@@ -338,6 +338,24 @@ Hondo fox
 Burnt fox
 Brant fox
 Samson fox
+Feral dog
+Prohesperocyon
+Lycaon sekowei
+Lycaon lycaonoides
+Canis chihliensis
+Canis cipio
+Canis ferox
+Canis variabilis
+Canis apolloniensis
+Eucyon davisi
+Nyctereutes donnezani
+Nyctereutes megamastoides
+Dusicyon avus
+Urocyon progressus
+Speothos pacivorus
+Vulpes alopecoides
+Vulpes praeglacialis
+Ferrucyon
 
 [drop]
 # A group name, not an animal.

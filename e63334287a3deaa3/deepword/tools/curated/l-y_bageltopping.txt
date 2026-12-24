@@ -37,3 +37,269 @@ bialy
 egg bagel
 whitefish salad
 za'atar
+
+[add]
+Rye bagel
+Marble rye bagel
+Oat bran bagel
+Spinach bagel
+Honey wheat bagel
+Sun dried tomato bagel
+Pesto bagel
+Matcha bagel|green tea bagel
+Black sesame bagel
+Charcoal bagel
+Gluten free bagel
+Keto bagel
+Protein bagel
+Two ingredient bagel
+Spelt bagel
+Seven grain bagel
+Flax bagel
+Sunflower seed bagel
+Pumpkin seed bagel
+Ancient grain bagel
+Oatmeal bagel
+Apple cinnamon bagel
+Banana nut bagel
+Cinnamon swirl bagel
+Cranberry orange bagel
+Strawberry bagel
+Raspberry bagel
+Chocolate bagel
+Birthday cake bagel|funfetti bagel
+Red velvet bagel
+Maple bagel
+Brown sugar bagel
+Honey bagel
+Coconut bagel
+Cherry bagel
+Lemon poppy seed bagel
+Orange bagel
+Chili cheese bagel
+Bacon cheddar bagel
+Salt and pepper bagel
+Black pepper bagel
+Rosemary bagel
+Herb bagel
+Tomato basil bagel
+Spinach feta bagel
+Garlic herb bagel
+Simit
+Obwarzanek
+Bublik
+Baranki
+Sushka
+Kaak
+Beigel|Brick Lane beigel
+Pletzel
+New York bagel
+Kettle boiled bagel
+Steamed bagel
+Flagel|flat bagel
+Bagel chips
+Bagel crisps
+Bagel bombs
+Bagel twist
+Green bagel
+Wheat bagel
+Thomas bagels
+Lenders bagels
+Einstein Bros bagel
+Brueggers bagel
+Dunkin bagel
+Gravlax
+Nova lox
+Sable
+Sturgeon
+Herring
+Pickled herring
+Kippers
+Smoked trout
+Smoked whitefish
+Caviar
+Salmon roe
+Trout roe
+Shrimp salad
+Crab salad
+Lobster salad
+Chicken cutlet
+Corned beef
+Bresaola
+Prosciutto
+Mortadella
+Pork roll|Taylor ham
+Scrapple
+Chorizo
+Bologna
+Spam
+Soppressata
+Kielbasa
+Hot dog
+Chicken sausage
+Meatballs
+Brisket
+Pulled pork
+Buffalo chicken
+Chicken bacon ranch
+Arugula
+Microgreens
+Radish
+Shallots
+Scallions|green onions
+Chives
+Roasted red peppers
+Jalapenos
+Banana peppers
+Pepperoncini
+Olives
+Kalamata olives
+Artichoke hearts
+Sun dried tomatoes
+Mushrooms
+Bell peppers
+Kale
+Pickled red onions
+Sauerkraut
+Kimchi
+Coleslaw
+Beets
+Carrots
+Zucchini
+Eggplant
+Roasted vegetables
+Basil
+Cilantro
+Mint
+Mozzarella
+Provolone
+Pepper jack
+Muenster
+Havarti
+Gouda
+Smoked gouda
+Feta
+Cottage cheese
+Mascarpone
+Labneh
+Burrata
+Parmesan
+Cheese whiz
+Pimento cheese
+Boursin
+Gruyere
+Halloumi
+Maple syrup
+Agave
+Brown sugar
+Cinnamon
+Chocolate spread
+Cookie butter|Biscoff spread
+Lemon curd
+Dulce de leche
+Caramel
+Marshmallow fluff
+Sprinkles
+Raspberries
+Apples
+Peaches
+Figs
+Dates
+Granola
+Coconut flakes
+Chia seeds
+Hemp seeds
+Flaxseed
+Walnuts
+Pecans
+Almonds
+Pistachios
+Sunflower butter
+Cashew butter
+Pistachio cream
+Whipped butter
+Honey butter
+Cinnamon butter
+Garlic butter
+Herb butter
+Margarine
+Ghee
+Olive oil
+Clotted cream
+Yogurt
+Greek yogurt
+Skyr
+Quark
+Tzatziki
+Baba ganoush
+Muhammara
+Guacamole
+Salsa
+Pico de gallo
+Chimichurri
+Sriracha
+Chili crisp
+Hot honey
+Furikake
+Red pepper flakes
+Black pepper
+Flaky sea salt
+Truffle oil
+Balsamic glaze
+Ranch
+Honey mustard
+Dijon mustard
+Chipotle mayo
+Aioli
+Sriracha mayo
+Russian dressing
+Thousand island
+Tartar sauce
+Horseradish
+Marinara
+Marmite
+Vegemite
+Tahini
+Sour cream
+Tofutti
+Omelet
+Frittata
+Home fries
+Latke
+Tater tots
+Pastrami salmon
+Smoked salmon spread
+Whitefish spread
+Tuna melt
+Pizza toppings
+Cheese and tomato
+Tomato and basil
+Caprese
+BLT
+Club sandwich
+Reuben
+Gyro meat
+Falafel
+Shakshuka
+Benedict sauce|hollandaise
+Mayo and egg
+Ketchup and egg
+Steak and egg
+Pepper and egg
+Cinnamon and honey
+Butter and cinnamon sugar
+Sugar
+Powdered sugar
+Icing
+Glaze
+Peanuts
+Crushed nuts
+Chopped onion
+Fried onions
+Crispy shallots
+Capers and onion
+Lemon
+Dill cream cheese
+Garlic flakes
+Dried onion flakes
+Pretzel salt

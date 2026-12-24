@@ -1549,6 +1549,417 @@ calcium hydroxide|slaked lime
 potassium nitrate|saltpetre|saltpeter|nitre
 sodium nitrate|chile saltpetre
 potassium carbonate|potash|pearl ash
+# ---- third pass: more real -ide and -ate salts and binary compounds
+Lithium sulfide|lithium sulphide
+Lithium nitrite
+Lithium sulfite|lithium sulphite
+Lithium phosphate
+Lithium acetate
+Lithium chlorate
+Lithium perchlorate
+Lithium bromate
+Lithium iodate
+Lithium permanganate
+Lithium chromate
+Lithium dichromate
+Lithium oxalate
+Lithium citrate
+Lithium formate
+Lithium cyanide
+Lithium thiocyanate
+Lithium azide
+Lithium peroxide
+Lithium silicate
+Lithium borate
+Lithium lactate
+Lithium gluconate
+Lithium stearate
+Lithium benzoate
+Lithium molybdate
+Lithium selenide
+Lithium metasilicate
+Lithium aluminate
+Lithium stannate
+Lithium vanadate
+Sodium chloride
+Sodium bicarbonate
+Sodium iodate
+Sodium citrate
+Sodium thiocyanate
+Sodium tartrate
+Sodium lactate
+Sodium gluconate
+Sodium molybdate
+Sodium tungstate
+Sodium selenide
+Sodium persulfate|sodium persulphate
+Sodium hypophosphite
+Sodium pyrophosphate
+Sodium tripolyphosphate
+Sodium ferrocyanide
+Sodium ferricyanide
+Sodium stannate
+Sodium selenate
+Sodium selenite
+Sodium arsenate
+Sodium vanadate
+Potassium nitrite
+Potassium sulfite|potassium sulphite
+Potassium bicarbonate
+Potassium phosphate
+Potassium acetate
+Potassium perchlorate
+Potassium oxalate
+Potassium citrate
+Potassium formate
+Potassium azide
+Potassium peroxide
+Potassium silicate
+Potassium borate
+Potassium tartrate
+Potassium lactate
+Potassium gluconate
+Potassium stearate
+Potassium molybdate
+Potassium tungstate
+Potassium selenide
+Potassium bisulfite|potassium bisulphite
+Potassium thiosulfate|potassium thiosulphate
+Potassium hypophosphite
+Potassium pyrophosphate
+Potassium tripolyphosphate
+Potassium metasilicate
+Potassium aluminate
+Potassium stannate
+Potassium selenate
+Potassium selenite
+Potassium arsenate
+Potassium vanadate
+Rubidium fluoride
+Rubidium chloride
+Rubidium bromide
+Rubidium iodide
+Rubidium nitrate
+Rubidium sulfate|rubidium sulphate
+Rubidium carbonate
+Rubidium acetate
+Rubidium formate
+Rubidium oxide
+Rubidium perchlorate
+Rubidium azide
+Rubidium chromate
+Caesium sulfate|cesium sulfate|caesium sulphate
+Caesium carbonate|cesium carbonate
+Caesium acetate|cesium acetate
+Caesium formate|cesium formate
+Caesium oxide|cesium oxide
+Caesium perchlorate|cesium perchlorate
+Caesium azide|cesium azide
+Caesium chromate|cesium chromate
+Magnesium bromide
+Magnesium iodide
+Magnesium sulfide|magnesium sulphide
+Magnesium phosphate
+Magnesium acetate
+Magnesium perchlorate
+Magnesium chromate
+Magnesium oxalate
+Magnesium formate
+Magnesium hydride
+Magnesium nitride
+Magnesium peroxide
+Calcium sulfate|calcium sulphate
+Calcium phosphate
+Calcium acetate
+Calcium perchlorate
+Calcium chromate
+Calcium formate
+Calcium nitride
+Calcium peroxide
+Strontium fluoride
+Strontium bromide
+Strontium iodide
+Strontium hydroxide
+Strontium sulfide|strontium sulphide
+Strontium sulfate|strontium sulphate
+Strontium carbonate
+Strontium phosphate
+Strontium acetate
+Strontium perchlorate
+Strontium chromate
+Strontium oxalate
+Strontium formate
+Strontium hydride
+Strontium nitride
+Strontium peroxide
+Barium bromide
+Barium iodide
+Barium phosphate
+Barium acetate
+Barium perchlorate
+Barium chromate
+Barium oxalate
+Barium formate
+Barium hydride
+Barium nitride
+Calcium chlorate
+Calcium nitrite
+Barium chlorate
+Barium nitrite
+Magnesium chlorate
+Magnesium nitrite
+Magnesium citrate
+Magnesium silicate
+Magnesium stearate
+Magnesium gluconate
+Magnesium lactate
+Magnesium bicarbonate
+Magnesium sulfite|magnesium sulphite
+Magnesium permanganate
+Calcium silicate
+Calcium stearate
+Calcium gluconate
+Calcium sulfite|calcium sulphite
+Calcium permanganate
+Calcium tungstate
+Calcium molybdate
+Calcium aluminate
+Calcium cyanide
+Calcium iodate
+Calcium thiocyanate
+Calcium cyanamide
+Calcium ascorbate
+Calcium glycerophosphate
+Calcium pyrophosphate
+Calcium acetylide
+Barium azide
+Barium cyanide
+Barium iodate
+Barium bromate
+Barium thiocyanate
+Barium ferrite
+Barium manganate
+Barium carbide
+Strontium carbide
+Strontium aluminate
+Strontium ranelate
+Magnesium aspartate
+Magnesium threonate
+Magnesium glycinate
+Magnesium malate
+Magnesium orotate
+Magnesium taurate
+Magnesium silicide
+Magnesium boride
+Zinc fluoride
+Zinc bromide
+Zinc nitrate
+Zinc carbonate
+Zinc phosphate
+Zinc acetate
+Zinc citrate
+Zinc gluconate
+Zinc stearate
+Zinc chromate
+Zinc oxalate
+Zinc cyanide
+Zinc selenide
+Zinc telluride
+Zinc perchlorate
+Zinc formate
+Zinc picolinate
+Zinc peroxide
+Zinc borate
+Zinc phosphide
+Copper fluoride
+Copper bromide
+Copper sulfide|copper sulphide
+Copper cyanide
+Copper oxalate
+Copper gluconate
+Copper formate
+Copper perchlorate
+Copper selenide
+Copper arsenate
+Copper chromate
+Copper phosphate
+Silver fluoride
+Silver sulfate|silver sulphate
+Silver carbonate
+Silver phosphate
+Silver acetate
+Silver chromate
+Silver cyanide
+Silver azide
+Silver perchlorate
+Silver chlorate
+Silver oxalate
+Silver nitrite
+Silver thiocyanate
+Silver selenide
+Silver permanganate
+Silver fulminate
+Lead fluoride
+Lead bromide
+Lead carbonate
+Lead phosphate
+Lead hydroxide
+Lead selenide
+Lead telluride
+Lead titanate
+Lead stearate
+Lead dioxide
+Iron fluoride
+Iron bromide
+Iron iodide
+Iron oxide
+Iron carbonate
+Iron phosphate
+Iron acetate
+Iron oxalate
+Iron citrate
+Iron gluconate
+Iron fumarate
+Iron disulfide|iron disulphide
+Nickel fluoride
+Nickel bromide
+Nickel iodide
+Nickel oxide
+Nickel sulfide|nickel sulphide
+Nickel nitrate
+Nickel carbonate
+Nickel acetate
+Cobalt fluoride
+Cobalt bromide
+Cobalt iodide
+Cobalt sulfide|cobalt sulphide
+Cobalt nitrate
+Cobalt sulfate|cobalt sulphate
+Cobalt carbonate
+Cobalt acetate
+Cobalt phosphate
+Manganese fluoride
+Manganese bromide
+Manganese iodide
+Manganese hydroxide
+Manganese sulfide|manganese sulphide
+Manganese nitrate
+Manganese acetate
+Manganese phosphate
+Chromium fluoride
+Chromium bromide
+Chromium hydroxide
+Chromium nitrate
+Chromium sulfate|chromium sulphate
+Chromium acetate
+Chromium phosphate
+Chromium picolinate
+Cadmium fluoride
+Cadmium bromide
+Cadmium iodide
+Cadmium selenide
+Cadmium nitrate
+Cadmium sulfate|cadmium sulphate
+Cadmium carbonate
+Cadmium acetate
+Mercury bromide
+Mercury iodide
+Mercury nitrate
+Mercury sulfate|mercury sulphate
+Mercury acetate
+Mercury selenide
+Mercury telluride
+Mercury thiocyanate
+Mercury cyanide
+Tin fluoride
+Tin bromide
+Tin iodide
+Tin sulfide|tin sulphide
+Tin dioxide
+Aluminium sulfide|aluminum sulfide|aluminium sulphide
+Aluminium phosphate|aluminum phosphate
+Aluminium acetate|aluminum acetate
+Aluminium carbide|aluminum carbide
+Aluminium stearate|aluminum stearate
+Ammonium fluoride
+Ammonium iodide
+Ammonium sulfide|ammonium sulphide
+Ammonium nitrite
+Ammonium acetate
+Ammonium chromate
+Ammonium oxalate
+Ammonium citrate
+Ammonium formate
+Ammonium thiocyanate
+Ammonium molybdate
+Ammonium metavanadate
+Ammonium persulfate|ammonium persulphate
+Ammonium bisulfate|ammonium bisulphate
+Ammonium carbamate
+Ammonium benzoate
+Ammonium lactate
+Ammonium bifluoride
+Bismuth chloride
+Bismuth oxide
+Bismuth nitrate
+Bismuth subcitrate
+Bismuth oxychloride
+Bismuth subnitrate
+Bismuth telluride
+Bismuth selenide
+Antimony trisulfide|antimony trisulphide
+Antimony pentoxide
+Titanium diboride
+Gallium oxide
+Gallium chloride
+Indium arsenide
+Indium antimonide
+Indium oxide
+Thallium sulfate|thallium sulphate
+Thallium chloride
+Thallium bromide
+Thallium iodide
+Thallium acetate
+Uranium trioxide
+Uranium tetrafluoride
+Uranium carbide
+Uranium nitride
+Lanthanum chloride
+Lanthanum fluoride
+Lanthanum carbonate
+Cerium dioxide
+Cerium chloride
+Cerium nitrate
+Cerium sulfate|cerium sulphate
+Zirconium tetrachloride
+Zirconium nitride
+Zirconium silicate
+Tungsten trioxide
+Tungsten disulfide|tungsten disulphide
+Tungsten hexafluoride
+Molybdenum trioxide
+Vanadium pentoxide
+Vanadium chloride
+Boron oxide
+Beryllium fluoride
+Beryllium nitride
+Beryllium carbide
+Nitrogen trifluoride
+Sulfur hexafluoride|sulphur hexafluoride
+Phosphorus tribromide
+Xenon tetrafluoride
+Xenon hexafluoride
+Arsenic trichloride
+Arsenic trisulfide|arsenic trisulphide
+Platinum dichloride
+Gold cyanide
+Palladium chloride
+Rhodium chloride
+Ruthenium tetroxide
+Dinitrogen monoxide
+Iodine monochloride
+Iodine pentoxide
+
 [drop]
 # Spellings that pointed at the wrong chemical: glucose is not table sugar, sulfurous acid is not sulfuric acid,
 # calcium nitrate is not potassium nitrate, an amine is not benzene, and "particle" is not helium.

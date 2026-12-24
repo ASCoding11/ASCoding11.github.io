@@ -36,3 +36,386 @@ crab rangoon
 bananas foster
 cotton candy
 german chocolate cake
+
+[add]
+sub|hoagie|hero sandwich|grinder|submarine sandwich
+Bacon cheeseburger
+Big Mac
+Whopper
+Quarter Pounder
+Egg McMuffin
+McRib
+Filet-O-Fish
+Shamrock Shake
+Crunchwrap Supreme
+Doritos Locos Tacos
+Chili dog|chili cheese dog
+Chili cheese fries
+Cheese fries
+Disco fries
+Animal-style fries
+Breakfast burrito
+Mission burrito|San Francisco burrito
+California burrito
+Walking taco
+Navajo taco
+Green chile cheeseburger
+Butter burger
+Steamed cheeseburger
+Oklahoma onion burger|onion burger
+Pimento cheeseburger
+Smashburger
+Chicken sandwich|fried chicken sandwich
+Buffalo chicken dip
+Buffalo chicken pizza
+California-style pizza
+Tavern-style pizza|Chicago thin crust
+Colorado-style pizza
+Ohio Valley-style pizza
+Pizza bagel
+French bread pizza
+Lox and bagel|bagel and lox
+Cheez-It
+Ritz crackers
+Triscuit
+Wheat Thins
+Shredded wheat
+Cheerios
+Honey Nut Cheerios
+Grape-Nuts
+Rice Krispies
+Froot Loops
+Lucky Charms
+Frosted Flakes
+Raisin Bran
+Wheaties
+Cap'n Crunch
+Cocoa Puffs
+Trix
+Cream of Wheat
+Jell-O
+Hawaiian Punch
+Tang
+Pepsi
+Mountain Dew
+7 Up
+A&W root beer
+Vernors
+Moxie
+Cel-Ray
+Snapple
+Arizona Iced Tea
+Birch beer
+Orange Crush
+Cheerwine
+Sun Drop
+Big Red
+Faygo
+RC Cola
+Barq's
+Squirt
+Fresca
+Diet Coke
+Powerade
+Hi-C
+Sunny D
+Yoo-hoo
+Pink lemonade
+Sweet tea
+Iced tea
+Arnold Palmer
+Shirley Temple
+Roy Rogers
+Egg cream
+Ice cream soda
+Hot fudge sundae
+Brownie sundae
+Blizzard
+Frosty
+Klondike bar
+Eskimo Pie
+Drumstick
+Good Humor bar
+Choco Taco
+Fudgsicle
+Creamsicle
+Push Pop
+Bomb Pop
+Sno-ball
+Shave ice
+Moon Pie
+Ding Dongs
+Ho Hos
+Hostess CupCake
+Zingers
+Oatmeal Creme Pie
+Swiss Cake Rolls
+Nutty Bars
+Star Crunch
+Zebra Cakes
+Honey bun
+Cosmic Brownies
+Devil Dogs
+Tastykake Krimpets|Butterscotch Krimpets
+Hershey bar
+Hershey's Kisses
+Snickers
+Milky Way
+3 Musketeers
+Baby Ruth
+Butterfinger
+Almond Joy
+Mounds
+PayDay
+Heath bar
+Tootsie Roll
+Tootsie Pop
+Jolly Rancher
+Life Savers
+Junior Mints
+Milk Duds
+Goobers
+Raisinets
+Sno-Caps
+Peeps
+Candy corn
+Jelly Belly
+M&M's
+Twizzlers
+Red Vines
+Laffy Taffy
+Airheads
+Pop Rocks
+Fun Dip
+Pixy Stix
+Nerds
+Everlasting Gobstopper
+Ring Pop
+Blow Pop
+Bazooka gum
+Bubble gum
+Fig Newtons
+Nilla Wafers
+Chips Ahoy
+Nutter Butter
+Girl Scout Cookies
+Thin Mints
+Samoas
+Tagalongs
+Mallomars
+Black and white cookie
+Seven-layer bars|magic bars
+Blondies
+Divinity
+Pralines
+New York cheesecake
+Italian sub
+Meatball sub
+Pimento cheese
+Fried bologna sandwich
+Elvis sandwich|peanut butter banana and bacon sandwich
+Dagwood sandwich
+Denver omelette|Western omelet
+Denver sandwich
+Hotdish|tater tot hotdish
+Chicken-fried chicken
+Wedge salad
+Watergate salad
+Catalina dressing
+French dressing
+Buffalo sauce
+Comeback sauce
+Old Bay
+Tabasco sauce
+Cajun seasoning
+Surf and turf
+Shrimp and grits
+Hominy
+Pemmican
+Wojapi
+Indian pudding
+Hasty pudding
+Boston brown bread
+Parker House rolls
+Cathead biscuits
+Banana pudding
+Chicken à la King
+Manhattan clam chowder
+Chili con queso
+Chicken scarpariello
+Shrimp scampi
+Lobster fra diavolo
+Clams casino
+Garlic bread
+Sesame chicken
+Cream cheese wontons
+Pu pu platter
+Philadelphia roll
+Spider roll
+Rainbow roll
+Dragon roll
+Spicy tuna roll
+Caterpillar roll
+Seattle roll
+Boston roll
+Alaska roll
+Las Vegas roll
+Sushi burrito
+Spam musubi
+Kalua pig
+Haupia
+Plate lunch
+Lomi salmon
+Korean taco
+Ramen burger
+Red beans and rice
+Crawfish boil
+Lowcountry boil|Frogmore stew
+Fried catfish
+Chicken and dumplings
+Fried pickles
+Coca-Cola cake
+Italian cream cake
+Lady Baltimore cake
+Smith Island cake
+Tunnel of Fudge cake
+Hot water cornbread
+Corn pone
+Mississippi pot roast
+Benedictine spread
+Goetta
+Buckeyes
+Water ice
+Taylor ham
+Beef on weck
+Spiedies
+Chicken riggies
+Half-moon cookie
+Grape pie
+Sponge candy
+Clam cakes
+Stuffies
+Coffee milk
+Frappe
+Hot wieners
+Toll House cookies
+Jibarito
+Fried cheese curds
+Brandy old fashioned
+Provel cheese
+St. Louis pizza
+Pork steak
+Burnt ends
+Rice-A-Roni
+It's-It
+Funeral potatoes
+Rocky Mountain oysters
+Funyuns
+Bugles
+Combos
+Chex Mix
+Corn Nuts
+Slim Jim
+Lunchables
+Hamburger Helper
+Stove Top stuffing
+Minute Rice
+Beefaroni
+SpaghettiOs
+Miracle Whip
+Cool Whip
+Bisquick
+Shake 'n Bake
+Totino's Pizza Rolls
+Uncrustables
+Sliced bread
+Wonder Bread
+English muffin
+Tortilla chips
+Saratoga chips
+Pringles
+Deep-fried Twinkie
+Sweet potato casserole
+Candied yams
+Manhattan
+Old Fashioned
+Sazerac
+Mint julep
+Cosmopolitan
+Mai Tai
+Long Island Iced Tea
+Hurricane
+Zombie
+Moscow Mule
+Tequila Sunrise
+Lemon drop
+Appletini
+Grasshopper
+Ramos gin fizz
+Vieux Carré
+Ward 8
+Bourbon
+Tennessee whiskey
+Jack and Coke
+Corn dog nuggets
+Chicken spaghetti
+Hot tamales
+Dutch crunch bread
+Clam chowder bread bowl
+Garlic fries
+Gooey butter cookies
+Granola bar
+Chocolate chip cookie dough ice cream
+Cookies and cream ice cream
+Butter pecan ice cream
+Moose tracks ice cream
+Superman ice cream
+Blue moon ice cream
+Mint chocolate chip ice cream
+Chicken bacon ranch
+Tater tot casserole
+Sausage biscuit
+Chicken biscuit
+Bacon, egg and cheese biscuit
+Country ham
+Red-eye gravy
+Sawmill gravy
+Chocolate gravy
+Silver dollar pancakes
+Blueberry muffin
+Corn muffin
+Bran muffin
+Pumpkin bread
+Zucchini bread
+Banana bread
+Monte Cristo sandwich
+Turkey club
+Fried shrimp po' boy
+Oyster po' boy
+Chili burger
+Slaw dog
+Texas toast
+Texas caviar|cowboy caviar
+Green chile stew
+Carne adovada
+Chuck wagon beans
+Barbecue brisket|Texas brisket
+Barbecue ribs
+Pulled chicken
+Alabama white sauce
+Carolina mustard sauce
+Memphis dry rub ribs
+Tri-tip
+Santa Maria barbecue
+Maryland crab soup
+Crab fries
+Delmonico steak
+New York strip
+Porterhouse steak
+Kansas City strip
+London broil
+Bacon explosion
+Corned beef and cabbage
+Chop suey sandwich
+Chow mein sandwich
+Poke

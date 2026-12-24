@@ -53,3 +53,530 @@ Pool ball
 Combination lock
 Roman numeral clock
 Barcode
+
+[add]
+# Money and shopping
+dollar bill
+five dollar bill
+twenty dollar bill
+hundred dollar bill
+banknote|bank note
+pound coin
+euro note
+penny
+nickel
+dime
+quarter
+poker chip
+casino chip
+lottery ticket|scratch card
+raffle ticket
+keno card
+betting slip
+stock ticker
+price list
+menu
+restaurant bill
+invoice
+pay stub|payslip
+bank card
+loyalty card
+store receipt
+gift voucher
+discount coupon
+order number
+queue ticket
+deli counter number
+tip jar sign
+# Time
+wall clock
+digital clock
+cuckoo clock
+grandfather clock
+pocket watch
+wristwatch
+kitchen timer
+egg timer
+hourglass timer
+countdown clock
+sports clock|game clock
+shot clock
+chess clock
+microwave clock
+car clock
+oven clock
+date stamp
+diary|planner
+desk calendar
+wall calendar
+day planner
+Rolex
+Casio watch
+Apple Watch face
+Swatch
+# Vehicles and travel
+number plate
+bus number
+train number
+flight number
+seat number
+platform sign
+gate number
+airline ticket
+train ticket
+bus ticket
+metro card|subway card
+Oyster card
+road atlas
+mileage sign
+speed camera
+traffic light countdown
+highway exit sign
+interstate sign
+car dashboard
+fuel gauge
+tachometer|rev counter
+gear stick|gear shift
+motorcycle
+race car number
+NASCAR car
+F1 car
+go kart
+hot air balloon number
+bicycle computer
+bike lock
+helmet number
+lifeboat
+ship hull
+tail number|airplane tail
+cockpit
+altimeter
+compass dial
+pressure gauge
+tire gauge
+tire pressure gauge
+# Home
+house number
+apartment door
+door number
+front door
+street sign
+postbox
+letterbox
+mail slot
+thermostat dial
+washing machine dial
+dishwasher
+air fryer
+toaster dial
+stove knob
+stove
+microwave keypad
+bread maker
+rice cooker
+slow cooker
+coffee maker
+blender
+kettle
+fridge thermostat
+freezer dial
+fan speed switch
+heater dial
+humidifier
+smoke alarm
+fuse box
+light switch timer
+dimmer switch
+security keypad
+alarm panel
+doorbell keypad
+garage door keypad
+smart lock
+landline phone
+cordless phone
+rotary phone
+payphone
+fax machine
+printer
+photocopier
+TV remote
+universal remote
+cable box
+DVD player
+game controller
+Nintendo Switch
+PlayStation
+Xbox
+Game Boy
+tablet
+iPad
+laptop
+computer keyboard
+typewriter
+cash box
+piggy bank
+# School and paper
+exam paper
+test paper
+math test
+quiz
+homework sheet
+math worksheet
+spelling test
+answer sheet
+bubble sheet|scantron
+multiplication chart
+hundreds chart
+place value chart
+abacus
+counting blocks
+counting bears
+number cards
+flashcard
+math flash cards
+fraction bars
+fraction circles
+geoboard
+dominoes
+number puzzle
+jigsaw box
+place card
+page number
+book spine
+library book
+encyclopedia
+almanac
+atlas
+textbook page
+exercise book
+notebook
+graph paper
+lined paper
+diploma
+certificate
+ticket stub
+concert ticket
+movie ticket
+cinema ticket
+theater ticket
+event ticket
+wristband
+lanyard
+bib
+raffle prize
+award certificate
+# Sport
+football jersey
+basketball jersey
+hockey jersey
+soccer shirt
+rugby shirt
+cricket shirt
+racing car
+racehorse saddlecloth
+jockey silks
+dog racing vest
+swimming cap
+sports scoreboard
+cricket scoreboard
+golf scorecard
+bowling scoreboard
+bowling ball
+bowling pin
+pool table balls
+snooker ball
+darts scoreboard
+dart
+basketball shot clock
+stopwatch app
+lap counter
+lane rope
+diving board
+starting block
+weights plate|weight plate
+kettlebell
+medicine ball
+treadmill display
+rowing machine
+exercise bike display
+heart rate monitor
+step counter
+golf cart
+golf tee
+tennis scoreboard
+football field markers
+yard marker
+first down marker|down marker
+penalty spot
+shoe size label
+sock tag
+ski lift ticket|lift pass
+ski run sign
+trail marker
+hiking map
+# Games
+playing cards
+deck of cards
+Uno
+Phase 10
+Skip-Bo
+Rummikub
+Sequence
+Yahtzee
+Monopoly
+Snakes and Ladders|chutes and ladders
+Ludo
+Sorry
+Trouble
+Mancala
+Bingo
+Lotto
+Battleship
+Scrabble tile|scrabble
+Boggle
+Catan dice|settlers of catan
+Dungeons and Dragons dice|d20
+twenty sided die
+Rubik's Cube timer
+Sudoku book
+KenKen
+Kakuro
+Nonogram
+2048
+number tiles
+slot machine
+pinball machine
+arcade machine
+claw machine
+skee ball
+pachinko
+Wheel of Fortune
+The Price Is Right
+Countdown
+# Measuring and science
+measuring tape
+meter stick
+tape rule
+caliper|vernier caliper
+micrometer
+spirit level
+weighing scale
+kitchen scale
+luggage scale
+postal scale
+baby scale
+graduated cylinder
+measuring jug
+pipette
+burette
+thermometer strip
+meat thermometer
+candy thermometer
+oral thermometer
+barometer
+hygrometer
+rain gauge
+anemometer
+seismograph
+voltmeter
+multimeter
+ammeter
+Geiger counter
+oscilloscope
+pH meter
+oximeter|pulse oximeter
+glucose meter
+insulin pen
+inhaler
+pill organizer
+prescription label
+eye chart
+x ray
+hospital wristband
+heart monitor
+ECG
+blood test result
+measuring stick
+growth ruler
+height measure
+ruler app
+# Music and media
+piano keys sheet
+guitar tab
+guitar tuner
+tuning fork
+record
+CD
+vinyl record
+cassette tape
+radio station sign
+jukebox
+DJ mixer
+mixing desk
+amplifier
+volume control
+TV channel
+channel guide|tv guide
+video tape
+DVD case
+film reel
+clapperboard
+camera dial
+lens ring
+film roll
+# Signs and buildings
+road sign
+speed sign
+weight limit sign
+height limit sign
+distance sign
+milestone
+mile post
+kilometer marker
+platform number
+floor number
+elevator panel
+apartment building
+hotel key card
+hotel door
+hospital room
+locker room
+gym locker
+post office box|po box
+parking garage
+parking lot sign
+bus stop sign
+taxi meter
+meter box
+stadium seat
+arena seat
+theater seat
+pew number
+hymn board
+church hymn book|hymnal
+gravestones
+war memorial
+monument plaque
+foundation stone
+date stone
+year sign
+population sign
+city limits sign
+# More
+digital scale
+grocery scale
+deli scale
+gas can
+propane tank
+fire extinguisher
+oxygen tank
+diving watch
+dive computer
+depth gauge
+boat compass
+GPS
+sat nav
+smartphone
+flip phone
+pager
+walkie talkie
+radio scanner
+calculator watch
+graphing calculator
+adding machine
+cash counting machine
+coin sorter
+money counter
+ticket machine
+self checkout
+card reader
+PIN entry device
+ATM screen
+safe dial
+locker combination
+bike combination lock
+luggage tag
+baggage claim tag
+cloakroom ticket
+coat check ticket
+valet ticket
+parking stub
+raffle drum
+lottery machine
+bingo machine
+spinner
+roulette table
+craps table
+blackjack table
+poker table
+board game box
+puzzle box
+age label|age rating
+PEGI rating
+shoe size
+ring size gauge
+hat size
+clothes size label
+paint chip
+paint color card
+seed packet
+plant tag
+fertilizer bag
+bag of flour
+sugar bag
+can of soup
+juice box
+yogurt pot
+pizza box
+fast food receipt
+order screen
+drive thru screen
+menu board
+calorie label
+wine bottle
+wine label
+whisky bottle
+beer bottle cap
+fishing license
+hunting license
+learners permit
+birth certificate
+marriage certificate
+death certificate
+census form
+ballot
+voter card
+jury summons
+court docket
+police badge
+dog tag
+army dog tags
+military uniform
+name badge
+employee badge
+staff ID
+security badge
+visitor badge
+hospital ID bracelet
+medical chart
+dental chart
+vaccination card
+prescription
+eyeglasses prescription
+contact lens box
+hearing aid battery
+jersey number
+football shirt number
+squad number board|substitution board
+fourth official board
+cricket bat sticker
+hockey stick
+racing yacht sail
+sail number
+balloon number
+anniversary cake topper
+number candle
+house plaque
+wedding table number|table number
+restaurant table number
+pager buzzer

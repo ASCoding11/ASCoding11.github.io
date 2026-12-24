@@ -45,3 +45,321 @@ left-handedness
 perfect pitch
 sickle cell anemia
 diabetes
+
+[add]
+Gray eyes|grey eyes
+Heterochromia|two different colored eyes
+Blonde hair|blond hair
+White forelock
+Thick eyebrows
+Chin dimple
+Roman nose
+Button nose
+Hooked nose
+Rosy cheeks
+Olive skin
+Gap in teeth|gap teeth|tooth gap
+Buck teeth
+Earwax type|wet earwax
+Darwin's tubercle
+Ear pits
+Hairy ears
+Chest hair
+Back hair
+Hair whorl
+Short fingers
+Long toes
+Wide feet
+Shoe size
+Hand size
+Posture
+Walk|gait
+Bowlegs|bow legs
+Knock knees
+Scoliosis
+Broad shoulders
+Wide hips
+Petite build
+Lean build
+Muscle tone
+Fast-twitch muscles
+Running speed
+Endurance
+Lung capacity
+Good eyesight
+Nearsightedness|myopia
+Lazy eye
+Crossed eyes
+Double eyelashes
+Longevity|long life
+Aging|looking young
+Tanning ability
+Sensitive skin
+Rosacea
+Psoriasis
+Keloids
+Stretch marks
+Cellulite
+Varicose veins
+Chronotype|night owl
+Early riser
+Sleepwalking
+Sleep talking
+Restless legs
+Bedwetting
+Motion sickness
+Bitter taste|ptc tasting
+Supertaster
+Sweet tooth
+Asparagus smell
+Alcohol flush|asian flush
+Caffeine sensitivity
+Gluten intolerance
+Pain tolerance
+Cold tolerance
+Mosquito attraction|mosquitoes liking you
+Body odor
+Tone deafness
+Rhythm
+Dance ability
+Language talent
+Creativity
+Optimism
+Introversion
+Extroversion
+Risk taking
+Addiction
+Alcoholism
+Depression
+Bipolar disorder
+Schizophrenia
+OCD
+Autism
+Tourette syndrome
+Stuttering
+Ambidexterity
+Tongue folding|cloverleaf tongue
+Raising one eyebrow
+Hypermobility
+Ehlers-Danlos syndrome
+Marfan syndrome
+Tay-Sachs disease
+PKU|phenylketonuria
+Thalassemia
+Hemochromatosis
+G6PD deficiency
+Fragile X syndrome
+Muscular dystrophy
+Spinal muscular atrophy
+Polycystic kidney disease
+BRCA gene
+Breast cancer
+Colon cancer
+Lynch syndrome
+Alzheimer's|alzheimers disease
+Parkinson's|parkinsons disease
+Dementia
+Osteoporosis
+Gout
+Thyroid disease
+Lupus
+Crohn's disease|crohns
+Multiple sclerosis
+Obesity
+Hypertrophic cardiomyopathy
+Long QT syndrome
+Factor V Leiden
+Blood clots
+Tinnitus
+Macular degeneration
+Cataracts
+Retinitis pigmentosa
+Night blindness
+Cleft lip
+Club foot
+Hip dysplasia
+Bunions
+Nosebleeds
+Kidney stones
+Gallstones
+Rh factor|rh negative
+Mitochondrial DNA
+Mutations|genetic mutation
+Dominant genes
+Recessive genes
+Carrier status
+Epigenetics
+Microbiome|gut bacteria
+Antibodies
+Immunity
+Heritage
+Culture
+Family history
+Neanderthal DNA
+Haplogroup
+Estate
+Fortune
+Trust fund
+Life insurance
+Retirement account|ira|401k
+Bonds
+Savings bonds
+Bank account
+Cash
+Gold
+Gold bars
+Silver
+Heirloom|family heirloom
+Family Bible|bible
+Diary
+Letters
+Love letters
+Journal
+Cookbook
+Recipe box
+Fine china|china set
+Family silver|silverware
+Crystal
+Teapot
+Cast iron skillet
+Rocking chair
+Cuckoo clock
+Pocket watch
+Rolex
+Cufflinks
+Tie clip
+Engagement ring
+Christening gown
+Baby clothes
+Fur coat
+Handbag|purse
+Hat
+Military uniform
+Dog tags
+Sword
+Rifle
+Shotgun
+Pocket knife
+Fishing rod
+Tackle box
+Workbench
+Typewriter
+Sewing machine
+Knitting needles
+Christmas ornaments
+Nativity set
+Menorah
+Rosary
+Kimono
+Sari
+Kilt
+Artwork
+Sculpture
+Persian rug|rug
+Hope chest
+Trunk
+Dresser
+Dining table
+China cabinet
+Desk
+Bookcase
+Library
+First edition books
+Comic book collection
+Vintage car|classic car
+Truck
+Tractor
+Boat
+Motorcycle
+RV
+Cabin
+Cottage
+Lake house
+Beach house
+Vacation home
+Apartment
+Condo
+Ranch
+Vineyard
+Orchard
+Timberland
+Mineral rights
+Oil rights
+Water rights
+Patents
+Copyright
+Royalties
+Company
+Shares
+Cryptocurrency|bitcoin
+Gold coins
+Art collection
+Diamonds
+Pearls
+Pearl necklace
+Brooch
+Earrings
+Locket
+Cameo
+Charm bracelet
+Tiara
+Kingdom
+Coat of arms|family crest
+Signet ring
+Family motto
+Nickname
+First name
+Junior|jr
+Dual citizenship
+Tribal membership
+Clan
+Horse
+Cat
+Tortoise
+Houseplant
+Sourdough starter
+Christmas cactus
+Rose bushes
+Heirloom seeds
+Garden
+Mortgage
+Taxes
+Medical bills
+Family feud|feud
+Grudge
+Secrets|family secrets
+Curse|family curse
+Reputation
+Legacy
+Connections
+Social status
+Privilege
+Wealth
+Poverty
+Trauma|generational trauma
+Values
+Morals
+Beliefs
+Political views
+Work ethic
+Manners
+Cooking skills
+Sayings
+Jokes
+Family stories|stories
+Lullabies
+Folk songs
+Card games
+Dialect
+Mannerisms
+Handwriting
+Fashion sense
+Taste in music
+Favorite team|sports team
+Love of reading
+Green thumb
+Carpentry skills
+Trade
+Store
+Restaurant
+Bakery

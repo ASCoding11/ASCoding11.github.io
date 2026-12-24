@@ -40,3 +40,360 @@ stilts
 stomp rocket
 bocce ball
 tetherball
+
+[add]
+Capture the flag
+Cops and robbers
+Hot potato
+Spud
+Ring around the rosie
+London Bridge
+What's the time Mr Wolf
+Grandmother's footsteps
+British bulldog
+Octopus tag
+Sharks and minnows
+Fishy fishy cross my ocean
+Blob tag
+Shadow tag
+Flashlight tag
+Freeze dance
+Statues
+Follow the leader
+Leapfrog
+Wheelbarrow race
+Crab soccer
+Crab walk race
+Piggyback race
+Egg toss
+Water balloon toss
+Water balloon fight
+Snowball fight
+Squirt gun|water gun
+Water pistol
+Nerf blaster|nerf gun
+Water blaster
+Bubble sword
+Bubble solution
+Elastics|french skipping
+Conkers
+Pooh sticks
+Stone skipping|skipping stones
+Mud slide
+Tire run
+Kickball game
+Wiffle bat
+Foam bat
+Catcher's mitt
+Baseball base|bases
+Home plate
+Rebounder
+Soccer cones
+Agility ladder
+Hurdles
+Turbo javelin|foam javelin
+Foam rocket
+Air rocket
+Water rocket|bottle rocket
+Rocket launcher toy
+Stomp rocket kit
+Box kite
+Stunt kite
+Diamond kite
+Delta kite
+Sled kite
+Parafoil kite
+Windsock
+Wind spinner
+Lawn darts|jarts
+Quoits
+Deck quoits
+Shuffleboard
+Lawn bowls|bowls
+Petanque|boules
+Ladder golf|ladderball
+Polish horseshoes|beersbee
+Frisbee golf|disc golf
+Ultimate frisbee
+Guts frisbee
+Roundnet
+Spikeball net
+Paddle board
+Pickleball
+Table tennis|ping pong
+Badminton set
+Shuttlecock
+Speedminton
+Jokgu
+Footbag
+Sepak takraw
+Chinlone
+Jianzi|shuttlecock kicking
+Kemari
+Beach paddle ball|matkot|kadima
+Beach tennis
+Beach volleyball
+Beach football
+Beach cricket
+Backyard cricket
+Rounders
+Stoolball
+Stoop ball
+Box ball
+Four square ball
+Chinese handball
+Butts up
+Pig basketball
+Around the world
+21
+Dunk tank
+Portable basketball hoop
+Hockey puck
+Roller hockey
+Floor hockey
+Field hockey
+Lacrosse
+Lacrosse ball
+Rugby
+Touch rugby
+Tag rugby
+Flag football
+Touch football
+Kicking tee
+Hail Mary
+Soccer
+Futsal
+Street soccer
+Keepy uppy
+Penalty shootout
+Headers and volleys
+Crossbar challenge
+Golf
+Mini golf
+Putting green
+Chipping net
+Rollerblades
+Quad skates
+Skate park
+Half pipe
+Grind rail
+Bike ramp
+Dirt bike
+Mountain bike
+Tandem bike
+Unicycle
+Big Wheel
+Radio Flyer wagon|radio flyer
+Ride-on horse
+Bouncy horse
+Rocking horse
+Jumping stilts
+Bucket stilts
+Pogo ball
+Space hopper|hippity hop
+Jumping castle|bouncy castle
+Inflatable water park
+Splash mat|water mat
+Kiddie pool|paddling pool|wading pool
+Above ground pool
+Pool toys
+Diving board
+Pool slide
+Pool volleyball
+Pool basketball
+Water polo ball
+Underwater football
+Inflatable raft
+Rowboat
+Canoe
+Pedal boat
+Toy boat
+Sand pail|pail
+Sandcastle
+Beach toys
+Toy dump truck
+Toy excavator|digger
+Toy bulldozer
+Toy tractor
+Toy crane
+Puddle jumping
+Bug house
+Bug vacuum
+Critter keeper
+Explorer kit
+Fossil dig kit
+Treasure hunt
+Geocaching
+Tent fort
+Pop-up tent
+Play tent
+Play tunnel
+Playhouse kit
+Wendy house
+Tree swing
+Web swing|nest swing
+Platform swing
+Toddler swing
+Glider swing
+Trapeze
+Gymnastic rings
+Climbing frame
+Climbing net
+Cargo net
+Rope bridge
+Wobble bridge
+Balance board
+Wobble board
+Stepping stumps
+Ninja warrior course
+Tightrope
+Spinning cup
+Spinner bowl
+Sit and spin
+Tube slide
+Wave slide
+Spiral slide
+Backyard playset
+Tree climbing
+Lemonade stand
+Fairy garden
+Daisy chain
+Blowing dandelions
+Four leaf clover hunt
+Leaf rubbing
+Rock painting
+Seashell collecting
+Tide pooling
+Crab catching
+Crabbing net
+Frog catching
+Catching fireflies|firefly jar
+Sparkler|sparklers
+Glow in the dark ball|light up ball
+Spotlight
+Manhunt
+Ringolevio
+King of the hill
+Chicken fight
+Duck duck gray duck
+Hot lava|the floor is lava
+Musical statues
+Catch
+Monkey in the middle|piggy in the middle
+Keep away
+Pickle|hotbox
+Running bases
+500|five hundred
+Jackpot
+Fly's up
+Cartwheel
+Handstand
+Somersault
+Roly poly
+Kendama
+Juggling
+Poi
+Long rope
+Double dutch
+Whirlybird|helicopter spinner
+Flying saucer
+Flying ring|ring frisbee
+Light up frisbee
+Rubber band plane
+Styrofoam plane
+Monster truck toy
+Dune buggy
+Toy car
+Matchbox cars
+Hot Wheels
+Hot Wheels track
+Racing track
+Marble run
+Ball run
+Water wall
+Toy kitchen outdoor|outdoor kitchen
+Army men
+Push toy
+Scooter board
+Skateboard ramp
+Pond hockey
+Snowman
+Snow block maker|snow brick mold
+Igloo maker
+Snowball launcher
+Flexible Flyer
+Snow racer
+Parachute game|play parachute
+Earthball|giant ball
+Cageball
+Kickboard
+Swim noodle
+Swim fins
+Torpedo toy|toypedo
+Pool ring toss
+Floating basketball hoop
+Lilo
+Body board|bodyboard
+Sailboat
+Ball tag
+Bombardment
+Prison ball
+Sidewalk paint
+Outdoor easel
+Music wall|outdoor music wall
+Outdoor xylophone
+Tin can telephone|can phone
+Spy kit
+Potato gun|spud gun
+Slingshot
+Catapult
+Bow and arrow
+Suction cup darts
+Bottle toss
+Tin can alley
+Bowling pins
+Toilet paper toss
+Skittles
+Ninepins
+Giant chess
+Giant checkers
+Giant dominoes
+Giant tic tac toe
+Giant Uno
+Giant pick up sticks
+Giant ludo
+Yard pong
+Water pong
+Toss across
+Totem tennis
+Bat and ball
+Racket
+Tennis
+Paddle tennis
+Snow angel
+Snow castle
+Snow tubing
+Surfing
+Bodysurfing
+Water skis
+Wakeboard
+Squirt bottle
+Rubber ring
+Snorkel set
+Ice hockey
+Cross-country skis
+Snowshoes
+Ice skating
+Orienteering
+Nature walk
+Bird watching
+Geode kit
+Water torpedo
+Racquetball
+Lawn games
+Yard games
+Spray bottle
+Toy sailboat
+Toy stroller
+Remote control helicopter
+Stargazing

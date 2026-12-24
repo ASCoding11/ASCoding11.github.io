@@ -138,7 +138,6 @@ hunts point riverside park
 concrete plant park
 
 [add]
-Red Hook Recreation Area
 Alley Pond Environmental Center
 Annunciation Park
 Underwood Park
@@ -252,7 +251,6 @@ Kingfisher Park
 Ocean Breeze
 Snug Harbor Cultural Center
 Staten Island Botanical Garden
-Sailors Snug Harbor
 Tottenville Shore Park
 Seaside Wildlife Nature Park
 Last Chance Pond Park
@@ -264,8 +262,6 @@ Faber Pool and Park
 Prall's Island|pralls island
 Shooters Island
 Hunter Island
-Orchard Beach Park
-New York Botanical Garden
 Wave Hill Gardens
 Bronx River Park
 Hunts Point
@@ -303,7 +299,6 @@ Pier 51
 Pier 66
 Pier 97
 James J Walker
-Abingdon Square
 Ralph Bunche
 Sutton Place
 Tramway Plaza
@@ -317,7 +312,6 @@ Washington Market
 Tribeca
 Albert Capsouto
 Robert F Wagner Jr Park
-The Battery
 Liberty
 Pier 35
 Pier 42
@@ -331,7 +325,6 @@ Louis Valentino Jr Park
 Carroll
 Cobble Hill
 Brooklyn Heights Promenade|brooklyn promenade|the promenade
-Brooklyn Botanic Garden
 Mount Prospect
 Saratoga
 Fulton
@@ -678,7 +671,6 @@ Crooke's Point
 Evergreen Park
 Murray Playground
 Drier Offerman Park
-Jacob Riis Beach
 Pier 4|Brooklyn Bridge Park Pier 4
 Bronx River Forest
 Agnes Haywood Playground
@@ -755,6 +747,52 @@ Smokey Oval Park
 Rosemary's Playground
 Kosciuszko Pool
 Hunts Point Landing
+Sheridan Square
+Bogardus Garden
+Dyckman Fields
+Frank Golden Park
+Tribute Park
+Harris Field
+Arden Heights Woods
+Tompkinsville Park
+Fort George Hill
+Charybdis Playground
+Bulova Park
+Gotham Park
+South Beach
+Ravenswood Playground
+Old Fort Four Park
+Jacob Joffe Fields
+Mae Grant Playground
+Murphy Brothers Playground
+MacArthur Playground
+Rodale Pleasance
+Sol Bloom Playground
+Gorman Park
+Dongan Playground
+West 4th Street Courts|the cage
+Penn South Playground
+Tony Dapolito Recreation Center
+Mercer Playground
+Minetta Playground
+Little Red Square
+Pearl Street Playground
+Imagination Playground
+Fishbridge Garden
+Mitchel Square
+Quisqueya Plaza
+Forsyth Plaza
+Scarangella Park
+McLaughlin Park
+Trinity Park
+Dean Playground
+Ennis Playground
+Rudd Playground
+Callahan Kelly Playground
+City Line Park
+Fresh Creek Park
+Kings Bay Playground
+Ocean Parkway Malls
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

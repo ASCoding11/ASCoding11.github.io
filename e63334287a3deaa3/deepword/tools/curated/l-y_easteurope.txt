@@ -36,3 +36,378 @@ svickova
 sernik
 zurek
 somloi galuska
+
+[add]
+Barszcz|barszcz czerwony|red borscht
+Barszcz bialy|white borscht
+Chlodnik|chlodnik litewski
+Kapusniak|sauerkraut soup
+Grochowka|polish pea soup
+Ogorkowa|zupa ogorkowa
+Pomidorowa|polish tomato soup
+Zupa grzybowa|polish mushroom soup
+Kwasnica
+Zupa owocowa
+Zupa mleczna|milk soup
+Kluski z makiem
+Makowiec|polish poppy seed cake
+Szarlotka|polish apple pie
+Chrusciki|angel wings
+Oponki
+Placki ziemniaczane
+Placki po wegiersku
+Kotlet schabowy|schabowy|polish pork cutlet
+Kotlet mielony|mielony
+Kotlet de volaille
+Golabki|polish cabbage rolls
+Lazanki
+Kluski kladzione
+Kluski lane
+Pierogi z kapusta i grzybami|cabbage and mushroom pierogi
+Pierogi z jagodami
+Pierogi z serem|cheese pierogi
+Golonka|pork knuckle
+Schab
+Karkowka
+Smalec|lard spread
+Ogorki kiszone|polish sour pickles|fermented pickles
+Salatka jarzynowa|polish vegetable salad
+Sledz w oleju|herring in oil
+Sledz w smietanie|herring in sour cream
+Karp w galarecie|carp in aspic
+Galareta|zimne nozki
+Pasztet|polish pate
+Kielbasa wiejska
+Kielbasa biala|biala kielbasa|white sausage
+Zywiecka
+Kiszka|polish blood sausage
+Boczek|polish bacon
+Poledwica
+Mielonka
+Parowki
+Serdelki
+Pierniki torunskie|torun gingerbread
+Kremowka papieska|papal cream cake
+Sekacz|polish tree cake
+Rurki z kremem
+Drozdzowka
+Jagodzianka|blueberry bun
+Chalka
+Chleb zytni
+Bajgiel|polish bagel
+Rogal swietomarcinski|st martins croissant
+Ser bialy
+Gzik
+Zsiadle mleko
+Maslanka|buttermilk
+Kisiel
+Budyn
+Kompot
+Baba wielkanocna|easter babka
+Grzeski
+Delicje
+Michalki
+Kasztanki
+Pawelek
+Wedel chocolate|wedel
+Wawel chocolate|wawel candy
+Tymbark
+Hortex
+Kubus juice
+Surowka
+Buraczki|polish beet salad
+Chrzan|horseradish
+Polish mustard
+Gulasz
+Polish hunters stew
+Polish sausage
+Polish pickles
+Polish rye bread
+Polish ham
+Polish plum cake|placek ze sliwkami
+Ciasto drozdzowe|yeast cake
+Pierogi ruskie with onions
+Polish fish soup
+Polish beef rolls
+Polish meatballs|pulpety
+Pyzy z miesem
+Kopytka with butter
+Zapiekanka with mushrooms
+Fasolka po bretonsku|polish baked beans
+Kaszanka with onions
+Kaszotto
+Krokiety|polish croquettes
+Paszteciki
+Kulebiak|coulibiac
+Kluski na parze
+Pampuchy with fruit
+Pierogi z owocami
+Polish blueberry soup
+Polish sorrel soup|szczawiowa
+Rosol z makaronem
+Rakott kaposzta|hungarian layered cabbage
+Tokfozelek|squash stew
+Krumplifozelek|potato stew
+Zoldborso fozelek|pea stew
+Lencsefozelek|lentil stew
+Babgulyas|bean goulash soup
+Gombaleves|hungarian mushroom soup
+Ujhazi tyukhusleves|ujhazi chicken soup
+Gulyas|gulyasleves soup
+Csirkepaprikas
+Marhaporkolt|beef stew
+Pacalporkolt|tripe stew
+Vadas|hungarian game stew
+Kolbasz|hungarian kolbasz
+Gyulai kolbasz|gyulai sausage
+Hurka|hungarian liver sausage
+Majas hurka
+Veres hurka
+Teperto|cracklings
+Zsiros kenyer|lard bread
+Korozott
+Pick szalami|pick salami
+Mangalica salami
+Mangalica pork|mangalitsa pork
+Kalocsai paprika
+Szeged paprika
+Hungarian paprika
+Hungarian sweet paprika
+Hungarian hot paprika
+Mákos teszta|makos teszta|poppy seed pasta
+Dios teszta|walnut pasta
+Turos teszta
+Grizes teszta
+Kaposztas teszta|cabbage noodles|krautfleckerl
+Galuska
+Tarhonya
+Makos retes|poppy seed strudel
+Turos retes|cheese strudel
+Almas retes
+Meggyes retes|sour cherry strudel
+Kakaos csiga
+Kossuth kifli
+Mezeskalacs
+Szegedi halaszle
+Rantott hus
+Rantott sajt|hungarian fried cheese
+Becsi szelet
+Hideg meggyleves|cold sour cherry soup
+Lekvar
+Makos guba
+Bukta
+Vargabeles
+Rakoczi turos
+Kremes|francia kremes
+Isler
+Kokuszgolyo|coconut balls
+Turogomboc
+Szilvas gomboc|plum dumplings
+Pozsonyi kifli
+Lekvaros bukta
+Zserbo
+Puszta salad
+Paprikas krumpli
+Hungarian cherry soup
+Hungarian chicken paprikash
+Hungarian goulash
+Hungarian stuffed peppers
+Hungarian langos
+Hungarian strudel
+Hungarian pancakes
+Hungarian sausage soup
+Hungarian bean soup
+Hungarian layered potatoes
+Hungarian lecso
+Hungarian sour cherry
+Sport szelet
+Balaton bar|balaton szelet
+Szamos marzipan
+Goose liver|libamaj
+Roast goose|libacomb
+Duck legs
+Hungarian goose
+Gulyas soup
+Jitrnice
+Jelito|czech blood sausage
+Klobasa|czech klobasa
+Spekacky|czech sausages
+Parky|czech hot dogs
+Nakladany hermelin|pickled cheese
+Hermelin
+Pivni syr|beer cheese
+Drstkova polevka|tripe soup
+Zelnacka|cabbage soup czech
+Kyselo
+Fazolova polevka
+Cockova polevka|lentil soup
+Kuba|czech mushroom barley
+Svestkove knedliky|plum dumplings czech
+Merunkove knedliky|apricot dumplings
+Jahodove knedliky|strawberry dumplings
+Skubanky
+Halusky
+Palacinky
+Zemlovka
+Buchticky se sodo
+Sunkofleky
+Rizek|czech schnitzel
+Topinky|czech fried bread
+Chlebicky
+Veprova pecene|roast pork czech
+Kachna se zelim|roast duck with cabbage
+Moravsky vrabec|moravian sparrow
+Spanelsky ptacek|spanish bird
+Rajska omacka|tomato sauce czech
+Znojemska pecene
+Plnene papriky
+Zeli|czech sauerkraut
+Laskonky
+Kremrole
+Rakvicka
+Spicky
+Trdelnik
+Horicke trubicky
+Stramberske usi|stramberk ears
+Valassky frgal|frgal
+Chodsky kolac
+Vdolky
+Rohlik
+Chleba|czech bread
+Pardubicky pernik|pardubice gingerbread
+Tatranky
+Horalky
+Margot bar
+Haslerky
+Lentilky
+Fidorka
+Kolonada wafers
+Studentska pecet
+Czech beer cheese
+Czech fruit dumplings
+Czech roast duck
+Czech pancakes
+Czech garlic soup
+Czech potato soup
+Czech dill sauce
+Czech gingerbread cookies
+Czech christmas cookies|vanocni cukrovi
+Linecke cukrovi|linzer cookies
+Vosi hnizda|wasps nests
+Kokosky
+Medove perniky
+Czech kolache
+Czech bread dumplings
+Czech potato dumplings
+Czech tartar
+Czech pickled sausages
+Czech goulash soup
+Czech fried cheese
+Czech mushroom soup
+Czech lentils
+Czech plum jam
+Povidla
+Tvaruzky
+Liptov cheese
+Pstruh|trout czech
+Smazeny kapr|fried carp
+Kapr na modro
+Rybi polevka|czech fish soup
+Bramborovy salat|potato salad czech
+Vanocni kapr
+Uzene|czech smoked meat
+Uzene maso
+Krkovice|pork neck
+Vepro|czech pork
+Kuřecí řízek|kureci rizek
+Pecene kure|roast chicken czech
+Hovezi polevka|beef soup
+Zabijacka|pig slaughter feast
+Ovarová polévka|ovarova polevka
+Ovar
+Prejt
+Tlacenka with onion
+Rolada slaska|silesian roulade
+Modra kapusta|silesian red cabbage
+Krupniok
+Szare kluski
+Zylc
+Prazucha
+Maczanka krakowska
+Kotlet pozarski
+Zrazy zawijane
+Pieczen rzymska|polish meatloaf
+Bitki wolowe
+Watrobka|polish liver and onions
+Kaczka z jablkami|duck with apples
+Sledz po kaszubsku
+Pierogi z soczewica|lentil pierogi
+Pierogi z kasza
+Pierogi z grzybami|mushroom pierogi
+Torcik wedlowski
+Piernik staropolski
+Pierniczki
+Sernik krakowski
+Sernik wiedenski
+Pascha|polish paskha
+Mieszanka wedlowska
+Kukulki
+Bulka z makiem
+Kajzerka
+Chleb razowy
+Placki z jablkami|apple pancakes polish
+Kotlety z kurczaka
+Ryba smazona|fried fish polish
+Kluski ziemniaczane
+Pierogi lubelskie
+Cebulaki
+Fuczki
+Moskole
+Tojasos nokedli|egg dumplings hungarian
+Lecsokolbasz
+Csulok|hungarian pork knuckle
+Bableves
+Harcsapaprikas|catfish paprikash
+Gesztenyepure|chestnut puree
+Szilvas lepeny
+Tepertos pogacsa
+Sajtos pogacsa
+Hagymas rostelyos
+Bakonyi sertesborda
+Tokany|csikos tokany
+Toltott csirke
+Paradicsomos kaposzta
+Tarkonyos raguleves
+Kaposztas cvekedli
+Malai|hungarian cornbread
+Kukoricaprosza
+Hungarian chestnut puree
+Hungarian layered pancakes|rakott palacsinta
+Somloi trifle
+Hungarian poppy seed cake|makos kalacs
+Hungarian walnut roll
+Hungarian nut roll|dios beigli
+Hovezi gulas
+Kureci paprika|czech chicken paprikash
+Krupicova kase|semolina porridge
+Bublanina
+Babovka|czech bundt cake
+Kremovy rez
+Jablkovy zavin
+Tvarohove knedliky|curd dumplings
+Chlupaty knedlik
+Karlovarsky knedlik
+Kminova polevka|caraway soup
+Hrachova polevka|czech pea soup
+Gulasova polevka
+Kureci vyvar|czech chicken broth
+Hovezi vyvar|czech beef broth
+Pomazanka
+Vajecna pomazanka
+Tvarohovy kolac
+Makovy kolac
+Povidlovy kolac
+Pernikova chaloupka
+Karlovy Vary wafers
+Prague ham with horseradish
+Olomoucke tvaruzky

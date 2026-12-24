@@ -942,6 +942,11 @@ caractacus burke|mr burke
 mary cattermole|mrs cattermole
 percival dumbledore|mr dumbledore
 Hodrod
+Arthur Plummly
+Algie Longbottom|Great Uncle Algie|Uncle Algie
+Gnarlack
+Langdock Shaw
+Percival Graves
 
 [drop]
 # The same character twice: the second name is now a spelling of the first (see [add]).

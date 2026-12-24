@@ -544,6 +544,672 @@ Frost|frost|ice build up
 Spills|spills|sticky stains|crumbs
 
 
+Capicola
+Ground turkey
+Meatloaf
+Venison
+Liver
+Tofu dogs
+Seitan
+Refried beans
+Black beans
+Chickpeas
+Lentil soup
+Gumbo
+Pot roast
+Pad thai
+Orange chicken
+Calzone
+Quesadilla
+Empanadas
+Pierogi
+Spaghetti sauce|pasta sauce
+Lavash
+Cornbread
+Banana bread
+Pound cake
+Cheesecake slice
+Bread pudding
+Pepper jack
+Laughing Cow
+Cheese spread
+Spray cheese
+Queso
+Nacho cheese
+Evaporated milk
+Condensed milk
+Goat milk
+Eggnog latte
+Coffee concentrate
+Cold coffee
+Limeade
+Fruit punch
+Juice boxes
+Flavored water
+Vitamin water
+Water pitcher
+Ice water
+Meal replacement shake
+Yakult drink
+Sake
+Mirin
+Hoisin sauce
+Teriyaki sauce
+Buffalo sauce
+Cocktail sauce
+Jelly jar|grape jelly
+Fruit preserves
+Pickled beets
+Banana peppers
+Pepperoncini
+Cod
+Tilapia
+Scallops
+Squid
+Octopus
+Applesauce pouches
+Lemon wedges
+Bananas
+Grapefruit halves
+Coconut
+Passion fruit
+Guava
+Jackfruit
+Durian
+Mangosteen
+Shallots
+Sage
+Mixed greens
+Salad bag|bagged salad
+Sweet potatoes
+Kohlrabi
+Mustard greens
+Beet greens
+Butternut squash
+Pumpkin
+Acorn squash
+Tomatillos
+Avocado half
+Fruit platter
+Veggie tray
+Cheese platter
+Charcuterie board
+Salted eggs
+Century eggs
+Cake batter
+Pancake batter
+Waffle batter
+Brownie batter
+Whipped topping|cool whip
+Ice cream cake
+Candy bars
+Jelly beans
+Chocolate truffles
+Bonbons
+Easter eggs
+Advent calendar chocolate
+Leftover birthday cake
+Wedding cake top tier
+Champagne
+Wine
+White wine
+Rose wine
+Beer
+Cider
+Hard seltzer
+Mixers
+Cocktail cherries|maraschino cherries
+Olive brine
+Cocktail onions
+Ice cubes
+Ice trays
+Ice packs for lunch
+Lunch box ice pack
+Teething ring
+Breast pump bottles
+Sippy cup
+Medicine syringe
+Nail polish bottles
+Film rolls
+Plant cuttings
+Candles
+Chocolate coins
+Wedding favors
+Crickets for pets
+Frozen mice
+Sourdough loaf
+Tortilla chips bag
+Peanuts
+Pistachios
+Flaxseed
+Brown sugar
+Cocoa powder
+Cornmeal
+Whole wheat flour
+Brown rice
+Quinoa
+Oats
+Granola
+Dried fruit
+Raisins
+Dates
+Prunes
+Leftover takeout
+Restaurant leftovers
+Chinese takeout boxes
+Mystery leftovers
+Expired milk
+Old yogurt
+Rotten vegetables
+Wilted lettuce
+Half eaten sandwich
+Bite of cake
+Last slice of pizza
+Lunch for tomorrow
+Bag lunch
+Bento box
+Glass containers
+Ziploc bags
+Beeswax wraps
+Bowls with lids
+Baking dish
+Casserole dish
+Crock pot insert
+Pitcher
+Milk carton
+Butter tub
+Ketchup bottle
+Condiment bottles
+Sauce packets
+Soy sauce packets
+Ketchup packets
+Fridge door
+Freezer drawer
+Deli drawer
+Meat drawer
+Light bulb
+Fridge thermostat
+Coils
+Fan
+Drip tray
+Charcoal deodorizer
+Lemon to freshen
+Shopping list
+Notes
+Kids drawings
+Photos
+Calendar
+Takeout menu
+Report card
+Grocery receipt
+
+Velveeta
+Cheez Whiz
+Dairylea
+Cathedral City
+Activia
+Chobani
+Yoplait
+Oikos
+Muller Corner
+Petits Filous
+Simply Orange
+Minute Maid
+Hawaiian Punch
+Arizona iced tea
+Snapple
+Lipton iced tea
+Starbucks Frappuccino bottle
+Perrier
+San Pellegrino
+Fiji water
+Evian
+Monster energy
+Pepsi
+Sprite
+7 Up
+French's mustard
+Grey Poupon
+Frank's RedHot
+Huy Fong
+Jimmy Dean sausage
+Oscar Mayer
+Boar's Head
+Ball Park franks
+Hillshire Farm
+Smucker's
+Land O Lakes
+Country Crock
+Toll House cookie dough
+Daiya
+Tofurky
+Beyond Burger
+Impossible Burger
+Silk
+Lactaid
+Fairlife
+Horizon milk
+Califia
+International Delight
+Kozy Shack
+Lunchly
+Babybel cheese
+Laughing Cow wedges
+Boursin
+Brie wheel
+Cotija
+Queso fresco
+Paneer cubes
+Asiago
+Havarti
+Muenster
+Limburger
+Gorgonzola
+Roquefort
+Wensleydale
+Double Gloucester
+Jarlsberg
+Raclette cheese
+Fontina
+Taleggio
+Sour cream dip
+Artichoke dip
+Queso dip
+Seven layer dip
+Baba ganoush
+Muhammara
+Tapenade
+Pimento cheese
+Chimichurri
+Mole
+Enchilada sauce
+Achaar|indian pickle
+Mango pickle
+Mint chutney
+Tamarind chutney
+Ponzu
+Sambal oelek
+XO sauce
+Black bean sauce
+Doenjang
+Ssamjang
+Furikake
+Wasabi
+Natto
+Umeboshi
+Tsukemono
+Pickled radish
+Kimchi jar
+Giardiniera
+Gherkins
+Bread and butter pickles
+Sauerkraut jar
+Preserved lemons
+Olive tapenade
+Sun-dried tomato pesto
+Pizza sauce
+Vodka sauce
+Ragu
+Carbonara leftovers
+Stir fry leftovers
+Thanksgiving leftovers
+Christmas leftovers
+Ham bone
+Turkey carcass
+Beef stock
+Veggie stock
+Dashi
+Pho broth
+Ramen eggs
+Marinated chicken
+Marinating meat
+Kebabs
+Skewers
+Meat patties
+Kielbasa
+Andouille
+Italian sausage
+Haggis
+Scrapple
+Spam
+Canned tuna leftovers
+Corned beef hash
+Gefilte fish
+Lox and bagels
+Shrimp cocktail
+Fish fillets
+Trout
+Halibut
+Mahi mahi
+Swordfish
+Catfish
+Haddock
+Sea bass
+Crawfish
+Calamari
+Seaweed salad
+Nori
+Tofu skin
+Soy yogurt
+Coconut yogurt
+Oat yogurt
+Almond yogurt
+Vegan cheese
+Plant butter
+Margarine tub
+Shortening
+Tallow
+Schmaltz
+Herb butter
+Compound butter
+Honey butter
+Cinnamon butter
+Brandy butter
+Pot stickers
+Bao buns
+Samosas
+Pakoras
+Falafel
+Spanakopita
+Dolmas|stuffed grape leaves
+Stuffed peppers
+Cabbage rolls
+Moussaka
+Jambalaya
+Fajitas
+Carnitas
+Barbacoa
+Pozole
+Menudo
+Ramen
+Udon
+Soba
+Rice noodles
+Glass noodles
+Fresh noodles
+Egg noodles
+Wonton wrappers
+Dumpling wrappers
+Spring roll wrappers
+Rice paper
+Phyllo dough
+Wonton soup
+Miso soup
+Tom yum
+Chicken noodle soup
+Clam chowder
+Minestrone
+Gazpacho
+Borscht
+Split pea soup
+French onion soup
+Tomato soup
+Butternut squash soup
+Matzo ball soup
+Egg drop soup
+Hot and sour soup
+
+Pizza rolls
+Bagel bites
+Hot pockets
+Tortilla soup
+Lettuce wraps
+Cucumber salad
+Caprese salad
+Greek salad
+Caesar salad
+Waldorf salad
+Tabbouleh
+Couscous salad
+Quinoa salad
+Bean salad
+Ambrosia salad
+Jello salad
+Watergate salad
+Fruit cocktail
+Canned peaches
+Mandarin oranges cup
+Pickled watermelon rind
+Mango slices
+Cherimoya
+Feijoa
+Loquats
+Kumquats
+Yuzu
+Blood oranges
+Pomelo
+Ugli fruit
+Asian pears
+Quince
+Elderberries
+Mulberries
+Huckleberries
+Lingonberries
+Cloudberries
+Physalis|golden berries
+Red currants
+Black currants
+Tomato halves
+Heirloom tomatoes
+Radicchio
+Endive
+Frisee
+Escarole
+Bibb lettuce
+Butter lettuce
+Mache
+Purslane
+Sorrel
+Tarragon
+Oregano
+Bay leaves
+Lemon balm
+Curry leaves
+Kaffir lime leaves
+Thai basil
+Shiso
+Galangal
+Turmeric root
+Horseradish root
+Wasabi root
+Fresh chilies
+Habaneros
+Serrano peppers
+Poblano peppers
+Anaheim peppers
+Shishito peppers
+Padron peppers
+Scotch bonnets
+Ghost peppers
+Bitter melon
+Chayote
+Taro
+Yam
+Cassava
+Lotus root
+Water chestnuts
+Bamboo shoots
+Baby corn
+Enoki mushrooms
+Shiitake mushrooms
+Oyster mushrooms
+Portobello mushrooms
+Chanterelles
+Morels
+Truffles
+Truffle butter
+Garlic scapes
+Ramps
+Fiddleheads
+Fava beans
+Lima beans
+Broad beans
+Watermelon radish
+Salsify
+Sunchokes
+Romanesco
+Broccolini
+Broccoli rabe|rapini
+Gai lan
+Napa cabbage
+Savoy cabbage
+Tatsoi
+Mizuna
+Dandelion greens
+Nettles
+Samphire
+Sea beans
+Seaweed snacks
+Sushi rice
+Spam musubi
+Gimbap rolls
+Bulgogi
+Galbi
+Tteok|rice cakes
+Dorayaki
+Red bean paste
+Pastel de nata
+Cannoli
+Baklava
+Macarons
+Petit fours
+Trifle bowl
+Pots de creme
+Zabaglione
+Mille-feuille
+Napoleon pastry
+Black forest cake
+Red velvet cake
+Tres leches cake
+Coconut cake
+Ice box cake
+Icebox pie
+Banana pudding
+Chocolate pudding
+Sticky toffee pudding
+Christmas pudding
+Mince pies
+Fruitcake
+Stollen
+Panettone
+Yule log
+Gingerbread dough
+Sugar cookie dough
+Shortbread
+Scones
+Clotted cream tea
+Pikelets
+Bagel with cream cheese
+Leftover pancakes
+Leftover waffles
+French toast
+Breakfast burrito
+Egg bites
+Omelette
+Scrambled eggs
+Poached eggs
+Soft boiled eggs
+Tea eggs
+Egg custard
+Hollandaise
+Bearnaise
+Gravy boat
+Turkey gravy
+Stuffing
+Roast potatoes
+Baked potato
+Potato wedges
+Hash browns
+Sweet potato casserole
+Green bean casserole
+Corn casserole
+Cranberry relish
+Candied yams
+Deviled ham
+Foie gras
+Rillettes
+Head cheese
+Aspic
+Jellied eels
+Pickled pigs feet
+Sardine tin
+Caviar tin
+Roe
+Uni
+Tobiko
+Crudo
+Carpaccio
+Steak tartare
+Beef jerky
+Biltong
+Bresaola
+Coppa
+Nduja
+Soppressata
+Lardo
+Pancetta
+Guanciale
+Serrano ham
+Jamon iberico
+Speck
+Bratwursts in beer
+Vienna sausages
+Cocktail sausages
+Pigs in blankets
+Cornish pasties
+Meat pies
+Chicken pot pie
+Steak and kidney pie
+Savory tart
+Galette
+Bagel thins
+Tortilla pinwheels
+Pita pockets
+Hummus cups
+Veggie sticks
+Apple slices
+Grapes on the stem
+Orange slices
+Lemon slices
+Lime wedges
+Cucumber slices
+Pickle spears
+Truffle oil
+Fish oil
+Cod liver oil
+Vitamin D drops
+Probiotic capsules
+Hormone medication
+Eye drops bottle
+Contact lens solution
+Cold compress
+Cooling towel
+Cucumber eye pads
+Toner
+Facial mist
+Aloe vera gel
+Calamine lotion
+Sunburn gel
+Chapstick
+Nail polish remover
+Film camera film
+Camera batteries
+Candle wax
+Superglue
+Christmas cactus cuttings
+Wedding bouquet
+Orchids
+Pet treats
+Fresh dog food
+Bird seed
+Minnows
+Breast milk bags
+Formula bottles
+Pureed baby food
+Teething biscuits
+Frozen teethers
+Squeeze pouches
+
 [drop]
 # ---- spellings moved to their own answer above
 meat|chicken

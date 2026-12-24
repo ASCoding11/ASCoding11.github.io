@@ -43,3 +43,435 @@ rhubarb
 turkish delight
 taramasalata
 bakewell tart
+
+[add]
+Rosé|rose wine
+Pink champagne
+Pink prosecco
+Sparkling rosé
+Frosé|frose
+White zinfandel
+Pink gin
+Pink gin and tonic
+Cosmopolitan
+Strawberry daiquiri
+Strawberry margarita
+Frozen rosé
+Pink lady cocktail
+Clover club
+Paloma
+Sea breeze
+Bay breeze
+Pink squirrel cocktail
+Jack Rose
+Pink negroni
+Raspberry spritzer
+Watermelon agua fresca
+Strawberry agua fresca
+Agua de jamaica|jamaica
+Sorrel drink
+Roselle tea
+Rosehip tea
+Raspberry tea
+Strawberry tea
+Pink matcha|strawberry matcha
+Strawberry latte
+Rose latte
+Beetroot latte|beet latte
+Pink latte
+Kashmiri chai|kashmiri pink tea
+Strawberry boba|strawberry milk tea
+Lychee juice
+Guava juice
+Pink guava juice
+Cranberry cocktail
+Cran-raspberry|cranraspberry
+Cranberry spritzer
+Pomegranate juice
+Strawberry juice
+Watermelon lemonade
+Strawberry lemonade
+Pink Starburst lemonade
+Starbucks Pink Drink
+Dragon Drink
+Mango Dragonfruit Refresher
+Strawberry Acai Refresher
+Pink smoothie
+Raspberry smoothie
+Dragon fruit smoothie
+Pitaya bowl
+Smoothie bowl
+Pink milkshake
+Strawberry malt
+Strawberry soda
+Cream soda pink|pink cream soda
+Fanta Strawberry
+Pink Monster|monster ultra rosa
+Strawberry Fanta
+Strawberry Yoohoo
+Strawberry Quik
+Strawberry kefir
+Pink hot chocolate|ruby hot chocolate
+Ruby chocolate
+Ruby KitKat
+Pink KitKat
+Strawberry Hershey's Kisses
+Pink M&Ms
+Valentine M&Ms
+Pink Peeps
+Strawberry Twizzlers
+Pink Laffy Taffy
+Strawberry Laces
+Pink rock candy
+Seaside rock|stick of rock|blackpool rock
+Pink candy floss
+Pink sugar
+Pink sprinkles
+Sprinkles
+Hundreds and thousands
+Pink frosting
+Pink icing
+Strawberry icing
+Pink buttercream
+Pink fondant
+Pink sugar cookies
+Iced gems
+Pink wafers
+Party Ring|party rings
+Mallow puffs
+Pink Panther wafers
+Pink macaron
+Raspberry macaron
+Rose macaron
+Pink meringue
+Meringue kisses
+Pink cupcake
+Strawberry cupcake
+Pink velvet cake
+Strawberry cake
+Pink cake
+Pink birthday cake
+Barbie cake
+Princess cake|prinsesstarta
+Raspberry cake
+Pink champagne cake
+Strawberry layer cake
+Strawberry roll cake
+Strawberry swiss roll
+Strawberry tart
+Raspberry tart
+Pink lemonade cake
+Pink lemonade pie
+Strawberry pie
+Strawberry rhubarb pie
+Rhubarb crumble
+Rhubarb fool
+Raspberry fool
+Strawberry fool
+Eton mess
+Pavlova
+Strawberry trifle
+Strawberry cheesecake bars
+Raspberry cheesecake
+Strawberry mousse cake
+Raspberry mousse
+Strawberry bavarois
+Strawberry panna cotta
+Rose panna cotta
+Strawberry jelly
+Raspberry jelly
+Raspberry Jell-O
+Cherry Jell-O
+Watermelon Jell-O
+Strawberry Jell-O shots
+Pink jello salad
+Watergate salad
+Strawberry pretzel salad
+Cranberry fluff
+Pink fluff
+Ambrosia salad
+Strawberry jam
+Raspberry jam
+Rhubarb jam
+Guava jelly
+Guava paste
+Quince jelly
+Crabapple jelly
+Red currant jelly
+Cranberry sauce
+Pink applesauce
+Strawberry applesauce
+Strawberry yogurt tube|gogurt
+Strawberry Petit Filous
+Strawberry frozen yogurt
+Pink frozen yogurt
+Strawberry gelato
+Raspberry gelato
+Pink gelato
+Rose ice cream
+Cherry ice cream
+Bubblegum ice cream
+Cotton candy ice cream
+Peppermint ice cream
+Strawberry soft serve
+Pink soft serve
+Strawberry sundae
+Strawberry ice pop
+Strawberry popsicle
+Watermelon popsicle
+Strawberry shortcake ice cream bar
+Pink Panther popsicle
+Strawberry Italian ice
+Strawberry shaved ice
+Pink snow cone
+Falooda
+Rose falooda
+Rooh Afza
+Rose milk
+Rose lassi
+Strawberry lassi
+Rose kulfi
+Gulab jamun syrup
+Pink Turkish delight
+Rose Turkish delight
+Rose loukoum
+Rose jam
+Rose petal jam
+Rose syrup
+Pink barfi
+Rose barfi
+Coconut barfi pink
+Pink coconut ice
+Pink rice
+Beetroot rice
+Pink pasta
+Beet pasta
+Beet ravioli
+Beet risotto
+Beetroot soup
+Beetroot salad
+Pickled beets
+Pickled beet eggs
+Beet juice
+Beetroot hummus
+Pink hummus
+Beet chips
+Pink sauerkraut
+Red cabbage sauerkraut
+Pickled red onion
+Pink pickled onion
+Pickled ginger gari|gari
+Pink pickled turnip
+Lebanese pickled turnip|lift
+Pink peppercorn sauce
+Himalayan salt block
+Rose harissa
+Taramasalata dip
+Pink tzatziki
+Pink mayonnaise
+Fry sauce
+Marie Rose sauce
+Russian dressing
+Thousand Island dressing
+Prawn cocktail
+Shrimp cocktail
+Prawn cocktail crisps
+Crab sticks|surimi|imitation crab
+Kamaboko
+Narutomaki
+Fish cake
+Salmon roe|ikura
+Tobiko
+Masago
+Mentaiko
+Cod roe
+Salmon tartare
+Tuna tartare
+Poke bowl
+Salmon poke
+Tuna poke
+Salmon nigiri
+Tuna nigiri
+Salmon roll
+Spicy tuna roll
+Philadelphia roll
+Rainbow roll
+Salmon carpaccio
+Beef carpaccio
+Steak tartare
+Rare steak
+Medium rare steak
+Roast beef
+Rare roast beef
+Pastrami
+Salt beef
+Corned beef hash
+Spam musubi
+Ham sandwich
+Ham and cheese
+Prosciutto and melon
+Prosciutto e melone
+Jamon iberico
+Jamon serrano
+Speck
+Coppa|capicola|gabagool
+Bresaola
+Lardo
+Pancetta
+Guanciale
+Salami
+Genoa salami
+Soppressata
+Lunch meat
+Luncheon meat
+Ham hock
+Gammon
+Gammon steak
+Canadian bacon|back bacon
+Peameal bacon
+Pork loin
+Pork tenderloin
+Pork belly
+Char siu
+Lap cheong|chinese sausage
+Bak kwa
+Veal
+Lamb chop
+Rack of lamb
+Duck breast
+Raw tuna
+Raw salmon
+Trout
+Rainbow trout
+Steelhead trout
+Arctic char
+Salmon fillet
+Salmon steak
+Gravlax
+Smoked trout
+Langoustine
+Crawfish|crayfish
+Lobster
+Lobster tail
+Lobster roll
+Crab legs
+King crab legs
+Snow crab legs
+Crab cake
+Shrimp scampi
+Shrimp and grits
+Popcorn shrimp
+Coconut shrimp
+Prawn crackers
+Shrimp chips
+Shrimp toast
+Har gow
+Shrimp dumpling
+Sakura ebi
+Red radish
+French breakfast radish
+Easter egg radish
+Pink Lady apple juice
+Pink guava
+Pitaya
+Pink pitaya
+Pink grapefruit juice
+Blood orange juice
+Cara cara
+Pink pineapple|rosé pineapple
+Donut peach
+Peach melba
+Pluot
+Pink grape
+Raspberry
+Strawberry
+Wild strawberry
+White strawberry pineberry|pineberry
+Shallot
+Rhubarb stalk
+Rhubarb compote
+Rhubarb crisp
+Rhubarb soda
+Rhubarb gin
+Beet deviled eggs
+Pink pancakes
+Strawberry pancakes
+Pink waffles
+Strawberry waffle
+Pink French toast
+Strawberry crepe
+Pink bread
+Pink pan dulce|concha|pink concha
+Pan de fresa
+Pink pastry
+Strawberry danish
+Pink Pop-Tarts
+Wild Berry Pop-Tarts
+Strawberry Toaster Strudel
+Strawberry croissant
+Pink croissant
+Pink sprinkle donut
+Homer Simpson donut
+Strawberry glazed donut
+Raspberry donut
+Lofthouse cookie
+Circus animal cookies
+Mother's Circus Animals
+Strawberry Oreo
+Strawberry Pocky sticks
+Hello Panda strawberry
+Yan Yan strawberry
+Strawberry Hi-Chew
+Strawberry Mentos
+Strawberry Chupa Chups
+Pink lollipop
+Strawberry lollipop
+Pink candy cane
+Peppermint stick
+Candy cane
+Pink conversation hearts|sweethearts
+Love hearts candy
+Pink Good and Plenty
+Pink Necco
+Swizzels Drumstick
+Drumstick lolly
+Refreshers candy
+Fruit Salad sweets
+Pink shrimps candy|foam shrimps
+Foam bananas
+Pink mice candy|sugar mice
+Strawberry fudge
+Pink marshmallow fluff
+Strawberry marshmallow
+Pink sugar plum
+Sugared almonds
+Jordan almonds
+Pink Jordan almonds
+Pink white chocolate
+Strawberry white chocolate
+Pink milk tea
+Strawberry Yakult
+Pink yogurt
+Raspberry yogurt
+Cherry yogurt
+Strawberry cream cheese spread
+Pink cream cheese
+Raspberry cream cheese
+Strawberry butter
+Pink butter
+Rose butter
+Pink sorbet
+Rhubarb sorbet
+Grapefruit sorbet
+Pink granita
+Watermelon granita
+Watermelon slush
+Strawberry slushie
+Pink slushie
+Pink Icee
+Strawberry Frappuccino
+Unicorn Frappuccino
+Strawberry Crush
+Pink punch
+Pink Kool-Aid
+Strawberry Kool-Aid

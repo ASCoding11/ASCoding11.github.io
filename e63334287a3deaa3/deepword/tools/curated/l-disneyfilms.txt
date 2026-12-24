@@ -610,6 +610,205 @@ Float (Pixar short)|float pixar
 Wind (Pixar short)|wind pixar
 Lou (Pixar short)|lou pixar
 Nona (Pixar short)|nona pixar
+Glago's Guest
+The Cat That Looked at a King
+Cycles
+Forky Asks a Question
+Water Babies
+The Cookie Carnival
+Three Orphan Kittens
+Three Blind Mouseketeers
+The China Shop
+Santa's Workshop
+Father Noah's Ark
+Peculiar Penguins
+Funny Little Bunnies
+The Busy Beavers
+Bugs in Love
+King Neptune
+Birds of a Feather
+The Spider and the Fly
+Mother Pluto
+More Kittens
+Toby Tortoise Returns
+Woodland Cafe
+The Moth and the Flame
+Merbabies
+The Karnival Kid
+Mickey's Choo-Choo
+The Barn Dance
+The Opry House
+When the Cat's Away
+Wild Waves
+The Chain Gang
+The Picnic
+Pioneer Days
+Traffic Troubles
+The Moose Hunt
+Mickey's Orphans
+The Klondike Kid
+Building a Building
+The Mad Doctor
+Mickey's Gala Premier
+Puppy Love
+Gulliver Mickey
+Two-Gun Mickey
+Mickey's Fire Brigade
+Mickey's Circus
+Alpine Climbers
+Magician Mickey
+Mickey's Amateurs
+Moose Hunters
+The Whalers
+Mickey's Parrot
+Society Dog Show
+Tugboat Mickey
+Pluto's Dream House
+Mr. Mouse Takes a Trip
+Mickey's Delayed Date
+Squatter's Rights
+Mickey and the Seal
+Don Donald
+Donald's Ostrich
+Self Control
+Donald's Better Self
+Donald's Lucky Day
+Donald's Golf Game
+Donald's Penguin
+Chef Donald
+Truant Officer Donald
+Old MacDonald Duck
+Donald Gets Drafted
+Sky Trooper
+Commando Duck
+Donald's Double Trouble
+Working for Peanuts
+Rugged Bear
+Bee at the Beach
+Out of Scale
+Crazy with the Heat
+Up a Tree
+Duck Pimples
+Three for Breakfast
+Corn Chips
+Test Pilot Donald
+Out on a Limb
+Donald Applecore
+Donald's Diary
+Beezy Bear
+Grand Canyonscope
+Contrary Condor
+Donald's Dilemma
+Daddy Duck
+Clown of the Jungle
+Sea Salts
+Winter Storage
+Fire Chief
+The Riveter
+Timber
+Bellboy Donald
+Lucky Number
+Bearly Asleep
+Spare the Rod
+Dragon Around
+Donald's Dream Voice
+Tea for Two Hundred
+Drip Dippy Donald
+Donald's Dog Laundry
+The Autograph Hound
+Goofy and Wilbur
+Goofy's Glider
+The Art of Self Defense
+How to Ride a Horse
+How to Fish
+How to Swim
+How to Play Baseball
+How to Play Golf
+Hello Aloha
+Father's Day Off
+Two Weeks Vacation
+Get Rich Quick
+Tomorrow We Diet!
+Double Dribble
+Victory Vehicles
+How to Be a Detective
+Teachers Are People
+How to Dance
+How to Sleep
+Baggage Buster
+Mickey's Elephant
+Polar Trappers
+Goofy's Freeway Troubles
+Pluto's Quin-puplets
+Pluto's Judgement Day
+Pluto's Party
+Pluto's Sweater
+Bone Trouble
+Pluto's Playmate
+Private Pluto
+Pueblo Pluto
+Pluto's Blue Note
+Pluto's Kid Brother
+Plutopia
+Cold Turkey
+Camp Dog
+Two Chips and a Miss
+Chicken in the Rough
+The Truth About Mother Goose
+A Cowboy Needs a Horse
+Social Lion
+Jack and Old Mac
+In the Bag
+Hooked Bear
+Grin and Bear It
+Trolley Troubles
+Oh, Teacher
+Poor Papa
+The Mechanical Cow
+Great Guns!
+Alice's Wonderland
+Pigs in a Polka
+Mickey's Revue
+The Delivery Boy
+Mickey's Pal Pluto
+Mickey's Good Deed
+The Mail Pilot
+Mickey's Mechanical Man
+Playful Pluto
+Shanghaied
+On Ice
+Mickey's Polo Team
+Orphans' Picnic
+Mickey's Grand Opera
+Mickey's Rival
+Pluto's Purchase
+Mickey Down Under
+Mickey's Surprise Party
+The Fox Hunt
+Donald's Cousin Gus
+Window Cleaners
+The Fire Fighters
+Fishin' Around
+Just Mickey
+The Gorilla Mystery
+The Castaway
+Blue Rhythm
+Mickey's Nightmare
+The Wayward Canary
+Touchdown Mickey
+Mickey in Arabia
+Mickey's Kangaroo
+Ye Olden Days
+The Steeple Chase
+Mickey's Mellerdrammer
+Giantland
+Camping Out
+Mickey's Steam Roller
+Mickey Plays Papa
+The Dognapper
+Mickey's Garden
+Mickey's Man Friday
+Frozen III|Frozen 3
 
 [drop]
 # "Rescuers Down Under" was a spelling of The Rescuers. It is a separate film, added above.

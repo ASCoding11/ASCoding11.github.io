@@ -42,3 +42,708 @@ gumball machine
 Frankenstein's lab
 nuclear power plant
 railroad track
+
+[add]
+Light switch
+Dimmer switch|dimmer
+Circuit breaker|breaker box|breaker panel
+Kill switch
+Emergency stop button|e stop
+Dead man's switch
+Toggle switch
+Rocker switch
+Pull chain lamp|pull chain
+Ceiling fan
+Desk lamp
+Floor lamp
+Torchiere lamp
+String lights
+Desk fan
+Box fan
+Tower fan
+Window fan
+Window air conditioner|window ac unit
+Portable heater
+Radiator
+Boiler
+Water softener
+Pool pump
+Pool heater
+Pool filter
+Gas fireplace
+Wood stove damper|damper
+Chimney flue
+Range hood
+Gas range|gas stove
+Induction cooktop
+Stand mixer|kitchenaid mixer
+Hand mixer
+Immersion blender
+Espresso machine
+Keurig
+Coffee grinder
+Electric grill
+Panini press
+Sandwich maker
+Electric skillet
+Bread maker
+Food dehydrator
+Ice maker
+Water dispenser|water cooler
+Wine fridge
+Chest freezer
+Trash compactor
+Pasta maker
+Meat grinder
+Meat slicer|deli slicer
+Salad spinner
+Kitchen scale
+Oven dial
+Burner knob|stove knob
+Washer
+Dryer
+Steam iron
+Clothes steamer
+Ironing board
+Hair curler|hot rollers
+Hot air brush
+Diffuser
+Air purifier
+Essential oil diffuser
+Heating pad
+Massage gun
+Massager
+Massage chair
+Foot spa
+Tanning bed
+Sauna
+Steam room
+Shower valve|shower knob
+Shower head
+Bathtub
+Bidet
+Toilet flush lever|toilet handle
+Sink
+Kitchen faucet
+Outdoor spigot|spigot
+Water valve|shutoff valve
+Gas valve
+Gas meter
+Water meter
+Electric meter
+Thermostat dial
+Smart thermostat|nest thermostat
+Fuse
+Generator
+Portable generator
+Solar inverter
+Battery charger
+Car battery charger
+Extension cord
+Surge protector
+Ups battery backup|ups
+Light timer
+Motion sensor light
+Window crank
+Blinds|window blinds
+Skylight
+Ceiling projector
+Smart TV
+Cable box
+DVD player
+VCR
+Blu-ray player
+Sound bar|soundbar
+Subwoofer
+Receiver|av receiver
+Turntable
+Cassette player|tape deck
+Boombox
+Walkman
+CD player
+iPod
+Jukebox
+Karaoke machine
+Synthesizer
+Drum machine
+Theremin
+Guitar amp|guitar amplifier
+Guitar pedal|effects pedal|wah pedal
+Bass guitar
+Pickup selector
+Whammy bar|tremolo bar
+Piano pedal|sustain pedal
+Organ|pipe organ
+Accordion
+Harp pedal|pedal harp
+Timpani
+Metronome
+Tuner
+Mixing desk|mixer board
+Radio tuner
+Ham radio
+CB radio
+Police scanner
+Shortwave radio
+Television dial|old tv
+Rotary phone
+Telephone
+Switchboard
+Telegraph
+Morse code key
+Typewriter
+Cash drawer
+Slot machine lever|one armed bandit
+Gumball machine
+Candy machine
+Coin pusher
+Skee ball
+Air hockey table
+Foosball table
+Pinball flippers
+Joystick
+Arcade joystick
+Steering wheel controller
+Flight stick
+Racing simulator
+Game Boy
+PlayStation|ps5
+Steam Deck
+Etch A Sketch
+View-Master
+Jack in the box
+Wind up toy
+Remote control
+Remote control plane|rc plane
+Remote control boat|rc boat
+Toy train
+Lionel train
+Slot car set|slot cars
+Toy robot
+Lego Technic
+Light saber|lightsaber
+Flashlight dial
+Lantern
+Camping lantern
+Camp stove
+Propane tank
+Barbecue|bbq
+Smoker
+Pizza oven
+Patio heater
+Outdoor lights
+Landscape lights
+Fountain pump
+Pond pump
+Aquarium heater
+Aquarium filter
+Aquarium light
+Incubator
+Brooder lamp|heat lamp
+Garage light
+Shop vac
+Pressure washer
+Air compressor
+Nail gun
+Staple gun
+Glue gun|hot glue gun
+Heat gun
+Angle grinder
+Circular saw
+Jigsaw
+Miter saw
+Band saw
+Scroll saw
+Router tool|wood router
+Lathe
+Drill press
+Belt sander
+Orbital sander
+Impact driver
+Rotary tool|dremel
+Welder|welding machine
+Plasma cutter
+Rototiller|tiller
+String trimmer|weedwhacker|line trimmer
+Edger
+Riding mower
+Zero turn mower
+Snow plow
+Wood chipper
+Log splitter
+Chainsaw choke
+Golf cart
+ATV|four wheeler
+Dirt bike
+Snowmobile
+Jet ski
+Boat
+Motorboat
+Sailboat
+Outboard motor
+Yacht
+Ship
+Ferry
+Tugboat
+Car gear shift|gear shift|gear stick|stick shift
+Handbrake|parking brake|emergency brake
+Turn signal|blinker
+Windshield wipers|wiper switch
+Headlight switch
+Hazard lights
+Cruise control
+Ignition
+Car seat lever
+Car window switch|power windows
+Car radio
+Car heater
+Clutch
+Throttle
+Accelerator|gas pedal
+Brake pedal
+Bicycle|bike
+Bike gears|gear shifter
+Bike brakes|brake lever
+Scooter
+Electric scooter
+Moped
+Go kart
+Electric wheelchair|power wheelchair
+Mobility scooter
+Stair lift
+Escalator
+Dumbwaiter
+Cable car
+Ski lift|chair lift
+Gondola
+Roller coaster
+Ferris wheel
+Bumper cars
+Train locomotive|locomotive
+Steam engine
+Subway train|subway
+Tram|streetcar|trolley
+Railroad switch|track switch|points
+Signal box
+Level crossing|railroad crossing
+Railway signal
+Lock gate|canal lock
+Floodgate
+Water tower
+Pumping station
+Windmill
+Wind turbine
+Water wheel
+Mill
+Grain elevator
+Oil rig
+Oil well|pump jack
+Refinery
+Power grid
+Substation
+Transformer
+Control room
+Control panel
+Cockpit
+Jet|jet plane
+Fighter jet
+Glider
+Hot air balloon
+Blimp
+Rocket
+Space station
+Lunar module
+Mars rover
+Satellite
+Excavator
+Backhoe
+Cement mixer
+Crane truck
+Dump truck
+Fire truck
+Ambulance
+Police car
+Garbage truck
+Tow truck
+Combine harvester
+Cherry picker|bucket truck
+Scissor lift
+Pallet jack
+Conveyor belt
+Printing press
+Loom
+Spinning wheel
+Pottery wheel
+Kiln
+Forge
+Furnace control
+Boiler room
+Elevator buttons
+Vault door
+Safe dial
+Padlock|combination padlock
+Bike lock|combination bike lock
+Locker|school locker
+Briefcase lock
+Luggage lock
+Door lock
+Deadbolt
+Turnstile
+Ticket machine
+Parking gate
+Toll gate
+Coin operated laundry
+Car wash
+Gas pump|fuel pump
+Air pump|tire pump
+Beer tap|tap
+Soda machine
+Coffee machine
+Slushie
+Cotton candy machine
+Snow cone machine
+Hot dog roller
+Milkshake machine
+Fryer
+Pizza conveyor oven
+Dishwashing machine
+Cash register drawer
+Stage light board|lighting board
+Spotlight
+Fog machine
+Smoke machine
+Bubble machine
+Strobe light
+Disco ball
+Laser light show
+Movie projector
+Film projector
+Overhead projector
+Slide projector
+Camera
+Film camera
+Polaroid camera
+Video camcorder|camcorder
+Light meter
+Microscope focus knob
+Oscilloscope
+Multimeter
+Voltmeter
+Ammeter
+Signal generator
+Power supply
+Centrifuge
+Autoclave
+Bunsen valve
+Fume hood
+Ventilator
+Defibrillator
+Dentist drill
+X-ray machine
+MRI machine
+Hospital bed controls
+Pressure gauge
+Compass
+Barometer
+Thermometer dial
+Speedometer
+Odometer
+Tachometer
+Altimeter
+Fuel gauge
+Volume knob
+Stopwatch
+Timer
+Watch crown|watch
+Rolex
+Cuckoo clock
+Grandfather clock
+Kitchen timer dial
+Pressure cooker valve
+Wok burner
+Chafing dish
+Fondue pot
+Waffle maker
+Crepe maker
+Electric wok
+Pressure cooker dial
+Gas grill knobs
+Hot water heater dial
+Toaster lever
+Kettle switch
+Bathroom light
+Bathroom exhaust fan
+Vanity light
+Chandelier
+Pendant light
+Track lighting
+Under cabinet lights
+Ceiling light
+Wall sconce
+Porch light
+Floodlight
+Security light
+Landscape lighting switch
+Pool light switch
+Hot tub controls
+Jacuzzi
+Steam shower
+Electric toilet|smart toilet
+Toilet seat warmer
+Heated towel rack
+Hand dryer
+Paper shredder
+Laminator
+Label maker
+Binding machine
+3D printer
+Laser cutter
+Vinyl cutter|cricut
+Embroidery machine
+Serger
+Knitting machine
+Heat press
+Kiln controller
+Pottery kiln
+Electric drill press
+Hammer drill
+Rotary hammer
+Impact wrench
+Reciprocating saw
+Oscillating tool
+Tile saw
+Planer
+Jointer
+Biscuit joiner
+Air hammer
+Paint sprayer
+Caulk gun
+Grease gun
+Torque wrench
+Ratchet
+Vise
+Clamp
+Car jack lever
+Hydraulic jack
+Engine hoist
+Chain hoist
+Winch
+Come along
+Pulley system
+Lever arch file
+Stapler
+Hole punch
+Paper cutter|guillotine cutter
+Pencil sharpener crank
+Rolodex
+Desk chair lever
+Gaming chair
+Standing desk
+Adjustable bed
+Lift chair
+Massage table
+Tattoo machine
+Barber clippers
+Dentist light
+Eye exam machine|phoropter
+Hearing test machine
+Blood pressure machine
+Oxygen concentrator
+CPAP machine
+Nebulizer
+Humidifier dial
+Electric bike
+Electric skateboard
+Electric unicycle
+Hoverboard switch
+Kick scooter brake
+Stroller brake
+Lawn tractor
+Zero turn
+Garden tractor
+Skid steer|bobcat
+Telehandler
+Front loader
+Grader|road grader
+Steamroller|road roller
+Asphalt paver
+Trencher
+Pile driver
+Tower crane
+Mobile crane
+Gantry crane
+Overhead crane
+Bridge crane
+Reach stacker
+Straddle carrier
+Container ship
+Oil tanker
+Cargo plane
+Seaplane
+Helicopter collective
+Joystick controls
+Throttle quadrant
+Flight simulator
+Driving simulator
+Arcade racing game
+Motion simulator
+Pachinko machine
+Pachislot
+Coin changer
+Ticket redemption game
+Crane game
+Whac-A-Mole
+Strength tester|high striker
+Love tester machine
+Fortune teller machine
+Penny press machine
+Photo booth switch
+Popcorn cart
+Hot chocolate machine
+Frozen yogurt machine
+Soft serve machine
+Beer keg tap
+Wine dispenser
+Soda gun
+Cocktail machine
+Juicer press
+Citrus press lever
+Espresso lever machine
+Manual coffee grinder
+Pasta extruder
+Sausage maker
+Tortilla maker
+Rice mill
+Grain mill
+Flour mill
+Corn grinder
+Apple press
+Cider press
+Wine press
+Olive press
+Butter churn
+Cream separator
+Milking machine
+Hay baler
+Seed drill
+Plow|plough
+Cultivator
+Sprayer|crop sprayer
+Irrigation pivot|center pivot
+Windmill pump
+Hand pump|water pump handle
+Well crank
+Bucket winch
+Railway handcar
+Hand cart
+Steam locomotive throttle
+Diesel engine
+Generator panel
+Solar panel inverter
+Battery storage system|powerwall
+Nuclear reactor
+Coal plant
+Hydroelectric dam
+Lock and dam
+Sluice gate
+Water valve wheel
+Fire hydrant
+Fire sprinkler valve
+Fire alarm pull station|fire alarm pull
+Emergency brake handle|train emergency brake
+Emergency exit door|panic bar
+Elevator emergency stop
+Escalator stop button
+Treadmill safety key
+Pinball plunger
+Gumball crank
+Toy crank
+Music box crank
+Hurdy gurdy
+Barrel organ|organ grinder
+Player piano
+Accordion bellows
+Harmonium
+Mellotron
+Hammond organ
+Moog synthesizer
+Modular synth
+Sampler
+Keytar
+Electric violin
+Electric drum kit
+DJ controller
+Turntable pitch fader
+Crossfader
+Audio interface
+Equalizer
+Compressor audio
+Reverb unit
+Delay pedal
+Distortion pedal
+Fuzz pedal
+Looper pedal
+Volume pedal
+Talk box
+Megaphone
+PA system
+Light dimmer board
+Follow spot
+Moving head light
+Stage elevator
+Fly system|theater fly rail
+Trapdoor lever
+Projector screen
+Garage heater
+Shop light
+Work light
+Head torch
+Lantern dial
+Bike light
+Dashboard knobs
+Climate control
+Seat warmer
+Heated steering wheel
+Sunroof switch
+Door lock switch
+Mirror adjuster
+Trunk release
+Hood release lever|hood latch
+Fuel door release
+Gear lever
+Paddle shifters
+Turn signal stalk
+Wiper stalk
+Ignition key
+Push start button
+Kill switch motorcycle
+Choke lever
+Clutch lever
+Brake lever bike
+Derailleur
+Bike shifter
+Joystick wheelchair
+Power chair
+Golf cart switch
+Boat throttle
+Bilge pump switch
+Anchor windlass
+Ship's wheel|helm
+Engine order telegraph
+Periscope
+Sonar
+Radar
+Torpedo tube
+Submarine ballast lever
+Tank turret
+Fighter jet throttle
+Ejector seat|ejection seat lever
+Landing gear lever
+Flaps lever
+Rudder pedals
+Yoke
+Space capsule
+Space shuttle cockpit
+Soyuz
+Apollo command module
+Lunar rover

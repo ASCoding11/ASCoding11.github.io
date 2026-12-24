@@ -51,3 +51,646 @@ A rug
 Ribbon at a grand opening
 Losses
 Corners
+
+[add]
+steak
+brisket
+pork loin
+lamb
+lamb chops
+veal
+venison
+salami
+pepperoni
+prosciutto
+deli meat
+hot dog
+bratwurst
+chorizo
+meatloaf
+chicken breast
+chicken wings
+whole chicken
+turkey breast
+ham steak
+salmon
+tuna
+cod
+tilapia
+trout
+shrimp
+lobster
+crab legs
+squid
+octopus
+fish fillet
+sashimi
+tuna steak
+pot roast
+prime rib
+tenderloin
+filet mignon
+ribeye
+sirloin
+flank steak
+skirt steak
+pork belly
+pork shoulder
+ham hock
+spare ribs
+baby back ribs
+rack of lamb
+leg of lamb
+sandwich in half
+sub sandwich
+grilled cheese
+panini
+wrap
+pita
+naan
+tortilla
+flatbread
+focaccia
+ciabatta
+sourdough
+rye bread
+banana bread
+zucchini bread
+cornbread
+loaf of bread
+rolls
+croissant
+biscuits
+scones
+cinnamon rolls
+danish
+pastry
+pie crust
+puff pastry
+phyllo
+pizza dough
+pasta dough
+gnocchi
+ravioli
+lasagna noodles
+egg rolls
+spring rolls
+dumplings
+enchiladas
+tamales
+taco
+calzone
+stromboli
+pot pie
+shepherd's pie
+casserole
+frittata
+omelet
+hard boiled egg
+deviled eggs
+tart
+cupcake
+pound cake
+carrot cake
+layer cake
+sheet cake
+cheesecake bars
+lemon bars
+blondies
+rice krispie treats
+cookie bars
+toffee
+brittle
+nougat
+candy bar
+caramels
+licorice
+taffy
+cake pops
+pie slices
+apple pie
+pumpkin pie
+pecan pie
+key lime pie
+cherry pie
+ice cream sandwich
+watermelon slices
+apple slices
+orange slices
+lemon wedges
+lime wedges
+grapefruit halves
+blueberries
+raspberries
+blackberries
+cherries
+kumquat
+lychee
+guava
+passion fruit
+persimmon
+quince
+durian
+jackfruit
+starfruit
+cranberries
+gooseberries
+tangerine
+clementine
+blood orange
+pomelo
+yuzu
+breadfruit
+soursop
+mangosteen
+rambutan
+custard apple
+prickly pear
+zucchini sticks
+carrot sticks
+celery sticks
+potato wedges
+french fries
+hash browns
+home fries
+scalloped potatoes
+spinach
+arugula
+romaine
+iceberg lettuce
+collard greens
+swiss chard
+mustard greens
+watercress
+endive
+radicchio
+napa cabbage
+red cabbage
+green onions
+red onion
+white onion
+sweet onion
+pearl onions
+garlic cloves
+horseradish
+daikon
+kohlrabi
+rutabaga
+celery root
+taro
+cassava
+lotus root
+bamboo shoots
+water chestnuts
+bean sprouts
+snow peas
+snap peas
+edamame
+chili peppers
+habanero
+serrano
+poblano
+anaheim pepper
+banana peppers
+pepperoncini
+acorn squash
+spaghetti squash
+delicata squash
+kabocha
+pattypan squash
+chayote
+bitter melon
+tomatillo
+heirloom tomatoes
+roma tomatoes
+beefsteak tomato
+sun dried tomatoes
+basil
+mint
+rosemary
+thyme
+sage
+oregano
+dill
+lemongrass
+tarragon
+bay leaves
+scallion greens
+portobello
+shiitake
+button mushrooms
+truffle
+nuts
+pecans
+cashews
+hazelnuts
+pistachios
+chestnuts
+brazil nuts
+macadamia nuts
+coconut meat
+dried fruit
+dried apricots
+prunes
+raisins
+candied fruit
+cheddar
+mozzarella
+swiss cheese
+brie
+gouda
+parmesan
+blue cheese
+feta
+camembert
+provolone
+pepper jack
+cheese wheel
+block of cheese
+cheese slices
+cheese cubes
+tofu cubes
+tempeh
+seitan
+paneer
+halloumi
+butter sticks
+cold cuts
+spam
+bologna
+pastrami
+corned beef
+liver
+kidneys
+gizzards
+chicken thighs
+drumsticks
+cutlets
+schnitzel
+fajita meat
+stir fry vegetables
+salad
+coleslaw
+salsa
+pico de gallo
+guacamole ingredients
+fruit salad
+charcuterie
+crust off the bread
+crusts
+fat off the meat
+fat
+gristle
+bones
+skin off the chicken
+fish heads
+shrimp tails
+stems
+leaves off the stem
+tops off strawberries
+ends off the green beans
+end of the cucumber
+corn kernels
+cake layers
+cake into slices
+pie into slices
+pizza into slices
+sandwich into triangles
+food into bites
+food for a toddler
+grapes in half
+hot dogs into coins
+pancakes into pieces
+noodles with scissors
+sushi roll into pieces
+bread into cubes
+croutons
+breadcrumbs
+cookie cutter shapes
+cookies with a cookie cutter
+biscuit dough
+fondant
+marzipan
+gingerbread
+gingerbread house pieces
+ice sculpture
+snow blocks
+butter sculpture
+pumpkin carving|jack o lantern
+turnip lantern
+watermelon carving
+fruit carving
+soap carving
+wood carving
+whittling
+linoleum block|lino
+rubber stamp
+silhouette
+paper chain
+paper hearts
+valentines
+cutouts
+paper cutouts
+pop up cards
+greeting cards
+cardstock
+card stock
+poster board
+foam board
+felt shapes
+fabric squares
+quilt pieces
+paper patterns
+sewing thread
+yarn
+embroidery floss
+elastic
+lace
+trim
+zipper
+buttons off a shirt
+labels
+tags off clothes
+tags off new clothes
+sleeves
+shorts
+cut off shorts|cutoffs
+t shirt
+skirt
+dress
+curtains
+upholstery
+vinyl
+canvas
+denim
+silk
+cotton
+wool
+fleece
+burlap
+linen
+velvet
+leather strips
+rubber
+foam
+foam pool noodle|pool noodle
+pvc pipe
+copper pipe
+tubing
+hose
+garden hose
+rebar
+iron bar
+aluminum
+copper
+brass
+tin
+tin foil|aluminum foil
+parchment paper
+wax paper
+paper towels
+toilet paper
+napkins
+coupon
+receipt
+newspaper clippings
+article
+photos
+photographs
+negatives
+film strips
+filmstrip
+movie scene
+deleted scene
+commercial
+trailer
+reel
+mixtape
+track
+song
+podcast
+interview
+speech
+script
+lines in a play
+chapter
+paragraph
+words from an essay
+budget
+expenses
+corners when cleaning
+deck of cards
+in line
+class schedule
+ties with someone
+knees
+elbows
+skin
+toe
+forehead
+chin
+hand
+thumb
+shins
+cut when shaving
+bangs at home
+layers
+fringe
+bob
+buzz cut
+crew cut
+pixie cut
+mullet
+mohawk
+undercut
+fade
+hairline
+sideburns
+eyebrows
+eyelashes
+wig
+hair extensions
+dreadlocks
+braids
+ponytail
+cat's claws|cat claws
+horse hooves
+sheep wool
+dog fur
+pet hair
+dog's toenails
+hooves
+lawn
+yard
+shrubs
+bushes into shapes
+topiary
+roses for a vase
+tulips
+sunflowers
+daisies
+lilies
+bouquet
+flower arrangement
+herbs from the garden
+vegetables from the garden
+lettuce from the garden
+wildflowers
+saplings
+trees down
+firewood
+kindling
+lumber
+boards
+plywood
+two by four
+studs
+beams
+logs into firewood
+stumps
+bamboo
+reeds
+cane
+vines
+ivy
+brambles
+blackberry bushes
+thorns
+tall grass
+corn stalks
+hayfield
+grain
+barley
+oats
+rice paddies
+cotton plants
+tobacco
+timber
+forest
+rainforest
+christmas tree branches
+wreath
+garland
+mistletoe
+holly
+pine boughs
+evergreen
+rock
+stone slabs
+brick
+concrete
+pavement
+asphalt
+countertop
+quartz
+slate
+limestone
+sandstone
+crystal
+diamond ring
+sapphire
+amethyst
+opal
+jade
+pearl
+gold
+silver
+platinum
+jewelry
+key copy
+stained glass
+mirror
+plexiglass
+acrylic
+mat board
+frame
+photo mat
+canvas for painting
+lino block
+clay with a wire
+pottery
+glaze
+shapes
+squares
+circles
+triangles
+strips
+ribbons for a present
+bows
+gift wrap
+packing peanuts
+bubble wrap
+shipping box
+cereal box
+milk carton
+egg carton
+toilet paper roll
+paper towel roll
+plastic bottle
+soda can
+tin can
+can lid
+bottle caps
+straws
+balloons
+balloon string
+streamers
+banner
+tape measure
+caution tape
+grand opening ribbon
+ribbon at a ceremony
+wedding cake at a wedding
+cake at a birthday party
+umbilical cord at birth
+baby's nails
+toddler's hair
+first haircut
+the power
+the engine
+the lights
+the music
+the mic
+the call
+the signal
+connection
+ties with a friend
+corners in a car
+someone off in traffic
+someone off
+in front of someone
+across the field
+across the lawn
+through the woods
+a shortcut
+a corner
+a path through the jungle
+grooves
+notches
+slits
+holes in paper
+eyeholes in a mask
+mask
+costume
+pattern pieces
+vinyl decals
+decals
+stickers from a sheet
+labels with a cricut
+iron on transfer
+heat transfer vinyl
+padlock
+chain link fence
+barbed wire
+handcuffs
+tie wrap
+rope bridge
+anchor line
+fishing line
+kite string
+tether
+leash
+seatbelt
+straps
+zip ties off a package
+cable ties

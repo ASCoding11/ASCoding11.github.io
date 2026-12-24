@@ -36,3 +36,261 @@ mochi
 olive oil
 pop rocks
 marshmallow fluff
+
+[add]
+Butterscotch
+Butterscotch sauce
+Jimmies
+Nonpareils
+Rainbow sprinkles
+Chocolate sprinkles
+Hundreds and thousands
+Sugar pearls
+Dragees
+Crushed peanuts
+Peanuts
+Salted caramel
+Dulce de leche
+Marshmallow cream
+Pineapple sauce
+Cherry sauce
+Blueberry sauce
+Raspberry sauce
+Fudge sauce
+Maraschino cherry
+Amarena cherries
+Luxardo cherries
+Brandied cherries
+Candied cherries
+Cool Whip
+Brownie bites
+Shortbread
+Biscotti
+Macarons
+Fruity Pebbles
+Cocoa Puffs
+Cinnamon Toast Crunch
+Lucky Charms
+Froot Loops
+Corn flakes
+Golden Grahams
+Honey Nut Cheerios
+Trix
+Cookie Crisp
+Cake batter
+Birthday cake
+Pie crust
+Pound cake
+Angel food cake
+Cheesecake
+Mini M and Ms
+Twinkie
+Hostess cupcake
+Oatmeal cookie
+Snickerdoodle
+Nilla wafers
+Chips Ahoy
+Nutter Butter
+Fig Newton
+Pocky
+Hello Panda
+Stroopwafel
+Churro
+Funnel cake
+Red bean
+Matcha powder
+Sweet corn
+Ube
+Pandan
+Black sesame
+Grass jelly
+Popping boba
+Lychee jelly
+Coconut jelly
+Evaporated milk
+Sweet potato
+Candied ginger
+Candied orange peel
+Fruit cocktail
+Canned peaches
+Grilled pineapple
+Roasted figs
+Caramelized bananas
+Bananas foster
+Cherries jubilee
+Fried banana
+Dried cranberries
+Dried mango
+Freeze dried strawberries
+Toasted coconut
+Shredded coconut
+Slivered almonds
+Candied pecans
+Praline
+Honeycomb
+Sponge candy
+Meringue
+Gumdrops
+Gumballs
+Licorice
+Red Vines
+Hot Tamales
+Mike and Ikes
+Airheads
+Laffy Taffy
+Sour belts
+Peach rings
+Fruit snacks
+Dots
+Sno Caps
+Goobers
+Peanut M and Ms
+Peppermint bark
+Crushed candy canes
+Butter mints
+Mint chips
+Mint leaves
+Chili flakes
+Tajin
+Chamoy
+Popcorn
+Caramel corn
+Kettle corn
+Cracker Jack
+Cold brew
+Cookie butter
+Peanut butter sauce
+Cookie crumble
+Brown butter
+Streusel
+Cinnamon sugar
+Brown sugar
+Sugar cone
+Cake cone
+Waffle bowl
+Rolled wafer
+Fan wafer
+Chocolate curls
+Chocolate drizzle
+White chocolate chips
+Butterscotch chips
+Cinnamon chips
+Dark chocolate chips
+Chocolate rocks
+Sixlets
+Edible gold leaf
+Edible flowers
+Candy eyes
+Conversation hearts
+Lemon zest
+Orange zest
+Lime zest
+Mint
+Wafer cookie
+Fresh berries
+Mixed nuts
+Spanish peanuts
+Toasted almonds
+Crushed pistachios
+Crushed Heath
+Crushed Butterfinger
+Crushed graham crackers
+Crushed Oreos
+Malt powder
+Malted milk balls
+Ovaltine
+Hot chocolate powder
+Strawberry jam
+Raspberry jam
+Lemon curd sauce
+Key lime
+Pumpkin pie
+Apple pie
+Cherry pie filling
+Blueberry pie filling
+Apple pie filling
+Cobbler
+Crumble
+Brownie batter
+Chocolate cake
+Red velvet cake
+Carrot cake
+Cupcake
+Waffle
+Crepe
+Cinnamon roll
+Glazed donut
+Donut holes
+Eclair
+Cannoli shell
+Baklava
+Halva
+Turkish delight
+Nougat
+Fudge
+Truffles
+Bonbons
+Chocolate truffle
+Caramel candies
+Kraft caramels
+Tootsie Rolls
+Charleston Chew
+Mr Goodbar
+Krackel
+Symphony bar
+Hershey's bar|hersheys bar
+Dove chocolate
+Cadbury Dairy Milk
+Toblerone
+Aero
+Maltesers
+Smarties
+Galaxy
+Bounty
+Mars bar
+Lion bar
+Daim
+Cheerios
+Granola clusters
+Puffed rice
+Crispy rice
+Rice cakes
+Wafer rolls
+Pirouline
+Ladyfingers
+Amaretti
+Gingersnaps
+Gingerbread
+Speculoos
+Digestive biscuits
+Tim Tams
+Jaffa cakes
+Pop Tarts
+Rice Krispies Treats
+Moon Pie
+Little Debbie
+Oatmeal cream pie
+Zebra cakes
+Swiss rolls
+Ding Dongs
+Ho Hos
+Hostess Sno Balls
+Chocolate covered almonds
+Chocolate covered raisins
+Yogurt covered pretzels
+Chocolate covered espresso beans
+Trail mix
+Cookie dough bites
+Cheesecake chunks
+Frozen yogurt
+Sherbet
+Sorbet
+Gelato
+Frosting
+Buttercream
+Cream cheese frosting
+Cherry on top
+Wafer stick
+Chocolate stick
+Pretzel rods
+Chocolate dipped pretzels

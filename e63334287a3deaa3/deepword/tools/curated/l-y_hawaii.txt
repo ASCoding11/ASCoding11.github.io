@@ -36,3 +36,358 @@ lau lau
 lomi lomi salmon
 saimin
 lilikoi
+
+[add]
+Kalua pig|kalua pork
+Ahi
+Ahi tuna
+Ahi poke
+Spam musubi
+Shoyu chicken
+Garlic shrimp
+Shrimp truck shrimp
+Butter garlic shrimp
+Mochiko chicken
+Chicken adobo
+Pork adobo
+Kalbi
+Bulgogi
+Meat jun
+Korean chicken
+Teri burger
+Teriyaki burger
+Saimin noodles
+Fried saimin
+Udon
+Somen salad
+Pancit
+Lechon
+Lechon kawali
+Pinakbet
+Dinuguan
+Bibingka
+Halo-halo
+Turon
+Ube
+Ube cake
+Ube mochi
+Poi mochi
+Butter mochi
+Mochi ice cream
+Okinawan sweet potato|purple sweet potato
+Okinawan sweet potato pie
+Haupia squares
+Haupia cake
+Coconut cake
+Lilikoi chiffon pie
+Lilikoi bars
+Lilikoi cheesecake
+Guava chiffon cake
+Guava jam
+Guava juice
+Guava bread
+Mango bread
+Pineapple bread
+Sweet bread|Hawaiian sweet bread
+Portuguese sweet bread|pao doce
+Malasada with haupia filling
+Cream puffs
+Coco puffs
+Liliha Bakery coco puffs
+Shave ice with ice cream
+Shave ice with azuki beans
+Azuki beans
+Mochi balls
+Arare|kakimochi
+Rice crackers
+Furikake popcorn
+Hurricane popcorn
+Taro chips
+Maui-style potato chips|Maui chips
+Kettle chips
+Dried mango
+Dried cuttlefish|dried aku
+Dried squid
+Beef jerky
+Pipi kaula
+Smoked meat
+Kalua pig and cabbage
+Pork laulau
+Chicken laulau
+Pulehu ribs
+Pulehu steak
+Huli huli pork
+Rotisserie chicken
+Chicken teriyaki plate
+Mixed plate
+Mini plate
+Bento
+Musubi bento
+Chicken katsu curry
+Katsu curry
+Pork katsu|tonkatsu
+Fish katsu
+Mahi mahi plate
+Fish tacos
+Fish and chips
+Furikake salmon
+Furikake ahi
+Seared ahi
+Ahi katsu
+Ahi steak
+Blackened ahi
+Ahi sashimi
+Sashimi
+Poke bowl
+Shoyu poke
+Spicy ahi poke
+Limu poke
+Inamona poke
+Hawaiian-style poke
+Oyster poke
+Octopus|tako
+Raw fish
+Aku
+Ulua
+Uku
+Moi
+Mullet
+Hapuupuu
+Wahoo
+Marlin
+Swordfish|shutome
+Butterfish
+Black cod
+Smoked marlin
+Smoked ahi
+Fish jun
+Crab legs
+Kona lobster
+Kona kampachi
+Abalone
+Shrimp scampi
+Kahuku shrimp
+Giovanni's shrimp
+Spicy garlic shrimp
+Coconut crab
+Sea urchin|uni
+Wana
+Seaweed
+Ogo
+Haupia pudding
+Taro rolls
+Taro bread
+Taro pancakes
+Taro ice cream
+Taro mochi
+Kulolo bars
+Ulu|breadfruit fries
+Breadfruit chips
+Mamaki tea
+Kona coffee ice cream
+Macadamia nut ice cream
+Coconut ice cream
+Pineapple ice cream
+Pineapple sherbet
+Lilikoi ice cream
+Guava ice cream
+Mango ice cream
+Haupia ice cream
+Dole pineapple
+Maui Gold pineapple
+Sugar loaf pineapple
+White pineapple
+Kona coffee beans
+Maui coffee
+Ka'u coffee
+Molokai coffee
+Hawaiian chocolate
+Big Island honey
+Ohelo berries
+Mountain apple|ohia ai
+Lychee nuts
+Rambutan
+Longan
+Jackfruit
+Soursop
+Mangosteen
+Abiu
+Avocado
+Coconut meat
+Fresh coconut
+Coconut candy
+Candied ginger
+Pickled mango
+Li hing mango
+Li hing gummy bears
+Li hing pineapple
+Rock salt plum
+Sweet sour mango
+Kim chee|kimchi
+Takuan
+Ume
+Umeboshi
+Ochazuke
+Onigiri
+Spam onigiri
+Spam katsu
+Spam fried noodles
+Spam tempura
+Spam saimin
+Spam and rice
+Spam burger
+Spam and Portuguese sausage
+Portuguese bean soup
+Linguica
+Vienna sausage
+Corned beef hash
+Corned beef and cabbage
+Corned beef musubi
+Hot dog musubi
+Egg musubi
+Chicken musubi
+Bacon musubi
+Tuna musubi
+Spam egg musubi
+Loco moco with gravy
+Loco moco burger
+Hamburger steak
+Beef stew
+Hawaiian beef stew
+Chili rice
+Chili and rice
+Chili frank
+Oxtail stew
+Pig feet soup
+Chicken papaya soup
+Hekka|chicken hekka
+Sukiyaki
+Shabu shabu
+Nishime
+Ozoni
+Miso soup
+Oyakodon
+Gyudon
+Teriyaki salmon
+Misoyaki butterfish
+Garlic chicken
+Honey walnut shrimp
+Chow fun
+Chow mein
+Cake noodle
+Gau gee
+Pork hash
+Siu mai|shumai
+Char siu|char siu pork
+Char siu bao
+Manapua with char siu
+Baked manapua
+Dim sum
+Jai
+Crack seed candy
+Okinawan donuts
+Pork tofu
+Chili pepper water
+Kiawe honey
+Pineapple chunks
+Pineapple spears
+Pineapple sorbet
+Dole Whip float
+Matsumoto shave ice
+Snow cone
+Mango smoothie
+Pineapple smoothie
+Lilikoi smoothie
+Banana smoothie
+Pitaya bowl
+Poke burrito
+Sushi burrito
+Spam sushi
+California roll
+Tuna sushi
+Hand roll
+Tempura
+Shrimp tempura
+Fried chicken
+Korean fried chicken
+Mochiko fried chicken
+L&L chicken katsu
+Zippy's chili frank plate
+Teri beef
+Teri chicken
+Teriyaki steak
+Ribeye steak
+Prime rib
+Hawaiian ribs
+Kalua turkey
+Luau pig
+Imu pork
+Roast pig
+Luau stew
+Chicken luau
+Lu'au leaves|taro leaves
+Coconut bread
+Coconut cream pie
+Banana cream pie
+Macadamia nut pie
+Macadamia nut brittle
+Macadamia nut candy
+Macadamia nut butter
+Honey roasted macadamia nuts
+Maui onion chips
+Maui onion rings
+Onion rings
+Kalo
+Mochi waffles
+Malasada donuts
+Leonard's malasadas
+Pineapple jam
+Coconut syrup pancakes
+Guava pancakes
+Macadamia pancakes
+Hawaiian sweet rolls
+King's Hawaiian rolls
+Hawaiian bread
+Sweet bread French toast
+Hawaiian French toast
+Spam breakfast
+Portuguese sausage breakfast
+Pork and peas
+Garlic rice
+Furikake rice
+Brown rice
+Sticky rice
+Coconut rice pudding
+Haupia mochi
+Tropical fruit salad
+Fruit salad
+Pineapple boat
+Pineapple salsa
+Mango salsa
+Grilled pineapple
+Fried bananas
+Banana lumpia
+Ono tacos
+Sushi bake
+Poke tacos
+Coconut chicken
+Pineapple chicken
+Hawaiian chicken
+Hawaiian meatballs
+Sweet and sour pork
+Sweet and sour chicken
+Pineapple glazed ham
+Teriyaki meatballs
+Huli huli wings
+Hawaiian kebabs
+Lilikoi butter on toast
+Pancakes
+Kona coffee chocolate
+Chocolate macadamia cookies
+Shortbread cookies
+Big Island Candies
+Senbei
+Mochi crunch
+Haupia cookies
+Pineapple cookies
+Coconut cookies

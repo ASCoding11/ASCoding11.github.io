@@ -42,3 +42,305 @@ sewing machine
 game controller
 Roomba
 electric wheelchair
+
+[add]
+Immersion blender
+Rotisserie
+Pellet grill
+Ice maker
+Range hood
+Bathroom fan
+Attic fan
+Box fan
+Tower fan
+Desk fan
+Pedestal fan
+Window fan
+Whole house fan
+Oscillating fan
+Bladeless fan
+Swamp cooler|evaporative cooler
+Dehumidifier
+Air purifier
+Space heater
+Motorized blinds
+Motorized curtains
+Projector screen
+Standing desk
+Adjustable bed
+Power recliner
+Lift chair
+Foot massager
+Back massager
+Water flosser
+Epilator
+Nail drill
+Tattoo machine|tattoo gun
+Bone saw
+Surgical robot
+CT scanner
+Centrifuge
+Dialysis machine
+Infusion pump
+Insulin pump
+Heart pump|lvad
+CPAP machine
+Breast pump
+Nebulizer
+Oxygen concentrator
+Mobility scooter
+Bionic arm|prosthetic arm
+Exoskeleton
+Angle grinder
+Bench grinder
+Belt sander
+Orbital sander
+Jigsaw
+Miter saw
+Table saw
+Band saw
+Scroll saw
+Reciprocating saw|sawzall
+Router
+Planer
+Jointer
+Lathe
+Drill press
+Impact driver
+Impact wrench
+Rotary tool|dremel
+Nail gun
+Air compressor
+Pressure washer|power washer
+Wet vac
+Shop vac
+Carpet cleaner
+Floor buffer
+Floor polisher
+Floor scrubber
+Rototiller|tiller
+Edger
+String trimmer|line trimmer
+Brush cutter
+Pole saw
+Log splitter
+Wood chipper
+Stump grinder
+Concrete saw
+Jackhammer
+Demolition hammer
+Rotary hammer
+Generator
+Outboard motor
+Trolling motor
+Bilge pump
+Winch
+Electric hoist
+Chain hoist
+Pallet jack
+Scissor lift
+Boom lift
+Cherry picker
+Telehandler
+Skid steer|bobcat
+Front loader
+Wheel loader
+Motor grader|grader
+Asphalt paver
+Trencher
+Pile driver
+Pumpjack|oil pump
+Tunnel boring machine
+Riding mower|riding lawn mower
+Zero turn mower
+Robot mower|robotic lawn mower
+Snowcat
+Snow groomer
+UTV|side by side
+Dune buggy
+Sand rail
+Pit bike
+Pocket bike
+Chopper
+Sportbike
+Vespa
+Harley Davidson|harley
+Tuk tuk|auto rickshaw
+Trike
+Three wheeler
+Electric unicycle
+Onewheel
+Motorized bicycle
+Pontoon boat
+Houseboat
+Fishing boat
+Zodiac|rigid inflatable boat|rib
+Water taxi
+Riverboat
+Paddle steamer
+Steamboat
+Sternwheeler
+Narrowboat|canal boat
+Towboat|pushboat
+Dredger
+Research vessel
+Coast guard cutter
+Frigate
+Corvette
+Cruiser
+PT boat
+Gunboat
+Landing craft
+Minesweeper
+Nuclear submarine
+U-boat|uboat
+Mini sub
+ROV|underwater drone
+Torpedo
+Jet pack
+Flyboard
+Underwater scooter|seabob
+Biplane
+Motor glider
+Ultralight
+Paramotor
+Powered parachute
+Gyrocopter|autogyro
+Blimp
+Zeppelin
+Airship
+Fighter jet
+Bomber
+Cargo plane
+Crop duster
+Bush plane
+Floatplane
+Cessna
+Private jet
+Airliner
+Concorde
+Boeing 747
+Airbus A380
+Tiltrotor
+Missile
+Cruise missile
+RC plane|remote control plane
+RC boat|remote control boat
+Slot car
+Mars rover
+Lunar rover|moon buggy
+Space probe
+Hexbug
+Sphero
+Power Wheels
+Ride on car
+Cassette player
+VCR
+Walkman
+Floppy disk drive
+Game console
+Pager
+Gimbal
+Plotter
+CNC machine
+Laser cutter
+Embroidery machine
+Knitting machine
+Power loom
+Serger
+Laminator
+ATM
+Coin counter
+Money counter
+Slot machine
+Pinball machine
+Tilt-a-Whirl|tilt a whirl
+Teacups ride
+Bumper boats
+Dumbwaiter
+Gondola lift
+Cable car
+Funicular
+Maglev train
+Light rail
+Trolleybus
+Commuter train
+Freight train
+Steam engine
+Speeder
+Baler|hay baler
+Swather|windrower
+Cotton picker
+Crop sprayer
+Center pivot irrigation
+Grain auger
+Grain dryer
+Forage harvester
+Potato harvester
+Grape harvester
+Sugarcane harvester
+Tree shaker
+Feller buncher
+Skidder
+Forwarder
+Pool cleaner robot|robotic pool cleaner
+Trash compactor
+Pasta maker
+Meat grinder
+Meat slicer|deli slicer
+Espresso machine
+Sous vide
+Cotton candy machine
+Slushie machine
+Soft serve machine
+Milkshake maker
+Chocolate fountain
+Convection oven
+Wine fridge
+Ice machine
+Water cooler
+Animatronic
+Beard trimmer
+Electric fishing reel
+Sunroof
+Radiator fan
+Fuel pump
+Starter motor
+Power mirrors
+Power liftgate
+Tesla
+Ford Mustang|mustang
+Corvette Stingray|chevy corvette
+Volkswagen Beetle|vw beetle
+Mini Cooper
+Ferrari
+Lamborghini
+Porsche
+Toyota Prius|prius
+Hummer
+Cybertruck
+DeLorean|delorean
+Batmobile
+Lightning McQueen
+Herbie
+KITT
+General Lee
+Mystery Machine
+Ecto-1|ecto 1
+Ford F-150|f150|f 150
+Jeep Wrangler
+Range Rover
+Rolls-Royce|rolls royce
+Bentley
+Bugatti
+McLaren
+Aston Martin
+Formula 1 car|f1 car
+NASCAR
+Indy car
+Dragster
+Funny car
+Rally car
+Drift car
+Lowrider
+Muscle car

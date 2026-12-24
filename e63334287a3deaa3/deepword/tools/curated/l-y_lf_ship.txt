@@ -52,3 +52,621 @@ Bilge pump
 Galley
 Figurehead
 Ship's bell
+
+[add]
+stern
+aft deck
+foredeck
+poop deck
+quarterdeck
+main deck
+upper deck
+lower deck
+sun deck
+promenade deck
+lido deck
+observation deck
+cabin
+stateroom
+balcony cabin
+bulkhead
+companionway
+gunwale
+transom
+bowsprit
+jib
+mainsail
+spinnaker
+genoa
+topsail
+mizzen mast
+foremast
+mainmast
+boom
+gaff
+yardarm
+rigging
+shrouds
+stays
+halyard
+sheets
+ratlines
+lines
+mooring lines
+dock lines
+anchor chain
+windlass
+capstan
+bollard
+hawser
+mooring buoy
+crow's nest lookout
+lookout
+helm
+ship's wheel
+wheelhouse
+pilothouse
+chart table
+nautical charts
+depth finder
+fish finder
+echo sounder
+autopilot
+VHF radio
+EPIRB
+life raft
+life vest|life vests
+PFD
+immersion suit
+survival suit
+lifebuoy
+throw rope
+boat hook
+paddle
+bilge
+hold
+cargo hold
+shipping containers
+forklift
+gantry crane
+davit
+tender boat
+jet ski
+paddleboard
+snorkel gear
+tackle box
+fishing net
+crab pots
+trawl net
+fish hold
+ice chest
+live well
+gaff hook
+cutting board
+fillet knife
+bait bucket
+chum
+outboard motor
+inboard engine
+jet drive
+fuel tank
+diesel engine
+exhaust
+wake
+spray
+foam
+bow wave
+porpoises
+sea lions
+seals
+penguins
+albatross
+pelicans
+cormorants
+sea turtles
+manta ray
+marlin
+tuna
+swordfish
+sailfish
+salmon
+lighthouse
+harbor
+marina
+pier
+coastline
+island
+horizon
+storm
+lightning
+fog
+rain
+wind
+clouds
+stars
+moon
+sunrise
+rainbow
+whitecaps
+rough seas
+calm water
+tide
+current
+nautical flags
+signal flags
+ensign
+pennant
+burgee
+national flag
+navigation lights
+running lights
+masthead light
+anchor light
+port light
+starboard light
+foghorn
+ship's horn
+air horn
+bell
+whistle buoy
+radar dome
+satellite dome
+antennas
+radio mast
+weather vane
+anemometer
+wind sock
+solar panels
+wind generator
+captain's chair
+bridge window
+control panel
+joystick
+bow thruster
+stabilizers
+hull number
+waterline
+Plimsoll line|load line
+draft marks
+port of registry
+ship's name on the stern
+paint
+rust
+salt
+algae
+mussels
+anchor locker
+chain locker
+rope locker
+lazarette
+storage bins
+life jacket locker
+deck chairs
+sun loungers
+lounge chairs
+deckchair cushions
+bimini top
+cockpit
+swim platform
+swim ladder
+boarding ladder
+rope ladder
+Jacob's ladder
+pilot ladder
+gangplank
+pilot boat
+tugboat
+ferry
+yacht
+sailboat
+rowboat
+fishing boat
+speedboat
+canoe
+container ship
+oil tanker
+aircraft carrier
+battleship
+lifeguard
+sailors
+seamen
+boatswain|bosun
+quartermaster
+purser
+cabin boy
+cook
+galley cook
+steward
+stewardess
+waiter
+bartender
+cabin crew
+cleaner
+officer
+admiral
+commander
+lieutenant
+marines
+coast guard
+harbor pilot
+ship's doctor
+medic
+passengers
+cruise passengers
+kids club
+families
+honeymooners
+fishermen
+divers
+scuba divers
+uniforms
+sailor hat
+sailor suit
+white uniform
+peacoat
+rain jacket
+rain slicker
+foul weather gear
+deck shoes|boat shoes
+rubber boots
+wetsuit
+dry bag
+waterproof phone case
+camera
+selfie stick
+souvenirs
+postcards
+gift shop
+duty free shop
+casino tables
+slot machines
+nightclub
+dance floor
+karaoke
+movie theater
+comedy show
+magic show
+trivia night
+bingo
+pool deck
+water park
+lazy river
+splash pad
+rock climbing wall
+zip line
+surf simulator
+basketball court
+running track
+jogging track
+tennis court
+ping pong table
+bowling alley
+ice rink
+mini bar
+cocktails
+ice cream machine
+pizza
+midnight buffet
+afternoon tea
+dining table
+captain's table
+formal night
+tuxedo
+evening gown
+photographers
+art auction
+spa treatments
+massage
+sauna
+salon
+fitness center
+yoga class
+daily planner
+cruise card|key card
+muster drill
+safety briefing
+lifeboat drill
+emergency alarm
+fire hose
+sprinklers
+smoke detector
+exit signs
+handrails
+grab bars
+non slip mats
+seasickness wristbands
+motion sickness pills
+ginger ale
+crackers
+barf bag
+toilet paper
+sink
+hand sanitizer
+pillow
+blanket
+cot
+porthole curtains
+closet
+safe
+TV
+phone
+alarm clock
+mini fridge
+hair dryer
+shampoo
+soap
+room key
+laundry
+iron
+luggage tags
+backpack
+passport
+boarding pass
+ticket
+customs
+port of call
+shore excursion
+tender port
+anchorage
+cargo net
+cargo ship crane
+pallets
+sacks
+barrels of rum
+rum
+grog
+hardtack
+salted pork
+ship's biscuit
+scurvy
+limes
+cannon port|gun port
+broadside
+powder keg
+musket
+pistol
+cutlass
+dagger
+hook hand
+peg leg
+pirate hat|tricorn hat
+bandana
+Jolly Roger
+plank walk
+brig
+shackles
+treasure map
+spyglass
+hourglass
+quadrant
+astrolabe
+compass rose
+globe
+quill
+inkwell
+ship in a bottle
+ship's log
+ship's clock
+chronometer
+sundial
+logline
+lead line
+sounding line
+knot meter
+speedometer
+fuel gauge
+tachometer
+oil pressure gauge
+battery switch
+bilge alarm
+float switch
+trolling motor
+fishing chair
+rod holders
+outriggers
+downriggers
+fighting chair
+tuna tower
+flybridge
+T-top
+hardtop
+sunroof
+windshield
+windscreen wipers
+cushions
+upholstery
+carpet
+teak deck
+fiberglass
+steel hull
+wooden planks
+rivets
+welds
+portlights
+skylight
+deck hatch
+escape hatch
+watertight door
+corridor
+passageway
+engine control room
+generator
+turbines
+shaft
+gearbox
+fuel lines
+pumps
+pipes
+valves
+gauges
+tool box
+wrench
+spare parts
+duct tape
+bucket and mop
+swab
+deck mop
+scrubbing brush
+paint can
+sandpaper
+varnish
+caulk
+anchor winch
+rode
+mooring ball
+fender board
+docking line
+spring line
+bow line
+stern line
+cleat hitch
+bowline knot
+figure eight knot
+coiled rope
+rope fender
+tire fenders
+keel bolts
+centerboard
+daggerboard
+leeboard
+pontoon
+catamaran hulls
+trampoline net
+lifelines
+stanchions
+pulpit
+pushpit
+jackline
+harness
+tether
+winch handle
+cam cleat
+jam cleat
+block and tackle
+traveler
+vang
+cunningham
+outhaul
+reef points
+battens
+telltales
+sail bag
+sail cover
+sail ties
+furler
+roller furling
+lazy jacks
+dodger
+spray hood
+cockpit cushions
+binnacle
+steering compass
+handheld compass
+whisker pole
+spinnaker pole
+kite
+crew members
+sea shanty
+singing sailors
+accordion
+fiddle
+drum
+dance
+party
+wedding
+fireworks
+streamers
+confetti
+bon voyage party
+farewell wave
+paper streamers
+ship's dog
+dog
+cat
+monkey
+goat
+chickens
+cows
+livestock
+horses
+cockroaches
+flies
+mosquitoes
+seagull droppings
+fish scales
+fish guts
+nets full of fish
+catch of the day
+caviar
+oysters
+shrimp
+squid
+clams
+sea urchins
+sea cucumbers
+coral
+kelp
+driftwood
+plastic waste
+oil slick
+whale tail
+whale spout
+dolphin jumping
+shark fin
+seal colony
+glaciers
+fjords
+cliffs
+beaches
+palm trees
+other boats
+ships passing
+submarine periscope
+navy ship
+warship
+destroyer
+frigate
+cruiser
+patrol boat
+deck gun
+anti aircraft guns
+depth charges
+radar screen
+sonar screen
+periscope
+control tower
+flight deck
+catapult
+arresting wire
+jet planes
+landing signal officer
+sailors saluting
+bugle
+salute
+flag raising
+flagpole
+national anthem
+deck lights
+string lights
+pool towels
+water bottles
+snacks
+coffee
+breakfast buffet
+waffle station
+omelet station
+dessert table
+chocolate fountain
+napkins
+silverware
+plates
+wine glasses
+champagne
+lifeboat stations
+evacuation map
+deck plan
+ship map
+directory sign
+elevator buttons
+atrium
+glass elevator

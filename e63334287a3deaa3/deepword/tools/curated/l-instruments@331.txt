@@ -743,6 +743,127 @@ Ding tac ta
 Keluri
 Kledi
 
+aeolina
+Plastic trombone|pbone
+Eb clarinet|e flat clarinet
+Contralto clarinet
+Marching tuba
+Fue
+Narsingha
+Karnal
+Shankh
+Embilta
+Malakat
+Gaita asturiana
+Telenka
+Sylphyo
+Breath controller
+jSax|nuvo jsax
+Toot|nuvo toot
+Shepherd's horn
+Duck whistle
+Turkey call
+Elk call|elk bugle
+Deer call
+Moose call
+Owl call
+Crow call
+Predator call
+Bosun's pipe
+Lifeguard whistle
+Coach's whistle
+Toy trumpet
+Toy saxophone
+Toy flute
+Plastic recorder
+Birthday horn
+New Year's horn
+12 hole ocarina
+Pendant whistle
+Clay flute
+Cane flute
+Snail shell trumpet
+Bone whistle
+Courting flute
+Piccolo flute
+Scottish bagpipes
+War pipes
+Bagpipe chanter|practice chanter
+Chanter
+gyaling
+Chiba flute
+Haojiao
+Dadi
+Mabu
+Tongali
+Naw
+Ohe hano ihu
+Porutu
+Kofe
+Narh
+Kahal
+Bankia
+Gudastviri
+Chiboni
+Cifte
+Gasba
+Ivory trumpet
+Phalaphala
+Tuohitorvi
+Sarvipilli
+Ragas
+Floyara
+Dentsivka
+Misnice
+Kaba gaida
+Musa
+Hummelchen|hümmelchen
+Schaferpfeife|schäferpfeife
+Clavicor
+Corno da caccia
+Valve horn
+Yamaha YDS|digital saxophone
+Pupuik
+Irish war pipes
+Swedish bagpipes
+Estonian bagpipes
+Polish bagpipes
+Russian horn
+Serpentone
+Basse de musette
+Metal clarinet
+Oboe musette
+Western concert flute
+Goat horn
+Antelope horn
+Vivo
+Huilacapitzli
+Wia
+Holdudu
+Trumpet in C
+Bass sax
+Sopranino ocarina
+Twelve hole ocarina
+Plastic flute
+Fipple whistle
+Acorn whistle
+Bottle whistle
+Clay ocarina
+Ceramic flute
+Harmonica bass
+Hohner harmonica
+Marine band harmonica
+Echo harmonica
+Orchestral harmonica
+Wooden recorder
+Baroque oboe d'amore
+Cornemuse du centre
+Gaita de fole
+Jedinka
+Svirala
+pku
+Straw oboe
+Trombita
 [drop]
 # You squeeze bellows on an accordion or concertina, and an organ is fed by bellows or a fan: nobody blows into them.
 accordion

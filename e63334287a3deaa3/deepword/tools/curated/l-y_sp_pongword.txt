@@ -43,3 +43,255 @@ pimples
 hairpin net shot
 thomas cup
 loop
+
+[add]
+Chopper
+Chiquita
+Fishing
+Kill
+Loop drive
+Powerloop|power loop
+Counter drive
+Hook
+Reverse pendulum serve|reverse pendulum
+Hook serve
+Backhand serve
+Ball toss
+Free hand
+Shakehand grip|shakehand
+Reverse penhold backhand|rpb
+Chinese penhold
+Japanese penhold
+Tacky rubber
+Tensor rubber|tensor
+Carbon blade
+Ply|five ply|seven ply
+Topsheet|top sheet
+Max sponge
+Pips out
+Pips in
+Medium pips
+Frictionless
+Booster|boosting
+Edge tape
+Rubber cleaner
+Rubber protector
+Paddle case|bat case
+Three star ball|3 star ball
+Seamless ball
+Celluloid ball|celluloid
+Plastic ball
+Scoreboard
+Scorer
+Towel break
+Timeout
+Net cord
+Playing surface
+Crossover point|crossover
+Transition
+Forehand loop
+Backhand flick
+Strawberry flick
+Short game
+Touch short
+Long push
+Short push
+No spin|float|dead ball
+Heavy spin
+Kick
+WTT|world table tennis
+Grand Smash
+Jan-Ove Waldner|waldner
+Timo Boll
+Zhang Jike
+Ma Lin
+Wang Hao
+Xu Xin
+Wang Chuqin
+Sun Yingsha
+Chen Meng
+Ding Ning
+Deng Yaping
+Hugo Calderano
+Tomokazu Harimoto
+Truls Moregard
+Felix Lebrun
+Mima Ito
+Liu Guoliang
+Kong Linghui
+Wang Liqin
+Werner Schlager
+Ryu Seung-min
+Vladimir Samsonov
+Dimitrij Ovtcharov
+Lee Chong Wei
+Taufik Hidayat
+Viktor Axelsen
+Kento Momota
+Carolina Marin
+PV Sindhu|sindhu
+Saina Nehwal
+Tai Tzu-ying
+An Se-young
+Chen Long
+Shi Yuqi
+Kunlavut Vitidsarn
+Lakshya Sen
+Akane Yamaguchi
+Ratchanok Intanon
+Peter Gade
+Morten Frost
+Rudy Hartono
+Chen Yufei
+Fu Haifeng
+Lee Yong-dae
+Feather shuttle|feathered shuttlecock
+Nylon shuttle
+Goose feather
+Duck feather
+Shuttle speed
+Shuttle tube
+Tumbling net shot|spinning net shot
+Net tape
+Kill shot
+Net rush|rush
+Interception
+Defensive lift
+Defense|defence
+Attack
+Front and back
+Side by side
+Rotation
+Forecourt
+Rearcourt|rear court
+Service court
+Doubles sideline
+Singles sideline
+Wood shot
+Sling|throw
+Double action
+Feint
+Hold|holding
+Reverse slice
+Stick
+Crosscourt drop
+Straight drop
+Fast drop
+Backhand clear
+Scissor jump|scissor kick
+Chinese jump
+Lunge
+Shadow footwork|shadow play|shadow badminton
+Multi shuttle|multiball
+Badminton shoes|court shoes
+Racket bag
+Grip tape|towel grip
+Restringing|restring
+Gauge
+Head heavy
+Head light
+Even balance
+Stiff shaft
+Flexible shaft
+Isometric head
+Yonex
+Li-Ning|li ning
+Victor
+Butterfly
+Stiga
+DHS
+Donic
+Joola
+Killerspin
+Nittaku
+Tibhar
+Andro
+Xiom
+Yasaka
+Carlton
+Babolat
+Interval
+Rally point scoring|rally scoring
+Hand in
+Hand out
+Service over
+In
+Out
+Long
+Wide
+Hawk-Eye|hawkeye|challenge
+Yellow card
+Red card
+Black card
+Misconduct
+Shuttle change
+BWF World Tour
+Super 1000
+Super 750
+Super 500
+Super 300
+World Tour Finals
+Indonesia Open
+China Open
+Japan Open
+Denmark Open
+Malaysia Open
+India Open
+Battledore
+Poona
+Ping
+Pong
+Table tennis
+Badminton
+Return board
+Chop block
+Stop block
+Punch block
+Pimples out
+Sidespin serve
+Topspin serve
+Backspin serve
+Shovel serve
+Squat serve
+Hidden serve
+Tomahawk
+Racket head
+Throat
+T-joint
+Grommet
+Smash defense
+Body smash
+Push lift
+Clear lob
+High clear
+Flat drive
+Net play
+Net kill shot
+Overhead smash
+Spin serve
+Serve return
+Third shot
+Fifth ball
+Short long game
+Long rally
+Point streak
+Love all|love-all
+Eleven all|deuce 11
+Golden point
+Twenty all|20 all
+Thirty points|30 points
+Twenty nine all
+Game|game one
+Set
+Match
+Rubber match
+Decider|deciding game
+Straight games
+Ranking
+Seed
+Wildcard
+Qualifier
+Bye
+Walkover
+Retire|retired
+Paralympics|para table tennis|para badminton

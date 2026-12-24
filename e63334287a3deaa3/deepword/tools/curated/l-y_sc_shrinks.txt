@@ -45,3 +45,696 @@ data plan
 brake pads
 jawbreaker
 propane tank
+
+[add]
+bar of soap
+soap bar
+wax crayon
+pencil lead
+mechanical pencil lead
+graphite stick
+pencil eraser
+pink eraser
+eraser cap
+kneaded eraser
+oil pastel
+chalk pastel
+conte crayon
+whiteboard eraser
+dry erase marker
+permanent marker
+sharpie
+felt tip pen
+fountain pen ink
+gel pen
+printer ink
+printer paper
+receipt paper
+label tape
+packing tape
+masking tape
+painters tape
+electrical tape
+washi tape
+glue
+glue bottle
+school glue
+super glue
+rubber cement
+modeling clay
+play doh
+slime
+glitter
+sequins
+beads
+stickers book
+sticky notes
+memo pad
+legal pad
+sketchbook
+printer toner
+ink ribbon
+typewriter ribbon
+roll of stamps
+gift wrap
+tissue paper
+parchment paper
+wax paper
+aluminum foil
+cling film
+sandwich bags
+freezer bags
+paper bags
+garbage bags
+dish detergent
+dishwasher tablets
+dishwasher pods
+laundry pods
+fabric softener
+bleach
+stain remover
+scouring pad
+magic eraser
+cleaning wipes
+baby wipes
+wet wipes
+paper napkins
+kitchen roll
+toilet roll
+facial tissues
+cotton pads
+cotton swabs
+makeup remover wipes
+deodorant
+antiperspirant
+stick deodorant
+lip balm
+lip gloss
+lip liner
+eyebrow pencil
+kohl pencil
+eyeliner
+eye shadow
+blush
+bronzer
+foundation
+concealer
+face powder
+setting spray
+primer
+nail polish remover
+cuticle oil
+hand cream
+body lotion
+moisturizer
+face cream
+serum
+toner
+cologne
+body spray
+dry shampoo
+hair dye
+hair oil
+mousse
+pomade
+hair wax
+shaving cream
+shaving gel
+aftershave
+razor
+disposable razor
+toothbrush bristles
+floss picks
+whitening strips
+contact lens solution
+eye drops
+nasal spray
+inhaler
+pill bottle
+prescription
+cough syrup
+throat lozenges
+antacids
+bandages
+gauze
+medical tape
+ointment
+antibiotic cream
+hydrogen peroxide
+rubbing alcohol
+epipen
+insulin
+birth control pills
+pain reliever
+heating pad batteries
+aa batteries
+aaa batteries
+watch battery
+phone battery
+laptop battery
+battery life
+power bank
+phone charge
+battery percentage
+data
+mobile data
+cloud storage
+hard drive space
+disk space
+memory
+storage space
+printer cartridge
+film roll
+camera film
+memory card space
+gas in the tank
+diesel
+jet fuel
+rocket fuel
+fuel
+propane
+butane
+lighter fluid
+kerosene
+lamp oil
+heating oil
+natural gas
+firewood pile
+kindling
+coal pile
+charcoal
+wood pellets
+wick
+candle wick
+wax
+tealight
+votive candle
+pillar candle
+scented candle
+wax melts
+incense stick
+matchbook
+sparkler
+fuse
+road flare
+glow stick
+tire tread
+tread
+shoe tread
+sneaker soles
+heels
+brake fluid
+engine oil
+motor oil
+coolant
+antifreeze
+wiper blades
+air freshener
+car air freshener
+grease
+chain lube
+bike tire
+sanding block
+sanding disc
+grinding disc
+cutting disc
+file
+whetstone
+sharpening stone
+pencil sharpener blade
+lawn mower blade
+string trimmer line
+welding rod
+solder
+caulk
+spackle
+putty
+wood glue
+nails box
+screws box
+sandpaper sheet
+paint can
+spray paint
+stain
+varnish
+primer can
+paint roller
+paintbrush bristles
+chalk line
+fishing line
+fishing bait
+bait
+worms
+fishing lure
+ammo
+arrows
+golf balls
+tennis balls
+shuttlecocks
+pool chalk
+cue chalk
+rosin
+bow rosin
+guitar strings
+guitar pick
+reed
+violin rosin
+drumsticks
+skateboard wheels
+surfboard wax
+ski wax
+snowboard wax
+grip tape
+tape roll
+athletic tape
+kinesiology tape
+pre wrap
+chalk bag
+lift chalk
+sunblock
+bug spray
+mosquito repellent
+citronella candle
+water filter
+coffee beans
+ground coffee
+coffee pods
+k cups
+creamer
+sugar cubes
+salt shaker
+pepper grinder
+spices
+olive oil
+cooking oil
+vinegar
+soy sauce
+hot sauce
+mayonnaise
+honey
+maple syrup
+syrup
+jam
+nutella
+peanut butter
+cream cheese
+yogurt
+eggs
+rice
+pasta
+beans
+cans of soup
+canned food
+snacks
+crackers
+pretzels
+granola bars
+fruit
+bananas
+grapes
+loaf of bread
+baguette
+cake slices
+cookie jar
+candy jar
+candy bar
+chocolate bar
+chocolate
+gummy bears
+lollipop stick
+blow pop
+ring pop
+push pop
+sucker
+rock candy
+cotton candy
+mint
+breath mints
+tic tacs
+chewing gum
+bubble gum
+gumball
+fireball candy
+sour candy
+ice cube
+ice block
+ice pop
+snow cone
+ice sculpture
+icicle
+snowball
+snowbank
+snow pile
+sea ice
+ice cap
+polar ice caps
+iceberg
+frozen lake
+water bottle
+water supply
+reservoir
+well water
+groundwater
+aquifer
+lake level
+rainwater barrel
+hot water tank
+gas cylinder
+scuba tank
+air tank
+fire extinguisher
+helium tank
+balloon helium
+air in a tire
+air mattress air
+whipped cream can
+spray can
+aerosol can
+shaving foam
+hairspray can
+air horn
+co2 cartridge
+soda stream canister
+seltzer
+juice carton
+milk carton
+cereal box
+toothpaste tube
+lotion bottle
+shampoo bottle
+soap dispenser
+hand soap pump
+paper towel roll
+tissue box
+roll of tape
+spool of thread
+ball of yarn
+bobbin
+sewing thread
+embroidery floss
+knitting wool
+fabric
+yarn ball
+wrapping paper roll
+ream of paper
+stack of paper
+postage
+gift certificate
+voucher
+punch card
+loyalty points
+reward points
+air miles
+frequent flyer miles
+credit
+store credit
+phone credit
+prepaid minutes
+calling card
+metro card
+transit card
+subway card
+parking meter time
+quarters
+change jar
+piggy bank
+wallet cash
+cash
+budget
+paycheck
+salary
+pocket money
+inheritance
+savings account
+retirement savings
+credit limit
+loan
+grant money
+scholarship
+funds
+fuel gauge
+oxygen
+air supply
+breath
+stamina
+strength
+willpower
+attention span
+concentration
+motivation
+brain power
+memory space
+sleep
+daylight hours
+youth
+lifespan
+heartbeats
+hourglass sand
+sand
+sand timer
+countdown timer
+egg timer
+timer
+deadline
+battery charge
+charge
+power
+electricity
+solar power
+fuel cell
+steam
+smoke
+fireworks show
+light
+night
+holiday
+spring break
+winter break
+school year
+semester
+lunch break
+recess
+free time
+playtime
+screen time
+minutes
+hours
+days off
+sick days
+vacation days
+personal days
+paid time off
+warranty
+lease
+subscription
+free trial
+trial period
+coupon book
+raffle tickets
+tickets roll
+lottery tickets
+game tokens
+arcade tokens
+arcade tickets
+quarters for laundry
+game lives
+extra lives
+health
+hit points
+mana
+magic points
+stamina bar
+energy bar
+fuel bar
+oxygen meter
+timer in a game
+continues
+turns
+moves
+moves left
+cards in a deck
+deck of cards
+draw pile
+chips in poker
+poker chips
+monopoly money
+tokens in a game
+hearts in a game
+power ups
+boosts
+coins
+gems
+gold
+diamonds
+crystals
+ink pad
+rubber stamp ink
+stamp pad
+toner cartridge
+ribbon spool
+3d printer filament
+filament
+laser printer toner
+lead refill
+pen refill
+marker refill
+refill
+incense cone
+cone
+smudge stick
+sage bundle
+bath oil
+shower gel
+loofah
+pumice stone
+emery board
+nail file
+cuticle stick
+tampon box
+pads
+diapers
+baby formula
+baby food
+pacifier
+dog treats
+cat food
+cat treats
+hay
+straw
+chicken feed
+horse feed
+fertilizer
+mulch
+potting soil
+seed packet
+seeds
+grass seed
+plant food
+pesticide
+salt for the driveway
+road salt
+rock salt
+snow melt
+ice melt
+de icer
+firestarter
+fire starter
+lint
+dryer lint
+pencil stub
+crayon stub
+candle stub
+string trimmer spool
+trimmer line
+grinding stone
+emery wheel
+belt sander belt
+sanding belt
+chisel
+pencil crayon
+charcoal pencil
+watercolor pan
+paint palette
+acrylic paint
+oil paint
+gouache
+finger paint
+poster paint
+tempera paint
+ink well
+calligraphy ink
+stamp ink
+chalkboard chalk
+blackboard chalk
+tailors chalk
+soapstone
+bar soap
+guest soap
+dish sponge
+sponge cloth
+paper roll
+cash register roll
+till roll
+fax paper
+photo paper
+toilet bowl tablet
+toilet cleaner
+air freshener refill
+plug in refill
+reed diffuser
+diffuser oil
+essential oil
+humidifier water
+water softener salt
+pool chlorine
+hot tub chemicals
+dishwasher salt
+rinse aid
+descaler
+limescale remover
+oven cleaner
+drain cleaner
+furniture polish
+shoe polish
+leather conditioner
+silver polish
+car wax
+wax crayon stub
+chalk stub
+lipstick tube
+eyeliner stub
+compact powder
+pressed powder
+loose powder
+lip stain
+nail glue
+false lashes glue
+hair spray
+hair mousse
+hair serum
+conditioner bottle
+leave in conditioner
+face mask
+sheet mask
+body butter
+shower steamer
+sugar scrub
+salt scrub
+soap flakes
+laundry powder
+washing powder
+washing up liquid
+fabric conditioner
+starch
+spray starch
+ironing water
+distilled water
+coffee grounds
+espresso pods
+tea leaves
+loose leaf tea
+cocoa powder
+hot chocolate mix
+oatmeal packets
+instant noodles
+ramen packets
+bread crumbs
+breadcrumbs jar
+baking soda
+baking powder
+yeast
+vanilla extract
+food coloring
+sprinkles
+frosting
+icing
+cake batter
+pancake mix
+cooking spray
+broth
+stock cubes
+bouillon cubes
+garlic
+onion
+lemon
+lime

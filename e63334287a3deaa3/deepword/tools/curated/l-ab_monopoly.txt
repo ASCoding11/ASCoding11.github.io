@@ -128,3 +128,79 @@ Bond Street|bond st|new bond street
 Liverpool Street Station|liverpool street|liverpool st station|liverpool station
 Park Lane|park ln
 Mayfair|may fair
+Rue de la Paix
+Avenue des Champs-Elysees|champs elysees|champs-elysees|avenue des champs elysees
+Boulevard de Belleville|belleville
+Rue Lecourbe|lecourbe
+Rue de Vaugirard|vaugirard
+Rue de Courcelles|courcelles
+Avenue de la Republique|avenue de la république
+Boulevard de la Villette|la villette
+Avenue de Neuilly|neuilly
+Rue de Paradis
+Avenue Mozart
+Boulevard Saint-Michel|boulevard saint michel|saint michel
+Place Pigalle|pigalle
+Avenue Matignon|matignon
+Boulevard Malesherbes|malesherbes
+Avenue Henri-Martin|avenue henri martin
+Faubourg Saint-Honore|faubourg saint honore|rue du faubourg saint-honoré
+Place de la Bourse
+Rue La Fayette|rue lafayette
+Avenue de Breteuil|breteuil
+Avenue Foch|foch
+Boulevard des Capucines|capucines
+Gare Montparnasse|montparnasse
+Gare de Lyon
+Gare du Nord
+Gare Saint-Lazare|gare saint lazare|saint lazare
+Schlossallee|schloßallee
+Parkstrasse|parkstraße
+Badstrasse|badstraße
+Turmstrasse|turmstraße
+Chausseestrasse|chausseestraße
+Elisenstrasse|elisenstraße
+Poststrasse|poststraße
+Seestrasse|seestraße
+Hafenstrasse|hafenstraße
+Neue Strasse|neue straße
+Muenchner Strasse|münchner straße|munchner strasse
+Wiener Strasse|wiener straße
+Berliner Strasse|berliner straße
+Theaterstrasse|theaterstraße
+Museumstrasse|museumstraße
+Opernplatz
+Lessingstrasse|lessingstraße
+Schillerstrasse|schillerstraße
+Goethestrasse|goethestraße
+Rathausplatz
+Hauptstrasse|hauptstraße
+Bahnhofstrasse|bahnhofstraße
+Suedbahnhof|südbahnhof
+Westbahnhof
+Nordbahnhof
+Hauptbahnhof
+Elektrizitaetswerk|elektrizitätswerk
+Wasserwerk
+Kalverstraat
+Leidsestraat
+Dorpsstraat
+Coolsingel
+Hofplein
+Lange Poten
+Blaak
+Neude
+Biltstraat
+Vreeburg
+Barteljorisstraat
+Zijlweg
+Steenstraat
+Ketelstraat
+Velperplein
+Groote Markt
+Heerestraat
+A-Kerkhof|a kerkhof
+Station Zuid
+Station West
+Station Noord
+Station Oost

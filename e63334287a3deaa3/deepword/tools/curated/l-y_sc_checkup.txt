@@ -38,3 +38,321 @@ oxygen level
 BMI
 allergies
 moles
+
+[add]
+Otoscope
+Ophthalmoscope
+Sphygmomanometer
+Pulse oximeter
+Penlight
+Tuning fork
+Snellen chart
+Stadiometer
+Baby scale
+Exam gown|paper gown
+Paper on the exam table|exam table paper
+Ear thermometer
+Forehead thermometer
+Oral thermometer
+Ear speculum
+Swab|throat swab
+Nasal swab
+Cotton swab
+Needle
+Syringe
+Shot|shots
+Flu shot
+Booster shot
+Tetanus shot
+Covid test
+Covid vaccine
+Urine test|urine sample
+Pee in a cup
+Blood draw
+Lab work
+Ekg|ecg|electrocardiogram
+X ray
+Ultrasound
+Spirometer
+Peak flow meter
+Hemoglobin
+Lead test
+Tb test|tuberculosis test
+Skin test
+Allergy test
+Sports physical
+School physical
+Physical exam
+Wellness visit
+Hernia check
+Scoliosis check|scoliosis
+Spine
+Abdomen
+Chest
+Heart sounds
+Breathing
+Breath sounds
+Respiratory rate
+Heart rate
+Resting heart rate
+Body temperature
+Head circumference
+Weight percentile
+Height percentile
+Growth percentile
+Body fat
+Waist circumference
+Hearing check
+Eye exam
+Color vision
+Depth perception
+Lazy eye
+Eye alignment
+Red reflex
+Retina
+Ear canal
+Ear infection
+Throat infection
+Swollen glands
+Glands
+Lymph nodes in the neck
+Adenoids
+Uvula
+Gag reflex
+Hips of a baby|baby hips
+Belly press
+Knee reflex
+Elbow reflex
+Ankle reflex
+Babinski reflex
+Hand grip
+Grip strength
+Muscle strength
+Range of motion
+Gait
+Walk in a straight line
+Touch your nose
+Follow my finger
+Squeeze my hands
+Push against my hands
+Stand on one foot
+Hop on one foot
+Bend over
+Touch your toes
+Take a deep breath
+Cough for me
+Stick out your tongue
+Open wide
+Look up
+Look at the light
+Cover one eye
+Read the letters
+Raise your hand when you hear the beep
+Headphones for the hearing test
+Weigh you
+Measure you
+Take your temperature
+Check your blood pressure
+Listen to your lungs
+Look in your mouth
+Look up your nose
+Feel your belly
+Check your reflexes
+Ask about school
+Ask about sleep
+Ask about food
+Ask about friends
+Ask about screen time
+Ask about sports
+Ask about safety
+Ask about bullying
+Ask about vaping|vaping
+Ask about smoking|smoking
+Ask about alcohol|alcohol
+Ask about pain
+Ask how you feel
+Questionnaire
+Health history form
+Insurance card
+Medical chart
+Electronic health record
+Vital signs|vitals
+Nurse
+Pediatrician
+Medical assistant
+Waiting room
+Exam room
+Sink
+Sharps container
+Biohazard bin
+Paper towels
+Hand washing
+Rubber gloves
+Face shield
+Lab coat
+White coat
+Name badge
+Stool
+Rolling stool
+Step stool
+Height ruler
+Wall chart
+Eye chart letters
+Picture eye chart
+Tumbling E chart
+Medical cart
+Laptop
+Tablet
+Printer
+Prescription pad
+Referral
+Follow up appointment
+Next appointment
+Shot record
+Vaccine card
+Growth curve
+Doctors note|school note
+Sports form
+Camp form
+Booster seat advice
+Sunscreen advice
+Helmet advice
+Diet advice
+Exercise advice
+Sleep advice
+Nutrition
+Fruits and vegetables
+Water intake
+Milk intake
+Bowel movements|poop
+Urination|pee
+Bedwetting
+Constipation
+Diarrhea
+Stomach ache
+Headaches
+Dizziness
+Fainting
+Chest pain
+Shortness of breath
+Wheezing
+Runny nose
+Congestion
+Sore throat
+Earache
+Ear pain
+Vision problems
+Glasses
+Contact lenses
+Braces
+Wisdom teeth
+Tooth brushing
+Dentist visit
+Puberty
+Growth spurt
+Development
+Milestones
+Speech development
+Language development
+Motor skills
+Fine motor skills
+Learning
+Attention
+Adhd
+Autism screening
+Behavior
+Emotions
+Feelings
+Self esteem
+Friendships
+Bullying
+Social media use
+Driving safety
+Gun safety
+Water safety
+Smoke detectors
+Car seat
+Seat belt
+Bike helmet
+Allergic reactions
+Food allergies
+Epipen
+Inhaler
+Asthma plan
+Eczema
+Psoriasis
+Dry skin
+Sunburn
+Scars
+Tattoos
+Piercings
+Lice|head lice
+Dandruff
+Nails
+Fingernails
+Nail beds
+Capillary refill
+Cyanosis
+Skin color
+Jaundice
+Hydration
+Dehydration
+Weight gain
+Weight loss
+Obesity
+Underweight
+Body mass
+Blood glucose
+A1c
+Lipid panel
+Triglycerides
+Vitamin d
+Vitamin b12
+Iron deficiency|anemia
+Thyroid levels
+Hormones
+Urinalysis
+Kidney function
+Liver function
+Prostate
+Colonoscopy
+Mammogram
+Pap smear
+Bone density
+Skin cancer check
+Mole check
+Hearing aid
+Ear tubes
+Cerumen
+Nasal passages
+Sinus pressure
+Jaw
+Teeth grinding
+Bite
+Throat light
+Tongue blade
+Popsicle stick
+Ruler
+Tape measure
+Scale weight
+Digital scale
+Balance scale
+Pulse ox|finger clip
+Heart monitor
+Stethoscope earpieces
+Cold stethoscope
+Reflex test
+Pupil reaction
+Eye movement
+Nystagmus
+Hearing booth
+Audiometer
+Tympanometer
+Blood pressure machine
+Automatic blood pressure cuff
+Thermometer cover
+Alcohol swab|alcohol wipe
+Cotton ball and tape
+Smiley face sticker
+Lollipop reward
+Toy from the treasure box|prize box

@@ -562,3 +562,264 @@ Penguin
 Antarctic skua
 Southern black-backed gull|karoro
 Black swan
+Snow petrel
+Wilson's storm petrel|wilsons storm petrel
+Pintado petrel|cape pigeon
+Black-browed mollymawk
+Tasmanian boobook
+Kawau
+Tara
+Torea
+Toroa
+Toutouwai
+Whio duck
+Putangitangi
+Papango
+Weweia
+Tūturiwhatu|tuturiwhatu
+Ngutu parore
+Pohowera
+Kaki stilt
+Torea pango
+Oi
+Toanui
+Hoiho
+Korora penguin
+Tawaki
+New Zealand bellbird
+New Zealand grebe
+New Zealand king shag
+New Zealand shore plover
+Black-fronted dotterel
+Red-breasted dotterel
+Double-banded plover
+Chatham Island shag
+Mangere Island black robin
+Kermadec storm petrel
+Snares crested penguin
+Auckland Island shag
+Bounty Island shag
+Campbell Island shag
+Kerguelen cormorant
+Imperial shag
+Blue-eyed shag
+King cormorant
+Rock cormorant
+Guanay cormorant
+Red-legged shag
+Falkland flightless steamer duck
+Patagonian crested duck
+Bronze-winged duck
+Chucao
+Huet-huet
+Dusky tapaculo
+Moustached turca
+Chestnut-throated huet-huet
+White-crested elaenia
+Spectacled tyrant
+Many-colored rush tyrant
+Short-billed pipit
+Hellmayr's pipit
+House wren
+Rufous-chested plover
+Pectoral sandpiper
+Whimbrel
+Ruddy turnstone
+Snowy sheathbill
+Pale-faced sheathbill
+American sheathbill
+Snowy-crowned tern
+Trudeau's tern
+Band-tailed gull
+Grey gull
+Franklin's gull
+Southern skua
+Great skua
+Crested caracara
+Southern caracara
+Chimango
+Harris's hawk
+Long-winged harrier
+American kestrel
+Peregrine
+Great horned owl
+Barn owl
+Burrowing owl
+Picazuro pigeon
+Spot-winged pigeon
+Eared dove
+Black-winged ground dove
+Golden-spotted ground dove
+Monk parakeet
+Greater rhea
+Puna rhea
+Ornate tinamou
+Darwin's nothura
+Andean flamingo
+James's flamingo|puna flamingo
+Puna ibis
+White-faced ibis
+Coscoroba
+Southern wigeon
+Cinnamon teal
+Ringed teal
+Pied-billed grebe
+Giant coot
+Horned coot
+Spot-flanked gallinule
+Cocoi heron
+Great egret
+Snowy egret
+Cattle egret
+Stripe-backed bittern
+Olivaceous cormorant
+Chilean seaside cinclodes|seaside cinclodes
+Bar-winged cinclodes
+Clinking currawong
+Grey currawong
+Scarlet robin
+Rose robin
+Superb fairywren
+Crescent honeyeater
+New Holland honeyeater
+Eastern spinebill
+Beautiful firetail
+Wedge-tailed eagle
+White-bellied sea eagle
+Pied oystercatcher
+Sooty oystercatcher
+Red-capped plover
+Silver gull
+Musk duck
+Chestnut teal
+Australian shelduck
+Australian wood duck
+Blue-billed duck
+Hoary-headed grebe
+Southern emu-wren
+Striated fieldwren
+Olive whistler
+Bassian thrush
+Satin flycatcher
+Grey shrikethrush
+Golden whistler
+Brown thornbill
+Spotted pardalote
+Striated pardalote
+Tree martin
+Grey fantail
+Australian magpie
+Forest raven
+Little raven
+Yellow-tailed black cockatoo
+Gang-gang cockatoo
+Sulphur-crested cockatoo
+Galah
+Eastern rosella
+Musk lorikeet
+Blue-winged parrot
+Fan-tailed cuckoo
+Pallid cuckoo
+Brown goshawk
+Grey goshawk
+Collared sparrowhawk
+Brown falcon
+Nankeen kestrel
+Tawny frogmouth
+Australian owlet-nightjar
+Laughing kookaburra
+Southern boobook
+Gough Island finch
+Gough Island moorhen
+Tristan bunting
+Tristan da Cunha thrush|starchy
+Inaccessible Island bunting
+Atlantic yellow-nosed mollymawk
+Macquarie parakeet
+Macquarie Island buff-banded rail
+Antipodes Island parakeet
+Auckland Islands teal
+Imperial cormorant
+Snowy sheathbill
+Antarctic tern
+Kelp gull
+Cape petrel
+Wilson's storm petrel
+Common diuca finch|diuca finch
+Band-tailed sierra finch
+Grassland yellow finch
+Common miner
+Short-billed miner
+Rufous-banded miner
+Crag chilia
+Dusky-tailed canastero
+Patagonian canastero
+Black-billed shrike-tyrant
+Spot-billed ground tyrant
+Black-crowned monjita
+Rusty-backed monjita
+White monjita
+Picui ground dove
+Andean ibis
+Checkered woodpecker
+White-throated tapaculo
+Straight-billed earthcreeper
+Buff-breasted earthcreeper
+Sharp-tailed streamcreeper
+Des Murs' wiretail
+White-winged diuca finch
+Yellow-rumped siskin
+Chilean crested tinamou
+Spotted nothura
+Black-necked stilt
+White-backed stilt
+Koekoeā|koekoea
+Pīpīwharauroa|pipiwharauroa
+Australasian little grebe
+Little egret
+Nankeen night heron
+Spur-winged lapwing|masked lapwing
+Red-necked stint
+Curlew sandpiper
+Sharp-tailed sandpiper
+Far eastern curlew
+Eastern curlew
+Grey-tailed tattler
+Wandering tattler
+Lesser knot
+Great knot
+Terek sandpiper
+Chestnut-breasted shelduck
+Hardhead|white-eyed duck
+Australian pelican
+Australian white ibis
+Straw-necked ibis
+Yellow-billed spoonbill
+Crested tern
+Greater crested tern
+Gull-billed tern
+Whiskered tern
+White-winged black tern
+Juan Fernandez firecrown
+Masafuera rayadito
+Little wattlebird
+Red wattlebird
+Noisy miner
+Spotted quail-thrush
+Painted button-quail
+Brown quail
+Black-faced cuckooshrike
+Dusky woodswallow
+Ringed kingfisher
+White-tipped plantcutter
+Long-tailed reed finch
+Grey butcherbird
+Australian raven
+White-fronted chat
+Brush bronzewing
+Common bronzewing
+Yellow-rumped thornbill
+Striated thornbill
+Crimson rosella
+White-eared honeyeater
+Yellow-faced honeyeater

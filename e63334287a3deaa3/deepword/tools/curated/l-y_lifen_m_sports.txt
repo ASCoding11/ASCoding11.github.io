@@ -54,3 +54,132 @@ Lamborghini Countach
 Aston Martin DB5
 Mazda RX-7
 DeLorean
+
+[add]
+Chevrolet Corvette C4|corvette c4
+Corvette Grand Sport
+Corvette E-Ray|corvette e ray
+Corvette ZR1X
+Camaro IROC-Z|iroc z
+Camaro COPO
+Dodge Viper ACR
+Dodge Charger Daytona EV|charger daytona ev
+Mustang Dark Horse
+Mustang GTD
+Mustang Bullitt
+Mustang Cobra R
+Ford Probe
+Ford Capri
+Ford Escort RS Cosworth
+Ford Sierra RS Cosworth
+Porsche 911 GT3 RS
+Porsche 911 GT2 RS
+Porsche 911 Targa
+Porsche 911 Dakar
+Porsche 911 S/T
+Porsche Cayman GT4
+Porsche Boxster Spyder
+Porsche 968
+Porsche 912
+Porsche 550 Spyder
+Ferrari 849 Testarossa
+Ferrari Amalfi
+Ferrari 488 Pista
+Ferrari 458 Speciale
+Ferrari 430 Scuderia
+Ferrari 599 GTO
+Ferrari 812 Competizione
+Ferrari 400
+Ferrari 512 TR
+Ferrari F512 M
+Ferrari Superamerica
+Ferrari FXX
+Ferrari FXX-K|ferrari fxx k
+Lamborghini Huracán STO|huracan sto
+Lamborghini Huracán Sterrato|huracan sterrato
+Lamborghini Huracán Performante|huracan performante
+Lamborghini Huracán Tecnica|huracan tecnica
+Lamborghini Aventador SVJ|aventador svj
+Lamborghini Gallardo Superleggera
+Lamborghini Fenomeno
+Lamborghini Invencible
+Lamborghini Autentica
+Lamborghini Essenza SCV12
+McLaren 620R
+McLaren 570GT
+McLaren Sabre
+Bugatti Chiron Super Sport 300+|chiron super sport
+Bugatti Chiron Pur Sport
+Koenigsegg CCR
+Koenigsegg CC8S
+Koenigsegg Agera RS
+Koenigsegg Jesko Absolut
+Koenigsegg Sadair's Spear
+Pagani Huayra BC
+Pagani Zonda Cinque
+Pagani Imola
+Pagani Huayra R
+Aston Martin Vantage V12
+Aston Martin Victor
+Aston Martin V8 Vantage
+Aston Martin Valour
+Aston Martin Valiant
+Mercedes-AMG GT Black Series
+Mercedes-AMG GT R
+BMW M3 CSL
+BMW M4 CSL
+BMW 3.0 CSL
+BMW 850i|bmw 8 series e31
+BMW 1M|1 series m coupe
+Audi Quattro|ur quattro
+Audi Sport Quattro
+Audi RS4
+Audi TT RS
+Audi e-tron GT|audi etron gt
+Nissan Skyline GT-R|skyline gtr
+Nissan R32 GT-R
+Nissan R33 GT-R
+Nissan Fairlady Z
+Nissan GT-R Nismo
+Nissan 200SX
+Toyota GR GT
+Honda Beat
+Honda CR-Z
+Mazda MX-6
+Autozam AZ-1|mazda az 1
+Mitsubishi GTO
+Mitsubishi FTO
+Subaru Impreza 22B|subaru 22b
+Polestar 1
+Renault 5 Turbo
+Lancia Fulvia
+Lancia Montecarlo
+Fiat 850 Spider
+Alfa Romeo Giulia Sprint GT
+Alfa Romeo Brera
+Alfa Romeo GTV
+Maserati GranCabrio
+Maserati MCPura
+Lotus Type 66
+Donkervoort D8 GTO
+Donkervoort F22
+Hispano Suiza Carmen
+Zenvo Aurora
+Vencer Sarthe
+Mazzanti Evantra
+Arash AF10
+Laraki Epitome
+Falcon F7
+Rezvani Beast
+Equus Bass 770
+Bizzarrini 5300 GT
+Facel Vega Facel II
+Shelby Daytona Coupe
+Shelby Series 1
+Shelby Super Snake
+Saleen S1
+Callaway Sledgehammer
+Mercury Cyclone
+Plymouth Duster 340
+Dodge Coronet R/T
+AMC Rebel Machine

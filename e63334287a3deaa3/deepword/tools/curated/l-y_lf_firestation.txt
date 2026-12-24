@@ -50,3 +50,654 @@ Turnout gear
 Thermal camera
 Halligan bar
 Dispatcher
+
+[add]
+Fire engine
+Pumper truck|pumper
+Engine company
+Rescue truck|heavy rescue
+Aerial ladder|aerial truck
+Tower ladder
+Quint
+Hazmat truck|hazmat unit
+Fire boat|fireboat
+Command vehicle
+Battalion chief
+Lieutenant
+Engineer
+Driver
+Probie|rookie firefighter
+Paramedic unit
+EMTs|emt
+Medic
+Station dog|dalmatian
+Firehouse cat
+Station mascot
+Fire chief's helmet
+Leather helmet
+Fire helmet
+Fire coat|bunker coat
+Bunker gear
+Bunker pants
+Fire boots|rubber boots
+Firefighter gloves
+Nomex hood
+Air pack|airpack
+Air tank|air bottles
+SCBA mask
+Face mask
+PASS device
+Portable radio
+Pager
+Walkie talkie
+Two way radio
+Scanner
+Dispatch center
+911 call
+Alarm bell
+Station alarm|station bell
+Tones
+Siren
+Air horn
+Fire bell
+Bell
+Red lights
+Light bar
+Tiller
+Outrigger
+Ladder rack
+Ground ladder
+Extension ladder
+Roof ladder
+Attic ladder
+Fire hose reel|hose reel
+Hose bed
+Supply hose
+Attack hose
+Booster line|booster reel
+Fire hoses rolled up
+Hose rack
+Hose cart
+Hose clamp
+Wye
+Siamese connection
+Standpipe
+Hydrant key
+Spanner wrench
+Fog nozzle
+Smooth bore nozzle
+Deluge gun|deck gun
+Monitor nozzle
+Water cannon
+Water tank
+Foam tank
+Pump panel
+Gauges
+Pressure gauge
+Axes
+Pick head axe
+Flat head axe
+Fire axe
+Pry bar
+Hooligan tool
+Irons
+Pike
+Hook
+Pike pole hook
+Ceiling hook
+Bolt cutters
+Rotary saw|k saw
+Circular saw
+Reciprocating saw
+Sawzall
+Hydraulic cutter
+Spreader
+Hydraulic ram
+Hurst tool
+Air bags|lifting bags
+Cribbing
+Wheel chocks
+Ropes and pulleys
+Carabiners
+Rescue rope
+Life safety rope
+Rappelling gear
+Rope bag
+Ladder belt
+Life jacket|life vest
+Throw bag
+Water rescue gear
+Dry suit
+Ice rescue suit
+Wetsuit
+Rescue sled
+Rescue basket|stokes basket
+Gurney
+Spine board
+Cervical collar|neck brace
+Splints
+Bag valve mask
+AED
+Trauma bag
+Jump bag
+Blood pressure cuff
+Stethoscope
+Thermometer
+Pulse oximeter
+Gauze
+Ice packs
+Burn kit
+Burn gel
+Narcan
+EpiPen|epi pen
+Gloves box
+Hand sanitizer
+Disinfectant
+Bleach
+Decon shower
+Gear washer|extractor
+Gear rack
+Gear lockers
+Turnout gear rack
+Boots by the truck
+Pants around the boots
+Helmet hooks
+Name plates
+Shift board
+Duty roster
+Schedule
+Calendar of shifts
+Run log
+Logbook
+Reports
+Paperwork
+Maps of the city
+Street map
+Preplan binder
+Fire codes
+Inspection forms
+Fire hydrant map
+Bulletin board
+Cork board
+Chalkboard
+Dry erase board
+Station number
+Station sign
+Company patch|patch
+Badges on the wall
+Maltese cross
+Fire department logo
+Fire department flag
+Thin red line flag
+Flag at half staff
+Memorial wall
+9/11 memorial|september 11 memorial
+Fallen firefighters plaque
+Old photos
+Historic fire engine
+Antique fire truck
+Old hand pumper
+Horse drawn fire engine
+Leather buckets
+Fire bucket
+Old helmets
+Museum
+Display case
+Trophy case
+Awards on the wall
+Certificates
+Medals
+Fireman's ball|firefighters ball
+Pancake breakfast
+Fundraiser
+Boot drive
+Open house
+Fire prevention week
+Fire safety demo
+Smokehouse trailer
+Fire safety house
+Stop drop and roll poster
+Sparky the Fire Dog|sparky
+Smokey Bear
+Coloring books
+Junior firefighter badges
+Plastic helmets
+Fire hat
+Sticker badges
+Tour group
+Big kitchen
+Long table
+Firehouse chili
+Firehouse meals|firehouse cooking
+Pot of coffee
+Coffee mugs
+Donuts
+Pizza
+Grill
+Spaghetti dinner
+Meatloaf
+Lasagna
+Pot roast
+Steaks
+Burgers
+Hot dogs
+Sandwiches
+Pantry
+Pots and pans
+Big pots
+Stove
+Range
+Big fridge
+Ice machine
+Water cooler
+Vending machine
+Snack machine
+Soda machine
+Paper towels
+Dish rack
+Kitchen sink
+Dish soap
+Big couch
+Big TV
+Remote control
+Cable box
+Video games
+Gaming console
+DVD collection
+Books
+Magazines
+Newspaper
+Day room
+Lounge
+Rec room
+Pool table
+Foosball table
+Darts
+Dart board
+Card table
+Poker chips
+Weight room
+Weight bench
+Barbells
+Kettlebells
+Exercise bike
+Rowing machine
+Pull up bar
+Stair climber
+Punching bag
+Yoga mats
+Basketball hoop
+Basketball
+Football
+Frisbee
+Bunk room beds
+Cots
+Bed sheets
+Alarm clock
+Lockers with names
+Personal lockers
+Uniform shirts
+T shirts
+Station uniform
+Dress uniform
+Class A uniform
+Hats
+Baseball caps
+Duffel bags
+Toothbrush
+Toiletries
+Towels
+Restroom
+Shower stalls
+Hamper
+Laundry baskets
+Ironing board
+Washer and dryer
+Mop and bucket
+Brooms
+Vacuum cleaner
+Cleaning supplies
+Squeegee
+Pressure washer
+Hose for washing the truck
+Truck wash
+Truck polish
+Chrome polish
+Tire shine
+Tool chest
+Workbench
+Air compressor
+Compressor room
+Air fill station
+Cascade system
+Bottle filling station
+Fuel tank
+Diesel
+Diesel exhaust system
+Exhaust hoses
+Vehicle exhaust extraction
+Shore power cord
+Battery charger
+Chargers
+Flashlights on charger
+Spare batteries
+Portable lights
+Scene lights
+Spotlight
+Light tower
+Floodlights
+Hand lights
+Headlamps
+Thermal imaging camera
+Gas meter
+Gas detector
+Four gas monitor
+Smoke ejector
+Ventilation fan
+Positive pressure fan
+Salvage covers|tarps
+Plastic sheeting
+Floor dry
+Shovels
+Rakes
+Brooms in the truck
+Pitchforks
+Pulaski|pulaski tool
+McLeod
+Fire rakes
+Drip torch
+Backpack pump|indian tank
+Wildland gear
+Yellow shirts
+Brush gear
+Fire shelter
+Hard hats
+Safety glasses
+Ear protection
+Ear muffs
+Hearing protection
+Helmet shields
+Cones
+Road flares
+Traffic vests
+Road signs
+Barricades
+Stop signs
+Caution signs
+Danger tape
+Police tape
+Chocks
+Chains
+Tow straps
+Winch
+Bumper
+Front bumper hose
+Truck cab
+Jump seats
+Headsets
+Intercom
+Mobile data terminal|mdt
+Laptop
+Tablet
+GPS
+Truck keys
+Key box
+Knox box
+Lock box
+Master keys
+Fire extinguishers on the wall
+CO2 extinguisher
+Water extinguisher
+ABC extinguisher
+Extinguisher refill
+Sprinkler heads
+Smoke alarms to give away|free smoke alarms
+Fire alarm panel
+Pull station
+Emergency exit sign
+Exit signs
+Evacuation map
+Pole hole
+Sliding pole
+Fire pole
+Stairs
+Spiral staircase
+Second floor
+Loft
+Mezzanine
+Bay floor
+Apparatus bay|apparatus floor
+Big red doors
+Roll up doors
+Overhead doors
+Glass doors
+Driveway
+Apron
+Ramp
+Bench
+Picnic table
+Mailbox
+Sign out front
+Marquee sign
+Station number sign
+Bell tower
+Hose drying tower
+Drill tower
+Training grounds
+Training room
+Classroom
+Projector
+Projector screen
+Chairs in rows
+Training manuals
+Fire science books
+Textbooks
+Training props
+Forcible entry prop
+Burn building
+Smoke house
+Burn tower
+Training car
+Wrecked car for practice
+CPR dummy|cpr manikin
+Rescue dummy
+Training mannequin
+Hydrant out front
+Water hydrant
+Sandbags
+Salt
+Snow shovels
+Snowblower
+Lawn mower
+Garden
+Flowers
+Herb garden
+Grass
+Trees
+Shed
+Storage room
+Supply room
+Closet
+Spare hoses
+Spare tires
+Oil
+Antifreeze
+Windshield fluid
+Cleaning rags
+Rags
+Paper maps
+Clipboards
+Pens
+Printer
+Fax machine
+Copier
+Filing cabinet
+Files
+Records
+Chief's office
+Captain's office
+Officer's quarters
+Watch desk|watch room
+Watch office
+Front desk
+Lobby
+Waiting room
+Visitor log
+Public restroom
+Front door
+Doorbell
+Intercom box
+Security camera
+Cameras
+Motion lights
+Fence
+Gate
+Parking spots
+Personal cars
+Pickup trucks
+Motorcycle
+Bikes
+Bicycle
+Kayak
+Canoe
+Jet ski
+Zodiac boat
+Inflatable boat
+Boat trailer
+UTV
+Gator
+Snowmobile
+Hovercraft
+Drone
+Fire drone
+Fire hydrant painted
+Firefighter statue
+Bronze statue
+Christmas lights
+Christmas tree
+Toys for Tots box|toy drive
+Food drive
+Donation box
+Coin jar
+Fill the boot
+Raffle tickets
+Bake sale
+Santa on the fire truck
+Firefighter calendar
+Union posters
+Clock on the wall
+Wall clock
+Big clock
+Ladder company
+Squad
+Truck company
+Hazmat suits
+Gas masks
+Respirators
+Dust masks
+N95 masks
+Chemical suit
+Radiation detector
+Geiger counter
+Shelter in place sign
+Weather radio
+Fire danger sign
+Smokey Bear sign
+Fire danger rating sign
+Wind sock
+Thermometer outside
+Rain gauge
+String trimmer
+Leaf blower
+Fire investigator
+Arson investigator
+Fire marshal
+Fire inspector
+Volunteer sign up sheet
+Cadets
+Explorers
+Junior firefighters
+Ride alongs
+Station captain
+Firefighter families
+Firehouse dog bed
+Dog bowl
+Dog leash
+Fire hydrant for the dog
+Stuffed dalmatian
+Fire safety coloring sheets
+Fire escape plan handout
+Smoke detector batteries
+Hose testing machine
+Ladder testing
+Hose washer
+Hose roller
+Hose dryer rack
+Hose tower pulley
+Gear drying rack
+Boot dryer
+Glove dryer
+Washing station
+Eyewash station
+Safety data sheets
+First aid station
+Burn center number
+Phone list
+Emergency numbers
+Red phone
+Landline phone
+Rotary phone
+Telegraph alarm box
+Fire alarm box|fire call box
+Gamewell box
+Alarm tapper
+Dispatch printer
+Printout of the call
+Address printout
+Turnout timer
+Station tones speaker
+Ceiling speakers
+PA system
+Station lights that turn on
+Red light in the bunk room
+Night lights
+Blackout curtains
+Earplugs
+Sleeping bags
+Mattresses
+Alarm buzzer
+Coffee pot that's always on
+Creamer
+Sugar packets
+Cereal
+Peanut butter
+Bread
+Milk
+Eggs
+Bacon
+Pancakes
+Waffle iron
+Crock pot
+Rice cooker
+Cutting boards
+Knives
+Spatula
+Grocery bags
+Grocery list
+Food money jar|food kitty
+Chore chart
+Chore list
+House duties
+Cleaning schedule
+Rules posted on the wall
+Station rules
+Fireman's prayer|firefighters prayer
+Saint Florian
+Cross on the wall
+Bible
+Chaplain
+Helmet fronts
+Shields
+Leather shields
+Crest
+Coat of arms

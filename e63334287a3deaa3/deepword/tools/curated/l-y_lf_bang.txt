@@ -50,3 +50,609 @@ Mentos and Coke
 Magnesium
 Sequins
 Marshmallow
+
+[add]
+peony firework
+chrysanthemum firework
+willow firework
+palm firework
+crossette
+brocade firework
+dahlia firework
+horsetail firework
+kamuro
+ring shell
+strobe firework
+crackling firework|crackle
+salute
+mine firework
+comet firework
+whistle firework|whistling rocket
+aerial shell
+repeater cake|cake firework
+mortar
+wheel firework
+girandole
+lancework
+black snake|snake firework
+flower pot firework
+spinner
+chaser
+jumping jack firework
+Saturn missile battery
+ladyfinger firecracker
+Chinese firecrackers
+Black Cat firecrackers
+Phantom Fireworks
+TNT Fireworks
+Excalibur shells
+artillery shell firework
+cracker
+banger
+cone fountain
+sky lantern
+paper lantern
+floating lantern
+diya
+Diwali lamp
+menorah
+Hanukkah candles
+Advent candles
+Yule log
+Guy Fawkes
+Bonfire Night
+Fourth of July
+New Year's Eve
+Diwali
+Chinese New Year
+Las Fallas
+Up Helly Aa
+Burning Man
+Lewes Bonfire
+beacon
+signal fire
+campfire
+fire pit
+wood stove
+pellet stove
+chiminea
+brazier
+grill
+charcoal
+briquettes
+hibachi
+smoker
+creme brulee torch|kitchen torch
+flambé|flambe
+Bananas Foster
+cherries jubilee
+flaming Christmas pudding
+saganaki
+diesel
+jet fuel
+ethanol
+methanol
+rocket fuel
+paraffin
+tallow
+beeswax
+soy wax
+Sterno
+tea light
+votive candle
+pillar candle
+taper candle
+scented candle
+citronella candle
+trick candle|relighting candle
+number candle
+firestarter
+fire log|Duraflame
+safety match
+strike-anywhere match
+emerald
+amethyst
+topaz
+opal
+tanzanite
+aquamarine
+citrine
+peridot
+garnet
+zircon
+cubic zirconia
+moissanite
+Swarovski crystals
+quartz
+mica
+pyrite|fool's gold
+glitter glue
+glitter slime
+glitter pen
+holographic stickers
+garland
+snow globe
+glitter jar|calm down jar
+sunlight on water
+sea sparkle|bioluminescent waves
+fireflies|lightning bugs
+ice crystals
+snowflakes
+diamond dust
+sugar crystals
+sparkling cider
+sparkling juice
+seltzer
+club soda
+tonic water
+Perrier
+San Pellegrino
+LaCroix
+Topo Chico
+Bubly
+Sparkling Ice
+Pop Rocks
+Glinda
+Tinker Bell
+Elsa's dress
+glass slipper
+ball gown
+stage lights
+rhinestone cowboy
+Elvis jumpsuit
+Liberace
+crown
+scepter
+crown jewels
+Hope Diamond
+Koh-i-Noor
+Cullinan Diamond
+Star of India
+glitter nails
+glitter eyeliner
+highlighter makeup|highlighter
+shimmer
+body glitter
+glitter tattoo
+clean teeth
+clean dishes
+polished silver
+chrome
+car wax
+window glass
+wet pavement
+gunshot
+musket
+cannonball
+21-gun salute
+blunderbuss
+car door slam
+screen door
+cork popping|champagne cork
+popping bubble gum
+knuckle cracking
+whip crack|bullwhip
+clap|hand clap
+thunderclap
+high five
+subwoofer
+bass drop
+snare drum
+timpani
+tom-tom
+kettle drum
+taiko drum
+airbag deploying
+fighter jet
+Concorde
+rocket launch
+Saturn V
+Falcon 9
+Starship
+missile
+model rocket|Estes rocket
+demolition
+implosion
+controlled explosion
+quarry blasting
+TNT
+C-4
+nitroglycerin
+gelignite
+ammonium nitrate
+popping kernels
+roasting chestnuts|chestnuts roasting
+burst pipe
+boiler explosion
+steam engine
+watermelon rubber band explosion
+MythBusters
+elephant toothpaste
+baking soda volcano
+Bunsen burner
+alcohol lamp
+chemistry lab
+flame test
+gummy bear in potassium chlorate
+whoosh bottle
+fire tornado|firenado
+forest fire
+bushfire
+grass fire
+coal seam fire
+Centralia
+Door to Hell|Darvaza crater
+eternal flame
+pilot light
+gas burner
+gas stove
+solar flare
+meteor shower
+shooting star
+fireball
+bolide
+rope burn
+carpet burn|rug burn
+freezer burn
+razor burn
+chili oil
+wasabi
+horseradish
+jalapeño|jalapeno
+habanero
+ghost pepper
+Carolina Reaper
+Scotch bonnet
+cayenne pepper
+sriracha
+Tabasco
+mustard
+ginger
+cinnamon challenge
+Flamin' Hot Cheetos|Hot Cheetos
+Takis
+Atomic Fireball
+Red Hots
+mouthwash
+hydrogen peroxide
+rubbing alcohol
+iodine
+lemon juice in a cut
+salt in a wound
+stinging nettle
+jellyfish sting
+fire ant bite
+bee sting
+poison ivy
+acid
+bleach
+lye
+battery acid
+hydrochloric acid
+sulfuric acid
+dry ice
+hot coffee
+hot tea
+hot soup
+boiling water
+steam
+hot pan
+stovetop
+radiator
+hot car seat
+hot sand
+hot pavement
+seatbelt buckle in summer
+metal slide in summer
+hot glue gun
+soldering iron
+wood burning tool|pyrography
+branding iron
+clothes iron
+flint and steel
+ferro rod|fire steel
+magnifying glass
+bow drill
+fire piston
+tinder
+kindling
+char cloth
+fatwood
+dryer lint
+Zippo
+BIC lighter
+butane torch
+propane torch
+oxy-acetylene torch
+plasma cutter
+arc welder
+angle grinder
+grinding wheel
+train wheels on tracks
+pantograph sparks
+horseshoes on cobblestones
+static electricity|static shock
+Tesla coil
+Van de Graaff generator
+plasma ball
+Jacob's ladder
+electric arc
+spark plug
+electrical outlet
+frayed wire
+blown fuse
+motorcycle backfire
+exhaust pops
+afterburner
+rocket booster
+burnt popcorn
+creme brulee
+blackened fish
+charred peppers
+burnt ends
+burnt sugar
+caramel
+garlic
+pancakes
+peacock feathers
+hummingbird
+jewel beetle
+morpho butterfly
+fish scales
+My Little Pony
+Rarity
+Twilight Sparkle
+fairy godmother
+Wicker Man
+funeral pyre|pyre
+Viking funeral
+Holika Dahan
+Lohri
+Midsummer bonfire
+Walpurgis Night
+Beltane
+effigy
+Hogmanay
+Sydney Harbour fireworks
+Macy's Fourth of July Fireworks
+Disney fireworks
+Olympic cauldron
+oil drum fire|burn barrel
+trash fire
+tire fire
+oil well fire
+oil spill fire
+burning oil
+Greek fire
+molten metal
+molten steel
+foundry
+blast furnace
+steel mill
+smelter
+lava lamp
+glowing embers|embers
+cinders
+hot coals
+fire walking|firewalking
+fire breathing|fire breather
+fire juggling
+fire dancing
+fire poi
+fire hoop
+fire staff
+fire eater
+fire show
+pyrotechnics
+stage pyrotechnics
+flame cannon
+confetti
+cannon salute
+fizzy drink
+bath bomb
+Alka-Seltzer
+sherbet
+popping candy
+shimmer powder
+holographic paper
+foil
+aluminum foil
+Mylar balloon
+tin foil
+gold leaf
+silver leaf
+gold glitter
+silver glitter
+mirror ball
+sequined jacket
+rhinestone collar
+tiara crown
+dance costume
+figure skating dress
+pom poms
+tinsel wig
+Christmas star
+tree topper
+bauble|Christmas bauble
+icicle lights
+fairy lights|string lights
+LED lights
+neon lights
+Las Vegas Strip
+Times Square
+Eiffel Tower lights
+city lights
+skyline at night
+chandelier crystals
+crystal glass
+wine glass
+cut glass
+stained glass
+dew drops
+raindrops
+waterfall
+sea spray
+frost on windows
+fresh snow
+snowy field
+icicles
+starry sky
+Milky Way
+Northern Lights
+Sirius
+Venus
+moonlight on water
+spinel
+tourmaline
+alexandrite
+morganite
+kunzite
+firewood
+driftwood
+pine needles
+hay
+hay bales
+cotton
+joss paper
+joss sticks
+sage smudge stick|smudge stick
+palo santo
+frankincense
+myrrh
+sandalwood
+copal
+wire sparkler
+heart-shaped sparkler
+sparkler candle
+snapdragon game
+aerosol can
+spray paint can
+lithium-ion battery
+e-bike battery
+phone battery
+Samsung Galaxy Note 7
+hoverboard
+car battery
+propane tank
+gas cylinder
+grain silo explosion
+dust explosion
+coal dust
+Hindenburg
+Tunguska event
+Chelyabinsk meteor
+Halifax explosion
+red giant
+neutron star
+gamma-ray burst
+quasar
+nova
+kilonova
+nuclear fusion
+plasma
+glitter bomb
+glitter cannon
+glitter shoes
+glitter backpack
+sequin pillow
+flip sequins
+glitter phone case
+glitter tumbler
+rhinestone phone case
+Bedazzler|bedazzled jeans
+wedding ring
+earrings
+diamond earrings
+necklace
+bracelet
+brooch
+cufflinks
+jewel
+geode
+druzy
+crystal cave
+salt crystals
+hoarfrost
+rime ice
+sundog
+rainbow
+prism
+suncatcher
+broken glass
+sea glass
+glass beads
+pearl
+mother of pearl
+abalone shell
+Buffalo wings|hot wings
+curry
+vindaloo
+phaal
+kimchi
+Nashville hot chicken
+hot pot
+Sichuan peppercorns
+harissa
+piri piri|peri-peri
+gochujang
+sambal
+Thai chili|bird's eye chili
+serrano pepper
+chipotle
+pepper spray
+bear spray
+chili powder
+red pepper flakes
+black pepper
+onions
+pool chlorine|chlorine
+shampoo in your eyes
+soap in your eyes
+sunscreen in your eyes
+menthol
+Vicks VapoRub
+Icy Hot
+Tiger Balm
+Bengay
+capsaicin cream
+fever
+acid reflux
+sore throat
+poison oak
+poison sumac
+giant hogweed
+manchineel tree
+scorpion sting
+wasp sting
+fire coral
+sea urchin
+lactic acid
+bongo drums
+djembe
+cajon
+conga drum
+drum kit
+nail gun
+jackhammer
+pile driver
+sledgehammer
+anvil
+blacksmith
+door knocker
+locker slamming
+dropped pan
+falling tree
+fender bender
+bumper cars
+potato cannon|spud gun
+T-shirt cannon
+air cannon
+noon gun
+One O'Clock Gun
+thunder sheet
+dhol
+lion dance drums
+cap gun caps|caps
+pop gun
+paper banger
+origami popper

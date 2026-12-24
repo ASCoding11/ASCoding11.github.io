@@ -45,3 +45,237 @@ hose
 tunnel boring machine
 clamshell
 Frisbee
+
+[add]
+Bulb planter
+Hori hori|hori hori knife|soil knife
+Weeder
+Cape Cod weeder
+Pulaski
+McLeod
+Digging bar|spud bar|tamping bar
+Pry bar
+Pick mattock
+Clay spade
+Sharpshooter shovel
+Irrigation shovel
+Scoop shovel
+Grain shovel
+Soil auger
+Soil probe
+Hand cultivator
+Broadfork
+Spading fork
+Digging fork
+Potato fork
+Manure fork
+Sand scoop
+Beach spade
+Bucket and spade
+Clam rake
+Clam gun
+Yabby pump|bait pump
+Archaeology trowel|marshalltown trowel
+Pointing trowel
+Hatchet
+Machete
+Sword
+Dagger
+Bayonet
+Pocket knife
+Hunting knife
+Kitchen knife
+Garden claw
+Hand fork
+Plastic shovel
+Dragline excavator|dragline
+Bucket wheel excavator
+Bagger 288
+Power shovel
+Long reach excavator
+Wheel loader
+Compact track loader
+Backhoe loader
+Ditch Witch
+Roadheader
+Continuous miner
+Longwall shearer
+Hydro excavator|hydrovac
+Vacuum excavator|suction excavator
+Wheel tractor scraper|scraper
+Dozer
+Ripper
+Well drill|water well rig
+Directional drill|horizontal directional drill
+Core drill
+Rotary drill
+Mole plough|mole plow
+Clamshell bucket
+Ditcher
+Cable plow
+Amphibious excavator
+Spider excavator|walking excavator
+Cutter suction dredger
+Air spade
+Hydraulic breaker
+Demolition hammer
+Rotary hammer
+Pneumatic drill
+Gravedigger
+Ditch digger
+Paleontologist
+Treasure hunter
+Gardener
+Farmer
+Landscaper
+Plumber
+Dwarf|seven dwarfs
+Naked mole rat|mole rat
+Wombat
+Pangolin
+Echidna
+Platypus
+Honey badger|ratel
+Coyote
+Wolf
+Hyena
+Skunk
+Raccoon
+Ground squirrel
+Chipmunk
+Woodchuck
+Marmot
+Vole
+Mouse
+Rat
+Hamster
+Gerbil
+Tortoise
+Gopher tortoise
+Box turtle
+Crayfish|crawfish
+Fiddler crab
+Ghost crab
+Mole cricket
+Dung beetle
+Termite
+Digger wasp
+Cicada killer
+Mining bee
+Burrowing owl
+Puffin
+Kingfisher
+Bee eater
+Sand martin|bank swallow
+Kangaroo rat
+Jerboa
+Tuco tuco
+Viscacha
+Bilby
+Sloth bear
+Grizzly bear
+Warthog
+Wild boar
+Star nosed mole
+Razor clam
+Mole crab|sand crab
+Lugworm
+Malleefowl
+Monitor lizard
+Dachshund
+Terrier
+Beagle
+Jack Russell
+Husky
+Labrador
+Puppy
+Ferret
+Elephant
+Cake server|pie server
+Coffee can
+Paint can
+Flower pot
+Wok
+Saucepan
+Colander
+Litter scoop|kitty litter scoop
+Pooper scooper
+Ice scraper
+Paint scraper
+Putty knife
+Hooves
+Snout
+Beak
+Horns
+Stone shovel
+Wooden shovel
+Golden shovel
+Iron pickaxe
+Stone pickaxe
+Wooden pickaxe
+Golden pickaxe
+Netherite pickaxe
+Dig Dug
+Dynamite
+Hockey puck
+Cricket bat
+Canoe paddle
+Ski pole
+Trekking pole
+Ice skate
+Sled
+Cleats
+Frisbee golf disc
+Spatula turner
+Trowel and brush
+Sharpened stick|digging stick
+Deer antler
+Oyster shell
+Abalone shell
+Flat rock
+Flint
+Arrowhead
+Spearhead
+Spear
+Harpoon
+Tent peg
+Hiking stick
+Camp trowel|backpacking trowel|poop trowel
+Cat hole trowel
+Spud bar for ice
+Post driver
+Fence post
+Rebar
+Metal rod
+Lead pipe
+Steel bar
+Crowbar and shovel
+Plastic spoon
+Plastic fork
+Plastic knife
+Coffee mug
+Yogurt cup
+Beach pail|pail
+Sand castle tools|sand toys
+Sandbox shovel
+Toy bulldozer
+Toy backhoe
+Remote control excavator
+Tonka truck
+Monster truck
+Jeep
+Tank tread
+Bulldozer blade
+Snowblower
+Leaf rake
+Bow rake
+Thatching rake
+Landscape rake
+Garden weasel
+Edger
+Half moon edger
+Sod cutter
+Aerator|core aerator
+Seed drill
+Dibber|dibble
+Widger

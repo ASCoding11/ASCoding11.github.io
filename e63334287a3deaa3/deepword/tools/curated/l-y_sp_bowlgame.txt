@@ -45,3 +45,114 @@ Bad Boy Mowers Bowl
 Quick Lane Bowl
 Oil Bowl
 Celebration Bowl
+
+[add]
+Gasparilla Bowl
+ReliaQuest Bowl
+Guaranteed Rate Bowl|rate bowl
+LendingTree Bowl|lending tree bowl
+GameAbove Sports Bowl
+Arizona Bowl
+Barstool Arizona Bowl
+Jimmy Kimmel LA Bowl
+Bacardi Bowl
+Mercy Bowl
+Little Caesars Pizza Bowl
+Mineral Water Bowl
+Cigar Bowl
+Junior Rose Bowl
+Blue-Gray Football Classic|blue gray game
+Japan Bowl
+NFLPA Collegiate Bowl
+Tropical Bowl
+Orange Blossom Classic
+Heritage Bowl
+Stagg Bowl|amos alonzo stagg bowl
+Boardwalk Bowl
+John Hancock Bowl
+Mazda Gator Bowl
+Toyota Gator Bowl
+Capital One Bowl
+CompUSA Florida Citrus Bowl
+Sea World Holiday Bowl
+Weiser Lock Copper Bowl
+Thrifty Holiday Bowl
+Pacific Life Holiday Bowl
+Culligan Holiday Bowl
+Builders Square Alamo Bowl
+Sylvania Alamo Bowl
+MasterCard Alamo Bowl
+Valero Alamo Bowl
+Southwestern Bell Cotton Bowl
+Mobil Cotton Bowl
+SBC Cotton Bowl
+AT&T Cotton Bowl
+Goodyear Cotton Bowl
+Federal Express Orange Bowl|fedex orange bowl
+Discover Orange Bowl
+Capital One Orange Bowl
+USF&G Sugar Bowl
+Nokia Sugar Bowl
+Allstate Sugar Bowl
+Sunkist Fiesta Bowl
+IBM OS/2 Fiesta Bowl
+Tostitos Fiesta Bowl
+Vrbo Fiesta Bowl
+PlayStation Fiesta Bowl
+Chick-fil-A Peach Bowl
+Sanford Independence Bowl
+MainStay Independence Bowl
+PetroSun Independence Bowl
+Radiance Technologies Independence Bowl
+St. Jude Liberty Bowl
+AXA Liberty Bowl
+AutoZone Liberty Bowl
+Gaylord Hotels Music City Bowl
+Franklin American Mortgage Music City Bowl
+TransPerfect Music City Bowl
+Bell Helicopter Armed Forces Bowl
+Lockheed Martin Armed Forces Bowl
+Congressional Bowl
+AdvoCare V100 Texas Bowl
+Academy Sports Texas Bowl
+TaxAct Texas Bowl
+R+L Carriers New Orleans Bowl
+Popeyes Bahamas Bowl
+Raycom Media Camellia Bowl
+DXL Frisco Bowl
+Tropical Smoothie Cafe Frisco Bowl
+Scooter's Coffee Frisco Bowl
+Royal Purple Las Vegas Bowl
+SRS Distribution Las Vegas Bowl
+Brut Sun Bowl
+Norwest Sun Bowl
+Wells Fargo Sun Bowl
+Hyundai Sun Bowl
+Tony the Tiger Sun Bowl
+EV1.net Houston Bowl
+Diamond Walnut San Francisco Bowl
+Sheraton Hawaii Bowl
+EasyPost Hawaii Bowl
+Jeep Eagle Aloha Bowl
+Crucial.com Humanitarian Bowl
+Roady's Humanitarian Bowl
+uDrove Humanitarian Bowl
+Bad Boy Mowers Pinstripe Bowl
+New Era Pinstripe Bowl
+Servpro First Responder Bowl
+Zaxby's Heart of Dallas Bowl
+Isleta New Mexico Bowl
+Gildan New Mexico Bowl
+AutoNation Cure Bowl
+Cheribundi Boca Raton Bowl
+Wasabi Fenway Bowl
+Union Home Mortgage Gasparilla Bowl
+Bitcoin St. Petersburg Bowl
+Beef O Brady's St. Petersburg Bowl
+Marmot Boca Raton Bowl
+Go Bowling Military Bowl
+Northrop Grumman Military Bowl
+Cheez-It Citrus Bowl
+Mirage Bowl
+East-West Shrine Game
+Medal of Honor Bowl

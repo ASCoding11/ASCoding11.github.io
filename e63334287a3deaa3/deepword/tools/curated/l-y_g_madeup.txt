@@ -45,3 +45,385 @@ Rivendell
 Stars Hollow
 Corneria
 Zootopia
+
+[add]
+Bluffington
+Ponyville
+Canterlot
+Cloudsdale
+Crystal Empire
+Pewter City
+Viridian City
+Vermilion City
+Celadon City
+Saffron City
+Fuchsia City
+Goldenrod City
+Ecruteak City
+Lumiose City
+Hammerlocke
+Mesagoza
+Littleroot Town
+Twinleaf Town
+Hearthome City
+Castelia City
+Nimbasa City
+Onett
+Twoson
+Fourside
+Eagleland
+Tallon IV
+Zebes
+Kingdom of Dreams
+Lothric
+Drangleic
+Yharnam
+Lands Between
+Limgrave
+Leyndell
+Stormveil Castle
+Liurnia
+Caelid
+Boletaria
+Ashina
+Midgard
+Niflheim
+Alfheim
+Jotunheim
+Muspelheim
+Vanaheim
+Svartalfheim
+Helheim
+Bowser's Kingdom
+Sarasaland
+New Donk City
+Cap Kingdom
+Wooded Kingdom
+Delfino Plaza
+Rogueport
+Koopa Kingdom
+Toad Town
+DK Island|donkey kong island
+Crocodile Isle
+Kongo Jungle
+Mobius
+Angel Island
+Station Square
+Little Planet
+Lumbridge
+Varrock
+Falador
+Gielinor
+Tyria
+Lion's Arch
+Teyvat
+Hyrule Castle
+Kokiri Forest
+Zora's Domain
+Gerudo Valley
+Lake Hylia
+Termina
+Clock Town
+Koholint Island
+Skyloft
+Lorule
+Hateno Village
+Lurelin Village
+Great Plateau
+Hyrule Field
+Spira
+Besaid
+Zanarkand
+Luca
+Ivalice
+Gaia
+Eorzea
+Ul'dah
+Limsa Lominsa
+Gridania
+Balamb Garden
+Cocoon
+Insomnia
+Lucis
+Altissia
+Kingdom Hearts
+Traverse Town
+Destiny Islands
+Hollow Bastion
+Radiant Garden
+Twilight Town
+The World That Never Was
+Castle Oblivion
+Disney Castle
+Night City
+Novigrad
+Kaer Morhen
+Velen
+Skellige
+Toussaint
+Temeria
+Redania
+Nilfgaard
+Brokilon
+Thedas
+Ferelden
+Kirkwall
+Orlais
+Tevinter
+Commonwealth|the commonwealth
+Diamond City
+Vault 111
+New Vegas
+Capital Wasteland
+Megaton
+Rivet City
+Sanctuary
+Elpis
+Promethea
+Halo ring|installation 04
+Reach
+Harvest
+High Charity
+Sera
+Jacinto
+Hyperion
+Dunwall
+Karnaca
+Arcadia Bay
+Blackwood Pines
+Bright Falls
+Cauldron Lake
+Brightburn
+Lordaeron
+Quel'Thalas
+Kalimdor
+Northrend
+Outland
+Orgrimmar
+Ironforge
+Undercity
+Dalaran
+Karazhan
+Silvermoon
+Thunder Bluff
+Darnassus
+Shadowlands
+Tristram
+New Tristram
+Westmarch
+Kurast
+Caldeum
+Char
+Aiur
+Korhal
+Mar Sara
+Tarsonis
+Summoner's Rift
+Bilgewater
+Demacia
+Noxus
+Ionia
+Freljord
+Shurima
+Targon
+Bandle City
+Shadow Isles
+Valoran
+Vale of Tears
+Hollow Earth
+Skull Island kong
+Isla Nublar
+Amity Island
+Hill House
+Overlook Hotel
+Bates Motel
+Camp Crystal Lake
+Haddonfield
+Elm Street
+Woodsboro
+Collinwood
+Lumon Industries
+Hawkins Lab
+Hawkins Middle School
+Starcourt Mall
+Sunnyvale
+Dunder Mifflin
+Sterling Cooper
+Los Pollos Hermanos
+Paddy's Pub
+Cheers
+Moe's Tavern
+Monk's Cafe
+MacLaren's Pub
+The Max
+Peach Pit
+Bada Bing
+Krusty Burger
+Bob's Burgers
+The Leftorium
+Springfield Elementary
+Shermer High School
+Rydell High
+North Shore High
+East High
+Ridgemont High
+Bayside High
+Degrassi
+Sweet Valley
+Hollyoaks
+Albert Square
+Walford
+Weatherfield
+Emmerdale
+Ramsay Street
+Erinsborough
+Summer Bay
+Fairview
+Pine Valley
+Llanview
+Genoa City
+Port Charles
+Sunnydale High
+Beacon Hills
+Rosewood
+Tree Hill
+Capeside
+Dillon
+Orson
+Eagleton
+Greendale
+Stoneybrook
+Green Gables
+Pemberley estate
+Thornfield Hall
+Wuthering Heights
+Manderley
+Tara
+Twelve Oaks
+Xanadu
+Erewhon
+Airstrip One
+Gilead
+Omelas
+Land of Nod
+Gormenghast
+Earthsea archipelago
+Hainish
+Barsoom
+Pellucidar
+Hyborea
+Lankhmar
+Nehwon
+Melniboné
+Lyonesse
+Shambhala
+Agartha
+Lemuria
+Mu
+Hyperborea
+Thule
+Cockaigne
+Lubberland
+Big Rock Candy Mountain
+Emerald City
+Winkie Country
+Quadling Country
+Gillikin Country
+Ev
+Mermaid Lagoon
+Skull Rock
+Fantastica
+Ivory Tower
+Labyrinth
+Goblin King's castle
+Fillory
+Brakebills
+Ilvermorny
+Castelobruxo
+Mahoutokoro
+Uagadou
+Koldovstoretz
+Nevermore Academy
+Xavier's School
+Xavier Institute
+Avengers Mansion
+Avengers Tower
+Hall of Justice
+Watchtower
+Daily Planet
+Daily Bugle
+Oscorp Tower
+LexCorp
+Wayne Enterprises
+Stark Industries
+Bludhaven
+Coast City
+Keystone City
+Hub City
+Fawcett City
+Ivy Town
+Paradise Island
+Oa
+Thanagar
+Rann
+Tamaran
+Daxam
+Sakaar
+Ego
+Hala
+Vormir
+Morag
+Nidavellir
+Kamar-Taj
+Ta Lo
+Talokan
+Attilan
+Wundagore
+K'un-Lun
+Hidden Leaf Village
+Hidden Sand Village
+Hidden Mist Village
+Akatsuki hideout
+Land of Fire
+Paradis Island
+Shiganshina
+Marley
+Trost District
+Wall Maria
+Wall Rose
+Wall Sina
+UA High School|u.a. high
+Musutafu
+Domino City
+Duel Academy
+Namek
+Planet Vegeta
+Capsule Corp
+Kame House
+Lookout|kami's lookout
+Hidden Village
+Magnolia
+Fairy Tail guild
+Fiore
+Hunter Association
+York New City
+Orario
+Aincrad
+Alfheim Online
+Underworld
+Death City
+Ikebukuro
+Academy City
+Tokyo-3
+NERV headquarters
+Neo-Tokyo
+Iron Town
+Aburaya bathhouse
+Totoro forest
+Ponyo's town
+Koriko
+Howl's castle
+Kingsbury
+Valley of the Wind
+Ingary
+

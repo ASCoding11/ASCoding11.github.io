@@ -37,3 +37,171 @@ buzkashi
 chinlone
 mallakhamb
 pencak silat
+
+[add]
+Kyudo
+Yabusame
+Inuoumono
+Kyujutsu
+Hojojutsu
+Tessenjutsu
+Kusarigamajutsu
+Shurikenjutsu
+Bajutsu
+Suijutsu
+Daito-ryu Aiki-jujutsu|Daito ryu
+Hakko-ryu|Hakko ryu
+Shintaido
+Shidokan karate|Shidokan
+Seidokaikan
+Chito-ryu|Chito ryu
+Okinawan kobudo|Ryukyu kobudo
+Motobu-ryu|Motobu ryu
+Gensei-ryu|Gensei ryu
+Shindo jinen-ryu|Shindo jinen ryu
+Shukokai
+Yoshinkan aikido|Yoshinkan
+Ki-Aikido|Ki aikido
+Tomiki aikido|Shodokan aikido
+Iwama-ryu|Iwama ryu
+Kosen judo
+Tankendo
+Bo-taoshi|Botaoshi
+Kibasen
+Tamaire
+Puroresu|Japanese pro wrestling
+Shoot boxing
+Pancrase
+Kendama
+Competitive karuta|Karuta
+Kakutogi
+Chen-style tai chi|Chen tai chi
+Yang-style tai chi|Yang tai chi
+Wu-style tai chi|Wu tai chi
+Sun-style tai chi|Sun tai chi
+Taijiquan
+Wudang kung fu|Wudang
+Emei kung fu|Emei
+Choy gar
+Eagle claw kung fu|Eagle claw
+Monkey kung fu|Monkey style
+Drunken boxing|Drunken fist|Zui quan
+Snake kung fu|Snake style
+Tiger crane
+Five animals kung fu|Five animals
+Liuhebafa|Liu he ba fa
+Mizongquan|Mizong
+Changquan|Long fist
+Nanquan|Southern fist
+Tongbeiquan
+Piguaquan
+Lau gar
+Mok gar
+Li gar
+Fut gar
+Southern praying mantis
+Dragon kung fu|Dragon style
+Yiquan
+Lei tai
+Wushu taolu|Taolu
+Tai chi sword
+Diabolo|Chinese yo-yo|Kongzhu
+Chuiwan
+Touhu|Pitch pot
+Jiaodi
+Juedi
+Krav Maga
+Kapap
+Zurkhaneh|Varzesh-e bastani|Varzesh e bastani
+Koshti pahlevani|Pahlevani
+Chogan|Chovgan
+Cirit|Jereed
+Backgammon
+Audaryspak
+Alaman baiga|Baiga
+Toguz korgool
+Ordo
+Kazakh kures
+Mongolian archery
+Shagai
+Saluki racing
+Snooker
+Snakes and ladders
+Pallanguzhi
+Chaturanga
+Thoda
+Yubi lakpi
+Sagol kangjei|Manipuri polo
+Khong kangjei
+Kang
+Kancha
+Dahi handi
+Shooting ball
+Cheibi gatka|Cheibi
+Varma kalai
+Adimurai
+Kuttu varisai
+Musti yuddha
+Bothati
+Paika akhada|Paika
+Inbuan wrestling|Inbuan
+Khomlainai
+Pari khanda
+Rekla race|Rekla
+Uttarayan kite flying|Patang
+Malakhra
+Naiza bazi
+Pittu garam
+Hadudu
+Nouka baich
+Cheena di
+Dandi biyo
+Khuru
+Digor
+Datse|Bhutanese archery
+Tibetan horse racing
+Eskrima|Escrima|Kali
+Panantukan
+Pangamot
+Muay Chaiya
+Muay Korat
+Muay Lopburi
+Muay Thasao
+Silat Melayu|Bersilat
+Silek
+Silat Gayong|Gayong
+Cimande
+Tarung derajat
+Merpati putih
+Perisai diri
+Vo co truyen
+Binh dinh martial arts
+Thaing
+Bando
+Pradal serey
+Pacu jalur
+Pasola
+Caci
+Fahombo|Stone jumping
+Sepak bola api|Fire football
+Panjat pinang
+Benjang
+Mepantigan
+Tumbang preso
+Luksong tinik
+Sungka
+Mak ruk|Thai chess
+Wau kite flying|Wau
+Congkak
+Chol chhoung
+Jegichagi
+Yut nori|Yunnori
+Tuho
+Gyeokgu
+Teukgong moosool
+Gongkwon yusul
+Kyuk too ki
+Sunmudo
+Neolttwigi
+Hapkiyusul
+Gumdo

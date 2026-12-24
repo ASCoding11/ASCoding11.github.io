@@ -43,3 +43,173 @@ Hatchetfish
 Coelacanth
 Sea pig
 Black swallower
+
+[add]
+Giant amphipod|alicella
+Hadal amphipod
+Squat lobster
+Hoff crab|kiwa tyleri
+Deep sea red crab
+Golden crab
+Snow crab
+Vent shrimp|rimicaris
+Stalked barnacle
+Tanaid
+Giant ostracod|gigantocypris
+Deep sea hermit crab
+Vent snail
+Chiton
+Deep sea limpet
+Deep sea scallop
+Vent mussel|bathymodiolus
+Giant white clam
+Tusk shell
+Monoplacophoran
+Glass octopus
+Seven arm octopus
+Cirrate octopus
+Rams horn squid
+Strawberry squid
+Xenoturbella
+Big red jellyfish|tiburonia
+Venus flytrap anemone
+Deep sea anemone
+Bamboo coral
+Bubblegum coral
+Lophelia|deep sea coral
+Giant phantom jelly|stygiomedusa
+Crown jellyfish|periphylla
+Predatory tunicate
+Sea squirt
+Basket star
+Feather star
+Sea daisy
+Brisingid starfish
+Heart urchin
+Headless chicken monster|enypniastes|headless chicken fish
+Swimming sea cucumber
+Spaghetti worm
+Acorn worm
+Scale worm
+Ice worm|methane ice worm
+Peanut worm|sipunculid
+Spoon worm
+Squidworm
+Swima|green bomber worm
+Ribbon worm|nemertean
+Polychaete
+Harp sponge
+Ping pong tree sponge
+Carnivorous sponge
+Brachiopod|lamp shell
+Ghostly snailfish
+Hadal snailfish
+Umbrellamouth gulper
+Duckbill eel
+Cutthroat eel
+Spiny eel|notacanth
+Batfish|deep sea batfish
+Pancake batfish
+Coffinfish
+Sea toad
+Whipnose angler
+Wolftrap angler
+Fanfin seadevil
+Bearded seadevil
+Hairy angler
+Bigscale
+Barracudina
+Daggertooth
+Sabertooth fish
+Pearleye
+Brownsnout spookfish
+Tubeeye|threadtail
+Ribbonfish
+Dealfish
+Crestfish
+Pacific grenadier
+Giant grenadier
+Sablefish|black cod
+Thornyhead
+Blackbelly rosefish
+Alfonsino|splendid alfonsino
+Oreo dory|smooth oreo|black oreo
+Patagonian toothfish|chilean sea bass
+Antarctic toothfish
+Greenland halibut
+Bramble shark
+Prickly shark
+Portuguese dogfish
+Kitefin shark
+Birdbeak dogfish
+Velvet dogfish
+Pygmy shark
+Black dogfish
+False catshark
+Ghost catshark
+Pocket shark
+Viper dogfish
+Greeneye spurdog
+Mandarin dogfish
+Sharpnose sevengill shark
+Abyssobrotula
+Black scabbardfish
+Blue ling
+Tusk
+Pacific blackdragon
+Polychelid lobster|blind lobster
+Norway lobster|langoustine
+Sea star
+Hydrothermal vent crab
+Bathynomus
+Tonguefish
+Deep sea octopus|graneledone
+Pink see through fantasia
+Roughhead grenadier|onion eye grenadier
+Popeye grenadier
+Rough rattail
+Plunket shark
+Knifetooth dogfish
+Longnose velvet dogfish
+Rough longnose dogfish
+Arrowhead dogfish
+Granular dogfish
+Iceland catshark
+Mouse catshark
+Blackmouth catshark
+Pale catshark
+Longnose catshark
+Spongehead catshark
+Broadhead catshark
+Arctic skate
+Round skate
+Pacific white skate
+Aleutian skate
+Roughtail skate
+Dover sole
+Witch flounder
+Blue hake
+Greater forkbeard
+Slime eel|snubnosed eel
+Ghostly seadevil
+Kroyers deep sea angler
+Dreamer|dreamer anglerfish
+Netdevil
+Greeneye
+Flabby whalefish
+Redmouth whalefish
+Velvet whalefish
+Tapetail
+Gibberfish
+Giant sea spider
+Gorgonian|sea fan
+Gold coral
+Precious coral|red coral
+Sea whip
+Vent octopus|vulcanoctopus
+Pearl octopus
+Benthocodon
+Northern prawn|pandalus borealis
+Blue and red shrimp
+Javelin spookfish
+Pricklefish

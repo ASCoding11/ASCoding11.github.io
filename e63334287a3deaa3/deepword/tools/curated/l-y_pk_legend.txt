@@ -43,3 +43,56 @@ Meltan
 Uxie
 Shaymin
 Ogerpon
+
+[add]
+Galarian Articuno
+Galarian Zapdos
+Galarian Moltres
+Primal Groudon
+Primal Kyogre
+Mega Rayquaza
+Mega Mewtwo X
+Mega Mewtwo Y
+Mega Latias
+Mega Latios
+Mega Diancie
+Shadow Lugia
+Ultra Necrozma
+Dusk Mane Necrozma
+Dawn Wings Necrozma
+Eternamax Eternatus
+Origin Forme Dialga|Origin Dialga
+Origin Forme Palkia|Origin Palkia
+Origin Forme Giratina|Origin Giratina
+Black Kyurem
+White Kyurem
+Zygarde Complete Forme|Complete Zygarde|Zygarde 100%
+Zygarde 10% Forme|Zygarde 10%
+Zygarde Cell
+Zygarde Core
+Hoopa Unbound
+Hoopa Confined
+Single Strike Urshifu
+Rapid Strike Urshifu
+Ice Rider Calyrex
+Shadow Rider Calyrex
+Crowned Sword Zacian|Zacian Crowned
+Crowned Shield Zamazenta|Zamazenta Crowned
+Therian Forme Landorus|Landorus Therian
+Therian Forme Thundurus|Thundurus Therian
+Therian Forme Tornadus|Therian Tornadus
+Therian Forme Enamorus|Enamorus Therian
+Sky Forme Shaymin|Shaymin Sky
+Pirouette Meloetta
+Resolute Keldeo
+Attack Forme Deoxys|Deoxys Attack
+Defense Forme Deoxys|Deoxys Defense
+Speed Forme Deoxys|Deoxys Speed
+Stellar Form Terapagos|Terapagos Stellar
+Terastal Form Terapagos
+Hearthflame Mask Ogerpon
+Wellspring Mask Ogerpon
+Cornerstone Mask Ogerpon
+Original Color Magearna
+Dada Zarude
+Shiny Mew
