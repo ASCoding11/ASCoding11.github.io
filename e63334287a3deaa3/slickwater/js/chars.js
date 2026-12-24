@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '8', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '11', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -194,7 +194,7 @@
   function template(name, g) {
     var root = g.scene, u = root.userData, low = RP.R.q && !RP.R.q.shadow, jobs = [], done = [];
     root.traverse(function (o) {
-      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.coat = o.userData.coat; }
+      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.coat = o.userData.coat; u.tones = o.userData.tones; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = /^Hair/.test(o.name), L = /^LOD(\d)/.exec(o.name);
@@ -276,16 +276,18 @@
   }
   // the scalp painted on the head, where long hair lies over it: the hair's own colour without a shine, or the coarser heads show it as a pale cap with corners
   function scalpOf(root, hex) { var c = RP.col(hex); return new T.Vector4(c.r * 0.7, c.g * 0.7, c.b * 0.7, under(root) ? 1 : 0); }
+  // (how far a point is painted: where its colour lies between this one's skin and the paint, build.py's tones. The picture's fourth number can't say it, squeeze.js drops that)
   function shadeOwn(m, hair, u) {
+    var to = u.tones || [1, 1, 1, 0, 0, 0], skinC = new T.Vector3(to[0], to[1], to[2]), paintC = new T.Vector3(to[3], to[4], to[5]);
     m.metalness = 0; m.roughness = 1; m.defines = Object.assign(m.defines || {}, { OWN_SKIN: 1 }); if (!m.userData.tint || !m.userData.tint.value.isColor) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uPore = { value: pores() }; sh.uniforms.uEyes = { value: (u.h || 9) - 0.112 }; sh.uniforms.uScalp = { value: m.userData.scalp && m.userData.scalp.isVector4 ? m.userData.scalp : new T.Vector4() };
+      sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uPore = { value: pores() }; sh.uniforms.uSkinC = { value: skinC }; sh.uniforms.uPaintC = { value: paintC }; sh.uniforms.uEyes = { value: (u.h || 9) - 0.112 }; sh.uniforms.uScalp = { value: m.userData.scalp && m.userData.scalp.isVector4 ? m.userData.scalp : new T.Vector4() };
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat; varying float vRestY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat; vRestY = position.y;');
-      sh.uniforms.uCoat = { value: u.coatV || (u.coatV = new T.Vector4().fromArray(u.coat || [0.5, 0.5, 0.5, 0])) }; sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec4 uCoat; uniform vec4 uScalp; uniform float uEyes; uniform sampler2D uPore; varying vec4 vMat; varying float vRestY;\n' + C.DYE + sh.fragmentShader
+      sh.uniforms.uCoat = { value: u.coatV || (u.coatV = new T.Vector4().fromArray(u.coat || [0.5, 0.5, 0.5, 0])) }; sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform vec4 uCoat; uniform vec4 uScalp; uniform vec3 uSkinC; uniform vec3 uPaintC; uniform float uEyes; uniform sampler2D uPore; varying vec4 vMat; varying float vRestY;\n' + C.DYE + sh.fragmentShader
         // (a shadow's soft edge is drawn with noise: on asphalt nobody sees it, on a chest under a chin it is a net of dots)
         .replace('#include <shadowmap_pars_fragment>', T.ShaderChunk.shadowmap_pars_fragment.split('interleavedGradientNoise( gl_FragCoord.xy ) * PI2').join('0.7'))
         .replace('#include <lights_physical_pars_fragment>', OWNLIT)
-        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK); float scalpK = uScalp.w * skinK * max(step(vMat.y, 0.02), step(uEyes + 0.05, vRestY)) * (1.0 - eyeK) * (1.0 - smoothstep(0.16, 0.30, dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15)))); diffuseColor.rgb = mix(diffuseColor.rgb, uScalp.rgb, scalpK);')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float skinK = smoothstep(0.35, 0.65, vMat.x), eyeK = vMat.z, clothK = (1.0 - skinK) * (1.0 - eyeK); vec3 toP = uPaintC - uSkinC; float cov = smoothstep(0.25, 0.90, dot(diffuseColor.rgb - uSkinC, toP) / max(dot(toP, toP), 0.002)); vec3 pore = texture2D(uPore, vMapUv * 34.0).xyz; float poreK = skinK * (1.0 - eyeK) * clamp(1.6 - length(vViewPosition) * 0.75, 0.0, 1.0);\n diffuseColor.rgb = dye(diffuseColor.rgb, uTint, uCoat, vMat.w * clothK, vRestY); diffuseColor.rgb *= (1.0 + (pore.z - 0.45) * 0.10 * poreK); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.35, 0.5, 0.15))), 0.24 * skinK); float scalpK = uScalp.w * skinK * (1.0 - eyeK) * cov * max(1.0 - smoothstep(0.02, 0.15, vMat.y), smoothstep(0.055, 0.065, vRestY - uEyes)); diffuseColor.rgb = mix(diffuseColor.rgb, uScalp.rgb, scalpK);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y), mix(0.62, 0.36, vMat.y), skinK); float hairK = skinK * step(vMat.y, 0.02) * (1.0 - eyeK); roughnessFactor = mix(roughnessFactor, 0.9, hairK); \n#ifdef ROUND_EYE\n roughnessFactor = mix(roughnessFactor, 0.07, eyeK);\n#else\n roughnessFactor = mix(roughnessFactor, 0.34, eyeK); /* (the eyes of the lighter shapes are a few flat triangles: full gloss made white streaks of them) */\n#endif')
         // (the photographs' relief, taken as it is, turns cheeks to leather in a low light: on skin only its broader forms count, and steep ones less)
         .replace('#include <normal_fragment_maps>', T.ShaderChunk.normal_fragment_maps.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale; if (skinK > 0.0) { vec2 sn = texture2D(normalMap, vNormalMapUv, 1.6).xy * 2.0 - 1.0; sn = mix(sn, mapN.xy, 0.22); mapN.xy = mix(mapN.xy, sn * 0.62 / (1.0 + 1.1 * length(sn)), skinK); }') + '\n#ifdef USE_NORMALMAP_TANGENTSPACE\n if (poreK > 0.0) normal = normalize(normal + tbn * vec3((pore.xy - 0.5) * 0.55 * poreK, 0.0));\n#endif')

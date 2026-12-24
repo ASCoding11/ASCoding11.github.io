@@ -84,6 +84,7 @@
     if (e.code === 'KeyJ' && !e.repeat && core.jobs.ready()) { if (!$('jobs').hidden) closeJobs(); else if (!overlayOpen()) openJobs(); }
     if (e.code === 'KeyE' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !overlayOpen()) act();
     if (/^(Digit|Numpad)[123]$/.test(e.code) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !overlayOpen()) pick(+e.code.slice(-1) - 1);
+    if (e.code === 'KeyU' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !overlayOpen()) buySmall();
     if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) setMute(!S().set.mute);
     if ((e.code === 'Enter' || e.code === 'Space') && !$('title').hidden) { e.preventDefault(); startGame(); }
     A.init();
@@ -200,7 +201,6 @@
   }
   function padName(p) { return t(p.name); }
   // a percentage for people: whole numbers, and short once it is huge (1250 -> 1.25K)
-  function pct(x) { var v = Math.round(x * 100); return v >= 10000 ? T.fmt(v) : String(v); }
   function mult(x) { return x >= 100 ? T.fmt(Math.round(x)) : String(Math.round(x * 10) / 10); }
   function padTitle(p) {
     var lv = core.padLv(p.id), max = core.padMax(p.id);
@@ -269,7 +269,8 @@
       if (p && (can || !camp)) {
         ico = '⭐'; txt = t('Next: {n}', { n: padTitle(p) }); bar = Math.min(1, s.cash / Math.max(1, left));
         sub = can ? core.small(p.id) ? t('Ready! Stand still on its pad') : s.p.pad === p.id ? pressBuy() : t('Ready! Go to its pad') : t('{m} to go', { m: money(left - s.cash) });
-        if (big && big !== p) then = t('Then: {n}', { n: padTitle(big) }) + ' · ' + money(core.padLeft(big.id));
+        if (campHush && !core.stays() && !core.affords() && core.campTime()) then = '⭐ ' + t('New camp: sales ×{x}', { x: mult(1 + lb) });
+        else if (big && big !== p) then = t('Then: {n}', { n: padTitle(big) }) + ' · ' + money(core.padLeft(big.id));
       } else if (lb > 0) { ico = '⭐'; txt = t('A new camp earns ×{x}', { x: mult(1 + lb) }); sub = t(core.boat.got() ? 'You keep your treehouse and presents. Stand on the star' : core.house.built() ? 'You keep your treehouse. Stand on the star' : 'Everything sells for more. Stand on the star'); }
       else { ico = '🌳'; txt = t('Keep the camp growing'); sub = t('Legacy at {m} earned this run', { m: money(D.LEGACY.unit) }); bar = Math.min(1, s.run / D.LEGACY.unit); }
     }
@@ -300,11 +301,12 @@
   var JOB = { log: '🪵', wood: '🪵', plank: '🪚', furn: '🪑', nail: '🔨', paint: '🖌️' };
   // A NEW CAMP IS THE BETTER MOVE (core.campTime: at least double, and the next big thing more than eight minutes away): the box
   // says so and points to the star. Only words: nothing pops up, and they wait while there is anything you can pay for. Somebody who
-  // was asked and said "Not yet" in this camp has them once a visit at most, for a minute, and then the next pad is back
+  // was asked and said "Not yet" in this camp has them once a visit at most, for a minute, and then the next pad is back. Who never
+  // answered has them for three minutes a visit; then the next pad is back too and the new camp is only the second line
   var campT = 0, campHush = false, starred = false;
   function campLine() {
     if (campHush || !started || core.affords() || !core.campTime()) return false;
-    if (core.stays()) { if (!campT) campT = performance.now(); if (performance.now() - campT > 60000) { campHush = true; return false; } }
+    if (!campT) campT = performance.now(); if (performance.now() - campT > (core.stays() ? 60000 : 180000)) { campHush = true; return false; }
     return (starred = true);
   }
   // 'hall' (a floor of the Makers' House is waiting for somebody), 'boat', 'house', 'job', 'order', 'then' or '': what the second line of the box is about. The
@@ -327,6 +329,7 @@
     if (o && (o.secs && o.t < o.secs || performance.now() - pickedAt < 15000)) return 'order';   // against the clock, or just chosen
     ['house', 'job', 'boat'].forEach(function (k) { if (on[k] && now[k] && (!at || movedAt[k] > movedAt[at])) at = k; });
     if (at) return at; if (o && o.got >= o.n * 0.8) return 'order';
+    if (then && then.charAt(0) === '⭐' && performance.now() - campT < 300000) return 'then';   // the new camp, for two minutes after it left the big line
     return job ? 'job' : h ? 'house' : b ? 'boat' : far ? 'far' : then ? 'then' : o ? 'order' : '';
   }
   // where the box ends, for the toasts under it on a computer
@@ -710,6 +713,19 @@
     $('pbT').textContent = can ? t('Buy · {m}', { m: money(left) }) : t('Put in {m} ({p}%)', { m: money(s.cash), p: inP < 1 ? '<1' : inP });
     $('pbS').hidden = can; $('pbS').textContent = can ? '' : t('All your cash. Then {m} to go', { m: money(left - s.cash) });
   }
+  // after a day away: one button for all the small upgrades together (core.smallUps), once five or more wait and nothing else has the place
+  var smallT = 0, smallKey = '';
+  function updateSmall() {
+    var b = $('smallBtn'), free = started && S().tut >= TUT.length && !overlayOpen() && !core.padAt() && $('padBtn').hidden && ($('picks').hidden || innerHeight >= 600) && $('runBox').hidden;
+    if (free && !b.hidden && performance.now() - smallT < 500) return; smallT = performance.now();
+    var u = free ? core.smallUps() : { n: 0 }, on = u.n >= 5, key = on ? u.n + '|' + money(u.c) + lang() : '';
+    if (key === smallKey) return; smallKey = key; if (b.hidden !== !on) { b.hidden = !on; hudN = 0; $('keys').classList.toggle('off', on || !$('padBtn').hidden || !$('buyNow').hidden || !$('getCash').hidden); } if (!on) return;
+    $('smT').textContent = t('Buy {n} small upgrades', { n: u.n }); $('smS').textContent = money(u.c);
+  }
+  function buySmall() {
+    if ($('smallBtn').hidden) return; var u = core.smallUps(true); smallKey = '?'; smallT = 0;
+    if (u.n) { toast('⬆️ ' + esc(t('{n} upgrades bought!', { n: u.n })), true); A.milestone(); buzz(15); save(); }
+  }
   function tappable(b, fn) {
     b.addEventListener('click', function () { if (performance.now() - tapT > 700) { fn(); b.blur(); } });
     b.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { tap = { id: e.pointerId, x: e.clientX, y: e.clientY }; tapT = performance.now(); try { b.setPointerCapture(e.pointerId); } catch (er) {} } });
@@ -717,7 +733,7 @@
     b.addEventListener('pointerup', function (e) { if (tap && e.pointerId === tap.id) { tapT = performance.now(); if (Math.hypot(e.clientX - tap.x, e.clientY - tap.y) <= 24) fn(); tap = null; } });
     b.addEventListener('pointercancel', function () { tap = null; });
   }
-  tappable($('padBtn'), act);
+  tappable($('padBtn'), act); tappable($('smallBtn'), buySmall);
   // TWO OR THREE THINGS TO CHOOSE FROM, in the same place, with the keys 1, 2 and 3: a seed when you stand at an empty plot over the
   // river, or which shop gets the next big order (only for a moment, and doing nothing is fine: core.orderPick). Never while a
   // pad's button is there or a log run is on.
@@ -752,7 +768,7 @@
   function runName(lv) { var L = core.river.twist(lv), s = t(L.name); return lv > L.from ? cap1(s.replace(/^(New|Nuevo): /, '')) : s; }
   // on a phone held upright the goal sits at the bottom too, and wraps to two lines on long goals: keep the buttons above it
   function placeBuy() {
-    var b = $('padBtn').hidden && $('buyNow').hidden && $('getCash').hidden && $('picks').hidden && $('runBox').hidden ? null : $('act');
+    var b = $('padBtn').hidden && $('smallBtn').hidden && $('buyNow').hidden && $('getCash').hidden && $('picks').hidden && $('runBox').hidden ? null : $('act');
     if (!b) return;
     var g = $('goal').getBoundingClientRect(), r = b.getBoundingClientRect(), up = '';
     if (!$('goal').hidden && g.height && g.left < r.right && g.right > r.left && g.top > innerHeight / 2) up = Math.round(innerHeight - g.top + 10) + 'px';
@@ -775,7 +791,7 @@
       chipKey = ck; var ch = $('lgChip'); ch.hidden = !on;
       if (on) {
         ch.classList.toggle('ready', lb >= 1); ch.classList.toggle('some', lg >= 1);
-        $('lgChipT').textContent = lg >= 1 ? t('New camp: +{p}%', { p: pct(lb) }) : s.legacy > 0 ? t('Legacy {n}', { n: T.fmt(s.legacy) }) : t('Legacy {p}%', { p: Math.min(99, Math.floor(s.run / D.LEGACY.unit * 100)) });
+        $('lgChipT').textContent = lg >= 1 ? t('New camp: ×{x}', { x: mult(1 + lb) }) : s.legacy > 0 ? t('Legacy {n}', { n: T.fmt(s.legacy) }) : t('Legacy {p}%', { p: Math.min(99, Math.floor(s.run / D.LEGACY.unit * 100)) });
       }
     }
     var inc = t('{m}/s', { m: money(core.income()) });
@@ -937,7 +953,7 @@
     W.goal = core.goal();
     W.update(real, clock);
     W.render();
-    updateCash(real); updateGoal(); updateLabels(); updateShopBits(); updateAct(); placeBuy(); placeHint(); placeBox();
+    updateCash(real); updateGoal(); updateLabels(); updateShopBits(); updateAct(); updateSmall(); placeBuy(); placeHint(); placeBox();
     if (started && !overlayOpen() && $('banner').hidden) {
       if (news.length) news.shift()();
       else if (core.tellServe()) banner(t('Customers are waiting!'), t('Stand at the counter to serve them. Later on a cashier can do it'), '', 5);
@@ -1025,6 +1041,7 @@
     var s = S(), g = core.legacyGain(), hs = Math.round((core.house.mult() - 1) * 100), bs = Math.round((core.boat.mult() - 1) * 100);
     function list(title, a) { return '<div><b>' + esc(title) + '</b><ul>' + a.filter(Boolean).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }
     $('lgAskBody').innerHTML = '<p class="lgQ">' + esc(t('Start a new camp now?')) + '</p><div class="lgCmp"><span>' + esc(t('Sales now')) + '<b>×' + esc(mult(core.legacyMult())) + '</b></span><i>➜</i><span class="to">' + esc(t('In a new camp')) + '<b>×' + esc(mult(1 + D.LEGACY.per * (s.legacy + g))) + '</b></span></div>' +
+      '<p class="note">' + esc(t('It takes about {a} to {b} minutes of play until you sell as much as now. Then you go further.', { a: core.backMins()[0], b: core.backMins()[1] })) + '</p>' +
       '<div class="keep">' + list(t('You keep'), [t('Legacy, seeds and their upgrades'), hs ? t('Your treehouse: +{p}% on every sale', { p: hs }) : '', bs ? t('Your presents from the boat: +{p}% on every sale', { p: bs }) : '', core.padLv('lodge') ? t('Your Great Lodge: +{p}% on every sale', { p: Math.round((core.lodgeMult() - 1) * 100) }) : '', core.padLv('bridge') ? t(core.padLv('logrun') ? 'The bridge, the giant trees and the log run' : 'The bridge and the giant trees') : '', S().shops.some(function (n) { return n > 0; }) ? t('The signs from the shops you helped') : '', core.jobs.ready() ? t("Today's jobs and boosts") : t('Your boosts'), shopAvail() ? t('What you bought in the shop') : '']) +
       list(t('You start over'), [t('Your cash: {m}', { m: money(s.cash) }), t('Every other pad and building'), t('Every helper and their training'), t('Logs, planks and furniture'), core.padLv('makers') ? t("The Makers' House and who lives in it") : '']) + '</div>' +
       (core.legacyBoost() < 0.5 ? '<p class="note">' + esc(t('Tip: the longer this camp runs, the more Legacy it gives.')) + '</p>' : '');
