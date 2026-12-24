@@ -21,15 +21,17 @@
   }
   // a knot beside its post: two loops each side, the square in the middle, the tassel; read from both ways along the street
   function knot(k, x, z, yaw) {
-    k.at(x, z, yaw); [[0.62, 6.1, 0.34], [1.18, 6.1, 0.34], [0.72, 6.42, 0.26], [1.08, 6.42, 0.26], [0.9, 5.72, 0.24]].forEach(function (o) { var T = [], i; for (i = 0; i <= 8; i++) T.push([o[0] + Math.cos(i * PI / 4) * o[2], o[1] + Math.sin(i * PI / 4) * o[2] * 0.72, 0]); k.tube(T, 0.055, 4, 'leKnot'); });
+    k.at(x, z, yaw); [[0.62, 6.1, 0.34], [1.18, 6.1, 0.34], [0.72, 6.42, 0.26], [1.08, 6.42, 0.26], [0.9, 5.72, 0.24]].forEach(function (o) { var T = [], i; for (i = 0; i <= 6; i++) T.push([o[0] + Math.cos(i * PI / 3) * o[2], o[1] + Math.sin(i * PI / 3) * o[2] * 0.72, 0]); k.tube(T, 0.06, 3, 'leKnot'); });
     k.box(0.9, 0, 0.3, 0.13, 5.95, 6.25, 'gold', { plain: true }); k.box(0.9, 0, 0.16, 0.12, 4.0, 5.5, 'leKnot', { plain: true }); k.box(0.9, 0, 0.2, 0.15, 5.4, 5.55, 'gold', { plain: true }); k.box(0.5, 0, 1.0, 0.04, 6.68, 6.73, 'dRail', { plain: true });
   }
-  L.add('leBayardLanterns', { local: true, x: 1381, z: 4632, near: 150, shell: function () {}, detail: [function (k) { strings(k, M, 0); }] });
-  L.add('leBayardLanternsW', { local: true, x: 1226, z: 4640, near: 130, shell: function () {}, detail: [function (k) { strings(k, W, 1); }] });
+  L.add('leBayardLanterns', { local: true, x: 1381, z: 4632, near: 90, shell: function () {}, detail: [function (k) { strings(k, M, 0); }] });
+  L.add('leBayardLanternsW', { local: true, x: 1226, z: 4640, near: 85, shell: function () {}, detail: [function (k) { strings(k, W, 1); }] });
   // the lamps' own heads (2.28 m out over the road from their posts), and which way the post lies: 1 down the page, -1 up; or 'e', 'w'
   var K = [[1378, 4632.8], [1340.1, 4635.7], [1365.7, 4629.1], [1418.4, 4629.7], [1406.1, 4626.4], [1267.1, 4641.2], [1227.8, 4644.6], [1189.9, 4647.6], [1215.4, 4640.3], [1307.9, 4467.4], [1305.6, 4429.5], [1315.4, 4580.8], [1312.9, 4542.9], [1319.2, 4568.6], [1316.9, 4530.7]];
   function mid(x) { var C = x < 1290 ? W : M, i = 0; while (i < C.length - 2 && x > C[i + 1][0]) i++; return C[i][1] + (C[i + 1][1] - C[i][1]) * (x - C[i][0]) / (C[i + 1][0] - C[i][0]); }
-  L.add('leKnots', { local: true, x: 1310, z: 4570, near: 190, shell: function () {}, detail: [function (k) {
-    K.forEach(function (p) { if (p[1] > 4600) { var s = p[1] > mid(p[0]) ? 1 : -1; knot(k, p[0], p[1] + s * 2.28, s > 0 ? 0 : PI); } else { var e = p[0] > 1312 + (p[1] - 4500) * 0.062 ? 1 : -1; knot(k, p[0] + e * 2.28, p[1], e > 0 ? PI / 2 : -PI / 2); } });
-  }] });
+  [['leKnotsE', 1385, 4631, function (p) { return p[1] > 4600 && p[0] > 1290; }], ['leKnotsW', 1226, 4642, function (p) { return p[1] > 4600 && p[0] < 1290; }], ['leKnotsN', 1307, 4448, function (p) { return p[1] < 4480; }], ['leKnotsS', 1316, 4556, function (p) { return p[1] > 4480 && p[1] < 4600; }]].forEach(function (q) {
+    L.add(q[0], { local: true, x: q[1], z: q[2], near: 80, shell: function () {}, detail: [function (k) {
+      K.filter(q[3]).forEach(function (p) { if (p[1] > 4600) { var s = p[1] > mid(p[0]) ? 1 : -1; knot(k, p[0], p[1] + s * 2.28, s > 0 ? 0 : PI); } else { var e = p[0] > 1312 + (p[1] - 4500) * 0.062 ? 1 : -1; knot(k, p[0] + e * 2.28, p[1], e > 0 ? PI / 2 : -PI / 2); } });
+    }] });
+  });
 })();
