@@ -1,0 +1,12 @@
+// People keep to the sidewalks and cross where the crossings are: Columbus Circle, and corners elsewhere (node tests/play.js tests/circle-check.js; ONLY=circle for that alone)
+// A walker is off when they are on the roadway, more than half a metre from any curb, and neither they nor the one they walk with is crossing.
+const PL = [['Columbus Circle', -278, -1165, 75], ['8 Av & W 57 St', -278, -1000, 50], ['Broadway & W 72 St', -505, -2300, 60], ['Astor Place', 1075, 2950, 60], ['7 Av & W 51 St', 0, -472, 60], ['Canal & Mott St', 1290, 4430, 60]].filter((p, i) => !process.env.ONLY || !i);
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); RP.Events.off = true; if (RP.Weather) RP.Weather.set('clear', 0); });
+for (const p of PL) {
+  const r = await ev(async ([n, x, z, R]) => { RP.Clock.set(13); await __RP__.go(x, z, 0); RP._noDraw = true; __RP__.step(240); const C = RP.City, K = (a, b) => C.kind(a, b), o = { all: 0, off: 0, wait: 0, waitOff: 0, over: 0, bad: 0, at: {} };
+    const real = [[-316, -1118], [-294, -1098]], was = new Map();   // (the ring's two painted crossings, their middles)
+    for (let i = 0; i < 60 * 40; i++) { __RP__.step(1); if (i % 10) continue; for (const m of RP.Peds.list) { const a = m.pos.x, b = m.pos.z; if (Math.hypot(a - x, b - z) > R || m.fear > 0 || m.door || m.state === 'act') continue; o.all++; const road = K(a, b) === 0, cr = m.state === 'cross' || m.lead && m.lead.state === 'cross', deep = road && [[0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]].every(q => K(a + q[0], b + q[1]) === 0); if (m.state === 'curb') { o.wait++; if (deep) o.waitOff++; } else if (deep && !cr) { o.off++; const k = Math.round(a / 4) * 4 + ',' + Math.round(b / 4) * 4 + ' ' + m.state; o.at[k] = (o.at[k] || 0) + 1; }
+        if (n === 'Columbus Circle') { const d = Math.hypot(a + 278, b + 1138), s = was.get(m.id); if (d > 38 && d < 41) { if (deep && !real.some(q => Math.hypot(q[0] - a, q[1] - b) < 9)) o.bad++; else if (deep) o.over++; } } } }
+    o.at = Object.entries(o.at).sort((a, b) => b[1] - a[1]).slice(0, 6).map(q => q.join(':')).join('  '); return o; }, p);
+  const share = r.off / r.all * 100, w = r.waitOff / Math.max(1, r.wait) * 100; log(JSON.stringify(r)); ok(`${p[0]}: ${share.toFixed(2)} % on the roadway without crossing, ${w.toFixed(0)} % of those who wait stand in it` + (p === PL[0] ? `; on the ring's roadway away from its crossings ${r.bad}, on them ${r.over}` : ''), share < 0.5 && w < 10 && !r.bad);
+}

@@ -5,6 +5,13 @@ chelsea-register.py adds lpc_z.json to that folder from register.json. RUN IT AG
 import json, re, sys, os, glob, collections, hashlib, subprocess, numpy as np, shapely, shapely.geometry as sg
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..', 'city')]; from tile import bld; from common import polys
 OUT = os.path.join(H, '..', '..', 'js', 'city', 'landmarks', 'chelsearows.js')
+# the stoops as the laser scan of 2017 shows them (lowereaststoops.py): name -> [height, middle as a share of the front from the left, reach]; height 0: surely none. Houses it can't tell are not in it
+STOOPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chelsea-stoops.json')))
+def stoop(name, bh, di, n, shop):
+    q = STOOPS.get(name)
+    if shop or not q: return bh, di
+    return (round(min(q[0], 2.6), 2), min(n - 1, int(q[1] * n)) if n % 2 == 0 or .4 < q[1] < .6 else n - 1 if q[1] > .5 else 0) if q[0] else (0, di)
+def reaches(): return "  // how far the measured stoops come out\n  RP.Villages.CHREACH = " + json.dumps({a: q[2] for a, q in STOOPS.items() if q[0]}, separators=(',', ':')) + ";\n"
 KIND = re.compile(r'Row House|Stable|Mixed|Mansion|Not deter|Store and|Flats|Apartment B|Tenement|Town House|Dwelling|Residential Struct|Apartments and Comm|Apartment House|House|Multiple'); SHOP = re.compile(r'Commerc|Store')
 D = [x for f in sorted(glob.glob(sys.argv[1] + '/lpc*.json')) for x in json.load(open(f)) if KIND.search(x['build_type'])]
 R = json.load(open(os.path.join(H, '..', '..', 'assets', 'city', 'roads.json'))); N = np.array(R['N']).reshape(-1, 4) / 10
@@ -72,6 +79,7 @@ for x in D:
     if dorm: s = max(1 + shop, round((hm - hc - g0) / 2.95) + (1 if shop else 0))
     di = n // 2 if ten or n > 4 else 0 if hsh(sk + str(int(x['block']))) % 2 else n - 1; esc = 1 if ten and s >= 4 and h % 4 else 0; vine = 1 if not ten and not shop and h % 19 == 0 else 0; shut = 1 if t in ('fed', 'greek') and not shop and h % 3 == 0 else 0
     sd = []
+    bh, di = stoop(addr.replace(' Street', '').replace(' Avenue', ' Av'), bh, di, n, shop)
     for f in F[1:3]:
         if f[2] < 26: sd += [f[1], max(1, round((f[2] - .5) / 3.0))]
     out.append(dict(k=(int(B[i][7][0]), int(B[i][7][1])), s=sk, blk=x['block'], c=(float(p.centroid.x), float(p.centroid.y)), r=[addr.replace(' Street', '').replace(' Avenue', ' Av'), round(float(B[i][1][0]), 1), round(float(B[i][1][1]), 1), [round(float(v), 1) for q in P for v in q], round(hm, 1), c, t, n, s, bh, di, shop * 1 + dorm // 2 * 2 + esc * 4 + vine * 8 + shut * 16 + mans * 32, [F[0][1], *sd]] + ([wings] if wings else [])))
@@ -80,5 +88,5 @@ for o in out: a = o['c']; G[(o['k'], o['s'], o['blk'], int(a[0] // 64), int(a[1]
 Q = []
 for g in G.values():
     v = np.array([o['c'] for o in g]); d = np.ptp(v, axis=0); g = sorted(g, key=lambda o: o['c'][0 if d[0] > d[1] else 1]); Q += parts(g)
-f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/chelsea-rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind, windows, storeys, stoop, door, flags (1 shop, 2 dormers, 4 fire stairs, 8 ivy, 16 shutters, 32 mansard), [front side, another side, its windows ..], wings and setbacks: [top, outline, foot]]\n  RP.Villages.CHELSEA = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n})();\n'); f.close()
+f = open(OUT, 'w'); f.write("/* Made by tools/landmarks/chelsea-rows.py from the landmark commission's open data and the City's 3D model. Don't edit. */\n(function () {\n  'use strict';\n  // [address, middle x, z, outline, height, wall, kind, windows, storeys, stoop, door, flags (1 shop, 2 dormers, 4 fire stairs, 8 ivy, 16 shutters, 32 mansard), [front side, another side, its windows ..], wings and setbacks: [top, outline, foot]]\n  RP.Villages.CHELSEA = [\n" + ',\n'.join('    [' + ',\n    '.join(json.dumps(o['r'], separators=(',', ':')) for o in g) + ']' for g in Q) + '\n  ];\n' + reaches() + '})();\n'); f.close()
 print(len(D), 'in the data,', len(out), 'houses in', len(Q), 'groups;', os.path.getsize(OUT), 'bytes; left out:', dict(why)); print(collections.Counter(o['r'][6] for o in out), collections.Counter(o['r'][5] for o in out), sum(o['r'][11] & 1 for o in out), 'shops')
