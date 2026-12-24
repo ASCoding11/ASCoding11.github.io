@@ -1214,8 +1214,9 @@ test('tycoon: not enough emeralds, a backlog of grants, captains free, junk refu
   assert.equal(full.status, 409); assert.equal(full.data.reason, 'backlog');
   assert.equal((await call(tycoon, 'POST', 'wallet/tycoon', { as: BOB, body: { game: 'heartwood', what: 'cash15' } })).status, 200, 'the backlog is per game');
   seed(CAP, { balance: 0 });
-  const free = await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'gearhead', what: 'car' } });
-  assert.equal(free.status, 200); assert.equal(free.data.spent, 0); assert.ok(free.data.state.owned.includes('ty:gearhead:car'));
+  const free = await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'gearhead', what: 'vip' } });
+  assert.equal(free.status, 200); assert.equal(free.data.spent, 0); assert.ok(free.data.state.owned.includes('ty:gearhead:vip'));
+  assert.equal((await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'gearhead', what: 'car' } })).status, 400, 'the Founder\'s Car is no pass any more: it comes out of the drops');
   for (const body of [{ game: 'nope', what: 'x2' }, { game: 'heartwood', what: 'nope' }, { game: 'heartwood', what: '__proto__' }, { game: '__proto__', what: 'x2' },
     { game: 'heartwood', what: 'lift' }, { game: 'heartwood', claim: [] }, { game: 'heartwood', claim: 'x' }, { game: 'heartwood', claim: ['BAD ID'] }, { game: { a: 1 }, what: 'x2' }]) {
     const r = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body });

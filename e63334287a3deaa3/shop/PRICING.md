@@ -212,7 +212,6 @@ Every pass and product is priced in Robux, like a Roblox tycoon, and turned into
 | Golden Axe | 249 R$ | **$1.86** | 13 emeralds | $3.11 |
 | Express Lift | 149 R$ | **$1.12** | 8 emeralds | $3.11 |
 | VIP (Idle Garage Tycoon) | 199 R$ | **$1.49** | 11 emeralds | $4.68 |
-| Founder's Car (Idle Garage Tycoon) | 499 R$ | **$3.74** | 26 emeralds | $6.23 |
 | Mega Profits (another 2x) | 799 R$ | **$5.98** | 42 emeralds | $9.97 |
 | Extra Hands I (a free extra of every helper you have) | 99 R$ | **$0.74** | 89 mangos | $1.24 |
 | Extra Hands II | 149 R$ | **$1.12** | 8 emeralds | $1.86 |
@@ -242,16 +241,17 @@ Measured again on the version with the prices above (#1145): the foreman's own p
 | 2x Profits | $3.36 | 13 min, day 8.3 | 17 min, day 6.5 | 19 min, day 5.0 |
 | 2x Profits and Mega Profits | $9.34 | 35 min or more, day 6.4 | 37 min or more, day 5.7 | 43 min or more, day 4.0 |
 | Auto-Run / Auto-Collect | $2.24 | 6 min, day 8.6 | 7 min, day 8.8 | 12 min, day 5.8 |
-| Idle Pro | $2.99 | 6 min, day 9.0 | 12 min, day 7.4 | **22 min, day 5.2** |
+| Idle Pro | $2.99 | 12 min, day 7.3 * | 12 min, day 7.4 | **22 min, day 5.2** |
 | Faster Crews / Turbo Crew | $1.49 | 5 min, day 9.2 | 10 min, day 8.5 | 7 min, day 6.2 |
 | Deep Bins / Bigger Yards | $1.12 | 4 min, day 8.5 | | 5 min, day 6.3 |
 | Express Lift | $1.12 | 3 min, day 9.0 | | |
 | Golden Axe | $1.86 | | | 8 min, day 6.1 |
-| VIP | $1.49 | | 4 min, day 9.1 | |
-| Founder's Car | $3.74 | | 0 (a car to drive) | |
+| VIP | $1.49 | | 9 min, day 8.6 * | |
 | Extra Hands I | $0.74 | 4 min, day 8.3 | 9 min, day 8.6 | 6 min, day 6.1 |
 | Extra Hands I to III | $3.35 | 15 min, day 7.8 | 21 min, day 6.3 | 17 min, day 5.0 |
 | Every pass | | day 4.4 | day 3.3 | day 2.1 |
+
+\* Made better later on 24 December 2026, at the same price, and measured again on six seeds: Idle Pro in the Mine now pays for up to 10 hours away instead of 6 and adds 25% to every sale; VIP in the Garage adds 40% to everything instead of 20%. Measured the same day without the change they saved 8 and 5 minutes. With every pass everything is built on day 3.9 in the Mine (3.6 before; the seeds differ by more than that) and day 3.1 in the Garage (3.2).
 
 "Or more": it earned more than somebody without it does in 28 days. One seed differs from the next by 2 to 5 minutes, so smaller differences than that are noise, and so are half days in the Mine. These minutes are not to be compared one by one with the table this one replaced, whose way of counting was not written down; the days can be.
 
@@ -268,15 +268,13 @@ Measured again on the version with the prices above (#1145): the foreman's own p
 | Auto-Run / Auto-Collect | 2.9 | 3.1 | 5.2 |
 | Express Lift | 2.9 | | |
 | Golden Axe | | | 4.1 |
-| Idle Pro | **2.0** | 3.9 | 7.4 |
-| VIP | | **2.7** | |
-| Founder's Car | | **0** | |
+| Idle Pro | 4.0 * | 3.9 | 7.4 |
+| VIP | | 6.1 * | |
 
 What is a poor deal for the player, for the owners to decide (no price was changed):
 
-- **Idle Pro in the Mine**: $2.99 saves no more than Auto-Run at $2.24 or Faster Crews at $1.49. In the Woodshop the same price is the best of the bigger passes.
-- **VIP in the Garage**: at the price of Turbo Crew it saves less than half as much, 4 minutes against 10.
-- **Founder's Car**: $3.74, more than 2x Profits, and it earns nothing. Its text says so ("a car of your own to drive"); it is only for the look.
+- **Idle Pro in the Mine** and **VIP in the Garage** were the two poorest; both were given more to do (see \* above).
+- **Founder's Car**: it cost $3.74 and earned nothing. Since 24 December 2026 it is not sold: the car is a Legendary look in the Garage's drops.
 - **Auto-Collect in the Garage** saves less than Turbo Crew and costs $0.75 more. What it is also for, never having to walk to the register, is only partly in these minutes: the scripted player spends about 4 seconds on that every 25.
 
 Idle Pro depends on long breaks: for somebody who is back within 3 hours it only doubles the money earned while away. Not measured: passes bought later than day 1, players who never start over, and real children.

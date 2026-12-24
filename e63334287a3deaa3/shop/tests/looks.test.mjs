@@ -136,6 +136,31 @@ for (const game of Object.keys(GAMES)) {
     assert.deepEqual(errors, []); await ctx.close();
   });
 
+  if (game === 'gearhead') test('gearhead: the Founder Car out of the drops: tried out it comes to you, put away your own car is back, another look does not call it, and it is there after a reload', async () => {
+    for (const [w, h, lang, touch] of [[1366, 768, 'en', false], [390, 844, 'es', true], [844, 390, 'en', true], [568, 320, 'es', true]]) {
+      fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });
+      const id = 'gh-car-founder-car', { ctx, page, errors, load, looks } = await open(game, { uid: ALICE, pay: true, live: true, vp: { width: w, height: h }, touch }); await looks();
+      if (lang === 'es') { await page.evaluate(() => localStorage.setItem('lang:v1', 'es')); await load(); await looks(); }
+      const has = () => page.evaluate(() => [Gearhead.core.hasFounder(), Gearhead.state.set.car === 9]), hit = async q => { const l = page.locator(q).first(); await (touch ? l.tap() : l.click()); await page.waitForTimeout(300); };
+      const shot = n => process.env.SHOTS && page.screenshot({ path: process.env.SHOTS + '/car-' + w + n + '.png' });
+      if (await page.locator('#play').isVisible()) await hit('#play'); await page.waitForTimeout(1200);
+      await page.evaluate(() => TycoonShop.open('looks')); await page.waitForSelector('[data-v="try"][data-k="' + id + '"]'); await page.waitForTimeout(900); await page.evaluate(i => document.querySelector('[data-v="try"][data-k="' + i + '"]').scrollIntoView({ block: 'center' }), id); await shot('a');
+      assert.equal(await page.locator('[data-k="pass:car"]').count(), 0, 'no pass of its own');
+      await hit('[data-v="try"][data-k="' + id + '"]'); assert.deepEqual(await has(), [true, true], 'it came'); await page.waitForTimeout(600); await shot('b');
+      await hit('.tl-bar [data-t="x"]'); assert.deepEqual(await has(), [false, false], 'and went');
+      seed(ALICE, { balance: 4000, owned: { [id]: 1, 'gh-pet-garage-cat': 1 } }); await page.evaluate(() => { GameShop.open('game'); GameShop.close(); }); await page.waitForFunction(i => TycoonLooks.owns(i), id);
+      await page.evaluate(() => TycoonShop.open('looks')); await hit('[data-v="wear"][data-k="' + id + '"]'); assert.deepEqual(await has(), [true, true]); await shot('c');
+      // back in your own car, another look put on does not call the Founder Car
+      await page.evaluate(() => TycoonShop.close()); await page.evaluate(() => Gearhead.dev && 0);
+      const own = await page.evaluate(() => { const c = Gearhead.core; c.lookCar(false); Gearhead.setPerks({}); c.lookCar(true); return c.S.set.car; }); assert.notEqual(own, 9);
+      await page.evaluate(() => TycoonLooks.wear('gh-pet-garage-cat')); assert.deepEqual(await has(), [true, false], 'still in your own car'); await page.evaluate(i => { TycoonLooks.takeOff('car'); TycoonLooks.wear(i); }, id);
+      await load(); await looks(); await page.waitForFunction(() => Gearhead.core.hasFounder()); await page.waitForTimeout(300); assert.deepEqual(await has(), [true, true], 'after a reload it is the car you left in');
+      if (await page.locator('#play').isVisible()) await hit('#play');
+      await page.evaluate(() => TycoonShop.open('looks')); await hit('[data-v="off"][data-k="' + id + '"]'); assert.deepEqual(await has(), [false, false]);
+      assert.deepEqual(errors, []); CATALOG.PUBLIC = false; await ctx.close();
+    }
+  });
+
   test(game + ': on sale, an old save: a look it had earned is still theirs and worn, in English and Spanish, and playing earns no other', async () => {
     const KEPT = { heartwood: 'hw-worker-camp-founder', motherlode: 'ml-worker-shift-boss', gearhead: 'gh-theme-ridge-finisher-garage' }[game], MORE = { heartwood: 'hw-pet-little-squirrel', motherlode: 'ml-pet-tiny-bat', gearhead: 'gh-worker-company-founder' }[game], slot = KEPT.split('-')[1];
     fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });

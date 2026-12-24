@@ -52,7 +52,7 @@
       v: VERSION, cash: 0, till: 0, life: 0, cycle: 0, rep: 0, fp: 0, fpUp: {}, built: {}, staff: { mechanic: 0, cashier: 0, valet: 0, detailer: 0, restorer: 0, sales: 0, foreman: 0, factory: 0 }, lv: {}, auto: { foreman: false, asked: 0, budget: 1, resto: true, pot: 0 },   // pot: what he has put aside (D.FOREMAN); asked: the player said how the foreman may spend (core.foreAsk); until then he spends nothing
      
       up: {}, cars: [{ uid: 1, id: 'kettle', c: Object.assign({}, LOOKS, { paint: -1 }), gal: false }], stock: [], seen: { kettle: 1 },
-      resto: null, cust: [], buyers: [], kits: 0, washT: 0, shipT: 30, kitT: 0, arriveT: 0, buyT: 10, uidN: 10, time: 0,
+      resto: null, cust: [], buyers: [], kits: 0, washT: 0, shipT: 30, kitT: 0, arriveT: 0, buyT: 10, uidN: 10, time: 0, handW: D.HAND.wholeMax,
       plans: {},   // buildings of earlier companies: D.PLANS
       carP: {},    // what the first of a dear car costs, set when its building opens: D.CAR_MIN
       stats: { serve: 0, restore: 0, sell: 0, race: 0, custom: 0, contracts: 0, collect: 0, prestige: 0, drove: 0, gifts: 0, lucky: 0, woke: 0 },
@@ -99,7 +99,7 @@
     // the old division pay (oldRun; old and oldNeed in data.js) until it founds the next one.
     if (num(o.bal) >= 2) { S.fpOff = typeof o.fpOff === 'number' && isFinite(o.fpOff) ? o.fpOff : 0; S.oldRun = o.oldRun ? 1 : 0; }
     else { S.fpOff = S.fpAll + 10 * Math.pow(S.cycle / 1e6, D.FOUND_OLD) - pointsAt(S.life); S.oldRun = 1; }
-    S.midRun = num(o.bal) === 2 ? 1 : num(o.bal) === 3 ? (o.midRun ? 1 : 2) : [0, 1, 2].indexOf(o.midRun) > 0 ? o.midRun : 0;   // (1: mid, 2: last in data.js: the last buildings keep the price they had when this company began)
+    S.midRun = num(o.bal) === 2 ? 1 : num(o.bal) === 3 ? (o.midRun ? 1 : 2) : num(o.bal) === 4 ? ([1, 2].indexOf(o.midRun) >= 0 ? o.midRun : 3) : [1, 2, 3].indexOf(o.midRun) >= 0 ? o.midRun : 0;   // (1: mid, 2: last in data.js: the last buildings keep the price they had when this company began; 3: only the Grand Cups do)
     var uids = {};
     function car(c) {
       if (!c || !CAR[c.id] || CAR[c.id].perk) return null;
@@ -122,7 +122,7 @@
     if (o.races) for (k in o.races) if (RACE[k] && o.races[k]) { var r = o.races[k]; S.races[k] = { best: num(r.best), medal: Math.min(3, Math.floor(num(r.medal))), ghost: Array.isArray(r.ghost) ? r.ghost.filter(function (n) { return typeof n === 'number' && isFinite(n); }).slice(0, 6000) : null }; }
     if (o.contracts) {
       if (Array.isArray(o.contracts.offer)) S.contracts.offer = o.contracts.offer.filter(function (id) { return CON[id]; }).slice(0, 3);
-      if (Array.isArray(o.contracts.active)) S.contracts.active = o.contracts.active.filter(function (a) { return a && CON[a.id]; }).slice(0, 3).map(function (a) { var x = { id: a.id, n: Math.floor(num(a.n)) }; if (num(a.g) > 0) x.g = Math.floor(a.g); return x; });
+      if (Array.isArray(o.contracts.active)) S.contracts.active = o.contracts.active.filter(function (a) { return a && CON[a.id]; }).slice(0, 3).map(function (a) { var x = { id: a.id, n: Math.floor(num(a.n)) }; if (num(a.m) > 0) x.m = Math.floor(a.m); if (num(a.g) > 0) x.g = Math.floor(a.g); return x; });
       if (num(o.contracts.rest) > 0) S.contracts.rest = Math.min(D.CON_REST, num(o.contracts.rest));   // seconds until new offers come in
       if (o.contracts.done) for (k in o.contracts.done) if (CON[k]) S.contracts.done[k] = Math.floor(num(o.contracts.done[k]));
     }
@@ -131,6 +131,7 @@
     if (o.boosts) for (k in o.boosts) { var b = o.boosts[k]; if (b && num(b.mult) > 0 && num(b.until) > 0) S.boosts[String(k).slice(0, 40)] = { mult: Math.min(100, b.mult), until: b.until }; }
     if (Array.isArray(o.redeemed)) S.redeemed = o.redeemed.filter(function (x) { return typeof x === 'string'; }).slice(-200);
     if (o.set && typeof o.set === 'object') S.set = o.set;
+    if (o.handW != null) S.handW = Math.min(D.HAND.wholeMax, num(o.handW));
     S.jobs = Daily.clean(o.jobs); S.barn = Barn.clean(o.barn);
     return S;
   }
@@ -153,7 +154,23 @@
     var win = [], winT = 0, winSum = 0, svcSum = 0, svc = 0;    // income per second over the last minute of business time
     var offAcc = null;                       // while running offline time: where its money went
     core.mine = '';                          // where the player is working by hand, set by the page every frame (js/jobs.js)
-    function yours(where, on) { return !offAcc && core.jobs.yours(where, on); }
+    function yours(where, on) { return atHand(where) || !offAcc && core.jobs.yours(where, on); }
+    /* WORK BY HAND (D.HAND). What a second of your own work is worth: a share of what the shop earns a second, so it never fades to
+       nothing beside the big buildings. handSecs turns a claim (seconds worked, and the walk) into seconds paid: never more of them than
+       have really gone by since the last pay, so faster tools or two jobs at once cannot run away with it. It is income of its own
+       ('hand'): out of the averages it is sized by, or it would grow by itself. */
+    var handW = '', handAt = -1e9, handPaid = 0, restoSecs = 0;   // where you stand, when you last did something there, up to when your time is paid
+    function atHand(where) { return !offAcc && core.mine === where && S.time - handAt < D.HAND.idle; }   // the crew steps back there
+    function handSecs(claim) { var s = Math.max(0, Math.min(claim, S.time - handPaid)); handPaid = S.time; return s; }
+    core.handRate = function () { return core.steadyRate() * core.boostMult(tnow()); };
+    core.wholePrize = function () { return S.handW * core.handRate(); };   // what restoring a car from start to end by yourself pays now
+    function stepHand(dt) {
+      S.handW = Math.min(D.HAND.wholeMax, S.handW + dt * D.HAND.wholeMax / D.HAND.wholeIn);   // also while you are away
+      if (offAcc) return;
+      if (core.mine !== handW) { handW = core.mine; handAt = S.time; return; }
+      var none = handW === 'show' ? !S.buyers.length : /^bay:/.test(handW) && !S.cust.some(function (c) { return c.st === 'bay' && 'bay:' + c.bay === handW; });
+      if (none && S.time - handAt < D.HAND.idle) handAt = S.time;   // no car or no buyer there yet: that is waiting, not idling
+    }
     function emit(e) { core.ev.push(e); if (core.ev.length > 200) core.ev.shift(); }
 
     // ---------- what's built, and the numbers that follow from it
@@ -190,8 +207,11 @@
     // your collection: every different car after the Kettle adds D.CAR_BONUS to all income
     core.carMult = function () { return 1 + D.CAR_BONUS * Math.max(0, core.distinctOwned() - 1); };
     core.repMult = function () { return 1 + 0.1 * fpl('repute'); };
-    function listPrice(id) { var p = PAD[id]; return S.oldRun && p.old || S.midRun === 1 && p.mid || S.midRun && p.last || p.cost; }   // (a company from before December 2026 keeps its prices)
-    core.cupCost = function () { return Math.round((S.midRun === 1 ? D.CUP.mid : S.midRun ? D.CUP.last : D.CUP.cost) * Math.pow(D.CUP.g, S.cups)); };
+    function listPrice(id) { var p = PAD[id]; return S.oldRun && p.old || S.midRun === 1 && p.mid || (S.midRun === 1 || S.midRun === 2) && p.last || p.cost; }   // (a company from before December 2026 keeps its prices)
+    core.cupCost = function () {
+      var u = D.CUP, w = u.was, n = S.cups, now = n < u.first.length ? u.first[n] : u.cost * Math.pow(u.g, n - u.first.length);
+      return Math.round(S.midRun ? Math.min(now, (S.midRun === 1 ? w.mid : S.midRun === 2 ? w.last : w.cost) * Math.pow(w.g, n)) : now);   // (a company begun under the old prices never pays more than they were)
+    };
     core.padCost = function (id) { return id === D.CUP.id ? core.cupCost() : Math.round(listPrice(id) * (1 - 0.05 * fpl('build')) * (S.plans[id] ? D.PLANS : 1)); };
 
     // ---------- helpers: training, and slacking (runtime only: a reload wakes everyone)
@@ -268,7 +288,7 @@
     // ---------- money in
     function earn(amount, where, to) {   // to: 'hand' (the player's own work) or 'till' (staff and machines)
       amount = T.safe(amount); if (!amount) return 0;
-      S.life += amount; S.cycle += amount; if (where !== 'contract' && where !== 'race' && where !== 'gift') winSum += amount;
+      S.life += amount; S.cycle += amount; if (where !== 'contract' && where !== 'race' && where !== 'gift' && where !== 'hand') winSum += amount;
       if (where === 'service' || where === 'wash' || where === 'tip') svcSum += amount;
       srcSum[where] = (srcSum[where] || 0) + amount;
       if (where === 'service' || where === 'detail' || where === 'wash') flow0 += amount / core.payMult(false); else if (where === 'sales') flow1 += amount / core.saleMult();
@@ -319,17 +339,18 @@
     core.combo = { n: 0, t: -1, best: 0, row: 0 };   // row: your own cars in a row, for the objective (D.COMBO.rowGap)
     core.comboMult = function () { return 1 + D.COMBO.per * core.combo.n; };
     function finishJob(c, byMe) {
-      var j = JOB[c.job], tip = 0;
+      var j = JOB[c.job], tip = 0, extra = 0;
       if (byMe) { core.combo.row = core.combo.t >= 0 && S.time - core.combo.t <= D.COMBO.rowGap ? core.combo.row + 1 : 1; core.combo.n = core.combo.t >= 0 && S.time - core.combo.t <= D.COMBO.gap ? Math.min(D.COMBO.max, core.combo.n + 1) : 0; core.combo.t = S.time; core.combo.best = Math.max(core.combo.best, core.combo.n); }
       var pay = j.pay * core.payMult(c.vip) * (byMe ? core.comboMult() : 1);
       if (c.lucky) { pay *= D.LUCKY.mult; tip = Math.max(50, core.liveRate() * D.LUCKY.tip); S.stats.lucky = (S.stats.lucky || 0) + 1; }
       earn(pay, 'service', byMe ? 'hand' : 'till');
+      if (byMe) { extra = Math.max(0, handSecs((c.me || 0) + D.HAND.walk) * D.HAND.share * core.comboMult() * core.handRate() - pay); if (extra) earn(extra, 'hand', 'hand'); }
       if (tip) earn(tip, 'tip', byMe ? 'hand' : 'till');   // its own source, so the Business panel's garage share is job pay only
       detailCar(c, pay);
       addRep(j.rep * (c.vip ? 2 : 1) * (c.lucky ? 3 : 1));
-      S.stats.serve++; bump('serve', 1, c);
+      S.stats.serve++; bump('serve', 1, c, byMe);
       c.st = 'pay'; c.t = 0; c.by = byMe ? 'me' : 'staff';
-      emit({ t: 'jobdone', bay: c.bay, job: c.job, amt: pay + tip, me: !!byMe, vip: c.vip, lucky: !!c.lucky, tip: tip, combo: byMe ? core.combo.n : 0 });
+      emit({ t: 'jobdone', bay: c.bay, job: c.job, amt: pay + extra + tip, me: !!byMe, vip: c.vip, lucky: !!c.lucky, tip: tip, combo: byMe ? core.combo.n : 0 });
       if (byMe) core.jobs.did('fix', c);
     }
     // the detailer polishes finished cars: a free one takes the car and adds a share of its pay to the register
@@ -414,7 +435,7 @@
     core.work = function (i, dt) {
       var c = S.cust.filter(function (x) { return x.st === 'bay' && x.bay === i; })[0];
       if (!c) return -1;
-      c.work += dt * core.workMult();
+      c.work += dt * core.workMult(); c.me = (c.me || 0) + dt; handAt = S.time;
       var need = JOB[c.job].work;
       if (c.work >= need) { finishJob(c, true); return 1; }
       return c.work / need;
@@ -517,7 +538,7 @@
     core.incomeBy = function () {
       var out = [], tot = 0;
       function add(id, name, keys, ok) { if (!ok) return; var r = 0; keys.forEach(function (k) { r += srcRate[k] || 0; }); r /= Math.max(0.2, srcW); out.push({ id: id, name: name, rate: r }); tot += r; }
-      add('garage', 'Garage', ['service', 'detail', 'wash'], true);
+      add('garage', 'Garage', ['service', 'detail', 'wash', 'hand'], true);
       add('dealer', 'Dealership', ['sales'], has('show'));
       add('gallery', 'Collector gallery', ['gallery'], has('gallery'));
       add('parts', 'Parts works', ['parts'], has('parts'));
@@ -541,11 +562,12 @@
     core.wreckPrice = function (id) { return Math.round(core.listNow(id) * D.WRECK_PRICE); };
     // the list price stock, wrecks and their parts are a share of: the first of a dear car, the one in data.js, or more in a busy shop
     core.listNow = function (id) { return core.trade(id) ? Math.max(CAR[id].price, D.TRADE.cost * D.TRADE.secs[CAR[id].tier] * core.shopRate()) : core.carPrice(id); };
-    var mineTill = 0;   // a wreck you bought yourself for a job of today: the restorers leave it to you until then (S.time)
+    // a wreck you bought or work on yourself: the restorers leave it to you until then (S.time). After a reload, too, if none of them has touched it
+    var mineTill = S.resto && !S.resto.help ? S.time + D.HAND.hold : 0;
     core.buyWreck = function (id, me) {
       if (!has('resto') || S.resto || !CAR[id] || core.wrecks().indexOf(CAR[id]) < 0) return { ok: false, why: S.resto ? 'The restoration bay is busy' : 'Not available' };
       if (!spend(core.wreckPrice(id))) return { ok: false, why: 'Not enough cash' };
-      S.resto = { id: id, uid: ++S.uidN, stage: 0, work: 0, paid: false, own: core.trade(id) ? 0 : 1, help: 0, base: core.listNow(id) }; mineTill = me && core.jobs.wants('stage') ? S.time + D.WRECK_HOLD : 0;
+      S.resto = { id: id, uid: ++S.uidN, stage: 0, work: 0, paid: false, own: core.trade(id) ? 0 : 1, help: 0, base: core.listNow(id) }; mineTill = !me ? 0 : S.time + (core.jobs.wants('stage') ? D.WRECK_HOLD : D.HAND.hold);
       S.seen[id] = 1; emit({ t: 'wreck', id: id });
       return { ok: true };
     };
@@ -561,14 +583,15 @@
     }
     var helped = 0;
     function restoreAdd(amount, byMe) {
-      var r = S.resto; if (!r || r.stage >= D.RESTORE.length) return;
-      if (!payParts()) return;
+      var r = S.resto; if (!r || r.stage >= D.RESTORE.length) return false;
+      if (!payParts()) return false;
       if (!byMe) { helped = r.uid; r.help = 1; }   // a restorer had a hand in this one
       r.work += amount;
       var need = core.restoreNeed() * D.RESTORE[r.stage].work;
       if (r.work >= need) { r.work = 0; r.stage++; r.paid = false; emit({ t: 'stage', stage: r.stage }); if (byMe) core.jobs.did('stage', { id: r.id, whole: r.stage >= D.RESTORE.length && helped !== r.uid }); }
+      return true;
     }
-    core.restoreWork = function (dt) { restoreAdd(dt * core.workMult() * core.restoreSpeed() * upMult('resgear'), true); return S.resto ? S.resto.stage : -1; };
+    core.restoreWork = function (dt) { handAt = S.time; if (S.resto && !core.restoreReady() && !S.resto.help) mineTill = Math.max(mineTill, S.time + D.HAND.hold); if (restoreAdd(Math.min(dt / D.HAND.car * core.restoreNeed(), dt * core.workMult() * core.restoreSpeed() * upMult('resgear')), true)) restoSecs += dt; return S.resto ? S.resto.stage : -1; };
     core.restoreReady = function () { return !!(S.resto && S.resto.stage >= D.RESTORE.length); };
     core.finishRestore = function (keep) {
       if (!core.restoreReady()) return { ok: false };
@@ -576,14 +599,18 @@
       var car = { uid: r.uid, id: r.id, c: Object.assign({}, LOOKS, { paint: -1 }), gal: false };
       if (!r.help) car.h = 1;   // all your own work: it sells for more (D.TRADE.hand)
       if (keep) S.cars.push(car); else S.stock.push(car);
-      S.resto = null; S.stats.restore++; bump('restore', 1, car);
+      // a car you brought back all by yourself: the prize that has grown since the last one (D.HAND.wholeMax)
+      // and for the seconds you worked on it what a repair pays (D.HAND.share), if that is all there is
+      var prize = r.help ? 0 : core.wholePrize(), paid = Math.max(prize, restoSecs ? handSecs(restoSecs + D.HAND.walk) * D.HAND.carShare * core.handRate() : 0);
+      if (prize) S.handW = 0; if (paid) earn(paid, 'hand', 'hand'); restoSecs = 0;
+      S.resto = null; S.stats.restore++; bump('restore', 1, car, !r.help);
       addRep(10 * CAR[r.id].tier);
-      emit({ t: 'restored', id: r.id, keep: !!keep });
+      emit({ t: 'restored', id: r.id, keep: !!keep, amt: paid, prize: prize > 0, whole: !r.help });
       return { ok: true };
     };
     function stepResto(dt) {
       if (yours('resto', 'stage')) return;
-      if (S.time < mineTill && !offAcc && S.resto && helped !== S.resto.uid && core.jobs.wants('stage')) return;
+      if (S.time < mineTill && !offAcc && S.resto && helped !== S.resto.uid) return;
       if (S.resto && cnt('restorer') > 0 && !core.restoreReady() && (S.resto.paid || !core.hold))
         restoreAdd(dt * STAFF.restorer.speed * roleWork('restorer', cnt('restorer')) * core.trainMult('restorer') * core.staffMult() * core.restoreSpeed() * upMult('resgear') * core.workMult());
     }
@@ -648,14 +675,14 @@
       var car = S.stock.splice(i, 1)[0], amt = core.salePrice(car);
       earn(amt, 'sales', byMe ? 'hand' : 'till');
       addRep(6 * CAR[car.id].tier);
-      S.stats.sell++; bump('sell', 1, car);
+      S.stats.sell++; bump('sell', 1, car, byMe);
       emit({ t: 'sold', id: car.id, uid: car.uid, amt: amt, me: !!byMe }); if (byMe) core.jobs.did('sell', car);
       return amt;
     }
     core.sellTo = function (buyerId) {   // the player closes a deal in person
       var b = S.buyers.filter(function (x) { return x.id === buyerId && x.st !== 'deal'; })[0];
       if (!b || b.t < 2) return 0;
-      return sell(b, true);
+      handAt = S.time; return sell(b, true);
     };
     core.buyerWait = function (id) { return 20 * Math.pow(1.55, CAR[id].tier - 1); };
     core.dealTime = function () { return 14 / upMult('pitch'); };
@@ -682,9 +709,13 @@
     // ---------- customization and driving stats
     core.allCars = function () {
       var out = S.cars.slice();
-      if (core.perks.car) out.push(core.founderCar);
+      if (core.hasFounder()) out.push(core.founderCar);
       return out;
     };
+    // The Founder's Car: a look out of the shop's drops (looks.js), or the old pass. Only a look: see driveStats.
+    var carLook = false;
+    core.lookCar = function (on) { carLook = !!on; };
+    core.hasFounder = function () { return carLook || !!core.perks.car; };
     // the collector gallery shows up to gallerySpots() cars from the collection (visitors pay to see them)
     core.setGallery = function (uid, on) {
       var c = S.cars.filter(function (x) { return x.uid === uid; })[0];
@@ -708,11 +739,13 @@
       if (!(value >= 0 && value <= max) || c.c[part] === value) return { ok: false, why: 'Already fitted' };
       if (p.kind === 'perf' && value < c.c[part]) return { ok: false, why: 'Already fitted' };
       if (!spend(core.customCost(uid, part, value))) return { ok: false, why: 'Not enough cash' };
-      c.c[part] = value; S.stats.custom++; bump('custom', 1, c); emit({ t: 'custom', uid: uid, part: part }); core.jobs.did('custom', { part: part });
+      c.c[part] = value; S.stats.custom++; bump('custom', 1, c, true); emit({ t: 'custom', uid: uid, part: part }); core.jobs.did('custom', { part: part });
       return { ok: true };
     };
     core.driveStats = function (uid) {
-      var c = core.findCar(uid) || S.cars[0], m = CAR[c.id], cc = c.c || LOOKS;
+      var c = core.findCar(uid) || S.cars[0], pow = function (x) { var m = CAR[x.id]; return m.top * (1 + 0.08 * x.c.engine) + m.acc * 0.5 + m.hand * 0.5; };
+      if (c.perk) c = S.cars.reduce(function (a, b) { return pow(b) > pow(a) ? b : a; });   // the Founder's Car drives like the best of your own
+      var m = CAR[c.id], cc = c.c || LOOKS;
       return {
         top: (14 + m.top * 6.2) * (1 + 0.08 * cc.engine),     // m/s
         acc: (3.2 + m.acc * 1.25) * (1 + 0.12 * cc.engine),   // m/s²
@@ -814,20 +847,20 @@
       if (pb) { rec.best = seconds; if (ghost) rec.ghost = ghost.slice(0, 6000); }
       var newMedal = medal > rec.medal; if (newMedal) rec.medal = medal;
       earn(prize, 'race', 'hand'); addRep(r.rep * (first ? 2 : 1) * (medal ? 1 : 0.5));
-      core.jobs.raced({ id: r.id, time: seconds }); S.stats.race++; bump('race', 1); bump('raceTime', seconds, { track: r.id });
+      core.jobs.raced({ id: r.id, time: seconds }); S.stats.race++; bump('race', 1, null, true); bump('raceTime', seconds, { track: r.id }, true);
       var gift = null;
       if (medal === 3 && r.gift && !S.gifts[r.gift]) { S.gifts[r.gift] = 1; winCar(r.gift); gift = r.gift; }
       return { time: seconds, medal: medal, prize: prize, pb: pb, first: first, gift: gift, newMedal: newMedal };
     };
 
     // ---------- contracts
-    function bump(kind, n, info) {
+    function bump(kind, n, info, me) {   // me: done by the player and not by the crew (a.m, for core.contractHand)
       S.contracts.active.forEach(function (a) {
         var c = CON[a.id]; if (c.kind !== kind) return;
-        if (kind === 'raceTime') { if (info.track === c.track && n < c.goal) a.n = 1; return; }
+        if (kind === 'raceTime') { if (info.track === c.track && n < c.goal) a.n = a.m = 1; return; }
         if (c.tierMin && (!info || CAR[info.id || info.model].tier < c.tierMin)) return;
         if (c.tierMax && (!info || CAR[info.id || info.model].tier > c.tierMax)) return;
-        a.n += n;
+        a.n += n; if (me) a.m = (a.m || 0) + n;
       });
     }
     // how many: a customer-car contract grows with the cars the shop gets through (D.CON_SERVE), fixed when you take it (a.g)
@@ -843,6 +876,11 @@
       return Math.min(core.arrivalRate(), n / (1.3 + core.changeover() + w / tot / (D.STAFF[0].speed * core.workMult() * core.staffMult() * core.trainMult('mechanic') * core.mechAssist())));
     };
     core.contractReward = function (id) { var c = CON[id]; return Math.round(Math.max(0.3, Math.min(svc, core.expectRate())) * 60 * c.mins * D.CON_PAY[D.CON_GROUP[c.kind]] + 2 * c.rep); };
+    // on top of it, for the part you did yourself: seconds of what the shop earns. Eight of your own (or all, if it asks for fewer) are the whole of it
+    core.contractHand = function (id, a) {
+      var c = CON[id], own = !a || c.kind === 'own' || c.kind === 'display' ? 1 : Math.min(1, (a.m || 0) / Math.min(D.HAND.conOwn, core.contractGoal(c, a)));
+      return own * (D.HAND.con[0] + D.HAND.con[1] * c.mins) * core.handRate();
+    };
     core.serviceRate = function () { return svc; };
     /* A steady income a second, for the cash packs, the free-cash ad and contracts: what the divisions, the gallery and the
        parts works pay now, plus an average over the last few minutes of the work that comes in lumps (jobs, polish, the wash,
@@ -889,7 +927,7 @@
       S.contracts.active.slice().forEach(function (a) {
         var c = CON[a.id];
         if (a.n >= core.contractGoal(c, a)) {
-          var cash = core.contractReward(a.id);
+          var cash = core.contractReward(a.id) + Math.round(core.contractHand(a.id, a));
           S.contracts.active.splice(S.contracts.active.indexOf(a), 1);
           S.contracts.done[a.id] = (S.contracts.done[a.id] || 0) + 1; S.stats.contracts++; S.contracts.rest = D.CON_REST;
           earn(cash, 'contract', 'hand'); addRep(c.rep);
@@ -919,14 +957,20 @@
     };
     var OBJ_FROM = D.OBJECTIVES.map(function (o) { return o.id; }).indexOf(D.OBJ_FROM), STEP = {};   // STEP: the 3, 6 and 9 car goals: their places in the list
     D.OBJECTIVES.forEach(function (o, i) { if (o.cars) { STEP[o.cars] = i; OBJ[o.id] = function () { return S.steps >= D.CAR_STEPS.length || S.gifts.aurora || core.distinctOwned() >= o.cars; }; } });
+    var LATE = D.OBJECTIVES.map(function (o) { return o.id; }).indexOf('aurora'), objSeen = -1;   // the goals after this one: the long way (data.js)
+    core.objLate = LATE;
+    core.objCount = function (o) { return o.k === 'cars' ? core.distinctOwned() : o.k === 'found' ? S.stats.prestige : o.k === 'barn' ? core.barn.done() : o.k === 'cups' ? S.cups : S.stats[o.k] || 0; };
+    D.OBJECTIVES.forEach(function (o, i) { if (i > LATE) OBJ[o.id] = o.k ? function () { return core.objCount(o) >= o.n; } : function () { return has(o.id) || S.cups > 0; }; });
     // a save that was past them when they came in meets the ones it has not won before the last goal, 12 cars
     core.objective = function () {
       var o = D.OBJECTIVES[S.obj] || null, s = D.CAR_STEPS[S.steps];
-      return s && S.obj >= D.OBJECTIVES.length - 1 && !S.gifts.aurora ? D.OBJECTIVES[STEP[s.n]] : o;
+      return s && S.obj >= LATE && !S.gifts.aurora ? D.OBJECTIVES[STEP[s.n]] : o;
     };
     // what a goal pays: the figure in the list, or, from D.OBJ_FROM on, a few seconds of what the shop earns (two figures, so the words hold still)
     function two(v) { var p = v > 100 ? Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1) : 1; return Math.round(v / p) * p; }
-    core.objCash = function (o) { if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; return o && o.cash ? Math.max(o.cash, two(D.OBJ_SECS * core.steadyRate())) : 0; };
+    core.objCash = function (o) { if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; if (!o || !o.cash) return 0;
+      // (the late ones that count something can fall in the first minutes of a new company, one is even won by founding it: no least there, or $1M would buy the whole start of it)
+      var late = D.OBJECTIVES.indexOf(o) > LATE; return Math.max(late && o.k ? 0 : o.cash, two((late ? D.OBJ_LATE : D.OBJ_SECS) * core.steadyRate())); };
     // the car the next step wins: the one it names, or the next dearer you don't have, or the best of the others
     core.stepCar = function () {
       var s = D.CAR_STEPS[S.steps]; if (!s) return null;
@@ -970,8 +1014,9 @@
       var open = D.PADS.filter(function (p) { return core.padState(p.id) === 'open'; }), p = open.filter(function (q) { return S.cash >= core.padCost(q.id); })[0] || open.sort(function (a, b) { return core.padCost(a.id) - core.padCost(b.id); })[0];
       return p ? { id: p.id, name: p.name, open: true, lvl: 0 } : core.nextGoal();
     };
-    // seconds until you have this much at what the business makes now (0: you have it, Infinity: it makes nothing yet)
-    core.timeTo = function (cost) { var l = cost - S.cash - S.till, r = core.income() * (1 - (earnSum > 0 && cnt('foreman') > 0 && S.auto.foreman ? cutSum / earnSum : 0)); return l <= 0 ? 0 : r > 0 ? l / r : Infinity; };
+    // seconds until you have this much (0: you have it, Infinity: it makes nothing yet). By the long average of the business:
+    // one car sold must not halve the time and take it back a minute later
+    core.timeTo = function (cost) { var l = cost - S.cash - S.till, r = (S.flow[2] > 0.5 ? core.steadyRate() * core.boostMult(tnow()) : core.income()) * (1 - (earnSum > 0 && cnt('foreman') > 0 && S.auto.foreman ? cutSum / earnSum : 0)); return l <= 0 ? 0 : r > 0 ? l / r : Infinity; };
     var ACH = {
       first: function () { return S.life > 0; }, hire: function () { return core.crewCount() > 0; },
       crew: function () { return S.staff.cashier > 0 && S.staff.valet > 0 && S.staff.detailer > 0 && S.staff.foreman > 0; }, wake10: function () { return (S.stats.woke || 0) >= 10; },
@@ -992,9 +1037,10 @@
         S.gifts.aurora = 1; winCar('aurora'); emit({ t: 'gift', id: 'aurora' });
       }
       var guard = 0;
-      while (S.obj < D.OBJECTIVES.length && guard++ < 30) {
+      while (S.obj < D.OBJECTIVES.length && guard++ < 60) {
         var o = D.OBJECTIVES[S.obj], after = D.OBJECTIVES[S.obj + 1];
-        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]()) { S.obj++; continue; } break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
+        if (!OBJ[o.id]()) { if (o.opt && after && OBJ[after.id]()) { S.obj++; continue; } objSeen = S.obj; break; }   // (opt: only a suggestion, so it goes once you have done the one after it)
+        if (S.obj > LATE && objSeen !== S.obj) { S.obj++; continue; }   // done before you got to it
         S.obj++;
         var oc = core.objCash(o); if (oc) { S.cash += oc; if (offAcc) offAcc.goals += oc; }
         emit({ t: 'obj', id: o.id, cash: oc });
@@ -1010,7 +1056,7 @@
     // ---------- the step
     var goalT = 0, barnT = 1;
     core.step = function (dt) {
-      S.time += dt;
+      S.time += dt; stepHand(dt);
       stepSlack(dt); stepService(dt); stepCrew(dt); stepMachines(dt); stepResto(dt); stepSales(dt); stepRush(dt);
       if (S.contracts.rest > 0) S.contracts.rest -= dt;
       goalT += dt; if (goalT >= 0.5) { goalT = 0; stepContracts(); stepGoals(); }
@@ -1084,6 +1130,12 @@
     core.foundInfo = function () {
       var g = core.prestigeGain(), a = core.legacyMult(), b = core.legacyMult(g), need = core.foundNeed();
       return { fp: g, mins: D.BACK[Math.min(S.cycleN, D.BACK.length - 1)], ok: g >= D.FOUND_MIN, now: a, after: b, gain: b / a, worth: g >= D.FOUND_MIN && b / a >= D.WORTH, great: g >= D.FOUND_MIN && b / a >= D.WORTH * 1.5, need: need, pct: need > 0 ? S.life / (S.life + need) : 1 };
+    };
+    /* A big building (or a Grand Cup) you can pay for now, or within D.FIRST seconds: it goes before a new company, which would take
+       it away just as you get there. Its id and whether you have the money, or null. game.js keeps "New company ready" back for it. */
+    core.foundFirst = function () {
+      var g = core.nextBuild(), t = g && g.open && PAD[g.id].big ? core.timeTo(core.padCost(g.id)) : Infinity;
+      return t <= D.FIRST ? { id: g.id, ready: S.cash >= core.padCost(g.id) } : null;
     };
     core.founderCost = function (id) { return FOUND[id].base * ((S.fpUp[id] || 0) + 1); };
     core.founderBuy = function (id) {

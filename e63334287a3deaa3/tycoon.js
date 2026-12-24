@@ -346,6 +346,21 @@
     };
   };
 
+  /* The names a screen reader says (aria-label) and the hints (title) of buttons inside data-noi18n, which lang.js leaves alone because
+     the words on them change all the time. Names a game puts together itself are left as they are. Call it once everything is loaded. */
+  T.labels = function () {
+    var doc = root.document, B = root.BackRoomLang; if (!doc || !B) return;
+    function all() {
+      Array.prototype.forEach.call(doc.querySelectorAll('[data-noi18n][aria-label],[data-noi18n][title],[data-noi18n] [aria-label],[data-noi18n] [title]'), function (e) {
+        ['aria-label', 'title'].forEach(function (k) {
+          var v = e.getAttribute(k), was = e['_en-' + k]; if (!v || (e.closest('.brlb-ranked,.lng-opts,[class^=brlb]'))) return;
+          var en = was && was[1] === v ? was[0] : v, now = B.t(en); e['_en-' + k] = [en, now]; if (now !== v) e.setAttribute(k, now);
+        });
+      });
+    }
+    all(); doc.addEventListener('backroom:lang', function () { setTimeout(all, 0); });
+  };
+
   if (typeof module !== 'undefined' && module.exports) module.exports = T;
   else root.Tycoon = T;
 })(typeof window !== 'undefined' ? window : globalThis);
