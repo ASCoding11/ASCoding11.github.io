@@ -14,7 +14,7 @@
   T.top = [line(0, at(0.2, 0.18), at(L - 0.5, 0.18), 0.15), line(0, at(0.2, 0.5), at(L - 0.8, 0.5), 0.15), line(0, at(0.1, 0.1), at(0.1, 13), 0.15)];
   var D = [[-778.8, 2801.5], [-772.6, 2811.5], [-766.8, 2822], [-762.9, 2832], [-763.4, 2842], [-766.4, 2851]], i; for (i = 1; i < D.length; i++) { var a = D[i - 1], b = D[i], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]), q = 1.5 / l; T.top.push([0, m[0] - (b[0] - a[0]) * q, m[1] - (b[1] - a[1]) * q, m[0] + (b[0] - a[0]) * q, m[1] + (b[1] - a[1]) * q, 0.13]); }
   function here(q, t) { var x = (q[1] + q[3]) / 2, z = (q[2] + q[4]) / 2; return x >= t.x0 && z >= t.z0 && x < t.x0 + 256 && z < t.z0 + 256; }
-  T.paint = function (t, low, top) { [[T.low, low], [T.top, top]].forEach(function (p) { p[0].forEach(function (q, i) { if (here(q, t)) p[1].push(q[0], q[1], q[2], q[3], q[4], q[5], 0, i); }); }); };
+  RP.Paint.more.push(function (t, low, top) { [[T.low, low], [T.top, top]].forEach(function (p) { p[0].forEach(function (q, i) { if (here(q, t)) p[1].push(q[0], q[1], q[2], q[3], q[4], q[5], 0, i); }); }); });
 
   RP.Props.more.push(function (t, S) {
     if (t.x0 > -752 || t.x0 + 256 < -790 || t.z0 > 2845 || t.z0 + 256 < 2780) return; var h = RP.Flora.hash, c = RP.Pool.tint, u;

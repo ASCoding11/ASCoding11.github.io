@@ -86,10 +86,28 @@
     var q = [0, 1, 2].map(function (n) { return [A.getX(X[i + n]) / 64 + t.x0 + 128, A.getZ(X[i + n]) / 64 + t.z0 + 128]; }), c = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], ax = [[1, 0], [0, 1]], n; for (n = 0; n < 3; n++) ax.push([q[n][1] - q[(n + 1) % 3][1], q[(n + 1) % 3][0] - q[n][0]]);
     return ax.every(function (a) { var f = function (v) { return v[0] * a[0] + v[1] * a[1]; }, u = q.map(f), w = c.map(f); return Math.max.apply(null, u) > Math.min.apply(null, w) + 0.01 && Math.min.apply(null, u) < Math.max.apply(null, w) - 0.01; });
   }
-  function erase(t, p) {
-    var g = t.ground && t.ground.geometry, l = p.own.erase; if (!l || !g || !g.index) return; var A = g.attributes.aP, X = g.index.array, i, j, hit = false, x, z;
-    var B = l.map(function (b) { return [(b[0] - t.x0 - 128) * 64, (b[1] - t.z0 - 128) * 64, (b[2] - t.x0 - 128) * 64, (b[3] - t.z0 - 128) * 64]; }), D = A.data ? A.data.array : A.array, st = A.data ? A.data.stride : A.itemSize, o = A.offset || 0;
+  // (touch 'cut': the box is cut out of the triangles that reach into it and the rest of them stays. One of the Memorial's reaches from its pool to West Street: without it Fulton Street was open water)
+  function trim(t, l) {
+    var g = t.ground.geometry, D = g.attributes.aP.data.array, X = g.index.array, V = [], N = [], base = D.length / 6, hit = false, i, j, mx = t.x0 + 128, mz = t.z0 + 128;
+    function part(P, h, v, s) { var o = [], n = P.length, i; for (i = 0; i < n; i++) { var a = P[i], b = P[(i + 1) % n], u = (a[h] - v) * s, w = (b[h] - v) * s; if (u >= 0) o.push(a); if (u > 0 && w < 0 || u < 0 && w > 0) { var c = a.slice(), k = u / (u - w); c[0] += (b[0] - a[0]) * k; c[1] += (b[1] - a[1]) * k; c[2] += (b[2] - a[2]) * k; o.push(c); } } return o.length > 2 ? o : null; }
     for (i = 0; i < X.length; i += 3) {
+      var T3 = [X[i] * 6, X[i + 1] * 6, X[i + 2] * 6].map(function (o) { return [D[o], D[o + 1], D[o + 2], D[o + 3], D[o + 4], D[o + 5]]; }), R = [T3], any = false;
+      l.forEach(function (b) {
+        var q = [(b[0] - mx) * 64, (b[1] - mz) * 64, (b[2] - mx) * 64, (b[3] - mz) * 64], W = []; R.forEach(function (P) {
+          if ([[0, 0, 1], [2, 1, 1], [0, 2, -1], [2, 3, -1]].some(function (e) { return P.every(function (c) { return (c[e[0]] - q[e[1]]) * e[2] <= 0; }); })) { W.push(P); return; }
+          var out = [], In = P; [[0, q[0], 1], [0, q[2], -1], [2, q[1], 1], [2, q[3], -1]].forEach(function (e) { if (!In) return; var o = part(In, e[0], e[1], -e[2]); if (o) out.push(o); In = part(In, e[0], e[1], e[2]); }); if (!In) { W.push(P); return; } any = true; W.push.apply(W, out);
+        }); R = W;
+      });
+      if (!any) { N.push(X[i], X[i + 1], X[i + 2]); continue; } hit = true;
+      R.forEach(function (P) { var I = P.map(function (c) { V.push(Math.round(c[0]), Math.round(c[1]), Math.round(c[2]), c[3], c[4], c[5]); return base + V.length / 6 - 1; }); for (j = 1; j + 1 < I.length; j++) N.push(I[0], I[j], I[j + 1]); });
+    }
+    if (!hit) return; var n = base + V.length / 6, buf = new ArrayBuffer(n * 12), all = new Int16Array(buf); all.set(D); all.set(V, D.length);
+    t.ground.geometry = RP.Ground.ground({ v: buf, i: n > 65535 ? new Uint32Array(N) : new Uint16Array(N), n: n }, g.boundingBox.clone()).geometry; g.dispose();
+  }
+  function erase(t, p) {
+    var g = t.ground && t.ground.geometry, l = p.own.erase; if (!l || !g || !g.index) return; if (p.own.touch === 'cut') trim(t, l); var A = g.attributes.aP, X = g.index.array, i, j, hit = false, x, z;
+    var B = l.map(function (b) { return [(b[0] - t.x0 - 128) * 64, (b[1] - t.z0 - 128) * 64, (b[2] - t.x0 - 128) * 64, (b[3] - t.z0 - 128) * 64]; }), D = A.data ? A.data.array : A.array, st = A.data ? A.data.stride : A.itemSize, o = A.offset || 0;
+    for (i = 0; p.own.touch !== 'cut' && i < X.length; i += 3) {
       var a = X[i] * st + o, b = X[i + 1] * st + o, c = X[i + 2] * st + o, ax = D[a], az = D[a + 2], bx = D[b], bz = D[b + 2], cx = D[c], cz = D[c + 2]; for (j = 0; j < B.length; j++) {
         var q = B[j]; if (ax < q[0] && bx < q[0] && cx < q[0] || ax > q[2] && bx > q[2] && cx > q[2] || az < q[1] && bz < q[1] && cz < q[1] || az > q[3] && bz > q[3] && cz > q[3]) continue; x = (ax + bx + cx) / 3; z = (az + bz + cz) / 3;
         if (p.own.touch ? touches(A, X, i, t, l[j]) : x > q[0] && z > q[1] && x < q[2] && z < q[3]) { X[i + 1] = X[i + 2] = X[i]; hit = true; break; }
@@ -259,7 +277,7 @@
     each('bin', function (x, y, z) { S.add('basket', x, y, z, 0); K.solid(p, { x: x, z: z, hx: 0.28, hz: 0.28, y0: y, y1: y + 0.86, mat: 'metal' }); });
     each('drink', function (x, y, z, w) { S.add('pkdrink', x, y, z, w); K.solid(p, { x: x, z: z, hx: 0.2, hz: 0.2, y0: y, y1: y + 0.95, mat: 'stone' }); });
     each('picnic', function (x, y, z) { S.add('pkchess', x, y, z, h(x, z, 5) * TAU); K.solid(p, { x: x, z: z, hx: 0.38, hz: 0.38, y0: y, y1: y + 0.76, mat: 'stone' }); });
-    each('sign', function (x, y, z, w) { var c = Math.cos(w), s = Math.sin(w); p.paint = p.paint || []; K.sign().forEach(function (q) { p.paint.push([[].concat.apply([], q.map(function (v) { return [x - v[0] * c + v[1] * s, z + v[0] * s + v[1] * c]; })), y - 0.15 + 0.038]); }); });   // (painted on a bicycle path)
+    each('sign', function (x, y, z, w) { if (RP.Highway && RP.Highway.on(x, z, 0.5)) return; var c = Math.cos(w), s = Math.sin(w); p.paint = p.paint || []; K.sign().forEach(function (q) { p.paint.push([[].concat.apply([], q.map(function (v) { return [x - v[0] * c + v[1] * s, z + v[0] * s + v[1] * c]; })), y - 0.15 + 0.038]); }); });   // (painted on a bicycle path; one of them lay on Route 9A's roadway at 26th Street)
     each('flag', function (x, y, z) { S.add('pkflag', x, y, z, 0.5); K.solid(p, { x: x, z: z, hx: 0.12, hz: 0.12, y0: y, y1: y + 12, mat: 'metal' }); });
     each('bollard', function (x, y, z) { S.add('pkbollard', x, y, z, 0); K.solid(p, { x: x, z: z, hx: 0.11, hz: 0.11, y0: y, y1: y + 0.95, mat: 'metal' }); });
     each('block', function (x, y, z) { S.add('granite', x, y, z, h(x, z, 5) * 0.2); K.solid(p, { x: x, z: z, hx: 0.6, hz: 0.3, y0: y, y1: y + 0.5, mat: 'stone' }); });

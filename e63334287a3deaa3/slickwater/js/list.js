@@ -282,6 +282,7 @@
       city/landmarks/mideast-towers
       city/landmarks/mideast-small
       city/landmarks/stations
+      city/rotary
       city/landmarks/mideast-reg
       city/landmarks/mideast-tudor
       city/landmarks/mideast-first

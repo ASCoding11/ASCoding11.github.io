@@ -60,7 +60,7 @@
   G.pave = { value: null };
   G.load = function () {
     var one = function (d, w, h) { var t = new T.DataTexture(d, w, h, T.RGBAFormat, T.UnsignedByteType); t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }; G.pave.value = one(new Uint8Array([0, 188, 0, 255]), 1, 1);
-    return fetch('assets/tex/paving.png?v=5').then(function (q) { if (!q.ok) throw 0; return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) {
+    return fetch('assets/tex/paving.png?v=6').then(function (q) { if (!q.ok) throw 0; return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }).then(function (m) {
       // (G.stones: its first number, for whoever asks what is underfoot: audio.js)
       var c = document.createElement('canvas'), x, d, i, n = m.width * m.height; c.width = m.width; c.height = m.height; x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(m, 0, 0); d = x.getImageData(0, 0, m.width, m.height).data; G.stones = { w: m.width, h: m.height, d: new Uint8Array(n) }; for (i = 0; i < n; i++) G.stones.d[i] = d[i * 4]; c.width = c.height = 1;
       var t = new T.Texture(m); t.format = T.RGBAFormat; t.flipY = false; t.minFilter = t.magFilter = T.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; G.pave.value = RP.picOnce(t);

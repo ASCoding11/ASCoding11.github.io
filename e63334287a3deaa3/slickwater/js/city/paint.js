@@ -25,8 +25,9 @@
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
-    return Promise.all([fetch('assets/streets/paint.json?v=33').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
+    return Promise.all([fetch('assets/streets/paint.json?v=34').then(function (r) { if (!r.ok) throw new Error('paint.json ' + r.status); return r.json(); }), pic]).then(function (q) { A.data = q[0]; }, function (e) { console.warn('Paint: ' + e.message + ', the streets keep their plain lines'); });
   };
+  A.more = [];   // f(tile, low, top): pushes [kind, x, z, x, z, width, 0, number] on either
   A.of = function (e) { return sec[e.i]; };
   // crossings of wide streets are painted 5 to 6 m deep, not the 3.3 m of a side street (measured on aerial photos): 1.4 m of it away from the junction, 1 m toward it. e.xa, e.xb: by how much an end was moved out
   var OUT = 1.4, IN = 1; function deep(e) { var w = e.wl + e.wr; return e.kind === 'street' && e.L > 45 && (w >= 11 || w >= 7 && /\bAv\b|^Av |Broadway|Bowery/.test(e.name)); }
@@ -189,7 +190,8 @@
     function hid(e, s, off) { var p = R.at(e, s, off, _b); return t.lowEnd.some(function (q) { for (var i = 0; i < 4; i++) { var P = q[i], Q = q[(i + 1) % 4]; if ((Q[0] - P[0]) * (p.z - P[1]) - (Q[1] - P[1]) * (p.x - P[0]) < 0) return false; } return true; }); }
     function quad(to, kind, e, s0, s1, off, w, way, ph) { if (t.lowEnd && e.kind !== 'deck' && hid(e, (s0 + s1) / 2, off)) return; var p = R.at(e, s0, off, _a), q = R.at(e, s1, off, _b), x = (p.x + q.x) / 2, z = (p.z + q.z) / 2; if (x < t.x0 || z < t.z0 || x >= t.x0 + TILE || z >= t.z0 + TILE) return; if (way < 0) to.push(kind, q.x, q.z, p.x, p.z, w, 0, e.i); else to.push(kind, p.x, p.z, q.x, q.z, w, ph || 0, e.i); }
     // something `len` long, `s` metres before (s > 0) the stop line of those going `way`, or -s metres after they came in
-    function sign(kind, e, way, s, off, w, len) { var end = way > 0 ? e.L - (e.sb || e.db) - 1.8 : (e.sa || e.da) + 1.8, start = way > 0 ? (e.sa || e.da) + 1.8 : e.L - (e.sb || e.db) - 1.8, m = s > 0 ? end - way * s : start - way * s; var a = way > 0 ? m : m - len; for (var j = 0; j < 3; j++) { var p = R.at(e, a + len * j / 2, off, _a); if (p.x >= t.x0 && p.z >= t.z0 && p.x < t.x0 + TILE && p.z < t.z0 + TILE && RP.City.kind(p.x, p.z) !== 0) return; if (more && more.some(function (c) { var hx = c[2] - c[0], hz = c[3] - c[1], hl = Math.hypot(hx, hz) || 1, u = ((p.x * 10 - c[0]) * hx + (p.z * 10 - c[1]) * hz) / hl; return u > -10 && u < hl + 10 && Math.abs((p.z * 10 - c[1]) * hx - (p.x * 10 - c[0]) * hz) / hl < 38; })) return; } quad(top, kind, e, a, a + len, off, w, way); }   // (none on an island, none on a crossing)
+    function sign(kind, e, way, s, off, w, len) { var end = way > 0 ? e.L - (e.sb || e.db) - 1.8 : (e.sa || e.da) + 1.8, start = way > 0 ? (e.sa || e.da) + 1.8 : e.L - (e.sb || e.db) - 1.8, m = s > 0 ? end - way * s : start - way * s; var a = way > 0 ? m : m - len;
+      for (var j = 0; j < 3; j++) { var p = R.at(e, a + len * j / 2, off, _a); if (p.x >= t.x0 && p.z >= t.z0 && p.x < t.x0 + TILE && p.z < t.z0 + TILE && RP.City.kind(p.x, p.z) !== 0) return; if (more && more.some(function (c) { var hx = c[2] - c[0], hz = c[3] - c[1], hl = Math.hypot(hx, hz) || 1, u = ((p.x * 10 - c[0]) * hx + (p.z * 10 - c[1]) * hz) / hl; return u > -10 && u < hl + 10 && Math.abs((p.z * 10 - c[1]) * hx - (p.x * 10 - c[0]) * hz) / hl < 38; })) return; } quad(top, kind, e, a, a + len, off, w, way); }   // (none on an island, none on a crossing)
     L.forEach(function (e) {
       var o = sec[e.i], s0 = (e.sa || e.da) + 1.8, s1 = e.L - (e.sb || e.db) - 1.8, long = s1 - s0; if (long < 9 || drive(e)) return;
       if (o) o.B.forEach(function (b) {
@@ -240,7 +242,7 @@
     LATTICE.forEach(function (q) { if (q[0] < t.x0 || q[1] < t.z0 || q[0] >= t.x0 + TILE || q[1] >= t.z0 + TILE) return; for (i = 2; i < q.length; i += 4) top.push(0, q[0] + q[i] / 10, q[1] + q[i + 1] / 10, q[0] + q[i + 2] / 10, q[1] + q[i + 3] / 10, 0.3, 0, 180 + i); });
     if (RP.Drive) RP.Drive.paint(t, low, top);   // (the FDR Drive on the ground brings its own: js/city/drive.js)
     if (RP.Highway && t.x0 < -1290 && t.x0 > -1600 && t.z0 < -460 && t.z0 > -770) RP.Highway.net().forEach(function (q, i) { var x = (q[0] + q[2]) / 2, z = (q[1] + q[3]) / 2; if (x >= t.x0 && x < t.x0 + TILE && z >= t.z0 && z < t.z0 + TILE) top.push(0, q[0], q[1], q[2], q[3], 0.16, 0, 60 + i); });
-    if (RP.Tenth) RP.Tenth.paint(t, low, top);
+    A.more.forEach(function (f) { f(t, low, top); });   // (what other files paint on the ground themselves: tenth.js, rotary.js)
     // the outlines and stripes of the islands that are only paint (flat.js, worker.js)
     var F = t.painted; if (F) { for (i = 0; i < F.length; i += 6) top.push(F[i + 5], F[i], F[i + 1], F[i + 2], F[i + 3], F[i + 4], 0, -1 - i / 6); t.painted = null; }
     top = top.concat(open, bay); var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;
