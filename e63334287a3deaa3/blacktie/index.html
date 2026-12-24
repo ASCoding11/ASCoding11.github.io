@@ -225,6 +225,8 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #tail>i{display:block;height:9px;border-radius:5px;background:rgba(8,12,22,.62);box-shadow:0 0 0 1px rgba(246,241,231,.5);overflow:hidden} #tail u{display:block;height:100%;background:var(--warn);transform-origin:left;transform:scaleX(0)} #tail.hot u{background:var(--danger)}
 #tail>i{position:relative} #tail>i::after{content:'';position:absolute;left:66%;top:0;bottom:0;width:2px;background:rgba(246,241,231,.75)} #tail.up span::before{content:'\25B2 ';font-size:.8em}
 #tail span{grid-column:1/-1;text-align:center;font:600 16px/1.25 var(--f-ui);text-wrap:balance} #tail.good span{color:#b9e6c2} #tail.up span{color:#ffd98a} #tail.hot.up span{color:#ffb3a8} #tail.open svg{stroke:var(--warn)} #tail.open circle{fill:var(--warn)} #tail.hot.open svg{stroke:#ff8a7a} #tail.hot.open circle{fill:#ff8a7a}
+#tail>i{grid-area:1/2} #tail>span{grid-row:2} #tail em{grid-area:1/2;justify-self:end;display:none;gap:4px} #tail.marks em{display:flex} #tail.marks>i{margin-right:64px} #tail em b{box-sizing:border-box;width:13px;height:13px;border:1.5px solid rgba(246,241,231,.75);border-radius:2px} #tail em b.no{display:none}
+#tail em b.x{border-color:#f6f1e7;background:linear-gradient(45deg,transparent 42%,#f6f1e7 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#f6f1e7 42% 58%,transparent 58%)}
 /* the mission's name and place, for its first seconds */
 #card{position:absolute;left:var(--l);bottom:calc(var(--b) + 196px);max-width:min(640px,72vw);opacity:0;transition:opacity .6s} #card.on{opacity:1}
 #card>*{display:block;transform:translateY(10px);opacity:0;transition:opacity .5s,transform .5s} #card.on>*{opacity:1;transform:none} #card.on b{transition-delay:.12s} #card.on span{transition-delay:.26s}
@@ -365,7 +367,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <div id="objMark"><b></b><i></i><span></span></div>
   <div id="card" class="shade"><small></small><b></b><span></span></div>
   <div id="bl"><canvas id="minimap" width="172" height="172"></canvas><div id="stealthTag">Sneaking</div></div>
-  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="tail"><svg viewBox="0 0 44 28" width="34" height="22" aria-hidden="true"><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z"/><circle cx="22" cy="14" r="5"/><path class="lid" d="M3 14 Q22 24 41 14"/></svg><i><u></u></i><span></span></div></div>
+  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="tail"><svg viewBox="0 0 44 28" width="34" height="22" aria-hidden="true"><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z"/><circle cx="22" cy="14" r="5"/><path class="lid" d="M3 14 Q22 24 41 14"/></svg><i><u></u></i><span></span><em aria-hidden="true"><b></b><b></b><b></b><b></b></em></div></div>
   <div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div>
   <div id="speed"><b></b><span></span><i><u></u></i></div>
   <div id="feed"></div>
