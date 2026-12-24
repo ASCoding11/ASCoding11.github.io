@@ -239,6 +239,19 @@
   function lean(p, k) { return R.qname === 'low' && p.A[k + 'l']; }   // Low draws the shorter list of triangles (tools/rooms/coarse.py)
   // a door, a case, a camera is only drawn while it's in the picture: the ball round it, in its own units
   function ball(b, g, range) { var P = g.attr.aP.array, S = g.attr.aP.itemSize, I = g.idx.array, x = new T.Box3(), v = new T.Vector3(), i; for (i = range[0]; i < range[0] + range[1]; i++) x.expandByPoint(v.set(P[I[i] * S], P[I[i] * S + 1], P[I[i] * S + 2])); b.boundingBox = x; b.boundingSphere = x.getBoundingSphere(new T.Sphere()); }
+  // a pane that breaks (js/scars.js) takes along what was stuck on it: posters, stickers, gilt letters. What hangs on a cord behind it stays
+  RP.on('broke', function (e) {
+    if (!e || !e.room || e.kind !== 'pane' || !e.pos) return; var v = new T.Vector3(), hit = null, bd = 0.1;
+    X.list.forEach(function (r) {
+      if (r.st !== 'in' || Math.abs(r.x - e.pos.x) + Math.abs(r.z - e.pos.z) > 90) return;
+      r.head.glass.forEach(function (g) { var base = g.part ? r.partL[g.part - 1].g : r.root, q = g.p; if (g.k === 'mirror') return; v.set((q[0] + q[6]) / 2, (q[1] + q[7]) / 2, (q[2] + q[8]) / 2).applyMatrix4(base.matrixWorld); var d = v.distanceTo(e.pos); if (d < bd) { bd = d; hit = { r: r, p: q, base: base }; } });
+    });
+    if (!hit) return; var q = hit.p, o = new T.Vector3(q[0], q[1], q[2]), a = new T.Vector3(q[3], q[4], q[5]).sub(o), b = new T.Vector3(q[9], q[10], q[11]).sub(o), w = a.length(), h = b.length(); a.normalize(); b.normalize(); var n = a.clone().cross(b);
+    hit.r.meshes.forEach(function (m) {
+      if (m.parent !== hit.base || m.kind !== 'K' && m.kind !== 'P') return; var I = m.geometry.index, P = m.geometry.attributes.aP, D = m.geometry.drawRange, on = function (i) { v.set(P.getX(i), P.getY(i), P.getZ(i)).multiplyScalar(1 / 512).sub(o); var x = v.dot(a), y = v.dot(b); return Math.abs(v.dot(n)) < 0.06 && x > -0.02 && x < w + 0.02 && y > -0.02 && y < h + 0.02; }, any = false;
+      for (var i = D.start; i < D.start + D.count; i += 3) if (on(I.array[i]) && on(I.array[i + 1]) && on(I.array[i + 2])) { I.array[i + 1] = I.array[i + 2] = I.array[i]; any = true; } if (any) I.needsUpdate = true;
+    });
+  });
   // the others draw that shorter list too while the camera is more than 18 m outside the room, where its few centimetres are two pixels (both lists lie one behind the other in the same index)
   function coarser(r) {
     var c = R.camera.position, q = r.loc(c.x, c.z), b = r.bbox, y = c.y - r.fl, d = Math.hypot(Math.max(b.min.x - q.x, 0, q.x - b.max.x), Math.max(b.min.y - y, 0, y - b.max.y), Math.max(b.min.z - q.z, 0, q.z - b.max.z)), a = d > (r.away ? 16.5 : 18); if (a === !!r.away) return;
