@@ -126,7 +126,7 @@
           '  else { a = lTop(SCAN_scree, vec2(' + inv('scree') + '), oA, rA, 1.0); ca = a.rgb * ' + g('scree', EARTH) + '; }',
           '  if (ls.g > 0.5) { vec4 b = lTop(SCAN_lawn, vec2(' + inv('lawn') + '), oB, rB, 0.9); cb = b.rgb * ' + g('lawn', LAWN) + '; hb = b.a;',
           //   a mown lawn still has its drier and thicker places
-          '    cb *= mix(vec3(1.32, 1.12, 0.92), vec3(0.8, 0.92, 0.86), smoothstep(0.25, 0.75, lNoise(vWP.xz * 0.19) * 0.6 + lNoise(vWP.xz * 0.61 + 5.0) * 0.4)); rB = 0.85; }',
+          '    cb *= mix(vec3(1.32, 1.12, 0.92), vec3(0.8, 0.92, 0.86), smoothstep(0.25, 0.75, lNoise(vWP.xz * 0.19) * 0.6 + lNoise(vWP.xz * 0.61 + 5.0) * 0.4))' + (LOW ? ' * 0.74' : '') + '; rB = 0.85; }',
           '  else { vec4 b = lTop(SCAN_meadow, vec2(' + inv('meadow') + '), oB, rB, 1.1); hb = b.a;',
           '    float dry = smoothstep(0.25, 0.8, big * 0.55 + lNoise(vWP.xz * 0.23 + 13.0) * 0.45 + (0.5 - lVeg) * 0.5);',
           '    vec3 mr = b.rgb * ' + g('meadow', ONE) + '; mr = mix(vec3(dot(mr, vec3(0.33))), mr, 0.6); cb = mr * mix(' + v3(GRASS) + ', ' + v3(STRAW) + ', dry); rB = rB * 0.4 + 0.65; }',

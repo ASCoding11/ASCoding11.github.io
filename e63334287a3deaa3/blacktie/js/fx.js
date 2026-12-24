@@ -112,7 +112,7 @@
     g.setAttribute('iFl', new T.InstancedBufferAttribute(E, 2));    // the ground under it (it fades out where it meets that), and how hot it still is
     g.instanceCount = 0;
     var mat = new T.ShaderMaterial({
-      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uPix: PIX, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
+      uniforms: { tMap: { value: ATLAS || (ATLAS = atlas()) }, uGrade: R.gradeU, uPix: PIX, uHazeRing: RP.Sky.fogU, uSunV: LIGHT.dir, uSun: LIGHT.sun, uSky: LIGHT.sky, uGnd: LIGHT.gnd },
       // (a flash adds its light to the picture; a flame also covers part of what is behind it, or it would be nothing but a glare
       // against a bright sky. On Low everything covers: see SHINE)
       transparent: true, depthWrite: false, blending: additive ? T.CustomBlending : T.NormalBlending, blendSrc: additive ? T.OneFactor : T.SrcAlphaFactor, blendDst: T.OneMinusSrcAlphaFactor,
@@ -204,7 +204,7 @@
     g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // tail and how bright; head and whose (0 theirs, 1 yours)
     var m = new T.Mesh(g, new T.ShaderMaterial({
-      uniforms: { uPix: PIX }, transparent: true, depthWrite: false, side: T.DoubleSide,
+      uniforms: { uPix: PIX, uGrade: R.gradeU }, transparent: true, depthWrite: false, side: T.DoubleSide,
       blending: R.q.post ? T.AdditiveBlending : T.CustomBlending, blendSrc: R.q.post ? T.SrcAlphaFactor : T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
       vertexShader: [
         'attribute vec4 iA; attribute vec4 iB; uniform float uPix; varying vec3 vP; varying vec3 vC;',
@@ -244,7 +244,7 @@
     var g = new T.InstancedBufferGeometry(), A = new Float32Array(LOBN * 4), B = new Float32Array(LOBN * 4);
     g.setAttribute('position', new T.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('iA', new T.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new T.InstancedBufferAttribute(B, 4)); g.instanceCount = 0;   // both ends: where, and how far along (metres; the ring: -1)
-    var U = { uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } };
+    var U = { uGrade: R.gradeU, uPix: { value: 0.001 }, uCol: { value: new T.Vector3() }, uW: { value: 1 }, uAt: { value: 0 }, uA: { value: 0 } };
     function mat(hid) { var o = {}; for (var k in U) o[k] = U[k]; o.uHid = { value: hid ? 1 : 0 }; return new T.ShaderMaterial({
       uniforms: o, transparent: true, depthWrite: false, side: T.DoubleSide, depthFunc: hid ? T.GreaterDepth : T.LessEqualDepth,
       vertexShader: [
