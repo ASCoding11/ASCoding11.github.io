@@ -9,7 +9,8 @@ note on its own part; this page is the map of them, the rules that are easy to b
 |---|---|
 | `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sharp shadows round the player, contact shading, the final grade |
 | `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
-| `js/sunmap.js` | the shadows the town, the land and the plants throw, on all three qualities |
+| `js/sunmap.js` | the shadows the town, the land, the plants and everything parked throw, on all three qualities |
+| `js/shades.js` | the shadows of people, cars and launches, worked out without drawing: on land on Low, on water on all three |
 | `js/lamplight.js` | the light of every lamp, chandelier and candle at the villa after sunset, on all three qualities |
 | `js/scans.js` | loads the scanned surfaces (`assets/tex/`) |
 | `js/maptex.js` | the town's one material: every wall, floor, sign and cloth is a line in its table (`def`) |
@@ -22,7 +23,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
 | `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
-| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools |
+| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools, the net of light on the bottom |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
 | `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
@@ -124,15 +125,20 @@ sky and stands the sun higher, so the square isn't all in shade. The shade is li
 them) that light is cut down, the shadows lose the sky's blue, and lamps take over. Haze takes the sky's colour in the direction looked along, from
 sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
 
-**The sun's shadows** come from two places:
+**The sun's shadows** come from three places:
 
 - What stands still (`js/sunmap.js`; all three qualities). Neither the sun nor the town moves, so these shadows are drawn once and kept: two sheets,
   a fine one for about 100 m round the player and a coarse one out to 400 m or more, that say how high the highest thing on each ray of the sun
   stands. As the player goes along, one small square a picture is drawn at the edge; a mission's start, a jump or another time of day draws them all
   at once. Walls, roofs and furniture (the classes 'shell' and 'detail'), tunnels, land, rocks and plants are in it by themselves (`B.casters`,
-  `F.casters`). Nothing that moves is, so something that is there in one step of a mission and gone in the next must not be built into the map.
+  `F.casters`), and so are parked cars and boats (`C.casters`; the swell rocks a boat too little to show). Nothing that moves is, so something that is
+  there in one step of a mission and gone in the next must not be built into the map.
 - A sharp map round the player (Medium and High, 34 m each way), drawn for every picture, with people and cars in it as well. It goes over into the
-  kept one across its last fifth. On Low, people and cars stand in the town's shade but throw none: they have a soft dark patch under them.
+  kept one across its last fifth.
+- Whoever and whatever moves, where nothing draws them into a map (`js/shades.js`): on Low, and on water on all three. A person is a dozen rods from joint
+  to joint, a car up to three boxes, and every pixel near them asks whether one stands between it and the sun. The nearest eight within 32 m whose
+  shadow can be in the picture have one. It costs no draw calls, but time for every pixel, so a material that is on screen in many layers
+  can leave it out (`#define NO_BODIES`). Everybody also has a faint soft patch under them.
 
 **Low has Medium's colours.** It has no final pass, but the exposure, the curve and the tints of that pass run inside every material instead
 (`R.gradeU` and `lowToneMapping` in `render.js`; a material of one's own takes them as `uGrade`). What it lacks is contact shading, which on Medium and
@@ -185,7 +191,7 @@ The first start of the villa also works out its lamplight, once a page: about 0.
 Low has a budget, about 115 draw calls and 285,000 triangles for most views, and `tests/draw-check.js` holds it to that. Run it after adding
 anything to the map. The squares of the sun's shadows come on top: at most one a picture, 24 calls and 60,000 triangles at the worst on Low along
 the coast road (34 and 156,000 on Medium), and most pictures need none. `tests/sun-check.js` holds them to that, and checks that whatever something
-solid stands in front of is in the shade.
+solid stands in front of is in the shade, and that people's and cars' shadows on Low have the shape their own triangles would throw.
 
 ## Making the assets again
 

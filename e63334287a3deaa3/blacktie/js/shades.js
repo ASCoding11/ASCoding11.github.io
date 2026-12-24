@@ -3,7 +3,7 @@
  *
  * Medium and High draw everybody into a sharp shadow map for every picture (render.js). Low can't afford that and has only the kept map of what stands
  * still (sunmap.js), so there every pixel asks the few bodies near it instead: is one of you between me and the sun? A person is thirteen round-ended
- * rods from joint to joint, taken from the skeleton as it stands in this very picture; a car or a launch is up to three boxes. No draw calls, and a true
+ * rods from joint to joint, taken from the skeleton as it stands in this very picture, and one more for a rifle; a car or a launch is up to three boxes. No draw calls, and a true
  * shadow: it runs up steps and walls, moves with every arm and leg, and falls on cars, doors and other people.
  *
  *   how     a body is kept in the sun's own axes (x and y across its rays, z along them). Seen that way it lies flat, so a rod is a distance to a line on
@@ -56,12 +56,13 @@
   var RODS = [['pelvis', 0.16, 'spine_03', 0.155], ['neck_01', 0.07, 'Head', 0.115], ['upperarm_l', 0.075, 'upperarm_r', 0.075]], BULK = { sentry: 1.14, sentry2: 1.14, marksman: 1.14, elite: 1.18, enforcer: 1.24 };   // (BULK: vests and helmets)
   ['_l', '_r'].forEach(function (s) { RODS.push(['upperarm' + s, 0.062, 'lowerarm' + s, 0.05], ['lowerarm' + s, 0.05, 'middle_01' + s, 0.042], ['thigh' + s, 0.098, 'calf' + s, 0.074], ['calf' + s, 0.074, 'foot' + s, 0.058], ['foot' + s, 0.055, 'ball' + s, 0.05]); });
   function person(a, k) {
-    a.root.updateMatrixWorld(); var B = a.bones, big = BULK[a.body] || 1, p = B.pelvis.matrixWorld.elements, i; c.set(p[12], p[13], p[14]); col = 1; wide = 0;
+    a.root.updateMatrixWorld(); var B = a.bones, big = BULK[a.body] || 1, p = B.pelvis.matrixWorld.elements, h = a.held, u = h && h.parent && h.visible && h.userData, n = RODS.length, i, e, f, l; c.set(p[12], p[13], p[14]); col = 1; wide = 0;
     for (i = 0; i < RODS.length; i++) {
-      var R = RODS[i], e = B[R[0]].matrixWorld.elements, f = B[R[2]].matrixWorld.elements, l = i === 1 ? 0.1 / (Math.hypot(f[12] - e[12], f[13] - e[13], f[14] - e[14]) || 1) : 0;   // (the head's middle lies beyond its joint)
+      var R = RODS[i]; e = B[R[0]].matrixWorld.elements; f = B[R[2]].matrixWorld.elements; l = i === 1 ? 0.1 / (Math.hypot(f[12] - e[12], f[13] - e[13], f[14] - e[14]) || 1) : 0;   // (the head's middle lies beyond its joint)
       end(e[12], e[13], e[14], R[1] * big); end(f[12] + (f[12] - e[12]) * l, f[13] + (f[13] - e[13]) * l, f[14] + (f[14] - e[14]) * l, R[3] * big);
     }
-    head(0, RODS.length, k);
+    if (u && u.muzzle && !u.oneHand) { e = h.matrixWorld.elements; f = u.muzzle.matrixWorld.elements; l = -0.9 * (u.butt || 0.28); end(e[12] + e[8] * l, e[13] + e[9] * l, e[14] + e[10] * l, 0.045); end(f[12], f[13], f[14], 0.022); n++; }   // (a long gun in the hands)
+    head(0, n, k);
   }
   function boxes(g, B, k) {
     g.updateMatrixWorld(); var e = g.matrixWorld.elements, i, w, b; c.set(e[12], e[13], e[14]); col = 1; wide = 0;
