@@ -141,6 +141,9 @@
     'Response': 'Respuesta',
     'Hold your breath: the scope stays still': 'Aguanta la respiración: la mira no se mueve',
     'Marksman': 'Tirador',
+    'They’re on a fire escape. {p}. Going up.': 'Está en una escalera de incendios. {p}. Subimos.',
+    'They’re on the roofs. {p}.': 'Está en los tejados. {p}.',
+    'Lost them over the roofs. {p}.': 'Lo hemos perdido por los tejados. {p}.',
     'Robber': 'Ladrón',
     'Big Robber': 'Ladrón grande'
   });

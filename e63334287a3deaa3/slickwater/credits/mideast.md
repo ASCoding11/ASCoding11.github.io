@@ -157,7 +157,7 @@ Tenth round, after the City's rebuilt houses had been put half a metre further e
 - About 115 towers have new outlines from the City's repaired model (roofs with a hole had lost a piece), each taken only where the laser scan agrees better with it than with the old one.
 - 2 Park Avenue's colours (muted brown brick, sand-coloured base on a dark granite foot, softer terracotta) after an open street photograph of March 2026 by jmapb on Panoramax (CC BY-SA 4.0), looked at only; no picture is in the game.
 
-## Twelfth round: the American mission on First Avenue (mideast-mission.js)
+## Thirteenth round: the American mission on First Avenue (mideast-mission.js)
 
 - 799 First Avenue used to stand here as a second glass tower. Its outline and heights now come from the laser scan of 2017 (NOAA data set 9306, public domain).
 - Rows, spacing and size of its windows, the joints and holes of the concrete, the round bay of steel shingles and the slope of the stone wall were measured in an open street photograph of 31 May 2024 by iragersh1 on [Panoramax](https://panoramax.openstreetmap.fr/) (CC BY-SA 4.0), after working out where it was taken from (`tools/photos/pairs.json`, number 14). No picture is in the game.

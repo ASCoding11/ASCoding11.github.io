@@ -185,3 +185,10 @@ Corners where nothing gives cover within four steps on three sides or more (`tes
 
 ## The first time (`tests/first-check.js`)
 - Every gun taken out and fired, a hit, a ragdoll, a burning car, explosions, everything thrown, once each: 4 shaders are built at that moment, on Low and on Medium, none of them a gun's or an effect's. So there is no warm-up behind the loading screen, and none is needed. The test fails above 6.
+
+## City Patrol up the fire escapes (`js/escape.js` `E.cop`, `tests/patrol-up-check.js`)
+- `js/police.js` calls `RP.Escape.cop(c, p, dt, UP)` first in an officer's step and hands over its own walk, draw, shoot, armed and say. True means the step is done. Two climb with one or two stars, three from three stars on; the others stand at the foot of the ladder and along the house.
+- They shoot only when they would in the street. Otherwise they run up to you, and standing still next to one on a roof is an arrest. They let you go by the guards' rules, call it out on the radio, climb down and go back to their car.
+- From three stars on they try a gap of up to about 2.5 m, in about one of three times. A hit on the ladder makes them fall; they are knocked out as in the street.
+- Not there: a post at the house's street door (nothing in the game says where a door leads to the roof, so they stand along the front); a helicopter before level 5; voices for the three new radio lines (subtitles only until Sound records them).
+- Movement still missing: hands on the rungs come from `E.pose`, but the step from the ladder over the edge borrows `mantle`.
