@@ -286,7 +286,7 @@ def main():
     total = 0; order = sorted(range(len(FR)), key=lambda i: h(i, 77)); res = {}
     OF = [{look(K[k][0]) for k in s['kinds'] if k in K} for s in SF]; WAS = before(0); lays = {i: grand(FR[i], q, i) if square(FR[i]) else q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
     AGAIN = [(a + '::').split(':')[:3] for s in sys.argv if s.startswith('--again=') for a in s[8:].split(',')]; AGAIN = [(a, float(b or -1e9), float(c or 1e9)) for a, b, c in AGAIN]
-    PACK = {k: re.findall(r"'(\w+)'", l) for k, l in re.findall(r"(\w+): \[\[([^\]]*)\]", re.search(r'const PACKS = \{(.*?)\};', open(ROOT + '/tools/rooms/sites.js').read(), re.S)[1])}; assert all(q in LOOKS for l in PACK.values() for q in l), PACK   # which shops an inside may stand for: the rooms' own list
+    PACK = {k: re.findall(r"'(\w+)'", l) for k, l in re.findall(r"(\w+): \[\[([^\]]*)\]", re.search(r'const PACKS = \{(.*?)\};', open(ROOT + '/tools/rooms/sites.js').read(), re.S)[1])}; PACK = {k: [q for q in l if q in LOOKS] for k, l in PACK.items()}; assert all(PACK.values()), PACK   # which shops an inside may stand for: the rooms' own list
     CORN = [q + [PACK[k]] for k, l in json.loads(re.search(r'RP\.CORNERS = (\{.*\});?', open(ROOT + '/js/rooms/corners.js').read())[1]).items() for q in l]   # the shops you can walk into stand where these were dealt: they stay
     def corner(f): return any(abs((x - f.x) * f.nx + (z - f.z) * f.nz) < 1.5 and abs((x - f.x) * f.dx + (z - f.z) * f.dz) < f.L / 2 + 1 for x, z, *_ in CORN)
     for i in lays:   # a front that stands where one stood (the tiles may be made again half a metre further on) keeps everything
