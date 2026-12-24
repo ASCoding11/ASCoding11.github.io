@@ -14,7 +14,7 @@ music|*|Treble Makers|PIANOS|y|g|black/gold/gold
 toys|*|Hidden Harbor Toys & Games|PUZZLES|r|c|teal/white/yellow
 toys|*|Batteries Not Included|TOYS|r|c|red/yellow/white
 toys|*|Tilt & Bounce|TOYS|r|c|blue/white/yellow
-games|*|Pawn To King Four|CHESS CLUB & SHOP|y|p|black/cream/cream
+trims fabric|*|Seams Legit|SEWING SUPPLY|b|c|white/purple/red
 indian|curry eastv|Raita Way Home|FREE POPPADOMS|Y|b|teal/yellow/white
 souvenir|*|N.Y. GIFTS & LUGGAGE|T-SHIRTS 5 FOR $25|a|b|yellow/red/blue
 souvenir|*|GIFTS|MAGNETS · SNOW GLOBES · HATS|a|n|white/red/blue
@@ -67,8 +67,8 @@ sports|*|Sweatpants & Ambition|ATHLETIC|c|c|black/white/white
 bikes|*|Avenue C-Sick Bikes|SALES · REPAIR|b|p|black/lime/lime
 bikes|*|Spokes & Mirrors|BICYCLES|o|p|red/white/white
 bikes|*|BIKE RENTALS|CENTRAL PARK TOURS|a|b|blue/yellow/white
-skate|*|Labour Of Love Skates|BOARDS|k|p|white/black/red
-party|*|Party On Down|BALLOONS · FAVORS|l|b|magenta/yellow/white
+fabric|*|Bolt From The Blue|SILKS · COTTONS · VELVET|y|p|blue/white/yellow
+fabric|*|Felt Fine|FELT · WOOL · FUR (FAKE)|m|p|maroon/white/orange
 indian|curry eastv|Korma Police Station|LUNCH BUFFET|Y|n|purple/yellow/white
 travel|*|Anywhere But Here Travel|TICKETS · VISA|m|b|yellow/blue/red
 realestate|*|Closet With Window Realty|APARTMENTS|y|c|navy/white/white
@@ -112,14 +112,14 @@ empty|*|SPACE FOR LEASE|2,000 SQ FT|m|p|white/black/red
 empty|*|LOST OUR LEASE|EVERYTHING MUST GO|a|p|yellow/red/red
 empty|*|COMING SOON|(SINCE LAST SPRING)|j|p|black/white/white
 butchermarket|meat|Gansevoort Veal & Lamb|WHOLESALE MEATS|b|p|white/red/red
-butchermarket|meat|Thirteenth Street Beef Trust|PURVEYORS|o|p|white/red/blue
+herbs|*|Ginseng Of Purpose|HERBS · ROOTS · TEAS|r|p|cream/darkgreen/red
 butchermarket|meat|Tallow & Daughters|PRIME CUTS|b|p|white/navy/red
 fish butchermarket|*|Pier Nine Seafood Co.|WHOLESALE|b|p|navy/white/white
 medical|*|Surgical Shoes & Supply|CANES · BRACES · SCRUBS|b|b|white/blue/red
 photo|*|One Hour (Or Two) Photo|FILM · DEVELOPING|r|b|yellow/red/red
 photo|*|Flatiron Camera Obscura|FILM · LENSES|b|c|black/white/white
 funeral|*|Late & Sons|FUNERAL HOME|y|g|black/gold/gold
-flagship|mid tsq fifth soho 34|Hudson Dry Goods Co.|FLAGSHIP|z|h|white/red/red
+trims fabric|*|Thread Count Dracula|THREAD · LACE · CAPES|f|p|black/red/red
 indian|curry eastv|Naan Of Your Business|INDIAN CUISINE|Y|n|navy/yellow/white
 indian|curry eastv|Saffron Situation|TANDOORI · CURRY · BIRYANI|Y|b|orange/maroon/white
 autobody|*|Meter Running Garage|TAXI REPAIRS · LEASES|b|p|yellow/black/black
