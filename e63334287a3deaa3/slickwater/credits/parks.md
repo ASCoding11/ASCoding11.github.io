@@ -74,3 +74,5 @@ How it, the Temperance Fountain, the stone for the General Slocum and the park h
 Plein and Pavilion, Temperance Fountain (Tompkins Square Park), Tompkins Square Park, Hudson Yards subway entrance (35th Street), Hudson Park and Boulevard). The size of the canopies and of the washroom in Chelsea Park: the same laser scan and air photographs. Looked at only; no picture is in the game.
 
 The falling water and the dark pool of the Memorial were compared with "2025 - National September 11 Memorial South Pool" 01 to 03 and "2014-04-21-National-September-11-Memorial-South-Pool.jpg", and the planting of the Battery with "Battery Park td (2019-08-10)" 018 to 054, all on Wikimedia Commons. Looked at only.
+
+The playground in the Battery (js/city/parks/playscape.js): where the sand, the white hill, the towers, the pool and the little theatre lie was read off New York State's air photograph of 2024 (orthos.its.ny.gov), the theatre off OpenStreetMap (ODbL, © OpenStreetMap contributors). No open photograph of them was found, so how they are made is our own drawing.

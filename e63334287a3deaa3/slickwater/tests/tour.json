@@ -893,5 +893,6 @@
 {"area": "parks", "name": "Peter Minuit Plaza and its white pavilion", "at": [946, 1.75, 6540, 140, 3]},
 {"area": "parks", "name": "The way down to the 7 in Hudson Boulevard Park", "at": [-963, 1.75, 917.5, -88, 5]},
 {"area": "parks", "name": "Temperance fountain, Tompkins Square", "at": [1980, 1.75, 2882, 0, 4]},
+{"area": "parks", "name": "The playground in the Battery", "at": [895, 1.75, 6650, 60, 2]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
