@@ -473,3 +473,4 @@ body:not(.touch) #objective.calm~#meters{margin-top:-24px;transition:margin .25s
 /* at the wheel with a gauge under the job the turn box stands lower: a district's name goes under it */
 @media (orientation:landscape) and (max-height:520px){ body.touch.driving #hud:has(#meters>*):has(#way.on) #place{top:calc(var(--t) + 200px)} }
 @media (max-height:590px){ body:not(.touch) #hud:has(#meters>*) #place{opacity:0!important} }   /* (a very low window has no room for both: the job goes first) */
+@media (orientation:portrait) and (max-height:760px){ body.touch.driving #hud:has(#meters>*):has(#way.on) #place{margin-top:8px} body.touch:has(#meters>*):has(#place.on) #radioBtn{opacity:0;pointer-events:none} }
