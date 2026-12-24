@@ -179,6 +179,7 @@ Last line, to Nell, on the phone: "What does a wedding cake cost?"
    - **Jonah** has been taken for the best man. There's a microphone. **He has to keep everyone looking at him until she's done.** Choices come up as he speaks: kind, risky, or about a fish. A room meter shows who's watching. Kind lines are safe and dull, and eyes drift to Mara. Risky ones hold the room but you need a way out of them. The fish story works twice.
 4. **"I'm the best man,"** says the best man, from the door. Run.
 5. **Just Married.** The nearest car is the wedding car. It has eleven cans tied to it. They can be heard for two streets, so Patrol follows the noise: shake them off on a curb, or have Mara climb back and cut them. *(The player can work out either.)*
+6. **The groom rings.** Prentiss Cole wants his case, and has sent three ushers to Great Jones Street with pistols they borrowed. His own is in the glovebox. Give them the box on the back seat (it's cake: Gerald sits down on the curb and eats, so you fight two), send one of them back to look under the top table (he walks off, thinks, and comes back in the middle of it), or ask whose side they're on (all three). The story's first gunfight, short and against people who'd rather be at a wedding. Driving away ends it too.
 
 In the case: the loan book, forty buildings, Hale's name, and an auction catalogue with one lot ringed: *Lot 47, a gilded gull.* Odell, on the phone, is quiet for the first time. "That's my gull. Walter's been in my gull."
 
@@ -285,7 +286,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
    She counts to five, aloud. Then opens it.
 6. **Out**, through the garage under the station, in a Patrol car, politely, with everyone waving. Until somebody asks Jonah something on the radio.
 
-**In the notebook:** a drawing of a door. Two locks, nine metres apart. And, on the last page, no words: a clock face at ten past four. In the car park, Mara goes and looks at the Duchess's clock with a torch. It isn't stuck. It's soldered.
+**In the notebook:** a drawing of a door. Two locks, nine metres apart. And, on the last page, no words: a clock face at ten past four. It ends on West 46th Street in Hell's Kitchen, where Mara left the Duchess. She has a parking ticket on her, signed by Ed. Then Mara looks at the clock on the dashboard. It isn't stuck. It's soldered.
 
 **Medals:** *Hat* · *Not a hand laid* (nobody hurt) · *Straight answers* (told Marlow nothing false).
 **Changes:** a Patrol car and uniforms in the garage. Marlow rings you, now and then, from here on.

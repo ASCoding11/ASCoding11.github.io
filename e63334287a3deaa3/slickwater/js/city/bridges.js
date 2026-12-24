@@ -1,6 +1,6 @@
 /*
- * The raised highways: the FDR and West Side viaducts, the ramps round Grand Central and the Pulaski Bridge, and the kit (B.kit) the four big
- * bridges over the East River are made with. Those stand in js/city/eastriver.js, which puts itself into B.make.
+ * The raised highways: the West Side viaduct, the ramps round Grand Central and the Pulaski Bridge, and the kit (B.kit) the four big bridges over
+ * the East River (js/city/eastriver.js) and the raised FDR Drive (js/city/fdrdrive.js) are made with; those put themselves into B.make.
  *
  * The roads' middle lines and heights are the street network's (RP.Roads.decks), and collide.js makes them solid; this draws them and adds
  * the towers' own walls. s: metres along a deck from its Manhattan end; off: metres to the right of its middle when you go that way.
@@ -12,7 +12,7 @@
   var L = RP.Landmarks, K = L.Kit.prototype, S = L.style, PI = Math.PI, B = RP.Bridges = { list: [], make: {} };
 
   S('road', { kind: 0, tex: 'tar', wall: '#4b4c4e', rough: 0.9, grit: 0.7 }); S('paint', { kind: 0, tex: 'stucco', wall: '#d6d5cf', rough: 0.7, grit: 0.4 }); S('paintY', { wall: '#d8a92e' }, 'paint');
-  S('conc', { kind: 0, tex: 'concrete', wall: '#a39d92', jw: 4.8, rough: 0.85 }); S('girder', { kind: 0, tex: 'stucco', wall: '#6c7a72', rough: 0.6 }); S('fdrSteel', { kind: 0, tex: 'stucco', wall: '#51557a', rough: 0.55 }); S('fdrPost', { kind: 0, tex: 'concrete', wall: '#b9b5aa', jw: 0, rough: 0.8 });
+  S('conc', { kind: 0, tex: 'concrete', wall: '#a39d92', jw: 4.8, rough: 0.85 }); S('girder', { kind: 0, tex: 'stucco', wall: '#6c7a72', rough: 0.6 });
   S('bbStone', { kind: 0, tex: 'stone', wall: '#938879', jw: 1.7, jh: 0.75, rough: 0.85 }); S('bbStoneP', { jw: 0, jh: 0 }, 'bbStone'); S('bbSteel', { kind: 0, tex: 'stucco', wall: '#7b695a', rough: 0.6, grit: 0.4 }); S('planks', { kind: 2, bay: 0.145, fh: 60, h: 0, mw: 0.016, wall: '#85796a', mu: '#3c3226', tex: 'planks', rough: 0.85 }); S('wire', { kind: 0, tex: 'stucco', wall: '#8f8a80', rough: 0.55, grit: 0.2 });
   S('mbSteel', { kind: 0, tex: 'stucco', wall: '#6a8193', rough: 0.55, grit: 0.4 }); S('wbSteel', { kind: 0, tex: 'stucco', wall: '#8b8f92', rough: 0.55, grit: 0.45 }); S('qbSteel', { kind: 0, tex: 'stucco', wall: '#857b69', rough: 0.6, grit: 0.5 }); S('bulb', { kind: 4, tex: 'stucco', wall: '#fff3d6', sp: '#c9c7bf', glow: 2.4, grit: 0 });
   ['#8d2430', '#d3cfc6', '#26375f'].forEach(function (c, i) { S('stripe' + i, { kind: 0, tex: 'stucco', wall: c, rough: 0.85, grit: 0.2 }); });
@@ -107,11 +107,10 @@
 
   B.kit = { Way: Way, path: path, free: free, bar: bar, posts: posts, solid: solid, beam: beam, lean: lean, road: road, paint: paint, pieces: pieces, hang: hang, hangers: hangers, arcade: arcade, legs: legs, flag: flag };
 
-  // ------------------------------------------------------------------ the raised highways, the ramps round Grand Central, the Pulaski Bridge
+  // ------------------------------------------------------------------ the raised highways (the FDR Drive has its own file, fdrdrive.js), the ramps round Grand Central, the Pulaski Bridge
   function viaduct(W, i) {
-    if (W.d.gap) for (var s0 = -1, s = 0; s <= W.len + 1; s += 2) { var dn = s <= W.len && W.at(s).y < 5; if (dn && s0 < 0) s0 = s; if (!dn && s0 >= 0) { free(W, s0, Math.min(s, W.len), W.hw - 1.4, 5); s0 = -1; } }   // (no tree, shed or fence comes up through its low ends)
-    var st = W.d.style, park = st === 'park', fdr = W.d.name === 'FDR Drive', id = 'viaduct' + i + '_'; var m = W.at(W.len / 2);
-    L.add(id, { x: m.x, z: m.z, near: 0, group: 'v' + i, seen: 1300, cut: i === 11 || i === 10 ? [[-1388.1, -2001, 2]] : [], shell: function (k) { road(k, W, { deep: park ? 1 : 1.5, edge: park ? 'lime' : fdr ? 'fdrSteel' : 'conc', under: park ? 'lime' : fdr ? 'fdrSteel' : 'girder', wall: park ? 1.05 : 0.95 }); if (park) legs(k, W, 0, W.len, 9, 'lime', W.hw - 0.8); else legs(k, W, 0, W.len, fdr ? 16 : 22, fdr ? 'fdrPost' : W.at(W.len / 2).y > 9 ? 'conc' : 'girder', W.hw - 1);   /* the FDR: grey-blue steel on pale posts */ } });
+    var st = W.d.style, park = st === 'park', id = 'viaduct' + i + '_'; var m = W.at(W.len / 2);
+    L.add(id, { x: m.x, z: m.z, near: 0, group: 'v' + i, seen: 1300, cut: i === 11 || i === 10 ? [[-1388.1, -2001, 2]] : [], shell: function (k) { road(k, W, { deep: park ? 1 : 1.5, edge: park ? 'lime' : 'conc', under: park ? 'lime' : 'girder', wall: park ? 1.05 : 0.95 }); if (park) legs(k, W, 0, W.len, 9, 'lime', W.hw - 0.8); else legs(k, W, 0, W.len, 22, W.at(W.len / 2).y > 9 ? 'conc' : 'girder', W.hw - 1); } });
     pieces(id, W, 0, W.len, function (k, a, b) { paint(k, W, a, b, { lamps: park ? null : 'girder' }); }, null);
   }
 
@@ -140,7 +139,7 @@
 
   function build() {
     if (!RP.Roads || !RP.Roads.decks) return;
-    RP.Roads.decks.forEach(function (d, i) { if (d.e == null) return; var W = new Way(d); if (!W.e || !W.e.Y) return; W.i = i; B.list.push(W); }); B.list.forEach(function (W) { (B.make[W.d.style] || viaduct)(W, W.i); });
+    RP.Roads.decks.forEach(function (d, i) { if (d.e == null) return; var W = new Way(d); if (!W.e || !W.e.Y) return; W.i = i; B.list.push(W); }); B.list.forEach(function (W) { (B.make[W.d.name] || B.make[W.d.style] || viaduct)(W, W.i); });
     // (collide.js rails run on through the places where the ramps meet: ours, with the gaps, stand there instead)
     if (RP.Collide && RP.Collide.decks && RP.W) { var out = RP.Collide.decks.filter(function (b) { return b.kind === 'rail' && b.x > 800 && b.x < 980 && b.z > -110 && b.z < 410; }); RP.W.drop(out); RP.Collide.decks = RP.Collide.decks.filter(function (b) { return out.indexOf(b) < 0; }); }
     var P = B.list.filter(function (W) { return W.d.style === 'park' && W.len > 200; }); if (P.length === 2) parkTower(P[0].at(P[0].len / 2).x > 893 ? P[0] : P[1], P[0].at(P[0].len / 2).x > 893 ? P[1] : P[0]);
