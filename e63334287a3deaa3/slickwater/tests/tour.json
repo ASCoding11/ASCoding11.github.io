@@ -688,9 +688,5 @@
 {"area": "midtown east", "name": "Roosevelt Island, the memorial park", "at": [2210, 40, -90, 8, -10]},
 {"area": "midtown east", "name": "Midtown over U Thant Island", "at": [2215, 12, 250, 300, -4]},
 {"area": "midtown east", "name": "Midtown from Gantry Park", "at": [2560, 4, -33, 270, 5]},
-{"area": "midtown east", "name": "The mission across from the UN, First Av and 45th", "at": [1650, 1.7, 20, 335, 14]},
-{"area": "midtown east", "name": "821 First Avenue on its pale base", "at": [1665, 1.7, -60, 270, 18]},
-{"area": "midtown east", "name": "Tiled vault under the Queensboro Bridge, First Av", "at": [1649, 1.7, -1170, 350, 12]},
-{"area": "midtown east", "name": "Red church door, E 55th", "at": [1477, 1.7, -808, 0, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
