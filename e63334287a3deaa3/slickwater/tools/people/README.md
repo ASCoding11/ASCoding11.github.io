@@ -78,3 +78,8 @@ means long hair: `js/chars.js` then lets its strands end near the end of the car
 Far shapes (version 13): `pack.mjs` `bare()` leaves out what lies wholly under other cloth before the lighter shapes are thinned (trousers came through a jacket); `js/crowd.js` `shell()` keeps the hair outside the skull and gives it lighter
 and darker locks. The crowd's one buffer needs about 3500 points a body and grows if it must: full, it throws, and the whole crowd is switched off. `tests/nan-check.js` checks that, and that no body draws a pixel that is not a
 number (the glow makes a white ball of it). **Run it after every change to the models.**
+
+The walk (version 14). `js/chars.js` `_legs`: a foot counts as planted by its speed in the body's own frame against how far the body went, so a turn no longer shakes it loose. `beat()`: two passers-by in step within 4 m drift out of it (one 8 % quicker,
+one 7 % slower, the stride makes up for it). Old people take shorter, quicker steps (`quick` in `js/motion.js` `take`). `pack.mjs` puts the root bone on the ground and stops if the hips are not at 0.85 to 0.98 m: nyf10 had its root 1.19 m
+under the pavement, so the engine took it for a giant and it skated. `tests/walk-check.js` measures the street (at least one foot still in every moment, nobody in step for long, how often somebody moves another way than they face),
+`tests/arms-check.js` forearms inside coats, in six ways of walking. **Read people near you from `RP.Peds.list`:** the position in `RP.Crowd.list` stands still while somebody has a full body.

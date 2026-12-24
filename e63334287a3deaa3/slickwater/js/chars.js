@@ -61,7 +61,7 @@
   'use strict';
   var T = THREE, M = RP.M, A = RP.Anim, D = Math.PI / 180;
   var C = RP.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '13', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
+  var OWN = 'assets/people/', ASSETS = '../blacktie/assets/', VERSION = '14', ANIM_VERSION = '2', MOVES_VERSION = '2', ROLES_VERSION = '2';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who
@@ -1126,7 +1126,7 @@
     if (Ws > 0) {
       // slower than the clips: shorter steps as well as slower ones (a person strolling does not take marching strides in
       // slow motion), the two in equal parts; faster: quicker steps up to the limit, then longer ones
-      var Tb = Ts / Ws, vb = Vs / Ws, r = s / Math.max(0.05, vb), rt = (r < 1 ? Math.max(0.45, Math.sqrt(r)) : Math.min(r, Rm / Ws)) * (this.quick || 1) * (1 + stairs);   // (on stairs shorter and quicker steps, most of all down them)
+      var Tb = Ts / Ws, vb = Vs / Ws, r = s / Math.max(0.05, vb), rt = (r < 1 ? Math.max(0.45, Math.sqrt(r)) : Math.min(r, Rm / Ws)) * (this.quick || 1) * (1 + stairs) * (this.kind === 'guest' && !snap ? beat(this, s, dt) : 1);   // (on stairs shorter and quicker steps, most of all down them)
       var kk = M.clamp(r / rt, 0.6 - 0.2 * M.smooth(stairs * 2), 1.6);
       if (this._mW < 0.02 && mW >= 0.02 && !snap) this.phase = 0.55;   // set off on the right foot
       if (s > 0.01) this.phase = (this.phase + dt * rt / Tb) % 1;
@@ -1347,6 +1347,19 @@
   var _fe = [new T.Vector3(), new T.Vector3()];
   var _ft = { l: new T.Vector3(), r: new T.Vector3() }, _fq = { l: new T.Quaternion(), r: new T.Quaternion() }, _fpl = new T.Vector3(), _fk = new T.Vector3(), _fm = new T.Vector3(), _fg = {};
   var FS = ['l', 'r'];
+  // Two people side by side who put the same foot down together look like one person twice. Whoever finds a neighbour in step goes a little quicker (the one ahead)
+  // or slower (the one behind) until they are out of it; the steps get shorter or longer by as much, so nobody's feet slide.
+  var BEATS = [], beatN = 0;
+  function beat(a, s, dt) {
+    if (s < 0.4 || s > 2.8) { a._beat = 1; return 1; } if (a._beatT == null) { a._beatT = Math.random() * 0.3; a._beatW = a._beat = 1; a._beatId = ++beatN; BEATS.push(a); }
+    if ((a._beatT -= dt) < 0) {
+      a._beatT = 0.3; a._beatW = 1; var p = a.root.position, y = a.root.rotation.y, near = 16;
+      for (var i = BEATS.length - 1; i >= 0; i--) { var b = BEATS[i]; if (b === a) continue; if (!b.root.parent) { BEATS.splice(i, 1); b._beatT = null; continue; } if (!b.root.visible || (b.st.speed || 0) < 0.4) continue;
+        var q = b.root.position, dx = q.x - p.x, dz = q.z - p.z, d2 = dx * dx + dz * dz; if (d2 > near || Math.cos(b.root.rotation.y - y) < 0.6) continue;
+        var d = a.phase - b.phase; d -= Math.round(d); if (Math.abs(d) < 0.15) { near = d2; a._beatW = d > 0 || d === 0 && a._beatId > b._beatId ? 1.08 : 0.93; } }
+    }
+    return a._beat = M.approach(a._beat, a._beatW, 0.25, dt);
+  }
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     if (!RP.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
@@ -1368,8 +1381,10 @@
     var moving = M.smooth((mW - 0.3) / 0.4) * free, sp = this.st.speed || 0;
     if (dt > 0) for (i = 0; i < 2; i++) {
       s = FS[i]; var h = FP[s], bl = b['ball_' + s].getWorldPosition(_v2).add(_ft[s]).sub(b['foot_' + s].getWorldPosition(_v));
-      var vel = Math.hypot(bl.x - h.a.x, bl.z - h.a.z) / dt; h.a.copy(bl);
-      if (moving > 0.05 && !snap && bl.y - ry < 0.075 * this.hs && vel < 0.4 * sp + 0.12) {
+      // (measured in the body's own frame against how far the body went: in a turn the body swings a standing foot fast enough to look lifted, and it was let go and carried round)
+      var ox = bl.x - R.position.x, oz = bl.z - R.position.z, cy = Math.cos(R.rotation.y), sy = Math.sin(R.rotation.y), lx = ox * cy - oz * sy, lz = ox * sy + oz * cy;
+      var gx = R.position.x - FP.x, gz = R.position.z - FP.z, vel = Math.hypot(lx - h.a.x + gx * cy - gz * sy, lz - h.a.z + gx * sy + gz * cy) / dt; h.a.set(lx, 0, lz);
+      if (moving > 0.05 && !snap && bl.y - ry < 0.075 * this.hs && vel < 0.4 * sp + 0.12 + 1.2 * (this._fromW || 0)) {
         if (!h.on) { h.on = true; h.p.copy(bl).add(h.o); }
         h.o.subVectors(h.p, bl); h.o.y = 0;
         if (h.o.lengthSq() > 0.032) { h.o.setLength(0.178); h.on = false; }    // left too far behind: let it go
@@ -1381,6 +1396,7 @@
       } else { h.on = false; h.o.multiplyScalar(snap ? 0 : Math.exp(-14 * dt)); }
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
     }
+    FP.x = R.position.x; FP.z = R.position.z;
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
     var lockW = (1 - M.smooth(mW / 0.3)) * free;
     if (lockW > 0.01 && !this.dead) {
