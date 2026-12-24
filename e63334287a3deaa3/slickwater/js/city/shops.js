@@ -214,6 +214,7 @@
       f.shops.forEach(function (s, m) { if (!s.k || !EAT.test(s.K.name)) return; var d = Math.max(0, s.at * f.cw - u, u - (s.at + s.c) * f.cw); if (d < best) { best = d; k = m; } }); if (k >= 0) o[k] = 1;
     }); return o;
   }
+  var CORN = null;
   function work(t, f, out) {   // one front: its signs into out.s, its things into out.th
     var n = f.shops.length, r = function (i) { return S.rnd(f.id * 53 + 977, i); }, X0 = t.x0 + 128 + f.x, Z0 = t.z0 + 128 + f.z, yaw = Math.atan2(f.nx, f.nz), area = f.areas[0], B = new Uint8Array(t.wallBuf), wf = f.wall * 32, iron = f.iron, sd = iron ? 0 : B[wf + 18], fh = iron ? 4 : B[wf + 20] * 0.02 + 2, C = RP.City, shed = !iron && f.H > 16 && f.L > 7 && !(B[wf + 19] & 128) && RP.Fronts.shed(t, f.b, sd), i, esc = false;
     for (i = f.wall; i < f.wall + f.n; i++) if (B[i * 32 + 23] & 32) esc = true;
@@ -224,12 +225,16 @@
     function at(u, o) { return [X0 + f.dx * u + f.nx * o, Z0 + f.dz * u + f.nz * o]; }
     function sign(u, o, y, w, h, d, ty, cell, cols, hrs, turn, dice) { var p = at(u, o); out.s.push(p[0], y, p[1], yaw + (turn || 0), w, h, d, ty, cell[0], cell[1], cell[2], cell[3], cell[4], cell[5], hrs[0], hrs[1], pk(cols[0]), pk(cols[1]), pk(cols[2]), dice || 0); }
     function clear(u, d, w) { for (var a = -1; a <= 1; a++) for (var k = 0.7; k <= d + 0.01; k += 0.6) { var p = at(u + a * w, k), v = C.kind(p[0], p[1]); if (k < 1 && RP.Rooms && RP.Rooms.front(p[0], p[1]) || v !== 1 && v !== 6 && v !== 3 && !(v === 255 && k < 1) || k > 1.1 && C.height(p[0], p[1]) > 1) return false; } return true; }
+    if (!CORN && RP.CORNERS) { CORN = []; for (var ck in RP.CORNERS) CORN = CORN.concat(RP.CORNERS[ck]); }
+    var doors = (CORN || []).filter(function (c) { return Math.abs(c[0] - X0) + Math.abs(c[1] - Z0) < f.L + 60; }).map(function (c) { var x = c[0] - X0, z = c[1] - Z0; return Math.abs(x * f.nx + z * f.nz) < 1.5 ? x * f.dx + z * f.dz : 1e9; });
+    function inside(u, w) { return doors.some(function (a) { return Math.abs(a - u) < w / 2 + 2; }); }
     function line(s, h) { return [(s.s % 4) * 0.25, (Math.floor(s.s / 4) % 32) / 32, Math.floor(s.s / 128), s.style + (s.small ? 32 : 0), h * 8, h]; }   // a shop's own name, h metres to a line
     function upright(id, sty, h, sheet, small) { return [(id % 4) * 0.25, (Math.floor(id / 4) % 32) / 32, sheet, sty + 8, h * 8, h]; }
     if (iron && iron.loft) board(f, sign, line);
     f.shops.forEach(function (s, k) {
       var K = s.K.name, w = WANT[K], u0 = s.at * f.cw, sw = s.c * f.cw, F0 = s.F.p, q = function (i) { return S.rnd(f.id * 53 + k * 19 + 5, i); }, cols = [s.ground, s.ink, s.second]; if (!s.k || K === 'door' || K === 'empty' || K === 'lobby') return;
       var lost = gaps.reduce(function (m, g) { return Math.max(m, Math.min(u0 + sw, g[1]) - Math.max(u0, g[0])); }, 0); if (lost > sw * 0.5) return;
+      if (inside(u0 + sw / 2, sw)) return;   // a shop you can walk into (js/rooms/corners.js) has a front, an awning and a sign of its own
       var pier = Math.min(F0[0], sw * 0.16), sy1 = f.gh - 0.18, sH = S.signH(f, s), sy0 = sy1 - sH, mid = u0 + sw / 2, sg = s.s >= 0 ? S.head().signs[s.s] : null, wide = sg ? sg[3] / 512 : 0;
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;

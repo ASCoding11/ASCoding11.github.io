@@ -267,15 +267,20 @@ def main():
     total = 0; order = sorted(range(len(FR)), key=lambda i: h(i, 77)); res = {}
     OF = [{look(K[k][0]) for k in s['kinds'] if k in K} for s in SF]; WAS = before(0); lays = {i: grand(FR[i], q, i) if square(FR[i]) else q for i in order for q in [lay(FR[i], i)] if q}; pairs = []; kept = 0; names = 0; SLOT = {}
     AGAIN = [(a + '::').split(':')[:3] for s in sys.argv if s.startswith('--again=') for a in s[8:].split(',')]; AGAIN = [(a, float(b or -1e9), float(c or 1e9)) for a, b, c in AGAIN]
+    PACK = dict(slice=['pizza'], grocer=['deli', 'produce'], laundry=['laundry'], cafe=['cafe', 'bakery'])
+    CORN = [q + [PACK[k]] for k, l in json.loads(re.search(r'RP\.CORNERS = (\{.*\});?', open(ROOT + '/js/rooms/corners.js').read())[1]).items() for q in l]   # the shops you can walk into stand where these were dealt: they stay
+    def corner(f): return any(abs((x - f.x) * f.nx + (z - f.z) * f.nz) < 1.5 and abs((x - f.x) * f.dx + (z - f.z) * f.dz) < f.L / 2 + 1 for x, z, *_ in CORN)
     for i in lays:   # a front that stands where one stood (the tiles may be made again half a metre further on) keeps everything
         for o in round_about(WAS, FR[i].x, FR[i].z):
             d = math.hypot(o[0] - FR[i].x, o[1] - FR[i].z) + abs(o[2] - FR[i].L)
-            if d < 1.6 and not any(FR[i].name == a and b < FR[i].x < c for a, b, c in AGAIN) and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
+            if d < 1.6 and (not any(FR[i].name == a and b < FR[i].x < c for a, b, c in AGAIN) or corner(FR[i])) and (not square(FR[i]) or [r[1] for r in o[3]] == [r[1] for r in lays[i][0]][::-1]): pairs.append((d, i, o))   # (Times Square's follow `grand`)
     for d, i, o in sorted(pairs, key=lambda q: q[:2]):
         if o[5] or i in res: continue
         f = FR[i]; o[5] = True; SLOT[i] = o[6]; res[i] = (o[3], o[4]); kept += 1; u = 0; n = sum(r[1] for r in o[3])
         for j, (lk, w, sg) in enumerate(o[3]):
             t = f.L * (1 - (u + w / 2) / n); u += w
+            for x, z, _, ok in CORN:   # it has an inside (js/rooms/corner.js): then its front is of that trade
+                if abs((x - f.x) * f.nx + (z - f.z) * f.nz) < 1.5 and abs((x - f.x0) * f.dx + (z - f.z0) * f.dz - t) < f.L * w / n / 2 + 0.1 and LOOKS[lk] not in ok + ['none', 'door'] and w < 12: lk = LOOKS.index(ok[0]); sg = next(m + 1 for m, q in enumerate(OF) if lk not in q); stat['of the trade of its inside'] += 1
             if sg and lk not in OF[sg - 1]:   # a name that belongs to another trade (the list of names has changed): a right one
                 k2 = [k for k in lays[i][0] if k[0] in K and look(K[k[0]][0]) == lk][:1]; k2 = k2[0][0] if k2 else [k for k in K if look(K[k][0]) == lk and BYKIND[k]][0]; sg = sign(k2, f.ar, f.x0 + f.dx * t, f.z0 + f.dz * t, h(i, j)) + 1; o[3][j] = (lk, w, sg); NEAR[sg - 1].pop(); stat['another trade\'s name, mended'] += 1
             if sg: NEAR[sg - 1].append((f.x0 + f.dx * t, f.z0 + f.dz * t)); total += 1
