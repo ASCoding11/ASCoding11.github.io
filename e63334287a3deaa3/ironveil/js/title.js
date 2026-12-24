@@ -364,7 +364,7 @@ void main(){
   }
 
   /* ---- what is loading (and a tip), and the title menu ---- */
-  const TIPS = ['Pale blue bands on both arms: one of yours. No bands: one of theirs.', 'Every wound heals a little less than the one before. The next checkpoint puts you right.', 'A red dot on the radar is a man who has just fired, or one your squad can see.',
+  const TIPS = ['Pale blue bands on both arms: one of yours. No bands: one of theirs.', 'If you are hurt badly you cannot heal all the way back. The next checkpoint makes your health full again.', 'A red dot on the radar is a man who has just fired, or one your squad can see.',
     'Stay low and out of the light: they take longer to see you.', 'A grenade gets men out from behind cover.', 'A charge needs a clear line: no wall between you and the target.',
     'Out of fire for a few seconds, your health starts to come back.', 'From behind, the rifle butt kills without a sound.'];
   const TIPS_MP = ['Pale blue bands on both arms: one of yours. Orange bands: one of theirs.', 'A red dot on the radar is a man who has just fired, or one your squad can see.', 'A grenade gets men out from behind cover.', 'Out of fire for a few seconds, your health starts to come back.',

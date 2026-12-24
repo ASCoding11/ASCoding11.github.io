@@ -44,8 +44,8 @@ async function attempt([mode, max, diff]) {
   while (t < max && P.alive && M.state === 'play') { __mo.step(1); t += 0.033; if (!off && P.pos.y < 3) off = t; if (!seen && EN.alerted && t > 0.5) seen = t; lo = Math.min(lo, P.hp); if (Math.round(t * 30) % 300 === 0) await new Promise((r) => setTimeout(r, 0)); }
   MO.hud.say = say; const r = { mode, diff, won: M.state === 'done', dead: !P.alive, t: Math.round(t), seen: Math.round(seen * 10) / 10, lo: Math.round(lo), x: Math.round(P.pos.x), z: Math.round(P.pos.z), k: EN.kills, said }; await new Promise((q) => setTimeout(q, 0)); return r;
 }
-async function open(browser) {
-  const p = await (await browser.newContext({ viewport: { width: 320, height: 200 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
+async function open(browser, how) {
+  const p = await (await browser.newContext(how || { viewport: { width: 320, height: 200 } })).newPage(); p.errs = []; p.on('pageerror', (e) => p.errs.push(e.message));
   await p.addInitScript(() => { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); localStorage.setItem('ironveil:save', JSON.stringify({ v: 2, settings: { quality: 'low', vol: 0 }, missions: {}, hintsSeen: {}, seen: {},
     cp: { id: 'railyard', ids: ['A', 'B', 'C'], pos: { x: 57, y: 4.5, z: -40.2, yaw: 2.6 }, st: { cpIn: true, alarm: true, clockOn: true, clock: 0, up: true, blown: true, phase: 'boom', outT: 4.5, wait: 0 }, time: 300, retries: 0, vet: 0, tl: [10, 100, 30] } })); });
   await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
@@ -72,14 +72,21 @@ if (require.main === module) (async () => {
       W.ammo; const S = MO.weapon; P.pos.set(56.6, 4.5, -40.4); S.ammo = 0; S.reserve = 0; o.before = S.ammo; M.state_().clock = 0.02; step(0.2); o.boom = M.state_().phase; o.label = MO.missions.current.exitLabel; o.after = [S.ammo, S.reserve]; o.where = L.exit.x > 0; P.god = false;
       // what the death screen says
       P.damage(9999, 60, -5, 'r'); o.line = line(); await new Promise((r) => setTimeout(r, 50));
+      M.begin(true); M.state = 'play'; step(1); P.damage(9999, 60, -5, 'r'); o.line2 = line(); await new Promise((r) => setTimeout(r, 50));      // (the same place again)
       M.begin(true); M.state = 'play'; step(1);
       // two who have climbed after you, and you gone down again, in plain sight of them: they come down too
       const st2 = M.state_(); P.god = true; P.pos.set(56.6, 4.5, -40.4); st2.wait = 89.9; step(0.5); const two = EN.list.filter((s) => s.alive && s.searchT > 100); two.forEach((s, i) => { s.x = 49.5 - i; s.z = -43.3; s.path = null; }); st2.wait = 130; step(9); o.up = two.filter((s) => s.alive && s.y > 1).length; for (let i = 0; i < 28; i++) { P.pos.set(47, 0, -40); step(0.5); two.forEach((s) => { s.los = true; }); } o.left = two.filter((s) => s.alive && s.y > 1).length; o.two = two.length;
       EN.clear(); const a = EN.spawn('r', 30, -46.5, {}); P.pos.set(30, 0, -47.6); void a; const msgs = []; MO.on('msg', (m) => msgs.push(m)); return o; });
     check(r.far === 'Climb the coal stage by the north gate' && r.foot === 'Climb the stair', 'at the foot of the coal stage it says to climb the stair', [r.far, r.foot]); check(r.footSaid.some((x) => /stair/.test(x)), 'and Dunning says so within 5 s', r.footSaid);
     check(r.label === 'Coal stage' && r.boom === 'boom', 'while the train goes up the way out is still the coal stage', [r.label, r.boom]); check(r.after[0] === 30 && r.after[1] >= 100, 'the checkpoint after the blast fills the guns', [r.before, r.after]);
-    check(/rifleman shot you from \d+ m/.test(r.line) && /after the blast/.test(r.line), 'the death screen says what killed you and where you come back in: ' + r.line); check(r.two === 2 && r.up > 0 && r.left === 0, 'the two who climb after you come down again when you leave', [r.two, r.up, r.left]);
+    check(/rifleman shot you from \d+ m/.test(r.line) && /after the blast/.test(r.line), 'the death screen says what killed you and where you come back in: ' + r.line); check(!/north wall/.test(r.line) && /north wall/.test(r.line2), 'the second time you fall there it also says how to get past them: ' + r.line2); check(r.two === 2 && r.up > 0 && r.left === 0, 'the two who climb after you come down again when you leave', [r.two, r.up, r.left]);
     if (p.errs.length) check(false, 'no errors', p.errs); await p.context().close(); }
+  /* a phone: a line on the radio does not lie over the coal stage's marker, nor does the marker then lie on the crosshair */
+  for (const [w, h] of [[844, 390], [390, 844]]) { const p = await open(browser, { viewport: { width: w, height: h }, hasTouch: true, isMobile: true }), r = await p.evaluate(() => {
+      const M = MO.mission, P = MO.player, out = []; M.begin(true); M.state = 'play'; __mo.step(3); MO.enemies.clear(); const st = M.state_(); st.blown = false; st.phase = 'set'; st.up = false; st.clockOn = true; st.clock = 150; st.outT = 0; MO.level.exit = { x: 56.6, z: -40.4, y: 4.5, foot: { x: 50.3, z: -43.3 } }; P.god = true; M.objective(); MO.hud.quiet(); MO.hud.show(true);
+      MO.hud.say('Sgt. Dunning', MO.T('All three are set. Now get clear of it: up on the coal stage by the north gate, all of you. Go!'), 50); const box = (e) => e.getBoundingClientRect(), hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      for (const y of [0, 0.08, -0.08, -0.2]) { P.pos.set(20, 0, -46); P.yaw = Math.atan2(-(56.6 - 20), -(-40.4 + 46)); P.pitch = y; __mo.step(4); const R = document.getElementById('radio'), m = document.querySelector('#marks .h-mark.exit'), b = box(m); out.push([R.classList.contains('on') && m.style.display !== 'none', hit(b, box(R)), b.top, b.bottom]); } return out; });
+    check(r.some((q) => q[0]) && r.every((q) => !q[0] || !q[1]), w + ' x ' + h + ': the radio line does not lie over the coal stage marker', r); if (w > h) check(r.slice(0, 3).every((q) => q[3] < h / 2 - 20 || q[2] > h / 2 + 20), 'and the marker keeps off the crosshair', r); await p.context().close(); }
   L.length = 0; for (const [w, d] of [['sprint', 'regular'], ['sprint', 'veteran'], ['sneak', 'regular'], ['shed', 'regular'], ['fight', 'recruit'], ['idle', 'regular'], ['foot', 'regular']]) L.push([w, d]);
   await Promise.all(Array.from({ length: +opt('pages', 2) }, work)); const w = (k) => all[k].won, n = (L) => L.reduce((a, b) => a + b, 0) / L.length;
   check(n([w('sprint:regular'), w('sprint:veteran')]) <= 0.4, 'a straight sprint to the truck usually does not work on Regular and Veteran'); check(all['sprint:regular'].R.every((q) => q.seen > 10), 'for ten seconds after the blast nobody notices you', all['sprint:regular'].R.map((q) => q.seen));
