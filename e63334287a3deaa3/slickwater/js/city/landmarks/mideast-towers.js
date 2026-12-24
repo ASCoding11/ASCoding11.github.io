@@ -17,7 +17,7 @@
   };
   // id: [skin, wall, panel, frame, glass, more of the style, { g: ground floor's style, gh: its height, top: TOPS, ph: parapet }]
   var T = {
-    e53_100: ['v', '#d9ddda', '#aebcba', '#dfe3e0', '#bdd2d2', { bay: 1.9, w: 1.55, h: 3, sill: 0.45, dep: 0.3, fh: 3.7 }, { g: 'lobby', gh: 9 }], e50_138: ['g', '#8b867d', '', '#a39d92', '#b3c0c2', { bay: 1.8, w: 1.6 }, { g: 'lobby', gh: 8, ph: 5 }],
+    e53_100: ['v', '#d9ddda', '#aebcba', '#dfe3e0', '#bdd2d2', { bay: 1.9, w: 1.55, h: 3, sill: 0.45, dep: 0.3, fh: 3.7 }, { g: 'lobby', gh: 9 }], e50_138: ['v', '#5e5a54', '', '#8e979d', '#b6c6d0', { bay: 3.6, w: 2.5, h: 3.1, n: 2, sill: 0.3, dep: 0.35 }, { g: 'lobby', gh: 8, ph: 5 }],
     e58_430: ['p', '#cbc3b4', '', '#7b7a73', '', { bay: 3.1, w: 2.2, h: 2.8, sill: 0.4, fh: 3.7 }, { top: 'lit' }], park520: ['p', '#cfc7b6', '', '#6b675d', '', { bay: 3.2, w: 1.9, h: 2.7, sill: 0.5, py: 2, fh: 4.4 }, { top: 'temple', gh: 9 }],
     park277: ['g', '#5b6366', '', '#8f9a9d', '#8ea4b2', { bay: 1.5, w: 1.42, h: 2.5, sill: 1.1, fh: 3.7, f0: 0.22 }, { g: 'lobby', gh: 9, bands: [166, 900, 7, '#22272a'] }], e57_252: ['g', '#8d9a9e', '', '#b9c8ce', '#a9ccd8', { fh: 3.4, h: 3.1 }, { ph: 3 }], lex599: ['g', '#7f9d93', '', '#a9bdb4', '#9cc8bb', { fh: 3.95, h: 2.7, sill: 1.05 }, { gh: 8, ph: 3 }],
     second885: ['v', '#76828a', '#3f4d56', '#6b7880', '#a7c0cc', { bay: 1.7 }, { gh: 9 }], park245: ['v', '#4b423a', '#2f2a26', '#5a5047', '#b09a84', {}, { g: 'lobby', gh: 9, ph: 3 }], park101: ['g', '#23282b', '', '#14181a', '#8f9ca4', { f0: 0.26 }, { g: 'lobby', gh: 12 }],
@@ -54,7 +54,7 @@
     first1011: ['v', '#a5a49c', '#8c8b84', '#6b6a65', '', { bay: 1.8, w: 1.25, h: 2, sill: 0.9, dep: 0.3, metal: 0.45 }, { gh: 6 }],
     e47_240: ['b', '#8a6654', '', '#3b3734', '', { tex: 'brick', bay: 2.4, w: 2.2, h: 1.6, sill: 0.85, fh: 2.95, metal: 0, rough: 0.8 }, { gh: 5.6, hi: [121, { kind: 1, wall: '#1d2022', mu: '#2b2f31', h: 2.8, sill: 0.08, tex: 'stucco', rough: 0.3, f0: 0.25 }] }],
     second1084: ['k', '#c5c4bd', '', '#6d7070', '', { bay: 3.4, w: 2.5, h: 1.6, sill: 0.85, n: 2, fh: 2.95, py: 1, dep: 0.16 }, { gh: 5 }],
-    e56_300: ['k', '#bcb3a2', '', '#5a5852', '', { bay: 3.3, w: 2.3, h: 1.6, sill: 0.85, n: 2, fh: 2.95, py: 1, dep: 0.3 }, { gh: 5 }],
+    e56_300: ['k', '#a89c88', '', '#5a5852', '', { bay: 3.3, w: 2.3, h: 1.6, sill: 0.85, n: 2, fh: 2.95, py: 1, dep: 0.3 }, { gh: 5 }],
     e54_250: ['b', '#d0d3d3', '', '#e0e3e3', '#7d94b8', { bay: 1.6, w: 1.5, h: 1.75, sill: 0.8, fh: 3, metal: 0.35, f0: 0.2 }, { gh: 5, bands: [20, 14.9, 1.1, '#a8322c'] }],
     e51_305: ['g', '#80674c', '', '#8d7457', '#b4c7c9', { fh: 3.25, h: 2.75, sill: 0.4, bay: 1.7, w: 1.6, dep: 0.12, f0: 0.18 }, { gh: 5, lo: [14, { kind: 1, wall: '#c2b9a6', tex: 'stone', mu: '#7b6248', bay: 2.8, w: 1.9, h: 2.3, sill: 0.5, metal: 0, rough: 0.7 }], gw: '#c2b9a6' }],
     e53_310: ['g', '#93a5ab', '', '#c3cbcd', '#b7ced6', { fh: 3.1, h: 2.85, bay: 1.7, w: 1.62 }, { gh: 5, lo: [15, { kind: 1, wall: '#bdb6a6', tex: 'stone', mu: '#5c6163', bay: 2.9, w: 1.9, h: 2.1, sill: 0.6, metal: 0, rough: 0.7 }], gw: '#bdb6a6', balc: [28, 3.1, 'corners', 3.2, 1.9] }],
@@ -64,13 +64,13 @@
     e55_300: ['g', '#7f8784', '', '#a5aaa6', '#95a5a2', { fh: 3.2, h: 2.75, bay: 1.65, w: 1.55, f0: 0.18 }, { gh: 5 }],
     e51_400: ['v', '#c3b797', '#3b4144', '#5c5f5c', '#8b9aa0', { tex: 'stone', bay: 4.4, w: 3.2, h: 2.3, n: 3, fh: 3.1, py: 1 }, { gh: 5, top: 'lit' }],
     e54_300: ['k', '#a59681', '', '#3b3a38', '', { tex: 'brick', bay: 3.3, w: 2.3, h: 1.6, sill: 0.85, n: 2, fh: 2.95, py: 1, dep: 0.16 }, { gh: 5, balc: [9, 2.95, 'columns', 3.4, 1.5] }],
-    e54_245: ['k', '#80655a', '', '#2c2a28', '', { tex: 'brick', bay: 3.2, w: 2.4, h: 1.6, sill: 0.85, n: 2, fh: 2.95, py: 1, dep: 0.16 }, { gh: 5 }],
+    e54_245: ['k', '#5e483e', '', '#2c2a28', '', { tex: 'brick', bay: 3.2, w: 2.8, h: 1.6, sill: 0.85, n: 2, fh: 2.95, py: 1, dep: 0.16 }, { gh: 5 }],
     e54_400: ['k', '#614a40', '', '#2a2826', '', { tex: 'brick', bay: 3.4, w: 2.5, h: 1.65, sill: 0.8, n: 2, fh: 2.95, py: 1, dep: 0.16 }, { gh: 5 }],
     e50_301: ['p', '#c2b8a5', '', '#6d7476', '', { bay: 3, w: 2, h: 2.4, sill: 0.45, fh: 3.25, jw: 1.5, jh: 0.65, e: 1.6 }, { gh: 5 }],
     e50_300: ['k', '#8b8781', '', '#92705d', '', { bay: 3.1, w: 2.1, h: 2.45, sill: 0.3, fh: 3.05, n: 2, py: 1, dep: 0.3 }, { gh: 5.4 }],
     lex656: ['p', '#7c8082', '', '#33383b', '', { tex: 'stucco', bay: 3, w: 2.5, h: 2.95, sill: 0.15, fh: 3.5, jw: 0, jh: 0, grit: 0.15, metal: 0.2 }, { gh: 5, pw: '#d8d8d4' }],
     third880: ['p', '#a6abad', '', '#4b5254', '', { tex: 'stucco', bay: 1.75, w: 1.4, h: 1.85, sill: 0.95, metal: 0.5, rough: 0.35, grit: 0.15, dep: 0.12, jw: 1.75, jh: 3.75, fh: 3.75 }, { gh: 5.8 }],
-    allerton: ['k', '#61392f', '', '#c3baa6', '', { tex: 'brick', bay: 2.6, w: 1.1, h: 1.75, fh: 3.1, py: 2, px: 2 }, { gh: 5, top: 'crown', gw: '#b5a994' }],
+    allerton: ['k', '#5c443b', '', '#c3baa6', '', { tex: 'brick', bay: 2.6, w: 1.1, h: 1.75, fh: 3.1, py: 2, px: 2 }, { gh: 5, top: 'crown', gw: '#b5a994' }],
     second1009: ['p', '#b3b1ab', '', '#3f4346', '', { bay: 3.6, w: 3.1, h: 2.8, sill: 0.15, fh: 3.2, n: 2, jw: 0, jh: 0, dep: 0.35 }, { gh: 5 }],
     madison477: ['k', '#b5b2aa', '', '#2f3234', '', { bay: 3, w: 2.3, h: 2, sill: 0.75, n: 2, fh: 3.6, py: 1, dep: 0.2 }, { gh: 5.6 }],
     madison527: ['b', '#8d8a88', '', '#a9adaf', '#a9b9c0', { tex: 'stone', bay: 1.6, w: 1.52, h: 1.9, sill: 0.9, fh: 3.75, jw: 1.6, jh: 0.9 }, { gh: 5.6, gw: '#7d7c7b' }],

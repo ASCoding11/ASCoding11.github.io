@@ -203,6 +203,7 @@ nothing was traced; each file's author and licence are on its own page there.
 - Lexington Avenue: "GCT Graybar 2.jpg" (the station's entrance), "425 Lexington Avenue.jpg", "At New York, USA 2017 179.jpg" (150 East 42nd), "2003-03-15-Citicorp-Center.jpg", "610 Lexington (cropped).jpg", "53rd St Lex Av td 02.jpg", "57th St Lex Av td 08.jpg"
 - Madison and Third Avenue: "56th St Madison Av td (2018-08-16) 03 - 550 Madison Avenue.jpg", "E 57 St Nov 2021 01.jpg", "48th St 3rd Av td 07.jpg" and "13", "49th St 3rd Av td 05.jpg", "50th St 3rd Av td 14.jpg", "52nd St 3rd Av td 03.jpg" and "06", "07", "Lipstick Building (1).JPG"
 - First Avenue: "Beekman Panhellenic Tower May 2021 05.jpg", "1st Avenue and E48 Street, New York.jpg"
+- Side streets: "At New York, USA 2017 156.jpg", "At New York, USA 2017 157.jpg" and "India UN Mission 235 E43 jeh.jpg" (India's mission, 235 East 43rd: wall, opening, dots, doors, tower; the painting in its porch is an artist's work and isn't copied, ours is plain waves in the flag's colours), "138 East 50th Street 001.jpg" to "005", "The Brevard (245 East 54th Street) from 2nd Av and 55th Str, 2024-05-20", "The Bristol (300 East 56th Street) from 55th St and 2nd Av, May 20 2024"
 
 The bridge's beginning at Second Avenue (lanes, wedge of pavers, the trolleys' house) and the tennis bubble were measured in the States' aerial photographs (New York 2015 to 2022, New Jersey
 2023 and 2025). The house of the trolleys, its size, colour and roof, and the words on the green sign are ours: no photograph from the street was found.
