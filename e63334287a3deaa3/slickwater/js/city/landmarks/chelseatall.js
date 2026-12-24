@@ -77,7 +77,7 @@
     cwAv10n249: 'o conc | Grey 4 | f=7', cw25w534: 'd #6f7577 #3d4245 | Glass 5 | office', cw25w24: 'l cream W | Lime 5.4 | beaux',
     cw25w112: 'g #7f9f99 #b9c9c3 #cfe0da | Glass 6 | flats', cw25w160: 'k tan NWN | Gran 4.8 |', cw25w516: 'k grey WS | Black 4.6 |',
     cwAv10n245: 'k tan NW | Glass 5 | fresh', cw24w113: 'g #7f868a #565d61 #a9b6bd | Glass 5 | fresh', cw24w253: 'k buff SDS | Lime 5 | crown=.8 belt=1',
-    cw24w135: 'k tan SDS | Rust 4.6 | crown=.8 belt=1', cw24w37: 'k #2a2c2f N | Black 4.6 | fresh', cw24w503: 'd #6f7577 #3d4245 | Glass 5 | flats',
+    cw24w135: 'k tan SDS | Rust 4.6 | crown=.8 belt=1', cw24w37: 'k #2a2c2f N | Black 4.6 | fresh noshops', cw24w503: 'd #6f7577 #3d4245 | Glass 5 | flats',
     cw24w43: 'l ash S | Show 5.4 | beaux', cwAv8n280: 'k white WNW | Glass 5 | fresh', cw24w27: 'l lime V | Lime 5.4 | beaux',
     cw24w533: 'l cream V | Lime 5.4 | beaux', cw24w149: 'k cream SDS | Rust 4.6 | crown=.8 belt=1',
     cwAv9n229: 'k #8a745c SDS | Lime 5 | crown=.8 belt=1', cw24w49: 'l #8a745c S | Show 5.4 | round', cw24w133: 'k deep SDS | Lime 5 | crown=.8 belt=1',

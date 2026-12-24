@@ -921,5 +921,9 @@
 {"area": "chelsea", "name": "150 West 22nd", "at": [95, 2, 1829, 215, 30]},
 {"area": "chelsea", "name": "The painted wall over the garden, West 14th", "at": [70, 2, 2452, 60, 12]},
 {"area": "chelsea", "name": "The bronze hall, 45 West 14th", "at": [376, 2, 2456, 350, 20]},
+{"area": "chelsea", "name": "The house with the iron porch, Irving Place", "at": [1052, 2, 2240, 300, 10]},
+{"area": "chelsea", "name": "The red corner, Irving Place and 19th", "at": [1056, 2, 2060, 218, 12]},
+{"area": "chelsea", "name": "34 and 40 East 23rd", "at": [805, 2, 1742, 180, 14]},
+{"area": "chelsea", "name": "The tiled hotel, West 24th", "at": [381, 2, 1669, 0, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
