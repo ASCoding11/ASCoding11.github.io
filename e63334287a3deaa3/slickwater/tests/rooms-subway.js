@@ -1,6 +1,6 @@
 // The subway (js/rooms/subway.js): down a real way in at Union Square, the turnstile paid and jumped, a train with open doors, the list of stops, the ride, and up again somewhere else; then a stop uptown, to see
-// that the station comes along.   PART=1 (or 2) node tests/play.js tests/rooms-subway.js   (both at once take over fifteen minutes on a slow machine)
-const PART = process.env.PART || '12'; let a;
+// that the station comes along.   PART=1 (2, 3) node tests/play.js tests/rooms-subway.js   (both at once take over fifteen minutes on a slow machine)
+const PART = process.env.PART || '132'; let a;
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); if (RP.G.player.vehicle) RP.Vehicles.exit(RP.G.player); RP.Clock.set(14); });
 const wait = n => ev(async n => { for (let i = 0; i < n; i++) { __RP__.sim(3); __RP__.step(1); await new Promise(f => setTimeout(f, 20)); } }, n);
 const to = name => ev(async name => { const s = RP.Subway.stops().find(q => q.name === name), w = s.ways[0]; await RP.Game.go({ x: w[0] - Math.sin(w[2]) * 3.2, z: w[1] - Math.cos(w[2]) * 3.2, yaw: w[2] }); let v = null; for (let i = 0; i < 60 && !v; i++) { __RP__.step(1); await new Promise(f => setTimeout(f, 20)); v = RP.Subway.way(RP.G.player.pos, 80); } if (v) { RP.G.player.pos.set(v.x, RP.W.ground(v.x, v.z, 1.8).y, v.z); RP.G.player.yaw = v.yaw + Math.PI; RP.Cam.reset(RP.G.player); } return v && v.name; }, name);
@@ -15,6 +15,9 @@ a = await walk(0, 260); ok('the stairs carry you down ' + a, a[0] === 3.15);
 await go('mezz', 0); await shot('su_mezz'); await go('booth'); await shot('su_booth');
 await ev(() => { RP.Cash.add ? RP.Cash.add(50) : 0; }); await go('gate', 0); ok('three dollars', await can('pay') && await use('pay')); a = await walk(0.5, 110); ok('through the turnstile ' + a, a[1] > 14.5); a = await walk(0, 420); ok('and down to the platform ' + a, a[0] === 0 && a[1] > 24); await go('gatein', 0); await wait(2); ok('nobody minds', await ev(() => RP.Police.level === 0));
 await go('platform', 0); await shot('su_plat');
+}
+if (PART.includes('3')) {
+if (!PART.includes('1')) { log(await to('14 St-Union Sq')); await down(); await go('gatein', 0); }
 let side = null; for (let i = 0; i < 90 && !side; i++) { await ev(() => __RP__.sim(20)); await go('right', 0.4); if (i === 1) await shot('su_side'); if (await can('uptown')) side = 'uptown'; else { await go('left', -0.4); if (await can('downtown')) side = 'downtown'; } } ok('a train with its doors open: ' + side, !!side); await shot('su_train'); await ev(() => { RP.Cam.yaw = RP.G.player.yaw = RP.Rooms.all.subway.yaw + (RP.Rooms.all.subway.loc(RP.G.player.pos.x, RP.G.player.pos.z).x > 0 ? Math.PI / 2 : -Math.PI / 2); __RP__.sim(2); __RP__.step(1); }); await shot('su_doors');
 await use(side); await wait(1); a = await ev(() => ({ open: !document.getElementById('subway').hidden, n: document.querySelectorAll('#subRows .pick').length, first: document.querySelector('#subRows .pick').textContent.trim() })); log(JSON.stringify(a)); ok('a list of stops', a.open && a.n > 3); await shot('su_list');
 await ev(() => document.querySelectorAll('#subRows .pick')[2].click()); await wait(12); await shot('su_ride'); a = await ev(() => { const p = RP.G.player, r = RP.Rooms.all.subway; return [+(p.pos.y - r.fl).toFixed(2), RP.Rooms.here && RP.Rooms.here.id]; }); ok('riding ' + a, a[0] === 0 && a[1] === 'subway');

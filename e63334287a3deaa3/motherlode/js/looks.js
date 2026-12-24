@@ -1,14 +1,13 @@
 /*
  * Idle Mine Tycoon's looks: outfits, minecart paint, colours for the mine and pets, tried on, bought and put on in the shop
  * panel. See ../../tycoon-looks.js, which fetches this file only for a player who may see them. Looks only: nothing here
- * changes what the mine earns. The ones with a price are the items of ../../shop/catalog/motherlode.js (same id and name); the
- * ones with `earn` are never sold. `draw` is what MLArt.look holds: art.js says what each part may have.
+ * changes what the mine earns. They are the items of ../../shop/catalog/motherlode.js (same id and
+ * name). `draw` is what MLArt.look holds: art.js says what each part may have.
  */
 (function () {
   'use strict';
   var A = window.MLArt, M = window.Motherlode; if (!A || !M || !window.TycoonLooks) return;
   var INK = A.INK, TAU = Math.PI * 2;
-  function S() { return M.core.S; }
   // a filled, inked shape from a list of points
   function poly(c, pts, fill, lw) { c.beginPath(); pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath(); A.fs(c, fill, lw == null ? 2.5 : lw); }
   function dot(c, x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
@@ -43,8 +42,7 @@
         behind: function (c, o, t) { cape(c, t, '#d8322f', '#ffe27a', 7, moving(o)); },
         over: function (c) { poly(c, [[-5, -39], [7, -39], [1, -27]], '#fff', 2); poly(c, [[-1, -38], [3, -38], [4, -30], [1, -26], [-2, -30]], '#d8322f', 1.5); },
         hatFn: function (c, hand, t) { A.helmet(c, hand ? '#ff8a1f' : '#ffd21f', false); poly(c, [[-13, -70], [-15, -84], [-7, -77], [1, -88], [9, -77], [17, -84], [15, -70]], '#ffe27a', 2.5); gem(c, 1, -76, 4.5, '#ff4f5e'); A.star4(c, -14, -86, 2.5 + Math.sin(t * 4) * 1.5, '#fff'); } } },
-    { id: 'ml-worker-shift-boss', slot: 'worker', name: 'Shift Boss', desc: 'Bright safety vests and white helmets, for someone who cashed in and came back stronger.', c: ['#d6f03c', '#ffffff'],
-      earn: { txt: 'Cash in the mine for Stars once.', done: function () { return S().stats.prest > 0; } },
+    { id: 'ml-worker-shift-boss', slot: 'worker', name: 'Shift Boss', desc: 'Bright safety vests and white helmets for the whole shift.', c: ['#d6f03c', '#ffffff'],
       draw: { shirt: '#d6f03c', pants: '#33415c', boots: '#2a2f3d', hat: '#ffffff', pick: '#ff8a1f', hand: { shirt: '#ff9a3d', hat: '#8fe0ff' },
         over: function (c, o) { c.fillStyle = '#f4f7ff'; c.fillRect(-11.5, -29, 23, 4); c.fillStyle = '#ff8a1f'; c.fillRect(-11.5, -25, 23, 2.5); c.fillRect(-9, -38, 3, 9); c.fillRect(6, -38, 3, 9); },
         hatFn: function (c, hand) { A.helmet(c, hand ? '#8fe0ff' : '#ffffff', false); c.fillStyle = '#ff8a1f'; c.fillRect(-14, -67, 30, 3); lamp(c, 13, -69); } } },
@@ -61,7 +59,6 @@
         side: function (c, x, top, w, y, i, t) { c.fillStyle = 'rgba(255,255,255,.45)'; c.fillRect(x + 6, top + 5, w - 12, 3); var g = ['#ff4f5e', '#3f8bff', '#22c55e']; for (var k = 0; k < 3; k++) gem(c, x + w * (k + 1) / 4, y - 17, 5.4, g[(k + i) % 3]); var sx = (t * 40 + i * 30) % (w + 60) - 30; c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.moveTo(x + sx, top); c.lineTo(x + sx + 8, top); c.lineTo(x + sx - 4, y); c.lineTo(x + sx - 12, y); c.closePath(); c.fill(); },
         engine: function (c, ex, y, t) { poly(c, [[ex + 1, y - 48], [ex + 3, y - 57], [ex + 8, y - 52], [ex + 12, y - 60], [ex + 16, y - 52], [ex + 21, y - 57], [ex + 23, y - 48]], '#ffe27a', 2); gem(c, ex + 32, y - 19, 5, '#8fe0ff'); } } },
     { id: 'ml-cart-old-timer-cart', slot: 'cart', name: 'Old-Timer Cart', desc: 'Planks, iron bands and a lantern that never goes out.', c: ['#b9743a', '#ffe28a'],
-      earn: { txt: 'Open Frostfang Peak.', done: function () { return S().mines[2].open || S().stats.prest > 2; } },
       draw: { wagon: '#b9743a', rim: '#5a3a24', boiler: '#6b7280', cab: '#8a5230',
         side: function (c, x, top, w, y) { c.strokeStyle = 'rgba(74,42,20,.75)'; c.lineWidth = 2; for (var k = 1; k < 4; k++) { c.beginPath(); c.moveTo(x, top + k * 7); c.lineTo(x + w, top + k * 7); c.stroke(); } c.fillStyle = '#4b5563'; [0.22, 0.78].forEach(function (f) { c.fillRect(x + w * f - 3, top, 6, y - top); dot(c, x + w * f, top + 8, 1.5, '#d9e4f2'); dot(c, x + w * f, y - 14, 1.5, '#d9e4f2'); }); },
         engine: function (c, ex, y, t) { var f = 0.35 + 0.12 * Math.sin(t * 9); dot(c, ex + 47, y - 26, 13, 'rgba(255,226,138,' + f.toFixed(2) + ')'); A.rr(c, ex + 43, y - 32, 9, 12, 2); A.fs(c, '#ffe28a', 2.5); } } },
@@ -77,7 +74,6 @@
           for (var k = 0; k < 3; k++) { var top = y - h - 40 + Math.abs(k - 1) * 9, fl = 26 + Math.sin(t * 9 + k * 2.1) * 6 - Math.abs(k - 1) * 8, fx = x + w / 2 + (k - 1) * 13; c.beginPath(); c.moveTo(fx - 9, top); c.quadraticCurveTo(fx - 10, top - fl * 0.6, fx + Math.sin(t * 7 + k) * 3, top - fl); c.quadraticCurveTo(fx + 10, top - fl * 0.6, fx + 9, top); c.closePath(); A.fs(c, '#ff5a2f', 2.5); dot(c, fx, top - 6, 4.6, '#ffe14a'); } },
         post: function (c, bx, y0, t) { c.strokeStyle = 'rgba(255,' + Math.round(120 + 40 * Math.sin(t * 2.5 + y0)) + ',47,.95)'; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(bx + 4, y0 + 66); c.lineTo(bx + 8, y0 + 82); c.lineTo(bx + 4, y0 + 96); c.lineTo(bx + 8, y0 + 114); c.lineTo(bx + 5, y0 + 134); c.stroke(); } } },
     { id: 'ml-theme-royal-works', slot: 'theme', name: 'Royal Works', desc: 'Purple and gold from the wheel to the deepest beam.', c: ['#6b3fd6', '#ffc93c'],
-      earn: { txt: 'Build 3 floors of the Golden Headframe.', done: function () { return S().tower >= 3; } },
       draw: { steel: '#ffc93c', wheel: '#8b5cf6', cage: '#ffc93c', roof: '#6b3fd6', wall: '#fff6d6', door: '#8b5cf6', beam: '#8b5cf6',
         head: function (c, cx, top, t) { gem(c, cx, top + 14, 10, '#ff4f8b'); },
         house: function (c, x, y, w, h, t) { c.strokeStyle = '#ffc93c'; c.lineWidth = 4; c.beginPath(); c.moveTo(x - 8, y - h - 1); c.lineTo(x + w / 2, y - h - 40); c.lineTo(x + w + 8, y - h - 1); c.stroke(); poly(c, [[x + w / 2 - 16, y - h - 44], [x + w / 2 - 18, y - h - 62], [x + w / 2 - 8, y - h - 53], [x + w / 2, y - h - 68], [x + w / 2 + 8, y - h - 53], [x + w / 2 + 18, y - h - 62], [x + w / 2 + 16, y - h - 44]], '#ffc93c', 3); },
@@ -97,8 +93,7 @@
         [[-9, -9], [-1, -12]].forEach(function (p) { gem(c, p[0], p[1], 4.5, '#ff4f8b'); });
         A.circ(c, 16, -14, 11.5); A.fs(c, '#22c58a', 3); A.rr(c, 20, -14, 13, 9, 4); A.fs(c, '#4fe0a8', 2.5); poly(c, [[9, -23], [6, -34], [15, -25]], '#ffe27a', 2); poly(c, [[16, -25], [17, -36], [22, -23]], '#ffe27a', 2); eye(c, 18, -17, 3); dot(c, 30, -11, 1.2, INK);
         if (Math.sin(t * 0.9) > 0.86) { c.beginPath(); c.moveTo(34, -10); c.quadraticCurveTo(46, -17, 54, -9 + f * 2); c.quadraticCurveTo(45, -3, 34, -7); c.closePath(); A.fs(c, '#ff8a2f', 2); dot(c, 41, -9, 2.6, '#ffe14a'); } } },
-    { id: 'ml-pet-tiny-bat', slot: 'pet', name: 'Tiny Bat', desc: 'It likes the dark at the bottom of a finished mine.', c: ['#7a5fd0', '#ffb8dc'],
-      earn: { txt: 'Build every shaft of Sunny Hollow.', done: function () { return S().mines[0].shafts.length >= 10 || S().stats.prest > 0; } },
+    { id: 'ml-pet-tiny-bat', slot: 'pet', name: 'Tiny Bat', desc: 'It likes the dark at the bottom of the mine.', c: ['#7a5fd0', '#ffb8dc'],
       draw: function (c, t) {
         shadow(c, 13); var y = -38 + Math.sin(t * 4) * 6, f = Math.sin(t * 16); c.translate(0, y);
         [-1, 1].forEach(function (d) { poly(c, [[d * 6, -4], [d * 18, -16 - f * 9], [d * 32, -8 - f * 12], [d * 27, 2 - f * 5], [d * 20, -1], [d * 15, 6], [d * 6, 5]], '#5a43b0', 3); });
@@ -114,17 +109,17 @@
     'Cavern Explorer Set': 'Explorador de cavernas', 'A wide-brimmed hat, a red scarf and a backpack with a bedroll.': 'Un sombrero de ala ancha, un pañuelo rojo y una mochila con saco de dormir.',
     'Starry Miner Cloak': 'Capa minera estrellada', 'A midnight cloak full of stars, and a moon on the helmet.': 'Una capa de medianoche llena de estrellas y una luna en el casco.',
     'Golden Foreman Suit': 'Traje dorado de capataz', 'A gold jacket, a silk tie, a red cape and a crowned helmet.': 'Una chaqueta dorada, corbata de seda, capa roja y casco con corona.',
-    'Shift Boss': 'Jefe de turno', 'Bright safety vests and white helmets, for someone who cashed in and came back stronger.': 'Chalecos reflectantes y cascos blancos, para quien canjeó la mina y volvió más fuerte.', 'Cash in the mine for Stars once.': 'Canjea la mina por Estrellas una vez.',
+    'Shift Boss': 'Jefe de turno', 'Bright safety vests and white helmets for the whole shift.': 'Chalecos reflectantes y cascos blancos para todo el turno.',
     'Red Stripe Cart': 'Vagoneta de rayas rojas', 'White wagons with fat red racing stripes.': 'Vagones blancos con rayas rojas de carreras.',
     'Starry Night Cart': 'Vagoneta noche estrellada', 'Midnight blue, with stars that twinkle as it rolls.': 'Azul medianoche, con estrellas que titilan mientras rueda.',
     'Golden Treasure Cart': 'Vagoneta del tesoro', 'Solid gold wagons set with rubies, sapphires and emeralds.': 'Vagones de oro macizo con rubíes, zafiros y esmeraldas.',
-    'Old-Timer Cart': 'Vagoneta de antaño', 'Planks, iron bands and a lantern that never goes out.': 'Tablones, bandas de hierro y un farol que nunca se apaga.', 'Open Frostfang Peak.': 'Abre el Pico Colmillo Helado.',
+    'Old-Timer Cart': 'Vagoneta de antaño', 'Planks, iron bands and a lantern that never goes out.': 'Tablones, bandas de hierro y un farol que nunca se apaga.',
     'Candy Quarry': 'Cantera de caramelo', 'Candy cane beams, a lollipop wheel and icing on the roof.': 'Vigas de bastón de caramelo, una rueda de piruleta y glaseado en el techo.',
     'Dragon Forge': 'Forja del dragón', 'Black iron, molten cracks and a fire burning on the warehouse roof.': 'Hierro negro, grietas de lava y un fuego en el techo del almacén.',
-    'Royal Works': 'Mina real', 'Purple and gold from the wheel to the deepest beam.': 'Morado y dorado desde la rueda hasta la viga más profunda.', 'Build 3 floors of the Golden Headframe.': 'Construye 3 pisos de la Torre Dorada.',
+    'Royal Works': 'Mina real', 'Purple and gold from the wheel to the deepest beam.': 'Morado y dorado desde la rueda hasta la viga más profunda.',
     'Cave Mole': 'Topo de cueva', 'Big paws, no eyesight and its own tiny hard hat.': 'Patas grandes, vista nula y su propio casquito.',
     'Crystal Fox': 'Zorro de cristal', 'Cut from one clear blue crystal, tail and all.': 'Tallado en un solo cristal azul, cola incluida.',
     'Gem Dragonling': 'Dragoncito de gemas', 'It flies beside you, all emerald scales and ruby spikes.': 'Vuela a tu lado, con escamas de esmeralda y púas de rubí.',
-    'Tiny Bat': 'Murciélago diminuto', 'It likes the dark at the bottom of a finished mine.': 'Le gusta la oscuridad del fondo de una mina terminada.', 'Build every shaft of Sunny Hollow.': 'Construye todos los pozos de Hondonada Soleada.'
+    'Tiny Bat': 'Murciélago diminuto', 'It likes the dark at the bottom of the mine.': 'Le gusta la oscuridad del fondo de la mina.'
   });
 })();
