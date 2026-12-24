@@ -21,11 +21,11 @@ let n = 0; const ok = (name, c, more) => { assert.ok(c, name + (more === undefin
 
 // ---- the files agree
 const box = { window: {} }; vm.runInNewContext(read('e63334287a3deaa3/shop/catalog/ironwing.js'), box); const cat = box.window.BACKROOM_CATALOG[0];
-const slug = s => s.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const sold = {}; for (const [slot, , list] of cat.slots) for (const part of list.split('|')) for (const name of part.replace(/^\s*\w:/, '').split(',')) sold['iw-' + slot + '-' + slug(name)] = [slot, name.trim()];
 const pub = /const LOCKER_PUBLIC = (true|false);/.exec(read('e63334287a3deaa3/ironwing/js/core.js'));
 ok('LOCKER_PUBLIC and the catalogue\'s live agree', pub && (pub[1] === 'true') === (cat.live === true), { public: pub && pub[1], live: cat.live });
-ok('every slot has a price row and every price row a slot', Object.keys(cat.prices).sort().join() === cat.slots.map(s => s[0]).sort().join());
+ok('every slot has a price row and every price row a slot', Object.keys(cat.prices).sort().join() === [...new Set(cat.slots.map(s => s[0]))].sort().join());
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 async function open(q, o = {}) {
@@ -59,11 +59,11 @@ try {
   }
   if (part('looks')) { // ---- every look
     const { c, p, errs } = await open(QT + '&locker=1'); await p.evaluate(() => __IW__.pauseLoop(true)); await p.evaluate(KIT);
-    const list = await p.evaluate(() => IW.locker.LOOKS.map(l => ({ id: l.id, slot: l.slot, name: l.name, earn: !!l.earn, how: l.earn && l.earn.how, say: l.say })));
-    const S = list.filter(l => !l.earn), E = list.filter(l => l.earn);
-    ok('the Locker sells exactly what the catalogue lists', S.map(l => l.id).sort().join() === Object.keys(sold).sort().join() && S.every(l => sold[l.id][0] === l.slot && sold[l.id][1] === l.name));
-    ok('ids are unique, and every look says what it is', new Set(list.map(l => l.id)).size === list.length && list.every(l => l.say) && E.every(l => l.how && !/^iw-/.test(l.id)));
-    ok('about a quarter are earned (' + E.length + ' of ' + list.length + ')', E.length / list.length >= 0.22 && E.length / list.length <= 0.33);
+    const list = await p.evaluate(() => IW.locker.LOOKS.map(l => ({ id: l.id, slot: l.slot, name: l.name, hid: !!l.hid, was: l.was, how: l.how || l.earn, say: l.say })));
+    const S = list.filter(l => !l.hid);
+    ok('the catalogue lists every look but the hidden one', S.map(l => l.id).sort().join() === Object.keys(sold).sort().join() && S.every(l => sold[l.id][0] === l.slot && sold[l.id][1] === l.name));
+    ok('ids are unique, and every look says what it is', new Set(list.map(l => l.id)).size === list.length && list.every(l => l.say) && list.every(l => /^iw-/.test(l.id) && !l.how));
+    ok('only Triple Gold is hidden', list.filter(l => l.hid).map(l => l.name).join() === 'Triple Gold');
     await p.click('#mLocker'); await p.evaluate(() => IW.locker.loadShop());
     for (const kind of ['fighter', 'jet']) for (const slot of ['camo', 'decal', 'badge', 'smoke']) {
       const ids = list.filter(l => l.slot === slot).map(l => l.id), min = { camo: 2500, decal: 350, badge: 350, smoke: 200 }[slot];
@@ -75,14 +75,7 @@ try {
     // storage
     const bad = await p.evaluate(() => [null, 5, 'x', [], {}, { v: 2, wear: { camo: 'kalder-gold' } }, { v: 1 }, { v: 1, wear: 'camo' }, { v: 1, wear: { camo: 7, decal: 'nope', badge: '__proto__', smoke: 'kalder-gold', hat: 'kalder-gold' } }].map(o => Object.keys(IW.locker.clean(o)).length));
     ok('unknown and malformed saved looks are ignored', bad.every(k => k === 0), bad);
-    ok('a good one is kept', await p.evaluate(() => JSON.stringify(IW.locker.clean({ v: 1, wear: { camo: 'kalder-gold', smoke: 'nope' } })) === '{"camo":"kalder-gold"}'));
-    // earning
-    const earn = await p.evaluate(() => { const L = IW.missions.list.map(d => d.id), E = l => IW.locker.LOOKS.filter(x => x.earn && IW.locker.earned(x.id)).map(x => x.id).sort().join(), set = m => { IW.save.missions = m; return E(); }, all = (medal, diff) => Object.fromEntries(L.map(i => [i, { done: true, medal, best: 1, diff }])), keep = IW.save.missions, o = {};
-      o.none = set({}); o.reef = set({ reefraid: { done: true, medal: 'bronze', diff: 0 } }); o.failed = set({ reefraid: { done: false }, school: { medal: null } }); o.owl = set({ blackwater: { done: true, medal: 'silver', diff: 1 } }); o.owlNo = set({ blackwater: { done: true, medal: 'bronze', diff: 1 } }); o.three = set({ school: { done: true, medal: 'gold', diff: 0 }, atoll: { done: true, medal: 'gold', diff: 0 }, thunderhead: { done: true, medal: 'gold', diff: 0 } });
-      const v5 = {}; L.slice(0, 5).forEach(i => { v5[i] = { done: true, medal: 'bronze', diff: 2 }; }); o.v5 = set(v5); o.v4 = set(Object.fromEntries(Object.entries(v5).slice(0, 4))); o.bronze = set(all('bronze', 0)); o.silver = set(all('silver', 1)); o.vet = set(all('bronze', 2)); o.gold = set(all('gold', 2)); o.nine = set((() => { const a = all('gold', 1); a[L[9]].medal = 'silver'; return a; })()); const days = (n, lost) => ({ days: Object.assign(Object.fromEntries(Array.from({ length: n }, (_, i) => ['2026-12-' + (10 + i), { won: 1, score: { 0: 900 } }])), Object.fromEntries(Array.from({ length: lost }, (_, i) => ['2027-01-' + (10 + i), {}]))) }); IW.save.daily = days(10, 0); o.ten = set({}); IW.save.daily = days(9, 6); o.nineDays = set({}); const l = IW.locker.LOOKS.find(l => l.id === 'veterans-patchwork').earn; o.of = l.got() + ' ' + l.n(); delete IW.save.daily; IW.save.missions = keep; return o; });
-    const is = (k, s) => ok('earned: ' + k, earn[k] === s.split(' ').filter(Boolean).sort().join(), earn[k]);
-    is('none', ''); is('reef', 'reef-dazzle'); is('failed', ''); is('owl', 'night-owl'); is('owlNo', ''); is('three', 'paper-dart triple-gold storm-line'); is('v5', 'veterans-patchwork'); is('v4', ''); is('ten', 'veterans-patchwork'); is('nineDays', ''); ok('ten daily sorties brought home earn the same look, and a day lost does not count', earn.of === '9 10', earn.of); is('bronze', 'kalder-light reef-dazzle'); is('silver', 'kalder-light reef-dazzle night-owl kalder-laurel');
-    is('vet', 'kalder-light reef-dazzle veterans-patchwork northern-lights'); is('nine', 'paper-dart triple-gold storm-line kalder-light reef-dazzle night-owl kalder-laurel'); is('gold', E.map(l => l.id).join(' '));
+    ok('a good one is kept, by its new id', await p.evaluate(() => JSON.stringify(IW.locker.clean({ v: 1, wear: { camo: 'kalder-gold', smoke: 'nope' } })) === '{"camo":"iw-camo-kalder-gold"}'));
     // shut: a captain wears it free
     const shut = await p.evaluate(() => { document.querySelector('#lkTabs [data-t=camo]').click(); document.querySelector('[data-id=iw-camo-sand-tan]').click(); return document.getElementById('lkAct').innerText; });
     ok('shut: "Not on sale yet", and a captain may wear it', /Not on sale yet/.test(shut) && /WEAR/i.test(shut) && !/buy/i.test(shut), shut);
@@ -94,7 +87,7 @@ try {
     const note = await p.evaluate(() => { const o = {}, t = () => { const e = document.getElementById('lkNote'); return e ? e.innerText : null; }, S = IW.save, keep = S.missions; sessionStorage.removeItem('ironwing:lockernote');
       const go = (id, before, after) => { S.missions = before; IW.emit('screen', 'loading'); S.missions = after; IW.mission.def = IW.missions.byId[id]; IW.emit('screen', 'results'); return t(); };
       o.school = go('school', {}, { school: { done: true, medal: 'gold', diff: 0 } }); o.reef = go('reefraid', { school: { done: true } }, { school: { done: true }, reefraid: { done: true, medal: 'bronze', diff: 0 } }); IW.emit('screen', 'campaign'); o.gone = t(); o.twice = go('blackwater', {}, { blackwater: { done: true, medal: 'gold', diff: 0 } }); IW.emit('screen', 'failed'); o.failed = t(); IW.mission.def = null; S.missions = keep; return o; });
-    ok('the results line: not after a first Flight School, once a session, names what was earned', note.school === null && /Reef Dazzle/.test(note.reef) && note.gone === null && note.twice === null && note.failed === null, note);
+    ok('the results line: not after a first Flight School, once a session, and never says a look was earned', note.school === null && /are in the Locker/.test(note.reef) && !/earn|Reef Dazzle/i.test(note.reef) && note.gone === null && note.twice === null && note.failed === null, note);
 
     // ---- in the air, from the chase camera: paint, badges and trails all show; damage puts the trails out; a lost wing keeps its paint
     const air = await p.evaluate(async () => { await __IW__.start('dawnstrike'); __IW__.pauseLoop(true); __IW__.god(true); __IW__.teleport(0, 800, 0, 0, 0, 1, 130); for (let i = 0; i < 40; i++) { __IW__.step(2); IW.player.frame(1, 1 / 30); IW.camera.frame(1 / 30); }
@@ -122,9 +115,15 @@ try {
   }
   if (part('save')) { // ---- a broken key at start-up; and one that is worn comes back
     const a = await open('q=0&nocine&locker=1', { ls: { 'ironwing:locker': '{"v":1,"wear":{"camo":' } }); ok('a broken saved look starts as the plain aircraft', await a.p.evaluate(() => JSON.stringify(IW.locker.on)) === '{}' && !a.errs.length); await a.c.close();
-    const b = await open('q=0&nocine&locker=1', { ls: { 'ironwing:locker': '{"v":1,"wear":{"camo":"iw-camo-sand-tan","badge":"triple-gold"}}' } }); await b.p.waitForFunction(() => IW.locker.on.camo);
-    ok('worn looks come back', await b.p.evaluate(() => JSON.stringify(IW.locker.on)) === '{"camo":"iw-camo-sand-tan","badge":"triple-gold"}');
-    const kept = await b.p.evaluate(() => { IW.locker.wearNow('night-owl'); return [localStorage.getItem('ironwing:locker'), localStorage.getItem('ironwing:save')]; }); ok('and are kept as { v: 1, wear }', kept[0] === '{"v":1,"wear":{"camo":"iw-camo-sand-tan","badge":"triple-gold","decal":"night-owl"}}', kept); await b.c.close();
+    const G = i => ({ done: true, medal: 'gold', best: 1, diff: 0 }), three = JSON.stringify({ v: 1, missions: { school: G(), atoll: G(), thunderhead: G() } }), old = '{"v":1,"wear":{"camo":"iw-camo-sand-tan","badge":"triple-gold"}}';
+    const b = await open('q=0&nocine&locker=1', { ls: { 'ironwing:locker': old, 'ironwing:save': three } }); await b.p.waitForFunction(() => IW.locker.on.camo);
+    ok('worn looks come back, an earned one by its new id', await b.p.evaluate(() => JSON.stringify(IW.locker.on)) === '{"camo":"iw-camo-sand-tan","badge":"iw-badge-triple-gold"}');
+    const had = ['iw-badge-triple-gold', 'iw-decal-paper-dart', 'iw-smoke-storm-line'].join(), kept = await b.p.evaluate(() => { IW.locker.wearNow('iw-decal-night-owl'); return JSON.parse(localStorage.getItem('ironwing:locker')); });
+    ok('and are saved, with what the old records had earned', JSON.stringify(kept.wear) === '{"camo":"iw-camo-sand-tan","badge":"iw-badge-triple-gold","decal":"iw-decal-night-owl"}' && kept.kept.sort().join() === had, kept);
+    await b.p.evaluate(() => { for (const d of IW.missions.list) IW.save.missions[d.id] = { done: true, medal: 'gold', best: 1, diff: 2 }; IW.persist(); }); await b.p.reload(); await b.p.waitForFunction(() => window.IW && IW.booted && IW.locker);
+    ok('nothing more is earned, whatever is flown', await b.p.evaluate(() => IW.locker.kept.slice().sort().join()) === had && await b.p.evaluate(() => IW.save.missions.reefraid.medal) === 'gold');
+    await b.p.click('#mLocker'); await b.p.click('#lkTabs [data-t=badge]'); ok('Triple Gold is shown to whoever kept it', await b.p.locator('[data-id=iw-badge-triple-gold]').count() === 1); await b.c.close();
+    const c = await open('q=0&nocine&locker=1'); await c.p.click('#mLocker'); await c.p.click('#lkTabs [data-t=badge]'); ok('and to nobody else', await c.p.locator('.lk').count() > 5 && await c.p.locator('[data-id=iw-badge-triple-gold]').count() === 0 && await c.p.evaluate(() => IW.locker.wearNow('iw-badge-triple-gold')) === false); await c.c.close();
   }
   if (part('drops')) { // ---- drops (the catalogue is live only in this browser, with the browser-only test wallet)
     const { c, p, errs } = await open(QT + '&locker=1&cosmetics=1', { live: true, shop: true, w: 1000, h: 600 }); await p.evaluate(() => __IW__.pauseLoop(true)); await p.click('#mLocker'); await p.evaluate(() => IW.locker.loadShop());

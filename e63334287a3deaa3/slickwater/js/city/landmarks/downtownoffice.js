@@ -62,7 +62,7 @@
     ftpark43: { c: [586.6, 5285.0], l: [[0,196.0,[-106,33,-33,36,-34,89,153,95,158,-101,-102,-109]]] },
     ftfulton114: { c: [977.5, 5562.8], l: [[0,221.6,[-168,119,143,152,179,-108,-130,-134]]] },
     ftwilliam15: { c: [998.0, 6119.0], l: [[0,8.4,[-297,-75,-142,85,-237,155,-151,259,-74,216,-39,267,140,129,105,86,166,32,232,41,141,-371]],[8.4,16.8,[-177,113,-39,267,140,129,105,86,166,32,167,32,232,41,141,-371,-79,-236,23,-109]],[16.8,149.9,[-177,113,-98,219,178,33,84,-276,23,-298,-79,-236,23,-109]],[149.9,154.3,[-154,70,-57,196,176,26,84,-276,23,-298,-15,-239,-13,-227,23,-110,23,-109]],[154.3,156.8,[-66,-29,-16,59,62,-1,29,-109]],[156.8,161.6,[-66,-29,-16,59,62,-1,29,-109]]] },
-    ftparkrow25: { c: [901.5, 5428.3], l: [[0,203.9,[-326,-57,-10,229,167,-213,-27,-388]]] },
+    ftparkrow25: { c: [901.5, 5428.3], l: [[0,24,[-326,-57,-10,229,167,-213,-27,-388]],[24,203.9,[-278,-110,16,164,167,-213,-27,-388]]] },
     ftriver2: { c: [15.4, 5360.8], l: [[0,41.4,[-375,-454,-228,-60,-181,250,288,267,313,-429,174,-434,183,64,-89,54,-250,-447]],[41.4,45.8,[-375,-454,-228,-60,-181,250,288,267,295,62,-90,54,-250,-447]],[41.4,45.8,[200,-169,204,-73,276,-65,266,-177]],[45.8,50.0,[-375,-454,-216,23,-169,46,-181,250,288,267,295,62,-90,54,-250,-447]],[50.0,54.3,[-169,45,-181,250,288,267,295,62]],[50.0,54.3,[-239,-239,-226,-133,-172,-133,-174,-243]],[54.3,106.8,[-169,45,-181,250,288,267,295,62]]] },
     ftjohn99: { c: [1165.6, 5656.9], l: [[0,16.0,[-335,166,81,281,341,-66,-13,-206,-3,-284,-218,-354]],[16.0,20.5,[-335,166,81,281,341,-66,34,-187,5,-117,-45,-145,-54,-14,-284,-61]],[16.0,20.5,[-183,-275,-30,-216,-16,-283,-175,-316]],[16.0,20.5,[-189,-249,-201,-72,-149,-241]],[20.5,38.1,[-335,166,81,281,341,-66,272,-93,34,-187,-54,-14,-284,-61]],[38.1,46.3,[-324,178,94,274,341,-66,34,-187,-54,-14,-275,-59]],[46.3,72.9,[-262,147,107,213,272,-93,34,-187,-54,-14,-221,-48]],[72.9,77.2,[-225,121,107,213,272,-93,34,-187,-54,-14,-191,-42]],[77.2,91.4,[-225,121,61,181,251,-101,34,-187,-54,-14,-191,-42]],[91.4,95.0,[-147,79,19,146,131,25,131,-59,-21,-90,-54,-14,-125,-28]],[95.0,99.1,[-147,79,57,121,141,-27,-21,-90,-54,-14,-125,-28]],[99.1,103.4,[-71,72,40,95,106,-35,-21,-90]]] },
     ftgreenwich125: { c: [617.5, 5853.0], l: [[0,40.0,[-191,-120,-152,116,175,120,170,-117]],[40.0,274.0,[-117,-96,-136,-92,-146,-80,-147,-61,-127,58,-120,77,-106,89,-85,93,104,96,124,92,136,80,139,60,137,-58,132,-78,120,-90,100,-94]]] },
@@ -307,9 +307,10 @@
       kind === 'flats' ? g(wall, 3.1, 1.9, 2.95, 1.65, { tex: 'brickbuff' }) : kind === 'slit' ? g(wall, 3.4, 0.6, 4.2, 2.6, { tex: 'brickbuff', px: 2 }) : kind === 'deck' ? g(wall, 6.2, 5.6, 3.05, 1.75, { tex: 'stucco', gl: '#2c2e2e', n: 1, dep: 0.9, bl: 0, fr: 0, lit: 1 }) : r(wall, 1.6, 3.7, 1.8);
     return MADE[key] = [f, p(kind === 'stone' || kind === 'glass' || kind === 'deck' ? wall : '#bcb29e', 'stone'), kind === 'deck' ? f : lob(kind === 'glass' || kind === 'white' || kind === 'stone' ? wall : '#a9a08e', b ? 4.6 : 3.8), kind === 'deck' ? 3.05 : b ? 7 : 4.6, kind === 'stone' || kind === 'brick' ? { cor: 1 } : {}];
   }
-  S('w175', { kind: 1, bay: 1.6, fh: 3.9, w: 1.54, h: 3.6, sill: 0.15, n: 1, dep: 0.04, px: 1, py: 2, fr: 0.03, tex: 'stucco', wall: '#46555c', mu: '#5d6f77', gl: '#a9bcc6', f0: 0.22, bl: 0.12, e: 0, rough: 0.4, lit: 1 }); S('w151', { kind: 0, tex: 'stucco', wall: '#6d7780', jw: 1.2, jh: 0, rough: 0.6 }); S('w161', { kind: 0, tex: 'stucco', wall: '#c6c3bb', jw: 0, jh: 0, rough: 0.8 }); S('w161g', { kind: 0, tex: 'stucco', wall: '#6f7072', jw: 0, jh: 0 });
+  S('w175', { kind: 1, bay: 1.6, fh: 3.9, w: 1.54, h: 3.6, sill: 0.15, n: 1, dep: 0.04, px: 1, py: 2, fr: 0.03, tex: 'stucco', wall: '#5f727b', mu: '#6f848d', gl: '#dcecf4', f0: 0.5, bl: 0.06, e: 0, rough: 0.4, lit: 1 }); S('w151', { kind: 0, tex: 'stucco', wall: '#6d7780', jw: 1.2, jh: 0, rough: 0.6 }); S('w161', { kind: 0, tex: 'stucco', wall: '#c6c3bb', jw: 0, jh: 0, rough: 0.8 }); S('w161g', { kind: 0, tex: 'stucco', wall: '#6f7072', jw: 0, jh: 0 });
   var DK = '#262a2d', K = '#d3d1c8';
   // id: [front, plain stone or metal of its top and edges, street floor, its height, more]
+  var BKD = r('#4d4035', 2.6, 2.8, 1.75, { gl: '#33302c', dep: 0.7, bl: 0.05 });   // deep dark balconies
   var RD = g('#6f443d', 3, 1.5, 2.95, 1.7, { tex: 'brick', gl: '#b9c4c4' }), RB = g('#8a5145', 3, 1.8, 2.95, 1.8, { tex: 'brick', mu: '#d5d6d2' }), RW = g('#7f5348', 3.2, 1.8, 3.2, 1.8, { tex: 'brick', mu: '#d9dad6', gl: '#b3c5c6' }), BK = c('#23272b', '#5d666c', { fh: 2.95, h: 2.4 }), BF = g('#a8987f', 2.8, 1.9, 2.95, 1.8, { tex: 'brickbuff', mu: '#3c3a36' }), BC = r('#aa9c85', 2.9, 2.95, 1.85, { gl: '#3f3d39', dep: 0.6, bl: 0.05 });   // the brick of Battery Park City
   var VB = c('#8ba0ba', '#cfe2f5', { sp: '#7c4438', span: 1, w: 1.5, fh: 3.05, h: 2.5, sill: 0.5, mu: '#9db0c4', f0: 0.34, bl: 0.4 }), TG = c('#5f7f82', '#8fb9bf', { fh: 3.4, h: 3.2 }), WH = p('#dfe0dc');
   var T = {
@@ -329,7 +330,7 @@
     whitehall34: [g('#b9bdbb', 1.75, 1.2, 3.7, 2), p('#b9bdbb'), lob('#8d9291'), 8],                                             // air
     wall111: [v(K, '#39434a', 5.1, 3.9, { n: 3, dep: 0.7 }), p(K), lob(K, 5.1), 8],                                              // air (2015; the glass that has been put over it since is in no photo we may use)
     wall75: [v('#77604f', '#665247', 6.2, 5.1, { n: 3, dep: 0.5 }), p('#77604f', 'stone'), lob('#6f5045', 6.2), 9],   // skyline photo: dark red-brown granite
-    john127: [r('#8f9f99', 1.55, 3.8, 1.75, { mu: '#b3bdb9', gl: '#a9d2c7', f0: 0.18 }), p('#9aa39e'), lob('#3b4244'), 8],   // skyline photos: sea-green glass and panels, thin pale lines
+    john127: [r('#727d78', 1.55, 3.8, 2.75, { mu: '#7d8d87', gl: '#7fb3a3', f0: 0.15, bl: 0.12 }), p('#9aa39e'), lob('#3b4244'), 8],   // skyline photos: sea-green glass and panels, thin pale lines
     hanover7: [g('#9d816b', 3.1, 1.75, 3.9, 1.9, { tex: 'brickbuff' }), p('#c8bda8', 'stone'), lob('#c1b59f'), 8, { crown: 5 }], // air
     gold2: [g('#a39b88', 3.1, 2.15, 2.95, 1.9, { tex: 'brickbuff', gl: '#8fb3a8', mu: '#58766e', n: 2 }), p('#8f866f', 'stone'), lob('#a0967b'), 7],   // skyline photo: cream brick, greenish glass
     gateway1: [g('#94826f', 3.7, 2.5, 2.8, 1.6, { tex: 'brickbuff' }), p('#94826f', 'brickbuff'), lob('#7d6d5c'), 4],            // guess, all three
@@ -340,7 +341,7 @@
     west85: [r('#55504c', 1.9, 3, 1.75, { mu: '#7f8587' }), p('#77594a', 'brick'), lob('#6d584b'), 8, { strips: [[28.7, 107, '*', 0, 0.13, p('#77594a', 'brick'), 0.4, 20], [28.7, 107, '*', 0.87, 1, p('#77594a', 'brick'), 0.4, 20]] }],   // harbour photos: dark bands of windows between corners of orange brick
     pine88: [g('#deded8', 8.5, 7.8, 4.1, 2.35, { tex: 'stucco', n: 5, dep: 0.5, gl: '#b4c6cc' }), p('#deded8'), lob('#deded8', 8.5), 9],   // air: white, seven bays of ribbon windows a side
     maiden33: [g('#a59788', 2.7, 1.25, 3.85, 2, { tex: 'brickbuff' }), p('#bba68a', 'brickbuff'), lob('#9d8268', 5.4), 9, { teeth: 1 }], // air; the battlements from its record
-    pine80: [v('#363a3e', '#474d51', 1.6, 1.25, { h: 2.5, sill: 0.6, mu: '#8b9093', dep: 0.25 }), p('#363a3e'), lob('#4a4e50'), 7],     // skyline photos of 2019 and 2024: charcoal, thin grey uprights
+    pine80: [v('#8f9194', '#2f3033', 1.6, 1.32, { h: 2.5, sill: 0.6, mu: '#55575a', gl: '#8a8d8c', f0: 0.12, dep: 0.25 }), p('#363a3e'), lob('#4a4e50'), 7],     // skyline photos of 2019 and 2024: charcoal, thin grey uprights
     whitehall33: [c('#33474f', '#7f9aa4'), p('#3b4d55'), lob('#6e5b56', 4), 9],                                                  // air: dark blue-green mirrors
     water77: [r('#303436', 1.6, 3.9, 2.1, { mu: '#1d2022' }), p('#303436'), lob('#303436', 8), 7, { plane: 1 }],                  // air
     liberty10: [g('#8d6d60', 3.2, 2.1, 2.95, 1.9, { tex: 'brick', mu: '#2c2f31', px: 2 }), p('#b9ad98', 'stone'), lob('#b9ad98'), 7],              // air, and a street photo of 2025: pinkish red brick, pale stone bands, dark windows
@@ -363,8 +364,8 @@
     washington123: [c('#56636c', '#96a5af', { fh: 3.1, h: 2.9 }), p('#5f6b73'), lob('#5f6b73', 3.1), 8],
     trinity68: [c('#7f939d', '#b7c8d0'), p('#8b9ba3'), lob('#8b9ba3', 3.1), 9], trinity42: [c('#8b9aa0', '#c0ced4', { fh: 3.4, h: 3.2 }), p('#97a4a9'), lob('#97a4a9', 3.1), 9],
     park43: [g('#a9a69e', 3, 2.2, 3.4, 2.8), p('#a9a69e', 'stone'), lob('#a9a69e'), 9],
-    fulton114: [c('#5c6e7a', '#9fb2bf', { fh: 3.2, h: 2.9 }), p('#66767f'), lob('#66767f', 3.1), 8], william15: [c('#4a5358', '#93a3ab', { fh: 3.1, h: 2.8 }), p('#4a5358'), lob('#4a5358', 3.1), 8],
-    parkrow25: [v('#b9bab8', '#4b5257', 2.3, 1.55, { fh: 3.4, h: 2.7, sill: 0.35, gl: '#aebcc4' }), p('#8f9292', 'stone'), lob('#b9bab8'), 9],   // an open street photo (pairs.json 20): thin light strips, dark glass
+    fulton114: [r('#9aa1a6', 3.3, 3.2, 2.75, { mu: '#2c333a', gl: '#55677a', f0: 0.14, bl: 0.1 }), p('#66767f'), lob('#66767f', 3.1), 8], william15: [c('#4a5358', '#93a3ab', { fh: 3.1, h: 2.8 }), p('#4a5358'), lob('#4a5358', 3.1), 8],
+    parkrow25: [v('#b9bab8', '#4b5257', 2.3, 1.55, { fh: 3.4, h: 2.7, sill: 0.35, gl: '#aebcc4' }), p('#8f9292', 'stone'), lob('#b9bab8'), 9, { strips: [[24, 202, 'e', 0, 1, mk({ kind: 0, tex: 'stucco', wall: '#574c47', jw: 1.6, jh: 3.4, rough: 0.8 }), 0.12]] }],   // an open street photo (pairs.json 20): thin light strips, dark glass
     river2: [g('#b8a78f', 3.1, 2.2, 3, 1.9, { tex: 'brickbuff' }), p('#c5b69f', 'stone'), lob('#c5b69f'), 7],                    // air (colour)
     john99: [v('#9d978a', '#3d3d3e', 2.95, 1.75, { tex: 'stone', fh: 3.75, h: 2.1, sill: 0.8, px: 2, dep: 0.35, mu: '#3d3d3e' }), p('#9d978a', 'stone'), lob('#8f897c', 3.6), 7],   // photos: limestone piers, dark ribbed metal between the windows
     // the older towers, and the houses of Battery Park City
@@ -398,7 +399,7 @@
     chambers400: [g('#8f7263', 3.1, 1.9, 2.95, 1.7, { tex: 'brick' }), p('#c5b8a0', 'stone'), lob('#c5b8a0'), 8],   // guess
     maiden100: [old('#cbc7ba'), p('#d1cdc1', 'stone'), lob('#c4c0b2', 4.4), 9, { cor: 1 }],   // air: white stone
     pearl211: [g('#7d6459', 3, 1.9, 2.95, 1.8, { tex: 'brick' }), p('#8a5b45', 'brick'), lob('#7a6a5b'), 8],   // air (colour)
-    fulton40: [r('#735245', 2.6, 3.75, 1.9, { mu: '#664638', gl: '#8fb0a6' }), p('#735245', 'stone'), lob('#604438'), 8],   // skyline photo: red-brown granite, green glass
+    fulton40: [r('#7b5f52', 2.6, 3.75, 1.9, { mu: '#664638', gl: '#8fb0a6' }), p('#735245', 'stone'), lob('#604438'), 8],   // skyline photo: red-brown granite, green glass
     whitehall1: [v('#b6b1a5', '#686c69', 1.6, 1.1), p('#b6b1a5', 'stone'), lob('#8d897e'), 7],   // guess
     broad90: [old('#c9c4b7'), p('#cfcabd', 'stone'), lob('#c1bcae', 4.4), 9],   // air (colour)
     rector380: [g('#8a8172', 3, 1.8, 2.95, 1.7, { tex: 'brickbuff', gl: '#b5c0bf' }), p('#8d5a4b', 'brick'), lob('#8a5145'), 7, { by: function (nx, nz, l, y) { return y < 25 || nx < -0.6 || nz < -0.5 ? RB : null; }, caps: [[74, p('#8d5a4b', 'brick')]], drum: [218.5, 6065, 83.4, 86, 3.1, 90, 93.5, WH] }],   // harbour photos: red brick to the river, taupe to the south, a white drum with columns on the roof
@@ -422,8 +423,8 @@
     wall2: [old('#bbb4a4'), p('#c4bdad', 'stone'), lob('#c4bdad', 4.4), 10],   // guess
     lafayette2: [old('#b8a88e', { tex: 'brickbuff' }), p('#c5b89f', 'stone'), lob('#c5b89f', 4.4), 9, { cor: 1 }],   // guess
     hanover5: [v('#c3baa6', '#7b776b', 1.6, 1.05), p('#c3baa6', 'stone'), lob('#9b9382'), 7],   // air (colour)
-    bridge1: [g('#837060', 3.3, 2.1, 2.8, 1.5, { tex: 'brickbuff', span: 1, sp: '#b7ab98' }), p('#837060', 'brickbuff'), lob('#6a5442'), 4],   // skyline photo: Southbridge Towers: brown brick, pale slabs under the windows
-    fulton1941: [g('#9c8d75', 3.1, 1.7, 2.9, 1.5, { tex: 'brickbuff', n: 2 }), p('#9c8d75', 'brickbuff'), lob('#8f7a58'), 5],   // skyline photo: yellow-tan brick, dark windows in pairs
+    bridge1: [g('#77604f', 3.3, 1.9, 2.8, 1.6, { tex: 'brickbuff' }), p('#77604f', 'brickbuff'), lob('#6a5442'), 4, { lines: [2.8, 0.42, p('#d3c6b0', 'stone')], strips: [[5, 71, '*', 0.2, 0.36, BKD, 0.12, 11], [5, 71, '*', 0.64, 0.8, BKD, 0.12, 11]] }],   // skyline photo: Southbridge Towers: brown brick, pale slabs under the windows
+    fulton1941: [g('#a89880', 3.1, 1.7, 2.9, 1.5, { tex: 'brickbuff', n: 2 }), p('#9c8d75', 'brickbuff'), lob('#8f7a58'), 5],   // skyline photo: yellow-tan brick, dark windows in pairs
     // the rest, by year and use (tools/landmarks/downtown/rest.py)
     pine18: [g('#b0a49d', 2.7, 1.2, 3.6, 2, { tex: 'brickbuff', px: 2 }), p('#b8afa6', 'stone'), lob('#b8afa6', 4.4), 9],   // photo: pinkish white brick, small single windows
     broadway343: rest('flats', '#b9ab95', 70),   // 343 Broadway, 2005: guess
@@ -479,7 +480,7 @@
     beaver76: rest('stone', '#92695a', 92),   // 76 Beaver Street, 1931: colour seen
     northend455: rest('flats', '#bab6a8', 42),   // 455 North End Avenue, 1998: colour seen
     lot: [g('#8f5a4c', 3.2, 2.1, 2.95, 1.8, { tex: 'brick', mu: '#d5d6d2' }), p('#cfc5b2', 'stone'), lob('#8f5a4c', 3.8), 4.6, { zones: [[17.5, 0], [1e3, g('#cfc5b2', 3.2, 2.1, 2.95, 1.8, { mu: '#e0e0da' })]], belt: [17.2] }],   // harbour photos: red brick, the upper storeys cream
-    front161: [v('#50545b', '#b4b7b6', 4.1, 2.9, { fh: 2.95, h: 2.2, sill: 0.4, n: 2, px: 2, jw: 2, jh: 1.5, mu: '#b4b7b6', dep: 0.2 }), p('#50545b'), lob('#50545b', 4.6), 5, { by: function (nx, nz, l, y) { return y > 28 && l > 15 ? 'w161' : null; }, maze: 1 }],   // photos: dark panels, strips of windows with pale slabs; the long walls blind and white, with grey lines like a maze
+    front161: [v('#50545b', '#b4b7b6', 4.1, 2.9, { fh: 2.95, h: 2.2, sill: 0.4, n: 2, px: 2, jw: 2, jh: 1.5, mu: '#b4b7b6', dep: 0.2 }), p('#50545b'), lob('#50545b', 4.6), 5, { by: function (nx, nz, l, y) { return y > 28 && l > 8 ? 'w161' : null; }, maze: 1 }],   // photos: dark panels, strips of windows with pale slabs; the long walls blind and white, with grey lines like a maze
     park19: [c('#c6c8c4', '#b4c4ca', { fh: 3.1, h: 2.5, sill: 0.3 }), p('#cfd0cb'), lob('#9da19f', 4), 7, { trays: [['s', 0.5, 7.6, 10, WH, 1], ['s', 0.5, 40.6, 11, WH, 3]] }],   // Observatory photo: slim, with white balconies up the front
     lotn2: rest('stone', '#c0b299', 59),   // no lot, year unknown: colour seen
     john24: rest('white', '#6b7376', 82),   // 24 John Street, 1952: colour seen
@@ -534,7 +535,7 @@
     john110: [c('#4f7fa8', '#a3c9e8', { fh: 3.1, h: 2.72, sill: 0.3, bay: 2.9, w: 2.78, mu: '#32475c' }), p('#2b2c2e'), lob('#2b2c2e', 3.2), 6, { trays: [[2, 0.02, 68, 7, p('#a8916f')], [1, 0.42, 58, 6, p('#a8916f')]], zones: [[24, c('#26282b', '#8fa6b4', { fh: 3.6, h: 3, sill: 0.35, bay: 1.6, w: 1.35, dep: 0.3, mu: '#26282b' })]] }],   // 7 Platt Street / 110 John Street, 2023: newer than the laser scan. Photos: a blue glass slab on a dark foot, stacks of sand-coloured balconies. Height from the storeys counted; on which side of the lot the slab stands is a guess
     lotn9: rest('brick', '#c0b299', 34),   // no lot, year unknown: colour seen
     lotn10: rest('brick', '#c0b299', 34),   // no lot, year unknown: colour seen
-    south80: rest('white', '#8d7763', 23),   // 80 South Street, 1950: colour seen
+    south80: [g('#b9ab8b', 3.4, 1.6, 3.9, 2.1, { tex: 'brickbuff', n: 1, py: 2 }), p('#b9ab8b', 'brickbuff'), lob('#a99c80', 4), 5],   // 80 South Street, 1950: colour seen
     duane27: rest('brick', '#cdcac0', 21),   // 27 Duane Street, 1937: colour seen
     lotn11: rest('brick', '#c0b299', 46),   // no lot, year unknown: colour seen
     lotn12: rest('brick', '#b09a80', 22),   // no lot, year unknown: guess
@@ -612,6 +613,7 @@
         [[[0, 0.9], [0.3, 0.9], [0.3, 0.8], [0.62, 0.8], [0.62, 0.95], [1, 0.95]], [[0, 0.6], [0.22, 0.6], [0.22, 0.72], [0.5, 0.72], [0.5, 0.5], [0.8, 0.5], [0.8, 0.66], [1, 0.66]], [[0.22, 0.6], [0.22, 0.38], [0.66, 0.38], [0.66, 0.28], [1, 0.28]], [[0, 0.22], [0.16, 0.22], [0.16, 0.12], [0.44, 0.12], [0.44, 0.26]], [[0.6, 0], [0.6, 0.14], [1, 0.14]]].forEach(function (q) { for (var u = 0; u + 1 < q.length; u++) { var x0 = (q[u][0] - 0.5) * (ml - 1), x1 = (q[u + 1][0] - 0.5) * (ml - 1), v0 = 30 + q[u][1] * 50, v1 = 30 + q[u + 1][1] * 50, w2 = 0.45; k.quad([Math.min(x0, x1) - w2, Math.min(v0, v1) - w2, 0.08], [Math.max(x0, x1) + w2, Math.min(v0, v1) - w2, 0.08], [Math.max(x0, x1) + w2, Math.max(v0, v1) + w2, 0.08], [Math.min(x0, x1) - w2, Math.max(v0, v1) + w2, 0.08], 'w161g'); } }); } k.at(); }
       (o.trays || []).forEach(function (t2) { var TP = L.wound(d.l[t2[5] || 1][2]), i0 = t2[0] === 's' ? 0 : t2[0] * 2, tb = 0; if (t2[0] === 's') for (var ti = 0; ti < TP.length; ti += 2) if (TP[ti] - TP[(ti + 2) % TP.length] > tb) { tb = TP[ti] - TP[(ti + 2) % TP.length]; i0 = ti; } var i1 = (i0 + 2) % TP.length, fx = TP[i1] - TP[i0], fz = TP[i1 + 1] - TP[i0 + 1], u;   // a stack of balconies: [which side, how far along it, from where up, how many]
         k.at(TP[i0] + fx * t2[1], TP[i0 + 1] + fz * t2[1], Math.atan2(fz, -fx)); for (u = 0; u <= t2[3]; u++) k.box(0, 0.5, 4.6, 4.2, t2[2] + u * 3.1, t2[2] + u * 3.1 + 0.3, t2[4], { under: true }); for (u = 0; u < t2[3]; u++) k.box(0, 0.5, 4.4, 4, t2[2] + u * 3.1 + 0.3, t2[2] + u * 3.1 + 1.35, t2[4], { plain: true }); k.at(); });
+      if (o.lines) { var lp = d.l[0][2]; for (var ly = d.l[0][0] + o.lines[0]; ly < d.l[0][1]; ly += o.lines[0]) k.prism(L.grow(L.wound(lp), 0.16), ly - o.lines[1] / 2, ly + o.lines[1] / 2, o.lines[2], { plain: true }); }
       (o.strips || []).forEach(function (z) { var Q = null; d.l.forEach(function (q) { if (z[0] + 1 >= q[0] && z[0] + 1 < q[1] && (!Q || Math.abs(L.area(q[2])) > Math.abs(L.area(Q)))) Q = q[2]; }); if (!Q) return; Q = L.wound(Q);   // [from y, to y, side n e s w or *, from, to (parts of the wall, from its uptown or west end), style, how far out]
         for (var i = 0; i < Q.length; i += 2) { var j = (i + 2) % Q.length, dx = Q[j] - Q[i], dz = Q[j + 1] - Q[i + 1], l = Math.hypot(dx, dz), ew = Math.abs(dz) > Math.abs(dx), sd = ew ? (dz > 0 ? 'e' : 'w') : dx > 0 ? 'n' : 's'; if (l < (z[7] || 14) || (z[2] !== '*' && z[2].indexOf(sd) < 0)) continue;
           var fl = (ew ? dz : dx) < 0, f0 = fl ? 1 - z[4] : z[3], f1 = fl ? 1 - z[3] : z[4], g2 = (f0 + f1) / 2, out = z[6] || 0.3; k.at(Q[i] + dx * g2, Q[i + 1] + dz * g2, Math.atan2(dz, -dx)); k.box(0, out - 0.4, l * (f1 - f0), 0.8, z[0], z[1], z[5]); } k.at(); });

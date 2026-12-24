@@ -42,7 +42,7 @@
   K.vest = function () { var p = G.player; if (K.tries() && p) p.armour = Math.max(p.armour || 0, 35 * Math.min(2, K.tries())); };      // (lost it here once already: something under the coat)
   K.mission = function (o) {
     var set = o.setup, clr = o.clear;
-    o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (!mm.step && G.player && G.player.cur && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); if (set) set(mm); };   // (nobody delivers soup with a pistol out)
+    o.setup = function (mm) { mm.said = {}; mm.cars = {}; mm.men = {}; mm.uses = []; mm.marks = []; mm.t = 0; K.now = mm; T.ready(o.id); if (!mm.step && G.player && G.player.cur && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); if (set) set(mm); pack(mm); };   // (nobody delivers soup with a pistol out)
     o.clear = function (mm) { if (clr) clr(mm || K.now); K.clear(mm || K.now); };
     // mm.retry: this step is the first of its run and not the mission's first, so the player comes from a checkpoint
     o.steps.forEach(function (s, i) {
@@ -58,7 +58,7 @@
     if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); K.shot(null); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = []; for (k in mm.heals) { var h = mm.heals[k]; if (h && !h.gone) { h.gone = true; if (h.g && h.g.parent) h.g.parent.remove(h.g); if (h.hl && h.hl.parent) h.hl.parent.remove(h.hl); } } mm.heals = null;
-    for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
+    unclothe(); for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
   };
   // ------------------------------------------------------------------ where
   function car() { var p = G.player; return p ? p.car || p.vehicle || null : null; }
@@ -272,6 +272,30 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     K.fade(function () { if (K.now !== mm) return; if (car()) K.halt(car()); trip({ x: x, y: at.y, z: z, yaw: a + Math.PI }, function () { soon(function () { if (K.now === mm && RP.Cam && RP.Cam.reset) { RP.Cam.reset(G.player); RP.Cam.yaw += side || 0.62; } }); }); }); if (m) m.yaw = a;   // (from the side, or you'd stand in front of them)
     return m;
   };
+  // Clothes for a part: a mission's wear(mm, step) says who has what on in which step ({ mara: { outfit: 'suit' } }, js/wear.js; a step by its id), so it is
+  // right after a retry and after switching too. What the player chose at the mirror comes back by itself: a step that doesn't name somebody, or the end
+  var BARE = { outfit: 'own', hat: null, mask: null, glasses: null };
+  function clothe(mm) {
+    var d = mm.def, p = G.player, st = d.steps[mm.step], w, k; if (!d.wear || !st || !p || !p.actor || !p.actor.wear) return; w = d.wear(mm, st.id) || {}; mm.worn = mm.worn || {};
+    function on(e, who) { var a = e && e.actor, c = w[who] || null, s = JSON.stringify(c); if (!a || !a.wear || a._story === s || !c && !a._story) return; a._story = c ? s : null; put(a, c); }
+    on(p, K.who()); for (k in mm.men) if (k === 'mara' || k === 'jonah') on(mm.men[k], k);
+  }
+  // their files on the way as soon as the mission begins, so nobody is seen changing
+  function pack(mm) { var d = mm.def || {}; if (!d.wear || !RP.Chars || !RP.Chars.fetchOutfit) return; d.steps.forEach(function (s) { var w = d.wear(mm, s.id) || {}, k; for (k in w) if (w[k] && w[k].outfit) RP.Chars.fetchOutfit(k, w[k].outfit).catch(function () {}); }); }
+  function put(a, c) {
+    var v = c && c.velvet, w = Object.assign({}, BARE, c), q; delete w.velvet; q = a.wear(w); if (q && q.then) q.then(function () { if (v && !a.gone && /suit/.test(a.body)) a.model.traverse(velvet); }).catch(function (e) { console.error(e); }); if (!c && RP.Locker) RP.Locker.person(a);
+  }
+  // the suit nobody has ever bought: the same one, with its dark cloth in green (the shirt, the skin and the shoes keep their own)
+  var GREEN = {};
+  function velvet(o) {
+    if (!o.isSkinnedMesh || !/^(Body|LOD\d)$/.test(o.name) || !o.material || !o.material.onBeforeCompile) return; var m = o.material, c = GREEN[m.uuid]; if (m.velvet) return;
+    if (!c) {
+      c = GREEN[m.uuid] = m.clone(); c.velvet = true; c.userData = m.userData; c.defines = m.defines; c.customProgramCacheKey = function () { return m.customProgramCacheKey() + ' velvet'; };
+      c.onBeforeCompile = function (sh, r) { m.onBeforeCompile.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', 'if (vMat.x < 0.5 && vRestY > 0.085) { float l = dot(diffuseColor.rgb, vec3(0.3, 0.6, 0.1)); diffuseColor.rgb = mix(vec3(0.014, 0.078, 0.036) * (0.5 + l * 10.0), diffuseColor.rgb, smoothstep(0.10, 0.22, l)); }\n#include <roughnessmap_fragment>'); };
+    }
+    o.material = c;
+  }
+  function unclothe() { var a = G.player && G.player.actor; if (a && a._story && a.wear) { a._story = null; put(a, null); } }
   // ------------------------------------------------------------------ talk, prompts, marks
   K.say = function (mm, scene, o) { o = o || {}; var then = o.then; o.then = function (y) { mm.said[scene] = true; if (then) then(y); }; if (!T.S[mm.id + '/' + scene]) { console.error('[story] no scene ' + scene); o.then(false); return null; } return T.play(mm.id + '/' + scene, o); };
   K.once = function (mm, scene, o) { mm.begun = mm.begun || {}; if (mm.begun[scene]) return false; mm.begun[scene] = true; K.say(mm, scene, o); return true; };
@@ -362,7 +386,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); spare(mm); wreck(mm, dt); seats(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); clothe(mm); spare(mm); wreck(mm, dt); seats(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

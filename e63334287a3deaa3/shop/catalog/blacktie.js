@@ -1,5 +1,6 @@
 // Agent 00X: priced looks, not on sale yet. The game loads this file and draws every one (blacktie/locker.js); `live`
-// below is the one switch (see lockerkit.js). The looks earned by playing are in blacktie/locker.js, never here.
+// below is the one switch (see lockerkit.js).
+// The second row of each slot, from 61, was earned by playing until 24 December 2026; now every look comes only out of the drops.
 // The price rows are in dollars (which game they follow is in ../PRICING.md).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
   game: 'blacktie', name: 'Agent 00X', prefix: 'bt', bench: 'usd',
@@ -22,6 +23,10 @@
       ' | e: Sunset Mirror #FF7A45 #B0308E | l: Golden Rims #FFC93C #3A2410'],
     ['car', 'Spider paints',
       'c: Cream Roadster #EFE3C4 #7A4A2A, Harbour Blue #2F6FA8 #E9E2CF | u: Racing Green #14502F #EFE3C4 | r: Two-Tone Regatta #1C2E5A #EFE7D6' +
-      ' | e: Midnight Silver #C9D1DB #1B2450 | l: Golden Riviera Cruiser #FFC93C #FFF6E0']
+      ' | e: Midnight Silver #C9D1DB #1B2450 | l: Golden Riviera Cruiser #FFC93C #FFF6E0'],
+    ['suit', 'Suits', 'e: Ghost Grey #AEB6BF #59626D | l: Bureau Black #16171B #A01C2A | e: Lemon Grove #59613A #E9CF3F, Terracotta #87402A #E9E4D8', 61],
+    ['finish', 'Gun finishes', 'u: Field Bronze #A9713B #5A6136 | r: Quiet Work #1B1C1E #C9CDD2, Verdigris #5FA08C #4A3020', 61],
+    ['shades', 'Sunglasses', 'r: Marksman Amber #FFB02E #17181A | e: Clean Hands #F4F4F1 #BFD0DC | r: Harbour Red #D8232A #4A3F3F', 61],
+    ['car', 'Spider paints', 'r: Coast Road Rally #F6F4EE #C8202A | e: Chequered Flag #7A1218 #F4F4F1 | u: Unmarked #7C8288 #4C5157 | r: Coral Coast #FF7A62 #F6F1E8', 61]
   ]
 });

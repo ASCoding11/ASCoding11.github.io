@@ -8,9 +8,9 @@ import { place } from '../parts.mjs';
 export const KINDS = {};
 const PI = Math.PI, A = (B, w, h, d, r, m, x, y, z, near, yaw = 0, pitch = 0) => B.rbox(w, h, d, r, m, place(x, y, z, yaw, pitch), near ? 2 : 1);
 
-// ------------------------------------------------------------------ the Duchess: Marlow Duchess, 1964: long, flat-sided, a formal roof
+// ------------------------------------------------------------------ the Duchess: Tarrow Duchess, 1964: long, flat-sided, a formal roof
 KINDS.duchess = Object.assign({
-  name: 'Marlow Duchess', color: '#17382c', any: true, W: 1.92, H: 1.385, wb: 2.92, nose: 0.92, tail: 1.38, R: 0.345, wide: 0.195, arch: 0.372, track: 1.60, flare: 0.006, midZ: -0.5, yf: 0.62, yr: 0.66, k: { ws: 0.06, bl: 0.05, f: 0.028, r: 0.028, st: 0.035, roof: 0.09 }
+  name: 'Tarrow Duchess', color: '#17382c', any: true, W: 1.92, H: 1.385, wb: 2.92, nose: 0.92, tail: 1.38, R: 0.345, wide: 0.195, arch: 0.372, track: 1.60, flare: 0.006, midZ: -0.5, yf: 0.62, yr: 0.66, k: { ws: 0.06, bl: 0.05, f: 0.028, r: 0.028, st: 0.035, roof: 0.09 }
 }, shape({
   w: 0.95, noseK: 0.36, tailK: 0.34, crown: 0.030, crest: 0.010, plan: [[-3.0, 0.925], [-2.0, 0.945], [0, 0.95], [1.4, 0.945], [2.1, 0.930], [2.5, 0.900]],
   side: [[0.19, 0.09], [0.26, 0.040, 0.02], [0.36, 0.018, 0.03], [0.55, 0.004, 0.08], [0.80, 0.006, 0.05], [[[-3, 0.895], [2.6, 0.875]], 0, 0.010], [[[-3, 0.925], [2.6, 0.905]], 0.020, 0.012], [[[-3, 0.985], [2.6, 0.955]], 0.085, 0.03], [1.2, 0.34]],

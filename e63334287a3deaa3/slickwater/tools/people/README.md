@@ -74,3 +74,7 @@ Shaders: `ready` in `js/chars.js` builds what a body needs as soon as it is load
 Necks, collars and long hair (version 12): `build.py` gives the lower edge of every neck a hem of 35 mm inside the clothes (a collar that stood off the neck showed the street through the gap); `pack.mjs` `meet()` lights
 neck and chest from one soft field, so the crossing of the two skins draws no line; `vneck=1` in `who.py` recolours the foot of a deep neckline too. `groom.py` cuts loose hair to a hem line, and `_mat.w` = .5 on a hair card
 means long hair: `js/chars.js` then lets its strands end near the end of the card. **Models built before version 12 must not be mixed with this shader.**
+
+Far shapes (version 13): `pack.mjs` `bare()` leaves out what lies wholly under other cloth before the lighter shapes are thinned (trousers came through a jacket); `js/crowd.js` `shell()` keeps the hair outside the skull and gives it lighter
+and darker locks. The crowd's one buffer needs about 3500 points a body and grows if it must: full, it throws, and the whole crowd is switched off. `tests/nan-check.js` checks that, and that no body draws a pixel that is not a
+number (the glow makes a white ball of it). **Run it after every change to the models.**

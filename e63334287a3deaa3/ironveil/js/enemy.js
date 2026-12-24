@@ -514,6 +514,7 @@
       HV.set(0, 0, 0).applyMatrix4(this.b.chest.matrixWorld); this.cx = HV.x; this.cz = HV.z; this.ctop = Math.max(this.y + 0.9, this.hy - 0.2);
     }
     shoot(d) {
+      EN.firedT = MO.time;      // (somebody fires at YOU: the HUD's 'Under fire')
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45 - this.low(), mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
       let p = MO.clamp(T.acc.near - d * T.acc.perM, T.acc.min, T.acc.max) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? T.first : 1) * T.accK[wk(this)] * (MO.diffK || 1) * this.shaken(); this.first = false;
       if (this.sharp && (P.speed > 4.5 || P.speed < 1 && P.crouchK < 0.4 && P.proneK < 0.4 && Math.hypot(MO.level.exit.x - P.pos.x, MO.level.exit.z - P.pos.z) < 8)) p = Math.max(p, (this.kind === 's' ? 0.55 : 0.75) * (MO.diffK || 1));      // (sharp: a guard who is waiting for you, mission 3: running straight at him in the open makes you easy to hit, not hard, and so does standing upright at the way out while he shoots)
