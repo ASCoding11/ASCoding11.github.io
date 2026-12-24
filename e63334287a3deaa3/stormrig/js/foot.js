@@ -3,7 +3,8 @@
  * carrying a stolen part back in both arms. Light gives Kit away (P.lit, from the baked lamps and the guards' own), noise
  * does too: every sound Kit makes goes out as an SR.emit('noise', where, how far it carries).
  *
- *   P = SR.Foot({ body: 'kit' }) · P.place(x, y, z, yaw) · P.carry(suit part names | null) · P.crouch · P.lit · P.bench(on)
+ *   P = SR.Foot({ body: 'kit' }) · P.place(x, y, z, yaw) · P.carry(suit part names | null) · P.sling(a thing for the back | null) · P.crouch · P.lit · P.bench(on)
+ *   P.rush: how much of the running speed is left with both arms full (.70 if nothing is said)
  */
 (function () {
   'use strict';
@@ -34,7 +35,7 @@
       if (hit('jump') && S.rollT <= 0 && !P.carrying && S.bench < .1 && wl > .1) { S.rollT = .58; S.rollD.copy(v0).normalize(); actor.move('roll', { speed: 1.05 }); P.noiseAt(4); snd('whooshS', { vol: .35 }); }
       if (S.rollT > 0) { S.rollT -= dt; var rk = 5.6 * M.smooth(S.rollT / .58 * 2.2); P.vel.x = S.rollD.x * rk; P.vel.z = S.rollD.z * rk; bodyYaw = P.yaw = M.dampAngle(P.yaw, Math.atan2(S.rollD.x, S.rollD.z), 16, dt); }
       else {
-        var top = (P.crouch ? TF.sneak : run ? TF.run : TF.walk) * (P.carrying ? P.crouch ? .9 : run ? .70 : .85 : 1) * (S.aim > .3 ? .55 : 1) * (P.auto && P.auto.speed || 1); v0.multiplyScalar(wl > 0 ? top * (P.auto ? 1 : 1) : 0); v1.set(v0.x - P.vel.x, 0, v0.z - P.vel.z); var ac = (wl > .05 ? TF.accel : TF.decel) * dt, dl = v1.length(); if (dl > ac) v1.multiplyScalar(ac / dl); P.vel.x += v1.x; P.vel.z += v1.z;
+        var top = (P.crouch ? TF.sneak : run ? TF.run : TF.walk) * (P.carrying ? P.crouch ? .9 : run ? P.rush || .70 : .85 : 1) * (S.aim > .3 ? .55 : 1) * (P.auto && P.auto.speed || 1); v0.multiplyScalar(wl > 0 ? top * (P.auto ? 1 : 1) : 0); v1.set(v0.x - P.vel.x, 0, v0.z - P.vel.z); var ac = (wl > .05 ? TF.accel : TF.decel) * dt, dl = v1.length(); if (dl > ac) v1.multiplyScalar(ac / dl); P.vel.x += v1.x; P.vel.z += v1.z;
       }
       if (Math.abs(P.vel.x) + Math.abs(P.vel.z) > .001) { // nobody walks off an edge, or down a bank into deep water (W.deep, from the chapter): slide along it instead
         var x0 = P.pos.x, z0 = P.pos.z, drop = function () { var y = W.ground(P.pos.x, P.pos.z, P.pos.y, .5).y; return !S.fall && y < P.pos.y - .5 || !!W.deep && y < P.pos.y && W.deep(P.pos.x, P.pos.z, y); }; W.move(P.pos, P.vel.x * dt, P.vel.z * dt, .28, P.crouch ? 1.1 : 1.72);
@@ -64,6 +65,8 @@
     P.carry = function (part) { // { mesh, hold } an object to hold: its origin in its middle, +Z away from the chest; hold: see carryPose
       if (P.carrying && P.carrying.mesh.parent) P.carrying.mesh.parent.remove(P.carrying.mesh); P.carrying = part; if (part) { SR.R.scene.add(part.mesh); S.carryK = 0; S.aim = 0; }
     };
+    // On the back, by its strap: the hands stay free. at: where its middle goes, in the body's own frame when it stands straight (x to the left, y up from the floor, z ahead); turn: about the way up
+    var slung = null; P.sling = function (m, at, turn) { if (slung) slung.removeFromParent(); slung = m; if (!m) return; m.position.set(at[0], at[1] - 1.322, at[2] + .02); m.rotation.set(0, turn || 0, 0); actor.bones.spine_03.add(m); };
     // about to throw: the arm goes back past the ear with the bolt in it
     var inHand = null;
     function cock(dt) {
@@ -93,7 +96,7 @@
       if (!P.camMode) Cam.mode = S.bench > .5 ? 'bench' : aiming ? 'throw' : P.crouch ? 'sneak' : 'foot'; Cam.look = aiming ? .7 : 1; SR.R.speed = M.damp(SR.R.speed, 0, 6, dt);
     };
     actor.onStep = function (s, at, sp) { if (P.spd < .3) return; var r = P.crouch ? NZ.sneak : P.spd > 3.2 ? NZ.run : NZ.walk; if (P.carrying) r *= P.crouch ? 1.1 : 1.35; P.noiseAt(r, P.pos); if (SR.Audio) { var fl = W.floor(at.x, at.y + .4, at.z); SR.Audio.play('step' + (S.surface ? S.surface(at, fl) : 'Stone'), { vol: P.crouch ? .10 : P.spd > 3.2 ? .5 : .27, rate: M.rnd(.92, 1.08) }); } };
-    P.dispose = function () { P.carry(null); F.drop(dim); if (inHand) SR.R.scene.remove(inHand); actor.dispose(); };
+    P.dispose = function () { P.carry(null); P.sling(null); F.drop(dim); if (inHand) SR.R.scene.remove(inHand); actor.dispose(); };
     return P;
   };
 })();

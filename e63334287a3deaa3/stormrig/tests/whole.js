@@ -92,6 +92,7 @@ const state = () => {
   for (; ;) {
     await page.evaluate('__play(5)'); const r = await page.evaluate(state), key = [r.id, r.goal, r.scene, r.at, r.cp].join('|');
     if (r.err) { say('ERROR', r.err); break; }
+    if (r.id > +Z) { say('chapter', Z, 'has run straight on into', r.id, '| down', r.downs, '|', r.memory); break; }   // (chapter 1 has no end card)
     if (key !== last) { say('chapter', r.id, 'at', r.t, 's, save point', r.cp + (r.scene ? ' [scene]' : ''), '|', r.goal || '-', '| hp', r.hp, 'at', r.pos, '| down', r.downs); last = key; same = 0; }
     else if (++same > (r.id === 5 ? 60 : 42)) { say('STUCK', JSON.stringify(r)); await page.evaluate('__look()'); await shot('stuck'); process.exitCode = 1; break; }
     if (r.at === 'end') {

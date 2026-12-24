@@ -161,7 +161,7 @@
       var s = P.suit, a, b, c, d, fl = { k: 0 }; P.noLamp = true; P.pose = 'stand'; P.steam = .1; lamps(.10); L.solid.gate.off = false;
       a = man('lampman', .1, 1.1, { hush: true, yaw: -HPI, lampLen: 8 }); b = man('hand', -1.2, 3.9, { hush: true, yaw: -HPI }); c = man('hand', -.4, 5.4, { hush: true, yaw: -HPI - .3 }); d = man('lampman', -.2, 2.9, { hush: true, yaw: -HPI, lampLen: 8 }); var four = [a, b, c, d], e = man('hand', .75, 2.0, { hush: true, yaw: -HPI, hatch: true }), late = [[-8.35, -5.6], [-8.75, -7.1], [-8.95, -8.8]].map(function (q) { return man('hand', q[0], q[1], { hush: true, yaw: 0 }); }), all = four.concat(e, late);
       SR.fade(1, .01); yield* scene(function* () {
-        SR.Hud.card('Chapter 2', 'Boiling Point', 4); yield .6; SR.fade(0, 1.6); drift(vec(1.35, 1.95, 3.5), vec(.75, 1.8, 3.3), vec(-7, 1.3, 2.7), vec(-7, 1.4, 2.8), 6, 44); a.go(-2.3, 1.5, 1.0, .2); d.go(-2.6, 3.1, 1.0, .2); yield .9; b.go(-3.2, 4.4, 1.0, .2); yield say('c2_01'); yield .4; shot(vec(-5.5, 1.62, .9), vec(-7.45, 1.56, 3.0), 36); yield .7; yield say('c2_02');
+        yield .3; SR.fade(0, 1.2); drift(vec(1.35, 1.95, 3.5), vec(.75, 1.8, 3.3), vec(-7, 1.3, 2.7), vec(-7, 1.4, 2.8), 6, 44); a.go(-2.3, 1.5, 1.0, .2); d.go(-2.6, 3.1, 1.0, .2); yield .9; b.go(-3.2, 4.4, 1.0, .2); yield say('c2_01'); yield .4; shot(vec(-5.5, 1.62, .9), vec(-7.45, 1.56, 3.0), 36); yield .7; yield say('c2_02');
         // fire, needle, lamp
         shot(vec(-6.05, 1.18, 3.55), vec(-7.3, 1.28, 2.95), 32); s.want.door = .8; at('forge', P.cpos); tween(1.1, function (k) { P.steam = .1 + .75 * k; fl.k = k; }); yield 1.0; shot(vec(-5.5, 1.75, 2.1), vec(-7.3, 1.86, 3.0), 30); yield .35; P.noLamp = false; snd('lampOn'); snd('whistle', { rate: 1.05 }); Cam.shake(.3); F.glow(P.cpos.x + .4, P.cpos.y + .8, P.cpos.z, 1.6, [6, 4, 2], .2); yield .9;
         four.forEach(function (m) { m.a.flinch(1, 0, .6); m.go(m.pos.x + 1.6, m.pos.z, 2.4, .2); }); shot(vec(-1.4, .55, 4.6), vec(-7.0, 1.5, 2.9), 46); P.pose = null; P.auto = { x: 0, y: 0, to: vec(-5.0, 0, 2.0) }; yield 1.15; P.auto = null; yield say('c2_03'); lamps(1, .8);
@@ -175,7 +175,7 @@
       if (SR.Audio) SR.Audio.through('mor', 'pipe'); say('c2_04'); say('c2_05'); yield .3; [[10.6, 8.4, 5.0, 1.2], [9.4, 9.6, 5.6, 2.8]].forEach(function (q) { man('hand', q[0], q[1], { hush: true, yaw: Math.PI }).go(q[2], q[3], 4.4, .3); });   // two come running round the corner to see
       yield .3;
       var g = L.dyn.gate, q = sturdy(L.solid.gate, 2, { dent: function (k) { shudder(g, 1.6); g.position.x = 1.75 + .16 * k; g.rotation.z = -.05 * k; }, go: function (d) { fly('gate', P1.copy(d).multiplyScalar(17).setY(4.5), { ws: 2.6 }); men.forEach(function (m) { m.o.hush = false; }); } });
-      goal('Go through the gate', vec(1.75, 1.4, 2)); P.give('charge'); SR.Hud.tip('Hold {sprint} and go forward to charge. The gate will not mind', 9); yield q; SR.Hud.tip(null); SR.Hud.unmark('goal'); SR.Menu.checkpoint(1);
+      goal('Go through the gate', vec(1.75, 1.4, 2)); P.give('charge'); SR.Hud.tip('Hold {sprint} and go forward to charge. The gate will not mind', 9); yield q; SR.Hud.tip(null); SR.Hud.unmark('goal'); SR.Hud.card('Chapter 2', 'Boiling Point', 3.6); SR.Menu.checkpoint(1); SR.after(5, function () { SR.Menu.told(1); });   // (chapter 1 runs straight into this one: the name comes when the Kettle walks out)
     }
 
     // ---- the haulage way: rivets, then the hook

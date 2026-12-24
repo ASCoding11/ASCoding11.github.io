@@ -48,7 +48,8 @@
   MP.steer = function (dt) {
     var sp = 0, dir = this.yaw; v0.set(0, 0, 0);
     if (this.path && this.stag <= 0) {
-      var p = this.path[this.pi], dx = p.x - this.pos.x, dz = p.z - this.pos.z, d = Math.hypot(dx, dz); if (d < (this.pi < this.path.length - 1 ? .45 : this.nearD)) { this.pi++; if (this.pi >= this.path.length) { this.path = null; this.dest = null; } } else { v0.set(dx / d, 0, dz / d); sp = this.moveS * (this.a.sc || 1); if (this.pi === this.path.length - 1) sp = Math.min(sp, .5 + d * 3); }
+      var p, dx, dz, d; while (this.path) { p = this.path[this.pi]; dx = p.x - this.pos.x; dz = p.z - this.pos.z; d = Math.hypot(dx, dz); if (d >= (this.pi < this.path.length - 1 ? .45 : this.nearD)) break; if (++this.pi >= this.path.length) { this.path = null; this.dest = null; } }
+      if (this.path) { v0.set(dx / d, 0, dz / d); sp = this.moveS * (this.a.sc || 1); if (this.pi === this.path.length - 1) sp = Math.min(sp, .5 + d * 3); }
     }
     // keep out of each other's way
     var ox = 0, oz = 0; for (var i = 0; i < G.actors.length; i++) { var b = G.actors[i]; if (b === this || !b.pos || !b.a || b.rag || !b.alive) continue; var ex = this.pos.x - b.pos.x, ez = this.pos.z - b.pos.z, e = ex * ex + ez * ez; if (e < .8 && e > 1e-5 && Math.abs(this.pos.y - b.pos.y) < 1.2) { e = Math.sqrt(e); ox += ex / e * (.9 - e) * 2.4; oz += ez / e * (.9 - e) * 2.4; } }
