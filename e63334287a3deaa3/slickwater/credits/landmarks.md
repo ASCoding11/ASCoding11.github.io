@@ -39,6 +39,7 @@
 - Its round wall, roof, glass escalator towers, the wing toward Seventh Avenue and the block on Eighth Avenue: outlines and heights read off the public laser scan of 2017 (NOAA data set 9306, public domain); colours of roof and walls from the State's aerial photographs.
 - The 48 dark slabs with a light behind every gap, the glowing ring under the rim, the boards, doors and what the walls are made of: looked up in three open street photographs of 11 September 2018 on [Panoramax](https://panoramax.ign.fr/) (IGN, Licence Ouverte / etalab-2.0; pictures 666e8d34, d3c04d8a and 78e789b0). Facts only: no picture is in the game, and the boards carry our own adverts.
 - What stands on the roof in detail, the lobby and the sides toward 31st and 33rd Street that no photo shows are our guess.
+- Its Eighth Avenue side (curved glass walls, the lounge under the blue band, the theatre's block of panels, the boards, the station's doors): photographs on [Wikimedia Commons](https://commons.wikimedia.org/) in the category "Madison Square Garden (exterior)" (2024-05-20 16 39 50 and 16 40 55, 2025-05-14-Madison-Square-Garden, Madison Square Garden 2026, Madison Square Garden April 2022, Exterior of Madison Square Garden October 27 2024 no. 06 and 09, Madison Square Garden (MSG) - Full and - Hulu Theater, Coach USA Olympia Trails 4574), free licences; only looked at, nothing copied. Every height and curve there is from the laser scan of 2017. The names on the signs are ours.
 
 ## The United Nations' edge and the US Mission (unsite.js, midtown.js)
 

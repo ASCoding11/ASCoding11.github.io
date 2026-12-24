@@ -26,6 +26,7 @@
 {"area": "chelsea", "name": "The copper towers", "at": [1640, 1.7, 800, 50, 40]},
 {"area": "chelsea", "name": "Waterside from the river", "at": [2130, 12, 1470, 270, 14]},
 {"area": "midtown west", "name": "The Garden and Penn Station", "at": [18, 1.7, 1041, 274, 12]},
+{"area": "midtown west", "name": "The Garden from the steps on Eighth Avenue", "at": [-312, 3, 968, 114, 9]},
 {"area": "midtown west", "name": "Hudson Yards", "at": [-962, 1.7, 1008, 213, 19]},
 {"area": "midtown west", "name": "Rockefeller Plaza", "at": [575, 1.7, -364, 270, 10]},
 {"area": "midtown west", "name": "57th Street, Billionaires' Row", "at": [36, 1.7, -1773, 180, 12]},
