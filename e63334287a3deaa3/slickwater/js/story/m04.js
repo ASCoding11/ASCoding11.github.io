@@ -7,6 +7,17 @@
   function pete(mm) { var v = K.car(mm, 'tail', 'bastionVan', mm.petePos || K.curb({ x: 1985, z: 4440 }), '#8d9094'); K.person(mm, 'pete', { x: v.pos.x, z: v.pos.z }, 'guard'); mm.men.pete.car = v; return v; }
   function follow(mm) { return K.drive(mm, mm.cars.tail, mm.tail = { to: function () { return K.car0() || RP.G.player; }, near: 13, speed: 9.5, wild: 0.2, trail: true }); }
 
+  // turning round in a narrow street takes him half a minute of kerb. If nobody is looking, he has managed it after five seconds
+  function turned(mm, dt, v, far) {
+    var d = v.driven, c = RP.R && RP.R.camera, near = mm.nose && Math.hypot(v.pos.x - mm.nose.x, v.pos.z - mm.nose.z) < 5;
+    if (!d || !d.P || mm.lost || mm.tail.pause > 0 || far < 18 || !near) { mm.nose = { x: v.pos.x, z: v.pos.z }; mm.noseT = 0; return; }
+    if ((mm.noseT += dt) < 5) return;
+    if (c && c.matrixWorld) { var e = c.matrixWorld.elements; if ((v.pos.x - e[12]) * -e[8] + (v.pos.z - e[14]) * -e[10] > -2) return; }   // (in front of the camera: no tricks)
+    var i = Math.min(d.P.length - 4, d.i + 2); if (i < 0) return; var x = d.P[i], z = d.P[i + 1];
+    if ((RP.Vehicles.list || []).some(function (o) { return o !== v && Math.hypot(o.pos.x - x, o.pos.z - z) < 6; })) return;
+    K.put(v, { x: x, z: z, yaw: Math.atan2(d.P[i + 2] - x, d.P[i + 3] - z) }); mm.nose = null; mm.noseT = 0;
+  }
+
   K.mission({
     id: 'slow-tail', num: 4, title: 'Slow Tail', kind: 'story', who: 'jonah', giver: 'odell', at: 'diner', needs: ['wedding-cake'], pay: 1200,
     people: ['fenn', 'nell', 'nym22', 'sentry'],
@@ -30,6 +41,7 @@
             if (mm.farT > 4) { mm.lost = true; mm.losses++; K.halt(v); K.say(mm, 'lost'); K.mark(mm, 'pete', function () { return v.pos; }, 'Pete', 'van'); }
           } else if (far < 32) { mm.lost = false; K.unmark(mm, 'pete'); follow(mm); mm.stall = mm.t + 25; K.bark('found'); }
           if (!mm.lost) { if (mm.t > mm.stall && far < 45) { mm.stall = mm.t + 46 + (mm.losses % 3) * 5; mm.tail.pause = 5.5; if (!T.busy(1)) K.say(mm, 'stall'); } else if (!T.busy(0)) K.say(mm, 'pete'); }
+          turned(mm, dt, v, far);
           var on = -1; SPOTS.forEach(function (s, i) {
             if (mm.heard[i] >= NEED) return; d = Math.hypot(v.pos.x - s.x, v.pos.z - s.z); if (d > EAR || mm.lost) return; on = i; mm.heard[i] += dt;
             if (mm.heard[i] >= NEED) { K.unmark(mm, 'ear' + i); mm.done = (mm.done || 0) + 1; K.say(mm, mm.done > 2 ? 'spot3' : 'near' + i, { prio: 2, then: function () { if (mm.done >= 3) mm.found = true; } }); }
