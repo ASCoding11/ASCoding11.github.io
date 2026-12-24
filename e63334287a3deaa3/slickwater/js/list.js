@@ -183,6 +183,7 @@
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
       city/landmarks/sixthavenue
+      city/landmarks/sidestreets
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
