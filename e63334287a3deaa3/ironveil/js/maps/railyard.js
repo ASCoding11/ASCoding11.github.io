@@ -336,6 +336,7 @@
       if (st.hissT <= 0) { st.hissT = 5 + Math.random() * 5; if (!st.blown) MO.audio.play('fuse', { x: s.cyl[0].x, y: 1, z: s.cyl[0].z, vol: 0.45, pitch: 0.55 }); }
       const g = L.mg[0].s; if (g && g.alive && g.mg && !st.mgSaid && !st.blown && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the engine end, right down that lane! Use the sleeper piles and the gaps.', 4.5); }
     },
+    get cpHint() { return MO.mission.state_().blown ? 'Keep low along the north wall: they look the wrong way half the time.' : ''; },      // (from the second fall after the blast on: shooting your way out is the hard way, and nobody who doesn't know that should be stuck here)
     get cpLine() { const M = MO.mission; return M.done >= 3 && M.state_().blown ? 'You come back in just after the blast.' : M.done ? 'You go back in from your last charge.' : 'You go back in from inside the wall.'; }, startLine: 'You go back in from the gardens.',
     doneLine: 'The fuel train burned until morning. Whatever tanks were waiting for it are going nowhere.'
   });
