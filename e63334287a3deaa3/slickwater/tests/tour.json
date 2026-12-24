@@ -753,5 +753,11 @@
 {"area": "midtown west", "name": "Lincoln Center from Columbus Avenue", "at": [-545, 2.4, -1488, 270, 6]},
 {"area": "midtown west", "name": "Lincoln Center, the pool and the grove", "at": [-655, 3, -1552, 275, 4]},
 {"area": "midtown west", "name": "The natural history museum from the air", "at": [-300, 90, -2560, 320, -25]},
+{"area": "midtown east", "name": "The brick palace of the racquet players, Park and 52nd", "at": [905, 1.7, -603, 270, 14]},
+{"area": "midtown east", "name": "Lexington's way into the station: canopies, rods and rats", "at": [1050, 1.7, 96, 235, 20]},
+{"area": "midtown east", "name": "Second Avenue, where the bridge begins", "at": [1420, 1.7, -1138, 55, 4]},
+{"area": "midtown east", "name": "The tennis bubble under the bridge", "at": [1776, 1.7, -1132, 40, 5]},
+{"area": "midtown east", "name": "Park and 53rd, piers of pale metal", "at": [884, 1.7, -630, 40, 38]},
+{"area": "midtown east", "name": "Lexington and 44th, teal glass and a flared crown", "at": [1044, 1.7, 150, 60, 42]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

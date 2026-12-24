@@ -278,7 +278,7 @@
   });
 
   // ------------------------------------------------------------------ 550 Madison (1984): the pink cupboard with the broken pediment
-  S('pink', { kind: 1, bay: 2.55, fh: 4.0, w: 1.35, h: 2.35, sill: 0.85, n: 1, dep: 0.4, px: 1, py: 1, tex: 'stone', wall: '#b89a88', mu: '#4b4642', jw: 1.27, jh: 0.8, bl: 0.35, e: 1.4, rough: 0.6 }); S('pinkT', { span: 1, w: 1.5, sp: '#7e6a60', jw: 0 }, 'pink'); S('pinkP', { kind: 0 }, 'pink'); S('pinkS', { jw: 0, jh: 0 }, 'pinkP');
+  S('pink', { kind: 1, bay: 2.55, fh: 4.0, w: 1.35, h: 2.35, sill: 0.85, n: 1, dep: 0.4, px: 1, py: 1, tex: 'stone', wall: '#a8978a', mu: '#4b4642', jw: 1.27, jh: 0.8, bl: 0.35, e: 1.4, rough: 0.6 }); S('pinkT', { span: 1, w: 1.5, sp: '#7e6a60', jw: 0 }, 'pink'); S('pinkP', { kind: 0 }, 'pink'); S('pinkS', { jw: 0, jh: 0 }, 'pinkP');
   L.add('madison550', {
     x: 710, z: -842, near: 210, local: true, high: 60, cut: [[694.1, -847.2, 3]],
     shell: function (k) {
