@@ -297,6 +297,7 @@
       city/landmarks/lowereastnorfolk
       city/landmarks/lowereastbroadway
       city/landmarks/lowereasteighteenth
+      city/landmarks/lowereastseward
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
