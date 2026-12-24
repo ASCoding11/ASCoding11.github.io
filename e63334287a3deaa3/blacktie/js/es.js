@@ -53,6 +53,7 @@
     'He saw you come up the steps. Next time stay low, and wait until he turns his back.': 'Te vio subir los escalones. La próxima vez ve agachado y espera a que te dé la espalda.',
     'More of them in the garden. They can\'t see through smoke: throw it, then cross.': 'Hay más en el jardín. No ven a través del humo: lánzalo y cruza.',
     'He is right on top of the tower. Step back a good way and you will have a shot at him.': 'Está en lo alto de la torre. Aléjate bastante y podrás dispararle.',
+    'Goals and medals: {a} of {b}': 'Metas y medallas: {a} de {b}',
     'Take cover beside the archway': 'Cúbrete junto al arco',
     'Go up to the wall and press Q. Hold the right mouse button to lean out and aim.': 'Acércate al muro y pulsa Q. Mantén el botón derecho del ratón para asomarte y apuntar.',
     'Go up to the wall and press RB. Hold LT to lean out and aim.': 'Acércate al muro y pulsa RB. Mantén LT para asomarte y apuntar.',

@@ -155,6 +155,17 @@ run({
     });
     ok(r.on === 1 && !r.lines.length && r.kept[1] === 'goal on', 'kept after a reload, and a later run that breaks it says nothing and takes nothing', r); ok(!r.locker && !/locker|\blooks?\b/i.test(r.words), 'no word of looks to somebody who can’t see the Locker');
   },
+  // the total on the title and the missions page: read from the save, never written to it
+  async total(b) {
+    const p = await open(b, { w: 390, h: 844, touch: true }), r = await p.evaluate(() => {
+      const $ = id => document.getElementById(id), out = [], all = () => { let n = 0; for (const m in RP.Goals.list) n += RP.Goals.list[m].length; return n + 3 * RP.missions.order.filter(i => RP.missions.list[i].job).length; };
+      const see = () => { RP.showScreen('title'); $('btnPlay').click(); return [RP.Goals.total(), $('tally').textContent]; };
+      RP.save.goals = {}; RP.save.done = {}; out.push(see()); const m = Object.keys(RP.Goals.list)[0], j = RP.missions.list[RP.missions.order.filter(i => RP.missions.list[i].job && !RP.missions.list[i].more)[0]];
+      RP.save.goals[m] = [RP.Goals.list[m][0].id, 'nonsense']; RP.save.done[j.id] = { done: true, best: j.medals[1] }; const was = JSON.stringify(RP.save); out.push(see()); out.push([all(), JSON.stringify(RP.save) === was]);
+      RP.save.done[j.id] = { done: true }; RP.save.goals[m] = 'broken'; out.push(see()); return out;
+    });
+    ok(r[0][0][0] === 0 && r[0][0][1] === r[2][0], 'nothing yet, of every goal and three medals a job', r); ok(r[1][0][0] === 3 && r[1][1] === 'Goals and medals: 3 of ' + r[2][0], 'one goal and a silver medal make three', r[1]); ok(r[2][1], 'the save is only read', r[2]); ok(r[3][0][0] === 0, 'a damaged save counts as nothing', r[3]);
+  },
   async looks(b) {
     const p = await open(b), r = await p.evaluate(() => { const K = RP.Locker.kit, L = RP.Goals.list; RP.save.goals = {}; Object.keys(L).forEach(k => { RP.save.goals[k] = L[k].map(g => g.id); }); RP.save.done = { 'job-sprint': { done: true, best: 1 }, 'job-high': { done: true, best: 1 }, 'job-launch': { done: true, best: 1 } }; K.sync(); return { e: K.state().e, n: (K.cfg.earned || []).length }; });
     ok(!r.e.length && !r.n, 'every goal and medal gives no look', r);
