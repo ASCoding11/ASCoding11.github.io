@@ -218,7 +218,11 @@ real ones in the public domain (`CREDITS.md`).
     painting, Undo is only named while it can still help, and any click of the mouse ends touch mode on a laptop
     with a touch screen; whoever stands where the player wants to walk steps aside (`aside()` in `js/crowd.js`), and
     just out of the cell a guard in the way walks on while the top line says “They let you go”, and the camera
-    beside a doorway stays under the wall over it (`low()` in `js/museum.js`). `tests/taps.js` opens and shuts
+    beside a doorway stays under the wall over it (`low()` in `js/museum.js`).
+    At closing time with nothing stolen the guard's card says that the three are safe (and that the thief got away,
+    or that one of the two is in the cell). An older call to a room ends as soon as a clue names another
+    (`heard()`); at an arrest the two stand apart and the camera goes round to the side (`apart()`). Held sideways,
+    a phone shows the whole plan on the map page (`drawMap()`). `tests/taps.js` opens and shuts
     everything on a phone (friends, locker, map, paintings page, Change character) with real taps only. It also taps
     through every button of those pages (the Locker's own buttons excepted) and insists that each can be reached.
 

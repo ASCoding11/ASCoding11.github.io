@@ -546,6 +546,10 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
           <div class="range"><input type="range" id="sens" min="0.3" max="2.5" step="0.05" value="1"><output id="sensOut" for="sens">1.00</output></div>
         </div>
         <div class="field">
+          <label class="label" for="vol">Sound volume</label>
+          <div class="range"><input type="range" id="vol" min="0" max="100" step="5" value="80"><output id="volOut" for="vol">80</output></div>
+        </div>
+        <div class="field">
           <label class="label" for="gfx">Graphics</label>
           <select id="gfx" style="font:inherit;padding:8px 10px;border-radius:8px;max-width:100%">
             <option value="auto">Pretty (eases off by itself if frames drop)</option>
@@ -630,6 +634,8 @@ body.touch.mbar #topc{top:calc(58px + env(safe-area-inset-top,0px))}
       <p class="lede" id="pauseMsg">The storm keeps moving while you're away.</p>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost-btn" id="toolsPause" type="button" hidden>Creative tools</button><button class="ghost-btn" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost-btn" id="keysPause" type="button">Controls</button><button class="ghost-btn" id="endMode" type="button" hidden>End for everyone</button><button class="ghost-btn" id="leave" type="button">Leave</button></div>
       <p class="msg" id="inviteMsg"></p>
+      <div class="field"><label class="label" for="volP">Sound volume</label>
+        <div class="range"><input type="range" id="volP" min="0" max="100" step="5" value="80"><output id="volPOut" for="volP">80</output></div></div>
       <label class="check"><input type="checkbox" id="showFacesP" checked> Show other players’ drawn faces</label>
       <label class="check"><input type="checkbox" id="editReleaseP" checked> Edit on release</label>
       <div data-lang-toggle style="margin-top:12px"></div>
@@ -2355,7 +2361,7 @@ function mpBreak(P,fx,by,whole){
   if(P.runs)for(const g of P.runs){g.dirty=true;runBuild(g)}
   shardsOff(P);if(!whole)shardsFor(P);
   _mc.set((P.min[0]+P.max[0])/2,(P.min[1]+P.max[1])/2,(P.min[2]+P.max[2])/2);
-  if(fx){const big=Math.max(P.max[0]-P.min[0],P.max[1]-P.min[1],P.max[2]-P.min[2])>2.5;debris(_mc,P.hex,big?12:6);sfxBreak(1/(1+camera.position.distanceTo(_mc)*.07))}
+  if(fx){const big=Math.max(P.max[0]-P.min[0],P.max[1]-P.min[1],P.max[2]-P.min[2])>2.5;debris(_mc,P.hex,big?12:6);sndAt(_mc);sfxBreak(1/(1+camera.position.distanceTo(_mc)*.07));sndAt()}
   if(by&&by.alive&&P.hv){by.mats=Math.min(MAX_MATS,by.mats+P.hv*2);if(by===player)hint2(T('+{n} scrap',{n:P.hv*2}),'#f2d29b')}
   // whatever stood on it settles: chests and loot drop to what's under them now
   for(const c of chests)if(c.y>terrainH(c.x,c.z)+.05&&c.x>P.min[0]-1&&c.x<P.max[0]+1&&c.z>P.min[2]-1&&c.z<P.max[2]+1&&c.y>=P.min[1]-.2&&c.y<=P.max[1]+.6){c.y=groundAt(c.x,c.z,c.y-.01);drawChest(c)}
@@ -2520,7 +2526,7 @@ function openChest(c,fromNet){
   if(!c||!c.present||c.open)return false;
   c.open=true;drawChest(c);
   for(const it of chestLoot(c))addItem(it);
-  sfxChest(1/(1+camera.position.distanceTo(_p.set(c.x,c.y,c.z))*.05));
+  sndAt(_p.set(c.x,c.y,c.z));sfxChest(1/(1+camera.position.distanceTo(_p)*.05));sndAt();
   return true;
 }
 
@@ -2718,7 +2724,7 @@ function removePiece(pc,fx){
   pieces.delete(pc.key);skirtDrop(pc);dropShape(pc);pops.delete(pc);pieceInst[pc.kind].n--;
   if(pc.parts){partList.splice(partList.indexOf(pc),1);pc.parts=null;partDirty=true}else instOut(pc);
   bdGone.set(pc.key,performance.now());bdDirty=true;
-  if(fx){const c=pieceCentre(pc.spec);debris(c,LX&&pc.bs?LX.bsCol(pc.bs):0xc7955a,10);sfxBreak(1/(1+camera.position.distanceTo(c)*.07))}
+  if(fx){const c=pieceCentre(pc.spec);debris(c,LX&&pc.bs?LX.bsCol(pc.bs):0xc7955a,10);sndAt(c);sfxBreak(1/(1+camera.position.distanceTo(c)*.07));sndAt()}
 }
 function pieceCentre(s){const b=pieceBox(s);return new V3((b.min[0]+b.max[0])/2,(b.min[1]+b.max[1])/2,(b.min[2]+b.max[2])/2)}
 function clearPieces(){closeEdit();for(const pc of [...pieces.values()])removePiece(pc,false);bdGone.clear();bdDirty=true}
@@ -2780,7 +2786,7 @@ function tryBuild(s,owner,quiet,oid){
   const pc=makePiece(s,oid||(owner?(owner===player?myId():owner.id):null));if(!pc)return false;
   clearBodies(pc);
   if(!quiet&&!RM){pc.pop=0;pops.add(pc);redraw(pc);buildDust(s,false)}
-  if(!quiet)sfxBuild(owner===player?1:1/(1+camera.position.distanceTo(pieceCentre(s))*.08));
+  if(!quiet){const c=pieceCentre(s),own=owner===player;sndAt(own?null:c);sfxBuild(own?1:1/(1+camera.position.distanceTo(c)*.08));sndAt()}
   return true;
 }
 // Change a piece's shape to ed (0: whole again). Refused if no tile would be left. Tiles that come back can land on a
@@ -2792,7 +2798,7 @@ function editPiece(pc,ed,quiet,en){
   if(ed===pc.ed)return true;
   shapePiece(pc,ed);clearBodies(pc);
   if(!quiet&&!RM){pc.pop=.55;pops.add(pc);redraw(pc);buildDust(pc.spec,true)}
-  if(!quiet)sfxBuild(1/(1+camera.position.distanceTo(pieceCentre(pc.spec))*.08));
+  if(!quiet){const c=pieceCentre(pc.spec);sndAt(c);sfxBuild(1/(1+camera.position.distanceTo(c)*.08));sndAt()}
   return true;
 }
 const ghostMat=new THREE.MeshBasicMaterial({color:0x8fe8ff,transparent:true,opacity:.28,depthWrite:false});
@@ -4415,8 +4421,9 @@ function muzzleFlash(e,p,dir,wid){
     if(wid!=='sg'&&wid!=='sr'&&wid!=='hc'&&!vmf)shell(e,wid)}
 }
 // the pump and the bolt being worked a moment after the shot (and the case that comes out), heard by anyone near
-function gunAct(e,kind){const d=e===player?0:camera.position.distanceTo(e.pos);if(d>50)return;const v=1/(1+d*.08);
-  if(kind==='pump'){sfxPump(v,0);shell(e,'sg')}else if(kind==='pump2')sfxPump(v,1);else if(kind==='bolt'){sfxBolt(v,0);shell(e,'sr')}else sfxBolt(v,1)}
+function gunAct(e,kind){const d=e===player?0:camera.position.distanceTo(e.pos);if(d>50)return;const v=1/(1+d*.08);sndAt(e===player?null:e.pos);
+  if(kind==='pump'){sfxPump(v,0);shell(e,'sg')}else if(kind==='pump2')sfxPump(v,1);else if(kind==='bolt'){sfxBolt(v,0);shell(e,'sr')}else sfxBolt(v,1);
+  sndAt()}
 const BIT_CAP=220;
 const bitMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:0xffffff}),BIT_CAP);bitMesh.frustumCulled=false;bitMesh.setColorAt(0,new THREE.Color(1,1,1));bitMesh.count=0;scene.add(bitMesh);
 const bits=[];
@@ -4436,7 +4443,7 @@ const CB_FX={wood:{c:[0xb07a45,0xd9b07a,0x8a5a32],n:7,sp:4.5,sz:.07,fl:[0xfff0c8
 // what a ray hit is made of: a build is planks, the ground dirt, a map piece what it was built from (MATK)
 function hitMat(hit,pt){if(!hit)return null;if(hit.kind==='ent')return 'body';if(hit.kind==='piece'){const pc=hit.piece;return LX&&pc&&pc.bs?LX.bsMat(pc.bs):'wood'}if(hit.ground)return 'dirt';const P=mpAt(hit.s,pt);return P?P.mt:'stone'}
 // p: the point, d: the swing's direction (chips come back off the face), v: how loud (1 for your own)
-function cbImpact(p,mt,d,v){const F=CB_FX[mt]||CB_FX.stone,near=p.distanceToSquared(camera.position)<1600;sfxCb(mt,v);if(!near)return;
+function cbImpact(p,mt,d,v){const F=CB_FX[mt]||CB_FX.stone,near=p.distanceToSquared(camera.position)<1600;sndAt(v<1?p:null);sfxCb(mt,v);sndAt();if(!near)return;
   if(F.fl)flash(p,null,F.fl[0],F.fl[1],F.hot?.1:.08);
   const n=gfxPref==='fast'||touchUI?Math.ceil(F.n*.6):F.n;
   for(let i=0;i<n;i++){const v_=new V3(-d.x*F.sp+(Math.random()-.5)*F.sp,F.sp*(.25+Math.random()*.6),-d.z*F.sp+(Math.random()-.5)*F.sp);
@@ -4529,10 +4536,18 @@ function updateDnums(dt){
 }
 
 /* ---------- sound (Web Audio, made on the spot) ---------- */
-let AC=null,master=null,noiseBuf=null;
+// The mix: every sound goes into sfxBus or (wind, storm, thunder, the plane) ambBus, both into master (your volume),
+// then a limiter, so a big fight gets dense instead of crackling. The limiter only acts on the loudest peaks; browsers
+// add their own make-up gain to it, which LIM_FIX takes off again, so one shot is as loud as it always was.
+let AC=null,master=null,sfxBus=null,ambBus=null,noiseBuf=null;
+let vol=parseFloat(store.get('vol','0.8'));if(!(vol>=0&&vol<=1))vol=.8;
+const LIM_FIX=.82,volGain=()=>vol*vol*.78;   // (squared, so the whole slider does something; .8 is the loudness the game always had)
 function initAudio(){
   if(AC){if(AC.state==='suspended')AC.resume();return}
-  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=volGain();
+    const lim=AC.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.12;
+    const fix=AC.createGain();fix.gain.value=LIM_FIX;master.connect(lim);lim.connect(fix);fix.connect(AC.destination);
+    sfxBus=AC.createGain();sfxBus.connect(master);ambBus=AC.createGain();ambBus.connect(master);
     noiseBuf=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}
 }
 // A budget of sound nodes: a big fight or a building coming down can ask for hundreds at once, and building that many
@@ -4540,12 +4555,25 @@ function initAudio(){
 // Your own hit, hurt and pick-up sounds always play (vKeep).
 let vSlot=-1,vUsed=0,vKeep=false;
 function voice(vol){if(!AC)return false;const sl=Math.floor(AC.currentTime*20);if(sl!==vSlot){vSlot=sl;vUsed=0}if(!vKeep&&vUsed>=14&&(vol<.3||vUsed>=22))return false;vUsed++;return true}
+// Where a sound comes from. sndAt(point) before a sound and sndAt() after it: it is panned to that side of the camera, and
+// far-off or behind you it is duller, so you can tell where a fight is. Your own sounds (no point) stay in the middle.
+// The nodes are made once for each event, and only if one of its voices really plays.
+let vAt=false,vOut=null,vSide=0,vCut=0,vR=1;   // (PAN_UP: panning takes 3 dB off a sound straight ahead; this gives it back)
+const PAN_UP=1.3;
+function sndAt(p){vOut=null;vAt=false;if(!p||!AC||!AC.createStereoPanner)return;
+  const m=camera.matrixWorld.elements,c=camera.position,dx=p.x-c.x,dy=p.y-c.y,dz=p.z-c.z,d=Math.hypot(dx,dy,dz);if(!(d>.5))return;
+  const back=(dx*m[8]+dy*m[9]+dz*m[10])/d;   // 1 right behind the camera, -1 straight ahead
+  vSide=clamp((dx*m[0]+dy*m[1]+dz*m[2])/d,-1,1)*.85*Math.min(1,d/6);vCut=15000/(1+d*.025)*(1-.45*Math.max(0,back)*Math.min(1,d/6));vAt=true}
+function sOut(){if(!vAt)return sfxBus;if(vOut)return vOut;const pn=vOut=AC.createStereoPanner();pn.pan.value=vSide;
+  if(vCut<11000){const f=AC.createBiquadFilter();f.type='lowpass';f.Q.value=.5;f.frequency.value=vCut;pn.connect(f);f.connect(sfxBus)}else pn.connect(sfxBus);return pn}
+// a sound made over and over is a touch different every time
+function vary(k){vR=1+(Math.random()*2-1)*k}
 // dl: start this many seconds from now; f1: the filter sweeps to this frequency over the sound
-function burst(type,freq,vol,dur,q,dl,f1){if(!AC||vol<.005||!voice(vol))return;const t=AC.currentTime+(dl||0);const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);if(q)f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+dur+.02)}
-function tone(type,f0,f1,vol,dur,dl){if(!AC||vol<.005||!voice(vol))return;const t=AC.currentTime+(dl||0);const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02)}
+function burst(type,freq,vol,dur,q,dl,f1){if(!AC||vol<.005||!voice(vol))return;const t=AC.currentTime+(dl||0);const s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;const f=AC.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq*vR,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1*vR,t+dur);if(q)f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vAt?vol*PAN_UP:vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(sOut());s.start(t,Math.random()*.4);s.stop(t+dur+.02)}
+function tone(type,f0,f1,vol,dur,dl){if(!AC||vol<.005||!voice(vol))return;const t=AC.currentTime+(dl||0);const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0*vR,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1*vR),t+dur);const g=AC.createGain();g.gain.setValueAtTime(vAt?vol*PAN_UP:vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(sOut());o.start(t);o.stop(t+dur+.02)}
 // Ten shots you can tell apart with your eyes shut, all toy pops and thumps: each is a burst of filtered noise (the
 // crack, often swept downward so it has a tail), a falling tone (the thump) and sometimes a small ring or click on top.
-function sfxShot(id,v){
+function sfxShot(id,v){vary(.045);v*=.93+Math.random()*.14;
   if(id==='pi'){burst('highpass',1700,.3*v,.06);tone('sine',330,90,.24*v,.07);tone('square',1500,700,.04*v,.02)}                              // a sharp little pap
   else if(id==='hc'){burst('lowpass',2400,.62*v,.24,0,0,420);tone('sine',155,40,.5*v,.24);tone('triangle',640,210,.09*v,.1)}                 // a deep boom with a ring
   else if(id==='sm'){burst('bandpass',3200,.3*v,.05,1.2);tone('square',250,100,.06*v,.045)}                                                  // light and quick: tk tk tk
@@ -4557,10 +4585,11 @@ function sfxShot(id,v){
   else if(id==='sr'){burst('highpass',2400,.46*v,.05);burst('lowpass',1600,.6*v,.75,0,0,170);tone('sine',102,29,.6*v,.34)}                   // a crack and a long rolling tail
   else if(id==='ss'){burst('highpass',3000,.36*v,.04);burst('lowpass',2700,.42*v,.3,0,0,380);tone('sine',195,55,.4*v,.16)}                   // a lighter, higher snap
   else if(id==='cb')sfxSwoosh(v,.085);
-  else{burst('bandpass',900,.3*v,.1,2)}}
+  else{burst('bandpass',900,.3*v,.1,2)}
+  vR=1}
 // working the weapon: the pump (back, then forward), the bolt (up and back, then home), the stages of a reload, a swap, an empty click
-function sfxPump(v,n){burst('bandpass',n?2100:1500,.34*v,.06,2.2);tone('square',n?240:170,n?150:110,.05*v,.05)}
-function sfxBolt(v,n){burst('bandpass',n?2000:2700,.3*v,.045,4);tone('square',n?700:950,n?520:720,.045*v,.035)}
+function sfxPump(v,n){vary(.05);burst('bandpass',n?2100:1500,.34*v,.06,2.2);tone('square',n?240:170,n?150:110,.05*v,.05);vR=1}
+function sfxBolt(v,n){vary(.05);burst('bandpass',n?2000:2700,.3*v,.045,4);tone('square',n?700:950,n?520:720,.045*v,.035);vR=1}
 function sfxReload(k,v){vKeep=v>=1;
   if(k==='out'){burst('bandpass',1800,.2*v,.05,2);tone('square',620,400,.07*v,.05)}
   else if(k==='in'){burst('bandpass',1300,.26*v,.06,2);tone('square',480,760,.08*v,.05)}
@@ -4571,8 +4600,8 @@ function sfxReload(k,v){vKeep=v>=1;
   vKeep=false}
 function sfxSwitch(gun){burst('bandpass',gun?2800:1800,.16,.05,3);tone('triangle',gun?520:380,gun?720:300,.06,.05)}
 function sfxDry(){tone('square',900,700,.07,.035);burst('bandpass',3000,.08,.02,4)}
-function sfxBuild(v){burst('bandpass',700,.35*v,.08,2);tone('sine',140,60,.35*v,.1)}
-function sfxBreak(v){burst('lowpass',900,.5*v,.3)}
+function sfxBuild(v){vary(.05);burst('bandpass',700,.35*v,.08,2);tone('sine',140,60,.35*v,.1);vR=1}
+function sfxBreak(v){vary(.05);burst('lowpass',900,.5*v,.3);vR=1}
 function sfxHit(head){vKeep=true;tone('square',head?1500:1050,head?1700:1000,.07,.06);vKeep=false}
 function sfxHurt(){vKeep=true;tone('sine',90,40,.5,.25);burst('lowpass',500,.25,.15);vKeep=false}
 function sfxChest(v){tone('triangle',520,1040,.14*v,.25);tone('triangle',780,1560,.1*v,.3)}
@@ -4592,24 +4621,24 @@ function sfxCb(mt,v){vKeep=v>=1;const r=.94+Math.random()*.12;
 // Landing from the sky: a soft thump (heavier straight from the skydive) and a ring of dust kicked out from the feet;
 // the glider opening: a rising whoosh of cloth and a snap as it fills. Heard and seen by anyone close.
 function touchDown(e,hard){const d=camera.position.distanceTo(e.pos);if(d>45)return;const v=e===player?1:1/(1+d*.08);
-  vKeep=e===player;burst('lowpass',hard?520:720,(hard?.5:.3)*v,.18,0,0,170);tone('sine',hard?95:125,40,(hard?.42:.22)*v,.14);burst('bandpass',2300,.06*v,.05,2);vKeep=false;
+  sndAt(e===player?null:e.pos);vKeep=e===player;burst('lowpass',hard?520:720,(hard?.5:.3)*v,.18,0,0,170);tone('sine',hard?95:125,40,(hard?.42:.22)*v,.14);burst('bandpass',2300,.06*v,.05,2);vKeep=false;sndAt();
   if(RM||d>35)return;const n=gfxPref==='fast'||touchUI?7:12,wet=e.pos.y<SEA_Y-.05;   // (in the sea: a splash instead)
   for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.5,sp=1.1+Math.random()*1.1,y0=wet?SEA_Y+.02:e.pos.y+.05;bit(_p.set(e.pos.x+Math.cos(a)*.22,y0,e.pos.z+Math.sin(a)*.22),
     wet?new V3(Math.cos(a)*sp*.6,1.6+Math.random()*1.6,Math.sin(a)*sp*.6):new V3(Math.cos(a)*sp,.2+Math.random()*.45,Math.sin(a)*sp),wet?(i%2?0xeaf8ff:0xbfe6f5):(i%2?0xcfc2a4:0xb9aa8a),wet?.06+Math.random()*.05:.09+Math.random()*.07,.45+Math.random()*.25,wet?9:-.3)}}
-function gliderOut(e){const d=camera.position.distanceTo(e.pos);if(d>50)return;const v=e===player?1:1/(1+d*.07);vKeep=e===player;
-  burst('bandpass',360,.42*v,.26,1.1,0,1700);burst('lowpass',900,.26*v,.12,0,.05);tone('sine',72,140,.26*v,.12,.04);burst('highpass',2600,.16*v,.05,0,.11);vKeep=false}
+function gliderOut(e){const d=camera.position.distanceTo(e.pos);if(d>50)return;const v=e===player?1:1/(1+d*.07);sndAt(e===player?null:e.pos);vKeep=e===player;
+  burst('bandpass',360,.42*v,.26,1.1,0,1700);burst('lowpass',900,.26*v,.12,0,.05);tone('sine',72,140,.26*v,.12,.04);burst('highpass',2600,.16*v,.05,0,.11);vKeep=false;sndAt()}
 // the bar cutting the air on the way down (every swing, hit or miss), timed to the strike
 function sfxSwoosh(v,dl){burst('bandpass',650,.2*v,.14,1.4,dl,2800)}
 function sfxStorm(){burst('lowpass',300,.18,.4)}
 function sfxThunder(v){if(v<.05||!AC||!voice(v))return;   // a long low rumble: the short noise buffer, looped and filtered
   const t=AC.currentTime,s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(260,t);f.frequency.exponentialRampToValueAtTime(60,t+1.8);
-  const g=AC.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.7*v,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+2);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+2.05);tone('sine',70,34,.3*v,.9)}
+  const g=AC.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.7*v,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+2);s.connect(f);f.connect(g);g.connect(ambBus);s.start(t);s.stop(t+2.05);tone('sine',70,34,.3*v,.9)}
 // wind and rain while you're out in the storm: one looping noise source whose volume follows how far into it you are
 let humGain=null,humK=-1;
 function stormHum(k){
   if(!AC)return;k=Math.round(k*20)/20;if(k===humK)return;humK=k;
   if(!humGain){if(!k)return;try{const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v+=(Math.random()*2-1-v)*.12;d[i]=v*(1-Math.abs(i/d.length*2-1)*.0)}
-      const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1400;humGain=AC.createGain();humGain.gain.value=0;s.connect(f);f.connect(humGain);humGain.connect(master);s.start()}catch(e){humGain=null;return}}
+      const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1400;humGain=AC.createGain();humGain.gain.value=0;s.connect(f);f.connect(humGain);humGain.connect(ambBus);s.start()}catch(e){humGain=null;return}}
   humGain.gain.setTargetAtTime(k*.5,AC.currentTime,.25);
 }
 // the rush of air while you fall (and, quieter, glide): the same kind of loop, lighter and higher
@@ -4617,7 +4646,7 @@ let windGain=null,windKq=-1,windF=null;
 function windHum(k,f){
   if(!AC)return;k=Math.round(k*20)/20;if(windF&&f)windF.frequency.setTargetAtTime(f,AC.currentTime,.4);if(k===windKq)return;windKq=k;
   if(!windGain){if(!k)return;try{const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=b.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v+=(Math.random()*2-1-v)*.35;d[i]=v}
-      const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=windF=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.6;windGain=AC.createGain();windGain.gain.value=0;s.connect(f);f.connect(windGain);windGain.connect(master);s.start()}catch(e){windGain=null;return}}
+      const s=AC.createBufferSource();s.buffer=b;s.loop=true;const f=windF=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.6;windGain=AC.createGain();windGain.gain.value=0;s.connect(f);f.connect(windGain);windGain.connect(ambBus);s.start()}catch(e){windGain=null;return}}
   windGain.gain.setTargetAtTime(k*.16,AC.currentTime,.3);
 }
 
@@ -4627,7 +4656,7 @@ function windHum(k,f){
 let droneGain=null,droneF=null,droneV=-1;
 function planeDrone(v,f){
   if(!AC)return;v=Math.round(v*200)/200;if(v===droneV)return;droneV=v;
-  if(!droneGain){if(!v)return;try{droneGain=AC.createGain();droneGain.gain.value=0;droneF=AC.createBiquadFilter();droneF.type='lowpass';droneF.Q.value=.8;droneF.frequency.value=f;droneF.connect(droneGain);droneGain.connect(master);
+  if(!droneGain){if(!v)return;try{droneGain=AC.createGain();droneGain.gain.value=0;droneF=AC.createBiquadFilter();droneF.type='lowpass';droneF.Q.value=.8;droneF.frequency.value=f;droneF.connect(droneGain);droneGain.connect(ambBus);
       for(const [hz,ty,gv] of [[46,'sawtooth',.42],[46.8,'sawtooth',.38],[92.5,'square',.08],[139,'triangle',.16]]){const o=AC.createOscillator();o.type=ty;o.frequency.value=hz;const gg=AC.createGain();gg.gain.value=gv;o.connect(gg);gg.connect(droneF);o.start()}
       const s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;const nf=AC.createBiquadFilter();nf.type='bandpass';nf.frequency.value=620;nf.Q.value=.5;const ng=AC.createGain();ng.gain.value=.5;s.connect(nf);nf.connect(ng);ng.connect(droneF);s.start()}
     catch(e){droneGain=null;return}}
@@ -5240,7 +5269,7 @@ function resolveShot(shooter,w,r,rays,color){
     if(w.falloff)dmg*=res.t<6?1:Math.max(.3,1-(res.t-6)/22);
     else if(w.fall&&res.t>w.fall[0])dmg*=Math.max(w.fall[1],1-(res.t-w.fall[0])/(w.range-w.fall[0])*(1-w.fall[1]));
     const cv=w===CROW?(shooter===player?1:1/(1+camera.position.distanceTo(end)*.06)):0;
-    if(res.hit.kind==='ent'){const hx=res.hit.ent.sh>0?0x5cc6ff:res.hit.ent.hex||0xffffff;if(w===CROW)setTimeout(()=>{hitPop(end,hx,false);sfxCb('body',cv)},SWING_HIT);else hitPop(end,hx,res.hit.head);const a=entAcc.get(res.hit.ent)||{d:0,head:false,pt:end};a.d+=dmg*(res.hit.head&&w!==CROW?w.head:1);a.head=a.head||res.hit.head;entAcc.set(res.hit.ent,a)}
+    if(res.hit.kind==='ent'){const hx=res.hit.ent.sh>0?0x5cc6ff:res.hit.ent.hex||0xffffff;if(w===CROW)setTimeout(()=>{hitPop(end,hx,false);sndAt(cv<1?end:null);sfxCb('body',cv);sndAt()},SWING_HIT);else hitPop(end,hx,res.hit.head);const a=entAcc.get(res.hit.ent)||{d:0,head:false,pt:end};a.d+=dmg*(res.hit.head&&w!==CROW?w.head:1);a.head=a.head||res.hit.head;entAcc.set(res.hit.ent,a)}
     else{if(w===CROW){const mt=hitMat(res.hit,arr(end)),d=ry.d.clone();setTimeout(()=>cbImpact(end,mt,d,cv),SWING_HIT)}else spark(end);const sdm=w===CROW?CROW.build:w.sd*(1+.07*(r|0))*(dmg/wDmg(w,r));   // structure damage, with the same falloff
       if(res.hit.kind==='piece')pcAcc.set(res.hit.piece,(pcAcc.get(res.hit.piece)||0)+sdm);
       else{const mp=mpAt(res.hit.s,arr(end));if(mp)mpAcc.set(mp,(mpAcc.get(mp)||0)+sdm)}
@@ -5323,7 +5352,7 @@ function shootFrom0(e,w,r,camF,cp,ads,color){
   }
   const res=resolveShot(e,w,r,rays,color);
   if(w!==CROW)muzzleFlash(e,mz,rays[0].d,w.id);else{e.kick=1;e.kj=0;e.swAt=performance.now()}
-  sfxShot(w.id,e===player?1:1/(1+camera.position.distanceTo(mz)*.05));
+  sndAt(e===player?null:mz);sfxShot(w.id,e===player?1:1/(1+camera.position.distanceTo(mz)*.05));sndAt();
   if(w===CROW){e.swHit=!!res.hit;if(e===player&&res.hit)shakeAt=performance.now()+SWING_HIT}   // the swing holds at contact on a hit, and your camera is nudged then (see SWING)
   const ev={k:'s',w:w.id,r:r|0,o:arr(mz).map(r2),e:w===CROW?[]:res.ends.map(v=>arr(v).map(r1))};
   if(res.pd.length)ev.pd=res.pd;if(res.md.length)ev.md=res.md;if(res.hs.length)ev.hs=res.hs;
@@ -5950,10 +5979,10 @@ function handleEvent(from,e){
         // where their bar lands isn't sent, so it is worked out here from where they are and look (only for the effect)
         if(actor.alive&&actor.pos.distanceToSquared(camera.position)<1600){const d=fwdOf(actor.yaw,actor.pitch),mz=muzzleOf(actor),r=raycast(arr(mz),arr(d),CROW.range,actor,true);
           if(r.hit){const p=mz.addScaledVector(d,r.t),mt=hitMat(r.hit,arr(p)),v=1/(1+camera.position.distanceTo(p)*.06);actor.swHit=true;
-            setTimeout(()=>{if(mt==='body'){hitPop(p,0xffffff,false);sfxCb('body',v)}else cbImpact(p,mt,d,v)},SWING_HIT)}}}
+            setTimeout(()=>{if(mt==='body'){hitPop(p,0xffffff,false);sndAt(p);sfxCb('body',v);sndAt()}else cbImpact(p,mt,d,v)},SWING_HIT)}}}
       const tp=actor&&o.distanceToSquared(actor.pos)<9?gunTip(actor,String(e.w)):null,vo=tp?tp.clone():o;   // drawn from the end of their barrel when they are in view
       if(Array.isArray(e.e))for(const p of e.e.slice(0,12))if(Array.isArray(p)){const v=new V3(+p[0],+p[1],+p[2]);if([v.x,v.y,v.z].every(isFinite)){addTracer(vo,v,0xffb08a,String(e.w));spark(v);if(!fd){fd=v.clone().sub(o).normalize();muzzleFlash(actor,o,fd,String(e.w))}}}
-      sfxShot(String(e.w),1/(1+camera.position.distanceTo(o)*.05));
+      sndAt(o);sfxShot(String(e.w),1/(1+camera.position.distanceTo(o)*.05));sndAt();
     }
     // builds (pd) and map pieces (md) at the health the shooter reports, the lowest wins, but no lower than one shot of
     // that weapon could take them from here
@@ -7443,7 +7472,7 @@ function animModel(e,dt){
     else if(gk==='hc'){y-=.03*sm;rx+=.7*sm;rz+=.35*sm;y-=.03*bump(.3,.08);y+=.03*bump(.85,.06)}                                         // muzzle up, cylinder out
     else if(gk==='sr'){y-=.05*sm;rx-=.18*sm;rz+=.5*sm;y-=.03*bump(.5,.07);z+=.05*bump(.88,.06)}
     else{y-=.07*sm;rx-=.42*sm;rz+=.5*sm;y-=.04*bump(.24,.07);y+=.035*bump(.6,.06);z+=.05*bump(.87,.06)}                                // magazine out, magazine in, rack
-    while((e.rlS|0)<st.length&&p>=st[e.rlS|0][0]){const d=e===player?0:camera.position.distanceTo(e.pos);if(d<40)sfxReload(st[e.rlS|0][1],1/(1+d*.1));e.rlS=(e.rlS|0)+1}
+    while((e.rlS|0)<st.length&&p>=st[e.rlS|0][0]){const d=e===player?0:camera.position.distanceTo(e.pos);if(d<40){sndAt(d?e.pos:null);sfxReload(st[e.rlS|0][1],1/(1+d*.1));sndAt()}e.rlS=(e.rlS|0)+1}
   }else if(e.useT>0&&!hh)y-=.14;
   // just taken out: it swings up from below
   if(u.sw>0){u.sw=Math.max(0,u.sw-dt*4.5);if(!RM){const q=u.sw*u.sw;y-=q*.3;rx-=q*.9}}
@@ -7832,6 +7861,9 @@ async function quickMatch(){
   finally{busy(false)}
 }
 const sensEl=$('sens');
+function setVol(v){vol=clamp(v,0,1);for(const k of ['vol','volP']){$(k).value=Math.round(vol*100);$(k+'Out').textContent=Math.round(vol*100)}store.set('vol',vol);if(master)master.gain.setTargetAtTime(volGain(),AC.currentTime,.02)}
+for(const k of ['vol','volP']){$(k).addEventListener('input',()=>setVol($(k).value/100));$(k).addEventListener('change',()=>{initAudio();sfxPick()})}   // (let go and it plays one sound, to judge by)
+setVol(vol);
 {const ge=$('gfx');ge.value=gfxPref;ge.addEventListener('change',()=>{gfxPref=ge.value==='fast'?'fast':'auto';store.set('gfx',gfxPref);store.set('light',0);if(gfxPref==='auto'){fxTier=1;fxMax=2}})}
 function setSens(v){sens=v;sensEl.value=v;$('sensOut').textContent=v.toFixed(2);store.set('sens',v)}
 for(const el of [$('editRelease'),$('editReleaseP')]){el.checked=editRelease;el.addEventListener('change',()=>setEditRelease(el.checked))}
@@ -8123,7 +8155,7 @@ if(navigator.webdriver)window.__dz={get state(){return state},get online(){retur
   fire(){const w=heldW(player),s=heldItem(player);updateCamera(0);playerShoot();if(s&&w)s.n=w.mag;player.cd=0},
   draws(){return renderer.info.render.calls},
   setNoRender(v){window.__noRender=!!v},onNode,updateRemotes,renderOnce(){piecesTick(0);mpFlush();syncLimbs();drawScene()},get fxTier(){return fxTier},set fxTier(v){fxTier=v},get lookKey(){return lookKey},mpieces,mpBreak,mpSetHp,resetMap,mpAt,allRuns,brokenBits,applyBits,sendEv,get brokenN(){return brokenN},hash,setMapV(v){mapV=v},get mapV(){return mapV},mapSize:MAP,ICONS,paintControl,get mapBg(){if(!mapBg)buildMapBg();return mapBg},removePiece,wallSpec,pushOut,SPEED,AIR,BODY:{R,H},buildings,rampIn,updateBots,updatePlayer,
-  GUN_GEO,GUN_TIP,GUN_OCT,RTAG,RET,SNIPER_RET,SCOPE,killFeed,MAT,gunIM,itemIM,flashes,trs,bits,animModel,gunTip,startReload,tickWeapon,sfxShot,sfxReload,sfxPump,sfxBolt,sfxSwitch,isADS,KICK,
+  GUN_GEO,GUN_TIP,GUN_OCT,RTAG,RET,SNIPER_RET,SCOPE,killFeed,MAT,gunIM,itemIM,flashes,trs,bits,animModel,gunTip,startReload,tickWeapon,sfxShot,sfxReload,sfxPump,sfxBolt,sfxSwitch,sfxBuild,initAudio,sndAt,setVol,stormHum,isADS,KICK,
   STUCK_LOG,landPath,landClear,navShut,NAVN,updateBots,updatePlayer,step(dt){pClock+=dt*1000;practiceTick(dt);if(inPlay()){updatePlayer(dt);updateBots(dt)}},
   landOk,landFit,landUnder,skirtOf,skirtList,pieceBox,buildList,applyBuilds,handleEvent,get bdDirty(){return bdDirty},bdGone,ED_N,edRects,edOk,pieceShape,partsOf,partList,partIM,pieceInst,editPiece,wouldTrap,openEdit,closeEdit,confirmEdit,editKey,editKeyUp,editTarget,editTile,edTileAt,edPoint,edName,screenRay,setEditRelease,get editRelease(){return editRelease},get editHold(){return editHold},get editLatch(){return editLatch},get editHelp(){return editHelp},set editHelp(v){editHelp=!!v},updateEdit,canEdit,pieceMatrix,pieceCentre,EDIT_TAP,EDIT_RANGE,pressCode,get edit(){return edit},get editAim(){return editAim},get buildCd(){return buildCd},rampH,rampAt,rampBlocked,solidAt,rayRamp,rhash,COST,JUMP,GRAV:G,STEP,RT,MAXL,terrainH,walkH,terrainSlope,rayTerrain,TH,TN,TS,TM,LVL,LAKE,PADS,SHED_Y,chestSpots,floorSpots,buildings,footprints,get groundMesh(){return groundMesh},
   Face,FACE_STARTS,FACE0,faceOf,faceBits,faceStr,faceRows,faceSpot,faceZ,bagFace,setShowFaces,NOOB,get myFace(){return myFace},get showFaces(){return showFaces},
