@@ -5,5 +5,9 @@
  {"name":"Av A and E 3 St, the tall corner house: shops all along","at":[1836.9,3289.0],"shop":"as"},
  {"name":"Av A and E 13 St, the corner","at":[1903.5,2528.1],"form":"new law","mat":"lightbrown","floors":4,"ground":4,"trim":0,"dark":1,"shop":"as"},
  {"name":"Canal and Mercer St, the corner loft","at":[808.3,4351.6],"form":"loft","mat":"irongrey","floors":5,"ground":4.8,"trim":0,"dark":1,"shop":"as"},
- {"name":"Canal and Eldridge St, the corner","at":[1723.6,4439.6],"form":"new law","mat":"buff","floors":6,"ground":4.2,"trim":0,"dark":1,"shop":"as"}
+ {"name":"Canal and Eldridge St, the corner","at":[1723.6,4439.6],"form":"new law","mat":"buff","floors":6,"ground":4.2,"trim":0,"dark":1,"shop":"as"},
+ {"name":"350 W 14, the red brick block on Hudson St","at":[-490.8,2483.1],"form":"prewar","mat":"brownred","floors":8,"ground":5,"trim":0,"dark":1,"shop":"as"},
+ {"name":"345 W 13, the buff loft with windows from pier to pier","at":[-462.5,2520.3],"form":"daylight","mat":"buff","floors":7,"trim":0,"dark":1},
+ {"name":"675 Hudson St, the triangle","at":[-530.9,2514.8],"form":"tenement","mat":"brownred","floors":5,"trim":0,"dark":1,"shop":"as"},
+ {"name":"322 W 14, painted dark grey","at":[-385.9,2485.5],"form":"tenement","mat":"panelgrey","floors":5,"trim":0,"dark":0}
 ]

@@ -227,6 +227,7 @@
       city/landmarks/villagesdoors
       city/landmarks/villagessheridan
       city/landmarks/villagesseventh
+      city/landmarks/villagesbeside
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig
