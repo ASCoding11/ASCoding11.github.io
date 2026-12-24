@@ -11,7 +11,7 @@
  */
 (function () {
   'use strict';
-  var Y = RP.Yard, S = RP.Shape, mk = Y.make, C = RP.City, P = RP.Pool, U = RP.Rooftops = { tiles: {}, busy: 0 }, box = mk.box, bar = mk.bar, sc = mk.sc, PI = Math.PI, HP = PI / 2;
+  var Y = RP.Yard, S = RP.Shape, mk = Y.make, C = RP.City, P = RP.Pool, U = RP.Rooftops = { tiles: {}, busy: 0, count: { tank: 0, pent: 0 } }, box = mk.box, bar = mk.bar, sc = mk.sc, PI = Math.PI, HP = PI / 2;
   var GR = [0.33, 0.34, 0.335], DK = [0.045, 0.047, 0.05], TAR = [0.075, 0.073, 0.07];
   function hash(a, b) { var s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); }
 
@@ -87,7 +87,8 @@
   };
   // is it a part of town where people live on top of the old lofts: Tribeca, SoHo, NoHo, the Village, Chelsea
   Q.lofts = function () { return this.z > 1500 && this.z < 5400 && this.x < 1500 ? 0.5 : 0.16; };
-  Q.pent = function () { for (var i = 0; i < 6; i++) { var x = (this.rnd() - 0.5) * (this.w - 9), z = (this.rnd() - 0.5) * Math.max(0, this.d - 8); if (this.put('rfpent', x, z, 0, 3.8, 3.1, this.pick(ROOM))) return true; } return false; };
+  // (has: the scan or whoever built the house by hand put a room up here already. Then a terrace goes before that one)
+  Q.pent = function (has) { if (has) return true; U.count.pent++; for (var i = 0; i < 6; i++) { var x = (this.rnd() - 0.5) * (this.w - 9), z = (this.rnd() - 0.5) * Math.max(0, this.d - 8); if (this.put('rfpent', x, z, 0, 3.8, 3.1, this.pick(ROOM))) return true; } return false; };
   var ROOM = ['#e8e4da', '#b9b2a4', '#8f8a82', '#c9beac'].map(function (c) { return { tint: c }; });
   var STAIR = ['#a06a57', '#8d8a84', '#a39a8c', '#75706a', '#8f5f4e'].map(function (c) { return { tint: c }; });
   Q.fill = function (has) {   // has: the building has a room on its roof already
@@ -98,13 +99,13 @@
       if (sun) { this.kind = 'solar'; n = 0; for (j = -d / 2 + 3; j < d / 2 - 2; j += 2.9) for (i = -w / 2 + 4.6; i < w / 2 - 3.6; i += 6.5) if (n < 26 && this.put('rfsolar', i, j, Math.cos(this.yaw) > 0 ? 0 : 2, 3.15, 1.1)) n++; }
       var row = (this.rnd() < 0.5 ? -1 : 1) * d * 0.2, st = 9 + this.rnd() * 5, m = Math.max(1, Math.min(4, Math.round(d / 17))); n = 0;
       for (j = 0; j < m; j++) { var v = m === 1 ? row : (j + 0.5) / m * d - d / 2 + this.rnd() * 3 - 1.5, u0 = this.rnd() * 6; for (i = -w / 2 + 4 + u0; i < w / 2 - 3; i += st) if (n < 14 && this.rnd() < (m === 1 ? 0.85 : 0.6)) { if (this.put('rfunit', i, v, this.rnd() < 0.8 ? 0 : 2, 2.1, 1.3)) { n++; if (this.rnd() < 0.6) this.put('rfduct', i + 5.2, v, 0, 3.05, 0.55); } } }
-      if (!sun && this.h > 14) { this.any('rflift', 1.8, 2, this.pick(STAIR)); if (this.rnd() < this.lofts() && this.pent()) { this.deck(); this.hedge(34); this.kind = 'terrace'; } if (this.rnd() < 0.6) this.group(3, 2); for (i = 0; i < 6; i++) this.any('rfvent', 1.0, 0.5); }
+      if (!sun && this.h > 14) { if (!has) this.any('rflift', 1.8, 2, this.pick(STAIR)); if (this.rnd() < this.lofts() && this.pent(has)) { this.deck(); this.hedge(34); this.kind = 'terrace'; } if (this.rnd() < 0.6) this.group(3, 2); for (i = 0; i < 6; i++) this.any('rfvent', 1.0, 0.5); }
       if (gl) for (i = -w / 2 + 5; i < w / 2 - 4; i += 7) this.put('rflight', i, -row, 0, 1.7, 1.1); return;
     }
-    if (A > 130 && this.h > 11 && this.h < 50 && this.rnd() < this.lofts() && this.pent()) { if (this.rnd() < 0.7) this.deck(); this.kind = 'terrace'; this.green = 26; has = true; }
-    if (A > 170 && this.h > 16 && this.rnd() < 0.55) this.any('rflift', 1.8, 2, this.pick(STAIR)); if (A > 150 && this.rnd() < 0.45) this.group(A > 260 ? 3 : 2, this.rnd() < 0.5 ? 1 : 2);
+    if (A > 130 && this.h > 11 && this.h < 50 && this.rnd() < this.lofts() && this.pent(has)) { if (this.rnd() < 0.7) this.deck(); this.kind = 'terrace'; this.green = 26; has = true; }
+    if (!has && A > 170 && this.h > 16 && this.rnd() < 0.55) this.any('rflift', 1.8, 2, this.pick(STAIR)); if (A > 150 && this.rnd() < 0.45) this.group(A > 260 ? 3 : 2, this.rnd() < 0.5 ? 1 : 2);
     if (!has && this.h > 7 && r < 0.75) { k = (this.rnd() < 0.5 ? -1 : 1); if (!this.put('rfstairs', k * (w / 2 - 1.6), (this.rnd() - 0.5) * Math.max(0, d - 6), 0, 1.4, 2.8, this.pick(STAIR))) this.any('rfstairs', 1.4, 2.8, this.pick(STAIR)); } else if (!has) this.any('rfhatch', 0.7, 0.8);
-    if (this.h > 19 && !this.tank && Math.min(w, d) > 6.5 && this.rnd() < 0.7) { for (i = 0; i < 6; i++) if (this.put('tank', (this.rnd() - 0.5) * (w - 5), (this.rnd() - 0.5) * (d - 5), 0, 2.4, 2.4, { s: 0.85 + this.rnd() * 0.15 })) break; }
+    if (this.h > 19 && !this.tank && !(this.t && this.t.real) && Math.min(w, d) > 6.5 && this.rnd() < 0.7) { for (i = 0; i < 6; i++) if (this.put('tank', (this.rnd() - 0.5) * (w - 5), (this.rnd() - 0.5) * (d - 5), 0, 2.4, 2.4, { s: 0.85 + this.rnd() * 0.15 })) { U.count.tank++; break; } }
     if (A > 60 && this.h < 40 && this.rnd() < 0.3) { if (this.deck()) this.kind = 'deck'; } else if (this.h < 24 && this.rnd() < 0.10) this.any('pigeonloft', 1.6, 1.1); else if (this.h < 24 && this.rnd() < 0.12) this.any('washing', 3.2, 0.8);
     if (this.rnd() < 0.5) this.any('rflight', 1.7, 1.1); if (A > 90) for (i = 0; i < Math.min(3, A / 90); i++) if (this.rnd() < 0.6) this.any('rfunit', 2.1, 1.3); if (A > 130 && this.rnd() < 0.4) this.any('rfduct', 3.1, 0.6);
     if (this.rnd() < 0.45) this.any('rfcond', 1.2, 0.9); for (i = 0; i < 1 + A / 60 && i < 7; i++) this.any('rfvent', 1.0, 0.5); if (A > 200) this.any('rfcond', 1.2, 0.9); if (this.kind === 'deck' || this.green) this.hedge(this.green || 12);

@@ -210,7 +210,7 @@
       var u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9; Q.forEach(function (c) { var x = c % W * 2 + 1 + t.x0 - cx, z = Math.floor(c / W) * 2 + 1 + t.z0 - cz, u = x * ux + z * uz, v = z * ux - x * uz; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); });
       var got = [], w = 2.7; for (var n = 0, v = v0 + 2.4; v < v1; n++, v += n % 2 ? 11.4 : 5.2) for (var m = 0, u = u0 + 1; u < u1; m++, u += w) {
         var f = n % 2 ? -1 : 1, ok = true; [[0, 0], [-1.35, -2.6], [1.35, -2.6], [-1.35, 2.6], [1.35, 2.6], [0, f * 5.6]].forEach(function (o) { if (ok) ok = seven(cx + (u + o[0]) * ux - (v + o[1]) * uz, cz + (u + o[0]) * uz + (v + o[1]) * ux); }); if (!ok) continue;
-        var x = cx + u * ux - v * uz, z = cz + u * uz + v * ux; for (var y = 0; y < T.length && ok; y += 2) ok = Math.hypot(T[y] - x, T[y + 1] - z) > 2.9; if (!ok || RP.Sets && RP.Sets.has(x, z, 5)) continue; got.push([x, z, f]);
+        var x = cx + u * ux - v * uz, z = cz + u * uz + v * ux; for (var y = 0; y < T.length && ok; y += 2) ok = Math.hypot(T[y] - x, T[y + 1] - z) > 2.9; if (!ok || RP.Sets && RP.Sets.has(x, z, 5) || RP.Yards && RP.Yards.at(x, z)) continue; got.push([x, z, f]);   // (Yards laid that one out)
       }
       if (got.length < 6) continue; got.forEach(function (g) {
         var x = g[0], z = g[1], f = g[2]; for (var k = -1; k < 2; k += 2) out.push(0, x + ux * w / 2 * k + uz * 2.5, z + uz * w / 2 * k - ux * 2.5, x + ux * w / 2 * k - uz * 2.5, z + uz * w / 2 * k + ux * 2.5, 0.1, 0, Math.round(x + k * 1.35)); var q = hash(x, z); if (q > 0.62) return;
