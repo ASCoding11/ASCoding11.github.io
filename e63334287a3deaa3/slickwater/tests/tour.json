@@ -894,5 +894,7 @@
 {"area": "parks", "name": "The way down to the 7 in Hudson Boulevard Park", "at": [-963, 1.75, 917.5, -88, 5]},
 {"area": "parks", "name": "Temperance fountain, Tompkins Square", "at": [1980, 1.75, 2882, 0, 4]},
 {"area": "parks", "name": "The playground in the Battery", "at": [895, 1.75, 6650, 60, 2]},
+{"area": "parks", "name": "Bryant Park's corner at 42nd Street and Sixth Avenue", "at": [281, 1.75, 251, 125, 6]},
+{"area": "parks", "name": "The flagstaff on Union Square", "at": [845, 3.5, 2339, -45, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
