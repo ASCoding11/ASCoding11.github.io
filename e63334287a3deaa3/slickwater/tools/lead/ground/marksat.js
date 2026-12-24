@@ -1,0 +1,6 @@
+// painted lines within r metres of a place: AT="x,z,r"
+const [X, Z, R] = (process.env.AT || '1228,6420,14').split(',').map(Number);
+await ev(async ([X, Z, R]) => { RP._noDraw = true; await __RP__.go(X, Z, 0); }, [X, Z, R]);
+const out = await ev(([X, Z, R]) => { const L = []; for (const k in RP.City.tiles) { const t = RP.City.tiles[k], m = t.marks; if (!m || Math.abs(t.x0 + 128 - X) > 128 + R || Math.abs(t.z0 + 128 - Z) > 128 + R) continue; const g = m.geometry, K = g.attributes.aK, A = g.attributes.aP, ox = t.x0 + 128, oz = t.z0 + 128, seen = {};
+  for (let i = 0; i + 3 < A.count; i += 4) { const x = [0, 1, 2, 3].map(j => A.getX(i + j) / 64 + ox), z = [0, 1, 2, 3].map(j => A.getY(i + j) / 64 + oz), a = [(x[0] + x[3]) / 2, (z[0] + z[3]) / 2], b = [(x[1] + x[2]) / 2, (z[1] + z[2]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!l) continue; const u = Math.max(0, Math.min(1, ((X - a[0]) * (b[0] - a[0]) + (Z - a[1]) * (b[1] - a[1])) / l / l)), d = Math.hypot(a[0] + (b[0] - a[0]) * u - X, a[1] + (b[1] - a[1]) * u - Z); if (d < R) L.push([k, 'kind', K.getX(i), 'w', +(Math.hypot(x[0] - x[3], z[0] - z[3])).toFixed(2), a.concat(b).map(v => +v.toFixed(1)).join(','), 'l', +l.toFixed(1), 'd', +d.toFixed(1)].join(' ')); } } return L; }, [X, Z, R]);
+log('\n' + out.join('\n'));

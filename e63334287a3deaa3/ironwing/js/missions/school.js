@@ -1,10 +1,11 @@
 /* Mission 0: Flight School. Morning off the carrier Resolute: launch, fly the ring course, shoot four target drones,
-   bomb a practice raft and land back on the deck (by hand or by holding L). The course bends back to the ship, and the drones and the raft are set out
-   from where she is by then (she sails on at 12 m/s), so that the way home is about a kilometre however long you took. Checkpoints after the rings
+   bomb a practice raft and land back on the deck (by hand or by holding L). The course bends back to the ship; the rings are set out from where
+   she is at take-off, the drones and the raft from where she is by then (she sails on at 12 m/s), so that the way home is about a kilometre however long you took. Checkpoints after the rings
    and after the drones. */
 (function () {
   'use strict';
   const V3 = THREE.Vector3;
+  // from the ship as she is when you take off, like the drones and the raft
   const GATES = [[0, 230, 1700], [380, 310, 2650], [1180, 390, 3350], [2080, 400, 3250], [2700, 340, 2500]];
   const DRONES = { off: new V3(1350, 0, 1300), ring: 650, alt: 620 }, RAFT = new V3(-950, 0, 1300);      // from the ship: x to her west, z ahead of her
   const HOME = IW.byTouch('On target. Bring her home, gear and hook down. Hold L if you want the landing officer to bring you in.', 'On target. Bring her home, gear and hook down. Hold Land if you want the landing officer to bring you in.');
@@ -82,6 +83,7 @@
       M.obj('takeoff', 'Take off from the Resolute', {});
       M.say('Deck', 'Kestrel, you\'re clear to launch. Full throttle, keep her straight down the deck.');
       M.when(() => !P.grounded && P.pos.y > 60 && P.alive, () => {
+        for (const g of gates) { g.p.z += G.carrier.pos.z; g.m.position.copy(g.p); }      // from where she is now: she sails on while you wait on the deck
         M.done('takeoff'); M.say('Instructor', 'Nice and steady. Gear up, then fly through the rings. Follow the lit one.');
         M.obj('rings', 'Fly through the rings', { count: () => gates.filter(g => g.passed).length + '/' + gates.length, marker: () => next < gates.length ? gates[next].p : null });
         lit(0);

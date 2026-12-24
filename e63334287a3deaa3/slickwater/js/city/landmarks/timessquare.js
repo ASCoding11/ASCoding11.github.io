@@ -392,7 +392,7 @@
 
   // ------------------------------------------------------------------ Duffy Square: the red glass steps over the ticket booth, the priest and his cross, the showman
   S('tsGran', { kind: 0, tex: 'stone', wall: '#77756f', jw: 0, jh: 0, rough: 0.5 }); S('tsLeaf', { kind: 0, tex: 'stucco', wall: '#3f5a2c', jw: 0, jh: 0 }); S('tsFlY', { kind: 0, tex: 'stucco', wall: '#d8b01e', jw: 0, jh: 0 }); S('tsFlV', { kind: 0, tex: 'stucco', wall: '#7a6fc0', jw: 0, jh: 0 }); S('tsFlP', { kind: 0, tex: 'stucco', wall: '#c2507c', jw: 0, jh: 0 }); S('tsSilver', { kind: 0, tex: 'stucco', wall: '#a9adaf', metal: 0.6, rough: 0.35, jw: 0, jh: 0 });
-  L.add('redSteps', { x: -20, z: -140, near: 160, high: 6, cut: [[-21.3, -147.6, 3]],
+  L.add('redSteps', { local: true, x: -20, z: -140, near: 160, high: 6, cut: [[-21.3, -147.6, 3]],
     shell: function (k) {
       // 27 steps of red glass, wider toward the top
       var n = 16, z0 = -139.6, z1 = -155.6, y1 = 4.9, i; for (i = 0; i < n; i++) { var t = i / n, t2 = (i + 1) / n, za = z0 + (z1 - z0) * t, zb = z0 + (z1 - z0) * t2, xa = -25.9 - 3.4 * t, y = 0.15 + (y1 - 0.15) * t2, y0 = 0.15 + (y1 - 0.15) * t; k.quad([xa, y0, za], [-14.6, y0, za], [-14.6, y, za], [xa, y, za], 'tsRed', { plain: true }); k.quad([xa, y, za], [-14.6, y, za], [-14.6, y, zb], [-25.9 - 3.4 * t2, y, zb], 'tsRed', { plain: true }); k.solid((xa - 14.6) / 2, (za + z1) / 2, (-14.6 - xa) / 2, Math.abs(za - z1) / 2, 0, y);
@@ -672,7 +672,27 @@
   var NOTHING = function () { return []; }, hands = window.Proxy && new Proxy({}, { get: function (t, n) { return n === 'n' || n === 'flood' || n === 'm' ? null : NOTHING; }, set: function () { return true; } });
   function late(list) { list.forEach(function (o) { if (!o || !o.local || o.signs) return; var shell = o.shell; o.signs = shell; o.shell = function (k) { hush = true; try { shell(k); } finally { hush = false; } }; }); }
   L.add('lateSigns', { x: -160, z: -20, near: 10, high: 3, cut: [], shell: function (k) { k.box(-131, 55, 0.2, 0.2, -0.3, -0.1, 'tsDark', { plain: true }); L.list.forEach(function (o) { if (o.signs) o.signs(hands); }); } });
-  L.ts = { late: late, scr: scr, shops: shops, solid: solid, box: box, doors: doors, bladeZ: bladeZ, wayIn: wayIn, candle: candle, strut: strut, ring: ring, WARM: WARM, LIT: LIT };
+  // A big building that is seen from the river, in two halves: what is large stays in the shape that is always there, for the whole city; everything small (frames, letters, teeth of a cornice, ladders, marquees)
+  // comes and goes with its square, in a local landmark called <id>Near. Both are made by the same shell(k), so a building is still written in one piece: every call to the kit is weighed after it is drawn,
+  // and belongs to one half or the other. big: metres a piece must measure both ways to be seen from afar; one of many triangles must be larger. The signs, and what is solid, belong to the first half
+  function halve(ids, big, up) {   // up: metres; what stands higher is a landmark of its own (<id>Near2), so the street front is thinned out by its own distance, not by that of the whole tower
+    ids.forEach(function (id) {
+      var o = L.by[id], shell = o.shell; function half(k, near) {
+        var own = [], deep = 0, n; for (n in k) if (typeof k[n] === 'function' && k[n].piece && !Object.prototype.hasOwnProperty.call(k, n)) own.push(n);
+        own.forEach(function (n) { var f = k[n]; k[n] = function () {
+          if (deep) return f.apply(k, arguments); deep = 1; var v = k.n, x = k.X.length, q = k.ones && k.ones.length, out, a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9], i, j, t; try { out = f.apply(k, arguments); } finally { deep = 0; } if (k.n === v) return out;
+          for (i = v * 3; i < k.P.length; i += 3) for (j = 0; j < 3; j++) { t = k.P[i + j]; if (t < a[j]) a[j] = t; if (t > b[j]) b[j] = t; } var w = Math.max(b[0] - a[0], b[2] - a[2]), h = b[1] - a[1], T = (k.X.length - x) / 3;
+          var far = (h < 0.3 ? Math.min(b[0] - a[0], b[2] - a[2]) : Math.min(w, h)) > (o.bigger || big || 2) + T / 60; if (near ? !far && (!up || (a[1] > up ? 2 : 1) === near) : far) return out;
+          k.P.length = v * 3; k.N.length = v * 4; k.U.length = v * 2; k.Q.length = v * 4; k.F.length = v * 4; k.X.length = x; k.n = v; if (k.ones) k.ones.length = q; return out;
+        }; });
+        if (near) k.solid = function () { return k; }; var was = hush; if (near) hush = true; try { shell.call(o, k); } finally { hush = was; own.forEach(function (n) { delete k[n]; }); if (near) delete k.solid; }
+      }
+      o.shell = function (k) { half(k, 0); }; (up ? ['Near', 'Near2'] : ['Near']).forEach(function (e, i) { L.add(id + e, { half: id, local: true, x: o.x, z: o.z, near: o.near, high: o.high, cut: [], shell: function (k) { half(k, i + 1); } }).file = o.file; });
+    });
+  }
+  // close work of a few hundred triangles costs more to draw by itself (a mesh of its own, up to three draw calls) than it saves: it stands in the shape instead
+  function fold(ids) { ids.forEach(function (id) { var o = L.by[id], sh = o.shell, D = [].concat(o.detail || []); delete o.detail; o.shell = function (k) { sh.call(o, k); D.forEach(function (d) { k.at(); k.flood = null; d.call(o, k); }); k.at(); }; }); }
+  L.ts = { fold: fold, late: late, halve: halve, scr: scr, shops: shops, solid: solid, box: box, doors: doors, bladeZ: bladeZ, wayIn: wayIn, candle: candle, strut: strut, ring: ring, WARM: WARM, LIT: LIT };
   S('tsGold', { kind: 0, tex: 'stucco', wall: '#c99a3a', metal: 0.7, rough: 0.35, grit: 0.15 });
   // a great golden hand, palm up over the sidewalk, that holds the sign
   function hand(k, x, z, y) { k.flood = WARM; k.at(x, z, 0); k.lathe(0, 0, [[0.95, y], [0.9, y + 2], [1.15, y + 3.4], [1.5, y + 4.6], [1.45, y + 5.6], [0.9, y + 6.1], [0, y + 6.2]], 10, 'tsGold'); [[-1.35, 3.1, 0.28], [-0.5, 3.8, 0.3], [0.4, 3.6, 0.3], [1.2, 2.9, 0.26]].forEach(function (f) { k.tube([[f[0], y + 5.3, 0], [f[0] * 1.15, y + 5.6 + f[1] * 0.5, -0.1], [f[0] * 1.2, y + 5.6 + f[1], -0.7]], f[2] * 1.25, 7, 'tsGold'); }); k.tube([[1.2, y + 3.6, 0], [2.2, y + 4.9, -0.2], [2.5, y + 6.3, -0.4]], 0.4, 7, 'tsGold'); k.at(); k.flood = null; }
@@ -1258,7 +1278,7 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
   }); } }); });
   // The yard as the laser scan of 2017 and the aerial photos show it: a row of concrete bays 15 m high along 41st Street, open above under a steel grating, two gaps between them; behind it a spine of ducts,
   // 12 m; on 42nd a yard for vans behind a wall, and at the east end a low brick house round a court (the houses between are others')
-  L.add('substation42', { x: -968, z: 292, near: 220, high: 18, cut: [[-1031.2, 298.8, 3], [-984, 306.1, 3], [-954.2, 300.6, 3], [-911.4, 282.3, 3]],
+  L.add('substation42', { local: true, x: -968, z: 292, near: 220, high: 18, cut: [[-1031.2, 298.8, 3], [-984, 306.1, 3], [-954.2, 300.6, 3], [-911.4, 282.3, 3]],
     shell: function (k) {
       var x0 = -1052, x1 = -925, i, j;
       function block(a, c, b, d, h, st, top) { k.prism([a, c, a, d, b, d, b, c], 0, h, st || 'elCon', { top: top || 'tsRoof' }); k.solid((a + b) / 2, (c + d) / 2, (b - a) / 2, (d - c) / 2, 0, h); }
@@ -1318,6 +1338,7 @@ L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut:
     }
   });
   // Close work of a few hundred triangles is not worth a mesh of its own (two or three draw calls each, all at once round the square): it belongs to the building
-  ['paramount', 'oneTimes', 'shubertAlley', 'passage41', 'hotelsEighth'].forEach(function (id) { var o = L.by[id], F = o && [].concat(o.detail || []), shell = o && o.shell; if (!o || !F.length || !shell) return; o.detail = null; o.shell = function (k) { shell(k); k.at(); F.forEach(function (f) { f(k); k.at(); }); }; });
-  late(L.list.filter(function (o) { return /^(theatre(s|Row)|lyceum|merrywick|restaurantRow)/.test(o.id); }));
+  fold(['oneTimes', 'shubertAlley', 'passage41', 'hotelsEighth', 'fourTimes', 'sevenTimes', 'recruiting', 'theatres45_2', 'theatres48']);
+  late(L.list.filter(function (o) { return /^(theatre(s|Row)|lyceum|merrywick|redSteps|substation42|restaurantRow)/.test(o.id); }));
+  halve(['fiveTimes', 'paramountPlaza'], 2);
 })();
