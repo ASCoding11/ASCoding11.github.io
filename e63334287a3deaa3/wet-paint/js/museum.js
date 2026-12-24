@@ -31,7 +31,7 @@
     'Conservation Studio': 'Taller de restauraci\u00f3n', 'Staff Room': 'Sala del personal', 'Forecourt': 'Explanada', 'Loading Yard': 'Patio de carga',
     'Room {n}': 'Sala {n}', 'Staff only': 'Solo personal', 'Outside': 'Afuera', 'Open the map': 'Abrir el mapa', 'Map of the museum': 'Mapa del museo', 'Brindle Museum': 'Museo Brindle',
     'Close': 'Cerrar', 'Map': 'Mapa', 'Behind the scenes': 'Tras bambalinas', 'Galleries': 'Salas',
-    'Click, then move the mouse to look around. WASD to walk, Shift to run, M for the map.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para el mapa.',
+    'Click, then move the mouse to look around. WASD to walk, Shift to run, M to pause: map and new game.': 'Haz clic y mueve el rat\u00f3n para mirar. WASD para caminar, May\u00fas para correr, M para la pausa: mapa y juego nuevo.', 'Map and menu': 'Mapa y men\u00fa',
     'Left thumb walks: push further to run. Right thumb looks around.': 'Pulgar izquierdo para caminar: empuja m\u00e1s para correr. Pulgar derecho para mirar.', 'EXIT': 'SALIDA',
     'date unknown': 'fecha desconocida', 'Choose who you are': 'Elige quién eres', 'The base body': 'El cuerpo base', 'The tall museum models': 'Los modelos altos de museo', 'The workshop': 'El taller',
     'WET PAINT': 'PINTURA FRESCA', 'NEW WORKS': 'OBRAS NUEVAS', 'The museum': 'El museo'

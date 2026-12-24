@@ -13,25 +13,30 @@
   function fronts(list, blank) { return function (s, nx, nz, n) { return n > 2.4 && list.some(function (d) { return nx * d[0] + nz * d[1] > 0.9; }) ? null : /P$/.test(s) ? null : blank; }; }
   var N = [0, -1], SO = [0, 1], E = [1, 0];
 
-  // ------------------------------------------------------------------ the cinema on 23rd Street between Seventh and Eighth: pale panels, a glass slot with the escalators over the doors, a marquee; its back is on 22nd
+  // ------------------------------------------------------------------ the cinema on 23rd Street between Seventh and Eighth: its back is on 22nd
   S('fcW', { kind: 2, bay: 3.2, fh: 1.6, h: 0.04, w: 0, mw: 0.03, tex: 'stucco', wall: '#b9b3a4', sp: '#8d887c', mu: '#8d887c', e: 0, grit: 0.4 }); S('fcP', { kind: 0, tex: 'stucco', wall: '#c5bfae' }); S('fcD', { kind: 0, tex: 'stucco', wall: '#3b3d3f', rough: 0.6 }); S('fcR', { kind: 0, tex: 'stucco', wall: '#8e2a25' });
   S('fcG', { kind: 1, bay: 1.7, fh: 2.6, w: 1.6, h: 2.5, sill: 0.05, n: 1, px: 1, py: 1, dep: 0.1, tex: 'stucco', wall: '#4a5052', mu: '#4a5052', bl: 0, lit: 3, e: 0 }); S('fcS', { kind: 4, tex: 'stucco', wall: '#fff3da', sp: '#e2ddd0', glow: 1.4, grit: 0.1 }); S('fcK', { kind: 0, tex: 'brickbuff', wall: '#a89c84' });
   var cn = [-200, 1768.6], cw = [-228.8, 1768.6];
+  // The front after photographs: windowless grey panels in thin vertical joints, stepping up from the left to a fin with the name on it downwards, a black band that bends round the right half, and a black marquee the whole width
+  S('fcF', { kind: 2, bay: 2.2, fh: 3.6, h: 0.03, mw: 0.03, tex: 'stucco', wall: '#8b8d8f', sp: '#55585a', grit: 0.35, e: 0 }); S('fcFp', { kind: 0, tex: 'stucco', wall: '#8b8d8f', grit: 0.35 }); S('fcBk', { kind: 0, tex: 'stucco', wall: '#1d1f22', rough: 0.5, grit: 0.15 });
   V.bigStack('cinema23', { near: 150, x: -211, z: 1799, high: 28, T: [
-    [0, 25.4, [-222.3, 1827.6, -192.4, 1827.6, -192.4, 1804.2, -200, 1804.2, -200, 1768.6, -228.8, 1768.6, -228.8, 1792.5, -222.3, 1792.5], [[0, 25.4, 'fcW', 1]]],
+    [0, 21, [-200, 1768.6, -228.8, 1768.6, -228.8, 1775, -200, 1775], [[0, 21, 'fcFp']]],
+    [0, 25.4, [-222.3, 1827.6, -192.4, 1827.6, -192.4, 1804.2, -200, 1804.2, -200, 1775, -228.8, 1775, -228.8, 1792.5, -222.3, 1792.5], [[0, 25.4, 'fcW', 1]]],
     [0, 20.5, box(-211.5, 1827.6, -192.4, 1829.6), [[0, 20.5, 'fcK']]], [25.4, 28.9, box(-222.3, 1792.5, -212.3, 1818), [[25.4, 28.9, 'fcD']]], [25.4, 34.2, box(-200.6, 1804.4, -192.6, 1810), [[25.4, 34.2, 'fcK']]]],
-    pick: fronts([N, SO], 'fcK'), bands: [[0, 24.9, 'fcP', 0.25]],
+    pick: fronts([N, SO], 'fcK'), bands: [[1, 24.9, 'fcP', 0.25]],
     roof: function (k) {
-      V.front(k, cn, cw); k.wall(10.4, 0.06, 1.2, 0.06, 5, 23.4, 'fcG', { n: 5, fl: 7 }); V.slab(k, 0.7, 1.2, 0, 24.4, 0.5, 'fcD'); V.slab(k, 10.4, 10.9, 0, 24.4, 0.5, 'fcD'); V.slab(k, 0.7, 10.9, 23.4, 24.4, 0.5, 'fcD', { under: true });
-      V.slab(k, 11.6, 28, 0, 4.4, 0.12, 'fcD'); V.slab(k, 0.4, 28.4, 4.3, 5.9, 2.7, 'fcD', { under: true }); k.box(14.4, 1.4, 27.4, 2.8, 4.5, 5.7, 'fcS', P0); V.text(k, 'NOW SHOWING: THE LONG STOPLIGHT', 14.4, 4.88, 0.5, 2.84, 'black'); V.text(k, 'CHELSEA PICTURES', 19.8, 17.4, 0.95, 0.2, 'neonR');
-      [12.4, 27.4].forEach(function (x) { k.box(x, 0.4, 0.3, 0.6, 6.4, 22.6, 'neonR', U); }); k.quad([1.4, 0.15, 0.08], [10.2, 0.15, 0.08], [10.2, 3.6, 0.08], [1.4, 3.6, 0.08], 'fcG'); k.at();
+      V.front(k, cn, cw); k.wall(28.8, 0.03, 0, 0.03, 5.6, 19.4, 'fcF', { n: 13, fl: 4 }); [[0, 4.4, 19.6], [4.4, 6.6, 20.6], [6.6, 8.8, 21.6], [8.8, 11, 22.7], [11, 12.8, 23.9], [16, 28.8, 23]].forEach(function (s) { V.slab(k, s[0], s[1], 19.4, s[2], 0.12, 'fcFp', { z0: -1.2 }); k.quad([s[1], 21, -1.2], [s[0], 21, -1.2], [s[0], s[2], -1.2], [s[1], s[2], -1.2], 'fcFp', P0); });
+      V.slab(k, 12.8, 16, 5.6, 26.6, 0.9, 'fcFp', { z0: -1.2, under: true }); k.quad([16, 21, -1.2], [12.8, 21, -1.2], [12.8, 26.6, -1.2], [16, 26.6, -1.2], 'fcFp', P0); V.slab(k, 16, 25.4, 17.6, 19.6, 0.2, 'fcBk', { under: true }); V.slab(k, 23.4, 25.4, 5.6, 17.6, 0.2, 'fcBk');
+      V.slab(k, 0, 28.8, 0, 4.4, 0.05, 'fcFp'); k.quad([8.6, 0.12, 0.08], [28.2, 0.12, 0.08], [28.2, 3.7, 0.08], [8.6, 3.7, 0.08], 'fcG'); V.slab(k, 6.4, 28.8, 4, 6, 2.8, 'fcBk', { under: true }); 'CHELSEA'.split('').forEach(function (c, i) { V.text(k, c, 14.4, 22 - i * 2.4, 1.65, 0.95, 'vWhite', { w: 1.5, lit: true }); }); k.at();
     },
     more: function (k) {
-      V.front(k, cn, cw); var i; for (i = 0; i < 5; i++) V.slab(k, 1.2 + i * 1.84, 1.36 + i * 1.84, 0, 3.7, 0.2, 'fcD'); for (i = 0; i < 3; i++) k.tube([[1.6, 6 + i * 5.6, 0.12], [10, 11 + i * 5.6, 0.12]], 0.16, 4, 'fcP');   // the escalators behind the glass
-      for (i = 0; i < 6; i++) { V.slab(k, 12.4 + i * 2.55, 14 + i * 2.55, 0.8, 3.2, 0.24, 'vGold'); V.slab(k, 12.52 + i * 2.55, 13.88 + i * 2.55, 0.92, 3.08, 0.28, ['fcR', 'fcS', 'fcP', 'fcD', 'fcS', 'fcR'][i]); } for (i = 0; i < 38; i++) k.box(1 + i * 0.73, 2.83, 0.1, 0.08, 4.36, 4.46, 'neonY', U); k.at();
+      V.front(k, cn, cw); var i; for (i = 0; i < 4; i++) { belt4(k, 12.9, 15.9, 24.3 + i * 0.5, 1.02); belt4(k, 12.9, 15.9, 6.2 + i * 0.36, 1.02); } [[20.4, 26.6], [21.2, 27.4], [22, 28.2]].forEach(function (g) { V.slab(k, 16, g[1], g[0], g[0] + 0.1, 0.17, 'fcD', { noEnds: true }); V.slab(k, g[1] - 0.1, g[1], 5.6, g[0], 0.17, 'fcD', { noEnds: true }); });
+      k.quad([2.4, 0.12, 0.08], [6, 0.12, 0.08], [6, 3.3, 0.08], [2.4, 3.3, 0.08], 'fcD', P0); V.text(k, 'PIGEON PICTURES', 17.4, 4.7, 0.6, 2.83, 'vWhite', { lit: true, w: 1.4 }); V.text(k, 'NOW: THE LONG STOPLIGHT', 24, 4.25, 0.24, 2.83, 'vCream', { lit: true });
+      for (i = 0; i < 5; i++) { V.slab(k, 9 + i * 1.5, 10.2 + i * 1.5, 0.8, 3, 0.2, 'vSteel'); V.slab(k, 9.1 + i * 1.5, 10.1 + i * 1.5, 0.9, 2.9, 0.23, ['fcR', 'fcS', 'fcP', 'fcD', 'fcR'][i]); } for (i = 0; i < 9; i++) V.slab(k, 17.2 + i * 1.35, 17.28 + i * 1.35, 0.1, 3.7, 0.16, 'fcBk'); for (i = 0; i < 20; i++) k.box(7 + i * 1.1, 1.4, 0.14, 0.14, 3.93, 3.99, 'neonWarm', U); k.at();
       piers(k, [-222.3, 1827.6], [-211.5, 1827.6], 3.6, 0, 24.6, 0.35, 'fcP'); piers(k, [-211.5, 1829.6], [-192.4, 1829.6], 3.8, 0, 20.2, 0.3, 'fcP');
       V.front(k, [-211.5, 1829.6], [-192.4, 1829.6]); [3, 8.6, 14].forEach(function (x) { V.slab(k, x - 1, x + 1, 0.1, 2.6, 0.14, 'fcD'); V.slab(k, x - 1.2, x + 1.2, 2.7, 2.85, 0.7, 'fcD', { under: true }); }); k.at();
     } });
+  function belt4(k, a, b, y, d) { V.slab(k, a, b, y, y + 0.18, d, 'fcD', { under: true }); }
 
   // ------------------------------------------------------------------ the old Catholic church on West 25th (1845) with its school and rectory: a cream front, a brick nave under a dark roof, five pale storeys of classrooms beside it
   S('fkB', { kind: 0, tex: 'brick', wall: '#7c4c3f' }); S('fkC', { kind: 0, tex: 'stucco', wall: '#cbbfa4' }); S('fkR', { kind: 0, tex: 'stucco', wall: '#6d4a3e', rough: 0.9 }); S('fkA', { kind: 5, bay: 4, fh: 8, w: 1.7, h: 5.8, sill: 1.6, n: 1, px: 3, py: 5, dep: 0.45, tex: 'brick', wall: '#7c4c3f', mu: '#3d3a34', e: 0 });

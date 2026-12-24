@@ -61,6 +61,6 @@
     L.h.forEach(function (i) { flat(d.h, i, function (x, y, z, yaw, l, w) { add('hatch', x, y, z, yaw, Math.max(0.7, Math.min(1.3, l / 2.2))); }); });
   };
   U.solid = function (n) { if (n.indexOf('subway') === 0) { var D = RP.Furniture.STAIR(+n.slice(6)); return [D.w + 0.08, (D.z1 - D.z0) / 2, 1.2, (D.z0 + D.z1) / 2]; } return { lift: [1.07, 1.22, 3.2, 0], kiosk: [1.9, 3.95, 2.9, 0.25], vault: [1.9, 4.1, 2.6, 0], subdoor: [1.5, 0.16, 3.1, 0.12] }[n] || null; };
-  U.worded = /^(subway\d|subsign\d|lift|subdoor|kiosk|vault)$/;
+  U.worded = /^(subway\d|subsign\d|lift|subdoor|kiosk|vault|busstop)$/;
   U.named = /^(subway\d|lift|subdoor|kiosk|vault)$/;
 })();
