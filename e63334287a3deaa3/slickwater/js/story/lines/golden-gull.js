@@ -148,8 +148,8 @@ seller: Sir would like something that says "money".
 jonah: Sir would like something that says "ask him later".
   > El señor quiere algo que diga «pregúntele después».
 ? 0
-- The gray one
-  > El gris
+- The navy one
+  > El azul marino
 - The green velvet one -> velvet
   > El de terciopelo verde
 seller: And a paddle, for the sale? A hundred and nineteen people have asked. Here's one-twenty.
