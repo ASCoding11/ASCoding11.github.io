@@ -67,6 +67,17 @@ def points(x0, z0, x1, z1):
     return P[(P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 2] > z0) & (P[:, 2] < z1)]
 
 
+
+def sea(x0, z0, x1, z1):
+    """[x, height over the sea, z] of every point in the box, birds and noise left out. For places by the water, where points() finds no ground"""
+    import laspy
+    with ThreadPoolExecutor(12) as ex: F = list(ex.map(lambda k: fetch('ept-data/' + k + '.laz'), nodes(x0, z0, x1, z1)))
+    P = []
+    for f in F:
+        l = laspy.read(f); x, z = game(np.asarray(l.x), np.asarray(l.y)); c = np.asarray(l.classification); m = (x > x0) & (x < x1) & (z > z0) & (z < z1) & (c != 7) & (c != 18)
+        P.append(np.stack([x[m], np.asarray(l.z)[m], z[m]], 1))
+    return np.concatenate(P) if P else np.zeros((0, 3))
+
 def heights(P, x0, z0, x1, z1, r):
     w, h = int(math.ceil((x1 - x0) / r)), int(math.ceil((z1 - z0) / r)); T = np.full((h, w), np.nan); o = np.argsort(P[:, 1]); i, j = ((P[o, 0] - x0) / r).astype(int), ((P[o, 2] - z0) / r).astype(int); T[j.clip(0, h - 1), i.clip(0, w - 1)] = P[o, 1]
     for _ in range(3):   # (a cell no pulse met takes its neighbours' middle)
