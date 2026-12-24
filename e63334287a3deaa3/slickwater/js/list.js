@@ -436,6 +436,8 @@
       rooms/clockhotel
       rooms/daisys
       rooms/subway
+      rooms/cellar
+      rooms/monarch
       es/rooms`,
 
     yards: `

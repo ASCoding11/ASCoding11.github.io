@@ -2,9 +2,9 @@
 or nobody sees it from where the camera stands. Stones are polished metal with a colour: they pick up the room."""
 from kit import *; from stuff import *
 PI = math.pi; GOLD = '#f0b64a'; WHITE = '#f4f6ff'; ROSE = '#e39a7c'; STONES = (WHITE, WHITE, WHITE, '#b9102c', '#1b46c8', '#0d8f55', '#8b3fc4'); GREEN = '#123a2c'; CREAMV = '#e9e0cc'
-def stone(R, x, y, z, r, c, n=6): R.lathe([(0, 0), (r, r * .75), (r, r * .75), (r * .3, r * 1.15)] + ([(0, r * 1.15)] if r > .01 else []), x, y, z, 'chrome', c, n, glow=.45 if c == WHITE else .3)
+def stone(R, x, y, z, r, c, n=6, top=False): R.lathe(([] if top else [(0, 0), (r, r * .75)]) + [(r, r * .75), (r * .3, r * 1.15)] + ([(0, r * 1.15)] if r > .01 else []), x, y, z, 'chrome', c, n, glow=.45 if c == WHITE else .3)
 def ring(R, x, y, z, yaw, m, c, r=.013):   # standing in a slot, its stone up
-    a = [PI * i / 4 for i in range(5)]; co, si = math.cos(yaw), math.sin(yaw); R.tube([(x + r * math.cos(t) * co, y + r * math.sin(t), z - r * math.cos(t) * si) for t in a], .0034, 'chrome', m, n=3, caps=False, glow=.22); stone(R, x, y + r + .001, z, .0075, c, 4)
+    a = [PI * i / 3 for i in range(4)]; co, si = math.cos(yaw), math.sin(yaw); R.tube([(x + r * math.cos(t) * co, y + r * math.sin(t), z - r * math.cos(t) * si) for t in a], .0034, 'chrome', m, n=3, caps=False, glow=.22); stone(R, x, y + r + .001, z, .0075, c, 4, True)
 def tray(R, x, y, z, yaw, w, d, r, cloth=CREAMV, tilt=.0, gap=.062):   # a pad with rows of rings
     with R.frame(x, y, z, yaw):
         R.box(0, 0, 0, w, .022, d, 'rug', cloth, bevel=.005); [R.box(s * (w / 2 + .004), 0, 0, .008, .03, d + .016, 'brass', bevel=.002) for s in (-1, 1)]; nx, nz = int((w - .03) / gap), max(1, int((d - .03) / .06))
@@ -14,17 +14,17 @@ def tray(R, x, y, z, yaw, w, d, r, cloth=CREAMV, tilt=.0, gap=.062):   # a pad w
                 ring(R, (i - (nx - 1) / 2) * gap, .021, (j - (nz - 1) / 2) * .06, 0, (GOLD, GOLD, WHITE, ROSE)[int(r.integers(4))], STONES[int(r.integers(len(STONES)))])
 def bust(R, x, y, z, yaw, r, s=1, cloth=GREEN, k=None):   # shoulders and a neck of velvet, flat behind, with a necklace on it
     with R.frame(x, y, z, yaw):
-        prof = [(.0, 0), (.066, 0), (.066, 0), (.088, .05), (.112, .1), (.116, .118), (.1, .134), (.058, .15), (.04, .172), (.036, .25), (.036, .25), (.0, .262)]; fl = .46; m_ = np.eye(4); m_[2, 2] = fl; R.M.append(R.M[-1] @ m_)
+        prof = [(.066, 0), (.112, .1), (.116, .118), (.1, .134), (.058, .15), (.04, .172), (.036, .25), (.036, .25), (.0, .262)]; fl = .46; m_ = np.eye(4); m_[2, 2] = fl; R.M.append(R.M[-1] @ m_)
         R.lathe([(a * s, b * s) for a, b in prof], 0, 0, 0, 'paper', cloth, 8); R.M.pop(); k = int(r.integers(4)) if k is None else k; m, c = (GOLD, WHITE, GOLD, WHITE)[k], STONES[int(r.integers(len(STONES)))]
-        rad = lambda y_: float(np.interp(y_, [q[1] for q in prof[2:11]], [q[0] for q in prof[2:11]])) + .003
+        rad = lambda y_: float(np.interp(y_, [q[1] for q in prof[:-2]], [q[0] for q in prof[:-2]])) + .003
         def P(t, d0): y_ = .205 - .125 * d0 * ((1 + math.cos(t)) / 2) ** .8; q = rad(y_); return (math.sin(t) * q * s, y_ * s, math.cos(t) * q * fl * s + .002)
-        for d0 in ((1,), (.72, 1.1), (.85,), (.6, .9))[k]: R.tube([P(-1.7 + 3.4 * i / 10, d0) for i in range(11)], (.0036 if k != 2 else .006) * s, 'chrome', m, n=3, caps=False, glow=.2)
+        for d0 in ((1,), (.72, 1.1), (.85,), (.6, .9))[k]: R.tube([P(-1.7 + 3.4 * i / 8, d0) for i in range(9)], (.0036 if k != 2 else .006) * s, 'chrome', m, n=3, caps=False, glow=.2)
         q = P(0, 1); stone(R, q[0], q[1] - .022 * s, q[2] + .005, (.017 if k != 3 else .012) * s, c, 6)
         if k in (1, 3): [stone(R, *(lambda v: (v[0], v[1] - .01 * s, v[2] + .003))(P(t, 1)), .008 * s, WHITE, 4) for t in (-.8, -.45, .45, .8)]
 def watch(R, x, y, z, yaw, m, strap, tilt=.5):   # round a small cushion
     with R.frame(x, y, z, yaw):
-        R.tube([(-.03, .03, 0), (.03, .03, 0)], .028, 'rug', CREAMV, n=6); R.tube([(0, .03 + .031 * math.cos(t), .031 * math.sin(t)) for t in [2 * PI * i / 9 for i in range(10)]], .0055, 'chrome' if strap is None else 'leather', m if strap is None else strap, n=4, caps=False)
-        c = np.array([0, .03 + .033 * math.cos(tilt), .033 * math.sin(tilt)]); n = np.array([0, math.cos(tilt), math.sin(tilt)]); R.tube([c, c + n * .008], .0175, 'chrome', m, n=10); R.tube([c + n * .0081, c + n * .0086], .0145, 'paper', ('#f4f0e4', '#14171c', '#123a5c')[int(abs(x * 97 + z * 31)) % 3], n=9)
+        R.tube([(-.03, .03, 0), (.03, .03, 0)], .028, 'rug', CREAMV, n=6); R.tube([(0, .03 + .031 * math.cos(t), .031 * math.sin(t)) for t in [-1.9 + 3.8 * i / 5 for i in range(6)]], .0055, 'chrome' if strap is None else 'leather', m if strap is None else strap, n=3, caps=False)
+        c = np.array([0, .03 + .033 * math.cos(tilt), .033 * math.sin(tilt)]); n = np.array([0, math.cos(tilt), math.sin(tilt)]); R.tube([c, c + n * .008], .0175, 'chrome', m, n=8); R.tube([c + n * .0081, c + n * .0086], .0145, 'paper', ('#f4f0e4', '#14171c', '#123a5c')[int(abs(x * 97 + z * 31)) % 3], n=8)
 def ears(R, x, y, z, yaw, c, m=GOLD):   # a card with a pair of drops
     with R.frame(x, y, z, yaw): R.box(0, 0, 0, .055, .07, .006, 'rug', CREAMV, bevel=.002); [(R.tube([(s, .058, .005), (s, .036, .008)], .0014, 'chrome', m, n=4), stone(R, s, .022, .009, .006, c, 5)) for s in (-.013, .013)]
 def goods(R, w, d, y, r, kind, back=True):   # what lies in a case w by d, on its floor at y; +z is where people look from
