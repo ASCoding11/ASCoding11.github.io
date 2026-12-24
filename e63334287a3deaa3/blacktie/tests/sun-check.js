@@ -83,6 +83,20 @@ run({
       ok(r.shade > 60 && r.leak <= 0.03 * r.shade + 3, t + 'whatever something solid stands in front of is in the shade', r); ok(r.sun > 100 && r.sun > r.more * 0.8, t + 'the sun gets to the open ground', r); await p.close();
     }
   },
+  // The villa's pool from straight above: as deep, and so as blue, in all four quarters. (A sign taken twice had left it without
+  // any depth for every line of sight that ran north or west: half of it was pale and had no tiles.)
+  async pool(b) {
+    for (const q of ['low', 'medium']) {
+      const p = await page(b, { q, w: 320, h: 200 }); await p.evaluate(`__RP__.start('free')`);
+      const r = await p.evaluate(() => {
+        const RP = __RP__.RP, R = RP.R, cam = R.camera, gl = R.renderer.getContext(), at = new THREE.Vector3(-146, 24, 26); RP._noDraw = true; RP.G.player.pos.set(-156, RP.W.ground(-156, 40, 25).y, 40); __RP__.step(3);
+        cam.position.set(at.x, 33, at.z); cam.rotation.set(-Math.PI / 2, 0, 0); cam.fov = 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); R.followSun(at); while (RP.SunMap.wait) RP.SunMap.draw(1);
+        RP.Sea.update(20, cam); RP.Sky.rooms(cam.position, 1); RP.Sky.dome.position.copy(cam.position); R.draw(0); const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, m = H / 2 / (9 * Math.tan(Math.PI / 6)), out = [];
+        for (const sz of [-1, 1]) for (const sx of [-1, 1]) { const n = Math.round(2.6 * m), a = new Uint8Array(n * n * 4), s = [0, 0, 0]; gl.readPixels(Math.round(W / 2 + (sx > 0 ? 1 : -3.6) * m), Math.round(H / 2 + (sz > 0 ? 1 : -3.6) * m), n, n, gl.RGBA, gl.UNSIGNED_BYTE, a); for (let i = 0; i < a.length; i++) if (i % 4 < 3) s[i % 4] += a[i] / (n * n); out.push(s.map(Math.round)); }
+        return out; });
+      const red = r.map(c => c[0] / (c[1] + c[2])); ok(r.every(c => c[1] > 60) && Math.max(...red) < Math.min(...red) + 0.06, `the pool is as deep in all four corners, on ${q}`, r); await p.close();
+    }
+  },
   async drive(b) {
     const p = await page(b, { w: 320, h: 200 }); await p.evaluate(`__RP__.start('chase')`);
     const r = await p.evaluate(() => {

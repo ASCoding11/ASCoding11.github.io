@@ -271,7 +271,7 @@
         '  vec2 sl = a.xy * 0.010 + vec2(b.y, -b.x) * 0.012; vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y));',
         // down through the water to the floor, or to a side
         '  vec3 r = refract(-V, N, 0.752); float D = 0.62, t = D / max(-r.y, 0.05); vec2 q = p - uP.xy;',
-        '  vec2 tw = (sign(r.xz) * uP.zw - q) / (abs(r.xz) + 1e-4) * sign(r.xz) * sign(r.xz); float side = min(tw.x, tw.y); bool wall = side < t; t = min(t, max(side, 0.0));',
+        '  vec2 tw = (sign(r.xz) * uP.zw - q) * sign(r.xz) / (abs(r.xz) + 1e-4); float side = min(tw.x, tw.y); bool wall = side < t; t = min(t, max(side, 0.0));',
         '  vec3 h = vec3(q.x, 0.0, q.y) + r * t; vec2 e = wall ? (tw.x < tw.y ? h.zy : h.xy) : h.xz;',
         '  vec2 g = abs(fract(e * 4.0) - 0.5), fw = fwidth(e * 4.0); float line = clamp((0.05 - min(0.5 - g.x, 0.5 - g.y)) / max(max(fw.x, fw.y), 0.02) + 0.5, 0.0, 1.0) * (1.0 - smoothstep(0.15, 0.6, max(fw.x, fw.y)));',
         '  float mot = fract(sin(dot(floor(e * 4.0), vec2(12.99, 78.23))) * 43758.5); vec3 tile = mix(vec3(0.30, 0.46, 0.47), vec3(0.40, 0.57, 0.56), mot * (1.0 - smoothstep(0.3, 1.2, max(fw.x, fw.y)))) * (1.0 - 0.25 * line);',
@@ -293,7 +293,7 @@
         '      if (abs(wn.y) < 0.8 && wn.x < 0.95) cl = wn.x < 0.46 ? mix(vec3(0.03, 0.04, 0.045) * uFill, vec3(1.5, 0.86, 0.36), uLit * 0.8) : vec3(0.10, 0.23, 0.18) * uFill; refl = cl; } }',
         '  float fres = 0.02 + 0.98 * pow(1.0 - max(dot(N, V), 0.0), 5.0); vec3 col = mix(body, refl, fres);',
         '  vec3 H = normalize(uSunDir + V); vec2 hv = -H.xz / max(H.y, 0.05) - sl * 1.6; col += uSun * (sh * min(exp(-dot(hv, hv) / 0.0009) * 30.0, 6.0)) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0));',
-        '  gl_FragColor = vec4(col, mix(0.86, 1.0, fres));',
+        '  gl_FragColor = vec4(col, 1.0);',
         '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', '  #include <fog_fragment>',
         '}'
       ].join('\n')
