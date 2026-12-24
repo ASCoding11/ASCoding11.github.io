@@ -56,6 +56,7 @@
         if (window.__me) { var m = window.__me, y = m.yaw, b = 6.5 + Math.abs(m.v) * 0.05; cam.x += (m.pos.x - Math.sin(y) * b - cam.x) * Math.min(1, dt * 6); cam.z += (m.pos.z - Math.cos(y) * b - cam.z) * Math.min(1, dt * 6); cam.y = m.pos.y + 2.2; cam.look = [m.pos.x, m.pos.y + 0.9, m.pos.z]; }
         cars.forEach(function (h) { RP.Cars.lod(h, P.get('lod') ? +P.get('lod') : RP.Cars.lodAt(Math.hypot(cam.x - h.at, cam.y, cam.z), h.lvl)); });
         R.camera.position.set(cam.x, cam.y, cam.z); if (cam.look) R.camera.lookAt(cam.look[0], cam.look[1], cam.look[2]); else R.camera.rotation.set(cam.pitch, -cam.yaw, 0, 'YXZ'); R.camera.updateMatrixWorld();
+        if (P.get('door')) { var dq = P.get('door').split(',').map(Number); RP.Doors.show({ h: cars[0] }, dq[1] || 1, dq[0]); }
         V.frame(dt, dt); RP.windU.value += dt; RP.wetU.value = RP.Weather.wet; RP.Sky.update(dt); RP.CityLight.update(cam, function () { return null; });
         RP.Sky.dome.position.copy(R.camera.position); RP.Sky.dome.scale.setScalar(1500); R.followSun(cam.look ? new THREE.Vector3(cam.look[0], 0, cam.look[2]) : R.camera.position); R.draw(dt);
         info.textContent = (P.get('test') ? '' : 'calls ' + R.stats.calls + ' tris ' + (R.stats.tris / 1000).toFixed(1) + 'k') + (window.__me ? '\n' + (window.__me.v * 3.6).toFixed(0) + ' km/h' : ''); window.__stats = R.stats;
