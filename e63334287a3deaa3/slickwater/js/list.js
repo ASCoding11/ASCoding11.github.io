@@ -431,7 +431,6 @@
       sets/auction
       sets/roofs
       sets/bridges
-      sets/tunnels
       sets/ships
       sets/marina
       sets/landings
