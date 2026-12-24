@@ -173,7 +173,7 @@
     }
     for (var gi = 0; gi < p.J.g.length; gi++) { var gg = p.J.g[gi]; if (gg[0] !== 'none') yield* piece(gg[0], gg[1] / 100, gg.slice(2)); if (gi % 24 === 23) { yield; since = performance.now(); } } yield; since = performance.now(); for (gi = 0; p.own.ground && gi < p.own.ground.length; gi++) yield* piece(p.own.ground[gi][0], p.own.ground[gi][1], [p.own.ground[gi][2]], true); for (gi = 0; p.paint && gi < p.paint.length; gi++) { yield* piece('line', p.paint[gi][1], [p.paint[gi][0]], true); if (gi % 60 === 59) yield; }
     yield; if (K.knolls) yield* K.knolls(p, cx, cz, MAT.lawn[0] * 256, vert, X);
-    if (!n) return; var buf = new ArrayBuffer(n * 12), S = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf); for (var i = 0; i < n; i++) { for (var j = 0; j < 3; j++) { S[i * 6 + j] = Math.round(V[i * 7 + j] * 64); N[i * 12 + 8 + j] = Math.round(V[i * 7 + 4 + j] * 127); } U[i * 6 + 3] = V[i * 7 + 3]; }
+    if (!n) return; var buf = new ArrayBuffer(n * 12), S = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf); for (var i = 0; i < n; i++) { for (var j = 0; j < 3; j++) { S[i * 6 + j] = Math.round(V[i * 7 + j] * 64); N[i * 12 + 8 + j] = Math.round(V[i * 7 + 4 + j] * 127); } U[i * 6 + 3] = V[i * 7 + 3]; if (i % 5000 === 4999) yield; } yield;
     var r = Math.max(b[2] - b[0], b[3] - b[1]) / 2 + 4, m = G.ground({ v: buf, i: n > 65535 ? new Uint32Array(X) : new Uint16Array(X), n: n }, new T.Box3(new T.Vector3(-r, -4, -r), new T.Vector3(r, 24, r)));
     m.material = groundMat(); m.name = 'park ' + p.id; m.position.set(cx, 0, cz); m.updateMatrix(); C.root.add(m); m.updateMatrixWorld(true); p.ground = m; p.tris = X.length / 3;
   }
@@ -234,6 +234,7 @@
     var J = p.J, b = J.b, i, own = p.own, near = {}, F = RP.Flora, X = function (v) { return b[0] + v / 100; }, Z = function (v) { return b[1] + v / 100; };
     // street trees the City counted too stand there already
     for (var k in C.tiles) { var t = C.tiles[k], A = t.props[0]; if (A && t.x0 < b[2] && t.x0 + 256 > b[0] && t.z0 < b[3] && t.z0 + 256 > b[1]) for (i = 0; i < A.length; i += 6) near[Math.floor(A[i] / 3) + '_' + Math.floor(A[i + 2] / 3)] = 1; }
+    yield 0;
     // the real ones, where somebody has looked (tools/city/treesbin.py): in place of the map's
     var real = [], J_t = C.trees(b[0], b[1], b[2], b[3], true, function (k, x, z, H, w) { var c = p.cell(x, z); if (c >= 0 && p.R[c] !== 255) real.push([F.kinds[k] || 'elm', (x - b[0]) * 100, (z - b[1]) * 100, H * 10, w]); }) && real.length >= J.t.length * 0.2 ? yield* settle(p, real) : J.t;   // (hardly any there: the park was being rebuilt, or lies on a roof)
     function tree(a) {

@@ -33,6 +33,8 @@ const WAYS = {
   zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
   // the Arsenal: up the front steps to the door, which stops you
   arsenal: [545.5, -1528, -1.57, 300, r => r.max > 2.6 && r.d > 6 && r.d < 10.5],
+  // along the colonnade to the clock, and through its arch
+  zooclock: [511.8, -1572, 3.1416, 420, r => r.max < 0.6 && r.d > 15],
   // the Reservoir's railing stops you before the water
   reservoir: [225, -3388.5, Math.PI, 300, r => r.d > 1 && r.d < 6 && r.end > 0],
   // Pier 11: in at one end of the ferry hall and out at the other, on to the head of the pier
