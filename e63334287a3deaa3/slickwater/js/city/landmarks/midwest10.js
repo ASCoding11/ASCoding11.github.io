@@ -8,6 +8,7 @@
   'use strict';
   var L = RP.Landmarks, V = RP.Villages, E = L.E, S = L.style, D = L.D, P0 = { plain: true }, HAVE = {}, FACE = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 };
   var NAMES = ['THE UPWARD', 'NO VIEW TERRACE', 'THE DEPOSIT', 'ELEVATOR ARMS', 'THE STUDIO', 'DOORMAN HOUSE', 'THE AMENITY', 'RIVER GLIMPSE', 'THE SUBLET', 'PENTHOUSE POINTE'], INNS = ['HOTEL SMALL HOURS', 'THE NARROW INN', 'HOTEL LATE CHECKOUT', 'THE MINIBAR', 'HOTEL NO VACANCY', 'THE TINY TOWEL', 'HOTEL FERRY', 'THE LOST KEYCARD'];
+  var ALSO = { '334 WEST 39': [[-411.4, 538.1, 0.8]] };   // a second building of the City's that is a piece of this one (tools/landmarks/doubles.py finds them)
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   S('wtRoll', { kind: 2, bay: 0, fh: 0.3, h: 0.1, mw: 0, wall: '#7b7e7e', sp: '#4b4d4d', tex: 'stucco', e: 0 }); S('wtRail', { kind: 0, tex: 'stucco', wall: '#aebcc0', metal: 0.2, rough: 0.2, grit: 0.1 }); S('wtSlab', { kind: 0, tex: 'stucco', wall: '#b9b7b0', rough: 0.8 }); S('wtFoot', { kind: 1, bay: 4.4, fh: 4.8, w: 4, h: 3.6, sill: 0.3, n: 2, mw: 0.08, dep: 0.2, fr: 0.06, tex: 'stone', wall: '#8f8d87', mu: '#3a3d40', bl: 0.3, lit: 1.6, e: 0.4 });
   // the walls: one style for each material, use and look (0 plain rows, 1 dark panels between the windows of a bay, 2 long bands)
@@ -20,14 +21,21 @@
   }
   function size(P) { return Math.abs(L.area(P)); }
   function mid(P) { var A = 0, x = 0, z = 0, n = P.length / 2, i, j, c; for (i = 0; i < n; i++) { j = (i + 1) % n; c = P[i * 2] * P[j * 2 + 1] - P[j * 2] * P[i * 2 + 1]; A += c; x += (P[i * 2] + P[j * 2]) * c; z += (P[i * 2 + 1] + P[j * 2 + 1]) * c; } return [x / 3 / A, z / 3 / A]; }
+  // the shapes of three whose wings the generator ran together, read off the laser scan by hand: [from, to, outline]
+  var TRUE = {
+    '737 10': [[5.7, 89, [-886.5, -471, -873, -471, -873, -437.5, -886.5, -437.5]], [5.7, 104.6, [-873, -454.5, -846.5, -454.5, -846.5, -421.5, -864.3, -421.5, -864.3, -441, -873, -441]], [104.6, 108, [-873, -452, -858, -452, -858, -441, -873, -441]], [108, 115.5, [-867, -447, -858, -447, -858, -441, -867, -441]]],
+    '319 WEST 48': [[4.3, 46, [-409.3, -279.5, -360.1, -279.5, -360.1, -259.4, -409.3, -259.4]], [4.3, 40.8, [-393.5, -259.4, -378, -259.4, -378, -255.2, -393.5, -255.2]], [46, 49, [-394, -270, -376.2, -270, -376.2, -262, -394, -262]], [49, 58.6, [-389.8, -270, -382, -270, -382, -262, -389.8, -262]]],
+    '235 West 48': [[8.8, 118.7, [-221.5, -259.9, -221.4, -276.8, -201, -276.8, -201, -285, -183, -285, -183, -277.4, -163.7, -277.4, -163.7, -259.9]], [118.7, 122.2, [-210, -259.9, -210, -274, -178, -274, -178, -259.9]], [122.2, 132, [-202, -266.5, -202, -274, -186.5, -274, -186.5, -266.5]], [132, 137.6, [-198, -270, -198, -278, -186.5, -278, -186.5, -270]]]
+  };
   V.WTOWERS.forEach(function (c, ci) {
+    if (TRUE[c[0]]) c[11] = c[11].filter(function (t) { return !t[0]; }).concat(TRUE[c[0]]);
     var id = 'wtower' + ci, h = hash(c[0]), T = c[11], use = /^[RDC]/.test(c[3]) ? 'r' : /^H/.test(c[3]) ? 'h' : 'o', look = c[6] ? (use === 'o' ? h % 3 : h % 2) : h % 3, w = style(c, use, look), fh = c[10], g = 5, top = Math.max.apply(null, T.map(function (t) { return t[1]; }));
     // the way in: on the longest side street; on an avenue only if there is nothing else
     var F = c[12], way = -1; F.forEach(function (f, i) { var r = f[3] * (/[ns]/.test(f[0]) ? 10 : 1); if (way < 0 || r > F[way][3] * (/[ns]/.test(F[way][0]) ? 10 : 1)) way = i; });
     var lob = F.map(function (f, i) { return i === way ? Math.min(6.5, f[3] * 0.4) : 0; });
     if (F.length) E.shopRow(id, F.map(function (f, i) { return [f[0], f[1], f[2], f[3], i === way ? f[3] * (0.34 + h % 4 * 0.1) : -1, lob[i]]; }), E.nearest(c[6] ? '#2c2d2e' : ['#4a4d4e', '#9c9d9b', '#2c2d2e', '#c9bfa9'][h % 4]), { g: g });
     L.add(id, {
-      local: top < 100, x: c[1], z: c[2], near: 150, high: 70, cut: [[c[1], c[2], 0.8]],
+      local: top < 112, x: c[1], z: c[2], near: 150, high: 70, cut: [[c[1], c[2], 0.8]].concat(ALSO[c[0]] || []),
       shell: function (k) {
         T.forEach(function (t, i) {
           var P = t[2], y0 = t[0], y1 = t[1], A = size(P), cap = i && (A < 130 || y1 - y0 < 5) && y1 > top - 14; V.hard(k, P, y0, y1); V.rim(k, P, y1);

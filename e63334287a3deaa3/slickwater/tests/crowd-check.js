@@ -8,3 +8,6 @@ const r = await ev(() => {
   return { people: RP.Peds.list.length, want: RP.Peds.want(), far: RP.Crowd.drawn, near: acts.length, idle: RP.Idlers.list.length, dogs: RP.Dogs.list.length, lods: acts.map(a => a.lodLevel).join(''), nearTris: acts.map(n), all: all, everybody: [all[0] - none[0], all[1] - none[1]], ofIt: { you: all[0] - notme[0], near: near[0] - none[0] - (all[0] - notme[0]), far: all[0] - near[0] } };
 }); log(JSON.stringify(r)); await ev(() => __RP__.step(2)); await shot('rush');
 const max = { low: 60000, medium: 250000 }[process.env.Q || 'medium']; ok('people cost under ' + max + ' triangles', r.everybody[0] < max);
+// who belongs where (RP.Crowd.fit): every district has its kind, students in the Village, no vests at night
+{ const f = await ev(() => { const C = RP.Crowd, F = C.fit, h = RP.Clock.h, no = RP.Gps.zones.filter(z => C.area((z[1] + z[2]) / 2, (z[3] + z[4]) / 2) === 'any').map(z => z[0]); RP.Clock.h = 12; const day = F('nym20', 0, 0), v = F('nym02', 565, 3116), o = F('nym02', 700, 100); RP.Clock.h = 21; const night = F('nym20', 0, 0); RP.Clock.h = h; return { no, day, night, v, o }; });
+  ok('people belong where they are ' + JSON.stringify(f), !f.no.length && f.night < 0.1 && f.day <= 0.4 && f.v > 2 && f.o < 1); }

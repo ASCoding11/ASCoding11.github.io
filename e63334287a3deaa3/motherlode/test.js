@@ -775,8 +775,8 @@ function longGame(perks, seed, days) {
   const p = fresh(); p.S.stars = 1e5; p.S.cash = 7; const se = p.S.starEarn, te = p.S.totalEarn, H = D.POWERS.head.cash; p.buyPower('head'); const a = p.S.cash; p.buyPower('head'); ok(a === 7 + H[0] && p.S.cash === 7 + H[1] && p.S.starEarn === se && p.S.totalEarn === te, 'Head Start counts at once: $' + H[0] + ', then up to $' + H[1] + ', and it is not income');
   p.S.cash = 3; p.buyPower('gear'); ok(p.S.cash === 3, 'other powers pay nothing');
   // how long the way back takes: a figure for every size of mine, longer for bigger ones
-  const b = fresh(), mins = []; b.S.cash = 1e300; for (let m = 0; m < D.MINES.length; m++) { if (m) b.openMine(m); b.S.cash = 1e300; while (b.build(m)) b.S.cash = 1e300; mins.push(b.backMins()); } ok(fresh().backMins() === 5 && mins.every((x, i) => x >= 5 && x <= 60 && (!i || x >= mins[i - 1])) && mins[5] === 35, 'the way back, in minutes, with one to six mines finished: ' + mins);
-  ok(/x >= w \* 1\.5 \? L\('A big jump, and worth it now\.'\) : L\('Worth it now\.'\) : L\('You can, but the jump is still small\./.test(g) && /\(can \? starAdvice\(\) : ''\)/.test(g), 'the Stars card says whether it is worth it yet, and from when');
+  const b = fresh(), mins = []; b.S.cash = 1e300; for (let m = 0; m < D.MINES.length; m++) { if (m) b.openMine(m); b.S.cash = 1e300; while (b.build(m)) b.S.cash = 1e300; mins.push(b.backMins()); } ok(fresh().backMins().join() === '5,13' && mins.every((x, i) => x[0] >= 5 && x[1] <= 60 && x[1] > x[0] && (!i || x[0] >= mins[i - 1][0] && x[1] >= mins[i - 1][1])) && mins[5].join() === '35,60', 'the way back, in minutes, with one to six mines finished: ' + mins);
+  ok(/x >= w \* 1\.5 \? L\('A big jump, and worth it now\.'\) : L\('Worth it now\.'\) : near \? L\('Nearly: a few more Stars and it is worth it\.'\) : L\('You can, but the jump is still small\./.test(g) && /\(can \? starAdvice\(\) : ''\)/.test(g), 'the Stars card says whether it is worth it yet, and from when');
   ok(/if \(b\.id === 'starYes' && Date\.now\(\) - askAt > 500\) \{ closeModal\(\); core\.prestige\(\)/.test(g) && (g.match(/core\.prestige\(\)/g) || []).length === 1, 'cashing in happens only from the question, and a double tap does not answer it');
   // the question, for a player with nothing, and for one with everything
   const ES = {}; new Function('window', 'BackRoomLang', require('fs').readFileSync(__dirname + '/es.js', 'utf8'))({ BackRoomLang: 1 }, { add: x => Object.assign(ES, x) });
@@ -786,7 +786,7 @@ function longGame(perks, seed, days) {
   const q1 = fresh(); q1.S.starEarn = MLCore.earnFor(6) * 1.001; q1.S.cash = 5e6; const [one] = ask(q1);
   ok(/You keep/.test(one) && /You start over/.test(one) && /Your cash: \$5M/.test(one) && /they come along for free/.test(one) && /still small.*from x2\./.test(one) && !/closes? until|Foreman|Headframe|The dig|shop/.test(one), 'the question lists what this player has, and no more');
   b.S.starEarn = 1e60; b.S.tower = 2; b.S.jobs = { d: 1, p: [1], j: [], all: 0, b: 0, t: 1e5, r: 0 }; b.S.dig = b.S.dig || { o: 42, n: 3 }; b.buyHelp('fore', 0); b.S.pow.crew = 1; const [all] = ask(b, false, true), [allEs, miss] = ask(b, true, true);
-  ok(D.MINES.slice(1).every(x => all.includes(x.name)) && /These mines close until you open them again/.test(all) && /The Foreman/.test(all) && /\+25% of every finished mine/.test(all) && /Golden Headframe/.test(all) && /What you bought in the shop/.test(all) && !/come along for free/.test(all) && /A big jump/.test(all), 'with every mine open it names each one that closes');
+  ok(D.MINES.slice(1).every(x => all.includes(x.name)) && /These mines close until you open them again/.test(all) && /The Foreman/.test(all) && /\+25% there, \+10% in the others/.test(all) && /Golden Headframe/.test(all) && /What you bought in the shop/.test(all) && !/come along for free/.test(all) && /A big jump/.test(all), 'with every mine open it names each one that closes');
   ok(!miss.length && !/\{\w+\}/.test(all + allEs + one) && /Conservas/.test(allEs), 'and all of it is there in Spanish' + (miss.length ? ', not: ' + miss.join(' | ') : ''));
   // the letters after T
   const let1 = (g.match(/var LETTERS = '([^']+)'/) || [])[1]; ok(T.fmt(1e15) === '1aa' && T.fmt(1e18) === '1ab' && T.fmt(1e21) === '1ac' && /^1aa is 1,000T, 1ab is 1,000aa, 1ac is 1,000ab/.test(let1) && ES[let1] && (g.match(/L\(LETTERS\)/g) || []).length === 2 && /!set\.abc && !set\.sci[^\n]*set\.abc = 1; toast\(L\('1aa = 1,000T'\)/.test(g), 'aa, ab and ac are explained when they first come up, and stay explained in Mines and Settings');
@@ -886,9 +886,9 @@ function longGame(perks, seed, days) {
     if (job === 'fit') { for (let k = 0; k < G.bits; k++) { while (c.dig.pieces()[k]) c.dig.turn(k); c.dig.put(k); } return c.dig.dug() - n; }
     for (let k = 0; k < G.bits && c.dig.dug() === n; k++) { const s = c.dig.site(); s.bits.forEach((b, j) => { if (c.dig.dug() === n && !c.dig.found(j)) { c.dig.go(b[0], b[1]); drive(c); } }); } return c.dig.dug() - n; };
 
-  // when: with the fourth mine, two bones at once, another every six hours whether you play or not, and they wait
-  { const a = fresh(); a.S.cash = 1e300; a.openMine(1); a.openMine(2); at(a, 0); ok(!a.S.dig && !a.dig.now() && a.dig.mult() === 1 && !a.dig.open(), 'dig: nothing before Cinder Gorge');
-    const c = deep(); ok(c.dig.left() === G.first && c.dig.now().n === 0, 'dig: it opens with Cinder Gorge, with ' + G.first + ' bones');
+  // when: with the third mine, two bones at once, another every six hours whether you play or not, and they wait
+  { const a = fresh(); a.S.cash = 1e300; a.openMine(1); at(a, 0); ok(!a.S.dig && !a.dig.now() && a.dig.mult() === 1 && !a.dig.open(), 'dig: nothing before Frostfang Peak'); a.S.cash = 1e300; a.openMine(2); at(a, 0); ok(a.dig.left() === G.first, 'dig: it opens with Frostfang Peak');
+    const c = deep(); ok(c.dig.left() === G.first && c.dig.now().n === 0, 'dig: a player who has it, with ' + G.first + ' bones');
     at(c, G.every - 0.1); const l0 = c.dig.left(); at(c, G.every + 0.1); ok(l0 === G.first && c.dig.left() === G.first + 1, 'dig: another after ' + G.every + ' hours');
     at(c, 72); const l3 = c.dig.left(); ok(l3 === G.first + 72 / G.every, 'dig: three days away are ' + l3 + ' bones to come back to, not none');
     at(c, -500); at(c, 72); ok(c.dig.left() === l3, 'dig: a clock turned back and forth gives nothing'); at(c, 24 * 300); ok(c.dig.left() === c.dig.all && c.dig.all === 42 && Math.round((c.dig.all - G.first) * G.every / 24) === 10, 'dig: 42 bones, ten days of them');
@@ -957,18 +957,39 @@ function longGame(perks, seed, days) {
   // a mine with every shaft built sells for a quarter more, for good
   { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e200; const M = c.S.mines[0], ev = []; c.on(e => { if (e.k === 'full') ev.push(e.m); });
     while (M.shafts.length < D.MINES[0].shafts - 1) c.build(0); hireAll(c); const f0 = c.flow(0, true).rate; ok(c.fullMult(0) === 1 && !ev.length, 'full: not while a shaft is missing'); c.build(0); const s = M.shafts.pop(), f1 = c.flow(0, true).rate; M.shafts.push(s);
-    ok(ev.join() === '0' && c.fullMult(0) === 1.25 && c.fullMult(1) === 1 && near(f1 / f0, 1.25), 'full: the last shaft makes everything that mine sells worth 25% more, once, and only there');
+    ok(ev.join() === '0' && c.fullMult(0) === 1.25 && near(c.fullMult(1), 1.1) && near(f1 / f0, 1.25), 'full: the last shaft makes everything that mine sells worth 25% more, once, and every other mine 10%');
     const got = m => { const a = c.S.mines[m]; a.shafts[0].tok = 5; return c.tapShaft(m, 0); }, was = S => { const k = S.full; S.full = {}; const x = got(0); S.full = k; return x; }; const n0 = was(c.S), n1 = got(0); ok(near(n1 / n0, 1.25), 'full: nuggets too');
     const sale = () => { const y = c.S.mines[0].yard; let cash = 0; const f = e => { if (e.k === 'sale' && e.m === 0) cash = cash || e.cash / e.amt; }; c.on(f); for (let i = 0; i < 4000 && !cash; i++) c.step(0.05); return cash; }; const p1 = sale() / c.saleMult(); c.S.full = {}; const p0 = sale() / c.saleMult(); ok(near(p1 / p0, 1.25, 1e-6), 'full: and every sale'); c.S.full = { sunny: 1 };
     c.S.starEarn = 1e30; c.prestige(); ok(c.S.mines[0].shafts.length < 10 && c.fullMult(0) === 1.25, 'full: cashing in takes the shafts and leaves the 25%'); ok(MLCore.create(save(c)).fullMult(0) === 1.25, 'full: and so does a save');
     const o = fresh(); o.S.cash = 1e300; while (o.build(0)); const old = save(o); delete old.full; delete old.dig; ok(MLCore.create(old).fullMult(0) === 1.25 && MLCore.create({ v: 2 }).fullMult(0) === 1, 'full: a save from before with a finished mine gets it');
-    ok(/case 'full':[\s\S]{0,200}cine\(L\('Every shaft built'\)/.test(g) && /core\.fullMult\(m\) > 1 \? L\('✓ Every shaft built/.test(g) && /i \+ 1 === D\.MINES\[m\]\.shafts && core\.fullMult\(m\) === 1\) A\.text\(g, L\('The last one:/.test(g), 'full: a banner says so, the sign of the last shaft and the mine\'s card promise it'); }
+    ok(/case 'full':[\s\S]{0,200}cine\(L\('Every shaft built'\)/.test(g) && /core\.isFull\(m\) \? L\('✓ Every shaft built/.test(g) && /i \+ 1 === D\.MINES\[m\]\.shafts && !core\.isFull\(m\)\) A\.text\(g, L\('The last one:/.test(g), 'full: a banner says so, the sign of the last shaft and the mine\'s card promise it'); }
   function hireAll(c) { const M = c.S.mines[0]; M.shafts.forEach((s, i) => c.hire(0, 'shaft', i)); c.hire(0, 'lift'); c.hire(0, 'yard'); }
 
   // the panels: dollars a second first
   { const part = (a, b) => g.slice(g.indexOf(a), g.indexOf(b, g.indexOf(a))), first = t => (t.match(/rows\.push\(\[(?:'[^']*' \+ )?L\('([^']+)'\)/) || [])[1], P = part("if (p.kind === 'shaft') {\n", "q('#pst').innerHTML"), l = P.slice(P.indexOf("'lift'")), y = P.slice(P.indexOf('core.cartStats'));
     ok(first(P) === 'Output' && first(l) === 'Moves about' && first(y) === 'Sells about' && /'Moves about'[^\n]*'spd'\]/.test(l) && /'Sells about'[^\n]*'spd'\]/.test(y) && !/L\('Speed'\)[^\n]*'spd'\]/.test(P), 'panels: dollars a second first, and biggest, for the lift and the minecart as for a shaft');
     ok(/var sm = core\.saleMult\(\) \* core\.fullMult\(p\.m\)/.test(g) && /core\.saleMult\(\) \* core\.fullMult\(m\);/.test(g), 'panels: a finished mine shows what it really earns'); }
+
+  // old mines keep a reason to be finished: five of them make the sixth earn half as much again
+  { const c = fresh(); for (const id of ['sunny', 'ruby', 'frost', 'cinder', 'comet']) c.S.full[id] = 1; ok(near(c.fullMult(5), 1.5) && near(c.fullMult(0), 1.25 * 1.4), 'full: five finished mines make the last one earn x1.5'); }
+
+  // the goal is never stuck on "Cash in for Stars": it names the next thing to build, and cashing in is the second line
+  { const src = g.match(/  function goalNow\(\) \{[\s\S]*?\n  \}\n/)[0]; const c = fresh(); c.S.goal = D.GOALS.findIndex(x => x.id === 'p2'); c.S.stats.prest = 1; c.S.stars = 10; c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e6; c.S.starEarn = 1e30;
+    const now = () => new Function('core', 'S', 'D', src + 'return goalNow();')(c, () => c.S, D), a = now(); ok(c.goal().kind === 'prest' && c.starReady() && a.kind === 'shafts' && a.next && a.mine === 'Sunny Hollow' && a.n === 2 && /in \{m\}/.test(a.text), 'goal: worth cashing in or not, the box names the next thing to build and in which mine');
+    c.S.cash = 1e300; while (c.build(0)) c.S.cash = 1e300; c.S.mines[0].shafts.length = 3; ok(now().mine === 'Ruby Ridge', 'goal: an old mine that was finished once is left alone');
+    const sl = g.match(/  var starAt = 0;\n  function starLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6, ready = true, other = 'job'; const mv = { job: -1e9, dig: -1e9 };
+    const f = new Function('core', 'performance', 'movedAt', 'secondLine', sl + 'return starLine;')({ goal: () => ({ kind: 'prest' }), starReady: () => ready }, { now: () => clock }, mv, () => other), says = [f()];
+    mv.job = clock; says.push(f()); mv.job = -1e9; clock += 125e3; says.push(f()); other = ''; says.push(f()); ready = false; says.push(f()); ok(says.join() === 'star,,,star,', 'goal: cashing in has the second line for two minutes, not while you do a job, then when nothing else needs it (' + says + ')');
+    ok(!D.GOALS.some(x => /^Build Shaft 6/.test(x.text)), 'goal: six shafts says "in a mine"'); }
+
+  // the Foreman on "Spend half" lets the cash reach the next shaft
+  { const go = part => { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.view(1); c.S.cash = 1e300; c.build(1); const M = c.S.mines[1]; M.shafts.forEach(x => { x.mgr = true; x.L = 20; }); M.lift.L = M.yard.L = 35; M.lift.boss = M.yard.boss = true; c.S.fore.L = 6; c.S.fore.on = true; c.S.fore.mode = 'half';
+      const p = c.buildCost(1); c.S.cash = p * part; let low = 9, at = 0; for (let t = 0; t < 600; t += 0.25) { c.step(0.25); low = Math.min(low, c.S.cash / p); if (!at && c.S.cash >= p) at = t; } return [low, at]; };
+    const a = go(1.05), b = go(0); ok(a[0] > 0.99 && b[1] && b[1] < 150, 'Foreman, "half": the price of the next shaft stays in your hand (lowest ' + a[0].toFixed(2) + ' of it), and from nothing it is there after ' + Math.round(b[1]) + ' s'); }
+
+  // a run begun with the price list before this one keeps it until it cashes in
+  { const o = MLCore.create({ v: 3, bal: 2, cash: 1e60, stars: 5000, starEarn: 1e45, mines: [1, 1, 1, 1, 1, 0].map(x => ({ open: !!x, shafts: [{ L: 9, mgr: true }] })) }); ok(o.S.oldRun === 2 && near(o.mineCost(5), 1.2e41) && near(o.mineCost(4), D.MINES[4].cost), 'prices: a save from before opens Prism Deep for what it said'); o.S.cash = 1e300; o.openMine(5); o.S.cash = 1e300; o.build(5); ok(near(o.buildCost(5), D.MINES[5].mult * D.SHAFT.unlock0 * 72), 'prices: and builds its shafts for what they said');
+    const b = MLCore.create(JSON.parse(JSON.stringify(o.save()))); ok(b.S.oldRun === 2, 'prices: after a reload too'); b.S.starEarn = 1e60; b.prestige(); ok(!b.S.oldRun && near(b.mineCost(5), D.MINES[5].cost), 'prices: the new ones come with the next run'); }
 
   // one box, and its second line
   ok(/body\.panel #goal :is\(#gTwo,#jobLn\)\{display:none\}/.test(h) && /body\.panel #goal \.gt span\{white-space:normal/.test(h), 'box: on a sideways phone with a panel open it is only the goal, in full');
@@ -1022,8 +1043,9 @@ function longGame(perks, seed, days) {
     const none = [...new Set(say)].filter(s => s && s !== 'Finished' && !ES[s]); ok(!none.length, 'Spanish for every line of the screen and the dig' + (none.length ? ', not: ' + none.slice(0, 4).join(' | ') : '')); }
 
   // the page: in the right order, the dig above the ad breaks, and ways in
+  ok(/function other\(e\) \{ return down && e\.pointerId !== finger; \}/.test(v) && (v.match(/other\(e\)/g) || []).length === 4, 'the dig follows one finger at a time: down, move and up all ask whose it is');
   { const pos = f => h.indexOf('<script src="js/' + f + '.js">'); ok(pos('data') > 0 && pos('dig') > pos('data') && pos('dig') < pos('core') && pos('bones') > pos('art') && pos('digjobs') > pos('bones') && pos('digjobs') > pos('audio') && pos('digview') > pos('digjobs') && pos('digview') > pos('bones') && pos('digview') > pos('audio') && pos('digview') < pos('game'), 'dig: the page loads it');
-    ok(/<section id="dig" hidden[^>]*data-no-ad-refresh/.test(h) && /if \(dv\.isOpen\(\)\) dv\.frame\(dt\); else draw\(dt\);/.test(g) && /if \(w === 'jobs'\) openJobs\(\); else if \(w === 'dig'\) openDig\(\)/.test(g) && /q\('#gTwo'\)\.addEventListener\('click', function \(\) \{ AU\.play\('click'\); openDig\(\)/.test(g) && /drawCave\(cr\)/.test(g), 'dig: from the box, the menu and the cave at the bottom of the mine'); }
+    ok(/<section id="dig" hidden[^>]*data-no-ad-refresh/.test(h) && /if \(dv\.isOpen\(\)\) dv\.frame\(dt\); else draw\(dt\);/.test(g) && /if \(w === 'jobs'\) openJobs\(\); else if \(w === 'dig'\) openDig\(\)/.test(g) && /q\('#gTwo'\)\.addEventListener\('click', function \(\) \{ AU\.play\('click'\); if \(second === 'star'\) openStars\(\); else openDig\(\)/.test(g) && /drawCave\(cr\)/.test(g), 'dig: from the box, the menu and the cave at the bottom of the mine'); }
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

@@ -6,8 +6,11 @@
  *   node e63334287a3deaa3/hemlock/tests/play-measure.js match  [easy,normal,hard] [how many]
  *   node e63334287a3deaa3/hemlock/tests/play-measure.js sleep  [easy,normal,hard] [how many]     (walks off, then sleeps up a tree all match)
  *   node e63334287a3deaa3/hemlock/tests/play-measure.js idle   [easy,normal,hard] [how many]     (never touches a key)
+ *   node e63334287a3deaa3/hemlock/tests/play-measure.js kinds  [easy,normal,hard] [how many]     (no player: what each kind of contender does, and
+ *                                                                                               which side the dangers and the crates come down on)
  * GAME=<folder> measures another copy of the site (a check-out of an older commit, for before and after); HZ=30 plays at 30 steps a
- * second; ASSIST=0|1 turns "Turn to face the nearest foe" off or on (left out: as a new player gets it); JOBS browsers at a time.
+ * second; ASSIST=0|1 turns "Turn to face the nearest foe" off or on (left out: as a new player gets it); TRY='{"normal":{"hit":0.6}}' tries other numbers for
+ * a level (HK.LEVELS, and skill for HK.BOT_SKILL); JOBS browsers at a time.
  *
  * The player: sees everything a quarter of a second late (and only what is in front of them, or has just hit them); aims with an
  * error that wanders up to about 14 degrees; swings every half to one second when they think a foe is near; raises a guard for about
@@ -90,6 +93,7 @@ function inPage() {
     if (this.held > 0 && --this.held === 0) K.mouse(false, false);
     const p = -0.12; K.look(this.yaw, p); K.aim(me.pos.x + Math.sin(this.yaw) * 12, me.pos.y + 1.3 + 12 * Math.tan(p) + 0.4, me.pos.z + Math.cos(this.yaw) * 12);
   };
+  if (window.TRY) for (const l in TRY) { Object.assign(HK.LEVELS[l], TRY[l]); if (TRY[l].skill) HK.BOT_SKILL[l] = TRY[l].skill; }
   const cam = HK.Game.camera; let skyT = 0;
   function step(t) { if (t >= skyT || t < skyT - 2) { skyT = t + 0.5; cam.position.set(M.me.pos.x, M.me.pos.y + 3, M.me.pos.z - 3); HK.Sky.update(Math.max(0, t), cam.position); } K.step(1); }
   function begin(level) { for (const k in W0.down) W0.set(k, false); K.mouse(false, false); HK.settings.bots = level; skyT = 0; document.getElementById('msgs').textContent = ''; HK.Game.startSolo('Tester'); K.manual(true); }
@@ -118,6 +122,18 @@ function inPage() {
     if (me.alive) { o.t = M.time(); o.place = 1; o.by = 'won'; }
     o.end = M.time(); o.dealt = me.kills; o.hits = M.mine.hits; o.best = !!(M.placed && M.placed.best); return o;
   };
+  window.playKinds = async function (level) {
+    begin(level); const me = M.me, S = {}, seen = new Set(), wild = [0, 0], crates = [0, 0]; me.hurt = () => {}; me.step = () => {}; me.present = false; me.pos.set(280, W.h(280, 280), 280);
+    for (const k of M.KINDS || ['all']) S[k] = { n: 0, water: 0, lurk: 0, crate: 0, crateN: 0, day: 0, dayN: 0, night: 0, nightN: 0, t: 0, c: 0, p: 0, w: 0, k: 0 };
+    while (M.phase !== 'end' && M.time() < 1100) {
+      step(M.time()); if (++rested % 100 === 0) await rest(); const t = M.time(); if (rested % 30 || t < 45 || t > 420) continue;
+      for (const e of A.events) if (e.placed && !seen.has(e)) { seen.add(e); (e.kind === 'drop' ? crates : wild)[!A.isWild || A.isWild(e.x, e.z, M.zone) ? 0 : 1]++; }
+      for (const c of M.chars) if (c !== me && c.alive) { const s = S[(M.kindOf && M.kindOf[c.id]) || 'all']; if (!s) continue; s.n++; if (W.ponds.some(q => Math.hypot(q.x - c.pos.x, q.z - c.pos.z) < q.r + 20)) s.water++; if (c.ai.state === 'hide' && c.concealed) s.lurk++;
+        const g = A.gift(c.pos.x, c.pos.z, t, 90); if (g) { s.crateN++; if (Math.hypot(g.x - c.pos.x, g.z - c.pos.z) < 15) s.crate++; } const f = c.ai.state === 'fight' && c.ai.target && c.ai.target.isChar; if (HK.Sky.night > 0.5) { s.nightN++; if (f) s.night++; } else { s.dayN++; if (f) s.day++; } }
+    }
+    for (const c of M.chars) if (c !== me) { const s = S[(M.kindOf && M.kindOf[c.id]) || 'all'], l = M.log.find(q => q.id === c.id); if (s) { s.t += l ? l.t : M.time(); s.c++; s.p += l ? l.place : 1; s.k += c.kills; if (!l || l.place === 1) s.w++; } }
+    return { S, wild, crates };
+  };
   // one bot with an axe against the player with a sword or a knife, both whole, six metres apart, mid-match
   window.playDuel = async function (level, i, stand) {
     begin(level); M.t0 = HK.now() - 130000; M.zones = []; A.events.length = 0; const me = M.me, b = M.chars[1]; K.step(1);
@@ -141,19 +157,23 @@ const med = l => { l = l.slice().sort((a, b) => a - b); return l.length ? l.leng
     // takes the most memory; a match lost to a crash is played again)
     while (jobs.length) { let b = null, j = null, free = null; try {
     const before = turn; turn = new Promise(r => { free = r; }); await before;
-    b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--js-flags=--expose-gc', '--disable-gpu-compositing'] });
+    b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--in-process-gpu', '--enable-webgl', '--ignore-gpu-blocklist', '--js-flags=--expose-gc', '--disable-gpu-compositing'] });
     const p = await (await b.newContext({ viewport: { width: 320, height: 200 } })).newPage(); p.on('pageerror', e => console.log('page error', e.message)); p.setDefaultTimeout(0);
     await p.route(u => !u.href.startsWith(base), r => r.abort());
     if (HZ !== 60) await p.route('**/hemlock/js/main.js', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(ROOT + G + 'js/main.js', 'utf8').replace('STEP = 1 / 60', 'STEP = 1 / ' + HZ) }));
     await p.goto(base + G + '?test&solo'); await p.waitForFunction('window.__HK__ && HK.Match.phase !== "menu" && !LoadScreen.up', null, { timeout: 180000, polling: 300 }); await p.unrouteAll();
-    free(); await p.evaluate(inPage); if (process.env.ASSIST) await p.evaluate(a => { HK.settings.assist = a; }, process.env.ASSIST === '1');
-    for (let k = 0; k < 8; k++) { j = jobs.shift(); if (!j) break; const r = await p.evaluate(([w, l, i]) => w === 'duel' || w === 'stand' ? playDuel(l, i, w === 'stand') : playMatch(l, w), [what, j[0], j[1]]); got[j[0]].push(r); if (process.env.SAY) console.log(j[0], JSON.stringify(r)); j = null; }
+    free(); if (process.env.TRY) await p.evaluate(o => { window.TRY = o; }, JSON.parse(process.env.TRY)); await p.evaluate(inPage); if (process.env.ASSIST) await p.evaluate(a => { HK.settings.assist = a; }, process.env.ASSIST === '1');
+    for (let k = 0; k < 8; k++) { j = jobs.shift(); if (!j) break; const r = await p.evaluate(([w, l, i]) => w === 'kinds' ? playKinds(l) : w === 'duel' || w === 'stand' ? playDuel(l, i, w === 'stand') : playMatch(l, w), [what, j[0], j[1]]); got[j[0]].push(r); if (process.env.SAY) console.log(j[0], JSON.stringify(r)); j = null; }
     } catch (e) { console.log('(again: ' + e.message.split('\n')[0].slice(0, 80) + ')'); if (j) jobs.unshift(j); if (++fails > 12) throw e; }
     free(); if (b) await b.close().catch(() => {});
     }
   }));
   for (const l of levels) {
     const g = got[l];
+    if (what === 'kinds') {
+      const pc = (a, b) => (b ? (100 * a / b).toFixed(0) : '-') + '%'; for (const k of Object.keys(g[0].S)) { const s = {}; for (const r of g) for (const q in r.S[k]) s[q] = (s[q] || 0) + r.S[k][q]; console.log(`${l}, ${k}: by the water ${pc(s.water, s.n)}, hidden in a bush ${pc(s.lurk, s.n)}, beside a crate that is down ${pc(s.crate, s.crateN)}, fighting by day ${pc(s.day, s.dayN)} by night ${pc(s.night, s.nightN)}, lives ${mm(s.t / s.c)}, place ${f1(s.p / s.c)}, wins ${pc(s.w, s.c)}, felled ${f1(s.k / s.c)}`); }
+      const w = [0, 0, 0, 0]; for (const r of g) { w[0] += r.wild[0]; w[1] += r.wild[1]; w[2] += r.crates[0]; w[3] += r.crates[1]; } console.log(`${l}: dangers on the wild side ${w[0]} of ${w[0] + w[1]}, crates ${w[2]} of ${w[2] + w[3]}`); continue;
+    }
     if (what === 'duel' || what === 'stand') { const lost = g.filter(r => r.out), h = lost.map(r => r.sinceHit); console.log(`${l}: ${g.length} ${what === 'stand' ? 'times standing still before an axe' : 'duels against an axe'}; the player lost ${lost.length}, won ${g.filter(r => r.won).length}. First hit to out: median ${f1(med(h))} s, shortest ${f1(Math.min(...h))}, under 8 s ${h.filter(x => x < 8).length}. Meeting to out: median ${f1(med(lost.map(r => r.t)))} s. Hits taken ${f1(avg(g.map(r => r.hits)))}, landed ${f1(avg(g.map(r => r.dealt)))}. Most health lost in any 4 s: median ${f1(med(g.map(r => r.big)))}, worst ${f1(Math.max(...g.map(r => r.big)))}`); }
     else { const by = {}; for (const r of g) { const k = r.by.replace(/Tester/, '').replace(/ to \S+’s/, ' to').replace(/ to [A-Z]\w+$/, '').trim(); by[k] = (by[k] || 0) + 1; }
       console.log(`${l}: ${g.length} matches; out after 35 s: ${f1(avg(g.map(r => r.at35)))} (most ${Math.max(...g.map(r => r.at35))}), after 60 s: ${f1(avg(g.map(r => r.at60)))}. The player: alive median ${mm(med(g.map(r => r.t)))} (shortest ${mm(Math.min(...g.map(r => r.t)))}), median place ${med(g.map(r => r.place))}, won ${g.filter(r => r.by === 'won').length}, out in the first minute ${g.filter(r => r.t < 60).length}. Felled ${f1(avg(g.map(r => r.dealt)))}. ${JSON.stringify(by)}` + (what === 'idle' || what === 'sleep' ? ` Places ${g.map(r => r.place).sort((a, b) => a - b).join(',')}; matches ended ${mm(med(g.map(r => r.end)))}; "best yet" ${g.filter(r => r.best).length}` : '')); }

@@ -87,7 +87,7 @@
     nb = BITS[R.qname] || 100; bits = K.bits = new T.InstancedMesh(bg, new T.MeshStandardMaterial({ color: RP.col('#a9c4bf'), roughness: 0.2, metalness: 0.25, transparent: true, opacity: 0.62, side: T.DoubleSide, depthWrite: false }), nb); bits.count = 0; bits.frustumCulled = false; bits.renderOrder = 2; bits.name = 'shards'; R.scene.add(bits);
   }
   function put(tile, alpha, gloss, deep, w, h, seed) {
-    var i = next; next = (next + 1) % cap; var o = L[i] || (L[i] = { i: i, m: new T.Matrix4(), h: null, key: null }); if (o.key && panes[o.key]) delete panes[o.key]; o.h = null; o.key = null; o.rm = o.rs = null; o.on = true;
+    var i = next; next = (next + 1) % cap; var o = L[i] || (L[i] = { i: i, m: new T.Matrix4(), h: null, key: null }); if (o.key && panes[o.key]) { var had = panes[o.key].at; delete panes[o.key]; if (had) tell(); } o.h = null; o.key = null; o.rm = o.rs = null; o.on = true;
     A.setXYZW(i, tile, alpha, gloss, deep); B.setXYZW(i, w, h, seed, 0); mesh.count = Math.max(mesh.count, i + 1); dirty = true; return o;
   }
   // flat against n at p, turned by a
@@ -114,7 +114,7 @@
   }
 
   // ------------------------------------------------------------------ which pane of glass
-  var panes = {}, w = {}, q = { u: 0, y: 0 };
+  var panes = {}, lost = 0, SY = {}, w = {}, q = { u: 0, y: 0 };
   function wallAt(x, y, z) {     // the wall whose face is here
     var i, tx = Math.floor(x / 256), tz = Math.floor(z / 256), C = RP.City; if (!C || !C.tiles) return null;
     for (var n = 0; n < 5; n++) {
@@ -130,15 +130,42 @@
     }
     return null;
   }
+  // a shop's glass stops at its door: the pane to its left, to its right, or the light over it
+  function beside(p) {
+    var O = w.shops, s = O && O.shops[+p.id.slice(1).split('.')[0]]; if (!s) return true; var y = RP.Shopfront.lay(O, s, SY), d = y.u + y.door; if (p.u1 < d - 0.5 || p.u0 > d + 0.5) return true;
+    if (Math.abs(p.u - d) < 0.5) { if (p.y1 < 2.6) return null; p.u0 = Math.max(p.u0, d - 0.41); p.u1 = Math.min(p.u1, d + 0.41); p.y0 = 2.35; p.id += 'o'; }
+    else if (p.u < d) { p.u1 = d - 0.5; p.id += 'l'; } else { p.u0 = d + 0.5; p.id += 'r'; } return p.u1 - p.u0 > 0.15 && p.u > p.u0 && p.u < p.u1 ? true : null;
+  }
+  // the glass that hangs between SoHo's iron columns and in hand-made houses' shops (js/city/shops.js, GLASS): one mesh, sixteen numbers a pane, the glass 0.16 m behind it
+  function hung(x, y, z, dx, dy, dz) {
+    var G = RP.Shops && RP.Shops.glass, g = G && G.geometry, a = g && g.attributes.aP.data.array, n = g ? g.instanceCount * 16 : 0;
+    for (var i = 0; i < n; i += 16) {
+      var ex = x - a[i], ez = z - a[i + 2]; if (ex > 5 || ex < -5 || ez > 5 || ez < -5 || y < a[i + 1] - 0.3 || y > a[i + 1] + a[i + 5] + 0.3) continue;
+      var s = Math.sin(a[i + 3]), c = Math.cos(a[i + 3]), into = -(dx * s + dz * c), d = ex * s + ez * c; if (into < 0.15 || d < -0.6 || d > 0.3) continue;
+      var u = ex * c - ez * s + (dx * c - dz * s) / into * (d + 0.16), v = y - a[i + 1] + dy / into * (d + 0.16), h = a[i + 4] / 2 - 0.055, y0 = 0.055, y1 = a[i + 5] - 0.055, u0 = -h, u1 = h, E = a[i + 11], leaf = Math.min(0.92, a[i + 4] * 0.275), id;
+      if (E > 1.5) y1 = Math.min(y1, a[i + 5] - E + 1); if (v > a[i + 5] - 0.82) { y0 = a[i + 5] - 0.79; id = 't'; } else { y1 = Math.min(y1, a[i + 5] - 0.85); id = 'b'; }
+      if (a[i + 9] % 1 >= 0.25 && id === 'b') { if (Math.abs(u) > leaf + 0.045) { y0 = 0.42; id = u < 0 ? 'l' : 'r'; if (u < 0) u1 = -leaf - 0.09; else u0 = leaf + 0.09; } else if (v > 2.47) { y0 = 2.52; u0 = -leaf; u1 = leaf; id = 'o'; } else { y0 = 0.24; y1 = Math.min(y1, 2.42); id = u < 0 ? 'e' : 'f'; if (u < 0) { u0 = -leaf; u1 = -0.04; } else { u0 = 0.04; u1 = leaf; } } }
+      if (u < u0 || u > u1 || v < y0 || v > y1 || u1 - u0 < 0.15) continue;
+      w.x0 = a[i]; w.z0 = a[i + 2]; w.dx = -c; w.dz = s; w.nx = s; w.nz = c; w.L = w.off = 0; var f = a[i + 1]; q.u = u; q.y = f + v; q.u0 = u0; q.u1 = u1; q.y0 = f + y0; q.y1 = f + y1; q.dep = 0.16; q.shop = true; q.id = id; q.key = 'g' + Math.round(a[i] * 10) + '.' + Math.round(a[i + 2] * 10) + '.' + Math.round(f * 10) + id; return q;
+    }
+    return null;
+  }
   K.pane = function (x, y, z, dx, dy, dz) {     // (where the panes are: RP.Facade.pane)
+    var g = hung(x, y, z, dx, dy, dz); if (g) return g;
     if (!wallAt(x, y, z)) return null; w.shops = RP.Shopfront.at(w.t, w.i); var into = Math.max(0.15, -(dx * w.nx + dz * w.nz)), p = RP.Facade.pane(w, w.L - w.off - w.s, y, -(dx * w.dx + dz * w.dz) / into, dy / into, q);
+    if (p && p !== 'metal') p.shop = /^s/.test(p.id) && beside(p); if (p && p.shop === null) return null;
     if (p && p !== 'metal') p.key = w.t.k + '.' + w.b + '.' + w.si + '.' + Math.round(w.x0 + w.z0 * 3) + '.' + p.id; return p;
   };
+  // the wall's own shader (js/city/shopfront.js, goneAt) draws nothing on the last twelve panes that went
+  function tell() {
+    var U = RP.Shopfront.U, G = [], k; for (k in panes) if (panes[k].gone && panes[k].at) G.push(panes[k].at); G.sort(function (a, b) { return b.n - a.n; });
+    for (var i = 0; i < Math.min(12, G.length); i++) { var g = G[i], a = U.uGone.value, j = i * 4; a[j] = g.x; a[j + 1] = g.y; a[j + 2] = g.z; a[j + 3] = Math.round(g.h * 100) + Math.min(0.99, g.w / 10); } U.uGoneN.value = Math.min(12, G.length);
+  }
   function ptOf(u, y, dep, v) { var s = w.L - w.off - u; return v.set(w.x0 + w.dx * s - w.nx * dep, y, w.z0 + w.dz * s - w.nz * dep); }
   function onPane(p, heavy, dx, dy, dz) {
     var pw = p.u1 - p.u0, ph = p.y1 - p.y0, st2 = panes[p.key]; if (st2 && st2.gone) return 'air'; st2 = st2 || (panes[p.key] = { n: 0, gone: false, L: [] }); st2.n += heavy ? 2 : 1; ptOf(p.u, p.y, p.dep, _p); K.last = _p;
     if (st2.n < 3 && !(pw * ph < 0.4 && (heavy || st2.n > 1))) { var sz = Math.min((pw * ph > 1.5 ? 0.75 : 0.5) + Math.random() * 0.35, 2.2 * Math.min(p.u - p.u0, p.u1 - p.u, p.y - p.y0, p.y1 - p.y) + 0.16), o = put(9 + Math.random() * 3 | 0, 1, 0.8, p.dep, sz, sz, 0); lay(o, _p.x, _p.y, _p.z, w.nx, 0, w.nz, sz, sz, Math.random() * 6.283); st2.L.push(o); K.shards(_p.x, _p.y, _p.z, w.nx * 1.2, 0.3, w.nz * 1.2, 3); return 'glass'; }
-    st2.gone = true; st2.L.forEach(function (m) { mesh.setMatrixAt(m.i, OFF); m.on = false; }); st2.L = []; dirty = true; ptOf((p.u0 + p.u1) / 2, (p.y0 + p.y1) / 2, p.dep, _p); var x = _p.x, y = _p.y, z = _p.z, g = put(-1, 1, 0.9, p.dep, pw, ph, Math.random() * 50); g.key = p.key;
+    st2.gone = true; st2.L.forEach(function (m) { mesh.setMatrixAt(m.i, OFF); m.on = false; }); st2.L = []; dirty = true; ptOf((p.u0 + p.u1) / 2, (p.y0 + p.y1) / 2, p.dep, _p); st2.at = p.shop ? { x: _p.x, y: _p.y, z: _p.z, w: pw / 2 + 0.05, h: ph / 2 + 0.05, n: ++lost } : null; var x = _p.x, y = _p.y, z = _p.z, g = put(p.shop ? -2 : -1, 1, 0.9, p.dep, pw, ph, Math.random() * 50); g.key = p.key; if (st2.at) tell();
     g.m.makeBasis(_x.set(-w.dx * pw, 0, -w.dz * pw), _y.set(0, ph, 0), _z.set(w.nx, 0, w.nz)).setPosition(x + w.nx * 0.004, y, z + w.nz * 0.004); mesh.setMatrixAt(g.i, g.m);
     K.shards(x + w.nx * (p.dep + 0.05), y, z + w.nz * (p.dep + 0.05), w.nx * 0.7, -0.2, w.nz * 0.7, Math.round(9 + pw * ph * 8), pw, ph, w.dx, w.dz); if (RP.Audio) RP.Audio.impact('glass', _p, 1.6); RP.emit('broke', { kind: 'glass', pos: new T.Vector3(x, y, z), by: K.by || null }); return 'glass';
   }
@@ -217,6 +244,6 @@
       }
       if (dirty) { dirty = false; mesh.instanceMatrix.needsUpdate = true; A.needsUpdate = B.needsUpdate = true; }
     },
-    clear: function () { L = []; S = []; next = ns = 0; panes = {}; if (mesh) mesh.count = bits.count = 0; }
+    clear: function () { L = []; S = []; next = ns = 0; panes = {}; tell(); if (mesh) mesh.count = bits.count = 0; }
   });
 })();

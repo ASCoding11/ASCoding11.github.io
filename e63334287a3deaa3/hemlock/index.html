@@ -81,6 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #zoneLine{font-weight:700;text-shadow:0 1px 3px #000;font-size:17px}
 #zoneLine.bad{color:#ff8a78}
 #hazLine{font-weight:700;text-shadow:0 1px 3px #000;font-size:16px;color:#ffc98a;min-height:0}
+#zoneLine{white-space:nowrap;margin-left:-14px;margin-right:-14px}
 #hazLine span{white-space:nowrap}#hazLine{text-wrap:balance;line-height:1.15}
 #hazLine.bad{color:#ff8a78;animation:hz .7s ease-in-out infinite alternate}#hazLine.good{color:#ffd36b}
 @keyframes hz{from{opacity:1}to{opacity:.55}}
@@ -146,7 +147,7 @@ body.paused #big{visibility:hidden}      /* it would show through the pause scre
 #end .rowb{position:sticky;bottom:-20px;padding:8px 0 22px;margin-bottom:0;background:linear-gradient(transparent,var(--bg) 14%)}      /* (always in reach, however short the screen) */
 #end.p1 h2{color:#ffd36b}#end.p2 h2{color:#dfe8f0;text-shadow:0 0 22px rgba(190,215,240,.55)}#end.p3 h2{color:#f0b07a;text-shadow:0 0 22px rgba(230,150,90,.45)}   /* (the first three home) */
 #big .az{font-size:.6em;color:#ffd9a0}#big .az.gift{color:#ffd36b}
-#big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px;white-space:normal;text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8)}      /* (dark close round the letters: they read over bright grass) */
+#big small{display:block;font:600 20px var(--f-hud);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-top:8px;white-space:normal;text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.8)}      /* (dark close round the letters: they read over bright grass) */
 #tag{position:absolute;transform:translate(-50%,-100%);font-weight:700;font-size:15px;text-shadow:0 1px 3px #000;white-space:nowrap}
 #vig{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(140,10,8,.75) 100%)}
 #fogv{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(210,224,228,.25) 0%,rgba(210,224,228,.8) 100%);transition:opacity .6s}
@@ -180,6 +181,8 @@ a.btn{display:inline-block;color:inherit;text-decoration:none}
 /* ---------- map ---------- */
 #map{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;text-align:center;pointer-events:auto}
 #map canvas{display:block;width:min(64vh,82vw,460px);height:min(64vh,82vw,460px);border-radius:4px}
+#mapShut{display:none}      /* (a phone: the map lies over the button that opened it; the corners of the picture are outside the ring) */
+body.touch #mapShut{display:block;position:absolute;right:6px;top:6px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(10,14,12,.86);color:var(--ink);font:700 26px/1 var(--f-hud)}
 #map p{margin:8px 0 0;width:0;min-width:100%;font-size:15px;color:var(--ink-dim)}      /* (no wider than the map) */
 /* ---------- backpack ---------- */
 #pack{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;backdrop-filter:blur(6px);z-index:7;width:min(420px,94vw)}
@@ -369,15 +372,38 @@ body.touch #feed{display:none}
 }
 body.touch.tips #msgs div:nth-child(n+3){display:none}
 @media (orientation:landscape){ body.touch.tips #msgs{top:calc(88px + env(safe-area-inset-top,0px))} }      /* the first tips start higher, clear of the stick */
+@media (orientation:landscape) and (max-height:500px){
+  /* asleep: messages go low between the stick and Use, off the words in the middle */
+  body.touch.asleep #msgs{top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);align-items:center;width:min(300px,38vw)}
+  /* the end screen's buttons in one row, so the screen is left for what happened */
+  #end{padding-top:8px;padding-bottom:8px}#end .card{padding:0}
+  #end .rowb{flex-wrap:nowrap;padding:4px 0 8px;bottom:-8px}#end .rowb .btn{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px;font-size:15px}
+  #end h2{font-size:24px;margin:0}#end #endLine{font-size:15px;margin:0 0 14px}
+}
 @media (orientation:landscape) and (max-height:350px){
   body.touch #msgs{width:min(240px,36vw)}      /* a very short screen: one message at a time, short of the button row */
   body.touch #msgs div{font-size:13px;line-height:1.2}
   body.touch #msgs div:nth-child(n+2){display:none}
-  #tMore{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px)}      /* a very short screen: Jump reaches up to this row, so it steps to the left of it */
-  body #big{top:42%}      /* (and the words across the middle start under it, small enough to stay between Duck and Use) */
-  body #big small{font-size:14px;letter-spacing:.03em;width:240px;margin-top:4px}
+  #tMore{right:calc(max(16px,env(safe-area-inset-right,0px)) + 84px);top:calc(102px + env(safe-area-inset-top,0px))}body.touch #top{width:220px}
+  body.touch #clock{font-size:13px;letter-spacing:.06em;margin-top:2px}body.touch #zoneLine{font-size:15px;line-height:1.15}body.touch #hazLine{font-size:13px;line-height:1.1}      /* a very short screen: Jump reaches up to this row, so it steps to the left of it */
+  #open{top:calc(50% + 36px)}#open b{font-size:24px}#ctext{top:calc(50% + 6px);font-size:20px}      /* (above the belt, one over the other) */
+  body #big{top:47%}      /* (and the words across the middle start under it, small enough to stay between Duck and Use) */
+  body #big small{font-size:14px;letter-spacing:.03em;width:240px;margin:4px auto 0}
 }
-@media (orientation:portrait) and (max-height:720px){ body.touch #msgs{left:72px!important;width:min(240px,calc(100vw - 150px))!important} }      /* (a short phone: the belt's column reaches up beside them) */
+@media (orientation:landscape) and (max-height:350px) and (max-width:620px){
+  /* the smallest phones, sideways: the clock and warnings in smaller type with the button row under them, and the belt
+     between Run and Guard */
+  body.touch #top{width:158px;margin-left:4px}
+  body #big small{width:176px;position:relative;left:20px}      /* (between Duck and Block, which are not the same distance from the middle) */
+  body.touch #clock{font-size:12px;letter-spacing:.04em;white-space:nowrap;margin-top:2px}
+  body.touch #zoneLine{font-size:14px;line-height:1.15}body.touch #hazLine{font-size:12px;line-height:1.1}
+  #tMore{top:calc(98px + env(safe-area-inset-top,0px));gap:4px}#tMore .tb{width:40px;height:40px;font-size:12px}
+  body.touch #msgs{width:180px}body.touch.asleep #msgs{width:220px}
+  body.touch #sleep div{max-width:210px}body.touch #sleep span{font-size:15px;letter-spacing:.04em}body.touch #sleep b{font-size:30px}
+  body.touch #belt{left:calc(50% + 17px);gap:4px}body.touch .slot{width:40px;height:40px}body.touch .slot svg{width:29px;height:29px}
+  body.touch #ammo{position:absolute;right:0;bottom:46px;height:24px;font-size:12px}
+}
+@media (orientation:portrait) and (max-height:720px){ body.touch #open{top:calc(50% + 36px)}body.touch #ctext{top:calc(50% + 6px);font-size:20px} body.touch #msgs{left:72px!important;width:min(240px,calc(100vw - 150px))!important} }      /* (a short phone: the belt's column reaches up beside them) */
 @media (orientation:portrait){
   /* upright: bars and counts across the top, compass under them; belt above the stick and buttons */
   body.touch #top{top:calc(88px + env(safe-area-inset-top,0px));width:min(220px,60vw)}
@@ -460,7 +486,7 @@ body.touch.tips #msgs div:nth-child(n+3){display:none}
   <div class="acts"><button class="btn" id="packUse">Use</button><button class="btn" id="packDrop">Drop</button><button class="btn" id="packClose">Close</button></div>
 </div>
 
-<div id="map" hidden><canvas id="mapCv" width="460" height="460" aria-label="Map of the forest"></canvas><p id="mapNote">White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: dangers right now.</p></div>
+<div id="map" hidden><canvas id="mapCv" width="460" height="460" aria-label="Map of the forest"></canvas><button id="mapShut" aria-label="Close">&times;</button><p id="mapNote">White ring: the fog wall now. Dashed: where it will stop next. Coloured patches: dangers right now.</p></div>
 
 <div id="touch" hidden>
   <div id="look"></div>

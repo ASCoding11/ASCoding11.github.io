@@ -86,7 +86,7 @@
   ];
   F.PAR = F.STYLES.map(function (s) { return Math.round(s.par * 10); });   // (the worker writes these on the walls)
   F.load = function () { return RP.Shopfront.load(); };   // the shop signs
-  F.U = { tSt: { value: null }, tShop: RP.Shopfront.U.tShop, tSigns: RP.Shopfront.U.tSigns, tWin: RP.Shopfront.U.tWin, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
+  F.U = { tSt: { value: null }, tShop: RP.Shopfront.U.tShop, tSigns: RP.Shopfront.U.tSigns, tWin: RP.Shopfront.U.tWin, uGone: RP.Shopfront.U.uGone, uGoneN: RP.Shopfront.U.uGoneN, uWet: RP.wetU, uSR: RP.Scans.uSR, uRain: { value: 0 }, uNight: { value: 0 }, uLitWin: { value: 0 } };   // (the last two are for landmarks.js: how strongly lamps show, and the share of windows lit, both set by night.js)
   // dice without a sine: graphics cards round a sine each in its own way, and fronts.js has to throw the very same numbers as the shader (h11 there)
   F.HASH = 'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }';
 
@@ -495,10 +495,10 @@
     for (i = 0; i < WALLS.length; i++) {
       m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g, !m.first); } if (!c.n) continue;
       var e = m.matrixWorld.elements, x = p[12] - e[12], y = p[13] - e[13], z = p[14] - e[14], d = Math.hypot(x - c.x, y - c.y, z - c.z); if (hid && c.cells && c.gen !== hid.gen && look-- > 0) { c.gen = hid.gen; if (cells(c, e[12], e[14])) d = 1e9; } if (d > SLACK - 0.1 || d > SLACK * 0.4 && ahead-- > 0) turn(c, x, y, z);   // (a few a frame before they have to be, so that they don't all come at once)
-      c.v.instanceCount = c.v.wSome; m.list = g; m.geometry = c.v; if (m.first) m.first.geometry = c.v;
+      c.v.instanceCount = c.v.wSome; m.list = g; m.geometry = c.v; if (m.first) { m.first.geometry = c.v; m.first.visible = c.v.wSome > 150; }   // (a tile with next to no walls of its own in view: the depth pass would cost a call and save nothing)
     }
   }
-  function after() { for (var i = 0; i < WALLS.length; i++) { var m = WALLS[i]; if (m.list) { m.geometry = m.list; if (m.first) m.first.geometry = m.list; m.list = null; } } }
+  function after() { for (var i = 0; i < WALLS.length; i++) { var m = WALLS[i]; if (m.list) { m.geometry = m.list; if (m.first) { m.first.geometry = m.list; m.first.visible = true; } m.list = null; } } }
 
   // a mesh of walls: buf from the worker, 32 bytes each
   F.mesh = function (buf, box) {

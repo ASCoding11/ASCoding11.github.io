@@ -49,10 +49,10 @@ function half(v) {
 // the whole run, so they line up.
 // (a building that a hand-made one stands in for, D.cut, keeps its place in the list but gets no walls and no roof. A cut is one
 // building, { x, z: its tile from this one, b: its number }, or every building whose middle (bX, its footprint's) is in a circle, { x, z, r }, from this tile's middle)
-function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return true; } return false; }
+function gone(D, dx, dz, b, x, z) { for (var i = 0; i < D.cut.length; i++) { var c = D.cut[i]; if (c.b == null ? Math.hypot(c.x - x, c.z - z) < c.r : c.b === b && c.x === dx && c.z === dz) return c.gone ? 2 : 1; } return 0; }   // (2: nothing stands there now, it shades nobody)
 function skipped(t, D) {
   var S = null, b; if (!D.cut || !D.cut.length) return null;
-  for (b = 0; b < t.n_bI; b++) if (gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q)) (S = S || {})[b] = 1;
+  for (b = 0; b < t.n_bI; b++) { var g = gone(D, 0, 0, b, t.bX[b * 2] * Q, t.bX[b * 2 + 1] * Q); if (g) (S = S || {})[b] = g; }
   return S;
 }
 // the roofs of what a hand-made one stands in for, so that it gets the same: eight numbers each: x, z of its middle, height, m2, what it is covered with, its colour (landmarks.js)
@@ -170,12 +170,12 @@ function seams(t, K) {
 }
 function ground(t, K) {
   var nv = 0, ni = 0, i, j; for (i = 0; i < t.n_gC; i++) { nv += t.gC[i * 2]; ni += t.gC[i * 2 + 1]; }
-  if (K && t.rim.length) { t.gone = new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0 && rimmed(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3])) t.gone[i] = 1; }
+  if (K) { t.gone = new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0 && (t.rim.length && rimmed(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3]) || loose(t, K, t.cX[i * 4], t.cX[i * 4 + 1], t.cX[i * 4 + 2], t.cX[i * 4 + 3]))) t.gone[i] = 1; }
   if (K && t.stripped) { t.gone = t.gone || new Uint8Array(t.n_cX); for (i = 0; i < t.n_cX; i++) if (t.cK[i] === 0) { var mx = (t.cX[i * 4] + t.cX[i * 4 + 2]) / 64 + 256, mz = (t.cX[i * 4 + 1] + t.cX[i * 4 + 3]) / 64 + 256, on = 0; for (j = 0; j < 4; j++) { var kx = Math.floor(mx + [2, -2, 0, 0][j]), kz = Math.floor(mz + [0, 0, 2, -2][j]); if (K[kz * 512 + kx] === 0) on++; } if (on === 4) t.gone[i] = 1; } }   // (a curb with road all round it)
   var nc = t.n_cX, more = K ? seams(t, K) : []; nc += more.length / 5; nv += nc * 4; ni += nc * 6;
   var buf = new ArrayBuffer(nv * 12), I = new Int16Array(buf), U = new Uint16Array(buf), N = new Int8Array(buf), X = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), v = 0, x = 0, rv = 0, ri = 0;
   for (i = 0; i < t.n_gC; i++) {
-    var n = t.gC[i * 2], m = t.gC[i * 2 + 1], k = t.flat[i] ? 0 : t.gK[i * 2], code = k * 256 + t.gK[i * 2 + 1], y = Math.round(GY[k] * 64), cr = area(t.gX, rv, t.gI[ri], t.gI[ri + 1], t.gI[ri + 2]);
+    var n = t.gC[i * 2], m = t.gC[i * 2 + 1], k = t.flat[i] ? t.flat[i] > 1 ? 19 : 0 : t.gK[i * 2], code = k * 256 + t.gK[i * 2 + 1], y = k === 19 ? 0 : Math.round(GY[k] * 64), cr = area(t.gX, rv, t.gI[ri], t.gI[ri + 1], t.gI[ri + 2]);
     for (j = 0; j < m; j += 3) { X[x++] = v + t.gI[ri + j]; X[x++] = v + t.gI[ri + j + (cr < 0 ? 1 : 2)]; X[x++] = v + t.gI[ri + j + (cr < 0 ? 2 : 1)]; }
     for (j = 0; j < n; j++, v++) { I[v * 6] = t.gX[(rv + j) * 2]; I[v * 6 + 1] = y; I[v * 6 + 2] = t.gX[(rv + j) * 2 + 1]; U[v * 6 + 3] = code; N[v * 12 + 9] = 127; }
     rv += n; ri += m;
@@ -223,7 +223,7 @@ function heights(t, D) {
           p = s === 0 ? ax : s === 1 ? bx : cx; y0 = s === 0 ? az : s === 1 ? bz : cz; q = s === 0 ? bx : s === 1 ? cx : ax; y1 = s === 0 ? bz : s === 1 ? cz : az;
           if ((y0 <= z && y1 >= z) || (y1 <= z && y0 >= z)) { if (Math.abs(y1 - y0) < 1e-6) { lo = Math.min(lo, p, q); hi = Math.max(hi, p, q); } else { var w = p + (q - p) * (z - y0) / (y1 - y0); lo = Math.min(lo, w); hi = Math.max(hi, w); } }
         }
-        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
+        for (x = Math.max(0, Math.ceil(lo)), hi = Math.min(255, hi); x <= hi; x++) { if (out) { cut[z * 256 + x] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[z * 256 + x] < y) L[z * 256 + x] = y; } else if (H[z * 256 + x] < y) { H[z * 256 + x] = y; own[z * 256 + x] = h + 1; } }
       }
     }
     rv += n; ri += m;
@@ -233,7 +233,7 @@ function heights(t, D) {
     for (r = V.getUint16(0, true); r > 0; r--) {
       out = D.cut && D.cut.length && gone(D, V.getInt8(o), V.getInt8(o + 1), V.getUint16(o + 2, true), V.getInt16(o + 4, true) / 8, V.getInt16(o + 6, true) / 8); y = V.getUint16(o + 8, true); n = V.getUint16(o + 10, true); o += 12;
       if (out && !cut) cut = new Uint8Array(65536); h = 32768 + from.length / 3; from.push(V.getInt8(o - 12), V.getInt8(o - 11), V.getUint16(o - 10, true));
-      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
+      for (; n > 0; n--, o += 3) for (j = O[o] * 256 + O[o + 1], x = j + O[o + 2]; j <= x; j++) { if (out) { cut[j] = 1; if (out === 2) continue; L = L || new Uint16Array(65536); if (L[j] < y) L[j] = y; } else if (H[j] < y) { H[j] = y; own[j] = h; } }
     }
   }
   var F = new Uint16Array(65536); for (j = 0; j < 65536; j++) { y = L && L[j] > H[j] ? L[j] : H[j]; if (y) F[j] = half(y * Q); }
@@ -323,16 +323,18 @@ function relay(t, m) {
   });
 }
 // a roadway the City's map doesn't show, as something lies over it: the drive's southbound side by Carl Schurz Park is under the park's promenade, and here its lanes ran over the lawn.
-// The ground along the line becomes road [half its width, x, z, x, z ...]. Curbs come by themselves (seams)
-var STRIP = [[5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7],
+// The ground along the line becomes road [half its width (below nought: islands become road too), x, z, x, z ...]. Curbs come by themselves (seams)
+// First Avenue before the United Nations, 42nd to 47th: the map has the lid of the tunnel under it as lots and lawns; measured on aerial photos
+// Second Avenue between 36th and 37th: lots, islands and curbs of the tunnel's road, which runs below it
+var STRIP = [[-10.5, 1421.4, 645, 1421.4, 669.6], [9.8, 1649.9, -118, 1650.2, -87, 1650.2, 128], [10.2, 1650.2, 127, 1651.4, 140, 1651.6, 188], [4.2, 1657.4, 187, 1658.6, 199],
+  [5, 2221.7, -3281, 2222, -3289.8, 2222.5, -3301.8, 2222.9, -3313.8, 2222.8, -3337.8, 2222.4, -3361.8, 2221.1, -3385.7, 2219, -3409.6, 2216.6, -3433.5, 2213.1, -3457.3, 2209.1, -3480.9, 2206.8, -3492.7, 2203.9, -3506.5, 2197.4, -3519.7, 2191.5, -3530.2, 2185.7, -3540.7],
   [5.3, 2193.3, -3526.6, 2189.2, -3534, 2185.1, -3541.3, 2181, -3548.6, 2176.9, -3556, 2172.8, -3563.3, 2168.6, -3570.5, 2163.9, -3577.4, 2159.1, -3584.4, 2153.8, -3590.8, 2148.2, -3597],   // where it leaves the park: a tongue of lawn lay across two lanes
-  [3.4, 1822.1, 1014.2, 1819.5, 1005.6, 1816.9, 997, 1814.3, 988.4, 1811.7, 979.8, 1809.1, 971.2, 1806.5, 962.6, 1803.9, 954, 1801.5, 945.3, 1799.2, 936.7, 1797.5, 927.8, 1795.9, 919, 1794.3, 910.1, 1792.8, 901.3, 1791.2, 892.4, 1789.7, 883.6, 1788.2, 874.7]];   // the service road down to 34th Street, all of it a plaza on the City's map
-// The same, and through the paved islands too: where the raised FDR Drive lies on the ground until its exits have left it (tools/city/climb.js), and those exits' first metres. Straight from the map's lines: the deck's own
-// half width, or the lanes' and 1.9 m
-var FOOT = [[5.7, 1214.3, 6435.8, 1219.6, 6429.2, 1224.6, 6422.3, 1229.1, 6415.1, 1233.2, 6407.6, 1237.2, 6400.1, 1241.2, 6392.7, 1245.3, 6385.2, 1249.2, 6377.7], [9.1, 1197.2, 6420.1, 1202.7, 6414.6, 1208.3, 6409, 1213.9, 6403.5, 1219.5, 6398, 1225.1, 6392.4, 1230.7, 6386.9, 1236.3, 6381.3], [5.7, 2834.4, 4403.6, 2827.2, 4408.5, 2820.1, 4413.4, 2812.9, 4418.2], [3.6, 2834.5, 4404.5, 2827.4, 4405.4, 2820.3, 4406.3, 2813.2, 4407.2], [5.7, 1239.6, 6384.7, 1242.7, 6377.3], [5.7, 1811.5, 320.9, 1810.8, 329.7, 1810.1, 338.4, 1809.4, 347.2, 1808.7, 355.9, 1808, 364.6, 1807.3, 373.4, 1806.6, 382.1, 1805.9, 390.9, 1805.2, 399.6], [4.8, 1810.5, 320.5, 1807, 328.8, 1803.6, 337.1, 1801.3, 346, 1800.3, 355, 1799.2, 363.9, 1798.2, 372.9, 1797.2, 381.8, 1796.2, 390.8, 1795.2, 399.7, 1794.2, 408.6, 1793.2, 417.6], [5.7, 1922.7, 1423.8, 1922.2, 1415.1, 1921.7, 1406.3, 1921.2, 1397.6, 1920.7, 1388.9, 1920.3, 1380.1, 1919.8, 1371.4, 1919.2, 1362.6, 1918.7, 1353.9, 1918.1, 1345.2, 1917.6, 1336.4, 1916.6, 1327.8, 1915, 1319.2, 1913.1, 1310.6, 1911.2, 1302.1, 1909.1, 1293.6, 1907, 1285.1, 1905, 1276.6, 1902.6, 1268.2, 1900.1, 1259.8, 1897.2, 1251.5, 1894.2, 1243.3, 1891.3, 1235, 1888.4, 1226.8, 1885.5, 1218.5], [3.2, 1923, 1423.7, 1920.5, 1415.2, 1918.1, 1406.7, 1915.7, 1398.2, 1913.3, 1389.7, 1912.6, 1381, 1912.5, 1372.1, 1912.3, 1363.3, 1911.7, 1354.5, 1910.9, 1345.6, 1910.1, 1336.8, 1908.9, 1328.1, 1907.5, 1319.3, 1906.1, 1310.6, 1904.4, 1301.9, 1902.3, 1293.3, 1900.3, 1284.7, 1898, 1276.1, 1895.3, 1267.7, 1892.7, 1259.2, 1889.7, 1250.9, 1886.3, 1242.7, 1882.9, 1234.6, 1879.5, 1226.4, 1876.1, 1218.2, 1872.7, 1210.1, 1869, 1202], [5.7, 1933.4, 1556.6, 1933.5, 1548, 1933.5, 1539.3, 1933.6, 1530.7, 1933.7, 1522.1, 1933.8, 1513.4, 1933.8, 1504.8, 1934, 1496.1, 1934.1, 1487.5, 1934.1, 1478.9, 1934.2, 1470.2, 1934.3, 1461.6], [3.3, 1932.1, 1556.1, 1935.2, 1547.9, 1938.3, 1539.7, 1939.2, 1531.5, 1939.6, 1522.8, 1940.1, 1514, 1940.5, 1505.3, 1941, 1496.5, 1941.4, 1487.8, 1941.9, 1479, 1942.3, 1470.3, 1942.8, 1461.5, 1943.2, 1452.8, 1943.7, 1444], [5.7, 1807.3, 483.7, 1805.5, 492, 1803.8, 500.3, 1802, 508.6, 1800.3, 517, 1798.5, 525.3, 1796.8, 533.6, 1795.1, 541.9, 1793.5, 550.3], [3.4, 1808, 483.8, 1807.3, 492.5, 1806.6, 501.3, 1805.9, 510.1, 1805.2, 518.8, 1804.5, 527.6, 1803.7, 536.4, 1803, 545.2, 1802.3, 553.9, 1801.5, 562.7, 1800.7, 571.5], [5.7, 2630.2, 2319.5, 2626.9, 2312.4, 2623.5, 2305.3, 2619.9, 2298.4, 2615.9, 2291.6, 2611.9, 2284.9, 2607.6, 2278.3], [3.6, 2630.3, 2319.5, 2628.4, 2311.3, 2626.6, 2303.1, 2624.8, 2295, 2621.9, 2287.1, 2618.6, 2279.4, 2614.9, 2271.9, 2611.1, 2264.5, 2607.3, 2257], [5.7, 2620.1, 2324.1, 2616, 2316.4, 2611.8, 2308.8, 2607.7, 2301.1, 2603.5, 2293.5, 2599.3, 2285.8, 2594.9, 2278.3, 2590.2, 2271, 2585.2, 2263.9, 2580.1, 2256.8, 2574.7, 2250, 2568.9, 2243.5, 2563, 2237.1, 2557, 2230.8, 2550.8, 2224.7, 2544.4, 2218.7, 2537.8, 2213.1, 2530.8, 2207.9, 2523.7, 2202.9, 2516.3, 2198.3, 2508.8, 2193.9, 2501.1, 2189.8, 2493.3, 2186, 2485.3, 2182.6, 2477.2, 2179.1], [1.9, 2619.3, 2324.6, 2614.4, 2317.3, 2609.5, 2310, 2604.6, 2302.6, 2599.8, 2295.3, 2594.9, 2288, 2590, 2280.7, 2585.5, 2273, 2581.2, 2265.5, 2575.4, 2258.9, 2569.7, 2252.2, 2563.9, 2245.6, 2558.1, 2238.9, 2551.8, 2233.1, 2545, 2227.4, 2538.3, 2221.7, 2531.6, 2216, 2524.9, 2210.6, 2517.3, 2206, 2509.8, 2201.5, 2502.2, 2197, 2494.3, 2193.5, 2486.1, 2190.2, 2478, 2187, 2469.8, 2183.7, 2461.6, 2180.5, 2453.4, 2177.2], [1.9, 1213.6, 6435, 1218.8, 6430.8, 1224, 6426.6, 1229.2, 6422.5]];
+  [3.4, 1822.1, 1014.2, 1819.5, 1005.6, 1816.9, 997, 1814.3, 988.4, 1811.7, 979.8, 1809.1, 971.2, 1806.5, 962.6, 1803.9, 954, 1801.5, 945.3, 1799.2, 936.7, 1797.5, 927.8, 1795.9, 919, 1794.3, 910.1, 1792.8, 901.3, 1791.2, 892.4, 1789.7, 883.6, 1788.2, 874.7],   // the service road down to 34th Street, all of it a plaza on the City's map
+  // where the raised FDR Drive lies on the ground until its exits have left it (tools/city/climb.js), and those exits' first metres, straight from the map's lines: the deck's own half width, or the lanes' and 1.9 m
+  [-5.7, 1214.3, 6435.8, 1219.6, 6429.2, 1224.6, 6422.3, 1229.1, 6415.1, 1233.2, 6407.6, 1237.2, 6400.1, 1241.2, 6392.7, 1245.3, 6385.2, 1249.2, 6377.7], [-9.1, 1197.2, 6420.1, 1202.7, 6414.6, 1208.3, 6409, 1213.9, 6403.5, 1219.5, 6398, 1225.1, 6392.4, 1230.7, 6386.9, 1236.3, 6381.3], [-5.7, 2834.4, 4403.6, 2827.2, 4408.5, 2820.1, 4413.4, 2812.9, 4418.2], [-3.6, 2834.5, 4404.5, 2827.4, 4405.4, 2820.3, 4406.3, 2813.2, 4407.2], [-5.7, 1239.6, 6384.7, 1242.7, 6377.3], [-5.7, 1811.5, 320.9, 1810.8, 329.7, 1810.1, 338.4, 1809.4, 347.2, 1808.7, 355.9, 1808, 364.6, 1807.3, 373.4, 1806.6, 382.1, 1805.9, 390.9, 1805.2, 399.6], [-4.8, 1810.5, 320.5, 1807, 328.8, 1803.6, 337.1, 1801.3, 346, 1800.3, 355, 1799.2, 363.9, 1798.2, 372.9, 1797.2, 381.8, 1796.2, 390.8, 1795.2, 399.7, 1794.2, 408.6, 1793.2, 417.6], [-5.7, 1922.7, 1423.8, 1922.2, 1415.1, 1921.7, 1406.3, 1921.2, 1397.6, 1920.7, 1388.9, 1920.3, 1380.1, 1919.8, 1371.4, 1919.2, 1362.6, 1918.7, 1353.9, 1918.1, 1345.2, 1917.6, 1336.4, 1916.6, 1327.8, 1915, 1319.2, 1913.1, 1310.6, 1911.2, 1302.1, 1909.1, 1293.6, 1907, 1285.1, 1905, 1276.6, 1902.6, 1268.2, 1900.1, 1259.8, 1897.2, 1251.5, 1894.2, 1243.3, 1891.3, 1235, 1888.4, 1226.8, 1885.5, 1218.5], [-3.2, 1923, 1423.7, 1920.5, 1415.2, 1918.1, 1406.7, 1915.7, 1398.2, 1913.3, 1389.7, 1912.6, 1381, 1912.5, 1372.1, 1912.3, 1363.3, 1911.7, 1354.5, 1910.9, 1345.6, 1910.1, 1336.8, 1908.9, 1328.1, 1907.5, 1319.3, 1906.1, 1310.6, 1904.4, 1301.9, 1902.3, 1293.3, 1900.3, 1284.7, 1898, 1276.1, 1895.3, 1267.7, 1892.7, 1259.2, 1889.7, 1250.9, 1886.3, 1242.7, 1882.9, 1234.6, 1879.5, 1226.4, 1876.1, 1218.2, 1872.7, 1210.1, 1869, 1202], [-5.7, 1933.4, 1556.6, 1933.5, 1548, 1933.5, 1539.3, 1933.6, 1530.7, 1933.7, 1522.1, 1933.8, 1513.4, 1933.8, 1504.8, 1934, 1496.1, 1934.1, 1487.5, 1934.1, 1478.9, 1934.2, 1470.2, 1934.3, 1461.6], [-3.3, 1932.1, 1556.1, 1935.2, 1547.9, 1938.3, 1539.7, 1939.2, 1531.5, 1939.6, 1522.8, 1940.1, 1514, 1940.5, 1505.3, 1941, 1496.5, 1941.4, 1487.8, 1941.9, 1479, 1942.3, 1470.3, 1942.8, 1461.5, 1943.2, 1452.8, 1943.7, 1444], [-5.7, 1807.3, 483.7, 1805.5, 492, 1803.8, 500.3, 1802, 508.6, 1800.3, 517, 1798.5, 525.3, 1796.8, 533.6, 1795.1, 541.9, 1793.5, 550.3], [-3.4, 1808, 483.8, 1807.3, 492.5, 1806.6, 501.3, 1805.9, 510.1, 1805.2, 518.8, 1804.5, 527.6, 1803.7, 536.4, 1803, 545.2, 1802.3, 553.9, 1801.5, 562.7, 1800.7, 571.5], [-5.7, 2630.2, 2319.5, 2626.9, 2312.4, 2623.5, 2305.3, 2619.9, 2298.4, 2615.9, 2291.6, 2611.9, 2284.9, 2607.6, 2278.3], [-3.6, 2630.3, 2319.5, 2628.4, 2311.3, 2626.6, 2303.1, 2624.8, 2295, 2621.9, 2287.1, 2618.6, 2279.4, 2614.9, 2271.9, 2611.1, 2264.5, 2607.3, 2257], [-5.7, 2620.1, 2324.1, 2616, 2316.4, 2611.8, 2308.8, 2607.7, 2301.1, 2603.5, 2293.5, 2599.3, 2285.8, 2594.9, 2278.3, 2590.2, 2271, 2585.2, 2263.9, 2580.1, 2256.8, 2574.7, 2250, 2568.9, 2243.5, 2563, 2237.1, 2557, 2230.8, 2550.8, 2224.7, 2544.4, 2218.7, 2537.8, 2213.1, 2530.8, 2207.9, 2523.7, 2202.9, 2516.3, 2198.3, 2508.8, 2193.9, 2501.1, 2189.8, 2493.3, 2186, 2485.3, 2182.6, 2477.2, 2179.1], [-1.9, 2619.3, 2324.6, 2614.4, 2317.3, 2609.5, 2310, 2604.6, 2302.6, 2599.8, 2295.3, 2594.9, 2288, 2590, 2280.7, 2585.5, 2273, 2581.2, 2265.5, 2575.4, 2258.9, 2569.7, 2252.2, 2563.9, 2245.6, 2558.1, 2238.9, 2551.8, 2233.1, 2545, 2227.4, 2538.3, 2221.7, 2531.6, 2216, 2524.9, 2210.6, 2517.3, 2206, 2509.8, 2201.5, 2502.2, 2197, 2494.3, 2193.5, 2486.1, 2190.2, 2478, 2187, 2469.8, 2183.7, 2461.6, 2180.5, 2453.4, 2177.2], [-1.9, 1213.6, 6435, 1218.8, 6430.8, 1224, 6426.6, 1229.2, 6422.5]];
 function strip(t, x0, z0) {
-  STRIP.concat(FOOT).forEach(function (L, which) { var isles = which >= STRIP.length;
-    var w = L[0], n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
+  STRIP.forEach(function (L) {
+    var w = Math.abs(L[0]), n = (L.length - 1) / 2, E = [], i, j, k, r; for (i = 0; i < n; i++) {   // both edges, mitred by the direction from the point before to the one after
       var p = Math.max(0, i - 1) * 2 + 1, q = Math.min(n - 1, i + 1) * 2 + 1, dx = L[q] - L[p], dz = L[q + 1] - L[p + 1], l = Math.hypot(dx, dz) / w; E.push([(L[i * 2 + 1] - x0 - 128 - dz / l) * 64, (L[i * 2 + 2] - z0 - 128 + dx / l) * 64, (L[i * 2 + 1] - x0 - 128 + dz / l) * 64, (L[i * 2 + 2] - z0 - 128 - dx / l) * 64]);
     }
     if (!E.some(function (e) { return Math.abs(e[0]) < 9500 && Math.abs(e[1]) < 9500; })) return;
@@ -344,7 +346,7 @@ function strip(t, x0, z0) {
     quads.forEach(function (q) { var s = 0; for (var h = 0; h < 4; h++) { var a = q[h], b = q[(h + 1) % 4]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q.reverse(); });
     for (r = 0; r < t.n_gC; r++) {
       var nv = t.gC[r * 2], ni = t.gC[r * 2 + 1], kd = t.gK[r * 2], V = [], J = [], any = false;
-      for (j = 0; kd !== 0 && (kd !== 8 || isles) && j < ni; j += 3) {
+      for (j = 0; kd !== 0 && (kd !== 8 || L[0] < 0) && j < ni; j += 3) {
         var T = [0, 1, 2].map(function (h) { var a = (rv + t.gI[ri + j + h]) * 2; return [t.gX[a], t.gX[a + 1]]; }), F = [T], cut = false;
         quads.forEach(function (q) {
           var G = []; F.forEach(function (P) {
@@ -368,14 +370,14 @@ function strip(t, x0, z0) {
 // islands that are only paint (flat.js, [x, z, degrees, how] each): the ground there lies level with the road and has no curb. What the ground
 // is stays 'island' for everybody who asks (nobody parks there), only t.low has a 1 for each such half metre. Gives their paint as lines [x0, z0, x1, z1, width, kind]
 function painted(t, m) {
-  var F = m.flat, out = [], i, j, r, rv = 0, ri = 0, D = 64; t.flat = {}; t.rim = []; if (!F) return null;
+  var F = m.flat, out = [], i, j, r, rv = 0, ri = 0, D = 64; t.flat = {}; t.rim = []; if (!F) return null; var tan = [], near;
   for (r = 0; r < t.n_gC; r++) {
     var n = t.gC[r * 2], c = t.gC[r * 2 + 1], hit = -1; if (t.gK[r * 2] === 8) for (i = 0; i < F.length && hit < 0; i += 4) { var x = (F[i] / 10 - 128) * D, z = (F[i + 1] / 10 - 128) * D; for (j = 0; j < c; j += 3) {
       var a = (rv + t.gI[ri + j]) * 2, b = (rv + t.gI[ri + j + 1]) * 2, d = (rv + t.gI[ri + j + 2]) * 2, s = function (p, q) { return (t.gX[q] - t.gX[p]) * (z - t.gX[p + 1]) - (t.gX[q + 1] - t.gX[p + 1]) * (x - t.gX[p]) >= 0; }, u = s(a, b); if (u === s(b, d) && u === s(d, a)) { hit = i; break; } } }
-    if (hit >= 0) { t.flat[r] = 1; lines(rv, ri, c, F[hit + 2] * Math.PI / 180, F[hit + 3]); }
+    if (hit >= 0) { t.flat[r] = F[hit + 3] === 4 ? 2 : 1; lines(rv, ri, c, F[hit + 2] * Math.PI / 180, F[hit + 3]); }
     rv += n; ri += c;
   }
-  if (t.rim.length) curbs();
+  if (tan.length) near = finder(tan); if (t.rim.length) curbs();
   // the band of curb round it goes too. A curb is a piece of ground of its own and may run on round a real island: what lies along the paint and
   // not along anything raised becomes road, long triangles cut up for it
   function curbs() {
@@ -399,7 +401,7 @@ function painted(t, m) {
     }
     function add(L, kind, turn, flat) {   // a new piece of ground from triangles
       var at = new Map(), X = [], I = [], E = new Map(); L.forEach(function (T) { for (var h = 0; h < 6; h += 2) { var x = Math.round(T[h] * D), z = Math.round(T[h + 1] * D), key = x * 65536 + z, w = at.get(key); if (w === undefined) { at.set(key, w = X.length / 2); X.push(x, z); } I.push(w); } });
-      if (flat) { t.flat[first + NC.length / 2] = 1; edges(I, function (w) { return [X[w * 2] / D, X[w * 2 + 1] / D]; }); } NC.push(X.length / 2, I.length); NK.push(kind, turn); X.forEach(function (w) { NX.push(w); }); I.forEach(function (w) { NI.push(w); });
+      if (flat) { t.flat[first + NC.length / 2] = tan.length && near(X[0] / D, X[1] / D, 0.6) ? 2 : 1; edges(I, function (w) { return [X[w * 2] / D, X[w * 2 + 1] / D]; }); } NC.push(X.length / 2, I.length); NK.push(kind, turn); X.forEach(function (w) { NX.push(w); }); I.forEach(function (w) { NI.push(w); });
     }
     function edges(I, p) { var E = new Map(), i; for (i = 0; i < I.length; i++) { v = I[i]; q = I[i % 3 === 2 ? i - 2 : i + 1]; k = v < q ? v * 65536 + q : q * 65536 + v; E.set(k, (E.get(k) || 0) + 1); } E.forEach(function (w, k) { if (w > 1) return; var a = p(Math.floor(k / 65536)), b = p(k % 65536); rim.push(a[0], a[1], b[0], b[1]); }); }
     rv = ri = 0; for (r = 0; r < first; r++) {
@@ -408,6 +410,8 @@ function painted(t, m) {
           var T = []; for (i = 0; i < 3; i++) { v = (rv + t.gI[ri + j + i]) * 2; T.push(t.gX[v] / D, t.gX[v + 1] / D); }
           var hot = false; for (i = 0; i < 6 && !hot; i += 2) { var w = (i + 2) % 6, m2 = Math.ceil(Math.hypot(T[w] - T[i], T[w + 1] - T[i + 1])) || 1; for (k = 0; k < m2 && !hot; k++) { ex = T[i] + (T[w] - T[i]) * k / m2; ez = T[i + 1] + (T[w + 1] - T[i + 1]) * k / m2; hot = !far(ex, ez) && paint(ex, ez, 0.5); } }
           q = hot ? sort(T, S) : 0; if (q >= 0) S[q].push(T); if (q) some = true; }
+        if (some && S[0].length) {   // what is left of the curb and hangs on nothing raised, only scraps at the tip of the paint (under 2 square metres): paint too
+          var ar = 0, own = true; S[0].forEach(function (T) { ar += Math.abs((T[2] - T[0]) * (T[5] - T[1]) - (T[4] - T[0]) * (T[3] - T[1])) / 2; own = own && !raised(T[0], T[1], 0.3) && !raised(T[2], T[3], 0.3) && !raised(T[4], T[5], 0.3); }); if (own && ar < 2) { S[1] = S[1].concat(S[0]); S[0] = []; } }
         if (some) { var turn = t.gK[r * 2 + 1]; if (S[1].length) add(S[1], 8, turn, true); if (S[0].length) add(S[0], 2, turn, false); t.gK[r * 2] = 0; for (j = 0; j < c; j++) t.gI[ri + j] = 0; } }
       rv += n; ri += c;
     }
@@ -418,12 +422,12 @@ function painted(t, m) {
   function lines(rv, ri, c, ang, how) {
     var E = new Map(), R = [], j, k, len = 0, ar = 0, ox = m.tx * 256 + 128, oz = m.tz * 256 + 128; for (j = 0; j < c; j++) { var a = t.gI[ri + j], b = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; k = a < b ? a * 65536 + b : b * 65536 + a; E.set(k, (E.get(k) || 0) + 1); }
     for (j = 0; j < c; j++) {
-      a = t.gI[ri + j]; b = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; if (E.get(a < b ? a * 65536 + b : b * 65536 + a) !== 1) continue; var o = t.gI[ri + (j % 3 === 0 ? j + 2 : j - 1)], x0 = t.gX[(rv + a) * 2] / D, z0 = t.gX[(rv + a) * 2 + 1] / D, x1 = t.gX[(rv + b) * 2] / D, z1 = t.gX[(rv + b) * 2 + 1] / D, L = Math.hypot(x1 - x0, z1 - z0); t.rim.push(x0, z0, x1, z1); if (L < 0.02) continue;
+      a = t.gI[ri + j]; b = t.gI[ri + (j % 3 === 2 ? j - 2 : j + 1)]; if (E.get(a < b ? a * 65536 + b : b * 65536 + a) !== 1) continue; var o = t.gI[ri + (j % 3 === 0 ? j + 2 : j - 1)], x0 = t.gX[(rv + a) * 2] / D, z0 = t.gX[(rv + a) * 2 + 1] / D, x1 = t.gX[(rv + b) * 2] / D, z1 = t.gX[(rv + b) * 2 + 1] / D, L = Math.hypot(x1 - x0, z1 - z0); t.rim.push(x0, z0, x1, z1); if (how === 4) tan.push(x0, z0, x1, z1); if (L < 0.02) continue;
       var nx = -(z1 - z0) / L, nz = (x1 - x0) / L; if ((t.gX[(rv + o) * 2] / D - x0) * nx + (t.gX[(rv + o) * 2 + 1] / D - z0) * nz < 0) { nx = -nx; nz = -nz; } R.push([x0, z0, x1, z1, nx, nz, L]); len += L; }
     for (j = 0; j < c; j += 3) ar += Math.abs(area(t.gX, rv, t.gI[ri + j], t.gI[ri + j + 1], t.gI[ri + j + 2])) / D / D / 2; var wide = 2 * ar / (len || 1); if (!how || wide < 0.12) return;
     var kind = how === 2 ? 36 : 0, w = how === 3 ? 0.12 : 0.15; R.forEach(function (e) { if (e[6] < 0.25 || Math.abs(e[0]) > 127.9 && Math.abs(e[2]) > 127.9 && e[0] * e[2] > 0 || Math.abs(e[1]) > 127.9 && Math.abs(e[3]) > 127.9 && e[1] * e[3] > 0) return; var q = -0.1;   // (the band of curb was taken off the City's outline)
       out.push(e[0] + e[4] * q + ox, e[1] + e[5] * q + oz, e[2] + e[4] * q + ox, e[3] + e[5] * q + oz, w, kind); });
-    if (wide < 0.45) return; var p = how === 3 ? 2.4 : Math.min(5, 2.6 + wide * 0.5), sw = how === 3 ? 0.2 : 0.3, ux = Math.cos(ang), uz = Math.sin(ang), lo = 1e9, hi = -1e9, off = -uz * ox + ux * oz; R.forEach(function (e) { for (var i = 0; i < 4; i += 2) { var v = -uz * e[i] + ux * e[i + 1] + off; lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+    if (wide < 0.45 || how === 4) return; var p = how === 3 ? 2.4 : Math.min(5, 2.6 + wide * 0.5), sw = how === 3 ? 0.2 : 0.3, ux = Math.cos(ang), uz = Math.sin(ang), lo = 1e9, hi = -1e9, off = -uz * ox + ux * oz; R.forEach(function (e) { for (var i = 0; i < 4; i += 2) { var v = -uz * e[i] + ux * e[i + 1] + off; lo = Math.min(lo, v); hi = Math.max(hi, v); } });
     for (var v = Math.ceil(lo / p) * p; v < hi; v += p) {
       var H = []; R.forEach(function (e) { var a = -uz * e[0] + ux * e[1] + off - v, b = -uz * e[2] + ux * e[3] + off - v; if (a < 0 === b < 0) return; var f = a / (a - b); H.push(ux * (e[0] + (e[2] - e[0]) * f) + uz * (e[1] + (e[3] - e[1]) * f)); }); H.sort(function (a, b) { return a - b; });
       for (j = 0; j + 1 < H.length; j += 2) if (H[j + 1] - H[j] > 0.4) { var g = v - off; out.push(ux * (H[j] - 0.1) - uz * g + ox, uz * (H[j] - 0.1) + ux * g + oz, ux * (H[j + 1] + 0.1) - uz * g + ox, uz * (H[j + 1] + 0.1) + ux * g + oz, sw, kind); }
@@ -439,7 +443,8 @@ var AWAY = [1.4, 0.8, 0.85, 0, 0.95, 1.95, 1.7, 0, 0.85, 1.1, 0.85, 0.85, 1.05, 
 function ashore(t, K, P, x0, z0) {
   var all = [], k, i, h; for (k in P) if (+k < 17 && +k !== 3) for (i = 0; i < P[k].length; i += 6) if (!off(k, P[k][i], P[k][i + 2], P[k][i + 1])) all.push(P[k][i], P[k][i + 2], +k ? 1 : 1.7);
   function on(x, z) { return t.low && t.low[Math.floor((z - z0) * 2) * 512 + Math.floor((x - x0) * 2)]; }
-  function off(k, x, z, y) { return on(x, z) || +k !== 3 && y < 1 && what(x, z) === 0 && what(x + 0.8, z) === 0 && what(x - 0.8, z) === 0 && what(x, z + 0.8) === 0 && what(x, z - 0.8) === 0; }
+  function bare(x, z) { return what(x, z) === 0 || on(x, z); }   // (paint is road)
+  function off(k, x, z, y) { return on(x, z) || +k !== 3 && y < 1 && bare(x, z) && bare(x + 0.8, z) && bare(x - 0.8, z) && bare(x, z + 0.8) && bare(x, z - 0.8); }
   function what(x, z) { var X = Math.floor((x - x0) * 2), Z = Math.floor((z - z0) * 2); return X < 0 || Z < 0 || X > 511 || Z > 511 ? 255 : K[Z * 512 + X]; }
   for (k in P) {
     var A = P[k], out = [], some = false; if (+k > 16 || +k === 7) continue;
@@ -458,6 +463,11 @@ function ashore(t, K, P, x0, z0) {
 function rimmed(t, K, x0, z0, x1, z1) {
   var mx = (x0 + x1) / 128, mz = (z0 + z1) / 128, L = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (z1 - z0) / L, nz = -(x1 - x0) / L, s, k, c; if (!(t.near = t.near || finder(t.rim))(mx, mz, 0.3)) return false;
   for (s = -0.6; s < 0.7; s += 0.3) { c = Math.floor((mz + nz * s + 128) * 2) * 512 + Math.floor((mx + nx * s + 128) * 2); k = K[c]; if (k !== undefined && !t.low[c] && k < 20 && GY[k] > 0.1) return false; } return true;
+}
+// a curb the City's list still has though the ground there is road on both sides, along two thirds of it at least (seams() puts back what a real edge needs)
+function loose(t, K, x0, z0, x1, z1) {
+  var L = Math.hypot(x1 - x0, z1 - z0) || 1, nx = (z1 - z0) / L, nz = -(x1 - x0) / L, u, s, q, X, Z, c, up, n; for (s = -1; s < 2; s += 2) { for (n = 0, u = 0.15; u < 0.9; u += 0.35) { for (up = 0, q = 0.55; q < 1; q += 0.35) {
+    X = Math.floor(((x0 + (x1 - x0) * u) / 64 + nx * s * q + 128) * 2); Z = Math.floor(((z0 + (z1 - z0) * u) / 64 + nz * s * q + 128) * 2); if (X < 0 || Z < 0 || X > 511 || Z > 511) return false; c = Z * 512 + X; if (K[c] !== 0 && !(t.low && t.low[c])) up = 1; } n += up; } if (n > 1) return false; } return true;
 }
 // is a point within d (up to 4) metres of one of the lines R [x0, z0, x1, z1 ...]? By squares of 4 m, so that asking is quick
 function finder(R) {
