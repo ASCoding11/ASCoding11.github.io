@@ -147,7 +147,7 @@
     for (var i = 0; i < L.length; i++) { var p = inRoom(r, x, y, z, L[i].x, r.fl, L[i].z); if (p) return [p, L[i]]; } return null;
   }
   W.path = function (ax, az, bx, bz, max, ay, by) {
-    if (by == null) by = high(bx, bz);
+    if (by == null) by = high(bx, bz); if (by == null && ay > 3) { var H = lifted(bx, bz, ay); if (H) by = H.fl; }   // (a room hung over the roofs: they mean a place in it)
     var A = room(ax, az, ay == null ? 0.65 : ay + 0.5), B = room(bx, bz, by == null ? 0.65 : by + 0.5); if (!A && !B) return path0(ax, az, bx, bz, max, ay);
     if (ay > 3 && !A) return path0(ax, az, bx, bz, max, ay); var P, a, b, m; if (A === B) P = inRoom(A, ax, ay, az, bx, by, bz);
     else {
@@ -158,7 +158,9 @@
     }
     if (P) { P.fine = true; P.snapped = false; } return P;
   };
-  W.navOk = function (x, z) { var r = (!W.nav || W.nav.y < 2.5) && room(x, z, 0.65); if (!r) return ok0(x, z); var g = X.grid(r), c = cell(r, g, x, z); return c >= 0 && g.ok[c] > 0; };
+  // the room hung over the roofs (def.lift: a cellar, a station) that has this spot, for somebody at height y
+  function lifted(x, z, y) { var L = RP.Rooms ? RP.Rooms.list : [], i, r; for (i = 0; i < L.length; i++) { r = L[i]; if (r.st === 'in' && r.def.lift > 3 && Math.abs(y - r.fl) < 4 && r.has(x, z, r.fl + 0.5)) return r; } return null; }
+  W.navOk = function (x, z) { var r = !W.nav || W.nav.y < 2.5 ? room(x, z, 0.65) : lifted(x, z, W.nav.y); if (!r) return ok0(x, z); var g = X.grid(r), c = cell(r, g, x, z); return c >= 0 && g.ok[c] > 0; };
 
   // ------------------------------------------------------------------ cover
   function cover(r, g) {
@@ -178,7 +180,7 @@
   W.coverNear = function (x, z, R, out) {
     // what stands in the street and is big enough to crouch behind is cover too (stoops, planters, stands, baskets); looked at once each
     var l = W.near(x, z, R + 1, _n), m = W.nearN, q, b; for (q = 0; q < m; q++) { b = l[q]; if (b._cm) continue; b._cm = 1; if (!b.cover && !b.nocol && !b.live && !b.see && !b.thru && !b.deck && b.kind !== 'building' && Math.max(b.hx, b.hz) >= 0.28 && Math.max(b.hx, b.hz) < 4 && b.y1 - b.y0 >= 0.8 && b.y1 - b.y0 < 3.5) b.cover = true; }
-    out = near0(x, z, R, out); var L = RP.Rooms ? RP.Rooms.list : []; for (var i = 0; i < L.length; i++) { var r = L[i]; if (r.st !== 'in' || W.nav && W.nav.y > 2.5) continue; var q = r.loc(x, z); if (q.x < r.vlo[0] - R || q.x > r.vhi[0] + R || q.z < -R || q.z > r.vhi[2] + R) continue; var P = X.grid(r); if (P.levels.length > 1) { var hy = high(x, z); if (hy != null) P = P.levels.slice().sort(function (a, b) { return Math.abs(a.y - hy) - Math.abs(b.y - hy); })[0]; } P = P.pts; for (var k = 0; k < P.length; k++) { var p = P[k], dx = p.x - x, dz = p.z - z; if (dx * dx + dz * dz < R * R) out.push(p); } }
+    out = near0(x, z, R, out); var L = RP.Rooms ? RP.Rooms.list : []; for (var i = 0; i < L.length; i++) { var r = L[i]; if (r.st !== 'in' || W.nav && W.nav.y > 2.5 && !(r.def.lift > 3 && Math.abs(W.nav.y - r.fl) < 4)) continue; var q = r.loc(x, z); if (q.x < r.vlo[0] - R || q.x > r.vhi[0] + R || q.z < -R || q.z > r.vhi[2] + R) continue; var P = X.grid(r); if (P.levels.length > 1) { var hy = high(x, z); if (hy != null) P = P.levels.slice().sort(function (a, b) { return Math.abs(a.y - hy) - Math.abs(b.y - hy); })[0]; } P = P.pts; for (var k = 0; k < P.length; k++) { var p = P[k], dx = p.x - x, dz = p.z - z; if (dx * dx + dz * dz < R * R) out.push(p); } }
     return out;
   };
 
