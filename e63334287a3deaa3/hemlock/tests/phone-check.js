@@ -45,6 +45,8 @@
  *   after   once the match is won nothing hurts anybody; whoever dies asleep sees the match they watch
  *   hybrid  a laptop that also takes a finger: mouse, keys and clicks as on any computer, touch buttons once a finger is used, and back
  *   host    online: the host can't end the others' match with Play again, and whoever watches with the pause menu open gets the end screen
+ *   freeze  online, a page stands still for 13 seconds or for 6: never two hosts of one match, and whoever is out of it is told;
+ *           13 seconds while the match is being got ready put nobody out
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  * CHROME=<path> runs it in that browser. `book` needs the full one: Playwright's small headless one (1243) dies when a list over
@@ -68,6 +70,16 @@ const buttons = p => p.evaluate(() => [...document.querySelectorAll('#touch .tb'
   return { id: e.id, w: r.width, h: r.height, x: cx, y: cy, word: e.textContent, px: parseFloat(getComputedStyle(e).fontSize), far: Math.max(...[t.left, t.right].flatMap(x => [t.top, t.bottom].map(y => Math.hypot(x - cx, y - cy)))), on: r.x >= 0 && r.y >= 0 && r.right <= innerWidth && r.bottom <= innerHeight };
 }));
 const wait = (p, ms) => p.waitForTimeout(ms), playing = async p => { await p.evaluate(() => { HK.Match.t0 = HK.now() - 1; }); await p.waitForFunction('HK.Match.phase === "play"', null, { timeout: 240000 }); await p.evaluate(() => { for (const c of HK.Match.chars) if (!c.isLocal) c.step = () => {}; HK.Match.me.hurt = () => {}; }); };
+// two pages in one room, over a stand-in database: pair(b) gives open(uid), the first in is the host
+// (first: something to run in each page before its own scripts)
+const pair = (b, first) => {
+  const DB = require('../../ironveil/tests/fakedb.js')(), open = async (uid, later) => { const c = await b.newContext({ viewport: { width: 480, height: 300 } }), p = await c.newPage(); p.setDefaultTimeout(120000); p.on('pageerror', e => ok(false, 'page error', String(e.stack).slice(0, 300))); await DB.attach(p);
+      if (first) await p.addInitScript(first);
+      await p.addInitScript(([uid, db]) => { sessionStorage.setItem('hemlock:preview', '1'); localStorage.setItem('hemlock:settings', JSON.stringify({ v: 1, name: uid, quality: 'low' })); const auth = { currentUser: { uid }, onAuthStateChanged: f => { setTimeout(f, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp() {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; }, [uid, DB.script]);
+      await p.route('**/netrelay-config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(u => !u.href.startsWith(base), r => r.abort()); await p.goto(base + G + '?test'); await p.waitForFunction('window.__HK__ && !LoadScreen.up');
+      p.join = async () => { await p.evaluate(() => { document.getElementById('room').value = 'hst1'; document.getElementById('btnJoin').click(); }); await p.waitForFunction('HK.UI.screen === "lobby"'); }; if (!later) await p.join(); return p; };
+  return open;
+};
 const PARTS = {
   async food(b) {      // the Eat key: safe food first, and wild food only on a second press
     const p = await page(b, 960, 540, false); await playing(p);
@@ -196,6 +208,39 @@ const PARTS = {
     ok(/hands are full/.test(r.zClimb) && /hands are full/.test(r.rClimb), 'Sleep and Eat on a trunk say why nothing happens', r); ok(/out of breath/.test(r.tired[0]) && !r.tired[1], 'no stamina to climb: it says so', r.tired); ok(!r.down[0] && r.down[1], 'Climb down with forward held gets you to the ground', r.down); ok(r.turn === true, 'forward pressed afresh climbs again', r.turn);
     ok(r.unread[0] && r.unread[1] && /check the logbook/.test(r.unread[2]), 'food nobody has looked up: it asks', r.unread); ok(r.read && !r.known[0] && r.known[1], 'looked up and safe: eaten at once, and the safe one of the two', r); ok(r.dead[0] && /DEADLY/.test(r.dead[1]), 'looked up and deadly: it says so and waits', r.dead);
     ok(r.belt && r.free >= 1, 'food goes on the belt, and a place stays free for a weapon', r); ok(r.msgs <= 2, 'two messages at a time', r.msgs); ok(+r.open[0] > 0.5 && /Strike now/.test(r.open[1]) && +r.shut < 0.5, 'after a parry the word is there, and goes', r); ok(r.dot === 'none' && r.dot2 !== 'none', 'no aiming dot while asleep', r); ok(/^You were pulled under by the flood/.test(r.flood[0] || ''), 'drowned by a flood says so, to "You"', r.flood); await p.context().close();
+  },
+  async freeze(b) {      // a page that stands still for a while online: never two hosts, and nobody is left behind without a word
+    // (as bad as it gets: on waking, what queued up is handled before any timer or frame of the page's own, and an answer
+    // to something sent just before it froze is among it, so its line looks as if nothing had happened)
+    const first = () => { window.holdT = 0; const si = window.setInterval, st = window.setTimeout, raf = window.requestAnimationFrame, late = f => (...x) => { const run = () => { const w = window.holdT - performance.now(); if (w > 0) st(run, w); else f(...x); }; run(); }; window.setInterval = (f, t) => si(late(f), t); window.requestAnimationFrame = f => raf(late(f));
+      window.freeze = ms => { HK.Net.event(['zz']); HK.Net.tick(); const t = performance.now() + ms; while (performance.now() < t); window.holdT = performance.now() + 700; }; };
+    // how: { ua: 13000 } who stands still for how long; start: from the moment the match is being got ready; lobby: before it is
+    // called; alone: who takes everybody else for gone, wrongly; three: a third player; late: a third who comes in after the call
+    const go = async how => {
+      const open = pair(b, first), P = { ua: await open('ua') }; await wait(P.ua, 700); if (how.three) { P.uc = await open('uc'); await wait(P.ua, 700); } P.ub = await open('ub'); if (how.late) P.uc = await open('uc', true); await wait(P.ua, 1500);
+      const a = P.ua, all = Object.values(P), inIt = how.late ? [a, P.ub] : all, still = ['ua', 'ub', 'uc'].filter(k => how[k]), start = () => a.evaluate(() => { document.getElementById('sBots').checked = true; document.getElementById('btnStart').click(); });
+      if (how.start) for (const k of still) await P[k].evaluate(ms => { const go = HK.Match.start; HK.Match.start = o => { const t = performance.now(); go(o); freeze(Math.max(10, ms - (performance.now() - t))); }; }, how[k]);
+      if (how.lobby && how.ua) { await a.evaluate(ms => { document.getElementById('sBots').checked = true; freeze(ms); document.getElementById('btnStart').click(); }, how.ua); await wait(a, 9000); }
+      else if (how.lobby) { const f = P.ub.evaluate(ms => freeze(ms), how.ub); await wait(a, 3000); await start(); await f; await wait(a, 9000); }
+      else {
+        await start(); if (how.late) { await P.uc.join(); await P.uc.evaluate(() => { window.ever = false; setInterval(() => { ever = ever || HK.Net.isHost; }, 100); }); }
+        for (const p of inIt) { await p.waitForFunction('HK.Match.phase === "play"'); await p.evaluate(() => { if (!HK.Match.me) return; HK.Match.me.hurt = () => {}; HK.Match.me.step = () => {}; for (const c of HK.Match.chars) if (c.isBot) { c.hurt = () => {}; c.step = () => {}; } }); } await wait(a, 1500);
+        if (!how.start) for (const k of still) await P[k].evaluate(ms => freeze(ms), how[k]);
+        if (how.alone) await P[how.alone].evaluate(() => { for (const o of HK.Net.others.values()) Object.defineProperty(o, 'at', { get: () => 0, set() {} }); });
+      }
+      await wait(a, how.wait || 6000); const r = {}; for (const k in P) { r[k] = await P[k].evaluate(() => ({ host: HK.Net.isHost, by: HK.Net.hostUid, phase: HK.Match.phase, screen: HK.UI.screen || '', in: HK.Match.net === HK.Net, alive: HK.Match.net ? HK.Match.aliveCount() : 0, word: document.getElementById('lobbyErr').textContent.length > 20, ever: window.ever })); }
+      for (const p of all) await p.context().close(); return r; };
+    const playing = x => x.in && x.phase === 'play' && !x.screen, out = x => !x.in && !x.host && x.screen === 'lobby' && x.word, both = r => playing(r.ua) && playing(r.ub) && r.ua.host && !r.ub.host && r.ub.by === 'ua' && r.ua.alive === 12 && r.ub.alive === 12;
+    let r = await go({ ua: 13000 }); ok(playing(r.ub) && r.ub.host && out(r.ua), 'the host stands still for 13 s: the guest runs the match, the host is in the lobby and told why', r);
+    r = await go({ ub: 13000 }); ok(playing(r.ua) && r.ua.host && out(r.ub), 'the guest does: the host keeps the match, the guest is in the lobby and told why', r);
+    for (const k of ['ua', 'ub']) { r = await go({ [k]: 6000 }); ok(both(r), (k === 'ua' ? 'the host' : 'the guest') + ' does for 6 s: everybody is still in it, with the same host', r); }
+    for (const k of ['ua', 'ub']) { r = await go({ [k]: 13000, start: 1 }); ok(both(r), 'a slow laptop, 13 s getting the match ready (' + k + '): it is still in it', r); }
+    r = await go({ ua: 15000, ub: 27000, start: 1, wait: 9000 }); ok(both(r), 'two slow ones at once, one much slower: both are still in it', r);
+    r = await go({ ua: 16000, start: 1, late: 1 }); ok(both(r) && !r.uc.in && !r.uc.ever, 'whoever waits in the lobby meanwhile is not made host', r);
+    r = await go({ ub: 13000, lobby: 1 }); ok(playing(r.ua) && r.ua.alive === 11 && !r.ub.in && !r.ub.host, 'the guest stands still in the lobby while the match is called: not in it, on either page', r);
+    r = await go({ ua: 13000, lobby: 1 }); ok(r.ua.in === r.ub.in && r.ua.by === r.ub.by, 'the host does, and presses Start on waking: nobody plays alone', r);
+    r = await go({ alone: 'ub' }); ok(playing(r.ua) && r.ua.host && out(r.ub), 'two hosts of one match: the one who had the others with it stays, the other goes to the lobby', r);
+    r = await go({ alone: 'ub', three: 1 }); ok(playing(r.ua) && r.ua.host && playing(r.uc) && !r.uc.host && out(r.ub), 'and with three, only the one who was cut off goes', r);
   },
   async kinds(b) {
     const p = await page(b, 1366, 768, false); await playing(p);

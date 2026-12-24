@@ -104,6 +104,15 @@ winner's name. What is said about a danger (the title, the line at the top, the 
 `HK.Arena.where`, and the compass's "no fog" mark goes round fires and floods (`HK.Arena.wayRound`);
 `phone-check.js fair` and `warn`.
 
+**A page that stands still** (a slow laptop, a lid shut) must not leave a match with two hosts. `js/net.js` goes by
+its own doings, not only by the database's answers, which can queue up and make the line look fine: nothing sent for
+11 seconds, and the page takes itself to the lobby (`awake`), since the others give it up at 12, and won't start a
+match called while it was away (`backAt`); its own timers late by 3, and it gives everybody else six more seconds
+before calling them gone. A silence that begins before the start has 18 seconds more, on every page, because getting
+the match ready is the longest wait there is. Should there be two hosts all the same, the one with more people stays
+(`pn` in the match state), of two alike the one who took over last (`tk`), and the other goes to the lobby
+(`twoHosts`). A page from before this change never gives way; `phone-check.js freeze`.
+
 **Small print the player sees:** at most two messages at a time (`UI.msg`), beside the character rather than over
 them; what is said about the player themselves says "You" (`YOU` in `js/match.js`, in both languages: a new way to
 die needs a line in `HOW` and one in `YOU`); a button that can do nothing says why; the Eat key trusts what the
