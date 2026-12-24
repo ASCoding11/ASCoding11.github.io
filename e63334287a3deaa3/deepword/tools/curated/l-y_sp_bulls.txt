@@ -1,0 +1,43 @@
+list: y_sp_bulls
+# Name a player who has played for the Chicago Bulls
+
+[said]
+Michael Jordan
+Scottie Pippen
+Dennis Rodman
+--- 3
+Derrick Rose
+Zach LaVine
+DeMar DeRozan
+Lonzo Ball
+Jimmy Butler
+Joakim Noah
+Steve Kerr
+--- 10
+Alex Caruso
+Coby White
+Dwyane Wade
+Nikola Vucevic
+Patrick Williams
+Lauri Markkanen
+Luol Deng
+Toni Kukoc
+Pau Gasol
+Horace Grant
+Rajon Rondo
+Ben Gordon
+Carlos Boozer
+Wendell Carter Jr
+Kirk Hinrich
+Nate Robinson
+John Paxson
+Ayo Dosunmu
+Tyson Chandler
+
+[gem]
+Luc Longley
+Bob Love
+Artis Gilmore
+Ron Harper
+Bill Wennington
+George Gervin

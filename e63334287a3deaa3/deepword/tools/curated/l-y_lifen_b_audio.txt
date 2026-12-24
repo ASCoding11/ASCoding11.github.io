@@ -1,0 +1,56 @@
+list: y_lifen_b_audio
+# Name a brand of TV, camera, speaker or headphones (like Sony)
+
+[said]
+Sony
+Samsung
+Apple
+--- 3
+Bose
+Beats
+JBL
+LG
+Canon
+Nikon
+Kodak
+--- 10
+Polaroid
+GoPro
+Vizio
+TCL
+AirPods
+Panasonic
+Roku
+Skullcandy
+Philips
+Toshiba
+Sharp
+Fujifilm
+Hisense
+Sonos
+Insignia
+Amazon
+Google
+Sennheiser
+Logitech
+RCA
+--- 30
+
+[lure]
+Razer
+Klipsch
+Arlo
+Ultimate Ears
+Pioneer
+Zenith
+Element
+
+[gem]
+Harman Kardon
+Leica
+Olympus
+Instax
+Bang & Olufsen
+Anker
+Turtle Beach
+HyperX

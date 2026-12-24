@@ -1,0 +1,50 @@
+list: y_lf_parade
+# Name something you'd see at a parade or a carnival
+
+[said]
+Floats
+Balloons
+Marching band
+--- 3
+Candy
+People
+Clowns
+Costumes
+Beads
+Dancers
+Music
+--- 10
+Horses
+Confetti
+Fire truck
+Flags
+Cotton candy
+Masks
+Ferris wheel
+Cars
+Rides
+Drums
+Cheerleaders
+Police
+Santa
+Popcorn
+Kids
+Baton twirlers
+Games
+Stilt walkers
+Giant balloons
+Jugglers
+--- 30
+
+[lure]
+Feathers
+Streamers
+Mayor
+Face painting
+
+[gem]
+King cake
+Drum major
+Calliope
+Cartwheels
+Grand marshal

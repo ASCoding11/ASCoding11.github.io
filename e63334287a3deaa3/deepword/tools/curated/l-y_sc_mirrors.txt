@@ -1,0 +1,44 @@
+list: y_sc_mirrors
+# Name something with a mirror in it
+
+[said]
+bathroom
+car
+bedroom
+--- 3
+makeup
+purse
+dressing room
+barber shop
+telescope
+gym
+dance studio
+--- 10
+clothing store
+truck
+bus
+elevator
+closet
+bike
+school bathroom
+camera
+dentist
+disco ball
+hotel
+fun house
+house
+microscope
+mall
+vanity
+medicine cabinet
+Snow White's castle
+
+[gem]
+periscope
+kaleidoscope
+Palace of Versailles
+bird cage
+Hogwarts
+lighthouse
+solar power plant
+James Webb Space Telescope

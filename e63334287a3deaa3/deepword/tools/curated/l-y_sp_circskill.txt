@@ -1,0 +1,45 @@
+list: y_sp_circskill
+# Name a circus or street-performing skill, or a stunt that takes balance
+
+[said]
+juggling
+tightrope
+trapeze
+--- 3
+unicycle
+hula hooping
+acrobatics
+handstand
+cartwheel
+backflip
+stilts
+--- 10
+plate spinning
+clowning
+fire breathing
+magic
+contortion
+human pyramid
+mime
+tumbling
+breakdancing
+balancing act
+aerial silks
+trampoline
+fire juggling
+human cannonball
+gymnastics
+ventriloquism
+balloon animals
+splits
+somersault
+
+[gem]
+diabolo
+devil sticks
+poi
+cyr wheel
+slacklining
+aerial hoop
+rola bola
+chinese pole

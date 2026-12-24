@@ -1,0 +1,46 @@
+list: y_energydrink
+# Name an energy drink or a sports drink
+
+[said]
+monster
+red bull
+celsius
+--- 3
+gatorade
+powerade
+prime
+bang
+rockstar
+alani nu
+body armor
+--- 10
+5-hour energy
+ghost
+nos
+c4
+reign
+g fuel
+propel
+amp
+zoa
+pedialyte
+mountain dew kickstart
+monster zero
+liquid iv
+vitamin water
+starbucks doubleshot
+electrolit
+full throttle
+lucozade
+v8 energy
+coke energy
+--- 30
+
+[gem]
+pocari sweat
+bucked up
+rip it
+jolt
+guayaki
+venom
+ryse

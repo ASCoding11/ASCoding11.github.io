@@ -1,0 +1,47 @@
+list: y_g_citytown
+# Name a town or city with "City" or "Town" in its name (like Atlantic City)
+
+[said]
+New York City
+Kansas City
+Oklahoma City
+--- 3
+Salt Lake City
+Jersey City
+Mexico City
+Panama City
+Georgetown
+Atlantic City
+Cape Town
+--- 10
+Quebec City
+Iowa City
+Ocean City
+Carson City
+Charlestown
+Dodge City
+Allentown
+Germantown
+Sioux City
+Park City
+Rapid City
+Daly City
+Culver City
+Johnstown
+Youngstown
+Texas City
+Traverse City
+Vatican City
+Guatemala City
+Ho Chi Minh City
+--- 30
+
+[gem]
+Bridgetown
+Spanish Town
+Tarrytown
+Yazoo City
+Cooperstown
+Kuwait City
+Benin City
+Levittown

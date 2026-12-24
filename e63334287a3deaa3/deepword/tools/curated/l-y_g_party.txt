@@ -1,0 +1,45 @@
+list: y_g_party
+# Name a video game you can play together with friends or family
+
+[said]
+Mario Kart
+Minecraft
+Super Smash Bros.
+--- 3
+Fortnite
+Roblox
+Among Us
+Mario Party
+Just Dance
+Wii Sports
+Rocket League
+--- 10
+Fall Guys
+Overcooked
+FIFA
+Madden
+NBA 2K
+Super Mario Bros.
+Nintendo Switch Sports
+Splatoon
+Animal Crossing
+Guitar Hero
+Rock Band
+Clash Royale
+Pong
+Jackbox
+It Takes Two
+Brawlhalla
+Lego Star Wars
+Stardew Valley
+Brawl Stars
+Terraria
+--- 30
+
+[gem]
+Heads Up!
+Keep Talking and Nobody Explodes
+Moving Out
+Snipperclips
+Castle Crashers
+Bomberman

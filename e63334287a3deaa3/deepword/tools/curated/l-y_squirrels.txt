@@ -1,0 +1,37 @@
+list: y_squirrels
+# Name a squirrel, a chipmunk or one of their relatives
+
+[said]
+Gray squirrel
+Red squirrel
+Chipmunk
+--- 3
+Flying squirrel
+Ground squirrel
+Prairie dog
+Groundhog
+Black squirrel
+Fox squirrel
+Marmot
+--- 10
+Brown squirrel
+White squirrel
+Tree squirrel
+Eastern gray squirrel
+Eastern chipmunk
+Rock squirrel
+Yellow-bellied marmot
+Arctic ground squirrel
+Giant squirrel
+Western gray squirrel
+Northern flying squirrel
+Southern flying squirrel
+
+[gem]
+Malabar giant squirrel
+Hoary marmot
+Abert's squirrel
+Prevost's squirrel
+Golden-mantled ground squirrel
+Siberian chipmunk
+Antelope squirrel

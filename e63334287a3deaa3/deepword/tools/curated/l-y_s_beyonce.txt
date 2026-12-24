@@ -1,0 +1,37 @@
+list: y_s_beyonce
+# Name a Beyoncé or Destiny's Child song
+
+[said]
+Halo
+Single Ladies (Put a Ring on It)
+Crazy in Love
+--- 3
+Texas Hold 'Em
+Run the World (Girls)
+Irreplaceable
+Formation
+Love on Top
+Cuff It
+Break My Soul
+--- 10
+Say My Name
+If I Were a Boy
+Survivor
+Sweet Dreams
+Sorry
+Best Thing I Never Had
+Listen
+Hold Up
+Telephone
+Independent Women
+Baby Boy
+Freedom
+Spirit
+
+[gem]
+Déjà Vu
+Get Me Bodied
+Jumpin', Jumpin'
+Bills, Bills, Bills
+Daddy Lessons
+Pretty Hurts

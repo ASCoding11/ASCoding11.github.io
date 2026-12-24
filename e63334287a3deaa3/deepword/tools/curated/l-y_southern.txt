@@ -1,0 +1,38 @@
+list: y_southern
+# Name a food people eat in the American South
+
+[said]
+fried chicken
+grits
+biscuits and gravy
+--- 3
+cornbread
+chicken and waffles
+mac and cheese
+barbecue
+collard greens
+fried okra
+sweet tea
+--- 10
+gumbo
+biscuits
+shrimp and grits
+catfish
+pecan pie
+peach cobbler
+jambalaya
+sweet potato pie
+pulled pork
+fried green tomatoes
+black eyed peas
+ribs
+banana pudding
+crawfish
+hush puppies
+
+[gem]
+pimento cheese
+hoppin' john
+hummingbird cake
+tomato pie
+chess pie

@@ -1,0 +1,38 @@
+list: y_spain
+# Name a Spanish food or dish (from Spain)
+
+[said]
+paella
+churros
+tapas
+--- 3
+flan
+gazpacho
+rice
+chorizo
+tortilla
+ham
+croquettes
+--- 10
+patatas bravas
+manchego
+seafood
+olives
+empanadas
+olive oil
+hot chocolate
+bread with tomato
+calamari
+octopus
+bocadillo
+manchego and quince
+crema catalana
+basque cheesecake
+meatballs
+
+[gem]
+fideua
+calcots
+salmorejo
+fabada
+tarta de santiago

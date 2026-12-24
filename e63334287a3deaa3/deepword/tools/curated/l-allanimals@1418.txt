@@ -1,0 +1,47 @@
+prompt: 1418 | Name an animal with a kind of place in its name (like mountain goat or river otter)
+
+[said]
+Mountain lion
+Mountain goat
+River otter
+--- 3
+Prairie dog
+Tree frog
+House cat
+Barn owl
+Desert fox
+Field mouse
+Rock dove
+--- 10
+Desert tortoise
+Barn swallow
+Timber wolf
+Garden snake
+House mouse
+Mountain gorilla
+House fly
+Rock lobster
+Wood duck
+Forest elephant
+River dolphin
+Harbor seal
+Swamp rabbit
+Prairie chicken
+Sand dollar
+Water buffalo
+Tree kangaroo
+Marsh hawk
+Beach mouse
+Bush baby
+--- 30
+
+[gem]
+Rock hyrax
+Barnyard fowl
+Lagoon triggerfish
+Bush dog
+pig
+Garden eel
+
+[add]
+pig

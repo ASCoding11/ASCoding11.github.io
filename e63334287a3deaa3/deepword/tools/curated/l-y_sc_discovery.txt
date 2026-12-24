@@ -1,0 +1,47 @@
+list: y_sc_discovery
+# Name something big that scientists or explorers discovered or worked out
+
+[said]
+gravity
+electricity
+DNA
+--- 3
+fire
+dinosaurs
+penicillin
+planets
+America
+atom
+gold
+--- 10
+vaccines
+evolution
+Pluto
+Earth is round
+space
+germs
+fossils
+oxygen
+black holes
+medicine
+cells
+theory of relativity
+Moon
+radium
+Mars
+water on Mars
+Titanic wreck
+King Tut's tomb
+X-rays
+Neptune
+--- 30
+
+[gem]
+Higgs boson
+insulin
+Lucy
+double helix
+exoplanets
+Rosetta Stone
+how magnets work
+circulation of the blood

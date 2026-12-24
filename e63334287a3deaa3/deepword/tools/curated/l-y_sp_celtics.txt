@@ -1,0 +1,45 @@
+list: y_sp_celtics
+# Name a player who has played for the Boston Celtics
+
+[said]
+Larry Bird
+Jayson Tatum
+Jaylen Brown
+--- 3
+Bill Russell
+Kyrie Irving
+Paul Pierce
+Kevin Garnett
+Ray Allen
+Marcus Smart
+Shaquille O'Neal
+--- 10
+Al Horford
+Rajon Rondo
+Kemba Walker
+Isaiah Thomas
+Derrick White
+Jrue Holiday
+Kristaps Porzingis
+Robert Parish
+Kevin McHale
+Gordon Hayward
+Payton Pritchard
+Danny Ainge
+Bob Cousy
+Tacko Fall
+Terry Rozier
+John Havlicek
+Avery Bradley
+Dennis Johnson
+Malcolm Brogdon
+Blake Griffin
+--- 30
+
+[gem]
+Pete Maravich
+Dave Cowens
+Bill Walton
+KC Jones
+Dino Radja
+Tommy Heinsohn

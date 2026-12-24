@@ -1,0 +1,40 @@
+list: y_song_love
+# Name a song with "love" or "heart" in its title
+
+[said]
+Love Story
+I Will Always Love You
+Bad Romance
+--- 3
+Crazy in Love
+Achy Breaky Heart
+Lover
+Total Eclipse of the Heart
+My Heart Will Go On
+Love Me Like You Do
+All You Need Is Love
+--- 10
+Can You Feel the Love Tonight
+Heart Attack
+Unbreak My Heart
+Can't Help Falling in Love
+Love on Top
+What's Love Got to Do with It
+Love Yourself
+Sunshine of Your Love
+Kiss Me
+I Love Rock 'n' Roll
+Endless Love
+You Give Love a Bad Name
+Lose You to Love Me
+We Found Love
+Lovely
+Love Shack
+Savage Love
+The Power of Love
+
+[gem]
+Crazy Little Thing Called Love
+Love Potion No. 9
+Heart of Glass
+That's Amore

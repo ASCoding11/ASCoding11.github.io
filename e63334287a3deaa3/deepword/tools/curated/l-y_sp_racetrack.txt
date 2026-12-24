@@ -1,0 +1,45 @@
+list: y_sp_racetrack
+# Name something you would see at a race track
+
+[said]
+cars
+tires
+flag
+--- 3
+drivers
+fans
+helmets
+pit crew
+track
+finish line
+seats
+--- 10
+horses
+pit stop
+food
+trophy
+starting line
+scoreboard
+gas
+lights
+smoke
+walls
+jockeys
+crash
+ambulance
+safety car
+lap counter
+racing suits
+garage
+sponsors
+announcer
+
+[gem]
+skid marks
+jack
+medic
+pit wall
+tow truck
+ear defenders
+podium
+starting lights

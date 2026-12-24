@@ -1,0 +1,45 @@
+list: y_p_oldauthor
+# Name a famous writer from long ago
+
+[said]
+William Shakespeare
+Mark Twain
+Charles Dickens
+--- 3
+Edgar Allan Poe
+Jane Austen
+Homer
+Emily Dickinson
+Dr. Seuss
+Roald Dahl
+Louisa May Alcott
+--- 10
+Lewis Carroll
+Ernest Hemingway
+Harper Lee
+Mary Shelley
+F. Scott Fitzgerald
+J. R. R. Tolkien
+Laura Ingalls Wilder
+Beatrix Potter
+Langston Hughes
+C. S. Lewis
+Agatha Christie
+Robert Frost
+Hans Christian Andersen
+George Orwell
+Arthur Conan Doyle
+Walt Whitman
+Bram Stoker
+Leo Tolstoy
+Herman Melville
+Aesop
+--- 30
+
+[gem]
+Robert Louis Stevenson
+Rudyard Kipling
+Zora Neale Hurston
+Washington Irving
+Johanna Spyri
+Geoffrey Chaucer

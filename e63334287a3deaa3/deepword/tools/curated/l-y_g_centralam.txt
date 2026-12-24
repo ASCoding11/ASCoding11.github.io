@@ -1,0 +1,47 @@
+list: y_g_centralam
+# Name a city or town in Central America (from Guatemala to Panama)
+
+[said]
+Panama City
+San Jose
+Guatemala City
+--- 3
+San Salvador
+Belize City
+Tegucigalpa
+Managua
+Antigua
+Belmopan
+Granada
+--- 10
+San Pedro Sula
+Leon
+Tamarindo
+Jaco
+Quetzaltenango
+Santa Ana
+La Fortuna
+Limon
+Colon
+David
+Liberia
+San Pedro
+Santa Rosa
+La Ceiba
+Puntarenas
+San Miguel
+Cartago
+Alajuela
+Heredia
+Placencia
+--- 30
+
+[gem]
+San Juan del Sur
+Quepos
+Chichicastenango
+Comayagua
+Bluefields
+Boquete
+Santa Tecla
+Dangriga

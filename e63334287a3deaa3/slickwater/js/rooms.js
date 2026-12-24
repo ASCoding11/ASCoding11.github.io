@@ -346,6 +346,8 @@
         b.off = true; L.push({ b: b, n: N }); W.navStale = true; if (r.nav) RP.Inside.stale(r);
       }
     });
+    // and its ledges, solid across the whole house, do not run through the floors upstairs (35th Street's threw people out into the street)
+    var m = r.at((r.vlo[0] + r.vhi[0]) / 2, 0, (r.vlo[2] + r.vhi[2]) / 2); W.near(m.x, m.z, 0.5, _hn); for (var j = W.nearN - 1; j >= 0; j--) { var q = _hn[j]; if (q.kind === 'building' && !q.live && !q.room && !q.off && Math.min(q.hx, q.hz) > 1 && q.y0 > r.fl + 1 && q.y1 < r.fl + r.vhi[1] - 0.3) { q.off = true; L.push({ b: q, n: [] }); W.navStale = true; if (r.nav) RP.Inside.stale(r); } }
   }
   function shutHouses(r) { (r.house || []).forEach(function (o) { RP.W.drop(o.n); if (RP.W.boxes[o.b.id] === o.b) o.b.off = false; }); r.house = null; }
   function stand(r) {   // the wall opens, and there it is

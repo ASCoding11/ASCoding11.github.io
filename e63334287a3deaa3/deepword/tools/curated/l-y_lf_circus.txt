@@ -1,0 +1,52 @@
+list: y_lf_circus
+# Name something you'd see at a circus
+
+[said]
+Clowns
+Elephants
+Acrobats
+--- 3
+Lions
+Tigers
+Trapeze
+Popcorn
+Tent
+Cotton candy
+Tightrope walker
+--- 10
+Ringmaster
+Juggler
+People
+Animals
+Hoops
+Peanuts
+Horses
+Monkeys
+Clown car
+Unicycle
+Balloons
+Lion tamer
+Cannon
+Bears
+Magician
+Stilts
+Music
+Strongman
+Fire breather
+Seals
+--- 30
+
+[lure]
+Whip
+Red nose
+Big shoes
+Top hat
+Dancing bear
+
+[gem]
+Calliope
+Contortionist
+Knife thrower
+Sword swallower
+Squirting flower
+Bed of nails

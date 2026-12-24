@@ -1,0 +1,44 @@
+list: y_sc_shrubs
+# Name a bush or a shrub
+
+[said]
+rose bush
+blueberry
+blackberry
+--- 3
+holly
+raspberry
+berry bush
+hydrangea
+azalea
+lilac
+butterfly bush
+--- 10
+boxwood
+juniper
+cranberry
+hibiscus
+sagebrush
+rhododendron
+burning bush
+honeysuckle
+gardenia
+coffee
+lavender
+forsythia
+camellia
+tea
+privet
+rosemary
+elderberry
+gooseberry
+
+[gem]
+witch hazel
+mountain laurel
+chokecherry
+creosote bush
+smoke bush
+poison sumac
+caper bush
+bridal wreath

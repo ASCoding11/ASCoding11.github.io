@@ -1,0 +1,43 @@
+list: y_film_romcom
+# Name a romantic comedy or a love-story movie
+
+[said]
+To All the Boys I've Loved Before
+The Notebook
+Titanic
+--- 3
+10 Things I Hate About You
+La La Land
+The Kissing Booth
+A Cinderella Story
+Crazy Rich Asians
+The Fault in Our Stars
+High School Musical
+--- 10
+Twilight
+Enchanted
+The Proposal
+27 Dresses
+Pretty Woman
+You've Got Mail
+Sleepless in Seattle
+She's the Man
+Romeo + Juliet
+Grease
+Notting Hill
+50 First Dates
+The Princess Bride
+Pride & Prejudice
+Clueless
+How to Lose a Guy in 10 Days
+Mamma Mia!
+Dirty Dancing
+Hitch
+
+[gem]
+Roman Holiday
+While You Were Sleeping
+Sabrina
+Moonstruck
+Bringing Up Baby
+It Happened One Night

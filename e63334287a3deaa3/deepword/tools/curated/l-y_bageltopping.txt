@@ -1,0 +1,39 @@
+list: y_bageltopping
+# Name a kind of bagel or something you put on a bagel
+
+[said]
+cream cheese
+everything
+plain
+--- 3
+butter
+cinnamon raisin
+blueberry
+lox
+sesame
+onion
+poppy seed
+--- 10
+eggs
+bacon
+asiago
+peanut butter
+jelly
+avocado
+cheese
+ham
+cinnamon crunch
+chocolate chip
+salt
+sausage
+turkey
+capers
+tomato
+whole wheat
+
+[gem]
+pumpernickel
+bialy
+egg bagel
+whitefish salad
+za'atar

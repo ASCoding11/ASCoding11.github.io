@@ -1,0 +1,46 @@
+list: y_sp_wnba
+# Name a woman who plays, or played, basketball
+
+[said]
+Caitlin Clark
+Angel Reese
+A'ja Wilson
+--- 3
+Diana Taurasi
+Sue Bird
+Paige Bueckers
+Breanna Stewart
+Sabrina Ionescu
+Brittney Griner
+Candace Parker
+--- 10
+Lisa Leslie
+Maya Moore
+Kelsey Plum
+Skylar Diggins
+Napheesa Collier
+JuJu Watkins
+Sheryl Swoopes
+Jonquel Jones
+Cheryl Miller
+Flau'jae Johnson
+Cameron Brink
+Tamika Catchings
+Kelsey Mitchell
+Rebecca Lobo
+Chelsea Gray
+Arike Ogunbowale
+Aliyah Boston
+Sophie Cunningham
+Elena Delle Donne
+Nneka Ogwumike
+--- 30
+
+[gem]
+Cynthia Cooper
+Lauren Jackson
+Teresa Weatherspoon
+Ann Meyers
+Nancy Lieberman
+Lusia Harris
+Dawn Staley

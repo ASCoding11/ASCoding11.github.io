@@ -1,0 +1,44 @@
+list: y_a_asia
+# Name an animal that lives in Asia
+
+[said]
+Tiger
+Panda
+Elephant
+--- 3
+Snake
+Monkey
+Red panda
+Camel
+Bear
+Komodo dragon
+Orangutan
+--- 10
+Snow leopard
+Dog
+Cat
+Leopard
+Rhino
+Yak
+Peacock
+Water buffalo
+Python
+Bat
+Wolf
+Deer
+Crocodile
+Koi
+Lion
+Crane
+Bird
+Gecko
+
+[gem]
+Saola
+Tapir
+Pangolin
+Dhole
+Saiga antelope
+Pallas's cat
+Tarsier
+Slow loris

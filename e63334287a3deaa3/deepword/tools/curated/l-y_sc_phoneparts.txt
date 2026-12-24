@@ -1,0 +1,45 @@
+list: y_sc_phoneparts
+# Name a part of a phone, or something on its screen
+
+[said]
+screen
+camera
+battery
+--- 3
+charger port
+button
+volume button
+speaker
+microphone
+apps
+case
+--- 10
+SIM card
+home button
+headphone jack
+keyboard
+flashlight
+clock
+settings
+home screen
+lock screen
+notifications
+App Store
+messages
+touchscreen
+chip
+ringer switch
+Wi-Fi symbol
+search bar
+back
+emoji keyboard
+
+[gem]
+gyroscope
+dynamic island
+vibration motor
+ringtone
+accelerometer
+action button
+bezel
+antenna lines

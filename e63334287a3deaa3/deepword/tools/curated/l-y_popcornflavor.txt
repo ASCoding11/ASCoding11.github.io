@@ -1,0 +1,39 @@
+list: y_popcornflavor
+# Name a popcorn flavor or something you put on popcorn
+
+[said]
+butter
+caramel
+cheese
+--- 3
+salt
+kettle corn
+white cheddar
+chocolate
+m&ms
+movie theater butter
+hot sauce
+--- 10
+cinnamon
+sugar
+ranch
+salt and vinegar
+jalapeno
+sour cream and onion
+garlic
+parmesan
+cookies and cream
+bacon
+dill pickle
+pepper
+birthday cake
+sriracha
+cheddar jalapeno
+lime
+
+[gem]
+nutritional yeast
+furikake
+old bay
+truffle
+brown butter

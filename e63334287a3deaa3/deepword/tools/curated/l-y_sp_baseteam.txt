@@ -1,0 +1,47 @@
+list: y_sp_baseteam
+# Name a baseball team that is not a Major League team
+
+[said]
+Savannah Bananas
+Durham Bulls
+Toledo Mud Hens
+--- 3
+Nashville Sounds
+Party Animals
+Yomiuri Giants
+Hanshin Tigers
+Las Vegas Aviators
+Albuquerque Isotopes
+Hartford Yard Goats
+--- 10
+Rocket City Trash Pandas
+Iowa Cubs
+Salt Lake Bees
+Memphis Redbirds
+Buffalo Bisons
+Indianapolis Indians
+Charlotte Knights
+Round Rock Express
+Columbus Clippers
+Birmingham Barons
+Scranton/Wilkes-Barre RailRiders
+Louisville Bats
+Amarillo Sod Poodles
+Jacksonville Jumbo Shrimp
+Lehigh Valley IronPigs
+Montgomery Biscuits
+Richmond Flying Squirrels
+Brooklyn Cyclones
+Tulsa Drillers
+Tokyo Yakult Swallows
+--- 30
+
+[gem]
+Akron RubberDucks
+Binghamton Rumble Ponies
+El Paso Chihuahuas
+Homestead Grays
+Lansing Lugnuts
+Modesto Nuts
+Fort Wayne TinCaps
+Hiroshima Toyo Carp

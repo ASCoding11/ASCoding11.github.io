@@ -1,0 +1,46 @@
+list: y_g_statesprov
+# Name a US state, a Canadian province or a Mexican state
+
+[said]
+California
+Texas
+Florida
+--- 3
+New York
+Ontario
+Quebec
+Alaska
+Hawaii
+British Columbia
+New Jersey
+--- 10
+Arizona
+Ohio
+Georgia
+Pennsylvania
+Massachusetts
+Nevada
+Colorado
+Alberta
+Illinois
+Washington
+Michigan
+Virginia
+Maine
+Nova Scotia
+North Carolina
+Louisiana
+Tennessee
+Manitoba
+Chihuahua
+Jalisco
+--- 30
+
+[gem]
+Saskatchewan
+Prince Edward Island
+Quintana Roo
+Oaxaca
+Michoacan
+Newfoundland and Labrador
+Zacatecas

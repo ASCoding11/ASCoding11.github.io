@@ -1,0 +1,35 @@
+list: y_g_thailand
+# Name a city or town in Thailand
+
+[said]
+Bangkok
+Phuket
+Chiang Mai
+--- 3
+Pattaya
+Krabi
+Chiang Rai
+Ayutthaya
+Hua Hin
+Koh Samui
+Kanchanaburi
+--- 10
+Pai
+Udon Thani
+Hat Yai
+Nakhon Ratchasima
+Khon Kaen
+Sukhothai
+Surat Thani
+Lopburi
+Nonthaburi
+Patong
+Rayong
+Ubon Ratchathani
+
+[gem]
+Mae Hong Son
+Nakhon Si Thammarat
+Trang
+Nan
+Mukdahan

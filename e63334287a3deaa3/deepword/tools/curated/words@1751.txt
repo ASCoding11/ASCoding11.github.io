@@ -1,0 +1,8 @@
+prompt: 1751 | Name a word with BEE hiding inside it (like BEEtle)
+
+[gem]
+beefeater
+beetled
+beehouse
+freebee
+beetling

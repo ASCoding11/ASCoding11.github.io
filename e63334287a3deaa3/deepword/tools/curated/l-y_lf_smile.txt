@@ -1,0 +1,57 @@
+list: y_lf_smile
+# Name something that makes people smile
+
+[said]
+Jokes
+Puppies
+Babies
+--- 3
+Food
+Friends
+Candy
+Money
+Ice cream
+Family
+Compliments
+--- 10
+Presents
+Cats
+Flowers
+Birthdays
+Music
+Love
+Laughing
+Hugs
+Christmas
+Movies
+Sunshine
+Chocolate
+Pizza
+Kids
+Tickling
+Summer
+Clowns
+Comedians
+Someone smiling
+Video games
+--- 30
+
+[lure]
+Vacation
+Weekend
+Winning
+Memes
+The beach
+Good grades
+Kindness
+Holding hands
+
+[gem]
+A baby's laugh
+Finding money in your pocket
+A surprise party
+The smell of cookies
+Saying cheese
+Snow day
+A rainbow
+Free food

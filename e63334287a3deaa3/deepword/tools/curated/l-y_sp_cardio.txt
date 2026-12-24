@@ -1,0 +1,45 @@
+list: y_sp_cardio
+# Name something you would do for a good cardio workout
+
+[said]
+running
+jump rope
+swimming
+--- 3
+biking
+jumping jacks
+burpees
+walking
+treadmill
+stairs
+rowing
+--- 10
+sprints
+dancing
+high knees
+hiking
+soccer
+basketball
+elliptical
+boxing
+mountain climbers
+zumba
+aerobics
+spinning
+tennis
+hiit
+skating
+cross country
+stairmaster
+box jumps
+running laps
+shuttle runs
+--- 30
+
+[gem]
+battle ropes
+trampolining
+cross-country skiing
+ladder drills
+fartlek
+assault bike

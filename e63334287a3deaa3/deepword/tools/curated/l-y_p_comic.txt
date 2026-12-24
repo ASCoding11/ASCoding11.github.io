@@ -1,0 +1,43 @@
+list: y_p_comic
+# Name a comedian or funny person
+
+[said]
+Kevin Hart
+Adam Sandler
+Jimmy Fallon
+--- 3
+Jim Carrey
+Robin Williams
+Will Ferrell
+Eddie Murphy
+Steve Martin
+Tina Fey
+Amy Poehler
+--- 10
+Jerry Seinfeld
+Jack Black
+Chris Rock
+Trevor Noah
+Conan O'Brien
+Ellen DeGeneres
+Jimmy Kimmel
+Bill Murray
+Dave Chappelle
+Melissa McCarthy
+Ben Stiller
+Steve Carell
+John Mulaney
+Mike Myers
+Gabriel Iglesias
+Nate Bargatze
+Bo Burnham
+Charlie Chaplin
+Whoopi Goldberg
+
+[gem]
+Lucille Ball
+Weird Al Yankovic
+Buster Keaton
+Carol Burnett
+Rowan Atkinson
+Groucho Marx

@@ -1,0 +1,45 @@
+list: y_film_teen
+# Name a movie about teenagers, high school or college
+
+[said]
+High School Musical
+Mean Girls
+Grease
+--- 3
+The Breakfast Club
+Clueless
+Ferris Bueller's Day Off
+10 Things I Hate About You
+Twilight
+The Princess Diaries
+Diary of a Wimpy Kid
+--- 10
+Freaky Friday
+Lemonade Mouth
+She's the Man
+To All the Boys I've Loved Before
+The Kissing Booth
+Pitch Perfect
+Bring It On
+Spider-Man: Homecoming
+Napoleon Dynamite
+The Karate Kid
+Sky High
+A Cinderella Story
+Footloose
+Camp Rock
+Love, Simon
+The Hunger Games
+Wonder
+Monsters University
+Back to the Future
+Descendants
+--- 30
+
+[gem]
+Pretty in Pink
+Rushmore
+October Sky
+Gregory's Girl
+Brink!
+Bend It Like Beckham

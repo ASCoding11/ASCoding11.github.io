@@ -1,0 +1,53 @@
+list: y_lf_cafeteria
+# Name something you'd see in a school cafeteria
+
+[said]
+Food
+Tables
+Kids
+--- 3
+Lunch ladies
+Chairs
+Trays
+Milk
+Trash
+Pizza
+Lunch boxes
+--- 10
+Forks
+Teachers
+Napkins
+Apples
+Spoons
+Chicken nuggets
+Vending machine
+Lunch bags
+Juice
+Fries
+Sandwiches
+Plates
+Kitchen
+Line
+Food fight
+Janitor
+Straws
+Hamburgers
+Salad bar
+Friends
+--- 30
+
+[lure]
+Posters
+Cookies
+Principal
+Microwave
+Tacos
+Clock
+
+[gem]
+Whoever left their tray
+Sneeze guard
+Hairnet
+Mystery meat
+Tater tots
+Lunch number

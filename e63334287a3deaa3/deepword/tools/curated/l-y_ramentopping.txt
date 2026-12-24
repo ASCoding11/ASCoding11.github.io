@@ -1,0 +1,39 @@
+list: y_ramentopping
+# Name something you would add to a bowl of ramen
+
+[said]
+egg
+green onions
+chicken
+--- 3
+pork
+beef
+seaweed
+mushrooms
+corn
+hot sauce
+soy sauce
+--- 10
+shrimp
+cheese
+tofu
+broccoli
+carrots
+bok choy
+bean sprouts
+noodles
+butter
+kimchi
+garlic
+spinach
+sesame seeds
+peas
+onions
+seasoning packet
+
+[gem]
+narutomaki
+menma
+ajitama
+mayu
+wood ear mushrooms

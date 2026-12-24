@@ -185,7 +185,7 @@
     x: 976, z: -364, near: 220, high: 70, cut: [[978.4, -365.1, 3]],
     shell: function (k) {
       E.stack(k, D.waldorf, function (a, b) { return a < 1 ? ['walB', { b: 6.4, t: 2 }] : a > 154 ? null : a > 72 ? 'walT' : 'wal'; }, { par: 'walP', ph: 1.2, thin: 1 }); var P = D.waldorf[0][2];
-      k.cornice(P, 28.4, [[0, 0], [0.35, 0.3], [0.35, 1.2], [0, 1.5]], 'walP'); k.cornice(P, 6, [[0, 0], [0.3, 0.15], [0.3, 0.7], [0, 0.9]], 'walP');
+      k.cornice(P, 17, [[0, 0], [0.35, 0.3], [0.35, 1.2], [0, 1.5]], 'walP'); k.cornice(P, 6, [[0, 0], [0.3, 0.15], [0.3, 0.7], [0, 0.9]], 'walP');
       // the ridge between the towers, then the towers' heads
       k.prism(E.R(957.2, -387.6, 995.9, -368.8), 155.7, 162, 'walT'); k.cap(E.R(957.2, -387.6, 995.9, -368.8), 162, 'gravel');
       [955.4, 997.8].forEach(function (x) {

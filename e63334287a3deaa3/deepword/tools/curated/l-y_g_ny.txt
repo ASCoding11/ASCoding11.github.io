@@ -1,0 +1,37 @@
+list: y_g_ny
+# Name a city or town in New York State
+
+[said]
+New York City
+Buffalo
+Albany
+--- 3
+Rochester
+Syracuse
+Brooklyn
+Queens
+Bronx
+Yonkers
+White Plains
+--- 10
+Ithaca
+Staten Island
+Niagara Falls
+Utica
+New Rochelle
+Lake Placid
+Binghamton
+Schenectady
+Poughkeepsie
+Saratoga Springs
+Long Beach
+Hempstead
+Scarsdale
+Woodstock
+
+[gem]
+Cooperstown
+Skaneateles
+Ticonderoga
+Seneca Falls
+Sleepy Hollow

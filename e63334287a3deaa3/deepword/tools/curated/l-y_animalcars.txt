@@ -1,0 +1,46 @@
+list: y_animalcars
+# Name a car, truck, plane or boat named after an animal
+
+[said]
+Mustang
+Jaguar
+Beetle
+--- 3
+Viper
+Impala
+Bronco
+Ram
+Cobra
+Thunderbird
+Raptor
+--- 10
+Stingray
+Rabbit
+Barracuda
+Cougar
+Firebird
+Pinto
+Colt
+Hornet
+Falcon
+Hellcat
+Taurus
+Panda
+Road Runner
+Skylark
+Black Hawk
+Spruce Goose
+Blackbird
+Eagle
+Tiger
+Tomcat
+--- 30
+
+[gem]
+Super Bee
+Warthog
+Osprey
+Reliant Robin
+Marlin
+Nighthawk
+Puma

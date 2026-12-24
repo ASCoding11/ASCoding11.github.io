@@ -1,0 +1,43 @@
+list: y_p_guitar
+# Name a famous guitarist or bass player
+
+[said]
+Jimi Hendrix
+Slash
+Eddie Van Halen
+--- 3
+Eric Clapton
+Keith Richards
+Paul McCartney
+John Lennon
+Brian May
+Jimmy Page
+George Harrison
+--- 10
+Taylor Swift
+Prince
+John Mayer
+Carlos Santana
+Ed Sheeran
+Angus Young
+Chuck Berry
+B.B. King
+Dave Grohl
+Jack Black
+Elvis Presley
+Bruce Springsteen
+Flea
+Johnny Cash
+Jack White
+Joan Jett
+Bob Dylan
+Stevie Ray Vaughan
+Tom Morello
+
+[gem]
+Les Paul
+Django Reinhardt
+Bo Diddley
+H.E.R.
+Mark Knopfler
+Bonnie Raitt

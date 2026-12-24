@@ -74,6 +74,7 @@
   }
   Game.play = function (how) {
     RP.Audio.init(); var y = you(), first = RP.missions.order[0], go; if (how === 'new') { if (saved()) RP.save.cash = 0; ['x', 'z'].forEach(function (k) { y[k] = null; }); y.kit = null; y.hp = 100; y.armour = 0; y.who = 'jonah'; RP.save.story = null; RP.part('story', { done: {}, cur: null }); y.h = 12.5; }
+    if (y.x != null && shut(y.x, y.z)) { var g = RP.PLACES.garage, gd = g.door; y.x = gd ? gd[0] : g.x; y.z = gd ? gd[1] : g.z; y.y = null; y.yaw = gd ? gd[2] : 0; }
     var at = y.x == null ? RP.PLACES[first && RP.missions.list[first].at] || RP.PLACES.garage : { x: y.x, y: y.y, z: y.z, yaw: y.yaw }, cur = (RP.save.story || {}).cur; if (cur && !RP.missions.list[cur.id]) cur = null; go = cur || y.x == null && first && { id: first, step: 0 };
     RP.Clock.set(y.h); showScreen(null); $('hud').hidden = false; G.running = true; G.paused = false; if (!RP.test) lockPointer(); RP.Run.fresh();
     try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} return Game.go(at, { fresh: true, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); if (!warmed) { warmed = true; R.warm(); } sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
@@ -85,8 +86,9 @@
   // in a mission: try again from its last checkpoint. Otherwise you wake up outside the nearest hospital, a little poorer
   var CARE = [[1690, 1935], [1870, -1580], [-420, -210], [30, 2660], [1130, 5520], [3420, 5530], [2700, -1150], [3560, 2650]];   // (near where the city's hospitals are)
   RP.on('playerDead', function () { if (RP.Run.cur) RP.Run.fail('You were knocked out'); else RP.after(2.6, wasted); });
+  function shut(x, z) { return !!RP.Roads.over && RP.Roads.over(x, z) > 0; }   // (over the river, where the bridges are closed: nobody wakes up there, there is no way back)
   function wasted() {
-    var p = G.player, b = null, bd = 1e9; CARE.forEach(function (c) { var d = Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z); if (d < bd) { bd = d; b = c; } });
+    var p = G.player, b = null, bd = 1e9; CARE.forEach(function (c) { if (shut(c[0], c[1])) return; var d = Math.hypot(c[0] - p.pos.x, c[1] - p.pos.z); if (d < bd) { bd = d; b = c; } });
     var s = RP.Roads.snap(b[0], b[1]) || { x: b[0], z: b[1], yaw: 0, e: null }, bill = Math.min(500, Math.round(RP.Cash.n * 0.1 / 10) * 10), o = {}; if (s.e) RP.Roads.at(s.e, s.s, s.e.wr + 1.6, o); else o = s;
     keepKit(p); Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function () { if (bill) RP.Cash.add(-bill, 'hospital'); RP.HUD.card('Knocked out', 'They patched you up', bill ? RP.t('It cost you ${n}', { n: bill }) : '', 5); RP.emit('wasted'); } });
   }
@@ -242,7 +244,7 @@
     var held = {};
     window.__RP__ = {
       start: function (how) { return Game.play(how || 'new'); }, go: function (x, z, yaw, o) { return Game.go({ x: x, z: z, yaw: yaw || 0 }, o); }, tick: function () { tick(1 / 60); },
-      step: function (n, dt) { dt = dt || 1 / 60; for (var i = 0; i < (n || 1); i++) { RP._fake = RP._fake || {}; for (var k in held) RP._fake[k] = held[k]; tick(dt); } return this.state(); },
+      step: function (n, dt) { dt = dt || 1 / 60; for (var i = 0; i < (n || 1); i++) { RP._fake = RP._fake || {}; for (var k in held) RP._fake[k] = held[k]; tick(dt); } if (R.stats.wide && !RP._noDraw && !G.loading) R.draw(0); return this.state(); },   // (counted: an ordinary frame)
       sim: function (n) { RP._noDraw = true; try { this.step(n); } finally { RP._noDraw = false; } this.step(1); return this.state(); },
       press: function (a, on) { held[a] = on; RP._fake = RP._fake || {}; RP._fake[a] = on; }, move: function (x, y) { RP._fakeMove = { x: x, y: y }; }, look: function (dx, dy) { RP.In.mouseDX += dx; RP.In.mouseDY += dy; },
       state: function () {

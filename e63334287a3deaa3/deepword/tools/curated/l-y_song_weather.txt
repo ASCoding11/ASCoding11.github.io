@@ -1,0 +1,42 @@
+list: y_song_weather
+# Name a song with weather, the sky or a season in its title
+
+[said]
+Here Comes the Sun
+Umbrella
+Cruel Summer
+--- 3
+Purple Rain
+Rain on Me
+Thunder
+Let It Snow! Let It Snow! Let It Snow!
+Set Fire to the Rain
+You Are My Sunshine
+Heat Waves
+--- 10
+Ain't No Sunshine
+Walking on Sunshine
+September
+Thunderstruck
+Hot n Cold
+Summertime Sadness
+A Sky Full of Stars
+Counting Stars
+Sunflower
+Summer of '69
+Have You Ever Seen the Rain?
+It's Raining Tacos
+Mr. Blue Sky
+Colors of the Wind
+Singin' in the Rain
+Frosty the Snowman
+Wake Me Up When September Ends
+Island in the Sun
+Twinkle, Twinkle, Little Star
+
+[gem]
+Raindrops Keep Fallin' on My Head
+Blowin' in the Wind
+Riders on the Storm
+Autumn Leaves
+Rainy Days and Mondays

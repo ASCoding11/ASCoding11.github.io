@@ -1,0 +1,45 @@
+list: y_creamyfood
+# Name something creamy to eat or drink
+
+[said]
+ice cream
+yogurt
+mac and cheese
+--- 3
+pudding
+peanut butter
+cream cheese
+mashed potatoes
+milkshake
+cheesecake
+alfredo
+--- 10
+whipped cream
+milk
+smoothie
+sour cream
+ranch
+avocado
+cheese
+butter
+nutella
+custard
+soup
+hummus
+latte
+oatmeal
+mayo
+broccoli cheddar soup
+clam chowder
+guacamole
+cream
+frosting
+--- 30
+
+[gem]
+burrata
+panna cotta
+risotto
+lobster bisque
+creme brulee
+mascarpone

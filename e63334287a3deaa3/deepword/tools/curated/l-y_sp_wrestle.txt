@@ -1,0 +1,44 @@
+list: y_sp_wrestle
+# Name a wrestling move or hold
+
+[said]
+suplex
+headlock
+body slam
+--- 3
+choke slam
+pin
+takedown
+pile driver
+clothesline
+half nelson
+full nelson
+--- 10
+stone cold stunner
+rko
+powerbomb
+drop kick
+elbow drop
+ddt
+spear
+leg drop
+figure four
+arm bar
+moonsault
+bear hug
+f5
+choke hold
+tombstone
+attitude adjustment
+single leg
+swanton bomb
+pedigree
+sharpshooter
+--- 30
+
+[gem]
+hurricanrana
+cobra clutch
+granby roll
+shooting star press
+gutwrench

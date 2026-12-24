@@ -1,0 +1,47 @@
+list: y_w_touchwords
+# Name a word that describes how something feels when you touch it (like SOFT)
+
+[said]
+Soft
+Hard
+Rough
+--- 3
+Smooth
+Bumpy
+Sticky
+Hot
+Cold
+Fuzzy
+Fluffy
+--- 10
+Slimy
+Squishy
+Warm
+Wet
+Silky
+Scratchy
+Prickly
+Sharp
+Slippery
+Furry
+Pointy
+Gooey
+Spiky
+Dry
+Hairy
+Itchy
+Grainy
+Mushy
+Cool
+Slick
+--- 30
+
+[gem]
+Velvety
+Gritty
+Clammy
+Coarse
+Leathery
+Bristly
+Pliable
+Jagged

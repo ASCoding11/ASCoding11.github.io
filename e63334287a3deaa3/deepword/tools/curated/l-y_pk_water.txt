@@ -1,0 +1,43 @@
+list: y_pk_water
+# Name a Water-type Pokémon
+
+[said]
+Squirtle
+Blastoise
+Gyarados
+--- 3
+Magikarp
+Psyduck
+Vaporeon
+Greninja
+Lapras
+Wartortle
+Totodile
+--- 10
+Mudkip
+Piplup
+Froakie
+Kyogre
+Sobble
+Slowpoke
+Starmie
+Staryu
+Swampert
+Poliwag
+Quaxly
+Milotic
+Oshawott
+Popplio
+Empoleon
+Wailord
+Golduck
+Feraligatr
+Palkia
+
+[gem]
+Bibarel
+Ducklett
+Corsola
+Dondozo
+Barboach
+Clamperl

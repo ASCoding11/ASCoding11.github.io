@@ -1,0 +1,8 @@
+prompt: 1760 | Name a word with EGG hiding inside it (like bEGGar)
+
+[gem]
+veggie
+beggarwoman
+pegged
+unpegged
+veggies

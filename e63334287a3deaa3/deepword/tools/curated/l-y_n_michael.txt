@@ -1,0 +1,35 @@
+list: y_n_michael
+# Name a famous person called Michael, Mike or Mick
+
+[said]
+Michael Jordan
+Michael Jackson
+Michael Phelps
+--- 3
+Mike Tyson
+Michael B. Jordan
+Michael Myers
+Mike Trout
+Mike Myers
+Michael Bublé
+Mick Jagger
+--- 10
+Michael Cera
+Michael J. Fox
+Michael Strahan
+Mickey Mantle
+Michael Caine
+Michael Keaton
+Mike Evans
+Michael Bay
+Mike Pence
+Michael Johnson
+Michael Douglas
+Michael Bolton
+Michael Schumacher
+
+[gem]
+Michael Faraday
+Michael Collins
+Michael Bond
+Mickey Rooney

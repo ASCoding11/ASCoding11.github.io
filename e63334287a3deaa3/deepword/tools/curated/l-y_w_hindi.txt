@@ -1,0 +1,47 @@
+list: y_w_hindi
+# Name an English word that came from Hindi or another Indian language (like "pajamas")
+
+[said]
+Pajamas
+Yoga
+Karma
+--- 3
+Shampoo
+Jungle
+Curry
+Guru
+Avatar
+Bungalow
+Nirvana
+--- 10
+Namaste
+Bandana
+Mango
+Chai
+Mantra
+Chutney
+Bangle
+Samosa
+Veranda
+Cheetah
+Cot
+Dinghy
+Loot
+Cushy
+Thug
+Naan
+Sari
+Lassi
+Biryani
+Chakra
+--- 30
+
+[gem]
+Juggernaut
+Khaki
+Catamaran
+Dungarees
+Pundit
+Mongoose
+Toddy
+Cummerbund

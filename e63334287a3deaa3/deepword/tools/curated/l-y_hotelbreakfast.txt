@@ -1,0 +1,44 @@
+list: y_hotelbreakfast
+# Name something at a hotel breakfast buffet
+
+[said]
+waffles
+eggs
+bacon
+--- 3
+pancakes
+cereal
+sausage
+orange juice
+toast
+bagels
+muffins
+--- 10
+fruit
+yogurt
+milk
+hash browns
+coffee
+french toast
+oatmeal
+donuts
+apple juice
+omelette
+syrup
+croissants
+bananas
+potatoes
+cinnamon rolls
+danish
+cream cheese
+strawberries
+butter
+biscuits and gravy
+--- 30
+
+[gem]
+congee
+hard boiled eggs
+smoked salmon
+english muffin
+muesli

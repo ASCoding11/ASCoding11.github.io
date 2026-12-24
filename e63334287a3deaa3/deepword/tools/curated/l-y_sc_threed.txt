@@ -1,0 +1,47 @@
+list: y_sc_threed
+# Name something you could make with a 3D printer
+
+[said]
+toy
+phone case
+figurine
+--- 3
+house
+car
+keychain
+cup
+fidget toy
+dragon
+food
+--- 10
+box
+name tag
+ring
+mask
+vase
+Lego
+chess set
+prosthetic leg
+ball
+dice
+cube
+phone stand
+robot
+plane
+jewelry
+bowl
+organ
+boat
+tools
+puzzle
+--- 30
+
+[gem]
+articulated dragon
+teeth
+cookie cutter
+Benchy
+another 3D printer
+hearing aid
+bracket
+board game piece

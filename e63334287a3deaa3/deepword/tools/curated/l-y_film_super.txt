@@ -1,0 +1,43 @@
+list: y_film_super
+# Name a movie about superheroes
+
+[said]
+Avengers: Endgame
+Spider-Man
+The Avengers
+--- 3
+Black Panther
+Iron Man
+Batman
+Superman
+Captain America: The First Avenger
+Thor
+Wonder Woman
+--- 10
+The Incredibles
+Guardians of the Galaxy
+Ant-Man
+The Dark Knight
+Avengers: Infinity War
+Spider-Man: Into the Spider-Verse
+Justice League
+Aquaman
+Shazam!
+Captain Marvel
+X-Men
+Fantastic Four
+Doctor Strange
+Hulk
+The Lego Batman Movie
+Spider-Man: No Way Home
+Big Hero 6
+Megamind
+Black Widow
+
+[gem]
+Sky High
+Mystery Men
+The Rocketeer
+Zoom
+Batman: Mask of the Phantasm
+Condorman

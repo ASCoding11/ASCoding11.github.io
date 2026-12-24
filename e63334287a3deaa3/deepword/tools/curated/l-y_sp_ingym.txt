@@ -1,0 +1,45 @@
+list: y_sp_ingym
+# Name something you would find in a gym
+
+[said]
+weights
+treadmill
+bench
+--- 3
+people
+mats
+mirrors
+exercise bike
+barbell
+kettlebell
+water fountain
+--- 10
+lockers
+punching bag
+medicine ball
+jump rope
+towel
+pull-up bar
+elliptical
+rowing machine
+basketball hoop
+personal trainer
+squat rack
+bleachers
+exercise ball
+showers
+stair climber
+resistance bands
+climbing rope
+music
+water bottle
+sweat
+--- 30
+
+[gem]
+foam roller
+bosu ball
+smith machine
+chalk
+battle ropes
+leg press

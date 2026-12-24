@@ -1,0 +1,41 @@
+list: y_sc_metalthings
+# Name something made of metal
+
+[said]
+fork
+spoon
+knife
+--- 3
+car
+coin
+sword
+nail
+paper clip
+soda can
+key
+--- 10
+pan
+hammer
+screw
+ring
+chain
+bike
+door knob
+airplane
+fence
+robot
+train
+scissors
+sink
+refrigerator
+aluminum foil
+watch
+
+[gem]
+manhole cover
+tuning fork
+thimble
+Eiffel Tower
+suit of armor
+weather vane
+horseshoe

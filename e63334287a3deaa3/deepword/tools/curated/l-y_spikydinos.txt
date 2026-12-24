@@ -1,0 +1,39 @@
+list: y_spikydinos
+# Name a dinosaur with horns, spikes, plates, a frill or a bony head
+
+[said]
+Triceratops
+Stegosaurus
+Ankylosaurus
+--- 3
+Pachycephalosaurus
+Styracosaurus
+Stygimoloch
+Spinosaurus
+Protoceratops
+Carnotaurus
+Pachyrhinosaurus
+--- 10
+Torosaurus
+Kentrosaurus
+Dilophosaurus
+Pentaceratops
+Euoplocephalus
+Iguanodon
+Ceratosaurus
+Sinoceratops
+Centrosaurus
+Chasmosaurus
+Allosaurus
+Amargasaurus
+Edmontonia
+
+[gem]
+Einiosaurus
+Kosmoceratops
+Regaliceratops
+Dracorex
+Gastonia
+Nasutoceratops
+Borealopelta
+Zuul

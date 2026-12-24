@@ -1,0 +1,47 @@
+list: y_condibrand
+# Name a brand of ketchup, sauce, spread or dressing
+
+[said]
+heinz
+hidden valley
+french's
+--- 3
+hunt's
+kraft
+hellmann's
+tabasco
+frank's
+cholula
+sriracha
+--- 10
+sweet baby ray's
+jif
+nutella
+a1
+duke's
+valentina
+prego
+ragu
+skippy
+smucker's
+miracle whip
+ken's
+wish-bone
+grey poupon
+kikkoman
+texas pete
+newman's own
+rao's
+tostitos
+chick-fil-a
+--- 30
+
+[gem]
+crystal
+louisiana
+tapatio
+lea & perrins
+gulden's
+kewpie
+stubb's
+marie's

@@ -1,0 +1,43 @@
+list: y_film_spooky
+# Name a spooky or monster movie that kids can watch
+
+[said]
+Hocus Pocus
+Coraline
+Goosebumps
+--- 3
+Beetlejuice
+The Nightmare Before Christmas
+Hotel Transylvania
+Monster House
+Ghostbusters
+Casper
+The Addams Family
+--- 10
+Halloweentown
+Five Nights at Freddy's
+Haunted Mansion
+Corpse Bride
+Gremlins
+Godzilla
+Monsters, Inc.
+Scooby-Doo
+Frankenweenie
+King Kong
+The Mummy
+ParaNorman
+Edward Scissorhands
+Twilight
+Jaws
+Jurassic Park
+Hocus Pocus 2
+Hubie Halloween
+Igor
+
+[gem]
+The House with a Clock in Its Walls
+Something Wicked This Way Comes
+Little Monsters
+The Canterville Ghost
+Mad Monster Party?
+Wallace & Gromit: The Curse of the Were-Rabbit

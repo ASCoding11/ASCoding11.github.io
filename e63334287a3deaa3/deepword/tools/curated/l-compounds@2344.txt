@@ -1,0 +1,40 @@
+prompt: 2344 | Name a chemical whose name ends in -IDE or -ATE (like carbon dioxide)
+
+[said]
+carbon monoxide
+sodium chloride
+hydrogen peroxide
+--- 3
+calcium carbonate
+fluoride
+carbon dioxide
+sulfate
+nitrate
+phosphate
+magnesium chloride
+--- 10
+potassium chloride
+iron oxide
+sodium bicarbonate
+potassium nitrate
+calcium chloride
+chloride
+nitrous oxide
+sulfur dioxide
+hydrogen chloride
+hydrogen sulfide
+copper sulfate
+ammonium nitrate
+zinc oxide
+carbonate
+calcium phosphate
+titanium dioxide
+
+[gem]
+magnesium sulfate
+aluminum oxide
+silver nitrate
+sodium phosphate
+calcium oxide
+barium sulfate
+potassium iodide

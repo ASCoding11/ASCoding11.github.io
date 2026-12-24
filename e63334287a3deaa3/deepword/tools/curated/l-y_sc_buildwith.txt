@@ -1,0 +1,47 @@
+list: y_sc_buildwith
+# Name something a house or a building is made of, or a building material
+
+[said]
+wood
+brick
+stone
+--- 3
+glass
+metal
+concrete
+cement
+steel
+nails
+mud
+--- 10
+paint
+plaster
+tile
+windows
+drywall
+plywood
+straw
+doors
+logs
+screws
+ice
+clay
+roof
+shingles
+marble
+rock
+carpet
+glue
+plastic
+insulation
+--- 30
+
+[gem]
+adobe
+stucco
+bamboo
+gingerbread
+fiberglass
+cinder blocks
+asbestos
+vinyl siding

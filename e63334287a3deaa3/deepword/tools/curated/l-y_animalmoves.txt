@@ -1,0 +1,47 @@
+list: y_animalmoves
+# Name a word for how an animal moves (like slither or gallop)
+
+[said]
+Run
+Walk
+Crawl
+--- 3
+Jump
+Fly
+Swim
+Hop
+Slither
+Gallop
+Climb
+--- 10
+Trot
+Waddle
+Glide
+Prowl
+Swing
+Skip
+Sprint
+Pounce
+Creep
+Stomp
+Dive
+Dash
+Slide
+Scurry
+Dig
+Prance
+Stalk
+Wiggle
+Soar
+Sneak
+--- 30
+
+[gem]
+Lope
+Canter
+Lumber
+Burrow
+Slink
+Flutter
+Undulate
+Skitter

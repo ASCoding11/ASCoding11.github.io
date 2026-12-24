@@ -1,0 +1,45 @@
+list: y_sc_sensors
+# Name something that has a sensor
+
+[said]
+phone
+car
+automatic door
+--- 3
+light
+automatic faucet
+toilet
+security system
+smoke detector
+garage door
+paper towel dispenser
+--- 10
+hand dryer
+watch
+camera
+robot
+robot vacuum
+thermometer
+doorbell
+airplane
+traffic light
+Xbox Kinect
+thermostat
+Wii remote
+computer mouse
+TV
+soap dispenser
+drone
+elevator
+self-checkout
+refrigerator
+
+[gem]
+seismograph
+Venus flytrap
+shark snout
+treadmill
+burglar alarm
+Fitbit
+touch lamp
+tire

@@ -1,0 +1,53 @@
+list: y_lifen_gray
+# Name a shade of gray or black (like charcoal)
+
+[said]
+Charcoal
+Silver
+Light gray
+--- 3
+Dark gray
+Jet black
+Pitch black
+Slate
+Midnight
+Matte black
+Ash
+--- 10
+Onyx
+Black
+Smoke
+Ebony
+Gunmetal
+Coal
+Steel
+Obsidian
+Space gray
+Stone
+Off-black
+Ink
+Iron
+Cement
+Metallic gray
+Medium gray
+Cool gray
+Raven
+Shadow
+Storm gray
+--- 30
+
+[lure]
+Platinum
+Dove gray
+Licorice
+Elephant gray
+
+[gem]
+Pewter
+Battleship gray
+Vantablack
+Graphite
+Timberwolf
+Payne's gray
+Eigengrau
+Anthracite

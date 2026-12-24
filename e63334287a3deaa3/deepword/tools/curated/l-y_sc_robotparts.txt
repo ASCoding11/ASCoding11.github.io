@@ -1,0 +1,47 @@
+list: y_sc_robotparts
+# Name something you might find inside a robot, a drone or another machine
+
+[said]
+wires
+battery
+motor
+--- 3
+computer chip
+gears
+screws
+metal
+camera
+sensor
+computer
+--- 10
+bolts
+circuit board
+oil
+lights
+engine
+buttons
+wheels
+springs
+speaker
+propellers
+code
+electricity
+brain
+plastic
+antenna
+magnets
+switch
+fan
+memory card
+GPS
+--- 30
+
+[gem]
+servo
+motherboard
+hard drive
+solenoid
+capacitor
+gyroscope
+Raspberry Pi
+laser

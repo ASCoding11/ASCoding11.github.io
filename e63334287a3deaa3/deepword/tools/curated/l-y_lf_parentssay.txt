@@ -1,0 +1,57 @@
+list: y_lf_parentssay
+# Name something parents always say
+
+[said]
+I love you
+Clean your room
+No
+--- 3
+Do your homework
+Because I said so
+Go to bed
+Be careful
+Brush your teeth
+Do your chores
+Stop
+--- 10
+When I was your age
+Eat your vegetables
+Maybe
+Go to sleep
+Get up
+Go outside
+Stop fighting
+We have food at home
+Money doesn't grow on trees
+Be good
+How was school
+Ask your mother
+What did you say
+I'm not mad, just disappointed
+Turn that down
+Get off your phone
+Close the door
+Yes
+You're grounded
+Hurry up
+--- 30
+
+[lure]
+Put on a coat
+I'm proud of you
+Eat your dinner
+Not right now
+You'll understand when you're older
+Don't talk back
+Say thank you
+Text me when you get there
+
+[gem]
+Were you born in a barn
+If your friends jumped off a bridge, would you too
+I'm not paying to heat the outdoors
+Don't make me turn this car around
+Don't make me count to three
+It's not what you said, it's how you said it
+Your face will freeze like that
+Back in my day

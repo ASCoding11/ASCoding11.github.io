@@ -1,0 +1,42 @@
+list: y_p_drum
+# Name a famous drummer
+
+[said]
+Ringo Starr
+Dave Grohl
+Phil Collins
+--- 3
+Travis Barker
+Lars Ulrich
+Keith Moon
+John Bonham
+Neil Peart
+Questlove
+Roger Taylor
+--- 10
+Tommy Lee
+Josh Dun
+Sheila E.
+Karen Carpenter
+Charlie Watts
+Taylor Hawkins
+Chad Smith
+Buddy Rich
+Meg White
+Nick Mason
+Stewart Copeland
+Joey Jordison
+Tré Cool
+Larry Mullen Jr.
+Rick Allen
+Anderson .Paak
+Don Henley
+Ashton Irwin
+
+[gem]
+Gene Krupa
+Ginger Baker
+Mick Fleetwood
+Levon Helm
+Micky Dolenz
+Max Weinberg

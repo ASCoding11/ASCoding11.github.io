@@ -1,0 +1,8 @@
+prompt: 1786 | Name a word that starts with AUTO (like AUTOMATIC)
+
+[gem]
+autoclave
+autobahn
+automating
+automatism
+automaker

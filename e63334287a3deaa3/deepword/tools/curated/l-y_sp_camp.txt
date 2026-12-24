@@ -1,0 +1,45 @@
+list: y_sp_camp
+# Name something you might play or do at summer camp
+
+[said]
+swimming
+canoeing
+archery
+--- 3
+hiking
+kayaking
+campfire
+capture the flag
+arts and crafts
+fishing
+soccer
+--- 10
+making s'mores
+kickball
+horseback riding
+basketball
+dodgeball
+rock climbing
+tag
+zip lining
+ropes course
+volleyball
+tie dye
+friendship bracelets
+scavenger hunt
+tennis
+telling ghost stories
+tug of war
+sailing
+talent show
+frisbee
+water balloon fight
+--- 30
+
+[gem]
+gaga ball
+orienteering
+color war
+lanyard making
+trust falls
+polar bear plunge

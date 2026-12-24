@@ -1,0 +1,40 @@
+list: y_sc_physicists
+# Name a physicist
+
+[said]
+Albert Einstein
+Isaac Newton
+Stephen Hawking
+--- 3
+Galileo
+Robert Oppenheimer
+Marie Curie
+Nikola Tesla
+Niels Bohr
+Erwin Schrodinger
+Neil deGrasse Tyson
+--- 10
+Richard Feynman
+Max Planck
+Ernest Rutherford
+Michael Faraday
+Werner Heisenberg
+Enrico Fermi
+Archimedes
+Brian Cox
+James Clerk Maxwell
+Michio Kaku
+Sheldon Cooper
+Alessandro Volta
+Georg Ohm
+Heinrich Hertz
+Katherine Johnson
+
+[gem]
+Chien-Shiung Wu
+Satyendra Nath Bose
+Lise Meitner
+Hans Geiger
+Christiaan Huygens
+Peter Higgs
+Andre-Marie Ampere

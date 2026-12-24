@@ -1,0 +1,47 @@
+list: y_g_cityh
+# Name a city that starts with H
+
+[said]
+Houston
+Honolulu
+Hong Kong
+--- 3
+Hartford
+Hollywood
+Helsinki
+Hamburg
+Havana
+Hanoi
+Harrisburg
+--- 10
+Hiroshima
+Huntsville
+Henderson
+Hoboken
+Ho Chi Minh City
+Hyderabad
+Hamilton
+Helena
+Huntington Beach
+Hilo
+Halifax
+Hattiesburg
+Hempstead
+Haifa
+Hot Springs
+Heidelberg
+Hershey
+Hagerstown
+Hialeah
+Hangzhou
+--- 30
+
+[gem]
+Harare
+Harbin
+Hobart
+Hue
+Haarlem
+Honiara
+Hermosillo
+Hebron

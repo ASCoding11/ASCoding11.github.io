@@ -1,0 +1,53 @@
+list: y_lifen_pants
+# Name a kind of pants or shorts (like jeans)
+
+[said]
+Jeans
+Sweatpants
+Leggings
+--- 3
+Khakis
+Shorts
+Cargo pants
+Dress pants
+Yoga pants
+Joggers
+Skinny jeans
+--- 10
+Basketball shorts
+Bell bottoms
+Capris
+Jean shorts
+Flared pants
+Pajama pants
+Baggy jeans
+Trousers
+Snow pants
+Parachute pants
+Swim trunks
+Biker shorts
+Overalls
+Leather pants
+Corduroys
+Ripped jeans
+Track pants
+Cargo shorts
+Mom jeans
+Chinos
+--- 30
+
+[lure]
+Skort
+Gaucho pants
+Knickerbockers
+Wide-leg pants
+
+[gem]
+Culottes
+Jodhpurs
+Harem pants
+Palazzo pants
+Jeggings
+Breeches
+Pantaloons
+Lederhosen

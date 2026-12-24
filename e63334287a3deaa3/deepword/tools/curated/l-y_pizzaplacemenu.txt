@@ -1,0 +1,46 @@
+list: y_pizzaplacemenu
+# Name something on the menu at a pizza place besides pizza
+
+[said]
+wings
+breadsticks
+soda
+--- 3
+salad
+garlic bread
+pasta
+cheesy bread
+garlic knots
+calzone
+mozzarella sticks
+--- 10
+french fries
+subs
+brownies
+stromboli
+water
+lasagna
+cookie
+ranch
+sprite
+chicken nuggets
+ice cream
+cinnamon sticks
+lava cake
+meatball sub
+crazy bread
+onion rings
+lemonade
+root beer
+chicken parmesan
+cannoli
+--- 30
+
+[gem]
+zeppole
+pepperoni roll
+tiramisu
+arancini
+antipasto
+italian ice
+fried calamari

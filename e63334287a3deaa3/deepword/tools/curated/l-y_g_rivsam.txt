@@ -1,0 +1,37 @@
+list: y_g_rivsam
+# Name a river in South America
+
+[said]
+Amazon
+Orinoco
+Parana
+--- 3
+Rio Negro
+Paraguay
+Madeira
+Rio de la Plata
+Sao Francisco
+Uruguay
+Magdalena
+--- 10
+Tocantins
+Xingu
+Ucayali
+Maranon
+Tapajos
+Essequibo
+Iguazu
+Purus
+Cauca
+Jurua
+Araguaia
+Putumayo
+Napo
+Urubamba
+
+[gem]
+Pilcomayo
+Bio Bio
+Madre de Dios
+Casiquiare
+Rio Beni

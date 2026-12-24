@@ -1,0 +1,47 @@
+list: y_pancakekind
+# Name a kind of pancake, waffle or french toast
+
+[said]
+blueberry
+chocolate chip
+buttermilk
+--- 3
+belgian
+eggo
+plain
+strawberry
+banana
+chicken and waffles
+french toast sticks
+--- 10
+silver dollar
+crepe
+cinnamon
+potato
+pumpkin
+pecan
+protein
+stuffed french toast
+birthday cake
+red velvet
+homemade
+mickey mouse
+whole wheat
+ihop pancakes
+mcgriddle
+waffle house waffle
+pancakes on a stick
+brioche
+nutella
+japanese
+--- 30
+
+[gem]
+dutch baby
+johnnycake
+scallion pancake
+swedish
+liege
+blintz
+blini
+aebleskiver

@@ -1,0 +1,43 @@
+list: y_sp_pitcher
+# Name a baseball pitcher
+
+[said]
+Shohei Ohtani
+Clayton Kershaw
+Gerrit Cole
+--- 3
+Babe Ruth
+Nolan Ryan
+Max Scherzer
+Randy Johnson
+Justin Verlander
+Mariano Rivera
+Cy Young
+--- 10
+Paul Skenes
+Jacob deGrom
+Sandy Koufax
+Roger Clemens
+Pedro Martinez
+Greg Maddux
+Yoshinobu Yamamoto
+Tarik Skubal
+Satchel Paige
+CC Sabathia
+Bob Gibson
+Zack Wheeler
+Chris Sale
+Blake Snell
+Spencer Strider
+Madison Bumgarner
+Tyler Glasnow
+Andy Pettitte
+Roki Sasaki
+
+[gem]
+Walter Johnson
+Dizzy Dean
+Fernando Valenzuela
+Hideo Nomo
+Mark Fidrych
+Rollie Fingers

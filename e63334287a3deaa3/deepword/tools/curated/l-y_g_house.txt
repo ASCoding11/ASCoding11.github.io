@@ -1,0 +1,44 @@
+list: y_g_house
+# Name a famous house or mansion (like the White House)
+
+[said]
+White House
+Buckingham Palace
+Mount Vernon
+--- 3
+Monticello
+Graceland
+Windsor Castle
+Palace of Versailles
+Biltmore Estate
+Hearst Castle
+Winchester Mystery House
+--- 10
+Fallingwater
+Kensington Palace
+Neverland Ranch
+Anne Frank House
+Betsy Ross House
+Paul Revere House
+Mar-a-Lago
+Blair House
+Gracie Mansion
+The Breakers
+Highclere Castle
+Lincoln Home
+Hemingway House
+Governor's Mansion
+10 Downing Street
+Balmoral Castle
+Paisley Park
+Chatsworth
+
+[gem]
+Casa Batllo
+Villa Savoye
+Olana
+Blenheim Palace
+Glass House
+Casa Loma
+Taliesin
+Vizcaya

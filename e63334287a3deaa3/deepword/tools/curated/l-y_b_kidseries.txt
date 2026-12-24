@@ -1,0 +1,45 @@
+list: y_b_kidseries
+# Name a book series (a set of books that go together)
+
+[said]
+Harry Potter
+Percy Jackson & the Olympians
+Diary of a Wimpy Kid
+--- 3
+Dog Man
+Captain Underpants
+Magic Tree House
+Goosebumps
+Warriors
+The Baby-Sitters Club
+Junie B. Jones
+--- 10
+Wings of Fire
+The Hunger Games
+Dork Diaries
+Big Nate
+I Survived
+Narnia
+Nancy Drew
+Magic School Bus
+The Bad Guys
+A Series of Unfortunate Events
+Keeper of the Lost Cities
+Geronimo Stilton
+Rainbow Magic
+The Boxcar Children
+The Last Kids on Earth
+Little House on the Prairie
+Mercy Watson
+Elephant & Piggie
+Amulet
+Ivy + Bean
+--- 30
+
+[gem]
+The Hardy Boys
+Encyclopedia Brown
+Amelia Bedelia
+Frog and Toad
+Ramona
+Sideways Stories from Wayside School

@@ -1,0 +1,35 @@
+list: y_g_wales
+# Name a city, town or village in Wales
+
+[said]
+Cardiff
+Swansea
+Newport
+--- 3
+Wrexham
+Bangor
+Llanfairpwllgwyngyll
+Aberystwyth
+Caernarfon
+Conwy
+Tenby
+--- 10
+Llandudno
+Rhyl
+Barry
+Merthyr Tydfil
+St Davids
+Pembroke
+Bridgend
+Holyhead
+Llanelli
+Carmarthen
+Portmeirion
+Hay-on-Wye
+
+[gem]
+Betws-y-Coed
+Abergavenny
+Machynlleth
+Blaenau Ffestiniog
+Laugharne

@@ -1,0 +1,49 @@
+list: y_lf_prank
+# Name something people use to play a prank or a trick
+
+[said]
+Whoopee cushion
+Fake spider
+Water balloon
+--- 3
+Tape
+Water
+Fake poop
+Fake snake
+Toothpaste
+Shaving cream
+Food
+--- 10
+Plastic wrap
+Phone
+Balloons
+Toilet paper
+Salt
+Mask
+Glue
+Hot sauce
+Food coloring
+Fake bug
+Toothpaste Oreo
+Joy buzzer
+Whipped cream
+Silly string
+Eggs
+Confetti
+Ketchup
+Glitter
+Googly eyes
+Slime
+--- 30
+
+[lure]
+Alarm clock
+Bubble wrap
+Marker
+Fake blood
+
+[gem]
+Snake in a can
+Kick me sign
+Caramel onion
+Rubber chicken

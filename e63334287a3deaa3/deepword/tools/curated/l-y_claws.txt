@@ -1,0 +1,47 @@
+list: y_claws
+# Name an animal with claws or talons
+
+[said]
+Cat
+Lion
+Bear
+--- 3
+Crab
+Eagle
+Tiger
+Lobster
+Dog
+Hawk
+Bird
+--- 10
+Wolf
+Sloth
+Owl
+Raccoon
+Leopard
+Scorpion
+Koala
+Badger
+Lizard
+Cheetah
+Velociraptor
+Panda
+Falcon
+Mole
+Rat
+Hamster
+Alligator
+Panther
+Squirrel
+Armadillo
+--- 30
+
+[gem]
+Giant anteater
+Pangolin
+Honey badger
+Cassowary
+Wolverine
+Harpy eagle
+Three-toed sloth
+Crayfish

@@ -1,0 +1,47 @@
+list: y_dogcommands
+# Name a dog trick or something you would tell a dog to do
+
+[said]
+Sit
+Stay
+Roll over
+--- 3
+Fetch
+Play dead
+Lie down
+Shake
+Come
+Down
+Speak
+--- 10
+Heel
+Jump
+Spin
+Beg
+High five
+Drop it
+Leave it
+No
+Off
+Bark
+Stand
+Go
+Stop
+Crawl
+Catch
+Wait
+Good boy
+Walk
+Give
+Dance
+--- 30
+
+[gem]
+Weave through my legs
+Balance a treat on your nose
+Take a bow
+Sit pretty
+Bang
+Jump through a hoop
+Get your leash
+Back up

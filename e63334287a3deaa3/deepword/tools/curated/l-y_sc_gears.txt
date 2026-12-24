@@ -1,0 +1,44 @@
+list: y_sc_gears
+# Name something with gears
+
+[said]
+bike
+car
+clock
+--- 3
+watch
+truck
+motorcycle
+robot
+machine
+toy
+LEGO set
+--- 10
+engine
+transmission
+tractor
+drill
+mountain bike
+windmill
+can opener
+bus
+elevator
+grandfather clock
+race car
+printer
+ship
+washing machine
+music box
+train
+go-kart
+fishing reel
+
+[gem]
+egg beater
+Antikythera mechanism
+mechanical pencil sharpener
+Big Ben
+salad spinner
+Spirograph
+cuckoo clock
+drawbridge

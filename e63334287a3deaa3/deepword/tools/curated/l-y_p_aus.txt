@@ -1,0 +1,42 @@
+list: y_p_aus
+# Name a famous person from Australia or New Zealand
+
+[said]
+Chris Hemsworth
+Margot Robbie
+Hugh Jackman
+--- 3
+Steve Irwin
+Nicole Kidman
+Liam Hemsworth
+Robert Irwin
+Bindi Irwin
+Kylie Minogue
+Keith Urban
+--- 10
+Rebel Wilson
+Russell Crowe
+Lorde
+Heath Ledger
+Cate Blanchett
+Troye Sivan
+Sia
+The Kid LAROI
+Peter Jackson
+Taika Waititi
+Iggy Azalea
+Sam Kerr
+Naomi Watts
+Ben Simmons
+Tones and I
+Isla Fisher
+Oscar Piastri
+Luke Hemsworth
+
+[gem]
+Cathy Freeman
+Edmund Hillary
+Ian Thorpe
+P.L. Travers
+Kate Sheppard
+Mem Fox

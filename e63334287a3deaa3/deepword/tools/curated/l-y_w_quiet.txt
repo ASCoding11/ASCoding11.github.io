@@ -1,0 +1,47 @@
+list: y_w_quiet
+# Name a word that means QUIET
+
+[said]
+Silent
+Calm
+Peaceful
+--- 3
+Shy
+Hushed
+Soft
+Mute
+Still
+Whisper
+Soundless
+--- 10
+Low
+Noiseless
+Shush
+Timid
+Tranquil
+Serene
+Silence
+Reserved
+Shut up
+Faint
+Inaudible
+Introverted
+Relaxed
+Speechless
+Quiet as a mouse
+Gentle
+Library
+Mellow
+Muffled
+Asleep
+--- 30
+
+[gem]
+Taciturn
+Reticent
+Pianissimo
+Hush-hush
+Tight-lipped
+Soft-spoken
+Unobtrusive
+Placid

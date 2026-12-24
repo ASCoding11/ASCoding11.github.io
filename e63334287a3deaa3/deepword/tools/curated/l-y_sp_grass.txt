@@ -1,0 +1,48 @@
+list: y_sp_grass
+# Name a sport that is usually played on grass
+
+[said]
+soccer
+football
+golf
+--- 3
+cricket
+rugby
+baseball
+softball
+field hockey
+lacrosse
+croquet
+--- 10
+tennis
+ultimate frisbee
+horse racing
+polo
+kickball
+flag football
+bocce
+badminton
+cross country
+archery
+tag
+disc golf
+javelin
+tee ball
+wiffle ball
+rugby sevens
+cornhole
+lawn bowling
+capture the flag
+touch football
+--- 30
+
+[lure]
+volleyball
+equestrian
+
+[gem]
+hurling
+kubb
+shinty
+australian rules football
+grass skiing

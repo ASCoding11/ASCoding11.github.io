@@ -1,0 +1,43 @@
+list: y_g_sim
+# Name a video game where you build, farm, run or take care of something
+
+[said]
+Minecraft
+The Sims 4
+Animal Crossing: New Horizons
+--- 3
+Stardew Valley
+Roblox
+Farming Simulator
+SimCity
+Cities: Skylines
+Grow a Garden
+RollerCoaster Tycoon
+--- 10
+Theme Park Tycoon 2
+Hay Day
+FarmVille
+Terraria
+Goat Simulator
+PowerWash Simulator
+Adopt Me!
+Planet Zoo
+Planet Coaster
+Nintendogs
+Bloxburg
+Tomodachi Life
+Microsoft Flight Simulator
+My Talking Tom
+Clash of Clans
+House Flipper
+Job Simulator
+Zoo Tycoon
+Township
+
+[gem]
+Tamagotchi
+Harvest Moon
+Spore
+Slime Rancher
+Two Point Hospital
+Lemonade Stand

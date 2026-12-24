@@ -1,0 +1,45 @@
+list: y_film_spielberg
+# Name a movie that Steven Spielberg or George Lucas directed or produced
+
+[said]
+Jurassic Park
+E.T.
+Jaws
+--- 3
+Raiders of the Lost Ark
+Back to the Future
+Ready Player One
+Jurassic World
+Transformers
+The BFG
+West Side Story
+--- 10
+The Goonies
+Hook
+Men in Black
+Close Encounters of the Third Kind
+Who Framed Roger Rabbit
+Gremlins
+War of the Worlds
+Super 8
+Lincoln
+The Lost World: Jurassic Park
+War Horse
+Catch Me If You Can
+Indiana Jones and the Temple of Doom
+The Adventures of Tintin
+The Terminal
+Indiana Jones and the Last Crusade
+Real Steel
+An American Tail
+Bridge of Spies
+Indiana Jones and the Kingdom of the Crystal Skull
+--- 30
+
+[gem]
+Batteries Not Included
+Always
+Duel
+The Sugarland Express
+Young Sherlock Holmes
+The Fabelmans
