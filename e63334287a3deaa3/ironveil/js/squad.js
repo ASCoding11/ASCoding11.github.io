@@ -19,10 +19,13 @@
     dmg: { r: 12, s: 5, mg: 5 },              // what one hit takes from it: a rifle, a submachine-gun round, a machine-gun round (before the Difficulty setting)
     regenWait: 5, regen: 10,                  // seconds unhurt before it comes back, and how much a second
     blast: 0.75,                              // the share of a blast's damage to you that one of ours takes at the same distance
+    lean: 15,                                 // seconds without a shot or a grenade of yours after which they hit less, in a mission that says so (its `lean`, a share of the usual: The Crossroads' first attack, which they used to beat alone)
     hurt: 0.5                                 // below this share of his health he kneels to shoot and his name tag turns amber
   };
   const SLOT = [[-1.9, 2.8], [2.1, 3.6], [0.2, 5], [-3.8, 4.8], [4, 5.4]], hit = {}, tmp = { x: 0, z: 0 };      // where each stands: metres to your right, metres behind you
-  SQ.clear = () => { SQ.list.forEach((f) => f.remove()); SQ.list.length = 0; SQ.lost = 0; };
+  const lean = () => (MO.missions.current.lean ? MO.missions.current.lean() : 1);
+  let yours = 0, shots = 0; MO.on('nade', () => { yours = MO.time; });      // when you last fired or threw
+  SQ.clear = () => { SQ.list.forEach((f) => f.remove()); SQ.list.length = 0; SQ.lost = 0; yours = MO.time; };
   SQ.lost = 0;      // how many have gone down since the mission (or the checkpoint) started
   /* one of ours is hit: dmg off his health, from x, z (the gun or the blast). He jolts the way the round went, bleeds as a
      soldier does (wounds.js; nothing with Blood off), and at nothing left he falls: the same ragdoll the enemy uses. */
@@ -55,6 +58,7 @@
     SQ.list.push(f); return f; };
   SQ.update = (dt) => {
     const P = MO.player, EN = MO.enemies, hot = (EN.inCombat || 0) > 0, sy = Math.sin(P.yaw), cy = Math.cos(P.yaw);
+    if (P.shots !== shots) { if (P.shots > shots) yours = MO.time; shots = P.shots; }
     for (const f of SQ.list) {
       EN.bandSize(f);
       if (!f.alive) { f.deadT += dt; f.pose(dt, 0, 0); if (!f.pooled && f.rag && (f.rag.asleep || f.rag.t > 3)) { f.pooled = true; MO.wounds && MO.wounds.settle(f); } continue; }      // down: he lies where he fell
@@ -86,7 +90,7 @@
       // --- an aimed shot every second or two
       if (t && f.aim > 0.8) { f.shootT -= dt;
         if (f.shootT <= 0) { f.shootT = 1.3 + Math.random() * 1.2; const d = Math.hypot(t.x - f.x, t.z - f.z), A = MO.audio;
-          const mx = f.x + Math.sin(f.h) * 0.7, my = f.y + 1.42 - f.crouch * 0.45, mz = f.z + Math.cos(f.h) * 0.7, good = Math.random() < MO.clamp(0.62 - d * 0.011, 0.16, 0.55);
+          const mx = f.x + Math.sin(f.h) * 0.7, my = f.y + 1.42 - f.crouch * 0.45, mz = f.z + Math.cos(f.h) * 0.7, good = Math.random() < MO.clamp(0.62 - d * 0.011, 0.16, 0.55) * (MO.time - yours > TS.lean ? lean() : 1);
           let hx = t.hx === undefined ? t.x : t.cx, hy = t.y + 1.15 - t.crouch * 0.3 - t.duck * 0.3, hz = t.hz === undefined ? t.z : t.cz;
           if (!good) { hx += (Math.random() - 0.5) * 2.4; hy += Math.random() * 1.2; hz += (Math.random() - 0.5) * 2.4; }
           let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;

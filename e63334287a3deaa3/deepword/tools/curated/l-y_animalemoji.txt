@@ -45,3 +45,26 @@ Otter
 Sloth
 Skunk
 Kangaroo
+
+[add]
+Bactrian camel|two hump camel
+Hen
+Baby chick|front facing baby chick
+Lady beetle|ladybird
+Hairy creature|bigfoot|sasquatch
+Microbe
+Dog face
+Cat face
+Tiger face
+Horse face
+Cow face
+Pig face
+Mouse face
+Rabbit face
+Wolf face
+Monkey face
+Dragon face
+Spouting whale
+See no evil monkey
+Hear no evil monkey
+Speak no evil monkey

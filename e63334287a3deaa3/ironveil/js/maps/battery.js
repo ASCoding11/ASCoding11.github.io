@@ -340,7 +340,7 @@
     const P = MO.player, y = MO.phys.floor(q.x, 3, q.z, 0.2);
     MO.fx.explosion(q.x, y, q.z, 2.1); MO.audio.play('explosion', { x: q.x, y: y + 1, z: q.z, vol: 1, pitch: 0.72 });
     for (const s of MO.enemies.list) { const ds = Math.hypot(s.x - q.x, s.z - q.z); if (s.alive && ds < 10) s.hit(400, false, s.x - q.x, s.z - q.z, false, { x: q.x, y: y + 0.6, z: q.z, f: 6 + 5 * (1 - ds / 10), kind: 'blast' }); }
-    const d = Math.hypot(q.x - P.pos.x, y - P.pos.y, q.z - P.pos.z); if (d < 9 && MO.phys.los(q.x, y + 0.8, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(110 * (1 - d / 9), q.x, q.z);
+    const d = Math.hypot(q.x - P.pos.x, y - P.pos.y, q.z - P.pos.z); if (d < 9 && MO.phys.los(q.x, y + 0.8, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(110 * (1 - d / 9), q.x, q.z, 'shell');
   }
   /* the flare is up: hold the roof while the ships find the range */
   function hold(M, st) {

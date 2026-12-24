@@ -42,3 +42,257 @@ goobers
 bon bons
 good and plenty
 dots
+
+[add]
+Maltesers
+Revels
+Minstrels
+Cadbury buttons|chocolate buttons
+Wine gums
+Fruit pastilles
+Jelly tots
+Fruit gums
+Jelly babies
+Percy pigs
+Pick n mix|pick and mix
+Sherbet lemons
+Fizzy cola bottles
+Chocolate raisins
+Chocolate covered raisins
+Chocolate peanuts
+Chocolate covered peanuts
+Chocolate covered almonds
+Yogurt raisins
+Toffee
+Butterscotch
+Salted popcorn
+Sweet popcorn
+Sweet and salty popcorn
+Butter popcorn|buttered popcorn
+Movie theater popcorn
+Garrett popcorn
+Truffle popcorn
+Ranch popcorn
+Dill pickle popcorn
+Jalapeno popcorn
+Bacon popcorn
+Sriracha popcorn
+Buffalo popcorn
+Puffcorn
+Popcorn tub
+Popcorn bucket
+Refillable popcorn bucket
+Large popcorn
+Pretzel bites
+Pretzel dogs
+Loaded fries
+Cheese fries
+Chili cheese fries
+Waffle fries
+Curly fries
+Sweet potato fries
+Garlic fries
+Wings
+Boneless wings
+Chicken nuggets
+Fried pickles
+Pizza slice
+Flatbread pizza
+Quesadilla
+Tacos
+Burrito
+Sliders
+Mini corn dogs
+Corn dog
+Popcorn shrimp
+Slurpee
+Frozen coke
+Slushie
+Pocky
+Hello panda
+Koala's march|koalas march
+Yan yan
+Pretz
+Samosa
+Tango ice blast
+Ben and jerry's|ben and jerrys
+Haagen dazs
+Mini melts
+Choc top
+Jaffas
+Fantales
+Minties
+Snakes alive
+Allen's lollies|allens lollies
+Pods
+Twirl
+Flake
+Picnic
+Boost
+Freddo
+Caramello
+Cherry ripe
+Violet crumble
+Galaxy
+Toffee crisp
+Lion bar
+Double decker
+Wispa
+Yorkie
+Starbar
+Curly wurly
+Chomp
+Milkybar
+Bounty
+Topic
+Munchies
+Celebrations
+Quality street
+Roses chocolates
+Heroes chocolates
+Kinoko no yama
+Takenoko no sato
+Black thunder
+Pepero
+Choco pie
+Honey butter chips
+Mazapan
+Pulparindo
+Duvalin
+Lucas candy
+Churrumais
+Coffee crisp
+Caramilk
+Mr big
+Glosettes
+Ketchup chips
+All dressed chips
+Wunderbar
+Sweet marie
+Crispy crunch
+Oh henry
+Big turk
+Eat more
+Mr freeze
+Freezies
+Ice pops
+Popsicles
+Klondike bar
+Choco taco
+Drumstick cone
+Ice cream cone
+Ice cream cup
+Sundae
+Gelato
+Sorbet
+Italian ice
+Shaved ice
+Snow cone
+Frozen lemonade
+Lemon ice
+Nacho cheese
+Cheese sauce
+Pickle on a stick
+Big pickle
+Pickle in a pouch
+Peanut butter m and ms
+Caramel m and ms
+Crispy m and ms
+Pretzel m and ms
+Mint m and ms
+Almond m and ms
+Peanut butter twix
+Peanut butter snickers
+Reeses big cup
+Reeses minis
+Hershey's bar|hersheys bar
+Hershey's kisses|hersheys kisses
+Jujyfruits
+Jujubes
+Chuckles
+Charleston chew
+Sugar babies
+Junior caramels
+Black licorice
+Red licorice
+Strawberry licorice
+Twizzlers pull n peel|pull n peel
+Twizzlers bites
+Nibs
+Sour patch kids extreme
+Sour patch kids tropical
+Swedish fish minis
+Swedish fish tropical
+Nerds big chewy
+Skittles wild berry
+Skittles tropical
+Skittles sweet heat
+Starburst gummies
+Starburst fave reds
+Lifesavers wint o green
+Mike and ike sour
+Hot tamales fierce
+Trolli sour crawlers|sour crawlers
+Gummy sharks
+Gummy rings
+Gummy frogs
+Sour belts
+Sour straws
+Watermelon slices candy
+Fruit slices
+Orange slices candy
+Spice drops
+Gumdrops
+Gum
+Bubblegum
+Mint gum
+Orbit gum
+Extra gum
+Trident
+Tic tacs
+Altoids
+Mentos
+Ice breakers
+Breath mints
+Pez
+Spree
+Laffy taffy rope
+Bazooka
+Big league chew
+Razzles
+Chiclets
+Popcorn and soda combo|combo meal
+Kids combo
+Popcorn with butter
+Parmesan popcorn
+Nutritional yeast popcorn
+Homemade popcorn
+Air popped popcorn
+Bag of chips
+Sandwich
+Fruit cup
+Grapes
+Apple slices
+Baby carrots
+Edamame
+Rice crackers
+Seaweed
+Dried mango
+Cookies and cream bar
+Brownie
+Blondie
+Cupcake
+Cake pop
+Macarons
+Cinnamon roll
+Soft cookie
+Giant cookie
+Cookie sandwich
+Chocolate chip cookie
+Pretzel nuggets
+Churro bites
+Donut holes
+Mini donuts
+Funnel cake fries
+Fried oreos
+Deep fried candy bar

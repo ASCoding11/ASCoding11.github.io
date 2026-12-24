@@ -652,7 +652,7 @@
   var _td = new T.Vector3();
   function startTakedown(p, g) {
     setState(p, 'takedown');
-    p.takedown = { g: g };
+    p.takedown = { g: g }; p.tdTarget = null;   // (or its button and prompt stay up while it plays)
     p.yaw = g.yaw; p.tdFrom = p.pos.clone(); p.tdFwd = fwdOf(g.yaw);
     // the clip says how far behind him the agent stands as it goes (he steps back to lay him down): less far with a wall there
     p.tdPath = RP.Anim.clips.takedown.path; p.tdBack = 0.6;
@@ -1096,6 +1096,7 @@
       sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0 });
     // aim offsets: pitch from the camera, yaw from the gap between body and crosshair
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));
+    else if (RP.Cine.on) a.setAim(0, p.gaze || 0);   // (a film says where to look)
     else a.setAim(RP.Cam.pitch * 0.35, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.35);   // head follows the camera a little
     a.update(dt);
     if (p.cover && p.state === 'cover' && (cb > 0 || p._covOff > 0.002)) coverClear(p, a); else p._covMax = null;

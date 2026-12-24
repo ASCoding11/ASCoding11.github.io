@@ -630,5 +630,208 @@ Flag throwing
 Barra aragonesa
 Salto del pastor
 Highland dancing
+ski racing
+snow tubing
+obstacle course racing
+dinghy sailing
+freestyle football
+mounted archery
+candlepin bowling
+duckpin bowling
+nine pin bowling
+canoe sprint
+outrigger canoeing
+bog snorkelling
+freestyle motocross
+hill climbing
+endurance riding
+ski orienteering
+mountain bike orienteering
+trail orienteering
+mogul skiing
+ski flying
+para alpine skiing
+para swimming
+para cycling
+para canoe
+para rowing
+para triathlon
+para powerlifting
+para archery
+para dressage
+frame running
+quad skating
+park skating
+pump track racing
+enduro motorcycling
+hillclimb motorcycling
+land speed racing
+stand up paddle surfing
+sup yoga
+cable wakeboarding
+underwater orienteering
+underwater target shooting
+casting sport
+speed stacking
+competitive yo yo
+disc freestyle
+tumbling track
+mens artistic gymnastics
+womens artistic gymnastics
+5k running
+10k running
+obstacle racing
+mud run
+trail riding
+cross country riding
+wood chopping
+stone put
+weight over bar
+mens physique
+bikini fitness
+fitness competition
+functional fitness
+spinning
+virtual cycling
+gliding sport
+rope jumping
+buttboarding
+classic luge
+natural track luge
+snow biking
+snow scooting
+ice golf
+snow golf
+skating marathon
+wild ice skating
+biathlon summer
+off road triathlon
+800 metres
+400 metres
+mountain bike marathon
+enduro mountain biking
+downhill racing
+freeride mountain biking
+trials riding
+urban golf
+alpine climbing
+ocean rowing
+canyoneering
+sup racing
+windsurf slalom
+speed sailing
+blokart sailing
+kite skiing
+trick riding
+western riding
+english riding
+stunt riding
+control line flying
+cycling esports
+roller speed skating
+roller freestyle
+dirtsurfing
+grass skiing
+long track speed skating
+marathon skating
+airboarding
+snow kayaking
+snow snake
+snowboard racing
+ski biking
+ski sailing
+para snowboard
+para nordic skiing
+para biathlon
+soft tip darts
+steel tip darts
+tomahawk throwing
+fling golf
+snag golf
+par 3 golf
+ground golf
+hickory golf
+beach golf
+classic physique
+yoke walk
+boot throwing
+mobile phone throwing
+black pudding throwing
+pea shooting
+cow chip throwing
+rolling pin throwing
+woolsack racing
+color run
+fun run
+springboard chop
+standing block chop
+underhand chop
+hot saw
+stock saw
+boom run
+tree climbing competition
+military pentathlon
+naval pentathlon
+olympic triathlon
+super sprint triathlon
+indoor triathlon
+paipo boarding
+alaia surfing
+canoe surfing
+land diving
+jet surfing
+snowboard slalom
+snowboard giant slalom
+bell target shooting
+para shooting
+competitive trail riding
+western dressage
+pony trekking
+kitewing
+inline marathon
+land windsurfing
+motogymkhana
+hard enduro
+aqua cycling
+cable skiing
+jet ski freestyle
+surf ironman
+Pike fishing
+Salmon fishing
+Shark fishing
+Feeder fishing
+Float fishing
+Lure fishing
+Rock fishing
+Pier fishing
+Bonefishing
+Tarpon fishing
+Muskie fishing
+Walleye fishing
+Kite fishing
+Boat fishing
+Freshwater fishing
+Saltwater fishing
+Predator fishing
+Specimen fishing
+Halibut fishing
+Tuna fishing
+Marlin fishing
+Fox hunting
+Duck hunting
+Deer hunting
+Turkey hunting
+Elk hunting
+Boar hunting
+Stag hunting
+Beagling
+Hare coursing
+Ferreting
+Pheasant shooting
+Grouse shooting
+Game shooting
+Urban mushing
+Equitation
+Side saddle riding
 
 [drop]

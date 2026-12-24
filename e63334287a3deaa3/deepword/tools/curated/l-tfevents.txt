@@ -282,3 +282,15 @@ Indoor heptathlon|mens heptathlon
 Womens decathlon
 Formula one relay|kids athletics formula one
 Cross hopping
+# Third pass: old indoor yard events, ancient races and a few more relays and walks
+Hippios|hippios race
+60 yard hurdles
+70 yard high hurdles
+4x110 yard relay|440 yard relay
+2 mile relay|two mile relay
+4x50 relay
+4x300 relay
+100 km race walk|100k walk
+24 hour race walk|24 hour walk
+6 hour run
+100 km road race

@@ -19,7 +19,7 @@
 (function () {
   'use strict';
   var T = THREE, M = SR.M, A = SR.Anim, D = Math.PI / 180;
-  var C = SR.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
+  var C = SR.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30], live: [] }; SR.on('levelClear', function () { C.live.length = 0; });   // live: everybody there is
   var ASSETS = 'assets/people/', VERSION = SR.ASSET_V, ANIM_VERSION = '2';
   var TEMPLATES = {};
 
@@ -59,13 +59,14 @@
     return jobs.then(function () { C.info.loaded = true; if (SR.Poses && !SR.Poses.ready && TEMPLATES.kitsuit) SR.Poses.bake(TEMPLATES.kitsuit); return C; });
   };
   C.template = function (n) { return TEMPLATES[n]; };
+  SR.R.later.push(function (L, add) { ['kitsuit'].concat(L.people || []).forEach(function (n) { if (TEMPLATES[n]) add(TEMPLATES[n]); }); });
 
   // the library was baked on a skeleton whose hips stand 0.896 m up; every body scales its hip motion by its own
   var REF_PELVIS = 0.8961;
   function template(name, g) {
     var root = g.scene, u = root.userData, low = SR.R.q && SR.R.q.small, jobs = [], done = [];
     root.traverse(function (o) {
-      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; }
+      if (o.name === 'Armature') { u.h = o.userData.h; u.eyes = o.userData.eyes; u.blink = o.userData.blink; }
       if (o.isBone && o.name === 'pelvis') u.sc = o.position.z / REF_PELVIS;
       if (!o.isMesh) return;
       var hair = o.name === 'Hair', L = /^LOD(\d)/.exec(o.name);
@@ -87,24 +88,34 @@
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
   // plastic; cloth a soft sheen in the sky's colour where it turns away from the eye, so a black suit keeps its shape
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
+  // Wet through (a.soak(k), k 0..1: out of the sea) cloth goes dark and shines, skin shines, hair does both (and so does hair painted on the skull: known by its colour, skin is redder); rain alone only puts a shine on things.
   function shade(m) {
-    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
+    m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) }; m.userData.soak = { value: 0 }; m.userData.edge = { value: new T.Vector4(0, 0, 1, 0) }; m.userData.edgeC = { value: new T.Color(0, 0, 0) };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uTint = m.userData.tint; SR.R.light(sh);
+      sh.uniforms.uRim = SR.R.rimU; sh.uniforms.uFar = SR.R.farU; sh.uniforms.uFoe = SR.R.foeU; sh.uniforms.uTint = m.userData.tint; sh.uniforms.uSoak = m.userData.soak; sh.uniforms.uEdge = m.userData.edge; sh.uniforms.uEdgeC = m.userData.edgeC; sh.uniforms.uRainK = SR.R.rainU; SR.R.light(sh); SR.R.lens(sh, .75, 1.2); sh.fragmentShader = sh.fragmentShader.replace('float ld = length( vViewPosition )', 'float ld = length( vViewPosition ) + ( uEdge.w > 0.0 ? 0.2 : 0.0 )');
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
-        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
+      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; uniform float uFar; uniform vec4 uFoe; uniform vec4 uEdge; uniform vec3 uEdgeC; uniform float uSoak; uniform float uRainK; varying vec4 vMat;\n' + SR.R.keep('vMat', 1) + sh.fragmentShader
+        // a lamp behind somebody edges them in its light (the mine's lamps are baked: this is their share of it)
+        .replace(' RE_Direct( vll,', ' if ( uEdge.w <= 0.0 ) { float en = saturate( dot( normal, geometryViewDir ) ); reflectedLight.indirectSpecular += min( vlc, vec3( 1.6 ) ) * vlk * pow( 1.0 - en, 3.0 ) * smoothstep( 0.0, 0.25, en ) * saturate( dot( normal, vll.direction ) * 1.5 ) * ( 0.25 + 0.75 * saturate( - dot( geometryViewDir, vll.direction ) * 1.4 ) ) * ( 1.0 - vMat.z ) * 0.8; }\n RE_Direct( vll,')
+        .replace('#include <map_fragment>', '#include <map_fragment>\n float inMouth = clamp(2.0 - abs(vMat.z * 4.0 - 2.0), 0.0, 1.0), eyeK = vMat.z * (1.0 - inMouth);\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);\n float dry = max(inMouth, eyeK), soakK = uSoak * (1.0 - dry), wetK = max(soakK, uRainK * 0.42 * (1.0 - dry)); float hairK = smoothstep(1.80, 1.50, diffuseColor.r / max(diffuseColor.g, 0.001)); diffuseColor.rgb *= 1.0 - soakK * mix(mix(mix(0.25, 0.88, hairK), 0.62, vMat.w), mix(0.10, 0.88, hairK), vMat.x);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(mix(roughnessFactor, mix(0.50 - 0.12 * soakK, 0.37 - 0.07 * soakK, vMat.x) + 0.10 * diffuseColor.g, wetK), 0.1, eyeK);')
         .replace('#include <lights_fragment_end>', [
           '#include <lights_fragment_end>',
-          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - vMat.z);',
+          '{ float nv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), cloth = (1.0 - vMat.x) * (1.0 - eyeK);',
           '  reflectedLight.directDiffuse *= mix(vec3(1.0), vec3(1.1, 0.95, 0.9), (1.0 - nv) * 0.6 * vMat.x);',
           '  reflectedLight.indirectDiffuse *= mix(vec3(1.0), vec3(1.03, 0.98, 0.97), vMat.x);',
           '  float skyK = 0.45 + 0.55 * clamp(dot(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz)) * 0.5 + 0.5, 0.0, 1.0);',
           // (it fades out again at the very edge: at full strength there it drew a one-pixel pale outline round an arm
           // in front of the chest)
-          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55; }'].join('\n'))
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, vMat.z), vMat.y));');
+          '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55;',
+          // at night, dark clothes on dark stone: further off the sky catches their edges (a pale coat of light all over turned them into glass). And whoever the crosshair is on has an orange one
+          '  reflectedLight.indirectDiffuse += vec3(0.24, 0.29, 0.36) * uFar * smoothstep(5.0, 24.0, length(vViewPosition)) * (0.07 + 0.42 * pow(1.0 - nv, 2.0)) * skyK;',
+          '  reflectedLight.indirectSpecular += vec3(1.5, 0.5, 0.08) * pow(1.0 - nv, 2.2) * uFoe.w * (1.0 - smoothstep(1.0, 1.35, distance(-vViewPosition, uFoe.xyz)));',
+          // whoever is being played keeps an outline in the dark: a thin edge in the colour of the nearest light on that side, a cold one on the other (a.edge)
+          '  if (uEdge.w > 0.0) { float ed = dot(inverseTransformDirection(normal, viewMatrix), uEdge.xyz), eg = pow(1.0 - nv, 4.5) * smoothstep(0.0, 0.22, nv) * uEdge.w * cloth; reflectedLight.indirectSpecular += (uEdgeC * smoothstep(0.0, 0.8, ed) + vec3(0.14, 0.20, 0.28) * smoothstep(0.0, 0.8, -ed)) * eg; }',
+          // no sky is seen, or mirrored, from inside a mouth
+          '  reflectedLight.indirectSpecular *= 1.0 - inMouth; reflectedLight.directSpecular *= 1.0 - 0.7 * inMouth; reflectedLight.indirectDiffuse *= 1.0 - 0.35 * inMouth; }'].join('\n'))
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularF90 = mix(0.25, 1.0, max(max(vMat.x, eyeK), max(vMat.y, wetK * 0.35)));');
     };
     m.customProgramCacheKey = function () { return 'sr-person'; };
   }
@@ -112,10 +123,11 @@
   // of the skull, which must not flip on a card seen from behind. And they cast no shadow, because at a shadow map's
   // resolution each card drew a hard black patch on the next one and on the forehead (the head under them still does).
   function shadeHair(m) {
-    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa);
+    m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(SR.R.q && SR.R.q.msaa); m.userData.soak = { value: 0 };
     m.onBeforeCompile = function (sh) {
-      SR.R.light(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
-        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
+      sh.uniforms.uSoak = m.userData.soak; SR.R.light(sh); SR.R.lens(sh, .66, 1.1); sh.fragmentShader = 'uniform float uSoak;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), vec3(0.17, 0.14, 0.125), uSoak);')
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(roughnessFactor, 0.42, uSoak);').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+        .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35 + 0.25 * uSoak; material.specularF90 = 0.12 + 0.16 * uSoak;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
     m.customProgramCacheKey = function () { return 'sr-hair'; };
   }
@@ -359,13 +371,21 @@
   // of it shows; seat: hips at the height a car seat puts them
   var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
 
+  // Copying a body takes two or three milliseconds, and the Wreckers come five at a time. So a few wait ready (never drawn, never moved), and
+  // whenever one is taken another is made some frames later. C.spares({ hand: 5 }) says how many; the kinds a level has nobody of are forgotten
+  var spare = {}, want = {}, rest = 0;
+  C.spares = function (w) { want = w || {}; for (var n in spare) if (!want[n]) delete spare[n]; for (n in want) while (TEMPLATES[n] && (spare[n] = spare[n] || []).length < want[n]) spare[n].push(T.SkeletonUtils.clone(TEMPLATES[n])); };
+  function body(n) { rest = 12; var l = spare[n]; return l && l.length ? l.pop() : T.SkeletonUtils.clone(TEMPLATES[n]); }
+  SR.on('drawn', function () { if (--rest > 0) return; for (var n in want) if (spare[n] && spare[n].length < want[n]) { spare[n].push(T.SkeletonUtils.clone(TEMPLATES[n])); rest = 6; return; } rest = 30; });
+  SR.R.later.push(function (L) { var w = { hand: 5, lampman: 5, stoker: 2, foreman: 1 }, o = {}; (L.people || []).forEach(function (n) { if (w[n]) o[n] = w[n]; }); C.spares(o); });
+
   // ------------------------------------------------------------------ the actor
   function Actor(kind, opts) {
     opts = opts || {};
     var list = KINDS[kind] || [kind], name = opts.body || list[Math.floor(Math.random() * list.length)], def = BODIES[name], tpl = TEMPLATES[name];
     this.kind = kind; this.body = name; this.def = def;
     this.root = new T.Group();
-    var model = this.model = T.SkeletonUtils.clone(tpl);
+    var model = this.model = body(name);
     this.root.add(model);
     var bones = this.bones = {}, meshes = this.meshes = [], mats = {};
     model.traverse(function (o) {
@@ -373,7 +393,7 @@
       if (!o.isMesh) return;
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
-    this.feet = meshes.filter(function (m) { return m.name === 'Feet'; })[0] || null;   // in socks: shown by whoever takes the boots off (SR.Build.statue)
+    C.live.push(this); this.feet = meshes.filter(function (m) { return m.name === 'Feet'; })[0] || null;   // in socks: shown by whoever takes the boots off (SR.Build.statue)
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;
     this.sc = tpl.userData.sc || 1;
@@ -399,8 +419,9 @@
     if (this.bones.Head) {
       this.root.updateMatrixWorld(true);
       var hq0 = this.bones.Head.getWorldQuaternion(new T.Quaternion()), rq0 = this.root.getWorldQuaternion(new T.Quaternion());
-      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize();
+      this._headFwd = new T.Vector3(0, 0, 1).applyQuaternion(rq0).applyQuaternion(hq0.invert()).normalize(); this._headUp = new T.Vector3(0, 1, 0).applyQuaternion(hq0).normalize();
     }
+    this.face = SR.Face && SR.Face.has(bones) ? new SR.Face(this) : null;   // (js/face.js)
     this._snap = true; this.update(0); this._snap = false;
     this._lk = null;                    // (made at the origin: the feet take their ground where the actor is put)
     this._fresh = 3;
@@ -465,7 +486,15 @@
     // hit FROM direction (world): bend away from it
     var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
     var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1; if (this.face) this.face.jolt(.5 + .5 * k);
+  };
+  // whose eyes are meant: a man, the player (or their pos), a point, or a function giving one of these. false: nobody
+  C.headOf = function (t, out) {
+    var P = SR.G.player, a, b; if (typeof t === 'function') t = t(); if (!t) return false; a = P && (t === P || t === P.pos) ? P.actor : t.a && t.a.bones ? t.a : null; b = a && (a.bones.eye_l || a.bones.Head); if (b) b.getWorldPosition(out); else out.copy(t.pos || t); return out;
+  };
+  // how far up and round this body has to turn its head to look at that: [pitch, yaw], for setAim
+  var _tw = new T.Vector3(), _th = new T.Vector3(); AP.toward = function (t) {
+    if (!C.headOf(t, _tw) || !this.bones.Head) return [0, 0]; this.bones.Head.getWorldPosition(_th); _tw.sub(_th); var y = Math.atan2(_tw.x, _tw.z) - this.root.rotation.y; y = Math.atan2(Math.sin(y), Math.cos(y)); return [Math.max(-.7, Math.min(.7, Math.atan2(_tw.y - .06, Math.hypot(_tw.x, _tw.z)))), Math.max(-1.15, Math.min(1.15, y))];
   };
   // the ragdoll takes over: drop every layer
   AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
@@ -619,17 +648,19 @@
 
   // ------------------------------------------------------------------ per frame
   AP.update = function (dt) {
-    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
-    // ---- LOD by camera distance
-    var cam = SR.R && SR.R.camera;
+    // ---- LOD by camera distance (somebody thrown or lying there: where the body is, and a little sooner)
+    var cam = SR.R && SR.R.camera, rg = this.rag;
     if (cam) {
-      var d = cam.position.distanceTo(this.root.position), L = SR.R.q ? SR.R.q.lod : C.lod;
+      var d = cam.position.distanceTo(rg ? rg.p.pelvis : this.root.position) * (rg ? 1.5 : 1), L = SR.R.q ? SR.R.q.lod : C.lod;
       var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
-        this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
+        this.meshes.forEach(function (m) { m.visible = !m.userData.off && !!m.userData.lods[lvl]; });   // (off: taken away on purpose, as under a rig on its stand)
         if (this.onLod) this.onLod(lvl);
       }
+    }
+    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); if (this.held) this._handsLimp(); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
+    if (cam) {
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
       // far actors update every other frame
@@ -948,6 +979,7 @@
       rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
       if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
     }
+    if (this.flex) this.flex(dt);   // (whoever owns this body turns some bones further: how the flyer's limbs swing on, bird.js)
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
@@ -957,8 +989,8 @@
     }
     // the eyes on the aim: with a weapon up or the fists up the face turns to where the weapon points, wherever the chest
     // is turned; behind a rifle the neck comes forward and the cheek down onto the stock. At ease the clips' own looking
-    // about is left alone.
-    var hw = free * Math.max(aimNow, gd, we.blind) * (1 - this._strikeW * 0.5);
+    // about is left alone, unless there is somebody to attend to (a.attend, 0..1)
+    var hw = free * Math.max(aimNow, gd, we.blind, this.attend || 0) * (1 - this._strikeW * 0.5);
     if (lod < 2 && b.Head && this._headFwd && hw > 0.01) {
       if (we.shoulder > 0.01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.26 * we.shoulder));
       var ya = this.root.rotation.y + this.aimY, wp = this.aimP - 0.04;
@@ -966,6 +998,11 @@
       _q.setFromUnitVectors(_hv, _wv); var ang = 2 * Math.acos(M.clamp(Math.abs(_q.w), 0, 1)), lk = hw * (ang > 1.1 ? 1.1 / ang : 1);
       _rq.identity().slerp(_q, lk * 0.35); rotWorld(b.neck_01, _rq);
       b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _q.setFromUnitVectors(_hv, _wv); _rq.identity().slerp(_q, lk); rotWorld(b.Head, _rq);
+      // somebody listening or talking holds the head nearly level: of a clip's leaning to one side past eight degrees or so only a little is kept
+      if (this.attend > .05 && !(aimNow > .3) && this._headUp) {
+        b.Head.getWorldQuaternion(_pq); _hv.copy(this._headFwd).applyQuaternion(_pq); _pv.copy(this._headUp).applyQuaternion(_pq); _wv.set(_hv.z, 0, -_hv.x).normalize(); var rl = Math.asin(M.clamp(_pv.dot(_wv), -1, 1)), over = Math.abs(rl) - 0.14;
+        if (over > 0) rotWorld(b.Head, _q.setFromAxisAngle(_hv, (rl < 0 ? -1 : 1) * over * 0.8 * hw));
+      }
       if (lod === 0 && we.shoulder > 0.01) { _wv.y = 0; rotWorld(b.Head, _q.setFromAxisAngle(_wv.normalize(), 0.17 * we.shoulder)); }
     }
     // every shot rocks the shoulders back
@@ -979,6 +1016,7 @@
     if (lod === 0) this._fingers(dt);
     this._fit();
     if (this.after) this.after(dt);
+    if (this.face) this.face.step(dt, lod);
   };
 
   // ---- 4: feet. The stride stretched or shortened to the speed (stride warping), the feet held still on the ground
@@ -1060,6 +1098,7 @@
     if (Math.abs(fd.l) > 0.004 || Math.abs(fd.r) > 0.004) { _ft.l.y += fd.l; _ft.r.y += fd.r; drop += po; changed = true; }
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
+    if (this.sink) drop -= this.sink; if (this.sway) { hx += AXL.x * this.sway * free; hz += AXL.z * this.sway * free; }   // a weight coming down on a leg, and moving over it (kettle.js)
     drop *= free;
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;
@@ -1335,6 +1374,12 @@
     held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw);
     held.position.copy(this.root.worldToLocal(_v.copy(_gpw)));
   };
+  // thrown, or lying there: what the right hand held stays in it, and lies down on the floor with it instead of going through
+  AP._handsLimp = function () {
+    var held = this.held, bx, z, k, y; if (!held.geometry || !SR.W) return; this._handsFar(); bx = held.geometry.boundingBox || (held.geometry.computeBoundingBox(), held.geometry.boundingBox);
+    held.updateMatrixWorld(true); held.getWorldPosition(_gpw); _v.set(0, 0, 1).transformDirection(held.matrixWorld);
+    for (k = 0; k < 2; k++) { z = k ? bx.min.z : bx.max.z; if (Math.abs(z) < .1) continue; y = SR.W.ground(_gpw.x + _v.x * z, _gpw.z + _v.z * z, _gpw.y + .4, .3).y + .035; if (_gpw.y + _v.y * z > y) continue; _wa.copy(_v); _wa.y = M.clamp((y - _gpw.y) / z, -.98, .98); var f = Math.sqrt((1 - _wa.y * _wa.y) / Math.max(1e-6, _v.x * _v.x + _v.z * _v.z)); _wa.x *= f; _wa.z *= f; held.quaternion.premultiply(_rq.copy(this.root.quaternion).invert().multiply(_wq.setFromUnitVectors(_v, _wa)).multiply(this.root.quaternion)); _v.copy(_wa); }
+  };
   // the right hand working a bolt: its point (world) at u of the cycle, and how much of the hand it takes
   function boltPath(u, gp, gq, hs, out) {
     var j = 0; while (j < BOLT.length - 2 && u > BOLT[j + 1][0]) j++;
@@ -1384,6 +1429,7 @@
   var GRIP_GUN = { index: [0.3, 0.4, 0.25], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.3, 0.45, 0.35] };
   var GRIP_FIST = { index: [1.0, 1.2, 0.8], middle: [1.05, 1.2, 0.8], ring: [1.1, 1.2, 0.8], pinky: [1.15, 1.15, 0.8], thumb: [0.35, 0.55, 0.45] };
   var GRIP_PHONE = { index: [0.45, 0.4, 0.3], middle: [0.5, 0.45, 0.35], ring: [0.55, 0.5, 0.4], pinky: [0.6, 0.55, 0.4], thumb: [0.3, 0.35, 0.2] };
+  var GRIP_POINT = { index: [0.05, 0.06, 0.04], middle: [0.8, 1.05, 0.7], ring: [0.95, 1.1, 0.75], pinky: [1.0, 1.1, 0.75], thumb: [0.3, 0.5, 0.35] };   // (a.points: that is a finger pointing at something)
   var GRIP_FORE = { index: [0.75, 0.9, 0.6], middle: [0.9, 1.0, 0.7], ring: [0.95, 1.0, 0.7], pinky: [1.0, 1.0, 0.7], thumb: [0.3, 0.5, 0.35] };
   var HANDS = {}, _hq2 = new T.Quaternion(), _hv2 = new T.Vector3(), _hw2 = new T.Vector3();
   var GAX = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(function (a) { return new T.Vector3().fromArray(a); });
@@ -1430,6 +1476,7 @@
   }
   AP._fingers = function (dt) {
     var held = this.held, melee = held && held.userData.oneHandMelee, snap = this._snap;
+    if (this.points) { var pr = handRig(this.body); curl(this.bones, pr[this.points.side], GRIP_POINT, this.points.w); this.bones['hand_' + this.points.side].updateMatrixWorld(true); }
     if (this.fists) { var fr = handRig(this.body); if (this.fists.r > 0.01) curl(this.bones, fr.r, GRIP_FIST, this.fists.r); if (this.fists.l > 0.01) curl(this.bones, fr.l, GRIP_FIST, this.fists.l); this.bones.hand_r.updateMatrixWorld(true); this.bones.hand_l.updateMatrixWorld(true); }
     var wr = held && !this.dead ? 1 : 0, wl = held && !melee && !this.dead ? (this.lhW || 0) : 0;
     this._gripR = snap ? wr : M.approach(this._gripR || 0, wr, 8, dt);
@@ -1466,7 +1513,11 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); };   // the bones live in a texture of their own
+  // wet through or dry again: everybody with this body (nobody in the crowd scenes ever is)
+  AP.soak = function (k) { this.root.traverse(function (o) { var s = o.isMesh && o.material && o.material.userData.soak; if (s) s.value = k; }); return this; };
+  // the outline in the dark: d: which side the light is on (world), c: its colour, k: how strong (0: none)
+  AP.edge = function (d, c, k) { var l = this._em; if (!l) { l = this._em = []; this.root.traverse(function (o) { var u = o.isMesh && o.material && o.material.userData; if (u && u.edge && l.indexOf(u) < 0) l.push(u); }); } l.forEach(function (u) { if (d) { u.edge.value.set(d.x, d.y, d.z, k); u.edgeC.value.copy(c); } else u.edge.value.w = 0; }); return this; };
+  AP.dispose = function () { var li = C.live.indexOf(this); if (li >= 0) C.live.splice(li, 1); if (this.root.parent) this.root.parent.remove(this.root); this.root.traverse(function (o) { if (o.isSkinnedMesh && o.skeleton) o.skeleton.dispose(); }); };   // the bones live in a texture of their own
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {
@@ -1478,8 +1529,11 @@
 
   C.spawn = function (kind, opts) {
     opts = opts || {}; if (!TEMPLATES[kind]) throw new Error('no such person: ' + kind);
-    var a = new Actor(kind, opts);
+    var a = new Actor(kind, opts); a.soak(0); a.edge(null);
     return a;
   };
+  // the turn of a hand whose fingers point along fd and whose palm faces pm (both in the world, for a.handAt's q)
+  var palms = {}, _hb = new T.Matrix4(), _hx = new T.Vector3(), _hy = new T.Vector3(), _hz = new T.Vector3(), _hq1 = new T.Quaternion(); function handTurn(out, f, p) { _hz.copy(f).normalize(); _hx.crossVectors(p, _hz).normalize(); _hy.crossVectors(_hx, _hz); return out.setFromRotationMatrix(_hb.makeBasis(_hz, _hy, _hx)); }
+  C.handQ = function (kind, side, fd, pm, out) { var g = palms[kind + side] || (palms[kind + side] = palmOf(kind, side)); handTurn(_hq1, g.fd, g.palm); return handTurn(out, fd, pm).multiply(_hq1.invert()); };
   C.KINDS = KINDS; C.BODIES = BODIES; C.Actor = Actor; C.palmOf = palmOf; C.setHandWorld = setHandWorld; C.setWorldQ = setWorldQ; C.ikPole = ikPole; C.MASK = MASK; C.mixUpper = mixUpper; C.gunQ = gunQ;
 })();

@@ -40,3 +40,554 @@ BurgerTime
 Excitebike
 Dragon's Lair
 Rampage
+
+[add]
+Castlevania: The Adventure|castlevania the adventure
+Bugs Bunny Crazy Castle|the bugs bunny crazy castle
+Boxxle
+Hyper Lode Runner
+Top Gun
+Top Gun: The Second Mission|top gun the second mission
+Xenophobe
+Twin Cobra
+Captain Skyhawk
+Castlevania II: Simon's Quest|simons quest|castlevania ii
+Castlevania III: Dracula's Curse|castlevania iii|draculas curse
+Metal Gear
+A Boy and His Blob|a boy and his blob
+Who Framed Roger Rabbit
+Friday the 13th
+Jeopardy!|jeopardy
+Wheel of Fortune
+Major League Baseball
+Milon's Secret Castle|milons secret castle
+Mighty Bomb Jack
+Bomb Jack
+Star Luster
+P.O.W.: Prisoners of War|pow prisoners of war
+Klax
+Xybots
+Vindicators
+Badlands
+Escape from the Planet of the Robot Monsters
+Indiana Jones and the Temple of Doom
+Peter Pack Rat
+Road Runner
+Championship Sprint
+Major Havoc
+Liberator
+Quantum
+Black Widow
+Space Duel
+Red Baron
+Warlords
+Atari Football
+Canyon Bomber
+Super Breakout
+Avalanche
+Dominos
+Starship 1
+Sprint 1
+Sprint 4
+Sprint 8
+Ultra Tank
+Tank
+Pong Doubles
+Quadrapong
+Shark Jaws
+Steeplechase
+Indy 500
+Video Pinball
+Orbit
+Subs
+Fire Truck
+Skydiver
+Atari Soccer
+Asteroids Deluxe
+Star Castle
+Armor Attack
+Rip Off
+Solar Quest
+Tailgunner
+War of the Worlds
+Cosmic Chasm
+Speed Freak
+Boxing Bugs
+Starhawk
+Sundance
+Omega Race
+Kick Man|kick
+Satan's Hollow|satans hollow
+Domino Man
+Journey
+Spy Hunter II
+Demolition Derby
+Kozmik Krooz'r|kozmik kroozr
+Two Tigers
+Max RPM
+Sarge
+Power Drive
+Blasted
+NARC|narc
+Joust 2|joust 2 survival of the fittest
+Blaster
+Bubbles
+Splat!|splat
+Mystic Marathon
+Inferno
+Turkey Shoot
+Super Zaxxon
+Tac/Scan|tac scan
+Buck Rogers: Planet of Zoom|buck rogers planet of zoom
+Monaco GP
+Turbo
+Subroc-3D|subroc 3d
+Enduro Racer
+After Burner II
+Thunder Blade
+Galaxy Force
+Power Drift
+Super Monaco GP
+Crack Down
+E-SWAT|eswat
+Line of Fire
+Dynamite Düx|dynamite dux
+SDI|sdi strategic defense initiative
+Fantasy Zone II
+Wonder Boy III: The Dragon's Trap|the dragons trap|wonder boy iii the dragons trap
+Zillion
+Ys: The Vanished Omens|ys the vanished omens
+Psycho Fox
+Golvellius
+Miracle Warriors
+Rocky
+Great Volleyball
+Safari Hunt
+Snail Maze
+Penguin Land
+Aztec Adventure
+Captain Silver
+Lord of the Sword
+Transbot
+Teddy Boy
+Super Thunder Blade
+Tommy Lasorda Baseball
+Mystic Defender
+Zoom!|zoom
+Arnold Palmer Tournament Golf
+Dynamite Duke
+Zany Golf
+Pole Position II
+Warp & Warp|warp and warp
+Tank Battalion
+Libble Rabble
+Toy Pop
+Dragon Buster
+Return of Ishtar|the return of ishtar
+Genpei Toma Den
+Splatterhouse
+Assault
+Ordyne
+Valkyrie no Densetsu|the legend of valkyrie
+Winning Run
+Bravoman
+Marvel Land
+Burning Force
+Dangerous Seed
+Metal Hawk
+Face Off
+World Stadium
+Phozon
+Motos
+Wonder Momo
+Blazer
+Quester
+Dragon Spirit
+Beraboh Man
+Time Pilot '84|time pilot 84
+Roc'n Rope|rocn rope
+Mega Zone
+Tutankham
+Shao-Lin's Road|shaolins road
+Green Beret
+Iron Horse
+Life Force
+Combat School
+A-Jax|ajax|typhoon
+Devastators
+Gang Busters
+The Main Event|main event
+Thunder Cross
+Crime Fighters
+Konami's Ping Pong|ping pong
+Mikie
+Finalizer
+Labyrinth Runner
+Fast Lane
+Hot Chase
+City Bomber
+Kitten Kaboodle
+Battlantis
+Flak Attack
+Exed Exes
+Higemaru|pirate ship higemaru
+Side Arms
+Tiger Road
+F-1 Dream|f1 dream
+Last Duel
+Led Storm
+Willow
+U.N. Squadron|un squadron|area 88
+Space Invaders Part II|space invaders part ii
+Zoo Keeper
+Operation Wolf
+Chase H.Q.|chase hq
+Kiki Kaikai
+Ninja Warriors|the ninja warriors
+Darius II
+Cadash
+Syvalion
+Insector X
+Halley's Comet|halleys comet
+Exzisus
+Raimais
+Super Qix
+Top Speed
+Continental Circus
+Bonze Adventure
+Kuri Kinton
+Master of Weapon
+Baby Pac-Man|baby pac man
+Professor Pac-Man|professor pac man
+Mr. Do!|mr do
+Mr. Do's Castle|mr dos castle
+Do! Run Run|do run run
+Mouse Trap
+Venture
+Pepper II
+Looping
+Death Race
+Targ
+Crossbow
+Fax
+Frenzy
+Armored Car
+Turtles
+Moon War
+Dark Planet
+Reactor
+Mad Planets
+Krull
+M.A.C.H. 3|mach 3
+Faster, Harder, More Challenging Q*bert|faster harder more challenging qbert
+Q*bert's Qubes|qberts qubes
+Exterminator
+Cliff Hanger
+Thayer's Quest|thayers quest
+Firefox
+Star Rider
+Astron Belt
+Cobra Command
+Fantasy
+Sasuke vs. Commander|sasuke vs commander
+Mad Crasher
+TNK III|tnk iii
+Time Soldiers
+SAR: Search and Rescue|sar search and rescue
+Bermuda Triangle
+Street Smart
+Gang Wars
+Paddle Mania
+Ikari III: The Rescue|ikari iii
+Sky Soldiers
+Fighting Golf
+Lock 'n' Chase|lock n chase
+Chelnov
+Sly Spy
+Darwin 4078
+Gondomania
+Hippodrome
+Act-Fancer|act fancer
+Express Raider
+Secret Agent
+Shootout
+Super Real Darwin
+Image Fight
+X Multiply
+Battle Road|the battle road
+Kickle Cubicle
+Tropical Angel
+Horizon
+Argus
+Valtric
+Psychic 5
+Saint Dragon
+Big Run
+Pinball Quest
+Senjyo
+Swimmer
+Pleiads
+Gridiron Fight
+Frisky Tom
+Mag Max
+Armed F|armed formation
+Leisure Suit Larry|leisure suit larry in the land of the lounge lizards
+Zak McKracken and the Alien Mindbenders|zak mckracken
+Indiana Jones and the Last Crusade
+Mixed-Up Mother Goose|mixed up mother goose
+Manhunter: New York|manhunter new york
+Codename: Iceman|codename iceman
+The Colonel's Bequest|colonels bequest
+Dungeons of Daggorath
+Temple of Apshai
+Gateway to Apshai
+Telengard
+Might and Magic|might and magic book one
+Phantasie
+Questron
+The Bard's Tale II|bards tale ii
+The Bard's Tale III|bards tale iii
+Dragon Wars
+Hillsfar
+Chaos Strikes Back
+Times of Lore
+Starflight 2
+Sentinel Worlds
+Mines of Titan
+BattleTech: The Crescent Hawk's Inception|battletech
+Tunnels of Doom
+Archon II: Adept|archon ii
+Seven Cities of Gold
+Racing Destruction Set
+Music Construction Set
+Hard Hat Mack
+Skyfox
+Chuck Yeager's Advanced Flight Trainer|chuck yeagers advanced flight trainer
+Earl Weaver Baseball
+Ferrari Formula One
+Budokan: The Martial Spirit|budokan
+Lakers versus Celtics|lakers vs celtics
+Microsoft Flight Simulator|flight simulator
+Gunship
+Red Storm Rising
+F-19 Stealth Fighter|f 19 stealth fighter
+Kennedy Approach
+Solo Flight
+Spitfire Ace
+Hellcat Ace
+Starglider 2
+Carrier Command
+Midwinter
+Driller
+Dark Castle
+Beyond Dark Castle
+Shufflepuck Café|shufflepuck cafe
+Captain Goodnight|captain goodnight and the islands of fear
+Below the Root
+Number Munchers
+Word Munchers
+Odell Lake
+Math Blaster!|math blaster
+Reader Rabbit
+Snooper Troops
+Rocky's Boots|rockys boots
+Gertrude's Secrets|gertrudes secrets
+Moptown
+NetHack
+Larn
+Omega
+Zork II
+Zork III
+Enchanter
+Sorcerer
+Spellbreaker
+Suspended
+Starcross
+Infidel
+Cutthroats
+Seastalker
+Trinity
+Moonmist
+Hollywood Hijinx
+Stationfall
+The Lurking Horror|lurking horror
+Plundered Hearts
+Nord and Bert Couldn't Make Head or Tail of It|nord and bert
+Border Zone
+Sherlock: The Riddle of the Crown Jewels|sherlock the riddle of the crown jewels
+Beyond Zork
+Zork Zero
+Arthur: The Quest for Excalibur|arthur the quest for excalibur
+Wizard and the Princess|the wizard and the princess
+Transylvania
+Mindwheel
+Alter Ego
+Lords of Conquest
+Reach for the Stars
+Kampfgruppe
+Gettysburg: The Turning Point|gettysburg the turning point
+Lunar Jetman
+Tranz Am
+Gunfright
+Nightshade
+Back to Skool
+Chuckie Egg
+Repton
+Citadel
+Exile
+Thrust
+Revs
+Frak!|frak
+Horace Goes Skiing
+Hungry Horace
+Ant Attack
+3D Deathchase|3d deathchase
+Chequered Flag
+Match Day
+Daley Thompson's Decathlon|daley thompsons decathlon
+The Way of the Exploding Fist|way of the exploding fist
+Feud
+Dizzy|dizzy the ultimate cartoon adventure
+Monty on the Run
+Wanted: Monty Mole|wanted monty mole|monty mole
+Auf Wiedersehen Monty
+Impossible Mission
+Impossible Mission II
+Summer Games II
+Sanxion
+Delta
+Armalyte
+Katakis
+Mercenary
+Spy vs. Spy II: The Island Caper|spy vs spy ii
+Bounty Bob Strikes Back
+Mr. Robot and His Robot Factory|mr robot and his robot factory
+Jumpman Junior
+Blue Max
+Fort Apocalypse
+Drol
+Aztec Challenge
+Forbidden Forest
+Beyond the Forbidden Forest
+B.C.'s Quest for Tires|bcs quest for tires|quest for tires
+Mail Order Monsters
+Murder on the Zinderneuf
+Hacker
+Law of the West
+Koronis Rift
+It Came from the Desert
+Blood Money
+Menace
+Bloodwych
+Microprose Soccer
+Emlyn Hughes International Soccer
+Archipelagos
+Indiana Jones and the Last Crusade: The Action Game
+Ghostbusters II
+Ivanhoe
+The Untouchables|untouchables
+Freeway
+Boxing
+Fishing Derby
+Skiing
+Dragster
+Laser Blast
+Grand Prix
+Spider Fighter
+Starmaster
+Sky Jinks
+Plaque Attack
+Seaquest
+Oink!|oink
+Space Shuttle: A Journey into Space|space shuttle a journey into space
+Robot Tank
+Frostbite
+Crackpots
+Dolphin
+Pressure Cooker
+Private Eye
+Beamrider
+Zenji
+H.E.R.O.|hero
+River Raid II
+Swordquest: Earthworld|swordquest earthworld
+Swordquest: Fireworld|swordquest fireworld
+Swordquest: Waterworld|swordquest waterworld
+Video Olympics
+Air-Sea Battle|air sea battle
+Surround
+Street Racer
+Outlaw
+Video Chess
+Slot Racers
+Hangman
+Video Checkers
+Dodge 'Em|dodge em
+Circus Atari
+Maze Craze
+Demons to Diamonds
+Solaris
+Midnight Magic
+Desert Falcon
+Astrosmash
+Night Stalker
+Snafu
+NFL Football
+Sea Battle
+Space Armada
+Space Battle
+B-17 Bomber|b 17 bomber
+Advanced Dungeons & Dragons: Cloudy Mountain|cloudy mountain
+Treasure of Tarmin
+Shark! Shark!|shark shark
+Thin Ice
+Tower of Doom
+Bomb Squad
+Microsurgeon
+Buzz Bombers
+Frog Bog
+Vectron
+Space Fury
+Super Action Baseball
+Victory
+War Room
+K.C. Munchkin!|kc munchkin
+Pick Axe Pete!|pick axe pete
+Quest for the Rings
+Conquest of the World
+UFO!|ufo
+Killer Bees!|killer bees
+Attack of the Timelord!|attack of the timelord
+Mine Storm
+Clean Sweep
+Hyperchase
+Web Wars
+Table Tennis
+Shooting Gallery
+Jet Fighter
+Anti-Aircraft|anti aircraft
+Boot Hill
+Laguna Racer
+Super Speed Race
+Space Firebird
+Eliminator
+Astro Fighter
+Astro Blaster
+Heiankyo Alien
+Car Polo
+Champion Baseball
+Sky Skipper
+Arm Wrestling
+Jordan vs. Bird: One on One|jordan vs bird
+Hardball!|hardball
+Championship Baseball
+Street Sports Basketball
+Street Sports Baseball
+Mat Mania
+Exciting Hour
+Leader Board|leaderboard
+World Class Leader Board
+Mean 18
+Jack Nicklaus' Greatest 18 Holes of Major Championship Golf|jack nicklaus golf
+The Games: Summer Edition|the games summer edition
+The Games: Winter Edition|the games winter edition

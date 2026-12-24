@@ -36,3 +36,618 @@ garbage plate
 manhattan clam chowder
 knish
 cel-ray
+
+[add]
+new york strip steak|new york strip|ny strip|strip steak
+coney island hot dog
+nathan's fries|crinkle cut fries
+junior's cheesecake
+katz's pastrami
+russ and daughters
+zabar's
+egg roll
+chop suey
+chinese takeout
+chicken over rice
+lamb over rice
+white sauce
+halal cart
+sbarro
+lombardi's pizza
+di fara pizza
+patsy's pizza
+grimaldi's pizza
+totonno's pizza
+l and b spumoni gardens|spumoni gardens
+square slice
+spumoni
+rao's sauce
+lindy's cheesecake
+carnegie deli
+second avenue deli|2nd ave deli
+chopped liver
+gefilte fish
+borscht
+blintzes
+kasha varnishkes
+yonah schimmel knish
+hamantaschen
+challah
+egg salad sandwich
+tuna melt
+blt
+guss pickles
+sour pickles
+half sour pickles
+bagel and schmear|schmear
+scallion cream cheese
+chocolate babka
+cinnamon babka
+entenmann's
+drake's cakes
+yankee doodles
+ring dings
+devil dogs
+ess a bagel
+murray's bagels
+h and h bagels
+pizza by the slice
+dollar slice
+vodka slice
+upside down pizza
+white pizza
+buffalo chicken pizza
+buffalo style pizza
+sahlen's hot dogs
+zweigle's
+ted's hot dogs
+anchor bar wings
+buffalo chicken dip
+blue cheese dressing
+saratoga chips
+hot dog with onions
+delmonico potatoes
+lobster newberg
+baked alaska
+chicken a la king
+vichyssoise
+hudson valley foie gras
+mcintosh apple
+empire apple
+concord grapes
+new york maple syrup
+new york cheddar
+ferrara cannoli
+veniero's pastries
+lady m crepe cake
+crack pie
+black tap milkshake|freakshake
+ramen burger
+cookie shot
+pastrami egg roll
+egg tarts
+bubble tea
+hand pulled noodles
+xi'an famous foods
+cumin lamb noodles
+korean barbecue
+arthur avenue
+sfogliatella
+zeppole
+italian sausage sandwich
+calzone
+stromboli
+mozzarella sticks
+fried calamari
+chicken francese
+chicken scarpariello
+veal parm
+linguine with clams
+pasta fagioli
+lasagna
+dirty water dog
+honey roasted nuts
+mister softee
+soft serve
+egg and cheese on a roll
+buttered roll
+coffee in a blue cup|anthora cup
+coco bread
+veselka borscht
+momos
+chicken finger sub
+friday fish fry
+charlie the butcher
+weber's mustard
+abbott's frozen custard
+wegmans subs
+chicken french
+pasticciotti
+hofmann hot dogs
+freihofer's cookies
+mini hot dogs
+michigan hot dog
+saratoga water
+bluepoint oysters
+long island clams
+clam strips
+long island duck
+steamed clams
+clams on the half shell
+thomas english muffins|english muffin
+oreo
+hellmann's mayonnaise
+pasta primavera
+red velvet cake
+ice cream sundae|sundae
+tootsie roll
+chiclets
+bazooka gum
+chunky bar
+mallomars
+domino sugar
+yogurt
+greek yogurt
+cheese curds
+frozen custard
+sloppy joe
+new york cheesecake
+deli sandwich
+pastrami on rye
+corned beef on rye
+tongue sandwich
+brisket
+kishke
+kugel
+noodle kugel
+potato kugel
+matzo brei
+chicken soup
+mushroom barley soup
+cabbage soup
+stuffed cabbage
+potato latkes
+applesauce
+herring
+pickled herring
+sable|smoked sable
+sturgeon
+nova lox|nova
+belly lox
+gravlax
+smoked fish platter
+whitefish
+bagel with lox
+pickled tomatoes
+sauerkraut on a hot dog
+mustard on a pretzel
+knish with mustard
+potato knish
+kasha knish
+spinach knish
+sweet potato knish
+cheese danish
+black and white milkshake
+chocolate milkshake
+malted milk
+lime rickey
+new york egg cream
+chocolate chip cookie
+giant cookie
+crumb bun
+jelly donut
+rainbow sprinkle cookies
+italian rainbow cookies
+pignoli cookies
+biscotti
+ricotta cheesecake
+tiramisu
+gelato
+lemon ice
+rainbow ice
+spumoni ice cream
+cotton candy at coney island
+candy apple
+funnel cake
+zeppoles at the feast
+corn on the cob
+sausage and peppers
+chicken wings
+garlic bread
+meatball parm
+chicken cutlet
+chicken cutlet sandwich
+chicken bacon ranch hero
+turkey club sandwich
+breakfast sandwich
+bodega coffee
+arizona iced tea
+snapple
+boylan soda
+new york seltzer
+cel ray soda
+black cherry soda
+cream soda
+ginger ale
+lime seltzer
+brooklyn lager
+finger lakes wine
+hard cider
+apple cider
+apple pie
+apple crisp
+apple strudel
+pumpkin pie
+pecan pie
+blueberry pie
+hot chocolate
+cronut sandwich
+pizza pie
+thin crust pizza
+new york style bagel
+onion bagel
+garlic bagel
+poppy seed bagel
+sesame bagel
+plain bagel
+whole wheat bagel
+bagel chips
+bialys with onion
+rye bread
+pumpernickel bread
+linzer tart
+rugelach cookies
+macaroons|coconut macaroons
+chocolate covered pretzels
+chocolate egg
+bao
+xiao long bao
+roast pork
+char siu
+wonton soup
+hot and sour soup
+scallion pancakes
+rotisserie chicken
+shawarma wrap
+falafel sandwich
+gyro platter
+dumplings in chinatown
+dim sum carts
+steamed buns
+mooncakes
+egg waffle|hong kong egg waffle
+fish balls
+rice rolls
+congee
+pizza margherita|margherita pizza
+pepperoni pizza
+cheese slice|plain slice
+grandma slice
+sicilian slice
+pizza crust
+fold your pizza|folded slice
+coal fired pizza
+brick oven pizza
+wood fired pizza
+l'industrie pizza
+prince street pepperoni
+joe's slice
+john's of bleecker street
+emmy squared
+detroit style pizza
+artichoke pizza
+cheesesteak hero
+italian hero
+chicken parm hero
+eggplant parm
+shrimp parm
+meatball slider
+hero sandwich with everything
+muffuletta
+prosciutto and mozzarella
+fresh mozzarella
+burrata
+ricotta
+provolone
+italian bread
+semolina bread
+prosciutto bread|lard bread
+pepperoni bread
+zeppole with powdered sugar
+struffoli
+panettone
+cassata
+ricotta pie
+easter pie|pizza rustica
+italian cheesecake
+lobster tail pastry
+napoleon pastry
+eclair
+cream puff
+cannoli chips
+bagel and lox platter
+smoked salmon
+smoked whitefish
+kippered salmon
+herring in cream sauce
+pickled lox
+tuna salad
+chicken salad
+egg salad
+potato salad
+coleslaw
+macaroni salad
+knishes from coney island
+potato pancakes
+sweet noodle pudding
+honey cake
+sponge cake
+mandelbrot
+babka french toast
+challah french toast
+lox benedict
+steak and eggs
+egg sandwich
+hash brown patty
+diner food
+greek diner
+diner pancakes
+diner cheeseburger
+patty melt
+club sandwich
+grilled cheese
+cheeseburger deluxe
+disco fries
+deli mustard
+spicy brown mustard
+hot dog onions|red onion sauce
+knish stand
+pretzel stand
+nut cart
+sweet potato pie
+soul food
+fried chicken
+collard greens
+mac and cheese
+cornbread
+candied yams
+chitlins
+ribs
+barbecue
+smoked brisket
+pulled pork
+sylvia's fried chicken
+red rooster
+harlem chicken and waffles
+fried fish
+whiting sandwich
+fish and chips
+oyster bar
+grand central oyster bar
+oyster pan roast
+lobster
+crab cakes
+shrimp cocktail
+clam chowder
+new england clam chowder
+fried clams
+soft shell crab
+scallops
+striped bass
+bluefish
+fluke
+porgy
+smoked trout
+caviar
+steakhouse steak
+porterhouse
+peter luger steak
+ribeye
+filet mignon
+creamed spinach
+wedge salad
+hash browns
+german potatoes
+thick cut bacon
+prime rib
+burger
+smashburger
+double cheeseburger
+minetta black label burger
+corner bistro burger
+jg melon burger
+fries with gravy
+poutine
+cheese fries
+shake shack fries
+shackburger
+chicken shack
+concrete
+frozen custard shake
+milkshake
+malted
+sundae at serendipity
+sprinkles
+rainbow sprinkles
+chocolate chip cookies from levain
+cookie dough
+doughnut plant donuts
+dough donuts
+cronuts at dominique ansel
+croissant
+pain au chocolat
+bakery bread
+sourdough
+baguette
+banana bread
+carrot cake
+crumb cake from entenmann's
+coffee cake
+pound cake
+jelly roll
+cupcakes
+magnolia banana pudding
+red velvet cupcake
+cheesecake brownie
+brownie
+blondie
+black and white cake
+blackout cake
+chocolate cake
+cheesecake factory
+eileen's cheesecake
+two little red hens
+new york style cheesecake bites
+cheesecake on a stick
+frozen yogurt
+pinkberry
+12 grain bread
+bagel bites pizza
+knish dog
+hot dog in a knish
+pigs in a blanket
+franks and beans
+chili dog
+chili cheese dog
+papaya drink
+papaya juice
+recession special
+hot sausage
+italian sausage
+bratwurst
+kielbasa sandwich
+polish hot dog
+halal hot dog
+falafel cart
+chicken gyro
+lamb gyro
+rice platter
+red hot sauce
+kati roll
+dosa cart
+arepa lady
+tamale lady
+street tacos
+taco truck
+churro lady
+mango with chili
+cut fruit
+shaved ice|piragua
+coquito ice|coquito ice cream
+italian ice cart
+lemon ice king of corona
+mister softee cone
+dipped cone
+soft pretzel twist
+roasted chestnuts|chestnuts
+candied nuts|nuts 4 nuts
+cashews
+roasted almonds
+hot cashews
+bodega chopped cheese
+bodega hero
+bacon egg and cheese on a roll|bec
+sausage egg and cheese|sec
+turkey egg and cheese
+ham egg and cheese
+egg whites on a roll
+western omelet
+denver omelet
+lox omelet
+breakfast burrito
+iced coffee
+bodega coffee regular|coffee regular
+black coffee
+yemeni coffee
+bagel shop coffee
+pastries from little italy
+ferrara bakery
+carlo's bakery
+veniero's cheesecake
+pastry shop cannoli
+mozzarella in carrozza
+arancini|rice balls
+panelle
+vastedda|spleen sandwich|vastedda sandwich
+fried dough
+eggplant rollatini
+stuffed shells
+manicotti
+ravioli
+tortellini
+gnocchi
+fettuccine alfredo
+cacio e pepe
+carbonara
+bolognese
+sunday gravy
+braciole
+sausage and broccoli rabe
+broccoli rabe
+escarole and beans
+minestrone
+italian wedding soup
+tortellini soup
+pastina
+chicken marsala
+veal marsala
+veal scallopini
+osso buco
+shrimp scampi
+clams oreganata
+mussels marinara
+fried mozzarella
+antipasto
+caprese salad
+caesar salad
+chopped salad
+sweetgreen salad
+ramen at ippudo
+tonkotsu ramen
+katsu sandwich
+mochi donut
+japanese cheesecake
+matcha soft serve
+korean corn dog
+hand rolls
+pork and chive dumplings
+fried dumplings
+potstickers
+bao buns
+bbq pork bun
+egg custard tart
+pineapple bun
+wife cake
+sesame balls
+lo mai gai
+siu mai
+har gow
+turnip cake
+cheung fun
+wonton noodle soup
+general tso
+sesame noodles|cold sesame noodles
+biang biang noodles
+spicy cumin lamb burger|rou jia mo
+ube donut
+tibetan momo
+borscht with sour cream
+polish kielbasa
+beer garden sausages
+corned beef and cabbage
+fish fry
+greek gyro
+bukharian kebabs
+jamaican patty with coco bread
+chimi burger
+rugelach from breads bakery
+breads bakery babka
+black seed bagels
+absolute bagels
+tompkins square bagels
+utopia bagels
+liberty bagels
+bagel hole
+kossar's bialys
+barney greengrass sturgeon
+sable and eggs

@@ -44,3 +44,72 @@ Gates of the Arctic
 Congaree
 Fort McHenry
 Isle Royale
+
+[add]
+Knife River Indian Villages National Historic Site|knife river indian villages
+Kalaupapa National Historical Park|kalaupapa
+President William Jefferson Clinton Birthplace Home|clinton birthplace
+Jean Lafitte National Historical Park and Preserve|jean lafitte
+Big South Fork National River and Recreation Area|big south fork
+Abraham Lincoln Birthplace National Historical Park|abraham lincoln birthplace
+Dayton Aviation Heritage National Historical Park|dayton aviation heritage
+Cedar Creek and Belle Grove National Historical Park|cedar creek and belle grove
+Fredericksburg and Spotsylvania National Military Park|fredericksburg and spotsylvania
+Allegheny Portage Railroad National Historic Site|allegheny portage railroad
+Home of Franklin D Roosevelt National Historic Site|home of fdr|springwood
+Theodore Roosevelt Birthplace National Historic Site|theodore roosevelt birthplace
+Theodore Roosevelt Inaugural National Historic Site|theodore roosevelt inaugural site
+Longfellow House Washington's Headquarters National Historic Site|longfellow house
+Springfield Armory National Historic Site|springfield armory
+Marsh Billings Rockefeller National Historical Park|marsh billings rockefeller
+Coltsville National Historical Park|coltsville
+Salt River Bay National Historical Park and Ecological Preserve|salt river bay
+Mary McLeod Bethune Council House National Historic Site|mary mcleod bethune council house
+Lyndon Baines Johnson Memorial Grove on the Potomac|lbj memorial grove
+Amache National Historic Site|amache
+Emmett Till and Mamie Till Mobley National Monument|emmett till national monument
+Blackwell School National Historic Site|blackwell school
+Springfield 1908 Race Riot National Monument
+Frances Perkins National Monument|frances perkins homestead
+New Philadelphia National Historic Site|new philadelphia
+Rosie the Riveter WWII Home Front National Historical Park|rosie the riveter
+Whiskeytown National Recreation Area|whiskeytown
+Sand Creek Massacre National Historic Site|sand creek massacre
+Santa Fe National Historic Trail|santa fe trail
+Oregon National Historic Trail|oregon trail
+California National Historic Trail|california trail
+Mormon Pioneer National Historic Trail|mormon trail
+El Camino Real de Tierra Adentro National Historic Trail|el camino real de tierra adentro
+El Camino Real de los Tejas National Historic Trail|el camino real de los tejas
+Captain John Smith Chesapeake National Historic Trail|captain john smith trail
+Washington Rochambeau Revolutionary Route National Historic Trail|washington rochambeau trail
+Old Stone House
+Peirce Mill
+Lady Bird Johnson Park
+President's Park|lafayette square|presidents park
+The Ellipse|ellipse
+Tidal Basin
+Vietnam Women's Memorial|vietnam womens memorial
+District of Columbia War Memorial|dc war memorial
+National Japanese American Memorial to Patriotism|japanese american memorial
+Liberty Bell Center|liberty bell
+Franklin Court
+Second Bank of the United States
+Old Faithful Inn
+The Ahwahnee|ahwahnee hotel
+El Tovar Hotel|el tovar
+Many Glacier Hotel
+Paradise Inn
+Lake McDonald Lodge
+Desert View Watchtower
+Phantom Ranch
+Yosemite Valley
+Mariposa Grove
+Glacier Point
+Going to the Sun Road|going-to-the-sun road
+Trail Ridge Road
+Tioga Road
+Generals Highway
+Old Courthouse|old courthouse st louis
+Lincoln Memorial Reflecting Pool|reflecting pool
+Arlington Memorial Bridge

@@ -45,3 +45,235 @@ medieval princess hat
 Coneheads
 anthill
 speaker cone
+
+[add]
+Cake cone
+Pretzel cone
+Pizza cone
+Cornetto
+Ice cream cone cupcake
+Cone hat
+Conical hat|Asian conical hat|rice hat
+Non la
+Salakot
+Capirote
+Hennin
+Safety cone
+Road cone
+Soccer cone|training cone
+Windsock
+Kitchen funnel
+Canning funnel
+Funnel cloud
+Stratovolcano
+Spatter cone
+Mount Vesuvius
+Mount Kilimanjaro
+Mount Mayon
+Mount St Helens
+Mount Rainier
+Mount Etna
+Mount Teide
+Popocatepetl
+Pico de Orizaba
+Mount Shasta
+Mount Hood
+Cotopaxi
+Paricutin
+Mud volcano
+Rock cairn
+Spire
+Church spire
+Conical tower
+Turret roof
+Witch's hat roof
+Silo roof
+Lighthouse
+Water tower top
+Cooling tower
+Bell tent
+Periwinkle
+Conch shell
+Auger shell
+Turritella
+Top shell
+Cow horn
+Buffalo horn
+Shofar
+Powder horn
+Drinking horn
+Hunting horn
+Alphorn
+Cornet
+Flugelhorn
+Euphonium bell
+Sousaphone bell
+Clarinet bell
+Party horn
+Air horn
+Fog horn
+Loud hailer
+Paper megaphone
+Hearing trumpet
+Cone speaker
+Horn speaker
+Woofer
+Phonograph horn
+Victrola
+Ear horn
+Pendant lamp
+Flashlight reflector
+Missile
+Bullet tip
+Artillery shell
+Airplane nose
+Propeller spinner
+Auger
+Screw tip
+Nail tip
+Needle tip
+Ice pick
+Awl
+Sharpened pencil
+Lipstick
+Erlenmeyer flask
+Laboratory funnel
+Buchner funnel
+Separatory funnel
+Bunsen burner flame
+Candle flame
+Flame
+Taper candle
+Incense cone|cone incense
+Chocolate cone
+Sugar loaf
+Sugar Loaf Mountain
+Christmas tree cake
+Cone cake
+Gingerbread tree
+Pizzelle cone
+Cannoli cone
+Cream horn
+Lady lock
+Cornucopia pastry
+Taco cone
+Cone of roasted nuts
+Daikon
+Horseradish root
+Banana pepper
+Jalapeno
+Cayenne pepper
+Bird's eye chili
+Asparagus tip
+Romanesco
+Raspberry
+Trumpet lily
+Datura
+Angel's trumpet
+Foxglove
+Lupine
+Hyacinth
+Delphinium
+Red hot poker
+Coneflower
+Echinacea
+Mexican hat flower
+Pitcher plant
+Bamboo shoot
+Morel
+Shaggy mane
+Liberty cap
+Witch's hat mushroom
+Inkcap
+Cedar
+Arborvitae
+Juniper
+Hemlock
+Larch
+Redwood
+Sequoia
+Lodgepole pine
+Tamarack
+Norfolk Island pine
+Deodar cedar
+Leyland cypress
+Dawn redwood
+Bald cypress
+Ant mound
+Pinocchio's nose
+Toucan beak
+Horned helmet
+Elizabethan collar|e collar
+Tin Man's funnel hat
+Mitre|bishop's hat
+Nightcap
+Stocking cap
+Volcano cake
+Pour over coffee|pour over
+V60
+Melitta cone
+Chinois
+Icing tip|piping tip
+Cone cup|water cone
+Light cone
+Cone of uncertainty
+Spearhead
+Lance
+Tooth of a T Rex
+Canine tooth
+Sorry pawn
+Trouble pawn
+Hourglass half
+Nun buoy
+Cone crusher
+Cone clutch
+Cone bearing
+Church bell
+Hand bell
+Mount Agung
+Klyuchevskaya Sopka
+Mount Taranaki|Mount Egmont
+Mount Ararat
+Mount Damavand
+Licancabur
+Osorno volcano
+Villarrica volcano
+Arenal volcano
+Mount Merapi
+Mount Semeru
+Mount Kerinci
+Llullaillaco
+Chimborazo
+Sakurajima
+Mount Ngauruhoe
+Mount Adams
+Mount Baker
+Mount Jefferson
+Sunset Crater
+Capulin Volcano
+Mount Kanlaon
+Mount Bromo
+Atlas cedar
+Incense cedar
+Western red cedar
+Eastern red cedar
+Alaska cedar
+Hinoki cypress
+Japanese cedar|sugi
+Western hemlock
+Eastern hemlock
+Mountain hemlock
+Coast redwood
+Giant sequoia
+European larch
+Japanese larch
+Western larch
+Green Giant arborvitae
+Emerald Green arborvitae
+Dwarf Alberta spruce
+Bosnian pine
+Swiss stone pine
+Korean pine
+Rocky Mountain juniper
+Chinese juniper
+Wichita Blue juniper

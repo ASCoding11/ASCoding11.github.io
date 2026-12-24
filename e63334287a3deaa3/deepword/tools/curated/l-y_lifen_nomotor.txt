@@ -53,3 +53,233 @@ Pogo stick
 Dogsled
 Glider
 Soapbox car
+
+[add]
+Gravel bike
+Touring bike
+Hybrid bike
+Cyclocross bike
+Track bike
+Time trial bike
+Triathlon bike
+Lowrider bike
+Chopper bike
+City bike
+Dutch bike
+Commuter bike
+Single speed bike|single speed
+Three speed bike|three speed
+Dirt jumper
+Downhill bike
+Trail bike
+Hardtail
+Full suspension bike
+Trials bike
+Gravity bike
+Kids bike
+Strider bike|strider
+Push bike
+Run bike
+Velocipede
+Boneshaker
+High wheeler
+Safety bicycle
+Dandy horse|draisine
+Adult tricycle|adult trike
+Recumbent trike
+Handcycle|hand cycle
+Trike
+Velomobile
+Kickbike
+Footbike
+Longtail bike
+Bakfiets
+Cargo trike
+Ice cream bike
+Surrey bike|surrey
+Pedal pub|beer bike
+Party bike
+Conference bike
+ElliptiGO|elliptical bike
+Schwinn Sting-Ray|banana seat bike
+Spin bike
+Stationary bike
+Giraffe unicycle
+Mountain unicycle
+Human-powered aircraft|pedal plane
+Pedalo
+Water bike
+Pedal kayak
+Kick scooter
+Razor scooter
+Three-wheel scooter
+Stunt scooter
+Trikke
+Caster board
+Waveboard
+Freeboard
+Snowskate
+Freeline skates
+Heelys
+Inline skates
+Figure skates
+Hockey skates
+Speed skates
+Skate shoes
+Cozy Coupe
+Plasma Car
+Wiggle car
+Sit 'n Spin|sit n spin
+Space hopper
+Hippity hop
+Spring horse
+Ride-on toy|ride on toy
+Kiddie car
+Slip 'n Slide|slip n slide
+Wave
+Rapids
+Lazy river
+Flying fox
+Tarzan swing
+Giant swing
+Bucking bronco
+Calf
+Steer
+Pony ride
+Shetland pony
+Clydesdale
+Arabian horse
+Mustang
+Quarter horse
+Thoroughbred
+Appaloosa
+Paint horse
+Shire horse
+Percheron
+Friesian horse
+Morgan horse
+Icelandic horse
+Draft horse
+Racehorse
+Warhorse
+Wild horse
+Bronco
+Dromedary
+Bactrian camel
+Zebra
+Giant tortoise
+Moose
+Goat
+Big dog
+Horse-drawn carriage|carriage ride
+Hansom cab
+Surrey with the fringe on top
+Phaeton
+Landau
+Chaise
+Pony cart
+Ox cart
+Dog cart
+Gig
+Trap
+Sulky
+Chuck wagon
+Conestoga wagon|prairie schooner
+Hayride
+Horse-drawn trolley|horse tram
+Troika
+Reindeer sleigh
+Dog sled team
+Sedan chair
+Jinrikisha
+Howdah
+Pulk
+Flexible Flyer
+Snurfer
+Airboard
+Plastic sled
+Wooden sled
+Snow disc
+Bobsleigh
+Ice slide
+Ski bike
+Snowbike
+Monoski
+Sit-ski
+Snowblades
+Telemark skis
+Alpine skis
+Downhill skis
+Land yacht
+Blokart
+Kite landboard
+Windskate
+Dirt board
+Downhill longboard
+Bodyboard
+Shortboard
+Foil board|foilboard|hydrofoil board
+Wing foil
+Surf ski
+Sea kayak
+Whitewater kayak
+Inflatable kayak
+Packraft
+Tandem kayak
+Sit-on-top kayak
+Stand-up paddleboard|sup
+Canadian canoe
+Birchbark canoe
+Racing shell
+Scull
+Dory
+Skiff
+Pram dinghy
+Galley
+Trireme
+Viking longship|longship
+Junk
+Dhow
+Felucca
+Schooner
+Sloop
+Ketch
+Trimaran
+Clipper ship
+Tall ship
+Galleon
+Brigantine
+Sailing yacht
+Laser dinghy
+Optimist dinghy
+Hobie Cat
+Proa
+Bamboo raft
+Reed boat
+Balsa raft
+Log raft
+Kon-Tiki raft
+Currach
+Umiak
+Sampan
+Waka
+Inflatable flamingo
+Swim ring|pool ring|donut float
+Air mattress|lilo
+Pool noodle
+Kickboard
+Gas balloon
+Swing set
+Teeter-totter
+Gravity car
+Pump trolley
+Rail bike
+Mine cart
+Toboggan run
+Bobsled run
+Downhill cart
+Hobby horse on a stick
+Carriage horse
+Push scooter
+Snow sled
+Cardboard slide

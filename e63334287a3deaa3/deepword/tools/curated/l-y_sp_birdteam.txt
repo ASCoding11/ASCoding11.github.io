@@ -45,3 +45,189 @@ Oral Roberts Golden Eagles
 Swansea Swans
 Rakuten Golden Eagles
 Ospreys
+
+[add]
+Atlanta Thrashers
+Coppin State Eagles
+North Carolina Central Eagles
+Morehead State Eagles
+Southern Utah Thunderbirds
+Upper Iowa Peacocks
+Seattle Pacific Falcons
+Pfeiffer Falcons
+Notre Dame College Falcons
+Montevallo Falcons
+UT Permian Basin Falcons
+Concordia Wisconsin Falcons
+Daytona State Falcons
+Cerritos Falcons
+Fairmont State Falcons
+Bryn Mawr Owls
+Keene State Owls
+William Woods Owls
+Westfield State Owls
+Oregon Tech Owls
+Mississippi University for Women Owls|MUW Owls
+North Central Cardinals
+Wheeling Cardinals
+Saginaw Valley State Cardinals
+Plattsburgh State Cardinals
+St. John Fisher Cardinals|Fisher Cardinals
+Concordia Ann Arbor Cardinals
+Otterbein Cardinals
+Dalton State Roadrunners
+Texas A&M-Texarkana Eagles
+Emory Eagles
+Mary Washington Eagles
+Carson-Newman Eagles
+Biola Eagles
+Northwestern Eagles
+Ashland Eagles
+Oklahoma Christian Eagles
+Faulkner Eagles
+Reinhardt Eagles
+Judson Eagles
+Edgewood Eagles
+Bridgewater Eagles
+UW-La Crosse Eagles|Wisconsin-La Crosse Eagles
+Juniata Eagles
+North Texas Eagles
+Charleston Golden Eagles
+Minnesota Crookston Golden Eagles
+Clarion Golden Eagles
+Brockport Golden Eagles
+Cornerstone Golden Eagles
+John Brown Golden Eagles
+Southern Indiana Screaming Eagles
+Quincy Hawks
+Hunter Hawks
+Roger Williams Hawks
+Chowan Hawks
+Hartwick Hawks
+Shorter Hawks
+Huntingdon Hawks
+Rockhurst Hawks
+New Paltz Hawks
+Saint Anselm Hawks
+Holy Names Hawks
+Maryland Eastern Shore Hawks|UMES Hawks
+Dickinson State Blue Hawks
+Indiana University Northwest RedHawks|IU Northwest RedHawks
+Martin Methodist RedHawks
+UT Southern FireHawks
+Point Skyhawks
+Westminster Blue Jays
+Benedictine Ravens
+Anderson Ravens
+Franklin Pierce Ravens
+Keiser Seahawks
+William Smith Herons
+Dominican Penguins
+Endicott Gulls
+Salisbury Sea Gulls
+Green Bay Phoenix
+Elon Phoenix
+Cumberland Phoenix
+Minnesota United|Minnesota United Loons
+Down East Wood Ducks
+Idaho Falls Chukars
+Trois-Rivieres Aigles
+Staten Island FerryHawks
+Hyannis Harbor Hawks
+Orleans Firebirds
+Savannah Cardinals
+St. Petersburg Cardinals
+Louisville Redbirds
+Springfield Redbirds
+New Jersey Cardinals
+Hamilton Redbirds
+Erie Cardinals
+Brooklyn Eagles
+Houston Eagles
+St. Louis BattleHawks
+Albany Firebirds
+Indiana Firebirds
+Chesapeake Bayhawks
+Baltimore Bayhawks
+Halifax Thunderbirds
+Pericos de Puebla
+Halcones de Xalapa
+Tecolotes de los Dos Laredos
+Halcones Rojos Veracruzanos
+Halcones de Queretaro
+Gavilanes de Matamoros
+Correcaminos UAT
+Buhos de Hermosillo
+Garzas de Plata
+Condores UNAM
+Aguilas Doradas
+Eintracht Frankfurt
+Besiktas
+Fenerbahce
+FC Nantes
+Ascoli Picchio|Ascoli
+PAOK
+Bradford City Bantams|Bradford City
+West Bromwich Albion Throstles|West Brom
+Torquay United Gulls|Torquay United
+Altrincham Robins
+Super Eagles
+Super Falcons
+Golden Eaglets
+Flying Eagles
+Carthage Eagles
+Mali Eagles
+Uganda Cranes
+Crested Cranes
+Togo Sparrow Hawks
+Saudi Arabia Green Falcons|Green Falcons
+Serbia White Eagles|White Eagles
+Moroka Swallows
+Australian Kookaburras|Kookaburras
+NSW Swifts
+Adelaide Thunderbirds
+Queensland Firebirds
+Sunshine Coast Falcons
+Souths Logan Magpies
+Wynnum Manly Seagulls
+Tweed Heads Seagulls
+Townsville Blackhawks
+Port Adelaide Magpies
+Woodville-West Torrens Eagles
+Swan Districts Swans
+West Perth Falcons
+Box Hill Hawks
+Williamstown Seagulls
+Glenorchy Magpies
+Palmerston Magpies
+Wanderers Eagles
+East Coast Eagles
+Illawarra Hawks|Wollongong Hawks
+Hawke's Bay Hawks
+South East Melbourne Phoenix
+Toyama Grouses
+Gunma Crane Thunders
+Fighting Eagles Nagoya
+Changwon LG Sakers
+Fischtown Pinguins
+Heilbronner Falken
+Oji Eagles
+Blackburn Hawks
+Hull Seahawks
+Manchester Phoenix
+Algoma Thunderbirds
+Memorial Sea-Hawks
+Moncton Aigles Bleus
+Langara Falcons
+Kwantlen Eagles
+Humber Hawks
+Fanshawe Falcons
+Conestoga Condors
+King's Eagles
+Nankai Hawks
+Daiei Hawks
+Kokutetsu Swallows
+Binggrae Eagles
+Essex Eagles
+Derbyshire Falcons
+Hampshire Hawks

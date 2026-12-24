@@ -45,3 +45,248 @@ Ambergris
 Mud nest
 Hairball
 Owl pellet
+
+[add]
+Castoreum
+Civet musk|civet
+Hyraceum
+Cochineal
+Kermes
+Tyrian purple
+Sepia
+Squid ink
+Nacre|mother-of-pearl
+Ivory
+Tusk
+Baleen|whalebone
+Tortoiseshell
+Hide
+Pelt
+Eiderdown
+Mohair
+Angora
+Alpaca wool|alpaca fiber
+Llama wool
+Camel hair
+Vicuña wool|vicuna wool
+Qiviut
+Yak wool
+Horsehair
+Pashmina
+Shahtoosh
+Mulberry silk
+Tussar silk
+Eri silk
+Muga silk
+Spider silk
+Sea silk
+Lanolin
+Antler velvet
+Chitin
+Keratin
+Shed antlers|antler sheds
+Cicada shell
+Exuvia|exuviae
+Snakeskin
+Fish scales|scales
+Quills
+Whiskers
+Claws
+Baby teeth
+Shark teeth
+Gastroliths|gizzard stones
+Bezoar
+Coprolite
+Trace fossil
+Dinosaur footprints|fossil footprints
+Dinosaur eggs
+Paw prints
+Tracks
+Snake tracks
+Bird tracks
+Claw marks
+Tooth marks
+Gnaw marks
+Deer rub|buck rub
+Bear tree
+Bark stripping
+Game trail|deer trail
+Cow path
+Elephant path
+Dust bath
+Mud bath
+Ant trail
+Pheromone trail
+Pheromones
+Scent marking
+Urine marking
+Skunk spray
+Hagfish slime
+Mucus cocoon
+Bioluminescence|light
+Bubble net
+Bubble ring
+Spout|whale blow
+Dust cloud
+Methane
+Carbon dioxide
+Body heat
+Sweat
+Tears
+Saliva
+Blood
+Vomit
+Snot
+Fart
+Crop milk|pigeon milk
+Cuckoo spit
+Edible bird's nest
+Bee bread
+Bee pollen
+Manuka honey
+Honeypot
+Lerp
+Bark
+Roar
+Howl
+Purr
+Moo
+Birdsong|bird song
+Chirp
+Croak
+Buzz
+Hiss
+Whale song
+Echolocation clicks|clicks
+Mating call
+Alarm call
+Bivouac
+Ant garden
+Fungus garden
+Termite fungus comb
+Termite cathedral
+Magnetic termite mound
+Crayfish chimney|crawfish chimney
+Mud tube|termite tube
+Caddisfly case|caddis case
+Bagworm case
+Honeycomb worm reef
+Oyster bed
+Mussel bed
+Sponge reef
+Atoll
+Coral island
+Pufferfish sand circle|sand circle
+Termite fishing stick|fishing stick
+Larvacean house
+Gossamer
+Dragline
+Bolas
+Net-casting web
+Tangle web
+Ladder web
+Stabilimentum|web decoration
+Spider retreat
+Egg mass
+Frogspawn|frog spawn
+Toad spawn
+Fish roe|roe
+Spawn
+Mermaid's purse
+Ootheca
+Clutch
+Litter
+Leaf mines
+Beetle galleries|bark beetle galleries
+Bore holes|boreholes
+Woodworm holes
+Gopher mounds
+Termite damage
+Chewed wires
+Nibbled leaves
+Rabbit pellets
+Bird droppings|bird poop
+Horse apples|road apples
+Elephant dung
+Whale poop
+Wombat poop|cube-shaped poop
+Latrine
+Burrow
+Lodge
+Roost
+Rookery
+Heronry
+Redd
+Lamprey nest
+Hornet nest
+Wasp nest
+Ant nest
+Termite nest
+Bluegill bed
+Red coral|precious coral
+Conch pearl
+Melo pearl
+Goat milk
+Sheep milk
+Camel milk
+Donkey milk
+Reindeer milk
+Fish eggs
+Turtle eggs
+Ostrich egg
+Quail egg
+Duck egg
+Goose egg
+Chewed shoes
+Scratched door
+Muddy paw prints
+Holes in the yard|dug-up yard
+Bear scat
+Snake eggs
+Wool fleece|fleece
+Spider egg sac
+Salmon redd
+Beaver canal
+Beaver pond
+Prairie dog town
+Rabbit warren
+Mole run
+Ant highway
+Mouse droppings
+Rat droppings
+Goose poop
+Deer droppings|deer pellets
+Owl castings
+Fur clumps
+Tail feather
+Peacock feather
+Porcupine quill
+Hedgehog spines
+Turtle shell
+Armadillo shell
+Crab shell
+Lobster shell
+Shrimp shell
+Snail shell
+Clam shell
+Oyster shell
+Scallop shell
+Conch shell
+Nautilus shell
+Cowrie shell
+Abalone shell
+Sea urchin test|urchin shell
+Sand dollar
+Coral skeleton
+Whale bones
+Carcass
+Leftover kill|kill
+Food cache|stash
+Acorn stash
+Squirrel stash
+Larder
+Shrike larder
+Woodpecker granary|granary tree
+Acorn granary
+Bowerbird decorations
+Nest lining

@@ -34,3 +34,268 @@ Cape Town City
 Melbourne City
 Mumbai City
 Cork City
+
+
+[add]
+Abingdon Town
+Barton Town
+Barnoldswick Town
+Bottesford Town
+Bourne Town
+Brigg Town
+Brighouse Town
+Carlton Town
+Deal Town
+Diss Town
+Erith Town
+Fakenham Town
+Hailsham Town
+Halstead Town
+Highworth Town
+Hythe Town
+Ilkeston Town
+Littlehampton Town
+Lymington Town
+Newmarket Town
+Oadby Town
+Potters Bar Town
+Romsey Town
+Skegness Town
+Thetford Town
+Wellingborough Town
+Wisbech Town
+Woodbridge Town
+Boston Town
+Stafford Town
+Uttoxeter Town
+Lichfield City
+Alcester Town
+Pershore Town
+Malvern Town
+Bromyard Town
+Lydney Town
+Cinderford Town
+Thornbury Town
+Keynsham Town
+Radstock Town
+Wells City
+Glastonbury Town
+Exmouth Town
+Honiton Town
+Axminster Town
+Sherborne Town
+Gillingham Town
+Shaftesbury Town
+Swanage Town and Herston
+New Milton Town
+Alresford Town
+Petersfield Town
+Steyning Town
+Haywards Heath Town
+Seaford Town
+Uckfield Town
+Sevenoaks Town
+Snodland Town
+Edgware Town
+Hoddesdon Town
+Sawbridgeworth Town
+Stowmarket Town
+Great Yarmouth Town
+Swaffham Town
+Downham Town
+March Town United
+Harleston Town
+Huntingdon Town
+Louth Town
+Horncastle Town
+Guisborough Town
+Northallerton Town
+Knaresborough Town
+Selby Town
+Beverley Town
+Hornsea Town
+Hebburn Town
+Chester-le-Street Town
+Stockton Town
+Carlisle City
+Runcorn Town
+Ashton Town
+Stockport Town
+Middlewich Town
+Shifnal Town
+Bridgnorth Town
+Ludlow Town
+Bewdley Town
+Lye Town
+Cradley Town
+Dudley Town
+Tipton Town
+Melton Town
+Lutterworth Town
+Bicester Town
+Witney Town
+Chipping Norton Town
+Fairford Town
+Corsham Town
+Calne Town
+Devizes Town
+Warminster Town
+Trowbridge Town
+Bradford Town
+Amesbury Town
+Marlborough Town
+Royal Wootton Bassett Town
+Buckingham Town
+Beaconsfield Town
+Reading City
+Thatcham Town
+Camberley Town
+Farnham Town
+Horley Town
+Bodmin Town
+Falmouth Town
+Ivybridge Town
+Portishead Town
+Chipping Sodbury Town
+Leeds City
+Canterbury City
+Ripon City
+City of Liverpool
+Hereford City
+Llanelli Town
+Pontardawe Town
+Pontypridd Town
+Ebbw Vale Town
+Chepstow Town
+Abergavenny Town
+Rhayader Town
+Knighton Town
+Ruthin Town
+Cardigan Town
+Athlone Town
+Longford Town
+Dublin City
+Limerick City
+Kilkenny City
+Lurgan Town
+Brisbane City
+Adelaide City
+Canberra City
+Sydney City
+Wollongong City
+Gold Coast City
+Bankstown City
+Rockdale City Suns
+Bayswater City
+Cockburn City
+Fremantle City
+Mandurah City
+Launceston City
+Devonport City
+Blacktown City
+St George City
+Mount Druitt Town Rangers
+Dandenong City
+Hume City
+Kingston City
+Brunswick City
+Moreland City
+Werribee City
+Campbelltown City
+Playford City
+Moreton City Excelsior
+Penrith City
+Auckland City
+Napier City Rovers
+Waitakere City
+Manukau City
+Lower Hutt City
+Dunedin City Royals
+Tauranga City
+Toronto City
+Kansas City Wizards
+Kansas City Spurs
+Kansas City Attack
+Kansas City Brass
+Sporting Kansas City II
+Orlando City B
+New York City FC II
+Cleveland City Stars
+Harrisburg City Islanders
+Mobile City
+Dallas City
+City SC
+Cape Town All Stars
+Addis Ababa City
+Dire Dawa City
+Hawassa City
+Adama City
+Wolkite City
+Arba Minch City
+Shashemene City
+Bulawayo City
+Mutare City Rovers
+Mbarara City
+Kampala Capital City Authority|kcca|kampala city council
+Ikorodu City
+Chennai City
+Wuhan Three Towns
+Nanjing City
+Tokyo Musashino City
+Gimhae City
+Changwon City
+Mokpo City
+Gangneung City
+Cheongju City
+Kowloon City
+Tainan City
+United City
+Ulaanbaatar City
+Thimphu City
+Lalitpur City
+Biratnagar City
+Phuket City
+Harpenden Town
+Welwyn Garden City
+Letchworth Garden City Eagles
+Hatfield Town
+Ampthill Town
+Flitwick Town
+Milton Keynes City
+Olney Town
+Desborough Town
+Rothwell Town
+Chatteris Town
+Littleport Town
+Brandon Town
+Wells Town
+Cromer Town
+North Walsham Town
+Halesworth Town
+Framlingham Town
+Lydd Town
+Ringwood Town
+Verwood Town
+Reading Town
+Sandhurst Town
+Wallingford Town
+Henley Town
+Kington Town
+Leominster Town
+Wem Town
+Church Stretton Town
+Rochdale Town
+Oldham Town
+Heanor Town
+Arnold Town
+Newark Town
+Dronfield Town
+Alnwick Town
+Blyth Town
+Bilston Town
+Bridgend Town
+Porthcawl Town
+Llangollen Town
+Tredegar Town
+Hitchin Town
+Wolverton Town

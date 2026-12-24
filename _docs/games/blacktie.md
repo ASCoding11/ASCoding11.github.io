@@ -30,6 +30,21 @@ you walked, stops short of anybody's view, waits or comes on one press of Use, a
 her; lost twice, the mission is over) but never hurt; the men after her are `brain`s too until you give them a
 reason to think about you. `m.own` (way, times caught and lost, book, who is down) is all a checkpoint keeps.
 `tests/door-check.js` plays both ways with the controls only (`tests/door-bot.js`).
+In its last stand, while Nora opens the lock, a man with a lamp comes twice to signal to Halcyon's boat (`LAMPS`,
+`lampMan()`): stop him in time (`SIGNAL`: 7 s on Normal) and nothing comes of it; let him finish and three men land, two
+who shoot at you (one on Easy, one more after a second signal) and one for Nora, and whoever takes her must be stopped within 18 s
+instead of 48 (`SHORT`), with no second chance. Never an instant defeat: whoever stays beside her all the time can still win. A man who has
+given up on her does not call her out again for 20 s, so the lock can't be held up for ever.
+
+**Films.** Every story mission opens with a short film that glides into play and closes with a last shot that runs on
+behind the results. `js/cine.js` plays them (its head comment lists everything a shot can have), `js/story.js` says what
+is shown and said, `es.js` has the Spanish. A film runs in the mission's own world, set up but not begun: the game's
+clock, the guards' heads and the mission's checks stand still, and the stage puts everything back when the film ends, is
+skipped or the mission is left, so the mission after it is exactly the one without it. An opening plays by itself only
+the first time a mission is started from the menu, and again from the small Film button on its card; retries, checkpoints
+and `?test` go without. Skip: the button, or Enter, Space, Esc or the pad's A twice. Which openings have been watched is
+a note of its own in the browser (`blacktie:films`); the saved game is not touched. `tests/film-check.js` (`open`,
+`close`, `skip`, `menu`, `fit`) checks all that, that the camera is never inside anything, and that no words overlap.
 
 **Built** on three.js r187 from `/lib/three/r187/` (the r128 layer; colours are authored in sRGB and run through
 `RP.col()`), then `../autores.js`, as plain scripts in `js/` under one namespace `RP` (every feel number is in
@@ -259,18 +274,22 @@ measured with a scripted driver, so play it after changing a number.
 
 **Traffic** (`traffic.js`, missions with `traffic: true`: free roam and mission 3): bystanders' cars drive both ways
 along `RP.map.driveLine` (its points carry the road height as a third number), keeping right, slowing for bends,
-braking and sounding the horn for whatever is in the lane, and overtaking a stopped car; they appear and leave out
-of sight around the player (4/7/10 on Low/Medium/High). F by a slow one pulls the driver out (they run off unhurt,
-keeping their own look) and the car is yours; shooting or ramming a car, or a fight on foot nearby, makes its driver
-pull over to the edge of the road, get out and run, and people on foot jump out of a car's way. `heli.js`: at alert
-level 4 a helicopter comes in from the sea. While you are on foot it goes from one open side of you to the next,
-about 38 m off, where its crew can see you and there is air to fly in (`orbit`: never through rock, and leaves count
-as hiding you); it keeps level with you over the water while you drive the coast road, waits beyond a tunnel, and
-flies gun runs along the road whose line of dust a late swerve gets out of; its door gunner can be shot out of the
-door, and the helicopter shot down. At dusk it carries a searchlight (`searchlight.js`: one moving light that every
-lit material reads, stopped by walls, with the shadows of whoever stands in it). It sweeps round where you were last
-seen; caught in it for a moment you are held, the guards on the ground hear where you are, and only then may the
-gunner fire; under a roof, leaves or smoke for two seconds and it has lost you.
+braking and sounding the horn for whatever is in the lane, and overtaking a stopped car; they appear and leave out of
+sight around the player (4/7/10 on Low/Medium/High). In a bend they steer for a nearer point, or they would cut it
+into the wall. Where their road ends (`TR.len`; mission 3 begins beside the western end) they pull over at the kerb,
+one behind the other, and wait there until nobody has seen them for a while (`toKerb`): keep people posted by the
+coast road off its lanes, or every car waits behind them. `tests/drive-check.js traffic` drives every kind of car both
+ways along the whole road and watches both ends. F by a slow one pulls the driver out (they run off unhurt, keeping
+their own look) and the car is yours; shooting or ramming a car, or a fight on foot nearby, makes its driver pull over
+to the edge of the road, get out and run, and people on foot jump out of a car's way. `heli.js`: at alert level 4 a
+helicopter comes in from the sea. While you are on foot it goes from one open side of you to the next, about 38 m off,
+where its crew can see you and there is air to fly in (`orbit`: never through rock, and leaves count as hiding you);
+it keeps level with you over the water while you drive the coast road, waits beyond a tunnel, and flies gun runs along
+the road whose line of dust a late swerve gets out of; its door gunner can be shot out of the door, and the helicopter
+shot down. At dusk it carries a searchlight (`searchlight.js`: one moving light that every lit material reads, stopped
+by walls, with the shadows of whoever stands in it). It sweeps round where you were last seen; caught in it for a
+moment you are held, the guards on the ground hear where you are, and only then may the gunner fire; under a roof,
+leaves or smoke for two seconds and it has lost you.
 
 **Content:** fights are only against the Halcyon Group's armed guards; there is no police: an alert level (five
 tiers, radio chatter, reinforcements, a search circle on the minimap, the helicopter) replaces a wanted level and
@@ -279,8 +298,8 @@ whoever comes between the camera and you dissolves, as leaves, awnings and lamp 
 setting is turned on (off by default; hits show dust). A content note shows on first open (`blacktie:note`).
 
 **Saving:** `localStorage` `blacktie:save` =
-`{v: 1, done: {missionId: {done, best (s), ghost}}, goals: {missionId: [goal ids]}}` (`goals` is optional; bump `v`
-and migrate in `js/core.js` if the shape changes) and `blacktie:settings` (quality, targeting mode, difficulty, look
+`{v: 1, done: {missionId: {done, best (s), ghost}}, goals: {missionId: [goal ids]}}` (`goals` is optional, and so is
+`day: {last: 'YYYY-MM-DD', row, n}`, the assignment of the day; bump `v` and migrate in `js/core.js` if the shape changes) and `blacktie:settings` (quality, targeting mode, difficulty, look
 speed (`sens`, and `aimSens` while aiming), FOV, volume, invert, subtitles, camera shake, vibration, blood). Nothing
 goes to Firebase except the Back Room's shared play-time counter (`stats.js`, `data-game="blacktie"`). Multiplayer
 is not in: each person sits behind one entity interface (`RP.G.ents`), so later co-op can add a remote player drawn
@@ -461,7 +480,8 @@ busiest views draw about 140 calls and 300k triangles, the middle one of each mi
 there: every kind of scenery is one mesh for the whole map, of which only the 32 m pieces in the picture are drawn
 (`B.low` in `build.js`; pieces that don't lie side by side go out as one multi-draw, which counts as one call though
 the graphics driver still handles each), small things are built from plainer shapes (`B.lite`: fewer sides, no backs
-nobody sees), rocks are a step coarser and people change to their simpler bodies sooner, a pickup is one mesh and
+nobody sees), rocks are a step coarser, people change to their simpler bodies sooner and of a crowd only the nearest two
+are drawn in full (`full` in `RP.QUALITY`; five on Medium, all on High), a pickup is one mesh and
 its ring one pass (`items.js`), guns and pickups have one-mesh far versions (`RP.farMesh` in `core.js`, a box per
 part for the farthest guns), cars and boats plain far shapes (`C.far` in `cars.js`), and what is small is hidden
 past the draw range. Low may change only shapes: never how many random numbers a builder uses up, nor where anything
@@ -565,6 +585,24 @@ when `more` is set). A wrecked car or launch ends a driving job with its own scr
 the launch waiting there is wrecked, and traffic nudged in a job drives on instead of being left in the lane.
 Clearing free roam is saved too, and its results, like the last mission's, lead to the jobs. `RP.Audio.hold`
 silences everything while paused, on the title and in a hidden tab.
+
+The title and the missions page show one total, goals and medals (`RP.Goals.total()`: every extra goal, and one to three
+for each job's medal). It is only read from the save, nothing new is kept.
+
+**The assignment of the day** (`js/day.js`, `PLAN`): the first card on the missions page, one mission or job and one way
+to do it (an extra goal, or silver or better in a job), the same for everybody that day by the player's own clock.
+Nothing is fetched and nothing is chance: the ten places take turns, each time round with another of their ways. It is
+done when a run of that mission begun that day is finished with the thing done in that same run, however long ago the
+goal itself was earned (`RP.Goals.did`; a checkpoint remembers it as `goals.did`, and the day as `day`, so a run that goes
+past midnight still counts for the day it began on). The card and the results show it with
+the days in a row. It gives no look and does not count in the total. `tests/day-check.js`.
+
+The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
+gate (`gateman()` in `js/missions.js`) walks a short beat, turns his back on the steps for about 25 s and does not
+turn round on somebody sneaking up behind him (14 s at most, not on Hard); the radio names him before you can reach
+him, and says why if he sees you. In Saint's Square you take cover beside the archway once before the first shot;
+whoever walks past it isn't held up. Off Hard its second and third fights have one easier man each, two men firing at
+a time and worse aim. In free roam nobody sees you from afar until you set off.
 
 **The full map** (`js/map.js`, `RP.Map`): M, a tap on the small map on a phone (`#tMap` lies over it) or Map in the
 pause menu; `openMap` in `main.js` stops the game behind it. It is drawn from the small map's own shapes

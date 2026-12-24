@@ -43,3 +43,34 @@ Duel
 The Sugarland Express
 Young Sherlock Holmes
 The Fabelmans
+
+[add]
+Schindler's List|schindlers list
+Saving Private Ryan
+A.I. Artificial Intelligence|ai artificial intelligence|a.i.|artificial intelligence
+Munich
+Poltergeist
+I Wanna Hold Your Hand
+Flags of Our Fathers
+Letters from Iwo Jima
+The Lovely Bones|lovely bones
+Hereafter
+True Grit
+Men in Black: International|men in black international
+Transformers One
+Something Evil
+Firelight
+Amblin'|amblin
+Savage
+Night Gallery
+The Last Days|last days
+Tiny Toon Adventures: How I Spent My Vacation|how i spent my vacation
+Wakko's Wish|wakkos wish
+Body Heat
+Mishima: A Life in Four Chapters|mishima
+Captain EO
+Electronic Labyrinth: THX 1138 4EB|electronic labyrinth
+Young Indiana Jones and the Treasure of the Peacock's Eye|treasure of the peacocks eye
+Young Indiana Jones and the Attack of the Hawkmen|attack of the hawkmen
+Young Indiana Jones: Travels with Father|travels with father
+Young Indiana Jones and the Hollywood Follies|hollywood follies

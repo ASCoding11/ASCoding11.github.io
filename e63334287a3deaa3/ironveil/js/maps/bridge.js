@@ -186,7 +186,7 @@
         void was; st.endT -= dt; if (st.endT <= 0 && P.alive) M.complete(); }
       // --- mortar bombs: a thump in the west, then the bomb lands where you were standing
       for (let i = shells.length - 1; i >= 0; i--) { const s = shells[i]; s.t -= dt;
-        if (s.t <= 0) { shells.splice(i, 1); MO.fx.explosion(s.x, 0.3, s.z, 0.9); A.play('explosion', { x: s.x, y: 1, z: s.z, vol: 1 }); const d = Math.hypot(s.x - P.pos.x, s.z - P.pos.z); if (d < 6.5) P.damage(50 * (1 - d / 6.5), s.x, s.z); } }
+        if (s.t <= 0) { shells.splice(i, 1); MO.fx.explosion(s.x, 0.3, s.z, 0.9); A.play('explosion', { x: s.x, y: 1, z: s.z, vol: 1 }); const d = Math.hypot(s.x - P.pos.x, s.z - P.pos.z); if (d < 6.5) P.damage(50 * (1 - d / 6.5), s.x, s.z, 'mortar'); } }
     },
     ambient: (M, dt) => {      // the wheel turns in the race; mist drifts on the river
       const L = MO.level, P = MO.player, g = L.mgw.s; L.wheel.rotation.x += dt * 0.55;

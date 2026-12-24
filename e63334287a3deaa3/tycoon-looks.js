@@ -20,6 +20,7 @@
  *       apply gets { slot: look or null } whenever what is worn changes, trying on included, and draws it.
  *       clear: two selectors for what the "Trying on" bar must not cover (place below): a, the controls and buttons, never;
  *       b, words on the screen, whenever there is room for that.
+ *   a slot may have a fourth thing, its own words for the buttons (the Garage's car: word() below)
  *   TycoonLooks.wear(id) / .takeOff(slot) / .tryOn(id) / .stopTry() / .worn() / .owns(id)
  *
  * What is worn, and which looks were earned while they could be, are kept in this browser: localStorage 'tycoonlooks:v1'
@@ -62,6 +63,8 @@
   }
   function stopTry(quiet) { if (!trying) return; trying = ''; clearTimeout(tryT); if (bar) { bar.remove(); bar = null; clearInterval(placeT); } if (!quiet) apply(); }
   function swatch(l, cls) { return '<i class="' + (cls || 'tl-sw') + '" style="background:linear-gradient(135deg,' + l.c[0] + ' 0 50%,' + l.c[1] + ' 50%)">' + H.svg(slotOf(l)[2], 'tl-ic') + '</i>'; }
+  // a button's word: a slot may have its own (a car is not worn), as the fourth thing in its row: { 'Wear': 'Bring it here' }
+  function word(l, k) { var m = slotOf(l)[3]; return H.L(m && m[k] || k); }
   function slotOf(l) { return R.slots.filter(function (s) { return s[0] === l.slot; })[0]; }
   function drawBar() {
     var l = BY[trying], L = H.L, e = H.esc; css();
@@ -78,8 +81,8 @@
       });
     }
     var o = odds(l), mine = owns(l.id);
-    bar.innerHTML = swatch(l) + '<span><small>' + e(L(mine ? 'Wearing' : 'Trying on')) + '</small><b>' + e(L(l.name)) + '</b></span>' +
-      (mine ? '<button type="button" class="tl-b" data-t="wear">' + e(L('Keep it on')) + '</button>'
+    bar.innerHTML = swatch(l) + '<span><small>' + e(word(l, mine ? 'Wearing' : 'Trying on')) + '</small><b>' + e(L(l.name)) + '</b></span>' +
+      (mine ? '<button type="button" class="tl-b" data-t="wear">' + e(word(l, 'Keep it on')) + '</button>'
         : o ? '<button type="button" class="tl-b" data-t="drop">' + e(L('{p}% in drops', { p: o.pct })) + '</button>' : '') +
       '<button type="button" class="tl-b alt" data-t="shop">' + e(L('Shop')) + '</button>' + '<button type="button" class="tl-x" data-t="x" aria-label="' + e(L('Take it off')) + '">&times;</button>'; place(true);
   }
@@ -142,8 +145,8 @@
         var mine = owns(l.id), on = w[l.slot] === l, o = odds(l), i = item(l), k = l.id;
         h += '<div class="tl-it' + (on ? ' on' : '') + '" data-sec="look:' + k + '">' + swatch(l) + '<div><b>' + e(L(l.name)) + '</b><small class="tl-r ' + (i ? i.rarity : '') + '">' + e(L(i ? i.rarity.charAt(0).toUpperCase() + i.rarity.slice(1) : '')) + '</small>' +
           '<small>' + e(L(l.desc)) + '</small><div class="tl-row">' +
-          (mine ? '<button type="button" class="ts-b' + (on ? ' own' : '') + '" data-a="look" data-v="' + (on ? 'off' : 'wear') + '" data-k="' + k + '">' + e(L(on ? 'Take off' : 'Wear')) + '</button>'
-            : '<button type="button" class="ts-b alt" data-a="look" data-v="try" data-k="' + k + '">' + e(L('Try on')) + '</button>' +
+          (mine ? '<button type="button" class="ts-b' + (on ? ' own' : '') + '" data-a="look" data-v="' + (on ? 'off' : 'wear') + '" data-k="' + k + '">' + e(word(l, on ? 'Take off' : 'Wear')) + '</button>'
+            : '<button type="button" class="ts-b alt" data-a="look" data-v="try" data-k="' + k + '">' + e(word(l, 'Try on')) + '</button>' +
               (o ? '<button type="button" class="ts-b" data-a="look" data-v="drop" data-k="' + k + '"' + (busy ? ' disabled' : '') + '>' + e(L('{p}% in drops', { p: o.pct })) + '</button>' : '')) +
           '</div></div></div>';
       });

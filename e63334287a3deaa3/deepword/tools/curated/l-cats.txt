@@ -330,6 +330,113 @@ Si-Rex
 Selkirk Straight
 German Angora
 
+# Third pass: breed varieties and older or regional breed names people give as breeds.
+Oriental longhair|oriental long hair|mandarin cat
+Blue Persian
+Silver Persian
+Cream Persian
+White Persian
+Black Persian
+Red Persian
+Tabby Persian
+Smoke Persian
+Bicolor Persian
+Calico Persian
+Golden chinchilla
+Shaded silver
+Ruddy Abyssinian|usual abyssinian
+Sorrel Abyssinian|red abyssinian
+Blue Abyssinian
+Fawn Abyssinian
+Silver Abyssinian
+Charcoal Bengal
+Blue Bengal
+Brown Bengal
+Rosetted Bengal
+Blue British Shorthair|british blue
+Lilac British Shorthair
+Golden British Shorthair|golden british
+Silver tabby British Shorthair|silver british shorthair
+Cinnamon British Shorthair
+Colourpoint British Shorthair|colorpoint british shorthair
+Black British Shorthair
+White British Shorthair
+Applehead Siamese|apple head siamese|traditional siamese|old style siamese
+Wichien Maat|wichienmaat|vichien mas
+Frost point|frost point siamese
+Caramel point
+Apricot point
+Seal point Ragdoll
+Blue Ragdoll
+Lilac Ragdoll
+Bicolor Ragdoll
+Blue mitted Ragdoll
+Flame point Ragdoll
+Champagne Burmese
+Platinum Burmese
+Blue Burmese
+Brown Burmese
+Cream tabby
+Blue tabby
+Patched tabby
+Tabby and white
+Shell cameo
+Shaded cameo
+Tipped
+Particolor|parti color
+Rumpy riser|rumpy-riser
+Stumpy|stumpy manx
+Longy|longy manx
+Sacred cat of Burma|sacred birman
+Foreign blue
+Foreign lilac
+Foreign black
+Canadian Sphynx|canadian hairless
+Don Sphynx|don hairless
+Siberian forest cat
+Li Hua|li hua mao|chinese li hua
+Levkoy
+Siamese Balinese
+Lilac Burmese
+Chocolate Burmese
+Cream Burmese
+Red Burmese
+Seal point Birman
+Blue point Birman
+Silver Siberian
+Golden Siberian
+Blue Exotic
+Red Exotic
+Snowshoe Siamese
+Bombay black panther
+Silver Persian chinchilla
+Golden Persian chinchilla
+Blue Point Himalayan
+Seal Point Himalayan
+Flame point Himalayan
+Chocolate Persian
+Lilac Persian
+Ticked Abyssinian
+Blue Tonkinese
+Champagne Tonkinese
+Platinum Tonkinese
+Natural mink Tonkinese
+Ebony Oriental
+Havana Oriental
+Cinnamon Oriental
+Fawn Oriental
+Oriental tabby
+Oriental shaded
+Oriental smoke
+Silver Egyptian Mau
+Bronze Egyptian Mau
+Smoke Egyptian Mau
+Blue Korat
+Cream Devon Rex
+Silver Ocicat
+Tawny Ocicat
+Chocolate Ocicat
+
 [drop]
 # Not breeds.
 Squitten

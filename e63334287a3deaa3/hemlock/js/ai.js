@@ -61,6 +61,7 @@
   function letBe(c, o, d, t) {
     if (o.ai || !o.isChar || (c.lastHitBy === o.id && HK.now() - c.lastHitT < 8000)) return false;
     if (t < lv().leave) return true;
+    if (o.freed && HK.now() < o.freed[c.id]) return false;       // (called: match.js, crows)
     if (!(AI.gentle(c) > 0) && !lv().fair) return false;
     if (d > 3.5 && (t < (AI.gentle(c) > 0 ? 60 : lv().fair) || (o.lastHitBy !== c.id && HK.now() - o.lastHitT < 15000))) return true;
     if (d > 2.5) for (const p of HK.Match.chars) if (p !== c && p.alive && p.ai && p.ai.target === o && p.ai.state === 'fight' && dist2(p, o) < 6) return true;
@@ -261,7 +262,7 @@
       else return;
     }
     // (one who keeps to the water doesn't follow anyone away from it, unless there is nowhere else to be)
-    if (tgt && tgt.isChar && kind(c) === 'wader' && zone.r > 60 && td > 4 && M.aliveCount() > 3) { const s = shore(c.pos.x, c.pos.z); if (s && s.d > LEASH && s.d < LEASH + 45) { ai.target = tgt = null; td = 1e9; if (ai.state === 'fight') { ai.state = 'roam'; ai.hasGoal = false; } } }
+    if (tgt && tgt.isChar && kind(c) === 'wader' && zone.r > 60 && td > 4 && M.aliveCount() > 3 && !(tgt.freed && HK.now() < tgt.freed[c.id])) { const s = shore(c.pos.x, c.pos.z); if (s && s.d > LEASH && s.d < LEASH + 45) { ai.target = tgt = null; td = 1e9; if (ai.state === 'fight') { ai.state = 'roam'; ai.hasGoal = false; } } }
     // don't follow anyone out into the fog
     if (tgt && Math.hypot(tgt.pos.x - zone.x, tgt.pos.z - zone.z) > zone.r - 2 && td > 3) { ai.target = tgt = null; td = 1e9; }
     // a pack (or a boar) on my heels and a tree close by: up it, out of their reach
@@ -360,7 +361,7 @@
     // quiet moment: patch up, eat, sleep
     if (c.act.type === 'idle' && (!tgt || td > 30)) {
       if (tend(c)) return;
-      if (night && c.rest < 38 && !tgt && c.grounded && t > 30 && !mustMove && (zone.nextIn > 70 || dz1 < zone.nr - 12)) {
+      if (night && c.rest < 38 && !tgt && !M.chars.some(o => o.called && o.called.includes(c.id)) && c.grounded && t > 30 && !mustMove && (zone.nextIn > 70 || dz1 < zone.nr - 12)) {
         // safer up a tree, out of the wolves' reach, if there is one near
         const tr = treeOk && !c.onPlat && c.stamina > 30 && M.aliveCount() > 3 && W.nearestTree(c.pos.x, c.pos.z, 22);
         if (tr && tr.perchY - tr.y > 2 && !HK.Arena.unsafe(tr.x, tr.z, t, 4)) { ai.state = 'tree'; ai.tree = tr; ai.treeAt = t; ai.treeWhy = 'sleep'; ai.item = null; ai.hasGoal = false; return; }
@@ -383,6 +384,19 @@
     // heading inside the fog wall: keep going until well inside, not just over the line
     if (mustMove) ai.toWall = true; else if (dz1 < zone.nr * 0.72 || zone.nr > 290) ai.toWall = false;
     if (ai.toWall) { goIn(); return; }
+    // crows over somebody who has stayed too long in one place (match.js): go and look, before
+    // any crate, find or bush
+    const cry = M.chars.find(o => o.called && o.alive && o.called.includes(c.id) && Math.hypot(o.pos.x - zone.nx, o.pos.z - zone.nz) < zone.nr);
+    if (cry && (ai.state !== 'roam' || ai.cry !== cry.id || HK.Arena.unsafe(ai.gx, ai.gz, t, 3) || !ai.hasGoal || Math.hypot(ai.gx - c.pos.x, ai.gz - c.pos.z) < 2)) {
+      // (right up to them, or as near as is dry and out of danger; nowhere at all, and they go about their own business)
+      ai.cry = null;
+      for (let k = 0; k < 12 && !ai.cry; k++) {
+        const a = Math.random() * 6.283, d = Math.random() * 3 + k, x = cry.pos.x + Math.cos(a) * d, z = cry.pos.z + Math.sin(a) * d;
+        if (W.h(x, z) < 0.45 || HK.Arena.unsafe(x, z, t, 3)) continue;
+        ai.state = 'roam'; ai.cry = cry.id; ai.gx = x; ai.gz = z; ai.hasGoal = true; ai.item = null;
+      }
+    }
+    if (!cry) ai.cry = null; else if (ai.cry) return;
     // a supply crate on its way down not far off (arena.js): be there when it opens, unless too hurt (or too timid) to
     // fight for it. Waiting a few steps off until it lands; once it is down, what it threw out is ordinary loot.
     const keeps = kind(c) === 'keeper', gift = HK.Arena.gift(c.pos.x, c.pos.z, t, keeps ? 90 : 30);
@@ -835,7 +849,7 @@
     if (a.kind === 'deer') { ai.state = 'flee'; ai.t = 7; ai.target = by; }
     else if (a.kind === 'wolf' && a.hp < 16) { ai.state = 'flee'; ai.t = 9; ai.target = by; }
     else if (by && by.isChar) {
-      ai.target = by; ai.state = a.kind === 'boar' ? 'alert' : 'chase'; ai.t = 0.4; ai.chaseT = 25;
+      ai.target = by; ai.state = a.kind === 'boar' ? 'alert' : 'chase'; ai.t = 0.4; ai.chaseT = 25; ai.runs = 0; ai.calm = 0;
       if (a.kind !== 'boar') for (const o of M.animals) if (o !== a && o.alive && o.ai.pack === ai.pack && o.ai.state === 'roam') { o.ai.target = by; o.ai.state = 'chase'; o.ai.chaseT = 22; }
     }
   };
@@ -864,9 +878,10 @@
     }
     if (a.kind === 'boar') {
       if (ai.state === 'roam') {
-        const c = nearestChar(a, 11, true);
-        if (c) { ai.target = c; ai.state = 'alert'; ai.t = 1; HK.emit('sfx', 'grunt', a.pos.x, a.pos.y, a.pos.z); }
-        else wander(a, dt, k.walk);
+        if (ai.calm > 0) ai.calm -= dt;
+        const c = ai.calm > 0 ? null : nearestChar(a, 11, true);
+        if (c) { ai.target = c; ai.runs = 0; ai.state = 'alert'; ai.t = 1; HK.emit('sfx', 'grunt', a.pos.x, a.pos.y, a.pos.z); }
+        else wander(a, dt, ai.calm > 12 ? 3.6 : k.walk);
       } else if (ai.state === 'alert') {
         if (!tg || !tg.alive || dist2(a, tg) > 20 || !reachable(tg)) { ai.state = 'roam'; ai.target = null; return; }
         moveAnimal(a, Math.atan2(tg.pos.x - a.pos.x, tg.pos.z - a.pos.z), 0, dt);
@@ -883,11 +898,14 @@
           const dx = c.pos.x - a.pos.x, dz = c.pos.z - a.pos.z, d = Math.hypot(dx, dz);
           if (d < 1.15 && Math.abs(HK.angDiff(Math.atan2(dx, dz), a.yaw)) < 1.1) { ai.hitDone = true; a.biteK = 1; bite(a, c, k.dmg, true); break; }
         }
-        if (ai.t <= 0 || (ai.hitDone && ai.t < 1.6)) { ai.state = 'rest'; ai.t = 1.6; }
+        if (ai.t <= 0 || (ai.hitDone && ai.t < 1.6)) { ai.state = 'rest'; ai.t = 1.6; ai.runs = (ai.runs || 0) + 1; }
       } else if (ai.state === 'rest') {
         moveAnimal(a, a.yaw, 0, dt);
         ai.t -= dt;
-        if (ai.t <= 0) ai.state = tg && tg.alive && dist2(a, tg) < 16 && reachable(tg) ? 'alert' : 'roam', ai.t = 0.7;
+        // two charges, and it has made its point: it goes off and leaves people be for a while. A blow brings it back (the
+        // hurt above starts the count again), so whoever hunts one still has a fight
+        if (ai.t <= 0 && ai.runs >= 2) { const w = tg ? Math.atan2(a.pos.x - tg.pos.x, a.pos.z - tg.pos.z) : a.yaw; ai.state = 'roam'; ai.target = null; ai.calm = 20; ai.hx = ai.gx = a.pos.x + Math.sin(w) * 28; ai.hz = ai.gz = a.pos.z + Math.cos(w) * 28; ai.idle = 0; ai.t = 9; }
+        else if (ai.t <= 0) ai.state = tg && tg.alive && dist2(a, tg) < 16 && reachable(tg) ? 'alert' : 'roam', ai.t = 0.7;
       } else ai.state = 'roam';
       return;
     }

@@ -38,3 +38,300 @@ Charlie the Tuna
 Billiken
 Benny Beaver
 McGruff the Crime Dog
+
+[add]
+Coco the monkey
+Crunch Berry Beast
+Jean LaFoote
+Chip the Cookie Hound
+Freakies
+Fruit Brute
+Fruity Yummy Mummy
+Fred Flintstone Fruity Pebbles|fred and barney
+Barney Rubble
+Linus the Lionhearted
+Sugar Pops Pete
+Coco Pops Coco|coco monkey
+Sir Grapefellow
+Baron Von Redberry
+King Vitaman
+Quisp
+Quake
+Smaxey the seal
+Honey Monster
+Apple Jacks Cinnamon and Bad Apple|cinnamon and bad apple
+Raisin Bran Sunny|sunny the sun
+Colonel Sanders
+Jack Box|jack in the box
+Little Miss Sunbeam
+Spuds MacKenzie
+Budweiser Clydesdales
+Budweiser frogs
+Mr Owl
+Morris the Cat
+Mr Six
+Jolly Green Giant Sprout|sprout
+Captain Morgan
+Johnnie Walker striding man
+Allstate Mayhem|mayhem
+Progressive Flo|flo
+Jake from State Farm
+Erin Esurance
+Maxwell the pig
+Doug and Limu|limu emu
+Mr Monopoly|rich uncle pennybags
+Betty Crocker
+Gerber baby
+Coppertone girl
+King Ding Dong
+Hawaiian Punch Punchy|punchy
+Frito Bandito
+Mr Salty
+M&M Red|red m and m
+Yellow M&M|yellow m and m
+Green M&M|green m and m
+Mrs Butterworth
+Orville Redenbacher
+Starbucks Siren|starbucks mermaid
+Taco Bell Gidget|gidget
+Carl's Jr Happy Star|happy star
+Jollibee
+Glico Running Man|glico man
+Kewpie doll|kewpie
+Domo
+Gudetama
+Hello Kitty
+My Melody
+Kuromi
+Pompompurin
+Keroppi
+Pochacco
+Little Twin Stars
+Chococat
+Funassyi
+Hikonyan
+Sento-kun
+Barysan
+Gachapin
+Mukku
+Elmer the Bull|elmer
+Hamm's Bear
+Pudsey Bear
+Tetley Tea Folk
+PG Tips monkey
+Captain Birdseye
+Bertie Bassett
+Churchill dog|churchill
+Compare the Meerkat|aleksandr orlov
+Sergei the meerkat
+Andrex puppy
+Dulux dog
+Cadbury Caramel Bunny
+Milky Bar Kid
+Bisto Kids
+Mr Muscle
+Toilet Duck
+Mr Sheen
+Ready Brek man|ready brek glow
+Champ the horse|champ
+Mavs Man
+Sir CC
+Boomer the panther|boomer
+Bowser the pacers dog|bowser
+Rumble the Bison
+Spurs Coyote|the coyote
+G-Man
+Tessie
+Gapper
+Rosie Red
+Slider
+Paws
+Orbit
+Rally Monkey
+DJ Kitty
+Ace the blue jay
+Junior the blue jay
+Swagger
+Toro
+Blue the colt
+Sir Saint
+Boom the seahawk
+Bernie the St Bernard
+Al the Octopus
+Hunter the lynx
+Stanley C Panther
+Bailey the lion
+Louie the bear
+Mr Wuf
+Ms Wuf
+Rameses
+Mr Commodore
+Cosmo the Cougar
+Smokey the Tennessee hound
+Herbie Husker
+Lil Red
+Monte the grizzly
+Bully the bulldog
+Tusk the hog
+Scratch the wildcat
+Ramblin Wreck
+Hook 'Em
+Peruna
+Sammy Bearkat
+Scrappy the eagle
+Wolfie
+Hey Reb
+Tony the Landshark
+Colonel Reb
+Josie Bruin
+Cowboy Joe
+Lobo Louie
+Lobo Lucy
+Rufus the Bobcat
+Sammy the Slug
+Rocky the Bull
+Knightro
+PeeDee the Pirate
+Gus the Gorilla
+Boilermaker Special
+Wilma Wildcat
+Baby Jay
+Chip the buffalo
+Thundar
+Blue the bulldog
+Scarlet Knight
+King Triton
+Peter the Anteater
+Izzy
+Syd the platypus
+Millie the echidna
+Athena and Phevos
+Beibei
+Jingjing
+Huanhuan
+Yingying
+Nini
+Someity
+Sam the Olympic Eagle
+Hidy
+Vucko
+Roni the raccoon
+Magique
+Haakon and Kristin
+Snowlets
+Powder the hare
+Copper the coyote
+Neve and Gliz
+Bely Mishka
+Zaika
+Bandabi
+Shuey Rhon Rhon
+Milo and Tina
+Juanito
+Gauchito
+Naranjito
+Pique the pepper
+Ciao
+Striker the dog
+Ato Kaz and Nik
+Goleo
+Fuleco
+Zabivaka
+Super Victor
+Skillzy
+Albart
+Pioneer
+Ranger
+Comet
+Hurricane
+Tornado
+Cyclone
+Lumberjack
+Miner
+Saint
+Cavalier
+Highlander
+Bearcat
+Golden Eagle
+Boilermaker
+Cornhusker
+Hoosier
+Sooner
+Tar Heel
+Volunteer
+Aggie
+Flame
+Musketeer
+Explorer
+Golden Bear
+Red Raider
+Jayhawk
+Hawkeye
+Gael
+Friar
+Hoya
+Retriever
+Anteater
+Gaucho
+Matador
+Roadrunner
+Kangaroo
+Zip
+Sycamore
+Saluki
+Leatherneck
+Redhawk
+Shocker
+Bearkat
+Lancer
+Norseman
+Spider
+Stag
+Paladin
+Pelican
+Moose
+Lynx
+Fox
+Elk
+Antelope
+Thundering Herd
+Hilltopper
+Keydet
+Blue Hen
+Jasper
+Mountain Lion
+Puma
+Tiger shark
+Grizzly
+Polar bear
+Timberwolf
+Hound
+Lobo
+Mammoth
+Dinosaur
+Ghost
+Golden Knight
+Seagull
+Sailor
+Mariner
+Clipper
+Steamer
+Trailblazer
+Dragonfly
+Firebird
+Thunder
+Storm
+Lightning
+Blizzard
+Avalanche
+Flyer
+Jet
+Charger
+Colt
+Stallion
+Pony
+Camel
+Llama
+Kiwi
+Platypus
+Koala

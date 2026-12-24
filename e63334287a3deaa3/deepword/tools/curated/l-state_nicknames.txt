@@ -140,6 +140,21 @@ Evergreen State|Chinook State|Green Tree State
 Mountain State|Mountaineer State|Panhandle State|Almost Heaven|Wild and Wonderful
 Badger State|Dairy State|Dairyland|Cheese State
 Equality State|Equality|Cowboy|Big Wyoming|Suffrage State
+Yellowhammer State|Heart of Dixie|Camellia State|Lizard State
+Bluegrass State|Corn-cracker State|Dark and Bloody Ground|Tobacco State
+Peach State|Cracker State
+Pelican State|Child of the Mississippi|Fisherman's Paradise
+Tar Heel State|Old North State
+Badger State|America's Dairyland
+Sunshine State|Flower State|Gulf State
+Old Dominion|Old Dominion State
+Big Sky Country|Stub-toe State
+Silver State|Mining State
+Keystone State|Quaker State
+Beaver State|Hard-case State
+Pine Tree State|Vacationland|Old Dirigo State
+Magnolia State|Mud-cat State|Eagle State|Border-eagle State
+Cornhusker State|Bugeating State
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

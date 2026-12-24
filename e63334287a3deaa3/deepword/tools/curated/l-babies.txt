@@ -499,6 +499,18 @@ day old chick
 started pullet
 point of lay pullet
 
+# Third pass: more real words for the young.
+Lambling
+Guga
+Tinker
+Howlet
+Spanworm
+Slug caterpillar
+Spittlebug
+Grubworm
+Seed oyster
+Seed mussel
+Post-smolt|post smolt|postsmolt
 [drop]
 
 [show]

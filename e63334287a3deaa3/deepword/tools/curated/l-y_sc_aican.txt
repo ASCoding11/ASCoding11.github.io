@@ -45,3 +45,757 @@ turn your lights on
 finish your sentence
 name a pet
 block spam
+
+[add]
+Write songs
+Compose music|compose
+Make art|create art
+Paint pictures|paint
+Generate images|make images|make pictures
+Make a picture of you
+Sketch
+Color in drawings
+Animate
+Make animations
+Make 3D models
+Design characters
+Make avatars
+Make a profile picture
+Age a photo
+Make you look old
+Swap faces|face swap
+Restore old photos
+Colorize old photos
+Fix blurry photos|sharpen photos
+Upscale images
+Remove objects from photos
+Erase people from photos
+Expand a photo
+Retouch photos
+Crop photos
+Sort photos
+Find photos of a person
+Search your photos
+Make a slideshow
+Make a photo album
+Make a collage
+Write a blog post
+Write articles
+Write news stories
+Write headlines
+Write ads
+Write slogans
+Write product descriptions
+Write a resume
+Write a thank you note
+Write a birthday message
+Write a card
+Write a love letter
+Write a toast
+Write a eulogy
+Write jokes
+Write a joke
+Write a comic
+Write a novel
+Write a play
+Write a screenplay
+Write a movie
+Write a TV show
+Write fan fiction
+Write a haiku
+Write a limerick
+Write a sonnet
+Write a song for your mom
+Write a bedtime story
+Tell a bedtime story
+Tell stories
+Make up a story
+Write recipes|make recipes
+Suggest recipes
+Plan dinner
+Make a grocery list
+Count your steps
+Write a summary|summarise
+Summarize a book
+Summarize a video
+Summarize a meeting
+Take meeting notes
+Write meeting minutes
+Make a to do list
+Organize your notes
+Organize your files
+Sort your email
+Answer emails
+Reply to texts
+Write texts
+Autocorrect
+Predict the next word|predictive text
+Autocomplete
+Fix grammar|check grammar
+Rewrite sentences
+Paraphrase
+Make writing simpler
+Make writing fancier
+Change the tone of a text
+Translate a menu
+Translate signs
+Translate speech
+Translate in real time|live translation
+Interpret
+Dub videos
+Dub movies
+Make subtitles
+Lip sync
+Read lips
+Read handwriting
+Read signs
+Read documents
+Scan documents
+Fill in forms
+Read receipts
+Track your spending
+Make a budget
+Give money advice
+Invest money
+Trade stocks
+Detect fraud
+Approve loans
+Check credit scores
+Price things
+Set prices
+Predict prices
+Predict the weather|forecast the weather
+Predict earthquakes
+Predict floods
+Predict traffic
+Predict sales
+Predict diseases
+Predict the future
+Diagnose diseases
+Spot cancer
+Detect cancer
+Read X-rays
+Read MRI scans
+Read eye scans
+Find tumors
+Spot skin cancer
+Check your heart|read heartbeats
+Spot strokes
+Detect diabetes
+Design drugs
+Find new antibiotics
+Discover new materials
+Design proteins
+Read DNA
+Edit genes
+Answer medical questions
+Book appointments
+Make reservations
+Book flights
+Book a hotel
+Order food
+Order pizza
+Order a taxi
+Order groceries
+Shop online
+Compare prices
+Find deals
+Find coupons
+Write reviews
+Read reviews
+Fake reviews
+Answer customer service calls|customer service
+Run a chatbot
+Be a chatbot
+Be a virtual assistant
+Be a friend
+Keep you company
+Be a tutor|tutor
+Be a therapist
+Be a coach
+Be a pen pal
+Pretend to be a character
+Talk like a pirate
+Do impressions
+Copy someone's voice|clone a voice
+Clone your voice
+Copy an art style
+Copy handwriting
+Sing songs
+Make a podcast
+Host a podcast
+Read the news
+Be a news anchor
+Be a DJ
+Make playlists
+Recommend songs|suggest music
+Recommend books
+Recommend shows
+Recommend products
+Recommend videos
+Recommend restaurants
+Recommend games
+Pick a movie
+Pick a restaurant
+Find a recipe
+Find a job
+Screen job applications
+Interview people
+Write job ads
+Hire people
+Fire people
+Grade tests
+Make tests
+Make quizzes
+Make worksheets
+Make lesson plans
+Explain math
+Solve math problems
+Solve equations
+Do algebra
+Do calculus
+Prove theorems
+Check homework
+Help with homework
+Give hints
+Teach languages
+Teach you to code
+Find bugs in code
+Fix bugs|debug code
+Test software
+Write software
+Build apps
+Build websites
+Make a game
+Design game levels
+Play video games
+Play Go
+Play poker
+Play checkers
+Play StarCraft
+Play Minecraft
+Play Mario
+Play Atari games
+Play Jeopardy
+Win at Jeopardy
+Beat humans at games
+Play ping pong
+Play soccer
+Play football
+Play the piano
+Play guitar
+Play drums
+Dance
+Walk
+Run
+Jump
+Do backflips
+Climb stairs
+Open doors
+Pick things up
+Fold laundry
+Do laundry
+Wash dishes
+Load the dishwasher
+Clean the house
+Clean windows
+Make coffee
+Make pizza
+Flip burgers
+Make smoothies
+Mix drinks
+Make ice cream
+Bake bread
+Bake a cake
+Serve food
+Wait tables
+Deliver food
+Deliver mail
+Drive a truck
+Drive a bus
+Drive a taxi
+Park a car
+Steer a ship
+Sail a boat
+Fly a helicopter
+Land a plane
+Pilot a drone
+Launch rockets
+Land rockets
+Drive a Mars rover
+Explore Mars
+Explore the ocean
+Map the ocean floor
+Map cities
+Make maps
+Find your way
+Navigate
+Avoid traffic
+Avoid obstacles
+Control traffic lights
+Spot potholes
+Read license plates
+Count cars
+Count people
+Count fish
+Count birds
+Track animals
+Identify bird songs
+Identify bugs
+Identify mushrooms
+Identify rocks
+Identify stars
+Identify cars
+Identify dog breeds
+Identify faces
+Identify voices
+Recognize speech|speech recognition
+Recognize voices
+Recognize handwriting
+Recognize objects
+Recognize emotions
+Read emotions
+Detect lies
+Detect sarcasm
+Understand jokes
+Understand speech
+Understand pictures
+Describe pictures
+Describe what it sees
+See
+Hear
+Listen to music
+Recognize songs
+Name that tune
+Hum a song
+Write music in any style
+Finish a song
+Finish a painting
+Finish a symphony
+Finish Beethoven's symphony
+Write like Shakespeare
+Write in any style
+Talk in any accent
+Speak to you
+Have a conversation
+Answer the phone
+Screen calls
+Block robocalls
+Filter spam
+Detect viruses
+Stop hackers
+Protect computers
+Find security holes
+Break passwords
+Crack codes
+Make CAPTCHAs
+Solve CAPTCHAs
+Write malware
+Spy on people
+Track people
+Recognize your face to unlock
+Unlock doors
+Lock doors
+Watch security cameras
+Spot shoplifters
+Spot intruders
+Call for help
+Call 911
+Detect falls
+Help old people
+Help disabled people
+Read to blind people
+Describe things for blind people
+Turn speech into text|speech to text
+Turn text into speech|text to speech
+Turn sign language into text
+Make captions for deaf people
+Help people talk
+Give people a voice
+Control prosthetic arms
+Move robot arms
+Build cars
+Paint cars
+Weld
+Assemble things
+Pack boxes
+Sort packages
+Run a warehouse
+Stock shelves
+Check out groceries
+Run a store
+Count inventory
+Plan deliveries
+Plant crops
+Water plants
+Pull weeds
+Spot plant diseases
+Milk cows
+Harvest crops
+Pick strawberries
+Sort fruit
+Herd sheep
+Feed animals
+Grow food
+Farm
+Monitor forests
+Count trees
+Spot illegal logging
+Track climate change
+Model the climate
+Predict hurricanes
+Track storms
+Save water
+Cut pollution
+Run power grids
+Control robots
+Build robots
+Design robots
+Design cars
+Design buildings
+Design bridges
+Design chips
+Design rockets
+Design planes
+Design shoes
+Design jewelry
+Design tattoos
+Design a garden
+Design a T-shirt
+Design posters
+Design flyers
+Design a website
+Design a game
+Design a menu
+Make a menu
+Make a poster
+Make a logo
+Make a cover
+Make a book cover
+Make an album cover
+Make a birthday card
+Make stickers
+Make emojis
+Make GIFs
+Make ringtones
+Make sound effects
+Make beats
+Remix songs
+Mix music
+Master songs
+Separate vocals
+Remove noise
+Clean up audio
+Make voiceovers
+Narrate audiobooks
+Read books aloud
+Write audiobooks
+Make movies
+Make trailers
+Make music videos
+Make short films
+Make commercials
+Make a video of you dancing
+Make talking photos
+Bring photos to life
+Make fake videos
+Make fake photos
+Make fake news
+Make fake people
+Spot deepfakes
+Spot fake news
+Fact check
+Check facts
+Find sources
+Do research
+Write research papers
+Read research papers
+Read the whole internet
+Search for information
+Look things up
+Browse the web
+Click on websites
+Use a computer
+Use apps
+Fill out forms
+Send emails
+Send messages
+Post on social media
+Write tweets
+Write captions
+Write hashtags
+Run social media accounts
+Grow followers
+Moderate comments
+Remove bad posts
+Spot bullying
+Spot hate speech
+Choose what you see on YouTube
+Choose ads
+Target ads
+Track what you like
+Guess what you want
+Guess your age
+Guess your mood
+Guess where a photo was taken
+Guess your name
+Play 20 questions
+Play Akinator
+Play hangman
+Play word games
+Play Wordle
+Solve Sudoku
+Solve a Rubik's cube
+Make crossword puzzles
+Make riddles
+Make up games
+Tell fortunes
+Read horoscopes
+Make horoscopes
+Name a baby
+Name a band
+Name a business
+Name a product
+Name a team
+Come up with ideas
+Give ideas
+Plan a wedding
+Plan a vacation|plan a holiday
+Plan a road trip
+Plan a date
+Plan a menu
+Plan your day
+Plan a workout
+Plan your week
+Manage your calendar
+Set reminders
+Set timers
+Wake you up
+Turn on music
+Turn up the heat|control the thermostat
+Turn off the lights
+Lock the car
+Start the car
+Order things from Amazon
+Talk to Alexa|be Alexa
+Be Siri
+Be Google Assistant
+Make friends
+Flirt
+Make you laugh
+Cheer you up
+Motivate you
+Give compliments
+Roast you
+Insult you
+Write insults
+Argue with you
+Agree with you
+Make mistakes
+Hallucinate|make things up
+Get things wrong
+Copy things
+Repeat itself
+Get confused
+Misunderstand
+Pretend
+Imagine
+Guess
+Reason
+Plan
+Solve problems
+Make decisions
+Sort things
+Classify things
+Find patterns
+Spot patterns
+Spot mistakes
+Find typos
+Find errors
+Find cheating
+Detect plagiarism
+Write plagiarism
+Detect AI writing
+Check essays
+Write a thesis
+Write a college essay
+Write a speech for a wedding
+Write a poem for a card
+Write a song about you
+Write a rap battle
+Rap
+Beatbox
+Do voices
+Do accents
+Make cartoons talk
+Study animals
+Study dolphins
+Find shipwrecks
+Find lost treasure
+Find lost pets
+Find missing people
+Read ancient scrolls
+Read old languages
+Decode hieroglyphs
+Decipher ancient writing
+Translate Latin
+Discover planets
+Find black holes
+Find asteroids
+Study stars
+Map the stars
+Map the brain
+Read brain waves
+Turn thoughts into words
+Help paralyzed people talk
+Help people walk
+Control a wheelchair
+Drive a wheelchair
+Monitor patients
+Watch babies
+Tutor kids
+Read with kids
+Play with kids
+Play with pets
+Vacuum the floor
+Mop the floor
+Clean the pool
+Do makeup
+Pick makeup colors
+Try on clothes
+Try on glasses
+Pick your size
+Style your hair
+Suggest hairstyles
+Rate your outfit
+Rate your selfie
+Edit selfies
+Smooth skin in photos
+Make filters
+Turn you into a cartoon
+Turn you into an anime character
+Turn photos into paintings
+Turn sketches into pictures
+Turn words into videos|text to video
+Turn words into music
+Turn pictures into 3D
+Turn photos into 3D
+Make virtual worlds
+Make virtual reality
+Make NPCs smarter
+Be an enemy in a game
+Be a teammate in a game
+Make game characters talk
+Predict elections
+Write laws
+Read laws
+Give legal advice
+Write contracts
+Read contracts
+Write wills
+Do accounting
+Do bookkeeping
+File taxes
+Write invoices
+Send bills
+Pay bills
+Count money
+Spot fake money
+Check signatures
+Check IDs
+Scan faces at airports
+Scan bags
+Find weapons
+Spot bombs
+Find people in rubble
+Search and rescue
+Predict wildfires
+Spot whales
+Count penguins
+Track elephants
+Stop poachers
+Clean the ocean
+Sort recycling
+Pick up litter
+Clean streets
+Fix roads
+Inspect bridges
+Inspect pipes
+Inspect power lines
+Spot cracks
+Predict when machines break
+Fix machines
+Repair cars
+Diagnose car problems
+Tune engines
+Test cars
+Crash test cars
+Make cars safer
+Brake for you
+Keep your car in its lane
+Park itself
+Warn you when you're sleepy
+Talk to your car
+Run a self driving taxi
+Be a robot
+Be a pet robot
+Be a robot dog
+Be a robot vacuum
+Be a toy
+Talk to kids
+Answer kids' questions
+Explain science
+Explain history
+Explain anything
+Explain jokes
+Explain like you are five
+Simplify things
+Make notes
+Make outlines
+Make essays longer
+Make essays shorter
+Count words
+Write titles
+Pick a title
+Give feedback
+Edit writing
+Edit books
+Edit movies
+Cut videos
+Add music to videos
+Add effects
+Add special effects
+Make visual effects
+Make CGI
+De-age actors
+Bring back dead actors
+Make dead singers sing
+Write new Beatles songs
+Finish old songs
+Restore old films
+Colorize old films
+Fix old recordings
+Write letters for you
+Write your homework
+Write your essay for you
+Answer test questions
+Take tests
+Pass tests
+Pass the SAT
+Pass medical exams
+Choose a college
+Help you pick a career
+Write code for you
+Make spreadsheets
+Make formulas
+Make charts
+Make reports
+Make dashboards
+Read spreadsheets
+Analyze spreadsheets
+Find trends
+Spot trends
+Count votes
+Run surveys
+Read surveys
+Do polls

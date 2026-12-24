@@ -132,6 +132,13 @@ Tianjin|Tientsin|Tianjing
 Hangzhou|Hangchow
 Xi'an|Sian
 Nagoya|Chukyo|Greater Nagoya
+Suzhou
+Zhengzhou
+Shijiazhuang
+Harbin
+Changsha
+Qingdao
+Linyi
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

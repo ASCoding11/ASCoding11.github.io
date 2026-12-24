@@ -35,3 +35,48 @@ Prevost's squirrel
 Golden-mantled ground squirrel
 Siberian chipmunk
 Antelope squirrel
+
+[add]
+Dormouse
+Edible dormouse|fat dormouse
+Hazel dormouse|common dormouse
+Garden dormouse
+Forest dormouse
+Japanese dormouse
+African dormouse
+Desert dormouse
+Chinese dormouse
+Woolly dormouse
+Asian garden dormouse
+Roachs mouse tailed dormouse
+Mountain beaver|aplodontia|sewellel
+Taiwan giant flying squirrel
+Complex toothed flying squirrel
+Red and white giant flying squirrel
+White bellied flying squirrel
+Black and red bush squirrel
+Southern Idaho ground squirrel
+American red squirrel|chickaree
+Mount Graham red squirrel
+Shermans fox squirrel
+Big Cypress fox squirrel
+Carolina northern flying squirrel
+Virginia northern flying squirrel
+Prince of Wales flying squirrel
+San Bernardino flying squirrel
+Chiricahua fox squirrel
+Dwarf squirrel
+Striped squirrel
+Bush squirrel
+Long nosed squirrel
+Souslik|suslik
+Spermophile
+Rockchuck|rock chuck
+Flickertail
+Picket pin
+Cat squirrel
+Siksik|parka squirrel
+Eurasian red squirrel|european red squirrel
+Sciurus
+Marmota
+Tamias

@@ -158,6 +158,592 @@ salsa macha
 mumbo sauce
 
 [add]
+Sweet relish
+Dill relish
+Hot dog relish
+Corn relish
+Onion relish
+Tomato relish
+Brown sauce
+Daddies sauce
+Lea and perrins
+Tomato ketchup
+Spicy ketchup
+Sriracha mayo
+Garlic aioli
+Truffle aioli
+Truffle mayo
+Lemon aioli
+Vegan mayo
+Japanese mayo
+Kewpie mayo
+Hellmanns
+Best foods mayonnaise
+Duke's
+Sir kensingtons
+Chipotle sauce
+Chipotle ranch
+Spicy ranch
+Buttermilk ranch
+Hidden valley ranch
+Avocado ranch
+Dill dip
+Ranch dip
+Onion dip
+Queso
+Queso dip
+Salsa con queso
+Mango salsa
+Pineapple salsa
+Peach salsa
+Corn salsa
+Black bean salsa
+Salsa verde cruda
+Salsa taquera
+Salsa de arbol
+Habanero salsa
+Chipotle salsa
+Salsa ranchera
+Pico
+Hot salsa
+Mild salsa
+Medium salsa
+Green chile
+Hatch green chile
+Red chile sauce
+Enchilada sauce
+Taco sauce
+Taco bell sauce
+Fire sauce
+Diablo sauce
+Mild sauce
+El pato
+Cholula
+Huy fong sriracha
+Sambal oelek
+Gochujang mayo
+Korean bbq sauce
+Bulgogi sauce
+Yangnyeom sauce
+Doenjang
+Chojang
+Soy dipping sauce
+Gyoza sauce
+Dumpling sauce
+Chili vinegar
+Chinkiang vinegar
+Sweet soy sauce
+Mushroom soy sauce
+Ketjap manis
+Sweet chili sauce
+Thai sweet chili
+Thai peanut sauce
+Satay sauce
+Red curry paste
+Green curry paste
+Yellow curry paste
+Massaman curry paste
+Tom yum paste
+Fish sauce dip
+Nam jim jaew
+Prik nam pla
+Sriracha sauce
+Lemongrass sauce
+Hoisin sauce
+Plum sauce
+Orange sauce
+General tso sauce
+Szechuan sauce
+Kung pao sauce
+Mapo sauce
+Chili bean paste
+Black vinegar sauce
+Garlic chili oil
+Chiu chow chili oil
+Fly by jing
+Lao gan ma chili crisp
+Sesame paste
+Chinese mustard
+Hot mustard
+Spicy brown mustard
+Deli mustard
+Stone ground mustard
+Grey poupon
+French's mustard
+Coleman's mustard
+Bavarian mustard
+Sweet mustard
+Beer mustard
+Honey dijon
+Maple mustard
+Creole mustard
+Karashi
+Japanese mustard
+Wasabi paste
+Pickled ginger|gari
+Ponzu sauce
+Teriyaki sauce
+Teriyaki glaze
+Eel sauce|unagi sauce
+Sushi soy sauce
+Yuzu ponzu
+Goma dressing|sesame dressing
+Tonkatsu
+Bulldog sauce
+Kewpie dressing
+Spicy mayo sauce
+Yum yum sauce
+Shrimp sauce
+Hibachi sauce
+Ginger sauce dip
+Mustard sauce
+White sauce for gyros
+Gyro sauce
+Halal cart white sauce
+Halal red sauce
+Garlic toum
+Tahini sauce
+Tarator sauce
+Labneh
+Dukkah
+Pomegranate molasses
+Date syrup
+Silan
+Schug
+Harissa paste
+Rose harissa
+Chermoula sauce
+Peri peri sauce
+Nando's sauce
+Piri piri oil
+Suya spice
+Pepper sauce
+Scotch bonnet sauce
+Jerk sauce
+Jerk marinade
+Pickapeppa sauce
+Bajan pepper sauce
+Matouk's
+Mango hot sauce
+Tamarind chutney
+Tamarind sauce
+Mint chutney
+Green chutney
+Coriander chutney|cilantro chutney
+Onion chutney
+Lime pickle
+Mango pickle
+Lemon pickle
+Garlic pickle
+Chili pickle
+Mixed pickle
+Gongura pickle
+Raita sauce
+Cucumber raita
+Boondi raita
+Tikka masala sauce
+Butter chicken sauce
+Korma sauce
+Vindaloo paste
+Tandoori paste
+Curry paste
+Sweet chutney
+Imli chutney
+Sauce tomate
+Mayonnaise
+Remoulade sauce
+Sauce samourai
+Andalouse
+Bearnaise sauce
+Hollandaise sauce
+Beurre blanc sauce
+Sauce vierge
+Gribiche sauce
+Ravigote sauce
+Bordelaise sauce
+Choron sauce
+Mornay sauce
+Bechamel sauce
+Veloute sauce
+Espagnole sauce
+Tomato coulis
+Raspberry coulis
+Mango coulis
+Strawberry coulis
+Fruit compote
+Berry compote
+Blueberry compote
+Apple butter
+Pumpkin butter
+Pear butter
+Cookie butter
+Biscoff spread
+Almond butter
+Cashew butter
+Sunflower butter|sunbutter
+Hazelnut spread
+Chocolate spread
+Marshmallow fluff
+Fluff
+Lemon curd spread
+Passion fruit curd
+Lime curd
+Strawberry jam
+Raspberry jam
+Grape jelly
+Apricot jam
+Fig jam
+Cherry jam
+Peach jam
+Blueberry jam
+Orange marmalade
+Pepper jelly
+Hot pepper jelly
+Red pepper jelly
+Mint jelly
+Red currant jelly
+Quince paste|membrillo
+Guava paste
+Bacon jam
+Onion marmalade
+Tomato jam
+Chili jam
+Hot honey sauce
+Honey butter
+Cinnamon butter
+Garlic herb butter
+Compound butter
+Maple butter
+Brown butter
+Herb butter
+Truffle butter
+Anchovy butter
+Cafe de paris butter
+Agave
+Agave syrup
+Corn syrup
+Pancake syrup
+Aunt jemima
+Mrs butterworths
+Log cabin syrup
+Blueberry syrup
+Strawberry syrup
+Caramel sauce
+Salted caramel sauce
+Butterscotch sauce
+Chocolate sauce
+Fudge sauce
+Raspberry sauce
+Cherry sauce
+Creme anglaise
+Custard sauce
+Vanilla sauce
+Rum sauce
+Brandy butter
+Brandy sauce
+Bread sauce
+Applesauce condiment
+Horseradish cream
+Creamed horseradish
+Prepared horseradish
+Mignonette
+Tartare sauce
+Malt vinegar for fish and chips
+Salad cream heinz
+Curry sauce chip shop
+Gravy granules
+Bisto
+Brown gravy
+Turkey gravy
+Chicken gravy
+Sausage gravy
+White gravy
+Country gravy
+Cream gravy
+Pan gravy
+Au jus
+Steak sauce
+Heinz 57 sauce
+Lea perrins
+Kansas city bbq sauce
+Memphis bbq sauce
+Texas bbq sauce
+Carolina mustard sauce
+Carolina vinegar sauce
+Eastern carolina sauce
+Alabama white sauce
+Sweet baby rays
+Stubbs bbq sauce
+Kc masterpiece
+Bulls eye
+Hickory bbq sauce
+Honey bbq sauce
+Mesquite bbq sauce
+Korean bbq marinade
+Smoky bbq sauce
+Liquid smoke
+Hot wing sauce
+Garlic parmesan sauce
+Lemon pepper sauce
+Mango habanero sauce
+Honey sriracha
+Nashville hot sauce
+Raising canes sauce
+Zax sauce
+Boom boom sauce
+Comeback dressing
+Thousand island dressing
+Catalina dressing
+Raspberry vinaigrette
+Balsamic vinaigrette
+Red wine vinaigrette
+Lemon vinaigrette
+Honey mustard dressing
+Greek dressing
+Asian sesame dressing
+Ginger sesame dressing
+Miso dressing
+Tahini dressing
+Avocado dressing
+Cilantro lime dressing
+Southwest dressing
+Ranch dressing
+Bleu cheese
+Creamy italian
+Olive garden dressing
+Ken's steakhouse dressing
+Newman's own dressing
+Wishbone italian
+Caesar
+Green goddess dressing
+Poppy seed dressing
+Blue cheese dip
+Hot sauce dip
+Sour cream and onion dip
+Tzatziki dip
+Spinach artichoke dip
+Buffalo chicken dip
+Beer cheese
+Pimento cheese
+Cheese whiz
+Velveeta sauce
+Nacho cheese sauce
+Alfredo sauce
+Vodka sauce
+Pomodoro
+Pizza sauce
+Arrabbiata sauce
+Puttanesca sauce
+Bolognese sauce
+Marinara sauce
+Spaghetti sauce
+Ragu sauce
+Prego sauce
+Rao's
+Basil pesto
+Red pesto
+Sun dried tomato pesto
+Pesto genovese
+Walnut sauce
+Salsa verde italian
+Aglio e olio
+Garlic oil
+Chili flakes in oil
+Calabrian chili paste
+Nduja
+Olive tapenade
+Anchoiade
+Aioli provencal
+Rouille sauce
+Sauce bearnaise
+Bagna cauda sauce
+Romesco sauce
+Salsa brava sauce
+Mojo verde
+Mojo rojo
+Allioli
+Sofrito sauce
+Recaito sauce
+Ajilimojili sauce
+Mayo ketchup sauce
+Pique
+Aji verde
+Aji amarillo sauce
+Huancaina sauce
+Rocoto sauce
+Ocopa sauce
+Pebre sauce
+Chancho en piedra
+Guasacaca sauce
+Hogao sauce
+Chimichurri sauce
+Salsa criolla argentina
+Llajwa
+Molho de pimenta
+Molho a campanha
+Vinagrete brasileiro
+Mole verde
+Mole amarillo
+Pipian verde
+Salsa borracha
+Salsa de chile morita
+Salsa de chile pasilla
+Salsa de tomatillo
+Chile de arbol salsa
+Valentina hot sauce
+Bufalo sauce
+Salsa huichol
+Salsa maggi
+Jugo maggi
+Chamoy sauce
+Salsa inglesa
+Adobo sauce
+Chipotles in adobo
+Pickled jalapenos
+Pickled onions
+Pickled red onions
+Pickled radishes
+Pickled cucumbers
+Dill pickles
+Bread and butter pickles
+Gherkins
+Cornichons
+Pickled beets
+Pickled cabbage
+Curtido
+Atchara
+Achar
+Pickled peppers
+Pepperoncini
+Banana peppers
+Cherry peppers
+Chow chow relish
+Muffuletta olive salad
+Giardiniera mix
+Sauerkraut relish
+Hot dog onions
+Onion sauce for hot dogs
+Chili sauce for hot dogs
+Coney sauce
+Sloppy joe sauce
+Manwich
+Picante sauce
+Pace picante
+Tostitos salsa
+On the border salsa
+Newman's own salsa
+Heinz ketchup
+Hunts ketchup
+French's
+Sir kensington's ketchup
+Whataburger spicy ketchup
+Fancy sauce
+Special sauce
+Secret sauce
+Animal style sauce
+In n out spread
+Shake sauce
+Mcdonald's sweet and sour
+Mcdonalds hot mustard
+Tangy bbq
+Signature sauce
+Arby's sauce
+Horsey sauce
+Taco bell fire sauce
+Chipotle honey vinaigrette
+Polynesian
+Zesty buffalo
+Bojangles bo sauce
+Wingstop ranch
+Popeyes blackened ranch
+Kfc gravy
+Cane's
+Culver's
+Big mac special sauce
+Whopper sauce
+Zesty sauce
+Freddy's fry sauce
+Utah fry sauce
+Mayochup
+Ketchup mayo
+Pink mayo
+Salsa rosada
+Salsa golf argentina
+Marie rose
+Thousand isle
+Remoulade louisiana
+Creole remoulade
+Mustard remoulade
+Comeback sauce mississippi
+White barbecue sauce
+Tiger sauce
+Crystal
+Louisiana gold
+Tabasco green
+Tabasco chipotle
+Frank's
+Texas pete hot sauce
+Trappey's
+Red rooster
+Yellowbird
+Secret aardvark
+Marie sharp's
+Melinda's
+Dave's insane
+Da bomb
+Hot ones sauce
+The last dab
+Mad dog 357
+Ghost pepper sauce
+Carolina reaper sauce
+Scorpion pepper sauce
+Habanero sauce
+Jalapeno hot sauce
+Green hot sauce
+Chipotle hot sauce
+Garlic hot sauce
+Fermented hot sauce
+Chili garlic paste
+Sambal badjak
+Sambal terasi
+Sambal matah
+Sambal ijo
+Peanut dipping sauce
+Kecap asin
+Oyster sauce stir fry
+Stir fry sauce
+Black pepper sauce
+Sweet and sour sauce
+Lemon sauce
+Honey soy sauce
+Soy garlic sauce
+Ginger scallion sauce
+Scallion oil
+Chili oil dumpling sauce
+Sesame chili oil
+Hot pot sauce
+Hot pot dipping sauce
+Sacha sauce
+Shacha
+Fermented bean curd|fermented tofu
+Doubanjiang paste
+Zhacai
+Preserved vegetable
+Nori komi furikake
+Seasoned salt
+Garlic salt
+Black pepper
+Salt
+Sea salt
+Truffle salt
+Aromat
+Maggi
+Bovril
+Promite
+Kraft parmesan
+Grated parmesan
+Nutritional yeast
+Gomasio
 # Table toppings and sauces the list was missing.
 Marmite
 Vegemite

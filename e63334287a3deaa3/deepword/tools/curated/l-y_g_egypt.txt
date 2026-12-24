@@ -32,3 +32,389 @@ Saqqara
 Zagazig
 Kom Ombo
 Esna
+
+[add]
+Thebes
+Hermopolis|Hermopolis Magna|El Ashmunein|Ashmunein
+Heracleopolis|Herakleopolis|Herakleopolis Magna|Ihnasya el Medina
+Elephantine
+Naukratis|Naucratis
+Sais|Sa el Hagar
+Buto|Tell el Fara'in
+Mendes|Tell el Ruba
+Thinis
+Hierakonpolis|Nekhen|Kom el Ahmar
+El Kab|Nekheb|Elkab
+Oxyrhynchus|El Bahnasa|Bahnasa
+Antinoopolis|Antinoe|Sheikh Ibada
+Leontopolis|Tell el Muqdam
+Pelusium|Tell el Farama
+Canopus
+Heracleion|Thonis
+Athribis|Tell Atrib
+Busiris|Abusir Bana
+Xois|Sakha
+Lycopolis
+Panopolis
+Tentyris
+Latopolis
+Apollinopolis Magna
+Syene
+Crocodilopolis|Shedet
+Arsinoe
+Karanis|Kom Aushim
+Tebtunis|Umm el Breigat
+Philadelphia|Kom el Kharaba el Kebir
+Soknopaiou Nesos|Dimeh|Dime
+Narmouthis|Medinet Madi
+Akhetaten
+Itjtawy
+Lisht|El Lisht
+Meidum|Maidum
+Taposiris Magna|Abusir el Arab
+Marea
+Berenice|Berenike
+Myos Hormos
+Clysma
+Fustat|Al Fustat
+Al Qata'i
+Al Askar
+Pi-Ramesses|Per-Ramesses|Qantir
+Pithom|Tell el Maskhuta
+Tell el Dab'a
+Deir el Medina
+El Lahun|Kahun|Lahun
+Hawara
+Beni Hasan
+Tuna el Gebel|Tuna el Gabal
+Garden City
+Downtown Cairo|Wust el Balad
+Dokki
+Mohandessin
+Agouza
+Imbaba
+Bulaq|Boulaq
+Bulaq el Dakrour|Boulaq el Dakrour
+Sayeda Zeinab|El Sayeda Zeinab
+Abdeen|Abdin
+Azbakeya|Ezbekiya
+Shubra
+Rod el Farag
+Zeitoun|El Zeitoun
+Ain Shams
+El Marg
+El Salam City|Madinet el Salam
+Abbassia|El Abbasiya
+Hadayek el Kobba
+El Waili
+Gamaleya|El Gamaliya
+Darb el Ahmar|El Darb el Ahmar
+Old Cairo|Misr el Qadima
+Coptic Cairo
+Manial|El Manial
+Roda Island|El Roda
+Basatin|El Basatin
+Tora
+Maasara|El Maasara
+15th of May City|15 May City
+Tebbin|El Tebbin
+Mokattam|El Mokattam
+Manshiyat Naser
+Katameya|Qattamiya
+Rehab City|El Rehab
+Madinaty
+El Obour|Obour City
+New Heliopolis
+Hadayek October
+Haram|El Haram
+Faisal
+Omraneya|El Omraneya
+Warraq|El Warraq
+Abu Rawash
+Nazlet el Semman
+Mit Okba
+Kit Kat
+Bab el Louq
+Bab el Shaaria
+Khalifa|El Khalifa
+Qasr el Nil
+Montaza|El Montaza
+Sidi Gaber
+Smouha
+Stanley
+Sporting
+Cleopatra
+Camp Caesar
+Shatby|El Shatby
+Raml Station|Mahatet el Raml
+Mansheya|El Mansheya
+Anfoushi|El Anfoushi
+Ras el Tin
+Gomrok|El Gomrok
+Karmouz
+Moharram Bek
+Kom el Dikka
+Miami
+Mandara|El Mandara
+Asafra|El Asafra
+Sidi Bishr
+Gleem
+Rushdy
+Kafr Abdu
+Laurent
+San Stefano
+Saba Pasha
+Bolkly
+Ibrahimia|El Ibrahimia
+Agami|El Agami
+Hanoville
+Bitash
+Dekheila|El Dekheila
+El Max
+Amreya|El Amreya|Al Amiriyah
+King Mariout
+Sidi Kerir
+Maamoura|El Maamoura
+Mit Rahina
+Wardan
+Gamasa
+Burullus|El Burullus
+Motobas
+Ras Sudr|Ras Sedr
+Abu Zenima
+Abu Rudeis
+Nakhl|Nekhel
+El Hasana|Hasana
+Naama Bay
+Wadi Feiran|Feiran
+Romani
+Bir Gifgafa
+El Maghara
+Qantara East|El Qantara Sharq
+Port Tawfiq|Port Tewfik
+Ataka|Attaka
+Ganayen|El Ganayen
+Arbaeen|El Arbaeen
+Abu Sultan
+Kasfareet
+Geneifa
+Nasr el Nuba|Nasr al Nuba
+Kalabsha
+Gharb Soheil
+Abu Ramad
+Sahl Hasheesh
+Soma Bay
+Ras el Hekma
+Marina el Alamein|Marina
+Sidi Abdel Rahman
+New Alamein|New Alamein City
+Balat
+Al Qasr|El Qasr|Qasr Dakhla
+Teneida
+Abu Minqar
+New Assiut|New Asyut
+New Sohag
+New Qena
+New Tiba|New Taiba
+New Aswan
+New Akhmim
+New Fayoum|New Faiyum
+New Nubariya
+New Mansoura
+New Ismailia
+East Port Said
+Galala|New Galala|El Galala City
+Toshka|New Toshka
+Mostakbal City
+Qurna|Gurna|El Qurna
+Deir el Bahari
+Medinet Habu
+Kom el Hettan
+Beni Mohammed
+El Fath
+Sahel Selim
+El Usayrat
+El Dahar
+Zawiyet el Aryan
+Zawyet Razin
+Shibin el Kom
+Kafr el Zayat
+Meet Ghamr
+Minuf
+Quesna
+El Shohada
+Berket el Sab
+El Bagour
+Sers el Lyan
+Itay el Barud
+El Delengat
+Kom Hamada
+Abu Hommos
+Hosh Eisa
+Edku
+Wadi el Natrun
+El Khanka
+El Qanater el Khayreya
+Shebin el Qanater
+Toukh
+El Khosous
+Belbeis
+Faqous
+Hehia
+Abu Kebir
+El Husseiniya
+El Salheya|Salhia
+Kafr Saqr
+Minya el Qamh
+Diyarb Negm
+Awlad Saqr
+El Wasta
+Ehnasia
+Fashn
+Somosta
+Sennuris
+Tamiya
+Itsa
+Ibsheway
+Youssef el Seddik
+Samalut
+Maghagha
+Beni Mazar
+Abu Qurqas
+Deir Mawas
+Dairut
+El Qusiya
+Manfalut
+Abnub
+Abu Tig
+El Badari
+El Ghanayem
+Sodfa
+Akhmim
+Girga
+Tahta
+Tima
+Gohayna
+El Maragha
+El Balyana
+Saqulta
+El Monshah
+Nag Hammadi
+Qus
+Qift
+Deshna
+Farshut
+Abu Tesht
+Naqada
+El Waqf
+El Tod
+El Bayadiya
+El Zeiniya
+Daraw
+El Quseir
+Shalateen
+Halaib
+Ras Gharib
+El Dabaa
+Sidi Barrani
+Sallum
+El Hamam
+Marsa Matrouh
+Bawiti
+Mut
+Kharga
+Dakhla
+Farafra
+Bahariya Oasis
+Baris
+Hadayek el Maadi
+Zahraa el Maadi
+Shubra Masr
+El Sahel
+El Sharabiya
+Hadayek Helwan
+El Nozha
+El Muski|Muski
+Bab el Khalq
+Ezbet el Nakhl
+Ard el Lewa
+Gezira
+Kobri el Qubba
+Hamamat el Qubba
+El Sawah
+El Daher
+Sakakini
+Tawfiqiya
+Bein el Sarayat
+Saft el Laban
+Talbiya
+Kafr Tohormos
+El Monib
+Saqiyat Mekki
+Mustafa Kamel
+Zizinia
+Bacos
+Fleming
+Abu Youssef
+Victoria
+Abis
+Hadara|El Hadara
+Wardian
+Mafrousa
+Qabbari|El Qabbari
+Labban|El Labban
+Attarin|El Attarin
+Bab Sharqi
+Azarita
+El Bairat
+Kom Lolah
+West Soheil
+Gharb Aswan|West Aswan
+Kubbaniya|El Kubbaniya
+Ballana
+Qustul
+Adindan
+Nubt
+Tell Basta
+Ptolemais Hermiou
+Behbeit el Hagar
+Tell el Yahudiya
+Abu Mena
+Kellia
+Diospolis Parva|Hiw
+Sebennytos
+Paraetonium
+Rhakotis
+Letopolis
+Tell Hebua|Tjaru
+Thmuis
+Iunu
+Nasser City
+Shakshouk
+Qasr Qarun|Dionysias
+El Edwa
+Port Ghalib
+Hamata
+Wadi el Gemal
+Sharm el Maya
+Hadaba
+Nabq
+Tarabin
+Serabit el Khadim
+Masaid
+El Gorah|Gora
+Negaila|El Negaila
+Fuka
+Aghurmi
+Shali
+Qara Oasis|Qara
+Bulaq el Wahat
+Gennah
+Bashendi
+Rashda
+Mandisha
+El Haiz
+Al Manakh|El Manakh
+Mahallet Marhoum
+Shubra el Namla
+Burg Migheizil

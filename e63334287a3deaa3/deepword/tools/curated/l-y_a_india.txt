@@ -42,3 +42,501 @@ Purple frog
 Lion-tailed macaque
 Ganges river dolphin
 Great Indian bustard
+
+[add]
+Asiatic lion
+Bengal tiger
+Indian rhinoceros|one-horned rhinoceros
+Indian elephant
+Indian peafowl
+Indian cobra|spectacled cobra
+King cobra
+Common krait
+Banded krait
+Indian rock python
+Reticulated python
+Indian rat snake|dhaman
+Checkered keelback
+Green vine snake
+Bronzeback tree snake
+Common sand boa
+Red sand boa
+Fulvous fruit bat
+Indian muntjac|barking deer
+Tibetan antelope|chiru
+Tibetan gazelle
+Ladakh urial|urial
+Argali
+Himalayan ibex
+Goral
+Himalayan serow
+Mishmi takin
+Takin
+Red goral
+Himalayan musk deer
+Hangul|kashmir stag
+Swamp deer
+Khur
+Woolly hare
+Himalayan marmot
+Long-tailed marmot
+Malabar giant squirrel
+Grizzled giant squirrel
+Five-striped palm squirrel
+Bandicoot rat
+Indian mole rat
+Ruddy mongoose
+Stripe-necked mongoose
+Small Indian mongoose
+Small Indian civet
+Large Indian civet
+Common palm civet|toddy cat
+Yellow-throated marten
+Eurasian otter
+Asian small-clawed otter
+Himalayan brown bear
+Sun bear
+Red fox
+Tibetan wolf
+Himalayan wolf
+Pallas's cat
+Eurasian lynx
+Caracal
+Cheetah
+Marbled cat
+Leopard cat
+Black panther
+Arunachal macaque
+Stump-tailed macaque
+Northern pig-tailed macaque
+Capped langur
+Phayre's leaf monkey
+Western hoolock gibbon
+Irrawaddy dolphin
+Indo-Pacific humpback dolphin
+Finless porpoise
+Spinner dolphin
+Blue whale
+Bryde's whale
+Sperm whale
+Green sea turtle
+Hawksbill turtle
+Leatherback turtle
+Saltwater crocodile
+Red junglefowl
+Kalij pheasant
+Western tragopan
+Blyth's tragopan
+Temminck's tragopan
+Cheer pheasant
+Koklass pheasant
+Blood pheasant
+Green peafowl
+Great hornbill
+Rufous-necked hornbill
+Wreathed hornbill
+Oriental pied hornbill
+Narcondam hornbill
+Black-necked crane
+Siberian crane
+Common crane
+Painted stork
+Asian openbill
+Woolly-necked stork
+Black-necked stork
+Greater adjutant
+Lesser adjutant
+White stork
+Black stork
+Greater flamingo
+Lesser flamingo
+Spot-billed pelican
+Great white pelican
+Oriental darter|snakebird
+Little cormorant
+Great cormorant
+Purple heron
+Grey heron
+Cattle egret
+Little egret
+Great egret
+Intermediate egret
+Black-crowned night heron
+Glossy ibis
+Red-naped ibis
+Eurasian spoonbill
+Bar-headed goose
+Greylag goose
+Ruddy shelduck
+Lesser whistling duck
+Knob-billed duck|comb duck
+Cotton pygmy goose
+Northern pintail
+Garganey
+Common teal
+White-winged duck
+Pink-headed duck
+Purple swamphen
+White-breasted waterhen
+Bronze-winged jacana
+Pheasant-tailed jacana
+Red-wattled lapwing
+Yellow-wattled lapwing
+Sociable lapwing
+Great thick-knee
+Black-winged stilt
+Pied avocet
+River tern
+Lesser florican|likh
+Houbara bustard
+Rock pigeon
+Yellow-footed green pigeon
+Emerald dove
+Spotted dove
+Laughing dove
+Eurasian collared dove
+Rose-ringed parakeet
+Alexandrine parakeet
+Plum-headed parakeet
+Vernal hanging parrot
+Greater coucal
+Jacobin cuckoo|pied cuckoo
+Common hawk-cuckoo|brainfever bird
+Spotted owlet
+Barn owl
+Brown fish owl
+Forest owlet
+Mottled wood owl
+Shikra
+Crested serpent eagle
+Changeable hawk-eagle
+Bonelli's eagle
+Black eagle
+Tawny eagle
+Steppe eagle
+Pallas's fish eagle
+Lesser fish eagle
+White-bellied sea eagle
+Osprey
+Black kite
+Black-winged kite
+Red-headed vulture
+Egyptian vulture
+Himalayan vulture
+Cinereous vulture
+Bearded vulture|lammergeier
+Slender-billed vulture
+Laggar falcon
+Shaheen falcon
+Peregrine falcon
+Amur falcon
+Common kestrel
+European roller
+Green bee-eater
+Blue-tailed bee-eater
+Chestnut-headed bee-eater
+Blue-bearded bee-eater
+White-throated kingfisher
+Pied kingfisher
+Stork-billed kingfisher
+Common kingfisher
+Coppersmith barbet
+Brown-headed barbet
+Black-rumped flameback
+Greater flameback
+Black drongo
+Greater racket-tailed drongo
+Ashy drongo
+Rufous treepie
+House sparrow
+Baya weaver
+Red avadavat|red munia
+Scaly-breasted munia
+Purple sunbird
+Purple-rumped sunbird
+Loten's sunbird
+Crimson sunbird
+Oriental magpie-robin
+Pied bushchat
+White-browed wagtail
+Red-vented bulbul
+Red-whiskered bulbul
+Himalayan bulbul
+Jungle babbler
+Yellow-billed babbler
+Large grey babbler
+Common tailorbird|tailorbird
+Ashy prinia
+Plain prinia
+Common iora
+Small minivet
+Scarlet minivet
+White-browed fantail
+Jungle myna
+Bank myna
+Brahminy starling
+Rosy starling
+Asian pied starling
+Hill myna
+Fan-throated lizard
+Oriental garden lizard|bloodsucker lizard
+Indian spiny-tailed lizard|sanda
+Common house gecko
+Water monitor
+Travancore tortoise
+Elongated tortoise
+Asian giant tortoise
+Northern river terrapin
+Indian skipper frog
+Bicolored frog
+Catla
+Mrigal
+Hilsa|ilish
+Pomfret
+Bombay duck
+Indian mackerel
+Seer fish|king mackerel
+Golden mahseer
+Tor mahseer
+Pearl spot|karimeen
+Snakehead|murrel
+Walking catfish|magur
+Stinging catfish|singhi
+Pabda
+Tilapia
+Barramundi|bhetki
+Mudskipper
+Denison barb|miss kerala
+Zebrafish|zebra danio
+Giant danio
+Honey gourami
+Banded gourami
+Climbing perch
+Atlas moth
+Common Mormon
+Blue Mormon
+Southern birdwing
+Golden birdwing
+Kaiser-i-Hind
+Orange oakleaf|dead leaf butterfly
+Common crow butterfly
+Plain tiger butterfly
+Blue tiger butterfly
+Common jezebel
+Common rose
+Crimson rose
+Muga silkworm
+Tasar silkworm
+Giant honey bee|rock bee
+Dwarf honey bee
+Weaver ant
+Termite
+Desert locust|locust
+Firefly
+Cicada
+Dung beetle
+Praying mantis
+Leaf insect
+Giant wood spider
+Indian red scorpion
+Giant forest scorpion
+Centipede
+Millipede
+Gir cow
+Sahiwal cattle
+Red Sindhi cattle
+Tharparkar cattle
+Ongole cattle
+Kankrej cattle
+Hallikar cattle
+Amrit Mahal cattle
+Kangayam cattle
+Vechur cow
+Rathi cattle
+Hariana cattle
+Murrah buffalo
+Jaffarabadi buffalo
+Mithun|gayal
+Marwari horse
+Kathiawari horse
+Manipuri pony
+Zanskari pony
+Spiti pony
+Bhutia pony
+Indian pariah dog|indie dog|desi dog
+Rajapalayam
+Mudhol hound|caravan hound
+Chippiparai
+Kombai
+Kanni
+Rampur greyhound
+Bakharwal dog
+Gaddi kutta
+Himalayan sheepdog
+Bully kutta
+Jamnapari goat
+Beetal goat
+Barbari goat
+Black Bengal goat
+Sirohi goat
+Osmanabadi goat
+Changthangi goat|pashmina goat
+Deccani sheep
+Marwari sheep
+Bannur sheep
+Kadaknath chicken|kadaknath
+Aseel chicken|aseel
+Indian runner duck
+Bikaneri camel
+Jaisalmeri camel
+Kachchhi camel
+Bactrian camel|double-humped camel
+Indian giant flying squirrel
+Indian bison
+Indian ocean bottlenose dolphin
+Humpback whale
+Whale
+Dolphin
+Shark
+Octopus
+Squid
+Crab
+Lobster
+Prawn
+Shrimp
+Oyster
+Sea cucumber
+Starfish
+Jellyfish
+Coral
+Sea horse|seahorse
+Sea snake
+Moray eel
+Manta ray
+Stingray
+Parrotfish
+Clownfish
+Lionfish
+Grouper
+Snapper
+Tuna
+Sardine
+Anchovy
+Catfish
+Eel
+Frog
+Toad
+Tortoise
+Turtle
+Lizard
+Skink
+Viper
+Bee
+Wasp
+Hornet
+Ant
+Beetle
+Spider
+Moth
+Dragonfly
+Grasshopper
+Cockroach
+Fly
+Leech
+Earthworm
+Snail
+Slug
+Parrot
+Pigeon
+Crow
+Sparrow
+Swallow
+Swift
+Woodpecker
+Heron
+Stork
+Ibis
+Egret
+Goose
+Hawk
+Falcon
+Buzzard
+Harrier
+Cuckoo
+Bulbul
+Babbler
+Sunbird
+Bee-eater
+Barbet
+Weaver bird
+Munia
+Wagtail
+Lark
+Pipit
+Robin
+Magpie
+Starling
+Oriole
+Minivet
+Tailor bird
+Fantail
+Flycatcher
+Thrush
+Warbler
+Jay
+Treepie
+Partridge
+Quail
+Pheasant
+Junglefowl
+Bustard
+Plover
+Sandpiper
+Lapwing
+Jacana
+Tern
+Gull
+Cormorant
+Darter
+Grebe
+Coot
+Moorhen
+Rail
+Bittern
+Nightjar
+Gibbon
+Macaque
+Loris
+Civet
+Mongoose
+Hyena
+Jackal
+Fox
+Wolf
+Otter
+Marten
+Weasel
+Badger
+Hedgehog
+Shrew
+Mole
+Mouse
+Gerbil
+Vole
+Rabbit
+Pika
+Flying squirrel
+Musk deer
+Mouse deer
+Antelope
+Gazelle
+Ibex
+Wild sheep
+Wild goat
+Buffalo
+Ox
+Bull
+Bullock
+Mule
+Pony
+Zebu

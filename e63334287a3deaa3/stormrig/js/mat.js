@@ -19,8 +19,8 @@
   'use strict';
   var T = THREE, M = SR.M, Mt = SR.Mat = {}, R = SR.R, COLS = 4, S = 512;
   Mt.N = ['ROCK', 'CLIFF', 'MUD', 'GRAVEL', 'GRASS', 'TURF', 'PLANKS', 'TIMBER', 'PAINTWOOD', 'BRICK', 'STONE', 'ASHLAR', 'PLASTER', 'SLATE', 'COBBLES', 'CONCRETE', 'RUST', 'PLATE', 'CORRUG', 'PAINT']; Mt.L = {}; Mt.N.forEach(function (n, i) { Mt.L[n] = i; });
-  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 }, uLit: { value: .55 } }, url = 'assets/world/', got = null;
-  function bitmap(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }); }
+  var U = Mt.u = { tAlb: { value: null }, tNR: { value: null }, uGlowK: { value: 1 }, uTime: { value: 0 }, uLit: { value: .55 }, uRock: { value: new THREE.Vector2(1, 1) } }, url = 'assets/world/', VER = '?v=' + SR.ASSET_V, got = null;
+  function bitmap(u) { return fetch(u + VER).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }); }
   Mt.pixels = function (u, w, h) { return bitmap(u).then(function (im) { var c = document.createElement('canvas'); c.width = w || im.width; c.height = h || im.height; var g = c.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' }); g.drawImage(im, 0, 0, c.width, c.height); if (im.close) im.close(); return g.getImageData(0, 0, c.width, c.height); }); };
   Mt.load = function (prog) {
     if (got) return got; var s = R.q.small ? 256 : S, n = Mt.N.length, rows = Math.ceil(n / COLS); function arr(f) { return Mt.pixels(url + f, COLS * s, rows * s).then(function (d) {
@@ -28,7 +28,7 @@
       var t = new T.DataArrayTexture(out, s, s, n); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = R.q.aniso || 4; t.needsUpdate = true; t.onUpdate = function () { t.image.data = null; t.onUpdate = null; }; if (prog) prog(.5); return t; }); }
     return got = Promise.all([arr('world.alb.webp'), arr('world.nr.webp')]).then(function (a) { U.tAlb.value = a[0]; U.tNR.value = a[1]; });
   };
-  var HEAD = ['uniform highp sampler2DArray tAlb; uniform highp sampler2DArray tNR; uniform sampler2D tNoise; uniform float uWetW; uniform float uGlowK; uniform float uTime;',
+  var HEAD = ['uniform highp sampler2DArray tAlb; uniform highp sampler2DArray tNR; uniform sampler2D tNoise; uniform float uWetW; uniform float uGlowK; uniform float uTime; uniform vec2 uRock;',
     'vec3 lin(vec3 c){ return c * (c * (c * 0.305306011 + 0.682171111) + 0.012522878); }',
     // bump a normal by a tile\'s slope, from how position and tile move across the screen
     'vec3 bumped(vec3 N, vec3 p, vec2 uv, vec2 b){ vec3 dpx = dFdx(p), dpy = dFdy(p); vec2 dx = dFdx(uv), dy = dFdy(uv); vec3 a = cross(dpy, N), c = cross(N, dpx); vec3 Tn = a * dx.x + c * dy.x, Bn = a * dx.y + c * dy.y; float k = inversesqrt(max(max(dot(Tn, Tn), dot(Bn, Bn)), 1e-12)); return normalize(N + (Tn * b.x + Bn * b.y) * k); }'].join('\n');
@@ -39,30 +39,33 @@
   // ---------------------------------------------------------------- buildings and props
   Mt.world = function (o) {
     o = o || {}; return wire(std(o.mat), 'world' + (o.coast ? 'c' : '') + (o.two ? 2 : 1), function (sh) {
+      if (!o.coast) R.giveWay(sh);
       sh.vertexShader = 'uniform float uLit; attribute vec4 _mat; attribute vec4 _tint; varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat * 255.0; vTint = _tint; vTile = uv * 32.0; vNw = normalize( mat3( modelMatrix ) * normal );\n' + [
         // a house from the kit wears its own limewash, its own door, and has its own windows lit (house.py marks them in _mat.w)
         '#ifdef USE_BATCHING_COLOR', 'if ( vMat.w > 0.5 ) { vec4 own = getBatchingColor( getIndirectIndex( gl_DrawID ) );', ' if ( vMat.w > 254.5 ) vTint.rgb = min( vTint.rgb * own.rgb * 2.0, 1.0 );', ' else if ( vMat.w > 253.5 ) { float k = floor( own.a * 7.0 ); vTint.rgb *= k < 1.0 ? vec3( 1.0 ) : k < 2.0 ? vec3( 0.45, 0.80, 1.25 ) : k < 3.0 ? vec3( 0.50, 1.00, 0.85 ) : k < 4.0 ? vec3( 1.15, 1.30, 0.70 ) : k < 5.0 ? vec3( 0.60, 0.75, 0.80 ) : k < 6.0 ? vec3( 0.95, 1.40, 1.70 ) : vec3( 1.25, 1.20, 0.90 ); }',
         ' else { float h = fract( sin( vMat.w * 12.9898 + own.a * 78.233 ) * 43758.5453 ), h2 = fract( h * 91.7 ); if ( h < uLit ) { vTint.rgb = mix( vec3( 0.50, 0.375, 0.235 ), vec3( 0.50, 0.43, 0.345 ), h2 ); vMat.z *= 0.72 + 0.28 * h2; } else { vMat.z = 0.0; vMat.y = 255.0; } } }', '#endif'].join('\n'));
-      sh.fragmentShader = 'varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + HEAD + '\n' + sh.fragmentShader
+      sh.fragmentShader = 'varying vec4 vMat; varying vec4 vTint; varying vec2 vTile; varying vec3 vNw;\n' + R.keep('vMat', 255) + R.keep('vTint', 2) + HEAD + '\n' + sh.fragmentShader
         .replace('#include <color_fragment>', '')
         .replace('#include <map_fragment>', ['float lay = floor( vMat.x + 0.5 ), wAO = vTint.a; vec3 tx = lin( texture( tAlb, vec3( vTile, lay ) ).rgb ); vec3 nr = texture( tNR, vec3( vTile, lay ) ).rgb;', o.coast ? ' if ( ( lay > 11.5 && lay < 12.5 ) || ( lay > 14.5 && lay < 17.5 ) || lay > 18.5 ) { vec2 v2 = vec2( vTile.x * 0.34 + vTile.y * 0.11, vTile.y * 0.34 - vTile.x * 0.11 ) + 0.37; tx = mix( tx, lin( texture( tAlb, vec3( v2, lay ) ).rgb ), 0.55 ); }' : '',
           ' vec4 nz = texture2D( tNoise, vWp.xz * 0.045 + vWp.y * 0.031 ); vec4 nz2 = texture2D( tNoise, vWp.zy * 0.13 + vWp.x * 0.09 );',
           ' vec3 tn = vTint.rgb * vTint.rgb * 4.0; tx *= tn; float grime = clamp( ( 1.0 - wAO ) * 1.1 + ( nz.r - 0.5 ) * 0.7, 0.0, 1.0 ); tx *= mix( vec3( 1.0 ), vec3( 0.50, 0.45, 0.40 ), grime * 0.75 ); tx *= 0.82 + 0.36 * nz2.g;',
           ' float wet = clamp( max( vMat.y / 255.0, uWetW * smoothstep( -0.4, 0.6, vNw.y ) ), 0.0, 1.0 ), pud = wet * smoothstep( 0.55, 0.75, nz.g + 0.14 * wet ) * smoothstep( 0.9, 0.99, vNw.y ); tx *= mix( 1.0, 0.52, wet * ( 0.6 + 0.4 * nz2.r ) );',
           ' diffuseColor.rgb = tx;'].join('\n'))
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( nr.b * mix( 1.0, 0.45, wet ), 0.06, 1.0 ); roughnessFactor = mix( roughnessFactor, 0.07, pud );')
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp( nr.b * mix( 1.0, 0.45, wet ), 0.06, 1.0 ); roughnessFactor = mix( sqrt( min( 1.0, roughnessFactor * roughnessFactor + 0.24 * clamp( length( fwidth( vTile ) ) * 14.0, 0.0, 1.0 ) ) ), 0.07, pud );'   /* stones too small to be seen one by one still scatter the light: no sheet of sun on far wet paving */)
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = lay > 15.5 && lay < 18.5 ? 0.35 * ( 1.0 - grime ) : 0.0;')
         .replace('#include <normal_fragment_maps>', 'normal = bumped( normal, - vViewPosition, vTile, ( nr.rg * 2.0 - 1.0 ) * ( 1.0 - pud ) * 1.1 );')
         .replace('#include <emissivemap_fragment>', 'float gl = vMat.z / 255.0; totalEmissiveRadiance += tn * gl * gl * 9.0 * uGlowK;')
-        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= wAO; reflectedLight.indirectSpecular *= wAO; reflectedLight.directDiffuse *= 0.35 + 0.65 * wAO; reflectedLight.directSpecular *= wAO;');
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= wAO; reflectedLight.indirectSpecular *= wAO; reflectedLight.directDiffuse *= 0.35 + 0.65 * wAO; reflectedLight.directSpecular *= wAO;' + (!o.coast ? '' :
+          '\n { float q = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) ); if ( q > 0.5 ) reflectedLight.directSpecular *= mix( 1.0, ( 0.5 + 0.5 * ( 1.0 - exp( ( 0.5 - q ) * 2.0 ) ) ) / q, smoothstep( 0.8, 0.95, vNw.y ) ); }'   /* a low sun on wet paving is bright, not a hole burnt in the picture */));
     });
   };
 
   // ---------------------------------------------------------------- rock and turf, textured by position
+  SR.on('atmos', function (a) { var k = a.rock || [1, 1]; U.uRock.value.set(k[0], k[1]); });
   Mt.rock = function (o) {
     o = o || {}; var L = Mt.L, cave = !!o.cave, lite = !cave && R.q.detail === 0; return wire(std(o.mat), 'rock' + (cave ? 'c' : lite ? 'l0' : 'l'), function (sh) {
       sh.vertexShader = 'attribute vec4 _tint; varying vec4 vTint; varying vec3 vNw;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTint = _tint; vNw = normalize( mat3( modelMatrix ) * normal );');
-      sh.fragmentShader = (lite ? '#define LITE\n' : '') + 'varying vec4 vTint; varying vec3 vNw;\n' + HEAD + ['', 'vec4 gA; vec3 gN;'].concat(cave ? [] : [
+      sh.fragmentShader = (lite ? '#define LITE\n' : '') + 'varying vec4 vTint; varying vec3 vNw;\n' + R.keep('vTint', 1) + HEAD + ['', 'vec4 gA; vec3 gN;'].concat(cave ? [] : [
         // jointed rock: tall blocks side by side, their level cracks at different heights, each broken again into small ones. Gives metres to the nearest big and small crack, a number for the small block and one for the big
         'float h11(float p){ p = fract(p * 0.1031); p *= p + 33.33; p *= p + p; return fract(p); }',
         'vec2 joint(float x, float s){ float i = floor(x), f = x - i, a = h11(i + s) * 0.62; bool lo = f < a; float k = lo ? i - 1.0 : i, l = lo ? f + 1.0 - h11(k + s) * 0.62 : f - a, r = lo ? a - f : 1.0 - f + h11(k + 1.0 + s) * 0.62; l += step(h11(k + s + 1301.0), 0.36) * 9.0; r += step(h11(k + s + 1302.0), 0.36) * 9.0; return vec2(min(l, r), k); }',
@@ -71,15 +74,18 @@
         'void tri(vec3 p, vec3 n, vec3 w, float lay, out vec3 col, out vec3 nw, out float ro){ vec2 ux = p.zy, uy = p.xz, uz = p.xy; vec3 cx = vec3(0.0), cy = cx, cz = cx, rx = vec3(0.5, 0.5, 1.0), ry = rx, rz = rx;',
         ' if (w.x > 0.02) { cx = texture(tAlb, vec3(ux, lay)).rgb; rx = texture(tNR, vec3(ux, lay)).rgb; } if (w.y > 0.02) { cy = texture(tAlb, vec3(uy, lay)).rgb; ry = texture(tNR, vec3(uy, lay)).rgb; } if (w.z > 0.02) { cz = texture(tAlb, vec3(uz, lay)).rgb; rz = texture(tNR, vec3(uz, lay)).rgb; }',
         ' col = lin(cx * w.x + cy * w.y + cz * w.z); ro = rx.b * w.x + ry.b * w.y + rz.b * w.z; vec2 a = rx.rg * 2.0 - 1.0, b = ry.rg * 2.0 - 1.0, c = rz.rg * 2.0 - 1.0; nw = normalize(n + (vec3(0.0, a.y, a.x) * w.x + vec3(b.x, 0.0, b.y) * w.y + vec3(c.x, c.y, 0.0) * w.z) * 1.15); }']).join('\n') + '\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', ['vec3 Nw = normalize( vNw ), tw = pow( abs( Nw ), vec3( 5.0 ) ); tw /= tw.x + tw.y + tw.z; vec4 nz = texture2D( tNoise, vWp.xz * 0.021 + vWp.y * 0.017 ), nz2 = texture2D( tNoise, vWp.zx * 0.11 + vWp.y * 0.07 ); float wAO = vTint.a, wet, ro, wetR = 1.0; vec3 tx, nrw;'].concat(cave ? [
+        .replace('#include <map_fragment>', ['vec3 Nw = dot( vNw, vNw ) > 1e-8 ? normalize( vNw ) : vec3( 0.0, 1.0, 0.0 ), tw = pow( abs( Nw ), vec3( 5.0 ) ); tw /= tw.x + tw.y + tw.z; vec4 nz = texture2D( tNoise, vWp.xz * 0.021 + vWp.y * 0.017 ), nz2 = texture2D( tNoise, vWp.zx * 0.11 + vWp.y * 0.07 ); float wAO = vTint.a, wet, ro, wetR = 1.0; vec3 tx, nrw;'].concat(cave ? [
           // the mine: hewn rock overhead and at the sides, trodden mud underfoot, water finding its way down
           // (the picture is laid a quarter turn round, a little larger, in every other patch, so its long cracks do not come back every few metres)
           ' vec3 c2, n2, wq = vWp * 0.37 + ( nz.r - 0.5 ) * 0.14; float r2, va = smoothstep( 0.47, 0.57, nz.g + ( nz2.g - 0.5 ) * 0.34 ); tx = vec3( 0.0 ); nrw = Nw; ro = 0.9; if ( va < 0.99 ) tri( wq, Nw, tw, 0.0, tx, nrw, ro );',
           ' if ( va > 0.01 ) { tri( wq.yxz * 0.79 + 0.41, Nw.yxz, tw.yxz, 0.0, c2, n2, r2 ); tx = mix( tx, c2, va ); nrw = normalize( mix( nrw, n2.yxz, va ) ); ro = mix( ro, r2, va ); } float fl = smoothstep( 0.55, 0.85, Nw.y + ( nz2.r - 0.5 ) * 0.35 ); if ( fl > 0.01 ) { vec2 q = vWp.xz * 0.62; c2 = lin( texture( tAlb, vec3( q, 2.0 ) ).rgb ); vec3 e = texture( tNR, vec3( q, 2.0 ) ).rgb; tx = mix( tx, c2 * 1.25, fl ); ro = mix( ro, e.b, fl ); nrw = normalize( mix( nrw, normalize( Nw + vec3( e.r * 2.0 - 1.0, 0.0, e.g * 2.0 - 1.0 ) ), fl ) ); }',
+          // close to, the same stone once more, much finer: only what is lighter or darker than its surroundings, and how it is dented
+          ' float gk = 1.0 - smoothstep( 1.6, 6.5, length( vViewPosition ) ); if ( gk > 0.01 ) { bool gx = tw.x > 0.5, gy = !gx && tw.y > 0.5; vec3 gp = vec3( ( gx ? vWp.zy : gy ? vWp.xz : vWp.xy ) * 3.1 + nz2.rg * 0.2, fl > 0.5 ? 2.0 : 0.0 ), g1 = texture( tAlb, gp ).rgb, g0 = textureLod( tAlb, gp, 5.0 ).rgb, ge = texture( tNR, gp ).rgb; vec2 gd = ( ge.rg * 2.0 - 1.0 ) * gk * 1.1;',
+          '  tx *= mix( 1.0, clamp( dot( g1, vec3( 0.33 ) ) / max( dot( g0, vec3( 0.33 ) ), 0.04 ), 0.4, 1.9 ), gk * .9 ); nrw = normalize( nrw + ( gx ? vec3( 0.0, gd.y, gd.x ) : gy ? vec3( gd.x, 0.0, gd.y ) : vec3( gd, 0.0 ) ) ); }',
           ' vec2 dw = vec2( nz.r - 0.5, nz2.r - 0.5 ); float drip = smoothstep( 0.56, 0.78, texture2D( tNoise, vec2( ( vWp.x * 0.83 + vWp.z * 0.71 ) * 0.041 + dw.x * 0.16 + dw.y * 0.05, vWp.y * 0.030 + dw.x * 0.12 ) ).g * 0.62 + texture2D( tNoise, vec2( ( vWp.x * 0.62 - vWp.z * 0.88 ) * 0.0173 + dw.y * 0.09 + 0.4, vWp.y * 0.013 ) ).r * 0.45 ) * ( 1.0 - fl ); wet = clamp( vTint.b * 2.0 - 1.0 + drip * 0.7 + fl * smoothstep( 0.5, 0.7, nz.g ) * 0.9, 0.0, 1.0 ); tx *= mix( vec3( 0.82, 0.80, 0.86 ), vec3( 1.12, 0.95, 0.78 ), nz.r ); tx *= 0.62 + 0.76 * vTint.r;',
           ' float cu = texture2D( tNoise, vec2( ( vWp.x * 0.91 - vWp.z * 0.77 ) * 0.137 + dw.y * 0.22, vWp.y * 0.051 + nz.r * 0.3 ) ).r * 0.6 + texture2D( tNoise, vec2( ( vWp.x * 0.7 + vWp.z ) * 0.61 + dw.x * 0.4, vWp.y * 0.17 ) ).g * 0.4; tx = mix( tx, vec3( 0.13, 0.24, 0.19 ) * ( 0.35 + nz2.g ), smoothstep( 0.60, 0.80, cu ) * smoothstep( 0.5, 0.7, nz.b ) * ( 1.0 - fl ) * 0.35 );'] : [
           // the coast: granite and slate, broken along its joints, stained and grown over; turf on top; black, white and green bands above the sea
-          ' float dist = length( vViewPosition ), farK = smoothstep( 60.0, 420.0, dist ), midK = 1.0 - smoothstep( 35.0, 170.0, dist ); vec3 Fn = normalize( cross( dFdx( vWp ), dFdy( vWp ) ) ); Fn *= dot( Fn, Nw ) < 0.0 ? - 1.0 : 1.0; vec2 jw = vec2( nz.r - 0.5, nz2.r - 0.5 );',
+          ' float dist = length( vViewPosition ), farK = smoothstep( 60.0, 420.0, dist ), midK = 1.0 - smoothstep( 35.0, 170.0, dist ); vec3 Fn = cross( dFdx( vWp ), dFdy( vWp ) ); float Fl = length( Fn ); Fn = Fl > 0.0 ? Fn / Fl : Nw; Fn *= dot( Fn, Nw ) < 0.0 ? - 1.0 : 1.0; vec2 jw = vec2( nz.r - 0.5, nz2.r - 0.5 );',
           ' float turf = smoothstep( 0.56, 0.76, Nw.y + ( nz2.r - 0.5 ) * 0.40 + ( nz2.g - 0.5 ) * 0.16 ) * smoothstep( 3.6, 7.0, vWp.y + ( nz.r - 0.5 ) * 7.0 ) * min( vTint.g * 2.0, 1.0 ); vec3 Rn = normalize( mix( Nw, Fn, 0.72 * ( 1.0 - turf ) ) ); vec3 rw = pow( abs( Rn ), vec3( 5.0 ) ); rw /= rw.x + rw.y + rw.z;',
           // (LITE: the version for weak machines. One side of the rock at a time, fewer stains, plainer grass)
           '#ifdef LITE', ' rw = rw * rw * rw; rw /= rw.x + rw.y + rw.z;', '#endif',
@@ -102,6 +108,8 @@
           ' float st = texture2D( tNoise, vec2( ( vWp.x * 0.83 + vWp.z * 0.71 ) * 0.031 + jw.x * 0.12, vWp.y * 0.0095 + jw.y * 0.05 ) ).g * 0.6',
           '#ifdef LITE', ' + nz.r * 0.4;', '#else', ' + texture2D( tNoise, vec2( ( vWp.x * 0.62 - vWp.z * 0.88 ) * 0.0127 + jw.y * 0.07, vWp.y * 0.0041 + 0.3 ) ).r * 0.4;', '#endif',
           ' float up_ = smoothstep( - 0.25, 0.35, Rn.y ); tx *= mix( 1.0, 0.56, smoothstep( 0.52, 0.72, st ) * side ); tx = mix( tx, lum * vec3( 1.75, 0.88, 0.40 ), smoothstep( 0.60, 0.80, 1.0 - st + ( nz.b - 0.5 ) * 0.4 ) * side * 0.42 );',
+          // under a storm the warm stone goes the colour of slate (an atmosphere's rock: how much of its own colour it keeps, and how light it stays)
+          ' tx = mix( dot( tx, vec3( 0.3, 0.55, 0.15 ) ) * vec3( 0.94, 0.99, 1.08 ), tx, uRock.x ) * uRock.y;',
           '#ifdef LITE', ' float lic = nz2.g * 0.78', '#else', ' float lic = nz2.g * 0.42 + texture2D( tNoise, vWp.xz * 0.43 + vWp.y * 0.31 ).g * 0.36', '#endif',
           ' + l0 * 0.75 * ( 1.0 - 0.6 * farK ); tx = mix( tx, vec3( 0.36, 0.215, 0.035 ) * ( 0.6 + lic ), smoothstep( 0.55, 0.74, lic ) * smoothstep( 3.2, 5.0, vWp.y + jw.x * 3.0 ) * smoothstep( 17.0, 8.0, vWp.y + jw.y * 8.0 ) * up_ * 0.60 ); tx = mix( tx, vec3( 0.26, 0.29, 0.21 ) * ( 0.5 + lic ), smoothstep( 0.52, 0.72, 1.0 - lic + ( nz.r - 0.5 ) * 0.5 ) * smoothstep( 7.0, 15.0, vWp.y ) * up_ * 0.50 );',
           '#ifndef LITE',
@@ -127,16 +135,16 @@
   };
 
   // a world that will be wanted soon: its files are fetched now and wait in the browser's own store
-  Mt.warm = function (name) { (name === 'mine' ? ['.json', '.glb', '.la.webp', '.lb.webp', '.map.webp'] : ['.json', '.glb.gz', '.hf.webp', '.sea.webp', '.vol.webp']).forEach(function (e) { fetch(url + name + e).then(function (r) { return r.arrayBuffer(); }).catch(function () {}); }); };
+  Mt.warm = function (name) { (name === 'mine' ? ['.json', '.glb', '.la.webp', '.lb.webp', '.map.webp'] : ['.json', '.glb.gz', '.hf.webp', '.sea.webp', '.vol.webp']).forEach(function (e) { fetch(url + name + e + VER).then(function (r) { return r.arrayBuffer(); }).catch(function () {}); }); };
 
   // ---------------------------------------------------------------- a world file: <name>.glb (still pieces, moving pieces), .json (collision, places, lamps)
   Mt.level = function (name, prog) {
     prog = prog || function () {}; var out = { root: new T.Group(), dyn: {}, fine: [], still: [], rock: [], data: null }, u = url + name;
     if (name === 'coast') return Mt.coast(name, prog, out);
-    return Promise.all([Mt.load(), fetch(u + '.json').then(function (r) { return r.json(); }), SR.Chars.decoder().then(function (d) { return new Promise(function (ok, no) { var l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(u + '.glb', ok, undefined, no); }); })]).then(function (a) {
+    return Promise.all([Mt.load(), fetch(u + '.json' + VER).then(function (r) { return r.json(); }), SR.Chars.decoder().then(function (d) { return new Promise(function (ok, no) { var l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); l.load(u + '.glb' + VER, ok, undefined, no); }); })]).then(function (a) {
       prog(.6); out.data = a[1]; var world = out.world = Mt.world(), rock = out.rockMat = Mt.rock({ cave: !!a[1].cave }), sh = R.q.shadow > 0;
       a[2].scene.updateMatrixWorld(true); a[2].scene.children.slice().forEach(function (o) {
-        var e = o.userData, m = o; if (!m.isMesh) return; m.material = e.kind === 'rock' ? rock : world; m.receiveShadow = true; m.castShadow = sh && !!e.shadow && !e.fine && !a[1].cave; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
+        var e = o.userData, m = o; if (!m.isMesh) return; m.material = e.kind === 'rock' ? rock : world; m.receiveShadow = true; m.castShadow = sh && !!(a[1].cave || e.shadow) && !e.fine; m.matrixAutoUpdate = false; m.updateMatrix(); m.geometry.computeBoundingSphere();
         if (e.kind === 'dyn') { var g = new T.Group(), id = m.name.replace(/^dyn_/, ''); g.name = id; g.position.fromArray(e.piv); g.rotation.y = e.yaw || 0; g.add(m); m.castShadow = sh; out.root.add(g); out.dyn[id] = g; } else { m.matrixWorld.copy(m.matrix); m.matrixWorldAutoUpdate = false; out.root.add(m); (e.kind === 'rock' ? out.rock : e.fine ? out.fine : out.still).push(m); } });
       var d = a[1]; return d.cave ? Mt.cave(name, d) : null;
     }).then(function () { prog(1); return out; });
@@ -176,7 +184,7 @@
   function shade(b, map) { b.onBeforeShadow = function (r, o, c, sc, g, m) { var I = b._instanceInfo, i, k, n = I.length; for (i = 0; i < n; i++) { k = I[i].geometryIndex; if (map[k] != null) { I[i].was = k; I[i].geometryIndex = map[k]; } } T.BatchedMesh.prototype.onBeforeShadow.call(b, r, o, c, sc, g, m); for (i = 0; i < n; i++) if (I[i].was != null) { I[i].geometryIndex = I[i].was; I[i].was = null; } }; }
   function entry(b, p, at, n) { var c = p.max, r = new T.Box3(new T.Vector3(0, 0, 0), new T.Vector3(c[0], c[1], c[2])), s = r.getBoundingSphere(new T.Sphere()); b._geometryInfo.push({ vertexStart: p.v0, vertexCount: p.n, reservedVertexCount: p.n, indexStart: at, indexCount: n, reservedIndexCount: n, start: at, count: n, boundingBox: r, boundingSphere: s, active: true }); return b._geometryCount++; }
   Mt.coast = function (name, prog, out) {
-    var u = url + name, t0; return Promise.all([Mt.load(), fetch(u + '.json').then(function (r) { return r.json(); }), fetch(u + '.glb.gz').then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { return unzip(new Uint8Array(b)); }), SR.Chars.decoder(), Mt.pixels(u + '.hf.webp'), Mt.pixels(u + '.sea.webp'), Mt.pixels(u + '.vol.webp')]).then(function (a) {
+    var u = url + name, t0; return Promise.all([Mt.load(), fetch(u + '.json' + VER).then(function (r) { return r.json(); }), fetch(u + '.glb.gz' + VER).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.arrayBuffer(); }).then(function (b) { return unzip(new Uint8Array(b)); }), SR.Chars.decoder(), Mt.pixels(u + '.hf.webp'), Mt.pixels(u + '.sea.webp'), Mt.pixels(u + '.vol.webp')]).then(function (a) {
       prog(.6); t0 = performance.now(); var d = out.data = a[1], b = a[2], dv = new DataView(b.buffer, b.byteOffset), jl = dv.getUint32(12, true), j = JSON.parse(new TextDecoder().decode(b.subarray(20, 20 + jl))), bin = b.subarray(28 + jl), D = window.MeshoptDecoder, sh = R.q.shadow > 0;
       out.world = Mt.world({ coast: 1 }); out.rockMat = Mt.rock({}); out.sets = []; out.moving = []; out.tpl = {};
       // what is in the file
@@ -196,7 +204,8 @@
       function normals(pos, nor, ix, p) {   // rock: from its finest level, big faces counting for more
         if (p.n * 3 > acc.length) acc = new Float32Array(p.n * 3); else acc.fill(0, 0, p.n * 3); var e = p.i0 + p.e.lods[0], v0 = p.v0, i, k;
         for (i = p.i0; i < e; i += 3) { var a = ix[i], b = ix[i + 1], c = ix[i + 2], a4 = a * 4, b4 = b * 4, c4 = c * 4, ux = pos[b4] - pos[a4], uy = pos[b4 + 1] - pos[a4 + 1], uz = pos[b4 + 2] - pos[a4 + 2], vx = pos[c4] - pos[a4], vy = pos[c4 + 1] - pos[a4 + 1], vz = pos[c4 + 2] - pos[a4 + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; a = (a - v0) * 3; b = (b - v0) * 3; c = (c - v0) * 3; acc[a] += x; acc[a + 1] += y; acc[a + 2] += z; acc[b] += x; acc[b + 1] += y; acc[b + 2] += z; acc[c] += x; acc[c + 1] += y; acc[c + 2] += z; }
-        for (i = 0; i < p.n; i++) { var X = acc[i * 3], Y = acc[i * 3 + 1], Z = acc[i * 3 + 2], l = 127 / (Math.sqrt(X * X + Y * Y + Z * Z) || 1); k = (v0 + i) * 4; nor[k] = X * l; nor[k + 1] = Y * l; nor[k + 2] = Z * l; }
+        for (i = 0; i < p.n; i++) { var X = acc[i * 3], Y = acc[i * 3 + 1], Z = acc[i * 3 + 2], l = 127 / (Math.sqrt(X * X + Y * Y + Z * Z) || (Y = 1)); k = (v0 + i) * 4;   // (faces without a size say no way: up, or it is no number for the card)
+          nor[k] = X * l; nor[k + 1] = Y * l; nor[k + 2] = Z * l; }
       }
       var rk = P.filter(function (p) { return p.rock; }), wd = P.filter(function (p) { return !p.rock && p.e.kind !== 'dyn'; }), dy = P.filter(function (p) { return p.e.kind === 'dyn'; }), by = {}; P.forEach(function (p) { by[p.name] = p; });
       var m4 = new T.Matrix4(), q4 = new T.Quaternion(), UP = new T.Vector3(0, 1, 0), v3 = new T.Vector3(), s3 = new T.Vector3(), PLAIN = new T.Vector4(.5, .5, .5, 0), own = new T.Vector4();
@@ -217,8 +226,9 @@
       dy.forEach(function (p) {
         var g = heap([p], false), grp = new T.Group(), id = p.name.slice(4), at = 0; grp.name = id; g.boundingBox = new T.Box3(new T.Vector3(), new T.Vector3().fromArray(p.max)); g.boundingSphere = g.boundingBox.getBoundingSphere(new T.Sphere());
         p.e.lods.forEach(function (n, i) { if (!n) return; var h = new T.BufferGeometry(); for (var k in g.attributes) h.setAttribute(k, g.attributes[k]); h.setIndex(new T.BufferAttribute(g.index.array.subarray(at, at + n), 1)); h.boundingBox = g.boundingBox; h.boundingSphere = g.boundingSphere; at += n; var m = new T.Mesh(h, out.world); m.position.fromArray(p.o); m.scale.setScalar(p.s); m.receiveShadow = true; m.castShadow = sh && i !== 1; m.userData.lod = i; m.visible = i < 2; m.updateMatrix(); m.matrixAutoUpdate = false; grp.add(m); });
-        grp.position.fromArray(p.e.piv); grp.rotation.y = p.e.yaw || 0; if (p.e.hide) grp.visible = false; if (grp.children.some(function (m) { return m.userData.lod === 2; })) out.tpl[id] = grp; else out.root.add(grp); out.dyn[id] = grp; });
+        grp.position.fromArray(p.e.piv); grp.rotation.y = p.e.yaw || 0; if (p.e.hide) grp.visible = false; if (grp.children.some(function (m) { return m.userData.lod === 2; })) { out.tpl[id] = grp; if (id === 'marigold') SR.Rooms(grp, [2.62, 5.27, 7.77]); } else out.root.add(grp); out.dyn[id] = grp; });
       d.masts.forEach(function (q, i) { var g = Mt.make(out, 'mast'); g.position.set(q[0], q[1], q[2]); g.rotation.y = q[3]; g.name = 'mast' + i; out.dyn['mast' + i] = g; out.root.add(g); });
+      ['smack0', 'smack1', 'smack2', 'smack3'].forEach(function (id) { if (out.tpl[id]) heal(out.tpl[id]); });
       out.boats = d.moored.map(function (q) { var g = Mt.make(out, q[0]); g.position.set(q[1], 0, q[2]); g.rotation.set(0, q[3], 0, 'YXZ'); g.userData.at = q; out.root.add(g); return g; });
       // ---- what stops you
       var f = d.hf, H = new Float32Array(f.nx * f.nz), s = a[4].data; for (var i = 0; i < H.length; i++) H[i] = (s[i * 4] * 256 + s[i * 4 + 1]) * .05 - 40; f.h = H;
@@ -229,7 +239,33 @@
         function box(im, k) { var o = new Uint8Array(v.nx * v.ny * v.nz * 4), s = new Uint8Array(im.data.buffer), w = im.width; for (k = 0; k < v.nz; k++) { var cx = (k / v.per | 0) * v.nx, cy = (k % v.per) * v.ny; for (var j = 0; j < v.ny; j++) { var a = ((cy + j) * w + cx) * 4; o.set(s.subarray(a, a + v.nx * 4), (k * v.ny + j) * v.nx * 4); } } return o; }
         v.a = box(p[0]); v.b = box(p[1]); if (p[2]) { var s = box(p[2]); for (var i = 0; i < s.length; i += 4) { v.a[i + 3] = s[i]; v.b[i + 3] = s[i + 1]; } } }); })); }).then(function () { prog(1); return out; });
   };
+  /*
+   * The mine: what the rock hides is not drawn. tools/world/see.js looked out from every spot of a grid and noted which pieces can be seen from there
+   * (data.see: `sets`, bits in base 36, and `run`, the grid as runs of set numbers; 0 = nobody can stand there). A piece is drawn if the camera's spot
+   * or the shadow lamp's sees it, and only what the lamp sees throws a shadow. Somewhere the list knows nothing about, everything is drawn.
+   */
+  Mt.seen = function (lv) {
+    var s = lv.data.see, by = {}, all = lv.rock.concat(lv.still, lv.fine); if (!s) return; all.forEach(function (m) { by[m.name] = m; }); var order = s.names.map(function (n) { return by[n]; });
+    if (order.some(function (m) { return !m; }) || order.length !== all.length) { console.warn('mine.json was made for another mine.glb: run tools/world/see.js'); return; }
+    var of = new Uint16Array(s.nx * s.nz), k = 0, i; for (i = 0; i < s.run.length; i += 2) { of.fill(s.run[i], k, k + s.run[i + 1]); k += s.run[i + 1]; }
+    lv.eye = { s: s, of: of, sets: [null].concat(s.sets.map(function (t) { return Uint32Array.from(t.split('.'), function (w) { return parseInt(w, 36); }); })), m: order, cast: order.map(function (m) { return m.castShadow; }), a: -1, b: -1 };
+  };
+  function spotOf(E, p) { var s = E.s, i = Math.floor((p.x - s.x0) / s.cell), j = Math.floor((p.z - s.z0) / s.cell); return i < 0 || j < 0 || i >= s.nx || j >= s.nz ? 0 : E.of[j * s.nx + i]; }
+  // out: with the eye inside the rock (cam.js backs it in there), the places where its view comes out of it: what can be seen from any of them is drawn
+  Mt.see = function (lv, p, lamp, out) {
+    var E = lv.eye; if (!E) return; var a = E.off ? 0 : spotOf(E, p), b = lamp ? spotOf(E, lamp) : -1, o = 0, j; if (out && out.length && !E.off) for (j = 0; j < out.length; j++) o = (o * 8191 + spotOf(E, out[j])) % 1e9; if (a === E.a && b === E.b && o === E.o) return; E.a = a; E.b = b; E.o = o;
+    var A = E.sets[a]; if (o) { var U_ = E.many || (E.many = new Uint32Array(E.sets[1].length)); U_.fill(0); if (A) out = out.concat(p); for (j = 0; j < out.length; j++) { var S_ = E.sets[spotOf(E, out[j])]; if (S_) for (var z = 0; z < U_.length; z++) U_[z] |= S_[z]; } A = U_; } var B = b < 0 ? null : E.sets[b]; for (var i = 0, n = E.m.length; i < n; i++) { var w = i >> 5, q = 1 << (i & 31), lit = b >= 0 && (!B || !!(B[w] & q)); E.m[i].visible = !A || !!(A[w] & q) || lit; E.m[i].castShadow = E.cast[i] && (lit || b < 0); }
+  };
   // a copy of a template that looks after its own detail
+  // the fishing boats' sterns were built facing inward, so nobody ever saw them: whatever lies against its own normals is turned round
+  function heal(o) {
+    var a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), q = new T.Vector3();
+    o.traverse(function (m) {
+      var g = m.isMesh && m.geometry, x = g && g.index, p, n, i, i0, i1, i2; if (!x || !g.attributes.normal || g.userData.healed) return; g.userData.healed = true; p = g.attributes.position; n = g.attributes.normal;
+      for (i = 0; i < x.count; i += 3) { i0 = x.getX(i); i1 = x.getX(i + 1); i2 = x.getX(i + 2); a.fromBufferAttribute(p, i0); b.fromBufferAttribute(p, i1).sub(a); c.fromBufferAttribute(p, i2).sub(a); b.cross(c); q.fromBufferAttribute(n, i0); c.fromBufferAttribute(n, i1); q.add(c); c.fromBufferAttribute(n, i2); q.add(c); if (b.dot(q) < 0) { x.setX(i + 1, i2); x.setX(i + 2, i1); } }
+      x.needsUpdate = true;
+    });
+  }
   Mt.make = function (lv, id) { var g = lv.tpl[id].clone(); g.userData.lod = -1; lv.moving.push(g); return g; };
   var _mp = new T.Vector3(), LODK = { low: .62, medium: 1, high: 1.35 };
   function detail(g, d) { var l = d < (g.userData.near || 55) ? 0 : d < (g.userData.far || 190) ? 1 : 2; if (l === g.userData.lod) return; g.userData.lod = l; g.children.forEach(function (m) { var k = m.userData.lod; if (k === 0) m.visible = l < 2; else if (k === 1) m.visible = l === 0; else if (k === 2) m.visible = l === 2; }); }
@@ -247,6 +283,7 @@
     var W_ = SR.Water; if (W_ && W_.on) for (i = 0; i < lv.boats.length; i++) { var b = lv.boats[i], q = b.userData.at, X = q[1], Z = q[2], dd = Math.hypot(X - p.x, Z - p.z); if (dd > 260 * k) continue; var L = q[0] === 'punt' ? 1.4 : 3.2, sn = Math.sin(q[3]), cs = Math.cos(q[3]), y0 = W_.height(X, Z), yf = W_.height(X + sn * L, Z + cs * L), yb = W_.height(X - sn * L, Z - cs * L), yr = W_.height(X + cs * 1.2, Z - sn * 1.2); b.position.y = (y0 * 2 + yf + yb) / 4; b.rotation.x = -Math.atan2(yf - yb, 2 * L) * .8; b.rotation.z = Math.atan2(yr - y0, 1.2) * .5 + Math.sin(W_.t * .9 + i * 1.7) * .02; }
     Mt.lights(lv, p);
   };
+  R.later.push(function (L) { var l = L.lv && L.lv.data.lights; if (l) l.forEach(function (v) { R.volTex(v).forEach(function (t) { R.renderer.initTexture(t); }); }); });
   // the lamplight box round the camera: inside the boathouse, or over the quay
   Mt.lights = function (lv, p) {
     var L = lv.data.lights, best = null, i; if (!L || !L.length) return; for (i = 0; i < L.length; i++) { var v = L[i], x1 = v.x + v.nx * v.cell, z1 = v.z + v.nz * v.cell, dx = Math.max(v.x - p.x, p.x - x1, 0), dz = Math.max(v.z - p.z, p.z - z1, 0), d = Math.hypot(dx, dz) - (v === lv.lit3 ? 40 : 0); if (d < 700 && (!best || d < best.d)) best = { v: v, d: d }; }
@@ -261,5 +298,5 @@
       function put(v, x, y, z, yaw, s) { var c = v.cell * s, own = yaw || v.at; W.addVol({ x0: x + v.lo[0] * s, y0: y + v.lo[1] * s, z0: z + v.lo[2] * s, cell: c, nx: v.n[0], ny: v.n[1], nz: v.n[2], d: v.d, k: d.vk * s, yaw: yaw, cx: own ? x : x + v.lo[0] * s + v.n[0] * c / 2, cz: own ? z : z + v.lo[2] * s + v.n[2] * c / 2 }); }
       lv.boxes = d.boxes.map(function (b) { return W.addBox(Object.assign({}, b)); }); (d.zones || []).forEach(function (z) { W.addZone(z); }); if (d.nav && lv.nav !== false) W.buildNav(1, d.nav); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); Mt.lod(lv, R.camera); return;
     }
-    if (d.grids) { SR.W.cave = d.grids.cave; SR.W.setTerrain(d.grids.hf); R.setVolume(d.light); } lv.boxes = d.boxes.map(function (b) { return SR.W.addBox(Object.assign({}, b)); }); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); };
+    if (d.grids) { Mt.seen(lv); SR.W.cave = d.grids.cave; SR.W.setTerrain(d.grids.hf); R.setVolume(d.light); } lv.boxes = d.boxes.map(function (b) { return SR.W.addBox(Object.assign({}, b)); }); (SR.G.level && SR.G.level.root || R.scene).add(lv.root); };
 })();

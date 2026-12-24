@@ -93,6 +93,35 @@ purslane
 cavolo nero
 
 [add]
+Marrowfat peas
+Green zebra cherry tomato
+Flageolet beans
+Green striped cushaw
+Green meat radish
+Friariello pepper
+Gem squash
+Dolma biber
+Hangzhou pepper
+Italian long hot pepper
+Oaxacan green corn
+Thai long green eggplant
+Peter pan squash
+Mushy peas
+Jack bean
+Pigeon peas
+Green chili
+Breadfruit
+Broccoli stems
+Scotch kale
+Brussels sprout leaves
+Bamboo mustard cabbage
+Mexican squash
+Green amaranth
+Pohole
+Chameh
+Mugwort
+Rhubarb chard
+Bright lights chard
 # Green vegetables the filter's 51 names leave out. All are on the list already (or added in l-vegetables.txt).
 kohlrabi
 tomatillo

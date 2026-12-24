@@ -36,6 +36,7 @@
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); ui();
         // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay)
         const v = MO.missions.current.views[0], tmp = ['r', 's', 'f'].map((k, i) => MO.enemies.actor(k, v[3] + i * 0.8, v[5])); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
+        if (MO.R.noCard) { const f = $('t-foot'); f.textContent = MO.T('This browser is drawing without your graphics card, so the game will run slowly. Turn on graphics acceleration in the browser\'s settings, then reload the page.'); f.style.color = 'rgba(232,227,214,.85)'; }
         MO.R.warm(); tmp.forEach((s) => s.remove()); booted = true; bootStep(1); window.__ready = true;
         let ok = false; try { ok = localStorage.getItem('ironveil:terms') === '1'; } catch (e) {}
         M.state = 'title'; show(ok ? 'title' : 'note'); $('boot').classList.add('done'); requestAnimationFrame(frame); MO.emit('ready'); });
@@ -139,6 +140,7 @@
     const S = MO.settings, on = (id, fn) => $(id).addEventListener('click', fn);
     on('b-accept', () => { try { localStorage.setItem('ironveil:terms', '1'); } catch (e) {} show('title'); });
     on('b-deploy', () => deploy(false)); on('b-again', () => deploy(false)); on('b-retry', () => deploy(true));
+    on('b-easy', () => { if (deployT) return; S.diff = $('s-diff').value = 'recruit'; MO.applyDiff(); MO.store(); deploy(true); });
     on('b-cont', () => { if (!deployT) deploy(M.resume()); });
     // a button that would throw play away asks first: one press changes its words, a second within 4 s does it (`when`: only if there is something to lose)
     const sure = (id, ask, when, fn) => { const b = $(id); let t = 0, t0 = 0, was = ''; const off = () => { if (t) { clearTimeout(t); t = 0; b.classList.remove('arm'); b.textContent = was; } };
@@ -158,7 +160,7 @@
     addEventListener('keydown', (e) => { const b = e.key === 'Escape' && (MO.screen === 'settings' ? 'b-sclose' : MO.screen === 'controls' ? 'b-cclose' : ''); if (b) { e.preventDefault(); e.stopPropagation(); $(b).click(); } }, true);      // (Escape is Done here; it goes no further, or it would also close the pause menu behind)
     on('b-sclose', () => { MO.store(); show(back); }); on('b-cclose', () => show(back));
     $('s-q').value = S.quality; $('s-sens').value = S.sens; $('s-fov').value = S.fov; $('s-vol').value = S.vol; $('s-inv').checked = S.invertY; $('s-blood').checked = $('n-blood').checked = S.blood; if (MO.mp) { $('s-diff').closest('.row').hidden = true; $('pause').querySelector('h2').textContent = 'Menu'; }
-    $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); });
+    $('s-q').addEventListener('change', (e) => { S.quality = e.target.value; MO.store(); MO.R.easeForget(); });      // (Auto chosen again looks at the computer afresh)
     $('s-sens').addEventListener('input', (e) => { S.sens = +e.target.value; }); $('s-fov').addEventListener('input', (e) => { S.fov = +e.target.value; });
     $('s-vol').addEventListener('input', (e) => { S.vol = +e.target.value; if (MO.audio.ready) MO.audio.setVolume(S.vol); });
     $('s-mus').value = typeof S.music === 'number' ? S.music : 0.8; $('s-mus').addEventListener('input', (e) => { S.music = +e.target.value; });
@@ -183,7 +185,7 @@
   let tvi = 0, tvt = 0, pauseDrawn = 0;
   function frame(now, manual) {
     if (manual !== true) requestAnimationFrame(frame);
-    let dt, late = 0; if (manual === true) dt = 0.033; else { const raw = Math.max(0, (now - last) / 1000 || 0.016); dt = Math.min(0.05, raw); late = Math.min(0.3, raw) - dt; last = now; } frames++;
+    let dt, late = 0; if (manual === true) dt = 0.033; else { MO.R.watch(now - last, M.state !== 'pause' && !document.hidden); const raw = Math.max(0, (now - last) / 1000 || 0.016); dt = Math.min(0.05, raw); late = Math.min(0.3, raw) - dt; last = now; } frames++;
     const P = MO.player, R = MO.R, I = MO.input, st = M.state;
     if (st === 'pause') { if (now - pauseDrawn > 250) { pauseDrawn = now; R.render(MO.time, 0); } return; }      // paused: the picture behind the menu is still, so draw it four times a second (for a resize), not sixty
     MO.time += dt;

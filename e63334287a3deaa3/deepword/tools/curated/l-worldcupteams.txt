@@ -120,3 +120,6 @@ el salvador|salvador
 north korea|korea dpr|korea democratic peoples republic
 iran|islamic republic of iran
 cape verde|cabo verde islands
+dr congo|zaire
+indonesia|dutch east indies
+germany|west germany

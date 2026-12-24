@@ -62,8 +62,19 @@ and every 10th sale in Prism pays 3 times (`y.ec`, not saved).
 
 **Pacing** (December 2026), for a free player who makes three 12-minute visits a day and cashes in when the game
 says so: Ruby Ridge on day 1, Prism Deep around day 5, the last shaft around day 10 (8 to 10.3 over nine seeds, all
-bones dug up, none of the day's jobs done); with every pass from the first minute it is day 3.2. A new mine earns
+bones dug up, none of the day's jobs done); with every pass from the first minute it is day 2.7 (2.7 to 3.0 over 16 players who
+hesitate, each differently). One scripted player alone is up to a day off: the old one cashed in with one or two shafts
+to go, and an earlier version that earned more at every visit looked slower for it. A new mine earns
 over 90% of the money within five minutes.
+
+**A tap** chips a nugget worth a quarter second of its own shaft, which on any shaft but the deepest was nothing
+beside a big company; so from the first cash-in on it is worth at least a tenth of a second of what everything earns
+(`D.SHAFT.hand`, five taps a second over all shafts): four taps a second are x1.4 on every day measured (2 to 13;
+before: x1.01 to x1.05). And at most a quarter of a second (`handMax`): the deepest shaft of the newest mine used to pay
+x2.9 to x7.4 for four taps a second, and is about x2 now (x1.7 to x2.2 on 26 saves of days 1 to 13). A tap hurries the
+miners too, but from the first cash-in on not those of a manager: that shaft earns most of the money, so it was another
+x2 on top. Before the first cash-in nothing is capped. Who only taps the deepest shaft has the last one on day 10.3
+(9.6 before December 2026, 8.6 without the cap), who plays normally on day 11.2.
 
 **A finished mine** (`D.FULL`, `core.fullMult(m)`, saved in `full` by mine id): build all 10 shafts of a mine once
 and everything it sells, nuggets too, is worth 25% more for good, and everything every other mine sells 10% more for
@@ -144,15 +155,23 @@ shop is open, offers a "+1 more" button (nothing that is paid for is ever called
 with the next pass's price that opens the shop at it (`TycoonShop.open('crew')`). Saved as `shafts[].x`; hands hired
 past the cap, when the passes were room for more paid ones, are kept and count as the pass's, and older saves start
 with none. The **Crew** button in the dock (with a badge counting slackers, also the C key and a tap on a crew goal)
-opens the Crew panel: every part with its manager, a Wake or Hire button, and the helper cards. 39 goals in order
-with cash rewards (the first 25 as before, including hiring the lift operator and minecart driver, waking a slacker,
+opens the Crew panel: every part with its manager, a Wake or Hire button, and the helper cards. 44 goals in order with
+cash rewards (30 before the first cash-in (`D.GOALS_V2`), a new one at least every minute or so before Shaft 2;
+including hiring the lift operator and minecart driver, waking a slacker,
 the Foreman, the break room and the Supervisor; then 14 for after the first cash-in: Star Powers, hired hands, level
 100 and beyond, the deep mines, more cash-ins; a save that had finished the old list resumes at `D.GOALS_V2`), then
 an endless "Earn $X in all" goal ("Cash in for Stars" is never the big line: the box names the cheapest thing left
 to build and in which mine, `goalNow` in `game.js`, and once cashing in is worth it that is the second line,
 `starLine`, so somebody who never does it is not stuck), and once every shaft is built the next floor of the Golden
-Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 32 trophies (including
-Rise and shine, Full crew, Clipboard king and Autopilot).
+Headframe; Auto-Run counts as done the goals to hire things it replaces, `core.goalCount`; 64 trophies: the first 32
+(including
+Rise and shine, Full crew, Clipboard king and Autopilot) pay 2% each for good; the other 32 (`sec` in `D.TROPHIES`,
+December 2026) are for day 4 and on, when a visit is often only building up again: things you do and collect that a
+cash-in does not take away (slackers woken, taps, bones, Stars, floors of the Golden Headframe). They pay 10 minutes
+of income once, not 2%: at 2% each the whole game was a day and a half shorter. Several won at one moment (an old
+save) come as one message with three times the money at most, and so do the endless "Earn $X" goals already passed.
+(Won right after a cash-in, when nothing earns yet, they pay what Head Start gives, at least $500: the old run's income
+would buy the whole new run at once.)
 
 **Prestige (Stars):** Stars come from everything the mines have ever earned (`starEarn`, never bought cash):
 `starsAt(E) = floor(10·((E / $100K)^0.066 − 1))`, and cashing in pays `starsAt(starEarn) + starOff − stars` (needs
@@ -176,7 +195,8 @@ banner that counts the multiplier up.
 operator, driver and the first 1, 2, 4, 6, 8, 10 shaft managers of every mine work for free), Head Start (10: a run
 starts with $500 up to $3e16; a level bought pays the difference into the run that is going on, and it is not
 income), Brighter Stars (10: +1% per Star each), Greased Gear (6: lift and minecart +15% faster each), Strong Arm
-(5: one more nugget per tap each), Haggler (5: shafts and mines 10% cheaper each) and Night Shift (4: one more hour
+(5: a tap pays at least 13, 16, 19, 22, 25% of a second of all income in place of 10, `core.handShare`: four a second
+are x1.4 without it and x2 with all of it, on any shaft), Haggler (5: shafts and mines 10% cheaper each) and Night Shift (4: one more hour
 of away earnings each).
 
 **Saving:** `Tycoon.store('motherlode:v2', 1, migrate)`, every 5 s and on `pagehide`/`visibilitychange`, with a
@@ -189,7 +209,9 @@ on every save and save code. Version 3 added `pow` (Star Power levels) and `star
 with `starEarn` set to what its Stars are worth plus the run's earnings (so held Stars are kept and the next ones
 start from there) and no powers. Version 2 added `fore {L, on, mode}`, `sup`, `plan {L, on}`, `mines[].brk`,
 `lift.q`, `yard {L, pile, carry, q, boss, ab, cd}` and `gid` (the open goal's id, so goals added to the list later
-keep players on the same goal; older saves are mapped by `OLD_GOALS`). A v1 save keeps its lift and warehouse
+keep players on the same goal; older saves are mapped by `OLD_GOALS`; `glen` is how long the list was, so a save past
+its end stays as far past a longer one. Shafts 2 and 3 of the first mine have their own low prices, `D.SHAFT.first`).
+A v1 save keeps its lift and warehouse
 working: any mine that already had a shaft manager gets the lift operator and minecart driver for free, and ore that
 warehouse workers were carrying goes back on the pile. `awayPaid` and `awayOwe` (December 2026) remember how much of
 the last absence was paid, so putting the computer's clock forward and back doesn't pay the same hours twice
@@ -201,7 +223,8 @@ old mine and shaft prices (`oldRun` 1, `old`/`oldG` in `D.MINES`) until it cashe
 only Prism Deep dearer, to keep the long game as long after `D.FULL_ALL` and longer job prizes; a run begun under
 `bal: 2` keeps its prices the same way (`oldRun` 2, `mid`/`midG`). The old 3D save `motherlode:v1` is not read.
 
-**Away:** `Tycoon.away` with a 3 h cap at 50% (Idle Pro: 6 h at 100%), paid only from what the managed parts make (a
+**Away:** `Tycoon.away` with a 3 h cap at 50% (Idle Pro: 10 h at 100%, and 25% more on every sale, `D.PERK.pro`; the
+hours its text names are `PRO` in `tycoon-shop.js`), paid only from what the managed parts make (a
 mine with no lift operator or minecart driver earns nothing; everything with Auto-Run), once, with a welcome-back
 card that says how long was counted ("3 h max", more with Night Shift), counts up and showers coins on Collect (the
 big button, with the ad under it and quiet). A 2x boost keeps running while the player is away: it doubles the part
@@ -216,7 +239,8 @@ button only once it is useful: Crew after the first hire, Mines from the 5th sha
 Crew is kept from the start, `.wait`, so Crew never moves), Shop and the 2x boost only while the shop is open.
 Toasts come one at a time (`D.TOAST`: 2.2 s each, at most 3 waiting, older than 6 s dropped) as small pills, placed
 by `placeToasts` each time and while they stay: inside the top bar's band on a computer, just under the goal box on
-a phone, always clear of the box, an open panel and a glowing crystal; none come while the dig is open.
+a phone, always clear of the box, an open panel and a glowing crystal; none come while the dig is open, and on a low screen
+(under 500 px) none under a banner, which lies over them: they wait, and one already up is said again (`backToast`).
 
 **One box, two lines:** the goal, and under it (beside it with the phone sideways, when both fit) whichever matters
 now (`secondLine`): a new dig until it has been looked at, the job or the bone you are in the middle of (its count
@@ -288,7 +312,7 @@ Only the player's presses count, never a manager, a hired hand, the foreman or t
 minutes** of x2, as an ad does, and all three a tenth of the Stars the next cash-in would give, at least 1 (what
 longer boosts do to the pace is at the top of `js/jobs.js`).
 
-**Tests:** `node e63334287a3deaa3/motherlode/test.js` (475 checks, including what a cash-in gives, keeps and says,
+**Tests:** `node e63334287a3deaa3/motherlode/test.js` (508 checks, including what a cash-in gives, keeps and says,
 the Foreman's four rules in the very situations that used to go wrong, today's jobs, the dig (when bones come, the
 order of its three jobs, that every bone can be done, how long one takes, the save), a finished mine's 25%, the goal
 box and where toasts go, a tune per mine, every bone drawn, a save's age through the real `Tycoon.store`, boosts
@@ -297,4 +321,6 @@ Profits, the Star curve and old-save migration, every Star Power, the deep mines
 rules, each pass's own part, the Golden Headframe, a save from before the longer game, and a "long game" bot that
 makes three 12-minute visits a day, free and with every pass, and checks how many days everything takes, that there
 is always something to press and that the newest mine carries the income; it prints the pacing of a bot player:
-first sale, each manager, each shaft, each helper bought, slacks woken, and the long game).
+first sale, each manager, each shaft, each helper bought, slacks woken, and the long game). Messages (`toast`) wait
+while the welcome-back card or the dig is open. On a small phone held sideways the goal box takes the whole top row
+between the money and the Stars.

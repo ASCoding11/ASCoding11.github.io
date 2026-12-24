@@ -246,5 +246,670 @@ Basil flower|basil|sweet basil|holy basil|tulsi
 Aaron's beard|aarons beard|creeping st johns wort
 Asphodel|kings spear|jacobs rod
 Jerusalem sage|phlomis
+# Batch 44: kinds of the flowers whose name is a first name (every lily, rose, violet, iris, poppy ... on the list)
+water lily
+california poppy
+ox eye daisy
+christmas rose
+prickly rose
+evening primrose
+yellow iris
+desert rose
+easter lily
+baby rose
+aztec marigold
+southern magnolia
+yellow rose
+egyptian blue lily
+damask rose
+dog rose
+french lavender
+florists daisy
+japanese rose
+giant crape myrtle
+cape jasmine
+sasanqua camellia
+chinese rose
+french marigold
+common violet
+french rose
+bush lily
+cabbage rose
+sweetscented marigold
+climbing rose
+bearded iris
+common jasmine
+sweet magnolia
+tree marigold
+new england aster
+cucumber magnolia
+common blue violet
+pinnate dahlia
+saucer magnolia
+german iris
+star magnolia
+common hyacinth
+european michaelmas daisy
+orange lily
+lenten rose
+african lily
+banana magnolia
+tatarian aster
+stinking iris
+big leaf magnolia
+blue iris
+camelia rose
+new york aster
+gold band lily
+hoary rock rose
+burnet rose
+china aster
+musk rose
+armenian grape hyacinth
+martagon lily
+kobus magnolia
+tea rose
+bog heather
+loddon lily
+sweet iris
+alpine aster
+houpu magnolia
+broadleaved lavender
+black lily
+japanese big leaf magnolia
+woods rose
+bell heather
+prairie rose
+japanese iris
+regal lily
+common dog violet
+alpine rose
+lemon day lily
+field marigold
+sweet scabious egyptian rose
+tassel grape hyacinth
+wild violet
+rabbitear iris
+common sword lily
+redsepal evening primrose
+virginia rose
+evergreen rose
+hairy water lily
+field rose
+apple rose
+dogs tooth violet
+memorial rose
+cinnamom rose
+glaucous dog rose
+campbells magnolia
+field pansy
+early dog violet
+green heather
+japanese jasmine
+swamp rose
+black iris
+western red lily
+scottish primrose
+erect primrose
+siberian primrose
+sheep laurel
+star jasmine
+shining rose
+blood iris
+smooth rose
+wilsons magnolia
+dawsons magnolia
+copper iris
+henrys lily
+early blue violet
+amur rose
+chilean evening primrose
+beachhead iris
+japanese primrose
+rose evening primrose
+sargents magnolia
+western azalea
+leopard lily
+turks cap lily
+glacier lily
+tree violet
+checker lily
+japanese tree lilac
+canada lily
+peruvian lily
+baldhip rose
+nootka rose
+lovable lily
+chestnut rose
+shepards lily
+formosa lily
+beach evening primrose
+bigfruit evening primrose
+macartney rose
+pygmy water lily
+wall iris
+long scape iris
+laurel magnolia
+chinese lily
+grays lily
+long tail iris
+dogtooth violet
+stinking primrose
+chinese lilac
+villous lilac
+bog laurel
+panicled aster
+willmotts rose
+dwarf azalea
+spotted calla lily
+striped barbados lily
+baja rose
+barbados lily
+fourwing evening primrose
+ear leaf jasmine
+oakes evening primrose
+michigan lily
+columbia lily
+humboldt lily
+persian iris
+pale magnolia
+sweet white violet
+western lily
+turkish iris
+canadian white violet
+washington lily
+white marsh marigold
+coast lily
+kelleys lily
+sierra tiger lily
+gold coast jasmine
+himalayan musk rose
+bog white violet
+hairy grey heather
+cutleaf evening primrose
+douglas iris
+jalad iris
+smooth azalea
+creeping korean violet
+prairie violet
+virginia iris
+hong kong camellia
+crapnells camellia
+dog violet
+starch grape hyacinth
+whitewoolly rose
+alpine azalea
+dwarf iris
+persian lilac
+hong kong iris
+oregon iris
+grant duffs iris
+floating marsh marigold
+cloudforest magnolia
+carolina lily
+avalanche lily
+bolanders lily
+puerto rico magnolia
+sagebrush violet
+swamp azalea
+adobe lily
+red dahlia
+marsh blue violet
+white heath aster
+alpine violet
+kelloggs lily
+sego lily
+northern bog violet
+longspur violet
+small white violet
+downy yellow violet
+parrys primrose
+rice button aster
+siskiyou iris
+crested iris
+bowltube iris
+lemon lily
+vartanii iris
+great laurel
+flame azalea
+early azalea
+pine rose
+bakers violet
+birds foot violet
+canary violet
+granthams camellia
+hungarian lilac
+hungarian iris
+munzs iris
+acuminate violet
+pioneer violet
+ciliate lily
+redwood lily
+china violet
+mistassini primrose
+slender blue iris
+licorice marigold
+kamillas iris
+kolpakowskis iris
+morocco iris
+yellow calamine violet
+sea marigold
+sandhills lily
+del norte county iris
+cascade azalea
+alpine laurel
+cusicks primrose
+chocolate lily
+parrot lily
+cluster rose
+pine violet
+greenhorn adobe lily
+slender tubed iris
+fernalds iris
+purdys iris
+dwarf lake iris
+pink azalea
+pinkshell azalea
+pygmy rose
+ground rose
+oregon violet
+marsh violet
+common grape hyacinth
+carolina azalea
+wedgeleaf violet
+american field pansy
+cutleaf japanese violet
+dwarf violet iris
+cavedwelling primrose
+zigzag iris
+glade violet
+rock violet
+panhandle lily
+desert golden poppy
+elegant mariposa lily
+hairy white oldfield aster
+smooth blue aster
+sweginzows rose
+white prairie rose
+roundleaf yellow violet
+tufted poppy
+narrowleaf evening primrose
+yellow mariposa lily
+canna lily
+giant blue iris
+rainbow iris
+longtube iris
+pine lily
+south american evening primrose
+sierra primrose
+plumleaf azalea
+aromatic aster
+beckwiths violet
+douglas golden violet
+nuttalls violet
+pinto violet
+goosefoot yellow violet
+evergreen violet
+feltleaf violet
+arctic violet
+spanish iris
+willow leafed magnolia
+stool iris
+arctic yellow violet
+japanese violet
+spreading violet
+sweet violet
+red water lily
+superb mariposa lily
+sagebrush mariposa lily
+chinese violet
+splendid mariposa lily
+pygmy poppy
+primrose leaved violet
+rainier violet
+piedmont azalea
+angkang white magnolia
+field aster
+dixie iris
+shore aster
+savannah iris
+lemmons marigold
+timofeevs iris
+butterfly mariposa lily
+striped cream violet
+threepart violet
+halberdleaf yellow violet
+greenland primrose
+northern primrose
+southern coastal violet
+arrowleaf violet
+coast violet
+philippine lily
+birdcage evening primrose
+desert evening primrose
+mountain primrose
+gunnisons mariposa lily
+desert mariposa lily
+coast range mariposa lily
+yellow fawn lily
+thorny satin poppy
+blue wood aster
+diamondpetal california poppy
+sea dahlia
+bruneau mariposa lily
+panamint mountain mariposa lily
+plummers mariposa lily
+orange azalea
+calico aster
+appalachian violet
+aleutian violet
+oahu violet
+sheltons violet
+hairy violet
+white violet
+wonder violet
+selkirks violet
+alabama azalea
+dwarf marsh violet
+wedgeleaf primrose
+silvery primrose
+yellow evening primrose
+small evening primrose
+argentine evening primrose
+longflower evening primrose
+kunths evening primrose
+wavy leaf violet
+chilean yellow violet
+club shaped erica
+charleston mountain violet
+sellows magnolia
+subalpine mariposa lily
+pointedtip mariposa lily
+longbeard mariposa lily
+lyalls mariposa lily
+shirley meadows mariposa lily
+white mariposa lily
+southwestern annual saltmarsh aster
+broad fruit mariposa lily
+howells mariposa lily
+doubting mariposa lily
+golden mariposa lily
+abbeville iris
+rayless alkali aster
+incised leaf aster
+clackamas iris
+armenian sword lily
+wahiawa stream violet
+prostrate blue violet
+crownleaf evening primrose
+rusbys primrose
+bluedome primrose
+showy evening primrose
+roundleaf violet
+southern woodland violet
+delicate violet
+hawaii bog violet
+clubhair mariposa lily
+lemmons poppy
+weeds mariposa lily
+palmers mariposa lily
+fen violet
+hookers evening primrose
+counts violet
+channel island poppy
+san benito poppy
+parishs poppy
+clay mariposa lily
+coxs mariposa lily
+dunns mariposa lily
+greenes mariposa lily
+cedars mariposa lily
+alkali mariposa lily
+santa catalina mariposa lily
+winding mariposa lily
+plain mariposa lily
+sierra mariposa lily
+san luis mariposa lily
+siskiyou mariposa lily
+tiburon mariposa lily
+oakland mariposa lily
+umpqua mariposa lily
+monterey mariposa lily
+meadow evening primrose
+wolfs evening primrose
+georgia aster
+serpentine aster
+frank smiths violet
+hawaii violet
+teesdale violet
+beaked magnolia
+crimean iris
+nepal camellia
+trumpet evening primrose
+shortfruit evening primrose
+california evening primrose
+pine hyacinth
+howells violet
+ponderosa violet
+northern woodland violet
+southeastern annual saltmarsh aster
+hyrkanian daisy
+purplestem aster
+skyblue aster
+winecolor iris
+irish lace marigold
+thompsons iris
+hairy laurel
+cyme rose
+mountain azalea
+whitest evening primrose
+colorado springs evening primrose
+alpine primrose
+countess of shannons erica
+zangezurian rose
+santee azalea
+boreal primrose
+chukchi primrose
+pale evening primrose
+nuttalls evening primrose
+clelands evening primrose
+fourpoint evening primrose
+utah violet
+missouri violet
+guadalupe violet
+angelwing jasmine
+birdeye primrose
+anticosti island aster
+callahans mariposa lily
+shasta river mariposa lily
+longstem evening primrose
+ruby mountain primrose
+suisun marsh aster
+western silver aster
+white prairie aster
+greatas aster
+engelmanns evening primrose
+twoflower violet
+carolina violet
+southern annual saltmarsh aster
+texas aster
+thinleaf late purple aster
+wavyleaf aster
+white arrowleaf aster
+walters aster
+welshs aster
+western mountain aster
+yukon aster
+kubanian poppy
+northern bog aster
+largeflower aster
+elliotts aster
+manyray aster
+lindleys aster
+halls aster
+lyall aster
+fendlers aster
+late purple aster
+jessicas aster
+leafy aster
+florida water aster
+long leaved aster
+drummonds aster
+eastern silver aster
+douglas aster
+bottomland aster
+barrens silky aster
+savanna aster
+scaleleaf aster
+pineland aster
+soft aster
+rigid whitetop aster
+smooth violet prairie aster
+smooth white aster
+santa rita mountain aster
+smallhead aster
+shorts aster
+simmonds aster
+pygmy aster
+smooth white oldfield aster
+perennial saltmarsh aster
+bandanna daisy
+arctic primrose
+variableleaf evening primrose
+cavedwelling evening primrose
+shale barren evening primrose
+howards evening primrose
+seabeach evening primrose
+limestone violet
+alakai swamp violet
+new england blue violet
+clausens violet
+peking tree lilac
+eastern annual saltmarsh aster
+golden violet
+mediterranean rose
+goldenbowl mariposa lily
+sexton mountain mariposa lily
+mesopotamian iris
+woodyfruit evening primrose
+texas azalea
+western aster
+western meadow aster
+short rayed alkali aster
+pacific aster
+san bernardino aster
+eatons aster
+crookedstem aster
+yunnan lilac
+kentucky aster
+satin poppy
+texas evening primrose
+new mexico evening primrose
+lavender oldfield aster
+appalachian valley rose
+sinai primrose
+organ mountain evening primrose
+nodding evening primrose
+mexican evening primrose
+largeflower evening primrose
+curtiss evening primrose
+spotted evening primrose
+flaming gorge evening primrose
+gapsan violet
+willowleaf aster
+portuguese daisy
+rhiannons aster
+thick stem aster
+ashes magnolia
+estess aster
+amur lilac
+miniature marigold
+lemonyellow iris
+cascade rose
+mountain evening primrose
+havards evening primrose
+royal evening primrose
+el paso evening primrose
+spachs evening primrose
+fort huachuca evening primrose
+murdocks evening primrose
+salad violet
+pecks violet
+three lobe violet
+langlois violet
+lanceleaf violet
+butterfly violet
+lovells violet
+california violet
+pitkin marsh lily
+lanceolate aster
+arctic daisy
+american dog violet
+large leaved white violet
+cusicks aster
+alpine leafybract aster
+pyramid magnolia
+slender mariposa lily
+sofar iris
+cinnamon rose
+geyers aster
+maguires primrose
+shasta lily
+parrys aster
+canbys aster
+antioch dunes evening primrose
+dwarf mountain laurel
+palibin meyer lilac
+morning star lily
+krals aster
+corymb rose
+lesser marigold
+swamp lily
+pretty pygmy water lily
+tejon poppy
+humboldts lily
+eureka dunes evening primrose
+pipers evening primrose
+heath aster
+white daisy
+lowries blue wood aster
+canada violet
+creepingroot violet
+newfoundland aster
+white panicle aster
+pringles aster
+selway mariposa lily
+showy aster
+purple spot parrot lily
+grape hyacinth
+african daisy
+mariposa lily
+peace lily
+water hyacinth
+rock rose
+african violet
+cape primrose
+rock jasmine
+toad lily
+foxtail lily
+pineapple lily
+spider lily
+rain lily
+blood lily
+gloriosa lily
+matilija poppy
+atamasco lily
+arctic poppy
+iceland poppy
+oriental poppy
+himalayan blue poppy
+welsh poppy
+shirley poppy
+dutch iris
+sea aster
+swan river daisy
+lily of the valley
+lily of the valley orchid
+lily of the incas
 
 [drop]

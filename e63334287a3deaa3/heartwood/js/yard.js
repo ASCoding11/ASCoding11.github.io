@@ -9,7 +9,7 @@
  */
 (function () {
   'use strict';
-  var HW = window.HW, M = HW.Models, C = HW.Craft, PI = Math.PI;
+  var HW = window.HW, M = HW.Models, C = HW.Craft, D = HW.DATA, PI = Math.PI;
   function lite() { return !!HW.lite; }
   function dark(c, k) { return '#' + new THREE.Color(c).multiplyScalar(k).getHexString(); }
   function mix(a, b, k) { return '#' + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString(); }
@@ -354,21 +354,37 @@
     for (i = 0; i < (lite() ? 4 : 10); i++) b.tube([[0, 0, 0, 0.012], [0.05, 0.03, 0.01, 0.014], [0.09, 0, 0.02, 0.012]], 3, { x: -0.6 + (i * 0.37) % 1.3, y: i % 2 ? 0.91 : 0.02, z: 0.2 + (i * 0.29) % 0.5 + (i % 2 ? 0 : 0.5), ry: i * 1.3, c: '#ffe2ac', pt: true });
     return group(b);
   }
-  // THE GREAT LODGE with n floors: log storeys on a stone foot, a balcony and lit windows on each, a steep shingled roof with
+  // what stands on the balcony over room i of the Great Lodge (D.LODGE.rooms, in the same order): w the deck's width, y its top, z near its front
+  function balcony(b, i, w, y, z) {
+    var x = (i % 2 ? 1 : -1) * w * 0.3, k = i % 8, j;
+    b.put({ x: x, y: y, z: z, s: 1.5 }, function () {
+      if (k === 0) { b.cyl(0.15, 0.2, 12, { y: 0.12, c: '#ff5a5f' }).cyl(0.17, 0.04, 12, { y: 0.24, c: '#fff3d6' }).ball(0.04, 0.04, 0.04, { y: 0.29, c: '#ffd23f' }); [-1, 1].forEach(function (s) { b.box(0.1, 0.04, 0.05, { x: s * 0.18, y: 0.17, c: '#7d4a22' }); }); }                       // a big pot
+      else if (k === 1) for (j = 0; j < 4; j++) b.box(0.36 - j * 0.03, 0.085, 0.24, { x: (j % 2 - 0.5) * 0.05, y: 0.045 + j * 0.088, c: ['#3f8cff', '#ff5a5f', '#ffd23f', '#34c77b'][j] });                                                                  // a pile of books
+      else if (k === 2) b.cyl(0.19, 0.24, 14, { y: 0.14, c: '#ff5a5f' }).cyl(0.2, 0.035, 14, { y: 0.03, c: '#fff3d6' }).cyl(0.2, 0.035, 14, { y: 0.26, c: '#fff3d6' }).box(0.03, 0.03, 0.3, { x: 0.05, y: 0.3, ry: 0.7, c: '#7d4a22' });                                       // a drum
+      else if (k === 3) b.ball(0.15, 0.16, 0.13, { y: 0.15, c: '#c98a4e' }).ball(0.12, 0.12, 0.11, { y: 0.38, c: '#c98a4e' }).ball(0.05, 0.05, 0.04, { x: -0.09, y: 0.48, c: '#8b5530' }).ball(0.05, 0.05, 0.04, { x: 0.09, y: 0.48, c: '#8b5530' }).ball(0.055, 0.045, 0.04, { y: 0.35, z: 0.1, c: '#fff3d6' });   // a teddy bear
+      else if (k === 4) { b.box(0.62, 0.14, 0.18, { y: 0.07, c: '#8b5530' }); for (j = 0; j < 4; j++) b.ball(0.09, 0.09, 0.09, { x: -0.22 + j * 0.147, y: 0.2, c: ['#ff5d8f', '#ffd23f', '#ff5d8f', '#b06bff'][j] }); }                                      // a box of flowers
+      else if (k === 5) { for (j = 0; j < 3; j++) b.cyl(0.018, 0.3, 6, { x: Math.sin(j * 2.1) * 0.08, y: 0.14, z: Math.cos(j * 2.1) * 0.08, c: '#7d4a22' }); b.cyl(0.07, 0.42, 10, { y: 0.36, rx: 0.9, c: '#3f8cff' }).cyl(0.085, 0.06, 10, { y: 0.5, z: 0.17, rx: 0.9, c: '#ffd23f' }); }   // a telescope
+      else if (k === 6) b.box(0.44, 0.1, 0.15, { y: 0.08, c: '#ff5a5f' }).box(0.3, 0.05, 0.12, { y: 0.15, c: '#fff3d6' }).cyl(0.014, 0.42, 6, { y: 0.36, c: '#7d4a22' }).box(0.2, 0.26, 0.015, { x: 0.12, y: 0.38, c: '#ffffff' });                                                       // a toy boat
+      else b.box(0.04, 0.46, 0.05, { x: -0.18, y: 0.23, c: '#7d4a22' }).box(0.04, 0.46, 0.05, { x: 0.18, y: 0.23, c: '#7d4a22' }).box(0.44, 0.05, 0.07, { y: 0.47, c: '#7d4a22' }).lathe([[0.13, 0], [0.09, 0.1], [0.06, 0.18], [0, 0.21]], 12, { y: 0.21, c: '#ffd23f' });                        // a bell
+    });
+  }
+  // THE GREAT LODGE with n parts, three to a floor (data.js D.LODGE): the walls, then the windows, then the balcony's railing with
+  // something of the room behind it (balcony()): log storeys on a stone foot, a balcony and lit windows on each, a steep shingled roof with
   // a flag. It grows a storey a floor up to TALL, and from then on trades a storey for a golden one, so it never leaves the screen.
   var TALL = 8;
   function lodge(w, d, n) {
-    var b = C(), gl = C(), y = 0.5, t = Math.min(n, TALL), gold = Math.max(0, n - TALL), i, j, H = 1.25;
+    var b = C(), gl = C(), y = 0.5, P = D.LODGE.parts, t = Math.min(Math.ceil(n / P), TALL), gold = Math.max(0, n / P - TALL), i, j, H = 1.25;
     b.box(w + 0.2, 0.5, d + 0.2, { y: 0.25, c: '#8d98ae', r: 0.02 }); footing(b, w + 0.24, d + 0.24, 0.5, 80);
     for (i = 0; i < t; i++) {
-      var k = 1 - i * 0.055, ww = w * k, dd = d * k, go = i < gold, c = go ? '#ffd23f' : i % 2 ? '#b9743a' : '#a8632e', L = lite() ? 3 : 4, lh = (H - 0.12) / L;
+      var k = 1 - i * 0.055, ww = w * k, dd = d * k, go = i + 1 <= gold + 0.01, part = Math.min(P, n - i * P), c = go ? '#ffd23f' : i % 2 ? '#b9743a' : '#a8632e', L = lite() ? 3 : 4, lh = (H - 0.12) / L;
       b.box(ww - 0.08, H, dd - 0.08, { y: y + H / 2, c: c, k: 0.6, r: 0 });
       // round logs, crossing at the corners with their cut ends showing
-      for (j = 0; j < L; j++) { var ly = y + 0.06 + lh * (j + 0.5), sh = 0.94 + 0.1 * ((j * 7 + i * 3) % 3) / 2; [-1, 1].forEach(function (s) { b.cyl(lh * 0.54, ww + 0.26, lite() ? 6 : 8, { rz: PI / 2, y: ly, z: s * (dd / 2 - 0.04), c: c, k: sh, r: 0 }).cyl(lh * 0.54, dd + 0.26, lite() ? 6 : 8, { rx: PI / 2, y: ly, x: s * (ww / 2 - 0.04), c: c, k: sh * 0.96, r: 0 }); if (!lite()) [-1, 1].forEach(function (e) { b.cyl(lh * 0.42, 0.02, 7, { rz: PI / 2, x: e * (ww / 2 + 0.135), y: ly, z: s * (dd / 2 - 0.04), r: 0, c: go ? '#fff0a0' : '#f3c98b' }).cyl(lh * 0.42, 0.02, 7, { rx: PI / 2, x: e * (ww / 2 - 0.04), y: ly, z: s * (dd / 2 + 0.135), r: 0, c: go ? '#fff0a0' : '#f3c98b' }); }); }); }
-      var nw = i ? 4 : 2; for (j = 0; j < nw; j++) pane(b, gl, 0.42, 0.5, { x: i ? (j - 1.5) * ww / 4.4 : (j ? 1 : -1) * ww * 0.33, y: y + H * 0.53, z: dd / 2 + 0.11, c: '#fff3d6', glass: '#ffe28a', shut: lite() ? null : go ? '#c98b1a' : '#2f8f5b' });
-      [-1, 1].forEach(function (s) { pane(b, gl, 0.42, 0.5, { x: s * (ww / 2 + 0.11), y: y + H * 0.53, z: 0, ry: s * PI / 2, c: '#fff3d6', glass: '#ffe28a' }); });
+      for (j = 0; j < L; j++) { var ly = y + 0.06 + lh * (j + 0.5), lc = i + (j + 0.5) / L < gold ? '#ffd23f' : c, sh = 0.94 + 0.1 * ((j * 7 + i * 3) % 3) / 2; [-1, 1].forEach(function (s) { b.cyl(lh * 0.54, ww + 0.26, lite() ? 6 : 8, { rz: PI / 2, y: ly, z: s * (dd / 2 - 0.04), c: lc, k: sh, r: 0 }).cyl(lh * 0.54, dd + 0.26, lite() ? 6 : 8, { rx: PI / 2, y: ly, x: s * (ww / 2 - 0.04), c: lc, k: sh * 0.96, r: 0 }); if (!lite()) [-1, 1].forEach(function (e) { b.cyl(lh * 0.42, 0.02, 7, { rz: PI / 2, x: e * (ww / 2 + 0.135), y: ly, z: s * (dd / 2 - 0.04), r: 0, c: go ? '#fff0a0' : '#f3c98b' }).cyl(lh * 0.42, 0.02, 7, { rx: PI / 2, x: e * (ww / 2 - 0.04), y: ly, z: s * (dd / 2 + 0.135), r: 0, c: go ? '#fff0a0' : '#f3c98b' }); }); }); }
+      var nw = i ? 4 : 2; if (part > 1) for (j = 0; j < nw; j++) pane(b, gl, 0.42, 0.5, { x: i ? (j - 1.5) * ww / 4.4 : (j ? 1 : -1) * ww * 0.33, y: y + H * 0.53, z: dd / 2 + 0.11, c: '#fff3d6', glass: '#ffe28a', shut: lite() ? null : go ? '#c98b1a' : '#2f8f5b' });
+      if (part > 1) [-1, 1].forEach(function (s) { pane(b, gl, 0.42, 0.5, { x: s * (ww / 2 + 0.11), y: y + H * 0.53, z: 0, ry: s * PI / 2, c: '#fff3d6', glass: '#ffe28a' }); });
       // the balcony: a deck on beams with a railing along the front
       var by = y + H, bw = ww + 0.34, bd = dd + 0.46; b.box(bw, 0.1, bd, { y: by, c: '#fff3d6', r: 0.025 });
+      if (part >= P) balcony(b, i, bw, by + 0.05, bd / 2 - 0.13);
       if (i < t - 1) { var rz = bd / 2 - 0.05, m = lite() ? 5 : 9; b.box(bw, 0.05, 0.05, { y: by + 0.3, z: rz, c: '#fff3d6', r: 0.012 }); for (j = 0; j <= m; j++) b.box(0.045, 0.28, 0.045, { x: -bw / 2 + 0.03 + j * (bw - 0.06) / m, y: by + 0.17, z: rz, c: '#fff3d6', r: 0 }); }
       if (!lite()) for (j = 0; j < 4; j++) b.box(0.08, 0.1, 0.26, { x: -ww * 0.42 + j * ww * 0.28, y: by - 0.09, z: dd / 2 + 0.16, c: '#7d4a22', r: 0.012 });
       y += H;

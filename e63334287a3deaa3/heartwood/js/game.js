@@ -223,6 +223,11 @@
     hall: 'One more floor: you choose who moves in and what they are good at',
     bridge: 'Cross the river and grow giant trees', logrun: 'Ring the bell, then catch the logs from the bridge'
   };
+  // which part of which room of the Great Lodge that was
+  function lodgeLine(lv) {
+    var L = D.LODGE, f = Math.floor((lv - 1) / L.parts), r = { r: t(L.rooms[f % L.rooms.length]) };
+    return lv === 1 ? t('The Great Lodge stands!') : [t('Great Lodge: walls for {r}', r), t('Great Lodge: windows for {r}', r), t('Great Lodge: {r} is open!', r)][(lv - 1) % L.parts];
+  }
   function padDesc(p) {
     if (p.kind === 'area') { var w = areaWood(p.area); return w ? woodLine(w) : ''; }
     if (p.kind === 'wood') return woodLine(p.id);
@@ -755,7 +760,7 @@
       list = [o.a, o.b].map(function (q, k) { return [D.ORDER.ico[q.w] + ' ' + cap1(t(D.ORDER.who[q.w])), asks(q), '+' + money(core.orderPay(q)) + (q.secs ? ' (' + t('late: {m}', { m: money(core.orderPay({ w: q.w, pay: q.late })) }) + ')' : ''), function () { pickedAt = performance.now(); core.orderChoose(k === 1); }]; });
     } else pickFor = '';
     var key = pickFor ? lang() + head + list.map(function (q) { return q.slice(0, 3).join(); }).join('|') : '', box = $('picks');
-    if (box.hidden !== !pickFor) { box.hidden = !pickFor; hudN = 0; $('keys').classList.toggle('off', !!pickFor || !$('padBtn').hidden || !$('buyNow').hidden || !$('getCash').hidden); }
+    if (box.hidden !== !pickFor) { box.hidden = !pickFor; document.body.classList.toggle('pks', !!pickFor); hudN = 0; $('keys').classList.toggle('off', !!pickFor || !$('padBtn').hidden || !$('buyNow').hidden || !$('getCash').hidden); }
     $('pkI').style.transform = 'scaleX(' + left.toFixed(3) + ')'; pickFn = list.map(function (q) { return q[3]; });
     if (key !== pickKey) {
       pickKey = key; if (key) { $('pkT').textContent = head; [0, 1, 2].forEach(function (n) { var b = $('pk' + n), q = list[n]; b.hidden = !q; if (q) { b.children[1].textContent = q[0]; b.children[2].textContent = q[1]; b.children[3].textContent = q[2]; } }); hudN = 0; }
@@ -771,7 +776,7 @@
     var b = $('padBtn').hidden && $('smallBtn').hidden && $('buyNow').hidden && $('getCash').hidden && $('picks').hidden && $('runBox').hidden ? null : $('act');
     if (!b) return;
     var g = $('goal').getBoundingClientRect(), r = b.getBoundingClientRect(), up = '';
-    if (!$('goal').hidden && g.height && g.left < r.right && g.right > r.left && g.top > innerHeight / 2) up = Math.round(innerHeight - g.top + 10) + 'px';
+    if (!$('goal').hidden && getComputedStyle($('goal')).visibility !== 'hidden' && g.height && g.left < r.right && g.right > r.left && g.top > innerHeight / 2) up = Math.round(innerHeight - g.top + 10) + 'px';
     if (b.style.bottom !== up) b.style.bottom = up;
   }
   document.addEventListener('tycoon:shopstate', function () { shopKey = ''; crewKey = ''; });
@@ -834,7 +839,7 @@
         else if (p.kind === 'fork') toast(esc(t('A forklift driver joined your camp!')), true);
         else if (p.kind === 'boss') toast(esc(t('A foreman joined your camp: no more slacking!')), true);
         else if (p.kind === 'wood') banner(t('New wood: {w}!', { w: t(D.SPECIES[p.id].name) }), woodLine(p.id));
-        else if (p.kind === 'lodge') banner(e.lv === 1 ? t('The Great Lodge stands!') : t('Great Lodge: floor {n}', { n: e.lv }), t('Every sale pays {p}% more now, for good', { p: Math.round(D.LODGE.per * 100 * e.lv) }));
+        else if (p.kind === 'lodge') banner(lodgeLine(e.lv), t('Every sale pays {p}% more now, for good', { p: Math.round(D.LODGE.per * 100 * e.lv) }));
         // (the card to choose with opens a moment later, if you are still standing there)
         else if (p.kind === 'hall') { hallT = 1.1; toast(esc(t(e.lv === 1 ? "The Makers' House stands!" : "The Makers' House has a new floor!")), true); }
         else if (p.kind === 'bridge') banner(t('The bridge is open!'), t('Cross the river and plant a giant tree. It grows even while you are away'), '', 5);
@@ -914,6 +919,7 @@
         if (e.all) banner(t('The treehouse is finished!'), t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }), '', 5);
         else banner(t('{n}: done!', { n: t(e.name) }), e.part === 'zip' ? t('Stand at the foot of the ladder and hold on!') : t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }));
         buzz(60); save(); break;
+      case 'hand': float('+' + money(e.v), W.headPos().x, W.headPos().y + 0.3, W.headPos().z, 'money small'); break;   // your own work
       case 'served':
         // a sale you made yourself: what it paid, over the customer
         if (e.by === -1 && e.v > 0) float('+' + money(e.v), e.x, 2.3, e.z, 'money small');
@@ -1231,5 +1237,6 @@
     if (window.TycoonAds) TycoonAds.attach({ game: 'heartwood', core: shopCore, toast: function (txt) { toast(esc(txt)); } });
   }
   if (!firstVisit && S().tut > 0) startGame(true);
+  T.labels();
   requestAnimationFrame(frame);
 })();

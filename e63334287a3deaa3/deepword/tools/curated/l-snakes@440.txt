@@ -203,6 +203,14 @@ piraja's lancehead
 saint lucia lancehead
 lojan lancehead
 sanzinia
+Patagonian lancehead
+Caissaca
+Mato Grosso lancehead
+Venezuelan lancehead
+Moojen's lancehead|moojens lancehead
+Marajo lancehead
+Tsushima mamushi
+Kikuchi's habu|kikuchis habu
 
 [drop]
 # The name has one of the filter's words in it, but the snake is none of the five.
