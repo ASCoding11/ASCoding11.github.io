@@ -1,0 +1,45 @@
+list: y_builders
+# Name an animal that builds something (a nest, a dam, a web, a hive...)
+
+[said]
+Beaver
+Bird
+Spider
+--- 3
+Bee
+Ant
+Human
+Wasp
+Termite
+Rabbit
+Squirrel
+--- 10
+Robin
+Mouse
+Groundhog
+Penguin
+Hornet
+Eagle
+Gopher
+Mole
+Swallow
+Prairie dog
+Fox
+Woodpecker
+Hummingbird
+Turtle
+Rat
+Gorilla
+Chicken
+Crow
+Duck
+
+[gem]
+Weaver bird
+Bowerbird
+Orangutan
+Hermit crab
+Pufferfish
+Caddisfly larva
+Ovenbird
+Hamerkop

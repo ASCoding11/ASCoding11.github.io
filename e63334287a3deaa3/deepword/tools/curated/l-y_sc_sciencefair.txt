@@ -1,0 +1,47 @@
+list: y_sc_sciencefair
+# Name an idea for a science fair project or a classroom experiment
+
+[said]
+volcano
+Mentos and Coke
+potato battery
+--- 3
+growing plants
+solar system model
+slime
+lemon battery
+egg drop
+paper airplanes
+growing crystals
+--- 10
+elephant toothpaste
+balloon
+magnets
+mold on bread
+paper towels
+water
+bottle rocket
+invisible ink
+bean plant
+plants and music
+lava lamp
+ice melting
+tornado in a bottle
+rainbow in a jar
+bacteria
+bridge
+teeth and soda
+gum
+robot
+batteries
+--- 30
+
+[gem]
+catapult
+pH with red cabbage
+five-second rule
+hovercraft
+solar oven
+DNA from strawberries
+egg in vinegar
+oobleck

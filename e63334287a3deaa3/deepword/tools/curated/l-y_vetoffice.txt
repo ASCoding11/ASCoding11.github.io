@@ -1,0 +1,47 @@
+list: y_vetoffice
+# Name something at a vet's office
+
+[said]
+Dog
+Cat
+Vet
+--- 3
+Shots
+Medicine
+Treats
+Cage
+Cone
+Table
+Scale
+--- 10
+Animals
+Thermometer
+Leash
+X-ray
+Stethoscope
+Chairs
+Bandages
+Nurse
+Gloves
+Pet food
+Rabbit
+Bird
+Syringe
+Hamster
+Receptionist
+Computer
+Muzzle
+Toys
+Pills
+Desk
+--- 30
+
+[gem]
+Heartworm test
+Microchip scanner
+Rabies tag
+Flea collar
+Nail clippers
+Clipboard
+Poop sample
+Cat carrier

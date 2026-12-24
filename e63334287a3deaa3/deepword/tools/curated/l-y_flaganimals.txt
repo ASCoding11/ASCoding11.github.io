@@ -1,0 +1,47 @@
+list: y_flaganimals
+# Name an animal you can find on a flag, a coat of arms or a coin
+
+[said]
+Eagle
+Lion
+Bear
+--- 3
+Snake
+Horse
+Dragon
+Elephant
+Tiger
+Bison
+Bird
+--- 10
+Dog
+Unicorn
+Fish
+Kangaroo
+Deer
+Parrot
+Owl
+Pelican
+Leopard
+Wolf
+Cow
+Moose
+Bull
+Dove
+Beaver
+Turtle
+Loon
+Salmon
+Cat
+Dolphin
+--- 30
+
+[gem]
+Quetzal
+Lyrebird
+Springbok
+Emu
+Echidna
+Platypus
+Condor
+Frigatebird

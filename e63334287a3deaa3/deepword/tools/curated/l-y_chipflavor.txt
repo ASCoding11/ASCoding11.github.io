@@ -1,0 +1,39 @@
+list: y_chipflavor
+# Name a flavor of chips
+
+[said]
+barbecue
+sour cream and onion
+cheddar
+--- 3
+salt and vinegar
+original
+nacho cheese
+cool ranch
+flamin hot
+jalapeno
+limon
+--- 10
+dill pickle
+honey bbq
+ketchup
+sea salt
+takis fuego
+chili cheese
+sweet chili
+white cheddar
+buffalo
+salt and pepper
+pizza
+jalapeno cheddar
+onion
+sriracha
+sweet maui onion
+garlic
+
+[gem]
+all dressed
+prawn cocktail
+old bay
+loaded baked potato
+roast chicken

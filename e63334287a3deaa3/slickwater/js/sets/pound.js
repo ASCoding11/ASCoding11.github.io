@@ -74,11 +74,11 @@
       for (i = 0; i < 5; i++) { L.car(L.pick(KINDS), 5.0 + (L.rnd() - 0.5) * 0.3, -9.5 + i * 2.75 + (i > 2 ? 1 : 0), PI / 2 + (L.rnd() - 0.5) * 0.08, L.pick(CARS)); }
 
       // ---- along the shed: what nobody has come back for
-      L.add('tyreheap', 3.0, 10.4, 0.3); [[2.0, 13.2], [2.7, 13.6], [1.6, 14.1], [4.6, 11.8]].forEach(function (p, i) { L.add(i % 2 ? 'tyres' : 'tyres3', p[0], p[1], i); }); L.add('can20', 2.0, 18.6, PI / 2, { tint: '#8c3b2a' }); L.add('can20', 2.05, 24.95, PI / 2 + 0.02, { tint: '#3f6173' }); L.add('can20', 2.1, 21.6, PI / 2 + 0.03, { tint: '#b98a3a', y: 2.6 }); L.car('coupe', 5.3, 28.2, PI, '#7b776c'); L.add('pallets', 2.2, 29.4, 0.2); L.add('pallets', 2.1, 30.8, -0.1); L.add('pallet', 3.6, 30.6, 0.7); L.add('dumpster', 1.7, 33.2, PI / 2, { tint: '#2f5a46' }); L.add('bags', 2.2, 35, 1);
+      L.add('tyreheap', 3.0, 10.4, 0.3); [[1.2, 9.6], [1.9, 9.0], [1.1, 16.6], [4.6, 10.2]].forEach(function (p, i) { L.add(i % 2 ? 'tyres' : 'tyres3', p[0], p[1], i); }); L.add('can20', 2.0, 18.6, PI / 2, { tint: '#8c3b2a' }); L.add('can20', 2.05, 24.95, PI / 2 + 0.02, { tint: '#3f6173' }); L.add('can20', 2.1, 21.6, PI / 2 + 0.03, { tint: '#b98a3a', y: 2.6 }); L.car('coupe', 5.3, 28.2, PI, '#7b776c'); L.add('pallets', 2.2, 29.4, 0.2); L.add('pallets', 2.1, 30.8, -0.1); L.add('pallet', 3.6, 30.6, 0.7); L.add('dumpster', 1.7, 33.2, PI / 2, { tint: '#2f5a46' }); L.add('bags', 2.2, 35, 1);
       L.add('drum', 1.0, 36.1, 0, { tint: '#2f5d8a' }); L.add('drum', 1.65, 36.3, 0, { tint: '#2f5d8a' }); L.add('drum', 1.2, 36.8, 0, { tint: '#9a3324' });
 
-      // the shed's side: roller doors, the pier's old name, lamps, pipes, and dirt up to the knee
-      [5.2, 13.2, 40].forEach(function (z, k) { L.sign('roller', 0.10, 0.02, z, 4.4, 4.2, PI / 2, { c: ['#8f9a92', '#a49a86', '#8f9a92'][k] }); L.add('beam', 0.12, z + 2.3, PI / 2, { s: 4.6, y: 4.25, solid: false }); });
+      // the shed's side: roller doors (the middle one is real: js/rooms/pier.js), the pier's old name, lamps, pipes, and dirt up to the knee
+      [5.2, 13.2, 40].forEach(function (z, k) { if (k !== 1) L.sign('roller', 0.10, 0.02, z, 4.4, 4.2, PI / 2, { c: '#8f9a92' }); L.add('beam', 0.12, z + 2.3, PI / 2, { s: 4.6, y: 4.25, solid: false }); });
       L.sign('pier', 0.10, 5.9, 23, 17, 0, PI / 2, { c: '#e6e0cf', wear: 0.42 }); for (i = 0; i < 6; i++) L.paint('under', 0.5, 4 + i * 8, 1.6, 8.6, 0, { y: 0.02 });
       [9.2, 17.4, 31.5, 44.6].forEach(function (z) { L.add('wallpipe', 0.16, z, 0); }); [5.2, 13.2, 23, 40].forEach(function (z) { L.add('walllamp', 0.1, z, PI / 2, { y: 5.1 }); });
       // ---- the open end: office, tow lorry, stacked containers on the river side

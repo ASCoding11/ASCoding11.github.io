@@ -1,0 +1,47 @@
+list: y_beachanimals
+# Name an animal you might see at the beach or in a tide pool
+
+[said]
+Crab
+Seagull
+Starfish
+--- 3
+Dolphin
+Fish
+Jellyfish
+Turtle
+Hermit crab
+Shark
+Seal
+--- 10
+Clam
+Dog
+Pelican
+Sea urchin
+Bird
+Sand dollar
+Sandpiper
+Octopus
+Snail
+Sea lion
+Sea anemone
+Whale
+Stingray
+Mussel
+Sand crab
+Barnacle
+Shrimp
+Lobster
+Sea cucumber
+Minnow
+--- 30
+
+[gem]
+Limpet
+Sculpin
+Sanderling
+Chiton
+Nudibranch
+Periwinkle
+Ghost shrimp
+Horseshoe crab

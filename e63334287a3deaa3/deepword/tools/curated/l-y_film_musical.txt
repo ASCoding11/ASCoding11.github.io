@@ -1,0 +1,45 @@
+list: y_film_musical
+# Name a movie musical (people sing in it)
+
+[said]
+High School Musical
+Grease
+Wicked
+--- 3
+The Greatest Showman
+Frozen
+Mamma Mia!
+Hairspray
+The Sound of Music
+Moana
+Mary Poppins
+--- 10
+La La Land
+Annie
+Encanto
+The Wizard of Oz
+The Lion King
+Camp Rock
+Hamilton
+Beauty and the Beast
+The Little Mermaid
+KPop Demon Hunters
+Aladdin
+West Side Story
+Matilda the Musical
+Descendants
+Teen Beach Movie
+Les Misérables
+Cats
+Willy Wonka & the Chocolate Factory
+Tangled
+Wonka
+--- 30
+
+[gem]
+Oliver!
+Singin' in the Rain
+Bugsy Malone
+The Umbrellas of Cherbourg
+Tick, Tick... Boom!
+Guys and Dolls

@@ -1,0 +1,47 @@
+list: y_sc_spring
+# Name a sign of spring in nature
+
+[said]
+flowers
+rain
+birds
+--- 3
+bees
+green grass
+butterflies
+leaves
+warm weather
+baby animals
+rainbow
+--- 10
+tulips
+daffodils
+pollen
+robins
+cherry blossoms
+trees blooming
+snow melting
+sun
+bunnies
+eggs
+mud
+baby birds
+ducklings
+bugs
+caterpillar
+frogs
+longer days
+lambs
+worms
+nests
+--- 30
+
+[gem]
+spring peepers
+skunk cabbage
+bears waking up
+groundhog
+spring equinox
+crocus
+tadpoles
+geese flying north

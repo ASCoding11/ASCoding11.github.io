@@ -1,0 +1,37 @@
+list: y_blackbirds
+# Name a bird that is black, or mostly black
+
+[said]
+Crow
+Raven
+Blackbird
+--- 3
+Vulture
+Starling
+Black swan
+Grackle
+Cormorant
+Rook
+Jackdaw
+--- 10
+Turkey vulture
+Black vulture
+Magpie
+Condor
+Red-winged blackbird
+Cassowary
+Black cockatoo
+Penguin
+Black hawk
+Ostrich
+Coot
+Black eagle
+Cowbird
+
+[gem]
+Chough
+Fish crow
+Drongo
+Ayam Cemani
+Phainopepla
+Black skimmer

@@ -1,0 +1,40 @@
+list: y_c_company
+# Name a made-up company, shop or restaurant from a movie, show or game
+
+[said]
+Krusty Krab
+Dunder Mifflin
+Acme
+--- 3
+Stark Industries
+Wayne Enterprises
+Chum Bucket
+Central Perk
+Willy Wonka's Chocolate Factory
+Bob's Burgers
+Los Pollos Hermanos
+--- 10
+Pizza Planet
+Good Burger
+Monsters, Inc.
+Oscorp
+Freddy Fazbear's Pizza
+Nook's Cranny
+Ollivanders
+Kwik-E-Mart
+Buy n Large
+Planet Express
+Krusty Burger
+LexCorp
+InGen
+Honeydukes
+Borgin and Burkes
+Daily Planet
+Daily Bugle
+Gringotts
+
+[gem]
+Weasleys' Wizard Wheezes
+Aperture Science
+Spacely Space Sprockets
+The Leaky Cauldron

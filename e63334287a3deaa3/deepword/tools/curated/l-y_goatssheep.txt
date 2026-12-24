@@ -1,0 +1,41 @@
+list: y_goatssheep
+# Name a goat or a sheep (any breed or wild kind)
+
+[said]
+Billy goat
+Mountain goat
+Bighorn sheep
+--- 3
+Ram
+Lamb
+Pygmy goat
+Nanny goat
+Black sheep
+Ewe
+Merino
+--- 10
+Kid
+Fainting goat
+Boer goat
+Ibex
+Nigerian Dwarf
+Goat
+Sheep
+Angora goat
+Alpine
+Suffolk
+Nubian
+Dall sheep
+Cashmere goat
+Dorset
+LaMancha
+
+[gem]
+Markhor
+Valais Blacknose
+Barbary sheep
+Jacob sheep
+Himalayan tahr
+Mouflon
+Chamois
+Girgentana

@@ -1,0 +1,47 @@
+list: y_uglyanimals
+# Name an animal that people think is ugly
+
+[said]
+Naked mole rat
+Blobfish
+Vulture
+--- 3
+Warthog
+Pig
+Rat
+Hyena
+Sphynx cat
+Bat
+Toad
+--- 10
+Pug
+Anglerfish
+Monkey
+Spider
+Possum
+Snake
+Frog
+Hippo
+Camel
+Cockroach
+Turkey
+Bulldog
+Fish
+Octopus
+Snail
+Ostrich
+Mole
+Baboon
+Lizard
+Emu
+--- 30
+
+[gem]
+Aye-aye
+Goblin shark
+Chinese crested
+Marabou stork
+Hagfish
+California condor
+Uakari
+Monkfish

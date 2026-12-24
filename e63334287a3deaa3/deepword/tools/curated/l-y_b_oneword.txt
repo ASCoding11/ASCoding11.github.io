@@ -1,0 +1,40 @@
+list: y_b_oneword
+# Name a book with just one word in its title (not counting The)
+
+[said]
+Holes
+Wonder
+Hatchet
+--- 3
+Matilda
+Twilight
+Frankenstein
+Dracula
+Divergent
+The Giver
+Smile
+--- 10
+Coraline
+The Outsiders
+Hoot
+Heidi
+Eragon
+The Hobbit
+Emma
+Warriors
+Goosebumps
+Dune
+The Witches
+Restart
+Refugee
+Drama
+Sisters
+Ghosts
+
+[gem]
+Sounder
+Ivanhoe
+Bunnicula
+Persuasion
+Chains
+Walden

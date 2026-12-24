@@ -1,0 +1,46 @@
+list: y_g_bosphl
+# Name a famous sight or place to visit in Boston or Philadelphia
+
+[said]
+Liberty Bell
+Independence Hall
+Fenway Park
+--- 3
+Freedom Trail
+Boston Common
+Rocky Steps
+Paul Revere House
+Old North Church
+Boston Tea Party Museum
+Quincy Market
+--- 10
+Boston Harbor
+TD Garden
+New England Aquarium
+Harvard
+Lincoln Financial Field
+Citizens Bank Park
+Reading Terminal Market
+Franklin Institute
+Betsy Ross House
+Bunker Hill
+Museum of Science
+Public Garden
+Eastern State Penitentiary
+Philadelphia Zoo
+Wells Fargo Center
+LOVE Statue
+Prudential Tower
+Rocky Statue
+Independence National Historical Park
+Museum of the American Revolution
+--- 30
+
+[gem]
+Mutter Museum
+Magic Gardens
+Isabella Stewart Gardner Museum
+Elfreth's Alley
+Make Way for Ducklings
+Mapparium
+Acorn Street

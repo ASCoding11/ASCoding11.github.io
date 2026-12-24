@@ -1,0 +1,39 @@
+list: y_sp_asian
+# Name a sport or martial art that comes from Asia
+
+[said]
+karate
+judo
+kung fu
+--- 3
+taekwondo
+sumo
+kabaddi
+muay thai
+jiu jitsu
+badminton
+polo
+--- 10
+sepak takraw
+kendo
+tai chi
+aikido
+table tennis
+yoga
+ninjutsu
+dragon boat racing
+wushu
+kickboxing
+kite fighting
+chess
+go
+keirin
+wing chun
+camel racing
+
+[gem]
+kho kho
+buzkashi
+chinlone
+mallakhamb
+pencak silat

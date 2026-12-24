@@ -1,0 +1,39 @@
+list: y_g_or
+# Name a city or town in Oregon
+
+[said]
+Portland
+Salem
+Eugene
+--- 3
+Bend
+Astoria
+Medford
+Corvallis
+Beaverton
+Ashland
+Hood River
+--- 10
+Gresham
+Hillsboro
+Seaside
+Grants Pass
+Springfield
+Cannon Beach
+Newport
+Klamath Falls
+Roseburg
+Redmond
+Lake Oswego
+Oregon City
+The Dalles
+Pendleton
+Coos Bay
+Albany
+
+[gem]
+Boring
+Sisters
+Tillamook
+Drain
+Baker City

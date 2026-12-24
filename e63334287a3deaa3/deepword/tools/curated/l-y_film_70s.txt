@@ -1,0 +1,45 @@
+list: y_film_70s
+# Name a movie from the 1970s
+
+[said]
+Star Wars
+Jaws
+Grease
+--- 3
+Rocky
+Willy Wonka & the Chocolate Factory
+Superman
+The Muppet Movie
+Close Encounters of the Third Kind
+Monty Python and the Holy Grail
+Rocky II
+--- 10
+The Aristocats
+Robin Hood
+The Rescuers
+The Many Adventures of Winnie the Pooh
+Star Trek: The Motion Picture
+Charlotte's Web
+Pete's Dragon
+Bedknobs and Broomsticks
+Freaky Friday
+Fiddler on the Roof
+Jaws 2
+King Kong
+The Bad News Bears
+Escape to Witch Mountain
+Young Frankenstein
+Love Story
+The Spy Who Loved Me
+Moonraker
+Live and Let Die
+Diamonds Are Forever
+--- 30
+
+[gem]
+Bugsy Malone
+Paper Moon
+Silent Running
+Logan's Run
+Westworld
+The Cat from Outer Space

@@ -1,0 +1,47 @@
+list: y_sc_stonename
+# Name a rock, gem or mineral that ends in -STONE or has a color in its name
+
+[said]
+limestone
+sandstone
+rose quartz
+--- 3
+moonstone
+bloodstone
+black opal
+soapstone
+flagstone
+rhinestone
+gemstone
+--- 10
+cobblestone
+blue topaz
+black onyx
+white quartz
+brownstone
+siltstone
+mudstone
+whetstone
+blue sapphire
+green jade
+pink diamond
+birthstone
+keystone
+blue diamond
+millstone
+tombstone
+white marble
+sunstone
+red jasper
+yellow topaz
+--- 30
+
+[gem]
+smoky quartz
+ironstone
+claystone
+blue lace agate
+green aventurine
+greenstone
+gallstone
+bluestone

@@ -1,0 +1,47 @@
+list: y_sc_icons
+# Name a button, icon or symbol you see on a screen
+
+[said]
+home
+X
+play
+--- 3
+search
+settings
+heart
+trash can
+battery
+Wi-Fi
+back
+--- 10
+camera
+share
+arrow
+menu
+volume
+pause
+power
+save
+print
+download
+plus sign
+mail
+phone
+start
+thumbs up
+lock
+emoji
+microphone
+Bluetooth
+airplane
+--- 30
+
+[gem]
+hourglass
+three dots
+paper clip
+crescent moon
+paintbrush
+undo
+bell
+hashtag

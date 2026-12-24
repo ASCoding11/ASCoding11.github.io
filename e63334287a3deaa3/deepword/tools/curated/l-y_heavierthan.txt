@@ -1,0 +1,47 @@
+list: y_heavierthan
+# Name an animal that weighs more than a grown-up person
+
+[said]
+Elephant
+Whale
+Horse
+--- 3
+Cow
+Bear
+Hippo
+Rhino
+Giraffe
+Gorilla
+Lion
+--- 10
+Tiger
+Buffalo
+Moose
+Polar bear
+Shark
+Camel
+Pig
+Walrus
+Orca
+Alligator
+Crocodile
+Dolphin
+Zebra
+Elk
+Ostrich
+Manatee
+Deer
+Donkey
+Ox
+Seal
+--- 30
+
+[gem]
+Leatherback
+Ocean sunfish
+Giant clam
+Musk ox
+Elephant seal
+Bluefin tuna
+Manta ray
+Yak

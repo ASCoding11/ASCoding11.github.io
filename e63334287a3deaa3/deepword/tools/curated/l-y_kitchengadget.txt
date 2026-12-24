@@ -1,0 +1,47 @@
+list: y_kitchengadget
+# Name a small kitchen gadget or cooking tool
+
+[said]
+spatula
+whisk
+spoon
+--- 3
+knife
+fork
+can opener
+peeler
+tongs
+measuring cup
+ladle
+--- 10
+grater
+rolling pin
+pizza cutter
+strainer
+mixer
+measuring spoons
+cutting board
+ice cream scoop
+scissors
+timer
+blender
+bottle opener
+garlic press
+thermometer
+basting brush
+masher
+oven mitt
+apple slicer
+scale
+corkscrew
+--- 30
+
+[gem]
+mandoline
+mortar and pestle
+microplane
+melon baller
+spiralizer
+cherry pitter
+egg slicer
+bench scraper

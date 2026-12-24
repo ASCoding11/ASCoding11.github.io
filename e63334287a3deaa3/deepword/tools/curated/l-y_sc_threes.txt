@@ -1,0 +1,47 @@
+list: y_sc_threes
+# Name something that comes in threes, or that has three parts
+
+[said]
+triangle
+tricycle
+the Three Little Pigs
+--- 3
+Three Musketeers
+blind mice
+traffic light
+Goldilocks's bears
+strikes in baseball
+triplets
+three-leaf clover
+--- 10
+wishes
+tripod
+Neapolitan ice cream
+fork
+the Three Stooges
+ghosts in A Christmas Carol
+hat trick
+primary colors
+trilogy
+meals
+stool
+Triceratops
+medals
+Wise Men
+Rice Krispies elves
+states of matter
+Pyramids of Giza
+ABC
+branches of government
+triathlon
+--- 30
+
+[gem]
+fidget spinner
+Cerberus
+musketeers
+ceiling fan blades
+three-ring circus
+Powerpuff Girls
+rock-paper-scissors
+Triforce

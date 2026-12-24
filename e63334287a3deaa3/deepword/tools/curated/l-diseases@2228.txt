@@ -1,0 +1,47 @@
+prompt: 2228 | Name a condition with the word disease, disorder or syndrome in its name
+
+[said]
+Down syndrome
+heart disease
+bipolar disorder
+--- 3
+Lyme disease
+Alzheimer's disease
+Parkinson's disease
+Tourette syndrome
+eating disorder
+mad cow disease
+Crohn's disease
+--- 10
+celiac disease
+lung disease
+kidney disease
+liver disease
+Asperger syndrome
+attention deficit disorder
+hand, foot and mouth disease
+obsessive compulsive disorder
+carpal tunnel syndrome
+irritable bowel syndrome
+restless leg syndrome
+sickle cell disease
+personality disorder
+post-traumatic stress disorder
+anxiety disorder
+Lou Gehrig's disease
+sleep disorder
+gum disease
+
+[gem]
+Alice in Wonderland syndrome
+Stockholm syndrome
+cat-scratch disease
+Havana syndrome
+Legionnaires' disease
+stiff person syndrome
+foreign accent syndrome
+
+[add]
+lung disease
+gum disease
+Stockholm syndrome

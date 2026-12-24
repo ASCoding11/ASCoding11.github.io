@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Longspur: the land from above (a tool for whoever edits js/land.js)</title>
+<style>body{margin:0;background:#222;color:#eee;font:13px system-ui}canvas{display:block}</style><canvas id="c" width="1024" height="1024"></canvas>
+<script>window.THREE = {}; window.MK = {};</script><script src="../js/core.js"></script><script src="../js/land.js"></script>
+<script>
+// ?x=&z=&w= draws a closer square (centre and width in metres). Brown to white is height, green what grows, blue water, pale lines trails.
+(async () => { const L = LS.land, q = new URLSearchParams(location.search), cx = +q.get('x') || 0, cz = +q.get('z') || 0, W = +q.get('w') || 4096, S = 1024, g = document.getElementById('c').getContext('2d'), im = g.createImageData(S, S), d = im.data;
+  await L.bake(); const st = W / S;
+  for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const x = cx - W / 2 + i * st, z = cz - W / 2 + j * st, h = L.h(x, z), sx = (L.h(x + 2, z) - h) / 2, sz = (L.h(x, z + 2) - h) / 2, l = 1 / Math.sqrt(sx * sx + sz * sz + 1), sh = Math.max(0, (sx * 0.6 + 0.55 + sz * 0.4) * l), v = L.veg(x, z), rm = L.road(x, z);
+    let r = 150 + h * 0.4, gg = 125 + h * 0.32, b = 90 + h * 0.3; r *= 1 - v * 0.35; gg *= 1 - v * 0.12; b *= 1 - v * 0.45; if (L.depth(x, z) > 0.05) { r = 60; gg = 110; b = 150; } r = r * (1 - rm) + 220 * rm; gg = gg * (1 - rm) + 190 * rm; b = b * (1 - rm) + 140 * rm;
+    const o = (j * S + i) * 4, k = 0.35 + sh * 0.9; d[o] = r * k; d[o + 1] = gg * k; d[o + 2] = b * k; d[o + 3] = 255; }
+  g.putImageData(im, 0, 0); g.font = '12px system-ui'; g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 3;
+  for (const k in L.P) { const p = L.P[k], x = (p.x - cx + W / 2) / st, y = (p.z - cz + W / 2) / st; g.strokeText(p.name + ' ' + p.y.toFixed(0) + ' m', x + 6, y + 4); g.fillText(p.name + ' ' + p.y.toFixed(0) + ' m', x + 6, y + 4); g.fillRect(x - 2, y - 2, 4, 4); }
+  let lo = 1e9, hi = -1e9; for (const v of L.H) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  window.__done = { ms: Math.round(L.bakeMs), lo: +lo.toFixed(1), hi: +hi.toFixed(1), trails: L.trails.map((t) => { let m = 0; for (let i = 1; i < t.pts.length; i++) m = Math.max(m, Math.abs(L.h(t.pts[i].x, t.pts[i].z) - L.h(t.pts[i - 1].x, t.pts[i - 1].z)) / 4); return t.a + '>' + t.b + ' ' + m.toFixed(2); }) };
+})();
+</script>

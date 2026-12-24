@@ -1,0 +1,44 @@
+list: y_tricksters
+# Name an animal that plays dead or tricks its enemies
+
+[said]
+Opossum
+Snake
+Fox
+--- 3
+Octopus
+Chameleon
+Pufferfish
+Lizard
+Skunk
+Duck
+Frog
+--- 10
+Squid
+Rabbit
+Spider
+Raccoon
+Dog
+Monkey
+Goat
+Stick bug
+Shark
+Bird
+Beetle
+Cat
+Cuttlefish
+Butterfly
+Crow
+Ant
+Armadillo
+Gecko
+
+[gem]
+Bombardier beetle
+Hagfish
+Texas horned lizard
+Virginia opossum
+Dice snake
+Owl butterfly
+Milk snake
+Sea cucumber

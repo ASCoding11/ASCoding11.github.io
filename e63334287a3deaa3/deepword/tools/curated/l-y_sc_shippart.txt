@@ -1,0 +1,47 @@
+list: y_sc_shippart
+# Name a part of a spaceship or a rocket
+
+[said]
+engine
+wings
+window
+--- 3
+cockpit
+fuel tank
+boosters
+controls
+door
+seat
+fire
+--- 10
+buttons
+nose cone
+thrusters
+steering wheel
+fuel
+fins
+astronaut
+oxygen tank
+computer
+lights
+seat belt
+metal
+bathroom
+captain's chair
+radio
+bed
+lasers
+heat shield
+tail
+airlock
+--- 30
+
+[gem]
+escape pod
+warp drive
+hyperdrive
+solar panels
+payload
+robotic arm
+cryosleep chamber
+force field

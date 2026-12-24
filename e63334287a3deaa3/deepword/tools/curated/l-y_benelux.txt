@@ -1,0 +1,38 @@
+list: y_benelux
+# Name a food from Belgium or the Netherlands
+
+[said]
+waffles
+chocolate
+fries
+--- 3
+stroopwafel
+gouda
+mussels
+pancakes
+brussels sprouts
+edam
+chocolate sprinkles
+--- 10
+mini pancakes
+speculoos
+licorice
+herring
+cookies
+truffles
+mayo
+croquettes
+doughnuts
+pralines
+beef stew
+dutch oven bread
+apple pie
+pea soup
+sausage
+
+[gem]
+bitterballen
+waterzooi
+cuberdon
+bossche bol
+hutspot

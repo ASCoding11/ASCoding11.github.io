@@ -94,6 +94,9 @@ fenn radio: They're on the roof. I can hear them being polite to a pigeon.
 == wave3 story
 nell: The back way! Behind you!
   > ¡Por atrás! ¡Detrás de ustedes!
+== petesent chat
+pete radio: Hi, it's Pete. I told one of them you'd moved to Staten Island. He's gone for the ferry.
+  > Hola, soy Pete. A uno le dije que se mudaron a Staten Island. Ya se fue al ferry.
 == slip bark any cool=6
 guard: Form six! Form SIIIX!
   > ¡Formato seis! ¡Formato SEEEIS!

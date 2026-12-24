@@ -1,0 +1,55 @@
+list: y_lf_numbers
+# Name something with numbers on it
+
+[said]
+Clock
+Calculator
+Phone
+--- 3
+Ruler
+Calendar
+Money
+Dice
+Keyboard
+Watch
+Cards
+--- 10
+Math book
+House
+License plate
+Scale
+Jersey
+Remote
+Price tag
+TV
+Mailbox
+Bus
+Book
+Microwave
+Paper
+Thermometer
+Computer
+Speed limit sign
+Address
+Tape measure
+Race car
+Measuring cup
+--- 30
+
+[lure]
+Scoreboard
+Hopscotch
+Uno cards
+Protractor
+Oven
+Safe
+
+[gem]
+Sundial
+Roulette wheel
+Dartboard
+Bingo card
+Pool ball
+Combination lock
+Roman numeral clock
+Barcode

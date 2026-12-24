@@ -1,0 +1,47 @@
+list: y_w_loud
+# Name a word that means LOUD
+
+[said]
+Noisy
+Deafening
+Screaming
+--- 3
+Yelling
+Booming
+Shouting
+Blaring
+Boisterous
+Thunderous
+Obnoxious
+--- 10
+Annoying
+Rowdy
+Ear-splitting
+Roaring
+Crazy
+Rambunctious
+Wild
+Vocal
+Strong
+Big
+Thunder
+Blasting
+High volume
+Piercing
+Outspoken
+Shrill
+Disruptive
+Bold
+Talkative
+Blast
+--- 30
+
+[gem]
+Clamorous
+Raucous
+Cacophonous
+Stentorian
+Vociferous
+Uproarious
+Fortissimo
+Resounding

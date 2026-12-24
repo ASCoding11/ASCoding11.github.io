@@ -1,0 +1,42 @@
+list: y_tv_real
+# Name a reality show or talent show
+
+[said]
+Survivor
+American Idol
+The Voice
+--- 3
+America's Got Talent
+The Masked Singer
+Dancing with the Stars
+Shark Tank
+The Amazing Race
+MasterChef
+Keeping Up with the Kardashians
+--- 10
+Big Brother
+The Great British Bake Off
+Dance Moms
+American Ninja Warrior
+The X Factor
+Chopped
+Pawn Stars
+Hell's Kitchen
+Project Runway
+Dancing on Ice
+Beast Games
+MasterChef Junior
+Cake Boss
+The Traitors
+So You Think You Can Dance
+Britain's Got Talent
+Lego Masters
+Storage Wars
+
+[gem]
+World of Dance
+The Biggest Loser
+MythBusters
+Kid Nation
+Making the Band
+Face Off

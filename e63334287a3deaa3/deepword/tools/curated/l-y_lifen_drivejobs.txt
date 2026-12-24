@@ -1,0 +1,53 @@
+list: y_lifen_drivejobs
+# Name a job where you drive, fly or steer something (like bus driver)
+
+[said]
+Bus driver
+Truck driver
+Pilot
+--- 3
+Taxi driver
+Uber driver
+Race car driver
+Mailman
+Delivery driver
+Train conductor
+Garbage man
+--- 10
+Limo driver
+Ambulance driver
+Captain
+Firefighter
+Police officer
+Pizza delivery driver
+Lyft driver
+Astronaut
+Forklift driver
+Amazon driver
+Ice cream truck driver
+Farmer
+Crane operator
+Tow truck driver
+Construction worker
+Bulldozer driver
+FedEx driver
+DoorDash driver
+Helicopter pilot
+NASCAR driver
+--- 30
+
+[lure]
+Valet
+Sailor
+Food truck driver
+Driving instructor
+
+[gem]
+Zamboni driver
+Gondolier
+Helmsman
+Rickshaw driver
+Pit crew test driver
+Tugboat captain
+Snowplow driver
+Crop duster

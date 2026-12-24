@@ -1,0 +1,54 @@
+list: y_lifen_white
+# Name a shade of white or cream (like ivory)
+
+[said]
+Ivory
+Off-white
+Eggshell
+--- 3
+Cream
+Snow
+Pearl
+Bone
+Vanilla
+Beige
+White
+--- 10
+Bright white
+Milk
+Cloud
+Egg white
+Pure white
+Coconut
+Paper
+Light gray
+Cotton
+Marshmallow
+Linen
+Clear
+Chalk
+Porcelain
+Ghost white
+Matte white
+Rice
+Polar bear white
+Lace
+Dirty white
+--- 30
+
+[lure]
+Champagne
+Titanium white
+Almond
+Bisque
+Oatmeal
+
+[gem]
+Alabaster
+Seashell
+Cosmic latte
+Ecru
+Navajo white
+Isabelline
+Floral white
+Parchment

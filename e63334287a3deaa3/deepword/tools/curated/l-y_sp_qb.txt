@@ -1,0 +1,45 @@
+list: y_sp_qb
+# Name an NFL quarterback, past or present
+
+[said]
+Tom Brady
+Patrick Mahomes
+Josh Allen
+--- 3
+Lamar Jackson
+Joe Burrow
+Peyton Manning
+Aaron Rodgers
+Jalen Hurts
+Dak Prescott
+Justin Herbert
+--- 10
+Drew Brees
+Joe Montana
+Eli Manning
+Russell Wilson
+Brock Purdy
+Matthew Stafford
+CJ Stroud
+Brett Favre
+Kyler Murray
+Baker Mayfield
+Trevor Lawrence
+Caleb Williams
+Jayden Daniels
+Tua Tagovailoa
+Ben Roethlisberger
+Cam Newton
+Dan Marino
+Jared Goff
+John Elway
+Steve Young
+--- 30
+
+[gem]
+Johnny Unitas
+Bart Starr
+Fran Tarkenton
+Warren Moon
+Roger Staubach
+Doug Williams

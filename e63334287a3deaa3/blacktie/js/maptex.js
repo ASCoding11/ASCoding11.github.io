@@ -38,7 +38,8 @@
   var MT = RP.MT = {}, DEF = RP.MTDEF = {}, nId = 0, IDS = 64, SC = RP.Scans;
   // def(name, picture, roughness, metalness, options). flags: 1 cut-out (alpha test), 2 gloss from alpha (glass in window
   // pictures), 8 a road (its lines, wheel tracks, patches and dust are drawn by the shader: u = metres from the middle / 4),
-  // 16 washing (it moves in the wind: v = metres below the line it hangs on), 32 the open ground itself on something built
+  // 16 washing (it moves in the wind: v = metres below the line it hangs on), 64 cloth overhead (it and washing melt away
+  // round the camera and in front of the player), 32 the open ground itself on something built
   // (uvs in metres of the map; red = metres from its trodden edge / 4). ns: how strong the picture's own normals are. dirt: how much of the slow stains over everything shows (a
   // wall takes more than a floor people walk on). macro: how much the tone drifts over tens of metres. scan: the photographed surface, um: how many metres one unit of
   // this material's uvs covers (the builders give uvs in metres / uvs), mean: its average colour (linear; [1, 1, 1] when
@@ -73,7 +74,7 @@
   def('gold', 'white', 0.3, 1, { ns: 0, tint: '#c9a24a' });
   def('rail', 'rail', 0.5, 0.5, { flags: 1, ns: 0, cls: 'veil', dbl: true, thin: true });
   def('sign', 'signs', 0.6, 0, { ns: 0, cls: 'flat' });
-  def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true });
+  def('awning', 'awning', 0.9, 0, { ns: 0, dbl: true, flags: 64 });
   def('rock', 'white', 0.95, 0, { scan: 'rock', um: 2, mean: [0.36, 0.335, 0.29], macro: 1, ns: 0, sn: 1.2, dirt: 0.3 });
   def('concrete', 'white', 0.9, 0, { scan: 'concrete', um: 3, mean: [0.36, 0.345, 0.315], macro: 1, ns: 0, sn: 2.2, dirt: 0.3 });
   def('duomo', 'duomo', 0.4, 0.3, { ns: 0.5, dirt: 0.14 });
@@ -522,7 +523,7 @@
     town.onBeforeCompile = function (sh) {
       sh.uniforms.uVeil = X.veilU;
       sh.uniforms.tArr = { value: tArr }; sh.uniforms.tArrN = { value: tArrN }; sh.uniforms.tDef = { value: tDef }; sh.uniforms.uGlow = X.glowU;
-      sh.uniforms.uSA = SC.uSA; sh.uniforms.uSB = SC.uSB; sh.uniforms.uWind = RP.windU;
+      sh.uniforms.uSA = SC.uSA; sh.uniforms.uSB = SC.uSB; sh.uniforms.uWind = RP.windU; sh.uniforms.uFoc = RP.Flora.focU;
       sh.vertexShader = [
         'attribute vec4 aCol; uniform highp sampler2D tDef; uniform float uWind;',
         'flat varying vec4 vD0; flat varying vec4 vD1; flat varying vec4 vD2; flat varying vec4 vD3;',
@@ -536,7 +537,7 @@
           'vCol = aCol.rgb * aCol.rgb; vUvm = uv; vWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = mat3(modelMatrix) * normal;'
         ].join('\n'));
       sh.fragmentShader = [
-        'uniform highp sampler2DArray tArr; uniform float uGlow; uniform float uVeil;',
+        'uniform highp sampler2DArray tArr; uniform float uGlow; uniform float uVeil; uniform vec4 uFoc;',
         '#ifdef TOWN_NORMALS', 'uniform highp sampler2DArray tArrN;', '#endif',
         SC.glsl(),
         'flat varying vec4 vD0; flat varying vec4 vD1; flat varying vec4 vD2; flat varying vec4 vD3;',
@@ -553,6 +554,10 @@
           // thin things (beams, poles, railings, lamp posts) dissolve within a metre of the camera: a third-person camera
           // that ends up among a pergola's beams sees past them instead of through a screen of brown bars
           'if ((tFl & 4) != 0) ' + RP.NEAR_FADE_GLSL(0.3, 1.1),
+          // awnings, umbrellas and washing hang just where the camera flies, and it goes through cloth: they melt away round it
+          // and across the line to the player, like leaves (flora.js)
+          'if ((tFl & 80) != 0) { vec3 nP = -vViewPosition; float nT = dot(nP, uFoc.xyz) / max(dot(uFoc.xyz, uFoc.xyz), 1e-3), nK = smoothstep(1.0, 2.6, length(nP)); if (nT < 0.95) nK = min(nK, mix(1.0, smoothstep(0.45, 1.1, length(nP - uFoc.xyz * clamp(nT, 0.0, 1.0))), uFoc.w));',
+          '  if (nK < 1.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) > nK - 0.001) discard; }',
           'float tGl = tCut == 2 ? 1.0 - tTx.a : 0.0;',
           'tRough = vD0.y; tMetal = mix(vD0.z, 0.9, tGl); tEmis = vD0.w;',
           // macro variation: slow drifts of tone across walls and paving so the tiling never reads
@@ -616,7 +621,7 @@
         ].join('\n'))
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += tGw;');
     };
-    town.customProgramCacheKey = function () { return 'town9' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
+    town.customProgramCacheKey = function () { return 'town10' + (tArrN ? 'N' : '') + (veil ? 'V' : ''); };
     return town;
     }
     // the town's shadows: a depth material that cuts out what the town shader cuts out (railings)

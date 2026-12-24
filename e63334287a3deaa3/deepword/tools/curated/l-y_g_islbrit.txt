@@ -1,0 +1,42 @@
+list: y_g_islbrit
+# Name an island in or around Great Britain and Ireland
+
+[said]
+Ireland
+Great Britain
+Isle of Wight
+--- 3
+Isle of Man
+Isle of Skye
+Jersey
+Guernsey
+Shetland
+Orkney
+Anglesey
+--- 10
+Hebrides
+Holy Island
+Iona
+Islay
+Lundy
+Isle of Mull
+Arran
+Aran Islands
+Scilly
+Hayling Island
+Isle of Sheppey
+Canvey Island
+Sark
+Alderney
+Jura
+Lewis
+Bute
+
+[gem]
+Brownsea Island
+Skellig Michael
+Fair Isle
+St Kilda
+Achill Island
+Foula
+Eel Pie Island

@@ -1,0 +1,53 @@
+list: y_lf_borrow
+# Name something people borrow
+
+[said]
+Money
+Book
+Pencil
+--- 3
+Pen
+Clothes
+Car
+Sugar
+Eraser
+Toys
+Phone
+--- 10
+Tools
+Paper
+Charger
+Shoes
+Jacket
+Video games
+Shirt
+Dress
+Lawn mower
+Eggs
+Bike
+Scissors
+Notes
+Makeup
+Ladder
+Ruler
+Sweater
+Hammer
+Umbrella
+Calculator
+--- 30
+
+[lure]
+Milk
+Tent
+Laptop
+Chapstick
+Suitcase
+
+[gem]
+Truck
+Jumper cables
+Tuxedo
+Chairs
+Time
+A moment
+Ideas

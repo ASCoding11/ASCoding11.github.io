@@ -1,0 +1,41 @@
+list: y_sp_club_brazil
+# Name a soccer club from Brazil
+
+[said]
+Flamengo
+Santos
+Corinthians
+--- 3
+Palmeiras
+São Paulo
+Fluminense
+Botafogo
+Vasco da Gama
+Grêmio
+Internacional
+--- 10
+Cruzeiro
+Atlético Mineiro
+Bahia
+Fortaleza
+Athletico Paranaense
+Red Bull Bragantino
+Chapecoense
+Sport Recife
+Vitória
+Ceará
+Coritiba
+Goiás
+Cuiabá
+Juventude
+Mirassol
+
+[gem]
+Náutico
+Portuguesa
+Guarani
+Ponte Preta
+Paysandu
+Ferroviária
+Íbis
+Santa Cruz

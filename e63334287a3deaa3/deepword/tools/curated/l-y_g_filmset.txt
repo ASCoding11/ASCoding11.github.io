@@ -1,0 +1,46 @@
+list: y_g_filmset
+# Name a real place where a movie or TV show is set
+
+[said]
+New York City
+Los Angeles
+Hollywood
+--- 3
+London
+Paris
+Chicago
+Las Vegas
+Miami
+San Francisco
+Boston
+--- 10
+Hawaii
+Texas
+Alaska
+Albuquerque
+Scranton
+Seattle
+Philadelphia
+Rome
+Tokyo
+Washington, D.C.
+New Orleans
+Baltimore
+Atlanta
+Brooklyn
+Beverly Hills
+Egypt
+New Jersey
+Forks
+Venice
+California
+--- 30
+
+[gem]
+Casablanca
+Fargo
+Monte Carlo
+Kazakhstan
+Baker Street
+Marseille
+Martha's Vineyard

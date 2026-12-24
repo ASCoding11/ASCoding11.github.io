@@ -1,0 +1,44 @@
+list: y_c_parent
+# Name a mom, dad or other parent from a TV show, movie or book
+
+[said]
+Homer Simpson
+Marge Simpson
+Bandit
+--- 3
+Chilli
+Mufasa
+Mr. Incredible
+Elastigirl
+Marlin
+Darth Vader
+Molly Weasley
+--- 10
+Arthur Weasley
+Lily Potter
+James Potter
+Phil Dunphy
+Claire Dunphy
+Daddy Pig
+Mummy Pig
+Fred Flintstone
+Wilma Flintstone
+Gomez Addams
+Morticia Addams
+Atticus Finch
+King Triton
+Danny Tanner
+Uncle Phil
+Sarabi
+Bob Belcher
+Linda Belcher
+Gru
+Mrs. Gump
+--- 30
+
+[gem]
+Geppetto
+June Cleaver
+Mrs. Jumbo
+George Jetson
+Caroline Ingalls

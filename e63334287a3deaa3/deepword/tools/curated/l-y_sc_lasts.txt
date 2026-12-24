@@ -1,0 +1,47 @@
+list: y_sc_lasts
+# Name a scientist or inventor whose last name starts with S
+
+[said]
+Jonas Salk
+Carl Sagan
+Erwin Schrödinger
+--- 3
+Levi Strauss
+Igor Sikorsky
+Isaac Singer
+B. F. Skinner
+Christopher Latham Sholes
+Werner von Siemens
+Percy Spencer
+--- 10
+Albert Sabin
+William Shockley
+Sequoyah
+Kevin Systrom
+Evan Spiegel
+Spencer Silver
+Frederick Sanger
+Mary Somerville
+Donna Strickland
+John Snow
+John Stevens
+George Stephenson
+Hans Selye
+Glenn Seaborg
+Nettie Stevens
+Ivan Sutherland
+Nicholas Steno
+Aaron Swartz
+Alfred Schweitzer
+Leo Szilard
+--- 30
+
+[gem]
+Samuel Slater
+Emilio Segrè
+Percy Shaw
+Lewis Swift
+Claude Shannon
+Alberto Santos-Dumont
+Kathryn Sullivan
+Joseph Swan

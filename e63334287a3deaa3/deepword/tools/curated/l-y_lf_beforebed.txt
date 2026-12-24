@@ -1,0 +1,56 @@
+list: y_lf_beforebed
+# Name something people do right before bed
+
+[said]
+Brush teeth
+Read
+Take a shower
+--- 3
+Pray
+Watch TV
+Put on pajamas
+Take a bath
+Wash your face
+Turn off the lights
+Go on your phone
+--- 10
+Use the bathroom
+Drink water
+Set an alarm
+Say goodnight
+Eat a snack
+Listen to music
+Do homework
+Brush hair
+Lock the doors
+Floss
+Charge your phone
+Stretch
+Tuck in the kids
+Yawn
+Get in bed
+Do skincare
+Read to the kids
+Pack your bag
+Pick out clothes
+Play video games
+--- 30
+
+[lure]
+Watch YouTube
+Hug your parents
+Text friends
+Turn on a night light
+Write in a diary
+Meditate
+Let the dog out
+Use mouthwash
+
+[gem]
+Count sheep
+Check under the bed for monsters
+Put in a retainer
+Put a tooth under the pillow
+Hang up a dreamcatcher
+Put on a sleep mask
+Soak your dentures

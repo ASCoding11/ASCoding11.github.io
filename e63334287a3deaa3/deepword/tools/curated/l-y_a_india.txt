@@ -1,0 +1,44 @@
+list: y_a_india
+# Name an animal that lives in India
+
+[said]
+Tiger
+Elephant
+Cow
+--- 3
+Peacock
+Snake
+Cobra
+Monkey
+Lion
+Dog
+Rhino
+--- 10
+Leopard
+Cat
+Bear
+Goat
+Camel
+Water buffalo
+Crocodile
+Bird
+Panther
+Rat
+Red panda
+Snow leopard
+Mongoose
+Sloth bear
+Deer
+Chicken
+Python
+Langur
+
+[gem]
+Nilgai
+Gharial
+Blackbuck
+Dhole
+Purple frog
+Lion-tailed macaque
+Ganges river dolphin
+Great Indian bustard

@@ -1,0 +1,38 @@
+list: y_minty
+# Name a minty food, drink or candy
+
+[said]
+gum
+mint chocolate chip ice cream
+candy cane
+--- 3
+peppermint
+thin mints
+tic tacs
+altoids
+mint tea
+junior mints
+york peppermint patty
+--- 10
+peppermint bark
+andes mints
+ice breakers
+peppermint mocha
+mentos
+mint oreos
+after dinner mints
+lifesavers
+hot chocolate with peppermint
+mint brownies
+mint m&ms
+shamrock shake
+mint cookies
+cough drops
+orbit
+
+[gem]
+grasshopper pie
+after eight
+moroccan mint tea
+tabbouleh
+kendal mint cake

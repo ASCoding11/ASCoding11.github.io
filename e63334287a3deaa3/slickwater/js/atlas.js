@@ -53,6 +53,7 @@
     ['understudy', 'e', -891, -744, 2, 'The Understudy', 'Tonight, the other one plays.', 'El Suplente', 'Esta noche actúa el otro.'],
     ['theStub', 'e', -307, 132, 2, 'The Stub', 'Keep your ticket. They check.', 'El Talón', 'Guarda tu boleto. Lo revisan.'],
     ['hartley', 'o', -606, -104, 2, 'Hartley House', 'A neighborhood house: classes, music and soup.', 'Hartley House', 'Una casa del barrio: clases, música y sopa.'],
+    ['hessTriangle', 'x', 20.9, 3084.35, 1, 'The Hess triangle', 'Half a meter of mosaic in the sidewalk, 1922. The avenue took the house; this bit was never handed over.', 'El triángulo de Hess', 'Medio metro de mosaico en la acera, de 1922. La avenida se llevó la casa; este pedazo nunca se entregó.'],
     ['ps51', 'k', -938, 51, 3, 'P.S. 51', 'A school. Drive slowly.', 'P.S. 51', 'Una escuela. Conduce despacio.'],
     ['ps111', 'k', -725, -606, 3, 'P.S. 111', 'A school. Drive slowly.', 'P.S. 111', 'Una escuela. Conduce despacio.']
   ];
@@ -84,12 +85,20 @@
   // ---- houses: outlines in quarter metres, tile by tile (tools/map/build.py houses)
   var H = null, hjob = null;
   function unpack(f) { return fetch(f).then(function (r) { return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }); }
-  A.near = function () {
-    if (hjob || typeof DecompressionStream !== 'function') return hjob || Promise.resolve(); return hjob = Promise.all([unpack('assets/map/houses.bin?v=1'), unpackLots(), unpackDoors()]).then(function (b) { return b[0]; }).then(function (b) {
+  A.near = function () { return Promise.all([A.houses(), unpackLots(), unpackDoors()]).then(function () { if (RP.Map) RP.Map.redraw(); }); };
+  // the outlines alone (the small map draws them too: RP.Plan)
+  A.houses = function () {
+    if (hjob || typeof DecompressionStream !== 'function') return hjob || Promise.resolve(); return hjob = unpack('assets/map/houses.bin?v=2').then(function (b) {
       var v = new DataView(b), nt = v.getUint32(0, true), nb = v.getUint32(4, true), nv = v.getUint32(8, true), u = new Uint8Array(b), o = 12, i, at = 0, p = 0; H = { t: [], n: u.subarray(o + nt * 6, o + nt * 6 + nb), h: u.subarray(o + nt * 6 + nb, o + nt * 6 + nb * 2), x: o + nt * 6 + nb * 2, nv: nv, u: u, s: new Uint32Array(nb) };
       for (i = 0; i < nt; i++) { var c = v.getUint16(o + i * 6 + 4, true), q = { x: v.getInt16(o + i * 6, true) * 256, z: v.getInt16(o + i * 6 + 2, true) * 256, at: at, c: c, p: p, path: null }; H.t.push(q); for (var j = 0; j < c; j++) { H.s[at + j] = p; p += H.n[at + j]; } at += c; }
-      if (RP.Map) RP.Map.redraw();
+      if (RP.Plan) RP.Plan.again();
     }).catch(function () { hjob = null; });
+  };
+  // the houses of the 256 m square whose corner is at x, z, and what reaches in from next door; false: none known there
+  A.blocks = function (c, x, z, ink, edge) {
+    var i, j, q, L = [], own = false; if (!H) return false; for (i = 0; i < H.t.length; i++) { q = H.t[i]; if (Math.abs(q.x - x) > 256 || Math.abs(q.z - z) > 256) continue; if (q.x === x && q.z === z) own = q.c > 0; L.push(q); }
+    if (!own) return false; if (!c) return true; c.save(); c.translate(-x, -z); c.lineWidth = 1; c.lineJoin = 'round'; c.strokeStyle = edge;
+    for (j = 0; j < 3; j++) { c.fillStyle = ink[j]; for (i = 0; i < L.length; i++) { q = L[i]; if (!q.path) tile(q); c.fill(q.path[j]); c.stroke(q.path[j]); } } c.restore(); return true;
   };
   function tile(q) {
     var P = q.path = [new Path2D(), new Path2D(), new Path2D()], u = H.u, a = H.x, b = a + H.nv, c = b + H.nv, d = c + H.nv, k = q.p, i, j;
@@ -99,7 +108,7 @@
   // ---- and what each of them is: the City's table of lots (tools/map/more.py): street, number, year, floors, use
   var B = null, ljob = null;
   function unpackLots() {
-    return ljob || (ljob = unpack('assets/map/lots.bin?v=2').then(function (b) {
+    return ljob || (ljob = unpack('assets/map/lots.bin?v=3').then(function (b) {
       var v = new DataView(b), k = v.getUint32(0, true), n = v.getUint32(4, true), m = v.getUint32(8, true), u = new Uint8Array(b), o = 12 + k, i, last = 0, two = function (i) { return u[o + i] | u[o + n + i] << 8; };
       B = { S: JSON.parse(new TextDecoder().decode(u.subarray(12, o))), st: new Uint16Array(n), no: new Uint16Array(n), of: new Int32Array(m), first: new Int32Array(n).fill(-1) }; for (i = 0; i < n; i++) B.st[i] = two(i); o += n * 2; for (i = 0; i < n; i++) B.no[i] = two(i); o += n * 2;
       B.y = u.subarray(o, o + n); B.f = u.subarray(o + n, o + n * 2); B.u = u.subarray(o + n * 2, o + n * 3); o += n * 3; for (i = 0; i < m; i++) { last = (last + (u[o + i] | u[o + m + i] << 8)) & 65535; B.of[i] = last - 1; if (last && B.first[last - 1] < 0) B.first[last - 1] = i; } B.k = B.S.map(norm);

@@ -1,0 +1,50 @@
+list: y_lf_resolution
+# Name a New Year's resolution
+
+[said]
+Lose weight
+Exercise more
+Eat healthy
+--- 3
+Get good grades
+Save money
+Read more
+Be nicer
+Drink more water
+Get more sleep
+Spend less time on my phone
+--- 10
+Quit smoking
+Get in shape
+Study more
+Learn a new language
+Spend more time with family
+Be happy
+Make new friends
+Stop procrastinating
+Be more organized
+Learn an instrument
+Travel more
+Wake up earlier
+Get a job
+Clean my room
+Be a better person
+Stop biting my nails
+Run a marathon
+Eat less sugar
+Help others
+Learn to cook
+--- 30
+
+[lure]
+Stop drinking soda
+Be on time
+Try new things
+Eat more vegetables
+
+[gem]
+Learn to juggle
+Keep a diary
+Learn sign language
+Grow a garden
+Donate blood

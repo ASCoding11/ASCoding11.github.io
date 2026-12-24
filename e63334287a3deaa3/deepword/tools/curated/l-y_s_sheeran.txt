@@ -1,0 +1,40 @@
+list: y_s_sheeran
+# Name an Ed Sheeran song
+
+[said]
+Shape of You
+Perfect
+Thinking Out Loud
+--- 3
+Photograph
+Castle on the Hill
+Bad Habits
+The A Team
+Shivers
+Sing
+Galway Girl
+--- 10
+Lego House
+Don't
+Happier
+Eyes Closed
+Beautiful People
+I Don't Care
+I See Fire
+Azizam
+Give Me Love
+Supermarket Flowers
+Visiting Hours
+Celestial
+Bloodstream
+Dive
+South of the Border
+Sapphire
+
+[gem]
+Small Bump
+Nancy Mulligan
+Kiss Me
+Tenerife Sea
+Barcelona
+You Need Me, I Don't Need You

@@ -1,0 +1,43 @@
+list: y_tv_police
+# Name a TV show about doctors, police or lawyers
+
+[said]
+Grey's Anatomy
+9-1-1
+NCIS
+--- 3
+Law & Order
+The Good Doctor
+Brooklyn Nine-Nine
+House
+Chicago Fire
+Chicago P.D.
+Chicago Med
+--- 10
+CSI: Crime Scene Investigation
+Hawaii Five-0
+Doc McStuffins
+Suits
+Blue Bloods
+Sherlock
+The Rookie
+Monk
+Psych
+Station 19
+ER
+Scrubs
+Bones
+High Potential
+Elsbeth
+The Resident
+New Amsterdam
+Matlock
+Doc
+
+[gem]
+Columbo
+M*A*S*H
+Quincy, M.E.
+Magnum, P.I.
+Doogie Howser, M.D.
+Diagnosis: Murder

@@ -1,0 +1,47 @@
+list: y_g_twostates
+# Name a US town name that you can find in more than one state (like Springfield)
+
+[said]
+Springfield
+Portland
+Franklin
+--- 3
+Jackson
+Columbus
+Washington
+Columbia
+Madison
+Greenville
+Charleston
+--- 10
+Kansas City
+Clinton
+Georgetown
+Salem
+Fairview
+Bristol
+Arlington
+Rochester
+Albany
+Aurora
+Richmond
+Lexington
+Cleveland
+Glendale
+Lincoln
+Hollywood
+Burlington
+Newport
+Jacksonville
+Wilmington
+--- 30
+
+[gem]
+Mount Vernon
+Las Vegas
+Lebanon
+Miami
+Troy
+Peoria
+Philadelphia
+Moscow

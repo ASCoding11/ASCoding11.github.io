@@ -1,0 +1,43 @@
+list: y_shiny
+# Name an animal that looks see-through, shiny, sparkly or metallic
+
+[said]
+Fish
+Jellyfish
+Peacock
+--- 3
+Hummingbird
+Beetle
+Snake
+Frog
+Butterfly
+Fly
+Dragonfly
+--- 10
+Snail
+Shrimp
+Dolphin
+Salmon
+Sardine
+Squid
+Ladybug
+Silverfish
+Betta fish
+Lizard
+Tuna
+Eel
+Duck
+Koi
+Crow
+Rainbow trout
+Penguin
+
+[gem]
+Glasswing butterfly
+Orchid bee
+Jewel beetle
+Salp
+Comb jelly
+Golden tortoise beetle
+Glass catfish
+Rainbow boa

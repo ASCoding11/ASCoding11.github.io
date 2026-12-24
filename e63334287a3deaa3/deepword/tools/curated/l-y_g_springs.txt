@@ -1,0 +1,37 @@
+list: y_g_springs
+# Name a place with "Spring" or "Springs" in its name
+
+[said]
+Springfield
+Palm Springs
+Colorado Springs
+--- 3
+Silver Spring
+Hot Springs
+Saratoga Springs
+Coral Springs
+Sandy Springs
+Steamboat Springs
+Spring
+--- 10
+Big Spring
+Glenwood Springs
+Bonita Springs
+Dripping Springs
+Alice Springs
+Tarpon Springs
+Holly Springs
+Spring Hill
+Blue Springs
+Spring Valley
+Altamonte Springs
+Rock Springs
+Spring Lake
+Springville
+
+[gem]
+Soda Springs
+Pagosa Springs
+Eureka Springs
+Yellow Springs
+Radium Hot Springs

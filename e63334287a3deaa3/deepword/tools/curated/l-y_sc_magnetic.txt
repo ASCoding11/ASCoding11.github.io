@@ -1,0 +1,43 @@
+list: y_sc_magnetic
+# Name something a magnet would stick to
+
+[said]
+refrigerator
+metal
+paper clip
+--- 3
+nail
+another magnet
+car
+locker
+screw
+steel
+whiteboard
+--- 10
+scissors
+can
+filing cabinet
+knife
+fork
+spoon
+frying pan
+hammer
+key
+pin
+iron filings
+oven
+door
+washing machine
+nickel
+wrench
+dishwasher
+
+[gem]
+cast iron skillet
+hematite
+ball bearing
+train track
+cookie tin
+bottle cap
+compass needle
+sewing needle

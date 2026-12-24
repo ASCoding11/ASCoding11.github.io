@@ -1,0 +1,45 @@
+list: y_c_nicktoon
+# Name a character from a Nickelodeon or Cartoon Network cartoon
+
+[said]
+SpongeBob SquarePants
+Patrick Star
+Squidward Tentacles
+--- 3
+Sandy Cheeks
+Mr. Krabs
+Plankton
+Finn the Human
+Jake the Dog
+Gumball Watterson
+Timmy Turner
+--- 10
+Ben 10
+Gary the Snail
+Blossom
+Bubbles
+Buttercup
+Aang
+Lincoln Loud
+Tommy Pickles
+Jimmy Neutron
+Danny Phantom
+Cosmo
+Wanda
+Steven Universe
+Darwin Watterson
+Mojo Jojo
+Dexter
+Johnny Bravo
+Chuckie Finster
+Mordecai
+Rigby
+--- 30
+
+[gem]
+CatDog
+Courage the Cowardly Dog
+Heffer Wolfe
+Helga Pataki
+Eliza Thornberry
+Numbuh One

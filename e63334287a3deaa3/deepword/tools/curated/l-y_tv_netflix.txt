@@ -1,0 +1,39 @@
+list: y_tv_netflix
+# Name a Netflix original show
+
+[said]
+Stranger Things
+Wednesday
+Outer Banks
+--- 3
+Cobra Kai
+One Piece
+Avatar: The Last Airbender
+Fuller House
+Heartstopper
+A Series of Unfortunate Events
+Never Have I Ever
+--- 10
+The Queen's Gambit
+The Umbrella Academy
+The Baby-Sitters Club
+Is It Cake?
+Nailed It!
+The Crown
+Lupin
+Locke & Key
+Julie and the Phantoms
+Arcane
+Gabby's Dollhouse
+Carmen Sandiego
+Lost in Space
+XO, Kitty
+Floor Is Lava
+My Life with the Walter Boys
+
+[gem]
+Hilda
+The Dragon Prince
+Trollhunters: Tales of Arcadia
+Kipo and the Age of Wonderbeasts
+Alexa & Katie

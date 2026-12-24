@@ -1,0 +1,43 @@
+list: y_s_coldplay
+# Name a song by Coldplay or Imagine Dragons
+
+[said]
+Viva la Vida
+Believer
+Radioactive
+--- 3
+Yellow
+Fix You
+Thunder
+Demons
+Paradise
+The Scientist
+Something Just like This
+--- 10
+A Sky Full of Stars
+Enemy
+Bones
+Clocks
+Whatever It Takes
+Natural
+Hymn for the Weekend
+My Universe
+Adventure of a Lifetime
+Higher Power
+Bad Liar
+On Top of the World
+Sharks
+It's Time
+Magic
+Every Teardrop Is a Waterfall
+Eyes Closed
+Warriors
+Take Me to the Beach
+Follow You
+--- 30
+
+[gem]
+Shiver
+Trouble
+Ink
+Speed of Sound

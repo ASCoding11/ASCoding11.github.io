@@ -1,0 +1,57 @@
+list: y_lf_practice
+# Name something people have to practice to get good at
+
+[said]
+Piano
+Basketball
+Soccer
+--- 3
+Sports
+Guitar
+Dancing
+Singing
+Baseball
+Football
+Drawing
+--- 10
+Math
+Reading
+Writing
+Swimming
+Cooking
+Instrument
+Driving
+Golf
+Gymnastics
+Violin
+Skateboarding
+Painting
+Tennis
+Drums
+Video games
+Chess
+Typing
+Riding a bike
+Spelling
+Ballet
+--- 30
+
+[lure]
+Cursive
+Karate
+Ice skating
+Baking
+Cheerleading
+Free throws
+Bowling
+Archery
+
+[gem]
+Juggling
+Whistling
+Moonwalking
+Solving a Rubik's cube
+Handstand
+Tying shoes
+Parallel parking
+Patience

@@ -1,0 +1,44 @@
+list: y_sp_hit
+# Name a sport where you hit something
+
+[said]
+baseball
+tennis
+boxing
+--- 3
+golf
+volleyball
+hockey
+softball
+badminton
+table tennis
+cricket
+--- 10
+pickleball
+football
+racquetball
+squash
+field hockey
+polo
+karate
+croquet
+kickboxing
+mma
+pool
+lacrosse
+tee ball
+wiffle ball
+rounders
+taekwondo
+handball
+tetherball
+air hockey
+mini golf
+--- 30
+
+[gem]
+hurling
+jai alai
+fives
+crokinole
+pesapallo

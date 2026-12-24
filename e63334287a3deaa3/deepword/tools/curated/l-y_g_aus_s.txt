@@ -1,0 +1,46 @@
+list: y_g_aus_s
+# Name a famous sight or place to visit in Australia
+
+[said]
+Sydney Opera House
+Great Barrier Reef
+Uluru
+--- 3
+Sydney Harbour Bridge
+Outback
+Sydney
+Melbourne
+Bondi Beach
+Australia Zoo
+Gold Coast
+--- 10
+Tasmania
+Blue Mountains
+Brisbane
+Perth
+Great Ocean Road
+Twelve Apostles
+Canberra
+Cairns
+Darwin
+Daintree Rainforest
+Kangaroo Island
+Whitsundays
+Melbourne Cricket Ground
+Sydney Harbour
+Alice Springs
+Kakadu
+Taronga Zoo
+Parliament House
+Fraser Island
+Adelaide
+--- 30
+
+[gem]
+Lake Hillier
+Wave Rock
+Rottnest Island
+Coober Pedy
+Bungle Bungles
+Horizontal Falls
+Big Banana

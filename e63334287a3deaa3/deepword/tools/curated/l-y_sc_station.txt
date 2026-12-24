@@ -1,0 +1,47 @@
+list: y_sc_station
+# Name something astronauts do, eat, use or wear on a space station
+
+[said]
+float
+spacesuit
+sleep
+--- 3
+eat
+helmet
+experiments
+exercise
+freeze-dried food
+oxygen
+gloves
+--- 10
+treadmill
+spacewalk
+look at Earth
+water
+computer
+toilet
+sleeping bag
+camera
+call home
+boots
+freeze-dried ice cream
+Velcro
+fix things
+tools
+radio
+microscope
+Tang
+telescope
+robot arm
+pajamas
+--- 30
+
+[gem]
+exercise bike
+recycled water
+Canadarm
+cupola
+talk to schools
+plants
+tether
+jet pack

@@ -1,0 +1,43 @@
+list: y_g_burg
+# Name a town or city that ends in "burg", "burgh", "boro" or "borough"
+
+[said]
+Pittsburgh
+Gettysburg
+Greensboro
+--- 3
+St. Petersburg
+Hamburg
+Johannesburg
+Edinburgh
+Harrisburg
+Williamsburg
+Fredericksburg
+--- 10
+Strasbourg
+Murfreesboro
+Salzburg
+Lynchburg
+Spartanburg
+Vicksburg
+Luxembourg
+Blacksburg
+Statesboro
+Goldsboro
+Yekaterinburg
+Jonesboro
+Hattiesburg
+Ellensburg
+Middlesbrough
+Plattsburgh
+Attleboro
+Hillsboro
+
+[gem]
+Wolfsburg
+Magdeburg
+Aalborg
+Gothenburg
+Peterborough
+Marlborough
+Gaithersburg

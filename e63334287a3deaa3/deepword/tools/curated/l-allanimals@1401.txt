@@ -1,0 +1,34 @@
+prompt: 1401 | Name an animal whose name ends in D
+
+[said]
+Leopard
+Bird
+Toad
+--- 3
+Lizard
+Cod
+Hummingbird
+Squid
+Mallard
+Snow leopard
+Blackbird
+--- 10
+Bluebird
+Copperhead
+Monitor lizard
+Giant squid
+Greyhound
+Dachshund
+Ladybird
+Bloodhound
+Buzzard
+Basset hound
+Mockingbird
+German shepherd
+Hammerhead
+Red-winged blackbird
+
+[gem]
+Arachnid
+Cephalopod
+Annelid

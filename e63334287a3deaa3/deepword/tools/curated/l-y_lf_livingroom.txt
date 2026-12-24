@@ -1,0 +1,51 @@
+list: y_lf_livingroom
+# Name something you'd find in a living room
+
+[said]
+Couch
+TV
+Table
+--- 3
+Chair
+Lamp
+Rug
+Remote
+Pillow
+Blanket
+Pictures
+--- 10
+Fireplace
+Books
+Plant
+Window
+Clock
+Game console
+People
+Armchair
+Curtains
+Toys
+Dog
+Christmas tree
+Speaker
+Vase
+Painting
+Piano
+Mirror
+Candle
+Door
+Walls
+--- 30
+
+[lure]
+Loveseat
+Coasters
+TV stand
+Fish tank
+Loose change
+
+[gem]
+Ottoman
+Chaise longue
+Grandfather clock
+Mantelpiece
+Magazine rack

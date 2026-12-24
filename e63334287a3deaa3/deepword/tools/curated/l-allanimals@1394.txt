@@ -1,0 +1,42 @@
+prompt: 1394 | Name an animal whose name ends in R
+
+[said]
+Bear
+Tiger
+Otter
+--- 3
+Beaver
+Deer
+Badger
+Hamster
+Panther
+Jaguar
+Spider
+--- 10
+Polar bear
+Lobster
+Alligator
+Cougar
+Oyster
+Rooster
+Sea otter
+Woodpecker
+Boar
+Black bear
+Grizzly bear
+Reindeer
+Gopher
+Adder
+Viper
+Condor
+Boxer
+Golden retriever
+Grasshopper
+Steer
+--- 30
+
+[gem]
+Oystercatcher
+Wallcreeper
+Sapsucker
+Skimmer

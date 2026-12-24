@@ -1,0 +1,44 @@
+list: y_sp_ath_caribbean
+# Name an athlete from Jamaica or another Caribbean country
+
+[said]
+Usain Bolt
+Shelly-Ann Fraser-Pryce
+Yohan Blake
+--- 3
+Elaine Thompson-Herah
+Kishane Thompson
+Asafa Powell
+Julien Alfred
+David Ortiz
+Juan Soto
+Fernando Tatis Jr
+--- 10
+Patrick Ewing
+Shericka Jackson
+Brian Lara
+Chris Gayle
+Leon Bailey
+Vladimir Guerrero Jr
+Pedro Martinez
+Deandre Ayton
+Buddy Hield
+Albert Pujols
+Al Horford
+Karl-Anthony Towns
+Elly De La Cruz
+Tim Duncan
+Roberto Clemente
+Francisco Lindor
+Viv Richards
+Merlene Ottey
+
+[gem]
+Garfield Sobers
+Dudley Stokes
+Kirani James
+Javier Sotomayor
+Shaunae Miller-Uibo
+Dwight Yorke
+Mijaín López
+Alia Atkinson

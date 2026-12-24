@@ -1,0 +1,47 @@
+list: y_w_sleep
+# Name a word that means SLEEP
+
+[said]
+Nap
+Snooze
+Rest
+--- 3
+Doze
+Slumber
+Bed
+Dream
+Knock out
+Snore
+Nod off
+--- 10
+Hibernate
+ZZZ
+Catnap
+Tired
+Lie down
+Pass out
+Relax
+Night
+Power nap
+Siesta
+Crash
+Hit the hay
+Shut-eye
+Lay down
+Eyes closed
+Drowsy
+Sleepover
+Asleep
+Coma
+Conk out
+--- 30
+
+[gem]
+Forty winks
+Hit the sack
+Drowse
+Kip
+Hit the sheets
+Saw logs
+Repose
+Beauty sleep

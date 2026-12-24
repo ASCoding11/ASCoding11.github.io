@@ -1,0 +1,45 @@
+list: y_s_musical
+# Name a song from a musical (from a stage or a movie musical)
+
+[said]
+Defying Gravity
+Let It Go
+Popular
+--- 3
+You're the One That I Want
+Summer Nights
+Seasons of Love
+Tomorrow
+My Shot
+Memory
+Do-Re-Mi
+--- 10
+Over the Rainbow
+A Whole New World
+Dancing Queen
+Mamma Mia
+Under the Sea
+Hakuna Matata
+Circle of Life
+This Is Me
+The Greatest Show
+A Million Dreams
+We Don't Talk About Bruno
+Breaking Free
+You Can't Stop the Beat
+My Favorite Things
+Edelweiss
+Singin' in the Rain
+I Dreamed a Dream
+For Good
+Greased Lightnin'
+Rewrite the Stars
+--- 30
+
+[gem]
+Oh, What a Beautiful Mornin'
+Put On a Happy Face
+Food, Glorious Food
+Seventy-Six Trombones
+If I Were a Rich Man
+Supercalifragilisticexpialidocious

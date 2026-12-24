@@ -1,0 +1,40 @@
+list: y_withcherry
+# Name a food or drink with cherries, or cherry flavored
+
+[said]
+cherry pie
+cherry coke
+cherry ice cream
+--- 3
+black forest cake
+cherry cobbler
+ice cream sundae
+cherry jam
+cherry limeade
+cherry slushie
+cherry popsicle
+--- 10
+shirley temple
+cherry jolly rancher
+cherry cough drops
+cherry jello
+cherry cheesecake
+cherry starburst
+cherry pepsi
+cherry garcia
+cherry turnover
+cherry danish
+cherry lollipop
+cherry twizzlers
+chocolate covered cherries
+cherry pop tart
+cherry juice
+cherry dr pepper
+cherry kool aid
+
+[gem]
+clafoutis
+cherries jubilee
+cherry phosphate
+meggyleves
+cherry mash

@@ -1,0 +1,47 @@
+list: y_g_cityn
+# Name a city that starts with N
+
+[said]
+New York City
+New Orleans
+Nashville
+--- 3
+Newark
+Naples
+New Delhi
+Nairobi
+Nice
+Norfolk
+New Haven
+--- 10
+Nassau
+Newport
+Napa
+Naperville
+Nagasaki
+Niagara Falls
+Newcastle
+Nottingham
+Norman
+Nashua
+Newport Beach
+Newport News
+New Rochelle
+Nagoya
+Nuremberg
+North Las Vegas
+Norwalk
+Natchez
+Nome
+Nanjing
+--- 30
+
+[gem]
+Naypyidaw
+N'Djamena
+Niamey
+Nouakchott
+Nicosia
+Nuuk
+Nantes
+Novosibirsk

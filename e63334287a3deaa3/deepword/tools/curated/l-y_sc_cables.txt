@@ -1,0 +1,45 @@
+list: y_sc_cables
+# Name a cable, a plug, a port or an adapter
+
+[said]
+USB
+HDMI
+phone charger
+--- 3
+extension cord
+USB-C
+Lightning cable
+aux cord
+Ethernet
+power cord
+jumper cables
+--- 10
+laptop charger
+cable TV
+power strip
+headphones
+outlet
+micro USB
+TV cable
+VGA
+car charger
+coaxial cable
+wall plug
+charging port
+computer cord
+internet cable
+Apple charger
+three-prong plug
+telephone cord
+speaker wire
+guitar cable
+
+[gem]
+Thunderbolt
+dongle
+fiber-optic cable
+RCA cables
+DVI
+USB-A
+EV charger plug
+SD card slot

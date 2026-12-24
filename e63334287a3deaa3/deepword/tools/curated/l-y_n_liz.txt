@@ -1,0 +1,29 @@
+list: y_n_liz
+# Name a famous person called Elizabeth, Liz, Eliza, Beth or Betty
+
+[said]
+Queen Elizabeth II
+Elizabeth Olsen
+Elizabeth Taylor
+--- 3
+Elizabeth Banks
+Betty White
+Betsy Ross
+Elizabeth I
+Elizabeth Warren
+Elisabeth Moss
+Eliza Schuyler Hamilton
+--- 10
+Elizabeth Hurley
+Elizabeth Gillies
+Elizabeth Debicki
+Bethany Hamilton
+Bette Midler
+
+[gem]
+Elizabeth Blackwell
+Elizabeth Cady Stanton
+Elizabeth Barrett Browning
+Bette Davis
+Bette Nesmith Graham
+Elizabeth Fry

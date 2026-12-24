@@ -1,0 +1,43 @@
+list: y_c_marvel
+# Name a Marvel character
+
+[said]
+Spider-Man
+Iron Man
+Captain America
+--- 3
+Hulk
+Thor
+Black Widow
+Black Panther
+Thanos
+Wolverine
+Doctor Strange
+--- 10
+Loki
+Ant-Man
+Hawkeye
+Groot
+Rocket Raccoon
+Venom
+Scarlet Witch
+Captain Marvel
+Vision
+Star-Lord
+Magneto
+Falcon
+Winter Soldier
+Green Goblin
+Nick Fury
+Doctor Octopus
+Gamora
+Professor X
+Storm
+
+[gem]
+Howard the Duck
+Squirrel Girl
+Ms. Marvel
+Beast
+Silver Surfer
+Lockjaw

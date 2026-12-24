@@ -1,0 +1,8 @@
+prompt: 1790 | Name a word that starts with SEMI (like SEMICIRCLE)
+
+[gem]
+semiquaver
+semiotic
+semicolon
+semiannual
+semiarid

@@ -1,0 +1,41 @@
+list: y_famousbig
+# Name a famous elephant, giraffe, hippo or other big safari animal, real or made up
+
+[said]
+Dumbo
+Horton
+Babar
+--- 3
+Melman
+Gloria
+Marty
+Pumbaa
+Geoffrey
+Moo Deng
+Harambe
+--- 10
+Fiona
+Simba
+Elmer
+Jumbo
+Ellie
+Manny
+Colonel Hathi
+Mufasa
+Heffalump
+April
+Rafiki
+Mr. Snuffleupagus
+Phanpy
+Peaches
+Rocksteady
+
+[gem]
+Ganesha
+Celeste
+Airavata
+Hanno
+Donphan
+Tantor
+Big Al
+Sudan

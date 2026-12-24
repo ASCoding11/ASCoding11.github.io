@@ -1,0 +1,47 @@
+list: y_a_europe
+# Name an animal that lives in Europe
+
+[said]
+Fox
+Wolf
+Bear
+--- 3
+Deer
+Hedgehog
+Dog
+Cat
+Badger
+Squirrel
+Rabbit
+--- 10
+Cow
+Pig
+Horse
+Boar
+Bird
+Sheep
+Owl
+Moose
+Goat
+Rat
+Reindeer
+Lynx
+Pigeon
+Mouse
+Stork
+Robin
+Otter
+Swan
+Mole
+Eagle
+--- 30
+
+[gem]
+Ibex
+Chamois
+European bison
+Pine marten
+Iberian lynx
+Wolverine
+Mouflon
+Olm

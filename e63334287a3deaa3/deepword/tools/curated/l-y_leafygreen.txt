@@ -1,0 +1,46 @@
+list: y_leafygreen
+# Name a leafy green or a kind of lettuce
+
+[said]
+iceberg
+romaine
+spinach
+--- 3
+kale
+cabbage
+arugula
+lettuce
+butter
+collard greens
+bok choy
+--- 10
+mixed greens
+swiss chard
+green leaf
+red leaf
+basil
+mustard greens
+turnip greens
+parsley
+cilantro
+seaweed
+mint
+baby spinach
+brussels sprouts
+watercress
+dandelion
+beet greens
+endive
+red cabbage
+broccoli
+grape leaves
+--- 30
+
+[gem]
+radicchio
+escarole
+mizuna
+frisee
+purslane
+sorrel
+mache

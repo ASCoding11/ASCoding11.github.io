@@ -1,0 +1,38 @@
+list: y_g_volcus
+# Name a volcano in the United States
+
+[said]
+Mount St. Helens
+Kilauea
+Mauna Loa
+--- 3
+Yellowstone
+Mount Rainier
+Mauna Kea
+Mount Hood
+Mount Shasta
+Haleakala
+Diamond Head
+--- 10
+Lassen Peak
+Crater Lake
+Mount Baker
+Mount Adams
+Hualalai
+Mount Redoubt
+Mount Spurr
+Sunset Crater
+Three Sisters
+Mount Bachelor
+Glacier Peak
+Long Valley Caldera
+Mount Jefferson
+Newberry
+
+[gem]
+Novarupta
+Capulin
+Valles Caldera
+Augustine
+Pavlof
+Punchbowl Crater

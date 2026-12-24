@@ -1,0 +1,47 @@
+list: y_recipeword
+# Name a word you might see in a recipe
+
+[said]
+flour
+cup
+bake
+--- 3
+sugar
+egg
+teaspoon
+tablespoon
+mix
+salt
+oven
+--- 10
+stir
+butter
+milk
+preheat
+ingredients
+bowl
+whisk
+minutes
+boil
+chop
+fry
+water
+pour
+add
+directions
+cook
+servings
+oil
+pepper
+degrees
+--- 30
+
+[gem]
+saute
+fold
+pinch
+dash
+knead
+al dente
+zest
+blanch

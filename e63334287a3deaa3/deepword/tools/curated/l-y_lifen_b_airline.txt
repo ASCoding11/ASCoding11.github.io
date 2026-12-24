@@ -1,0 +1,56 @@
+list: y_lifen_b_airline
+# Name an airline (like Delta)
+
+[said]
+Delta
+Southwest
+American
+--- 3
+United
+JetBlue
+Spirit
+Frontier
+Alaska
+Allegiant
+Hawaiian
+--- 10
+Emirates
+British Airways
+Air Canada
+Air France
+Lufthansa
+Virgin Atlantic
+Qatar Airways
+Etihad
+Ryanair
+Turkish Airlines
+Qantas
+Japan Airlines
+Korean Air
+Pan Am
+Singapore Airlines
+Breeze
+WestJet
+Aer Lingus
+Air India
+KLM
+--- 30
+
+[lure]
+Virgin America
+easyJet
+Continental
+Northwest
+ANA
+Swiss
+Avelo
+
+[gem]
+Sun Country
+TWA
+Icelandair
+El Al
+US Airways
+Cathay Pacific
+Copa
+Air New Zealand

@@ -603,6 +603,16 @@
   A.crew = (root, on) => root.traverse(o => { if (o.userData.crew) o.visible = on; });
   const clone = name => (A.ready && A.T[name] ? A.T[name].clone(true) : null);
 
+  /* an aircraft drawn see-through, for your own while it is in the way of what you are aiming at (flight.js). Gives back a function of k:
+     1 solid, 0 not there. Nothing new to build: the same material is laid over the picture at k of its strength while this aircraft
+     is drawn (its wingmen share it), after the sea and the sky, which are otherwise drawn last and only fill what is left. */
+  A.seeThrough = function (root) {
+    let k = 1; const keep = {}, KEYS = ['blending', 'blendSrc', 'blendDst', 'blendEquation', 'blendAlpha'], order = [];
+    const before = (r, sc, c, g, m) => { if (k >= 1 || m.transparent) return; for (const q of KEYS) keep[q] = m[q]; keep.m = m; m.blending = THREE.CustomBlending; m.blendSrc = THREE.ConstantAlphaFactor; m.blendDst = THREE.OneMinusConstantAlphaFactor; m.blendEquation = THREE.AddEquation; m.blendAlpha = k; };
+    const after = (r, sc, c, g, m) => { if (keep.m !== m) return; for (const q of KEYS) m[q] = keep[q]; keep.m = null; };
+    root.traverse(o => { if (!o.isMesh) return; o.onBeforeRender = before; o.onAfterRender = after; order.push([o, o.renderOrder]); });
+    return v => { if (v > 0.99) v = 1; if ((v < 1) !== (k < 1)) for (const [o, n] of order) o.renderOrder = v < 1 ? 1001 : n; k = v; };
+  };
   A.plane = function (kind, team, hero) {
     const root = clone(kind); if (!root) return SA.plane(kind, team, hero);
     const get = n => root.getObjectByName(kind + n);

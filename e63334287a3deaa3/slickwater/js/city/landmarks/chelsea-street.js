@@ -88,16 +88,7 @@
   garage('taxiGarage', line(-1085, 1511, -840, 1511), -1, [70.8, 111.8, 7.9], 'HACK & SONS TAXI', 'Yellow', 'OFF DUTY FOREVER', 3); garage('taxiGarage2', line(-1085, 1590, -840, 1590), 1, [32, 84.8, 9.8], 'METER RUNNING TAXI CORP.', 'Yellow', 'DRIVERS WANTED', 4);
   garage('autoBody', line(-1085, 1668, -840, 1668), -1, [2.2, 67, 8.2], 'NOBODY LIKE AUTO BODY', 'Blue', 'DENTS WHILE YOU WAIT', 5); garage('flatFix', line(-1085, 1668, -840, 1668), -1, [184.6, 201.8, 8.1], 'FLAT FIXED', 'Red', 'OPEN 25 HOURS', 7);
 
-  // ------------------------------------------------------------------ the cinema on 23rd Street near Eighth, and the art school near Third
-  L.add('cinema23', {
-    local: true, x: -251, z: 1769, near: 130, high: 12,
-    shell: function (k) {
-      line(-276, 1752.5, 0, 1752.5)(k, [15.7, 34, 16.4], 1); k.box(0, 0.15, 17.9, 0.3, 4.2, 13.5, 'cqRed', P0); k.box(0, 0.2, 17.9, 0.4, 0, 4.2, 'cqBlack', P0); k.quad([-7.8, 0.2, 0.42], [7.8, 0.2, 0.42], [7.8, 3.3, 0.42], [-7.8, 3.3, 0.42], 'pvG'); k.box(0, 1.5, 15, 2.9, 3.6, 5, 'cqBlack', U); k.box(0, 1.5, 14.6, 3, 3.85, 4.75, 'cqScreen', P0);
-      D.text(k, 'NOW SHOWING: THE LONG STOPLIGHT', 0, 4.12, 3.03, 0.36, 'black', { t: 1.1 }); D.text(k, 'CHELSEA PICTURES', 0, 9, 0.36, 0.9, 'neonW', { t: 1 }); [-7.6, 7.6].forEach(function (x) { k.box(x, 0.5, 0.35, 0.6, 5.2, 13.8, 'neonR', U); }); k.at();
-    },
-    detail: function (k) { line(-276, 1752.5, 0, 1752.5)(k, [15.7, 34, 16.4], 1); for (var x = -7.2; x <= 7.3; x += 0.48) { k.box(x, 3.02, 0.1, 0.1, 3.64, 3.74, 'neonY', U); k.box(x, 3.02, 0.1, 0.1, 4.86, 4.96, 'neonY', U); } [-5.6, -3.4, 3.4, 5.6].forEach(function (q, i) { k.box(q, 0.45, 1.3, 0.08, 1, 2.9, 'cqGold', P0); k.box(q, 0.5, 1.14, 0.06, 1.08, 2.82, ['cqBlue', 'cqOrange', 'cqPurple', 'cqTeal'][i], P0); }); k.at(); }
-  });
-  S('cqScreen', { kind: 4, tex: 'stucco', wall: '#fff3da', sp: '#e2ddd0', glow: 1.4, grit: 0.1 });
+  // ------------------------------------------------------------------ the art school near Third (the cinema near Eighth is in chelsea-found.js)
   L.add('artSchool', {
     local: true, x: 1276, z: 1738, near: 130, high: 24,
     shell: function (k) {

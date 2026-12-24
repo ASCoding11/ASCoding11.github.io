@@ -1,0 +1,46 @@
+list: y_sp_soc_portugal
+# Name a soccer player from Portugal
+
+[said]
+Cristiano Ronaldo
+Bruno Fernandes
+Bernardo Silva
+--- 3
+Pepe
+João Félix
+Rúben Dias
+Rafael Leão
+João Cancelo
+Luís Figo
+Diogo Jota
+--- 10
+Vitinha
+Gonçalo Ramos
+Nuno Mendes
+Nani
+Diogo Dalot
+Rúben Neves
+João Neves
+Ricardo Quaresma
+Deco
+Eusébio
+Pedro Neto
+Renato Sanches
+Ricardo Carvalho
+Rui Patrício
+André Silva
+João Palhinha
+Francisco Conceição
+Raphaël Guerreiro
+Diogo Costa
+João Moutinho
+--- 30
+
+[gem]
+Rui Costa
+Paulo Futre
+Pauleta
+Fábio Coentrão
+Nuno Gomes
+Éder
+Jéssica Silva

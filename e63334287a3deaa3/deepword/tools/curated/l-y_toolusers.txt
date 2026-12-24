@@ -1,0 +1,45 @@
+list: y_toolusers
+# Name an animal that uses tools or is really good at solving puzzles
+
+[said]
+Monkey
+Chimpanzee
+Human
+--- 3
+Dolphin
+Octopus
+Crow
+Gorilla
+Dog
+Elephant
+Rat
+--- 10
+Orangutan
+Otter
+Parrot
+Raven
+Ape
+Raccoon
+Pig
+Cat
+Bear
+Squirrel
+Mouse
+Ant
+Beaver
+Bird
+Orca
+Horse
+Whale
+Fox
+Capuchin monkey
+
+[gem]
+Egyptian vulture
+Bonobo
+New Caledonian crow
+Woodpecker finch
+Kea
+Archerfish
+Decorator crab
+Goffin's cockatoo

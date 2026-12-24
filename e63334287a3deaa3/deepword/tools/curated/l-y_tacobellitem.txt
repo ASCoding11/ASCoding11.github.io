@@ -1,0 +1,46 @@
+list: y_tacobellitem
+# Name something on the menu at Taco Bell, Chipotle or another taco place
+
+[said]
+taco
+burrito
+quesadilla
+--- 3
+nachos
+crunchwrap
+baja blast
+doritos locos tacos
+soft taco
+cinnamon twists
+burrito bowl
+--- 10
+chips and guac
+bean burrito
+steak
+chicken
+cheesy gordita crunch
+rice
+beans
+mexican pizza
+nacho fries
+queso
+taco salad
+chalupa
+chips
+hot sauce
+sour cream
+churros
+cheesy bean and rice burrito
+barbacoa
+carnitas
+enchilada
+--- 30
+
+[gem]
+sofritas
+enchirito
+cantina chicken
+7-layer burrito
+volcano taco
+chicken al pastor
+tomatillo salsa

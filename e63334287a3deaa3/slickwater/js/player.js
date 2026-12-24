@@ -363,6 +363,9 @@
       else if (ob.top <= TU.vaultMax && gOver.y < topY - 0.3 && !W.blocked(over.x, gOver.y, over.z, 0.3, 1.6)) {
         startTraverse(p, 'vault', n, over, gOver.y, 1 + Math.max(0, dep - 1.4) * 0.2, topY, ob.dist); return true;
       }
+      // out of the water, and a railing stands right at the quay's edge: over that too, if there is floor to stand on behind it
+      if (p.state === 'swim') for (var far = 0; far < 3 && W.blocked(onTop.x, topY, onTop.z, 0.28, 1.6) && !W.blocked(onTop.x, topY + 1.35, onTop.z, 0.2, 0.4); far++) onTop.addScaledVector(n, 0.35);
+      if (p.state === 'swim' && far && Math.abs(W.ground(onTop.x, onTop.z, topY + 0.2, 0.1).y - topY) > 0.3) return false;
       if (!W.blocked(onTop.x, topY, onTop.z, 0.28, 1.6)) { startTraverse(p, ob.top <= TU.vaultMax ? 'climbLow' : 'climb', n, onTop, topY, ob.top <= TU.vaultMax ? 0.6 : 0.95, null, ob.dist); return true; }
     }
     return false;

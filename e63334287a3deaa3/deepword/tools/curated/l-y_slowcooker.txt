@@ -1,0 +1,45 @@
+list: y_slowcooker
+# Name something people make in a slow cooker or air fryer
+
+[said]
+chicken
+french fries
+pulled pork
+--- 3
+chicken nuggets
+chili
+soup
+stew
+pot roast
+wings
+beef
+--- 10
+ribs
+roast
+tater tots
+mac and cheese
+chicken tenders
+potatoes
+meatballs
+pork
+steak
+pizza
+mozzarella sticks
+salmon
+bacon
+beans
+vegetables
+brisket
+hot dogs
+brussels sprouts
+egg rolls
+broccoli
+--- 30
+
+[gem]
+apple butter
+carnitas
+corned beef
+bone broth
+kale chips
+hard boiled eggs

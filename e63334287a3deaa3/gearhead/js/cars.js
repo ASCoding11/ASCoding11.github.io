@@ -358,7 +358,9 @@
       }
       if (studio) studio.rotation.y = t * 0.4;
     };
-    LF.studioCar = function (c) {
+    var studioKey = '';
+    LF.studioCar = function (c) {   // (asked twice a second while the menu is open: the same car stays)
+      var k = c ? c.uid + JSON.stringify(c.c) : ''; if (k === studioKey) return; studioKey = k;
       if (studio) { root.remove(studio); studio = null; }
       if (!c) return;
       studio = M.car(c.id, c.c); studio.position.set(L.STUDIO.x, 0.32, L.STUDIO.z); root.add(studio);

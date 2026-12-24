@@ -1,0 +1,45 @@
+list: y_reefanimals
+# Name an animal that lives on or around a coral reef
+
+[said]
+Clownfish
+Fish
+Shark
+--- 3
+Turtle
+Octopus
+Crab
+Starfish
+Coral
+Eel
+Seahorse
+--- 10
+Jellyfish
+Sea anemone
+Blue tang
+Stingray
+Lobster
+Angelfish
+Dolphin
+Shrimp
+Sponge
+Pufferfish
+Sea urchin
+Parrotfish
+Lionfish
+Squid
+Clam
+Butterflyfish
+Sea cucumber
+Manta ray
+Barracuda
+
+[gem]
+Nudibranch
+Triggerfish
+Mandarinfish
+Cleaner shrimp
+Moorish idol
+Mantis shrimp
+Crown-of-thorns starfish
+Leafy seadragon

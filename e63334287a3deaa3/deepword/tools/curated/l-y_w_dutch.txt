@@ -1,0 +1,44 @@
+list: y_w_dutch
+# Name an English word that came from Dutch (like "cookie")
+
+[said]
+Cookie
+Waffle
+Santa Claus
+--- 3
+Boss
+Yankee
+Coleslaw
+Yacht
+Sleigh
+Skipper
+Snoop
+--- 10
+Frolic
+Wagon
+Stoop
+Bluff
+Landscape
+Deck
+Dock
+Freight
+Buoy
+Golf
+Pickle
+Easel
+Iceberg
+Roster
+Decoy
+Spooky
+Cruise
+Sled
+Skate
+
+[gem]
+Aardvark
+Poppycock
+Maelstrom
+Knapsack
+Walrus
+Loiter
+Gherkin
