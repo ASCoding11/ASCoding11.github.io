@@ -429,6 +429,8 @@
       city/riverside
       city/edges
       city/play
+      city/landmarks/villagesgreensdata
+      city/landmarks/villagesgreens
       city/wayout
       es/yards`,
 

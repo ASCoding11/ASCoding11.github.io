@@ -741,5 +741,11 @@
 {"area": "chelsea", "name": "Columns on a narrow house, West 26th Street", "at": [398, 2, 1518, 0, 22]},
 {"area": "midwest", "name": "The giant hotel, Sixth and 54th", "at": [286, 1.6, -742, 226, 30]},
 {"area": "midwest", "name": "The black tower and its globe fountains, Sixth and 55th", "at": [272, 1.7, -790, 262, 6]},
+{"area": "villages", "name": "La Plaza Cultural, 9th St and Avenue C", "at": [2296, 1.7, 2856, 215, 2]},
+{"area": "villages", "name": "El Jardin del Paraiso, E 5th St", "at": [2392, 1.7, 3163, 180, 3]},
+{"area": "villages", "name": "6th and B Garden, the stage", "at": [2069, 1.7, 3112, 240, 3]},
+{"area": "villages", "name": "Brisas del Caribe, the white fence and the casita, E 3rd St", "at": [2221, 1.7, 3296, 5, 2]},
+{"area": "villages", "name": "Orchard Alley, E 4th St", "at": [2492, 1.7, 3240, 185, 3]},
+{"area": "villages", "name": "Judson Memorial Church and its tower", "at": [512, 1.7, 3170, 165, 22]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
