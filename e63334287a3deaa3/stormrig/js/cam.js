@@ -13,7 +13,7 @@
     bench:  { side: .5, up: .35, back: 1.9, fov: 52, h: 1.45 },
     kettle: { side: .85, up: .4, back: 3.75, fov: 62, h: 1.6, lift: .62 }, haul: { side: 2.05, up: .62, back: 3.9, fov: 64, h: 1.5, lift: .62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66, lift: .5 }, charge: { side: .35, up: .55, back: 4.4, fov: 78, h: 1.35, lift: .7 },
     ground: { side: .72, up: .42, back: 4.0, fov: 62, h: 1.5 }, hover: { side: .80, up: .55, back: 4.9, fov: 64, h: 1.35 }, aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },
-    fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.12, back: 4.7, fov: 86, h: .95 },
+    fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.0, back: 4.0, fov: 87, h: .95 },
     beam:   { side: 2.9, up: 1.45, back: 6.3, fov: 72, h: 1.35 }, storm: { side: -.3, up: -.55, back: 6.4, fov: 72, h: 1.7 }, duel: { side: 2.9, up: -.35, back: 6.2, fov: 64, h: 1.5 }, bigbeam: { side: 3.9, up: 1.25, back: 7.8, fov: 76, h: 1.35 }, slam: { side: .45, up: .75, back: 4.7, fov: 74, h: 1.15 },
     push:   { side: -1.7, up: 1.0, back: 6.4, fov: 66, h: 1.25 }, lame: { side: .62, up: .28, back: 2.6, fov: 54, h: 1.4, lift: .4 }
   };

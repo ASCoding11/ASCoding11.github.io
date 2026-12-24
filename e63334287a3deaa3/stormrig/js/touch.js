@@ -22,11 +22,11 @@
   };
   var can = function (n) { return function (P) { return P.can[n] !== false; }; }, near = function () { return !!(SR.Use && SR.Use.near); }, USE = ['use', 'use', 'Use', 228, 60, 62, { show: near }];
   var SETS = {
-    bird: [
+    bird: [   // (Up, Down and the punch, which are wanted all the time, lie where the thumb is; the Light and the lightning, which have to charge first, farther out)
       ['fire', 'bolt', 'Blast', 70, 74, 92, { show: can('fire') }], ['aim', 'heavy', 'Heavy', 158, 48, 64, { show: can('fire') }], ['sprat', 'fish', 'Sprats', 154, 122, 62, { show: can('sprat'), k: function (P) { return 1 - Math.max(0, P.spratT) / SR.TUNING.fly.spratCool; } }],
-      ['beam', 'light', 'Light', 98, 172, 62, { show: can('beam'), k: function (P) { return P.charge; } }], ['melee', 'fist', 'Punch', 36, 158, 56, { show: can('melee'), label: function (P) { return P.height > 6 && P.mode !== 'ground' ? 'Dive' : 'Punch'; } }],
-      ['crouch', 'down', 'Down', 36, 222, 54, { show: function (P) { return P.can.fly !== false && !P.lame; } }], ['jump', 'up', 'Up', 36, 284, 54, { show: function (P) { return (P.can.fly !== false || P.can.jump !== false) && !P.lame; } }],
-      ['storm', 'storm', 'Catch', 166, 192, 58, { show: function (P) { return P.can.storm !== false && G.level && G.level.storm && !near(); }, k: function (P) { return 1 - Math.max(0, P.stormT) / SR.TUNING.fly.stormT; }, hot: function (P) { return P.stormT <= 0 && P.charge < 1 || P.pull; } }], USE ],
+      ['beam', 'light', 'Light', 163, 193, 62, { show: can('beam'), k: function (P) { return P.charge; } }], ['melee', 'fist', 'Punch', 97, 173, 60, { show: can('melee'), label: function (P) { return P.height > 6 && P.mode !== 'ground' ? 'Dive' : 'Punch'; } }],
+      ['crouch', 'down', 'Down', 34, 217, 54, { show: function (P) { return P.can.fly !== false && !P.lame; } }], ['jump', 'up', 'Up', 34, 158, 56, { show: function (P) { return (P.can.fly !== false || P.can.jump !== false) && !P.lame; } }],
+      ['storm', 'storm', 'Catch', 103, 240, 58, { show: function (P) { return P.can.storm !== false && G.level && G.level.storm && !near(); }, k: function (P) { return 1 - Math.max(0, P.stormT) / SR.TUNING.fly.stormT; }, hot: function (P) { return P.stormT <= 0 && P.charge < 1 || P.pull; } }], USE ],
     kettle: [
       ['fire', 'fist', 'Ram', 70, 74, 94, { show: can('punch') }], ['aim', 'rivet', 'Rivets', 160, 48, 66, { show: can('rivet'), k: function (P) { return P.S.jam > 0 ? 0 : 1 - P.heat; } }], ['sprat', 'hook', 'Hook', 156, 124, 62, { show: can('hook'), k: function (P) { return 1 - Math.max(0, P.S.hookCool) / 1.4; } }],
       ['beam', 'steam', 'Boil', 98, 174, 64, { show: can('boil'), k: function (P) { return P.steam / .45; }, hot: function (P) { return P.steam > .97; } }], ['melee', 'slam', 'Slam', 36, 160, 56, { show: can('slam'), k: function (P) { return P.steam / .15; } }], ['jump', 'hop', 'Hop', 36, 224, 54, { show: can('hop') }], USE ],

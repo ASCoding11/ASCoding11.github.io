@@ -278,7 +278,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (An arrow under a thumb button comes in towards the middle until it is clear of it, `SR.Touch.over`; one on a gauge's label moves up or down past it, `beside`.)
   `text()` never writes smaller than 11 pixels on a touch screen, and `sub()` is how far under a figure its name then has to stand. While Kit's hands are busy at a bench the subtitles stand at
   the top on every screen.
-* **Texts on the display never lie on each other.** While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written
+* **Texts on the display never lie on each other.** Arrows at the edge keep clear of what is being said (`unsaid` in hud.js), and while a title is up on a phone, speech and news go under it (`:has(#card.on)` in game.css). While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written
   in order (places to go before foes, near before far), and one that finds no room is left out; its mark stays. On a phone the goal stands in the middle under a boss's bar;
   `SR.Hud.below(px)` keeps so many pixels free between the two for something of a level's own (Patrol's lamps). `SR.Touch.left` and `.high` say where the flier's buttons begin, and the
   charge gauge gives way to them. Looked at in fights at 360×640, 375×553, 390×844, 667×375, 740×340, 844×340 and 844×390, the last two also with a notch.
@@ -290,6 +290,14 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   hot it is, with creases from the same relief that shades the smoke, and a blast warms the air round it with one wide faint glow.
 * **How sharp a phone's picture is** goes by a number of dots (`dots` in render.js), not by a share of the screen: .85 of a phone's 844×390 was a picture 330 dots high, blown up four times over.
   Phones get smoothed edges as well. `../autores.js` takes from both where a phone is too slow for them.
+* **The stick comes along with the thumb** (`LEASH`, `RUN`, `WALK` in input.js). It runs, or flies, from 66 pixels out, and only stops below 42: before, both were at 72 from where the thumb came
+  down, and a thumb that slid back by a hair dropped the hero out of a flight. The flier's buttons for all the time (Blast, Up, Down, Punch) lie where the thumb is, and those that have to charge
+  first (Light, Catch) farther out. Every one of the flier's buttons also turns the view while it is held, or going up would mean flying blind.
+* **Speed shows in the air on Low** (the streaks in bird.js): there is no blur there, so there are two and a half times as many, wider, brighter and nearer.
+* **Above a hundred knots the suit goes straight through a storm lantern** (`through` in bird.js, a hit of kind `ram`, which also sends out `ram`): one pass, one lantern, next to no speed lost and a
+  little charge gained. Chapter 5 says so once the first two are down.
+* **A new goal is said out loud first**: larger and in gold for a second and a half, then it settles into its corner (`told` in game.css; not for those who asked for less motion).
+* **A lump of burning slag fades as it comes past the lens** (combat.js): on Low one of them filled half the picture.
 * **Chips of stone are lit like the rock they came out of** (look 3 in fx.js): they tumble, thin when seen edge-on, turn light and dark, come to rest with their flight, and shrink close to
   the eye. Before, they were flat shapes brighter than the wall: confetti.
 * **The flier's punch lands when the arm does** (`melee` and `stepLunge` in bird.js; the poses `blowAR`, `blowBR`, `blowCR` in poses.js, drawn back, landed and swung on through; the left's are
