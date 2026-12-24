@@ -185,6 +185,7 @@
       city/landmarks/timessquare-avenues
       city/landmarks/sixthavenue
       city/landmarks/sidestreets
+      city/landmarks/garment
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
