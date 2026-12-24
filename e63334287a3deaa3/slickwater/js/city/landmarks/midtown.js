@@ -258,7 +258,7 @@
       var n = 12, i, E = [], W = [], y = function (t) { return 17.2 + 6 * Math.pow(Math.max(0, 0.72 - t) / 0.72, 1.6) + Math.max(0, t - 0.72) * 3; }, side = function (t) { return Math.pow(Math.min(1, t / 0.72), 0.8); };
       for (i = 0; i <= n; i++) { var t = i / n, z = -28.8 + 116.8 * t; W.push([1705.3 + 9 * side(t), y(t), z]); E.push([1772.3 - 8.6 * side(t), y(t), z]); }
       for (i = 0; i < n; i++) { var a = W[i], c = W[i + 1], d = E[i], e = E[i + 1], f = function (p) { return [p[0], 0, p[2]]; }; k.quad(f(a), f(c), c, a, 'marble', { plain: true }); k.quad(f(e), f(d), d, e, 'marble', { plain: true }); k.poly([a, c, e, d], 'gravel', { n: [0, 1, 0] }); }
-      k.wall(1705.3, -28.8, 1772.3, -28.8, 0, y(0), 'unGrand'); k.wall(1763.7, 88, 1714.3, 88, 0, y(1), 'unGrand'); k.dome(1739.5, 29, 16, y(0.5) - 0.6, 9, 24, 'copper');
+      k.wall(1705.3, -28.8, 1772.3, -28.8, 0, y(0), 'unGrand'); [[1714.3, 1, 1], [1763.7, 0, 1]].forEach(function (q) { var a = [q[0], 0, 88], b = [q[0], 0, 80], c = [q[0], y(1) - 1, 80], d = [q[0], y(1) - 1, 88]; if (q[1]) k.quad(a, b, c, d, 'marble', { plain: true }); else k.quad(b, a, d, c, 'marble', { plain: true }); }); k.quad([1714.3, y(1) - 1, 80], [1763.7, y(1) - 1, 80], [1763.7, y(1) - 1, 88], [1714.3, y(1) - 1, 88], 'marbleP', { plain: true }); k.quad([1714.3, y(1) - 1, 88], [1763.7, y(1) - 1, 88], [1763.7, y(1), 88], [1714.3, y(1), 88], 'marbleP', { plain: true }); k.wall(1714.3, 80, 1763.7, 80, 0, y(1) - 1, 'unGrand'); k.dome(1739.5, 29, 16, y(0.5) - 0.6, 9, 24, 'copper');
       [[1701.5, -18], [1770, -18]].forEach(function (q) { k.box(q[0] + 3.7, q[1] + 34, 7.4, 68, 0, 5, 'marble', { plain: true, top: 'gravel' }); k.solid(q[0] + 3.7, q[1] + 34, 3.7, 34, 0, 5); });
       // the conference building over the riverside drive, its terrace, and the hall that joins the two
       k.prism([1783.7, 41, 1829.5, 41, 1826, 165.2, 1783.7, 164], 0, 18.6, 'unGlass', { top: 'gravel' }); k.prism([1829.5, 41, 1837, 41, 1833, 165.4, 1826, 165.2], 0, 14.2, 'unGlass', { top: 'gravel' }); k.box(1810, 34, 58, 14, 0, 5, 'marble', { plain: true, top: 'gravel' }); k.box(1773.5, 66, 20.4, 23, 0, 14, 'unGlass', { top: 'gravel' });
@@ -266,14 +266,39 @@
     },
     detail: function (k) { k.at(1690, 128, -PI / 2); for (var i = -26; i < 27; i++) { k.flagpole(i * 5.4, 0.15, 4, 12); flag(k, i * 5.4, 10.4, 4, i * 5 + 3); } }
   });
-  // its library at the corner of 42nd Street (1961): white marble ends, glass along both sides, and on top a reading room under a roof that sags like a sail
+  // its library at the corner of 42nd Street (1961), by the laser scan and open photos of 2024: bare marble ends, glass on three floors along both sides, and on top a
+  // reading room behind glass under a thin roof that sags like a sail. (The low block east of it, over the highway, is the City's own model)
+  S('unLib', { bay: 1.36, fh: 4.2, w: 1.26, h: 3.5, sill: 0.62, sp: '#3c5750', mu: '#c4cbc6', gl: '#5f8f82', wall: '#c4cbc6', mw: 0.05 }, 'unGlass');
   L.add('unLibrary', {
-    x: 1796, z: 206, near: 150, local: true, cut: [[1780, 205.1, 3], [1756.5, 221.5, 2]],
+    x: 1707.9, z: 209.2, near: 150, local: true, cut: [[1707.7, 209.2, 3]],
     shell: function (k) {
-      var B = [1741, 191.2, 1830, 191.2, 1830, 221.4, 1741, 221.4], C = [1762, 199, 1810, 199, 1810, 213.6, 1762, 213.6], i, n = 10, y = function (t) { return 17.4 + 1.9 * Math.pow(Math.abs(t - 0.5) * 2, 1.6); };
-      k.prism(B, 1.2, 13.4, 'unGlass', { fl: 3, each: function (i, x0, z0, x1, z1) { return Math.abs(x1 - x0) < 1 ? { s: 'marble', plain: true } : null; } }); k.prism(L.grow(B, 0.25), 0, 1.2, 'granite', { plain: true }); k.prism(L.grow(B, 0.3), 13.4, 14.3, 'marbleP', { plain: true, top: 'gravel' });
-      k.prism(C, 14.3, 17.4, 'unGlass', { fl: 1 }); for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n, X = function (t) { return 1759.5 + 53 * t; }; k.poly([[X(a), y(a), 196.4], [X(b), y(b), 196.4], [X(b), y(b), 216.2], [X(a), y(a), 216.2]], 'marbleP', { n: [0, 1, 0] }); k.poly([[X(a), y(a) - 0.35, 216.2], [X(b), y(b) - 0.35, 216.2], [X(b), y(b) - 0.35, 196.4], [X(a), y(a) - 0.35, 196.4]], 'marbleP', { n: [0, -1, 0] }); [196.4, 216.2].forEach(function (z, s) { k.quad(s ? [X(a), y(a) - 0.35, z] : [X(b), y(b) - 0.35, z], s ? [X(b), y(b) - 0.35, z] : [X(a), y(a) - 0.35, z], s ? [X(b), y(b), z] : [X(a), y(a), z], s ? [X(a), y(a), z] : [X(b), y(b), z], 'marbleP'); }); }
-      k.solid(1785.5, 206.3, 44.5, 15.1, 0, 14.3);
+      var B = [1675.2, 197.1, 1740.8, 197.1, 1740.8, 221.4, 1675.2, 221.4], C = [1689.5, 203.6, 1727.5, 203.6, 1727.5, 214.8, 1689.5, 214.8], i, n = 12, y = function (t) { return 17.7 + 1.3 * Math.pow(Math.abs(t - 0.5) * 2, 1.7); }, X = function (t) { return 1685.8 + 45 * t; };
+      k.prism(B, 0, 13.2, 'unLib', { fl: 3, each: function (i, x0, z0, x1, z1) { return Math.abs(x1 - x0) < 1 ? { s: 'marble', plain: true } : null; } }); [1675.2, 1740.8].forEach(function (x, i) { [197.1, 221.4].forEach(function (z, j) { k.box(x + (i ? -0.5 : 0.5), z, 1, 0.5, 0, 13.2, 'marbleP', { plain: true }); }); }); k.prism(L.grow(B, 0.12), 13.2, 14, 'marbleP', { plain: true, top: 'gravel' });
+      k.prism(C, 14, 17.8, 'unLib', { fl: 1 }); for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n; k.poly([[X(a), y(a), 201], [X(b), y(b), 201], [X(b), y(b), 217.4], [X(a), y(a), 217.4]], 'gravel', { n: [0, 1, 0] }); k.poly([[X(a), y(a) - 0.4, 217.4], [X(b), y(b) - 0.4, 217.4], [X(b), y(b) - 0.4, 201], [X(a), y(a) - 0.4, 201]], 'marbleP', { n: [0, -1, 0] }); [201, 217.4].forEach(function (z, s) { k.quad(s ? [X(a), y(a) - 0.4, z] : [X(b), y(b) - 0.4, z], s ? [X(b), y(b) - 0.4, z] : [X(a), y(a) - 0.4, z], s ? [X(b), y(b), z] : [X(a), y(a), z], s ? [X(a), y(a), z] : [X(b), y(b), z], 'marbleP'); }); }
+      [0, 1].forEach(function (t) { var x = X(t), h = y(t), p = [[x, h - 0.4, 217.4], [x, h - 0.4, 201], [x, h, 201], [x, h, 217.4]]; if (t) k.quad(p[0], p[1], p[2], p[3], 'marbleP'); else k.quad(p[1], p[0], p[3], p[2], 'marbleP'); });
+      k.solid(1708, 209.2, 32.8, 12.2, 0, 14); k.solid(1708.5, 209.2, 19, 5.6, 14, 17.8);
+    }
+  });
+  // the United States' mission across the avenue (2011), by the laser scan and open photos of 2024: a tower of bare pale concrete with the holes of its forms showing, blank to a
+  // third of its height, small square windows above; in its corner a round shaft of dark glass; along the street a wall of rough slate, and beside it a hall of curved glass under a long canopy
+  S('usmB', { kind: 0, tex: 'concrete', wall: '#c9c4b4', rough: 0.8, jw: 3.4, jh: 1.86, grit: 0.45 }); S('usmW', { kind: 1, bay: 2.88, fh: 3.72, w: 0.86, h: 0.98, sill: 1.35, n: 1, dep: 0.3, px: 1, py: 1, fr: 0.04, span: 0, tex: 'concrete', wall: '#c9c4b4', mu: '#5a6166', gl: '#6f8296', jw: 3.4, jh: 1.86, bl: 0.25, lit: 0.7, e: 0.2, grit: 0.45 });
+  S('usmS', { kind: 2, bay: 0.8, fh: 3.72, h: 0.8, w: 0.7, mw: 0.06, wall: '#50565f', sp: '#262c36', mu: '#60666e', tex: 'stucco', e: 0, grit: 0.2 }); S('usmR', { kind: 0, tex: 'stone', wall: '#8d9390', rough: 0.9, jw: 1.5, jh: 0.8, grit: 0.9 }); S('usmA', { kind: 0, tex: 'stucco', wall: '#aab0b4', rough: 0.4, metal: 0.4, jw: 0, jh: 0, grit: 0.15 });
+  S('usmG', { kind: 1, bay: 1.3, fh: 2.6, w: 1.26, h: 2.56, sill: 0.02, n: 1, dep: 0.03, px: 1, py: 1, fr: 0.02, span: 0, tex: 'stucco', wall: '#98a1a4', mu: '#98a1a4', gl: '#8fa8ad', f0: 0.2, bl: 0, e: 0, metal: 0.3, rough: 0.3, lit: 1.3 });
+  L.add('usMission', {
+    x: 1616.9, z: 21, near: 160, high: 40, local: true, cut: [[1616.9, 21, 3]],
+    shell: function (k) {
+      var M = [1602.8, 9.6, 1628.8, 9.6, 1628.8, 24.2, 1620.9, 24.2, 1620.9, 32.4, 1604.3, 32.4, 1604.3, 25, 1602.8, 25], SH = [], WS = [], i, a, blank = function (i, x0, z0, x1, z1) { return Math.hypot(x1 - x0, z1 - z0) < 9 ? { s: 'usmB', plain: true } : null; };
+      for (i = 0; i <= 8; i++) { a = PI / 2 * i / 8; SH.push(1620.6 + Math.sin(PI / 2 - a) * 4.4, 23.9 + Math.sin(a) * 4.4); } SH.push(1620.6, 23.9); for (i = 0; i <= 8; i++) { a = PI * i / 8; WS.push(1603 - Math.sin(a) * 4, 25 - 15 * i / 8 + 0.0); }
+      k.prism(M, 0, 40.2, 'usmB', { plain: true }); k.prism(M, 40.2, 111, 'usmW', { fl: 19, each: blank }); k.cap(M, 111, 'gravel'); k.parapet(M, 111, 2.4, 'usmB'); k.prism(L.wound(SH), 9, 112.4, 'usmS', { top: 'usmA', sides: null }); k.prism(L.wound(WS), 9, 112.4, 'usmS', { top: 'usmA' }); k.prism([1610, 14.4, 1624.6, 14.4, 1624.6, 28.6, 1610, 28.6], 111, 119.4, 'usmA', { plain: true, top: 'gravel' });
+      var W = [1599.4, 1.6, 1634.4, 1.6, 1634.4, 23, 1599.4, 23]; k.prism(W, 0, 9.4, 'usmR', { plain: true, top: 'gravel' }); k.prism([1599.4, 23, 1621, 23, 1621, 36.4, 1599.4, 36.4], 0, 9.4, 'usmR', { plain: true, top: 'gravel' });
+      var G = [1621, 23, 1634.4, 23], n = 10; for (i = 0; i <= n; i++) { a = i / n; G.push(1634.4 + Math.sin(a * PI) * 2.6, 23 + 13.4 * a); } G.push(1621, 36.4); k.prism(G, 0, 9.4, 'usmG', { t: 0.4 }); k.prism(L.grow(G, 0.18), 9.4, 10.6, 'usmA', { plain: true, top: 'usmA' });
+      k.solid(1615.8, 17, 13, 7.4, 0, 113); k.solid(1612.6, 28.3, 8.3, 4.2, 0, 113); k.solid(1622.6, 26, 2, 1.9, 0, 112); k.solid(1601, 17.5, 1.8, 7, 0, 112); k.solid(1616.9, 12.3, 17.5, 10.7, 0, 9.4); k.solid(1617.7, 29.7, 18.3, 6.7, 0, 10.4);
+    },
+    detail: function (k) {
+      // the canopy with its name, the mast in front, the round porch below
+      k.box(1637.2, 29.7, 6.4, 16, 4.3, 5.3, 'usmA', { plain: true, top: 'usmA', under: true }); k.at(1640.4, 29.7, PI / 2); k.letters('UNITED STATES MISSION', 0, 4.86, 0.05, 0.4, 'usmS', { r: 0.5 }); k.letters('TO THE UNITED NATIONS', 0, 4.4, 0.05, 0.32, 'usmS', { r: 0.5 }); k.at();
+      k.lathe(1639.2, 22.6, [[0.34, 0], [0.32, 6], [0.2, 16], [0.08, 22], [0, 22.1]], 10, 'usmA'); k.solid(1639.2, 22.6, 0.3, 0.3, 0, 8); flag(k, 1639.3, 19.4, 22.6, 4); k.lathe(1637.2, 27.4, [[1.5, 0.15], [1.5, 3.4], [0, 3.4]], 16, 'marbleP'); k.solid(1637.2, 27.4, 1.3, 1.3, 0, 3.4);
+      k.at(1638.72, 27.4, PI / 2); k.quad([-0.6, 0.15, 0.02], [0.6, 0.15, 0.02], [0.6, 2.4, 0.02], [-0.6, 2.4, 0.02], 'usmS'); k.at();
     }
   });
   S('unGrand', { kind: 1, bay: 3.2, fh: 20, w: 2.6, h: 18, sill: 0.6, n: 1, dep: 0.5, px: 1, py: 8, fr: 0.08, span: 0, tex: 'stucco', wall: '#dcd7cb', mu: '#8d9690', bl: 0, lit: 2, e: 0.8, gl: '#cfe6dd' });

@@ -32,3 +32,8 @@
 - Fifth Avenue Presbyterian Church: outline and heights from the same scan; doors, windows and stonework are drawn from general knowledge, not from a photo or report.
 - That the same church is of red New Jersey sandstone, has a clock in its tower and a door on each street; that Sacred Heart (51st Street) is red brick with terracotta, Sts. Cyril and Methodius (41st Street) grey schist with limestone and a statue in its gable, St. Clement's (46th Street) patterned brick with scale slates: facts from encyclopaedia articles and local history pages. How the openings are laid out is our own guess.
 - 55 and 70 Hudson Yards, 989 Sixth Avenue, Hudson Commons and the hotel in 33rd Street: outlines and heights from the City's 3D model; what the fronts are made of, and that 70 Hudson Yards is about half its height at the end of 2026, was read as facts in public descriptions and construction news. No photo or drawing was copied, no company's name is shown.
+
+## The United Nations' edge and the US Mission (unsite.js, midtown.js)
+
+- Fence, stone piers, guards' booths, steel posts, wedge barriers, the visitors' tent, the library's marble ends and sagging roof, the deep south porch of the Assembly, and the US Mission's concrete tower, dark stair shaft, slate wall and curved hall: seen in open street photos of 2024 by motocultrice (Panoramax, CC BY-SA 4.0). They were looked at, not copied; no photo is in the game. Outlines and heights: the City's 3D model and the laser scan of 2017 (NOAA, public domain).
+- Our own: where exactly each gate, booth and cabinet stands, the lifting arms, the flags (nobody's in particular), the back and north sides of the Mission.

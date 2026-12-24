@@ -98,6 +98,7 @@
       city/landmarks/midwest5
       city/landmarks/midwest6
       city/landmarks/plaza
+      city/landmarks/unsite
       city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
