@@ -59,6 +59,24 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - The school bus is the short kind on a van's nose, not the long one. 
 - Lettering near a door's edge is cut on the fire engine ("ENGINE 54", "CITY FIRE").
 
+## 3b. What a driver of GTA V would miss
+
+From `tests/cars-drive.js`: a script drives saloon, cab, van and sports car through the city's traffic on real key presses or a made-up pad and measures. Nobody has held a real
+pad or sat at a real screen for this, so weight, grip and sound are judged by numbers (`tests/cars-feel.js`), not by feel.
+
+Mended:
+- Keys: W with A or D gave 71 % of the engine and 62 % of the wheel (the walking code shortens two keys at once). Now all of both.
+- The camera trailed a corner by 25 degrees, so the street you turn into was off the screen. Now 7 to 12 (nine in ten moments of a corner). It no longer swings round for a short reverse.
+- The horn only made a noise. Now who is in front moves over or gets going (13 to 17 of 20; `X.hoot` in `js/traffic.js`); one in four hoots back. People on foot don't mind it yet.
+- Kerbs: a knock in the picture, the pad and the ear, and up to 3.5 % of the speed.
+
+Still missing, worst first:
+- Damage is dents, glass, lamps, tyres and smoke. Nothing hangs or falls off: no loose bumper, bonnet or door.
+- A nudge at walking pace makes the other driver stop and get out for ten seconds, and the queue behind waits. In GTA they mostly swear and drive on (`js/traffic.js`).
+- No look back over the shoulder on a button, and no choice of near or far camera at the wheel.
+- No tyre marks or smoke worth the name from a slide on Medium: not looked at closely.
+- Leaves close to the camera hide half the picture in narrow streets.
+
 ## 4. Wanted from other parts
 
 - HUD: height above the ground in the helicopter; no street turn card on the river or in the air.
@@ -73,4 +91,5 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 `tests/cans.js`, `tests/couriers.js` (`ROUNDS=6`: short), `tests/stops.js` (`PLACE=x,z`; `BARE=1` is the control in which buses break the shelters), `tests/lines.js` (bus boards and the bus lane; `SHORT=1`, `HOUR=22`), `tests/joints.js` (cars don't swing round where lanes shift, 7 minutes),
 `tests/traffic-check.js x,z minutes seed` (plain node; `LOG=swing` says where cars swing), `tests/transit.js` (pictures with `LOOK=ferry,small,tram,train HOUR=21.5`), `tests/cars-load.js` (MB before the title, 5 minutes),
 `tests/riders.js` (`HOUR=22`), `tests/trunks.js` (trees in parked cars or lanes), `tests/cars-feel.js` (plain node: weight, slides, damage, a line a car), `tests/cars-touch.js` (`TOUCH=1 W=844 H=390` and `W=390 H=844`),
+`tests/cars-drive.js` (a drive as a player has it: `KIND=van PAD=1 LEG=blocks|village|fdr|down MIN=3`), `tests/cars-horn.js` (horn, two keys at once, kerbs), `tests/doors.js` (needs `js/board.js`),
 `tests/cars-cost.js` (triangles the cars cost, `Q=low`), `tests/stand.js` (every kind stands on the road in a real street: run it whenever `RP.W.ground` changes). New materials go at the end of the table in `materials.mjs` only.

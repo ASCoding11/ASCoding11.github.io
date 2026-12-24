@@ -305,11 +305,18 @@
     v.driver = null; v.ctl = null; p.vehicle = null; p.yaw = v.yaw; v.box.see = false; if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); p.vel.set(v.vx, 0, v.vz); var sp = Math.hypot(v.vx, v.vz); if (bail && sp > 5.5 && RP.Player.tumble) RP.Player.tumble(p, p.vel.clone().multiplyScalar(0.6)); if (RP.Audio && !(RP.Doors && RP.Doors.can(v))) RP.Audio.mech('close', p.pos); RP.emit('leave', v);
   };
   V.interact = function (p) { if (p.vehicle) return false; var v = V._near || V.near(p); if (!v && RP.Parked) v = RP.Parked.smash(p); return v ? V.enter(p, v) : false; };
+  // your own wheels up or down a kerb: a knock you see, hear and feel in your hands, and a little speed gone, more the faster you take it
+  function kerb(v, p, dt) {
+    var g = v.was4 || (v.was4 = Array.from(v.gnd)), up = 0, i, sp = Math.hypot(v.vx, v.vz); for (i = 0; i < 4; i++) { up = Math.max(up, Math.abs(v.gnd[i] - g[i])); g[i] = v.gnd[i]; } v.kerbT = Math.max(0, (v.kerbT || 0) - dt);
+    if (up < 0.035 || v.kerbT > 0 || sp < 1.5 || v.air) { if (up >= 0.035) v.kerbT = Math.max(v.kerbT, 0.12); return; } v.kerbT = 0.12; var k = M.clamp(sp / 16, 0.15, 1); v.vx *= 1 - 0.035 * k; v.vz *= 1 - 0.035 * k; V.kerbs = (V.kerbs || 0) + 1;
+    if (RP.Cam && RP.Cam.shake) RP.Cam.shake(0.16 + 0.34 * k); if (RP.haptic) RP.haptic('hurt', 0.25 + 0.5 * k); if (RP.Audio && RP.Audio.thud) RP.Audio.thud(v.pos, 0.6 + 0.9 * k);
+  }
   // the player at the wheel, each step (called by the player's own states)
   V.stepDriver = function (p, dt) {
     if (!p.vehicle) { if (p.actor) p.actor.stopFull(0.2); RP.Player.setState(p, 'move'); return; }   // (it was taken away under the driver)
-    var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}); q.throttle = I.move.y; q.steer = -I.move.x * Math.pow(Math.abs(I.move.x), 0.4);   // (a thumb or a stick: finer near the middle; keys are all or nothing anyway)
-    q.brake = 0; q.hand = I.down('jump') ? 1 : 0; if (v.ty.air) { q.lift = q.hand - (I.down('stealth') ? 1 : 0); q.hand = 0; } one(v, dt); v.stepped = true;
+    var v = p.vehicle, I = RP.In, q = v.ctl || (v.ctl = {}), mx = I.move.x, my = I.move.y; if (I.lastDevice === 'kbm' && Math.abs(Math.abs(mx) - Math.SQRT1_2) < 1e-4 && Math.abs(Math.abs(my) - Math.SQRT1_2) < 1e-4) { mx = Math.sign(mx); my = Math.sign(my); }   // (two keys at once are shortened for walking; a pedal and a wheel don't share)
+    q.throttle = my; q.steer = -mx * Math.pow(Math.abs(mx), 0.4);   // (a thumb or a stick: finer near the middle; keys are all or nothing anyway)
+    q.brake = 0; q.hand = I.down('jump') ? 1 : 0; if (v.ty.air) { q.lift = q.hand - (I.down('stealth') ? 1 : 0); q.hand = 0; } one(v, dt); v.stepped = true; if (!v.ty.water && !v.ty.air) kerb(v, p, dt);
     if (v.hit > 1.6) { if (RP.Cam && RP.Cam.shake) RP.Cam.shake(Math.min(0.9, v.hit * 0.06)); if (RP.Audio && RP.Audio.impact) RP.Audio.impact('car', v.pos, Math.min(2, v.hit * 0.18)); if (v.hit > 13) p.takeDamage((v.hit - 11) * 3, {}); } v.hit = 0; if (p.vehicle !== v) return;
     V.seat(v, 0, p.pos); p.pos.y -= 0.63 * ((p.actor && p.actor.height || 1.8) / 1.8) * 1.04; p.yaw = v.yaw; p.speed = 0; p.vel.set(v.vx, 0, v.vz); p.onGround = true; p.noise = Math.abs(v.v) > 2 ? 22 : 8;   // (the sitting clip's hips are 0.63 m above its root)
     if (I.pressed('enter') || I.pressed('interact') && !(RP.Use && RP.Use.best)) V.exit(p, true);
