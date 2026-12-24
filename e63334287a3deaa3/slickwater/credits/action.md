@@ -273,3 +273,11 @@ In the precinct (Evidence, `inside`) you begin on the stair to the roof door. Th
 - `uplift` and `upfront` had ended with guards left. They are one fight: the test doesn't set this mission's plan, so asking for `uplift` (a ride in an elevator, no fight) starts at the front door too.
 - 18 goes on Low with up to 120 or 180 s: 14 won, 1 lost, 3 without an end. Two of those were traced or read at the end: the test's player had fired all its rounds and has no second gun, or kept backing off at half health until it stood 60 m away. The guards were changing cover, flanking and firing all the while. Nothing changed in the game.
 - The test kept hold of the lead it began with; this mission swaps to the other one. It asks again now.
+
+## The guns once more, read and looked at (`tests/guns-check.js`, `tests/hits-look.js`, December 2026)
+- Numbers on Low: every gun at its own rate, the first aimed round where you look, about 30% of the kick given back, the sideways way of the automatics learnable.
+- Reload with a round left in: 1.98 s against 2.32 s (Tern), the same 14% for every gun with a magazine; the pump gun takes only the shells it lacks (0.52 s for one). Never more than a full magazine: no extra round for the one in the chamber.
+- Looked at on Medium: brick (puff, hole), shop window (falls out, teeth stay), car sheet (sparks, dents, holes), a guard (head back, gun falls, no blood). Sparks were 3 cm wide lozenges from close by; now thin streaks whose width goes by how far off they are. **Agent 00X and WWII: Frontline:** not looked at for the same fault.
+- Street and room each play their own echo (`tail.*.open`, `tail.*.room`). Read from what the game asks for, nobody has listened.
+- By thumb at (897,212), 10 fights a row on Low: two and three guards 40 of 40 won; four 17 of 20 (2 lost); five 12 of 20 (3 lost, 5 without a winner in 45 s).
+- `Ow! Ow!` is now `That hurt!` (*¡Eso dolió!*): Sound has to record it.
