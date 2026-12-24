@@ -574,7 +574,9 @@
     // top left: what to do next (a card), then the three pictures, small, with how far each has got, and how many arrests are left
     var aimEl = el('div', 'goal'), aimPic = el('span', 'gpic'), aimN = el('span', 'gstep'), aimT = el('b'), aimS = el('span', 'gsub'), aimW = null, filesEl = el('div', 'files'), aimKey = '', guide = WP.guide({ scene: o.scene, camera: o.camera, view: o.view, floor: floor, pos: pos });
     (function () { var t = el('span', 'gtxt'); aimS.setAttribute('data-noi18n', ''); aimN.setAttribute('data-noi18n', ''); t.appendChild(aimN); t.appendChild(aimT); t.appendChild(aimS); aimEl.appendChild(aimPic); aimEl.appendChild(t); })();
-    if (window.ResizeObserver) new ResizeObserver(function () { document.body.style.setProperty('--hud', Math.ceil(hudEl.getBoundingClientRect().bottom) + 'px'); }).observe(hudEl);      // on a phone, messages go below it (wp.css)
+    if (window.ResizeObserver) new ResizeObserver(function () { document.body.style.setProperty('--hud', Math.ceil(hudEl.getBoundingClientRect().bottom) + 'px'); under(); }).observe(hudEl);      // on a phone, messages go below it (wp.css)
+    function under() { document.body.style.setProperty('--pill', pill.offsetTop + pill.offsetHeight + 'px'); }
+    if (window.ResizeObserver) new ResizeObserver(under).observe(pill);      // and below the pill while it is up, however many lines it takes
     function hud() {
       hudEl.hidden = job.state !== 'on' && job.state !== 'nabbed'; aimKey = ''; if (hudEl.hidden) { guide.to(null); return; } while (hudEl.firstChild) hudEl.removeChild(hudEl.firstChild); chips = []; var a, b, row = el('div', 'chips3'); filesEl.setAttribute('data-noi18n', ''); if (side === 'guard') hudEl.appendChild(aimEl), hudEl.appendChild(filesEl); else hudEl.appendChild(aimEl);
       job.wanted.forEach(function (w) {
@@ -695,7 +697,7 @@
         b.setAttribute('aria-label', L.t('Level {n}').replace('{n}', i + 1) + ', ' + L.t(q.name) + ', ' + (!ok ? L.t('locked') : t ? L.t('best {t}').replace('{t}', clock(t)) : L.t('not won yet')));
         b.addEventListener('click', function () { if (i === lvl) return; WP.sound.play('tap'); var far = rules.far; level(i); if (!far !== !rules.far) list(); else { words(); prepare(); } lvls.children[i].focus({ preventScroll: true }); }); lvls.appendChild(b);
       });
-      lvlT.__said = ''; say(lvlT, L.t(rules.name) + '. ' + (asked() ? L.t('A collector asks: {x}.').replace('{x}', L.t(wish.what)) + (saved.favours ? ' ' + L.t('Wishes granted: {n}.').replace('{n}', saved.favours) : '') : L.t(rules.what)));
+      lvlT.__said = ''; say(lvlT, asked() ? L.t('A collector asks: {x}.').replace('{x}', L.t(wish.what)) : L.t(rules.name) + '. ' + L.t(rules.what));
     }
     var card = $('jobCard'), top = card, pics = $('cardPics'), sides = [$('sideThief'), $('sideGuard')];
     function open(which) { shut(); top = which || card; job.card = true; top.hidden = false; document.body.classList.add('carded'); o.stop(); hudEl.hidden = true; pill.classList.remove('on'); pill.__x = ''; doEl.classList.remove('on'); btn.classList.remove('on'); doEl.__on = false; document.body.classList.remove('doing'); toastEl.classList.remove('on'); badges.forEach(function (b) { b.classList.remove('on'); b.__on = false; }); }
