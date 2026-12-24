@@ -1,0 +1,9 @@
+// By car over the cruise terminal's lower road (Q=low node tests/play.js tests/terminal-drive.js): up the north ramp, down the south one, and back; js/sets/terminal.js
+await ev(async () => { await __RP__.start('new'); if (RP.Run && RP.Run.cur) RP.Run.quit(); });
+const N = [[-1340, -704], [-1340, -690], [-1340, -665], [-1339.4, -648], [-1338.75, -630], [-1338.75, -595]], S = [[-1338.75, -235], [-1338.75, -200], [-1338.75, -150], [-1338.75, -108]];
+for (const [name, L, y0, y1] of [['up the north ramp', N, 0.2, 6.97], ['down the south ramp', S, 7, 0.17], ['up the south ramp', S.slice().reverse(), 0.2, 6.97], ['down the north ramp', N.slice().reverse(), 7, 0.17]]) {
+  const r = await ev(async ([L, y0]) => { const yaw = L[1][1] > L[0][1] ? 0 : Math.PI; await RP.Game.go({ x: L[0][0], y: y0, z: L[0][1], yaw }); for (let i = 0; i < 40; i++) { __RP__.sim(0.2); await new Promise(r => setTimeout(r, 15)); }
+    const v = RP.Vehicles.spawn('saloon', L[0][0], L[0][1], yaw, '#335577', y0); let k = 1, off = 0, t0 = performance.now(); RP.G.player.pos.set(L[0][0], y0, L[0][1] - 5 * Math.cos(yaw)); RP._noDraw = true;
+    while (k < L.length && performance.now() - t0 < 60000) { const t = L[k], dx = t[0] - v.pos.x, dz = t[1] - v.pos.z; if (Math.abs(dz) < 2.5) { k++; continue; } v.yaw += Math.max(-0.04, Math.min(0.04, RP.M.wrap(Math.atan2(dx, dz) - v.yaw))); v.asleep = false; v.v = 11; v.vx = Math.sin(v.yaw) * 11; v.vz = Math.cos(v.yaw) * 11; __RP__.step(1); off = Math.max(off, Math.abs(v.pos.x + 1339)); }
+    RP._noDraw = false; const o = { k, n: L.length, y: +v.pos.y.toFixed(2), x: +v.pos.x.toFixed(1), z: +v.pos.z.toFixed(1), off: +off.toFixed(1), s: Math.round((performance.now() - t0) / 1000) }; RP.Vehicles.remove(v); return o; }, [L, y0]); log(name, JSON.stringify(r)); ok(name, r.k === r.n && Math.abs(r.y - y1) < 0.4 && r.off < 2.2);
+}

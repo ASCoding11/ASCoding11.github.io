@@ -25,7 +25,7 @@
  * (perks crew1-3) puts one more in every shaft, right away (extraHands).
  *
  * MONEY. saleMult = (1 + starValue * stars) * (1 + 0.02 * trophies) * (2 with 2x Profits) * (2 with Mega Profits) * (1 + 0.01 * bones,
- * dig.js) * boosts, and a mine sells for D.FULL more, for good, once every shaft of it has been built (fullMult, S.full). Stars come from cashing
+ * dig.js) * boosts, and a mine whose every shaft has been built once sells for D.FULL more, and every other mine for D.FULL_ALL more, for good (fullMult, S.full). Stars come from cashing
  * in (prestige), which resets the mines and keeps stars, trophies, goals, boosts, helpers, Star Powers, bones and finished mines' +25%. A company
  * that has earned E dollars in all (S.starEarn: mined money only, over every run) is worth starsAt(E) = floor(k * ((E /
  * unit)^pow - 1)) Stars (D.STAR); cashing in hands over the ones not held yet. Counting from everything ever earned means
@@ -87,7 +87,7 @@
       boosts: [], redeemed: [], lastSeen: 0, awayPaid: 0, awayOwe: 0, set: {},
       jobs: null,  // today's three jobs (../tycoon-jobs.js); null = new today
       dig: null,   // the dig (dig.js); null = not begun
-      full: {}     // mines whose every shaft has been built once, by id: +D.FULL there for good
+      full: {}     // mines whose every shaft has been built once, by id: +D.FULL there and +D.FULL_ALL in every other mine, for good
     };
   }
 
@@ -179,8 +179,8 @@
     S.gid = S.goal < D.GOALS.length ? D.GOALS[S.goal].id : '';
     // A SAVE FROM BEFORE THE LONGER GAME (no `bal`). It keeps every Star it holds, and the ones it was about to cash in: starOff
     // is how many more that is than the new, slower curve gives for the same earnings, and new Stars come on top of it. The
-    // run it is in keeps the old prices of mines and shafts (oldRun) until it cashes in.
-    if (o.bal >= 2) { S.starOff = Math.floor(Math.min(1e300, pos(o.starOff))); S.oldRun = o.oldRun ? 1 : 0; }
+    // run it is in keeps the old prices of mines and shafts (oldRun) until it cashes in: 1 the first list, 2 the second (`bal` 2, only the shafts of Prism Deep differ, midG).
+    if (o.bal >= 2) { S.starOff = Math.floor(Math.min(1e300, pos(o.starOff))); S.oldRun = o.bal >= 3 ? int(o.oldRun, 0, 2, 0) : o.oldRun ? 1 : 2; }
     else {
       S.starOff = Math.max(0, Math.max(S.stars, oldStarsAt(S.starEarn)) - starsAt(S.starEarn));
       S.oldRun = 1;
@@ -256,7 +256,9 @@
     function boostMult() { var x = 1; S.boosts.forEach(function (b) { if (b.t > 0) x *= b.m; }); return x; }
     function starMult(extra) { return 1 + starVal() * (S.stars + (extra || 0)); }
     function saleMult() { return starMult() * (1 + D.TROPHY * trophies()) * (perks.x2 ? 2 : 1) * (perks.mega ? 2 : 1) * (perks.auto ? D.PERK.auto : 1) * (perks.lift ? D.PERK.lift : 1) * (perks.storage ? D.PERK.bins : 1) * Math.pow(D.PERK.hands, crewExtra()) * towerMult() * core.dig.mult() * boostMult(); }
-    function fullMult(m) { return S.full[MD(m).id] ? 1 + D.FULL : 1; }          // every shaft built, once: this mine sells for more, for good
+    // a mine finished once (all shafts built) pays D.FULL more itself, and all the others D.FULL_ALL more for each such mine, for good
+    function fullMult(m) { var n = 0, k; for (k in S.full) if (k !== MD(m).id) n++; return (S.full[MD(m).id] ? 1 + D.FULL : 1) * (1 + D.FULL_ALL * n); }
+    core.isFull = function (m) { return !!S.full[MD(m).id]; };
     function towerMult() { return Math.pow(1 + D.TOWER.per, S.tower); }
 
     // Steady rate of one mine's chain, $ of ore a second before saleMult. all: count every part as running (as if it
@@ -350,14 +352,21 @@
     // THE FOREMAN, on every setting: (1) for a minute after the welcome-back card he leaves the money alone (youFirst): the player
     // chooses first. (2) What the player is saving for stays: he never takes the cash below the price of the next mine (or the
     // next floor of the Golden Headframe) once that is within reach, a visit's earnings away (foreKeep). (3) Missing managers come
-    // first, and he saves for one he can't pay yet. Then, by setting: 'half' and 'all' buy levels for the slowest part; 'save'
+    // first, and he saves for one he can't pay yet. Then, by setting: 'half' and 'all' buy levels for the slowest part
+    // ('half' leaves the price of the next shaft alone too, foreKeepShaft); 'save'
     // builds the next shaft the moment he can and buys no level as long as there is a shaft to build.
     core.youFirst = function () { restT = D.HELP.fore.rest; };
     core.foreRest = function () { return restT; };
     core.nextMine = function () { for (var k = 0; k < S.mines.length; k++) if (!S.mines[k].open) return k; return -1; };
-    core.foreKeep = function () {
+    core.foreKeep = function (inc) {   // inc: what comes in by itself a second, if you have it at hand
       var k = core.nextMine(), c = k < 0 ? core.towerCost() : core.mineCost(k);
-      return c && c <= S.cash + core.idleRate() / boostMult() * D.HELP.fore.visit ? c : 0;
+      return c && c <= S.cash + (inc != null ? inc : core.idleRate() / boostMult()) * D.HELP.fore.visit ? c : 0;
+    };
+    // on 'half' he also leaves the price of the next shaft alone, if that comes first: { c, m: the mine it is in }, or null
+    core.foreKeepShaft = function (inc) {
+      var b = S.fore.mode === 'half' ? core.foreShaft() : -1, c = b < 0 ? 0 : core.buildCost(b), k; if (!c) return null;
+      if (inc == null) inc = core.idleRate() / boostMult();
+      k = core.foreKeep(inc); return (!k || c < k) && c <= S.cash + inc * D.HELP.fore.visit ? { c: c, m: b } : null;
     };
     // what one more level of a part adds, in $ a second, if the rest of the mine keeps up
     function gainOf(m, kind, i) {
@@ -388,8 +397,11 @@
       // only, a twentieth of that price at most.
       function budgetOk(cost, m, kind, i) {
         if (cost > S.cash * (mode === 'all' ? 1 : 0.5) || (miss && cost > miss * 0.05)) return false;
-        var keep = core.foreKeep(), wait = keep && (keep - S.cash) / Math.max(1e-9, core.idleRate() / boostMult());
-        return !keep || (S.cash >= keep ? cost <= S.cash - keep : cost <= gainOf(m, kind, i) * wait / 2);
+        var inc = core.idleRate() / boostMult(), sh = core.foreKeepShaft(inc);
+        return [sh ? sh.c : 0, core.foreKeep(inc)].every(function (keep) {
+          var wait = keep && (keep - S.cash) / Math.max(1e-9, inc);
+          return !keep || (S.cash >= keep ? cost <= S.cash - keep : cost <= gainOf(m, kind, i) * wait / 2);
+        });
       }
       var left = D.HELP.fore.buys[S.fore.L - 1];
       for (var o = 0; o < order.length && left > 0; o++) {
@@ -601,7 +613,7 @@
       emit({ k: 'up', m: m, kind: kind, i: i, n: inf.n, L: d.L, ms: ms, cost: inf.cost, by: by });
       return inf.n;
     };
-    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun && MD(m).oldG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
+    core.buildCost = function (m) { var M = S.mines[m]; if (!M || !M.open || M.shafts.length >= MD(m).shafts) return 0; var i = M.shafts.length; return MD(m).mult * D.SHAFT.unlock0 * Math.pow(S.oldRun === 1 && MD(m).oldG || S.oldRun === 2 && MD(m).midG || MD(m).unlockG || D.SHAFT.unlockG, i - 1) * dealMult(); };
     core.build = function (m, by) {   // by: 'fore' when the Foreman builds
       var c = core.buildCost(m); if (!c || S.cash < c) return false;
       S.cash -= c; S.mines[m].shafts.push(newShaft()); applyCrew(m);
@@ -668,7 +680,7 @@
     core.setForeman = function (o) { o = o || {}; if (o.on != null) S.fore.on = !!o.on; if (MODES.indexOf(o.mode) >= 0) S.fore.mode = o.mode; foreT = 0; return S.fore; };
     core.setPlanner = function (on) { S.plan.on = !!on; return S.plan; };
 
-    core.mineCost = function (m) { return MD(m) ? (S.oldRun && MD(m).old || MD(m).cost) * dealMult() : 0; };
+    core.mineCost = function (m) { return MD(m) ? (S.oldRun === 1 && MD(m).old || S.oldRun === 2 && MD(m).mid || MD(m).cost) * dealMult() : 0; };
     // The Golden Headframe: the next floor's price (0 until every mine is open, or at the very top), and buying it.
     core.towerOpen = function () { return S.tower > 0 || S.mines.every(function (M) { return M.open; }); };
     core.towerCost = function () { return core.towerOpen() && S.tower < D.TOWER.max ? T.cost(D.TOWER.c0, D.TOWER.g, S.tower + 1) : 0; };
@@ -699,7 +711,7 @@
     core.starMult = starMult; core.starVal = starVal;
     core.starGainMult = function () { return starMult(core.starsFor()) / starMult(); };   // cashing in multiplies income by this
     core.starReady = function () { return core.canPrestige() && core.starGainMult() >= (S.stars || S.stats.prest ? D.STAR_READY : D.STAR_FIRST); };
-    core.backMins = function () { var n = S.mines.reduce(function (t, M) { return t + (M.open ? M.shafts.length : 0); }, 0); return D.BACK.filter(function (b) { return n <= b[0]; })[0][1]; };
+    core.backMins = function () { var n = S.mines.reduce(function (t, M) { return t + (M.open ? M.shafts.length : 0); }, 0); return D.BACK.filter(function (b) { return n <= b[0]; })[0].slice(1); };   // [from, to]
     // Run earnings at which the next Star is earned, and how far along this run is toward it (0..1).
     core.nextStar = function () {
       var n = Math.max(S.stars - S.starOff, starsAt(S.starEarn)), lo = earnFor(n), hi = earnFor(n + 1);
