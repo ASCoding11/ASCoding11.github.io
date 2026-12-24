@@ -101,6 +101,8 @@ def tall():
     open(d + '/' + NAME + 'tall.js', 'w').write("/*\n * The bigger ordinary buildings " + PLACE + ", a line each, read as eastsidetowers.js is (how: top of eastside.js). Made by tools/landmarks/chelsea-plain.py tall: don't edit,\n * the lines by hand stand in tools/landmarks/" + NAME + "-tall-lines.json, all the others follow from year, class, floors and wall (credits/chelsea.md).\n */\n(function () {\n  'use strict';\n  // water tanks where the scan of 2017 has them: x, z, how high the top is, radius\n  Object.assign(RP.EastTanks, {\n" + rows([i for i in ids if i in tanks], 6, tanks) + "\n  });\n  RP.East.towers({\n" + rows(ids, 3, lines) + "\n  });\n})();\n")
     print(len(ids), 'towers,', len(tanks), 'with tanks,', sum(q[-1] for q in info), 'by hand; lines for nobody:', list(HAND)); json.dump(sorted(info, reverse=True), open(W + '/tall.json', 'w'))
 def make(heights):
+    # (a house made by hand in place of one of these: take its line out of the old list first; and never run this with the old list missing, or all of it counts as made by others)
+    assert os.path.exists(OUT), 'get back ' + OUT + ' first'
     CITY = [] if GD else [[304.5, 1229.3, 1, 'city']]   # stay the City's: the low block 842 Sixth Avenue's tower stands in
     json.dump(cuts(heights) + CITY, open(W + '/cuts.json', 'w'))
     if os.path.exists(OUT): os.remove(OUT)   # (low.py takes what stands in its last output for not made, CITY too)
@@ -108,7 +110,7 @@ def make(heights):
     p = os.path.join(H, 'eastside', 'low.py'); s = open(p).read()
     def put(a, b):
         nonlocal s; assert s.count(a) == 1, (s.count(a), a); s = s.replace(a, b)
-    put("sg.box(585, 860, 1760, 2456)", AREA); put("'eastsiderows%s.js' % ('2' if NORTH else ''))", "'%splain.js')" % NAME); put("if o.get('H', 0) >= 27 or q[6][0] >= 27:", "if q[6][0] >= (%d if form in LOFT and o.get('yr', 0) < 1946 else 27) and not (form in LOFT and o.get('yr', 0) < 1946 and q[6][0] < %d):" % (LOW, LOW)); put('Made by tools/landmarks/eastside/low.py from', 'Made by tools/landmarks/chelsea-plain.py from')
+    put("sg.box(585, 860, 1760, 2456)", AREA); put(re.search(r"'eastsiderows%s[.]js' % [(][^)]*[)]", s)[0], "'%splain.js'" % NAME); put("if o.get('H', 0) >= 27 or q[6][0] >= 27:", "if q[6][0] >= (%d if form in LOFT and o.get('yr', 0) < 1946 else 27) and not (form in LOFT and o.get('yr', 0) < 1946 and q[6][0] < %d):" % (LOW, LOW)); put('Made by tools/landmarks/eastside/low.py from', 'Made by tools/landmarks/chelsea-plain.py from')
     sys.argv = [p, W + '/cuts.json', N + 'houses.json']; exec(compile(s, p, 'exec'), {'__file__': p, '__name__': '__main__'})
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)

@@ -1124,6 +1124,25 @@
       return true;
     };
 
+    // ALL THE SMALL UPGRADES AT ONCE, for the walk from pad to pad after a day away: level after level the cheapest upgrade that is
+    // small change (core.small, the same rule as standing still on its pad). Never a build, a helper or an area: those you go and see
+    // for yourself. buy left out: only says what it would buy, { n: levels, c: what they cost }
+    core.smallUps = function (buy) {
+      var lv = {}, cash = S.cash, n = 0, c = 0, list = D.PADS.filter(function (p) { return padVisible(p) && !isKey(p); });
+      while (n < 200) {
+        var best = null, bl = Infinity;
+        list.forEach(function (p) {
+          var k = lv[p.id] || 0, l = padLv(p.id) + k; if (l >= padMax(p)) return;
+          var cost = padCostAt(p, l) - (k ? 0 : S.pads[p.id] ? S.pads[p.id].paid : 0); if (cost < bl) { bl = cost; best = p; }
+        });
+        if (!best || bl > cash * D.PAY.share) break;
+        lv[best.id] = (lv[best.id] || 0) + 1; cash -= bl; c += bl; n++;
+      }
+      if (buy && pour) return { n: 0, c: 0 };
+      if (buy) for (var id in lv) for (var i = 0; i < lv[id]; i++) { if (i) ev.pop(); core.buyPad(id); }   // one event a pad: its last level
+      return { n: n, c: c };
+    };
+
     // ------------------------------------------------------------------ one step
     function tickTimers(dt) {
       for (var b in S.boosts) { S.boosts[b].t -= dt; if (S.boosts[b].t <= 0) { delete S.boosts[b]; ev.push({ e: 'boostEnd', id: b }); } }
@@ -1351,6 +1370,7 @@
     core.tellCamp = function () { if (S.prestiges > 0 || S.tips & 2 || !core.campTime(4) || core.affords()) return false; S.tips |= 2; return true; };
     // how much bigger sales get with a new camp now: 1 = twice what they are (0 if there is nothing to gain yet)
     core.legacyBoost = function () { var g = core.legacyGain(); return g < 1 ? 0 : D.LEGACY.per * g / legacyMult(); };
+    core.backMins = function () { return D.LEGACY.back.filter(function (b) { return S.run <= b[0]; })[0].slice(1); };   // [from, to], measured
     core.doLegacy = function () {
       var g = core.legacyGain(); if (g < 1) return false;
       var keep = { legacy: S.legacy + g, legacyEver: S.legacyEver + g, prestiges: S.prestiges + 1, seeds: S.seeds + g, lastT: S.runT };

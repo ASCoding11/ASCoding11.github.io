@@ -347,6 +347,7 @@
   }
   S.jump = function () { jump = true; };
   // the grade: R.LOOK (render.js) by the sun's height. w: RP.Weather's numbers of the moment
+  S.underU = { value: 0 };
   S.update = function (dt) {
     var h = RP.Clock.h, W = RP.Weather, C = S.cloud, i, j, c, k, first = jump || S.now;
     S.sunAt(h, S.true); S.moonAt(h, S.moon); var el = S.elev = Math.asin(S.true.y) / RAD;
@@ -372,8 +373,9 @@
     for (c = 0; c < 3; c++) cl[c] = (M.lerp(clT[c], clL, white) * sc * (0.16 + 0.22 * sunUp) * (1 - 0.72 * grey) + airUp[c] * X * WB[c] * 0.75 * (1 - 0.5 * grey) + S.glow[c] * 1.6 + (W.flash || 0) * (0.5 + 0.12 * c));
     // (under a closed sky by day walls are much darker than the clouds: about 1 to 6 in photographs, where all of that light made it 1 to 2; the camera opens a little for it, S.under. Rain has its own numbers)
     var under = thick * ss(el, 0, 12) * (1 - ss(grey, 0.4, 0.75));
-    S.under = under;   // (render.js: and the camera opens a little)
-    var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK) * (1 - 0.45 * under), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
+    // (seen from a tower the same city is mostly roofs with the whole sky above them, and the eye opens for it: the cut goes and more light comes, 60 to 240 m up)
+    var air = ss(R.camera.position.y, 60, 240); S.under = under; S.underU.value = under;   // (render.js: and the camera opens a little; water.js)
+    var f = S.fogU.value, amb = 1.12 * (1 + 0.8 * S.lampK) * (1 - 0.45 * under + 1.0 * under * air), sh = [], n = 0, gr = S.groundV, bare = M.lerp(1, 0.75, thick);
     for (i = 0; i < 27; i++) sh.push(0);
     up[0] = up[1] = up[2] = 0;
     var turn = Math.atan2(S.true.z, S.true.x);
@@ -392,6 +394,8 @@
     if (nk > 0 && !useMoon && lit > 0.02) { k = S.sunBlue * ss(lit, 0.1, 0.6) / (lit * 0.6); var sr = [sc3.r + (u0[0] - up[0]) * k, sc3.g + (u0[1] - up[1]) * k, sc3.b + (u0[2] - up[2]) * k], sl = lum([sc3.r, sc3.g, sc3.b]) / Math.max(1e-4, lum(sr)); sc3.setRGB(Math.max(0, sr[0] * sl), Math.max(0, sr[1] * sl), Math.max(0, sr[2] * sl)); }
     for (c = 0; c < 3; c++) { var alb = c === 0 ? 0.20 : c === 1 ? 0.185 : 0.165; gr[c] = alb * (up[c] + (c === 0 ? sc3.r : c === 1 ? sc3.g : sc3.b) * lit * held.y * 0.55); }
     for (j = 0; j < 4; j++) { e2 = -(j + 0.5) / 4 * PI / 2; ce = Math.cos(e2); for (i = 0; i < 6; i++) { az = i / 6 * TAU; for (c = 0; c < 3; c++) add(sh, c, Math.cos(az) * ce, Math.sin(e2), Math.sin(az) * ce, gr[c] * 1.35 * ce * (PI / 8) * (TAU / 6)); } }
+    // (what lies flat looks at all of that sky and keeps more of it than a wall: + (y + y y) / 2 of what the cut took, written in the nine numbers)
+    if (under > 0.01) for (c = 0; c < 3; c++) { k = up[c] * 0.30 * under * (1 - 0.5 * air); sh[3 + c] += k * 0.5; sh[c] += k / 6; sh[18 + c] -= k / 12; sh[24 + c] -= k * 0.25; }
     for (i = 0; i < 27; i++) f[102 + i] = sh[i] * amb;
     // the haze: the sky near the horizon and higher up, less bright straight into the sun than the sky itself
     var hz = W.haze, dayK = ss(el, 4, 22) * (1 - 0.8 * grey);   // (FAR: by day the air near the ground is a pale grey-blue in photographs, not white: the far shore stands darker before it)
