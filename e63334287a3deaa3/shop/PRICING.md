@@ -225,7 +225,7 @@ Every pass and product is priced in Robux, like a Roblox tycoon, and turned into
 | 2x Boost, 30 minutes | 99 R$ | **$0.74** | 89 mangos | $1.24 |
 | 2x Boost, 2 hours | 299 R$ | **$2.24** | 16 emeralds | $3.73 |
 
-Three passes were repriced on 24 December 2026 (owner decision), by what they save a player (next table): Idle Pro was 199 R$ ($1.49), VIP 375 R$ ($2.81) and Express Lift 249 R$ ($1.86).
+Three passes were repriced on 24 December 2026 (owner decision), by what they saved a player when measured on 23 December (Idle Pro 22 to 25 minutes a day in the Garage and the Woodshop, VIP and Express Lift 4; the next table is newer): Idle Pro was 199 R$ ($1.49), VIP 375 R$ ($2.81) and Express Lift 249 R$ ($1.86).
 
 Extra Hands II, III and Mega Profits are steps up: the shop keeps each one shut ("Get 2x Profits first") until the player owns the one below. Bought alone, Mega Profits would be 2x Profits for $2.62 more, and Extra Hands III would be Extra Hands I at twice the price.
 
@@ -233,25 +233,57 @@ A bigger pack is never worse value: a dollar buys 26 minutes of income as a Cash
 
 ### What the tycoon passes are worth, 24 December 2026
 
-Measured again after all three games changed (more income from owning cars in the Garage, a better first cash-in in the Mine). Three passes were repriced because of it (Idle Pro, VIP, Express Lift); the prices below are the new ones. A scripted player makes three 12-minute visits a day, sees no ads and buys one pass after day 1; three seeds. **Saved** is how many minutes of play a day the pass is worth: how much longer somebody without it has to play to have earned the same, over days 3 to 13. "All built" is the day everything is built, on average (without a pass: 11.8 in the Mine, 11.8 in the Garage, 9.9 in the Woodshop).
+Measured again on the version with the prices above (#1145): the foreman's own pot, dearer late buildings and barn jobs at +2% in the Garage, finished mines that help the others and a dearer Prism Deep in the Mine, the small-upgrades button in the Woodshop. No price was changed for it. A scripted player makes three 12-minute visits a day, sees no ads, does what the game offers by hand (barn, bones, treehouse, boat) but not the day's jobs, and buys one pass after day 1; nine seeds in the Mine, six in the others.
+
+**Saved** is how many minutes of play a day the pass is worth: how many more minutes somebody without it (the middle one of the seeds) has to play to have earned as much, divided by the days since it was bought, on average over days 3 to 13. "All built" is the day everything is built, on average. Without a pass: **9.8** in the Mine (8.0 to 10.3), **10.1** in the Garage (9.6 to 10.2), **7.3** in the Woodshop (6.9 to 7.9).
 
 | Pass | Price | Mine: saved, all built | Garage: saved, all built | Woodshop: saved, all built |
 |---|---|---|---|---|
-| 2x Profits (Mega Profits on top was not measured) | $3.36 | 15 min, day 9.0 | 17 min, day 8.2 | 15 min, day 8.2 |
-| Auto-Run / Auto-Collect | $2.24 | 14 min, day 8.6 | 7 min, day 10.1 | 9 min, day 8.4 |
-| Idle Pro | $2.99 | 7 min, day 10.0 | **22 min, day 8.2** | **25 min, day 7.7** |
-| Faster Crews / Turbo Crew | $1.49 | 9 min, day 9.4 | 8 min, day 10.0 | 4 min, day 9.3 |
-| Deep Bins / Bigger Yards | $1.12 | 4 min, day 10.2 | | 4 min, day 9.3 |
-| Express Lift | $1.12 | 4 min, day 10.1 | | |
-| Golden Axe | $1.86 | | | 4 min, day 9.1 |
-| VIP | $1.49 | | 4 min, day 10.4 | |
+| 2x Profits | $3.36 | 13 min, day 8.3 | 17 min, day 6.5 | 19 min, day 5.0 |
+| 2x Profits and Mega Profits | $9.34 | 35 min or more, day 6.4 | 37 min or more, day 5.7 | 43 min or more, day 4.0 |
+| Auto-Run / Auto-Collect | $2.24 | 6 min, day 8.6 | 7 min, day 8.8 | 12 min, day 5.8 |
+| Idle Pro | $2.99 | 6 min, day 9.0 | 12 min, day 7.4 | **22 min, day 5.2** |
+| Faster Crews / Turbo Crew | $1.49 | 5 min, day 9.2 | 10 min, day 8.5 | 7 min, day 6.2 |
+| Deep Bins / Bigger Yards | $1.12 | 4 min, day 8.5 | | 5 min, day 6.3 |
+| Express Lift | $1.12 | 3 min, day 9.0 | | |
+| Golden Axe | $1.86 | | | 8 min, day 6.1 |
+| VIP | $1.49 | | 4 min, day 9.1 | |
 | Founder's Car | $3.74 | | 0 (a car to drive) | |
-| Extra Hands I | $0.74 | 5 min, day 10.0 | 7 min, day 10.0 | 5 min, day 9.1 |
-| Extra Hands I to III | $3.35 | 20 min, day 8.4 | 29 min, day 7.2 | 14 min, day 7.9 |
+| Extra Hands I | $0.74 | 4 min, day 8.3 | 9 min, day 8.6 | 6 min, day 6.1 |
+| Extra Hands I to III | $3.35 | 15 min, day 7.8 | 21 min, day 6.3 | 17 min, day 5.0 |
+| Every pass | | day 4.4 | day 3.3 | day 2.1 |
 
-Differences under about 3 minutes in the Mine and 5 in the Woodshop are noise. What the new prices put right: Idle Pro saves the most in the Garage and the Woodshop and used to cost less than half of 2x Profits (it now costs nine tenths of it); VIP, which saves half of what Turbo Crew does, costs the same instead of nearly twice as much; Express Lift, which saves no more than Deep Bins, costs the same. Still so: Idle Pro is poor value in the Mine (7 minutes for $2.99, against 14 for Auto-Run at $2.24), and Golden Axe saves no more than Bigger Yards for $0.74 more. Idle Pro depends on long breaks: for somebody who is back within 3 hours it only doubles the money earned while away. Not measured: all passes together, passes bought later, and players who never start over.
+"Or more": it earned more than somebody without it does in 28 days. One seed differs from the next by 2 to 5 minutes, so smaller differences than that are noise, and so are half days in the Mine. These minutes are not to be compared one by one with the table this one replaced, whose way of counting was not written down; the days can be.
+
+**Minutes saved a day for each dollar**, the same numbers divided by the price:
+
+| Pass | Mine | Garage | Woodshop |
+|---|---|---|---|
+| Extra Hands I | 5.5 | 11.8 | 8.4 |
+| 2x Profits | 3.8 | 5.2 | 5.7 |
+| Extra Hands I to III | 4.5 | 6.3 | 5.0 |
+| Mega Profits on top of 2x | 3.7 or more | 3.3 or more | 4.0 or more |
+| Faster Crews / Turbo Crew | 3.2 | 6.8 | 4.8 |
+| Deep Bins / Bigger Yards | 3.4 | | 4.5 |
+| Auto-Run / Auto-Collect | 2.9 | 3.1 | 5.2 |
+| Express Lift | 2.9 | | |
+| Golden Axe | | | 4.1 |
+| Idle Pro | **2.0** | 3.9 | 7.4 |
+| VIP | | **2.7** | |
+| Founder's Car | | **0** | |
+
+What is a poor deal for the player, for the owners to decide (no price was changed):
+
+- **Idle Pro in the Mine**: $2.99 saves no more than Auto-Run at $2.24 or Faster Crews at $1.49. In the Woodshop the same price is the best of the bigger passes.
+- **VIP in the Garage**: at the price of Turbo Crew it saves less than half as much, 4 minutes against 10.
+- **Founder's Car**: $3.74, more than 2x Profits, and it earns nothing. Its text says so ("a car of your own to drive"); it is only for the look.
+- **Auto-Collect in the Garage** saves less than Turbo Crew and costs $0.75 more. What it is also for, never having to walk to the register, is only partly in these minutes: the scripted player spends about 4 seconds on that every 25.
+
+Idle Pro depends on long breaks: for somebody who is back within 3 hours it only doubles the money earned while away. Not measured: passes bought later than day 1, players who never start over, and real children.
 
 ### What the tycoon passes were worth before that
+
+**Old numbers**, from before 24 December 2026: the games have changed since, so the days here (13 days for everything, for example) are no longer true. They are kept because nobody has measured again how much faster money comes in at each point (the first column).
 
 Measured by playing each game with a bot that plays like a kid, three 12-minute visits a day. The first column is how much faster money comes in with the pass, at the same point of the same game (seven points from minute 22 to minute 400, two seeds, ten runs a point): the average, then the lowest and highest point. The second is how many days until everything is built, over three seeds. Measure again after changing a pass, a cost or an ad.
 

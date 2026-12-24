@@ -47,7 +47,8 @@
     var X = F.filter(function (f) { return f[3] > 3.6 && (kind === 's' || /[ro]/.test(kind) && /[ew]/.test(f[0])); }), O = F.filter(function (f) { return X.indexOf(f) < 0; });
     if (X.length) E.shopRow(id, X.map(function (f, i) { var lob = !one && f[3] > 11 && !i && !O.length; return [f[0], f[1], f[2], f[3], lob ? f[3] * 0.16 + 1 : -1, lob ? 2.6 : 0]; }), E.nearest(['#4a4d4e', '#5f3329', '#2c2d2e', '#c9bfa9', '#63675a'][h % 5]), { g: g });
     L.add(id, {
-      local: true, x: c[1], z: c[2], near: on ? 190 : 95, high: 30, cut: [[c[1], c[2], 0.8]], outline: T[0][2],
+      local: true, x: c[1], z: c[2], near: on ? 190 : 95, high: 30, cut: [ci === 18 ? [-857, 215.2, 5] : [c[1], c[2], 0.8]],   // (18 is bent round a yard and its middle lies in the open: aimed at from the house's edge)
+      outline: T[0][2],
       shell: function (k) {
         T.forEach(function (t, i) {
           var P = t[2], y0 = t[0], y1 = t[1], A = Math.abs(L.area(P)), bump = i && (A < 70 || y1 - y0 < 2.6); V.hard(k, P, y0, y1);

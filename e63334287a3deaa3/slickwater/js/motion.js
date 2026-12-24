@@ -80,7 +80,7 @@
   K.suited = function (body) { return LOOK[body] === 'office'; };
   K.styleOf = function (body, any) { any = any || ANY; return LOOK[body] || any[Math.floor(Math.random() * any.length)]; };      // (any: the ways to walk to choose from, js/crowd.js has them by district)
   function roleClip(a, n) { var r = a.role + '.' + n; return a.sex === 'f' && A.clips[r + 'F'] ? r + 'F' : A.clips[r] ? r : null; }
-  K.take = function (a) { var i = roleClip(a, 'idle'); if (i) a._idleN = i; a.gait('own'); };
+  K.take = function (a) { var i = roleClip(a, 'idle'); if (i) a._idleN = i; a.gait('own'); if (a.role === 'old') a.quick = 1.17; };   // (old people: shorter steps, and more of them, at the same speed)
   // a blow or a jump of their own instead of the library's: the part of the clip used is moved along with its moment of contact, so the game's own timing stays
   var OWNS = { jab: 'punch', cross: 'punch1', hook: 'punch2', uppercut: 'punch3', jump: 'leap' }, DEFS = {};
   // (a passer-by does not roll like a fighter: they throw themselves forward and only just stay on their feet)

@@ -41,7 +41,7 @@
   };
   E.low = function () { return !!RP.R && RP.R.qname === 'low'; };      // (on Low this quarter's shells go without what one hardly sees from the street: a third of a cornice, a rail, the far roof boxes)
   E.crown = function (h, d) { return E.low() ? [[0.05, 0], [0.05, h * 0.5], [d, h * 0.75], [d, h], [0, h]] : [[0.05, 0], [0.05, h * 0.42], [d * 0.8, h * 0.66], [d, h * 0.94], [d, h], [0, h]]; };   // V.crown with the few steps one sees: there are 1,769 of them
-  E.OUT = { '55 Mulberry': 1, '60 Mott': 1, '232 Broome': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js; the dispensary at 75 Essex Street in lowereastdispensary.js)
+  E.OUT = { '55 Mulberry': 1, '60 Mott': 1, '232 Broome': 1, '220 South': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js; the dispensary at 75 Essex Street in lowereastdispensary.js, the storage house at 220 South Street in lowereaststorage.js)
   var K5 = { H: 4, sides: 12, c: 5, t: 6, n: 7, st: 8, hd: 13, cn: 14, fx: 15, tr: 16, y: 17 };
 
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; }
@@ -241,9 +241,12 @@
   // houses of the older rows (V.rows) that stood too high or too low for the laser scan: ours are in the list instead, so they come out there
   (function () {
     // (two corner houses there had a bare wall on their other street: Broome and Prince)
-    V.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === 'Bowery lamps 4111' && r[12].length === 1) r[12] = [1, 0, 15]; else if (r[0] === 'Bowery kitchens 3758' && r[12].length === 3) r[12] = r[12].concat(4, 3); }); });
+    V.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === 'Bowery lamps 4111' && r[12].length === 1) r[12] = [1, 0, 15]; else if (r[0] === 'Bowery kitchens 3758' && r[12].length === 3) r[12] = r[12].concat(4, 3); else if (r[0] === 'Bowery lamps 4018') r[5] = 'cream'; }); });
     var hit = [], drop = function (o) { L.list.splice(L.list.indexOf(o), 1); delete L.by[o.id]; };
     (E.TAKE || []).forEach(function (q) { L.list.some(function (o) { if (!/^rows\d/.test(o.id) || !o.rows) return false; for (var i = 0; i < o.rows.length; i++) if (Math.hypot(o.rows[i][1] - q[0], o.rows[i][2] - q[1]) < 1) { o.rows.splice(i, 1); if (hit.indexOf(o) < 0) hit.push(o); return true; } return false; }); });
+    // (a wing goes with its house: left in the list it would count as the same house and keep ours out, and then go itself)
+    var kept = new Set(); L.list.concat(hit).forEach(function (o) { (o.rows || []).forEach(function (r) { kept.add(r); }); });
+    L.list.forEach(function (o) { if (!/^rows\d/.test(o.id) || !o.rows) return; var n = o.rows.filter(function (r) { return !r.wing || kept.has(r.wing); }); if (n.length === o.rows.length) return; o.rows = n; if (hit.indexOf(o) < 0) hit.push(o); });
     hit.forEach(drop); V.rows(hit.map(function (o) { return o.rows; }).filter(function (G) { return G.length; }), 'rowsb');      // (the rest of each row, made anew)
   })();
   // ------------------------------------------------------------------ the rows. They go into the Villages' list too, after V.rows() has made its own: so V.realShops finds the city's shops for them

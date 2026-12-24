@@ -1,0 +1,25 @@
+#!/bin/sh
+# Stops a commit that adds a 3D model file. Owner rule (December 2026): every model is built in code; online models are
+# for reference only (see .claude/skills/new-game/SKILL.md). Claude Code sessions switch this on by themselves
+# (.claude/settings.json); by hand: git config core.hooksPath .githooks
+# Files already in the repo can still be changed, moved or deleted. If an owner approves a file, add its path to
+# .githooks/allowed-models.txt in the same commit.
+top=$(git rev-parse --show-toplevel) || exit 0
+allow="$top/.githooks/allowed-models.txt"
+merging=$(git rev-parse -q --verify MERGE_HEAD)
+bad=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=A -M |
+  grep -iE '\.(glb|gltf|fbx|obj|blend|stl|dae|3ds|ply|usdz)$' |
+  while IFS= read -r f; do
+    # brought in by merging a branch that already has it: not new
+    [ -n "$merging" ] && git cat-file -e "$merging:$f" 2>/dev/null && continue
+    [ -f "$allow" ] && grep -qxF -- "$f" "$allow" && continue
+    printf '  %s\n' "$f"
+  done)
+[ -z "$bad" ] && exit 0
+{
+  echo "Commit stopped: it adds 3D model files, and this site's models are built in code."
+  echo "$bad"
+  echo "Build the model with JavaScript instead (see .claude/skills/new-game/SKILL.md)."
+  echo "Only if an owner has approved the file: add its path to .githooks/allowed-models.txt."
+} >&2
+exit 1

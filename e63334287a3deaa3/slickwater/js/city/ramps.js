@@ -241,7 +241,7 @@
 
   // ------------------------------------------------------------------ the East Side's level pictures of the same road (eastsidecut.js, eastside-own.js) give way to it; the striped lot where the house stood stays
   var LM = RP.Landmarks, B = LM && LM.by || {}, none = function () {}, PL = { plain: true };
-  if (B.wrest22) B.wrest22.shell = B.wrest22.detail = none;   // (the garage between the Lincoln Tunnel's portals: its roof lies below the street)
+  LM && LM.list.forEach(function (o) { if (/^wrest\d/.test(o.id) && Math.hypot(o.x + 800, o.z - 519.7) < 6) { o.taken = true; o.shell = o.detail = none; } });   // (the garage between the Lincoln Tunnel's portals: its roof lies below the street; found by its place, the numbers of those houses change)
   if (B.esTunnel) B.esTunnel.shell = B.esTunnel.detail = none; if (B.esTunnelWest) B.esTunnelWest.shell = B.esTunnelWest.detail = none;
   if (B.esTunnelEast) { B.esTunnelEast.shell = function (k) { k.cap([1437.5, 672.2, 1489.7, 672.2, 1489.7, 688, 1437.5, 688], 0.19, 'ecRoad', PL); };
     B.esTunnelEast.detail = function (k) { for (var i = 0; i < 6; i++) k.cap(LM.wound([1440 + i * 8, 681.6, 1440.4 + i * 8, 681.6, 1445.4 + i * 8, 687.2, 1445 + i * 8, 687.2]), 0.21, 'ecPaint', PL); k.cap([1438, 687.2, 1489, 687.2, 1489, 687.45, 1438, 687.45], 0.21, 'ecPaint', PL); }; }

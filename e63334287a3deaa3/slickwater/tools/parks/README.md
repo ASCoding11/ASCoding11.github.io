@@ -30,6 +30,9 @@ upper decks are slabs (solids) one can walk on and under, its stairs and ramp sl
 
 The Reservoir's railing, stone edge and running track (`res0` to `res7`) come from `reservoir.py`; how to run it stands at its top. `bake.py` drops their rows (and those of `shore`) from `index.json`: run it and `shore.py` again afterwards.
 
+`hand='riverpark'` in `parks.py` takes a park's ground, fences, trees and places to play from a module (`riverpark.py`: East River Park, traced from air photos and the City's plan) in place of the map's; `gridIn=[x0, z0, x1, z1, size]` cuts the ground small only
+where `h` in `js/city/parks/*.js` bends it. After baking `east0` to `east3` put back the `shore` and `res` rows of `index.json` (their files don't change) and run `roadbeds.js` and `offroad.py` for the four.
+
 ## Central Park's knolls
 
 `hills.py` writes `assets/parks/hills.json`: how far each lawn between 59th and 72nd Street stands above the paths round it. Paths, drives, lakes, courts and what we built stay level.

@@ -28,8 +28,8 @@
   // ------------------------------------------------------------------ pictures: one array, a layer each
   // 0 to 15 leaves (tools/streets/leaves.py), then the surfaces (surf.py), then what props.js prints itself (P.print)
   P.LAYER = { plane: 0, locust: 1, pear: 2, oak: 3, ginkgo: 4, cherry: 5, elm: 6, box: 7, ivy: 8, umbel: 9, grass: 10, straw: 11, fern: 12, yew: 13, herb: 14, blossom: 15,
-    bplane: 16, bfurrow: 17, bsmooth: 18, bgrey: 19, paint: 20, film: 21, boards: 22, print: 23, ads: 24, ads2: 25, ads3: 26, ads4: 27, print2: 28, spare: 29, names: 30 };   // ads: eight posters over four layers, a thing's slot says which; names: P.word
-  var NL = 30, SURF = 7, CELL = 96;
+    bplane: 16, bfurrow: 17, bsmooth: 18, bgrey: 19, paint: 20, film: 21, boards: 22, print: 23, ads: 24, ads2: 25, ads3: 26, ads4: 27, print2: 28, spare: 29, carts: 30, names: 31 };   // ads: eight posters over four layers, a thing's slot says which; names: P.word
+  var NL = 31, SURF = 7, CELL = 96;
   P.SCAN = 40;   // layer 40 + n: surface n of RP.Scans (concrete, setts, dirt ...); hard pool only
   P.MEAN = [];   // the average colour of each surface, by which it is divided
   [[0.42, 0.4013, 0.2999], [0.3261, 0.2956, 0.2383], [0.42, 0.3373, 0.2774], [0.42, 0.3203, 0.2458], [0.42, 0.42, 0.42], [0.42, 0.42, 0.42], [0.42, 0.4038, 0.3837]].forEach(function (m, i) { P.MEAN[16 + i] = m; });
@@ -294,7 +294,7 @@
       sh.fragmentShader = (low ? '' : '#define RELIEF\n') + HEAD + '\nuniform highp sampler2DArray uSA; vec4 gM; vec2 gT; vec3 gE;\n' + means + '\n' + SIG + '\n' + sh.fragmentShader
         .replace('#include <map_fragment>', ['dissolve(); inTheWay(-vViewPosition); { float ly = floor(vU.z + 0.5); vec2 uv = vU.xy; gM = uMat[int(vU.w + 0.5)]; gT = vec2(0.0); gE = vec3(0.0); vec4 s;',
           'if (ly > 38.5) { s = texture(uSA, vec3(uv, ly - 40.0)); s.rgb /= sMean(int(ly - 39.5)); s.a = 1.0; }',
-          'else if (ly > 29.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uSignT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
+          'else if (ly > 30.5) { float w = floor(vK.z + 0.5) - 1.0; vec2 nu = (uv + vec2(mod(w, 4.0), 15.0 - floor(w / 4.0))) * vec2(0.25, 0.0625); s = texture(uSignT, nu); if (w < -0.5 || w > 63.5) s = vec4(0.012, 0.11, 0.06, 1.0); }',
           'else { if (ly > 23.5 && ly < 27.5 && vK.z < 8.5) { float w = floor(vK.z + 0.5); uv.x += 0.5 * mod(w, 2.0); ly += floor(w * 0.5); } s = texture(uPA, vec3(uv, ly)); s.rgb /= pMean(ly); float wear = ly == 20.0 ? (gM.y > 0.5 ? 0.12 : 0.4) : 1.0; if (ly == 20.0) s.rgb = mix(vec3(1.0), s.rgb, wear);', '#ifdef RELIEF', 'gT = (texture(uPB, vec3(uv, ly)).xy * 2.0 - 1.0) * gM.z * (ly == 20.0 ? wear * 0.6 : 1.0);', '#endif', '}',
           glass ? '' : 'if (ly > 22.5 && ly < 38.5) s.rgb = mix(vec3(1.0), s.rgb, s.a);',   // (prints: where nothing is drawn, the thing's own colour)
           'diffuseColor.rgb *= vC * s.rgb; gE = diffuseColor.rgb * (gM.w > 0.0 ? gM.w * uNightK : -gM.w); int mi = int(vU.w + 0.5); if (mi >= ' + M0 + ' && mi < ' + MS + ') { float on = sigOn(mi, vK.z); gE = diffuseColor.rgb * on * 2.2; diffuseColor.rgb *= mi > ' + (M0 + 2) + ' ? 0.012 : 0.10; } else if (mi == ' + MS + ') diffuseColor.rgb = stairs(vU.xy, vC.xy, -vViewPosition, normalize(vNormal), gE);' + (glass ? ' float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 4.0); diffuseColor.a = clamp(0.16 + 0.6 * fr, 0.0, 1.0);' : ''), '}'].join('\n'))
@@ -309,6 +309,7 @@
   var MODELS = P.models = []; P.id = {};
   P.model = function (name, o) {
     var m = { name: name, lv: o.levels.map(function (l) { return (Array.isArray(l) ? l : [[P.hard, l]]).map(function (e) { return e[0].add(e[1]); }); }), lines: o.lines.slice(), rad: o.rad || 1, cy: o.cy || 0, cast: o.cast == null ? Math.min(1, o.levels.length - 1) : o.cast, wide: o.wide == null ? -1 : o.wide, far: -1, H: o.H, w: o.w, r: o.r };
+    if (m.cast >= m.lv.length || m.wide >= m.lv.length) { console.warn('model ' + name + ' has ' + m.lv.length + ' levels, its shadow asks for number ' + Math.max(m.cast, m.wide)); m.cast = Math.min(m.cast, m.lv.length - 1); m.wide = Math.min(m.wide, m.lv.length - 1); }   // (a level that isn't there stopped the whole street once)
     if (P.low && !/^sighead/.test(name)) { var nl = m.lines.length, most = m.rad * 110; if (m.lines[nl - 1] > most) m.lines[nl - 1] = Math.max(most, nl > 1 ? m.lines[nl - 2] * 1.2 : 0); }   // (on Low nothing is drawn that is under some ten pixels high; the lights stay)
     m.max = m.lines[m.lines.length - 1]; m.tris = m.lv.map(function (l) { return l.reduce(function (a, e) { return a + e.tris; }, 0); }); P.id[name] = MODELS.length; MODELS.push(m); return m;
   };

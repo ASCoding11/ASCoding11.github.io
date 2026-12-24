@@ -36,6 +36,13 @@
   function TS() { return RP.TimesSquare || { seats: [], stands: [], queue: [] }; }   // (js/city/landmarks/timessquare.js: [x, y, z, yaw] of every place)
   add({ id: 'tickets', x: -22, z: -160, line: true, n: function (h, r) { return wet() ? 6 : mid(h, 14, 20) ? 20 : mid(h, 10.5, 14) ? (r ? 20 : 11) : 0; }, at: function (i) { var Q = TS().queue, q = Q[i], P = ['text', 'idle', 'talk', 'idle', 'text']; if (!Q.length || i > Q.length + 8) return null; var x, z, w; if (q) { x = q[0]; z = q[2]; w = q[3]; } else { q = Q[Q.length - 1]; x = q[0] + (i - Q.length) * 1.45; z = q[2] - 1.15; w = -PI / 2; } if (W.blocked(x, 0.5, z, 0.25, 1.1)) x += 0.55; return { x: x, z: z, yaw: w, pose: P[i % 5] }; } });
   add({ id: 'redsteps', x: -20, z: -146, n: function (h) { return wet() || mid(h, 2, 8) ? 0 : mid(h, 18, 24) ? 38 : mid(h, 11, 18) ? 28 : 10; }, at: function (i) { var L = TS().seats, q = L[(i * 31) % (L.length || 1)]; return q && i < L.length ? { x: q[0] + Math.sin(q[3]) * 0.42, z: q[2] + Math.cos(q[3]) * 0.42, y: q[1], yaw: q[3], pose: 'seat' } : null; } });
+  // on the two flights of steps that fan out before the general in Union Square, in twos and threes with a gap between, clear of the rails (js/city/parks/union.js, stairs: the middle, the radii, the height of a step)
+  var GEN = [834.1, 2397.5], FAN = []; [19.5, 34.5].forEach(function (r, f) {
+    var d = 0.8 / (r + 0.5), i, a; for (i = 0, a = -0.98; a < 0.98; i++, a += d) { if (h01(i / 3 | 0, r) < 0.35 || i % 3 === 2 && h01(i, r) < 0.6 || [-0.62, -0.12, 0.42, 0.95].some(function (q) { return Math.abs(a - q) * r < 0.7; })) { if (i % 3 === 2) a += d; continue; } FAN.push([GEN[0] + Math.sin(a) * (r + 0.5), 0.94 - f * 0.64, GEN[1] + Math.cos(a) * (r + 0.5), a]); if (i % 3 === 2) a += d; }
+  });
+  function inFan(q) { var r = Math.hypot(q[0] - GEN[0], q[2] - GEN[1]); return q[2] > GEN[1] && r > 19 && r < 36 && Math.abs(Math.atan2(q[0] - GEN[0], q[2] - GEN[1]) - q[3]) < 0.01; }   // (the park's own list has some of the same steps)
+  add({ id: 'fansteps', x: GEN[0], z: GEN[1] + 22, n: function (h) { return wet() ? 0 : mid(h, 11.5, 20.5) ? 30 : mid(h, 8.5, 11.5) || mid(h, 20.5, 24) ? 12 : 0; }, at: function (i) { var k = i / 3 | 0, n = Math.floor(FAN.length / 3), q = i < n * 3 ? FAN[((k * 7) % n) * 3 + i % 3] : null; return q ? { x: q[0] + Math.sin(q[3]) * 0.42, z: q[2] + Math.cos(q[3]) * 0.42, sx: q[0], sz: q[2], y: q[1], yaw: q[3], pose: 'seat' } : null; } });
+
   // on the rim of the fountain in Washington Square, facing out, in twos and threes, clear of its four posts (js/city/parks/washington.js: the middle, the rim's radius and height)
   var RIM = []; (function () { for (var i = 0; i < 48; i++) { var a = i / 48 * PI * 2; if (i % 5 > 2 || Math.abs((a + PI / 4) % (PI / 2)) < 0.12 || Math.abs((a + PI / 4) % (PI / 2) - PI / 2) < 0.12) continue; RIM.push([580.2 + Math.sin(a) * 11.55, 0.55, 3116.5 + Math.cos(a) * 11.55, a]); } })();
   add({ id: 'fountain', x: 580.2, z: 3116.5, n: function (h) { return wet() ? 0 : mid(h, 12, 20.5) ? 20 : mid(h, 9, 12) || mid(h, 20.5, 23.5) ? 9 : 0; }, at: function (i) { var q = RIM[(i * 7) % RIM.length]; return i < RIM.length ? { x: q[0] + Math.sin(q[3]) * 0.42, z: q[2] + Math.cos(q[3]) * 0.42, sx: q[0], sz: q[2], y: q[1], yaw: q[3], pose: 'seat' } : null; } });
@@ -94,7 +101,7 @@
   function idler(x, z) { var I = RP.Idlers && RP.Idlers.list, i; if (I) for (i = 0; i < I.length; i++) if (Math.hypot(I[i].x - x, I[i].z - z) < 0.6) return true; return false; }   // (somebody plays chess there)
   function seat() {   // a free one, the same ones first
     var L = RP.Parks.seats, F = G.focus, i, j, b = null, bs = 99, reach = RP.Peds.full() > 0.12 || RP.Outings && RP.Outings.up ? 35 : 160;   // (in a full park the chairs around you first)
-    for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4 || idler(q[0], q[2])) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / reach; if (k < bs) { bs = k; b = q; } }
+    for (i = 0; i < 24; i++) { var q = L[Math.floor(Math.random() * L.length)]; if (!q || inFan(q)) continue; var d = Math.hypot(q[0] - F.x, q[2] - F.z); if (d < 4 || idler(q[0], q[2])) continue; for (j = 0; j < seats.m.length; j++) { var o = seats.m[j].spot; if (o && (Math.abs(o.sx - q[0]) + Math.abs(o.sz - q[2]) < 0.8 || Math.hypot(o.p.x - q[0] - Math.sin(q[3]) * 0.42, o.p.z - q[2] - Math.cos(q[3]) * 0.42) < 0.7)) break; } if (j < seats.m.length) continue; var k = h01(q[0], q[2]) + d / reach; if (k < bs) { bs = k; b = q; } }
     if (!b) return null; var s = Math.sin(b[3]), c = Math.cos(b[3]); return { x: b[0] + s * 0.42, y: b[1], z: b[2] + c * 0.42, sx: b[0], sz: b[2], yaw: b[3], pose: 'seat' };
   }
 
@@ -148,6 +155,13 @@
   street({ id: 'theatre 45', on: 'W 45 St', near: [-180, -14], sd: 1, dir: 1, how: 'line', n: function (h) { return show(h) * 24; } });
   street({ id: 'theatre 44', on: 'W 44 St', near: [-180, 66], sd: 1, dir: 1, how: 'line', n: function (h) { return show(h) * 20; } });
   street({ id: 'stage door', on: 'W 45 St', near: [-215, -14], sd: -1, dir: 1, how: 'knots', step: 3, pose: ['film', 'talk', 'listen'], n: function (h) { return out(h) * 18; } });
+  // before the doors one can go in at: in twos who talk, and one who waits for somebody. P: [x, z, which way the two stand from each other, or for one the way they look, true for one]; the door itself stays free
+  function door(id, P, n) {
+    var L = []; P.forEach(function (q) { if (q[3]) { L.push({ x: q[0], z: q[1], yaw: q[2], pose: 'text' }); return; } [1, -1].forEach(function (k) { L.push({ x: q[0] + Math.sin(q[2]) * 0.47 * k, z: q[1] + Math.cos(q[2]) * 0.47 * k, yaw: q[2] + (k > 0 ? PI : 0), pose: k > 0 ? 'talk' : 'listen' }); }); });
+    add({ id: id, x: P[0][0], z: P[0][1], low: true, n: function (h, r) { return Math.min(L.length, wet() ? Math.round(n(h, r) * 0.4) : n(h, r)); }, at: function (i) { var p = L[i]; return p && !W.blocked(p.x, W.ground(p.x, p.z, 1.6).y + 0.3, p.z, 0.25, 1.2) ? p : null; } });
+  }
+  door('monarch', [[-201.2, 66.4, 1.3], [-209.4, 66.2, 0.4], [-212.6, 65.2, 0.2, true], [-198.3, 65.6, 1.9], [-215.4, 66.6, 1.1]], function (h) { return show(h) * 9 || out(h) * 7; });   // (js/rooms/monarch.js, 44th Street)
+  door('cellar', [[-5, 2793.6, 0.2], [-5.4, 2796.4, 1.7, true], [-4.9, 2784.6, 0.5], [-5, 2799, 2.6]], function (h, r) { return mid(h, 19.5, 22) ? 7 : mid(h, 22, 24) || mid(h, 0, r ? 3 : 1.5) ? 3 : 0; });   // (js/rooms/cellar.js, Seventh Avenue South)
   // dealers in stones settle it on the sidewalk, and on the phone
   street({ id: 'jewels', on: 'W 47 St', near: [540, -173], sd: 1, dir: 1, how: 'knots', body: SUIT.slice(0, 6), pose: ['talk', 'listen', 'phone'], n: function (h, r) { return mid(h, 10, 17.5) ? (r ? 4 : 15) : 0; } });
   street({ id: 'jewels too', on: 'W 47 St', near: [540, -173], sd: -1, dir: 1, how: 'knots', body: SUIT.slice(0, 6), pose: ['phone', 'talk', 'listen'], n: function (h, r) { return mid(h, 10, 17.5) ? (r ? 2 : 10) : 0; } });

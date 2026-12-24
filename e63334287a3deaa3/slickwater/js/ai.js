@@ -58,7 +58,7 @@
     quit: ['All right! All right! I give up!', 'Don\'t shoot! I only do weekends!', 'Okay! It\'s not my money!'], 'quit.crooks': ['Okay! You win! Take it!', 'Don\'t shoot! It was his idea!'],
     run: ['No. No, I\'m going home.', 'They don\'t pay me for this!'], 'run.crooks': ['I\'m out of here!', 'Forget it! Run!'],
     arm: ['My hand!', 'Argh, my gun!'],
-    hurt: ['I\'m hit!', 'Ow! Ow!']
+    hurt: ['I\'m hit!', 'That hurt!']
   };
   // two at their posts, with nothing to do
   var CHAT = [
@@ -360,6 +360,7 @@
       if (((c.x - g.pos.x) * (kp.x - g.pos.x) + (c.z - g.pos.z) * (kp.z - g.pos.z)) > me * me * 0.8 && dSelf > me * 0.8) s -= 6;   // (never past you)
       if (g.retreat) s += dpc * 0.22; else s -= Math.abs(dpc - range * 0.55) * 0.06 * g.ty.aggr;
       if (g.flank) s += (1 - Math.abs((c.x - kp.x) * fx + (c.z - kp.z) * fz) / dpc) * 5;                       // to your side, out of what you are looking at
+      if (g.press) s -= Math.max(0, dpc - me + 2) * 0.8;                                                        // (breaking out: closer, not off down the street)
       if (g.crowd) s -= g.crowd(c);
       for (k = n++; k > 0 && _top[k - 1].s < s; k--) { if (k < TOP) { _top[k] = _top[k] || {}; _top[k].s = _top[k - 1].s; _top[k].c = _top[k - 1].c; } }
       if (k < TOP) { _top[k] = _top[k] || {}; _top[k].s = s; _top[k].c = c; } n = Math.min(n, TOP);
@@ -527,6 +528,9 @@
     if (dP < 1.6 && g.meleeCd <= 0 && !(g.windup > 0)) { g.meleeCd = 1.6; g.windup = 0.38; g.actor.move('gunWhip', { speed: 0.22 / 0.38 }); g.blow = 16; }   // too close to shoot
     if (strike(g, p, dt)) return;
     if (g.sup >= 40 && !g.ty.walk) { if (g.duckT <= 0 && g.atCover && Math.random() < 0.3) say(g, 'pinned'); g.duckT = Math.max(g.duckT, 1.6 + Math.random()); }
+    // held down behind the same thing for five seconds: he makes a run for it (or whoever keeps firing at a wall wins nothing and loses nothing, for ever). The last of them comes round your side
+    g.pinT = g.atCover && g.duckT > 0 ? (g.pinT || 0) + dt : Math.max(0, (g.pinT || 0) - dt * 0.4);
+    if (g.pinT > 5 && !g.ty.stay && !g.fol && !g.retreat && g.mag > 0) { g.pinT = 0; g.sup = 0; g.duckT = 0; g.badCover = g.cover; g.coverT = 0; g.press = true; if (sq && sq.men.length < 2) { g.flank = true; say(g, 'push', true); } else say(g, 'pinned', true, 'coverme'); }
     // a flash can, when you have sat in one place for some seconds
     if (g.cans > 0 && sq && now > sq.canT && now - still.t > 5 && now - g.lastSeenT < 3 && dP > 7 && dP < 22 && g.duckT <= 0 && RP.settings.difficulty !== 'easy') { g.cans--; sq.canT = now + 16; toss(g, g.ty.can, kp); }
     // a heavy walks at you
@@ -539,13 +543,13 @@
     // cover: choose, or choose again when you got round it
     g.coverT -= dt;
     if (!g.cover || g.coverT <= 0 || g.atCover && broken(g, kp)) {
-      var old = g.cover; drop(g); g.cover = g.ty.stay ? null : pickCover(g, kp); if (g.cover) g.cover.taken = g; g.coverT = 7 + Math.random() * 7; g.atCover = !!old && old === g.cover; if (!g.atCover) { g.path = null; if (g.cover && seen && Math.random() < 0.12) shoutWhere(g, p); }
+      var old = g.cover; drop(g); g.cover = g.ty.stay ? null : pickCover(g, kp); g.press = false; if (g.cover) g.cover.taken = g; g.coverT = 7 + Math.random() * 7; g.atCover = !!old && old === g.cover; if (!g.atCover) { g.path = null; if (g.cover && seen && Math.random() < 0.12) shoutWhere(g, p); }
     }
     var fire = false, c = g.cover; g.crouch = 0;
     if (c && !g.atCover) {
       var mv = goTo(g, c.x, c.z, dt), onWay = seen && !g.flank && mv.dx * (p.pos.x - g.pos.x) + mv.dz * (p.pos.z - g.pos.z) > 0.75 * dP;
       moveBody(g, mv.dx, mv.dz, (onWay ? 3 : 4.6) * (g.limpT > 0 ? 0.55 : 1), dt, !onWay); if (onWay) faceTo(g, p.pos, dt, 8);
-      g.running = !onWay && g.speed > 2.6; if (mv.d < 0.45 || mv.d < 1.4 && g.stuckT > 0.8) { g.atCover = true; g.retreat = false; g.peek = 0; g.peekT = 0.3 + Math.random() * 0.8; } else if (g.stuckT > 1.5) { g.badCover = c; drop(g); g.stuckT = 0; }
+      g.running = !onWay && g.speed > 2.6; if (mv.d < 0.45 || mv.d < 1.4 && g.stuckT > 0.8) { g.atCover = true; g.retreat = false; if (sq && sq.men.length < 2) g.flank = false; g.peek = 0; g.peekT = 0.3 + Math.random() * 0.8; } else if (g.stuckT > 1.5) { g.badCover = c; drop(g); g.stuckT = 0; }
       fire = onWay;
     } else if (c) {
       g.peekT -= dt; if (g.duckT > 0 || g.mag <= 0) { g.peek = 0; g.peekT = Math.max(g.peekT, 0.3); }

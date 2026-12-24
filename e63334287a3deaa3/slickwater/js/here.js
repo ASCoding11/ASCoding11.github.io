@@ -23,9 +23,17 @@
   function busy() {
     var p = G.player, H = RP.HUD; return !p || !p.alive || G.over || rest > 0 || H.cardT > 0 || H.lineNow || H.subs.length || RP.Alert.level > 0 || RP.Police && RP.Police.level > 0 || RP.Hints && RP.Hints.cur;
   }
-  function say(key, name, line) {
-    N.said[key] = 1; N.on = name; el.children[0].textContent = name; el.children[1].textContent = line || ''; el.classList.add('on'); up = 4.6 + Math.min(2.4, (line || '').length / 40); rest = up + 7; RP.emit('here', key);
+  // the box with the next turn stands above the small map: in a low window the card steps up, clear of it, and where there is no room above, to its right
+  function fit() {
+    var w = document.getElementById('way'), s = el.style; if (s.top) s.top = s.left = ''; if (RP.touch || !w || !w.classList.contains('on')) return;
+    var a = el.getBoundingClientRect(), b = w.getBoundingClientRect(), z = b.width / (w.offsetWidth || 1) || 1; if (a.bottom < b.top - 5 || a.left > b.right || a.right < b.left || a.top > b.bottom) return;
+    var o = document.getElementById('objective'), over = o && o.classList.contains('on') ? o.getBoundingClientRect().bottom : 0, up = b.top - 10 - a.height, base = el.offsetParent ? el.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
+    if (up > over + 8) s.top = (up - base.top) / z + 'px'; else { s.left = (b.right + 14 - base.left) / z + 'px'; s.top = (b.bottom - a.height - base.top) / z + 'px'; }
   }
+  function say(key, name, line) {
+    N.said[key] = 1; N.on = name; el.children[0].textContent = name; el.children[1].textContent = line || ''; el.classList.add('on'); up = 4.6 + Math.min(2.4, (line || '').length / 40); rest = up + 7; RP.emit('here', key); fit();
+  }
+  N.say = say;
   function hush() { up = 0; N.on = ''; if (el) el.classList.remove('on'); }
   // ---- the ways off the island. told: how much has been said on this visit (1 on the way up, 2 at the fence, 3 by the officer)
   var MOUTH = { holland: 'Holland Tunnel', lincoln: 'Lincoln Tunnel', midtown: 'Midtown Tunnel', battery: 'Battery Tunnel' }, told = {}, turn = 0;
@@ -57,7 +65,7 @@
   }
   function frame(dt, sdt, on) {
     if (!on || !sdt) { if (el && !on) hush(); return; } if (rest > 0) rest -= sdt; if (up > 0 && (up -= sdt) <= 0) hush();
-    if (up > 0 && (RP.HUD.cardT > 0 || RP.Alert.level > 0)) { hush(); rest = 3; } if ((look -= sdt) > 0) return; look = 0.2; var p = G.player; if (!p) return; shut(p); if (RP.settings.names === false) return;
+    if (up > 0 && (RP.HUD.cardT > 0 || RP.Alert.level > 0)) { hush(); rest = 3; } if ((look -= sdt) > 0) return; look = 0.2; if (up > 0) fit(); var p = G.player; if (!p) return; shut(p); if (RP.settings.names === false) return;
     var d = RP.Gps.district; if (d !== zone) { zone = d; zoneT = 0; } else zoneT += 0.2; if (busy()) { eye = null; return; }
     if (d && zoneT > 1.6 && !N.said['d:' + d]) { say('d:' + d, t(d), LINE[d] ? t(LINE[d]) : ''); return; }
     if (!RP.Atlas.ready || p.vehicle && Math.hypot(p.vehicle.vx, p.vehicle.vz) > 7 || (p.vehicle && p.vehicle.ty.air)) { eye = null; return; }

@@ -1,0 +1,35 @@
+# Thunderwake
+
+`e63334287a3deaa3/thunderwake/` · [All notes](../../README.md)
+
+Thunderwake (working title; **preview, admin page only**: `window.TW_PREVIEW` at the top of its `index.html` shows
+"Not available yet" to anyone without the `thunderwake:preview` flag, which the admin page's "Thunderwake" card
+sets; localhost always opens; `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry
+until it opens), a single-player third-person story action game in five chapters (three.js r187 with
+`../autores.js`; no Firebase, no ads). Two brothers, Magni and Modi, inherit one hammer. Magni throws it past the
+edge of the world and wakes what is asleep there; he loses it and his strength, washes up in a fishing village, gets
+it back in a wedding veil, and has to learn to throw it *to* somebody.
+
+**It comes from the old Norse poems**, in our own words: it was asked for as a "Thor" game, and nothing may be taken
+from the comics, the films or other games (no winged helmet, red cape, square hammer, golden city, rainbow bridge,
+"worthy" rule, exiled prince or jealous adopted brother; no scene, line or music). No gore, swearing or sexual
+content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changing it.
+
+- **Files:** `js/` has one file per system, all on `window.TW`, each with its use written at the top: `core.js` (all
+  the numbers in `TW.TUNING`), `hammer.js` (the throw, the bend, the way back, and the lightning), `hero.js`,
+  `foes.js`, `serpent.js`, `clay.js`, `beasts.js` (goats, chariot, hounds), `kit.js` and `jobs.js` (what a chapter
+  is written with: scenes, tasks, save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js`, and
+  `js/levels/ch1.js` to `ch5.js`, `yard.js` (the practice yard) and `hold.js` (the long night, an endless mode in
+  the same yard). `runes.js` is silver, the runes it buys, and the carved stones and chests off the path; `eagle.js`
+  the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's hair. `tools/`
+  makes every model, map, sound and voice; `tests/` plays the game by itself. The engine began as Stormrig's; the
+  copy is its own, so a fix in one doesn't reach the other.
+- **Saved** in localStorage only: `thunderwake:save` (chapter reached, save point, best times, silver, runes, finds,
+  best night) and `thunderwake:settings`. Both are this browser's; neither is in the account's list yet.
+- **Rules worth keeping:** the hammer coming home bends through whoever is nearest its road, because chapter 1 tells
+  players to use it that way; the joke in chapter 3 is Magni's appetite and temper, never the dress; every new start
+  clears the fade (`TW.noFade`), or a fall leaves the screen black, so run `tests/falls.js` after touching fades or
+  save points; nothing in the story waits for a lesson to be done (`K.learn` lets go when its tip does); each fall
+  at the same save point makes the next try a little easier; roofs are pictures, so the camera is told about them by
+  the map (`extra.roofs`); after changing a line in `lines.js`, run `tools/audio/voices.py` and change its Spanish;
+  Ctrl is never a control.

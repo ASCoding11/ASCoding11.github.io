@@ -149,12 +149,14 @@
   // (lapels, sleeves, the line of the back) instead of being one dark cut-out; shoes, belts and visors their shine.
   // (near: whoever comes between the camera and the player dissolves instead of filling the screen; on Low they are hidden, AI.frame)
   var NEAR = [1.0, 2.4];
+  // OWN: nothing nearer than this to skin, cloth or hair casts a worked-out shadow on it (Low, shades.js): it would be the body's own rods
+  var OWN = '#define OWN 0.16\n';
   function shade(m) {
     var near = m.userData.near ? RP.NEAR_FADE_GLSL(NEAR[0], NEAR[1]) : ''; m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = RP.R.rimU; sh.uniforms.uTint = m.userData.tint;
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
-      sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
+      sh.fragmentShader = OWN + 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
         .replace('#include <map_fragment>', near + '\n#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = mix(mix(0.95, 0.35, vMat.y * (1.0 - vMat.x)), 0.58, vMat.x); roughnessFactor = mix(roughnessFactor, 0.1, vMat.z);')
         .replace('#include <lights_fragment_end>', [
@@ -176,7 +178,7 @@
   function shadeHair(m) {
     var near = m.userData.near ? RP.NEAR_FADE_GLSL(NEAR[0], NEAR[1]) : ''; m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa);
     m.onBeforeCompile = function (sh) {
-      sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', near + '\n#include <map_fragment>').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+      sh.fragmentShader = OWN + sh.fragmentShader.replace('#include <map_fragment>', near + '\n#include <map_fragment>').replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
     m.customProgramCacheKey = function () { return near ? 'rp-hair-near' : 'rp-hair'; };

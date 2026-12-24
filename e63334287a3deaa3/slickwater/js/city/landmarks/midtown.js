@@ -7,14 +7,14 @@
   var L = RP.Landmarks, S = L.style, PI = Math.PI;
 
   // ------------------------------------------------------------------ Grand Central Terminal (1913)
-  S('gct', { kind: 1, bay: 5.2, fh: 5.2, w: 2.2, h: 3.2, sill: 1.1, n: 1, dep: 0.45, px: 2, py: 3, tex: 'stone', wall: '#b5a893', mu: '#2f3a34', jw: 1.7, jh: 0.8, bl: 0.3, e: 1.6 });
+  S('gct', { kind: 1, bay: 5.2, fh: 5.2, w: 2.2, h: 3.2, sill: 1.1, n: 1, dep: 0.45, px: 2, py: 3, tex: 'stone', wall: '#a49b8c', mu: '#2f3a34', jw: 1.7, jh: 0.8, bl: 0.3, e: 1.6 });
   S('gctP', { kind: 0 }, 'gct'); S('gctF', { kind: 6, jw: 0, jh: 0 }, 'gct');
   var GC = [-33.6, -20, -16.7, -10.1, -6.8, 6.8, 10.1, 16.7, 20, 33.6];   // the columns of the south front
   L.add('grandCentral', {
     x: 895, z: 163, near: 240, cut: [[895.3, 163.6, 3]],
     shell: function (k) {
       var B = [848, 118.5, 939.5, 118.5, 939.5, 185.4, 937, 185.4, 937, 205.4, 851, 205.4, 851, 185.4, 848, 185.4];
-      k.flood = ['#ffe2b0', 0.9, 0.35, 6, 34]; k.prism(B, 0, 34, 'gct', { t: 4, b: 7.5, each: function (i, x0, z0, x1, z1) { return z0 > 205 && z1 > 205 ? false : null; } });
+      k.flood = ['#f1ece0', 1.25, 1.0, 6, 46]; k.prism(B, 0, 34, 'gct', { t: 4, b: 7.5, each: function (i, x0, z0, x1, z1) { return z0 > 205 && z1 > 205 ? false : null; } });
       [[848, 126, 939.5, 126, 939.5, 118.5, 848, 118.5], [848, 185.4, 870.5, 185.4, 870.5, 126, 848, 126], [917.5, 185.4, 939.5, 185.4, 939.5, 126, 917.5, 126], [870.5, 185.4, 917.5, 185.4, 917.5, 183.5, 870.5, 183.5], [851, 205.4, 937, 205.4, 937, 185.4, 851, 185.4]].forEach(function (c) { k.cap(c, 34, 'gravel'); }); k.parapet(B, 34, 1.4, 'gctP', 0.6); k.cornice(B, 31.4, [[0, 0], [0.3, 0.3], [0.4, 0.9], [1.3, 1.2], [1.5, 2], [1.4, 2.4], [0, 2.6]], 'gctP');
       // the south front: three great arches between pairs of columns
       k.at(894, 205.4, 0); var H = [], i; for (i = -1; i < 2; i++) H.push(k.arch(43 + i * 26.8, 9, 9.4, 13.1, 14)); [-13.4, 13.4].forEach(function (u) { var O = [], a; H.push([43 + u - 1.8, 11.6, 43 + u + 1.8, 11.6, 43 + u + 1.8, 20.6, 43 + u - 1.8, 20.6]); for (a = 0; a < 12; a++) O.push(43 + u + Math.cos(a * PI / 6) * 1.15, 25 + Math.sin(a * PI / 6) * 1.7); H.push(O); });
@@ -26,16 +26,12 @@
       [[-29, 15.6], [29, 15.6]].forEach(function (p) { [35, 38.6].forEach(function (y) { k.box(p[0], 0.36, p[1], 0.16, y, y + 0.25, 'gctP', { plain: true, under: true }); }); [-1, 1].forEach(function (d) { k.box(p[0] + d * p[1] / 2, 0.36, 0.25, 0.16, 35, 38.85, 'gctP', { plain: true }); }); });
       [-13.6, 13.6].forEach(function (x) { var R = []; for (var a = 0; a < 13; a++) R.push([x + Math.cos(a * PI / 6) * 1.9, 37 + Math.sin(a * PI / 6) * 1.7, 0.5]); k.tube(R, 0.62, 6, 'gctP'); k.box(x, 0.4, 5.4, 0.3, 34, 39.6, 'gctP', { plain: true }); });
       [-39.6, 39.6].forEach(function (x) { k.box(x, 0, 5.6, 2.4, 34, 40.8, 'gctP', { plain: true }); var R = [[x + 2.8, 40.8, 1.25], [x + 2.2, 42.3, 1.25], [x + 1.2, 43.1, 1.25], [x, 43.4, 1.25], [x - 1.2, 43.1, 1.25], [x - 2.2, 42.3, 1.25], [x - 2.8, 40.8, 1.25]]; k.poly(R, 'gctP', { n: [0, 0, 1] }); for (var a = 0; a < 6; a++) k.quad(R[a], [R[a + 1][0], R[a + 1][1], 1.25], [R[a + 1][0], R[a + 1][1], -1.2], [R[a][0], R[a][1], -1.2], 'gctP', { plain: true }); k.tube([[x - 1.5, 40.6, 1.4], [x - 1.7, 38, 1.5], [x, 35.4, 1.5], [x + 1.7, 38, 1.5], [x + 1.5, 40.6, 1.4], [x, 41.6, 1.4], [x - 1.5, 40.6, 1.4]], 0.5, 6, 'gctP'); });
-      // the clock, and the three figures over it
-      k.box(0, 1.2, 9, 2.6, 36.2, 38.6, 'gctP', { plain: true }); k.lathe(0, 0, [[0, 0], [0, 0]], 3, 'gctP');
-      disc(k, 0, 38.6 + 2, 2.75, 2.1, 'gold'); disc(k, 0, 40.6, 2.8, 1.85, 'clockface'); k.box(0, 1.4, 5.4, 2.4, 38.6, 42.9, 'gctP', { plain: true });
-      k.figure(0, 42.6, 1.6, 7.4, 'gctP', { arm: [1.55, 0.5], w: 1.45 });
-      [-1, 1].forEach(function (q) {   // the winged cape behind the middle one, and the two who lean on the clock
-        k.tube([[q * 0.9, 47.4, 1.1], [q * 2.6, 48.2, 0.9], [q * 3.7, 46.6, 0.9], [q * 3.2, 44.4, 1]], [0.6, 0.8, 0.6, 0.2], 7, 'gctP');
-        k.tube([[q * 2.9, 38.4, 1.7], [q * 3.5, 40, 1.7], [q * 4.0, 41.6, 1.75], [q * 3.9, 42.7, 1.8]], [1.25, 1.15, 1.2, 0.4], 9, 'gctP'); k.lathe(q * 3.85, 1.95, [[0, 42.4], [0.42, 42.7], [0.56, 43.2], [0.48, 43.7], [0, 44]], 9, 'gctP');
-        k.tube([[q * 3.3, 38.9, 2.1], [q * 5.0, 40.1, 2.5], [q * 6.4, 39.7, 2.5], [q * 7.3, 37.6, 2.5]], [1.15, 0.95, 0.75, 0.4], 9, 'gctP'); k.tube([[q * 4.6, 42, 2], [q * 5.8, 41.2, 2.5], [q * 5.9, 40.2, 3]], [0.45, 0.34, 0.2], 7, 'gctP'); k.tube([[q * 3.4, 42, 2.1], [q * 2.6, 42.4, 2.7], [q * 1.7, 42.9, 2.6]], [0.42, 0.32, 0.18], 7, 'gctP');
-      });
-      for (i = 0; i < 12; i++) { var ca = i * PI / 6, cs = Math.sin(ca), cc = Math.cos(ca); k.poly([[cs * 1.75 + cc * 0.08, 40.6 + cc * 1.75 - cs * 0.08, 2.86], [cs * 1.35 + cc * 0.08, 40.6 + cc * 1.35 - cs * 0.08, 2.86], [cs * 1.35 - cc * 0.08, 40.6 + cc * 1.35 + cs * 0.08, 2.86], [cs * 1.75 - cc * 0.08, 40.6 + cc * 1.75 + cs * 0.08, 2.86]], 'sash', { n: [0, 0, 1] }); }
+      // the clock over the name, in a rounded gable; three figures sit and stand on it (our own drawing of the group of 1914): plain ones from afar, the full ones near
+      var GY = function (x) { return 35.8 + Math.sqrt(Math.max(0, 93 - x * x)); }, GP = [[-8.7, 39.7, 1.1]]; for (i = 0; i <= 12; i++) { var gx = 8.7 * Math.cos(PI * i / 12); GP.push([gx, GY(gx), 1.1]); } GP = GP.slice(1); k.poly(GP, 'gctP', { n: [0, 0, 1] });
+      for (i = 0; i < 12; i++) { var ga = GP[i], gb = GP[i + 1]; k.quad([ga[0], ga[1], 1.6], [ga[0], ga[1], -1.6], [gb[0], gb[1], -1.6], [gb[0], gb[1], 1.6], 'gctP', { plain: true }); k.quad([ga[0] * 0.93, ga[1] - 0.75, 1.6], [ga[0], ga[1], 1.6], [gb[0], gb[1], 1.6], [gb[0] * 0.93, gb[1] - 0.75, 1.6], 'gctP', { plain: true }); }
+      disc(k, 0, 42.6, 2.75, 2.35, 'gold'); disc(k, 0, 42.6, 2.8, 2.05, 'clockface'); k.lathe(0, 0, [[0, 0], [0, 0]], 3, 'gctP'); k.at(894, 205.4 + 1.4, 0, 42.6); k.tube([[0, 0, 0], [0, 0, 1.3]], 2.6, 16, 'gctP'); k.at(894, 205.4, 0);
+      k.far(true); k.figure(0, 45, 1.4, 7.4, 'gctP', { arm: [1.4, 0.8], w: 1.5 }); [-1, 1].forEach(function (q) { k.tube([[q * 0.8, 46.4, 0.5], [q * 3, 48.6, 0.5], [q * 5, 48.4, 0.5]], [1.1, 0.9, 0.2], 6, 'gctP'); k.lathe(q * 4.7, 1.2, [[2.2, 42.4], [1.9, 44.4], [1, 46.8], [0.4, 47.6], [0.5, 48.4], [0, 48.9]], 8, 'gctP'); }); k.far(false);
+      for (i = 0; i < 12; i++) { var ca = i * PI / 6, cs = Math.sin(ca), cc = Math.cos(ca); k.poly([[cs * 1.95 + cc * 0.08, 42.6 + cc * 1.95 - cs * 0.08, 2.86], [cs * 1.55 + cc * 0.08, 42.6 + cc * 1.55 - cs * 0.08, 2.86], [cs * 1.55 - cc * 0.08, 42.6 + cc * 1.55 + cs * 0.08, 2.86], [cs * 1.95 - cc * 0.08, 42.6 + cc * 1.95 + cs * 0.08, 2.86]], 'sash', { n: [0, 0, 1] }); }
       // (its hands tell the game's time: below)
       // behind the cornice a ring of offices in two steps, inside it two courts, and between them the hall under its long copper roof, lower than the ring (laser scan)
       k.at(); [[852.5, 860], [928, 935.5]].forEach(function (x) { var W = [x[0], 203.6, x[1], 203.6, x[1], 121, x[0], 121]; k.prism(W, 34, 40.2, 'gctP', { plain: true, top: 'gravel' }); k.cornice(W, 39.6, [[0, 0], [0.3, 0.2], [0.6, 0.6], [0.6, 0.9], [0, 1.1]], 'gctP'); });
@@ -48,7 +44,8 @@
       k.solid(861.5, 162, 9, 41, 34, 40.4); k.solid(926.5, 162, 9, 41, 34, 40.4); k.solid(894, 191, 23.5, 8, 34, 44.4); k.solid(865.2, 162.5, 5.2, 36.5, 40, 44.4); k.solid(922.8, 162.5, 5.2, 36.5, 40, 44.4); k.solid(894, 122.4, 34, 3.6, 34, 41.2); k.solid(894, 177.8, 6, 5.8, 20, 39.4);
     },
     detail: [function (k) {
-      k.at(894, 205.4, 0); k.flood = ['#ffe2b0', 0.9, 0.35, 6, 34]; k.row(GC, 1.0, 0.98, 9, 28.4, 'gctP', { order: 1, fluted: 'gctF', n: 14 }); [-35, -18.35, -8.45, 8.45, 18.35, 35].forEach(function (x, i) { k.box(i % 5 ? x : x * 0.96, 0.9, i % 5 ? 6 : 2.8, 2.6, 7.4, 9, 'gctP', { plain: true }); });
+      k.at(894, 205.4, 0); k.flood = ['#f1ece0', 1.25, 1.0, 6, 46]; k.row(GC, 1.0, 0.98, 9, 28.4, 'gctP', { order: 1, fluted: 'gctF', n: 14 }); [-35, -18.35, -8.45, 8.45, 18.35, 35].forEach(function (x, i) { k.box(i % 5 ? x : x * 0.96, 0.9, i % 5 ? 6 : 2.8, 2.6, 7.4, 9, 'gctP', { plain: true }); });
+      k.letters('GRAND CENTRAL', 0, 37.5, 0.98, 1.25, 'gctCut', { r: 0.5 }); k.letters('TERMINAL', 0, 35.4, 0.98, 1.25, 'gctCut', { r: 0.5 }); group(k);
       k.cornice([-43, 0, 43, 0], 7.4, [[0, 0], [0.5, 0.2], [0.5, 0.7], [0, 0.9]], 'gctP', { open: true });
     }, function (k) {
       k.at(894, 205.4, 0); k.flood = null;   // the street floor under the viaduct: doors and shop windows
@@ -57,11 +54,27 @@
       for (i = -1; i < 2; i++) { k.box(i * 26.8, 0.4, 1.5, 0.8, 26.3, 28.4, 'gctP', { under: true, plain: true }); } for (i = 2; i < 7; i++) k.quad([i * 5.6 - 2.3, 3, 1.9], [i * 5.6 + 2.3, 3, 1.9], [i * 5.6 + 2.3, 4.7, 0.15], [i * 5.6 - 2.3, 4.7, 0.15], 'mwRed', { plain: true });
     }]
   });
+  S('gctCut', { kind: 0, tex: 'stucco', wall: '#5d564b', rough: 0.9, grit: 0.3 }); S('gctFig', { wall: '#978f81', jw: 0, jh: 0 }, 'gctP');
+  // the group on the gable, local to the front: the messenger with his staff before an eagle's wings, two who lean on the clock's round gable
+  function group(k) {
+    var T = function (P, R, n) { k.tube(P, R, n || 8, 'gctFig'); }, H = function (x, y, z, r) { k.lathe(x, z, [[0, y], [r * 0.75, y + r * 0.25], [r, y + r], [r * 0.92, y + r * 1.6], [0, y + r * 2.2]], 9, 'gctFig'); };
+    T([[0.5, 48.6, 1.4], [0.6, 46.9, 1.65], [0.45, 45.2, 1.5]], [0.62, 0.45, 0.3]); T([[-0.45, 48.6, 1.4], [-0.95, 47, 1.95], [-1.3, 45.3, 1.6]], [0.62, 0.45, 0.3]); T([[0, 48.2, 1.4], [0.05, 49.2, 1.45], [0.1, 50.2, 1.45], [0.05, 50.9, 1.4]], [0.72, 0.66, 0.95, 0.45], 10); T([[0.05, 50.8, 1.4], [0.05, 51.3, 1.45]], [0.3, 0.28]); H(0.05, 51.1, 1.5, 0.48);
+    k.lathe(0.05, 1.5, [[0, 51.95], [0.85, 51.9], [0.7, 52.05], [0.42, 52.4], [0, 52.55]], 10, 'gctFig'); [-1, 1].forEach(function (q) { T([[q * 0.45, 52.05, 1.4], [q * 1.05, 52.6, 1.1]], [0.2, 0.05], 5); });
+    T([[-0.85, 50.6, 1.4], [-2.1, 50.6, 1.8], [-3.2, 51.2, 2.1]], [0.38, 0.27, 0.15]); T([[0.95, 50.6, 1.4], [1.75, 49.5, 1.6], [2.1, 50.1, 2.1]], [0.38, 0.27, 0.17]); T([[2.0, 47.6, 2.1], [2.15, 51.9, 2.1]], 0.09, 6); [50.9, 51.4].forEach(function (y) { T([[1.75, y, 2.1], [2.1, y + 0.28, 2.25], [2.5, y, 2.1], [2.1, y - 0.2, 1.95]], 0.07, 4); });
+    T([[-0.7, 50.7, 0.9], [-0.9, 49, 0.6], [0.4, 47.5, 0.6], [1.5, 45.9, 0.7], [1.9, 45, 0.8]], [0.4, 0.85, 1.05, 0.95, 0.6]);
+    [-1, 1].forEach(function (q) {
+      for (var i = 0; i < 7; i++) { var f = i / 6; T([[q * 0.8, 46.8 - f * 0.5, 0.5], [q * (2.7 - f * 0.7), 49.9 - f * 2.4, 0.35], [q * (5.3 - f * 2.3), 51 - f * 3.6, 0.2]], [0.55, 0.45, 0.1], 5); }
+      T([[q * 4.5, 44.9, 1.5], [q * 4.2, 46.2, 1.5], [q * 3.85, 47.4, 1.6], [q * 3.75, 48.1, 1.65]], [1.05, 0.85, 0.95, 0.35], 10); H(q * 3.65, 48.1, 1.75, 0.5);
+      T([[q * 4.7, 44.8, 2], [q * 6.2, 45.4, 2.5], [q * 7.2, 43.6, 2.6], [q * 7.9, 42.4, 2.8]], [0.72, 0.58, 0.4, 0.2]); T([[q * 4.7, 44.5, 2.2], [q * 6.0, 44.4, 2.9], [q * 6.8, 42.6, 2.8], [q * 7.4, 41.4, 3]], [0.7, 0.55, 0.38, 0.2]);
+      T([[q * 3.1, 47.4, 1.8], [q * 2.6, 46.2, 2.3], [q * 2.7, 45.2, 2.6]], [0.36, 0.27, 0.17]); T([[q * 4.7, 47.4, 1.6], [q * 5.6, 46.3, 1.7], [q * 5.7, 45.4, 2.3]], [0.36, 0.27, 0.17]);
+      T([[q * 3.4, 44.6, 1.3], [q * 5, 44.2, 1.4], [q * 6.3, 43.2, 1.5], [q * 7.7, 41.7, 1.6]], [0.9, 1.35, 1.1, 0.4]); T([[q * 5.2, 45.4, 1], [q * 6.6, 44.4, 1], [q * 7.9, 42.4, 1.1], [q * 8.3, 41, 1.2]], [0.7, 0.9, 0.6, 0.2]);
+    });
+  }
   S('gctO', { kind: 1, bay: 3.4, fh: 3.8, w: 1.3, h: 2.1, sill: 0.9, px: 2, py: 2 }, 'gct');
   // the hands of the big clocks outside, on the game's time: Grand Central's (the same as the ones in the loft behind it, rooms/high.js) and the Presbyterian church's in 55th Street
   // (each: middle x, y, z, the way it looks, half its width, metres from which its hands are drawn)
   (function () {
-    var D = [[894, 40.6, 208.28, 0, 2, 260], [562.7, 45.8, -811.98, 0, 1.5, 200], [568.24, 45.8, -817.8, PI / 2, 1.5, 200]], G = [], last = -1;
+    var D = [[894, 42.6, 208.28, 0, 2.2, 260], [562.7, 45.8, -811.98, 0, 1.5, 200], [568.24, 45.8, -817.8, PI / 2, 1.5, 200]], G = [], last = -1;
     RP.sys.add('streetClocks', { order: 13, init: function () {
       if (G.length) return; var m = new THREE.MeshStandardMaterial({ color: 0x24211c, roughness: 0.6 }), B = [[1.12, 0.21], [1.72, 0.14]].map(function (q, i) { var b = new THREE.BoxGeometry(q[1], q[0] + 0.3, 0.05); b.translate(0, (q[0] - 0.3) / 2, 0.02 + i * 0.06); return b; });
       D.forEach(function (d) { var g = new THREE.Group(); g.position.set(d[0], d[1], d[2]); g.rotation.y = d[3]; g.scale.setScalar(d[4] / 2); B.forEach(function (b) { g.add(new THREE.Mesh(b, m)); }); g.visible = false; RP.R.scene.add(g); G.push(g); });
@@ -303,12 +316,13 @@
     }
   });
   // the low annex east of it, over the highway (1980), 8 m high: pale stone with one band of green glass under a flat roof, a lower wing towards the library (outline: the City's; its fronts simplified)
-  S('unAnx', { bay: 2.4, fh: 7.4, w: 2.2, h: 3.4, sill: 2.4, span: 0, n: 1, mw: 0.08, wall: '#c2bdb0' }, 'unGlass');
+  S('unAnx', { bay: 2.4, fh: 7.4, w: 2.2, h: 3.4, sill: 2.4, span: 0, n: 1, mw: 0.08, wall: '#c2bdb0' }, 'unGlass'); S('unAnxO', { fh: 2.25, h: 1.5, sill: 0.35 }, 'unAnx');
+  // (from x 1812.5 on it stands on columns: the highway's southbound lanes run through under it, x 1813.4 to 1822.6, and the northbound ones begin at 1828.5)
   L.add('unAnnex', { x: 1788, z: 207, near: 130, local: true, high: 9, cut: [[1780, 205.1, 2], [1756.5, 221.5, 2]], shell: function (k) {
     var A = [1758.1, 201.4, 1783.7, 201.4, 1783.7, 190.8, 1830.1, 190.9, 1828.7, 221.6, 1758.1, 221.5], B = [1740.9, 201.4, 1758.1, 201.4, 1758.1, 221.5, 1740.9, 221.5];
     // the drive runs through it: the southbound lanes between x 1812 and 1823.5, and the first of the northbound ones under its river end, on a wall between the two
     k.prism([1758.1, 201.4, 1783.7, 201.4, 1783.7, 190.8, 1810.6, 190.85, 1810.6, 221.55, 1758.1, 221.5], 0, 7.4, 'unAnx', { fl: 1, t: 0.4 }); k.prism([1824.3, 190.9, 1825.3, 190.9, 1825.3, 221.6, 1824.3, 221.6], 0, 4.9, 'marbleP', { plain: true });
-    k.prism([1810.6, 190.85, 1830.1, 190.9, 1828.7, 221.6, 1810.6, 221.55], 4.9, 7.4, 'unAnx', { plain: true, under: true }); k.prism(L.grow(A, 0.35), 7.4, 8.1, 'marbleP', { plain: true, top: 'gravel', under: true }); k.prism(B, 0, 4.2, 'marble', { plain: true }); k.prism(L.grow(B, 0.2), 4.2, 4.7, 'marbleP', { plain: true, top: 'gravel', under: true });
+    var O = [1810.6, 190.85, 1830.1, 190.9, 1828.7, 221.6, 1810.6, 221.55]; k.prism(O, 5.15, 7.4, 'unAnxO', { fl: 1, t: 0.4 }); k.prism(O, 4.9, 5.15, 'marbleP', { plain: true, under: true }); k.prism(L.grow(A, 0.35), 7.4, 8.1, 'marbleP', { plain: true, top: 'gravel', under: true }); k.prism(B, 0, 4.2, 'marble', { plain: true }); k.prism(L.grow(B, 0.2), 4.2, 4.7, 'marbleP', { plain: true, top: 'gravel', under: true });
     k.solid(1784.3, 211.5, 26.2, 10.1, 0, 8.1); k.solid(1797.1, 196.1, 13.4, 5.3, 0, 8.1); k.solid(1824.8, 206.2, 0.5, 15.4, 0, 4.9); k.solid(1820.1, 206.2, 9.5, 15.4, 4.9, 8.1); k.solid(1749.5, 211.5, 8.6, 10.1, 0, 4.7); }, detail: function () { } });
   S('unGrand', { kind: 1, bay: 3.2, fh: 20, w: 2.6, h: 18, sill: 0.6, n: 1, dep: 0.5, px: 1, py: 8, fr: 0.08, span: 0, tex: 'stucco', wall: '#dcd7cb', mu: '#8d9690', bl: 0, lit: 2, e: 0.8, gl: '#cfe6dd' });
 
