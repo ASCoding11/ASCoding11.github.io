@@ -205,7 +205,7 @@ has seen for `TB.lonely` (30) seconds is looked for by the two nearest who are n
 `lone` in `js/bots.js`); the record and the last screen show the badge the next rank gives (`gives`,
 `js/record.js`), and a match in which you neither brought anybody down nor fell says that it does not count; "Nobody
 is in room ... yet" goes when somebody comes (`aloneNote`); the room's buttons stay at the bottom of a low window
-(on a touch screen its choices are 40 px high, 34 sideways, where the game's name makes room for who is in it;
+(on a touch screen its choices are 40 px high, and sideways the game's name makes room for who is in it;
 `phone.js warzone`); a phone always has the Hit button, and Controls lists its buttons instead of keys there
 (`keyRows` in `js/main.js`, in the campaign too). "Under fire" (`EN.firedT`) is on only while shots come at you. In
 1v1 and 2v2 you come back at the nearer half of the safe places. On a phone the list of who fell stands under the
