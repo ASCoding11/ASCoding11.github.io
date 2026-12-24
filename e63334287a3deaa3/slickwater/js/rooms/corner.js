@@ -55,7 +55,7 @@
     var o = KIND[k], n = dice(q[0], q[1]);
     RP.Rooms.add({ id: k + i, pack: k, at: { x: q[0], z: q[1], yaw: q[2] }, corner: true, w: k === 'grocer' || k === 'pharmacy' ? 5.6 : 5,   // (w: its front, known before its pack is)
       rob: { clerk: { kind: 'guest', name: o.who, body: BODY[(n >>> 4) % BODY.length] }, till: { cash: o.till }, snack: o.snack, heal: o.heal, meal: o.meal, enjoy: o.enjoy, hey: o.hey, plea: o.plea, bell: 7, staff: o.staff,
-        things: { tips: { cash: [6, 24], sec: 0.7, label: 'Take the tip jar' }, box: { cash: [140, 360], sec: 1.6, label: 'Take the cash box' } } },
+        things: { tips: { cash: [10, 25], sec: 0.7, label: 'Take the tip jar' }, box: { cash: [140, 360], sec: 1.6, label: 'Take the cash box' } } },
       use: function (r) { sign(r); chair(r); }, leave: function (r) { RP.Use.del(r.id + '.chair'); } });
   });
 })();
