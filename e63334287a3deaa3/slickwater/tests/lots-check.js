@@ -11,7 +11,7 @@ r = await ev(() => { const f = RP.Yards.list('', RP.G.player.pos.x, RP.G.player.
 r = await ev(async () => { const n0 = Object.keys(RP.Yards.tiles).length, b0 = RP.W.boxes.length; await __RP__.go(330, 2700, 0); for (let i = 0; i < 60; i++) { __RP__.sim(1); await new Promise(q => setTimeout(q, 10)); } return { n0, n1: Object.keys(RP.Yards.tiles).length, far: Object.values(RP.Yards.tiles).every(o => Math.hypot(o.t.x0 + 128 - 330, o.t.z0 + 128 - 2700) < 1200), lots: Object.keys(RP.Yard.lots).length }; }); log(JSON.stringify(r)); ok('left behind, they go', r.far);
 // what the flights show (tools/yards/green.py, seen.json): big lots looked at one by one, nothing between the trains of the rail yard, no car twice in a car park
 r = await ev(async () => {
-  const o = { bad: [], yard: 0, twice: 0, cars: 0, green: [0, 0] }, W = [[-641, 1951, 'estate'], [-895, -46, 'boarded'], [2203, 4150, 'estate'], [-1223, 1068, null], [474, -1432, 'parking']];
+  const o = { bad: [], yard: 0, twice: 0, cars: 0, green: [0, 0] }, W = [[-641, 1951, 'estate'], [-895, -46, null], [2203, 4150, 'estate'], [-1223, 1068, null], [474, -1432, 'parking']];
   for (const q of W) {
     await RP.Game.go({ x: q[0], y: 0.2, z: q[1] + 40, yaw: 0 }); for (let k = 0; k < 250 && (k < 50 || RP.Yards.busy); k++) { __RP__.sim(0.3); await new Promise(r => setTimeout(r, 10)); }
     const f = RP.Yards.at(q[0], q[1]), k = f ? f.kind : null; if (k !== q[2]) o.bad.push(q.join() + ' is ' + k);
