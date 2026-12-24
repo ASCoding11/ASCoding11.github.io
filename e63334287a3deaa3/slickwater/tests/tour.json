@@ -868,5 +868,12 @@
 {"area": "midtown west", "name": "The music hall's corner", "at": [272, 2, -388, 28, 20]},
 {"area": "midtown east", "name": "Rockefeller Center from Fifth", "at": [578, 2, -364, 270, 16]},
 {"area": "downtown", "name": "The merry-go-round on Brooklyn's shore", "at": [2330, 4, 5420, 125, 3]},
+{"area": "eastside", "name": "The pink granite house on East 43rd Street", "at": [1490, 1.8, 156, 355, 14, 80]},
+{"area": "eastside", "name": "The Bahamas' porch on East 46th Street", "at": [1339, 1.8, -86, 0, 8, 75]},
+{"area": "eastside", "name": "The Beekman Tower from First Avenue", "at": [1690, 1.8, -300, 340, 24, 95]},
+{"area": "eastside", "name": "The Beekman Tower's arches on 49th Street", "at": [1676, 1.8, -326, 0, 14, 65]},
+{"area": "eastside", "name": "The red side of 135 East 36th Street", "at": [1052, 1.8, 716, 335, 22, 70]},
+{"area": "eastside", "name": "The doorway of 34 Gramercy Park East", "at": [1118, 1.8, 1971, 90, 6, 60]},
+{"area": "eastside", "name": "160 East 48th Street from Third Avenue", "at": [1212, 1.8, -245, 235, 20, 85]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
