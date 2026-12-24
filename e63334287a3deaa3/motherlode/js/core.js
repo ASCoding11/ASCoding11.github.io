@@ -699,18 +699,23 @@
     core.starMult = starMult; core.starVal = starVal;
     core.starGainMult = function () { return starMult(core.starsFor()) / starMult(); };   // cashing in multiplies income by this
     core.starReady = function () { return core.canPrestige() && core.starGainMult() >= (S.stars || S.stats.prest ? D.STAR_READY : D.STAR_FIRST); };
+    core.backMins = function () { var n = S.mines.reduce(function (t, M) { return t + (M.open ? M.shafts.length : 0); }, 0); return D.BACK.filter(function (b) { return n <= b[0]; })[0][1]; };
     // Run earnings at which the next Star is earned, and how far along this run is toward it (0..1).
     core.nextStar = function () {
       var n = Math.max(S.stars - S.starOff, starsAt(S.starEarn)), lo = earnFor(n), hi = earnFor(n + 1);
       return { at: hi, left: Math.max(0, hi - S.starEarn), p: hi > lo ? Math.max(0, Math.min(1, (S.starEarn - lo) / (hi - lo))) : 0 };
     };
+    // From the first cash-in on, Shaft 1 and the lift of Sunny Hollow run by themselves at the start of every run (their two
+    // people come along), so a new run never begins with everything to do by hand. Only the minecart waits for a driver.
+    function freeCrew() { S.mines[0].shafts[0].mgr = true; S.mines[0].lift.boss = true; }
+    if (S.stats.prest > 0) freeCrew();             // a save from before December 2026 may be in the middle of a run without them
     core.headCash = function () { var l = powL('head'); return l ? D.POWERS.head.cash[l - 1] : 0; };
     core.prestige = function () {
       var gain = core.starsFor(); if (gain < D.STAR.min) return 0;
       var before = starMult();
       S.stars += gain; S.cash = core.headCash(); S.runEarn = 0; S.cur = 0; S.oldRun = 0; S.stats.prest++;
       S.mines = D.MINES.map(function (_, m) { return newMine(m === 0); });
-      applyCrew(0);
+      freeCrew(); applyCrew(0); ring = []; ringT = ringAcc = 0;   // the counter starts at $0/s with the new run
       emit({ k: 'prestige', gain: gain, from: before, to: starMult(), head: S.cash });
       return gain;
     };
@@ -721,9 +726,11 @@
     core.powerLevels = function () { var t = 0; for (var id in D.POWERS) t += powL(id); return t; };
     core.buyPower = function (id) {
       var c = core.powerCost(id); if (!c || starsLeft() < c) return false;
+      var head = core.headCash();
       S.pow[id] = powL(id) + 1;
+      S.cash += core.headCash() - head;            // Head Start pays the run that is going on too: what the new level adds
       if (id === 'crew') S.mines.forEach(function (M, m) { applyCrew(m); });   // they come back to work straight away
-      emit({ k: 'power', id: id, L: S.pow[id], cost: c });
+      emit({ k: 'power', id: id, L: S.pow[id], cost: c, cash: core.headCash() - head });
       return true;
     };
     core.crewShafts = crewShafts; core.gearMult = gearMult; core.moverMult = moverMult; core.dealMult = dealMult;

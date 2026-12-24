@@ -19,13 +19,20 @@ function run(c, secs, inp) { for (let i = 0, n = Math.round(secs / 0.1); i < n; 
 function put(c, x, z) { c.S.p.x = x; c.S.p.z = z; c.S.p.vx = c.S.p.vz = 0; }
 function open(c, ids) { ids.forEach(id => { c.S.pads[id] = { lv: 1, paid: 0 }; }); c.load(c.save()); }
 
-// ---- the test bot: walks where core.goal() points, around the buildings (shortest path over their corners)
+// ---- the test bot: walks where core.goal() points, around the buildings (shortest path over their corners), and on a pad it can
+// pay for it presses the button half a second after it stopped there
 function segBox(ax, az, bx, bz, r) {
   let t0 = 0, t1 = 1; const dx = bx - ax, dz = bz - az, p = [-dx, dx, -dz, dz], q = [ax - r[0], r[1] - ax, az - r[2], r[3] - az];
   for (let i = 0; i < 4; i++) { if (p[i] === 0) { if (q[i] < 0) return false; } else { const t = q[i] / p[i]; if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; } } }
   return t1 > t0 + 1e-9;
 }
+// the river has one bridge you can cross (D.FAR.walk): the way to the other side goes over it
+function overRiver(ax, az, bx, bz) {
+  const W = D.FAR.walk, x = (W[0] + W[1]) / 2, side = z => z < W[2] ? 0 : z > W[3] ? 2 : 1, a = side(az), b = side(bz), mouth = s => [x, s ? W[3] + 0.6 : W[2] - 0.5];
+  if (a === b) return null; if (a === 1) return mouth(b); return Math.hypot(ax - mouth(a)[0], az - mouth(a)[1]) > 0.6 ? mouth(a) : b === 1 ? [x, bz] : mouth(b);
+}
 function steer(c, ax, az, bx, bz) {
+  const over = overRiver(ax, az, bx, bz); if (over) { bx = over[0]; bz = over[1]; if (Math.abs(ax - bx) < 1.1) return over; }
   const boxes = c.solids().map(b => [b[0] - 0.55, b[1] + 0.55, b[2] - 0.55, b[3] + 0.55]);
   const clear = (x1, z1, x2, z2) => !boxes.some(r => segBox(x1, z1, x2, z2, r));
   if (clear(ax, az, bx, bz)) return [bx, bz];
@@ -52,6 +59,7 @@ function bot(c, secs, onEv) {
       const dx = tx - P().x, dz = tz - P().z, d = Math.hypot(dx, dz);
       if (d > stop) { mx = dx / d; mz = dz / d; if (d < 1 && !far) { mx *= d; mz *= d; } }
     }
+    if (g.kind === 'pad' && g.here && !c.pouring() && !c.small(g.id)) { c._pr = (c._pr || 0) + 0.1; if (c._pr >= 0.45) { c._pr = 0; c.putIn(); } } else c._pr = 0;
     c.step(0.1, { mx, mz }); t += 0.1;
     if (onEv) c.ev.forEach(e => onEv(e, t));
     c.ev.length = 0;
@@ -100,6 +108,17 @@ function boatHands(c) {
   const h = c._r = c._r || {}, i = c.boat.wish().findIndex(p => p.got < p.of), p = c.boat.wish()[i]; if (!p) return null; const id = c.boat.got() + '/' + i; if (h.n !== id) { h.n = id; h.to = h.w = 0; }
   return fetchHands(c, h, { k: p.k, job: p.sp ? 'wood' : p.k, sp: p.sp, got: p.got, of: p.of }, D.BOAT.drop);
 }
+// over the river: a log run when there is one, fell what has grown, plant again (which: 0 quick, 1 big, 2 sleepy); null when there is nothing to do
+function farHands(c, which) {
+  const V = c.river, F = D.FAR, P = c.S.p, r = V.running(), x = F.run.x; if (!V.open()) return null;
+  if (r) {   // under the next thing to catch, out of the way of a duck, between two that come together
+    const on = r.list.filter(q => q.st === 1 && q.x > P.x - 0.6).sort((a, b) => a.x - b.x), q = on.find(q => q.k !== 'duck'), to = q ? F.run.lanes[q.to] : 14.6, two = q && on.find(o => o !== q && o.k !== 'duck' && Math.abs(o.t - q.t) < 0.01), z = two ? (to + F.run.lanes[two.to]) / 2 : to;
+    const d = z - P.z; if (Math.abs(P.x - x) > 0.5 || P.z > 17) return walkTo(c, [x, z], 0.1); return { mx: 0, mz: Math.abs(d) < 0.08 ? 0 : Math.max(-1, Math.min(1, d * 3)) };
+  }
+  if (V.canRun()) { if (V.atRun()) V.start(); return walkTo(c, F.run.at, 1); }
+  for (let i = 0; i < F.plots.length; i++) { const q = V.plot(i); if (q && q.left > 0) continue; const w = walkTo(c, [F.plots[i][0] + 0.4, F.plots[i][1] - 1.5], 0.4); if (!q && V.at() === i) V.plant(i, typeof which === 'function' ? which(i) : which || 0); return w; }
+  return null;
+}
 function walkTo(c, p, stop) { const P = c.S.p, w = steer(c, P.x, P.z, p[0], p[1]), far = w[0] !== p[0] || w[1] !== p[1], dx = w[0] - P.x, dz = w[1] - P.z, m = Math.hypot(dx, dz); if (!far && m <= stop) return { mx: 0, mz: 0 }; const k = !far && m < 1 ? 1 : 1 / (m || 1); return { mx: dx * k, mz: dz * k }; }
 // fetch what `now` asks for and carry it to `drop`
 function fetchHands(c, h, now, drop, only) {
@@ -133,7 +152,7 @@ test('the map: pads, zones and trees sit where they can be reached and do not ov
   D.PADS.forEach(p => p.req.forEach(r => assert.ok(r === '@sold' || ids[r], p.id + ' needs unknown ' + r)));
   // open everything, then every pad and zone is walkable
   D.PADS.forEach(p => { c.S.pads[p.id] = { lv: 1, paid: 0 }; });
-  D.PADS.forEach(p => { assert.ok(c.walkable(p.x, p.z), 'pad ' + p.id + ' walkable'); const r = D.AREAS.find(a => a.id === p.a).rect; assert.ok(p.x > r[0] && p.x < r[1] && p.z > r[2] && p.z < r[3], p.id + ' in its area'); });
+  D.PADS.forEach(p => { assert.ok(c.walkable(p.x, p.z), 'pad ' + p.id + ' walkable'); const r = c.AREA[p.a].rect; assert.ok(p.x > r[0] && p.x < r[1] && p.z > r[2] && p.z < r[3], p.id + ' in its area'); });
   const zones = [];
   for (const k in D.STATIONS) zones.push(D.STATIONS[k].in, D.STATIONS[k].out);
   zones.push(D.MARKET.sell, D.MARKET.cash, D.LEGACY.zone, D.HALL.door);
@@ -227,36 +246,40 @@ test('the workshop turns planks into furniture worth 3x a plank', () => {
 });
 
 // ---------------------------------------------------------------- pads
-test('pads: stand still to pay; walking across costs nothing; part payments stay; full pays build it', () => {
+test('pads never take money by themselves: standing or walking there is free; the button puts in what is missing, or all you have; what is in stays', () => {
   const c = fresh(); c.S.stats.sold = 1; const p = c.PAD.trees1;
   c.S.cash = 100;
   // run across at full speed
   put(c, p.x - 3, p.z); c.S.p.vx = c.moveSpeed(); run(c, 1, { mx: 1, mz: 0 });
   assert.ok(c.S.p.x > p.x + D.PADR, 'went past'); assert.strictEqual(c.S.cash, 100, 'walking over a pad is free');
-  // stop on it with too little money: what you have goes in and stays
-  c.S.cash = 5; put(c, p.x, p.z); run(c, 2);
-  assert.strictEqual(c.S.cash, 0); near(c.S.pads.trees1.paid, 5); assert.ok(!c.padDone('trees1'));
-  put(c, 0, 5); run(c, 0.5); c.S.cash = 100; put(c, p.x, p.z);
+  // stand on it, with too little money or with enough: nothing happens until the button is pressed
+  c.S.cash = 5; put(c, p.x, p.z); run(c, 30); assert.strictEqual(c.S.cash, 5, 'too little: still yours'); c.S.cash = 100; run(c, 30); assert.strictEqual(c.S.cash, 100, 'enough: still yours'); assert.ok(!c.padDone('trees1'));
+  c.S.cash = 5; near(c.putIn(), 5); assert.strictEqual(c.putIn(), 0, 'one press at a time'); run(c, 1);
+  assert.strictEqual(c.S.cash, 0); near(c.S.pads.trees1.paid, 5); assert.ok(!c.padDone('trees1')); const k = fresh(); k.load(JSON.parse(JSON.stringify(c.save()))); near(k.S.pads.trees1.paid, 5, 1e-6, 'and a save keeps it');
+  put(c, 0, 5); run(c, 0.5); c.S.cash = 100; assert.strictEqual(c.putIn(), 0, 'not from somewhere else'); put(c, p.x, p.z); run(c, 2); assert.strictEqual(c.S.cash, 100); near(c.putIn(), p.c - 5); c.step(0.1, null); put(c, 0, 5);   // pressed, and off you run: it is bought all the same
   let unlocked = null; for (let i = 0; i < 30; i++) { c.step(0.1, null); c.ev.forEach(e => { if (e.e === 'unlock') unlocked = e.pad; }); c.ev.length = 0; }
   assert.strictEqual(unlocked, 'trees1'); near(c.S.cash, 100 - (p.c - 5)); assert.ok(c.padDone('trees1'));
   run(c, 2); assert.ok(D.TREES.some((t, i) => t.req === 'trees1' && c.S.trees[i].st === 0), 'new trees grew');
 });
 
-test('upgrade pads level up once per visit and grow in price', () => {
+test('upgrade pads grow in price; the button buys level after level, no stepping off', () => {
   const c = fresh(); c.S.stats.sold = 1; const p = c.PAD.pack;
-  c.S.cash = 1e6; put(c, p.x, p.z); run(c, 5);
-  assert.strictEqual(c.padLv('pack'), 1, 'one level, then step off and on again');
+  c.S.cash = 100; put(c, p.x, p.z); run(c, 5); assert.strictEqual(c.padLv('pack'), 0); assert.ok(c.putIn() > 0); run(c, 1);
+  assert.strictEqual(c.padLv('pack'), 1);
   const cap1 = c.stackCap(); assert.strictEqual(cap1, D.PLAYER.cap + D.PLAYER.capPer);
-  put(c, 0, 5); run(c, 0.3); put(c, p.x, p.z); run(c, 3);
+  run(c, 5); assert.strictEqual(c.padLv('pack'), 1, 'one press, one level'); assert.ok(c.putIn() > 0); run(c, 1);
   assert.strictEqual(c.padLv('pack'), 2);
   assert.strictEqual(c.padCost('pack'), Math.ceil(p.c * Math.pow(p.g, 2)));
   c.S.pads.pack.lv = p.max; assert.ok(!c.padVisible(p) && c.padCost('pack') === Infinity, 'maxed pads go away');
 });
 
-test('pads: nothing is taken until you have stood still for a second; going round and round on one is free', () => {
+test('pads: small change, a level under 5% of your cash, is bought by standing still: after a second, then about three a second, and it stops by itself', () => {
   const c = fresh(); c.S.stats.sold = 1; const p = c.PAD.pack; c.S.cash = 1e6; put(c, p.x, p.z);
   run(c, 0.8); assert.strictEqual(c.S.cash, 1e6, 'not yet'); assert.ok(c.padWait() > 0.5 && c.padWait() < 1, 'and the price shows how far the second is: ' + c.padWait());
-  run(c, 0.7); assert.ok(c.S.cash < 1e6, 'now'); assert.strictEqual(c.padWait(), -1);
+  run(c, 0.7); assert.ok(c.S.cash < 1e6, 'now'); assert.strictEqual(c.padWait(), -1); const l0 = c.padLv('pack'); run(c, 2); assert.ok(c.padLv('pack') - l0 >= 4 && c.padLv('pack') - l0 <= 8, (c.padLv('pack') - l0) + ' levels in 2 s');
+  // however long you rest there: no level ever cost more than a twentieth, and the last one is left to the button
+  const q = fresh(); q.S.stats.sold = 1; q.S.pads.jack1 = { lv: 1, paid: 0 }; q.S.cash = 5e4; put(q, c.PAD.price.x, c.PAD.price.z); let was = q.S.cash, lv = 0; for (let i = 0; i < 6000; i++) { q.S.counter = 0; q.step(0.1, null); q.ev.length = 0; if (q.padLv('price') > lv) { assert.ok(was - q.S.cash <= was * D.PAY.share * 1.001, lv + ': ' + was + ' to ' + q.S.cash); lv = q.padLv('price'); was = q.S.cash; } }
+  assert.ok(lv >= 3 && q.S.cash > 5e4 * 0.85 && q.padLeft('price') > q.S.cash * D.PAY.share && q.padLeft('price') < q.S.cash, lv + ' levels, ' + q.S.cash + ' left, next ' + q.padLeft('price'));
   const d = fresh(); d.S.stats.sold = 1; d.S.cash = 1e6; put(d, p.x, p.z);
   for (let i = 0; i < 100; i++) { const a = i * 0.7; d.step(0.1, { mx: Math.cos(a) * 0.5, mz: Math.sin(a) * 0.5 }); d.ev.length = 0; } assert.ok(Math.abs(d.S.p.x - p.x) < D.PADR && Math.abs(d.S.p.z - p.z) < D.PADR, 'still on it'); assert.strictEqual(d.S.cash, 1e6);
 });
@@ -1075,6 +1098,80 @@ test('big orders: one is always finished within a visit, however far off the nex
   c.S.run = 1e12; c.doLegacy(); assert.strictEqual(c.S.ord, null, 'a new camp begins again');
 });
 
+// a camp with everything as far as the bridge and the log run
+function farCamp() { const c = fresh(); c.S.stats.sold = 1; c.S.tut = 6; open(c, ['trees1', 'jack1', 'carry', 'cashier', 'sawyer', 'forest', 'jack2', 'workshop', 'hills', 'cherry', 'bridge', 'logrun']); c.S.inc = 1000; c.S.incT = D.INC; return c; }
+
+test('big orders: once the hills are open two shops ask, and the one that was next anyway is what doing nothing gets you', () => {
+  const plain = fresh(); open(plain, ['trees1', 'forest', 'workshop']); plain.step(0.1, null); plain.S.ord.got = plain.S.ord.n; plain.S.ord.t = 200; plain.step(0.1, null); assert.strictEqual(plain.orderPick(), null, 'one shop before the hills');
+  const next = (c, a, f) => { c.S.ord.a = a; c.S.ord.f = f; c.S.ord.got = c.S.ord.n; c.S.ord.t = 239.9; c.ev.length = 0; c.step(0.1, null); return c.orderPick(); }, seen = {}, c = farCamp(); c.step(0.1, null);
+  for (let i = 0; i < 12; i++) {
+    const w = c.S.ord.r == null ? c.S.ord.w : c.S.ord.r, p = next(c, 200, 100); assert.ok(p && p.a === c.S.ord && p.b.w !== p.a.w && D.ORDER.who[p.b.w], 'two different shops');
+    assert.ok(c.ev.some(e => e.e === 'orderPick' && e.a === p.a.w && e.b === p.b.w)); assert.strictEqual(p.a.w, (w + 1) % D.ORDER.who.length, 'the shops still take turns'); near(p.a.pay, c.cashFor(D.ORDER.pay), p.a.pay * 0.02);
+    seen[(p.b.k || 'any') + (p.b.secs ? ' fast' : p.b.n > p.a.n * 2 ? ' big' : '')] = 1; assert.ok(p.b.pay > p.a.pay, 'the harder one pays more');
+    if (i % 2) assert.ok(c.orderChoose(true)); }
+  assert.deepStrictEqual(Object.keys(seen).sort(), ['any big', 'any fast', 'furn', 'plank'], 'four sorts take turns');
+  // time runs out: the first one stands, nothing is lost
+  next(c, 200, 100); const a = JSON.stringify([c.S.ord.w, c.S.ord.n, c.S.ord.pay]); c.S.ord.got = 0; for (let t = 0; t < D.ORDER.pick + 1; t++) for (let k = 0; k < 10; k++) c.step(0.1, null); assert.strictEqual(c.orderPick(), null); assert.strictEqual(JSON.stringify([c.S.ord.w, c.S.ord.n, c.S.ord.pay]), a); assert.ok(!c.orderChoose(true));
+  // a camp that sells hardly any furniture is never asked for a hundred chairs
+  const few = farCamp(); few.step(0.1, null); for (let i = 0; i < 9; i++) { const p = next(few, 100, 2); assert.notStrictEqual(p.b.k, 'furn'); }
+});
+
+test('big orders: only what was asked for counts, a rush pays less when late, friends pay more and put up a sign; all of it is saved', () => {
+  const c = farCamp(); c.step(0.1, null); const set = o => { c.S.ord = Object.assign({ w: 2, n: 50, got: 0, t: 0, pay: 1000, a: 0, f: 0 }, o); }, sold = () => [c.S.ord.a, c.S.ord.f || 0, c.S.ord.got];
+  c.S.shops = []; put(c, -2, 11); set({ k: 'furn' }); run(c, 120); let [a, f, got] = sold(); assert.ok(a > 0); assert.strictEqual(got, f, 'chairs only'); set({ k: 'plank' }); run(c, 60); [a, f, got] = sold(); assert.strictEqual(got, a - f, 'planks only');
+  // what is sold before you choose counts for either
+  set({ a: 9, f: 4, got: 9, alt: { w: 5, n: 60, pay: 2000, k: 'plank' } }); assert.ok(c.orderChoose(true)); assert.deepStrictEqual([c.S.ord.w, c.S.ord.n, c.S.ord.got, c.S.ord.pay], [5, 60, 5, 2000]);
+  set({ secs: 200, late: 400, t: 199 }); assert.strictEqual(c.orderPay(), 1000); c.S.ord.t = 201; assert.strictEqual(c.orderPay(), 400, 'late');
+  set({}); c.S.shops = [0, 0, 4]; assert.strictEqual(c.orderPay(), 1200); c.S.shops[2] = 99; assert.strictEqual(c.orderPay(), 1000 * (1 + D.ORDER.loyal * D.ORDER.most), 'never more than that');
+  const signs = []; c.S.shops = []; for (let i = 0; i < 18; i++) { set({ got: 50 }); c.ev.length = 0; c.step(0.01, null); const e = c.ev.find(q => q.e === 'order'); assert.strictEqual(e.w, 2); if (e.sign) signs.push([c.S.shops[2], e.sign]); } assert.deepStrictEqual(signs, D.ORDER.signs.map((n, i) => [n, i + 1])); assert.strictEqual(c.shopSign(2), 3); assert.strictEqual(c.shopSign(0), 0);
+  set({ k: 'furn', secs: 200, late: 300, r: 1, alt: { w: 5, n: 60, pay: 2000, k: 'plank' } }); const o = JSON.parse(JSON.stringify(c.save())), d = make(); d.load(o); assert.deepStrictEqual([d.S.ord.k, d.S.ord.secs, d.S.ord.late, d.S.ord.r, d.S.ord.alt], ['furn', 200, 300, 1, { w: 5, n: 60, pay: 2000, k: 'plank' }]); assert.deepStrictEqual(d.S.shops, c.S.shops.map(n => n || 0));
+  o.ord = { w: 1, n: 30, got: 2, t: 5, pay: 10, k: 'gold', secs: 'x', alt: { w: 77, n: 5 } }; o.shops = ['x', -4, 2.7, null]; const e = make(); e.load(o); assert.ok(!e.S.ord.k && !e.S.ord.secs && !e.S.ord.alt); assert.deepStrictEqual(e.S.shops.slice(0, 4), [0, 0, 2, 0]);
+  const shops = c.S.shops.slice(); c.S.run = 1e12; c.doLegacy(); assert.deepStrictEqual(c.S.shops, shops, 'your friends stay in a new camp');
+});
+
+test('over the river: the bridge leads there and nowhere else, and only you use it', () => {
+  const c = farCamp(), F = D.FAR, W = F.walk; assert.ok(c.walkable(F.run.x, 14.5) && c.walkable(27, 18.5)); [[30, 14.5], [36, 14.5], [27, 15.5], [17, 20], [42, 20], [27, 24.5]].forEach(p => assert.ok(!c.walkable(p[0], p[1]), 'the river and the fence: ' + p));
+  let t = 0; put(c, 10, 9); while (Math.hypot(c.S.p.x - 21.8, c.S.p.z - 18.6) > 0.8 && t < 60) { c.step(0.1, walkTo(c, [21.8, 18.6], 0.3)); t += 0.1; } assert.ok(t < 25, 'across the bridge in ' + t.toFixed(0) + ' s'); while (Math.hypot(c.S.p.x - 10, c.S.p.z - 9) > 0.8 && t < 90) { c.step(0.1, walkTo(c, [10, 9], 0.3)); t += 0.1; } assert.ok(t < 50, 'and back');
+  const no = fresh(); open(no, ['trees1', 'forest', 'workshop', 'hills', 'cherry']); assert.ok(!no.walkable(F.run.x, 14.5) && !no.walkable(27, 18.5)); assert.ok(no.padVisible(no.PAD.bridge) && !no.padVisible(no.PAD.logrun), 'one after the other');
+  assert.ok(F.plots.every(p => p[0] - 1.8 > F.rect[0] && p[0] + 1.8 < F.rect[1] && p[1] + 1.8 < F.rect[3] + 0.1), 'plots inside the fence'); assert.ok(F.plots.every(p => Math.hypot(p[0] - F.run.at[0], p[1] - F.run.at[1]) > F.near * 1.3), 'never at a plot and at the bell'); assert.ok(W[0] < F.run.x && W[1] > F.run.x);
+  // everything built stays in a new camp, once its Oak Forest is open
+  c.river.plant(0, 1); c.S.far.lv = 7; c.S.run = 1e12; c.doLegacy(); assert.ok(c.padDone('bridge') && c.padDone('logrun') && !c.river.open()); assert.strictEqual(c.S.far.lv, 7); assert.ok(c.S.far.p[0]); open(c, ['trees1', 'forest']); assert.ok(c.river.open() && c.river.runs());
+});
+
+test('giant trees: pick a seed, it grows (away too), a dozen swings bring it down; 24 kinds, a new one at once and then less and less often', () => {
+  const c = farCamp(), F = D.FAR, V = c.river; assert.strictEqual(V.all, 24); assert.strictEqual(F.trees.length, V.all); assert.ok(new Set(F.trees).size === 24 && !V.ripe() && V.empty() === 3);
+  put(c, F.plots[0][0], F.plots[0][1] - 1.7); c.step(0.1, null); assert.strictEqual(V.at(), 0); const cash = c.S.cash; assert.ok(V.plant(0, 0) && !V.plant(0, 1) && !V.plant(1, 9) && !V.plant(7, 0)); assert.strictEqual(c.S.cash, cash, 'seeds are free'); assert.strictEqual(V.at(), -1);
+  run(c, 10); assert.ok(V.plot(0).left < 231 && V.plot(0).left > 228); c.touch(1e12); c.offline(1e12 + 100e3); assert.ok(V.plot(0).left < 131, 'it grows while you are away'); const s = JSON.parse(JSON.stringify(c.save())), d = make(); d.load(s); assert.deepStrictEqual(d.S.far, c.S.far);
+  c.S.far.p[0][2] = 0; const before = c.S.cash, evs = []; let t = 0; while (c.S.far.p[0] && t < 30) { c.step(0.05, null); c.ev.forEach(e => { if (/ghit|giant/.test(e.e)) evs.push(e); }); c.ev.length = 0; t += 0.05; }
+  assert.strictEqual(evs.filter(e => e.e === 'ghit').length, F.hits); const g = evs[evs.length - 1]; assert.ok(g.e === 'giant' && g.fresh && g.look === 0 && g.seen === 1); assert.ok(t < 8, 'felled in ' + t.toFixed(1) + ' s'); near(g.pay, c.cashFor(F.seeds[0].sec), g.pay * 0.2); assert.ok(c.S.cash >= before + g.pay * 0.99);
+  // the axe you have changes how fast, never how many; and it does not matter how full your arms are
+  c.S.pads.axe = { lv: 15, paid: 0 }; c.S.p.stack = []; while (c.S.p.stack.length < c.stackCap()) c.S.p.stack.push(['log', 1]); V.plant(0, 0); c.S.far.p[0][2] = 0; let h = 0; for (let i = 0; i < 300 && c.S.far.p[0]; i++) { c.step(0.05, null); h += c.ev.filter(e => e.e === 'ghit').length; c.ev.length = 0; } assert.strictEqual(h, F.hits);
+  // every seed: which plantings bring a new kind
+  const e = farCamp(), at = [[], [], []]; for (let n = 1; n <= 120; n++) for (let k = 0; k < 3; k++) { const nx = e.river.next(k), was = e.S.far.seen; e.S.far.p = [0, 0, 0]; assert.ok(e.river.plant(k, k)); const look = e.river.plot(k).look; assert.strictEqual(Math.floor(look / 8), k); if (!(was & (1 << look))) { at[k].push(n); assert.strictEqual(nx, 1, 'it said so'); } e.S.far.seen |= 1 << look; }
+  at.forEach((a, k) => assert.deepStrictEqual(a, F.seeds[k].at)); assert.ok(F.seeds.every(q => q.at.length === F.kinds)); assert.strictEqual(e.river.seen(), 24); assert.strictEqual(e.river.next(0), 0);
+  [null, 5, 'x', [], { p: 'x', n: 4, seen: -1, lv: NaN, w: 1e99 }, { p: [[9, 0, 5], [0, 99, 5], [1, 2, 'x']], n: [1, 'a'], seen: 1e30, w: -5 }].forEach(b => { s.far = b; const q = make(); q.load(s); q.step(0.1, null); q.river.plant(0, 0); run(q, 2); assert.ok(isFinite(q.S.cash) && q.river.seen() >= 0 && q.river.wait() <= F.run.every); });
+});
+
+test('the log run: catch by standing in the way, it pays for what you caught, something new after so many good ones, and nothing to lose', () => {
+  const c = farCamp(), F = D.FAR.run, V = c.river; assert.ok(V.canRun()); put(c, F.at[0], F.at[1]); assert.ok(V.atRun());
+  const go = hands => { c.S.far.w = 0; put(c, F.x, 14.6); assert.ok(V.start() && !V.start()); let t = 0, end = null; while (V.running() && t < 90) { c.step(0.05, hands ? farHands(c, 0) : (put(c, 0, 9), null)); c.ev.forEach(e => { if (e.e === 'runEnd') end = e; }); c.ev.length = 0; t += 0.05; } assert.ok(t < 60 && end, 'over in ' + t.toFixed(0) + ' s'); return end; };
+  const r = go(true); assert.ok(r.got >= r.of * 0.9 && r.good, r.got + ' of ' + r.of); near(r.pay, c.cashFor(F.sec) * Math.min(1, r.got / r.of), r.pay * 0.1); assert.strictEqual(c.S.far.lv, 1); assert.ok(!V.canRun() && V.wait() > F.every - 2);
+  const none = go(false); assert.ok(!none.good && none.got === 0 && none.pay === 0); assert.strictEqual(c.S.far.lv, 1, 'a bad one costs nothing');
+  // every level can be done well by a test player who knows the rule of that level
+  F.levels.forEach((L, i) => { c.S.far.lv = L.from; const e = go(true); assert.ok(e.got / e.of >= F.good, L.name + ': ' + e.got + ' of ' + e.of); assert.strictEqual(V.twist(L.from), L); if (i) { c.S.far.lv = L.from - 1; assert.strictEqual(V.toNew(), 1); assert.ok(go(true).fresh, 'something new next time'); } });
+  c.S.far.w = 0; V.start(); const s = c.save(); c.load(JSON.parse(JSON.stringify(s))); assert.ok(!V.running(), 'a run does not survive a load, and costs nothing'); assert.ok(V.canRun()); c.river.start(); c.touch(1e12); c.offline(1e12 + 60e3); assert.ok(!V.running());
+});
+
+test('over the river on the page: the same button and keys, every name in Spanish, a picture on every pad', () => {
+  const fs = require('fs'), rd = f => fs.readFileSync(__dirname + '/' + f, 'utf8'), g = rd('js/game.js'), h = rd('index.html'), w = rd('js/world.js'), es = rd('es.js'), has = s => es.includes("'" + s + "':") || es.includes('"' + s + '":');
+  [].concat(D.FAR.trees, D.FAR.seeds.map(q => q.name), D.FAR.run.levels.map(q => q.name), D.ORDER.who).forEach(s => assert.ok(has(s), 'no Spanish for ' + s)); assert.strictEqual(D.ORDER.ico.length, D.ORDER.who.length);
+  const PICT = eval('(' + w.match(/PICT = (\{[\s\S]*?\});/)[1] + ')'); D.PADS.forEach(p => assert.ok(PICT[p.id] || PICT[p.kind] || PICT[p.st] || PICT[p.kind + ' ' + p.st], 'no picture for ' + p.id));
+  assert.ok(h.indexOf('js/river.js') < h.indexOf('js/core.js') && h.indexOf('js/bank.js') < h.indexOf('js/world.js') && h.indexOf('js/bank.js') > 0); ['pk0', 'pk1', 'pk2', 'padBtn'].forEach(id => assert.ok(h.includes('id="' + id + '" type="button" ' + (id === 'padBtn' ? 'hidden ' : '') + 'data-no-ad-refresh'), id));
+  assert.ok(+h.match(/\.pk\{[^}]*min-height:(\d+)px/)[1] >= 44, 'thumbs'); assert.ok(/if \(padOn === 'run'\) \{ if \(core\.river\.start\(\)\)/.test(g), 'E rings the bell'); assert.ok(/\(Digit\|Numpad\)\[123\]/.test(g));
+  // a camp from before the button is told once what changed, a new one never
+  assert.ok(/!firstVisit && S\(\)\.stats\.pads > 0 && !\(S\(\)\.tips & 16\)\) news\.push\(function \(\) \{ S\(\)\.tips \|= 16;/.test(g)); const o = JSON.parse(JSON.stringify(farCamp().save())); o.tips = 16; const c = make(); c.load(o); assert.strictEqual(c.S.tips & 16, 16, 'and it is remembered');
+});
+
 test('the arrow keeps its word: it hardly ever turns a player round before they get there, and with a line at the counter they stay', () => {
   const c = fresh(); let last = '', prev = '', at = 0, there = false, turns = 0, t = 0;
   while (t < 1200) {
@@ -1316,10 +1413,12 @@ test('helpers find their way round the buildings and never stand inside one', ()
     const h = read('index.html'), g = read('js/game.js'), box = h.match(/<div class="chunk" id="goal"[\s\S]*?<\/button><\/div>/)[0]; assert.deepStrictEqual(box.match(/id="\w+"/g).map(x => x.slice(4, -1)), ['goal', 'gTop', 'gIco', 'gTxt', 'gBar', 'gSub', 'gTwo', 'jobLn']);
     assert.ok(/TycoonJobs\.line\(jobLn, core\.jobs, what !== 'job'\)/.test(g) && /what === 'house'\) \{ l =/.test(g), 'a job and another line are never up together'); assert.ok(h.includes('#toasts{position:absolute;left:50%;top:calc(var(--boxb,'), 'toasts hang under it');
     const src = g.match(/var second = '', gTwoK[\s\S]*?\n  function secondLine\(then\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6; const st = { ord: { got: 5, n: 50 }, p: { x: 0, z: 6 } }, w = { h: { n: 0, got: 0, nail: -1 }, j: { i: 'wood', n: 0 } };
-    const f = new Function('core', 'S', 'D', 'performance', src + 'return secondLine;')({ house: { now: () => w.h }, jobs: { line: () => w.j ? 'x' : '', today: () => w.j ? [w.j] : [] }, boat: { here: () => !!w.b, got: () => 0, wish: () => w.b ? [w.b] : [] } }, () => st, D, { now: () => clock });
+    const f = new Function('core', 'S', 'D', 'performance', 't', 'pickedAt', src + 'return secondLine;')({ house: { now: () => w.h }, river: { ripe: () => w.ripe || 0, canRun: () => false, empty: () => 0 }, jobs: { line: () => w.j ? 'x' : '', today: () => w.j ? [w.j] : [] }, boat: { here: () => !!w.b, got: () => 0, wish: () => w.b ? [w.b] : [] } }, () => st, D, { now: () => clock }, x => x, -1e9);
     assert.strictEqual(f('Then'), 'job'); w.h.got = 3; assert.strictEqual(f('Then'), 'house', 'a log for the treehouse'); clock += 30000; w.j.n = 4; assert.strictEqual(f('Then'), 'job', 'the later of the two'); clock += 61000; assert.strictEqual(f('Then'), 'job');
     st.ord.got = 45; assert.strictEqual(f('Then'), 'order', 'nearly filled'); st.ord.got = 5; w.b = { got: 0 }; assert.strictEqual(f('Then'), 'job', 'the boat waits its turn'); clock += 5000; w.b.got = 1; assert.strictEqual(f('Then'), 'boat', 'you are loading it'); clock += 61000; assert.strictEqual(f('Then'), 'job'); w.j = w.b = null; assert.strictEqual(f('Then'), 'house'); w.h = null; w.b = { got: 1 }; assert.strictEqual(f('Then'), 'boat', 'nothing else to do by hand'); w.b = null; assert.strictEqual(f('Then'), 'then'); assert.strictEqual(f(''), 'order'); st.ord = null; assert.strictEqual(f(''), '');
     w.h = { n: 1, got: 0, nail: -1 }; w.j = { i: 'wood', n: 4 }; st.p = { x: HO.drop[0], z: HO.drop[1] }; assert.strictEqual(f('Then'), 'house', 'standing by the tree'); w.b = { got: 1 }; st.p = { x: D.BOAT.drop[0], z: D.BOAT.drop[1] }; assert.strictEqual(f('Then'), 'boat', 'standing at the landing');
+    st.p = { x: 0, z: 6 }; w.b = null; clock += 61000; assert.strictEqual(f('Then'), 'job'); w.ripe = 1; assert.strictEqual(f('Then'), 'far', 'a giant tree has just grown up'); clock += 21000; assert.strictEqual(f('Then'), 'job', 'said once, then it waits its turn'); st.p = { x: 27, z: 20 }; assert.strictEqual(f('Then'), 'far', 'over the river'); st.p = { x: 0, z: 6 };
+    st.ord = { got: 5, n: 50, t: 20, secs: 200 }; assert.strictEqual(f('Then'), 'order', 'an order against the clock'); st.ord.t = 201; assert.strictEqual(f('Then'), 'job', 'too late: no hurry any more');
   });
   test('the shop in Spanish says "tablones" like the game, and the heading over the helper passes does not call them free', () => {
     const s = fs.readFileSync(__dirname + '/../tycoon-shop.js', 'utf8'), en = s.match(/crewHead = \{ heartwood: '([^']+)'/)[1]; assert.ok(!/free/i.test(en), en); const es = s.match(new RegExp("'" + en + "': '([^']+)'")); assert.ok(es && !/gratis|regal/i.test(es[1]), 'Spanish: ' + (es && es[1])); assert.ok(!/\btablas\b/i.test(s) && /tablones/.test(s));

@@ -117,6 +117,7 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 .badge{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff4f5e;color:#fff;border:2px solid var(--ink);font-size:12px;display:grid;place-items:center}
 
 #crewBtn,#minesBtn{position:relative}
+#minesBtn.wait{visibility:hidden}
 #minesBtn.alert{animation:wob 1s ease-in-out infinite}
 #crewBtn.alert{animation:wob 1s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
@@ -129,7 +130,10 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 .adb .adt,.adw .adt{font:900 10px var(--f-b);background:var(--ink);color:#fff;border-radius:5px;padding:1px 4px;letter-spacing:.06em;text-shadow:none}
 .adb small[data-ad-left]{font:800 11px var(--f-b);opacity:.92}
 .adb small[data-ad-left]:empty{display:none}
-.adw{width:100%;justify-content:center;min-height:52px;font-size:19px;margin-top:10px}
+/* Welcome back: Collect first and big, the ad under it and quiet */
+#wGo{width:100%;min-height:58px;font-size:22px;margin-top:8px}
+.adw{width:auto;min-height:44px;margin:14px auto 0;padding:5px 12px;font-size:14px;display:flex}
+.adw[hidden]{display:flex!important;visibility:hidden}   /* its room stays: an ad that comes late must not move Collect */
 body.panel #ads{display:none}
 /* on a computer the buttons stand in the corner beside the mine, not on it */
 @media (min-width:900px) and (min-height:501px){#dock{left:calc(10px + var(--sl));transform:none;bottom:calc(14px + var(--sb))}}
@@ -275,6 +279,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 #cineK{font:700 17px var(--f-d);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:linear-gradient(180deg,#fff07a,#ffb21f);border:3px solid var(--ink);border-radius:999px;padding:3px 16px;box-shadow:0 3px 0 var(--ink)}
 #cineT{font:700 clamp(40px,9vw,76px)/1 var(--f-d);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
 #cineS{font:800 clamp(15px,3.4vw,21px) var(--f-b);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 16px;box-shadow:0 3px 0 var(--ink);max-width:min(560px,92vw)}
+#cineK,#cineS{text-shadow:none}
 #cineS:empty,#cineK:empty{display:none}
 #cine.sm #cineT{font-size:clamp(30px,6.5vw,50px)}
 #cine.sm #cineBox{margin-top:-18vh}
@@ -299,9 +304,22 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
 .sbar i{background:linear-gradient(90deg,#ffe766,#ffb21f);transition:width .3s}
 .snext{font-size:13px;color:var(--dim);text-align:center}
 #starGo{width:100%;min-height:58px;font-size:20px;margin-top:10px}
-.swarn{margin-top:8px;padding:5px 10px;border-radius:12px;background:#ffe3ef;border:2px solid #ff8fd0;color:#8a1f55;font-size:14px;text-align:center;line-height:1.25}
+.sadv{margin:8px 0 0;padding:7px 10px;border-radius:12px;background:#ffe3ef;border:2px solid #ff8fd0;color:#6d1844;font-size:14px;line-height:1.3;text-align:center;text-wrap:pretty}
+.sadv.yes{background:#eaffdf;border-color:#8fdc68;color:#1f5a1a}
+.sadv b{font:700 16px/1.2 var(--f-d);display:block;margin-bottom:2px}
+/* before cashing in: what stays and what starts over */
+.sq{font:700 22px var(--f-d);text-align:center;margin:0 0 10px}
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.keep div{border:2px solid #e4daf2;border-radius:14px;padding:8px 10px;font-size:13px;background:#f6f1fc}
+.keep div:first-child{background:#eaffdf;border-color:#bfe8a8}
+.keep b{display:block;margin-bottom:4px;font:700 16px var(--f-d)}
+.keep ul{margin:0;padding-left:16px;line-height:1.3}
+.keep li+li{margin-top:3px}
+.sgo{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:4px;padding:8px 0 6px;position:sticky;bottom:-18px;background:#fff}
+.sgo .cb{min-height:56px;font-size:19px;white-space:nowrap}
+.sgo #starNo{min-width:140px}
 .ch em{font-style:normal;font-family:var(--f-b);font-size:14px;color:#b45309;margin-left:6px}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:8px}
 .pw{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:#f6f1fc;border:2px solid #e4daf2}
 .pw.can{background:#fffbe0;border-color:#ffd98a}
 .pw.max{background:#eaffdf;border-color:#9dff6a}
@@ -361,6 +379,8 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   #starBtn .sl{font-size:12px}
   .sflow b{font-size:22px}
   .sflow>div{min-width:84px}
+  .sgo .cb{font-size:18px}
+  .sgo #starNo{min-width:0}
   /* the ad button is the last one in the dock (its AD mark on the corner), so it covers nothing of the mine */
   #ads{bottom:calc(10px + var(--sb));right:calc(8px + var(--sr))}
   body.adon #dock{left:calc(50% - 37px)}
@@ -370,6 +390,8 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   .adb small[data-ad-left]{display:none}
 }
 @media (max-width:374px){
+  .sgo .cb{font-size:16px;padding-left:8px;padding-right:8px}
+  .pw{gap:8px;padding:8px}.pw .pi{width:34px;height:34px;font-size:18px}.pw .pn b{font-size:15px}.pw .cb{min-width:66px;padding:4px 6px}
   #dock{gap:4px}
   #dock .cb{min-width:50px;padding:3px 4px}
   #dock #shopBtn{min-width:62px}
@@ -453,6 +475,19 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   .welc{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:center}
   .welc .wl{grid-column:1;grid-row:1/span 2}
   .welc #wGo{margin-top:4px;min-height:48px}
+  .welc .adw{margin-top:8px}
+  .sadv{margin:0;grid-column:1/-1}
+  .sq{margin:0 0 4px;font-size:18px}
+  .askq{display:grid;grid-template-columns:4fr 7fr;gap:0 10px}
+  .askq .sadv{margin-top:6px;padding:5px 8px;font-size:13px}
+  .askq .sflow{gap:6px}
+  .askq .sflow>div{min-width:0;padding:4px 7px}
+  .askq .sflow small{font-size:11px;white-space:nowrap}
+  .askq .keep{margin-top:0}
+  .askq .keep div{padding:5px 8px;font-size:12px}
+  .askq .keep ul{padding-left:14px;line-height:1.2}
+  .sgo{grid-column:1/-1;bottom:-10px}
+  .sgo .cb{min-height:44px;font-size:17px}
   #cine.sm #cineBox{margin-top:-8vh}
   #ads{right:auto;left:calc(8px + var(--sl));bottom:calc(6px + var(--sb));flex-direction:row;align-items:flex-end}
   .adb{height:34px;font-size:13px;padding:0 8px}
@@ -500,8 +535,8 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   </div>
 
   <nav id="dock">
-    <button class="cb b" id="minesBtn" hidden><i>🗺️</i>Mines<span class="badge" id="minesN" hidden data-noi18n>!</span></button>
     <button class="cb g" id="crewBtn" hidden><i>👷</i>Crew<span class="badge" id="crewN" hidden data-noi18n>0</span></button>
+    <button class="cb b" id="minesBtn" hidden><i>🗺️</i>Mines<span class="badge" id="minesN" hidden data-noi18n>!</span></button>
     <button class="cb p shine" id="shopBtn" data-tycoon-shop hidden><i><span class="gem"></span></i>Shop</button>
     <button class="cb p" id="boostBtn" data-tycoon-shop="boost" hidden><i>⚡</i><span id="boostTx">2x</span></button>
   </nav>

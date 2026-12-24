@@ -1,7 +1,8 @@
-// Bed Battles: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Bed Battles: every look here is drawn by ../../bunkfall/locker.js, so they are on sale (once payments open): never
+// rename, move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Roblox BedWars (kits 399-1,299 Robux, bundles 899-1,499); the price rows are in Robux (Roblox, in the app).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'bunkfall', name: 'Bed Battles', prefix: 'bf', like: 'Roblox BedWars', bench: 'robux',
+  game: 'bunkfall', name: 'Bed Battles', prefix: 'bf', like: 'Roblox BedWars', bench: 'robux', live: true,
   prices: {
     outfit: [199, 299, 399, 699, 999],
     bed: [99, 199, 299, 449, 699],

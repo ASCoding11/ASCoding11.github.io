@@ -1,7 +1,7 @@
-// Forkful: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Forkful: every look here is drawn by ../../forkful/locker.js, so they are on sale (once payments open): never rename, move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Chess.com (board and piece themes come with membership, $6.99 a month); the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'forkful', name: 'Forkful', prefix: 'fk', like: 'Chess.com', bench: 'usd',
+  game: 'forkful', name: 'Forkful', prefix: 'fk', like: 'Chess.com', bench: 'usd', live: true,
   prices: {
     board: [0.99, 1.49, 1.99, 2.99, 3.99],
     pieces: [0.99, 1.49, 1.99, 2.99, 4.99],
