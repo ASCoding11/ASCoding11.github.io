@@ -51,3 +51,608 @@ Mountain's majesty
 Thistle
 Eminence
 Boysenberry
+
+[add]
+Rich purple
+Smoky purple
+Grayish purple
+Warm purple
+Cool purple
+Faded purple
+Frosted purple
+Icy purple
+Dusty violet
+Soft violet
+Muted violet
+Rich violet
+Smoky violet
+Grayish violet
+Pinkish violet
+Warm violet
+Cool violet
+Faded violet
+Metallic violet
+Frosted violet
+Icy violet
+Dusty lilac
+Muted lilac
+Vivid lilac
+Neon lilac
+Smoky lilac
+Grayish lilac
+Reddish lilac
+Bluish lilac
+Pinkish lilac
+Warm lilac
+Cool lilac
+Royal lilac
+Faded lilac
+Electric lilac
+Metallic lilac
+Frosted lilac
+Icy lilac
+Muted lavender
+Vivid lavender
+Neon lavender
+Smoky lavender
+Grayish lavender
+Reddish lavender
+Bluish lavender
+Pinkish lavender
+Warm lavender
+Cool lavender
+Royal lavender
+Faded lavender
+Metallic lavender
+Frosted lavender
+Icy lavender
+Bright mauve
+Soft mauve
+Muted mauve
+Pastel mauve
+Vivid mauve
+Rich mauve
+Neon mauve
+Smoky mauve
+Grayish mauve
+Reddish mauve
+Bluish mauve
+Pinkish mauve
+Warm mauve
+Cool mauve
+Royal mauve
+Faded mauve
+Electric mauve
+Metallic mauve
+Frosted mauve
+Icy mauve
+Pale orchid
+Bright orchid
+Dusty orchid
+Soft orchid
+Muted orchid
+Pastel orchid
+Rich orchid
+Neon orchid
+Smoky orchid
+Grayish orchid
+Reddish orchid
+Bluish orchid
+Pinkish orchid
+Warm orchid
+Cool orchid
+Royal orchid
+Faded orchid
+Electric orchid
+Metallic orchid
+Frosted orchid
+Icy orchid
+Dark magenta
+Light magenta
+Pale magenta
+Deep magenta
+Bright magenta
+Dusty magenta
+Soft magenta
+Muted magenta
+Pastel magenta
+Vivid magenta
+Rich magenta
+Neon magenta
+Smoky magenta
+Grayish magenta
+Reddish magenta
+Bluish magenta
+Pinkish magenta
+Warm magenta
+Cool magenta
+Royal magenta
+Faded magenta
+Electric magenta
+Metallic magenta
+Frosted magenta
+Icy magenta
+Dark amethyst
+Light amethyst
+Pale amethyst
+Deep amethyst
+Bright amethyst
+Dusty amethyst
+Soft amethyst
+Muted amethyst
+Pastel amethyst
+Vivid amethyst
+Rich amethyst
+Neon amethyst
+Smoky amethyst
+Grayish amethyst
+Reddish amethyst
+Bluish amethyst
+Pinkish amethyst
+Warm amethyst
+Cool amethyst
+Royal amethyst
+Faded amethyst
+Electric amethyst
+Metallic amethyst
+Frosted amethyst
+Icy amethyst
+Dark periwinkle
+Pale periwinkle
+Deep periwinkle
+Bright periwinkle
+Dusty periwinkle
+Soft periwinkle
+Muted periwinkle
+Pastel periwinkle
+Vivid periwinkle
+Rich periwinkle
+Neon periwinkle
+Smoky periwinkle
+Grayish periwinkle
+Reddish periwinkle
+Bluish periwinkle
+Pinkish periwinkle
+Warm periwinkle
+Cool periwinkle
+Royal periwinkle
+Faded periwinkle
+Electric periwinkle
+Metallic periwinkle
+Frosted periwinkle
+Icy periwinkle
+Dark wisteria
+Light wisteria
+Pale wisteria
+Deep wisteria
+Bright wisteria
+Dusty wisteria
+Soft wisteria
+Muted wisteria
+Pastel wisteria
+Vivid wisteria
+Rich wisteria
+Neon wisteria
+Smoky wisteria
+Grayish wisteria
+Reddish wisteria
+Bluish wisteria
+Pinkish wisteria
+Warm wisteria
+Cool wisteria
+Royal wisteria
+Faded wisteria
+Electric wisteria
+Metallic wisteria
+Frosted wisteria
+Icy wisteria
+Dark heliotrope
+Light heliotrope
+Pale heliotrope
+Deep heliotrope
+Bright heliotrope
+Dusty heliotrope
+Soft heliotrope
+Muted heliotrope
+Pastel heliotrope
+Vivid heliotrope
+Rich heliotrope
+Neon heliotrope
+Smoky heliotrope
+Grayish heliotrope
+Reddish heliotrope
+Bluish heliotrope
+Pinkish heliotrope
+Warm heliotrope
+Cool heliotrope
+Royal heliotrope
+Faded heliotrope
+Electric heliotrope
+Metallic heliotrope
+Frosted heliotrope
+Icy heliotrope
+Dark fuchsia
+Light fuchsia
+Pale fuchsia
+Deep fuchsia
+Bright fuchsia
+Dusty fuchsia
+Soft fuchsia
+Muted fuchsia
+Pastel fuchsia
+Vivid fuchsia
+Rich fuchsia
+Neon fuchsia
+Smoky fuchsia
+Grayish fuchsia
+Reddish fuchsia
+Bluish fuchsia
+Pinkish fuchsia
+Warm fuchsia
+Cool fuchsia
+Royal fuchsia
+Faded fuchsia
+Electric fuchsia
+Metallic fuchsia
+Frosted fuchsia
+Icy fuchsia
+Dark iris
+Light iris
+Pale iris
+Deep iris
+Bright iris
+Dusty iris
+Soft iris
+Muted iris
+Pastel iris
+Vivid iris
+Rich iris
+Neon iris
+Smoky iris
+Grayish iris
+Reddish iris
+Bluish iris
+Pinkish iris
+Warm iris
+Cool iris
+Royal iris
+Faded iris
+Electric iris
+Metallic iris
+Frosted iris
+Icy iris
+Pastel indigo
+Rich indigo
+Neon indigo
+Smoky indigo
+Grayish indigo
+Reddish indigo
+Bluish indigo
+Pinkish indigo
+Warm indigo
+Cool indigo
+Royal indigo
+Faded indigo
+Metallic indigo
+Frosted indigo
+Icy indigo
+Dark heather
+Light heather
+Pale heather
+Deep heather
+Dusty heather
+Soft heather
+Muted heather
+Dark plum
+Light plum
+Dusty plum
+Soft plum
+Muted plum
+Rich plum
+Smoky plum
+Dark grape
+Light grape
+Deep grape
+Dusty grape
+Soft grape
+Muted grape
+Rich grape
+Pale grape
+Smoky grape
+Dark eggplant
+Light eggplant
+Deep eggplant
+Dusty eggplant
+Soft eggplant
+Muted eggplant
+Rich eggplant
+Pale eggplant
+Smoky eggplant
+Dark mulberry
+Light mulberry
+Deep mulberry
+Dusty mulberry
+Soft mulberry
+Muted mulberry
+Rich mulberry
+Pale mulberry
+Smoky mulberry
+Dark aubergine
+Light aubergine
+Deep aubergine
+Dusty aubergine
+Soft aubergine
+Muted aubergine
+Rich aubergine
+Pale aubergine
+Smoky aubergine
+Dark berry
+Light berry
+Deep berry
+Dusty berry
+Soft berry
+Muted berry
+Rich berry
+Pale berry
+Smoky berry
+Light byzantium
+Deep byzantium
+Dusty byzantium
+Soft byzantium
+Muted byzantium
+Rich byzantium
+Pale byzantium
+Smoky byzantium
+Medium violet red
+Very Peri
+Digital lavender
+Spring crocus
+Bodacious
+Chive blossom
+Amaranth purple
+Gloxinia
+Hollyhock
+Sparkling grape
+Purple magic
+Imperial palace
+Chalk violet
+Purple rose
+Palatinate purple
+Patriarch
+Mountbatten pink
+Purple taupe
+Purple navy
+Light pastel purple
+Lavender pink
+Steel pink
+Telemagenta
+Vivid mulberry
+Antique fuchsia
+Magenta haze
+Raspberry glace
+Purple (Munsell)|munsell purple
+Purple X11|x11 purple
+Han purple
+Purple ink
+Royal blue violet
+Ultramarine purple
+Mineral violet
+Permanent violet
+Perylene violet
+Ultramarine pink
+Cobalt purple
+Carbazole violet
+Mauve violet
+Mineral mauve
+Charoite
+Sugilite
+Lepidolite
+Purpurite
+Kunzite
+Lavender jade
+Purple jade
+Purple sapphire
+Purple spinel
+Purple garnet
+Rhodolite
+Alexandrite
+Purple fluorite
+Ametrine
+Lavender quartz
+Stichtite
+Amethyst quartz
+Grape agate
+Purple chalcedony
+Purple sweet potato
+Purple cabbage|red cabbage
+Purple carrot
+Purple corn
+Purple onion|red onion
+Purple yam
+Taro purple|taro
+Mangosteen
+Jaboticaba
+Purple potato
+Purple basil
+Blackcurrant|cassis
+Bilberry
+Huckleberry
+Marionberry
+Loganberry
+Black raspberry
+Black cherry
+Maqui berry
+Purple kale
+Radicchio
+Purple asparagus
+Purple cauliflower
+Purple fig|fig
+Beet purple
+Clematis
+Verbena
+Salvia
+Allium
+Foxglove
+Delphinium
+Larkspur
+Petunia
+Morning glory
+Bougainvillea
+Jacaranda
+Heather
+Catmint
+Sweet pea
+Columbine
+Anemone
+Freesia
+Lobelia
+Cyclamen
+Bellflower|campanula
+Statice
+Liatris
+Ageratum
+Vinca
+Monkshood
+Coneflower|purple coneflower|echinacea
+Lilac bloom
+Violet bloom
+Aster
+Dahlia
+Gentian violet
+Crystal violet
+Methyl violet
+Purple loosestrife
+Lakers purple
+Vikings purple
+Ravens purple
+Kings purple
+Suns purple
+Rockies purple
+Raptors purple
+Huskies purple
+TCU purple
+LSU purple
+K-State purple|kansas state purple
+Clemson purple
+Milka purple|milka lilac
+Taco Bell purple
+FedEx purple
+Yahoo purple
+Twitch purple
+Hallmark purple
+Prince purple
+Barney the dinosaur purple
+Grimace purple
+Thanos purple
+Joker purple
+Ursula purple
+Spyro purple
+Gengar purple
+Daphne purple
+Rapunzel purple
+Wonka purple
+Victorian purple
+Victorian mauve
+Edwardian lilac
+Regency purple
+Vintage lavender
+Vintage purple
+Vintage mauve
+Antique lilac
+Antique mauve
+Antique purple
+Heritage purple
+Purple ash
+Ash lilac
+Ash violet
+Ash mauve
+Smoke purple
+Storm purple
+Night violet
+Midnight violet
+Midnight plum
+Midnight orchid
+Dusk violet
+Twilight purple
+Dawn lilac
+Sunrise lilac
+Aurora purple
+Nebula purple
+Galaxy violet
+Cosmic lilac
+Unicorn purple
+Mermaid purple
+Halloween purple
+Easter purple
+Lent purple
+Advent purple
+Liturgical purple
+Clerical purple
+Episcopal purple
+Imperial lilac
+Empress purple
+Queen's lilac
+Princess purple
+Duchess purple
+Purple velvet
+Jewel purple
+Iridescent purple
+Pearl lavender
+Opal lavender
+Moonstone lilac
+Taro milk tea purple
+Ube purple
+Ube halaya
+Butterfly pea
+Lavender ash
+Lavender smoke
+Lavender dusk
+Lavender dream
+Lavender haze
+Lavender field
+Lavender sky
+Lavender cloud
+Lavender silk
+Lavender satin
+Lavender ice
+Lavender bloom
+Lavender petal
+Lavender sachet
+Lavender cream
+Lilac dream
+Lilac haze
+Lilac mist
+Lilac sky
+Lilac cloud
+Lilac bloom pink
+Lilac petal
+Lilac silk
+Lilac grey|lilac gray
+Purple grey|purple gray
+Violet grey|violet gray
+Mauve grey|mauve gray
+Plum grey|plum gray
+Purple brown
+Plum brown
+Mauve brown
+Aubergine brown
+Purple black
+Plum black
+Violet black
+Eggplant black
+Aubergine black
+Blackberry black
+Purple red
+Plum red
+Purple magenta
+Violet pink
+Lavender rose pink
+Mauve pink
+Lilac pink
+Plum pink
+Blue lavender
+Blue lilac
+Blue mauve
+Indigo purple
+Indigo violet
+Navy purple

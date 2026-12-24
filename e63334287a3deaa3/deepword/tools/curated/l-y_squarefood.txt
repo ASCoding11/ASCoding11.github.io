@@ -43,3 +43,288 @@ petit fours
 bouillon cube
 sugar cubes
 square watermelon
+
+[add]
+# Third pass: square crackers, cereals and biscuits, candy and snack bars, tray bakes and slices, cubes, blocks and boxed foods from around the world
+square sausage|lorne sausage|slice sausage
+Saltines|saltine crackers|soda crackers
+Captain's Wafers
+Cheese Nips
+Sao crackers
+Toast Chee|lance toast chee
+Nabs
+Sun Chips|sunchips
+Waffle fries
+Lean Pockets
+French toast sticks
+Egg bake
+Sliced bread
+Sandwich bread
+Pullman loaf
+Shokupan
+Milk bread
+Hawaiian rolls
+Pumpernickel
+Rugbrod|danish rye bread
+Smorrebrod
+Crispbread|knackebrod
+Zwieback
+Rusks
+Croque monsieur
+Croque madame
+Monte Cristo
+Cuban sandwich
+Panini
+Club sandwich
+Finger sandwiches|tea sandwiches
+Tramezzino
+Katsu sando
+Fruit sando
+Peanut butter and jelly sandwich|pb and j|pbj
+Sicilian pizza
+Pizza al taglio
+Tomato pie
+Sfincione
+Tavern style pizza|tavern cut pizza
+Ohio Valley pizza
+St Louis style pizza
+Belgian waffle
+Quadratini|loacker quadratini
+Manner wafers
+Sugar wafers
+Wafer cookies
+Petit beurre
+Bourbon biscuit
+Custard creams
+Nice biscuits
+Malted milk biscuits
+Fig Newtons|fig bars
+Weetabix|weet bix
+Shredded Wheat
+Waffle Crisp
+French Toast Crunch
+Oatmeal Squares
+Shreddies
+Krave
+Tim Tam
+Iced VoVo
+Coffee Crisp
+Chocolate bar
+Hershey bar
+Ritter Sport
+Hershey's Nuggets
+Dairy Milk
+Mars bar
+Milky Way
+Snickers
+Twix
+3 Musketeers|three musketeers
+Heath bar
+Skor
+Crunch bar
+100 Grand
+Mr Goodbar
+Krackel
+Symphony bar
+Caramello
+Whatchamacallit
+Zero bar
+Big Hunk
+Abba Zaba
+Cookies n Creme bar
+Kinder Bueno
+Kinder chocolate
+Milka
+Lindt Excellence
+Wonka bar
+Aero
+Crunchie
+Double Decker
+Boost bar
+Wispa
+Yorkie
+Dime bar
+Caramac
+Bounty
+Pez
+Hi Chew
+Chiclets
+Black Jacks
+Fruit salad chews
+Wham bar
+Mamba
+Laffy Taffy
+Bit O Honey
+Clif bar
+KIND bar
+Larabar
+RXBAR
+Quest bar
+Fiber One bar
+Nature Valley bar
+Nutri Grain bar
+Special K bar
+Cereal bar
+Energy bar
+Neapolitan ice cream
+Ice cream brick
+Klondike bar
+Viennetta
+Semifreddo
+Spumoni
+Moussaka
+Pastitsio
+Kugel|noodle kugel
+Strata
+Meatloaf
+Corned beef
+Luncheon meat
+Head cheese
+Terrine
+Pate en croute
+Goetta
+Kraft Singles
+Margarine
+Halloumi
+Block of cheese|cheese block
+Saltine toffee|christmas crack
+Tres leches cake
+Tiramisu
+Icebox cake
+Eclair cake
+Poke cake
+Jell-O Jigglers|jigglers
+Peanut butter bars
+Scotcheroos
+Sugar cookie bars
+Cookie bars
+Penuche
+Halva|halvah
+Nougat
+Turron|torrone
+Mille feuille|napoleon|millefeuille
+Opera cake
+Battenberg cake|battenberg
+Lamingtons
+Financier
+Kek lapis|sarawak layer cake
+Kuih lapis
+Castella|kasutera
+Pineapple cake
+Sachima
+Yokan
+Barfi|burfi
+Mysore pak
+Soan papdi
+Kalakand
+Milk cake
+Coconut barfi
+Basbousa
+Knafeh|kunafa
+Revani
+Namoura
+Galaktoboureko
+Bougatsa
+Kremsnita|cream slice
+Kremowka|napoleonka
+Bienenstich|bee sting cake
+Streuselkuchen
+Dominosteine
+Kalter Hund
+Punschkrapfen
+Pischinger
+Hindbaersnitter|raspberry slices
+Ptichye moloko|birds milk cake
+Pastila
+Flapjack
+Millionaire's shortbread|caramel shortbread
+Tiffin
+Rocky road
+Bakewell slice
+Tablet|scottish tablet
+Parkin
+Traybake
+Malt loaf
+Vanilla slice
+Caramel slice
+Hedgehog slice
+Nanaimo bars
+Magic bars|hello dolly bars|magic cookie bars
+Pecan pie bars|pecan bars
+Cheesecake bars
+Pumpkin bars
+Apple pie bars
+Raspberry bars
+Gooey butter cake
+Puffed wheat squares
+Matrimonial squares
+Zebra Cakes
+Nutty Buddy
+Honey bun
+Long john donut|long john
+Maple bar
+Cheese danish
+Apple strudel|strudel
+Pain au chocolat
+Puff pastry squares
+Fish fingers|fish sticks
+Fray Bentos pie
+Oxo cube
+Maggi cube
+Stock cube
+Stuffing cubes
+Lardons
+Kakuni
+Dongpo pork
+Hong shao rou|red braised pork belly
+Kkakdugi|cubed radish kimchi
+Shish kebab
+Chicken tikka
+Paneer tikka
+Poke|poke bowl
+Nata de coco
+Grass jelly
+Kanten
+Coconut jelly
+Haupia
+Butter mochi
+Cassava cake
+Pastillas
+Food for the gods
+Banh chung
+Banh da lon
+Khanom chan
+Murtabak
+Kaya toast
+Onigirazu
+Oshizushi|box sushi|hako sushi
+Battera
+Spam musubi
+Bento box|bento
+Dosirak
+Tamagoyaki
+Dashimaki tamago
+Hanpen
+Atsuage
+Aburaage
+Konnyaku
+Kirimochi
+Injeolmi
+Turnip cake|lo bak go
+Taro cake
+Water chestnut cake
+Nian gao
+Dhokla
+Khaman
+Chikki
+Gajak
+Membrillo|quince paste
+Guava paste
+Pe de moleque
+Pacoca
+Brunost
+Burek|borek
+Gibanica
+Banitsa
+Toast
+Milk carton

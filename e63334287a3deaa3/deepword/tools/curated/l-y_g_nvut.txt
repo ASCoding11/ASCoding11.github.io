@@ -36,3 +36,119 @@ Tonopah
 Rachel
 Panguitch
 Mexican Hat
+
+
+[add]
+Stateline
+Stead
+Steamboat
+Stewart
+Gold Hill
+Rhyolite
+Berlin
+Belmont
+Ione
+Candelaria
+Hamilton
+Treasure City
+Palisade
+Metropolis
+Delamar
+Gold Point
+Rawhide
+Wonder
+Midas
+Cortez
+Osceola
+Ward
+Galena
+Summerlin
+Green Valley
+Anthem
+Inspirada
+Mountain's Edge
+Centennial Hills
+Aliante
+Silverado Ranch
+Southern Highlands
+Lake Las Vegas
+Coyote Springs
+Luning
+Coaldale
+Lida
+Johnnie
+Tempiute
+Toulon
+Jungo
+Sulphur
+Vya
+Kimberly
+Taylor
+Hot Creek
+Currie
+Oreana
+Rye Patch
+Quinn River Crossing
+Lane City
+Cobre
+Tobar
+Gold Creek
+Shermantown
+Eldorado Canyon
+Rio Tinto
+Mammoth
+Thistle
+Mount Carmel
+Mount Carmel Junction
+Kayenta
+Grafton
+Silver Reef
+Harrisburg
+Frisco
+Iosepa
+Ajax
+Clover
+St. John
+Benmore
+Manderfield
+Fruita
+Giles
+Notom
+Milford
+Mercur
+Petersboro
+Terra
+Cove Fort
+Hite
+Widtsoe
+Kelton
+Lucin
+Terrace
+Sego
+Spring Canyon
+Standardville
+Latuda
+Peerless
+Woodside
+Ironton
+Bullion
+Alunite
+Old Irontown
+Hamblin
+Castle Gate
+Hiawatha
+Columbia
+Eastland
+Bennion
+Granger
+Hunter
+Diamond Valley
+Delle
+Timpie
+Garfield
+Lark
+Bingham
+Highland Boy
+Dividend
+Abraham
+Sugarville

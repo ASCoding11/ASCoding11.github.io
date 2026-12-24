@@ -41,3 +41,155 @@ calcaneus
 gastrocnemius
 pisiform
 gracilis
+
+[add]
+patella
+funny bone
+ankle bone
+wrist bone
+shinbone|shin bone
+thigh bone
+calf bone
+upper arm bone
+forearm bones
+finger bones|finger bone
+thumb bone
+index finger bone
+middle finger bone
+ring finger bone
+little toe bone|pinky toe bone
+hand bones
+foot bones
+distal phalanx
+middle phalanx
+proximal phalanx
+first metatarsal
+second metatarsal
+third metatarsal
+fourth metatarsal
+fifth metatarsal
+first metacarpal
+second metacarpal
+third metacarpal
+fourth metacarpal
+fifth metacarpal
+medial cuneiform
+intermediate cuneiform
+lateral cuneiform
+os trigonum
+accessory navicular
+os peroneum
+os naviculare
+olecranon
+medial malleolus
+lateral malleolus
+femoral head
+femoral neck
+greater trochanter
+lesser trochanter
+tibial plateau
+tibial tuberosity
+radial head
+humeral head
+medial epicondyle
+lateral epicondyle
+ulnar styloid
+radial styloid
+fibular head
+femoral condyle
+hook of hamate
+sustentaculum tali
+heel spur
+coronoid process
+peroneus longus|fibularis longus
+peroneus brevis
+triceps surae
+quadriceps femoris
+biceps brachii
+triceps brachii
+tensor fasciae latae
+articularis genus
+hypothenar muscles
+thenar eminence
+hypothenar eminence
+lumbricals
+interossei
+dorsal interossei
+palmar interossei
+medial gastrocnemius
+lateral gastrocnemius
+extensor carpi radialis
+flexor pollicis
+abductor pollicis
+extensor pollicis
+flexor hallucis
+extensor hallucis
+abductor hallucis
+adductor hallucis
+flexor digiti minimi brevis of the foot
+long head of the triceps
+short head of the biceps
+vastus medialis oblique|VMO
+hip adductors|adductors
+abductors
+pointer finger muscle
+wrist flexors
+wrist extensors
+finger flexors
+finger extensors
+toe flexors
+toe extensors
+evertors
+invertors
+knee extensors
+elbow flexors
+grip muscles
+big toe muscle
+thumb pad muscle
+fleshy part of the thumb
+sole muscles
+upper arm muscle
+back of the arm muscle
+bicep curl muscle
+popliteus muscle
+gastroc
+outer thigh muscle
+front thigh muscle
+back thigh muscle
+inner calf muscle
+outer calf muscle
+tarsal bones
+carpal bones
+metacarpal bones
+metatarsal bones
+cuneiform bones
+sesamoid bones of the big toe
+sesamoid of the thumb
+proximal phalanx of the thumb
+distal phalanx of the thumb
+proximal phalanx of the index finger
+middle phalanx of the index finger
+distal phalanx of the index finger
+proximal phalanx of the middle finger
+middle phalanx of the middle finger
+distal phalanx of the middle finger
+proximal phalanx of the ring finger
+middle phalanx of the ring finger
+distal phalanx of the ring finger
+proximal phalanx of the little finger
+middle phalanx of the little finger
+distal phalanx of the little finger
+proximal phalanx of the big toe
+distal phalanx of the big toe
+proximal phalanx of the second toe
+middle phalanx of the second toe
+distal phalanx of the second toe
+proximal phalanx of the third toe
+middle phalanx of the third toe
+distal phalanx of the third toe
+proximal phalanx of the fourth toe
+middle phalanx of the fourth toe
+distal phalanx of the fourth toe
+proximal phalanx of the little toe
+middle phalanx of the little toe
+distal phalanx of the little toe

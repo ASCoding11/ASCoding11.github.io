@@ -55,3 +55,590 @@ Tiny soap
 Call button
 First class curtain
 No smoking sign
+
+[add]
+Copilot|co-pilot|first officer
+Purser
+Steward|stewardess
+Cabin crew
+Flight engineer
+Passengers
+Pilots in uniform
+Honeymooners
+Students
+Exchange students
+Backpackers
+Travelers
+Frequent flyers
+Unaccompanied minor
+Crying baby
+Teenagers
+Elderly passengers
+Wheelchair
+Aisle chair
+Doctor on board
+Nurse
+Priest
+Nun
+Band
+Orchestra
+Basketball team
+Football team
+Musicians
+Athletes
+Politician
+Rock star
+Influencer
+Vlogger
+Person filming
+Person doing a crossword
+Person knitting
+Person reading
+Person working on a laptop
+Person watching a movie
+Person eating
+Person drinking
+Person sleeping on a stranger
+Window shade down
+Window shade up
+Small window|tiny window
+Oval window
+Scratched window
+Hole in the window|breather hole
+Seat pitch
+Recline button
+Seat recline
+Seat cushion|seat cushions
+Flotation cushion
+Seatback screen|seatback tv
+Touch screen
+Headphone jack
+Power outlet
+USB charger
+Phone holder
+Tablet holder
+Coat hook
+Tray table
+Fold down table
+Seat back
+Leg room
+Extra legroom
+Bulkhead
+Bulkhead wall
+Partition
+Curtain
+Divider
+Stowage
+Closet|coat closet
+Overhead compartment
+Overhead light
+Overhead panel
+Flight attendant button
+Air nozzle
+Exit sign
+Exit door
+Exit lights
+Floor lights|floor path lighting
+Emergency lighting
+Emergency slide|evacuation slide
+Slide raft
+Life raft
+Life jacket under the seat
+Whistle on the life jacket
+Oxygen masks dropping
+Oxygen tank
+Smoke detector
+Ashtray
+Armrest ashtray
+Window blind
+Rivets
+Wing flaps
+Ailerons
+Spoilers
+Slats
+Winglets
+Wing tip
+Elevator
+Horizontal stabilizer
+Vertical stabilizer
+Tail fin
+Tail number
+Registration number
+Livery
+Paint job
+Stripes
+Airline logo
+Nose cone
+Windshield|windscreen
+Wipers
+Pitot tube
+Antenna|antennas
+Doors
+Cargo door
+Belly
+Auxiliary power unit|apu
+Exhaust
+Contrail|contrails
+Vapor trail
+Jet stream
+Turbines
+Fan blades
+Engine cowling
+Thrust reverser
+Nacelle
+Pylon
+Wheel well
+Brakes
+Nose gear
+Main gear
+Struts
+Strobe lights
+Landing lights
+Beacon
+Logo light
+Taxi lights
+Cockpit windows
+Flight deck
+Joystick|sidestick
+Rudder pedals
+Throttle levers
+Switches
+Circuit breakers
+Gauges
+Artificial horizon
+Compass
+Airspeed indicator
+Fuel gauge
+Flight computer
+Screens
+Checklist
+Flight plan
+Logbook
+Charts
+Navigation chart
+Pilot's bag|flight bag
+Aviator sunglasses
+Pilot wings
+Epaulettes
+Stripes on a sleeve
+Cart|trolley
+Beverage cart
+Drink cart
+Duty free cart
+Snack basket
+Snack box
+Meal tray
+Meal box
+Plastic cutlery
+Wooden cutlery
+Plastic cups
+Paper cups
+Wine glasses
+Champagne
+Wine
+Beer
+Mini bottles
+Cocktails
+Soda cans|soda
+Coke
+Sprite
+Diet coke
+Orange juice
+Apple juice
+Cranberry juice
+Tea
+Hot water
+Sugar packets
+Creamer
+Stirrer
+Ice cubes
+Bottled water
+Breakfast
+Omelet
+Pancakes
+Croissant
+Yogurt
+Muffin
+Bagel
+Cereal
+Dinner
+Lunch
+Beef
+Fish
+Rice
+Noodles
+Curry
+Vegetarian meal
+Kids meal
+Special meal
+Dessert
+Cake
+Brownie
+Chocolate
+Cheese and crackers
+Snack mix
+Almonds
+Cashews
+Popcorn
+Stroopwafel
+Hot meals
+Bread roll
+Butter packet
+Salt and pepper packets
+Wet towel
+Wet wipe
+Amenity kit
+Toothbrush
+Toothpaste
+Lotion
+Lip balm
+Socks in a kit
+Pajamas
+Slippers in first class
+Menu
+Wine list
+Duty free catalog
+Magazines
+Newspapers
+Safety instructions card
+Emergency card
+Exit row card
+Barf bag pocket
+Sick bag|air sickness bag
+Seat map
+Boarding pass
+Boarding pass stub
+Ticket stub
+Luggage tags
+Suitcase
+Rolling bag
+Roller bag
+Garment bag
+Laptop bag
+Camera bag
+Gift bags
+Pet carrier
+Dog
+Puppy
+Rabbit
+Hamster
+Fish in a bag
+Plants
+Violin
+Cello
+Ukulele
+Skateboard
+Golf clubs
+Skis
+Surfboard
+Teddy bear
+Blankie
+Baby carrier
+Sippy cup
+Bottle of milk
+Formula
+Baby food
+Crayons
+Stickers
+Puzzle
+Rubik's cube
+Fidget spinner
+Handheld game|nintendo switch
+Gameboy
+Ipad
+Iphone
+Airplane mode
+Bluetooth headphones
+Noise cancelling headphones
+Neck pillow on a head
+Travel blanket
+Hoodie
+Jacket
+Sweater
+Shawl
+Sunglasses
+Hat
+Cap
+Sleep mask
+Hand cream
+Water bottle
+Snacks from home
+Sandwich from the airport
+Fast food bag
+Starbucks cup
+Coffee cup
+Gum wrapper
+Garbage bag
+Trash cart
+Flight attendant with a trash bag
+Cleaning crew
+Cleaner
+Vacuum
+Air purifier|hepa filter
+Lavatory|lavatory door
+Lavatory lock
+Toilet seat
+Toilet flush
+Vacuum toilet
+Paper cups by the sink
+Faucet
+Hand dryer
+Tissue|tissues
+Sanitary bags
+Ashtray in the bathroom
+Smoke detector in the bathroom
+No smoking sign in the bathroom
+Return to seat sign
+Fasten seat belt sign
+Lights dimmed
+Mood lighting
+Blue lights
+Purple lighting
+Night sky ceiling
+Ceiling
+Floor
+Carpet stains
+Aisle lights
+Cabin lights
+Partition walls
+Window frame
+Blinds
+Dimmable windows
+Electronic window shade
+Pods
+Suites
+Lie flat bed
+Recliner
+Cradle seat
+Premium economy
+Comfort plus
+Main cabin
+Basic economy
+Row 1
+Upper deck
+Lower deck
+Spiral staircase
+Bar
+Lounge
+Crew rest
+Galley carts
+Ovens
+Coffee maker
+Microwaves
+Refrigerator
+Ice drawer
+Trash compactor
+Storage bins
+Wheelchair storage
+Crew seats
+Flight attendant phone
+Interphone
+PA system
+Speaker
+Announcements
+Captain's announcement
+Welcome message
+Map screen
+Altitude display
+Airspeed display
+Outside temperature
+Time to destination
+Local time
+Tail camera
+Landing camera
+Movies on demand
+TV shows
+Music channels
+Games on screen
+Live TV
+News
+Weather report
+Map of the route
+Flight path
+Flight number
+Gate number
+Seatmate
+Neighbor
+Stranger
+Elbow
+Knees
+Feet on the bulkhead
+Shoes in the aisle
+Sock feet
+Long line
+Pushing in the aisle
+Overhead bin full
+Gate check
+Baggage
+Hand luggage
+Personal item
+Seat 1A
+Middle seat armrest
+Legs
+Babies crying
+Kids kicking
+Coughing
+Sneezing
+Snoring
+Turbulence bumps
+Takeoff
+Landing
+Taxiing
+Pushback
+Tug
+Tow truck
+Baggage cart
+Baggage handlers
+Luggage belt
+Catering truck
+Fuel truck
+De-icing truck|deicing
+De-icing fluid
+Snow
+Ice
+Hail
+Thunderstorm
+Fog
+Haze
+Sunbeams
+Blue sky
+Night sky
+Northern lights|aurora
+Shooting star
+Satellites
+Mountain peaks
+Snow-capped mountains
+Grand Canyon
+Desert
+Forest
+Lakes
+Rivers
+Islands
+Beaches
+Coastline
+Ships
+Boats
+Farmland
+Crop circles
+Roads
+Highways
+Bridges
+Skyscrapers
+Stadium
+Golf course
+Swimming pools
+Cars
+Trains
+Wind turbines
+Clouds below
+Cloud tops
+Above the clouds
+Earth's curve|curvature of the earth
+Horizon
+Shadow of the plane
+Glory|halo
+Helicopter
+Jets
+Fighter jets
+Blimp
+Hot air balloon
+Flock of birds
+Seagulls
+Eagle
+Air traffic control tower
+Control tower
+Terminal
+Gate
+Runway lights
+Taxiway
+Hangar
+Windsock
+Airport fence
+Plane spotters
+Grandma knitting
+Laptop screen
+Spreadsheets
+Phone screen
+Kindle reader
+Paperback
+Notebook
+Journal
+Headphone cord
+Charging cable
+Power bank
+Earphones
+Airpods
+Smartwatch
+Passport holder
+Wallet
+Glasses
+Contact lens case
+Pill bottle
+Inhaler
+Water spray
+Face mist
+Makeup
+Mirror compact
+Hairbrush
+Hair tie
+Pillowcase
+Seat cover
+Headrest cover
+Antimacassar
+Seat fabric
+Leather seats
+Seat buttons
+Seat controls
+Massage seat
+Footrest bar
+Leg rest
+Ottoman
+Privacy door
+Sliding door
+Minibar
+Vanity
+Shower spa
+Flight attendant jump seat
+Safety belts on crew seats
+Emergency equipment
+Life vests for babies
+Infant seat belt
+Bassinet hooks
+Wall bassinet
+Changing table in the bathroom
+Accessible lavatory
+Grab bar
+Call light
+Attendant light
+Chime
+Ding
+Seatbelt chime
+Galley curtain
+Snack station
+Self serve snacks
+Fruit basket
+Water station
+Cup of noodles
+Instant noodles
+Hot towels in first class
+Tablecloth
+Real silverware
+China plates
+Glassware
+Flowers in a vase
+Ice cream sundae
+Warm cookies
+Cheese course
+Caviar
+Steak
+Lobster
+Sushi
+Pizza
+Burger
+Chicken nuggets
+Mac and cheese
+Pasta salad
+Fruit cup
+Applesauce
+Pudding
+Jell-O

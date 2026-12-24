@@ -55,3 +55,501 @@ Someone's shadow
 A banana peel
 Escalator
 Piano keys on the floor
+
+[add]
+Parquet
+Floorboards
+Ceramic tile
+Porcelain tile
+Terrazzo
+Slate
+Flagstone
+Pavers
+Paving stones
+Veranda
+Stoop
+Front steps
+Area rug
+Persian rug
+Bearskin rug
+Runner rug
+Shag carpet
+Berber carpet
+Carpet tiles
+Floor mat
+Car floor mat
+Anti fatigue mat
+Rubber mat
+Foam mat
+Puzzle mat
+Play mat
+Exercise mat
+Dojo floor|tatami
+Tatami mat
+Wrestling ring
+Boxing ring
+Canvas
+Stage floor
+Theater stage
+Bandstand
+Gazebo
+Jetty
+Wharf
+Marina dock
+Floating dock
+Pontoon
+Gangway
+Jet bridge
+Airport walkway
+Travelator
+Tarmac
+Blacktop
+Macadam
+Gravel path
+Gravel driveway
+Crushed rock
+Cinder track
+Running track
+Rubber track
+Dirt road
+Dirt path
+Footpath
+Hiking trail
+Nature trail
+Bike path
+Bridle path
+Towpath
+Greenway
+Rail trail
+Boardwalk planks
+Promenade
+Esplanade
+Pedestrian bridge
+Footbridge
+Overpass
+Underpass
+Subway platform
+Train platform
+Bus stop
+Station platform
+Plaza
+Town square
+Courtyard
+Cloister
+Quad
+Campus lawn
+Front lawn
+Backyard
+Yard
+Lawn grass
+Clover
+Moss carpet
+Ground cover
+Dead grass
+Wet grass
+Dewy grass
+Frosty grass
+Tall grass
+Prairie
+Savanna
+Tundra
+Desert
+Sand dune
+Dunes
+Salt flat
+Mudflat
+Marsh
+Swamp
+Bog
+Peat
+Wetland
+Riverbed
+Creek bed
+Stream bed
+River rocks
+Slippery rocks
+Mossy rocks
+Tide flats
+Shoreline
+Beach sand
+Wet sand
+Seashore
+Shingle beach
+Pebble beach
+Coral reef
+Lava field
+Lava flow
+Volcano crater
+Glacier
+Ice sheet
+Snowfield
+Snowbank
+Snowdrift
+Powder snow
+Packed snow
+Black ice
+Thin ice
+Frozen pond
+Frozen river
+Ice road
+Ice floe
+Ice shelf
+Permafrost
+Crust
+Crunchy snow
+Hail
+Sleet
+Mud puddle
+Rain puddle
+Wet pavement
+Slick floor
+Waxed floor
+Freshly mopped floor
+Polished floor
+Squeaky floor
+Creaky floorboards
+Creaky stairs
+Tacks
+Toy blocks
+Jacks game
+Rubber duck
+Stuffed animal
+Pillow fort
+Mattress on the floor
+Air mattress
+Bounce house
+Inflatable castle
+Ball pit
+Foam pit
+Springboard
+Diving board
+Pool deck
+Pool edge
+Pool steps
+Hot tub step
+Shower floor
+Bathtub
+Bath tile
+Kitchen floor
+Bathroom floor
+Basement floor
+Garage floor
+Attic floor
+Subfloor
+Joists
+Rafters
+Beam
+I beam
+Girder
+Scaffolding
+Boat dock
+Paddleboard
+Raft
+Log raft
+Floating log
+Fallen log
+Tree trunk
+Tree branch
+Treehouse floor
+Rope ladder
+Jungle gym
+Slide ladder
+Sandbox
+Playground rubber
+Rubber mulch
+Pea gravel
+Bark mulch
+Pine straw
+Leaf litter
+Autumn leaves
+Piles of leaves
+Grass clippings
+Hay bales
+Haystack
+Straw bale
+Corn field
+Wheat field
+Rice paddy
+Vineyard
+Orchard
+Pasture
+Paddock
+Barnyard
+Stable floor
+Horse stall
+Muck
+Manure
+Sheep dung
+Deer droppings
+Bird droppings
+Pigeon poop
+Gum on the sidewalk
+Chewing gum
+Sticky floor
+Movie theater floor
+Popcorn on the floor
+Spilled soda
+Ice cubes
+Banana peel
+Orange peel
+Peanut shells
+Sunflower seeds
+Cigarette butts
+Broken bottle
+Crushed can
+Paper cup
+Plastic cup
+Napkin
+Tissue
+Toilet paper
+Paper towel
+Cardboard
+Cardboard box
+Newspaper
+Magazine
+Chalk art
+Sidewalk chalk
+Hopscotch grid
+Painted lines
+Lane lines
+Zebra crossing
+Pelican crossing
+Tactile paving
+Braille tiles
+Curb cut
+Gutter
+Storm drain
+Drain cover
+Utility cover
+Grating
+Metal grate
+Steel plate
+Road plate
+Cattle guard|cattle grid
+Rumble strip
+Speed hump
+Speed table
+Traffic island
+Roundabout
+Intersection
+Crossroads
+Shoulder
+Hard shoulder
+Verge
+Road verge
+Median strip
+Bike lane
+Bus lane
+Brick road
+Yellow brick road
+Brick path
+Brick sidewalk
+Stone path
+Stone steps
+Stone bridge
+Wooden bridge
+Covered bridge
+Drawbridge
+Swing bridge
+Log bridge
+Plank bridge
+Bamboo bridge
+Wobbly bridge
+Swinging bridge
+Canopy walkway
+Treetop walkway
+Cliff walk
+Via ferrata
+Ledge
+Window ledge
+Balcony
+Rooftop
+Terrace
+Fire escape stairs
+Spiral staircase
+Grand staircase
+Back stairs
+Basement stairs
+Stairwell
+Landing
+Step ladder
+Park bench
+Picnic table
+Bleachers
+Stadium steps
+Grandstand
+Court
+Volleyball court
+Badminton court
+Squash court
+Pickleball court
+Hockey rink
+Roller rink
+Skating rink
+Skate park
+Half pipe
+Bowling alley
+Dance studio floor
+Ballroom floor
+Sprung floor
+Stage boards
+Runway at a fashion show
+Fashion runway
+Airport runway
+Taxiway
+Apron
+Helipad
+Landing strip
+Airstrip
+Racetrack
+Race track
+Dirt track
+Oval track
+Velodrome
+Cycling track
+Equestrian arena
+Rodeo arena
+Bullring
+Arena floor
+Arena sand
+Gym court
+Hardwood court
+Clay court
+Grass court
+Putting green
+Fairway
+Rough
+Bunker
+Sand trap
+Tee box
+Driving range
+Infield dirt
+Warning track
+Outfield grass
+First base
+Second base
+Third base
+Batter's box
+On deck circle
+End zone
+Sideline
+Midfield
+Center court
+Penalty box
+Goal line
+Pitch
+Cricket pitch
+Wicket
+Crease
+Rugby pitch
+Balance board
+Bosu ball
+Wobble board
+Treadmill belt
+Moving sidewalk|people mover
+Escalator steps
+Elevator floor
+Glass walkway
+Skydeck
+Observation deck
+Edge walk
+Sky bridge
+Rope walk
+High wire
+Wire
+Tight wire
+Stilt walk
+Fire walk
+Coals
+Embers
+Hot asphalt
+Hot metal
+Heated floor
+Cold floor
+Cold tile
+Stone floor
+Earthen floor
+Mud floor
+Concrete floor
+Epoxy floor
+Rubber floor
+Cork tiles
+Vinyl planks
+Engineered wood
+Bamboo flooring
+Teak deck
+Composite deck
+Wooden deck
+Wooden planks
+Duckboards
+Board path
+Plank road
+Corduroy road
+Log road
+Railroad ties|sleepers
+Rail
+Train rail
+Track ballast
+Ballast stones
+Bridge deck
+Dam wall
+Castle wall
+Great Wall of China
+Rampart
+Battlements
+Fortress walls
+City walls
+Ancient ruins
+Roman road
+Appian Way
+Inca Trail
+Camino de Santiago
+Appalachian Trail
+Pacific Crest Trail
+Abbey Road
+Champs Elysees
+Las Vegas Strip
+Times Square
+Brooklyn Bridge
+Golden Gate Bridge
+Shibuya Crossing
+Giant's Causeway
+Lunar surface
+Water bed
+Bed of nails
+Shells on the beach
+Seaweed on the beach
+Driftwood
+Kelp
+Barnacles
+Sea glass
+Sand dollar
+Rocks at low tide
+Toadstool
+Fairy ring
+Molehill
+Ant hill
+Pothole
+Crack in the sidewalk
+Sidewalk crack
+Snow bridge
+Cornice
+Avalanche debris
+Scree
+Talus
+Boulder field
+Rock ledge
+Mountain pass
+Ridge
+Summit
+Peak
+Mountain top
+Hilltop
+Slope
+Ski run
+Bunny slope
+Moguls
+Snow trail
+Snowshoe path
+Sled run
+Toboggan run

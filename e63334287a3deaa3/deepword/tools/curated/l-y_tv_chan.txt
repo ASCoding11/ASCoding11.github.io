@@ -41,3 +41,603 @@ Telemundo
 Turner Classic Movies
 Syfy
 Travel Channel
+
+[drop]
+quigglegigglesons porkison familsonity
+
+[add]
+Nick at Nite
+Discovery Family
+Netflix
+Hulu
+Prime Video|amazon prime video
+Disney+|disney plus
+Max|hbo max
+Paramount+|paramount plus
+Peacock
+Apple TV+|apple tv plus
+YouTube TV
+Tubi
+Pluto TV
+ESPNews
+ESPN Deportes
+ACC Network
+Pac-12 Network|pac 12 network
+Longhorn Network
+CBS Sports Network
+Fox Sports 2|fs2
+Fox Soccer Plus
+beIN Sports|bein sports
+NBCSN
+Olympic Channel
+Stadium
+Marquee Sports Network
+YES Network
+NESN
+SportsNet New York|sny
+MASN
+Bally Sports
+FanDuel Sports Network
+Root Sports
+Altitude
+Spectrum SportsNet
+AT&T SportsNet
+Willow
+Fight Network
+WWE Network
+Sportsman Channel
+World Fishing Network
+Pursuit Channel
+RFD-TV|rfd tv
+Hallmark Movies and Mysteries
+Hallmark Family|hallmark drama
+Lifetime Movie Network|lmn
+Great American Family
+UPtv|up tv
+TV One
+Cleo TV
+Aspire
+Grit
+Laff
+Ion Mystery
+Comet
+Charge!|charge
+TBD
+Antenna TV
+Cozi TV
+Catchy Comedy|decades
+Heroes and Icons|h&i
+Start TV
+Movies!
+This TV
+Get TV|gettv
+Story Television
+Rewind TV
+Retro TV
+MeTV Toons
+MeTV+|metv plus
+Dabl
+Circle
+Defy TV
+True Crime Network
+Quest
+Scripps News
+AccuWeather Network
+Fox Weather
+NewsNation|wgn america
+WGN
+Fox Soul
+American Heroes Channel|military channel
+Discovery Life
+Discovery Familia
+Discovery en Espanol
+Motor Trend|motortrend
+Velocity
+DIY Network
+Fine Living
+Great American Country
+Crime and Investigation
+FYI
+History en Espanol
+Vice TV|viceland
+Pop TV
+Chiller
+Cloo
+Esquire Network
+Style Network
+Sprout
+NickMusic
+MTV Classic
+mtvU
+VH1 Classic
+CMT Music
+BET Her
+Palladia
+AXS TV
+HDNet
+Classic Arts Showcase
+EWTN
+TBN|trinity broadcasting network
+Daystar
+Inspiration Network
+Hillsong Channel
+God TV
+BYUtv|byu tv
+CNN International
+CNN en Espanol
+CNBC World
+C-SPAN 2|cspan2
+C-SPAN 3|cspan3
+Link TV
+Free Speech TV
+Al Jazeera America
+Fusion TV
+UniMas|unimás
+Galavision
+Estrella TV
+Azteca America
+Universo
+V-me
+Discovery Kids
+Epix|mgm+|mgm plus
+The Movie Channel
+Flix
+Encore|starz encore
+HBO Family
+HBO 2
+HBO Signature
+HBO Comedy
+HBO Zone
+HBO Latino
+Showtime 2
+ActionMax
+Cartoonito
+Kids' WB|kids wb
+4Kids TV
+CBS Kids
+PAX TV|pax
+TechTV
+ZDTV
+The Hub|hub network
+Soapnet
+Trio
+Fox Reality
+Jewelry Television
+ShopHQ|evine
+ShopNBC
+BBC Scotland
+ITV3
+ITV4
+ITVBe
+CITV
+More4
+4Music
+5USA
+5Star
+5Action
+Sky Max
+Sky Showcase
+Sky Arts
+Sky Cinema
+Sky Comedy
+Sky Crime
+Sky Kids
+Sky Witness
+Sky History
+Sky Mix
+Sky Sports News
+Premier Sports
+Gold
+W
+Alibi
+Yesterday
+Drama
+Eden
+Really
+Quest Red
+DMAX
+Blaze
+Challenge
+Pick
+Tiny Pop
+Pop
+Kix
+GB News
+TalkTV
+UTV
+Virgin Media One
+Virgin Media Two
+Virgin Media Three
+RTEjr
+Citytv
+CTV 2
+Omni Television
+APTN
+Noovo
+Tele-Quebec
+ICI Radio-Canada Tele|radio canada
+TSN
+Sportsnet
+RDS
+CP24
+CBC News Network
+CTV News Channel
+Much|muchmusic
+Space|ctv sci-fi
+Showcase
+Slice
+W Network
+HGTV Canada
+Food Network Canada
+Discovery Canada
+History Canada
+Super Channel
+Crave
+Bravo Canada
+Vision TV
+ABC ME|abc entertains
+ABC News Australia
+SBS Viceland
+NITV
+7two
+7mate
+7flix
+9Go!|9go
+9Gem
+9Life
+9Rush
+10 Bold
+10 Peach
+Foxtel
+Fox Sports Australia
+Fox Footy
+Sky News Australia
+WIN Television
+Prime7
+Southern Cross
+TVNZ 1
+TVNZ 2
+Three|three nz
+Sky Sport NZ
+Maori Television
+Duke
+DD National
+Doordarshan
+DD News
+Star Vijay
+Asianet
+Gemini TV
+ETV Telugu
+Zee Marathi
+Sony Ten
+Sony Six
+Sony SAB|sab tv
+Star Bharat
+Zee Cinema
+Star Gold
+Sony Max|set max
+Zee Bangla
+Star Jalsha
+Colors Marathi
+Colors Kannada
+Udaya TV
+KTV
+Raj TV
+Kalaignar TV
+Jaya TV
+Polimer TV
+Surya TV
+Mazhavil Manorama
+Hungama TV
+Sonic
+Times Now
+Republic TV
+India TV
+ABP News
+Zee News
+News18
+CNN-News18
+India Today
+DD Sports
+DD Bharati
+Star Movies
+Movies Now
+Zee Cafe
+Comedy Central India
+9XM
+B4U
+Zing
+Geo TV
+ARY Digital
+Hum TV
+Express News
+Dawn News
+Samaa TV
+PTV Sports
+A Sports
+Ten Sports
+Channel i
+ATN Bangla
+Somoy TV
+NHK BS
+Tokyo Broadcasting System
+Kansai TV
+Asahi Broadcasting|abc tv japan
+Kids Station
+Space Shower TV
+EBS|educational broadcasting system
+YTN
+OBS
+Channel CGV
+JTBC2
+Dragon TV
+Zhejiang TV
+Jiangsu TV
+Beijing TV
+Shenzhen TV
+CTS|chinese television system
+FTV|formosa television
+PTS|public television service
+SET TV|sanlih
+EBC|eastern broadcasting
+CTi TV
+ViuTV
+RTHK
+HOY TV
+Kapamilya Channel
+A2Z
+GTV
+Net 25
+IBC
+CNN Philippines
+One Sports
+UNTV
+Channel 5 Thailand
+Thai PBS
+Workpoint TV
+Amarin TV
+NBT
+Mono 29
+Trans7
+TVRI
+Kompas TV
+iNews
+TV One Indonesia
+TV3 Malaysia
+RTM TV1
+TV2 Malaysia
+NTV7
+TV9
+Astro
+Astro Ria
+Astro Awani
+Channel 5 Singapore
+Channel 8
+CNA|channel newsasia
+Channel U
+Suria
+Vasantham
+VTV1
+VTV3
+HTV
+MBC 2
+MBC 4
+MBC Action
+MBC Drama
+Rotana
+Dubai TV
+Abu Dhabi TV
+LBC
+MTV Lebanon
+Al Jadeed
+OSN
+Spacetoon
+Al Mayadeen
+Asharq News
+Al Saudiya|saudi tv
+SBC
+Kuwait TV
+Qatar TV
+Al Rai
+Nile TV
+CBC Egypt
+ON TV
+DMC
+Al Hayat
+Al Nahar
+MBC Masr
+IRIB TV1
+IRIB TV3
+Manoto
+Reshet 13
+i24news
+Channel 14 Israel
+Haberturk
+Beyaz TV
+Phoenix|phoenix germany
+ZDFneo
+Tagesschau24
+Sport1
+Sixx
+ProSieben Maxx
+Nitro
+Tele 5
+Sky Deutschland
+BR Fernsehen
+WDR
+NDR
+MDR
+SWR
+HR Fernsehen
+rbb
+C8
+CNews
+BFM TV
+franceinfo
+Gulli
+6ter
+RMC Story
+RMC Decouverte
+Cherie 25
+L'Equipe|lequipe
+Paris Premiere
+Piwi+
+Cine+
+Italia 1
+Nove
+Real Time
+Sky TG24
+Rai News 24
+Rai Yoyo
+Boing
+Iris
+Cielo
+20 Mediaset
+Focus
+TV3 Catalonia|tv3 catalunya
+Canal Sur
+Telemadrid
+Clan
+Teledeporte
+Neox
+Nova Spain
+Mega Spain
+24h
+CMTV
+NPO 2
+SBS6
+Veronica
+Net5
+RTL 7
+RTL 8
+NPO Zapp
+Canvas
+Ketnet
+Play4
+Tipik
+SVT1
+Kanal 5
+TV3 Sweden
+TV 2 Denmark
+Nelonen
+TV Puls
+TVN24
+TNT Russia
+Pyatnitsa
+TV3 Russia
+Karusel
+Domashny
+ICTV
+Novyi Kanal
+Ukraina
+Suspilne
+RTL Klub
+TV2 Hungary
+TVR1
+Pro TV
+Antena 1
+Kanal D Romania
+ERT1
+Skai TV
+Star Channel Greece
+RTS1
+Pink|tv pink
+ServusTV
+Puls 4
+RTS Un
+RSI LA1
+Canal 5 Mexico
+Azteca 7
+Imagen Television
+Canal Once
+Canal 22
+Multimedios
+Milenio TV
+Foro TV
+Telehit
+Bandamax
+Distrito Comedia
+Unicable
+RedeTV!|redetv
+TV Cultura
+GloboNews
+SporTV
+Multishow
+Gloob
+Canal Brasil
+TV Brasil
+Rede Vida
+TV Publica
+Canal 9 Argentina
+TN|todo noticias
+C5N
+TyC Sports
+Cronica TV
+Encuentro
+Pakapaka
+Canal 1 Colombia
+Senal Colombia
+Televen
+VTV Venezuela
+Globovision
+Latina Television
+ATV Peru
+Panamericana Television
+TV Peru
+Warner Channel
+Space Latin America
+TNT Series
+Star Channel
+Cinecanal
+Fox Sports Latin America
+SABC 1
+SABC 2
+SABC 3
+e.tv|etv south africa
+DStv
+SuperSport
+Mzansi Magic
+kykNET
+NTA
+Channels TV
+TVC News
+AIT
+Arise News
+Silverbird TV
+KTN
+NTV Kenya
+Citizen TV
+KBC
+TBC1
+GBC
+TV3 Ghana
+EBC Ethiopia
+NBS Uganda
+UBC
+ZNBC
+ZBC
+RTI Cote d'Ivoire
+RTS Senegal
+ORTM
+Canal 2 International
+CRTV
+Al Aoula
+Medi1 TV
+Television Tunisienne
+Nollywood TV
+Trace TV|trace urban
+EbonyLife TV
+NHK World
+Al Jazeera English
+Nat Geo Wild|national geographic wild
+Nat Geo Kids
+Discovery Science
+Discovery Turbo
+Discovery Historia
+H2|history 2
+Duck TV
+Da Vinci Kids
+Luxe TV
+Motorvision TV
+Red Bull TV
+DAZN

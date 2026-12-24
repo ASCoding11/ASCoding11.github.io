@@ -43,3 +43,440 @@ dutch oven cobbler
 banana boats
 damper
 mountain pies
+
+[add]
+Campfire nachos
+Campfire pizza
+Pie iron pizza
+Pudgy pies
+Campfire cones
+Campfire popcorn
+Campfire bread
+Campfire stew
+Campfire chili
+Campfire potatoes
+Campfire corn
+Campfire eggs
+Campfire breakfast
+Campfire quesadillas
+Campfire cinnamon rolls
+Campfire apple crisp
+Campfire banana splits
+Baked apples
+Roasted apples
+Roasted corn
+Roasted potatoes
+Baked potatoes
+Foil potatoes
+Roasted peppers
+Roasted onions
+Grilled vegetables
+Grilled corn
+Grilled chicken
+Grilled fish
+Grilled shrimp
+Grilled sausages
+Grilled steak
+Grilled pineapple
+Grilled peaches
+Grilled bananas
+Shish kebabs
+Chicken skewers
+Veggie skewers
+Fruit skewers
+Hot dog on a stick
+Sausage on a stick
+Bacon on a stick
+Bread on a stick|stick bread
+Twist bread
+Dough boys
+Campfire biscuits
+Pancakes on a griddle
+Skillet breakfast
+Skillet potatoes
+Breakfast hash
+Camp hash
+Bacon and eggs
+Egg in a hole
+Eggs in an orange
+Egg muffins
+Omelet in a bag
+Sausage gravy
+Breakfast skillet
+Cowboy breakfast
+Cowboy beans
+Cowboy coffee
+Cowboy stew
+Chuckwagon stew
+Dutch oven chicken
+Dutch oven potatoes
+Dutch oven lasagna
+Dutch oven pizza
+Dutch oven bread
+Dutch oven cake
+Dutch oven brownies
+Dump cake
+Peach cobbler
+Cherry cobbler
+Apple cobbler
+Blueberry cobbler
+Apple crisp
+Fried fish
+Pan fried trout
+Fish fry
+Fresh caught fish
+Walleye
+Perch
+Crappie
+Bluegill
+Salmon steaks
+Pike
+Crawdads
+Frog legs
+Wild mushrooms
+Wild berries
+Huckleberries
+Blackberries
+Raspberries
+Wild blueberries
+Pine nuts
+Acorns
+Rabbit
+Wild game
+Elk
+Bear meat
+Duck breast
+Grouse
+Pheasant
+Quail
+Dehydrated meals
+Backpacking meals
+Mountain house
+Instant oatmeal
+Instant mashed potatoes
+Instant rice
+Minute rice
+Instant coffee
+Instant noodles
+Cup of noodles
+Instant soup
+Cup a soup
+Knorr sides
+Rice a roni
+Pasta sides
+Couscous packets
+Tuna packets
+Chicken packets
+Salmon packets
+Foil pouch tuna
+Canned chicken
+Canned salmon
+Canned sardines
+Canned chili
+Canned stew
+Dinty moore stew
+Canned ravioli
+Chef boyardee
+Beefaroni
+Vienna sausages
+Deviled ham
+Corned beef
+Canned ham
+Canned peaches
+Canned pears
+Mandarin oranges
+Fruit cups
+Peanut butter packets
+Nut butter packets
+Honey packets
+Jelly packets
+Tortilla wraps
+Peanut butter wraps
+Pita bread
+Bagel sandwich
+Hard cheese
+Cheddar
+Parmesan
+Babybel cheese
+Cured meats
+Pepperoni
+Pepperoni sticks
+Meat sticks
+Turkey jerky
+Salmon jerky
+Pemmican
+Hardtack
+Logan bread
+Gorp
+Fig bars
+Fig newtons
+Larabars
+Kind bars
+Protein bars
+Rxbars
+Power bars
+Snickers
+Peanut m and ms
+M and ms
+Reeses
+Hershey bars
+Peanut butter cups
+Smores cookies
+Smores bars
+Smores dip
+Smores nachos
+Reeses smores
+Smore pops
+Marshmallow roast|roasted marshmallows
+Toasted marshmallows
+Burnt marshmallows
+Giant marshmallows
+Peeps
+Rice krispie treats
+Dried mango
+Dried apricots
+Dried apples
+Dried cranberries
+Banana chips
+Apple rings
+Dates
+Prunes
+Coconut chips
+Energy balls
+Energy bites
+Protein balls
+Granola clusters
+Oat bars
+Breakfast bars
+Nutri grain bars
+Belvita
+Biscotti
+Shortbread
+Oreos
+Chips ahoy
+Nilla wafers
+Graham cracker sandwiches
+Moon pies
+Snack cakes
+Fruit pies
+Hand pies
+Apple turnovers
+Danish
+Coffee cake squares
+Muffins in a bag
+Pancake shaker
+Bisquick
+Just add water pancakes
+Biscuit mix
+Cornbread mix
+Jiffy mix
+Dutch oven cornbread
+Fry bread
+Johnny cakes
+Flapjacks
+Crepes
+French toast casserole
+Breakfast casserole
+Breakfast tacos
+Breakfast quesadilla
+Egg sandwiches
+Sausage biscuits
+Bacon sandwiches
+Sloppy joes
+Taco in a bag
+Frito pie
+Chili dogs
+Chili cheese dogs
+Corn dogs
+Polish sausage
+Hot links
+Smoked sausage
+Andouille sausage
+Burger patties
+Cheeseburgers
+Sliders
+Turkey burgers
+Chicken sandwiches
+Grilled chicken sandwiches
+Pulled pork sandwiches
+Bbq chicken
+Bbq ribs
+Barbecue
+Bbq
+Kabobs
+Fajita packets
+Shrimp boil
+Low country boil
+Crab boil
+Clam bake
+Corn and potatoes
+Hobo dinner
+Hobo stew
+Mulligan stew
+Brunswick stew
+Beef stew
+Irish stew
+Chicken stew
+Pot pie
+Shepherds pie
+One pot pasta
+Pasta with sauce
+Spaghetti and meatballs
+Mac n cheese
+Kraft mac and cheese
+Velveeta shells
+Ramen bombs
+Pad thai packets
+Curry packets
+Indian packets
+Tasty bite
+Burritos
+Bean burritos
+Rice and beans
+Red beans and rice
+Black beans and rice
+Lentil stew
+Chickpea curry
+Dal
+Falafel
+Veggie burgers
+Tofu scramble
+Veggie dogs
+Pasta salad
+Fruit kebabs
+Watermelon slices
+Cantaloupe slices
+Pineapple slices
+Orange slices
+Apple slices
+Pears
+Plums
+Peaches
+Nectarines
+Cherries
+Clementines
+Cuties
+Carrot sticks
+Celery sticks
+Cucumber slices
+Cherry tomatoes
+Snap peas
+Bell peppers
+Veggie tray
+Ranch dip
+French onion dip
+Bean dip
+Cheese dip
+Spinach dip
+Seven layer dip
+Chips and salsa
+Chips and dip
+Chips and guac
+Tortilla chips and salsa
+Nacho cheese
+Cheese whiz
+Spray cheese|easy cheese
+Crackers and cheese
+Summer sausage and cheese
+Charcuterie
+Pickled eggs
+Deviled eggs
+Hard boiled eggs
+Baked beans
+Bush's baked beans
+Ranch style beans
+Potato chips
+Kettle corn
+Jiffy pop popcorn
+Peanut butter and banana
+Smores in a cone
+Waffle cone smores
+Hot apple cider
+Apple cider
+Mulled cider
+Cocoa
+Tea bags
+Chai
+Instant hot chocolate
+Coffee in a percolator
+Percolator coffee
+Pour over coffee
+French press coffee
+Cold brew
+Iced tea
+Sweet tea
+Sun tea
+Powdered drink mix
+Tang
+Gatorade
+Powerade
+Electrolyte drink
+Kool aid
+Crystal light
+Juice
+Capri sun
+Lemonade mix
+Pink lemonade
+Sports drinks
+Soda pop
+Root beer
+Ginger ale
+Sparkling water
+Fresh berries
+Dutch oven peach cobbler
+Pineapple upside down cake
+Cake in an orange
+Brownies in an orange
+Muffins in an orange
+Campfire cake
+Cupcakes
+Donut holes
+Fried dough
+Funnel cake
+Beignets
+Churros
+Sopapillas
+Cinnamon sugar tortillas
+Grilled cheese sandwiches
+Pie iron sandwiches
+Toasties
+Reubens
+Paninis
+Ham sandwiches
+Turkey sandwiches
+Bologna sandwiches
+Fried bologna
+Spam sandwiches
+Fried spam
+Spam musubi
+Hot pockets
+Cold cuts
+Deli meat
+Lunch meat
+Sub sandwiches
+Hoagies
+Wraps
+Lettuce wraps
+Chicken salad
+Ham salad
+Bean salad
+Three bean salad
+Corn salad
+Watermelon salad
+Fruit cocktail
+Jello cups
+Pudding cups
+Snack packs
+Instant pudding
+No bake cookies
+No bake cheesecake
+Cookie dough
+Brownies
+Blondies
+Lemon bars
+Seven layer bars
+Monster cookies
+Oatmeal cookies
+Chocolate chip cookies
+Peanut butter cookies
+Sugar cookies

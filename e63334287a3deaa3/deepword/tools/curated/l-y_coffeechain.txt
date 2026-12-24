@@ -45,3 +45,251 @@ pj's
 stan's
 honey dew
 yum yum
+
+[add]
+# ---- United States
+Ellianos Coffee|ellianos
+Kaldi's Coffee|kaldis coffee
+Joe Coffee
+Birch Coffee
+Think Coffee
+Bucks County Coffee
+Beans & Brews|beans and brews
+Groundwork Coffee
+Verve Coffee
+Ritual Coffee
+Sightglass Coffee
+Four Barrel Coffee
+Equator Coffees
+Klatch Coffee
+Cuvee Coffee
+Common Grounds
+Barnie's Coffee|barnies coffee
+Pavement Coffeehouse
+George Howell Coffee
+Espresso Royale
+Kahwa Coffee
+Flour Bakery
+Atlanta Bread Company|atlanta bread
+Kneaders Bakery|kneaders
+Specialty's Café & Bakery|specialtys
+Wildflower Bread Company
+La Brea Bakery
+Tartine
+Bouchon Bakery
+Lady M
+Smallcakes
+Kolache Factory
+Ben's Soft Pretzels|bens soft pretzels
+Philly Pretzel Factory
+Cookies by Design
+Cheryl's Cookies|cheryls cookies
+Dirty Dough
+Twisted Sugar
+Cinnaholic
+Western Bagel
+Bagel Brothers
+Goldberg's Bagels|goldbergs bagels
+Bosa Donuts
+Jack's Donuts|jacks donuts
+Donut Palace
+Donut Connection
+Glazed and Confused
+The Salty Donut|salty donut
+Donut Bar
+Sugar Shack Donuts
+Peace Love and Little Donuts
+Mojo Donuts
+Amy's Donuts|amys donuts
+Sidecar Doughnuts
+# ---- United Kingdom and Ireland
+Coffee#1|coffee number one|coffee 1
+Department of Coffee and Social Affairs
+Grind
+Warrens Bakery
+Cooplands
+Percy Ingle
+Thomas the Baker
+Firkins
+Sayers
+Ole & Steen|ole and steen
+Lola's Cupcakes|lolas cupcakes
+Hummingbird Bakery
+EAT.|eat
+Millie's Cookies|millies cookies
+Ben's Cookies|bens cookies
+Wenzel's Bakery|wenzels
+West Cornwall Pasty Company|west cornwall pasty co
+Crussh
+Doughnut Time
+Crosstown Doughnuts
+Dum Dum Donutterie
+Bewley's|bewleys
+Cafe Sol
+Butlers Chocolate Cafe|butlers
+# ---- Europe
+Ladurée|laduree
+Pierre Hermé|pierre herme
+Maison Kayser|eric kayser
+Boulangerie Ange
+Marie Blachère|marie blachere
+Columbus Café|columbus cafe
+Le Fournil de Pierre
+La Mie Câline|la mie caline
+Pomme de Pain
+Lenôtre|lenotre
+Fauchon
+Kamps
+Le Crobag
+Ditsch
+Back-Factory|back factory
+BackWerk|backwerk
+Coffee Fellows
+Balzac Coffee
+Einstein Kaffee
+Bäckerei Junge|junge
+Steinecke
+Anker
+Ströck|strock
+Aida
+Der Mann
+Sprüngli|sprungli
+Brezelkönig|brezelkonig
+Bakker Bart
+Bagels & Beans|bagels and beans
+Coffee Company
+Simon Lévelt|simon levelt
+Doppio Espresso
+Panos
+Exki
+Espresso House
+Wayne's Coffee|waynes coffee
+Baresso
+Lagkagehuset
+Fazer Café|fazer cafe
+Arnolds
+Granier
+Rodilla
+Pans & Company|pans and company
+Viena Capellanes
+Santagloria
+Manolo Bakes
+Segafredo Zanetti Espresso|segafredo
+Arnold Coffee
+A Padaria Portuguesa|padaria portuguesa
+Everest
+Grigoris
+Simit Sarayı|simit sarayi
+Kahve Dünyası|kahve dunyasi
+MADO|mado
+Shokoladnitsa
+Coffee Like
+Cofix
+Arcaffe
+Roladin
+Landwer
+# ---- Middle East, Africa and India
+Barn's|barns
+Dr. Cafe|dr cafe
+Half Million
+Chaayos
+Third Wave Coffee
+Blue Tokai
+Theobroma
+Karachi Bakery
+Chai Sutta Bar
+MBA Chai Wala
+Mad Over Donuts
+Vida e Caffè|vida e caffe
+Seattle Coffee Company
+Mugg & Bean|mugg and bean
+Bootlegger Coffee
+Tomoca
+Art Caffé|art caffe
+# ---- Asia and Australia
+Saint Marc Café|saint marc cafe
+Kohikan
+Café de Crié|cafe de crie
+Pronto
+Beck's Coffee Shop|becks coffee
+Ginza Renoir|renoir
+Pompadour
+Vie de France
+Little Mermaid
+Beard Papa's|beard papa
+The Venti
+Chagee
+Maan Coffee
+Holiland
+BreadTalk|bread talk
+Christine Bakery
+Maxim's Cakes|maxims cakes
+Cama Café|cama cafe
+Wu Pao Chun Bakery
+Kopi Kenangan
+Janji Jiwa
+Toast Box
+Ya Kun Kaya Toast|ya kun
+Killiney Kopitiam|killiney
+Phúc Long|phuc long
+The Coffee House
+Cộng Cà Phê|cong caphe|cong ca phe
+Inthanin
+Black Canyon Coffee
+Figaro Coffee
+Pan de Manila
+Julie's Bakeshop|julies bakeshop
+French Baker
+Conti's|contis
+Breadtop
+Wild Bean Cafe
+Degani
+Robert Harris
+Mojo Coffee
+# ---- the Americas
+Oma
+Tostao
+Café Martínez|cafe martinez
+Havanna
+Bonafide
+Cielito Querido Café|cielito querido
+Punta del Cielo
+The Italian Coffee Company|italian coffee
+El Globo
+Casa do Pão de Queijo|casa do pao de queijo
+Fran's Café|frans cafe
+Café Dépôt|cafe depot
+Presse Café|presse cafe
+Williams Fresh Café|williams fresh cafe
+COBS Bread|cobs
+Au Pain Doré|au pain dore
+Kettleman's Bagel|kettlemans
+Crumbs Bake Shop|crumbs
+Pretzel Time
+Chesapeake Bagel Bakery
+Zaro's Family Bakery|zaros
+Hot Breads
+Cake Box
+Bettys|bettys tea rooms
+Konditor & Cook|konditor
+Benugo
+Pumpkin Café|pumpkin cafe
+Délice de France|delice de france
+Puccino's|puccinos
+illy Caffè|illy
+Coffee Planet
+Hostess Bakery Outlet
+Entenmann's Bakery Outlet|entenmanns outlet
+Pepperidge Farm Thrift Store
+Flowers Bakery Outlet
+Caffè Vergnano|caffe vergnano
+Hokkaido Baked Cheese Tart
+Pablo cheese tart|pablo
+Bake Cheese Tart
+Saint Honore Cake Shop
+Tai Cheong Bakery
+Kimuraya
+Hokuo
+Yamazaki Bakery
+Costa Express
+Starbucks Reserve

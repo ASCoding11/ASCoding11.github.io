@@ -45,3 +45,522 @@ pool balls
 Beetlejuice suit
 lighthouse
 agate
+
+[add]
+American flag|Stars and Stripes|Old Glory
+Polo shirt
+Oxford shirt
+Button-down shirt
+Breton shirt|Breton stripe top
+Striped blouse
+Seersucker suit|seersucker
+Blazer
+Boating blazer
+Striped cardigan
+Sweatshirt
+Turtleneck
+Tank top
+Crop top
+Onesie
+Romper
+Overalls
+Bib overalls|railroad overalls
+Engineer cap|railroad cap
+Conductor hat
+Cat in the Hat hat
+Dennis the Menace sweater
+Charlie Brown zigzag
+Jailbird outfit
+Gondolier shirt
+Bumblebee outfit
+Candy striper uniform
+Hospital gown
+Hockey jersey
+Basketball jersey
+Referee jersey
+Tube socks
+Knee socks
+Thigh-high socks
+Ankle socks
+Toe socks
+Leg warmers
+Arm warmers
+Adidas tracksuit
+Adidas logo
+Adidas Superstar
+Puma logo
+Onitsuka Tiger shoes
+Nike Cortez
+Swimsuit cover-up
+Board shorts
+Bikini
+Sweatpants
+Bathrobe
+Windbreaker
+Watch strap|NATO strap
+Guitar strap
+Tote bag
+Beach bag
+Luggage strap
+Hot dog stand umbrella
+Patio umbrella
+Cabana
+Beach hut
+Deck chair
+Lawn chair
+Pool float
+Carnival tent
+Big top
+Merry-go-round|carousel
+Fun house
+Bunting
+Pennant
+Rainbow flag
+Trans flag|transgender flag
+Bisexual flag
+Flag of Austria|Austrian flag
+Flag of Belgium|Belgian flag
+Flag of Hungary|Hungarian flag
+Flag of Bulgaria|Bulgarian flag
+Flag of Romania|Romanian flag
+Flag of Poland|Polish flag
+Flag of Ukraine|Ukrainian flag
+Flag of Estonia|Estonian flag
+Flag of Latvia|Latvian flag
+Flag of Lithuania|Lithuanian flag
+Flag of Armenia|Armenian flag
+Flag of Colombia|Colombian flag
+Flag of Venezuela|Venezuelan flag
+Flag of Argentina|Argentine flag
+Flag of Uruguay|Uruguayan flag
+Flag of Costa Rica|Costa Rican flag
+Flag of Cuba|Cuban flag
+Flag of Egypt|Egyptian flag
+Flag of Nigeria|Nigerian flag
+Flag of Ghana|Ghanaian flag
+Flag of Sierra Leone
+Flag of Gabon
+Flag of Yemen
+Flag of Iraq
+Flag of Syria
+Flag of Sudan
+Flag of Indonesia|Indonesian flag
+Flag of India|Indian flag
+Flag of Spain|Spanish flag
+Flag of Peru|Peruvian flag
+Flag of Chad
+Flag of Mali
+Flag of Guinea
+Flag of Israel|Israeli flag
+Flag of Iran
+Flag of Gambia
+Flag of Botswana
+Flag of Mauritius
+Flag of Laos
+Flag of Myanmar
+Flag of Ethiopia
+Flag of Lesotho
+Flag of Bolivia
+Flag of Honduras
+Flag of El Salvador
+Flag of Nicaragua
+Flag of Guatemala
+Flag of Luxembourg
+Flag of Monaco
+Flag of Hawaii|Hawaii state flag
+Ohio flag
+Flag of Sri Lanka
+Flag of Kenya
+Flag of Uganda
+Flag of Zimbabwe
+Flag of South Africa
+Flag of Lebanon
+Flag of Jordan
+Flag of the UAE
+Flag of Kuwait
+Flag of Chile
+Flag of Ecuador
+Flag of Paraguay
+Flag of Cameroon
+Flag of Ivory Coast
+Flag of Senegal
+Flag of Togo
+Flag of Mauritania
+Flag of Croatia
+Flag of Serbia
+Flag of Slovenia
+Flag of Slovakia
+Flag of Andorra
+Flag of Moldova
+Flag of Belarus
+Flag of Azerbaijan
+Flag of Tajikistan
+Flag of Uzbekistan
+Flag of Malawi
+Flag of Rwanda
+Flag of Tanzania
+Flag of Zambia
+Flag of Namibia
+Flag of Mongolia
+Flag of Bahamas
+Flag of Barbados
+Flag of Trinidad and Tobago
+Flag of Kiribati
+Hazard tape
+Safety vest
+Reflective vest
+Traffic barrel|orange barrel
+Traffic barrier
+Speed bump
+Rumble strip
+Center line
+Shoulder line
+Stop line
+Toll gate
+Soccer field|soccer pitch
+Hockey rink
+Badminton court
+Gym floor
+Shuffleboard court
+Shelby Mustang
+Camaro
+Dodge Challenger
+Rally car
+Ambulance
+Fire truck
+Mail truck
+Train
+Amtrak train
+Bullet train
+Airplane
+Hot rod
+Racing helmet
+Surfboard
+Speedboat
+Life ring|life preserver
+Buoy
+Boardwalk
+Cape Hatteras Lighthouse
+Quilt
+Pillowcase
+Duvet cover
+Bedspread
+Comforter
+Afghan
+Serape|Mexican blanket
+Hudson's Bay blanket|Hudson's Bay point blanket
+Tea towel
+Apron
+Place mat
+Table runner
+Shower curtain
+Bath mat
+Bath towel
+Stripe toothpaste
+Graph paper
+Legal pad
+Index card
+Ledger
+Airmail envelope
+Gift box
+Elf costume
+North Pole
+Christmas sweater
+Cupcake liner
+Rainbow cake
+Tiramisu
+Trifle
+Swirl lollipop
+Saltwater taffy
+Licorice allsorts
+Candy stick
+Rainbow cookie
+Pinwheel cookie
+Jelly roll
+Swiss roll
+Layered dip
+Seven-layer dip
+Zucchini
+Delicata squash
+Acorn squash
+Eggplant
+Chioggia beet|candy cane beet
+Striped tomato
+Celery
+Gala apple
+Honeycrisp apple
+Snake plant
+Spider plant
+Zebra plant
+Prayer plant
+Calathea
+Watermelon peperomia
+Hosta
+Zebra grass
+Variegated plant
+Striped tulip
+Petunia
+Birch bark|birch tree
+Wood grain
+Plywood
+Onyx
+Banded iron
+Malachite
+Sardonyx
+Jasper
+Sandstone
+Rock layers|rock strata
+Sedimentary rock
+Painted Desert
+The Wave
+Antelope Canyon
+Zhangye Danxia
+Painted Hills
+Glacier
+Striped iceberg
+Sunset sky
+Mackerel sky
+Sand ripples
+Plowed field
+Vineyard
+Crop rows
+Tulip fields
+Lavender fields
+Rice terraces
+Spectrum
+Hotel key card
+Gift card
+Library card
+Subway card
+Driver's license
+Film strip
+Harp
+Zither
+Marimba
+Glockenspiel
+Speaker grille
+Air vent
+Radiator
+Grill
+Grill grate
+Oven rack
+Dish rack
+Louvered door
+Garage door
+Roll-up door
+Corrugated metal
+Tin roof
+Shingles
+Clapboard
+Picket fence
+Railing
+Ladder
+Bleachers
+Park bench
+Picnic table
+Crate
+Pallet
+Wainscoting
+Paneling
+Hardwood floor
+Runner rug
+Corduroy
+Herringbone
+Ticking
+Gingham
+Madras
+Plaid
+Tartan
+Chevron
+Twill
+Ribbed knit
+Varsity jacket|letterman jacket
+Track jacket
+Football pants
+Baseball pants
+Boater hat
+Ski hat
+Pom-pom hat
+Friendship bracelet
+School tie
+Repp tie|regimental tie
+Club tie
+Sash
+Hair ribbon
+Kente cloth
+Hanbok
+Kilt
+Poncho
+Rebozo
+Djellaba
+Tallit|prayer shawl
+Wristband
+Sweatband
+Pregnancy test
+pH strip
+Op art
+Rothko painting
+Bridget Riley painting
+Daniel Buren stripes
+Stripe painting
+Washi tape
+Ribbon cable
+Resistor
+Bungee cord
+Boxing shorts
+Racing suit
+Jockey silks
+Croquet mallet
+Bowling pin
+Ten ball
+Nine ball
+Spinning top
+Hula hoop
+Pinwheel
+Wind turbine
+Maypole
+Radio tower
+Smokestack
+Horse blanket
+Saddle blanket
+Bird cage
+Starlight mint
+Highlights
+Skunk stripe
+War paint
+Stretch marks
+Tan lines
+Rainbow Road
+Layered drink
+Tequila sunrise
+Pousse-cafe
+Black and tan
+Layered shot
+Rainbow sherbet
+Spumoni
+Neapolitan cake
+Firecracker popsicle
+Push pop
+Shaved ice
+Baklava
+Napoleon pastry|mille-feuille
+Lasagna
+Moussaka
+Club sandwich
+Salmon fillet
+Pork belly
+Turkey bacon
+Sour belts|rainbow belts
+Seven-layer bar|magic bars
+Pysanka|Ukrainian egg
+Candy cane cookie
+Cracker Jack box
+Baby blanket|receiving blanket
+Stacking rings
+Bouncy castle
+Monkey bars
+Helter skelter
+Lap pool
+Beach blanket
+Beach mat
+Paper fan
+Lampshade
+Bendy straw
+Crazy straw
+Cocktail umbrella
+Butcher block
+Ironing board cover
+Road barrier
+Sawhorse
+Delineator post
+Bollard
+Boom gate
+Parking gate
+Loading zone
+No parking zone
+Bus lane
+Checker cab
+Painted curb
+Grate
+Train tracks
+Railroad ties
+Spinnaker
+Sailor suit
+Marine uniform|blood stripe
+Dress blues
+Rank insignia
+Service stripes
+Hash marks
+Medal ribbon
+Campaign ribbon
+Purple Heart ribbon
+Ribbon bar
+Black belt
+Brown belt
+Taekwondo belt
+Hammock chair
+Director's chair
+Throw pillow
+Bolster
+Mattress ticking
+Pillow sham
+Valance
+Drapes
+Pool towel
+Golf umbrella
+Tennis socks
+Poker chips
+Flag of Benin
+Flag of Burkina Faso
+Flag of Central African Republic
+Flag of Guinea-Bissau
+Flag of Madagascar
+Flag of Mozambique
+Flag of South Sudan
+Flag of Suriname
+Flag of Vanuatu
+Flag of Seychelles
+Flag of Saint Vincent and the Grenadines
+Flag of Dominica
+Flag of Cape Verde
+Flag of Equatorial Guinea
+Flag of Djibouti
+Flag of Comoros
+Flag of Afghanistan
+Flag of North Korea
+Flag of Cambodia
+Flag of Brunei
+Flag of the Philippines
+Flag of Nauru
+Flag of Oman
+Flag of Libya
+Flag of San Marino
+Flag of Liechtenstein
+Flag of Canada
+Flag of Puerto Rico
+Flag of Malaysia
+Flag of Liberia
+Flag of Angola
+Flag of Saint Kitts and Nevis
+Zebra print
+Tiger print
+Animal print
+Zebra-print leggings
+Ticking stripe pillow
+Awning stripe
+Cabana stripe
+Candy stripe
+Pin stripe
+Chalk stripe
+Bengal stripe
+Bayadere
+Regency stripe
+Rugby stripe
+Pencil stripe
+Shadow stripe
+Hickory stripe
+Engineer stripe
+Seersucker shorts
+Seersucker dress
+Mariniere
+Sailor's shirt

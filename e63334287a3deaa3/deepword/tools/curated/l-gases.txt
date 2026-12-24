@@ -271,11 +271,6 @@ Argox
 Stinkdamp
 Exhaled air
 Hot air
-Water vapor|water vapour
-Car exhaust
-Natural gas
-Laughing gas
-Marsh gas
 Manufactured gas
 Oil gas
 Pintsch gas
@@ -290,7 +285,6 @@ Off gas
 Refinery gas
 Pyrolysis gas
 Boil off gas
-Inert gas
 Real gas
 Industrial gas
 Specialty gas
@@ -558,7 +552,6 @@ C25 gas
 Inergen
 Argonite
 Halotron
-Freon
 Suva
 Genetron
 Forane
@@ -817,11 +810,71 @@ Oxygen|dephlogisticated air|vital air
 Carbon dioxide|fixed air|carbonic acid gas|r744
 Hydrogen|inflammable air|r702
 Nitrogen|azote|mephitic air|r728
-Nitrous oxide|laughing gas|dinitrogen monoxide
 Ammonia|r717
 Propane|r290
 Isobutane|r600a
-Sulfur hexafluoride|sf6
+1,2-Difluoroethylene|12 difluoroethylene
+Fluoral|trifluoroacetaldehyde
+Bis(trifluoromethyl) peroxide|bistrifluoromethyl peroxide
+Hexafluorodimethyl ether|perfluorodimethyl ether
+Diazirine
+Thiothionyl fluoride
+Trifluoropropene|r 1243zf
+Dimethylphosphine
+1-Fluoropropane|propyl fluoride
+2-Fluoropropane|isopropyl fluoride
+Bromosilane
+Disiloxane
+Irritant gas
+Quench gas
+Plasma gas
+Cover gas
+Sample gas
+Vent gas
+Waste gas
+Dissolved gas
+Soil gas
+City gas
+Flogas
+Klea
+Arcton
+Frigen
+Mison
+MAP-Pro
+Chloroacetylene
+Trifluoroacetyl chloride
+Difluoramine
+Xenon 127
+Xenon 123
+Xenon 125
+Krypton 79
+Oxygen 15
+Neon 19
+Alveolar gas
+Blood gas
+Stomach gas
+Pureshield
+Alushield
+Coogar
+Ferromix
+Equanox
+Nebular gas
+Protoplanetary gas
+Geothermal gas
+propane|r 290
+carbon dioxide|r 744
+ammonia|r 717
+propylene|r 1270
+ethane|r 170
+methane|r 50
+butane|r 600
+ethylene|r 1150
+helium|r 704
+hydrogen|r 702
+neon|r 720
+nitrogen|r 728
+oxygen|r 732
+argon|r 740
 
 [drop]
 # The same gas twice: each of these is now a spelling of the answer it belongs to (see [add]): oxygen, nitrogen,

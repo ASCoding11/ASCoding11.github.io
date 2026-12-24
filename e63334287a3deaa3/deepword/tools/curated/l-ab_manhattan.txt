@@ -177,6 +177,50 @@ Corlears Hook
 Seward Park
 Kleindeutschland|little germany
 Meatpacking District|gansevoort market
+# More: historic districts and pockets, the 19th-century names and nicknames, and the islands in the borough.
+Liberty Island|bedloes island
+Little Dominican Republic|quisqueya heights
+SoHa|south harlem
+Fort Washington
+Jumel Terrace
+Carmansville
+Harlem Heights
+Harsenville
+Seneca Village
+Astor Row
+Penn South
+Riverside South
+Manhattan West
+Columbus Circle
+Gramercy Park
+Washington Square
+Tompkins Square
+Mulberry Bend
+Little Africa
+Hell's Hundred Acres|hells hundred acres
+Beekman Swamp|the swamp
+Washington Market
+Newspaper Row|printing house square
+Automobile Row
+Millionaires' Row|millionaires row
+Restaurant Row
+Silicon Alley
+Photo District
+Gold Coast
+Canvas Town
+Bellevue South
+Lower Midtown
+Manhattan Plaza
+Sutton Place South
+Inwood Hill
+Coogan's Bluff|coogans bluff
+Sniffen Court
+Gramercy South
+Union Square South
+Fulton Market
+Stone Street
+Chelsea Piers
+Lincoln Center
 
 [drop]
 # (nothing: the six answers from data are all real parts of Manhattan)

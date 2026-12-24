@@ -36,3 +36,122 @@ Volcano
 Captain Cook
 Pahoa
 Lanai City
+
+[add]
+kakaako
+kaimuki
+kahala
+hawaii kai
+ala moana
+moiliili
+mccully
+kapahulu
+nuuanu
+kalihi
+liliha
+palama
+iwilei
+salt lake
+foster village
+aliamanu
+pearl harbor
+red hill
+mapunapuna
+kalihi kai
+sand island
+kapalama
+pacific heights
+makiki
+tantalus
+punchbowl
+papakolea
+woodlawn
+waialae
+wilhelmina rise
+maunalani heights
+diamond head
+black point
+waialae iki
+kamilo iki
+mariners ridge
+koko head
+hahaione
+kuapa
+enchanted lake
+kualoa
+waiahole
+waikane
+kahana
+makua
+lualualei
+kahe
+ewa
+hoopili
+waipio gentry
+kunia
+poamoho
+waiawa
+pearlridge
+moanalua gardens
+wailuku heights
+maui lani
+honokowai
+kuau
+ulupalakua
+kanaio
+kaupo
+nahiku
+kahakuloa
+waiehu
+waihee
+kamalo
+pukoo
+keomuku
+moloaa
+kapahi
+kawaihau
+kukuiula
+kamuela
+ocean view
+hookena
+kalapana
+kapoho
+kehena
+opihikao
+orchidlands
+mauna lani
+mauna kea resort
+kohala
+north kohala
+south kohala
+honokohau
+hualalai
+kainaliu
+keei
+napoopoo
+kaumana
+waiakea
+keaukaha
+panaewa
+puueo
+kaiwiki
+kalopa
+downtown honolulu
+ft shafter|fort shafter
+bellows
+kalani iki
+anini
+kapaia
+nawiliwili
+port allen
+ahukini
+sunset beach
+kawela
+malaekahana
+manana
+newtown
+waiau
+momilani
+pearl city peninsula
+honokai hale
+glenwood

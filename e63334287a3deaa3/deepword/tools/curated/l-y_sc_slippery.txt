@@ -41,3 +41,533 @@ moss
 Teflon pan
 oyster
 otter
+
+[add]
+Wet soap
+Soap scum
+Bubble bath
+Bath oil
+Massage oil
+Essential oil
+Body oil
+Hair oil
+Hair conditioner
+Leave in conditioner
+Hair serum
+Styling mousse|mousse
+Pomade
+Shaving cream
+Shaving gel
+Face cream
+Moisturizer
+Cold cream
+Cocoa butter
+Shea butter
+Petroleum jelly
+Lip balm
+Lip gloss
+Chapstick
+Lubricant
+WD-40|wd 40
+Grease
+Axle grease
+Bearing grease
+Silicone spray
+Silicone
+Graphite
+Wax
+Floor wax
+Car wax
+Ski wax
+Surf wax
+Candle wax
+Furniture polish
+Floor polish
+Shoe polish
+Nail polish
+Glycerin
+Liquid soap
+Laundry detergent
+Bleach
+Dishwater
+Soapy water
+Bubbles
+Slime toy
+Gak
+Oobleck
+Flubber
+Silly putty
+Play-Doh|play doh
+Goo
+Jelly beans
+Gummy worms
+Gummies
+Pudding
+Salad dressing
+Vinaigrette
+Cream
+Sour cream
+Chocolate sauce
+Melted chocolate
+Melted ice cream
+Raw egg
+Egg yolk
+Fried egg
+Pasta
+Spaghetti
+Wet spaghetti
+Rice noodles
+Udon
+Ramen noodles
+Glass noodles
+Jelly noodles
+Tapioca pearls|boba
+Sago
+Chia pudding
+Aloe
+Nopales
+Seaweed salad
+Sea cucumber
+Abalone
+Mussel
+Scallop
+Shrimp
+Prawn
+Oyster mushroom
+Mushroom
+Slippery jack mushroom|slippery jack
+Enoki
+Snot
+Spit
+Drool
+Sweat
+Sweaty hands
+Wet skin
+Wet feet
+Wet socks
+Socks
+Slippers
+Flip flops
+Wet flip flops
+Rain boots
+High heels
+Dress shoes
+Ice skating rink|ice rink
+Skating rink
+Roller rink
+Bowling lane
+Dance floor
+Basketball court
+Gym floor
+Wet gym floor
+Squash court
+Tile floor
+Bathroom floor
+Kitchen floor
+Linoleum
+Vinyl floor
+Laminate floor
+Epoxy floor
+Polished concrete
+Stone steps
+Wet steps
+Wet ladder
+Wet rocks
+Slick rock
+Wet pavement
+Slick road
+Rainy road
+Wet asphalt
+Oil slick
+Diesel spill
+Antifreeze
+Brake fluid
+Hydraulic fluid
+Transmission fluid
+Gasoline
+Kerosene
+Ice patch
+Icicle
+Icy sidewalk
+Icy steps
+Icy driveway
+Frozen pond
+Frozen river
+Glacier
+Ice sheet
+Sea ice
+Iceberg
+Packed snow
+Slush
+Wet snow
+Snowy hill
+Sledding hill
+Bobsled
+Luge
+Skeleton sled
+Ice skate blade
+Curling stone
+Snow tube|snow tubing
+Ski jump
+Half pipe
+Slip and slide
+Splash pad
+Lazy river
+Wave pool
+Swimming pool floor
+Pool steps
+Wet towel
+Wet rope
+Wet log
+Fallen log
+Wet wood
+Wet bridge
+Wet dock
+Jetty
+Seawall
+Tide pool
+Tide pool rocks
+Riverbed
+Creek bed
+Stream rocks
+Mud puddle
+Mudslide
+Muddy field
+Muddy trail
+Wet clay
+Wet sand
+Quicksand
+Bog
+Marsh
+Swamp mud
+Mudflat
+Wet leaves on the sidewalk
+Pine needles
+Autumn leaves
+Wet moss
+Lichen
+Algae covered rocks
+Pond scum
+Duckweed
+Lily pad
+Kelp forest
+Seaweed covered rocks
+Sea lion
+Walrus
+Manatee
+Beluga
+Orca
+Whale
+Porpoise
+Sea otter
+Beaver
+Muskrat
+Platypus
+Axolotl
+Mudskipper
+Lamprey
+Moray eel
+Electric eel
+Loach
+Carp
+Koi
+Bass
+Pike
+Eelpout
+Cod
+Mackerel
+Sardine
+Herring
+Anchovy
+Mullet
+Grouper
+Snapper
+Tilapia
+Halibut
+Flounder
+Stingray
+Skate
+Cuttlefish
+Nudibranch
+Sea slug
+Banana slug
+Leech
+Earthworm
+Nightcrawler
+Caecilian
+Skink
+Water snake
+Sea snake
+Python
+Eel skin
+Slimy fish
+Wet fish
+Raw fish
+Raw chicken
+Raw meat
+Liver
+Tofu
+Silken tofu
+Jellyfish salad
+Agar
+Gelatin
+Panna cotta
+Flan
+Creme brulee
+Mochi
+Lychee
+Peeled lychee
+Longan
+Rambutan
+Peeled kiwi
+Ripe mango
+Papaya
+Persimmon
+Ripe banana
+Banana
+Grape
+Cherry pit
+Olive
+Pickle
+Canned peaches
+Wet bar of soap
+Ice pop|ice pops
+Wet plate
+Wet glass bottle
+Glass
+Glass table
+Wet window
+Ice on the windshield
+Car hood
+Wet car
+Metal
+Steel
+Chrome
+Stainless steel
+Polished metal
+Aluminum foil
+Wax paper
+Parchment paper
+Plastic bag
+Plastic sheet
+Tarp
+Vinyl
+Wet rubber
+Balloon
+Water balloon
+Satin
+Silk scarf
+Silk sheets
+Polyester
+Nylon
+Leather
+Patent leather
+Glossy paper
+Magazine
+Laminated paper
+Playing cards
+Phone screen
+Glass phone
+Wet phone
+Teflon
+Nonstick pan
+Greased pan
+Cookie sheet
+Baking sheet
+Cutting board
+Wet cutting board
+Wet dishes
+Wet cup
+Wet bowl
+Cooking spray
+Butter wrapper
+Greasy pizza
+Bacon grease
+Chicken grease
+Fat
+Lard bucket
+Suet
+Tallow
+Ghee
+Shortening
+Vegetable oil
+Canola oil
+Sesame oil
+Peanut oil
+Sunflower oil
+Palm oil
+Fish oil
+Castor oil
+Mineral oil
+Linseed oil
+Sewing machine oil
+Gun oil
+Oiled wood
+Glossy floor
+Freshly mopped floor
+Mopped floor
+Waxed car
+Bowling ball
+Pool ball|billiard ball
+Marble
+Glass marble
+Hockey rink
+Ice hockey puck
+Curling rink
+Ice climbing wall
+Frozen waterfall
+Ice cave
+Mountain stream
+Wet bark
+Paint spill
+Wet paint
+Finger paint
+Shaving foam
+Toothpaste
+Hand cream
+Body lotion
+Sunblock
+Tanning oil
+Gel
+Hair wax
+Baby shampoo
+Bubble solution
+Soap dish
+Soap bar
+Bathtub floor
+Hot tub
+Steam room floor
+Locker room floor
+Wet bench
+Wet slide
+Metal slide
+Plastic slide
+Banister
+Handrail
+Stair rail
+Fireman pole
+Greased pole
+Pole
+Balance beam
+Wet trampoline
+Inflatable slide
+Banana boat
+Surfboard
+Boogie board
+Bodyboard
+Wakeboard
+Water ski
+Skimboard
+Ship deck
+Fish scale
+Fish skin
+Wet fishing line
+Fishing net
+Wet net
+Ice fishing hole
+Wet ice
+Ice block
+Ice sculpture
+Ice castle
+Hailstones
+Sleet storm
+Freezing drizzle
+Rime ice
+Hoar frost
+Frozen ground
+Frozen lawn
+Ice pellets
+Frozen sidewalk
+Frozen windshield
+Wet leaves on the road
+Mud on the road
+Gravel road
+Loose sand
+Mosaic tiles
+Granite countertop
+Marble countertop
+Quartz countertop
+Glass floor
+Glass stairs
+Ice slide
+Snow slide
+Wet grass hill
+Dew covered grass
+Morning dew
+Dewy lawn
+Wet clay court
+Tennis court lines
+Painted lines
+Road markings
+Crosswalk paint
+Metal grate
+Sewer grate
+Drain cover
+Manhole
+Train tracks
+Rails
+Metal ramp
+Metal stairs
+Metal deck
+Wet metal
+Ship ladder
+Ladder rungs
+Rooftop
+Metal roof
+Tin roof
+Slate roof
+Wet roof
+Snowy roof
+Ice on a roof
+Toboggan run
+Cresta run
+Bobsleigh track
+Speed skating oval
+Figure skating rink
+Penguin slide
+Otter slide
+Seal rock
+Fish market floor
+Butcher shop floor
+Restaurant kitchen floor
+Bar floor
+Spilled beer
+Spilled soda
+Spilled milk
+Spilled juice
+Spilled water
+Spilled oil
+Spilled syrup
+Banana leaf
+Wet lettuce
+Cucumber slice
+Tomato slice
+Sliced onion
+Peeled potato
+Boiled potato
+Gnocchi
+Dumpling
+Wonton
+Ravioli
+Soup dumpling
+Lasagna noodle
+Rice pudding
+Peeled egg
+Butter stick
+Melted lard
+Fat cap
+Chicken skin
+Fish fillet
+Salmon fillet
+Raw shrimp
+Raw squid
+Calamari
+Octopus tentacle
+Jellyfish tentacle
+Sea anemone
+Wet sponge
+Rainwater
+Wet weather
+Rain
+Dew
+Condensation

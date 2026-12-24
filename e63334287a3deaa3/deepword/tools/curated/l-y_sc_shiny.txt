@@ -45,3 +45,649 @@ chandelier
 patent leather shoes
 soap bubble
 The Bean
+
+[add]
+Penny
+Gold coin
+Silver coin
+Sovereign|gold sovereign
+Krugerrand
+Gold eagle|american gold eagle
+Maple leaf coin|gold maple leaf
+Silver eagle
+Euro coin
+Pound coin
+Gold nugget
+Gold leaf
+Gold foil
+Tin foil|aluminum foil|aluminium foil
+Mylar|mylar balloon
+Mylar blanket|space blanket|emergency blanket
+Chrome
+Chrome rims|rims
+Wheel rims
+Alloy wheels
+Grille|car grille
+Hood ornament
+Exhaust pipe
+Polished car|waxed car|freshly waxed car
+Car paint|metallic paint
+Motorcycle chrome
+Bicycle bell
+Bike spokes
+Airplane|aircraft
+Rocket|spaceship
+Space station
+Solar panel
+Skyscraper|glass skyscraper
+Glass building
+Shiny floor|polished floor|waxed floor
+Polished wood
+Lacquer|lacquered box
+Varnish
+Gloss paint|glossy paint
+Enamel
+Porcelain
+China|fine china
+Crystal glass|crystal glasses|wine glass
+Champagne flute
+Cut glass
+Glass marble
+Glass bead|glass beads
+Stained glass
+Prism
+Lens
+Telescope
+Camera lens
+Glasses|spectacles
+Monocle
+Goggles
+Visor
+Helmet
+Knight's armor|suit of armor
+Chain mail
+Gauntlet
+Dagger
+Katana
+Blade
+Axe
+Scissors
+Razor
+Scalpel
+Needle
+Pin
+Safety pin
+Paper clip
+Nail
+Screw
+Bolt
+Washer
+Ball bearing
+Spring
+Wire
+Copper wire
+Tin can
+Cookie tin
+Lunch box
+Metal bucket
+Mailbox
+Trash can|metal trash can
+Stainless steel|stainless steel appliances
+Sink|kitchen sink|stainless steel sink
+Kitchen faucet
+Shower head
+Bathtub
+Toilet
+Mosaic
+Granite countertop
+Quartz countertop
+Marble
+Polished stone
+Polished granite
+Gravestone
+Monument
+Statue|bronze statue
+Golden statue
+Gold leaf dome|golden dome
+Church dome
+Cross
+Candlestick|candelabra
+Candle
+Lamp
+Light bulb
+Lantern
+Flashlight
+Lighthouse
+Neon sign|neon lights
+Fairy lights|string lights
+Glow stick
+Firefly
+Fireworks
+Sparkler
+Lightning
+Rainbow
+Aurora|northern lights
+Sunrise
+Sunset
+Sunlight
+Moonlight
+Starlight
+Comet
+Shooting star
+Planet
+Venus
+Sirius
+Galaxy
+Wet road|wet pavement
+Rain puddle
+Pond
+River
+Waterfall
+Fountain
+Swimming pool
+Sea
+Waves
+Wet rock
+Sea glass
+Shell
+Abalone shell
+Oyster shell
+Nautilus shell
+Conch shell
+Scales
+Koi
+Goldfish
+Salmon
+Sardines
+Mackerel
+Tuna
+Herring
+Silverfish
+Minnow
+Scarab|scarab beetle
+Jewel beetle
+Ladybug
+Dragonfly
+Damselfly
+Peacock
+Peacock feather
+Starling
+Magpie
+Crow
+Raven
+Grackle
+Sunbird
+Kingfisher
+Quetzal
+Bird of paradise
+Pheasant
+Mallard|mallard duck
+Tree swallow
+Blue morpho|morpho butterfly
+Seal
+Otter
+Wet dog
+Horse coat|show horse
+Black cat
+Panther
+Crocodile
+Frog
+Slug
+Snail trail
+Jellyfish
+Octopus
+Squid
+Wet hair
+Shiny hair
+Glossy hair
+Oily skin
+Sweat
+Tears
+Forehead
+Bald spot
+Nose
+Lips
+Eyeballs
+Fingernails
+Toenails
+Gel nails
+Acrylic nails
+Chrome nails
+Glitter nails
+Lip balm
+Chapstick
+Lip oil
+Highlighter
+Body glitter
+Glitter glue
+Face gems
+Hair spray
+Pomade
+Shine spray
+Hair clip|barrette
+Hair tie
+Headband
+Bindi
+Nose ring
+Belly button ring
+Anklet
+Toe ring
+Charm bracelet
+Bangle
+Choker
+Pendant
+Tie clip|tie pin
+Signet ring
+Class ring
+Championship ring
+Super Bowl ring
+Pocket knife
+Swiss army knife
+Lighter|zippo
+Cigarette case
+Compact
+Perfume bottle
+Jewelry box
+Treasure chest
+Gold doubloon
+Pirate gold
+Crown jewels
+Royal crown
+Throne
+Golden throne
+Goblet|chalice
+Holy grail
+Golden ticket
+Golden egg
+Golden goose
+Golden snitch|snitch
+Lamp of aladdin|magic lamp|genie lamp
+Tinker bell
+Fairy dust|pixie dust
+Magic wand
+Crystal ball
+Glass slipper
+Mirror ball|glitter ball
+Disco
+Sequined jacket
+Lame|gold lame
+Metallic dress
+Metallic jacket
+Silver jacket
+Puffer jacket|shiny puffer
+Raincoat
+Rubber boots|rain boots|wellies
+Patent leather
+Dress shoes|polished shoes
+Boots|polished boots
+Tap shoes
+Ballet shoes
+Silk scarf
+Silk tie
+Satin dress
+Taffeta
+Velvet
+Lurex
+Spandex
+Leggings|wet look leggings
+PVC
+Plastic
+Shrink wrap
+Cling film
+Bubble wrap
+Cellophane
+Tissue paper|metallic tissue paper
+Gift wrap
+Ribbon
+Bow
+Christmas ornament|bauble|baubles
+Christmas star
+Garland
+Icicle lights
+Snowflake
+Ice cube
+Ice sculpture
+Glacier
+Iceberg
+Frozen lake
+Frozen pond
+Hailstones
+Sleet
+Diamond dust
+Jade
+Lapis lazuli
+Turquoise
+Malachite
+Hematite
+Pyrite|fools gold
+Galena
+Mica
+Silver ore
+Gold ore
+Meteorite
+Moonstone
+Sunstone
+Labradorite
+Fluorite
+Selenite
+Calcite
+Amber
+Coral
+Jet|jet stone
+Alexandrite
+Morganite
+Kunzite
+Beryl
+Chrysoberyl
+Iolite
+Rose quartz
+Smoky quartz
+Clear quartz
+Agate
+Jasper
+Bloodstone
+Carnelian
+Tiger's eye|tigers eye
+Rhinestone
+Swarovski
+Austrian crystal
+Fake diamond
+Glass diamond
+Lab diamond
+Black diamond
+Pink diamond
+Blue diamond
+Hope diamond
+Koh-i-Noor|kohinoor
+Faberge egg|faberge eggs
+Gold watch
+Rolex
+Silver watch
+Smartwatch
+Gold chain
+Silver chain
+Gold tooth
+Silver tooth|silver filling
+Dentures
+Veneers
+Clean teeth|white teeth
+Smile
+Polished silver
+Silver platter|silver tray
+Silver teapot
+Teapot
+Tea set
+Gravy boat
+Serving spoon
+Ladle
+Spatula
+Whisk
+Cheese grater|grater
+Can opener
+Saucepan
+Frying pan
+Wok
+Stockpot
+Copper pot
+Cast iron pan
+Baking sheet
+Muffin tin
+Cake pan
+Mixing bowl
+Stainless bowl
+Ice bucket
+Cocktail shaker
+Bottle opener
+Corkscrew
+Pizza cutter
+Butter knife
+Steak knife
+Chef's knife
+Cleaver
+Chopsticks|metal chopsticks
+Straw|metal straw
+Thermos
+Water bottle
+Coffee machine
+Espresso machine
+Blender
+Microwave
+Oven
+Dishwasher
+Stove
+Range hood
+Fridge
+Freezer
+Washing machine
+Dryer
+Mirror ball trophy
+Award
+Plaque
+Statuette
+Emmy|emmy award
+Grammy|grammy award
+Golden Globe
+Tony award
+Ballon d'Or|ballon dor
+World Cup trophy
+Lombardi Trophy
+Claret jug
+Wimbledon trophy
+Olympic medal|olympic gold
+Silver medal
+Bronze medal
+Bronze
+Military medal
+Purple heart
+Star badge
+Police badge
+Name tag
+Badge pin
+Lapel pin
+Enamel pin
+Medallion
+Amulet
+Talisman
+Horseshoe
+Lucky coin
+Wishing well
+Fountain coins
+Piggy bank
+Gold card|black card
+Credit card chip
+Gift card
+Hologram sticker
+Holographic paper
+Holographic card|holo card
+Foil card
+Trading card
+Shiny card
+Shiny penny
+New car
+New shoes
+New toy
+New bike
+Toy car
+Hot Wheels
+Matchbox car
+Die cast car
+Model train
+Toy robot
+Tin soldier|toy soldiers
+Spinning top
+Yo-yo
+Slinky
+Pinwheel
+Jack|jacks
+Bubbles|bubble
+Soap
+Shampoo
+Mouthwash
+Gel
+Slime
+Glitter slime
+Oil slick
+Olive oil
+Butter
+Grease
+Wax
+Wax paper
+Candle wax
+Polish|shoe polish|furniture polish
+Car wax
+Glaze
+Icing|frosting
+Fondant
+Mirror glaze cake
+Candy apple
+Hard candy
+Gummy bears
+Sugar crystals
+Rock candy
+Sugar glass
+Maple syrup
+Syrup
+Jelly
+Gelatin
+Glazed ham
+Sticky buns
+Croissant
+Egg wash bread|glazed bread
+Peppers
+Tomato
+Red apple
+Plum
+Nectarine
+Blueberries
+Olives
+Black olives
+Pomegranate seeds
+Red currants
+Cranberries
+Strawberries
+Chili pepper
+Cucumber
+Zucchini
+Onion
+Chestnut
+Conker|conkers|horse chestnut
+Acorn
+Holly leaves
+Ivy
+Waxy leaves
+Magnolia leaves
+Lotus leaf
+Wet leaves
+Buttercup
+Tulip
+Rose petals
+Orchid
+Dewdrop
+Spider silk
+Wet grass
+Morning dew
+Wet sand
+Glass bottle
+Bottle cap
+Beer can
+Aluminum can
+Soda bottle
+Jar
+Mason jar
+Fishbowl
+Aquarium
+Window pane
+Glass door
+Shop window
+Car window
+Windshield
+Headlights
+Taillights
+Reflectors
+Reflective vest|hi vis vest
+Road signs
+Stop sign
+Traffic light
+Street light
+Cat's eyes|road studs
+Railway tracks|train tracks|rails
+Train
+Bullet train
+Subway car
+Escalator
+Elevator doors
+Revolving door
+Steel beam
+Steel bridge
+Golden Gate Bridge
+Chrysler Building
+Burj Khalifa
+Eiffel Tower
+Gateway Arch|st louis arch
+Cloud Gate|the bean
+Atomium
+Space needle
+Water tower
+Grain silo|silo
+Tin roof
+Metal roof
+Corrugated iron
+Gutter
+Weather vane
+Gold weathervane
+Church bells
+Wind chimes
+Xylophone
+Glockenspiel
+Celesta
+Vibraphone
+Steel drum|steelpan
+French horn
+Cornet
+Bugle
+Clarinet keys
+Sousaphone
+Euphonium
+Banjo
+Electric guitar
+Guitar strings
+Drum
+Hi-hat
+Cowbell
+Tambourine
+Microphone
+Speaker
+Headphones
+Record
+Laptop
+Smartphone|iphone
+Phone case
+Screen protector
+Touchscreen
+Monitor
+Television
+LED
+Pixel
+Circuit board
+Microchip
+Hard drive
+USB stick
+Battery
+Key|keys
+Padlock
+Lock
+Safe
+Vault
+Gold vault
+Bank vault
+Coins in a fountain
+Treasure
+Loot
+Jewels
+Gems|gemstones
+Precious stones
+Bling
+Ice|diamonds ice
+Grillz
+Gold chain necklace
+Medallion necklace

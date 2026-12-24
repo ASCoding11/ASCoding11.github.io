@@ -273,7 +273,7 @@ Springerdoodle
 Sheltipoo
 Shiranian
 Siberian Retriever
-Snorkie
+Snorkie|Schnorkie
 Swedish Elkhound|jamthund
 Swedish White Elkhound
 Swiss Hound
@@ -326,7 +326,7 @@ Sussex
 St Bernard
 Swedish Vallhund
 Sabueso
-Shih-poo
+Shih-poo|Shipoo
 Spoodle
 Sproodle
 Sprocker Spaniel
@@ -531,14 +531,14 @@ Longdog|long dog
 # ---- breeds the data missed
 Tamaskan|tamaskan dog
 Utonagan
-Sakhalin husky|karafuto ken|karafuto dog
+Sakhalin husky|karafuto ken|karafuto dog|Sakhalin Laika
 Labrador husky
 Mackenzie River husky
 McNab|mcnab dog|mcnab shepherd|mcnab collie
 Plummer terrier
 Fell terrier
 Old German Shepherd Dog|old german shepherd|altdeutscher schaferhund
-Kuchi dog|afghan shepherd|sage kuchi
+Kuchi dog|afghan shepherd|sage kuchi|Sage Koochi
 Gaddi Kutta|gaddi dog|indian panther hound
 Kyi-Leo
 Moyen poodle|klein poodle|medium poodle
@@ -990,6 +990,25 @@ Siberian Indian Dog
 Scotti Apso
 Standard Schnoodle
 Spanierd
+slovensky kopov|Black Forest Hound
+cesky fousek|Bohemian Wire-haired Pointing Griffon
+Bo-Dach
+german shorthaired pointer|Braque Allemand
+bergamasco|Bergamese Shepherd
+polish lowland sheepdog|Berger Polonais de Plaine
+miniature bull terrier|Bull Terrier Miniature
+havanese|Bichon Havanese|Bichon Habanero
+bavarian mountain hound|Bavarian Mountain Scenthound
+Scottie Dog
+scottish terrier|Scotch Terrier
+bloodhound|Saint Hubert Hound|St. Hubert Hound
+cirneco dell'etna|Sicilian Hound
+slovak rough haired pointer|Slovak Wirehaired Pointer
+shiba inu|Shiba Ken
+Saint Bernard Dog
+smooth collie|Smooth-haired Collie
+slovak cuvac|Slovensky Cuvac
+Serbian Tricolor Hound
 
 [drop]
 # Not breeds: catch-all words and stray lines from the data.

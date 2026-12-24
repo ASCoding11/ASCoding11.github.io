@@ -288,5 +288,26 @@ Boule de fort
 Boule bretonne
 Krulbol
 Skotthyll
+basketball
+netball
+wheelchair basketball
+walking netball
+3x3 basketball
+unicycle basketball
+water basketball
+indoor netball
+fast5 netball
+roller basketball
+beach basketball
+deaf basketball
+biddy basketball
+six on six basketball
+donkey basketball
+modern pentathlon
+military pentathlon
+discathon
+Pheasant shooting
+Grouse shooting
+Game shooting
 
 [drop]

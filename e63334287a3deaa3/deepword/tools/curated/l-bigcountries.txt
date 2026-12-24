@@ -97,6 +97,20 @@ Poland|polska
 Oman
 Italy|italia
 Philippines|the philippines
+# batch 3rd pass: the rest of the countries over 200,000 square km (Ecuador 284k down to Belarus 208k), still in the
+# top 85 by area.
+Ecuador
+Burkina Faso|burkina|upper volta
+New Zealand|aotearoa
+Gabon
+Guinea|guinea conakry
+United Kingdom|uk|britain|great britain
+Uganda
+Ghana
+Romania|rumania
+Laos|lao
+Guyana
+Belarus|byelorussia
 # Other names people type.
 united states|states|us of a|us of america|murica|merica|estados unidos|eeuu|ee uu
 russia|rossiya|russland

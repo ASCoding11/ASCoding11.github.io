@@ -45,3 +45,114 @@ Tranmere Rovers
 Plymouth Argyle
 Heart of Midlothian
 Crewe Alexandra
+
+[add]
+# Non-league clubs across England, and a few league clubs of the past.
+Hereford United
+Rushden and Diamonds
+Scarborough
+Wigan Borough
+Thames AFC
+New Brighton
+Aberdare Athletic
+Enfield
+Billingham Synthonia
+Guisborough Town
+Consett
+Shildon
+Newton Aycliffe
+Seaham Red Star
+Stockton Town
+Hebburn Town
+North Shields
+Dunston UTS
+Warrington Rylands
+Clitheroe
+Penrith
+Emley
+Brighouse Town
+Harrogate Railway Athletic
+Tadcaster Albion
+Goole
+Gresley Rovers
+Quorn
+Boston Town
+Wisbech Town
+Gorleston
+Leyton
+Tower Hamlets
+Potters Bar Town
+Tring Athletic
+Windsor
+Binfield
+Wokingham and Emmbrook
+Tooting Bec
+Fisher
+Cray Valley Paper Mills
+Erith and Belvedere
+Deal Town
+Hythe Town
+Sevenoaks Town
+Tunbridge Wells
+Haywards Heath Town
+Crawley Down Gatwick
+Horsham YMCA
+Lancing
+Littlehampton Town
+Pagham
+Eastbourne United
+Newhaven
+Peacehaven and Telscombe
+Moneyfields
+AFC Portchester
+Alresford Town
+Andover Town
+Salisbury
+Christchurch
+Hamworthy United
+Bournemouth Poppies
+Bridport
+Paulton Rovers
+Street
+Bridgwater United
+Willand Rovers
+Saltash United
+Bodmin Town
+Falmouth Town
+Penzance
+Helston Athletic
+Mousehole
+St Austell
+Newquay
+Brixham
+Buckland Athletic
+Cinderford Town
+Shortwood United
+Cheltenham Saracens
+Stourport Swifts
+Boldmere St Michaels
+Lichfield City
+Walsall Wood
+Winsford United
+City of Liverpool
+Bury AFC
+Stockport Town
+Oldham Boro
+Ilkeston Town
+Retford
+Skegness Town
+Brigg Town
+Barton Town
+Hull United
+North Ferriby
+Malton
+York RI
+Knaresborough Town
+Thackley
+Eccleshill United
+Handsworth
+Maltby Main
+Rossington Main
+Armthorpe Welfare
+Hemsworth Miners Welfare
+Nostell Miners Welfare

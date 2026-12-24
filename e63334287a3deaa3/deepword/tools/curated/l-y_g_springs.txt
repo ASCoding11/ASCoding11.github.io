@@ -35,3 +35,136 @@ Pagosa Springs
 Eureka Springs
 Yellow Springs
 Radium Hot Springs
+
+[add]
+Ginnie Springs
+Ichetucknee Springs
+Manatee Springs
+Juniper Springs
+Alexander Springs
+Ponce de Leon Springs
+Madison Blue Spring
+Three Sisters Springs
+Gilchrist Blue Springs
+Kissingen Springs
+Morrison Springs
+Vortex Spring
+Poe Springs
+Troy Spring
+Little River Springs
+Strawberry Park Hot Springs
+Mount Princeton Hot Springs
+Cottonwood Hot Springs
+Orvis Hot Springs
+Ouray Hot Springs
+Dunton Hot Springs
+Conundrum Hot Springs
+Valley View Hot Springs
+Waunita Hot Springs
+Iron Mountain Hot Springs
+Indian Hot Springs
+Wilbur Hot Springs
+Sycamore Mineral Springs
+Tecopa Hot Springs
+Travertine Hot Springs
+Sespe Hot Springs
+Deep Creek Hot Springs
+Agua Caliente Springs
+Jacumba Hot Springs
+Burgdorf Hot Springs
+Granite Hot Springs
+Saratoga Hot Springs
+Quinn's Hot Springs
+Norris Hot Springs
+Bozeman Hot Springs
+Sleeping Child Hot Springs
+Jerry Johnson Hot Springs
+Goldbug Hot Springs
+Kirkham Hot Springs
+Gold Fork Hot Springs
+Bagby Hot Springs
+Terwilliger Hot Springs
+Crystal Crane Hot Springs
+Olympic Hot Springs
+Sol Duc Hot Springs
+Goldmyer Hot Springs
+Carson Hot Springs
+Baker Hot Springs
+Spencer Hot Springs
+Mystic Hot Springs
+Fifth Water Hot Springs
+Crystal Hot Springs
+Faywood Hot Springs
+Montezuma Hot Springs
+Verde Hot Springs
+Kaiser Hot Springs
+Castle Hot Springs
+El Dorado Hot Springs
+Arizona Hot Springs
+Ringbolt Hot Springs
+Gold Strike Hot Springs
+Tolovana Hot Springs
+Pilgrim Hot Springs
+Goddard Hot Springs
+Comal Springs
+San Marcos Springs
+Aquarena Springs
+San Solomon Springs
+Indian Springs State Park
+Salt Sulphur Springs
+Yellow Sulphur Springs
+Healing Springs
+Poland Spring
+Greer Spring
+Ha Ha Tonka Spring
+Tate Springs
+Montvale Springs
+Spring Street
+Thousand Springs
+Spring Mountain Ranch
+Miette Hot Springs
+Nakusp Hot Springs
+Liard Hot Springs
+Lussier Hot Springs
+Canyon Hot Springs
+Peninsula Hot Springs
+Dalhousie Springs
+Paralana Hot Springs
+Mataranka Hot Springs
+Spring Garden Road
+Spring Hill College
+Colorado Springs Airport
+Springfield-Branson Airport
+Springettsbury
+Ojo Caliente Mineral Springs
+Sunbeam Hot Springs
+Boiling Springs Lake
+Umpqua Hot Springs
+Summer Lake Hot Springs
+Alvord Hot Springs
+Hunter's Hot Springs
+Austin Hot Springs
+Jackson Wellsprings
+Wild Willy's Hot Springs
+Grover Hot Springs
+Sierra Hot Springs
+Orr Hot Springs
+Esalen Hot Springs
+Big Caliente Hot Springs
+Gaviota Hot Springs
+Remington Hot Springs
+Dr. Wilkinson's Hot Springs
+Steamboat Hot Springs
+Springs Preserve
+Lake Springfield
+Spring River
+Big Spring State Park
+Blue Springs Lake
+Springfield Plateau
+Hot Springs Mountain
+Warm Springs Reservation
+Spring Lake Park Reserve
+Springfield College
+Spring Arbor University
+Spring Hill Battlefield
+Spring Garden Street

@@ -43,3 +43,52 @@ Wobbuffet
 Yamper
 Sableye
 Pawmi
+
+[add]
+Alolan Raichu
+Galarian Ponyta
+Galarian Rapidash
+Galarian Slowpoke
+Galarian Slowbro
+Galarian Slowking
+Galarian Articuno
+Galarian Mr. Mime
+Galarian Corsola
+Galarian Yamask
+Hisuian Voltorb
+Hisuian Electrode
+Hisuian Typhlosion
+Hisuian Zorua
+Hisuian Zoroark
+Hisuian Braviary
+Alolan Marowak
+Heat Rotom
+Wash Rotom
+Frost Rotom
+Fan Rotom
+Mow Rotom
+Pom-Pom Oricorio
+Pa'u Oricorio
+Sensu Oricorio
+Dusk Mane Necrozma
+Dawn Wings Necrozma
+Ultra Necrozma
+Origin Forme Giratina
+Hoopa Unbound
+Ice Rider Calyrex
+Shadow Rider Calyrex
+Mega Alakazam
+Mega Gengar
+Mega Gardevoir
+Mega Gallade
+Mega Ampharos
+Mega Manectric
+Mega Banette
+Mega Sableye
+Mega Mewtwo X
+Mega Mewtwo Y
+Mega Medicham
+Mega Metagross
+Mega Latias
+Mega Latios
+Mega Slowbro

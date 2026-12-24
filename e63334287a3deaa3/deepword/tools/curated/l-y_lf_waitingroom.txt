@@ -49,3 +49,470 @@ Coat rack
 Highlights magazine
 Sign-in sheet
 Sliding glass window
+
+[add]
+Armchair
+Waiting chairs
+Row of chairs
+Plastic chairs
+Padded chairs
+Sofa
+Loveseat
+Magazine rack
+Magazine holder
+Old magazines
+Parents magazine
+Sports Illustrated
+Reader's Digest
+Good Housekeeping
+Us Weekly
+Golf Digest
+Field and Stream
+Car magazine
+Cooking magazine
+Kids magazines
+Health magazine
+Flyers
+Informational brochures
+Flu shot sign
+Vaccine poster
+Covid sign
+Mask dispenser
+Box of masks
+Box of tissues
+Kleenex
+Hand wipes
+Sanitizing wipes
+Purell
+Lysol
+Air purifier
+Humidifier
+Paper cone cups
+Keurig
+Tea bags
+Snacks
+Dum dums
+Peppermints
+Candy jar
+Goldfish
+Tropical fish
+Clownfish
+Fake flowers
+Artwork
+Framed pictures
+Landscape photos
+Photos of the doctors
+Staff photos
+Doctor's diploma
+Medical license
+Awards
+Plaques
+Wall clock
+Digital clock
+Television screen
+Flat screen tv
+Health channel
+Hgtv
+Weather channel
+Daytime tv
+Talk show
+Game show
+Cooking show
+Kids show
+Music playing
+Elevator music
+Background music
+Speaker
+Ceiling speaker
+Phone ringing
+Ringing phones
+Receptionist desk
+Check in desk
+Check out desk
+Glass partition
+Plexiglass shield
+Window to the front desk
+Sliding window
+Bell
+Service bell
+Sign in clipboard
+Pen cup
+Pens with flowers
+Pens taped to flowers
+Chained pen
+New patient forms
+Consent forms
+Hipaa form
+Privacy notice
+Patient rights poster
+Copay sign
+Payment sign
+Credit card machine
+Card reader
+Cash
+Receipt
+Insurance information
+Id card
+Driver's license
+Appointment reminder card
+Doctor's business card
+Pharmacy flyer
+Prescription pad
+Patient portal sign
+Qr code sign
+Kiosk
+Tablet for check in
+Ipad
+Computer screen
+Monitor
+Keyboard
+Fax machine
+Filing cabinet
+File folders
+Medical charts
+Patient files
+Stack of papers
+Stapler
+Tape
+Sticky notes
+Post its
+Desk calendar
+Telephone headset
+Headset
+Scrubs
+Nurses in scrubs
+Medical assistant
+Front desk staff
+Office manager
+Doctor in a white coat
+White coat
+Stethoscope
+Lab coat
+Sick kids
+Kids playing
+Toddlers
+Crying kids
+Screaming baby
+Baby in a car seat
+Newborn
+Grandparents
+Grandma
+Grandpa
+Teenager
+Teenagers on phones
+Pregnant women
+Person in a wheelchair
+Person with a cast
+Person with crutches
+Person with a cough
+Person with a mask
+Someone reading
+Someone knitting
+Someone sleeping
+Someone on a laptop
+Someone eating
+Someone talking on the phone
+Someone filling out forms
+Someone complaining
+Guide dog
+Therapy dog
+Walking cane
+Walker with tennis balls
+Oxygen tank
+Wheelchair space
+Handicap sign
+Elevator
+Restroom sign
+Bathroom key
+Key on a big stick
+Bottle filler
+Coat rack with coats
+Hangers
+Wet umbrellas
+Shoe mat
+Door chime
+Entrance door
+Glass door
+Doorbell
+Buzzer
+Exit door
+Fire exit sign
+Fire alarm pull
+Evacuation map
+Emergency lights
+Clock on the wall
+Wall art
+Mural of animals
+Kids corner
+Play area
+Toy box
+Bead toy
+Wooden toys
+Jigsaw puzzle
+Duplo
+Toy trains
+Toy animals
+Toy dinosaurs
+Board books
+Kids books
+Children's books
+Dr Seuss books
+Magazine for kids
+Coloring pages
+Markers
+Etch a sketch
+Magna doodle
+Rubik's cube
+Fidget toys
+Stress ball
+Bubble tube
+Rocking horse
+Kids chairs
+Bean bag
+Bean bag chair
+Rug with roads
+Play mat
+Foam mat
+Abc rug
+Alphabet poster
+Kids tv
+Cartoons on tv
+Video game
+Game console
+Tablet for kids
+Height poster
+Growth chart
+Scale for weighing
+Weight scale
+Blood pressure cuff
+Pulse oximeter
+Thermometer gun
+Forehead thermometer
+Temperature check
+Screening questions
+Hand sanitizer station
+Sanitizer pump
+Gloves box
+Biohazard bin
+Paper towels
+Kleenex box
+Cough drops
+First aid poster
+Cpr poster
+Choking poster
+Heimlich poster
+Anatomy poster
+Skeleton poster
+Heart poster
+Brain poster
+Teeth poster
+Eye chart
+Snellen chart
+Ear model
+Skeleton model
+Model of a spine
+Model of a heart
+Model of a knee
+Nutrition poster
+My plate poster
+Food chart
+Exercise poster
+Smoking poster
+Quit smoking poster
+Vaccination schedule
+Flu season poster
+Germs poster
+Cover your cough sign
+Handwashing poster
+Allergy poster
+Asthma poster
+Diabetes poster
+Medicine ad
+Pharmaceutical posters
+Free samples
+Vitamin samples
+Toothbrushes
+Toothpaste samples
+Stickers for kids
+Prize box
+Treasure chest
+Lollipop jar
+Seasonal decorations
+Halloween decorations
+Thanksgiving decorations
+Christmas lights
+Menorah
+Easter decorations
+Valentine decorations
+Snowflakes
+Paper snowflakes
+Wreath
+Window clings
+Bulletin board with notices
+Cork board
+Thank you cards
+Cards from patients
+Baby announcements
+Baby pictures
+Pictures of babies delivered
+Wall of babies
+Photo wall
+Fish tank filter
+Fish food
+Plant in the corner
+Ficus
+Peace lily
+Snake plant
+Orchid
+Succulent
+Bamboo plant
+Silk plant
+Rubber plant
+Fiddle leaf fig
+Vase of flowers
+Candy dish
+Bowl of mints
+Fruit bowl
+Coffee station
+Water pitcher
+Mini fridge
+Microwave
+Snack machine
+Soda machine
+Change machine
+Charging cables
+Charging port
+Usb charger
+Wifi sign
+Wifi network
+Guest wifi
+Earbuds
+Headphones
+Laptops
+Books to read
+Novel
+Wall street journal
+Local newspaper
+Church bulletin
+Community board
+Advertisements
+Posters for clinical trials
+Clinical trial flyer
+Blood drive flyer
+Health fair flyer
+Support group flyer
+Mental health poster
+Suicide hotline sign
+Domestic violence poster
+Language line sign
+Interpreter sign
+Spanish signs
+Bilingual signs
+Translation services sign
+Sign language interpreter
+Hours sign
+Office hours
+Please wait to be called sign
+Please sign in sign
+Please silence your phone sign
+No food or drink sign
+No outside food sign
+No pets sign
+No weapons sign
+No smoking
+Late policy sign
+Cancellation policy sign
+Payment due sign
+Please have your insurance card ready
+Ring bell for service
+Social distancing sign
+Floor stickers
+Six feet apart sign
+Separate sick and well area
+Sick waiting area
+Well child waiting area
+Divider
+Partition
+Room divider
+Overhead lights
+Parking lot view
+Hallway to exam rooms
+Exam room doors
+Door to the back
+Nurse calling your name
+Names being called
+Patient being called
+Doctor walking by
+Pharmaceutical rep
+Delivery person
+Mail carrier
+Packages
+Lab courier
+Janitor's cart
+Cleaning cart
+Mop
+Broom
+Vacuum
+Cleaning spray
+Smell of disinfectant
+Whispering
+Coughs
+Sneezes
+Sniffles
+Yawning
+Long wait
+Wait time sign
+Waitlist
+Number system
+Ticket number
+Number display
+Buzzer pager
+Appointment slip
+Lab slip
+Referral form
+Prescription
+Prescription bag
+Pill bottle
+Med list
+Hospital bracelet
+Wristband
+Ice pack
+Sling
+Arm sling
+Cast
+Brace
+Knee brace
+Neck brace
+Walking boot
+Eye patch
+Gauze
+Splint
+Hearing aid
+Glasses
+Reading glasses
+Sunglasses
+Jacket
+Sweater
+Blanket
+Pillow
+Baby blanket
+Diaper bag
+Diapers
+Changing table
+Baby changing station
+Pacifier
+Baby bottle
+Sippy cup
+Snacks for kids
+Cheerios
+Goldfish crackers
+Juice box
+Teddy bear
+Blankie
+Baby carrier
+Car seat carrier
+High chair
+Nursing room
+Lactation room
+Breastfeeding sign
+Mother's room

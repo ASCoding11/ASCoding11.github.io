@@ -43,3 +43,386 @@ bratwurst
 fenway frank
 crab fries
 toasted grasshoppers
+
+[add]
+Beer
+Draft beer
+Light beer
+Craft beer
+IPA
+Lager
+Bud Light
+Budweiser
+Miller Lite
+Coors Light
+Michelob Ultra
+Modelo
+Corona
+Yuengling
+Blue Moon
+Stella Artois
+Heineken
+Pabst Blue Ribbon|PBR
+Busch Light
+Natural Light
+Leinenkugel's
+Hard seltzer
+White Claw
+Truly
+Twisted Tea
+Hard lemonade
+Mike's Hard Lemonade
+Cider
+Wine
+Margarita
+Frozen margarita
+Michelada
+Bloody Mary
+Mojito
+Whiskey
+Seltzer
+Souvenir soda
+Bottled water
+Fountain drink
+Coca-Cola
+Pepsi Zero
+Ginger ale
+Orange soda
+Lemon-lime soda
+Hot apple cider
+Hot cocoa
+Cappuccino
+Latte
+Espresso
+Milk
+Chocolate milk
+Primanti Bros sandwich|Primanti sandwich
+Skyline Chili|Cincinnati chili
+Cheese coney
+Rocky Mountain oysters
+Cuban sandwich
+Italian beef sandwich|Italian beef
+Polish Boy
+Fried pickles
+Fried green beans
+Fried mac and cheese
+Mac and cheese hot dog
+Fried chicken sandwich
+Nashville hot chicken
+Hot chicken sandwich
+Chicken and waffle cone
+Crab cake sandwich
+Crab dip
+Crab nachos
+Clam strips
+Fried clams
+Fish and chips
+Fish sandwich
+Shrimp po boy|po boy
+Shrimp basket
+Shrimp cocktail
+Lobster mac and cheese
+Lobster bisque
+Salmon sandwich
+Smoked salmon
+Garlic noodles
+Teriyaki bowl
+Spam musubi
+Kalua pork
+Loco moco
+Bao buns
+Bulgogi
+Korean fried chicken
+Kimchi fries
+Ramen bowl
+Pho
+Banh mi
+Gyoza
+Edamame
+Chicken teriyaki
+Sushi burrito
+Poke
+Cheesesteak
+Hoagie
+Italian hoagie
+Roast pork sandwich
+Pastrami sandwich
+Corned beef sandwich
+Brisket tacos
+Carnitas tacos
+Street tacos
+Chicken tacos
+Birria tacos
+Birria
+Quesabirria
+Tamales
+Tortas
+Carne asada
+Taco salad
+Walking taco
+Frito pie
+Chili cheese fries
+Chili fries
+Cheese fries
+Pretzel bites
+Soft pretzel
+Giant pretzel
+Bavarian pretzel
+Pretzel dog
+Beer cheese
+Beer cheese dip
+Queso dip
+Nacho cheese
+Pickle dog
+Pickle on a stick
+Corn on the cob
+Elote cup|esquites
+Grilled corn
+Roasted corn
+Street corn
+Baked potato
+Loaded baked potato
+Potato skins
+Potato chips
+Kettle chips
+Tortilla chips and salsa
+Guacamole
+Chips and guac
+Chips and queso
+Salsa
+Pico de gallo
+Chicken strips
+Chicken fingers
+Chicken bites
+Buffalo wings
+Hot wings
+Chicken quesadilla
+Cheese quesadilla
+Pizza slice
+Cheese pizza
+Sausage pizza
+Personal pizza
+Little Caesars pizza
+Papa John's pizza
+Domino's pizza
+Pizza Hut pizza
+Sbarro
+Hamburger
+Cheeseburger
+Shake Shack burger
+Five Guys
+In-N-Out
+Smashburger
+Sliders
+Bison dog
+Veggie dog
+Vegan hot dog
+Beyond burger
+Plant-based burger
+Black bean burger
+Kosher hot dog
+Hebrew National
+Nathan's hot dog
+Ballpark franks
+Footlong
+Jumbo hot dog
+Half smoke
+Coney dog|coney
+Michigan hot dog
+Texas hot dog
+Seattle dog
+Sonoran hot dog
+Slaw dog
+Kraut dog
+Italian sausage
+Andouille sausage
+Kielbasa
+Chorizo
+Boudin
+Cajun sausage
+Jalapeno cheddar sausage
+Brats
+Sheboygan brat
+Grilled onions
+Peppers and onions
+Sauerkraut
+Relish
+Mustard
+Ketchup
+Spicy brown mustard
+Stadium mustard
+Ranch dressing
+Barbecue sauce
+Hot sauce
+Sriracha
+Shave ice
+Hawaiian shaved ice
+Lemon ice
+Cherry ice
+Water ice
+Ice cream cone
+Waffle cone
+Sugar cone
+Ice cream bar
+Klondike bar
+Good Humor bar
+Strawberry shortcake bar
+Toasted almond bar
+Chocolate eclair bar
+Fudge bar
+Push-up pop
+Bomb Pop
+Dreamsicle
+Malt
+Chocolate malt
+Root beer float
+Smoothie bowl
+Acai bowl
+Fruit cup
+Fresh fruit
+Watermelon slice
+Pineapple spears
+Orange slices
+Apple slices
+Strawberries and cream
+Chocolate-covered strawberries
+Chocolate-covered banana
+Candy apple
+Caramel apple
+Chocolate chip cookie
+Giant cookie
+Cookie sandwich
+Blondie
+Cupcake
+Cinnamon roll
+Cinnamon bun
+Mini donuts
+Fried dough
+Beavertails
+Fritters
+Cobbler
+Peach cobbler
+Banana pudding
+Pie
+Apple pie
+Cheesecake on a stick
+Roasted peanuts
+Salted peanuts
+Cajun peanuts
+Spicy peanuts
+Pistachios
+Cashews
+Candied pecans
+Candied nuts
+Cinnamon roasted almonds
+Glazed nuts
+Pumpkin seeds
+Beef jerky
+Jerky
+Slim Jim
+Licorice rope
+Red Vines
+Twizzlers
+Peanut M&Ms
+Peanut butter cups
+Candy bar
+Chocolate bar
+Hershey bar
+Butterfinger
+Sour candy
+Gummy candy
+Cotton candy bag
+Gum
+Bubblegum
+Dubble Bubble
+Bazooka gum
+Bubble Yum
+Hubba Bubba
+Pretzel sticks
+Chex Mix
+Goldfish
+Cheez-Its
+Pringles
+Doritos
+Cheetos
+Fritos
+Lay's
+Ruffles
+Funyuns
+Takis
+Hot Cheetos
+Flamin' Hot Cheetos
+Popcorn bucket
+Buttered popcorn
+Cheese popcorn
+Chicago mix popcorn|Chicago mix
+Garrett popcorn
+Pulled pork
+Smoked brisket
+Burnt ends
+Burnt ends sandwich
+BBQ sandwich
+Smoked turkey leg
+Chicken on a stick
+Shish kebab
+Shawarma
+Falafel wrap
+Pita and hummus
+Hummus
+Greek salad
+Caesar wrap
+Chicken wrap
+Turkey wrap
+Veggie wrap
+Grain bowl
+Rice bowl
+Noodle bowl
+Chow mein
+Chicken fried rice
+Panda Express
+Chick-fil-A
+Chipotle
+Taco Bell
+Jersey Mike's
+Potbelly
+Arby's
+Nathan's Famous
+Portillo's
+Pink's hot dogs
+Ben's Chili Bowl
+Gates BBQ
+Boog's BBQ
+Ivar's
+Haagen-Dazs
+Blue Bell ice cream
+Turkey club
+Chicken salad sandwich
+Egg salad sandwich
+Tuna melt
+Patty melt
+Cheesesteak egg roll
+Buffalo chicken egg roll
+Potstickers
+Sesame chicken
+Kung pao chicken
+Beef and broccoli
+Pork bun
+Bao
+Arancini
+Fried ravioli
+Garlic bread
+Breadsticks
+Meatball sandwich
+Chicken parm sandwich
+Cajun shrimp
+Gator bites|fried alligator
+Catfish nuggets
+Fried okra
+Fried green tomatoes
+Cornbread
+Biscuits and gravy
+Chicken biscuit
+Fried chicken
+Chicken drumsticks
+Chicken thighs
+Burger and fries

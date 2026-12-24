@@ -36,3 +36,76 @@ Smew
 Bar-headed goose
 Hooded merganser
 Torrent duck
+
+[add]
+Bewick's swan|bewicks swan|bewick swan
+Jankowski's swan|jankowskis swan
+Polish swan
+Bean goose
+Blue goose
+Tule goose
+Giant Canada goose
+Dusky Canada goose
+Lesser Canada goose
+Atlantic brant
+Pale bellied brent goose
+Dark bellied brent goose
+Goosander
+Oldsquaw
+White eyed duck
+Sheldrake
+Sawbill
+Koloa
+Nene
+Speckled teal
+Hottentot teal
+Versicolor teal
+Sharp winged teal
+Common teal
+white cheeked pintail|bahama pintail|bahama duck
+Kerguelen pintail
+Laysan teal
+Formosan teal
+Spectacled duck
+Maned duck
+Rosybill
+Argentine ruddy duck
+Spoonbill duck
+Wild duck
+Puddle duck
+Magpie duck
+Abacot Ranger
+Bali duck
+Dark Campbell
+White Campbell
+Black East Indian
+Crested duck domestic|crested domestic duck
+Moulard duck|mulard duck|mulard
+Cherry Valley duck
+Golden 300 Hybrid Layer
+Hookbill duck
+Indian Runner|indian runner duck
+Rouen Clair
+Overberg duck
+White call duck
+Black Swedish duck
+Dewlap Toulouse
+Brown Chinese goose
+White Chinese goose
+Tufted Buff goose
+Danish Landrace goose
+Lion Head goose|lionhead goose
+Tula fighting goose
+Gorky goose
+Krasnozerskaya goose
+Lingxian goose
+Sebastopol frizzle
+Roman goose
+Buff goose
+Grey Landes goose
+Wild goose
+Barnyard duck
+Farm duck
+Farm goose
+Bantam duck
+Australian black swan

@@ -55,6 +55,82 @@ humus
 [deep]
 
 [add]
+F layer
+F1 layer
+F2 layer
+E layer|kennelly heaviside layer
+Sporadic E layer|sporadic e
+Van Allen belts|van allen radiation belt|radiation belts
+Inner Van Allen belt
+Outer Van Allen belt
+Ozonosphere
+Magnetopause
+Magnetosheath
+Bow shock
+Magnetotail
+Plasmapause
+Boundary layer|atmospheric boundary layer
+Free troposphere
+Inversion layer|temperature inversion
+Marine layer
+Saharan air layer
+Mixed layer
+Residual layer
+Nocturnal boundary layer
+Surface layer
+Ekman layer
+Junge layer|stratospheric aerosol layer
+Airglow layer
+Upper atmosphere
+Lower atmosphere
+Middle atmosphere
+Karman line
+Anthroposphere
+Technosphere
+Sial
+Sima
+Barysphere|centrosphere
+Upper crust
+Lower crust
+Middle crust
+Lithospheric mantle
+Sedimentary layer|sedimentary rock layer|sediment layer
+Sediment
+Basement rock|crystalline basement
+Saprolite
+Hardpan
+Caliche
+Clay layer
+Leaf litter|litter layer|O horizon
+A horizon
+B horizon
+C horizon
+R horizon
+Water table
+Groundwater
+Vadose zone|unsaturated zone
+Phreatic zone|saturated zone
+Capillary fringe
+Sea ice
+Core mantle boundary
+Inner core boundary
+Ultra low velocity zone
+410 km discontinuity
+660 km discontinuity
+Repetti discontinuity
+Thermocline
+Halocline
+Pycnocline
+Sunlight zone|epipelagic zone
+Twilight zone|mesopelagic zone
+Midnight zone|bathypelagic zone
+Abyssal zone|abyssopelagic zone
+Hadal zone|hadopelagic zone
+Ocean floor|seabed
+Iridium layer|K Pg boundary
+Noctilucent cloud layer|polar mesospheric clouds
+Protonosphere
+Loess
 # ---- more spellings for answers the list already has
 crust|earths crust|the crust|outer crust|krust|crust layer|surface|earths surface
 mantle|earths mantle|mantel|the mantle|mantle layer|mantal
@@ -97,7 +173,7 @@ Conrad discontinuity|conrad boundary
 Innermost inner core|inner inner core|innermost core
 Low-velocity zone|low velocity zone|lvz
 Mesospheric mantle|mesosphere of the mantle
-Strata|stratum|rock strata|rock layers|sedimentary layers|sediment|sedimentary rock|sedimentary layer|layers of rock
+Strata|stratum|rock strata|rock layers|sediment|sedimentary rock|sedimentary layer|layers of rock
 Aquifer|aquifers|groundwater layer|water bearing rock
 Permafrost|permafrost layer|frozen ground|active layer
 # ---- the layers of soil

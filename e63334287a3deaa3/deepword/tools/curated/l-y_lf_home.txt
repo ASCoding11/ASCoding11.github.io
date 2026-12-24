@@ -55,3 +55,589 @@ Brownstone
 Windmill
 Earthship
 Converted school bus
+
+[add]
+Georgian house
+Federal style house
+Greek Revival house
+Gothic Revival house
+Italianate house
+Second Empire house
+Romanesque Revival house
+Prairie style house
+Foursquare|American Foursquare
+Craftsman bungalow
+Dutch Colonial
+French Colonial
+Spanish Colonial
+Pueblo Revival house
+Mission Revival house
+Art Deco house
+Art Nouveau house
+Bauhaus house
+International Style house
+Brutalist house
+postmodern house
+Usonian house
+ranch house|ranch-style house
+raised ranch
+California bungalow
+Chicago bungalow
+Sears kit home|Sears Catalog Home
+Lustron house
+Quonset hut
+Nissen hut
+Levittown house
+cottage-style house
+English country cottage
+thatched cottage
+Cotswold cottage
+crofter's cottage
+fisherman's cottage
+weaver's cottage
+almshouse
+alms house cottage
+council house
+council flat
+tower block
+housing estate
+prefab|post-war prefab
+back-to-back house
+two-up two-down
+end of terrace
+mews house
+townhome
+coach house
+granny flat
+granny annex|granny annexe
+accessory dwelling unit|ADU
+backyard cottage
+casita
+in-law apartment
+garden flat
+garden apartment
+studio flat
+bedsit
+mansion block
+mansion flat
+garret
+microapartment
+capsule hotel
+coliving
+co-housing|cohousing
+intentional community
+ashram
+kibbutz house
+moshav
+dacha cottage
+izba|izba house
+khrushchyovka
+stalinka
+kommunalka|communal apartment
+Plattenbau
+HLM
+Haussmann apartment
+pied-a-terre apartment
+palazzo
+trullo|trulli
+masseria
+casale
+dammuso
+nuraghe
+borgo
+quinta
+finca
+cortijo
+masia
+pallozza|palloza
+horreo
+casa cueva|cave house
+troglodyte dwelling
+Cappadocia cave house
+yaodong
+siheyuan
+hutong house
+shikumen
+longtang
+diaojiaolou
+Hakka walled village
+tulou roundhouse
+minka
+gassho-zukuri
+ryokan
+tatami room
+danchi
+mansion apartment (Japan)
+hanok village
+onggi house
+nipa hut|bahay kubo
+bahay na bato
+torogan
+rumah adat
+rumah gadang
+tongkonan
+joglo
+honai
+Malay house|rumah melayu
+kampung house
+shophouse
+HDB flat
+condominium tower
+Thai stilt house
+floating house
+floating village
+houseboat on the Mekong
+kettuvallam
+haveli
+chawl
+bungalow (India)
+pol house
+kothi
+jhuggi
+kutcha house|kachcha house
+pucca house
+bhunga
+dzong
+Tibetan house
+yurt camp
+Mongolian ger
+chum
+kota
+lavvu
+goahti
+turf house
+sod hut
+Icelandic turf house
+blackhouse
+longhouse (Viking)|Viking longhouse
+grubenhaus
+roundhouse (Iron Age)|Iron Age roundhouse
+crannog
+broch
+wheelhouse
+tower house
+peel tower
+bastle house
+fortified house
+manor house
+hall house
+Wealden hall house
+cruck house
+longère
+mas
+bastide
+chaumière
+gîte|gite
+Schloss
+Burg
+Bauernhaus
+Black Forest house
+Fachwerkhaus|timber-framed house
+Alpine chalet
+stave house
+stabbur
+rorbu
+sauna cabin
+mökki
+torp
+Swedish red cottage
+Dutch canal house
+grachtenpand
+woonboot
+windmill house
+hofje
+Belgian row house
+Portuguese azulejo house
+Greek island house
+Cycladic house
+Santorini cave house
+Turkish konak
+yalı|yali
+Ottoman house
+riad house
+kasbah
+ksar
+Berber tent
+Bedouin tent
+black tent
+Tuareg tent
+dar
+mud brick house
+earthen house
+rammed earth house
+cob house
+hempcrete house
+cordwood house
+papercrete house
+log home
+timber frame home
+post and beam house
+A-frame cabin
+cabin in the woods
+hunting cabin
+fishing camp
+sugar shack
+trapper's cabin
+miner's cabin
+homestead cabin
+dugout
+soddy
+pioneer cabin
+frontier cabin
+plantation cabin
+sharecropper's shack
+shotgun shack
+camelback house
+Creole cottage
+Acadian cottage
+raised cottage
+Charleston single house
+antebellum mansion
+Southern plantation home
+Painted Lady|painted ladies
+San Francisco Victorian
+Queen Anne Victorian
+Eastlake house
+Stick style house
+Shingle style house
+Carpenter Gothic
+gingerbread house
+Cape Ann house
+New England colonial
+Georgian Colonial
+Garrison colonial
+Pennsylvania farmhouse
+stone farmhouse
+bank barn house
+I-house
+hall and parlor house
+gable front house
+upright and wing
+pyramid cottage
+minimal traditional house
+split-foyer
+bi-level
+tri-level
+side-split
+back-split
+patio home
+zero lot line house
+garden home
+cluster home
+villa home
+carriage home
+twin home
+semi
+quadplex
+multiplex
+garden-style apartment
+mid-rise apartment
+loft conversion
+condo tower
+luxury apartment
+serviced apartment
+corporate housing
+extended stay hotel
+residential hotel
+SRO|single room occupancy
+rooming house
+student flat
+student housing
+dorm room
+residence hall
+halls of residence
+frat house
+co-op apartment
+condo-hotel|condotel
+penthouse suite
+sky villa
+duplex penthouse
+garden villa
+pool villa
+beach villa
+holiday cottage
+holiday home
+second home
+cottage (Canada)|Muskoka cottage
+hunting camp
+deer camp
+fish house
+ice house
+bach|bach house
+crib (New Zealand)|crib
+Queenslander
+Federation house
+weatherboard house
+fibro house
+outback homestead
+station homestead
+humpy|gunyah
+wurley
+Aboriginal bark hut
+bure
+fale
+whare
+te whare
+Polynesian hut
+grass shack
+tiki hut|chickee
+chickee hut
+palapa
+bohío|bohio
+maloca
+palafito
+casa de adobe
+casa colonial
+quinta house
+estancia
+rancho
+casa chorizo
+conventillo
+callampa
+pueblo
+cliff house
+earth lodge
+plank house
+pit dwelling
+igloo village
+quinzhee|quinzee
+ice hotel
+treehouse hotel
+cave hotel
+lighthouse keeper's cottage
+fire lookout tower
+lookout cabin
+mountain hut
+alpine hut
+refuge (mountain)|mountain refuge
+bivvy|bivvy shelter
+van life|camper van|campervan
+skoolie
+truck camper
+slide-in camper
+teardrop trailer
+travel trailer
+toy hauler
+Class A motorhome
+Class C motorhome
+park model home
+mobile home park
+single-wide|single wide trailer
+double-wide|double wide trailer
+trailer park
+manufactured housing community
+shipping container home
+tiny house on wheels
+micro home
+backyard shed home|shed home
+she shed
+cabin kit
+yurt home
+dome house
+monolithic dome
+Bucky dome
+Dymaxion house
+Futuro house
+bubble house
+Earthship home
+berm house|earth-sheltered house
+hobbit house|hobbit hole
+underground bunker home
+missile silo home
+church conversion
+schoolhouse conversion
+firehouse conversion
+lighthouse conversion
+water tower conversion
+grain bin house
+barndominium|barndo
+shouse
+pole barn house
+farmhouse cottage
+farm cottage
+tied cottage
+gamekeeper's cottage
+gatekeeper's lodge
+lodge house
+dower house
+vicarage
+parsonage
+manse
+presbytery
+deanery house
+bishop's palace
+castle keep
+moated manor
+country estate
+stately home estate
+hunting lodge estate
+summer palace
+winter palace
+imperial palace
+cliffside villa
+hillside house
+lakeside cabin
+riverside cottage
+waterfront home
+oceanfront condo
+beachfront house
+canal boat|narrowboat
+barge
+liveaboard sailboat|sailboat
+yacht
+superyacht
+floating home
+float house
+stilt village
+lake village
+treehouse village
+cave dwelling
+rock-cut house
+earth house
+straw hut
+reed house|mudhif
+reed island house|Uros reed house
+mud house
+clay house
+thatched roundhouse
+beehive hut
+clochán|clochan
+trullo house
+stone hut
+shieling
+hafod
+cot
+cottar's house
+peasant cottage
+serf's hut
+longhouse (Borneo)|Iban longhouse
+communal longhouse
+Iroquois longhouse
+pueblo house
+cliff palace
+wigwam village
+plains tipi
+birchbark wigwam
+earth lodge (Mandan)
+chickee platform
+Seminole chickee
+log house
+dogtrot cabin
+saddlebag house
+plantation manor
+sugar plantation house
+cattle station house
+sheep station
+ranch bunkhouse
+cowboy cabin
+line shack
+fire station quarters
+lighthouse quarters
+monk's cell
+anchorite cell
+convent cell
+seminary
+yeshiva dorm
+madrasa dorm
+cloister
+vihara
+gompa
+bunk bed room
+army barracks
+naval barracks
+officer's quarters
+married quarters
+base housing
+military housing
+company town house
+mill house
+miner's row
+workers' cottage
+tenement flat
+dumbbell tenement
+railroad apartment
+garden city house
+new town house
+eco-village
+transition town
+off-grid cabin
+off-grid homestead
+solar-powered home
+passive house|Passivhaus
+net-zero home
+3D-printed house
+floating eco home
+smart condo
+micro-unit
+cubicle apartment
+coffin home|cage home
+subdivided flat
+nail house
+hutong courtyard
+compound house
+family compound
+walled compound
+gated estate
+mansion estate
+megamansion
+starter castle
+chateau-style home
+castle home
+French chateau
+Italian villa
+Spanish villa
+Moroccan riad
+Japanese house
+Korean hanok house
+Chinese courtyard home
+Indian bungalow
+English cottage
+Scottish croft
+Irish cottage
+Welsh longhouse
+Swiss chalet
+Austrian chalet
+Norwegian cabin
+Finnish cottage
+Russian dacha
+Ukrainian khata|khata
+Polish dworek|dworek
+Hungarian farmhouse
+Romanian village house
+Greek villa
+Turkish village house
+Iranian courtyard house
+Arab house
+desert house
+oasis house
+jungle hut
+rainforest longhouse
+mountain chalet
+ski chalet
+ski-in ski-out condo
+golf course home
+lakefront cottage
+country cottage
+village house
+town house
+city apartment
+suburban home
+rural farmhouse
+urban loft
+artist's loft
+live-work unit
+studio loft
+shop house
+flat above a shop
+apartment above a garage
+carriage house apartment
+basement suite
+rental house
+rental apartment
+council estate
+social housing
+affordable housing
+senior housing
+supported living
+care home
+sheltered housing

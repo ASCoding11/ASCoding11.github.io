@@ -45,3 +45,115 @@ Löwchen
 Brussels Griffon
 Chinese crested
 Dandie Dinmont terrier
+
+[add]
+English Toy Spaniel|king charles spaniel
+Toy poodle
+Miniature poodle|mini poodle
+Miniature dachshund|mini dachshund
+Wirehaired dachshund|wire haired dachshund
+Longhaired dachshund|long haired dachshund
+Pocket beagle|miniature beagle
+Long coat chihuahua|long haired chihuahua
+Apple head chihuahua
+Deer head chihuahua
+Teacup pomeranian
+Teacup maltese
+Smooth fox terrier
+Wire fox terrier
+Russell terrier
+English Toy Terrier
+Mountain Feist|feist
+Treeing Feist
+Toy Australian Shepherd|toy aussie
+Toy American Eskimo|miniature american eskimo
+Alaskan Klee Kai|klee kai
+Kromfohrlander
+Danish-Swedish Farmdog|danish swedish farmdog
+Norwegian Lundehund|lundehund
+Icelandic Sheepdog
+Pyrenean Shepherd
+Portuguese Podengo Pequeno|podengo pequeno
+Peruvian Inca Orchid
+Toy Xoloitzcuintli|toy xolo
+Powderpuff chinese crested|powderpuff
+Petit Brabancon
+Dutch Smoushond|smoushond
+Markiesje
+Petit Basset Griffon Vendeen|pbgv
+Kokoni
+Tenerife dog
+Turnspit dog
+Ratonero Valenciano|gos rater valencia
+Moscow Toy Terrier
+Kyi-Leo|kyi leo
+Jug
+Bugg
+Pugalier
+Pomapoo
+Maltipom
+Chipin
+Rat-Cha|ratcha
+Doxiepoo|doxipoo
+Dorkie
+Carkie
+Schnorkie|snorkie
+Shiranian
+Corgipoo|corgidoodle
+Horgi
+Auggie
+Cava-Tzu|cavatzu
+Beaglier
+Cavapoochon
+Mini Hippo
+Havachon
+Malchi
+Bo-Jack|bojack
+Chigi|corgi chihuahua
+Mini Sheepadoodle
+Petite Goldendoodle
+Teddy bear dog
+Toy schnauzer
+Japanese Spaniel
+Toy spaniel
+Pom
+Yorkie
+Frenchie
+Doxie|wiener dog|sausage dog
+Mini schnauzer
+Min pin|minpin
+Italian Greyhound|iggy
+Westie poo
+Dachshund mix
+Jack Russell mix
+Chihuahua mix
+Toy terrier
+Miniature husky
+Shiba
+Miniature collie|mini sheltie
+Miniature Australian Labradoodle
+Miniature cockapoo|toy cockapoo
+Toy cavapoo
+Pekingese mix
+Shih Tzu mix
+Pomeranian husky
+Mal-Tzu|maltese shih tzu
+Yorkie Pom|yoranian
+Pom-Chi
+Chi-Spaniel
+Pug-Zu
+Corkie
+Scoland terrier
+Cairn terrier mix
+Border Jack
+Pocket bully
+Pocket pitbull
+Hairless Chinese crested
+Bichon Havanais
+Belgian Toy Griffon
+Bichon Maltais
+Russkiy Toy|russkiy toy terrier
+Zwergspitz
+Kleinspitz
+Swedish Lapphund
+Mini Bulldog|miniature english bulldog

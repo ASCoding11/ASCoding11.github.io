@@ -36,3 +36,600 @@ birria
 cotija cheese
 pineapple
 kimchi
+
+[add]
+Nacho cheese|nacho cheese sauce
+Cheese sauce
+Cheez Whiz|cheese whiz
+Mexican blend cheese|mexican cheese blend
+Queso blanco
+Queso chihuahua|chihuahua cheese
+Asadero
+Panela
+Smoked gouda
+Cream cheese
+Pimento cheese
+Colby
+Fresh mozzarella
+Smoked cheddar
+Habanero cheese
+Ghost pepper cheese
+Black beans
+Refried beans
+Kidney beans
+Cannellini beans
+Black-eyed peas|black eyed peas
+Chickpeas
+Lentils
+Baked beans
+Chili con carne
+Vegetarian chili
+White chicken chili
+Turkey chili
+Ground beef
+Ground turkey
+Ground pork
+Ground chicken
+Carne asada
+Pollo asado
+Chicken fajitas|chicken fajita
+Steak fajitas|steak fajita
+Fajita vegetables|fajita veggies
+Tri-tip|tri tip
+Prime rib
+Roast beef
+Smoked brisket
+Burnt ends
+Smoked sausage
+Hot links
+Pulled chicken
+Rotisserie chicken
+Grilled chicken
+Chicken wings
+Chicken tenders
+Popcorn chicken
+Nashville hot chicken
+Jerk chicken
+Tandoori chicken
+Chicken tikka
+Butter chicken
+Korean beef|bulgogi
+Kalbi
+Teriyaki chicken
+Orange chicken
+General Tso's chicken|general tsos chicken
+Char siu
+Peking duck
+Duck confit
+Lamb gyro
+Shawarma
+Falafel
+Kofta
+Ground lamb
+Goat
+Rabbit
+Elk
+Wild boar
+Alligator
+Crawfish
+Fish
+Fried fish
+Blackened fish
+Salmon
+Smoked salmon
+Tuna
+Mahi mahi
+Cod
+Tilapia
+Scallops
+Clams
+Mussels
+Oysters
+Octopus
+Calamari
+Squid
+Ceviche
+Poke
+Spam
+Canned tuna
+Vienna sausages
+Pepperoni slices
+Canadian bacon
+Prosciutto crisps
+Bacon crumbles
+Pork rinds
+Chicharrones
+Carne seca
+Beef jerky
+Cecina
+Tasajo
+Tripas
+Cabrito
+Birria consommé|consomme
+Pozole
+Tamale
+Enchilada
+Taquito
+Burrito filling
+Habanero
+Chipotle
+Chipotle in adobo|adobo sauce
+Anaheim pepper
+Fresno pepper
+Pepperoncini
+Cherry peppers
+Hatch chiles|hatch chile
+Green chiles|green chile
+Red chile
+Roasted red peppers
+Bell pepper
+Red bell pepper
+Green bell pepper
+Sweet peppers
+Mini peppers
+Shishito peppers
+Padron peppers
+Carolina reaper
+Scotch bonnet
+Thai chili
+Chile de arbol
+Guajillo
+Ancho
+Pasilla
+Cascabel
+Chiltepin
+Pequin
+Red pepper flakes|crushed red pepper
+Cayenne
+Paprika
+Smoked paprika
+Cumin
+Chili powder
+Chili lime seasoning
+Garlic powder
+Onion powder
+Oregano
+Mexican oregano
+Epazote
+Black pepper
+Salt
+Sea salt
+Lime zest
+Lime wedges
+Lemon
+Orange
+Grapefruit
+Pomegranate seeds
+Peach salsa
+Strawberry salsa
+Watermelon
+Cantaloupe
+Papaya
+Kiwi
+Dragon fruit
+Grapes
+Raisins
+Cranberries
+Apples
+Pear
+Fig
+Dates
+Plantains
+Fried plantains
+Sweet potato
+Potatoes
+Tater tots
+French fries
+Waffle fries
+Hash browns
+Roasted potatoes
+Pickled carrots
+Escabeche
+Pickled onions
+Pickled radishes
+Pickled cabbage
+Curtido
+Sauerkraut
+Coleslaw
+Pickled vegetables
+Capers
+Black olives
+Sun-dried tomatoes|sundried tomatoes
+Cherry tomatoes
+Heirloom tomatoes
+Diced tomatoes
+Fire roasted tomatoes
+Tomatillos
+Tomatillo salsa
+Roasted corn
+Grilled corn
+Street corn
+Creamed corn
+Corn kernels
+Fried onions
+Caramelized onions
+Onion rings
+Crispy shallots
+White onion
+Yellow onion
+Sweet onion
+Pearl onions
+Roasted garlic
+Fried garlic
+Garlic chips
+Spring onion
+Parsley
+Basil
+Mint
+Dill
+Thai basil
+Culantro
+Shredded lettuce
+Mixed greens
+Cabbage slaw
+Purple cabbage
+Shredded carrots
+Sliced radishes
+Cucumber salsa
+Zucchini blossoms|squash blossoms
+Huitlacoche|corn smut
+Cactus|cactus paddles
+Mushrooms
+Sauteed mushrooms
+Grilled onions
+Grilled peppers
+Roasted vegetables
+Grilled vegetables
+Avocado crema
+Avocado salsa
+Cilantro lime crema
+Lime crema
+Chipotle crema
+Chipotle mayo
+Mexican crema
+Crema Mexicana
+Greek yogurt
+Plain yogurt
+Cottage cheese
+Whipped cream
+Ice cream
+Chocolate sauce|chocolate syrup
+Caramel sauce|caramel
+Hot fudge
+Cinnamon sugar
+Cinnamon
+Powdered sugar
+Honey
+Agave
+Maple syrup
+Nutella
+Peanut butter
+Marshmallows
+Marshmallow fluff
+Sprinkles
+Chocolate chips
+White chocolate chips
+M&Ms|m&m's
+Crushed Oreos|oreos
+Graham cracker crumbs
+Strawberries
+Blueberries
+Raspberries
+Banana
+Cherries
+Maraschino cherries
+Coconut flakes
+Toasted coconut
+Pecans
+Walnuts
+Peanuts
+Almonds
+Cashews
+Pine nuts
+Sunflower seeds
+Sesame seeds
+Chia seeds
+Pepitas
+Everything bagel seasoning
+Furikake
+Nori
+Seaweed
+Pickled ginger
+Kewpie mayo
+Eel sauce|unagi sauce
+Ponzu
+Hoisin sauce
+Oyster sauce
+Fish sauce
+Sambal
+Chili oil
+Chili garlic sauce
+Hot honey
+Buffalo sauce
+Wing sauce
+Mango habanero sauce
+Ghost pepper sauce
+Salsa roja
+Salsa ranchera
+Salsa cruda
+Salsa fresca
+Black bean salsa
+Pineapple salsa
+Restaurant-style salsa
+Chunky salsa
+Green salsa
+Red salsa
+Verde sauce
+Ranchero sauce
+Mole sauce
+Red enchilada sauce
+Green enchilada sauce
+Cheese dip
+Bean dip
+Seven-layer dip|7 layer dip
+Spinach dip
+Artichoke dip
+French onion dip
+Buffalo chicken dip
+Crab dip
+Queso dip
+Chili cheese
+Chili cheese dip
+Sloppy joe
+Taco meat
+Fajita meat
+Pot roast
+Philly cheesesteak meat|cheesesteak
+Steak bites
+Shrimp scampi
+Lobster tail
+Crab meat
+Imitation crab
+Smoked turkey
+Smoked chicken
+Smoked pork
+Pork shoulder
+Bacon jam
+Onion jam
+Pepper jelly
+Jalapeño jelly|jalapeno jelly
+Crushed potato chips|potato chips
+Fritos
+Takis
+Funyuns
+Pretzels
+Croutons
+Cheetos
+Bacon salt
+Truffle salt
+Truffle
+Caviar
+Egg
+Scrambled eggs
+Hard-boiled egg|hard boiled egg
+Quail eggs
+Poached egg
+Hollandaise
+Gravy
+Cheese curds
+Poutine gravy
+Brown gravy
+Country gravy
+Sausage gravy
+Mac sauce|big mac sauce
+Fry sauce
+Comeback sauce
+Yum yum sauce
+Cilantro dressing
+Avocado ranch
+Chipotle ranch
+Jalapeño ranch|jalapeno ranch
+Spicy ranch
+Blue cheese dressing
+Pepper jack sauce
+Beer cheese
+Cheese fondue
+Brie
+Camembert
+Emmental
+Cheddar jack
+String cheese
+Smoked mozzarella
+Raclette
+Taleggio
+Stilton
+Wensleydale
+Red Leicester
+Double Gloucester
+Jarlsberg
+Edam
+Halloumi fries
+Feta cheese crumbles|crumbled feta
+Cheddar cheese sauce
+Cheese crisps
+Chicken sausage
+Turkey sausage
+Breakfast sausage
+Chorizo verde
+Spanish chorizo
+Longaniza
+Boudin
+Hot Italian sausage
+Merguez
+Lap cheong|chinese sausage
+Bologna
+Hot dog slices
+Corn dog bites
+Meat sauce
+Bolognese
+Marinara
+Pizza sauce
+Vodka sauce
+Pesto sauce
+Romesco
+Muhammara
+Baba ganoush
+Labneh
+Zhug
+Shakshuka sauce
+Curry
+Chicken curry
+Chicken tikka masala
+Saag
+Chana masala
+Dal
+Paneer tikka
+Aloo gobi
+Samosa filling
+Mint chutney
+Tamarind chutney
+Mango chutney
+Raita
+Peanut chicken
+Thai peanut sauce
+Satay
+Green curry
+Red curry
+Massaman curry
+Larb
+Pad thai toppings
+Thai chili sauce
+Nuoc cham
+Banh mi pickles
+Pickled daikon
+Lemongrass chicken
+Pho beef
+Kimchi fries topping|kimchi bulgogi
+Korean fried chicken
+Gochujang mayo
+Spicy pork
+Japchae
+Ramen noodles
+Teriyaki beef
+Katsu
+Tonkatsu sauce
+Okonomiyaki sauce
+Bonito flakes
+Japanese mayo
+Wasabi mayo
+Sriracha mayo
+Sweet soy glaze
+Pineapple chunks
+Grilled pineapple
+Mango chunks
+Peaches
+Nectarine
+Apricot
+Persimmon
+Jackfruit
+Pulled jackfruit
+Vegan chorizo
+Beyond meat|plant based meat|impossible meat
+Veggie crumbles
+Black bean burger crumbles
+Quinoa
+Brown rice
+Cilantro lime rice
+Spanish rice
+Mexican rice
+Fried rice
+Wild rice
+Couscous
+Farro
+Barley
+Corn tortilla strips
+Crispy tortilla strips
+Fried jalapeños|fried jalapenos
+Jalapeño poppers|jalapeno poppers
+Candied jalapeños|candied jalapenos|cowboy candy
+Roasted jalapeños|roasted jalapenos
+Sliced jalapeños|sliced jalapenos
+Fresh jalapeños|fresh jalapenos
+Red jalapeños|red jalapenos
+Pickled red onion relish
+Pickled peppers
+Pickled okra
+Dill pickles
+Bread and butter pickles
+Fried pickles
+Pickle relish
+Chow chow
+Giardiniera
+Hot giardiniera
+Olive tapenade
+Bruschetta
+Caprese
+Fresh basil
+Balsamic glaze
+Balsamic vinegar
+Red wine vinegar
+Apple cider vinegar
+Malt vinegar
+Hot vinegar
+Lime juice
+Orange juice
+Beer
+Tequila lime sauce
+Margarita salt
+Tequila
+Mezcal salsa
+Coffee rub
+Dry rub
+BBQ rub
+Cajun seasoning
+Old Bay
+Jerk seasoning
+Adobo seasoning
+Sazón|sazon
+Lawry's seasoned salt|seasoned salt
+Garlic salt
+Celery salt
+Ranch seasoning
+Nacho seasoning
+Smoked salt
+Chili flakes
+Za'atar|zaatar
+Sumac
+Dukkah
+Curry powder
+Garam masala
+Turmeric
+Five spice
+Sesame ginger dressing
+Asian slaw
+Broccoli slaw
+Kale slaw
+Corn and black bean salad
+Three-bean salad
+Mexican street corn salad
+Elote dip
+Charred corn
+Charred scallions
+Grilled scallions
+Charred tomatoes
+Roasted poblanos
+Rajas con crema
+Stuffed peppers
+Chiles rellenos
+Calabacitas
+Squash and corn
+Roasted squash
+Roasted cauliflower
+Buffalo cauliflower
+Fried cauliflower
+Cauliflower rice
+Spaghetti squash
+Pumpkin
+Carrot salsa
+Beet salsa
+Cucumber pico
+Fruit salsa
+Kiwi salsa
+Avocado slices
+Avocado mash
+Smashed avocado
+Pickled avocado
+Fried avocado
+Guacamole salsa
+Salsa cremosa
+Cheese crumbles

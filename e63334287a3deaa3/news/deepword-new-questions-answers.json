@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Deepword: 480,000 more answers count",
+  "cover": "Answers for new prompts",
+  "tags": ["Deepword"],
+  "items": [
+    "About 480,000 more right answers, mostly for the 2,000 new prompts, from winter sports gear to Texas wildlife.",
+    "2,032 prompts now take 800 or more answers, up from 1,314.",
+    "New answers are rare picks, so they score as deep dives."
+  ],
+  "es": {
+    "Deepword: 480,000 more answers count": "Deepword: 480.000 respuestas más cuentan",
+    "Answers for new prompts": "Respuestas para preguntas nuevas",
+    "Deepword": "Deepword",
+    "About 480,000 more right answers, mostly for the 2,000 new prompts, from winter sports gear to Texas wildlife.": "Unas 480.000 respuestas correctas más, sobre todo para las 2.000 preguntas nuevas, desde equipo de deportes de invierno hasta la fauna de Texas.",
+    "2,032 prompts now take 800 or more answers, up from 1,314.": "2.032 preguntas aceptan ahora 800 respuestas o más, frente a 1.314.",
+    "New answers are rare picks, so they score as deep dives.": "Las respuestas nuevas son poco comunes, así que puntúan como inmersiones profundas."
+  }
+}

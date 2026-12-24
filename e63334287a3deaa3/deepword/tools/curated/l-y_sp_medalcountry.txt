@@ -45,3 +45,22 @@ Fiji
 Burkina Faso
 Suriname
 Samoa
+
+[add]
+Puerto Rico
+Hong Kong
+US Virgin Islands|united states virgin islands|virgin islands
+Netherlands Antilles
+Soviet Union|ussr
+East Germany
+West Germany
+Unified Team
+Yugoslavia
+Czechoslovakia
+Serbia and Montenegro
+Bohemia
+Australasia
+Russian Empire
+sri lanka|ceylon
+United Team of Germany
+taiwan|chinese taipei

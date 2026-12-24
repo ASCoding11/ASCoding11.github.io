@@ -359,6 +359,49 @@ Brecon Buff goose
 Buff Back goose
 Nicholas turkey
 Long legged bunting
+Euryapteryx
+Emeus
+Stirton's thunderbird|dromornis stirtoni
+Andrewsornis
+Onactornis
+Hermosiornis
+Paleopsilopterus
+Enaliornis
+Pasquiaornis
+Judinornis
+Potamornis
+Coniornis
+Kaiika
+Pakudyptes
+Dege
+Pygoscelis grandis
+Pygoscelis calderensis
+Pygoscelis tyreei
+Spheniscus urbinai
+Spheniscus muizoni
+Spheniscus megaramphus
+Eudyptes atatu
+Kumimanu fordycei
+Stemec
+Alcodes
+Pinguinus alfrednewtoni
+Dong Tao chicken|dong tao|dragon chicken
+Ross broiler|ross 308
+Cobb broiler|cobb 500
+Cherry Valley duck
+German Pekin duck|german pekin
+Rouen Clair duck|rouen clair
+Pomeranian duck
+Mulard duck|moulard duck|mule duck
+Landes goose
+Lion head goose
+Kholmogory goose
+Broad breasted turkey
+Moa nalo of Maui|maui moa nalo
+Kauai moa nalo
+Oahu moa nalo
+Bennett's cassowary
+Hesperornis regalis
 
 [drop]
 

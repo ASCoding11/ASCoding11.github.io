@@ -45,3 +45,100 @@ Caesars Palace Grand Prix
 Sakhir Grand Prix
 Indian Grand Prix
 Moroccan Grand Prix
+
+[add]
+Imola
+Shanghai International Circuit
+Shanghai
+China
+Sepang International Circuit|sepang
+Kuala Lumpur
+Malaysia
+Baku
+Azerbaijan
+Lusail International Circuit|lusail
+Qatar
+Bahrain International Circuit
+Sakhir
+Circuit Paul Ricard|paul ricard
+Le Castellet
+France
+Germany
+Russia
+Sochi
+Portugal
+Portimao
+Turkey
+Istanbul
+South Korea|korea
+India
+Greater Noida
+Morocco
+Casablanca
+Argentina
+Buenos Aires
+Autodromo Oscar Galvez
+Mugello
+Nurburg
+TI Circuit Aida|aida
+South Africa
+East London
+Switzerland
+Bern
+Sweden
+Phoenix
+Dallas
+Detroit
+Las Vegas Strip Circuit
+Caesars Palace
+Miami International Autodrome
+Circuit Park Zandvoort
+Silverstone Circuit
+Suzuka Circuit
+Autodromo Jose Carlos Pace
+Circuit de Monaco
+Rio de Janeiro
+Bowmanville
+Saint-Jovite
+Indianapolis Motor Speedway
+Valencia Street Circuit
+Pedralbes
+Porto
+Lisbon
+Pescara Circuit
+Liverpool
+Dijon-Prenois
+Reims-Gueux
+Rouen-Les-Essarts
+Charade Circuit
+Bugatti Circuit
+Nivelles-Baulers
+Heusden-Zolder
+Francorchamps
+Hockenheim
+Berlin
+A1-Ring
+Scandinavian Raceway
+Johannesburg
+Midrand
+Riverside International Raceway
+Fuji Speedway
+Okayama International Circuit
+Canadian Tire Motorsport Park|mosport park
+Circuit Mont-Tremblant
+Autodromo Nelson Piquet
+Detroit street circuit
+Adelaide Street Circuit
+Korea International Circuit
+Abu Dhabi Yas Island|yas island
+Kyalami Grand Prix Circuit
+Mexico City Grand Prix
+Sao Paulo Grand Prix
+United States Grand Prix West|us grand prix west
+Grand Prix of Europe
+Losail International Circuit
+Doha
+Riyadh
+Albert Park Circuit
+Melbourne Grand Prix Circuit
+Mogyorod

@@ -44,3 +44,226 @@ springform pan
 paella pan
 comal
 clay pot
+
+[add]
+Sheet pan|baking sheet
+Half sheet pan
+Quarter sheet pan
+Loaf pan|loaf tin
+Pullman pan|pullman loaf pan
+Brioche mold|brioche tin
+Kugelhopf mold|gugelhupf pan|kouglof mold
+Savarin mold
+Charlotte mold
+Panettone mold
+Financier mold
+Canele mold|cannele mold
+Tube pan
+Chiffon cake pan
+Cheesecake pan
+Flan pan
+Tarte tatin pan
+Pie dish|pie plate
+Deep dish pizza pan
+Pizza steel
+Pizza stone
+Enameled dutch oven
+Le Creuset
+Staub
+All-Clad|all clad
+Calphalon
+Cuisinart
+Circulon
+Anolon
+Farberware
+Caraway
+HexClad|hex clad
+Made In
+Scanpan
+Mauviel
+Demeyere
+Zwilling
+Pyrex
+CorningWare|corning ware
+Emile Henry
+Revere Ware
+Nordic Ware
+Wilton
+GreenPan|green pan
+Swiss Diamond
+Ballarini
+Tramontina
+Field Company
+Smithey
+Finex
+Griswold
+Wagner
+Mirro
+Chantal
+Fissler
+WMF
+Kuhn Rikon
+Hestan
+Misen
+Great Jones
+de Buyer|debuyer
+Matfer
+Ruffoni
+Lagostina
+Berndes
+Woll
+Prestige
+Hawkins
+Instant Pot
+Grill pan
+Griddle pan
+Blini pan
+Aebleskiver pan|ebelskiver pan
+Takoyaki pan
+Tamagoyaki pan|japanese omelette pan
+Egg poacher
+Flat bottom wok
+Carbon steel wok
+Dolsot
+Ttukbaegi
+Donabe
+Sand pot
+Hot pot
+Mongolian hot pot
+Shabu shabu pot
+Nabe
+Cazuela
+Olla|olla de barro
+Cassole|cassoulet pot
+Terrine|terrine mold
+Pie tin
+Tart tin
+Tartlet pan|tartlet tin
+Flan ring
+Tart ring
+Cake ring
+Ring mold
+Mini loaf pan
+Cupcake pan
+Yorkshire pudding tin
+Scone pan
+Shortbread pan
+Cornbread skillet
+Cornstick pan|corn stick pan
+Cake tin
+Sandwich tin
+Roasting tin
+Baking tray
+Oven tray
+Rimmed baking sheet
+Sizzle platter|sizzling plate
+Fajita skillet
+Plancha
+Teppan|teppanyaki griddle
+Degchi|degh
+Patila|pateela
+Kadai|kadhai
+Appachatti|appam pan
+Paniyaram pan|appe pan
+Idli steamer|idli cooker
+Puttu maker
+Dosa tawa
+Uruli
+Manchatti
+Kalchatti
+Tadka pan|tempering pan
+Biryani pot
+Lagan
+Couscoussier
+Mitad
+Saj
+Sac|sač
+Peka
+Gamasot
+Yukihira pan
+Oyakodon pan
+Kama
+Bamboo steamer
+Steamer basket
+Pasta insert
+Spaghetti pot
+Lobster pot
+Seafood boil pot
+Turkey roaster
+Crawfish boiler
+Gumbo pot
+Chili pot
+Potjie|potjie pot|potjiekos pot
+Three legged pot
+Camp oven|camp dutch oven
+Billy can|billy
+Mess tin
+Saucier
+Butter warmer
+Rondeau
+Risotto pan
+Sauteuse
+Chef's pan|chefs pan
+Splayed saucepan
+Bain-marie|bain marie
+Au gratin dish
+Oval baker
+Ceramic baking dish
+Bread cloche
+Baguette pan
+Muffin top pan
+Whoopie pie pan
+Mini bundt pan
+Custard cup
+Creme brulee dish
+Pot de creme
+Mini cocotte
+Clafoutis dish
+Cobbler dish
+Crumble dish
+Pudding basin
+Dariole mould|dariole mold
+Timbale mould|timbale mold
+Jello mold|gelatin mold
+Flanera|flan mold
+Pressure canner
+Water bath canner
+Asparagus pot
+Tamalera|tamale steamer
+Pozole pot
+Paellera
+Greixonera
+Raclette pan
+Enameled cast iron
+Hard anodized pan|anodized pan
+Tri-ply pan|tri ply pan
+Granite pan|granite cookware
+Stone pan
+Titanium pan
+Cezve|ibrik|turkish coffee pot
+Tetsubin
+Rice pot
+Fry pan
+Sizzler
+Hotel pan
+Gastronorm pan|gastronorm
+Steam table pan
+Disposable aluminum pan|foil pan|foil tray
+Cake pop pan
+Bundt tin
+Doughnut tin
+Spring pan
+Wok pan
+Cast iron pan
+Cast iron griddle
+Cast iron dutch oven
+Copper pot
+Clay baker|romertopf|schlemmertopf
+Earthenware pot
+Terracotta pot|terra cotta pot
+Glass casserole
+Stoneware crock
+Pot roast pan
+Meatloaf pan
+Brownie tin
+Lasagne dish

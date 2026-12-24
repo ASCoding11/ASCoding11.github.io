@@ -43,3 +43,554 @@ Black Knight
 Cuddle Team Leader
 Durr Burger
 Retail Row
+
+[add]
+Assault rifle|ar
+SCAR
+Pump shotgun|pump
+Tactical shotgun
+Heavy shotgun
+Combat shotgun
+Striker pump shotgun|striker pump
+Hammer pump shotgun|hammer pump
+Thunder shotgun
+Frenzy auto shotgun
+Drum gun
+Tommy gun
+SMG|submachine gun
+Compact SMG
+Rapid fire SMG
+Stinger SMG
+Hyper SMG
+Suppressed SMG
+P90
+Minigun
+Light machine gun|lmg
+Bolt action sniper
+Heavy sniper rifle|heavy sniper
+Hunting rifle
+Semi auto sniper
+Storm scout
+Rocket launcher|rpg
+Grenade launcher
+Guided missile
+Quad launcher
+Boom bow
+Crossbow
+Explosive bow
+Mechanical bow
+Revolver
+Pistol
+Hand cannon
+Dual pistols
+Six shooter
+Flintlock pistol|flint knock pistol
+Burst assault rifle
+Heavy assault rifle
+Thermal scoped assault rifle
+Infantry rifle
+Scoped assault rifle
+Ranger rifle
+Lever action rifle
+Red eye assault rifle
+MK-Seven assault rifle
+Striker assault rifle
+Havoc pump shotgun
+Maven auto shotgun
+Ranger pistol
+Gatekeeper shotgun
+Sentinel pump shotgun
+Nemesis AR
+Enforcer AR
+Warforged assault rifle
+Grenade
+Impulse grenade
+Shockwave grenade
+Boogie bomb
+Clinger
+Sticky grenade
+Stink bomb
+Smoke grenade
+Remote explosives|c4
+Proximity mine
+Chiller grenade
+Firework flare gun
+Flare gun
+Harpoon gun
+Ray gun
+Rail gun
+Burst SMG
+Charge shotgun
+Lever action shotgun
+Auto shotgun
+Infinity blade
+Lightsaber
+Kamehameha
+Web shooters
+Mounted turret
+Shield bubble
+Shield keg
+Flowberry fizz
+Med mist
+Chug cannon
+Bandage bazooka
+Mythic goldfish
+Apple
+Banana
+Mushroom
+Coconut
+Pepper
+Slurpshroom
+Cabbage
+Meat
+Crash pad
+Storm flip
+Burst quad launcher
+Ballistic shield
+Riot shield
+Shield breaker EMP
+Gold bars
+Upgrade bench
+Vending machine
+Ammo box
+Rare chest
+Oath bound chest
+Supply llama
+Gas can
+Gas pump
+Cow catcher
+Victory crown
+XP|experience points
+Bounty board
+Quests
+Bus driver
+Fishing hole
+Floating island
+Butter Barn
+Pizza Pit
+The Loop
+The Device
+Black hole
+Astronomical event
+Rift Tour
+Galactus event
+Prevalent sedan|islander prevalent
+Bear truck|og bear
+Mudflap semi truck|mudflap
+Stormwing plane|x-4 stormwing
+All terrain kart|atk
+Sports bike
+Klombo
+Wolf
+Boar
+Raptor
+Chicken
+Frog
+Shark
+Nitro drift
+Tank
+Armored battle bus
+Leaky Lake
+Viking Village
+Volcano
+The Yacht
+The Rig
+The Grotto
+The Fortilla
+Colossal Coliseum
+Hunter's Haven
+Spawn Island
+Stealthy Stronghold
+Fort Crumpet
+Logjam Lumberyard
+Coney Crossroads
+Sleepy Sound
+Covert Cavern
+Command Cavern
+Seven Outpost
+Reality Falls
+Lustrous Lagoon
+Frenzy Fields
+Breakwater Bay
+Shattered Slabs
+Faulty Splits
+Knotty Nets
+Grand Glacier
+Ruined Reels
+Hazy Hillside
+Restored Reels
+Pleasant Piazza
+Brawler's Patch
+The Underworld
+Grim Gate
+Brutal Boxcars
+Redline Rig
+Sandy Steppes
+Masked Meadows
+Lost Lake
+Shining Span
+Warrior's Watch
+Kappa Kappa Factory
+Flooded Frogs
+Nightshift Forest
+Twinkle Terrace
+Hopeful Heights
+Ramirez
+Headhunter
+Wildcat
+Spitfire
+Banshee
+Hawk
+Aerial Assault Trooper
+Raptor skin
+Burnout
+Blue Team Leader
+Recon Expert
+Ragnarok
+Crystal
+Rabbit Raider
+Bunny Brawler
+Bash
+DJ Yonder
+Hybrid
+Ultima Knight
+Vendetta
+Wukong
+Sun Strider
+Fade
+Rippley
+Sludge
+Remedy
+Zoey
+Lace
+Haze
+Bullseye
+Tsuki
+Fennix
+Guff
+Dire
+Wild Card
+Jellie
+Maya
+Deadpool
+Aquaman
+Eternal Voyager
+Ocean
+Wolverine
+Mystique
+She-Hulk
+Groot
+Kratos
+Reese
+Menace
+Spire Assassin
+Neymar
+Predator
+Raz
+Tarana
+Rick Sanchez
+Kymera
+Carnage
+Charlotte
+J.B. Chimpanski
+Torin
+Toona Fish
+Harlowe
+Haven
+Sierra
+Gunnar
+Doctor Strange
+Erisa
+The Origin
+Prowler
+Indiana Jones
+Paradigm
+Spider-Gwen
+Geralt of Rivia
+Selene
+Eren Jaeger
+Levi Ackerman
+Mikasa Ackerman
+Hope
+Travis Scott
+Lachlan
+Loserfruit
+Bugha
+TheGrefg
+Ali-A
+Typical Gamer
+Chica
+Clix
+SypherPK
+Lazarbeam
+Muselk
+Harry Kane
+LeBron James
+Naomi Osaka
+Bruno Mars
+Billie Eilish
+Ice Spice
+James Hetfield|metallica
+Bad Bunny
+Mariah Carey
+Juice WRLD
+The Weeknd
+Miles Morales
+Venom skin
+Hulk
+Rocket Raccoon
+Star-Lord
+Gamora
+Captain Marvel
+Moon Knight
+Loki
+Shang-Chi
+Daredevil
+Silver Surfer
+Kate Bishop
+Hawkeye
+Green Goblin
+Joker
+Poison Ivy
+Flash
+Green Arrow
+Beast Boy
+Starfire
+Cyborg
+Robin
+Nightwing
+Batgirl
+Black Manta
+Deathstroke
+Finn
+Kylo Ren
+Sith Trooper
+Han Solo
+Chewbacca
+Anakin Skywalker
+Padme Amidala
+Ahsoka Tano
+Boba Fett
+Fennec Shand
+Lando Calrissian
+Darth Maul
+Aloy
+Doom Slayer
+Solid Snake
+Ezio Auditore
+Chun-Li
+Ryu
+Cammy
+Guile
+Optimus Prime
+Megatron
+Godzilla
+King Kong
+Kakashi
+Sakura
+Hinata
+Itachi
+Gaara
+Gohan
+Bulma
+Beerus
+Satoru Gojo|gojo
+Yuji Itadori
+Megumi Fushiguro
+Nobara Kugisaki
+Deku|izuku midoriya
+All Might
+Bakugo
+Ochaco Uraraka
+Shoto Todoroki
+Aang
+Korra
+Zuko
+Toph
+Katara
+Leonardo
+Raphael
+Donatello
+Michelangelo
+Peter Griffin
+Marge Simpson
+Bart Simpson
+Eleven
+Chief Hopper
+Demogorgon
+Michael Myers
+Ghostface
+T-800|terminator
+Xenomorph
+Ripley
+John Wick
+Rick Grimes
+Michonne
+Daryl Dixon
+Montague
+Nisha
+Battle royale
+Team Rumble
+Arena mode
+Ranked
+UEFN
+Reload
+OG Fortnite
+Blitz Royale
+Ballistic
+Playground mode
+Party Royale
+Getaway mode
+Disco Domination
+Food Fight
+50 v 50
+Solid Gold
+Infinity Gauntlet
+Sniper Shootout
+Floor is Lava
+Prop Hunt
+Box fights
+Zone wars
+Red vs Blue
+Tycoon
+Deathrun
+1v1 build fights
+Scenario
+Gangnam Style
+Rollie
+Toosie Slide
+Billy Bounce
+Jabba Switchway
+Pump It Up
+Distraction
+Rambunctious
+Tidy
+Flapper
+Pop Lock
+Wiggle
+Zany
+True Heart
+Infinite Dab
+Reanimated
+Freestylin
+Disco Fever
+Jubilation
+Bring It
+Squat Kick
+Running Man
+Mime Time
+Robot
+Worm
+Facepalm
+Salute
+Wave
+Hot Marat
+Fishin
+Head Banger
+Infectious
+Kiss the Cup
+Lazy Shuffle
+Leave the Door Open
+Smooth Criminal
+Rasputin
+Say So
+Fancy Feet
+Snoop's Walk
+AC/DC pickaxe
+Raider's Revenge
+Star Wand
+Candy Axe
+Leviathan Axe
+Merry Mint Axe
+Mako glider
+Victory umbrella|umbrella
+Snowflake glider
+Storm surge
+Elimination
+Revive
+Map marker
+Fishing spot
+Building edit|edit
+Turbo build
+Tilted Town
+Rogue Spider Knight
+Ice Queen
+Frozen Raven
+Frozen Red Knight
+Fable
+Sgt Winter
+Krampus
+Ginger Gunner
+Polar Patroller
+Yuletide Ranger
+Arctic Assassin
+Trailblazer
+Teknique
+Dynamo
+Snorkel Ops
+Moisty Merman
+Brite Gunner
+Funk Ops
+Wonder skin
+Shadow Ops
+Rose Team Leader
+Jack Gourdon
+Sanctum
+Nite Nite
+Dusk
+Catalyst
+Valor
+Rook
+Whiplash skin
+Scarlet Defender
+Battlehawk
+Squad Leader
+Grill Sergeant
+Sergeant Jonesy
+Kuno
+Bunnywolf
+Big Mouth
+Chomp Sr
+Dark Bomber
+Dark Vertex
+Vertex
+Mogul Master
+Jumpshot
+Diecast
+Rogue Agent
+Ace
+Blackheart
+Zenith
+Agent Peely
+Glow
+Mecha Team Leader
+Mullet Marauder
+Lucky Rider
+Fortnite Crew
+Cobalt
+Tender Defender
+Cluck
+Llambro
+Grimbles
+Cameo vs Chic
+Lil Whip
+Krisabelle
+Hush
+Eon
+Galaxy Scout
+Glimmer
+Hollowhead
+Nightsurf Bomber
+Kyra
+Snap
+Doggo
+Penny
+Siona
+Glumbunny
+Gingerbread Raider
+Nutcracker
+Jingle Jumper
+Zadie
+Midsummer Midas
+Agent Jonesy
+Kor

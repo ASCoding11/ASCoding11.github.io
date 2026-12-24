@@ -395,6 +395,595 @@ Propotamochoerus
 Hippopotamodon
 Flat-headed peccary|platygonus
 Long-nosed peccary|mylohyus
+Laptev walrus
+Desert elephant
+Malawi elephant
+Mammoth tusk
+Hairy babirusa
+Golden babirusa
+Cape warthog
+Pygmy hog sucker
+Central Asian wild boar
+Indian boar
+Manchurian wild boar
+Sus scrofa
+Sus verrucosus
+Sus celebensis
+Sus barbatus
+Sus cebifrons
+Sus philippensis
+Sus ahoenobarbus
+Sus oliveri
+Sus bucculentus
+Sus timoriensis
+Sus strozzii
+Javan pig
+Timor pig
+Oliver's warty pig
+Indochinese warty pig
+Celebes pig
+Skunk pig
+Peccary hog
+Chacoan
+Catagonus
+Prosthennops
+Dicotyles
+Pecari tajacu
+Tayassu
+Perchoerus
+Hesperhys
+Babakotia
+Hylochoerus
+Phacochoerus
+Potamochoerus
+Babyrousa
+Sanitherium
+Hyotherium
+Palaeochoerus
+Dasychoerus
+Celebochoerus
+Sivachoerus
+Hippohyus
+Saber-toothed deer
+Barbourofelis
+Smilodon
+Thylacosmilus
+Homotherium
+Machairodus
+Megantereon
+Xenosmilus
+Dinictis
+Hoplophoneus
+Eusmilus
+Nimravus
+Saber toothed cat
+Sabertooth
+Babirusa boar
+Domestic boar
+Tusked boar
+Hippopotamus amphibius
+Hippopotamus antiquus
+Hippopotamus major
+Hippopotamus minor
+Choeropsis
+Sea cow
+Steller's sea cow
+Hydrodamalis
+Dugong dugon
+Halitherium
+Metaxytherium
+Hydrodamalis cuestae
+Prorastomus
+Pezosiren
+Eotheroides
+Two tusked narwhal
+Unicorn whale
+Odobenus
+Imagotaria
+Pontolis
+Aivukus
+Protodobenus
+Ontocetus emmonsi
+Gomphotaria pugnax
+Pelagiarctos
+Neotherium
+Ziphius
+Mesoplodon
+Berardius
+Tasmacetus
+Indopacetus
+Hyperoodon
+Longman's beaked whale
+Tropical bottlenose whale
+Arnoux's whale
+Scamperdown whale
+Mammut americanum
+Mammut pacificus
+Mammuthus primigenius
+Mammuthus columbi
+Mammuthus exilis
+Mammuthus imperator
+Mammuthus lamarmorai
+Mammuthus creticus
+Mammuthus sungari
+Songhua River mammoth
+Elephas maximus
+Loxodonta africana
+Loxodonta cyclotis
+Elephas antiquus
+Elephas falconeri
+Palaeoloxodon antiquus
+Palaeoloxodon falconeri
+Palaeoloxodon naumanni
+Palaeoloxodon cypriotes
+Palaeoloxodon mnaidriensis
+Palaeoloxodon creutzburgi
+Palaeoloxodon tiliensis
+Elephas hysudricus
+Elephas planifrons
+Elephas iolensis
+Elephas ekorensis
+Loxodonta adaurora
+Loxodonta exoptata
+Stegodon ganesa
+Stegodon zdanskyi
+Stegodon orientalis
+Stegodon sondaari
+Stegodon aurorae
+Stegodon trigonocephalus
+Stegodon luzonensis
+Stegodon sompoensis
+Dwarf stegodon
+Deinotherium giganteum
+Deinotherium bozasi
+Deinotherium indicum
+Prodeinotherium bavaricum
+Platybelodon grangeri
+Amebelodon fricki
+Torynobelodon loomisi
+Archaeobelodon filholi
+Gomphotherium angustidens
+Gomphotherium productum
+Rhynchotherium falconeri
+Cuvieronius hyodon
+Notiomastodon platensis
+Stegomastodon mirificus
+Sinomastodon hanjiangensis
+Anancus arvernensis
+Tetralophodon longirostris
+Zygolophodon turicensis
+Mammut borsoni
+Phiomia serridens
+Palaeomastodon beadnelli
+Moeritherium lyonsi
+Daouitherium
+Eritherium
+Phosphatherium
+Hemimastodon
+Miomastodon
+Sinomammut
+Afrochoerodon
+Choerolophodon pentelici
+Paleoparadoxia tabatai
+Neoparadoxia
+Desmostylus hesperus
+Kolpochoerus limnetes
+Metridiochoerus andrewsi
+Giant warthog
+Giant pig
+Entelodont
+Hell pig
+Terminator pig
+Daeodon shoshonensis
+Archaeotherium mortoni
+Uintatherium anceps
+Dinoceras
+Dinocerata
+Coryphodon radians
+Pyrotherium romeroi
+Astrapotherium magnum
+Astrapothere
+Procavia
+Dendrohyrax
+Heterohyrax
+Titanohyrax
+Megalohyrax
+Kvabebihyrax
+Pliohyrax
+Dicynodon lacerticeps
+Lisowicia bojani
+Placerias hesterni
+Kannemeyeria simocephalus
+Lystrosaurus murrayi
+Diictodon feliceps
+Myosaurus
+Kombuisia
+Sungeodon
+Kunpania
+Dinodontosaurus turpior
+Stahleckeria potens
+Woznikella
+Hippopotamodon sivalensis
+Tusked wasp
+Tusk shell mollusc
+Scaphopod
+Dentalium
+Tusked weta species
+Hemiandrus
+Motuweta
+Choerodon
+Baldchin groper
+Purple tuskfish
+Anchor tuskfish
+Graphic tuskfish
+Bluespotted tuskfish
+Limnonectes
+Fanged frog
+Tusked frog Adelotus
+Adelotus brevis
+Water chevrotain hyemoschus
+Hyemoschus aquaticus
+Tragulus javanicus
+Tragulus napu
+Tragulus kanchil
+Moschiola
+Moschus moschiferus
+Moschus berezovskii
+Moschus chrysogaster
+Moschus fuscus
+Hydropotes inermis
+Elaphodus cephalophus
+Muntiacus muntjak
+Muntiacus reevesi
+Rib faced deer
+Blastomeryx
+Dremotherium
+Amphitragulus
+Hoplitomeryx
+Micromeryx
+Leptomeryx
+Archaeomeryx
+Moschid
+Tragulid
+Proboscidean
+Elephantid
+Mammutid
+Stegodont
+Amebelodont
+Suid
+Tayassuid
+Sirenian
+Odobenid
+Hippopotamid
+Satao
+Ahmed the elephant
+Tim the elephant
+Jumbo
+Kunekune pig
+Ossabaw pig
+Hereford pig
+Kunekune boar
+Bentheim black pied
+Angeln saddleback
+Swabian Hall pig
+German pasture pig
+Mora Romagnola
+Cinta Senese
+Nero dei Nebrodi
+Casertana
+Basque pig
+Gascon pig
+Bisaro pig
+Alentejano pig
+Black Iberian pig
+Hungarian Mangalitsa
+Swallow bellied Mangalitsa
+Blond Mangalitsa
+Red Mangalitsa
+Turopolje pig
+Black Slavonian pig
+Moravka
+Lithuanian native pig
+Latvian white pig
+Estonian bacon pig
+Danish protest pig
+Lincolnshire curly coat
+Cumberland pig
+Welsh pig
+British lop
+Kele pig
+Mukota pig
+Windsnyer
+Ashanti dwarf pig
+Nigerian black pig
+Taihu pig
+Jinhua pig
+Bama pig
+Wuzhishan pig
+Tibetan pig
+Min pig
+Mong Cai pig
+Ba Xuyen pig
+Kakhetian pig
+Siberian black pied pig
+Urzhum pig
+Mirgorod pig
+Large Black-white pig
+Choctaw hog
+Spotted pig
+Hereford hog
+Red Wattle
+Arapawa pig
+Auckland Island pig
+Captain Cooker
+Pineywoods pig
+Florida cracker hog
+Gloucester Old Spot
+Saddleback pig
+Wessex saddleback
+Essex pig
+Large white Yorkshire
+Welsh saddleback
+Mulefoot
+Tamworth
+Berkshire
+Hampshire
+Duroc pig
+Landrace
+Pietrain pig
+Meishan
+Kunekune hog
+Vietnamese pig
+Iberico pig
+Wild sow
+Hybrid wild pig
+Hogzilla
+Russian boar
+European boar
+Japanese wild boar
+Corsican boar
+Sardinian boar
+Indian wild boar
+Andaman wild boar
+Nicobar wild boar
+Sri Lankan wild boar
+Malaysian wild boar
+Banded wild boar
+Bornean bearded wild boar
+Palawan bearded wild pig
+Philippine pig
+Visayan pig
+Mindanao warty pig
+Negros warty pig
+Panay warty pig
+Cebu warty pig
+Sulawesi pig
+Togean babirusa
+New Guinea pig
+Papuan pig
+Hawaiian pig
+Hawaiian wild boar
+Polynesian pig
+Large Black
+Hampshire hog
+Chester White hog
+Spotted Poland China
+Hereford
+Lacombe pig
+Lacombe
+Yorkshire
+Welsh
+Norwegian Landrace
+Swedish Landrace
+Finnish Landrace
+Dutch Landrace
+Belgian Landrace
+German Landrace
+American Landrace
+Duroc Jersey
+Jersey Red
+Tamworth hog
+Large White
+Middle White pig
+Oxford Sandy
+Pietrain boar
+Mangalica boar
+Bazna pig
+Krskopolje pig
+Schwäbisch-Hällisches
+Rotbuntes Husumer
+Leicoma
+Sattelschwein
+Bunte Bentheimer
+Limousin pig
+Pie Noir du Pays Basque
+Porc Blanc de l'Ouest
+Nustrale
+Apulo-Calabrese
+Sarda pig
+Calabrese pig
+Siciliano pig
+Ibérico boar
+Celtic pig
+Gochu Asturcelta
+Chato Murciano
+Porco Bísaro
+Porco Malhado de Alcobaça
+Zlotnicka spotted
+Pulawska pig
+Prestice black pied
+Mukota
+Kolbroek
+Bantu pig
+Duroc boar
+Hampshire boar
+Yorkshire boar
+Berkshire boar
+Feral boar
+Razorback hog
+Piney woods rooter
+Choctaw pig
+Gulf Coast native pig
+Hog Island pig
+Mulefoot pig
+Ossabaw Island pig
+Red Wattle pig
+Large Black hog
+Pygmy pig
+Yucatan minipig
+Hanford miniature pig
+Sinclair miniature pig
+Juliana minipig
+Hormel minipig
+Ningxiang pig
+Neijiang pig
+Rongchang pig
+Erhualian pig
+Fengjing pig
+Mi pig
+Diannan small ear pig
+Wannan spotted pig
+Lantang pig
+Luchuan pig
+Guanling pig
+Korean native pig
+Jeju black pig
+Okinawan Agu pig|Agu pig
+Kagoshima Berkshire
+Kurobuta pig
+Thuoc Nhieu pig
+Lang Hong pig
+Moo Lath pig
+Thai native pig
+Hainan pig
+Mong Cai
+Ghoongroo pig
+Niang Megha pig
+Doom pig
+Tenyi Vo pig
+Zovawk pig
+Nicobari pig
+Andaman pig
+Ankamali pig
+Sus scrofa domesticus
+Warthog boar
+Peccary boar
+Elephant matriarch
+Asian bull elephant
+Gajah
+Indian tusker
+Sumatran tusker
+Mammoth bull
+Mastodon bull
+Hippo cow
+Walrus cow
+Narwhal male
+Odobenus rosmarus
+Odobenus rosmarus divergens
+Odobenus rosmarus rosmarus
+Monodon monoceros
+Hydropotes inermis argyropus
+Babyrousa babyrussa
+Babyrousa celebensis
+Babyrousa togeanensis
+Babyrousa bolabatuensis
+Phacochoerus africanus
+Phacochoerus aethiopicus
+Potamochoerus porcus
+Potamochoerus larvatus
+Hylochoerus meinertzhageni
+Porcula salvania
+Pecari maximus
+Catagonus wagneri
+Tayassu pecari
+Dicotyles tajacu
+Platygonus compressus
+Mylohyus nasutus
+Platygonus vetus
+Choeropsis liberiensis
+Hexaprotodon sivalensis
+Hippopotamus creutzburgi
+Hippopotamus pentlandi
+Hippopotamus melitensis
+Hippopotamus lemerlei
+Hippopotamus madagascariensis
+Hippopotamus laloumena
+Kenyapotamus
+Saotherium
+Notochoerus euilus
+Metridiochoerus compactus
+Phacochoerus antiquus
+Kolpochoerus majus
+Potamochoeroides
+Nyanzachoerus syrticus
+Sivachoerus prior
+Propotamochoerus hysudricus
+Korynochoerus
+Celebochoerus heekereni
+Eumaiochoerus
+Hylochoerus antiquus
+Mammuthus africanavus
+Mammuthus primigenius jatzkovi
+Mammuthus columbi imperator
+Channel Islands pygmy mammoth
+Mammuthus protomammonteus
+Palaeoloxodon recki
+Palaeoloxodon jolensis
+Palaeoloxodon turkmenicus
+Palaeoloxodon huaihoensis
+Palaeoloxodon tokunagai
+Palaeoloxodon lomolinoi
+Palaeoloxodon xylophagou
+Palaeoloxodon ephialtes
+Loxodonta cookei
+Loxodonta adaurora kararae
+Elephas celebensis
+Elephas maximus asurus
+Elephas maximus sumatranus
+Elephas maximus borneensis
+Elephas maximus indicus
+Elephas maximus maximus
+Stegodon miensis
+Stegodon insignis
+Stegodon elephantoides
+Stegodon kaisensis
+Stegodon mindanensis
+Stegodon timorensis
+Stegodon hypsilophus
+Stegolophodon latidens
+Stegolophodon nasaensis
+Gomphotherium steinheimense
+Gomphotherium connexum
+Gomphotherium annectens
+Amebelodon floridanus
+Platybelodon danovi
+Protanancus macinnesi
+Eurybelodon
+Tetralophodon curvirostris
+Anancus kenyensis
+Anancus sinensis
+Sinomastodon praeintermedius
+Cuvieronius tropicus
+Haplomastodon
+Notiomastodon waringi
+Stegomastodon primitivus
+Rhynchotherium edense
+Mammut matthewi
+Mammut raki
+Zygolophodon tapanotiensis
+Eozygodon morotoensis
+Losodokodon losodokius
+Deinotherium proavum
+Prodeinotherium hobleyi
+Chilgatherium harrisi
+Numidotherium koholense
+Barytherium grave
+Phiomia major
+Palaeomastodon wintoni
+Moeritherium trigodon
+Hemimastodon crepusculi
+Lophocolumbia
+Platybelodon tetralophus
 
 [drop]
 # Local races and doubles of an answer above: their names are spellings there now.
