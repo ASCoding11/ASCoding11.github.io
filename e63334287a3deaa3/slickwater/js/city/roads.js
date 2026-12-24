@@ -185,8 +185,9 @@
   var RINGS = { x: -278.4, z: -1139.6, at: [[-276, -1098, 37, 40.5, 44, 47.5], [-251, -1108, 37, 40.5, 44, 47.5], [-241, -1121, 36.6, 40.2, 43.8, 47.3], [-238, -1137, 36.5, 40, 43.5], [-241, -1154, 36, 39.5, 43, 46.4], [-252, -1169, 36, 39.5, 43, 46.4], [-265, -1176, 35.5, 39, 42.5, 46],
     [-279, -1179, 35, 38.5], [-293, -1173, 36], [-306, -1165, 36], [-313, -1156, 36], [-317, -1147, 36, 39.5], [-318, -1141, 36, 39.5], [-319, -1135, 36.5, 40, 43.5, 47]] };
   R.ring = function () {
+    R.N.forEach(function (n) { if (Math.hypot(n.x - RINGS.x, n.z - RINGS.z) < 150) n.by = true; });   // (n.circ: on the ring, n.by: near it; js/traffic.js has its own rules there)
     R.E.forEach(function (e) {
-      if (e.name !== 'Columbus Cir') return; R.N[e.a].ring = R.N[e.b].ring = true; var d = e.r.length ? -1 : 1, n = R.N[d < 0 ? e.b : e.a], b = null, m = 2.5; RINGS.at.forEach(function (q) { var l = Math.hypot(q[0] - n.x, q[1] - n.z); if (l < m) { m = l; b = q; } }); if (!b) return;
+      if (e.name !== 'Columbus Cir') return; R.N[e.a].circ = R.N[e.b].circ = true; var d = e.r.length ? -1 : 1, n = R.N[d < 0 ? e.b : e.a], b = null, m = 2.5; RINGS.at.forEach(function (q) { var l = Math.hypot(q[0] - n.x, q[1] - n.z); if (l < m) { m = l; b = q; } }); if (!b) return;
       var c = R.at(e, e.L / 2, 0, {}), r = Math.hypot(c.x - RINGS.x, c.z - RINGS.z), p = R.at(e, e.L / 2, 1, {}), out = Math.hypot(p.x - RINGS.x, p.z - RINGS.z) > r ? 1 : -1, L = b.slice(2).map(function (x) { return (x - r) * out; }); if (d < 0) e.r = L; else e.f = L;
     });
   };

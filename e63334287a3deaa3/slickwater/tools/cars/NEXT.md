@@ -47,8 +47,10 @@ until one is made lighter (`loose` in a kind's design: 2.5 to 4 halves a big pla
 - Riders (`C.riders` in `js/cars.js`): a busload is one ready-made group in the cars' own draw call, 5 for the city bus and 3 for the tour bus, by hour. They sit still and
   nobody is seen to get off. The room for them is reserved (`RIDE`): 59,274 of 62,000 places used, so another busload needs a bigger number there.
 - Bus lines (`js/lines.js`): about a tenth of the wide streets has no line (FDR, E End Av, Pearl St, Broome St) and says NOT IN SERVICE.
-- Traffic (`js/traffic.js`, `js/city/roads.js`): Fifth Avenue at 53rd and E 96 St at the FDR flow (two ramp pieces are shut, `SHUT`; two phases, `ONE`). Columbus Circle
-  still leaves up to 9 cars in 5 minutes waiting 100 to 170 s with some seeds, and 600,-600 and 1200,3000 a few. What brushes still happen are where the map lays lanes on
+- Traffic (`js/traffic.js`, `js/city/roads.js`): Fifth Avenue at 53rd and E 96 St at the FDR flow (two ramp pieces are shut, `SHUT`; two phases, `ONE`). Columbus Circle:
+  a piece of it is a park road on the map, so the ring was open; `circle()` and `ring()` in `js/city/roads.js` close it and set its lanes (by place: `RINGS`). `n.circ` and `n.by`
+  turn on two rules of its own in `js/traffic.js`: all lanes turn side by side where there is one way on, and nobody enters a short street without a certain place in it. Used in the
+  whole city those two made it slightly worse. (`n.ring` is the lights' own field: don't write to it.) On its north side people still walk across the road. What brushes still happen are where the map lays lanes on
   each other: the FDR at Sutton Place (1942,-1134 to -1293: both directions on one line), 11th and 12th Avenue (-1106,1845), 10 Av and West St (-781,2845).
 - `ONE` and `SHUT` in `js/city/roads.js` go by place (x, z): if the map is made anew, look whether they still find their corners. The lamps' shader (`SIG` in `js/city/pool.js`)
   knows the same rounds by heart: change both or cars and lamps disagree.
