@@ -220,7 +220,7 @@
     // the phone's long lists
     '{n} more': '{n} más',
     // the big map's own buttons
-    'closed': 'cerrado', 'Food': 'Comida', 'Pharmacy': 'Farmacia', 'Shops': 'Tiendas', 'Gardens': 'Jardines',
+    'closed': 'cerrado', 'Food': 'Comida', 'One kind': 'Un tipo', 'Pharmacy': 'Farmacia', 'Shops': 'Tiendas', 'Gardens': 'Jardines',
     // photo mode
     'Take a photo': 'Tomar una foto', 'Time of day': 'Hora del día', 'Save picture': 'Guardar la foto', 'Walk': 'Caminar', 'Turn': 'Girar', 'Down, up': 'Bajar, subir', 'Hour': 'Hora', 'Save': 'Guardar', 'Hide': 'Ocultar', 'Drag': 'Arrastra', 'Up': 'Subir', 'Down': 'Bajar', 'Saved to your downloads': 'Guardada en tus descargas', 'That didn’t work. Try once more': 'No funcionó. Prueba otra vez'
   });

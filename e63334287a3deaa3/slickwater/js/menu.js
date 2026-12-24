@@ -41,7 +41,7 @@
     var B = function (n) { return !!(gp.buttons[n] && gp.buttons[n].pressed); }, map = RP.Map && RP.Map.shown() && RP.Map.pad, ax = map ? 0 : gp.axes[0] || 0, ay = map ? 0 : gp.axes[1] || 0, dir = B(12) || ay < -0.6 ? 'u' : B(13) || ay > 0.6 ? 'd' : B(14) || ax < -0.6 ? 'l' : B(15) || ax > 0.6 ? 'r' : '', go = false;
     if (dir !== mp.dir) { mp.dir = dir; mp.t = 0.38; go = !!dir; } else if (dir) { mp.t -= dt; if (mp.t <= 0) { mp.t = 0.13; go = true; } }
     if (go) { document.body.classList.add('padnav'); if (map && map(dir)) { /* the map's own list */ } else if (dir === 'u') moveFocus(-1); else if (dir === 'd') moveFocus(1); else if (!adjust(dir === 'r' ? 1 : -1)) moveFocus(dir === 'r' ? 1 : -1); }
-    var a = B(0), b = B(1), x = B(2), y = B(3); if (map) { if (x && !mp.x) { document.body.classList.add('padnav'); map('x'); } if (y && !mp.y) map('y'); if (a && !mp.a && map('a')) mp.a = a; if (b && !mp.b && map('b')) mp.b = b; } mp.x = x; mp.y = y;
+    var a = B(0), b = B(1), x = B(2), y = B(3); if (map) { if (x && !mp.x) { document.body.classList.add('padnav'); map('x'); } if (y && !mp.y) map('y'); var lb = B(4), rb = B(5); if (lb && !mp.lb || rb && !mp.rb) { document.body.classList.add('padnav'); map(rb ? 'rb' : 'lb'); } mp.lb = lb; mp.rb = rb; if (a && !mp.a && map('a')) mp.a = a; if (b && !mp.b && map('b')) mp.b = b; } mp.x = x; mp.y = y;
     if (a && !mp.a && document.activeElement && document.activeElement !== document.body) { document.body.classList.add('padnav'); document.activeElement.click(); } if (b && !mp.b) goBack(); mp.a = a; mp.b = b;
   }
   window.addEventListener('keydown', function (e) {
