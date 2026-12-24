@@ -11,4 +11,5 @@
   // (and the list of shops at street level puts no shop front before them)
   var P = [[254, 812], [302, 1029], [291, 1029], [866, 2262], [-510.8, 3457.2], [-758, 2948.3], [1247, 4774], [1650, 5035.3], [1950, 4890.5]], S = RP.Shopfront, near = S && S.near;
   if (near) S.near = function (a, b) { var x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2; return P.some(function (p) { return Math.abs(p[0] - x) < 9 && Math.abs(p[1] - z) < 9; }) ? null : near(a, b); };
+  var A = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by.washingtonArch; if (A) { A.detail = null; A.near = 0; }   // (washington.js carves it)
 })();
