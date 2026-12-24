@@ -181,7 +181,7 @@
 {"area": "chelsea", "name": "The flower district, 28th Street", "at": [195, 1.7, 1356, 290, 5]},
 {"area": "chelsea", "name": "Curry Hill, Lexington Avenue", "at": [1053, 1.7, 1390, 30, 8]},
 {"area": "chelsea", "name": "Broadway's wholesalers", "at": [460, 1.7, 1400, 330, 10]},
-{"area": "chelsea", "name": "Taxi garage, West 27th Street", "at": [-990, 1.7, 1520, 330, 8]},
+{"area": "chelsea", "name": "The garage with two gables, West 26th Street", "at": [-990, 1.7, 1520, 340, 6]},
 {"area": "chelsea", "name": "The hospital on First Avenue", "at": [1640, 1.7, 900, 120, 18]},
 {"area": "chelsea", "name": "The cinema on 23rd Street", "at": [-150, 3, 1745, 235, 8]},
 {"area": "villages", "name": "Washington Square North and the arch", "at": [640, 1.7, 3052, -20, 8]},
@@ -688,5 +688,14 @@
 {"area": "chelsea", "name": "The hat makers' synagogue on Sixth Avenue", "at": [272, 1.7, 533, 270, 8]},
 {"area": "chelsea", "name": "The Garment District from the air", "at": [200, 260, 900, 10, -25]},
 {"area": "chelsea", "name": "West 38th Street from Broadway", "at": [200, 1.7, 558, 60, 16]},
+{"area": "chelsea", "name": "The ironworks with a tower, West 25th Street", "at": [-925, 2, 1592, 315, 14]},
+{"area": "chelsea", "name": "The bronze works, West 27th Street", "at": [-985, 2, 1428, 195, 16]},
+{"area": "chelsea", "name": "Grey lofts of West 26th Street", "at": [-925, 2, 1520, 0, 24]},
+{"area": "chelsea", "name": "A factory from street to street, West 28th", "at": [-1035, 2, 1350, 190, 16]},
+{"area": "chelsea", "name": "Bryant Park's south side, 40th Street", "at": [470, 2, 388, 205, 28]},
+{"area": "chelsea", "name": "The post office, West 38th Street", "at": [-120, 2, 562, 0, 8]},
+{"area": "chelsea", "name": "The hotel where Tesla lived, West 27th Street", "at": [350, 14, 1447, 320, 18]},
+{"area": "chelsea", "name": "The blue hotel, West 27th Street", "at": [383, 2, 1441, 345, 20]},
+{"area": "chelsea", "name": "Columns on a narrow house, West 26th Street", "at": [398, 2, 1518, 0, 22]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
