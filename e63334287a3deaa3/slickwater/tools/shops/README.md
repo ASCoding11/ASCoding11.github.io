@@ -36,7 +36,7 @@ which are empty; the kind comes from the restaurant list and Overture. Where not
 
 ## The goods in the windows
 
-`windows.py` models 48 shop displays in code (no outside models, pictures or brands), renders them with Blender's Cycles and packs them:
+`windows.py` models 52 shop displays in code (no outside models, pictures or brands), renders them with Blender's Cycles and packs them:
 
     python -I tools/shops/windows.py <work>/win [numbers ...]      # needs bpy, numpy, pillow; about 12 s a picture, DRY=1 only builds them
     python -I tools/shops/windows.py <work>/win pack assets/tex    # windows.webp, windows.low.webp

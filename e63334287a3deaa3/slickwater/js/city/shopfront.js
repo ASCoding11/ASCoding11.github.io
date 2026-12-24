@@ -51,7 +51,7 @@
     'super m 7-24,0-24,7-23 aaxa 12 28 3',
     'gourmet mi 9-20,8-21 ppia 13 - 3',
     'pharmacy kj 0-24,8-22,8-21 aaaa 14 21 2',
-    'bank DGk 9-18,9-17 bbag 52 29 0',
+    'bank DGk 0-24 bbag 52 29 0',
     'nails nt 10-20,10-19.5 aaxa 15 - 5',
     'hair nt 10-20,9-19 apax 15 2 5',
     'barber dn 9-20,9-19 papa 15 2 5',
