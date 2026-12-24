@@ -44,7 +44,7 @@ var pilotDone = null, AF = Object.getPrototypeOf(async function () {}).construct
       } else if (Q.get('t') === 'look') { await new AF('browser', 'log', 'sleep', 'Q', get('/zz-look.js'))(browser, log, sleep, Q); }
       else {
         var s = get(DIR + '/' + (Q.get('t') || 'play') + '.js').replace(/^#!.*/, '').replace(/const con = \[\]; for[\s\S]*?ok\(con\.every[^\n]*\n/, "console.log('  (contrast on white: not looked at here)');\n");
-        await new Promise(function (r) { new Function('require', 'process', 'console', '__dirname', 'module', 'exports', s)(req, { env: { BASE: '', V: Q.get('v') || '', SEED: Q.get('seed') || '' }, argv: ['', '', names[i]].concat((Q.get('a') || '').split(',').filter(Boolean)), exit: r, stdout: { write: log } }, con, DIR, req.main = {}, {}); if (Q.get('t') === 'pilot') pilotDone = r; });
+        await new Promise(function (r) { new Function('require', 'process', 'console', '__dirname', 'module', 'exports', s)(req, { env: { BASE: location.origin, V: Q.get('v') || '', SEED: Q.get('seed') || '' }, argv: ['', '', names[i]].concat((Q.get('a') || '').split(',').filter(Boolean)), exit: r, stdout: { write: log } }, con, DIR, req.main = {}, {}); if (Q.get('t') === 'pilot') pilotDone = r; });
       }
     } catch (e) { log('FAIL', names[i], 'stopped', String(e.stack || e).slice(0, 600)); }
     CT.slice().forEach(function (c) { if (c.f) c.f.remove(); }); CT.length = 0; log('== ' + names[i] + ' ' + Math.round((Date.now() - t1) / 1000) + ' s');
