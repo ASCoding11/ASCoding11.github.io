@@ -130,6 +130,17 @@
     else out.mat = bb ? bb.mat : (W.surfaceMat ? W.surfaceMat(x, z) : 'dirt');
     return out;
   };
+  // The ground under a foot or a wheel at height y: W.ground, but a crack between two floors that a foot spans is stepped
+  // over (a flight that began 5 cm short of its square let guards, and you, drop into the hollow under the steps)
+  var SPANS = [[0.13, 0], [0, 0.13], [0.09, 0.09], [0.09, -0.09]];
+  W.tread = function (x, z, y, up, step, out) {
+    var g = W.ground(x, z, y + up, step, out); if (y - g.y < 0.45) return g;
+    for (var i = 0; i < 4; i++) {
+      var dx = SPANS[i][0], dz = SPANS[i][1];
+      if (y - W.ground(x + dx, z + dz, y + up, step).y < 0.45 && y - W.ground(x - dx, z - dz, y + up, step).y < 0.45) return W.ground(x + dx, z + dz, y + up, step, out);
+    }
+    return g;
+  };
 
   // ------------------------------------------------------------------ character movement
   // Moves a circle of radius r with feet at p.y and the given height by (dx, dz), sliding along walls. Boxes whose
@@ -187,6 +198,12 @@
     var B = W.bounds;
     p.x = M.clamp(p.x, B.x0 + 2, B.x1 - 2); p.z = M.clamp(p.z, B.z0 + 2, B.z1 - 2);
     return hits;
+  };
+
+  // the last w metres before the map ends: out.k = how far into them a point is (0 none, 1 at the very edge), (out.x, out.z) = the way back
+  W.edge = function (x, z, w, out) {
+    var B = W.bounds, ex = Math.max(0, B.x0 + w - x) - Math.max(0, x - B.x1 + w), ez = Math.max(0, B.z0 + w - z) - Math.max(0, z - B.z1 + w), l = Math.hypot(ex, ez);
+    out.k = Math.min(1, l / w); out.x = l ? ex / l : 0; out.z = l ? ez / l : 0; return out;
   };
 
   // is a body of radius r overlapping any wall at feet y (used for vault/climb landing checks)
@@ -264,7 +281,7 @@
       if (yy < hh) { hitT = tt0; break; }
       prevT = tt0; tt0 += Math.max(0.4, (yy - hh) * 0.6);
     }
-    var res = _res;
+    var res = _res[_ri = (_ri + 1) & 63];
     if (hitT >= 0) {
       var a = prevT, c = hitT;
       for (var it = 0; it < 8; it++) { var m = (a + c) / 2; if (oy + dy * m < W.terrainH(ox + dx * m, oz + dz * m)) c = m; else a = m; }
@@ -287,7 +304,9 @@
     res.x = ox + dx * res.t; res.y = oy + dy * res.t; res.z = oz + dz * res.t;
     return res;
   };
-  var _res = {};
+  // (64 results in turn: whoever holds one may cast more rays before they are done with it. With a single one, a round that struck
+  // a car was forgotten whenever its own dust or sound looked for the sun or a wall in between)
+  var _res = [], _ri = 0; for (var _r = 0; _r < 64; _r++) _res.push({});
   // clear line between two points (sight lines)
   W.los = function (ax, ay, az, bx, by, bz) {
     var dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.sqrt(dx * dx + dy * dy + dz * dz);
@@ -320,7 +339,10 @@
           if (Math.abs(_l.x) > b.hx + 0.3 || Math.abs(_l.z) > b.hz + 0.3) continue;
           var inside = Math.abs(_l.x) <= b.hx && Math.abs(_l.z) <= b.hz;
           var top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
-          if (inside && top > g && (top <= g + 0.45 || b.deck)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
+          // a paved floor laid over a hollow is stood on too, when there is no room for a person under it (the inner end of the
+          // Porta della Marina read as a wall, so nobody could be sent through the gate)
+          // (a hedge is never a floor: where a bank rises to its top a guard's way led over it, and he walked against it)
+          if (inside && top > g && b.kind !== 'hedge' && (top <= g + 0.45 || b.deck || b.kind === 'floor' && b.y0 < g + 1.7)) { g = top; ramp[j * nx + i] = b.ramp ? b.id + 1 : 0; }
         }
       }
       for (k = 0; k < ln; k++) {
@@ -330,12 +352,19 @@
         // (both cell centres 0.5 m from it) still blocks (a balustrade on a whole-metre line used to be invisible)
         if (Math.abs(_l.x) > b.hx + (b.hx < 0.5 ? cell * 0.5 : 0.3) || Math.abs(_l.z) > b.hz + (b.hz < 0.5 ? cell * 0.5 : 0.3)) continue;
         top = topAt(b, M.clamp(_l.z, -b.hz, b.hz));
-        if (top > g + 0.45 && b.y0 < g + 1.7) { wall = true; break; }
+        if (top > g + (b.kind === 'hedge' ? 0.1 : 0.45) && b.y0 < g + 1.7) { wall = true; break; }
       }
       h[j * nx + i] = g;
       ok[j * nx + i] = wall || g < W.water + 0.05 ? 0 : 1;
     }
-    W.nav = { cell: cell, nx: nx, nz: nz, h: h, ok: ok, x0: B.x0, z0: B.z0, edge: new Uint8Array(nx * nz * 8), boxy: boxy, ramp: ramp };
+    // cells at the brink of a drop: ways keep off them where there is room beside (along the open side of a flight a man who strayed
+    // a hand's breadth was down in the gap beside it, and stayed there)
+    var rim = new Uint8Array(nx * nz);
+    for (j = 1; j < nz - 1; j++) for (i = 1; i < nx - 1; i++) {
+      var q = j * nx + i; if (!boxy[q] || !ok[q]) continue;
+      for (k = 0; k < 8; k++) { var u = q + [1, -1, nx, -nx, nx + 1, 1 - nx, nx - 1, -nx - 1][k]; if (h[u] < h[q] - 0.5 && !(ramp[u] && ramp[u] === ramp[q])) { rim[q] = 1; break; } }
+    }
+    W.nav = { cell: cell, nx: nx, nz: nz, h: h, ok: ok, x0: B.x0, z0: B.z0, edge: new Uint8Array(nx * nz * 8), boxy: boxy, ramp: ramp, rim: rim };
     W.nav.warmI = 0;
   };
   // check ledge-like edges a little at a time (from main.js, ~1.5 ms a frame) so path searches rarely meet an unchecked
@@ -371,7 +400,7 @@
     for (var i = 1; i <= n; i++) if (W.blocked(x + (b.x - x) * i / n, y + 0.3, z + (b.z - z) * i / n, 0.22, 1.2)) return false;
     return true;
   }
-  W.navSnap = function (x, z, maxR, y) {
+  W.navSnap = function (x, z, maxR, y, strict) {
     var N = W.nav, c = W.navCell(x, z);
     if (c >= 0 && N.ok[c]) return c;
     var ci = Math.floor((x - N.x0) / N.cell), cj = Math.floor((z - N.z0) / N.cell);
@@ -380,15 +409,23 @@
       var i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= N.nx || j >= N.nz) continue;
       if (N.ok[j * N.nx + i] && (y == null || reachable(x, z, y, j * N.nx + i))) return j * N.nx + i;
     }
-    return y == null ? -1 : W.navSnap(x, z, maxR);
+    return y == null || strict ? -1 : W.navSnap(x, z, maxR);
+  };
+  // Where someone can stand at x, z although its cell doesn't count as walkable (close beside a hedge, a wall or a
+  // planter, which is exactly where cover is): the height there and the walkable cell a straight step away, or null
+  W.standAt = function (x, z) {
+    var N = W.nav, c = W.navSnap(x, z, 2); if (c < 0) return null;
+    var y = W.ground(x, z, N.h[c] + 0.6, 0.7).y; if (!(Math.abs(y - N.h[c]) < 0.5) || W.blocked(x, y + 0.1, z, TUN.radius, 1.5)) return null;
+    c = W.navSnap(x, z, 2, y, true); return c < 0 ? null : { y: y, cell: c };
   };
   // A* on the grid; returns [{x,z,y}, ...] smoothed with line-of-walk checks, or null
   var heap = [], gScore = null, came = null, closedS = null, stampA = 0;
   W.path = function (ax, az, bx, bz, maxNodes, ay) {
     var N = W.nav; if (!N) return null;
-    var s = W.navSnap(ax, az, 4, ay), g = W.navSnap(bx, bz, 8);
+    var s = W.navSnap(ax, az, 4, ay), g = W.navCell(bx, bz), end = null;
+    if (g < 0 || !N.ok[g]) { end = W.standAt(bx, bz); g = end ? end.cell : W.navSnap(bx, bz, 8); }
     if (s < 0 || g < 0) return null;
-    var n = N.nx * N.nz;
+    var n = N.nx * N.nz; markCars();
     if (!gScore || gScore.length !== n) { gScore = new Float32Array(n); came = new Int32Array(n); closedS = new Uint32Array(n); }
     stampA++;
     var gx = g % N.nx, gz = (g / N.nx) | 0;
@@ -408,10 +445,9 @@
       var cx = cur % N.nx, cz = (cur / N.nx) | 0, ch = N.h[cur];
       for (var k = 0; k < 8; k++) {
         var x = cx + DX[k], z = cz + DZ[k]; if (x < 0 || z < 0 || x >= N.nx || z >= N.nz) continue;
-        var nc = z * N.nx + x; if (!N.ok[nc] || closedS[nc] === stampA) continue;
-        if (!riseOk(cur, nc) || !edgeOk(cur, nc, k)) continue;
-        if (k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx])) continue;   // no corner cutting
-        var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5;
+        var nc = z * N.nx + x; if (!N.ok[nc] || closedS[nc] === stampA || busy[nc] === busyK && nc !== g) continue;
+        if (!riseOk(cur, nc) || k >= 4 && (!N.ok[cz * N.nx + x] || !N.ok[z * N.nx + cx]) || !slantOk(cur, nc, k)) continue;   // no corner cutting
+        var ng = gScore[cur] + DC[k] + Math.max(0, N.h[nc] - ch) * 0.5 + N.rim[nc] * 0.4;
         if (visit.get(nc) === stampA && ng >= gScore[nc]) continue;
         visit.set(nc, stampA); gScore[nc] = ng; came[nc] = cur; push(nc, ng + hfun(nc) * 1.05);
       }
@@ -426,6 +462,7 @@
       if (!walkLine(cells[last], cells[i])) { last = i - 1; out.push(cellPt(cells[last])); }
     }
     out.push(cellPt(cells[cells.length - 1]));
+    if (end) out.push({ x: bx, z: bz, y: end.y });   // (from the middle of the last cell straight to the spot beside the wall)
     out.snapped = s !== W.navCell(ax, az);   // the walker's own cell was too near a wall: walk to out[0] first (it was skipped, and the walk from where they stood to out[1] could cut through the end of a balustrade)
     return out;
   };
@@ -435,34 +472,77 @@
   var _ep = new THREE.Vector3();
   function edgeOk(a, b, k) {
     var N = W.nav, dh = N.h[b] - N.h[a]; if (Math.abs(dh) <= 0.3 || !(N.boxy[a] || N.boxy[b])) return true;   // (bare hillside: the mover climbs whatever the grid allows)
-    var e = N.edge[a * 8 + k]; if (e) return e === 1;
-    var pa = cellPt(a), pb = cellPt(b), p = _ep.set(pa.x, pa.y, pa.z), ok = false;
-    for (var i = 0; i < 16; i++) {
-      var dx = pb.x - p.x, dz = pb.z - p.z, d = Math.hypot(dx, dz);
-      if (d < 0.12) { ok = Math.abs(p.y - pb.y) < 0.5; break; }
-      var st = Math.min(d, 0.2); W.move(p, dx / d * st, dz / d * st, TUN.radius, 1.7);
-      var g = W.ground(p.x, p.z, p.y + 0.05).y; if (p.y - g > 1.3) break; p.y = g;
-    }
-    N.edge[a * 8 + k] = ok ? 1 : 2;
-    return ok;
+    var e = N.edge[a * 8 + k] & 3; if (e) return e === 1;
+    var ok = tryStep(a, b, 0, 0); N.edge[a * 8 + k] |= ok ? 1 : 2; return ok;
   }
+  // one step from cell to cell, walked with the real mover ox, oz beside the cells' middles
+  function tryStep(a, b, ox, oz) {
+    var pa = cellPt(a), pb = cellPt(b), p = _ep.set(pa.x + ox, pa.y, pa.z + oz), tx = pb.x + ox, tz = pb.z + oz;
+    for (var i = 0; i < 16; i++) {
+      var dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz); if (d < 0.12) return Math.abs(p.y - pb.y) < 0.5;
+      var st = Math.min(d, 0.2); W.move(p, dx / d * st, dz / d * st, TUN.radius, 1.7);
+      var g = W.ground(p.x, p.z, p.y + 0.05).y; if (p.y - g > 1.3) return false; p.y = g;
+    }
+    return false;
+  }
+  // and slantwise only where the way straight on and the way sideways are open too: the corner between them may be the side of
+  // a flight of steps, level with the ground at its foot and a wall a metre further up
+  function stepOk(a, b, k) {
+    if (!edgeOk(a, b, k)) return false; if (k < 4) return true;
+    var s = a + WDX[k], t = a + WDZ[k] * W.nav.nx, ks = WDX[k] > 0 ? 0 : 1, kt = WDZ[k] > 0 ? 2 : 3; return edgeOk(a, s, ks) && edgeOk(s, b, kt) && edgeOk(a, t, kt) && edgeOk(t, b, ks);
+  }
+  // A slanting step past such a corner is still a way if it can be walked: down the middle and a little to either side of it
+  // (the walker goes to the middle of both cells then, and cuts nothing: see walkLine and W.passed)
+  function slantOk(a, b, k) {
+    if (stepOk(a, b, k)) return true; if (k < 4 || !edgeOk(a, b, k)) return false;
+    var N = W.nav, e = N.edge[a * 8 + k] & 12; if (e) return e === 4;
+    var ox = WDZ[k] * 0.16, oz = -WDX[k] * 0.16, c = cellPt(a), ok = tryStep(a, b, 0, 0);
+    for (var s = -1; s < 2 && ok; s += 2) if (!W.blocked(c.x + ox * s, c.y + 0.45, c.z + oz * s, TUN.radius, 1.2)) ok = tryStep(a, b, ox * s, oz * s);
+    N.edge[a * 8 + k] |= ok ? 4 : 8; return ok;
+  }
+  // Cars standing about aren't in the grid (they come and go): the cells they stand on, marked afresh when somebody asks for a way
+  // (a man sent past a parked car used to walk against its nose until he gave up)
+  var busy = null, busyK = 0, busyT = -1;
+  function markCars() {
+    var N = W.nav, L = RP.Vehicles && RP.Vehicles.list; if (!busy || busy.length !== N.ok.length) busy = new Uint32Array(N.ok.length);
+    if (RP.G && RP.G.time === busyT) return; busyT = RP.G ? RP.G.time : -1; busyK++; if (!L) return;
+    for (var q = 0; q < L.length; q++) {
+      var v = L[q], b = v.box, r; if (!b || b.off || v.ty.water || Math.abs(v.v) > 1.5) continue; r = Math.hypot(b.hx, b.hz) + 0.4;
+      for (var j = Math.floor((b.z - r - N.z0) / N.cell); j <= (b.z + r - N.z0) / N.cell; j++) for (var i = Math.floor((b.x - r - N.x0) / N.cell); i <= (b.x + r - N.x0) / N.cell; i++) {
+        if (i < 0 || j < 0 || i >= N.nx || j >= N.nz) continue; toLocal(b, N.x0 + (i + 0.5) * N.cell, N.z0 + (j + 0.5) * N.cell, _l); var c = j * N.nx + i;
+        if (Math.abs(_l.x) < b.hx + 0.35 && Math.abs(_l.z) < b.hz + 0.35 && N.h[c] < b.y1 && N.h[c] > b.y0 - 1) busy[c] = busyK;
+      }
+    }
+  }
+  function dirOf(ei, ej) { return ej ? ei ? (ei > 0 ? ej > 0 ? 4 : 5 : ej > 0 ? 6 : 7) : ej > 0 ? 2 : 3 : ei > 0 ? 0 : 1; }   // (its place in WDX, WDZ)
+  // Has a walker at p come near enough to point i of their way to make for the next one? Within r of it, once the way on is
+  // open from where they are; else right on it (a corner cut too early led them past the foot of a flight and against its side)
+  W.passed = function (p, way, i, r) {
+    var N = W.nav, a = way[i], b = way[i + 1], d = Math.hypot(a.x - p.x, a.z - p.z); if (!b || d > r) return false; if (d < 0.14) return true;
+    var c = W.navCell(p.x, p.z), e = W.navCell(b.x, b.z); if (c === e) return true; if (c < 0 || e < 0 || !N.ok[c] || !N.ok[e] || Math.abs(p.y - N.h[c]) > 0.3) return false;   // (in the cell, but on the ground beside the flight that fills it)
+    var ei = e % N.nx - c % N.nx, ej = ((e / N.nx) | 0) - ((c / N.nx) | 0);
+    return Math.abs(ei) < 2 && Math.abs(ej) < 2 ? riseOk(c, e) && stepOk(c, e, dirOf(ei, ej)) : walkLine(c, e);
+  };
   // neighbouring cells connect if the rise between them is walkable, or if both are on the same flight of stairs (the
   // villa's cliff steps fall 1.3 m per metre, steeper than any lane, and the walker goes down them all the same)
   function riseOk(a, b) { var N = W.nav; return Math.abs(N.h[b] - N.h[a]) <= NAV_RISE || (N.ramp[a] !== 0 && N.ramp[a] === N.ramp[b]); }
+  W.navPt = cellPt;   // (the middle of a cell that W.navSnap found)
   function cellPt(c) { var N = W.nav; return { x: N.x0 + ((c % N.nx) + 0.5) * N.cell, z: N.z0 + (((c / N.nx) | 0) + 0.5) * N.cell, y: N.h[c] }; }
   // can a walker go straight from cell a's centre to cell b's? The line is swept with the walker's width (every
   // cell under a 0.7-cell square at quarter-cell steps), so a shortcut never grazes a wall the cells only just clear
   function walkLine(a, b) {
     var N = W.nav, ax = a % N.nx + 0.5, az = ((a / N.nx) | 0) + 0.5, bx = b % N.nx + 0.5, bz = ((b / N.nx) | 0) + 0.5;
-    var n = Math.max(1, Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(bz - az)) * 4)), ph = N.h[a], R = 0.35;
+    var n = Math.max(1, Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(bz - az)) * 4)), ph = N.h[a], R = 0.35, pc = a;
     for (var i = 1; i <= n; i++) {
-      var px = ax + (bx - ax) * i / n, pz = az + (bz - az) * i / n;
+      var px = ax + (bx - ax) * i / n, pz = az + (bz - az) * i / n, mc = Math.floor(pz) * N.nx + Math.floor(px);
+      // (nor across an edge the search itself may not cross: a shortcut led guards against the side of a flight of steps, and there they stayed)
+      if (mc !== pc) { var ei = mc % N.nx - pc % N.nx, ej = ((mc / N.nx) | 0) - ((pc / N.nx) | 0); if (!stepOk(pc, mc, dirOf(ei, ej))) return false; pc = mc; }
       for (var cz = Math.floor(pz - R); cz <= Math.floor(pz + R); cz++) for (var cx = Math.floor(px - R); cx <= Math.floor(px + R); cx++) {
         if (cx < 0 || cz < 0 || cx >= N.nx || cz >= N.nz) return false;
         var c = cz * N.nx + cx;
-        if (!N.ok[c] || Math.abs(N.h[c] - ph) > 0.45) return false;   // (height changes keep their waypoints: stairs and ledges are checked edge by edge)
+        if (!N.ok[c] || busy && busy[c] === busyK && c !== a && c !== b || Math.abs(N.h[c] - ph) > 0.45) return false;   // (height changes keep their waypoints: stairs and ledges are checked edge by edge)
       }
-      ph = N.h[Math.floor(pz) * N.nx + Math.floor(px)];
+      ph = N.h[mc];
     }
     return true;
   }
@@ -470,10 +550,18 @@
   // ------------------------------------------------------------------ cover points for the AI
   // Along every side of each cover box, every ~1.3 m: a point just outside the face, the direction it protects from
   // (into the box), its height class (low: crouch behind, high: stand) and whether it is at an edge (can peek round).
-  W.buildCover = function () {
-    W.coverPts = []; W.coverGrid = {};
-    W.boxes.forEach(function (b) {
-      if (!b.cover) return;
+  W.buildCover = function () { W.coverPts = []; W.coverGrid = {}; W.boxes.forEach(function (b) { if (b.cover) coverFor(b); }); };
+  // the places round one box (W.coverFor: for one that came later, a car parked across the road; W.coverDrop: it is gone, or moved)
+  W.coverFor = coverFor;
+  W.coverDrop = function (b) {
+    W.coverPts = W.coverPts.filter(function (p) { if (p.box !== b) return true; var k = Math.floor(p.x / 16) + ',' + Math.floor(p.z / 16), l = W.coverGrid[k], i = l ? l.indexOf(p) : -1; if (i >= 0) l.splice(i, 1); p.bad = 1e9; return false; });
+  };
+  // take one box out of the world
+  W.dropBox = function (b) {
+    b.off = true; for (var gx = Math.floor((b.x - b.r) / CELL); gx <= Math.floor((b.x + b.r) / CELL); gx++) for (var gz = Math.floor((b.z - b.r) / CELL); gz <= Math.floor((b.z + b.r) / CELL); gz++) { var l = W.grid[gx + ',' + gz], i = l ? l.indexOf(b) : -1; if (i >= 0) l.splice(i, 1); }
+    var n = W.boxes.indexOf(b); if (n >= 0) W.boxes.splice(n, 1);
+  };
+  function coverFor(b) {
       var faces = [[1, 0, b.hz], [-1, 0, b.hz], [0, 1, b.hx], [0, -1, b.hx]];
       faces.forEach(function (f) {
         var half = f[2], n = Math.max(1, Math.floor(half * 2 / 1.3)), off = (f[0] ? b.hx : b.hz) + 0.45;
@@ -482,8 +570,7 @@
           var lx = f[0] ? f[0] * off : u, lz = f[1] ? f[1] * off : u;
           var w = toWorldDir(b, lx, lz, { x: 0, z: 0 }), nd = toWorldDir(b, -f[0], -f[1], { x: 0, z: 0 });
           var x = b.x + w.x, z = b.z + w.z;
-          if (!W.navOk(x, z)) continue;
-          var gy = W.nav.h[W.navCell(x, z)];
+          var gy, st = null; if (W.navOk(x, z)) gy = W.nav.h[W.navCell(x, z)]; else { st = W.standAt(x, z); if (!st) continue; gy = st.y; }
           var hgt = (b.ramp ? W.topAt(b, M.clamp(lz, -b.hz, b.hz)) : b.y1) - gy;
           if (hgt < 0.85) continue;
           if (W.blocked(x, gy + 0.1, z, TUN.radius, 1.5)) continue;   // a bollard, post or crate stands on the spot
@@ -492,8 +579,7 @@
           var k = Math.floor(x / 16) + ',' + Math.floor(z / 16); (W.coverGrid[k] = W.coverGrid[k] || []).push(p);
         }
       });
-    });
-  };
+  }
   W.coverNear = function (x, z, r, out) {
     out = out || []; out.length = 0;
     var g0 = Math.floor((x - r) / 16), g1 = Math.floor((x + r) / 16), h0 = Math.floor((z - r) / 16), h1 = Math.floor((z + r) / 16);

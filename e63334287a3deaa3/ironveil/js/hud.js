@@ -18,9 +18,10 @@
     MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : '');
       MO.audio && MO.audio.play(killed ? 'killmark' : 'hitmark', { vol: 1, pitch: head ? 1.12 : 1 }); });      // (a tick you hear as well as see; higher for the head)
     MO.on('hurt', (n, fx, fz) => { const P = MO.player, a = Math.atan2(fx - P.pos.x, fz - P.pos.z), rel = MO.angDiff(P.yaw + Math.PI, a); const d = el.dmg[dmgI++ % 3]; d.style.transform = 'rotate(' + (-rel * 180 / Math.PI) + 'deg)'; d.className = ''; void d.offsetWidth; d.className = 'on'; });
-    MO.on('msg', (t) => H.msg(t));
+    MO.on('msg', (t) => H.msg(t)); el['h-wave'].addEventListener('animationend', () => { el['h-wave'].className = 'h-wave'; });      // (.on only while the red words are there)
     MO.on('capped', () => { const e = el['h-hp']; e.classList.remove('cap'); void e.offsetWidth; e.classList.add('cap'); });      // the cap just dropped (player.js, worn down): the lost end of the bar flashes
-    if (MO.touch) document.body.classList.add('touch');
+    document.body.classList.toggle('touch', MO.touch);
+    MO.on('touch', () => { document.body.classList.toggle('touch', MO.touch); MO.R.zoom(); rd.t = 0; if (hs.cur) hintReset(); if (mapOn) mapKey(); });      // (input.js: from fingers to the mouse and keys, or back)
   };
   H.show = (on) => { el.hud.classList.toggle('on', on); hintReset(); if (on) { rd.t = 0; rd.chk = 0; }      // (the radar: drawn on the first frame back)
     el.touch.classList.toggle('on', on); if (!on) { el.scope.style.opacity = 0; last.zk = 0; } if (!on) { mapOn = false; el.touch.classList.remove('map'); document.getElementById('h-map').classList.remove('on'); el.radio.classList.remove('under'); } if (!on) { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; } };
@@ -31,6 +32,7 @@
     const key = done + '/' + total + word; if (last.os !== key) { last.os = key; const s = el['h-objs']; s.textContent = ''; if (total) { s.appendChild(document.createTextNode((word || '') + ' ')); for (let i = 0; i < total; i++) { const b = document.createElement('i'); if (i < done) b.className = 'on'; s.appendChild(b); } s.appendChild(document.createTextNode(' ' + done + '/' + total)); } }
   };
   /* radio subtitles, queued: who, text, seconds */
+  H.quiet = () => { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; };      // whatever was being said, and was waiting to be, is over
   H.say = (who, text, dur) => { radioQ.push({ who: who, text: text, dur: dur || Math.max(3, text.length * 0.06) }); };
   H.setMarks = (list) => { el.marks.textContent = ''; tags = []; marks = list.map((m) => { const d = document.createElement('div'); d.className = 'h-mark' + (m.exit ? ' exit' : '') + (m.opt ? ' opt' : ''); d.innerHTML = '<b></b><i></i><span></span>'; d.firstChild.textContent = m.label; el.marks.appendChild(d); return { m: m, d: d, s: d.lastChild }; }); };
   H.prompt = (text, k) => { const p = el['h-prompt']; if (!text) { if (last.pr) { last.pr = ''; p.classList.remove('on'); el['t-use'].classList.remove('show'); } return; }
@@ -109,10 +111,11 @@
   const macKeys = () => MO.settings.keys === 'mac';
   const HINTS = [      // in order of urgency. on(c): when it may show; did: what the player does that retires it; keys: rows of [[key caps], label]
     { id: 'hurt', on: (c) => c.hp < Math.min(50, c.cap - 8), text: 'Badly hurt: get behind cover. A few seconds out of fire and most of your health comes back.' },
+    { id: 'cap', on: (c) => c.cap < 96 && !c.fight, text: MO.mp || window.IV_MP ? 'You were hurt badly, so you cannot get all your health back this time. Next time you come in it is full again.' : 'You were hurt badly, so you cannot get all your health back for now. The next checkpoint makes it full again.' },
     { id: 'move', on: (c) => c.t > 1.5 && !c.fight, did: 'move', keys: () => [[['W', 'A', 'S', 'D'], 'Move'], [['Mouse'], 'Look around']], touch: 'Drag on the left of the screen to move, on the right to look around' },
+    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Tap Aim to look down the sights, then hold Fire' },
     { id: 'reload', on: (c) => c.low, did: 'reload', keys: () => [[['R'], 'Reload']], touch: 'Tap Load to reload' },
     { id: 'melee', on: (c) => c.near, did: 'melee', keys: () => [[['F'], MO.mp ? 'Rifle butt: kills at once from behind' : 'Rifle butt: silent, and it kills at once from behind']], touch: MO.mp || window.IV_MP ? 'Tap Hit for the rifle butt: kills at once from behind' : 'Tap Hit for the rifle butt: silent, and it kills at once from behind' },
-    { id: 'aim', on: (c) => c.fight, did: 'aim', keys: () => [[[macKeys() ? 'Left Shift' : 'Right click'], 'Hold to aim down the sights'], [['Left click'], 'Fire']], touch: 'Tap Aim to look down the sights, then hold Fire' },
     { id: 'stealth', on: (c) => c.seen && !c.fight, did: 'low', keys: () => [[['C'], 'Crouch'], [['Z'], 'Go prone']], text: 'Stay low and out of the light: they take longer to see you.', touch: 'Tap Duck to crouch. Stay low and out of the light: they take longer to see you.' },
     { id: 'nade', on: (c) => c.fightT > 12 && c.nades > 0, did: 'nade', keys: () => [[['G'], 'Throw a grenade at men behind cover']], touch: 'Tap Nade to throw a grenade at men behind cover' },
     { id: 'sprint', on: (c) => c.t > 6 && c.ground && !c.fight, did: 'sprint', keys: () => [[[macKeys() ? 'Left Control' : 'Shift'], 'Hold to sprint'], [['W', 'W'], 'Or double-tap W and keep it held']], touch: 'Push your left thumb far forward to sprint' },
@@ -229,14 +232,14 @@
     // ammunition
     set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= Math.min(6, Math.ceil(W.mag / 4)));
     const pk = W.ammo + '/' + W.mag; if (last.pp !== pk) { last.pp = pk; for (let i = 0; i < 30; i++) pips[i].className = i >= W.mag ? 'none' : i < W.ammo ? '' : 'off'; el['h-pips'].classList.toggle('big', W.mag <= 10); }
-    set('wn', el['h-wn'], W.reloading ? MO.T('Reloading') : W.name); set('wo', el['h-wo'] || (el['h-wo'] = document.getElementById('h-wo')), 'Q  ' + W.other);
+    set('wn', el['h-wn'], W.reloading ? MO.T('Reloading') : MO.T(W.name)); set('wo', el['h-wo'] || (el['h-wo'] = document.getElementById('h-wo')), 'Q  ' + MO.T(W.other || ''));
     // health: the bar while hurt; its far end, past the cap you can no longer heal beyond (player.js, worn down), hatched; dim while whole but worn
     const hp = Math.round(P.hp), cap = Math.round(P.cap || 100), hk = hp + '/' + cap;
     if (last.hp !== hk) { last.hp = hk; const e = el['h-hp']; e.classList.toggle('on', hp < cap); e.classList.toggle('worn', hp >= cap && cap < 100); e.classList.toggle('low', hp < 40); el['h-hpb'].style.width = hp + '%'; el['h-hpc'].style.left = cap + '%'; }
     radar(dt);
     // crosshair opens with spread, hides when aiming
     const g = 5 + (W.spread || 0.03) * 520; el.cross.style.opacity = P.aimK > 0.5 || P.sprintK > 0.6 || W.reloading || W.busy || !P.alive ? 0 : 0.85;
-    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; document.getElementById('ads').style.opacity = ad; }
+    const ad = P.aimK > 0.6 && !W.reloading && P.alive && !W.scope ? 1 : 0; if (last.ad !== ad) { last.ad = ad; const e = document.getElementById('ads'); e.style.opacity = ad; e.classList.toggle('line', !!W.line); }
     // the scope: the mask and reticle fade in as the eye reaches it; under it, how to steady it and how much breath is left
     const zk = Math.round(MO.smoother((W.scopeK - 0.25) / 0.6) * 50) / 50; if (last.zk !== zk) { last.zk = zk; el.scope.style.opacity = zk; el['t-steady'].classList.toggle('show', zk > 0.5); }
     if (zk > 0) { const hint = W.gasping ? MO.T('Catch your breath') : W.holding ? '' : MO.touch ? MO.T('Hold Steady to hold your breath') : MO.T('Hold {k} to hold your breath', { k: MO.settings.keys === 'mac' ? 'Control' : 'Shift' });
@@ -244,8 +247,8 @@
       if (last.sg !== W.gasping) { last.sg = W.gasping; el['sc-br'].classList.toggle('gasp', W.gasping); } }
     const gk = g | 0; if (last.g !== gk) { last.g = gk; el.ct[0].style.top = (-g - 9) + 'px'; el.ct[1].style.top = g + 'px'; el.ct[2].style.left = (-g - 9) + 'px'; el.ct[3].style.left = g + 'px'; }
     // being seen: a meter that fills while a soldier is working out what you are, red once the fight is on
-    let aw = 0; for (const s of MO.enemies.list) if (s.alive && s.state !== 'combat' && s.aware > aw) aw = s.aware;
-    const a = el['h-alert'], hot = (MO.enemies.onYou || 0) > 0, st = hot ? 'h' : aw > 0.08 ? 'w' : '';
+    let aw = 0; for (const s of MO.enemies.list) if (s.alive && s.state !== 'combat' ? s.aware > aw : s.alive && s.los && aw < 1) aw = s.state === 'combat' ? 1 : s.aware;
+    const a = el['h-alert'], fr = MO.enemies.firedT, hot = fr <= MO.time && MO.time - fr < 2.2, st = hot ? 'h' : aw > 0.08 ? 'w' : '';      // ('Under fire' only while shots are coming at you; it used to stay on as long as any one man was still looking for a fight)
     if (last.al !== st) { last.al = st; a.className = 'h-alert' + (st ? ' on' : '') + (hot ? ' hot' : ''); a.firstChild.textContent = hot ? MO.T('Under fire') : MO.T('Seen'); }
     if (st) a.lastChild.firstChild.style.width = (hot ? 100 : Math.min(100, aw * 100)).toFixed(0) + '%';
     // compass
@@ -267,14 +270,17 @@
     const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
       const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
       cctx.fillStyle = c.col || '#d9ad4e'; cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
+    /* touch screens: a line on the radio (or a hint) is in the band where far places stand; a marker it would lie over stands just under it while it is up, or just over it where under it is the crosshair */
+    const box = MO.touch && (el.radio.classList.contains('on') ? el.radio : hintEl && hintEl.classList.contains('on') ? hintEl : null), bb = box && box.getBoundingClientRect();
     const seen = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
       if (behind || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05 || dist < 3) { k.d.style.display = 'none'; continue; }
       if (m.cls !== undefined && k.cl !== m.cls) { k.cl = m.cls; k.d.classList.remove('f', 'e'); if (m.cls) k.d.classList.add(m.cls); }
-      k.d.style.display = ''; k.d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw - 20).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
+      const mx = (v.x * 0.5 + 0.5) * vw, hw = 9 + Math.max(m.label.length * 9.5, 30) / 2; let my = (-v.y * 0.5 + 0.5) * vh; if (bb && my + 22 > bb.top && my - 36 < bb.bottom && mx + hw > bb.left && mx - hw < bb.right) my = bb.bottom > vh / 2 - 60 && Math.abs(mx - vw / 2) < 110 && !MO.mp ? bb.top - 28 : bb.bottom + 38;
+      k.d.style.display = ''; k.d.style.transform = 'translate(' + (mx - 20).toFixed(1) + 'px,' + (my - 34).toFixed(1) + 'px)'; k.d.style.opacity = MO.clamp(dist / 14, 0.25, 0.9) * (1 - 0.7 * P.aimK);
       const ds = Math.round(dist) + 'm'; if (k.ls !== ds) { k.ls = ds; k.s.textContent = ds; }
-      if (!m.col) seen.push({ k: k, x: (v.x * 0.5 + 0.5) * vw, y: (-v.y * 0.5 + 0.5) * vh, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
+      if (!m.col) seen.push({ k: k, x: mx, y: my, r: (m.opt ? 1e4 : 0) + dist, w: 9 + Math.max(m.label.length * 9.5, 30) }); }
     // two that would be printed over each other: the nearer keeps its name and distance (an optional one gives way first), the other only its diamond (not Warzone's letters, which have a colour)
     seen.sort((a, b) => a.r - b.r); for (let i = 0; i < seen.length; i++) { const a = seen[i]; let bare = false; for (let j = 0; j < i && !bare; j++) { const b = seen[j]; bare = !b.bare && Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < 50; } a.bare = bare; if (a.k.bare !== bare) { a.k.bare = bare; a.k.d.classList.toggle('bare', bare); } }
     // the squad: a name over each of ours when he is near and in view, so you know who not to worry about
@@ -288,7 +294,7 @@
     const hn = el['h-nade'] || (el['h-nade'] = document.getElementById('h-nade'));
     if (last.wn !== !!ng) { last.wn = !!ng; hn.classList.toggle('on', !!ng); }
     if (ng) { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(ng.p.x - P.pos.x, ng.p.z - P.pos.z)); hn.firstChild.style.transform = 'rotate(' + (-rel * 180 / Math.PI).toFixed(0) + 'deg)';
-      const t = MO.T('Grenade') + ' ' + Math.max(1, Math.round(nd)) + 'm'; if (last.wt !== t) { last.wt = t; hn.lastChild.textContent = t; } }
+      const t = nd < 7 ? MO.T('Grenade! Get away') : MO.T('Grenade') + ' ' + Math.max(1, Math.round(nd)) + 'm'; if (last.wt !== t) { last.wt = t; hn.lastChild.textContent = t; } }
     // grenades, the ping, the map and the status panel
     const gn = Math.max(0, W.nades); if (last.gn !== gn) { last.gn = gn; el['t-nade'].dataset.n = gn; const e = el['h-nd'] || (el['h-nd'] = document.getElementById('h-nd')); e.textContent = ''; for (let i = 0; i < Math.min(gn, 6); i++) e.appendChild(document.createElement('i')); e.classList.toggle('none', !gn); }      // grenades: one small grenade each, no word
     if (H.pingAt) { const p = H.pingAt; v.set(p.x, p.y, p.z).project(cam); pingEl = pingEl || document.getElementById('h-ping');

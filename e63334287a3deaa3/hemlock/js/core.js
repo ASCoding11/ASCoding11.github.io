@@ -193,20 +193,21 @@
 
   // ---------- settings saved in this browser ----------
   const SKEY = 'hemlock:settings';
-  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, music: 0.5, quality: 'auto', invertY: false, shake: 1, flash: true, assist: false, bots: 'easy' };      // (bots: a newcomer starts on Easy; anyone with saved settings keeps what theirs say)
+  HK.settings = { v: 1, name: '', sens: 1, volume: 0.7, music: 0.5, quality: 'auto', invertY: false, shake: 1, flash: true, assist: true, bots: 'easy' };      // (a newcomer starts on Easy and turns to face the nearest foe when they swing; anyone with saved settings keeps what theirs say, or how it was when they saved them)
   HK.loadSettings = function () {
-    try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, { bots: 'normal' }, s); } catch (e) {}
+    try { const s = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (s && s.v === 1) Object.assign(HK.settings, { bots: 'normal', assist: false }, s); } catch (e) {}
   };
   // ---------- your own record, for looking at only (the menu and the end screen): it opens nothing and nobody else is sent it ----------
   // localStorage 'hemlock:record' = { v: 1, m: matches, w: wins, b: best place (0: none yet) }. A match counts once, when you fall or win it,
   // and only with six or more contenders; walking out alive counts nothing. Anything missing or odd reads as nought.
   const RKEY = 'hemlock:record', rnum = v => (Number.isFinite(+v) ? Math.min(1e6, Math.max(0, Math.floor(+v))) : 0);
   HK.record = function () { let j = null; try { j = JSON.parse(localStorage.getItem(RKEY)); } catch (e) {} j = j && typeof j === 'object' ? j : {}; return { v: 1, m: rnum(j.m), w: rnum(j.w), b: Math.min(12, rnum(j.b)) }; };
-  // a match over for you, in this place of n: true if it is your best yet (never for the first)
-  HK.recordPlace = function (place, n) {
+  // a match over for you, in this place of n: true if it is your best yet (never for the first). took: you took part in it;
+  // a place come by without doing a thing counts as a match, not as a best
+  HK.recordPlace = function (place, n, took) {
     if (n < 6 || !(place >= 1)) return false;
-    const o = HK.record(), better = o.b > 0 && place < o.b;
-    o.m++; if (place === 1) o.w++; if (!o.b || place < o.b) o.b = place;
+    const o = HK.record(), idle = took === false && place > 1, better = !idle && o.b > 0 && place < o.b;
+    o.m++; if (place === 1) o.w++; if (!idle && (!o.b || place < o.b)) o.b = place;
     try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {}
     return better;
   };
@@ -214,8 +215,26 @@
   // how quickly it reacts and swings, how well it aims) is drawn from [lowest, lowest + spread]. Below Normal's lowest
   // (EASY_BELOW), so only on Easy, a bot also goes gently in other ways, the more so the lower its skill (AI.gentle)
   HK.EASY_BELOW = 0.22;
-  HK.BOT_SKILL = { easy: [0.02, 0.16], normal: [0.22, 0.68], hard: [0.58, 0.4] };
+  HK.BOT_SKILL = { easy: [0.02, 0.16], normal: [0.22, 0.42], hard: [0.58, 0.4] };
   HK.botSkill = r => { const k = HK.BOT_SKILL[HK.settings.bots] || HK.BOT_SKILL.normal; return k[0] + k[1] * r; };
+  // What each level does for the people in a match (never for bots against each other or the animals, but for brawl):
+  //   hit    how hard a bot's blow lands on a person
+  //   again  seconds after a bot's blow has landed on a person before the same bot's next one can
+  //   leave  seconds from the start that bots leave a person alone, unless that person strikes them first
+  //   brawl  how far off bots start fights with each other in the first 40 seconds [most of them, the few who rush in]
+  //   fair   (Normal) until so many seconds in, a bot lets a person be unless they come within a few steps, and after that
+  //          still while they are in a fight with someone else or have just had one. On Easy the gentle ones do this anyway
+  //          (ai.js: letBe), and hold back in other ways besides; on Hard nobody does
+  // (Normal's blows are no harder than Easy's: its bots block, parry, aim and swing better, and that is the step up. How long
+  // a clumsy player lasts there turns on small changes to these: measure 80 matches, not 20: tests/play-measure.js match)
+  // The page that runs the bots (the host's) decides all of it, so an older page in the room sees nothing out of the way.
+  HK.LEVELS = {
+    easy: { hit: 0.5, again: 1.6, leave: 35, brawl: [0, 3.5] },
+    normal: { hit: 0.5, again: 1.6, leave: 40, brawl: [0, 4], fair: 100 },
+    hard: { hit: 1, again: 0.3, leave: 0, brawl: [5.5, 20] }
+  };
+  // the level a set of bots was drawn from, by their skill (for a page that takes the bots over: net.js)
+  HK.levelOf = l => { l = l.filter(s => Number.isFinite(s)); return l.length && Math.max(...l) < HK.EASY_BELOW ? 'easy' : l.length && Math.min(...l) >= HK.BOT_SKILL.hard[0] ? 'hard' : 'normal'; };
   HK.saveSettings = function () { try { localStorage.setItem(SKEY, JSON.stringify(HK.settings)); } catch (e) {} };
   HK.loadSettings();
   // your look (the menu's Your look): a seed for the face, build and clothes, and whatever you have picked by hand
@@ -306,6 +325,12 @@
       '  gl_FragColor.rgb = mix( gl_FragColor.rgb, hkZoneCol, vHkZone );', '#endif'].join('\n');
   })();
 
-  HK.isTouch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !/[?&]desktop\b/.test(location.search);
+  // Touch controls or mouse and keys. A laptop whose screen also takes a finger starts with its mouse; the first finger on it
+  // brings up the touch buttons, and moving the mouse puts them away again (js/ui.js: UI.setTouch). HK.phone is what the page
+  // started as, and stays: how much the machine can draw doesn't change with the finger.
+  const fine = q => { try { return matchMedia('(' + q + ': fine)').matches; } catch (e) { return false; } };
+  HK.canTouch = (('ontouchstart' in window) || navigator.maxTouchPoints > 0) && !/[?&]desktop\b/.test(location.search);
+  HK.hasMouse = fine('any-pointer');
+  HK.phone = HK.isTouch = HK.canTouch && !fine('pointer');
   HK.params = new URLSearchParams(location.search);
 })();

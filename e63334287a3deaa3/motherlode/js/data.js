@@ -68,12 +68,14 @@
   // a part of the mine that has no manager. Levels are 1..max; 0 means not bought.
   //   fore  the Foreman (one for the whole company): every `every[L-1]` s buys the cheapest level of the slowest part of
   //         a mine, up to `buys[L-1]` levels at once, within the spending rule the player picks. Price: c0 * g^(L-1).
+  //         rest: seconds he waits after the welcome-back card; visit: the next mine is within reach when this many seconds
+  //         of income are all that is missing (core.js, THE FOREMAN).
   //   sup   the Supervisor (one for the company): wakes a slacker `delay[L-1]` s after they sit down.
   //   plan  the Power Planner (one level): managers use their powers by themselves when they're ready.
   //   brk   a break room (one per mine): workers slack `mult[L-1]` times less often, for at most `dur[L-1]` s.
   //         Price: mine.mult * c0 * g^(L-1).
   D.HELP = {
-    fore: { c0: 8000, g: 10, max: 6, every: [4, 3, 2, 1.4, 1, 0.6], buys: [1, 1, 2, 3, 5, 10] },
+    fore: { c0: 8000, g: 10, max: 6, every: [4, 3, 2, 1.4, 1, 0.6], buys: [1, 1, 2, 3, 5, 10], rest: 60, visit: 720 },
     sup: { c0: 25000, g: 12, max: 4, delay: [6, 4, 2.5, 1.2] },
     plan: { c0: 250000, g: 1, max: 1 },
     brk: { c0: 15000, g: 8, max: 3, mult: [2.5, 4, 7], dur: [10, 7, 4] }
@@ -83,8 +85,9 @@
   // and stops working until tapped, or for at most dur seconds. Its manager makes it half as often after a while
   // (mgr: the interval multiplier once a manager has run it; every slacker has a manager by definition, so this is the
   // base), a break room far less.
-  // Waking someone gives that part wakeBurst seconds at double speed. The first slack comes no earlier than `first` s.
-  D.SLACK = { min: 60, max: 120, dur: 20, mgr: 2, wakeBurst: 5, first: 45 };
+  // Waking someone gives that part wakeBurst seconds at double speed. The first slack comes no earlier than `first` s;
+  // while the goal is to wake somebody, the next one comes within `goal` s.
+  D.SLACK = { min: 60, max: 120, dur: 20, mgr: 2, wakeBurst: 5, first: 45, goal: 8 };
 
   // Ores, in the order of img/ores.png (8 icons left to right). col: the vein colour; hi: its shine.
   D.ORES = [
@@ -111,6 +114,7 @@
   // is x8, so that is over five shafts' worth), while the price is what the old mine earns in a few minutes. The old
   // mine is still cheap to finish, but it stops mattering, until Stars speed a fresh run through it.
   // tune: what the mine's music sounds like (audio.js): key, how many semitones above or below Sunny Hollow's; beat, seconds; minor.
+  // A new mine comes with the manager of its first shaft (core.js openMine): the lift operator and the driver cost more than the mine did.
   // ores: the ore of each shaft (index into ORES). pal: the mine's colours (sky, grass, rock layers, tunnel, accents).
   D.MINES = [
     { id: 'sunny', name: 'Sunny Hollow', mult: 1, cost: 0, tune: { key: 0, beat: 0.3 }, shafts: 10, ores: [0, 1, 1, 2, 3, 4, 4, 5, 6, 7],
@@ -135,7 +139,7 @@
     { id: 'comet', name: 'Comet Crater', tune: { key: -5, beat: 0.4, minor: true }, mult: 5e23, cost: 8e28, unlockG: 53, old: 2e28, oldG: 34, rule: { load: 1.5 }, ruleTx: 'Low gravity: the lift and every wagon carry half as much again.', shafts: 10, ores: [3, 10, 10, 4, 11, 11, 6, 7, 11, 10], tree: 'boulder', flowers: false, night: true,
       pal: { sky: ['#101642', '#4b3fa6'], hill: '#5d6ed0', hill2: '#3d4a9a', grass: '#93a6f5', dirt: '#5a66b8',
              rock: ['#5f6cc8', '#4f5ab2', '#414a9a', '#343c82'], tunnel: '#131739', tunnel2: '#252c61', beam: '#ffd86a', accent: '#ffd21f' } },
-    { id: 'prism', name: 'Prism Deep', tune: { key: 7, beat: 0.32 }, mult: 5e33, cost: 1.2e41, unlockG: 68, old: 1e39, oldG: 60, rule: { every: 10, pays: 3 }, ruleTx: 'Crystal echo: every 10th sale pays 3 times as much.', shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
+    { id: 'prism', name: 'Prism Deep', tune: { key: 7, beat: 0.32 }, mult: 5e33, cost: 4e42, mid: 1.2e41, unlockG: 80, midG: 72, old: 1e39, oldG: 60, rule: { every: 10, pays: 3 }, ruleTx: 'Crystal echo: every 10th sale pays 3 times as much.', shafts: 10, ores: [5, 6, 11, 11, 7, 12, 12, 7, 12, 12], tree: 'crystal', flowers: false,
       pal: { sky: ['#ff9ad5', '#b8f4ff'], hill: '#c9acff', hill2: '#a184f2', grass: '#b8ffe0', dirt: '#a5d6ff',
              rock: ['#b79cf5', '#a488ea', '#9274dc', '#8062cc'], tunnel: '#3a2470', tunnel2: '#5a3aa0', beam: '#fff07a', accent: '#ff6ad5' } }
   ];
@@ -152,29 +156,44 @@
   //   $5.8M -> 3 Stars (x1.3)   $1.3B -> 8 (x1.8)   $1T -> 18   $1aa -> 35   $1ad -> 169   $1ag -> 694   $1ak -> 4,355
   // old: the curve before December 2026, for saves from then (core.js sanitize).
   D.STAR = { unit: 1e5, k: 10, pow: 0.066, bonus: 0.1, min: 3, old: { unit: 1e5, k: 10, pow: 0.1 } };
-  D.BAL = 2;                                       // which price list a save was made with
+  D.BAL = 3;                                       // which price list a save was made with (core.js sanitize, oldRun)
   // What the shop's passes add to every sale past their name: Auto-Run, Express Lift, Deep Bins, each Extra Hands.
   D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, hands: 1.15 };
   // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
   D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good
-  D.FULL = 0.25;                                   // a mine whose every shaft has been built once sells for this much more, for good
+  // a mine whose every shaft has been built once sells for FULL more, and every other mine for FULL_ALL more, for good. That second part
+  // is why an old mine is worth finishing once a newer one earns everything. With it, a Foreman who saves
+  // for the next shaft and longer job prizes the long game came out up to two days shorter, so Prism Deep costs more to open and its shafts
+  // step by 80 in place of 72 (mid, midG: a run begun before keeps the old prices until it cashes in). Don't go much further: with
+  // steps of 92 or more its last shaft costs more than the first Headframe floor, and at 1e44 nobody ever opens it.
+  D.FULL = 0.25; D.FULL_ALL = 0.1;
 
   // THE DIG (dig.js): old bones to bring up with your own hands from under the mine, `first` of them to start with and another
   // every `every` hours. A patch of rock is w x h tiles; a bone lies there in `bits` pieces, at least `apart` tiles from each other.
   // lamp: how near (in tiles) the nearest piece is for the lamp to show 5, 4, 3, 2 (else 1). earth, stone, drive: seconds to cut a
-  // tile or to drive through a dug one. start: the tile the digger stands on at first. Each creature has `parts` bones, named in the
+  // tile or to drive through a dug one. 1 for 5 lights is on purpose: "Right beside it!" is one of the four squares next to you.
+  // start: the tile the digger stands on at first. Each creature has `parts` bones, named in the
   // order they turn up (bones.js draws them in the same order); stone, boulder, cave, bang: how many lumps of stone, boulders,
   // hollows and crackling rocks its patches have; mine: whose colours the rock has. Every bone pays `per` on all sales, for good.
+  // jobs: what each of the seven bones asks for, d dig it out, c clean it, f fit its pieces (dig.js, THREE JOBS); no two in a row are
+  // alike, from one creature to the next either. For c, the block is clean.w x clean.h cells, two rows to each of `bits` bands; hp:
+  // what a cell takes, in cells of brushing (sand, mud) or taps (lump, glowing lump); speed: cells a second the brush can do; reach:
+  // how far round the brush it cleans; last: a band falls clean with this many cells left; mud, lump, blast: how many there are.
+  // For f, turned: how many of the seven pieces lie the wrong way round; cuts: where each bone broke, a number dig.js makes the cuts of
+  // the sheet-sized picture from. Those numbers were looked for: with them no two pieces of a bone look alike. A new bone to fit, or
+  // one drawn differently, needs a number of its own; test.js says so, and which pieces look alike.
   D.DIG = {
-    w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1.5, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7, per: 0.01,
+    w: 13, h: 19, start: 6, bits: 7, apart: 4, lamp: [1, 3, 5, 8], earth: 0.7, stone: 1.4, drive: 0.12, every: 6, first: 2, parts: 7, per: 0.01,
+    clean: { w: 10, h: 14, speed: 14, reach: 1.2, hp: [0, 5, 11, 3, 1], last: 3 },
+    sheet: { w: 320, h: 150 }, cuts: { 2: 967, 5: 26, 7: 983, 10: 576, 13: 381, 16: 45, 18: 557, 22: 181, 26: 72, 29: 497, 33: 66, 35: 570, 38: 403, 41: 78 },
     list: [
-      { id: 'tri', name: 'Triceratops', mine: 0, stone: 3, boulder: 5, cave: 3, bang: 0, bones: ['Tail', 'Back legs', 'Ribs', 'Backbone', 'Front legs', 'Frill', 'Skull'] },
-      { id: 'steg', name: 'Stegosaurus', mine: 1, stone: 5, boulder: 7, cave: 3, bang: 2, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Back plates', 'Backbone', 'Skull'] },
-      { id: 'mam', name: 'Mammoth', mine: 2, stone: 4, boulder: 6, cave: 6, bang: 2, bones: ['Back legs', 'Ribs', 'Front legs', 'Backbone', 'Tail', 'Skull', 'Tusks'] },
-      { id: 'elas', name: 'Elasmosaurus', mine: 3, stone: 6, boulder: 9, cave: 4, bang: 3, bones: ['Tail', 'Back flippers', 'Ribs', 'Front flippers', 'Backbone', 'Neck', 'Skull'] },
-      { id: 'rex', name: 'T. rex', mine: 4, stone: 7, boulder: 10, cave: 4, bang: 4, bones: ['Tail', 'Legs', 'Ribs', 'Backbone', 'Arms', 'Jaw', 'Skull'] },
-      { id: 'drag', name: 'Dragon', mine: 5, stone: 8, boulder: 10, cave: 5, bang: 6, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Backbone', 'Wings', 'Skull'] }
+      { id: 'tri', name: 'Triceratops', mine: 0, stone: 3, boulder: 5, cave: 3, bang: 0, jobs: 'dcfdcfd', mud: 5, lump: 4, blast: 0, turned: 2, bones: ['Tail', 'Back legs', 'Ribs', 'Backbone', 'Front legs', 'Frill', 'Skull'] },
+      { id: 'steg', name: 'Stegosaurus', mine: 1, stone: 5, boulder: 7, cave: 3, bang: 2, jobs: 'fcdfdcf', mud: 7, lump: 6, blast: 1, turned: 3, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Back plates', 'Backbone', 'Skull'] },
+      { id: 'mam', name: 'Mammoth', mine: 2, stone: 4, boulder: 6, cave: 6, bang: 2, jobs: 'dcfdfcd', mud: 8, lump: 7, blast: 1, turned: 4, bones: ['Back legs', 'Ribs', 'Front legs', 'Backbone', 'Tail', 'Skull', 'Tusks'] },
+      { id: 'elas', name: 'Elasmosaurus', mine: 3, stone: 6, boulder: 9, cave: 4, bang: 3, jobs: 'cfdcdfc', mud: 9, lump: 8, blast: 2, turned: 5, bones: ['Tail', 'Back flippers', 'Ribs', 'Front flippers', 'Backbone', 'Neck', 'Skull'] },
+      { id: 'rex', name: 'T. rex', mine: 4, stone: 7, boulder: 10, cave: 4, bang: 4, jobs: 'dfcdcfd', mud: 10, lump: 10, blast: 2, turned: 6, bones: ['Tail', 'Legs', 'Ribs', 'Backbone', 'Arms', 'Jaw', 'Skull'] },
+      { id: 'drag', name: 'Dragon', mine: 5, stone: 8, boulder: 10, cave: 5, bang: 6, jobs: 'fdcfcdf', mud: 11, lump: 12, blast: 3, turned: 7, bones: ['Tail', 'Back legs', 'Ribs', 'Front legs', 'Backbone', 'Wings', 'Skull'] }
     ]
   };
 
@@ -203,6 +222,10 @@
   // The first time it waits for STAR_FIRST: a new player only has the first shafts of Sunny Hollow to do again, and measured
   // over the first hours, cashing in at x1.5 there reaches the second mine about 9 minutes later than at x2.
   D.STAR_READY = 1.5; D.STAR_FIRST = 2;
+  // About how many minutes of play a run needs to earn as much a second as the last one did, by how many shafts that one had in all:
+  // [up to so many shafts, from, to]. "from" is the test player of test.js pressing something every 2.5 to 10 seconds, cashing in on
+  // day 1 to 14; "to" is about twice that, for somebody who reads, looks round and wakes sleepers (a player took 6 to 13 for the first row).
+  D.BACK = [[30, 5, 13], [36, 8, 16], [46, 10, 20], [50, 20, 40], [99, 35, 60]];
 
   // Goals, one at a time, in this order; each pays `pay` seconds of current income (at least `min`).
   // point: what the bouncing hand points at while the goal is open. Once the list is done, goals become "Earn $X".
@@ -235,7 +258,7 @@
     // after the first Stars: the long road (saves from before these goals pick up here, see core.js goalIndex)
     { id: 'pow', text: 'Buy a Star Power', kind: 'powers', n: 1, pay: 30, min: 500 },
     { id: 'hand', text: 'Hire a hired hand', kind: 'handsN', n: 1, pay: 20, min: 500 },
-    { id: 's6', text: 'Build Shaft 6', kind: 'shafts', n: 6, pay: 30, min: 1e6, point: 'build' },
+    { id: 's6', text: 'Build 6 shafts in a mine', kind: 'shafts', n: 6, pay: 30, min: 1e6, point: 'build' },
     { id: 'l100', text: 'Any shaft to level 100', kind: 'anyL', n: 100, pay: 30, min: 1e6 },
     { id: 'mine3', text: 'Open Frostfang Peak', kind: 'mines', n: 3, pay: 30, min: 1e9 },
     { id: 'p2', text: 'Cash in for Stars again', kind: 'prest', n: 2, pay: 0, min: 0 },

@@ -14,7 +14,7 @@ S=pickle.load(open(f'{pl}_b.pkl','rb')); B=S['B']; X0,X1,Y0,Y1=S['world']; Wb=bo
 r=np.load(f'{pl}_ras.npz'); bx0,bx1,by0,by1,cs=r['b']; dem=r['dem']; dsm=r['dsm']; mult=r['mult']; H,W=dsm.shape
 idx=nd.distance_transform_edt(np.isnan(dsm),return_distances=False,return_indices=True); D=dsm[tuple(idx)]
 def ground(x,y): return nd.map_coordinates(dem,[(by1-np.asarray(y))-0.5,(np.asarray(x)-bx0)-0.5],order=1,mode='nearest')
-Z0=float(ground([0.0],[0.0])[0]); print('origin ground',Z0)
+Z0=getattr(T,'ZERO',None); Z0=float(ground([0.0],[0.0])[0]) if Z0 is None else float(Z0); print('origin ground',Z0)
 def rc(x,y): return (by1-np.asarray(y))/cs,(np.asarray(x)-bx0)/cs
 def rast(g,i0,j0,sh):
     m=np.zeros(sh,bool)
@@ -36,7 +36,7 @@ def main_angle(g):
         L=math.hypot(*(q-p)); u=math.degrees(math.atan2(q[1]-p[1],q[0]-p[0]))%90; d=(u-t*2+45)%90-45
         if abs(d)<4: s+=d*L; w+=L
     return math.radians(t*2+(s/w if w else 0))
-out=[]; roofin=[]; geoms=[]
+out=[]; roofin=[]; geoms=[]; MANS={}
 def quad(ox,oy,deg,u,v):   # a rectangle in a frame turned to a compass heading: u runs along it, v to its left
     s_,c_=math.sin(math.radians(deg)),math.cos(math.radians(deg)); return [(ox+a*s_-b_*c_,oy+a*c_+b_*s_) for a,b_ in((u[0],v[0]),(u[1],v[0]),(u[1],v[1]),(u[0],v[1]))]
 B2=[]
@@ -72,7 +72,7 @@ for bi,b in enumerate(B):
     if ov.get('drop'): continue
     base=b['g0']; ang=main_angle(g); fl=ov.get('fl',3.7)
     e=dict(s=ov['s'],p=[ring(g.exterior.coords[:-1])]+[ring(h.coords[:-1]) for h in g.interiors if Polygon(h).area>6],g=R2(base-Z0))
-    if name: e['n']=name
+    if name or ov.get('name'): e['n']=name or ov['name']
     if b['new'] or 'h' in ov:
         eave=ov.get('h') or (b['nf'] or 4)*fl; pitched=ov.get('pitch') is not None; tan=ov.get('pitch') or 0; cap=None
     else:
@@ -87,6 +87,9 @@ for bi,b in enumerate(B):
     if pitched: e['t']=R2(tan); roofin.append(dict(id=str(len(out)),rings=[[*map(list,g.exterior.coords)]]+[[*map(list,h.coords)] for h in g.interiors if Polygon(h).area>6],gmin=3.5,gmax=ov.get('gmax',17),gable=ov.get('gable',True)));
     if cap and pitched: e['c']=R1(cap)
     if ov.get('hand'): e['hand']=ov['hand']
+    if ov.get('mans') and not ov.get('hand'): MANS[len(out)]=ov['mans']
+    if ov.get('nobed'): e['nobed']=1      # no shrubs round it
+    if ov.get('open'): e['open']=1        # you can walk about inside: its walls are only where landmarks.js puts them
     e['fl']=fl
     # towers and raised blocks: what stands well above the roof the outline alone would give
     if not b['new'] and not ov.get('notower') and not ov.get('hand') and 'tw' not in ov:
@@ -132,6 +135,28 @@ for k,e in enumerate(out):
                     if o!=k and geoms[o].contains(pt) and out[o]['h']+out[o]['g']>e['h']+e['g']-2.5: hit+=1;break
             if hit>=2: bl.append([ri,i])
     if bl: e['bl']=bl
+# mansard roofs (`mans` in the place's table: how far in and how far up the steep part goes): the outline drawn in along the street
+# and the courtyards, but not where a building stands against its neighbour, and a low roof (roofs.mjs) on top of that
+def drawn_in(rg,d,hole):
+    n=len(rg); a=sum(rg[i][0]*rg[(i+1)%n][1]-rg[(i+1)%n][0]*rg[i][1] for i in range(n)); sg=(1 if a>0 else -1)*(-1 if hole else 1); o=[]
+    for i in range(n):
+        p0,p,p1=rg[i-1],rg[i],rg[(i+1)%n]; l0=math.dist(p0,p) or 1; l1=math.dist(p,p1) or 1; n0=(-(p[1]-p0[1])/l0*sg,(p[0]-p0[0])/l0*sg); n1=(-(p1[1]-p[1])/l1*sg,(p1[0]-p[0])/l1*sg); d0,d1=d[i-1],d[i]; D=n0[0]*n1[1]-n0[1]*n1[0]
+        if abs(D)<0.26: m=(d0+d1)/2; o.append((p[0]+(n0[0]+n1[0])/2*m,p[1]+(n0[1]+n1[1])/2*m)); continue
+        o.append((p[0]+(d0*n1[1]-d1*n0[1])/D,p[1]+(n0[0]*d1-n1[0]*d0)/D))
+    return o
+mans=[]; flatb=0
+for k,e in enumerate(out):
+    if k not in MANS: continue
+    d0,rise=MANS[k]; bl={(r_,i) for r_,i in e.get('bl',[])}; g=geoms[k].buffer(0.02); ok=None
+    for f in (1,0.7,0.45):
+        rr=[drawn_in(rg,[0 if (ri,i) in bl else d0*f for i in range(len(rg))],ri>0) for ri,rg in enumerate(e['p'])]; q=Polygon(rr[0],rr[1:])
+        if q.is_valid and g.contains(q) and q.area>0.3*g.area and all(math.dist(u,v)<4*d0 for ra,rb in zip(rr,e['p']) for u,v in zip(ra,rb)): ok=rr; break
+    if not ok: e['h']=R1(e['h']+rise*0.72); flatb+=1; continue
+    e['mz']=[R1(rise),[ring(c) for c in ok]]; mans.append(dict(id=str(k),rings=[[[R2(x),R2(y)] for x,y in c+[c[0]]] for c in ok],gable=False,stand=[[ok[r_][i],ok[r_][(i+1)%len(ok[r_])]] for r_,i in bl]))
+if mans:
+    json.dump(mans,open('roofs_in.json','w')); subprocess.run(['node',os.path.join(os.path.dirname(os.path.abspath(__file__)),'roofs.mjs'),'roofs_in.json','roofs_out.json'],check=True)
+    for k,f in json.load(open('roofs_out.json')).items(): out[int(k)]['mr']=[[[*v] for v in q['v']] for q in f if not q['g']]
+    print('mansards',len(mans),'too narrow for one',flatb)
 # ways
 WID=dict(motorway=12,trunk=12,primary=12.5,secondary=11,tertiary=9.5,residential=8.5,unclassified=7,living_street=6,service=4.6,track=3,footway=2.6,path=1.7,cycleway=3,steps=2.8,pedestrian=5,unknown=3)
 ways=[]; steps=[]; passes=[]
@@ -154,8 +179,9 @@ for s in load(pl,'segment'):
     mat=2 if kind=='r' else 0      # 0 bluestone, 1 concrete, 2 asphalt, 3 gravel, 4 brick
     if kind=='f':
         mat=T.walk(s,g)
-        if 'gravel' in surf or 'unpaved' in surf: mat=3
+        if 'gravel' in surf or 'unpaved' in surf: mat=getattr(T,'GRAVEL',3)
     gg=g.intersection(Wb)
+    if hasattr(T,'CLEAR'): g=gg=gg.difference(T.CLEAR)      # ground laid out by hand, walks and all
     for q in getattr(gg,'geoms',[gg]):
         if q.geom_type!='LineString' or q.length<0.6: continue
         a=[[R1(x),R1(y)] for x,y in q.simplify(0.15).coords]
@@ -175,9 +201,9 @@ print('ways',len(ways),'steps',len(steps),'passages',[(out[o].get('n'),out[o]['s
 for o,a,b in passes:
     if out[o]['s'] not in T.NOPASS: out[o].setdefault('ps',[]).append([*a,*b])
 for w in getattr(T,'WAYS',[]): ways.append(w)
-# areas
-areas=[]
-AR=dict(pitch='turf',grass='grass',park='grass',parking='asphalt',plaza='paved',pedestrian='paved',garden='bed',track='track',playground='bark',swimming_pool='water',pond='water',water='water',fountain='water',shrubbery='bed',bunker='sand',sand='sand',wood='wood',scrub='wood',construction='dirt',basin='water',reservoir='water',bridge=None)
+# areas; open water that a place's table gives a level to lies flat there, and the ground is shaped to meet it (below)
+areas=[]; big=[]
+AR=dict(pitch='turf',grass='grass',park='grass',parking='asphalt',plaza='paved',pedestrian='paved',garden='bed',track='track',playground='bark',swimming_pool='water',pond='water',water='water',river='water',reflecting_pool='water',fountain='water',shrubbery='bed',bunker='sand',sand='sand',wood='wood',scrub='wood',construction='dirt',basin='water',reservoir='water',bridge=None); AR.update(getattr(T,'AR',{}))
 for typ in('land_use','infrastructure','land','water'):
     for s in load(pl,typ):
         k=AR.get(s['class']); g=s['g']
@@ -185,13 +211,19 @@ for typ in('land_use','infrastructure','land','water'):
         g=g.buffer(0).intersection(Wb)
         for q in getattr(g,'geoms',[g]):
             if q.geom_type!='Polygon' or q.area<4: continue
+            if k=='water' and any(q.buffer(-0.5).contains(Point(x,y)) for x,y in getattr(T,'DRY',[])): continue
             q=q.simplify(0.25); areas.append(['grass' if k=='bed' and q.area>260 else k,[ [[R1(x),R1(y)] for x,y in rr.coords[:-1]] for rr in [q.exterior,*q.interiors]]])
+            if k=='water' and hasattr(T,'LEVEL'): z=T.LEVEL(q,ground,Z0); up=isinstance(z,tuple); z=z[0] if up else z; areas[-1]+=[R2(z)] if z is not None else []; big.append((q,z)) if z is not None and not up else None   # (level,) stands for a raised basin: the ground stays as it is
 areas=[a for i,a in enumerate(areas) if a not in areas[:i]]+T.AREAS   # some ponds are listed twice
+if hasattr(T,'areas'): areas=T.areas(areas)
+for x,y,r,w in getattr(T,'JOIN',[]):   # sheets of water the map keeps a few metres apart, under a bridge: the smaller one runs on to the other
+    c=Point(x,y).buffer(r); L_=sorted([(i,Polygon(a[1][0],a[1][1:])) for i,a in enumerate(areas) if a[0]=='water' and len(a)>2 and Polygon(a[1][0]).intersects(c)],key=lambda e:e[1].area); U_=unary_union([g for _,g in L_]); fill=U_.buffer(w,join_style=2).buffer(-w-0.2,join_style=2).buffer(0.2).difference(U_.buffer(-0.05)).intersection(c)
+    i,g=L_[0]; g=unary_union([g,fill.buffer(0.15)]).difference(unary_union([o for _,o in L_[1:]])); g=max(getattr(g,'geoms',[g]),key=lambda e:e.area).simplify(0.2); areas[i][1]=[[[R1(u),R1(v)] for u,v in rr.coords[:-1]] for rr in [g.exterior,*g.interiors]]; big.append((g,areas[i][2]))
 pts=[]
 for s in load(pl,'infrastructure'):
     if s['g'].geom_type=='Point' and Wb.contains(s['g']) and s['class'] in('artwork','bench','fountain','bicycle_parking','fire_hydrant','post_box','bus_stop','flagpole','traffic_signals'): pts.append([s['class'],R1(s['g'].x),R1(s['g'].y)]+([nm(s)] if nm(s) else []))
 # trees: not on roads or inside new buildings
-allg=unary_union([g.buffer(1.0) for g in geoms]); roads=unary_union([LineString(w[4]).buffer(w[2]/2+0.75) for w in ways if len(w[4])>1]); wat=[Polygon(a[1][0]).buffer(0) for a in areas if a[0] in('turf','water','asphalt','track')]
+allg=unary_union([g.buffer(1.0) for g in geoms]); roads=unary_union([LineString(w[4]).buffer(w[2]/2+0.75) for w in ways if len(w[4])>1]); wat=[Polygon(a[1][0],a[1][1:]).buffer(0) for a in areas if a[0] in('turf','water','asphalt','track')]
 from shapely import prepared
 pg,prd=prepared.prep(allg),prepared.prep(roads); pw=prepared.prep(unary_union(wat)) if wat else None
 tr=[]; shr=[]
@@ -210,12 +242,29 @@ for x,y,h,rad in json.load(open(f'{pl}_trees.json')):
         if not ok: continue
     (tr if h>4.2 else shr).append([x,y,h,rad])
 tr=T.trees(tr)
+if hasattr(T,'shrubs'): shr=T.shrubs(shr,load)
 print('trees',len(tr),'shrubs',len(shr),'areas',len(areas),'buildings',len(out),'towers',sum(len(e.get('tw',[])) for e in out))
 print([ (e.get('n'),[(t['h'],t['k']) for t in e['tw']]) for e in out if 'tw' in e and e.get('n')])
 # ground: 2 m grid, centimetres, row by row from the north, each number the change from the one before
 gs=2.0; nx=int((X1-X0)/gs)+1; ny=int((Y1-Y0)/gs)+1
 gx,gy=np.meshgrid(X0+np.arange(nx)*gs,Y1-np.arange(ny)*gs); smooth=nd.gaussian_filter(dem,1.0)
-Z=nd.map_coordinates(smooth,[(by1-gy)-0.5,(gx-bx0)-0.5],order=1,mode='nearest')-Z0; q=np.round(Z*100).astype(np.int32)
+Z=nd.map_coordinates(smooth,[(by1-gy)-0.5,(gx-bx0)-0.5],order=1,mode='nearest')-Z0
+def dist_in(g,P):   # metres inside (+) or outside (-) an outline, for the points of the grid near it
+    import shapely; shapely.prepare(g); d=shapely.distance(P,g.boundary); return np.where(shapely.contains(g,P),d,-d)
+import shapely
+def near_(g,m): x0,y0,x1,y1=g.bounds; return np.nonzero((gx>x0-m)&(gx<x1+m)&(gy>y0-m)&(gy<y1+m))
+for ring_,how in getattr(T,'FLAT',[]):   # building sites and the like: smoothed over, from the ground round them, or laid level
+    g=Polygon(ring_); I=near_(g,0); P=shapely.points(gx[I],gy[I]); m=shapely.contains(g,P); J=(I[0][m],I[1][m])
+    if how is not None: Z[J]=how(gx[J],gy[J],Z[J]) if callable(how) else how; continue
+    b_=np.array(g.buffer(2).exterior.segmentize(4).coords); h_=ground(b_[:,0],b_[:,1])-Z0; w=1/((gx[J][:,None]-b_[:,0])**2+(gy[J][:,None]-b_[:,1])**2)**1.5; Z[J]=(w*h_).sum(1)/w.sum(1)
+for pts,side,deep,foot in getattr(T,'RETAIN',{}).values():   # walls that hold up a bank (built in landmarks.js): the ground is let down to the wall's foot, from a little in front of it to `deep` metres behind it, and the wall's own cap covers the gap
+    l=LineString(pts); I=near_(l.buffer(deep+1),0); P=np.stack([gx[I],gy[I]],1); s_=shapely.line_locate_point(l,shapely.points(P)); a_=shapely.get_coordinates(shapely.line_interpolate_point(l,np.maximum(s_-0.05,0))); b_=shapely.get_coordinates(shapely.line_interpolate_point(l,np.minimum(s_+0.05,l.length))); t_=b_-a_; t_/=np.linalg.norm(t_,axis=1,keepdims=True)+1e-9; n_=np.stack([-t_[:,1],t_[:,0]],1)*side; q_=(a_+b_)/2; d_=((P-q_)*n_).sum(1); off=np.abs(((P-q_)*t_).sum(1)); m=(d_>-1.7)&(d_<deep)&(off<0.6)
+    J=(I[0][m],I[1][m]); Z[J]=(ground(q_[m,0]-n_[m,0]*3.2,q_[m,1]-n_[m,1]*3.2)-Z0) if foot is None else foot
+by_={}
+for g,z in big: by_.setdefault(z,[]).append(g.buffer(0.1))
+for g,z in [(g,z) for z,l in by_.items() for u in [unary_union(l)] for g in getattr(u,'geoms',[u])]:      # sheets at one level that touch are one: no bank between them
+    I=near_(g,8); d=dist_in(g,shapely.points(gx[I],gy[I])); h_=Z[I]; Z[I]=np.where(d>0,z-np.minimum(d*0.7,1.4),np.where(d>-6,np.clip(h_,z+np.minimum(-d*0.15,0.25),np.maximum(z+0.3,z-d*0.9)),h_))
+q=np.round(Z*100).astype(np.int32)
 dl=np.diff(np.concatenate([np.zeros((ny,1),int),q],1),axis=1); dl[:,0]=np.diff(np.concatenate([[0],q[:,0]])); assert abs(dl).max()<32767
 # sky seen from the ground on a 4 m grid (0-255)
 f=4; Dm=nd.maximum_filter(np.where(nd.binary_dilation(np.zeros_like(D,bool)),0,D),3)[::4,::4]; tz=nd.zoom(dem,2,order=1)[:H,:W][::4,::4]; full=np.clip(D,0,70)
@@ -233,7 +282,7 @@ svf/=16; mx,my=int((X1-X0)/4)+1,int((Y1-Y0)/4)+1
 gx,gy=np.meshgrid(X0+np.arange(mx)*4.0,Y1-np.arange(my)*4.0)
 sky=nd.map_coordinates(nd.gaussian_filter(svf,0.7),[(by1-gy)/csz-0.5,(gx-bx0)/csz-0.5],order=1,mode='nearest'); sky8=np.clip(np.round(sky*255),0,255).astype(np.uint8)
 open(f'{outdir}/ground.bin','wb').write(gzip.compress(dl.astype('<i2').tobytes(),9)); open(f'{outdir}/sky.bin','wb').write(gzip.compress(sky8.tobytes(),9))
-doc=dict(world=[X0,X1,Y0,Y1],grid=[nx,ny,gs],sky=[mx,my,4],buildings=out,ways=ways,steps=steps,areas=areas,points=pts,trees=[v for t in tr for v in t],shrubs=[v for t in shr for v in t])
+doc=dict(**(T.EXTRA(load) if hasattr(T,'EXTRA') else {}),world=[X0,X1,Y0,Y1],grid=[nx,ny,gs],sky=[mx,my,4],buildings=out,ways=ways,steps=steps,areas=areas,points=pts,trees=[v for t in tr for v in t],shrubs=[v for t in shr for v in t])
 js=json.dumps(doc,separators=(',',':'),ensure_ascii=False); open(f'{outdir}/place.json','w').write(js)
 import os
 print('place.json',len(js)//1024,'KB gz',len(gzip.compress(js.encode()))//1024,'ground',os.path.getsize(f'{outdir}/ground.bin')//1024,'sky',os.path.getsize(f'{outdir}/sky.bin')//1024)

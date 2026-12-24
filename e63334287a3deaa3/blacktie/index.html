@@ -64,6 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .title h1 em{display:block;font:600 15px/1 var(--f-cond);letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin:0 0 14px 3px}
 .title h1 span{display:block;font-weight:600;font-size:clamp(30px,5.4vh,50px);line-height:1;letter-spacing:.3em;text-transform:uppercase;margin-left:2px}
 .title h1 b{display:block;font-weight:700;font-size:clamp(84px,17vh,164px);line-height:.86;letter-spacing:-.01em}
+.title:has(#swapNote:not([hidden])) h1+p{display:none} #swapNote{margin:0 0 14px!important}
 .title p{color:rgba(246,241,231,.86);margin:18px 0 24px;font-size:16px;line-height:1.5;max-width:400px;text-shadow:0 1px 8px rgba(10,15,28,.7)}
 .menu{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .btn{background:rgba(12,18,32,.5);border:1px solid var(--line);border-radius:999px;padding:11px 22px;font:600 15px var(--f-ui);letter-spacing:.02em;min-height:44px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -109,7 +110,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 .card.tall>.row{margin-top:16px}
 @media (max-height:620px){ #title .menu{display:grid;grid-template-columns:1fr 1fr} #title .menu>*{grid-column:1/-1} #title .menu>:is(#btnSettings,#btnControls){grid-column:auto;padding-left:12px;padding-right:12px} }
 @media (max-height:620px) and (orientation:portrait){ #title p{display:none} #title h1{margin-bottom:22px} }
-#pause .card{max-width:380px;text-align:center} #pause h2{margin-bottom:4px} #pause .menu{align-items:stretch}
+#pause .card{max-width:380px;text-align:center} #pause h2{margin-bottom:4px} #pause .menu{display:grid;grid-template-columns:1fr 1fr;align-items:stretch} #pause .menu :is(.primary,p,#pYes,#pRestart,#pAgain){grid-column:1/-1} #pause .menu .btn{padding-left:12px;padding-right:12px} .menu[hidden]{display:none!important} #pAsk p{margin:0 0 8px;font-size:15px;line-height:1.45}
 #pObj{font-weight:600;font-size:15px} #pHint{font-size:13.5px;line-height:1.45;color:var(--ink-dim);margin:4px 0 16px}
 @media (max-width:1080px){ #missionList{grid-template-columns:1fr 1fr} #missions .wrap{width:min(820px,100%)} }
 @media (max-width:640px){ #missionList{grid-template-columns:1fr} #title{background:linear-gradient(0deg,rgba(10,15,28,.9),rgba(10,15,28,.72) 52%,rgba(10,15,28,0) 92%)} .card{padding:18px} .set{grid-template-columns:1fr} .set input[type=checkbox]{margin-bottom:4px} .title h1 b{font-size:92px} }
@@ -124,7 +125,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
   .title{inset:0;max-width:none;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:0 max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left));left:0}
   .title h1 b{font-size:92px} .title h1 span{font-size:26px} .title h1 em{font-size:13px;margin-bottom:10px} .title p{margin:12px 0 0;font-size:14px}
   .title .menu{align-items:stretch;gap:7px} .title .btn{min-height:42px;padding:8px 24px}
-  #pause .card{max-width:520px} #pause .menu{display:grid;grid-template-columns:1fr 1fr} #pause .menu :is(.primary,#pRestart){grid-column:1/-1} #pHint{margin-bottom:10px}
+  #pause .card{max-width:520px} #pause .menu :is(#pRestart,#pRestart:not([hidden])+#pAgain){grid-column:auto;font-size:13.5px;line-height:1.15} #pHint{margin-bottom:10px}
   #resName{font-size:32px;margin-bottom:8px} #resRows{margin-bottom:12px} #resRows div{padding:6px 2px}
 }
 
@@ -154,6 +155,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #cross i:nth-child(3){width:9px;height:2px;top:-1px;left:calc(-1*var(--gap) - 9px)} #cross i:nth-child(4){width:9px;height:2px;top:-1px;left:var(--gap)}
 #cross i:nth-child(5){width:3px;height:3px;left:-1.5px;top:-1.5px;border-radius:50%}
 #cross.enemy i{background:var(--danger)}
+#cross.dot i:nth-child(-n+4){display:none}
 #cross.blocked i{background:#9a9a9a;opacity:.7} #cross.blocked i:nth-child(5){display:none}
 #cross.blocked::before{content:'\00d7';position:absolute;left:-5px;top:-10px;font:700 17px/1 sans-serif;color:var(--danger);text-shadow:0 0 2px rgba(0,0,0,.9)}
 #cross.lock i:nth-child(5){width:7px;height:7px;left:-3.5px;top:-3.5px;background:transparent;border:2px solid var(--danger);box-shadow:none}
@@ -174,12 +176,20 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 @keyframes arcf{0%,30%{opacity:1}to{opacity:0}}
 /* Low graphics: a red edge to the view, a pulse when you are hit, and it stays (deeper as health falls) under 40 health */
 #hurt{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(150,16,16,.42) 82%,rgba(120,8,8,.7) 100%)}
-/* a guard noticing you: an eye on a ring round the middle, on the side the guard is on, filling as they grow sure; the
-   pointer outside it turns red just before they raise the alarm */
-#aware{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;--a:0deg;transform:rotate(var(--a))}
+/* guards noticing you: for each (three at most) an eye on a ring round the middle, on the side the guard is on, filling as
+   they grow sure; the pointer outside it turns red just before they see you for good */
+#aware{position:absolute;left:50%;top:50%} #aware div{position:absolute;width:0;height:0;opacity:0;--a:0deg;transform:rotate(var(--a))}
 #aware svg{position:absolute;left:-22px;top:-14px;overflow:visible;transform:translateY(-122px) rotate(calc(-1*var(--a)));filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
 #aware b{position:absolute;left:-8px;top:-158px;border:8px solid transparent;border-top:0;border-bottom:10px solid var(--warn);filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
-#aware.hot b{border-bottom-color:var(--danger)} #aware.hot path{stroke:#ffb3a8}
+#aware .hot b{border-bottom-color:var(--danger)} #aware .hot path{stroke:#ffb3a8}
+/* over a guard's head: ? he has noticed something. ! he has seen you, and the ring runs out as he calls it in. A white ring
+   closing in: a blow is on its way */
+#heads div{position:absolute;left:0;top:0;width:0;height:0;opacity:0}
+#heads b{position:absolute;left:-20px;top:-37px;width:40px;text-align:center;font:700 27px/1 var(--f-cond);color:#f7dd7a;text-shadow:0 0 3px rgba(8,12,22,.95),0 1px 5px rgba(8,12,22,.9)}
+#heads svg{display:none;position:absolute;left:-22px;top:-46px;width:44px;height:44px;overflow:visible;fill:none;stroke-width:3.5;transform:rotate(-90deg)}
+#heads circle{stroke:rgba(8,12,22,.6)} #heads circle+circle{stroke:#ff6a55;stroke-dasharray:113.1}
+#heads .call b{color:#fff;font-size:25px;top:-36px} #heads .call svg,#heads .blow svg{display:block}
+#heads .blow b{display:none} #heads .blow svg{top:-24px} #heads .blow circle{display:none} #heads .blow circle+circle{display:block;stroke:#fff;stroke-dasharray:none;stroke-width:4}
 /* a live grenade near you, the way it lies */
 #nades{position:absolute;left:50%;top:50%} #nades div{position:absolute;opacity:0;--a:0deg;transform:rotate(var(--a))}
 #nades svg{position:absolute;left:-17px;top:-109px;width:34px;height:34px;padding:5px;border-radius:50%;background:rgba(196,48,36,.92);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(calc(-1*var(--a)))}
@@ -208,8 +218,16 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #alert .pips{display:flex;gap:7px} #alert .pips i{width:11px;height:11px;transform:rotate(45deg);border:1.5px solid rgba(255,255,255,.65);background:rgba(8,12,22,.4)}
 #alert .pips i.on{background:var(--danger);border-color:#ffb3a8}
 #alert .cool{grid-column:1/-1;height:2px;background:rgba(8,12,22,.45);opacity:0} #alert .cool i{display:block;height:100%;background:#fff;transform-origin:right} #alert.hunt .cool{opacity:1}
-#alert.hunt .pips i.on{animation:pulse .9s steps(2,jump-none) infinite;border-color:#fff} @keyframes pulse{to{background:rgba(8,12,22,.4)}}
+#alert.hunt .pips{animation:pulse .9s steps(2,jump-none) infinite} #alert.hunt .pips i.on{background:var(--pip);border-color:#fff} @keyframes pulse{from{--pip:var(--danger)}to{--pip:rgba(8,12,22,.4)}}   /* (on the row, so that they all blink together) */
 #alert.lost .pips,#alert.lost .cool{display:none}
+/* following somebody (js/tail.js): how sure they are of you, and under it why. The eye is shut while nobody looks, half open when they are about to */
+#tail{box-sizing:content-box;padding:8px 16px 7px;border-radius:12px;background:rgba(8,12,22,.6);position:fixed;left:50%;top:var(--t);transform:translateX(-50%);display:grid;grid-template-columns:34px 230px;gap:5px 10px;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s} #tail.on{opacity:1;visibility:visible}
+#tail svg{overflow:visible;fill:none;stroke:#f6f1e7;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))} #tail circle{fill:#f6f1e7;stroke:none;opacity:0} #tail path:first-child{opacity:0} #tail.half circle{opacity:.55} #tail.half path:first-child{opacity:.55} #tail.open :is(circle,path:first-child){opacity:1} #tail.open .lid{opacity:0}
+#tail>i{display:block;height:9px;border-radius:5px;background:rgba(8,12,22,.62);box-shadow:0 0 0 1px rgba(246,241,231,.5);overflow:hidden} #tail u{display:block;height:100%;background:var(--warn);transform-origin:left;transform:scaleX(0)} #tail.hot u{background:var(--danger)}
+#tail>i{position:relative} #tail>i::after{content:'';position:absolute;left:66%;top:0;bottom:0;width:2px;background:rgba(246,241,231,.75)} #tail.up span::before{content:'\25B2 ';font-size:.8em}
+#tail span{grid-column:1/-1;text-align:center;font:600 16px/1.25 var(--f-ui);text-wrap:balance} #tail.good span{color:#b9e6c2} #tail.up span{color:#ffd98a} #tail.hot.up span{color:#ffb3a8} #tail.open svg{stroke:var(--warn)} #tail.open circle{fill:var(--warn)} #tail.hot.open svg{stroke:#ff8a7a} #tail.hot.open circle{fill:#ff8a7a}
+#tail>i{grid-area:1/2} #tail>span{grid-row:2} #tail em{grid-area:1/2;justify-self:end;display:none;gap:4px} #tail.marks em{display:flex} #tail.marks>i{margin-right:64px} #tail em b{box-sizing:border-box;width:13px;height:13px;border:1.5px solid rgba(246,241,231,.75);border-radius:2px} #tail em b.no{display:none}
+#tail em b.x{border-color:#f6f1e7;background:linear-gradient(45deg,transparent 42%,#f6f1e7 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#f6f1e7 42% 58%,transparent 58%)}
 /* the mission's name and place, for its first seconds */
 #card{position:absolute;left:var(--l);bottom:calc(var(--b) + 196px);max-width:min(640px,72vw);opacity:0;transition:opacity .6s} #card.on{opacity:1}
 #card>*{display:block;transform:translateY(10px);opacity:0;transition:opacity .5s,transform .5s} #card.on>*{opacity:1;transform:none} #card.on b{transition-delay:.12s} #card.on span{transition-delay:.26s}
@@ -231,7 +249,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #speed i{display:block;height:4px;width:120px;margin:8px 0 0 auto;background:rgba(8,12,22,.55);border-radius:2px;overflow:hidden} #speed u{display:block;height:100%;background:var(--ink);transform-origin:left} #speed.bad u{background:var(--danger)}
 #feed{position:absolute;right:var(--r);bottom:calc(var(--b) + 168px);text-align:right;font:500 15px/1.5 var(--f-ui)} #feed div{animation:slip .2s} #feed .out{opacity:0;transition:opacity .4s} @keyframes slip{from{opacity:0;transform:translateX(14px)}}
 body.driving #feed{bottom:calc(var(--b) + 232px)} body.driving #card{opacity:0;transition:none}
-#callout{position:absolute;left:0;right:0;top:min(64%,calc(50% + 56px));text-align:center;font:600 18px/1.2 var(--f-ui);opacity:0;transition:opacity .2s} #callout.on{opacity:1}
+#callout{position:absolute;left:0;right:0;top:min(64%,calc(50% + 56px));text-align:center;font:600 18px/1.2 var(--f-ui);opacity:0;transition:opacity .2s} #callout.on{opacity:1} body.brawl:not(.touch) #callout{top:36%}
 #prompt{display:flex;justify-content:center;align-items:center;gap:9px;font:600 17px/1 var(--f-ui);opacity:0;transition:opacity .15s} #prompt.on{opacity:1}
 #prompt kbd{background:rgba(8,12,22,.72);font-size:15px;padding:4px 9px;border-color:rgba(246,241,231,.55)} #prompt kbd.pad{border-radius:50%;min-width:30px;text-align:center;padding:6px 4px} #prompt kbd:not(:first-child){margin-left:16px}
 #subs{width:min(680px,46vw);min-height:62px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;text-align:center;font:500 17px/1.4 var(--f-ui)}
@@ -245,6 +263,7 @@ body.driving #feed{bottom:calc(var(--b) + 232px)} body.driving #card{opacity:0;t
 .wring path{fill:rgba(10,15,28,.7);stroke:rgba(246,241,231,.16);stroke-width:.5;transition:fill .1s} .wring path.empty{fill:rgba(10,15,28,.42)} .wring path.sel{fill:rgba(232,196,106,.34);stroke:var(--gold);stroke-width:1}
 .ws{position:absolute;width:19%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;font:600 14px/1 var(--f-cond);letter-spacing:.03em;color:rgba(246,241,231,.85)}
 .ws img{width:100%;height:auto;aspect-ratio:8/3;opacity:.9} .ws span{display:block;margin-top:2px;white-space:nowrap} .ws.empty{opacity:.4} .ws.empty img{height:0;aspect-ratio:auto} .ws u{display:block;text-decoration:none;font-size:8px;line-height:1;letter-spacing:.25em;margin-top:4px;color:var(--gold)} .ws.sel{color:#fff} .ws.sel img{opacity:1}
+.ws b{position:absolute;left:-2px;top:0;font-size:11px;line-height:1;color:rgba(246,241,231,.5)} .ws.empty b{top:-1em} .ws.sel b{color:var(--gold)}
 .wmid{position:absolute;left:50%;top:50%;width:38%;transform:translate(-50%,-50%);text-align:center;font-size:13px;pointer-events:none}
 .wmid small{display:block;font:600 12px/1 var(--f-cond);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)} .wmid b{display:block;font:600 21px/1.15 var(--f-ui);margin:5px 0 10px}
 .wmid .bar{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px;margin:5px 0;text-align:left;color:rgba(246,241,231,.82)} .wmid .bar i{display:block;height:4px;background:rgba(246,241,231,.18);border-radius:2px} .wmid .bar u{display:block;height:100%;background:var(--gold);border-radius:2px}
@@ -267,8 +286,8 @@ body{--k:1} #touch{position:fixed;inset:0;z-index:12;touch-action:none}
 #tFire{--s:80px;--x:58px;--y:58px} #tAim{--x:146px;--y:52px} #tCover{--x:123px;--y:120px} #tJump{--x:56px;--y:146px}
 #tReload{--x:208px;--y:52px} #tMelee{--x:189px;--y:117px} #tThrow{--x:131px;--y:184px} #tStealth{--x:56px;--y:209px}
 #tGo{--s:84px;--x:60px;--y:62px} #tStop{--s:68px;--x:150px;--y:54px} #tHand{--x:56px;--y:152px} #tGo,#tStop,#tHand{display:none}
-body.driving #tGo,body.driving #tStop,body.driving #tHand{display:flex} body.driving :is(#tJump,#tCover,#tReload,#tMelee,#tThrow,#tStealth){display:none}
-body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;--y:126px}
+body.driving #tGo,body.driving #tStop,body.driving #tHand{display:flex} body.driving :is(#tJump,#tCover,#tMelee,#tStealth){display:none}
+body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;--y:126px} body.driving #tReload{--x:56px;--y:209px} body.driving #tThrow{--x:117px;--y:192px}
 #tThrow span{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#1d1a10;font:700 12px/18px var(--f-cond);text-align:center;text-shadow:none}
 #tPause{--s:44px;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));bottom:auto}
 /* over the small map: tap it for the whole one */
@@ -285,24 +304,31 @@ body.touch.use:not(.driving) #hud{padding-bottom:calc(68px + env(safe-area-inset
 body.touch :is(#br,#prompt,#stealthTag,#feed){display:none}
 body.touch #bl{bottom:auto;top:var(--t)} body.touch #minimap{width:98px;height:98px}
 body.touch #tl{left:calc(var(--l) + 108px);width:min(300px,34vw)} body.touch #tl::before{left:calc(-108px - var(--l));width:min(560px,74vw);height:180px}
-body.touch #objective b{font-size:15.5px} body.touch #objective span{font-size:12.5px;margin-top:2px} body.touch #objective small{font-size:10.5px} body.touch #objective.new{padding-top:14px} body.touch #objective b::before{margin-top:6px} body.touch #objective.done b::before{margin-top:1px} body.touch #objective.calm span{display:none}
+body.touch #objective b{font-size:15.5px} body.touch #objective span{font-size:12.5px;margin-top:2px;border-radius:1px;background:rgba(8,12,22,.55);box-shadow:0 0 0 3px rgba(8,12,22,.55);color:#f6f1e7;font-weight:500} body.touch #objective span:empty{display:none} body.touch #objective small{font-size:10.5px} body.touch #objective.new{padding-top:14px} body.touch #objective b::before{margin-top:6px} body.touch #objective.done b::before{margin-top:1px} body.touch #objective.calm span{display:none}
 body.touch #alert{position:static;justify-content:start;margin:8px 0 0 24px} body.touch #alert span{font-size:12px}
+body.touch #tail{padding:5px 9px;width:max-content;max-width:210px;position:static;transform:none;grid-template-columns:28px minmax(0,150px);justify-content:start;margin:7px 0 0 14px;gap:3px 8px} body.touch #tail:not(.on){display:none} body.touch #tail svg{width:28px;height:18px} body.touch #tail span{font-size:13.5px;text-align:left;white-space:normal}
+@media (max-width:420px){body.touch #tail{grid-template-columns:28px minmax(0,142px)}}   /* (clear of the pause button when the objective above it is one line) */
+.dtag{position:absolute;left:0;top:0;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;font:600 14px/1.15 var(--f-cond);letter-spacing:.04em;color:#f6f1e7;background:rgba(8,12,22,.66);border-radius:4px;padding:3px 7px 4px;text-align:center;will-change:transform}.dtag.on{opacity:1}.dtag.dim{opacity:.35}.dtag.bad{background:#a3271c;color:#fff}.dtag b{font-weight:700}.dtag i{font-style:normal;display:none;position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--r))}.dtag i::after{content:"";position:absolute;left:var(--e);top:-6px;border:6px solid transparent;border-right:0;border-left:9px solid currentColor;color:#f6f1e7;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}.dtag.edge i{display:block}body.touch .dtag{font-size:13px}
+@media (max-width:1000px){#tail{padding:5px 9px;width:max-content;max-width:210px;position:static;transform:none;grid-template-columns:28px minmax(0,150px);justify-content:start;margin:7px 0 0 14px;gap:3px 8px} #tail:not(.on){display:none} #tail svg{width:28px;height:18px} #tail span{font-size:13.5px;text-align:left;white-space:normal}}
 body.touch #card{bottom:auto;top:calc(var(--t) + 112px);max-width:46vw} body.touch #card b{font-size:36px;margin:5px 0 4px} body.touch #card small{font-size:12px} body.touch #card span{font-size:14px}
 body.touch #subs{width:100%;min-height:0;font-size:14px} body.touch #subs div{padding:2px 8px}
 body.touch #callout{position:static;font-size:15.5px}
+/* no room for the ring between two thumbs: the eyes stand in a row above the crosshair instead, left to right as the guards are,
+   each with a pointer going round it (straight up: ahead of you, down: behind) */
+body.touch #aware div{transform:translate(var(--x,0),-63px)} body.touch #aware svg{transform:scale(.9)} body.touch #aware b{top:-5px;transform:rotate(var(--p)) translateY(-26px)}
+@media (orientation:landscape),(max-height:660px){ body.touch #hud.noticed #objective span{display:none} }
 body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(--t) + 108px);text-align:left;font-size:14px} body.touch #speed b{font-size:34px} body.touch #speed i{width:86px;margin:4px 0 0}
 @media (orientation:landscape){ body.driving #tUse{right:calc(12px + env(safe-area-inset-right));bottom:auto;top:calc(22px + 44px*var(--k) + env(safe-area-inset-top))} }
-/* upright: the top is a small grid (map, objective, pause; then subtitles, speed and the mission's name across), the weapon
-   and the contextual button sit above the thumb's buttons, and messages show above the crosshair */
+/* upright: the top is a small grid (map, objective, pause; then subtitles, speed, messages and the mission's name across), the
+   weapon and the contextual button sit above the thumb's buttons */
 @media (orientation:portrait){
   body.touch #hud{display:grid;grid-template-columns:98px minmax(0,1fr) 44px;grid-auto-rows:max-content;align-content:start;gap:8px 10px;padding:var(--t) var(--r) 0 var(--l)}
   body.touch.use:not(.driving) #hud{padding-bottom:0}
   body.touch :is(#bl,#tl,#speed,#card){position:relative;left:auto;top:auto;width:auto;max-width:none}
   body.touch #bl{grid-area:1/1;align-self:start} body.touch #tl{grid-area:1/2} body.touch #tl::before{width:100vw;height:210px}
-  body.touch #subs{grid-area:2/1/auto/-1} body.touch #speed{grid-area:3/1/auto/-1;display:none} body.driving #speed{display:block} body.touch #card{grid-area:4/1/auto/-1}
-  body.touch #callout{position:absolute;top:auto;bottom:max(calc(372px*var(--k) + env(safe-area-inset-bottom)),calc(50% + 40px))}
+  body.touch #aware div{transform:translate(var(--x,0),-88px)}
+  body.touch #subs{grid-area:2/1/auto/-1} body.touch #speed{grid-area:3/1/auto/-1;display:none} body.driving #speed{display:block} body.touch #callout{grid-area:4/1/auto/-1} body.touch #callout:not(.on){display:none} body.touch #card{grid-area:5/1/auto/-1}
   #tWheel{right:calc(14px + env(safe-area-inset-right));top:auto;bottom:calc(250px*var(--k) + env(safe-area-inset-bottom))} #tUse{right:14px;bottom:calc(250px*var(--k) + 54px + env(safe-area-inset-bottom));max-width:calc(50vw - 34px);padding:8px 14px}
-  body.driving #tWheel{bottom:calc(196px*var(--k) + env(safe-area-inset-bottom))} body.driving #tUse{bottom:calc(196px*var(--k) + 54px + env(safe-area-inset-bottom))}
 }
 @media (orientation:portrait) and (max-height:620px){ body{--k:.84} }
 @media (max-height:345px){ body.touch #hud{gap:5px} body.touch #subs{font-size:13px} body.touch #callout{font-size:14.5px} }
@@ -338,11 +364,12 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <div id="hitmark"></div>
   <div id="dmgDir"></div>
   <div id="nades"></div>
-  <div id="aware"><b></b><svg viewBox="0 0 44 28" width="44" height="28"><defs><linearGradient id="awG" x1="0" y1="1" x2="0" y2="0"><stop id="awS1" offset="0" stop-color="#e8c547"/><stop id="awS2" offset="0" stop-color="rgba(16,22,36,.6)"/></linearGradient></defs><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z" fill="url(#awG)" stroke="#fff" stroke-width="2.2"/><circle cx="22" cy="14" r="4.4" fill="#fff"/></svg></div>
+  <div id="aware"></div>
+  <div id="heads"></div>
   <div id="objMark"><b></b><i></i><span></span></div>
   <div id="card" class="shade"><small></small><b></b><span></span></div>
   <div id="bl"><canvas id="minimap" width="172" height="172"></canvas><div id="stealthTag">Sneaking</div></div>
-  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div></div>
+  <div id="tl" class="shade"><div id="objective"><small>New objective</small><b></b><span></span></div><div id="clock" hidden> <small></small></div><div id="tail"><svg viewBox="0 0 44 28" width="34" height="22" aria-hidden="true"><path d="M3 14 Q22 -4 41 14 Q22 32 3 14 Z"/><circle cx="22" cy="14" r="5"/><path class="lid" d="M3 14 Q22 24 41 14"/></svg><i><u></u></i><span></span><em aria-hidden="true"><b></b><b></b><b></b><b></b></em></div></div>
   <div id="alert"><span></span><div class="pips"><i></i><i></i><i></i><i></i><i></i></div><div class="cool"><i></i></div></div>
   <div id="speed"><b></b><span></span><i><u></u></i></div>
   <div id="feed"></div>
@@ -383,6 +410,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <div><h1><em>A Lantern Bureau file</em><span>Agent</span><b>00X</b></h1>
   <p>Amalfi, late summer. A fixer for the Halcyon Group is laundering money through a villa above the sea. Get in, get the ledger, get out.</p></div>
   <div class="menu">
+    <p id="swapNote" hidden>The graphics are now on Low, because the game was slow on this computer. You can change that in Settings.</p>
     <button class="btn primary" id="btnGoOn" hidden></button>
     <button class="btn primary" id="btnPlay">Story missions</button>
     <button class="btn" id="btnFree">Free roam</button>
@@ -403,10 +431,11 @@ if (!window.BT_LOCKED) LoadScreen.open({
 <div class="screen" id="pause" hidden><div class="card">
   <h2>Paused</h2><div id="pObj" data-noi18n></div><div id="pHint" data-noi18n></div><div id="pGoals" class="gbox" hidden></div>
   <div class="menu">
-    <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button>
+    <button class="btn primary" id="pResume">Resume</button><button class="btn" id="pRestart">Restart from checkpoint</button><button class="btn" id="pAgain">Restart mission</button>
     <button class="btn" id="pMap">Map</button>
     <button class="btn" id="pSettings">Settings</button><button class="btn" id="pControls">Controls</button><button class="btn" id="pQuit">Quit to title</button>
   </div>
+  <div class="menu" id="pAsk" hidden><p></p><button class="btn primary" id="pNo">Go back</button><button class="btn" id="pYes"></button></div>
 </div></div>
 
 <div class="screen" id="results" hidden><div class="card" style="max-width:420px">
@@ -451,8 +480,10 @@ if (!window.BT_LOCKED) LoadScreen.open({
     <kbd>Q</kbd><span>Take cover, leave cover. In cover, aim to lean out or fire blind without aiming</span>
     <kbd>R</kbd><span>Reload. With a full magazine, hit with the gun</span>
     <kbd>T</kbd><span>Hit with whatever is in your hands</span>
-    <kbd>G</kbd><span>Throw. With a sticky charge, G again sets it off</span>
+    <kbd>G</kbd><span>Throw to where you look. Hold it to see the way first: let go to throw, R puts it away. With a sticky charge out, G sets it off</span>
     <kbd>Tab</kbd><span>Hold for the weapon wheel: point at a slice, scroll for others in it, let go to take it. Time slows</span>
+    <kbd>Scroll</kbd><span>Next weapon</span>
+    <kbd>1 to 8</kbd><span>The slices of the weapon wheel, clockwise from the top. The same number again takes the next one in that slice</span>
     <kbd>X</kbd><span>Last weapon</span>
     <kbd>B</kbd><span>Drop the weapon in your hands</span>
     <kbd>E</kbd><span>Use, pick up, or swap for the gun on the ground</span>
@@ -472,18 +503,18 @@ if (!window.BT_LOCKED) LoadScreen.open({
     <kbd>Y</kbd><span>Use, pick up, get in or out</span>
     <kbd>RB</kbd><span>Take cover, leave cover</span>
     <kbd>LB</kbd><span>Hold for the weapon wheel</span>
-    <kbd>D-pad</kbd><span>Up: last weapon. Down: throw. Left: drop. Right: first person</span>
+    <kbd>D-pad</kbd><span>Up: last weapon. Down: throw (hold it to see the way first). Left: drop. Right: first person</span>
     <kbd>Start</kbd><span>Pause. In menus, the d-pad moves, A chooses, B goes back</span>
   </div>
   <div class="ctl" data-c="touch" hidden>
     <kbd>Left thumb</kbd><span>Move: the stick appears where you touch. Push past its ring to sprint</span>
-    <kbd>Right thumb</kbd><span>Drag to look. A drag that starts on Fire or Aim looks as well</span>
+    <kbd>Right thumb</kbd><span>Drag to look. A drag that starts on Fire, Aim or Throw looks as well</span>
     <span data-ic="fire"></span><span>Fire, or strike</span>
     <span data-ic="aim"></span><span>Aim: tap on, tap off</span>
     <span data-ic="jump"></span><span>Jump, vault, climb. Dodge in a fist fight, roll while aiming and moving</span>
     <span data-ic="cover"></span><span>Take cover, leave cover</span>
     <span data-ic="sneak"></span><span>Sneak: slower and quieter. Come up behind a guard who hasn't seen you to take them down</span>
-    <span data-ic="throw"></span><span>Throw what you carry</span>
+    <span data-ic="throw"></span><span>Throw to where you look. Hold it and drag to see the way first, let go to throw</span>
     <span data-ic="melee"></span><span>Hit with whatever is in your hands</span>
     <span data-ic="reload"></span><span>Reload</span>
     <span data-ic="map"></span><span>Tap the small map for the whole one</span>
@@ -499,8 +530,8 @@ if (!window.BT_LOCKED) LoadScreen.open({
 (function () {
   if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/rocks.js', 'js/cars.js', 'js/craft.js', 'js/mapkit.js', 'js/houses.js', 'js/landmarks.js', 'js/rooms.js', 'js/roads.js', 'js/sea.js',
-    'js/far.js', 'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/jobs.js', 'js/goals.js', 'js/main.js',
+  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/searchlight.js', 'js/lamplight.js', 'js/sunmap.js', 'js/shades.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/grass.js', 'js/rocks.js', 'js/cars.js', 'js/craft.js', 'js/mapkit.js', 'js/houses.js', 'js/landmarks.js', 'js/rooms.js', 'js/roads.js', 'js/sea.js',
+    'js/far.js', 'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/aboard.js', 'js/marks.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/guards.js', 'js/pursuit.js', 'js/roadblock.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/tailbeats.js', 'js/tail.js', 'js/door.js', 'js/jobs.js', 'js/goals.js', 'js/main.js',
     '../shop/catalog/blacktie.js', '../lockerkit.js', 'locker.js'];   // the looks (README, Agent 00X's Locker)
   if (!/[?&]test\b/.test(location.search)) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'blacktie'); s.setAttribute('data-board', 'off'); }   // (play time only: no boards here, so no Ranked switch)

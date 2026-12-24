@@ -117,6 +117,87 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.187.1', title: 'Boostball: Comet, Viper and Brick get their cleaner look back', kind: 'fix',
+     cover: 'Cleaner cars', tags: ['Boostball'], items: [
+      'Comet, Viper and Brick have their smooth, rounded shapes again.',
+      'They drive and hit exactly as before.']},
+    {date: '2026-12-23', version: '2.187', title: 'Canvas Wrapped: your school year, played back', kind: 'feature',
+     items: [
+      'See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.',
+      'Find out what kind of student you are, then save a picture to share.']},
+    {date: '2026-12-23', version: '2.186.1', title: 'Trailer: ivy climbs Nassau Hall', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The trailer\'s Nassau Hall now wears the same green ivy as the Princeton you can walk around in Explore, climbing between its windows.',
+      'The trailer\'s picture on the home page is a new still, with the tiger at full gallop.']},
+    {date: '2026-12-23', version: '2.186', title: 'Deepword: a darker, sharper sea', kind: 'feature',
+     cover: 'Into darker water', tags: ['Deepword'], items: [
+      'The sea is darker and drawn in much finer pixels, with a depth ruler down the side.',
+      'Your answer stays on screen until you press Next.',
+      'No more checkmark while you type: send your answer to find out if it counts.',
+      'New art for all six creatures, and a new dive log on the results.']},
+    {date: '2026-12-23', version: '2.185.1', title: 'Trailer: the tiger gallops like a real one', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The tiger\'s run in the trailer is rebuilt from a real gallop: four paws landing one after another, a back that folds and stretches, a level head and a trailing tail.',
+      'Its paws now stay put where they land, and its fast legs blur the way they do on film.']},
+    {date: '2026-12-23', version: '2.185', title: 'Explore: ivy on Princeton\'s walls', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to Princeton', href: '/explore/princeton/'}, items: [
+      'Nassau Hall, East Pyne and four more Princeton buildings now wear the ivy they have in real life.',
+      'Visit East Pyne in autumn: its ivy turns bright red. Switch the season and the leaves change with it.',
+      'East Pyne\'s west archway is open now, so you can walk through to the courtyard.']},
+    {date: '2026-12-23', version: '2.184', title: 'Explore: walk into the Colosseum', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the Colosseum', href: '/explore/colosseum/'}, items: [
+      'Come in through one of the 80 gates and stand on the arena floor, where the gladiators stood.',
+      'Take the steel stair down into the tunnels where lions and scenery waited for their turn.',
+      'Ride the lift to the top terrace, 113 feet up, and look down on all of it.',
+      'Outside, walk under the arches of Constantine and Titus and down the old road to the Forum.',
+      'Stay until dark, when every arch lights up. 24 sights, each with its story, and a tour that flies you to all of them.']},
+    {date: '2026-12-23', version: '2.183', title: 'Explore: step inside the Taj Mahal', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the Taj Mahal', href: '/explore/taj-mahal/'}, items: [
+      'See the Taj Mahal the way it was meant to be seen: framed in the dark doorway of the Great Gate.',
+      'Climb to the marble platform and go inside, past the screen of carved marble to the two stone chests in the middle.',
+      'Find the 569 prayer mats set into the floor of the mosque, and its twin on the other side.',
+      'Cross the river to the Moonlight Garden and watch the tomb change color from dawn to dusk.',
+      '20 sights, each with its story, and a tour that flies you to all of them.']},
+    {date: '2026-12-23', version: '2.182.1', title: 'Home page: the trailer waits for you', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The trailer no longer plays by itself when you open the home page.',
+      'Find it near the bottom, under Games, and press it to watch with sound.']},
+    {date: '2026-12-23', version: '2.182', title: 'Explore: walk into the Great Pyramid', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the pyramids', href: '/explore/giza/'}, items: [
+      'Walk the plateau of Giza, with nine pyramids laid block by block and more than 600 tombs in their rows.',
+      'Go inside the Great Pyramid: squeeze up the low passage, climb the Grand Gallery and stand in the King’s Chamber.',
+      'Stand between the paws of the Sphinx and read what a prince’s dream had carved there.',
+      'Come back after dark, when floodlights come on over the stones and Cairo lights up on the horizon.',
+      'Trees in every place look better too: leaves no longer tear as you walk past.']},
+    {date: '2026-12-23', version: '2.181', title: 'Explore: climb the Eiffel Tower, girder by girder', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Climb the tower', href: '/explore/eiffel-tower/'}, items: [
+      'Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.',
+      'Find Gustave Eiffel’s own room at the very top, with him and Thomas Edison still sitting in it.',
+      'See the rooftops of Paris out to the horizon, and pick out Notre-Dame, the Arc de Triomphe and Sacré-Cœur.',
+      'Cross the Seine to the Trocadéro, where twenty water cannons fire at the tower. Then come back at sunset.']},
+    {date: '2026-12-23', version: '2.180', title: 'Explore: stand on the Statue of Liberty’s torch', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Climb the statue', href: '/explore/statue-of-liberty/'}, items: [
+      'Go up to the torch, closed to visitors since 1916, and look out over all of New York Harbor.',
+      'Stand inside the crown and look through its 25 windows.',
+      'Walk all of Liberty Island: the star fort, the museum with the first torch, and the grass on its roof.',
+      'Watch the ferries cross to Manhattan, or come back after dark when 11,000 buildings light up across the water.']},
+    {date: '2026-12-23', version: '2.179', title: 'Explore: walk the National Mall in 3D', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Walk the National Mall', href: '/explore/national-mall/'}, items: [
+      'Climb the steps of the Lincoln Memorial, go inside and stand in front of the statue.',
+      'Find 16 sights, from the Washington Monument to Einstein on his bench, or take the tour that flies you to all of them.',
+      'Visit in spring and 948 cherry trees are in blossom round the water.',
+      'Come back after dark, when the memorials are lit up and mirrored in the pool.',
+      'Sunsets at Princeton and UChicago look smoother too.']},
+    {date: '2026-12-23', version: '2.178', title: 'Intro film: a real tiger, a narrator you can hear, and music', kind: 'feature',
+     tags: ['Home page'], link: {text: 'Watch the intro', href: '/intro/'}, items: [
+      'The tiger in the intro film is now a realistic one with fur, running past Nassau Hall, through the arch and into the logo.',
+      'The film has a soundtrack: a narrator, an orchestra, wings and paws.',
+      'It plays with sound on iPhone, even with the silent switch on. Press Replay intro on the home page, or Turn sound on in the film.',
+      'It is a video now, so it plays on Chromebooks and older phones that could not draw it before.',
+      'The new cut plays once for everyone.']},
+    {date: '2026-12-23', version: '2.177.3', title: 'Boostball\'s menu is ready to click sooner', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The menu no longer freezes for up to a second while the arena gets ready behind it.']},
     {date: '2026-12-23', version: '2.177.2', title: 'Blitzline: more points, fewer interceptions', kind: 'fix',
      tags: ['Blitzline'], items: [
       'More drives end in points: short games now average about 13 points, up from 10, and fewer go to overtime.',

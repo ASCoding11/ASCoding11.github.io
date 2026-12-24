@@ -6,11 +6,13 @@
  *
  * It is a scene of its own, drawn instead of the town while it is open, so a phone never draws both.
  *
- * SIX KINDS OF WORK, all with one finger or the mouse; beside the car the same finger turns the view. Every bit is kept at once
- * (core.barn.bit), nothing can be failed and nothing runs out of time.
+ * SIX KINDS OF WORK, all with one finger or the mouse; well beside the car the same finger turns the view, but a drag that starts
+ * on the floor and goes to the car works on it from where it gets there (heading). Turned by hand, the view comes back to what is
+ * left a moment later (back). Every bit is kept at once (core.barn.bit), nothing can be failed and nothing runs out of time.
  *   clear            drag a thing off the car and let it fly; then hose off the mud (rubbing, see the next line)
  *   rust paint shine rub (paint: a coat of primer, then your color): a small 3D picture of where you have been (mask) turns one surface into the next, in the shader below.
- *                    The car has six sides; a side finishes itself once nearly all of it is done, then the car turns to the next.
+ *                    The car has six sides; a side finishes itself once nearly all of it is done, then the car turns to the nearest one
+ *                    left. Rub on without finding anything and it turns so that you see what is left (sight).
  *   dents            a ring closes on the dent: a tap in time is worth two
  *   engine bed wheels drag a part to its glowing place, then hold on each bolt and let go in the green
  *   seat             follow the dots with the needle
@@ -25,7 +27,7 @@
   // [name, what to do, what it says when done]
   var TEXT = {
     clear: ['Clear it out', 'Throw the junk off the car', 'All cleared!'], wash: ['Hose it down', 'Wash the mud off, side by side', 'All cleared!'], rust: ['Scrub off the rust', 'Rub the rust off, side by side', 'The rust is gone!'], dents: ['Knock out the dents', 'Tap when the ring meets the circle', 'Smooth as new!'],
-    engine: ['Build the engine', 'Drag a part to the glow. Hold each bolt, let go in the green', 'It has a heart again!'], prime: ['Spray the primer', 'A grey coat first, so the paint holds', 'What a colour!'], paint: ['Spray the paint', 'Pick a colour and spray every side', 'What a colour!'], bed: ['Build the bed', 'Drag a board to the glow. Hold each bolt, let go in the green', 'Ready to carry hay!'],
+    engine: ['Build the engine', 'Drag a part to the glow. Hold each bolt, let go in the green', 'It has a heart again!'], prime: ['Spray the primer', 'A gray coat first, so the paint holds', 'What a color!'], paint: ['Spray the paint', 'Pick a color and spray every side', 'What a color!'], bed: ['Build the bed', 'Drag a board to the glow. Hold each bolt, let go in the green', 'Ready to carry hay!'],
     seat: ['Sew the seat', 'Follow the dots with the needle', 'Soft and new!'], buttons: ['Button it down', 'Hold each button until it sits snug', 'Soft and new!'], wheels: ['Put it together', 'Drag a part to the glow. Hold each bolt, let go in the green', 'It stands on its own wheels!'], shine: ['Polish it', 'Rub until it gleams', 'Like a mirror!']
   };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -100,7 +102,7 @@
     var B = o.core.barn, tr = o.tr, el = o.el, R = o.renderer, q = function (id) { return document.getElementById(id); };
     var scene = null, camera, mat, carM, shell = null, U, isOpen = false, t = 0;
     var car = null, job = null, phase = '', done = [], G = null, pendingEv = null;   // car: the wreck on the stand; job: what is being done; G: that kind of work's own things
-    var cam = { az: 0.7, el: 0.3, d: 7, x: 0, y: 0.6, z: 0 }, want = { az: 0.7, el: 0.3, d: 7, x: 0, y: 0.6, z: 0 }, zoom = 1, ptr = null, held = {}, clip = { top: 0, low: 0 };
+    var cam = { az: 0.7, el: 0.3, d: 7, x: 0, y: 0.6, z: 0 }, want = { az: 0.7, el: 0.3, d: 7, x: 0, y: 0.6, z: 0 }, zoom = 1, ptr = null, held = {}, clip = { top: 0, low: 0 }, turned = false, idle = 0;
     var stage2 = false;   // the second half of a job in two: the hose after the junk, the paint after the primer
     var v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), carZ = 0, carY = 0, carYv = 0, combo = 0, soundT = 0;
 
@@ -217,7 +219,7 @@
       if (G && G.end) G.end(); G = null;
       if (!j) { phase = 'all'; return show(shown == null ? D.WRECKS.length - 1 : shown); }
       var fresh = !job || !car || job.car !== j.car; job = j; stage2 = false; done = []; for (var i = 0; i < j.bits; i++) done.push(B.isDone(i));
-      phase = j.ready ? 'work' : 'wait';
+      phase = j.ready ? 'work' : 'wait'; turned = false;
       if (fresh) putCar(); else dress();
       coat(); U.uSide.value = -1;
       for (i = 0; i < 10; i++) U.uDent.value[i].set(0, -9, 0, 0);
@@ -258,8 +260,19 @@
       if (f && dw > dh * 1.5) { k = 1 - dh * 1.5 / dw; dw = dh * 1.5; }   // too long for this screen: come closer and look at the part itself
       want.x = f ? f[0] * k : 0; want.z = carZ + (f ? f[1] * k : 0); want.y = sz.roof * 0.46 + BLOCKS * 0.6; want.d = Math.max(dw, dh) + (s * sz.W + c * sz.L) * 0.42;
     }
-    function look(x, z, el) { want.az = cam.az + near(cam.az, Math.atan2(x / (car.size.W / 2), z / (car.size.L / 2)) * 0.75 + Math.atan2(x, z) * 0.25); if (el != null) want.el = el; aim([x, z]); }
+    function facing(x, z) { return Math.atan2(x / (car.size.W / 2), z / (car.size.L / 2)) * 0.75 + Math.atan2(x, z) * 0.25; }
+    function look(x, z, el, more) { want.az = cam.az + near(cam.az, facing(x, z) + (more || 0)); if (el != null) want.el = el; aim([x, z]); }
     function next() { if (G && G.next) G.next(); }
+    function rubs() { return phase !== 'work' || !G ? null : G.hose ? G.hose() : G.missing ? G : null; }
+    // the view was turned by hand and nothing has been touched since: back to what is left to do
+    function back() { turned = false; idle = 0; var r = rubs(); if (r) r.next(true); else if (job.kind === 'seat') { want.az = cam.az + near(cam.az, 0); want.el = 0.62; aim(null, 'seat'); } else next(); }
+    /* A finger that came down beside the car: is it on its way there? x0, y0: a little back along its path. True within a finger's
+       breadth of the car's place on the screen, or when the line it draws leads there. */
+    function heading(x0, y0, x, y) {
+      var X = [1e9, -1e9], Y = [1e9, -1e9], s = car.size, m = Math.max(26, innerHeight * 0.05), t0 = 0, t1 = 1e9; [-1, 1].forEach(function (a) { [0, 1].forEach(function (b) { [-1, 1].forEach(function (c) { var p = onScreen(world(v1.set(a * s.W / 2, b * s.roof, c * s.L / 2))); X = [Math.min(X[0], p.x), Math.max(X[1], p.x)]; Y = [Math.min(Y[0], p.y), Math.max(Y[1], p.y)]; }); }); });
+      [[x, x - x0, X], [y, y - y0, Y]].forEach(function (q) { var a = q[2][0] - m, b = q[2][1] + m; if (Math.abs(q[1]) < 0.01) { if (q[0] < a || q[0] > b) t1 = -1; return; } a = (a - q[0]) / q[1]; b = (b - q[0]) / q[1]; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b)); });
+      return t0 <= t1;
+    }
     function onScreen(p) { v2.copy(p).project(camera); return { x: (v2.x + 1) / 2 * innerWidth, y: (1 - v2.y) / 2 * innerHeight, z: v2.z }; }
     function ray(x, y) { return v2.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2, 0.5).unproject(camera).sub(camera.position).normalize().clone(); }
     function hitCar(x, y) { var d = ray(x, y), c = camera.position, g = car.g.position; return car.all.ray(c.x - g.x, c.y - g.y, c.z - g.z, d.x, d.y, d.z); }
@@ -310,7 +323,7 @@
     function Paint() {
       var r = null;
       function turnTo() { var two = done.slice(0, SIDES).every(Boolean); if (r && two === stage2) return; stage2 = two; coat(); r = Rub(two ? 'paint' : 'prime', two ? SIDES : 0); if (two) { o.sfx('done'); hud(); } }
-      return { next: function () { turnTo(); r.next(); }, down: function (x, y) { return r.down(x, y); }, move: function (x, y) { r.move(x, y); }, up: function () { r.up(); }, step: function (dt) { r.step(dt); }, hose: function () { return r; } };
+      return { next: function (hand) { turnTo(); r.next(hand); }, down: function (x, y) { return r.down(x, y); }, move: function (x, y) { r.move(x, y); }, up: function () { r.up(); }, step: function (dt) { r.step(dt); }, hose: function () { return r; } };
     }
 
     // off: the number of its first bit, when it comes second in a job
@@ -324,10 +337,23 @@
         if (Math.random() < 0.7) { if (kind === 'wash') parts.add(world(p).addScaledVector(h.n, 0.08), 4, C, 2.2, 0.05, 0.7, 0.6); else if (spray) parts.add(world(p).addScaledVector(h.n, 0.18), 2, C || [colors().paint], 0.9, 0.05, 0, 0.35); else parts.add(world(p).addScaledVector(h.n, 0.05), kind === 'rust' ? 3 : 1, C, 1.6, kind === 'rust' ? 0.045 : 0.05, 0.4, 0.7); }
         return true;
       }
+      function spot(i) { var a = i / SIDES * TAU; return [Math.sin(a) * car.size.W / 2, Math.cos(a) * car.size.L * 0.36]; }
+      // how far round the corner to look so that most of what is left of side i is in sight (0: straight at it)
+      function sight(i) {
+        var m = car.spots.filter(function (q) { return q[3] === i && !(car.mask[cell(q[0], q[1], q[2])] > 110); }), s = spot(i), az = facing(s[0], s[1]), best = 0, bn = -1; if (!m.length || m.length > 70) return 0;
+        [0, -0.5, 0.5].forEach(function (d) {
+          var c = Math.cos(0.42) * want.d, x = Math.sin(az + d) * c, y = want.y - car.g.position.y + Math.sin(0.42) * want.d, z = Math.cos(az + d) * c, n = 0;
+          m.forEach(function (q) { var dx = q[0] - x, dy = q[1] - y, dz = q[2] - z, l = Math.hypot(dx, dy, dz), h = car.all.ray(x, y, z, dx / l, dy / l, dz / l); if (h && Math.hypot(h.p.x - q[0], h.p.y - q[1], h.p.z - q[2]) < r) n++; });
+          if (n > bn + 1) { bn = n; best = d; }
+        });
+        return best;
+      }
+      var got = 0, dry = 0;   // dry: seconds of rubbing that found nothing left
       return {
-        next: function () {
-          var best = -1, bd = 1e9; for (var i = 0; i < SIDES; i++) if (!done[off + i]) { var d = Math.abs(near(cam.az, i / SIDES * TAU)) + (cur >= 0 && i === (cur + 1) % SIDES ? -0.6 : 0); if (d < bd) { bd = d; best = i; } }
-          cur = best; if (cur < 0) return; U.uSide.value = cur; var a = cur / SIDES * TAU; look(Math.sin(a) * car.size.W / 2, Math.cos(a) * car.size.L * 0.36, 0.42);
+        // the side to do next: the one after the last when that is finished, else the nearest. hand: the view was turned by hand, so it only moves when no side that is left faces you
+        next: function (hand) {
+          var best = -1, bd = 1e9; for (var i = 0; i < SIDES; i++) if (!done[off + i]) { var s = spot(i), d = Math.abs(near(cam.az, facing(s[0], s[1]))) + (cur >= 0 && done[off + cur] && i === (cur + 1) % SIDES ? -0.6 : 0); if (d < bd) { bd = d; best = i; } }
+          cur = best; got = dry = 0; if (cur < 0) return; U.uSide.value = cur; if (hand === true && bd < 0.6) { prog(share(cur)); return; } var p = spot(cur); look(p[0], p[1], 0.42, sight(cur)); if (off || hand) prog(share(cur));
         },
         down: function (x, y) { on = mark(x, y); return on; },
         move: function (x, y) { if (on) mark(x, y); },
@@ -337,7 +363,9 @@
           if (dirty && (dirty += dt) > 1.12) {
             dirty = 0; for (var i = 0; i < SIDES; i++) if (!done[off + i] && share(i) >= FULL) { fillSide(i); var a = i / SIDES * TAU, p = world(v1.set(Math.sin(a) * car.size.W / 2, 0.9, Math.cos(a) * car.size.L / 2)); parts.add(p, 24, ['#ffffff', '#fff27a', '#bff0ff'], 3, 0.06, 1.5, 0.9); bit(off + i, p, tr('Side done!')); break; }
             if (phase === 'work') prog(share(cur));
+            var w = 0; for (i = 0; i < SIDES; i++) if (!done[off + i]) w += share(i); if (w > got + 0.004) { got = w; dry = 0; }
           }
+          if (on && (dry += dt) > 1.8) this.next();   // rubbing where nothing is left: show what is
         },
         missing: function () { return car.spots.filter(function (q) { return q[3] === cur && !(car.mask[cell(q[0], q[1], q[2])] > 110); }).map(function (q) { return onScreen(world(v1.set(q[0], q[1], q[2]))); }); },
         box: function () { var m = this.missing(), k = Math.tan(camera.fov * PI / 360) * 2 / innerHeight; if (!m.length) return null; var X = m.map(function (s) { return s.x; }), Y = m.map(function (s) { return s.y; }); return { x0: Math.min.apply(null, X), x1: Math.max.apply(null, X), y0: Math.min.apply(null, Y), y1: Math.max.apply(null, Y), r: r / (k * cam.d) }; }
@@ -511,11 +539,11 @@
       q('brJob').textContent = x && work ? tr(x[0]) : ''; q('brTip').textContent = x && work ? tr(x[1]) : ''; q('brDots').hidden = !work; q('brBarB').hidden = !rub; if (rub) prog(0);
       if (work && job.kind === 'engine' && left() === 1 && !done[job.bits - 1]) { q('brJob').textContent = tr('Start it up'); q('brTip').textContent = tr('Pull the cord down, three times'); }
       if (work) q('brDots').innerHTML = done.map(function (d) { return '<i' + (d ? ' class="on"' : '') + '></i>'; }).join('');
-      if (work && job.kind === 'paint' && stage2) { var l = B.look().paint; low = '<div class="brsw">' + [CAR[job.car].col].concat(D.PAINTS).map(function (p, i) { return '<button type="button" class="swatch' + (i - 1 === l ? ' on' : '') + '" data-paint="' + (i - 1) + '" style="background:' + p + '" aria-label="' + tr('Colour {n}', { n: i + 1 }) + '"></button>'; }).join('') + '</div>'; }
-      if (work && job.kind === 'seat') low = '<div class="brsw">' + D.BARN.seats.map(function (p, i) { return '<button type="button" class="swatch' + (i === B.look().seat ? ' on' : '') + '" data-seat="' + i + '" style="background:' + p + '" aria-label="' + tr('Colour {n}', { n: i + 1 }) + '"></button>'; }).join('') + '</div>';
+      if (work && job.kind === 'paint' && stage2) { var l = B.look().paint; low = '<div class="brsw">' + [CAR[job.car].col].concat(D.PAINTS).map(function (p, i) { return '<button type="button" class="swatch' + (i - 1 === l ? ' on' : '') + '" data-paint="' + (i - 1) + '" style="background:' + p + '" aria-label="' + tr('Color {n}', { n: i + 1 }) + '"></button>'; }).join('') + '</div>'; }
+      if (work && job.kind === 'seat') low = '<div class="brsw">' + D.BARN.seats.map(function (p, i) { return '<button type="button" class="swatch' + (i === B.look().seat ? ' on' : '') + '" data-seat="' + i + '" style="background:' + p + '" aria-label="' + tr('Color {n}', { n: i + 1 }) + '"></button>'; }).join('') + '</div>';
       if (phase === 'done') {
         var whole = job.job === job.of - 1, nx = B.now(); main = whole ? tr('The {c} runs again!', { c: c.name }) : tr(x[2]);
-        low = '<div class="brend"><div class="brs">' + (whole ? tr('It is in your collection now, for good.') + ' ' : '') + tr('+1% income for good') + ' · ' + tr('barn bonus {p}', { p: pct() }) + '</div><div class="acts">' + (whole ? '<button type="button" class="btn green" data-do="drive">' + tr('Drive it') + '</button>' : '') + (nx && nx.ready ? '<button type="button" class="btn gold" data-do="next">' + (whole ? tr('Next wreck') : tr('Next: {j}', { j: tr(TEXT[nx.kind][0]) })) + '</button>' : nx ? '<span class="brwait">' + tr('Next crate of parts in {t}', { t: when(B.next()) }) + '</span>' : '') + (whole || !(nx && nx.ready) ? '<button type="button" class="btn ghost" data-do="out">' + tr('Leave') + '</button>' : '') + '</div></div>';
+        low = '<div class="brend"><div class="brs">' + (whole ? tr('It is in your collection now, for good.') + ' ' + (B.paid > 0 ? '<b>+' + o.money(B.paid) + '</b> · ' : '') : '') + tr('+{p}% income for good', { p: Math.round(D.BARN.per * 100) }) + ' · ' + tr('barn bonus {p}', { p: pct() }) + '</div><div class="acts">' + (whole ? '<button type="button" class="btn green" data-do="drive">' + tr('Drive it') + '</button>' : '') + (nx && nx.ready ? '<button type="button" class="btn gold" data-do="next">' + (whole ? tr('Next wreck') : tr('Next: {j}', { j: tr(TEXT[nx.kind][0]) })) + '</button>' : nx ? '<span class="brwait">' + tr('Next crate of parts in {t}', { t: when(B.next()) }) + '</span>' : '') + (whole || !(nx && nx.ready) ? '<button type="button" class="btn ghost" data-do="out">' + tr('Leave') + '</button>' : '') + '</div></div>';
       }
       if (phase === 'wait') { main = tr('Next: {j}', { j: tr(x[0]) }); low = '<div class="brend"><div class="brs">' + tr('Next crate of parts in {t}', { t: when(B.next()) }) + '. ' + tr('Crates come every few hours, whether you play or not, and wait for you.') + '</div>' + list() + '</div>'; }
       if (phase === 'all') { main = tr('All six run again!'); low = '<div class="brend"><div class="brs">' + tr('barn bonus {p}', { p: pct() }) + '</div><div class="brls">' + D.WRECKS.map(function (w, i) { return '<button type="button" class="ok' + (i === shown ? ' on' : '') + '" data-car="' + i + '">' + CAR[w.id].name + '</button>'; }).join('') + '</div><div class="acts"><button type="button" class="btn green" data-do="drive">' + tr('Drive it') + '</button></div></div>'; }
@@ -527,13 +555,22 @@
     // ---------- fingers, mouse and keys
     var pad = q('brPad');
     pad.addEventListener('pointerdown', function (e) { e.preventDefault(); if (ptr) return; try { pad.setPointerCapture(e.pointerId); } catch (x) {} ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, turn: !(phase === 'work' && G && G.down(e.clientX, e.clientY, e.pointerType === 'touch')) }; });
-    pad.addEventListener('pointermove', function (e) { if (!ptr || e.pointerId !== ptr.id) return; if (ptr.turn) turn((e.clientX - ptr.x) * -0.008, (e.clientY - ptr.y) * 0.005); else if (G && phase === 'work') G.move(e.clientX, e.clientY); if (ptr) { ptr.x = e.clientX; ptr.y = e.clientY; } });
+    pad.addEventListener('pointermove', function (e) {
+      if (!ptr || e.pointerId !== ptr.id) return; var x = e.clientX, y = e.clientY, dx = x - ptr.x, dy = y - ptr.y;
+      if (!ptr.turn) { if (G && phase === 'work') G.move(x, y); }
+      else if (rubs()) {   // on the floor: the moment it touches the car it works, till then it only turns the view if it is not on its way there
+        if (ptr.ax == null) { ptr.ax = ptr.x; ptr.ay = ptr.y; } var n = Math.min(12, Math.ceil(Math.hypot(dx, dy) / 14)); for (var i = 1; i <= n && ptr.turn; i++) if (G.down(ptr.x + dx * i / n, ptr.y + dy * i / n)) ptr.turn = false;
+        if (!ptr.turn) G.move(x, y); else { var d = Math.hypot(x - ptr.ax, y - ptr.ay); if (d > 14 && !heading(ptr.ax, ptr.ay, x, y)) turn(dx * -0.008, dy * 0.005); if (d > 40) { ptr.ax = x - (x - ptr.ax) * 40 / d; ptr.ay = y - (y - ptr.ay) * 40 / d; } }
+      } else turn(dx * -0.008, dy * 0.005);
+      if (ptr) { ptr.x = x; ptr.y = y; }
+    });
     function up(e) { if (!ptr || e.pointerId !== ptr.id) return; var w = !ptr.turn; ptr = null; if (w && G && phase === 'work' && G.up) G.up(); }
     pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
     pad.addEventListener('wheel', function (e) { e.preventDefault(); zoom = clamp(zoom * (e.deltaY > 0 ? 1.08 : 0.92), 0.6, 1.4); }, { passive: false });
     pad.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    function turn(a, e) { want.az += a; cam.az += a; want.el = clamp(want.el + (e || 0), 0.06, 1.15); if (car && phase !== 'work') { var y = want.el; aim(null); want.el = y; } }
+    function turn(a, e) { turned = true; idle = 0; want.az += a; cam.az += a; want.el = clamp(want.el + (e || 0), 0.06, 1.15); if (car && phase !== 'work') { var y = want.el; aim(null); want.el = y; } }
     ['brL', 'brR'].forEach(function (id) { var b = q(id), s = id === 'brL' ? -1 : 1; b.addEventListener('pointerdown', function (e) { e.preventDefault(); held[id] = s; }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { b.addEventListener(n, function () { held[id] = 0; }); }); });
+    addEventListener('blur', function () { held = {}; });      // a key let go of in another window is never heard of here: the car would turn for ever
     q('brOut').addEventListener('click', function () { api.close(); });
     q('brLow').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -559,6 +596,7 @@
       key: function (k, down) { if (k === 'a' || k === 'arrowleft') held.k1 = down ? -1 : 0; else if (k === 'd' || k === 'arrowright') held.k2 = down ? 1 : 0; else if (k === 'w' || k === 'arrowup') held.up = down ? 1 : 0; else if (k === 's' || k === 'arrowdown') held.dn = down ? -1 : 0; else if (down && (k === ' ' || k === 'e' || k === 'enter')) { if (phase === 'work') { if (G.press) G.press(); } else { var b = q('brLow').querySelector('[data-do]'); if (b) act(b.dataset.do); } } },
       frame: function (dt) {
         t += dt; var h = (held.brL || 0) + (held.brR || 0) + (held.k1 || 0) + (held.k2 || 0), e = (held.up || 0) + (held.dn || 0), k = 1 - Math.exp(-dt * 5.5); if (h || e) turn(h * dt * 1.7, e * dt * 0.8);
+        if (turned && phase === 'work' && G) { idle = ptr ? 0 : idle + dt; if (idle > (rubs() ? 1.1 : 4)) back(); }
         if (car) { if (G && G.spin && phase !== 'work' && !ptr) want.az += dt * 0.35; var g = car.g.position; g.z += (carZ - g.z) * k; car.blocks.position.z = g.z; var to = raised(); carYv += ((to - carY) * 160 - carYv * 14) * Math.min(dt, 0.03); carY += carYv * Math.min(dt, 0.03); g.y = carY; car.blocks.visible = to > 0; shades[0].position.z = g.z; shades[0].scale.set(car.size.W * 1.5, car.size.L * 1.2, 1); shades[1].visible = !!G && phase !== 'all' && !!STAND[job.kind]; shades[1].scale.set(job.kind === 'seat' ? 2.4 : 1.5, 1.7, 1); }
         ['az', 'el', 'x', 'y', 'z'].forEach(function (a) { cam[a] += (want[a] - cam[a]) * k; }); cam.d += (want.d * zoom - cam.d) * k;
         var w = innerWidth, hh = innerHeight; camera.setViewOffset(w, hh, 0, Math.round(hh / 2 - (clip.top + (hh - clip.low)) / 2), w, hh);

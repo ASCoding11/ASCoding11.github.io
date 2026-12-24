@@ -1,0 +1,80 @@
+# Road Rascals
+
+`e63334287a3deaa3/roadhop/` · [All notes](../../README.md)
+
+Road Rascals (**preview, admin page only**: `window.RH_PREVIEW` at the top of its `index.html` sends anyone without
+the `roadhop:preview` flag, which the admin page's "Road Rascals (preview)" button sets, back to the Back Room
+before the game loads; localhost always opens it. While it is a preview it has no Back Room card, phone row, typed
+address or What's new entry, and loads no stats.js, elo.js or gamechat.js; `roadhop-launch.md` beside its folder has
+everything ready to paste for opening day), a road-crossing hopper for one player, two on one keyboard, or up to 8
+online (three.js r187 with its r128 layer, `../autores.js`, `../netsmooth.js`, `../elo.js`). It is our own take on
+the genre: the name, the 32 characters, the five worlds, models, sounds, words and numbers are all ours, and nothing
+copies another crossing game; the main character is Basil, a capybara with an orange on its head, and the first
+world is an autumn canal town.
+
+**Modes**: Hop (endless), Daily course, Race (first to row 60) and Last one standing against five bots (Easy,
+Normal, Hard), 2 Players (first to 3 rounds) and Online. **Files**: `core.js` (`RHCore`) is every rule with no page,
+clock or `Math.random`; `view.js` (`RHView`) draws; `models.js` (`RHModels`) and `cast.js` (`RHCast`, the
+characters) build everything from blocks in code; `sfx.js` (`RHSound`) makes the sounds and music; `net.js`
+(`RHNet`) is online play and the daily ranking; `game.js` is the loop, input, menus, missions, saves and results;
+`es.js` the Spanish.
+
+**The core.** Columns run -6 to 6, rows count up, time moves in steps of 1/120 s. Traffic is never simulated: every
+car, boat, pontoon and train is worked out from the seed and the time alone, so nobody has to send it and it can't
+drift. Decisions use only + - * / and floor, so replays come out the same in every browser. A hop takes 0.125 s
+(`HOP`) and the next press is queued while in the air; hit boxes (`PR`, `CZ`) are a little smaller than drawn. Each
+world lasts 25 rows (`WLEN`; short on purpose, so an ordinary run sees two or three) and has its own row kinds
+(`MIX`): traffic lights on Maple Row, ice you slide along in Snowdrop, quicksand on the Dusty Mile, pontoons that
+dip at Lantern Quay, moving walkways and launch pads on Orbit Nine. Difficulty is `diff(row, rules)`, which rises
+smoothly and never reaches its limit. There are two sets of numbers (`RULES` in `core.js`): 2 is the same as 1 up to
+row 10, then climbs faster (`LIFT`) with less spare room between vehicles (`TIGHT`); 1 is the first, gentler set,
+and is what `newRun`/`Course` use when not told. Each online player's node says which it can play (`v`) and the host
+starts the round on the newest one everyone has (`N.rules()`, `hs.v`), so a room with an older cached copy in it
+still shares one course; the daily course uses 2 from 24 December 2026 (`dayOpts`). Change the numbers again by
+adding a set, not by editing one. The sweeper (`PACE`, `LAG`, `sweepClock`) pushes from behind in every mode except
+Race, where being knocked out sends you back to your last safe row instead.
+
+**No impossible courses.** `node e63334287a3deaa3/roadhop/tests/core.test.mjs [courses] [first seed] [rules]` solves
+whole courses with the same search the bots use (`plan()`) and checks gaps, replays and that a course is the same
+every time; run it after any change to `core.js`. It also checks there are no dead ends: wherever you can stand on
+one row, the next has a way on (`exits()`), every ice pond has a straight line across from each place you can enter
+it (`way`), a careful player is never caught by the sweeper, and from any safe spot the next one can be reached in
+under 7 seconds going only forwards. The finish line is always on clear ground. Changing the generator or any timing
+also breaks that day's saved daily replays, so do it knowingly.
+
+**Characters** cost coins picked up in play (60 to 340); three are earned by deeds (`deed`: all five worlds, 10
+round wins, row 250). Coins can't be bought and there is no random draw: keep it that way. `start` begins runs in a
+world; `fx` changes the look or the traffic's models only (night, rain, snow, mono, bloom, disco, snack, bath,
+wobble, float, spooky, sparkle, honk), never the rules, so daily scores stay fair.
+
+**Online**: rooms `rooms/cr-<code>` (invites `#cr-<code>`, on the game's own address while it is a preview, so
+friends need the flag too), Quick match uses `cr-pub-1` to `cr-pub-4`, up to 8 people, bots (Normal) fill in except
+in party rooms. Each browser writes only its own node `players/<uid>`: `n`, `c`, `x`, `z`, `h`, `ts` for the shared
+rules, plus `ch` (character), `j` (joined), `k` (its last 7 hops with times), `v` (the newest rules it knows), `sv`
+(a shove request), `b` (best row) and, from the host, `hs` (the round: mode, seed, start time, bots, order) and `bt`
+(the bots' hops). Others are shown by replaying whole hops a moment late (`../netsmooth.js` picks how late), not by
+moving to a position. Each player's own browser decides their fate; a shove (Last one standing) is a request the
+pushed player's browser carries out. The host is whoever has been in the room longest; if they leave, the next one
+takes over the bots (`adopt()`). Rounds with another person in them are rated (`../elo.js`).
+
+**Daily course**: the seed is the UTC date. The ranking is one node each in `rooms/cr-d<YYYYMMDD>/players/<uid>`
+with `s` (rows), `ch` and `rp` (the whole run as seed and presses); every score shown is checked by playing the run
+back, and the best one can be chased as a ghost. Yesterday's own node is removed the next time that browser posts.
+
+**Coming back**: a new world on a solo run pays 10 coins (`G.bonus`); the results say how close you were to your
+best or the next world (`nearLine()`) and show the mission nearest to done (`misLine()`). Online, a race ends 2.5 s
+after the last person is home, whatever the bots are doing, and the host's "Next round" takes the whole room
+straight into the next one.
+
+**Testing**: while `RH_PREVIEW` is true, Characters has an "Unlock everything" switch (`TR` in `game.js`, saved as
+`roadhop:tester`): every character, and which world runs, bot rounds and 2 players start in. Nothing is saved or
+ranked while it is on; it goes when the game opens.
+
+**Saved in this browser**: `roadhop:save` (`v`, `coins`, `own`, `ch`, `best`, `runs`, `rows`, `worlds`, `wins`, `n`,
+`mis`, `done`, `day`, `streak`, `lastDay`, `set`, `lvl`, `mode`, `seen`), `roadhop:name`, `roadhop:posted`, keys
+under `keybinds:roadhop`.
+
+**Stats**: `max('best')`, `max('daily')`, `add('botwins')` (Normal or Hard), `add('wins')` (online with another
+person); under `navigator.webdriver` nothing is sent, and the test hook `window.__rh` exists only there.
+
+**Touch**: tap to hop, swipe to go another way, no buttons over the play area. No ads.

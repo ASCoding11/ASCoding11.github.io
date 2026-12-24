@@ -28,8 +28,8 @@
   C.guns = function (P, dt) {
     P.gunT = (P.gunT || 0) + dt; P.gunN = P.gunN || 0;
     const G = T.guns, step = 1 / (G.rate * G.count);
-    if (P.ammo <= 0) { if (P.isPlayer && !P._dry) { IW.hud.toast('Out of ammunition'); P._dry = true; } return; }
-    P._dry = false;
+    if (P.ammo <= 0) return;      // (flight.js, dry, says so)
+    if (P.isPlayer) IW.units.fought();
     const fwd = new V3(0, 0, 1).applyQuaternion(P.q), conv = P.pos.clone().addScaledVector(fwd, G.converge);
     let assistDir = null;
     if (P.isPlayer) assistDir = C.assist(P, fwd);
@@ -163,7 +163,7 @@
     fwd.multiplyScalar(R.converge).addScaledVector(side, -off).normalize();      // from under each wing in to the line of the nose, like the guns
     const m = IW.art.rocketMesh(); IW.world.world.add(m);
     rockets.push({ pos, vel: P.vel.clone().addScaledVector(fwd, R.speed), dir: fwd.clone(), t: 0, owner: P, team: P.team, mesh: m });
-    IW.audio.whoosh(pos); if (P.isPlayer) IW.mission.stats.rockets++;
+    IW.audio.whoosh(pos); if (P.isPlayer) { IW.mission.stats.rockets++; IW.units.fought(); }
   };
   function rocketStep(r, dt) { const R = T.rocket; if (r.t < R.burn) r.vel.addScaledVector(r.dir, R.boost / R.burn * dt); r.vel.y -= T.g * dt * 0.6; r.pos.addScaledVector(r.vel, dt); r.t += dt; }
   // where a rocket fired now would hit (the HUD's rocket mark): the same sums as a real one, down the line of the nose

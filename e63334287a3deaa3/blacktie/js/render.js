@@ -21,12 +21,12 @@
   var T = THREE;
 
   var Q = RP.QUALITY = {
-    // pr: pixel-ratio cap · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
-    // town (its size, how far it reaches each way in metres) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
+    // pr: pixel-ratio cap · shadow: the size of the sun's sharp shadow map close to the player · sun: the two sheets of
+    // the town's own shadows (sunmap.js; dots a side, metres to a dot) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
     // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
-    low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
-    medium: { pr: 1.25, shadow: 1024, wide: [2048, 190], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
-    high:   { pr: 1.5,  shadow: 2048, wide: [3072, 220], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
+    low:    { pr: 0.85, shadow: 0,    sun: [2048, 0.125, 1024, 1],   post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, shadow: 1024, sun: [2048, 0.125, 2048, 0.5], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  shadow: 2048, sun: [3072, 0.125, 2048, 0.5], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 },
@@ -34,12 +34,23 @@
     hurt: 0, low: 0 };        // the red edge of a hit, and how near death (0..1): hud.js sets them
 
   // ------------------------------------------------------------------ renderer
+  // ChromeOS, or little memory or few cores by the browser's own account (what it doesn't say counts as enough)
+  function weak() {
+    var n = navigator, u = n.userAgentData;
+    return /\bCrOS\b/.test(n.userAgent) || !!u && /^(Chrome OS|Chromium OS)$/.test(u.platform) || n.deviceMemory <= 4 || n.hardwareConcurrency <= 2;
+  }
+  // drawn by the processor, with no graphics card at work, or by something that won't say what it is
+  function soft(gl) {
+    var n = ''; try { var x = gl.getExtension('WEBGL_debug_renderer_info'); n = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || ''); } catch (e) {}
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n) || /^\s*(webkit webgl|mozilla)?\s*$/i.test(n);
+  }
   R.init = function (canvas) {
+    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     var name = RP.settings.quality, qm = /[?&]q=(low|medium|high)/.exec(location.search);
     if (qm) name = qm[1];
-    if (!Q[name]) name = RP.touch ? 'low' : 'medium';
+    R.auto = !Q[name];   // (never chosen)
+    if (R.auto) name = RP.touch || weak() || soft(r.getContext()) || RP.settings.autoLow ? 'low' : 'medium';
     R.qname = name; R.q = Q[name];
-    var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: false, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding;
@@ -58,17 +69,11 @@
       sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.035;
     }
     R.scene.add(sun); R.scene.add(sun.target);
-    // the shadows of the whole town: a second light that gives no light. What it draws is on layer 1
-    if (R.q.wide) {
-      var wide = R.wide = new T.DirectionalLight(0xffffff, 0), wc = wide.shadow.camera;
-      wide.castShadow = true; wide.shadow.mapSize.set(R.q.wide[0], R.q.wide[0]); wide.shadow.bias = -0.0002; wide.shadow.normalBias = 0.12;
-      wide.shadow.autoUpdate = false; wc.near = 1; wc.far = 1700; wc.layers.set(1);
-      R.scene.add(wide); R.scene.add(wide.target);
-    }
     R.hemi = new T.HemisphereLight(0xbfd8ff, 0x8a7a62, 0.55);
     R.scene.add(R.hemi);
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };   // the sky's sheen on cloth and hair (chars.js)
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);   // (turns the haze on in every material; what it looks like is sky.js's)
+    RP.SunMap.init(); RP.Shades.init();
     RP.Sky.patchFog();
     patchSun();
     RP.Sky.build();
@@ -86,6 +91,22 @@
     location.reload();
   };
 
+  // Medium that nobody chose, on a computer too slow for it (called every frame, `on` while a mission is being played):
+  // under about 40 frames a second for six seconds with autores.js already at its lowest resolution, or eight frames in a
+  // row over a quarter of a second, which autores.js leaves alone. The first seconds of play don't count, nor does one long
+  // pause. It is only remembered here: Low needs a reload, which waits for the next natural stop (Run.swap in main.js).
+  var wAvg = 16, wSlow = 0, wLong = 0, wPlay = 0;
+  R.slow = function () { return R.auto && R.qname === 'medium' && RP.settings.autoLow && !RP.settings.quality; };
+  R.watch = function (ms, on) {
+    if (!R.auto || R.qname !== 'medium' || RP.settings.quality || RP.settings.autoLow) return false;
+    if (!on || !(ms > 0)) { wAvg = 16; wSlow = wLong = wPlay = 0; return false; }
+    if ((wPlay += Math.min(ms, 1000)) < 4000) return false;
+    if (ms > 250) wLong++;
+    else { wLong = 0; wAvg += (ms - wAvg) * 0.05; wSlow = wAvg > 25 && (window.AutoRes ? AutoRes.scale : 0) < 0.55 ? wSlow + ms : Math.max(0, wSlow - ms * 0.5); }
+    if (wSlow < 6000 && wLong < 8) return false;
+    RP.settings.autoLow = true; RP.saveSettings(); return true;
+  };
+
   R.resize = function () {
     var w = window.innerWidth, h = window.innerHeight;
     if (w === R.vw && h === R.vh) return;
@@ -94,31 +115,36 @@
     R.camera.aspect = w / h; R.camera.updateProjectionMatrix();
   };
 
-  // Low draws straight to the canvas, so the final pass's curve and an average of the grades run inside every
-  // material as three's custom tone mapping: a few sums a pixel, no extra pass
+  // Low draws straight to the canvas, so the final pass's exposure, curve and grade (further down; without its glow and its contact shading) run
+  // inside every material as three's custom tone mapping. R.gradeU: [0] the shadows' tint and how much light the darks get, [1] the
+  // highlights' tint and the saturation, [2] contrast, how dark the corners are, 1 / the picture's width and height
+  R.gradeU = { value: new Float32Array(12) };
   function lowToneMapping() {
     var tm = [
+      'float toneCool = 1.0;',   // (how much blue the shadows get: that is the sky's, so sky.js takes most of it away in rooms)
+      'uniform vec4 uGrade[3];',
       'vec3 CustomToneMapping( vec3 color ) {',
-      '\tvec3 x = color * toneMappingExposure;',
-      '\tfloat l0 = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tx *= mix( 1.2, 1.0, smoothstep( 0.012, 0.09, l0 ) );',
-      '\tvec3 c = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 );',
-      '\tfloat l = dot( c, vec3( 0.2126, 0.7152, 0.0722 ) );',
-      '\tc = mix( vec3( l ), c, 1.1 );',
-      '\tc += vec3( -0.012, 0.003, 0.024 ) * ( 1.0 - smoothstep( 0.0, 0.35, l ) );',
-      '\tc *= mix( vec3( 1.0 ), vec3( 1.05, 1.0, 0.92 ), smoothstep( 0.45, 1.0, l ) );',
-      '\treturn clamp( c, 0.0, 1.0 );',
+      '\tconst vec3 L = vec3( 0.2126, 0.7152, 0.0722 );',
+      '\tvec3 x = color * ( toneMappingExposure * mix( uGrade[ 0 ].w, 1.0, smoothstep( 0.012, 0.09, dot( color, L ) ) ) );',
+      '\tx = max( mix( vec3( dot( x, L ) ), x, uGrade[ 1 ].w ), 0.0 ); float m = max( x.r, max( x.g, x.b ) );',
+      '\tvec3 c = mix( clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 ), min( x * ( ( 2.51 * m + 0.03 ) / ( m * ( 2.43 * m + 0.59 ) + 0.14 ) ), 1.0 ), 0.35 );',
+      '\tfloat l = dot( c, L );',
+      '\tc = mix( vec3( l ), c, 1.0 - 0.22 * smoothstep( 0.6, 1.0, l ) );',
+      '\tc += uGrade[ 0 ].rgb * ( toneCool * ( 1.0 - smoothstep( 0.0, 0.35, l ) ) );',
+      '\tc *= mix( vec3( 1.0 ), uGrade[ 1 ].rgb, smoothstep( 0.45, 1.0, l ) );',
+      '\tc = pow( max( c, 0.0 ), vec3( 0.4545 ) ); c = clamp( ( c - 0.5 ) * uGrade[ 2 ].x + 0.5, 0.0, 1.0 ); c = mix( c, c * c * ( 3.0 - 2.0 * c ), 0.15 );',
+      '\tc *= mix( 1.0 - uGrade[ 2 ].y, 1.0, smoothstep( 0.95, 0.25, length( gl_FragCoord.xy * uGrade[ 2 ].zw - 0.5 ) * 1.2 ) );',
+      '\treturn c * ( c * ( c * 0.305306 + 0.682171 ) + 0.012523 );',   // (back to linear: three turns it into the screen's colours next)
       '}'].join('\n');
     var tp = T.ShaderChunk.tonemapping_pars_fragment, ti = tp.indexOf('vec3 CustomToneMapping'), te = ti >= 0 ? tp.indexOf('}', ti) : -1;
     if (te > 0) { T.ShaderChunk.tonemapping_pars_fragment = tp.slice(0, ti) + tm + tp.slice(te + 1); R.renderer.toneMapping = T.CustomToneMapping; }
   }
 
   // ------------------------------------------------------------------ the sun
-  // Two shadow maps: a sharp one over a square 34 m each way round the player, drawn every frame, and a wide one over
-  // the whole neighbourhood (R.q.wide), drawn again only when the player has gone some way: without it the hillside
-  // town has no shadows and looks flat. sunShade() reads the sharp one and goes over to the wide one across its last
-  // fifth, so no line travels with you. The sun is the only light of its kind, so three's loop over them is replaced;
-  // a material may define SUN_SHADE (it has read sunShade() already) and SUN_PART, a share of the sun it works out itself (openings.js)
+  // Two shadow maps: a sharp one over a square 34 m each way round the player, drawn every frame, with everybody in it (not on Low), and the town's
+  // own, kept and never drawn twice (sunmap.js). sunShade() reads the sharp one and goes over to the other across its last fifth, so no line
+  // travels with you; what doesn't take the sharp one's shadows still stands in the town's. The sun is the only light of its kind, so three's loop over them is replaced;
+  // a material may define SUN_SHADE (it has asked sunShade() already) and SUN_PART, a share of the sun it works out itself (openings.js)
   function patchSun() {
     var SC = T.ShaderChunk, lf = SC.lights_fragment_begin, a = lf.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), b = lf.indexOf('#endif', lf.indexOf('#pragma unroll_loop_end', a)) + 6;
     SC.lights_fragment_begin = lf.slice(0, a) + [
@@ -126,26 +152,29 @@
       '\tgetDirectionalLightInfo( directionalLights[ 0 ], directLight );',
       '\t#ifdef SUN_SHADE',
       '\t\tdirectLight.color *= SUN_SHADE;',
-      '\t#elif defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
-      '\t\tif ( receiveShadow ) directLight.color *= sunShade();',
+      '\t#elif defined( USE_FOG )',
+      '\t\tdirectLight.color *= sunShade( dot( geometryNormal, viewMatrix[ 1 ].xyz ), dot( geometryNormal, directLight.direction ) );',
+      R.q.shadow ? '' : '\t\tdirectLight.color *= roomSun( roomK );',   // (the town's map is coarse: on Low the sun stays out of rooms and tunnels but for the first steps behind their doors)
       '\t#endif',
       '\t#ifdef SUN_PART',
       '\t\tdirectLight.color *= SUN_PART;',
       '\t#endif',
       '\tRE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );',
       '#endif'].join('\n') + lf.slice(b);
-    var one = function (i) { return 'getShadow( directionalShadowMap[ ' + i + ' ], directionalLightShadows[ ' + i + ' ].shadowMapSize, 1.0, directionalLightShadows[ ' + i + ' ].shadowBias, directionalLightShadows[ ' + i + ' ].shadowRadius, vDirectionalShadowCoord[ ' + i + ' ] )'; };
     SC.shadowmap_pars_fragment += [
       '',
-      '#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
-      'float sunShade() {',
-      '\tvec2 e = abs( vDirectionalShadowCoord[ 0 ].xy - 0.5 ) * 2.0; float k = smoothstep( 0.8, 1.0, max( e.x, e.y ) ), s = 1.0;',
-      '\tif ( k < 1.0 ) s = ' + one(0) + ';',
-      '\t#if NUM_DIR_LIGHT_SHADOWS > 1',
-      '\tif ( k > 0.0 ) { e = abs( vDirectionalShadowCoord[ 1 ].xy - 0.5 ) * 2.0; float f = smoothstep( 0.86, 1.0, max( e.x, e.y ) ), w = 1.0; if ( f < 1.0 ) w = ' + one(1) + '; s = mix( s, mix( w, 1.0, f ), k ); }',
-      '\t#else',
-      '\ts = mix( s, 1.0, k );',
+      '#ifdef USE_FOG',
+      '#ifndef OWN',
+      '#define OWN 0.04',
+      '#endif',
+      'float sunShade( float ny, float nd ) {',   // (how much the surface faces up, and the sun)
+      '\tfloat k = 1.0, s = 1.0;',
+      '\t#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0',
+      '\tif ( receiveShadow ) { vec2 e = abs( vDirectionalShadowCoord[ 0 ].xy - 0.5 ) * 2.0; k = smoothstep( 0.8, 1.0, max( e.x, e.y ) ); }',
+      '\tif ( k < 1.0 ) s = getShadow( directionalShadowMap[ 0 ], directionalLightShadows[ 0 ].shadowMapSize, 1.0, directionalLightShadows[ 0 ].shadowBias, directionalLightShadows[ 0 ].shadowRadius, vDirectionalShadowCoord[ 0 ] );',
       '\t#endif',
+      '\tif ( k > 0.0 ) s = mix( s, sunMap( cameraPosition + vFogDir, ny, nd ), k );',
+      R.q.shadow ? '' : '\t#ifndef NO_BODIES\n\tif ( s > 0.02 && nd > 0.0 ) s *= bodyShade( cameraPosition + vFogDir, OWN );\n\t#endif',   // (Low: whoever stands in its way, shades.js)
       '\treturn s;',
       '}',
       '#endif'].join('\n');
@@ -156,19 +185,24 @@
   // little higher than in the photograph, or everything would be in shadow) · sunCol (sRGB), sunI: its light · sky: the
   // photograph's strength · amb: how much more light it gives than it shows (a street is also lit by the houses across
   // it) · fill: how much of the sky's average light plants get · bounce: light off the ground (linear) ·
-  // lit: how many rooms have a light on (0 to 1) · haze: how bright it is against the sky · fogD: haze per metre at sea level · fogH: the height over which it thins.
+  // lit: how many rooms have a light on (0 to 1) · win: how strongly those windows and the street lamps glow · pic: which
+  // photograph, if not the one by its own name · haze: how bright it is against the sky · fogD: haze per metre at sea level · fogH: the height over which it thins.
   // Together they are set so that a grey card (18%) in the sun comes out near 165 of 255, a white wall (60%) near 235
   // and a dark leaf (6%) near 85, as in a well exposed photograph.
   // look: the final pass's grade (Midnight Ops' moods in daylight): exp exposure, lift how much the dark part of the
   // picture is raised, sat saturation, cool added to the shadows, warm multiplied into the highlights, con contrast,
   // vig vignette, bloom (its strength) and glow (how bright a thing must be, in sunlit-white-walls, to bloom)
   R.ATMOS = {
-    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.27, sky: 0.95, amb: 1.85, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
+    afternoon: { sun: [0.55, 0.66, 0.62], sunCol: '#fff0dc', sunI: 1.27, win: 0.015, sky: 0.95, amb: 1.85, fill: 0.75, bounce: [0.28, 0.235, 0.175], haze: 0.92, fogD: 0.00046, fogH: 200,
       look: { exp: 0.84, lift: 1.05, sat: 1.1, cool: [-0.004, 0.002, 0.01], warm: [1.04, 1.0, 0.95], con: 1.1, vig: 0.2, bloom: 0.1, glow: 1.6 } },
-    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffd3a4', sunI: 1.32, lit: 0.2, sky: 1, amb: 1.35, fill: 0.9, bounce: [0.20, 0.145, 0.105], haze: 1, fogD: 0.0006, fogH: 180,
+    // the square's: the sun still clears the houses on its west side, so the paving lies half in sun, half in shade, and
+    // the cathedral and its steps are lit (with golden's low sun the whole square was one even grey)
+    late: { pic: 'golden', sun: [-0.75, 0.6, 0.2], sunCol: '#ffdcb4', sunI: 1.32, lit: 0.1, win: 0.12, sky: 1, amb: 1.4, fill: 0.85, bounce: [0.23, 0.18, 0.13], haze: 1, fogD: 0.0006, fogH: 180,
+      look: { exp: 0.92, lift: 1.1, sat: 1.07, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.94], con: 1.1, vig: 0.23, bloom: 0.11, glow: 1.55 } },
+    golden: { sun: [-0.62, 0.23, 0.56], sunCol: '#ffd3a4', sunI: 1.32, lit: 0.2, win: 0.3, sky: 1, amb: 1.35, fill: 0.9, bounce: [0.20, 0.145, 0.105], haze: 1, fogD: 0.0006, fogH: 180,
       look: { exp: 0.96, lift: 1.12, sat: 1.06, cool: [-0.005, 0.003, 0.013], warm: [1.05, 1.0, 0.94], con: 1.09, vig: 0.24, bloom: 0.12, glow: 1.5 } },
     // dusk: the sun almost in the sea in the west, warm and low, the shade a soft violet blue
-    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
+    dusk: { sun: [-0.74, 0.18, 0.44], sunCol: '#ffb780', sunI: 1.1, lit: 1, win: 1, sky: 0.8, amb: 1.3, fill: 0.95, bounce: [0.12, 0.095, 0.085], haze: 0.6, fogD: 0.00058, fogH: 180,
       look: { exp: 1.26, lift: 1.18, sat: 1.05, cool: [-0.006, 0.002, 0.018], warm: [1.06, 1.0, 0.91], con: 1.08, vig: 0.34, bloom: 0.16, glow: 1.35 } }
   };
 
@@ -177,8 +211,9 @@
     var a = R.atmos = R.ATMOS[name]; R.atmosName = name;
     R.sunDir.set(a.sun[0], a.sun[1], a.sun[2]).normalize();
     R.sun.color.copy(RP.col(a.sunCol)); R.sun.intensity = a.sunI;
-    RP.Sky.set(name, a);
-    R.renderer.toneMappingExposure = a.look.exp * 0.8;   // (Low: with no shadows everything stands in full sun)
+    RP.Sky.set(a.pic || name, a);
+    R.renderer.toneMappingExposure = a.look.exp; var g = R.gradeU.value, L = a.look;
+    g.set(L.cool, 0); g[3] = L.lift; g.set(L.warm, 4); g[7] = L.sat; g[8] = L.con; g[9] = L.vig;
     if (R.post) R.post.look(a.look);
     if (RP.Open) RP.Open.U.uLit.value = a.lit || 0;
     if (RP.Sea) RP.Sea.atmos();
@@ -196,29 +231,9 @@
     } else s.target.position.copy(p);
     s.position.copy(s.target.position).addScaledVector(D, 120);
     s.target.updateMatrixWorld();
-    if (R.wide) wideSun(p);
+    RP.SunMap.follow(p);
     RP.Sky.dome.position.copy(R.camera.position);
   };
-
-  // The wide map stays where it is until the player is 45 m from its middle (or the time of day changes). Seen from a low
-  // sun level ground is foreshortened, so the map is less tall than wide, with room for the hills (they reach about 150 m)
-  var _wp = new T.Vector3(1e9, 0, 0), _wd = new T.Vector3(), _wm = new T.Vector3();
-  function wideSun(p) {
-    var D = R.sunDir, w = R.wide, dx = p.x - _wp.x, dz = p.z - _wp.z;
-    if (dx * dx + dz * dz < 2025 && _wd.equals(D)) return;
-    _wp.copy(p); _wd.copy(D);
-    var X = R.q.wide[1], Y = X * D.y + 85 * Math.sqrt(1 - D.y * D.y), c = w.shadow.camera, sx = 2 * X / R.q.wide[0], sy = 2 * Y / R.q.wide[0];
-    c.left = -X; c.right = X; c.top = Y; c.bottom = -Y; c.updateProjectionMatrix();
-    _wm.copy(p); _wm.y += 45;
-    _ax.set(-D.z, 0, D.x).normalize(); _ay.crossVectors(D, _ax).normalize();
-    var a = Math.round(_wm.dot(_ax) / sx) * sx, b = Math.round(_wm.dot(_ay) / sy) * sy;
-    w.target.position.copy(_ax).multiplyScalar(a).addScaledVector(_ay, b).addScaledVector(D, _wm.dot(D));
-    w.position.copy(w.target.position).addScaledVector(D, 800);
-    w.target.updateMatrixWorld();
-    if (RP.B.wideSun) RP.B.wideSun(_ax, _ay, a, b, X, Y);
-    if (RP.Flora.wideSun) RP.Flora.wideSun(_ax, _ay, a, b, X, Y);
-    w.shadow.needsUpdate = true; R.wideDraws = (R.wideDraws || 0) + 1;
-  }
 
   // ------------------------------------------------------------------ the HDR frame path (Medium, High)
   var VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
@@ -385,12 +400,13 @@
   var _bs = new T.Vector2();
   R.draw = function (dt) {
     var r = R.renderer, P = R.post;
+    RP.SunMap.draw(dt); RP.Shades.frame();
     r.info.reset();
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);
-    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) P.fin.uniforms.uExp.value = eye; else r.toneMappingExposure = eye * 0.8;
-    if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
+    var eye = R.atmos ? R.atmos.look.exp * (1 + 0.55 * RP.Sky.inside) : 1; if (P) { P.fin.uniforms.uExp.value = eye; if (R.atmos) P.fin.uniforms.uCool.value.fromArray(R.atmos.look.cool).multiplyScalar(1 - 0.75 * RP.Sky.within); } else r.toneMappingExposure = eye;
+    if (!P) { r.getDrawingBufferSize(_bs); R.gradeU.value[10] = 1 / _bs.x; R.gradeU.value[11] = 1 / _bs.y; r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
       // ../autores.js changes the drawing size by itself when frames drop: the targets follow it
       var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0);

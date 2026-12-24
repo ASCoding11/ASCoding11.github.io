@@ -7,22 +7,28 @@ note on its own part; this page is the map of them, the rules that are easy to b
 
 | File | What it makes |
 |---|---|
-| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the three times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
+| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sharp shadows round the player, contact shading, the final grade |
 | `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
+| `js/sunmap.js` | the shadows the town, the land, the plants and everything parked throw, on all three qualities |
+| `js/shades.js` | the shadows of people, cars and launches, worked out without drawing: on land on Low, on water on all three |
+| `js/lamplight.js` | the light of every lamp, chandelier and candle at the villa after sunset, on all three qualities |
 | `js/scans.js` | loads the scanned surfaces (`assets/tex/`) |
 | `js/maptex.js` | the town's one material: every wall, floor, sign and cloth is a line in its table (`def`) |
 | `js/landmat.js` | the land's one material: ground, cliffs, beaches, paving, loose rock |
 | `js/build.js` | merges boxes, quads and shapes into chunks and streams them; draws the land at three distances |
 | `js/openings.js` | windows, doors and shops, all drawn by one shader, with real frames and shutters near by |
 | `js/flora.js` | every plant, four levels of detail each |
+| `js/grass.js` | real blades of grass on lawns and meadows near the camera, on all three qualities |
 | `js/rocks.js` | scanned rock faces and boulders set into the slopes |
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
 | `js/houses.js`, `js/landmarks.js`, `js/rooms.js`, `js/roads.js` | houses; cathedral, church, tower, fountains; the villa inside and out; roads, walls, terraces, tunnels, the bridge |
-| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), pools |
+| `js/sea.js` | the sea, its swell (`S.height`, `S.ride`), boats' wakes (`S.wake`), the rings and froth of a splash (`S.ring`), pools, the net of light on the bottom |
 | `js/maps/amalfi.js` | the map itself: heights, roads, pads, and what stands where |
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
 | `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
+| `js/marks.js` | tyre marks on the road (and dents in cars) |
+| `js/searchlight.js` | the helicopter's light at dusk: a moving light in every lit material, its beam and its glare |
 
 ## Rules that are easy to break
 
@@ -46,10 +52,24 @@ whole map there, and `pickLow` in `build.js` draws only the 32 m pieces of it th
 things to use plainer shapes. They may change shapes only: a builder must use up the same random numbers at every quality, and boxes that
 stop people stay as they are, or the town would differ from one quality to the next. `tests/draw-check.js whole` checks that nothing goes missing.
 
+**What hides the most is drawn first,** so that what it hides is never coloured in: the depth of the ground within 48 m (no colour, `depthOnly` in
+`build.js`), the walls, nearest first, scanned rocks (the kind with the nearest one first), then everything else, and the sky in what is left
+(`renderOrder` -4, -3, -2 to -1, 0, 0.5). It takes about 45% off the time of a picture in the test browser, on every quality, and changes nothing in it.
+A cut-out or half see-through surface can't go first: it has to know what is behind it. Something solid and new that hides a lot belongs in class `shell`.
+
 **Collision is separate from what is drawn.** `B.box(…, { collide })`, `W.addBox` and the heightfield are all that people, cars and
-bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover. Plants never
+bullets touch. `ramp` slopes a box's top, `deck: true` lets the path grid walk on it, `cover: true` offers it as cover
+(a hiding place every 1.3 m along each side somebody can stand at). A floor laid over a hollow, such as a porch or a terrace on a slope, needs
+`deck: true`: the grid takes the land for the floor wherever the floor is more than 0.45 m above it, and closes the place to guards. The top of
+a hedge (`kind: 'hedge'`) is never a floor. Plants never
 collide; trunks, pots and big boulders have boxes of their own. `K.steps` are laid on the land and walked on as land; where such a flight stands
 clear of it, `K.holdSteps` (run at the end) gives it a sloping box to walk on.
+
+**The path grid** has a cell to the metre. A way goes from cell to cell only where the real mover gets across (`edgeOk`), slantwise only
+round an open corner or where the slant itself has been walked (`slantOk`), and straightened only along such cells (`walkLine`); a walker makes for
+the next point of his way once that is open from where he stands (`W.passed`). It keeps off the brink of a drop where there is room beside
+it (`rim`) and off parked cars (`markCars`). Two things still trip people, so build without them: a gap of more than a few centimetres between a flight and
+its landing (`W.tread` spans a small one), and a hollow beside a flight that one can step into but not out of.
 
 ## The land
 
@@ -79,6 +99,11 @@ its own level, `K.holdRoads` builds what carries it (a floor to walk and drive o
 edge and at its height, never at its middle; `rows` keeps the line its houses stand along and `was` the heights they were laid out by. `K.bridge`, `K.tunnel`, `K.roadside` (signs, posts, kilometre stones)
 and `K.terraces` (the lemon farm's dry-stone walls, following the hill's own contours) are called from the map.
 
+Stairs: `K.sinkLand` lowers the land under a flight, and the points beside it go down too. Once everything stands, and before the wild scrub is
+sown, `K.verges` closes the slots that leaves between the steps and the houses with a sloping pavement, and `K.landings` lays a slab
+behind a top step that would end in a dip and a tread on the outside of a bend; `K.apron` is the same along a round square. They work from what stands there, so
+a new flight gets them by itself. New floors of any kind belong at that point too: laid earlier, they change the ground the plants are placed by.
+
 A house dug into the hill can have a street on both sides: `back: true` gives its other front shops and a door too, at the level of the
 ground there (the three tall houses over the coast road's start).
 
@@ -89,26 +114,67 @@ leaves, lit as part of the whole crown and darker the deeper they sit. `K.tree` 
 noted and then placed by `K.plantWild`: one that would stand in paving becomes a tree in a kerbed bed, a pot against a wall, or
 nothing. Ivy and bougainvillea are noted by `K.climbers` and grown at the very end, cut back round every window and door.
 
+Grass needs no placing: `RP.Grass.build` runs last and puts blades wherever the land's own pictures say lawn or meadow, in the same colours, so where
+the blades stop the ground carries on. A floor keeps them off if it is a box, a ramp, a ribbon or `K.pave`; anything drawn on
+the ground by other means will have blades coming through it. People press them down (`feet`). How many, how far and how wide: `SIZE`.
+
 ## Light
 
-One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
-gone 45 m or the time of day changes (layer 1 is what goes into it; layer 2 holds simple stand-ins that only throw shadows). The shade is lit
-by the sky's own picture. Inside rooms and tunnels (`K.room` notes them) that light is cut down and lamps take over. Haze takes the
-sky's colour in the direction looked along, from sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
-Contact shading (Medium and High) darkens corners and the ground under things. Low has none of this: no shadows, no contact shading,
-no final pass.
+Afternoon, `late`, `golden` and `dusk` (the villa, the only mission with `night: true`) are entries of `R.ATMOS`; `late` borrows the golden
+sky and stands the sun higher, so the square isn't all in shade. The shade is lit by the sky's own picture. Inside rooms and tunnels (`K.room` notes
+them) that light is cut down, the shadows lose the sky's blue, and lamps take over. Haze takes the sky's colour in the direction looked along, from
+sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
+
+**The sun's shadows** come from three places:
+
+- What stands still (`js/sunmap.js`; all three qualities). Neither the sun nor the town moves, so these shadows are drawn once and kept: two sheets,
+  a fine one for about 100 m round the player and a coarse one out to 400 m or more, that say how high the highest thing on each ray of the sun
+  stands. As the player goes along, one small square a picture is drawn at the edge; a mission's start, a jump or another time of day draws them all
+  at once. Walls, roofs and furniture (the classes 'shell' and 'detail'), tunnels, land, rocks and plants are in it by themselves (`B.casters`,
+  `F.casters`), and so are parked cars and boats (`C.casters`; the swell rocks a boat too little to show). Nothing that moves is, so something that is
+  there in one step of a mission and gone in the next must not be built into the map.
+- A sharp map round the player (Medium and High, 34 m each way), drawn for every picture, with people and cars in it as well. It goes over into the
+  kept one across its last fifth.
+- Whoever and whatever moves, where nothing draws them into a map (`js/shades.js`): on Low, and on water on all three. A person is a dozen rods from joint
+  to joint, a car up to three boxes, and every pixel near them asks whether one stands between it and the sun. The nearest eight within 32 m whose
+  shadow can be in the picture have one. It costs no draw calls, but time for every pixel, so a material that is on screen in many layers
+  can leave it out (`#define NO_BODIES`). Everybody also has a faint soft patch under them.
+
+**Low has Medium's colours.** It has no final pass, but the exposure, the curve and the tints of that pass run inside every material instead
+(`R.gradeU` and `lowToneMapping` in `render.js`; a material of one's own takes them as `uGrade`). What it lacks is contact shading, which on Medium and
+High darkens corners and the ground under things, and bloom. Where that made a place far too bright, its corners are painted darker for Low (`B.lite` in
+`K.steps` and `K.greatStair`; lawns in `landmat.js` and `grass.js`). Compare the two when you build something with deep corners.
+
+The sun is switched off inside rooms and tunnels, but for the first steps behind a door (`roomSun` in `sky.js`; Low only, the others have the sharp map).
+
+**Lamps after sunset** (`js/lamplight.js`; only `night: true` missions, only inside `RP.map.lit`). Each lamp is lit at every pixel from where it
+hangs; what stands in its way, and the light that comes back off walls and ceilings, is worked out once, behind the loading screen, on a grid of
+half a metre. It costs no draw calls and no shadow maps, and Low gets the same light. To add a lamp, call `K.light(x, y, z, kind, how strong)` in
+its builder (`LP.KINDS` lists the kinds). What to know:
+
+- Walls keep their lamplight in because they run along the grid's own lines (whole and half metres); a wall that crosses a cell leaks into it.
+- At most 36 lamps get a light of their own, and four at any one place; the rest (the candles on the party's tables) only add to the soft light.
+- The sharp map is drawn from the faces turned away from the sun, so a hollow building needs faces inside its walls (`core` in `maps/amalfi.js`), or the
+  low sun shines in along the ceiling and down the corners. A wall's hidden ends are left out (`noEnds` in `B.box`): seen exactly edge-on they
+  showed through the plaster in front of them as a thin line. Two linings that meet at an outside corner need something over the joint.
+- `tests/dusk-check.js lamps` checks that the rooms are lit, that the garden is dark and that nothing shines through a wall.
 
 ## Places gameplay leans on
 
 - **Villa Calcara:** the house stands at x -182..-158, z 18..36, floor 24, storeys 3.6 m; the roof terrace's slab is at 31.5 (the
   marksman). The garden falls to about 20 m; its north wall is 2.2 m high over the lemon terrace and can be climbed, with the service gate
-  at x -172.6..-169.4. The first step counts you in above 19.5 m.
+  at x -172.6..-169.4. The first step counts you in above 19.5 m. The front gate stands in the east wall at x -138; behind it `K.forecourt`
+  lays the cobbled yard with the pine in its bed and the booth.
 - **Cathedral square:** the great stair's side walls and end piers are cover with sloping tops. The porch floor starts at the top step
-  (x 26.5): anything higher than 0.42 m there stops people.
+  (x 26.5): anything higher than 0.42 m there stops people. A wall and balustrades close its north edge and the end of its south one
+  (one could step off there and walk down under the slab). The square's cover (boxes, flower troughs, planters, urns on the stair)
+  stands where the three fights were measured; move a piece and measure again.
 - **The harbour and the far pier:** the launch lies at (30.2, 52) and (1361.9, 40), beside a gap in the railing; `V.near` boards a boat
   from up to 2.6 m above it.
-- **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8).
-- **The driving line** (`RP.map.driveLine`) is the coast road's own points: traffic, chasers and jobs follow it.
+- **Second town:** the last leg of the chase goes on foot from the square (1458, -56) down the stair lane whose head is at (1452.4, -49.8),
+  across the church square and the beach to the far pier: the stone troughs, the boats hauled out and the freight there are its cover.
+- **The driving line** (`RP.map.driveLine`) is the coast road's own points: traffic, the pursuit and jobs follow it. The chase's road
+  blocks stand at about (599, 21) and (1316, -80), 587 m and 1380 m along it, and its helicopter waits beyond the tunnels.
 
 ## What it costs
 
@@ -116,12 +182,16 @@ Measured in this repo's test browser (software drawing, so only counts are meani
 
 | | Low | Medium | High |
 |---|---|---|---|
-| draw calls | 140 | 320 | 355 |
-| triangles | 300,000 | 1.57 million | 2.13 million |
+| draw calls | 140 | 310 | 370 |
+| triangles | 307,000 | 2.0 million | 3.0 million |
 | scenery downloaded | 1.6 MB | 5.0 MB | 11.5 MB |
 
+The first start of the villa also works out its lamplight, once a page: about 0.7 s in that browser.
+
 Low has a budget, about 115 draw calls and 285,000 triangles for most views, and `tests/draw-check.js` holds it to that. Run it after adding
-anything to the map.
+anything to the map. The squares of the sun's shadows come on top: at most one a picture, 27 calls and 60,000 triangles at the worst on Low along
+the coast road (34 and 156,000 on Medium), and most pictures need none. `tests/sun-check.js` holds them to that, and checks that whatever something
+solid stands in front of is in the shade, and that people's and cars' shadows on Low have the shape their own triangles would throw.
 
 ## Making the assets again
 

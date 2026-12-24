@@ -45,7 +45,7 @@
     const box = $('msgs'), d = document.createElement('div');
     d.textContent = text; if (tone) d.className = tone;
     box.prepend(d);
-    while (box.children.length > 4) box.lastChild.remove();
+    while (box.children.length > 2) box.lastChild.remove();      // (two at a time: more is a wall of words)
     const ms = secs ? secs * 1000 : tone === 'bad' ? 5200 : 3200;
     setTimeout(() => { d.style.opacity = 0; }, ms);
     setTimeout(() => d.remove(), ms + 600);
@@ -144,12 +144,21 @@
   }
 
   const LOOK = { sunberry: 'yellow-orange berries, by bushes', duskberry: 'dark violet berries, by bushes', redcap: 'red cap with white spots, under trees', browncap: 'plain brown cap, under trees', marshbulb: 'white bulb with green shoots, at the water', thornfruit: 'green and spiky, among rocks' };
+  // the kinds of contender (match.js: KINDS): their name, and what the logbook says of one once you have met it
+  const KIND = UI.KIND = {
+    lurker: ['Lurker', 'waits in a thick bush for someone to walk by. Go round big bushes, or strike first.'],
+    hunter: ['Hunter', 'goes after people by day and rests by night. Keep out of sight until dark.'],
+    keeper: ['Crate keeper', 'heads for every supply crate and stays beside it. Get there first, or come well armed.'],
+    wader: ['Wader', 'keeps to the edge of the water. Run away from the pond and they let you go.']
+  };
+  const whoHtml = M => '<h3>' + L('Contenders') + '</h3>' + M.KINDS.map(k => '<p>' + (M.met[k] ? '<b>' + L(KIND[k][0]) + '</b>: ' + L(KIND[k][1]) : '<b>?</b> ' + L('A kind you have not met yet.')) + '</p>').join('');
   let logAt = -1;
   UI.logScroll = function (px) { const e = $('logbook').querySelector('.pg'); if (e) e.scrollTop += px; };
   function renderLog() {
     const M = HK.Match, p = UI.logPage;
     let h = '';
     if (p === 0) {
+      if (M.mine) M.mine.read = true;      // (entity.js: eatKey)
       h = '<h3>' + L('What you can forage') + '</h3><p class="new">' + L('Which ones are deadly changes every match. Look here each time.') + '</p>';
       for (const t of HK.FORAGE) {
         const tox = M.toxic[t] || 0;
@@ -160,10 +169,11 @@
       h = '<h3>' + L('Always safe') + '</h3><p class="new">' + L('Safe wild food mends you a little. So does sleep, unless your stomach is empty.') + '</p>' + row('apple', 'Wild apple', 'under oaks') + row('ration', 'Dried ration', 'from the stone ring and caches') + row('meat', 'Raw meat', 'from deer, boar and wolves') +
         '<h3 style="margin-top:10px">' + L('If you eat the wrong thing') + '</h3>' + row('cure', 'Charcoal root', 'cures poison. Deadly food kills in about a quarter of a minute without it.') + row('bandage', 'Bandage', 'mends wounds, not poison.');
     } else if (p === 2) {
-      h = '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
+      if (M.wild != null) h += whoHtml(M);
+      h += '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
         '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.', '<b>Deer</b> run. Their meat is worth the arrow.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else if (p === 4) {
-      h = '<h3>' + L('Dangers of the forest') + '</h3>' + ['<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
+      h = '<h3>' + L('Dangers of the forest') + '</h3>' + (M.wild != null ? '<p class="new">' + L('This match the wild side is the {dir}: most dangers strike there, and supply crates land there. The other side is quieter, with less to find.', { dir: L(HK.Arena.dirName(M.wild)) }) + '</p>' : '') + ['<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',
@@ -258,6 +268,13 @@
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(6.5, -7); ctx.lineTo(0, -3.5); ctx.lineTo(-6.5, -7); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
     }
+    // the wild side of the ring: its edge drawn thick, and named
+    if (M.wild != null && z && z.nr > 14) {
+      const a = Math.PI / 2 - M.wild, R = z.nr / W.SIZE * S, X = px(z.nx), Z = px(z.nz);
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,155,80,.9)'; ctx.beginPath(); ctx.arc(X, Z, R, a - 1.1, a + 1.1); ctx.stroke();
+      ctx.font = '700 13px "Barlow Condensed", sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)';
+      const tx = clamp(X + Math.cos(a) * (R - 26), 34, S - 34), ty = clamp(Z + Math.sin(a) * (R - 14), 30, S - 8); ctx.strokeText(L('wild side'), tx, ty); ctx.fillStyle = '#ffb27a'; ctx.fillText(L('wild side'), tx, ty);
+    }
     ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 15px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', S / 2, 16);
   }
   UI.toggleMap = function (on) {
@@ -270,12 +287,12 @@
   };
 
   // ------------------------------------------------------------------ screens
-  const recLine = () => { const o = HK.record(); return o.m ? L('Matches: {m} · Wins: {w} · Best place: {b}', { m: o.m, w: o.w, b: o.b }) : ''; };
+  const recLine = () => { const o = HK.record(); return o.m ? L(o.b ? 'Matches: {m} · Wins: {w} · Best place: {b}' : 'Matches: {m} · Wins: {w}', { m: o.m, w: o.w, b: o.b }) : ''; };      // (no best place yet: nothing was done in any of them)
   // your name with the title you wear (goals.js)
   const titled = name => { const t = HK.Goals.title(); return t ? L('{name}, {title}', { name, title: t }) : ''; };
   const recHtml = name => { const t = titled(name), r = recLine(); return (t ? '<b>' + esc(t) + '</b>' + (r ? '<br>' : '') : '') + esc(r); };
   function drawRec() {
-    $('rec').innerHTML = recHtml(HK.settings.name || L('Contender')); $('rec').hidden = !$('rec').textContent;
+    $('rec').innerHTML = recHtml(HK.settings.name || L('You')); $('rec').hidden = !$('rec').textContent;
     const l = HK.Goals.state(); $('goalSum').textContent = L('Goals: {n} of {of}', { n: l.filter(g => g.done).length, of: l.length });
     $('goals').innerHTML = l.map(g => '<li' + (g.done ? ' class="done"' : '') + '><span>' + esc(L(g.say)) + '</span>' + (g.done ? '<button class="btn" data-goal="' + g.id + '" aria-pressed="' + g.worn + '">' + esc(L(g.worn ? 'Worn' : 'Wear')) + '</button>' : '<em>' + g.n + ' / ' + g.of + '</em>') + '<small>' + esc(L('Title: {title}', { title: L(g.title) })) + '</small></li>').join('');
   }
@@ -303,11 +320,15 @@
   // something you need to know when you find yourself back in the lobby (net.js)
   UI.lobbyWarn = function (text) { UI.lobbyMsg = text; $('lobbyErr').textContent = text ? L(text) : ''; };
   UI.end = function (title, line, canWatch) {
+    const pl = HK.Match.placed ? HK.Match.placed.p : 0, n = HK.Match.chars.length;
+    $('end').className = $('end').className.replace(/ ?\bp[123]\b/g, '') + (pl >= 1 && pl <= 3 && n > 3 ? ' p' + pl : '');      // (the first three: gold, silver, bronze)
     $('endTitle').textContent = title; $('endLine').textContent = line;
-    $('btnWatch').hidden = !canWatch;
+    $('btnWatch').hidden = !canWatch; UI.endButtons();
     $('endSum').innerHTML = summary();
     UI.show('end');
   };
+  // (no Play again for whoever runs a match the others are still in: net.js)
+  UI.endButtons = () => { $('btnAgain').hidden = HK.Match.mode === 'online' && HK.Net.mustStay(); };
   // The end screen's account of the match: your own numbers, then everyone in the order they finished (the last one
   // standing first), each with how they went out, when, and how many they felled. Built from M.log (match.js), which
   // every browser fills from the same deaths, so online it reads the same for everyone.
@@ -320,11 +341,11 @@
     const cell = (v, k) => '<div><b>' + esc(v) + '</b><span>' + esc(L(k)) + '</span></div>';
     let h = '<div class="me">' + cell(mmss(t), 'Time') + cell(me.kills, 'Felled') + cell(s.hits, 'Hits') + cell(s.blocks, 'Blocks') + cell(s.parries, 'Parries') + cell(dist, 'Distance') + cell(s.ate, 'Meals') + '</div>';
     for (const id of HK.Goals.fresh) { const g = HK.Goals.LIST.find(q => q.id === id); h += '<p class="rec goal"><b>' + esc(L('Goal reached: {goal}', { goal: L(g.say) })) + '</b><br>' + esc(L('Your new title: {title}', { title: L(g.title) })) + '</p>'; }
-    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + recHtml(me.name) + '</p>';
+    if (recLine()) h += '<p class="rec">' + (M.placed && M.placed.best ? '<b>' + esc(L('Your best place yet!')) + '</b> ' : '') + recHtml(HK.settings.name || L('You')) + '</p>';
     const row = (place, c, text, when, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><em>' + place + '</em><i style="background:#' + ('000000' + (c.color >>> 0).toString(16)).slice(-6) + '"></i><span>' + esc(text) + tag(c.isLocal ? HK.Goals.title() : HK.Goals.titleOf(c.title)) + '</span><time>' + when + '</time><small>' + (c.kills || 0) + '</small></li>';
     const rows = [], w = over && M.winner ? M.byId(M.winner) : null;
-    if (w) rows.push(row(1, w, L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
-    if (!over) for (const c of standing(M)) rows.push(row('–', c, L('{name} is still standing', { name: c.name }), '', c === me ? 'you' : ''));
+    if (w) rows.push(row(1, w, w === me ? L('You walked out') : L('{name} walked out', { name: w.name }), mmss(M.endAt), 'win' + (w === me ? ' you' : '')));
+    if (!over) for (const c of standing(M)) rows.push(row('–', c, c === me ? L('You are still standing') : L('{name} is still standing', { name: c.name }), '', c === me ? 'you' : ''));
     for (const e of M.log.slice().sort((a, b) => a.place - b.place)) rows.push(row(e.place, M.byId(e.id) || e, e.say(), mmss(e.t), e.id === me.id ? 'you' : ''));
     for (const c of M.chars) if (!c.present && c !== w && !M.log.some(e => e.id === c.id)) rows.push(row('–', c, L('{name} left the match', { name: c.name }), '', ''));
     return h + '<div class="h"><span>' + esc(L('How it went')) + '</span><span>' + esc(L('kills')) + '</span></div><ol>' + rows.join('') + '</ol>';
@@ -358,6 +379,11 @@
     });
     $('watch').innerHTML = h + '</ol><p>' + esc(L(HK.isTouch ? 'Tap a name to follow them' : 'Click to switch, or press their number')) + '</p>';
   }
+  // (the same words in the title that comes up as something is let loose and in the line at the top: HK.Arena.where)
+  const WHERE = { in: 'you are in it', path: 'in its path', high: 'on high ground', clear: 'out of its path' };
+  // (each part of the line stays whole when it takes two rows)
+  const parts = s => s.split(' · ').map((q, i, l) => '<span>' + esc(q) + (i < l.length - 1 ? ' ·' : '') + '</span>').join(' ');
+  let wayT = 0, way = null;
   UI.update = function (dt, me, camYaw, view) {
     const M = HK.Match;
     if (bigT > 0 && !(HK.Game.paused && M.mode !== 'online')) { bigT -= dt; if (bigT <= 0) { $('big').innerHTML = ''; document.body.classList.remove('banner'); } }
@@ -395,26 +421,25 @@
     let gf = null;
     if (hz) {
       const d = HK.Arena.DEF[hz.kind], dist = Math.hypot(hz.x - hp.x, hz.z - hp.z), secs = Math.ceil(hz.ts - tn);
-      const inside = hz.kind !== 'pack' && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === hz;
+      const w = HK.Arena.where(hz, hp.x, hp.z, tn);
       const far = L('{m} m {dir}', { m: Math.round(Math.max(0, dist - (hz.kind === 'pack' ? 0 : hz.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(hz.x - hp.x, hz.z - hp.z))) });
-      // a stampede: in the lane of a group still to come (and how long until it gets here), or out of the way
-      const eta = hz.kind === 'herd' ? HK.Arena.herdAt(hz, hp.x, hp.z, tn) : null;
-      if (hz.kind === 'herd' && (eta != null || dist < hz.r)) set('hazLine', 'text', L(d.name) + ' · ' + (eta != null ? L('in its path') + (eta > 0.5 ? ' · ' + Math.ceil(eta) + ' s' : '') : L('out of its path') + (secs > 0 ? ' · ' + secs + ' s' : '')));
-      else set('hazLine', 'text', L(d.name) + (hz.kind === 'pack' ? (secs > 0 ? ' · ' + far + ' · ' + secs + ' s' : ' · ' + L('on the hunt')) : inside ? ' · ' + L('you are in it') + (secs > 0 ? ' · ' + secs + ' s' : '') : ' · ' + (hz.kind === 'flood' && dist < hz.r ? L('on high ground') : far) + (secs > 0 ? ' · ' + secs + ' s' : '')));
-      set('hazLine', 'cls', inside || eta != null ? 'bad' : '');
+      // (in the way of a stampede: how long until it gets here; of a fire: how far off the flames are)
+      const wait = w.k === 'path' && w.s != null ? (w.s > 0.5 ? ' · ' + Math.ceil(w.s) + ' s' : '') : w.k === 'path' && secs <= 0 ? ' · ' + L('flames {m} m off', { m: Math.max(5, Math.round(w.m / 5) * 5) }) : secs > 0 ? ' · ' + secs + ' s' : '';
+      set('hazLine', 'html', parts(L(d.name) + ' · ' + (hz.kind === 'pack' && secs <= 0 ? L('on the hunt') : WHERE[w.k] ? L(WHERE[w.k]) : far) + wait));
+      set('hazLine', 'cls', w.k === 'in' || w.k === 'path' ? 'bad' : '');
     } else if ((gf = M.phase === 'play' ? HK.Arena.gift(hp.x, hp.z, tn) : null)) {
       const secs = Math.ceil(gf.ts - tn), under = secs > 0 && HK.Arena.unsafe(hp.x, hp.z, tn, 0) === gf;
       const far = L('{m} m {dir}', { m: Math.round(Math.hypot(gf.x - hp.x, gf.z - hp.z) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(gf.x - hp.x, gf.z - hp.z))) });
-      set('hazLine', 'text', L('Supply crate') + ' · ' + (under ? L('right above you') : far) + (secs > 0 ? ' · ' + secs + ' s' : ' · ' + L('landed')));
+      set('hazLine', 'html', parts(L('Supply crate') + ' · ' + (under ? L('right above you') : far) + (secs > 0 ? ' · ' + secs + ' s' : ' · ' + L('landed'))));
       set('hazLine', 'cls', under ? 'bad' : 'good');
-    } else set('hazLine', 'text', '');
+    } else set('hazLine', 'html', '');
     // compass
     if (!cmp) {
       cmp = [];
       const box = $('compass');
       for (const c of COMPASS) { const s = document.createElement('span'); s.dataset.en = c[0]; if (c[2]) s.className = 'cd'; box.appendChild(s); cmp.push({ el: s, a: c[1] }); }
       const mk = document.createElement('span'); mk.className = 'mk'; mk.dataset.en = '◆ ring'; box.appendChild(mk); cmp.ring = mk;
-      const zn = document.createElement('span'); zn.className = 'mk zn'; zn.dataset.en = '● safe'; box.appendChild(zn); cmp.zone = zn;
+      const zn = document.createElement('span'); zn.className = 'mk zn'; zn.dataset.en = '● no fog'; box.appendChild(zn); cmp.zone = zn;
       const hm = document.createElement('span'); hm.className = 'mk hz'; hm.dataset.en = '▲ danger'; box.appendChild(hm); cmp.haz = hm;
       const gm = document.createElement('span'); gm.className = 'mk gf'; gm.dataset.en = '■ crate'; box.appendChild(gm); cmp.gift = gm;
       cmp.label = () => { for (const e of box.children) e.textContent = L(e.dataset.en); };
@@ -425,7 +450,9 @@
     for (const c of cmp) place(c.el, c.a);
     const p = view || me.pos;
     place(cmp.ring, Math.atan2(-p.x, -p.z), Math.hypot(p.x, p.z) > 40);
-    if (z) place(cmp.zone, Math.atan2(z.nx - p.x, z.nz - p.z), z.nr < 290 && Math.hypot(z.nx - p.x, z.nz - p.z) > z.nr * 0.6);
+    // (where there will be no fog, and that is all it says: round anything on the way there, or not at all if there is no way round)
+    if ((wayT -= dt) <= 0 && z) { wayT = 0.5; way = HK.Arena.wayRound(p.x, p.z, z.nx, z.nz, tn); }
+    if (z) place(cmp.zone, way || 0, way != null && z.nr < 290 && Math.hypot(z.nx - p.x, z.nz - p.z) > z.nr * 0.6);
     place(cmp.haz, hz ? Math.atan2(hz.x - p.x, hz.z - p.z) : 0, !!hz && Math.hypot(hz.x - p.x, hz.z - p.z) > (hz.kind === 'pack' ? 6 : hz.r * 0.5));
     const gc = M.phase === 'play' ? HK.Arena.gift(p.x, p.z, tn) : null;
     place(cmp.gift, gc ? Math.atan2(gc.x - p.x, gc.z - p.z) : 0, !!gc && Math.hypot(gc.x - p.x, gc.z - p.z) > 8);
@@ -442,9 +469,10 @@
     if (me.sickT > 0) st += chip('Sick');
     if (me.hunger <= 0) st += chip('Starving'); else if (me.hunger < 15) st += chip('Hungry');
     if (me.rest <= 0) st += chip('Exhausted', true); else if (me.rest < T.TIRED_AT) st += chip('Tired', true);
-    if (me.riposteT > 0) st += chip('Opening!', true);
     if (me.concealed) st += chip('Hidden', true);
     set('status', 'html', st);
+    // after a parry: the moment to strike back, under the aiming dot, with the time left running out
+    const op = me.alive && me.riposteT > 0; set('open', 'op', op ? 1 : 0); if (op) $('open').lastChild.firstChild.style.width = clamp(me.riposteT / 1.1, 0, 1) * 100 + '%';
     // bow draw
     set('drawbar', 'op', me.act.type === 'draw' ? 1 : 0);
     if (me.act.type === 'draw') $('drawbar').firstChild.style.width = (me.drawK * 100) + '%';
@@ -452,7 +480,7 @@
     const v = me.alive ? Math.max(UI.hurtK || 0, me.hp < 35 ? (35 - me.hp) / 60 : 0) : 0.22;
     UI.hurtK = Math.max(0, (UI.hurtK || 0) - dt * 1.4);
     $('vig').style.opacity = v.toFixed(2);
-    if (me.sleeping) set('sleepT', 'text', L('Rest {n}% · move to get up', { n: Math.round(me.rest) }));
+    if (me.sleeping) set('sleepT', 'text', me.rest >= 100 ? L(HK.isTouch ? 'Fully rested. Move to get up.' : 'Fully rested. Press any move key to get up.') : L('Rest {n}% · move to get up', { n: Math.round(me.rest) }));
   };
   // a red arc round the reticle on the side a hit came from (angle: 0 ahead, + to the left)
   UI.dmgDir = function (angle) {
@@ -490,9 +518,31 @@
       }
     }
   }
+  // Fingers or mouse, whichever was used last (core.js: HK.isTouch)
+  let touchOn = false, touchAt = -1e9;
+  UI.setTouch = function (on) {
+    HK.isTouch = on; document.body.classList.toggle('touch', on);
+    if (on && !touchOn) { touchOn = true; initTouch(); }
+    if (!on) { TC.mx = TC.mz = TC.lx = TC.ly = 0; for (const k in TC) if (typeof TC[k] === 'boolean') TC[k] = false; for (const e of document.querySelectorAll('#touch .tb.on')) e.classList.remove('on'); }
+    $('touch').hidden = !on || !!UI.screen;
+    $('sAssist').checked = HK.settings.assist || on; $('sAssist').disabled = on;
+    drawKeys(); fitTouch(); if (HK.Game.howtoDraw) HK.Game.howtoDraw();
+    if (on && document.pointerLockElement) document.exitPointerLock();
+  };
+  function watchPointer() {
+    if (HK.canTouch) window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { touchAt = performance.now(); if (!HK.isTouch) UI.setTouch(true); } }, true);
+    if (HK.canTouch && HK.hasMouse) for (const t of ['pointermove', 'pointerdown']) window.addEventListener(t, e => {
+      if (HK.isTouch && e.pointerType === 'mouse' && performance.now() - touchAt > 800 && (t === 'pointerdown' || Math.abs(e.movementX) + Math.abs(e.movementY) > 2)) UI.setTouch(false);
+    }, true);
+  }
+  function drawKeys() {
+    const keys = HK.isTouch
+      ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the forest and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
+      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['← → ↑ ↓', 'in the logbook: turn the page, read on'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
+    $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
+  }
   function initTouch() {
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitTouch);
-    document.body.classList.add('touch');
     const stick = $('stick'), nub = stick.firstElementChild;
     let sid = null;
     const sMove = e => {
@@ -533,9 +583,19 @@
     hold('tSleep', () => { TC.sleep = true; });
     hold('tThrow', () => { TC.throwIt = true; });
     hold('tPack', () => UI.togglePack());
-    hold('tMenu', () => {}, () => HK.Game.pause(true));           // (as the finger lifts, so it isn't still down on the screen that opens)
+    // (the tap that opens the menu ends with a click on whatever lies under the finger by then: Resume, on a short phone with the
+    // settings open, which shut it again at once)
+    let shutUp = 0;
+    window.addEventListener('click', e => { if (performance.now() - shutUp < 400) { shutUp = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+    window.addEventListener('pointerdown', () => { shutUp = 0; }, true);
+    hold('tMenu', () => {}, () => { shutUp = performance.now(); HK.Game.pause(true); });           // (as the finger lifts, so it isn't still down on the screen that opens)
     hold('tLog', () => UI.toggleLog());
     hold('tMap', () => UI.toggleMap());
+    // a tap anywhere on the map, or on its cross, shuts it: on an upright phone it lies over the Map button. (Only a tap that
+    // began on it: the one that opened it ends with a click on whatever is under the finger by then, and that is the map.)
+    let onMap = false;
+    $('map').addEventListener('pointerdown', () => { onMap = true; });
+    $('map').addEventListener('click', () => { if (onMap) UI.toggleMap(false); onMap = false; });
     const tog = (id, key) => { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); TC[key] = !TC[key]; b.classList.toggle('on', TC[key]); }); };
     tog('tRun', 'run'); tog('tCr', 'crouch');
   }
@@ -584,7 +644,7 @@
   }
 
   // the line under Graphics when Auto has moved a slow computer to Fast (main.js: G.watchFrames)
-  UI.qualNote = () => { $('sQualNote').hidden = !(HK.settings.quality === 'auto' && HK.settings.autoFast && !HK.isTouch); };
+  UI.qualNote = () => { $('sQualNote').hidden = !(HK.settings.quality === 'auto' && HK.settings.autoFast && !HK.phone); };
 
   // ------------------------------------------------------------------ set-up
   UI.init = function () {
@@ -607,10 +667,6 @@
       $(id).value = HK.BOT_SKILL[s.bots] ? s.bots : 'normal';
       $(id).addEventListener('change', e => { s.bots = e.target.value; $('sDiff').value = $('sDiff2').value = s.bots; HK.saveSettings(); });
     }
-    const keys = HK.isTouch
-      ? [['Left stick', 'move'], ['Drag the right side', 'look and aim'], ['Hit', 'swing (hold for a heavy cut, or to draw the bow)'], ['Block', 'raise your guard (with a bow: aim)'], ['Use', 'pick up, climb a tree'], ['Belt', 'tap a slot to hold what is in it'], ['Log', 'the logbook: what is safe to eat'], ['Map', 'the forest and the fog wall'], ['Pack', 'your backpack (drop things from here)']]
-      : [['W A S D', 'move'], ['W W', 'tap W twice and keep it held to sprint'], ['Mouse', 'look and aim'], ['Click', 'swing. Hold it through the windup for a heavy cut. With a bow: hold to draw, let go to shoot'], ['F', 'heavy cut'], ['Shift', 'hold to raise your guard (or hold the right button). With a bow: aim'], ['C', 'crouch'], ['Space', 'jump'], ['E', 'pick up, climb a tree'], ['1 2 3 4', 'hold what is in that belt slot (or scroll)'], ['Q / G', 'drop / throw what you hold'], ['R', 'eat'], ['L', 'logbook: what is safe to eat'], ['← → ↑ ↓', 'in the logbook: turn the page, read on'], ['M', 'map'], ['Tab', 'backpack'], ['Z', 'sleep'], ['Esc', 'pause']];
-    $('keysList').innerHTML = keys.map(k => '<b>' + k[0] + '</b><span>' + k[1] + '</span>').join('');
     const click = (id, fn) => $(id).addEventListener('click', () => { HK.Sfx.unlock(); HK.Sfx.play('ui'); fn(); });
     const myName = () => { s.name = $('name').value.trim().slice(0, 14); HK.saveSettings(); return s.name || 'Contender'; };
     click('btnSolo', () => G.startSolo(myName()));
@@ -638,7 +694,7 @@
     $('packBelt').addEventListener('click', packClick); $('packBag').addEventListener('click', packClick);
     $('logbook').addEventListener('click', e => { if (e.target.id === 'logPrev') UI.logFlip(-1); else if (e.target.id === 'logNext') UI.logFlip(1); else if (e.target.id === 'logShut') UI.toggleLog(false); });
     $('belt').addEventListener('pointerdown', e => { const el = e.target.closest('.slot'); const me = HK.Match.me; if (el && me && me.alive) { me.select(+el.dataset.i); e.preventDefault(); } });
-    if (HK.isTouch) initTouch();
+    watchPointer(); UI.setTouch(HK.isTouch);
     // what the game tells us
     $('watch').addEventListener('pointerdown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); HK.Sfx.play('ui'); UI.watchPick(+li.dataset.i); } });
     HK.on('msg', UI.msg);
@@ -652,18 +708,20 @@
     });
     HK.on('nostam', () => { const b = document.querySelector('#vitals .bar.st'); b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); });
     HK.on('kill', name => UI.big('<small>' + esc(L('You felled {name}', { name })) + '</small>', 2.5));
-    HK.on('sleep', on => { $('sleep').classList.toggle('on', on); });
-    HK.on('go', () => { UI.big(L('GO'), 1.2); });
+    HK.on('sleep', on => { $('sleep').classList.toggle('on', on); document.body.classList.toggle('asleep', on); });
+    HK.on('go', () => { UI.big(L('GO') + (HK.Match.wild != null ? '<small>' + esc(L('Wild side: {dir}. Dangers and crates.', { dir: L(HK.Arena.dirName(HK.Match.wild)) })) + '</small>' : ''), HK.Match.wild != null ? 4 : 1.2); });
+    HK.on('met', (k, c) => UI.msg(L('{name} is a {kind}. The logbook says more.', { name: c.name, kind: L(KIND[k][0]) }), '', 5));
+    HK.on('hurry', () => { const M = HK.Match; UI.big('<small>' + esc(L('Only {n} left. The fog is hurrying!', { n: M.aliveCount() })) + '</small>', 3); });
     // something has been let loose (arena.js): what, and where it is from you
     HK.on('arena', e => {
       const M = HK.Match, me = M.me, d = HK.Arena.DEF[e.kind];
       if (!me || M.phase !== 'play') return;
       const s = me.alive ? me : (M.byId(M.spec) || me), dist = Math.hypot(e.x - s.pos.x, e.z - s.pos.z), pack = e.kind === 'pack';
-      const where = !pack && dist < e.r ? L('right on top of you') : L('{m} m to the {dir}', { m: Math.round(Math.max(0, dist - (pack || d.gift ? 0 : e.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z))) });
+      const w = HK.Arena.where(e, s.pos.x, s.pos.z, M.time()), where = WHERE[w.k] ? L(WHERE[w.k]) : L('{m} m to the {dir}', { m: Math.round(Math.max(0, dist - (pack || d.gift ? 0 : e.r)) / 5) * 5, dir: L(HK.Arena.dirName(Math.atan2(e.x - s.pos.x, e.z - s.pos.z))) });
       UI.big('<span class="az' + (d.gift ? ' gift' : '') + '">' + L(d.name) + '</span><small>' + where + '</small>', 3.6);
       if (me.alive && dist < e.r + (pack ? 70 : d.gift ? 160 : 45)) UI.msg(L(d.tip), d.gift ? 'good' : 'bad');
     });
-    HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); UI.logPage = 0; });
+    HK.on('matchStart', () => { beltSig = ''; cache = {}; $('hazLine').textContent = ''; UI.toggleMap(false); $('feed').innerHTML = ''; $('msgs').innerHTML = ''; $('sleep').classList.remove('on'); document.body.classList.remove('asleep'); UI.logPage = 0; });
     // the preview page (a hosted copy outside the site) can't reach the game database: solo only there
     if (window.HK_PREVIEW) { $('onlineBox').hidden = true; $('btnSite').hidden = true; $('draftNote').hidden = false; $('draftNote').textContent = L('Playable preview: you against 11 bots. Online rooms run from the real site, not from this preview page.'); }
     // English / Spanish switched (lang.js): redo what this file put together itself (fixed page text switches by itself)

@@ -39,6 +39,30 @@
   U.alive = tag => U.targets.filter(e => e.alive && e.tag === tag).length;
   U.byTag = tag => U.targets.filter(e => e.tag === tag);
 
+  /* A raid: everything that comes in one attack, its bombers and their fighters (U.newRaid; a wave from two sides is one raid). It is
+     `met` while you are up: in the air, with a hand on the controls (U.meet). But flying is not fighting: when two raids with bombers in a row have gone by
+     without a shot from you near any of theirs (mission.flags.quiet, U.fought), the next is met only once you fire or hit one of its aircraft,
+     so circling over the field wins nothing either.
+     Until then nobody does your job for you, on any difficulty: its bombers take careful aim, their hits on our ships count half as much again,
+     and our guns and your wingmen wound them but turn back one bomber in four, no more, and finish nobody (AIPlane.damage, attacker).
+     A raid you have met can still get through, and then it costs you: its bombers aim just as well, but all of them together take no more than
+     `cost`, a share of what they attack (TUNING.ai.raidCost), and each bomber that never drops takes its part of that with it (toll).
+     They are there to be stopped: they hold their course, one hit hard by you lets its bombs go into the sea and turns back (TUNING.ai.turn), and
+     when that is the one in front (lead(), marked on the HUD) while none has dropped yet, another gives up with it.
+     Your side follows your lead there too: until you have hit one of its bombers yourself (yours) they turn back one in four at most.
+     n: its bombers; dropped: how many of them got their load away; over: the mission has
+     done with it (hud.js then marks those flying home no more). hits: how many of its bombs and torpedoes did harm; paid: how many of those that dropped were
+     shot down for it (both only for the words: a raid is not "beaten off" in the moment its torpedo goes in, nor has one whose bombers all fell got away with it). coming(): bombers still on the way in with their load; falling(): bombs
+     and torpedoes of theirs not down yet; stopped(): at least half of its bombers never got to drop. */
+  U.newRaid = function () {
+    const r = { met: false, fought: false, n: 0, turned: 0, dropped: 0, over: false, yours: false, gun: A.raidGun[IW.mission.diff], cost: A.raidCost, spent: 0, hits: 0, paid: 0, leader: null }, own = L => L.filter(b => b.owner && b.owner.raid === r).length;
+    r.coming = () => U.planes.filter(e => e.raid === r && e.alive && e.role !== 'fighter' && e.st !== 'egress'); r.lead = () => { const L = r.coming(); return r.leader && L.includes(r.leader) ? r.leader : r.leader = L[0] || null; }; r.falling = () => own(IW.combat.bombs) + own(IW.combat.torps); r.stopped = () => r.dropped * 2 <= r.n; r.end = () => { r.over = true; if (!r.fought && r.n) IW.mission.flags.quiet = (IW.mission.flags.quiet || 0) + 1; }; return r;
+  };
+  // what a hit by one of a raid's bombers takes off e: no more than the raid still has to give. whole: the health of all it is after
+  const toll = (e, from, a, whole) => { const r = from && from.raid; if (!r) return a; if (r.met) { a = Math.max(0, Math.min(a, e.hp, r.cost * whole * r.dropped / r.n - r.spent)); r.spent += a; } if (a > whole * 0.004) r.hits++; return a; };
+  U.meet = function () { if (P.grounded || !P.alive || P.hands > 20 || IW.mission.flags.quiet >= 2) return; for (const e of U.planes) if (e.raid) e.raid.met = true; };
+  U.fought = function () { if (P.grounded || !U.planes.some(e => e.team === 'red' && e.alive && e.pos.distanceTo(P.pos) < A.shot)) return; IW.mission.flags.quiet = 0; for (const e of U.planes) if (e.raid && !e.raid.over) e.raid.met = e.raid.fought = true; };
+
   // ================================================================ aircraft
   const SPHERES = { fighter: [[0, 0, 0, 1.8], [3.6, 0, 0.4, 1.5], [-3.6, 0, 0.4, 1.5], [0, 0, -3.8, 1.3]], raider: [[0, 0, 0, 1.8], [3.4, 0, 0.4, 1.5], [-3.4, 0, 0.4, 1.5], [0, 0, -3.6, 1.3]],
     bomber: [[0, 0, 2, 2.6], [0, 0, -3, 2.2], [6, 0.2, 0.6, 2.4], [-6, 0.2, 0.6, 2.4], [0, 0.4, -7, 1.8]], heron: [[0, 0, 2, 2.5], [0, 0, -3, 2.1], [6, 0.8, 0.6, 2.3], [-6, 0.8, 0.6, 2.3], [0, 0.4, -7, 1.7]],
@@ -49,10 +73,10 @@
       this.kind = o.kind || (this.team === 'blue' ? 'fighter' : 'raider');
       this.isPlane = true; this.alive = true; this.falling = false;
       this.big = this.kind === 'bomber' || this.kind === 'heron'; this.jet = this.kind === 'jet' || this.kind === 'ejet'; this.sk = this.jet ? 1.5 : 1;      // sk: a jet does everything half as fast again
-      this.pos = o.pos.clone(); this.dir = (o.dir || new V3(0, 0, 1)).clone().normalize(); this.speed = o.speed || (this.role === 'fighter' ? A.fighterSpeed : A.bomberSpeed);
+      this.pos = o.pos.clone(); this.dir = (o.dir || new V3(0, 0, 1)).clone().normalize(); this.speed = o.speed || (this.role === 'fighter' ? A.fighterSpeed : o.raid ? A.raidSpeed : A.bomberSpeed);
       this.vel = this.dir.clone().multiplyScalar(this.speed); this.bank = 0; this.q = new Q(); this.prev = this.pos.clone(); this.prevQ = new Q();
       this.maxHp = this.hp = this.role === 'drone' ? 22 : (this.role === 'fighter' || this.role === 'ferry' ? A.fighterHp : this.role === 'bomber' ? A.bomberHp : this.role === 'torpedo' ? A.torpHp : A.diveHp) * this.hpK;
-      if (this.role === 'drone') this.speed = this.droneSpeed || 85;
+      if (this.role === 'drone' || this.role === 'scout') this.speed = this.droneSpeed || 85;
       this.radius = this.big ? 12 : 8;
       this.model = IW.art.plane(this.kind, this.team, false); IW.world.world.add(this.model.root);
       this.st = 'cruise'; this.stT = 0; this.tgt = null; this.retarget = Math.random(); this.burst = 0; this.pause = Math.random(); this.gunN = 0; this.smokeT = 0;
@@ -72,8 +96,15 @@
       if (!this.alive || this.role === 'drone' && !(from && from.isPlayer)) return;      // the target drones are yours to hit
       // where the smoke trail starts (visual only): the first hit's spot in the aircraft's own frame, else the engine
       if (!this.smokeAt) this.smokeAt = point ? point.clone().sub(this.pos).applyQuaternion(tq.copy(this.q).invert()).clampLength(0, this.big ? 7 : 4) : new V3(0, 0, 3);
+      if (this.raid && from && from.isPlayer) { this.raid.met = this.raid.fought = true; if (this.role !== 'fighter') this.raid.yours = true; IW.mission.flags.quiet = 0; }
+      const own = this.raid && !(this.raid.met && (this.raid.yours || this.role === 'fighter')) && this.team === 'red' && from ? this.raid : null;
       if (this.tough && from && !from.isPlayer) a *= this.tough;      // tough: how much of the AI's fire an escorted aircraft feels (so an escort lasts minutes, not seconds)
       if (this.team === 'red' && from && from.isPlane) a *= !from.isPlayer ? diff().hitWing : this.role === 'fighter' ? diff().hitYou : 1;
+      // a raid you have not met, or a bomber of one you have not hit yet: this one is badly hit, but it flies on (unless it is the one in four that turns back)
+      if (own && !this.turned && this.hp - a <= this.maxHp * A.lame) {
+        if (this.role === 'fighter' || own.turned >= Math.round(own.n / 4)) { this.hp = Math.min(this.hp, this.maxHp * A.lame + 1); this.lastHit = from; return; }
+        own.turned++; this.turned = true;
+      }
       // the finish is yours: on Recruit and Regular whatever anyone else does to an enemy aircraft stops short of killing it.
       // It is lame then: out of the fight, slow and smoking, and they leave it to you (lameStep)
       if (this.team === 'red' && from && !from.isPlayer && IW.mission.diff < 2) {
@@ -84,9 +115,14 @@
           IW.emit('lame', this, from); return; }
       }
       this.hp -= a; this.lastHit = from; if (this.role === 'fighter' && Math.random() < 0.08 * a && this.st !== 'evade' && !this.lame) this.evade();
+      const led = this.raid && this.payload > 0 && !this.dropped && !this.raid.dropped && this.raid.lead() === this;
       if (this.hp <= 0) this.die(from);
+      else if (this.raid && from && from.isPlayer && this.payload > 0 && !this.dropped && this.hp < this.maxHp * A.turn) this.turnBack();
+      if (led && this.raid.yours && (!this.alive || !this.payload)) { const w = this.raid.coming().sort((x, y) => x.pos.distanceTo(this.pos) - y.pos.distanceTo(this.pos))[0]; if (w) w.turnBack(); }
     }
+    turnBack() { this.payload = 0; this.st = 'egress'; this.stT = 0; IW.emit('turnedBack', this); }      // its bombs go into the sea, and it makes for home
     die(from) {
+      if (this.dropped && this.raid) this.raid.paid++;
       this.alive = false; this.falling = true; this.fallT = 0; this.spin = (Math.random() < 0.5 ? -1 : 1) * (1.5 + Math.random() * 2);
       IW.fx.explode(this.pos, this.big ? 1.4 : 0.9, 'air');
       IW.fx.debris(this.pos, this.vel, this.big ? 7 : 4, this.big ? 1.2 : 0.8, 'air');
@@ -106,7 +142,7 @@
       this.stT += dt; this.retarget -= dt;
       const R = this.role;
       let want = null, speed = R === 'fighter' ? A.fighterSpeed : R === 'torpedo' ? A.torpSpeed : A.bomberSpeed;
-      if (R === 'drone') { const c = this.home, to = this.pos.clone().sub(c); to.y = 0; const r = to.length() || 1; const tang = new V3(-to.z, 0, to.x).multiplyScalar(1 / r); want = tang.addScaledVector(to, -(r - this.ring) / r / 300).normalize(); want.y = IW.clamp((this.alt - this.pos.y) / 200, -0.2, 0.2); want.normalize(); speed = this.droneSpeed || 85; }
+      if (R === 'drone' || R === 'scout') { if (this.quit) { if (this.pos.distanceTo(P.pos) > 6500) this.gone = true; return [this.quit.clone().setY(IW.clamp((900 - this.pos.y) / 700, -0.1, 0.3)).normalize(), 130]; } const c = this.home, to = this.pos.clone().sub(c); to.y = 0; const r = to.length() || 1; const tang = new V3(-to.z, 0, to.x).multiplyScalar(1 / r); want = tang.addScaledVector(to, -(r - this.ring) / r / 300).normalize(); want.y = IW.clamp((this.alt - this.pos.y) / 200, -0.2, 0.2); want.normalize(); speed = this.droneSpeed || 85; }
       else if (R === 'ferry') {
         // a flight being delivered: it flies its route (points with heights) and does nothing else; at the last point it has
         // arrived, or, given a runway (landOn), it lands there (landStep)
@@ -126,15 +162,16 @@
     }
     evade() { this.st = 'evade'; this.stT = 0; this.evDur = 2.2 + Math.random() * 2; const s = Math.random() < 0.5 ? 1 : -1; this.evAxis = new V3().crossVectors(this.dir, UPW).normalize().multiplyScalar(s).add(new V3(0, Math.random() - 0.4, 0)).normalize(); }
     pickTarget() {
+      if (this.sent) { if (this.sent.alive && !this.sent.safe && this.sent.pos.distanceTo(this.pos) > 1500) { this.tgt = this.sent; this.wait = false; this.retarget = 1; return; } this.sent = null; }      // on his way to meet somebody far off (M.behind)
       let best = null, bd = this.team === 'blue' ? 5200 : 6500; this.wait = false;
       // only so many fighters press home on you at once (TUNING.diff.onYou); the rest take your wingmen, or circle and wait
-      const full = this.team === 'red' && U.planes.filter(e => e !== this && e.alive && e.team === 'red' && e.role === 'fighter' && e.tgt === P && !e.wait).length >= diff().onYou;
+      const full = this.team === 'red' && U.planes.filter(e => e !== this && e.alive && e.team === 'red' && e.role === 'fighter' && e.tgt === P && !e.wait && !(e.sent && e.pos.distanceTo(P.pos) > 2600)).length >= diff().onYou;      // (one who is still on his way to you holds nobody else off)
       // your wingmen cover you (Recruit, Regular): fighters first, and only near you, so what they cripple is in your reach. They
       // leave you only for a bomber about to reach its target, for whoever is after an aircraft you are escorting, or while
       // you are on the deck
       const cover = this.leader === P && P.alive && !P.safe && !P.grounded && IW.mission.diff < 2;
       for (const e of U.planes) {
-        if (!e.alive || e.team === this.team || e.safe || e.lame) continue;
+        if (!e.alive || e.team === this.team || e.safe || e.lame || e.role === 'scout') continue;      // (a scout is yours to catch)
         let d = e.pos.distanceTo(this.pos);
         if (cover) {
           const t = e.role !== 'fighter' && e.st !== 'egress' && e.target && (e.target.pos || e.target), close = t && Math.hypot(t.x - e.pos.x, t.z - e.pos.z) < 4000 || e.tgt && IW.mission.wards.includes(e.tgt);
@@ -168,6 +205,7 @@
         if (this.stT > 2.6) this.st = 'attack';
         return [this.extDir, A.chase * this.sk];
       }
+      if (this.tgt === P && this.team === 'red' && U.cover(this)) { if ((this.under = (this.under || 0) + dt) > T.autoland.drive[IW.mission.diff]) { this.under = 0; this.tgt = null; this.retarget = 9; this.evade(); return [this.dir.clone(), A.chase * this.sk]; } }      // the deck's guns have him in their sights: he leaves you to it for a while
       const t = this.tgt;
       if (!t) {
         // no one to fight: keep formation (wingmen), escort, or fly the patrol route
@@ -220,10 +258,17 @@
       return [dirT, sp];
     }
     attacker(dt) {
-      const R = this.role, tgt = this.target, D = diff();
+      const R = this.role, tgt = this.target, cruise = this.raid ? A.raidSpeed : R === 'torpedo' ? A.torpSpeed : A.bomberSpeed;
+      if (this.among && this.raid && !this.raid.met && this.st === 'cruise' && !this.split && tgt && Math.hypot(tgt.pos.x - this.pos.x, tgt.pos.z - this.pos.z) < 5000) {      // nobody is coming for them: each takes a building of its own, and nothing is left standing
+        this.split = true; const L = this.among.filter(e => e.alive); if (L.length) { this.target = L[this.nth % L.length]; return this.attacker(dt); }
+      }
+      if (tgt && tgt.alive === false && this.st === 'cruise' && this.among && this.raid && !this.raid.met) {      // what it came for is gone, and nobody is stopping it: the next building
+        const L = this.among.filter(e => e.alive); if (L.length) { this.target = L.reduce((a, e) => e.pos.distanceTo(tgt.pos) < a.pos.distanceTo(tgt.pos) ? e : a); return this.attacker(dt); }
+      }
       if (!tgt || (tgt.alive === false && this.st !== 'egress')) { if (this.st !== 'egress') { this.st = 'egress'; this.stT = 0; } }
       const tp = tgt ? (tgt.pos || tgt).clone() : this.pos.clone();
       const flat = tp.clone().sub(this.pos); flat.y = 0; const hd = flat.length();
+      const care = !!this.raid && this.payload > 0;      // a raid takes its time and aims well
       if (this.st === 'cruise' || this.st === 'run') {
         if (R === 'bomber') {
           const alt = this.alt || 1900, tf = Math.sqrt(2 * Math.max(10, this.pos.y - tp.y) / T.g);
@@ -231,37 +276,53 @@
           const aimP = tp.clone().addScaledVector(tv, tf), rel = aimP.clone().sub(this.pos); rel.y = 0;
           const drop = rel.length() - this.speed * tf;
           const want = rel.normalize(); want.y = IW.clamp((alt - this.pos.y) / 400, -0.25, 0.25); want.normalize();
-          if (drop < 40 && this.payload > 0 && rel.dot(this.dir) > -0.2) { this.st = 'run'; }
-          if (this.st === 'run') { this.dropT = (this.dropT || 0) - dt; if (this.dropT <= 0 && this.payload > 0) { this.dropT = 0.3; this.payload--; IW.combat.dropBomb(this); if (!this.payload) { this.st = 'egress'; this.stT = 0; IW.emit('bombsAway', this); } } return [this.dir.clone().setY(0).normalize(), this.speed]; }
-          return [want, A.bomberSpeed];
+          if (care && this.st === 'cruise') {      // the stick is let go so that its middle falls on the target
+            if (drop < 900 && (this.sightT = (this.sightT || 0) - dt) <= 0) { this.sightT = 0.1; const b = IW.combat.predictBomb(this); if (b && tp.clone().addScaledVector(tv, b.t).sub(b.p).setY(0).dot(this.dir) < this.speed * 0.45) this.st = 'run'; }
+          } else if (drop < 40 && this.payload > 0 && rel.dot(this.dir) > -0.2) { this.st = 'run'; }
+          if (this.st === 'run') { this.dropT = (this.dropT || 0) - dt; if (this.dropT <= 0 && this.payload > 0) { this.dropT = 0.3; if (!this.dropped) this.letGo(); this.payload--; IW.combat.dropBomb(this); if (!this.payload) { this.st = 'egress'; this.stT = 0; IW.emit('bombsAway', this); } } return [this.dir.clone().setY(0).normalize(), this.speed]; }
+          return [want, cruise];
         }
         if (R === 'torpedo') {
           this.low = hd < 7000;
           const alt = hd > 7000 ? 600 : 32, tv = tgt && tgt.vel ? tgt.vel : tA.set(0, 0, 0);
-          const tt = Math.max(0, hd - 950) / Math.max(60, this.speed) + 0.6 + 800 / T.torpedo.speed, aimP = tp.clone().addScaledVector(tv, Math.min(tt, 90));   // where the ship will be when the torpedo gets there
+          // with care: from nearer, and led for the side it comes from (from astern a torpedo is a long time catching her up, and the plain sum falls short)
+          const near = care ? 800 : 950, chase = care && IW.intercept(tA.set(0, 0, 0), flat.clone().setY(0).setLength(near - 140), tv, T.torpedo.speed);
+          const tt = Math.max(0, hd - near) / Math.max(60, this.speed) + (chase ? 2.4 + chase : 0.6 + 800 / T.torpedo.speed), aimP = tp.clone().addScaledVector(tv, Math.min(tt, 90));   // where the ship will be when the torpedo gets there
           const rel = aimP.sub(this.pos); rel.y = 0; const want = rel.clone().normalize(); want.y = IW.clamp((alt - this.pos.y) / 300, -0.35, 0.3); want.normalize();
-          if (hd < 950 && this.payload > 0 && this.pos.y < 70 && rel.normalize().dot(this.dir) > 0.9) { this.payload = 0; IW.combat.torpedo(this, this.pos.clone().setY(this.pos.y - 1.5), this.dir); this.st = 'egress'; this.stT = 0; IW.emit('torpAway', this); }
-          return [want, A.torpSpeed];
+          if (hd < near && this.payload > 0 && this.pos.y < 70 && rel.normalize().dot(this.dir) > 0.9) { this.payload = 0; this.letGo(); IW.combat.torpedo(this, this.pos.clone().setY(this.pos.y - 1.5), this.dir); this.st = 'egress'; this.stT = 0; IW.emit('torpAway', this); }
+          return [want, cruise];
         }
         if (R === 'dive') {
+          const alt = this.alt || 2300;
           if (this.st === 'cruise') {
-            const want = flat.clone().normalize(); want.y = IW.clamp((2300 - this.pos.y) / 500, -0.2, 0.35); want.normalize();
-            if (hd < 1100 && this.pos.y > 1500) { this.st = 'run'; this.stT = 0; }
-            return [want, A.bomberSpeed];
+            const want = flat.clone().normalize(); want.y = IW.clamp((alt - this.pos.y) / 500, -0.2, 0.35); want.normalize();
+            if (hd < (care ? 2000 : 1100) && this.pos.y > Math.min(1500, alt - 150)) { this.st = 'run'; this.stT = 0; }
+            return [want, cruise];
           }
           const tv = tgt && tgt.vel ? tgt.vel : tA.set(0, 0, 0), tf = this.pos.y / 160;
-          const aimP = tp.clone().addScaledVector(tv, tf), d = aimP.sub(this.pos).normalize();
-          if (this.pos.y < tp.y + 620 || this.stT > 14) { if (this.payload > 0) { this.payload = 0; IW.combat.dropBomb(this, { big: true }); IW.emit('bombsAway', this); } this.st = 'egress'; this.stT = 0; }
+          const aimP = tp.clone().addScaledVector(tv, tf);
+          const d = aimP.sub(this.pos).normalize();
+          // with care: down a line to the point 620 m up from which the bomb falls on the target (left alone it pulls out long, and hardly ever hits a ship under way)
+          this.steep = care;
+          if (care) {
+            const v = Math.max(120, this.speed), H = Math.max(1, this.pos.y - tp.y - 620), f = this.fall || (this.fall = { x: 450, t: 4 });      // f: how far on, and how long, its bomb falls
+            d.copy(tp).addScaledVector(tv, H / 110 + f.t).sub(this.pos).setY(0); const r = Math.max(1, d.length() - f.x), s = H / Math.hypot(H, r), t = (Math.sqrt(v * v * s * s + 2 * T.g * 620) - v * s) / T.g;
+            f.t += (t - f.t) * 0.05; f.x += (v * Math.sqrt(1 - s * s) * t - f.x) * 0.05;
+            d.normalize().multiplyScalar(r).setY(-H).normalize();
+          }
+          if (this.pos.y < tp.y + 620 || this.stT > 14) { if (this.payload > 0) { this.payload = 0; this.letGo(); IW.combat.dropBomb(this, { big: true }); IW.emit('bombsAway', this); } this.st = 'egress'; this.stT = 0; }
           return [d, 170];
         }
       }
       // egress: pull out, climb away from the target, and leave the area
       this.low = false;
       const away = this.exit ? this.exit.clone().sub(this.pos) : this.pos.clone().sub(tp); away.y = 0; if (away.lengthSq() < 1) away.copy(this.dir); away.normalize();   // exit: where it goes home to (the bombers you escort)
-      const want = this.dir.clone().lerp(away, IW.clamp(this.stT * 0.3, 0, 1)); want.y = IW.clamp(((this.lame ? 350 : 1200) - this.pos.y) / 300, this.lame ? -0.2 : -0.1, this.lame ? 0.1 : 0.5); want.normalize();
+      const want = this.dir.clone().setY(0).normalize().lerp(away, IW.clamp(this.stT * 0.3, 0, 1)).setY(0); if (want.lengthSq() < 0.09) want.set(-away.z, 0, away.x);      // (home is straight behind it: round one side. Half way between the two there is nothing left of either, and it used to go straight down)
+      want.normalize(); want.y = IW.clamp(((this.lame ? 350 : 1200) - this.pos.y) / 300, this.lame ? -0.2 : -0.1, this.lame ? 0.1 : 0.5); want.normalize();
       if (this.stT > 50 && this.pos.distanceTo(IW.player.pos) > 7000 && !this.exit) this.gone = true;
-      return [want, A.bomberSpeed + 10];
+      return [want, cruise + 10];
     }
+    letGo() { this.dropped = true; if (this.raid) this.raid.dropped++; }      // its load is on the way down (or in the water)
     gunnersStep(dt) {
       if (!this.gunners.length) return;
       const D = diff();
@@ -273,7 +334,7 @@
         if (!best) { g.cd = 0.5; continue; }
         const tt = bd / T.guns.speed, aim = best.pos.clone().addScaledVector(best.vel.clone().sub(this.vel), tt).sub(o).normalize();
         const err = 0.03 / D.aiAim; aim.x += (Math.random() - 0.5) * err; aim.y += (Math.random() - 0.5) * err; aim.z += (Math.random() - 0.5) * err; aim.normalize();
-        IW.combat.shoot(o, aim, this, T.guns.speed * 0.95, best.isPlayer ? 1.4 : 0.55, Math.random() < 0.4);
+        IW.combat.shoot(o, aim, this, T.guns.speed * 0.95, best.isPlayer ? (this.raid ? this.raid.gun : 1.4) : 0.55, Math.random() < 0.4);
         g.n = (g.n || 0) + 1; g.cd = g.n % 14 === 0 ? 1.2 + Math.random() : 1 / 9;
       }
     }
@@ -297,7 +358,7 @@
       }
       if (this.st === 'land') return this.landStep(dt);
       const [want, sp0] = this.think(dt), sp = this.lame ? Math.min(sp0, (this.role === 'fighter' ? 92 : 80) * this.sk) : sp0;
-      const D = diff(), gmax = (this.role === 'fighter' ? A.fighterG : A.bomberG) * (this.team === 'red' ? D.aiTurn : 1) * (this.role === 'fighter' ? this.skill * 0.15 + 0.85 : 1);
+      const D = diff(), gmax = this.steep && this.st === 'run' ? 5 : (this.role === 'fighter' ? A.fighterG : A.bomberG) * (this.team === 'red' ? D.aiTurn : 1) * (this.role === 'fighter' ? this.skill * 0.15 + 0.85 : 1);
       // a fighter obeys the same sums as yours: slow, the wing cannot give full g; and a hard turn costs speed that the engine
       // only wins back slowly (TUNING.ai.lift, bleed, push: the Kestrel's own figures)
       const ftr = this.role === 'fighter', vk = this.speed / this.sk;
@@ -358,17 +419,18 @@
     remove() { this.model.root.parent && this.model.root.parent.remove(this.model.root); }
   }
   U.spawnPlane = function (o) { const p = new AIPlane(o); U.planes.push(p); U.targets.push(p); return p; };
-  // a formation of attackers with optional fighter escort: returns { planes, escorts }
+  // a formation of attackers with optional fighter escort: returns { planes, escorts }. raid: the attack it is part of (U.newRaid), if any
   U.raid = function (o) {
+    if (o.raid) o.raid.n += o.count || 3;
     const out = { planes: [], escorts: [] }, n = o.count || 3, dir = o.dir.clone().normalize(), side = new V3().crossVectors(dir, UPW).normalize();
     for (let i = 0; i < n; i++) {
       const row = Math.ceil(i / 2), s = i === 0 ? 0 : (i % 2 ? 1 : -1);
       const p = o.pos.clone().addScaledVector(side, s * row * 70).addScaledVector(dir, -row * 60); p.y += row * 15;
-      out.planes.push(U.spawnPlane({ kind: o.kind, role: o.role, team: o.team || 'red', pos: p, dir, target: o.target, alt: o.alt, tag: o.tag, wave: o.wave, hpK: o.hpK || 1, name: o.names && o.names[i] }));
+      out.planes.push(U.spawnPlane({ kind: o.kind, role: o.role, team: o.team || 'red', pos: p, dir, target: o.target, alt: o.alt, tag: o.tag, wave: o.wave, hpK: o.hpK || 1, name: o.names && o.names[i], raid: o.raid }));
     }
     for (let i = 0; i < (o.escort || 0); i++) {
       const p = o.pos.clone().addScaledVector(side, (i % 2 ? 1 : -1) * (180 + i * 50)).addScaledVector(dir, 150); p.y += 300;
-      out.escorts.push(U.spawnPlane({ kind: o.escortKind || ((o.team || 'red') === 'blue' ? 'fighter' : 'raider'), role: 'fighter', team: o.team || 'red', pos: p, dir, escort: out.planes[0], slotH: i * 40, tag: o.escortTag || 'escort', wave: o.wave, skill: o.skill || 1 }));
+      out.escorts.push(U.spawnPlane({ kind: o.escortKind || ((o.team || 'red') === 'blue' ? 'fighter' : 'raider'), role: 'fighter', team: o.team || 'red', pos: p, dir, escort: out.planes[0], slotH: i * 40, tag: o.escortTag || 'escort', wave: o.wave, skill: o.skill || 1, raid: o.raid }));
     }
     return out;
   };
@@ -403,7 +465,8 @@
     distToHull(p) { const l = this.toLocal(p, tC); const dx = Math.max(0, Math.abs(l.x) - this.beam / 2), dz = Math.max(0, Math.abs(l.z) - this.len / 2); return Math.hypot(dx, dz); }
     damage(a, from, kind, point) {
       if (!this.alive) return;
-      if (this.team === 'blue') a *= [0.5, 0.8, 1][IW.mission.diff];   // our own ships are tougher on easier settings
+      if (this.team === 'blue') a *= from && from.raid && !from.raid.met ? 1.5 : [0.5, 0.8, 1][IW.mission.diff];   // our own ships are tougher on easier settings, but not against a raid you never went for: any one attack of Fleet Shield can sink her then
+      a = toll(this, from, a, this.maxHp);
       this.hp -= a; this.lastHit = from; if (kind !== 'gun') IW.emit('shipHit', this, a);
       if (this.hp <= 0) {
         this.alive = false; this.sinking = true; this.sinkT = 0; if (IW.art.crew && this.art.root) IW.art.crew(this.art.root, false); this.rollDir = Math.random() < 0.5 ? -1 : 1; this.plunged = false; this.boomT = 1.5;
@@ -449,13 +512,14 @@
       let lightBudget = 2;   // light guns firing at once per ship
       for (const g of this.guns) {
         g.cd -= dt; if (g.cd > 0) continue;
-        const o = this.toWorld(g.l.x, g.l.y, g.l.z); let best = null, bd = g.heavy ? F.range : L.range;
-        for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone' || e.lame) continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y - 5) { bd = d; best = e; } }
+        const o = this.toWorld(g.l.x, g.l.y, g.l.z); let best = null, bd = g.heavy ? F.range : L.range, on = false;
+        for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone' || e.lame) continue; let d = e.pos.distanceTo(o); const c = this.team === 'blue' && d < bd && U.cover(e); if (c) d *= 0.2; if (d < bd && e.pos.y > o.y - 5) { bd = d; best = e; on = c; } }
+        if (on) bd = best.pos.distanceTo(o);
         if (!best) { g.cd = 0.6 + Math.random() * 0.5; continue; }
         if (g.heavy) { if (bd > 500) IW.combat.flak(o, best, 1 / aaAim(), this); g.cd = F.cool * (0.8 + Math.random() * 0.5); continue; }
         if (lightBudget-- <= 0) { g.cd = 0.2; continue; }
         const tt = bd / L.speed, aim = best.pos.clone().addScaledVector(best.vel, tt); aim.y += 0.5 * T.g * tt * tt; aim.sub(o).normalize();
-        const err = L.spread / aaAim(); aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
+        const err = L.spread / aaAim() * (on ? 0.5 : 1); aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
         IW.combat.shoot(o, aim, this, L.speed, L.dmg, g.n % 2 === 0, 2.4); g.n++;
         g.cd = g.n % 18 === 0 ? 1.5 + Math.random() * 1.5 : 1 / L.rate;
       }
@@ -478,6 +542,8 @@
     remove() { this.model.parent && this.model.parent.remove(this.model); this.wake.mesh.parent && this.wake.mesh.parent.remove(this.wake.mesh); this.wake.dispose(); if (this.marks) { this.marks.userData.dispose(); this.marks = null; } }
   }
   U.decks = function () { return U.decks.list; };
+  // coming home (Land held, or the wheels down) within reach of a deck's guns: they look to whoever is on your tail first, and aim better at him, and he does not stay long (fighter())
+  U.cover = e => (IW.input.held('land') || P.gearWant > 0.5 && !P.launched) && !P.grounded && P.alive && e.tgt === P && U.decks.list.some(d => { const l = d.toLocal(P.pos); return Math.hypot(l.x, l.z) < T.autoland.home; });
   U.decks.list = [];
   U.spawnShip = function (o) { const s = new Ship(o); s.baseHeading = s.heading; U.ships.push(s); U.targets.push(s); return s; };
   U.shipAt = function (p) { for (const s of U.ships) if (s.alive && s.contains(p)) return s; return null; };
@@ -501,6 +567,7 @@
     contains(p) { if (!this.alive) return false; const l = this.toLocal(p, tC); return Math.abs(l.x) < this.hx && Math.abs(l.z) < this.hz && l.y < this.hy && l.y > -1; }
     damage(a, from, kind) {
       if (!this.alive) return; if (kind === 'gun') a *= this.kind === 'aa' || this.kind === 'flak' || this.kind === 'fuel' || this.kind === 'radar' ? 0.8 : 0.25;
+      if (this.tag === 'base') a = toll(this, from, a, U.byTag('base').reduce((n, e) => n + e.maxHp, 0));
       this.hp -= a; this.lastHit = from;
       if (this.hp <= 0) {
         this.alive = false; this.art.live.visible = false; this.art.dead.visible = true; if (this.art.gun) this.art.gun.yaw.visible = false; if (this.art.antenna) this.art.antenna.visible = false;
@@ -511,6 +578,7 @@
     }
     step(dt) {
       if (IW.art.structLod) IW.art.structLod(this.art, this.model.position.distanceTo(IW.world.camera.position), this.alive);
+      if (this.tag === 'base') this.smoulder(dt);
       if (!this.alive) {
         if (this.burnT > 0) { this.burnT -= dt; if ((this.fT = (this.fT || 0) - dt) <= 0) { this.fT = 0.4; const p = this.pos.clone(); p.x += (Math.random() - 0.5) * this.hx; p.z += (Math.random() - 0.5) * this.hz; p.y += 2; IW.fx.firePuff(p, null, this.kind === 'fuel' ? 3.2 : 2.4); IW.fx.smokePuff(p, null, 6, true, 10); } }
         return;
@@ -520,17 +588,23 @@
       const heavy = this.kind === 'flak', D = diff(), L = T.light, F = T.flak;
       this.cd -= dt;
       const o = this.pos.clone(); o.y += heavy ? 2.8 : 2.4;
-      let best = null, bd = heavy ? F.range : L.range;
-      if (this.cd <= 0 || this.track) for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone' || e.lame) continue; const d = e.pos.distanceTo(o); if (d < bd && e.pos.y > o.y) { bd = d; best = e; } }
+      let best = null, bd = heavy ? F.range : L.range, on = false;
+      if (this.cd <= 0 || this.track) for (const e of U.planes) { if (!e.alive || e.team === this.team || e.role === 'drone' || e.lame) continue; let d = e.pos.distanceTo(o); const c = this.team === 'blue' && d < bd && U.cover(e); if (c) d *= 0.2; if (d < bd && e.pos.y > o.y) { bd = d; best = e; on = c; } }
+      if (on) bd = best.pos.distanceTo(o);
       this.track = best;
       if (best) { const to = best.pos.clone().sub(o); const yaw = Math.atan2(to.x, to.z) - this.yaw; this.art.gun.yaw.rotation.y = IW.wrapPi(yaw); this.art.gun.pitch.rotation.x = -Math.atan2(to.y, Math.hypot(to.x, to.z)); }
       if (this.cd > 0 || !best) { if (!best && this.cd <= 0) this.cd = 0.7; return; }
       if (heavy) { if (bd > 400) IW.combat.flak(o, best, 1 / aaAim(), this); this.cd = F.cool * (0.7 + Math.random() * 0.5); return; }
       const tt = bd / L.speed, aim = best.pos.clone().addScaledVector(best.vel, tt); aim.y += 0.5 * T.g * tt * tt; aim.sub(o).normalize();
-      const err = L.spread / aaAim(); aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
+      const err = L.spread / aaAim() * (on ? 0.5 : 1); aim.x += (Math.random() - 0.5) * err * 2; aim.y += (Math.random() - 0.5) * err * 2; aim.z += (Math.random() - 0.5) * err * 2; aim.normalize();
       IW.combat.shoot(o.addScaledVector(aim, 3), aim, this, L.speed, L.dmg, this.n % 2 === 0, 2.4); this.n++;
       if (this.n % 4 === 0) IW.audio.gun(o, false);
       this.cd = this.n % 16 === 0 ? 1.6 + Math.random() * 1.4 : 1 / L.rate;
+    }
+    // a building of ours that has been bombed goes on smoking until the mission ends: a thin plume from one badly hit, a black column you can see from far out over one that is gone
+    smoulder(dt) {
+      const k = this.alive ? (1 - this.hp / this.maxHp) * 0.9 : 1; if (k < 0.15 || (this.plumeT = (this.plumeT || 0) - dt) > 0) return;
+      this.plumeT = 1.1 + Math.random() * 0.4; IW.fx.plume(tA.copy(this.pos).setY(this.pos.y + (this.alive ? this.hy * 0.8 : 2)), k);
     }
     wreck() { this.alive = false; this.hp = 0; this.art.live.visible = false; this.art.dead.visible = true; if (this.art.gun) this.art.gun.yaw.visible = false; if (this.art.antenna) this.art.antenna.visible = false; }
     frame() {}
@@ -561,10 +635,12 @@
   };
 
   // ================================================================ per step / per frame
+  let meetT = 0;
   U.step = function (dt) {
     for (let i = U.planes.length - 1; i >= 0; i--) { const p = U.planes[i]; if (p.isPlayer) continue; p.step(dt); if (p.gone) { p.remove(); U.planes.splice(i, 1); U.targets.splice(U.targets.indexOf(p), 1); if (p.alive && !p.arrived) IW.emit('escaped', p); } }
     for (let i = U.ships.length - 1; i >= 0; i--) { const s = U.ships[i]; s.step(dt); if (s.gone) { s.remove(); U.ships.splice(i, 1); U.targets.splice(U.targets.indexOf(s), 1); } }
     for (const s of U.structures) s.step(dt);
+    if ((meetT -= dt) <= 0) { meetT = 0.5; U.meet(); }
     // aircraft that collide with ships or hills (AI only; the player's own crash checks are in flight.js)
     for (const p of U.planes) if (!p.isPlayer && p.alive && U.solidAt(p.pos)) p.die(null);
   };

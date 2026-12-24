@@ -63,13 +63,16 @@
     flak: { speed: 650, r: 32, dmg: 34, cool: 2.4, range: 4200 },     // heavy AA: m/s shell, m burst radius, s between rounds
     light: { speed: 800, rate: 7, dmg: 1.6, range: 1700, spread: 0.012 },   // light AA cannon
     ai: {
-      fighterSpeed: 135, bomberSpeed: 105, torpSpeed: 95,   // m/s cruise
+      fighterSpeed: 135, bomberSpeed: 105, torpSpeed: 95, raidSpeed: 84,   // m/s cruise; raidSpeed: any bomber of a raid (units.js, U.newRaid), slow enough that a Kestrel which missed can come round and catch it again
       fighterG: 6.5, bomberG: 2.4,                          // max g in a turn
       chase: 145,                                           // m/s, a fighter flat out (the Kestrel: 148); jets half as fast again
       lift: 5.1e-4, bleed: 1320, push: 3.5,                 // g per (m/s)^2 the wing can give; speed lost in a turn (m/s^2 x (m/s)^2 per g^2); m/s^2 of engine to win it back
       fighterHp: 55, bomberHp: 170, torpHp: 80, diveHp: 85,
       fireRange: 650, fireCone: 4,                          // m, degrees
       lame: 0.3, lameFor: 45, queue: 2, cover: 3000,                  // the finish is yours (Recruit, Regular): the share of its health an enemy aircraft has left when your side has done with it; s before it goes in by itself; how many wait for you at once; m from you that your wingmen fight in
+      raidGun: [0.35, 0.35, 0.6], raidCost: 0.21, turn: 0.5,                             // a round from a raid's gunners, by difficulty (1.4 from anybody else's: four bombers in a row shot down whoever sat behind them in 25 s); the share of the field or the ship that a raid you went up for costs if every bomber drops; the share of its health at which a bomber you hit turns back
+      burst: [0.33, 0.33, 0], burstT: 4,                    // the most of your full health that enemy fighters' guns take in burstT seconds, by difficulty (0: no limit): two of them behind you once took 64 of 100 in four seconds on Regular
+      shot: 1800,                                           // m: firing this near to one of theirs counts as fighting (units.js, U.newRaid)
       floor: 90                                             // m, AI never flies lower than this unless it means to
     },
     diff: [                                                 // Recruit, Regular, Veteran
@@ -83,8 +86,10 @@
       { aiAim: 0.74, dmgTaken: 0.65, aiTurn: 0.66, seek: 0.5, react: 0.6, onYou: 2, hitYou: 1.6, hitWing: 0.6, aaAim: 0.6, assist: 1 },
       { aiAim: 0.78, dmgTaken: 0.7, aiTurn: 0.7, seek: 1, react: 0.35, onYou: 3, hitYou: 1.7, hitWing: 0.7, aaAim: 0.65, assist: 0.6 }
     ],
-    cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7 },  // m behind, m above, degrees, degrees at top speed, 1/s
-    autoland: { range: 9000, clear: 2200, speed: 52, cut: 900, again: 550 },   // m, m (no enemy planes nearer), m/s on finals, m from touchdown where the picture comes back (and after the first one of a mission)
+    cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7,  // m behind, m above, degrees, degrees at top speed, 1/s
+      clear: 1800, faint: 0.42 },                              // m from a bomb or rocket target at which your own aircraft goes see-through, and how much of it is left
+    touch: { bank: 1.3, climb: 45 * Math.PI / 180, dive: 60 * Math.PI / 180, deep: 0.8 },      // the thumb's stick (flight.js, askTurn): rad of bank just before the tightest turn, the steepest climb and dive, and from where down is a dive held on purpose
+    autoland: { range: 9000, clear: 2200, home: 1500, tail: 800, drive: [1.5, 3, 6], speed: 52, cut: 900, again: 550 },   // m; m (no fighter that is after you nearer); m from the deck inside which only one behind you, nearer than tail and pointing at you, stops it (on Recruit nobody); s before the deck's guns drive him off there, by difficulty; m/s on finals; m from touchdown where the picture comes back (and after the first one of a mission)
     // the way back out after rearming on a strike mission (flight.js, wayBack): m short of the target, m from any enemy aircraft, m from heavy guns; and the height
     // and speed (the jet's too) you would have there after launching from the deck: higher and faster, the ships' guns hurt you more
     rejoin: { from: 4500, clear: 2500, flak: 4300, alt: 370, speed: 100, jetAlt: 460, jetSpeed: 180 },
@@ -145,9 +150,10 @@
   // ---------------------------------------------------------------- save
   // localStorage 'ironwing:save' = { v: 2, diff, missions: { id: { done, medal, best, diff, score: { 0: n, 1: n, 2: n } } }, settings: {...},
   //   (score: the best at each difficulty, none in a save from before there were scores; missions.scramble has only { score, wave: { 0: n, 1: n, 2: n } })
-  //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started) }
+  //   cp: { mission, diff, idx, data }, seen: { id: 1 } (opening films already watched), last: id (the mission last started),
+  //   daily: { days: { 'yyyy-mm-dd': { won, medal, score: { 0: n, 1: n, 2: n } } } } (missions/daily.js; not there until a daily sortie has been flown, and optional for ever) }
   const KEY = 'ironwing:save';
-  const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, music: 0.5, motion: false, mute: false };
+  const DEFAULT_SETTINGS = { quality: IW.touch ? 0 : 1, control: 'aim', sens: 1, invert: false, assist: 0.5, bright: 1, vol: 0.8, music: 0.5, motion: false, mute: false, fullStick: false };
   // a setting of the wrong type or out of its range (a save edited by hand, or half written) goes back to where it starts:
   // a volume that is not a number would stop the sound engine altogether
   const RANGE = { quality: [0, 2], sens: [0.3, 2.5], assist: [0, 1], bright: [0.7, 1.4], vol: [0, 1], music: [0, 1] };
@@ -175,9 +181,9 @@
   if (IW.params.has('q')) IW.S.quality = IW.clamp(+IW.params.get('q') | 0, 0, 2);
 
   // ---------------------------------------------------------------- missions registry
-  // list: the missions of the story, in order. An `endless` one (Scramble) is not among them: only in byId, open when its own `open()` says so
+  // list: the missions of the story, in order. An `endless` one (Scramble) and the `daily` one are not among them: only in byId, open when their own `open()` says so
   IW.missions = { list: [], byId: {} };
-  IW.missions.register = function (def) { if (def.endless) { IW.missions.byId[def.id] = def; return; } IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
+  IW.missions.register = function (def) { if (def.endless || def.daily) { IW.missions.byId[def.id] = def; return; } IW.missions.list.push(def); IW.missions.list.sort((a, b) => a.num - b.num); IW.missions.byId[def.id] = def; };
   // as in WWII: Frontline: a mission opens when the one before it is done. Flight School and the first mission are open
   // from the start, a mission you have finished stays open, and ?unlock opens everything (for testing).
   IW.unlocked = function (id) {
@@ -203,7 +209,7 @@
     const next = L[far + 1];
     return (next && IW.unlocked(next.id) ? next : null) || L.find(d => IW.unlocked(d.id) && !done(d)) || L[L.length - 1];
   };
-  // "Reset the story": progress, films and the checkpoint go; settings and difficulty stay
+  // "Reset the story": progress, films and the checkpoint go; settings, difficulty and the daily sorties stay
   IW.resetStory = function () { IW.save.missions = {}; IW.save.seen = {}; IW.save.cp = null; IW.save.last = null; IW.persist(); };
 
   // ---------------------------------------------------------------- the Locker (js/locker.js): paint, nose art, wing badges, wingtip trails

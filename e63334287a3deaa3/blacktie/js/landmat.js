@@ -24,9 +24,9 @@
   RP.mat = RP.mat || {};
   var U = D.U = { tLandN: { value: null }, tLandC: { value: null }, tLandS: { value: null }, tLandP: { value: null }, uLB: { value: new T.Vector4(0, 0, 1, 1) } };
   // average colours (linear), from photographs of the coast: the scans only bring the variation round these
-  var LIME = [0.30, 0.282, 0.248], EARTH = [0.255, 0.215, 0.155], GRASS = [0.105, 0.118, 0.044], STRAW = [0.275, 0.225, 0.115], LAWN = [0.062, 0.098, 0.026],
+  var LIME = [0.30, 0.282, 0.248], EARTH = [0.255, 0.215, 0.155], GRASS = [0.105, 0.118, 0.044], STRAW = [0.275, 0.225, 0.115], LAWN = [0.072, 0.1, 0.026],
     PEBBLE = [0.30, 0.282, 0.25], WALL = [0.33, 0.295, 0.23], SCRUB = [0.058, 0.074, 0.028];
-  D.TONES = { EARTH: EARTH, GRASS: GRASS, STRAW: STRAW, SCRUB: SCRUB };   // (maptex.js lays the same ground on built things)
+  D.TONES = { EARTH: EARTH, GRASS: GRASS, STRAW: STRAW, SCRUB: SCRUB, LAWN: LAWN };   // (maptex.js lays the same ground on built things, grass.js grows blades in these colours)
 
   D.build = function () {
     if (RP.mat.land) return;
@@ -126,13 +126,14 @@
           '  else { a = lTop(SCAN_scree, vec2(' + inv('scree') + '), oA, rA, 1.0); ca = a.rgb * ' + g('scree', EARTH) + '; }',
           '  if (ls.g > 0.5) { vec4 b = lTop(SCAN_lawn, vec2(' + inv('lawn') + '), oB, rB, 0.9); cb = b.rgb * ' + g('lawn', LAWN) + '; hb = b.a;',
           //   a mown lawn still has its drier and thicker places
-          '    cb *= mix(vec3(1.32, 1.12, 0.92), vec3(0.8, 0.92, 0.86), smoothstep(0.25, 0.75, lNoise(vWP.xz * 0.19) * 0.6 + lNoise(vWP.xz * 0.61 + 5.0) * 0.4)); rB = 0.85; }',
+          '    cb *= mix(vec3(1.32, 1.12, 0.92), vec3(0.8, 0.92, 0.86), smoothstep(0.25, 0.75, lNoise(vWP.xz * 0.19) * 0.6 + lNoise(vWP.xz * 0.61 + 5.0) * 0.4))' + (LOW ? ' * 0.74' : '') + '; rB = 0.85; }',
           '  else { vec4 b = lTop(SCAN_meadow, vec2(' + inv('meadow') + '), oB, rB, 1.1); hb = b.a;',
           '    float dry = smoothstep(0.25, 0.8, big * 0.55 + lNoise(vWP.xz * 0.23 + 13.0) * 0.45 + (0.5 - lVeg) * 0.5);',
           '    vec3 mr = b.rgb * ' + g('meadow', ONE) + '; mr = mix(vec3(dot(mr, vec3(0.33))), mr, 0.6); cb = mr * mix(' + v3(GRASS) + ', ' + v3(STRAW) + ', dry); rB = rB * 0.4 + 0.65; }',
           '  float pat = lNoise(vWP.xz * 0.16 + 2.0) * 0.6 + lNoise(vWP.xz * 0.71) * 0.4;',
           '  vm = lVeg * 1.5 - 0.42 + (pat - 0.5) * 0.9 + (hb - a.a) * 0.55; if (ls.g > 0.5) vm = 1.0; if (ls.b > 0.5) vm = lVeg * 2.0 - 1.2;',
           '  vm = smoothstep(0.0, 0.34, vm);',
+          LOW ? '' : '  cb *= 1.0 - 0.34 * (1.0 - smoothstep(2.5, mix(22.0, 12.0, ls.g), camD));',   // (in the shade between the blades that stand here: grass.js)
           '  gcol = mix(ca, cb, vm); gOff = mix(oA, oB, vm); gRo = mix(rA, rB, vm); gH = mix(a.a, hb, vm);',
           // a photograph of soil fifty metres across over everything, so the tiles never show
           '  gcol *= mix(1.0, textureGrad(uSA, vec3(vWP.zx * 0.021, SCAN_scree), lDx.zx * 0.021, lDy.zx * 0.021).g * ' + (1 / SC.L[SC.id.scree][3]).toFixed(4) + ', ls.g > 0.5 ? 0.18 : 0.42);',
@@ -199,7 +200,7 @@
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(lRo, 0.05, 1.0);')
         .replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(normalize(lWN + lOff), 0.0)).xyz);');
     };
-    land.customProgramCacheKey = function () { return 'landL' + (LOW ? 'l' : ''); };
+    land.customProgramCacheKey = function () { return 'landM' + (LOW ? 'l' : ''); };
   };
 
   // the ground's textures: normals; tint and plants; what lies where

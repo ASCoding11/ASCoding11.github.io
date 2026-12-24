@@ -581,7 +581,12 @@
           [1, -1].forEach(function (up) {
             var wl = S.patch(new T.MeshStandardMaterial({ color: new T.Color(0.026, 0.028, 0.031), roughness: 0.92, metalness: 0.0 }), { spec: 0.2, pool: [0, up > 0 ? 0.1 : 2 * FY - 0.1, -0.9, 1.2, 8.5] });
             wl.envMapIntensity = 0.12;
-            var back = new T.Mesh(new T.PlaneGeometry(220, 24), wl); back.position.set(0, FY + up * 12, -0.9); back.receiveShadow = up > 0; back.updateMatrix(); back.matrixAutoUpdate = false; sc.add(back);
+            // (tall enough that the camera never sees over it when it looks up at the phoenix coming in: over the top is
+            // the studio's own lamp, which showed as a pale corner in the picture)
+            var back = new T.Mesh(new T.PlaneGeometry(220, 64), wl); back.position.set(0, FY + up * 32, -0.9); back.receiveShadow = up > 0; back.updateMatrix(); back.matrixAutoUpdate = false; sc.add(back);
+            // and a wall across the left end of the stage, for the moment the camera looks along it at the tiger coming in
+            // (with nothing there, the lamp showed as a bright block at the edge of the picture)
+            var side = new T.Mesh(new T.PlaneGeometry(60, 64), wl); side.position.set(-46, FY + up * 32, 29.1); side.rotation.y = Math.PI / 2; side.updateMatrix(); side.matrixAutoUpdate = false; sc.add(side);
             self.markMats.push(wl);
           });
           self.markMats.push(fl);

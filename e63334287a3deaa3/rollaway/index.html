@@ -155,7 +155,7 @@ body.touch .kbonly,body:not(.touch) .tconly{display:none!important}
 @media (prefers-reduced-motion:reduce){#multi.pop b,#pops div{animation-duration:.01s}#banner,#hint{transition:none}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="rollaway" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="rollaway" data-name="Sloped" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="rollaway" data-name="Sloped" data-looks="../lookfx.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 </head>
 <body>
 <div id="app">
@@ -1405,6 +1405,10 @@ const COL = {
   top: C(0x2b2459), topB: C(0x352c69), side: C(0x2a2552), bot: C(0x14112a), band: C(0x0a2a3a), rail: C(0x3a1030), wall: C(0x312a6e),
   plaza: C(0x3b2c68), ramp: C(0x553615), rampB: C(0x201930), pad: C(0x3b347a), beam: C(0x433b84), land: C(0x2e2b62), dive: C(0x2b2459), tile: C(0x342d6e)
 };
+// What the Locker's looks change (locker.js, fetched only for someone who may see them): each a function while one is worn,
+// null when plain. Only drawing reads them. ball: after the ball is picked; track(kind, s, colour) and mid(kind, s, glow):
+// the deck's plates and centre line; trail(on, dt); crash(point, side); frame(dt, now): once a picture.
+const LOOK = { ball: null, track: null, mid: null, trail: null, crash: null, frame: null, plain: null };
 const EMI = { edge: E(0x2be4ff, 1.5), edgeSide: E(0x2be4ff, 0.45), strip: E(0x2be4ff, 0.35), wash: E(0x2be4ff, 0.05), railWash: E(0xff3fb0, 0.07), rail: E(0xff3fb0, 1.35), wallRing: E(0xff3fb0, 0.25),
   ramp: E(0xffa22e, 0.9), plaza: E(0xffa22e, 0.45), beam: E(0x2be4ff, 0.55), land: E(0x2be4ff, 0.25) };
 
@@ -1430,8 +1434,9 @@ function sectionOf(p, s, t, ua, ub, mid, wash) {
   const kind = p.k, ring = Math.floor(s / 2) & 1;
   let topC = COL[kind] || COL.top, topE = E0;
   if (kind === 'ramp') { topC = ring ? COL.ramp : COL.rampB; topE = ring ? EMI.ramp : E0; }
+  if (LOOK.track) topC = LOOK.track(kind, s, topC);
   const nearE = kind === 'ramp' ? topE : EMI.wash, WASH = 1.5; // the edge light spills onto the plates beside it
-  const top = [], cE = kind === 'beam' ? EMI.beam : kind === 'plaza' ? EMI.plaza : kind === 'land' ? EMI.land : E0;
+  const top = [], cE0 = kind === 'beam' ? EMI.beam : kind === 'plaza' ? EMI.plaza : kind === 'land' ? EMI.land : E0, cE = LOOK.mid ? LOOK.mid(kind, s, cE0) : cE0;
   const ringE = (Math.floor(s / 4) & 1) && (s % 4) < 0.6 ? EMI.wallRing : E0;
   if (wl) { const n = 7; for (let i = 0; i <= n; i++) { const u = ua + wl.w * i / n; top.push([u, H(u), COL.wall, i < 3 && ringE === E0 ? EMI.railWash : ringE]); } }
   else { top.push([ua, H(ua), COL.band, EMI.edge], [ua + 0.16, H(ua + 0.16), COL.band, EMI.edge], [ua + 0.2, H(ua + 0.2), topC, nearE], [ua + 0.42, H(ua + 0.42), topC, nearE], [ua + 0.44, H(ua + 0.44), topC, EMI.strip], [ua + 0.5, H(ua + 0.5), topC, EMI.strip], [ua + 0.52, H(ua + 0.52), topC, nearE]); if (wash) top.push([ua + WASH, H(ua + WASH), topC, topE]); }
@@ -1718,7 +1723,7 @@ const ball = new THREE.Mesh(new THREE.SphereGeometry(P.R, 48, 32), ballMat); bal
 const ballLight = new THREE.MeshBasicMaterial({ color: 0x33e6ff, fog: false });
 ball.add(new THREE.Mesh(SM.ballCage(), SK.mat({ vertexColors: true, envMapIntensity: 1.8 }, { pbr: true, rim: RIMV })), new THREE.Mesh(SM.ballLight(), ballLight));
 let ballGlow = new THREE.Color(0x33e6ff);
-function setBall(id) { const b = BALLS.find(x => x.id === id) || BALLS[0]; ballMat.map = texForBall(b); ballGlow = new THREE.Color(b.glow); ballLight.color.copy(ballGlow).convertSRGBToLinear().multiplyScalar(1.6); ballMat.needsUpdate = true; }
+function setBall(id) { const b = BALLS.find(x => x.id === id) || BALLS[0]; ballMat.map = texForBall(b); ballGlow = new THREE.Color(b.glow); ballLight.color.copy(ballGlow).convertSRGBToLinear().multiplyScalar(1.6); ballMat.needsUpdate = true; if (LOOK.ball) LOOK.ball(); }
 // contact glow (always) and a landing ring while in the air
 const shadowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(0,0,8,.75)'); gr.addColorStop(0.55, 'rgba(0,0,8,.4)'); gr.addColorStop(1, 'rgba(0,0,8,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
 const blob = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, fog: true })); blob.renderOrder = 2; scene.add(blob);
@@ -1965,7 +1970,7 @@ function tick() {
   for (const b of BALLS) if (b.at > topD() && d >= b.at && !G.unlocked.includes(b.id)) { G.unlocked.push(b.id); popText(TX('{n} unlocked', { n: b.name }), 'n'); }
   if (st.dead) {
     const v0 = G.tr.vAt(st.s);
-    if (st.cause !== 'fall') { const v = ballWorld(new THREE.Vector3()); burst(v, 30, 7, 0xffb050, 0.7, 1); burst(v, 16, 4, 0x5feaff, 0.6, 1); flash(0.28); SHOCK.t = 0; SHOCK.s = st.s; SHOCK.u = st.u; SHOCK.k = 1.8; const h = st.hit, side = h ? Math.sign(st.u - RA.hazPos(h, st.t, {}).u) || 1 : 1; G.fallV = { vs: -v0 * 0.12, vu: side * 5 }; st.vy = 7; }
+    if (st.cause !== 'fall') { const v = ballWorld(new THREE.Vector3()); const h = st.hit, side = h ? Math.sign(st.u - RA.hazPos(h, st.t, {}).u) || 1 : 1; if (LOOK.crash) LOOK.crash(v, side); else { burst(v, 30, 7, 0xffb050, 0.7, 1); burst(v, 16, 4, 0x5feaff, 0.6, 1); } flash(0.28); SHOCK.t = 0; SHOCK.s = st.s; SHOCK.u = st.u; SHOCK.k = 1.8; G.fallV = { vs: -v0 * 0.12, vu: side * 5 }; st.vy = 7; }
     else G.fallV = { vs: v0 * 0.75, vu: st.vl };
     endRun();
   }
@@ -2077,7 +2082,9 @@ function draw(alpha, dt, now) {
   sun.position.set(_bw.x + SUN_DIR.x * 50, _bw.y + SUN_DIR.y * 50 + 18, _bw.z + SUN_DIR.z * 50); sun.target.position.copy(_bw);
   headL.position.set(camera.position.x - fxs * 5, camera.position.y + 12, camera.position.z - fzs * 5); headL.target.position.copy(_bw);
   sun.castShadow = QS.shadow; renderer.shadowMap.enabled = QS.shadow;
-  stepTrail(p, !G.over); stepParts(dt); stepStreaks(tr.vAt(p.s), now / 1000);
+  if (LOOK.trail) { stepTrail(p, false); LOOK.trail(!G.over, G.paused ? 0 : dt); } else stepTrail(p, !G.over);
+  if (LOOK.frame) LOOK.frame(G.paused ? 0 : dt, now / 1000);
+  stepParts(dt); stepStreaks(tr.vAt(p.s), now / 1000);
   renderer.render(scene, camera);
   if (TEST) { drawn.calls = renderer.info.render.calls; drawn.tris = renderer.info.render.triangles; } // before the glow's own passes reset them
   if (QS.bloom) glow.draw();
@@ -2139,7 +2146,7 @@ function renderMenu() {
     const cv = document.createElement('canvas'); cv.width = cv.height = 80; drawBallIcon(cv, b); btn.appendChild(cv);
     const nm = document.createElement('b'); nm.textContent = b.name; nm.setAttribute('data-noi18n', ''); btn.appendChild(nm);
     if (!open) { const n = document.createElement('span'); n.className = 'need'; n.textContent = NUM(b.at) + ' m'; btn.appendChild(n); }
-    btn.addEventListener('click', () => { AU.init(); if (!ballOpen(b)) { AU.play('ui'); $('ballNote').textContent = TX('{n} opens when your best run reaches {d}.', { n: b.name, d: fmtM(b.at) }); return; } save.ball = b.id; saveNow(); setBall(b.id); AU.play('ui'); renderMenu(); });
+    btn.addEventListener('click', () => { AU.init(); if (!ballOpen(b)) { AU.play('ui'); $('ballNote').textContent = TX('{n} opens when your best run reaches {d}.', { n: b.name, d: fmtM(b.at) }); return; } save.ball = b.id; saveNow(); if (LOOK.plain) LOOK.plain(); setBall(b.id); AU.play('ui'); renderMenu(); });
     box.appendChild(btn);
   }
   const nxt = BALLS.find(b => !ballOpen(b)); $('ballNote').textContent = nxt ? TX('Next ball at {d}.', { d: fmtM(nxt.at) }) : TX('Every ball is yours.');

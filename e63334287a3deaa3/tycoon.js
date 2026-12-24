@@ -46,6 +46,13 @@
  * Who owns the save is in localStorage[key + ':tab'], beside the save and not in it, so saves keep their format. Leave
  * store.wipe() and everything else as it is. Where storage is blocked it does nothing.
  *
+ * OLD GAMES. Nobody loses a game to a wrong tap: before it starts over (or loads a save code over the game), a game puts the
+ * one it had on a shelf, store.shelve(earned), in localStorage[key + ':old']: the last three games that earned anything, 30
+ * days each. store.shelf() lists them ({ id, at, m }), store.swap(id, earned) puts one back (the game played until now takes
+ * its place, so that can be undone too) and gives the save to load, or null. T.oldGames(store, cls) draws them for the settings
+ * page: rows with a button [data-old=id] (cls: its class), or '' when there are none. T.startOver(gone) is the text of the
+ * question before a game starts over; gone says what goes, already translated. store.wipe() leaves the shelf alone.
+ *
  * OFFLINE. away(lastSeen, now, capSeconds) = how many seconds to pay for, 0 to cap (24 h by default), never negative
  * (a clock set back gives 0). A game pays offline earnings once: it adds the reward, sets its own lastSeen to now and
  * saves straight away, so a reload finds nothing more to pay.
@@ -154,8 +161,21 @@
   // ---- saving
   function ls() { try { return root.localStorage || null; } catch (e) { return null; } }
   function parse(s) { if (!s) return null; try { var o = JSON.parse(s); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+  T.SHELF = { max: 3, days: 30 };   // old games kept after starting over (OLD GAMES, at the top)
   T.store = function (key, version, migrate) {
     function verOf(o) { return typeof o.v === 'number' && isFinite(o.v) && o.v > version ? o.v : version; }
+    // the shelf: [{ id, at, m, s }], newest first (s: the save as it was stored). What is too old, or one too many, goes.
+    function entry(raw, earned) { return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: Date.now(), m: safe(earned), s: raw }; }
+    function shelfRead() {
+      var st = ls(), a = null; try { a = parse(st && st.getItem(key + ':old')); } catch (e) {}
+      return Array.isArray(a) ? a.filter(function (e) { return e && e.id && typeof e.s === 'string' && !(Date.now() - e.at > T.SHELF.days * 864e5); }).slice(0, T.SHELF.max) : [];
+    }
+    function shelfWrite(a) {
+      var st = ls(); a = a.slice(0, T.SHELF.max); if (!st) return false;
+      if (!a.length) { try { st.removeItem(key + ':old'); return true; } catch (e) { return false; } }
+      for (; a.length; a.pop()) try { st.setItem(key + ':old', JSON.stringify(a)); return true; } catch (e) {}   // no room: let the oldest go
+      return false;
+    }
     var api = {
       ok: true,
       key: key,
@@ -182,6 +202,21 @@
         } catch (e) { api.ok = false; return false; }
       },
       wipe: function () { var st = ls(); if (!st) return; try { st.removeItem(key); st.removeItem(key + ':bak'); } catch (e) {} },
+      shelf: function () { return shelfRead().map(function (e) { return { id: e.id, at: e.at, m: e.m }; }); },
+      shelve: function (earned) {
+        var st = ls(), raw = null; if (!st || !T.tabOk()) return false;
+        try { raw = st.getItem(key); if (!parse(raw)) raw = st.getItem(key + ':bak'); } catch (e) {}
+        return !!parse(raw) && safe(earned) > 0 && shelfWrite([entry(raw, earned)].concat(shelfRead()));
+      },
+      swap: function (id, earned) {
+        var st = ls(), list = shelfRead(), it = list.filter(function (e) { return e.id === id; })[0], raw; if (!st || !it || !parse(it.s) || !T.tabOk()) return null;
+        try {
+          raw = st.getItem(key); st.removeItem(key + ':bak'); st.setItem(key, it.s);
+          list = list.filter(function (e) { return e !== it; });
+          if (!shelfWrite(parse(raw) && safe(earned) > 0 ? [entry(raw, earned)].concat(list) : list)) { st.setItem(key, raw); return null; }
+        } catch (e) { return null; }
+        return api.load();
+      },
       exportText: function (obj) {
         var copy = {}; for (var k in obj) copy[k] = obj[k];
         copy.v = verOf(copy);
@@ -198,6 +233,26 @@
       }
     };
     return api;
+  };
+
+  // ---- the words of starting over, the same in every game (see OLD GAMES at the top)
+  var OLD_ES = {
+    'Your old games': 'Tus partidas de antes', 'Kept for {n} days after you start over or load another save. The one you play now is kept too.': 'Se guardan {n} días después de empezar de cero o cargar otra partida. La que juegas ahora también se guarda.',
+    '{d} · {m} earned': '{d} · {m} ganados', 'Bring it back': 'Recuperarla', 'Your old game is back': 'Tu partida de antes volvió', 'Your old game could not be loaded': 'No se pudo cargar tu partida de antes', 'Start over from nothing?': '¿Empezar de cero?',
+    'For {n} days you can still bring this game back, here in Settings.': 'Durante {n} días todavía puedes recuperar esta partida, aquí en Ajustes.', 'Delete my save': 'Borrar mi partida', 'Cancel': 'Cancelar'
+  };
+  var oldL = null;
+  function L(s, v) {
+    var B = root.BackRoomLang; if (B && B.add && oldL !== B) { oldL = B; B.add(OLD_ES); }
+    return B ? B.t(s, v) : v ? s.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }) : s;
+  }
+  T.say = L; T.OLD_ES = OLD_ES;
+  T.startOver = function (gone) { return '<p>' + gone + '</p><p><b>' + L('For {n} days you can still bring this game back, here in Settings.', { n: T.SHELF.days }) + '</b></p>'; };
+  T.oldGames = function (store, cls) {
+    var a = store.shelf(), B = root.BackRoomLang; if (!a.length) return '';
+    function day(at) { try { return new Date(at).toLocaleDateString(B ? B.get() : 'en', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return new Date(at).toDateString(); } }
+    return '<div style="font-weight:800;margin:12px 0 2px">' + L('Your old games') + '</div><p class="note" style="margin:0 0 4px">' + L('Kept for {n} days after you start over or load another save. The one you play now is kept too.', { n: T.SHELF.days }) + '</p>' +
+      a.map(function (e) { return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0"><span>' + L('{d} · {m} earned', { d: day(e.at), m: T.money(e.m) }) + '</span><button type="button" class="' + (cls || '') + '" data-old="' + e.id + '" style="flex:none" data-no-ad-refresh>' + L('Bring it back') + '</button></div>'; }).join('');
   };
 
   // ---- one tab at a time (see the top)
@@ -242,6 +297,54 @@
     doc.body.appendChild(o);
     try { b.focus(); } catch (e) {}
   }
+
+  /* MENUS THAT STAY FRESH. m = T.menu(box) looks after a panel that is drawn as one piece of HTML.
+     m.patch(html) puts what changed (prices, grey or live buttons, bars, countdowns) into what is already there and gives true; no
+       button is replaced, so the place scrolled to, the keyboard's button and a tap under way are safe. When a row came or went it
+       changes nothing and gives false: then use
+     m.redraw(fn), where fn fills the box again: it keeps the place scrolled to and the button the keyboard was on.
+     m.held() is true while a finger or a mouse button is down in the box, and for a moment after that or after scrolling: wait. */
+  T.menu = function (box) {
+    var doc = box.ownerDocument, win = doc.defaultView, IDS = ['data-do', 'data-a', 'data-b', 'data-tj', 'data-buy', 'data-more', 'data-lup', 'data-mk', 'data-pick', 'data-act', 'data-k', 'data-i', 'data-t', 'data-pow', 'data-go', 'data-open', 'data-quick', 'data-on', 'data-mode', 'id'], GO = ['disabled', 'hidden', 'title', 'aria-pressed', 'aria-disabled'];
+    var down = false, at = -1e9, lost = null, now = function () { return win.performance.now(); };
+    box.addEventListener('pointerdown', function () { down = true; at = now(); }, true);
+    ['pointerup', 'pointercancel', 'blur'].forEach(function (k) { win.addEventListener(k, function () { if (down) { down = false; at = now(); } }, true); });
+    box.addEventListener('scroll', function () { at = now(); }, { passive: true, capture: true });
+    function key(e) { return IDS.map(function (k) { return e.getAttribute(k) || ''; }).join('|'); }
+    function same(a, b) {
+      var x = a.childNodes, y = b.childNodes, i; if (x.length !== y.length) return false;
+      for (i = 0; i < x.length; i++) if (x[i].nodeName !== y[i].nodeName || (x[i].nodeType === 1 && (key(x[i]) !== key(y[i]) || !same(x[i], y[i])))) return false;
+      return true;
+    }
+    function put(a, b) {
+      for (var i = 0; i < a.childNodes.length; i++) {
+        var p = a.childNodes[i], q = b.childNodes[i], j, k;
+        if (p.nodeType !== 1) { if (p.nodeValue !== q.nodeValue) p.nodeValue = q.nodeValue; continue; }
+        for (j = 0; j < q.attributes.length; j++) { k = q.attributes[j]; if (p.getAttribute(k.name) !== k.value) p.setAttribute(k.name, k.value); }
+        for (j = 0; j < GO.length; j++) if (p.hasAttribute(GO[j]) && !q.hasAttribute(GO[j])) p.removeAttribute(GO[j]);
+        put(p, q);
+      }
+    }
+    function buttons() { return Array.prototype.slice.call(box.querySelectorAll('button')); }
+    return {
+      held: function () { return down || now() - at < 300; },
+      patch: function (html) {
+        var t = doc.createElement('template'), on = doc.activeElement; t.innerHTML = html;
+        if (!same(box, t.content)) return false;
+        put(box, t.content);
+        if (on && on !== doc.body && box.contains(on) && on.disabled) lost = on;   // a button that turned grey lets go of the keyboard: give it back when it is live again
+        else if (lost && !lost.disabled) { if (doc.activeElement === doc.body && box.contains(lost)) lost.focus({ preventScroll: true }); lost = null; }
+        return true;
+      },
+      redraw: function (fn) {
+        var on = doc.activeElement, had = on && on !== box && box.contains(on), l = had ? buttons() : [], n = l.indexOf(on), k = had ? key(on) : '', y = box.scrollTop;
+        lost = null; fn(); box.scrollTop = y; if (!had) return;
+        var m = buttons(), e = m.filter(function (b) { return key(b) === k; })[0];
+        if (!e || e.disabled) e = m.slice(Math.max(0, n)).concat(m.slice(0, Math.max(0, n)).reverse()).filter(function (b) { return !b.disabled; })[0];
+        if (e) e.focus({ preventScroll: true });
+      }
+    };
+  };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = T;
   else root.Tycoon = T;

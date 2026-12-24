@@ -1,10 +1,11 @@
 /*
  * Missions (RP.missions): each is data plus a few functions, registered with RP.missions.register({...}):
  *   id, title, blurb, atmos, start (spot), out (the way out, for the full map), loadout {weaponId: reserve rounds}, armour, alert (true: alert level runs,
- *   false: locked), reinforce, spawns, setup(m) (place guards, guests, pickups), steps: [{ text, sub, at (objective
+ *   false: locked), reinforce (false: nobody else comes; a list of groups: those and no more), shooters (how many may fire at you at once,
+ *   below what the difficulty allows; not on Hard), spawns, setup(m) (place guards, guests, pickups), steps: [{ text, sub, at (objective
  *   position), check(m, dt) -> true when done, enter(m) }], checkpoints (step indexes to restart from), rate(m).
  * The mission runner (RP.Run) handles objectives, checkpoints, failure and the results screen.
- * Free roam is registered here too (free: true): its one step counts the guards placed at the start.
+ * Free roam is registered here too (free: true, safe: where you may get up after a fall, map spots or points): its one step counts the guards placed at the start.
  */
 (function () {
   'use strict';
@@ -26,21 +27,23 @@
   RP.missions.register({
     id: 'villa', num: 1, title: 'Lemon Light', where: 'Villa Calcara, Amalfi · dusk',
     blurb: 'Halcyon Group\'s fixer is hosting a party on the terrace of Villa Calcara. His ledger of payments sits in the study. Slip in from the lemon terraces, take it, and leave by the cliff steps. Going unseen earns the Ghost rating.',
-    tips: ['Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.', 'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.', 'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.'],
-    atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true,
-    loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa' },
+    tips: ['Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.', 'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.', 'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.', 'Tip: keep out of the lamplight. In the dark, guards take longer to notice you.'],
+    atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true, armour: 75, shooters: 2,
+    reinforce: [['sentry', 'sentry'], ['sentry', 'enforcer']],
+    loadout: { knife: 0, corsa: 45, vespa: 96, smoke: 2, frag: 1, _start: 'corsa', _throw: 'smoke' },
     spawns: [{ x: -128, z: 31 }, { x: -150, z: -10 }, { x: -92, z: 35 }, { x: -176, z: 2 }],
     setup: function (m) {
-      // gate
-      guard('sentry', -134, 11, Math.PI / 2); guard('sentry', -134, 15.5, Math.PI / 2);
+      if (RP.settings.difficulty !== 'hard') m.reinforce = m.reinforce.slice(0, 1);   // (the second group only comes on Hard)
+      // main gate: these two mind the gate, whatever goes on inside, unless it comes to them
+      guard('sentry', -134, 11, Math.PI / 2, { holds: true }); guard('sentry', -134, 15.5, Math.PI / 2, { holds: true });
       // garden patrols
       guard('sentry', -186, 10, 0, { patrol: [V(-186, 10), V(-160, 10), V(-155.5, 22), V(-186, 14)] });
       guard('sentry', -192, 30, 0, { patrol: [V(-189, 30), V(-188.5, 20), V(-178, 15.5)] });   // the garden's north-west corner is steep hillside (33 m at x -192, z 12), so this walk stays on the lawn
       // service gate on the north wall
       guard('sentry', -165, 3.5, Math.PI);
-      // terrace: enforcers among the guests, one walking the balustrade
-      guard('enforcer', -152, 46, -Math.PI / 2);
-      guard('enforcer', -184, 58, 0, { patrol: [V(-184, 58), V(-154, 60), V(-150, 48), V(-184, 46)] });
+      // terrace: enforcers among the guests, one walking the balustrade. They stay with the party when there is trouble elsewhere
+      guard('enforcer', -152, 46, -Math.PI / 2, { holds: true });
+      guard('enforcer', -184, 58, 0, { holds: true, patrol: [V(-184, 58), V(-154, 60), V(-150, 48), V(-184, 46)] });
       // inside: an elite by the study door, a marksman on the roof terrace
       guard(RP.settings.difficulty === 'hard' ? 'elite' : 'sentry', -173, 29, Math.PI);
       guard('marksman', -160, 22, 2.4, { y: 24 + 7.5 });   // on the roof terrace's tiles
@@ -64,7 +67,7 @@
       { text: 'Get out by the cliff steps', sub: 'The steps go down from the west end of the terrace to the landing.', at: V(-178, 84, 3), checkpoint: true, enter: function (m) { RP.Run.interact = null; ledger(m); m.book.visible = false; },
         check: function (m) { var p = RP.G.player; return p.pos.z > 74 && Math.abs(p.pos.x + 178) < 5; } }
     ],
-    rate: function (m) { return [['Ghost (never seen)', m.unseen], ['Takedowns', RP.Run.stats.takedowns], ['Time', RP.Run.time()]]; }
+    rate: function (m) { return [['Ghost (never seen)', m.unseen], ['Guards down', RP.G.player.kills], ['Time', RP.Run.time()]]; }
   });
 
   // ------------------------------------------------------------------ 2. Piazza Duomo: the firefight
@@ -72,17 +75,20 @@
     id: 'piazza', num: 2, title: 'Saint\'s Square', where: 'Piazza Duomo, Amalfi · late afternoon',
     blurb: 'Your contact is pinned down in the cathedral porch at the top of the steps, and Halcyon\'s men hold the square. Come in through the Porta della Marina, clear the piazza, and get to the porch. Use the fountain, the stall and the van for cover.',
     tips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: a grenade moves men who will not leave their cover.', 'Tip: first aid and armour lie at the edges of the square.'],
-    atmos: 'golden', start: { x: 0.5, z: 11, y: 2.6, yaw: Math.PI }, alert: true, reinforce: false, armour: 100,
+    atmos: 'late', start: { x: 0.5, z: 11, y: 2.6, yaw: Math.PI }, alert: true, reinforce: false, armour: 100,
     loadout: { corsa: 60, tern: 150, breaker: 30, frag: 3, smoke: 1, _start: 'tern' },
     setup: function (m) {
       // the café is full; everybody runs when it starts
       for (var i = 0; i < 9; i++) RP.AI.spawnCiv({ x: -13 + (i % 2) * 2.5, z: -32 + i * 3 }, { talk: true, wander: 0 });
       for (i = 0; i < 4; i++) RP.AI.spawnCiv({ x: -2 + i * 2, z: -10 }, { wander: 6 });
       m.wave = 0; m.waves = [
-        [['sentry', -3, -27], ['sentry', 6, -29], ['enforcer', 2, -34], ['sentry', -10, -36], ['enforcer', 8, -14], ['sentry', -15, -16]],
-        [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 30, -27, 13]],
+        [['sentry', -3, -27], ['sentry', 6, -29], ['enforcer', 2, -34], ['sentry', -10, -36], ['enforcer', 7, -33], ['sentry', -15, -26]],
+        [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 27.5, -36, 13, 29.6, -15.6]],   // (the marksman: behind the north terrace's balustrade or between two of the porch's columns, whichever you are not beside)
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
+      m.waves[0].late = 3; m.waves[1].late = m.waves[2].late = 2; m.waves[1].gap = 14; m.waves[2].gap = 22;   // (the fights build up: the second half of them comes `gap` s after the first, or once the first are nearly all down)
+      // with you up at the porch already, they come for it across the square instead
+      m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2; m.waves[2].alt.gap = 22;
       pickup('armour', -14, 12, 2.6); pickup('mod:grip', 3.2, 12.5, 2.6); pickup('mod:extmag', -2.4, 12.5, 2.6); pickup('ammo', -16, -10, 5); pickup('health', 9, -40, 5); pickup('ammo', 12, -6, 5);
     },
     steps: [
@@ -90,13 +96,13 @@
         check: function (m) { return RP.G.player.pos.z < 1; } },
       { text: 'Clear the piazza', sub: 'Wave 1 of 3', at: null, checkpoint: true,
         enter: function (m) { spawnWave(m, 0); },
-        check: function (m) { return waveDone(m, 0); } },
+        check: function (m, dt) { return waveDone(m, 0, dt); } },
       { text: 'More of them from the main street', sub: 'Wave 2 of 3 · watch the cathedral porch', at: null, checkpoint: true,
-        enter: function (m) { spawnWave(m, 1); RP.AI.say(RP.G.guards[RP.G.guards.length - 1], 'flank'); },
-        check: function (m) { return waveDone(m, 1); } },
+        enter: function (m) { nextWave(m, 1); },
+        check: function (m, dt) { return waveDone(m, 1, dt); } },
       { text: 'The elite squad holds the steps', sub: 'Wave 3 of 3', at: V(19, -20, 9), checkpoint: true,
-        enter: function (m) { spawnWave(m, 2); },
-        check: function (m) { return waveDone(m, 2); } },
+        enter: function (m) { nextWave(m, 2); },
+        check: function (m, dt) { return waveDone(m, 2, dt); } },
       { text: 'Reach your contact in the cathedral porch', at: V(30, -20, 13),
         enter: function (m) { m.contact = RP.AI.spawnCiv({ x: 31.2, z: -20, y: 13, yaw: -Math.PI / 2 }, { wander: 0 }); m.contact.scare = function () {}; },
         check: function (m, dt) {
@@ -107,26 +113,30 @@
     rate: function (m) { var p = RP.G.player; return [['Accuracy', p.shots ? Math.round(p.hits / p.shots * 100) + '%' : '—'], ['Defeated', p.kills], ['Time', RP.Run.time()]]; }
   });
   function spawnWave(m, i) {
-    m.waveGuards = m.waveGuards || [];
-    m.waveGuards[i] = m.waves[i].map(function (w) {
-      var g = RP.AI.spawnGuard(w[0], { x: w[1], z: w[2], y: w[3], yaw: 0 });
-      if (w[0] === 'marksman') { g.post = { x: w[1], z: w[2], yaw: -Math.PI / 2 }; }
-      RP.AI.alertGuard(g, RP.G.player.pos, false); g.react = 0.6 + Math.random() * 0.8;
-      return g;
-    });
+    var P = RP.G.player.pos, L = m.waves[i]; m.waveGuards = m.waveGuards || [];
+    if (L.alt && L.some(function (w) { return Math.hypot(w[1] - P.x, w[2] - P.z) < 16 && Math.abs((w[3] || P.y) - P.y) < 5; })) L = L.alt;
+    var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: L.gap || 11, men: L.slice(n) } : null;
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
+  // a breath between two fights: time to reload, heal and find a place before the next men come
+  function nextWave(m, i) { m.next = { i: i, t: m.from === i + 1 ? 2.5 : 5 }; }
+  // they run in from somewhere you can't see, the marksman to a post of his own (one of two: never the one beside you)
+  function comes(w) {
+    var P = RP.G.player.pos, far = w[4] == null ? 1 : Math.hypot(w[1] - P.x, w[2] - P.z) - Math.hypot(w[4] - P.x, w[5] - P.z), other = w[4] != null && (Math.abs(far) > 12 ? far < 0 : Math.random() < 0.5);
+    return RP.AI.arrive(w[0], { x: other ? w[4] : w[1], z: other ? w[5] : w[2], y: w[3] }, { post: w[0] === 'marksman' });
+  }
   // done when they are all down; how many are left stands under the objective, and the marker leads to the last two
-  function waveDone(m, i) {
+  function waveDone(m, i, dt) {
+    if (m.next) { if ((m.next.t -= dt || 0) <= 0) { var ni = m.next.i; m.next = null; spawnWave(m, ni); RP.AI.say(m.waveGuards[ni][0], 'push'); } return false; }
     var L = m.waveGuards && m.waveGuards[i]; if (!L) return false;
-    var up = L.filter(function (g) { return g.alive; }), k = i + ':' + up.length; if (!up.length) return true;
-    if (m.left !== k) { m.left = k; if (up.length < L.length) RP.HUD.objective(m.def.steps[m.step].text, RP.t('Wave {n} of 3 · {k} left', { n: i + 1, k: up.length })); }
-    if (up.length <= 2) { var P = RP.G.player.pos, g = up.sort(function (a, b) { return a.pos.distanceTo(P) - b.pos.distanceTo(P); })[0]; RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(g.pos.x, g.pos.y + 0.5, g.pos.z); }
+    var up = L.filter(function (g) { return g.alive; }), late = m.late; if (late && ((late.t -= dt || 0) <= 0 || up.length < 2)) { m.late = null; late.men.map(comes).forEach(function (g) { L.push(g); up.push(g); }); RP.AI.say(up[up.length - 1], 'push'); }
+    var left = up.length + (m.late ? m.late.men.length : 0), k = i + ':' + left; if (!left) return true;
+    if (m.left !== k) { m.left = k; if (left < m.waves[i].length) RP.HUD.objective(m.def.steps[m.step].text, RP.t('Wave {n} of 3 · {k} left', { n: i + 1, k: left })); }
+    if (left <= 2) { var P = RP.G.player.pos, g = up.sort(function (a, b) { return a.pos.distanceTo(P) - b.pos.distanceTo(P); })[0]; RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(g.pos.x, g.pos.y + 0.5, g.pos.z); }
     return false;
   }
 
   // ------------------------------------------------------------------ mission 3: the coast road
-  function chasers() { return RP.Vehicles.list.filter(function (v) { return v.ai && !v.dead && !v.ai.out; }).length; }
   RP.missions.stranded = stranded;   // (jobs.js too)
   function stranded(m, dt) {
     // on foot, or sitting in a wreck, with nothing to drive: after 8 s a car stands on the road, near enough to run to, out of sight if it can be
@@ -137,9 +147,7 @@
   }
   function pursuit(m, dt, want, level) {
     stranded(m, dt);
-    // keep Halcyon on your tail: up to `want` cars, a new one every so often from behind; the alert stays up
-    m.chT = (m.chT == null ? 4 : m.chT) - dt;
-    if (m.chT <= 0 && chasers() < want && RP.G.player.vehicle) { RP.Vehicles.chaser(75 + Math.random() * 30); m.chT = 11 + Math.random() * 6; RP.AI.line && RP.emit('sub', 'Radio: ' + ['He is on the coast road, heading east!', 'Second car, close up on him!', 'Run him off the road!'][Math.floor(Math.random() * 3)], 3); }
+    RP.Pursuit.direct(dt, want);   // up to `want` of Halcyon's saloons on your tail; the alert stays up
     m.alT = (m.alT || 0) - dt; if (m.alT <= 0) { m.alT = 2; RP.Alert.floor = level; if (RP.Alert.level < level) RP.Alert.set(level); RP.Alert.seen(RP.G.player.pos); }
   }
   function spareCar(p) {
@@ -157,26 +165,44 @@
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
     blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
     tips: ['Tip: ease off before the bends. A scrape along the wall costs less than a crash.', 'Tip: you can shoot from the car. Aim for the driver.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
-    atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true,
+    footTips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
+    atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true, quiet: 90,
+    // Halcyon's two road blocks (js/roadblock.js): one past the belvedere, one at the top of the long climb
+    blocks: [
+      { s: 587, from: 306, cars: [[0, -1.95, 62], [14, -3.15, 176]], bar: [0.6, 2.0, 3.1], gas: [-2.5, -2.9], over: 0, men: [['enforcer', 1.9, -2.7], ['sentry', 2.6, -0.8], ['sentry', 16.8, -2.6]],
+        say: [[215, 'Radio: Road block in place at the lemon terraces. They will not get past it.', 4], [118, 'Radio: Road block ahead! Go through the barrier on the sea side, or put a round in those gas bottles.', 5]] },
+      { s: 1380, from: 1160, cars: [[0, -2.35, 38], [0, 1.62, -38]], gas: [-3.4, 2.7], over: 1, men: [['elite', 2.9, -2.6], ['enforcer', 3, 1.9], ['shotgunner', 4.4, -0.2]],
+        say: [[190, 'Radio: Second road block, top of the climb. Stop them there!', 3.5], [105, 'Radio: Two cars nose to nose. Ram them where they meet, or blow the bottles.', 4.5]] }
+    ],
     loadout: { corsa: 90, vespa: 192, frag: 2, _start: 'corsa' },
     setup: function (m) {
-      pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1456, -58, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);
-      for (var i = 0; i < 5; i++) RP.AI.spawnCiv({ x: 4 + i * 3, z: 24 + (i % 2) * 2 }, { wander: 6 });
+      pickup('mod:extmag', 22, 22, 2.6); pickup('health', 468, 39, 33.8); pickup('armour', 1455.4, -52.8, 20); pickup('health', 1453.4, -54.2, 20); pickup('health', 1392, -27, 7.6); pickup('ammo', 1420, 0, 3.4);
+      // people on the waterfront, clear of the road you drive off along
+      [[-6.2, 11.4, 1.2, 1], [-5.1, 11.9, -2.0, 1], [2.4, 20.6, 0.6, 1], [3.5, 21.2, -2.5, 1], [-20, 14, 0, 0]].forEach(function (q) { RP.AI.spawnCiv({ x: q[0], z: q[1], yaw: q[2] }, { wander: q[3] ? 0 : 5, talk: !!q[3] }); });
+      // Halcyon's men in the far town, between the street's end and the launch: the walk past the church, its square, the promenade, the pier
+      guard('sentry', 1408, -19, Math.PI / 2, { patrol: [V(1422, -19), V(1402, -19.5), V(1397, -31), V(1402, -19.5)] });
+      guard('enforcer', 1391, -28.5, Math.PI / 2); guard('sentry', 1385.5, -23, Math.PI / 2);
+      guard('enforcer', 1395, -4, Math.PI, { holds: true });
+      guard('sentry', 1366, 18.4, Math.PI, { y: 1.7, holds: true }); guard(RP.settings.difficulty === 'hard' ? 'elite' : 'enforcer', 1366.4, 31.2, Math.PI, { y: 1.7, holds: true });
     },
     steps: [
       { text: 'Take the Brezza Spider', sub: { keys: 'Any car will do. E by the door. W and S drive, A and D steer, Space is the handbrake.', pad: 'Any car will do. Y by the door. The left stick drives and steers, A is the handbrake.', touch: 'Any car will do. Tap Drive by the door. The left thumb steers; Go and Brake are on the right.' }, at: V(30, 17.5, 2.9),
         check: function (m) { return !!RP.G.player.vehicle; } },
       { text: 'Take the coast road east', sub: 'Through the first tunnel to the belvedere', at: V(466, 36, 33.8), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 9; },
-        check: function (m, dt) { pursuit(m, dt, 1, 2); return RP.G.player.pos.x > 440; } },
-      { text: 'Keep going: over the viaduct', sub: 'They have called in the helicopter', at: V(880, 16, 32), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 3; },
+        enter: function (m) { ensureCar(); },
+        // (their helicopter is waiting where the first tunnel ends)
+        check: function (m, dt) {
+          var x = RP.G.player.pos.x; if (!m.air && x > 298 && RP.G.player.vehicle) { m.air = true; m.alT = 0; RP.Alert.floor = 4; RP.Alert.set(4, null, true); RP.Heli.meet(); }
+          pursuit(m, dt, x > 190 ? 2 : 1, m.air ? 4 : 2); return x > 440;
+        } },
+      { text: 'Keep going: over the viaduct', sub: 'Swerve when the helicopter fires down the road', at: V(880, 16, 32), checkpoint: true,
+        enter: function (m) { ensureCar(); },
         check: function (m, dt) { pursuit(m, dt, 2, 4); return RP.G.player.pos.x > 870; } },
       { text: 'Through the second tunnel and down into the town', sub: 'Follow the street down to the piazzetta', at: V(1458, -56, 20), checkpoint: true,
-        enter: function (m) { ensureCar(); m.chT = 3; },
-        check: function (m, dt) { pursuit(m, dt, 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },
+        enter: function (m) { ensureCar(); },
+        check: function (m, dt) { pursuit(m, dt, RP.Pursuit.you().s > 1500 ? 1 : 2, 4); return near(RP.G.player, { x: 1458, z: -56 }, 16); } },   // (one car comes down into the town after you)
       { text: 'Get down to the pier', sub: 'The stair lane by the piazzetta leads to the church and the beach. The launch is at the gangway.', at: V(1361.9, 40, 1), checkpoint: true, boat: true,
-        enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); },
+        enter: function (m) { RP.Alert.floor = 0; RP.Alert.set(Math.max(RP.Alert.level, 3)); RP.emit('sub', 'Radio: On foot from here. They have men by the church, and two more on the pier.', 4.5); },
         check: function (m) { var p = RP.G.player; return !!(p.vehicle && p.vehicle.ty.water); } },
       { text: 'Head out to sea', sub: 'South, away from the coast', at: V(1360, 210, 0),
         check: function (m) { return RP.G.player.pos.z > 190; } }
@@ -188,8 +214,9 @@
   RP.missions.register({
     id: 'free', num: 0, title: 'Free Roam', where: 'Amalfi · afternoon', free: true,
     blurb: 'The whole town and every weapon. Halcyon\'s guards hold the villa, the harbour, the piazza and the coast road: take them all down, any way you like (a marker leads to the nearest). Start trouble and the alert level climbs; break line of sight and stay out of the search circle to shake them off.',
-    atmos: 'afternoon', start: { x: -4, z: 16, y: 2.6, yaw: Math.PI }, alert: true, armour: 50, traffic: true,
+    atmos: 'afternoon', start: { x: -4, z: 16, y: 2.6, yaw: Math.PI }, alert: true, armour: 100, traffic: true,
     loadout: { knife: 0, bat: 0, crowbar: 0, hammer: 0, club: 0, machete: 0, corsa: 90, bastion: 36, vespa: 192, tern: 180, gale: 150, breaker: 42, twinbore: 30, longreach: 30, mauler: 200, thumper: 8, hornet: 4, frag: 4, sticky: 3, smoke: 3, _start: 'corsa' },
+    safe: ['marina', 'mainStreet', { x: -150, z: -22, y: 16.5 }, { x: -62, z: 26, y: 4.8 }, { x: 26, z: -78, y: 14.1 }, { x: 58, z: -46, y: 13 }, { x: 210, z: 26, y: 21.4 }, 'belvedere', 'coveBridge', 'busStop', 'piazzetta', 'bowlBeach'],
     setup: function (m) {
       guard('sentry', 8, -30, -2.4); guard('sentry', -12, -8, 2.6, { patrol: [V(-12, -8), V(6, -8), V(6, -34), V(-12, -34)] });
       guard('sentry', 28.5, 27.2, Math.PI); guard('enforcer', 18, 30, 2.8, { patrol: [V(18, 30), V(34, 30), V(35, 70), V(18, 30)] });
@@ -204,7 +231,7 @@
     },
     // the bounty: every guard placed at the start; the marker follows the nearest one still standing
     steps: [{ text: 'Clear Halcyon out of Amalfi', sub: 'The marker leads to the nearest of them', at: null,
-      enter: function (m) { m.bounty = RP.G.guards.filter(function (g) { return g.alive; }); m.bLeft = -1; m.bT = 0; },
+      enter: function (m) { m.bounty = RP.G.guards.filter(function (g) { return g.no != null; }); m.bLeft = -1; m.bT = 0; },
       check: function (m, dt) {
         m.bT -= dt; if (m.bT > 0) return false; m.bT = 0.4;
         var p = RP.G.player, left = 0, nearest = null, nd = 1e9;

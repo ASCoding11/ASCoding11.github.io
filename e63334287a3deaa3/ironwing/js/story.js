@@ -25,7 +25,7 @@
         after: 'Three raids, and the field still stands. That night the first Herons flew in: bombers of our own, within reach of everything the enemy has.'
       },
       longreach: {
-        before: 'The raids on the field were armed and fuelled from Tern Rock. Four Herons can reach it now, if somebody keeps the fighters off them all the way there and all the way back.',
+        before: 'The raids on the field were armed and fuelled from Tern Rock. Four Herons can reach it now, if somebody keeps the fighters off them all the way there, and until they are clear of the island.',
         after: 'Tern Rock burned for two days, and the enemy\'s forward fields are living on what they already hold. They cannot afford to leave the Resolute afloat now. And they know where she is.'
       },
       fleetshield: {
@@ -50,8 +50,13 @@
       },
       lastlight: {
         before: 'The Hadrun is in the open, steaming west into the sunset. Six Herons are on their way to her, and the Whistlers go in first. If she is still afloat when the light goes, she is gone for good.',
-        after: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home, and Hale was waiting at the wingtip. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.'
+        after: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.',
+        // straight after the mission it says how Hale came home: he may have been shot down in it
+        hale: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home, and Hale was waiting at the wingtip. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.',
+        wet: 'The Hadrun went down with the sun. You came aboard the Resolute by her deck lights, the last aircraft home. A destroyer had already pulled Hale out of the sea, and he was waiting at the wingtip, wet through. The Kalder Sea is open. The squadron\'s board has a new line at the top, in fresh chalk: your name, and nothing after it.'
       }
     }
   };
+  // what the results screen shows for the mission just flown
+  IW.story.told = () => { const M = IW.mission, ch = IW.story.chapters[M.def.id]; return ch && (ch[M.flags.haleDown ? 'wet' : 'hale'] || ch.after); };
 })();
