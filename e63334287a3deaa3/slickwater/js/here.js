@@ -3,6 +3,8 @@
  *   a neighborhood   the first time you have been in it for a moment
  *   a known place    the first time you stand before it (or roll by slowly) and look at it: the places of the map (js/atlas.js)
  * Once each from one start of the game to the next. Never over talk, a mission's card, a fight or a chase. Settings, Screen: "Names of places".
+ *   the ways out    the four bridges and the four tunnels are shut: said as you drive up, again at the fence, and by the officer there if you walk or roll up to them.
+ *                   Every time you come, also in a chase and with the names switched off: it is where the road ends
  *   RP.Here.said   what has been said: { 'd:SoHo': 1, 'p:flatiron': 1 }     RP.Here.on   what stands there now, or ''
  */
 (function () {
@@ -25,6 +27,23 @@
     N.said[key] = 1; N.on = name; el.children[0].textContent = name; el.children[1].textContent = line || ''; el.classList.add('on'); up = 4.6 + Math.min(2.4, (line || '').length / 40); rest = up + 7; RP.emit('here', key);
   }
   function hush() { up = 0; N.on = ''; if (el) el.classList.remove('on'); }
+  // ---- the ways off the island. told: how much has been said on this visit (1 on the way up, 2 at the fence, 3 by the officer)
+  var MOUTH = { holland: 'Holland Tunnel', lincoln: 'Lincoln Tunnel', midtown: 'Midtown Tunnel', battery: 'Battery Tunnel' }, told = {}, turn = 0;
+  var OFFICER = ['Bridge is closed. Best view in town, though. Then back the way you came.', 'Sorry, nobody gets across. You can turn around right here.', 'Closed until the engineers are happy. They are never happy. Turn around, please.'];
+  function shut(p) {
+    var H = RP.HUD, S = RP.Sets, C = RP.Roads.cuts || [], v = p.vehicle, a = v ? v.pos : p.pos, sp = v ? Math.hypot(v.vx, v.vz) : 0, i, k, o, l; if (!S || !p.alive || v && v.ty.air || H.cardT > 0) return;
+    for (i = 0; i < C.length; i++) {
+      var ramp = S.get('shut' + i + 'up'), hw = C[i].hw + 1; o = S.get('shut' + i); if (!o || !ramp) continue; k = 'shut' + i;
+      l = S.local(o, a.x, a.z); if (Math.abs(l[0]) < hw && l[1] > -42 - sp * 2.5 && l[1] < 3 && a.y > o.y - 8 && a.y < o.y + 14) {
+        if ((told[k] || 0) < 2) { told[k] = 2; say('x:' + k, t('The bridge is closed here'), t('Turn around: Manhattan is behind you.')); }
+        else if (told[k] === 2 && up <= 0 && l[1] > -24 && sp < 3 && !(RP.Police && RP.Police.level) && !RP.Alert.level && !H.lineNow && !H.subs.length) { told[k] = 3; RP.emit('sub', t('Officer: ') + t(OFFICER[turn++ % OFFICER.length]), 4.5); }
+        return;
+      }
+      l = S.local(ramp, a.x, a.z); if (Math.abs(l[0]) < hw && l[1] > 0 && l[1] < 110 && a.y > ramp.y - 1 && a.y < ramp.y + 9) { if (!told[k]) { told[k] = 1; say('x:' + k, t(C[i].name), t('Closed halfway across. Go up for the view, then turn around.')); } return; }
+      if (told[k] && a.y < 6 && Math.hypot(l[0], l[1]) > 350) told[k] = 0;
+    }
+    for (k in MOUTH) { if (!(o = S.get(k))) continue; l = S.local(o, a.x, a.z); var d = Math.hypot(l[0], l[1]); if (d > 200) told[k] = 0; else if (!told[k] && l[1] < 4 && l[1] > -30 - sp * 1.5 && Math.abs(l[0]) < 9 && a.y < 4) { told[k] = 1; say('x:' + k, t(MOUTH[k]), t('Shut for now. Nobody drives off the island.')); } }
+  }
   // the place you look at: near enough for its kind and in the middle of the view. Five times a second is plenty
   function before(p) {
     var L = RP.Atlas.places, c = RP.R.camera, m = c.matrixWorld.elements, fx = -m[8], fz = -m[10], l = Math.hypot(fx, fz) || 1, at = p.vehicle ? p.vehicle.pos : p.pos, best = null, b = 0.8, i; fx /= l; fz /= l;
@@ -36,11 +55,11 @@
   }
   function frame(dt, sdt, on) {
     if (!on || !sdt) { if (el && !on) hush(); return; } if (rest > 0) rest -= sdt; if (up > 0 && (up -= sdt) <= 0) hush();
-    if (up > 0 && (RP.HUD.cardT > 0 || RP.Alert.level > 0)) { hush(); rest = 3; } if (RP.settings.names === false || (look -= sdt) > 0) return; look = 0.2; var p = G.player; if (!p) return;
+    if (up > 0 && (RP.HUD.cardT > 0 || RP.Alert.level > 0)) { hush(); rest = 3; } if ((look -= sdt) > 0) return; look = 0.2; var p = G.player; if (!p) return; shut(p); if (RP.settings.names === false) return;
     var d = RP.Gps.district; if (d !== zone) { zone = d; zoneT = 0; } else zoneT += 0.2; if (busy()) { eye = null; return; }
     if (d && zoneT > 1.6 && !N.said['d:' + d]) { say('d:' + d, t(d), LINE[d] ? t(LINE[d]) : ''); return; }
     if (!RP.Atlas.ready || p.vehicle && Math.hypot(p.vehicle.vx, p.vehicle.vz) > 7 || (p.vehicle && p.vehicle.ty.air)) { eye = null; return; }
     var q = before(p); if (!q || q !== eye) { eye = q; eyeT = 0; return; } if ((eyeT += 0.2) < 0.8) return; var w = RP.Atlas.words(q); say('p:' + q.key, w[0], w[1] || RP.Atlas.facts(q));
   }
-  RP.sys.add('here', { order: 91, frame: frame, init: function () { el = document.getElementById('place'); }, start: function () { N.said = {}; zone = ''; zoneT = 0; eye = null; rest = 4; hush(); }, clear: hush });
+  RP.sys.add('here', { order: 91, frame: frame, init: function () { el = document.getElementById('place'); }, start: function () { N.said = {}; told = {}; zone = ''; zoneT = 0; eye = null; rest = 4; hush(); }, clear: hush });
 })();
