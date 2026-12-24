@@ -47,8 +47,16 @@
 
   // ------------------------------------------------------------------ the two towers at 34th Street and Third, measured in the aerial photo of 2024 (tools/photos/air.py; it leans 0.15 m west and 0.37 m uptown for every metre of height)
   // 511 Third Avenue: a foot of six floors over the whole plot; the tower behind a terrace, its downtown front askew; a lower wing to the east in two steps
-  D.esThird511.t = [[0, 25, D.esThird511.t[0][2]], [25, 45, [1220.6, 839.5, 1220.6, 846, 1249.5, 856, 1252, 862.3, 1266.2, 862.3, 1266.2, 832.2, 1251.1, 832.2, 1251.1, 839.5]], [45, 75, [1220.6, 839.5, 1220.6, 846, 1249.5, 856, 1250.5, 859.4, 1262.4, 859.4, 1262.4, 834.5, 1251.1, 834.5, 1251.1, 839.5]],
-    [75, 108, [1220.6, 839.5, 1220.6, 846, 1247, 855.2, 1247, 839.5]], [108, 121.9, [1222, 839.5, 1222, 844, 1244, 848, 1244, 839.5]]];
+  // 511 Third, from the aerial of 2024: the tower's downtown side comes forward in three steps, white piers run up between bands of window, the low part has piers 7.4 m apart with one white line across; the balconies in the second bay are judged
+  var LOW = [1220.6, 839.5, 1220.6, 849.6, 1227.2, 849.6, 1227.2, 852.3, 1237.8, 852.3, 1237.8, 856];
+  D.esThird511.t = [[0, 25, D.esThird511.t[0][2]], [25, 45, LOW.concat([1249.5, 856, 1252, 862.3, 1266.2, 862.3, 1266.2, 832.2, 1251.1, 832.2, 1251.1, 839.5])], [45, 75, LOW.concat([1250.5, 856, 1250.5, 859.4, 1262.4, 859.4, 1262.4, 834.5, 1251.1, 834.5, 1251.1, 839.5])],
+    [75, 108, LOW.concat([1247, 856, 1247, 839.5])], [108, 121.9, [1222, 839.5, 1222, 848, 1227.2, 848, 1227.2, 850.5, 1244, 850.5, 1244, 839.5]]];
+  L.style('es511W', { kind: 0, tex: 'stucco', wall: '#cfd1cd', rough: 0.6, grit: 0.4 });
+  M.esThird511 = { shell: function (k) {
+    var pier = function (x, z, a, b) { k.box(x, z + 0.17, 0.95, 0.4, a, b, 'es511W', { plain: true }); };
+    [1221.1, 1225, 1232.2, 1239.7, 1247.1, 1254.5, 1261.6, 1265.7].forEach(function (x) { pier(x, 862.3, 4.5, x > 1252 ? 45 : 25.6); }); k.box(1243.4, 862.45, 45.6, 0.36, 13.6, 14.6, 'es511W', { plain: true });
+    pier(1225.3, 849.6, 25, 108); pier(1234.6, 852.3, 25, 108); pier(1242.1, 856, 25, 108); pier(1246.4, 856, 25, 108); pier(1255.6, 859.4, 45, 75.6); pier(1261.8, 859.4, 45, 75.6);
+  }, detail: function (k, d, q) { k.at(1230.9, 852.3, 0); for (var y = q.gh + Math.ceil((26 - q.gh) / q.f) * q.f; y < 104; y += q.f) O.balcony(k, 0, 5.4, y + 0.12, 1.3, 'esRailG'); k.at(); } };
   // 501 Third Avenue: white walls, closed to the east but for one strip of windows; downtown strips of narrow windows and one wide one; glass uptown and to the avenue, and living rooms of glass that hang out over the avenue
   L.style('es501W', { kind: 0, tex: 'stucco', wall: '#cbcdc9', rough: 0.6, jh: 3.2, jw: 0, grit: 0.4 });
   L.style('es501G', { kind: 1, bay: 1.6, fh: 3.2, w: 1.52, h: 2.55, sill: 0.35, n: 1, px: 1, py: 1, dep: 0.06, fr: 0.04, tex: 'stucco', wall: '#cbcdc9', mu: '#5d686d', gl: '#bfd0d8', bl: 0.3, e: 0.2, lit: 0.9, f0: 0.18, metal: 0.2, rough: 0.35, grit: 0.2 });
@@ -62,7 +70,8 @@
     box(1223, 894, 1236, 903, y1, 106.7, 'es501W', 1); k.cap([1223, 894, 1236, 894, 1236, 903, 1223, 903], 106.7, 'gravel'); E.solid(k, d.t, 185);
   } };
   // 34 East 35th: 191 feet, says fieldcondition.com, not the 64 m reckoned before
-  D.es35e34.t[0][1] = 58.2;
+  // its steps back from the street and the yard, 3 m above the twelfth floor and 3 more for the penthouses, are judged: only that some flats have terraces is published
+  (function () { var P = D.es35e34.t[0][2]; D.es35e34.t = [[0, 40, P], [40, 51.5, [798.8, 805.5, 798.8, 828.8, 848.6, 828.8, 849.3, 814.7, 853.2, 814.7, 853.9, 805.5]], [51.5, 58.2, [802, 808.5, 802, 825.8, 846, 825.8, 846, 808.5]]]; })();
   // 201 East 23rd: loggias in the brick, at the avenue corner of the west front; 350 East 18th: iron balconies on the upper floors (which ones, and where, is judged)
   M.es23e201 = { detail: function (k, d, q) {
     E.front(k, 'w', 1223.5, 1735.2); for (var n = 3; n < 13; n++) { var y = q.gh + n * q.f; if (y > 42) break; k.quad([-1.9, y + 0.1, 0.05], [1.9, y + 0.1, 0.05], [1.9, y + 2.75, 0.05], [-1.9, y + 2.75, 0.05], 'esDark', { plain: true }); k.quad([-1.6, y + 0.15, 0.07], [1.6, y + 0.15, 0.07], [1.6, y + 2.4, 0.07], [-1.6, y + 2.4, 0.07], 'glassDoor', { plain: true }); V.slab(k, -2, 2, y - 0.08, y + 0.1, 0.24, q.trim, { under: true }); V.slab(k, -1.95, 1.95, y + 0.1, y + 1.1, 0.2, 'esRailB', { z0: 0.17, top: false, noEnds: true }); V.slab(k, -2.1, 2.1, y + 2.75, y + 3, 0.16, q.trim, { under: true }); }

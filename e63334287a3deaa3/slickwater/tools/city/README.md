@@ -17,6 +17,7 @@ Run these inside an **empty working folder** (they read and write the current fo
 | `roofcol.py` | what each roof is covered with (felt, white or silver paint, tiles, gravel, plants) and its colour, read from the State's 2024 aerial photos → `rk/` |
 | `../looks/looks.py <folder> <all.pkl>` | what each building is made of and which of the 44 forms it has (see below) → `looks.pkl` |
 | `net.py`, `decks.py`, `roadg.py` | the drivable street graph, the bridges and viaducts, and the paved areas |
+| `bridges.py` | the four East River bridges as the laser scan of 2017 measured them: heights, lanes and the Manhattan Bridge's line through its arch, written into `roads.json` (run it last; it may be run again) |
 | `work3.py all` | each cell's ground (road, sidewalk, curb, park, lot, water) and its paint: lanes, crossings, stop bars |
 | `style.py` | everything on the front that is not in a table: storeys and their heights, shops, stoops, fire escapes, tanks, the dice for the rest → `bt/` |
 | `anchor.py` | once only: the point each building goes by (`bX`), so that the landmarks' `cut` lines keep finding theirs after the walls change → `anchor.pkl` |
@@ -52,3 +53,9 @@ Run these inside an **empty working folder** (they read and write the current fo
 ```
 
 It can also stand for a building that isn't there at all (`tiers`). Tiles are binary and don't merge, so a part commits only its list, not `assets/city`; the lead runs the script when the part comes in. Buildings everybody knows are made by hand instead (`js/city/landmarks/`).
+
+## Lanes put right (`middle.js`)
+
+`node tools/city/middle.js write` moves, narrows, shuts and joins lanes in `assets/city/roads.json` and writes `assets/streets/paint.json` to match, from the lists NARROW, SHUT and JOIN at its top (piece numbers); HOUSTON and NORTH further down take lights away and open the drive as far as E 111th Street, where traffic leaves the map (`c.out` in `js/traffic.js`). It must start from
+files it hasn't changed yet: put both back from the game's branch first. Then run `roadbeds.js` and `offroad.py` (`tools/parks/README.md`), and look at `tests/roads-check.js` and `tests/cars-lanes.js`. Ground under a lane that isn't
+road is mended while the tile is unpacked: RELAY (a whole patch becomes road), STRIP (a strip along a line is cut out of the lawn) and GATE (an opening in a building over the road) in `js/city/worker.js`; raise WORK in `js/city/city.js` after any change there.

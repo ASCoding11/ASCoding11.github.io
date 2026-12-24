@@ -42,7 +42,7 @@
     });
   }
   hotel('wolcott', { x: 522.8, z: 1141.5, P: [508.2, 1128.8, 537.8, 1128.7, 537.8, 1137.3, 528, 1137.4, 528, 1146.3, 537.9, 1146.3, 537.9, 1155.2, 508.3, 1155.3, 508.3, 1146.5, 517.3, 1146.4, 517.2, 1137.4, 508.2, 1137.5], st: 'lime', br: 'red', base: 12.4, arch: true, top: 34, eave: 38.4, H: 46.5, roof: 'vSlate', name: 'THE FEATHERBED', fronts: [north(508.2, 537.8, 1128.7)], bows: [0.2, 0.8] });
-  hotel('aberdeen', { x: 470.1, z: 1017.8, P: [461.9, 1004.5, 484.5, 1004.5, 484.5, 1032.4, 461.9, 1032.4], cut: [[470.1, 1017.8, 2]], st: 'lime', br: 'red', base: 12.8, arch: true, top: 39.4, eave: 44, H: 45, cr: 1.4, name: 'THE NIGHT PORTER', fronts: [south(461.9, 484.5, 1032.4)], bows: [0.16, 0.5, 0.84], bow: 'lime', bowR: 1.9 });
+  hotel('aberdeen', { x: 470.1, z: 1017.8, P: [461.9, 1003.9, 481.2, 1003.9, 481.2, 1014, 476.3, 1014.8, 476.3, 1020.3, 484.5, 1021.3, 484.5, 1032.4, 461.9, 1032.4, 461.9, 1021.3, 465.8, 1020.3, 465.8, 1014, 461.9, 1014], cut: [[470.1, 1017.8, 2]], st: 'lime', br: 'red', base: 12.8, arch: true, top: 39.4, eave: 44, H: 45, cr: 1.4, name: 'THE NIGHT PORTER', fronts: [south(461.9, 484.5, 1032.4)], bows: [0.16, 0.5, 0.84], bow: 'lime', bowR: 1.9 });
   hotel('wilbraham', { x: 548.2, z: 1183.8, P: [530.2, 1176.3, 568.6, 1176.2, 568.7, 1188.3, 530.3, 1188.5], st: 'brown', br: 'deep', base: 12, top: 25, eave: 29.4, H: 35.8, brTop: true, roof: 'owGreen', dorm: 4.2, name: 'BACHELOR FLATS', door: 0.3, fronts: [south(530.3, 568.7, 1188.4), east(1176.2, 1188.3, 568.65)], bows: [0.72] });
 
   // ------------------------------------------------------------------ Trinity Chapel (Richard Upjohn, 1855), a long English Gothic hall between 25th and 26th, and its parish house
@@ -60,7 +60,7 @@
 
   // ------------------------------------------------------------------ the Russell Sage Foundation (1913): a Florentine palace in reddish sandstone on Gramercy's edge, and its annex (1931)
   (function () {
-    var P = [1011, 1846.5, 1038.3, 1846.5, 1038.4, 1866.7, 1011, 1866.7], Q = [992.3, 1846.5, 1004.4, 1846.5, 1004.4, 1870.8, 992.4, 1870.8], F = [north(1011, 1038.3, 1846.5), east(1846.5, 1866.7, 1038.35)], g = { s: 'owSand', t: 'owSandR', round: true, g: 'owGlass' };
+    var P = [1011, 1846.5, 1038.3, 1846.5, 1038.4, 1866.7, 1022.5, 1866.7, 1022.5, 1860.7, 1011, 1860.7], Q = [992.3, 1846.5, 1004.4, 1846.5, 1004.4, 1870.8, 992.4, 1870.8], F = [north(1011, 1038.3, 1846.5), east(1846.5, 1866.7, 1038.35)], g = { s: 'owSand', t: 'owSandR', round: true, g: 'owGlass' };
     function fronts(k, near) { F.forEach(function (f) { var l = V.front(k, f[0], f[1]), n = Math.round(l / 5.2); row(k, near, g, n, 0.8, l - 0.8, 1.2, 2.6, 3.8); row(k, near, g, n * 2, 0.8, l - 0.8, 33.6, 1.5, 2.6); }); k.at(); }
     L.add('sageFoundation', {
       local: true, x: 1015.6, z: 1856.6, near: 110, high: 50, cut: [[1015.6, 1856.6, 2], [996.6, 1864, 2]],

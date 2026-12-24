@@ -137,6 +137,27 @@
   }
   function click() { cam.want = true; var f = $('finder'); f.classList.remove('snap'); void f.offsetWidth; f.classList.add('snap'); if (RP.Audio.has && RP.Audio.has('shutter')) RP.Audio.play('shutter', { bus: 'ui' }); else RP.Audio.ui('tick'); }
 
+  // ------------------------------------------------------------------ work you can always do (js/story/errands.js, orders.js, boxes.js, cards.js): when it opens, how it goes, how far you are
+  function did(id) { return RP.Run.done(id); } function story(k) { return (RP.part('story', { flags: {} })[k]) || {}; }
+  function times(n) { return n ? t('{n} done', { n: n }) : ''; } function mmss(s) { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function icon(d) { return d.kind === 'heist' ? 'heist' : d.kind === 'side' ? 'side' : 'job'; }
+  function medal(on) { return '<svg viewBox="0 0 24 24" class="medal' + (on ? ' on' : '') + '" aria-hidden="true"><circle cx="12" cy="12" r="9"/>' + (on ? '<path d="M7.8 12.3l3 3 5.6-6"/>' : '') + '</svg>'; }
+  function after(w) { return w.shut && did(w.after) ? w.shut : w.after; }   // (the garage closes for a while late in the story)
+  var WORK = [
+    { t: 'Cars for Odell', icon: 'garage', after: 'borrowed-time', shut: 'the-quiet-room', open: function () { return did('borrowed-time') && (!did('closing-time') || did('the-quiet-room')); }, s: function () { var q = RP.Story.orders.now; return q ? t(q.text) : t('He writes when somebody is looking for one'); }, say: function () { var q = RP.Story.orders.now; return q ? t(q.text) : ''; },
+      r: function () { return times(story('orders').n); }, how: 'Get into a car of the kind he asks for, any one, anywhere, and the way to his garage shows. Dents come off the price.' },
+    { t: 'Deliveries for Nell', icon: 'side', after: 'lunch-rush', place: 'diner', open: function () { return did('lunch-rush'); }, s: function () { return t('She always has something that has to be somewhere'); }, r: function () { return times(story('errands').d); },
+      how: 'Walk up to the door of the diner and she hands it to you. Some of it has to be quick, some of it must not be shaken.' },
+    { t: 'Cab fares', icon: 'car', after: 'wedding-cake', open: function () { return did('wedding-cake'); }, s: function () { return t('Drive any cab and somebody will put a hand up'); }, r: function () { return times(story('errands').f); },
+      how: 'Stop beside whoever puts a hand up and take them where they say. One wants it fast, the next one gently. A good ride gets a tip.' },
+    { t: 'Walter’s boxes', icon: 'job', open: function () { return did('borrowed-time') && !!RP.Story.boxes; }, s: function () { return t('Little safes in gray boxes that say OUT OF ORDER'); }, r: function () { return t('{n} of {m}', { n: RP.Story.boxes.found(), m: RP.Story.boxes.list.length }); },
+      how: 'He hid twelve of them, on the sidewalk at famous places. A dot on the map shows one when you are near. Every lock is different.',
+      more: function () { var s = story('boxes'), L = RP.Story.boxes.list.filter(function (b) { return s[b.id]; }); return L.length ? '<ul class="jm">' + L.map(function (b) { return '<li class="on">' + medal(true) + '<span>' + esc(t((RP.PLACES[b.id] || {}).name || b.id)) + '</span></li>'; }).join('') + '</ul>' : ''; } },
+    { t: 'Walter’s postcards', icon: 'camera', open: function () { return did('lunch-rush') && !!RP.Story.cards; }, s: function () { return t(story('cards').i >= RP.Story.cards.LIST.length ? 'Nell has them all' : RP.Story.cards.now() ? 'Find where he stood and take the same picture' : 'Nell is looking for the next one'); },
+      r: function () { return t('{n} of {m}', { n: story('cards').i || 0, m: RP.Story.cards.LIST.length }); }, pic: function () { var c = RP.Story.cards.now(); return c ? 'assets/story/cards/' + c[0] + '.jpg' : ''; }, say: function () { var c = RP.Story.cards.now(); return c ? t(RP.Story.cards.BACK[c[0]]) : ''; },
+      how: 'Stand where he stood and take the same picture with your phone. If it is nearly right, the camera says which way to go.' }
+  ];
+
   // ------------------------------------------------------------------ the apps, each a page of rows
   var APPS = [['mail', 'Messages'], ['people', 'Contacts'], ['jobs', 'Jobs'], ['map', 'Map'], ['camera', 'Camera'], ['news', 'News'], ['bank', 'Bank'], ['gear', 'Settings']], ICON = { jobs: 'job' };
   var PAGE = {
@@ -152,12 +173,27 @@
       return { title: 'Contacts', rows: Object.keys(P.who).filter(function (id) { var c = P.who[id]; return (!c.when || c.when()) && acts(id).length && id !== me(); }).map(function (id) { return { face: id, t: name(id), s: t(P.who[id].role || ''), fn: function () { go('person', id); } }; }) };
     },
     person: function (id) { return { title: name(id), sub: t(P.who[id] && P.who[id].role || ''), rows: acts(id) }; },
+    // what waits for you, what you can always do, and what is done. A row opens its own page: all of the words, the medals, the way there
     jobs: function () {
-      var c = RP.Run.cur, o = RP.HUD.obj || {}, L = [], p = G.player.pos; if (c) L.push({ icon: 'goal', t: t(c.def.title), s: t(o.text || '') + (o.sub ? '. ' + t(o.sub) : ''), sel: true, fn: function () { RP.Marks.goal('goal'); back(); } });
-      else RP.Run.offers().forEach(function (q) {
-        var d = q.def, id = 'job.' + q.id; L.push({ icon: d.kind === 'heist' ? 'heist' : d.kind === 'side' ? 'side' : 'job', t: t(d.title), s: RP.Run.hour(d) ? t(d.blurb || '') : t('Come back after {h}:00', { h: d.hours[0] }), r: RP.HUD.dist(Math.hypot(q.x - p.x, q.z - p.z)), sel: RP.Marks.route === id, fn: function () { if (RP.Marks.all[id]) RP.Marks.goal(id); P.note = 'The way is on your map'; dirty = true; } });
-      });
+      var c = RP.Run.cur, o = RP.HUD.obj || {}, L = [], p = G.player.pos, D = (RP.save.story || {}).done || {}, had = [];
+      if (c) L.push({ icon: 'goal', t: t(c.def.title), s: t(o.text || '') + (o.sub ? '. ' + t(o.sub) : ''), sel: true, fn: function () { go('job', c.id); } });
+      else RP.Run.offers().forEach(function (q) { var d = q.def; L.push({ icon: icon(d), t: t(d.title), s: RP.Run.hour(d) ? t(d.blurb || '') : t('Come back after {h}:00', { h: d.hours[0] }), r: RP.HUD.dist(Math.hypot(q.x - p.x, q.z - p.z)), sel: RP.Marks.route === 'job.' + q.id, fn: function () { go('job', q.id); } }); });
+      var free = WORK.filter(function (w) { return w.open(); }), shut = WORK.filter(function (w) { return !w.open() && w.after; });
+      free.forEach(function (w, i) { L.push({ cap: i ? '' : t('Whenever you like'), icon: w.icon, t: t(w.t), s: w.s(), r: w.r(), fn: function () { go('work', w); } }); });
+      shut.forEach(function (w, i) { L.push({ cap: i ? '' : t('Later'), icon: w.icon, t: t(w.t), s: t('After \u201C{job}\u201D', { job: t(RP.missions.list[after(w)].title) }), dim: true, fn: function () { go('work', w); } }); });
+      RP.missions.order.forEach(function (id) { if (D[id] && !(c && c.id === id)) had.unshift(id); });
+      had.forEach(function (id, i) { var d = RP.missions.list[id], M = d.medals || []; L.push({ cap: i ? '' : t('Done'), icon: icon(d), t: t(d.title), s: t('Best {v}', { v: mmss(D[id].best) }), medals: M.map(function (m) { return !!(D[id].medals || {})[m.id]; }), fn: function () { go('job', id); } }); });
       return { title: 'Jobs', none: 'Nothing right now. Somebody will ring.', rows: L };
+    },
+    job: function (id) {
+      var d = RP.missions.list[id], o = ((RP.save.story || {}).done || {})[id], c = RP.Run.cur && RP.Run.cur.id === id, way = c ? 'goal' : 'job.' + id, L = [];
+      if (RP.Marks.all[way]) L.push({ icon: 'goal', t: t('Show me the way'), sel: RP.Marks.route === way, fn: function () { RP.Marks.goal(way); P.note = 'The way is on your map'; dirty = true; } });
+      return { title: t(d.title), sub: (d.kind === 'heist' ? t('Heist') : d.kind === 'side' || !d.num ? t('Side job') : t('Mission {n}', { n: d.num })) + (o ? ' · ' + t('Best {v}', { v: mmss(o.best) }) : ''), raw: true, rows: L,
+        foot: '<p class="art">' + esc(t(d.blurb || '')) + '</p>' + ((d.medals || []).length ? '<ul class="jm">' + d.medals.map(function (m) { var w = t(m.text), k = w.indexOf(': '), on = !!(o && o.medals && o.medals[m.id]); return '<li' + (on ? ' class="on"' : '') + '>' + medal(on) + '<span><b>' + esc(k > 0 ? w.slice(0, k) : w) + '</b> ' + esc(k > 0 ? w.charAt(k + 2).toUpperCase() + w.slice(k + 3) : on ? '' : t('Find out')) + '</span></li>'; }).join('') + '</ul>' : '') };
+    },
+    work: function (w) {
+      var on = w.open(), L = []; if (on && w.place) L.push({ icon: 'goal', t: t('Show me the way'), fn: function () { var q = RP.PLACES[w.place]; RP.Map.pin(q.door[0], q.door[1], q.name, w.place); P.note = 'The way is on your map'; dirty = true; } });
+      return { title: t(w.t), sub: on ? w.r() : t('After \u201C{job}\u201D', { job: t(RP.missions.list[after(w)].title) }), raw: true, rows: L, foot: (on && w.pic && w.pic() ? '<img class="pic" alt="" src="' + w.pic() + '">' : '') + (on && w.say && w.say() ? '<p class="say"><span>' + esc(w.say()) + '</span></p>' : '') + '<p class="art">' + esc(t(w.how)) + '</p>' + (on && w.more ? w.more() : '') };
     },
     camera: function () {
       var L = [{ icon: 'camera', t: t('Take a picture'), fn: function () { shoot(true); } }, { icon: 'people', t: t('You and the city'), fn: function () { shoot(true, true); } }];
@@ -205,8 +241,8 @@
     }
     pageEl._home = 0; var o = PAGE[P.page](P.arg), body = pageEl.querySelector('.list'), keep = body && pageEl._p === P.page ? body.scrollTop : 0; rows = o.rows; sel = M.clamp(sel, 0, Math.max(0, rows.length - 1)); pageEl._p = P.page;
     pageEl.innerHTML = '<h3' + (o.small ? ' class="small"' : '') + '>' + esc(o.raw || PAGE[P.page].length ? o.title : t(o.title)) + '</h3>' + (o.sub ? '<p class="under">' + esc(o.sub) + '</p>' : '') + '<div class="list">' + (o.html || '') + rows.map(function (r, i) {
-      return '<button tabindex="-1" class="lr' + (i === sel ? ' sel' : '') + (r.dim ? ' dim' : '') + (r.big ? ' head' : '') + (r.img ? ' ph' : '') + '" data-i="' + i + '">' + (r.img ? '<img alt="" src="' + r.img + '">' : r.face ? '<i class="face ' + esc(r.face) + '">' + (P.who[r.face] && P.who[r.face].icon && r.face !== 'odell' ? RP.Icons.svg(P.who[r.face].icon) : esc(r.t.charAt(0))) + '</i>' : r.icon ? '<i>' + RP.Icons.svg(r.icon) + '</i>' : '') + '<b>' + esc(r.t) + (r.dot ? '<u></u>' : '') + '</b>' + (r.r ? '<em' + (r.good ? ' class="good"' : '') + '>' + esc(r.r) + '</em>' : r.bar != null ? '<em class="bar"><i style="width:' + r.bar * 100 + '%"></i></em>' : r.sel ? '<em class="on">' + RP.Icons.svg('goal') + '</em>' : '') + (r.s ? '<span>' + esc(r.s) + '</span>' : '') + '</button>';
-    }).join('') + (!rows.length && o.none ? '<p class="none">' + esc(t(o.none)) + '</p>' : '') + '</div>' + (P.note ? '<p class="note">' + esc(t(P.note)) + '</p>' : '');
+      return (r.cap ? '<h4>' + esc(r.cap) + '</h4>' : '') + '<button tabindex="-1" class="lr' + (i === sel ? ' sel' : '') + (r.dim ? ' dim' : '') + (r.big ? ' head' : '') + (r.img ? ' ph' : '') + '" data-i="' + i + '">' + (r.img ? '<img alt="" src="' + r.img + '">' : r.face ? '<i class="face ' + esc(r.face) + '">' + (P.who[r.face] && P.who[r.face].icon && r.face !== 'odell' ? RP.Icons.svg(P.who[r.face].icon) : esc(r.t.charAt(0))) + '</i>' : r.icon ? '<i>' + RP.Icons.svg(r.icon) + '</i>' : '') + '<b>' + esc(r.t) + (r.dot ? '<u></u>' : '') + '</b>' + (r.r ? '<em' + (r.good ? ' class="good"' : '') + '>' + esc(r.r) + '</em>' : r.bar != null ? '<em class="bar"><i style="width:' + r.bar * 100 + '%"></i></em>' : r.medals && r.medals.length ? '<em class="md">' + r.medals.map(medal).join('') + '</em>' : r.sel ? '<em class="on">' + RP.Icons.svg('goal') + '</em>' : '') + (r.s ? '<span>' + esc(r.s) + '</span>' : '') + '</button>';
+    }).join('') + (o.foot || '') + (!rows.length && o.none ? '<p class="none">' + esc(t(o.none)) + '</p>' : '') + '</div>' + (P.note ? '<p class="note">' + esc(t(P.note)) + '</p>' : '');
     body = pageEl.querySelector('.list'); body.scrollTop = o.end && !keep ? 1e5 : keep; var at = body.querySelector('.sel'); if (at && !o.end) { var a = at.offsetTop - body.offsetTop, z = a + at.offsetHeight; if (sel === 0 && !o.raw) body.scrollTop = 0; else if (a < body.scrollTop) body.scrollTop = a - 8; else if (z > body.scrollTop + body.clientHeight) body.scrollTop = z - body.clientHeight + 8; }
   }
   function apps() { return RP.Radio ? APPS.slice(0, 5).concat([['radio', 'Radio']], APPS.slice(5)) : APPS; }

@@ -10,6 +10,10 @@ jonah: He waved.
   > Me saludó.
 odell phone: That's Bastion. They want to know where that loan book went.
   > Es de Bastion. Quieren saber adónde fue a parar ese libro de préstamos.
+{?named} odell phone: They've got our name, too. Somebody spelled it for them.
+  > Y tienen nuestro apellido. Alguien se lo deletreó.
+{?named} jonah: He had a form. He was having a bad day.
+  > Tenía un formulario. Estaba teniendo un mal día.
 jonah: I can lose him in two streets.
   > Lo pierdo en dos cuadras.
 odell phone: You could. Don't. I know a kid who'd like to meet his radio.
@@ -140,8 +144,10 @@ odell phone: You don't have to use it. Your father never did. He had better hand
 [do gun]
 
 == stairs chat
-fenn radio: Two of them on the stairs. Two more further up, having noodles. Fuse box is by the trash cans.
-  > Dos en la escalera. Otros dos más arriba, comiendo fideos. La caja de fusibles está junto a la basura.
+{?named} fenn radio: They've sent an extra one, for a Quill. That's you. Sorry.
+  > Mandaron a uno más, por un Quill. Ese eres tú. Perdón.
+fenn radio: Two of them on the stairs. The rest are further up, having noodles. Fuse box is by the trash cans.
+  > Dos en la escalera. Los demás más arriba, comiendo fideos. La caja de fusibles está junto a la basura.
 fenn radio: So's the fire escape.
   > Y la escalera de incendios.
 fenn radio: Or the front door. If you're the front door type.

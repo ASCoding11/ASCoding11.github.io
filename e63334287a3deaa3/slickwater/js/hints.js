@@ -30,6 +30,7 @@
   Hi.add('go', { on: 'car', keys: ['up', 'down'], pad: [7, 6], t: 'Go and brake', wait: 1.5, when: function (p, v) { return speed(v) < 3; }, done: function (p, v) { return speed(v) > 7; } });
   Hi.add('steer', { on: 'car', keys: ['left', 'right'], pad: ['Left stick'], t: 'Steer', touch: 'Left thumb: steer', wait: 0.5, when: function (p, v) { return !v.ty.air && speed(v) > 1; }, done: function () { if (Math.abs(RP.In.move.x) > 0.3) steered += 0.25; return steered >= 1; } });
   Hi.add('hand', { on: 'car', keys: ['jump'], pad: [5], t: 'Handbrake: for sharp corners', wait: 14, when: function (p, v) { return speed(v) > 9; }, done: function () { return RP.In.down('jump'); } });
+  Hi.add('back', { on: 'car', keys: ['stealth'], pad: [11], t: 'Look back', touch: 'View: tap to change it, hold to look back', wait: 40, when: function (p, v) { return !v.ty.air && speed(v) > 6; }, done: function () { return RP.Cam.behind; } });
   Hi.add('map', { keys: ['map'], pad: ['map'], t: 'The whole map', touch: 'Tap the small map for the whole one', wait: 40, when: function () { return !!RP.Marks.route; }, done: function () { var m = document.getElementById('map'); return !!m && !m.hidden; } });
   Hi.add('wheel', { on: 'foot', keys: ['wheel'], pad: ['wheel'], t: 'Hold to choose a weapon', touch: 'Tap the gun to see everything you carry', wait: 4, when: function (p) { return guns(p) > 1 && (moved > 120 || !!part().done.sprint); }, done: function () { return RP.HUD.wheelOn; } });
 

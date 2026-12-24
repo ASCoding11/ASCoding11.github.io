@@ -92,7 +92,9 @@
       city/landmarks/downtown
       city/landmarks/cityhall
       city/landmarks/uptown
+      city/lace
       city/bridges
+      city/eastriver
       city/landmarks/midwest
       city/landmarks/midwest2
       city/landmarks/midwest3
@@ -101,6 +103,7 @@
       city/landmarks/midwest6
       city/landmarks/plaza
       city/landmarks/unsite
+      city/landmarks/unflags
       city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
@@ -129,12 +132,15 @@
       city/landmarks/villagesteps
       city/landmarks/villagerows
       city/landmarks/villagesknown
+      city/landmarks/villagesbars
       city/landmarks/villageplain
       city/landmarks/villageplainwest
       city/landmarks/eastsiderows
       city/landmarks/eastsiderows2
       city/landmarks/eastsiderows3
       city/landmarks/chelseaplain
+      city/landmarks/mideast-plain
+      city/landmarks/garmentplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/villages
@@ -156,13 +162,19 @@
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/midwest-cakes
+      city/landmarks/garment-sides
       city/landmarks/midwest8
       city/landmarks/midwest9
       city/landmarks/midwest-towers
+      city/landmarks/timessquare-own
+      city/landmarks/midwest-rest
       city/landmarks/midwest10
       city/landmarks/midwest-public
       city/landmarks/midwest11
       city/landmarks/midwest12
+      city/landmarks/midwest14
+      city/landmarks/terminaldeck
+      city/landmarks/footbridge46
       city/landmarks/arena
       city/landmarks/mideast-mission
       city/landmarks/sohofronts
@@ -205,6 +217,7 @@
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
+      city/landmarks/motorrow
       city/landmarks/sixthavenue
       city/landmarks/sidestreets
       city/landmarks/garment
@@ -215,6 +228,7 @@
       city/landmarks/downtownwest
       city/landmarks/downtownoffice
       city/landmarks/downtownvesey
+      city/landmarks/downtownstone
       city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond
@@ -245,6 +259,7 @@
       city/landmarks/eastsidedata2
       city/landmarks/eastsidedata3
       city/landmarks/eastsidedata4
+      city/landmarks/eastsidedata5
       city/landmarks/eastsidebays
       city/landmarks/eastside
       city/landmarks/eastsideshapes
@@ -252,8 +267,16 @@
       city/landmarks/eastsidelofts
       city/landmarks/eastsidefifth
       city/landmarks/eastsideturtle
+      city/landmarks/eastsidepublic
+      city/landmarks/eastsidecut
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
+      city/landmarks/mideast-talldata
+      city/landmarks/mideast-tall
+      city/landmarks/mideast-hand
+      city/landmarks/garmenttalldata
+      city/landmarks/garmenttall
+      city/landmarks/garment-own
       city/landmarks/eastside-own
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
@@ -293,6 +316,8 @@
       vehicles
       parked
       doors
+      cockpit
+      skids
       loose
       boats
       helis
