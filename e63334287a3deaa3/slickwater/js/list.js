@@ -162,6 +162,7 @@
       city/landmarks/chelsea-own
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
+      city/landmarks/chelsea-churches
       city/landmarks/chelsearoofs
       city/landmarks/chelsea-roofs
       city/landmarks/villagesmarks
