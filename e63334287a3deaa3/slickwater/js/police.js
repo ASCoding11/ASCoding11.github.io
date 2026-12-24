@@ -14,7 +14,7 @@
  *
  * Officers are knocked out and get up again long after; none is ever killed. js/hud.js draws .level, .seen, .clues
  * [{ kind, color, sure }] and .area. Five levels: 1 one car, nobody draws a gun; 2 two, they box you in; 3 they shoot if you're armed or won't
- * stop, and block a corner ahead; 4 spike strips; 5 a helicopter's light. There is always a gap to get out by.
+ * stop, and block a corner ahead; 4 spike strips; 5 a helicopter's light (from 3 when you fly yourself). On the water patrol boats, from 2. There is always a gap to get out by.
  */
 (function () {
   'use strict';
@@ -38,7 +38,9 @@
   function sameCar(v) { var c = K.car; return !!(c && v && (!c.kind || v.type === c.kind || v.ty.as === c.kind || v.kind === c.kind || RP.Vehicles.ALIAS && RP.Vehicles.ALIAS[c.kind] && RP.Vehicles.ALIAS[c.kind].kind === v.type) && (!c.color || near(v.hex, c.color))); }
   // how well what they see fits: 0 not at all to 1 for certain, at so many metres
   function fits(d) {
-    var p = P(), v = p.vehicle, armed = !v && p.aiming; if (v) { if (sameCar(v)) return K.car.plate || d < 30 ? 1 : 0.7; return (K.face && K.who === who() && d < 9 || X.level > 0 && G.time - X.wild < 3 && d < 30) ? 0.8 : 0; }
+    var p = P(), v = p.vehicle, armed = !v && p.aiming; if (v) { if (sameCar(v)) return K.car.plate || d < 30 ? 1 : 0.7;
+      if (X.level > 0 && X.where && (afloat(v) || aloft(v)) && dist(v.pos, X.where) < X.where.r * 1.5 + 80) return d < 40 ? 0.8 : 0.4;   // (the only boat, or helicopter, near where you were: they can count)
+      return (K.face && K.who === who() && d < 9 || X.level > 0 && G.time - X.wild < 3 && d < 30) ? 0.8 : 0; }
     var f = 0; if (K.clothes && K.who === who() && K.clothes === wears()) f = 1; else if (K.face && K.who === who()) f = d < 6 ? 1 : d < 14 ? 0.4 : 0; if (armed && X.level > 0) f = Math.max(f, K.weapon ? 0.9 : 0.6); return f;
   }
   function clue(k, on) { RP.emit('clue', k, on); list(); }
@@ -72,7 +74,7 @@
   }
   X.place = place;
   // it's over: they lost you
-  function over(quiet) { var was = X.level; X.level = 0; pts = 0; easy = false; X.seen = false; X.where = null; X.hid = 0; K.who = null; K.face = 0; K.clothes = null; K.car = null; K.weapon = 0; blind = 0; calls.slice().forEach(function (c) { stopCall(c); }); if (was) { RP.emit('heat', 0, was); if (!quiet) say('No sign of them. Back to your beats.'); } X.units.forEach(function (u) { u.role = 'leave'; if (u.v) u.v.siren = 0; }); if (heli) heli.out = true; list(); }
+  function over(quiet) { var was = X.level; X.level = 0; pts = 0; easy = false; X.seen = false; X.where = null; X.hid = 0; K.who = null; K.face = 0; K.clothes = null; K.car = null; K.weapon = 0; blind = 0; calls.slice().forEach(function (c) { stopCall(c); }); if (was) { RP.emit('heat', 0, was); if (!quiet) say('No sign of them. Back to your beats.'); } X.units.forEach(function (u) { u.role = 'leave'; if (u.v) u.v.siren = 0; }); if (heli) heli.out = true; craft.forEach(function (b) { b.leave = true; b.t = 0; b.v.siren = 0; }); list(); }
   X.clear = function () { over(true); };
 
   // ------------------------------------------------------------------ crimes, and who tells
@@ -199,7 +201,7 @@
     }
     if (u.role === 'leave') { if (RP.Traffic && RP.Traffic.give && sp < 14 && u.t > 1) { u.t = 0; v.keep = false; v.ai = false; if (RP.Traffic.give(v, {})) { v.owner = v.owner && v.owner.eject && v.traffic ? v.owner : null; v.unit = false; X.units.splice(X.units.indexOf(u), 1); return; } v.keep = true; v.ai = true; } want = 7; var g0 = u.home || (u.home = { x: x + rnd(-200, 200), z: z + rnd(-200, 200) }); tx = g0.x; tz = g0.z; if (d > 130 && !sees(v.pos)) { dropUnit(u); return; } }
     else {
-      var w = X.where || p.pos, on = X.seen || G.time - w.t < 4, q = p.vehicle; if (on && q && (u.sees || G.time - (u.saw || -99) < 2.5) && d < 48) {
+      var w = X.where || p.pos, on = X.seen || G.time - w.t < 4, q = p.vehicle; if (on && q && (u.sees || G.time - (u.saw || -99) < 2.5) && d < 48 && !aloft(q) && !afloat(q)) {
         // a place of its own round your car: one behind, one beside, one in front; and every few seconds it leans in, then gives you room again
         direct = true; u.mood -= dt; if (u.mood < -1.4) u.mood = rnd(3, 5.5); var push = u.mood < 0, s = Math.sin(q.yaw), k = Math.cos(q.yaw), r = X.units.indexOf(u), f = X.level < 2 ? -13 : r % 3 === 0 ? (push ? -3 : -10) : r % 3 === 1 ? (push ? 1 : -5) : (X.level > 2 ? 9 : -14), l = r % 3 === 1 ? (push ? 2.0 : 3.6) * (r % 2 ? 1 : -1) : 0; tx = q.pos.x + s * f + k * l; tz = q.pos.z + k * f - s * l; var along = (tx - x) * s + (tz - z) * k; want = M.clamp(ps + along * 0.55, 0, ps + 9); if (ps < 2 && d < 13) want = 0; tx += s * (6 + sp * 0.5); tz += k * (6 + sp * 0.5);
       } else { if (on) { var ld = q ? Math.min(3.5, d / 22) : 0; tx = p.pos.x + (q ? q.vx * ld : 0); tz = p.pos.z + (q ? q.vz * ld : 0); want = d < 60 && !q ? 13 : 24; if (!q && u.sees && d < 40) direct = d < 24; } else { if (u.first !== false) { u.goal = u.goal || {}; var go = K.car ? Math.min(60, (G.time - w.t) * 9) : 0; u.goal.x = w.x + (w.dx || 0) * go; u.goal.z = w.z + (w.dz || 0) * go; }   // (a car: the way it was heading)
@@ -318,46 +320,85 @@
   var heli = null;
   function fly(dt) {
     if (!heli) {
-      if (X.level < 5 || G.time < heliT || easy) return; var K = RP.Cars, car = K && K.kinds.heli ? K.add('heli', '#14264a', 4100) : null; if (!car) { heliT = G.time + 5; return; }
+      if (X.level < (aloft(P().vehicle) ? 3 : 5) || G.time < heliT || easy) return; var K = RP.Cars, car = K && K.kinds.heli ? K.add('heli', '#14264a', 4100) : null; if (!car) { heliT = G.time + 5; return; }
       var beam = new T.Mesh(new T.ConeGeometry(1, 1, 28, 1, true), new T.MeshBasicMaterial({ color: '#dfe9ff', transparent: true, opacity: 0.05, side: T.DoubleSide, depthWrite: false, blending: T.AdditiveBlending, fog: false })); beam.geometry.translate(0, -0.5, 0); RP.R.scene.add(beam);
       K.person(car, 1); var q = P().pos, an = rnd(0, PI * 2); heli = X.heli = { car: car, beam: beam, x: q.x + Math.sin(an) * 260, z: q.z + Math.cos(an) * 260, y: 75, a: an, sx: q.x, sz: q.z, vx: 0, vz: 0, yaw: an + PI, pitch: 0, roll: 0, turn: 0, out: false, t: 0 }; say('Air unit overhead.'); }
-    var h = heli, p = P(), w = X.where || p.pos, tx, tz; h.t += dt; h.a += dt * 0.16; if (X.level < 4) h.out = true; if (h.out) { tx = h.x + Math.sin(h.a) * 400; tz = h.z + 400; } else { tx = w.x + Math.sin(h.a) * 34; tz = w.z + Math.cos(h.a) * 34; } var ax = M.clamp((tx - h.x) * 0.35 - h.vx, -9, 9), az = M.clamp((tz - h.z) * 0.35 - h.vz, -9, 9), m = Math.hypot(h.vx, h.vz); h.vx += ax * dt; h.vz += az * dt; if (m > 38) { h.vx *= 38 / m; h.vz *= 38 / m; } h.x += h.vx * dt; h.z += h.vz * dt; h.y = M.damp(h.y, 62 + Math.sin(h.t * 0.5) * 3, 1, dt);
+    var h = heli, p = P(), w = X.where || p.pos, tx, tz, up1 = aloft(p.vehicle), pv = p.vehicle, top = up1 ? 48 : 38, pull = up1 ? 15 : 9; h.t += dt; h.a += dt * 0.16; if (X.level < (up1 ? 3 : 4)) h.out = true; if (h.out) { tx = h.x + Math.sin(h.a) * 400; tz = h.z + 400; } else { tx = w.x + Math.sin(h.a) * 34; tz = w.z + Math.cos(h.a) * 34; if (up1 && X.seen) { var ps = Math.hypot(pv.vx, pv.vz); if (ps > 9) { tx = pv.pos.x + pv.vx * 2.6 - pv.vx / ps * 48; tz = pv.pos.z + pv.vz * 2.6 - pv.vz / ps * 48; } } } var ax = M.clamp((tx - h.x) * 0.35 - h.vx, -pull, pull), az = M.clamp((tz - h.z) * 0.35 - h.vz, -pull, pull), m = Math.hypot(h.vx, h.vz); h.vx += ax * dt; h.vz += az * dt; if (m > top) { h.vx *= top / m; h.vz *= top / m; } h.x += h.vx * dt; h.z += h.vz * dt; if ((h.fT = (h.fT || 0) - dt) < 0) { h.fT = 0.25; h.roof = 0; for (var fi = 0; fi < 4; fi++) h.roof = Math.max(h.roof, W.roofAt(h.x + h.vx * fi * 0.9, h.z + h.vz * fi * 0.9)); }   // (over the roofs in its way, not through them)
+    var hy = Math.max(up1 && !h.out ? pv.pos.y + 9 : 62, (h.roof || 0) + 14) + Math.sin(h.t * 0.5) * 3; h.y += M.clamp((hy - h.y) * 1.1, -9, up1 ? 16 : 13) * dt;
     if (h.out && Math.hypot(h.x - p.pos.x, h.z - p.pos.z) > 330) { grounded(); return; }
     // the light swings after you, a second behind; hidden from above (a roof, a bridge, trees) it goes round the place it lost you
-    var c = p.vehicle ? p.vehicle.pos : p.pos, up = W.los(h.x, h.y - 2, h.z, c.x, c.y + 1.7, c.z); h.sees = up && !h.out && Math.hypot(h.sx - c.x, h.sz - c.z) < 9; var gx = up && (X.seen || h.sees) ? c.x : w.x + Math.sin(h.t * 0.7) * Math.min(38, w.r || 38) * 0.6, gz = up && (X.seen || h.sees) ? c.z : w.z + Math.cos(h.t * 0.53) * Math.min(38, w.r || 38) * 0.6; h.sx = M.damp(h.sx, gx, 1.5, dt); h.sz = M.damp(h.sz, gz, 1.5, dt); if (h.sees && (fits(12) > 0 || X.seen)) { X.air = G.time; }
+    var c = p.vehicle ? p.vehicle.pos : p.pos, up = W.los(h.x, h.y - 2, h.z, c.x, c.y + 1.7, c.z); h.sees = up && !h.out && (up1 ? Math.hypot(h.x - c.x, h.y - c.y, h.z - c.z) < 190 : Math.hypot(h.sx - c.x, h.sz - c.z) < 9); h.sy = M.damp(h.sy || 0, up1 && h.sees ? c.y + 1 : 0, 2, dt); var gx = up && (X.seen || h.sees) ? c.x : w.x + Math.sin(h.t * 0.7) * Math.min(38, w.r || 38) * 0.6, gz = up && (X.seen || h.sees) ? c.z : w.z + Math.cos(h.t * 0.53) * Math.min(38, w.r || 38) * 0.6; h.sx = M.damp(h.sx, gx, up1 ? 5 : 1.5, dt); h.sz = M.damp(h.sz, gz, up1 ? 5 : 1.5, dt); if (h.sees && (fits(12) > 0 || X.seen)) { X.air = G.time; }
   }
   var heliT = 0;
   function grounded() { if (!heli) return; RP.Cars.free(heli.car); RP.R.scene.remove(heli.beam); heli.beam.geometry.dispose(); heli.beam.material.dispose(); heli = X.heli = null; heliT = G.time + 25; }
   function flyFrame(dt) {
     var h = heli, K = RP.Cars; if (!h) return; h.yaw = M.dampAngle(h.yaw, Math.atan2(h.sx - h.x, h.sz - h.z), 1.4, dt); var s = Math.sin(h.yaw), c = Math.cos(h.yaw); h.pitch = M.damp(h.pitch, M.clamp((h.vx * s + h.vz * c) * 0.012, -0.25, 0.25), 3, dt); h.roll = M.damp(h.roll, M.clamp(-(h.vx * c - h.vz * s) * 0.012, -0.25, 0.25), 3, dt); h.turn = (h.turn + dt * 38) % 628.32;
     var e = RP.R.camera.position, bl = h.t * 1.1 % 1 < 0.12 ? 1 : 0; K.lod(h.car, Math.min(3, K.lodAt(Math.hypot(h.x - e.x, h.y - e.y, h.z - e.z), h.car.lvl))); K.wheels(h.car, 0, h.turn); K.put(h.car, h.x, h.y, h.z, h.yaw, h.pitch, h.roll); K.lamps(h.car, { head: 1, red: bl, blue: 1 - bl });
-    var L = Math.hypot(h.x - h.sx, h.y, h.z - h.sz), b = h.beam, nt = RP.night || 0; b.visible = nt > 0.15; b.position.set(h.x, h.y - 1, h.z); b.scale.set(6, L, 6); b.quaternion.setFromUnitVectors(_z.set(0, -1, 0), _w.set(h.sx - h.x, -h.y, h.sz - h.z).normalize()); b.material.opacity = 0.05 * nt; if (RP.Night && RP.Night.spot) RP.Night.spot(h.sx, 4, h.sz, 9, 5 * nt, 5.4 * nt, 6.4 * nt); }
+    var L = Math.hypot(h.x - h.sx, h.y - (h.sy || 0), h.z - h.sz), b = h.beam, nt = RP.night || 0; b.visible = nt > 0.15; b.position.set(h.x, h.y - 1, h.z); b.scale.set(6, L, 6); b.quaternion.setFromUnitVectors(_z.set(0, -1, 0), _w.set(h.sx - h.x, (h.sy || 0) - h.y, h.sz - h.z).normalize()); b.material.opacity = 0.05 * nt; if (RP.Night && RP.Night.spot) RP.Night.spot(h.sx, 4 + (h.sy || 0), h.sz, 9, 5 * nt, 5.4 * nt, 6.4 * nt); }
+
+  // in the air, or on the water: no way there for a car
+  function aloft(v) { return !!v && !!v.ty.air && v.pos.y > 14; }
+  function afloat(v) { return !!v && !!v.ty.water; }
 
   // ------------------------------------------------------------------ do they see you?
   function look(o, x, y, z, yaw, r, cone, dt) {
-    var p = P(), c = p.vehicle ? p.vehicle.pos : p.pos, dx = c.x - x, dz = c.z - z, d = Math.hypot(dx, dz), hid = !p.vehicle && (p.crouch || p.stealth); if (RP.night > 0.4) r *= 0.72; if (hid) r *= 0.6; if (RP.Weather && RP.Weather.wet > 0.5) r *= 0.85; o.sees = false;
+    var p = P(), c = p.vehicle ? p.vehicle.pos : p.pos, dx = c.x - x, dz = c.z - z, d = aloft(p.vehicle) ? Math.hypot(dx, dz, c.y - y) : Math.hypot(dx, dz), hid = !p.vehicle && (p.crouch || p.stealth); if (RP.night > 0.4) r *= 0.72; if (hid) r *= 0.6; if (RP.Weather && RP.Weather.wet > 0.5) r *= 0.85; o.sees = false;
     var front = (dx * Math.sin(yaw) + dz * Math.cos(yaw)) / (d || 1); if (d < r && (front > cone || d < 4 || X.level > 0 && G.time - (o.saw || -99) < 3 && d < 40) && eyes(x, y, z, d)) { var f = fits(d); if (f > 0) { o.spot = Math.min(1.2, o.spot + dt * f * (d < 10 ? 6 : d < 25 ? 2.6 : 1.3) * (X.seen ? 3 : 1)); if (o.spot >= 1) { o.sees = true; o.saw = G.time; o.dNow = d; } return; } } o.spot = Math.max(0, o.spot - dt * 0.5);
   }
   function watch(dt) {
     var p = P(), any = false, i, best = 1e9; if (!p || !p.alive) { X.seen = false; return; }
     for (i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp <= 0 || c.state === 'down' || c.state === 'leave') { c.sees = false; continue; } if ((c.think -= dt) < 0) { c.think = 0.2; look(c, c.pos.x, c.pos.y + 1.62, c.pos.z, c.yaw + (c.sees ? 0 : Math.sin(c.t * 1.2 + c.id) * 0.9), A.sight, 0.35, 0.2); } if (c.sees) { any = true; best = Math.min(best, c.dNow); } }
     for (i = 0; i < X.units.length; i++) { var u = X.units[i]; if (u.out || u.role === 'leave') { u.sees = false; continue; } if ((u.think -= dt) < 0) { u.think = 0.2; look(u, u.v.pos.x, u.v.pos.y + u.v.ty.h + 0.15, u.v.pos.z, u.v.yaw, A.carSight * (P().vehicle ? X.seen ? 1.7 : K.car && X.level > 2 ? 1.4 : 1 : 1), 0.25, 0.2); } if (u.sees) { any = true; best = Math.min(best, u.dNow); } }
+    for (i = 0; i < craft.length; i++) { var b = craft[i]; if (b.leave) { b.sees = false; continue; } if ((b.think -= dt) < 0) { b.think = 0.2; look(b, b.v.pos.x, b.v.pos.y + 2, b.v.pos.z, b.v.yaw, afloat(p.vehicle) ? 120 : 70, -0.3, 0.2); } if (b.sees) { any = true; best = Math.min(best, b.dNow); } }
     if (heli && G.time - (X.air || -9) < 0.3 && X.level) any = true; var was = X.seen; X.seen = any && X.level > 0; if (X.seen) { at(p.pos.x, p.pos.z); if (best < 1e8 && (seenT += dt) > 0.6) { seenT = 0; learn(best, true); } if (!was && G.time - toldT > 12) { toldT = G.time; say('I see them. {p}.', { p: place(p.pos) }); } }
   }
   var seenT = 0, toldT = -99;
 
+  // ------------------------------------------------------------------ on the river: patrol boats, from level 2, one more from level 4
+  // They come round the bend, never out of nothing; lie alongside when you stop (then you are caught) and shoulder you when you run. Ashore you are rid of them
+  var craft = X.craft = [], craftT = 0, LOOK = [0, 0.35, -0.35, 0.75, -0.75, 1.2, -1.2, 1.8, -1.8, 2.5, -2.5];
+  function wet(x, z) { return !RP.Sea.land(x, z) && RP.Boats.limit(x, z) < -45; }
+  function reach(x, z, a, n) { var s = Math.sin(a), c = Math.cos(a), i; for (i = 6; i <= n; i += 7) if (!wet(x + s * i, z + c * i)) return i - 7; return n; }
+  function sunk(b, keep) { var i = craft.indexOf(b); if (i >= 0) craft.splice(i, 1); var v = b.v; [b.bar, b.post].forEach(function (o) { RP.R.scene.remove(o); o.geometry.dispose(); o.material.dispose(); }); if (v.driver === b.man) v.driver = null; b.man.alive = false; b.man.actor.dispose(); v.siren = 0; v.unit = false; if (keep || v.driver) { v.keep = false; if (v.dead) v.ctl = null; v.left = true; v.ai = false; if (!v.driver) v.ctl = null; } else RP.Vehicles.remove(v); }
+  function launch() {
+    var p = P().vehicle.pos, k; var pv = P().vehicle, run = Math.hypot(pv.vx, pv.vz) > 8; for (k = 0; k < 12; k++) {   // (you run: from ahead)
+      var a = run && k < 8 ? Math.atan2(pv.vx, pv.vz) + rnd(-1, 1) : rnd(0, PI * 2), d = rnd(150, 240), x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; if (!wet(x, z) || !wet(x + 14, z) || !wet(x - 14, z) || !wet(x, z + 14) || !wet(x, z - 14) || reach(x, z, a + PI, d - 12) < d - 20 || d < 200 && RP.Traffic.sees(x, 2, z) || RP.Vehicles.list.some(function (o) { return dist(o.pos, { x: x, z: z }) < 14; })) continue;
+      var v = RP.Vehicles.spawn('speedboat', x, z, a + PI, '#14264a'); if (!v) return false; v.keep = v.ai = v.unit = true; v.ctl = { throttle: 1, brake: 0, steer: 0, hand: 0 }; v.vx = -Math.sin(a) * 12; v.vz = -Math.cos(a) * 12; v.siren = 'wail';
+      // an officer at the wheel, a post behind the seat and the lamp on it (v.g itself is never drawn: js/cars.js draws the hulls)
+      var act = RP.Chars.spawn('patrol'); RP.R.scene.add(act.root); act.playFull('sitIdle', { fade: 0, loop: true, hold: true }); var man = v.driver = { state: 'drive', alive: true, actor: act, vehicle: v, pos: v.pos, radius: 0.3, takeDamage: function () {} };
+      var bar = new T.Mesh(new T.BoxGeometry(0.95, 0.13, 0.17), new T.MeshBasicMaterial({ color: '#ff2020' })), post = new T.Mesh(new T.BoxGeometry(0.07, 1.5, 0.07), new T.MeshStandardMaterial({ color: '#d8dade', roughness: 0.4 })); RP.R.scene.add(bar); RP.R.scene.add(post); craft.push({ v: v, man: man, post: post, bar: bar, t: 0, think: 0, spot: 0, sees: false, side: craft.length ? -1 : 1, mood: rnd(3, 6), back: 0, stuck: 0, off: 0 }); if (craft.length === 1) say('Harbor unit on the water.'); return true;
+    } return false;
+  }
+  function harbor(dt) {
+    var p = P(), q = p.vehicle, on = afloat(q), i; if (X.level > 1 && on && !easy && craft.length < (X.level > 3 && !RP.touch && qn() !== 'low' ? 2 : 1) && (craftT -= dt) < 0) craftT = launch() ? rnd(9, 14) : 0.6;
+    for (i = craft.length - 1; i >= 0; i--) {
+      var b = craft[i], v = b.v, c = v.ctl, x = v.pos.x, z = v.pos.z, d = dist(v.pos, p.pos), a, want, k, sp = v.v; b.t += dt; if (v.dead || v.driver !== b.man || !c) { sunk(b, true); continue; } var seen = RP.Traffic.sees(x, 2, z); if (d > 270 && (!seen || d > 420) || b.leave && d > 150 && !seen) { sunk(b); continue; }
+      b.bar.material.color.set(G.time * 2.4 % 1 < 0.5 ? '#ff2020' : '#2050ff'); b.bar.visible = !b.leave; b.off = on ? 0 : b.off + dt; if (!on && b.off > 40 && !b.leave) { b.leave = true; v.siren = 0; }
+      if (b.leave) { a = Math.atan2(x - p.pos.x, z - p.pos.z); want = 11; }
+      else {
+        var w = X.seen || !X.where ? p.pos : X.where, vx = on && X.seen ? q.vx : 0, vz = on && X.seen ? q.vz : 0, ps = Math.hypot(vx, vz), ld = Math.min(3, d / 24), tx = w.x + vx * ld, tz = w.z + vz * ld; b.mood -= dt; if (b.mood < -1.6) b.mood = rnd(4, 7);
+        if (on && d < 38) { var s = Math.sin(q.yaw), e = Math.cos(q.yaw), l = (b.mood < 0 && ps > 5 ? 2.2 : 4.6) * b.side, f = ps > 5 ? 9 : 0; tx = q.pos.x + e * l + s * f; tz = q.pos.z - s * l + e * f; want = M.clamp(ps + ((tx - x) * Math.sin(v.yaw) + (tz - z) * Math.cos(v.yaw)) * 0.45, 0, 24); if (ps < 3.5) { tx = q.pos.x; tz = q.pos.z; want = d < 7.5 ? 0 : M.clamp((d - 5) * 0.35, 1.8, 9); } }
+        else want = on ? 24 : dist(v.pos, w) > 60 ? 15 : 4; a = Math.atan2(tx - x, tz - z);
+      }
+      if ((b.eye = (b.eye || 0) - dt) < 0) { b.eye = 0.2; b.dev = 0; var far = Math.max(16, Math.abs(sp) * 2.2), got = -1; if (d > 14 || b.leave) for (k = 0; k < LOOK.length; k++) { var n = reach(x, z, a + LOOK[k], Math.min(far, Math.max(14, b.leave ? far : d - 4))); if (n > got + 0.5) { got = n; b.dev = LOOK[k]; } if (n >= Math.min(far, Math.max(14, b.leave ? far : d - 4))) break; } if (got >= 0 && got < 12) b.slow = true; else b.slow = false; }
+      a = M.wrap(a + (b.dev || 0) - v.yaw); if (b.slow) want = Math.min(want, 5); if (Math.abs(a) > 1.2) want = Math.min(want, 9); b.stuck = want > 3 && Math.abs(sp) < 0.8 ? b.stuck + dt : Math.max(0, b.stuck - dt); if (b.stuck > 2.5) { b.stuck = 0; b.back = 2.4; } b.back -= dt;
+      c.steer = M.clamp(a * 1.7 - v.w * 0.5, -1, 1) * (b.back > 0 ? -1 : 1); c.throttle = b.back > 0 ? 0 : M.clamp((want - sp) * 0.45, 0, 1); c.brake = b.back > 0 ? 1 : M.clamp((sp - want - 1) * 0.35, 0, 1); c.hand = 0;
+      if (want > 20 && d > 24 && sp > 12 && sp < 27 && !b.slow && Math.abs(a) < 0.5) { v.vx += Math.sin(v.yaw) * 2.6 * dt; v.vz += Math.cos(v.yaw) * 2.6 * dt; }   // (a bigger engine than yours)
+    }
+  }
+
   // ------------------------------------------------------------------ arrested
   var STATIONS = [[-260, 960], [560, 620], [900, -1300], [-560, -1500], [-260, 2980], [700, 2900], [1150, 4700], [900, 5700], [400, -4200]], hold = 0;
   function arrest(dt) {
-    var p = P(), v = p.vehicle, close = false; if (!X.level || !p.alive || G.over || busy) { hold = 0; return; } var still = v ? Math.abs(v.v) < 1.2 : (p.speed || 0) < 1.6 || p.state === 'ragdoll' || p.state === 'getup'; for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp > 0 && c.state === 'chase' && !c.hold && c.sees && !c.aim && dist(c.pos, p.pos) < (v ? v.ty.wid / 2 + 1.7 : 1.75) && Math.abs(c.pos.y - p.pos.y) < 1.4) close = true; }
+    var p = P(), v = p.vehicle, close = false; if (!X.level || !p.alive || G.over || busy) { hold = 0; return; } var still = v ? Math.abs(v.v) < 1.2 || afloat(v) && Math.abs(v.v) < 5 && !(v.ctl && Math.abs(v.ctl.throttle || 0) + (v.ctl.brake || 0) > 0.1) : (p.speed || 0) < 1.6 || p.state === 'ragdoll' || p.state === 'getup'; for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i]; if (c.hp > 0 && c.state === 'chase' && !c.hold && c.sees && !c.aim && dist(c.pos, p.pos) < (v ? v.ty.wid / 2 + 1.7 : 1.75) && Math.abs(c.pos.y - p.pos.y) < 1.4) close = true; } for (i = 0; i < craft.length; i++) { var b = craft[i]; if (afloat(v) && b.sees && !b.leave && dist(b.v.pos, v.pos) < 9) close = true; }
     if (close && still && !(p.melee && !p.melee.done) && !p.locked) { if (hold === 0) RP.emit('callout', RP.t(v ? 'Drive, or they’ve got you!' : 'Move, or they’ve got you!')); hold += dt; if (hold > A.arrest) bust(); } else hold = Math.max(0, hold - dt * 1.5);
   }
   var busy = false;
   function bust() {
-    var p = P(); hold = 0; busy = true; if (p.vehicle) RP.Vehicles.exit(p); p.locked = true; p.speed = 0; if (p.actor) p.actor.setIdle('cower'); RP.emit('sub', RP.t('Officer: ') + RP.t('That’s it. You’re coming with us.'), 2.5); RP.emit('busted');
+    var p = P(); hold = 0; busy = true; if (p.vehicle && !afloat(p.vehicle)) RP.Vehicles.exit(p); p.locked = true; p.speed = 0; if (p.actor) p.actor.setIdle('cower'); RP.emit('sub', RP.t('Officer: ') + RP.t('That’s it. You’re coming with us.'), 2.5); RP.emit('busted');
     if (RP.Run.cur) { RP.after(1.4, function () { busy = false; if (P()) P().locked = false; over(true); if (RP.Run.cur) RP.Run.fail('You were arrested'); }); return; }
     RP.after(1.8, function () {
-      var q = P(); if (!q) { busy = false; return; } var b = null, bd = 1e9; STATIONS.forEach(function (s) { var d = Math.hypot(s[0] - q.pos.x, s[1] - q.pos.z); if (d < bd) { bd = d; b = s; } }); var s = R().snap(b[0], b[1]) || { x: b[0], z: b[1], yaw: 0 }, o = {}, fine = Math.min(1500, Math.round(RP.Cash.n * 0.15 / 10) * 10); if (s.e) R().at(s.e, s.s, s.e.wr + 1.6, o); else o = s; over(true); q.locked = false;
+      var q = P(); if (!q) { busy = false; return; } if (q.vehicle) RP.Vehicles.exit(q); var b = null, bd = 1e9; STATIONS.forEach(function (s) { var d = Math.hypot(s[0] - q.pos.x, s[1] - q.pos.z); if (d < bd) { bd = d; b = s; } }); var s = R().snap(b[0], b[1]) || { x: b[0], z: b[1], yaw: 0 }, o = {}, fine = Math.min(1500, Math.round(RP.Cash.n * 0.15 / 10) * 10); if (s.e) R().at(s.e, s.s, s.e.wr + 1.6, o); else o = s; over(true); q.locked = false;
       var y = RP.part('you', {}); y.kit = { cur: q.cur, inv: {} }; for (var k in q.inv) y.kit.inv[k] = [q.inv[k].mag, q.inv[k].reserve, q.inv[k].mods || 0]; y.armour = 0; if (RP.Clock) RP.Clock.set(RP.Clock.h + 6);
       RP.Game.go({ x: o.x, z: o.z, y: o.y, yaw: o.yaw }, { fresh: true, then: function () { busy = false; if (fine) RP.Cash.add(-fine, 'fine'); RP.HUD.card('Arrested', 'They let you out in the end', fine ? RP.t('The fine was ${n}', { n: fine }) : '', 5); } });
     });
@@ -373,7 +414,7 @@
     tipT = big ? rnd(5, 7) : rnd(7, 10); var h = X.hid; at(v.pos.x, v.pos.z); X.hid = Math.min(h, X.need * 0.3); X.tipped = (X.tipped || 0) + 1; say(sp > 11.5 ? 'Caller says it went past {p}, going fast.' : 'Caller just saw it at {p}.', { p: place(v.pos) });
   }
   function run(dt) {
-    var p = P(); if (!p) return; pathN = 0; routeN = 0; if (X.off) { if (X.level) over(true); return; } if (calls.length) stepCalls(dt); if (strips.length) stepStrips(dt); if (!X.level && !X.cops.length && !X.units.length && !heli) { return; }
+    var p = P(); if (!p) return; pathN = 0; routeN = 0; if (X.off) { if (X.level) over(true); return; } if (calls.length) stepCalls(dt); if (strips.length) stepStrips(dt); if (!X.level && !X.cops.length && !X.units.length && !heli && !craft.length) { return; }
     if (X.level) {
       watch(dt); var w = X.where; if (!X.seen) { X.hid += dt * (dist(p.pos, w) > w.r ? 1.35 : 0.8); } else X.hid = 0; w.r = Math.min(A.ring[X.level] * (easy ? 0.75 : 1), 34 + (G.time - w.t) * 5.5); if (blind > 0 && !K.car && !K.clothes && !K.face && !X.seen) { blind -= dt; if (blind <= 0) X.hid = 1e9; } if (X.hid > X.need && !busy) { over(); }
       if (X.level && p.alive) { var n = A.units[RP.touch ? 'low' : qn()] || A.units.medium, most = Math.max(1, n[X.level] - (easy ? 1 : 0)), have = 0; for (var i = 0; i < X.units.length; i++) if (X.units[i].role !== 'block') have++; if ((sendT -= dt) < 0) { sendT = have < most ? (send() ? rnd(A.next[0], A.next[1]) : 0.7) : 2; } if (X.level >= 3 && !easy && X.seen && (blockT -= dt) < 0) blockT = block() ? rnd(26, 40) : 3; if (plan) shutting(dt); else if (X.level >= 2 && !easy && (shutT -= dt) < 0) { shutT = 2; shut(); } }
@@ -381,13 +422,14 @@
       arrest(dt); if (p.vehicle && X.seen && Math.abs(p.vehicle.v) > 12) X.wild = G.time;
     }
     for (i = X.cops.length - 1; i >= 0; i--) { var c = X.cops[i]; if (c.back && X.level && (p.vehicle || !X.seen) && c.u && c.u.v && c.state === 'chase') { var v = c.u.v, s = c.side || 1; walk(c, v.pos.x + Math.cos(v.yaw) * (v.ty.wid / 2 + 0.5) * s, v.pos.z - Math.sin(v.yaw) * (v.ty.wid / 2 + 0.5) * s, A.run, dt); c.aim = false; if (p.vehicle ? dist(v.pos, p.pos) < 18 : X.seen) c.back = false; else if (dist(c.pos, v.pos) < v.ty.wid / 2 + 0.9) gone(c); } else { c.back = false; stepCop(c, dt); if (!c.gone && !c.u && c.state === 'chase' && X.level && dist(c.pos, p.pos) > 150 && !sees(c.pos)) gone(c); } }
-    for (i = X.units.length - 1; i >= 0; i--) if (X.units[i]) stepUnit(X.units[i], dt); if (heli || X.level > 4) fly(dt); if ((chipT -= dt) < 0) { chipT = 0.5; list(); }
+    for (i = X.units.length - 1; i >= 0; i--) if (X.units[i]) stepUnit(X.units[i], dt); if (heli || X.level > 4 || X.level > 2 && aloft(p.vehicle)) fly(dt); if (craft.length || X.level > 1 && afloat(p.vehicle)) harbor(dt); if ((chipT -= dt) < 0) { chipT = 0.5; list(); }
   }
   function frame(dt, on) {
     for (var i = 0; i < X.cops.length; i++) { var c = X.cops[i], a = c.actor; if (RP.Rag.atRest(a)) continue; if (!a.rag) { a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw; } if (c.state === 'down' || c.state === 'up') { a.update(dt); continue; } a.setUpper(c.gun ? c.aim ? 'aimPistol' : 'holdPistol' : null, 0.2); a.setIdle(null); a.drive({ speed: c.speed, dir: M.wrap(c.my - c.yaw), strafe: c.aim ? 1 : 0, ready: c.aim ? 1 : 0, stealth: 0, sprint: c.speed > 4.4 && !c.aim ? 1 : 0, turnRate: 0 }); if (c.aim && P()) { var e = a.chest(_z), t = P().pos, py = Math.atan2(t.y + 1.2 - e.y, Math.hypot(t.x - e.x, t.z - e.z)); a.setAim(py, 0); a.weaponAim = 1; a.weaponPitch = py; } else { a.setAim(0, 0); a.weaponAim = 0; a.weaponPitch = 0; } a.update(dt); }
     flyFrame(dt);
+    for (i = 0; i < craft.length; i++) { var b = craft[i], g = b.v.g, se = b.v.ty.seat, near = Math.hypot(b.v.pos.x - RP.R.camera.position.x, b.v.pos.z - RP.R.camera.position.z) < 130; b.man.actor.root.visible = b.post.visible = near; g.updateMatrixWorld(true); b.post.position.set(0, se[1] + 0.75, se[2] - 0.75).applyMatrix4(g.matrixWorld); b.bar.position.set(0, se[1] + 1.55, se[2] - 0.75).applyMatrix4(g.matrixWorld); b.post.quaternion.copy(g.quaternion); b.bar.quaternion.copy(g.quaternion); if (near) { var m = b.man.actor; m.drive({ speed: 0, dir: 0, strafe: 0, stealth: 0, sprint: 0, turnRate: 0, accel: 0 }); m.update(dt); RP.Vehicles.pose(b.man); } }
   }
   RP.sys.add('police', { order: 50, start: function () { last = {}; tipT = 5; X.shot = X.wild = X.air = toldT = -99; busy = false; hintT = -99; heliT = 0; },
-    clear: function () { over(true); while (X.cops.length) gone(X.cops[X.cops.length - 1]); while (X.units.length) dropUnit(X.units[0]); strips.forEach(function (o) { RP.R.scene.remove(o.g); }); strips.length = 0; grounded(); X.off = false; }, step: run, frame: function (dt, sdt, on) { frame(on === false ? 0 : sdt == null ? dt : sdt, on); } });
+    clear: function () { over(true); while (X.cops.length) gone(X.cops[X.cops.length - 1]); while (X.units.length) dropUnit(X.units[0]); strips.forEach(function (o) { RP.R.scene.remove(o.g); }); strips.length = 0; grounded(); while (craft.length) sunk(craft[0]); X.off = false; }, step: run, frame: function (dt, sdt, on) { frame(on === false ? 0 : sdt == null ? dt : sdt, on); } });
   X.send = send; X.block = block; X.strip = strip; X.officer = officer; X.calls = calls; X.bust = bust;
 })();
