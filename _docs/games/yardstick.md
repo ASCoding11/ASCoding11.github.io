@@ -70,3 +70,6 @@ on purpose, so it can't help anyone measure.
   %" box is replaced by the average daily score. Uses `wordplay/kit.js` and `kit.css` for the shell, mode switch,
   storage and share. Test hook: `window.__ys` under webdriver (`play(refId, targetId)`, `setG(metres)`, `lock()`,
   `next()`, `st`, `scoreOf`).
+
+**Phones held sideways:** both cards (`#labels`) have to fit above the slider. Under 330 px tall they keep only the name
+and the size; a little taller, the note is one line.

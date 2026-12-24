@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Yardstick: see what to resize on small phones",
+  "tags": [
+    "Yardstick"
+  ],
+  "items": [
+    "The yellow card that names the shape stays above the slider with your phone sideways."
+  ],
+  "es": {
+    "Yardstick: see what to resize on small phones": "Yardstick: ve qué hay que ajustar en móviles pequeños",
+    "Yardstick": "Yardstick",
+    "The yellow card that names the shape stays above the slider with your phone sideways.": "La tarjeta amarilla con el nombre de la figura queda encima del control con el móvil en horizontal."
+  }
+}
