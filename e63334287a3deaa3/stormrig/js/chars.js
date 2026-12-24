@@ -106,8 +106,8 @@
           // (it fades out again at the very edge: at full strength there it drew a one-pixel pale outline round an arm
           // in front of the chest)
           '  reflectedLight.indirectSpecular += uRim * pow(1.0 - nv, 2.0) * smoothstep(0.0, 0.45, nv) * skyK * cloth * 0.55;',
-          // at night, dark clothes on dark stone: the further off, the paler, most of all along the edge. And whoever the crosshair is on has an orange one
-          '  reflectedLight.indirectDiffuse += vec3(0.24, 0.29, 0.36) * uFar * smoothstep(5.0, 24.0, length(vViewPosition)) * (0.25 + 0.75 * pow(1.0 - nv, 1.3)) * skyK;',
+          // at night, dark clothes on dark stone: further off the sky catches their edges (a pale coat of light all over turned them into glass). And whoever the crosshair is on has an orange one
+          '  reflectedLight.indirectDiffuse += vec3(0.24, 0.29, 0.36) * uFar * smoothstep(5.0, 24.0, length(vViewPosition)) * (0.07 + 0.42 * pow(1.0 - nv, 2.0)) * skyK;',
           '  reflectedLight.indirectSpecular += vec3(1.5, 0.5, 0.08) * pow(1.0 - nv, 2.2) * uFoe.w * (1.0 - smoothstep(1.0, 1.35, distance(-vViewPosition, uFoe.xyz)));',
           // no sky is seen, or mirrored, from inside a mouth
           '  reflectedLight.indirectSpecular *= 1.0 - inMouth; reflectedLight.directSpecular *= 1.0 - 0.7 * inMouth; reflectedLight.indirectDiffuse *= 1.0 - 0.35 * inMouth; }'].join('\n'))
@@ -655,7 +655,7 @@
         if (this.onLod) this.onLod(lvl);
       }
     }
-    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
+    if (rg) { if (!(rg.frozen && rg.posed)) { rg.pose(this); if (this.held) this._handsLimp(); rg.posed = rg.frozen; if (this.face) this.face.step(dt, this.lodLevel); } return; }
     if (cam) {
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
@@ -1368,6 +1368,12 @@
     hb.getWorldQuaternion(_gqw); hb.getWorldPosition(_gpw).add(_v.copy(g.p).applyQuaternion(_gqw)); _gqw.multiply(g.q);
     held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw);
     held.position.copy(this.root.worldToLocal(_v.copy(_gpw)));
+  };
+  // thrown, or lying there: what the right hand held stays in it, and lies down on the floor with it instead of going through
+  AP._handsLimp = function () {
+    var held = this.held, bx, z, k, y; if (!held.geometry || !SR.W) return; this._handsFar(); bx = held.geometry.boundingBox || (held.geometry.computeBoundingBox(), held.geometry.boundingBox);
+    held.updateMatrixWorld(true); held.getWorldPosition(_gpw); _v.set(0, 0, 1).transformDirection(held.matrixWorld);
+    for (k = 0; k < 2; k++) { z = k ? bx.min.z : bx.max.z; if (Math.abs(z) < .1) continue; y = SR.W.ground(_gpw.x + _v.x * z, _gpw.z + _v.z * z, _gpw.y + .4, .3).y + .035; if (_gpw.y + _v.y * z > y) continue; _wa.copy(_v); _wa.y = M.clamp((y - _gpw.y) / z, -.98, .98); var f = Math.sqrt((1 - _wa.y * _wa.y) / Math.max(1e-6, _v.x * _v.x + _v.z * _v.z)); _wa.x *= f; _wa.z *= f; held.quaternion.premultiply(_rq.copy(this.root.quaternion).invert().multiply(_wq.setFromUnitVectors(_v, _wa)).multiply(this.root.quaternion)); _v.copy(_wa); }
   };
   // the right hand working a bolt: its point (world) at u of the cycle, and how much of the hand it takes
   function boltPath(u, gp, gq, hs, out) {

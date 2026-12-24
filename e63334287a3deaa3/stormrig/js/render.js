@@ -370,7 +370,7 @@
   }
   var _bs = new T.Vector2();
   // who is under the crosshair, as the eye sees it: a place, and how strongly the edge glows
-  var _mk = new T.Vector3(); function marked(dt) { var f = SR.Combat && SR.Combat.aim.foe, u = R.foeU.value, on = f && f.alive && f.a && f.c && !SR.G.cine; if (on) { R.camera.updateMatrixWorld(); _mk.copy(f.c).applyMatrix4(R.camera.matrixWorldInverse); u.x = _mk.x; u.y = _mk.y; u.z = _mk.z; } u.w = M.approach(u.w, on ? 1 : 0, 9, dt); }
+  var _mk = new T.Vector3(); function marked(dt) { R.farU.value = SR.G.cine ? 0 : R.atmos && R.atmos.men || 0; var f = SR.Combat && SR.Combat.aim.foe, u = R.foeU.value, on = f && f.alive && f.a && f.c && !SR.G.cine; if (on) { R.camera.updateMatrixWorld(); _mk.copy(f.c).applyMatrix4(R.camera.matrixWorldInverse); u.x = _mk.x; u.y = _mk.y; u.z = _mk.z; } u.w = M.approach(u.w, on ? 1 : 0, 9, dt); }
   R.draw = function (dt) {
     var r = R.renderer, P = R.post, i; r.info.reset(); R.frame++; R.time += dt; R.flash.multiplyScalar(Math.exp(-dt * 9)); R.cloudU.uCloudT.value += dt; lightning(dt); marked(dt);
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }

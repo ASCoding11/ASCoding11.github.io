@@ -23,7 +23,7 @@
     this.pos = new V3(x, y, z); this.pp = this.pos.clone(); this.c = new V3(x, y + .95, z); this.aim = new V3(x, y + 1.25, z); this.vel = new V3(); this.yaw = this.face0 = o.yaw || 0; this.want = this.yaw; this.spd = 0; this.mood = 'idle'; this.t = Math.random() * 9; this.id = Math.random();
     var a = this.a = SR.Chars.spawn(kind); a.man = this; SR.R.scene.add(a.root); a.root.position.copy(this.pos); a.root.rotation.y = this.yaw; a.quick = D.stout ? .85 : 1; this.wn = o.weapon === undefined ? D.w : o.weapon; if (this.wn) { this.gun = SR.Props.make(this.wn); a.hold(this.gun); } this.ranged = this.wn && this.wn !== 'wrench'; var me = this; a.onLod = function (l) { if (me.gun) SR.Props.far(me.gun, l > 0); };
     this.path = null; this.pi = 0; this.moveS = 0; this.down = 0; this.stag = 0; this.wait = Math.random(); this.fireT = M.rnd(.6, 2.2); this.aimT = 0; this.burst = 0; this.brain = o.brain || E.FIGHT; this.aimYaw = 0; this.aimP = 0; this.armed = 0; this.crouch = 0; this.floorT = 0;
-    if (D.lamp || o.lamp) { this.cone = F.cone({ pos: new V3(), dir: new V3(0, 0, 1), len: o.lampLen || 13, spread: .30, col: [1.5, 1.15, .62], k: .5 }); this.halo = F.halo({ pos: this.cone.pos, s: .55, far: .008, col: [3.6, 2.6, 1.3], k: 1 }); }
+    if (D.lamp || o.lamp) { this.cone = F.cone({ pos: new V3(), dir: new V3(0, 0, 1), len: o.lampLen || 13, spread: .30, col: [1.5, 1.15, .62], k: .5 }); this.halo = F.halo({ pos: this.cone.pos, s: .105, far: .10, max: .8, col: [2.8, 2.05, 1.05], k: 1 }); }
     G.actors.push(this); G.foes.push(this);
   }
   E.man = function (kind, x, y, z, o) { if (y == null) y = W.ground(x, z, 1e3, 0).y; return new Man(kind, x, y, z, o); };

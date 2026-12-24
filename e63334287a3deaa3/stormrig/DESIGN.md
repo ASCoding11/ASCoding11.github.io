@@ -167,6 +167,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   In a picture higher than it is wide the sheets thin out from 9 m on (`uTall`): half of such a picture is what lies right under the eye, and it was all white.
 * **The Penny Light's glass** is `SR.Fresnel` (fresnel.js): rings and bull's-eyes worked out in the shader, one mesh. Its flare swells when the beam comes round to the eye (`air` in coast.js).
   A light cone looked into from beside its lamp runs out softly; it never ends in a ball.
+* **Who stands in a lamp's beam** (`drawCones` in fx.js): the body most in its way throws a shadow on through it (`inWay`, attribute `c3`); in front of the hero, and of that
+  body, the lit air is drawn at an eighth, so nobody is painted out; and the lamp that shines on the hero most gets one of the pool's real lights (`lit`), a step away on that side.
+  A lampman's own glow is as small as a lamp up close and grows with distance: he has a face.
+* **People at night** (`uFar` in chars.js) get a thin edge of sky light from 5 m on and a little more all over from 24 m, never enough to look like glass; none of it in scenes.
+* **Whoever is thrown keeps what they hold** (`_handsLimp` in chars.js): it hangs in the limp hand, lies down on the floor with it, and is still there when they get up.
+  Only somebody knocked out lets go of it (`E.toss`).
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
   in every direction, so its folds are painted (four sizes of foam, two more close up), not lit: with strong normals it turned into carved rock.
