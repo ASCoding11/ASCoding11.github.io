@@ -196,7 +196,7 @@ body.touch #hint{font-size:13px}
 @media (orientation:landscape) and (max-height:340px){#menu .card{padding-top:8px;row-gap:6px}#menu .card>.btns{gap:6px}#menu h1.title{font-size:28px}#menu #name{padding-top:6px;padding-bottom:6px}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="putterby" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="putterby" data-name="Putt Putt" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="putterby" data-name="Putt Putt" data-looks="../lookfx.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
 </head>
 <body>
@@ -322,7 +322,7 @@ body.touch #hint{font-size:13px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../chromaflage/shapes.js"></script> <!-- the shape tools garden.js builds with -->
-<script src="garden.js?v=2"></script>
+<script src="garden.js?v=3"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -745,12 +745,15 @@ const sun=new THREE.DirectionalLight(new THREE.Color('#ffeccb').convertSRGBToLin
 scene.add(sun);scene.add(sun.target);
 const GARDEN=PutterGarden(THREE,CFShapes(THREE),{R,CUP_R,RAIL_H,GROUND_Y,pieceTop,surfAt,low:touchUI||!!store.get('light',0),renderer,scene});
 scene.fog=new THREE.Fog(new THREE.Color(GARDEN.HORIZON).convertSRGBToLinear(),40,190);
+// What the Locker's looks draw (locker.js, fetched only for someone who may see them), each a function while one is worn: hole(H,
+// number) a hole was built, putt(p) a putt was struck, cheer(x,y,z,ace) the ball went in, frame(dt), wire() for the room.
+const LOOK={hole:null,putt:null,cheer:null,frame:null,wire:null};
 let holeGroup=null,movers=[],bumpMeshes=[];
 function buildHole(H){
   if(!touchUI&&window.AutoRes&&AutoRes.scale<=0.6){store.set('light',1);GARDEN.light()}   // a computer that can't keep up gets plainer shapes, from here on
   if(holeGroup){scene.remove(holeGroup);GARDEN.drop(holeGroup)}
   const n=COURSE.findIndex(c=>c.n===H.n)+1,b=GARDEN.build(H,H.daily?0:n);
-  holeGroup=b.group;movers=b.movers;bumpMeshes=b.bumps;scene.add(holeGroup);
+  holeGroup=b.group;movers=b.movers;bumpMeshes=b.bumps;scene.add(holeGroup);if(LOOK.hole)LOOK.hole(H);
   // fit the sun's shadow box around the hole
   const span=Math.max(H.bx1-H.bx0,H.bz1-H.bz0)/2+3.6;
   sun.position.set(H.cx+9,14,H.cz-7);sun.target.position.set(H.cx,0,H.cz);
@@ -830,7 +833,7 @@ function shoot(dirX,dirZ,p){
   const v=VMAX*clamp(p,0,1);
   G.lastShot={x:ball.x,y:ball.y,z:ball.z};G.safe=null;
   ball.vx=dirX/l*v;ball.vz=dirZ/l*v;ball.rest=false;ball.restT=0;ball.lip=false;G.strokes++;G.state='roll';G.rollT=0;
-  SFX.putt(p);if(!hintShown){hintShown=1;store.set('hinted',1)}showHint('');
+  SFX.putt(p);if(LOOK.putt)LOOK.putt(p);if(!hintShown){hintShown=1;store.set('hinted',1)}showHint('');
   cam.userTurned=false;updateHud();Net.pubBall(true);return true;
 }
 function penalty(kind){
@@ -849,7 +852,7 @@ function finishHole(sunk){
   const st=sunk?G.strokes:limit()[1],ace=sunk&&st===1;G.state='done';G.doneT=performance.now();G.doneMs=ace?4600:2300;G.ace=ace;ball.rest=true;showHint('');
   let best=false;
   if(sunk){
-    const cheer=()=>GARDEN.cheer(hole.cup[0],hole.cupY,hole.cup[1]),H=hole;cheer();
+    const cheer=()=>{GARDEN.cheer(hole.cup[0],hole.cupY,hole.cup[1],!!LOOK.cheer);if(LOOK.cheer)LOOK.cheer(hole.cup[0],hole.cupY,hole.cup[1],ace)},H=hole;cheer();
     if(ace){SFX.ace();for(const t of [900,1800,2700])setTimeout(()=>{if(G.ace&&hole===H)cheer()},t)}else SFX.cup();
     if(G.mode!=='local'){stat('add','holes',1);if(ace)stat('add','aces',1);if(G.mode!=='daily')best=noteBest(G.from+G.holeIdx,st)}
   }
@@ -1215,7 +1218,8 @@ function updateAimMesh(){
 //  require, plus y (ball height), j (join time), r (the round id they're
 //  playing), ho (hole index), s (shots on it), hd (last hole finished),
 //  sc (this round's card, "2,3,,"), and from the host the round state as
-//  JSON in rs with host number he. The host is the player with the newest
+//  JSON in rs with host number he, and lk, what they wear from the Locker
+//  (locker.js; left out when that's nothing). The host is the player with the newest
 //  host number, else whoever has been in longest.
 // =====================================================================
 const FIREBASE_CONFIG={
@@ -1252,7 +1256,7 @@ const Net={
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
     this.ready=true;
   },
-  base(){return{n:myName||'Golfer',c:myColor,x:r2(ball.x),z:r2(ball.z),h:0,y:r2(ball.y),ts:Math.round(this.now()),j:this.j,r:G.rid||0,ho:G.holeIdx,s:G.strokes,hd:G.hd,sc:cardStr()}},
+  base(){const lk=LOOK.wire&&LOOK.wire();return{...(lk?{lk}:{}),n:myName||'Golfer',c:myColor,x:r2(ball.x),z:r2(ball.z),h:0,y:r2(ball.y),ts:Math.round(this.now()),j:this.j,r:G.rid||0,ho:G.holeIdx,s:G.strokes,hd:G.hd,sc:cardStr()}},
   async count(room){const s=await this.db.ref('rooms/'+room+'/players').once('value');let n=0;s.forEach(c=>{const v=c.val();if(c.key!==this.uid&&v&&this.now()-(+v.ts||0)<LIVE_MS)n++});return n},
   async join(room,isPublic){
     this.loaded=false;
@@ -1296,7 +1300,7 @@ function cleanRS(p){
 function onNode(uid,v){
   if(!v||typeof v!=='object')return;
   const o={n:cleanName(v.n)||'Golfer',c:COLORS.indexOf(v.c)>=0?v.c:'#888888',j:+v.j||+v.ts||0,ts:Math.min(+v.ts||0,Net.now()+5000),rs:typeof v.rs==='string'?v.rs:'',he:clamp(+v.he||0,0,1e9),
-    r:Number.isInteger(+v.r)?+v.r:0,ho:clamp(v.ho|0,0,HOLES-1),s:clamp(v.s|0,0,20),hd:Number.isInteger(+v.hd)?clamp(+v.hd,-1,HOLES-1):-1,sc:typeof v.sc==='string'?v.sc.slice(0,60):''};
+    r:Number.isInteger(+v.r)?+v.r:0,ho:clamp(v.ho|0,0,HOLES-1),s:clamp(v.s|0,0,20),hd:Number.isInteger(+v.hd)?clamp(+v.hd,-1,HOLES-1):-1,sc:typeof v.sc==='string'?v.sc.slice(0,60):'',lk:typeof v.lk==='string'?v.lk.slice(0,24):''};
   const was=Net.others.get(uid);Net.others.set(uid,o);
   if(o.rs&&o.he>G.maxHe)G.maxHe=o.he;
   let e=ents.get(uid);
@@ -1418,7 +1422,7 @@ function update(dt){
   GARDEN.tick(dt,ball,ballMesh.visible);
   ballMesh.visible=G.mode!=='menu'&&!(G.mode==='online'&&(!G.rs||G.rs.ph==='lobby'));
   placeBallMesh(ballMesh,ball.x,ball.y,ball.z,hole);
-  updateCamera(dt);updateAimMesh();updateOthers();
+  updateCamera(dt);updateAimMesh();updateOthers();if(LOOK.frame)LOOK.frame(dt);
 }
 function stepBall(ct){
   ball.event='';ball.hit=0;ball.bump=0;ball.rattle=0;
@@ -1492,6 +1496,7 @@ if(inv){$('room').value=inv[1];setMsg('You were invited to room '+inv[1]+'. Pres
 show('menu');
 requestAnimationFrame(t=>{last=t;frame(t)});
 
+window.PuttLooks={LOOK,G,GARDEN,scene,cam,camera,ents,R,CUP_R,GROUND_Y,surfAt,COLORS,mesh:ballMesh,canAim,Net,get ball(){return ball},get hole(){return hole},get drag(){return drag},get color(){return myColor},number(){return COURSE.findIndex(c=>c.n===hole.n)+1},ui(){SFX.bump()}};   // for locker.js
 // Test hook (automated browsers only): step the physics without waiting for frames, aim and putt, inspect state.
 if(navigator.webdriver)window.__qg={G,Net,ents,COURSE,COURSES,cam,camera,renderer,scene,GARDEN,ballScreen,prepHole,dailyHole,simStep,floorAt,newBall,surfAt,startSolo,startDaily,startRound,joinRoom,toMenu,showCard,hideCard,shoot,loadHole,startLocal,takeTurn,faceWay,tracePutt,cupPace,setCourse,openLocal,safeSpot,
   get ball(){return ball},get hole(){return hole},

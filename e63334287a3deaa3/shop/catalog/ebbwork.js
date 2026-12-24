@@ -1,7 +1,8 @@
-// Flood Crew: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Flood Crew: every look here is drawn by ../../ebbwork/locker.js, so they are on sale (once payments open): never
+// rename, move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like PowerWash Simulator; the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'ebbwork', name: 'Flood Crew', prefix: 'fc', like: 'PowerWash Simulator', bench: 'usd',
+  game: 'ebbwork', name: 'Flood Crew', prefix: 'fc', like: 'PowerWash Simulator', bench: 'usd', live: true,
   prices: {
     pump: [0.99, 1.49, 1.99, 2.99, 4.99],
     hose: [0.49, 0.99, 1.49, 1.99, 2.99],

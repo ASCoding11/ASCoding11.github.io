@@ -1,7 +1,8 @@
-// Smash Dudes: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Smash Dudes: every look here is drawn by ../../kerfuffle/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Brawlhalla (skins 80-500 Mammoth Coins, most 140; emotes 40-120; KO effects 200-240; podiums 240); the price rows are in Mammoth Coins (Brawlhalla).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'kerfuffle', name: 'Smash Dudes', prefix: 'kf', like: 'Brawlhalla', bench: 'mammoth',
+  game: 'kerfuffle', name: 'Smash Dudes', prefix: 'kf', like: 'Brawlhalla', bench: 'mammoth', live: true,
   prices: {
     fighter: [80, 100, 140, 200, 300],
     weapon: [40, 60, 80, 100, 140],

@@ -23,7 +23,7 @@
  *                                     blank at the top and foot, o.v0: where the first floor starts, o.plain: no windows
  *   k.cap(P, y, style, o)             a flat roof (o.holes, o.down: seen from below) · k.box(x, z, w, d, y0, y1, style, o)
  *   k.cornice(P, y, [[out, up]...], style, o)   a moulding all round, mitred: the profile from bottom to top (o.open: not closed)
- *   k.lathe(x, z, [[r, y]...], n, style, o)     round things (o.flat: faceted) · k.tube(points, r, n, style) · k.column(x, z, r, y0, y1, style, o)
+ *   k.lathe(x, z, [[r, y]...], n, style, o)     round things (o.flat: faceted) · k.shrub(x, z, y, r, h, style, n) a clipped bush · k.tube(points, r, n, style) · k.column(x, z, r, y0, y1, style, o)
  *   k.face(x0, z0, x1, z1, y0, outline, holes, style, o)   a wall of any shape, [u, v ...] from its left foot as seen from outside; o.deep:
  *                                     how far its holes and edges go in, o.fill: a style for what stands at the back of the holes
  *   k.arch(u, v, w, h, n)             an arched opening for face(): middle, foot, width, height to the springing
@@ -189,6 +189,16 @@
       }
       v += h;
     }
+    return this;
+  };
+  // a clipped bush: its foot at y, r metres round, h high, soft all over and a little uneven (n sides: 9 n triangles)
+  K.shrub = function (x, z, y, r, h, s, n) {
+    n = n || 10; var P = [[0.3, 0, -0.6], [0.82, 0.14, -0.45], [1, 0.4, 0], [0.93, 0.66, 0.4], [0.62, 0.9, 0.8], [0, 1, 1]], m = P.length, b = this.n, d = x * 7.3 + z * 3.1, i, j, a, w, e, k;
+    for (j = 0; j < m; j++) for (i = 0; i <= n; i++) {
+      a = i / n * Math.PI * 2; w = P[j][0] * r * (1 + 0.07 * Math.sin(a * 3 + d + j * 1.9) + 0.05 * Math.sin(a * 5 - d * 2 + j)); e = Math.sqrt(1 - P[j][2] * P[j][2]);
+      this.v(x + Math.sin(a) * w, y + P[j][1] * h, z + Math.cos(a) * w, Math.sin(a) * e, P[j][2], Math.cos(a) * e, r * a, P[j][1] * h * 1.3, s || 'hedge', 1);
+    }
+    for (j = 0; j + 1 < m; j++) for (i = 0; i < n; i++) { k = b + j * (n + 1) + i; this.t(k, k + 1, k + n + 2); if (j + 2 < m) this.t(k, k + n + 2, k + n + 1); }
     return this;
   };
   // a round bar through points [[x, y, z] ...]
@@ -459,9 +469,11 @@
     // and none builds over a room you can go into: a room opens the City's own wall (js/rooms.js), or that of the landmark it names (def.landmark)
     var RO = (RP.Rooms && RP.Rooms.list || []).filter(function (r) { return r.def.at && !r.def.landmark && !r.noWall; }).map(function (r) { var a = r.def.at; return [a.x + Math.sin(a.yaw) * 1.5, a.z + Math.cos(a.yaw) * 1.5]; });
     function room(P) { return P && RO.some(function (p) { for (var i = 0, j = P.length - 2, y = false; i < P.length; j = i, i += 2) if ((P[i + 1] > p[1]) !== (P[j + 1] > p[1]) && p[0] < (P[j] - P[i]) * (p[1] - P[i + 1]) / (P[j + 1] - P[i + 1]) + P[i]) y = !y; return y; }); }
+    // (a house and its wings, r.wing, are one house of the City's: a room in one of them has them all left out, or the room would stand without its walls)
+    var full = new Set(); L.list.forEach(function (o) { (o.rows || []).forEach(function (r) { if (room(out(r))) full.add(r.wing || r); }); });
     L.list.forEach(function (o) {
       if (!o.rows) return; var kind = o.id.replace(/\d+$/, '');
-      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || room(out(o.rows[i])) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
+      for (var i = o.rows.length - 1; i >= 0; i--) if (met(H, o.cut[i]) || full.has(o.rows[i].wing || o.rows[i]) || met(W, o.cut[i], 0.8, kind, out(o.rows[i]))) { L.spared.push(o.id + ' ' + o.rows[i][0]); o.rows.splice(i, 1); o.cut.splice(i, 1); o.detail.splice(i, 1); }
       o.cut.forEach(function (c, i) { put(W, [c[0], c[1], 1, kind, out(o.rows[i])]); });
     });
     L.list = L.list.filter(function (o) { if (o.outline && room(o.outline)) { L.spared.push(o.id); return false; } return !o.rows || o.rows.length; });   // (o.outline: of a house that isn't in a list, [x, z, ...], so that it can be left out for a room)

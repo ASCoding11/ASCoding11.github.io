@@ -69,7 +69,8 @@
       spot.x = (x + 1) * o.view.w / 2; spot.y = (y + 1) * o.view.h / 2; if (off) WP.keep(spot, 36, 36, 36, 58); else WP.keep(spot, k ? 92 : 24, 60, k ? 24 : 92, 0, true);
       WP.keep.pin = off ? { left: spot.x - 36, right: spot.x + 36, top: spot.y - 30, bottom: spot.y + 58 } : { left: spot.x - (k ? 92 : 24), right: spot.x + (k ? 24 : 92), top: spot.y - 60, bottom: spot.y };
       pin.style.transform = 'translate(' + spot.x.toFixed(1) + 'px,' + spot.y.toFixed(1) + 'px)'; if (off !== side) { side = off; pin.classList.toggle('off', off); } if (off) pin.style.setProperty('--turn', x > 0 ? '-90deg' : '90deg');
-      k = Math.round(me.left || Math.sqrt(dx * dx + dz * dz)); if (k !== said) { said = k; far.textContent = k + ' m'; }
+      // in the same room, never much more than it looks (the way round a rope can start on its far side)
+      k = Math.sqrt(dx * dx + dz * dz); a = MAP.at(pos.x, pos.z); k = Math.round(me.left && a !== MAP.at(goal.x, goal.z) ? me.left : Math.min(me.left || k, k * 1.6 + 1)); if (k !== said) { said = k; far.textContent = k + ' m'; }
     };
     return me;
   };

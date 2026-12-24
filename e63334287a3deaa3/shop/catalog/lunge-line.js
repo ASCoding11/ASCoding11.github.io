@@ -1,7 +1,8 @@
-// Lokop: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Lokop: every look here is drawn by ../../lunge-line/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Brawlhalla (skins 80-500 Mammoth Coins, most 140; emotes 40-120; KO effects 200-240; podiums 240); the price rows are in Mammoth Coins (Brawlhalla).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'lunge-line', name: 'Lokop', prefix: 'gd', like: 'Brawlhalla', bench: 'mammoth',
+  game: 'lunge-line', name: 'Lokop', prefix: 'gd', like: 'Brawlhalla', bench: 'mammoth', live: true,
   prices: {
     fighter: [80, 100, 140, 200, 300],
     sword: [40, 60, 80, 100, 140],

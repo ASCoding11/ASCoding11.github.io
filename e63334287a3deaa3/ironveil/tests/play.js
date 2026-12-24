@@ -5,6 +5,7 @@
      node e63334287a3deaa3/ironveil/tests/play.js                 every mission, both checks
      node e63334287a3deaa3/ironveil/tests/play.js nightdrop       one mission
      node e63334287a3deaa3/ironveil/tests/play.js --skill human   the weaker player (slow to react, wobbly aim, sees less far)
+     node e63334287a3deaa3/ironveil/tests/play.js --diff veteran  on that difficulty (recruit, regular or veteran; regular if not given)
      node e63334287a3deaa3/ironveil/tests/play.js --numbers       only the shooting numbers
      node e63334287a3deaa3/ironveil/tests/play.js --menus         only the menus and retries
      node e63334287a3deaa3/ironveil/tests/play.js --sight         only what you can see on Low: a man 30 m off at night, and through the blood on the lens
@@ -430,7 +431,7 @@ async function soundRun(DUR) {
         I.poll = poll; return out; });
       (j.every((q) => q[1] < 1 && q[2] === 'escape' && q[3]) ? pass : fail)('running off any side of the belfry under the shelling is a way out: ' + j.map((q) => q.join(' ')).join(', '));
       await page.evaluate(() => { MO.player.god = false; __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
-    await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
+    if (opt('diff')) await page.evaluate((d) => { MO.settings.diff = d; MO.applyDiff(); }, opt('diff')); await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
     let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null; const where = [];
     for (let k = 0; k < 900; k++) {
       r = await page.evaluate(() => { __mo.step(150); const B = window.__bot, P = MO.player, M = MO.mission; return { st: M.state, i: B.i, x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), t: M.time | 0, kills: MO.enemies.kills, ph: M.state_ && M.state_() && M.state_().phase, hold: B.route[B.i] && (B.route[B.i][0] === 'hold' || B.route[B.i][0] === 'snipe') }; });
