@@ -3,6 +3,7 @@
  *
  *   id: 'skin colour rhythm | foot height | what else'
  *     skin    k brick with windows in groups · p stone or concrete panels with holes · g glass from edge to edge · b bands of windows · v piers that run up · d windows deep in a concrete grid · o the open decks of a garage
+ *              l a loft building (O.loft): rhythm is one letter, W wide windows in threes · S pairs · V dark panels between the floors · N narrow bays that run up · F steel sash; words beaux round gothic plain say which kind, trim= its stone
  *     colour  a name in C, or a hex number
  *     rhythm  (k, p) the windows of a front from its corner to its middle, the other half mirrored: W wide · D a pair · S one sash · T three small-paned · N floor to ceiling · B a bathroom's
  *     foot    a name in FEET and its height in metres
@@ -11,7 +12,7 @@
  * Outline, floors and street fronts are the City's (RP.EastData, eastsidedata.js, made by tools/landmarks/eastside/build.py): the number of floors is the one in its records, so the windows
  * count right. Shops are the ones shops.bin has there: E.shopRow and V.GRAND, as Midtown East's towers do it. What was judged from memory stands in credits/eastside.md.
  * What a line can't say is added by hand in eastside-own.js: O.more[id] = { shell, detail }, drawn after the line's own.
- *     more words: blank  no windows in the foot · bare  no other stone in it either · noshops · on=ns:b  another skin on these fronts · f=24  so many floors · old fresh office flats  what the year or the skin would not tell
+ *     more words: blank  no windows in the foot · bare  no other stone in it either · noshops · on=ns:b  another skin on these fronts · above=15  glass storeys on top of the old house from that height · f=24  so many floors · old fresh office flats  what the year or the skin would not tell
  */
 (function () {
   'use strict';
@@ -19,7 +20,7 @@
 
   // ------------------------------------------------------------------ colours and skins
   var C = { red: ['brick', '#75503f'], deep: ['brick', '#5c433b'], rust: ['brick', '#845944'], brown: ['brick', '#58473d'], tan: ['brickbuff', '#94816a'], buff: ['brickbuff', '#a8987c'], beige: ['brickbuff', '#b0a48f'], pink: ['brickbuff', '#a08478'], white: ['brickbuff', '#c4c1b8'], grey: ['brickbuff', '#8b8a86'], dark: ['brickbuff', '#4b4a49'],
-    gold: ['brickbuff', '#a98c5c'], maroon: ['brick', '#4e322b'], salmon: ['brick', '#94674f'], sand: ['brickbuff', '#9f8a68'], lime: ['stone', '#b9ae9a'], pale: ['stone', '#cbc6ba'], conc: ['concrete', '#a39c90'], cream: ['stucco', '#c0b69f'] };
+    gold: ['brickbuff', '#a98c5c'], maroon: ['brick', '#4e322b'], salmon: ['brick', '#94674f'], sand: ['brickbuff', '#9f8a68'], lime: ['stone', '#b9ae9a'], rough: ['stone', '#a39678'], ash: ['stone', '#a8a294'], terra: ['stucco', '#c6c1b3'], stonebrown: ['stone', '#665248'], pale: ['stone', '#cbc6ba'], conc: ['concrete', '#a39c90'], cream: ['stucco', '#c0b69f'] };
   // (what each window of a rhythm is: how wide its bay, its opening, how high it sits, panes; two last: panes across and up)
   var W = { W: [3.9, 2.75, 1.55, 0.82, 3, 0.07], D: [3.1, 1.95, 1.65, 0.8, 2, 0.12], S: [2.35, 1.1, 1.7, 0.78, 1, 0.1], T: [3.7, 2.55, 1.7, 0.75, 3, 0.09], N: [3.5, 2.75, 2.35, 0.3, 2, 0.07], B: [1.7, 0.62, 1.05, 1.35, 1, 0.1], P: [3, 0, 0, 0, 1, 0] }, have = {};
   function tone(c) { return C[c] || ['brickbuff', c]; }
@@ -34,15 +35,40 @@
     v: { bay: 1.5, fh: 3.7, w: 1.12, h: 2.5, sill: 0.75, dep: 0.26, span: 1, fr: 0.03, tex: 'stucco', f0: 0.15, bl: 0.25, metal: 0.25, rough: 0.45, grit: 0.3, lit: 0.9 }, d: { bay: 2.7, fh: 3.75, w: 1.95, h: 2.3, sill: 0.75, dep: 0.8, tex: 'concrete', bl: 0.25, grit: 0.7 },
     o: { bay: 5.4, fh: 3, w: 5.05, h: 1.55, sill: 1.15, dep: 0.5, px: 1, py: 1, fr: 0.01, tex: 'concrete', gl: '#1c1d1d', bl: 0, f0: 0.01, rough: 0.95, lit: 0, grit: 0.8 }
   };
+  S('esAdd', Object.assign({ kind: 1, n: 1, px: 1, py: 1, e: 0.3, wall: '#7b868b', mu: '#59646a', gl: '#c4d2d8' }, KIN.g));   // (above=15: glass storeys put on top of an old house, from that height)
   // ------------------------------------------------------------------ the foot: what the lowest floors are made of
   var foot = { kind: 1, bay: 4.4, fh: 4.6, w: 3.2, h: 3.1, sill: 0.75, n: 2, mw: 0.08, dep: 0.25, px: 1, py: 1, fr: 0.06, bl: 0.25, e: 0.6, lit: 2, f0: 0.08 };
   S('esfGran', Object.assign({}, foot, { tex: 'stone', wall: '#6d5a53', mu: '#8d9294', jw: 1.6, jh: 0.9, rough: 0.35, grit: 0.4 })); S('esfBlack', { wall: '#2b2b2d', mu: '#a7acad' }, 'esfGran'); S('esfGrey', { wall: '#8c8b88', mu: '#4a4e50' }, 'esfGran'); S('esfMarb', { wall: '#c5c1b8', mu: '#77797a' }, 'esfGran');
   S('esfLime', { kind: 1, bay: 3.3, fh: 4, w: 1.5, h: 2.35, sill: 0.95, n: 1, dep: 0.35, px: 1, py: 2, fr: 0.06, tex: 'stone', wall: '#b5aa95', mu: '#3f403c', jw: 1.3, jh: 0.62, bl: 0.4, e: 0.8, lit: 1.3 }); S('esfArch', { kind: 5, bay: 4.6, fh: 8, w: 3, h: 6.4, sill: 0.6, px: 3, py: 4, bl: 0, lit: 3 }, 'esfLime');
   S('esfRust', { jh: 0.5, jw: 0, wall: '#a4977f' }, 'esfLime'); S('esfGlass', { kind: 1, bay: 2.4, fh: 4.8, w: 2.34, h: 4.5, sill: 0.15, n: 1, dep: 0.06, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#5b6163', mu: '#7c8486', bl: 0, e: 0, lit: 3, f0: 0.09, grit: 0.2, rough: 0.4 }); S('esfIron', { kind: 1, bay: 4.6, fh: 4.6, w: 4.1, h: 3.7, sill: 0.5, n: 3, mw: 0.12, dep: 0.25, px: 1, py: 2, fr: 0.05, tex: 'stucco', wall: '#3c4340', mu: '#59615d', bl: 0.1, e: 0.4, lit: 2, rough: 0.6, grit: 0.4 });
-  ['Gran', 'Black', 'Grey', 'Marb', 'Lime', 'Arch', 'Rust', 'Glass', 'Iron'].forEach(function (n) { S('esf' + n + 'P', { kind: 0 }, 'esf' + n); });
+  S('esfShow', { kind: 1, bay: 5.4, fh: 5.4, w: 4.35, h: 4.1, sill: 0.55, n: 1, dep: 0.45, px: 3, py: 2, fr: 0.05, bl: 0, lit: 3 }, 'esfLime');   // (a loft's street floor: stone piers, show windows between)
+  ['Gran', 'Black', 'Grey', 'Marb', 'Lime', 'Arch', 'Rust', 'Glass', 'Iron', 'Show'].forEach(function (n) { S('esf' + n + 'P', { kind: 0 }, 'esf' + n); });
   S('esRail', { kind: 0, tex: 'stucco', wall: '#97968f', rough: 0.45, metal: 0.4, grit: 0.3 }); S('esRailG', { wall: '#9fb4b8', rough: 0.15, metal: 0.2, grit: 0.05 }, 'esRail'); S('esRailB', { wall: '#3a3d3e' }, 'esRail'); S('esSlab', { kind: 0, tex: 'concrete', wall: '#a7a296', rough: 0.85 }); S('esLouv', { kind: 2, bay: 0, fh: 0.24, h: 0.06, mw: 0, wall: '#6d7374', sp: '#363a3b', tex: 'stucco', grit: 0.6, e: 0, rough: 0.6 });
   S('esStone', { kind: 0, tex: 'stone', wall: '#b9ae99', rough: 0.85 }); S('esTerra', { kind: 0, tex: 'stucco', wall: '#c9c0aa', rough: 0.6, grit: 0.6 }); S('esStripe', { kind: 0, tex: 'stucco', wall: '#8a5a3a', rough: 0.6 }); S('esCopper', { kind: 0, tex: 'stucco', wall: '#6b8c7d', rough: 0.7, grit: 0.8 }); S('esLeaf', { kind: 0, tex: 'lawn', wall: '#41562b', rough: 0.95 }); S('esAC', { kind: 0, tex: 'stucco', wall: '#a9a9a2', rough: 0.6, grit: 0.7 }); S('esBronze', { kind: 0, tex: 'stucco', wall: '#5a4632', metal: 0.5, rough: 0.4, grit: 0.3 }); S('esGate', { kind: 0, tex: 'stucco', wall: '#41474a', rough: 0.55 }); S('esTank', { kind: 0, tex: 'stucco', wall: '#6a5440', rough: 0.9 }); S('esRed', { kind: 0, tex: 'stucco', wall: '#8c2f27', rough: 0.6, grit: 0.3 });
 
+  // ------------------------------------------------------------------ the lofts (skin l): the store and loft buildings of about 1890 to 1930. Toward the streets a stone floor over the foot, a plain
+  // shaft of wide windows between piers, a top floor or two with arches, a cornice; toward the neighbours brick with a window here and there. Looks el_<colour> + a letter
+  O.loftset = function (c) {
+    var n = 'el_' + c.replace('#', ''); if (have[n]) return n; have[n] = 1; var q = tone(c), w = q[1], st = q[0] === 'stone', dark = parseInt(w.slice(1, 3), 16) < 140;
+    S(n, { kind: 1, bay: 5.4, fh: 4, w: 4.3, h: 2.55, sill: 0.8, n: 3, mw: 0.2, dep: 0.36, px: 1, py: 2, fr: 0.07, tex: q[0], wall: w, mu: dark ? '#26302b' : '#34352f', bl: 0.4, lit: 0.9, e: 0.7, rough: 0.85 });
+    S(n + 'W', {}, n); S(n + 'S', { bay: 3.1, w: 2.4, n: 2, mw: 0.16 }, n); S(n + 'V', { span: 1, sp: '#4b4a44', w: 4.5, h: 2.7 }, n); S(n + 'N', { bay: 2.7, w: 1.9, n: 2, mw: 0.1, span: 1, sp: '#5a5850', h: 2.6 }, n); S(n + 'F', { w: 4.7, h: 3, sill: 0.5, n: 1, px: 6, py: 4, fr: 0.045, mw: 0.1, bl: 0.12 }, n);
+    S(n + 'A', { kind: 5, bay: 2.7, w: 1.8, h: 3.1, sill: 0.5, n: 1, px: 2 }, n); S(n + 'B', { fh: 4.4, h: 3.3, sill: 0.5, dep: 0.45, bl: 0.2 }, n); S(n + 'P', { kind: 0, jh: st ? 0.62 : 0, jw: st ? 1.2 : 0 }, n);
+    S(n + 'K', { bay: 4.2, w: 1.4, h: 1.85, sill: 1, n: 1, mw: 0, px: 3, py: 4, fr: 0.045, dep: 0.16, tex: 'brick', wall: dark ? '#64483e' : '#85745f', e: 1.6 }, n); S(n + 'Q', { kind: 0 }, n + 'K'); return n;
+  };
+  O.loft = function (k, x0, z0, x1, z1, y0, y1, s, q, first) {
+    var len = O.stand(k, x0, z0, x1, z1), h = len / 2, last = Math.abs(y1 - q.top) < 0.6, m = Math.max(1, Math.round((len - 1.4) / (s.v === 'N' ? 2.7 : s.v === 'S' ? 3.1 : 5.4))), f = q.f, W = function (a, b, st, o) { if (b - a > 0.05) k.wall(h, 0, -h, 0, a, b, st, o); };
+    if (len < 2.4 || y1 - y0 < 2) { W(y0, y1, s.n + 'P', P0); k.at(); return; }
+    var fl = Math.max(1, Math.round((y1 - y0) / f)), nb = first && fl > 4 && s.t !== 'plain' ? 1 : 0, nt = last && /beaux|round/.test(s.t) ? fl > 7 ? 2 : fl > 3 ? 1 : 0 : 0, a = y0 + nb * f, b = y1 - nt * f, m5 = Math.max(1, Math.round((len - 1.4) / 5.4)), i, x;
+    if (nb) W(y0, a, s.tr + 'B', { n: m5, fl: 1 }); W(a, b, s.n + s.v, { n: m, fl: fl - nb - nt }); if (nt) W(b, y1, (s.t === 'beaux' ? s.tr : s.n) + 'A', { n: m5 * 2, fl: nt });
+    if (s.t !== 'beaux' && len > 5) for (i = 0; i <= m5; i++) { x = Math.max(-h + 0.4, Math.min(h - 0.4, -h + 0.7 + i * (len - 1.4) / m5)); V.slab(k, x - 0.32, x + 0.32, a, s.t === 'gothic' && last ? y1 + 1.5 : b, s.t === 'gothic' ? 0.32 : 0.2, s.n + 'P'); } k.at();
+  };
+  var LINE = { band: function (k, P, y, s, q, o) { k.cornice(P, y, [[0, 0], [q, q * 0.5], [q * 1.1, q * 1.5], [0, q * 1.8]], s, o); }, crown: function (k, P, y, s, q, o) { k.cornice(P, y, [[0, 0], [q * 0.15, q * 0.1], [q * 0.2, q * 0.6], [q * 0.8, q * 0.85], [q * 0.92, q * 1.25], [q, q * 1.3], [q, q * 1.5], [-0.3, q * 1.6]], s, o); } };
+  // the walls of a tier that look at a street, those side by side as one line: [[points, open] ...]
+  O.streetside = function (d, P) {
+    P = L.wound(P); var n = P.length / 2, on = [], i, out = [], j; for (i = 0; i < n; i++) { j = (i + 1) % n; on.push(O.faces(d, P[i * 2], P[i * 2 + 1], P[j * 2], P[j * 2 + 1])); } if (on.every(Boolean)) return [[P, false]];
+    for (i = 0; i < n; i++) if (on[i] && !on[(i + n - 1) % n]) { var Q = [P[i * 2], P[i * 2 + 1]]; for (j = i; on[j]; ) { j = (j + 1) % n; Q.push(P[j * 2], P[j * 2 + 1]); if (j === i) break; } out.push([Q, true]); } return out;
+  };
+  O.faces = function (d, x0, z0, x1, z1) { var e = Math.abs(x1 - x0) > Math.abs(z1 - z0) ? x1 > x0 ? 'n' : 's' : z1 > z0 ? 'e' : 'w'; return Math.hypot(x1 - x0, z1 - z0) > 1.5 && d.s.some(function (s) { return s[0] === e; }); };
   // ------------------------------------------------------------------ pieces
   function area(P) { var a = 0, n = P.length; for (var i = 0; i < n; i += 2) { var j = (i + 2) % n; a += P[i] * P[j + 1] - P[j] * P[i + 1]; } return Math.abs(a / 2); }
   O.area = area; O.bb = function (P) { var x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (var i = 0; i < P.length; i += 2) { x0 = Math.min(x0, P[i]); x1 = Math.max(x1, P[i]); z0 = Math.min(z0, P[i + 1]); z1 = Math.max(z1, P[i + 1]); } return [x0, z0, x1, z1]; };
@@ -65,6 +91,8 @@
   O.body = function (k, d, s, gh, f) {
     d.t.forEach(function (t) {
       var a = Math.max(t[0], gh), b = t[1], w = function (x0, z0, x1, z1) { if (s.k) { var side = Math.abs(x1 - x0) > Math.abs(z1 - z0) ? x1 > x0 ? 'n' : 's' : z1 > z0 ? 'e' : 'w'; O.wall(k, x0, z0, x1, z1, a, b, s.c, s.age, area(t[2]) < 45 ? 'P' : s.sides && s.sides[side] || s.pat, gh, f); } else { var q = s.on && s.on[Math.abs(x1 - x0) > Math.abs(z1 - z0) ? x1 > x0 ? 'n' : 's' : z1 > z0 ? 'e' : 'w'] || s.st; k.wall(x0, z0, x1, z1, a, b, b - a < 2 ? s.plain : q, { fl: (b - gh) / f, v0: gh }); } };
+      if (s.l) w = function (x0, z0, x1, z1) { if (O.faces(d, x0, z0, x1, z1) && area(t[2]) > 45) O.loft(k, x0, z0, x1, z1, a, b, s, s.q, Math.abs(a - gh) < 0.1); else { var l = Math.hypot(x1 - x0, z1 - z0); k.wall(x0, z0, x1, z1, a, b, s.n + (l < 8 || area(t[2]) < 45 ? 'Q' : 'K'), { fl: Math.max(1, Math.round((b - gh) / f)), v0: gh }); } };
+      if (s.above && b > s.above + 1) { var w0 = w, b0 = b; w = function (x0, z0, x1, z1) { if (a < s.above - 1) { b = s.above; w0(x0, z0, x1, z1); b = b0; } k.wall(x0, z0, x1, z1, Math.max(a, s.above), b, 'esAdd', { fl: Math.max(1, Math.round((b - Math.max(a, s.above)) / f)) }); }; }
       if (b > a + 0.05) { O.eachWall(t[2], w); (t[3] || []).forEach(function (h) { O.eachWall(h, function (x0, z0, x1, z1) { w(x1, z1, x0, z0); }); }); }
       k.cap(L.wound(t[2]), b, 'gravel', { holes: t[3] }); if (area(t[2]) > 45) k.parapet(L.wound(t[2]), b, s.par || 1, s.plain);
     });
@@ -134,20 +162,24 @@
   O.read = function (id, line) {
     var d = DATA[id], p = line.split('|').map(function (s) { return s.trim(); }), a = p[0].split(/\s+/), b = p[1].split(/\s+/), q = { id: id, a: d.a, o: {}, main: 0 }, t0 = d.t[0]; if (t0[1] < 4.2) d.t = d.t.filter(function (t) { return t[1] > 4.2 || t === t0; }).map(function (t) { return [t === t0 ? 0 : Math.max(4.2, t[0]), Math.max(4.2, t[1])].concat(t.slice(2)); }); /* (a yard's roof lower than a shop is high) */ t0 = d.t[0]; (p[2] || '').split(/\s+/).forEach(function (w) { if (w) { var i = w.indexOf('='); if (i < 0) q.o[w] = '1'; else q.o[w.slice(0, i)] = w.slice(i + 1); } });
     if (RP.EastTanks && RP.EastTanks[id]) q.o.tank = '1'; if (RP.EastBays && RP.EastBays[id] && !q.o.bal) q.o.bal = d.y > 1994 ? 'g' : 'm'; q.old = !!q.o.old || d.y > 1800 && d.y < 1946 && !q.o.fresh; q.fresh = !!q.o.fresh || d.y > 1994; q.office = !!q.o.office || /[gbvdo]/.test(a[0]) && !q.o.flats; q.gh = Math.min(+b[1] || 5, t0[1] > 6 ? t0[1] : 99); q.foot = 'esf' + b[0]; q.footP = q.foot + 'P'; if (q.o.blank) q.foot = q.footP; if (q.o.f) { d.f = +q.o.f; d.sure = 1; } var F = O.floors(d, q.gh); q.f = F.f; q.top = F.top; q.n = F.n;
-    if (/[kp]/.test(a[0])) { q.s = { k: 1, c: a[1], pat: a[2] || 'S', age: q.fresh ? 'n' : q.old ? 'o' : 'm' }; q.plain = O.win(a[1], 'P', q.s.age); (q.s.pat + (q.o.corner ? 'W' : '') + (q.o.sides || '').replace(/[a-z=,]/g, '')).split('').forEach(function (t) { O.win(a[1], t, q.s.age); }); /* (all looks have to be there before the table is made) */ if (q.o.sides) { q.s.sides = {}; q.o.sides.split(',').forEach(function (u) { q.s.sides[u[0]] = u.slice(1); }); } } else { var c = tone(a[1]), n = 'est_' + id; S(n, Object.assign({ kind: 1, n: 1, px: 1, py: 1, e: 0.3, wall: c[1] }, KIN[a[0]], C[a[1]] && !/g/.test(a[0]) ? { tex: c[0] } : {}, { mu: a[2] || c[1] }, a[3] ? { gl: a[3] } : {}, a[4] ? { sp: a[4] } : {}, q.o.bay ? { bay: +q.o.bay, w: q.o.bay * KIN[a[0]].w / KIN[a[0]].bay } : {})); q.plain = n + 'P'; S(q.plain, { kind: 0 }, n); q.s = { st: n, plain: q.plain }; } if (q.o.bare) q.foot = q.footP = q.plain;
+    if (a[0] === 'l') { var ty = (/beaux|round|gothic|plain/.exec(p[2] || '') || ['beaux'])[0], tr = q.o.trim || (ty === 'round' ? 'rough' : 'lime'); q.s = { l: 1, q: q, t: ty, v: a[2] || 'W', n: O.loftset(a[1]), tr: O.loftset(tr) }; q.plain = q.s.n + 'P'; q.s.st = q.s.n; q.loft = 1; q.old = !q.o.fresh; q.office = !q.o.flats; }
+    else if (/[kp]/.test(a[0])) { q.s = { k: 1, c: a[1], pat: a[2] || 'S', age: q.fresh ? 'n' : q.old ? 'o' : 'm' }; q.plain = O.win(a[1], 'P', q.s.age); (q.s.pat + (q.o.corner ? 'W' : '') + (q.o.sides || '').replace(/[a-z=,]/g, '')).split('').forEach(function (t) { O.win(a[1], t, q.s.age); }); /* (all looks have to be there before the table is made) */ if (q.o.sides) { q.s.sides = {}; q.o.sides.split(',').forEach(function (u) { q.s.sides[u[0]] = u.slice(1); }); } } else { var c = tone(a[1]), n = 'est_' + id; S(n, Object.assign({ kind: 1, n: 1, px: 1, py: 1, e: 0.3, wall: c[1] }, KIN[a[0]], C[a[1]] && !/g/.test(a[0]) ? { tex: c[0] } : {}, { mu: a[2] || c[1] }, a[3] ? { gl: a[3] } : {}, a[4] ? { sp: a[4] } : {}, q.o.bay ? { bay: +q.o.bay, w: q.o.bay * KIN[a[0]].w / KIN[a[0]].bay } : {})); q.plain = n + 'P'; S(q.plain, { kind: 0 }, n); q.s = { st: n, plain: q.plain }; } if (q.o.bare) q.foot = q.footP = q.plain;
     if (q.o.on) { var u = q.o.on.split(':'), m = 'eso_' + id; S(m, Object.assign({}, KIN[u[1]], { kind: 1 }), q.s.st); q.s.on = {}; u[0].split('').forEach(function (c) { q.s.on[c] = m; }); }
-    q.s.plain = q.plain; q.s.par = q.old ? 1.2 : 1; q.trim = q.o.trim ? q.o.trim === 'self' ? q.plain : 'es' + q.o.trim : q.old ? 'esStone' : q.plain; q.lo = +q.o.lo || 1;
+    if (q.o.above) q.s.above = parseFloat(q.o.above); q.s.plain = q.plain; q.s.par = q.old ? 1.2 : 1; q.trim = q.loft ? q.s.tr + 'P' : q.o.trim ? q.o.trim === 'self' ? q.plain : 'es' + q.o.trim : q.old ? 'esStone' : q.plain; q.lo = +q.o.lo || 1;
     q.lobby = -1; d.s.forEach(function (s) { if (s[6] && s[4] >= 0) q.lobby = 0; }); if (q.o.main) d.s.forEach(function (s, i) { if (s[0] === q.o.main) q.main = i; }); return q;
   };
   O.shell = function (k, d, q) {
     O.body(k, d, q.s, q.gh, q.f); var P = L.wound(d.t[0][2]); d.t.forEach(function (t) { if (t[0] < q.gh - 0.05) k.prism(L.grow(L.wound(t[2]), 0.06), t[0], Math.min(q.gh, t[1]), q.foot, { v0: 0, fl: Math.max(1, Math.round((Math.min(q.gh, t[1]) - t[0]) / 4.4)) }); }); if (d.t[0][1] > q.gh + 1) k.cornice(P, q.gh - 0.12, q.old ? V.belt(0.6, 0.4) : [[0, 0], [0.16, 0.05], [0.16, 0.4], [0, 0.45]], q.old ? q.footP : q.plain);
+    if (q.loft) d.t.forEach(function (t) {
+      if (Math.abs(t[1] - q.top) > 0.5 || area(t[2]) < 60) return; var s = q.s, own = s.n + 'P', D = LINE; O.streetside(d, t[2]).forEach(function (u) { var o = { open: u[1] }; if (s.t === 'beaux') { D.crown(k, u[0], t[1] - 0.6, q.trim, Math.min(1.5, 0.7 + t[1] * 0.014), o); D.band(k, u[0], q.gh + q.f - 0.2, q.trim, 0.32, o); D.band(k, u[0], t[1] - (q.n > 7 ? 2 : 1) * q.f - 0.3, q.trim, 0.3, o); } else if (s.t === 'round') { D.crown(k, u[0], t[1] - 0.6, own, 0.8, o); D.band(k, u[0], q.gh + q.f - 0.2, q.trim, 0.3, o); } else D.band(k, u[0], t[1] - 0.4, q.trim, 0.2, o); });
+    });
     ORDER.forEach(function (w) { if (q.o[w]) { k.at(); HOW[w](k, d, q, q.o[w]); } }); k.at(); E.solid(k, d.t, 185);
   };
   O.towers = function (T) {
     Object.keys(T).forEach(function (id) {
       var d = DATA[id]; if (!d) { console.warn('eastside: no outline for ' + id); return; } var q = O.read(id, T[id]), R = d.s.filter(function (s) { if (q.o.noshops) s[6] = 0; return s[6]; }); O.made[id] = q;
       if (R.length) { q.shopped = true; O.shops(id, R.map(function (s) { return s.slice(0, 6); }), q.o.paint || ['dark', 'black', 'grey', 'tan', 'olive', 'white'][hash(id) % (q.old ? 6 : 3)], { g: Math.max(3.9, Math.min(5.2, q.gh)) }); }
-      L.add(id, { x: d.c[0], z: d.c[1], near: 110, high: 10, local: q.top < 185 ? true : undefined, cut: [[d.c[0], d.c[1], 1]], shell: function (k) { O.shell(k, d, q); var m = O.more[id]; if (m && m.shell) { k.at(); m.shell(k, d, q); k.at(); } }, detail: function (k) { O.detail(k, id, d, q); var m = O.more[id]; if (m && m.detail) { k.at(); m.detail(k, d, q); k.at(); } } });
+      L.add(id, { x: d.c[0], z: d.c[1], near: 110, high: 10, local: q.top < 185 ? true : undefined, cut: [[d.c[0], d.c[1], 1]], shell: function (k) { var m = O.more[id]; if (m && m.body) m.body(k, d, q); else O.shell(k, d, q); if (m && m.shell) { k.at(); m.shell(k, d, q); k.at(); } }, detail: function (k) { O.detail(k, id, d, q); var m = O.more[id]; if (m && m.detail) { k.at(); m.detail(k, d, q); k.at(); } } });
     });
   };
 })();

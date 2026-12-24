@@ -604,5 +604,12 @@
 {"area": "downtown", "name": "Foley Square's north end: 125 Worth Street", "at": [1105, 2, 4835, 300, 16]},
 {"area": "downtown", "name": "111 Centre Street and the Family Court", "at": [1085, 2, 4690, 295, 25]},
 {"area": "downtown", "name": "80 Centre Street", "at": [1100, 2, 4850, 40, 16]},
+{"area": "downtown", "name": "388 Greenwich Street from the river", "at": [-90, 60, 4760, 60, 15]},
+{"area": "downtown", "name": "Independence Plaza's three towers", "at": [420, 120, 5050, 300, -8]},
+{"area": "eastside", "name": "Lexington Avenue, Curry Hill from 28th Street", "at": [1058, 1.7, 1350, 200, 10]},
+{"area": "eastside", "name": "The folded glass corner, 23rd and Lexington", "at": [1062, 1.7, 1748, 235, 22]},
+{"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
+{"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
+{"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
