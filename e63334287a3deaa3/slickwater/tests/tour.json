@@ -730,5 +730,14 @@
 {"area": "downtown", "name": "41 Broad Street, the columns over the plain foot", "at": [888, 1.7, 6112, 80, 38]},
 {"area": "eastside", "name": "Down Second Avenue to the tunnel, the green sign", "at": [1428, 1.8, 455, 170, 8]},
 {"area": "eastside", "name": "A mission on 44th Street, its flag out", "at": [1472, 1.8, 72, 180, 15]},
+{"area": "eastside", "name": "The old brewery at First Avenue and 37th, its copper dome", "at": [1628, 1.8, 662, 40, 15]},
+{"area": "eastside", "name": "The convent on Stuyvesant Square", "at": [1333, 1.8, 2226, 0, 16]},
+{"area": "eastside", "name": "Third Avenue and 24th Street: a tower over an old tenement", "at": [1211, 1.8, 1657, 220, 28]},
+{"area": "eastside", "name": "Third Avenue and 25th Street, the red corner", "at": [1215, 1.8, 1579, 223, 12]},
+{"area": "eastside", "name": "The painted houses of East 38th Street", "at": [1000, 1.8, 554, 180, 20]},
+{"area": "eastside", "name": "The theatre on East 27th Street", "at": [1096, 1.8, 1431, 180, 18]},
+{"area": "eastside", "name": "The white farmhouse on East 29th Street", "at": [1243, 1.8, 1281, 25, 16]},
+{"area": "eastside", "name": "The Estonian House on 34th Street", "at": [1379.7, 1.8, 880, 0, 24]},
+{"area": "eastside", "name": "The library on 23rd Street", "at": [1330, 1.8, 1749, 185, 18]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

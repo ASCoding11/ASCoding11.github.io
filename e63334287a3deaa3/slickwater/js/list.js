@@ -143,6 +143,7 @@
       city/landmarks/garmentplain
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
+      city/landmarks/eastsidephoto
       city/landmarks/villages
       city/landmarks/sidehouses
       city/landmarks/villageswest
@@ -284,6 +285,7 @@
       city/landmarks/garmenttall
       city/landmarks/garment-own
       city/landmarks/eastside-own
+      city/landmarks/eastsidephoto2
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners

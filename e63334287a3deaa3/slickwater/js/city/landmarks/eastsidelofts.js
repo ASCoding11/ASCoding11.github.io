@@ -59,7 +59,7 @@
     ewLexington54: 'k cream D | Lime 5 | crown=.6 belt=1 noshops', ew25e118: 'l buff W | Lime 5.4 | beaux', ew25e122: 'k tan SDS | Rust 4.6 | crown=.8 belt=1', ew25e104: 'l buff V | Lime 5.4 | beaux f=11',
     ew25e114: 'l lime N | Lime 5.4 | gothic', ewLexington50: 'k #b5afa4 NWN | Grey 5 | bal=ens:.5', ewPark329: 'l ash S | Show 5.4 | beaux f=11', ew24e121: 'l lime W | Lime 5.4 | beaux',
     ew24e117: 'l lime V | Show 5.4 | beaux flats', ew24e229: 'k tan WNW | Gran 4.8 | bal=nsew:.5', ew24e111: 'd #6f7577 #3d4245 | Glass 5 | flats', ewThird321: 'k #b5afa4 DS | Lime 5.6 | crown=1 belt=2,-2',
-    ewPark323: 'g #9aa4a9 #b9c4c9 #e2ebef | Glass 5 | flats', ewThird318: 'k red WNW | Glass 5 | fresh', ew24e150: 'o conc | Grey 4 | f=14', ewPark315: 'l #8f7d68 V | Iron 6 | beaux',
+    ewPark323: 'g #9aa4a9 #b9c4c9 #e2ebef | Glass 5 | flats', ew24e150: 'o conc | Grey 4 | f=14', ewPark315: 'l #8f7d68 V | Iron 6 | beaux',
     ew24e150b: 'o conc | Grey 4 | f=17', ew23e131: 'k cream SDDS | Lime 5.6 | crown=1 belt=2,-2', ewPark303: 'l brown W | Iron 5 | round flats f=4', ew23e123: 'k ash WNW | Glass 5 | fresh',
     ew23e115: 'l ash V | Show 5.4 | beaux', ew23e119: 'k buff WNW | Glass 5 | fresh', ew23e141: 'k red NWN | Gran 4.8 |', ew23e160: 'k cream NW | Glass 5 | fresh',
     ew23e30: 'l lime V | Iron 5.4 | beaux', ew23e110: 'l ash V | Show 5.4 | beaux', ew23e10: 'l ash S | Iron 5.4 | beaux', ew23e16: 'k buff S | Lime 5 | crown=.8 belt=1',
