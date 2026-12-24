@@ -20,7 +20,10 @@
  * LOOKS ONLY. A game must never read what is worn for anything but drawing.
  *
  * Two kinds of look, by number:
- *   priced   the catalogue file's items, numbered from 1 in the order written. Worn when owned (the shop's locker).
+ *   priced   the catalogue file's items, numbered in the order written, from 1 or the row's own first number. Worn when owned (the shop's locker).
+ *            A slot may have a second row of its own first number: the looks that were earned until 24 December 2026 in
+ *            Agent 00X, Hunger Trials and Grand Burglary keep their numbers (61 on) there, and `e` in the store keeps them for
+ *            whoever had earned one.
  *   earned   cfg.earned, numbered from 61. Never sold and not in the catalogue: { slot, no, name, rarity, desc, how (what to
  *            do, in words), of (how many), at() (how far the player has got, from the game's own save or count()) }.
  *            Once earned it stays earned.
@@ -30,7 +33,7 @@
  *   cfg: game     folder name, the same as the catalogue's
  *        store    localStorage key: { v: 1, w: what is worn (the wire string), e: ['s61'...] earned, c: { counter: n }, n: [] told, q: 1 quiet }
  *        slots    [{ id (the catalogue's slot), key (one letter for the wire string), label, plain, plainDesc }]
- *        desc     { slot: ['a line for item 1', ...] } for the priced looks
+ *        desc     { slot: ['a line for item 1', ...] } for the priced looks, in catalogue order (a second row's follow on)
  *        earned   see above
  *        changed(worn)   what this player wears changed: { slot: number }, 0 for plain
  *        button(open)    make and place the Locker button, return it; it is removed again if the player may not see it
@@ -48,7 +51,7 @@
  *   kit.won(el)          on the results screen after a win: records it, and may put one small note in el (an earned look,
  *                        or, from the third win and only until dismissed once, that the Locker is there)
  *   kit.lost(el)         on any other results screen: only takes an old note away
- *   kit.open(), kit.close(), kit.on() (may this player see the Locker?)
+ *   kit.open(), kit.close(), kit.on() (may this player see the Locker?), kit.owns(item) (is it theirs to wear?)
  *
  * Nothing is sold here. A priced look comes out of the game's drops (cosmetics.js Drops): the Locker says what the chance
  * is and what a drop costs, and its button opens the shop over the game (gameshop.js), where every purchase is made.
@@ -143,11 +146,11 @@
     var SLOT = {}, KEYS = {}, ITEMS = {}, ORDER = {};
     cfg.slots.forEach(function (s) {
       SLOT[s.id] = s; KEYS[s.key] = s.id; ITEMS[s.id] = {}; ORDER[s.id] = [];
-      var c = def.slots.filter(function (x) { return x[0] === s.id; })[0];
-      if (c) runs(c[2]).forEach(function (r, i) {
+      var at = 0;
+      def.slots.filter(function (x) { return x[0] === s.id; }).forEach(function (c) { runs(c[2]).forEach(function (r, i) {
         var no = (c[3] || 1) + i;
-        put({ slot: s.id, no: no, id: def.prefix + '-' + s.id + '-' + slug(r.name), name: r.name, rarity: r.rarity, desc: ((cfg.desc || {})[s.id] || [])[i] || '' });
-      });
+        put({ slot: s.id, no: no, id: def.prefix + '-' + s.id + '-' + slug(r.name), name: r.name, rarity: r.rarity, desc: ((cfg.desc || {})[s.id] || [])[at++] || '' });
+      }); });
     });
     (cfg.earned || []).forEach(function (e) { if (e.no < FIRST_EARNED) throw new Error('lockerkit: earned looks are numbered from ' + FIRST_EARNED); put(Object.assign({ earn: true }, e)); });
     function put(it) { if (ITEMS[it.slot][it.no]) throw new Error('lockerkit: two looks are ' + it.slot + ' ' + it.no); ITEMS[it.slot][it.no] = it; ORDER[it.slot].push(it); }
@@ -190,8 +193,8 @@
     function shop() { var C = cos(); return !!(def.live && C && C.on && C.on()); }
     function on() { return free() || shop(); }
     function owns(it) {
-      if (free()) return true;
-      if (it.earn) return isEarned(it);
+      if (free() || isEarned(it)) return true;      // (isEarned: also a look earned before it moved into the drops)
+      if (it.earn) return false;
       if (!shop()) return false;
       if (window.GameShop && GameShop.OPEN && GameShop.can(it.id)) return true;       // (just won in the shop: the wallet here may still be catching up)
       try { return cos().owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
@@ -365,7 +368,7 @@
     function won(host) {
       count('wins'); dropNote(); if (!on() || !host) return;
       var fresh = S.e.filter(function (x) { return S.n.indexOf(x) < 0; }), it = null;
-      if (fresh.length) { var f = fresh[fresh.length - 1], s = KEYS[f[0]]; it = s && ITEMS[s][+f.slice(1)]; S.n = S.e.slice(); save(); }
+      if (fresh.length) { var f = fresh[fresh.length - 1], s = KEYS[f[0]]; it = s && ITEMS[s][+f.slice(1)]; if (it && !it.earn) it = null; S.n = S.e.slice(); save(); }
       if (it) putNote(host, T('New look earned: {name}', { name: T(it.name) }), 'Wear it', function () { wear(it.slot, it.no); });
       else if (counter('wins') >= 3 && !S.q) { S.q = 1; save(); putNote(host, T('There are other looks to try in the Locker.'), 'Open Locker', open); }   // once, ever
     }
@@ -380,8 +383,8 @@
     if (CAP) { CAP.onChange(wake); CAP.ready.then(wake); }
     sync(); setTimeout(wake, 0);
 
-    var kit = { on: on, worn: worn, wire: function () { return wireOf(worn()); }, parse: parse, wireOf: wireOf, wear: wear, count: count, best: best, counter: counter, won: won, lost: dropNote, sync: sync, open: open, close: close, items: ORDER, cfg: cfg, live: !!def.live };
-    if (navigator.webdriver) { (window.__lockers = window.__lockers || {})[cfg.game] = kit; Object.assign(kit, { pick: pick, isOpen: isOpen, owns: owns, state: function () { return JSON.parse(JSON.stringify(S)); }, busyThumbs: function () { return queue.length; }, button: function () { return btn; }, turn: function (y) { yaw = y; spin = false; } }); }
+    var kit = { on: on, worn: worn, wire: function () { return wireOf(worn()); }, parse: parse, wireOf: wireOf, wear: wear, count: count, best: best, counter: counter, won: won, lost: dropNote, sync: sync, owns: owns, open: open, close: close, items: ORDER, cfg: cfg, live: !!def.live };
+    if (navigator.webdriver) { (window.__lockers = window.__lockers || {})[cfg.game] = kit; Object.assign(kit, { pick: pick, isOpen: isOpen, state: function () { return JSON.parse(JSON.stringify(S)); }, busyThumbs: function () { return queue.length; }, button: function () { return btn; }, turn: function (y) { yaw = y; spin = false; } }); }
     return kit;
   }
   window.BackRoomLockerKit = { create: create, FIRST_EARNED: FIRST_EARNED };

@@ -49,10 +49,25 @@
   // ------------------------------------------------------------------ bridges and viaducts
   // what is left of a parapet from s0 to s1 beside the gaps on that side of the deck
   function whole(gap, side, s0, s1) { var R = [[s0, s1]]; (gap || []).forEach(function (g) { if (g[0] !== side) return; var N = []; R.forEach(function (r) { if (g[2] <= r[0] || g[1] >= r[1]) return N.push(r); if (g[1] > r[0]) N.push([r[0], g[1]]); if (g[2] < r[1]) N.push([g[2], r[1]]); }); R = N; }); return R.filter(function (r) { return r[1] - r[0] > 0.3; }); }
+  // a ramp: its edges lie where d.w says, so every box has its own width and its rails run from one edge point to the next
+  function slip(d, e) {
+    var R = RP.Roads, P = e.P, Y = e.Y, n = Y.length, i, j, C = [], turn = function (i) { var a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), x = P[b * 2] - P[a * 2], z = P[b * 2 + 1] - P[a * 2 + 1], l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
+    for (i = 0; i < n; i++) { var u = turn(i), w = R.span(d, e.S[i]); C.push([w[0], w[1]].map(function (o) { return [P[i * 2] - u[1] * o, P[i * 2 + 1] + u[0] * o]; })); }
+    for (i = 0; i < n - 1; i++) {
+      var A = C[i], B = C[i + 1], l = Math.hypot(P[i * 2 + 2] - P[i * 2], P[i * 2 + 3] - P[i * 2 + 1]); if (l < 0.05) continue; if (Math.hypot(A[0][0] - A[1][0], A[0][1] - A[1][1]) < 0.05 && Math.hypot(B[0][0] - B[1][0], B[0][1] - B[1][1]) < 0.05) continue;
+      var ux = (P[i * 2 + 2] - P[i * 2]) / l, uz = (P[i * 2 + 3] - P[i * 2 + 1]) / l, al = [], of = [], lo = Math.min(Y[i], Y[i + 1]), g = (Y[i + 1] - Y[i]) / l; [A[0], A[1], B[0], B[1]].forEach(function (c) { var x = c[0] - P[i * 2], z = c[1] - P[i * 2 + 1]; al.push(x * ux + z * uz); of.push(-x * uz + z * ux); });
+      var a0 = Math.min(al[0], al[1]), a1 = Math.max(al[2], al[3]), o0 = Math.min(of[0], of[2]), o1 = Math.max(of[1], of[3]), am = (a0 + a1) / 2, om = (o0 + o1) / 2, ya = Y[i] + g * a0, yb = Y[i] + g * a1;
+      K.decks.push(W.addBox({ own: d.style, x: P[i * 2] + ux * am - uz * om, z: P[i * 2 + 1] + uz * am + ux * om, hx: (o1 - o0) / 2, hz: (a1 - a0) / 2, y0: lo < 3.2 ? -1 : lo - 1.1, y1: Math.max(ya, yb), ramp: [ya, yb], yaw: Math.atan2(ux, uz), mat: 'stone', deck: true, kind: 'deck' }));
+      if (d.rail) for (j = 0; j < 2; j++) whole(d.gap, j ? 1 : -1, e.S[i], e.S[i + 1]).forEach(function (q) {
+        var t0 = (q[0] - e.S[i]) / l, t1 = (q[1] - e.S[i]) / l, x0 = A[j][0] + (B[j][0] - A[j][0]) * t0, z0 = A[j][1] + (B[j][1] - A[j][1]) * t0, x1 = A[j][0] + (B[j][0] - A[j][0]) * t1, z1 = A[j][1] + (B[j][1] - A[j][1]) * t1, v = Y[i] + (Y[i + 1] - Y[i]) * t0, w = Y[i] + (Y[i + 1] - Y[i]) * t1, m = Math.hypot(x1 - x0, z1 - z0) || 1, s = j ? 1 : -1, nx = (z1 - z0) / m * s, nz = -(x1 - x0) / m * s;   // (n: from the edge inward)
+        K.decks.push(W.addBox({ own: d.style, x: (x0 + x1) / 2 + nx * 0.15, z: (z0 + z1) / 2 + nz * 0.15, hx: 0.15, hz: m / 2 + 0.03, y0: Math.min(v, w) - 0.4, y1: Math.max(v, w) + 1.05, ramp: [v + 1.05, w + 1.05], yaw: Math.atan2(x1 - x0, z1 - z0), mat: 'metal', see: true, kind: 'rail' }));
+      });
+    }
+  }
   function decks() {
     var R = RP.Roads; K.decks = [];
     R.decks.forEach(function (d) {
-      var e = R.E[d.e]; if (!e || !e.Y) return; var P = e.P, Y = e.Y, n = Y.length;
+      if (d.e == null) return; var e = R.line(d); if (!e.Y) return; var P = e.P, Y = e.Y, n = Y.length; if (d.w) return slip(d, e);
       for (var i = 0; i < n - 1; i++) {
         var x = P[i * 2], z = P[i * 2 + 1], dx = P[i * 2 + 2] - x, dz = P[i * 2 + 3] - z, L = Math.sqrt(dx * dx + dz * dz); if (L < 0.05) continue;
         var bend = function (k) { if (k < 0 || k > n - 2) return 0.1; var ax = P[k * 2 + 2] - P[k * 2], az = P[k * 2 + 3] - P[k * 2 + 1], l = Math.sqrt(ax * ax + az * az) || 1; return Math.min(3, d.hw * Math.abs(ax * dz - az * dx) / l / L * 0.55 + 0.05); };

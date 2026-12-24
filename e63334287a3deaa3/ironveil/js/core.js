@@ -64,7 +64,7 @@
      blasts and other heavy hits always count) and whether one hit that would kill you from a healthy start leaves you
      alive instead, once until you heal (save). Until December 2026: recruit 0.65 and 0.7, regular 1 and 1, veteran 1.3
      and 1.2, three at once, no guard and no save, with a sharper-eyed enemy (enemy.js): players found Regular impossible. */
-  MO.applyDiff = () => { if (MO.mission && S.settings.diff !== 'veteran') MO.mission.vet = false; const d = { recruit: [0.6, 0.65, 2, 0.8, 1], regular: [1, 1, 2, 0.45, 1], veteran: [1.35, 1.25, 3, 0.15, 0] }[S.settings.diff] || [1, 1, 2, 0.45, 1];
+  MO.applyDiff = () => { const d = { recruit: [0.6, 0.65, 2, 0.8, 1], regular: [1, 1, 2, 0.45, 1], veteran: [1.35, 1.25, 3, 0.15, 0] }[S.settings.diff] || [1, 1, 2, 0.45, 1];
     MO.diffK = d[0]; MO.hurtK = d[1]; MO.diffTokens = d[2]; MO.guardT = d[3]; MO.saveOnce = !!d[4]; };
   MO.applyDiff();
   /* comfort (Settings): how much the camera shakes (shakeK) and how bright the flashes of gunfire and blasts are (flashK) */

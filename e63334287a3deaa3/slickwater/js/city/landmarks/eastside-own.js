@@ -116,24 +116,6 @@
   M.esMarginal = { door: 1, shell: function (k) { k.at(2024.7, 1716.2, -PI / 2); V.slab(k, -4.2, 4.2, 0, 13.6, 0.25, 'esSlab', { z0: -5 }); k.at(2060, 1735.8, 0); parking(k, -10, 6); parking(k, 14, 6); }, detail: function (k) { k.at(2024.7, 1716.2, -PI / 2); V.sign(k, -3.6, 3.6, 8.6, 10.2, 0.34, 'esDark', 'PARKING', 'vWhite', { h: 0.95 }); V.text(k, 'SEAPLANES  MARINA', 0, 7.5, 0.5, 0.3, 'esDark', { w: 0.9 }); E.doors(k, 0, 2.2, 2.6, 'glassDoor', 0.3); } };
   M.es37e417 = { door: 1, shell: function (k, d) { O.front(k, d.s[0]); parking(k, -d.s[0][3] * 0.2, 6); }, detail: function (k, d) { O.front(k, d.s[0]); V.sign(k, -d.s[0][3] * 0.2 - 2.4, -d.s[0][3] * 0.2 + 2.4, 3.4, 4.3, 0.3, 'esDark', 'PARKING', 'vWhite', { h: 0.55 }); } };
 
-  // ------------------------------------------------------------------ the mouth of the Queens-Midtown Tunnel: the approach from Second Avenue goes down between 36th and 37th. Here the street stays level and the lawn over the tubes is a terrace
-  L.add('esTunnel', { x: 1600, z: 676, near: 140, high: 8, local: true, shell: function (k) {
-    var X = 1577, H = 6.4, B = L.wound([1577, 668, 1577, 699, 1633, 699, 1633, 648, 1604, 648, 1590, 656]), n = B.length / 2, side = [], i;
-    for (i = 0; i < n; i++) if (Math.abs(B[i * 2] - X) > 1 || Math.abs(B[(i * 2 + 2) % B.length] - X) > 1) side.push(i);
-    k.prism(B, 0, H, 'esfLimeP', { sides: side }); k.cap(B, H - 0.1, 'esLawn'); k.cornice(B, H - 0.4, [[0, 0], [0.25, 0.1], [0.25, 0.5], [-0.35, 0.5], [-0.35, 0]], 'esStone');
-    // its face with the two mouths, tiled inside, dark at the end
-    k.face(X, 668, X, 699, 0, [0, 0, 31, 0, 31, 7.6, 21, 7.6, 21, 9.4, 10, 9.4, 10, 7.6, 0, 7.6], [[5, 0, 13.4, 0, 13.4, 4.9, 5, 4.9], [17.6, 0, 26, 0, 26, 4.9, 17.6, 4.9]], 'esfLimeP', { deep: 9, off: 0.5, edge: 'esTile', fill: 'esDark', rim: false });
-    k.at(X, 683.5, -PI / 2); [[-15.5, 15.5, 7.6], [-5.5, 5.5, 9.4]].forEach(function (r) { V.slab(k, r[0], r[1], r[2] - 0.35, r[2], 0.75, 'esStone', { under: true, z0: -0.6 }); });
-    [-6.3, 6.3].forEach(function (x) { V.slab(k, x - 4.6, x + 4.6, 4.9, 5.4, 0.72, 'esStone', { under: true }); [-2.1, 2.1].forEach(function (u) { k.quad([x + u + 0.12, 4.86, -8.6], [x + u - 0.12, 4.86, -8.6], [x + u - 0.12, 4.86, 0], [x + u + 0.12, 4.86, 0], 'esGlow', { plain: true, n: [0, -1, 0] }); }); });
-    k.at(); k.solid(1609.5, 677.5, 23.5, 21.5, 0, H); k.solid(1618.5, 652, 14.5, 4, 0, H); k.solid(1583, 664, 3, 4, 0, H); [[670.5, 2.5], [683.5, 2.1], [696.5, 2.5]].forEach(function (z) { k.solid(1581.5, z[0], 4.5, z[1], 0, 9); }); k.solid(1581.5, 683.5, 4.5, 15.5, 4.9, 7.6);
-  }, detail: function (k) {
-    k.at(1577, 683.5, -PI / 2); V.text(k, 'QUEENS MIDTOWN', 0, 7.7, 0.95, 0.56, 'esBronze', { w: 1 }); V.text(k, 'TUNNEL', 0, 6, 0.95, 0.56, 'esBronze', { w: 1, sp: 2.6 }); [-6.3, 6.3].forEach(function (x) { V.sign(k, x - 2.6, x + 2.6, 3.9, 4.7, 0.6, 'esGreen', 'CLEARANCE 12 FT', 'vWhite', { z0: 0.4 }); });
-    // the sign bridge over the approach
-    k.at(1534, 683.5, -PI / 2); [-15, 15].forEach(function (x) { k.tube([[x, 0.1, 0], [x, 7.2, 0]], 0.16, 8, 'steel'); }); [6.2, 7.2].forEach(function (y) { k.tube([[-15, y, 0], [15, y, 0]], 0.09, 6, 'steel'); }); for (var i = 0; i < 12; i++) k.tube([[-15 + i * 2.5, i % 2 ? 7.2 : 6.2, 0], [-12.5 + i * 2.5, i % 2 ? 6.2 : 7.2, 0]], 0.05, 5, 'steel');
-    V.sign(k, -10.6, -2, 5.3, 7.7, 0.35, 'esGreen', 'QUEENS', 'vWhite', { z0: 0.15, h: 1 }); V.sign(k, 2, 10.6, 5.3, 7.7, 0.35, 'esGreen', 'LONG ISLAND', 'vWhite', { z0: 0.15, h: 0.9 }); [-6.3, 6.3].forEach(function (x) { V.disc(k, x, 4.75, 0.3, 0.3, 'esGlowG', 10); });
-    k.at(); [[1590, 660], [1604, 655], [1622, 653], [1626, 690], [1606, 694], [1590, 694]].forEach(function (p) { k.box(p[0], p[1], 6, 1.6, 6.3, 7.3, 'esLeaf', P0); });
-  } });
-
   // ------------------------------------------------------------------ the ferry landing at the foot of 35th Street: a bridge out to a float, both under white roofs
   L.add('esFerry', { x: 1828, z: 750, near: 160, high: 8, local: true, shell: function (k) {
     var roof = function (x0, z0, x1, z1, y) { var m = (z0 + z1) / 2, q = (x0 + x1) / 2, w = x1 - x0 > z1 - z0; if (w) { k.quad([x0, y, z1], [x1, y, z1], [x1, y + 0.7, m], [x0, y + 0.7, m], 'esWhite', P0); k.quad([x1, y, z0], [x0, y, z0], [x0, y + 0.7, m], [x1, y + 0.7, m], 'esWhite', P0); k.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], 'esWhite', { plain: true, n: [0, -1, 0] }); } else { k.quad([x1, y, z1], [x1, y, z0], [q, y + 0.7, z0], [q, y + 0.7, z1], 'esWhite', P0); k.quad([x0, y, z0], [x0, y, z1], [q, y + 0.7, z1], [q, y + 0.7, z0], 'esWhite', P0); k.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], 'esWhite', { plain: true, n: [0, -1, 0] }); } k.box(q, m, x1 - x0, z1 - z0, y - 0.25, y, 'esBlue', P0); };
@@ -205,7 +187,8 @@
   [['esLot22', 1571, 1813, [[1560.2, 1828.4, 1582.4, 1828.4]], [1560.2, 1798.4, 1560.2, 1828.4, 1582.4, 1828.4, 1582.4, 1798.4]],
     ['esLot38', 1251, 541, [[1220.4, 532.6, 1220.4, 549.3], [1220.4, 549.3, 1282.6, 549.3]], [1220.4, 532.6, 1220.4, 549.3, 1282.6, 549.3, 1282.6, 527, 1241.6, 527, 1241.6, 532.6]],
     ['esLot33', 612, 946, [[598.6, 938.4, 598.6, 953.4], [598.6, 953.4, 627, 953.4]], [598.6, 938.4, 598.6, 953.4, 627, 953.4, 627, 938.4]],
-    ['esLot28', 1028, 1337, [[1016.4, 1345.6, 1038.8, 1345.6], [1038.8, 1345.6, 1038.8, 1327.8]], [1016.4, 1327.8, 1016.4, 1345.6, 1038.8, 1345.6, 1038.8, 1327.8]]].forEach(function (q) {
+    ['esLot28', 1028, 1337, [[1016.4, 1345.6, 1038.8, 1345.6], [1038.8, 1345.6, 1038.8, 1327.8]], [1016.4, 1327.8, 1016.4, 1345.6, 1038.8, 1345.6, 1038.8, 1327.8]],
+    ['esLot40', 979.7, 425, [[982.7, 410, 976.7, 410]], [976.7, 410, 976.7, 439, 982.7, 439, 982.7, 410]]].forEach(function (q) {
     var each = function (k, fn) { q[3].forEach(function (f) { var dx = f[2] - f[0], dz = f[3] - f[1], l = Math.hypot(dx, dz); k.at((f[0] + f[2]) / 2, (f[1] + f[3]) / 2, Math.atan2(-dz, dx)); fn(l, f); }); k.at(); };
     L.add(q[0], { x: q[1], z: q[2], near: 90, high: 4, local: true, shell: function (k) {
       k.cap(L.wound(q[4]), 0.12, 'soil'); each(k, function (l) { V.slab(k, -l / 2, l / 2, 0, 2.45, 0.05, 'esGreen', { z0: -0.05 }); V.slab(k, -l / 2, l / 2, 2.45, 2.58, 0.12, 'esGreen', { z0: -0.12, under: true }); });

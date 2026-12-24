@@ -30,7 +30,7 @@
   flat('leJade', '#2b5f4d', { rough: 0.4 }); flat('leCinna', '#94301f', { rough: 0.45 }); flat('leGilt', '#c39a3c', { rough: 0.4, metal: 0.4 }); S('leTile', { kind: 2, bay: 0, fh: 0.24, h: 0.05, mw: 0, wall: '#356b53', sp: '#1b3a2d', tex: 'stucco', grit: 0.5, e: 0, rough: 0.45 }); S('leTileG', { wall: '#b98a34', sp: '#6d4d18' }, 'leTile');
   S('leBase', { kind: 1, bay: 2, fh: 3.5, w: 0.95, h: 1.6, sill: 1.1, px: 1, py: 2, fr: 0.05, dep: 0.16, tex: 'stone', wall: '#8b8172', mu: '#2f3130', bl: 0.8, lit: 0.8, e: 0.3 }); S('leBaseP', { kind: 0 }, 'leBase'); S('leBaseB', { wall: '#5f4a41' }, 'leBase'); S('leBaseBP', { kind: 0 }, 'leBaseB'); S('leScar', { kind: 0, tex: 'stucco', wall: '#8a8276', rough: 0.95, grit: 1 });
   S('leAC', { kind: 0, tex: 'stucco', wall: '#b7b6ae', rough: 0.6, grit: 0.7 });
-  var TRIM = { stone: 'leStone', cream: 'leCreamT', brown: 'leBrownT', terra: 'leTerra', lime: 'leLime', red: 'leTinred', green: 'leTingreen', black: 'leTinblack', sky: 'leTinsky', teal: 'leTinteal', white: 'leTinwhite' };
+  var TRIM = { stone: 'leStone', cream: 'leCreamT', brown: 'leBrownT', terra: 'leTerra', lime: 'leLime', red: 'leTinred', green: 'leTingreen', black: 'leTinblack', sky: 'leTinsky', teal: 'leTinteal', white: 'leTinwhite', gold: 'leTingold' };
 
   // ------------------------------------------------------------------ what is known better than the list: r[5..] by name
   E.FIX = {   // from the nomination's own words: which floors have the balconies (bal, from the first over the shops), what the roof line does (roof: a tiled one; tow: small towers at its ends; can: tiles over the shops)
@@ -41,7 +41,7 @@
   };
   E.low = function () { return !!RP.R && RP.R.qname === 'low'; };      // (on Low this quarter's shells go without what one hardly sees from the street: a third of a cornice, a rail, the far roof boxes)
   E.crown = function (h, d) { return E.low() ? [[0.05, 0], [0.05, h * 0.5], [d, h * 0.75], [d, h], [0, h]] : [[0.05, 0], [0.05, h * 0.42], [d * 0.8, h * 0.66], [d, h * 0.94], [d, h], [0, h]]; };   // V.crown with the few steps one sees: there are 1,769 of them
-  E.OUT = { '55 Mulberry': 1, '60 Mott': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js)
+  E.OUT = { '55 Mulberry': 1, '60 Mott': 1, '232 Broome': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js; the dispensary at 75 Essex Street in lowereastdispensary.js)
   var K5 = { H: 4, sides: 12, c: 5, t: 6, n: 7, st: 8, hd: 13, cn: 14, fx: 15, tr: 16, y: 17 };
 
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; }

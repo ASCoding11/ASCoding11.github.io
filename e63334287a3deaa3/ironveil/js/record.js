@@ -39,11 +39,13 @@
     const next = (p) => { const z = RANKS[rank(p) + 1]; return z ? T('{n} points to {r}', { n: n(z[0] - p), r: T(z[1]) }) : T(O.top); };
     function head(p, text) { const h = el('rc-h'), r = el('rc-r', T(RANKS[rank(p)][1])); if (O.badges) r.insertBefore(REC.badge(rank(p)), r.firstChild); h.appendChild(r); h.appendChild(el('rc-n', text)); return h; }
     function today(o) { const l = el('rc-l'); tasks(o.day).forEach((t, i) => { const c = Math.min(o.c[i], t[1]), d = c >= t[1], r = el('rc-t' + (d ? ' on' : '')); r.appendChild(el('', T(t[0]))); r.appendChild(el('rc-c', d ? T('Completed') : c + ' / ' + t[1])); l.appendChild(r); }); return l; }
-    REC.draw = (box) => { const o = read(); box.textContent = ''; box.appendChild(head(o.p, next(o.p))); box.appendChild(bar(o.p));
-      box.appendChild(el('rc-s', O.line(o, n)));
+    REC.draw = (box) => { const o = read(); box.textContent = ''; box.appendChild(head(o.p, O.badges ? '' : next(o.p))); box.appendChild(bar(o.p));
+      if (O.badges) box.appendChild(gives(o.p)); box.appendChild(el('rc-s', O.line(o, n)));
       box.appendChild(el('rc-k', T("Today's challenges"))); box.appendChild(today(o)); };
-    REC.results = (box) => { box.textContent = ''; box.hidden = !last; if (!last) return; const up = rank(last.to) > rank(last.from); box.appendChild(head(last.to, T('+{n} points', { n: n(last.to - last.from) }))); box.appendChild(bar(last.to));
-      box.appendChild(el('rc-s' + (up ? ' up' : ''), up ? T(O.up, { r: T(RANKS[rank(last.to)][1]) }) : next(last.to))); last.got.forEach((c) => box.appendChild(el('rc-s up', T('Challenge done: {c}', { c: T(c) })))); };
+    /* what the next rank gives: its badge, as it will stand beside your name */
+    const gives = (p) => { const i = rank(p); if (!O.badges || i + 1 >= RANKS.length) return el('rc-s', next(p)); const r = el('rc-s rc-g', next(p)); r.appendChild(REC.badge(i + 1)); r.appendChild(document.createTextNode(T('the badge you get beside your name'))); return r; };
+    REC.results = (box, why) => { box.textContent = ''; box.hidden = !last && !why; if (!last && why) { box.appendChild(el('rc-s', T(why))); return; } if (!last) return; const up = rank(last.to) > rank(last.from); box.appendChild(head(last.to, T('+{n} points', { n: n(last.to - last.from) }))); box.appendChild(bar(last.to));
+      if (up) box.appendChild(el('rc-s up', T(O.up, { r: T(RANKS[rank(last.to)][1]) }))); box.appendChild(gives(last.to)); last.got.forEach((c) => box.appendChild(el('rc-s up', T('Challenge done: {c}', { c: T(c) })))); };
     return REC;
   };
 

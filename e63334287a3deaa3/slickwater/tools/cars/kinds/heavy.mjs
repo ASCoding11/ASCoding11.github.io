@@ -164,9 +164,9 @@ KINDS.garbage = Object.assign({ loose: 2.5, name: 'Drayman Packer', color: '#ece
   }
 });
 
-// ------------------------------------------------------------------ the fire engine: Marlow Pumper
+// ------------------------------------------------------------------ the fire engine: Tarrow Pumper
 const fz = { w: 1.22, H: 2.88, zn: 4.55, back: 1.18, belt: 1.60, lean: 0.14, za: 4.26, zb: 2.95, df: 4.02, sill: 0.62 };
-KINDS.fire = Object.assign({ loose: 1.6, name: 'Marlow Pumper', color: '#a81518', plateM: 'platecity', W: 2.52, H: 3.10, wb: 5.00, nose: 2.05, tail: 2.55, R: 0.53, wide: 0.31, arch: 0.62, arches: [2.50], track: 2.10, twin: true, flare: 0.010, midZ: 3.6, yf: 1.1, yr: 1.1, back: 1.18, cell: 1.25, k: { ws: 0.05, bl: 0.03, roof: 0.08, f: 0.06, r: 0.02 } }, cabover(Object.assign({ y0: 0.50, noseK: 0.28 }, fz)), {
+KINDS.fire = Object.assign({ loose: 1.6, name: 'Tarrow Pumper', color: '#a81518', plateM: 'platecity', W: 2.52, H: 3.10, wb: 5.00, nose: 2.05, tail: 2.55, R: 0.53, wide: 0.31, arch: 0.62, arches: [2.50], track: 2.10, twin: true, flare: 0.010, midZ: 3.6, yf: 1.1, yr: 1.1, back: 1.18, cell: 1.25, k: { ws: 0.05, bl: 0.03, roof: 0.08, f: 0.06, r: 0.02 } }, cabover(Object.assign({ y0: 0.50, noseK: 0.28 }, fz)), {
   draw(b) {
     // the front pair of doors stands ahead of the wheel, the crew's behind it
     flank(b, { P: [[4.26, 1.68, 0.04], [4.17, 2.52, 0.06], [3.02, 2.53, 0.05], [3.02, 1.68, 0.05]], at: [], sill: 0.62, doors: [] }); flank(b, { P: [[2.00, 1.68, 0.05], [2.00, 2.53, 0.05], [1.30, 2.53, 0.05], [1.30, 1.68, 0.05]], at: [], sill: 0.62, doors: [] }); b.seam(b.side(O([[4.16, 0.62, 0.05], [4.16, 2.62, 0.06], [2.96, 2.62, 0.05], [2.96, 1.34, 0.1], [3.20, 0.62, 0.1]], 0.03))); b.seam(b.side(O([[2.06, 1.34, 0.1], [2.06, 2.62, 0.05], [1.24, 2.62, 0.05], [1.24, 0.62, 0.05], [1.80, 0.62, 0.1]], 0.03)));
