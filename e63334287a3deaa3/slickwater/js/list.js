@@ -348,6 +348,7 @@
       tops
       garage
       cans
+      cones
       transit
       stops
       couriers
