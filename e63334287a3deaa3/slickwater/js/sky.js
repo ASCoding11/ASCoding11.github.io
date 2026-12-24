@@ -96,7 +96,7 @@
   var E0 = 5.4, NA = 32, NE = 32, sky = new Float32Array(NA * NE * 3), next = new Float32Array(NA * NE * 3), prev = new Float32Array(NA * NE * 3), row = 0, rowSun = 0.9;
   function elOf(v) { var a = v * 0.9 + 0.55; return (a * a - 0.3025) / 1.8 * PI / 2; }
   function vOf(el) { return (Math.sqrt(0.3025 + 1.8 * Math.max(0, el) / (PI / 2)) - 0.55) / 0.9; }
-  S.neutral = 0.92; S.sunBlue = 1; S.ready = false; S.X = 1; S.lampK = 0; S.true = new T.Vector3(0, 1, 0); S.moon = new T.Vector3(0, 1, 0); S.elev = 60;
+  S.neutral = 0.84; S.sunBlue = 1; S.ready = false; S.X = 1; S.lampK = 0; S.true = new T.Vector3(0, 1, 0); S.moon = new T.Vector3(0, 1, 0); S.elev = 60;
   // how bright a clear sky's light on the ground should look, by the sun's height in degrees. Below about -8 the eye can open no further
   S.EYE = [[-9, 0.05], [-7, 0.085], [-5, 0.13], [-3, 0.19], [-1, 0.25], [2, 0.28], [8, 0.30], [20, 0.32], [40, 0.34], [75, 0.36]]; S.XMAX = 5200;
   function curve(K, x) { if (x <= K[0][0]) return K[0][1]; for (var i = 1; i < K.length; i++) if (x < K[i][0]) { var a = (x - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * a; } return K[K.length - 1][1]; }
@@ -150,9 +150,9 @@
     SC.fog_pars_vertex = '#ifdef USE_FOG\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n#endif\n#define fogDepth vFogDepth\n';
     SC.fog_vertex = '#ifdef USE_FOG\n\tvFogDepth = - mvPosition.z;\n\tvFogDir = mvPosition.xyz * mat3( viewMatrix );\n#endif';
     SC.fog_pars_fragment = '#ifdef USE_FOG\n\tuniform vec3 fogColor;\n\tvarying float vFogDepth;\n\tvarying vec3 vFogDir;\n' + S.HAZE_GLSL + '\n' + S.ROOM_GLSL + '\n' + RP.CityLight.GLSL + '\n#endif\n#define fogDepth vFogDepth\n';
-    // (bounceK: houses that hide the sky, and the sunlit street itself, send on some of the light that falls on them, so shade is never black. Deep in a court little sun gets in to be sent on)
+    // (bounceK: houses that hide the sky, and the sunlit street itself, send on some of the light that falls on them, so shade is never black. Deep in a court little sun gets in to be sent on. blueK: the warm tints make up for a blue sky, so where its light is grey already, by day, they go)
     SC.lights_fragment_maps += [
-      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ), bounceK; { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); bounceK = roomK * ( 1.15 - cityK ) * mix( 0.45, 1.0, smoothstep( 0.10, 0.65, cityK ) ) * vec3( 1.0, 0.90, 0.74 ) * ( uSunC * max( uSunDir.y, 0.0 ) * 0.46 + uSkyC * 0.16 ); roomK *= cityK * mix( vec3( 1.22, 1.0, 0.74 ), vec3( 1.0 ), cityK ); }',
+      '', '#ifdef USE_FOG', '\tvec3 roomK = vec3( roomLight( cameraPosition + vFogDir ) ), bounceK; { float cityK = citySky( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); float blueK = clamp( ( uSkyC.b - uSkyC.r ) / max( uSkyC.b, 1e-4 ) * 2.5, 0.0, 1.0 ); bounceK = roomK * ( 1.15 - cityK ) * mix( 0.45, 1.0, smoothstep( 0.10, 0.65, cityK ) ) * mix( vec3( 0.95, 0.925, 0.90 ), vec3( 1.0, 0.90, 0.74 ), blueK ) * ( uSunC * max( uSunDir.y, 0.0 ) * 0.46 + uSkyC * 0.16 ); roomK *= cityK * mix( mix( vec3( 1.0 ), vec3( 1.22, 1.0, 0.74 ), blueK ), vec3( 1.0 ), cityK ); }',
       '\t#if defined( RE_IndirectDiffuse )', '\t\tirradiance = irradiance * roomK + bounceK + cityLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ) + roomLamps( cameraPosition + vFogDir, inverseTransformDirection( geometryNormal, viewMatrix ) ); iblIrradiance *= roomK;', '\t#endif', '\t#if defined( RE_IndirectSpecular )', '\t\tradiance *= roomK;', '\t#endif', '#endif'].join('\n');
     // rain on everything that doesn't do its own (walls, ground and landmarks do: MIRROR_N): what is rough soaks it up and darkens, all of it shines more, tops more than sides, nothing indoors
     SC.lights_physical_fragment += [
