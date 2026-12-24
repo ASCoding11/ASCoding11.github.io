@@ -1,0 +1,46 @@
+list: y_g_canada_p
+# Name a place in Canada (a city, province, park, lake or landmark)
+
+[said]
+Toronto
+Vancouver
+Montreal
+--- 3
+Niagara Falls
+Quebec
+Ottawa
+Ontario
+British Columbia
+Alberta
+Calgary
+--- 10
+CN Tower
+Banff
+Edmonton
+Winnipeg
+Nova Scotia
+Manitoba
+Lake Louise
+Saskatchewan
+Quebec City
+Newfoundland
+Yukon
+Halifax
+Prince Edward Island
+Rocky Mountains
+New Brunswick
+Lake Ontario
+Whistler
+Jasper
+Nunavut
+Victoria
+--- 30
+
+[gem]
+L'Anse aux Meadows
+Moose Jaw
+Iqaluit
+Tuktoyaktuk
+Haida Gwaii
+Peggy's Cove
+Dinosaur Provincial Park

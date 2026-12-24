@@ -19,8 +19,9 @@ run({
   // the piazza: how many are left, and somebody to rescue
   async contact(b) {
     const p = await page(b), r = await p.evaluate(() => {
-      const t = __RP__, o = {}, G = RP.G; RP._noDraw = true; t.start('piazza'); const m = G.mission, P = G.player; P.hp = 1e9; P.pos.set(0.5, 5, 0); t.step(5); const W1 = m.waveGuards[0]; W1.slice(0, 4).forEach(g => g.takeDamage(9999, { dir: new THREE.Vector3(0, 0, 1) })); t.step(400); o.sub = RP.HUD.obj.sub; o.mark = !!G.objPos;
-      for (let w = 0; w < 3; w++) { m.waveGuards[w].forEach(g => g.takeDamage(9999, { dir: new THREE.Vector3(0, 0, 1) })); t.step(5); } o.step = m.step; o.contact = !!m.contact && m.contact.pos.distanceTo(new THREE.Vector3(30, 13, -20)) < 3; P.pos.set(29.5, 13, -20); t.step(5); o.early = G.over; t.step(260); o.over = G.over; return o;
+      const t = __RP__, o = {}, G = RP.G; RP._noDraw = true; t.start('piazza'); const m = G.mission, P = G.player; P.hp = 1e9; P.pos.set(0.5, 5, 0); t.step(5); const W1 = m.waveGuards[0]; for (let i = 0; i < 20 && m.late; i++) t.step(60); W1.slice(0, 4).forEach(g => g.takeDamage(9999, { dir: new THREE.Vector3(0, 0, 1) })); t.step(400); o.sub = RP.HUD.obj.sub; o.mark = !!G.objPos;
+      for (let w = 0; w < 3; w++) for (let i = 0; i < 3 && m.step === w + 1; i++) { for (let k = 0; k < 90 && !m.waveGuards[w]; k++) t.step(5); m.waveGuards[w].forEach(g => g.alive && g.takeDamage(9999, { dir: new THREE.Vector3(0, 0, 1) })); t.step(5); }   // (a wave in two halves: the second comes when the first is down)
+      o.step = m.step; o.contact = !!m.contact && m.contact.pos.distanceTo(new THREE.Vector3(30, 13, -20)) < 3; P.pos.set(29.5, 13, -20); t.step(5); o.early = G.over; t.step(260); o.over = G.over; return o;
     });
     ok(/2/.test(r.sub) && r.mark, 'two left, marked', r); ok(r.contact, 'the contact is there', r); ok(!r.early && r.over, 'a word, then the results', r);
   }

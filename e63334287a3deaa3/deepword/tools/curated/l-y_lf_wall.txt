@@ -1,0 +1,53 @@
+list: y_lf_wall
+# Name something people hang up on a wall
+
+[said]
+Picture
+Poster
+Painting
+--- 3
+Clock
+TV
+Mirror
+Art
+Calendar
+Flag
+Shelf
+--- 10
+Lights
+Drawing
+Picture frames
+Sign
+Decorations
+Map
+Whiteboard
+Tapestry
+Stickers
+Hat
+Coat
+Hooks
+Wreath
+Certificate
+Plants
+Keys
+Cross
+Medals
+Clothes
+Curtains
+--- 30
+
+[lure]
+Guitar
+Bulletin board
+Phone
+Jersey
+Quilt
+
+[gem]
+Cuckoo clock
+Dartboard
+Deer head
+Dream catcher
+Macramé
+Growth chart
+Mounted fish

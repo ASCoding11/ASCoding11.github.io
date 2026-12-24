@@ -1,0 +1,44 @@
+list: y_sc_makeselectric
+# Name something that makes electricity or stores it
+
+[said]
+battery
+solar panel
+windmill
+--- 3
+generator
+power plant
+lightning
+dam
+nuclear power plant
+sun
+water
+--- 10
+electric eel
+power bank
+coal
+wind
+phone battery
+car battery
+potato
+lemon
+Benjamin Franklin's kite
+Hoover Dam
+hamster wheel
+static electricity
+bike generator
+rubbing socks on carpet
+thunderstorm
+charger
+Pikachu
+car
+
+[gem]
+Van de Graaff generator
+waves
+Niagara Falls
+hand crank flashlight
+exercise bike
+geothermal plant
+dynamo
+capacitor

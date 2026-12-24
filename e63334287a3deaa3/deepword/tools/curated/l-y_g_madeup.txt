@@ -1,0 +1,47 @@
+list: y_g_madeup
+# Name a made-up place from a book, movie, show or video game
+
+[said]
+Hogwarts
+Narnia
+Neverland
+--- 3
+Atlantis
+Wakanda
+Gotham City
+Middle-earth
+Wonderland
+Oz
+Bikini Bottom
+--- 10
+Westeros
+Arendelle
+Metropolis
+Panem
+Springfield
+Hyrule
+Mushroom Kingdom
+Mordor
+Tatooine
+Asgard
+The Shire
+Camp Half-Blood
+Whoville
+Agrabah
+Hogsmeade
+Diagon Alley
+Hundred Acre Wood
+Hawkins
+Riverdale
+Jurassic Park
+--- 30
+
+[gem]
+Terabithia
+Themyscira
+Sodor
+Lilliput
+Rivendell
+Stars Hollow
+Corneria
+Zootopia

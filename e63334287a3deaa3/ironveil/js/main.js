@@ -90,7 +90,7 @@
       b.querySelector('.n').textContent = num; b.querySelector('.t').textContent = MO.T(title); b.querySelector('.d').textContent = MO.T(line); b.querySelector('.st').textContent = status;
       if (fn) b.addEventListener('click', fn); box.appendChild(b); };
     for (const d of C.list) { const r = C.rec(d.id), open = C.unlocked(d), cur = d === C.current;
-      row(d.num, d.title, d.line, r.done ? MO.T('Done') + ' · ' + MO.T(['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][r.best || 0]) : open ? (cur ? MO.T('Ready') : MO.T('Play')) : MO.T('Locked'), open, cur,
+      row(d.num, d.title, d.line, r.done ? MO.T('Cleared') + ' · ' + MO.T(['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][r.best || 0]) : open ? (cur ? MO.T('Ready') : MO.T('Play')) : MO.T('Locked'), open, cur,
         () => { MO.audio.ready && MO.audio.play('ui_click'); if (cur) { show('title'); return; } go(d.id); }); }
     if (MO.service) MO.service.draw($('rc-camp')); $('rc-camp').hidden = !MO.service;
     for (const c of C.COMING) row(c.num, c.title, c.line, MO.T('Coming soon'), false, false, null);

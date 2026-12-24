@@ -87,6 +87,27 @@
     ui: function () { if (!ctx) return; tone(sfx, now(), 660, 0.05, 'sine', 0.06); },
     rare: function () { if (!ctx) return; var t = now(); [784, 988, 1175, 1568, 1976].forEach(function (f, i) { tone(sfx, t + i * 0.07, f, 0.5, 'sine', 0.12); }); },
     pop: function (n) { if (!ctx) return; var t = now(), f = 420 * Math.pow(2, Math.min(24, n || 0) / 24); tone(sfx, t, f, 0.07, 'triangle', 0.16, 0.002, f * 1.5); },
+    // a present from the river boat, touched (gifts.js): each has its own little sound
+    toy: function (id) {
+      if (!ctx) return; var t = now();
+      function run(notes, gap, dur, type, v) { notes.forEach(function (f, i) { tone(sfx, t + i * gap, f, dur, type, v); }); }
+      switch (id) {
+        case 'bell': [0, 0.22, 0.44].forEach(function (d) { tone(sfx, t + d, 988, 0.7, 'triangle', 0.16); tone(sfx, t + d, 2217, 0.4, 'sine', 0.06); }); break;
+        case 'drum': [0, 0.16, 0.32, 0.4].forEach(function (d) { tone(sfx, t + d, 150, 0.22, 'sine', 0.5, 0.002, 60); noise(sfx, t + d, 0.05, 'lowpass', 700, 1, 0.2); }); break;
+        case 'chimes': run([523, 587, 659, 784, 880, 1046, 1175], 0.09, 0.9, 'sine', 0.13); break;
+        case 'hens': [0, 0.13, 0.3].forEach(function (d) { tone(sfx, t + d, 620, 0.07, 'square', 0.045, 0.005, 880); }); break;
+        case 'sheep': tone(sfx, t, 330, 0.5, 'sawtooth', 0.05, 0.03, 285); tone(sfx, t + 0.6, 262, 0.45, 'sawtooth', 0.04, 0.03, 230); break;
+        case 'engine': run([659, 494, 659, 494], 0.18, 0.17, 'square', 0.05); break;
+        case 'light': tone(sfx, t, 147, 0.9, 'sawtooth', 0.07, 0.06); tone(sfx, t, 220, 0.9, 'sine', 0.1, 0.06); break;
+        case 'owl': tone(sfx, t, 440, 0.18, 'sine', 0.22, 0.03, 400); tone(sfx, t + 0.28, 415, 0.4, 'sine', 0.22, 0.04, 360); break;
+        case 'fount': [0, 0.08, 0.17].forEach(function (d) { noise(sfx, t + d, 0.2, 'bandpass', 2400, 1, 0.1, 0.02); }); break;
+        case 'row': case 'sail': A.creak(); break;
+        case 'balloon': A.whoosh(); break;
+        case 'band': run([523, 659, 784, 659, 784, 1046], 0.11, 0.25, 'triangle', 0.15); break;
+        default: run([659, 988], 0.07, 0.14, 'triangle', 0.16);
+      }
+    },
+    horn: function () { if (!ctx) return; var t = now(); [0, 0.34].forEach(function (d, i) { tone(sfx, t + d, 196, i ? 0.6 : 0.22, 'sawtooth', 0.06, 0.03); tone(sfx, t + d, 294, i ? 0.6 : 0.22, 'triangle', 0.12, 0.03); }); },
     drop: function () { if (!ctx) return; var t = now(); tone(sfx, t, 300, 0.06, 'triangle', 0.14, 0.002, 180); noise(sfx, t, 0.04, 'bandpass', 1200, 2, 0.08); },
     jingle: function (n) { if (!ctx) return; var t = now(), f = 1046 * Math.pow(2, Math.min(18, n || 0) / 12); tone(sfx, t, f, 0.12, 'triangle', 0.1); tone(sfx, t + 0.04, f * 1.5, 0.16, 'sine', 0.07); },
     whoosh: function () { if (!ctx) return; var t = now(), f = noise(sfx, t, 0.22, 'bandpass', 600, 1.5, 0.12, 0.05); f.frequency.exponentialRampToValueAtTime(2400, t + 0.2); },

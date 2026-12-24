@@ -1,0 +1,55 @@
+list: y_lifen_g_de
+# Name a German or Scandinavian first name (like Hans)
+
+[said]
+Hans
+Klaus
+Olaf
+--- 3
+Sven
+Fritz
+Lars
+Karl
+Gunther
+Heidi
+Greta
+--- 10
+Anna
+Wolfgang
+Erik
+Otto
+Friedrich
+Freya
+Ingrid
+Bjorn
+Helga
+Thor
+Johann
+Dieter
+Gretel
+Kristoff
+Astrid
+Heinrich
+Elsa
+Leif
+Hansel
+Franz
+--- 30
+
+[lure]
+Ludwig
+Magnus
+Axel
+Annika
+Gustav
+Brunhilde
+
+[gem]
+Siegfried
+Liesl
+Torsten
+Wilhelm
+Solveig
+Ragnar
+Mathilde
+Sigrid

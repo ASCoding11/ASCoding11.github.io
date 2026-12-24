@@ -1584,7 +1584,7 @@ function fence(x0,z0,x1,z1){
     else{sbox(x0-.05,.75,Math.min(az0,az1),x0+.05,.9,Math.max(az0,az1),0xf2ede2,3,true);sbox(x0-.05,.35,Math.min(az0,az1),x0+.05,.5,Math.max(az0,az1),0xf2ede2,3,true);solid(x0-.08,0,Math.min(az0,az1),x0+.08,1.1,Math.max(az0,az1),3)}
   }))}});
 }
-const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=new THREE.IcosahedronGeometry(1,0).toNonIndexed(),DODE=new THREE.DodecahedronGeometry(1,0).toNonIndexed();
+const CYL=new THREE.CylinderGeometry(1,1,1,9,1).toNonIndexed(),CONE=new THREE.ConeGeometry(1,1,7,1).toNonIndexed(),ICO=new THREE.IcosahedronGeometry(1,0),DODE=new THREE.DodecahedronGeometry(1,0);
 const CYLR=PLAIN?CYL:new THREE.CylinderGeometry(1,1,1,18,1).toNonIndexed();   // (rounder, for what is only drawn)
 function shape(geo,x,y,z,sx,sy,sz,hex,ry,shade,B){_e.set(0,ry||0,0);_q.setFromEuler(_e);_m4.compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz));bagAdd(B||chunkOf(x,z),geo,_m4,hex,shade||1)}
 const _rkM=new THREE.Matrix4(),_rkQ=new THREE.Quaternion(),_rkE=new THREE.Euler(),_rkP=new THREE.Vector3(),_rkS=new THREE.Vector3(),_rkV=new THREE.Vector3();
@@ -6859,7 +6859,7 @@ const Net={
     }
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     try{await (a=>new Promise(r=>{const s=a.onAuthStateChanged(()=>{s();r()})}).then(()=>a.currentUser||a.signInAnonymously()))(firebase.auth())}
-    catch(err){const c=err&&err.code||'';throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':'Sign-in failed: '+(err.message||c))}
+    catch(err){const c=err&&err.code||'';throw new Error(/operation-not-allowed|admin-restricted|configuration-not-found/.test(c)?'Anonymous sign-in is off in the Firebase console (Authentication → Sign-in method → Anonymous).':/network-request-failed/.test(c)?"Couldn't reach the game server. A school or work network may be blocking it; try another network, or play Practice.":'Sign-in failed: '+(err.message||c))}
     this.uid=firebase.auth().currentUser.uid;this.db=(window.NetRelay?NetRelay.database(firebase.database(),window.RELAY_ROOMS):firebase.database());
     await new Promise(res=>this.db.ref('.info/serverTimeOffset').once('value',s=>{this.offset=s.val()||0;res()}));
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});

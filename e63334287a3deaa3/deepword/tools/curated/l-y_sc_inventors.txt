@@ -1,0 +1,43 @@
+list: y_sc_inventors
+# Name an inventor
+
+[said]
+Thomas Edison
+Alexander Graham Bell
+Benjamin Franklin
+--- 3
+Nikola Tesla
+Albert Einstein
+Wright brothers
+Steve Jobs
+Henry Ford
+Leonardo da Vinci
+Isaac Newton
+--- 10
+Eli Whitney
+George Washington Carver
+Bill Gates
+Elon Musk
+Johannes Gutenberg
+Alfred Nobel
+Galileo
+Samuel Morse
+Marie Curie
+James Watt
+Louis Braille
+Garrett Morgan
+Archimedes
+Guglielmo Marconi
+Tony Stark
+Karl Benz
+Robert Fulton
+George Eastman
+
+[gem]
+Hedy Lamarr
+Lonnie Johnson
+Levi Strauss
+Ruth Wakefield
+Frank Epperson
+Margaret Knight
+Philo Farnsworth

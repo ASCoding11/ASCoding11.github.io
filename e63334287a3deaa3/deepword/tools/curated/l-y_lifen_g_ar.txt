@@ -1,0 +1,53 @@
+list: y_lifen_g_ar
+# Name an Arabic or Muslim first name (like Ali)
+
+[said]
+Mohammed
+Ahmed
+Omar
+--- 3
+Fatima
+Aisha
+Hassan
+Ibrahim
+Yusuf
+Amir
+Abdullah
+--- 10
+Hamza
+Aaliyah
+Zara
+Mustafa
+Jamal
+Khalid
+Ismail
+Hussein
+Malik
+Layla
+Maryam
+Aladdin
+Abdul
+Salman
+Zayn
+Bilal
+Khadija
+Karim
+Ayman
+Samir
+--- 30
+
+[lure]
+Jasmine
+Rashid
+Habib
+Imran
+
+[gem]
+Haroon
+Zubair
+Suleiman
+Yasmin
+Idris
+Nadia
+Tariq
+Mahmoud

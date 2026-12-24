@@ -1,0 +1,40 @@
+list: y_g_metalplaces
+# Name a place with gold, silver, iron, diamond or another metal or gem in its name
+
+[said]
+Golden Gate Bridge
+Silver Spring
+Gold Coast
+--- 3
+Pearl Harbor
+Golden
+Ivory Coast
+Diamond Bar
+Crystal Lake
+Coral Gables
+Coral Springs
+--- 10
+Pearland
+Goldsboro
+Silver Lake
+Diamond Head
+Gold Beach
+Golden Valley
+Silverton
+Copper Mountain
+Iron Mountain
+Pearl River
+Emerald Isle
+Cape Coral
+Silverado
+Golden Triangle
+Coral Sea
+Leadville
+
+[gem]
+Golden Hinde
+Jasper
+Copperas Cove
+Iron Knob
+Silver City
+Copperopolis

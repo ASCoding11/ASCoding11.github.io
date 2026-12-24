@@ -1,0 +1,47 @@
+list: y_g_onriver
+# Name a city that has a river running through it
+
+[said]
+London
+Paris
+New York City
+--- 3
+New Orleans
+Rome
+Chicago
+St. Louis
+Pittsburgh
+Cairo
+Boston
+--- 10
+Washington, D.C.
+Portland
+Cincinnati
+Memphis
+Philadelphia
+San Antonio
+Minneapolis
+Budapest
+Detroit
+Prague
+Baghdad
+Nashville
+Shanghai
+Vienna
+Austin
+Moscow
+Berlin
+Florence
+Seoul
+Bangkok
+--- 30
+
+[gem]
+Bordeaux
+Ljubljana
+Varanasi
+Porto
+Brisbane
+Omaha
+Louisville
+Winnipeg

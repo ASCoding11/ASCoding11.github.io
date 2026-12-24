@@ -1,0 +1,47 @@
+list: y_proteinfood
+# Name a food that has a lot of protein
+
+[said]
+chicken
+steak
+eggs
+--- 3
+fish
+protein bar
+turkey
+beans
+protein shake
+nuts
+peanut butter
+--- 10
+yogurt
+milk
+tuna
+pork
+almonds
+cheese
+tofu
+shrimp
+beef jerky
+bacon
+sausage
+ham
+cottage cheese
+hamburger
+lentils
+meat
+chickpeas
+quinoa
+black beans
+edamame
+--- 30
+
+[gem]
+tempeh
+seitan
+hemp seeds
+spirulina
+lupini beans
+skyr
+venison
+crickets

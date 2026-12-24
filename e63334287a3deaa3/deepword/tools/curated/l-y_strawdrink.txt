@@ -1,0 +1,46 @@
+list: y_strawdrink
+# Name something you drink with a straw
+
+[said]
+water
+soda
+milkshake
+--- 3
+smoothie
+juice
+lemonade
+iced coffee
+slushie
+boba
+sprite
+--- 10
+milk
+capri sun
+iced tea
+frappuccino
+icee
+dr pepper
+apple juice
+frosty
+root beer
+orange juice
+pepsi
+coconut water
+mcdonald's sprite
+fruit punch
+gatorade
+refresher
+matcha
+protein shake
+hot chocolate
+mountain dew
+--- 30
+
+[gem]
+shirley temple
+egg cream
+horchata
+malt
+falooda
+yerba mate
+melonade

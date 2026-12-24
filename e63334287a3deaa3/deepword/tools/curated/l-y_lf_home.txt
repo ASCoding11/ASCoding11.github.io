@@ -1,0 +1,57 @@
+list: y_lf_home
+# Name a kind of home that people live in
+
+[said]
+House
+Apartment
+Mansion
+--- 3
+Condo
+Trailer
+Townhouse
+Igloo
+Hotel
+Castle
+Cabin
+--- 10
+Tent
+Duplex
+Farmhouse
+RV
+Studio apartment
+Bungalow
+Ranch
+Hut
+Cottage
+Houseboat
+Tree house
+Tiny home
+Penthouse
+Palace
+Beach house
+Teepee
+Motel
+Dorm
+Flat
+Log cabin
+--- 30
+
+[lure]
+Boat
+Shack
+Loft
+Chalet
+Adobe house
+Row house
+Boarding house
+Longhouse
+
+[gem]
+Yurt
+Lighthouse
+Cave
+Van
+Brownstone
+Windmill
+Earthship
+Converted school bus

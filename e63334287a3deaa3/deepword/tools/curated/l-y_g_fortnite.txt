@@ -1,0 +1,45 @@
+list: y_g_fortnite
+# Name something in Fortnite: a skin, a place, an item or a vehicle
+
+[said]
+Battle Bus
+Peely
+Tilted Towers
+--- 3
+pickaxe
+Victory Royale
+V-Bucks
+chug jug
+storm
+Midas
+loot llama
+--- 10
+chest
+glider
+Jonesy
+Fishstick
+shield potion
+medkit
+Spider-Man
+Raven
+floss
+campfire
+Battle Pass
+Skull Trooper
+Pleasant Park
+Renegade Raider
+bush
+launch pad
+Take the L
+Drift
+Meowscles
+Goku
+--- 30
+
+[gem]
+slurp juice
+Loot Lake
+Black Knight
+Cuddle Team Leader
+Durr Burger
+Retail Row

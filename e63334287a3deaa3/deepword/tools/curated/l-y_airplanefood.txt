@@ -1,0 +1,44 @@
+list: y_airplanefood
+# Name something you might be given to eat or drink on an airplane
+
+[said]
+pretzels
+peanuts
+water
+--- 3
+cookies
+soda
+chips
+juice
+ginger ale
+biscoff
+crackers
+--- 10
+chicken
+coffee
+sandwich
+tomato juice
+pasta
+orange juice
+apple juice
+tea
+ice
+trail mix
+almonds
+fruit
+bread
+salad
+rice
+cheez-its
+granola bar
+snacks
+candy
+sprite
+--- 30
+
+[gem]
+stroopwafel
+bibimbap
+cheese plate
+warm nuts
+cup noodles

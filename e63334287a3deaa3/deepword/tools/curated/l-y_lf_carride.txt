@@ -1,0 +1,57 @@
+list: y_lf_carride
+# Name something people do on a long car ride
+
+[said]
+Sleep
+Listen to music
+Read
+--- 3
+Eat
+Sing
+Play games
+Talk
+I spy
+Watch movies
+Look out the window
+--- 10
+Go on their phone
+Play video games
+License plate game
+Drive
+Stop for the bathroom
+Get gas
+Color
+Draw
+Ask are we there yet
+Play cards
+Fight with siblings
+Listen to podcasts
+Complain
+Text
+Count cars
+Stop for food
+Take pictures
+Play 20 questions
+Watch TV
+Stretch
+--- 30
+
+[lure]
+Drink coffee
+Tell stories
+Would you rather
+Get lost
+Look at the map
+Carpool karaoke
+Do word searches
+Roll down the windows
+
+[gem]
+Slug bug
+Get truckers to honk
+Get carsick
+Listen to audiobooks
+99 Bottles
+The alphabet game
+Pretend to sleep
+Mad Libs

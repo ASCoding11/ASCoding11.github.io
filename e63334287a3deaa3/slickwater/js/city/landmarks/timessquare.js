@@ -306,8 +306,8 @@
   // ------------------------------------------------------------------ the east side: the shoemaker's four statues on 46th Street, and the hotel behind
   L.add('duffyEast', { x: 40, z: -110, near: 260, high: 70, cut: [[21, -97.7, 3], [43.8, -111.8, 3]],
     shell: function (k) {
-      var A = [11.1, -101.6, 14.4, -95.8, 37.5, -95.8, 37.5, -107.8, 13.2, -107.8], B = [12.4, -126.4, 12.4, -107.8, 37.4, -107.8, 37.5, -95.8, 67.5, -95.8, 67.5, -126.4], C = [14.3, -126.4, 14.4, -107.8, 37.4, -107.8, 37.5, -96.6, 67, -96.6, 67.5, -126.4]; solid(k, [12, -126, 67, -96], 60);
-      k.flood = LIT; k.prism(B, 0, 31.3, 'tsBrick', { top: 'tsRoof' }); k.flood = null; k.prism(C, 31.3, 56.9, 'tsBrick', { top: 'tsRoof' }); k.prism([14.3, -126.4, 14.4, -107.8, 37.5, -107.8, 40.6, -111.4, 40.1, -126.4], 56.9, 63.5, 'tsBrick', { top: 'tsRoof' }); k.box(34, -117, 6, 8, 63.5, 71.9, 'tsBrick', { top: 'tsRoof' }); k.box(49.5, -108, 13, 12, 56, 59.6, 'tsBrick', { top: 'tsRoof' });
+      var A = [11.1, -101.6, 14.4, -95.8, 37.5, -95.8, 37.5, -107.8, 13.2, -107.8], B = [12.4, -126.4, 12.4, -107.8, 37.4, -107.8, 37.5, -95.8, 67.5, -95.8, 67.5, -126.4, 61.5, -126.4, 61.5, -121.6, 40.5, -121.6, 40.5, -126.4], C = [14.3, -126.4, 14.4, -107.8, 37.4, -107.8, 37.5, -96.6, 67, -96.6, 67.5, -126.4, 61.5, -126.4, 61.5, -121.6, 40.5, -121.6, 40.5, -126.4]; solid(k, [12, -126, 67, -96], 60);
+      k.flood = LIT; k.prism(B, 0, 31.3, 'tsBrick', { top: 'tsRoof' }); k.flood = null; k.prism(C, 31.3, 56.9, 'tsBrick', { top: 'tsRoof' }); k.prism([14.3, -126.4, 14.4, -107.8, 37.5, -107.8, 40.6, -111.4, 40.1, -126.4], 56.9, 63.5, 'tsBrick', { top: 'tsRoof' }); k.box(34, -117, 6, 8, 63.5, 71.9, 'tsBrick', { top: 'tsRoof' }); k.box(49.5, -108, 13, 12, 56, 59.6, 'tsBrick', { top: 'tsRoof' }); k.box(51, -124, 21, 4.8, 0, 11, 'tsBrick', { top: 'tsRoof' }); k.prism([67.5, -121.6, 67.5, -100.5, 73.6, -100.5, 73.6, -121.6], 0, 24.4, 'tsBrick', { top: 'tsRoof' }); k.prism([67.5, -100.5, 67.5, -95.8, 73.6, -95.8, 73.6, -100.5], 0, 17, 'tsBrick', { top: 'tsRoof' }); solid(k, [67.5, -121, 73.6, -96], 17);
       // the shoemaker's: limestone, four niches on 46th Street, his promise carved along the top
       k.flood = WARM; k.prism(A, 0, 17, 'lime', { top: 'tsRoof' }); k.cornice(A, 16, [[0, 0], [0.5, 0.3], [0.7, 0.8], [0.7, 1.1], [-0.4, 1.4]], 'lime'); k.cornice(A, 6, [[0, 0], [0.25, 0.1], [0.25, 0.5], [0, 0.6]], 'lime');
       for (var i = 0; i < 4; i++) { var x = 18 + i * 5.4; k.box(x, -95.7, 3.2, 0.5, 7.2, 14.2, 'bronze', { plain: true }); k.box(x + 2.7, -95.75, 0.7, 0.8, 7, 14.6, 'lime', { plain: true }); } k.flood = null;
@@ -429,7 +429,13 @@
     // street floor: a row of glass doors under the marquee, posters in frames to each side
     k.wall(mid - lob / 2, F, a, F, 0, g, tr, { plain: true }); k.wall(b, F, mid + lob / 2, F, 0, g, tr, { plain: true }); doors(k, mid - lob / 2, mid + lob / 2, -0.44, 3.1); sg([mid - lob / 2, -0.5, mid + lob / 2, -0.5], 0.12, 3.97, { kind: 'shops', ads: ['lobby'], b: 7, off: 0, rim: 0 }); k.wall(mid + lob / 2, F, mid - lob / 2, F, 3.1, g, tr, { plain: true }); k.quad([mid - lob / 2, 3.1, -0.5], [mid + lob / 2, 3.1, -0.5], [mid + lob / 2, 3.1, F], [mid - lob / 2, 3.1, F], 'tsWarm', { plain: true, n: [0, -1, 0] });
     k.quad([mid - lob / 2, 0, F], [mid - lob / 2, 0, -0.5], [mid - lob / 2, 3.1, -0.5], [mid - lob / 2, 3.1, F], tr, { plain: true }); k.quad([mid + lob / 2, 0, -0.5], [mid + lob / 2, 0, F], [mid + lob / 2, 3.1, F], [mid + lob / 2, 3.1, -0.5], tr, { plain: true });
-    [[a + 0.6, mid - lob / 2 - 0.4], [mid + lob / 2 + 0.4, b - 0.6]].forEach(function (r) { var c = Math.min(4, Math.floor((r[1] - r[0]) / 1.9)); for (var j = 0; j < c; j++) { var q = r[0] + (r[1] - r[0]) * (j + 0.5) / c; sg([q - 0.72, F, q + 0.72, F], 0.85, 3.0, { kind: 'poster', ads: [j % 3 === 1 ? SHOWS[(t.i + j) % SHOWS.length] : t.ad], off: 0.1, rim: 0.1, k: 0.8 }); } });
+    var side = [[a + 0.6, mid - lob / 2 - 0.4], [mid + lob / 2 + 0.4, b - 0.6]], sd = t.sd == null ? (side[0][1] - side[0][0] > side[1][1] - side[1][0] ? 0 : 1) : t.sd;
+    // at the far end of the front the stage door, where the crowd waits after the show: grey steel, a lamp in a cage, the words over it, a barrier to lean on
+    if (side[sd] && side[sd][1] - side[sd][0] > 4) { var se = sd ? side[1][1] : side[0][0], sv = sd ? -1 : 1, sx = se + sv * 0.8; side[sd][sd ? 1 : 0] += sv * 2.1;
+      k.box(sx, F + 0.05, 1.5, 0.14, 0, 2.5, 'tsSteel', { plain: true }); k.box(sx, F + 0.1, 1.16, 0.14, 0.06, 2.3, 'sdDoor', { plain: true }); k.box(sx + sv * 0.36, F + 0.2, 0.05, 0.1, 1, 1.3, 'gold40', { plain: true }); k.box(sx, F + 0.12, 0.34, 0.12, 1.45, 1.85, 'tsWarm', { plain: true });
+      k.box(sx + sv * 0.15, F + 0.12, 2.1, 0.2, 2.72, 3.16, 'tsDark', { plain: true, under: true }); k.letters('STAGE DOOR', sx + sv * 0.15, 2.84, F + 0.23, 0.19, 'tsWarm', { r: 0.4 }); k.lathe(sx, F + 0.42, [[0.02, 3.62], [0.2, 3.5], [0.15, 3.32], [0.05, 3.24], [0, 3.23]], 7, 'tsWarm'); k.box(sx, F + 0.24, 0.05, 0.4, 3.6, 3.65, 'tsSteel', { plain: true });
+      for (i = 0; i < 2; i++) { var bx = sx + sv * (1.4 + i * 2.2); if (Math.abs(bx + sv - mid) < lob / 2) break; [0.25, 1.05].forEach(function (y) { k.box(bx, F + 1.55, 2, 0.04, y, y + 0.04, 'tsSteel', { plain: true, under: true }); }); for (u = -1; u < 1.01; u += 0.25) k.box(bx + u, F + 1.55, 0.03, 0.03, u * u > 0.9 ? 0 : 0.25, 1.05, 'tsSteel', { plain: true }); } }
+    side.forEach(function (r) { var c = Math.min(4, Math.floor((r[1] - r[0]) / 1.9)); for (var j = 0; j < c; j++) { var q = r[0] + (r[1] - r[0]) * (j + 0.5) / c; sg([q - 0.72, F, q + 0.72, F], 0.85, 3.0, { kind: 'poster', ads: [j % 3 === 1 ? SHOWS[(t.i + j) % SHOWS.length] : t.ad], off: 0.1, rim: 0.1, k: 0.8 }); } });
     k.box(0, F / 2, W, F + 0.36, g, g + 0.4, tr, { plain: true, under: true });
     // the front over it
     var ws = W / n, ord = t.o || 'flat', y0 = g + 0.4;
@@ -466,9 +472,13 @@
   }
   var SHOWS = ['chowder', 'moose', 'baritone', 'duchess', 'automat', 'knock', 'gold'], SHOW = { chowder: 'CHOWDER!', moose: 'MOOSE', baritone: 'THE MASKED BARITONE', duchess: 'DUCHESS OF DELANCEY', automat: 'MIDNIGHT AT THE AUTOMAT', knock: 'KNOCK KNOCK', gold: 'HAMLET, BUT SHORTER' }, thN = 0;
   // one landmark for each street, so that a street costs one thing to draw
+  // one landmark for each square of the city (256 m) they stand in: they come and go with it, over the roofs from further off nobody sees them
   function theatres(id, x, z, T, more) {
-    var cut = []; T.forEach(function (t) { t.i = thN++; if (!t.show) t.show = SHOW[t.ad]; if (t.P && !t.keep) cut.push(t.at.concat([3])); });
-    L.add(id, { x: x, z: z, near: 220, high: 30, cut: cut, shell: function (k) { T.forEach(function (t) { theatre(k, t); }); if (more) more(k); } });
+    var G = {}, at = []; T.forEach(function (t) { t.i = thN++; if (!t.show) t.show = SHOW[t.ad]; var q = Math.floor(t.at[0] / 256) + '_' + Math.floor(t.at[1] / 256); if (!G[q]) { G[q] = []; at.push(q); } G[q].push(t); });
+    at.forEach(function (q, n) {
+      var T = G[q], cut = [], sx = 0, sz = 0; T.forEach(function (t) { if (t.P && !t.keep) cut.push(t.at.concat([3])); sx += t.at[0] / T.length; sz += t.at[1] / T.length; });
+      L.add(n ? id + '_' + n : id, { local: true, x: sx, z: sz, near: 220, high: 30, cut: cut, shell: function (k) { T.forEach(function (t) { theatre(k, t); }); if (more && !n) more(k); } });
+    });
   }
   theatres('theatres44', -172, 74, [
     { s: 'HUBBARD', bl: 'HUBBARD', ad: 'duchess', at: [-143.4, 46.8], P: [-155.6, 30.2, -155.6, 60.8, -151.5, 60.9, -151.5, 63, -121.8, 62.2, -121.2, 30.2], f: 1, x0: -151.5, x1: -121.5, z: 62.8, h: 22.4, w: 'Terra', trim: 'White', o: 'pil', n: 5, m: [0.5, 14], bu: 0.12, c: '#6a0f14', b: 21.8, up: [-134, 30.26, -128, 37, 25.7, -125, 33, -122, 41, 24.6, -141, 41, -137, 45, 25.2] },
@@ -505,7 +515,7 @@
   ]);
   theatres('theatres52', -185, -560, [
     { s: 'MELVIN', ad: 'moose', at: [-208.8, -539.8], P: [-218, -553.2, -218, -528.1, -216.8, -528, -216.7, -523.6, -180.6, -523.6, -180.5, -553.1], f: -1, x0: -217.9, x1: -180.6, z: -553.2, h: 21.5, w: 'Red', trim: 'White', o: 'pil', n: 5, m: [0.4, 14], top: 'ped', c: '#f09a18', b: 19, up: [-210, -550, -206, -527, 22.5, -217.94, -550, -210, -543, 22.4, -215, -542, -210, -536, 25.7, -217.94, -543, -215, -535, 22.6, -212, -535, -210, -527, 22.4] },
-    { s: 'GUILDER', log: 1, ad: 'duchess', at: [-199, -588.3], P: [-213.8, -602.7, -213.8, -573, -173.9, -573, -174, -602.8], f: 1, x0: -213.7, x1: -174, z: -573, h: 17, w: 'Pink', trim: 'Terra', o: 'arch', n: 7, m: [0.5, 14], top: 'tile', c: '#8a5a10', b: 16.4, up: [-210, -593, -202, -583, 38.4, -212, -582, -199, -578, 33.3, -202, -600, -199, -586, 32.9, -208, -599, -202, -595, 33.9] }
+    { s: 'GUILDER', log: 1, ad: 'duchess', at: [-199, -588.3], P: [-213.8, -602.7, -213.8, -573, -173.9, -573, -174, -602.8], f: 1, x0: -213.7, x1: -174, z: -573, h: 17, w: 'Pink', trim: 'Terra', o: 'arch', n: 7, m: [0.5, 14], top: 'tile', c: '#8a5a10', b: 16.4, up: [-213.7, -602.6, -209, -594.5, 49, -210, -593, -202, -583, 38.4, -212, -582, -199, -578, 33.3, -202, -600, -199, -586, 32.9, -208, -599, -202, -595, 33.9] }
   ]);
   theatres('lyceum', 82, -30, [
     { s: 'ODEUM', ad: 'baritone', show: 'HAMLET, BUT SHORTER', at: [79.5, -37.6], P: [69.5, -46.1, 69.9, -16.9, 96.2, -17.3, 95.7, -46.5, 85, -46.4, 84.5, -76.4, 80, -76.4, 80.4, -46.3], f: 1, x0: 70, x1: 96.1, z: -17.2, h: 21, w: 'Grey', trim: 'Grey', o: 'col', n: 6, nw: 5, m: [0.5, 20], md: 4.2, top: 'mansard', c: '#5a1408', b: 18, up: [76, -46, 95, -36, 28.4, 81, -76, 85, -51, 31.5, 74, -24, 90, -18.6, 25.9, 91, -24, 95, -18.6, 24.1, 71, -40, 76, -35, 28.3] }
@@ -563,6 +573,7 @@
     c = (w - 2) / n; for (i = 0; i < n; i++) sg(1 - a + c * i + 0.12, 1 - a + c * (i + 1) - 0.12, 0.5, 3.35, 5.6, { kind: 'poster', ads: [ads[i]], off: 0.1, rim: 0.06, k: 0.95 });
     (glow || []).forEach(function (g, j) { var u = a - 0.12 - j * 0.24; sg(-u - 0.06, -u + 0.06, 1.05, 0.2, 5.95 - j * 0.24, { kind: 'glow', c: g, off: 0.03, rim: 0 }); sg(u - 0.06, u + 0.06, 1.05, 0.2, 5.95 - j * 0.24, { kind: 'glow', c: g, off: 0.03, rim: 0 }); });
   }
+  S('sdDoor', { kind: 0, tex: 'stucco', wall: '#59636a', metal: 0.3, rough: 0.6 });
   S('flame', { kind: 0, tex: 'stucco', wall: '#ffa02c', glow: 1.6, grit: 0 });
   // a candle as tall as a door, wax running down it: what else would stand before a wax museum
   function candle(k, x, z, h) {
@@ -616,7 +627,7 @@
   // ------------------------------------------------------------------ the bus terminal: brick and dark glass behind steel trusses in great Xs, ramps behind
   S('paGran', { kind: 0, tex: 'stucco', wall: '#372c2a', rough: 0.14, grit: 0.15, jw: 2.4, jh: 1.6 }); S('paPan', { kind: 0, tex: 'concrete', wall: '#9c9a94', jw: 2.42, jh: 1.25, grit: 0.5 }); S('paGrey', { kind: 0, tex: 'stucco', wall: '#77756f', jw: 2.4, jh: 1.6, rough: 0.7 }); S('paPlum', { kind: 0, tex: 'brick', wall: '#5b3a37' }); S('paYel', { kind: 0, tex: 'stucco', wall: '#d9a514', rough: 0.55, grit: 0.7 }); S('paBlk', { kind: 0, tex: 'stucco', wall: '#1b1b1d', rough: 0.45, grit: 0.4 }); S('paBlue', { kind: 0, tex: 'stucco', wall: '#6d8296', rough: 0.5, grit: 0.7 }); S('paGrn', { kind: 0, tex: 'stucco', wall: '#24483a', rough: 0.8, jw: 1.2, jh: 1.2, grit: 0.7 }); S('paDark', { kind: 1, bay: 1.8, fh: 2.9, w: 1.7, h: 2.74, sill: 0.08, n: 1, dep: 0.1, px: 1, py: 1, fr: 0.05, tex: 'stucco', wall: '#232424', mu: '#232424', gl: '#77807f', bl: 0, e: 0, lit: 1.4, rough: 0.4 }); S('paDoor', { kind: 0, tex: 'stucco', wall: '#4b5357', metal: 0.5, rough: 0.45, jw: 1.4 });
   S('paWin', { kind: 1, bay: 4.9, fh: 6.4, w: 4.5, h: 4.7, sill: 1.1, n: 3, mw: 0.1, dep: 0.5, px: 1, py: 3, fr: 0.06, tex: 'brick', wall: '#6b4a3c', mu: '#3a3a3a', gl: '#9ba7a8', bl: 0.05, e: 0, lit: 1.6 }); S('paBrick', { kind: 0, tex: 'brick', wall: '#a8705a' }); S('paSteel', { kind: 0, tex: 'stucco', wall: '#8b8f90', metal: 0.45, rough: 0.5, grit: 0.7 }); S('paConc', { kind: 0, tex: 'concrete', wall: '#8f8a82', jw: 3, jh: 1.5 });
-  L.add('portAuthority', { x: -340, z: 325, near: 320, high: 40, cut: [[-349.7, 339.6, 6], [-291, 210, 2]],
+  L.add('portAuthority', { x: -340, z: 325, near: 320, high: 40, cut: [[-349.7, 339.6, 6]],
     shell: function (k) {
       var N = [-404.8, 254.2, -404.8, 283, -397.8, 283.2, -397.8, 315, -292.6, 315, -292.6, 254.2], Z = [-535, 331.4, -535, 392.4, -292.6, 392.4, -292.6, 331.4], i;
       solid(k, [-404, 254.2, -292.6, 315], 27); [[-535, -503.4, 331.4, 392.4, 0], [-492.1, -292.6, 331.4, 392.4, 0], [-503.4, -492.1, 331.4, 383, 0], [-503.4, -492.1, 383, 392.4, 4.4]].forEach(function (b) { k.solid((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[1] - b[0]) / 2, (b[3] - b[2]) / 2, b[4], 30); }); k.solid(-345, 323, 52, 8.4, 6.6, 27);
@@ -791,7 +802,7 @@
 
   // ------------------------------------------------------------------ Restaurant Row: 46th Street, Eighth to Ninth Avenue; every house a kitchen under its own awning
   var ROWS = ['thRed', 'thLime', 'thTan', 'thBuff'], AWN = ['awnG', 'sardRed', 'awnB', 'sardRed', 'awnG', 'tsRoof']; S('awnG', { kind: 0, tex: 'stucco', wall: '#1c3a28', rough: 0.8 }); S('awnB', { kind: 0, tex: 'stucco', wall: '#14224a', rough: 0.8 });
-L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113, 1.5], [-504, -112, 1.5], [-497, -115, 1.5], [-492, -105, 1.5], [-487, -105, 1.5], [-482, -105, 1.5], [-477, -105, 1.5], [-473, -109, 1.5], [-465, -114, 1.5], [-456, -115, 1.5], [-448, -115, 1.5], [-442, -115, 1.5], [-436, -104, 1.5], [-429, -107, 1.5], [-387, -97, 1.5], [-379, -97, 1.5], [-373, -97, 1.5], [-366, -97, 1.5], [-360, -97, 1.5], [-357, -111, 1.5], [-351, -117, 1.5], [-509, -69, 1.5], [-503, -66, 1.5], [-496, -59, 1.5], [-491, -61, 1.5], [-486, -64, 1.5], [-482, -58, 1.5], [-477, -63, 1.5], [-449, -62, 1.5], [-446, -69, 1.5], [-439, -68, 1.5], [-432, -61, 1.5], [-397, -68, 1.5], [-409, -68, 1.5], [-404, -65, 1.5], [-413, -65, 1.5], [-391, -65, 1.5], [-419, -64, 1.5], [-368, -62, 1.5], [-385, -62, 1.5], [-426, -61, 1.5], [-373, -59, 1.5], [-379, -59, 1.5]],
+L.add('restaurantRow', { local: true, x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113, 1.5], [-504, -112, 1.5], [-497, -115, 1.5], [-492, -105, 1.5], [-487, -105, 1.5], [-482, -105, 1.5], [-477, -105, 1.5], [-473, -109, 1.5], [-465, -114, 1.5], [-456, -115, 1.5], [-448, -115, 1.5], [-442, -115, 1.5], [-436, -104, 1.5], [-429, -107, 1.5], [-387, -97, 1.5], [-379, -97, 1.5], [-373, -97, 1.5], [-366, -97, 1.5], [-360, -97, 1.5], [-357, -111, 1.5], [-351, -117, 1.5], [-509, -69, 1.5], [-503, -66, 1.5], [-496, -59, 1.5], [-491, -61, 1.5], [-486, -64, 1.5], [-482, -58, 1.5], [-477, -63, 1.5], [-449, -62, 1.5], [-446, -69, 1.5], [-439, -68, 1.5], [-432, -61, 1.5], [-397, -68, 1.5], [-409, -68, 1.5], [-404, -65, 1.5], [-413, -65, 1.5], [-391, -65, 1.5], [-419, -64, 1.5], [-368, -62, 1.5], [-385, -62, 1.5], [-426, -61, 1.5], [-373, -59, 1.5], [-379, -59, 1.5]],
     shell: function (k) {
       var N = ['CHEZ GARLIC', "THE OTHER JOE'S", 'BISTRO 8½', 'SUSHI, BASICALLY', 'CURTAIN CALL', 'LA SEGUNDA ROSA', 'OYSTERS & DEBT', 'PASTA LA VISTA', 'KNISHFUL THINKING', 'LE PARKING', 'WOK ON BY', 'TAPAS OF THE MORNING', 'THE STAGE DOOR', "GRANDMA'S REVENGE", 'CLAMS, MOSTLY', 'THE LAST CANNOLI'], c = 0;
       // [west, east, front, back, f: 1 the front looks downtown]; the gap on the north side is a car park in the real street as well
@@ -903,7 +914,10 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
     }
   });
   // the Hellinger, 51st Street: the most splendid of the film palaces inside, plain outside, a church since 1989
-  theatres('theatres51', -160, -496, [{ s: 'HOLLOWAY', bl: 'HOLLOWAY', bu: 0.08, ad: 'automat', show: 'A VERY LONG PLAY · BRING A SANDWICH', at: [-170.4, -511.5], P: [-187, -492.8, -187, -520, -171.1, -520, -166.2, -523.6, -154.7, -523.6, -154.6, -526.7, -148.4, -526.7, -148.3, -517.8, -130.5, -517.7, -130.5, -492.8], f: 1, x0: -180.5, x1: -130.6, z: -492.8, h: 20.9, w: 'Brown', trim: 'Lime', o: 'arch', n: 7, m: [0.42, 16], c: '#2a1030', b: 20.3, up: [-181, -504, -170, -498, 28, -181, -516, -170, -512, 26.8, -179, -511, -173, -506, 30, -173, -512, -170, -504, 28, -177, -520, -171, -517, 36.5, -181, -512, -179, -504, 27] }]);
+  theatres('theatres51', -160, -496, [{ s: 'HOLLOWAY', bl: 'HOLLOWAY', bu: 0.08, ad: 'automat', show: 'A VERY LONG PLAY · BRING A SANDWICH', at: [-170.4, -511.5], P: [-187, -492.8, -187, -520, -171.1, -520, -166.2, -523.6, -154.7, -523.6, -154.6, -526.7, -148.4, -526.7, -148.3, -517.8, -130.5, -517.7, -130.5, -492.8], f: 1, x0: -180.5, x1: -130.6, z: -492.8, h: 20.9, w: 'Brown', trim: 'Lime', o: 'arch', n: 7, m: [0.42, 16], c: '#2a1030', b: 20.3, up: [-181, -504, -170, -498, 28, -181, -516, -170, -512, 26.8, -179, -511, -173, -506, 30, -173, -512, -170, -504, 28, -177, -520, -171, -517, 36.5, -181, -512, -179, -504, 27] }], function (k) { k.prism([-195.2, -519.8, -195.2, -493, -187, -493, -187, -519.8], 0, 10.4, 'thBack', { top: 'tsRoof' }); k.quad([-195.2, 0, -492.9], [-187, 0, -492.9], [-187, 10.6, -492.9], [-195.2, 10.6, -492.9], 'tsConcP', { plain: true }); solid(k, [-195.2, -519, -187, -493], 10);
+    // the low wing beside it: the balcony's own way out, two old posters, a cornice
+    [-193.6, -188.6].forEach(function (x, i) { scr([x - 0.8, -492.85, x + 0.8, -492.85], 0.9, 3.3, { kind: 'poster', ads: [i ? 'knock' : 'gold'], off: 0.08, rim: 0.1, k: 0.8 }); }); k.box(-191.1, -492.8, 2.6, 0.2, 0, 3, 'tsConcP', { plain: true }); k.box(-191.1, -492.7, 2.1, 0.2, 0.05, 2.6, 'sdDoor', { plain: true }); k.box(-191.1, -492.58, 0.05, 0.06, 0.05, 2.6, 'tsSteel', { plain: true }); k.box(-191.1, -492.2, 3, 1.3, 3.2, 3.42, 'bronze', { plain: true, under: true });
+    k.box(-191.1, -492.7, 8.2, 0.5, 5.4, 5.8, 'lime', { plain: true, under: true }); k.box(-191.1, -492.6, 8.4, 0.9, 10, 10.7, 'lime', { plain: true, under: true }); [-193.6, -191.1, -188.6].forEach(function (x) { k.box(x, -492.8, 1.3, 0.2, 6.4, 9.2, 'tsDark', { plain: true }); }); });
   // St Malachy's on 49th, where the actors go: the mass is late on Saturdays so they can come after the show
   L.add('malachys', { x: -211, z: -345, near: 180, high: 22, cut: [[-211.2, -349, 3], [-227, -349, 2]],
     shell: function (k) {
@@ -965,13 +979,13 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
   S('h700', { kind: 1, bay: 2.45, fh: 3.05, w: 1.15, h: 1.75, sill: 0.8, n: 1, dep: 0.2, px: 1, py: 2, fr: 0.05, tex: 'brickbuff', wall: '#a07a5a', mu: '#3c3630', bl: 0.5, e: 0.9, lit: 1.3 }); S('h700P', { kind: 0, tex: 'brickbuff', wall: '#a07a5a', grit: 0.75 });
   L.add('eighth700', { x: -246, z: 33, near: 300, high: 100, cut: [[-246.3, 33.9, 4]],
     shell: function (k) {
-      var A = [-261.1, 63.5, -231.1, 63.5, -230.7, 2.6, -261.1, 2.6], N = [-261.1, 2.6, -261.1, 25.4, -248.9, 25.4, -248.9, 15.3, -230.7, 15.3, -230.7, 2.6], C = [-261.1, 25.4, -261.1, 40.5, -230.7, 40.5, -230.7, 25.4], U = [-261.1, 40.5, -261.1, 63.5, -231.1, 63.5, -231, 50.9, -248.4, 50.8, -248.4, 40.5]; solid(k, [-261.1, 2.6, -230.7, 63.5], 77);
+      var A = [-261.1, 63.5, -231.1, 63.5, -230.7, 2.6, -261.1, 2.6], N = [-261.1, 2.6, -261.1, 25.4, -248.9, 25.4, -248.9, 15.3, -230.7, 15.3, -230.7, 2.6], C = [-261.1, 25.4, -261.1, 40.5, -230.7, 40.5, -230.7, 25.4], U = [-261.1, 40.5, -261.1, 63.5, -231.1, 63.5, -231, 50.9, -248.4, 50.8, -248.4, 40.5]; solid(k, [-261.1, 2.6, -230.7, 63.5], 81);
       shops(k, A, 5.2, ['donut', 'lobby', 'coffee', 'lobby', 'slurp', 'tap'], { b: 9 }); k.flood = WARM; k.prism(A, 5.2, 14.9, 'h700', { top: 'tsRoof' }); k.cornice(A, 14.2, [[0, 0], [0.4, 0.3], [0.4, 0.8], [0, 1]], 'lime'); k.flood = null;
-      [N, U].forEach(function (P) { k.prism(P, 14.9, 67.5, 'h700', { top: 'tsRoof' }); k.cornice(P, 66.7, [[0, 0], [0.35, 0.3], [0.35, 0.8], [0, 1]], 'lime'); }); k.prism(C, 14.9, 81.7, 'h700', { top: 'tsRoof' });
-      k.prism([-258.4, 5.6, -258.4, 25.4, -248.9, 25.4, -248.9, 15.3, -231, 15.3, -231, 5.6], 67.5, 77.5, 'h700', { top: 'tsRoof' }); k.prism([-258.4, 40.5, -258.4, 60.6, -231, 60.6, -231, 50.9, -248.4, 50.8, -248.4, 40.5], 67.5, 77.5, 'h700', { top: 'tsRoof' });
-      k.box(-248, 33, 22, 11, 81.7, 91.3, 'h700P', { top: 'tsRoof' });
+      [N, U].forEach(function (P) { k.prism(P, 14.9, 61.5, 'h700', { top: 'tsRoof' }); k.cornice(P, 60.7, [[0, 0], [0.35, 0.3], [0.35, 0.8], [0, 1]], 'lime'); }); k.prism(C, 14.9, 88.4, 'h700', { top: 'tsRoof' });
+      k.prism([-258.4, 5.6, -258.4, 25.4, -248.9, 25.4, -248.9, 15.3, -231, 15.3, -231, 5.6], 61.5, 81.5, 'h700', { top: 'tsRoof' }); k.prism([-258.4, 40.5, -258.4, 60.6, -231, 60.6, -231, 50.9, -248.4, 50.8, -248.4, 40.5], 61.5, 81.5, 'h700', { top: 'tsRoof' });
+      k.box(-248, 33, 22, 11, 88.4, 98, 'h700P', { top: 'tsRoof' });
       // its name in red on the roof, and down the corner of 45th
-      [[-261.4, 28, -261.4, 38], [-236.6, 38, -236.6, 28]].forEach(function (l) { scr(l, 84.6, 87.1, { kind: 'sign', s: 'HOTEL', k: 1.5 }); }); blade(k, -261.2, 4.6, -1, 17, 13, 'HOTEL'); blade(k, -261.2, 61.4, -1, 17, 13, 'HOTEL');
+      [[-261.4, 28, -261.4, 38], [-236.6, 38, -236.6, 28]].forEach(function (l) { scr(l, 91.3, 93.8, { kind: 'sign', s: 'HOTEL', k: 1.5 }); }); blade(k, -261.2, 4.6, -1, 17, 13, 'HOTEL'); blade(k, -261.2, 61.4, -1, 17, 13, 'HOTEL');
       k.box(-262.9, 33, 3.4, 13, 4.3, 5.5, 'tsDark', { top: 'tsRoof', under: true }); scr([-264.7, 27, -264.7, 39], 4.4, 5.4, { kind: 'bulbs', c: '#5a3208', b: 0.24, off: 0.04, rim: 0 });
     }
   });
@@ -1113,6 +1127,25 @@ L.add('restaurantRow', { x: -430, z: -87, near: 230, high: 25, cut: [[-509, -113
   });
   S('red40', { kind: 0, tex: 'stucco', wall: '#8e2b2a', rough: 0.8 }); S('gold40', { kind: 0, tex: 'stucco', wall: '#b98f3e', metal: 0.8, rough: 0.3 });
   S('subBr', { kind: 0, tex: 'brickbuff', wall: '#8c7f72', grit: 0.6 });
+  // hotels in the side streets: a canopy to the curb with the name on it, doors of brass, bay trees, a rope, flags; or only the tall sign, where a scaffold stands
+  // [x of the door, front z, f: 1 looks downtown, name, canopy's width, colour, blade: its x, foot, height, how far the canopy reaches]
+  S('cnBlue', { kind: 0, tex: 'stucco', wall: '#20304f', rough: 0.9 }); S('cnOrange', { kind: 0, tex: 'stucco', wall: '#c4602a', rough: 0.9 });
+  var HOTELS = {
+    hotels44: [385, 66, [[378, 63.9, 1, null, 0, null, 368.2, 11, 11]]],
+    hotels46: [-180, -170, [[-150, -156.8, -1, null, 0, null, -150, 14, 17], [-172, -96.1, 1, null, 0, null, -173.5, 13, 15], [-204.6, -237, -1, 'THE VICE PRESIDENT', 3.6, 'cnBlue', -196.5, 13, 13, 2.9]]],
+    hotels56: [190, -890, [[182.5, -895.6, 1, 'LE MERINGUE', 4.6, 'cnOrange']]],
+    hotels55: [475, -812, [[476.4, -811.9, 1, 'THE SHOREBIRD', 3, 'cnBlue']]]
+  };
+  Object.keys(HOTELS).forEach(function (id) { var D = HOTELS[id]; L.add(id, { x: D[0], z: D[1], near: 230, high: 30, cut: [], shell: function (k) { D[2].forEach(function (h) {
+    if (h[6] != null) bladeZ(k, h[6], h[1], h[2], h[7], h[8], 'HOTEL'); var w = h[4], c = h[5], d = h[9] || 3.7, e, i; if (!w) return; k.at(h[0], h[1], h[2] > 0 ? 0 : Math.PI);
+    // the cloth: two slopes and a scalloped edge, on brass posts at the curb
+    k.quad([-w / 2, 2.75, d], [-w / 2, 2.75, 0], [0, 3.6, 0], [0, 3.6, d], c, { plain: true }); k.quad([0, 3.6, d], [0, 3.6, 0], [w / 2, 2.75, 0], [w / 2, 2.75, d], c, { plain: true }); k.quad([w / 2, 2.74, d], [w / 2, 2.74, 0], [0, 3.58, 0], [0, 3.58, d], c, { plain: true, n: [0, -1, 0] }); k.quad([0, 3.58, d], [0, 3.58, 0], [-w / 2, 2.74, 0], [-w / 2, 2.74, d], c, { plain: true, n: [0, -1, 0] });
+    k.box(0, d - 0.02, w, 0.05, 2.35, 2.78, c, { plain: true, under: true }); k.poly([[-w / 2, 2.75, d + 0.01], [w / 2, 2.75, d + 0.01], [0, 3.6, d + 0.01]], c, { plain: true }); [-1, 1].forEach(function (e) { k.box(e * w / 2, d / 2, 0.05, d, 2.35, 2.78, c, { plain: true, under: true }); k.box(e * (w / 2 - 0.06), d - 0.1, 0.07, 0.07, 0.1, 2.7, 'gold40', { plain: true });
+      k.box(e * (w / 2 + 0.55), 0.5, 0.6, 0.6, 0.1, 0.6, 'tsStoneP', { plain: true }); k.box(e * (w / 2 + 0.55), 0.5, 0.06, 0.06, 0.6, 1.2, 'nyWd', { plain: true }); k.lathe(e * (w / 2 + 0.55), 0.5, [[0, 1.1], [0.32, 1.3], [0.4, 1.6], [0.3, 1.95], [0, 2.1]], 8, 'nyGr');
+      for (i = 0; i < 3; i++) k.box(e * (w / 2 - 0.35), 0.9 + i, 0.05, 0.05, 0.1, 1.05, 'gold40', { plain: true }); for (i = 0; i < 2; i++) k.tube([[e * (w / 2 - 0.35), 1, 0.9 + i], [e * (w / 2 - 0.35), 0.8, 1.4 + i], [e * (w / 2 - 0.35), 1, 1.9 + i]], 0.025, 4, 'red40');
+      strut(k, [e * w * 0.75, 5.6, 0], [e * w * 0.75, 7.6, 1.9], 0.045, 'tsSteel'); k.box(e * w * 0.75, 1.35, 0.04, 1, 5.9, 6.9, e > 0 ? 'red40' : 'tsBlue', { plain: true }); });
+    k.box(0, d / 2, w - 1.1, d - 0.1, 0.1, 0.13, 'red40', { plain: true }); k.letters(h[3], 0, 2.44, d + 0.02, Math.min(0.26, w * 0.9 / h[3].length / 0.8), 'gold40', { r: 0.5 }); k.box(0, d / 2, 0.4, d - 0.8, 3.1, 3.14, 'tsWarm', { plain: true, under: true }); k.at();
+  }); } }); });
   L.add('substation42', { x: -968, z: 292, near: 220, high: 17, cut: [[-1031.2, 298.8, 3], [-984, 306.1, 3], [-954.2, 300.6, 3], [-911.4, 282.3, 3]],
     shell: function (k) {
       var x0 = -1052, x1 = -900.5, n = 11, b = (x1 - x0) / n, i, j; k.box((x0 + x1) / 2, 313, x1 - x0, 0.7, 0, 5.2, 'elCon', { plain: true }); k.solid((x0 + x1) / 2, 301, (x1 - x0) / 2, 12.6, 0, 9);

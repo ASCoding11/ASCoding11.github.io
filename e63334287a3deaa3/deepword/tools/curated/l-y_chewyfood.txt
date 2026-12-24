@@ -1,0 +1,45 @@
+list: y_chewyfood
+# Name a chewy food
+
+[said]
+gum
+gummy bears
+steak
+--- 3
+taffy
+caramel
+starburst
+beef jerky
+bagels
+sour patch kids
+marshmallows
+--- 10
+tootsie rolls
+bread
+mochi
+twizzlers
+airheads
+swedish fish
+brownies
+granola bar
+cookies
+boba
+fruit snacks
+hi-chew
+pretzels
+pizza
+skittles
+meat
+gummy worms
+calamari
+fruit roll ups
+milk duds
+--- 30
+
+[gem]
+tteokbokki
+octopus
+dates
+nougat
+udon
+turkish delight

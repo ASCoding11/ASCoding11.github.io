@@ -1,0 +1,45 @@
+list: y_sp_jobsurname
+# Name an athlete whose last name is, or sounds like, a job, like Cook, Miller or Taylor
+
+[said]
+Jimmy Butler
+Aaron Judge
+Dalvin Cook
+--- 3
+Travis Hunter
+James Cook
+Vince Carter
+Reggie Miller
+Trea Turner
+Candace Parker
+Tony Parker
+--- 10
+Amari Cooper
+Kemba Walker
+Kyle Walker
+Michael Porter Jr
+Bryce Harper
+Billie Jean King
+Derek Fisher
+Malcolm Butler
+Buddy Baker
+Jabari Parker
+Justin Turner
+Myles Turner
+Bode Miller
+Von Miller
+Shannon Miller
+Dusty Baker
+Jonathan Taylor
+Kelly Slater
+Payne Stewart
+
+[gem]
+Catfish Hunter
+Ronde Barber
+Tiki Barber
+Home Run Baker
+Robbie Fowler
+Cris Carter
+Jackie Stewart
+Willie Shoemaker

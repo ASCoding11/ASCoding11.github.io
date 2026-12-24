@@ -1,0 +1,51 @@
+list: y_lf_green
+# Name something that is green
+
+[said]
+Grass
+Tree
+Leaf
+--- 3
+Frog
+Broccoli
+Plant
+Lettuce
+Apple
+Grapes
+Pickle
+--- 10
+Cucumber
+Lime
+Cactus
+Shamrock
+Shrek
+Emerald
+Money
+Crocodile
+Alligator
+Lizard
+Turtle
+Snake
+Grasshopper
+Peas
+Avocado
+The Hulk
+Grinch
+Bush
+Kermit the Frog
+Leprechaun
+--- 30
+
+[lure]
+Yoda
+Christmas tree
+Moss
+Stop light
+
+[gem]
+Verdigris
+Jade
+The Statue of Liberty
+Granny Smith
+Pistachio
+Slimer

@@ -395,7 +395,7 @@
   var _bs = new T.Vector2();
   R.draw = function (dt) {
     var r = R.renderer, P = R.post;
-    r.info.reset();
+    r.info.reset(); R.stats.wide = !!(R.wide && R.wide.shadow.needsUpdate);   // (this picture also draws the wide shadow map, which happens every 45 m: not what a frame costs)
     R.frame++;
     R.flash.multiplyScalar(Math.exp(-dt * 9));
     RP.Sky.rooms(R.camera.position, dt);

@@ -1,0 +1,45 @@
+list: y_sp_eagles
+# Name a player who has played for the Philadelphia Eagles
+
+[said]
+Jalen Hurts
+Saquon Barkley
+Jason Kelce
+--- 3
+AJ Brown
+DeVonta Smith
+Nick Foles
+Carson Wentz
+Jalen Carter
+Donovan McNabb
+Terrell Owens
+--- 10
+Brian Dawkins
+Cooper DeJean
+Zach Ertz
+Fletcher Cox
+Lane Johnson
+Dallas Goedert
+Randall Cunningham
+Reggie White
+DeSean Jackson
+LeSean McCoy
+Jordan Mailata
+Brandon Graham
+Darius Slay
+Quinyon Mitchell
+Miles Sanders
+Nelson Agholor
+Jake Elliott
+Alshon Jeffery
+Haason Reddick
+
+[gem]
+Vince Papale
+Chuck Bednarik
+Harold Carmichael
+Wilbert Montgomery
+Ron Jaworski
+Steve Van Buren
+Brian Westbrook
+Corey Clement

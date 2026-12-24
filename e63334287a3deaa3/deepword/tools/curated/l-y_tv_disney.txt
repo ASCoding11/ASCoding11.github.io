@@ -1,0 +1,43 @@
+list: y_tv_disney
+# Name a show from the Disney Channel or Disney Junior
+
+[said]
+Phineas and Ferb
+Hannah Montana
+Wizards of Waverly Place
+--- 3
+Gravity Falls
+Mickey Mouse Clubhouse
+Good Luck Charlie
+The Suite Life of Zack & Cody
+Jessie
+Kim Possible
+That's So Raven
+--- 10
+Bluey
+Lizzie McGuire
+Bunk'd
+Raven's Home
+Liv and Maddie
+Austin & Ally
+Sofia the First
+Doc McStuffins
+Girl Meets World
+The Owl House
+Big City Greens
+Amphibia
+Miraculous: Tales of Ladybug & Cat Noir
+Shake It Up
+Jake and the Never Land Pirates
+The Proud Family
+Handy Manny
+Even Stevens
+Zack & Cody on Deck
+
+[gem]
+Phil of the Future
+Bear in the Big Blue House
+So Weird
+The Famous Jett Jackson
+American Dragon: Jake Long
+PB&J Otter

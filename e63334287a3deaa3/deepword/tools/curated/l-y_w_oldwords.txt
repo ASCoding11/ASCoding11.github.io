@@ -1,0 +1,47 @@
+list: y_w_oldwords
+# Name an old-fashioned word people hardly say any more (like THEE)
+
+[said]
+Thou
+Thy
+Thine
+--- 3
+Ye
+Hath
+Doth
+Art
+Shall
+Hither
+Whom
+--- 10
+Wherefore
+Behold
+Alas
+Thus
+Henceforth
+Forsooth
+Fare thee well
+Groovy
+Swell
+Olden
+Twas
+Verily
+Betwixt
+Prithee
+Gramophone
+Icebox
+Golly
+Knave
+Hark
+Gee whiz
+--- 30
+
+[gem]
+Gadzooks
+Balderdash
+Whippersnapper
+Fortnight
+Zounds
+Poppycock
+Lollygag
+Anon

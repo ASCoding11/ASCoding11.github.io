@@ -1,0 +1,45 @@
+list: y_p_voice
+# Name someone who does voices for cartoons, movies or games
+
+[said]
+Tom Hanks
+Robin Williams
+Mike Myers
+--- 3
+Eddie Murphy
+Ellen DeGeneres
+Jack Black
+Tom Kenny
+Idina Menzel
+Kristen Bell
+Mel Blanc
+--- 10
+Mark Hamill
+Tara Strong
+Josh Gad
+Chris Pratt
+Tim Allen
+Amy Poehler
+James Earl Jones
+Steve Carell
+Seth MacFarlane
+Nancy Cartwright
+Adam Sandler
+Will Arnett
+Auli'i Cravalho
+Dwayne Johnson
+John Goodman
+Billy Crystal
+Bill Hader
+Chris Rock
+Ben Stiller
+Jim Cummings
+--- 30
+
+[gem]
+Frank Welker
+June Foray
+Grey DeLisle
+Walt Disney
+Charles Martinet
+Hank Azaria

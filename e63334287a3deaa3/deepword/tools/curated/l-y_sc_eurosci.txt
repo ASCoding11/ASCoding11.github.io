@@ -1,0 +1,47 @@
+list: y_sc_eurosci
+# Name a European scientist or inventor who wasn't British (like Einstein)
+
+[said]
+Albert Einstein
+Marie Curie
+Galileo
+--- 3
+Leonardo da Vinci
+Louis Pasteur
+Nikola Tesla
+Archimedes
+Alfred Nobel
+Nicolaus Copernicus
+Johannes Kepler
+--- 10
+Niels Bohr
+Sigmund Freud
+Johannes Gutenberg
+Pythagoras
+Aristotle
+Euclid
+Pierre Curie
+Karl Benz
+Anders Celsius
+Erwin Schrödinger
+Max Planck
+Werner Heisenberg
+Blaise Pascal
+René Descartes
+Gregor Mendel
+Alessandro Volta
+Leonhard Euler
+Louis Braille
+Rudolf Diesel
+Guglielmo Marconi
+--- 30
+
+[gem]
+Hippocrates
+Carl Linnaeus
+Wilhelm Röntgen
+Ernő Rubik
+Dmitri Mendeleev
+Tycho Brahe
+Jacques Cousteau
+Antonie van Leeuwenhoek

@@ -1,0 +1,38 @@
+prompt: 2231 | Name a kind of oak or maple tree
+
+[said]
+red maple
+sugar maple
+white oak
+--- 3
+red oak
+oak
+maple
+Japanese maple
+live oak
+black oak
+silver maple
+--- 10
+pin oak
+Norway maple
+scrub oak
+swamp oak
+bur oak
+water oak
+English oak
+cork oak
+
+[gem]
+blackjack oak
+paperbark maple
+box elder
+holm oak
+vine maple
+chestnut oak
+willow oak
+
+[add]
+box elder
+coral bark maple
+snakebark maple
+eastern red oak

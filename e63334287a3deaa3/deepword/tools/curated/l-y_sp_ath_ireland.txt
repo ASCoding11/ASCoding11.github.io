@@ -1,0 +1,45 @@
+list: y_sp_ath_ireland
+# Name an athlete from Ireland or Northern Ireland
+
+[said]
+Katie Taylor
+Rory McIlroy
+Roy Keane
+--- 3
+Robbie Keane
+Shane Lowry
+Padraig Harrington
+Brian O'Driscoll
+Johnny Sexton
+Sheamus
+George Best
+--- 10
+Rhys McClenaghan
+Daniel Wiffen
+Kellie Harrington
+Sonia O'Sullivan
+Finn Balor
+Becky Lynch
+Paul O'Connell
+Rhasidat Adeleke
+Seamus Coleman
+Damien Duff
+Carl Frampton
+Michael Conlan
+Barry McGuigan
+Darren Clarke
+Joey Dunlop
+Mack Hansen
+Shay Given
+Liam Brady
+Katie McCabe
+
+[gem]
+Ronnie Delany
+Sean Kelly
+Stephen Roche
+Mary Peters
+Eddie Irvine
+Annalise Murphy
+Paul O'Donovan
+Fintan McCarthy

@@ -1,0 +1,45 @@
+list: y_sp_sumo
+# Name a famous sumo wrestler, Olympic wrestler or judo fighter
+
+[said]
+Dan Gable
+Jordan Burroughs
+Akebono
+--- 3
+Hakuho
+Gable Steveson
+Teddy Riner
+Ronda Rousey
+Kurt Angle
+Cael Sanderson
+Konishiki
+--- 10
+Kyle Snyder
+Helen Maroulis
+Asashoryu
+Rulon Gardner
+Alexander Karelin
+Terunofuji
+Spencer Lee
+Hoshoryu
+Kyle Dake
+Onosato
+David Taylor
+Aaron Brooks
+Tamyra Mensah-Stock
+Kayla Harrison
+Brock Lesnar
+Kakuryu
+Kisenosato
+John Smith
+Takakeisho
+
+[gem]
+Chiyonofuji
+Taiho
+Musashimaru
+Takanohana
+Mijaín López
+Kaori Icho
+Vinesh Phogat
+Tochinoshin

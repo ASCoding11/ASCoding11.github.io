@@ -48,12 +48,20 @@
   // How gently a bot goes: 0 from Normal up, 1 for the easiest. It hits people (not other bots or animals) softer
   // (blocking it takes less breath, too), swings less often, guards less, holds its blows for a moment when they are out
   // of breath rather than pouncing, and starts fewer fights with people from afar.
-  AI.gentle = c => c.ai && c.ai.skill != null ? clamp((HK.EASY_BELOW - c.ai.skill) / 0.1, 0, 1) : 0;
-  AI.softer = (c, o) => o.isChar && !o.ai ? 1 - 0.36 * AI.gentle(c) : 1;
-  // (and leaves someone be who is getting going in the first minute, or has a fight on their hands or has just had one,
-  // unless they come right up or have just struck it)
+  AI.gentle = c => c.ai && c.ai.skill != null ? clamp((HK.EASY_BELOW - c.ai.skill) / 0.04, 0, 1) : 0;
+  // what the level gives the people in the match (core.js: HK.LEVELS), whichever bot it is
+  const lv = () => HK.LEVELS[HK.Match.level] || HK.LEVELS.normal;
+  AI.softer = (c, o) => o.isChar && !o.ai ? lv().hit : 1;
+  // how long yet before this bot's blade can land on this person again
+  AI.waits = (c, o) => (c.ai && c.isChar && o.isChar && !o.ai && c.ai.again && c.ai.again[o.id] ? (c.ai.again[o.id] - HK.now()) / 1000 : 0);
+  AI.landed = function (c, o, cl, out) { if (c.ai && c.isChar && o.isChar && !o.ai && cl.kind === 'melee' && (out === 'hit' || out === 'break')) (c.ai.again || (c.ai.again = {}))[o.id] = HK.now() + lv().again * 1000; };
+  // Every bot leaves a person alone for the first moments (HK.LEVELS: leave) unless they have just struck it. A gentle one
+  // also leaves someone be who is getting going in the first minute, or has a fight on their hands or has just had one,
+  // unless they come right up.
   function letBe(c, o, d, t) {
-    if (o.ai || !o.isChar || !(AI.gentle(c) > 0) || (c.lastHitBy === o.id && HK.now() - c.lastHitT < 8000)) return false;
+    if (o.ai || !o.isChar || (c.lastHitBy === o.id && HK.now() - c.lastHitT < 8000)) return false;
+    if (t < lv().leave) return true;
+    if (!(AI.gentle(c) > 0)) return false;
     if (d > 3.5 && (t < 60 || (o.lastHitBy !== c.id && HK.now() - o.lastHitT < 15000))) return true;
     if (d > 2.5) for (const p of HK.Match.chars) if (p !== c && p.alive && p.ai && p.ai.target === o && p.ai.state === 'fight' && dist2(p, o) < 6) return true;
     return false;
@@ -157,7 +165,8 @@
     }
     ai.target = tgt;
     if (tgt && tgt.isChar && ai.state === 'fight') ai.foughtAt = t;
-    if (heard && tgt.isLocal && !HK.heardTold) { HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
+    if (heard && tgt.isLocal && !HK.heardTold && t > 60) {      // (not in the opening rush, when everyone runs)
+      HK.heardTold = true; HK.emit('msg', HK.t('They heard you coming. Running is heard a long way off; crouch to creep up on someone.'), 'bad'); }
     const myR = Math.max(rankOf(c.item), bestRank(c));
     const zone = M.zone || M.zoneAt(Math.max(0, t));
     const dz0 = Math.hypot(c.pos.x - zone.x, c.pos.z - zone.z), dz1 = Math.hypot(c.pos.x - zone.nx, c.pos.z - zone.nz);
@@ -330,7 +339,7 @@
       // (and for the first 40 seconds most only fight whoever is in their way, so the match isn't half over by then)
       // (and after a minute without a fight, someone further off will do, or the middle of the match goes quiet)
       const quiet = t > 60 && t - (ai.foughtAt || 0) > (two ? 45 : c.hp >= 55 ? 60 : 110);
-      const engage = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? (tr >= 2 && ai.rush ? 20 : 5.5) : c.hp >= 55 ? 17 : 9) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1);
+      const engage = (tgt.isAnimal ? 8 : myR >= 2 ? (late || quiet ? 28 : t < 40 ? lv().brawl[tr >= 2 && ai.rush ? 1 : 0] : c.hp >= 55 ? 17 : 9) : t < 40 ? Math.min(4.5, lv().brawl[0]) : 4.5) * (tgt.isChar && !tgt.ai ? 1 - 0.35 * AI.gentle(c) : 1);
       if (td < (scared ? Math.min(9, engage) : engage) || (c.item === 'bow' && c.arrowsN > 0 && td < 55 && (late || c.hp >= 55))) { ai.state = 'fight'; return; }
     }
     if (ai.state === 'flee' && ai.fleeT > 0) return;
@@ -345,6 +354,16 @@
         const b = W.bushNear(c.pos.x, c.pos.z, 18, W.HIDE_S);
         if (b && Math.hypot(b.x - c.pos.x, b.z - c.pos.z) > b.s * 0.6 && !HK.Arena.unsafe(b.x, b.z, t, 4)) { ai.state = 'hide'; ai.hideWhy = 'sleep'; ai.bush = b; ai.hideAt = ai.seenAt = t; ai.item = null; ai.hasGoal = false; return; }
         c.sleep(); ai.napT = 14 + Math.random() * 14; return;
+      }
+    }
+    // a look up into the trees now and then: whoever has gone up one near here is found, if I'm fit to go up after them
+    // (most often of all, the Easy ones used to walk by underneath all match)
+    if (t > (ai.lookUpAt || (ai.lookUpAt = t + 10 + Math.random() * 25))) {
+      ai.lookUpAt = t + 18 + Math.random() * 22;
+      if (treeOk && !c.climb && c.grounded && !c.onPlat && c.hp > 45 && c.stamina > 35 && myR >= 1 && t > 75) for (const o of M.chars) {
+        const tt = o !== c && o.alive && o.present && dist2(c, o) < 28 ? perchOf(o) : null;
+        if (!tt || tt.perchY - tt.y <= 2 || treeHot(c, tt, t) || letBe(c, o, 3, t) || !W.clear(c.eye, o.eye, 0)) continue;
+        ai.state = 'tree'; ai.tree = tt; ai.treeAt = t + 8; ai.treeWhy = 'after'; ai.quarry = o; ai.item = null; ai.hasGoal = false; return;
       }
     }
     // heading inside the fog wall: keep going until well inside, not just over the line
@@ -388,7 +407,7 @@
       let sign = null;
       const last = M.aliveCount() <= 3;
       if (t > 60 && t - (ai.foughtAt || 0) > (last ? 45 : c.hp >= 55 ? 45 : 90)) {
-        const near = M.chars.filter(o => o !== c && o.alive && o.present && !o.concealed && (o.ai || !AI.gentle(c) || M.aliveCount() < 3)).sort((p, q) => dist2(c, p) - dist2(c, q));
+        const near = M.chars.filter(o => o !== c && o.alive && o.present && !o.concealed && (o.ai || !AI.gentle(c) || M.aliveCount() < 3 || o.aloneT > 60)).sort((p, q) => dist2(c, p) - dist2(c, q));
         sign = near[Math.floor(Math.random() * Math.min(3, near.length))] || null;
       }
       for (let k = 0; k < 8; k++) {
@@ -550,7 +569,7 @@
     // ---- attack ----
     ai.atkCd -= dt;
     const open = o.isChar && (oa.type === 'recoil' || oa.type === 'stagger' || oa.type === 'flinch' || (oa.type === 'attack' && oa.t > oa.w + oa.r));
-    if (!inp.block && !ai.breath && !(ez > 0.3 && ai.clock < ai.easeTo) && d < reach + 0.3 && c.stamina > 18 && (ai.atkCd <= 0 || (open && ai.atkCd < 0.5 && !(ez > 0 && ai.atkCd > 0.5 * (1 - ez))))) {
+    if (!inp.block && !ai.breath && AI.waits(c, o) < 0.2 && !(ez > 0.3 && ai.clock < ai.easeTo) && d < reach + 0.3 && c.stamina > 18 && (ai.atkCd <= 0 || (open && ai.atkCd < 0.5 && !(ez > 0 && ai.atkCd > 0.5 * (1 - ez))))) {
       if (c.act.type === 'idle' || c.act.type === 'attack') {
         const guarded = o.isChar && oa.type === 'guard';
         if ((guarded && Math.random() < 0.4) || (open && Math.random() < 0.3)) inp.heavy = true; else inp.attack = true;

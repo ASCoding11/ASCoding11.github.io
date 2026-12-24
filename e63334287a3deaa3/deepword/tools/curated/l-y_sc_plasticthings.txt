@@ -1,0 +1,47 @@
+list: y_sc_plasticthings
+# Name something made of plastic
+
+[said]
+water bottle
+plastic bag
+Lego
+--- 3
+straw
+toys
+cup
+toothbrush
+phone case
+chair
+pen
+--- 10
+plastic fork
+spoon
+plate
+keyboard
+ruler
+Barbie
+credit card
+hanger
+trash can
+Tupperware
+remote
+game controller
+comb
+hairbrush
+computer mouse
+bucket
+glasses
+TV
+action figure
+frisbee
+--- 30
+
+[gem]
+guitar pick
+traffic cone
+golf tee
+lawn flamingo
+Rubik's Cube
+Wiffle ball
+mannequin
+shoelace tip

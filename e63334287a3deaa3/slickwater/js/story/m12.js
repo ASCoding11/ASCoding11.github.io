@@ -139,10 +139,10 @@
         enter: function (mm) {
           if (mm.retry) { K.be('jonah'); K.put(wheels(mm), K.curb(B)); K.sit(mm.cars.duchess); } out(mm); var v = K.car0() || wheels(mm); T.as.mara = v; v.car = v; mm.stopped = false;
           [0, 1, 2].forEach(function (i) { var c = K.car(mm, 'van' + i, 'bastionVan', wrong(i * 25 - 50, 45), '#8d9094'); K.put(c, wrong(i * 25 - 50, 45)); K.drive(mm, c, { to: function () { return v; }, near: 6, speed: 14 + i, wild: 0.6 }); });
-          K.patrol(false); mm.start = 12 + 12 * K.tries();   // (City Patrol is a few streets behind Bastion: time to get out of this one. Every time they catch you, they start later)
+          K.patrol(false); mm.start = 12 + 12 * K.tries() + (T.flag('drove') ? 10 : 0);   // (City Patrol is a few streets behind Bastion: time to get out of this one. Every time they catch you, they start later)
         },
         check: function (mm, dt) {
-          var s = along(), v = K.car0(); if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); K.wanted({ level: 2, car: { kind: 'coupe', color: DARK } }, true); } gaps(mm, s, v); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); if (s < 1300 || s > 2150) K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
+          var s = along(), v = K.car0(); if (mm.start > 0 && (mm.start -= dt) <= 0) { K.patrol(true); if (T.flag('drove')) K.once(mm, 'honest'); K.wanted({ level: T.flag('drove') ? 1 : 2, car: { kind: 'coupe', color: DARK } }, true); } gaps(mm, s, v); if (s > 60 && s < 2450 && K.speed() < 1.5) mm.stopped = true; if (s > 40) K.once(mm, 'off1'); if (s < 1300 || s > 2150) K.fill(mm, dt, mm.said.off2 ? 28 : 14, mm.said.off3 ? 'off4' : mm.said.off5 ? 'off3' : mm.said.off2 ? 'off5' : 'off2'); if (!K.near(K.curb(OVER), 45)) return false; return !!K.car0();
         },
         fail: function (mm) { return mm.cars.duchess.dead ? 'So nearly out of there' : null; } },
 

@@ -1,0 +1,57 @@
+list: y_lifen_placenames
+# Name a first name that is also a place on the map (like Paris)
+
+[said]
+Paris
+Brooklyn
+London
+--- 3
+Madison
+Jordan
+Georgia
+Austin
+Sydney
+Dakota
+Charlotte
+--- 10
+Savannah
+Dallas
+Chelsea
+Virginia
+Israel
+Carolina
+Houston
+Jackson
+Phoenix
+Lincoln
+India
+Asia
+Chad
+Kenya
+Denver
+Memphis
+Orlando
+Victoria
+Cheyenne
+Florence
+--- 30
+
+[lure]
+Arizona
+Montana
+Boston
+Indiana
+America
+Milan
+Aspen
+Bronx
+
+[gem]
+Adelaide
+Geneva
+Vienna
+Valencia
+Verona
+Montserrat
+Lourdes
+Skye

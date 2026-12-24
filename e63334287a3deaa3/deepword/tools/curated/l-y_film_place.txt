@@ -1,0 +1,35 @@
+list: y_film_place
+# Name a movie with a real place in its title (a city, state or country)
+
+[said]
+Madagascar
+Home Alone 2: Lost in New York
+San Andreas
+--- 3
+Casablanca
+Captain America: The First Avenger
+Rio
+Sleepless in Seattle
+Coming to America
+Beverly Hills Chihuahua
+Pompeii
+--- 10
+The Prince of Egypt
+An American in Paris
+Midnight in Paris
+Greenland
+Lawrence of Arabia
+Chicago
+Dunkirk
+Notting Hill
+Oklahoma!
+The Muppets Take Manhattan
+Sweet Home Alabama
+Indiana Jones and the Last Crusade
+
+[gem]
+Passport to Paris
+Meet Me in St. Louis
+The Umbrellas of Cherbourg
+Mr. Smith Goes to Washington
+The Purple Rose of Cairo

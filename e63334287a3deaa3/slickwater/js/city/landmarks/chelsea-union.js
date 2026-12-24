@@ -6,29 +6,33 @@
   // ------------------------------------------------------------------ Consolidated Edison (1914 to 1928): the Tower of Light
   S('ced', { kind: 1, bay: 3.2, fh: 3.95, w: 1.5, h: 2.2, sill: 0.9, n: 1, dep: 0.3, px: 1, py: 2, tex: 'stucco', wall: '#b5ae9f', mu: '#4b4b46', jh: 0.7, jw: 1.5, bl: 0.45, e: 1.6, rough: 0.72, grit: 0.8 }); S('cedP', { kind: 0, jh: 0, jw: 0 }, 'ced'); S('cedQ', { kind: 0 }, 'ced');
   S('cedW', { bay: 5.2, fh: 4.1, w: 3.6, h: 2.6, sill: 0.8, n: 3, mw: 0.22, span: 1, sp: '#8d887c', jw: 0, jh: 0, e: 1.2 }, 'ced'); S('cedShop', { bay: 5.2, fh: 7, w: 3.8, h: 5.6, sill: 0.4, n: 1, px: 3, py: 3, bl: 0, lit: 2.5, dep: 0.6, e: 1.4 }, 'ced'); S('cedLamp', { kind: 4, tex: 'stucco', wall: '#ffe7b0', sp: '#58675a', glow: 3.2, grit: 0 }); S('cedBr', { kind: 0, tex: 'stucco', wall: '#4f7a68', rough: 0.6, metal: 0.2, grit: 0.7 });
+  // heights and plan from the laser scan of 2017: a square tower of 28 m behind a colonnade 14 m high, wings of 67 m with a storey set back on top
   L.add('conEd', {
     x: 1100, z: 2418, near: 260, high: 80, cut: [[1116.3, 2431.9, 4]],
     shell: function (k) {
-      var W = [1061.4, 2376.2, 1159.7, 2376.2, 1159.7, 2441, 1092.6, 2441, 1092.6, 2410, 1061.4, 2410], T = [1066.4, 2411, 1092.6, 2411, 1092.6, 2441.2, 1066.4, 2441.2], cx = 1079.5, cz = 2426.1, i, G = [1061.4, 2410, 1066.4, 2410, 1066.4, 2441, 1061.4, 2441];
-      k.prism(W, 0, 8.4, 'cedShop', { fl: 1 }); k.prism(W, 8.4, 16.4, 'cedW', { fl: 2 }); k.prism(W, 16.4, 63, 'cedW', { fl: 11 }); k.prism(W, 63, 71.4, 'cedW', { fl: 2 }); [8, 16, 62.4].forEach(function (y) { D.band(k, W, y, 'cedP', 0.45); }); D.crown(k, W, 71, 'cedP', 1.9); k.cap(W, 73, 'gravel'); k.box(1130, 2404, 40, 26, 73, 77.2, 'cedQ', { top: 'gravel' }); void G;
-      k.prism(T, 0, 8.4, 'cedShop', { fl: 1 }); k.prism(T, 8.4, 92.8, 'ced', { fl: 21 }); D.band(k, T, 8, 'cedP', 0.4); D.band(k, T, 20, 'cedP', 0.3); D.crown(k, T, 85, 'cedP', 0.8); k.cap(T, 93.4, 'cedP'); k.parapet(T, 92.8, 1.1, 'cedP');
+      var sq = function (h) { return [cx - h, cz - h, cx + h, cz - h, cx + h, cz + h, cx - h, cz + h]; }, cx = 1080, cz = 2423.9, i, E = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+      var W = [1061.4, 2376.2, 1159.7, 2376.2, 1159.7, 2441.6, 1092.6, 2441.6, 1092.6, 2410, 1061.4, 2410], W2 = [1067, 2382, 1154, 2382, 1154, 2436, 1092.6, 2436, 1092.6, 2405, 1067, 2405], B = [1061.4, 2410, 1092.6, 2410, 1092.6, 2441.6, 1061.4, 2441.6], T = sq(13.9);
+      k.prism(W, 0, 8.4, 'cedShop', { fl: 1 }); k.prism(W, 8.4, 16.4, 'cedW', { fl: 2 }); k.prism(W, 16.4, 58.6, 'cedW', { fl: 10 }); k.prism(W, 58.6, 66, 'cedW', { fl: 2 }); [8, 16, 58].forEach(function (y) { D.band(k, W, y, 'cedP', 0.45); }); D.crown(k, W, 65.4, 'cedP', 1.6); k.cap(W, 67, 'gravel');
+      k.prism(W2, 67, 73, 'cedW', { fl: 1 }); D.band(k, W2, 72.4, 'cedP', 0.4); k.cap(W2, 73, 'gravel'); k.box(1098, 2424.5, 9, 14, 73, 77, 'cedQ', { top: 'gravel' }); k.box(1113, 2412, 21, 13, 73, 77.4, 'cedQ', { top: 'gravel' }); k.box(1142, 2412.4, 24, 20, 73, 82.6, 'cedQ', { top: 'gravel' }); k.box(1134, 2406.6, 18, 8.6, 82.6, 90.2, 'cedQ', { top: 'gravel' }); k.box(1120, 2391, 26, 16, 73, 78.2, 'cedQ', { top: 'gravel' }); k.box(1090, 2389, 16, 8, 73, 78, 'cedQ', { top: 'gravel' });
+      // the foot at the corner, the shaft behind it
+      k.prism(B, 0, 13, 'cedShop', { fl: 2, sides: [2, 3] }); D.crown(k, B, 12.8, 'cedP', 0.9); k.cap(B, 14.3, 'cedP'); k.prism(T, 14.3, 88, 'ced', { fl: 19 }); D.band(k, T, 22, 'cedP', 0.3); D.crown(k, T, 80.6, 'cedP', 0.7); k.cap(T, 88.5, 'cedP'); k.parapet(T, 88, 1, 'cedP');
       // the clock storey, set in, urns at its corners
-      k.flood = ['#fff0d2', 0.4, 1.4, 90, 130]; var C = L.grow(T, -2.2), C2 = L.grow(T, -3.8), hx = 10.9, hz = 12.9; k.prism(C, 92.8, 97, 'ced', { fl: 1, t: 0.4 }); k.prism(C, 97, 107, 'cedQ'); k.cap(C, 107, 'cedP'); D.band(k, C, 106, 'cedP', 0.4);
-      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); var r = i & 1 ? hx : hz; k.flood = null; D.clock(k, 0, 101.9, r + 0.14, 2.9, { face: 'mltFace', rim: 'cedP', hand: 'mltHand', num: 'near', n: 24 }); }
-      k.at(); k.flood = ['#fff0d2', 0.4, 1.4, 90, 130]; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { var x = cx + c[0] * 11.6, z = cz + c[1] * 13.6; k.box(x, z, 2.2, 2.2, 93, 97.6, 'cedP', { plain: true }); k.lathe(x, z, [[0.5, 97.6], [1.0, 99], [1.1, 100.4], [0.5, 101], [0.7, 101.4], [0.1, 103]], 8, 'cedP'); });
+      k.flood = ['#fff0d2', 0.4, 1.4, 86, 126]; var C = sq(11.6); k.prism(C, 88.5, 92.4, 'ced', { fl: 1, t: 0.4 }); k.prism(C, 92.4, 101.2, 'cedQ'); D.band(k, C, 100.4, 'cedP', 0.4); k.cap(C, 101.2, 'cedP'); k.prism(sq(10.4), 101.2, 104.3, 'cedP', { top: 'cedP' });
+      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); k.flood = null; D.clock(k, 0, 96.6, 11.74, 2.9, { face: 'mltFace', rim: 'cedP', hand: 'mltHand', num: 'near', n: 24 }); }
+      k.at(); k.flood = ['#fff0d2', 0.4, 1.4, 86, 126]; E.forEach(function (c) { var x = cx + c[0] * 12.4, z = cz + c[1] * 12.4; k.box(x, z, 2.2, 2.2, 88.5, 93, 'cedP', { plain: true }); k.lathe(x, z, [[0.5, 93], [1.0, 94.4], [1.1, 95.8], [0.5, 96.4], [0.7, 96.8], [0.1, 98.4]], 8, 'cedP'); });
       // the temple: corner piers with columns between them, open to the light inside
-      k.box(cx, cz, 13.4, 17, 107, 120.6, 'cedLampW', { plain: true }); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.box(cx + c[0] * 7.6, cz + c[1] * 9.6, 3.2, 3.2, 107, 120.4, 'cedP', { plain: true }); });
-      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); var f = i & 1 ? 8.4 : 10.4, w = i & 1 ? 9.6 : 7.6; [-0.6, -0.2, 0.2, 0.6].forEach(function (u) { k.lathe(u * w * 0.86, f, [[0.62, 108], [0.5, 119.4], [0.8, 120.4]], 6, 'cedP'); }); k.box(0, f, w * 2 - 5, 1.7, 107, 108.2, 'cedP', { plain: true }); }
-      k.at(); var R = [cx - 9.2, cz - 11.2, cx + 9.2, cz - 11.2, cx + 9.2, cz + 11.2, cx - 9.2, cz + 11.2]; k.prism(R, 120.4, 123.4, 'cedP'); k.cap(R, 120.4, 'cedP', { down: true }); D.crown(k, R, 122.6, 'cedP', 0.9); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { k.box(cx + c[0] * 8.4, cz + c[1] * 10.4, 1.4, 1.4, 124, 126.4, 'cedP', { plain: true }); });
-      k.cap(R, 124, 'cedP'); var Q = L.grow(R, -1.6); k.cornice(Q, 124, [[0, 0], [0, 1.6], [-1.0, 2.2], [-5.2, 9.2]], 'cedP'); k.cap(L.grow(Q, -5.2), 133.2, 'cedP');
-      k.flood = ['#ffe9b8', 0.8, 0.8, 130, 147]; k.lathe(cx, cz, [[2.6, 133], [2.2, 134], [2.9, 135], [2.7, 135.6]], 8, 'cedBr', { flat: true }); k.lathe(cx, cz, [[1.95, 135.6], [2.1, 139.8]], 8, 'cedLamp', { flat: true }); for (i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4, s = Math.sin(a), c = Math.cos(a); k.tube([[cx + s * 2.6, 135.2, cz + c * 2.6], [cx + s * 2.35, 137.8, cz + c * 2.35], [cx + s * 2.9, 140.2, cz + c * 2.9]], 0.22, 4, 'cedBr'); k.lathe(cx + s * 1.5, cz + c * 1.5, [[0.22, 141.4], [0, 143.6]], 4, 'cedBr'); }
+      k.box(cx, cz, 13, 13, 104.3, 117.6, 'cedLampW', { plain: true }); E.forEach(function (c) { k.box(cx + c[0] * 7.6, cz + c[1] * 7.6, 3.2, 3.2, 104.3, 117.6, 'cedP', { plain: true }); });
+      for (i = 0; i < 4; i++) { k.at(cx, cz, i * PI / 2); [-0.6, -0.2, 0.2, 0.6].forEach(function (u) { k.lathe(u * 7.2, 8.4, [[0.62, 105.3], [0.5, 116.6], [0.8, 117.6]], 6, 'cedP'); }); k.box(0, 8.4, 12, 1.7, 104.3, 105.5, 'cedP', { plain: true }); }
+      k.at(); var R = sq(9.2); k.prism(R, 117.6, 120.2, 'cedP'); k.cap(R, 117.6, 'cedP', { down: true }); D.crown(k, R, 119.5, 'cedP', 0.8); k.cap(R, 120.6, 'cedP'); E.forEach(function (c) { k.box(cx + c[0] * 8.2, cz + c[1] * 8.2, 1.4, 1.4, 120.6, 123.2, 'cedP', { plain: true }); });
+      k.cornice(sq(7.4), 120.6, [[0, 0], [0, 2.4], [-1.2, 5], [-4.2, 11.2]], 'cedP'); k.cap(sq(3.2), 131.8, 'cedP');
+      k.flood = ['#ffe9b8', 0.8, 0.8, 130, 147]; k.lathe(cx, cz, [[3.2, 131.4], [2.6, 133], [2.2, 134], [2.9, 135], [2.7, 135.6]], 8, 'cedBr', { flat: true }); k.lathe(cx, cz, [[1.95, 135.6], [2.1, 139.8]], 8, 'cedLamp', { flat: true }); for (i = 0; i < 8; i++) { var a = PI / 8 + i * PI / 4, s = Math.sin(a), c = Math.cos(a); k.tube([[cx + s * 2.6, 135.2, cz + c * 2.6], [cx + s * 2.35, 137.8, cz + c * 2.35], [cx + s * 2.9, 140.2, cz + c * 2.9]], 0.22, 4, 'cedBr'); k.lathe(cx + s * 1.5, cz + c * 1.5, [[0.22, 141.4], [0, 143.6]], 4, 'cedBr'); }
       k.lathe(cx, cz, [[2.5, 139.8], [2.7, 140.4], [1.8, 141.4], [1.7, 142.2], [0.5, 143.4], [0.1, 145.4]], 8, 'cedBr', { flat: true }); k.flood = null;
-      k.solid(1110.6, 2393, 49.2, 17, 0, 70); k.solid(1126, 2425.5, 33.6, 15.6, 0, 70); k.solid(1079.5, 2426, 13.1, 15.2, 0, 90);
+      k.solid(1110.6, 2393, 49.2, 17, 0, 73); k.solid(1126, 2425.8, 33.6, 15.8, 0, 73); k.solid(1077, 2425.8, 15.6, 15.8, 0, 14.3); k.solid(cx, cz, 13.9, 13.9, 14.3, 88.5); k.solid(cx, cz, 11.6, 11.6, 88.5, 101);
     },
     detail: function (k) {
-      var W = [1061.4, 2376.2, 1159.7, 2376.2, 1159.7, 2441, 1092.6, 2441], T = [1066.4, 2411, 1092.6, 2411, 1092.6, 2441.2, 1066.4, 2441.2]; D.along(k, W, 5.2, function () { k.box(0, 0.2, 0.9, 0.5, 16.6, 62.4, 'cedP', { plain: true }); k.box(0, 0.8, 0.5, 1.5, 69.6, 71.4, 'cedP', { plain: true, under: true }); }, { ends: true, e: 1.3, only: [0, 1, 2] });
-      D.along(k, T, 6, function (u, i, e) { k.column(0, 0.75, 0.62, 0.15, 7.8, 'cedP', { n: 10 }); void e; }, { ends: true, e: 1.2, only: [2, 3] });
-      for (var c = 0; c < 4; c++) { k.at(1079.5, 2426.1, c * PI / 2); D.numerals(k, 0, 101.9, (c & 1 ? 10.9 : 12.9) + 0.14, 2.9, 'mltHand'); } k.at();
+      var W = [1061.4, 2376.2, 1159.7, 2376.2, 1159.7, 2441.6, 1092.6, 2441.6], B = [1061.4, 2410, 1092.6, 2410, 1092.6, 2441.6, 1061.4, 2441.6]; D.along(k, W, 5.2, function () { k.box(0, 0.2, 0.9, 0.5, 16.6, 58, 'cedP', { plain: true }); k.box(0, 0.8, 0.5, 1.5, 64, 65.4, 'cedP', { plain: true, under: true }); }, { ends: true, e: 1.3, only: [0, 1, 2] });
+      D.along(k, B, 5.2, function () { k.column(0, 0.75, 0.72, 0.15, 12.6, 'cedP', { n: 12 }); }, { ends: true, e: 1.2, only: [2, 3] });
+      for (var c = 0; c < 4; c++) { k.at(1080, 2423.9, c * PI / 2); D.numerals(k, 0, 96.6, 11.74, 2.9, 'mltHand'); } k.at();
     }
   });
   S('cedLampW', { kind: 4, tex: 'stucco', wall: '#ffe2a6', sp: '#6f6a5e', glow: 0.55, grit: 0.4 });
@@ -39,7 +43,7 @@
   L.add('zeckendorf', {
     x: 983, z: 2409, local: true, near: 220, high: 80, cut: [[992.1, 2408.3, 4]],
     shell: function (k) {
-      var B = [910.8, 2378.3, 1039.8, 2378.3, 1039.8, 2441.2, 948, 2441.2, 910.8, 2385.5]; k.prism(B, 0, 6.2, 'zkShop', { fl: 1 }); k.prism(B, 6.2, 16.6, 'zkB', { fl: 2 }); k.prism(B, 16.6, 23.4, 'zkArch', { fl: 1 }); D.band(k, B, 6, 'zkS', 0.3); D.band(k, B, 16.2, 'zkS', 0.3); k.cap(B, 23.4, 'gravel'); k.parapet(B, 23.4, 1.2, 'zkS');
+      var B = [910.8, 2378.3, 1039.8, 2378.3, 1039.8, 2441.2, 948, 2441.2, 910.8, 2385.5]; k.prism(B, 0, 6.2, 'zkShop', { fl: 1 }); k.prism(B, 6.2, 16.6, 'zkB', { fl: 2 }); k.prism(B, 16.6, 23.4, 'zkArch', { fl: 1 }); D.band(k, B, 6, 'zkS', 0.3); D.band(k, B, 16.2, 'zkS', 0.3); k.cap(B, 23.4, 'gravel'); k.parapet(B, 23.4, 1.2, 'zkS'); k.prism([913, 2380, 947.9, 2380, 947.9, 2438, 913, 2385.5], 23.4, 29.2, 'zk', { fl: 2, top: 'gravel' });
       [[947.9, 2378.3, 1], [1016.9, 2378.3, -1], [947.9, 2421.8, 1], [1016.9, 2421.8, -1]].forEach(function (t) {
         var x0 = t[0], x1 = x0 + 23, z0 = t[1], z1 = z0 + (z0 < 2400 ? 18.6 : 19.4), P = [x0 + 3.7, z0, x1 - 3.7, z0, x1 - 3.7, z0 + 3.8, x1, z0 + 3.8, x1, z1 - 3.8, x1 - 3.7, z1 - 3.8, x1 - 3.7, z1, x0 + 3.7, z1, x0 + 3.7, z1 - 3.8, x0, z1 - 3.8, x0, z0 + 3.8, x0 + 3.7, z0 + 3.8], wx = t[2] > 0 ? [x1 - 0.1, x1 + 14.4] : [x0 - 14.4, x0 + 0.1], w = [wx[0], z0 + 0.6, wx[1], z0 + 0.6, wx[1], z1 - 0.6, wx[0], z1 - 0.6];
         k.prism(w, 23.4, 61.9, 'zk', { fl: 13 }); k.cap(w, 61.9, 'gravel'); k.parapet(w, 61.9, 1.1, 'zkS'); k.prism(P, 23.4, 84.6, 'zk', { fl: 21, e: 0.5 }); k.cap(P, 84.6, 'gravel'); D.band(k, P, 84, 'zkS', 0.35); var Q = [x0 + 3.6, z0 + 2.2, x1 - 3.6, z0 + 2.2, x1 - 3.6, z1 - 2.2, x0 + 3.6, z1 - 2.2]; k.prism(Q, 84.6, 90, 'zk', { fl: 1, b: 1, t: 1.4 }); D.crown(k, Q, 89.4, 'zkS', 0.6);
@@ -66,7 +70,7 @@
       k.at(925.5, 2471.55, PI); k.box(0, 0, 26, 0.12, 16.7, 19.5, 'black', { under: true }); D.text(k, '184207051753', 0, 17.2, 0.12, 1.75, 'us1D', { t: 1.15, wide: 0.72, gap: 3 }); k.at();
       k.solid(910, 2484, 31, 12.4, 0, 26); k.solid(934, 2515, 33, 19, 0, 26);
     },
-    detail: function (k) { k.at(910, 2471.8, PI); [[-22, 'neonB'], [-6, 'neonR'], [10, 'neonW']].forEach(function (s, i) { k.box(s[0], 0.3, 12, 0.5, 4.8, 6.4, 'black', { under: true }); D.text(k, ['RACK & RUIN', 'DWAYNE READ', 'BEST BYE'][i], s[0], 5.15, 0.6, 0.9, s[1], { t: 1.1 }); }); }
+    detail: function (k) { k.at(910, 2471.8, PI); [[-22, 'neonB'], [-6, 'neonR'], [10, 'neonW']].forEach(function (s, i) { k.box(s[0], 0.3, 12, 0.5, 4.8, 6.4, 'black', { under: true }); D.text(k, ['RACK & RUIN', 'PILL & BEYOND', 'PLUG & PRAY'][i], s[0], 5.15, 0.6, 0.9, s[1], { t: 1.1 }); }); }
   });
 
   // ------------------------------------------------------------------ Tammany Hall (1929), its new glass dome like a turtle's shell (2020)

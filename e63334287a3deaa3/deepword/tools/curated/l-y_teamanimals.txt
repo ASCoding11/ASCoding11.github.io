@@ -1,0 +1,47 @@
+list: y_teamanimals
+# Name an animal that a school, college or pro team uses as its name or mascot
+
+[said]
+Bulldog
+Tiger
+Eagle
+--- 3
+Lion
+Panther
+Bear
+Wildcat
+Hawk
+Falcon
+Dolphin
+--- 10
+Wolf
+Bull
+Raven
+Cardinal
+Cougar
+Ram
+Husky
+Shark
+Jaguar
+Colt
+Mustang
+Gator
+Bronco
+Blue Jay
+Penguin
+Bruin
+Cub
+Owl
+Hornet
+Longhorn
+--- 30
+
+[gem]
+Horned Frog
+Terrapin
+Badger
+Banana Slug
+Timberwolf
+Diamondback
+Jackrabbit
+Anteater

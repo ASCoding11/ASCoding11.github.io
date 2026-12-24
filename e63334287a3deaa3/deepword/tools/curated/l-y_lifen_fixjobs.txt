@@ -1,0 +1,54 @@
+list: y_lifen_fixjobs
+# Name a job where you fix or repair things (like mechanic)
+
+[said]
+Mechanic
+Plumber
+Electrician
+--- 3
+Handyman
+Repairman
+Carpenter
+Engineer
+Doctor
+Roofer
+Computer technician
+--- 10
+Welder
+Maintenance man
+Phone repairman
+Construction worker
+IT
+Janitor
+Tailor
+Dentist
+Shoemaker
+AC repairman
+Surgeon
+Technician
+Builder
+Seamstress
+Locksmith
+Airplane mechanic
+Road worker
+Painter
+Jeweler
+Bike mechanic
+--- 30
+
+[lure]
+Tire changer
+Orthodontist
+Chiropractor
+Vet
+Blacksmith
+
+[gem]
+Watchmaker
+Luthier
+Piano tuner
+Lineman
+Art restorer
+Glazier
+Upholsterer
+Elevator mechanic

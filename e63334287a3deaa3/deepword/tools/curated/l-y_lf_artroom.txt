@@ -1,0 +1,52 @@
+list: y_lf_artroom
+# Name something you'd see in an art room
+
+[said]
+Paint
+Paintbrush
+Paper
+--- 3
+Crayons
+Markers
+Canvas
+Pencils
+Easel
+Colored pencils
+Clay
+--- 10
+Glue
+Paintings
+Scissors
+Drawings
+Table
+Apron
+Chair
+Sink
+Teacher
+Watercolors
+Sculpture
+Color wheel
+Kids
+Water
+Paper towels
+Glitter
+Pastels
+Erasers
+Kiln
+Mess
+--- 30
+
+[lure]
+Chalk
+Stencils
+Hot glue gun
+Pipe cleaners
+Popsicle sticks
+
+[gem]
+Potter's wheel
+Still life
+Charcoal
+Palette knife
+Mannequin
+Self-portrait

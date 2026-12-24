@@ -1,0 +1,42 @@
+list: y_nationalanimals
+# Name an animal that is the national animal or national bird of a country
+
+[said]
+Bald eagle
+Lion
+Kangaroo
+--- 3
+Panda
+Tiger
+Beaver
+Unicorn
+Peacock
+Bear
+Kiwi
+--- 10
+Emu
+Elephant
+Bull
+Dragon
+Rooster
+Golden eagle
+Giraffe
+Condor
+Jaguar
+Camel
+Red panda
+Wolf
+Horse
+Bison
+Moose
+Cow
+
+[gem]
+Quetzal
+Takin
+Komodo dragon
+Llama
+Snow leopard
+Vicuna
+Carabao
+Dodo

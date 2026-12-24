@@ -1,0 +1,47 @@
+list: y_burgerchain
+# Name a place famous for burgers or fried chicken
+
+[said]
+mcdonald's
+chick-fil-a
+burger king
+--- 3
+wendy's
+kfc
+popeyes
+five guys
+in-n-out
+raising cane's
+shake shack
+--- 10
+whataburger
+sonic
+wingstop
+zaxby's
+buffalo wild wings
+culver's
+jack in the box
+carl's jr
+hardee's
+bojangles
+dairy queen
+white castle
+smashburger
+church's
+steak 'n shake
+red robin
+dave's hot chicken
+checkers
+a&w
+krystal
+--- 30
+
+[gem]
+braum's
+cook out
+el pollo loco
+milo's
+jollibee
+lee's
+fatburger
+swensons

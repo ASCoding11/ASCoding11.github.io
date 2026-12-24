@@ -1,0 +1,45 @@
+list: y_w_twomeanings
+# Name a word with two or more different meanings (like BAT)
+
+[said]
+Bark
+Bank
+Ring
+--- 3
+Bow
+Match
+Light
+Right
+Ball
+Duck
+Fly
+--- 10
+Park
+Spring
+Fall
+Date
+Bear
+Rock
+Wave
+Trunk
+Watch
+Can
+Pen
+Tie
+Nail
+Bolt
+Mouse
+Crane
+Fan
+Mine
+Seal
+
+[gem]
+Bass
+Punch
+Season
+Mole
+Pitcher
+Buckle
+Jam
+Cricket

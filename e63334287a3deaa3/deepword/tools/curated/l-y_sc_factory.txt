@@ -1,0 +1,47 @@
+list: y_sc_factory
+# Name something that is made in a factory
+
+[said]
+cars
+toys
+chocolate
+--- 3
+shoes
+clothes
+phones
+food
+chips
+computers
+paper
+--- 10
+soda
+furniture
+TVs
+steel
+plastic
+books
+bikes
+bottles
+cans
+crayons
+tires
+airplanes
+pencils
+ice cream
+cereal
+glass
+batteries
+medicine
+trucks
+cookies
+--- 30
+
+[gem]
+fortune cookies
+gummy bears
+bowling balls
+light bulbs
+rubber ducks
+Legos
+matches
+cardboard boxes

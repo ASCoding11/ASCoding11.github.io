@@ -1,0 +1,47 @@
+list: y_sp_ath_canada
+# Name an athlete from Canada
+
+[said]
+Wayne Gretzky
+Sidney Crosby
+Connor McDavid
+--- 3
+Shai Gilgeous-Alexander
+Steve Nash
+Jamal Murray
+Mario Lemieux
+Bobby Orr
+Alphonso Davies
+Gordie Howe
+--- 10
+Christine Sinclair
+Donovan Bailey
+Connor Bedard
+Nathan MacKinnon
+Andrew Wiggins
+Summer McIntosh
+Lance Stroll
+Bianca Andreescu
+Joey Votto
+Georges St-Pierre
+Andre De Grasse
+Penny Oleksiak
+Carey Price
+Cale Makar
+Tessa Virtue
+Scott Moir
+RJ Barrett
+Owen Hart
+Bret Hart
+Jacques Villeneuve
+--- 30
+
+[gem]
+Terry Fox
+Hayley Wickenheiser
+Rick Hansen
+Eugenie Bouchard
+Clara Hughes
+Ferguson Jenkins
+Elvis Stojko
+Mike Weir

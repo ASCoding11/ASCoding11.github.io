@@ -1,0 +1,57 @@
+list: y_lf_costly
+# Name something that costs a lot of money
+
+[said]
+Car
+House
+Phone
+--- 3
+Diamond
+Jewelry
+College
+Boat
+Computer
+Yacht
+Airplane
+--- 10
+Gold
+Mansion
+Ring
+Clothes
+Shoes
+TV
+Lamborghini
+Vacation
+Land
+Wedding
+Horse
+Medical bills
+Food
+Video games
+Island
+Designer bag
+Rolex
+Insurance
+Kids
+Gas
+--- 30
+
+[lure]
+Caviar
+Braces
+Rent
+Sports car
+Concert tickets
+Swimming pool
+Piano
+Pets
+
+[gem]
+A Super Bowl commercial
+A Stradivarius
+Picasso painting
+A space rocket
+Saffron
+Truffles
+A Birkin bag
+Dinosaur skeleton

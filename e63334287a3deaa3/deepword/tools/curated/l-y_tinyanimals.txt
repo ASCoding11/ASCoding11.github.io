@@ -1,0 +1,47 @@
+list: y_tinyanimals
+# Name a tiny animal, smaller than a mouse
+
+[said]
+Ant
+Fly
+Flea
+--- 3
+Bee
+Ladybug
+Spider
+Mosquito
+Worm
+Tick
+Gnat
+--- 10
+Beetle
+Shrimp
+Caterpillar
+Snail
+Butterfly
+Cricket
+Bug
+Fish
+Frog
+Hummingbird
+Mite
+Tadpole
+Lice
+Lizard
+Plankton
+Bedbug
+Wasp
+Moth
+Shrew
+Cockroach
+--- 30
+
+[gem]
+Bee hummingbird
+Etruscan shrew
+Bumblebee bat
+Springtail
+Aphid
+Pygmy seahorse
+Copepod
+Brine shrimp

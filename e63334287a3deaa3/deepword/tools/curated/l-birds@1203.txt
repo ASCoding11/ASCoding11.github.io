@@ -1,0 +1,40 @@
+prompt: 1203 | Name a bird with a body part in its name (like "red-breasted")
+
+[said]
+Red-tailed hawk
+Spoonbill
+Hornbill
+--- 3
+Ruby-throated hummingbird
+Red-winged blackbird
+Red-bellied woodpecker
+Shoebill
+Yellow-bellied sapsucker
+Great horned owl
+Bald eagle
+--- 10
+Blue-footed booby
+Red-headed woodpecker
+Black-capped chickadee
+Rose-breasted grosbeak
+Double-crested cormorant
+Long-eared owl
+Short-eared owl
+Roseate spoonbill
+White-breasted nuthatch
+Brown-headed cowbird
+Sulphur-crested cockatoo
+Rhinoceros hornbill
+Yellow-billed cuckoo
+Goldeneye
+
+[gem]
+Lilac-breasted roller
+Bufflehead
+Crossbill
+White-faced whistling duck
+Black-legged kittiwake
+Bar-headed goose
+
+[add]
+Great horned owl

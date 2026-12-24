@@ -1,0 +1,44 @@
+list: y_midnightsnack
+# Name a midnight snack
+
+[said]
+cookies
+ice cream
+chips
+--- 3
+cereal
+popcorn
+pizza
+milk
+candy
+chocolate
+oreos
+--- 10
+ramen
+crackers
+cheese
+sandwich
+fruit
+goldfish
+toast
+doritos
+cookies and milk
+pickles
+grilled cheese
+cake
+yogurt
+mac and cheese
+apple
+peanut butter
+quesadilla
+takis
+pretzels
+water
+--- 30
+
+[gem]
+shredded cheese
+olives
+peanut butter on a spoon
+cold fried chicken
+warm milk

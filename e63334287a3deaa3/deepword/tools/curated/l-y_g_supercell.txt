@@ -1,0 +1,45 @@
+list: y_g_supercell
+# Name a character from Brawl Stars, Clash Royale or Clash of Clans
+
+[said]
+Shelly
+Hog Rider
+Barbarian
+--- 3
+Archer
+Mega Knight
+P.E.K.K.A
+Giant
+Goblin
+Wizard
+Spike
+--- 10
+Colt
+Edgar
+Mortis
+King
+Princess
+Knight
+Crow
+Leon
+Balloon
+Dragon
+Nita
+Piper
+Poco
+Skeleton
+El Primo
+Golem
+Valkyrie
+Witch
+Bull
+Mini P.E.K.K.A
+--- 30
+
+[gem]
+Archer Queen
+Lava Hound
+Electro Wizard
+Jessie
+Royal Ghost
+Rosa

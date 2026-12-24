@@ -1,0 +1,40 @@
+list: y_sc_born1800s
+# Name a scientist or inventor born in the 1800s
+
+[said]
+Albert Einstein
+Thomas Edison
+Charles Darwin
+--- 3
+Marie Curie
+Nikola Tesla
+Alexander Graham Bell
+Louis Pasteur
+Henry Ford
+Wright brothers
+Alfred Nobel
+--- 10
+George Washington Carver
+Niels Bohr
+Gregor Mendel
+Alexander Fleming
+Sigmund Freud
+Edwin Hubble
+Ernest Rutherford
+Max Planck
+Dmitri Mendeleev
+Ada Lovelace
+Erwin Schrodinger
+Guglielmo Marconi
+Karl Benz
+George Eastman
+Louis Braille
+
+[gem]
+Beatrix Potter
+Henrietta Leavitt
+Fritz Haber
+Alfred Wegener
+Ivan Pavlov
+Wilhelm Rontgen
+Elisha Otis

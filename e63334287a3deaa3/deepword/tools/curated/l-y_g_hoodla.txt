@@ -1,0 +1,47 @@
+list: y_g_hoodla
+# Name a city or neighborhood in the Los Angeles area
+
+[said]
+Hollywood
+Beverly Hills
+Santa Monica
+--- 3
+Venice
+Malibu
+Compton
+Pasadena
+Burbank
+Long Beach
+Bel Air
+--- 10
+Inglewood
+Downtown
+Brentwood
+Calabasas
+Silver Lake
+West Hollywood
+Glendale
+Koreatown
+Echo Park
+Culver City
+Westwood
+Watts
+Studio City
+Encino
+Van Nuys
+Sherman Oaks
+Torrance
+Hollywood Hills
+Boyle Heights
+Los Feliz
+--- 30
+
+[gem]
+Tarzana
+Playa del Rey
+Eagle Rock
+Pacoima
+Rancho Palos Verdes
+Hidden Hills
+Marina del Rey
+Atwater Village

@@ -1,0 +1,57 @@
+list: y_lf_airplane
+# Name something you'd see on an airplane
+
+[said]
+Seats
+People
+Pilot
+--- 3
+Flight attendant
+Window
+Wings
+Food
+Seat belt
+Luggage
+Bathroom
+--- 10
+Pillow
+Tray
+TV
+Engine
+Clouds
+Babies
+Peanuts
+Drinks
+Blanket
+Emergency exit
+Cockpit
+Captain
+Headphones
+Oxygen mask
+Barf bag
+Pretzels
+Food cart
+Lights
+Wheels
+Kids
+--- 30
+
+[lure]
+Life vest
+Overhead bin
+Armrest
+Ginger ale
+Tomato juice
+Exit row
+Tickets
+Carpet
+
+[gem]
+Black box
+Safety card
+Seat back pocket
+Inflatable slide
+Tiny soap
+Call button
+First class curtain
+No smoking sign

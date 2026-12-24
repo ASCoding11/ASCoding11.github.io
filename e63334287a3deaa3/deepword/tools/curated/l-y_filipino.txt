@@ -1,0 +1,38 @@
+list: y_filipino
+# Name a Filipino food or dish
+
+[said]
+lumpia
+adobo
+pancit
+--- 3
+lechon
+halo halo
+ube
+rice
+sinigang
+longganisa
+sisig
+--- 10
+chicken
+spaghetti
+pandesal
+kare kare
+turon
+mango
+leche flan
+garlic rice
+bibingka
+tocino
+tapsilog
+balut
+pork adobo
+lechon kawali
+ube halaya
+
+[gem]
+taho
+puto bumbong
+dinuguan
+champorado
+kwek kwek

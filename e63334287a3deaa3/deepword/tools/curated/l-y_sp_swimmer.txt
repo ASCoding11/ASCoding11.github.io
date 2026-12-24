@@ -1,0 +1,47 @@
+list: y_sp_swimmer
+# Name a famous swimmer
+
+[said]
+Michael Phelps
+Katie Ledecky
+Caeleb Dressel
+--- 3
+Simone Manuel
+Léon Marchand
+Missy Franklin
+Mark Spitz
+Regan Smith
+Adam Peaty
+Summer McIntosh
+--- 10
+Lilly King
+Torri Huske
+Ryan Murphy
+Ian Thorpe
+Natalie Coughlin
+Gretchen Walsh
+Kate Douglass
+Sarah Sjöström
+Bobby Finke
+Ariarne Titmus
+Kyle Chalmers
+Dara Torres
+Rebecca Adlington
+Nathan Adrian
+Emma McKeon
+Cullen Jones
+Lydia Jacoby
+Tom Daley
+Pan Zhanle
+Diana Nyad
+--- 30
+
+[gem]
+Johnny Weissmuller
+Gertrude Ederle
+Duke Kahanamoku
+Eric Moussambani
+Inge de Bruijn
+Janet Evans
+Dawn Fraser
+Kosuke Kitajima

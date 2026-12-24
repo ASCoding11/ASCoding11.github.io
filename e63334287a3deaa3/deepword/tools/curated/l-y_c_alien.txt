@@ -1,0 +1,41 @@
+list: y_c_alien
+# Name an alien or a kind of alien from a movie, show, comic or game
+
+[said]
+E.T.
+Yoda
+Grogu
+--- 3
+Superman
+Chewbacca
+Stitch
+Jabba the Hutt
+Thanos
+Spock
+Groot
+--- 10
+Marvin the Martian
+Ewok
+Darth Maul
+Venom
+Supergirl
+Jar Jar Binks
+Klingon
+Martian
+The Doctor
+Mork
+Vulcan
+Gamora
+Dalek
+Little Green Men
+Wookiee
+Goku
+Megamind
+
+[gem]
+Zim
+The Great Gazoo
+Kang and Kodos
+Jawa
+Gonzo
+Oh

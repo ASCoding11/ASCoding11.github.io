@@ -1,0 +1,37 @@
+list: y_w_brave
+# Name a word that means BRAVE (or fair and just)
+
+[said]
+Courageous
+Bold
+Fearless
+--- 3
+Strong
+Heroic
+Daring
+Confident
+Tough
+Valiant
+Gutsy
+--- 10
+Fair
+Honest
+Just
+Noble
+Adventurous
+Determined
+Equal
+Gallant
+Gritty
+Unafraid
+Dauntless
+Honorable
+Mighty
+
+[gem]
+Lionhearted
+Intrepid
+Plucky
+Undaunted
+Stalwart
+Equitable

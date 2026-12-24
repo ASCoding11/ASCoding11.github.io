@@ -529,6 +529,13 @@ nell: Is that...?
 marlow: It was on a shelf in a crime scene. This isn't evidence. It's coffee.
   > Estaba en la repisa de una escena del crimen. Esto no es evidencia. Es café.
 [wait 1.8]
+{?tapelent} marlow: And your tape. I said I'd give it back. Let it run on after he stops.
+  > Y su cinta. Dije que la devolvía. Déjenla correr cuando él termine.
+{?tapelent} jonah: Why? What's he do?
+  > ¿Por qué? ¿Qué hace?
+{?tapelent} marlow: He never found the button. There's eleven minutes of him humming.
+  > Nunca encontró el botón. Hay once minutos de él tarareando.
+{?tapelent} [wait 2]
 {?all} nell: About your bill.
   > Sobre tu cuenta.
 {?all} jonah: How much is it?

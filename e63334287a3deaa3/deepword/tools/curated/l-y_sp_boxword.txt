@@ -1,0 +1,45 @@
+list: y_sp_boxword
+# Name a boxing word
+
+[said]
+punch
+ring
+gloves
+--- 3
+knockout
+jab
+uppercut
+hook
+fight
+round
+bell
+--- 10
+ropes
+heavyweight
+champion
+referee
+mouthguard
+left hook
+punching bag
+footwork
+boxer
+corner
+belt
+block
+cross
+bout
+dodge
+featherweight
+southpaw
+tko
+trainer
+sparring
+--- 30
+
+[gem]
+rope-a-dope
+bolo punch
+philly shell
+peek-a-boo
+cutman
+queensberry rules

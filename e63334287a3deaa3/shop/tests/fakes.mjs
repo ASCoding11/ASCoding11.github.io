@@ -50,7 +50,8 @@ export function fakeFirestore() {
       if (!f[parts[i]] || !f[parts[i]].mapValue) f[parts[i]] = { mapValue: { fields: {} } };
       f = f[parts[i]].mapValue.fields = f[parts[i]].mapValue.fields || {};
     }
-    f[parts[parts.length - 1]] = value;
+    // A field named in the mask but not in the document is removed, as Firestore does.
+    if (value === undefined) delete f[parts[parts.length - 1]]; else f[parts[parts.length - 1]] = value;
   }
   function getPath(fields, dotted) { let f = { mapValue: { fields } }; for (const p of dotted.split('.')) { f = f && f.mapValue && f.mapValue.fields && f.mapValue.fields[p]; } return f; }
   const api = {

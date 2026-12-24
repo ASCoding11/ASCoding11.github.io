@@ -43,6 +43,25 @@
       below: [0.016, 0.016, 0.02], cover: 0.1, storm: false, rain: 0.15, rainVol: 0.45,
       wet: 0.16, dust: 0.65, snow: 0, grime: 1, fade: 0.28, spec: 0.6, roomAmb: 0.1, ash: 0.6, wind: [1.4, 0, -0.8] }
   };
+  /* A light of its own for each mission (23 December 2026; four of the eight shared two nights before, and looked alike): made
+     from the moods above. A mission names one as `light` when Warzone reads its `mood` as well (Night Drop), else as `mood` */
+  const like = (k, o) => Object.assign({}, MOODS[k], o);
+  // mission 1: the storm, with more of the sky's own light in the shadows
+  MOODS.storm = like('night', { hemiSky: [0.13, 0.18, 0.3], hemiGnd: [0.04, 0.038, 0.036], hemiI: 1.0, fig: [0.21, 0.225, 0.265] });
+  // mission 3: a town on fire behind the yard. The low cloud is lit orange from below, smoke hangs in it, and no rain
+  MOODS.fire = like('clear', { sun: [-0.74, 0.24, -0.63], light: [1.0, 0.56, 0.28], lightI: 1.05, hemiSky: [0.26, 0.15, 0.11], hemiGnd: [0.07, 0.045, 0.032], hemiI: 1.0, fog: [0.105, 0.056, 0.036], fogD: 0.0125, env: 1.35,
+    zen: [0.03, 0.02, 0.022], hor: [0.2, 0.095, 0.05], cloudA: [0.034, 0.022, 0.02], cloudB: [0.42, 0.19, 0.09], rim: [0.9, 0.4, 0.16], halo: [0.7, 0.3, 0.1], disc: 0, fire: 2.6, band: [0.9, 0.34, 0.1], below: [0.012, 0.007, 0.005], fig: [0.4, 0.29, 0.2], cover: 0.16, ash: 1, dust: 0.75, wet: 0.2 });
+  // mission 5: the hour before sunrise over the sea. No moon and no hard shadows: a pale green east, mist off the water
+  MOODS.sea = like('clear', { sun: [0.8, 0.3, -0.5], light: [0.62, 0.86, 0.9], lightI: 0.85, hemiSky: [0.17, 0.27, 0.32], hemiGnd: [0.055, 0.065, 0.062], hemiI: 1.05, fog: [0.07, 0.104, 0.114], fogD: 0.0115, env: 1.3,
+    zen: [0.022, 0.045, 0.07], hor: [0.13, 0.19, 0.2], cloudA: [0.026, 0.042, 0.052], cloudB: [0.16, 0.23, 0.25], rim: [0.45, 0.7, 0.66], halo: [0.35, 0.55, 0.5], disc: 0, fire: 0.2, band: [0.36, 0.62, 0.5], below: [0.012, 0.018, 0.02], fig: [0.66, 0.76, 0.78], cover: 0.02, ash: 0.2 });
+  // mission 6: a grey morning, the cloud down on the roofs. Flat light, no sun, fog at the ends of the roads
+  MOODS.grey = like('dawn', { sun: [0.5, 0.62, -0.5], light: [0.86, 0.92, 1.0], lightI: 0.85, hemiSky: [0.36, 0.39, 0.42], hemiGnd: [0.11, 0.108, 0.1], hemiI: 1.15, fog: [0.21, 0.225, 0.235], fogD: 0.0165,
+    zen: [0.17, 0.185, 0.2], hor: [0.24, 0.255, 0.265], cloudA: [0.13, 0.142, 0.155], cloudB: [0.28, 0.3, 0.31], rim: [0.2, 0.22, 0.24], halo: [0.12, 0.13, 0.14], disc: 0, fire: 0.1, band: [0.03, 0.03, 0.03], below: [0.05, 0.053, 0.056], cover: 0.34, rain: 0.2, rainVol: 0.35, wet: 0.45 });
+  // mission 7: a full moon high in a clear sky. Silver on everything it reaches and hard shadows to keep to
+  MOODS.moon = like('clear', { sun: [0.46, 0.66, -0.6], light: [0.74, 0.84, 1.0], lightI: 1.75, hemiSky: [0.12, 0.17, 0.27], hemiGnd: [0.05, 0.054, 0.056], hemiI: 0.95, fog: [0.042, 0.058, 0.082], fogD: 0.0075, env: 1.4,
+    zen: [0.012, 0.022, 0.05], hor: [0.055, 0.08, 0.12], fire: 0, cover: -0.3, ash: 0.1, dust: 0.4 });
+  // mission 8: the snow, a little lighter
+  MOODS.blizzard = like('snow', { lightI: 0.95, hemiI: 0.9, exp: 1.05 });
   K.moonDir = new THREE.Vector3(); K.fogColor = new THREE.Color();
   const FRAG = `precision highp float; varying vec3 vDir; uniform vec3 uMoon; uniform float uTime; uniform float uFlash; uniform float uEnv;
     uniform vec3 uZen, uHor, uCloudA, uCloudB, uRim, uHalo, uBand, uBelow; uniform float uDisc, uFire, uCover;
@@ -70,7 +89,7 @@
       col = mix(col, uBelow, smoothstep(0.0, -0.06, d.y));
       gl_FragColor = vec4(col, 1.0); }`;
   K.init = (mood) => {
-    const S = MO.R.scene, Q = K.mood = MO.mood = MOODS[mood] || MOODS.night, v3 = (a) => ({ value: new THREE.Vector3(a[0], a[1], a[2]) });
+    const S = MO.R.scene, own = !MO.mp && MO.missions && MO.missions.current && MO.missions.current.light, Q = K.mood = MO.mood = MOODS[own || mood] || MOODS.night, v3 = (a) => ({ value: new THREE.Vector3(a[0], a[1], a[2]) });
     MO.shared.uFig.value.set(Q.fig[0], Q.fig[1], Q.fig[2]);      // the rim of light on figures (tex.js)
     // far: how many times more of it a man 24 m off or further gets on Low, tuned so that one 30 m away differs from what is
     // behind him by about 40 of 255 (tests/play.js --sight). A mission may say otherwise: The Crossroads, in daylight, has none

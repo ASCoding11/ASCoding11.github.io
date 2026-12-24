@@ -1,0 +1,55 @@
+list: y_lifen_b_blue
+# Name a brand or company with blue in its logo
+
+[said]
+Facebook
+Walmart
+Twitter
+--- 3
+Ford
+Pepsi
+Samsung
+IKEA
+Best Buy
+Dell
+HP
+--- 10
+Lowe's
+Google
+PayPal
+BMW
+Oreo
+Disney
+Intel
+Visa
+LinkedIn
+Skype
+Microsoft
+Zoom
+PlayStation
+Domino's
+American Express
+NASA
+Gap
+Chase
+Venmo
+Safari
+--- 30
+
+[lure]
+Oral-B
+Nerf
+Sonic
+Chevron
+Goodyear
+Culver's
+
+[gem]
+JetBlue
+Wonder Bread
+Ziploc
+Kraft
+Blue Bell
+Nivea
+Blockbuster
+GE

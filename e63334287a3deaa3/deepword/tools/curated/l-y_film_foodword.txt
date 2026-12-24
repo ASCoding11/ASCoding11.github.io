@@ -1,0 +1,32 @@
+list: y_film_foodword
+# Name a movie with something you can eat or drink in its title
+
+[said]
+Cloudy with a Chance of Meatballs
+Charlie and the Chocolate Factory
+James and the Giant Peach
+--- 3
+Good Burger
+Ratatouille
+The Peanuts Movie
+Honey, I Shrunk the Kids
+Chicken Run
+Chicken Little
+Willy Wonka & the Chocolate Factory
+--- 10
+Breakfast at Tiffany's
+Big Fish
+Chocolat
+Lemonade Mouth
+Fried Green Tomatoes
+The Breakfast Club
+The Nut Job
+The Apple Dumpling Gang
+Bean
+Mr. Bean's Holiday
+It's the Great Pumpkin, Charlie Brown
+
+[gem]
+Duck Soup
+Eat Drink Man Woman
+Babette's Feast

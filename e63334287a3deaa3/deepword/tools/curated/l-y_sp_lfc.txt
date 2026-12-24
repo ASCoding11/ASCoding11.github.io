@@ -1,0 +1,47 @@
+list: y_sp_lfc
+# Name a player who has played for Liverpool
+
+[said]
+Mohamed Salah
+Steven Gerrard
+Virgil van Dijk
+--- 3
+Sadio Mané
+Trent Alexander-Arnold
+Alisson Becker
+Luis Suárez
+Darwin Núñez
+Roberto Firmino
+Andrew Robertson
+--- 10
+Cody Gakpo
+Diogo Jota
+Fernando Torres
+Luis Díaz
+Jordan Henderson
+Florian Wirtz
+Alexander Isak
+Philippe Coutinho
+Dominik Szoboszlai
+Alexis Mac Allister
+Hugo Ekitike
+Peter Crouch
+James Milner
+Raheem Sterling
+Xabi Alonso
+Thiago Alcântara
+Jamie Carragher
+Kenny Dalglish
+Michael Owen
+Fabinho
+--- 30
+
+[gem]
+Ian Rush
+Robbie Fowler
+John Barnes
+Kevin Keegan
+Bruce Grobbelaar
+Sami Hyypiä
+Jerzy Dudek
+Divock Origi

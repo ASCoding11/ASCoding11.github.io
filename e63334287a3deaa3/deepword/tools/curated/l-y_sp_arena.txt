@@ -1,0 +1,47 @@
+list: y_sp_arena
+# Name an indoor arena in the United States or Canada
+
+[said]
+Madison Square Garden
+Crypto.com Arena
+Barclays Center
+--- 3
+TD Garden
+United Center
+Chase Center
+Kaseya Center
+American Airlines Center
+Scotiabank Arena
+Ball Arena
+--- 10
+Little Caesars Arena
+State Farm Arena
+T-Mobile Arena
+Footprint Center
+Toyota Center
+Moda Center
+Climate Pledge Arena
+Intuit Dome
+Rocket Arena
+Capital One Arena
+Wells Fargo Center
+Target Center
+Prudential Center
+Bridgestone Arena
+Smoothie King Center
+Paycom Center
+Fiserv Forum
+Golden 1 Center
+Kia Center
+Bell Centre
+--- 30
+
+[gem]
+Cameron Indoor Stadium
+Allen Fieldhouse
+Rupp Arena
+Oracle Arena
+The Forum
+Houston Astrodome
+Boardwalk Hall
+Hinkle Fieldhouse

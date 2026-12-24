@@ -1,0 +1,51 @@
+list: y_lf_attic
+# Name something you'd find in an attic
+
+[said]
+Boxes
+Spiders
+Christmas decorations
+--- 3
+Old clothes
+Dust
+Photos
+Toys
+Insulation
+Furniture
+Spider webs
+--- 10
+Mice
+Books
+Bats
+Christmas tree
+Halloween decorations
+Chest
+Ghost
+Wood
+Bugs
+Lamp
+Ladder
+Suitcases
+Storage bins
+Old electronics
+Raccoon
+Window
+Antiques
+Doll
+Mattress
+Baby clothes
+--- 30
+
+[lure]
+Ornaments
+Treasure
+Bird's nest
+Heirlooms
+Record player
+
+[gem]
+Wasp nest
+Dressmaker's dummy
+Rafters
+Wedding dress
+Love letters

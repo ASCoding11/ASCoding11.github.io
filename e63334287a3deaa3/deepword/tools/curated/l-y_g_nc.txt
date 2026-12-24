@@ -1,0 +1,36 @@
+list: y_g_nc
+# Name a city or town in North Carolina
+
+[said]
+Charlotte
+Raleigh
+Durham
+--- 3
+Greensboro
+Asheville
+Wilmington
+Chapel Hill
+Winston-Salem
+Fayetteville
+Cary
+--- 10
+High Point
+Boone
+Greenville
+Concord
+Kitty Hawk
+Hickory
+Gastonia
+Jacksonville
+Mooresville
+Huntersville
+Rocky Mount
+Cherokee
+Wake Forest
+
+[gem]
+Ocracoke
+Nags Head
+Blowing Rock
+Kill Devil Hills
+Bat Cave

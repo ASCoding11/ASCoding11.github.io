@@ -1,0 +1,27 @@
+prompt: 2809 | Name a holiday or special day with DAY in its name
+
+[said]
+Valentine's Day
+St. Patrick's Day
+Memorial Day
+--- 3
+Labor Day
+Mother's Day
+Father's Day
+Veterans Day
+Independence Day
+Earth Day
+Groundhog Day
+--- 10
+Christmas Day
+New Year's Day
+Thanksgiving Day
+Presidents' Day
+MLK Day
+
+[gem]
+International Men's Day
+Public Domain Day
+Ohi Day
+red wednesday
+kings day

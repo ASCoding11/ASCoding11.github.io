@@ -1,0 +1,37 @@
+list: y_s_ariana
+# Name an Ariana Grande song
+
+[said]
+Thank U, Next
+7 Rings
+Problem
+--- 3
+We Can't Be Friends (Wait for Your Love)
+No Tears Left to Cry
+Side to Side
+Into You
+Bang Bang
+Dangerous Woman
+Yes, And?
+--- 10
+Positions
+Break Free
+One Last Time
+Love Me Harder
+Santa Tell Me
+Rain on Me
+Stuck with U
+The Boy Is Mine
+Breathin
+Popular
+Defying Gravity
+Boyfriend
+Everyday
+
+[gem]
+The Way
+Put Your Hearts Up
+Focus
+Baby I
+Monopoly
+Right There

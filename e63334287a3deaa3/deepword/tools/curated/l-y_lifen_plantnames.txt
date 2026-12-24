@@ -1,0 +1,55 @@
+list: y_lifen_plantnames
+# Name a first name that comes from a flower, plant or tree (like Rose)
+
+[said]
+Lily
+Daisy
+Violet
+--- 3
+Jasmine
+Ivy
+Willow
+Iris
+Holly
+Poppy
+Hazel
+--- 10
+Olive
+Magnolia
+Heather
+Rosemary
+Dahlia
+Petunia
+Lavender
+Marigold
+Basil
+Sage
+Fern
+Juniper
+Aspen
+Rowan
+Flora
+Lilac
+Cherry
+Olivia
+Ginger
+Laurel
+--- 30
+
+[lure]
+Forrest
+Ash
+Clover
+Pansy
+Blossom
+Bud
+
+[gem]
+Azalea
+Zinnia
+Linnea
+Camellia
+Bryony
+Primrose
+Heath
+Yarrow

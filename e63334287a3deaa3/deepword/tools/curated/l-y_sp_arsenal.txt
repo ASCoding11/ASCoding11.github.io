@@ -1,0 +1,47 @@
+list: y_sp_arsenal
+# Name a player who has played for Arsenal
+
+[said]
+Bukayo Saka
+Thierry Henry
+Martin Ødegaard
+--- 3
+Declan Rice
+Gabriel Jesus
+Mesut Özil
+Gabriel Martinelli
+Kai Havertz
+Pierre-Emerick Aubameyang
+William Saliba
+--- 10
+Viktor Gyökeres
+Alexis Sánchez
+Aaron Ramsdale
+Robin van Persie
+Leandro Trossard
+Aaron Ramsey
+David Raya
+Alexandre Lacazette
+Dennis Bergkamp
+Jack Wilshere
+Emile Smith Rowe
+Jorginho
+Olivier Giroud
+Granit Xhaka
+Patrick Vieira
+Eberechi Eze
+Cesc Fàbregas
+Oleksandr Zinchenko
+Tony Adams
+Leah Williamson
+--- 30
+
+[gem]
+Ian Wright
+Nwankwo Kanu
+Freddie Ljungberg
+David Seaman
+Marc Overmars
+Liam Brady
+Jens Lehmann
+Kieran Tierney

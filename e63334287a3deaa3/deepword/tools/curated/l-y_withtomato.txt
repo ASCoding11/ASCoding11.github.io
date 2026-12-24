@@ -1,0 +1,39 @@
+list: y_withtomato
+# Name a food or dish made with tomatoes
+
+[said]
+ketchup
+pizza
+tomato soup
+--- 3
+spaghetti
+salsa
+salad
+marinara sauce
+lasagna
+blt
+pasta sauce
+--- 10
+bruschetta
+caprese salad
+tomato juice
+tomato sandwich
+pico de gallo
+chili
+sun dried tomatoes
+fried green tomatoes
+tomato paste
+burger
+tacos
+tomato basil soup
+ravioli
+sloppy joes
+guacamole
+gazpacho
+
+[gem]
+shakshuka
+pan con tomate
+panzanella
+cioppino
+tomato pie

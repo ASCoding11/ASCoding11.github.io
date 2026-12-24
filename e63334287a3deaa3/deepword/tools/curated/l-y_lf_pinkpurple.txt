@@ -1,0 +1,57 @@
+list: y_lf_pinkpurple
+# Name something pink or purple
+
+[said]
+Grape
+Pig
+Flamingo
+--- 3
+Flower
+Bubble gum
+Eggplant
+Cotton candy
+Barney
+Rose
+Barbie
+--- 10
+Plum
+Lavender
+Lipstick
+Patrick Star
+Tongue
+Peppa Pig
+Tutu
+Shirt
+Nail polish
+Strawberry milk
+Violet
+Grape soda
+Bow
+Amethyst
+Pink Panther
+Dress
+Kirby
+Eraser
+Crayon
+Strawberry ice cream
+--- 30
+
+[lure]
+Tulip
+Jigglypuff
+Piglet
+Acai
+Orchid
+Cherry blossom
+Thanos
+Cadbury wrapper
+
+[gem]
+Axolotl
+Ube
+Energizer Bunny
+Prince's suit
+Grimace
+Twitch logo
+Pepto-Bismol
+Naked mole rat

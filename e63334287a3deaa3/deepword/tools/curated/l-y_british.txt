@@ -1,0 +1,38 @@
+list: y_british
+# Name a British food or dish
+
+[said]
+fish and chips
+shepherd's pie
+bangers and mash
+--- 3
+tea
+crumpets
+scones
+full english breakfast
+beans on toast
+yorkshire pudding
+sunday roast
+--- 10
+cottage pie
+steak and kidney pie
+toad in the hole
+sticky toffee pudding
+biscuits
+english muffin
+chips
+trifle
+haggis
+roast beef
+beef wellington
+black pudding
+tea sandwiches
+sausage rolls
+victoria sponge
+
+[gem]
+stargazy pie
+eton mess
+parkin
+jellied eels
+bubble and squeak

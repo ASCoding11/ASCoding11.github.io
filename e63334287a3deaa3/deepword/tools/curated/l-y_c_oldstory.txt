@@ -1,0 +1,45 @@
+list: y_c_oldstory
+# Name a character from a play or an old story, like Romeo or Robin Hood
+
+[said]
+Romeo
+Juliet
+Robin Hood
+--- 3
+Hamlet
+King Arthur
+Peter Pan
+Macbeth
+Cinderella
+Captain Hook
+Little Red Riding Hood
+--- 10
+Snow White
+Dracula
+Merlin
+Alice
+Sherlock Holmes
+Hercules
+Frankenstein
+Rapunzel
+Ebenezer Scrooge
+Lancelot
+Puck
+Pinocchio
+Aladdin
+Lady Macbeth
+Tinker Bell
+Tiny Tim
+Tom Sawyer
+Goldilocks
+Oliver Twist
+Zorro
+--- 30
+
+[gem]
+Friar Tuck
+Ophelia
+Don Quixote
+Rip Van Winkle
+Scheherazade
+Bottom

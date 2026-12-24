@@ -1,0 +1,38 @@
+list: y_s_elvis
+# Name an Elvis Presley song
+
+[said]
+Jailhouse Rock
+Hound Dog
+Can't Help Falling in Love
+--- 3
+Blue Suede Shoes
+Heartbreak Hotel
+Blue Christmas
+Suspicious Minds
+All Shook Up
+Burning Love
+Love Me Tender
+--- 10
+A Little Less Conversation
+Viva Las Vegas
+Don't Be Cruel
+Return to Sender
+(Let Me Be Your) Teddy Bear
+Always on My Mind
+Devil in Disguise
+It's Now or Never
+Are You Lonesome Tonight?
+In the Ghetto
+Unchained Melody
+Blue Hawaii
+My Way
+That's All Right
+
+[gem]
+Good Luck Charm
+Bossa Nova Baby
+Mystery Train
+Rock-a-Hula Baby
+Little Sister
+Kentucky Rain

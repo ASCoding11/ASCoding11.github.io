@@ -1,0 +1,47 @@
+list: y_sp_raceword
+# Name a car-racing word
+
+[said]
+pit stop
+checkered flag
+lap
+--- 3
+track
+tire
+helmet
+driver
+engine
+finish line
+crash
+--- 10
+nascar
+speed
+formula 1
+pit crew
+gas
+flag
+steering wheel
+turbo
+drift
+win
+brake
+start line
+pole position
+car
+yellow flag
+gear
+spoiler
+seat belt
+burnout
+pace car
+--- 30
+
+[gem]
+chicane
+slipstream
+apex
+hairpin
+paddock
+brickyard
+oversteer
+drs

@@ -1,0 +1,45 @@
+list: y_sp_skater
+# Name a famous figure skater
+
+[said]
+Tara Lipinski
+Michelle Kwan
+Nathan Chen
+--- 3
+Johnny Weir
+Adam Rippon
+Scott Hamilton
+Ilia Malinin
+Kristi Yamaguchi
+Yuzuru Hanyu
+Yuna Kim
+--- 10
+Nancy Kerrigan
+Sasha Cohen
+Dorothy Hamill
+Gracie Gold
+Evan Lysacek
+Brian Boitano
+Alysa Liu
+Karen Chen
+Sonja Henie
+Meryl Davis
+Charlie White
+Tessa Virtue
+Scott Moir
+Mirai Nagasu
+Amber Glenn
+Peggy Fleming
+Elvis Stojko
+Alina Zagitova
+Madison Chock
+
+[gem]
+Surya Bonaly
+Katarina Witt
+Jayne Torvill
+Christopher Dean
+Debi Thomas
+Mao Asada
+Kurt Browning
+Philippe Candeloro

@@ -1,0 +1,46 @@
+list: y_sp_soc_italy
+# Name a soccer player from Italy
+
+[said]
+Gianluigi Buffon
+Andrea Pirlo
+Gianluigi Donnarumma
+--- 3
+Mario Balotelli
+Francesco Totti
+Giorgio Chiellini
+Paolo Maldini
+Federico Chiesa
+Leonardo Bonucci
+Marco Verratti
+--- 10
+Ciro Immobile
+Nicolò Barella
+Alessandro Del Piero
+Jorginho
+Roberto Baggio
+Lorenzo Insigne
+Fabio Cannavaro
+Federico Dimarco
+Riccardo Calafiori
+Alessandro Bastoni
+Moise Kean
+Sandro Tonali
+Filippo Inzaghi
+Gennaro Gattuso
+Daniele De Rossi
+Giacomo Raspadori
+Manuel Locatelli
+Mateo Retegui
+Giuseppe Rossi
+Antonio Cassano
+--- 30
+
+[gem]
+Dino Zoff
+Paolo Rossi
+Franco Baresi
+Giuseppe Meazza
+Gigi Riva
+Salvatore Schillaci
+Gianfranco Zola

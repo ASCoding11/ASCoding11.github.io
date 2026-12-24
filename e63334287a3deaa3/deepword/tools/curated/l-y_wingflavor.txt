@@ -1,0 +1,46 @@
+list: y_wingflavor
+# Name a flavor of chicken wings
+
+[said]
+buffalo
+bbq
+honey bbq
+--- 3
+lemon pepper
+garlic parmesan
+hot
+mild
+spicy
+honey mustard
+teriyaki
+--- 10
+honey
+garlic
+mango habanero
+plain
+ranch
+sweet chili
+medium
+honey garlic
+cajun
+sriracha
+louisiana rub
+sweet and spicy
+jerk
+bbq rub
+asian zing
+hawaiian
+dry rub
+blazin
+atomic
+korean bbq
+--- 30
+
+[gem]
+old bay
+salt and vinegar
+carolina reaper
+chipotle
+white bbq
+gochujang
+nashville hot

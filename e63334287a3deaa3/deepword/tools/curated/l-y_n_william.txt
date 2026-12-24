@@ -1,0 +1,40 @@
+list: y_n_william
+# Name a famous person called William, Will, Bill or Billy
+
+[said]
+Will Smith
+William Shakespeare
+Bill Gates
+--- 3
+Bill Clinton
+Prince William
+Billie Eilish
+Will Ferrell
+Bill Murray
+Billy Joel
+Bill Nye
+--- 10
+Willie Nelson
+Bill Belichick
+Willie Mays
+Bill Russell
+William Henry Harrison
+Billy Ray Cyrus
+Billy Idol
+Billie Jean King
+Billie Holiday
+Bill Hader
+Will Poulter
+William Clark
+William McKinley
+William Howard Taft
+Billy Crystal
+William the Conqueror
+Bill Withers
+
+[gem]
+William Wordsworth
+William Penn
+William Wallace
+William Blake
+Bill Watterson

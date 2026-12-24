@@ -1,0 +1,57 @@
+list: y_lf_drinkfrom
+# Name something you drink out of
+
+[said]
+Cup
+Glass
+Water bottle
+--- 3
+Mug
+Can
+Straw
+Bowl
+Thermos
+Water fountain
+Juice box
+--- 10
+Hose
+Carton
+Wine glass
+Hands
+Pitcher
+Teacup
+Sippy cup
+Faucet
+Stanley cup
+Baby bottle
+Red Solo cup
+Hydro Flask
+Styrofoam cup
+Canteen
+Goblet
+Paper cup
+Coconut
+Plastic cup
+Shot glass
+Pouch
+--- 30
+
+[lure]
+Flask
+Champagne glass
+Martini glass
+River
+Travel mug
+To-go cup
+Milkshake glass
+Fishbowl
+
+[gem]
+Camelbak
+Ladle
+The Holy Grail
+The Stanley Cup trophy
+A boot-shaped glass
+Pineapple
+Hollowed-out gourd
+Crazy straw

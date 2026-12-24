@@ -1,0 +1,39 @@
+list: y_g_md
+# Name a city or town in Maryland, Delaware or West Virginia
+
+[said]
+Baltimore
+Annapolis
+Dover
+--- 3
+Wilmington
+Charleston
+Morgantown
+Bethesda
+Ocean City
+Rockville
+Silver Spring
+--- 10
+Frederick
+Rehoboth Beach
+Newark
+Columbia
+Huntington
+Harpers Ferry
+College Park
+Germantown
+Gaithersburg
+Hagerstown
+Salisbury
+Wheeling
+Towson
+Parkersburg
+Bowie
+Laurel
+
+[gem]
+Accident
+Chevy Chase
+Berkeley Springs
+Havre de Grace
+Lewes
