@@ -10,7 +10,7 @@ function Page(ctx) {
   var ask = function (url, f) { var res = null, r = { request: function () { return { url: function () { return url; } }; }, abort: function () { f({ abort: 1 }); }, continue: function () { f({}); }, fallback: function () { f({}); }, fulfill: function (q) { f({ fulfill: q }); } }, m = routes.concat(ctx.routes).filter(function (x) { return x[0].test(url); })[0]; if (!m) return false; m[1](r); return true; };
   var c = { touch: !!o.hasTouch, fake: Q.get('gl') !== 'real', local: ctx.local, session: {}, get init() { return ctx.init; }, emit: function (t, v) { (on[t] || []).forEach(function (f) { f(v); }); }, routeNow: function (url) { var a = null; ask(url, function (x) { a = x; }); return a; }, route: function (url) { if (!routes.concat(ctx.routes).some(function (x) { return x[0].test(url); })) return null; return new Promise(function (r) { ask(url, r); }); } }; CT.push(c);
   var f = c.f = document.createElement('iframe'); f.width = vp.width; f.height = vp.height; var W = function () { return f.contentWindow; }, D = function () { return W().document; };
-  P.c = c; P.context = function () { return ctx; }; P.setDefaultTimeout = function () {}; P.on = function (t, g) { (on[t] = on[t] || []).push(g); }; P.url = function () { return W().location.href; };
+  P.addInitScript = ctx.addInitScript; P.c = c; P.context = function () { return ctx; }; P.setDefaultTimeout = function () {}; P.on = function (t, g) { (on[t] = on[t] || []).push(g); }; P.url = function () { return W().location.href; };
   P.goto = async function (u) { var l = new Promise(function (r) { f.addEventListener('load', r, { once: true }); }); f.src = u; if (!f.isConnected) document.body.appendChild(f); await l; };
   P.reload = async function () { var l = new Promise(function (r) { f.addEventListener('load', r, { once: true }); }); W().location.reload(); await l; };
   P.evaluate = async function (fn, arg) { var w = W(); w.__arg = arg === undefined ? undefined : w.JSON.parse(JSON.stringify(arg)); var v = w.eval(typeof fn === 'function' ? '(' + String(fn) + ')' : fn); if (typeof v === 'function') v = v(w.__arg); return enc(await v); };
@@ -31,7 +31,7 @@ var browser = { newContext: async function (o) { var x = { o: o || {}, local: {}
 var get = function (p) { var x = new XMLHttpRequest(); x.open('GET', p, false); x.send(); if (x.status !== 200) throw new Error('no ' + p); return x.responseText; };
 var FS = { readFileSync: get, readdirSync: function () { return MISSIONS; }, existsSync: function () { return true; } }, VM = { runInNewContext: function (code, box) { if (!box.window) box.window = box; var k = Object.keys(box); return new Function('box', 'with (box) { ' + code + '\n}')(box); } };
 var req = function (n) { return { playwright: { chromium: { launch: async function () { return browser; } } }, fs: FS, vm: VM, buffer: { Buffer: {} }, path: { join: function () { return [].join.call(arguments, '/'); } }, './pilot.js': {} }[n]; };
-var pilotDone = null, AF = Object.getPrototypeOf(async function () {}).constructor, DIR = '/e63334287a3deaa3/ironwing/tests';
+addEventListener('unhandledrejection', function (e) { log('UNHANDLED', String(e.reason)); }); var pilotDone = null, AF = Object.getPrototypeOf(async function () {}).constructor, DIR = '/e63334287a3deaa3/ironwing/tests';
 (async function () {
   var names = (Q.get('p') || '').split(',');
   if (Q.get('wait')) { log('press the page'); await new Promise(function (r) { addEventListener('click', r, { once: true }); }); }
