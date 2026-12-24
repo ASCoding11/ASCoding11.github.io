@@ -551,7 +551,7 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     - crew1–crew3 each add one more helper to every opened role, and 35% to every job, sale and building.
     - auto collects the register by itself, +40%.
     - speed makes staff and the parts works 50% faster and halves slacking, +40%.
-    - vip makes 1 customer in 5 a VIP who pays 2.5x (gold tag), +20%, and puts a gold VIP tag and plate on the
+    - vip makes 1 customer in 5 a VIP who pays 2.5x (gold tag), +40%, and puts a gold VIP tag and plate on the
       player.
     - The percentages (`D.PERK`) are there because late on most income comes from the divisions, which crew, speed
       and customers don't touch: without them those passes did nothing after day 2.

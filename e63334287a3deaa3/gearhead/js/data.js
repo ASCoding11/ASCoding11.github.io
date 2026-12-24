@@ -226,7 +226,7 @@
   // The passes that do something other than double: each also adds a flat part to every job and sale, because faster work or
   // more hands stop mattering once the divisions earn most of the money (measured in shop/PRICING.md). hands: each Extra Hands.
   // auto: Auto-Collect; with 1.5 or more, every pass together mostly finishes the game in under 1.7 days.
-  D.PERK = { auto: 1.4, speed: 1.4, vip: 1.2, hands: 1.35 };
+  D.PERK = { auto: 1.4, speed: 1.4, vip: 1.4, hands: 1.35 };
   // The foreman has a pot of his own (S.auto.pot): once you have told him how much (core.foreAsk), that share of what the shop puts in the
   // register goes into it, here and while you are away, until it holds what he is saving for: the cheapest upgrade or training. He looks
   // every `every` seconds and pays from the pot only. Your cash, and all you earn with your own hands, he never touches.

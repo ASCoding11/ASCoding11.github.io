@@ -79,14 +79,14 @@
       { id: 'auto', name: 'Auto-Run', rbx: 299, ico: 'auto', desc: 'Every shaft, the lift and the minecart run themselves, no managers needed. Nobody slacks off or stops for coffee, and every sale pays 60% more.' },
       { id: 'speed', name: 'Faster Crews', rbx: 199, ico: 'speed', desc: 'Miners, the lift and the minecart move 50% faster.' },
       { id: 'storage', name: 'Deep Bins', rbx: 149, ico: 'box', desc: 'Every shaft’s crate, the ore pile and the minecart hold twice as much, and every sale pays 20% more.' },
-      { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' },
+      { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 10 hours instead of 3, and every sale pays 25% more.' },
       { id: 'lift', name: 'Express Lift', rbx: 149, ico: 'lift', desc: 'The lift carries twice as much, in a gold-trimmed cage, and every sale pays 20% more.' }
     ],
     gearhead: [
       { id: 'x2', name: '2x Profits', rbx: 449, ico: 'x2', desc: 'Every job and every sale pays double, for good.' },
       { id: 'auto', name: 'Auto-Collect', rbx: 299, ico: 'auto', desc: 'Pay goes straight into your cash, with no register to empty, and every job, sale and building pays 40% more.' },
       { id: 'speed', name: 'Turbo Crew', rbx: 199, ico: 'speed', desc: 'Your whole crew and the parts works run 50% faster, nobody slacks off as often, and every job, sale and building pays 40% more.' },
-      { id: 'vip', name: 'VIP', rbx: 199, ico: 'crown', desc: 'VIP customers with bigger jobs start to visit, you get a gold VIP tag, and every job, sale and building pays 20% more.' },
+      { id: 'vip', name: 'VIP', rbx: 199, ico: 'crown', desc: 'One customer in five is a VIP who pays 2.5 times as much, you get a gold VIP tag, and every job, sale and building pays 40% more.' },
       { id: 'offline', name: 'Idle Pro', rbx: 399, ico: 'moon', desc: 'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.' }
     ]
   };
@@ -126,14 +126,16 @@
   // too (every tycoon's away pay counts them, so a game that stops doing that must change this text and tycoon-ads.js). Idle
   // Pro: the away rate the player has now (core.offlineEff(), which upgrades can have raised past 50% in Idle Garage
   // Tycoon) and the hours they have now (core.offlineCap(), which Star Powers raise in Idle Mine Tycoon).
+  var PRO = { motherlode: { h: 7, pay: 25 }, other: { h: 3 } };   // Idle Pro: the hours it adds, and what every sale pays more (D.OFFLINE, D.PERK.pro)
   function textOf(it, own) {
     if (it.boost) return L(G.game === 'gearhead' ? 'Every job and every sale pays double for {t}.' : 'Every sale pays double for {t}.', { t: L(it.boost[1] < 3600 ? it.boost[1] / 60 + ' minutes' : it.boost[1] / 3600 + ' hours') }) +
       (it.boost[1] > 600 ? ' ' + L('Stacks with 2x Profits.') : '') + ' ' + L('It keeps counting down while you are away.');
     if (it.id === 'offline' && G.core.offlineEff && G.core.offlineCap) try {
       var p = Math.round(G.core.offlineEff() * 100), h = Math.round(G.core.offlineCap() / 360) / 10;
       if (!(p > 0 && h > 0)) return L(it.desc);
-      if (own) return L('Away earnings at the full 100%, for up to {h} hours.', { h: h });
-      return L(p < 100 ? 'Away earnings at 100% instead of {p}%, for up to {h} hours instead of {g}.' : 'Away earnings at the full 100%, for up to {h} hours instead of {g}.', { p: p, h: h + 3, g: h });
+      var P = PRO[G.game] || PRO.other, more = P.pay ? ' ' + L('Every sale pays {p}% more too.', { p: P.pay }) : '';
+      if (own) return L('Away earnings at the full 100%, for up to {h} hours.', { h: h }) + more;
+      return L(p < 100 ? 'Away earnings at 100% instead of {p}%, for up to {h} hours instead of {g}.' : 'Away earnings at the full 100%, for up to {h} hours instead of {g}.', { p: p, h: h + P.h, g: h }) + more;
     } catch (e) {}
     return L(it.desc);
   }
@@ -724,10 +726,11 @@
     'Every helper and machine works 50% faster, and trees grow back 50% faster.': 'Cada ayudante y máquina trabaja un 50% más rápido, y los árboles vuelven a crecer un 50% más rápido.',
     'Miners, the lift and the minecart move 50% faster.': 'Los mineros, el ascensor y la vagoneta van un 50% más rápido.', 'Your whole crew and the parts works run 50% faster, nobody slacks off as often, and every job, sale and building pays 40% more.': 'Todo tu equipo y la fábrica de piezas van un 50% más rápido, nadie flojea tan seguido y cada trabajo, venta y edificio paga un 40% más.',
     'You, your helpers and every pile hold twice as much, and everything sells for 20% more.': 'Tú, tus ayudantes y cada pila guardan el doble, y todo se vende un 20% más caro.', 'Every shaft’s crate, the ore pile and the minecart hold twice as much, and every sale pays 20% more.': 'El cajón de cada pozo, el montón de mineral y la vagoneta llevan el doble, y cada venta paga un 20% más.',
+    'Away earnings at 100% instead of 50%, for up to 10 hours instead of 3, and every sale pays 25% more.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 10 horas en vez de 3, y cada venta paga un 25% más.', 'Every sale pays {p}% more too.': 'Además, cada venta paga un {p}% más.',
     'Away earnings at 100% instead of 50%, for up to 6 hours instead of 3.': 'Ganancias mientras no estás al 100% en vez del 50%, hasta 6 horas en vez de 3.',
     'You and your lumberjacks chop twice as hard, and every 4th tree falls golden: its logs sell for double.': 'Tú y tus leñadores talan el doble de fuerte, y uno de cada 4 árboles cae dorado: sus troncos se venden al doble.',
     'The lift carries twice as much, in a gold-trimmed cage, and every sale pays 20% more.': 'El ascensor lleva el doble, en una jaula con detalles dorados, y cada venta paga un 20% más.',
-    'VIP customers with bigger jobs start to visit, you get a gold VIP tag, and every job, sale and building pays 20% more.': 'Empiezan a venir clientes VIP con trabajos más grandes, recibes una placa VIP dorada y cada trabajo, venta y edificio paga un 20% más.',
+    'One customer in five is a VIP who pays 2.5 times as much, you get a gold VIP tag, and every job, sale and building pays 40% more.': 'Uno de cada cinco clientes es VIP y paga 2.5 veces lo normal, recibes una placa VIP dorada y cada trabajo, venta y edificio paga un 40% más.',
     '15 minutes of your income, now.': '15 minutos de tus ingresos, ya.', 'An hour of your income, now.': 'Una hora de tus ingresos, ya.',
     'Four hours of your income, now. The best value.': 'Cuatro horas de tus ingresos, ya. El mejor precio.',
     'Every sale pays double for {t}.': 'Cada venta paga el doble por {t}.', 'Every job and every sale pays double for {t}.': 'Cada trabajo y cada venta pagan el doble por {t}.',

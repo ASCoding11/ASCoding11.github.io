@@ -201,7 +201,7 @@ old mine and shaft prices (`oldRun` 1, `old`/`oldG` in `D.MINES`) until it cashe
 only Prism Deep dearer, to keep the long game as long after `D.FULL_ALL` and longer job prizes; a run begun under
 `bal: 2` keeps its prices the same way (`oldRun` 2, `mid`/`midG`). The old 3D save `motherlode:v1` is not read.
 
-**Away:** `Tycoon.away` with a 3 h cap at 50% (Idle Pro: 6 h at 100%), paid only from what the managed parts make (a
+**Away:** `Tycoon.away` with a 3 h cap at 50% (Idle Pro: 10 h at 100%, and 25% more on every sale, `D.PERK.pro`; the hours its text names are `PRO` in `tycoon-shop.js`), paid only from what the managed parts make (a
 mine with no lift operator or minecart driver earns nothing; everything with Auto-Run), once, with a welcome-back
 card that says how long was counted ("3 h max", more with Night Shift), counts up and showers coins on Collect (the
 big button, with the ad under it and quiet). A 2x boost keeps running while the player is away: it doubles the part

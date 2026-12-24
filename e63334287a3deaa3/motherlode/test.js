@@ -136,7 +136,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   const v = fresh(); v.S.cash = 1e9; v.hire(0, 'shaft', 0); v.hire(0, 'lift'); v.S.lastSeen = now - 3600e3; ok(v.offline(now).cash === 0, 'without a minecart driver nothing sells while away');
   const w = fresh(); w.S.cash = 1e9; w.hire(0, 'shaft', 0); w.hire(0, 'yard'); w.S.lastSeen = now - 3600e3; ok(w.offline(now).cash === 0, 'without a lift operator nothing sells while away');
   const p = fresh(); p.setPerks({ offline: true }); crew(p); p.S.lastSeen = now - 100 * 3600e3;
-  const pa = p.offline(now); ok(near(pa.sec, 6 * 3600) && pa.cap === 6 * 3600 && near(pa.cash, p.idleRate() * 6 * 3600, 1e-6), 'Idle Pro: 100% for up to 6 hours');
+  const pa = p.offline(now); ok(near(pa.sec, 10 * 3600) && pa.cap === 10 * 3600 && near(pa.cash, p.idleRate() * 10 * 3600, 1e-6), 'Idle Pro: 100% for up to 10 hours');
   const ar = fresh(); ar.setPerks({ auto: true }); ar.S.lastSeen = now - 3600e3; ok(ar.offline(now).cash > 0, 'Auto-Run earns while away without managers');
 }
 
@@ -743,7 +743,8 @@ function longGame(perks, seed, days) {
   const at = read('js/game.js').split('var shopCore = {')[1] || '', body = at.slice(0, at.indexOf('\n  window.Motherlode')), names = Object.keys(asked);
   const gone = names.filter(n => !new RegExp('(^|[\\s,{])(' + n + ':|get ' + n + '\\()').test(body));
   ok(names.length >= 8 && !gone.length, 'the shop and the ads find all they ask for' + (gone.length ? ', not: ' + gone.join(', ') : ''));
-  const c = fresh(), h = () => c.offlineCap() / 3600, was = h(); c.setPerks({ offline: true }); ok(near(h() - was, 3), 'Idle Pro adds the 3 hours its text says (' + (h() - was) + ')');
+  const c = fresh(), h = () => c.offlineCap() / 3600, was = h(); c.setPerks({ offline: true }); ok(near(h() - was, 7), 'Idle Pro adds the 7 hours its text says (' + (h() - was) + ')');
+  { const a = fresh(), b = fresh(); [a, b].forEach(x => { x.S.cash = 1e9; x.hire(0, 'shaft', 0); x.hire(0, 'lift'); x.hire(0, 'yard'); }); b.setPerks({ offline: true }); const q = b.idleRate() / a.idleRate(); ok(near(q, 1.25, 1e-6) && D.PERK.pro === 1.25, 'and every sale pays 25% more (' + q + ')'); }
 }
 
 // ---- the "Too slow!" sign points at the part that is really too slow

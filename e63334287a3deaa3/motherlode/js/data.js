@@ -151,7 +151,7 @@
   // Toasts on screen: one at a time, each this many seconds; at most `queue` wait, and one waiting longer than `stale`
   // seconds is dropped (so a burst of trophies doesn't fill the sky).
   D.TOAST = { sec: 2.2, queue: 3, stale: 6 };
-  D.OFFLINE = { eff: 0.5, cap: 3 * 3600, perkCap: 6 * 3600 };   // away: 50% for up to 3 h; Idle Pro: 100% for up to 6 h
+  D.OFFLINE = { eff: 0.5, cap: 3 * 3600, perkCap: 10 * 3600 };   // away: 50% for up to 3 h; Idle Pro: 100% for up to 10 h (a whole night)
   // STARS (prestige). A company whose mines have earned E dollars in all, over every run, is worth
   // floor(k * ((E / unit)^pow - 1)) Stars; cashing in hands over the ones it doesn't hold yet (at least `min`) and
   // starts the mines again. Each Star is +10% income for good. pow is small on purpose: with twice the income a run
@@ -162,7 +162,7 @@
   D.STAR = { unit: 1e5, k: 10, pow: 0.066, bonus: 0.1, min: 3, old: { unit: 1e5, k: 10, pow: 0.1 } };
   D.BAL = 3;                                       // which price list a save was made with (core.js sanitize, oldRun)
   // What the shop's passes add to every sale past their name: Auto-Run, Express Lift, Deep Bins, each Extra Hands.
-  D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, hands: 1.15 };
+  D.PERK = { auto: 1.6, lift: 1.2, bins: 1.2, pro: 1.25, hands: 1.15 };
   // THE GOLDEN HEADFRAME: opens once every mine is open, one floor at a time, each +`per` on every sale for good. Never full.
   D.TOWER = { per: 0.1, c0: 5e52, g: 1.25, max: 999 };
   D.TROPHY = 0.02;                                 // each trophy: +2% income for good

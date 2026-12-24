@@ -547,6 +547,7 @@ test('perks: speed reaches the foreman too: he buys and wakes people 50% faster'
   const a = buys({}), b = buys({ speed: true }); assert.ok(b > a * 1.35 && b < a * 1.65, a + ' then ' + b);
 });
 test('perks: VIP customers (about 1 in 5) pay more', () => {
+  { const c = mk(), a = c.saleMult(); c.setPerks({ vip: true }); near(c.saleMult() / a, 1.4); near(c.payMult(true) / c.payMult(false), 2.5); }
   const c = mk(); c.setPerks({ vip: true }); c.S.cash = 1e6; buildAll(c, 'parking');
   run(c, 600);
   assert.ok(c.payMult(true) > c.payMult(false) * 2);
