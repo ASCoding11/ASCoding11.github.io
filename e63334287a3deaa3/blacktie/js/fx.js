@@ -516,12 +516,14 @@
         r: g * 1.04, g: g, b: g * 0.97, a0: 0.3 + 0.45 * k, hold: 0.25, drag: 0.7, grav: -0.35, fadeIn: 0.12, spin: rnd(-0.6, 0.6) });
     }
     if (!fire) return;
-    // the flames, over the engine first, all over it once it has gone up, streaming back when it moves; a glow at their feet, and sparks off them
+    // the flames, over the engine first, all over it once it has gone up; a glow at their feet, and sparks off them. While it is driven they stay
+    // low and in front of the windscreen, however fast it goes: nobody sits in the fire, and the road can be seen
+    var used = !v.burnt && !v.fly && (v.driver || v.crew) && sp > 2, back = used ? Math.min(0.34, 1.5 / sp) : 0.34;
     v._flm = (v._flm || 0) + dt * q * B * (v.burnt ? 16 + 26 * fire : 30);
     while (v._flm >= 1) {
-      v._flm--; var on = v.burnt, w = on ? 0.55 + 0.6 * fire : 0.85, ux = WIND.x + rnd(-0.3, 0.3) - vx * 0.34, uy = rnd(1.5, 2.9), uz = WIND.z + rnd(-0.3, 0.3) - vz * 0.34, big = Math.random(), fl = big < 0.2 ? null : 1;
+      v._flm--; var on = v.burnt, w = on ? 0.55 + 0.6 * fire : used ? 0.56 : 0.85, ux = WIND.x + rnd(-0.3, 0.3) - vx * back, uy = used ? rnd(0.8, 1.7) : rnd(1.5, 2.9), uz = WIND.z + rnd(-0.3, 0.3) - vz * back, big = Math.random(), fl = big < 0.2 ? null : 1;
       var fall = v.fly ? v.fly.y * 0.72 : 0, o = { vx: vx + ux, vy: uy + fall, vz: vz + uz, max: rnd(0.34, 0.66), tile: fl ? (big < 0.6 ? 4 : 5) : 0, stretch: fl ? rnd(1.25, 1.75) : 1, rot: tip(ux, uy - fall * 0.4, uz) + rnd(-0.22, 0.22), spin: rnd(-0.6, 0.6), drag: 0.5, grav: -1.4, size0: 0.42 * w * B2, size1: rnd(0.95, 1.6) * w * (fl ? 1 : 1.3) * B2, grow: 0.16, r: fl ? 4.2 : 1.5, g: fl ? 1.62 : 0.5, b: fl ? 0.36 : 0.1, a0: fl ? 0.95 : 0.4, a1: 0, hold: 0.35 };
-      var lx = rnd(-0.6, 0.6), lz = on ? rnd(-L * 0.4, L * 0.4) : L * rnd(0.18, 0.42); o.x = P.x + lx * c + lz * s; o.y = P.y + h * (on ? rnd(0.45, 0.95) : rnd(0.58, 0.72)) + 0.12; o.z = P.z - lx * s + lz * c; emit(F.add, o);
+      var lx = rnd(-0.6, 0.6), lz = on ? rnd(-L * 0.4, L * 0.4) : L * (used ? rnd(0.26, 0.44) : rnd(0.18, 0.42)); o.x = P.x + lx * c + lz * s; o.y = P.y + h * (on ? rnd(0.45, 0.95) : rnd(0.58, 0.72)) + 0.12; o.z = P.z - lx * s + lz * c; emit(F.add, o);
       if (Math.random() < 0.16) emit(F.add, { x: P.x + rnd(-0.6, 0.6), y: P.y + h * 0.8, z: P.z + rnd(-0.6, 0.6), vx: vx * 0.6 + rnd(-1, 1), vy: rnd(1.5, 4), vz: vz * 0.6 + rnd(-1, 1), max: rnd(0.6, 1.5), size0: 0.045, size1: 0.015, r: 6, g: 2.4, b: 0.5, a0: 1, a1: 0, grav: -0.4, drag: 0.7 });
     }
     // and their light on whatever is round it (the nearest fire only: there are two such lights for everything)
