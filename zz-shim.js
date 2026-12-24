@@ -1,7 +1,7 @@
 // TEMPORARY, for one branch preview only (never merged): stands between a page of the game and zz-run.html
 (function () {
   var C = window.parent !== window && window.parent.__CTX && window.parent.__CTX(window); if (!C) return;
-  var store = function (o) { return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }, setItem: function (k, v) { o[k] = String(v); }, removeItem: function (k) { delete o[k]; }, clear: function () { for (var k in o) delete o[k]; }, key: function (i) { return Object.keys(o)[i] || null; }, get length() { return Object.keys(o).length; } }; };
+  var store = function (o) { return new Proxy({ getItem: function (k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }, setItem: function (k, v) { o[k] = String(v); }, removeItem: function (k) { delete o[k]; }, clear: function () { for (var k in o) delete o[k]; }, key: function (i) { return Object.keys(o)[i] || null; }, get length() { return Object.keys(o).length; } }, { get: function (t, k) { return k in t ? t[k] : typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined; }, set: function (t, k, v) { o[k] = String(v); return true; } }); };
   Object.defineProperty(window, 'localStorage', { configurable: true, value: store(C.local) }); Object.defineProperty(window, 'sessionStorage', { configurable: true, value: store(C.session) }); C.session['blacktie:preview'] = '1';
   Object.defineProperty(navigator, 'webdriver', { configurable: true, get: function () { return true; } });
   Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, get: function () { return C.touch ? 5 : 0; } }); if (C.touch) window.ontouchstart = null;
