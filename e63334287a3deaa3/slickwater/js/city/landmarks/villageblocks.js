@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, G0 = { plain: true };
-  var C = { red: ['brick', '#7d5548'], deep: ['brick', '#624037'], orange: ['brick', '#946653'], tan: ['brickbuff', '#8f7d64'], buff: ['brickbuff', '#a5967a'], brown: ['brick', '#5c4a40'], white: ['brickbuff', '#bdbab0'], grey: ['brickbuff', '#8a8a86'], lime: ['stone', '#b3a994'], cream: ['stucco', '#bcb094'] };
+  var C = { red: ['brick', '#7d5548'], deep: ['brick', '#624037'], orange: ['brick', '#946653'], tan: ['brickbuff', '#8f7d64'], buff: ['brickbuff', '#a5967a'], brown: ['brick', '#5c4a40'], fawn: ['brick', '#76614e'], white: ['brickbuff', '#bdbab0'], grey: ['brickbuff', '#8a8a86'], lime: ['stone', '#b3a994'], cream: ['stucco', '#bcb094'] };
   Object.keys(C).forEach(function (c) {
     var n = 'ab' + c, f = /white|grey|lime|cream/.test(c) ? '#3b3f40' : '#c9c5b8';
     S(n + 'S', { kind: 1, bay: 2.3, fh: 3, w: 1.08, h: 1.72, sill: 0.8, px: 1, py: 2, fr: 0.05, dep: 0.17, tex: C[c][0], wall: C[c][1], mu: f, bl: 0.55, lit: 0.9, e: 0.4, rough: 0.88 });
