@@ -24,7 +24,7 @@
  */
 (function () {
   'use strict';
-  var T = THREE, R = RP.R, M = RP.M, X = RP.Rooms = { all: {}, here: null, list: [] }, DIR = 'assets/rooms/', VERSION = 1, FLOOR = 0.15;
+  var T = THREE, R = RP.R, M = RP.M, X = RP.Rooms = { all: {}, here: null, list: [] }, DIR = 'assets/rooms/', VERSION = 2, FLOOR = 0.15;
   var NEAR = 100, FAR = 150;          // m from its door: where a room comes in and where it goes
   var VX = 72, VY = 24, VZ = 72;      // the light grid's texture: three of these on top of each other
   X.K = { lamp: 0.85, day: 8 };     // how bright the lamps and the daylight are against the city's sun (at the usual exposure)

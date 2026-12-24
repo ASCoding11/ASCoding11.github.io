@@ -67,6 +67,9 @@
   F.word = function (s) {
     return function (c, w, h) {
       if (s.indexOf('|') < 0) { rect(c, 0, 0, w, h, { '~': '#5a3418', '#': '#121416', '*': '#152a5c' }[s[0]] || '#0b6b3c'); s = s.replace(/^[~#*]/, ''); c.strokeStyle = '#eef2ec'; c.lineWidth = 2.5; c.strokeRect(3, 3, w - 6, h - 6); var m = /^(.*?) (St|Av|Pl|Blvd|Sq|Rd|Dr|Ln|Ter|Pkwy|Ct|Hwy|Alley)( [NSEW])?$/.exec(s); if (m) { c.font = 'bold 40px Arial, Helvetica, sans-serif'; var a = Math.min(c.measureText(m[1]).width, w - 62), t = a + 38, x = (w - t) / 2; text(c, m[1], x, h / 2 + 2, 40, '#f4f6f2', { a: 'left', max: w - 62 }); text(c, m[2] + (m[3] || ''), x + a + 5, h / 2 - 4, 22, '#f4f6f2', { a: 'left', max: 34 }); } else text(c, s, w / 2, h / 2 + 2, 38, '#f4f6f2', { max: w - 20 }); return; }
+      if (s[0] === '%') {   // Chinatown: English over Chinese on a blade 1 m by 0.36 m
+        var q = s.slice(1).split('|'); c.scale(1, 64 / 92); rect(c, 0, 0, w, 92, '#0b6b3c'); c.strokeStyle = '#eef2ec'; c.lineWidth = 2.5; c.strokeRect(3, 3, w - 6, 86); text(c, q[0], w / 2, 28, 36, '#f4f6f2', { max: w - 24 }); c.fillStyle = '#f4f6f2'; c.font = 'bold 38px "Noto Sans CJK TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(q[1].split('').join('\u2009'), w / 2, 66, w - 24); return;
+      }
       if (s[0] === '^') return board(c, s, w, h);
       if (s[0] === '=') {   // the plate at a bus stop: its lines, and the street it is at
         var a = s.slice(1).split('|'), l = a[0].split(' '), two = l.length > 4, i, n = two ? Math.ceil(l.length / 2) : l.length; rect(c, 0, 0, w, h, '#123a7c'); rect(c, 0, 39, w, 25, '#e9ebe8'); text(c, a[1], w / 2, 52, 22, '#15181c', { max: w - 12 });
@@ -373,11 +376,47 @@
   }
 
   // ------------------------------------------------------------------ signals and street names
-  J.sigpost = function (k) { return lv(3, function (g, l) { var a = k ? 3.7 : 5.6, h = 5.75; S.lathe(g, 0, 0, l ? [[0.12, 0], [0.085, h]] : [[0.22, 0], [0.22, 0.03], [0.17, 0.07], [0.165, 0.5], [0.125, 0.58], [0.085, h], [0.001, h + 0.04]], l > 1 ? 4 : 8, GALV, 'galv', null, 1, { flat: true, turn: TAU / 16 }); S.tube(g, l > 1 ? [[0, 5.2, 0], [0, 5.75, a]] : [[0, 5.05, 0.06], [0, 5.35, 0.7], [0, 5.62, 1.9], [0, 5.75, a]], l > 1 ? 0.045 : [0.06, 0.055, 0.05, 0.04], l ? 4 : 7, GALV, 'galv'); if (!l) { S.tube(g, [[0, h - 0.02, 0.05], [0, 5.72, a * 0.72]], 0.01, 4, GALV, 'galv'); box(g, 0, 1.1, -0.15, 0.3, 0.55, 0.14, [0.3, 0.31, 0.31], 'galv'); } }); };
-  J.shortpost = function () { return lv(2, function (g, l) { S.lathe(g, 0, 0, l ? [[0.06, 0], [0.055, 3.2]] : [[0.16, 0], [0.16, 0.03], [0.1, 0.1], [0.095, 0.3], [0.06, 0.36], [0.055, 3.2], [0.001, 3.23]], l ? 5 : 8, GALV, 'galv'); }); };
-  J.sighead = function () {
+  // ------------------------------------------------------------------ Route 9A, the highway along the Hudson: everything of iron on it is one dark green
+  var NINE = [0.013, 0.036, 0.029];
+  // its lamp: a fluted post with a knob on top, a straight bar across, scrolls in the corners, a bell at each end (k 0), or one bell over the road and a small one low over the path (k 1)
+  J.scroll = function (k) {
     return lv(3, function (g, l) {
-      var Y = [0.55, 0.36, 0.015], B = [0.014, 0.014, 0.014], i, n = [12, 7, 4][l]; box(g, 0, -0.54, 0, 0.35, 1.08, 0.2, Y, 'paint'); if (!l) { S.tube(g, [[0, 0.54, 0], [0, 0.62, 0]], 0.025, 5, GALV, 'galv'); S.tube(g, [[0, -0.54, 0], [0, -0.6, 0]], 0.025, 5, GALV, 'galv'); }
+      var n = [12, 7, 4][l], K = NINE, H = 8.15, i, a;
+      S.lathe(g, 0, 0, l > 1 ? [[0.2, 0], [0.1, 1.1], [0.05, 9]] : [[0.27, 0], [0.27, 0.12], [0.22, 0.17], [0.24, 0.26], [0.16, 0.42], [0.14, 1.0], [0.18, 1.08], [0.18, 1.15], [0.11, 1.24], [0.1, 1.4], [0.075, 4.9], [0.105, 4.95], [0.105, 5.05], [0.07, 5.12], [0.06, H + 0.1], [0.085, H + 0.16], [0.05, H + 0.24], [0.045, H + 0.6], [0.075, H + 0.7], [0.03, H + 0.82], [0.001, H + 0.95]], n, K, 'paint');
+      function arm(w, y, L0, z) {
+        S.tube(g, [[0, y, 0], [0, y, w * (L0 + 0.12)]], l > 1 ? 0.045 : 0.04, l ? 4 : 6, K, 'paint');
+        if (l < 2) { var p = []; for (i = 0; i <= (l ? 4 : 10); i++) { a = i / (l ? 4 : 10) * Math.PI / 2; p.push([0, y - 1.15 * z * (1 - Math.sin(a)) - 0.02, w * (0.06 + 1.35 * z * (1 - Math.cos(a)))]); } S.tube(g, p, 0.022, l ? 3 : 5, K, 'paint'); }
+        if (!l) [[0.3, 0.32, 0.17], [0.62, 0.2, 0.12], [0.24, 0.72, 0.12]].forEach(function (c) { var q = []; for (i = 0; i <= 12; i++) { a = i / 12 * 7.6; var r = c[2] * z * (1 - i / 12 * 0.7); q.push([0, y - c[1] * z + Math.sin(a) * r, w * (c[0] * z + Math.cos(a) * r)]); } S.tube(g, q, 0.012, 3, K, 'paint'); });
+        var Y = y - 0.02, Z = w * L0; S.lathe(g, 0, Z, l > 1 ? [[0.25 * z, Y - 0.78 * z], [0.06, Y]] : [[0.27 * z, Y - 0.78 * z], [0.255 * z, Y - 0.7 * z], [0.19 * z, Y - 0.56 * z], [0.155 * z, Y - 0.34 * z], [0.1 * z, Y - 0.2 * z], [0.05 * z, Y - 0.14 * z], [0.04 * z, Y]], n, K, 'paint');
+        S.lathe(g, 0, Z, l > 1 ? [[0.001, Y - 1.05 * z], [0.22 * z, Y - 0.78 * z]] : [[0.001, Y - 1.1 * z], [0.1 * z, Y - 1.06 * z], [0.18 * z, Y - 0.95 * z], [0.225 * z, Y - 0.78 * z]], n, WARM, 'lamp', null, 1, { smooth: true });
+      }
+      arm(1, H, 2.3, 1); if (k) arm(-1, 5.0, 0.85, 0.62); else arm(-1, H, 2.3, 1);
+    });
+  };
+  // 4.8 m of the low wall round its planted strips: rough grey stone under a broad cap
+  J.stonewall = function () {
+    return lv(3, function (g, l) {
+      var c = [0.165, 0.145, 0.118], sc = P.SCAN + RP.Scans.id.ashlar, x; if (l > 1) { box(g, 0, -0.1, 0, 4.82, 0.56, 0.36, c, 'stone', { skip: 'b' }); return; }
+      box(g, 0, -0.1, 0, 4.82, 0.45, 0.3, c, 'stone', { skip: 'tb' }, sc, 0.9); for (x = 0; x < 3; x++) box(g, (x - 1) * 1.605, 0.35, 0, 1.59, 0.11, 0.38, [0.21, 0.19, 0.16], 'stone', { skip: '' }, sc, 0.45);
+    });
+  };
+  // the black iron bollards that stand in an arc round the noses of its strips: fluted, a little narrower at the top, two rings and a low dome
+  J.walkslab = function () { return lv(1, function (g) { box(g, 0, 0.012, 0, 1.24, 0.024, 3.5, [0.44, 0.42, 0.38], 'paint', { skip: 'b' }); }); };   // (a piece of the walkway through a planted strip: 1.25 m of it)
+  J.ballpost = function () { return lv(2, function (g, l) { var K = [0.012, 0.014, 0.016], i; S.lathe(g, 0, 0, l ? [[0.17, 0], [0.12, 0.16], [0.1, 0.8], [0.09, 0.96], [0.001, 1.0]] : [[0.18, 0], [0.18, 0.06], [0.155, 0.09], [0.15, 0.17], [0.125, 0.2], [0.112, 0.62], [0.125, 0.64], [0.125, 0.69], [0.106, 0.72], [0.103, 0.82], [0.112, 0.84], [0.112, 0.87], [0.1, 0.89], [0.098, 0.95], [0.07, 0.985], [0.001, 1.0]], l ? 6 : 14, K, 'paint', null, 1, { smooth: true }); if (!l) for (i = 0; i < 10; i++) { var a = i / 10 * TAU; box(g, Math.sin(a) * 0.117, 0.4, Math.cos(a) * 0.117, 0.024, 0.38, 0.024, K, 'paint', { skip: 'tb' }); } }); };
+  J.sigpost = function (k, green) { return lv(3, function (g, l) { var a = k ? 3.7 : 5.6, h = 5.75, GALV = green ? NINE : F.geo.GALV; S.lathe(g, 0, 0, l ? [[0.12, 0], [0.085, h]] : [[0.22, 0], [0.22, 0.03], [0.17, 0.07], [0.165, 0.5], [0.125, 0.58], [0.085, h], [0.001, h + 0.04]], l > 1 ? 4 : 8, GALV, 'galv', null, 1, { flat: true, turn: TAU / 16 }); S.tube(g, l > 1 ? [[0, 5.2, 0], [0, 5.75, a]] : [[0, 5.05, 0.06], [0, 5.35, 0.7], [0, 5.62, 1.9], [0, 5.75, a]], l > 1 ? 0.045 : [0.06, 0.055, 0.05, 0.04], l ? 4 : 7, GALV, 'galv'); if (!l) { S.tube(g, [[0, h - 0.02, 0.05], [0, 5.72, a * 0.72]], 0.01, 4, GALV, 'galv'); box(g, 0, 1.1, -0.15, 0.3, 0.55, 0.14, [0.3, 0.31, 0.31], 'galv'); } }); };
+  // the cast bollards of Houston Street's and Canal's islands: a wide bell on a pale foot, its top painted pale too
+  J.bell = function () { return lv(3, function (g, l) { var K = [0.02, 0.021, 0.023], W1 = [0.42, 0.41, 0.385], n = [16, 8, 5][l]; S.lathe(g, 0, 0, l > 1 ? [[0.37, 0], [0.33, 0.1]] : [[0.4, 0], [0.4, 0.05], [0.385, 0.075], [0.345, 0.12]], n, W1, 'paint', null, 1, { smooth: true }); S.lathe(g, 0, 0, l > 1 ? [[0.33, 0.1], [0.19, 0.42]] : [[0.345, 0.12], [0.3, 0.17], [0.245, 0.27], [0.21, 0.37], [0.195, 0.43]], n, K, 'paint', null, 1, { smooth: true }); S.lathe(g, 0, 0, l > 1 ? [[0.19, 0.42], [0.001, 0.6]] : [[0.195, 0.43], [0.2, 0.445], [0.185, 0.5], [0.14, 0.555], [0.075, 0.59], [0.001, 0.6]], n, W1, 'paint', null, 1, { smooth: true }); }); };
+  // the low concrete wall round Houston Street's beds, 2.4 m of it with a chamfered top (tinted: painted over in patches), and the paving at their ends
+  J.lowwall = function () { return lv(3, function (g, l) { var c = [0.27, 0.255, 0.23]; if (l > 1) { box(g, 0, -0.05, 0, 2.5, 0.5, 0.26, c, 'stone', { skip: 'b' }); return; } box(g, 0, -0.05, 0, 2.5, 0.42, 0.26, c, 'stone', { skip: 'tb' }); box(g, 0, 0.37, 0, 2.5, 0.09, 0.32, [0.32, 0.305, 0.28], 'stone', { skip: '' }); }); };
+  J.nosepave = function (k) { return lv(1, function (g) { var w = [1.2, 0.6, 0.3, 0.15][k], c = [0.3, 0.285, 0.26], u = 0.012; g.q(g.v(-w, u, 0.16, 0, 1, 0, c, 1, 0, 0, L.paint, 'stone'), g.v(w, u, 0.16, 0, 1, 0, c, 1, 1, 0, L.paint, 'stone'), g.v(w, u, -0.16, 0, 1, 0, c, 1, 1, 1, L.paint, 'stone'), g.v(-w, u, -0.16, 0, 1, 0, c, 1, 0, 1, L.paint, 'stone')); }); };   // (a row 0.3 m deep, in four lengths)
+  // a street's name hung from the arm of a signal, on a short bar with two straps; and the taller blade of Chinatown, in two languages
+  J.hangname = function () { return lv(2, function (g, l) { box(g, 0, -0.2, 0, 1.62, 0.41, 0.012, ALU, 'galv'); flat(g, 0, 0.005, 0.0085, 1.6, 0.4, 0, [0, 0, 1, 1], L.names, 'paint'); if (!l) { box(g, 0, 0.29, 0, 1.5, 0.035, 0.035, GALV, 'galv'); [-0.5, 0.5].forEach(function (x) { box(g, x, 0.18, 0.012, 0.045, 0.16, 0.03, GALV, 'galv'); }); } }); };
+  J.blade2 = function () { return lv(2, function (g) { box(g, 0.56, 0, 0, 1.0, 0.36, 0.006, ALU, 'galv'); two(g, 0.56, 0, 0, 1.0, 0.36, 0, [0, 0, 1, 1], L.names, 'paint', W, 0.0055); }); };
+  J.sigpostg = function (k) { return J.sigpost(k, 1); };
+  J.shortpost = function (green) { return lv(2, function (g, l) { var GALV = green ? NINE : F.geo.GALV; S.lathe(g, 0, 0, l ? [[0.06, 0], [0.055, 3.2]] : [[0.16, 0], [0.16, 0.03], [0.1, 0.1], [0.095, 0.3], [0.06, 0.36], [0.055, 3.2], [0.001, 3.23]], l ? 5 : 8, GALV, 'galv'); }); };
+  J.sighead = function (green) {
+    return lv(3, function (g, l) {
+      var Y = green ? [0.03, 0.105, 0.075] : [0.55, 0.36, 0.015], B = [0.014, 0.014, 0.014], i, n = [12, 7, 4][l]; box(g, 0, -0.54, 0, 0.35, 1.08, 0.2, Y, 'paint'); if (!l) { S.tube(g, [[0, 0.54, 0], [0, 0.62, 0]], 0.025, 5, GALV, 'galv'); S.tube(g, [[0, -0.54, 0], [0, -0.6, 0]], 0.025, 5, GALV, 'galv'); }
       for (i = 0; i < 3; i++) { var y = 0.36 - i * 0.36, z = 0.102, c = [[1, 0.05, 0.02], [1, 0.42, 0.01], [0.02, 0.95, 0.42]][i], m = ['sigR', 'sigA', 'sigG'][i], id = [], k, a; for (k = 0; k < n; k++) { a = k / n * TAU; id.push(g.v(Math.cos(a) * 0.15, y + Math.sin(a) * 0.15, z + 0.004, 0, 0, 1, c, 1, 0, 0, L.paint, m)); } var mid = g.v(0, y, z + 0.02, 0, 0, 1, c, 1, 0, 0, L.paint, m); for (k = 0; k < n; k++) g.t(mid, id[k], id[(k + 1) % n]);
         if (l < 2) for (k = 0; k < (l ? 4 : 9); k++) { var N = l ? 4 : 9, a0 = -0.35 + k / N * (Math.PI + 0.7), a1 = -0.35 + (k + 1) / N * (Math.PI + 0.7), c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), r = 0.162, d = 0.2, v = function (co, si, zz, f, col) { return g.v(co * r, y + si * r, zz, co * f, si * f, 0, col, 1, 0, 0, L.paint, 'paint'); }; g.q(v(c0, s0, z, 1, Y), v(c0, s0, z + d, 1, Y), v(c1, s1, z + d, 1, Y), v(c1, s1, z, 1, Y)); g.q(v(c1, s1, z, -1, B), v(c1, s1, z + d, -1, B), v(c0, s0, z + d, -1, B), v(c0, s0, z, -1, B)); } }
     });
@@ -386,18 +425,8 @@
   J.blade = function () { return lv(2, function (g) { box(g, 0.52, 0, 0, 0.92, 0.23, 0.006, ALU, 'galv'); two(g, 0.52, 0, 0, 0.92, 0.23, 0, [0, 0, 1, 1], L.names, 'paint', W, 0.0055); }); };
   J.oneway = function (k) { return lv(2, function (g) { flat(g, 0, 0, 0.012, 0.92, 0.35, 0, U(256, k * 48, 128, 48), L.print, 'paint'); flat(g, 0, 0, 0.008, 0.92, 0.35, Math.PI, [0, 0, 1, 1], L.paint, 'galv', GALV); }); };
 
-  // ------------------------------------------------------------------ carts, sheds, steam
+  // ------------------------------------------------------------------ sheds, steam (carts: carts.js)
   function parasol(g, x, z, l) { var n = 8, i; S.tube(g, [[x, 0.9, z], [x, 2.35, z]], 0.02, l ? 3 : 6, STEEL, 'steel'); for (i = 0; i < n; i++) { var a = i / n * TAU, b = (i + 1) / n * TAU, c = i % 2 ? [0.75, 0.72, 0.62] : [0.02, 0.12, 0.42], q = [[x, 2.45, z], [x + Math.sin(a) * 1.1, 2.08, z + Math.cos(a) * 1.1], [x + Math.sin(b) * 1.1, 2.08, z + Math.cos(b) * 1.1]], m = (a + b) / 2, e = function (p, s) { return g.v(p[0], p[1], p[2], Math.sin(m) * 0.32 * s, 0.94 * s, Math.cos(m) * 0.32 * s, c, s > 0 ? 1 : 0.45, 0, 0, L.film, 'dull'); }; g.t(e(q[0], 1), e(q[1], 1), e(q[2], 1)); g.t(e(q[0], -1), e(q[2], -1), e(q[1], -1)); } }
-  J.cart = function (k) {
-    return lv(3, function (g, l, h) {
-      var c = [0.55, 0.56, 0.56]; if (!k) {
-        box(g, 0, 0.28, 0, 1.9, 0.72, 0.85, c, 'steel'); flat(g, 0, 0.42, -0.43, 1.7, 0.44, Math.PI, U(256, 256, 256, 64)); flat(g, 0, 0.42, 0.43, 1.7, 0.44, 0, U(256, 256, 256, 64)); parasol(g, 0.2, 0, l); if (l > 1) return; box(g, -0.5, 1.0, 0, 0.6, 0.12, 0.6, c, 'steel'); box(g, 0.55, 1.0, 0.1, 0.5, 0.34, 0.4, c, 'steel'); [[-0.6, 0.45], [-0.6, -0.45], [0.6, 0.45], [0.6, -0.45]].forEach(function (q) { wheel(g, q[0], 0.2, q[1], 0.17, 0.035, l ? 8 : 16, RUBBER, 'dull'); }); if (!l) for (var i = 0; i < 9; i++) { S.lathe(g, -0.1 + i * 0.07, -0.3, [[0.026, 1.0], [0.026, 1.12], [0.012, 1.14], [0.012, 1.19], [0.001, 1.19]], 7, [[0.55, 0.03, 0.02], [0.65, 0.42, 0.02], [0.5, 0.5, 0.48]][i % 3], 'gloss'); }
-        return;
-      }
-      box(g, 0, 0.35, 0, 3.0, 0.75, 1.55, c, 'steel'); box(g, 0, 2.05, 0, 3.05, 0.22, 1.65, c, 'steel'); box(g, 0, 1.1, 0.72, 3.0, 0.95, 0.08, c, 'steel'); [-1.45, 1.45].forEach(function (x) { box(g, x, 1.1, 0, 0.08, 0.95, 1.5, c, 'steel'); }); flat(g, 0, 0.42, -0.78, 2.6, 0.62, Math.PI, U(0, 384, 256, 128)); flat(g, 0, 2.29, -0.86, 2.9, 0.42, Math.PI, U(0, 320, 256, 64), L.print, 'glow'); flat(g, 0, 2.29, -0.85, 2.9, 0.42, 0, U(0, 320, 256, 64)); if (l > 1) { flat(g, 0, 1.1, -0.77, 2.8, 0.95, Math.PI, [0, 0, 1, 1], L.paint, 'glow', [0.16, 0.12, 0.08]); return; }
-      box(g, 0, 1.08, -0.9, 2.9, 0.04, 0.35, c, 'steel'); S.box(g, 0, 2.03, 0, 1.4, 0.01, 0.6, [0.9, 0.82, 0.62], 'glow'); flat(g, 0, 1.12, 0.67, 2.7, 0.9, Math.PI, [0, 0, 1, 1], L.paint, 'glow', [0.2, 0.17, 0.13]); [[-1, 0.8], [1, 0.8], [-1, -0.8], [1, -0.8]].forEach(function (q) { wheel(g, q[0], 0.24, q[1], 0.19, 0.05, l ? 8 : 16, RUBBER, 'dull'); }); [[-0.9, 0.4], [-0.3, 0.4], [0.5, 0.35]].forEach(function (q) { box(g, q[0], 1.1, -0.35, 0.45, 0.16, 0.5, STEEL, 'steel'); }); S.panel(h, [1.3, 1.12, -0.74], [0.2, 1.12, -0.74], [0.2, 1.5, -0.74], [1.3, 1.5, -0.74], [0.3, 0.35, 0.35], 'glass', L.paint);
-    });
-  };
   // a plaza's folding tables and chairs: k 0 two chairs, 1 three under a parasol. The iron is red or green (the tint would dye the parasol too, so they are models)
   function chair(g, l, x, z, a, c) {
     var s = Math.sin(a), o = Math.cos(a); function p(u, y, v) { return [x + u * o + v * s, y, z - u * s + v * o]; } var i, r = 0.011;
@@ -407,7 +436,7 @@
   }
   J.bistro = function (k) {
     return lv(3, function (g, l) {
-      var c = k % 2 ? [0.02, 0.10, 0.06] : [0.42, 0.018, 0.014], big = k > 1; S.lathe(g, 0, 0, [[0.001, 0.735], [0.33, 0.735], [0.33, 0.715], [0.02, 0.71]].reverse(), [18, 10, 6][l], c, 'paint', null, 1, { flat: true }); if (big) parasol(g, 0, 0, l);
+      var c = k % 2 ? [0.02, 0.10, 0.06] : [0.42, 0.018, 0.014], big = k > 1, shut = k > 3; S.lathe(g, 0, 0, [[0.001, 0.735], [0.33, 0.735], [0.33, 0.715], [0.02, 0.71]].reverse(), [18, 10, 6][l], c, 'paint', null, 1, { flat: true }); if (shut) RP.Carts.tied(g, l, 0, 0, [0.02, 0.12, 0.42], [0.75, 0.72, 0.62], 1.3, 2.45); else if (big) parasol(g, 0, 0, l);
       if (l > 1) { [[0, 0.62], [0.1, -0.6]].forEach(function (q) { box(g, q[0], 0.42, q[1], 0.38, 0.04, 0.36, c, 'paint'); box(g, q[0], 0.46, q[1] * 1.28, 0.38, 0.36, 0.03, c, 'paint'); }); return; }
       [0.8, 2.37, 3.94, 5.5].forEach(function (a) { S.tube(g, [[Math.sin(a) * 0.27, 0, Math.cos(a) * 0.27], [Math.sin(a + 3) * 0.2, 0.71, Math.cos(a + 3) * 0.2]], 0.011, l ? 3 : 5, c, 'paint'); });
       chair(g, l, 0.05, 0.62, Math.PI + 0.2, c); chair(g, l, -0.12, -0.6, -0.25, c); if (big) chair(g, l, 0.66, -0.1, -1.7, c);

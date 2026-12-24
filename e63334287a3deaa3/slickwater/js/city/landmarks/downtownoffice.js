@@ -450,7 +450,7 @@
     maidenlane15: [old('#a3957c'), p('#a99b82', 'stone'), lob('#a99b82', 4.4), 8, { cor: 1 }],   // Observatory photo: tan stone, a rich top
     water6: rest('glass', '#9aa6a0', 107),   // 6 Water Street, 2015: colour seen
     maidenlane151: [c('#5f7d92', '#b4cede', { fh: 3, h: 2.8 }), p('#75797c'), lob('#4a4f53', 3.4), 7, { by: function (nx, nz, l) { return l > 20 ? 'w151' : null; } }],   // photos: blue mirrors to the river, long blind walls of grey-blue sheet
-    washington140: rest('stone', '#cdcac0', 70),   // 140 Washington Street, 1931: colour seen
+    washington140: [r('#7f8487', 1.5, 3.05, 2.1, { mu: '#5e6467', gl: '#a7b7bd' }), p('#7f8487'), lob('#6b7073'), 5],   // a hotel of 2010 between the older houses: grey panels and glass; the lead's towers.json has its far look
     cparkrow33: [c('#4a4a45', '#a7b1ad', { bay: 2.2, w: 2.05, fh: 3.5, h: 3.1 }), p('#3f423f'), lob('#4a4a45', 4.4), 8],   // the same photo: bronze glass, big crosses in the top floors
     cliff15: [g('#74544a', 3, 1.6, 2.95, 1.6, { tex: 'brick' }), p('#74544a', 'brick'), lob('#6a5348'), 7],   // skyline photo: red brick flats
     william169: [v('#74503f', '#46525a', 3.4, 2.75, { tex: 'brick', fh: 3, h: 2.2, sill: 0.5, n: 2, px: 2, py: 2, mu: '#46525a', dep: 0.25 }), p('#74503f', 'brick'), lob('#5f6468', 5.1), 7],   // photos: brown-red brick piers, slate-blue metal round pairs of windows

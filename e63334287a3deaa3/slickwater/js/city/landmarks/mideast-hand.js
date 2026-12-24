@@ -41,14 +41,14 @@
 
   // ------------------------------------------------------------------ 450 East 52nd Street (1927), at the end of the street over the river: Venetian Gothic of its day. Two floors of rough
   // stone with a pointed door, tracery on the second, rough beige brick above (Daytonian in Manhattan, 6 May 2020; the colour from the photographs of 2019 and 2022)
-  S('caBr', { kind: 1, bay: 2.85, fh: 3.35, w: 1.5, h: 1.75, sill: 0.85, n: 2, mw: 0.08, dep: 0.22, px: 1, py: 3, tex: 'brickbuff', wall: '#a89478', mu: '#4a443a', bl: 0.4, e: 0.9, rough: 0.95, grit: 1 });
-  S('caRock', { kind: 0, tex: 'ashlar', wall: '#968b78', rough: 0.95, grit: 0.8 }); S('caTrim', { kind: 0, tex: 'stone', wall: '#beb299', rough: 0.8 }); S('caWin', { kind: 1, bay: 1, fh: 3, w: 0.96, h: 2.95, sill: 0.03, n: 1, px: 2, py: 5, fr: 0.03, dep: 0.03, tex: 'stucco', wall: '#3c382f', mu: '#4a443a', bl: 0.3, e: 0 });
+  S('caBr', { kind: 1, bay: 2.85, fh: 3.35, w: 1.5, h: 1.75, sill: 0.85, n: 2, mw: 0.08, dep: 0.22, px: 1, py: 3, tex: 'brickbuff', wall: '#8a7865', mu: '#4a443a', bl: 0.4, e: 0.9, rough: 0.95, grit: 1 });
+  S('caCr', { wall: '#957d60' }, 'caBr'); S('caCrP', { kind: 0 }, 'caCr'); S('caRock', { kind: 0, tex: 'ashlar', wall: '#968b78', rough: 0.95, grit: 0.8 }); S('caTrim', { kind: 0, tex: 'stone', wall: '#beb299', rough: 0.8 }); S('caWin', { kind: 1, bay: 1, fh: 3, w: 0.96, h: 2.95, sill: 0.03, n: 1, px: 2, py: 5, fr: 0.03, dep: 0.03, tex: 'stucco', wall: '#3c382f', mu: '#4a443a', bl: 0.3, e: 0 });
   function pointed(u, v, w, h, n) { var P = [u - w / 2, v, u + w / 2, v], i, r = w, a; n = n || 6; for (i = 0; i <= n; i++) { a = PI / 3 * i / n; P.push(u - w / 2 + Math.cos(a) * r, v + h + Math.sin(a) * r); } for (i = n - 1; i >= 0; i--) { a = PI / 3 * i / n; P.push(u + w / 2 - Math.cos(a) * r, v + h + Math.sin(a) * r); } return P; }
   function trefoil(u, v, r) { var P = [], j, i; for (j = 0; j < 3; j++) for (i = 0; i <= 5; i++) { var c = PI / 2 + j * PI * 2 / 3, a = c - PI * 0.55 + i * PI * 1.1 / 5; P.push(u + Math.cos(c) * r * 0.5 + Math.cos(a) * r * 0.55, v + Math.sin(c) * r * 0.5 + Math.sin(a) * r * 0.55); } return P; }
   L.add('campanile', {
     x: 1850.6, z: -539.3, near: 170, local: true, cut: [[1850.6, -539.3, 2]],
     shell: function (k) {
-      var T = D.campanile, P = T[0][2]; k.prism(P, 0, 7.8, 'caRock', { sides: walls(P, function (x, z) { return x < 1845.5 || z > -527.5; }) }); k.prism(P, 7.8, 54.1, 'caBr', { fl: 13 }); k.cap(P, 54.1, 'gravel'); E.stack(k, T, 'caBr', { from: 54.5, par: 'caTrim', ph: 0.8 });
+      var T = D.campanile, P = T[0][2]; k.prism(P, 0, 7.8, 'caRock', { sides: walls(P, function (x, z) { return x < 1845.5 || z > -527.5; }) }); k.prism(P, 7.8, 54.1, 'caBr', { fl: 13 }); k.cap(P, 54.1, 'gravel'); E.stack(k, T, function (a) { return a > 65 ? 'caCr' : 'caBr'; }, { from: 54.5, par: 'caTrim', ph: 0.8 });
       // both fronts: pairs of pointed windows on the second floor with a trefoil between their heads, plain ones below; the door is on the street
       [['n', 1850.55, -554.2, 11.5, 3], ['e', 1856.3, -540.6, 27.2, 7]].forEach(function (f) {
         var w = f[3], n = f[4], s = w / n, H = [], i, u; for (i = 0; i < n; i++) { u = s * (i + 0.5); H.push(pointed(u - 0.62, 4.45, 0.95, 1.25, 4), pointed(u + 0.62, 4.45, 0.95, 1.25, 4), trefoil(u, 7.0, 0.3)); if (f[0] === 'n' && i === 1) H.push(pointed(u, 0.02, 2.3, 1.75, 7)); else H.push([u - 0.75, 1, u + 0.75, 1, u + 0.75, 3, u - 0.75, 3]); }
@@ -59,6 +59,8 @@
     detail: function (k) {
       E.front(k, 'n', 1850.55, -554.2); k.face(-1.55, 0.06, 1.55, 0.06, 0, [0, 0, 3.1, 0, 3.1, 4.25, 0, 4.25], [pointed(1.55, 0.02, 2.3, 1.75, 7)], 'caTrim', { deep: 0.3 }); E.doors(k, 0, 1.9, 2.5, 'glassDoor', -0.3);
       [-2.1, 2.1].forEach(function (u) { k.box(u, 0.25, 0.1, 0.4, 2.7, 2.8, 'haIron', P0); k.lathe(u, 0.42, [[0.05, 2.1], [0.16, 2.25], [0.18, 2.65], [0.04, 2.85], [0, 2.9]], 6, 'haLamp', { flat: true }); });
+      // the crown: buttresses that step in at its corners and along its sides, small pinnacles, pointed windows between them
+      [[1847.5, -543.6], [1847.5, -540.4], [1847.5, -537.2], [1850.4, -537.2], [1853.3, -537.2], [1853.3, -540.4], [1853.3, -543.6], [1850.4, -543.6]].forEach(function (p, i) { var c = i % 2 === 0; k.box(p[0], p[1], c ? 1.5 : 0.9, c ? 1.5 : 0.9, 65.2, c ? 72 : 74.6, 'caCrP', { plain: true }); k.lathe(p[0], p[1], [[c ? 0.7 : 0.45, c ? 72 : 74.6], [0.45, c ? 73.6 : 75.4], [0, c ? 75.4 : 76.6]], 4, 'caCrP', { flat: true, turn: PI / 4 }); });
       // small balls of stone along the edge of the roof line, like the corbels of its models
       for (var x = -5.2; x < 5.4; x += 0.95) k.box(x, 0.18, 0.34, 0.36, 52.5, 53.2, 'caTrim', P0); k.at(); E.front(k, 'e', 1856.3, -540.6); for (x = -13; x < 13.2; x += 0.95) k.box(x, 0.18, 0.34, 0.36, 52.5, 53.2, 'caTrim', P0); k.at();
     }

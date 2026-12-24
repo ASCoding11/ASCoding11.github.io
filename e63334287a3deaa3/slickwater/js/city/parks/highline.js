@@ -19,6 +19,7 @@
   A.forEach(function (o, i) { for (var s = 0, n = 0, q = -4; q < 5; q++) if (A[i + q]) { s += mid0(A[i + q]); n++; } o[6] = s / n; });
   function mid(o) { return o[6]; }   // the walk's middle, off the deck's
   K.lineWalk = function () { return A.filter(function (o) { return o[1] > JOIN; }).map(function (o) { var p = pt(o, mid(o)); p.push(TOP + 0.05 + lift(o[1])); return p; }); };   // (the middle of the walk, every two metres, and how high it is: tests)
+  var styles0 = K.styles; K.styles = function () { styles0(); RP.Landmarks.style('hlPlank', { kind: 0, tex: 'concrete', wall: '#64625d', rough: 0.9 }); };
   function pt(o, c) { return [o[0] + o[3] * c, o[1] - o[2] * c]; }
   var PL = [[['pkgrass', 0.42, 0.95], ['pkcone', 0.16, 1.1], ['tuft', 0.12, 1.1], ['fern', 0.06, 0.9], ['pkhydrangea', 0.03, 0.75], ['bedPink', 0.05, 0.8], ['bedWhite', 0.05, 0.8], ['pkhosta', 0.11, 1.1]], [['fern', 0.3, 1.1], ['bush', 0.22, 0.8], ['pkhosta', 0.2, 1.1], ['pkgrass', 0.14, 0.9], ['ivybed', 0.14, 1]], [['pkgrass', 0.6, 0.9], ['pkcone', 0.4, 1]], [['pkgrass', 0.5, 1], ['bedYellow', 0.2, 0.7], ['pkcone', 0.3, 1]], [], [['fern', 0.34, 1], ['pkgrass', 0.26, 0.9], ['pkhosta', 0.2, 1], ['bedWhite', 0.08, 0.8], ['bush', 0.12, 0.7]]]; PL[6] = PL[1]; PL[7] = PL[0];
   for (i = 0; i < N; i++) (function (part) {
@@ -38,19 +39,27 @@
       },
       build: Q.map(function (o, a) { return a % 24 ? null : a; }).filter(function (a) { return a !== null; }).map(function (a0) { return function (k, pk) { for (var i = a0; i + 1 < Q.length && i < a0 + 24; i++) {   // kerbs of steel, rails and sleepers, the parapet
         var o = Q[i], e = Q[i + 1]; if (o[1] < JOIN) continue; var kd = sort(o[1]), yaw = Math.atan2(e[0] - o[0], e[1] - o[1]), l = Math.hypot(e[0] - o[0], e[1] - o[1]), W = function (c, w, y0, y1, s, len) { var p = pt(o, c), q = pt(e, c); k.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, w, (len || l) + 0.04, y0, y1, s, { yaw: yaw, plain: true }); };
+        if (kd !== 6 && kd !== 7) planks(k, o, e, i);
         [-1, 1].forEach(function (s) {
           var ed = pt(o, s * o[4]), open = s > 0 && ed[1] > 2232 && ed[1] < 2238 && ed[0] > -825;
           if (!open) { W(s * (o[4] - 0.22), 0.09, TOP + 1.02, TOP + 1.08, 'pkTeak'); W(s * (o[4] - 0.22), 0.03, TOP + 0.36, TOP + 0.39, 'pkIron'); W(s * (o[4] - 0.22), 0.03, TOP + 0.7, TOP + 0.73, 'pkIron'); var p = pt(o, s * (o[4] - 0.22)); k.box(p[0], p[1], 0.05, 0.09, TOP, TOP + 1.02, 'pkIron', { yaw: yaw, plain: true }); k.solid((p[0] + pt(e, s * (e[4] - 0.22))[0]) / 2, (p[1] + pt(e, s * (e[4] - 0.22))[1]) / 2, 0.06, l / 2 + 0.05, TOP, TOP + 1.08, yaw); }
-          if (kd === 4 || kd === 6 || (kd === 3 || kd === 7) && s < 0) return; var c = mid(o) + s * 1.55; if (Math.abs(o[4] - 0.55 - s * c) < 0.5) return; W(c, 0.06, TOP, TOP + 0.24, 'pkIron');
+          if (kd === 4 || kd === 6 || (kd === 3 || kd === 7) && s < 0) return; var c = mid(o) + s * 1.55; if (Math.abs(o[4] - 0.55 - s * c) < 0.5) return; W(c, 0.03, TOP, TOP + 0.075, 'pkIron');
           var r = c + s * 0.75; if (s * (s * (o[4] - 0.6) - r) > 1.7 && kd !== 2) { W(r, 0.07, TOP + 0.17, TOP + 0.3, 'pkRust'); W(r + s * 1.44, 0.07, TOP + 0.17, TOP + 0.3, 'pkRust'); [0.25, 0.75].forEach(function (t) { var x = pt([o[0] + (e[0] - o[0]) * t, o[1] + (e[1] - o[1]) * t, o[2], o[3]], r + s * 0.72); k.box(x[0], x[1], 2.3, 0.2, TOP + 0.1, TOP + 0.19, 'pkSleeper', { yaw: yaw, plain: true }); }); }
         });
         if (kd === 6) flyover(k, o, e, yaw, l, i);
         if (i % 7 === 3 && kd !== 3 && kd !== 6 && kd !== 7) {   // a bench that grows out of the walk
-          var s = i % 2 ? 1 : -1, c = mid(o) + s * 1.12, p = pt(o, c), X = Math.sin(yaw), Z = Math.cos(yaw), P = function (d, y, w) { return [p[0] + X * d + Z * w, TOP + y, p[1] + Z * d - X * w]; }, t; for (t = -1; t < 2; t++) { var w0 = t * 0.17 - 0.075, w1 = w0 + 0.15; K.face(k, [P(-2.3, 0.02, w0), P(-1.2, 0.42, w0), P(-1.2, 0.42, w1), P(-2.3, 0.02, w1)], 'pkConc', [-X * 0.3, 1, -Z * 0.3]); K.face(k, [P(-2.3, 0.0, s > 0 ? w0 : w1), P(-1.2, 0.42, s > 0 ? w0 : w1), P(-1.2, 0.33, s > 0 ? w0 : w1)], 'pkConc', [-s * Z, 0, s * X], true); }
+          var s = i % 2 ? 1 : -1, c = mid(o) + s * 1.12, p = pt(o, c), X = Math.sin(yaw), Z = Math.cos(yaw), P = function (d, y, w) { return [p[0] + X * d + Z * w, TOP + y, p[1] + Z * d - X * w]; }, t; for (t = -1; t < 2; t++) { var w0 = t * 0.17 - 0.075, w1 = w0 + 0.15; K.face(k, [P(-2.3, 0.02, w0), P(-1.2, 0.42, w0), P(-1.2, 0.42, w1), P(-2.3, 0.02, w1)], 'hlPlank', [-X * 0.3, 1, -Z * 0.3]); K.face(k, [P(-2.3, 0.0, s > 0 ? w0 : w1), P(-1.2, 0.42, s > 0 ? w0 : w1), P(-1.2, 0.33, s > 0 ? w0 : w1)], 'hlPlank', [-s * Z, 0, s * X], true); }
           var q = P(0.1, 0, 0); k.box(q[0], q[2], 0.5, 2.6, TOP + 0.36, TOP + 0.44, 'pkTeak', { yaw: yaw, plain: true, under: true }); q = P(1.2, 0, 0); k.box(q[0], q[2], 0.44, 0.08, TOP, TOP + 0.36, 'pkIron', { yaw: yaw, plain: true }); k.solid(P(0, 0, 0)[0], P(0, 0, 0)[2], 0.26, 1.4, TOP, TOP + 0.44, yaw); pk.kitSeats.push([p[0], TOP, p[1], yaw - s * Math.PI / 2]);
         }
       } }; }).concat(Q.some(function (o) { return Math.abs(o[1] - 2236) < 1; }) ? [window10] : [], Q.some(function (o) { return Math.abs(o[1] - 1824) < 1.01; }) ? [steps] : [], Q.some(function (o) { return Math.abs(o[1] - 2408) < 1; }) ? [sundeck] : []) });
   })(i);
+  // two metres of the walk: long planks of grey concrete with a dark gap between them, and here and there three that run out into the bed and taper to a point (after photographs)
+  function planks(k, o, e, i) {
+    var P = function (q, c, y) { var p = pt(q, c + mid(q)); return [p[0], y, p[1]]; }, n = 10, w = 3.06 / n, j, g = 0.008, y = TOP + 0.062, q; K.face(k, [P(o, -1.55, TOP + 0.03), P(o, 1.55, TOP + 0.03), P(e, 1.55, TOP + 0.03), P(e, -1.55, TOP + 0.03)], 'pkIron', [0, 1, 0]);
+    for (j = 0; j < n; j++) { var c = -1.53 + j * w, t = (i + j * 3) % 4 ? 0 : 0.012, m = [o[0] + (e[0] - o[0]) * t, o[1] + (e[1] - o[1]) * t, o[2], o[3], 0, 0, mid(o)]; K.face(k, [P(m, c + g, y), P(m, c + w - g, y), P(e, c + w - g, y), P(e, c + g, y)], 'hlPlank', [0, 1, 0]); }
+    if (i % 6 !== 1 || sort(o[1]) === 4) return; var s = h(i, o[1]) < 0.5 ? -1 : 1; if (o[4] - s * mid(o) < 3.4) return;
+    for (j = 0; j < 3; j++) { var L = 3.6 - j * 0.9, a = 1.62 + j * 0.42, d = j * 0.3; q = function (l, x) { var p = pt(o, mid(o) + s * x); return [p[0] + o[2] * l, y + 0.012, p[1] + o[3] * l]; }; K.face(k, [q(d, a), q(d, a + 0.27), q(d + L, a + 0.17), q(d + L, a + 0.1)], 'hlPlank', [0, 1, 0]); }
+  }
   // two metres of the raised walk between the crowns: a deck of metal on two beams, a rail on both sides, legs down into the wood
   function flyover(k, o, e, yaw, l, i) {
     var a = TOP + 0.04 + lift(o[1]), b = TOP + 0.04 + lift(e[1]), P = function (q, c, y) { var p = pt(q, c + mid(q)); return [p[0], y, p[1]]; }, w = 1.32;

@@ -96,6 +96,8 @@
       q = WQ((a0 + e) / 2, 0); k.solids.push({ x: q[0], z: q[1], hx: 1.35, hz: (e - a0) / 2, y0: 0, y1: y + T, ramp: [y + T, y + 0.05], yaw: WYAW + Math.PI / 2, mat: 'stone' });
       k.at();
     }] });
+  // (the gardens under the planes: leaves, ferns, a little grass, purple and white flowers, after photographs)
+  if (K.BEDS) K.BEDS.bosque = [0.85, ['pklow', 0.24, 1.15, 0.4], ['pkhosta', 0.22, 1.1, 0.4], ['fern', 0.2, 1.15, 0.3], ['pkgrass', 0.12, 1, 0.4], ['pkcone', 0.12, 1.1, 0.3], ['pkhydrangea', 0.07, 1, 0.3], ['tall', 0.03, 1, 0.3]];
   K.add('battery', { near: 260, cut: [[826.5, 6619.5, 4], [727, 6630, 3], [811.5, 6679, 3]], ground: [['dark', 0.014, K.disc(SX, SZ, 10.5, 44), true], ['pale', 0.016, K.disc(CX, CZ, 12, 48), true]],
     things: function (S, p, L) { K.sets(p, S, 700, 6640, 745, 6668, 2.6, 0.4); K.umb(p, S, [[722, 6622], [728, 6638], [735, 6628], [818, 6672], [806, 6670]]); },
     build: [shell, function (k) {
