@@ -1,10 +1,10 @@
 /*
  * Traffic by itself, without a page or a picture: ten simulated minutes round five places, counting what must not happen.
- *   node tests/traffic-check.js [times|village|brooklyn|wall|fdr] [minutes] [seed]      no name: all five, side by side
+ *   node tests/traffic-check.js [times|village|brooklyn|wall|fdr|e96|x,z] [minutes] [seed]      no name: all six, side by side
  * Counts: cars that ran a red light, that overlapped, that left their lane or the street, that stood still too long for no reason, and
  * cars that appeared or went in plain view. Prints what a step costs. Exit code 1 when a count is over its limit.
  */
-const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..'), PLACES = { times: [0, -12], village: [-100, 3070], brooklyn: [1037, 5238], wall: [880, 5900], fdr: [1900, 1200] };
+const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..'), PLACES = { times: [0, -12], village: [-100, 3070], brooklyn: [1037, 5238], wall: [880, 5900], fdr: [1900, 1200], e96: [1700, -4400] };
 const who = process.argv[2], MIN = +(process.argv[3] || 10);
 if (/^-?\d+,-?\d+$/.test(who || '')) PLACES[who] = who.split(',').map(Number);   // (or any x,z)
 if (!PLACES[who]) {
@@ -40,7 +40,7 @@ const T = RP.Traffic, f = PLACES[who]; T.sees = (x, y, z) => Math.hypot(x - f[0]
     if (i % 30 === 0) for (const c of T.cars) if (c.kind === 'bus' && c.p.kind === 0 && RP.Paint.of(c.p.e)) { const b = RP.Paint.of(c.p.e).B.find(b => (b[0] === 20 || b[0] === 25) && b[3] === c.p.dir); if (b) { bus[0]++; if (Math.abs((c.p.off + c.lat) * c.p.dir - b[1]) < 0.7) bus[1]++; } }
     if (i % 6 === 0) { sum++; const L = T.cars; n += L.length; for (const c of L) sp += c.sp; for (let x = 0; x < L.length; x++) for (let y = x + 1; y < L.length; y++) { const a = L[x], b = L[y]; if (Math.abs(a.x - b.x) + Math.abs(a.z - b.z) < 14 && Math.abs(a.y - b.y) < 2 && !sep(box(a), box(b))) { const id = Math.min(a.id, b.id) + '-' + Math.max(a.id, b.id); if (!over.has(id) && log) console.log('over', id, (i / 60).toFixed(1), a.x.toFixed(0), a.z.toFixed(0), a.p.kind, b.p.kind, a.p === b.p, a.lat.toFixed(1), b.lat.toFixed(1), a.sp.toFixed(1), b.sp.toFixed(1), a.holds.length, b.holds.length, a.kind, b.kind); over.add(id); } } }
   }
-  const lim = Math.ceil(MIN * 0.4), fail = red > lim || over.size > lim * 2 || off > lim || hard > 0 || bad.length > 0;
+  const lim = Math.ceil(MIN * 0.4), fail = !(n > 0) || red > lim || over.size > lim * 2 || off > lim || hard > 0 || bad.length > 0;
   console.log(`${fail ? 'FAIL' : 'ok  '} ${who}: ${(n / sum).toFixed(0)} cars, mean ${(sp / n * 3.6).toFixed(0)} km/h, ${T.spawned} came, ${T.removed} went, ${T.knots} knots | red ${red}, overlaps ${over.size}, swings ${swing}, off the street ${off}, stood > 100 s ${hard} ${JSON.stringify(why)}, longest wait but for a light ${worst.toFixed(0)} s, seen to appear ${bad.length} | ${(cost / N).toFixed(3)} ms a step, worst ${top.toFixed(1)}, over 4 ms ${slow}, start ${boot.toFixed(0)} ms${bus[0] ? `, buses in their lane ${(bus[1] / bus[0] * 100).toFixed(0)} %` : ''}`); eg.slice(0, 6).forEach(s => console.log('       ' + s)); if (RP.sys.errors.length) console.log(RP.sys.errors);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
