@@ -1147,6 +1147,7 @@ const TYP = (g, id) => CATALOG.TYCOON.PASSES[g][id].price, TYQ = (id) => CATALOG
 test('tycoon: the catalogue matches tycoon-shop.js, in whole emeralds or whole mangos', async () => {
   assert.deepEqual(Object.keys(CATALOG.TYCOON.GAMES), ['heartwood', 'motherlode', 'gearhead']);
   assert.equal(TYP('heartwood', 'x2'), 24 * 17); assert.equal(TYQ('cash60'), 13 * 17);   // 449 and 249 Robux, 40% off: $3.36, $1.86
+  for (const g of ['heartwood', 'motherlode', 'gearhead']) assert.equal(TYP(g, 'offline'), 21 * 17); assert.equal(TYP('gearhead', 'vip'), 11 * 17); assert.equal(TYP('motherlode', 'lift'), 8 * 17);   // $2.99, $1.49, $1.12 (owner decision, 24 December 2026)
   assert.equal(TYP('motherlode', 'crew1'), 89); assert.equal(TYQ('cash5'), 23);    // 99 Robux $0.74; 25 Robux $0.19: under $0.99, whole mangos
   assert.equal(TYQ('boost10'), 44);
   for (const g of Object.keys(CATALOG.TYCOON.PASSES)) for (const [id, p] of Object.entries(CATALOG.TYCOON.PASSES[g])) {

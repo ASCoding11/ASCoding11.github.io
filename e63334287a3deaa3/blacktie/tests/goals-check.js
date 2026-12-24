@@ -7,7 +7,7 @@
  *   chase   Coast Road: the helicopter shot down with the car gun, a saloon taken from its crew and driven, no shots at all
  *   free, jobs   the rest
  *   saves   old and damaged saves; kept once earned; nobody without the Locker is told about looks
- *   looks   the six looks these earn: only for what they say, never priced
+ *   looks   every goal and medal together give no look
  *   fit     the mission list, the pause screen (kept, lost, still possible) and the results, wrecks too, in both languages, at four sizes; the list by arrow keys
  * SHOTS=<folder> keeps pictures.
  */
@@ -156,13 +156,8 @@ run({
     ok(r.on === 1 && !r.lines.length && r.kept[1] === 'goal on', 'kept after a reload, and a later run that breaks it says nothing and takes nothing', r); ok(!r.locker && !/locker|\blooks?\b/i.test(r.words), 'no word of looks to somebody who can’t see the Locker');
   },
   async looks(b) {
-    const p = await open(b), r = await p.evaluate(async cat => {
-      const K = RP.Locker.kit, L = RP.Goals.list, o = { bad: [] }, NEW = [['suit', 63, 'villa', ['guests', 'hands', 'lose']], ['finish', 63, 'piazza', ['pistol', 'nade', 'close']], ['shades', 63, 'free', ['kinds', 'villa']], ['car', 63, 'chase', ['hush']], ['car', 64, 'job-high', ['dent']]], key = { suit: 's', finish: 'f', shades: 'g', car: 'c' }, has = (s, n) => K.state().e.includes(key[s] + n);
-      NEW.forEach(([s, n, m, ids]) => { RP.save.goals = {}; Object.keys(L).forEach(k => { if (k !== m) RP.save.goals[k] = L[k].map(g => g.id); }); RP.save.goals[m] = ids.slice(1); if (m === 'chase') RP.save.goals[m] = ['heli', 'saloon']; K.sync(); if (has(s, n)) o.bad.push([s, n, 'too soon']); NEW.filter(q => q[2] !== m && !has(q[0], q[1])).forEach(q => o.bad.push(q)); RP.save.goals = {}; localStorage.removeItem('blacktie:locker'); K.count('x'); if (K.state().e.length) o.bad.push(['left over', K.state().e]); RP.save.goals[m] = ids; K.sync(); if (!has(s, n) || K.state().e.length !== 1) o.bad.push([s, n, 'not earned', K.state().e]); localStorage.removeItem('blacktie:locker'); RP.save.goals = {}; K.count('x'); });
-      RP.save.done = { 'job-sprint': { done: true, best: 30 }, 'job-high': { done: true, best: 56.1 }, 'job-launch': { done: true, best: 60 } }; K.sync(); if (has('suit', 64)) o.bad.push('a silver will do'); RP.save.done['job-high'].best = 56; K.sync(); if (!has('suit', 64)) o.bad.push('three golds');
-      o.priced = K.cfg.earned.filter(e => cat.includes(e.name)).map(e => e.name); o.n = K.cfg.earned.length; return o;
-    }, require('fs').readFileSync(require('path').resolve(__dirname, '../../shop/catalog/blacktie.js'), 'utf8'));
-    ok(!r.bad.length, 'each look for what it says and nothing less', r.bad); ok(!r.priced.length && r.n === 14, 'none of them is in the shop’s list', r);
+    const p = await open(b), r = await p.evaluate(() => { const K = RP.Locker.kit, L = RP.Goals.list; RP.save.goals = {}; Object.keys(L).forEach(k => { RP.save.goals[k] = L[k].map(g => g.id); }); RP.save.done = { 'job-sprint': { done: true, best: 1 }, 'job-high': { done: true, best: 1 }, 'job-launch': { done: true, best: 1 } }; K.sync(); return { e: K.state().e, n: (K.cfg.earned || []).length }; });
+    ok(!r.e.length && !r.n, 'every goal and medal gives no look', r);
   },
   async fit(b) {
     for (const lang of ['en', 'es']) for (const [w, h, touch] of [[1366, 768, 0], [844, 390, 1], [667, 375, 1], [390, 844, 1]]) {

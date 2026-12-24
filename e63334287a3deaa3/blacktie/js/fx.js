@@ -313,12 +313,13 @@
     for (i = 0; i < nf; i++) { var l = new T.PointLight(0xffc27a, 0, 14, 2); R.scene.add(l); F.flashLights.push({ l: l, t: 0, max: 0.06, i0: 0 }); }
     F.smokes = [];
 
-    // contact shadows: a soft dark patch under everyone's feet and under every car. Without sun shadows (Low) it is
-    // what stops people floating; with them it is the darkening where a body meets the ground, and it still shows
-    // when someone stands in a building's shade
+    // contact shadows: a soft dark patch under everyone's feet and under every car, the darkening where a body meets the
+    // ground (their real shadows: render.js, on Low shades.js). It still shows when someone stands in a building's shade. Low has no contact shading, so
+    // there it is darker out of the sun, and people near by have one under each shoe as well
     var bg = new T.PlaneGeometry(1, 1); bg.rotateX(-Math.PI / 2);
-    F.blobMat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: R.q.shadow ? 0.3 : 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
-    F.blobs = new T.InstancedMesh(bg, F.blobMat, 72); F.blobs.count = 0; F.blobs.frustumCulled = false; F.blobs.renderOrder = 1; R.scene.add(F.blobs);
+    F.blobMat = new T.MeshBasicMaterial({ map: RP.tex.blob, color: 0x000000, transparent: true, opacity: R.q.shadow ? 0.3 : 0.36, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+    if (!R.q.shadow) F.blobMat.onBeforeCompile = function (sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n\tdiffuseColor.a *= 1.0 + 0.6 * ( 1.0 - sunMap( cameraPosition + vFogDir, 1.0, uSunMap[ 3 ].x ) );'); };
+    F.blobs = new T.InstancedMesh(bg, F.blobMat, 100); F.blobs.count = 0; F.blobs.frustumCulled = false; F.blobs.renderOrder = 1; R.scene.add(F.blobs);
     F.underMat = new T.MeshBasicMaterial({ map: underTex(), color: 0x000000, transparent: true, opacity: 0.72, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
     F.under = new T.InstancedMesh(bg, F.underMat, 40); F.under.count = 0; F.under.frustumCulled = false; F.under.renderOrder = 1; R.scene.add(F.under);
   };
@@ -592,6 +593,10 @@
         else if (en.state === 'swim') continue;
         _bq.set(0, 0, 0, 1); _bp.set(ep.x, by + 0.03, ep.z); _bsv.set(bsz, 1, bsz);
         _e.compose(_bp, _bq, _bsv); F.blobs.setMatrixAt(nb++, _e);
+        if (!R.q.shadow && ex * ex + ez * ez < 320 && nb < 98 && en.actor.bones) for (var sd = 0; sd < 2; sd++) {
+          var fe = en.actor.bones[sd ? 'foot_r' : 'foot_l'].matrixWorld.elements, be = en.actor.bones[sd ? 'ball_r' : 'ball_l'].matrixWorld.elements, sx = (fe[12] + be[12]) / 2, sz = (fe[14] + be[14]) / 2, sg = RP.W.ground(sx, sz, be[13] + 0.12).y, up = 1 - M.smooth((be[13] - sg - 0.05) / 0.2); if (up < 0.1) continue;
+          _bq.setFromAxisAngle(_up, Math.atan2(be[12] - fe[12], be[14] - fe[14])); _e.compose(_bp.set(sx, sg + 0.032, sz), _bq, _bsv.set(0.27 * up, 1, 0.48 * up)); F.blobs.setMatrixAt(nb++, _e);
+        }
       }
       F.blobs.count = nb; F.blobs.instanceMatrix.needsUpdate = true;
       // under cars: the ones that move, and the parked ones close by

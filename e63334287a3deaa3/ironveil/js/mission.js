@@ -51,7 +51,6 @@
     for (const t of L.targets) { const was = !!(cp && cp.ids.indexOf(t.id) >= 0); t.planted = was;
       if (was) { if (t.optional) M.opt++; else M.done++; if (!t.destroyed) { t.k.blow(true); t.destroyed = true; } } else if (t.destroyed) { t.k.mend(); t.destroyed = false; } }
     st = cp ? Object.assign({}, cp.st) : {};
-    if (!fromCp) M.vet = true; if (MO.settings.diff !== 'veteran') M.vet = false;      // (Veteran from the first minute to the last: the record's `vet`, for the Locker's looks; core.js's applyDiff clears it too)
     if (!fromCp) { M.time = 0; M.retries = 0; P.reset(L.spawn); } else { P.reset(cp ? cp.pos : L.spawn); M.retries++; }
     MO.weapon.reset(); MO.actions.reset(); MO.hud.clock(''); MO.hud.escort('');
     for (const p of L.posts) { if (def.skipPost && def.skipPost(p, st)) continue; if (cp && L.targets.some((t) => t.planted && Math.hypot(t.x - p.x, t.z - p.z) < 16)) continue; if (Math.hypot(p.x - P.pos.x, (p.perch || 0) - P.pos.y, p.z - P.pos.z) < 14) continue; MO.enemies.spawn(p.k, p.x, p.z, p); }      // (skipPost: a mission leaves out the posts of parts already behind you)
@@ -72,9 +71,9 @@
      title then offers Continue. One is kept, whichever mission it is from; the next one made replaces it, and finishing
      that mission or resetting the story clears it. saved(): it, if it is for this mission and in one piece; resume():
      take it up again (main.js then begins from it). A mission's own state `st` must stay plain numbers, words and flags */
-  function keep() { if (MO.mp || !cp) return; MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries, vet: M.vet ? 1 : 0, tl: Object.values(M.tally()) }; MO.store(); }
+  function keep() { if (MO.mp || !cp) return; MO.save.cp = { id: D().id, ids: cp.ids, pos: cp.pos, st: cp.st, time: Math.round(M.time * 10) / 10, retries: M.retries, tl: Object.values(M.tally()) }; MO.store(); }
   M.saved = () => { const c = MO.save.cp, n = Number.isFinite, p = c && c.pos; return !MO.mp && c && c.id === D().id && Array.isArray(c.ids) && p && n(p.x) && n(p.z) && n(p.yaw) && (p.y === undefined || n(p.y)) && c.st && typeof c.st === 'object' ? c : null; };
-  M.resume = () => { const c = M.saved(); if (!c) return false; cp = { ids: c.ids.slice(), pos: Object.assign({}, c.pos), st: Object.assign({}, c.st) }; M.time = Math.max(0, +c.time || 0); M.retries = Math.max(0, +c.retries || 0) - 1; M.vet = !!c.vet; resumed = [0, 1, 2].map((i) => Math.max(0, Math.floor(+(Array.isArray(c.tl) ? c.tl[i] : 0)) || 0)); return true; };      // (one less: begin counts coming back in as a retry, and this is not one)
+  M.resume = () => { const c = M.saved(); if (!c) return false; cp = { ids: c.ids.slice(), pos: Object.assign({}, c.pos), st: Object.assign({}, c.st) }; M.time = Math.max(0, +c.time || 0); M.retries = Math.max(0, +c.retries || 0) - 1; resumed = [0, 1, 2].map((i) => Math.max(0, Math.floor(+(Array.isArray(c.tl) ? c.tl[i] : 0)) || 0)); return true; };      // (one less: begin counts coming back in as a retry, and this is not one)
   /* a target is dealt with: count it, make a checkpoint, tell the mission */
   function finish(t) {
     const def = D(); t.k.blow(false); t.destroyed = true;
@@ -124,7 +123,7 @@
     if (M.state === 'done') return; M.state = 'done'; const def = D(), tl = M.tally(), acc = tl.s ? tl.h / tl.s : 0, par = def.par || [300, 450];
     const pts = (M.time < par[0] ? 2 : M.time < par[1] ? 1 : 0) + (acc >= 0.45 ? 2 : acc >= 0.28 ? 1 : 0) + (M.retries === 0 ? 1 : 0);
     const grade = ['Ragged', 'Loud', 'Steady', 'Clean', 'Sharp', 'Textbook'][pts];
-    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); if (M.vet) sv.vet = 1; sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; if (MO.save.cp && MO.save.cp.id === def.id) delete MO.save.cp; MO.store();      // (finished: next time, open on the next one not yet beaten)
+    const sv = MO.save.missions[def.id] || {}; sv.done = true; sv.best = Math.max(sv.best || 0, pts); sv.time = sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time); MO.save.missions[def.id] = sv; delete MO.save.last; if (MO.save.cp && MO.save.cp.id === def.id) delete MO.save.cp; MO.store();      // (finished: next time, open on the next one not yet beaten)
     if (MO.service) { MO.service.finish(pts, acc); MO.service.results(document.getElementById('rc-done')); }
     const $ = (id) => document.getElementById(id), mm = Math.floor(M.time / 60), ss = Math.floor(M.time % 60);
     $('g-line').textContent = T(def.doneLine); $('g-grade').textContent = T(grade);
