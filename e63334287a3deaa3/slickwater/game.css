@@ -461,3 +461,8 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 body.touch:not(.driving) #radioTag{opacity:0!important}
 /* a small upright phone: the city's names stand higher and wider, clear of the radio, the dial and the way out of the car */
 @media (orientation:portrait) and (max-height:760px){ body.touch #place{top:calc(var(--t) + 196px);max-width:calc(100vw - 20px)} body.touch:has(#subs div) #place{top:calc(var(--t) + 252px)} body.touch:has(#subs div):has(#place.on) #radioBtn{opacity:0;pointer-events:none} body.touch #place{margin-top:-7px} }
+/* the gauges of a job have the job's plate behind them, one piece with it: brick, leaves and sky made the ticks hard to see. The name of a job stands where they are: they wait for it */
+#meters{position:relative;isolation:isolate;width:max-content} #meters:has(>*)::after{content:'';position:absolute;z-index:-1;inset:var(--mt,-2px) -14px -9px -38px;background:rgba(12,17,22,.54);border-radius:3px} body.touch #meters:has(>*)::after{inset:var(--mt,-2px) -8px -6px -27px}
+body:has(#card.on:not(.done)) #meters{opacity:0}
+#meters:has(>*){--mt:2px} #objective.calm~#meters:has(>*){--mt:-12px} body.touch #objective.calm~#meters:has(>*){--mt:0px} body.touch #meters:has(>*){margin-bottom:5px}
+body:not(.touch) #objective.calm~#meters{margin-top:-24px;transition:margin .25s .5s} body:not(.touch) #objective.calm~#meters:has(>*){--mt:-6px}

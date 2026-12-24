@@ -66,5 +66,5 @@
       now = h; Hi.cur = h.id; if (h.always) { Hi.told = true; saidSlow(true); } else S.n[h.id] = (S.n[h.id] || 0) + 1; held[h.id] = -150; left = 9; draw(); el.classList.add('on'); return;
     }
   }
-  RP.sys.add('hints', { order: 94, init: function () { el = document.getElementById('hint'); }, start: function () { moved = steered = 0; held = {}; pause = 3; first = null; }, clear: function () { hide(3); first = null; }, frame: frame });
+  RP.sys.add('hints', { order: 94, init: function () { el = document.getElementById('hint'); }, start: function () { moved = steered = 0; held = {}; pause = 1.5; first = null; }, clear: function () { hide(3); first = null; }, frame: frame });
 })();
