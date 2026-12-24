@@ -42,3 +42,487 @@ Gyro Gearloose
 Professor Calculus
 Dana Scully
 Wallace
+
+[add]
+Mandark
+James Wilson
+Lisa Cuddy
+Allison Cameron
+Robert Chase
+Eric Foreman
+Richard Webber
+Mark Sloan
+Alex Karev
+Izzie Stevens
+George O'Malley|george omalley
+Owen Hunt
+Arizona Robbins
+Callie Torres
+April Kepner
+Jackson Avery
+Teddy Altman
+Addison Montgomery
+Preston Burke
+Jo Wilson
+Doug Ross
+John Carter
+Mark Greene
+Peter Benton
+Abby Lockhart
+Michael Robinavitch|robby
+Trapper John
+BJ Hunnicutt
+Charles Winchester
+Frank Burns
+Margaret Houlihan
+Sherman Potter
+Julian Bashir
+The Doctor Voyager|emergency medical hologram|emh
+Phlox
+Christine Chapel
+Jadzia Dax
+Wesley Crusher
+Noonien Soong
+Miles O'Brien|miles obrien
+Carol Marcus
+Emory Erickson
+River Song
+Zoe Heriot
+Nyssa
+Walter White
+Gale Boetticher
+Reed Richards
+Victor von Doom|doctor doom
+Otto Octavius
+Curt Connors Lizard
+Moira MacTaggert
+Cecilia Reyes
+Christine Palmer
+Scott Lang
+Erik Selvig
+Darcy Lewis
+Jane Foster Thor
+Arnim Zola
+Abraham Erskine
+Howard Stark
+Ivan Vanko
+Justin Hammer
+Maya Hansen
+Ho Yinsen
+Ray Palmer
+Michael Holt
+Silas Stone
+Harleen Quinzel|harley quinn
+Emil Hamilton
+Brainiac 5
+T O Morrow
+Niles Caulder
+Felicity Smoak
+Curtis Holt
+Martin Stein
+Lena Luthor
+Doctor Moreau
+Professor Lidenbrock|otto lidenbrock
+Cyrus Smith
+Robur
+Professor Aronnax|pierre aronnax
+Time Traveller
+Dr Faustus|faust
+Dr Pretorius
+Herbert West
+Professor Snape
+Severus Snape
+Professor Slughorn|horace slughorn
+Madam Pomfrey
+Nicolas Flamel
+Newt Scamander
+John Hammond
+Dr Indiana Jones|indiana jones
+Henry Jones Sr
+Elsa Schneider
+Dr Robert Langdon|robert langdon
+Ellie Arroway
+Dr Strangelove
+Professor Brainard|ned brainard
+Dr Zira
+Cornelius
+Dr Zaius
+Will Rodman
+Dr Erin Gilbert|erin gilbert
+Phoebe Spengler
+Dr Ryan Stone|ryan stone
+Dr Mann
+Murph Cooper|murph
+Professor Brand
+Ian Donnelly
+S R Hadden
+Dr Grace Augustine|grace augustine
+Max Patel
+Dr Norm Spellman
+Dr Miles Warren|jackal
+Dr Michael Morbius|morbius
+Dr Thomas Wayne|thomas wayne
+Mohinder Suresh
+Chandra Suresh
+Dr Ross Geller|ross geller
+Dr Richard Burke
+Dr Spaceman|leo spaceman
+Dr Kenneth Noisewater|kenneth noisewater
+Dr Leo Marvin|leo marvin
+Dr Hannibal Lecter|hannibal lecter
+Dr Frasier Crane|frasier crane
+Dr Niles Crane|niles crane
+Dr Lilith Sternin
+Dr Melfi
+Dr Sam Beckett|sam beckett
+Dr Daniel Jackson|daniel jackson
+Samantha Carter
+Rodney McKay
+Dr Elizabeth Weir
+Dr Carson Beckett
+Dr Janet Fraiser
+Dr Zelenka
+Dr Bill Lee
+Nicholas Rush
+Eli Wallace
+Dr Bob
+Dr N Gin|n gin
+Dr Nitrus Brio
+N Tropy|doctor n tropy
+Gerald Robotnik
+Dr Eggman Nega
+Dr Cossack
+Professor Rowan
+Professor Juniper
+Professor Sycamore
+Professor Magnolia
+Professor Sada
+Professor Turo
+Professor Willow
+Professor Laventon
+Dr Fuji
+Professor Krane
+Dr Breen|wallace breen
+Judith Mossman
+Alyx Vance
+Dr Magnusson
+Dr Rosenberg
+Cave Johnson
+Doug Rattmann
+Dr Edward Richtofen|richtofen
+Dr Ludvig Maxis|maxis
+Dr Peck
+Dr Mordin Solus|mordin solus
+Liara T'Soni|liara
+Dr Chakwas|karin chakwas
+Tali Zorah
+Miranda Lawson
+Dr Gavin Archer
+Dr Albert Wesker|albert wesker
+Dr James Marcus
+Dr Oswell Spencer|oswell spencer
+Dr Alexia Ashford
+Mother Miranda
+Dr Suchong|yi suchong
+Dr Tenenbaum|brigid tenenbaum
+Dr Steinman|j s steinman
+Sophia Lamb
+Rosalind Lutece
+Robert Lutece
+Dr Animo
+Azmuth
+Jayce Talis|jayce
+Heimerdinger
+Singed
+Ekko
+Professor Paradox
+Dr Polaris
+Dr Psycho
+Dr Phosphorus
+Dr Destiny
+Dr Alchemy
+Dr Mid-Nite
+Dr Thirteen
+Dr Nemesis
+Dr Minerva
+Dr Sun
+Dr Demonicus
+Dr Karla Sofen|moonstone
+Dr Elizabeth Ross|betty ross
+Dr List
+Holden Radcliffe
+Dr Venkat Kapoor
+Dr Lewis Zimmerman
+Dr Pulaski|katherine pulaski
+Dr Leah Brahms
+Dr Pollard
+Dr M'Benga
+Michael Burnham
+Paul Stamets
+Sylvia Tilly
+Dr Who Fourteenth Doctor|fourteenth doctor
+Fifteenth Doctor
+Fugitive Doctor
+Dr Temperance Brennan|temperance brennan|bones
+Jack Hodgins
+Angela Montenegro
+Camille Saroyan
+Zack Addy
+Lance Sweets
+Dr Mallard|ducky mallard
+Abby Sciuto
+Dr Jordan Palmer|jimmy palmer
+Dr Grissom|gil grissom
+Sara Sidle
+Nick Stokes
+Greg Sanders
+Dr Al Robbins
+Dr Raymond Langston
+Dr Maura Isles|maura isles
+Dr Megan Hunt
+Dr Kay Scarpetta
+Dr Spencer Reid|spencer reid
+Dr Lightman|cal lightman
+Dr Gillian Foster
+Dr Charlie Eppes|charlie eppes
+Dr Larry Fleinhardt
+Dr William Bell
+Dr Claw
+Ludwig Von Drake
+Fenton Crackshell|gizmoduck
+Mojo Jojo
+Dr Drakken
+Dr Director
+Dr Ann Possible|ann possible
+Dr James Possible|james possible
+Wade Load
+Dr Wakeman|nora wakeman
+Jenny Wakeman
+Dr Two Brains
+Dr Blowhole
+Kowalski
+Dr Hamsterviel
+Jumba Jookiba|jumba
+Professor Membrane
+Dr Bad-Vibes
+Dr Krieger|algernop krieger
+Dr Venture|rusty venture
+Dr Thaddeus Venture
+Billy Quizboy
+Pete White
+Dr Orpheus
+Dr Weird
+Dr Henry Killinger
+Professor Proton
+Dr Beverly Hofstadter|beverly hofstadter
+Dr Stephanie Barnett
+Dr Bert Kibbler|bert kibbler
+Dr Ramona Nowitzki
+Barry Kripke
+Dr Gablehauser
+Dr Siebert
+Dr Sturgis|john sturgis
+Dr Linkletter
+Dr Chris Taub
+Dr Lawrence Kutner
+Dr Remy Hadley
+Dr Martha Masters
+Dr Jessica Adams
+Dr Chi Park
+Dr Max Goodwin|max goodwin
+Dr Iggy Frome
+Dr Lauren Bloom
+Dr Floyd Reynolds
+Dr Sharpe
+Dr Helen Sharpe
+Dr Claire Browne|claire browne
+Dr Neil Melendez
+Dr Aaron Glassman
+Dr Audrey Lim
+Dr Morgan Reznick
+Dr Alex Park
+Dr Conrad Hawkins
+Dr Devon Pravesh
+Dr Nic Nevin
+Dr Mina Okafor
+Dr Bell
+Dr AJ Austin
+Dr Kerry Weaver
+Dr Robert Romano
+Dr Elizabeth Corday
+Dr Luka Kovac
+Dr Neela Rasgotra
+Dr Greg Pratt
+Dr Archie Morris
+Dr Abby Lockhart
+Dr Ray Barnett
+Dr Michael Gallant
+Dr Dave Malucci
+Dr Jing-Mei Chen
+Dr Cleo Finch
+Dr Lucy Knight
+Dr Susan Lewis
+Dr Anspaugh
+Dr Mel King
+Dr Samira Mohan
+Dr Trinity Santos
+Dr Heather Collins
+Dr Dennis Whitaker
+Dr Cassie McKay
+Dr Frank Langdon
+Dr Jack Abbot
+Dr Quinn Medicine Woman
+Dr Joel Fleischman|joel fleischman
+Dr Kildare TV
+Dr Ben Casey|ben casey
+Dr Marcus Welby|marcus welby
+Dr Huxtable|cliff huxtable
+Dr Bob Hartley|bob hartley
+Dr Robert Neville|robert neville
+Dr Alice Krippin
+Dr Sarah Harding|sarah harding
+Simon Tam
+Dr Elisabeth Shaw|elizabeth shaw
+Peter Weyland
+Ash Alien
+Dr Seth Brundle|seth brundle
+frankenstein|victor frankenstein
+doc brown|emmett brown|dr emmett brown
+rick|rick sanchez
+professor farnsworth|hubert farnsworth
+professor frink|john frink
+dr hibbert|julius hibbert
+dr nick|nick riviera
+dr house|gregory house
+grey|meredith grey
+dr bailey|miranda bailey
+dr quinn|michaela quinn
+turk|christopher turk
+jd|john dorian
+tony stark|iron man
+spider man|peter parker
+beast|hank mccoy
+professor x|charles xavier
+dr strange|stephen strange
+scarecrow|jonathan crane
+dr freeze|victor fries|mr freeze
+poison ivy|pamela isley
+man bat|kirk langstrom
+dr jekyll|henry jekyll
+dr watson|john watson
+doc ock|dr octopus|otto octavius
+dr eggman|dr robotnik|ivo robotnik
+e gadd|elvin gadd
+professor layton|hershel layton
+dr kleiner|isaac kleiner
+Jemma Simmons
+Dr Cyclops
+Dr Mabuse
+Dr Caligari
+Dr Phibes
+Dr Benton Quest|benton quest
+Dr Zin
+Professor Pat Pending
+Dr Marvin Monroe|marvin monroe
+Dr Christmas Jones|christmas jones
+Dr Holly Goodhead|holly goodhead
+Dr Loomis|sam loomis
+David Levinson
+Dr Alfred Lanning|alfred lanning
+Dr Serizawa|daisuke serizawa
+Dr Halsey|catherine halsey
+Dr Hermann Gottlieb|hermann gottlieb
+Dr Newton Geiszler|newt geiszler
+Professor Kirke|digory kirke
+Uncle Andrew|andrew ketterley
+Doctor Cornelius|dr cornelius
+Mr Peabody
+Doc Martin|martin ellingham
+Dr Finlay
+Dr Ruth Galloway|ruth galloway
+Dr Tony Hill|tony hill
+Dr Quincy|quincy me
+Wasabi
+Chester V
+Professor Porter|archimedes porter
+Jane Porter
+Milo Thatch
+Dr Joshua Sweet|joshua sweet
+Moliere Mole|mole atlantis
+Dr Delbert Doppler|delbert doppler
+Dr Frankenollie
+Chrome Dr Stone
+Kaseki
+Dr Hell
+Dr Tenma|umataro tenma
+Professor Ochanomizu
+Senbei Norimaki
+Dr Kureha
+Tony Tony Chopper|chopper
+Vegapunk|dr vegapunk
+Caesar Clown
+Trafalgar Law
+Franky
+Orochimaru
+Shizune
+Dr Briefs
+Dr Myuu
+Dr Wheelo
+Dr Hedo
+Kurisu Makise
+Rintaro Okabe
+Edward Elric
+Shou Tucker
+Tim Marcoh
+Winry Rockbell
+Kenzo Tenma
+Black Jack
+Professor Hojo|hojo
+Cid Highwind
+Professor Gast
+Lucrecia Crescent
+Dr Odine
+Dr Nefarious
+Dr Andonuts|jeff andonuts
+Dr Crygor
+Challus Mercer
+Deathshead|wilhelm strasse
+Huey Emmerich
+Naomi Hunter
+Sokolov
+Granin
+Dr Fred Edison
+Richard Daystrom
+Dr Soran
+Ira Graves
+Dr Thorndyke
+The Thinking Machine|professor van dusen
+Dr Fu Manchu|fu manchu
+Dr Rieux
+Dr Zhivago|yuri zhivago
+Charles Bovary
+Tertius Lydgate
+Dr Manette
+Dr Sloper
+Dr Aziz
+Dr Rank
+Dr Stockmann
+Dr Gibbs
+Dr Iannis
+Henry Higgins|professor higgins
+Professor Branestawm
+Jack Shephard
+Juliet Burke
+Pierre Chang
+Leslie Arzt
+Kate Heightmeyer
+Dr Cottle
+Dr Brenner|martin brenner
+Dr Owens|sam owens
+Robert Ford Westworld
+Arnold Weber
+Bernard Lowe
+Ogden Wernstrom|wernstrom
+Amy Wong
+Professor Calamitous
+hal emmerich|otacon

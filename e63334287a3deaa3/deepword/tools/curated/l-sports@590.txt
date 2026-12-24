@@ -343,5 +343,18 @@ Sagol kangjei
 Trugo
 Abula
 Salto del pastor
+kubb
+jugger
+baton twirling
+club throw
+tamburello
+chunkey
+table cricket
+kumdo
+longsword fencing
+rapier fencing
+devil sticks
+stick pull
+wheelchair fencing
 
 [drop]

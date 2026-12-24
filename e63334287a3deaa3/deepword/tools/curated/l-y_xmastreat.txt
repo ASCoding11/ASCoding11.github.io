@@ -43,3 +43,202 @@ stollen
 pfeffernusse
 pizzelle
 buche de noel
+
+[add]
+Springerle
+Bethmannchen
+Dominosteine
+Aachener Printen|printen
+Basler Lackerli
+Spitzbuben
+Mailanderli
+Brunsli
+Chrabeli
+Anisplatzchen
+Coconut macaroons
+Hildabrotchen
+Husarenkrapfen
+Florentines
+Rum balls
+Ricciarelli
+Cavallucci
+Mostaccioli
+Zelten
+Buccellato
+Cartellate
+Pandolce
+Amaretti
+Befanini
+Roccoco
+Susamielli
+Mantecados
+Roscon de Reyes
+Alfajores
+Peladillas
+Bolo Rei
+Rabanadas
+Filhoses
+Sonhos
+Azevias
+Bolo Rainha
+Thirteen desserts|13 desserts
+Calissons
+Nougat
+Pain d'epices|pain depices
+Papillotes
+Mendiants
+Marrons glaces
+Galette des rois
+Pompe a l'huile
+Fattigmann
+Berlinerkranser
+Serinakaker
+Goro
+Smultringer
+Pebernodder
+Aebleskiver
+Risalamande
+Risgrynsgrot|rice porridge
+Brunkager
+Klejner
+Knack
+Ischoklad
+Mandelmusslor
+Polkagris
+Quality Street
+Celebrations
+Cadbury Roses
+Heroes
+Matchmakers
+After Eight
+Selection box
+Toblerone
+Ferrero Rocher
+Bendicks Bittermints
+Turkish delight
+Sugared almonds
+Brandy snaps
+Christmas crack|saltine toffee
+Haystacks
+Pretzel hugs
+Grinch popcorn
+Kolaczki
+Molasses cookies
+Ginger molasses cookies
+Gingerbread village
+Sugar cookie bars
+Lemon bars
+Pecan tassies
+Pecan pie bars
+Raspberry bars
+Cherry winks
+Fruitcake cookies
+Date nut bread
+Pumpkin bread
+Cranberry bread
+Wassail
+Mulled cider
+Hot apple cider
+Cranberry punch
+Christmas tree brownies
+Santa hat brownies
+Grinch cookies
+Chocolate covered cherries
+Cherry cordials
+Bonbons
+Turtles|pecan turtles
+Chocolate covered Oreos
+White chocolate pretzels
+Peppermint meringues
+Meringue mushrooms
+Marshmallow snowmen
+Peppermint marshmallows
+Spiced nuts
+Cinnamon almonds
+Popcorn balls
+Candied orange peel
+Candied ginger
+Orange slices candy
+Gumdrops
+Gumdrop cake
+Spice drops
+Starlight mints
+Peppermint puffs
+Christmas hard candy
+Clear toy candy|barley candy
+Strawberry bon bons
+Chocolate covered marshmallows
+Mallomars
+Champurrado
+Ponche navideno
+Rompope
+Atole
+Natilla
+Pan de Pascua
+Arroz con leche
+Tembleque
+Arroz con dulce
+Pan dulce
+Rosca de Reyes
+Bibingka
+Puto bumbong
+Leche flan
+Queso de bola
+Ube halaya
+Sorrel drink
+Guava duff
+Black cake
+Makowiec|poppy seed roll
+Piernik
+Kutia
+Pierniczki
+Bejgli
+Szaloncukor
+Vanocka
+Linecke cukrovi
+Pracny
+Vosi hnizda
+Kozunak
+Kozuli
+Christopsomo
+Diples
+Vasilopita
+Pavlova
+Strawberry shortcake
+Kinderpunsch
+Chocolate fondue
+Eggnog ice cream
+Gingerbread latte
+Kringla
+Pecan sandies
+Butter tarts
+Nanaimo bars
+Peppermint brownies
+Mint chocolate chip cookies
+Andes mint cookies
+Chocolate peppermint cookies
+Red velvet cookies
+Christmas cupcakes
+Christmas cake pops
+Reindeer cupcakes
+Snowman cupcakes
+Christmas tree cupcakes
+Candy cane fudge
+Eggnog fudge
+Gingerbread fudge
+White chocolate fudge
+Chocolate dipped strawberries
+Hot chocolate bombs
+Gingerbread pancakes
+Cinnamon star bread
+Sticky buns
+Coffee cake
+Cranberry orange scones
+Panettone bread pudding
+Cranberry white chocolate cookies
+Chocolate mint bars
+Peppermint popcorn
+Christmas popcorn
+Chex mix
+Candied popcorn
+Sugar cookie fudge

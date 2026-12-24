@@ -37,3 +37,301 @@ molasses
 browned butter
 espresso powder
 pretzels
+
+[add]
+Chocolate chunks
+Dark chocolate chips
+Semisweet chocolate chips|semi-sweet chips
+Milk chocolate chips
+Mini chocolate chips
+Chocolate wafers
+Ruby chocolate
+Peppermint
+Peppermint bark
+Dried cherries
+Dried apricots
+Dried blueberries
+Dried mango
+Crystallized ginger|candied ginger
+Candied orange peel
+Lemon zest
+Orange extract
+Coconut flakes|shredded coconut
+Toasted coconut
+Rolled oats|old fashioned oats
+Quick oats
+Heath bar
+Butterfinger
+Buncha Crunch
+3 Musketeers|Three Musketeers
+Mars bar
+Bounty
+Aero
+Smarties
+Cinnamon sugar
+Cookie butter
+Speculoos
+Graham cracker crumbs
+Ritz crackers
+Saltine crackers
+Popcorn
+Cheerios
+Fruity Pebbles
+Cocoa Puffs
+Froot Loops
+Lucky Charms
+Cinnamon Toast Crunch
+Golden Grahams
+Trail mix
+Muesli
+Wheat bran
+Wheat germ
+Oat bran
+Spelt flour
+Rye flour
+Buckwheat flour
+Coconut flour
+Oat flour
+Rice flour
+Gluten free flour
+Cake flour
+Bread flour
+Self-rising flour
+Cassava flour
+Chickpea flour
+Xanthan gum
+Applesauce
+Zucchini
+Carrots
+Sweet potato
+Yogurt
+Greek yogurt
+Buttermilk
+Heavy cream
+Evaporated milk
+Almond milk
+Oat milk
+Coconut milk
+Egg yolk
+Egg white
+Flax egg
+Aquafaba
+Vegan butter
+Lard
+Ghee
+Olive oil
+Canola oil
+Turbinado sugar
+Demerara sugar
+Coconut sugar
+Muscovado sugar
+Raw sugar
+Sanding sugar
+Pearl sugar
+Corn syrup
+Golden syrup
+Brown rice syrup
+Stevia
+Monk fruit sweetener
+Date syrup
+Jaggery
+Treacle
+Vanilla bean
+Vanilla paste
+Rum extract
+Coconut extract
+Lemon extract
+Maple extract
+Butterscotch
+Dulce de leche
+Salted caramel
+Caramel bits
+Peeps
+Gumdrops
+Apricot jam
+Strawberry jam
+Fig jam
+Lemon
+Lime
+Key lime
+Grapefruit
+Kumquat
+Yuzu
+Chai spice
+Five spice
+Black pepper
+Cayenne pepper
+Chili powder
+Anise
+Star anise
+Fennel seed
+Caraway seeds
+Mace
+Rosemary
+Thyme
+Mint leaves
+Rose water
+Orange blossom water
+Saffron
+Turmeric
+Ube
+Pandan
+Black sesame
+Red bean paste
+Parmesan
+Ricotta
+Mascarpone
+Pumpkin puree
+Sunflower seed butter|sunbutter
+Cashew butter
+Pistachio cream
+Kunafa
+Halva
+Funfetti
+Rainbow sprinkles
+Jimmies
+Nonpareils
+Dragees
+Edible pearls
+Colored sugar
+Royal icing
+Frosting
+Icing
+Glaze
+Fondant
+Candy melts
+Almond bark
+White chocolate chunks
+Brownie bits
+Cookie crumbs
+Cake crumbs
+Oreo crumbs
+Nutter Butter
+Chips Ahoy
+Nilla wafers
+Golden Oreos
+Pop-Tarts
+Gummy worms
+Sour Patch Kids
+Swedish Fish
+Starburst
+Peanut M&Ms
+Mini M&Ms
+Peanut butter M&Ms
+Pretzel M&Ms
+Chocolate covered espresso beans
+Coffee grounds
+Instant coffee
+Dark cocoa
+Dutch process cocoa
+Black cocoa
+Carob chips
+Vegan chocolate chips
+Sugar free chocolate chips
+Chocolate bar
+Baking chocolate
+Unsweetened chocolate
+Bittersweet chocolate
+Melted chocolate
+Brittle
+Peanut brittle
+Honeycomb
+Praline
+Candied pecans
+Maple pecans
+Spiced nuts
+Salted peanuts
+Dry roasted peanuts
+Slivered almonds
+Sliced almonds
+Pepitas
+Hemp hearts
+Quinoa
+Puffed rice
+Coconut chips
+Dried figs
+Golden raisins
+Zante currants
+Glace cherries|candied cherries
+Candied fruit
+Mixed peel
+Mincemeat
+Eggnog
+Apple pie spice
+Gingerbread spice
+Speculaas spice
+Pie filling
+Cherry pie filling
+Hot cocoa mix
+Pudding mix
+Jell-O
+Cake mix
+Sugar cookie mix
+Kool-Aid
+Cream
+Vanilla extract
+Granulated sugar
+White sugar
+Light brown sugar
+Dark brown sugar
+Confectioners sugar
+Icing sugar
+Caster sugar
+All-purpose flour
+Baking chips
+Mint chocolate chips
+Peanut butter cups
+Candy bar pieces
+Chocolate kisses
+Cereal flakes
+Bran flakes
+Coconut cream
+Sweetened coconut
+Dried pineapple
+Dried strawberries
+Freeze dried strawberries
+Freeze dried raspberries
+Dried banana
+Dried apple
+Candied lemon
+Lemon peel
+Orange peel
+Lime juice
+Orange juice
+Apple juice
+Pineapple juice
+Root beer extract
+Cherry extract
+Strawberry extract
+Raspberry extract
+Banana extract
+Hazelnut extract
+Butter extract
+Cake batter extract
+Cookie dough bites
+Brownie batter
+Cheesecake
+Sunflower kernels
+Toffee chips
+Caramel chips
+Raspberry chips
+Strawberry chips
+Butterscotch morsels
+White chips
+Chocolate morsels
+Hershey bar
+Mint
+Gingersnaps
+Shortbread
+Biscotti
+Wafer cookies
+Ladyfingers
+Marshmallow bits
+Cereal marshmallows
+Crushed peppermints
+Peppermint candies
+Butter mints
+Lemon drops
+Jelly
+Fruit leather
+Fruit snacks

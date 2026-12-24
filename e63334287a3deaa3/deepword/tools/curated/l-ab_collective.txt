@@ -629,6 +629,9 @@ State|state of ants
 Hood|hood of snails
 Froggery|froggery of frogs
 Snuggle|snuggle of sloths
+labor|labour
+clamor|clamour
+leap|lepe|lepe of leopards
 
 [drop]
 

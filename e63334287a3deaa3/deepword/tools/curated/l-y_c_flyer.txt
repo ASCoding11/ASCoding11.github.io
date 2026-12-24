@@ -43,3 +43,473 @@ Icarus
 Falkor
 Woodstock
 Rocket J. Squirrel
+
+[add]
+Bizarro
+Cyborg Superman
+Mon-El|mon el
+Ultraman
+Doctor Manhattan|dr manhattan
+Hal Jordan
+John Stewart
+Guy Gardner
+Kyle Rayner
+Jessica Cruz
+Simon Baz
+Alan Scott
+Sinestro
+Kilowog
+Atrocitus
+Saint Walker
+Static|static shock|virgil hawkins
+The Ray
+Captain Atom
+Starman
+Stargirl
+Blackfire
+Miss Martian
+Wonder Girl|donna troy|cassie sandsmark
+The Spectre|spectre
+Deadman
+Parallax
+Terra
+Mister Miracle
+Orion
+Lightray
+Metron
+Dawnstar
+Lightning Lad
+Saturn Girl
+Ultra Boy
+Black Orchid
+Jakeem Thunder
+Freddy Freeman|captain marvel jr freddy
+Darla Dudley
+Cyclone
+Sentry|bob reynolds
+Hyperion
+Gladiator
+Quasar
+Moondragon
+Mar-Vell|captain mar vell
+Galactus
+Firelord
+Terrax
+Air-Walker|air walker
+Iron Patriot
+Rescue|pepper potts
+Redwing
+Captain Britain
+Sunfire
+Polaris
+Cannonball
+Sunspot
+Rachel Summers|marvel girl
+Exodus
+Warlock
+Hellion
+Black Bolt
+Wonder Man
+Blue Marvel
+Photon
+America Chavez
+Wiccan
+Hulkling
+Doctor Doom
+Molecule Man
+Agatha Harkness
+Spider-Woman|jessica drew
+Thunderstrike
+Jane Foster|mighty thor
+Super-Skrull|super skrull
+Annihilus
+Sentinel|sentinels
+Nimrod
+Iron Monger
+Electro
+Morbius
+Yellowjacket
+Firebird
+Omni-Man|omni man|nolan grayson
+Invincible|mark grayson
+Atom Eve
+Anissa
+Conquest
+Thragg
+Oliver Grayson|kid omni man
+The Immortal
+Homelander
+Stormfront
+Ryan Butcher
+Hancock
+Titan
+Super Chicken
+Gizmoduck
+Jake Long|american dragon
+Astrodactyl
+Alien X
+HIM
+Bunny
+Bliss
+Musa
+Tecna
+Aisha|layla
+Roxy
+Icy
+Darcy
+Stormy
+Will Vandom
+Irma Lair
+Taranee
+Cornelia Hale
+Hay Lin
+Android 17
+Cell
+Goku Black
+Zamasu
+Jiren
+Whis
+Gotenks
+Vegito
+Gogeta
+Pan
+Uub
+Cooler
+King Cold
+Garlic Jr
+Raditz
+Nappa
+Bardock
+Chiaotzu
+Kid Buu
+Super Buu
+Babidi
+Dabura
+Zarbon
+Dodoria
+Captain Ginyu|ginyu
+Android 19
+Dr Gero|android 20
+Marco the Phoenix|marco
+Kaido
+Enel
+Pell
+Onoki
+Deidara
+Pain|nagato
+Kaguya
+Izuku Midoriya|deku
+Katsuki Bakugo|bakugo
+Tokoyami
+Endeavor
+Nana Shimura
+Satoru Gojo|gojo
+Sheeta
+Yubaba
+Zeniba
+Guru Laghima
+Salamence
+Altaria
+Swellow
+Staraptor
+Talonflame
+Corviknight
+Noctowl
+Fearow
+Spearow
+Pidgey
+Pidgeotto
+Golbat
+Crobat
+Aerodactyl
+Gastly
+Haunter
+Mismagius
+Drifloon
+Drifblim
+Yanmega
+Beedrill
+Vespiquen
+Venomoth
+Beautifly
+Vivillon
+Ninjask
+Flygon
+Hydreigon
+Noivern
+Tropius
+Skarmory
+Pelipper
+Wingull
+Swablu
+Togetic
+Xatu
+Murkrow
+Honchkrow
+Hoothoot
+Ledian
+Gliscor
+Mantine
+Taillow
+Starly
+Chatot
+Unfezant
+Swanna
+Emolga
+Braviary
+Mandibuzz
+Fletchling
+Toucannon
+Rookidee
+Cramorant
+Oricorio
+Kilowattrel
+Flamigo
+Yveltal
+Zekrom
+Reshiram
+Giratina
+Deoxys
+Jirachi
+Celebi
+Victini
+Cresselia
+Darkrai
+Azelf
+Mesprit
+Uxie
+Tornadus
+Thundurus
+Landorus
+Hoopa
+Lunala
+Eternatus
+Fly Guy
+Paragoomba
+Parabeetle
+Kamek
+Magikoopa
+Luma
+Cappy
+Propeller Mario
+Bee Mario
+Boo Mario
+Wing Cap Mario|winged mario|flying mario
+Petey Piranha
+Magolor
+Marx
+Dark Matter
+Galacta Knight
+Taranza
+Midna
+Ghirahim
+Loftwing
+Helmaroc King
+Kargaroc
+Rito
+Komali
+Medli
+Volvagia
+Gleeok
+Teba
+Dinraal
+Naydra
+Farosh
+Silver the Hedgehog|silver
+Cheese the Chao
+Chao
+Super Shadow
+Hyper Sonic
+Orbot
+Cubot
+Omochao
+Sparx
+Gruntilda
+Rayman
+Murfy
+Dark Pit
+Viridi
+Delsin Rowe
+Kat
+Phantom
+Mercy
+Pharah
+Echo
+Marahute
+Ray the firefly|ray
+Pain and Panic
+Gale
+Morph
+WALL-E|wall e
+Skipper Riley
+El Chupacabra
+Ishani
+Ripslinger
+Blade Ranger
+Lil' Dipper|lil dipper
+Bulldog
+Siddeley
+Barf and Belch
+Skullcrusher
+Cloudjumper
+Grump
+Valka
+Snotlout
+Fishlegs
+Ruffnut
+Tuffnut
+Donkey
+Master Crane
+Rafael
+Pedro
+Nico
+Roberto
+Adam Flayman
+Everest
+Toothiana
+Tiberius
+Vlad
+Flying Dutchman
+Luna Girl
+Minimus
+Vampirina|vee
+Gregoria
+Skylar
+Goddard
+GIR
+Aku
+Lady Rainicorn
+Ice King
+Cosmic Owl
+Bill Cipher
+Luz Noceda|luz
+Eda Clawthorne|eda
+Amity Blight
+Willow Park
+Tikki
+Plagg
+Wayzz
+Trixx
+Nooroo
+Doraemon
+Nobita
+Anpanman
+Baikinman
+Mazinger Z
+Wing Gundam
+Getter Robo
+Mob|shigeo kageyama
+Dimple
+Tatsumaki
+Fubuki
+Genos
+Boros
+Ryuk
+Rem
+Happy
+Carla|charle
+Pantherlily
+Kirara
+Kagura
+Sesshomaru
+Botan
+Frieren
+Fern
+Baba Yaga
+Garuda
+Hanuman
+Jatayu
+Apsara
+Huginn
+Muninn
+Freyja
+Quetzalcoatl
+Thunderbird
+Roc
+Simurgh
+Fenghuang|chinese phoenix
+Sun Wukong|monkey king
+Nezha
+Chang'e|chang e
+Harpy
+Wyvern
+Cherub
+Seraph
+Tengu
+Jersey Devil
+Will-o'-the-wisp|will o the wisp|wisp
+Gwaihir|great eagles
+Ancalagon
+Thorondor
+Fledge
+Sirius Black
+Fred Weasley
+George Weasley
+Cedric Diggory
+Angelina Johnson
+Katie Bell
+Marcus Flint
+Severus Snape|snape
+Bellatrix Lestrange|bellatrix
+Death Eaters
+Frank the Thunderbird
+Occamy
+Swooping Evil
+Blackjack
+Jason Grace
+Festus
+Clay
+Tsunami
+Glory
+Starflight
+Sunny
+Moonwatcher
+Qibli
+Winter
+Peril
+Maximum Ride|max ride
+Soren
+Margalo
+Neo
+Zero
+Battra
+SpaceGodzilla|space godzilla
+Destoroyah
+Megaguirus
+Hedorah
+Sabine Wren
+Bo-Katan|bo katan
+Cad Bane
+Megatron
+Thundercracker
+Skywarp
+Blitzwing
+Laserbeak
+Silverbolt
+Powerglide
+Goldar
+Rocketeer
+Becky the loon|becky
+Pepita
+Maui
+Star
+22
+Thunderclap
+Petrie
+Chernabog
+Eglantine Price
+Akko Kagari|akko
+Mildred Hubble
+Bananaman
+SuperTed
+Spotty
+Atom Ant
+Frankenstein Jr
+Discord
+Queen Chrysalis
+Nightmare Moon
+Flurry Heart
+Zipp Storm
+Pipp Petals
+Spitfire
+Soarin

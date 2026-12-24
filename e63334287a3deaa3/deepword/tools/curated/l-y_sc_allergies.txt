@@ -45,3 +45,639 @@ nickel
 horses
 cockroaches
 sunscreen
+
+[add]
+Almond milk
+Soy milk
+Goat milk
+Sheep milk
+Casein
+Whey
+Egg whites
+Egg yolks
+Mayonnaise
+Chestnuts
+Acorns
+Sunflower seeds
+Pumpkin seeds
+Poppy seeds
+Flaxseed|flax seeds|linseed
+Chia seeds
+Hemp seeds
+Cottonseed
+Quinoa
+Buckwheat
+Rice
+Millet
+Sorghum
+Spelt
+Kamut
+Semolina
+Couscous
+Pasta
+Bread
+Crackers
+Cereal
+Beer
+Wine
+Red wine
+Alcohol
+Hops
+Malt
+Tea
+Green tea
+Chamomile
+Mint|peppermint
+Spearmint
+Menthol
+Basil
+Oregano
+Thyme
+Rosemary
+Sage
+Parsley
+Cilantro|coriander
+Dill
+Fennel
+Anise|aniseed
+Cumin
+Turmeric
+Curry
+Paprika
+Chili peppers|chilli|hot peppers
+Black pepper
+Cayenne
+Ginger
+Nutmeg
+Cloves
+Cardamom
+Saffron
+Bay leaves
+Fenugreek
+Mustard seeds
+Horseradish
+Wasabi
+Ketchup
+Vinegar
+Soy sauce
+Fish sauce
+Anchovies
+Sardines
+Mackerel
+Herring
+Trout
+Halibut
+Swordfish
+Catfish
+Bass
+Caviar|fish eggs|roe
+Octopus
+Snails|escargot
+Krill
+Prawns
+Langoustines
+Abalone
+Sea urchin
+Raspberries
+Blueberries
+Blackberries
+Cranberries
+Grapes
+Raisins
+Pears
+Apricots
+Nectarines
+Figs
+Dates
+Papaya
+Passion fruit
+Lychee
+Persimmon
+Pomegranate
+Grapefruit
+Limes
+Tangerines|mandarins
+Cantaloupe
+Honeydew
+Jackfruit
+Dragon fruit
+Guava
+Star fruit
+Plantains
+Zucchini|courgette
+Cucumber
+Pumpkin
+Squash
+Sweet potatoes
+Beets|beetroot
+Radishes
+Turnips
+Parsnips
+Cabbage
+Broccoli
+Cauliflower
+Brussels sprouts
+Kale
+Lettuce
+Asparagus
+Artichokes
+Okra
+Green beans
+Soybeans|edamame
+Peanut oil
+Sesame oil
+Coconut oil
+Palm oil
+Olive oil
+Olives
+Kidney beans
+Black beans
+Fava beans|broad beans
+Mung beans
+Tofu
+Lamb
+Venison
+Duck
+Goose
+Red meat|alpha gal
+Iodine
+Carmine|cochineal
+Annatto
+Tartrazine|yellow dye 5|yellow 5
+Red dye 40
+Blue dye
+Aspartame
+Artificial sweeteners
+Sugar
+Salt
+Benzoates|sodium benzoate
+Preservatives
+Nitrates
+Corn syrup
+Cornstarch
+Xanthan gum
+Carrageenan
+Guar gum
+Chewing gum
+Candy
+Marshmallows
+Jelly beans
+Popcorn
+Nutella
+Almond butter
+Hummus
+Tahini
+Pesto
+Marzipan
+Granola
+Protein powder
+Energy drinks
+Soda
+Orange juice
+Milk chocolate
+Cocoa
+Carob
+Grass pollen
+Pine trees|pine
+Maple trees|maple
+Elm
+Ash trees|ash
+Olive trees
+Walnut trees
+Cottonwood
+Willow
+Poplar
+Alder
+Hazel
+Mulberry
+Juniper
+Cypress
+Mountain cedar
+Mesquite
+Eucalyptus
+Acacia
+Palm trees
+Privet
+Ryegrass
+Timothy grass
+Bermuda grass
+Kentucky bluegrass
+Johnson grass
+Orchard grass
+Pigweed
+Lamb's quarters|lambs quarters
+Sagebrush
+Mugwort
+Nettles|stinging nettles
+Russian thistle|tumbleweed
+Chamomile flowers
+Marigolds
+Tulips
+Daffodils
+Lavender
+Jasmine
+Lilacs
+Orchids
+Carnations
+Geraniums
+Ivy
+Ficus
+Ferns
+Houseplants
+Christmas plants|poinsettia|poinsettias
+Mistletoe
+Straw
+Sawdust
+Wood dust
+Cedar shavings
+Mold spores
+Mildew
+Fungi
+Candida
+Pet hair
+Pet saliva
+Dog hair
+Cat hair
+Cat dander
+Dog dander
+Horse hair
+Rats
+Gerbils
+Ferrets
+Chinchillas
+Parrots
+Goats
+Sheep
+Pigs
+Cattle
+Bed bug bites
+Ants
+Wasp stings
+Fire ant stings
+Ticks
+Lice
+Chiggers
+Mites
+Scorpions
+Caterpillars
+Moths
+Midges
+Horseflies
+Sand flies
+Spider bites
+Snake venom
+Jellyfish stings
+Sea lice
+Coral
+Fire coral
+Pollen from flowers|flower pollen
+Sulfa drugs|sulfa
+Sulfonamides
+Cephalosporins
+Codeine
+Morphine
+Opioids
+Local anesthetic|lidocaine|novocaine
+Contrast dye
+Iodine contrast
+NSAIDs
+Naproxen
+Acetaminophen|tylenol|paracetamol
+Chemotherapy
+Allergy shots
+Flu shot
+Neosporin|antibiotic ointment
+Bacitracin
+Tetracycline
+Erythromycin
+Vancomycin
+Ampicillin
+Medicine
+Pills
+Steroids
+Cortisone
+Seizure medicine|anticonvulsants
+Blood pressure medicine|ace inhibitors
+Latex balloons|balloons
+Adhesive|adhesives|glue
+Medical tape|tape
+Stickers
+Bandages
+Nickel jewelry|earrings
+Belt buckles
+Zippers
+Buttons
+Watches
+Coins
+Chromium
+Copper
+Mercury
+Aluminum
+Titanium
+Palladium
+Platinum
+Stainless steel
+Fillings|dental fillings
+Braces
+Hair products
+Hair spray
+Gel
+Deodorant
+Antiperspirant
+Toothpaste
+Mouthwash
+Baby wipes|wipes
+Diapers
+Tissues
+Toilet paper
+Sanitary pads
+Tampons
+Body wash
+Bubble bath
+Bath bombs
+Face wash
+Moisturizer
+Foundation
+Lipstick
+Lip balm
+Eyeliner
+Eye shadow
+False eyelashes|eyelash glue
+Fake nails|acrylic nails
+Gel nails
+Nail glue
+Hair bleach
+Henna
+Black henna|ppd
+Tattoo ink|tattoos
+Fragrance|fragrances
+Essential oils
+Tea tree oil
+Scented candles
+Potpourri
+Dryer sheets
+Detergent
+Dish soap
+Hand sanitizer
+Disinfectant
+Ammonia
+Lysol
+Windex
+Pesticides
+Bug spray|insect repellent
+DEET
+Fertilizer
+Pool chlorine|pool water
+Hot tubs
+Rubber
+Plastic
+Vinyl
+Foam
+Nylon
+Spandex|lycra
+Cotton
+Silk
+Cashmere
+Mohair
+Angora
+Alpaca wool
+Feather pillows|down|down feathers
+Mattresses
+Carpet
+Rugs
+Curtains
+Stuffed animals
+Old books|books
+Newspaper ink|ink
+Paper
+Cardboard
+Glitter
+Chalk
+Crayons
+Markers
+Play-Doh|play doh|playdough
+Slime
+Clay
+Cement
+Concrete
+Drywall
+Fiberglass
+Asbestos
+Car exhaust
+Cigarettes|cigarette smoke|tobacco
+Vape smoke|vaping
+Wood smoke|campfire smoke
+Fireworks
+Pollution|air pollution|smog
+Ozone
+Gasoline
+Diesel
+Oil
+Tar
+Asphalt
+Rubber tires
+Wind
+Rain
+Snow
+Ice
+Humidity
+Air conditioning
+Pressure|dermatographia
+Scratches
+Vibration
+Sunlight|sunshine
+UV light
+Light
+Tap water
+Salt water|seawater
+Hard water
+Fluoride
+Spring|springtime
+Summer
+Fall|autumn
+Winter
+Pollen season
+Vegetables
+Broccoli and spinach
+Kisses|kissing
+Saliva
+Blood transfusions|blood
+Organ transplants
+Stress
+Hormones
+Progesterone
+Plants
+Fruit
+Seafood
+Meat
+Grains
+Legumes
+Seeds
+Spices
+Herbs
+Insects
+Bugs
+Chemicals
+Fabrics
+Cosmetics
+Fragranced products
+Dust bunnies
+House dust
+Cockroach droppings
+Mouse droppings
+Bird droppings
+Pigeons
+Mold in bread|moldy bread
+Blue cheese
+Cheddar
+Parmesan
+Mozzarella
+Cream cheese
+Sour cream
+Whipped cream
+Cream
+Custard
+Pudding
+Cake
+Cookies
+Muffins
+Pancakes
+Waffles
+Pizza
+Peanut M&Ms|m&ms
+Snickers
+Reese's|reeses
+Pad thai
+Sushi
+Tempura
+Fish sticks
+Crab cakes
+Shrimp cocktail
+Clam chowder
+Lobster rolls
+Seaweed
+Spirulina
+Algae
+Kombucha
+Soy lecithin|lecithin
+Tree sap|sap
+English plantain
+Gooseberries
+Currants
+Elderberries
+Goji berries
+Acai
+Cherimoya
+Durian
+Rambutan
+Quince
+Rhubarb
+Leeks
+Shallots
+Chives
+Celeriac
+Jicama
+Yams
+Cassava|yuca
+Taro
+Water chestnuts
+Bamboo shoots
+Bean sprouts
+Alfalfa
+Clover
+Dock
+Chickweed
+Burdock
+Echinacea
+St. John's wort|st johns wort
+Ginkgo
+Ginseng
+Valerian
+Arnica
+Aloe vera
+Witch hazel
+Lanolin
+Beeswax
+Propolis
+Royal jelly
+Bee pollen
+Fire ant venom
+Hornet venom
+Insect venom
+Kissing bugs
+Deer flies
+Blackflies
+Gnats
+Ladybugs|ladybirds
+Stink bugs
+Silverfish
+Dust from hay
+Grain dust
+Flour
+Baking powder
+Baking soda
+Cocoa butter
+Shea butter
+Argan oil
+Jojoba oil
+Avocado oil
+Almond oil
+Parabens
+Sulfates
+Fragrance mix
+Balsam of Peru
+Lanolin alcohol|wool alcohol
+Neomycin
+Thimerosal
+Formaldehyde resin
+Epoxy
+Acrylates
+Methylisothiazolinone
+Propylene glycol
+Benzoyl peroxide
+Retinol
+Salicylic acid
+Sunscreen chemicals|oxybenzone
+Bug bites
+Plant sap
+Mango skin
+Cashew shells
+Tomato leaves
+Potato peels
+Pet food
+Fish food
+Bird seed
+Hamster bedding
+Cat litter
+Horse manure
+Barns
+Farm animals
+Zoo animals
+Camels
+Donkeys
+Llamas
+Cockatiels
+Budgies|parakeets
+Canaries
+Lizards
+Snakes
+Turtles
+Frogs
+Fish scales
+Silkworms
+Mealworms
+Crickets
+Grasshoppers
+Edible insects
+Cricket flour
+Shellac
+Sulfur dioxide
+Histamine
+Tyramine
+Salicylates
+Nightshades
+Citrus
+Berries
+Stone fruit
+Nut oils
+Seed oils

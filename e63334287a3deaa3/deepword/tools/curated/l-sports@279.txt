@@ -535,5 +535,23 @@ Boule de fort
 Boule bretonne
 Krulbol
 Cnapan
+hardcourt tennis
+rackets sport
+jai alai cesta punta
+softball slowpitch
+womens cricket
+artistic billiards
+straight pool
+golf putting
+double ball
+sectorball
+footbag net
+freestyle footbag
+dek hockey
+rinkball
+bandy rink
+candlestick bowling
+flyball
+unicycle hockey
 
 [drop]

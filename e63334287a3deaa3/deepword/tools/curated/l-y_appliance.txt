@@ -44,3 +44,204 @@ trash compactor
 warming drawer
 soda stream
 vacuum sealer
+
+[add]
+Stand mixer
+KitchenAid|kitchenaid mixer|kitchen aid
+Kenwood Chef|kenwood
+Breville
+Keurig
+Hamilton Beach
+Sunbeam
+Oster
+Dualit
+Smeg
+De'Longhi|delonghi
+Krups
+Jura
+Gaggia
+Rancilio
+La Marzocco
+Moccamaster|technivorm
+Mr. Coffee|mr coffee
+Magimix
+Robot Coupe
+Philips Airfryer
+Cosori
+George Foreman grill|foreman grill
+Zojirushi
+Tiger rice cooker
+Cuckoo rice cooker
+Presto
+Dash
+Blendtec
+Ninja Creami
+Traeger
+Big Green Egg
+Weber grill|weber
+Kamado Joe
+Ooni
+Anova
+Joule
+Excalibur dehydrator
+FoodSaver
+Sub-Zero|sub zero
+Viking range
+Wolf range
+Thermador
+Whirlpool
+Frigidaire
+Maytag
+Kenmore
+Bosch
+Miele
+Electrolux
+Rayburn
+La Cornue
+Fisher & Paykel|fisher and paykel
+Hotpoint
+Beko
+Zanussi
+Neff
+Siemens
+Gaggenau
+Liebherr
+JennAir|jenn air
+GE Profile
+Breville Smart Oven
+June oven
+Tovala
+Ninja Foodi
+Rival
+Nesco
+West Bend
+Russell Hobbs
+Morphy Richards
+Fellow Stagg
+Baratza
+Bamix
+Braun
+Moulinex
+Tefal
+Chefman
+Black and Decker|black+decker
+Proctor Silex
+Toastmaster
+Waring
+Margaritaville frozen concoction maker|margarita machine
+Yonanas
+Ninja Slushi
+Bread machine
+Pasta extruder
+Sausage stuffer
+Grain mill|flour mill
+Coffee roaster
+Nut milk maker
+Cold brew maker
+Drip coffee maker
+Single serve coffee maker
+Bean to cup machine
+Water cooler
+Ice crusher
+Ice shaver
+Beverage fridge|beverage cooler
+Wine fridge|wine cooler
+Kegerator
+Beer fridge
+Side by side fridge
+French door fridge
+Upright freezer
+Blast chiller
+Salamander broiler|salamander
+Charbroiler
+Conveyor toaster
+Conveyor oven
+Deck oven
+Steam oven
+Speed oven
+Combi oven
+Wall oven
+Range cooker
+Cooker|electric cooker|gas cooker
+Ceramic hob
+Gas hob
+Induction hob
+Downdraft vent
+Extractor fan|cooker hood
+Microwave drawer
+Dish drawer
+Countertop dishwasher
+Food warmer
+Heat lamp
+Steam table
+Sandwich maker|sandwich press|toastie maker
+Jaffle iron
+Egg bite maker
+Omelette maker|omelet maker
+Pie maker
+Cupcake maker
+Churro maker
+Electric fondue pot
+Electric hot pot
+Electric wok
+Electric pressure cooker
+Air fryer oven
+Kettle corn popper
+Chocolate tempering machine
+Chocolate melter
+Butter maker
+Frozen yogurt maker
+Soft serve machine
+Gelato maker
+Granita machine
+Smoothie maker
+Citrus juicer|citrus press
+Centrifugal juicer
+Wheatgrass juicer
+Electric can opener
+Electric pepper mill|electric salt and pepper grinder
+Stick blender|hand blender
+Mini chopper|food chopper
+Dough mixer
+Dough sheeter
+Pasta roller
+Rotimatic|roti maker|chapati maker
+Dosa maker
+Mixer grinder
+Preethi
+Sujata
+Rice washer
+Mochi maker
+Takoyaki maker
+Variable temperature kettle
+Hot water urn
+Cappuccino machine
+Pour over machine
+Four slice toaster
+Pop up toaster
+Electric smoker
+Ice machine
+Wine opener|electric wine opener
+Bagel toaster
+Popsicle maker
+Slush machine
+Frozen drink machine
+Hot chocolate maker
+Milkshake maker
+Coffee machine
+Tea kettle
+Gas range
+Electric range
+Induction range
+Cooktop
+Indoor grill
+Smokeless grill
+Contact grill
+Pizzelle iron
+Belgian waffle maker
+Waffle iron
+Stroopwafel iron
+Krumkake iron
+Rosette iron
+Hot water dispenser
+Ice dispenser

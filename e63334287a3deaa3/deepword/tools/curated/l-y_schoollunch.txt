@@ -42,3 +42,340 @@ walking taco
 salisbury steak
 tetrazzini
 pears
+
+[add]
+Chicken fajitas
+Beef tacos|beef taco
+Chicken tacos|chicken taco
+Pizza crunchers
+Cheese stuffed breadsticks
+Fish nuggets
+Turkey corn dog
+Chicken drumsticks|chicken drumstick
+Chicken legs
+Chicken teriyaki bowl
+Chicken caesar salad
+Fruit cup
+Apple slices
+Applesauce cup
+Pineapple tidbits|pineapple
+Diced peaches
+Strawberries
+Watermelon
+Cantaloupe
+Honeydew
+Kiwi
+Plums
+Nectarine
+Clementine
+Dried apricots
+Fruit leather
+Fruit snacks
+Jicama sticks|jicama
+Bell pepper strips
+Sugar snap peas
+Corn salad
+Black bean salsa
+Salsa
+Sour cream
+Shredded cheese
+Pickles|pickle spear
+Mustard
+Mayo|mayonnaise
+Bbq sauce
+Honey mustard
+Sweet and sour sauce
+Marinara sauce
+Nacho cheese|cheese sauce
+Animal crackers
+Cheez its
+Sun chips
+Baked chips
+Doritos
+Pretzels
+Veggie straws
+Popcorn
+Trail mix
+Granola bar
+Nutri grain bar
+Pop tarts|pop tart
+Cereal bowl
+Cereal bar
+Teddy grahams
+Sugar cookie
+Chocolate chip cookie
+Oatmeal raisin cookie
+Snickerdoodle
+Peanut butter cookie
+Cake
+Sheet cake
+Cupcake
+Cinnamon roll
+Honey bun
+Banana bread
+Zucchini bread
+Pumpkin bread
+Cornbread muffin
+Apple crisp
+Peach cobbler
+Cherry crisp
+Rice pudding
+Banana pudding
+Chocolate pudding
+Jello cup
+Fudge bar
+Ice cream sandwich
+Popsicle
+Italian ice
+Frozen yogurt
+Chocolate milk
+Low fat milk|1 percent milk
+Skim milk|fat free milk
+Lactose free milk
+Soy milk
+Juice box
+Orange juice cup
+Water bottle
+Chicken fried rice
+Beef and broccoli
+Sweet and sour pork
+Orange chicken bowl
+Bulgogi
+Chicken tikka masala
+Butter chicken
+Chicken curry
+Naan
+Samosa
+Pho
+Banh mi
+Sushi
+California roll
+Rice bowl
+Bibimbap
+Kimchi
+Pot stickers|potstickers
+Egg drop soup
+Wonton soup
+Chicken lo mein
+Spaghetti and meatballs
+Meatballs
+Lasagna roll ups
+Manicotti
+Stuffed shells
+Tortellini
+Penne
+Rotini
+Chili mac
+Beefy mac
+American goulash|goulash
+Taco pizza
+Breakfast pizza
+Pizza burger
+Pizza sticks
+English muffin pizza
+Flatbread pizza
+Cheeseburger
+Double cheeseburger
+Bacon cheeseburger
+Chicken burger
+Black bean burger
+Rib sandwich|rib patty
+Chicken fried steak
+Nacho grande
+Chalupa
+Tostada
+Taco bowl
+Enchilada casserole
+Tamales|tamale
+Empanadas|empanada
+Pupusas
+Arroz con pollo
+Carnitas
+Pozole
+Elote
+Churros
+Chimichanga
+Flautas
+Chilaquiles
+Huevos rancheros
+Breakfast burrito
+Breakfast taco
+Sausage biscuit
+Egg and cheese biscuit
+Pancakes
+Waffles
+French toast
+Mini pancakes
+Mini waffles
+Scrambled eggs
+Hard boiled egg
+Sausage patty
+Bacon
+Turkey sausage
+Biscuits and gravy
+Cinnamon toast
+Toast
+Oatmeal
+Cereal
+Chicken and dumplings
+Chicken noodle casserole
+Pot pie
+Turkey dinner
+Thanksgiving lunch
+Ham
+Roast beef
+Roast turkey
+Corned beef
+Cabbage
+Pierogies|pierogi
+Kielbasa
+Bratwurst
+Polish sausage
+Chili dog
+Pigs in a blanket
+Pretzel dog
+Soft pretzel
+Pretzel bites
+Bagel bites
+Hot pocket
+Jalapeno poppers
+Chicken strips
+Chicken fingers
+Chicken bites
+Baked chicken
+Bbq chicken
+Buffalo chicken
+Buffalo chicken wrap
+Turkey wrap
+Veggie wrap
+Hummus wrap
+Pita pocket
+Cheese sandwich
+Pimento cheese
+Turkey sub
+Ham sub
+Egg sandwich
+Sunbutter and jelly|sunbutter sandwich
+Fluffernutter
+Cuban sandwich
+Reuben
+French dip
+Patty melt
+Sausage pizza
+Veggie pizza
+Hawaiian pizza
+Bbq chicken pizza
+Pizza rolls
+Bread pudding
+Sweet potato casserole
+Glazed carrots
+Steamed broccoli
+Creamed corn
+Succotash
+Lima beans
+Black eyed peas
+Turnip greens
+Okra
+Fried okra
+Red beans and rice
+Dirty rice
+Spanish rice
+Brown rice
+Yellow rice
+Rice pilaf
+Buttered noodles
+Egg noodles
+Potato puffs
+Smiley fries
+Crinkle fries
+Seasoned fries
+Hash brown patty
+Home fries
+Potato skins
+Loaded baked potato
+Baked potato bar
+Salad bar
+Taco bar
+Nacho bar
+Pasta bar
+Fish fillet
+Popcorn shrimp
+Chicken patty sandwich
+Hot ham and cheese
+Chicken nugget meal
+Garden salad
+Spinach salad
+Greek salad
+Fruit and yogurt plate
+Cheese and crackers
+Hummus and veggies
+Celery and peanut butter|ants on a log
+Carrots and ranch
+Pizza lunchable
+Bento box
+Bean and cheese burrito
+Chicken enchiladas
+Cheese enchiladas
+Beef nachos
+Chicken nachos
+Super nachos
+Fiesta bowl
+Southwest chicken salad
+Corn chips
+Fritos
+Chicken noodle bowl
+Beef stew with biscuit
+Vegetable soup
+Minestrone
+Chicken and rice soup
+Potato soup
+Split pea soup
+Lentil soup
+Navy bean soup
+Grilled chicken salad
+Chicken pasta
+Pasta primavera
+Mac and cheese bites
+Cheese ravioli
+Beef ravioli
+Meat sauce
+Spaghetti with meat sauce
+Garlic breadsticks
+Cheesy bread
+Pizza slice
+Pizza wedge
+Calzone pocket
+Turkey pinwheels|pinwheels
+Ham pinwheels
+Chicken salad croissant
+Croissant sandwich
+Corn muffin
+Blueberry muffin
+Chocolate muffin
+Apple pie
+Pumpkin pie
+Strawberry shortcake
+Brownie bites
+Lemon bars
+Rice crispy treat
+Oatmeal cookie
+Fortune cookie
+Graham cracker bears
+Yogurt tube|gogurt
+Fruit smoothie
+String cheese stick
+Cheese cubes
+Tuna salad
+Chicken salad sandwich
+Egg salad sandwich
+Tuna sandwich
+Turkey sandwich
+Ham sandwich
+Roast beef sandwich with cheese
+Bbq pulled chicken
+Pulled chicken sandwich
+Chicken philly
+Steak and cheese
+Popcorn chicken
+Chicken popcorn bites
+Fish tacos with slaw

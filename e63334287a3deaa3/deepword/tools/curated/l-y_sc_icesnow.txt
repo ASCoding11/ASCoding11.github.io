@@ -45,3 +45,291 @@ Zamboni's track
 Saturn's rings
 snow rollers
 Sno-Cat trail
+
+[add]
+Sugar on snow|maple taffy|tire sur la neige|maple snow candy
+Kakigori
+Bingsu|patbingsu|bingsoo
+Halo-halo|halo halo
+Raspado|raspa
+Piragua
+Sno-ball|snoball|new orleans snoball
+Shave ice|hawaiian shave ice
+Ice kacang|ais kacang|abc ice
+Bao bing|baobing
+Snowflake ice|xue hua bing|taiwanese snow ice
+Grattachecca
+Ice gola|gola|barf ka gola
+Granita
+Water ice|ritas water ice
+Slurpee
+ICEE|icee
+Frozen Coke
+Slush
+Ice lolly
+Freeze pop|freezer pop|otter pop|fla-vor-ice|mr freeze
+Ice chips
+Pebble ice|nugget ice|sonic ice
+Clear ice
+Ice ring|punch bowl ice ring
+Ice shot glass|ice glass|shot glass made of ice
+Ice cup
+Ice plate
+Ice wreath
+Ice ornament
+Ice heart
+Ice angel
+Ice eagle
+Ice dome
+Ice window
+Ice church|ice chapel
+Ice cathedral
+Icehotel|icehotel jukkasjarvi|ice hotel sweden
+Hotel de Glace|quebec ice hotel
+SnowCastle of Kemi|kemi snow castle
+Snow village|lapland snow village
+Absolut Icebar
+Minus5 ice bar|minus5
+Quebec Winter Carnival ice palace|bonhommes ice palace
+St Paul Winter Carnival ice palace|saint paul ice palace
+Leadville Ice Palace
+Kamakura|japanese snow hut|snow hut
+Yukidaruma|japanese snowman
+Snow lantern|yukitoro
+Snow trench
+Snow pit
+Snow hole
+Snow shelter
+Snow block|snow blocks
+Snow turtle
+Snow penguin
+Snow bear
+Snow mountain
+Snow volcano
+Snow pyramid
+Snow art|snow drawing
+Snow monsters|juhyo|zao snow monsters|snow ghosts
+Snow tubing hill|tubing lane|snow tubing run
+Toboggan run
+Cresta Run
+Speed skating oval
+Bandy rink
+Outdoor rink|backyard rink|pond hockey rink
+Rideau Canal Skateway|rideau canal
+Rockefeller Center rink|rink at rockefeller center
+Ice skating trail
+Ice racing track|ice speedway
+Ice runway|ice airstrip
+Ice pier
+Winter road
+Ice climbing wall|ice climbing route
+Ouray Ice Park
+Ice tower
+Slopestyle course
+Terrain park|snowpark
+Kicker|big air jump
+Biathlon track
+Snowmobile trail
+Dog sled trail|sled dog trail
+Snowshoe trail
+Ice playground
+Ice labyrinth
+Ice core|ice core sample
+Snow sample
+Valley glacier
+Tidewater glacier
+Piedmont glacier
+Cirque glacier
+Hanging glacier
+Rock glacier
+Ice stream
+Ice tongue
+Ice rise
+Glacier ice
+Firn|neve
+Sea ice
+Pack ice
+Fast ice|landfast ice
+Pancake ice
+Frazil ice
+Grease ice
+Nilas
+Brash ice
+Growler
+Bergy bit
+Tabular iceberg
+Ice island
+Drift ice
+Anchor ice
+Ice foot
+Lake ice
+River ice
+Ice jam
+Ice shove|ice tsunami
+Ice volcano|lake ice volcano
+Ice ridge
+Ice wedge
+Pingo
+Ice lens
+Needle ice
+Hoarfrost|hoar frost
+Rime|rime ice
+Glaze ice|glaze
+Verglas
+Frost flowers|frost ferns
+Hair ice
+Penitentes
+Sastrugi
+Snow dune
+Graupel
+Sleet
+Snow pellets
+Snow grains
+Diamond dust
+Ice fog
+Ice needles
+Cirrus clouds|cirrus cloud
+Cirrostratus
+Cirrocumulus
+Noctilucent clouds
+Polar stratospheric clouds|nacreous clouds
+Contrail|contrails
+Ice spikes
+Ice circle|ice disc|ice disk
+Ice balls on a lake|lake ice balls
+Ice beard
+Frozen fountain
+Frozen Niagara Falls
+Frozen sea|frozen ocean
+Frozen pond
+Frozen soap bubble
+Ice covered trees|ice covered branches
+Icy road
+Snow crust|crust
+Corn snow
+Powder|powder snow
+Champagne powder
+Packed snow|hardpack
+Corduroy|groomed snow
+Snow windrow|plow ridge
+Snow mound
+Snowcap|snow cap|snowcapped peak
+Icefall
+Khumbu Icefall
+Ice stalagmite
+Eisriesenwelt
+Dobsina Ice Cave
+Scarisoara Ice Cave
+Perito Moreno Glacier
+Aletsch Glacier
+Mendenhall Glacier
+Hubbard Glacier
+Jakobshavn Glacier|sermeq kujalleq|ilulissat glacier
+Vatnajokull|vatnajokull glacier
+Lambert Glacier
+Siachen Glacier
+Fox Glacier
+Franz Josef Glacier
+Athabasca Glacier
+Columbia Icefield
+Thwaites Glacier|doomsday glacier
+Pine Island Glacier
+Byrd Glacier
+Beardmore Glacier
+Baltoro Glacier
+Fedchenko Glacier
+Gangotri Glacier
+Rhone Glacier
+Mer de Glace
+Margerie Glacier
+Exit Glacier
+Matanuska Glacier
+Grinnell Glacier
+Jostedalsbreen
+Pasterze
+Upsala Glacier
+Grey Glacier
+Langjokull
+Myrdalsjokull
+Solheimajokull
+Petermann Glacier
+Totten Glacier
+Furtwangler Glacier|kilimanjaro glaciers|kilimanjaros glaciers
+Ross Ice Shelf
+Ronne Ice Shelf
+Larsen Ice Shelf|larsen c
+Filchner Ice Shelf
+Amery Ice Shelf
+Antarctic ice sheet
+East Antarctic Ice Sheet
+West Antarctic Ice Sheet
+Laurentide Ice Sheet
+Cordilleran Ice Sheet
+Fennoscandian Ice Sheet
+Iceberg A68|a68
+Iceberg A23a|a23a
+Iceberg B-15|b15
+Halleys Comet|halley's comet
+Comet Hale-Bopp|hale bopp
+Comet 67P|churyumov gerasimenko
+Oort cloud
+Kuiper belt objects
+Eris
+Makemake
+Sedna
+Arrokoth
+Charon
+Mimas
+Tethys
+Dione
+Rhea
+Iapetus
+Miranda
+Ariel
+Umbriel
+Titania
+Oberon
+Mars polar ice cap|martian ice cap|mars ice caps
+Sputnik Planitia
+Wright Mons
+Cryovolcano
+Dry ice
+Hoth
+Echo Base
+Iceman
+Snow golem
+Ice golem
+Packed ice
+Blue ice
+Snow layer
+Frosted ice
+Minecraft igloo
+Ice spikes biome
+Regice
+Cryogonal
+Bergmite
+Avalugg
+Vanillite
+Eiscue
+The Snowman|snowman from the snowman
+Elsas ice dress|elsa's ice dress
+Elsas ice staircase|ice staircase
+Snow Queens palace|snow queen's palace
+White Witchs castle|white witch's ice palace
+Calvins snowmen|calvin and hobbes snowmen
+Yeti snowman
+Ice candle
+Snow candle
+Ice stupa|artificial glacier
+Ice rink
+Ice disk carousel|ice carousel
+Ice skating pond
+Ice dragon
+Ice fortress
+Ice tunnel
+Glacier cave|glacier ice cave
+Blue ice cave
+Ice arch bridge
+Snow arch
+Snow throne
+Snow slide run

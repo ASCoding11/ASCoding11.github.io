@@ -41,3 +41,680 @@ monastery
 Magna Carta
 chivalry
 coat of arms
+
+[add]
+Sword
+Longsword
+Broadsword
+Greatsword|two handed sword
+Claymore
+Falchion
+Dagger
+Rondel dagger
+Misericorde
+Scimitar
+Viking sword
+Seax
+Battle axe
+Bearded axe
+Dane axe
+Halberd
+Pike
+Poleaxe
+Glaive
+Bill|billhook
+Spear
+Javelin
+Flail
+Morning star
+War hammer
+Club
+Longbow
+Shortbow
+Arrows
+Quiver
+Bolt
+Sling
+Mangonel
+Ballista
+Onager
+Siege ladder
+Scaling ladder
+Siege
+Boiling oil
+Murder holes
+Machicolations
+Curtain wall
+Bailey
+Motte and bailey
+Inner ward
+Outer ward
+Barbican
+Arrow loop
+Crenellations
+Merlons
+Parapet
+Ramparts
+Palisade
+Postern gate
+Sally port
+Donjon
+Solar
+Buttery
+Pantry
+Undercroft
+Oubliette
+Ramparts walk|wall walk
+Castle walls
+Plate armor|plate armour
+Suit of armor
+Breastplate
+Cuirass
+Pauldron
+Greaves
+Sabatons
+Vambrace
+Gorget
+Hauberk
+Coif
+Chainmail coif
+Gambeson
+Surcoat
+Tabard
+Great helm
+Bascinet
+Sallet
+Barbute
+Nasal helmet
+Spangenhelm
+Kite shield
+Heater shield
+Buckler
+Round shield
+Pavise
+Spurs
+Saddle
+Stirrups
+Warhorse|destrier
+Charger
+Palfrey
+Courser
+Pony
+Mule
+Donkey
+Caparison
+Lance rest
+Quintain
+Tilt
+Melee
+Dubbing|knighting
+Accolade
+Oath of fealty|fealty
+Vassal
+Liege lord
+Fief
+Feudalism
+Homage
+Tithe
+Villein
+Freeman
+Yeoman
+Reeve
+Bailiff
+Steward
+Chamberlain
+Seneschal
+Constable
+Marshal
+Castellan
+Chancellor
+Jester's hat
+Fool
+Court jester
+Royal court
+Courtier
+Lady in waiting
+Damsel
+Maiden
+Queen consort
+Regent
+Monarch
+Emperor
+Empress
+Holy Roman Emperor
+Holy Roman Empire
+Byzantine Empire
+Constantinople
+Kingdom
+Duchy
+County
+Realm
+Prince Bishop
+Archbishop
+Cardinal
+Abbot
+Abbess
+Prior
+Priest
+Vicar
+Parish
+Hermit
+Templar|knights templar
+Knights Hospitaller
+Teutonic Knights
+Order of the Garter
+Round table
+Lancelot
+Guinevere
+Gawain
+Galahad
+Percival
+Mordred
+Morgan le Fay
+Lady of the Lake
+Sir Gawain and the Green Knight
+Tristan and Isolde
+Song of Roland
+Nibelungenlied
+Dante
+Divine Comedy
+Inferno
+Le Morte d'Arthur
+Domesday
+Black Death
+Bubonic plague
+Plague mask
+Rats
+Fleas
+Leprosy|leper
+Bloodletting
+Barber surgeon
+Apothecary
+Herbalist
+Witch
+Witch trials
+Inquisition
+Heretic
+Excommunication
+Relic
+Reliquary
+Pilgrimage
+Canterbury
+Santiago de Compostela
+Jerusalem
+First Crusade
+Third Crusade
+Children's Crusade
+Saracens
+Moors
+Reconquista
+El Cid
+Alhambra
+Vikings raids|viking raid
+Viking ship|dragon ship|drakkar
+Knarr
+Norse
+Norsemen
+Danes
+Danelaw
+Jarl
+Thane|thegn
+Karl
+Thrall
+Berserker
+Shieldmaiden|shield maiden
+Valkyrie
+Loki
+Freya
+Frigg
+Baldur
+Heimdall
+Tyr
+Yggdrasil
+Asgard
+Midgard
+Ragnarok
+Mjolnir
+Runestone
+Runes
+Futhark
+Norse mythology
+Eddas|poetic edda
+Skald
+Thing|althing
+Mead hall
+Drinking horn
+Viking helmet
+Viking shield
+Longboat
+Ragnar Lodbrok
+Ivar the Boneless
+Bjorn Ironside
+Harald Hardrada
+Harald Bluetooth
+Cnut|canute|king canute
+Sweyn Forkbeard
+Rollo
+Eric Bloodaxe
+Olaf Tryggvason
+Freydis
+Vinland
+L'Anse aux Meadows
+Greenland
+Iceland
+Scandinavia
+Kaupang
+Hedeby
+Birka
+Jorvik|york
+Dublin
+Kiev
+Rus|kievan rus
+Varangian Guard
+Alfred the Great
+Aethelred the Unready
+Edward the Confessor
+Harold Godwinson
+Battle of Stamford Bridge
+Battle of Agincourt
+Battle of Crecy
+Battle of Bannockburn
+Battle of Tours
+Battle of Bosworth
+Battle of Poitiers
+Siege of Orleans
+William Wallace
+Robert the Bruce
+Edward I|edward longshanks
+Henry II
+King John
+Henry V
+Richard III
+Eleanor of Aquitaine
+Hugh Capet
+Louis IX|saint louis
+Philip Augustus
+Frederick Barbarossa
+Otto the Great
+Clovis
+Pepin the Short
+Attila the Hun
+Kublai Khan
+Tamerlane
+Vlad the Impaler
+Charles Martel
+El Cid Campeador
+Thomas Aquinas
+Francis of Assisi
+Hildegard of Bingen
+Bede|venerable bede
+Saint Patrick
+Saint George
+Saint Benedict
+Benedictines
+Franciscans
+Dominicans
+Cistercians
+Cluny
+Mont Saint Michel
+Chartres Cathedral
+Westminster Abbey
+Durham Cathedral
+Canterbury Cathedral
+Carcassonne
+Edinburgh Castle
+Warwick Castle
+Windsor Castle
+Dover Castle
+Conwy Castle
+Caernarfon Castle
+Bodiam Castle
+Leeds Castle
+Krak des Chevaliers
+Malbork Castle
+Prague Castle
+Bran Castle
+White Tower
+Gothic architecture
+Romanesque
+Rose window
+Spire
+Nave
+Crypt
+Cloister
+Scriptorium
+Monks copying books
+Book of Kells
+Lindisfarne Gospels
+Book of Hours
+Codex
+Vellum
+Ink
+Wax seal
+Signet ring
+Charter
+Proclamation
+Town crier
+Feudal lord
+Lord of the manor
+Manor lord
+Common land
+Open field system|strip farming
+Three field system
+Crop rotation
+Harvest
+Sickle
+Scythe
+Flail threshing
+Threshing
+Granary
+Barn
+Windmill
+Bakehouse
+Brewhouse
+Ale
+Ale wife
+Cider
+Wine
+Hippocras
+Bread trencher
+Meat pie
+Pies
+Venison
+Boar|wild boar
+Roast pig
+Peacock pie
+Swan
+Pheasant
+Salted fish
+Herring
+Gruel
+Porridge
+Turnips
+Leeks
+Onions
+Cabbage
+Beans
+Honey cakes
+Marzipan
+Spice trade
+Pepper
+Saffron
+Cinnamon
+Salt
+Wool
+Cloth
+Linen
+Dye
+Weaving
+Spinning wheel
+Distaff
+Embroidery
+Wimple
+Hennin
+Doublet
+Hose
+Cotehardie
+Jerkin
+Chaperon
+Mantle
+Brooch
+Pointed shoes|poulaines
+Crown jewels
+Scepter|sceptre
+Orb
+Coronation
+Royal seal
+Royal banner
+Pennant
+Standard bearer
+Sigil
+Shield wall
+Cavalry
+Infantry
+Men at arms
+Mercenary
+Crossbowman
+Longbowman
+Pikeman
+Knight errant
+Black Knight
+Green Knight
+Paladin
+Coat of mail
+Knightly code
+Courtly love
+Ballads
+Jongleur
+Mummers
+Morality play
+Mystery play
+Miracle play
+Passion play
+Market square
+Market cross
+Town hall|guildhall
+Merchant guild
+Craft guild
+Journeyman
+Master craftsman
+Masterpiece
+Stonemason
+Cooper
+Fletcher
+Bowyer
+Armorer|armourer
+Swordsmith
+Tanner
+Chandler
+Cobbler
+Butcher
+Brewer
+Thatcher
+Wheelwright
+Potter
+Glassblower
+Goldsmith
+Silversmith
+Moneylender
+Pawnbroker
+Toll
+Moat bridge
+Drawbridge chain
+Iron gate
+Siege engine
+Sappers|mining
+Castle siege
+Hill fort
+Fortress
+Citadel
+Stronghold
+Walled city
+Castle town
+Dungeon keeper
+Torture rack|the rack
+Thumbscrew
+Executioner
+Gallows
+Chopping block
+Trial by ordeal
+Trial by combat
+Wergild
+Sherwood Forest
+Friar Tuck
+Maid Marian
+Little John
+Sheriff of Nottingham
+Prince John
+Middle English
+Old English
+Latin
+Old Norse
+Manuscript
+Calligraphy
+Illumination
+Monastic school
+University
+Oxford
+Bologna
+Sorbonne
+Scholasticism
+Astronomy
+Astrology
+Philosopher's stone
+Alchemy
+Hourglass
+Sundial
+Water clock
+Abacus
+Hanseatic League
+Venice
+Genoa
+Florence
+Medici
+Florin
+Ducat
+Penny
+Groat
+Shilling
+Barter
+Pilgrim badge
+Jousting lance
+Jousting tournament
+Feast day
+Saints day
+Christmas feast
+Twelfth Night
+Lord of Misrule
+May Queen
+Harvest festival
+Michaelmas
+Lammas
+Candlemas
+Plough Monday
+Hocktide
+Mumming
+Carols
+Gregorian chant
+Plainchant
+Organ
+Bagpipes
+Hurdy gurdy
+Shawm
+Recorder
+Psaltery
+Rebec
+Sackbut
+Tabor
+Church bells
+Curfew
+Nightwatchman
+Watchtower
+Beacon
+Signal fire
+Moat water
+Well house
+Cesspit
+Chamber pot
+Rushes on the floor
+Straw bed
+Four poster bed
+Wall hangings
+Candlestick
+Rushlight
+Oil lamp
+Lantern
+Hearth
+Cauldron
+Spit roast
+Wooden bowl
+Goblet
+Pewter
+Horn cup
+Salt cellar
+Ewer
+Basin
+Banquet
+Minstrel gallery
+High table
+Lord's table
+Trestle table
+Coffer
+Treasury
+Exchequer
+Sheriff's court
+Manor court
+Parliament
+Model Parliament
+Common law
+Jury
+Magna Carta Libertatum
+Peasants' Revolt
+Wat Tyler
+Jacquerie
+Great Famine
+Little Ice Age
+Black Prince|edward the black prince
+Joan of Arc's trial
+Fall of Constantinople
+Byzantines
+Ottomans
+Mongols
+Golden Horde
+Samurai armor
+Katana
+Ninja
+Daimyo
+Feudal Japan
+Shogunate
+Song dynasty
+Tang dynasty
+Ming dynasty
+Great Wall
+Mali Empire
+Mansa Musa
+Timbuktu
+Great Zimbabwe
+Ibn Battuta
+Avicenna
+Averroes
+Maimonides
+House of Wisdom
+Baghdad
+Cordoba
+Islamic Golden Age
+Caliphate
+Sultan
+Emir
+Gunpowder weapons
+Hand cannon
+Arquebus
+Bombard
+Printing
+Gutenberg
+Dark Ages
+Early Middle Ages
+High Middle Ages
+Late Middle Ages
+Medieval Europe
+Medieval fair
+Dragon slayer
+Damsel in distress
+Ogre
+Giant
+Troll
+Elf
+Dwarf
+Goblin
+Griffin|gryphon
+Basilisk
+Wyvern
+Bestiary
+Mappa mundi
+Saint George and the dragon
+Fairy tale castle
+Princess tower
+Royal family
+Heir
+Arming sword
+Knightly virtues

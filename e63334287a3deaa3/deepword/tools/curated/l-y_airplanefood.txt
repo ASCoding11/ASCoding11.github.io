@@ -42,3 +42,636 @@ bibimbap
 cheese plate
 warm nuts
 cup noodles
+
+[add]
+Wine
+Red wine
+White wine
+Rose wine|rosé
+Champagne
+Sparkling wine
+Prosecco
+Cava
+Port
+Sherry
+Dessert wine
+Beer
+Light beer
+Lager
+Heineken
+Stella Artois
+Corona
+Bud Light
+Budweiser
+Michelob Ultra
+Coors Light
+Miller Lite
+Sapporo
+Asahi
+Kirin
+Tsingtao
+Singha
+Guinness
+Hard seltzer
+White Claw
+Truly
+Cider
+Hard cider
+Vodka
+Gin
+Rum
+Whiskey|whisky
+Bourbon
+Scotch
+Tequila
+Brandy
+Cognac
+Baileys
+Kahlua
+Jack Daniel's
+Johnnie Walker
+Jameson
+Absolut
+Tanqueray
+Bombay Sapphire
+Bacardi
+Captain Morgan
+Grey Goose
+Tito's
+Crown Royal
+Jim Beam
+Maker's Mark
+Hennessy
+Gin and tonic
+Rum and Coke
+Vodka soda
+Vodka cranberry
+Screwdriver
+Bloody Mary
+Bloody Mary mix
+Mimosa
+Bellini
+Old Fashioned
+Manhattan
+Martini
+Margarita
+Singapore Sling
+Mai Tai
+Pina colada
+Sake
+Soju
+Baijiu
+Plum wine
+Umeshu
+Tonic
+Bitter lemon
+Soda water
+Sparkling water
+Still water
+Bottled water
+Mineral water
+Evian
+Fiji water
+Dasani
+Aquafina
+Smartwater
+Ice water
+Hot water
+Decaf coffee
+Espresso
+Cappuccino
+Flat white
+Americano
+Instant coffee
+Nespresso
+Starbucks coffee
+Illy coffee
+Lavazza
+Black tea
+Earl Grey
+English Breakfast tea
+Herbal tea
+Peppermint tea
+Chamomile tea
+Jasmine tea
+Oolong tea
+Mint tea
+Lemon tea
+Iced lemon tea
+Milk tea
+Barley tea
+Tea with milk
+Creamer
+Coffee creamer
+Coffee mate
+Non-dairy creamer
+Half and half
+Sugar packet|sugar
+Sweetener packet
+Equal
+Sweet'N Low
+Splenda
+Stevia
+Honey packet
+Stirrer|stir stick
+Lemon slice
+Lime wedge
+Orange slice
+Coca-Cola
+Coke
+Diet Sprite
+Sprite Zero
+Canada Dry
+Schweppes
+Seagram's ginger ale
+Mountain Dew
+Fresca
+Pepsi Max
+Pepsi Zero
+Root beer
+Mug root beer
+A&W root beer
+Orangina
+Lemon-lime soda
+Ginger beer
+Tonic water Fever-Tree|Fever-Tree
+Clamato
+Mott's Clamato
+Mott's apple juice
+Orange juice from concentrate
+Guava juice
+Mango juice
+Passion fruit juice
+POG juice|passion orange guava
+Lilikoi juice
+Lychee juice
+Apricot nectar
+Peach nectar
+Mixed nuts
+Honey roasted peanuts
+Salted peanuts
+Roasted almonds
+Smoked almonds
+Blue Diamond almonds
+Planters peanuts
+Cashew nuts
+Macadamia nuts
+Mauna Loa macadamia nuts
+Hawaiian macadamia nuts
+Warm mixed nuts
+Peanut M&Ms
+M&Ms
+KitKat
+Snickers
+Twix
+Toblerone
+Lindt chocolate
+Godiva chocolate
+Ghirardelli chocolate
+Hershey's Kisses
+Chocolate chip cookie
+Warm chocolate chip cookie
+Delta cookies|Biscoff cookies
+Lotus Biscoff
+Speculoos
+Biscotti
+Shortbread
+Walkers shortbread
+Oatmeal cookie
+Ginger snaps
+Fortune cookie
+Milano cookies
+Famous Amos cookies
+Chips Ahoy
+Nutter Butter
+Fig Newtons
+Lorna Doone
+Belvita
+Kind bar
+Clif bar
+Luna bar
+RXBAR
+Nature Valley bar
+Larabar
+Kind snack bar
+Protein bar
+Fruit bar
+Cereal bar
+Nutri-Grain bar
+Rice Krispie bar
+Pretzel mix
+Snyder's pretzels
+Rold Gold pretzels
+Mini pretzels
+Honey mustard pretzels
+Sourdough pretzels
+Twist pretzels
+Pretzel crisps
+Cheez-It crackers
+Goldfish crackers
+Ritz Bits
+Lance crackers
+Toast chee crackers
+Saltine crackers
+Water crackers
+Wasa crisps
+Crispbread
+Rice cakes
+Senbei
+Rice crackers mix
+Kaki no tane
+Arare
+Mochi
+Daifuku
+Pocky
+Hello Panda
+Koala's March
+Shrimp crackers
+Prawn crackers
+Dried mango
+Dried fruit
+Raisins
+Craisins
+Dried cranberries
+Mandarin
+Clementine
+Cut fruit
+Fruit salad
+Melon slices
+Cantaloupe
+Kiwi
+Mango
+Papaya
+Pear
+Plum
+Cherries
+Raspberries
+Blackberries
+Berries
+Grape tomatoes
+Cherry tomatoes
+Baby carrots
+Celery sticks
+Cucumber
+Snap peas
+Veggie tray
+Crudités
+Ranch dip
+Hummus cup
+Hummus and pita
+Hummus and pretzels
+Guacamole cup
+Salsa cup
+Cheese cubes
+Cheddar cheese
+Brie
+Camembert
+Gouda
+Swiss cheese
+Havarti
+Blue cheese
+Parmesan
+Goat cheese
+Mozzarella
+Feta
+Cheese tray
+Charcuterie
+Salami
+Prosciutto
+Cured meats
+Pate
+Antipasto
+Tapas
+Marcona almonds
+Olive tapenade
+Bruschetta
+Crostini
+Warm bread roll
+Garlic bread roll
+Sourdough roll
+Whole wheat roll
+Pretzel roll
+Ciabatta
+Focaccia
+Baguette
+Brioche
+Pain au chocolat
+Almond croissant
+Ham and cheese croissant
+Breakfast croissant
+Bagel with cream cheese
+Butter pat
+Salad dressing
+Italian dressing
+Ranch dressing
+Vinaigrette
+Salt packet
+Pepper packet
+Ketchup packet
+Mustard packet
+Mayo packet|mayonnaise
+Hot sauce
+Tabasco
+Soy sauce
+Soy sauce packet
+Wasabi
+Pickled ginger
+Chili sauce
+Sriracha
+Strawberry jam
+Marmalade
+Nutella
+Continental breakfast
+Full English breakfast
+Hot breakfast
+Cold breakfast
+Breakfast box
+Breakfast quesadilla
+Egg white omelet
+Spinach omelette
+Cheese omelette
+Western omelet
+Scrambled egg whites
+Egg muffin
+Egg sandwich
+Egg bites
+Sous vide egg bites
+Quiche Lorraine
+Spanish omelette|tortilla española
+Hash brown patty
+Breakfast potatoes
+Breakfast sausage
+Chicken sausage
+Turkey sausage
+Grilled tomato
+Baked beans on toast
+Mushrooms on toast
+Porridge
+Congee
+Rice porridge
+Chicken congee
+Dim sum
+Dim sum basket
+Har gow
+Siu mai
+Char siu bao|pork buns
+Steamed buns
+Bao
+Rice noodles
+Udon
+Soba
+Yakisoba
+Japanese breakfast
+Bento box
+Bento
+Onigiri
+Rice ball
+Miso soup
+Tamagoyaki
+Grilled fish
+Teriyaki salmon
+Sukiyaki
+Gyudon
+Katsu curry
+Chicken katsu
+Tonkatsu
+Tempura
+Japanese curry
+Korean barbecue|bulgogi
+Japchae
+Bibimbap with gochujang
+Korean rice
+Beef rendang|rendang
+Nasi lemak
+Satay
+Chicken satay
+Nasi goreng
+Mee goreng
+Laksa
+Hainanese chicken rice|chicken rice
+Thai green curry|green curry
+Red curry
+Massaman curry
+Butter chicken
+Chicken tikka masala
+Tikka masala
+Biryani
+Chicken biryani
+Dal
+Dal makhani
+Paneer
+Palak paneer
+Paneer tikka
+Samosa
+Naan
+Roti
+Chapati
+Paratha
+Raita
+Papadum
+Upma
+Idli
+Dosa
+Poha
+Vada
+Gulab jamun
+Rasmalai
+Kheer
+Masala chai
+Lassi
+Mango lassi
+Arabic coffee
+Medjool dates
+Baklava
+Mezze
+Tabbouleh
+Fattoush
+Moutabal|baba ghanouj
+Labneh
+Halloumi
+Kibbeh
+Shawarma
+Chicken shawarma
+Lamb kofta
+Lamb tagine
+Couscous salad
+Grape leaves|stuffed grape leaves
+Mediterranean salad
+Greek salad
+Greek yogurt
+Tzatziki
+Moussaka
+Spanakopita
+Pastitsio
+Chicken souvlaki|souvlaki
+Pesto pasta
+Penne pasta
+Penne arrabbiata
+Tortellini
+Gnocchi
+Mushroom ravioli
+Cheese ravioli
+Spinach ravioli
+Beef lasagna
+Vegetable lasagna
+Spaghetti bolognese|bolognese
+Pasta primavera
+Mac n cheese
+Chicken alfredo
+Pasta with marinara
+Pasta with tomato sauce
+Beef short rib|short rib
+Braised beef
+Beef bourguignon
+Beef tenderloin
+Steak frites
+Beef medallions
+Roast beef
+Roast lamb
+Lamb shank
+Pork tenderloin
+Pork loin
+Roast pork
+Chicken breast
+Chicken thigh
+Herb chicken
+Lemon chicken
+Chicken curry
+Chicken cordon bleu
+Chicken Kiev
+Chicken marsala
+Chicken piccata
+Chicken fajitas
+Chicken stir fry
+Beef stir fry
+Beef and broccoli
+Kung pao chicken
+Sweet and sour pork
+Cod
+Halibut
+Sea bass
+Salmon fillet
+Grilled salmon
+Poached salmon
+Seared tuna
+Tuna salad sandwich
+Shrimp cocktail
+Prawns
+Scallops
+Crab cakes
+Lobster tail
+Duck breast
+Duck confit
+Smoked duck
+Truffle fries
+Mushroom risotto
+Wild rice
+Brown rice
+Jasmine rice
+Basmati rice
+Pilaf|rice pilaf
+Fried noodles
+Potato gratin|gratin
+Mashed sweet potatoes
+Sweet potato
+Fries
+French fries
+Potato chips
+Roasted carrots
+Glazed carrots
+Steamed broccoli
+Sauteed spinach
+Ratatouille
+Grilled vegetables
+Vegetable curry
+Vegetable stir fry
+Vegan meal
+Gluten-free meal
+Halal meal
+Diabetic meal
+Low sodium meal
+Child meal|kids meal
+Baby food
+Fruit platter meal|fruit platter
+Buy on board menu|buy on board
+Snack pack
+Snack basket
+Picnic box
+Protein box
+Bistro box
+Fruit and cheese plate
+Cheese and fruit plate
+Chips and dip
+Jerky
+Beef sticks
+Slim Jim
+Biltong
+Meat sticks
+Dried seaweed
+Nori
+Chocolate bar
+Candy bar
+Gummy bears
+Haribo
+Sour gummies
+Jelly beans
+Lollipops
+Hard candy
+Boiled sweets
+Barley sugar
+Breath mints
+Altoids
+Tic Tacs
+Chewing gum
+Mint candy
+Toffee
+Caramels
+Werther's Original
+Fudge
+Chocolate truffles
+Bonbons
+Turkish delight
+Halva
+Marzipan
+Nougat
+Macarons
+Petit fours
+Mini cupcake
+Cupcake
+Chocolate cake
+Carrot cake
+Lemon cake
+Pound cake
+Sponge cake
+Tiramisu
+Panna cotta
+Creme brulee
+Chocolate mousse
+Mousse
+Tart
+Fruit tart
+Lemon tart
+Apple pie
+Apple crumble
+Bread pudding
+Rice pudding
+Custard
+Trifle
+Sticky toffee pudding
+Eclair
+Profiteroles
+Cream puff
+Cannoli
+Mochi ice cream
+Sundae
+Ice cream sundae
+Ice cream bar
+Ice cream cup
+Haagen-Dazs
+Gelato
+Sorbet
+Frozen yogurt
+Sherbet
+Magnum bar
+Klondike bar
+Hot fudge sundae

@@ -20,7 +20,6 @@ FarmVille
 Terraria
 Goat Simulator
 PowerWash Simulator
-Adopt Me!
 Planet Zoo
 Planet Coaster
 Nintendogs
@@ -41,3 +40,584 @@ Spore
 Slime Rancher
 Two Point Hospital
 Lemonade Stand
+
+[add]
+The Sims|sims 1
+The Sims 2
+The Sims 3
+The Sims Medieval
+The Sims Stories
+MySims
+MySims Kingdom
+SimCity 3000
+SimCity Societies
+SimCity (2013)|simcity 2013
+SimEarth
+SimLife
+SimCopter
+SimSafari
+SimIsle
+SimCity DS
+Cities: Skylines II|cities skylines 2
+Cities XL
+Frostpunk
+Frostpunk 2
+Anno 2070
+Anno 1404
+Anno 1602
+Anno 117
+Anno 2205
+Tropico 6
+Tropico 5
+Tropico 4
+Civilization VI|civ 6
+Civilization V|civ 5
+Civilization VII|civ 7
+Age of Empires
+Age of Empires II
+Age of Empires IV
+Age of Mythology
+Northgard
+Farthest Frontier
+Manor Lords
+Foundation
+Against the Storm
+Timberborn
+Kingdoms and Castles
+Founders' Fortune
+Going Medieval
+Medieval Dynasty
+Ostriv
+The Settlers II
+Children of the Nile
+Emperor: Rise of the Middle Kingdom
+Caesar IV
+Grand Ages: Rome
+Rise of Industry
+Production Line
+Captain of Industry
+Workers & Resources: Soviet Republic
+Mindustry
+Shapez 2
+Factorio: Space Age
+Infinifactory
+Opus Magnum
+SpaceChem
+Techtonica
+Foundry
+Prison Architect
+Prison Architect 2
+Evil Genius
+Dungeon Keeper
+Dungeon Keeper 2
+War for the Overworld
+Rollercoaster Tycoon 2
+Rollercoaster Tycoon 3
+RollerCoaster Tycoon World
+RollerCoaster Tycoon Classic
+RollerCoaster Tycoon Adventures
+OpenRCT2
+Planet Coaster 2
+Thrillville
+Zoo Tycoon 2
+Zoo Tycoon: Ultimate Animal Collection
+Planet Zoo Console Edition
+Wildlife Park
+Jurassic World Evolution 2
+Jurassic World Evolution 3
+Mall Tycoon
+Hospital Tycoon
+School Tycoon
+Ski Resort Tycoon
+Lemonade Tycoon
+Pizza Tycoon
+Restaurant Empire
+Fast Food Tycoon
+Airline Tycoon
+Railroad Tycoon II
+Railroad Tycoon 3
+Sid Meier's Railroads
+Railway Empire
+Railway Empire 2
+Transport Fever 2
+Mini Metro
+Mini Motorways
+Cities in Motion
+Motorsport Manager
+F1 Manager
+Out of the Park Baseball
+Franchise Hockey Manager
+Football Manager 2024
+Championship Manager
+Software Inc.
+Startup Company
+Kudos
+Democracy 4
+Fallout Shelter
+Two Point Hospital Jumbo
+Supermarket Together
+Bakery Simulator
+Cafe Owner Simulator
+Brewpub Simulator
+Food Truck Simulator
+Kebab Chefs
+Chef Life
+Chef: A Restaurant Tycoon Game
+Cook Serve Delicious
+Cook, Serve, Delicious! 2
+Cook Serve Delicious 3
+Diner Dash Adventures
+Delicious - Emily's Tea Garden|delicious emilys
+Cake Mania
+Burger Shop
+Papa's Cupcakeria
+Papa's Pastaria
+Papa's Taco Mia
+Papa's Hot Doggeria
+Papa's Wingeria
+Papa's Sushiria
+Papa's Donuteria
+Papa's Pancakeria
+Papa's Cheeseria
+Papa's Bakeria
+Papa's Scooperia
+Papa's Cluckeria
+Papa's Mocharia
+Papa's Paleteria
+Papa's Pizzeria Deluxe
+Cooking Dash
+Cooking Craze
+Kitchen Scramble
+Restaurant Story
+Bakery Story
+Farm Story
+Pet Shop Story
+Hotel Story
+Café World
+CityVille
+FrontierVille
+CastleVille
+YoVille
+Pet Society
+Restaurant City
+Happy Farm
+Farm Town
+FarmVille 2
+FarmVille 3
+Farm Frenzy
+Klondike Adventures
+Gardenscapes
+Homescapes
+Big Farm
+Goodgame Empire
+Forge of Empires
+Rise of Kingdoms
+Boom Beach
+Family Guy: The Quest for Stuff
+Fallout Shelter Online
+Jurassic Park Builder
+Zoo 2: Animal Park
+Wildlife Park 3
+Designer City
+Pocket Frogs
+Tiny Tower Vegas
+Tiny Farm
+Tiny Zoo
+Tap Tap Fish
+AbyssRium
+Idle Miner Tycoon
+Egg Inc.|egg inc
+Idle Supermarket Tycoon
+Fishdom
+Townsmen
+Clash of Kings
+Hustle Castle
+Sims Social
+My Singing Monsters Dawn of Fire
+Monster Legends
+Dragon Mania Legends
+Dragons: Rise of Berk
+School of Dragons
+Pokemon Sleep
+Pokemon Café ReMix
+Pikmin
+Pikmin 2
+Pikmin 3
+Pikmin 4
+Animal Crossing|animal crossing gamecube
+Animal Crossing: Wild World
+Animal Crossing: City Folk
+Animal Crossing: Happy Home Designer
+Animal Crossing: Amiibo Festival
+Harvest Moon 64
+Harvest Moon: Back to Nature
+Harvest Moon: Magical Melody
+Harvest Moon: Tree of Tranquility
+Harvest Moon: Animal Parade
+Harvest Moon: Light of Hope
+Harvest Moon: One World
+Harvest Moon: The Winds of Anthos
+Harvest Moon: Skytree Village
+Harvest Moon: Home Sweet Home
+Story of Seasons: Pioneers of Olive Town
+Story of Seasons: Friends of Mineral Town
+Story of Seasons: A Wonderful Life
+Story of Seasons: Grand Bazaar
+Rune Factory: Guardians of Azuma
+Stardew Valley Expanded
+Roots of Pacha
+Wylde Flowers
+Kynseed
+Spiritfarer
+Potion Permit
+Mineko's Night Market
+Dinkum
+Palia
+Lightyear Frontier
+Harvestella
+Snacko
+Everdream Valley
+Farm Together
+Farm Together 2
+Farm Manager
+Farming Simulator 22
+Farming Simulator 25
+Farming Simulator 19
+Farming Simulator 17
+Pure Farming
+Real Farm
+Ranch Simulator
+Cattle and Crops
+FarmVille Tropic Escape
+Harvest Days
+Slime Rancher 2
+Ranch of Rivershine
+Horse Haven
+Star Stable
+Horse Club Adventures
+Equestrian the Game
+Alicia Online
+Barbie Horse Adventures
+Petz Dogz
+Petz Catz
+Catz
+Dogz
+Purr Pals
+Petz Horsez
+Petz Hamsterz
+Dog's Life
+Kinectimals
+Pet Vet
+Paws & Claws Pet Vet
+Animal Hospital
+Pony Friends
+Tamagotchi Connection
+Tamagotchi Party On
+Tamagotchi Uni
+Digimon World
+Digivice
+Giga Pet
+Neopets: The Darkest Faerie
+Bitlife
+Kardashian Hollywood
+Hollywood Story
+Covet Fashion
+Fashion Story
+Style Savvy
+Viva Piñata: Trouble in Paradise
+Spore Creatures
+Black & White 2
+Populous
+From Dust
+Godus
+Reus
+WorldBox God Simulator
+Dwarf Fortress Steam
+Gnomoria
+Kenshi
+Clonk
+Valheim
+Enshrouded
+Palworld
+Craftopia
+Core Keeper
+Starbound
+Necesse
+Hytale
+Vintage Story
+7 Days to Die
+Conan Exiles
+ARK: Survival Evolved
+Grounded
+The Forest
+Sons of the Forest
+Green Hell
+Stranded Deep
+Don't Starve Together
+Rust
+Fortnite Creative
+LEGO Builder's Journey
+LEGO Island
+LEGO Creator
+LEGO Digital Designer
+Block Craft 3D
+Crafting and Building
+Mine Blocks
+Minecraft Legends
+Minecraft Pocket Edition|minecraft pe
+Minecraft Education
+Roblox Islands
+Welcome to Bloxburg
+Restaurant Tycoon
+Retail Tycoon 2
+Theme Park Tycoon
+Lumber Tycoon
+Car Dealership Tycoon
+Mining Simulator
+My Restaurant
+Farming and Friends
+Overlook Bay
+Pet Simulator X
+Universal Paperclips
+AdVenture Communist
+A Dark Room
+Kittens Game
+Trimps
+Bitcoin Billionaire
+Make it Rain
+Cell to Singularity
+Cookie Run: Kingdom
+Pocket Build
+Block'hood
+Cloud Gardens
+Before We Leave
+The Wandering Village
+Dawn of Man
+Rising World
+Patron
+Stronghold 2
+Stronghold Legends
+Stronghold: Definitive Edition
+Knights and Merchants
+Majesty
+Cultures
+Pharaoh: Cleopatra
+Zeus and Poseidon
+Dorfromantik 2
+Islanders: New Shores
+Summerhouse
+Station to Station
+Railbound
+Rail Route
+Bridge Constructor
+Construction Simulator
+Aquarium Designer
+Megaquarium
+Space Haven
+Stellaris
+Galactic Civilizations
+Endless Space
+Surviving the Aftermath
+Frostpunk: The Last Autumn
+Oxygen Not Included: Spaced Out
+Rimworld Odyssey
+Hydroneer
+Planet Crafter 2
+Learning Factory
+Big Pharma
+Good Company
+Factory Town
+Builderment
+Autonauts
+Craftomation 101
+Ship Graveyard Simulator
+House Flipper 2
+Garden Life
+Garden Paws 2
+PowerWash Simulator 2
+Viscera Cleanup Detail 2
+Lawn Mowing Simulator 2
+Car Wash Simulator
+Car For Sale Simulator
+Car Dealer Simulator
+Junkyard Simulator
+Gas Station Simulator 2
+Motel Manager Simulator
+Hotel Renovator
+Animal Shelter
+Horse Riding Deluxe
+Wobbly Life
+Coffee Talk
+Moonstone Island
+Mirthwood
+Tales of the Shire
+Disney Dreamlight Valley: A Rift in Time
+Hello Kitty Online
+Hello Kitty Cafe
+Toca Life World
+Toca Boca
+Toca Kitchen
+My Town
+Avatar World
+Club Penguin
+Habbo|habbo hotel
+Second Life
+Woozworld
+Animal Jam
+Webkinz Classic
+Bin Weevils
+Petpet Park
+Marapets
+Chicken Smoothie
+Flight Rising
+Dragon Cave
+Horse Isle
+Horseland
+SimCity Classic
+SimCity 64
+SimCity Creator
+SimAnimals
+MySims Agents
+MySims Party
+The Sims Bustin' Out
+The Sims Castaway Stories
+The Sims Pet Stories
+The Sims 2: Pets
+The Sims 3: Pets
+The Sims Online
+The Urbz: Sims in the City
+Cities: Skylines Remastered
+Tropico 3
+Tropico 2: Pirate Cove
+Anno 1701
+Anno 1503
+Civilization IV|civ 4
+Civilization III|civ 3
+Civilization II|civ 2
+Civilization Revolution
+Sid Meier's Alpha Centauri
+Humankind
+Old World
+Endless Legend
+Age of Empires III
+Rise of Nations
+Empire Earth
+Stronghold Crusader 2
+Stronghold 3
+Stronghold Warlords
+The Settlers III
+The Settlers: Heritage of Kings
+The Settlers 7
+The Settlers: New Allies
+Caesar II
+Zeus Master of Olympus Poseidon
+Emperor Battle for Dune
+Cultures 2
+Dwarves
+Aven Colony
+Offworld Trading Company
+Per Aspera
+Ixion
+Terraformers
+Imagine Earth
+Endzone: A World Apart
+They Are Billions
+Kingdom Two Crowns
+Majesty 2
+Dungeons
+Dungeons 2
+Dungeons 3
+Dungeons 4
+Theme Park World|sim theme park
+Zoo Tycoon 2: Marine Mania
+Zoo Tycoon (2013)
+Zoo Tycoon DS
+Wildlife Park 2
+Parkasaurus
+Hollywood Animal
+The Movies
+Mad TV
+Hotel Giant 2
+Hotel Dash
+Airport Tycoon
+SimAirport
+Industry Giant
+Industry Giant 2
+Capitalism
+Capitalism Lab
+Capitalism II
+Big Pharma 2
+Rise of Industry 2
+Motor Town
+TransOcean: The Shipping Company
+Ports of Call
+Port Royale 4
+Patrician IV
+The Guild 3
+Anno 1404 Venice
+Train Fever
+Derail Valley
+Simutrans
+NIMBY Rails
+Sid Meier's Pirates
+Sid Meier's Colonization
+Plantation Tycoon
+Tiny Bookshop
+Cozy Grove: Camp Spirit
+Calico
+Paleo Pines
+Kamaeru
+Garden Story
+Neko Atsume 2
+Kitty Powers' Matchmaker
+Cat Lady Simulator
+Doggy Daycare
+My Little Pony: Friendship Is Magic
+Littlest Pet Shop: Your World
+My Talking Tom 2
+My Talking Hank
+My Talking Tom Friends
+Bubbu
+Moy Virtual Pet
+Tamagotchi Plaza
+Tamagotchi Pix
+Tamagotchi On
+Digimon World 2
+Digimon World Next Order
+Monster Rancher
+Monster Rancher 2
+Chao Garden|sonic chao garden
+Yo-kai Watch Puni Puni
+Ooblets Deluxe
+Slime Rancher Mobile
+Nintendogs: Dachshund and Friends
+Nintendogs: Lab and Friends
+Nintendogs: Chihuahua and Friends
+Nintendogs: Dalmatian and Friends
+Animal Crossing: Let's Go to the City
+Harvest Moon Boy and Girl
+Harvest Moon: Grand Bazaar
+Harvest Moon: Sunshine Islands
+Harvest Moon: Hero of Leaf Valley
+Harvest Moon: Lil Farmers
+Rune Factory 3 Special
+Rune Factory 4 Special
+Rune Factory Oceans
+Cult of the Lamb
+Graveyard Keeper Better Save Soul
+Potionomics
+Potion Craft: Alchemist Simulator
+Holy Potatoes! A Weapon Shop
+Shoppe Keep
+Shop Titans
+Recettear: An Item Shop's Tale
+Dungeon Village
+Pocket Academy
+Hot Springs Story
+Dream House Days
+Mega Mall Story
+Cafeteria Nipponica
+Grand Prix Story
+Venture Towns
+Ninja Village
+Bonbon Cakery

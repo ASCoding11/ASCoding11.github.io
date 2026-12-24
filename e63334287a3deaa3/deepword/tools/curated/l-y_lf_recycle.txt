@@ -44,3 +44,707 @@ Motor oil
 Eyeglasses
 Crayons
 Car batteries
+
+[add]
+Soda bottles
+Water bottles
+Soda cans
+Beer cans
+Beer bottles
+Wine bottles
+Glass bottles
+Juice bottles
+Juice cartons
+Juice boxes
+Tetra pak
+Orange juice carton
+Ketchup bottle
+Mustard bottle
+Mayonnaise jar
+Peanut butter jar
+Pickle jar
+Salsa jar
+Spaghetti sauce jar
+Baby food jars
+Spice jars
+Honey jar
+Olive oil bottle
+Vinegar bottle
+Dish soap bottle
+Bleach bottle
+Spray bottles
+Pump bottles
+Lotion bottles
+Conditioner bottle
+Body wash bottle
+Mouthwash bottle
+Vitamin bottles
+Medicine bottles
+Contact lens cases
+Deodorant sticks
+Toothpaste tubes
+Razor blades
+Disposable razors
+Plastic hangers
+Hangers
+Plastic tubs
+Margarine tubs
+Butter tubs
+Ice cream tubs
+Cottage cheese containers
+Sour cream containers
+Hummus containers
+Berry containers|clamshells
+Plastic clamshells
+Egg cartons foam
+Meat trays
+Foam trays
+Takeout containers
+Pizza boxes
+Cereal box liners
+Cracker boxes
+Tissue boxes
+Shoe boxes
+Moving boxes
+Shipping boxes
+Amazon boxes
+Corrugated cardboard
+Paperboard
+Chipboard
+Paper towels
+Paper napkins
+Grocery bags
+Plastic bags
+Plastic grocery bags
+Produce bags
+Bread ties
+Twist ties
+Rubber bands from broccoli
+Mesh bags
+Onion bags
+Pet food bags
+Feed sacks
+Burlap sacks
+Coffee bags
+Coffee filters
+Tea tins
+Cookie tins
+Altoids tins
+Biscuit tins
+Paint
+Leftover paint
+Paint thinner
+Paint brushes
+Scrap metal
+Aluminum
+Tin
+Lead
+Zinc
+Nickel
+Platinum
+Catalytic converters
+Car parts
+Engine parts
+Auto parts
+Hubcaps
+Rims
+Car windshields
+Mufflers
+Radiators
+Brake pads
+Oil filters
+Transmission fluid
+Used cooking oil|grease
+Bacon grease
+Vegetable oil
+Fat
+Food scraps
+Food waste
+Vegetable peels
+Fruit peels
+Apple cores
+Orange peels
+Potato peels
+Onion skins
+Corn husks
+Corn cobs
+Nut shells
+Peanut shells
+Pumpkin
+Jack o lanterns
+Hay
+Straw bales
+Wood chips
+Mulch
+Branches
+Logs
+Firewood
+Lumber
+Scrap wood
+Plywood
+Drywall
+Tiles
+Roof shingles
+Asphalt shingles
+Gravel
+Stone
+Rubble
+Glass windows
+Mirrors
+Window screens
+Fences
+Fence posts
+Railroad ties
+Steel beams
+Rebar
+Nails
+Screws
+Bolts
+Hardware
+Tools
+Garden tools
+Lawn mower
+Bicycle
+Bike parts
+Bike chains
+Scooters
+Strollers
+Car seat
+Cribs
+Baby clothes
+Baby bottles
+Kids clothes
+Hand me downs
+Coats
+Jackets
+Sweaters
+Dresses
+Suits
+Ties
+Belts
+Purses
+Handbags
+Backpacks
+Luggage
+Suitcases
+Hats
+Gloves
+Scarves
+Boots
+Sneakers
+Running shoes
+Cleats
+Prom dresses
+Wedding dress
+Halloween costumes
+Curtains
+Rugs
+Pillows
+Duvet
+Quilts
+Comforters
+Tablecloths
+Napkins
+Dish towels
+Rags
+Old t shirts as rags
+Yarn
+Thread
+Zippers
+Lace
+Denim
+Leather
+Wool
+Cotton
+Silk
+Polyester
+Nylon
+Rubber
+Old tires
+Rubber boots
+Garden hose
+Rubber gloves
+Latex gloves
+Balloons
+Pool noodles
+Pool toys
+Inflatables
+Plastic chairs
+Lawn chairs
+Patio furniture
+Tables
+Chairs
+Desks
+Dressers
+Bookshelves
+Cabinets
+Kitchen cabinets
+Countertops
+Sinks
+Faucets
+Doorknobs
+Light fixtures
+Lamps
+Ceiling fans
+Fans
+Air conditioners
+Dehumidifiers
+Water heaters
+Furnaces
+Stoves
+Ovens
+Microwaves
+Dishwashers
+Dryers
+Freezers
+Toasters
+Blenders
+Coffee makers
+Kettles
+Clothes irons
+Vacuums
+Hair dryers
+Curling irons
+Electric toothbrushes
+Phone cases
+Smartphones
+Landline phones
+Desktops
+Monitors
+Mice
+Hard drives
+Circuit boards
+Computer chips
+Routers
+Modems
+Cable boxes
+Remote controls
+Game consoles
+Controllers
+Cameras
+Speakers
+Headphones
+Earbuds
+Radios
+Stereos
+Record players
+Vinyl records
+Cassette tapes
+Vhs tapes
+Floppy disks
+Ink
+Toner cartridges
+Printer paper
+Office paper
+Copy paper
+Shredded paper
+Paper scraps
+Mail
+Catalogs
+Old textbooks
+Encyclopedias
+Paperback books
+Hardcover books
+Library books
+Comics
+Christmas cards
+Wrapping paper tubes
+Gift boxes
+Tissue paper from gifts
+Gift wrap
+Christmas lights
+Ornaments
+Christmas decorations
+Wreaths
+Holiday decorations
+Candles
+Candle wax
+Crayon pieces
+Soap scraps|soap slivers
+Bar soap ends
+Sponges for cleaning
+Toothbrushes for cleaning
+Dryer lint
+Hair
+Pet hair
+Fur
+Feathers
+Bones
+Shells
+Seashells
+Oyster shells
+Coffee grounds for the garden
+Tea leaves
+Bath water for plants
+Rain barrel
+Dishwater
+Cooking water
+Pasta water
+Ice cubes
+Plastic wrap
+Cling film
+Foil pans
+Aluminum trays
+Muffin tins
+Baking sheets
+Cookware
+Silverware
+Utensils
+Dishes
+Plates
+Bowls
+Mugs
+Drinking glasses
+Wine glasses
+Vases
+Picture frames
+Frames
+Canvas
+Artwork
+Old paintings
+Magazines for collage
+Maps for crafts
+Buttons for crafts
+Beads
+Sequins
+Glitter
+Lace trim
+Felt
+Corks
+Bottle corks
+Champagne corks
+Cork boards
+Paper rolls
+Plastic lids
+Jar lids
+Can tabs|pull tabs
+Pop tabs
+Milk caps
+Bottle tops
+Straws for crafts
+Plastic forks
+Plastic spoons
+Plastic knives
+Chopsticks
+Toothpicks
+Matchboxes
+Cigar boxes
+Wine crates
+Fruit crates
+Milk crates
+Pallet wood
+Tire swing
+Tire planter
+Planters
+Seed trays
+Pots
+Garden pots
+Plant pots
+Soil
+Potting soil
+Compost bins
+Fish tanks
+Aquariums
+Bird cages
+Pet beds
+Pet toys
+Dog bowls
+Cat litter buckets
+Kitty litter containers
+Laundry baskets
+Storage bins
+Totes
+Coolers
+Thermoses
+Lunch boxes
+Water jugs
+Gallon jugs
+Five gallon buckets
+Paint buckets
+Propane cylinders
+Fire extinguishers
+Smoke detectors
+Thermostats
+Mercury thermometers
+Fluorescent bulbs
+Led bulbs
+Batteries for cars
+Rechargeable batteries
+Lithium batteries
+Solar panels
+Wind turbine blades
+Airplanes
+Ships
+Boats
+Trains
+Railroad tracks
+Shipping pallets
+Plastic pallets
+Plastic film
+Shrink wrap
+Packing tape
+Air pillows
+Foam packaging
+Cardboard inserts
+Egg trays
+Paper pulp
+Pulp
+Sawdust bricks
+Wood pellets
+Fly ash
+Slag
+Glass cullet
+Crushed glass
+Sea glass
+Marbles
+Bottle glass
+Plastic pellets
+Pet plastic
+Hdpe
+Pvc
+Polystyrene
+Polypropylene
+Ldpe
+Number 1 plastic
+Number 2 plastic
+Number 5 plastic
+Laptop computers
+Tablet computers
+E readers
+Smartwatches
+Fitness trackers
+Calculators
+Digital cameras
+Dvd players
+Projectors
+Scanners
+Fax machines
+Typewriters
+Sewing machines
+Exercise equipment
+Treadmills
+Weights
+Sports equipment
+Baseball bats
+Golf clubs
+Golf balls
+Hockey sticks
+Skis
+Snowboards
+Ice skates
+Roller skates
+Helmets
+Life jackets
+Kayaks
+Canoes
+Fishing rods
+Camping gear
+Sleeping bags
+Backpacking gear
+Musical instruments
+Guitars
+Pianos
+Violins
+Drums
+Sheet music books
+Board games
+Puzzles
+Card games
+Dolls
+Action figures
+Stuffed toys
+Toy cars
+Train sets
+Building blocks
+Crayon boxes
+Colored pencils
+Pencils
+Erasers
+Rulers
+Scissors
+Glue bottles
+Folders
+Notebooks
+Lunch bags
+Water bottle lids
+Gatorade bottles
+Kombucha bottles
+Hot sauce bottles
+Syrup bottles
+Glass milk bottles
+Milk bottles
+Yogurt cups
+Pudding cups
+Applesauce pouches
+Squeeze pouches
+Snack bags
+Candy boxes
+Gum packs
+Lighters
+Pens and pencils
+Mechanical pencils
+Dry erase markers
+Highlighters
+Glue sticks
+Tape dispensers
+Staplers
+Envelopes
+Padded envelopes
+Bubble mailers
+Cardboard mailers
+Labels backing
+Business cards
+Gift cards
+Credit cards
+Hotel key cards
+Old keys
+Locks
+Padlocks
+Door hinges
+Pipes copper
+Plumbing fixtures
+Toilet tanks
+Shower heads
+Bricks and blocks
+Cinder blocks
+Pavers
+Stepping stones
+Railings
+Stairs
+Doors and windows
+Shutters
+Barn wood
+Reclaimed wood
+Wood flooring
+Laminate
+Vinyl flooring
+Carpet tiles
+Insulation
+Fiberglass
+Ceramics
+Porcelain
+Pottery
+Broken pottery
+Broken china
+Mosaic tiles
+Stained glass
+Glass beads
+Jewelry boxes
+Watches
+Old jewelry
+Gold rings
+Wedding rings
+Necklaces
+Bracelets
+Earrings
+Beads from necklaces
+Sunglasses
+Reading glasses
+Eyeglass frames
+Contact lenses
+Dentures
+Prosthetics
+Walkers
+Hospital beds
+Medical equipment
+Lab equipment
+Test tubes
+Beakers
+Scrap paper
+Rough paper
+Envelopes for notes
+Backs of papers
+Old calendars
+Wall calendars
+Maps and atlases
+Globes
+Posters and prints
+Movie posters
+Fliers
+Newsletters
+Church bulletins
+Programs
+Tickets stubs
+Parking tickets
+Lottery tickets
+Paper cups
+Paper bowls
+Paper trays
+Cupcake liners
+Muffin liners
+Parchment
+Wax paper
+Butcher paper
+Kraft paper
+Paper rolls from receipts
+Cash register rolls
+Toilet paper tubes
+Shoe insoles
+Shoelaces
+Sports jerseys
+School uniforms
+Graduation gowns
+Choir robes
+Bridesmaid dresses
+Tuxedos
+Formal wear
+Work clothes
+Pajamas
+Leggings
+Shorts
+Skirts
+Shirts
+Pants
+Hoodies
+Sweatshirts
+Mittens
+Beanies
+Caps
+Flip flops
+Sandals
+Slippers
+Heels
+Rain boots
+Hiking boots
+Work boots
+Fabric softener sheets
+Dryer sheets
+Detergent jugs
+Laundry pods tub
+Cleaning bottles
+Windex bottle
+Glass cleaner bottles
+Trash bags
+Garbage bags
+Bin liners
+Dog food cans
+Cat food cans
+Tuna cans
+Bean cans
+Coconut milk cans
+Sardine tins
+Aluminum bottles
+Aluminum trays from takeout
+Foil containers
+Pie plates
+Cake pans
+Baking tins
+Cooling racks
+Rolling pins
+Cutting boards
+Knives
+Forks
+Spoons
+Ladles
+Spatulas
+Whisks
+Colanders
+Strainers
+Measuring cups
+Mixing bowls
+Casserole dishes
+Tupperware
+Food storage containers
+Glass containers
+Lunch containers
+Bento boxes

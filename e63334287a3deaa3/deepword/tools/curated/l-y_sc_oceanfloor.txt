@@ -45,3 +45,491 @@ manganese nodules
 Dumbo octopus
 Davy Jones's locker
 lost shipping container
+
+[add]
+Fangtooth
+Viperfish
+Black dragonfish
+Barreleye fish|barreleye
+Bristlemouth
+Pelican eel
+Snailfish
+Mariana snailfish
+Grenadier|rattail
+Cusk eel
+Eelpout
+Zoarcid
+Chimaera|ratfish|ghost shark
+Spookfish
+Coffinfish
+Sea toad
+Batfish
+Red lipped batfish
+Frogfish
+Stonefish
+Scorpionfish
+Lionfish
+Sea robin
+Gurnard
+Stargazer
+Sand lance
+Goby
+Blenny
+Wolf eel
+Wolffish
+Moray eel
+Conger eel
+Garden eel
+Lizardfish
+Toadfish
+Midshipman
+Plaice
+Turbot
+Dab
+Brill
+Tonguefish
+Peacock flounder
+Monkfish
+Goosefish
+Sea devil
+Deep sea anglerfish
+Football fish
+Triplewart seadevil
+Wobbegong
+Angel shark
+Horn shark
+Port Jackson shark
+Carpet shark
+Zebra shark
+Leopard shark
+Epaulette shark
+Greenland shark
+Sleeper shark
+Cookiecutter shark
+Lantern shark
+Megamouth shark
+Bramble shark
+Kitefin shark
+Dogfish
+Spiny dogfish
+Catshark
+Swell shark
+Electric ray
+Torpedo ray
+Guitarfish
+Sawfish
+Stingaree
+Butterfly ray
+Eagle ray
+Thornback ray
+Coelacanth
+Sturgeon
+Grouper
+Giant grouper
+Cod
+Haddock
+Pollock
+Hake
+Rockfish
+Lingcod
+Sablefish|black cod
+Orange roughy
+Patagonian toothfish
+Antarctic toothfish
+Icefish
+Sculpin
+Lumpsucker
+Clingfish
+Pipefish
+Seahorse
+Leafy sea dragon
+Weedy sea dragon
+Ghost pipefish
+Mantis shrimp
+Pistol shrimp
+Cleaner shrimp
+Ghost shrimp
+Amphipod
+Giant amphipod
+Ostracod
+Isopod
+Tongue eating louse
+Deep sea crab
+Galatheid crab
+Hoff crab
+Pom pom crab
+Boxer crab
+Decorator crab
+Sponge decorator crab
+Coconut crab
+Blue crab
+Dungeness crab
+Stone crab
+Jonah crab
+Red crab
+Green crab
+Mud crab
+Sand crab|mole crab
+Ghost crab
+Fiddler crab
+Japanese spider crab
+Arrow crab
+Pea crab
+Velvet crab
+Edible crab
+Kelp crab
+Snapping shrimp
+Spot prawn
+Dumbo octopus jr
+Blanket octopus
+Mimic octopus
+Blue ringed octopus
+Giant Pacific octopus
+Glass octopus
+Coconut octopus
+Common octopus
+Flapjack octopus
+Telescope octopus
+Cuttlefish
+Flamboyant cuttlefish
+Bobtail squid
+Bigfin squid
+Colossal squid
+Ram's horn squid|spirula
+Nudibranch
+Spanish dancer
+Sea hare
+Sea lemon
+Cone snail
+Moon snail
+Periwinkle
+Turban snail
+Top snail
+Olive shell
+Auger shell
+Tulip shell
+Helmet shell
+Triton shell|triton's trumpet
+Frog shell
+Tun shell
+Harp shell
+Miter shell
+Tellin
+Venus clam
+Geoduck
+Quahog
+Ocean quahog
+Shipworm
+Piddock
+Jewel box
+Pen shell
+Fan mussel
+Horse mussel
+Date mussel
+Green lipped mussel
+Pearl oyster
+Thorny oyster
+Saddle oyster
+Jingle shell
+Lamp shell|brachiopod
+Tusk shell
+Scaphopod
+Monoplacophoran
+Sea feather|sea pen
+Sea fan
+Sea whip
+Soft coral
+Black coral
+Bamboo coral
+Gold coral
+Red coral
+Precious coral
+Cold water coral
+Deep sea coral
+Lophelia
+Staghorn coral
+Elkhorn coral
+Table coral
+Mushroom coral
+Fire coral
+Tube coral
+Pillar coral
+Bubble coral
+Zoanthids
+Sea mat|bryozoan
+Hydroid
+Upside down jellyfish
+Sea squirt|tunicate
+Glass sponge
+Venus flower basket
+Carnivorous sponge
+Ping pong tree sponge
+Barrel sponge
+Tube sponge
+Vase sponge
+Bath sponge
+Basket star
+Feather star
+Crinoid
+Sea biscuit
+Heart urchin
+Pencil urchin
+Slate pencil urchin
+Purple sea urchin
+Long spined urchin
+Crown of thorns starfish
+Sunflower sea star
+Cushion star
+Chocolate chip sea star
+Blood star
+Bat star
+Ochre sea star
+Leather star
+Sea daisy
+Sea apple
+Sea pig cucumber
+Headless chicken monster
+Sea toad cucumber
+Holothurian
+Acorn worm
+Bobbit worm
+Fireworm
+Bristle worm
+Christmas tree worm
+Feather duster worm
+Spaghetti worm
+Peanut worm
+Spoon worm
+Ribbon worm
+Flatworm
+Zombie worm|osedax
+Pompeii worm
+Scale worm
+Ice worm
+Methane ice worm
+Giant tube worm|riftia
+Scaly foot snail
+Vent shrimp
+Vent crab
+Vent mussel
+Vent clam
+Cold seep
+Brine pool
+Underwater lake
+Underwater river
+Methane hydrate
+Mud volcano
+Black smoker
+White smoker
+Chimney
+Lost City hydrothermal field
+Pillow lava
+Basalt
+Abyssal plain
+Continental shelf
+Continental slope
+Continental rise
+Mid ocean ridge
+Mid-Atlantic Ridge|mid atlantic ridge
+East Pacific Rise
+Rift valley
+Fracture zone
+Guyot
+Atoll
+Sandbar
+Reef
+Barrier reef
+Great Barrier Reef
+Submarine canyon
+Monterey Canyon
+Challenger Deep
+Puerto Rico Trench
+Tonga Trench
+Kermadec Trench
+Java Trench
+Japan Trench
+Kuril Trench
+Philippine Trench
+Aleutian Trench
+Peru-Chile Trench|peru chile trench|atacama trench
+South Sandwich Trench
+Sirena Deep
+Horizon Deep
+Milwaukee Deep
+Molloy Deep
+Hadal zone
+Abyssal zone
+Sediment
+Diatom ooze
+Radiolarian ooze
+Calcareous ooze
+Red clay
+Pebbles
+Gravel
+Boulders
+Cobalt crusts
+Polymetallic nodules
+Phosphorite
+Sulfide deposits
+Copper
+Nickel
+Cobalt
+Zinc
+Silver
+Rare earth metals
+Gemstones
+Fossils
+Shark teeth
+Megalodon tooth
+Whale bones
+Whale fall
+Dead whale
+Fish bones
+Sunken treasure
+Silver coins
+Doubloons|pieces of eight
+Ancient coins
+Amphorae|amphora
+Antikythera mechanism
+Bronze statues
+Ancient shipwreck
+Roman shipwreck
+Greek shipwreck
+Uluburun shipwreck
+Mary Rose
+Vasa
+Endurance
+HMS Erebus
+HMS Terror
+USS Arizona
+Yamato
+Musashi
+Edmund Fitzgerald
+Britannic
+SS Thistlegorm
+Wilhelm Gustloff
+Andrea Gail
+Whydah Gally|whydah
+Queen Anne's Revenge
+Nuestra Señora de Atocha|atocha
+San José galleon|san jose
+Mary Celeste
+Santa Maria
+HMS Hood
+USS Indianapolis
+USS Johnston
+Kursk
+K-141
+Thresher
+USS Scorpion
+Lost submarine
+U-boat|u boat
+Titan submersible
+World War II wrecks|ww2 wreck
+Sunken warship
+Sunken aircraft carrier
+Sunken battleship
+Sunken plane
+Bomber plane
+Fighter plane wreck
+MH370
+Air France 447
+Lost aircraft
+Lost cargo
+Rubber ducks
+Lego bricks
+Nike shoes
+Shipping containers
+Car parts
+Bicycles
+Shopping carts
+Washing machine
+Fridge
+Toilets
+Bathtub
+Barrels
+Oil drums
+Nuclear waste
+Radioactive waste
+Chemical weapons
+Unexploded bombs
+Mines|sea mines
+Torpedoes
+Depth charges
+Missiles
+Nuclear bomb
+Lost hydrogen bomb
+Ammunition
+Guns
+Swords
+Helmet
+Armor
+Anchors and chains
+Chains
+Propeller
+Ship's bell|ships bell
+Ship's wheel|ships wheel
+Porthole
+Bottles
+Wine bottles
+Champagne bottles
+Pottery
+Dishes
+China plates
+Sea glass
+Microplastics
+Plastic
+Nets
+Ghost nets
+Fishing line
+Fishing hooks
+Crab pots
+Lobster pots
+Mooring
+Concrete blocks
+Artificial reef
+Reef balls
+Subway cars
+Sunken tanks
+Christ of the Abyss
+Underwater sculpture
+Museo Subacuático de Arte|musa underwater museum
+Underwater cemetery
+Neptune Memorial Reef
+Yonaguni monument
+Dwarka
+Lion City
+Baiae
+Port Royal
+Thonis
+Cleopatra's palace
+Doggerland
+Kumari Kandam
+Lemuria
+Mu
+Underwater pyramids
+Telegraph cables
+Fiber optic cables
+Power cables
+Gas pipelines
+Nord Stream pipeline
+Oil wells
+Deepwater Horizon
+Seismometers
+Ocean sensors
+Research equipment
+Deep sea landers
+Rovs|rov
+Alvin
+Trieste
+DSV Limiting Factor
+Deepsea Challenger
+Nereus
+Benthic lander
+Sea monsters
+Leviathan
+Cthulhu
+R'lyeh|rlyeh
+Godzilla
+Gray whale
+Walrus

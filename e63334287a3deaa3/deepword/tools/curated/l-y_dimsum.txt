@@ -36,3 +36,455 @@ lo mai gai
 taro puff
 liu sha bao
 ma lai go
+
+[add]
+har gow|har gau|ha gow
+siu mai|siew mai|shao mai
+cha siu bao|char siu bao|cha siu bau
+baked char siu bao
+pineapple char siu bao
+steamed char siu bao
+xiao long bao|xiaolongbao
+cheung fun|chee cheong fun|rice roll
+zha liang
+lo bak go|lo bak gou|radish cake
+woo gok|wu gok|taro dumpling
+ham sui gok|ham sui gau|fried glutinous dumpling
+jin deui|jian dui
+nai wong bao|lai wong bao custard bun
+lava custard bun
+salted egg yolk lava bun
+dan tat egg tart
+phoenix claws in black bean sauce
+fung zao
+pai gwat|steamed spare ribs
+steamed spare ribs with black bean sauce
+ngau yuk|steamed beef balls
+beef meatballs with watercress
+fu pei guen|bean curd skin roll
+tofu skin roll
+steamed bean curd roll
+fried bean curd roll
+dried scallop dumpling
+shark fin dumpling
+fun gor|fun gwor|chiu chow fun guo
+haam sui gok
+seen juk guen
+gai bao|chicken bun
+big bun|dai bao
+pork and mushroom bun
+vegetable bun
+shanghai pan fried bun
+water fried bun
+crispy rice roll
+crispy prawn cheung fun|zha leung cheung fun
+char siu cheung fun
+scallop cheung fun
+vegetable cheung fun
+plain cheung fun
+cheung fun with sesame sauce and hoisin
+fish cheung fun
+mushroom cheung fun
+dough fritter rice roll
+steamed rice roll with peanut sauce
+steamed rice roll with soy sauce
+sticky rice in lotus leaf
+lotus leaf rice|lo mai gai in lotus leaf
+pearl chicken
+pearl balls
+glutinous rice dumpling
+zongzi
+fried glutinous rice
+steamed glutinous rice with chinese sausage
+claypot rice
+claypot chicken rice
+lap mei fan
+chinese sausage
+lap cheong
+lap cheong bao
+sausage roll chinese
+hot dog bun chinese
+chinese sausage bun
+cocktail bun|gai mei bao
+coconut bun
+butter bun
+cream bun
+pineapple bun with butter|bolo yau
+cha siu sou|char siu pastry
+baked bbq pork puff
+bbq pork pastry
+curry puff
+beef curry puff
+chicken pie chinese
+wife cake|sweetheart pastry
+husband cake
+almond cookie
+walnut cookie
+sesame cookie
+egg roll cookie|egg roll biscuit
+phoenix roll
+cha siu sou puff pastry
+flaky radish pastry|turnip puff|lo bak sou
+daikon pastry
+deep fried taro dumpling
+taro cake fried
+taro puff with pork
+pan fried taro cake
+water chestnut cake fried
+pan fried water chestnut cake
+red bean cake fried
+coconut cake
+coconut layer cake
+nine layer cake
+thousand layer cake
+steamed sponge cake
+ma lai gao|malay cake
+pak tong gou
+brown sugar cake
+honeycomb cake
+osmanthus jelly cake
+goji osmanthus jelly
+mango mochi
+durian mochi
+sesame mochi
+lo mai chi coconut
+peanut mochi
+tang yuan|tangyuan
+sweet soup
+tong sui
+sweet tofu soup|tofu fa
+douhua
+douhua with ginger syrup
+mango pomelo sago
+sago pudding
+sago soup
+taro sago
+red bean sago
+coconut sago
+mango sago
+almond tofu
+almond soup
+walnut soup
+black sesame soup
+sweet potato soup with ginger
+ginger tea
+egg custard
+steamed milk custard|double skin milk
+ginger milk pudding
+steamed egg custard
+mango pancake
+durian pancake
+crepe roll with mango
+banana fritters
+fried milk
+fried ice cream
+deep fried custard
+deep fried milk
+egg puff|gai daan jai
+egg waffle hong kong
+custard sesame balls
+sesame balls with red bean
+sesame balls with lotus seed
+fried sesame balls with custard
+crispy sesame balls
+salted egg custard bun
+black sesame bun
+pumpkin bun
+purple yam bun
+taro bun
+pig bun
+piggy custard bun
+hedgehog bun
+bunny bun
+peach shaped bun|longevity bun|shou tao
+lotus paste bun
+longevity peach
+red bean pancake
+pan fried chive dumplings
+chive pockets
+chive and shrimp dumplings
+pea shoot dumpling
+pea shoot shrimp dumpling
+spinach shrimp dumpling
+mushroom dumpling crystal
+crystal shrimp dumpling
+scallop siu mai
+shrimp siu mai
+pork siu mai
+crab roe siu mai
+quail egg siu mai
+black truffle har gow
+squid ink har gow
+shrimp and bamboo shoot dumpling
+seafood dumpling
+abalone siu mai
+sea cucumber
+abalone
+fish maw
+jellyfish
+jellyfish salad
+duck tongue
+duck feet
+duck web
+goose web
+beef tripe
+honeycomb tripe
+steamed tripe with ginger
+tripe with scallions
+beef tendon
+braised beef brisket
+beef brisket noodles
+curry fish balls
+fish balls skewer
+cuttlefish balls
+pork balls
+squid tentacles
+fried squid
+salt and pepper squid
+salt and pepper tofu
+salt and pepper pork chops
+salt and pepper chicken wings
+fried chicken wings
+shrimp dumpling soup
+steamed fish
+steamed tilapia
+steamed clams
+clams in black bean sauce
+razor clams
+stir fried clams
+garlic shrimp
+honey walnut shrimp
+shrimp with lobster sauce
+lobster with ginger and scallion
+crab with ginger and scallion
+salt and pepper crab
+peking duck
+roast pork
+siu yuk
+roast goose
+crispy chicken
+white cut chicken
+poached chicken
+soy sauce chicken wings
+drunken chicken
+cold chicken with ginger sauce
+cha siu
+bbq pork
+honey glazed pork
+char siu platter
+roast meat platter
+three treasure platter
+chicken with sticky rice
+chinese greens
+gai lan
+gai lan with oyster sauce
+choy sum
+yu choy
+pea shoots
+morning glory
+ong choy|water spinach
+snow pea leaves
+baby bok choy
+shanghai bok choy
+garlic green beans
+dry fried green beans
+eggplant with garlic sauce
+stuffed tofu
+stuffed eggplant with shrimp
+stuffed bell peppers with shrimp
+stuffed mushrooms
+three stuffed treasures
+fried tofu
+mapo tofu
+silken tofu
+egg drop soup
+wonton soup
+wonton noodle soup
+fish ball soup
+beef ball soup
+noodle soup
+chow mein
+lo mein noodles
+chow fun
+beef chow fun
+ho fun
+rice noodles stir fried
+singapore noodles
+e fu noodles|yi mein
+longevity noodles
+crispy noodles
+hong kong style noodles
+fried rice noodles
+fried vermicelli
+yeung chow fried rice
+salted fish fried rice
+chicken fried rice
+shrimp fried rice
+egg fried rice
+pineapple fried rice
+congee with pork and century egg
+fish congee with ginger
+beef congee with egg
+seafood congee
+peanut congee
+fried dough
+fried bread stick
+youtiao in rice roll
+chinese doughnut
+sweet fried dough
+sesame pancake
+green onion pancake
+pan fried bun with pork
+shengjian
+potsticker with chicken
+jiaozi
+guotie
+steamed buns
+mantou with condensed milk
+fried mantou
+golden mantou
+silver thread roll
+flower roll|hua juan
+scallion flower roll
+lotus leaf bun
+taro roll
+egg tart with bird's nest
+coconut tart
+almond tart
+lemon tart
+mini egg tarts
+portuguese tart
+pastel de nata
+macanese egg tart
+sweet bean paste roll
+swiss roll
+chinese swiss roll
+cake roll
+hong kong sponge cake|paper cup cake
+cupcake chinese
+steamed cupcake
+fa gao
+prosperity cake
+nian gao
+new year cake
+turnip cake with xo sauce
+pan fried radish cake
+stir fried radish cake
+stir fried rice cake
+hot pot
+jasmine tea
+pu erh tea
+pu'er|pu er
+bo lei
+tieguanyin|tie guan yin|iron goddess
+longjing|dragon well tea
+green tea
+black tea
+white tea
+lychee tea
+rose tea
+osmanthus tea
+chamomile tea
+ginseng tea
+barley tea
+lemon tea
+hong kong milk tea
+yuanyang
+iced lemon tea
+lemon water
+hot water
+soy milk drink
+sugarcane juice
+lychee juice
+coconut water
+herbal jelly
+herbal tea
+chrysanthemum pu erh|guk pou
+shou mei
+da hong pao
+lapsang souchong
+keemun
+oolong milk tea
+sweet and sour sauce
+hoisin sauce
+soy sauce
+chili sauce
+hot mustard
+sriracha
+oyster sauce
+plum sauce
+red vinegar
+black vinegar
+ginger and scallion sauce
+xo sauce
+sesame sauce
+chili crisp
+scallion oil
+steamed shrimp dumplings with chives
+chicken siu mai
+vegetable siu mai
+cabbage roll
+steamed cabbage rolls
+fish skin
+crispy fish skin
+fried fish skin
+fried shrimp balls
+shrimp paste
+stuffed crab claw|crab claw ball
+fried crab claws
+deep fried shrimp
+prawn crackers|shrimp chips
+shrimp roll
+seaweed roll
+fried seaweed shrimp roll
+bacon wrapped shrimp
+shrimp in rice paper
+mango shrimp roll
+fried mango roll
+shrimp and mango spring roll
+minced pork lettuce wraps
+chicken lettuce wrap
+fried chicken knuckles
+chicken satay
+beef satay
+pork satay skewers
+fried pork intestine
+pig ears
+pork skin
+pork blood
+duck blood
+pork knuckle in vinegar
+ginger vinegar pig trotters
+braised pork belly
+dongpo pork
+sweet and sour pork
+lemon chicken
+orange chicken
+general tso chicken
+kung pao chicken
+honey garlic spare ribs
+black pepper beef
+beef with broccoli
+cumin lamb
+steamed pork patty
+steamed pork with salted fish
+steamed egg
+three color egg
+salted duck egg
+century egg tofu
+cold tofu with century egg
+smashed cucumber salad
+seaweed salad
+wood ear mushroom salad
+pickled vegetables
+marinated peanuts
+boiled peanuts
+spicy cucumber
+yi mein with crab
+fried prawn balls
+lotus root slices
+lotus root with sticky rice
+sticky rice with dates
+red dates
+candied walnuts
+sugar coated walnuts

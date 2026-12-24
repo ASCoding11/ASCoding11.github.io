@@ -38,3 +38,201 @@ Yellow fever mosquito
 Snipe fly
 Warble fly
 Soldier fly
+
+[add]
+Anopheles mosquito|Anopheles
+Culex mosquito|Culex
+Aedes mosquito|Aedes
+Aedes aegypti
+Aedes albopictus
+Anopheles gambiae
+Culex pipiens
+Asian bush mosquito
+Cattail mosquito
+Snow pool mosquito
+Inland floodwater mosquito
+Vexans mosquito
+Pitcher plant mosquito
+Polynesian tiger mosquito
+Banded house mosquito
+Mansonia mosquito
+Haemagogus mosquito
+Gallinipper
+Common house mosquito
+Fruit gnat
+Gall gnat
+Sciarid fly
+Black gnat
+Turkey gnat
+Sand gnat
+Biting gnat
+Shore fly
+Leaf miner fly|leafminer
+Frit fly
+Stem fly
+Onion fly
+Cabbage root fly
+Cabbage maggot
+Seedcorn maggot
+Bean seed fly
+Narcissus bulb fly
+Celery fly
+Beet leafminer
+Chrysanthemum leafminer
+Serpentine leafminer
+Holly leafminer
+Wheat bulb fly
+Gout fly
+Swede midge
+Pea midge
+Orange wheat blossom midge
+Rose midge
+Pear midge
+Chironomid
+Bloodworm midge
+Lake Victoria midge|kungu
+Antarctic midge
+Culicoides
+Dixid midge|meniscus midge
+Net winged midge
+Latrine fly
+Bush fly
+Australian bush fly
+Head fly
+Sweat fly
+Black dump fly
+False stable fly
+Secondary screwworm
+Old World screwworm
+Screwworm fly
+Australian sheep blowfly
+Copper bottle fly
+Bronze bottle fly
+Tumbu fly|mango fly
+Congo floor maggot fly
+Red tailed flesh fly
+Ant decapitating fly
+Humpbacked fly
+Bee louse
+Sheep ked
+Forest fly
+Swallow louse fly
+Small headed fly|spider fly
+Thick headed fly
+Signal fly
+Oriental fruit fly
+Queensland fruit fly
+Melon fly
+Walnut husk fly
+Blueberry maggot
+Drosophila melanogaster|drosophila
+Natal fruit fly
+Brine fly
+Alkali fly
+Beach fly
+Marsh fly
+Snail killing fly
+Grass fly
+Bee killer
+Giant robber fly
+Hanging thief
+Giant mydas fly
+Greenhead fly|greenhead
+Cleg|clegg
+Notch horned cleg
+Yellow fly
+Twin lobed deerfly
+Fever fly
+Simulium
+Phlebotomus
+Lutzomyia
+Owl midge
+Daddy longlegs fly
+European crane fly
+Marsh crane fly
+Winter crane fly
+Phantom crane fly
+Limoniid crane fly
+Batman hoverfly
+Long hoverfly
+Pied hoverfly
+Hornet mimic hoverfly
+Rat tailed maggot
+Common banded hoverfly
+Migrant hoverfly
+Broad banded hoverfly
+Bumblebee hoverfly
+Thick legged hoverfly
+Dead head fly
+Footballer hoverfly
+Hedgehog fly
+Feather legged fly
+Tachina fly
+Horse bot fly
+Sheep bot fly|sheep nose bot fly
+Human botfly
+Cattle grub
+Ox warble fly
+Black scavenger fly
+Yellow dung fly
+Lesser dung fly
+Ensign fly|sepsid fly
+Balloon fly
+Big headed fly
+Seaweed fly
+Cheese skipper
+Ham skipper
+Flutter fly
+Leaf mining fly
+Wingless fly
+Dragonfly
+Damselfly
+Stonefly
+Caddisfly
+Sawfly
+Scorpionfly
+Snakefly
+Dobsonfly
+Alderfly
+Greenfly
+Lacewing fly
+Fishfly
+Muscid fly
+Hairy maggot blowfly
+Oriental latrine fly
+Large marsh horsefly
+Dark giant horsefly
+Splayed deerfly
+Hybomitra
+Tabanus
+Chrysops
+Haematopota
+Megaselia
+Wheat midge
+Rice gall midge
+Olive fly
+Spinach leafminer
+Asparagus fly
+Raspberry cane midge
+Sewer fly
+Bathroom fly
+Moth gnat
+Sink fly
+Honeymoon fly
+Bibionid
+Glacier midge
+Snow fly
+Snow crane fly
+Pomace fly
+Banana fly
+Mushroom fly
+Root maggot fly
+Sheep head fly
+Deer nose bot fly
+Rodent bot fly
+Torsalo|dermatobia
+Camel bot fly
+Elephant bot fly
+Rhinoceros bot fly
+Zebra bot fly
+Glossina

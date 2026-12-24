@@ -40,3 +40,176 @@ Anhinga
 Razorbill
 Smew
 Great auk
+
+[add]
+common loon|great northern diver
+black throated loon|arctic loon
+yellow billed loon|white billed diver
+black necked grebe|eared grebe
+horned grebe|slavonian grebe
+thick billed murre|brunnichs guillemot
+common merganser|goosander
+long tailed duck|oldsquaw
+nene|hawaiian goose
+little penguin|fairy penguin
+african penguin|jackass penguin|cape penguin
+pallass gull|great black headed gull
+common gull|mew gull
+berniers teal|madagascar teal
+pintado petrel|cape petrel
+Great cormorant
+Otago shag
+Rough faced shag
+Chatham shag
+African darter
+Common murre|common guillemot
+Dovekie
+Marbled murrelet
+Xantuss murrelet
+Southern rockhopper penguin
+Moseleys penguin
+Sclaters penguin
+Northern fulmar|fulmar
+Southern fulmar
+Antarctic prion
+Fairy prion
+Broad billed prion
+Slender billed prion
+Salvins prion
+Fulmar prion
+MacGillivrays prion
+Prion
+Storm petrel
+Wilsons storm petrel
+Leachs storm petrel
+European storm petrel
+Band rumped storm petrel
+Ashy storm petrel
+Black storm petrel
+Fork tailed storm petrel
+Least storm petrel
+Wedge rumped storm petrel
+Ringed storm petrel
+Markhams storm petrel
+White faced storm petrel
+Grey backed storm petrel
+Black bellied storm petrel
+White bellied storm petrel
+Swinhoes storm petrel
+Matsudairas storm petrel
+Tristrams storm petrel
+Guadalupe storm petrel
+Polynesian storm petrel
+New Zealand storm petrel
+Elliots storm petrel
+Hornbys storm petrel
+Monteiros storm petrel
+Audubons shearwater
+Feas petrel
+De Filippis petrel
+Kittiwake
+Black legged kittiwake
+Red legged kittiwake
+Great skua
+Pomarine jaeger|pomarine skua
+Parasitic jaeger|arctic skua
+Long tailed jaeger|long tailed skua
+South polar skua
+Chilean skua
+Brown skua
+Skua
+Jaeger
+Sungrebe
+Southern screamer
+Northern screamer
+Purple swamphen
+Pukeko
+Western swamphen
+Water rail
+Flamingo
+Greater flamingo
+Lesser flamingo
+Hottentot teal
+Speckled teal
+Pacific eider
+Eider
+Teal
+Wigeon
+Goldeneye
+Shoveler
+Pochard
+Shelduck
+Merganser
+Rouen duck
+Indian runner duck|runner duck
+Khaki Campbell
+Cayuga duck
+Blue Swedish duck|swedish duck
+Call duck
+Aylesbury duck
+Buff Orpington duck
+Magpie duck
+Welsh Harlequin
+Saxony duck
+Silver Appleyard
+Ancona duck
+Duclair duck
+Bali duck
+Alabio duck
+Mulard duck|moulard
+Hook bill duck
+Australian spotted duck
+Black East Indian duck
+Golden Cascade duck
+Abacot Ranger
+Shetland duck
+Toulouse goose
+Embden goose
+African goose
+Chinese goose
+Sebastopol goose
+Roman goose
+American Buff goose
+Shetland goose
+Steinbacher goose
+Cotton Patch goose
+Diepholz goose
+Brecon Buff goose
+West of England goose
+Czech goose
+Kholmogory goose
+Tufted Roman goose
+Bewicks swan
+Tundra swan
+Hesperornis
+Ichthyornis
+Anthropornis
+Kumimanu
+Palaeeudyptes
+Pachydyptes
+Icadyptes
+Inkayacu
+Waimanu
+Kairuku
+Crossvallia
+Mancalla
+Plotopterid
+Giant penguin
+Gosling
+Cygnet
+White throated dipper|eurasian dipper
+Dipper
+Eurasian coot|common coot
+Common moorhen
+Black scoter|american scoter
+Pied shag
+Rouen Clair duck
+Silver Bantam duck
+Mini Appleyard duck
+Campbell duck
+Orpington duck
+Bantam duck
+Pekin goose
+Buff goose
+Grey Landes goose|landes goose
+Danish Landrace goose

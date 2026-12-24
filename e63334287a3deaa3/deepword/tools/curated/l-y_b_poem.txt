@@ -42,3 +42,725 @@ Robert Louis Stevenson
 Daffodils
 If—
 The New Colossus
+
+[add]
+Catullus
+Lucretius
+Juvenal
+Martial
+Pindar
+Hesiod
+Boccaccio
+Ariosto
+Tasso|torquato tasso
+Giacomo Leopardi
+Ugo Foscolo
+Gabriele DAnnunzio
+Eugenio Montale
+Giuseppe Ungaretti
+Salvatore Quasimodo
+Pier Paolo Pasolini
+Antonio Machado
+Juan Ramon Jimenez
+Miguel Hernandez
+Luis de Gongora
+Francisco de Quevedo
+Garcilaso de la Vega
+Saint John of the Cross
+Rosalia de Castro
+Gustavo Adolfo Becquer
+Ruben Dario
+Cesar Vallejo
+Jorge Luis Borges
+Alfonsina Storni
+Sor Juana Ines de la Cruz|sor juana
+Jose Marti
+Nicanor Parra
+Vicente Huidobro
+Mario Benedetti
+Juana de Ibarbourou
+Fernando Pessoa
+Luis de Camoes|camoes
+Carlos Drummond de Andrade
+Cecilia Meireles
+Manuel Bandeira
+Vinicius de Moraes
+Francois Villon
+Pierre de Ronsard
+Jean de La Fontaine
+Alphonse de Lamartine
+Alfred de Musset
+Gerard de Nerval
+Paul Verlaine
+Stephane Mallarme
+Guillaume Apollinaire
+Paul Valery
+Jacques Prevert
+Paul Eluard
+Louis Aragon
+Rene Char
+Aime Cesaire
+Leopold Sedar Senghor
+Heinrich Heine
+Friedrich Holderlin
+Novalis
+Joseph von Eichendorff
+Eduard Morike
+Paul Celan
+Bertolt Brecht
+Georg Trakl
+Stefan George
+Annette von Droste Hulshoff
+Mikhail Lermontov
+Fyodor Tyutchev
+Afanasy Fet
+Alexander Blok
+Marina Tsvetaeva
+Osip Mandelstam
+Boris Pasternak
+Vladimir Mayakovsky
+Sergei Yesenin
+Joseph Brodsky
+Yevgeny Yevtushenko
+Taras Shevchenko
+Lesya Ukrainka
+Adam Mickiewicz
+Juliusz Slowacki
+Wislawa Szymborska
+Czeslaw Milosz
+Zbigniew Herbert
+Sandor Petofi
+Attila Jozsef
+Mihai Eminescu
+France Preseren
+Kabir
+Mirabai|meera bai
+Tulsidas
+Surdas
+Kalidasa
+Valmiki
+Vyasa
+Thiruvalluvar
+Subramania Bharati
+Muhammad Iqbal|allama iqbal
+Mirza Ghalib|ghalib
+Faiz Ahmed Faiz
+Sarojini Naidu
+Kamala Das
+Nissim Ezekiel
+Harivansh Rai Bachchan
+Kazi Nazrul Islam
+Gulzar
+Javed Akhtar
+Omar Khayyam
+Ferdowsi
+Saadi
+Attar|attar of nishapur
+Nizami Ganjavi
+Jami
+Forugh Farrokhzad
+Mahmoud Darwish
+Khalil Gibran|kahlil gibran
+Nizar Qabbani
+Adonis
+Al Mutanabbi
+Abu Nuwas
+Imru al Qais
+Yehuda Amichai
+Hayim Nahman Bialik
+Yunus Emre
+Wang Wei
+Bai Juyi
+Su Shi
+Li Qingzhao
+Qu Yuan
+Tao Yuanming
+Han Shan
+Bei Dao
+Gu Cheng
+Hai Zi
+Xu Zhimo
+Kobayashi Issa|issa
+Yosa Buson|buson
+Masaoka Shiki
+Ono no Komachi
+Kakinomoto no Hitomaro
+Ki no Tsurayuki
+Saigyo
+Ryokan
+Yosano Akiko
+Ishikawa Takuboku
+Kenji Miyazawa
+Kim Sowol
+Yun Dong ju
+Ko Un
+Jose Rizal
+Derek Walcott
+Kamau Brathwaite
+Claude McKay
+Countee Cullen
+Jean Toomer
+Sterling Brown
+Arna Bontemps
+James Weldon Johnson
+Robert Hayden
+Amiri Baraka
+Sonia Sanchez
+Lucille Clifton
+Audre Lorde
+June Jordan
+Yusef Komunyakaa
+Natasha Trethewey
+Tracy K Smith
+Elizabeth Alexander
+Claudia Rankine
+Ocean Vuong
+Danez Smith
+Clint Smith
+Ada Limon
+Juan Felipe Herrera
+Kay Ryan
+Robert Pinsky
+Robert Hass
+Louise Gluck
+Charles Simic
+W S Merwin
+Philip Levine
+Donald Hall
+Ted Kooser
+Mark Strand
+Howard Nemerov
+Richard Wilbur
+Stanley Kunitz
+Robert Penn Warren
+Theodore Roethke
+John Berryman
+Robert Lowell
+Anne Sexton
+Adrienne Rich
+Denise Levertov
+Frank OHara
+John Ashbery
+James Merrill
+James Wright
+Allen Ginsberg
+Jack Kerouac
+Lawrence Ferlinghetti
+Gregory Corso
+Gary Snyder
+Charles Bukowski
+Ezra Pound
+Hilda Doolittle|hd
+Amy Lowell
+Wallace Stevens
+Hart Crane
+Robinson Jeffers
+Edna St Vincent Millay
+Sara Teasdale
+Edwin Arlington Robinson
+Edgar Lee Masters
+Vachel Lindsay
+Stephen Crane
+Joyce Kilmer
+John Greenleaf Whittier
+William Cullen Bryant
+Oliver Wendell Holmes
+James Russell Lowell
+Ralph Waldo Emerson
+Henry David Thoreau
+Herman Melville
+Ella Wheeler Wilcox
+Emily Bronte
+Anne Bronte
+Charlotte Bronte
+Thomas Hardy
+Gerard Manley Hopkins
+A E Housman
+Matthew Arnold
+Algernon Charles Swinburne
+Dante Gabriel Rossetti
+Oscar Wilde
+Walter de la Mare
+John Masefield
+Rupert Brooke
+Wilfred Owen
+Siegfried Sassoon
+Isaac Rosenberg
+Edward Thomas
+Laurence Binyon
+John McCrae
+Philip Larkin
+Seamus Heaney
+Patrick Kavanagh
+Louis MacNeice
+Stephen Spender
+Cecil Day Lewis
+John Betjeman
+Stevie Smith
+Edith Sitwell
+Hugh MacDiarmid
+Norman MacCaig
+Edwin Morgan
+Jackie Kay
+Wendy Cope
+Roger McGough
+Brian Patten
+Adrian Henri
+Spike Milligan
+Hilaire Belloc
+Pam Ayres
+Allan Ahlberg
+Roald Dahl
+A A Milne
+Kenneth Koch
+Margaret Atwood
+Leonard Cohen
+Michael Ondaatje
+Robert Service
+Pauline Johnson
+Banjo Paterson
+Henry Lawson
+Dorothea Mackellar
+Judith Wright
+Les Murray
+Oodgeroo Noonuccal
+James K Baxter
+Hone Tuwhare
+Wole Soyinka
+Chinua Achebe
+Christopher Okigbo
+Ben Okri
+Warsan Shire
+Kofi Awoonor
+Dennis Brutus
+Ingrid Jonker
+Andrew Marvell
+George Herbert
+Ben Jonson
+Christopher Marlowe
+Edmund Spenser
+Philip Sidney|sir philip sidney
+Walter Raleigh
+Robert Herrick
+Richard Lovelace
+John Dryden
+Alexander Pope
+Jonathan Swift
+Thomas Gray
+Oliver Goldsmith
+William Cowper
+Robert Southey
+Walter Scott|sir walter scott
+John Clare
+Felicia Hemans
+Thomas Moore
+Anne Bradstreet
+Edward Taylor
+Francis Scott Key
+Clement Clarke Moore
+Ernest Lawrence Thayer
+Gelett Burgess
+Eugene Field
+James Whitcomb Riley
+Mattie Stepanek
+Atticus
+Lang Leav
+Nayyirah Waheed
+Morgan Harper Nichols
+Tupac Shakur
+Bob Dylan
+Gil Scott Heron
+Kate Tempest|kae tempest
+Sarah Kay
+Rudy Francisco
+Andrea Gibson
+Neil Hilborn
+Shane Koyczan
+Amanda Lovelace
+r h Sin
+Courtney Peppernell
+I Wandered Lonely as a Cloud
+Ode to the West Wind
+To a Skylark
+When I Have Fears
+Bright Star
+Dover Beach
+Crossing the Bar
+Break Break Break
+The Eagle
+Tears Idle Tears
+How Do I Love Thee
+Sonnets from the Portuguese
+Remember
+Up Hill
+Echo
+Pied Beauty
+The Windhover
+God's Grandeur|gods grandeur
+Spring and Fall
+The Darkling Thrush
+The Convergence of the Twain
+Loveliest of Trees
+To an Athlete Dying Young
+When I Was One and Twenty
+Dulce et Decorum Est
+Anthem for Doomed Youth
+Strange Meeting
+The Soldier
+Adlestrop
+The Lake Isle of Innisfree
+When You Are Old
+An Irish Airman Foresees His Death
+Easter 1916
+Leda and the Swan
+Among School Children
+Digging
+Mid Term Break
+Death of a Naturalist
+Musee des Beaux Arts
+September 1 1939
+The Unknown Citizen
+This Be the Verse
+An Arundel Tomb
+Church Going
+The Whitsun Weddings
+Fern Hill
+And Death Shall Have No Dominion
+The Hollow Men
+Four Quartets
+Little Gidding
+Not Waving but Drowning
+Warning
+Daddy
+Lady Lazarus
+Morning Song
+Mirror
+Tulips
+The Fish
+One Art
+Filling Station
+The Moose
+We Real Cool
+A Song in the Front Yard
+Ego Tripping
+Wild Geese
+The Summer Day
+When Death Comes
+Theme for English B
+Let America Be America Again
+Dream Deferred
+I Dream a World
+Life Doesnt Frighten Me
+On the Pulse of Morning
+Equality
+Alone
+Sympathy
+We Wear the Mask
+If We Must Die
+Yet Do I Marvel
+Incident
+Those Winter Sundays
+Howl
+A Supermarket in California
+Kaddish
+America
+Grass
+Birches
+Acquainted with the Night
+Out Out
+After Apple Picking
+The Gift Outright
+Design
+Directive
+Home Burial
+The Death of the Hired Man
+The Pasture
+Dust of Snow
+A Bird Came Down the Walk
+I Heard a Fly Buzz When I Died
+Success Is Counted Sweetest
+There Is No Frigate Like a Book
+I Taste a Liquor Never Brewed
+My Life Had Stood a Loaded Gun
+I Felt a Funeral in My Brain
+Tell All the Truth but Tell It Slant
+A Narrow Fellow in the Grass
+O Me O Life
+I Hear America Singing
+When Lilacs Last in the Dooryard Bloomd
+A Noiseless Patient Spider
+When I Heard the Learnd Astronomer
+Crossing Brooklyn Ferry
+I Sing the Body Electric
+The Sleeper
+Spirits of the Dead
+The Haunted Palace
+Sonnet to Science
+Thanatopsis
+Old Ironsides
+The Chambered Nautilus
+The Wreck of the Hesperus
+The Childrens Hour
+The Arrow and the Song
+Snow Bound
+Barbara Frietchie
+Concord Hymn
+The Rhodora
+Brahma
+Days
+Richard Cory
+Miniver Cheevy
+Mr Floods Party
+Spoon River Anthology
+The Congo
+Patterns
+Renascence
+First Fig
+Dirge Without Music
+Barter
+Anecdote of the Jar
+The Emperor of Ice Cream
+Sunday Morning
+Thirteen Ways of Looking at a Blackbird
+The Snow Man
+The Idea of Order at Key West
+In a Station of the Metro
+The River Merchants Wife
+The Cantos
+The Bridge
+Shine Perishing Republic
+Hurt Hawks
+Sea Rose
+Oread
+Skunk Hour
+For the Union Dead
+My Papas Waltz
+The Waking
+Dream Song 14
+Her Kind
+Diving into the Wreck
+Aunt Jennifers Tigers
+The Instruction Manual
+Self Portrait in a Convex Mirror
+Having a Coke with You
+Why I Am Not a Painter
+A Blessing
+Lying in a Hammock
+The Writer
+Love Calls Us to the Things of This World
+Station Island
+Valentine
+Mrs Midas
+Prayer
+The World's Wife|the worlds wife
+Havisham
+Mrs Darwin
+Remains
+Exposure
+Bayonet Charge
+Storm on the Island
+Kamikaze
+Poppies
+War Photographer
+Checking Out Me History
+Tissue
+The Emigree
+London
+The Prelude
+The Solitary Reaper
+My Heart Leaps Up
+Lines Written in Early Spring
+The World Is Too Much with Us
+Ode Intimations of Immortality
+She Dwelt Among the Untrodden Ways
+A Slumber Did My Spirit Seal
+Frost at Midnight
+Christabel
+Dejection an Ode
+This Lime Tree Bower My Prison
+The Chimney Sweeper
+Holy Thursday
+The Sick Rose
+A Poison Tree
+Jerusalem
+Auguries of Innocence
+The Garden of Love
+Infant Joy
+Infant Sorrow
+The Little Black Boy
+Songs of Innocence and of Experience|songs of innocence|songs of experience
+The Marriage of Heaven and Hell
+When We Two Parted
+So We'll Go No More a Roving|so well go no more a roving
+Darkness
+The Destruction of Sennacherib
+Childe Harolds Pilgrimage
+Mont Blanc
+Hymn to Intellectual Beauty
+England in 1819
+Love's Philosophy|loves philosophy
+To a Louse
+A Red Red Rose
+Auld Lang Syne
+Address to a Haggis
+Scots Wha Hae
+Holy Willies Prayer
+John Anderson My Jo
+Flow Gently Sweet Afton
+My Heart's in the Highlands|my hearts in the highlands
+The Flea
+Death Be Not Proud
+Holy Sonnets
+The Good Morrow
+The Sun Rising
+The Canonization
+No Man Is an Island
+Batter My Heart
+To His Coy Mistress
+Love III
+The Collar
+Easter Wings
+To Althea from Prison
+To Lucasta Going to the Wars
+On His Blindness|when i consider how my light is spent
+Il Penseroso
+LAllegro|l allegro
+Comus
+Samson Agonistes
+The Deserted Village
+The Faerie Queene
+Amoretti
+Epithalamion
+Astrophel and Stella
+The Nymphs Reply to the Shepherd
+Come Live with Me and Be My Love
+Sonnet 116
+All the Worlds a Stage
+Under the Greenwood Tree
+Full Fathom Five
+Fear No More the Heat o the Sun
+It Was a Lover and His Lass
+Hark Hark the Lark
+Who Is Silvia
+Blow Blow Thou Winter Wind
+There Was an Old Man with a Beard
+The Dong with a Luminous Nose
+The Pobble Who Has No Toes
+The Quangle Wangle's Hat|the quangle wangles hat
+How Doth the Little Crocodile
+Twinkle Twinkle Little Bat
+The Lobster Quadrille
+Matilda
+Jim Who Ran Away from His Nurse
+The Tale of Custard the Dragon
+Adventures of Isabel
+The White Mans Burden
+Recessional
+Tommy
+The Way Through the Woods
+The Glory of the Garden
+The Listeners
+Silver
+Cargoes
+The Cremation of Sam McGee
+The Shooting of Dan McGrew
+The Spell of the Yukon
+Waltzing Matilda
+The Man from Snowy River
+Clancy of the Overflow
+My Country
+Said Hanrahan
+Eletelephony
+Foreign Lands
+From a Railway Carriage
+Windy Nights
+Escape at Bedtime
+The Land of Counterpane
+Requiem
+Monday's Child|mondays child
+Hey Diddle Diddle
+Jack and Jill
+Little Bo Peep
+Little Miss Muffet
+Hickory Dickory Dock
+Baa Baa Black Sheep
+Sing a Song of Sixpence
+Old Mother Hubbard
+Simple Simon
+Little Boy Blue
+Pat a Cake
+Ring a Ring o Roses
+Three Blind Mice
+Rock a Bye Baby
+Jack Be Nimble
+Peter Piper
+One Two Buckle My Shoe
+Old King Cole
+Georgie Porgie
+Wee Willie Winkie
+The Queen of Hearts
+Solomon Grundy
+Ladybird Ladybird
+Oranges and Lemons
+London Bridge Is Falling Down
+Mary Mary Quite Contrary
+Polly Put the Kettle On
+Hot Cross Buns
+This Little Piggy
+Itsy Bitsy Spider
+Green Eggs and Ham
+The Cat in the Hat
+Oh the Places Youll Go
+One Fish Two Fish Red Fish Blue Fish
+How the Grinch Stole Christmas
+Fox in Socks
+The Lorax
+Hop on Pop
+Horton Hears a Who
+Yertle the Turtle
+The Sneetches
+There's a Wocket in My Pocket|theres a wocket in my pocket
+The Gruffalo's Child|the gruffalos child
+Room on the Broom
+Stick Man
+Zog
+The Snail and the Whale
+Tiddler
+Superworm
+The Highway Rat
+Revolting Rhymes
+Dirty Beasts
+Please Mrs Butler
+Were Going on a Bear Hunt
+Hairy Maclary
+Chicka Chicka Boom Boom
+Goodnight Moon
+Brown Bear Brown Bear What Do You See
+Llama Llama Red Pajama
+A Light Exists in Spring
+Hug O War
+Lazy Jane
+Ickle Me Pickle Me Tickle Me Too
+Jimmy Jet and His TV Set
+Whatif
+Listen to the Mustn'ts|listen to the mustnts
+Invitation
+The Little Boy and the Old Man
+Smart
+Homework Machine
+Hector the Collector
+Peanut Butter Sandwich
+It's Raining in My Bedroom|its raining in my bedroom
+Homework Oh Homework
+Bleezer's Ice Cream|bleezers ice cream
+My Dog He Is an Ugly Dog
+The New Kid on the Block
+The Garden
+Chocolate Cake
+The Unicorn
+The Owl and the Pussycat
+Funeral Blues|stop all the clocks
+To the Virgins to Make Much of Time|gather ye rosebuds
+Composed upon Westminster Bridge|upon westminster bridge
+a visit from st nicholas|the night before christmas|twas the night before christmas
+lines written a few miles above tintern abbey|tintern abbey

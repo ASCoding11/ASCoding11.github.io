@@ -42,3 +42,317 @@ mug cake
 pigs in a blanket
 monkey bread
 bagel bites
+
+[add]
+Butterfinger
+Milky Way Midnight
+Crunch bar|nestle crunch
+Heath bar
+Caramello
+Reese's Sticks
+Reese's Big Cup
+Reese's Thins
+Peanut M&Ms|peanut m and ms
+Pretzel M&Ms
+Peanut butter M&Ms
+Crispy M&Ms
+Peppermint Bark
+Toffee
+English toffee
+Chocolate covered pretzels
+Chocolate covered raisins
+Chocolate covered almonds
+Chocolate covered peanuts
+Chocolate fondue
+Chocolate fountain
+Fondue
+Cheese fondue
+Hot fudge sundae
+Banana split
+Root beer float
+Brownie sundae
+Cookie cake
+Pizookie
+Skillet cookie
+Cookie bars
+Seven layer bars|magic cookie bars
+Lemon bars
+Scotcheroos
+No-bake cookies
+Haystacks
+Monster cookies
+Cowboy cookies
+Funfetti cake
+Funfetti cupcakes
+Funfetti dip
+Dunkaroo dip
+Fruit dip
+Caramel dip
+Marshmallow fluff
+Fluffernutter
+Ants on a log
+Celery and peanut butter
+Apples and peanut butter
+Bananas and Nutella
+Fruit kabobs
+Fruit salad
+Fruit cups
+Mandarin oranges
+Pineapple chunks
+Mango slices
+Dried mango
+Raisins
+Craisins
+Yogurt covered raisins
+Yogurt covered pretzels
+Yogurt parfait
+Yogurt
+Granola bars
+Granola
+Protein bars
+Rice Krispies
+Cocoa Krispies treats
+Fruity Pebbles treats
+Lucky Charms treats
+Cereal bars
+Toaster Strudel
+Eggos
+Breakfast sandwich
+Bagels and cream cheese
+Muffins
+Blueberry muffins
+Banana bread
+Zucchini bread
+Pumpkin bread
+Coffee cake
+Danish
+Croissants
+Scones
+Crepes
+Nutella crepes
+Belgian waffles
+Chocolate chip pancakes
+Pancake bites
+Mini pancakes
+Pancake cereal
+Sausage rolls
+Cheese straws
+Breadsticks
+Garlic bread
+Cheesy bread
+Garlic knots
+Cheese bread
+Pizza bites
+Pizza pockets
+Totino's
+French bread pizza
+English muffin pizzas
+Mini pizzas
+Personal pizzas
+Flatbread pizza
+Calzones
+Stromboli
+Pepperoni rolls
+Pizza dip
+Pizza fries
+Loaded fries
+Cheese fries
+Chili cheese fries
+Tots
+Loaded nachos
+Sheet pan nachos
+Walking tacos
+Taco dip
+Seven layer dip
+Bean dip
+Hummus
+Hummus and pita
+Veggie tray
+Carrots and ranch
+Baby carrots
+Cucumber slices
+Cherry tomatoes
+Snap peas
+Edamame
+Fruit tray
+Cheese tray
+Cheese cubes
+Pepperoni slices
+Salami
+Sliders
+Mini burgers
+Cheeseburgers
+Hamburgers
+Mini corn dogs
+Sloppy joes
+Meatballs
+Cocktail weenies|little smokies
+Deviled eggs
+Egg salad sandwiches
+Sandwiches
+Finger sandwiches
+Tea sandwiches
+Pinwheels
+Wraps
+Burritos
+Mini tacos
+Flautas
+Tamales
+Elote
+Esquites
+Mangonada
+Chamoy
+Chamoy pickles
+Tajin fruit
+Dulces
+Mexican candy
+Pulparindo
+Vero Mango
+Duvalin
+Pelon Pelo Rico
+Lucas candy
+Mazapan
+Japanese candy
+Pocky
+Hello Panda
+Yan Yan
+Koala's March
+Choco Pie
+Pepero
+Kasugai gummies
+Melona
+Ramune candy
+Calbee
+Jagabee
+Buldak ramen
+Cup Noodles
+Instant noodles
+Top Ramen
+Spam musubi
+Musubi
+Onigiri
+Fried rice
+Lo mein
+Chow mein
+Potstickers
+Bao buns
+Milk tea
+Taro milk tea
+Thai iced tea
+Iced tea
+Sweet tea
+Apple cider
+Hot apple cider
+Chai
+Root beer
+Ginger ale
+Strawberry soda
+Italian soda
+Floats
+Coke float
+Chocolate shake
+Vanilla shake
+Strawberry shake
+Oreo shake
+Frozen yogurt bark
+Yogurt bark
+Chocolate bark
+Candy bark
+Rocky road
+Fudge brownies
+Brownie bites
+Brookies
+Cookie dough bites
+Edible cookie dough
+Cake batter
+Cake balls
+Lava cake
+Molten chocolate cake
+Cheesecake bites
+Mini cheesecakes
+Gingerbread house
+Sugar cookie dough
+Slice and bake cookies
+Pillsbury cookies
+Tollhouse cookies
+Mrs. Fields cookies
+Crumbl cookies
+Insomnia cookies
+Levain cookies
+Pepperidge Farm cookies
+Golden Oreos
+Double Stuf Oreos
+Oreo Thins
+Soft Batch
+Grandma's cookies
+Graham cracker sandwiches
+S'mores dip
+S'mores bars
+Toasted marshmallows
+Roasted marshmallows
+Marshmallow pops
+Lunchables pizza
+Go-Gurt
+Cheese Nips
+Annie's bunnies
+Cheez-It Grooves
+Pretzel Crisps
+Snyder's pretzels
+Rold Gold pretzels
+Auntie Anne's pretzels
+Soft pretzels
+Pretzel bites
+Pretzels and cheese
+Pretzels and mustard
+Chocolate pretzels
+Peanut butter pretzels
+Peanut butter filled pretzels
+Hot Cheetos Puffs
+Flamin' Hot Fritos
+Flamin' Hot Doritos
+Cool Ranch Doritos
+Nacho Cheese Doritos
+Spicy Sweet Chili Doritos
+Doritos Dinamita
+Takis Blue Heat
+Chester's Puffcorn
+Cheetos Puffs
+Cheetos Crunchy
+Cheetos Mac and Cheese
+Sour cream and onion chips
+Salt and vinegar chips
+Barbecue chips
+Dill pickle chips
+Ruffles cheddar and sour cream
+Lay's Classic
+Lay's Wavy
+Sour cream and onion Pringles
+Pringles original
+Tortilla chips and salsa
+Chips and guac
+Chips and queso
+Velveeta queso
+Sausage dip
+Buffalo chicken wings
+Boneless wings
+Hot wings
+Wingstop
+Popeyes chicken
+KFC
+Chick-fil-A nuggets
+McDonald's fries
+McNuggets
+Happy Meal
+Taco Bell
+Crunchwrap
+Domino's pizza
+Pizza Hut
+Little Caesars
+Papa John's
+Papa John's garlic sauce
+Breadsticks and marinara
+Cinnamon sticks
+Cinnamon twists
+Cinnabon
+Cinnamon toast
+Cereal and milk

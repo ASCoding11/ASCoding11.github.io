@@ -45,3 +45,355 @@ stem-and-leaf plot
 quartile
 bell curve
 random
+
+[add]
+Column chart|column graph
+Stacked bar chart
+Stacked area chart
+Radar chart|spider chart|web chart
+Waterfall chart
+Funnel chart
+Treemap
+Sunburst chart
+Sankey diagram
+Donut chart|doughnut chart
+Bullet chart
+Gauge chart
+Org chart|organizational chart|organisation chart
+Pareto chart
+Control chart
+Run chart
+Strip plot
+Violin plot
+Q-Q plot|qq plot
+Contour plot
+Surface plot
+3D plot
+Hexbin plot
+Choropleth map
+Cartogram
+Sparkline
+Small multiples
+Mosaic plot
+Parallel coordinates
+Streamgraph
+Chord diagram
+Network graph
+Dendrogram
+Forest plot
+Funnel plot
+Kaplan-Meier curve|survival curve
+ROC curve
+Lorenz curve
+Ogive
+Pictogram
+Polar area chart|nightingale rose|coxcomb chart
+Marimekko chart|mekko chart
+PERT chart
+Fishbone diagram
+Dashboard
+Data visualization|dataviz|data visualisation
+Gridlines|grid lines
+Tick marks
+Axis label
+Caption
+Data label
+Error bars|error bar
+Trendline|trend line
+Log scale|logarithmic scale
+Linear scale
+Broken axis
+Secondary axis
+Bins|bin width
+Class interval
+Standard error
+Confidence interval
+Confidence level
+Hypothesis
+Null hypothesis
+Alternative hypothesis
+P-value|p value
+Statistical significance|significant
+Significance level|alpha level
+Type I error|type 1 error|false positive
+Type II error|type 2 error|false negative
+Statistical power
+Effect size
+T-test|t test
+Z-test|z test
+Chi-square test|chi squared test
+ANOVA|analysis of variance
+F-test
+Mann-Whitney U test
+Wilcoxon test
+Kruskal-Wallis test
+Bootstrapping|bootstrap
+Monte Carlo|monte carlo simulation
+Simulation
+Central limit theorem
+Bayes theorem|bayes' theorem
+Bayesian
+Frequentist
+Maximum likelihood
+Markov chain
+Random walk
+Stochastic
+Random variable
+Expectation
+Covariance
+Kurtosis
+Skewness
+Z-score|z score|standard score
+T-score
+Degrees of freedom
+Five-number summary|five number summary
+Whisker
+Trimmed mean
+Bimodal
+Unimodal
+Multimodal
+Gaussian|gaussian distribution
+Standard normal
+Empirical rule|68 95 99.7 rule
+Chebyshev's inequality|chebyshevs inequality
+Inference|statistical inference
+Stratified sampling|stratified sample
+Cluster sampling
+Systematic sampling
+Convenience sample
+Simple random sample
+Sampling error
+Sampling bias
+Selection bias
+Response bias
+Nonresponse bias
+Survivorship bias
+Confounding variable|confounder
+Lurking variable
+Control group
+Treatment group
+Placebo
+Double blind
+Randomized controlled trial|rct
+Observational study
+Longitudinal study
+Cross-sectional study
+Cohort study
+Time series
+Seasonality
+Forecast
+Extrapolation
+Interpolation
+Correlation does not imply causation
+R squared|coefficient of determination
+Residual
+Scatter graph|scattergraph|scatter diagram
+Cluster
+Percentage point
+Ranking|rank
+Quantile
+Decile
+Quintile
+Parameter
+Estimator
+Unbiased estimator
+Anomaly
+Noise
+Signal
+Data mining
+Big data
+Data science
+Pivot table
+Tableau
+SPSS
+Stata
+Minitab
+Pandas
+Matplotlib
+Gamble|gambling
+Bet
+Wager
+Jackpot
+Roulette
+Slot machine
+Scratch card
+Bingo
+Odds on
+Long shot
+Underdog
+Toss-up|toss up
+Fluke
+Coincidence
+Random number generator|rng
+Randomness
+Shuffle
+Draw
+Lucky dip
+Risk
+Uncertainty
+Probable
+Improbable
+Evens|even odds
+Roll of the dice|dice roll
+D20
+Snake eyes
+Boxcars
+Gambler's fallacy|gamblers fallacy
+Hot hand
+House edge
+Bernoulli trial
+Chance of rain
+Mutually exclusive
+Complement
+Union
+Intersection
+Odds ratio
+Relative risk
+Hazard ratio
+Life expectancy
+Actuary
+Galton board|bean machine|quincunx
+Pascal's triangle|pascals triangle
+Gambler's ruin|gamblers ruin
+St Petersburg paradox|saint petersburg paradox
+Simpson's paradox|simpsons paradox
+Benford's law|benfords law
+Regression to the mean
+Normal curve
+Karl Pearson
+Ronald Fisher
+Thomas Bayes
+Blaise Pascal
+Pierre de Fermat
+Carl Friedrich Gauss|gauss
+Francis Galton
+William Playfair
+John Tukey
+Edward Tufte
+Hans Rosling
+Charles Minard
+Andrey Kolmogorov
+Jacob Bernoulli
+Abraham de Moivre
+Pierre-Simon Laplace|laplace
+Gerolamo Cardano
+William Gosset
+Nate Silver
+Rolling average
+Running average
+Exponential moving average
+Simple average
+Grand mean
+Dow Jones Industrial Average|dow jones
+Average speed
+Average temperature
+Law of averages
+Above average
+Below average
+Norm
+Typical
+Midpoint
+Central tendency|measure of central tendency
+Measure of spread
+Dispersion
+Variability
+Root mean square|rms|quadratic mean
+Function
+Parabola
+Hyperbola
+Asymptote
+Gradient
+Y equals mx plus b|y=mx+b|slope intercept form
+Domain
+Vertex
+Axis of symmetry
+Turning point
+Coordinate grid|grid
+Cartesian plane
+Polar coordinates
+Plotting points
+Input output table
+Number line
+X intercept|x-intercept
+Y intercept|y-intercept
+Tangent line
+Secant line
+Node
+Edge
+Adjacency matrix
+Euler path
+Hamiltonian path
+Shortest path
+Dijkstra's algorithm|dijkstras algorithm
+Seven Bridges of Konigsberg
+Four color theorem|four colour theorem
+Pie slice|slice
+Sector
+Data collection
+Frequency distribution
+Bar diagram
+Pictograph key
+Picture graph
+Two-way table|two way table
+Contingency table
+Cross tabulation|crosstab
+Matrix
+Raw score
+Test score
+Grading curve|curve the grades
+Margin
+Approximation
+Rounding
+AP Statistics|ap stats
+Poll numbers
+Exit poll
+Opinion poll
+Focus group
+Questionnaire
+Respondent
+Demographics
+Market share
+Net promoter score
+Benchmark
+Metric
+KPI|key performance indicator
+Analytics
+Chart junk|chartjunk
+Lie factor
+Misleading graph
+Truncated axis
+Cherry picking
+P-hacking|p hacking
+Data dredging
+Overfitting
+Normal approximation
+Poisson process
+Markov property
+Martingale
+Entropy
+Information theory
+Die|six sided die
+Probability tree
+Spinning top|teetotum
+Dreidel
+Fair coin
+Biased coin
+Loaded dice|loaded die
+Lucky number
+Lucky streak|winning streak
+Losing streak
+Hit rate
+Success rate
+Failure rate
+Error rate
+Birth rate
+Death rate|mortality rate
+Unemployment rate
+Inflation rate
+Growth rate
+Percentage change|percent change
+Percent increase
+Percent decrease
+Ratio scale
+Index number
+Weighted index

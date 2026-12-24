@@ -45,3 +45,113 @@ Timberwolf
 Diamondback
 Jackrabbit
 Anteater
+
+[add]
+Saber-toothed cat|sabertooth|saber-toothed tiger|sabertooth tiger
+Thrasher|brown thrasher
+Triceratops
+Parrot
+Sea dog
+Yard goat
+Trash panda
+Chihuahua
+River cat
+Wahoo
+Crawdad|crawfish|crayfish
+Grasshopper
+Firefly
+River dog
+Shorebird
+Hillcat
+Wood duck
+Thresher shark|thresher
+Tortuga
+Mussel
+Carp
+Timber rattler|timber rattlesnake
+Chukar
+Jackalope
+Striper|striped bass
+Redbird
+Porcupine
+Swamp rabbit
+Walleye
+Steelhead
+Bullmastiff
+Gamecock
+Golden panther
+Golden griffin
+Golden lion
+Golden grizzly
+Golden hawk
+Golden ram
+Golden bull
+Golden tiger
+Antelope|lope
+Boll weevil
+Chanticleer
+Fighting hawk
+Javelina
+Kangaroo|roo
+Lobo
+Mockingbird
+Mountain hawk
+Purple eagle
+Toro
+Warhawk
+Sea wolf
+Nanook
+Gray wolf|grey wolf
+Mallard
+Woodchuck
+Chinook salmon|chinook
+Lark
+Canada goose|honker
+Dock spider
+Robin
+Bantam
+Cod
+Black cat
+Throstle|song thrush
+Shrew
+Bluebird
+Cockerel
+Cat
+Eel
+Rooster
+Sea eagle
+Brumby
+Wallaby
+Springbok
+Kiwi
+Tuza
+Chiva
+Xoloitzcuintle|xolo
+Parakeet|perico
+Ant
+Tiger cat
+Brahma bull|brahma
+Cow
+Muskie|muskellunge
+Catfish
+Bluefish
+Blackbird
+Kodiak bear|kodiak
+Pronghorn
+Bighorn sheep|bighorn
+Taipan
+Jack jumper
+Crocodile|croc
+Swallow
+Monkey
+Hound
+Boston terrier
+Alley cat
+Bald eagle
+Tiger shark
+Mako shark
+Great white shark
+Komodo dragon
+Sand shark
+Cottonmouth|water moccasin
+Killer bee

@@ -50,3 +50,562 @@ Foxfire
 Glowworm
 The Eye of a jack-o'-lantern
 Radium watch dial
+
+[add]
+Glowing bacteria|bioluminescent bacteria
+Vibrio fischeri
+Glow in the dark fungus|mycena
+Bioluminescent squid
+Hawaiian bobtail squid
+Black dragonfish
+Loosejaw
+Cyalume stick
+Chemical light
+Light stick
+Rave glove|light up gloves
+LED gloves
+Poi balls
+Glow hula hoop|LED hoop
+Light up fan
+Light up umbrella
+Light up keychain
+Key fob light
+Book light
+Clip on light
+Under cabinet light
+Closet light
+Puck light
+Nightstand lamp
+Lamp post
+Gas street lamp
+Gas lantern
+Paraffin lamp
+Carbide lamp
+Miner's lamp
+Helmet light
+Head torch
+Glowing watch face
+Luminous dial
+Luminous compass
+Glow in the dark keychain
+Glow in the dark frisbee
+Glow in the dark golf ball
+Light up golf ball
+Light up soccer ball
+Light up basketball
+LED hockey puck
+Light up jump rope
+Light up hula hoop
+Light up kite
+LED kite
+Light up spinner|fidget spinner with lights
+Light up dog ball
+LED leash
+Light up bowtie
+LED mask
+Light up mask
+Light up headband
+Light up bunny ears
+Light up tiara
+Light up crown
+Light up earrings
+Light up ring
+Light up bracelet
+Light up pendant
+Light up nails
+LED eyelashes
+Light up phone case
+Light up charger cable
+Light up speaker
+Bluetooth speaker lights
+Soundbar display
+Stereo display
+VCR clock
+DVD player display
+Cable box
+Set top box
+Streaming stick light
+Game console light
+Ring of death|red ring of death
+Power LED
+Battery indicator
+Low battery light
+Hard drive light
+Server lights
+Switchboard lights
+Control panel
+Airplane cockpit
+Cockpit display
+Instrument panel
+Seatbelt sign
+No smoking sign
+Emergency exit lights
+Floor lights on a plane
+Cabin lights
+Reading lamp on a plane
+Fasten seatbelt sign
+Elevator display
+Escalator lights
+Crosswalk button
+Bus display
+Train departure board
+Departure board
+Scoreboard lights
+Shot clock
+Goal light
+Hockey goal light
+Pinsetter lights
+Arcade cabinet
+Dance Dance Revolution pad
+Photo flash
+Camera flash
+Ring flash
+Softbox
+LED panel
+Studio lights
+Stage spotlight
+Follow spot
+Moving head light
+Par can
+Laser harp
+Ghost mushroom
+Jack o lantern mushroom
+Honey fungus
+Bioluminescent bay|glowing bay
+Bioluminescent waves|glowing waves
+Sea sparkle|noctiluca
+Vampire squid
+Firefly squid
+Crystal jelly
+Flashlight fish
+Hatchetfish
+Dragonfish
+Viperfish
+Lantern shark
+Pyrosome
+Sea firefly|ostracod
+Glowworm cave
+Waitomo caves
+Fungus gnat larvae
+Bioluminescent plankton
+Glowing scorpion
+Atolla jellyfish
+Siphonophore
+Brittle star
+Ponyfish
+Midshipman fish
+Sea pansy
+Bobtail squid
+Glowing frog|polka dot tree frog
+Platypus under UV|platypus
+Flying squirrel under UV
+Glowing tarantula
+Will o the wisp
+Ball lightning
+Saint Elmo's fire|st elmos fire
+Northern lights|aurora borealis
+Southern lights|aurora australis
+Zodiacal light
+Airglow
+Noctilucent clouds
+Sprite lightning
+Heat lightning
+Volcano
+Lava flow
+Magma
+Erupting volcano
+Lightning bug
+Shooting star
+Fireball meteor
+Sunlight
+Moonlight
+Starlight
+Venus
+North Star|Polaris
+Sirius
+Quasar
+Pulsar
+Neutron star
+White dwarf
+Red giant
+Star cluster
+Andromeda galaxy
+Black hole accretion disk
+Glowing embers
+Bonfire
+Burning log
+Torch flame
+Tiki torch
+Olympic torch
+Olympic flame
+Eternal flame
+Gas flame
+Bunsen burner
+Hot plate
+Electric stove coil
+Light bulb filament
+Toaster oven
+Hair straightener light
+Curling iron light
+Electric blanket light
+Heating element
+Infrared heater
+Glowing coals
+Charcoal grill
+Forge
+Blacksmith forge
+Red hot poker
+Glowing sword
+Phone screen
+Smartphone
+Laptop
+Computer screen
+Television screen
+Kindle
+iPad
+Nintendo Switch
+PlayStation
+Xbox
+Game Boy
+Gaming PC
+LED fan
+Mouse|computer mouse
+Gaming mouse
+Gaming headset
+Light up keyboard
+Neon lights
+LED sign
+Motel sign
+Diner sign
+Casino
+Casino sign
+Vegas sign
+Broadway marquee
+Theater marquee
+Light up letters
+Christmas tree
+Christmas star
+Christmas decorations
+Light up reindeer
+Inflatable lawn decoration
+Icicle lights
+Fairy lights
+Twinkle lights
+Rope lights
+Paper star lantern
+Sky lantern
+Floating lantern
+Diwali lamps
+Hanukkah candles
+Birthday candles
+Votive candle
+Pillar candle
+Scented candle
+Flameless candle|LED candle
+Electric candle
+Candelabra
+Jack o lantern
+Halloween lights
+Light up costume
+Light up sneakers|LED shoes
+Light up backpack
+Light up hat
+Light up glasses
+LED glasses
+Light up necklace
+Glow bracelet
+Glow ring
+Glow wand
+Light saber toy
+Light up sword
+Light up ball
+Light up frisbee
+Light up skateboard wheels
+Light up scooter
+Light up bike wheels
+Spoke lights
+Light up pet collar|LED dog collar
+Light up leash
+Light up toothbrush
+Light up pacifier
+Light up cup
+Light up ice cubes
+Light up straw
+Light up pen
+Light up drum sticks
+Light up guitar
+Light up piano
+Night light projector|star projector
+Galaxy projector
+Moon lamp
+Salt lamp|Himalayan salt lamp
+Fiber optic lamp
+Mood light
+Bedside lamp
+Table lamp
+Torchiere
+Track lighting
+Recessed lighting|recessed lights
+Pendant light
+Wall sconce|sconce
+Porch light
+Motion sensor light
+Flood lights
+Garden lights
+Path lights
+Landscape lighting
+Solar lantern
+Camping lantern
+Hand crank flashlight
+Tactical flashlight
+Searchlight
+Stadium lights
+Jumbotron
+Video board
+Concert lights
+Laser show
+Light show
+Fireworks show
+Drone light show
+Light painting
+Glow party
+Rave
+Glow paint
+Neon paint
+Fluorescent paint
+Glow powder
+Glow in the dark sand
+Glow in the dark ball
+Glow in the dark ceiling stars
+Glow in the dark watch
+Luminous watch hands
+Glow in the dark tape
+Glow in the dark nail polish
+Glow in the dark makeup
+UV makeup
+Neon hair dye
+Glow in the dark clothes
+Reflective tape
+Cat's eye reflector|cats eyes
+Road studs
+Safety vest
+High visibility jacket
+Bike reflector
+Fog lights
+High beams
+Hazard lights
+Parking lights
+Reverse lights
+Car dashboard
+Speedometer
+Car radio
+Car screen
+GPS screen
+Neon underglow|underglow
+Police car
+Ambulance siren
+Fire alarm strobe
+Emergency light
+Lighthouse lamp
+Navigation lights
+Buoy light
+Beacon
+Radio tower light
+Airport beacon
+Airport runway
+Control tower
+Landing lights
+Plane wing lights
+Rocket launch
+Rocket exhaust
+Afterburner
+Spark plug
+Arc welder
+Electric arc
+Tesla coil
+Jacob's ladder
+Van de Graaff generator
+Static electricity spark
+Power lines sparking
+Transformer explosion
+Glow discharge
+Neon gas
+Argon lamp
+Xenon headlight
+Mercury vapor lamp
+Black light poster
+Blacklight bulb
+UV flashlight
+Uranium marble
+Vaseline glass
+Tritium keychain
+Tritium sights
+Exit sign tritium
+Glowing radioactive rock
+Fluorite
+Willemite
+Calcite under UV
+Ruby under UV
+Phosphorescent rock
+Glow rocks
+Luminous paint
+Phosphor
+Phosphorus
+White phosphorus
+Cherenkov radiation
+Nuclear reactor
+Fluorescent protein|GFP
+Glowing bunny|GFP rabbit
+GloFish
+Glowing plant
+Glowing eyes
+Night vision goggles
+Thermal camera
+Laser pointer
+Laser level
+Barcode scanner
+Price scanner
+Cash register screen
+ATM screen
+Card reader
+Credit card machine
+Self checkout
+Gas pump screen
+Parking meter
+Crosswalk signal
+Walk sign
+Pedestrian signal
+Railroad crossing lights
+Train signal
+Subway train
+Trolley
+Tram
+Carnival rides
+Pinball
+Skee ball
+Claw machine
+Photo booth
+Cosmic bowling
+Laser tag arena
+Glow golf
+Black light mini golf
+Skating rink lights
+DJ booth
+Turntable
+Sound board
+Amplifier
+Guitar pedal
+Synthesizer
+Drum machine
+Toy robot
+Toy car with lights
+Remote control car
+Lite Brite
+Glow worm toy
+Furby
+Tamagotchi
+Bop It toy
+Crystal ball
+Snow globe with lights
+Light up globe
+Illuminated globe
+Nightlight turtle
+Light up stuffed animal
+Light up wings
+Light up tutu
+Light up dress
+Light up jacket
+Tron costume
+Glowing armor
+Mjolnir
+Captain Marvel
+Human Torch
+Ghost Rider
+Green Lantern
+Doctor Strange spells
+Kylo Ren's lightsaber
+Yoda's lightsaber
+Patronus
+Lumos
+Phoenix
+Glowing orb
+Magic crystal
+Power crystal
+Philosopher's stone
+Phial of Galadriel
+Sting|Sting sword
+Arkenstone
+Tangled lanterns
+Rapunzel's hair
+Moana's heart of Te Fiti|heart of te fiti
+EVE
+Tinkerbell wand
+Blue Fairy
+Chinchou
+Lanturn
+Lampent
+Chandelure
+Litwick
+Volbeat
+Illumise
+Ampharos
+Minecraft torch
+Jack o lantern block
+Glow lichen
+Glow squid
+Glow berries
+Shroomlight
+Froglight
+Beacon block
+Redstone torch
+End rod
+Lava bucket
+Magma block
+Blaze rod
+Enchanted sword
+Rainbow road
+Super Star
+Power Moon
+Power Star
+Chaos Emerald
+Master Emerald
+Super Sonic
+Triforce
+Navi
+Light arrow
+Light cycle
+Hologram projector
+Space station
+Death Star laser
+TARDIS
+Sonic screwdriver
+Phaser
+Teeth under black light
+Fingernails under black light
+Lint under black light
+Laundry detergent under black light
+Vitamin B under black light
+Banana under black light
+Scorpions under UV
+Sun's corona
+Solar flare
+Blood moon
+Harvest moon
+Full moon
+Crescent moon
+Supermoon
+Earthshine
+City lights
+City skyline
+Skyscraper lights
+Bridge lights
+Burj Khalifa
+Sphere in Las Vegas|Las Vegas Sphere
+Luxor beam
+Christmas tree at Rockefeller Center
+Blackpool Illuminations
+Lantern festival
+New Year's Eve fireworks
+Ball drop
+Glow in the dark skeleton
+Glow in the dark ghost

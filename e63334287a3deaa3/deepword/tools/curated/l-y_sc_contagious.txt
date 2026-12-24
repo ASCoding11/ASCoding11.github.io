@@ -43,3 +43,316 @@ scarlet fever
 shingles
 tapeworm
 feline leukemia
+
+[add]
+Common cold|head cold
+Influenza A
+Influenza B
+Stomach flu|gastroenteritis|viral gastroenteritis
+Tonsillitis
+Strep tonsillitis
+Laryngitis
+Pharyngitis
+Sinusitis
+Otitis media|middle ear infection
+Swimmers ear|otitis externa
+Long COVID
+Omicron
+Delta variant
+H1N1
+Hong Kong flu
+Asian flu
+Russian flu
+Stomach virus
+Winter vomiting bug
+Norwalk virus
+Adenovirus
+Rhinovirus
+Enterovirus
+Coxsackie virus
+Herpangina
+Parainfluenza
+Human metapneumovirus|hmpv
+Respiratory syncytial virus
+Cytomegalovirus|cmv
+Epstein Barr virus|ebv
+Herpes|herpes simplex
+Oral herpes
+Fever blisters
+Molluscum contagiosum|molluscum
+Plantar warts|verrucas|verruca
+Hepatitis
+Tinea|tinea corporis
+Jock itch|tinea cruris
+Scalp ringworm|tinea capitis
+Nail fungus|onychomycosis
+Thrush|oral thrush
+Yeast infection|candidiasis
+MRSA
+Boils|boil
+Folliculitis
+Hot tub rash
+Body lice
+Mange
+Sarcoptic mange
+Threadworms
+Roundworm
+Hookworm
+Whipworm
+Giardiasis
+Cryptosporidium|crypto
+Amoebic dysentery|amebiasis
+Dysentery
+Shigella|shigellosis
+Campylobacter
+Listeria|listeriosis
+Botulism
+Clostridium difficile|c diff|c difficile
+Travelers diarrhea|montezumas revenge|delhi belly
+Hepatitis A virus
+Strep A|group a strep
+Group B strep
+Necrotizing fasciitis|flesh eating bacteria
+Septic sore throat
+Erysipelas
+Bacterial meningitis
+Viral meningitis
+Encephalitis
+Japanese encephalitis
+Tick borne encephalitis
+West Nile virus
+Chikungunya
+Sleeping sickness|african trypanosomiasis
+Chagas disease
+Leishmaniasis
+River blindness|onchocerciasis
+Elephantiasis|lymphatic filariasis
+Schistosomiasis|bilharzia
+Guinea worm
+Trachoma
+Yaws
+Buruli ulcer
+Cowpox
+Marburg virus|marburg
+Hantavirus
+Nipah virus
+Hendra virus
+Psittacosis|parrot fever
+Cat scratch fever|cat scratch disease
+Toxoplasmosis
+Brucellosis|undulant fever
+Tularemia|rabbit fever
+Legionnaires disease|legionella
+Pontiac fever
+Valley fever|coccidioidomycosis
+Histoplasmosis
+Mycoplasma pneumonia|walking pneumonia
+Chlamydia pneumonia
+Ehrlichiosis
+Anaplasmosis
+Babesiosis
+Powassan virus
+Colorado tick fever
+Spotted fever
+Slapped cheek|slapped cheek syndrome|erythema infectiosum
+Sixth disease
+Viral conjunctivitis
+Bacterial conjunctivitis
+Bronchial infection
+Chest infection|chest cold
+Respiratory infection|respiratory virus
+Lung infection
+Throat infection
+Pneumococcal pneumonia
+Haemophilus influenzae|hib
+Meningococcal disease|meningococcus
+Enteric fever
+Camel flu
+Kennel flu|dog flu|canine influenza
+Cat flu
+Feline calicivirus
+Feline herpesvirus
+Feline infectious peritonitis|fip
+Feline aids|fiv
+Canine parvovirus
+Canine distemper
+Mad cow disease|bse
+Foot and mouth disease
+Scrapie
+Chronic wasting disease
+Swine fever|african swine fever
+Newcastle disease
+Avian pox
+Myxomatosis
+Strangles
+Equine flu
+Glanders
+Scarlatina
+Hemorrhagic fever
+Crimean Congo fever
+Ross River fever
+Murray Valley encephalitis
+Barmah Forest virus
+Sandfly fever
+Oropouche fever
+Mayaro virus
+Eastern equine encephalitis|triple e
+Western equine encephalitis
+Venezuelan equine encephalitis
+St Louis encephalitis
+La Crosse encephalitis
+Bornholm disease
+Rat bite fever
+Bacillary dysentery
+Vibrio
+Cruise ship virus
+Astrovirus
+Sapovirus
+Pinta
+Bejel
+Melioidosis
+Cutaneous anthrax
+Septicemic plague
+Murine typhus
+Summer cold
+Summer flu
+Bacterial infection
+Fungal infection
+Eye infection
+Skin infection
+Sinus infection virus
+Staph
+Nursemaids fever
+Puerperal fever|childbed fever
+Enterovirus D68
+Hepatitis G
+Sporotrichosis|rose gardeners disease
+Blastomycosis
+Influenza C
+Zoonotic flu
+flu|influenza|flu bug|seasonal flu|the flu
+chicken pox|chickenpox|varicella
+rubella|german measles
+mono|glandular fever|mononucleosis|infectious mononucleosis|kissing disease
+pink eye|pinkeye|conjunctivitis
+strep throat|strep|streptococcal sore throat
+whooping cough|pertussis
+covid|coronavirus|covid 19|corona|covid19
+bird flu|avian flu|avian influenza|h5n1
+swine flu|pig flu
+mpox|monkeypox
+plague|black death
+spanish flu|spanish influenza
+dengue|dengue fever|breakbone fever
+yellow fever|yellow jack
+leptospirosis|weils disease
+e coli|hamburger disease|e coli infection
+typhus|typhus fever
+tuberculosis|consumption|tb
+leprosy|hansens disease
+smallpox|variola
+polio|poliomyelitis|infantile paralysis
+hand foot and mouth disease|hand foot mouth|hfmd
+rocky mountain spotted fever|rocky mountain fever
+lyme disease|lyme
+zika|zika virus
+diphtheria|diptheria
+rabies|hydrophobia
+impetigo|school sores
+Tummy bug|the bug
+Viral infection
+The lurgy|lurgy
+Canine parainfluenza
+Canine coronavirus
+Canine hepatitis
+Feline panleukopenia
+Ear mites
+Coccidiosis
+Ornithosis
+Erysipeloid
+Pasteurellosis
+Lymphocytic choriomeningitis
+Hantavirus pulmonary syndrome
+Yersiniosis
+Vibrio vulnificus
+Cyclosporiasis
+Trichinosis|trichinellosis
+Toxocariasis
+Echinococcosis|hydatid disease
+Cysticercosis
+Fascioliasis
+Ascariasis
+Strongyloidiasis
+Pediculosis
+Tungiasis
+Myiasis
+Bartonellosis
+Mycetoma
+Chromoblastomycosis
+Paracoccidioidomycosis
+Mucormycosis|black fungus
+Candida auris
+Klebsiella
+Pseudomonas infection
+Acinetobacter
+VRE
+H pylori|helicobacter pylori
+Bornavirus
+Kyasanur Forest disease
+Omsk hemorrhagic fever
+Argentine hemorrhagic fever|junin virus
+Bolivian hemorrhagic fever|machupo virus
+Lujo virus
+Heartland virus
+Bourbon virus
+Jamestown Canyon virus
+Usutu virus
+Sindbis fever
+Onyong nyong fever
+Toscana virus
+SFTS|severe fever with thrombocytopenia syndrome
+Alkhurma fever
+Australian bat lyssavirus
+Herpes B virus|monkey b virus
+Orf
+Milkers nodules
+Tanapox
+Seal finger
+H7N9
+H3N2
+H2N2
+Bocavirus
+Parvovirus B19
+Epiglottitis
+Scrofula
+Sweating sickness|english sweating sickness
+Jail fever|gaol fever
+Ship fever
+Camp fever
+Ague
+Black vomit
+Quinsy
+Canine brucellosis
+Psittacine beak and feather disease
+Marek's disease|mareks disease
+Infectious bronchitis
+Fowl pox
+Fowl cholera
+Pullorum disease
+Duck plague
+Bluetongue
+Rinderpest
+Bovine tuberculosis
+Johnes disease
+Footrot
+Contagious ecthyma
+Equine herpesvirus
+Equine infectious anemia
+Rabbit hemorrhagic disease
+Snuffles
+Ich|white spot disease
+Chytrid fungus|chytridiomycosis
+White nose syndrome
+Devil facial tumor disease
+Sea star wasting disease
+Snake fungal disease

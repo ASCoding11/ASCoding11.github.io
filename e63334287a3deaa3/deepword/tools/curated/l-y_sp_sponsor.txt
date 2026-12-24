@@ -45,3 +45,687 @@ Great American Ball Park
 Climate Pledge Arena
 Spotify Camp Nou
 Red Bull Ring
+
+[add]
+Golden 1 Center
+Grand Casino Arena
+Globe Life Park|Globe Life Park in Arlington
+Sutter Health Park
+Miller Park
+SBC Park
+RingCentral Coliseum
+Edison International Field
+Busch Memorial Stadium
+GEHA Field at Arrowhead Stadium
+New Era Field
+Lincoln Financial Field
+Ericsson Stadium
+CMGI Field
+MHPArena
+WWK Arena
+SGL Arena
+Impuls Arena
+Wohninvest Weserstadion
+Vonovia Ruhrstadion
+Europa-Park Stadion
+Commerzbank-Arena|Commerzbank Arena
+Imtech Arena
+HSH Nordbank Arena
+AOL Arena
+Voith-Arena|Voith Arena
+Merck-Stadion am Bollenfalltor|Merck Stadion
+Benteler-Arena|Benteler Arena
+Home Deluxe Arena
+Schauinsland-Reisen-Arena|Schauinsland Reisen Arena
+easyCredit-Stadion|easyCredit Stadion
+Grundig-Stadion|Grundig Stadion
+RheinEnergieStadion|Rhein Energie Stadion
+Merkur Spiel-Arena|Merkur Spiel Arena
+LTU Arena
+Esprit Arena
+Heinz von Heiden Arena
+AWD-Arena|AWD Arena
+Generali Arena
+Raiffeisen Arena
+Merkur Arena
+Cashpoint Arena
+Britannia Stadium
+DW Stadium
+JJB Stadium
+Brick Community Stadium
+Ricoh Arena
+Coventry Building Society Arena
+Select Car Leasing Stadium
+KC Stadium|Kingston Communications Stadium
+KCOM Stadium
+MKM Stadium
+Matchroom Stadium
+Breyer Group Stadium
+Gaughan Group Stadium
+Cherry Red Records Stadium
+Utilita Arena Birmingham
+Utilita Arena Sheffield
+Utilita Arena Newcastle
+Motorpoint Arena
+Barclaycard Arena
+Genting Arena
+Resorts World Arena
+AO Arena
+Manchester Evening News Arena|MEN Arena
+Phones 4u Arena
+Co-op Live|Co op Live
+OVO Arena Wembley
+SSE Arena Wembley
+OVO Hydro
+SSE Hydro
+P&J Live|P and J Live
+M&S Bank Arena|M and S Bank Arena
+Echo Arena
+First Direct Arena
+Bonus Arena
+Ageas Bowl
+Utilita Bowl
+Brit Oval
+Fosters Oval
+Emirates Riverside
+Seat Unique Riverside
+Emerald Headingley
+Cloudfm County Ground
+SSE SWALEC Stadium
+Incora County Ground
+Seat Unique Stadium
+Allianz Stadium Twickenham
+Mattioli Woods Welford Road
+StoneX Stadium
+Allianz Park
+Cinch Stadium at Franklin's Gardens
+Halliwell Jones Stadium
+Totally Wicked Stadium
+Mend-A-Hose Jungle|Mend A Hose Jungle
+John Smith's Stadium
+Galpharm Stadium
+McAlpine Stadium
+Accu Stadium
+iPro Stadium
+Keepmoat Stadium
+Eco-Power Stadium|Eco Power Stadium
+Proact Stadium
+B2net Stadium
+Technique Stadium
+One Call Stadium
+Jonny-Rocks Stadium|Jonny Rocks Stadium
+LNER Stadium
+Weston Homes Stadium
+ABAX Stadium
+Silverlake Stadium
+Crown Oil Arena
+Peninsula Stadium
+Mazuma Stadium
+Wham Stadium
+Poundland Bescot Stadium
+Banks's Stadium|Banks Stadium
+MEMS Priestfield Stadium
+EnviroVent Stadium
+LNER Community Stadium
+Coral Windows Stadium
+Northern Commercials Stadium
+SMH Group Stadium
+Mornflake Stadium
+Swansway Chester Stadium
+Tony Macaroni Arena
+BBSP Stadium Rugby Park
+Kilmac Stadium
+Simple Digital Arena
+Indodrill Stadium
+Penny Cars Stadium
+C&G Systems Stadium|C and G Systems Stadium
+SuperValu Pairc Ui Chaoimh
+Kingspan Stadium
+Dexcom Stadium
+Virgin Media Park
+MW Hire O'Moore Park
+Bord na Mona O'Connor Park
+UPMC Nowlan Park
+FBD Semple Stadium
+Hastings Insurance MacHale Park
+Chadwicks Wexford Park
+Netwatch Cullen Park
+Laois Hire O'Moore Park
+ANZ Stadium
+Telstra Stadium
+Telstra Dome
+Colonial Stadium
+Coopers Stadium
+Metricon Stadium
+Heritage Bank Stadium
+People First Stadium
+GIO Stadium
+Bankwest Stadium
+CommBank Stadium
+4 Pines Park
+Lottoland
+Netstrata Jubilee Stadium
+WIN Stadium
+BlueBet Stadium
+Cbus Super Stadium
+Skilled Park
+1300SMILES Stadium
+Dairy Farmers Stadium
+Kayo Stadium
+Industree Group Stadium
+Bluetongue Stadium
+nib Stadium
+HBF Park
+Members Equity Stadium
+Domain Stadium
+Patersons Stadium
+Blundstone Arena
+Aurora Stadium
+TIO Stadium
+TIO Traeger Park
+Mars Stadium
+GMHBA Stadium
+Simonds Stadium
+Skilled Stadium
+Ikon Park
+Visy Park
+Optus Oval
+Hisense Arena
+Allphones Arena
+Acer Arena
+RAC Arena
+Nissan Arena
+Spark Arena
+Vector Arena
+Sky Stadium
+Westpac Stadium
+Forsyth Barr Stadium
+AMI Stadium
+Orangetheory Stadium
+Jade Stadium
+FMG Stadium Waikato
+TSB Arena
+Go Media Stadium
+QBE Stadium
+Tim Hortons Field
+TD Place Stadium
+IG Field
+Investors Group Field
+Princess Auto Stadium
+Mosaic Stadium
+Saputo Stadium|Stade Saputo
+Videotron Centre|Centre Videotron
+Budweiser Gardens
+John Labatt Centre
+FirstOntario Centre
+Meridian Centre
+Sleeman Centre
+Budweiser Stage
+Molson Amphitheatre
+Avenir Centre
+Mary Brown's Centre
+Enmax Centre
+Peavey Mart Centrium
+SaskTel Centre
+Brandt Centre
+MTS Centre
+Rexall Place
+Skyreach Centre
+Telus Field
+RE/MAX Field|Remax Field
+Mattamy Athletic Centre
+Leon's Centre
+CN Centre
+Prospera Place
+Sandman Centre
+Save-On-Foods Memorial Centre|Save On Foods Memorial Centre
+Eastlink Centre
+TD Station
+Gesa Field
+Albertsons Stadium
+Apogee Stadium
+DATCU Stadium
+Maverik Stadium
+Maverik Center
+Smith's Ballpark
+Value City Arena
+Sanford Pentagon
+Walmart AMP|Walmart Arkansas Music Pavilion
+Simmons Bank Arena
+Verizon Arena
+Alltel Arena
+First Horizon Park
+AutoZone Park
+Regions Field
+Trustmark Park
+MGM Park
+Hancock Whitney Stadium
+Werner Park
+TD Ameritrade Park
+Charles Schwab Field Omaha|Charles Schwab Field
+CHI Health Center Omaha
+Qwest Center Omaha
+Baxter Arena
+Wells Fargo Arena
+Hy-Vee Hall|HyVee Hall
+iWireless Center
+TaxSlayer Center
+Vibrant Arena at The MARK
+Huntington Center
+Covelli Centre
+Huntington Park
+Fifth Third Field
+Day Air Ballpark
+Fifth Third Arena
+Fifth Third Ballpark
+LMCU Ballpark
+Dow Diamond
+Dow Event Center
+Parkview Field
+Indiana Farmers Coliseum
+Old National Events Plaza
+Allstate Arena
+Sears Centre
+Now Arena
+SeatGeek Stadium
+Credit Union 1 Arena
+Credit Union 1 Amphitheatre
+Hollywood Casino Amphitheatre
+Huntington Bank Pavilion
+Comcast Center
+Tweeter Center
+DCU Center
+MassMutual Center
+Mohegan Sun Arena
+XL Center
+Webster Bank Arena
+Total Mortgage Arena
+Amica Mutual Pavilion
+Cross Insurance Arena
+Cross Insurance Center
+Times Union Center
+MVP Arena
+Blue Cross Arena
+Frontier Field
+Innovative Field
+HSBC Arena
+First Niagara Center
+Marine Midland Arena
+NBT Bank Stadium
+Adirondack Bank Center
+NYCB Live
+PPL Center
+Santander Arena
+Sovereign Center
+Giant Center
+Hersheypark Stadium
+Hersheypark Arena
+FNB Field
+UPMC Park
+Mellon Arena
+Consol Energy Center
+CoreStates Center
+First Union Center
+Wachovia Center
+PPL Park
+Citizens Bank Arena
+Valley View Casino Center
+Viejas Arena
+Cox Arena
+Arrowhead Pond
+Great Western Forum
+YouTube Theater
+Microsoft Theater
+Peacock Theater
+Nokia Theatre LA Live
+HP Pavilion
+Compaq Center
+Chukchansi Park
+Raley Field
+Providence Park
+PGE Park
+Jeld-Wen Field|Jeld Wen Field
+Avista Stadium
+KeyArena
+Alaska Airlines Arena
+Angel of the Winds Arena
+Xfinity Arena
+Comcast Arena
+ShoWare Center
+accesso ShoWare Center
+Idaho Central Arena
+Ford Idaho Center
+ExtraMile Arena
+Rio Tinto Stadium
+Michelob Ultra Arena
+Mandalay Bay Events Center
+MGM Grand Garden Arena
+Orleans Arena
+Cox Pavilion
+Mountain America Stadium
+Sloan Park
+JetBlue Park
+CenturyLink Sports Complex
+CoolToday Park
+LECOM Park
+BayCare Ballpark
+Spectrum Field
+Bright House Field
+Publix Field at Joker Marchant Stadium
+Clover Park
+Roger Dean Chevrolet Stadium
+FITTEAM Ballpark of the Palm Beaches
+CACTI Park of the Palm Beaches
+Champion Stadium
+ESPN Wide World of Sports Complex
+Cracker Jack Stadium
+Digital Domain Park
+First Data Field
+Estadio Corona
+Estadio TSM Corona
+Estadio Mobil Super
+Estadio Omnilife
+Estadio GNP Seguros
+Ligga Arena
+Arena BRB Mane Garrincha
+Casa de Apostas Arena Fonte Nova
+Itaipava Arena Fonte Nova
+Itaipava Arena Pernambuco
+MorumBIS
+Estadio Mas Monumental|Mas Monumental
+Claro Arena
+Power Horse Stadium
+Abanca Riazor|Estadio Abanca Riazor
+Abanca Balaidos
+Iberostar Estadi
+Ono Estadi
+Movistar Arena
+WiZink Center
+Barclaycard Center
+Bluenergy Stadium
+Gewiss Stadium
+U-Power Stadium|U Power Stadium
+Unipol Forum
+Mediolanum Forum
+Allianz Cloud
+Inalpi Arena
+Pala Alpitour
+Kioene Arena
+PalaLottomatica
+MMArena
+AccorHotels Arena
+LDLC Arena
+Arkea Arena
+Adidas Arena
+Kindarena
+Altrad Stadium
+GGL Stadium
+Matmut Stadium de Gerland
+AFAS Stadion
+DSB Stadion
+Grolsch Veste|De Grolsch Veste
+Arke Stadion
+MAC3PARK Stadion
+Ziggo Dome
+Heineken Music Hall
+AFAS Live
+Cars Jeans Stadion
+Mandemakers Stadion
+Covebo Stadion
+Erve Asito
+Lotto Park
+Cegeka Arena
+Luminus Arena
+Planet Group Arena
+Ghelamco Arena
+Elindus Arena
+Lotto Arena
+MEO Arena
+Altice Arena
+Super Bock Arena
+Ulker Stadyumu|Ulker Stadium
+Ulker Sports Arena
+Rams Park
+Nef Stadyumu|Nef Stadium
+Papara Park
+Corendon Airlines Park
+RZD Arena
+Lukoil Arena
+VEB Arena
+Ajinomoto Field Nishigaoka
+Vantelin Dome Nagoya
+Belluna Dome
+MetLife Dome
+Seibu Dome
+PayPay Dome|Fukuoka PayPay Dome
+Yafuoku Dome
+Fukuoka Yahoo Japan Dome
+Hotto Motto Field Kobe
+Skymark Stadium
+Es Con Field Hokkaido
+Mazda Zoom-Zoom Stadium|Mazda Zoom Zoom Stadium
+Lemon Gas Stadium Hiratsuka
+Shonan BMW Stadium Hiratsuka
+Sankyo Frontier Kashiwa Stadium
+IAI Stadium Nihondaira
+Yamaha Stadium
+Paloma Mizuho Stadium
+Kanazawa Go Go Curry Stadium
+Nack5 Stadium Omiya
+Uvance Todoroki Stadium by Fujitsu
+Edion Arena Osaka
+Edion Stadium Hiroshima
+Pikara Stadium
+Axis Bird Stadium
+Ekimae Real Estate Stadium
+Resonac Dome Oita
+Showa Denko Dome Oita
+Kanko Stadium
+City Light Stadium
+NDsoft Stadium Yamagata
+Yurtec Stadium Sendai
+Prifoods Stadium
+Tapic Kenso Hiyagon Stadium
+Egao Kenko Stadium
+Shiranami Stadium
+NHK Spring Mitsuzawa Football Stadium
+Nippatsu Mitsuzawa Stadium
+Sanga Stadium by Kyocera
+Yodoko Sakura Stadium
+Kincho Stadium
+Mikuni World Stadium Kitakyushu
+Level5 Stadium
+Transcosmos Stadium Nagasaki
+Peace Stadium Connected by SoftBank
+Kanseki Stadium Tochigi
+Pocari Sweat Stadium
+Changwon NC Park
+Incheon SSG Landers Field
+Suwon KT Wiz Park
+Rakuten Taoyuan Baseball Stadium
+Cadillac Arena
+LeSports Center
+Coca-Cola Arena|Coca Cola Arena
+Etihad Arena
+Kingdom Arena
+Mrsool Park
+Al-Awwal Park|Al Awwal Park
+Alinma Bank Stadium
+FNB Stadium
+Growthpoint Kings Park
+ABSA Kings Park
+Mr Price Kings Park
+Jonsson Kings Park
+DHL Newlands
+Bidvest Stadium
+SunBet Arena
+Ticketpro Dome
+Coca-Cola Dome|Coca Cola Dome
+Imperial Wanderers
+Bidvest Wanderers
+SuperSport Park
+Chevrolet Park
+Hollywoodbets Kingsmead
+Sahara Park Kingsmead
+PPC Newlands
+Sahara Park Newlands
+Six Gun Grill Newlands
+Senwes Park
+Uber Arena
+O2 World
+Barclays Arena
+SAP Arena
+ZAG Arena
+PSD Bank Dome
+ISS Dome
+Porsche-Arena|Porsche Arena
+Arena Nurnberger Versicherung
+Brose Arena
+ratiopharm arena
+BMW Park
+SAP Garden
+QUARTERBACK Immobilien Arena
+GETEC Arena
+Volkswagen Halle
+Audi Dome
+Telekom Dome
+EWE Arena
+Swiss Life Arena
+PostFinance Arena
+BCF Arena
+Tissot Arena
+Vaudoise Arena
+Bossard Arena
+Kybunpark
+AFG Arena
+Swissporarena
+Corner Arena
+Hertz Arena
+Germain Arena
+TECO Arena
+Tele2 Arena
+Strawberry Arena
+Ericsson Globe
+Swedbank Stadion
+Telia Parken
+Royal Arena
+Jyske Bank Boxen
+MCH Arena
+Ceres Park
+Blue Water Arena
+Telenor Arena
+Intility Arena
+SR-Bank Arena|SR Bank Arena
+Color Line Stadion
+Bolt Arena|Helsinki Bolt Arena
+Sonera Stadium
+Hartwall Arena
+Nokia Arena
+OmaSP Stadion
+Tipsport Arena
+Sinobo Stadium
+Fortuna Arena
+Epet Arena
+Doosan Arena
+MVM Dome
+Tauron Arena Krakow
+PGE Narodowy
+PGE Arena Gdansk
+Energa Stadion
+Polsat Plus Arena Gdansk
+Tarczynski Arena
+Enea Stadion
+Atlas Arena
+Ergo Arena
+Orlen Arena
+Air Albania Stadium
+Kombank Arena
+Stark Arena
+Opus Arena
+A. Le Coq Arena|A Le Coq Arena
+Saku Suurhall
+Avia Solutions Group Arena
+Siemens Arena
+Cido Arena
+Opap Arena
+Telekom Center Athens
+Menora Mivtachim Arena
+Pais Arena
+World Wide Technology Raceway|WWT Raceway
+Infineon Raceway
+O'Reilly Raceway Park
+ISM Raceway
+zMAX Dragway
+Auto Club Raceway at Pomona
+In-N-Out Burger Pomona Dragstrip
+DEKRA Lausitzring
+Chang International Circuit
+Pertamina Mandalika Circuit
+IGA Stadium
+Uniprix Stadium
+Sobeys Stadium
+Rexall Centre
+Children's Mercy Park
+Livestrong Sporting Park
+Pizza Hut Park
+DRV PNK Stadium
+CPKC Stadium
+WakeMed Soccer Park
+Sahlen's Stadium
+Segra Field
+Weidner Field
+Heart Health Park
+Protective Stadium
+Bojangles Coliseum
+Time Warner Cable Arena
+First Horizon Coliseum
+Coastal Credit Union Music Park
+PNC Music Pavilion
+Verizon Wireless Amphitheatre
+Jiffy Lube Live
+Nissan Pavilion
+Ruoff Music Center
+Klipsch Music Center
+DTE Energy Music Theatre
+Toyota Amphitheatre
+Ak-Chin Pavilion|Ak Chin Pavilion
+Talking Stick Resort Amphitheatre
+Isleta Amphitheater
+Dos Equis Pavilion
+Smart Financial Centre
+Toyota Music Factory
+Coca-Cola Roxy|Coca Cola Roxy
+Cellairis Amphitheatre
+Ameris Bank Amphitheatre
+MidFlorida Credit Union Amphitheatre
+iThink Financial Amphitheatre
+Cruzan Amphitheatre
+BankUnited Center
+Watsco Center
+Addition Financial Arena
+CFE Arena
+Yuengling Center
+Daily's Place
+Bright House Networks Stadium
+Canvas Stadium
+United Airlines Field at the LA Memorial Coliseum
+CEFCU Stadium
+Valley Children's Stadium
+Center Parc Stadium
+Alerus Center
+Dacotah Bank Stadium
+FirstBank Stadium
+Dell Diamond
+H-E-B Center|HEB Center
+SBC Center
+Whataburger Field
+Payne Arena
+Bert Ogden Arena
+H-E-B Park|HEB Park
+Constellation Field
+Dickies Arena
+Comerica Center
+Dr Pepper Arena
+Dr Pepper Ballpark
+Dr Pepper StarCenter
+Texas Trust CU Theatre

@@ -36,3 +36,274 @@ hot and sour soup
 mushroom vol-au-vent
 coq au vin
 huitlacoche quesadilla
+
+[add]
+Mushroom gravy
+Chicken a la king
+Pepperoni and mushroom pizza
+Veggie pizza
+Cream of mushroom soup
+Pork chops with mushroom gravy
+Smothered pork chops
+Mushroom and leek pie
+Steak and mushroom pie
+Steak diane
+Chicken chasseur|hunters chicken
+Chicken stroganoff
+Pork stroganoff
+Turkey tetrazzini
+King ranch chicken|king ranch casserole
+Tater tot hotdish|tater tot casserole
+Pork chop casserole
+Chicken and rice casserole
+Creamy mushroom chicken
+Chicken madeira
+Chicken diane
+Chicken forestiere
+Pork marsala
+Pasta boscaiola|penne boscaiola
+Mushroom alfredo
+Mushroom carbonara
+Mushroom pasta
+Mushroom tortellini
+Mushroom cannelloni
+Mushroom orzo
+Mushroom pilaf
+Takikomi gohan|kinoko gohan
+Matsutake gohan
+Matsutake soup
+Yaki udon
+Nabe
+Shabu shabu
+Chawanmushi
+Teriyaki mushrooms
+Butter mushrooms
+Doenjang jjigae
+Beoseot jeongol
+Mushroom bulgogi
+Moo shu pork
+Mushroom potstickers
+Lo mai gai
+Zongzi
+Claypot rice
+Steamed fish with shiitake
+Braised abalone with mushrooms
+Buddha jumps over the wall
+Mushroom chicken soup
+Larb hed|mushroom larb
+Cha gio
+Banh cuon
+Banh xeo
+Mushroom manchurian
+Chilli mushroom
+Mushroom keema
+Mushroom paneer|paneer mushroom
+Palak mushroom
+Mushroom butter masala
+Mushroom xacuti
+Mushroom samosa
+Mushroom pakora
+Mushroom dosa
+Mushroom paratha
+Julienne|mushroom julienne
+Griby v smetane
+Mushroom solyanka
+Uszka
+Barszcz z uszkami
+Kapusta z grzybami
+Jaegerschnitzel|jager schnitzel
+Rahmschwammerl
+Pilzpfanne
+Zurcher geschnetzeltes
+Hungarian mushroom soup
+Mushroom paprikash
+Bouchee a la reine
+Coquilles saint jacques
+Blanquette de veau
+Salmon coulibiac|coulibiac
+Gratin forestier
+Pizza forestiere
+Flammkuchen with mushrooms
+Pizza capricciosa
+Pizza quattro stagioni
+Porcini ravioli
+Mushroom agnolotti
+Champinones al ajillo
+Setas a la plancha
+Croquetas de setas
+Paella de setas
+Arroz con setas
+Mushroom pasty
+Smothered steak
+Mushroom swiss burger
+Frittata
+Mushroom stuffing
+Wild rice stuffing
+Mushroom bread pudding
+Mushroom flatbread
+Mushroom pizza
+White pizza with mushrooms
+Mushroom grilled cheese
+Mushroom sandwich
+Mushroom steak
+Portobello fajitas|mushroom fajitas
+Mushroom shawarma
+Mushroom gyro
+Pulled mushrooms
+Lions mane steak
+Mushroom calamari
+King oyster scallops
+Mushroom nuggets
+Mushroom meatballs
+Mushroom walnut meat
+Mushroom bolognese
+Mushroom chili
+Mushroom pot pie
+Mushroom shepherds pie
+Mushroom lentil loaf
+Mushroom rendang
+Mushroom satay
+Mushroom adobo
+Mushroom sisig
+Mushroom laksa
+Mushroom congee
+Mushroom farro
+Mushroom grits
+Mushroom soup dumplings
+Mushroom chips
+Mushroom cream sauce
+Mushroom wine sauce
+Chasseur sauce|hunter sauce
+Marsala sauce
+Diane sauce
+Mushroom broth|mushroom stock
+Shiitake dashi
+Truffle pasta
+Truffle pizza
+Truffle burger
+Truffle popcorn
+Truffle chips
+Truffle butter
+Truffle oil
+Truffle mashed potatoes
+Truffle hot sauce
+Truffle mayo
+Truffle egg toast
+Mushroom crostini
+Mushroom souffle
+Mushroom terrine
+Mushroom mousse
+Mushroom arancini
+Mushroom spring rolls
+Mushroom egg rolls
+Mushroom wontons
+Mushroom gyoza
+Mushroom momos
+Mushroom bao
+Mushroom pozole
+Mushroom ceviche
+Mushroom tostadas
+Huitlacoche tacos
+Mushroom omelette
+Steak with mushroom sauce
+Pork tenderloin with mushrooms
+Chicken with mushroom cream sauce
+Beef tips and mushrooms
+Liver and onions with mushrooms
+Meatloaf with mushroom gravy
+Hamburger steak with mushroom gravy
+Pot roast with mushrooms
+Lamb shanks with mushrooms
+Veal with mushrooms
+Rabbit with mushrooms
+Pheasant with mushrooms
+Mushroom risotto cakes
+Mushroom polenta
+Mushroom and spinach lasagna
+Mushroom stuffed shells
+Mushroom manicotti
+Mushroom penne
+Mushroom spaghetti
+Mushroom linguine
+Mushroom fettuccine
+Mushroom pappardelle
+Mushroom mac and cheese
+Mushroom quinoa
+Mushroom barley risotto
+Mushroom wild rice
+Mushroom rice
+Mushroom soup with barley
+Shiitake soup
+Mushroom miso soup
+Mushroom pho
+Mushroom ramen
+Mushroom udon
+Mushroom soba
+Mushroom yakisoba
+Mushroom stir fry
+Mushroom curry noodles
+Mushroom and tofu stir fry
+Mapo mushrooms
+Kung pao mushrooms
+Mushroom chow mein
+Mushroom lo mein
+Mushroom egg foo young
+Mushroom hot and sour soup
+Mushroom wonton soup
+Mushroom tom yum
+Mushroom green curry
+Mushroom red curry
+Mushroom massaman
+Mushroom pad thai
+Mushroom fried noodles
+Mushroom bibimbap
+Mushroom japchae
+Mushroom kimbap
+Mushroom jjigae
+Mushroom tempura udon
+Mushroom onigiri
+Mushroom sushi
+Grilled shiitake
+Grilled king oyster mushrooms
+Grilled mushrooms
+Mushroom kabobs
+Mushroom burger patty
+Mushroom sliders
+Mushroom sausage roll
+Mushroom dip
+Mushroom cheese dip
+Mushroom queso
+Mushroom nachos
+Mushroom poutine
+Mushroom baked potato
+Mushroom hash
+Mushroom breakfast sandwich
+Mushroom shakshuka
+Mushroom eggs
+Mushroom toastie
+Mushroom wrap
+Mushroom burrito
+Mushroom enchiladas
+Mushroom tamales
+Mushroom grain bowl
+Mushroom buddha bowl
+Mushroom blini
+Mushroom goulash
+Mushroom stew
+Mushroom tagine
+Mushroom couscous
+Mushroom biryani
+Mushroom chettinad
+Mushroom kurma
+Mushroom jalfrezi
+Mushroom tikka masala
+Mushroom kebab
+Mushroom roll
+Mushroom kathi roll
+Mushroom puff pastry
+Mushroom borek
+Mushroom khachapuri
+Mushroom pelmeni
+Mushroom vareniki
+Mushroom piroshki
+Mushroom kulebyaka

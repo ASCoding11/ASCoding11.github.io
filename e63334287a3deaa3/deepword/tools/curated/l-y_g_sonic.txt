@@ -41,3 +41,187 @@ Tangle the Lemur
 Fang the Sniper
 Ray the Flying Squirrel
 Bean the Dynamite
+
+[add]
+Johnny|Johnny the henchman
+Gardon
+Old Man Owl
+Coral the Betta
+Nocturnus
+Lumina Flowlight
+Void
+Kukku|Battle Kukku|Great Battle Kukku XV
+Speedy the bird
+Heavy|Heavy the Robot
+Bomb|Bomb the Robot
+Wechnia
+Neo Metal Sonic
+Metal Overlord
+Time Eater
+Egg Emperor
+Egg Viper
+Egg Hornet
+Egg Walker
+Egg Golem
+Egg Dragoon
+Death Egg Robot
+Big Arm
+Red Eye
+Doom's Eye|Dooms Eye
+Black Bull
+Egg Breaker
+Black Arms
+Heavy Rider
+Heavy King
+Heavy Shinobi
+Giganto
+Wyvern
+Knight titan|The Knight
+Supreme titan|The Supreme
+Koco|Kocos
+Hermit Koco
+Elder Koco
+Ariem the Sheep|Ariem
+Caliburn
+Ali Baba
+Sinbad
+Nimue|Lady of the Lake
+Excalibur Sonic
+Babylon Guardian
+Dave the Intern
+Mayor Fink
+Comedy Chimp
+Soar the Eagle
+Lady Walrus
+Lyric the Last Ancient|Lyric
+Fastidious Beaver
+Perci the Bandicoot
+Clutch the Opossum
+D-Fekt
+Max Acorn|King Max Acorn
+Elias Acorn
+Geoffrey St. John
+Hershey the Cat
+Mina Mongoose
+Ash Mongoose
+Tommy Turtle
+Johnny Lightfoot
+Julie-Su
+Lien-Da
+Dimitri the Echidna
+Locke the Echidna
+Fiona Fox
+Scourge the Hedgehog
+Monkey Khan
+Ixis Naugus|Naugus
+Mammoth Mogul
+Dulcy the Dragon
+Hope Kintobor
+Lupe the Wolf
+Saffron Bee
+Jules the Hedgehog
+Bernadette the Hedgehog
+Constable Remington
+Larry Lynx
+Patch the Coyote
+Anti-Sonic
+Breezie the Hedgehog
+Porker Lewis
+Tekno the Canary
+Shortfuse the Cybernik
+Grimer
+Ivo Kintobor
+Chuck Thorndyke
+Ella
+Nelson Thorndyke
+Lindsey Thorndyke
+Danny
+Frances
+Helen
+Sam Speed
+Bokkun
+Decoe
+Bocoe
+Black Narcissus
+Pale Bay Leaf
+Yellow Zelkova
+Red Pine
+Molly
+Galaxina
+Sleet
+Dingo
+Trevor
+Bartleby
+Cyrus
+Wes Weasley
+Mimic the Octopus
+Rough the Skunk
+Tumble the Skunk
+Clove the Pronghorn
+Gadget the Wolf
+Thorn Rose
+Black Rose
+Knuckles the Dread
+Sails
+Chaos Sonic
+Crazy Carl
+Agent Willoughby
+Mister Mustache
+Omochao
+Dark Chao
+Hero Chao
+Wisp|Wisps
+E-121 Phi
+Chopper
+Newtron
+Batbrain
+Ball Hog
+Burrobot
+Jaws
+Orbinaut
+Roller
+Splats
+Buzzer
+Chop Chop
+Masher
+Spiny
+Grabber
+Aquis
+Octus
+Rexon
+Sol
+Asteron
+Shellcracker
+Slicer
+Clucker
+Balkiry
+Nebula
+Turtloid
+Whisp
+Spiker
+Crawl
+Flasher
+Rhinobot
+Monkey Dude
+Jawz
+Bloominator
+Catakiller Jr
+Fireworm
+Sandworm
+Skorp
+Penguinator
+Star Pointer
+Blastoid
+Clamer
+Ribot
+Snale Blaster
+Flybot767
+Dragonfly
+Butterdroid
+Madmole
+Mushmeanie
+Cluckoid
+Toxomister
+Batbot
+Iwamodoki
+Spikebonker

@@ -50,3 +50,524 @@ Coin wrappers
 Dye pack
 Loan officer
 Bulletproof glass
+
+[add]
+Banknotes
+Gold bullion
+Silver bars
+Gold coins
+Rolls of coins
+Coin tray
+Cash drawer
+Cash register
+Cash box
+Cash tray
+Cash trolley
+Cash recycler
+Cash counter machine
+Bill counter
+Note counter
+Coin sorter
+Coin dispenser
+Coin star machine
+Teller window
+Teller counter
+Teller line
+Teller drawer
+Teller stamp
+Teller station
+Teller cage
+Glass partition
+Security screen
+Plexiglass shield
+Pass through drawer
+Speaker grille
+Queue rope
+Queue barrier
+Ticket machine
+Queue number display
+Take a number ticket
+Service desk
+Customer service desk
+Information desk
+Greeter
+Branch manager
+Assistant manager
+Personal banker
+Relationship manager
+Mortgage advisor
+Loan officer desk
+Credit analyst
+Underwriter
+Notary public
+Notary stamp
+Investment banker
+Wealth manager
+Bank clerk
+Head teller
+Vault teller
+Cashier
+Account holder
+Business owner
+Security officer
+Armed guard
+Guard dog
+Bank examiner
+Auditor
+Compliance officer
+IT technician
+Courier
+Armored car guard
+Cash in transit guard
+Bank robber mask
+Ski mask
+Getaway car
+Stick up note
+Hold up note
+Motion sensor
+Surveillance monitors
+Laser beams
+Time lock
+Vault room
+Strong room
+Safety deposit keys
+Deposit box key
+Master key
+Key card
+ID card
+Access card
+Fingerprint scanner
+Retina scanner
+Keypad
+Biometric lock
+Dual control lock
+Night safe
+Deposit bag
+Deposit envelope
+Bank bag
+Zipper bag
+Cash bag
+Coin bag
+Change bag
+Strap of cash
+Bundle of cash
+Stack of cash
+Wad of cash
+Fifty dollar bill
+Twenty dollar bill
+Ten dollar bill
+Five dollar bill
+One dollar bill
+Dollar coin
+Half dollar
+Silver dollar
+Commemorative coins
+Pound coins
+Pound notes
+Yen
+Pesos
+Rupees
+Currency exchange board
+Exchange rate board
+Exchange rates
+Currency converter
+Travel money
+Traveler's cheques
+Cheques
+Cheque book
+Personal check
+Certified check
+Bank draft
+Wire transfer form
+Transfer form
+Deposit form
+Account opening form
+Signature card
+Loan application
+Credit application
+Mortgage application
+Mortgage
+Car loan
+Personal loan
+Student loan
+Home equity loan
+Line of credit
+Overdraft
+Checking account
+Current account
+Joint account
+Business account
+Certificate of deposit
+CD rates sign
+Interest rates board
+Treasury bonds
+Mutual funds
+Retirement account
+IRA
+401k brochure
+Investment brochure
+Flyers
+Promotional posters
+Rate sheet
+Fee schedule
+Terms and conditions
+Privacy notice
+Fine print
+Credit card offers
+Credit card machine
+Card machine
+Chip reader
+Contactless reader
+Card printer
+Card embosser
+New debit cards
+PIN mailer
+Bank statement printer
+Passbook
+Passbook printer
+Bank book
+Savings book
+Ledger book
+Account ledger
+Accounting software
+Spreadsheet
+Computer terminal
+Mainframe
+Server room
+Teller software
+Self service kiosk
+Interactive teller machine
+Video teller
+Night depository
+Drop box
+Drive up window
+Drive through lane
+Drive up teller
+Tube carrier
+Canister
+Intercom speaker
+Walk up ATM
+ATM card
+ATM receipt
+ATM slot
+Cash machine
+Cash point
+Hole in the wall
+Card slot
+Receipt printer
+Receipt paper
+Deposit receipt
+Transaction receipt
+Balance slip
+Mini statement
+Pens on chains
+Chained pen
+Pen with a cord
+Pen holder chain
+Countertop
+Writing table
+Check writing desk
+Deposit slip holder
+Brochure rack
+Brochure stand
+Literature rack
+Free lollipops
+Candy jar
+Candy bowl
+Free candy
+Free coffee
+Cookies
+Popcorn machine
+Free calendars
+Branded pens
+Bank pens
+Key chains
+Piggy banks for kids
+Coloring books
+Kids corner
+Play area
+Toys
+Children's books
+Reading glasses
+Magnifier
+Clock on the wall
+Digital clock
+Date and time display
+Holiday decorations
+Christmas tree
+Flag pole
+Plaques
+Awards
+Framed certificates
+Bank charter
+Licence on the wall
+FDIC sign
+FDIC sticker
+Equal housing lender sign
+Hours sign
+Lobby hours
+Holiday hours sign
+Next window please sign
+Teller closed sign
+Please wait here sign
+Wait here line
+Floor markings
+Carpet runner
+Artwork
+Sculpture
+Chandelier
+Marble counters
+Wood paneling
+High ceilings
+Pillars
+Domed ceiling
+Big front doors
+Glass doors
+Security doors
+Mantrap
+Airlock door
+Turnstile
+Bollards
+Waiting chairs
+Armchair
+Coffee table
+Brochures on the table
+Paper cups
+Tea
+Cookies tray
+Mints
+Shredding bin
+Confidential waste bin
+Shred box
+Lockbox
+Cash safe
+Drop safe
+Floor safe
+Wall safe
+Gun safe
+Fireproof safe
+Safe combination
+Safe deposit box key
+Safe deposit vault
+Safe deposit box room
+Viewing room
+Private room
+Private office
+Conference room
+Meeting room
+Boardroom
+Board of directors
+Break room
+Staff room
+Kitchenette
+Microwave
+Fridge
+Lockers
+Staff lockers
+Employee badge
+Uniform
+Lanyard
+Dress code
+Tie
+Blazer
+Suit and tie
+Business suit
+Portfolio
+Leather folder
+Documents
+Deeds
+Property deeds
+Wills
+Birth certificates
+Passports
+Important papers
+Title deeds
+Stock certificates
+Bearer bonds
+Heirlooms
+Family jewels
+Rare coins
+Coin collection
+Stamps collection
+Precious metals
+Platinum
+Rubies
+Emeralds
+Pearls
+Watches
+Gold watch
+Treasure
+Valuables
+Savings
+Life savings
+Deposits
+Withdrawals
+Transactions
+Transfers
+Payments
+Bills to pay
+Utility bills
+Taxes
+Tax forms
+Credit
+Credit score
+Credit report
+Collateral
+Interest payments
+Dividends
+Profits
+Fees
+ATM fees
+Overdraft fees
+Penalty
+Cash advance
+Currency
+Change
+Loose change
+Coin jar
+Spare change
+Small bills
+Large bills
+Torn bills
+Old notes
+Counterfeit money
+Fake money
+Marked bills
+Bait money
+Exploding dye pack
+Red dye
+Postal order
+Cashier's check machine
+Check scanner
+Check reader
+Check printer
+Check imaging machine
+Check stamp
+Endorsement stamp
+Deposit stamp
+Paid stamp
+Seal
+Bank seal
+Embosser
+Signature pad
+Electronic signature pad
+Stylus
+Tablet
+iPad
+Smartphones
+Mobile banking app
+Online banking
+Customer database
+Account records
+Microfilm
+Archives
+Records room
+Filing room
+Mail room
+Mail
+Letters
+Statements in the mail
+Postage meter
+Fax
+Printer paper
+Paper money straps
+Coin wrappers machine
+Money clips
+Cash straps
+Bill straps
+Currency straps
+Bands
+Scale
+Money scale
+Coin scale
+Weighing scale
+UV light
+Black light
+Money detector pen
+Counterfeit marker
+Magnifying loupe
+Security thread
+Watermark
+Hologram
+Serial numbers
+Teller's stamp pad
+Gloves
+Hand sanitiser
+Face masks
+Sneeze guard
+Desk dividers
+Cubicles
+Cubicle walls
+Offices
+Glass offices
+Corner office
+Manager's office
+Mahogany desk
+Executive chair
+Leather chairs
+Visitor chair
+Guest chairs
+Phone lines
+Call center
+Hold music
+Headphones
+Customer survey
+Comment cards
+Feedback tablet
+Satisfaction survey
+Loyalty rewards
+Rewards card
+Gift cards
+Prepaid cards
+Travel cards
+Currency cards
+Card activation
+New account bonus
+Promotions
+Special offers
+Free checking sign
+Savings rate sign
+Mortgage rate sign
+Digital signage
+TV screens
+News channel
+Stock prices
+Market ticker
+Ticker tape
+Financial news
+Wall Street Journal
+Financial Times
+Annual report
+Prospectus
+Investment advice
+Financial planning
+Retirement planning
+Budget planner
+Calculator app
+Adding machine
+Ten key calculator
+Abacus
+Counting board
+Ledger paper
+Graph paper
+Pens and pencils
+Red pen
+Blue pen
+Black pen
+Felt pens
+Ballpoint pens
+Fountain pen
+Ink well
+Blotter
+Desk blotter
+Desk pad
+Stapler remover
+Thumb tacks
+Cork board
+Announcements
+Job postings
+Community board
+Charity jar
+Donation jar
+Fundraiser poster
+Local events flyer

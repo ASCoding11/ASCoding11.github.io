@@ -45,3 +45,924 @@ black lights
 arrows
 trophies
 giant pin
+
+[add]
+Bowling pins|Bowling pin
+Ten pins
+Headpin
+Kingpin
+Candlepins
+Duckpins
+Pin deck
+Pin setter machine
+Pinspotter
+Sweep bar
+Sweeper
+Rake
+Pit
+Pin pit
+Back end
+Kickbacks
+Flat gutter
+Capping
+Approach
+Dots on the approach
+Lane arrows
+Range finders
+Boards
+Lane boards
+Wood lanes
+Synthetic lanes
+Maple lanes
+Pine boards
+Lane dividers
+Ball return hood
+Ball rack return
+Ball hood
+Ball rest
+Ball spinner
+Ball dryer
+Air blower
+Hand blower
+Hand fan
+Rosin bag
+Rosin
+Powder
+Slide powder
+Ball wipe
+Microfiber towel
+Shammy
+Ball cleaner
+Ball cleaning machine
+Resurfacing machine
+Ball drilling
+Pro shop
+Pro shop guy
+Drill press
+Finger inserts
+Thumb slug
+Thumb tape
+Bowling tape
+Wrist brace
+Wrist support
+Bowling ball bag
+Rolling bag
+Ball case
+Single ball bag
+Triple roller bag
+Shoe bag
+Shoe covers
+Slide sole
+Shoe brush
+Rental shoes
+Shoe rental counter
+Shoe cubbies
+Shoe disinfectant
+Disinfectant spray
+House balls
+House ball rack
+Six pound ball
+Eight pound ball
+Ten pound ball
+Twelve pound ball
+Fourteen pound ball
+Sixteen pound ball
+Pink ball
+Blue ball
+Green ball
+Swirly balls
+Glow balls
+Glow in the dark balls
+Reactive resin ball
+Urethane ball
+Plastic ball
+Spare ball
+Strike ball
+Hook ball
+Two handed bowler
+Lefty bowler
+Righty bowler
+Pro bowler
+Amateur bowlers
+League bowlers
+Bowling league
+League night
+Bowling team
+Team shirts
+Matching shirts
+Retro bowling shirts
+Embroidered shirts
+Name on the shirt
+Team names
+Team captain
+Anchor bowler
+Leadoff bowler
+Substitute bowler
+Handicap
+Averages
+League standings
+Standings board
+Prize fund
+Tournament
+Bowling tournament
+Trophy case
+Trophy shelf
+Plaques
+Honor roll
+Honor score plaque
+300 game plaque
+800 series plaque
+Perfect game
+300 game
+Wall of fame
+Hall of fame
+Photos of champions
+Framed newspaper clippings
+Old photos
+Bowling memorabilia
+Vintage bowling posters
+Bowling pin decorations
+Giant bowling pin
+Pin sculpture
+Pin shaped sign
+Neon pin sign
+Neon bowling sign
+Neon lights
+Neon arrows
+Glowing lanes
+Cosmic bowling
+Glow bowling
+Rock n bowl|Rock and bowl
+Moonlight bowling
+Disco lights
+Strobe lights
+Laser lights
+Light show
+Fog
+Smoke machine
+Music videos
+Big screens
+Video wall
+Projector screens
+TVs above the lanes
+Overhead monitors
+Scoring monitors
+Automatic scoring
+Computer scoring
+Score console
+Touch screen
+Bowler names
+Funny nicknames on the screen
+Strike animation
+Spare animation
+Gutter animation
+Cartoon pins
+Dancing pins
+X for strike
+Slash for spare
+Frames
+Tenth frame
+Score
+Golf pencils
+Paper score sheets
+Overhead projector
+Clipboard
+Bumper rails
+Bumper lever
+Bumpers up
+Kids lane
+Bowling ramp
+Ball ramp
+Dragon ramp
+Lightweight balls
+Little kids
+Toddlers
+Kids birthday party
+Birthday kids
+Birthday cake
+Cupcakes
+Candles
+Party table
+Party host
+Party favors
+Party package
+Pizza party
+Juice boxes
+Pitchers of soda
+Pitchers of beer
+Beer
+Draft beer
+Beer on tap
+Bottled beer
+Beer bucket
+Domestic beer
+Light beer
+Cocktails
+Mixed drinks
+Margaritas
+Wine
+Bartender
+Bar stools
+Bar top
+Sports bar
+Lounge
+Lounge area
+Sectionals
+Benches
+Bench seats
+Plastic chairs
+Molded chairs
+Swivel chairs
+Scorer's table
+Settee area
+Lane seating
+Settees
+Coffee tables
+High tops
+Cocktail tables
+Booths
+Food counter
+Grill
+Concession stand
+Food menu
+Menu board
+Drink menu
+Specials board
+Chalkboard
+Cheese fries
+Chili fries
+Chili cheese fries
+Tater tots
+Curly fries
+Waffle fries
+Sweet potato fries
+Loaded fries
+Pizza slices
+Pepperoni pizza
+Cheese pizza
+Personal pizza
+Flatbread
+Corn dogs
+Chili dogs
+Cheeseburgers
+Sliders
+Chicken fingers
+Chicken nuggets
+Boneless wings
+Buffalo wings
+Jalapeno poppers
+Fried pickles
+Soft pretzels
+Pretzel bites
+Cheese sauce
+Nacho cheese
+Mozzarella sticks basket
+Quesadillas
+Tacos
+Grilled cheese
+Sub sandwiches
+Wraps
+Salad
+Fried mushrooms
+Popcorn machine
+Cotton candy
+Candy bars
+Chips
+Gum
+Ice cream sandwiches
+Milkshakes
+Slushie machine
+Icee
+Soft drinks
+Fountain drinks
+Soda fountain
+Bottomless soda
+Refills
+Root beer
+Lemonade
+Iced tea
+Coffee
+Hot chocolate
+Water bottles
+Energy drinks
+Plastic cups
+Red cups
+Straws
+Paper plates
+Plastic baskets
+Paper boats
+Condiments
+Mustard
+Ranch dressing
+Hot sauce
+Salt and pepper
+Napkin dispenser
+Drink holders
+Cup holders
+Spilled drinks
+Sticky floor
+Carpet
+Patterned carpet
+Space carpet
+Galaxy carpet
+Retro patterns
+Bright colors
+Murals
+Wall art
+Arcade
+Arcade room
+Game room
+Ticket counter
+Prize counter
+Prize wall
+Stuffed animals
+Plush toys
+Bouncy balls
+Erasers
+Rubber ducks
+Fidget toys
+Slap bracelets
+Toy rings
+Ticket machine
+Ticket eater
+Game cards
+Play card
+Card reader
+Token machine
+Change machine
+Coin machine
+Coin pusher
+Quarter machine
+Crane game
+Stacker
+Key master
+Whack a mole
+Skee-ball lanes
+Basketball arcade game
+Air hockey table
+Pinball
+Driving game
+Motorcycle game
+Shooting game
+Light gun game
+Zombie shooter
+Jurassic Park arcade
+Fishing game
+Dance machine
+Photo booth
+Sticker photo booth
+Pac-Man
+Galaga
+Ms Pac-Man
+Street Fighter
+Mortal Kombat
+Big Buck Hunter
+Deer hunter game
+Golden Tee
+Fruit Ninja arcade
+Guitar Hero
+Rock Band
+Wheel of Fortune game
+Plinko
+Cyclone
+Spin the wheel game
+Hammer game
+Strength tester
+Punching bag game
+Boxing machine
+Gumball machine
+Candy machine
+Sticker machine
+Tattoo machine
+Capsule toys
+Toy vending machine
+Snack machine
+Soda machine
+ATM
+Cash register
+Front desk
+Check in desk
+Lane assignment
+Waiting list
+Waitlist
+Wait time
+Buzzer
+Pager
+Reservation
+Front counter
+Counter staff
+Desk clerk
+Manager
+Lane attendant
+Mechanic in the back
+Pin chaser
+Server
+Waiter
+Waitress
+Busboy
+Cook
+Bouncer
+Security guard
+DJ
+Karaoke host
+Coach
+Bowling coach
+Youth bowlers
+Youth league
+Senior league
+Senior bowlers
+Retirees
+Old timers
+Work party
+Office party
+Corporate event
+Team building
+Church group
+Scout troop
+School field trip
+Date night
+First date
+Group of friends
+Bachelor party
+Teen hangout
+Families with kids
+Grandparents
+Babies
+Strollers
+High chairs
+Booster seats
+Lost and found
+Bulletin board
+Flyers
+League sign up sheet
+Posters for leagues
+Rules sign
+Lane rules
+No street shoes sign
+No food on the approach sign
+Wet floor sign
+Caution sign
+Restrooms
+Men's room
+Women's room
+Changing table
+Paper towels
+Mirror
+Water fountain
+Drinking fountain
+Fire extinguisher
+Emergency exit
+Exit lights
+Smoke detectors
+Sprinklers
+Ceiling fans
+Air conditioning
+Big parking lot
+Neon sign outside
+Marquee sign
+Roadside sign
+Giant pin on the roof
+Googie architecture
+Retro sign
+Lanes numbers
+Lane numbers
+Lane number signs
+Masking unit
+Masking panels
+Pin decks lit up
+Lights over the pins
+Pin lights
+Spotlights
+Black light posters
+Glow in the dark paint
+Glow paint
+Fluorescent colors
+Glow sticks
+Glow necklaces
+Glow bracelets
+Cosmic night
+Late night bowling
+Midnight bowling
+Unlimited bowling
+Dollar bowling
+Cheap games
+Discount night
+Two for one games
+Coupon
+Gift cards
+Birthday banner
+Happy birthday sign
+Party room decorations
+Streamers
+Confetti
+Party plates
+Pinata
+Bowling pin cake
+Bowling ball cake
+Bowling cookies
+Doubles
+Hambone
+Four bagger
+Wild turkey
+Five bagger
+Six pack
+Spare
+Seven ten split
+Baby split
+Bucket
+Washout
+Big four
+Greek church
+Sour apple
+Lily
+Christmas tree
+Sleeper
+Bed posts
+Goal posts
+Dead wood
+Mixer
+Pocket hit
+Brooklyn
+Jersey side
+Light hit
+Hook
+Curve ball
+Straight ball
+Backup ball
+Granny roll
+Two hand roll
+Between the legs throw
+Push away
+Four step approach
+Five step approach
+Release
+Follow through
+Slide step
+Foul
+Foul buzzer
+Foul line sensor
+Heavy ball thud
+Crash of pins
+Pin crash sound
+Rumbling sound
+Ball rumble
+Thunder of balls
+Cheering
+Clapping
+Celebrations
+Victory dance
+Fist pumps
+Groaning
+Trash talk
+Friendly bets
+Laughter
+Screaming kids
+Crying kid
+Bad bowlers
+Show offs
+Granny style bowlers
+Kids using the ramp
+Dad teaching kids
+Couples on dates
+Someone slipping
+Someone falling on the lane
+Ball going in the wrong lane
+Ball stuck in the return
+Stuck pins
+Broken pinsetter
+Reset button
+Call button
+Lane reset
+Pinsetter jam
+Pins knocked down
+Pins standing
+Pins flying
+Pins being reset
+Machine sweeping pins
+Pin elevator
+Pin wheel
+Pin turret
+Pin bin
+Pin cushion
+Ball lift
+Ball accelerator
+Ball track
+Underground ball return
+Ball wheel
+Oil machine
+Lane machine
+Kegel machine
+Lane conditioner
+Oil pattern
+Dry lanes
+Oily lanes
+Lane cleaner
+Mop
+Broom
+Dust mop
+Vacuum
+Floor buffer
+Janitor
+Cleaning cart
+Trash bins
+Recycling bins
+Bar TVs
+Football on TV
+Sports on TV
+Pool cues
+Billiard balls
+Cue rack
+Dart boards
+Shuffleboard
+Ping pong
+Table tennis
+Foosball
+Cornhole
+Giant Jenga
+Giant Connect Four
+Bocce
+Axe throwing
+Escape room
+Bumper cars
+Go karts
+Batting cages
+Virtual reality
+VR games
+Climbing wall
+Trampoline
+Ball pit
+Play area
+Soft play
+Bounce house
+Laser maze
+Duckpin bowling
+Candlepin bowling
+Nine pin bowling
+Mini bowling
+Boutique lanes
+Private lanes
+VIP lanes
+VIP room
+Party lanes
+Lane reservations
+Bowling instructor
+Bowling lessons
+Bowling clinic
+Bowling camp
+Sign up sheet
+Bowling bags on the floor
+Bowling balls on the rack
+Balls rolling
+Pins falling
+Smiley face ball
+Emoji ball
+Cartoon ball
+Character ball
+Sports team ball
+Clear ball
+See through ball
+Ball with a rose inside
+Skull ball
+Custom ball
+Engraved ball
+Name on the ball
+Tape on the ball
+Bowling ball polish
+Ball sanding
+Abralon pads
+Sanding pads
+Spray bottles
+Hand lotion
+Hand towels
+Grip sack
+Grip ball
+Bowling pin trophies
+Gold trophies
+Ribbons
+Medals
+Certificates
+Patches
+Bowling patches
+Pins and badges
+Bowling jackets
+Satin jackets
+Team jackets
+Embroidered patches
+Bowling socks
+Rental socks
+Socks for sale
+Shoe sizes chart
+Shoe size numbers
+Red and blue shoes
+Two tone shoes
+Velcro shoes
+Lace up shoes
+Smelly shoes
+Bowling shoe spray
+Foot powder
+Sanitizing spray
+Cubby holes
+Coat rack
+Locker room
+Ball lockers
+Storage lockers
+Key lockers
+Lockers for balls
+Wall clock
+Old fashioned clock
+Jukebox music
+Classic rock
+Pop music
+Loud music
+Speakers in the ceiling
+Microphone
+Announcements
+PA system
+Intercom
+Lane announcements
+Karaoke stage
+Stage
+Dance floor
+Live band
+Trivia night
+Bingo night
+Bowling alley owner
+Bowling pin lamps
+Retro lamps
+Hanging lights
+Pendant lights
+Fluorescent lights
+Spot lights on the pins
+Dim lights
+Bright lights
+Mirrors on the wall
+Windows
+Glass doors
+Double doors
+Front entrance
+Lobby
+Waiting area
+Benches in the lobby
+Arcade tickets on the floor
+Ticket rolls
+Prize bags
+Pencils on the table
+Calculator
+Score books
+League binder
+Rule book
+Bowling magazine
+Bowling ball catalog
+Brochures
+Business cards
+Pamphlets
+Price list
+Price board
+Hours sign
+Open sign
+Closed sign
+Lanes full sign
+Help wanted sign
+Out of order sign
+Lane closed sign
+Cones
+Velvet ropes
+Stanchions
+Railing
+Handrails
+Steps up to the lanes
+Raised concourse
+Concourse
+Carpeted concourse
+Tile floor
+Polished floors
+Shiny lanes
+Reflections on the lanes
+Lane approach dots
+Bowling arrows
+Target arrows
+Gutter caps
+Gutter guards
+Pin curtain
+Back curtain
+Pin cushion pad
+Kickback plates
+Division boards
+Lane capping
+Sideboards
+Return track
+Ball ramp return
+Rollers
+Conveyor belt
+Pinsetter noise
+Clanking machines
+Whirring machines
+Beeping games
+Arcade sounds
+Pinball sounds
+Ringing bells
+Tickets spitting out
+Kids running around
+Kids with tickets
+Kids with prizes
+Kids with balloons
+Party hats on kids
+Grown ups drinking
+People eating
+People taking photos
+Selfies
+Group photos
+Phones
+Cameras
+Instant camera
+Sneakers on the floor
+Jackets on chairs
+Purses
+Backpacks
+Diaper bags
+Lost socks
+Lost shoes
+Gum under tables
+Stains on the carpet
+Crumbs
+Spilled popcorn
+Pizza boxes
+Empty cups
+Pitchers
+Plastic pitchers
+Glass mugs
+Beer mugs
+Frosty mugs
+Shot glasses
+Wine glasses
+Bottles
+Cans
+Coolers
+Ice bucket
+Ice machine
+Ice cubes
+Bowling score app
+QR code menu
+Tablet ordering
+Self serve kiosk
+Kiosk
+Card swipe
+Credit card reader
+Tip jar
+Tip line
+Receipts
+Bill
+Check
+Tab
+Bar tab
+Coupon book
+Punch card
+Loyalty card
+Membership card
+Season pass
+Unlimited pass
+Summer pass
+Kids bowl free
+Bowling for charity
+Fundraiser
+Bowl-a-thon
+Charity bowling
+Office league
+Corporate league
+Mixed league
+Men's league
+Women's league
+Ladies night
+Couples league
+Doubles league
+Trios
+Baker format
+Scotch doubles
+Sweeper tournament
+Brackets
+Pot game
+Side pots
+High game pot
+50/50 raffle
+Raffle tickets
+Raffle prizes
+Door prizes
+Bowling bingo
+Red pin
+Red headpin
+Colored pin
+Red pin bowling
+No tap
+9 pin no tap
+Strike pot
+Mystery doubles
+Glow pins
+Light up pins
+Glow in the dark pins
+Bowling pin costume
+Bowling mascot
+Mascot
+Bowling alley logo
+Logo on the wall
+Big logo
+Bowling alley name sign

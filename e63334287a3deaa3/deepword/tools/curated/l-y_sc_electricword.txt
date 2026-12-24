@@ -45,3 +45,508 @@ ohm
 Nikola Tesla
 Faraday
 transistor
+
+[add]
+Electricity
+Electric
+Electrical
+Electronics
+Electron flow
+Electric current
+Alternating current
+Direct current
+Three phase
+Single phase
+Phase
+Frequency
+Wattage
+Milliamp
+Microamp
+Kilovolt
+Millivolt
+Gigawatt
+Terawatt
+Megawatt hour
+Volt ampere
+Kilovolt ampere|kva
+Siemens
+Gauss
+Ampere
+Ampere hour|amp hour
+Milliamp hour|mah
+Power factor
+Impedance
+Capacitance
+Inductance
+Conductivity
+Resistivity
+Permittivity
+Permeability
+Superconductor
+Superconductivity
+Semiconductor chip
+Silicon
+Germanium
+Gallium arsenide
+Doping
+P type
+N type
+PN junction
+Band gap
+Valence electron
+Free electron
+Ion
+Ionization
+Polarity
+Dipole moment
+Electric charge
+Static charge
+Triboelectric effect
+Coulomb's law
+Kirchhoff's laws
+Kirchhoff
+Ampere's law
+Faraday's law
+Lenz's law
+Gauss's law
+Maxwell's equations
+James Clerk Maxwell
+Andre-Marie Ampere|ampere physicist
+Alessandro Volta
+Luigi Galvani
+Charles-Augustin de Coulomb
+Heinrich Hertz
+Joseph Henry
+Hans Christian Oersted
+William Gilbert
+Gustav Kirchhoff
+George Westinghouse
+Lewis Latimer
+Joseph Swan
+William Stanley
+Charles Steinmetz
+Faraday cage
+Tesla coil
+Wimshurst machine
+Jacob's ladder
+Plasma ball
+Electroscope
+Galvanometer
+Oscilloscope
+Wattmeter
+Ohmmeter
+Clamp meter
+Voltage tester
+Circuit tester
+Continuity tester
+Electric meter|smart meter
+Power meter
+Watt hour meter
+Kill A Watt
+Breaker box
+Electrical panel
+Panel board|panelboard
+Service panel
+Main breaker
+GFCI|ground fault circuit interrupter
+AFCI
+RCD
+Residual current device
+Ground fault
+Arc fault
+Electric arc
+Arc flash
+Arc welding
+Welder
+Soldering iron
+Solder
+Wire stripper
+Wire nut
+Terminal block
+Junction box
+Conduit
+Romex
+Busbar
+Bus bar
+Wire gauge
+Copper wire
+Aluminum wire
+Stranded wire
+Solid wire
+Insulation
+Electrical tape
+Heat shrink
+Breadboard
+Jumper wire
+Alligator clip
+Banana plug
+Prong
+Three prong plug
+Two prong plug
+Wall socket
+Receptacle
+Power outlet
+Light switch
+Toggle switch
+Rocker switch
+Push button
+Pushbutton switch
+Reed switch
+Limit switch
+Dimmer switch
+Timer switch
+Smart plug
+Smart switch
+Power cord
+Power cable
+Power supply
+Power adapter
+Power bank
+Charger
+Wireless charger
+Charging cable
+Outlet cover
+Plug adapter
+Travel adapter
+Voltage converter
+Inverter
+Converter
+Rectifier diode
+Zener diode
+Light emitting diode
+Photodiode
+LED bulb
+Light bulb
+Incandescent bulb
+Fluorescent light
+Neon light
+Neon sign
+Halogen bulb
+Filament
+Tungsten
+Edison bulb
+CFL
+Street light
+Traffic light
+Christmas lights
+Fairy lights
+String lights
+Night light
+Flashlight
+Headlamp
+Generator set|genset
+Backup generator
+Portable generator
+Uninterruptible power supply|ups
+Power outage
+Outage
+Rolling blackout
+Load shedding
+Surge
+Power surge
+Spike
+Voltage drop
+Overload
+Overcurrent
+Undervoltage
+Overvoltage
+Sparking
+Short
+Shorted
+Electrocution
+Electric shock
+Shock hazard
+High voltage
+Low voltage
+Danger high voltage
+Neutral
+Earth wire
+Grounding
+Bonding
+Earthing
+Insulated
+Conductive
+Nonconductive
+Charged
+Uncharged
+Recharge
+Rechargeable
+Rechargeable battery
+Lithium ion
+Lithium ion battery
+Lithium polymer
+Nickel metal hydride|nimh
+Lead acid
+Button battery|coin cell
+AAA battery
+AA
+AAA
+D battery
+C cell
+9V
+Battery pack
+Battery bank
+Power wall|powerwall
+Energy storage
+Grid storage
+Pumped hydro
+Supercapacitor
+Ultracapacitor
+Battery charger
+Trickle charger
+Jump starter
+Jump start
+Battery terminal
+Positive terminal
+Negative terminal
+Red wire
+Black wire
+Schematic
+Circuit diagram
+Wiring diagram
+Logic gate
+AND gate
+OR gate
+NOT gate
+NAND gate
+NOR gate
+XOR gate
+Microcontroller
+Microprocessor
+Computer chip
+Silicon chip
+PCB|printed circuit board
+Vacuum tube
+Triode
+Cathode ray tube|crt
+Electron gun
+Electron beam
+Thermionic emission
+Photoelectric effect
+Hall effect
+Seebeck effect
+Peltier effect
+Piezoelectric
+Electroluminescence
+Electrolysis
+Electroplating
+Electrochemistry
+Galvanize
+Electromotive force|emf
+Potential difference
+Electric potential energy
+Electric power
+Electric energy
+Electric motor
+Electric vehicle|ev
+Electric bike|e-bike
+Electric train
+Electric stove
+Electric oven
+Electric kettle
+Electric toothbrush
+Electric razor|shaver
+Electric heater|space heater
+Electric chair
+Electric piano
+Electric bass
+Electric violin
+Amplifier|amp guitar
+Electric light
+Electric lamp
+Electric fan
+Electric drill
+Power tool
+Power drill
+Power saw
+Cordless
+Corded
+Unplugged
+Plug in
+Switch on
+Switch off
+Turn on
+Turn off
+Power on
+Power off
+Power button
+On switch
+Off switch
+Standby
+Sleep mode
+Energy saving
+Energy efficient
+Energy Star
+Power company
+Electric utility
+Electric cooperative
+Power station
+Coal plant|coal power plant
+Coal power
+Gas power
+Nuclear plant
+Nuclear reactor
+Hydroelectric dam
+Hydropower
+Wind power
+Wind farm
+Solar power
+Solar energy
+Solar farm
+Solar roof
+Photovoltaic|pv
+Geothermal
+Geothermal power
+Tidal power
+Renewable energy
+Renewables
+Green energy
+Clean energy
+Net metering
+Grid
+Smart grid
+Microgrid
+Off grid
+On grid
+Electrical grid
+National grid
+Transmission line
+Distribution line
+High tension wire
+Pylon
+Transmission tower
+Power pole|telephone pole
+Lineman
+Lineworker
+Downed line
+Underground cable
+Overhead line
+Glass insulator
+Ceramic insulator
+Transformer box
+Pole transformer
+Step up
+Step down
+Electrical engineer
+Electrical engineering
+Electronics engineer
+Electrical contractor
+Apprentice electrician
+Journeyman
+Master electrician
+Electrical code
+National Electrical Code|nec
+UL listed
+Wiring code
+Electrical inspection
+Electrical fire
+Electrical safety
+Insulated tools
+Lockout tagout
+Lightning strike
+Ball lightning
+Sheet lightning
+Heat lightning
+Thunderstorm
+Thunderbolt
+St Elmo's fire
+Electric storm
+Lightning conductor
+Kite experiment
+Electric ray|torpedo ray
+Electric catfish
+Electroreception
+Bioelectricity
+Nerve impulse
+Action potential
+Heart pacemaker|pacemaker
+Defibrillator|aed
+EKG|ecg|electrocardiogram
+EEG|electroencephalogram
+TENS unit
+Electrotherapy
+Electroshock
+Taser
+Stun gun
+Bug zapper
+Cattle prod
+Electric fence charger
+Electrostatic
+Electrodynamics
+Electromagnetics
+Electromagnetic wave
+Electromagnetic spectrum
+Radio waves
+Electromagnetic induction
+Induction motor
+Induction cooktop
+Eddy current
+Wireless power
+Inductive charging
+Magnetic
+Bar magnet
+Horseshoe magnet
+Neodymium magnet
+Electromagnet crane
+Van de Graaff
+Electron volt
+Charge carrier
+Electric flux
+Field lines
+Equipotential
+Voltage divider
+Current divider
+Shunt
+Bridge rectifier
+Diode bridge
+Op amp|operational amplifier
+555 timer
+Pulse
+Ampacity
+Breaker trip
+Tripped breaker
+Blown fuse
+Fuse wire
+Reset button
+Test button
+Load center
+Subpanel
+Meter base
+Service drop
+Service entrance
+Electric service
+Wire up
+Rewire
+Wiring harness
+Connector
+Plug and socket
+Cord reel
+Extension lead
+Power board
+Multi plug
+Gang box
+Faceplate
+Wall plate
+Light fixture
+Recessed lighting|pot lights
+Motion sensor
+Photocell
+Dusk to dawn
+Timer plug
+Electric car charger
+Tesla Supercharger|supercharger
+EV charger
+Level 2 charger
+Plug in hybrid
+Regenerative braking
+Third rail
+Overhead catenary|catenary
+Pantograph
+Sodium lamp
+Strobe light
+Spark gap
+Spark plug wire
+Starter motor
+Car alternator
+Electric starter
+Electricity bill

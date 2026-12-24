@@ -537,6 +537,396 @@ Grass jelly tea|grass jelly milk tea|herbal jelly tea|grass jelly|xian cao tea
 Pudding milk tea|pudding tea|egg pudding milk tea|pudding boba|custard milk tea
 Coconut milk tea|coconut tea|coconut boba|coconut bubble tea|coconut green tea|coconut
 Yakult green tea|yakult tea|yogurt green tea|yogurt tea|yakult lemon tea|yogurt jasmine tea
+Jasmine silver needle
+Kai Hua Long Ding
+Ba Xian dancong
+Qilan
+Ben Shan
+Muzha Tieguanyin
+Taiwan Assam
+Golden Snail|jin luo
+Bai Lin Gongfu
+Zhenghe Gongfu
+Ning Hong
+Yi Hong
+Fuding white tea
+Aged white tea
+Mo Gan Huang Ya
+Anhua dark tea
+Lu'an basket tea
+Sheng pu-erh|raw pu-erh
+Shou pu-erh|ripe pu-erh
+Menghai tea
+Golden needle
+Gu Zhang Mao Jian
+Jingmai
+Bulang
+Yiwu
+Lao Ban Zhang
+Bingdao
+Ya Bao
+Awabancha
+Batabatacha
+Kyobancha
+Umecha
+Asamushi sencha
+Shizuoka tea
+Kagoshima tea
+Sayama tea
+Yame tea
+Ise tea
+Kakegawa tea
+Benifuuki
+Ureshino tea
+Chiran tea
+Nokcha
+Ujeon
+Sejak
+Jungjak
+Daejak
+Balhyocha
+Hwangcha
+Darjeeling second flush
+Autumnal flush
+Makaibari
+Castleton
+Margaret's Hope
+Jungpana
+Puttabong
+Thurbo
+Giddapahar
+Goomtee
+Singbulli
+Risheehat
+Gopaldhara
+Dooars tea
+Sikkim tea|temi tea
+Munnar tea
+Malai chai
+Gur chai|jaggery tea
+Dum chai
+Nuwara Eliya
+Kandy tea
+Ruhuna
+Uda Pussellawa
+Malawi tea
+Rwandan tea
+Tanzanian tea
+Ugandan tea
+Cameroon tea
+Bush tea
+Iraqi tea
+Qishr
+Russian tea
+Queen Mary blend
+Welsh Brew tea
+Afternoon blend
+Russian Earl Grey
+French Earl Grey
+Earl Grey lavender
+Coca tea|mate de coca
+Matte Leão|matte leao
+Lime tea
+Apricot tea
+Plum tea
+Pear tea
+Watermelon tea
+Banana tea
+Kiwi tea
+Fig tea
+Quince tea
+Papaya leaf tea
+Acai tea
+Chocolate mint tea
+Cascara
+Gingerbread tea
+Candy cane tea
+Toffee tea
+Coconut chai
+Iced chai
+Chai latte
+Ube milk tea
+Strawberry matcha
+Dirty matcha
+Teh O ais limau
+Teh susu
+Teh poci
+Hyssop tea
+Mugwort tea
+Wormwood tea
+Feverfew tea
+Hops tea
+Skullcap tea
+Gotu kola tea
+Brahmi tea
+Cornflower tea
+Violet tea
+Magnolia tea
+Cedar tea
+Birch leaf tea
+Lion's mane tea
+Cordyceps tea
+Turkey tail tea
+Mushroom tea
+Cumin tea
+Coriander tea
+Ajwain tea
+Lemon peel tea
+Good Earth
+Choice Organics
+Mighty Leaf
+Rishi
+Adagio
+Steven Smith Teamaker
+Salada
+Clipper
+Whittard
+Ringtons
+Punjana
+Glengettie
+Taj Mahal tea
+Society tea
+Girnar
+Basilur
+Sokenbicha
+Ayataka
+Iyemon
+Gong Cha
+Chatime
+Kung Fu Tea
+CoCo Fresh Tea
+Sharetea
+HeyTea
+Mixue
+Turkey Hill iced tea
+Sweet Leaf tea
+Teas' Tea
+Steaz
+Inko's
+Tejava
+Vita lemon tea
+Roasted tea
+Green iced tea
+Half sweet tea
+Peppermint green tea
+Ginger green tea
+Cranberry green tea
+Matcha green tea blend
+Cinnamon black tea
+Orange pekoe cut black
+Golden tips
+Silver tips
+Tension Tamer
+Mother's Milk tea
+Breathe Easy tea
+Egyptian Licorice
+Tazo Refresh
+Paris tea
+Youthberry
+Jade Citrus Mint
+Peach Tranquility
+Royal English Breakfast
+Earl Grey Supreme
+Wedding Imperial
+Anastasia tea
+Prince Vladimir tea
+Royal Blend
+Smoky Earl Grey
+Queen Anne blend
+Culinary matcha
+Nishio matcha
+Sakura sencha
+Yuzu sencha
+Matcha-iri genmaicha
+Kuki hojicha
+Bei Dou
+Ban Tian Yao
+Que She
+Huang Guan Yin
+Jin Guan Yin
+Hong Shui oolong
+Charcoal roasted oolong
+Gui Fei oolong|concubine oolong
+Ginseng oolong|lan gui ren
+Jade oolong
+Lebu cha
+Nilgiri frost tea
+Assam orthodox
+Darjeeling oolong
+Darjeeling white tea
+Himalayan tea
+Sabz chai|afghan green tea
+Qymaq chai
+Peshawari kahwa
+Kazakh tea
+Trà xanh|vietnamese green tea
+Shan Tuyet
+Thai Nguyen tea
+Teh melati|indonesian jasmine tea
+Teh tubruk
+BOH tea
+Cameron Highlands tea
+Cornish tea
+Dittany tea
+Red espresso|rooibos espresso
+Dalgona milk tea
+Crème brûlée milk tea|creme brulee milk tea
+Oreo milk tea
+Rose oolong
+Tea lemonade
+Shaken iced tea
+Bushells
+Madura
+Higgins and Burke
+Tea Forté|tea forte
+Lupicia
+Palais des Thés|palais des thes
+Dammann Frères|dammann freres
+Ronnefeldt
+Teekanne
+Pompadour
+Messmer
+Milford tea
+Alokozay
+Rabea
+Mlesna
+Akbar tea
+Zealong
+Tregothnan
+Bewley's
+Nambarrie
+Bell Tea
+Flavored black tea
+Mulled tea
+Spiced tea
+Russian spiced tea|friendship tea
+Angelica tea
+Agrimony tea
+Borage tea
+Chickweed tea
+Cleavers tea
+Comfrey tea
+Dong quai tea
+Elecampane tea
+Goldenrod tea
+Gentian tea
+Horehound tea
+Juniper berry tea
+Lady's mantle tea
+Lovage tea
+Meadowsweet tea
+Motherwort tea
+Plantain leaf tea
+Sarsaparilla tea
+Shatavari tea
+Stevia tea
+Strawberry leaf tea
+Uva ursi tea
+Wild cherry bark tea
+Wild yam tea
+Willow bark tea
+Yellow dock tea
+Blackberry leaf tea
+Blueberry leaf tea
+Sweet fern tea
+Wintergreen tea
+Yerba santa tea
+Mormon tea|ephedra tea
+Creosote tea|chaparral tea
+Prickly pear tea
+Mesquite tea
+Desert sage tea
+Sumac tea
+Staghorn sumac tea
+Rose hip and hibiscus tea
+Apple mint tea
+Chocolate mint leaf tea
+Pineapple sage tea
+Lemon thyme tea
+Parsley tea
+Dill tea
+Celery tea
+Cilantro tea
+Mint lemonade tea
+Black currant leaf tea
+Sea moss tea
+Wheatgrass tea
+Barley grass tea
+Oat tea
+Quinoa tea
+Coffee leaf tea
+Green mate
+Roasted mate
+Yerba mate with orange
+Vanilla Earl Grey
+Blue Earl Grey
+Earl Green
+Eggnog tea
+Sugar cookie tea
+Green chai
+Chocolate chai
+Turmeric chai
+Matcha chai
+Jasmine green milk tea
+Five flower tea
+Prunella tea|xia ku cao
+Kuromoji tea
+Shiitake tea
+Kuti|coffee leaf tea from ethiopia
+Cedrón tea|cedron tea
+Paico tea
+Huacatay tea
+New Jersey tea
+Spicebush tea
+Liberty tea
+Art of Tea
+Arbor Teas
+Two Leaves and a Bud
+Revolution Tea
+Joe Tea
+Pokka
+Master Kong ice tea
+Earl Grey rooibos
+Lavender chamomile tea
+Chamomile mint tea
+Blood orange tea
+Jasmine black tea
+Sour cherry tea
+Lingonberry tea
+Cloudberry tea
+Bilberry tea
+Muscatel tea|darjeeling muscatel
+Golden Assam
+Keemun Mao Feng
+Tarry souchong
+Snow chrysanthemum
+Hangbaiju
+Jasmine Mao Feng
+Jasmine Yin Hao
+Ginger lemongrass tea
+Mint chocolate rooibos
+Lemon rooibos
+Peach rooibos
+Strawberry rooibos
+Hibiscus mint tea
+Apple chamomile tea
+Honey vanilla chamomile
+Lemon chamomile tea
+Blueberry hibiscus tea
+Strawberry hibiscus tea
+Mango hibiscus tea
+Raspberry hibiscus tea
+Ginger mint tea
+Cucumber mint tea
+Cucumber green tea
+Watermelon mint tea
+Pineapple ginger tea
+Coconut lime tea
+Cherry blossom green tea
+Lemon mint tea
+Orange ginger tea
+Pear ginger tea
+Apple ginger tea
 
 [drop]
 # Doubles of answers the list already has under the short name (their names come back above as spellings).

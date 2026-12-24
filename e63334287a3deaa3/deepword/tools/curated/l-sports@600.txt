@@ -196,5 +196,17 @@ hoop takraw
 trampoline dodgeball
 powerchair football
 electric wheelchair hockey
+beach basketball
+beach korfball
+donkey basketball
+pallone
+indoor hockey
+golf croquet
+association croquet
+garden croquet
+langdi
+surr
+rebote
+wheelchair football
 
 [drop]

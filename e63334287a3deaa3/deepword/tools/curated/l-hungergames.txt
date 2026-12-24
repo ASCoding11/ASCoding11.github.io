@@ -264,6 +264,7 @@ Clayton
 Buck
 Hull
 Mr McCoy
+Agrippina Sickle|professor sickle
 
 [drop]
 # The same tribute twice: "reaper" is hand-written, so the data's second copy goes and its name becomes a spelling.

@@ -45,3 +45,1135 @@ top of the ninth
 do you believe in miracles
 let's go to the replay
 by the skin of their teeth
+
+[add]
+What a finish
+What a catch
+What a run
+What a block
+What a pass
+What a hit
+What a throw
+What a tackle
+What a strike
+What a header
+What a volley
+What a finish to the game
+What a game
+What a match
+What a race
+What a fight
+What a moment
+What a night
+What a season
+What a career
+What a player
+What a story
+What a turnaround
+What a strike from distance
+What a cross
+What a ball
+What a touch
+What a dribble
+What a dunk
+What a swing
+What a putt
+What a drive
+What a serve
+What a rally
+What a point
+What a shot from downtown
+Get in there
+Its in
+Its out
+Its wide
+Its over the bar
+Just wide
+Just over
+Off the crossbar|hits the crossbar
+Off the woodwork
+Inside the post
+Off the upright
+Doink
+Through the uprights
+No good
+Wide right
+Wide left
+Blocked kick
+Pick six
+Taken to the house
+Touchdown Cowboys
+He's gone
+He is gone
+He's okay
+He's up
+He's hurt
+He's limping
+He's on the ground
+He went down easy
+That's a dive
+Simulation
+Flop
+Flopping
+That's a foul
+That's a penalty
+That's a yellow
+That's a red
+Straight red
+Second yellow
+Sent off
+He's been sent off
+Off he goes
+Early bath
+Booked
+Into the book
+Pass interference
+Holding
+False start
+Encroachment
+Roughing the passer
+Intentional grounding
+Delay of game
+Illegal formation
+Too many men on the ice
+Icing
+High sticking
+Tripping
+Slashing
+Hooking
+Interference
+Charging
+Blocking foul
+Travelling|traveling
+Double dribble
+Goaltending
+Technical foul
+Flagrant foul
+Shot clock violation
+Three seconds
+Backcourt violation
+Balk
+Infield fly rule
+Ball four
+Strike one
+Ball one
+He struck him out
+Called third strike
+Caught looking
+Swinging strike
+Foul ball
+Foul tip
+Pop up
+Ground ball
+Grounder
+Bunt
+Sacrifice fly
+Sac bunt
+Base hit
+Single
+Double
+Triple
+Inside the park home run
+Back back back
+That ball is outta here|outta here
+Way back
+Deep to left
+Deep to center
+Deep to right
+At the wall
+Over the wall
+Robbed
+Robbed of a home run
+Diving catch
+Web gem
+Run scores
+Two runs score
+Bases clearing double
+RBI
+Ducks on the pond
+Two outs
+Two down
+Three up three down
+Side retired
+Seventh inning stretch
+Extra innings
+Walk off home run
+Walk off walk
+Rally caps
+Bring out the closer
+Pitching change
+Heater
+Fastball
+Curveball
+Changeup
+Slider
+Knuckleball
+Splitter
+Chin music
+Painted the corner
+Paint
+Paint the black
+Right down the middle
+Meatball
+Hanging curve
+Wild pitch
+Passed ball
+Pickoff
+Caught stealing
+Stolen base attempt
+Throw him out
+Tag him out
+Out at home
+Safe at home
+Bang bang play
+Close play at the plate
+Replay review
+Call stands
+Call overturned
+Upon further review
+Challenge flag
+Coach's challenge
+The ruling on the field
+After review
+Confirmed
+Reversed
+Touchdown confirmed
+Catch or no catch
+Did he get a foot in
+Toe tap
+Tight rope the sideline
+Out of bounds
+In bounds
+Stopped short
+Moves the chains
+Short of the sticks
+Fourth and one
+Fourth and inches
+Going for it
+Punt
+Fair catch
+Muffed punt
+Onside kick
+Squib kick
+Kickoff return
+Punt return
+House call
+To the house
+Touchback in the end zone
+Pick
+Picked off
+Tipped and picked
+Deflected
+Batted down
+Swatted away
+Sack fumble
+Strip sack
+Scoop and score
+Fumble recovery
+Ball is loose
+Loose ball
+Pile up
+Who has it
+Big hit
+Big play
+Explosive play
+Chunk play
+Dime
+Dime pass
+Perfect pass
+On the money
+Right on target
+Threading the needle
+Thread the needle
+Laser
+Bullet pass
+Deep ball
+Bomb
+Long bomb
+Go route
+Wide open
+Nobody near him
+Open man
+One on one
+Double coverage
+Triple coverage
+Prevent defense
+Run the clock
+Victory formation
+Take a knee
+Spike the ball
+Clock management
+Hurry up offense
+No huddle
+Audible
+Snap
+Hike
+Shotgun formation
+Play action
+Flea flicker
+Trick play
+Reverse
+Statue of Liberty play
+Philly special
+Tush push
+QB sneak
+Scramble
+Keeper
+Option
+Read option
+Run pass option
+Hand off
+Pitch
+Stiff arm
+Juke
+Spin move
+Hurdle
+Broken tackle
+Breaks a tackle
+Yards after catch
+Yards after contact
+Red zone
+Goal line stand
+Goal to go
+Inside the five
+Inside the ten
+Midfield
+Fifty yard line
+Two minute drill
+End of the half
+End of the first quarter
+End of regulation
+Regulation
+Coin toss
+Heads
+Tails
+Win the toss
+Defer
+Elect to receive
+Tip off
+Opening tip
+Jump ball
+Face off at center ice
+Drop of the puck
+First pitch
+Play ball
+Gentlemen start your engines
+Lights out and away we go
+Green flag
+Yellow flag
+Caution
+Safety car
+Pit stop
+Pit lane
+Box box
+Tyre change
+Undercut
+Overcut
+DRS
+DRS enabled
+Slipstream
+Draft
+Overtake
+Pass for the lead
+Side by side
+Wheel to wheel
+Bumper to bumper
+Taking the lead
+Into the lead
+Leads the race
+White flag
+Final corner
+Chequered flag|checkered flag waving
+Wins by a nose
+Wins by a length
+Wins by a mile
+Wins going away
+Down the home stretch
+Into the far turn
+Around the clubhouse turn
+Out of the gate
+They're in the gate
+And away they go
+Off and running
+Pace setter
+Front runner
+Closing fast
+Coming on strong
+Late surge
+Late kick
+Sprint finish
+Lean at the line
+Dip at the line
+Photo
+Dead heat
+Track record
+World record pace
+Olympic record
+Championship record
+Season best
+National record
+Personal record
+New PB
+False start in the 100
+Reaction time
+Fastest man alive
+Fastest woman alive
+Usain Bolt
+Lightning Bolt
+Dive into the pool
+Out of the blocks
+Turn at the wall
+Underwater
+Touch at the wall
+Touches the wall first
+Gold for
+Silver for
+Bronze for
+On the podium
+Podium finish
+National anthem
+Flag raising
+Medal ceremony
+Perfect ten
+Perfect score
+Stick the landing
+Sticks it
+Big step
+Wobble
+Fall
+Hits the mat
+Under rotated
+Clean program
+Triple axel
+Quad
+Double back
+Twist
+Tuck
+Pike
+Layout
+Rip entry
+Splashless
+Belly flop
+Big splash
+Hole in one on the 17th
+Birdie putt
+Eagle putt
+Par putt
+Bogey free
+Sinks it
+Drains it
+Rattles in
+Lips out
+Burns the edge
+Hangs on the lip
+In the jar
+In the cup
+Get in the hole
+Mashed potatoes
+Be the right club
+Sit down
+Bite
+Go in the hole
+Fore left
+Fore right
+Splash down
+In the water
+Wet one
+In the drink
+Off the cart path
+Down the middle
+Split the fairway
+Long and straight
+Pin high
+Tap in birdie
+Leader in the clubhouse
+Back nine on Sunday
+Sunday red
+Championship Sunday
+Major championship
+Green jacket ceremony
+Playoff hole
+Sudden death playoff
+Ace serve
+Service winner
+Double fault
+Let
+Love
+Fifteen love
+Thirty all
+Forty love
+Deuce again
+Advantage in
+Advantage out
+Set point saved
+Break back
+Broken
+Held serve
+Love game
+Tiebreak
+Super tiebreak
+Championship point
+Out call
+Hawkeye
+Challenge successful
+Net cord
+Drop shot
+Lob
+Passing shot
+Down the line
+Cross court winner
+Forehand winner
+Backhand winner
+Unforced error
+Forced error
+Rally of the match
+Point of the tournament
+Shot of the day
+Play of the day
+Play of the game
+Goal of the season
+Goal of the month
+Goal of the tournament
+Save of the season
+Worldie
+Screamer
+Rocket
+Thunderbolt
+Belter
+Banger
+Golazo
+Tiki taka
+Route one
+Hoof
+Long ball
+Through ball
+Killer pass
+Defence splitting pass
+One two
+Give and go
+Nutmeg
+Megs
+Rabona
+Bicycle kick
+Overhead kick
+Scissor kick
+Diving header
+Glancing header
+Towering header
+Tap in
+Simple finish
+Composed finish
+Cool as you like
+Ice in his veins
+Nerves of steel
+Puts it away
+Buries it
+Smashes it home
+Slots it home
+Rolls it in
+Chips the keeper
+Panenka
+Stutter step
+Sends the keeper the wrong way
+Keeper went the wrong way
+Saved
+Saved by the keeper
+Fingertip save
+Point blank save
+Double save
+Tipped over the bar
+Turned around the post
+Parried away
+Punched clear
+Claimed
+Cleared off the line
+Last ditch tackle
+Sliding tackle
+Two footed tackle
+Studs up
+Professional foul
+Handball
+Handball penalty
+Penalty appeal
+Penalty claim
+Spot kick
+From twelve yards
+Steps up
+Stepped up
+Who wants to be the hero
+Shootout drama
+Sudden death penalties
+Advantage played
+Play on
+Advantage rule
+Four minutes of added time
+Fourth official
+Board goes up
+Lino flag up
+Assistant referee
+Offside flag
+Marginal offside
+Onside
+Level
+Goal disallowed
+Goal stands
+Goal given
+Checking for offside
+Drawing the lines
+Goal line technology
+Over the line
+Header off the line
+Short corner
+Set piece
+From the set piece
+Wall
+Five man wall
+Bending it
+Curl
+Swerve
+Dip
+Knuckle
+Top bins
+Top shelf
+Top shelf where mama keeps the cookies|where momma hides the cookie jar
+Five hole
+Glove side
+Blocker side
+Stick side
+Bar down
+Off the bar and in
+Off the post and in
+Wraparound
+Deflection
+Tip in
+Redirect
+Screened
+Screen in front
+Shorthanded goal
+Power play goal
+Empty netter
+Empty net goal
+Pulled the goalie
+Extra attacker
+Penalty kill
+Penalty box
+Sin bin
+Two minutes for roughing
+Five for fighting
+Dropped the gloves
+Fight
+Line change
+Change on the fly
+Odd man rush
+Two on one
+Three on two
+Shootout
+Overtime winner
+Golden goal
+Sudden death overtime
+Hat trick hats on the ice
+Hats on the ice
+Puck drop
+Faceoff win
+Big save
+Robbery
+Highway robbery
+Stoned him
+Brick wall
+Shut the door
+Shutout
+Clean sheet for the keeper
+Glove save and a beauty
+Kicks it out
+Pad save
+Stacked the pads
+Dunk
+Jam
+Throws it down
+Hammer dunk
+Tomahawk
+Windmill dunk
+Reverse dunk
+Three sixty
+Between the legs
+Behind the back
+No look pass
+Lob pass
+Alley oop finish
+Off the glass
+Bank shot
+Kiss off the glass
+Fadeaway
+Step back
+Step back three
+Pull up jumper
+Floater
+Teardrop
+Layup
+Finger roll
+Euro step
+Hook shot
+Sky hook
+Splash
+Bingo
+Count it
+And the foul
+Three point play
+Four point play
+Logo shot
+Deep three
+Way downtown
+Corner three
+Catch and shoot
+Heat check
+He's heating up
+Can't miss
+Unconscious
+Cooking
+Let him cook
+He's feeling it
+Hot hand
+Ice cold
+Cold streak
+Brick city
+Off the rim
+Rattled out
+In and out
+Swished it
+Nothing but the bottom of the net
+Buzzer
+At the buzzer
+Beat the buzzer
+Before the buzzer
+Off the buzzer
+Shot clock winding down
+Clock running
+Time expiring
+Out of time
+Game winner
+Game winning shot
+Game winning goal
+Game winning drive
+Go ahead
+Go ahead score
+Knotted up
+All square
+Level pegging
+Deadlocked
+Stalemate
+Nil nil
+Goalless
+Two nil
+Three one
+Lead changes
+Seesaw battle
+Back and forth affair
+Nail biter
+Thriller
+Instant classic
+Barn burner
+Shootout of a game
+Blowout
+Rout
+Laugher
+Garbage time
+Mop up duty
+Insurance run
+Insurance goal
+Cushion
+Dagger
+That's the dagger
+That's the nail in the coffin
+Stick a fork in it
+Put a bow on it
+Lights out
+Turn out the lights the party's over
+Bye bye baby
+Kiss it goodbye
+Say goodbye
+Hasta la vista baby
+Holy moly
+Oh my
+Oh my word
+Oh dear
+Oh no
+Oh yes
+Yes
+Yes yes yes
+No way
+Come on
+Get up
+Get up get up get outta here
+Gone
+Mamma mia
+Bingo bango bongo
+Whoa nelly
+Kaboom
+Booyah
+Bam
+Wham
+Pow
+Kapow
+Holy smokes
+Good heavens
+Goodness gracious
+Unreal
+Ridiculous
+Absurd
+Preposterous
+Sensational
+Stunning
+Breathtaking
+Remarkable
+Extraordinary
+Phenomenal
+Astonishing
+Astounding
+Marvelous
+Majestic
+Superb
+Sublime
+Exquisite
+Beautiful
+Gorgeous
+Lovely stuff
+Lovely
+Delightful
+Tremendous
+Terrific
+Fantastic
+Fabulous
+Wonderful
+Excellent
+Clinical
+Ruthless
+Relentless
+Dominant
+Dominating
+Masterclass
+Clinic
+Schooled
+Showtime
+Highlight reel
+Top ten play
+SportsCenter top ten
+Poster dunk
+Put him on a poster
+Facial
+Shook him
+Cooked him
+Mossed
+Mossed him
+Burned him
+Toasted
+Juked out of his shoes
+Left him in the dust
+Blew by him
+Leaves the defender for dead
+Turned him inside out
+Danced through the defence
+Solo run
+Slalom
+Weaving
+Mazy run
+Lightning quick
+Blistering pace
+Electric
+Explosive
+Freak athlete
+Generational talent
+Future hall of famer
+Hall of famer
+Legend
+Icon
+Living legend
+Best player in the world
+Superstar performance
+Man of the match
+Player of the game
+Star of the show
+Unsung hero
+Role player
+Spark off the bench
+Sixth man
+Super sub
+Impact sub
+Fresh legs
+Tired legs
+Running on empty
+Gassed
+Cramping up
+Pulled up lame
+Hamstring
+Pulled a hamstring
+Medical timeout
+Trainers on the field
+Stretcher
+Carted off
+Walking off under his own power
+Applause for the injured player
+Standing ovation
+Curtain call
+Chants
+Crowd noise
+Crowd erupts
+The crowd is on its feet
+Listen to this crowd
+Deafening
+Electric atmosphere
+Rocking
+The place is rocking
+The roof is coming off
+Raise the roof
+Pandemonium
+Bedlam
+Scenes
+Absolute scenes
+Limbs
+Delirium
+Euphoria
+Heartbreak
+Agony
+Thrill of victory
+Agony of defeat
+Tears of joy
+Despair
+Disbelief
+Shock
+Stunned
+Stunned silence
+Silenced the crowd
+Hostile environment
+Home crowd
+Twelfth man
+Sixth man of the crowd
+Home field advantage
+Road trip
+On the road
+Back home
+Win or go home
+Elimination game
+Game seven
+Winner take all
+Championship game
+Title fight
+For all the marbles
+Trophy lift
+Lifting the trophy
+Confetti falls
+Champagne celebration
+Gatorade bath
+Cutting down the nets
+Ring ceremony
+Dynasty
+Repeat
+Three peat
+Back to back
+Undefeated
+Perfect season
+Streak continues
+Streak snapped
+Streak ends
+Slump
+Skid
+Losing skid
+Hot streak
+Rolling
+On a roll
+Firing on all cylinders
+In control
+Pulling away
+Running away with it
+Comfortable lead
+Commanding lead
+Double digit lead
+Insurmountable lead
+Blown lead
+Collapse
+Choke
+Choking
+Meltdown
+Unraveling
+Rattled
+Momentum shift
+Swing in momentum
+Turning point
+Game changer
+Big swing
+Huge
+Massive
+Monster
+Monster game
+Career high
+Season high
+Triple double
+Double double
+Quadruple double
+Fifty point game
+Hundred yard game
+Shutout inning
+No hitter
+Perfect game alert
+Cycle
+Hits for the cycle
+Immaculate inning
+Maddux
+Golden sombrero
+Hat trick of tries
+Try
+Try scored
+Grounded
+Over the line for a try
+Conversion
+Drop goal
+Scrum
+Lineout
+Maul
+Ruck
+Knock on
+Forward pass
+Sin binned
+Yellow carded
+Penalty try
+Up and under
+Garryowen
+Box kick
+Kick to touch
+Into touch
+Wicket
+Howzat
+Bowled him
+Clean bowled
+Caught behind
+LBW
+Leg before wicket
+Run out
+Stumped
+Duck
+Golden duck
+Century
+Ton
+Half century
+Fifty up
+Four
+Boundary
+Six
+Maximum
+Over the rope
+Into the stands
+Out of the ground
+Maiden over
+Hat trick ball
+No ball
+Wide ball
+Free hit
+Yorker
+Bouncer
+Googly
+Doosra
+Leg spin
+Off spin
+Cover drive
+Pull shot
+Hook shot for six
+Sweep
+Reverse sweep
+Helicopter shot
+Switch hit
+Dilscoop
+Edge
+Thick edge
+Outside edge
+Dropped catch
+Dropped him
+Spilled
+Butterfingers
+Lost in the lights
+Lost in the sun
+Hands of stone
+Soft hands
+Great hands
+Sure hands
+One handed catch
+Circus catch
+Toe drag
+Spectacular grab
+Snag
+Hauls it in
+Reels it in
+Brings it down
+Pulls it down
+Rises up
+Skies for it
+High pointed
+Over the top
+Jab
+Cross
+Uppercut
+Hook
+Combination
+Flurry
+Counterpunch
+Body shot
+Haymaker
+Knockdown
+Standing eight count
+Down for the count
+Eight nine ten
+He's out
+Saved by the bell
+Ding ding
+Bell rings
+Round two
+Final round
+Championship rounds
+Split decision
+Unanimous decision
+Majority decision
+Technical knockout
+TKO
+Submission
+Tap out
+Taps
+Armbar
+Triangle choke
+Ground and pound
+Takedown
+Slam
+Suplex
+Body slam
+Pin
+One two three
+Three count
+Kick out
+Kicked out at two
+Finisher
+Steel chair
+Bah gawd
+By god that man has a family
+As god as my witness he is broken in half
+Here comes the money
+Ref bump
+Cheap shot
+Low blow
+Below the belt
+Headbutt
+Clinch
+Break
+Stop the fight
+The referee waves it off
+The referee stops it
+Corner throws in the towel
+Throw in the towel
+Ladies and gentlemen
+Let's get ready to rumble
+It's time
+In this corner
+Weighing in at
+The challenger
+And still
+And new
+Undisputed
+Pound for pound
+Float like a butterfly
+Rope a dope

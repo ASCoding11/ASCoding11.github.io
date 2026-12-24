@@ -54,3 +54,619 @@ Flounder
 Flat Stanley
 Crepe
 Plateau
+
+[add]
+Sheet of paper
+Notebook page
+Page
+Leaflet
+Brochure
+Pamphlet
+Magazine page
+Comic strip
+Business card
+Greeting card
+Valentine
+Invitation
+Wedding invitation
+Gift tag
+Price tag
+Bar code
+QR code
+Paper plate
+Paper napkin
+Napkin
+Doily
+Coffee filter
+Tea bag
+Paper bag (folded)|flattened paper bag
+Flattened can
+Pressed penny
+Medal
+Token
+Washer
+Bottle cap
+Button (sewing)
+Guitar pick
+Pick
+Domino
+Mahjong tile
+Scrabble tile
+Tarot card
+Uno card
+Pokemon card
+Baseball card
+Polaroid
+Negative|film negative
+Slide (photo)
+Microscope slide
+Petri dish
+Glass slide
+Mirror tile
+Ceiling tile
+Floor tile
+Bathroom tile
+Linoleum
+Vinyl flooring
+Laminate flooring
+Hardwood floor
+Carpet
+Yoga mat
+Exercise mat
+Gym mat
+Mouse mat
+Table runner
+Cookie sheet
+Sheet pan
+Pizza pan
+Pizza stone
+Tortilla press
+Comal
+Crepe pan
+Flat iron
+Hair straightener
+Straight hair
+Spatula blade
+Butter knife
+Cleaver blade
+Knife blade
+Razor blade
+Saw blade
+Scraper
+Ice scraper
+Putty knife
+Trowel
+Dustpan
+Snow shovel blade
+Shovel blade
+Oar blade
+Paddle blade
+Ping pong paddle
+Cricket bat
+Mat
+Bath towel
+Washcloth
+Handkerchief
+Bandana
+Scarf
+Quilt
+Bedspread
+Duvet
+Fitted sheet
+Flat sheet
+Pillowcase
+Tortilla chip
+Potato chip
+Pringle
+Wafer
+Communion wafer
+Rice cake
+Rice paper roll wrapper|spring roll wrapper
+Wonton wrapper
+Dumpling wrapper
+Egg roll wrapper
+Phyllo dough|filo
+Puff pastry sheet
+Pie crust
+Pizza dough
+Flatbread pizza
+Focaccia
+Chapati
+Roti
+Paratha
+Dosa
+Injera
+Arepa
+Pupusa
+Lavash
+Matzo|matza
+Crispbread
+Knackebrod
+Hardtack
+Oatcake
+Shortbread
+Sugar cookie
+Gingerbread man
+Wafer cookie
+Thin mints
+Blini
+Pikelet
+Flapjack
+Waffle
+Hash brown patty
+Burger patty
+Smashed burger
+Cutlet
+Schnitzel
+Chicken breast pounded flat|pounded chicken
+Escalope
+Carpaccio
+Prosciutto slice
+Salami slice
+Pepperoni
+Bologna
+Jerky
+Fruit leather
+Nori sheet
+Chocolate square
+Chocolate wafer
+Thin crust pizza
+Flat noodles
+Fettuccine
+Lasagna sheet
+Pappardelle
+Rice noodles
+Flat soda|flat drink
+Flat beer
+Flat champagne
+Flat tire
+Flat ball
+Flat basketball
+Flat football
+Flatbread cracker
+Flat cap
+Beret
+Mortarboard
+Sombrero brim
+Sole of a shoe
+Insole
+Ballet slipper
+Moccasin
+Flat shoes
+Loafers
+Flatfoot|flat feet
+Palm of the hand|palm
+Fingernail
+Toenail
+Shoulder blade
+Nose of a pug
+Flat face cat|Persian cat face
+Stingray
+Eagle ray
+Manta
+Torpedo ray
+Guitarfish
+Plaice
+Sole (fish)|Dover sole
+Turbot
+Brill
+Dab
+Tongue sole
+Flathead (fish)|flathead
+Angel shark
+Wobbegong
+Flat-tailed gecko
+Pancake batfish
+Flat lizard
+Tapeworm
+Planarian
+Flat bug
+Bed bug
+Tick
+Sand dollar shell
+Scallop shell
+Leaf insect
+Leaves
+Lettuce leaf
+Lily pad leaf|water lily
+Cabbage leaf
+Banana leaf
+Palm frond
+Fern frond
+Seaweed
+Kelp blade
+Lichen
+Moss mat
+Pressed leaf
+Petal
+Flat bean|runner bean
+Snow pea
+Peapod
+Pumpkin seed
+Sunflower seed
+Almond sliver|sliced almonds
+Corn flake
+Cornflakes
+Oat flake|rolled oats
+Bran flakes
+Snowflake
+Flake
+Fish flakes
+Chip
+Wood chip
+Shaving
+Wood veneer
+Veneer
+Particle board
+Chipboard
+MDF
+Fiberboard
+Pegboard
+Corkboard
+Foam board
+Poster board sheet
+Matboard
+Clay tablet
+Stone tablet
+Tablet
+Slate tablet
+Ten Commandments tablets
+Tombstone|gravestone
+Headstone
+Plaque (wall)|wall plaque
+Nameplate
+Sign
+Signpost
+Street plate
+Manhole cover
+Drain cover
+Grate
+Grille
+Hatch cover
+Trapdoor
+Lid of a box
+Jar lid
+Pot lid
+Coaster set
+Trivet
+Hot pad|pot holder
+Oven tray
+Oven rack
+Grill grate
+Cooling rack
+Shelf board
+Bookshelf
+Cabinet door
+Drawer bottom
+Tabletop
+Coffee table
+Dining table
+Picnic table top
+Workbench
+Countertop granite|granite slab
+Marble slab
+Slab
+Paving stone|paver
+Concrete slab
+Foundation
+Floorboard
+Plank
+Board (wood)|wood board
+Shingle
+Roof tile
+Flat roof
+Terrace
+Balcony floor
+Rooftop
+Helipad
+Airport tarmac|tarmac
+Highway
+Street
+Freeway
+Interstate
+Bike path
+Racetrack
+Drag strip
+Salt pan
+Bonneville Salt Flats
+Salar de Uyuni
+Mudflat
+Tidal flat
+Flood plain|floodplain
+Pampas
+Steppe
+Savanna
+Great Plains
+Llanos
+Outback
+Nullarbor Plain
+Kansas wheat field
+Texas Panhandle
+Saskatchewan
+Manitoba
+Denmark
+Belgium
+Holland
+Bangladesh
+Maldives
+Qatar
+Lake surface
+Still water
+Calm sea
+Mill pond|millpond
+Sea level
+Ice sheet
+Ice floe
+Ice shelf
+Frozen pond
+Rink
+Hockey rink
+Curling sheet
+Bowling lane
+Bowling alley
+Shuffleboard table
+Billiard table
+Snooker table
+Card table
+Poker table
+Craps table
+Chess board
+Checkerboard
+Go board
+Backgammon board
+Monopoly board
+Scrabble board
+Dartboard
+Target
+Mousepad
+Laptop
+Tablet computer
+Smartphone
+Kindle
+E-reader
+Flat-screen TV|flatscreen
+Flat panel display
+LCD screen
+Touchscreen
+Solar panel
+Mirror glass
+Pane of glass
+Sheet glass
+Plexiglass sheet
+Plastic sheet
+Cling film|plastic wrap
+Foil sheet
+Tin foil
+Cardstock
+Felt sheet
+Fabric swatch
+Patch
+Iron-on patch
+Badge
+Pin badge
+Sticker sheet
+Temporary tattoo
+Tattoo
+Stamp (postage)|postage stamp
+Postcard stamp
+Banknote
+Euro note
+Check|cheque
+Bank statement
+Passport page
+Boarding pass
+Driver's license
+Library card
+Bus pass
+Key card
+Hotel key card
+Membership card
+Loyalty card
+Debit card
+Dog tag
+Name badge
+Paper snowflake
+Cut-out
+Silhouette
+Shadow puppet
+Stencil
+Template
+Sewing pattern
+Blueprint
+Floor plan
+Diagram
+Chart
+Graph
+Spreadsheet
+Document
+PDF
+Screenshot
+Image
+Flat design
+Flat icon
+2D drawing
+Drawing
+Sketch
+Doodle
+Coloring page
+Watercolor
+Print
+Etching
+Woodcut
+Lithograph
+Map of the world
+Atlas page
+Mercator map
+Road map
+Treasure map
+Flat Earth map
+Musical flat|flat note|flat sign
+E flat
+A flat
+D flat
+G flat
+Flat line|flatline
+Flat tone
+Monotone voice
+Flat affect
+Flat rate
+Flat fee
+Flat tax
+Flat (apartment)
+Studio flat
+Flat lay
+Flat white
+Flatbread sandwich
+Flat iron steak
+Flank steak
+Skirt steak
+Flat pack furniture|flat pack
+IKEA box
+Flatbed
+Flatbed trailer
+Flatcar
+Flatbed scanner
+Flatboat
+Barge deck
+Pontoon
+Aircraft carrier deck
+Flight deck
+Ship deck
+Dock
+Pier
+Boardwalk
+Raft (inflatable)|pool raft
+Air mattress
+Pool float
+Surf mat
+Kickboard
+Bodyboard
+Paddleboard|SUP
+Wakeboard
+Kiteboard
+Sled (toboggan)|toboggan
+Snow saucer
+Sledge
+Ice skate blade
+Water ski
+Skateboard
+Longboard
+Scooter deck
+Pallet
+Skid
+Dolly
+Hand truck plate
+Forklift fork
+Platform
+Stage floor
+Dance studio floor
+Gym floor
+Basketball floor
+Volleyball court
+Badminton court
+Squash court
+Racquetball court
+Pickleball court
+Netball court
+Soccer pitch|pitch
+Cricket pitch
+Baseball diamond
+Infield
+Putting green
+Golf green
+Fairway
+Bowling green
+Croquet lawn
+Lawn
+Meadow
+Pasture
+Paddock
+Parade ground
+Plaza
+Town square
+Courtyard
+Parking garage level
+Runway strip
+Landing strip
+Airstrip
+Treadmill belt
+Conveyor belt
+Escalator step
+Moving walkway
+Elevator floor
+Step
+Stair tread
+Landing
+Ledge
+Windowsill
+Mantelpiece
+Shelf (rock)|rock shelf
+Plateau top
+Butte top
+Table Mountain
+Tepui
+Mesa top
+Flatiron
+Flatiron Building
+Pancake rocks
+Flat stone
+Shale
+Slate tile
+Mica
+Paper-thin slice
+Cucumber slice
+Tomato slice
+Apple chip
+Banana chip
+Lunchmeat
+Sliced bread
+Melba toast
+Cracker bread
+Saltine
+Ritz cracker
+Water cracker
+Triscuit
+Wheat Thin
+Pita chip
+Pizza slice
+Flat pretzel
+Pretzel crisps
+Pressed sandwich
+Panini
+Grilled cheese
+Tortilla wrap|wrap
+Tostada
+Flat cake
+Sheet cake
+Cake layer
+Brownie
+Bar cookie
+Toffee
+Brittle
+Peanut brittle
+Bark (chocolate)|chocolate bark
+Lollipop (flat)|flat lollipop
+Gum stick
+Fruit by the Foot
+Sour belt
+Plate glass
+Platter tray
+Serving tray
+Cafeteria tray
+Lunch tray
+TV tray
+Breakfast tray
+Bed tray
+Baking stone
+Griddle pan
+Hot plate
+Induction cooktop
+Stovetop
+Ceramic hob
+Flat cooktop
+Iron plate|ironing plate
+Sandwich press
+Panini press
+Flat grill
+Teppan
+Plancha

@@ -40,3 +40,235 @@ Dalmatian pelican
 Great bustard
 Terror bird
 Southern ground hornbill
+
+[add]
+Emperor penguin
+Gentoo penguin
+Andean condor
+California condor
+Bald eagle
+Eastern imperial eagle
+Black and chestnut eagle
+New Guinea harpy eagle
+Blakiston's fish owl|blakistons fish owl
+Powerful owl
+Ural owl
+Great blue heron
+White bellied heron
+Imperial heron
+Cocoi heron
+Purple heron
+Great billed heron
+Black headed heron
+Giant ibis
+Great hornbill
+Rhinoceros hornbill
+Helmeted hornbill
+Wreathed hornbill
+Wandering albatross
+Royal albatross
+American white pelican
+Toulouse goose
+Embden goose
+African goose
+Chinese goose
+Sebastopol goose
+American Buff goose
+Broad breasted white turkey
+Bronze turkey|broad breasted bronze
+Bourbon Red turkey
+Narragansett turkey
+Royal Palm turkey
+Black Spanish turkey
+Cochin chicken
+Orpington chicken
+Malay chicken
+Langshan chicken
+Cornish cross chicken
+Dong Tao chicken
+Shamo chicken
+Somali ostrich
+Common ostrich
+Masai ostrich
+North African ostrich
+Arabian ostrich
+Puna rhea
+Lesser rhea
+Tasmanian emu
+King Island emu
+Kangaroo Island emu
+Kakapo
+Green winged macaw
+Scarlet macaw
+Blue and gold macaw|blue and yellow macaw
+Great green macaw
+Military macaw
+Lear's macaw|lears macaw
+Palm cockatoo
+Red tailed black cockatoo
+Toco toucan
+Crested argus
+Reeves's pheasant|reeves pheasant
+Western capercaillie
+Black billed capercaillie
+American flamingo
+Caribbean flamingo
+Flightless cormorant
+Great cormorant
+Northern gannet
+Cape gannet
+Magnificent frigatebird
+Great frigatebird
+Great black backed gull
+Yellow billed loon
+Common loon
+Southern screamer
+Horned screamer
+Thick billed raven
+Brolga
+Eurasian crane
+Grey crowned crane
+White necked crane
+Manchurian crane
+European white stork
+Woolly necked stork
+Phorusrhacos
+Kelenken
+Titanis
+Diatryma
+Genyornis
+Aepyornis
+Vorombe
+Dinornis
+Bullockornis
+Sylviornis
+Brontornis
+Paraphysornis
+Andalgalornis
+Osteodontornis
+Dasornis
+Gargantuavis
+Kumimanu
+Palaeeudyptes
+Anthropornis
+Icadyptes
+Pachystruthio
+Pachyornis
+Emeus
+Euryapteryx
+Anomalopteryx
+Megalapteryx
+Ilbandornis
+Mihirung
+Teratornis merriami
+Aiolornis
+Giant penguin
+Rodrigues solitaire
+Roc
+Thunderbird
+Giant eagle
+Gwaihir
+Kevin
+Muscovy duck
+Giant petrel|southern giant petrel
+Northern giant petrel
+Lammergeier
+Cape griffon
+Eurasian griffon
+Rüppell's griffon|ruppells griffon
+Monk vulture
+Great white heron
+Domestic goose
+Domestic turkey
+Ferruginous hawk
+Red tailed hawk
+Upland buzzard
+Long legged buzzard
+Rough legged buzzard
+Augur buzzard
+Jackal buzzard
+Galapagos hawk
+Great black hawk
+Harris's hawk|harris hawk
+Northern goshawk
+Red kite
+Saker falcon
+Crested caracara
+Striated caracara
+Mountain caracara
+Rock eagle owl
+Forest eagle owl
+Pel's fishing owl|pels fishing owl
+Rufous fishing owl
+Spectacled owl
+Magellanic horned owl
+Rufous owl
+Greater sooty owl
+Tiger heron
+Rufescent tiger heron
+Bare throated tiger heron
+Black casqued hornbill
+Yellow casqued hornbill
+Trumpeter hornbill
+Silvery cheeked hornbill
+Rufous hornbill
+Knobbed hornbill
+Wrinkled hornbill
+Plain pouched hornbill
+Malabar pied hornbill
+Sulu hornbill
+Great blue turaco
+Blue eared pheasant
+Brown eared pheasant
+White eared pheasant
+Greater sage grouse|sage grouse
+Great curassow
+Helmeted curassow
+Horned curassow
+Razor billed curassow
+Horned guan
+Crested guan
+Malleefowl
+Knob billed duck|comb duck
+Bean goose
+Common rhea
+Masked booby
+Australasian gannet
+Ascension frigatebird
+Christmas Island frigatebird
+Lesser frigatebird
+Royal penguin
+Yellow eyed penguin
+Superb lyrebird
+Albert's lyrebird|alberts lyrebird
+Victoria crowned pigeon
+Southern crowned pigeon
+Western crowned pigeon
+Great northern diver
+Hesperornis
+Spectacled cormorant
+Moa-nalo|moa nalo
+Cuban giant owl|ornimegalonyx
+Llallawavis
+Devincenzia
+Mullerornis
+Pelagornis sandersi
+Dinornis robustus
+Turkey buzzard
+White heron
+Great white egret
+Tibetan snowcock
+Himalayan snowcock
+Caucasian snowcock
+Eastern wild turkey
+Rio Grande turkey
+Merriam's turkey|merriams turkey
+Osceola turkey
+Gould's turkey|goulds turkey
+Eastern white pelican
+Wattled curassow
+Northern helmeted curassow
+Black curassow
+Bare faced curassow
+Red billed curassow
+Yellow knobbed curassow

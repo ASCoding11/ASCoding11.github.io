@@ -52,3 +52,650 @@ Maitre d'
 Reservation book
 Lobster tank
 Sneeze guard
+
+[add]
+Host stand
+Hostess stand
+Food runner
+Prep cook
+Head chef
+Executive chef
+Pastry chef
+Sommelier
+Barback
+Expo
+Expediter
+Diners
+Guests
+Regulars
+Patrons
+Crowd
+Toddlers
+Teenagers
+Grandparents
+Business lunch
+Anniversary dinner
+First date
+Wedding rehearsal dinner
+Private dining room
+Banquet room
+Dining room
+Dining area
+Party room
+Back room
+Main room
+Mezzanine
+Balcony
+Terrace
+Rooftop
+Garden
+Courtyard
+Window seat
+Corner table
+Bar counter
+Bar top
+Lounge
+Waiting bench
+Bench
+Banquette
+Round table
+Square table
+Long table
+Communal table
+Picnic table
+Two-top
+Four-top
+Table number
+Table tent
+Table card
+Table settings
+Place setting
+Cutlery
+Flatware
+Rolled silverware
+Plastic utensils
+Plastic forks
+Sporks
+Charger plate
+Dinner fork
+Dessert fork
+Dessert spoon
+Wine glass
+Water glass
+Champagne flute
+Martini glass
+Beer mug
+Pint glass
+Shot glass
+Highball glass
+Rocks glass
+Glassware
+Water pitcher
+Ice bucket
+Wine bucket
+Wine list
+Wine bottle
+Wine rack
+Wine cellar
+Corkscrew
+Cork
+Beer tap
+Draft beer
+Taps
+Liquor bottles
+Cocktail shaker
+Cocktail menu
+Drink menu
+Dessert menu
+Lunch menu
+Breakfast menu
+Brunch menu
+Happy hour menu
+Daily special
+Soup of the day
+Catch of the day
+Chef's special
+Prix fixe menu
+Tasting menu
+Menu board
+Chalkboard menu
+Digital menu
+QR code menu
+Laminated menu
+Menu holder
+Check presenter
+Check holder
+Gratuity
+Change
+Credit cards
+Debit card
+Cash
+Coins
+Point of sale
+POS system
+Register
+Ticket printer
+Order ticket
+Ticket rail
+Order window
+Pass
+Pickup window
+Kitchen window
+Swinging door
+Kitchen door
+Back door
+Loading dock
+Delivery truck
+Dumpster
+Grease trap
+Grease
+Fryer
+Fryer oil
+Flat top
+Charbroiler
+Broiler
+Salamander
+Convection oven
+Combi oven
+Wood-fired oven
+Brick oven
+Tandoor
+Smoker
+Rotisserie
+Steam table
+Bain-marie
+Hot box
+Warming tray
+Chafing dish
+Prep table
+Prep station
+Steel counter
+Stainless steel table
+Reach-in fridge
+Walk-in cooler
+Cooler
+Ice bin
+Ice scoop
+Soda gun
+Beverage dispenser
+Tea urn
+Coffee urn
+Iced tea dispenser
+Lemonade dispenser
+Hot water dispenser
+Juice dispenser
+Cereal dispenser
+Napkin dispenser
+Straw dispenser
+Cup dispenser
+Lid dispenser
+Ketchup dispenser
+Pump bottles
+Squeeze bottles
+Condiment caddy
+Condiment station
+Side dishes
+Side of fries
+Rolls
+Dinner rolls
+Garlic bread
+Biscuits
+Cornbread
+Croutons
+Saltines
+Croissants
+Bagels
+Muffins
+Pancakes
+Waffles
+French toast
+Omelet
+Eggs
+Bacon
+Sausage
+Hash browns
+Toast
+Grits
+Oatmeal
+Cereal
+Fruit cup
+Yogurt
+Smoothies
+Milkshakes
+Malts
+Floats
+Sundaes
+Pie
+Cake
+Cheesecake
+Brownies
+Cookies
+Tiramisu
+Creme brulee
+Gelato
+Sorbet
+Whipped cream
+Cherries
+Sprinkles
+Chocolate sauce
+Caramel sauce
+Lemonade
+Iced tea
+Hot chocolate
+Espresso
+Cappuccino
+Latte
+Wine
+Beer
+Cocktails
+Mocktails
+Shirley Temple
+Arnold Palmer
+Sparkling water
+Bottled water
+Tap water
+Ice water
+Refills
+Free refills
+Starters
+Entrees
+Main course
+Dessert course
+Amuse-bouche
+Hors d'oeuvres
+Bread and butter
+Olive oil
+Balsamic vinegar
+Dipping sauce
+Barbecue sauce
+Honey mustard
+Buffalo sauce
+Sriracha
+Tabasco
+Salsa
+Guacamole
+Sour cream
+Cheese
+Shredded cheese
+Lettuce
+Tomatoes
+Onions
+Pickles
+Relish
+Olives
+Lemon slices
+Lime wedges
+Garnish
+Parsley
+Mint leaves
+Spices
+Herbs
+Salt cellar
+Sugar caddy
+Sweetener
+Sweetener packets
+Honey packets
+Coffee creamer
+Coffee cups
+Coffee stirrers
+Stir sticks
+Cocktail napkins
+Paper napkins
+Cloth napkins
+Linen
+Table linen
+Kids placemats
+Coloring sheet
+Kids cups
+Stroller
+Baby changing table
+Changing station
+Men's room
+Ladies' room
+Hand dryer
+Paper towels
+Toilet paper
+Urinal
+Stalls
+Hand towels
+Employees only sign
+Staff room
+Break room
+Office
+Manager's office
+Safe
+Schedule
+Time clock
+Lockers
+Employee lockers
+Staff bathroom
+First aid kit
+Exit door
+Emergency lights
+Hood vent
+Background music
+Playlist
+TV screens
+Sports on TV
+Big screen
+Projector
+Stage
+Dance floor
+DJ
+Live band
+Singer
+Microphone
+Darts
+Dartboard
+Foosball table
+Video games
+Pinball machine
+Arcade
+Ball pit
+Play area
+Playground
+Kids corner
+Toys
+Balloons
+Party hats
+Decorations
+Christmas lights
+Christmas tree
+String lights
+Lanterns
+Sconces
+Pendant lights
+Dim lights
+Candlelight
+Tea lights
+Fresh flowers
+Bud vase
+Ferns
+Artwork
+Murals
+Framed photos
+Wallpaper
+Wood paneling
+Brick wall
+Exposed brick
+Hardwood floor
+Tile floor
+Floor mats
+Entrance
+Front door
+Vestibule
+Awning
+Sign out front
+Menu in the window
+Hours sign
+Welcome sign
+Please wait to be seated sign
+Seat yourself sign
+Help wanted sign
+Now hiring sign
+Credit cards accepted sign
+Allergy notice
+Calorie counts
+Nutrition information
+Gluten-free options
+Vegetarian options
+Vegan options
+Allergen menu
+Lobster
+Crab legs
+Oysters
+Shrimp
+Clams
+Mussels
+Calamari
+Wings
+Chicken wings
+Chicken tenders
+Chicken nuggets
+Mozzarella sticks
+Onion rings
+Nachos
+Quesadillas
+Burritos
+Enchiladas
+Sandwiches
+Wraps
+Hot dogs
+Ribs
+Pork chops
+Prime rib
+Meatloaf
+Mashed potatoes
+Baked potato
+Gravy
+Mac and cheese
+Coleslaw
+Baked beans
+Corn on the cob
+Green beans
+Broccoli
+Vegetables
+Rice
+Fried rice
+Noodles
+Ramen
+Pho
+Dumplings
+Spring rolls
+Egg rolls
+Curry
+Naan
+Kebabs
+Falafel
+Hummus
+Pita
+Gyros
+Lasagna
+Ravioli
+Risotto
+Pizza peel
+Pizza box
+Pizza slices
+Calzone
+Bento box
+Miso soup
+Edamame
+Wasabi
+Pickled ginger
+Sashimi
+Teriyaki
+Tempura
+Hibachi grill
+Teppanyaki grill
+Conveyor belt
+Robot server
+Ordering kiosk
+Self-order kiosk
+Self-serve station
+Tray return
+Compost bin
+Bus tub
+Bus cart
+Busing station
+Dish pit
+Dish machine
+Three-compartment sink
+Prep sink
+Hand-washing sink
+Mop sink
+Floor drain
+Rubber mats
+Non-slip shoes
+Hairnet
+Gloves
+Disposable gloves
+Chef's knife
+Cleaver
+Paring knife
+Boning knife
+Sharpening steel
+Mandolin slicer
+Meat slicer
+Deli slicer
+Scale
+Food scale
+Labels
+Date labels
+Food containers
+Deli containers
+Cambros
+Hotel pans
+Sheet pans
+Speed rack
+Dry storage
+Storeroom
+Ingredients
+Flour
+Produce
+Fresh vegetables
+Meat
+Food delivery
+Food orders
+Orders
+Order number
+Waitlist
+Wait time
+Reservation app
+OpenTable
+Phone orders
+Online orders
+Delivery bags
+Uber Eats bags
+DoorDash driver
+Delivery app tablet
+Pickup shelf
+Pickup counter
+Takeout counter
+Takeout menu
+Takeout containers
+Styrofoam boxes
+Foil containers
+Soup containers
+Cup holders
+Drink carriers
+Plastic lids
+Paper straws
+Bendy straws
+Wrapped straws
+Stirrers
+Toothpick dispenser
+Mint bowl
+Candy dish
+Lollipops
+Tab
+Split check
+Server book
+Server apron
+Wine key
+Lighter
+Matches
+Matchbook
+Oil lamps
+Salt lamps
+Smell of coffee
+Sizzling sounds
+Clinking glasses
+Chatter
+Laughter
+Noise
+Music playing
+Happy birthday song
+Birthday candles
+Sparkler
+Celebration
+Cheers
+Comment cards
+Suggestion box
+Survey card
+Loyalty card
+Punch card
+Coupons
+Gift certificate
+Gift card rack
+Merchandise
+T-shirts
+Hats
+Souvenir cups
+Retail shelf
+Bakery case
+Pastry case
+Display case
+Glass case
+Refrigerated case
+Cake display
+Deli counter
+Butcher counter
+Raw bar
+Oyster bar
+Seafood counter
+Waterfall
+Statue
+Taxidermy
+Antlers
+Old license plates
+Signed dollar bills
+Dollar bills on the wall
+Memorabilia
+Sports memorabilia
+Jerseys on the wall
+Pennants
+Old signs
+Vintage posters
+Records on the wall
+Guitars on the wall
+Mounted fish
+Ship wheel
+Fishing nets
+Life preserver
+Anchor
+Surfboards
+Tiki torches
+Tiki bar
+Palm trees
+Bamboo
+Sombreros
+Pinatas
+Paper lanterns
+Lucky cat
+Maneki-neko
+Buddha statue
+Koi pond
+Cash drawer
+Change drawer
+Coin tray
+Receipt printer
+Kitchen printer
+Kitchen display screen
+Bell at the pass
+Order up bell
+Service bell
+Call button
+Table buzzer
+Clipboard
+Seating chart
+Floor plan
+Server station
+Side station
+Coffee station
+Drink station
+Tea station
+Bread station
+Salad station
+Dessert station
+Carving station
+Omelet station
+Waffle station
+Pasta station
+Taco bar
+Nacho bar
+Sundae bar
+Hot bar
+Cold bar
+Toppings bar
+Chocolate fountain
+Ice sculpture

@@ -53,3 +53,608 @@ Cog railway
 Trans-Siberian Express
 Elevated train
 Shinkansen
+
+[add]
+High speed train|high speed rail
+ICE|intercity express
+AVE
+Frecciarossa
+Italo
+KTX
+CRH|china railway high speed
+Fuxing
+Thalys
+Talgo
+Pendolino
+Sapsan
+Vande Bharat Express
+Rajdhani Express
+Shatabdi Express
+Duronto Express
+Gatimaan Express
+Haramain High Speed Railway
+Al Boraq
+Whoosh
+Avlo
+Ouigo
+Javelin
+Doctor Yellow
+Hayabusa
+Nozomi
+Hikari
+Kodama
+Komachi
+Kagayaki
+N700
+0 Series Shinkansen
+500 Series Shinkansen
+E5 Series
+Romancecar
+Hello Kitty Shinkansen
+Yamanote Line
+Yurikamome
+Tokyo Monorail
+Enoden
+Moscow Metro
+Seoul Subway
+Beijing Subway
+Shanghai Metro
+Delhi Metro
+Mumbai local|mumbai suburban railway
+Madrid Metro
+U-Bahn|u bahn
+S-Bahn|s bahn
+Berlin U-Bahn
+Vienna U-Bahn
+Munich U-Bahn
+Stockholm Metro|tunnelbana
+Oslo Metro|t bane
+Copenhagen Metro
+Montreal Metro
+Toronto Subway|ttc subway
+Mexico City Metro
+Sao Paulo Metro
+Santiago Metro
+Buenos Aires Subte|subte
+Singapore MRT
+Taipei Metro
+BTS Skytrain
+Dubai Metro
+Cairo Metro
+Istanbul Metro
+Athens Metro
+Lisbon Metro
+Barcelona Metro
+Milan Metro
+Rome Metro
+Prague Metro
+Budapest Metro
+Glasgow Subway
+Tyne and Wear Metro
+Merseyrail
+Elizabeth line
+London Overground
+The Tube|tube
+RER
+Thameslink
+Vancouver SkyTrain
+CTrain
+O-Train|o train
+GO Transit
+UP Express
+MAX Light Rail
+Link light rail
+Valley Metro Rail
+DART light rail
+TRAX
+RTD light rail
+Metrorail
+Metromover
+SunRail
+Tri-Rail|tri rail
+MARC train
+Virginia Railway Express|vre
+PATCO
+Hudson Bergen Light Rail
+Metrolink
+LA Metro Rail
+Muni Metro
+VTA light rail
+San Diego Trolley
+Duquesne Incline
+Monongahela Incline
+Lookout Mountain Incline Railway
+Mount Washington Cog Railway
+Pikes Peak Cog Railway
+Grand Canyon Railway
+Napa Valley Wine Train
+Skunk Train
+Cass Scenic Railroad
+Strasburg Rail Road
+Great Smoky Mountains Railroad
+Cumbres and Toltec
+White Pass and Yukon Route
+Royal Gorge Route
+Jacobite steam train|jacobite
+Royal Scotsman
+Caledonian Sleeper
+Night Riviera
+Eastern and Oriental Express
+Maharajas Express
+Deccan Odyssey
+Golden Chariot
+Seven Stars in Kyushu
+Shiki-shima|shiki shima
+Twilight Express
+Sunrise Izumo
+Darjeeling Himalayan Railway
+Nilgiri Mountain Railway
+Kalka Shimla Railway
+Jungfraubahn
+Gornergrat Railway
+Pilatus Railway
+Rigi Railway
+Snowdon Mountain Railway
+Ffestiniog Railway
+Welsh Highland Railway
+Settle Carlisle Railway
+West Highland Line
+Bluebell Railway
+Puffing Billy
+Kuranda Scenic Railway
+The Overland
+Spirit of Queensland
+XPT
+TranzAlpine
+Northern Explorer
+Trans Mongolian Railway
+Baikal Amur Mainline
+Qinghai Tibet Railway
+Rovos Rail
+Madaraka Express
+Lunatic Express
+Hejaz Railway
+Burma Railway|death railway
+Hiram Bingham train
+Tren a las Nubes
+El Chepe
+Tequila Express
+Serra Verde Express
+20th Century Limited
+Broadway Limited
+Super Chief
+El Capitan
+Pioneer Zephyr
+Hiawatha
+Coast Daylight
+Crescent
+Silver Meteor
+Silver Star
+Capitol Limited
+Lake Shore Limited
+Cardinal
+Texas Eagle
+City of New Orleans
+Maple Leaf
+Adirondack
+Vermonter
+Downeaster
+Pacific Surfliner
+Amtrak Cascades
+Carolinian
+Piedmont
+Pennsylvanian
+Keystone Service
+Northeast Regional
+Wolverine
+Lincoln Service
+Missouri River Runner
+Heartland Flyer
+Capitol Corridor
+San Joaquins
+Palmetto
+The Canadian
+The Ocean
+Locomotion No 1
+Catch Me Who Can
+Best Friend of Charleston
+DeWitt Clinton
+Jupiter
+No 119
+The Texas
+Union Pacific 844
+Challenger locomotive
+American 4-4-0|4 4 0
+GG1
+EMD F7
+SD40
+ES44AC
+Genesis locomotive
+Siemens Charger
+Avelia Liberty
+Metroliner
+TurboTrain
+Aerotrain
+Budd RDC
+Silverliner
+City of Truro
+Tornado
+Evening Star
+Duchess of Hamilton
+Sir Nigel Gresley
+Green Arrow
+Royal Scot
+Deltic
+InterCity 125|hst
+Advanced Passenger Train|apt
+Azuma
+Edward the blue engine
+Henry the green engine
+Toby the tram engine
+Emily
+Duck the great western engine
+Oliver
+Bill and Ben
+Donald and Douglas
+Spencer
+Rosie
+Hiro
+Daisy
+Mavis
+Annie and Clarabel
+Lady
+Diesel 10
+Salty
+Arthur
+Murdoch
+Stepney
+Skarloey
+Rheneas
+Duncan
+Peter Sam
+Rusty
+Victor
+Stanley
+Hank
+Connor
+Caitlin
+Nia
+Kana
+Wilson
+Brewster
+Koko
+Ivor the Engine
+Tootle
+Darjeeling Limited
+Silver Streak
+Mugen Train
+Time train|jules verne train
+Unstoppable train
+Sea railway train
+Well car
+Centerbeam car
+Covered hopper
+Spine car
+Bulkhead flatcar
+Schnabel car
+Crane car
+Ballast car
+Jordan spreader
+Rotary snowplow
+Wedge plow
+Flanger
+Tamper
+Ballast regulator
+Track geometry car
+Idler car
+Buffer car
+Depressed center flatcar
+Stock car
+Poultry car
+Reefer|ice bunker reefer
+Express car
+Railway post office|rpo
+Combine car
+Sleeping car|sleeper car
+Couchette
+Roomette
+Bilevel car
+Gallery car
+Superliner
+Viewliner
+Amfleet
+Comet car
+Multilevel car
+Business car|private car
+Track motorcar
+Bobsled
+Luge
+Skeleton sled
+Slot car|scalextric
+Log flume
+Water coaster
+Mine train coaster
+Inverted coaster
+Flying coaster
+Wing coaster
+Launched coaster
+Hyper coaster
+Giga coaster
+Strata coaster
+Bobsled coaster
+Spinning coaster
+Shuttle coaster
+Boomerang coaster
+Family coaster
+Kingda Ka
+Top Thrill Dragster|top thrill 2
+Millennium Force
+Steel Vengeance
+Fury 325
+The Beast
+Coney Island Cyclone|cyclone
+Formula Rossa
+Batman The Ride
+Goliath
+Nitro
+El Toro
+Maverick
+Raging Bull
+Magnum XL-200|magnum xl 200
+Intimidator 305
+Twisted Colossus
+X2
+Velocicoaster
+Hagrids Magical Creatures Motorbike Adventure|hagrids
+Incredible Hulk coaster
+Expedition Everest
+Rock n Roller Coaster
+Tron Lightcycle Run
+Guardians of the Galaxy Cosmic Rewind
+Seven Dwarfs Mine Train
+Matterhorn Bobsleds
+Incredicoaster
+Iron Gwazi
+Phoenix coaster
+Thunderbolt
+Jack Rabbit
+Leap the Dips
+Nemesis
+Stealth
+The Smiler
+Pepsi Max Big One|big one
+Red Force
+Do-Dodonpa|dodonpa
+Takabisha
+Eejanaika
+Fujiyama
+Steel Dragon 2000
+Pantheon
+Banshee
+Diamondback
+Orion
+Gatekeeper
+Valravn
+Mystery Mine
+Gantry crane
+Overhead crane|bridge crane
+Camera dolly|dolly track
+Railway gun
+Stairlift|stair lift
+Sliding door
+Barn door
+Tank
+Bulldozer
+Snowcat
+Half track
+Crawler excavator
+Crawler crane
+Crawler transporter
+Tracked vehicle
+Caterpillar tractor
+Rail bus
+Tramway
+Light railway
+Metro
+Underground railway
+Rapid transit
+Elevated railway|el
+Commuter rail
+Regional rail
+Intercity train
+Mixed train
+Mail and passenger train
+Inspection trolley
+Rail trolley
+Hand pump car
+Pede car
+Rail mounted crane
+Rail tractor
+Shunter
+Shunting engine
+Yard engine
+Helper engine|pusher engine
+Banker
+Dragon coaster
+Kiddie train ride
+Guangzhou Metro
+Shenzhen Metro
+Hong Kong Tramways|ding ding
+Peak Tram
+Osaka Metro
+Nagoya Subway
+Kyoto Subway
+Sapporo Subway
+Fukuoka Subway
+Busan Metro
+Kolkata Metro
+Bangalore Metro|namma metro
+Chennai Metro
+Hyderabad Metro
+Kuala Lumpur LRT
+KL Monorail
+Jakarta MRT
+Manila LRT
+Hanoi Metro
+Ho Chi Minh City Metro
+Riyadh Metro
+Doha Metro
+Tehran Metro
+Baku Metro
+Tashkent Metro
+Kyiv Metro
+Saint Petersburg Metro
+Minsk Metro
+Warsaw Metro
+Bucharest Metro
+Sofia Metro
+Brussels Metro
+Amsterdam Metro
+Rotterdam Metro
+Lyon Metro
+Marseille Metro
+Lille Metro
+Toulouse Metro
+Rennes Metro
+Porto Metro
+Naples Metro
+Turin Metro
+Helsinki Metro
+Lausanne Metro
+Nuremberg U-Bahn
+Frankfurt U-Bahn
+Hamburg U-Bahn
+Bilbao Metro
+Valencia Metrovalencia
+Seville Metro
+Lima Metro
+Bogota TransMilenio
+Medellin Metro
+Caracas Metro
+Panama Metro
+Santo Domingo Metro
+Guadalajara light rail
+Monterrey Metrorrey
+Sydney Metro
+Sydney Trains
+Melbourne trams|melbourne tram
+Adelaide tram
+Gold Coast G Link
+Perth Transperth trains
+Auckland trains
+Wellington Cable Car
+Toronto streetcar
+Edmonton LRT
+Ottawa O Train
+Calgary CTrain
+Waterloo ION
+Montreal REM|rem
+Detroit People Mover
+QLine
+Cleveland RTA Rapid
+Pittsburgh T
+Baltimore Light Rail
+Norfolk Tide
+Charlotte Lynx
+Houston METRORail
+Austin CapMetro Rail
+Dallas DART
+Denver A Line
+Salt Lake FrontRunner
+Phoenix Valley Metro
+Tucson Sun Link
+El Paso streetcar
+Kansas City Streetcar
+St Louis MetroLink
+Minneapolis METRO Blue Line
+Milwaukee Hop
+Cincinnati Connector
+Atlanta Streetcar
+Tampa TECO Line Streetcar
+Memphis trolley
+Portland Streetcar
+Seattle Streetcar
+Seattle Center Monorail
+Las Vegas Monorail
+Jacksonville Skyway
+Miami Metromover
+Honolulu Skyline
+Newark AirTrain
+JFK AirTrain
+SFO AirTrain
+Morgantown PRT
+Roosevelt Island Tram
+Chattanooga Choo Choo
+Wabash Cannonball
+Orange Blossom Special
+Midnight Special
+Southern Crescent
+Royal Hudson
+Royal Canadian Pacific
+Trans Europ Express
+Rheingold
+Mistral
+Settebello
+Glacier Pacific
+Golden Pass Express
+Bernina Railway
+Rhaetian Railway
+Harz Narrow Gauge Railway|brocken railway
+Schwebebahn|wuppertal suspension railway
+Zugspitze Railway
+Douro Line
+Tren de Soller
+Al Andalus train
+Transcantabrico
+Venice Simplon Orient Express
+British Pullman
+Northern Belle
+Belmond Andean Explorer
+Golden Eagle Trans Siberian
+Danube Express
+Ghan Expedition
+Great Southern
+Rocky Mountaineer Rainforest to Gold Rush
+Shinkansen N700S
+Maglev Shanghai|shanghai maglev
+Chuo Shinkansen|scmaglev
+Linimo
+Transrapid
+Aerotrain France
+Hovertrain RTV 31
+Brighton Volks Electric Railway
+Snaefell Mountain Railway
+Isle of Man Steam Railway
+Manx Electric Railway
+Talyllyn Railway
+Vale of Rheidol Railway
+Bure Valley Railway
+North Yorkshire Moors Railway
+Severn Valley Railway
+Keighley and Worth Valley Railway
+Watercress Line
+Great Central Railway
+Swanage Railway
+Strathspey Railway
+Durango train
+Sugar Express
+Wine train
+Beer train
+Ski train
+Coal drag
+Doodlebug
+Galloping Goose
+Budd car
+Interurban trolley
+Electric multiple unit|emu
+Diesel multiple unit|dmu
+Multiple unit
+Power car
+Control car|cab car
+Bi mode train
+Battery electric train
+Tram engine
+Fireless locomotive
+Crane locomotive
+Steam crane
+Breakdown crane

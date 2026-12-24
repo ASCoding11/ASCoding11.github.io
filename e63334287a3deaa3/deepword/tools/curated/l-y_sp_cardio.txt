@@ -43,3 +43,265 @@ cross-country skiing
 ladder drills
 fartlek
 assault bike
+
+[add]
+Jogging|jog|go for a jog
+Interval running|run intervals
+Tempo run
+Hill repeats
+Long run
+Bleacher runs|stadium stairs|stadium runs
+Step-ups|step ups
+Double unders
+Star jumps
+Seal jacks
+Cross jacks
+Squat thrusts
+Sprawls
+Inchworms
+Broad jumps
+Lateral jumps|lateral hops
+Line hops
+Ski hops
+Pop squats
+Plyometrics|plyo
+Cone drills
+Carioca|grapevine drill
+A-skips|a skips
+Bounding
+Power skips
+Speed bag
+Kickboxing
+Cardio kickboxing
+Tae Bo
+MMA|mixed martial arts
+Capoeira
+Brazilian jiu-jitsu|bjj|jiu jitsu
+Fencing
+Kendo
+Kung fu
+Krav Maga
+Aikido
+Hapkido
+Wing Chun
+Sambo
+Sumo
+Power yoga|vinyasa yoga
+Peloton
+SoulCycle
+Orangetheory|orange theory
+F45
+Boot camp|bootcamp class
+Body Combat|bodycombat
+Body Attack|bodyattack
+Insanity workout|insanity
+P90X
+Couch to 5K|c25k
+Ring Fit Adventure|ring fit
+Beat Saber
+Dance Dance Revolution|ddr
+Wii Fit
+Supernatural VR|vr fitness
+Fitness Boxing
+Walking the dog|dog walking|walk the dog
+Backpacking
+Nordic walking
+Incline walking|12-3-30|12 3 30
+Walking pad
+Mall walking
+Stroller jogging|jogging stroller
+Snowboarding
+Downhill skiing|skiing
+Roller skating
+Skateboarding
+Scootering|kick scooter
+BMX
+Mountain biking
+Gravel biking
+Pogo stick
+Hopscotch
+Rebounding|mini trampoline
+Treading water
+Snorkeling
+Bodyboarding|boogie boarding
+Dragon boat racing|dragon boating
+Whitewater rafting|rafting
+Water skiing
+Wakeboarding
+Cleaning the house|house cleaning
+Scrubbing floors
+Mopping
+Carrying groceries
+Gardening
+Digging
+Chopping wood|splitting wood
+Moving furniture
+Washing the car
+Kickball
+Four square
+Freeze tag
+Sharks and minnows
+Red rover
+Monkey bars
+Bike commuting|biking to work|biking to school
+Walking to school|walking to work
+Running for the bus
+Club dancing|dancing at a party
+Line dancing
+Salsa dancing|salsa
+Hip hop dance|hip hop dancing
+Ballet
+Tap dance|tap dancing
+Swing dancing
+Square dancing
+Irish dance|irish dancing
+Breakdancing|breaking
+Belly dancing
+Bollywood dance|bollywood dancing
+Krumping
+Pound fitness|pound
+Clogging
+Polka
+Sweatin' to the Oldies|sweatin to the oldies
+Prancercise
+TikTok dances|tiktok dance
+Jacob's Ladder|jacobs ladder machine
+VersaClimber
+Curved treadmill
+Recumbent bike
+Upright bike
+Sled pull
+Farmer's carry|farmers carry|farmers walk
+Medicine ball slams|ball slams
+Wall balls
+Thrusters
+Man makers
+Devil press
+Kettlebell snatch
+Tire flips|tire flipping
+Sledgehammer swings
+Crab walk
+Duck walk
+Walking lunges
+EMOM
+AMRAP
+Steady state cardio|liss
+Zone 2 training|zone 2
+Fasted cardio
+Interval training
+Pyramid intervals
+Cooper test
+Pacer test
+Turkey trot
+Spartan race
+Tough Mudder
+Charity walk
+Table tennis|ping pong
+Padel
+Baseball
+Softball
+Cricket
+Disc golf
+Frisbee
+Spikeball|roundnet
+Beach volleyball
+Sepak takraw
+Jai alai
+Horseback riding
+Geocaching
+Bouldering
+Climbing wall|indoor climbing
+Mountaineering
+Caving|spelunking
+Ski touring|skinning
+Flutter kicks
+Running in place|jogging in place
+Marching in place
+Kickboard drills
+Stair climbing|climbing stairs
+Jumping on a pogo stick
+Sprint swim
+Lap walking
+Chasing your dog
+Hitting a punching bag
+Racing your friends
+Playing tag at recess
+Walking meetings
+Pickup basketball
+Sunday league soccer
+Morning run
+Evening walk
+Treadmill incline
+Hill walking
+Fell walking
+Trekking
+Power hiking
+Butterfly stroke|swimming butterfly
+Breaststroke
+Backstroke
+Sidestroke
+Water walking|walking in the pool
+Criss-cross jump rope|jump rope crossovers
+Boxer skip
+Gassers
+Bike sprints
+Spin intervals
+Hill climbing on a bike|uphill cycling
+Beach running|running on sand
+Barefoot running
+Skijoring
+Dog sledding|mushing
+Broomball
+Ringette
+Bandy
+Telemark skiing
+Backcountry skiing
+Moguls|mogul skiing
+Snowkiting
+Cardio barre|barre
+Bokwa
+Piloxing
+Turbo Kick
+Body Step|bodystep
+Body Jam|bodyjam
+Sh'Bam|shbam
+RPM class|les mills rpm
+Aqua fit|aquafit
+Masala Bhangra
+Bhangra
+Hula dancing|hula
+Samba
+Flamenco
+Cha-cha|cha cha
+Jive
+Quickstep
+Lindy hop
+Charleston
+Cumbia
+Bachata
+Merengue
+Reggaeton dance
+K-pop dance|kpop dance
+Stepping|step dance
+Highland dance|highland dancing
+Contemporary dance
+Jazz dance
+Trampoline park
+Lateral bounds
+Fast feet|quick feet drill
+Sled drags
+Weighted vest walk|weighted vest walking
+Speed rope
+Peak bagging
+Rowing intervals
+Treadmill intervals
+Sprint-walk intervals|run walk intervals
+Galloway method|run walk run
+Hill bounding
+Agility drills
+Footwork drills
+Defensive slides
+Tennis drills
+Swim sprints
+Kayak sprints
+Canoe paddling
