@@ -102,7 +102,11 @@
     'silvermirror: stucco | #9fa6aa | #c9d2d7 #bec7cc #d4dde2 #b3bcc1 | #9aa3a8 #8f989d | 0 | .2 | .8 | .50',
     'bluemirror: stucco | #6d7f8d | #85a9c6 #7a9ebb #90b4d1 #6f93b0 | #5a7c97 #64869f | 0 | .2 | .8 | .42',
     'goldglass: stucco | #7a6338 | #c9a558 #be9a4d #d4b063 #b38f42 | #8a6d35 #957840 | 0 | .3 | .8 | .45',
-    'copperglass: stucco | #7a5140 | #b98a6c #ae7f61 #c49577 #a37456 | #5f3f32 #6a4a3d | 0 | .4 | .6 | .38'
+    'copperglass: stucco | #7a5140 | #b98a6c #ae7f61 #c49577 #a37456 | #5f3f32 #6a4a3d | 0 | .4 | .6 | .38',
+    // ---- the brick of the big housing estates, bricks of several colours mixed, patches of newer ones (after street photographs of 2019 to 2024)
+    'estatered: brickmix | #98756a | #c4b79e #cfc8ba #b9ab90 #84645a | #dedfda #c9cac6 #2b2f30 #26292c | 0 | .9 | 0',
+    'estatetan: brickmix | #b08e72 | #cfc4ad #d5ccb8 #c4b79e #b9ab90 | #2b2f30 #3a3630 #26292c #dedfda | 0 | .9 | 0',
+    'estatebrown: brickmix | #7d685a | #b9ab90 #a99b82 #c4b79e #8a7560 | #26231f #2b2f30 #302a26 #c9cac6 | 0 | .9 | 0'
   ];
   W.id = {}; W.list = W.MAT.map(function (t, i) {
     var q = t.split('|').map(function (s) { return s.trim(); }), a = q[0].split(':'), col = function (s) { return s.split(' '); }, j = q[4] === '0' ? [0, 0] : q[4].split('x').map(Number); W.id[a[0].trim()] = i;
