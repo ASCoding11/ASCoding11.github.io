@@ -155,6 +155,7 @@ body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transpar
 @media (max-width:740px){body:has(.hero) .nav{gap:0}body:has(.hero) .topbar .nav{margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
 body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:8px;color:var(--ink)}
 body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px}
+@media (pointer:coarse){body:has(.hero) footer a{display:inline-block;padding:13px 2px}}   /* tall enough to tap (as in pages.css) */
 
 .hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
 .hm-btn:hover{border-color:var(--ink-3)}
@@ -602,7 +603,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   <div class="br-door rise">
     <div>
       <h2>Games</h2>
-      <p>Looking for the games? They're through here. Or <a href="play/">browse all 43 games</a> with how to play, controls and tips for each.</p>
+      <p>Looking for the games? They're through here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
     </div>
     <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
   </div>
