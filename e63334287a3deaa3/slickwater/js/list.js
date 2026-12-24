@@ -248,6 +248,7 @@
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
       city/landmarks/lowereastwestnew
+      city/parks/highlinefree
       city/landmarks/lowereastnew
       city/landmarks/lowereaststoopsdata
       city/landmarks/lowereaststoops
