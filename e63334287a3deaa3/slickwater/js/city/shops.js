@@ -297,14 +297,20 @@
     }
     if (shed) return;
     // ---- the floors above: trades one flight up, and in Koreatown and Chinatown signs up the whole front
-    var fl = Math.max(0, Math.floor((f.H - f.gh - 0.6) / fh)), list = f.ups.map(function (k) { return S.head().kinds[k]; }), m; if (kt) for (i = list.length; i < Math.min(fl, 4); i++) if (r(40 + i) < 0.85) list.push(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic'][Math.floor(r(50 + i) * 6)]);
+    var fl = Math.max(0, Math.floor((f.H - f.gh - 0.6) / fh)), kc = kt ? Math.max(1, Math.round(f.L / 7)) : 1, list = f.ups.map(function (k) { return S.head().kinds[k]; }), m; if (kt) for (i = list.length; i < Math.min(fl, 4); i++) if (r(40 + i) < 0.85) list.push(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic'][Math.floor(r(50 + i) * 6)]);
     for (i = 0; i < list.length && i < fl; i++) {
       var s2 = upstairs(list[i], area, r(60 + i)); if (!s2) continue; var w2 = S.head().signs[s2.s][3] / 512, mw = Math.min(f.L * (esc ? 0.34 : 0.62), 7), h2 = Math.min(kt ? 0.72 : 0.56, mw / (8 * w2 + 0.6)), ww = h2 * 8 * w2 + 0.4; if (h2 < 0.2) continue;
       sign(esc ? (r(70 + i) < 0.5 ? ww / 2 + 0.3 : f.L - ww / 2 - 0.3) : f.L / 2, 0.02, f.gh + i * fh + 0.02, ww, h2 * 1.12, 0.34, 0, line(s2, h2), [s2.ground, s2.ink, s2.second], s2.hours);
     }
+    // (Koreatown's wide houses: a trade behind every few windows, floor over floor, each with its board)
+    if (kc > 1) for (var kf = 0; kf < Math.min(fl, 4); kf++) for (i = 0; i < kc; i++) {
+      var kq = 200 + kf * 20 + i, kw = f.L / kc, ku = (i + 0.5) * kw, s3; if (Math.abs(ku - f.L / 2) < 4 && kf < list.length && !esc || r(kq) > 0.86 - kf * 0.13 || esc && Math.abs(ku - f.L / 2) < 2.5) continue;
+      s3 = upstairs(['korean', 'hair', 'karaoke', 'spa', 'korean', 'clinic', 'nails', 'korean'][Math.floor(r(kq + 100) * 8)], area, r(kq + 200)); if (!s3) continue;
+      var w3 = S.head().signs[s3.s][3] / 512, h4 = Math.min(0.66, (kw - 0.7) / (8 * w3 + 0.6)); if (h4 > 0.2) sign(ku, 0.02, f.gh + kf * fh + 0.02, h4 * 8 * w3 + 0.4, h4 * 1.12, 0.3, 0, line(s3, h4), [s3.ground, s3.ink, s3.second], s3.hours);
+    }
     var word = !china && WORDS[area];   // elsewhere in the loud streets one word, a trade that is really there: BAR, PIZZA, DIAMONDS
     if ((china || kt || area === 'can' || area === 'bow' || word) && f.L > 4 && fl > 1) {
-      var tl = TALL.filter(function (t) { return t.areas.indexOf(china ? 'ct' : word ? '*' : area) >= 0; }); [0.32, f.L - 0.32].forEach(function (u, side) {
+      var tl = TALL.filter(function (t) { return t.areas.indexOf(china ? 'ct' : word ? '*' : area) >= 0; }); [0.32, f.L - 0.32].concat(kc > 2 ? Array.apply(null, { length: kc - 1 }).map(function (z, j) { return (j + 1) * f.L / kc; }) : []).forEach(function (u, side) {
         if (!tl.length || r(80 + side) > (word ? word : kt ? 0.6 : china ? 0.5 : 0.3) || used.some(function (e) { return Math.abs(e - u) < 1.6; }) || !clear(Math.max(0.4, Math.min(f.L - 0.4, u)), 1.3, 0.2)) return;
         var kn = f.shops.map(function (s) { return ALIAS[s.K.name] || s.K.name; }), own = tl.filter(function (t) { return t.kinds.some(function (k) { return kn.indexOf(k) >= 0; }); }), a = own.length ? own : tl; if (word && (!own.length || esc)) return; var t2 = a[Math.floor(r(82 + side) * a.length)], h3 = 0.62 + r(84 + side) * 0.3, len = t2.w / 512 * 8 + 0.35; h3 = Math.min(h3, (f.H - up - 0.8) / len); if (h3 < 0.35) return; m = Math.floor(r(86 + side) * 2) * fh * 0.5; if (up + m + len * h3 > f.H - 0.6) m = 0;
         sign(u, 0.14 + h3 * 0.56, up + m, h3 * 1.12, len * h3, 0.2, 1, upright(t2.i, t2.style, h3, 5), [t2.c[0], t2.c[1], t2.c[2] || t2.c[1]], [8, 26], PI / 2);

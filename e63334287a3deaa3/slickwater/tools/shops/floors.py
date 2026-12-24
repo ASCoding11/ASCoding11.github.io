@@ -66,6 +66,9 @@ for a in sys.argv[1:]:
         out.append([round(L[0] + nx * o, 2), round(L[1] + nz * o, 2), round(R[0] + nx * o, 2), round(R[1] + nz * o, 2), round(min(4.6, max(3.6, LOW.get(f['lm'], f['gh']))), 1), round(f['H'])])
 out += HAND
 # the floors made before stay: undrawn.py lists only what has none yet (start with an empty floors.json to make them all again)
+# looked at and refused: shops at the bottom of a back court, and the triangle's cigar shop, which has its own front
+NO = [[984, 3439], [94, 3493], [796, 2759], [18, 3088]]
 mid = lambda q: ((q[0] + q[2]) / 2, (q[1] + q[3]) / 2)
 out += [q for q in json.load(open(HERE + '/floors.json')) if not any(abs(mid(q)[0] - mid(o)[0]) < 4 and abs(mid(q)[1] - mid(o)[1]) < 4 for o in out)]
+out = [q for q in out if not any(abs(mid(q)[0] - x) < 2 and abs(mid(q)[1] - z) < 2 for x, z in NO)]
 json.dump(sorted(out), open(HERE + '/floors.json', 'w'), separators=(',', ':')); print(len(out), 'street floors')
