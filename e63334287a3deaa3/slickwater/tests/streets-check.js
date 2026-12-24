@@ -43,6 +43,9 @@ const { chromium } = require('playwright'), q = process.argv[2] || 'low';
     ok('signals, names and one way signs came from the street network', near('sighead') && near('blade') && near('pedhead'));
     B.frame(0.6, 0.6); await wait(300); const bl = near('blade'), w = bl[2] * N; ok('the nearest street name is written', bl[1].a[w + 8] > 0);
     for (let i = 0; i < 100 && !Object.keys(C.tiles).some(k => C.tiles[k].stBoxes && C.tiles[k].stBoxes.length); i++) await wait(100); ok('solid things are in the world', W.boxes.length > 100, W.boxes.length + ' boxes');
+    { // food carts: open at noon, shut at midnight with their boards taken in, and back again
+      const cnt = () => { const o = {}; all().forEach(t => { const w = t[2] * N; if (/^cart/.test(t[0]) && t[1].a[w + 4] > 0) o[t[0]] = (o[t[0]] || 0) + 1; }); return o; }, at = h => { RP.Clock.set(h); RP.Carts.step(); return cnt(); }, h0 = RP.Clock.h, a = at(12), b = at(0.5), c = at(12); RP.Clock.set(h0); RP.Carts.step();
+      ok('food carts open by day, pushcarts shut at night', a.cart0 > 0 && !b.cart0 && b.cart2 === a.cart0 + (a.cart2 || 0) && JSON.stringify(a) === JSON.stringify(c) && (b.cartboard || 0) <= (a.cartboard || 0), JSON.stringify(a) + ' ' + JSON.stringify(b)); }
     // (from here on the Lower East Side: at 46th Street every house round the first place is built by hand and needs no fronts)
     window.__ready = false; window.__go({ x: 2150, z: 3300, yaw: 30 }); await wait(500); window.__ready = false; for (let i = 0; i < 900 && !window.__ready; i++) await wait(100);
     // the fronts: worked out for every tile, on their walls, facing out, solid where you could walk into them

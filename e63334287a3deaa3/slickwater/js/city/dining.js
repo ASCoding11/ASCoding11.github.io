@@ -20,12 +20,13 @@
 
   // ------------------------------------------------------------------ the models. +z is the traffic, z 0 the curb, y 0 the road
   var WOOD = [0.30, 0.19, 0.11], COL = [[0.03, 0.10, 0.07], [0.34, 0.21, 0.12], [0.035, 0.04, 0.045]], SHADE = [[0.72, 0.68, 0.58], [0.45, 0.05, 0.03], [0.05, 0.13, 0.25]];
-  D.models = [0, 1, 2].map(function (k) { return ['deck' + k, 'deck', k, [11, 34, 150], 2.2, 1.2, 1]; }).concat([['deckrail', 'deckrail', 0, [30, 60, 170], 1.6, 0.5, 1], ['deckend', 'deckend', 0, [30, 60, 170], 1.3, 0.5, 1]]);
+  D.models = [0, 1, 2, 3, 4].map(function (k) { return ['deck' + k, 'deck', k, [11, 34, 150], 2.2, 1.2, 1]; }).concat([['deckrail', 'deckrail', 0, [30, 60, 170], 1.6, 0.5, 1], ['deckend', 'deckend', 0, [30, 60, 170], 1.3, 0.5, 1]]);
   function shade(g, x, z, l, c) {
     var n = 8, i, r = 1.12; S.tube(g, [[x, 0.15, z], [x, 2.62, z]], 0.022, l ? 3 : 6, WOOD, 'wood');
     for (i = 0; i < n; i++) { var a = i / n * 6.2832, b = (i + 1) / n * 6.2832, m = (a + b) / 2, q = [[x, 2.62, z], [x + Math.sin(a) * r, 2.24, z + Math.cos(a) * r], [x + Math.sin(b) * r, 2.24, z + Math.cos(b) * r]], v = function (p, s, u) { return g.v(p[0], p[1], p[2], Math.sin(m) * 0.32 * s, 0.94 * s, Math.cos(m) * 0.32 * s, u, 1, 0, 0, P.LAYER.film, 'dull'); }, d = [c[0] * 0.5, c[1] * 0.5, c[2] * 0.5]; g.t(v(q[0], 1, c), v(q[1], 1, c), v(q[2], 1, c)); g.t(v(q[0], -1, d), v(q[2], -1, d), v(q[1], -1, d)); }
   }
-  RP.Furniture.make.deck = function (k) {
+  RP.Furniture.make.deck = function (k) {   // (3 and 4: 0 and 2 at night, their parasol tied up)
+    var shut = k > 2; if (shut) k = k === 3 ? 0 : 2;
     return G.lv(3, function (g, l) {
       var i, c = COL[k], n = l ? 1 : 15; for (i = 0; i < n; i++) { var w = OUT / n, s = l ? 1 : 0.86 + (i * 7 % 5) * 0.07; G.box(g, 0, 0.1, w * (i + 0.5), LONG, 0.05, w - (l ? 0 : 0.012), [WOOD[0] * s, WOOD[1] * s, WOOD[2] * s], 'wood', { skip: 'b' }); }
       G.box(g, 0, 0, OUT / 2, LONG, 0.1, OUT - 0.06, [0.02, 0.02, 0.02], 'dark', { skip: 'bt' });
@@ -40,7 +41,7 @@
         [[0.12, 2.68], [2.2, 2.46]].forEach(function (p) { G.box(g, 0, p[1], p[0], LONG, 0.12, 0.07, c, 'wood'); });
         var u = [0.66, 0.63, 0.55], v = function (x, y, z, s) { return g.v(x, y, z, 0, 0.995 * s, 0.1 * s, s > 0 ? u : [0.4, 0.37, 0.3], 1, 0, 0, P.LAYER.film, 'dull'); }; g.q(v(-1.5, 2.6, 2.36, 1), v(1.5, 2.6, 2.36, 1), v(1.5, 2.84, 0, 1), v(-1.5, 2.84, 0, 1)); g.q(v(-1.5, 2.78, 0, -1), v(1.5, 2.78, 0, -1), v(1.5, 2.55, 2.36, -1), v(-1.5, 2.55, 2.36, -1));
         if (l < 2) for (i = 0; i < 6; i++) S.box(g, -1.25 + i * 0.5, 2.4 - (i % 2 ? 0.03 : 0), 2.14, 0.028, 0.036, 0.028, [1, 0.62, 0.28], 'lamp');
-      } else shade(g, 0, 0.95, l, SHADE[k]);
+      } else if (shut) RP.Carts.tied(g, l, 0, 0.95, SHADE[k], SHADE[k], 1.5, 2.66); else shade(g, 0, 0.95, l, SHADE[k]);
     });
   };
   // the trough towards the traffic, and across an end: planks, earth, a white and red strip where a driver looks

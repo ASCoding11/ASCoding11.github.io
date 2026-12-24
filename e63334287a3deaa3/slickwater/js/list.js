@@ -51,6 +51,7 @@
       city/paint
       city/props
       city/dining
+      city/carts
       city/busstops
       city/highway
       city/posts
