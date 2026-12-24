@@ -16,7 +16,8 @@ NAMED = {(1776.3, 2660.3): ('schl', 'buff', 'EAST SIDE COMMUNITY HIGH SCHOOL'), 
     (2125.7, 3152.9): ('schn', 'red', 'THE EARTH SCHOOL'), (347.9, 4028.6): ('schl', 'cream', 'VOCATIONAL HIGH SCHOOL'), (25.7, 3645.9): ('schl', '', 'CITY AS SCHOOL'), (1298.9, 3059.5): ('schn', '', "SAINT GEORGE ACADEMY"), (1475.6, 3374.9): ('schl', '', 'LA SALLE ACADEMY'), (2119.7, 2988.1): ('schn', 'buff', "SAINT BRIGID SCHOOL"),
     (1720.6, 2523.1): ('schl', 'buff', 'IMMACULATE CONCEPTION'), (1835.0, 2760.1): ('civ', 'red', "THE BOYS CLUB"), (2229.5, 3110.0): ('civ', 'red', 'SIXTH STREET COMMUNITY CENTER'), (1747.0, 2808.3): ('civ', '', 'TENTH STREET BATHS'), (1581.9, 2484.3): ('fire', '', 'ENGINE 5'),
     (-145.9, 4048.3): ('fins', '', ''), (-96.6, 3697.3): ('loft', '', ''), (-65.1, 3771.5): ('grid', '', ''), (-273.0, 3680.9): ('park', '', ''), (2467.4, 2564.8): ('chap', 'buff', "SAINT EMERIC"), (1230.1, 3103.1): ('curt', 'terrawhite', 'COOPER HOTEL'), (1549.5, 2956.8): ('chap', '', "SAINT CYRIL"), (2481.3, 3210.2): ('chap', 'tan', 'SAN ISIDORO')}
-HAND = [(2114.3, 2957.6), (1951.2, 3275.0), (166.3, 4016.6), (1690.1, 2838.5), (1462.0, 2964.0), (2049.6, 3305.1)]   # villagesfinish.js
+HAND = [(2114.3, 2957.6), (1951.2, 3275.0), (166.3, 4016.6), (1690.1, 2838.5), (1462.0, 2964.0), (2053.1, 3294.5)]   # villagesfinish.js
+THEIRS = [(953.3, 2519.1), (-16.0, 3993.0)]   # inside One Union Square South (chelsea-union.js); on the lot of a loft in chelsea-lofts.js
 KIND = {'glass': 'curt', 'slabs': 'curt', 'stripe': 'pier', 'bands': 'pier', 'intl': 'curt', 'esb': 'loft', 'new loft': 'grid', 'condo': 'grid', 'bay fronts': 'grid', 'grid': 'grid', 'panels': 'grid', 'concrete': 'grid', 'punched': 'grid', 'ribbon': 'schn', 'postwar': 'post', 'project': 'proj', 'school': 'schl', 'civic': 'civ',
         'firehouse': 'fire', 'limestone': 'civ', 'grand': 'loft', 'three-part': 'loft', 'deco brick': 'loft', 'deco': 'loft', 'garment': 'loft', 'loft': 'loft', 'stores': 'loft', 'daylight': 'loft', 'industrial': 'loft', 'round arch': 'loft', 'hotel': 'civ', 'prewar': 'loft', 'church': 'chap', 'theatre': 'civ', 'decks': 'park', 'cast iron': 'loft'}
 hsh = lambda s: int.from_bytes(hashlib.md5(s.encode()).digest()[:4], 'big'); polys = lambda g: [p for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and not p.is_empty]; grow = lambda g, d: g.buffer(d, join_style=2, mitre_limit=2)
@@ -59,6 +60,7 @@ def layers(q):
     # the small steps join the level below them, until six are left
     while len(lv) > 6:
         i = min(range(1, len(lv)), key=lambda i: lv[i][1].area * (lv[i][0] - lv[i - 1][0])); lv[i - 1] = (lv[i - 1][0], lv[i - 1][1].union(lv[i][1])); del lv[i]
+    if len(lv) > 1 and lv[0][0] < 2.4: del lv[0]   # (a terrace, not a storey)
     out, y0 = [], 0
     for i, (y, g) in enumerate(lv):
         up = grow(grow(shapely.union_all([h for v, h in lv[i:]]), .5), -.55); up = grow(grow(up, -.7), .7)
@@ -74,7 +76,7 @@ big, small, seen = [], [], collections.Counter()
 for i, q in enumerate(B):
     x, z = map(float, q[1][:2])
     if not AREA.contains(sg.Point(x, z)) or (np.hypot(C[:, 0] - x, C[:, 1] - z) < C[:, 2] + .3).any(): continue
-    if any(math.hypot(a - x, b - z) < 1 for a, b in HAND): seen['by hand'] += 1; continue
+    if any(math.hypot(a - x, b - z) < 1 for a, b in HAND + THEIRS): seen['by hand'] += 1; continue
     know = next((v for (a, b), v in NAMED.items() if math.hypot(a - x, b - z) < 1), ('', '', '')); I = q[5]; form = FORMS[int(I[0])]; mat = know[1] or (MATS[int(I[1]) - 8] if 8 <= I[1] < 8 + len(MATS) else 'red')
     S, area = layers(q)
     if not S: continue
