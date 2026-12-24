@@ -898,7 +898,7 @@
   // lemons (yellow) or of fish on ice (blue), empty otherwise
   K.box = function (x, z, y, yaw, hex, n) {
     n = n || 1; var lemons = hex === '#e9c93a', fish = hex === '#6f9aa8', col = C(lemons || !hex ? '#b99a6e' : hex), edge = shaded(lemons || !hex ? '#b99a6e' : hex, 0.82), mt = fish ? 'paint' : 'timber', i, j, k;
-    var ball = K.mason.ball = K.mason.ball || K.quiet(function () { return new T.SphereGeometry(1, 7, 5); });
+    var ball = K.mason.ball = K.mason.ball || K.quiet(function () { return new T.SphereGeometry(1, B.lite ? 6 : 7, B.lite ? 4 : 5); });
     for (i = 0; i < n; i++) {
       var X = x + (M.hash2(x, i) - 0.5) * 0.08, r = (yaw || 0) + (M.hash2(z, i) - 0.5) * 0.3, put = partsAt(X, z, r), yy = y + i * 0.29, c = Math.cos(r), s = Math.sin(r);
       put(mt, 0, yy + 0.012, 0, 0.56, 0.012, 0.38, edge, { uvs: 0.6 });
