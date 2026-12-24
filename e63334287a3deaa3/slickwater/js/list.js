@@ -186,6 +186,7 @@
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
+      city/landmarks/downtowncourts
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
