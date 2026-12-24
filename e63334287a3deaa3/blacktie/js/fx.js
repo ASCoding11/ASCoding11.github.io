@@ -136,8 +136,9 @@
           '  vec2 q = t.rg * 2.0 - 1.0; q = vec2(vTurn.x*q.x - vTurn.y*q.y, vTurn.y*q.x + vTurn.x*q.y); vec3 n = vec3(q, sqrt(max(0.0, 1.0 - dot(q, q))));',
           '  float up = dot(n, viewMatrix[1].xyz), sn = dot(n, uSunV), thr = max(0.0, dot(normalize(vAt), uSunV * mat3(viewMatrix)));',
           '  vec3 L = mix(uGnd, uSky, 0.5 + 0.5 * up) + uSun * vTurn.z * (0.16 + 0.72 * max(0.0, sn * 0.62 + 0.38) + 0.5 * pow(thr, 9.0) * (1.0 - 0.75 * t.a));',
-          // fire is smoke that is still burning: it cools from the outside in, yellow to orange to a dull red in the folds
-          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 3.1, 1.4) * ' + (R.q.post ? 'vec3(pow(h, 1.35), pow(h, 3.2), pow(h, 6.0));' : '(vec3(pow(h, 1.35) * 0.36, h * h * 0.25, pow(h, 4.4) * 0.2) + pow(h, 8.0) * 0.28);'),
+          // fire is smoke that is still burning: it cools from the outside in, yellow to orange to a dark ember red in the folds
+          // (it dims faster than it reddens: a red that outlasts the orange looks like paint)
+          '  float h = clamp(vHot * 1.5 - (t.b - 0.5) * 1.15, 0.0, 1.0) * step(0.001, vHot); vec3 glow = vec3(5.4, 2.7, 1.4) * vec3(h * h, h * h * h, h * h * h * h * h);',
           '  gl_FragColor = vec4(mix(vCol.rgb * L * t.b + glow, hazeAt(normalize(vAt)), f), a);'].join('\n')),
         '  #include <tonemapping_fragment>', '  #include <colorspace_fragment>', additive && !R.q.post ? THIN : '',
         '}'
