@@ -2,7 +2,7 @@
 <style>body{margin:0;font:13px/1.4 monospace;background:#fff;color:#000} iframe{position:fixed;left:0;top:0;border:0;background:#000;z-index:1} #out{position:absolute;left:0;top:0;padding:4px;white-space:pre-wrap;z-index:0} body.done iframe{display:none} body.see iframe{display:block} body.see #out{display:none}</style>
 <pre id="out">running</pre>
 <script>
-var Q = new URLSearchParams(location.search), out = document.getElementById('out'), lines = [], good = 0, bad = 0, CT = [];
+var PART = '', Q = new URLSearchParams(location.search), out = document.getElementById('out'), lines = [], good = 0, bad = 0, CT = [];
 var log = function () { lines.push([].map.call(arguments, function (a) { return typeof a === 'string' ? a : JSON.stringify(a); }).join(' ').slice(0, +Q.get('max') || 260)); out.textContent = lines.join('\n'); };
 console.log = log;
 window.__CTX = function (w) { return CT.filter(function (c) { return c.f && c.f.contentWindow === w; })[0]; };
@@ -14,7 +14,7 @@ function Page(o, ctx) {
   var W = function () { return f.contentWindow; }, loaded = function () { return new Promise(function (r) { f.addEventListener('load', function () { r(); }, { once: true }); }); };
   P.evaluate = async function (fn, arg) { var w = W(); w.__arg = arg === undefined ? undefined : w.JSON.parse(JSON.stringify(arg)); var v = typeof fn === 'function' ? w.eval('(' + String(fn) + ')') : w.eval(fn); if (typeof fn === 'function' && typeof v === 'function') v = v(w.__arg); else if (typeof fn !== 'function') v = typeof v === 'object' ? null : v; v = await v; return v === undefined ? undefined : JSON.parse(JSON.stringify(v, function (k, x) { return typeof x === 'number' && !isFinite(x) ? String(x) : x; }) || 'null'); };
   P.waitForFunction = async function (fn, arg) { for (var i = 0; i < 4000; i++) { var v = 0; try { v = await P.evaluate(fn, arg); } catch (e) {} if (v) return v; await sleep(50); } throw new Error('timed out ' + fn); };
-  P.waitForTimeout = sleep; P.close = async function () { f.remove(); }; P.context = function () { return { close: P.close }; }; P.on = P.route = P.screenshot = async function () {}; P.url = function () { return W().location.href; };
+  P.waitForTimeout = sleep; P.close = async function () { f.remove(); }; P.context = function () { return { close: P.close }; }; P.on = P.route = P.screenshot = async function () {}; P.request = { get: async function (u) { var r = await fetch(u); return { text: function () { return r.text(); } }; } }; P.mouse = { move: async function (x, y) { var w = W(), l = P.mxy || [x, y]; P.mxy = [x, y]; w.document.dispatchEvent(new w.MouseEvent('mousemove', { bubbles: true, clientX: x, clientY: y, movementX: x - l[0], movementY: y - l[1] })); } }; P.url = function () { return W().location.href; };
   P.addStyleTag = async function (o) { var s = W().document.createElement('style'); s.textContent = o.content; W().document.head.appendChild(s); };
   P.setViewportSize = async function (s) { f.width = s.width; f.height = s.height; await sleep(200); };
   P.reload = async function () { var l = loaded(); W().location.reload(); await l; }; P.waitForNavigation = loaded;
@@ -27,8 +27,10 @@ function Page(o, ctx) {
   return P;
 }
 var lib = { ok: ok, page: async function (b, o) { o = o || {}; var P = Page(o); if (o.init) P.c.init.push(typeof o.init === 'string' ? o.init : '(' + o.init + ')(' + JSON.stringify(o.arg) + ')'); return P.open((o.q || 'low') + (o.query || '')); },
-  run: async function (PARTS) { var names = (Q.get('p') || Object.keys(PARTS).join()).split(','), t = Date.now(); for (var i = 0; i < names.length; i++) { try { await PARTS[names[i]]({ newContext: async function () { throw new Error('no context'); } }); } catch (e) { ok(false, names[i] + ' stopped', String(e.stack || e).slice(0, 600)); } log(names[i] + ' done, ' + Math.round((Date.now() - t) / 1000) + ' s'); } log(good + ' passed, ' + bad + ' failed'); log('ALL DONE'); document.body.className = 'done'; } };
+  run: async function (PARTS) { var names = (PART || Object.keys(PARTS).join()).split(','), t = Date.now(); for (var i = 0; i < names.length; i++) { try { await PARTS[names[i]]({ newContext: async function () { throw new Error('no context'); } }); } catch (e) { ok(false, names[i] + ' stopped', String(e.stack || e).slice(0, 600)); } log(NAME + ' ' + names[i] + ' done, ' + Math.round((Date.now() - t) / 1000) + ' s'); } log(good + ' passed, ' + bad + ' failed so far'); DONE(); } };
 var process = { env: Object.fromEntries(Q), argv: [] }, __dirname = '/', module = {}, exports = {};
 var require = function (n) { return n === './lib' ? lib : n === 'path' ? { join: function () { return [].join.call(arguments, '/'); }, resolve: function () { return '/'; } } : { readFileSync: function () { throw new Error('no files here'); }, existsSync: function () { return false; } }; };
-fetch('/e63334287a3deaa3/blacktie/tests/' + (Q.get('f') || 'es-check') + '.js').then(function (r) { return r.text(); }).then(function (t) { (0, eval)('(function(){' + t + '\n})()'); }).catch(function (e) { log('could not start ' + e); });
+// ?run=door-check:fit,press;tail-check:fit
+var RUNS = (Q.get('run') || Q.get('f') + ':' + (Q.get('p') || '')).split(';'), NAME = '', DONE = null;
+(async function () { for (var i = 0; i < RUNS.length; i++) { NAME = RUNS[i].split(':')[0]; PART = RUNS[i].split(':')[1] || ''; var t = await (await fetch('/e63334287a3deaa3/blacktie/tests/' + NAME + '.js')).text(); var d = new Promise(function (r) { DONE = r; }); try { (0, eval)('(function(){' + t.replace(/^#!.*/, '') + '\n})()'); } catch (e) { ok(false, NAME + ' did not start', String(e)); DONE(); } await d; CT.forEach(function (c) { if (c.f) c.f.remove(); }); CT.length = 0; } log('ALL DONE'); document.body.className = 'done'; })();
 </script>
