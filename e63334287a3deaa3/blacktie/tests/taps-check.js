@@ -33,11 +33,11 @@ const part = (w, h) => async b => {
     // the title's screens
     await both('#btnPlay', 'missions', '#missionsBack', 'title', 'missions'); await both('#btnSettings', 'settings', '#setBack', 'title', 'settings'); await both('#btnControls', 'controls', '#ctlBack', 'title', 'controls'); await both('#btnLocker', 'locker', '#lockerDone', 'title', 'locker');
     // the last card of the list, and a job
-    await tap('#btnPlay', 'missions', 'missions again'); const jobs = await p.evaluate(() => { const j = [...document.querySelectorAll('#missionList .job')].pop(); j.id = 'lastJob'; document.querySelector('#missionList .mcard:not(.day)').id = 'firstCard'; return j.dataset.m; });
+    await tap('#btnPlay', 'missions', 'missions again'); const jobs = await p.evaluate(() => { const j = [...document.querySelectorAll('#missionList .job')].pop(); j.id = 'lastJob'; document.querySelector('#missionList .mcard').id = 'firstCard'; return j.dataset.m; });
     await tap('#lastJob', '', 'the last job starts'); ok(await p.evaluate(() => RP.G.running && RP.G.mission.id) === jobs, name + ' the job tapped is the job played', jobs);
     await tap('#tPause', 'pause', 'pause in a job'); await tap('#pQuit', 'pause', 'quit asks'); await tap('#pNo', 'pause', 'no'); await tap('#pQuit', 'pause', 'quit asks again'); await tap('#pYes', 'title', 'quit');
     // in a mission
-    await tap('#btnPlay', 'missions', 'missions once more'); await p.evaluate(() => { document.querySelector('#missionList .mcard:not(.day)').id = 'firstCard'; }); await tap('#firstCard', '', 'the first mission starts');
+    await tap('#btnPlay', 'missions', 'missions once more'); await p.evaluate(() => { document.querySelector('#missionList .mcard').id = 'firstCard'; }); await tap('#firstCard', '', 'the first mission starts');
     await both('#tMap', 'map', '#mapBack', '', 'the map from play'); await both('#tPause', 'pause', '#pResume', '', 'pause');
     await tap('#tPause', 'pause', 'pause again'); await both('#pMap', 'map', '#mapBack', 'pause', 'the map from pause'); await both('#pSettings', 'settings', '#setBack', 'pause', 'settings from pause'); await both('#pControls', 'controls', '#ctlBack', 'pause', 'controls from pause'); await tap('#pResume', '', 'back to play');
     // the weapons, which open while the button is held or at a tap
@@ -45,7 +45,7 @@ const part = (w, h) => async b => {
     // the end screens: lost, then won
     const end = async (won, extra) => { await p.evaluate(won => { RP.G.player.hp = 1e9; if (won) { const m = RP.G.mission; m.step = m.def.steps.length - 1; m.def = Object.assign({}, m.def, { steps: m.def.steps.map(s => Object.assign({}, s, { check: () => true })) }); } else RP.Run.lose('Mission failed', 'A reason'); }, won); for (let i = 0; i < 40 && await now() !== 'results'; i++) await step(20); ok(await now() === 'results', name + ' the end screen comes up', won); };
     await end(false); await tap('#resRetry', '', 'retry after a loss'); await end(false); await tap('#resMenu', 'title', 'the title after a loss');
-    await tap('#btnPlay', 'missions', 'to play again'); await p.evaluate(() => { document.querySelector('#missionList .mcard:not(.day)').id = 'firstCard'; }); await tap('#firstCard', '', 'the first mission again');
+    await tap('#btnPlay', 'missions', 'to play again'); await p.evaluate(() => { document.querySelector('#missionList .mcard').id = 'firstCard'; }); await tap('#firstCard', '', 'the first mission again');
     await end(true); await tap('#resNext', '', 'the next mission after a win'); await end(true); await tap('#resRetry', '', 'play again after a win'); await end(true); await tap('#resMenu', 'title', 'the title after a win');
     // free roam, and the first visit's note
     await tap('#btnFree', '', 'free roam starts'); await both('#tMap', 'map', '#mapBack', '', 'the map in free roam'); await both('#tPause', 'pause', '#pResume', '', 'pause in free roam');

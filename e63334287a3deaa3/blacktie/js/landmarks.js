@@ -127,8 +127,13 @@
 
   // ------------------------------------------------------------------ turned pieces
   var LAT = {};
-  // (on Low with little more than half the sides, and only the corners of the profile that show)
-  function lathe(name, P, n) { return LAT[name] || (LAT[name] = K.quiet(function () { return new T.LatheGeometry((B.lite ? plainer(P) : P).map(function (p) { return new T.Vector2(p[0], p[1]); }), B.lite ? Math.max(6, Math.round((n || 10) * 0.57)) : n || 10); })); }
+  // (on Low with little more than half the sides, and only the corners of the profile that show. Kept by name AND profile: two
+  // pieces that share a name each get their own shape; without a profile it is the last one made under that name)
+  function lathe(name, P, n) {
+    if (!P) return LAT[name];
+    var k = name + '|' + (n || 10), i; for (i = 0; i < P.length; i++) k += '|' + P[i][0] + ',' + P[i][1];
+    return LAT[name] = LAT[k] || (LAT[k] = K.quiet(function () { return new T.LatheGeometry((B.lite ? plainer(P) : P).map(function (p) { return new T.Vector2(p[0], p[1]); }), B.lite ? Math.max(6, Math.round((n || 10) * 0.57)) : n || 10); }));
+  }
   function plainer(P) {
     var r = 1e-6, lo = 1e9, hi = -1e9, keep = [0, P.length - 1]; P.forEach(function (p) { r = Math.max(r, Math.abs(p[0])); lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }); var h = hi - lo || 1;
     (function cut(a, b) {
@@ -413,6 +418,8 @@
   // treads with a rounded edge, laid in long slabs; a sloping parapet down either side between piers with urns. g: how
   // far down the parapets go
   K.greatStair = function (x0, x1, z0, z1, y0, y1, g) {
+    // how far back on a tread, and how light it is there (no lighter than the paving below: in the low sun paler stone is one white slope)
+    var TREAD = B.lite ? [[0, 0.9], [0.17, 0.52], [1, 0.26]] : [[0, 0.92], [0.1, 0.8], [0.16, 0.5], [0.72, 0.42], [1, 0.2]];
     var n = Math.round((y1 - y0) / 0.174), run = (x1 - x0) / n, rise = (y1 - y0) / n, m = RP.R.qname === 'low' ? 1 : Math.round((z1 - z0) / 1.5), base = C('#efe9de'), i, j, k, us = 2, wall = tone('#cdc3b1', 1);
     // (the riser leans out to meet the nosing, and each tread runs on a little under the next riser: seen from below, or
     // where one row's joints fall between the next row's, no light gets through)
@@ -425,7 +432,11 @@
           if (w && m < 2) return; var a = p[0], b = p[1], c = (B.lite ? [0.32, 0.52, 0.94, 0.5] : [0.5, 0.68, 1, 0.76]).map(function (v) { return tint.clone().multiplyScalar(v * p[2]); }), u = hs * 1.3;
           B.quad(h, V3(x, y - 0.02, a), V3(x, y - 0.02, b), V3(f, e, b), V3(f, e, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.07, a / us + u, o + 0.07], c[0], c[0], c[1], c[1]);
           B.quad(h, V3(f, e, a), V3(f, e, b), V3(n1, top, b), V3(n1, top, a), [a / us + u, o, b / us + u, o, b / us + u, o + 0.02, a / us + u, o + 0.02], c[2]);
-          B.quad(h, V3(n1, top, b), V3(bk, top, b), V3(bk, top, a), V3(n1, top, a), [b / us + u, o, b / us + u, o + 0.18, a / us + u, o + 0.18, a / us + u, o], c[2], c[3], c[3], c[2]);
+          // the tread: its edge worn pale, duller behind, and dirt along the foot of the next riser. From the top of the steps nothing else tells one from the next
+          TREAD.forEach(function (t, k) {
+            if (!k) return; var s = TREAD[k - 1], p0 = n1 + (bk - n1) * s[0], p1 = n1 + (bk - n1) * t[0], v0 = o + 0.18 * s[0], v1 = o + 0.18 * t[0], c0 = tint.clone().multiplyScalar(s[1] * p[2]), c1 = tint.clone().multiplyScalar(t[1] * p[2]);
+            B.quad(h, V3(p0, top, b), V3(p1, top, b), V3(p1, top, a), V3(p0, top, a), [b / us + u, v0, b / us + u, v1, a / us + u, v1, a / us + u, v0], c0, c1, c1, c0);
+          });
         });
       }
     }
