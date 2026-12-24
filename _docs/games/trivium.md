@@ -12,6 +12,10 @@ their text, so editing a question's wording makes it a new question. To add a ca
 tag for it in its `index.html` (and a color in `CAT_COLOR`). Keep every question and fact in your own words, and
 avoid facts that go out of date (current office-holders, records likely to be broken).
 
+**On phones** the solo game keeps the question in view by itself: `toQuestion()` scrolls to the question when it starts and
+`toAfter()` to the verdict, Next and the fact after an answer. Under 480 px tall (sideways) the top bar, clock, question
+and answers are slimmer so all four answers fit on one screen.
+
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): `bank/thanksgiving.js` adds a seasonal Thanksgiving
 category (33 questions, id `tgv`) only while the event is running. It is kept out of the usual daily draw
 (`DAILY_IDS`), so no other day's Daily ten changes; on Thanksgiving Day (`TG_DAY`, 2026-11-26) all ten daily
