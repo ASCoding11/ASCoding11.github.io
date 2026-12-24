@@ -68,6 +68,10 @@
     return function (c, w, h) {
       if (s.indexOf('|') < 0) { rect(c, 0, 0, w, h, s[0] === '~' ? '#5a3418' : '#0b6b3c'); s = s.replace('~', ''); c.strokeStyle = '#eef2ec'; c.lineWidth = 2.5; c.strokeRect(3, 3, w - 6, h - 6); var m = /^(.*?) (St|Av|Pl|Blvd|Sq|Rd|Dr|Ln|Ter|Pkwy|Ct|Hwy|Alley)( [NSEW])?$/.exec(s); if (m) { c.font = 'bold 40px Arial, Helvetica, sans-serif'; var a = Math.min(c.measureText(m[1]).width, w - 62), t = a + 38, x = (w - t) / 2; text(c, m[1], x, h / 2 + 2, 40, '#f4f6f2', { a: 'left', max: w - 62 }); text(c, m[2] + (m[3] || ''), x + a + 5, h / 2 - 4, 22, '#f4f6f2', { a: 'left', max: 34 }); } else text(c, s, w / 2, h / 2 + 2, 38, '#f4f6f2', { max: w - 20 }); return; }
       if (s[0] === '^') return board(c, s, w, h);
+      if (s[0] === '=') {   // the plate at a bus stop: its lines, and the street it is at
+        var a = s.slice(1).split('|'), l = a[0].split(' '), two = l.length > 4, i, n = two ? Math.ceil(l.length / 2) : l.length; rect(c, 0, 0, w, h, '#123a7c'); rect(c, 0, 39, w, 25, '#e9ebe8'); text(c, a[1], w / 2, 52, 22, '#15181c', { max: w - 12 });
+        for (i = 0; i < l.length; i++) text(c, l[i].replace('+', '-SBS'), w * ((i % n) + 0.5) / n, two ? 10 + Math.floor(i / n) * 19 : 21, two ? 18 : 33, '#fff', { max: w / n - 8 }); return;
+      }
       rect(c, 0, 0, w, h, '#0d0e10'); rect(c, 0, 5, w, 2, '#e8e8e4'); var q = s.split('|'), r = q[0].split(/[\s,-]+/).filter(Boolean).slice(0, 9); text(c, q[1], 8, 23, 21, '#f6f6f2', { a: 'left', max: w - 16 });
       r.forEach(function (k, i) { c.fillStyle = LINE[k[0]] || '#70757a'; c.beginPath(); c.arc(19 + i * 26, 48, 11.5, 0, TAU); c.fill(); text(c, k[0], 19 + i * 26, 49, 16, 'NQRW'.indexOf(k[0]) >= 0 ? '#111' : '#fff'); });
     };
@@ -169,6 +173,37 @@
       wheel(g, k[0], k[1], 0.05, 0.09, 0.006, 14, [0.1, 0.1, 0.1], 'steel'); S.tube(g, [[k[0], k[1] + 0.088, 0.05], [a[0], a[1] + 0.035, 0.05]], 0.005, 3, RUBBER, 'dull'); S.tube(g, [[k[0], k[1] - 0.088, 0.05], [a[0], a[1] - 0.035, 0.05]], 0.005, 3, RUBBER, 'dull'); S.tube(g, [k, [0.08, 0.18, 0.08]], 0.009, 4, STEEL, 'steel'); S.tube(g, [k, [-0.18, 0.4, -0.08]], 0.009, 4, STEEL, 'steel'); box(g, 0.09, 0.165, 0.12, 0.09, 0.02, 0.08, RUBBER, 'dull'); box(g, -0.19, 0.39, -0.12, 0.09, 0.02, 0.08, RUBBER, 'dull');
     });
   };
+  // a bus stop: its post, a round blue sign with a bus (our own drawing), the plate with its lines (one of the words) and the case with the times. The bus goes towards +z
+  J.busstop = function () {
+    return lv(3, function (g, l) {
+      var C = [0.09, 0.13, 0.115], BL = [0.012, 0.055, 0.24], n = [20, 12, 8][l], Y = 2.86, i; S.tube(g, [[0, 0, 0], [0, 3.05, 0]], 0.034, [8, 5, 3][l], C, 'paint'); if (l < 2) S.lathe(g, 0, 0, [[0.09, 0], [0.085, 0.03], [0.036, 0.07]], 8, C, 'paint');
+      [-1, 1].forEach(function (s) {
+        function disc(r, c, z) { var q = [], m; for (i = 0; i < n; i++) { var a = i / n * TAU * s; q.push([Math.cos(a) * r, Y + Math.sin(a) * r, s * z]); } for (m = 1; m + 2 < n; m += 2) S.panel(g, q[0], q[m], q[m + 1], q[m + 2], c, 'gloss', L.paint); }
+        disc(0.31, [0.8, 0.8, 0.78], 0.042); disc(0.285, BL, 0.046); function p(x, y, w, h, c) { var z = s * 0.05, a = [[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h], [x - w / 2, y + h]]; if (s < 0) a.reverse(); S.panel(g, [a[0][0], a[0][1], z], [a[1][0], a[1][1], z], [a[2][0], a[2][1], z], [a[3][0], a[3][1], z], c, 'gloss', L.paint); }
+        p(0, Y - 0.12, 0.3, 0.27, [0.8, 0.8, 0.78]); if (l < 2) { [-0.105, 0.105].forEach(function (x) { p(x, Y - 0.17, 0.055, 0.05, [0.8, 0.8, 0.78]); }); }
+      });
+      if (l < 2) [-1, 1].forEach(function (s) { function p(x, y, w, h, c) { var z = s * 0.054, a = [[x - w / 2, y], [x + w / 2, y], [x + w / 2, y + h], [x - w / 2, y + h]]; if (s < 0) a.reverse(); S.panel(g, [a[0][0], a[0][1], z], [a[1][0], a[1][1], z], [a[2][0], a[2][1], z], [a[3][0], a[3][1], z], c, 'gloss', L.paint); } p(0, Y - 0.03, 0.25, 0.12, BL); [-0.1, 0.1].forEach(function (x) { p(x, Y - 0.1, 0.045, 0.035, BL); }); });
+      if (l < 2) S.tube(g, [[0, 2.4, 0], [0, 2.6, 0]], 0.05, 6, [0.5, 0.02, 0.02], 'paint');
+      two(g, 0, 2.27, 0, 0.8, 0.24, 0, [0, 0, 1, 1], L.names, 'gloss', W, 0.05);
+      box(g, 0, 1.22, 0, 0.2, 0.62, 0.09, C, 'paint'); if (l < 2) [-1, 1].forEach(function (s) { box(g, 0, 1.27, s * 0.047, 0.15, 0.52, 0.004, [0.62, 0.62, 0.58], 'gloss'); box(g, 0, 1.68, s * 0.05, 0.15, 0.07, 0.004, BL, 'gloss'); if (!l) for (i = 0; i < 9; i++) box(g, 0, 1.31 + i * 0.038, s * 0.0495, 0.125, 0.006, 0.002, [0.12, 0.12, 0.14], 'paint'); });
+    });
+  };
+  // where one pays before an express bus comes: a steel post with a blue head and its slot, seen from +x
+  J.busfare = function () {
+    return lv(3, function (g, l) { var ST = [0.36, 0.37, 0.38], BL = [0.015, 0.09, 0.32]; box(g, 0, 0, 0, 0.3, 0.86, 0.46, ST, 'steel', { skip: 'b' }); box(g, 0.02, 0.86, 0, 0.4, 0.8, 0.56, BL, 'gloss'); box(g, 0.02, 1.66, 0, 0.42, 0.06, 0.58, ST, 'steel'); if (l > 1) return; box(g, 0.225, 1.22, 0.02, 0.012, 0.3, 0.36, [0.02, 0.022, 0.03], 'gloss'); box(g, 0.23, 1.26, 0.02, 0.008, 0.2, 0.28, [0.22, 0.4, 0.42], 'gloss'); box(g, 0.23, 1.0, 0.0, 0.02, 0.09, 0.32, ST, 'steel'); box(g, 0.235, 1.03, -0.02, 0.02, 0.02, 0.2, [0.02, 0.02, 0.02], 'dull'); [-1, 1].forEach(function (s) { box(g, 0.02, 1.1, s * 0.282, 0.26, 0.34, 0.006, [0.7, 0.72, 0.72], 'gloss'); }); box(g, 0.228, 1.56, 0, 0.01, 0.05, 0.44, [0.7, 0.72, 0.72], 'gloss'); });
+  };
+  // the old fire alarm box: a red iron column, a box with a door on two sides, a torch on top
+  J.callbox = function () {
+    return lv(3, function (g, l) {
+      var n = [16, 10, 6][l], K = [0.29, 0.016, 0.017];
+      S.lathe(g, 0, 0, l > 1 ? [[0.22, 0], [0.16, 0.25], [0.16, 0.95], [0.2, 1.1], [0.1, 1.2]] : [[0.23, 0], [0.23, 0.05], [0.2, 0.09], [0.17, 0.24], [0.165, 0.27], [0.155, 0.3], [0.155, 0.92], [0.17, 0.94], [0.175, 0.98], [0.21, 1.02], [0.21, 1.07], [0.17, 1.13], [0.1, 1.16], [0.1, 1.19], [0.17, 1.23]], n, K, 'gloss');
+      box(g, 0, 1.22, 0, 0.36, 0.06, 0.36, K, 'gloss'); box(g, 0, 1.28, 0, 0.32, 0.4, 0.32, K, 'gloss'); box(g, 0, 1.68, 0, 0.42, 0.075, 0.42, K, 'gloss'); if (l > 1) { box(g, 0, 1.75, 0, 0.1, 0.4, 0.1, K, 'gloss'); return; }
+      box(g, 0, 1.755, 0, 0.36, 0.03, 0.36, K, 'gloss'); [-1, 1].forEach(function (s) { box(g, 0, 1.3, s * 0.162, 0.25, 0.35, 0.012, [0.23, 0.013, 0.014], 'gloss'); if (!l) box(g, 0.1, 1.46, s * 0.17, 0.02, 0.05, 0.015, [0.2, 0.01, 0.01], 'steel'); });
+      S.lathe(g, 0, 0, [[0.14, 1.78], [0.12, 1.81], [0.06, 1.83], [0.075, 1.86], [0.035, 1.89], [0.055, 2.02], [0.07, 2.04], [0.05, 2.06], [0.055, 2.1], [0.035, 2.15], [0.002, 2.2]], l ? 6 : 10, K, 'gloss');
+      if (!l) for (var i = 0; i < 12; i++) { var a = i / 12 * TAU; S.tube(g, [[Math.sin(a) * 0.155, 0.34, Math.cos(a) * 0.155], [Math.sin(a) * 0.155, 0.88, Math.cos(a) * 0.155]], 0.009, 4, K, 'gloss'); }
+    });
+  };
+  J.steelpost = function () { return lv(2, function (g, l) { S.lathe(g, 0, 0, [[0.155, 0], [0.155, 1.05], [0.145, 1.08], [0.001, 1.1]], l ? 8 : 18, [0.66, 0.66, 0.65], 'steel'); }); };
   // what the deliveries ride, along x like the bicycle: a heavy black electric one with mitts on its bars and a box behind (the box is the thing's tint) ...
   J.ebike = function (k) {
     return lv(3, function (g, l) {

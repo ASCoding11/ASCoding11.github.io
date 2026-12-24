@@ -67,7 +67,7 @@ takes pictures. Not good yet:
 - Blank test pictures (only the HUD on the page's background) are not a fault of the game: `../autores.js` resizes the canvas when frames are slow, which empties it, and a test that steps by hand takes its picture before the next frame. `AutoRes.off()` at the start of the test stops it.
 - Short hair: the edge is soft from a metre on (Medium and High, `SOFT` in `furOf`), but still a little too even at 1.6 m, like the edge of a wig.
 
-- Long hair ends in torn strips up close, worst in black. An orange patch low in some V-necks (nyf07, nyf11, nyf16). nyf03 and the lighter shape of nyf19: slivers where the neck goes into the chest. nym12: a grey chip of a centimetre above the collar on the left. medicf: a small shadow left at the temple.
+- nyf03: a faint line where neck and chest meet, still there at 2 m (the rest of the necks are lit as one skin with the chest now). medicf: a dark patch at the temple. Long hair at the middle distance parts into loose strips over the cheek (nyf11, nyf16, seen from the side).
 
 - Who belongs where: `RP.Crowd.fit(body, x, z)` in js/crowd.js knows it, and those who sit and lean (js/idlers.js) go by it, as do backpacks, bags and ways of walking. The passers-by are chosen in js/peds.js (`wears`), which would have to multiply by it. Nobody walks on the High Line yet (js/spots.js), and Grand Central has no hall to go into.
 
