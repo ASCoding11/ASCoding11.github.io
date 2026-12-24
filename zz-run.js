@@ -27,11 +27,11 @@ function Page(ctx) {
   P.keyboard = { down: key('keydown'), up: key('keyup'), press: async function (k, q) { await P.keyboard.down(k); await sleep(q && q.delay || 5); await P.keyboard.up(k); } };
   return P;
 }
-var browser = { newContext: async function (o) { var x = { o: o || {}, local: {}, init: [], routes: [], pages: [] }; x.newPage = async function () { var p = Page(x); x.pages.push(p); return p; }; x.addInitScript = async function (f, a) { x.init.push(typeof f === 'string' ? f : '(' + f + ')(' + (a === undefined ? '' : JSON.stringify(a)) + ')'); }; x.route = async function (g, h) { x.routes.unshift([glob(g), h]); }; x.close = async function () { for (var p of x.pages) await p.close(); }; return x; }, close: async function () {} };
+var browser = { newContext: async function (o) { var x = { o: o || {}, local: {}, init: [], routes: [], pages: [] }; x.newPage = async function () { var p = Page(x); x.pages.push(p); return p; }; x.addInitScript = async function (f, a) { x.init.push(typeof f === 'string' ? f : '(' + f + ')(' + (a === undefined ? '' : JSON.stringify(a)) + ')'); }; x.route = async function (g, h) { x.routes.unshift([glob(g), h]); }; x.close = async function () { for (var p of x.pages) await p.close(); }; return x; }, close: async function () { if (pilotDone) pilotDone(); } };
 var get = function (p) { var x = new XMLHttpRequest(); x.open('GET', p, false); x.send(); if (x.status !== 200) throw new Error('no ' + p); return x.responseText; };
 var FS = { readFileSync: get, readdirSync: function () { return MISSIONS; }, existsSync: function () { return true; } }, VM = { runInNewContext: function (code, box) { if (!box.window) box.window = box; var k = Object.keys(box); return new Function('box', 'with (box) { ' + code + '\n}')(box); } };
 var req = function (n) { return { playwright: { chromium: { launch: async function () { return browser; } } }, fs: FS, vm: VM, buffer: { Buffer: {} }, path: { join: function () { return [].join.call(arguments, '/'); } }, './pilot.js': {} }[n]; };
-var AF = Object.getPrototypeOf(async function () {}).constructor, DIR = '/e63334287a3deaa3/ironwing/tests';
+var pilotDone = null, AF = Object.getPrototypeOf(async function () {}).constructor, DIR = '/e63334287a3deaa3/ironwing/tests';
 (async function () {
   var names = (Q.get('p') || '').split(',');
   if (Q.get('wait')) { log('press the page'); await new Promise(function (r) { addEventListener('click', r, { once: true }); }); }
@@ -44,7 +44,7 @@ var AF = Object.getPrototypeOf(async function () {}).constructor, DIR = '/e63334
       } else if (Q.get('t') === 'look') { await new AF('browser', 'log', 'sleep', 'Q', get('/zz-look.js'))(browser, log, sleep, Q); }
       else {
         var s = get(DIR + '/' + (Q.get('t') || 'play') + '.js').replace(/^#!.*/, '').replace(/const con = \[\]; for[\s\S]*?ok\(con\.every[^\n]*\n/, "console.log('  (contrast on white: not looked at here)');\n");
-        await new Promise(function (r) { new Function('require', 'process', 'console', '__dirname', 'module', 'exports', s)(req, { env: { BASE: '' }, argv: ['', '', names[i]], exit: r, stdout: { write: log } }, con, DIR, {}, {}); });
+        await new Promise(function (r) { new Function('require', 'process', 'console', '__dirname', 'module', 'exports', s)(req, { env: { BASE: '', V: Q.get('v') || '', SEED: Q.get('seed') || '' }, argv: ['', '', names[i]].concat((Q.get('a') || '').split(',').filter(Boolean)), exit: r, stdout: { write: log } }, con, DIR, req.main = {}, {}); if (Q.get('t') === 'pilot') pilotDone = r; });
       }
     } catch (e) { log('FAIL', names[i], 'stopped', String(e.stack || e).slice(0, 600)); }
     CT.slice().forEach(function (c) { if (c.f) c.f.remove(); }); CT.length = 0; log('== ' + names[i] + ' ' + Math.round((Date.now() - t1) / 1000) + ' s');
