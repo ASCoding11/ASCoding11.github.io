@@ -22,5 +22,7 @@
  {"name":"1 Sutton Place South's neighbour at 55th to 56th by the river (greyish pink brick, white parapets, after a street photograph of 2024)","at":[1905.5,-843.2],"mat":"pinkbeige","keep":1},
  {"name":"60 Sutton Place South (sand to orange-brown brick; street photographs of 2024)","at":[1816.6,-683.3],"mat":"ochre","keep":1},
  {"name":"50 Sutton Place South (tan brick; street photographs of 2024)","at":[1836.4,-762.5],"mat":"tan","keep":1},
- {"name":"401 E 60 St (tower of 2000: cream walls, broad bands of windows; street photograph of 2015 and air photographs of 2019)","at":[1689.0,-1257.2],"form":"condo","mat":"cream"}
+ {"name":"401 E 60 St (tower of 2000: cream walls, broad bands of windows; street photograph of 2015 and air photographs of 2019)","at":[1689.0,-1257.2],"form":"condo","mat":"cream"},
+ {"name":"801 First Avenue, the corner of 45th Street (1951: smooth limestone, five floors, plain steel windows, no balconies; street photograph of 2024)","at":[1614.1,-22.5],"form":"civic","mat":"limegrey","floors":5,"ground":4.6,"shop":"","bal":0},
+ {"name":"809 First Avenue (dark brick at the sides, the avenue front dark metal and glass, no balconies; street photograph of 2024)","at":[1622,-46.3],"form":"intl","mat":"blackmetal","floors":13,"ground":4.6,"bal":0}
 ]
