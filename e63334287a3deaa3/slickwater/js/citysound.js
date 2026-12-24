@@ -116,6 +116,8 @@
     // rooms of js/rooms/, by their id (those of js/rooms/corner.js have a number behind it). own: a noise of nearsound.js that comes from one spot
     [/^clock$/, { echo: 'library', bed: { wind: 0.1 }, now: [['clang', 14, 5, 9, 0.12], ['flap', 30, 5, 12, 0.2]], own: 'tower' }],
     [/^stacks$/, { echo: 'library', bed: { hvac: 0.14 }, now: [['page', 160, 4, 14, 0.3], ['door.wood.shut', 8, 14, 24, 0.12]], own: 'rail' }],
+    [/^arch$/, { echo: 'station', bed: { hall: 0.34 }, now: [['step.heel', 200, 6, 16, 0.24], ['chime', 10, 25, 45, 0.16]] }], [/^office$/, { echo: 'room', bed: { hvac: 0.24 }, now: [['phone.buzz', 40, 5, 14, 0.22], ['drawer', 50, 4, 10, 0.18], ['page', 60, 4, 10, 0.24], ['lift.ding', 14, 8, 14, 0.2]] }], [/^penthouse$/, { echo: 'room', bed: { wind: 0.16, hvac: 0.05 }, now: [] }],
+    [/^pier$/, { echo: 'garage', bed: { river: 0.14, hvac: 0.08 }, now: [['drip', 160, 4, 14, 0.3], ['clang', 14, 8, 16, 0.1], ['pipe', 8, 12, 24, 0.14]] }], [/^seaport$/, { echo: 'concourse', bed: { market: 0.55, hvac: 0.3 }, now: [['till', 60, 4, 12, 0.22], ['case.stone', 90, 4, 12, 0.16], ['glasses', 50, 5, 12, 0.24], ['drip', 60, 3, 9, 0.2]] }],
     [/^gallery$/, { echo: 'concourse', bed: { hvac: 0.12 }, now: [['step.heel', 170, 4, 12, 0.22], ['page', 24, 4, 9, 0.25]] }],
     [/^nine$/, { echo: 'room', bed: { kitchen: 0.42, hvac: 0.12, bar: 0.16 }, now: [['glasses', 150, 3, 8, 0.3], ['till', 26, 4, 7, 0.25], ['chair', 60, 3, 8, 0.28]] }],
     [/^slice\d/, { echo: 'room', bed: { hvac: 0.36, kitchen: 0.12 }, now: [['door.metal', 60, 3, 5, 0.18], ['till', 50, 3, 5, 0.25], ['coins', 30, 3, 5, 0.2]] }], [/^grocer\d/, { echo: 'room', bed: { hvac: 0.5 }, now: [['till', 60, 3, 6, 0.25], ['can', 14, 4, 8, 0.1]], tube: true }],
