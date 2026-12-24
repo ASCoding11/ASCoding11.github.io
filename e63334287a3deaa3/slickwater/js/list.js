@@ -419,7 +419,9 @@
       sets/forecourt
       sets/under
       sets/wedding
+      city/cuts
       city/railcut
+      city/ramps
       city/yards
       city/rooftops
       city/boards
