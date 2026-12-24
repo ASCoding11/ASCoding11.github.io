@@ -833,7 +833,9 @@
       var won = [];
       D.TROPHIES.forEach(function (t) { if (S.troph[t.id] || count(t.kind) < t.n) return; S.troph[t.id] = 1; if (t.sec) won.push(t); else emit({ k: 'trophy', t: t }); });
       if (!won.length) return;   // the ones that pay money come as one message (a save from before them wins a dozen the moment it opens), three times the money at most
-      var pay = rateAll(false) * saleMult() * won[0].sec * Math.min(3, won.length); S.cash += pay;
+      // (right after a cash-in nothing earns yet, and that is when the ones for cashing in and for Stars are won: then they pay what
+      // Head Start gives, so the run starts with twice as much. The income of the old run would buy the whole new one at once)
+      var pay = Math.max(rateAll(false) * saleMult() * won[0].sec, core.headCash(), D.POWERS.head.cash[0]) * Math.min(3, won.length); S.cash += pay;
       emit({ k: 'trophy', t: won[won.length - 1], n: won.length, cash: pay });
     }
     core.checkNow = function () { checkGoal(); checkTrophies(); };

@@ -1014,7 +1014,7 @@
       return out;
     };
     var potV = new THREE.Vector3(), LEAF = 1.6, leafN = -1, leafL = [];
-    W.leaves = function () {   // every tree's round top; looked up again when a building with trees comes or goes
+    W.leaves = function () {   // every tree's round top; looked up again when a building with trees comes or goes, and once more when it has sprung up
       var on = pots.filter(inScene); if (on.length === leafN) return leafL;
       leafN = on.length; leafL = crowns.concat(on.map(function (t) { var k = t.userData.k; t.getWorldPosition(potV); return [potV.x, potV.y + 3.2 * k, potV.z, 1.8 * k + 0.3]; }));
       return leafL;
@@ -1148,6 +1148,7 @@
         var e = k <= 0 ? 0.001 : k >= 1 ? 1 : 1 - Math.pow(2, -9 * k) * Math.cos(k * Math.PI * 3.2);
         a.g.scale.set(Math.max(0.001, 0.4 + 0.6 * e), Math.max(0.001, e), Math.max(0.001, 0.4 + 0.6 * e));
         if (k > 0 && !a.burst) { a.burst = true; var b = new THREE.Box3().setFromObject(a.g), c = b.getCenter(new THREE.Vector3()), wdt = Math.min(14, Math.max(3, b.max.x - b.min.x)); W.puff(c.x, 0.5, c.z, 24, 0xffffff, wdt); W.confetti(c.x, 2, c.z, lo ? 50 : 110, wdt); W.sparkle(c.x, 2, c.z, 30, null, 1.6); }
+        if (k >= 1) leafN = -1;   // its trees stand where they stay now (W.leaves)
         return k < 1;
       });
       spark.forEach(function (p) { if (p.t >= p.life) return; p.t += dt; var k = p.t / p.life; p.vy -= p.g * dt; p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.position.z += p.vz * dt; p.s.scale.setScalar(p.sz * (1 - k * 0.6)); p.s.material.opacity = 1 - k * k; if (k >= 1) p.s.visible = false; });

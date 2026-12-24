@@ -1458,6 +1458,11 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     });
     assert.ok(n > 30000, n + ' looks'); assert.ok(close.length < n * 0.002, close.length + ' of ' + n + ' too close: ' + close.slice(0, 5).join(' | '));
   });
+  test('town: the leaves the camera keeps out of are those of the real trees once a building has sprung up', () => {
+    const t = town(), { W } = t, c = mk(), list = () => W.leaves().map(q => q.map(x => x.toFixed(2)).join()).sort().join(' '); W.sync(c); let grew = 0;
+    for (const p of D.PADS) { const n = W.leaves().length; next(c, p.id); W.sync(c, 0.1); if (W.leaves().length > n) grew++; for (let i = 0; i < 20; i++) { W.update(0.1, c, null); W.leaves(); } }
+    const all = W.leaves().length, had = list(); W.sync(c); const u = town(); u.W.sync(c); u.W.update(0.1, c, null); assert.ok(grew > 1, grew + ' buildings with trees'); assert.strictEqual(u.W.leaves().length, all); assert.strictEqual(had, u.W.leaves().map(q => q.map(x => x.toFixed(2)).join()).sort().join(' '));
+  });
   test('camera: never in the leaves of a tree, nor right behind them, in the street, the planters and beside the buildings', () => {
     const t = town(), { W, L } = t, c = mk(); D.PADS.forEach(p => next(c, p.id)); W.sync(c); W.update(0.1, c, null); const all = W.leaves(); assert.ok(all.length > 60, all.length + ' trees'); let n = 0;
     all.forEach(q => { for (let k = 0; k < 8; k++) { const yaw = k * Math.PI / 4, x = q[0] - Math.sin(yaw) * 8, z = q[2] - Math.cos(yaw) * 8; if (W.collide(x, z, L.BODY).hit) continue;
@@ -1547,6 +1552,13 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
       while (left > 0 && t < 600) { if (!c.S.resto) { t += 4; assert.ok(c.buyWreck(a || c.wrecks().filter(w => c.trade(w.id)).pop().id, true).ok); } const s = c.S.resto.stage; c.restoreWork(0.1); c.step(0.1); t += 0.1; if (id === 'steps') left -= c.S.resto.stage - s; if (c.restoreReady()) { c.finishRestore(false); if (id === 'wreck') left--; } }
       assert.ok(t >= 25 && t <= 75, step + ', ' + id + ' x' + n + ': ' + t.toFixed(0) + ' s'); }
   });
+  test('hand: a car you are restoring stays yours over a reload, also one the crew brought in', () => {
+    const sec = (c, n) => { for (let i = 0; i < n * 10; i++) c.step(0.1); };
+    for (const byMe of [true, false]) { const c = mk(rich('arena')); c.S.auto.resto = false; c.S.resto = null; c.S.cash = 1e30; const w = c.wrecks().filter(w => c.trade(w.id)).pop(); assert.ok(c.buyWreck(w.id, byMe).ok); c.mine = 'resto'; for (let i = 0; i < 50; i++) { c.restoreWork(0.1); c.step(0.1); } assert.ok(!c.S.resto.help);
+      if (!byMe) { c.mine = ''; sec(c, 20); assert.ok(!c.S.resto.help, 'the crew leaves a car alone that you began'); }
+      c.touch(); const d = mk(JSON.parse(JSON.stringify(c.S)), c.clock.t + 5000); d.welcomeBack(); d.mine = ''; sec(d, 15); assert.ok(d.S.resto && !d.S.resto.help, 'still yours after a reload'); sec(d, 60); assert.ok(!d.S.resto || d.S.resto.help, 'and theirs if you never come'); }
+  });
+  test('cup: its name follows a change of language', () => { const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'); assert.ok(/'backroom:lang', function \(\) \{[^}]{0,80}PAD\.cup\.name = cupName\(S\.cups \+ 1\)/.test(g)); });
   test('hand: a contract pays more for your own part of it, nothing more for the crew\'s, and says how much', () => {
     const done = f => { const c = mk(rich('tower')); c.S.contracts = { offer: [], active: [{ id: 'serve5', n: 0, g: 40 }], done: {} }; let e; for (let t = 0; t < 900 && !e; t += 0.1) { f && f(c); c.step(0.1); e = c.ev.find(e => e.t === 'contract'); c.ev.length = 0; } return e.cash / c.handRate(); };
     const crew = done(), me = done(fixing), k = D.HAND.con[0] + D.HAND.con[1] * 2; assert.ok(me - crew > k * 0.8 && me - crew < k * 1.2, crew.toFixed(1) + ' and ' + me.toFixed(1) + ' s of income');

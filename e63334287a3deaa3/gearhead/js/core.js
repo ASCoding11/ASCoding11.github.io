@@ -562,7 +562,8 @@
     core.wreckPrice = function (id) { return Math.round(core.listNow(id) * D.WRECK_PRICE); };
     // the list price stock, wrecks and their parts are a share of: the first of a dear car, the one in data.js, or more in a busy shop
     core.listNow = function (id) { return core.trade(id) ? Math.max(CAR[id].price, D.TRADE.cost * D.TRADE.secs[CAR[id].tier] * core.shopRate()) : core.carPrice(id); };
-    var mineTill = 0;   // a wreck you bought yourself for a job of today: the restorers leave it to you until then (S.time)
+    // a wreck you bought or work on yourself: the restorers leave it to you until then (S.time). After a reload, too, if none of them has touched it
+    var mineTill = S.resto && !S.resto.help ? S.time + D.HAND.hold : 0;
     core.buyWreck = function (id, me) {
       if (!has('resto') || S.resto || !CAR[id] || core.wrecks().indexOf(CAR[id]) < 0) return { ok: false, why: S.resto ? 'The restoration bay is busy' : 'Not available' };
       if (!spend(core.wreckPrice(id))) return { ok: false, why: 'Not enough cash' };
@@ -589,7 +590,7 @@
       var need = core.restoreNeed() * D.RESTORE[r.stage].work;
       if (r.work >= need) { r.work = 0; r.stage++; r.paid = false; emit({ t: 'stage', stage: r.stage }); if (byMe) core.jobs.did('stage', { id: r.id, whole: r.stage >= D.RESTORE.length && helped !== r.uid }); }
     }
-    core.restoreWork = function (dt) { handAt = S.time; if (S.resto && !core.restoreReady()) restoSecs += dt; if (S.resto && !core.restoreReady()) { if (mineTill) mineTill = Math.max(mineTill, S.time + D.HAND.hold); } restoreAdd(Math.min(dt / D.HAND.car * core.restoreNeed(), dt * core.workMult() * core.restoreSpeed() * upMult('resgear')), true); return S.resto ? S.resto.stage : -1; };
+    core.restoreWork = function (dt) { handAt = S.time; if (S.resto && !core.restoreReady()) { restoSecs += dt; if (!S.resto.help) mineTill = Math.max(mineTill, S.time + D.HAND.hold); } restoreAdd(Math.min(dt / D.HAND.car * core.restoreNeed(), dt * core.workMult() * core.restoreSpeed() * upMult('resgear')), true); return S.resto ? S.resto.stage : -1; };
     core.restoreReady = function () { return !!(S.resto && S.resto.stage >= D.RESTORE.length); };
     core.finishRestore = function (keep) {
       if (!core.restoreReady()) return { ok: false };

@@ -461,7 +461,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     `core.jobs.yours` answers; it never holds while you are away or somewhere else, so a job you skip costs nothing.
     The two restoring jobs count on `HAND.car` seconds a car and ask for 12 to 16 steps or 2 to 3 wrecks: 28 to 62 s.
     While you stand at the restoration bay, Auto-restore brings the wreck a job names in next. A wreck you buy
-    yourself while such a job is open is left to you for three minutes (`D.WRECK_HOLD`), wherever you are. Gift
+    yourself while such a job is open is left to you for three minutes (`D.WRECK_HOLD`), wherever you are. A car you began, also one
+    the crew brought in, stays yours for 45 s after your last work on it (`D.HAND.hold`), and after a reload. Gift
     boxes land sooner while a job wants them. At the showroom the 45 seconds only count while a buyer is there:
     waiting for one is not idling (`tick` in `js/jobs.js`).
   - `core.jobs.drove(dt, car)` is called from `drive()` and counts metres, slides, bumps and deliveries. The

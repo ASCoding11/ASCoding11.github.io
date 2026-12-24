@@ -181,6 +181,10 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
     e.S.stats.taps = 16000; e.S.stats.wakes = 180; e.checkNow(); const m = e.saleMult(), n = e.trophies(), all = e.trophiesAll(); e.S.stats.wakes = 200; const c0 = e.S.cash; e.checkNow();
     ok(got.length === 2 && got[0].n === 4 && got[1].n === 1 && got[1].cash > 0 && e.S.cash - c0 >= got[1].cash, 'one message for four, then one for one, each with its money: ' + got.map(x => x.n));
     ok(got[0].cash / got[1].cash < 3.01 && e.saleMult() === m && e.trophies() === n && e.trophiesAll() === all + 1, 'no more income for good, and never a pile of money');
+    // the ones for cashing in come when nothing earns yet
+    for (const head of [0, 5]) { const p = fresh(), won = []; p.S.stars = 3000; p.S.pow.head = head; p.S.stats.prest = 11; for (let k = 10; p.starsFor() < 50 && k < 300; k++) p.S.runEarn = p.S.starEarn = p.S.totalEarn = Math.pow(10, k); p.checkNow(); p.on(x => { if (x.k === 'trophy' && x.t.sec) won.push(x); }); ok(p.prestige() > 0, 'cashed in'); const start = p.S.cash; p.checkNow();
+      ok(won.length === 1 && won[0].cash >= Math.max(500, start) && near(p.S.cash, start + won[0].cash), 'a trophy for cashing in pays, with Head Start ' + head + ': $' + (won[0] || {}).cash); }
+    ok(/e\.t\.sec \? '\+' \+ money\(e\.cash\)/.test(require('fs').readFileSync(__dirname + '/js/game.js', 'utf8')), 'and never says +2% for good');
     const f = MLCore.create(JSON.parse(JSON.stringify(e.S))); let more = 0; f.on(x => { if (x.k === 'trophy') more++; }); f.checkNow(); ok(!more, 'not again after loading'); }
   { // past the list, the amounts already earned are one message
     const e = fresh(); let n = 0, last; e.on(x => { if (x.k === 'goal') { n++; last = x; } }); e.S.goal = D.GOALS.length; e.S.totalEarn = 5e40; for (let i = 0; i < 5; i++) e.checkNow();

@@ -170,6 +170,8 @@ December 2026) are for day 4 and on, when a visit is often only building up agai
 cash-in does not take away (slackers woken, taps, bones, Stars, floors of the Golden Headframe). They pay 10 minutes
 of income once, not 2%: at 2% each the whole game was a day and a half shorter. Several won at one moment (an old
 save) come as one message with three times the money at most, and so do the endless "Earn $X" goals already passed.
+(Won right after a cash-in, when nothing earns yet, they pay what Head Start gives, at least $500: the old run's income
+would buy the whole new run at once.)
 
 **Prestige (Stars):** Stars come from everything the mines have ever earned (`starEarn`, never bought cash):
 `starsAt(E) = floor(10·((E / $100K)^0.066 − 1))`, and cashing in pays `starsAt(starEarn) + starOff − stars` (needs

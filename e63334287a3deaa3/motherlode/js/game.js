@@ -272,7 +272,7 @@
         var gb = q('#goal'); gb.classList.remove('done'); void gb.offsetWidth; gb.classList.add('done');
         flyCoins((WW / 2), camY + 200 / SC, 8);
         break;
-      case 'trophy': AU.play('trophy'); toast('🏆 ' + (e.n > 1 ? L('{n} new trophies', { n: e.n }) : L('Trophy: {n}', { n: L(e.t.name) })), e.cash ? '+' + money(e.cash) : L('+2% income for good'), 'pink'); break;
+      case 'trophy': AU.play('trophy'); toast('🏆 ' + (e.n > 1 ? L('{n} new trophies', { n: e.n }) : L('Trophy: {n}', { n: L(e.t.name) })), e.t.sec ? '+' + money(e.cash) : L('+2% income for good'), 'pink'); break;
       case 'mine':
         // large: the camera cuts to the new mine under a flash, and the banner says what it is worth
         AU.play('welcome'); AU.play('build'); buzz(40); kick(0.8); party(140, null, null, true);
