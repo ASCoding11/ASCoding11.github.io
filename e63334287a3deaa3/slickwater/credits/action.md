@@ -264,3 +264,6 @@ Seven shaders were built in the middle of a fight. Two were the skid marks (made
 **What earlier thumb results are worth.** Until now the test itself had three faults: on the High Line it fought in the street below, it began before the walking grid was ready, and the bug above left the "Washington Square" fights in Times Square. It also never turned round to whoever was hitting it. All four are mended; thumb results from before this section don't count for those places.
 
 **Still open.** On the High Line round -877,1650 there is nothing to hide behind: railings along the sides, benches 40 cm high. Guards stand in the open there because there is nothing else.
+
+## One floor up was out of the world (`tests/roofdoor-check.js`, December 2026)
+In the precinct (Evidence, `inside`) you begin on the stair to the roof door. That second flight was missing from the room's list (`flights` in `js/rooms/precinct.js`), so nobody but the player knew a way up: the guards crowded on the spot right under you, searched there and went back to doing nothing with you in plain view above them. Now they know the way and fire up the stairs from its foot. The careful bot won 5 of 10 goes before (24 to 50 s) and 4 of 4 after, in 8 to 10 s and without a scratch: it looks down on them. That is likely too easy now.
