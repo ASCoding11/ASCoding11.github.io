@@ -668,5 +668,8 @@
 {"area": "eastside", "name": "The library with the green roof, Fifth Avenue at 40th", "at": [575, 1.8, 427, 90, 14]},
 {"end": "add your views above this line, one a line, each with a comma"},
 {"area": "downtown", "name": "The old post office over the painted lot, Vesey Street", "at": [512, 1.7, 5512, 30, 12]},
-{"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]}
+{"area": "downtown", "name": "The footbridge over Trinity Place", "at": [668, 1.7, 5948, 20, 10]},
+{"area": "downtown", "name": "Trinity Church, the tower", "at": [778, 1.7, 5915, 235, 28]},
+{"area": "downtown", "name": "The Exchange's corner door, Wall and New Street", "at": [816, 1.7, 5938, 155, 16]},
+{"area": "downtown", "name": "The post office from Barclay Street", "at": [676, 1.7, 5370, 225, 22]}
 ]

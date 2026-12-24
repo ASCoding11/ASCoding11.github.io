@@ -73,3 +73,5 @@ The office towers of downtownoffice.js: shapes from the laser scan (NOAA) and th
 Eaves and ridges of Schermerhorn Row (downtownlofts.js): the laser scan of 2017 (NOAA).
 
 The corner of Vesey and Church Street (downtownvesey.js, 30 Vesey Street and 10 Barclay Street in downtownbway.js, 15 Park Row in fidi.js, 1, 25 and 33 Park Row, 222 and 225 Broadway in downtownoffice.js): measured in an open street photo of 25 October 2025 on Panoramax (jg13, etalab-2.0; tools/photos/pairs.json, number 20), only looked at. The paintings on the lot are our own. The footbridge over Trinity Place: place, length and height from the laser scan (NOAA) and the City's outline; what it is made of is our guess.
+
+Trinity Church's tower and the corner of the Exchange's annex at Wall and New Street (fidi.js), 90 Church Street's front on Church Street (downtownvesey.js) and St. Peter's on Barclay Street (downtownmarks.js): after open street photos of 25 October 2025 on Panoramax (jg13, Licence Ouverte 2.0), only looked at. The eagles and the seals on 90 Church Street are our own.
