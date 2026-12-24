@@ -224,7 +224,7 @@
   // the garden north of the house: flagged paths over the lawn, flowering borders at the foot of the walls
   K.villaGarden = function (y) {
     var W = RP.W, F2 = RP.Flora, P = function (l) { return l.map(function (q) { return { x: q[0], z: q[1] }; }); }, o = { col: C('#cfc6b4'), uvs: 3, cls: 'shell', lift: 0.03, step: 0.5, cols: [-0.75, -0.25, 0.25, 0.75], skirt: 0.12, ground: function (x, z) { return Math.max(W.terrainH(x, z), K.drawnY(x, z)); } }, r = M.rng(19), i;
-    var walk = [[-171, 7], [-171, 12.4], [-170.2, 14.6], [-168.2, 16.2], [-165.6, 16.9], [-163.2, 17], [-157.2, 16.4], [-152, 15.4], [-146, 14.4], [-138.6, 13.2]];
+    var walk = [[-171, 7], [-171, 12.4], [-170.2, 14.6], [-168.2, 16.2], [-165.6, 16.9], [-163.2, 17], [-157.2, 16.3], [-153.7, 14.9]];
     K.sinkUnder(walk, 2.1, 5); K.sinkUnder([[-157.75, 27], [-153.95, 27]], 2.1, 5);
     B.ribbon('flags', P(walk), 1.5, o);
     o.cols = [-0.85, -0.3, 0.3, 0.85]; B.ribbon('flags', P([[-157.75, 27], [-153.95, 27]]), 1.7, o);
@@ -233,7 +233,24 @@
     var A = ['flowers', 'rosemary', 'flowers', 'cistus', 'flowers', 'oleander'], N = ['oleander', 'flowers', 'flowers', 'cistus', 'flowers'];
     row(-181.5, 17.1, -167, 17.1, 0.75, A); row(-161, 17.1, -158.6, 17.1, 0.7, A); row(-157.2, 19, -157.2, 24.4, 0.75, A); row(-157.2, 29.6, -157.2, 35, 0.75, A);   // round the house
     row(-160, 6.9, -147, 6.9, 0.9, N); row(-194.9, 8, -194.9, 35, 1.0, N); row(-139, 17.6, -139, 43, 1.0, N); row(-187.2, 7, -173.5, 7, 0.9, N);   // along the garden wall
-    for (i = 0; i < 90; i++) { var x = -195 + r() * 56, z = 7 + r() * 28; if (x > -183 && z > 16 || Math.abs(x + 171) < 1.4 || Math.abs(z - 16) < 1.6) continue; var h = W.terrainH(x, z); F2.plant('grass', x, h - 0.02, z, r() * 6, 0.45 + r() * 0.3, 0.7, [0.8, 1.05, 0.7]); }   // tufts the mower missed
+    for (i = 0; i < 90; i++) { var x = -195 + r() * 56, z = 7 + r() * 28; if (x > -183 && z > 16 || Math.abs(x + 171) < 1.4 || Math.abs(z - 16) < 1.6 || K.onPaved(x, z, 0.4)) continue; var h = W.terrainH(x, z); F2.plant('grass', x, h - 0.02, z, r() * 6, 0.45 + r() * 0.3, 0.7, [0.8, 1.05, 0.7]); }   // tufts the mower missed
+  };
+
+  // The forecourt inside the villa's front gate: setts from where the asphalt ends, round the umbrella pine in its bed; a kerb of
+  // pale stone, iron gates standing open, a booth one could sit in. (The road used to run on through the booth and the pine)
+  K.forecourt = function (y) {
+    var P = [[-130.6, 17.6], [-132.2, 15.2], [-137.6, 10.2], [-138.4, 9], [-141, 8.7], [-145.4, 9.1], [-149.6, 8.5], [-152.4, 9.2], [-154.2, 11.4], [-154.2, 13.8], [-152.6, 16.2], [-150, 17], [-142.6, 16.6], [-138.4, 20.2], [-137.6, 21.8], [-136.2, 21.8]];
+    K.pave('setts', [-155, 8, -130, 22], K.sdPoly(P));
+    K.inlay([[-130.9, 17.35], [-133.6, 19.4], [-136.3, 21.45]], 0.34); K.inlay([[-138, 10.2], [-138, 15.8]], 0.7);   // where the asphalt ends; the gate's threshold
+    K.inlay([[-141.2, 8.95], [-145.4, 9.35], [-149.6, 8.75], [-152.2, 9.4], [-153.95, 11.5], [-153.95, 13.7], [-152.5, 15.95], [-150.2, 16.7]], 0.3);
+    var px = -150, pz = 12, e = K.treeBed(px, pz, 1.5), i, r = M.rng(77), kinds = ['gerRed', 'flowers', 'rosemary', 'gerPink'];
+    if (e != null) for (i = 0; i < 9; i++) RP.Flora.plant(kinds[i % 4], px + Math.cos(i * 0.698) * 0.95, e - 0.05, pz + Math.sin(i * 0.698) * 0.95, r() * 6, 0.6 + r() * 0.2, 0.9, [1, 1, 1]);
+    // the gates, folded back; the booth's plinth, eaves, door, windows and lantern
+    K.railing(-138.45, 10.12, y - 0.1, -141.1, 9.62, y - 0.1, { h: 2.3 }); K.railing(-138.45, 15.88, y - 0.1, -140.9, 16.9, y - 0.1, { h: 2.3 });
+    var bx = -142.8, bz = 11.6, wall = C('#cfc2ab'), F = [[1.1, 0, 1, 0], [-1.1, 0, -1, 0], [0, 1.1, 0, 1]].map(function (q) { var f = K.faceFrame(bx, bz, 1, 0, q[0], q[1], q[2], q[3]); f.fyaw = Math.atan2(q[2], q[3]); return f; });
+    B.box('dressed', bx, y - 0.5, bz, 2.34, 0.92, 2.34, 0, { col: C('#d2c7b2'), cls: 'detail', uvs: 1.6 }); B.box('timber', bx, y + 2.5, bz, 2.56, 0.1, 2.56, 0, { col: C('#5b4636'), cls: 'detail', uvs: 1, ao: 0, bottom: true });
+    RP.Open.add(F[0], 0, y + 0.95, 1.05, 1.05, 'window', { shut: 0, edge: 1, col: C('#3e5a48'), wall: wall }); RP.Open.add(F[2], -0.3, y + 0.95, 1.05, 1.05, 'window', { shut: 0, edge: 1, col: C('#3e5a48'), wall: wall }); RP.Open.add(F[1], 0, y - 0.06, 0.9, 2.1, 'door', { col: C('#3e5a48'), edge: 1, wall: wall });
+    K.wallLamp(F[2], 0.7, y + 1.75);
   };
 
   // ------------------------------------------------------------------ Villa Calcara: the hall and the study

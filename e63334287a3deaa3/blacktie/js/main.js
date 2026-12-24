@@ -64,6 +64,7 @@
     ((RP.map && RP.map.vehicles) || [['city', -16, 15.5, Math.PI / 2], ['spider', 30, 17.5, -Math.PI / 2], ['boat', 30, 52, Math.PI / 2]]).concat(m.vehicles || []).forEach(function (v) { RP.Vehicles.spawn(v[0], v[1], v[2], v[3], v[4]); });
     if (RP.Locker) RP.Locker.start();
     if (m.traffic) RP.Vehicles.prewarm();
+    if (G.night) RP.Searchlight.prepare();
     RP.RoadBlock.start(m.blocks);
     RP.Traffic.start(m);   // bystanders' cars on the coast road (missions with traffic: true)
     // skip to a checkpoint: run the earlier steps' enter() so the world matches, put the player where they were

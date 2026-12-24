@@ -232,7 +232,7 @@
       if (r === COAST && a[0] > 455 && b[0] < 484) return false;                    // the belvedere has its own
       if (r === COAST && a[0] > 997 && b[0] < 1023) return false;                   // so has the bus lay-by
       if (r === COAST && a[0] >= 1252 && a[0] < 1630) return a[0] < 1340 || a[0] > 1545;   // houses line the road round the bowl
-    }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5; } });
+    }, stop: function (x, z) { return Math.hypot(x - 1458, z + 56) < 9.5 || (x < -133.6 && x > -153 && z > 5 && z < 23); } });   // (the piazzetta; the villa's forecourt: K.forecourt)
 
     K.laidOut({ x0: 4, z0: -58, x1: 78, z1: 20 }, early(PADS), early(ROADS)); K.laidOut({ x0: -8, z0: -66, x1: 18, z1: -44 }, early(PADS), early(ROADS)); K.laidOut({ x0: 842, z0: -34, x1: 872, z1: 18 }, early(PADS), early(ROADS));
     buildPiazza();
@@ -267,10 +267,11 @@
       skip: function (x, z, h) { return (terrAt(x, z) > 0.25 && h > 7) || (x > -206 && x < -130 && z > 5 && z < 75) || (Math.abs(x) < 62 && z > 10) || (Math.abs(x - 1420) < 80 && z > 0) || (Math.abs(x - 880) < 19 && z > -56 && h < 6); },
       wild: function (x, z) { return (x < -70 || x > 100) && Math.abs(x - 1420) > 92 && Math.abs(x + 178) > 16 && z < 200; },
       green: function (x, z, h) { return M.clamp(0.25 + M.noise2(x * 0.02 + 3, z * 0.02) * 0.9, 0, 1) * (h > 6 ? 1 : 0.2); },
+      clear: function (x, z, r) { return x + r > -196 && x - r < -138.2 && z + r > 5.75 && z - r < 60; },   // (the villa's garden: they came through its wall)
       onStone: function (x, z, s, top) { reef.push(x, z, s, top); } });
     RP.Far.dress(reef);
     buildGreen();
-    K.growClimbers(); B.finish(); RP.Flora.finish();
+    K.growClimbers(); B.finish(); RP.Flora.finish(); RP.Grass.build();
     RP.map.lamps = K.LAMPS.slice(); RP.map.rooms = K.ROOMS.slice();
     W.buildNav(1);
     W.buildCover();
@@ -288,7 +289,7 @@
     // Villa Calcara's estate is marked occupied only to keep houses off it: inside its walls the garden is a watered
     // lawn (it read as grey trodden earth), and outside them the headland keeps its own scrub
     var villa = x > -204 && x < -132 && z > 7 && z < 73;
-    if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; dry = 1; }
+    if (x > -196.5 && x < -137.5 && z > 5.5 && z < 66) { lawn = 1; veg = 1; }   // (where it gets steep the headland's own rock shows)
     else if (occ && !villa) { r = 0.98; g = 0.94; b = 0.88; veg = 0.12; }
     else if (te > 0.3 && h > 9) { veg = 0.7; dry = z > coast0(x) - OFF - 72 ? 0 : 1; }   // (lower down the walls are real)
     else {
@@ -695,7 +696,7 @@
     // (the booth stands inside the gateway on its south side, on level ground and clear of the pool)
     B.box('aged', -142.8, by, 11.6, 2.2, 2.6, 2.2, 0, { col: C('#efe6d6'), collide: 'plaster', cover: true, kind: 'booth', cls: 'shell', uvs: 3 });
     B.geo('roof', K.hipGeo(2.8, 2.8, 0.8), -142.8, by + 2.6, 11.6, 0, 1, 1, 1, C('#ffffff'), { cls: 'shell' });
-    K.lamp(-136, 8.6, null); K.lamp(-136, 17.4, null);
+    K.lamp(-136, 8.6, null); K.lamp(-137.1, 18.2, null);
     // gardens inside the walls: cypress avenue, umbrella pines, hedges (block sight), lemon trees
     for (i = 0; i < 6; i++) { K.tree('cypress', -192, 10 + i * 4.4); }
     K.tree('pine', -150, 12); K.tree('pine', -186, 66); K.tree('pine', -142, 52);
@@ -706,7 +707,7 @@
       var hb = Math.min(W.terrainH(hx2 - 2, 11.6), W.terrainH(hx2 + 2, 11.6), W.terrainH(hx2, 12.4)) - 0.25;
       K.hedge(hx2, hb, 12, 4.4, 1.25, 1.0, 0); K.skip(i ? 2 : 6);   // (6: the first of the old hedges also made its shape)
     }
-    K.keepDraws(0, function () { K.villaGarden(y); }, 0.29);
+    K.keepDraws(0, function () { K.forecourt(y); K.villaGarden(y); }, 0.29);
     // things to hide behind where the grounds are open. On the terrace: flowers in stone troughs between the doors and at
     // the head of the cliff steps, a lemon tree in a stone bed where two of the inlaid bands cross. On the lawns: more of
     // the clipped hedge. By the service gate, inside and out: the caterers' delivery, still in its crates
@@ -720,7 +721,7 @@
       K.crate(-166.9, 2.5, 0.1, 1.1, null, g(-166.9, 2.5)); K.crate(-165.7, 2.2, -0.24, 1.0, '#8f7253', g(-165.7, 2.2)); K.box(-166.85, 2.45, g(-166.9, 2.5) + 1.1, 0.35, '#e9c93a', 1);
       K.crate(-175.2, 8.4, -0.08, 1.05, '#8f7253', g(-175.2, 8.4)); K.crate(-176.4, 8.2, 0.2, 1.1, null, g(-176.4, 8.2)); K.box(-174.2, 8.5, g(-174.2, 8.5), 1.3, '#e9c93a', 2);
     }, 0.47);
-    [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-141, 14.5]].forEach(function (t) { K.tree('lemon', t[0], t[1], y); });   // round the pool, not in it
+    [[-153.5, 37.6], [-146.5, 37.8], [-141, 37.6], [-147.2, 8.1]].forEach(function (t, i) { K.tree('lemon', t[0], t[1], i < 3 ? y : null); });   // round the pool, not in it; by the forecourt
     // lemon terraces below the villa (stealth route): dry-stone retaining walls and pergolas
     // the upper terrace (20 m): a grove of nine lemons under a pergola of chestnut poles, west of the stair path's last
     // flight up to the service gate. (It used to run through the garden wall, with a retaining wall buried in the lawn.)

@@ -185,7 +185,7 @@
     var sp = p.speed;
     p.noise = p.stealth ? (sp > 0.3 ? TU.noiseStealth : 0) : sp > 5 ? TU.noiseSprint : sp > 2.5 ? TU.noiseJog : sp > 0.4 ? TU.noiseWalk : 0;
     footsteps(p, dt);
-    p.vis = (p.stealth ? 0.55 : 1) * (RP.G.night ? 0.7 : 1) * (p.state === 'cover' && !p.aiming ? 0.6 : 1);
+    p.vis = (p.stealth ? 0.55 : 1) * (RP.G.night && !RP.Searchlight.lit() ? 0.7 : 1) * (p.state === 'cover' && !p.aiming ? 0.6 : 1);
     // interact (objectives, weapon swaps), drop the weapon in hand
     if (I.pressed('interact')) RP.emit('interact', p);
     if (I.pressed('enter') && p.state === 'move' && !p.swap) RP.Vehicles.interact(p);

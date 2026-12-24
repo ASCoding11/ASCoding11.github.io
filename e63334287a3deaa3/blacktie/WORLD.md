@@ -7,7 +7,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 
 | File | What it makes |
 |---|---|
-| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the three times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
+| `js/render.js` | the renderer, the three qualities (`RP.QUALITY`), the four times of day (`R.ATMOS`), the sun's two shadow maps, contact shading, the final grade |
 | `js/sky.js` | the photographed sky, and everything that reads it: reflections, the light in the shade, the haze, the light inside rooms and tunnels |
 | `js/scans.js` | loads the scanned surfaces (`assets/tex/`) |
 | `js/maptex.js` | the town's one material: every wall, floor, sign and cloth is a line in its table (`def`) |
@@ -15,6 +15,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/build.js` | merges boxes, quads and shapes into chunks and streams them; draws the land at three distances |
 | `js/openings.js` | windows, doors and shops, all drawn by one shader, with real frames and shutters near by |
 | `js/flora.js` | every plant, four levels of detail each |
+| `js/grass.js` | real blades of grass on lawns and meadows near the camera, on all three qualities |
 | `js/rocks.js` | scanned rock faces and boulders set into the slopes |
 | `js/cars.js`, `js/craft.js` | the shapes of cars, the launch, small boats, scooters, van, coach, nets |
 | `js/mapkit.js` | the builders the map is written with (`RP.Kit`): land, stairs, lamps, tables, trees, planters |
@@ -24,6 +25,7 @@ note on its own part; this page is the map of them, the rules that are easy to b
 | `js/far.js` | the coast past either end, the islets and the mountains behind: seen, never reached |
 | `js/fx.js` | smoke, dust, fire and explosions, lit by the sun and the sky like everything else; bullet marks; the dark patch under a car |
 | `js/marks.js` | tyre marks on the road (and dents in cars) |
+| `js/searchlight.js` | the helicopter's light at dusk: a moving light in every lit material, its beam and its glare |
 
 ## Rules that are easy to break
 
@@ -104,9 +106,14 @@ leaves, lit as part of the whole crown and darker the deeper they sit. `K.tree` 
 noted and then placed by `K.plantWild`: one that would stand in paving becomes a tree in a kerbed bed, a pot against a wall, or
 nothing. Ivy and bougainvillea are noted by `K.climbers` and grown at the very end, cut back round every window and door.
 
+Grass needs no placing: `RP.Grass.build` runs last and puts blades wherever the land's own pictures say lawn or meadow, in the same colours, so where
+the blades stop the ground carries on. A floor keeps them off if it is a box, a ramp, a ribbon or `K.pave`; anything drawn on
+the ground by other means will have blades coming through it. People press them down (`feet`). How many, how far and how wide: `SIZE`.
+
 ## Light
 
-One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
+Afternoon, `late`, `golden` and `dusk` (the villa, the only mission with `night: true`) are entries of `R.ATMOS`; `late` borrows the golden
+sky and stands the sun higher, so the square isn't all in shade. One sun with two shadow maps: a sharp one round the player, and a wide one over the whole neighbourhood, redrawn only when the player has
 gone 45 m or the time of day changes (layer 1 is what goes into it; layer 2 holds simple stand-ins that only throw shadows). The shade is lit
 by the sky's own picture. Inside rooms and tunnels (`K.room` notes them) that light is cut down and lamps take over. Haze takes the
 sky's colour in the direction looked along, from sixteen colours round the compass at two heights that `tools/sky/pack.py` prints.
@@ -117,7 +124,8 @@ no final pass.
 
 - **Villa Calcara:** the house stands at x -182..-158, z 18..36, floor 24, storeys 3.6 m; the roof terrace's slab is at 31.5 (the
   marksman). The garden falls to about 20 m; its north wall is 2.2 m high over the lemon terrace and can be climbed, with the service gate
-  at x -172.6..-169.4. The first step counts you in above 19.5 m.
+  at x -172.6..-169.4. The first step counts you in above 19.5 m. The front gate stands in the east wall at x -138; behind it `K.forecourt`
+  lays the cobbled yard with the pine in its bed and the booth.
 - **Cathedral square:** the great stair's side walls and end piers are cover with sloping tops. The porch floor starts at the top step
   (x 26.5): anything higher than 0.42 m there stops people. A wall and balustrades close its north edge and the end of its south one
   (one could step off there and walk down under the slab). The square's cover (boxes, flower troughs, planters, urns on the stair)

@@ -68,7 +68,7 @@
   B.reset = function () {
     B.lite = RP.R.qname === 'low';   // the makers of small things give Low plainer shapes: the same places, fewer triangles
     B.buckets = {}; B.handles = {}; B.chunks = {}; B.chunkList = []; B.meshes = []; B.instanced = []; B.tris = 0; B.cls = 'shell';
-    B.crowns = {}; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
+    B.crowns = {}; B.strips = []; B.shades = {}; B.cells = []; B.land = null; RP.Open.reset(); B.farTown = null; B.farLand = null; B.midLand = null; B.rings = []; B.patches = []; B.hills = []; B.low = {}; B.places = [];
   };
   function chunkOf(cx, cz) {
     var k = cx + '|' + cz, c = B.chunks[k];
@@ -247,6 +247,7 @@
       }
       row.v = dist / us; row.x = p.x; row.z = p.z; row.nx = nx; row.nz = nz; R.push(row);
     }
+    B.strips.push(R.map(function (r) { return [(r[0].x + r[m - 1].x) / 2, (r[0].z + r[m - 1].z) / 2, Math.hypot(r[0].x - r[m - 1].x, r[0].z - r[m - 1].z) / 2]; }));   // (nothing grows on it: grass.js)
     var last = null, base = 0;
     function put(h, i) {
       var row = R[i], up = R[Math.min(R.length - 1, i + 1)], dn = R[Math.max(0, i - 1)], b0 = h.b.n;
