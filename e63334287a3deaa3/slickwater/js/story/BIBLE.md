@@ -286,7 +286,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
    She counts to five, aloud. Then opens it.
 6. **Out**, through the garage under the station, in a Patrol car, politely, with everyone waving. Until somebody asks Jonah something on the radio.
 
-**In the notebook:** a drawing of a door. Two locks, nine metres apart. And, on the last page, no words: a clock face at ten past four. In the car park, Mara goes and looks at the Duchess's clock with a torch. It isn't stuck. It's soldered.
+**In the notebook:** a drawing of a door. Two locks, nine metres apart. And, on the last page, no words: a clock face at ten past four. It ends on West 46th Street in Hell's Kitchen, where Mara left the Duchess. She has a parking ticket on her, signed by Ed. Then Mara looks at the clock on the dashboard. It isn't stuck. It's soldered.
 
 **Medals:** *Hat* · *Not a hand laid* (nobody hurt) · *Straight answers* (told Marlow nothing false).
 **Changes:** a Patrol car and uniforms in the garage. Marlow rings you, now and then, from here on.

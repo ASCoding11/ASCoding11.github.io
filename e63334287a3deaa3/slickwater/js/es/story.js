@@ -210,7 +210,7 @@
     'Answer Marlow': 'Contéstale a Marlow',
     'Wait': 'Espera',
     'Drive out. Politely': 'Sal manejando. Con educación',
-    'You are Ed. You are bored.': 'Eres Ed. Estás aburrido.',
+    'You are Ed. You are bored. The Duchess is on West 46th Street.': 'Eres Ed. Estás aburrido. La Duquesa está en West 46th Street.',
     'Hat': 'Gorra',
     'Not a hand laid: nobody hurt': 'Ni un dedo encima: nadie lastimado',
     'Straight answers: told Marlow nothing false': 'Respuestas derechas: no le mentiste a Marlow',
