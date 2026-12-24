@@ -20,55 +20,60 @@ aircraft, briefing, loadout: {bombs, rockets}, build(M, data), setup(M, cp, data
 shape as WWII: Frontline'; `sky` lays a mission's own changes over its mood, `aircraft: 'jet'` puts you in the
 Whistler, and `step` is an optional hook run every simulation step): 0 **Flight School** (training: catapult launch
 from the carrier Resolute, five ring gates on a course that bends back towards the ship, four target drones, a
-practice raft to bomb, land back aboard: drones and raft are put down near where the ship is by then, so the way
-home is never more than 1.5 km), 1 **Dawn Strike** (carrier strike: sink two destroyers of a flotilla steaming east,
-a cruiser for the bonus, fighters overhead; it does not wait for somebody who stays on the deck: the radio asks
-after 60 s and again after 150, and after four minutes the attack has gone in without you), 2 **Hold the Atoll**
-(base defence: scramble from Kestrel Field and break up three raids of level and dive bombers with escorts, which
-come in at 1,000 to 1,400 m because that is as high as a Kestrel can be by the time they are near: she needs about
-90 s from the runway to 1,000 m and 135 s to 1,900 m; on Recruit and Regular the first raid is three bombers from
-14.1 km out, on Veteran four from 12, which is 25 s less (`FIRST`, `RAIDS`), and Regular's fighters there have an
-aim of their own (`regular`), set so that a scripted pilot who aims like a person holds the field about eight tries
-in ten and mostly breaks up one raid or two; a scout circles the field first, and shot down in time he takes 40% off
-what the first raid costs; the last escort of each raid flies ahead of it to meet you (`sent`; on Regular one more
-than the escort in the third), so that the minute a raid takes to come is not empty; the base is lost under 35%
-integrity), 3 **Long Reach** (bomber escort: four of our Heron bombers go from Kestrel Field for the stores on Tern
-Rock; fighters come for them twice on the way in, the second time in two halves and sooner if the first lot is
-beaten early, and meet them head on on the way out, and flak waits over the target; fewer than two Herons bombing
-fails the strike, and so does reaching the end without having fired once since this start, "You left it to your
-wingmen.", with a word from Hale on the way), 4 **Fleet Shield** (fleet defence: torpedo bombers low from the east,
-dive bombers out of the clouds in the west, then both; between two attacks a scout goes round the ship, two and a
-half kilometres or so from you and as far as that allows over to the side the next attack comes from: shot down in
-time he takes 40% off what it costs, as in Hold the Atoll (`M.scout`, for both); keep the Resolute afloat; on
-Regular the last attack has one fighter more, each of them a little less good, set so that a scripted pilot who aims
-like a person wins between six and seven and a half tries in ten: 10 of 16), 5 **Fire on Kalder Reef** (base attack
-at sunset: fuel tanks, radar mast and heavy flak, fighters scrambling from the runway, a first sight of the enemy's
-Wraith jets, which look and leave, then home to land), 6 **Black Water** (night strike: find two blacked-out fleet
-tankers and their destroyers by moonlight and sink both; a burning tanker brings night fighters), 7 **Thunderhead**
-(escorting the jets: four unarmed Whistler jets are ferried to Kestrel Field under a line of thunderstorms, about
-three minutes of flying, through three attacks set by the clock, the last with Wraiths in it, and past one or two
-fighters waiting over the runway; an attack has one fighter less below Veteran; two of the four must land, then you
-do), 8 **The Narrows** (flown in the Whistler: up the fjord that cuts Skarn Island, under a 430 m radar ceiling, to
-destroy two radar masts; more than about 2.5 s above the ceiling wakes the guns on the rim, scrambles the Wraiths
-early and shows the order to stay under it as failed; then out past them, one of the Wraiths coming head on; the
-height on the dial is the height above the sea there, with the ceiling beside it, `M.ceil`), 9 **Last Light** (the
-finale, in the Whistler: clear the enemy carrier Hadrun's fighters ahead of six Herons, sink her before dark, land
-on the Resolute). A mission's `id` is what saves key on and never changes; `num` only orders the list (Fleet Shield
-and Kalder Reef moved from 3 and 4 to 4 and 5 when the campaign grew from five missions to ten). The script API is
-`M.obj/done/lose/isDone/when/after/say/checkpoint/fail/complete`; `M.ship()` and `M.structure()` spawn things that
-stay destroyed when a checkpoint is restored (each has a `uid`, and the checkpoint keeps the list of uids destroyed
-so far); `M.bandits({n, pos, toward, kind, tag, hunt, skill})` spawns a flight of enemy fighters or jets,
-`M.ward(list, title)` puts the aircraft you must keep alive on the HUD with a pip each, `M.alert` shows a mission's
-own warning (the radar ceiling), and a radio line said during `setup` is held and said when play begins
-(`M.opening`), so a film can come first; `M.behind(say)` is for a mission with something to escort: when what you
-escort has flown on without you and nobody is near, one of the fighters round it comes back to meet you,
-`M.lull(fit, rest, fn)` is the pause before the next attack (short if you are sound and have rounds, longer if not),
-`M.site` puts what you defend on the HUD (`{title, short, left(), floor, parts}`: how much is left of it, where it
-is lost, and a pip for each building), `plus: {text, ok}` is one more way to a bronze, `verdict()` gives the results
-screen its own closing words, and `again()` is where a mission begins after you failed it; three medal goals give
-gold, silver or bronze. To add a mission, copy one in `js/missions/`, give it the next `num`, add its `<script>`
-line to the loader list at the bottom of `index.html`, and give it a chapter in `js/story.js` and a film in
-`js/films.js`.
+practice raft to bomb, land back aboard: the rings are set out from the ship as she is at take-off (`GATES`), drones
+and raft near where she is by then, so the way home is never more than 1.5 km), 1 **Dawn Strike** (carrier strike:
+sink two destroyers of a flotilla steaming east, a cruiser for the bonus, fighters overhead; it does not wait for
+somebody who stays on the deck: the radio asks after 60 s and again after 150, and after four minutes the attack has
+gone in without you), 2 **Hold the Atoll** (base defence: scramble from Kestrel Field and break up three raids of
+level and dive bombers with escorts, which come in at 1,000 to 1,400 m because that is as high as a Kestrel can be
+by the time they are near: she needs about 90 s from the runway to 1,000 m and 135 s to 1,900 m; on Recruit and
+Regular the first raid is three bombers from 14.1 km out, on Veteran four from 12, which is 25 s less (`FIRST`,
+`RAIDS`), and Regular's fighters there have an aim of their own (`regular`), set so that a scripted pilot who aims
+like a person holds the field about eight tries in ten and mostly breaks up one raid or two; a scout circles the
+field first, and shot down in time he takes 40% off what the first raid costs; the last escort of each raid flies
+ahead of it to meet you (`sent`; on Regular one more than the escort in the third), so that the minute a raid takes
+to come is not empty; the base is lost under 35% integrity), 3 **Long Reach** (bomber escort: four of our Heron
+bombers go from Kestrel Field for the stores on Tern Rock; fighters come for them twice on the way in, the second
+time in two halves and sooner if the first lot is beaten early, and meet them head on on the way out, and flak waits
+over the target; fewer than two Herons bombing fails the strike, and so does reaching the end without having fired
+once since this start, "You left it to your wingmen.", with a word from Hale on the way), 4 **Fleet Shield** (fleet
+defence: torpedo bombers low from the east, dive bombers out of the clouds in the west, then both; between two
+attacks a scout goes round the ship, two and a half kilometres or so from you and as far as that allows over to the
+side the next attack comes from: shot down in time he takes 40% off what it costs, as in Hold the Atoll (`M.scout`,
+for both); keep the Resolute afloat; on Regular the last attack has one fighter more, each of them a little less
+good, set so that a scripted pilot who aims like a person wins between six and seven and a half tries in ten: 10 of
+16), 5 **Fire on Kalder Reef** (base attack at sunset: fuel tanks, radar mast and heavy flak, fighters scrambling
+from the runway, a first sight of the enemy's Wraith jets, which look and leave, then home to land), 6 **Black
+Water** (night strike: find two blacked-out fleet tankers and their destroyers by moonlight and sink both; a burning
+tanker brings night fighters), 7 **Thunderhead** (escorting the jets: four unarmed Whistler jets are ferried to
+Kestrel Field under a line of thunderstorms, about three minutes of flying, through three attacks set by the clock,
+the last with Wraiths in it, and past one or two fighters waiting over the runway; an attack has one fighter less
+below Veteran; two of the four must land, then you do), 8 **The Narrows** (flown in the Whistler: up the fjord that
+cuts Skarn Island, under a 430 m radar ceiling, to destroy two radar masts; more than about 2.5 s above the ceiling
+wakes the guns on the rim, scrambles the Wraiths early and shows the order to stay under it as failed; a first pass
+that leaves a mast standing is followed on the radio by how to come round for the next, and from there on the failed
+screen's tip for flying into the ground is about that dive (`ridge` in `js/debrief.js`); then out past them, one of
+the Wraiths coming head on; the height on the dial is the height above the sea there, with the ceiling beside it,
+`M.ceil`), 9 **Last Light** (the finale, in the Whistler: clear the enemy carrier Hadrun's fighters ahead of six
+Herons, sink her before dark, land on the Resolute). A mission's `id` is what saves key on and never changes; `num`
+only orders the list (Fleet Shield and Kalder Reef moved from 3 and 4 to 4 and 5 when the campaign grew from five
+missions to ten). The script API is `M.obj/done/lose/isDone/when/after/say/checkpoint/fail/complete`; **PULL UP** on
+the screen is `P.pullUp()` in `js/flight.js`: the path a hand that starts 1.6 s from now and pulls with 60% of the
+wing would fly, against the sea and the land ahead (level, only a hillside in the way counts), so it comes early
+enough to be saved by it from a dive at 600 to 1,000 km/h among the mountains (`tests/play.js helper`); `M.ship()`
+and `M.structure()` spawn things that stay destroyed when a checkpoint is restored (each has a `uid`, and the
+checkpoint keeps the list of uids destroyed so far); `M.bandits({n, pos, toward, kind, tag, hunt, skill})` spawns a
+flight of enemy fighters or jets, `M.ward(list, title)` puts the aircraft you must keep alive on the HUD with a pip
+each, `M.alert` shows a mission's own warning (the radar ceiling), and a radio line said during `setup` is held and
+said when play begins (`M.opening`), so a film can come first; `M.behind(say)` is for a mission with something to
+escort: when what you escort has flown on without you and nobody is near, one of the fighters round it comes back to
+meet you, `M.lull(fit, rest, fn)` is the pause before the next attack (short if you are sound and have rounds,
+longer if not), `M.site` puts what you defend on the HUD (`{title, short, left(), floor, parts}`: how much is left
+of it, where it is lost, and a pip for each building), `plus: {text, ok}` is one more way to a bronze, `verdict()`
+gives the results screen its own closing words, and `again()` is where a mission begins after you failed it; three
+medal goals give gold, silver or bronze. To add a mission, copy one in `js/missions/`, give it the next `num`, add
+its `<script>` line to the loader list at the bottom of `index.html`, and give it a chapter in `js/story.js` and a
+film in `js/films.js`.
 
 **Campaign** (the progression is WWII: Frontline'): one connected story. A mission opens when the one before it is
 done (`IW.unlocked` in `js/core.js`: Flight School and Dawn Strike are open from the start, a finished mission stays
