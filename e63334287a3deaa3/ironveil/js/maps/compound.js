@@ -15,7 +15,7 @@
 (function () {
   'use strict';
   const MO = window.MO, PR = MO.props;
-  const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150, BACK = 90;      // s: how long the enemy's guns take to be called, and the least you get when you come back in with them being called
+  const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150;
   const NESTS = [{ x: -7, z: 18.6, face: 0 }, { x: 2, z: -30, face: 0 }];      // machine-gun nests: the gate road, the yard
   let shells = [];                                                              // what is falling on the compound; not part of the saved state
   /* the alarm: the radio starts calling the guns, and your own two come in from the treeline */
@@ -179,11 +179,9 @@
       const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false; shells.length = 0;
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       for (let i = 0; i < (st.squad || 0); i++) MO.squad.add(['Hale', 'Marsh'][i], MO.player.pos.x + 1.5 + i, MO.player.pos.z + 1.5);      // if they had come in, they are still with you
-      /* back from a checkpoint with the guns being called: a fair minimum. Also when the clock had run out as the checkpoint was made (a charge
-         that went off under the barrage): until 24 December 2026 the barrage was kept in the checkpoint, so every way back in, Continue on
-         the title too, ended about a second later with "The guns found you.", for good. A checkpoint kept by an older page is put right here too */
-      st.barrage = 0; st.bar = 0; if (st.radioDown) st.clockOn = false; else if (st.clockOn || st.called) { st.clockOn = true; st.clock = Math.max(st.clock || 0, BACK); }
-      MO.hud.clock('');
+      if (st.clockOn) st.clock = Math.max(st.clock || 0, 45);        // back from a checkpoint with the clock running: a fair minimum
+      st.bar = 0; MO.hud.clock('');
+      void L;
     },
     onBlow: (M, t, st) => {
       const L = MO.level, R = L.targets[0], Ms = L.targets[1];
@@ -217,15 +215,15 @@
         if (st.expo > 0.55 && !st.track) { st.track = true; MO.enemies.shout(P.pos.x, P.pos.z, 70, P.pos.x, P.pos.z); A.play('whistle', { x: lx, y: ly, z: lz, vol: 1 }); MO.hud.msg(MO.T('Spotted by the searchlight!')); }
         if (MO.enemies.inCombat > 0) st.track = true;
       }
-      // --- the clock: once they know, the radio calls the guns. It stands still while your charge burns on the transmitter: that one is won
+      // --- the clock: once they know, the radio calls the guns
       if (!st.radioDown && !st.called && MO.enemies.alerted) { alarm(M, st); A.play('radio', { vol: 0.8 }); M.say('Radio', 'They are on the set. Calling the guns. You have two and a half minutes.', 4.5); }
-      if (st.clockOn) { if (!L.targets[0].planted) st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
+      if (st.clockOn) { st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
         MO.hud.clock(MO.T('Guns called: {t}', { t: mm + ':' + (ss < 10 ? '0' : '') + ss }));
         if (st.clock <= 0) { st.clockOn = false; st.barrage = 6.5; MO.hud.clock(MO.T('Incoming!')); } }
       if (st.barrage > 0) { st.barrage -= dt; st.bar = (st.bar || 0) - dt;
         if (st.bar <= 0) { st.bar = 1.1; const k = MO.sat(st.barrage / 6.5), a = Math.random() * 6.28, r = 3 + 14 * k, x = P.pos.x + Math.cos(a) * r, z = P.pos.z + Math.sin(a) * r;
           MO.fx.explosion(x, 0.3, z, 1); A.play('explosion', { x: x, y: 1, z: z, vol: 1 }); const dd = Math.hypot(x - P.pos.x, z - P.pos.z); if (dd < 8) P.damage(60 * (1 - dd / 8), x, z, 'shell'); }
-        if (st.barrage <= 0) M.fail('The clock ran out and the guns found you. Blow up the transmitter and the clock stops.'); }
+        if (st.barrage <= 0) M.fail('The guns found you.'); }
     },
     cpLine: 'You go back in from your last charge.', startLine: 'You go back in from the woods.',
     doneLine: 'The mast is down and the radio is silent. The guns stay blind until dawn.'

@@ -85,7 +85,7 @@
     'Lights out. That will make them jumpy, and half blind.': 'Sin luces. Eso los pondrá nerviosos y medio ciegos.',
     'We heard that from the treeline. Coming in!': 'Lo oímos desde la arboleda. ¡Vamos para allá!', 'They are shelling their own compound to get you. Do not stop.': 'Bombardean su propio recinto para darte. No te detengas.',
     'They are on the set. Calling the guns. You have two and a half minutes.': 'Están en la radio. Llaman a los cañones. Tienes dos minutos y medio.',
-    'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The clock ran out and the guns found you. Blow up the transmitter and the clock stops.': 'Se acabó el tiempo y los cañones te encontraron. Vuela el transmisor y el reloj se para.',
+    'Guns called: {t}': 'Cañones pedidos: {t}', 'Incoming!': '¡Obuses!', 'Spotted by the searchlight!': '¡Te vio el reflector!', 'The guns found you.': 'Los cañones te encontraron.',
     'You go back in from your last charge.': 'Vuelves a entrar desde tu última carga.', 'You go back in from the woods.': 'Vuelves a entrar desde el bosque.',
     'The mast is down and the radio is silent. The guns stay blind until dawn.': 'El mástil cayó y la radio calla. Los cañones siguen ciegos hasta el amanecer.',
     // ---- mission 2, Bridge at Dawn
