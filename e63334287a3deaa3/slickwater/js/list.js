@@ -302,6 +302,7 @@
       city/landmarks/lowereastbroadway
       city/landmarks/lowereasteighteenth
       city/landmarks/lowereastseward
+      city/landmarks/lowereastorchard
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
@@ -471,6 +472,7 @@
       rooms/cellar
       rooms/monarch
       rooms/concourse
+      rooms/museum
       es/rooms`,
 
     yards: `
@@ -491,6 +493,8 @@
       sets/westpads
       sets/pads34
       sets/switchyard
+      sets/pier42data
+      sets/pier42
       sets/sights
       sets/terminal
       sets/slips
