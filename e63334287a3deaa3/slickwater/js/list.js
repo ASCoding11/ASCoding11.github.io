@@ -142,6 +142,9 @@
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
       city/landmarks/midwest13
+      city/landmarks/governors-data
+      city/landmarks/governors
+      city/landmarks/islands
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/midwest-cakes

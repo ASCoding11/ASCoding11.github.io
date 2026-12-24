@@ -598,5 +598,9 @@
 {"area": "eastside", "name": "Park Avenue South from 32nd Street", "at": [887, 1.7, 1048, 165, 10]},
 {"area": "eastside", "name": "Madison Avenue from 27th Street", "at": [731, 1.7, 1440, 15, 10]},
 {"area": "eastside", "name": "29th Street west of Park Avenue South", "at": [870, 1.7, 1277, 275, 8]},
+{"area": "downtown", "name": "Governors Island from the end of the world", "at": [1150, 8, 7160, 170, 0]},
+{"area": "midtown east", "name": "Roosevelt Island, the memorial park", "at": [2210, 40, -90, 8, -10]},
+{"area": "midtown east", "name": "Midtown over U Thant Island", "at": [2215, 12, 250, 300, -4]},
+{"area": "midtown east", "name": "Midtown from Gantry Park", "at": [2560, 4, -33, 270, 5]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
