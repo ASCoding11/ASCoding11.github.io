@@ -619,5 +619,10 @@
 {"area": "chelsea", "name": "Its tower at the west end", "at": [-492, 3, 2145, -20, 20]},
 {"area": "chelsea", "name": "The High School of Fashion Industries", "at": [-150, 3, 1669, 15, 14]},
 {"area": "chelsea", "name": "Public School 11 on 21st Street", "at": [-365, 3, 1917, 215, 14]},
+{"area": "lowereast", "name": "Public School 1, Henry Street", "at": [1535.7, 1.8, 4872, 117, 22]},
+{"area": "lowereast", "name": "Essex Street from Rivington, down to the market", "at": [1900, 2, 3752, 134, 9]},
+{"area": "lowereast", "name": "East Broadway under the bridge", "at": [1674, 2, 4692, 93, 9]},
+{"area": "lowereast", "name": "Grand Street at the high school", "at": [1910, 2, 4151, 45, 9]},
+{"area": "lowereast", "name": "Engine 15 and Ladder 18, Broome and Pitt", "at": [2365, 1.8, 3990, -25, 17]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

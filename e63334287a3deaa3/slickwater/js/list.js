@@ -212,6 +212,8 @@
       city/landmarks/lowereast
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
+      city/landmarks/lowereastnewdata
+      city/landmarks/lowereastnew
       city/landmarks/eastsidedata
       city/landmarks/eastsidedata2
       city/landmarks/eastsidebays
