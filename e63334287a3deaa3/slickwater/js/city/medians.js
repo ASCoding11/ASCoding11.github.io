@@ -15,7 +15,7 @@
   var STYLE = D.STYLE = {
     'Park Av': { flowers: ['bedPink', 'bedYellow', 'bedRed', 'bedWhite'], edge: 'hedge', fill: 'flowers' },
     'Broadway': { edge: 'rail', fill: 'shrubs', bench: true }, 'Allen St': { edge: 'rail', fill: 'shrubs' }, 'Pike St': { edge: 'rail', fill: 'shrubs' }, 'Delancey St': { fill: 'shrubs' },
-    'West St': { fill: 'meadow' }, '12 Av': { fill: 'meadow' }, '11 Av': { fill: 'meadow' }
+    'West St': { fill: 'thicket' }, '12 Av': { fill: 'thicket' }, '11 Av': { fill: 'thicket' }
   }, PLAIN = { fill: 'shrubs' };
 
   // one piece of clipped hedge, 1.2 m long (x), 0.5 wide, 0.6 high: a dark heart with leaves on its top and sides
@@ -61,7 +61,7 @@
   // ------------------------------------------------------------------ what is planted
   D.tile = function (t, S) {
     if (!RP.Roads.E.length) return; var t0 = performance.now(), T = t.props[0] || [], tr = [], n = 0, i, x1 = t.x0 + 256, z1 = t.z0 + 256; for (i = 0; i < T.length; i += 6) if (RP.City.kind(T[i], T[i + 2]) === 4) tr.push([T[i], T[i + 2]]);
-    function add(m, x, z, yaw, s, sy, tint) { if (x < t.x0 || x >= x1 || z < t.z0 || z >= z1) return; for (var j = 0; j < tr.length; j++) if (Math.abs(tr[j][0] - x) < 0.45 && Math.abs(tr[j][1] - z) < 0.45) return; if (RP.City.kind(x, z) !== 4) return; S.add(m, x, 0.15, z, yaw, s || 1, sy || s || 1, tint); n++; }
+    function add(m, x, z, yaw, s, sy, tint) { if (x < t.x0 || x >= x1 || z < t.z0 || z >= z1) return; for (var j = 0; j < tr.length; j++) if (Math.abs(tr[j][0] - x) < 0.45 && Math.abs(tr[j][1] - z) < 0.45) return; if (RP.City.kind(x, z) !== 4 || RP.Highway && RP.Highway.walk(x, z, 0.75)) return; S.add(m, x, 0.15, z, yaw, s || 1, sy || s || 1, tint); n++; }
     D.strips(t).forEach(function (r) {
       var K = STYLE[r.name] || PLAIN, a = r.run[0], z = r.run[r.run.length - 1], h0 = hh(Math.round(a[0] / 40), Math.round(a[1] / 40), 3), c0 = K.flowers && K.flowers[Math.floor(h0 * K.flowers.length)], c1 = K.flowers && K.flowers[(Math.floor(h0 * K.flowers.length) + 1) % K.flowers.length];
       r.run.forEach(function (q, j) {
@@ -74,6 +74,9 @@
         if (K.fill === 'flowers') {
           if (e < 3.1 || j % 2) return; var end = e < 13, rows = end ? Math.floor((w - 0.75) / 0.42) : 1;   // the ends full, a border along the hedge between
           if (end) for (k = -rows; k <= rows; k++) at((e > 6 && e < 9.5) || Math.abs(k) === rows ? c1 : c0, k * 0.42, 1.02 + 0.2 * u, yaw + (hh(x, zz, 20 + k) - 0.5) * 0.5); else { at(c0, w - 0.98, 0.95 + 0.2 * u); at(c0, 0.98 - w, 0.95 + 0.2 * v); if (w > 2) { at(c1, w - 1.36, 0.9 + 0.2 * v); at(c1, 1.36 - w, 0.9 + 0.2 * u); } }
+        } else if (K.fill === 'thicket') {   // the highway along the Hudson: shrubs shoulder to shoulder behind the stone walls, ground cover between them, hardly any lawn
+          if (j % 2) return; var in2 = w - 0.65, m2 = Math.max(1, Math.round(in2 * 2 / 1.05)), low = Math.sin(j * 0.05 + h0 * 9) + Math.sin(j * 0.021 + h0 * 5); if (in2 < 0.3) { at('ivybed', 0, 1.2); return; }
+          for (k = 0; k < m2; k++) { var o2 = m2 < 2 ? 0 : -in2 + in2 * 2 * k / (m2 - 1), g2 = hh(x + k, zz, 40), h2 = hh(x, zz + k, 41); if (low > 0.9 || (j / 2 + k) % 2) at(g2 < 0.86 ? 'ivybed' : 'fern', o2 + (h2 - 0.5) * 0.4, g2 < 0.86 ? 1.75 + 0.45 * h2 : 1.2, yaw + g2 * 3); else at(g2 < 0.72 ? 'bush' : 'box', o2 + (h2 - 0.5) * 0.4, 0.6 + 0.5 * hh(x + k, zz, 42), g2 * 16, null, (h2 - 0.5) * 0.5); }
         } else if (K.fill === 'meadow') {
           if (w < 0.9) { if (j % 2 === 0) at('ivybed', 0, 1); return; } var big = Math.sin(j * 0.11 + h0 * 6) + Math.sin(j * 0.047 + h0 * 11);   // drifts of tall grass, bushes between them, open lawn
           if (big > 0.35) { for (k = -1; k < 2; k++) if (hh(x, zz, 30 + k) < 0.75) at(P.id.tall != null ? 'tall' : 'tuft', k * (w - 0.7) * 0.75 + (u - 0.5) * 0.5, 0.75 + 0.5 * hh(x, zz, 34 + k), u * 6.3); } else if (big < -0.6 && u < 0.4) at('bush', (v - 0.5) * 2 * (w - 0.9), 0.45 + 0.5 * hh(x, zz, 4), u * 16); else if (big < -0.35 && j % 2 === 0) at('bedYellow', (v - 0.5) * w, 1, u * 6.3);

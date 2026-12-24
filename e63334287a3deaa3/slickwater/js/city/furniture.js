@@ -373,11 +373,39 @@
   }
 
   // ------------------------------------------------------------------ signals and street names
-  J.sigpost = function (k) { return lv(3, function (g, l) { var a = k ? 3.7 : 5.6, h = 5.75; S.lathe(g, 0, 0, l ? [[0.12, 0], [0.085, h]] : [[0.22, 0], [0.22, 0.03], [0.17, 0.07], [0.165, 0.5], [0.125, 0.58], [0.085, h], [0.001, h + 0.04]], l > 1 ? 4 : 8, GALV, 'galv', null, 1, { flat: true, turn: TAU / 16 }); S.tube(g, l > 1 ? [[0, 5.2, 0], [0, 5.75, a]] : [[0, 5.05, 0.06], [0, 5.35, 0.7], [0, 5.62, 1.9], [0, 5.75, a]], l > 1 ? 0.045 : [0.06, 0.055, 0.05, 0.04], l ? 4 : 7, GALV, 'galv'); if (!l) { S.tube(g, [[0, h - 0.02, 0.05], [0, 5.72, a * 0.72]], 0.01, 4, GALV, 'galv'); box(g, 0, 1.1, -0.15, 0.3, 0.55, 0.14, [0.3, 0.31, 0.31], 'galv'); } }); };
-  J.shortpost = function () { return lv(2, function (g, l) { S.lathe(g, 0, 0, l ? [[0.06, 0], [0.055, 3.2]] : [[0.16, 0], [0.16, 0.03], [0.1, 0.1], [0.095, 0.3], [0.06, 0.36], [0.055, 3.2], [0.001, 3.23]], l ? 5 : 8, GALV, 'galv'); }); };
-  J.sighead = function () {
+  // ------------------------------------------------------------------ Route 9A, the highway along the Hudson: everything of iron on it is one dark green
+  var NINE = [0.013, 0.036, 0.029];
+  // its lamp: a fluted post with a knob on top, a straight bar across, scrolls in the corners, a bell at each end (k 0), or one bell over the road and a small one low over the path (k 1)
+  J.scroll = function (k) {
     return lv(3, function (g, l) {
-      var Y = [0.55, 0.36, 0.015], B = [0.014, 0.014, 0.014], i, n = [12, 7, 4][l]; box(g, 0, -0.54, 0, 0.35, 1.08, 0.2, Y, 'paint'); if (!l) { S.tube(g, [[0, 0.54, 0], [0, 0.62, 0]], 0.025, 5, GALV, 'galv'); S.tube(g, [[0, -0.54, 0], [0, -0.6, 0]], 0.025, 5, GALV, 'galv'); }
+      var n = [12, 7, 4][l], K = NINE, H = 8.15, i, a;
+      S.lathe(g, 0, 0, l > 1 ? [[0.2, 0], [0.1, 1.1], [0.05, 9]] : [[0.27, 0], [0.27, 0.12], [0.22, 0.17], [0.24, 0.26], [0.16, 0.42], [0.14, 1.0], [0.18, 1.08], [0.18, 1.15], [0.11, 1.24], [0.1, 1.4], [0.075, 4.9], [0.105, 4.95], [0.105, 5.05], [0.07, 5.12], [0.06, H + 0.1], [0.085, H + 0.16], [0.05, H + 0.24], [0.045, H + 0.6], [0.075, H + 0.7], [0.03, H + 0.82], [0.001, H + 0.95]], n, K, 'paint');
+      function arm(w, y, L0, z) {
+        S.tube(g, [[0, y, 0], [0, y, w * (L0 + 0.12)]], l > 1 ? 0.045 : 0.04, l ? 4 : 6, K, 'paint');
+        if (l < 2) { var p = []; for (i = 0; i <= (l ? 4 : 10); i++) { a = i / (l ? 4 : 10) * Math.PI / 2; p.push([0, y - 1.15 * z * (1 - Math.sin(a)) - 0.02, w * (0.06 + 1.35 * z * (1 - Math.cos(a)))]); } S.tube(g, p, 0.022, l ? 3 : 5, K, 'paint'); }
+        if (!l) [[0.3, 0.32, 0.17], [0.62, 0.2, 0.12], [0.24, 0.72, 0.12]].forEach(function (c) { var q = []; for (i = 0; i <= 12; i++) { a = i / 12 * 7.6; var r = c[2] * z * (1 - i / 12 * 0.7); q.push([0, y - c[1] * z + Math.sin(a) * r, w * (c[0] * z + Math.cos(a) * r)]); } S.tube(g, q, 0.012, 3, K, 'paint'); });
+        var Y = y - 0.02, Z = w * L0; S.lathe(g, 0, Z, l > 1 ? [[0.25 * z, Y - 0.78 * z], [0.06, Y]] : [[0.27 * z, Y - 0.78 * z], [0.255 * z, Y - 0.7 * z], [0.19 * z, Y - 0.56 * z], [0.155 * z, Y - 0.34 * z], [0.1 * z, Y - 0.2 * z], [0.05 * z, Y - 0.14 * z], [0.04 * z, Y]], n, K, 'paint');
+        S.lathe(g, 0, Z, l > 1 ? [[0.001, Y - 1.05 * z], [0.22 * z, Y - 0.78 * z]] : [[0.001, Y - 1.1 * z], [0.1 * z, Y - 1.06 * z], [0.18 * z, Y - 0.95 * z], [0.225 * z, Y - 0.78 * z]], n, WARM, 'lamp', null, 1, { smooth: true });
+      }
+      arm(1, H, 2.3, 1); if (k) arm(-1, 5.0, 0.85, 0.62); else arm(-1, H, 2.3, 1);
+    });
+  };
+  // 4.8 m of the low wall round its planted strips: rough grey stone under a broad cap
+  J.stonewall = function () {
+    return lv(3, function (g, l) {
+      var c = [0.165, 0.145, 0.118], sc = P.SCAN + RP.Scans.id.ashlar, x; if (l > 1) { box(g, 0, -0.1, 0, 4.82, 0.56, 0.36, c, 'stone', { skip: 'b' }); return; }
+      box(g, 0, -0.1, 0, 4.82, 0.45, 0.3, c, 'stone', { skip: 'tb' }, sc, 0.9); for (x = 0; x < 3; x++) box(g, (x - 1) * 1.605, 0.35, 0, 1.59, 0.11, 0.38, [0.21, 0.19, 0.16], 'stone', { skip: '' }, sc, 0.45);
+    });
+  };
+  // the black iron bollards that stand in an arc round the noses of its strips: fluted, a little narrower at the top, two rings and a low dome
+  J.walkslab = function () { return lv(1, function (g) { box(g, 0, 0.012, 0, 1.24, 0.024, 3.5, [0.44, 0.42, 0.38], 'paint', { skip: 'b' }); }); };   // (a piece of the walkway through a planted strip: 1.25 m of it)
+  J.ballpost = function () { return lv(2, function (g, l) { var K = [0.012, 0.014, 0.016], i; S.lathe(g, 0, 0, l ? [[0.17, 0], [0.12, 0.16], [0.1, 0.8], [0.09, 0.96], [0.001, 1.0]] : [[0.18, 0], [0.18, 0.06], [0.155, 0.09], [0.15, 0.17], [0.125, 0.2], [0.112, 0.62], [0.125, 0.64], [0.125, 0.69], [0.106, 0.72], [0.103, 0.82], [0.112, 0.84], [0.112, 0.87], [0.1, 0.89], [0.098, 0.95], [0.07, 0.985], [0.001, 1.0]], l ? 6 : 14, K, 'paint', null, 1, { smooth: true }); if (!l) for (i = 0; i < 10; i++) { var a = i / 10 * TAU; box(g, Math.sin(a) * 0.117, 0.4, Math.cos(a) * 0.117, 0.024, 0.38, 0.024, K, 'paint', { skip: 'tb' }); } }); };
+  J.sigpost = function (k, green) { return lv(3, function (g, l) { var a = k ? 3.7 : 5.6, h = 5.75, GALV = green ? NINE : F.geo.GALV; S.lathe(g, 0, 0, l ? [[0.12, 0], [0.085, h]] : [[0.22, 0], [0.22, 0.03], [0.17, 0.07], [0.165, 0.5], [0.125, 0.58], [0.085, h], [0.001, h + 0.04]], l > 1 ? 4 : 8, GALV, 'galv', null, 1, { flat: true, turn: TAU / 16 }); S.tube(g, l > 1 ? [[0, 5.2, 0], [0, 5.75, a]] : [[0, 5.05, 0.06], [0, 5.35, 0.7], [0, 5.62, 1.9], [0, 5.75, a]], l > 1 ? 0.045 : [0.06, 0.055, 0.05, 0.04], l ? 4 : 7, GALV, 'galv'); if (!l) { S.tube(g, [[0, h - 0.02, 0.05], [0, 5.72, a * 0.72]], 0.01, 4, GALV, 'galv'); box(g, 0, 1.1, -0.15, 0.3, 0.55, 0.14, [0.3, 0.31, 0.31], 'galv'); } }); };
+  J.sigpostg = function (k) { return J.sigpost(k, 1); };
+  J.shortpost = function (green) { return lv(2, function (g, l) { var GALV = green ? NINE : F.geo.GALV; S.lathe(g, 0, 0, l ? [[0.06, 0], [0.055, 3.2]] : [[0.16, 0], [0.16, 0.03], [0.1, 0.1], [0.095, 0.3], [0.06, 0.36], [0.055, 3.2], [0.001, 3.23]], l ? 5 : 8, GALV, 'galv'); }); };
+  J.sighead = function (green) {
+    return lv(3, function (g, l) {
+      var Y = green ? [0.03, 0.105, 0.075] : [0.55, 0.36, 0.015], B = [0.014, 0.014, 0.014], i, n = [12, 7, 4][l]; box(g, 0, -0.54, 0, 0.35, 1.08, 0.2, Y, 'paint'); if (!l) { S.tube(g, [[0, 0.54, 0], [0, 0.62, 0]], 0.025, 5, GALV, 'galv'); S.tube(g, [[0, -0.54, 0], [0, -0.6, 0]], 0.025, 5, GALV, 'galv'); }
       for (i = 0; i < 3; i++) { var y = 0.36 - i * 0.36, z = 0.102, c = [[1, 0.05, 0.02], [1, 0.42, 0.01], [0.02, 0.95, 0.42]][i], m = ['sigR', 'sigA', 'sigG'][i], id = [], k, a; for (k = 0; k < n; k++) { a = k / n * TAU; id.push(g.v(Math.cos(a) * 0.15, y + Math.sin(a) * 0.15, z + 0.004, 0, 0, 1, c, 1, 0, 0, L.paint, m)); } var mid = g.v(0, y, z + 0.02, 0, 0, 1, c, 1, 0, 0, L.paint, m); for (k = 0; k < n; k++) g.t(mid, id[k], id[(k + 1) % n]);
         if (l < 2) for (k = 0; k < (l ? 4 : 9); k++) { var N = l ? 4 : 9, a0 = -0.35 + k / N * (Math.PI + 0.7), a1 = -0.35 + (k + 1) / N * (Math.PI + 0.7), c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), r = 0.162, d = 0.2, v = function (co, si, zz, f, col) { return g.v(co * r, y + si * r, zz, co * f, si * f, 0, col, 1, 0, 0, L.paint, 'paint'); }; g.q(v(c0, s0, z, 1, Y), v(c0, s0, z + d, 1, Y), v(c1, s1, z + d, 1, Y), v(c1, s1, z, 1, Y)); g.q(v(c1, s1, z, -1, B), v(c1, s1, z + d, -1, B), v(c0, s0, z + d, -1, B), v(c0, s0, z, -1, B)); } }
     });
