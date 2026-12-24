@@ -75,7 +75,7 @@
     [110, function (x, y, z, f) { var i = spot('slip', x, z, 0, 60); return i >= 0 && once(Math.random() < 0.45 ? 'creak' : 'halyard', P.slip[i] + rnd(-3, 3), y, P.slip[i + 1] + rnd(-3, 3), { gain: 0.28, ref: 7 }); }],
     [90, function (x, y, z, f) { var i = day(f, 9, 19) ? spot('kids', x, z, 28, 130) : -1; return i >= 0 && once('kids', P.kids[i], y, P.kids[i + 1], { gain: 0.55, ref: 16, roll: 1, rev: 0.5 }); }],
     [500, function (x, y, z, f) { var i = day(f, 10, 22) && t % 90 < 50 ? spot('ball', x, z, 24, 90) : -1; if (i < 0 ) return 0; _p.x = P.ball[i] + rnd(-5, 5); _p.y = y - 1; _p.z = P.ball[i + 1] + rnd(-5, 5); return A.play('ball', { pos: _p, gain: 0.35 * inside, bus: 'amb', ref: 12, far: 300, rev: 0.4, wall: false, prio: 0 }); }],
-    [900, function (x, y, z, f) { var i = day(f, 9, 21) ? spot('chess', x, z, 5, 26) : -1; return i >= 0 && once('chess', P.chess[i] + rnd(-6, 6), y - 0.8, P.chess[i + 1] + rnd(-4, 4), { gain: 0.45, ref: 4, rev: 0.2 }); }],
+    [800, function (x, y, z, f) { var i = day(f, 9, 21) ? spot('chess', x, z, 5, 26) : -1; return i >= 0 && once('chess', P.chess[i] + rnd(-6, 6), y - 0.8, P.chess[i + 1] + rnd(-4, 4), { gain: 0.45, ref: 4, rev: 0.2 }); }],
     [170, function (x, y, z, f) { var v = vehicle(x, z, 60, isBus); if (!v) return 0; v.knelt = RP.G.time; return once('kneel', v.pos.x, 0.6, v.pos.z, { gain: 0.3, ref: 8, wall: null }); }],
     [25, function (x, y, z, f) { var v = vehicle(x, z, 110, isCab); if (!v || !A.horn) return 0; _p.x = v.pos.x; _p.y = 1; _p.z = v.pos.z; A.horn(_p, 0.12, true); return 1; }],
     [120, function (x, y, z, f) { var v = vehicle(x, z, 30, rolls); return v && once('manhole', v.pos.x, 0, v.pos.z, { gain: 0.34, ref: 7, vary: 0.08, wall: null }); }],
