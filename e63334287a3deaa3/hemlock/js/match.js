@@ -293,8 +293,9 @@
       if (!s || on || Math.hypot(c.pos.x - s.x, c.pos.z - s.z) > STAY) { c.stay = { x: c.pos.x, z: c.pos.z, t: 0, told: false }; c.called = null; continue; }
       s.t += c.sleeping ? 0.25 : 0.5;
       if (s.t < at - 20 || (s.told && s.t < at)) continue;
-      // (nobody follows a call to where the fog is about to be: ai.js)
-      const dry = Math.hypot(c.pos.x - zn.nx, c.pos.z - zn.nz) < zn.nr, free = !dry ? [] : !s.told || !c.called || M.stepN % 480 === 15 ? chars.filter(b => canGo(b, c)) : null;
+      // (nobody follows a call to where the fog is about to be: ai.js. The warning waits until the place is one they come to)
+      if (Math.hypot(c.pos.x - zn.nx, c.pos.z - zn.nz) >= zn.nr) { s.t = at - 20; s.told = false; c.called = null; continue; }
+      const free = !s.told || !c.called || M.stepN % 480 === 15 ? chars.filter(b => canGo(b, c)) : null;
       if (!s.told) {
         // (nobody to send: no crows, and no warning, until there is somebody; and then the twenty seconds from there)
         if (!free.length) { s.t = at - 20; continue; }

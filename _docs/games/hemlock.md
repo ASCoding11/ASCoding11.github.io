@@ -119,12 +119,12 @@ its own doings, not only by the database's answers, which can queue up and make 
 11 seconds, and the page takes itself to the lobby (`awake`), since the others give it up at 12, and won't start a
 match called while it was away (`backAt`); its own timers late by 3, and it gives everybody else six more seconds
 before calling them gone. A silence that begins before the start has 18 seconds more, on every page, because getting
-the match ready is the longest wait there is. Should there be two hosts all the same, the one more people
-follow stays (each page says whom it takes for the host: the last number in `st`, a place in the match's list of
-players), of two alike the one who took over last (`tk` in the match state), and the other goes to the lobby, a second
-and a half after they first hear of each other (`twoHosts`). A page from before this change never gives way. Someone
-who fell and went back to the lobby is no longer in the match (`o.left`) and is never made its host;
-`phone-check.js freeze`.
+the match ready is the longest wait there is. Should there be two hosts all the same, the one with more
+people stays (at the end of `st` every page says whom it takes for the host, as a place in the match's list of players,
+and a host how many people it has with it), of two alike the one who took over last (`tk` in the match state), and the
+other goes to the lobby, a second and a half after they first hear of each other (`twoHosts`). A page from before this
+change never gives way. Someone who fell and went back to the lobby is no longer in the match (`inMatch`) and is never
+made its host; `phone-check.js freeze`.
 
 **Small print the player sees:** at most two messages at a time (`UI.msg`), beside the character rather than over
 them; what is said about the player themselves says "You" (`YOU` in `js/match.js`, in both languages: a new way to

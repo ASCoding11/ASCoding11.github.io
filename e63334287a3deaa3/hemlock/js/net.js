@@ -176,7 +176,7 @@
     const room = HK.ROOM_PREFIX + '-' + code;
     if (await A.count(room) >= HK.MAX_PLAYERS) throw new Error('That room is full (' + HK.MAX_PLAYERS + ' players). Try another code.');
     Net.uid = A.uid; Net.room = room; Net.code = code; Net.others.clear(); Net.matchId = 0; Net.lastMS = null; Net.isHost = false; Net.hostUid = null;
-    sentAt = beatAt = backAt = 0; A.ackAt = 0; split = null;      // (or the silence since the last room would count in this one)
+    sentAt = beatAt = backAt = 0; A.ackAt = 0;      // (or the silence since the last room would count in this one)
     Net.j = Math.round(A.now()); evSeq = Net.j % 1e9; evOut = []; npSent = {}; claims = [];
     myName = cleanName(name);
     HK.clockOffset = A.offset || 0;
@@ -228,12 +228,13 @@
   };
   function live(o) { const now = Net.now(); const ms = Net.lastMS, t0 = M.net === Net ? M.t0 : ms && ms.ph === 'play' && inMatch(o.uid) ? ms.t0 : 0; return now - o.at < LIVE_MS + slack0(o.ts - 1000, t0) || now < o.till; }
   // is this someone playing in the match going on here?
-  // (o.left: they were out, and have gone back to the lobby while it goes on: onNode)
-  const inMatch = uid => { const ms = Net.lastMS, o = Net.others.get(uid); return !outs.has(uid) && !!ms && Array.isArray(ms.ro) && ms.ro.indexOf(uid) >= 0 && !(o && o.left === ms.id); };
+  // (not whoever was out and has gone back to the lobby while it goes on, o.left: onNode; nor, once everybody has had time to
+  // get it ready, whoever is on the list and has sent nothing from it)
+  const READY_MS = 30000;
+  const inMatch = uid => { const ms = Net.lastMS, o = Net.others.get(uid); return !outs.has(uid) && !!ms && Array.isArray(ms.ro) && ms.ro.indexOf(uid) >= 0 && !(o && (o.left === ms.id || (Net.now() > ms.t0 + READY_MS && stAt(o.stRaw, 18) !== ms.id))); };
   // what is said behind their character in "st" (Net.tick): [18] the match it is from, [21] whom they take for its host, as a
-  // place in the match's list of players (-1: not in this match, or a page from before it said so)
+  // place in the match's list of players, [22] of a host, how many people it has with it (-1: a page from before it said so)
   const stAt = (st, i) => { const v = typeof st === 'string' ? st.split(',')[i] : ''; return v ? +v : -1; };
-  const follows = o => Net.lastMS && stAt(o.stRaw, 18) === Net.lastMS.id ? stAt(o.stRaw, 21) : -1;
   function elect() {
     // during a match its host stays the host as long as they are there, and only someone playing in it can follow them:
     // somebody back from being away, or watching from the lobby, has no bots to run
@@ -382,6 +383,7 @@
     if (!ms) return;
     const prev = Net.lastMS;
     Net.lastMS = ms;
+    if (M.net !== Net && (!prev || prev.id !== ms.id)) outs.clear();      // (watched from the lobby: who left the match before may be in this one)
     // (called while we were given up for gone, backAt: they have us out of it. Called too late for this one: Net.matchId stays as it was, and the lobby says a match is under way)
     if (ms.ph === 'play' && ms.id !== Net.matchId && ms.id > backAt && ms.t0 > Net.now() - 5000 && ms.ro.indexOf(Net.uid) >= 0) startMatch(ms);
     else if (ms.id === Net.matchId && M.net === Net) {
@@ -416,25 +418,29 @@
     HK.emit('feed', HK.t('The host left. You now run the bots.'), M.aliveCount());
   }
   // Somebody else is running this very match as well, and it is still being played there: two halves that each took the other
-  // for gone. The one more people follow stays (every page says whom it takes for the host, "st" [21]: what a host believes
-  // it has with it can be a dozen seconds old); of two alike the one who took over last (tk); the other goes to the lobby.
-  // Both read the same numbers, so they come to the same answer, SETTLE_MS after they first hear of each other: until then
-  // the others may still be changing sides. A page from before this never gives way: whoever took over from it stays all
-  // the same, whoever called the match goes.
+  // for gone. The one with more people in it stays (each host says how many, st [22]: those it still has in the match who
+  // don't say they follow somebody else); of two alike the one who took over last (tk); the other goes to the lobby. Both
+  // read the same numbers, so they come to the same answer, SETTLE_MS after they first hear of each other: until then the
+  // others may still be changing sides. A page from before this says nothing and never gives way: whoever has others with
+  // them or took over from it stays all the same, whoever called the match and is alone goes.
   const SETTLE_MS = 1500;
-  let split = null;      // (whom else we hear running it, since when, and when last)
-  const side = uid => { const i = Net.lastMS.ro.indexOf(uid); let n = 1; for (const [k, o] of Net.others) if (k !== uid && Net.now() - o.ts < LIVE_MS && follows(o) === i) n++; return n; };
+  function people() {
+    const ms = Net.lastMS, i = ms ? ms.ro.indexOf(Net.uid) : -1; let n = 1;
+    for (const [k, o] of Net.others) if (inMatch(k) && Net.now() - o.ts < LIVE_MS) { const f = stAt(o.stRaw, 18) === ms.id ? stAt(o.stRaw, 21) : -1; if (f === i || f < 0) n++; }
+    return n;
+  }
   function twoHosts(uid, raw) {
-    const me = Net.lastMS;
+    const me = Net.lastMS, o = Net.others.get(uid), now = Net.now();
     if (!Net.isHost || M.net !== Net || !raw || raw.ph !== 'play' || +raw.id !== Net.matchId || !me || me.ro.indexOf(uid) < 0) return false;
-    const it = cleanMS(raw), now = Net.now();
+    const it = cleanMS(raw);
     if (!it) return false;
-    if (!split || split.uid !== uid || now - split.seen > 3000) split = { uid, at: now };
-    split.seen = now;
-    if (now - split.at < SETTLE_MS) return false;
-    const says = follows(Net.others.get(uid)) >= 0, more = says ? side(Net.uid) - side(uid) : 0, later = (me.tk || 0) - (it.tk || 0);
-    if (more > 0 || (!more && (later > 0 || (!later && says && Net.uid < uid)))) return false;
-    split = null; Net.dropped(true); return true;
+    // (o.also: since when, and when last, we have heard them run it as well)
+    if (!o.also || now - o.also.last > 3000) o.also = { at: now };
+    o.also.last = now;
+    if (now - o.also.at < SETTLE_MS) return false;
+    const says = stAt(o.stRaw, 18) === me.id ? stAt(o.stRaw, 22) : -1, mine = people(), more = says >= 0 ? mine - says : mine > 1 ? 1 : 0, later = (me.tk || 0) - (it.tk || 0);
+    if (more > 0 || (!more && (later > 0 || (!later && says >= 0 && Net.uid < uid)))) return false;
+    Net.dropped(true); return true;
   }
   function gone(uid) {
     const o = Net.others.get(uid);
@@ -790,7 +796,7 @@
     if (pnow - lastSend >= iv || evDirty) {
       go = true; lastSend = pnow;
       patch.ts = Math.round(now);
-      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId + ',' + FOG_OK + ',' + CROW_OK + ',' + (Net.lastMS ? Net.lastMS.ro.indexOf(Net.hostUid) : -1); Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
+      if (me) { patch.x = r2(me.pos.x); patch.z = r2(me.pos.z); patch.h = r3(me.yaw); patch.st = encState(me) + ',' + Net.matchId + ',' + FOG_OK + ',' + CROW_OK + ',' + (Net.lastMS ? Net.lastMS.ro.indexOf(Net.hostUid) : -1) + ',' + (Net.isHost ? people() : 0); Net.sentSeq = me.act.seq; Net.sentYaw = me.yaw; }
       if (evDirty) { patch.ev = JSON.stringify(evOut.map(o => [o.s].concat(o.e))); evDirty = false; }
     }
     // host: bots and animals, the ones near a person often, the rest now and then

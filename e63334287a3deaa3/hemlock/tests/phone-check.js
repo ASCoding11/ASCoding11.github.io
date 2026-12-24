@@ -295,9 +295,9 @@ const PARTS = {
         if (!how.start) for (const k of still) await P[k].evaluate(ms => freeze(ms), how[k]);
         if (how.dropped) for (const k of ['ub', 'uc']) await P[k].evaluate(id => { Object.defineProperty(HK.Net.others.get(id), 'at', { get: () => 0, set() {} }); }, how.dropped);
         if (how.quits) { await P[how.quits].evaluate(() => { delete HK.Match.me.hurt; delete HK.Match.me.step; HK.Match.me.hurt(999, { kind: 'fog' }, true); }); await wait(a, 3000); await P[how.quits].evaluate(() => HK.Game.again()); await wait(a, 1500); await a.context().close(); delete P.ua; }
-        if (how.alone) await P[how.alone].evaluate(() => { for (const o of HK.Net.others.values()) Object.defineProperty(o, 'at', { get: () => 0, set() {} }); });
+        for (const k of [].concat(how.alone || [])) await P[k].evaluate(() => { for (const o of HK.Net.others.values()) Object.defineProperty(o, 'at', { get: () => 0, set() {} }); });
       }
-      await wait(P.ub, how.wait || 6000); const r = {}; for (const k in P) { r[k] = await P[k].evaluate(() => ({ host: HK.Net.isHost, by: HK.Net.hostUid, phase: HK.Match.phase, screen: HK.UI.screen || '', in: HK.Match.net === HK.Net, alive: HK.Match.net ? HK.Match.aliveCount() : 0, word: document.getElementById('lobbyErr').textContent.length > 20, ever: window.ever })); }
+      await wait(P.ub, how.wait || 6000); const r = {}; for (const k in P) { r[k] = await P[k].evaluate(() => ({ host: HK.Net.isHost, by: HK.Net.hostUid, phase: HK.Match.phase, screen: HK.UI.screen || '', in: HK.Match.net === HK.Net, alive: HK.Match.net ? HK.Match.aliveCount() : 0, people: HK.Match.chars.filter(c => !c.isBot && c.alive).length, word: document.getElementById('lobbyErr').textContent.length > 20, ever: window.ever })); }
       for (const p of Object.values(P)) await p.context().close(); return r; };
     const playing = x => x.in && x.phase === 'play' && !x.screen, out = x => !x.in && !x.host && x.screen === 'lobby' && x.word, both = r => playing(r.ua) && playing(r.ub) && r.ua.host && !r.ub.host && r.ub.by === 'ua' && r.ua.alive === 12 && r.ub.alive === 12;
     let r = await go({ ua: 13000 }); ok(playing(r.ub) && r.ub.host && out(r.ua), 'the host stands still for 13 s: the guest runs the match, the host is in the lobby and told why', r);
@@ -306,10 +306,11 @@ const PARTS = {
     for (const k of ['ua', 'ub']) { r = await go({ [k]: 13000, start: 1 }); ok(both(r), 'a slow laptop, 13 s getting the match ready (' + k + '): it is still in it', r); }
     r = await go({ ua: 15000, ub: 27000, start: 1, wait: 9000 }); ok(both(r), 'two slow ones at once, one much slower: both are still in it', r);
     r = await go({ ua: 16000, start: 1, late: 1 }); ok(both(r) && !r.uc.in && !r.uc.ever, 'whoever waits in the lobby meanwhile is not made host', r);
-    r = await go({ ub: 13000, lobby: 1 }); ok(playing(r.ua) && r.ua.alive === 11 && !r.ub.in && !r.ub.host, 'the guest stands still in the lobby while the match is called: not in it, on either page', r);
+    r = await go({ ub: 13000, lobby: 1 }); ok(playing(r.ua) && r.ua.people === 1 && !r.ub.in && !r.ub.host, 'the guest stands still in the lobby while the match is called: not in it, on either page', r);
     r = await go({ ua: 13000, lobby: 1 }); ok(r.ua.in === r.ub.in && r.ua.by === r.ub.by, 'the host does, and presses Start on waking: nobody plays alone', r);
     r = await go({ alone: 'ub' }); ok(playing(r.ub) && r.ub.host && out(r.ua), 'two hosts of one match, one person each: the one who took over last stays, the other goes to the lobby', r);
     r = await go({ alone: 'ub', three: 1 }); ok(playing(r.ua) && r.ua.host && playing(r.uc) && !r.uc.host && out(r.ub), 'and with three, only the one who was cut off goes', r);
+    r = await go({ alone: ['ua', 'ub', 'uc'], three: 1, wait: 9000 }); ok(['ua', 'ub', 'uc'].filter(k => playing(r[k]) && r[k].host).length === 1 && ['ua', 'ub', 'uc'].filter(k => out(r[k])).length === 2, 'three hosts of one match, each alone: one is left', r);
     r = await go({ dropped: 'ua', three: 1 }); ok(out(r.ua) && playing(r.ub) && playing(r.uc) && r.ub.by === r.uc.by && r.ub.host !== r.uc.host, 'both guests gave up the host, who does not know: the two of them play on, the host goes', r);
     r = await go({ quits: 'uc', three: 1 }); ok(playing(r.ub) && r.ub.host && !r.uc.host && r.uc.screen === 'lobby' && r.uc.by === 'ub', 'the host leaves, and the next in line is out and back in the lobby: whoever still plays runs the match, on both pages', r);
   },
