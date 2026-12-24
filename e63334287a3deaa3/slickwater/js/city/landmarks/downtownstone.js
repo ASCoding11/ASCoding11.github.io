@@ -101,4 +101,37 @@
   }, detail: function (k) {
     k.at(578.6, 4692, -0.036); var i; [[0, 29.85, 0, 36], [0, -29.85, PI, 36], [-18.1, 0, -PI / 2, 59], [18.1, 0, PI / 2, 59]].forEach(function (f, q) { var c = Math.cos(-0.036), s = Math.sin(-0.036), x = 578.6 + f[0] * c + f[1] * s, z = 4692 - f[0] * s + f[1] * c; k.at(x, z, f[2] - 0.036); var n = Math.round(f[3] / 6); for (i = 0; i <= n; i++) k.box((i / n - 0.5) * (f[3] - 0.7), 0.05, 0.7, 0.34, 0, 6.5, 'swBrown', P0); k.box(0, 0.04, f[3], 0.2, 0, 0.7, 'swBrownC', PU); if (q === 3) return; [-1, 0.5].forEach(function (u) { var X = u * 6; k.quad([X - 1.6, 0.1, 0.06], [X + 1.6, 0.1, 0.06], [X + 1.6, 4, 0.06], [X - 1.6, 4, 0.06], 'swGreen', P0); k.box(X, 0.1, 3.7, 0.24, 4, 4.35, 'swBrownC', PU); k.box(X, 0.09, 0.05, 0.05, 0.1, 4, 'swIron', P0); }); }); k.at();
   } });
+
+  // 14 White Street: the seven floors that stand on the old parking lot (corners from the aerial photos of 2023 to 2025, floors from the tax lot; its look, dark metal and brass after cast-iron fronts, is a guess)
+  F('wtMetal', '#5c5a55', { rough: 0.5 }); F('wtBrass', '#7a6440', { rough: 0.4 });
+  S('wtWall', { kind: 1, tex: 'stucco', wall: '#5c5a55', bay: 2.85, fh: 3.65, w: 2.35, h: 2.85, sill: 0.4, n: 2, dep: 0.35, px: 2, py: 2, mu: '#4a412f', fr: 0.05, bl: 0.35, e: 0.3, jw: 0, jh: 0, rough: 0.5 }); S('wtShop', { kind: 1, tex: 'stucco', wall: '#5c5a55', bay: 5.7, fh: 4.5, w: 5, h: 3.8, sill: 0.3, px: 3, py: 2, mu: '#4a412f', fr: 0.06, dep: 0.5, bl: 0, lit: 2, jw: 0, jh: 0, rough: 0.5 });
+  var WT = [604, 4543.6, 606.6, 4543.7, 625.6, 4572.4, 602.8, 4571.4];
+  L.add('white14', { x: 611, z: 4562, near: 140, local: true, cut: [], shell: function (k) {
+    var P = L.wound(WT); k.at(); k.hull(P, 0, 24); k.prism(P, 0, 4.7, 'wtShop', { top: null }); k.prism(P, 4.7, 22.95, 'wtWall', { top: null }); k.prism(P, 22.95, 24, 'wtMetal', { top: null }); k.cap(P, 23.2, 'gravel');
+    k.cornice(P, 23.4, [[0, 0], [0.35, 0.12], [0.35, 0.4], [0.6, 0.55], [0.6, 0.75], [0, 0.75]], 'wtMetal'); k.cornice(P, 4.35, [[0, 0], [0.3, 0.1], [0.3, 0.45], [0, 0.5]], 'wtBrass'); k.box(607.5, 4564, 5, 7, 23.2, 26.4, 'wtMetal', { plain: true });
+  }, detail: function (k) {
+    [[[602.8, 4571.4], [625.6, 4572.4]], [[625.6, 4572.4], [606.6, 4543.7]]].forEach(function (e) {
+      var l = V.front(k, e[0], e[1]), n = Math.round(l / 2.85), g = l / n, i, f; for (i = 0; i <= n; i++) { var big = i % 2 === 0; k.box(i * g, 0.1, big ? 0.42 : 0.2, 0.3, big ? 0 : 4.85, 23.4, 'wtMetal', P0); }
+      for (f = 0; f < 5; f++) k.box(l / 2, 0.14, l, 0.3, 8.1 + f * 3.65, 8.4 + f * 3.65, 'wtMetal', PU); for (f = 0; f < 5; f++) for (i = 0; i < n; i++) k.box((i + 0.5) * g, 0.02, g - 0.5, 0.1, 5.15 + f * 3.65, 5.3 + f * 3.65, 'wtBrass', PU);
+    }); k.at();
+  } });
+
+  // the green kiosk with a two-tier copper roof in the brick court beside 10 Liberty Street (open street photo of 2025; its place from the aerial photo of 2022)
+  F('kiGreen', '#7d9384'); F('kiDark', '#3d5648'); F('kiCream', '#a59d88'); F('kiRoof', '#7f9a8d', { rough: 0.6 }); F('kiRose', '#b39a98', { rough: 0.95 }); F('kiLit', '#6d6047', { rough: 0.5 });
+  function ring8(r, x, z) { var o = [], i; for (i = 0; i < 8; i++) { var a = (i + 0.5) * PI / 4; o.push((x || 0) + Math.sin(a) * r, (z || 0) + Math.cos(a) * r); } return o; }
+  var KX = 1033, KZ = 5847;
+  L.add('libertyKiosk', { x: KX, z: KZ, near: 90, local: true, cut: [], shell: function (k) {
+    k.at(); k.cap(ring8(6.2, KX, KZ), 0.17, 'swPave'); k.at(KX, KZ, 0, 0.15);
+    k.prism(ring8(2.25), 0, 0.55, 'kiDark', { top: null }); k.prism(ring8(2.15), 0.55, 3.15, 'kiGreen', { top: null }); k.prism(ring8(1.15), 3.9, 4.45, 'kiDark', { top: null });
+    [[2.75, 3.1, 1.2, 4], [1.45, 4.4, 0.05, 5]].forEach(function (r) { var a = ring8(r[0]), b = ring8(r[2]), i; for (i = 0; i < 8; i++) { var j = (i + 1) % 8; k.quad([a[j * 2], r[1], a[j * 2 + 1]], [a[i * 2], r[1], a[i * 2 + 1]], [b[i * 2], r[3], b[i * 2 + 1]], [b[j * 2], r[3], b[j * 2 + 1]], 'kiRoof', P0); k.quad([a[i * 2], r[1], a[i * 2 + 1]], [a[j * 2], r[1], a[j * 2 + 1]], [b[j * 2], r[3], b[j * 2 + 1]], [b[i * 2], r[3], b[i * 2 + 1]], 'kiRoof', P0); } }); k.at(0, 0, 0); k.solid2(KX, KZ, 2.1, 2.1, 0, 4.8); k.at();
+  }, detail: function (k) {
+    var i, j, r = RP.M.rng(47); k.flood = ['#ffe2b0', 0.5, 0.6, 0, 4];
+    for (i = 0; i < 8; i++) { var a = i * PI / 4, z = 2.15 * Math.cos(PI / 8); k.at(KX + Math.sin(a) * z, KZ + Math.cos(a) * z, a, 0.15);
+      [-0.78, 0.78].forEach(function (x) { k.box(x, 0.02, 0.14, 0.1, 0.55, 3.15, 'kiDark', P0); }); k.box(0, 0.03, 1.6, 0.1, 2.68, 2.8, 'kiDark', PU); k.box(0, 0.04, 1.6, 0.14, 0.55, 0.68, 'kiDark', PU);
+      if (i % 2 === 0) { k.quad([-0.62, 1.2, 0.03], [0.62, 1.2, 0.03], [0.62, 2.6, 0.03], [-0.62, 2.6, 0.03], 'kiLit', P0); [-0.62, 0, 0.62].forEach(function (x) { k.box(x, 0.06, 0.06, 0.06, 1.2, 2.6, 'kiDark', P0); }); k.box(0, 0.14, 1.4, 0.34, 1.1, 1.18, 'kiDark', PU); k.quad([-0.62, 0.75, 0.03], [0.62, 0.75, 0.03], [0.62, 1.05, 0.03], [-0.62, 1.05, 0.03], 'kiCream', P0); }
+      else { k.quad([-0.6, 0.8, 0.03], [0.6, 0.8, 0.03], [0.6, 2.6, 0.03], [-0.6, 2.6, 0.03], 'kiCream', P0); if (i === 1 || i === 7) { k.letters('COURT', 0, 2.2, 0.05, 0.2, 'kiDark'); k.letters('COFFEE', 0, 1.9, 0.05, 0.2, 'kiDark'); } }
+      for (j = 0; j < 20; j++) { var h = 0.6 + j * 0.13, w = 0.05 + r() * 0.07; k.lathe(-0.85 + (r() - 0.5) * 0.4, 0.08 + r() * 0.12, [[0, h], [w, h + w], [0, h + w * 2]], 5, j % 3 === 2 ? 'dLeaf' : 'kiRose'); }   // blossom round the posts
+      k.tube([[1.13 * 0.93, 2.97, 0.52], [0.5, 3.86, -0.92]], 0.03, 3, 'kiRoof'); k.tube([[0, 2.97, 0.56], [0, 3.86, -0.86]], 0.02, 3, 'kiRoof'); }
+    [[-3.9, 1], [-4.2, -1.6], [3.6, 2.6]].forEach(function (t) { k.at(KX + t[0], KZ + t[1], t[0], 0.17); k.lathe(0, 0, [[0.22, 0], [0.03, 0.05], [0.03, 0.7], [0.35, 0.72], [0, 0.74]], 9, 'kiDark'); [0.7, -0.7].forEach(function (z) { k.box(0, z, 0.38, 0.38, 0.42, 0.46, 'kiDark', PU); k.box(0, z * 1.26, 0.38, 0.03, 0.46, 0.85, 'kiDark', P0); [-0.16, 0.16].forEach(function (x) { k.box(x, z, 0.03, 0.34, 0, 0.42, 'kiDark', P0); }); }); k.solid2(0, 0, 0.35, 0.35, 0, 0.75); }); k.flood = null; k.at();
+  } });
 })();

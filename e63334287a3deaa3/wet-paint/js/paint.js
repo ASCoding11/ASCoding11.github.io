@@ -7,6 +7,7 @@
  *                                  { id, canvas, ref, cols, target, paint, like, holds, flaw, done }
  *   WP.easel.look(c, w, h)         that copy as it looks now, as a new canvas of that size: paint, and what shows through it
  *   WP.easel.open(copies, o)       put them on the easel, the first one up; o.close(finished) is called when it is folded away; o.level: which row of HELP
+ *                                  o.poor: guards notice an unfinished copy less like than this (0 to 1), and the easel says so
  *                                  o.mix: { n, step }: that many of its pots have to be mixed first (see MIXING); left out: none
  *   WP.easel.mix(c, k, i)          pot k of that copy is mixed: the i-th of the shades in c.mix[k].opts
  *   WP.easel.shut()                fold it away now (somebody has you by the collar)
@@ -27,6 +28,8 @@
  * Wherever the right colour is down, the finer lines of the original come up in it (`fine`), so a careful copy looks careful.
  * Every colour has to be there, too: one only counts as there once a third of its shapes (THERE) are filled, and the likeness is cut down
  * for each that is missing. So one colour swept over everything never passes, not even on a picture that is nearly all one colour.
+ * SLIPS: colour put clearly on the wrong shape by hand (a stroke across the lines, a wrong tap) shows through what is painted over it later: it costs some of the
+ * likeness above the pass mark for good (c.slip, SLIPS), unless it is taken back with Undo. A copy with every colour in place still always passes.
  * HOLDS: how many seconds the fake will hang before it runs: from 60 for a copy that only just passes to 170 for a perfect one;
  * going over wet paint again and again, shorter.
  *
@@ -42,7 +45,7 @@
 (function () {
   'use strict';
   if (window.WP_LOCKED) return;
-  var WP = window.WP, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI, STEP = 3, LONG = 340, ENOUGH = 0.7, THERE = 0.3, TAP = 9, NEAR = 15, FAR = 30, WRONG = 0.45, SMALL = 0.03, TONE = [1, 0.8, 0.6], PAPER = '#f3ead6';
+  var WP = window.WP, ART = WP.ART, L = window.BackRoomLang, PI = Math.PI, STEP = 3, LONG = 340, ENOUGH = 0.7, THERE = 0.3, TAP = 9, NEAR = 15, FAR = 30, WRONG = 0.45, SLIPS = 6, SMALL = 0.03, TONE = [1, 0.8, 0.6], PAPER = '#f3ead6';
   // the help on each of the thief's levels: at most so many pots; how far past the edge of the right shape (in the copy's own pixels, 340 along the longer
   // side) the brush still keeps to the lines; and how much of a shape has to be painted before the rest of it fills in. Online everybody gets the third row
   var HELP = [{ pots: 4, past: 18, rest: 0.7 }, { pots: 5, past: 14, rest: 0.75 }, { pots: 6, past: 10, rest: 0.8 }, { pots: 6, past: 7, rest: 0.85 }], help = HELP[2], UNDO = 12, SMEAR = 0.04;
@@ -54,7 +57,7 @@
 
   L.add({
     'Your copy': 'Tu copia', 'Likeness': 'Parecido', 'Fold it away': 'Guardar', 'The original': 'El original', 'Keep painting': 'Sigue pintando',
-    'It will hold for about {n} s.': 'Aguantará unos {n} s.', 'Some colours are still missing.': 'Todavía faltan colores.', 'Pick a colour, then tap or brush the shaded shapes.': 'Elige un color y toca o pinta las formas sombreadas.', '{a} is done. Next: {b}.': '{a}: listo. Ahora: {b}.', 'Undo': 'Deshacer', '{part} is the wrong colour.': '{part} no es de ese color.', 'Done': 'Lista', 'fools them for {t}': 'los engaña {t}', 'A better copy lasts longer: up to {t}.': 'Una copia mejor dura más: hasta {t}.', '{a} was a shade too light. The copy lasts less.': '{a}: un tono de más claro. La copia dura menos.', '{a} was a shade too dark. The copy lasts less.': '{a}: un tono de más oscuro. La copia dura menos.', 'Which shade is in the original?': '¿Qué tono tiene el original?', 'Compare it with the original, then pick a shade.': 'Compáralo con el original y elige un tono.', 'Shade {n}': 'Tono {n}',
+    'It will hold for about {n} s.': 'Aguantará unos {n} s.', 'Some colours are still missing.': 'Todavía faltan colores.', 'Guards notice a rough copy. Fill in more of it.': 'Los guardias notan una copia tosca. Rellena más.', 'Colour over the lines shows through. Undo takes it back.': 'El color fuera de las líneas se nota. Deshacer lo quita.', 'Pick a colour, then tap or brush the shaded shapes.': 'Elige un color y toca o pinta las formas sombreadas.', '{a} is done. Next: {b}.': '{a}: listo. Ahora: {b}.', 'Undo': 'Deshacer', '{part} is the wrong colour.': '{part} no es de ese color.', 'Done': 'Lista', 'fools them for {t}': 'los engaña {t}', 'A better copy lasts longer: up to {t}.': 'Una copia mejor dura más: hasta {t}.', '{a} was a shade too light. The copy lasts less.': '{a}: un tono de más claro. La copia dura menos.', '{a} was a shade too dark. The copy lasts less.': '{a}: un tono de más oscuro. La copia dura menos.', 'Which shade is in the original?': '¿Qué tono tiene el original?', 'Compare it with the original, then pick a shade.': 'Compáralo con el original y elige un tono.', 'Shade {n}': 'Tono {n}',
     'Big brush': 'Pincel grande', 'Medium brush': 'Pincel mediano', 'Small brush': 'Pincel pequeño', 'Colour in your copy, out of sight': 'Colorea tu copia sin que te vean', 'The easel': 'El caballete'
   });
 
@@ -120,7 +123,7 @@
     // the shapes, on the grid of cells
     var shape = new Int16Array(sw * sh).fill(-1), shapes = [], want = new Uint8Array(sw * sh), pile, q, o; for (y = 0; y < sh; y++) for (x = 0; x < sw; x++) want[y * sw + x] = s.target[Math.min(H - 1, y * STEP + 1) * W + Math.min(W - 1, x * STEP + 1)];
     for (i = 0; i < sw * sh; i++) { if (shape[i] >= 0) continue; o = { k: want[i], n: 0, x: 0, y: 0 }; shapes.push(o); pile = [i]; shape[i] = shapes.length - 1; while (pile.length) { q = pile.pop(); x = q % sw; y = (q - x) / sw; o.n++; o.x += x / sw; o.y += y / sh; [x ? q - 1 : -1, x < sw - 1 ? q + 1 : -1, q - sw, q + sw].forEach(function (z) { if (z >= 0 && z < sw * sh && shape[z] < 0 && want[z] === o.k) { shape[z] = shapes.length - 1; pile.push(z); } }); } o.x /= o.n; o.y /= o.n; }
-    return { id: id, canvas: c, ref: s.ref, cols: s.cols, target: s.target, W: W, H: H, sw: sw, sh: sh, paint: new Uint8Array(sw * sh), weigh: count.map(function (n) { return n ? 1 / Math.sqrt(n) / all : 0; }), like: 0, over: 0, holds: 0, all: true, count: count, done: false, fits: fits, want: want, shape: shape, shapes: shapes, names: names(s.cols), mix: null, tone: s.cols.map(function () { return 1; }), flaw: '', most: most || 6, got: count.map(function () { return 0; }), undo: [] };
+    return { id: id, canvas: c, ref: s.ref, cols: s.cols, target: s.target, W: W, H: H, sw: sw, sh: sh, paint: new Uint8Array(sw * sh), weigh: count.map(function (n) { return n ? 1 / Math.sqrt(n) / all : 0; }), like: 0, over: 0, slip: 0, holds: 0, all: true, count: count, done: false, fits: fits, want: want, shape: shape, shapes: shapes, names: names(s.cols), mix: null, tone: s.cols.map(function () { return 1; }), flaw: '', most: most || 6, got: count.map(function () { return 0; }), undo: [] };
   }
   function rate(c) {
     var i, t, p, k, f, sum = 0, wrong = 0, there = 0, n = 0, got = c.got = c.count.map(function () { return 0; }), off = c.shapes.map(function () { return 0; }), worst = null;
@@ -128,7 +131,7 @@
     for (k = 0; k < got.length; k++) if (c.count[k]) { n++; there += Math.min(1, got[k] / c.count[k] / THERE); }
     there = n ? there / n : 0; c.all = there > 0.8 || sum < ENOUGH; sum *= there; k = ENOUGH / 1.04; if (sum > 0.9995) sum = 1;
     // a little generous up to the pass mark, and all of it only when nothing is left blank
-    c.like = clamp((sum < k ? sum * 1.04 : ENOUGH + (sum - k) / (1 - k) * (1 - ENOUGH)) - WRONG * wrong, 0, 1);
+    c.like = clamp((sum < k ? sum * 1.04 : ENOUGH + (sum - k) / (1 - k) * (1 - ENOUGH)) - WRONG * wrong, 0, 1); if (c.like > ENOUGH) c.like = ENOUGH + (c.like - ENOUGH) * (0.1 + 0.9 * Math.exp(-SLIPS * c.slip));
     c.shapes.forEach(function (s, k) { if (off[k] > s.n * 0.5 && s.n > c.paint.length * 0.012 && (!worst || s.n > worst.n)) worst = s; }); c.flaw = worst ? part(c, worst) : '';
     c.holds = Math.round(clamp(60 + 110 * Math.pow(clamp((c.like - ENOUGH) / (1 - ENOUGH), 0, 1), 1.2) - 45 * Math.min(1, c.over / (c.sw * c.sh)), 25, 170)); return c.like;
   }
@@ -158,7 +161,7 @@
   }
   function look(c, w, h) { var k = canvas(w, h), g = k.getContext('2d'); g.drawImage(c.canvas, 0, 0, w, h); g.drawImage(fine(c), 0, 0, w, h); return k; }
   // one stroke of the brush from (x0, y0) to (x1, y1), r pixels wide either side; with `in_` (from lines()) only where that colour belongs
-  var layer = null;
+  var layer = null, hand = false;      // hand: this one is the player's own, and what goes on the wrong shape counts as a slip
   function stroke(c, x0, y0, x1, y1, r, k, in_) {
     var g = c.canvas.getContext('2d'), to = g, bx = Math.max(0, Math.floor(Math.min(x0, x1) - r - 1)), by = Math.max(0, Math.floor(Math.min(y0, y1) - r - 1)), bw = Math.min(c.W, Math.ceil(Math.max(x0, x1) + r + 1)) - bx, bh = Math.min(c.H, Math.ceil(Math.max(y0, y1) + r + 1)) - by; if (bw < 1 || bh < 1) return;
     if (in_) { if (!layer) layer = canvas(LONG, LONG); g = layer.getContext('2d'); g.clearRect(bx, by, bw, bh); }
@@ -168,7 +171,7 @@
     if (in_) { g.save(); g.beginPath(); g.rect(bx, by, bw, bh); g.clip(); g.globalCompositeOperation = 'destination-in'; g.drawImage(in_.mask, 0, 0); g.restore(); to.drawImage(layer, bx, by, bw, bh, bx, by, bw, bh); }
     for (i = 0; i <= n; i++) {
       x = (x0 + dx * i / n) / STEP; y = (y0 + dy * i / n) / STEP; q = r / STEP;
-      for (b = Math.max(0, Math.ceil(y - q)); b <= Math.min(c.sh - 1, y + q); b++) for (a = Math.max(0, Math.ceil(x - q)); a <= Math.min(c.sw - 1, x + q); a++) { if ((a - x) * (a - x) + (b - y) * (b - y) > q * q) continue; s = b * c.sw + a; if (in_ && in_.far[s]) continue; if (c.paint[s] && c.paint[s] !== k + 1) c.over++; c.paint[s] = k + 1; }
+      for (b = Math.max(0, Math.ceil(y - q)); b <= Math.min(c.sh - 1, y + q); b++) for (a = Math.max(0, Math.ceil(x - q)); a <= Math.min(c.sw - 1, x + q); a++) { if ((a - x) * (a - x) + (b - y) * (b - y) > q * q) continue; s = b * c.sw + a; if (in_ && in_.far[s]) continue; if (c.paint[s] && c.paint[s] !== k + 1) c.over++; if (hand && c.paint[s] !== k + 1 && c.fits[k][c.want[s]] < 0.5) c.slip += c.weigh[c.want[s]]; c.paint[s] = k + 1; }
     }
   }
   // where colour k belongs: a mask of its pixels, and how many pixels every cell is from the nearest of them (0: it belongs there itself)
@@ -183,12 +186,12 @@
   // the same by a hand on the easel: in the right shape, or a little past its edge (help.past), the brush keeps to the lines. Further out it is on the
   // wrong shape for real, first with its tip and then with all of it
   function brushed(c, x0, y0, x1, y1, r, k) {
-    var q = lines(c, k), n = Math.max(1, Math.ceil(Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)) / 6)), i, x, y, a = x0, b = y0, px = x0, py = y0, f, held = false;
+    var q = lines(c, k), n = Math.max(1, Math.ceil(Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)) / 6)), i, x, y, a = x0, b = y0, px = x0, py = y0, f, held = false; hand = true;
     for (i = 1; i <= n; i++) {
       x = x0 + (x1 - x0) * i / n; y = y0 + (y1 - y0) * i / n; f = q.far[clamp(Math.floor(y / STEP), 0, c.sh - 1) * c.sw + clamp(Math.floor(x / STEP), 0, c.sw - 1)] - help.past;
       if (f <= 0) held = true; else { if (held) stroke(c, a, b, px, py, r, k, q); held = false; stroke(c, px, py, x, y, r * clamp(f / r, 0.25, 1), k); a = x; b = y; } px = x; py = y;
     }
-    if (held) stroke(c, a, b, px, py, r, k, q);
+    if (held) stroke(c, a, b, px, py, r, k, q); hand = false;
   }
   // the last bits: a shape that is nearly all colour k (help.rest) gets the rest of it, unless other
   // colours are smeared over it (SMEAR): that is for the painter to put right. Once all the bigger ones are done, the specks fill in, too
@@ -218,7 +221,7 @@
   }
   // a tap: the shape under it in that colour, and, if it is the right one, the little shapes (SMALL) that still want the same, so nobody hunts for specks
   function tap(c, x, y, ink) {
-    var k = c.want[clamp(Math.floor(y / STEP), 0, c.sh - 1) * c.sw + clamp(Math.floor(x / STEP), 0, c.sw - 1)]; fill(c, x, y, ink); if (c.fits[ink][k] < 0.99) return;
+    var k = c.want[clamp(Math.floor(y / STEP), 0, c.sh - 1) * c.sw + clamp(Math.floor(x / STEP), 0, c.sw - 1)]; if (c.fits[ink][k] < 0.5) c.slip += c.weigh[k] * c.shapes[c.shape[clamp(Math.floor(y / STEP), 0, c.sh - 1) * c.sw + clamp(Math.floor(x / STEP), 0, c.sw - 1)]].n; fill(c, x, y, ink); if (c.fits[ink][k] < 0.99) return;
     c.shapes.forEach(function (s, n) { if (s.k !== k || s.n > c.paint.length * SMALL) return; var i = c.shape.indexOf(n); if (c.paint[i] && c.fits[c.paint[i] - 1][k] > 0.99) return; fill(c, i % c.sw * STEP + 1, Math.floor(i / c.sw) * STEP + 1, ink); });
   }
   // painted without a hand: dabs in the target's own colours, some of them left out and some of them wrong
@@ -267,8 +270,8 @@
   function at(e) { var r = pc.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cur.W, (e.clientY - r.top) / r.height * cur.H]; }
   function named(i) { return cur.names[i][L.get() === 'es' ? 1 : 0]; }
   // one step back: a stroke, or a tap
-  function keep() { var u = cur.undo; u.push({ im: cur.canvas.getContext('2d').getImageData(0, 0, cur.W, cur.H), paint: cur.paint.slice(), over: cur.over }); if (u.length > UNDO) u.shift(); back.disabled = false; }
-  function undo() { var u = cur.undo.pop(); if (!u || down) { if (u) cur.undo.push(u); return; } cur.canvas.getContext('2d').putImageData(u.im, 0, 0); cur.paint = u.paint; cur.over = u.over; back.disabled = !cur.undo.length; WP.sound.play('tap'); rate(cur); seen = -1; tell(); }
+  function keep() { var u = cur.undo; u.push({ im: cur.canvas.getContext('2d').getImageData(0, 0, cur.W, cur.H), paint: cur.paint.slice(), over: cur.over, slip: cur.slip }); if (u.length > UNDO) u.shift(); back.disabled = false; }
+  function undo() { var u = cur.undo.pop(); if (!u || down) { if (u) cur.undo.push(u); return; } cur.canvas.getContext('2d').putImageData(u.im, 0, 0); cur.paint = u.paint; cur.over = u.over; cur.slip = u.slip; back.disabled = !cur.undo.length; WP.sound.play('tap'); rate(cur); seen = -1; tell(); }
   // the size of the brush, round the pointer
   function circle(e) { var a = pc.getBoundingClientRect(), b = $('eWork').getBoundingClientRect(), d = SIZES[size] * LONG * 2 * a.width / cur.W; ring.hidden = e.pointerType !== 'mouse' && !down; ring.style.width = ring.style.height = d + 'px'; ring.style.transform = 'translate(' + (e.clientX - b.left - d / 2) + 'px,' + (e.clientY - b.top - d / 2) + 'px)'; }
   // shapes that have just filled themselves in light up for a moment
@@ -304,6 +307,8 @@
   }
   function brush(k) { size = k; Array.prototype.forEach.call($('eSizes').querySelectorAll('[aria-pressed]'), function (b, i) { b.setAttribute('aria-pressed', i === k ? 'true' : 'false'); }); pc.style.cursor = 'crosshair'; }
   function title() { $('eTitle').textContent = ART.title(cur.id); }
+  // less like than `poor`, with something still to fill in. One that is finished never counts as rough, however it got there
+  function rough(c, poor) { return c.like < (poor || 0) && c.count.some(function (n, k) { return c.got[k] < n; }); }
   function full(k) { return cur.got[k] >= cur.count[k]; }
   function tell() {
     asking(); fine(cur); wash(); show(); var n = Math.floor(cur.like * 100 + 0.001), next = -1, most = 0;
@@ -311,8 +316,8 @@
     if (full(hue)) cur.count.forEach(function (m, k) { var v = Math.sqrt(m) * (1 - cur.got[k] / (m || 1)); if (v > most) { most = v; next = k; } });
     Array.prototype.forEach.call($('eCols').children, function (b, k) { b.style.setProperty('--n', cur.count[k] ? cur.got[k] / cur.count[k] : 1); b.classList.toggle('full', full(k)); b.classList.toggle('next', k === next); });
     if (n + cur.flaw + next === seen) return; seen = n + cur.flaw + next; var ok = cur.like >= ENOUGH; $('eLike').textContent = n + '%'; $('eBar').style.transform = 'scaleX(' + n / 100 + ')'; box.classList.toggle('ok', ok); $('eDone').disabled = !ok; done(ok);
-    var off = ok && !cur.flaw && Object.keys(cur.mix || {}).filter(function (k) { return cur.tone[k] < 1; })[0], w = WP.easel.lasts || 1; if (off) off = [named(off), cur.mix[off].pick < cur.mix[off].right];
-    $('eHold').textContent = cur.flaw ? flaw(cur.flaw) : off ? L.t(off[1] ? '{a} was a shade too light. The copy lasts less.' : '{a} was a shade too dark. The copy lasts less.').replace('{a}', off[0]) : L.t(open_(hue) ? 'Compare it with the original, then pick a shade.' : ok ? 'A better copy lasts longer: up to {t}.' : next >= 0 ? '{a} is done. Next: {b}.' : n > 15 && !cur.all ? 'Some colours are still missing.' : 'Pick a colour, then tap or brush the shaded shapes.').replace('{a}', named(hue)).replace('{b}', next < 0 ? '' : named(next)).replace('{t}', mins(170 * w)); $('eHold').classList.toggle('off', !!cur.flaw);
+    var off = ok && !cur.flaw && Object.keys(cur.mix || {}).filter(function (k) { return cur.tone[k] < 1; })[0], w = WP.easel.lasts || 1, bare = ok && rough(cur, opt.poor); if (bare) off = null; if (off) off = [named(off), cur.mix[off].pick < cur.mix[off].right];
+    $('eHold').textContent = cur.flaw ? flaw(cur.flaw) : off ? L.t(off[1] ? '{a} was a shade too light. The copy lasts less.' : '{a} was a shade too dark. The copy lasts less.').replace('{a}', off[0]) : L.t(open_(hue) ? 'Compare it with the original, then pick a shade.' : bare ? 'Guards notice a rough copy. Fill in more of it.' : ok && cur.slip > 0.06 ? 'Colour over the lines shows through. Undo takes it back.' : ok ? 'A better copy lasts longer: up to {t}.' : next >= 0 ? '{a} is done. Next: {b}.' : n > 15 && !cur.all ? 'Some colours are still missing.' : 'Pick a colour, then tap or brush the shaded shapes.').replace('{a}', named(hue)).replace('{b}', next < 0 ? '' : named(next)).replace('{t}', mins(170 * w)); $('eHold').classList.toggle('off', !!cur.flaw);
   }
   // the button says what the copy is worth as it is
   function done(ok) { var b = $('eDone'); b.textContent = L.t(ok ? 'Done' : 'Keep painting'); if (ok) b.appendChild(el('small', '', L.t('fools them for {t}').replace('{t}', mins(cur.holds * (WP.easel.lasts || 1))))); }
@@ -334,5 +339,5 @@
   function open(copies, o) { if (!box) build(); if (!copies.length) return; list = copies.slice(); opt = o || {}; help = HELP[opt.level === undefined ? 2 : opt.level] || HELP[2]; E.on = true; armed = false; if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); box.hidden = false; document.body.classList.add('painting'); put(list[0]); }
   function shut(done) { if (!E.on) return; E.on = false; down = null; ring.hidden = true; list.concat(cur).forEach(function (c) { c.undo = []; c.lines = null; }); box.hidden = true; document.body.classList.remove('painting'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); if (opt.close) opt.close(!!done); }
 
-  var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, pack: pack, unpack: unpack, fill: fill, tap: tap, rate: rate, stir: stir, mix: mix, stroke: stroke, ENOUGH: ENOUGH, flaw: flaw, apart: apart, called: called, now: function () { return cur; }, choose: choose, undo: undo, pots: function (level) { return HELP[level].pots; } };
+  var E = WP.easel = { on: false, copy: copy, look: look, open: open, shut: function () { shut(false); }, auto: auto, pack: pack, unpack: unpack, fill: fill, tap: tap, rate: rate, rough: rough, stir: stir, mix: mix, stroke: stroke, ENOUGH: ENOUGH, flaw: flaw, apart: apart, called: called, now: function () { return cur; }, choose: choose, undo: undo, pots: function (level) { return HELP[level].pots; } };
 })();

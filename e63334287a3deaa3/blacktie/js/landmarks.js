@@ -512,8 +512,9 @@
     fbox('dressed', S, 0, y1 - 0.04, BL * 2, 0.18, 1.32, stn, 'shell', 0, { uvs: 2, bottom: true }); fbox('dressed', S, 0, y1 - 0.12, BL * 2 - 0.16, 0.08, 1.24, cream, 'detail', 0, { uvs: 2, bottom: true });
     [-4.6, -3.1, -1.6, 1.6, 3.1, 4.6].forEach(function (u) { fbox('dressed', S, u, y1 - 0.34, 0.24, 0.22, 1.0, cream, 'detail', 0, { bottom: true }); fbox('dressed', S, u, y1 - 0.56, 0.22, 0.22, 0.62, cream, 'detail', 0, { bottom: true }); fbox('dressed', S, u, y1 - 0.74, 0.2, 0.18, 0.3, cream, 'detail', 0, { bottom: true }); });
     K.balustrade(cx - BL + 0.17, z1 + 1.14, cx + BL - 0.17, z1 + 1.14, y1 + 0.14, { h: 0.92, noCol: true }); [-1, 1].forEach(function (e) { K.balustrade(cx + e * (BL - 0.17), z1 + 0.02, cx + e * (BL - 0.17), z1 + 1.0, y1 + 0.14, { h: 0.92, noCol: true, noEnds: true }); });
-    // downstairs: barred windows, and an arch of painted tiles in stone over each door to the terrace
-    [0, 2, 4, 6].forEach(function (k) { [S, N].forEach(function (F) { O.add(F, (k - 3) * bay, y + 0.95, 1.05, 1.6, 'grille', { edge: 3, wall: wl }); }); });
+    // downstairs: barred windows (those either side of the garden door the same way from it, the lanterns between), and an arch
+    // of painted tiles in stone over each door to the terrace
+    [0, 2, 4, 6].forEach(function (k) { [S, N].forEach(function (F) { O.add(F, F === N && k < 3 ? cx + 164 + (k - 1) * 3.6 : (k - 3) * bay, y + 0.95, 1.05, 1.6, 'grille', { edge: 3, wall: wl }); }); });
     [-2, 2].forEach(function (k) { [E, WF].forEach(function (F) { O.add(F, k * d / 5, y + 0.95, 1.05, 1.6, 'grille', { edge: 3, wall: wl }); }); });
     doors.forEach(function (u) {
       for (sd = -1; sd <= 1; sd += 2) { fbox('dressed', S, u + sd * 1.14, y - 0.04, 0.28, 2.66, 0.13, cream, 'detail', 0, { uvs: 2 }); fbox('dressed', S, u + sd * 1.14, y - 0.04, 0.34, 0.3, 0.17, stn, 'detail', 0, { uvs: 2 }); fbox('dressed', S, u + sd * 1.14, y + 2.6, 0.36, 0.16, 0.2, cream, 'detail', 0, { uvs: 2, bottom: true }); }
@@ -535,13 +536,15 @@
     for (j = 0; j < 5; j++) for (i = 0; i <= n; i++) { a = i / n * PI * 2; r = R[j] + 0.052 * (1 - Y[j] / 0.78) * Math.cos(13 * a + Math.sin(3 * a) * 1.3) + 0.014 * (1 - Y[j] / 0.78) * Math.sin(5 * a); P.push(Math.sin(a) * r, Y[j], Math.cos(a) * r); U.push(i / n * 3, Y[j]); }
     for (j = 0; j < 4; j++) for (i = 0; i < n; i++) { a = j * (n + 1) + i; I.push(a + n + 1, a + n + 2, a + 1, a + n + 1, a + 1, a); }
     P.push(0, 0.78, 0); U.push(0, 0); for (i = 0; i < n; i++) I.push(P.length / 3 - 1, i, i + 1);
-    return (LAT.cloth = K.quiet(function () { var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); return g; }));
+    return (LAT.cloth = K.quiet(function () { var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals();
+      for (var N = g.attributes.normal, r = 0; r < 5; r++) { var a = r * (n + 1), b = a + n, m = [N.getX(a) + N.getX(b), N.getY(a) + N.getY(b), N.getZ(a) + N.getZ(b)], l = Math.hypot(m[0], m[1], m[2]) || 1; [a, b].forEach(function (v) { N.setXYZ(v, m[0] / l, m[1] / l, m[2] / l); }); }   // (its first strip and its last meet without a seam)
+      return g; }));
   }
   // what stops you there (its box) is the map's
   K.partyTable = function (x, z, y, k) {
     var r = RP.M.rng(311 + k * 97), i, a, t = y + 0.782, FOOD = ['#b8452f', '#e2b04a', '#6f8f4a', '#e9d9b8', '#8a3a4a'];
     B.geo('paint', cloth(), x, y, z, r() * 6, 1, 1, 1, C('#e4dccb'), { cls: 'shell', aoY: y, ao: 0.42 }); B.shade(x, y, z, 1.05);
-    B.geo('glass', B.geos.cyl8, x, t, z, 0, 0.14, 0.2, 0.14, WHITE, { cls: 'detail' }); B.geo('paint', B.geos.cyl6, x, t, z, 0, 0.055, 0.1, 0.055, C('#efe6d0'), { cls: 'detail' }); B.geo('lamp', B.geos.cone, x, t + 0.1, z, 0, 0.026, 0.055, 0.026, WHITE, { cls: 'flat' });
+    B.geo('glass', B.geos.cyl8, x, t, z, 0, 0.14, 0.2, 0.14, WHITE, { cls: 'detail' }); B.geo('paint', B.geos.cyl6, x, t, z, 0, 0.055, 0.1, 0.055, C('#efe6d0'), { cls: 'detail' }); B.geo('lamp', B.geos.cone, x, t + 0.1, z, 0, 0.026, 0.055, 0.026, WHITE, { cls: 'flat' }); K.light(x, t + 0.24, z, 'candle');
     B.geo('majolica', lathe('vase', [[0.5, 0], [0.86, 0.5], [0.9, 0.9], [0.55, 1.5], [0.5, 1.7], [0.62, 1.9]], 10), x + 0.2, t, z - 0.16, 0, 0.075, 0.09, 0.075, WHITE, { cls: 'detail', uScale: 3, vScale: 1 }); RP.Flora.plant(k % 2 ? 'gerPink' : 'gerRed', x + 0.2, t + 0.12, z - 0.16, r() * 6, 0.24, 1.1, [1, 1, 1]);
     for (i = 0; i < 5; i++) { a = i * 1.26 + r() * 0.6; glassware(x + Math.sin(a) * (0.5 + r() * 0.16), t, z + Math.cos(a) * (0.5 + r() * 0.16), 0.042, i % 3 ? C('#e8c877') : null); }
     for (i = 0; i < 2; i++) {   // plates of things to eat
@@ -550,7 +553,7 @@
     }
   };
   // a string of bulbs at one step of its curve
-  K.bulb = function (x, y, z) { B.geo('lamp', lathe('bulb', [[0, 0], [0.7, 0.25], [1, 0.75], [0.85, 1.25], [0.36, 1.75]], 7), x, y - 0.07, z, 0, 0.042, 0.042, 0.042, WHITE, { cls: 'flat' }); B.geo('metal', B.geos.baluster, x, y, z, 0, 0.036, 0.055, 0.036, C('#2a2622'), { cls: 'detail' }); };
+  K.bulb = function (x, y, z) { B.geo('lamp', lathe('bulb', [[0, 0], [0.7, 0.25], [1, 0.75], [0.85, 1.25], [0.36, 1.75]], 7), x, y - 0.07, z, 0, 0.042, 0.042, 0.042, WHITE, { cls: 'flat' }); B.geo('metal', B.geos.baluster, x, y, z, 0, 0.036, 0.055, 0.036, C('#2a2622'), { cls: 'detail' }); K.light(x, y, z, 'bulb'); };
   // the bar, long along z, served from the east
   K.bar = function (x, z, y, len) {
     var F = frame(x, z, -0.44, 0, -1, 0), wd = C('#8a5d3c'), dk = C('#5f3f2a'), brass = C('#b08a3e'), n = 6, s = len / n, i, k, r = RP.M.rng(77), top = y + 1.2;

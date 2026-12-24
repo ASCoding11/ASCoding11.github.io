@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: Comet, Viper and Brick get their cleaner look back": "Boostball: Comet, Viper y Brick recuperan su aspecto más limpio",
+    "Cleaner cars": "Coches más limpios",
+    "Boostball": "Boostball",
+    "Comet, Viper and Brick have their smooth, rounded shapes again.": "Comet, Viper y Brick vuelven a tener sus formas suaves y redondeadas.",
+    "They drive and hit exactly as before.": "Se conducen y golpean exactamente igual que antes.",
     "Canvas Wrapped: your school year, played back": "Canvas Wrapped: tu año escolar, contado de nuevo",
     "See your top courses, your peak hour and your closest call before a deadline, from your own Canvas.": "Mira tus cursos principales, tu hora pico y tu entrega más justa antes de la fecha límite, desde tu propio Canvas.",
     "Find out what kind of student you are, then save a picture to share.": "Descubre qué tipo de estudiante eres y guarda una imagen para compartir.",

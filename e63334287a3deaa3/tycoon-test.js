@@ -77,6 +77,26 @@ mem['t:test'] = '{broken';
 ok(s.load().cash === 5, 'falls back to backup');
 mem['t:test'] = JSON.stringify({ v: 1, money: 42 });
 ok(s.load().cash === 42 && s.load().v === 2, 'migrates old save');
+// old games: what is wiped can be brought back for 30 days, and bringing one back keeps the game it replaces
+{
+  const o = T.store('t:old', 1), real = Date.now; o.save({ cash: 700 });
+  ok(o.shelve(700) === true, 'a game goes on the shelf'); o.wipe(); ok(o.load() === null && o.shelf().length === 1 && o.shelf()[0].m === 700, 'wiping leaves the shelf alone');
+  o.save({ cash: 3 }); const id = o.shelf()[0].id, back = o.swap(id, 3);
+  ok(back && back.cash === 700 && o.load().cash === 700, 'the old game is back'); ok(o.shelf().length === 1 && o.shelf()[0].m === 3 && mem['t:old:bak'] === undefined, 'and the one played since is on the shelf');
+  ok(o.swap('nobody', 5) === null && o.load().cash === 700 && o.shelf().length === 1, 'an unknown one changes nothing');
+  o.save({ cash: 0 }); ok(o.shelve(0) === false && o.shelf().length === 1, 'a game that earned nothing pushes nobody off');
+  [1, 2, 3, 4].forEach(n => { o.save({ cash: n }); o.shelve(n * 10); }); ok(o.shelf().map(e => e.m).join() === '40,30,20', 'the last three stay');
+  ok((T.oldGames(o, 'b').match(/data-old=/g) || []).length === 3, 'one button each'); Date.now = () => real() + 31 * 864e5; ok(o.shelf().length === 0 && T.oldGames(o) === '', 'gone after 30 days'); Date.now = real;
+  mem['t:old:old'] = '{broken'; ok(o.shelf().length === 0 && o.shelve(5) === true, 'a broken shelf is an empty one');
+  const set = localStorage.setItem; let room = 1; localStorage.setItem = (k, v) => { if (/:old$/.test(k) && JSON.parse(v).length > room) throw new Error('full'); set(k, v); };
+  ok(o.shelve(6) && o.shelf().length === 1 && o.shelf()[0].m === 6, 'no room: the oldest goes first'); room = 0; const live = mem['t:old']; ok(o.swap(o.shelf()[0].id, 9) === null && mem['t:old'] === live, 'no room at all: the game being played stays'); localStorage.setItem = set;
+  const fs = require('fs'), rd = f => fs.readFileSync(require('path').join(__dirname, f), 'utf8');
+  Object.keys(T.OLD_ES).forEach(k => { const v = x => (x.match(/\{\w\}/g) || []).sort().join(); ok(v(k) === v(T.OLD_ES[k]) && !/ podés | tenés /.test(T.OLD_ES[k]), 'Spanish: ' + k); });
+  // every game asks with Cancel and "Delete my save", the second half of a double tap does not answer, and the old game goes on the shelf first
+  [['motherlode', "q('#rYes')"], ['heartwood', "$('wpYes').addEventListener"], ['gearhead', "$('dYes').onclick"]].forEach(([g, yes]) => { const js = rd(g + '/js/game.js'), at = js.slice(js.indexOf(yes), js.indexOf(yes) + 300);
+    ok(js.includes(yes) && /e\.timeStamp - \w+ < 500\) return/.test(at), g + ': the second half of a double tap answers nothing'); ok(js.includes("T.say('Delete my save')") && js.includes('T.startOver(') && js.includes('T.oldGames(store'), g + ': the question, and the way back');
+    const w = rd(g + (g === 'gearhead' ? '/js/core.js' : '/js/game.js')).split('store.wipe();').slice(0, -1).filter(x => !/\['Reset', function \(\) \{ $/.test(x)); ok(w.length >= 1 && w.every(x => /shelve\(/.test(x.slice(-90))), g + ': no wipe without the shelf'); });
+}
 const code = s.exportText({ cash: 9, name: 'ñ' });
 ok(s.importText(code).cash === 9 && s.importText(code).name === 'ñ', 'export/import');
 ok(s.importText('not a save') === null, 'import rejects junk');
